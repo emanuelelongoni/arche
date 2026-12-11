@@ -1,0 +1,316 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.pgroups.order-p-cubed",
+    "title": "The groups of order p³",
+    "cluster": "grp.pgroups",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.pgroups.non-abelian-order-p-cubed-shape",
+        "reason": "Proof A places the commutator of two non-commuting elements in the centre; the proof of the invariants and Exercise 10 use that Phi(G) = Z(G) has order p, so that there are p + 1 maximal subgroups; step 1 of Exercise 8 uses that Z(G) has order 2 and G/Z(G) is V_4 at p = 2; the example of order 27 and Exercise 17 use that there are p^2 + p - 1 conjugacy classes."
+      },
+      {
+        "id": "grp.pgroups.p-th-power-map-class-two",
+        "reason": "The theorem on the elements of order dividing p, and Proof A through it, use that x -> x^p is a homomorphism into the centre of a non-abelian group of order p^3 when p is odd."
+      },
+      {
+        "id": "grp.pgroups.centraliser-sandwich",
+        "reason": "The proof of the invariants, the theorem on the elements of order dividing p and Proof A (for the order p^2 of G/Z(G)) use that a non-abelian group of order p^3 has centre of order p; Exercise 2 counts the conjugacy classes from the p central elements and the classes of size p."
+      },
+      {
+        "id": "grp.pgroups.order-p-squared",
+        "reason": "The recognition theorem for H_p uses that a subgroup of order at most p^2 is abelian, so that two non-commuting elements generate a group of order p^3; Proof A uses it for G/Z(G), Proof B for the maximal subgroups, and Exercises 4(b) and 16(b) for the subgroups of order p^2."
+      },
+      {
+        "id": "grp.pgroups.order-p-squared-classification",
+        "reason": "Proof B identifies a non-cyclic maximal subgroup with C_p x C_p; the theorem on the elements of order dividing p and the proof of the invariants identify a group of order p^2 and exponent p in the same way."
+      },
+      {
+        "id": "grp.pgroups.subgroups-of-order-p-squared-group",
+        "reason": "Exercise 11 uses that C_p x C_p has p + 1 subgroups of order p."
+      },
+      {
+        "id": "grp.pgroups.omega-and-p-th-powers",
+        "reason": "The proof of the invariants and Exercises 11 and 13 use that the elements of order dividing p in C_(p^2) x C_p form a subgroup of order p^2."
+      },
+      {
+        "id": "grp.pgroups.maximal-subgroups",
+        "reason": "Proofs A and B, the proof of the invariants and Exercise 14 use that a subgroup of index p is maximal and normal; Proof B also uses that every proper subgroup lies in a maximal one."
+      },
+      {
+        "id": "grp.pgroups.maximal-subgroup-count",
+        "reason": "The proof of the invariants counts the subgroups of order p^2 of a non-abelian group of order p^3 as (p^2 - 1)/(p - 1) maximal subgroups."
+      },
+      {
+        "id": "grp.pgroups.elementary-abelian",
+        "reason": "Proof B treats C_p x C_p as a plane over F_p and an automorphism of it as an invertible linear map."
+      },
+      {
+        "id": "grp.pgroups.elementary-abelian-classification",
+        "reason": "The first proof of the abelian case identifies an abelian group of order p^3 and exponent p with C_p^3."
+      },
+      {
+        "id": "grp.pgroups.elementary-abelian-subgroup-count",
+        "reason": "The proof of the invariants and Exercise 2 count the subgroups of C_p^3 by Gaussian binomials."
+      },
+      {
+        "id": "grp.pgroups.elementary-abelian-automorphisms",
+        "reason": "Exercise 13 identifies Aut(C_p^3) with GL_3(F_p)."
+      },
+      {
+        "id": "grp.pgroups.burnside-basis",
+        "reason": "Exercise 17 counts generating pairs of the Heisenberg group through its Frattini quotient."
+      },
+      {
+        "id": "grp.abelian.finite-structure",
+        "reason": "The second proof of the abelian case reads the three abelian groups off the partitions of 3."
+      },
+      {
+        "id": "grp.products.internal-direct-product",
+        "reason": "The first proof of the abelian case recognises C_(p^2) x C_p from two subgroups meeting trivially."
+      },
+      {
+        "id": "grp.products.semidirect-product",
+        "reason": "The definition of C_(p^2) x| C_p is an external semidirect product."
+      },
+      {
+        "id": "grp.products.internal-semidirect-product",
+        "reason": "The false statements about splitting and Exercises 4 and 14 recognise a group as a semidirect product of a normal subgroup and a subgroup meeting it trivially."
+      },
+      {
+        "id": "grp.homs.aut-of-cyclic",
+        "reason": "The definition of C_(p^2) x| C_p, Proofs A and B and Exercises 6 and 13 use that the automorphisms of C_(p^2) are the maps x -> x^r with r prime to p."
+      },
+      {
+        "id": "grp.homs.first-isomorphism",
+        "reason": "The theorem on the elements of order dividing p computes the order of a kernel from the order of the image."
+      },
+      {
+        "id": "grp.cosets.fermat-euler",
+        "reason": "Proofs A and B and Exercise 6 use r^p = r modulo p to get r = 1 modulo p from r^p = 1 modulo p^2."
+      },
+      {
+        "id": "grp.solvable.commutator",
+        "reason": "Commutators are [x, y] = x y x^-1 y^-1 throughout; both recognition theorems are stated with one."
+      },
+      {
+        "id": "grp.pgroups.subgroups-of-every-order",
+        "reason": "Exercise 4(b) takes a subgroup of order p^2 in a group of order p^3."
+      },
+      {
+        "id": "grp.products.semidirect-isomorphism-criterion",
+        "reason": "The false statement on the p - 1 semidirect products explains its failure by the criterion for two semidirect products of the same factors to be isomorphic."
+      },
+      {
+        "id": "grp.cosets.lagrange",
+        "reason": "Every proof limits the orders of subgroups and elements to powers of p dividing p^3."
+      },
+      {
+        "id": "grp.cosets.index-two-normal",
+        "reason": "The proof at p = 2 and Exercise 15(a) use that a subgroup of index 2 is normal."
+      },
+      {
+        "id": "grp.foundations.exponent-two-abelian",
+        "reason": "The proof at p = 2 uses that a group of exponent 2 is abelian, to find an element of order 4."
+      },
+      {
+        "id": "grp.foundations.order-of-power",
+        "reason": "The proof of the invariants and Proof A count elements of given order in a cyclic group, and Proofs A and B use that conjugation preserves the order of an element."
+      },
+      {
+        "id": "grp.foundations.subgroups-of-cyclic",
+        "reason": "The proof of the invariants and Exercise 4 use that a cyclic group has exactly one subgroup of each order dividing its order."
+      },
+      {
+        "id": "grp.zoo.heisenberg-p",
+        "reason": "The Heisenberg group of upper unitriangular 3 x 3 matrices over F_p is one of the five groups."
+      },
+      {
+        "id": "grp.zoo.d4",
+        "reason": "The proof at p = 2 identifies one of the two non-abelian groups of order 8 with D_4 through r and s."
+      },
+      {
+        "id": "grp.zoo.q8",
+        "reason": "The proof at p = 2 identifies the other with Q_8 through the matrices A and B."
+      },
+      {
+        "id": "grp.actions.orbit-counting",
+        "reason": "Exercise 17 counts commuting pairs as the order of the group times the number of classes."
+      },
+      {
+        "id": "grp.linear.order-of-gl",
+        "reason": "Exercises 7 and 13 use the order of GL_3(F_p)."
+      },
+      {
+        "id": "grp.sylow.sylow-of-gl",
+        "reason": "Exercise 7 uses that the unitriangular matrices form a Sylow p-subgroup of GL_3(F_p)."
+      },
+      {
+        "id": "grp.sylow.conjugacy",
+        "reason": "Exercise 7 uses that all Sylow p-subgroups are conjugate, hence isomorphic."
+      }
+    ],
+    "techniques": [
+      "tech.separate-existence-completeness-distinctness",
+      "tech.split-cases-by-largest-element-order",
+      "tech.split-off-an-element-of-maximal-order",
+      "tech.compute-with-central-commutators",
+      "tech.rewrite-to-a-normal-form",
+      "tech.take-an-outside-element-and-find-its-relations",
+      "tech.change-the-presentation",
+      "tech.expand-one-plus-nilpotent-binomially",
+      "tech.do-linear-algebra-over-fp",
+      "tech.distinguish-by-an-invariant",
+      "tech.count-elements-by-order",
+      "tech.recognise-a-product-from-inside",
+      "tech.rule-out-a-complement-by-element-orders",
+      "tech.pin-down-a-map-by-generator-images",
+      "tech.count-by-successive-choices",
+      "tech.realise-inside-a-concrete-group",
+      "tech.search-the-small-groups-first",
+      "tech.ask-what-the-proof-used",
+      "tech.tabulate-and-guess"
+    ],
+    "connections": [
+      {
+        "from": "grp.pgroups.order-p-cubed",
+        "rel": "uses",
+        "to": "grp.pgroups.non-abelian-order-p-cubed-shape",
+        "reason": "Proof A of the odd case takes from it that the commutator of two non-commuting elements is central; the invariants take Phi(G) = Z(G) of order p."
+      },
+      {
+        "from": "grp.pgroups.omega-of-order-p-cubed",
+        "rel": "uses",
+        "to": "grp.pgroups.p-th-power-map-class-two",
+        "reason": "The elements of order dividing p form the kernel of the p-th power map, which is a homomorphism only because p is odd."
+      },
+      {
+        "from": "grp.pgroups.abelian-order-p-cubed",
+        "rel": "specialises",
+        "to": "grp.abelian.finite-structure",
+        "reason": "The three abelian groups of order p^3 are the three partitions 3, 2 + 1, 1 + 1 + 1 of the exponent, and the proof by hand is the splitting step of the structure theorem done once."
+      },
+      {
+        "from": "grp.classification.order-8",
+        "rel": "specialises",
+        "to": "grp.pgroups.order-p-cubed",
+        "reason": "The five groups of order 8 are the case p = 2 of the theorem."
+      },
+      {
+        "from": "grp.pgroups.extraspecial-classification",
+        "rel": "generalises",
+        "to": "grp.pgroups.non-abelian-order-p-cubed-odd",
+        "reason": "A non-abelian group of order p^3 is extraspecial (Z = G' = Phi of order p), and the two extraspecial groups of order p^(1+2n) for odd p, told apart by exponent, are at n = 1 the two groups of this theorem."
+      },
+      {
+        "from": "grp.pgroups.non-abelian-order-p-cubed-odd.proof-extend-a-normal-subgroup-of-order-p-squared",
+        "rel": "same-idea-as",
+        "to": "grp.pgroups.cyclic-maximal-subgroup.proof-action-on-the-cyclic-subgroup",
+        "reason": "Both take a cyclic subgroup of index p, write the action of an outside element on it as x -> x^r, cut r down by r^p = 1, and then adjust the outside element to make its p-th power small."
+      },
+      {
+        "from": "grp.pgroups.false-order-statistics-determine-p-cubed",
+        "rel": "contrasts-with",
+        "to": "grp.pgroups.order-p-squared-classification",
+        "reason": "At order p^2 the number of elements of order p decides the group; at order p^3 it no longer does."
+      },
+      {
+        "from": "grp.nilpotent.eg-order-p-cubed",
+        "rel": "uses",
+        "to": "grp.pgroups.order-p-cubed",
+        "reason": "The example reads the nilpotency class of each group of order p^3 off this list."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/order_p_cubed.py"
+      ],
+      "attack": {
+        "date": "2026-12-05",
+        "objections": 11,
+        "open": 0,
+        "note": "one round: round 1 read the whole lesson"
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 117,
+      "last": 125,
+      "text": "# The groups of order p³\n\nThroughout, $p$ is a prime and groups are written multiplicatively with identity $e$. Commutators are $[x, y] = x y x^{-1} y^{-1}$ ([[grp.solvable.commutator]]), so that $xy = [x, y]\\, yx$ and $[y, x] = [x, y]^{-1}$. $Z(G)$ is the centre, $G'$ the derived subgroup, $\\Phi(G)$ the Frattini subgroup. The *exponent* of a finite group is the least common multiple of the orders of its elements; an isomorphism carries elements to elements of the same order, so the exponent, the number of elements of each order, the number of subgroups of each order and commutativity are all preserved by isomorphisms.\n\nElements of the Heisenberg group are written as in the earlier lessons of this cluster: $(a, b, c)$ is the $3 \\times 3$ upper triangular matrix with ones on the diagonal, $a$ in place $(1,2)$, $b$ in place $(2,3)$ and $c$ in place $(1,3)$.\n\n## Two cases first"
+    },
+    {
+      "first": 160,
+      "last": 161,
+      "text": "## Statements"
+    },
+    {
+      "first": 240,
+      "last": 241,
+      "text": "## Proofs"
+    },
+    {
+      "first": 452,
+      "last": 453,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 542,
+      "last": 543,
+      "text": "## Exercises"
+    },
+    {
+      "first": 927,
+      "last": 999,
+      "text": "## Techniques in this lesson\n\n**[[tech.separate-existence-completeness-distinctness]]: split a classification into three claims.** Used in [[grp.pgroups.order-p-cubed.proof-distinct-by-exponent-and-commutativity]]. Where else: [[grp.pgroups.order-p-squared-classification]]; [[grp.pgroups.extraspecial-classification]]; [[grp.classification.order-8]].\n\n**[[tech.split-cases-by-largest-element-order]]: divide by the exponent.** Used in the first proof of the abelian case (exponent $p^3$, $p^2$, $p$), in Proof A of the odd case (exponent $p$ or $p^2$, read off the kernel of the $p$-th power map) and in the proof at $p = 2$ (no element of order $8$, not all of order $2$). Where else: [[grp.pgroups.order-p-squared-classification.proof-split-by-largest-element-order]]; [[grp.pgroups.order-16-list.proof-outline-by-largest-element-order]].\n\n**[[tech.split-off-an-element-of-maximal-order]]: an element of largest order has a complement.** Used in the first proof of the abelian case, with the correction $c = b a^{-j}$. Where else: the proof of [[grp.abelian.finite-structure]]; [[grp.pgroups.elementary-abelian-classification.proof-split-off-a-cyclic-factor]].\n\n**[[tech.compute-with-central-commutators]]: when commutators are central, move them to the end.** Used in the proof of [[grp.pgroups.heisenberg-recognition]] ($y^b x^a = z^{-ab} x^a y^b$), and behind Proof A of the odd case through the $p$-th power map; the flaw of Exercise 8 is a misuse of it. Where else: [[grp.pgroups.class-two-identities]]; [[grp.pgroups.extraspecial-symplectic-form]].\n\n**[[tech.rewrite-to-a-normal-form]]: push every word into a fixed shape and count.** Used in both recognition theorems ($x^a y^b z^c$ and $x^a y^b$), in the proof at $p = 2$ and in Exercise 15(b). Where else: [[grp.free.heisenberg-presentation]]; [[grp.pgroups.cyclic-maximal-subgroup]].\n\n**[[tech.take-an-outside-element-and-find-its-relations]]: pick an element outside a cyclic normal subgroup and pin down its action and its power.** Used in Proof A (the element $y_0$), in Case 1 of Proof B (the element $b$), in the proof at $p = 2$, and in Exercises 9 and 15. Where else: [[grp.pgroups.cyclic-maximal-subgroup.proof-action-on-the-cyclic-subgroup]]; [[grp.classification.order-2p]].\n\n**[[tech.change-the-presentation]]: replace a generator by another one that generates the same subgroup.** Used in Proof A ($y = y_0^m$), in Case 1 of Proof B ($b_1 = b^m$), in Exercise 6 ($y' = y^m$) and in the witness of [[grp.pgroups.false-p-minus-1-modular-groups]]. Where else: [[grp.sylow.order-pq]], where the generator $b$ is replaced by $b^k$; [[grp.zoo.dn]], where $r, s$ are replaced by the two reflections $s, sr$.\n\n**[[tech.expand-one-plus-nilpotent-binomially]]: expand $(1 + N)^k$ when $N$ is nilpotent or divisible by $p$.** Used in the pair and Exercise 3 ($(I + N)^p$ with $N^3 = 0$), in the definition ($(1 + p)^p \\equiv 1 \\pmod{p^2}$), in Proofs A and B ($(1 + kp)^m \\equiv 1 + mkp$) and in Exercise 6. Where else: [[grp.pgroups.units-mod-prime-power.proof-binomial-expansion-of-1-plus-p]]; [[grp.linear.false-unitriangular-has-exponent-p]].\n\n**[[tech.do-linear-algebra-over-fp]]: treat an elementary abelian group as a vector space.** Used in Case 2 of Proof B (the shear) and in the second count of Exercise 17. Where else: [[grp.pgroups.burnside-basis]]; [[grp.pgroups.extraspecial-symplectic-form]].\n\n**[[tech.distinguish-by-an-invariant]]: compute something every isomorphism preserves.** Used in every distinctness argument (commutativity, exponent, number of involutions), in the false statement on order statistics and in Exercises 5 and 12. Where else: [[grp.pgroups.order-p-squared-classification.proof-distinct-by-elements-of-order-p]]; [[grp.pgroups.extraspecial-classification]].\n\n**[[tech.count-elements-by-order]]: sort the elements by order.** Used in the proof of the invariants and in Exercises 1, 2, 10 and 11. Where else: [[grp.pgroups.subgroups-of-order-p-squared-group.proof-count-elements-of-order-p]]; [[grp.pgroups.order-16-invariants]].\n\n**[[tech.recognise-a-product-from-inside]]: a normal subgroup and a subgroup meeting it only in $e$, with product $G$.** Used in the first proof of the abelian case, in the false statement on odd analogues of $Q_8$ and in Exercise 14. Where else: [[grp.pgroups.order-p-squared.proof-two-normal-subgroups-of-order-p]]; [[grp.products.internal-semidirect-product]].\n\n**[[tech.rule-out-a-complement-by-element-orders]]: no complement when the needed elements already lie in the normal subgroup.** Used in [[grp.pgroups.false-q8-is-split]]. Where else: [[grp.pgroups.false-order-16-all-split]]; [[grp.products.complement]].\n\n**[[tech.pin-down-a-map-by-generator-images]] and [[tech.count-by-successive-choices]]: count automorphisms by the images of generators.** Used in Exercises 13 and 17. Where else: [[grp.pgroups.aut-of-small-p-groups]]; [[grp.pgroups.elementary-abelian-automorphisms.proof-columns-form-a-basis]].\n\n**[[tech.realise-inside-a-concrete-group]]: model a group by matrices or affine maps.** Used in Exercise 7 (affine maps and $2 \\times 2$ matrices over $\\mathbb{Z}/p^2$, unitriangular $3 \\times 3$ matrices). Where else: [[grp.nilpotent.eg-order-p-cubed]]; [[grp.zoo.q8]].\n\n**[[tech.search-the-small-groups-first]].** Used in Exercise 4(a), where the cyclic group is the witness. Where else: [[grp.pgroups.false-q8-is-split]]; [[grp.pgroups.false-shape-determines-group]].\n\n**[[tech.ask-what-the-proof-used]].** Used in Exercise 8, which locates the use of \"$p$ odd\". Where else: [[grp.pgroups.false-heisenberg-exponent-p-for-all-p]]; [[grp.pgroups.false-omega-subgroup-beyond-order-p-cubed]].\n\n**[[tech.tabulate-and-guess]].** Used in Exercise 16. Where else: [[grp.pgroups.eg-groups-of-order-27]]; [[grp.pgroups.order-16-invariants]].\n\nExercise 18 uses none of these techniques, and Exercise 4(b) combines two theorems without one; each says so in its solution.\n\n## Connections\n\n- **What the classification uses.** For the abelian groups, only the splitting step of the structure theorem ([[grp.abelian.finite-structure]]), done once by hand. For the non-abelian groups with $p$ odd, Proof A uses the lesson on class two: that commutators are central ([[grp.pgroups.non-abelian-order-p-cubed-shape]]) and that the $p$-th power map is a homomorphism ([[grp.pgroups.p-th-power-map-class-two]]); Proof B uses, besides the two recognition theorems and arithmetic modulo $p^2$ (the automorphisms of $C_{p^2}$, [[grp.homs.aut-of-cyclic]], and Fermat's theorem, [[grp.cosets.fermat-euler]]), only that maximal subgroups are normal of index $p$ ([[grp.pgroups.maximal-subgroups]]), that groups of order $p^2$ are abelian and are $C_{p^2}$ or $C_p \\times C_p$ ([[grp.pgroups.order-p-squared]], [[grp.pgroups.order-p-squared-classification]]), and linear algebra over $\\mathbb{F}_p$ ([[grp.pgroups.elementary-abelian]]). Both end in one of two recognition theorems, which identify a group by the relations of two generators and a normal form.\n- **What it specialises to and what generalises it.** The case $p = 2$ is the list of groups of order $8$ ([[grp.classification.order-8]]). The non-abelian groups of order $p^3$ are the extraspecial groups of the smallest order, and the classification of extraspecial groups ([[grp.pgroups.extraspecial-classification]]) generalises the odd case: two groups of each order $p^{1+2n}$, told apart by exponent. The groups with a cyclic subgroup of index $p$ ([[grp.pgroups.cyclic-maximal-subgroup]]) generalise $C_{p^2} \\rtimes C_p$ (as $M_{p^n}$) and the pair $D_4$, $Q_8$ (as the dihedral and generalised quaternion groups); Proof B of the odd case is the first instance of that theorem's proof.\n- **What uses it.** The nilpotency class of each group of order $p^3$ ([[grp.nilpotent.eg-order-p-cubed]]); the outline of the groups of order $16$ ([[grp.pgroups.order-16-list]]); the unitriangular groups ([[grp.linear.unitriangular-group]]), whose $3 \\times 3$ case is $H_p$.\n- **What it is easily confused with.** Equal numbers of elements of each order do not make two groups of order $p^3$ isomorphic ([[grp.pgroups.false-order-statistics-determine-p-cubed]]), though they do at orders $p^2$ and $8$. The unitriangular group has exponent $p$ only for odd $p$ ([[grp.pgroups.false-heisenberg-exponent-p-for-all-p]]). $Q_8$ has no analogue for odd $p$ ([[grp.pgroups.false-odd-analogue-of-q8]]), and the $p - 1$ semidirect products $C_{p^2} \\rtimes C_p$ are one group ([[grp.pgroups.false-p-minus-1-modular-groups]]). The elements of order dividing $p$ form a subgroup in every group of order $p^3$ for odd $p$, but not always at $p = 2$ ($D_4$) and not always at order $p^4$ ([[grp.pgroups.false-omega-subgroup-beyond-order-p-cubed]]).\n- No connection was looked for outside group theory.\n\n## Check record\n\n**Attack, round 1 (2026-12-05).** A second agent, given only the text, examined all 46 units, which are now marked `attacked`, together with the front matter, the Techniques section, the Connections and this Check record. It re-derived every proof step by step: the abelian case both ways, both recognition theorems, the theorem on the elements of order dividing $p$, Proofs A and B of the odd case in every sub-case (including $T^2 = 0$ and $1 + r + \\cdots + r^{p-1} \\equiv p \\pmod{p^2}$), the proof at $p = 2$, the assembly of the theorem and the proof of the invariants. Its own brute force confirmed the classification for $p = 2, 3, 5$ (every cyclic extension of $C_{p^2}$ or $C_p \\times C_p$ by $C_p$ is isomorphic to exactly one of the five groups), that the five are pairwise non-isomorphic, that $H_2 \\cong C_4 \\rtimes C_2 \\cong D_4$, both tables of invariants, the examples of orders $8$, $27$ and $125$, and the concrete claims of the pair and of Exercises 3(b), 4, 6, 7, 8, 11, 13, 16(a) and 17, of $M_{16}$ against $C_8 \\times C_2$, of $C_3 \\wr C_3$ and of the exponent of the unitriangular group of degree $4$ over $\\mathbb{F}_3$. It found no error and no gap. It raised eleven objections, about wording, notation, citations and the scope of the script; none is open and no unit is disputed.\n\n1. `grp.pgroups.order-p-cubed.proof-distinct-by-exponent-and-commutativity`, the paragraph comparing the two proofs (unclear): \"for odd $p$ the outside element need not invert anything\" understates the fact. Fixed: the paragraph now says that for odd $p$ no element of a $p$-group inverts a non-identity element, and proves it (conjugating $p^k$ times, an odd number, gives $x = x^{-1}$, so $x^2 = e$ and $x = e$).\n2. `grp.pgroups.order-p-cubed.proof-case-p-equals-2-by-an-element-of-order-4` (nit): the letter $k$ was both the exponent in $b^2 = a^k$ and a free exponent in the product rule. Fixed: the free exponent is now $u$.\n3. The same unit (nit): it is a proof of the main theorem but proves only the part for $p = 2$, and did not say so at the start. Fixed: a sentence after the idea says that it covers the non-abelian groups of order $8$ and that the abelian ones come from [[grp.pgroups.abelian-order-p-cubed]].\n4. `grp.pgroups.pair-unitriangular-over-f3-and-f2` (nit): $a$ and $b$ were first matrix entries and then two elements of the group. Fixed: the elements are now $u = (1, 1, 0)$ and $v = (1, 0, 0)$, here and in [[grp.pgroups.eg-recipes-coincide-at-p-equals-2]], which refers to them; the pair also says that $u$ and $v$ play the parts of $r$ and $s$.\n5. `grp.pgroups.false-odd-analogue-of-q8` (unclear): it ended \"the statement is true only at $p = 2$\", though the statement begins \"for odd $p$\". Fixed: \"the analogous statement at $p = 2$ is true, with $Q_8$; for odd $p$ it is false\".\n6. `grp.pgroups.false-omega-subgroup-beyond-order-p-cubed` (nit): \"groups of order $p^3$ are covered by the theorem\", but the theorem covers only the non-abelian ones. Fixed: the abelian ones (and the groups of order $p$ and $p^2$) are covered by [[grp.pgroups.omega-and-p-th-powers]], the non-abelian ones by [[grp.pgroups.omega-of-order-p-cubed]].\n7. `x.grp.pgroups.order-p-cubed.16`, part (c) (nit): it asks for a characterisation but the solution proved one direction. Fixed: the claim is now \"if and only if\", with the converse that $H_p = \\langle X, Y \\rangle$ with $X$, $Y$ of order $p$ (in $D_4$, for instance $s$ and $sr$). The script now asserts that $H_p = \\langle X, Y \\rangle$ for $p = 2, 3, 5$, and that among the five groups only $H_p$ is generated by two elements of order $p$, for $p = 2, 3$.\n8. Front matter `assumes` (nit): several reasons did not match the Uses lines. Fixed: [[grp.pgroups.order-p-squared]] now names the recognition theorem for $H_p$ only, Proofs A and B and Exercises 4(b) and 16(b); [[grp.pgroups.non-abelian-order-p-cubed-shape]] no longer names Exercise 2, and names step 1 of Exercise 8, the example of order $27$ and Exercise 17; [[grp.pgroups.centraliser-sandwich]] adds Proof A and Exercise 2; [[grp.pgroups.maximal-subgroups]] adds Exercise 14; [[grp.cosets.index-two-normal]] adds Exercise 15(a).\n9. Techniques section, [[tech.change-the-presentation]] (nit): the entry gave $y = y_0^m$ for Proof B, where the change is $b_1 = b^m$, and its \"Where else\" named a unit of this lesson. Fixed: Proof A, Case 1 of Proof B, Exercise 6 and the witness of [[grp.pgroups.false-p-minus-1-modular-groups]] are listed as uses with their substitutions, and \"Where else\" now names [[grp.sylow.order-pq]] and [[grp.zoo.dn]].\n10. Connections (nit): the first bullet said Proof B uses \"only\" three things, leaving out the recognition theorems, the classification of groups of order $p^2$, the automorphisms of $C_{p^2}$ and Fermat's theorem; the last bullet's \"not at $p = 2$ and not at order $p^4$\" read as \"never\". Fixed: the first bullet now lists all of these; the last says \"not always at $p = 2$ ($D_4$) and not always at order $p^4$\".\n11. This Check record (suggestion): completeness of the classification was checked by no script for any $p$. Fixed: the script now checks it for $p = 2, 3, 5$, as described under **Script** below, and the main theorem's `script` mark now covers completeness for those three primes; for other $p$ it rests on the proofs.\n\n**Script.** `checks/order_p_cubed.py` builds every group as a set of elements with an explicit multiplication (and checks associativity where the group is small) and prints one line per unit. A general proof is not a concrete claim; for a claim about a family indexed by $p$, the script asserts the members listed below and the rest rests on the proof, and that is what `script` means on such a unit. Checks of a general theorem on sample groups are instances and are listed separately.\n\n- Units marked `script`, with the members asserted: the pair ($p = 3$ and $p = 2$, including the explicit isomorphism with $D_4$); the definition (that $1 + p$ has order $p$ modulo $p^2$ and the solutions of $r^p \\equiv 1$ are $1 + kp$, for $p = 2, 3, 5, 7, 11$; the formulas for $X^a Y^b Z^c$, $[X, Y]$ and the centre, and the generators of $C_{p^2} \\rtimes C_p$, for $p = 2, 3, 5$; the rules for $r, s$ in $D_4$ and for $A, B$ in $Q_8$, as matrices); the main theorem's concrete claims (orders, commutativity, exponents, involutions) and its completeness, both for $p = 2, 3, 5$ (see the paragraph on completeness below); the table of invariants for $p = 3, 5$ and the table for $p = 2$; the examples of order $27$ and order $8$ and the coincidence of the recipes at $p = 2$; the witnesses of all six false statements (for the order statistics and for splitting, $p = 3, 5$; for the $p - 1$ groups, the isomorphisms for $p = 3, 5$ and every $k$; the wreath product of order $81$); and Exercises 1 to 18: element and subgroup counts for orders $8$, $27$, $125$; the element orders of $H_2$; the chain of subgroups of $C_{p^3}$ and the abelian subgroups of index $p$ ($p = 2, 3, 5$); the congruences of Exercises 6 and 9 ($p = 3, 5, 7$); the affine and matrix models and the $p$-part of $\\lvert GL_3(\\mathbb{F}_p) \\rvert$ ($p = 2, 3$); the flawed step of Exercise 8 in $D_4$; automorphism counts by brute force ($\\lvert \\operatorname{Aut}(C_{p^2} \\times C_p) \\rvert$ for $p = 2, 3$, and that $\\operatorname{Aut}(C_4 \\times C_2)$ is non-abelian with five involutions, hence $D_4$, $\\lvert GL_3(\\mathbb{F}_p) \\rvert$ for $p = 2, 3$, $\\lvert \\operatorname{Aut}(H_3) \\rvert = 432$, and $8$ automorphisms against $24$ non-commuting pairs in $D_4$); the shear in $H_p$ ($p = 2, 3, 5$); the squares in $D_4$ and $Q_8$; the subgroups generated by elements of order $p$ ($p = 2, 3, 5$), that $H_p = \\langle X, Y \\rangle$ ($p = 2, 3, 5$) and that no other of the five groups is generated by two elements of order $p$ ($p = 2, 3$), the subgroup $H_3$ of $C_3 \\times H_3$, and the abelian subgroups of order $8$ of $M_{16}$.\n- Instances only, which do not earn the mark: the two recognition theorems (all admissible pairs in the models, $p = 2, 3, 5$, and for $p = 5$ a sample of pairs); the splitting step of the abelian case in $C_{p^2} \\times C_p$ ($p = 2, 3, 5$); the theorem on the elements of order dividing $p$ in $H_p$ and $C_{p^2} \\rtimes C_p$ ($p = 3, 5$); Proof B, Case 1, followed for every outside element of $C_{p^2} \\rtimes C_p$ ($p = 3, 5$).\n\n*Completeness for $p = 2, 3, 5$.* Every group $G$ of order $p^3$ is built from data $(N, \\varphi, n_0)$ of the following kind. $G$ has a subgroup $N$ of order $p^2$ ([[grp.pgroups.subgroups-of-every-order]]); it has index $p$, so it is normal ([[grp.pgroups.maximal-subgroups]]), and it is abelian ([[grp.pgroups.order-p-squared]]), isomorphic to $\\mathbb{Z}/p^2$ or to $\\mathbb{F}_p^2$ ([[grp.pgroups.order-p-squared-classification]]). Choose $b \\notin N$. Since $G/N$ has order $p$ and $bN \\ne N$, the cosets are $N, bN, \\ldots, b^{p-1}N$, so every element is $m b^j$ for exactly one $m \\in N$ and $0 \\le j < p$. Conjugation by $b$ restricts to an automorphism $\\varphi$ of $N$; $n_0 = b^p$ lies in $N$; $\\varphi(n_0) = b\\, b^p\\, b^{-1} = n_0$; and $\\varphi^p$ is conjugation by $n_0$, which is the identity on the abelian group $N$. Then $(m b^i)(m' b^j) = m \\varphi^i(m') b^{i + j}$, and $b^{i+j} = n_0 b^{i + j - p}$ when $i + j \\ge p$. So $G$ is isomorphic to the structure on the pairs $(m, j)$ given by these data, after $N$ is identified with $\\mathbb{Z}/p^2$ (where $\\varphi$ is multiplication by a unit, [[grp.homs.aut-of-cyclic]]) or with $\\mathbb{F}_p^2$ (where $\\varphi$ is an invertible matrix). The script lists every datum: $\\varphi$ with $\\varphi^p = 1$ and $n_0$ fixed by $\\varphi$, in both cases, which gives $16$, $48$ and $190$ data for $p = 2, 3, 5$. For each it builds the structure, finds one of the five groups with the same commutativity and the same numbers of elements of each order (the five differ in these, which the script also asserts), and finds an explicit bijection from that group onto the structure that respects every product. Such a bijection carries a group law onto the structure, so each structure is a group (associativity is also checked directly for $p = 2, 3$), isomorphic to exactly one of the five. With the argument of this paragraph, this checks that every group of order $p^3$ is one of the five for $p = 2, 3, 5$. The argument itself, and every other prime, rest on the proofs. The whole script runs in about half a minute.\n\nThe recognition theorems, the odd case, the abelian case and the theorem on elements of order dividing $p$ are marked `attacked` only: they are general statements, and the script checks them only on instances. The main theorem is marked `script` for its concrete claims about the five listed groups (orders, commutativity, exponents, involutions, for $p = 2, 3, 5$) and for its completeness at $p = 2, 3, 5$, checked as just described; for every other prime its completeness rests on the proofs alone."
+    }
+  ],
+  "units": [
+    "grp.pgroups.pair-unitriangular-over-f3-and-f2",
+    "grp.pgroups.order-p-cubed-models",
+    "grp.pgroups.order-p-cubed",
+    "grp.pgroups.abelian-order-p-cubed",
+    "grp.pgroups.heisenberg-recognition",
+    "grp.pgroups.c-p-squared-by-c-p-recognition",
+    "grp.pgroups.omega-of-order-p-cubed",
+    "grp.pgroups.non-abelian-order-p-cubed-odd",
+    "grp.pgroups.order-p-cubed-invariants",
+    "grp.pgroups.abelian-order-p-cubed.proof-split-off-an-element-of-largest-order",
+    "grp.pgroups.abelian-order-p-cubed.proof-partitions-of-three",
+    "grp.pgroups.heisenberg-recognition.proof-normal-form",
+    "grp.pgroups.c-p-squared-by-c-p-recognition.proof-normal-form",
+    "grp.pgroups.omega-of-order-p-cubed.proof-kernel-of-a-homomorphism-into-the-centre",
+    "grp.pgroups.non-abelian-order-p-cubed-odd.proof-kernel-of-the-p-th-power-map",
+    "grp.pgroups.non-abelian-order-p-cubed-odd.proof-extend-a-normal-subgroup-of-order-p-squared",
+    "grp.pgroups.order-p-cubed.proof-case-p-equals-2-by-an-element-of-order-4",
+    "grp.pgroups.order-p-cubed.proof-distinct-by-exponent-and-commutativity",
+    "grp.pgroups.order-p-cubed-invariants.proof-count-in-each-model",
+    "grp.pgroups.eg-groups-of-order-27",
+    "grp.pgroups.eg-groups-of-order-8",
+    "grp.pgroups.eg-recipes-coincide-at-p-equals-2",
+    "grp.pgroups.false-heisenberg-exponent-p-for-all-p",
+    "grp.pgroups.false-order-statistics-determine-p-cubed",
+    "grp.pgroups.false-q8-is-split",
+    "grp.pgroups.false-odd-analogue-of-q8",
+    "grp.pgroups.false-p-minus-1-modular-groups",
+    "grp.pgroups.false-omega-subgroup-beyond-order-p-cubed",
+    "x.grp.pgroups.order-p-cubed.01",
+    "x.grp.pgroups.order-p-cubed.02",
+    "x.grp.pgroups.order-p-cubed.03",
+    "x.grp.pgroups.order-p-cubed.04",
+    "x.grp.pgroups.order-p-cubed.05",
+    "x.grp.pgroups.order-p-cubed.06",
+    "x.grp.pgroups.order-p-cubed.07",
+    "x.grp.pgroups.order-p-cubed.08",
+    "x.grp.pgroups.order-p-cubed.09",
+    "x.grp.pgroups.order-p-cubed.10",
+    "x.grp.pgroups.order-p-cubed.11",
+    "x.grp.pgroups.order-p-cubed.12",
+    "x.grp.pgroups.order-p-cubed.13",
+    "x.grp.pgroups.order-p-cubed.14",
+    "x.grp.pgroups.order-p-cubed.15",
+    "x.grp.pgroups.order-p-cubed.16",
+    "x.grp.pgroups.order-p-cubed.17",
+    "x.grp.pgroups.order-p-cubed.18"
+  ]
+}

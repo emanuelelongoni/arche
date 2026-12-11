@@ -1,0 +1,25 @@
+id: x.grp.permutations.cycles.09
+kind: problem
+cluster: permutations
+status: draft
+body: |-
+  The lines below, put in the right order, prove by strong induction on the number of points that $\sigma$ moves that *every permutation $\sigma$ of a finite set $X$ is a product of pairwise disjoint cycles whose supports lie in $\operatorname{supp}(\sigma)$.* Two lines do not belong to the proof. Give the order and name the two lines that do not belong.
+
+  - **A.** Then $\sigma = c\rho$. The support $A$ of $c$ is disjoint from $\operatorname{supp}(\rho)$, which contains the supports of the cycles found for $\rho$; so $c\rho$ is a product of pairwise disjoint cycles with supports in $\operatorname{supp}(\sigma)$.
+  - **B.** If $\sigma$ moves no point, then $\sigma = e$, the empty product.
+  - **C.** Next take $y \notin A$. Since $\sigma$ maps $A$ onto $A$ and is injective, $\sigma(y) \notin A$, so $c^{-1}$ fixes $\sigma(y)$ and $\rho(y) = \sigma(y)$. With the line before, $\operatorname{supp}(\rho) = \operatorname{supp}(\sigma) \setminus A$.
+  - **D.** Otherwise choose a point $a$ moved by $\sigma$. The points $a, \sigma(a), \sigma^2(a), \dots$ lie in the finite set $X$, so two coincide, $\sigma^i(a) = \sigma^j(a)$ with $i < j$, and applying $\sigma^{-i}$ gives $\sigma^{j-i}(a) = a$. Let $m \ge 1$ be least with $\sigma^m(a) = a$. Then $a, \sigma(a), \dots, \sigma^{m-1}(a)$ are distinct, since $\sigma^i(a) = \sigma^j(a)$ with $0 \le i < j \le m - 1$ would give $\sigma^{j-i}(a) = a$ with $0 < j - i < m$; and $m \ge 2$ because $\sigma(a) \ne a$.
+  - **E.** Let $A$ be the set of these $m$ points, let $c = (a\,\ \sigma(a)\,\ \dots\,\ \sigma^{m-1}(a))$, and put $\rho = c^{-1}\sigma$. As $\sigma(\sigma^i(a)) = \sigma^{i+1}(a)$ and $\sigma^m(a) = a$, $\sigma$ maps $A$ into $A$, hence onto $A$, being injective on the finite set $A$. Each point of $A$ is sent to the next point of the list, which is a different point because $m \ge 2$; so $A \subseteq \operatorname{supp}(\sigma)$.
+  - **F.** For $0 \le i \le m - 1$, $\rho(\sigma^i(a)) = c^{-1}(\sigma^{i+1}(a)) = \sigma^i(a)$. So $\rho$ fixes every point of $A$.
+  - **G.** The set $\operatorname{supp}(\rho)$ has fewer points than $\operatorname{supp}(\sigma)$, since $A$ is a non-empty subset of $\operatorname{supp}(\sigma)$. By the induction hypothesis, $\rho$ is a product of pairwise disjoint cycles with supports in $\operatorname{supp}(\rho)$.
+  - **H.** Every point of $X$ lies in $A$, since applying $\sigma$ repeatedly to $a$ reaches every point.
+  - **I.** So $\rho$ moves every point that $\sigma$ moves, except $a$.
+source:
+  path: lessons/groups/permutations/01-cycles.md
+  first: 681
+  last: 708
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

@@ -1,0 +1,35 @@
+id: x.grp.permutations.sign.17.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  (a) $(1\,2)$ fixes the subset $\lbrace 1, 2 \rbrace$ and every subset containing neither $1$ nor $2$. It swaps $\lbrace 1, x \rbrace$ with $\lbrace 2, x \rbrace$ for each of the $n - 2$ points $x \ge 3$. So $(1\,2)^{(2)}$ is a product of $n - 2$ disjoint transpositions, with $1 + (n-2)(n-3)/2$ fixed subsets, and its sign is $(-1)^{n-2} = (-1)^n$.
+
+  (b) and (c). The rule is an action, $(\sigma\tau) \cdot A = \sigma \cdot (\tau \cdot A)$, so $\sigma \mapsto \sigma^{(2)}$ is a homomorphism from $S_n$ to the group of permutations of the two-element subsets, and composing with the sign of that group, a homomorphism by [[grp.permutations.sign-on-a-finite-set]], gives a homomorphism $\chi : S_n \to \lbrace 1, -1 \rbrace$, $\chi(\sigma) = \operatorname{sgn}(\sigma^{(2)})$. By [[grp.permutations.sign-is-unique]], $\chi$ is trivial or equal to $\operatorname{sgn}$, according to its value on $(1\,2)$, which is $(-1)^n$ by (a). So
+
+  $$\operatorname{sgn}(\sigma^{(2)}) = \operatorname{sgn}(\sigma)^{n} ,$$
+
+  and $\sigma^{(2)}$ is even for every $\sigma$ exactly when $n$ is even. For $n = 3$ the three two-element subsets are the complements of the three points, and indeed $\sigma^{(2)}$ has the same sign as $\sigma$.
+
+  (d) For $1 \le k \le n - 1$, $(1\,2)$ swaps the $k$-subsets containing exactly one of $1, 2$ in pairs, $\lbrace 1 \rbrace \cup B \leftrightarrow \lbrace 2 \rbrace \cup B$ with $B$ a $(k-1)$-subset of $\lbrace 3, \dots, n \rbrace$, and fixes the others. That is $\binom{n-2}{k-1}$ transpositions, so the same argument gives $\operatorname{sgn}(\sigma^{(k)}) = \operatorname{sgn}(\sigma)^{\binom{n-2}{k-1}}$. For example, $S_6$ acts on the twenty $3$-subsets by permutations of sign $\operatorname{sgn}(\sigma)^{6}$, all even.
+
+  *What else a reader might find.* The pattern of which $\binom{n-2}{k-1}$ are odd follows Lucas's theorem on binomial coefficients modulo $2$; and the sign of the induced permutation of ordered pairs can be found the same way.
+source:
+  path: lessons/groups/permutations/05-sign.md
+  first: 931
+  last: 959
+solves: x.grp.permutations.sign.17
+techniques:
+- atom: tech.pin-down-a-map-by-generator-images
+  citation: '[[tech.pin-down-a-map-by-generator-images]].'
+references:
+- grp.permutations.order-twice-odd
+- grp.permutations.sign-is-unique
+- grp.permutations.sign-on-a-finite-set
+- tech.pin-down-a-map-by-generator-images
+annotations:
+  technique_note:
+  - '[[tech.pin-down-a-map-by-generator-images]].'
+  related_uses:
+  - '[[grp.permutations.sign-is-unique]], from which the step is taken; Exercise 21, where the sign of
+    a whole family of permutations is fixed by its value on one generator; [[grp.permutations.order-twice-odd]].'

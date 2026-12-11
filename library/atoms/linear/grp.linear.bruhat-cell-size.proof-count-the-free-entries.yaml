@@ -1,0 +1,25 @@
+id: grp.linear.bruhat-cell-size.proof-count-the-free-entries
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof B of statement 2: count the free entries of the normal form.**
+
+  *Idea.* Each element of the cell is $u\,P_w\,b$ in exactly one way with $u \in U_w$, so the cell has as many elements as there are pairs $(u, b)$.
+
+  By statement 2 of [[grp.linear.bruhat-normal-form]], $(u, b) \mapsto u\,P_w\,b$ is a bijection from $U_w \times B$ to $BP_wB$. By statement 1 of the same theorem $|U_w| = q^{\ell(w)}$. So $|BP_wB| = q^{\ell(w)}\,|B|$. $\blacksquare$
+source:
+  path: lessons/groups/linear/08-borel-and-bruhat.md
+  first: 539
+  last: 550
+cited_uses:
+- atom: grp.linear.bruhat-normal-form
+  citation: '[[grp.linear.bruhat-normal-form]].'
+legacy_target: grp.linear.bruhat-cell-size
+references:
+- grp.linear.bruhat-normal-form
+annotations:
+  uses_note:
+  - '[[grp.linear.bruhat-normal-form]].'
+  packaging:
+  - Direct.

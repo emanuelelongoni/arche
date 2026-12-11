@@ -1,0 +1,48 @@
+id: x.grp.sylow.sylow-subgroups.18.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  By [[grp.sylow.p-core]], $O_p(X)$ is the largest normal $p$-subgroup of a finite group $X$ and the intersection of all its Sylow $p$-subgroups.
+
+  (a) *$O_p(G) \cap N \le O_p(N)$.* The intersection of two normal subgroups of $G$ is normal in $G$, hence in $N$; it lies in the $p$-group $O_p(G)$, so it is a $p$-subgroup. It is therefore a normal $p$-subgroup of $N$, contained in the largest one, $O_p(N)$.
+
+  *$O_p(N) \le O_p(G) \cap N$.* Let $\varphi$ be any automorphism of $N$. By [[grp.sylow.first-facts]] (b) applied in $N$, $\varphi$ sends each Sylow $p$-subgroup of $N$ to one; it is injective on subgroups, so it permutes $\mathrm{Syl}_p(N)$, and therefore sends their intersection $O_p(N)$ to itself. For $g \in G$, conjugation by $g$ maps $N$ onto $N$ because $N$ is normal, so it restricts to an automorphism of $N$; hence $g\,O_p(N)\,g^{-1} = O_p(N)$. So $O_p(N)$ is a normal $p$-subgroup of $G$, contained in $O_p(G)$, and also in $N$.
+
+  (b) Write $O = O_p(G)$. Let $\bar K$ be a normal $p$-subgroup of $G/O$. By the correspondence theorem, $\bar K = K/O$ for a subgroup $K$ of $G$ containing $O$, and $K$ is normal in $G$ because $\bar K$ is normal in $G/O$. By Lagrange's theorem $|K| = |O| \cdot |K/O|$, a product of two powers of $p$, so $K$ is a normal $p$-subgroup of $G$. Then $K \le O$, so $K = O$ and $\bar K$ is trivial. Hence the largest normal $p$-subgroup of $G/O$ is trivial.
+source:
+  path: lessons/groups/sylow/01-sylow-subgroups.md
+  first: 726
+  last: 748
+solves: x.grp.sylow.sylow-subgroups.18
+techniques:
+- atom: tech.combine-all-conjugates
+  citation: '[[tech.pass-through-a-characteristic-subgroup]] and [[tech.combine-all-conjugates]] in (a):
+    $O_p(N)$ is an intersection of a family that every automorphism of $N$ permutes, so it is characteristic
+    in $N$ and normal in $G$. [[tech.lift-from-a-quotient]] in (b).'
+- atom: tech.lift-from-a-quotient
+  citation: '[[tech.pass-through-a-characteristic-subgroup]] and [[tech.combine-all-conjugates]] in (a):
+    $O_p(N)$ is an intersection of a family that every automorphism of $N$ permutes, so it is characteristic
+    in $N$ and normal in $G$. [[tech.lift-from-a-quotient]] in (b).'
+- atom: tech.pass-through-a-characteristic-subgroup
+  citation: '[[tech.pass-through-a-characteristic-subgroup]] and [[tech.combine-all-conjugates]] in (a):
+    $O_p(N)$ is an intersection of a family that every automorphism of $N$ permutes, so it is characteristic
+    in $N$ and normal in $G$. [[tech.lift-from-a-quotient]] in (b).'
+references:
+- grp.cosets.core
+- grp.nilpotent.fitting-subgroup
+- grp.sylow.first-facts
+- grp.sylow.p-core
+- tech.combine-all-conjugates
+- tech.lift-from-a-quotient
+- tech.pass-through-a-characteristic-subgroup
+annotations:
+  technique_note:
+  - '[[tech.pass-through-a-characteristic-subgroup]] and [[tech.combine-all-conjugates]] in (a): $O_p(N)$
+    is an intersection of a family that every automorphism of $N$ permutes, so it is characteristic in
+    $N$ and normal in $G$. [[tech.lift-from-a-quotient]] in (b).'
+  related_uses:
+  - 'The Fitting subgroup is built from the $p$-cores for all primes, [[grp.nilpotent.fitting-subgroup]];
+    the core of a single subgroup is [[grp.cosets.core]]. Part (b) has a familiar shape: dividing out
+    the largest normal subgroup of a kind leaves a quotient with none of that kind; the same holds for
+    the largest normal subgroup of odd order, by the same lift.'

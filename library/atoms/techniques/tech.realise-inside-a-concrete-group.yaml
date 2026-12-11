@@ -1,0 +1,57 @@
+id: tech.realise-inside-a-concrete-group
+kind: technique
+cluster: techniques
+status: draft
+body: Model a group as permutations, as matrices, as affine maps x -> ax + b or as the symmetries of a
+  figure, so that its elements can be computed with and properties of the surrounding group can be borrowed.
+source:
+  path: lessons/techniques/registry.yaml
+details:
+  id: tech.realise-inside-a-concrete-group
+  name: Realise the group inside a concrete one
+  move: Model a group as permutations, as matrices, as affine maps x -> ax + b or as the symmetries of
+    a figure, so that its elements can be computed with and properties of the surrounding group can be
+    borrowed.
+  cue: A group described abstractly (a semidirect product, a presentation, a p-group) in which calculations
+    are awkward.
+  instances:
+  - grp.permutations.cayley
+  - grp.sylow.existence
+  - grp.products.holomorph
+  - grp.zoo.f20
+  - grp.zoo.heisenberg-p
+  - grp.zoo.dn
+  - grp.zoo.euclidean-plane
+  near:
+  - tech.act-on-itself-by-translation
+  - tech.detect-in-a-concrete-model
+  - tech.build-a-semidirect-product
+references: []
+relations:
+- relation: catalogue-instance
+  target: grp.permutations.cayley
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.products.holomorph
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.sylow.existence
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.zoo.dn
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.zoo.f20
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.zoo.heisenberg-p
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: confusable-with
+  target: tech.act-on-itself-by-translation
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.build-a-semidirect-product
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.detect-in-a-concrete-model
+  reason: The technique catalogue identifies these moves as easily confused.

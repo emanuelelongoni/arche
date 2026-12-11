@@ -1,0 +1,36 @@
+id: x.grp.actions.transitive-and-regular.01.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** (a) $\lbrace 1, 3 \rbrace$, $\lbrace 2, 4 \rbrace$; not transitive. (b) $\lbrace 1 \rbrace$, $\lbrace 3 \rbrace$, $\lbrace 2, 4 \rbrace$; not transitive. (c) $\lbrace 1, 2 \rbrace$, $\lbrace 3, 4 \rbrace$; not transitive. (d) Four orbits, $\lbrace 1 \rbrace, \lbrace 2 \rbrace, \lbrace 3 \rbrace, \lbrace 4 \rbrace$; not transitive. (e) Exactly three: $\langle r \rangle$, the group $V = \lbrace e, r^2, rs, r^3 s \rbrace$, and $D_4$.
+
+  For a subgroup $H$, the orbit of a corner $x$ under $H$ is the set of its images under the elements of $H$, and the stabiliser of $x$ in $H$ is $H \cap G_x$, where $G_x$ is its stabiliser in $D_4$. From the worked example, $G_1 = G_3 = \lbrace e, s \rbrace$ and $G_2 = G_4 = \lbrace e, r^2 s \rbrace$.
+
+  (a) $r^2 = (1\,3)(2\,4)$ swaps $1$ with $3$ and $2$ with $4$.
+  (b) $s = (2\,4)$ fixes $1$ and $3$ and swaps $2$ and $4$. Here $H \cap G_1 = H$, so $1$ is a fixed point of $H$.
+  (c) $rs = (1\,2)(3\,4)$.
+  (d) The identity moves nothing, so each corner is an orbit by itself. This is the most extreme failure of transitivity, and the action is still free.
+
+  In (a) to (d) the orbits have sizes dividing $|H|$, and a subgroup of order $1$ or $2$ cannot have an orbit of size $4$, so none is transitive. This also settles the other two subgroups of order $2$, $\lbrace e, r^2 s \rbrace$ and $\lbrace e, r^3 s \rbrace$.
+
+  (e) A transitive subgroup has an orbit of size $4$, so its order is divisible by $4$: it has order $4$ or $8$. The subgroups of order $4$ are $\langle r \rangle$, $V = \lbrace e, r^2, rs, r^3 s \rbrace$ and $W = \lbrace e, r^2, s, r^2 s \rbrace$. The first two are transitive by the opening pair. In $W$, every element sends $1$ into $\lbrace 1, 3 \rbrace$: $e$ and $s$ fix $1$, and $r^2$ and $r^2 s = (1\,3)$ send it to $3$. So $W$ has orbits $\lbrace 1, 3 \rbrace$ and $\lbrace 2, 4 \rbrace$. The whole group $D_4$ is transitive.
+source:
+  path: lessons/groups/actions/03-transitive-and-regular.md
+  first: 412
+  last: 442
+solves: x.grp.actions.transitive-and-regular.01
+techniques:
+- atom: tech.restrict-the-action-to-a-subgroup
+  citation: '[[tech.restrict-the-action-to-a-subgroup]].'
+references:
+- grp.sylow.conjugacy
+- tech.restrict-the-action-to-a-subgroup
+- x.grp.actions.orbit-stabiliser.05
+annotations:
+  technique_note:
+  - '[[tech.restrict-the-action-to-a-subgroup]].'
+  related_uses:
+  - Restricting the action to a subgroup and watching one orbit break up is the method of [[grp.sylow.conjugacy]];
+    in [[x.grp.actions.orbit-stabiliser.05]] it gives a witness that orbit sizes of a subgroup need not
+    divide those of the group.

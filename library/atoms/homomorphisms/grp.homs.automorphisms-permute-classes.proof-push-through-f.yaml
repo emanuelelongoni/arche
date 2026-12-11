@@ -1,0 +1,32 @@
+id: grp.homs.automorphisms-permute-classes.proof-push-through-f
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof of the proposition on what an automorphism preserves.**
+
+  *Idea.* An automorphism carries the equation $y = g x g^{-1}$ to the equation $f(y) = f(g) f(x) f(g)^{-1}$; and every element of $G$ is some $f(g)$.
+
+  *1.* An automorphism is an isomorphism from $G$ to $G$, so by parts 2 and 4 of [[grp.homs.isomorphism-invariants]] it keeps the order of every element and carries $Z(G)$ onto $Z(G)$. Since $f$ is a bijection keeping orders, it maps the finite or infinite set of elements of order $n$ injectively into itself, and $f^{-1}$, also an automorphism, does the same; so $f$ maps that set onto itself.
+
+  *2.* Write $K(x) = \lbrace g x g^{-1} : g \in G \rbrace$ for the class of $x$. For $g \in G$, $f(g x g^{-1}) = f(g) f(x) f(g)^{-1} \in K(f(x))$, so $f(K(x)) \subseteq K(f(x))$. Conversely, an element of $K(f(x))$ is $h f(x) h^{-1}$ for some $h \in G$; as $f$ is surjective, $h = f(g)$ for some $g$, and then $h f(x) h^{-1} = f(g x g^{-1}) \in f(K(x))$. So $f(K(x)) = K(f(x))$. Since $f$ is a bijection, $K(x)$ and $K(f(x))$ have the same number of elements.
+
+  *3.* For an inner automorphism $c_g$, $c_g(x) = g x g^{-1}$ lies in $K(x)$, and conjugate elements have the same class; so part 2 gives $c_g(K(x)) = K(c_g(x)) = K(x)$. $\blacksquare$
+source:
+  path: lessons/groups/homomorphisms/09-automorphisms.md
+  first: 298
+  last: 311
+cited_uses:
+- atom: grp.homs.automorphism-group
+  citation: '[[grp.homs.isomorphism-invariants]], [[grp.homs.automorphism-group]].'
+- atom: grp.homs.isomorphism-invariants
+  citation: '[[grp.homs.isomorphism-invariants]], [[grp.homs.automorphism-group]].'
+legacy_target: grp.homs.automorphisms-permute-classes
+references:
+- grp.homs.automorphism-group
+- grp.homs.isomorphism-invariants
+annotations:
+  uses_note:
+  - '[[grp.homs.isomorphism-invariants]], [[grp.homs.automorphism-group]].'
+  packaging:
+  - Direct.

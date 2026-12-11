@@ -1,0 +1,19 @@
+id: grp.pgroups.false-central-products-of-different-factors-differ.witness
+kind: witness
+cluster: pgroups
+status: draft
+body: |-
+  The two groups are isomorphic. In $D_4 \circ D_4$, with $z = r_1^2 = r_2^2$, put
+
+  $$u_1 = r_1, \quad v_1 = s_1 r_2, \qquad u_2 = r_2, \quad v_2 = s_2 r_1 .$$
+
+  Since $s_1$ commutes with $r_2$, $v_1^2 = s_1^2 r_2^2 = z$; likewise $v_2^2 = z$, and $u_1^2 = u_2^2 = z$. Also $[u_1, v_1] = [r_1, s_1] = z$ and $[u_2, v_2] = z$, while $u_1, v_1$ commute with $u_2, v_2$: for instance $[v_1, v_2] = [s_1, r_1][r_2, s_2] = z \cdot z = e$. So $\langle u_1, v_1 \rangle$ and $\langle u_2, v_2 \rangle$ are two non-abelian subgroups of order $8$ in which the generators have square $z$; each has six elements of order $4$ ($u^{\pm 1}$, $v^{\pm 1}$, $(uv)^{\pm 1}$, as $(uv)^2 = u^2 v^2 [v, u] = z$), so each is $Q_8$. They commute elementwise, meet in $\langle z \rangle$ and generate $D_4 \circ D_4$ (they contain $r_1$, $r_2$, $s_1 = v_1 r_2^{-1}$, $s_2 = v_2 r_1^{-1}$). By part 2 of [[grp.pgroups.central-product]], $D_4 \circ D_4 \cong Q_8 \circ Q_8$. Both have order $32$ and $19$ involutions. The script checks that $i_1, j_1, i_2, j_2 \mapsto u_1, v_1, u_2, v_2$ is an isomorphism.
+
+  *The step that fails.* The factors of a central product are not determined by the group: an isomorphism need not carry factors to factors, and $D_4 \circ D_4$ has several decompositions as a central product of two subgroups of order $8$, some into two copies of $D_4$ and one into two copies of $Q_8$ (Exercise 13). What is determined is the parity of the number of quaternion factors. $D_4 \circ Q_8$, with $11$ involutions, is a different group.
+source:
+  path: lessons/groups/pgroups/13-extraspecial.md
+  first: 588
+  last: 600
+refutes: grp.pgroups.false-central-products-of-different-factors-differ
+references:
+- grp.pgroups.central-product

@@ -1,0 +1,19 @@
+id: grp.actions.false-no-group-is-a-union-of-conjugates.witness
+kind: witness
+cluster: actions
+status: draft
+body: |-
+  Let $G = GL_2(\mathbb{C})$, the invertible $2 \times 2$ complex matrices, and $B$ its subgroup of invertible upper triangular matrices; $B \ne G$, since the matrix with rows $(0, 1)$ and $(1, 0)$ is not upper triangular. Every $M \in G$ is conjugate to an element of $B$. Its characteristic polynomial has degree $2$, so it has a complex root $\lambda$ (take as known that every non-constant complex polynomial has a root), and $M$ has an eigenvector $v \ne 0$ with $Mv = \lambda v$. Choose $w$ with $v, w$ a basis of $\mathbb{C}^2$, and let $P$ be the invertible matrix with columns $v, w$. Then $P$ sends the first standard basis vector $e_1$ to $v$, so $P^{-1}MP\,e_1 = P^{-1}Mv = \lambda P^{-1}v = \lambda e_1$: the first column of $P^{-1}MP$ is $(\lambda, 0)$, and $P^{-1}MP$ is upper triangular. It is invertible because $M$ and $P$ are, so it lies in $B$. So $M = P(P^{-1}MP)P^{-1}$ lies in the conjugate $PBP^{-1}$, and $G$ is the union of the conjugates of $B$.
+
+  *Where the argument fails.* The count $1 + [G:H](|H| - 1)$ needs $|G|$, $|H|$ and $[G:H]$ to be numbers. Here $B$ is infinite, and so is each of its conjugates; once the sizes are not numbers, the count gives no bound.
+
+  Even so, what the witness needs is that the index is infinite; an infinite $H$ alone is not enough. $B$ has infinite index: an invertible matrix is upper triangular exactly when it sends $e_1$ to a multiple of $e_1$, so $gB = hB$ exactly when $ge_1$ and $he_1$ span the same line, and every non-zero vector is $ge_1$ for some $g \in G$; so the left cosets of $B$ match the lines through $0$ in $\mathbb{C}^2$, of which there are infinitely many. If instead $[G:H] = n$ is finite and $H \ne G$, some element of $G$ still lies in no conjugate of $H$, however large $H$ is. Let $G$ act on the $n$ left cosets of $H$ by $a \cdot xH = axH$ ([[grp.actions.coset-action]]), and let $\rho : G \to S_n$ be the homomorphism this action gives ([[grp.actions.action]]). If $\rho(g) = \rho(h)$ with $h \in H$, then $h^{-1}g$ fixes the coset $H$, so $h^{-1}g \in H$ and $g \in H$; since $H \ne G$, this gives $\rho(H) \ne \rho(G)$. Apply [[grp.actions.union-of-conjugates]] to the finite group $\rho(G)$ and its proper subgroup $\rho(H)$: some $\rho(g)$ lies in no conjugate $\rho(a)\rho(H)\rho(a)^{-1} = \rho(aHa^{-1})$, and then $g$ lies in no $aHa^{-1}$.
+source:
+  path: lessons/groups/actions/07-subgroups-and-subsets.md
+  first: 412
+  last: 422
+refutes: grp.actions.false-no-group-is-a-union-of-conjugates
+references:
+- grp.actions.action
+- grp.actions.coset-action
+- grp.actions.union-of-conjugates

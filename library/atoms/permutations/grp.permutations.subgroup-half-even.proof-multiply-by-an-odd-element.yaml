@@ -1,0 +1,34 @@
+id: grp.permutations.subgroup-half-even.proof-multiply-by-an-odd-element
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  **Proof B: multiply by an odd element of $H$.**
+
+  *Idea.* An odd element $h$ of $H$ does inside $H$ what $(1\,2)$ did inside $S_n$.
+
+  Suppose $H$ contains an odd permutation $h$. Let $E = H \cap A_n$ be the set of even elements of $H$ and $D = H \setminus E$ the set of odd ones. $E$ is a subgroup of $H$, as the intersection of two subgroups of $S_n$. For $x \in E$, $hx$ lies in $H$ (a product of two elements of $H$) and has sign $-1 \cdot 1 = -1$, so $hx \in D$. For $y \in D$, $h^{-1}y$ lies in $H$ and has sign $(-1)(-1) = 1$, so $h^{-1}y \in E$. The maps $x \mapsto hx$ and $y \mapsto h^{-1}y$ are inverse to each other, so $D = hE$ and $|D| = |E| = |H|/2$. Thus $E$ has exactly two left cosets in $H$, namely $E$ and $D$, so $[H : E] = 2$, and $E$ is normal in $H$ by [[grp.cosets.index-two-normal]].
+source:
+  path: lessons/groups/permutations/06-alternating-group.md
+  first: 241
+  last: 253
+cited_uses:
+- atom: grp.cosets.index-two-normal
+  citation: '[[grp.permutations.sign]], [[grp.permutations.alternating-group]] (that $A_n$ is a subgroup),
+    [[grp.cosets.index-two-normal]].'
+- atom: grp.permutations.alternating-group
+  citation: '[[grp.permutations.sign]], [[grp.permutations.alternating-group]] (that $A_n$ is a subgroup),
+    [[grp.cosets.index-two-normal]].'
+- atom: grp.permutations.sign
+  citation: '[[grp.permutations.sign]], [[grp.permutations.alternating-group]] (that $A_n$ is a subgroup),
+    [[grp.cosets.index-two-normal]].'
+legacy_target: grp.permutations.subgroup-half-even
+references:
+- grp.cosets.index-two-normal
+- grp.permutations.alternating-group
+- grp.permutations.sign
+annotations:
+  uses_note:
+  - '[[grp.permutations.sign]], [[grp.permutations.alternating-group]] (that $A_n$ is a subgroup), [[grp.cosets.index-two-normal]].'
+  packaging:
+  - 'Direct: a bijection between two halves.'

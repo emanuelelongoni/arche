@@ -1,0 +1,25 @@
+id: grp.products.diagonal-subgroup.proof-goursat-data-of-an-overgroup
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof B of part 1: the Goursat data of a subgroup containing $\Delta$.**
+
+  *Idea.* A subgroup containing $\Delta$ projects onto both factors, and the pairs $(g, g)$ force its Goursat isomorphism to be "the identity", which is possible only if the two axis parts are equal.
+
+  Let $L \supseteq \Delta$, with Goursat quintuple $(A, A_0, B, B_0, \theta)$ ([[grp.products.goursat]]). Since $(g, g) \in L$ for every $g$, $A = B = G$ and $\theta(gA_0) = gB_0$ for every $g \in G$. As $\theta$ is well defined, $gA_0 = A_0$ implies $gB_0 = \theta(A_0) = B_0$, so $A_0 \subseteq B_0$; as $\theta$ is injective, $B_0 \subseteq A_0$. So $A_0 = B_0 = N$, a normal subgroup of $G$, $\theta$ is the identity of $G/N$, and $L = \lbrace (g, h) : gN = hN \rbrace = L_N$. Conversely, for $N \trianglelefteq G$ the quintuple $(G, N, G, N, \mathrm{id})$ gives the subgroup $L_N$, which contains $\Delta$; distinct $N$ give distinct quintuples and so, by part 3 of Goursat's lemma, distinct subgroups. So $N \mapsto L_N$ is a bijection. The $N$ found from $L$ is its axis part $B_0 = \lbrace h : (e, h) \in L \rbrace$, so the inverse is the map stated in part 1. For the inclusions: if $N \subseteq N'$ then $L_N \subseteq L_{N'}$, since $g^{-1}h \in N$ implies $g^{-1}h \in N'$; and if $L_N \subseteq L_{N'}$ then $N = \lbrace h : (e, h) \in L_N \rbrace \subseteq \lbrace h : (e, h) \in L_{N'} \rbrace = N'$. $\blacksquare$
+source:
+  path: lessons/groups/products/05-goursat.md
+  first: 364
+  last: 375
+cited_uses:
+- atom: grp.products.goursat
+  citation: '[[grp.products.goursat]].'
+legacy_target: grp.products.diagonal-subgroup
+references:
+- grp.products.goursat
+annotations:
+  uses_note:
+  - '[[grp.products.goursat]].'
+  packaging:
+  - Direct.

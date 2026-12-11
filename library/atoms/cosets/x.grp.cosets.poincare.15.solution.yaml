@@ -1,0 +1,35 @@
+id: x.grp.cosets.poincare.15.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** $R(\mathbb{Z}) = \lbrace 0 \rbrace$, $R(\mathbb{Q}) = \mathbb{Q}$ and $R(\mathbb{Z} \times \mathbb{Q}) = \lbrace 0 \rbrace \times \mathbb{Q}$.
+
+  *$\mathbb{Z}$.* The subgroups $n\mathbb{Z}$, $n \ge 1$, have finite index and meet only in $0$ ([[grp.cosets.false-infinite-intersection-finite-index]]).
+
+  *$\mathbb{Q}$.* Let $H$ have finite index $n$ in $\mathbb{Q}$, and let $x \in \mathbb{Q}$. Put $y = x / n!$. In additive notation, [[grp.cosets.power-lands-in-finite-index]] says that $ky \in H$ for some $k$ with $1 \le k \le n$. Since $k$ divides $n!$, the element $x = n!\,y = (n!/k)(ky)$ is a sum of copies of $ky$, so $x \in H$. So $H = \mathbb{Q}$: the only subgroup of finite index is $\mathbb{Q}$ itself, and $R(\mathbb{Q}) = \mathbb{Q}$.
+
+  *$\mathbb{Z} \times \mathbb{Q}$.* Let $H$ have finite index in $G = \mathbb{Z} \times \mathbb{Q}$, and let $Q_0 = \lbrace 0 \rbrace \times \mathbb{Q}$. By [[grp.cosets.index-of-intersection]], $[Q_0 : Q_0 \cap H] \le [G:H]$, which is finite. The bijection $(0, q) \mapsto q$ from $Q_0$ to $\mathbb{Q}$ respects addition, so it carries $Q_0 \cap H$ to a subgroup of $\mathbb{Q}$ of the same finite index, which is all of $\mathbb{Q}$ by the previous paragraph. So $Q_0 \subseteq H$ for every such $H$, and $Q_0 \subseteq R(G)$. Conversely, the subgroups $n\mathbb{Z} \times \mathbb{Q}$ have index $n$, and their intersection is $Q_0$. So $R(G) = Q_0$.
+
+  *What else a reader might find.* A group with $R(G)$ trivial is called residually finite: its elements are told apart by its finite quotients (by Exercise 14, every subgroup of finite index contains a normal subgroup of finite index, so the subgroups of finite index may be taken normal). $\mathbb{Z}$ and every finite group are residually finite, and $\mathbb{Q}$ is as far from it as possible. By Poincaré's inequality every finite set of subgroups of finite index meets in a subgroup of finite index, but $R(G)$ itself need not have finite index ([[grp.cosets.false-infinite-intersection-finite-index]]). A reader might also look for a description of $R(G)$ for other abelian groups, such as $\mathbb{Z} \times \mathbb{Q}/\mathbb{Z}$.
+source:
+  path: lessons/groups/cosets/05-poincare.md
+  first: 774
+  last: 795
+solves: x.grp.cosets.poincare.15
+techniques:
+- atom: tech.test-against-infinite-groups
+  citation: '[[tech.test-against-infinite-groups]]: the three groups are standard infinite test cases.'
+references:
+- grp.cosets.false-infinite-intersection-finite-index
+- grp.cosets.false-proper-subgroup-infinite-index
+- grp.cosets.index-of-intersection
+- grp.cosets.power-lands-in-finite-index
+- grp.foundations.q-no-maximal-subgroup
+- tech.test-against-infinite-groups
+annotations:
+  technique_note:
+  - '[[tech.test-against-infinite-groups]]: the three groups are standard infinite test cases.'
+  related_uses:
+  - '[[grp.cosets.false-proper-subgroup-infinite-index]], which contrasts $2\mathbb{Z}$ in $\mathbb{Z}$
+    with $\mathbb{Q}$; [[grp.foundations.q-no-maximal-subgroup]].'

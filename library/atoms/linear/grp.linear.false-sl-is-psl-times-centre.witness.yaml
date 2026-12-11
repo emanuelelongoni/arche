@@ -1,0 +1,14 @@
+id: grp.linear.false-sl-is-psl-times-centre.witness
+kind: witness
+cluster: linear
+status: draft
+body: |-
+  $SL_2(\mathbb{F}_3)$, of order $24$, against $PSL_2(\mathbb{F}_3) \times C_2$. The first has exactly one element of order $2$, namely $-I$, as shown in the previous false statement. In the second, let $y$ be the image in $PSL_2(\mathbb{F}_3)$ of the matrix with rows $(0, 2)$ and $(1, 0)$, which has determinant $1$; its square is $2I = -I$, so $y^2$ is the identity of $PSL_2(\mathbb{F}_3)$, while $y$ itself is not, the matrix not being scalar. With $c$ the generator of $C_2$, the elements $(y, 1)$, $(1, c)$ and $(y, c)$ all have order $2$; in fact $PSL_2(\mathbb{F}_3) \times C_2$ has seven elements of order $2$. The number of elements of order $2$ is preserved by isomorphisms, so the groups are not isomorphic.
+
+  *Where the argument fails.* A direct factor isomorphic to $PSL_2(\mathbb{F}_3)$ would be a subgroup of order $12$ meeting $\lbrace I, -I \rbrace$ only in $I$. A group of order $12$ has an element of order $2$: its elements that differ from their own inverse fall into pairs $\lbrace x, x^{-1} \rbrace$, so the number of elements equal to their own inverse has the same parity as $12$, that is, it is even; the identity is one of them, so there is at least one more, and it has order $2$. The only element of order $2$ in $SL_2(\mathbb{F}_3)$ is $-I$. So no such subgroup exists: the centre is not a direct factor, nor even complemented.
+source:
+  path: lessons/groups/linear/03-centres-and-projective-groups.md
+  first: 353
+  last: 361
+refutes: grp.linear.false-sl-is-psl-times-centre
+references: []

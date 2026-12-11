@@ -1,0 +1,47 @@
+id: x.grp.homs.characteristic-subgroups.14.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** (a) Order $4$: $V_4$, with any subgroup of order $2$. (b) Order $8$: $D_4$, with $\langle r \rangle$.
+
+  (a) The witness is [[grp.homs.false-normal-is-characteristic]], which also shows that no group of order at most $3$ will do.
+
+  (b) *The witness.* $\langle r \rangle$ in $D_4$ is characteristic, and the endomorphism $\varphi$ with $\varphi(r) = \varphi(s) = s$ carries it to $\lbrace e, s \rbrace$ ([[grp.homs.false-characteristic-is-fully-invariant]]).
+
+  *Nothing smaller.* Every group of order less than $8$ is cyclic, or $V_4$, or $S_3$ ([[grp.classification.order-up-to-15]]).
+
+  - In a finite cyclic group $C_n$, each subgroup is the set $\lbrace x : x^d = e \rbrace$ for its order $d$: the unique subgroup of order $d$ ([[grp.foundations.subgroups-of-cyclic]]) lies in that set by Lagrange, and the set has at most $d$ elements, since an element with $x^d = e$ generates a subgroup of order dividing $d$, which is contained in the subgroup of order $d$. Such a set is fully invariant (Proof A of [[grp.homs.centre-characteristic]], part 3, uses no bijectivity).
+  - In $V_4$ the only characteristic subgroups are $\lbrace e \rbrace$ and $V_4$ ([[grp.homs.eg-six-small-groups]]), which are fully invariant in every group.
+  - In $S_3$ the characteristic subgroups are $\lbrace e \rbrace$, $S_3$ and $A_3 = \lbrace x : x^3 = e \rbrace$, which is fully invariant.
+
+  So a witness has order at least $8$. Among the groups of order $8$, $D_4$ is the only one: in $C_8$ every subgroup is fully invariant as above; in $C_2 \times C_4$ the characteristic subgroups are fully invariant (Exercise 4); in $Q_8$ the characteristic subgroups are $\lbrace 1 \rbrace$, $Q_8$ and $\lbrace \pm 1 \rbrace = Q_8^2$ ([[grp.homs.eg-six-small-groups]]), which is fully invariant; and in $E = C_2 \times C_2 \times C_2$ the only characteristic subgroups are $\lbrace e \rbrace$ and $E$, by the following argument.
+
+  *The group $E$.* Every non-identity element of $E$ has order $2$. Call a triple $(x, y, z)$ of elements of $E$ a *basis* if it generates $E$; $(a, b, c)$ is one, where $a, b, c$ generate the three factors. For any basis $(x, y, z)$ the rule $a^i b^j c^k \mapsto x^i y^j z^k$ ($i, j, k \in \lbrace 0, 1 \rbrace$) is well defined, since each element of $E$ is $a^i b^j c^k$ for exactly one such $i, j, k$; it is a homomorphism because $E$ is abelian and $x^2 = y^2 = z^2 = e$, and it is onto because $x, y, z$ generate $E$; a surjective map from a finite set to itself is bijective, so it is an automorphism, and it sends $a, b, c$ to $x, y, z$. Every non-identity $x$ is the first entry of a basis: take $y \notin \lbrace e, x \rbrace$, so that $\langle x, y \rangle = \lbrace e, x, y, xy \rbrace$ has order $4$, and $z \notin \langle x, y \rangle$; then $\langle x, y, z \rangle$ has order greater than $4$ dividing $8$, so it is $E$. In the same way every subgroup of order $4$ is $\lbrace e, x, y, xy \rbrace$ with $x \ne y$ both non-identity, and $(x, y, z)$ is a basis for any $z$ outside it. So some automorphism sends $\langle a \rangle$ onto any given subgroup of order $2$, and some automorphism sends $\langle a, b \rangle$ onto any given subgroup of order $4$; composing one such automorphism with the inverse of another, any subgroup of order $2$ is carried onto any other, and likewise for order $4$. As $E$ has seven subgroups of order $2$ and more than one of order $4$ (for example $\langle a, b \rangle$ and $\langle a, c \rangle$), none of these is characteristic. Every subgroup of $E$ has order $1$, $2$, $4$ or $8$ (Lagrange), so only $\lbrace e \rbrace$ and $E$ remain.
+source:
+  path: lessons/groups/homomorphisms/11-characteristic-subgroups.md
+  first: 837
+  last: 864
+solves: x.grp.homs.characteristic-subgroups.14
+techniques:
+- atom: tech.look-at-the-smallest-case
+  citation: '[[tech.search-the-small-groups-first]], [[tech.look-at-the-smallest-case]].'
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]], [[tech.look-at-the-smallest-case]].'
+references:
+- grp.classification.order-up-to-15
+- grp.foundations.subgroups-of-cyclic
+- grp.homs.centre-characteristic
+- grp.homs.eg-six-small-groups
+- grp.homs.false-characteristic-is-fully-invariant
+- grp.homs.false-normal-is-characteristic
+- grp.homs.false-normality-transitive
+- grp.zoo.counterexamples
+- tech.look-at-the-smallest-case
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]], [[tech.look-at-the-smallest-case]].'
+  related_uses:
+  - '[[grp.homs.false-normality-transitive]], whose smallest witness is also $D_4$; [[grp.zoo.counterexamples]];
+    [[grp.homs.eg-six-small-groups]].'

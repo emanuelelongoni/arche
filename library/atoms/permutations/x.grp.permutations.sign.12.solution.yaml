@@ -1,0 +1,38 @@
+id: x.grp.permutations.sign.12.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  Let $E$ be the set of even elements of $H$ and $O$ the set of odd ones. $H$ is finite, as a subset of $S_n$.
+
+  *$E$ is a subgroup of $H$.* $e \in E$. If $g, h \in E$ then $\operatorname{sgn}(gh^{-1}) = \operatorname{sgn}(g)\operatorname{sgn}(h)^{-1} = 1$, and $gh^{-1} \in H$, so $gh^{-1} \in E$.
+
+  *$|E| = |O|$.* Define $f : E \to O$ by $f(h) = th$. It lands in $O$: $th \in H$ and $\operatorname{sgn}(th) = (-1)(1) = -1$. It is injective, because $th = th'$ gives $h = h'$ on multiplying by $t^{-1}$. It is surjective: for $g \in O$, $t^{-1}g \in H$ and $\operatorname{sgn}(t^{-1}g) = (-1)(-1) = 1$, so $t^{-1}g \in E$ and $f(t^{-1}g) = g$. So $|E| = |O|$, and since $H = E \cup O$ with $E \cap O$ empty, $|E| = |H|/2$.
+
+  *Index $2$.* The left cosets of $E$ in $H$ are $E$ itself and $tE = O$, the image of $f$, and these two cover $H$. So $[H : E] = 2$. $\blacksquare$
+
+  *A second solution.* The restriction of $\operatorname{sgn}$ to $H$ is a homomorphism $H \to \lbrace 1, -1 \rbrace$; it is onto because $\operatorname{sgn}(t) = -1$. Its kernel is $E$, which is therefore a normal subgroup of $H$ ([[grp.homs.kernel-normal]]), and by the first isomorphism theorem ([[grp.homs.first-isomorphism]]) $H/E$ has two elements, so $[H : E] = 2$ and $|E| = |H|/2$.
+
+  So for every subgroup $H$ of $S_n$, either all its elements are even or exactly half of them are.
+source:
+  path: lessons/groups/permutations/05-sign.md
+  first: 813
+  last: 836
+solves: x.grp.permutations.sign.12
+techniques:
+- atom: tech.fibres-are-cosets
+  citation: '[[tech.fibres-are-cosets]].'
+references:
+- grp.homs.first-isomorphism
+- grp.homs.kernel-normal
+- grp.permutations.alternating-group
+- grp.permutations.order-twice-odd
+- grp.permutations.subgroup-half-even
+- tech.fibres-are-cosets
+annotations:
+  technique_note:
+  - '[[tech.fibres-are-cosets]].'
+  related_uses:
+  - This is [[grp.permutations.subgroup-half-even]], and with $H = S_n$ it gives $|A_n| = n!/2$ in [[grp.permutations.alternating-group]].
+    The same two fibres of the sign are used in [[grp.permutations.order-twice-odd]] to find a subgroup
+    of index $2$ in a group of order twice an odd number.

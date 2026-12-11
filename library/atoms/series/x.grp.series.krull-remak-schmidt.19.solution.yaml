@@ -1,0 +1,62 @@
+id: x.grp.series.krull-remak-schmidt.19.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Answer.** With $\gamma_b = |GL_b(\mathbb{F}_2)| = \prod_{i=0}^{b-1} (2^b - 2^i)$ (and $\gamma_0 = 1$),
+
+  $$|\operatorname{Aut}_c(G)| = 2^{ab}\, \gamma_b, \qquad |\mathcal{R}(G)| = \frac{2^{ab}\, \gamma_b}{b!} .$$
+
+  For $(a, b) = (1, 1)$ this is $2$, for $(1, 2)$ it is $4 \cdot 6 / 2 = 12$ (Exercise 2), for $(0, 2)$ it is $6/2 = 3$, for $(0, 3)$ it is $168/6 = 28$, and for $b = 0$ it is $1$.
+
+  *Notation.* Let $S_1, \dots, S_a$ be the coordinate subgroups isomorphic to $S_3$ and $T_1 = \langle t_1 \rangle, \dots, T_b = \langle t_b \rangle$ those of order $2$. They form a Remak decomposition $D_0$ of $G$. The centre is $Z = T_1 \times \cdots \times T_b$, since $Z(S_3) = 1$ ([[grp.products.centre-of-product]]); it is elementary abelian of order $2^b$, a vector space over $\mathbb{F}_2$ with basis $t_1, \dots, t_b$.
+
+  *Central automorphisms.* A homomorphism $z : G \to Z$ is determined by its restrictions to the $a + b$ coordinate subgroups, which can be chosen freely because $Z$ is abelian ([[grp.products.homs-out-of-product]]). On each $S_i$ it kills $A_3$ and is given by the image of a transposition, any element of $Z$: $2^b$ choices for each $i$, so $2^{ab}$ in all. On $Z$ it is a linear map $N : Z \to Z$. By part 4 of [[grp.series.central-automorphism]], $\mathrm{id} + z$ is an automorphism exactly when no $c \ne e$ in $Z$ has $z(c) = c^{-1} = c$, that is, when $N$ fixes no non-zero vector, that is, when $I + N$ is invertible (over $\mathbb{F}_2$, $N c = c$ means $(I + N) c = 0$). As $N \mapsto I + N$ is a bijection of the set of all linear maps, there are $\gamma_b$ such $N$. So $|\operatorname{Aut}_c(G)| = 2^{ab} \gamma_b$. Note that $I + N$ is the restriction of $\mathrm{id} + z$ to $Z$.
+
+  *The stabiliser of $D_0$.* Let $\theta = \mathrm{id} + z$ be a central automorphism that maps the set $D_0$ to itself. Then $\theta(S_i)$ is a member of $D_0$ isomorphic to $S_3$, so it is some $S_k$. Now $\theta$ fixes the elements of $A_3 \le S_i$, which are commutators and are killed by $z$; so $S_k \cap S_i \ne 1$ and $k = i$. And $\theta(S_i) = S_i$ means $x\, z(x) \in S_i$, that is, $z(x) \in S_i \cap Z = 1$, for all $x \in S_i$. So $z$ is trivial on every $S_i$. Further $\theta$ permutes $T_1, \dots, T_b$, which says that $I + N$ permutes the basis $t_1, \dots, t_b$. Conversely, if $z$ is trivial on every $S_i$ and $I + N$ is a permutation matrix, then $I + N$ is invertible, so $\theta$ is a central automorphism, and it maps $D_0$ to itself. There are $b!$ permutation matrices, so the stabiliser has order $b!$.
+
+  *The count.* $G$ is finite, so by part 3 of [[grp.series.remak-decompositions-and-central-automorphisms]], $|\mathcal{R}(G)| = 2^{ab} \gamma_b / b!$.
+
+  The script confirms both formulas for $(a, b) = (1, 0), (2, 0), (1, 1), (1, 2), (2, 1), (0, 2), (0, 3)$, by listing all decompositions and all central automorphisms.
+source:
+  path: lessons/groups/series/13-krull-remak-schmidt.md
+  first: 1170
+  last: 1197
+solves: x.grp.series.krull-remak-schmidt.19
+techniques:
+- atom: tech.compute-order-by-orbit-and-stabiliser
+  citation: '[[tech.compute-order-by-orbit-and-stabiliser]], read for an orbit: the decompositions are
+    one orbit of $\operatorname{Aut}_c(G)$, counted as the order of the group over the order of a stabiliser.
+    [[tech.do-linear-algebra-over-fp]]: the centre is a vector space over $\mathbb{F}_2$ and the condition
+    for an automorphism is that a matrix is invertible. [[tech.homomorphisms-to-the-centre]].'
+- atom: tech.do-linear-algebra-over-fp
+  citation: '[[tech.compute-order-by-orbit-and-stabiliser]], read for an orbit: the decompositions are
+    one orbit of $\operatorname{Aut}_c(G)$, counted as the order of the group over the order of a stabiliser.
+    [[tech.do-linear-algebra-over-fp]]: the centre is a vector space over $\mathbb{F}_2$ and the condition
+    for an automorphism is that a matrix is invertible. [[tech.homomorphisms-to-the-centre]].'
+- atom: tech.homomorphisms-to-the-centre
+  citation: '[[tech.compute-order-by-orbit-and-stabiliser]], read for an orbit: the decompositions are
+    one orbit of $\operatorname{Aut}_c(G)$, counted as the order of the group over the order of a stabiliser.
+    [[tech.do-linear-algebra-over-fp]]: the centre is a vector space over $\mathbb{F}_2$ and the condition
+    for an automorphism is that a matrix is invertible. [[tech.homomorphisms-to-the-centre]].'
+references:
+- grp.products.aut-of-elementary-abelian
+- grp.products.centre-of-product
+- grp.products.eg-aut-of-s3-times-c2
+- grp.products.homs-out-of-product
+- grp.series.central-automorphism
+- grp.series.eg-remak-decompositions-of-three-abelian-groups
+- grp.series.remak-decompositions-and-central-automorphisms
+- tech.compute-order-by-orbit-and-stabiliser
+- tech.do-linear-algebra-over-fp
+- tech.homomorphisms-to-the-centre
+annotations:
+  technique_note:
+  - '[[tech.compute-order-by-orbit-and-stabiliser]], read for an orbit: the decompositions are one orbit
+    of $\operatorname{Aut}_c(G)$, counted as the order of the group over the order of a stabiliser. [[tech.do-linear-algebra-over-fp]]:
+    the centre is a vector space over $\mathbb{F}_2$ and the condition for an automorphism is that a matrix
+    is invertible. [[tech.homomorphisms-to-the-centre]].'
+  related_uses:
+  - '[[grp.products.aut-of-elementary-abelian]]; [[grp.products.eg-aut-of-s3-times-c2]], the case $a =
+    b = 1$; [[grp.series.eg-remak-decompositions-of-three-abelian-groups]], the same count for abelian
+    groups.'

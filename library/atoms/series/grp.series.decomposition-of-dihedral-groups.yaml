@@ -1,0 +1,24 @@
+id: grp.series.decomposition-of-dihedral-groups
+kind: statement
+cluster: series
+status: draft
+body: |-
+  **Theorem (which dihedral groups are decomposable; $S_n$, $Q_8$ and $A_4$).**
+
+  1. Let $n \ge 3$. The dihedral group $D_n$ of order $2n$ is decomposable if and only if $n \equiv 2 \pmod 4$.
+  2. Let $n = 2m$ with $m \ge 3$ odd. Then $D_n$ has exactly two decompositions into two factors other than $1$:
+
+  $$D_n = \langle r^2, s \rangle \times \langle r^m \rangle = \langle r^2, s r \rangle \times \langle r^m \rangle .$$
+
+     In both, the first factor is isomorphic to $D_m$ and the second is the centre, of order $2$; so $D_{2m} \cong D_m \times C_2$. Both are Remak decompositions.
+  3. $S_n$ for every $n \ge 3$, the quaternion group $Q_8$ and the alternating group $A_4$ are indecomposable.
+
+  For $n = 1$ and $n = 2$ the groups $D_1 \cong C_2$ and $D_2 \cong V_4$ are abelian, and the theorem on cyclic groups and the example of $V_4$ cover them. The same statement about dihedral groups is planned in the cluster on products as [[grp.products.dihedral-direct-decomposition]], and the statements about $S_n$ and $Q_8$ as [[grp.products.sn-indecomposable]] and [[grp.products.q8-is-no-product]]. The script tests parts 1 and 2 for $3 \le n \le 14$ and part 3 for $S_3$, $S_4$, $S_5$, $Q_8$ and $A_4$; these are instances, so the unit is not marked as checked by script.
+source:
+  path: lessons/groups/series/11-indecomposable-groups.md
+  first: 294
+  last: 306
+references:
+- grp.products.dihedral-direct-decomposition
+- grp.products.q8-is-no-product
+- grp.products.sn-indecomposable

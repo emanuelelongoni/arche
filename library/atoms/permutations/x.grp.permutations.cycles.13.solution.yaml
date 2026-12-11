@@ -1,0 +1,37 @@
+id: x.grp.permutations.cycles.13.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answer.** (a) $(1\,2\,3)(3\,4\,5) = (1\,2\,3\,4\,5)$. (b) $(1\,2\,3)(3\,4) = (1\,2\,3\,4)$. (c) None exists.
+
+  (a) From the right: $1 \mapsto 1 \mapsto 2$; $2 \mapsto 2 \mapsto 3$; $3 \mapsto 4 \mapsto 4$; $4 \mapsto 5 \mapsto 5$; $5 \mapsto 3 \mapsto 1$. The two $3$-cycles share exactly one point, and the product strings them together.
+
+  (b) $1 \mapsto 1 \mapsto 2$; $2 \mapsto 2 \mapsto 3$; $3 \mapsto 4 \mapsto 4$; $4 \mapsto 3 \mapsto 1$.
+
+  (c) Let $s = (a\,b)$ and $t$ be transpositions. There are three cases.
+
+  - $t = s$. Then $st = s^2 = e$, of order $1$.
+  - $t$ shares exactly one point with $s$, say $t = (a\,c)$ with $c \ne b$. Then $st = (a\,b)(a\,c)$ sends $a \mapsto c \mapsto c$, $c \mapsto a \mapsto b$, $b \mapsto b \mapsto a$, so $st = (a\,c\,b)$, a $3$-cycle. Its square is $(a\,b\,c) \ne e$ and its cube is $e$ (each point goes once round), so its order is $3$.
+  - $t$ is disjoint from $s$, say $t = (c\,d)$. Then $s$ and $t$ commute ([[grp.permutations.disjoint-permutations-commute]]), so $(st)^2 = s^2 t^2 = e$, while $st \ne e$ since it moves $a$. Its order is $2$.
+
+  So the product of two transpositions has order $1$, $2$ or $3$, never $4$.
+source:
+  path: lessons/groups/permutations/01-cycles.md
+  first: 798
+  last: 827
+solves: x.grp.permutations.cycles.13
+techniques: []
+references:
+- grp.permutations.disjoint-permutations-commute
+- grp.permutations.false-lcm-for-overlapping-cycles
+- grp.permutations.generators-of-sn
+annotations:
+  technique_note:
+  - None from the registry. (a) and (b) are found by trying cycles that share one point; (c) is a case
+    split on how two transpositions meet.
+  related_uses:
+  - The orders $1, 2, 3$ in (c) are why two transpositions generate a group of order at most $6$; the
+    relations they satisfy appear in the presentation of $S_n$ ([[grp.permutations.generators-of-sn]]).
+    For overlapping cycles in general, the order of a product is not the least common multiple of the
+    lengths ([[grp.permutations.false-lcm-for-overlapping-cycles]]).

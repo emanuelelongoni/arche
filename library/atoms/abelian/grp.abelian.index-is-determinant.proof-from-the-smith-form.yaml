@@ -1,0 +1,39 @@
+id: grp.abelian.index-is-determinant.proof-from-the-smith-form
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **Proof A that the index is the determinant: diagonalise.**
+
+  *Idea.* $D = PAQ$ has the same determinant as $A$ up to sign, and the order of $C_{d_1} \times \cdots \times C_{d_n}$ is the product of the diagonal.
+
+  Let $D = PAQ$ be a Smith normal form of $A$ ([[grp.abelian.smith-normal-form]]), with diagonal entries $d_1, \dots, d_r$, and $\mathbb{Z}^n / R(A) \cong C_{d_1} \times \cdots \times C_{d_r} \times \mathbb{Z}^{n-r}$ by [[grp.abelian.quotient-from-the-diagonal]].
+
+  *Parts 1 and 2.* Let $A$ be square. Then $\det D = \det P \cdot \det A \cdot \det Q = \pm \det A$. If $\det A \ne 0$, then $\det D \ne 0$, so $r = n$, the quotient is $C_{d_1} \times \cdots \times C_{d_n}$, and its order is $d_1 \cdots d_n = \lvert \det D \rvert = \lvert \det A \rvert$. If $\det A = 0$, then $\det D = 0$, so $r < n$ and the quotient has a factor $\mathbb{Z}$; it is infinite.
+
+  *Part 3.* The quotient is finite exactly when $n - r = 0$, that is when the rank $r$ of $A$ is $n$. Then its order is $d_1 \cdots d_n = \Delta_n(A)$ by [[grp.abelian.smith-normal-form-unique]]. $\blacksquare$
+source:
+  path: lessons/groups/abelian/10-smith-normal-form.md
+  first: 402
+  last: 415
+cited_uses:
+- atom: grp.abelian.quotient-from-the-diagonal
+  citation: '[[grp.abelian.smith-normal-form]], [[grp.abelian.smith-normal-form-unique]], [[grp.abelian.quotient-from-the-diagonal]],
+    and that the determinant is multiplicative.'
+- atom: grp.abelian.smith-normal-form
+  citation: '[[grp.abelian.smith-normal-form]], [[grp.abelian.smith-normal-form-unique]], [[grp.abelian.quotient-from-the-diagonal]],
+    and that the determinant is multiplicative.'
+- atom: grp.abelian.smith-normal-form-unique
+  citation: '[[grp.abelian.smith-normal-form]], [[grp.abelian.smith-normal-form-unique]], [[grp.abelian.quotient-from-the-diagonal]],
+    and that the determinant is multiplicative.'
+legacy_target: grp.abelian.index-is-determinant
+references:
+- grp.abelian.quotient-from-the-diagonal
+- grp.abelian.smith-normal-form
+- grp.abelian.smith-normal-form-unique
+annotations:
+  uses_note:
+  - '[[grp.abelian.smith-normal-form]], [[grp.abelian.smith-normal-form-unique]], [[grp.abelian.quotient-from-the-diagonal]],
+    and that the determinant is multiplicative.'
+  packaging:
+  - Direct.

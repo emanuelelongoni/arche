@@ -1,0 +1,46 @@
+id: x.grp.extensions.mixed-sheet.06.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  *A quotient that is cyclic of order $p^a$.* By [[grp.extensions.cyclic-sylow-smallest-prime]], $G$ has a normal $p$-complement $K$. By [[grp.extensions.normal-p-complement]], $G/K$ is isomorphic to a Sylow $p$-subgroup $P$, so it is cyclic of order $p^a$, and $K$ is the set of all elements of $G$ whose order is prime to $p$.
+
+  *Existence.* A cyclic group of order $p^a$ has a subgroup of order $p^{a-i}$, that is of index $p^i$ ([[grp.foundations.subgroups-of-cyclic]]). Let $M_i$ be its preimage in $G$ under the quotient map $G \to G/K$. A subgroup of the abelian group $G/K$ is normal, so by the correspondence theorem ([[grp.homs.correspondence]]) $M_i$ is a normal subgroup of $G$ with $[G : M_i] = p^i$.
+
+  *Uniqueness.* Let $M$ be any normal subgroup of $G$ of index $p^i$. Let $x \in K$. The order of the coset $xM$ in $G/M$ divides the order of $x$ ([[grp.cosets.order-in-quotient]]), which is prime to $p$, and it divides $|G/M| = p^i$. So it is $1$, and $x \in M$. Hence $K \le M$. Then $M/K$ is a subgroup of $G/K$ of index $[G : M] = p^i$. A cyclic group has only one subgroup of each order, so $M/K = M_i/K$, and $M = M_i$ by the correspondence theorem. $\blacksquare$
+
+  *Remarks.* For $p = 2$ this says that a group with a cyclic Sylow $2$-subgroup of order $2^a$ has a chain of normal subgroups of indices $1, 2, 4, \dots, 2^a$, each the only normal subgroup of its index. "Cyclic" is needed: $V_4$ has three subgroups of index $2$. "Smallest" is needed: in $S_3$ the Sylow $3$-subgroup is cyclic and there is no normal subgroup of index $3$.
+source:
+  path: lessons/groups/extensions/12-mixed-sheet.md
+  first: 338
+  last: 357
+solves: x.grp.extensions.mixed-sheet.06
+techniques:
+- atom: tech.lift-from-a-quotient
+  citation: '[[tech.use-the-smallest-prime-divisor]], through the cited theorem; [[tech.lift-from-a-quotient]];
+    [[tech.squeeze-by-coprime-divisibility]] in the uniqueness.'
+- atom: tech.squeeze-by-coprime-divisibility
+  citation: '[[tech.use-the-smallest-prime-divisor]], through the cited theorem; [[tech.lift-from-a-quotient]];
+    [[tech.squeeze-by-coprime-divisibility]] in the uniqueness.'
+- atom: tech.use-the-smallest-prime-divisor
+  citation: '[[tech.use-the-smallest-prime-divisor]], through the cited theorem; [[tech.lift-from-a-quotient]];
+    [[tech.squeeze-by-coprime-divisibility]] in the uniqueness.'
+references:
+- grp.cosets.normal-coprime-index-unique
+- grp.cosets.order-in-quotient
+- grp.extensions.cyclic-sylow-smallest-prime
+- grp.extensions.normal-p-complement
+- grp.extensions.z-group-is-solvable.proof-normal-complement-for-the-smallest-prime
+- grp.foundations.subgroups-of-cyclic
+- grp.homs.correspondence
+- tech.lift-from-a-quotient
+- tech.squeeze-by-coprime-divisibility
+- tech.use-the-smallest-prime-divisor
+- x.grp.extensions.transfer.17
+annotations:
+  technique_note:
+  - '[[tech.use-the-smallest-prime-divisor]], through the cited theorem; [[tech.lift-from-a-quotient]];
+    [[tech.squeeze-by-coprime-divisibility]] in the uniqueness.'
+  related_uses:
+  - '[[x.grp.extensions.transfer.17]], the case $i = 1$, $p = 2$; [[grp.extensions.z-group-is-solvable.proof-normal-complement-for-the-smallest-prime]];
+    [[grp.cosets.normal-coprime-index-unique]].'

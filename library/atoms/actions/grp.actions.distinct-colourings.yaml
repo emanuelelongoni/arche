@@ -1,0 +1,22 @@
+id: grp.actions.distinct-colourings
+kind: statement
+cluster: actions
+status: draft
+body: |-
+  **Theorem (colourings with all colours different).** Let a finite group $G$ act faithfully on a set $X$ with $n$ points, and let $k \ge n$. Then $G$ acts freely ([[grp.actions.free-action]]) on the set of injective colourings $X \to K$, those that give different points different colours, and the number of them up to symmetry is
+
+  $$\frac{k(k-1)\cdots(k-n+1)}{|G|} .$$
+
+  With $k = n$: the $n!$ colourings that use each of $n$ colours once fall into $n! / |G|$ orbits.
+source:
+  path: lessons/groups/actions/12-colourings.md
+  first: 160
+  last: 166
+references:
+- grp.actions.free-action
+relations:
+- relation: contrasts-with
+  target: grp.actions.false-divide-by-the-order-of-the-group
+  reason: Dividing the number of colourings by |G| is right exactly when the group acts freely on them,
+    which happens for the colourings with all colours different when the action is faithful, and never
+    for all colourings when |G| > 1.

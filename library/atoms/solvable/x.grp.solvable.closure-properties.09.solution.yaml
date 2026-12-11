@@ -1,0 +1,28 @@
+id: x.grp.solvable.closure-properties.09.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  **Answer.** C, F, A, B, D. Line E does not belong.
+
+  C comes first: it introduces $\pi$ and needs nothing before it. Each of F, A, B and D starts from what the line before it reaches, so they can follow only in that order: F starts from the subgroup $(G/N)^{(m)}$, where C ends; A starts from "$\pi(G^{(m)})$ is trivial", where F ends; B starts from $G^{(m)} \le N$, where A ends; D starts from the subgroup $(G^{(m)})^{(k)}$, which B has just shown to be trivial, and reaches the conclusion. So exactly one order passes.
+
+  Line E assumes $G/N$ is abelian, which is the case $m = 1$ only. It is true in that case, but the proof does not need it, and in general $G/N$ is not abelian.
+source:
+  path: lessons/groups/solvable/04-closure-properties.md
+  first: 579
+  last: 603
+solves: x.grp.solvable.closure-properties.09
+techniques:
+- atom: tech.work-in-a-quotient
+  citation: '[[tech.work-in-a-quotient]].'
+references:
+- grp.solvable.closure-properties
+- grp.solvable.solvable-residual
+- tech.work-in-a-quotient
+annotations:
+  technique_note:
+  - '[[tech.work-in-a-quotient]].'
+  related_uses:
+  - This is Proof A of [[grp.solvable.closure-properties]], part 3. The same push-into-$N$ step shows
+    that $G/N$ solvable forces $G^{(\infty)} \le N$ in [[grp.solvable.solvable-residual]].

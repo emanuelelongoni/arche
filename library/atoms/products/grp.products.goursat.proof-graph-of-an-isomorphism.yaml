@@ -1,0 +1,74 @@
+id: grp.products.goursat.proof-graph-of-an-isomorphism
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof A of Goursat's lemma: read the isomorphism off the pairs in $L$.**
+
+  *Idea.* Two pairs in $L$ have first entries in the same coset of $A_0$ exactly when they have second entries in the same coset of $B_0$. So "the coset of the first entry" determines "the coset of the second entry", and that rule is the isomorphism.
+
+  *Part 1, normality.* Let $a \in A$ and $x \in A_0$, and choose $b$ with $(a, b) \in L$. Then $(a, b)(x, e)(a, b)^{-1} = (a x a^{-1}, e)$ is a product of elements of $L$, so it lies in $L$, and $a x a^{-1} \in A_0$. Since $A_0$ is a subgroup of $A$ (see the opening of the lesson), $A_0 \trianglelefteq A$. In the same way $B_0 \trianglelefteq B$.
+
+  *Part 1, the key equivalence.* Let $(a, b)$ and $(a', b')$ lie in $L$. Then
+
+  $$aA_0 = a'A_0 \iff bB_0 = b'B_0 . \qquad (\ast)$$
+
+  Indeed $(a, b)^{-1}(a', b') = (a^{-1} a', b^{-1} b') \in L$. If $aA_0 = a'A_0$ then $a^{-1} a' \in A_0$ ([[grp.cosets.coset]]), so $(a^{-1} a', e) \in L$ and
+
+  $$(a^{-1} a', e)^{-1} (a^{-1} a', b^{-1} b') = (e, b^{-1} b') \in L ,$$
+
+  which says $b^{-1} b' \in B_0$, that is $bB_0 = b'B_0$. The converse is the same argument with the two coordinates exchanged.
+
+  *Part 1, the map.* Every coset of $A_0$ in $A$ is $aA_0$ for some $a \in A$, and for that $a$ there is some $b$ with $(a, b) \in L$. Define $\theta_L(aA_0) = bB_0$. By the forward direction of $(\ast)$ the value does not depend on the choice of $a$ in the coset or of $b$, so $\theta_L$ is well defined; and any map with the stated property takes these values, so it is the only one. By the backward direction of $(\ast)$, $\theta_L$ is injective. It is surjective: each $b \in B$ has some $a$ with $(a, b) \in L$, and then $\theta_L(aA_0) = bB_0$. It is a homomorphism: if $(a, b), (a', b') \in L$ then $(aa', bb') \in L$, so
+
+  $$\theta_L(aA_0 \cdot a'A_0) = \theta_L(aa'A_0) = bb'B_0 = bB_0 \cdot b'B_0 = \theta_L(aA_0)\, \theta_L(a'A_0),$$
+
+  using that cosets of a normal subgroup are multiplied by multiplying representatives ([[grp.cosets.quotient-group]]).
+
+  *Part 1, $L$ is the set of pairs matched by $\theta_L$.* Each $(a, b) \in L$ has $a \in A$, $b \in B$ and $\theta_L(aA_0) = bB_0$ by definition. Conversely let $a \in A$ and $b \in B$ with $\theta_L(aA_0) = bB_0$. Choose $b'$ with $(a, b') \in L$. Then $b'B_0 = \theta_L(aA_0) = bB_0$, so $b'^{-1} b \in B_0$ and $(e, b'^{-1} b) \in L$; hence $(a, b')(e, b'^{-1} b) = (a, b) \in L$.
+
+  *Part 2.* Let $Q = (A, A_0, B, B_0, \theta)$ be a Goursat quintuple. $L_Q$ is a subgroup: it contains $(e, e)$ because $\theta(A_0) = B_0$; if $(a, b), (a', b') \in L_Q$ then $\theta(aa'A_0) = \theta(aA_0)\theta(a'A_0) = bB_0 \cdot b'B_0 = bb'B_0$; and $\theta(a^{-1} A_0) = \theta(aA_0)^{-1} = b^{-1} B_0$. Now check the data, using one property of $\theta$ for each:
+
+  - *First projection* ($\theta$ is defined on all of $A/A_0$): for $a \in A$, $\theta(aA_0) = bB_0$ for some $b \in B$, and then $(a, b) \in L_Q$. So $p_1(L_Q) = A$.
+  - *Second projection* ($\theta$ is surjective): for $b \in B$ there is $a \in A$ with $\theta(aA_0) = bB_0$, so $(a, b) \in L_Q$. So $p_2(L_Q) = B$.
+  - *First axis part* ($\theta$ is injective): $(a, e) \in L_Q$ if and only if $a \in A$ and $\theta(aA_0) = B_0$, if and only if $aA_0 = A_0$, that is $a \in A_0$.
+  - *Second axis part* ($\theta$ sends the identity to the identity): $(e, b) \in L_Q$ if and only if $b \in B$ and $bB_0 = \theta(A_0) = B_0$, that is $b \in B_0$.
+  - *The map*: for $(a, b) \in L_Q$, $\theta_{L_Q}(aA_0) = bB_0 = \theta(aA_0)$, so $\theta_{L_Q} = \theta$.
+
+  *Part 3.* Part 1 says that going from a subgroup to its quintuple and back returns the subgroup. Part 2 says that going from a quintuple to its subgroup and back returns the quintuple. So the two maps are inverse to each other.
+
+  *Part 4.* Restricted to $L$, the projection $p_1$ is a homomorphism onto $A$ whose kernel is $\lbrace (e, b) \in L \rbrace = 1 \times B_0$. Its fibres are the cosets of the kernel ([[grp.homs.fibres-of-homomorphism]]), so $L$ is the union of $|A|$ disjoint sets of size $|B_0|$, and $|L| = |A| \cdot |B_0|$. The same argument with $p_2$ gives $|L| = |A_0| \cdot |B|$. $\blacksquare$
+source:
+  path: lessons/groups/products/05-goursat.md
+  first: 220
+  last: 259
+cited_uses:
+- atom: grp.cosets.coset
+  citation: '[[grp.products.direct-product]], [[grp.cosets.coset]], [[grp.cosets.normal-subgroup]], [[grp.cosets.quotient-group]],
+    and for part 4 [[grp.homs.fibres-of-homomorphism]].'
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.products.direct-product]], [[grp.cosets.coset]], [[grp.cosets.normal-subgroup]], [[grp.cosets.quotient-group]],
+    and for part 4 [[grp.homs.fibres-of-homomorphism]].'
+- atom: grp.cosets.quotient-group
+  citation: '[[grp.products.direct-product]], [[grp.cosets.coset]], [[grp.cosets.normal-subgroup]], [[grp.cosets.quotient-group]],
+    and for part 4 [[grp.homs.fibres-of-homomorphism]].'
+- atom: grp.homs.fibres-of-homomorphism
+  citation: '[[grp.products.direct-product]], [[grp.cosets.coset]], [[grp.cosets.normal-subgroup]], [[grp.cosets.quotient-group]],
+    and for part 4 [[grp.homs.fibres-of-homomorphism]].'
+- atom: grp.products.direct-product
+  citation: '[[grp.products.direct-product]], [[grp.cosets.coset]], [[grp.cosets.normal-subgroup]], [[grp.cosets.quotient-group]],
+    and for part 4 [[grp.homs.fibres-of-homomorphism]].'
+legacy_target: grp.products.goursat
+references:
+- grp.cosets.coset
+- grp.cosets.normal-subgroup
+- grp.cosets.quotient-group
+- grp.homs.fibres-of-homomorphism
+- grp.products.direct-product
+annotations:
+  uses_note:
+  - '[[grp.products.direct-product]], [[grp.cosets.coset]], [[grp.cosets.normal-subgroup]], [[grp.cosets.quotient-group]],
+    and for part 4 [[grp.homs.fibres-of-homomorphism]].'
+  packaging:
+  - 'Direct: an explicit map, checked to be well defined, bijective and multiplicative, then an explicit
+    inverse.'

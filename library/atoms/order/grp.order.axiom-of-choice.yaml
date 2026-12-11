@@ -1,0 +1,21 @@
+id: grp.order.axiom-of-choice
+kind: definition
+cluster: order
+status: draft
+body: |-
+  **Definition (the axiom of choice).** Let $(X_i)_{i \in I}$ be a family of sets ([[grp.order.family]]). A *choice function* for it is an element of its product $\prod_{i \in I} X_i$ ([[grp.order.cartesian-product]]): a family $(x_i)_{i \in I}$ with $x_i \in X_i$ for every $i$. The *axiom of choice* (AC) says:
+
+  > every family of non-empty sets has a choice function; equivalently, a product of non-empty sets is non-empty.
+
+  The two phrasings are the same statement, because the elements of the product are by definition the choice functions. If some $X_i$ is empty there is no choice function ([[grp.order.product-empty-cases]]). For a finite index set the axiom is not needed ([[grp.order.finite-choice]]); it says something only about infinite families.
+
+  Making one choice is not a use of the axiom: from "the set $X$ is non-empty" one may always go on with "let $x \in X$". The axiom is about making infinitely many choices at once, with nothing to say which.
+source:
+  path: lessons/groups/order/08-zorn-equivalents.md
+  first: 118
+  last: 126
+references:
+- grp.order.cartesian-product
+- grp.order.family
+- grp.order.finite-choice
+- grp.order.product-empty-cases

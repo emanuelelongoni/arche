@@ -1,0 +1,20 @@
+id: grp.linear.monomial-group
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  **Theorem (the monomial group).** A matrix is *monomial* if it has exactly one non-zero entry in each row and exactly one in each column. Let $N$ be the set of monomial matrices in $GL_n(F)$, and $W$ the group of permutation matrices.
+
+  1. $N$ is a subgroup of $GL_n(F)$, $T \trianglelefteq N$, and $N$ is the internal semidirect product of $T$ by $W$: every monomial matrix is $t P_w$ for exactly one $t \in T$ and one $w \in S_n$. Conjugation by $P_w$ permutes the diagonal entries as in statement 2 of [[grp.linear.permutation-matrices-and-inversions]], so $N$ is isomorphic to the semidirect product of $(F^\ast)^n$ by $S_n$ in which $S_n$ permutes the coordinates, that is, to the wreath product of $F^\ast$ by $S_n$ acting on $\lbrace 1, \dots, n \rbrace$ ([[grp.products.wreath-product]]). Over $\mathbb{F}_q$, $|N| = (q-1)^n\, n!$.
+  2. $N \cap B = T$.
+  3. If $F$ has at least three elements, then $N$ is the normaliser of $T$ in $GL_n(F)$.
+
+  The hypothesis in 3 cannot be dropped ([[grp.linear.false-normaliser-of-torus-over-f2]]).
+source:
+  path: lessons/groups/linear/08-borel-and-bruhat.md
+  first: 206
+  last: 214
+references:
+- grp.linear.false-normaliser-of-torus-over-f2
+- grp.linear.permutation-matrices-and-inversions
+- grp.products.wreath-product

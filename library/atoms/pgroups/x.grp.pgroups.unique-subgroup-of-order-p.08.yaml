@@ -1,0 +1,22 @@
+id: x.grp.pgroups.unique-subgroup-of-order-p.08
+kind: problem
+cluster: pgroups
+status: draft
+body: |-
+  The statement "every $2$-group that is not cyclic has a normal Klein subgroup" is false. Which step of this "proof" by induction on $\lvert G \rvert$ is wrong, and why?
+
+  1. Let $G$ be a non-cyclic $2$-group, let $w$ be a central involution and $Z_0 = \lbrace e, w \rbrace$.
+  2. If $G/Z_0$ is cyclic, then $G$ is abelian. Being non-cyclic, it has two different involutions, and they generate a Klein subgroup, which is normal because $G$ is abelian.
+  3. Otherwise, by induction, $G/Z_0$ has a normal Klein subgroup $E/Z_0$, where $E$ is a normal subgroup of $G$ of order $8$.
+  4. The set $K$ of all $g \in E$ with $g^2 = e$ is a subgroup of $E$ of order at least $4$.
+  5. Every automorphism of $E$ carries $K$ to itself, so $K$ is normal in $G$; and $K$ contains a normal subgroup $N$ of $G$ of order $4$.
+  6. Every element of $N$ has square $e$, so $N$ is a Klein subgroup.
+source:
+  path: lessons/groups/pgroups/12-unique-subgroup-of-order-p.md
+  first: 654
+  last: 678
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

@@ -1,0 +1,52 @@
+id: x.grp.solvable.orders-and-symmetric-groups.16.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  *No simple group of order 120.* Suppose $G$ is simple of order $120 = 2^3 \cdot 3 \cdot 5$. It is not abelian, since $120$ is not prime. The number $n_5$ divides $24$ and is $1$ modulo $5$, so $n_5 \in \lbrace 1, 6 \rbrace$. If $n_5 = 1$, the Sylow $5$-subgroup is a proper non-trivial normal subgroup, which simplicity forbids. So $n_5 = 6$.
+
+  Let $G$ act by conjugation on its six Sylow $5$-subgroups. This gives a homomorphism $\varphi : G \to S_6$. The action is transitive, so $\varphi$ is not trivial; its kernel is a normal subgroup other than $G$, hence trivial, and $\varphi$ is injective. Next, $\varphi(G) \cap A_6$ is the kernel of the sign restricted to $\varphi(G)$, so it is normal in $\varphi(G) \cong G$ of index $1$ or $2$; index $2$ would give a proper non-trivial normal subgroup of $G$. So $\varphi(G) \le A_6$, of index $360/120 = 3$.
+
+  Now let $A_6$ act on the three left cosets of $\varphi(G)$. This gives a homomorphism $\psi : A_6 \to S_3$ whose kernel is contained in $\varphi(G)$, so it is not $A_6$. $A_6$ is simple ([[grp.permutations.an-simple]]), so the kernel is trivial and $\psi$ is injective. But $|A_6| = 360 > 6 = |S_3|$. This contradiction shows that no simple group of order $120$ exists.
+
+  *Composition factors.* Let $G$ be non-solvable of order $120$. By part (b) of [[grp.solvable.nonsolvable-section-criterion]], some composition factor $F$ is non-abelian simple. Its order divides $120$ (Lagrange), is at least $60$ ([[grp.sylow.no-simple-below-60]]), and is not $120$ (just shown). The divisors of $120$ between $60$ and $119$ are $60$ alone. So $|F| = 60$ and $F \cong A_5$ by [[grp.sylow.simple-of-order-60]].
+source:
+  path: lessons/groups/solvable/05-orders-and-symmetric-groups.md
+  first: 804
+  last: 823
+solves: x.grp.solvable.orders-and-symmetric-groups.16
+techniques:
+- atom: tech.act-by-conjugation-on-subgroups
+  citation: '[[tech.narrow-the-sylow-count]]; [[tech.act-by-conjugation-on-subgroups]]; [[tech.act-on-cosets]];
+    [[tech.compare-the-order-with-n-factorial]]; [[tech.list-the-possible-kernels]].'
+- atom: tech.act-on-cosets
+  citation: '[[tech.narrow-the-sylow-count]]; [[tech.act-by-conjugation-on-subgroups]]; [[tech.act-on-cosets]];
+    [[tech.compare-the-order-with-n-factorial]]; [[tech.list-the-possible-kernels]].'
+- atom: tech.compare-the-order-with-n-factorial
+  citation: '[[tech.narrow-the-sylow-count]]; [[tech.act-by-conjugation-on-subgroups]]; [[tech.act-on-cosets]];
+    [[tech.compare-the-order-with-n-factorial]]; [[tech.list-the-possible-kernels]].'
+- atom: tech.list-the-possible-kernels
+  citation: '[[tech.narrow-the-sylow-count]]; [[tech.act-by-conjugation-on-subgroups]]; [[tech.act-on-cosets]];
+    [[tech.compare-the-order-with-n-factorial]]; [[tech.list-the-possible-kernels]].'
+- atom: tech.narrow-the-sylow-count
+  citation: '[[tech.narrow-the-sylow-count]]; [[tech.act-by-conjugation-on-subgroups]]; [[tech.act-on-cosets]];
+    [[tech.compare-the-order-with-n-factorial]]; [[tech.list-the-possible-kernels]].'
+references:
+- grp.classification.simple-up-to-200
+- grp.permutations.an-simple
+- grp.solvable.nonsolvable-section-criterion
+- grp.sylow.no-simple-below-60
+- grp.sylow.simple-embeds-in-alternating
+- grp.sylow.simple-of-order-60
+- tech.act-by-conjugation-on-subgroups
+- tech.act-on-cosets
+- tech.compare-the-order-with-n-factorial
+- tech.list-the-possible-kernels
+- tech.narrow-the-sylow-count
+annotations:
+  technique_note:
+  - '[[tech.narrow-the-sylow-count]]; [[tech.act-by-conjugation-on-subgroups]]; [[tech.act-on-cosets]];
+    [[tech.compare-the-order-with-n-factorial]]; [[tech.list-the-possible-kernels]].'
+  related_uses:
+  - '[[grp.sylow.simple-embeds-in-alternating]]; Exercise 12(c); [[grp.classification.simple-up-to-200]],
+    where order $120$ is one of the orders left by the arithmetic filters.'

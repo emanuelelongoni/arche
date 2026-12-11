@@ -1,0 +1,33 @@
+id: grp.sylow.sylow-of-dihedral.proof-partition-the-reflections
+kind: proof
+cluster: sylow
+status: draft
+body: |-
+  **Proof B of part 2: the Sylow $2$-subgroups share out the reflections.**
+
+  *Idea.* A Sylow $2$-subgroup is too large to consist of rotations, and it meets the rotations in their only subgroup of order $2^a$. So it is determined by any one of its reflections, and the Sylow $2$-subgroups cut the $n$ reflections into sets of $2^a$. No conjugation is needed.
+
+  Let $P$ be a Sylow $2$-subgroup; it has order $2^{a+1}$ ([[grp.sylow.maximal-has-full-order]]). The intersection $P \cap R$ is a subgroup of $R$ of $2$-power order, so its order divides $n$ and is at most $2^a$. On the other hand $P \cap R$ is the kernel of the homomorphism from $P$ to $D_n / R$, a group of order $2$ ($R$ has index $2$, so it is normal), so $[P : P \cap R] \le 2$ and $|P \cap R| \ge 2^a$. Hence $|P \cap R| = 2^a$: $P \cap R$ is the unique subgroup of $R$ of order $2^a$ ([[grp.foundations.subgroups-of-cyclic]]), namely $\langle r^k \rangle$, and $P$ has elements outside $R$, that is, reflections. If $t = sr^j$ is one of them, then $P = (P \cap R) \cup t (P \cap R)$, the two cosets of a subgroup of index $2$, and $t \cdot r^{kc} = sr^{j + kc}$. So $P$ is the set $H_j$ of the theorem, and the reflections of $P$ are exactly the $sr^m$ with $m \equiv j \pmod k$. In particular $P$ is determined by any one of its reflections, two different Sylow $2$-subgroups have no reflection in common, and each has $2^a$ reflections.
+
+  Each $H_j$ is a subgroup of order $2^{a+1}$ (the closure check of Proof A), hence a Sylow $2$-subgroup, so every reflection $sr^m$ lies in one, namely $H_{m \bmod k}$. So the $n$ reflections are split into the disjoint reflection sets of the Sylow $2$-subgroups, each of size $2^a$, and $n_2 = n / 2^a = k$. $\blacksquare$
+source:
+  path: lessons/groups/sylow/05-sylow-in-concrete-groups.md
+  first: 347
+  last: 360
+cited_uses:
+- atom: grp.foundations.subgroups-of-cyclic
+  citation: '[[grp.sylow.maximal-has-full-order]], [[grp.foundations.subgroups-of-cyclic]], [[grp.sylow.first-facts]].'
+- atom: grp.sylow.first-facts
+  citation: '[[grp.sylow.maximal-has-full-order]], [[grp.foundations.subgroups-of-cyclic]], [[grp.sylow.first-facts]].'
+- atom: grp.sylow.maximal-has-full-order
+  citation: '[[grp.sylow.maximal-has-full-order]], [[grp.foundations.subgroups-of-cyclic]], [[grp.sylow.first-facts]].'
+legacy_target: grp.sylow.sylow-of-dihedral
+references:
+- grp.foundations.subgroups-of-cyclic
+- grp.sylow.first-facts
+- grp.sylow.maximal-has-full-order
+annotations:
+  uses_note:
+  - '[[grp.sylow.maximal-has-full-order]], [[grp.foundations.subgroups-of-cyclic]], [[grp.sylow.first-facts]].'
+  packaging:
+  - 'Direct: a partition into equal pieces.'

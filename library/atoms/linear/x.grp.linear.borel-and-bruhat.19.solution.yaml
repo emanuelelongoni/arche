@@ -1,0 +1,26 @@
+id: x.grp.linear.borel-and-bruhat.19.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  If $w = s_i$, then $B \cup BP_wB$ is a subgroup by statement 3 of [[grp.linear.bn-pair-of-gl]].
+
+  Conversely, let $H = B \cup BP_wB$ be a subgroup. It contains $B$, so by statement 3 of [[grp.linear.parabolic-subgroups]], $H = P_J$ with $J = \lbrace i : P_{s_i} \in H \rbrace$, and by statement 2, $H$ is the union of the cells $C(v)$ with $v \in W_J$. The cells are disjoint and $H$ is the union of exactly two of them, $C(e)$ and $C(w)$; so $W_J = \lbrace e, w \rbrace$. Since $H \ne B = P_\emptyset$, $J$ is not empty: there is $i \in J$, and $s_i \in W_J = \lbrace e, w \rbrace$ with $s_i \ne e$. So $w = s_i$.
+source:
+  path: lessons/groups/linear/08-borel-and-bruhat.md
+  first: 1304
+  last: 1319
+solves: x.grp.linear.borel-and-bruhat.19
+techniques: []
+references:
+- grp.cosets.index-two-normal
+- grp.linear.bn-pair-of-gl
+- grp.linear.eg-four-subgroups-above-b-in-gl3
+- grp.linear.parabolic-subgroups
+annotations:
+  technique_note:
+  - None from the registry. The solution applies the classification of the subgroups containing $B$.
+  related_uses:
+  - '[[grp.linear.parabolic-subgroups]]; for $n = 3$ the two groups $B \cup C(s_1)$ and $B \cup C(s_2)$
+    are the middle groups of [[grp.linear.eg-four-subgroups-above-b-in-gl3]]; a union of two cosets $H
+    \cup gH$ that is a subgroup is the case of index $2$ in [[grp.cosets.index-two-normal]].'

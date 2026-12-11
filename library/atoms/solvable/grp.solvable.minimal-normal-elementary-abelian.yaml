@@ -1,0 +1,27 @@
+id: grp.solvable.minimal-normal-elementary-abelian
+kind: statement
+cluster: solvable
+status: draft
+body: |-
+  **Theorem (minimal normal subgroups of solvable groups).** Let $G$ be a finite solvable group and $N$ a minimal normal subgroup of $G$. Then $N$ is an elementary abelian $p$-group for some prime $p$: $N$ is abelian, every non-identity element of $N$ has order $p$, and $|N| = p^d$ with $d \ge 1$.
+
+  Solvability is used only to know that $N$ is solvable; Proof A below shows that the conclusion holds for any minimal normal subgroup that is finite and solvable, in any group.
+source:
+  path: lessons/groups/solvable/06-minimal-normal-and-maximal-subgroups.md
+  first: 131
+  last: 135
+references: []
+relations:
+- relation: specialises
+  target: grp.series.abelian-or-centreless-minimal-normal
+  reason: In a solvable group the non-abelian case cannot occur, since a subgroup of a solvable group
+    is solvable and a non-abelian simple group is not.
+- relation: specialises
+  target: grp.series.abelian-or-centreless-minimal-normal
+  reason: A minimal normal subgroup of a finite group is elementary abelian or a product of non-abelian
+    simple groups; in a solvable group the second alternative is excluded because a subgroup of a solvable
+    group is solvable.
+- relation: uses
+  target: grp.solvable.abelian-minimal-normal-prime-exponent
+  reason: Proof A shows that N' is trivial and then applies the theorem on abelian minimal normal subgroups
+    to N.

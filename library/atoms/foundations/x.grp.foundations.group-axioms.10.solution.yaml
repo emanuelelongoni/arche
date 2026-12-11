@@ -1,0 +1,29 @@
+id: x.grp.foundations.group-axioms.10.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answer.** B, C, D, E, A, F. Lines G and H do not belong.
+
+  B introduces $x, y, z$ and $a, b, c$, which every other line uses. C computes $f^{-1}(x \ast y)$, which D uses ("the line before"). E repeats the computation of C and D for the other bracketing ("in the same way as in the two lines before"), so it follows them. A compares the elements produced by D and E, and F applies $f$ to A's equation, using D and E to name the two sides.
+
+  Line G assumes that $\ast$ is commutative, which holds only if $G$ is abelian, and is not needed. Line H assumes that $X$ is finite, which is not given; and the reduction it states is false in general, since associativity must also hold on triples with repeated elements.
+source:
+  path: lessons/groups/foundations/02-group-axioms.md
+  first: 666
+  last: 692
+solves: x.grp.foundations.group-axioms.10
+techniques:
+- atom: tech.transport-structure-along-an-isomorphism
+  citation: '[[tech.transport-structure-along-an-isomorphism]].'
+references:
+- grp.foundations.transport-of-structure.proof-pull-each-axiom-back
+- grp.homs.homomorphism
+- tech.transport-structure-along-an-isomorphism
+annotations:
+  technique_note:
+  - '[[tech.transport-structure-along-an-isomorphism]].'
+  related_uses:
+  - This is the associativity step of [[grp.foundations.transport-of-structure.proof-pull-each-axiom-back]].
+    The same chain carries every law written as an equation across a bijection, which is why isomorphic
+    groups share every property defined from the operation alone; see [[grp.homs.homomorphism]].

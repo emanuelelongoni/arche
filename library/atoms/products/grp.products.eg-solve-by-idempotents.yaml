@@ -1,0 +1,17 @@
+id: grp.products.eg-solve-by-idempotents
+kind: example
+cluster: products
+status: draft
+body: |-
+  **Example (solving a system with idempotents).** Solve $x \equiv 2 \pmod 3$, $x \equiv 3 \pmod 5$, $x \equiv 2 \pmod 7$. The moduli are pairwise coprime and $M = 105$. Find, for each modulus, a multiple of the other two that is $1$ modulo it:
+
+  - a multiple of $35$ that is $1 \bmod 3$: $35 \equiv 2$, $70 \equiv 1$; take $70$;
+  - a multiple of $21$ that is $1 \bmod 5$: $21 \equiv 1$; take $21$;
+  - a multiple of $15$ that is $1 \bmod 7$: $15 \equiv 1$; take $15$.
+
+  So $70$, $21$ and $15$ reduce to $(1, 0, 0)$, $(0, 1, 0)$ and $(0, 0, 1)$ in $\mathbb{Z}/3 \times \mathbb{Z}/5 \times \mathbb{Z}/7$, and $x = 2 \cdot 70 + 3 \cdot 21 + 2 \cdot 15 = 233 \equiv 23 \pmod{105}$. Check: $23 = 7 \cdot 3 + 2 = 4 \cdot 5 + 3 = 3 \cdot 7 + 2$. By Theorem 2 the solutions are exactly the integers $\equiv 23 \pmod{105}$.
+source:
+  path: lessons/groups/products/03-crt.md
+  first: 453
+  last: 461
+references: []

@@ -1,0 +1,31 @@
+id: x.grp.pgroups.normalisers-grow.01.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** In $D_4$: $N(\langle s \rangle) = N(\langle r^2 s \rangle) = \langle s, r^2 \rangle$; $N(\langle rs \rangle) = N(\langle r^3 s \rangle) = \langle rs, r^2 \rangle$; the other six subgroups ($\lbrace e \rbrace$, $\langle r^2 \rangle$, $\langle r \rangle$, $\langle s, r^2 \rangle$, $\langle rs, r^2 \rangle$, $D_4$) have normaliser $D_4$. In $Q_8$ every one of the six subgroups has normaliser $Q_8$.
+
+  *$D_4$.* Its ten subgroups are: the trivial subgroup; the five subgroups of order $2$, $\langle r^2 \rangle$ and $\langle r^i s \rangle$ for $0 \le i \le 3$; the three of order $4$; and $D_4$. The trivial subgroup and $D_4$ are normal. $\langle r^2 \rangle$ is the centre, so it is normal. The subgroups of order $4$ have index $2$ and are normal ([[grp.cosets.index-two-normal]]). For $\langle r^i s \rangle$: an element $g$ normalises it exactly when $g r^i s g^{-1} = r^i s$. Conjugating $r^i s$ by $r^j$ gives $r^j r^i s r^{-j} = r^{i + 2j} s$, using $s r^{-j} = r^j s$; this is $r^i s$ exactly when $r^{2j} = e$, that is $j \in \lbrace 0, 2 \rbrace$. An element $r^j s$ can be written $r^{j-i} (r^i s)$, and $r^i s$ normalises $\langle r^i s \rangle$, so $r^j s$ normalises it exactly when $r^{j-i}$ does, that is when $j - i \equiv 0$ or $2$ modulo $4$. (Directly: $(r^j s)(r^i s)(r^j s)^{-1} = r^j r^{-i} s\, s\, s r^{-j} = r^{j-i} r^{j} s = r^{2j - i} s$, which is $r^i s$ exactly when $r^{2(j-i)} = e$.) So the normaliser is $\lbrace e, r^2, r^i s, r^{i+2} s \rbrace$: it is $\lbrace e, r^2, s, r^2 s \rbrace$ for $i$ even and $\lbrace e, r^2, rs, r^3 s \rbrace$ for $i$ odd.
+
+  *$Q_8$.* Its subgroups are $\lbrace 1 \rbrace$, $\langle -1 \rangle$ (the centre), $\langle i \rangle$, $\langle j \rangle$, $\langle k \rangle$ (each of index $2$) and $Q_8$: all normal.
+
+  In each group every subgroup other than $G$ is strictly smaller than its normaliser, as [[grp.pgroups.normalisers-grow]] requires.
+source:
+  path: lessons/groups/pgroups/05-normalisers-grow.md
+  first: 475
+  last: 494
+solves: x.grp.pgroups.normalisers-grow.01
+techniques: []
+references:
+- grp.cosets.dedekind-group
+- grp.cosets.index-two-normal
+- grp.pgroups.normalisers-grow
+- grp.zoo.d4
+- grp.zoo.q8
+annotations:
+  technique_note:
+  - None from the registry. Each normaliser is computed from the definition, using the formula for conjugating
+    $r^i s$.
+  related_uses:
+  - The data sheets are [[grp.zoo.d4]] and [[grp.zoo.q8]]. A group in which every subgroup is normal,
+    like $Q_8$, is a Dedekind group ([[grp.cosets.dedekind-group]]).

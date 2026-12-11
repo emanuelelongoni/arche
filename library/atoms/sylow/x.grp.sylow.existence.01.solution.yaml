@@ -1,0 +1,26 @@
+id: x.grp.sylow.existence.01.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  **Answer.** (a) $1$. (b) $2$. (c) $4$. (d) $1$. (e) $0$.
+
+  Each number is $\binom{p^n m}{p^n}$ for the prime $p$ given: (a) $12 = 2^2 \cdot 3$; (b) $18 = 3^2 \cdot 2$; (c) $20 = 5 \cdot 4$; (d) $24 = 2^3 \cdot 3$; (e) $12 = 2 \cdot 6$, with $n = 1$ and $m = 6$. By [[grp.sylow.binomial-congruence]], which holds whether or not $p$ divides $m$, the remainder is that of $m$: $3 \equiv 1 \pmod 2$, $2$, $4$, $3 \equiv 1 \pmod 2$, and $6 \equiv 0 \pmod 2$.
+
+  *Check.* The numbers are $495$, $48620 = 3 \cdot 16206 + 2$, $15504 = 5 \cdot 3100 + 4$, $735471$ and $66$.
+source:
+  path: lessons/groups/sylow/02-existence.md
+  first: 441
+  last: 460
+solves: x.grp.sylow.existence.01
+techniques: []
+references:
+- grp.actions.lucas-congruence
+- grp.sylow.binomial-congruence
+annotations:
+  technique_note:
+  - None from the registry. Each part is an instance of the binomial congruence, once the top number is
+    written as $p^n m$.
+  related_uses:
+  - '[[grp.actions.lucas-congruence]] gives the same remainders by another route; Exercise 17 computes
+    them by cancelling factors.'

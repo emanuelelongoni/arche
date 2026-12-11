@@ -1,0 +1,24 @@
+id: grp.classification.split-data-determine-group
+kind: statement
+cluster: classification
+status: draft
+body: |-
+  **Lemma (two parts and an action determine the group).** Let $G$ and $G'$ be groups. Suppose that $G$ has a normal subgroup $N$ and a subgroup $H$ with $N \cap H = \lbrace e \rbrace$ and $NH = G$, and that $G'$ has a normal subgroup $N'$ and a subgroup $H'$ with $N' \cap H' = \lbrace e \rbrace$ and $N'H' = G'$. Let $\varphi : N \to N'$ and $\psi : H \to H'$ be isomorphisms such that
+
+  $$\varphi(h n h^{-1}) = \psi(h)\, \varphi(n)\, \psi(h)^{-1} \qquad \text{for all } n \in N \text{ and } h \in H. \qquad (\dagger)$$
+
+  Then every element of $G$ is $nh$ for exactly one pair $(n, h)$ with $n \in N$ and $h \in H$, and the rule $nh \mapsto \varphi(n) \psi(h)$ is an isomorphism from $G$ to $G'$.
+
+  Moreover, $(\dagger)$ holds for all $n$ and $h$ as soon as it holds for all $n$ in a set that generates $N$ and all $h$ in a set that generates $H$.
+
+  Nothing is assumed finite. The normality of $N$ and of $N'$ is used to make sense of $(\dagger)$ and in the product rule of the proof.
+source:
+  path: lessons/groups/classification/06-order-12-completeness.md
+  first: 185
+  last: 195
+references: []
+relations:
+- relation: specialises
+  target: grp.products.semidirect-isomorphism-criterion
+  reason: The lemma is the case of the criterion in which the two actions correspond under isomorphisms
+    of the two factors; it is proved here directly.

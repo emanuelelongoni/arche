@@ -1,0 +1,20 @@
+id: grp.extensions.false-classes-count-groups.witness
+kind: witness
+cluster: extensions
+status: draft
+body: |-
+  $A = Q = C_3$; the action is trivial, since a homomorphism $C_3 \to \operatorname{Aut}(C_3) \cong C_2$ is trivial. By [[grp.extensions.h2-of-cyclic]], $H^2 \cong A / 3A = A$, with three classes $[f_0], [f_1], [f_2]$. The class $0$ gives $C_3 \times C_3$. For $a \ne 0$ a lift $u$ of $t$ has $u^3 = a \neq 0$, so $u$ has order $9$ and $G \cong C_9$. Three classes, two groups.
+
+  Order $8$ is the least possible. Below it, with $A$ and $Q$ non-trivial, the cases are $A = Q = C_2$ (two classes, giving $V_4$ and $C_4$) and, at order $6$, $C_3$ by $C_2$ with either action and $C_2$ by $C_3$ (one class each, giving $C_6$, $S_3$ and $C_6$). At order $8$, $A = V_4$ by $Q = C_2$ with trivial action has $H^2 \cong V_4 / 2V_4 = V_4$: four classes, giving $C_2^3$ once and $C_4 \times C_2$ three times. Another witness of order $8$ is $A = C_2$ by $Q = V_4$: eight classes and four groups, $C_2^3$, $C_4 \times C_2$ (three classes), $D_4$ (three classes) and $Q_8$ (one), which [[grp.extensions.central-extensions-of-c2-by-v4]] works out.
+
+  *Where the argument fails.* The bijection is with equivalence classes, and equivalence asks for a morphism that is the identity on $A$ and on $Q$. Extensions with isomorphic middle groups need not be equivalent ([[grp.extensions.false-isomorphic-middle-groups-equivalent]]): here the automorphism $a \mapsto -a$ of $A$ carries the class $[f_1]$ to $[f_2]$, a twist in the sense of [[grp.extensions.twisted-classes]].
+source:
+  path: lessons/groups/extensions/03-factor-sets.md
+  first: 387
+  last: 397
+refutes: grp.extensions.false-classes-count-groups
+references:
+- grp.extensions.central-extensions-of-c2-by-v4
+- grp.extensions.false-isomorphic-middle-groups-equivalent
+- grp.extensions.h2-of-cyclic
+- grp.extensions.twisted-classes

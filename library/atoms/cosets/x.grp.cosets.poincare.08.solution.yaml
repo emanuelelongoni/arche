@@ -1,0 +1,33 @@
+id: x.grp.cosets.poincare.08.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** Line 2: *Put $g = ah$.*
+
+  With that choice line 3 holds by the definition of $aH$. Line 4 holds because $a^{-1} b = hk$ gives $h = a^{-1} b k^{-1}$ on multiplying on the right by $k^{-1}$, and then $ah = a a^{-1} b k^{-1} = b k^{-1}$.
+
+  The other order of factors does not work: writing $a^{-1} b = k' h'$ with $k' \in K$ and $h' \in H$ (also possible, since $KH = G$ as well) and putting $g = ak'$ gives $g \in bK$ only if $ak' \in bK$, which there is no reason to expect, and $g \in aH$ only if $k' \in H$. The factor of $a^{-1} b$ that is multiplied onto $a$ must be the one from $H$.
+
+  Together with Proof B of [[grp.cosets.index-of-intersection-equality]], the statement shows that $G = HK$ makes the map $g(H \cap K) \mapsto (gH, gK)$ onto, and hence, when the indices are finite, $[G : H \cap K] = [G:H][G:K]$.
+source:
+  path: lessons/groups/cosets/05-poincare.md
+  first: 600
+  last: 625
+solves: x.grp.cosets.poincare.08
+techniques:
+- atom: tech.turn-coset-equality-into-membership
+  citation: '[[tech.turn-coset-equality-into-membership]]: a question about two cosets meeting becomes
+    the membership $a^{-1} b \in HK$.'
+references:
+- grp.cosets.eg-simultaneous-congruences
+- grp.cosets.index-of-intersection-equality
+- grp.cosets.intersection-of-cosets
+- tech.turn-coset-equality-into-membership
+annotations:
+  technique_note:
+  - '[[tech.turn-coset-equality-into-membership]]: a question about two cosets meeting becomes the membership
+    $a^{-1} b \in HK$.'
+  related_uses:
+  - Part 3 of [[grp.cosets.intersection-of-cosets]]; the solution of simultaneous congruences in [[grp.cosets.eg-simultaneous-congruences]]
+    and Exercise 9.

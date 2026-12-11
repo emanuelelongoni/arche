@@ -1,0 +1,30 @@
+id: x.grp.zoo.klein-four-and-elementary-abelian.10.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** (a) $1$. (b) $7$. (c) $1$.
+
+  A subgroup isomorphic to $V_4$ consists of four elements $x$ with $x + x = 0$, and in an abelian group the elements with $x + x = 0$ form a subgroup (if $2x = 0$ and $2y = 0$ then $2(x + y) = 0$). So if a group has exactly four such elements, they form its only subgroup isomorphic to $V_4$.
+
+  (a) In $C_2 \times C_4$, $2(x, y) = (0, 2y)$, which is $0$ exactly when $y \in \lbrace 0, 2 \rbrace$. That gives four elements: $(0,0), (1,0), (0,2), (1,2)$. They form a subgroup of exponent $2$ and order $4$, so one copy of $V_4$.
+  (b) Every subgroup of order $4$ of $C_2^3$ is elementary abelian of rank $2$, a copy of $V_4$, and there are $\binom{3}{2}_2 = 7$ of them ([[grp.zoo.eg-subgroups-of-c2-cubed]]).
+  (c) In $C_4 \times C_4$, $2(x, y) = 0$ exactly when $x, y \in \lbrace 0, 2 \rbrace$: four elements, so one copy.
+source:
+  path: lessons/groups/zoo/02-klein-four-and-elementary-abelian.md
+  first: 720
+  last: 739
+solves: x.grp.zoo.klein-four-and-elementary-abelian.10
+techniques: []
+references:
+- grp.abelian.finite-structure
+- grp.pgroups.unique-subgroup-of-order-p
+- grp.zoo.eg-subgroups-of-c2-cubed
+annotations:
+  technique_note:
+  - None from the registry. The count uses that the elements of order dividing $2$ in an abelian group
+    form a subgroup.
+  related_uses:
+  - That subgroup of elements of order dividing $p$ is how the number of factors of a finite abelian $p$-group
+    is read off in [[grp.abelian.finite-structure]]; [[grp.pgroups.unique-subgroup-of-order-p]] uses the
+    case where it has order $p$.

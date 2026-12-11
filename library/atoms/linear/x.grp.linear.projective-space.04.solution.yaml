@@ -1,0 +1,35 @@
+id: x.grp.linear.projective-space.04.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **Answer.** (a) $13 \cdot 12 \cdot 9 \cdot 4 = 5616$. (b) $4$. (c) $1$. (d) $15 \cdot 14 \cdot 12 \cdot 8 \cdot 1 = 20160$.
+
+  (a) $P^2(\mathbb{F}_3)$ has $13$ points and $4$ points on each line. Choose $x_1$ ($13$ ways), then $x_2 \ne x_1$ ($12$ ways), then $x_3$ off the line $x_1x_2$ ($13 - 4 = 9$ ways). The three lines $x_1x_2$, $x_1x_3$, $x_2x_3$ are different and meet pairwise in $x_1, x_2, x_3$, so their union has $3 \cdot 4 - 3 = 9$ points, and $x_4$ must avoid them: $4$ ways. These $4$-tuples are the ordered projective frames (three points of a plane span $\mathbb{F}_3^3$ exactly when they are not collinear), and $5616 = 11232/2 = |PGL_3(\mathbb{F}_3)|$, as [[grp.linear.projective-frames]] says it must be.
+
+  (b) A matrix fixing the three points is diagonal, $\mathrm{diag}(d_1, d_2, d_3)$, with $2^3 = 8$ choices; two of them give the same element of $PGL_3(\mathbb{F}_3)$ exactly when they differ by a scalar $\pm 1$. So $8/2 = 4$ elements, represented by $\mathrm{diag}(1, 1, 1)$, $\mathrm{diag}(1, 1, 2)$, $\mathrm{diag}(1, 2, 1)$, $\mathrm{diag}(1, 2, 2)$.
+
+  (c) $(\langle e_1 \rangle, \langle e_2 \rangle, \langle e_3 \rangle, \langle e_1 + e_2 + 2e_3 \rangle)$ is a frame, because all three coordinates of the last vector are non-zero. So exactly one element of $PGL_3(\mathbb{F}_3)$ carries the standard frame to it; it is the image of $\mathrm{diag}(1, 1, 2)$. This agrees with (a) and (b): the $4$ elements of (b) send $\langle e_1 + e_2 + e_3 \rangle$ to the $4$ possible fourth points of a frame.
+
+  (d) In $P^3(\mathbb{F}_2)$ points are non-zero vectors, and the condition says that every four of the five vectors are independent. Choose an ordered basis of $\mathbb{F}_2^4$: $15 \cdot 14 \cdot 12 \cdot 8$ ways. The fifth vector must have all four coordinates non-zero in that basis, so it is the sum of the four: $1$ way. The total, $20160$, is $|GL_4(\mathbb{F}_2)| = |PGL_4(\mathbb{F}_2)|$.
+source:
+  path: lessons/groups/linear/07-projective-space.md
+  first: 595
+  last: 619
+solves: x.grp.linear.projective-space.04
+techniques:
+- atom: tech.count-by-successive-choices
+  citation: '[[tech.count-by-successive-choices]].'
+references:
+- grp.linear.order-of-gl.proof-count-ordered-bases
+- grp.linear.pgl2-sharply-three-transitive
+- grp.linear.projective-frames
+- grp.permutations.order-of-k-transitive-group
+- tech.count-by-successive-choices
+annotations:
+  technique_note:
+  - '[[tech.count-by-successive-choices]].'
+  related_uses:
+  - The same count for $n = 2$ gives $|PGL_2(\mathbb{F}_q)| = (q + 1)q(q - 1)$ ([[grp.linear.pgl2-sharply-three-transitive]]);
+    counting ordered bases gives $|GL_n(\mathbb{F}_q)|$ ([[grp.linear.order-of-gl.proof-count-ordered-bases]]);
+    the general statement behind it is [[grp.permutations.order-of-k-transitive-group]].

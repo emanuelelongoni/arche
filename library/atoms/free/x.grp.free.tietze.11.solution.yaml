@@ -1,0 +1,35 @@
+id: x.grp.free.tietze.11.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  **The missing step.** *Conjugation by $\Delta$ exchanges $a$ and $b$: $\Delta a \Delta^{-1} = b$ and $\Delta b \Delta^{-1} = a$.*
+
+  *Proof.* Use the two expressions for $\Delta$:
+
+  $$\Delta a = (bab)\,a = b\,(aba) = b\,\Delta, \qquad \Delta b = (aba)\,b = a\,(bab) = a\,\Delta .$$
+
+  So $\Delta a \Delta^{-1} = b$ and $\Delta b \Delta^{-1} = a$. Conjugation by $\Delta$ is a homomorphism, so it sends $a^4 \mapsto b^4$ and $b^5 \mapsto a^5$, and step 3 follows: from $a^4 = b^5$, $b^4 = \Delta a^4 \Delta^{-1} = \Delta b^5 \Delta^{-1} = a^5$.
+
+  The other steps, checked. Step 4: $b^5 = b^4 b$ and $b^4 = a^5$. Step 5: with $b = a^{-1}$, $aba = a\,a^{-1}a = a$ and $bab = a^{-1}a\,a^{-1} = a^{-1}$. Step 6 as written.
+
+  The same argument shows that $\langle a, b \mid aba = bab,\ a^n = b^{n+1} \rangle$ is trivial for every $n \ge 1$: step 3 gives $b^n = a^{n+1}$, step 4 gives $a^n = b^n\, b = a^{n+1}b$ and so $b = a^{-1}$, step 5 is unchanged and gives $b = a$, and then $a^n = b^{n+1} = a^{n+1}$ gives $a = e$.
+source:
+  path: lessons/groups/free/10-tietze.md
+  first: 869
+  last: 899
+solves: x.grp.free.tietze.11
+techniques: []
+references:
+- grp.free.eg-a-trivial-group-in-disguise
+- grp.free.higman-relations-no-finite-quotients
+- grp.free.trefoil-two-presentations
+- x.grp.free.tietze.07
+annotations:
+  technique_note:
+  - None from the registry. The step finds an element whose conjugation exchanges the two generators and
+    applies that symmetry to the second relation.
+  related_uses:
+  - The element $\Delta$ is the element $a$ of $T$ in [[grp.free.trefoil-two-presentations]] (there $xyx$),
+    and $\Delta^2$ is the central element of [[x.grp.free.tietze.07]]. Another trivial group in disguise
+    is [[grp.free.eg-a-trivial-group-in-disguise]]; a family where triviality is much harder is [[grp.free.higman-relations-no-finite-quotients]].

@@ -1,0 +1,21 @@
+id: grp.cosets.left-right-bijection.proof-check-representatives.comparison
+kind: comparison
+cluster: cosets
+status: draft
+body: '**Comparing the two proofs.** Both rest on the reversal $(gh)^{-1} = h^{-1} g^{-1}$, so they are
+  one idea: Proof B is the set identity of Proof A read off on representatives. Proof A is shorter, and
+  it shows that the bijection is a natural operation on subsets that needs no choices. Proof B shows where
+  the naive rule $aH \mapsto Ha$ breaks: for it, the chain would need $a^{-1} b \in H \iff a b^{-1} \in
+  H$, and that fails in general ([[grp.cosets.false-gh-to-hg-well-defined]]). Proof B''s pattern, "two
+  names of one coset give the same output", is the check that every map defined on cosets needs, and the
+  one that [[grp.cosets.quotient-group]] makes for multiplication.'
+source:
+  path: lessons/groups/cosets/01-cosets.md
+  first: 289
+  last: 304
+source_proof_group:
+- grp.cosets.left-right-bijection.proof-inversion-swaps-sides
+- grp.cosets.left-right-bijection.proof-check-representatives
+references:
+- grp.cosets.false-gh-to-hg-well-defined
+- grp.cosets.quotient-group

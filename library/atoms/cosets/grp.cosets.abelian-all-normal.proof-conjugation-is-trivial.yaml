@@ -1,0 +1,30 @@
+id: grp.cosets.abelian-all-normal.proof-conjugation-is-trivial
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof of the proposition on normal subgroups for free.**
+
+  *Idea.* Conjugating a central element does nothing.
+
+  1. For $\lbrace e \rbrace$: $g e g^{-1} = e$. For $G$: $g x g^{-1}$ is an element of $G$. So condition 2 of [[grp.cosets.normal-subgroup]] holds for both.
+  2. If $h$ is central then $g h g^{-1} = h g g^{-1} = h$ ([[grp.cosets.class-of-central-element]]). So $g H g^{-1} = H$ for every $g$ whenever every element of $H$ is central, which is condition 1. The centre and every subgroup of it consist of central elements.
+  3. In an abelian group every element is central, so part 2 applies to every subgroup. $\blacksquare$
+source:
+  path: lessons/groups/cosets/08-normal-subgroups.md
+  first: 258
+  last: 269
+cited_uses:
+- atom: grp.cosets.class-of-central-element
+  citation: '[[grp.cosets.normal-subgroup]], [[grp.cosets.class-of-central-element]].'
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.cosets.normal-subgroup]], [[grp.cosets.class-of-central-element]].'
+legacy_target: grp.cosets.abelian-all-normal
+references:
+- grp.cosets.class-of-central-element
+- grp.cosets.normal-subgroup
+annotations:
+  uses_note:
+  - '[[grp.cosets.normal-subgroup]], [[grp.cosets.class-of-central-element]].'
+  packaging:
+  - Direct.

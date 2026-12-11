@@ -1,0 +1,37 @@
+id: x.grp.series.groups-with-operators.10.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  (a) A $W$-subgroup is a subspace $U$ with $A U \subseteq U$: an *$A$-invariant subspace*. A $W$-series is a chain $V = V_0 > V_1 > \cdots > V_k = 0$ of invariant subspaces, and it is a $W$-composition series when each $V_{i-1}/V_i$ has no invariant subspace other than $0$ and itself (the map induced by $A$ on the quotient is *irreducible*). Such a series exists. If $V = 0$, the series of length $0$ is one. Otherwise, the scalars are among the operators, so every $W$-series is a $K$-series; $V$ has a $K$-composition series of length $n$ ([[grp.series.dimension-from-jordan-holder]]), so by part 4 of [[grp.series.operator-jordan-holder]], applied to $V$ with the operators $K$, every $W$-series without repeated terms has length at most $n$. The series $V > 0$ is one, so there is one of greatest length; as in Exercise 16(a), it has no proper $W$-refinement (deleting repeated terms from one would give a longer $W$-series without repeated terms), and by part 1 of the same theorem it is a $W$-composition series. Choose a basis of $V$ adapted to the chain: first a basis of $V_{k-1}$, then vectors completing it to a basis of $V_{k-2}$, and so on. This is possible. Each $V_{i-1}$ and each $V_{i-1}/V_i$ has a finite basis by Exercise 5(a). If $b_1, \dots, b_m \in V_{i-1}$ have cosets forming a basis of $V_{i-1}/V_i$, the solution of Exercise 5(b), applied in $V_{i-1}$, shows that they are independent and span a complement $C$ of $V_i$ in $V_{i-1}$; so a basis of $V_i$ followed by $b_1, \dots, b_m$ spans $V_i + C = V_{i-1}$, and it is independent because $V_i \cap C = 0$. In this basis $A$ is block upper triangular. Its diagonal blocks, from the top left, are the matrices of the maps induced on $V_{k-1}/V_k$, $V_{k-2}/V_{k-1}$, and so on up to $V_0/V_1$; that is, the block for $V_{i-1}/V_i$ is the matrix of the map induced on it, and each block is irreducible.
+
+  (b) Two factors are $W$-isomorphic exactly when there is a linear bijection between them carrying the induced map on one to the induced map on the other, that is when the two diagonal blocks are similar matrices. So the theorem says: in any two block triangular forms of $A$ with irreducible diagonal blocks, the blocks are the same up to order and similarity, and there are the same number of them. Over $\mathbb{C}$ every linear map of a non-zero finite-dimensional space has an eigenvector, since its characteristic polynomial has a root by the fundamental theorem of algebra; so the map induced by $A$ on any non-zero factor has an eigenvector, which spans an invariant line, so the irreducible blocks are $1 \times 1$, the form is triangular, and its diagonal entries are the same list, up to order, in every triangular form. (They are the eigenvalues with multiplicity, as the characteristic polynomial also shows.)
+
+  (c) An invariant line is spanned by an eigenvector, and the eigenvalues are the roots of $X^2 + 1$.
+
+  - Over $\mathbb{F}_3$, $X^2 + 1$ has no root (the squares in $\mathbb{F}_3$ are $0$ and $1$, and $-1 = 2$ is not one), so there is no invariant line: $V$ is $W$-simple, one block of size $2$.
+  - Over $\mathbb{F}_5$, $X^2 + 1 = (X - 2)(X - 3)$, with eigenvectors $(1, 3)$ for $2$ and $(1, 2)$ for $3$. There are two invariant lines and two $W$-composition series, $V > \langle (1,3) \rangle > 0$ and $V > \langle (1,2) \rangle > 0$, with diagonal entries $2, 3$ and $3, 2$: the same pair in the other order.
+  - Over $\mathbb{F}_2$, $A = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ and $X^2 + 1 = (X + 1)^2$. The only invariant line is spanned by $(1, 1)$, so there is a single $W$-composition series, with both blocks equal to $(1)$. $A$ is not the identity, so it is not diagonalisable: the theorem fixes the blocks but says nothing about whether the triangular form can be made diagonal.
+
+  *What else one might find.* The determinant of $A$ is the product of the determinants of the blocks, and the characteristic polynomial of $A$ is the product of theirs. Whether the series splits as a direct sum is the subject of Maschke's theorem in the setting of group representations ([[grp.extensions.maschke]]).
+source:
+  path: lessons/groups/series/07-groups-with-operators.md
+  first: 679
+  last: 706
+solves: x.grp.series.groups-with-operators.10
+techniques:
+- atom: tech.stabilise-a-flag
+  citation: '[[tech.stabilise-a-flag]] (a block triangular matrix is one that preserves a chain of subspaces).'
+references:
+- grp.extensions.maschke
+- grp.linear.bruhat
+- grp.series.dimension-from-jordan-holder
+- grp.series.fitting-decomposition-of-a-linear-map
+- grp.series.operator-jordan-holder
+- tech.stabilise-a-flag
+annotations:
+  technique_note:
+  - '[[tech.stabilise-a-flag]] (a block triangular matrix is one that preserves a chain of subspaces).'
+  related_uses:
+  - The upper triangular matrices of $GL_n(\mathbb{F}_q)$ are the stabiliser of a complete flag ([[grp.linear.bruhat]]);
+    a linear map splits along its invariant subspaces in [[grp.series.fitting-decomposition-of-a-linear-map]].

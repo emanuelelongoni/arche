@@ -1,0 +1,16 @@
+id: grp.foundations.false-one-sided-division.witness
+kind: witness
+cluster: foundations
+status: draft
+body: |-
+  The same semigroup, $x \ast y = y$ on $\lbrace p, q \rbrace$. For each $a$, $aS = \lbrace a \ast p, a \ast q \rbrace = \lbrace p, q \rbrace = S$. It is not a group, as shown above. Here $Sa = \lbrace a \rbrace$ for each $a$.
+
+  *Where the argument fails.* Proof A obtains its candidate identity by solving $ya = a$, and the left inverses by solving $yb = e$. Both are equations of the form $ya = b$, about which $aS = S$ says nothing. In this witness the step that finds $e$ happens to succeed ($p \ast p = p$), but the step that finds left inverses fails: $y \ast b = b$ for every $y$, so $y \ast b = e$ has no solution when $b \ne e$.
+
+  In general even the first step can fail, since it needs $a \in Sa$, which $aS = S$ does not supply. For a witness, let $S$ be the set of injective maps $f$ from $\lbrace 0, 1, 2, \dots \rbrace$ to itself whose image leaves out infinitely many numbers (for instance $n \mapsto 2n$), with the product $fg$ defined as *first $f$, then $g$*, that is $g \circ f$. Composites of such maps are again such maps, and composition is associative. For each $f$, $fS = S$: given $h \in S$, define $g$ on the image of $f$ by $g(f(n)) = h(n)$, which is well defined because $f$ is injective, split the infinite set of numbers outside the image of $h$ into two infinite halves, and send the numbers outside the image of $f$ injectively into the first half. Then $g$ is injective, the second half lies outside its image, so $g \in S$, and $fg = g \circ f = h$. But $f \notin Sf$: if $gf = f$, that is $f \circ g = f$, then $g(n) = n$ for every $n$ because $f$ is injective, and the identity map is not in $S$. So the equation $yf = f$ has no solution for any $f$.
+source:
+  path: lessons/groups/foundations/03-first-consequences.md
+  first: 492
+  last: 502
+refutes: grp.foundations.false-one-sided-division
+references: []

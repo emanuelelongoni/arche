@@ -1,0 +1,49 @@
+id: tech.take-a-minimal-counterexample
+kind: technique
+cluster: techniques
+status: draft
+body: Suppose the statement fails, choose a group of least order for which it fails, and use that every
+  proper subgroup and every proper quotient satisfies the statement to restrict its structure until a
+  contradiction appears.
+source:
+  path: lessons/techniques/registry.yaml
+details:
+  id: tech.take-a-minimal-counterexample
+  name: Take a minimal counterexample
+  move: Suppose the statement fails, choose a group of least order for which it fails, and use that every
+    proper subgroup and every proper quotient satisfies the statement to restrict its structure until
+    a contradiction appears.
+  cue: A statement inherited by subgroups and quotients, where no direct induction step is visible but
+    minimality has strong structural consequences.
+  instances:
+  - grp.solvable.hall-existence
+  - grp.solvable.schur-zassenhaus
+  - grp.solvable.burnside-paqb
+  - grp.sylow.existence
+  near:
+  - tech.induct-on-the-order
+  - tech.choose-an-extremal-object
+  - tech.take-a-minimal-normal-subgroup
+references: []
+relations:
+- relation: catalogue-instance
+  target: grp.solvable.burnside-paqb
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.solvable.hall-existence
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.solvable.schur-zassenhaus
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.sylow.existence
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: confusable-with
+  target: tech.choose-an-extremal-object
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.induct-on-the-order
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.take-a-minimal-normal-subgroup
+  reason: The technique catalogue identifies these moves as easily confused.

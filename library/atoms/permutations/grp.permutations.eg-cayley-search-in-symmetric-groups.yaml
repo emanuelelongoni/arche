@@ -1,0 +1,17 @@
+id: grp.permutations.eg-cayley-search-in-symmetric-groups
+kind: example
+cluster: permutations
+status: draft
+body: |-
+  **Example (to find a group with a property, search among permutations).** Suppose we want to know whether there is a group with some property that is preserved by isomorphisms: of order $12$ with no subgroup of order $6$, say. By Cayley's theorem, there exists a finite group with the property exactly when some subgroup of some $S_n$ has it, because every finite group is isomorphic to one and isomorphisms preserve the property. So the search can be made among permutation groups, where elements can be written down and multiplied.
+
+  Here the search ends quickly. $A_4$, the even permutations of four points, has order $12$ ([[grp.permutations.alternating-group]]), and it has no subgroup of order $6$ ([[grp.permutations.a4-no-subgroup-of-order-6]], confirmed by the script by trying every $6$-element subset). So the answer is yes, and the question "does every group of order $12$ have a subgroup of order $6$?" is settled by a group of permutations of four points.
+
+  The same move finds a non-abelian group of order $21$ in $S_7$ (Exercise 16). In practice one searches in a small $S_n$ first; Cayley's theorem guarantees that $S_{|G|}$ is always large enough, so the search is complete in principle.
+source:
+  path: lessons/groups/permutations/07-cayley.md
+  first: 420
+  last: 426
+references:
+- grp.permutations.a4-no-subgroup-of-order-6
+- grp.permutations.alternating-group

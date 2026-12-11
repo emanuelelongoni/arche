@@ -1,0 +1,34 @@
+id: x.grp.cosets.product-of-subgroups.14.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  $S$ is a copy of $S_{n-1}$ and has $(n-1)!$ elements. The cycle $c$ sends $i$ to $i + 1$ for $i < n$ and sends $n$ to $1$, so $c^k(n) = k$ for $1 \le k \le n - 1$, and $c^n = e$. Hence $c$ has order $n$, $C = \lbrace e, c, \dots, c^{n-1} \rbrace$ has $n$ elements, and no $c^k$ with $1 \le k \le n - 1$ fixes $n$. So $S \cap C = \lbrace e \rbrace$.
+
+  By [[grp.cosets.product-formula]], $|SC| = (n-1)! \cdot n = n!$. The set $SC$ is contained in $S_n$, which has $n!$ elements, so $SC = S_n$. By [[grp.cosets.factorisation-criterion]], also $CS = S_n$. Since $S \cap C = \lbrace e \rbrace$, each element of $SC$ is $\tau c^k$ for exactly one pair ([[grp.cosets.product-fibres]]), and the $n$ elements of $C$ are $c^0, \dots, c^{n-1}$. $\blacksquare$
+
+  The factors of a given $\sigma$ can be found directly: $\tau = \sigma c^{-k}$ must fix $n$, that is $c^{-k}(n) = \sigma^{-1}(n)$. The points $c^{-k}(n)$ for $k = 0, \dots, n-1$ are the $n$ points in some order, so exactly one $k$ satisfies this.
+source:
+  path: lessons/groups/cosets/04-product-of-subgroups.md
+  first: 701
+  last: 718
+solves: x.grp.cosets.product-of-subgroups.14
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.compare-sizes-to-force-equality]].'
+references:
+- grp.cosets.eg-a5-as-a-product
+- grp.cosets.factorisation-criterion
+- grp.cosets.product-fibres
+- grp.cosets.product-formula
+- grp.products.complement
+- tech.compare-sizes-to-force-equality
+annotations:
+  technique_note:
+  - '[[tech.compare-sizes-to-force-equality]].'
+  related_uses:
+  - The same count gives $A_5 = A_4 C_5$ in [[grp.cosets.eg-a5-as-a-product]], and exact factorisations
+    of this kind are the complements of [[grp.products.complement]] when one factor is normal. Here $S$
+    is not normal when $n \ge 3$, since conjugating it by $(n-1\ n)$ gives the permutations fixing $n
+    - 1$. For $n = 3$ the factor $C$ is $A_3$, which is normal in $S_3$, so $S_3 = SC$ is a semidirect
+    product; for $n \ge 4$ neither factor is normal.

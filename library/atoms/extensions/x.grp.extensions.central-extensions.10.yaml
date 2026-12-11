@@ -1,0 +1,22 @@
+id: x.grp.extensions.central-extensions.10
+kind: problem
+cluster: extensions
+status: draft
+body: |-
+  The following argument claims that if $G / Z(G)$ is abelian then $G$ is abelian. Exactly one step is wrong. Which, and why?
+
+  > Let $Z = Z(G)$, let $s$ be a section of $G \to G/Z$, and let $g, h \in G$ with $x = gZ$ and $y = hZ$.
+  > (1) $g = s(x)\, a$ and $h = s(y)\, b$ for some $a, b \in Z$, since $g$ and $s(x)$ lie in the same coset of $Z$, and so do $h$ and $s(y)$.
+  > (2) Since $a$ and $b$ are central, $gh = s(x)\, s(y)\, ab$ and $hg = s(y)\, s(x)\, ab$.
+  > (3) $s(x)\, s(y)$ lies in the coset $xy$, so $s(x)\, s(y) = s(xy)\, z$ for some $z \in Z$.
+  > (4) Likewise $s(y)\, s(x) = s(yx)\, z$ with the same $z$, since $yx = xy$.
+  > (5) So $s(x)\, s(y) = s(xy)\, z = s(yx)\, z = s(y)\, s(x)$, and by (2), $gh = hg$.
+source:
+  path: lessons/groups/extensions/04-central-extensions.md
+  first: 643
+  last: 665
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

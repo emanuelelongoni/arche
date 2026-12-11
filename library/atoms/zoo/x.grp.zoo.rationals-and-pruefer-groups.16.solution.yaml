@@ -1,0 +1,27 @@
+id: x.grp.zoo.rationals-and-pruefer-groups.16.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  If $H = \lbrace 0 \rbrace$, take $K = \mathbb{Z}$. Let $H \ne \lbrace 0 \rbrace$.
+
+  *Some prime $p$ has $pH \ne H$.* Suppose $pH = H$ for every prime $p$. Then $nH = H$ for every $n \ge 1$, by induction on the number of prime factors of $n$, since $(pn')H = p(n'H)$. Take an integer $z \ne 0$ in $H$ and any rational $a/b$ with $b \ge 1$. As $H = (zb)H$, there is $h \in H$ with $z = zb \cdot h$, so $h = 1/b$ and $a/b = ah \in H$. Then $H = \mathbb{Q}$, against the hypothesis.
+
+  *The subgroup.* Fix such a $p$ and let $K = \lbrace h/p : h \in H \rbrace$. It is a subgroup, being the image of $H$ under the automorphism $x \mapsto x/p$ of $\mathbb{Q}$. It contains $H$, because $h = (ph)/p$ and $ph \in H$. If $K = H$, then multiplying by $p$ gives $H = pH$, against the choice of $p$. If $K = \mathbb{Q}$, then $H = pK = p\mathbb{Q} = \mathbb{Q}$, against the hypothesis. So $H < K < \mathbb{Q}$.
+source:
+  path: lessons/groups/zoo/14-rationals-and-pruefer-groups.md
+  first: 835
+  last: 852
+solves: x.grp.zoo.rationals-and-pruefer-groups.16
+techniques: []
+references:
+- grp.abelian.divisible-group
+- grp.zoo.q-no-minimal-or-maximal-subgroup
+annotations:
+  technique_note:
+  - None from the registry. The solution moves $H$ by an automorphism of $\mathbb{Q}$ and compares the
+    image with $H$.
+  related_uses:
+  - This gives a second proof of Part 2 of [[grp.zoo.q-no-minimal-or-maximal-subgroup]], which names the
+    larger subgroup where the proof above only shows that one exists. The first step shows that $\mathbb{Q}$
+    is the only non-zero subgroup $S$ of itself with $nS = S$ for all $n$; compare [[grp.abelian.divisible-group]].

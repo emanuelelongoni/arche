@@ -1,0 +1,20 @@
+id: grp.order.false-maximal-normal-is-maximal.witness
+kind: witness
+cluster: order
+status: draft
+body: |-
+  $A_5$ is simple ([[grp.permutations.a5-simple]]), so $\lbrace e \rbrace$ is a maximal normal subgroup: the only normal subgroup strictly containing it is $A_5$. It is not a maximal subgroup: $\lbrace e \rbrace \subsetneq \langle (1\,2\,3) \rangle \subsetneq A_5$.
+
+  *Exactly when the two agree.* Let $N$ be a maximal normal subgroup of $G$, so $G/N$ is simple (proof of [[grp.order.maximal-normal-subgroup-exists]], second paragraph, which uses only maximality). By the correspondence theorem ([[grp.homs.correspondence]]), $N$ is a maximal subgroup exactly when $G/N$ has no subgroups but the trivial one and itself, which for a non-trivial group means prime order (the lemma in [[grp.order.abelian-maximal-subgroup-criterion.proof-simple-abelian-quotient]]). So $N$ is a maximal subgroup exactly when $[G:N]$ is prime. A witness is therefore a group with a simple quotient whose order is not prime; such a quotient is not abelian, since in an abelian group every subgroup is normal and a simple abelian group has prime order by the same lemma.
+
+  *Where the argument fails.* A subgroup between $N$ and $G$ that is not normal is invisible to the definition of a maximal normal subgroup; in $A_5$ every subgroup between $\lbrace e \rbrace$ and $A_5$ other than these two is of this kind.
+source:
+  path: lessons/groups/order/07-zorn.md
+  first: 501
+  last: 511
+refutes: grp.order.false-maximal-normal-is-maximal
+references:
+- grp.homs.correspondence
+- grp.order.abelian-maximal-subgroup-criterion.proof-simple-abelian-quotient
+- grp.order.maximal-normal-subgroup-exists
+- grp.permutations.a5-simple

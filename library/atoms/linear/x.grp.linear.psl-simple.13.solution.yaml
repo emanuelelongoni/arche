@@ -1,0 +1,37 @@
+id: x.grp.linear.psl-simple.13.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  A normal subgroup $N$ is a union of classes containing the class of the identity ([[grp.actions.normal-subgroup-is-union-of-classes]]), so
+
+  $$|N| = 1 + 63a + 72b + 56c, \qquad a \in \lbrace 0, 1 \rbrace,\ 0 \le b \le 3,\ 0 \le c \le 4,$$
+
+  and $|N|$ divides $504 = 8 \cdot 63$ ([[grp.cosets.lagrange]]). That answers the second question: the candidates are the $2 \cdot 4 \cdot 5 = 40$ numbers of this form.
+
+  *If $a = 0$:* $|N| = 1 + 8(9b + 7c)$ is odd and leaves remainder $1$ on division by $8$. The odd divisors of $504$ are the divisors of $63$: $1, 3, 7, 9, 21, 63$. Of these only $1$ and $9$ leave remainder $1$. $|N| = 9$ would need $9b + 7c = 1$, which has no solution in integers $b, c \ge 0$. So $|N| = 1$.
+
+  *If $a = 1$:* $|N| = 64 + 72b + 56c = 8m$ with $m = 8 + 9b + 7c$, and $8m$ divides $8 \cdot 63$ exactly when $m$ divides $63$. Since $m \ge 8$, $m \in \lbrace 9, 21, 63 \rbrace$, so $9b + 7c \in \lbrace 1, 13, 55 \rbrace$. The value $1$ is impossible. For $13$: $b = 0$ gives $7c = 13$ and $b = 1$ gives $7c = 4$; neither has a solution. For $55$: $b = 0, 1, 2, 3$ give $7c = 55, 46, 37, 28$, and only the last has a solution, $c = 4$. So $(a, b, c) = (1, 3, 4)$: all classes, and $N$ is the whole group.
+
+  Hence the only normal subgroups have orders $1$ and $504$, and $PSL_2(\mathbb{F}_8)$ is simple.
+source:
+  path: lessons/groups/linear/10-psl-simple.md
+  first: 946
+  last: 972
+solves: x.grp.linear.psl-simple.13
+techniques:
+- atom: tech.build-normal-subgroups-from-classes
+  citation: '[[tech.build-normal-subgroups-from-classes]].'
+references:
+- grp.actions.normal-subgroup-is-union-of-classes
+- grp.cosets.lagrange
+- grp.linear.psl-simple.proof-class-sizes-have-no-admissible-union
+- grp.zoo.a5-normal-subgroups
+- grp.zoo.psl2-f7-classes-and-simplicity
+- tech.build-normal-subgroups-from-classes
+annotations:
+  technique_note:
+  - '[[tech.build-normal-subgroups-from-classes]].'
+  related_uses:
+  - '[[grp.linear.psl-simple.proof-class-sizes-have-no-admissible-union]]; [[grp.zoo.a5-normal-subgroups]];
+    [[grp.zoo.psl2-f7-classes-and-simplicity]].'

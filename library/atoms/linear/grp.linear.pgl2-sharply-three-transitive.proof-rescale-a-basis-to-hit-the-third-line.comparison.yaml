@@ -1,0 +1,28 @@
+id: grp.linear.pgl2-sharply-three-transitive.proof-rescale-a-basis-to-hit-the-third-line.comparison
+kind: comparison
+cluster: linear
+status: draft
+body: '**Comparing the two proofs.** The ideas differ. Proof A works in coordinates: it reduces everything
+  to the standard triple $(\infty, 0, 1)$, so it needs an explicit normalising map, with a separate first
+  step when a point is $\infty$, and it hands over the formula of statement 2, which is what one computes
+  with (the cross-ratio is defined by it). Proof B never chooses coordinates and treats $\infty$ like
+  every other line; what it shows that Proof A hides is why the number is three: two lines leave a basis
+  free up to two independent scalars, and the third line ties the two scalars together. Proof B generalises:
+  in $F^n$, $n + 1$ points of which any $n$ span give a basis up to one common scalar, which is the simple
+  transitivity of $PGL_n(F)$ on projective frames ([[grp.linear.projective-frames]]). Proof A generalises
+  in a different direction, to any group in which the stabiliser of a standard configuration can be computed;
+  the same pattern finds isometries of the plane from three points ([[grp.linear.isometry-determined-by-three-points]]).
+  Proof B proves statement 1 only; but either proof of statement 1, with orbit–stabiliser, gives the order
+  of $PGL_2(\mathbb{F}_q)$ as in statement 3, and it agrees with $|GL_2(\mathbb{F}_q)|/(q-1) = (q^2 -
+  1)(q^2 - q)/(q - 1)$ ([[grp.linear.order-of-gl]]).'
+source:
+  path: lessons/groups/linear/06-projective-line.md
+  first: 221
+  last: 238
+source_proof_group:
+- grp.linear.pgl2-sharply-three-transitive.proof-send-three-points-to-zero-one-infinity
+- grp.linear.pgl2-sharply-three-transitive.proof-rescale-a-basis-to-hit-the-third-line
+references:
+- grp.linear.isometry-determined-by-three-points
+- grp.linear.order-of-gl
+- grp.linear.projective-frames

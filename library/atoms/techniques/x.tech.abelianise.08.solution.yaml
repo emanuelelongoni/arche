@@ -1,0 +1,37 @@
+id: x.tech.abelianise.08.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* The target is abelian, so the count is the number of homomorphisms from $A_5^{\mathrm{ab}}$ to $C_{60}$. But finding $A_5^{\mathrm{ab}}$ is the whole problem, and no abelian image of $A_5$ is in sight to start from. The question is whether $A_5'$ is all of $A_5$, a lower bound on $A_5'$; that calls for commutators to be written down.
+
+  **Answer.** $1$, the trivial homomorphism.
+
+  Let $p, q, r, s, t$ be the five points $1, \dots, 5$ in some order. The elements $x = (p\,q)(s\,t)$ and $y = (p\,r)(s\,t)$ are even, and each is its own inverse, so $[x, y] = x y x y = (xy)^2$. Since $(s\,t)$ commutes with $(p\,q)$ and $(p\,r)$ and squares to the identity, we get $xy = (p\,q)(p\,r)$, which sends $p \mapsto r$, $r \mapsto q$, $q \mapsto p$; so $xy = (p\,r\,q)$ and $[x, y] = (p\,r\,q)^2 = (p\,q\,r)$. Every $3$-cycle of $A_5$ is therefore a commutator of two elements of $A_5$. The $3$-cycles generate $A_5$ ([[grp.permutations.an-generated-by-3-cycles]]), so $A_5' = A_5$ and $A_5^{\mathrm{ab}}$ is trivial. By [[grp.solvable.abelianisation-universal-property]], every homomorphism from $A_5$ to an abelian group is trivial.
+
+  The simplicity of $A_5$ ([[grp.permutations.a5-simple]]) gives the same answer: a non-trivial homomorphism would have a proper normal kernel, so would be injective, and $A_5$ is not abelian.
+source:
+  path: lessons/techniques/abelianise.md
+  first: 406
+  last: 425
+solves: x.tech.abelianise.08
+techniques:
+- atom: tech.abelianise
+  citation: '[[tech.write-generators-as-commutators]], with [[tech.abelianise]] for the reduction to $A_5^{\mathrm{ab}}$.'
+- atom: tech.write-generators-as-commutators
+  citation: '[[tech.write-generators-as-commutators]], with [[tech.abelianise]] for the reduction to $A_5^{\mathrm{ab}}$.'
+references:
+- grp.linear.sl-perfect
+- grp.permutations.a5-simple
+- grp.permutations.an-generated-by-3-cycles
+- grp.solvable.abelianisation-universal-property
+- grp.solvable.an-perfect
+- tech.abelianise
+- tech.abelianise.false-trivial-abelianisation-means-trivial
+- tech.write-generators-as-commutators
+annotations:
+  technique_note:
+  - '[[tech.write-generators-as-commutators]], with [[tech.abelianise]] for the reduction to $A_5^{\mathrm{ab}}$.'
+  related_uses:
+  - '[[grp.solvable.an-perfect]]; [[grp.linear.sl-perfect]], where transvections play the part of $3$-cycles;
+    [[tech.abelianise.false-trivial-abelianisation-means-trivial]].'

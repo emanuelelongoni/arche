@@ -1,0 +1,36 @@
+id: x.grp.extensions.derivations-and-schur-zassenhaus.05.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** $C_{12}$: $1$. $\ C_6 \times C_2$: $1$. $\ D_6$: $3$. $\ \mathrm{Dic}_3$: $3$. In every case one class.
+
+  Let $A$ be the normal subgroup of order $3$ (it is unique, being a normal Sylow $3$-subgroup, [[grp.sylow.normal-iff-unique]]). Its order $3$ is prime to its index $4$, so by [[grp.extensions.schur-zassenhaus-abelian-kernel]] the complements are the subgroups of order $4$, and they form one class. By [[grp.extensions.complements-and-h1]] that class has $|B^1| = [A : A^Q]$ members, where $Q = G/A$ acts on $A$ by conjugation; and if $K$ is one complement, $A^Q$ is the set of elements of $A$ commuting with every element of $K$, since the elements of $K$ are lifts of all the elements of $Q$.
+
+  $K$ acts on $A$ by conjugation, through a homomorphism $K \to \operatorname{Aut}(A) \cong C_2$ ([[grp.homs.aut-of-cyclic]]): each element of $K$ fixes $A$ pointwise or inverts it. If $K$ centralises $A$, then $A^Q = A$ and there is $1$ complement. Otherwise some element inverts $A$, it fixes only $e$ in $A$, so $A^Q = \lbrace e \rbrace$ and there are $3$ complements.
+
+  In $C_{12}$ and $C_6 \times C_2$ everything commutes: $1$ complement each. In $D_6$, with $A = \langle r^2 \rangle$ for the rotation $r$ of order $6$, a reflection inverts $r^2$: $3$ complements, the three Klein four-subgroups $\lbrace e, r^3, r^i s, r^{i+3} s \rbrace$. In $\mathrm{Dic}_3$, $u$ inverts $a$: $3$ complements, $\langle u \rangle$, $\langle au \rangle$ and $\langle a^2 u \rangle$, each cyclic of order $4$.
+source:
+  path: lessons/groups/extensions/05-derivations-and-schur-zassenhaus.md
+  first: 564
+  last: 583
+solves: x.grp.extensions.derivations-and-schur-zassenhaus.05
+techniques:
+- atom: tech.act-on-normal-subgroup-by-automorphisms
+  citation: '[[tech.act-on-normal-subgroup-by-automorphisms]]: the complement acts on $A$ through $\operatorname{Aut}(A)
+    \cong C_2$, and whether the image is trivial decides the count.'
+references:
+- grp.classification.order-12
+- grp.extensions.complements-and-h1
+- grp.extensions.schur-zassenhaus-abelian-kernel
+- grp.homs.aut-of-cyclic
+- grp.sylow.counting
+- grp.sylow.normal-iff-unique
+- tech.act-on-normal-subgroup-by-automorphisms
+annotations:
+  technique_note:
+  - '[[tech.act-on-normal-subgroup-by-automorphisms]]: the complement acts on $A$ through $\operatorname{Aut}(A)
+    \cong C_2$, and whether the image is trivial decides the count.'
+  related_uses:
+  - '[[grp.classification.order-12]], where the same homomorphism $K \to \operatorname{Aut}(C_3)$ sorts
+    the groups; [[grp.sylow.counting]], where these counts are the numbers of Sylow $2$-subgroups.'

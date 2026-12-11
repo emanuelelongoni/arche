@@ -1,0 +1,32 @@
+id: x.grp.products.complements-and-splitting.12.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  By [[grp.products.complements-are-isomorphic]], part 3, the conjugates of $H$ in $G$ are the subgroups $nHn^{-1}$ with $n \in N$. Let $N$ act on the set of these conjugates by conjugation. The orbit of $H$ is the whole set, and the stabiliser of $H$ is $N \cap N_G(H) = \lbrace n \in N : nHn^{-1} = H \rbrace$. By [[grp.actions.orbit-stabiliser-index]] the number of conjugates is the index of this stabiliser in $N$.
+
+  *The stabiliser is $C_N(H)$.* If $n$ commutes with every element of $H$ then $nHn^{-1} = H$. Conversely let $nHn^{-1} = H$ and $h \in H$, and look at $c = n h n^{-1} h^{-1}$. Read as $(n h n^{-1})\, h^{-1}$ it is a product of two elements of $H$, so $c \in H$. Read as $n\, (h n^{-1} h^{-1})$ it is a product of two elements of $N$, since $N$ is normal, so $c \in N$. Hence $c \in N \cap H = \lbrace e \rbrace$, and $nh = hn$.
+
+  So $H$ has $[N : C_N(H)]$ conjugates. An element $n \in N$ lies in $C_N(H)$ exactly when $\varphi_h(n) = hnh^{-1} = n$ for all $h \in H$, that is, when it is a fixed point of the action; so the number is $|N|$ divided by the number of fixed points, whether or not $N$ is abelian. For abelian $N$ this agrees with part 4 of [[grp.products.complements-and-crossed-homomorphisms]]. $\blacksquare$
+source:
+  path: lessons/groups/products/09-complements-and-splitting.md
+  first: 787
+  last: 804
+solves: x.grp.products.complements-and-splitting.12
+techniques:
+- atom: tech.act-by-conjugation-on-subgroups
+  citation: '[[tech.act-by-conjugation-on-subgroups]].'
+references:
+- grp.actions.orbit-stabiliser-index
+- grp.products.complements-and-crossed-homomorphisms
+- grp.products.complements-are-isomorphic
+- grp.products.normal-trivial-intersection-commute
+- grp.sylow.counting
+- tech.act-by-conjugation-on-subgroups
+annotations:
+  technique_note:
+  - '[[tech.act-by-conjugation-on-subgroups]].'
+  related_uses:
+  - The step "normalising and meeting only in $e$ forces commuting" is the argument of [[grp.products.normal-trivial-intersection-commute]].
+    It is used in the example of $GL_2(\mathbb{F}_3)$ above, and counting conjugates as the index of a
+    normaliser is the first step of [[grp.sylow.counting]].

@@ -1,0 +1,35 @@
+id: x.grp.classification.orders-16-to-31-and-counting.09.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **Answer.** False. The smallest witness is $n = 15$: $\operatorname{gnu}(15) = 1$ and $\operatorname{gnu}(30) = 4$.
+
+  *Why it is tempting.* For $n$ an odd prime $p$ it is true: the groups of order $2p$ are $C_{2p}$ and $D_p$ ([[grp.classification.order-2p]]). The odd $n > 1$ below $15$ with one group are $3, 5, 7, 11, 13$, all prime ([[grp.classification.order-up-to-15]]).
+
+  *Witness.* $15$ is odd with $\operatorname{gnu}(15) = 1$ ([[grp.classification.eg-order-15]]), and there are four groups of order $30$: $C_{30}$, $D_{15}$, $C_5 \times S_3$, $C_3 \times D_5$ ([[grp.classification.order-30]]).
+
+  *What is true.* When every group of odd order $m$ is cyclic, the groups of order $2m$ correspond to the solutions of $t^2 \equiv 1 \pmod m$, and there are $2^k$ of them, where $k$ is the number of primes dividing $m$ ([[grp.classification.twice-odd-with-cyclic-half]]). For $m = 15$: $t \in \lbrace 1, 4, 11, 14 \rbrace$, four groups. So, among odd $n>1$ with $\operatorname{gnu}(n)=1$, the conclusion holds exactly when $n$ is prime.
+source:
+  path: lessons/groups/classification/10-orders-16-to-31-and-counting.md
+  first: 670
+  last: 689
+solves: x.grp.classification.orders-16-to-31-and-counting.09
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]].'
+references:
+- grp.classification.eg-order-15
+- grp.classification.order-2p
+- grp.classification.order-30
+- grp.classification.order-30.proof-through-twice-odd
+- grp.classification.order-up-to-15
+- grp.classification.twice-odd-with-cyclic-half
+- grp.products.crt
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]].'
+  related_uses:
+  - The count $2^k$ comes from the Chinese remainder theorem ([[grp.products.crt]]), as in [[grp.classification.order-30.proof-through-twice-odd]].
+    A lower bound in the same direction, for every odd $n \ge 3$, is Exercise 11.

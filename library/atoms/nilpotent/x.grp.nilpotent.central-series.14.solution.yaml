@@ -1,0 +1,26 @@
+id: x.grp.nilpotent.central-series.14.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  **Answer.** The least order is $24$. The answer is not unique: any group of order $24$ with the stated properties is accepted, and the marker checks that it has order $24$, that $Z_1 \ne 1$, $Z_1 \ne Z_2$, and that $Z_3 = Z_2 \ne G$ (by stalling the series then never reaches $G$). The dihedral group $D_{12}$ is an example; the dicyclic group $\mathrm{Dic}_6 = \langle a, x \mid a^{12} = e,\ x^2 = a^6,\ x^{-1} a x = a^{-1} \rangle$ and $C_3 \rtimes D_4$, where $D_4$ acts on $C_3$ through its quotient $D_4 / \langle r^2, s \rangle$ of order $2$ (so $r$ inverts $C_3$ and $r^2$, $s$ fix it), are two others.
+
+  *No smaller group.* Let $G$ be such a group. Its upper series stops changing at some $Z_k$ (Exercise 15), with $k \ge 2$ and $Z_k \ne G$. Then $G/Z_k$ is a non-trivial group whose centre $Z_{k+1}/Z_k$ is trivial. A group of order at most $5$ is abelian ([[grp.classification.order-up-to-7]]), so a non-trivial group with trivial centre has order at least $6$. Also $\lvert Z_1 \rvert \ge 2$ and $\lvert Z_2 / Z_1 \rvert \ge 2$, so $\lvert Z_k \rvert \ge \lvert Z_2 \rvert \ge 4$. Hence $\lvert G \rvert = \lvert Z_k \rvert \cdot \lvert G / Z_k \rvert \ge 4 \cdot 6 = 24$.
+
+  *An example.* $n = 12 = 4 \cdot 3$ in Exercise 12: $Z_1 = \langle r^6 \rangle$ of order $2$, $Z_2 = \langle r^3 \rangle$ of order $4$, and $Z_i = Z_2$ for $i \ge 2$, since $D_{12} / \langle r^3 \rangle$ is dihedral of order $6$ with trivial centre. The bound also shows what any example looks like: equality throughout forces $\lvert Z_1 \rvert = 2$, $\lvert Z_2 \rvert = 4$, $Z_k = Z_2$ and $\lvert G/Z_2 \rvert = 6$, so $G/Z_2$ is a non-abelian group of order $6$, a copy of $S_3$.
+source:
+  path: lessons/groups/nilpotent/01-central-series.md
+  first: 765
+  last: 782
+solves: x.grp.nilpotent.central-series.14
+techniques: []
+references:
+- grp.classification.order-up-to-7
+- grp.nilpotent.false-upper-series-reaches-1-or-g
+annotations:
+  technique_note:
+  - None from the registry. A bound by orders, factor by factor along the upper series, and then a witness
+    from the family computed in Exercise 12.
+  related_uses:
+  - The bound uses that a centreless group is not small, as in [[grp.nilpotent.false-upper-series-reaches-1-or-g]];
+    the factor-by-factor count is the one used for $p$-groups in Exercise 11.

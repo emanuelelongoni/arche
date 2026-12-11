@@ -1,0 +1,46 @@
+id: x.tech.check-on-generators.14.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* Each instance is a question of generation, and the two answers need two different moves: "yes" needs known generators built from $c$ and $(1\,k)$, while "no" needs a subgroup containing both and not all of $S_n$. Both generators shift the residues of the points in a regular way, which suggests a partition they both preserve.
+
+  *Cases.* For $n = 4$: $G_2 = G_4 = S_4$, and $G_3 = \langle (1\,2\,3\,4), (1\,3) \rangle$ is the group $H$ of Exercise 1, which has $8$ elements. For $n = 6$: $G_2 = G_6 = S_6$, while $G_3$, $G_4$ and $G_5$ are proper, of orders $72$, $24$ and $72$. (A computer search gives these orders; the argument below gives which $G_k$ are proper.)
+
+  **Conjecture.** $G_k = S_n$ exactly when $\gcd(k - 1, n) = 1$.
+
+  *Proof when $d = \gcd(k - 1, n) > 1$.* Split $\lbrace 1, \dots, n \rbrace$ into the $d$ classes of numbers congruent modulo $d$. The cycle $c$ sends $i$ to $i + 1$ (and $n$ to $1$, which is congruent to $n + 1$ because $d$ divides $n$), so it carries each class onto the next. The transposition $(1\,k)$ swaps two numbers in the same class, since $d$ divides $k - 1$, and fixes the rest, so it carries each class onto itself. $S_n$ acts on the partitions of $\lbrace 1, \dots, n \rbrace$, and the permutations that carry this partition to itself form its stabiliser, a subgroup ([[grp.actions.stabiliser]]). It contains $c$ and $(1\,k)$, so it contains $G_k$. It is not all of $S_n$: since $d \le k - 1 < n$, the class of $1$ also contains $1 + d$, and $(1\,2)$ carries that class to a set containing $2$ and $1 + d$, which lie in different classes. So $G_k \ne S_n$.
+
+  *Proof when $\gcd(k - 1, n) = 1$.* Put $m = k - 1$. Then $c^m$ sends $i$ to $i + m$ modulo $n$, and since $m$ is coprime to $n$ it is a single $n$-cycle, $(1\ \ 1 + m\ \ 1 + 2m\ \ \dots)$, whose first two entries are $1$ and $k$. Let $\sigma$ be the permutation sending the $j$-th entry of this cycle to $j$. Then $\sigma c^m \sigma^{-1} = (1\,2\,\dots\,n)$ and $\sigma (1\,k) \sigma^{-1} = (1\,2)$, obtained by relabelling the entries. These two generate $S_n$ ([[grp.permutations.generators-of-sn]]), so $c^m$ and $(1\,k)$ generate $\sigma^{-1} S_n \sigma = S_n$. Since $c^m \in G_k$, $G_k = S_n$.
+
+  *What else a reader might find.* When $d > 1$, $G_k$ lies in the stabiliser of the partition, which has $((n/d)!)^d \, d!$ elements; for $n = 4$, $k = 3$ this is $8$, and $G_3$ is all of it, by Exercise 1. For $n = 6$ the bound is $72$ when $k = 3$ or $5$ ($d = 2$), attained, and $48$ when $k = 4$ ($d = 3$), where $G_4$ has index $2$ in the stabiliser.
+source:
+  path: lessons/techniques/check-on-generators.md
+  first: 572
+  last: 595
+solves: x.tech.check-on-generators.14
+techniques:
+- atom: tech.check-on-generators
+  citation: '[[tech.check-on-generators]] for the cases with $d > 1$; [[tech.reach-a-known-generating-set]]
+    and [[tech.conjugate-by-relabelling]] for the cases with $d = 1$.'
+- atom: tech.conjugate-by-relabelling
+  citation: '[[tech.check-on-generators]] for the cases with $d > 1$; [[tech.reach-a-known-generating-set]]
+    and [[tech.conjugate-by-relabelling]] for the cases with $d = 1$.'
+- atom: tech.reach-a-known-generating-set
+  citation: '[[tech.check-on-generators]] for the cases with $d > 1$; [[tech.reach-a-known-generating-set]]
+    and [[tech.conjugate-by-relabelling]] for the cases with $d = 1$.'
+references:
+- grp.actions.stabiliser
+- grp.permutations.false-transitive-with-a-transposition-is-sn
+- grp.permutations.generators-of-sn
+- tech.check-on-generators
+- tech.conjugate-by-relabelling
+- tech.reach-a-known-generating-set
+annotations:
+  technique_note:
+  - '[[tech.check-on-generators]] for the cases with $d > 1$; [[tech.reach-a-known-generating-set]] and
+    [[tech.conjugate-by-relabelling]] for the cases with $d = 1$.'
+  related_uses:
+  - '[[grp.permutations.generators-of-sn]] is the case $k = 2$; [[grp.permutations.false-transitive-with-a-transposition-is-sn]]
+    has as its witness the group $G_3$ for $n = 4$, which is transitive and contains the transposition
+    $(1\,3)$ but is not $S_4$.'

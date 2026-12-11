@@ -1,0 +1,39 @@
+id: grp.products.product-universal-property.proof-compose-with-projections
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof of part (a) of the universal property: compose with the projections.**
+
+  *Idea.* A map into a set of pairs is the same thing as two maps, one for each entry; the only thing to check is that the map built from two homomorphisms is a homomorphism.
+
+  *The projections are homomorphisms.* $p_1((g, h)(g', h')) = p_1((g g', h h')) = g g' = p_1(g, h)\, p_1(g', h')$, and the same for $p_2$.
+
+  *Existence.* Given $\alpha : K \to G$ and $\beta : K \to H$, define $\varphi(k) = (\alpha(k), \beta(k))$. For $k, k' \in K$,
+
+  $$\varphi(k k') = (\alpha(k k'), \beta(k k')) = (\alpha(k)\alpha(k'), \beta(k)\beta(k')) = (\alpha(k), \beta(k))(\alpha(k'), \beta(k')) = \varphi(k)\varphi(k'),$$
+
+  using that $\alpha$ and $\beta$ are homomorphisms and then the definition of the multiplication of pairs. So $\varphi$ is a homomorphism, and $p_1(\varphi(k)) = \alpha(k)$ and $p_2(\varphi(k)) = \beta(k)$ for every $k$.
+
+  *Uniqueness.* Let $\varphi' : K \to G \times H$ be any map, homomorphism or not, with $p_1 \circ \varphi' = \alpha$ and $p_2 \circ \varphi' = \beta$. For each $k$, $\varphi'(k)$ is a pair whose first entry is $p_1(\varphi'(k)) = \alpha(k)$ and whose second entry is $\beta(k)$. So $\varphi'(k) = \varphi(k)$ for every $k$.
+
+  *The bijection.* If $\varphi : K \to G \times H$ is a homomorphism, then $p_1 \circ \varphi$ and $p_2 \circ \varphi$ are homomorphisms, being composites of homomorphisms. So $\varphi \mapsto (p_1 \circ \varphi, p_2 \circ \varphi)$ is a map from homomorphisms into $G \times H$ to pairs of homomorphisms. Existence says it is onto and uniqueness says it is one to one. $\blacksquare$
+source:
+  path: lessons/groups/products/01-direct-product.md
+  first: 292
+  last: 311
+cited_uses:
+- atom: grp.homs.homomorphism
+  citation: '[[grp.products.direct-product]], [[grp.homs.homomorphism]].'
+- atom: grp.products.direct-product
+  citation: '[[grp.products.direct-product]], [[grp.homs.homomorphism]].'
+legacy_target: grp.products.product-universal-property
+references:
+- grp.homs.homomorphism
+- grp.products.direct-product
+annotations:
+  uses_note:
+  - '[[grp.products.direct-product]], [[grp.homs.homomorphism]].'
+  packaging:
+  - 'Direct: an explicit construction, then uniqueness from the fact that a pair is determined by its
+    entries.'

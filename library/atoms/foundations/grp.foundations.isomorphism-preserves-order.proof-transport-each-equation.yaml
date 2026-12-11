@@ -1,0 +1,72 @@
+id: grp.foundations.isomorphism-preserves-order.proof-transport-each-equation
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof A that isomorphisms keep orders: carry each equation across $f$.**
+
+  *Idea.* $f$ turns the equation $x^k = e$ into $f(x)^k = e$, and since $f$ is injective it turns no other equation into that one. So $x$ and $f(x)$ have the same exponents, and hence the same order.
+
+  *Part 1.* $f(e) f(e) = f(ee) = f(e) = f(e)\, e_H$, and cancelling $f(e)$ on the left ([[grp.foundations.cancellation]]) gives $f(e) = e_H$. Next, $f(x) f(x^{-1}) = f(x x^{-1}) = f(e) = e_H$, and similarly $f(x^{-1}) f(x) = e_H$, so $f(x^{-1})$ is an inverse of $f(x)$; inverses are unique ([[grp.foundations.identity-and-inverse-unique]]), so $f(x^{-1}) = f(x)^{-1}$. For $k \ge 0$ we show $f(x^k) = f(x)^k$ by induction on $k$: for $k = 0$ both sides are $e_H$, and if it holds for $k$ then $f(x^{k+1}) = f(x^k x) = f(x^k) f(x) = f(x)^k f(x) = f(x)^{k+1}$. For $k < 0$, $x^k = (x^{-k})^{-1}$ by the definition of negative powers ([[grp.foundations.integer-powers]]), so $f(x^k) = f(x^{-k})^{-1} = \big(f(x)^{-k}\big)^{-1} = f(x)^k$, using the two cases already proved.
+
+  *Part 2.* Let $k$ be an integer. If $x^k = e$, then $f(x)^k = f(x^k) = f(e) = e_H$ by part 1. If $f(x)^k = e_H$, then $f(x^k) = e_H = f(e)$, and $f$ is injective, so $x^k = e$. Hence $x$ and $f(x)$ have exactly the same exponents (the integers $k$ with $x^k = e$). The order is the least positive exponent, or infinite if there is none ([[grp.foundations.order-of-element]]), so $|f(x)| = |x|$. Consequently $f$ maps the set of elements of $G$ of order $d$ into the set of elements of $H$ of order $d$. This map is injective because $f$ is; it is onto because each $y \in H$ of order $d$ is $f(x)$ for some $x$ ($f$ is onto), and then $|x| = |f(x)| = d$. So the two sets have the same number of elements.
+
+  *Part 3.* If $G$ is abelian and $y, z \in H$, write $y = f(a)$ and $z = f(b)$ ($f$ is onto); then $yz = f(ab) = f(ba) = zy$. Conversely, if $H$ is abelian, apply the same argument to the isomorphism $f^{-1}$ ([[grp.foundations.isomorphism-is-an-equivalence]], part 2).
+
+  *Part 4.* By part 1, $f(\langle x \rangle) = \lbrace f(x^k) : k \in \mathbb{Z} \rbrace = \lbrace f(x)^k : k \in \mathbb{Z} \rbrace = \langle f(x) \rangle$. If $g$ generates $G$, then $\langle f(g) \rangle = f(G) = H$, since $f$ is onto; so $f(g)$ generates $H$. If $f(g)$ generates $H$, apply this to $f^{-1}$: $g = f^{-1}(f(g))$ generates $G$. In particular $G$ is cyclic exactly when $H$ is. $\blacksquare$
+source:
+  path: lessons/groups/foundations/10-cyclic-groups.md
+  first: 222
+  last: 237
+cited_uses:
+- atom: grp.foundations.cancellation
+  citation: '[[grp.foundations.isomorphic-groups]], [[grp.foundations.isomorphism-is-an-equivalence]],
+    [[grp.foundations.cancellation]], [[grp.foundations.identity-and-inverse-unique]], [[grp.foundations.integer-powers]],
+    [[grp.foundations.order-of-element]], [[grp.foundations.generated-subgroup]] (part 4, for $\langle
+    x \rangle$ as the set of powers).'
+- atom: grp.foundations.generated-subgroup
+  citation: '[[grp.foundations.isomorphic-groups]], [[grp.foundations.isomorphism-is-an-equivalence]],
+    [[grp.foundations.cancellation]], [[grp.foundations.identity-and-inverse-unique]], [[grp.foundations.integer-powers]],
+    [[grp.foundations.order-of-element]], [[grp.foundations.generated-subgroup]] (part 4, for $\langle
+    x \rangle$ as the set of powers).'
+- atom: grp.foundations.identity-and-inverse-unique
+  citation: '[[grp.foundations.isomorphic-groups]], [[grp.foundations.isomorphism-is-an-equivalence]],
+    [[grp.foundations.cancellation]], [[grp.foundations.identity-and-inverse-unique]], [[grp.foundations.integer-powers]],
+    [[grp.foundations.order-of-element]], [[grp.foundations.generated-subgroup]] (part 4, for $\langle
+    x \rangle$ as the set of powers).'
+- atom: grp.foundations.integer-powers
+  citation: '[[grp.foundations.isomorphic-groups]], [[grp.foundations.isomorphism-is-an-equivalence]],
+    [[grp.foundations.cancellation]], [[grp.foundations.identity-and-inverse-unique]], [[grp.foundations.integer-powers]],
+    [[grp.foundations.order-of-element]], [[grp.foundations.generated-subgroup]] (part 4, for $\langle
+    x \rangle$ as the set of powers).'
+- atom: grp.foundations.isomorphic-groups
+  citation: '[[grp.foundations.isomorphic-groups]], [[grp.foundations.isomorphism-is-an-equivalence]],
+    [[grp.foundations.cancellation]], [[grp.foundations.identity-and-inverse-unique]], [[grp.foundations.integer-powers]],
+    [[grp.foundations.order-of-element]], [[grp.foundations.generated-subgroup]] (part 4, for $\langle
+    x \rangle$ as the set of powers).'
+- atom: grp.foundations.isomorphism-is-an-equivalence
+  citation: '[[grp.foundations.isomorphic-groups]], [[grp.foundations.isomorphism-is-an-equivalence]],
+    [[grp.foundations.cancellation]], [[grp.foundations.identity-and-inverse-unique]], [[grp.foundations.integer-powers]],
+    [[grp.foundations.order-of-element]], [[grp.foundations.generated-subgroup]] (part 4, for $\langle
+    x \rangle$ as the set of powers).'
+- atom: grp.foundations.order-of-element
+  citation: '[[grp.foundations.isomorphic-groups]], [[grp.foundations.isomorphism-is-an-equivalence]],
+    [[grp.foundations.cancellation]], [[grp.foundations.identity-and-inverse-unique]], [[grp.foundations.integer-powers]],
+    [[grp.foundations.order-of-element]], [[grp.foundations.generated-subgroup]] (part 4, for $\langle
+    x \rangle$ as the set of powers).'
+legacy_target: grp.foundations.isomorphism-preserves-order
+references:
+- grp.foundations.cancellation
+- grp.foundations.generated-subgroup
+- grp.foundations.identity-and-inverse-unique
+- grp.foundations.integer-powers
+- grp.foundations.isomorphic-groups
+- grp.foundations.isomorphism-is-an-equivalence
+- grp.foundations.order-of-element
+annotations:
+  uses_note:
+  - '[[grp.foundations.isomorphic-groups]], [[grp.foundations.isomorphism-is-an-equivalence]], [[grp.foundations.cancellation]],
+    [[grp.foundations.identity-and-inverse-unique]], [[grp.foundations.integer-powers]], [[grp.foundations.order-of-element]],
+    [[grp.foundations.generated-subgroup]] (part 4, for $\langle x \rangle$ as the set of powers).'
+  packaging:
+  - Direct; part 1 is an induction on $k \ge 0$.

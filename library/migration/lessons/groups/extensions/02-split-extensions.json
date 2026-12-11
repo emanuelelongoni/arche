@@ -1,0 +1,236 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.extensions.split-extensions",
+    "title": "Split extensions, sections and complements",
+    "cluster": "grp.extensions",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.extensions.extension",
+        "reason": "Every statement is about an extension 1 → N → G → Q → 1 and uses equivalence of extensions as defined there (an isomorphism of middle groups that is the identity on N and on Q)."
+      },
+      {
+        "id": "grp.products.complement",
+        "reason": "Statement (b) of split-iff-complement and statement (c) of retraction-gives-direct-product are about complements of the kernel, and the false statements are about whether complements exist."
+      },
+      {
+        "id": "grp.products.semidirect-product",
+        "reason": "Statement (c) of split-iff-complement names the extension N → N ⋊_φ Q → Q, and the step from (b) to (c) of its proof multiplies in N ⋊_φ Q by the rule (n, x)(m, y) = (n φ(x)(m), xy)."
+      },
+      {
+        "id": "grp.products.internal-semidirect-product",
+        "reason": "The step from (b) to (c) of the proof of split-iff-complement is that theorem, redone so that the maps to N and to Q are kept in view; the example of S_4 over V_4 is read through it."
+      },
+      {
+        "id": "grp.products.direct-product",
+        "reason": "Statement (b) of retraction-gives-direct-product names the extension N → N × Q → Q, and Proof B maps G into N × Q."
+      },
+      {
+        "id": "grp.products.product-universal-property",
+        "reason": "Proof B of retraction-gives-direct-product builds the homomorphism G → N × Q from its two components r and π."
+      },
+      {
+        "id": "grp.products.normal-trivial-intersection-commute",
+        "reason": "Proof A of retraction-gives-direct-product uses that a normal complement commutes elementwise with the kernel, to see that the projection onto the kernel is a homomorphism."
+      },
+      {
+        "id": "grp.free.free-group",
+        "reason": "The proof of free-quotient-splits uses the universal property of a free group, both the existence and the uniqueness of the homomorphism extending a map on the basis."
+      },
+      {
+        "id": "grp.cosets.product-formula",
+        "reason": "Several solutions find the order of a complement as |G|/|N| from |NK| = |N||K|/|N ∩ K|."
+      },
+      {
+        "id": "grp.extensions.equivalence-is-isomorphism",
+        "reason": "The step from (b) to (c) of the proof of split-iff-complement builds an equivalence from the standard extension to the given one and uses that equivalence of extensions is symmetric."
+      },
+      {
+        "id": "grp.extensions.outer-action",
+        "reason": "The remark under split-iff-complement identifies the action φ, for an abelian kernel, with the action of Q on N by conjugation by lifts."
+      },
+      {
+        "id": "grp.classification.order-up-to-7",
+        "reason": "The minimality claims in the witnesses to false-split-means-direct and false-complement-passes-down run through the list of groups of order at most 7."
+      },
+      {
+        "id": "grp.cosets.dedekind-law",
+        "reason": "The solutions of Exercises 5(a) and 8 intersect the factorisation G = NK with a subgroup by Dedekind's law."
+      },
+      {
+        "id": "grp.foundations.subgroups-of-cyclic",
+        "reason": "The solution of Exercise 9 uses that a cyclic group has exactly one subgroup of each order dividing its order."
+      },
+      {
+        "id": "grp.pgroups.maximal-subgroups",
+        "reason": "The solution of Exercise 10 uses that a maximal subgroup of a finite p-group is normal of index p."
+      },
+      {
+        "id": "grp.products.complements-in-intermediate-and-quotient",
+        "reason": "The paragraph on why false-complement-passes-down is tempting cites it for the fact that a complement of N passes to every quotient G/M with M ≤ N normal."
+      },
+      {
+        "id": "grp.products.dihedral-as-semidirect",
+        "reason": "The example eg-standard-split cites it for D_n = ⟨r⟩ ⋊ ⟨s⟩."
+      },
+      {
+        "id": "grp.products.sn-as-semidirect",
+        "reason": "The example eg-standard-split cites it for S_n = A_n ⋊ ⟨(1 2)⟩."
+      },
+      {
+        "id": "grp.zoo.d4",
+        "reason": "The solution of Exercise 3 takes the list of normal subgroups of D_4 from it."
+      },
+      {
+        "id": "grp.zoo.q8",
+        "reason": "The solution of Exercise 3 takes the list of normal subgroups of Q_8 from it."
+      },
+      {
+        "id": "grp.zoo.dn",
+        "reason": "The solution of Exercise 12 takes the centre of D_n from it, trivial for odd n and ⟨r^{n/2}⟩ for even n."
+      },
+      {
+        "id": "grp.permutations.alternating-group",
+        "reason": "The solution of Exercise 4(a) uses that A_n is the kernel of the sign homomorphism."
+      },
+      {
+        "id": "grp.linear.special-linear-group",
+        "reason": "The solution of Exercise 4(b) uses that SL_n(F) is the kernel of the determinant on GL_n(F)."
+      },
+      {
+        "id": "grp.linear.order-of-gl",
+        "reason": "The solution of Exercise 6 uses |GL_2(F_3)| = (9 − 1)(9 − 3) = 48 to find |SL_2(F_3)| = 24."
+      }
+    ],
+    "techniques": [
+      "tech.split-with-a-section",
+      "tech.rule-out-a-complement-by-element-orders",
+      "tech.recognise-a-product-from-inside",
+      "tech.build-a-semidirect-product",
+      "tech.apply-dedekind-modular-law",
+      "tech.extend-from-a-free-basis",
+      "tech.test-against-infinite-groups",
+      "tech.define-on-generators-and-check-relations",
+      "tech.map-into-a-product-by-components",
+      "tech.trap-a-commutator-in-two-normal-subgroups",
+      "tech.supplement-a-maximal-subgroup",
+      "tech.compare-sizes-to-force-equality",
+      "tech.tabulate-and-guess"
+    ],
+    "connections": [
+      {
+        "from": "grp.extensions.split-iff-complement",
+        "rel": "equivalent-to",
+        "to": "grp.products.split-iff-section",
+        "reason": "Both say that complements of a normal subgroup N correspond one to one to homomorphic sections of G → G/N, by taking the image; this lesson states it for an extension and adds the equivalence with the extension N → N ⋊_φ Q → Q."
+      },
+      {
+        "from": "grp.extensions.retraction-gives-direct-product",
+        "rel": "equivalent-to",
+        "to": "grp.products.retraction-gives-direct-factor",
+        "reason": "Both say that a retraction onto N exists exactly when N has a normal complement; this lesson adds that the extension is then equivalent, not only isomorphic, to N → N × Q → Q."
+      },
+      {
+        "from": "grp.extensions.free-quotient-splits",
+        "rel": "generalises",
+        "to": "grp.products.infinite-cyclic-quotient-splits",
+        "reason": "The infinite cyclic group is the free group on one element, so the statement for free quotients contains the one for the quotient Z."
+      },
+      {
+        "from": "grp.extensions.split-iff-class-zero",
+        "rel": "uses",
+        "to": "grp.extensions.split-iff-complement",
+        "reason": "For an abelian kernel, a section is homomorphic exactly when its factor set is zero, and the class of the factor set is zero exactly when some section is homomorphic, which by split-iff-complement means a complement exists."
+      },
+      {
+        "from": "grp.extensions.complements-and-h1",
+        "rel": "uses",
+        "to": "grp.extensions.split-iff-complement",
+        "reason": "The complements of A in A ⋊ Q are counted there through the homomorphic sections, which split-iff-complement puts in bijection with them."
+      },
+      {
+        "from": "grp.extensions.false-complement-passes-down",
+        "rel": "contrasts-with",
+        "to": "grp.products.complements-in-intermediate-and-quotient",
+        "reason": "A complement of N passes to every subgroup containing N and to every quotient by a normal subgroup inside N, but not to a smaller normal subgroup."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/split_extensions.py"
+      ],
+      "attack": {
+        "date": "2026-12-05",
+        "objections": 16,
+        "open": 0,
+        "note": "two rounds: round 1 read the whole lesson; round 2 the units changed in round 1 and the units with an error or gap (15 units, the introduction and the front matter); the round-2 fixes were not re-attacked"
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 85,
+      "last": 101,
+      "text": "# Split extensions, sections and complements\n\nThroughout, an *extension of $N$ by $Q$* is a sequence of groups and homomorphisms\n\n$$1 \\longrightarrow N \\xrightarrow{\\ i\\ } G \\xrightarrow{\\ \\pi\\ } Q \\longrightarrow 1$$\n\nwith $i$ injective, $\\pi$ surjective and the image $i(N)$ equal to the kernel of $\\pi$ ([[grp.extensions.extension]]). We call $N$ the kernel and $Q$ the quotient; some books say \"an extension of $Q$ by $N$\" for the same thing. Two extensions of $N$ by $Q$, with middle groups $G$ and $G'$ and maps $i, \\pi$ and $i', \\pi'$, are *equivalent* if there is an isomorphism $\\theta : G \\to G'$ with $\\theta \\circ i = i'$ and $\\pi' \\circ \\theta = \\pi$. The identity of a group is written $e$, with three exceptions: $0$ in groups written additively, $1$ in $Q_8 = \\lbrace \\pm 1, \\pm i, \\pm j, \\pm k \\rbrace$, and $I$, the identity matrix, in $SL_2(\\mathbb{F}_3)$ in Exercise 6. In an exact sequence such as the one above, $1$ stands for the trivial group.\n\nFor a homomorphism $\\varphi : Q \\to \\mathrm{Aut}(N)$, the semidirect product $N \\rtimes_\\varphi Q$ is the set $N \\times Q$ with $(n, x)(m, y) = (n\\, \\varphi(x)(m),\\ xy)$ ([[grp.products.semidirect-product]]). The *standard extension* of $\\varphi$ is\n\n$$1 \\longrightarrow N \\xrightarrow{\\ \\iota\\ } N \\rtimes_\\varphi Q \\xrightarrow{\\ p\\ } Q \\longrightarrow 1, \\qquad \\iota(n) = (n, e), \\quad p(n, x) = x .$$\n\nBoth maps are homomorphisms: $(n, e)(m, e) = (n\\, \\varphi(e)(m), e) = (nm, e)$ because $\\varphi(e)$ is the identity of $N$, and $p$ reads off the second coordinate, which multiplies as in $Q$. The kernel of $p$ is $N \\times \\lbrace e \\rbrace = \\iota(N)$. When $\\varphi$ is trivial this is the direct product $N \\times Q$ with the maps $n \\mapsto (n, e)$ and $(n, x) \\mapsto x$, the *direct-product extension*.\n\n## Two cases first"
+    },
+    {
+      "first": 120,
+      "last": 121,
+      "text": "## Statements"
+    },
+    {
+      "first": 157,
+      "last": 158,
+      "text": "## Proofs"
+    },
+    {
+      "first": 245,
+      "last": 246,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 312,
+      "last": 313,
+      "text": "## Exercises"
+    },
+    {
+      "first": 628,
+      "last": 706,
+      "text": "## Techniques in this lesson\n\n**[[tech.split-with-a-section]]: build a homomorphism back from $Q$ whose composite with the quotient map is the identity.** This is the content of the definition of a split extension, and the lesson's theorems are its toolkit: [[grp.extensions.split-iff-complement]] turns a homomorphic section into a complement and a semidirect product, and [[grp.extensions.free-quotient-splits]] builds one by lifting a basis. Used in the pair (a lift of order $2$ in $D_4$) and in Exercise 1. Exercises 11 and 13 also end with a homomorphic section, but they tag the more specific moves that produce it. Where else: [[grp.products.split-iff-section]], [[grp.abelian.torsion-subgroup]], [[grp.solvable.schur-zassenhaus]].\n\n**[[tech.rule-out-a-complement-by-element-orders]]: a complement would need elements of certain orders outside the kernel, and there are none.** Used in the pair ($Q_8$), in [[grp.extensions.false-every-extension-splits]], in Exercise 3 and in Exercise 6 ($SL_2(\\mathbb{F}_3)$). Where else: [[grp.products.false-centre-has-complement]], [[grp.extensions.false-abelian-by-abelian-central-or-split]], [[grp.products.false-cyclic-by-cyclic-splits]].\n\n**[[tech.recognise-a-product-from-inside]]: a normal subgroup and a subgroup meeting it in $e$ and filling the group give a semidirect product, direct when the second is normal too.** Used in the step from (b) to (c) of [[grp.extensions.split-iff-complement.proof-image-of-the-section]], in Proof A of [[grp.extensions.retraction-gives-direct-product]] and in [[grp.extensions.eg-s4-over-v4]]. Where else: [[grp.products.internal-semidirect-product]], [[grp.products.internal-direct-product]], [[grp.products.sn-as-semidirect]].\n\n**[[tech.build-a-semidirect-product]]: choose $N$, $H$ and a homomorphism $H \\to \\mathrm{Aut}(N)$, and form $N \\rtimes H$.** Used in Exercise 11(b), to build $C_3 \\rtimes \\mathbb{Z}$. Where else: [[grp.products.semidirect-product]], [[grp.products.dihedral-as-semidirect]], [[grp.products.order-p-cubed-as-semidirect]].\n\n**[[tech.apply-dedekind-modular-law]]: intersect a factorisation $G = NK$ with a subgroup containing $N$.** Used in Exercise 5(a) and Exercise 8. Where else: [[grp.cosets.dedekind-law]], [[grp.products.complements-in-intermediate-and-quotient]].\n\n**[[tech.extend-from-a-free-basis]]: a homomorphism out of a free group may send the basis anywhere.** Used in the proof of [[grp.extensions.free-quotient-splits]] and in Exercise 11(a). Where else: [[grp.free.universal-property]], [[grp.free.free-group-needs-rank-generators]].\n\n**[[tech.test-against-infinite-groups]]: check a statement in $\\mathbb{Z}$, $\\mathbb{Q}$, $\\mathbb{Q}/\\mathbb{Z}$ or a free group.** Used in Exercise 4(c) and (d), and in the witnesses to [[grp.extensions.false-abstract-product-means-split]] and [[grp.extensions.false-free-abelian-quotient-splits]]. Where else: [[grp.products.false-cancellation-for-infinite-groups]], [[grp.zoo.q-and-q-mod-z]].\n\n**[[tech.define-on-generators-and-check-relations]]: prescribe images of generators, then check every defining relation among them.** Used in Exercise 7, where the check fails, and in the reason why [[grp.extensions.false-free-abelian-quotient-splits]] is false. Where else: [[grp.free.universal-property]], [[grp.free.heisenberg-presentation]].\n\n**[[tech.map-into-a-product-by-components]]: give a homomorphism into $A \\times B$ by giving one into each factor.** Used in Proof B of [[grp.extensions.retraction-gives-direct-product]]. Where else: [[grp.products.crt]], [[grp.products.product-universal-property]].\n\n**[[tech.trap-a-commutator-in-two-normal-subgroups]]: $aka^{-1}k^{-1}$ lies in both of two normal subgroups, so in their intersection.** Used in the step from (c) to (a) of Proof A of [[grp.extensions.retraction-gives-direct-product]]. Where else: [[grp.products.normal-trivial-intersection-commute]], [[grp.products.internal-direct-product]].\n\n**[[tech.supplement-a-maximal-subgroup]]: a normal subgroup not inside a maximal subgroup $M$ fills the group with $M$.** Used in Exercise 10. Where else: [[grp.nilpotent.frattini-nilpotent]], [[grp.permutations.primitive-group]], [[grp.linear.iwasawa]].\n\n**[[tech.compare-sizes-to-force-equality]]: between finite sets of equal size, an inclusion is an equality.** Used in Exercise 9 (the intersection $N \\cap M$) and Exercise 13 (the image of $\\Pi$ is all of $\\mathrm{Hom}(Q, Q)$). Where else: [[grp.cosets.product-formula]], [[grp.products.coprime-normal-subgroups]].\n\n**[[tech.tabulate-and-guess]]: compute a run of cases, tabulate, conjecture.** Used in Exercise 12. Where else: [[x.grp.actions.orbit-stabiliser.14]] (the order of $GL_n(\\mathbb{F}_p)$), and the explore exercise on kernel and quotient $C_p$ planned for [[lesson.grp.extensions.extension-problem]].\n\nExercise 2 uses none of these techniques; its solution says so and says what it does instead.\n\n## Connections\n\n- **What the lesson uses.** The definition of an extension and of equivalence ([[grp.extensions.extension]], [[grp.extensions.equivalence-is-isomorphism]]); complements and the two semidirect-product theorems of the cluster on products ([[grp.products.complement]], [[grp.products.semidirect-product]], [[grp.products.internal-semidirect-product]]); the universal properties of the direct product and of a free group.\n- **Same statements, other language.** [[grp.extensions.split-iff-complement]] is [[grp.products.split-iff-section]] for an extension, with the semidirect-product description added; [[grp.extensions.retraction-gives-direct-product]] is [[grp.products.retraction-gives-direct-factor]] with \"isomorphic\" sharpened to \"equivalent\"; [[grp.extensions.free-quotient-splits]] contains [[grp.products.infinite-cyclic-quotient-splits]].\n- **What uses it.** For an abelian kernel, a section is homomorphic exactly when its factor set vanishes, so the extension splits exactly when its class is zero ([[grp.extensions.split-iff-class-zero]]); the complements of $A$ in $A \\rtimes Q$ are counted through homomorphic sections, as derivations ([[grp.extensions.complements-and-h1]]); Schur–Zassenhaus ([[grp.extensions.schur-zassenhaus-abelian-kernel]]) and Burnside's normal complement theorem ([[grp.extensions.burnside-normal-complement]]) are existence theorems for complements. A split central extension is direct ([[grp.extensions.split-central-is-direct]]).\n- **What it is easily confused with.** Splitting with being a direct product ([[grp.extensions.false-split-means-direct]]); an abstract isomorphism $G \\cong N \\times Q$ with an equivalence of extensions ([[grp.extensions.false-abstract-product-means-split]]); complements passing up to intermediate subgroups and down to quotients, which they do, with passing to smaller normal subgroups, which they do not ([[grp.extensions.false-complement-passes-down]], [[grp.products.complements-in-intermediate-and-quotient]]).\n\n## Check record\n\nWritten on 5 December 2026 and attacked twice the same day. Round 1 read the whole lesson, so every unit is marked `attacked`; round 2 re-read the units changed after round 1 and the units they rest on. The changes made after round 2 were not attacked again (see the end of this section). No unit is disputed.\n\n**Script.** `checks/split_extensions.py` builds every finite group used here as an explicit multiplication (cyclic groups, $V_4$, $S_3$, $D_n$, $Q_8$, $S_4$, products, $GL_2(\\mathbb{F}_p)$ and $SL_2(\\mathbb{F}_3)$ as matrices) and enumerates subgroups, complements and sections by brute force. It asserts every concrete claim of the units marked `script`: the pair (orders, the action by inversion, the complement $\\langle s \\rangle$, no complement in $Q_8$); the examples of $S_4$ over $V_4$ (four complements, the point stabilisers, conjugate, none normal) and of $S_3 \\times C_2$ (four complements, one normal, conjugation by $(1\\,2)$ moving four elements); the witnesses to the false statements that every extension splits, that split means direct and that complements pass down, together with the minimality claims, checked over every group of order below $4$, $6$ and $8$ respectively as listed by [[grp.classification.order-up-to-7]]; the multiplication rule and the commutator identity for the integer Heisenberg group, symbolically; and the answers to Exercises 1, 3, 5 (the witnesses in (c) and (d)) and 6 (order $24$, the unique involution, the action on four lines with kernel $\\lbrace \\pm I \\rbrace$ and image $A_4$, that every element of $A_4$ is a square in $S_4$ with $(1\\,3)(2\\,4) = (1\\,2\\,3\\,4)^2$, no complement, $\\mathrm{Aut}(C_2)$ trivial, and seven involutions in $C_2 \\times A_4$). For the false statement that complements pass down it also asserts that $M$ has no complement inside $N$.\n\nIt also checks, as instances only, which do not earn the mark: that $s \\mapsto s(Q)$ is a bijection from homomorphic sections onto complements for every normal subgroup of $D_4$, $Q_8$, $C_4 \\times C_2$ and $S_3$ and for $S_4$ over $V_4$; Exercise 4(a) for $n \\le 5$ and 4(b) for $GL_2(\\mathbb{F}_p)$, $p = 2, 3, 5$; Exercise 8 for every intermediate subgroup in three groups; Exercise 9 for $n \\le 24$ by brute force; Exercise 10 for nine $p$-groups; Exercise 12 for $3 \\le n \\le 16$; and Exercise 13 for every subgroup of every product of at most three cyclic groups of order at most $16$. The theorems, the proofs, the infinite witnesses and the exercises with general statements are marked `attacked` only, without `script`.\n\n### Attack, round 1 (5 December 2026)\n\nThe attacker read the whole lesson, recomputed every finite claim by brute force and re-derived every proof by hand, and found no error. It raised ten objections; all ten were checked and all ten are fixed.\n\n| No. | Unit | Severity | Objection | Answer |\n|---|---|---|---|---|\n| 1 | `grp.extensions.retraction-gives-direct-product.proof-map-into-the-product` (comparison paragraph) | unclear | Said that \"the first half of Proof A\" survives with only a homomorphic section, but that half uses the kernel of a retraction, which a section does not give. | Fixed. The sentence now says that Proof A's route survives (find a complement, then quote the semidirect-product theorem), the complement being the image of the section by the step from (a) to (b) of the proof of split-iff-complement; and that Proof B has nothing to start from. |\n| 2 | `grp.extensions.split-iff-complement` | gap | The statement named no particular φ, yet Proof A, the examples of $S_4$ over $V_4$ and of $S_3 \\times C_2$, and the remark under the theorem cite it for the φ built from a complement. | Fixed. The \"Moreover\" paragraph now states that for a complement $K$, with $t = (\\pi\\vert_K)^{-1}$, the extension is equivalent to the standard extension of $\\varphi(x)(n) = i^{-1}(t(x)\\, i(n)\\, t(x)^{-1})$ through $\\theta(n, x) = i(n)\\, t(x)$; the proof already constructs exactly this, and now says so at the end of its step from (b) to (c). The remark now refers to \"the φ obtained in this way\". |\n| 3 | `x.grp.extensions.split-extensions.06` | gap | The argument that the order-12 subgroup of $S_4$ is $A_4$ showed only that it contains $e$ and the eight 3-cycles. | Fixed. Added that every double transposition is the square of a 4-cycle, e.g. $(1\\,3)(2\\,4) = (1\\,2\\,3\\,4)^2$, so the subgroup contains all of $A_4$ and, by order, equals it. The script now asserts this. |\n| 4 | Introduction | nit | \"its two obvious maps\". | Fixed: the maps are written out, $n \\mapsto (n, e)$ and $(n, x) \\mapsto x$. |\n| 5 | `x.grp.extensions.split-extensions.12` | nit | Part (c) was answered only for $n \\equiv 2 \\pmod 4$, though a complement also exists for odd $n$. | Fixed: a sentence for odd $n$, where $Z$ is trivial and the description is $D_n = \\lbrace e \\rbrace \\times D_n$. |\n| 6 | `x.grp.extensions.split-extensions.12`, `x.grp.extensions.split-extensions.13` | unclear | \"(Exercise 6)\" read as an exercise of the zoo unit; \"the witness above\" in Exercise 13 pointed at nothing in that exercise. | Fixed: \"Exercise 6 of this lesson\", and \"the witness to [[grp.extensions.false-abstract-product-means-split]]\". |\n| 7 | `x.grp.extensions.split-extensions.06` | nit | \"The split extension\" with no reason for uniqueness. | Fixed: $\\mathrm{Aut}(C_2)$ is trivial, so the only action is trivial; the seven involutions are now listed. Both are asserted by the script. |\n| 8 | `grp.extensions.false-complement-passes-down` | nit | The \"where the argument fails\" paragraph was hedged and did not connect the lack of a complement inside $N$ to the failure. | Fixed: by Exercise 8, a complement of $M$ in $G$ would give one of $M$ in $N$, and $M$ has none in $N \\cong C_4$. The script now asserts the last fact for this $N$ and $M$. |\n| 9 | `grp.extensions.free-quotient-splits.proof-lift-a-basis` | nit | That every homomorphic section arises from a choice of lifts used the uniqueness half of the universal property without saying so. | Fixed: the sentence now says that $s'$ agrees on $X$ with the $s$ built from $g_x = s'(x)$, so $s' = s$ by uniqueness. |\n| 10 | Front matter `assumes` | nit | Six units cited in proofs, remarks or solutions were missing from `assumes`. | Fixed: added [[grp.extensions.equivalence-is-isomorphism]], [[grp.extensions.outer-action]], [[grp.classification.order-up-to-7]], [[grp.cosets.dedekind-law]], [[grp.foundations.subgroups-of-cyclic]] and [[grp.pgroups.maximal-subgroups]], each with the place it is used. |\n\n### Attack, round 2 (5 December 2026)\n\n**Units examined.** The introduction (both paragraphs); [[grp.extensions.split-iff-complement]] (statement, \"Moreover\" paragraph and remark) and [[grp.extensions.split-iff-complement.proof-image-of-the-section]]; [[grp.extensions.retraction-gives-direct-product]] and both its proofs, [[grp.extensions.retraction-gives-direct-product.proof-kernel-of-the-retraction]] and [[grp.extensions.retraction-gives-direct-product.proof-map-into-the-product]] with the comparison paragraph; [[grp.extensions.free-quotient-splits]] and [[grp.extensions.free-quotient-splits.proof-lift-a-basis]]; [[grp.extensions.eg-s4-over-v4]], [[grp.extensions.eg-s3-times-c2]] and [[grp.extensions.eg-standard-split]]; [[grp.extensions.false-complement-passes-down]] and Exercise 8, which it cites; Exercises 6, 12 and 13 in full; the front matter (`assumes`) and the round-1 table. These units were already marked `attacked` and stay so.\n\nThe attacker recomputed the finite claims of these units by brute force ($SL_2(\\mathbb{F}_3)$ and its action on the four lines, the squares of $S_4$, conjugation by $(1\\,2)$ on $S_3$, the complements of the centre of $D_n$ for $3 \\le n \\le 16$), re-derived every proof in scope by hand, and found no error. It judged round-1 objections 1 to 9 resolved and objection 10 partly resolved. It raised six objections; all six were checked and all six are fixed.\n\n| No. | Unit | Severity | Objection | Answer |\n|---|---|---|---|---|\n| 1 | `grp.extensions.retraction-gives-direct-product.proof-map-into-the-product` | gap | Proof B proved only that (a), (b) and (c) are equivalent, not the \"Moreover\" bijection $r \\mapsto \\ker r$ nor that the extension then splits; neither proof wrote out the splitting. | Fixed. Proof B now ends with a paragraph showing that the complement it finds from the equivalence built from $r$ is $\\ker r$, proving the bijection by Proof A's argument (said so), and deducing the splitting from [[grp.extensions.split-iff-complement]]; its Uses and Packaging lines say so. Proof A ([[grp.extensions.retraction-gives-direct-product.proof-kernel-of-the-retraction]]) now has a line deducing the splitting, and its Packaging line names the bijection. |\n| 2 | `grp.extensions.retraction-gives-direct-product.proof-map-into-the-product` (comparison paragraph) | nit | \"The semidirect-product theorem\" was unlinked and could be read as [[grp.products.internal-semidirect-product]]; the fact that the image of a section is a complement was cited from a step of a proof, though it is now part of the statement. | Fixed. Both places now quote [[grp.extensions.split-iff-complement]], and the image of the section is a complement \"by the last part of\" it. A sentence now says that for the bijection and the splitting Proof B uses Proof A's argument. |\n| 3 | `grp.extensions.eg-s3-times-c2` | unclear | \"Split-iff-complement can say only 'for some φ'\" read oddly once the theorem's last part names a φ for each complement. | Fixed. The sentence now says that item (c) can say only \"for some φ\", because the last part fixes φ once a complement is chosen while the extension alone does not. |\n| 4 | `x.grp.extensions.split-extensions.06` | nit | That a subgroup of index $2$ contains every square was asserted without the reason, which the lesson gave only later, in Exercise 12. | Fixed. The reason is now given in place: the quotient has order $2$, so $g^2 H = (gH)^2 = H$. The conclusion (the squares of $S_4$ lie in $A_4$) was already asserted by the script. |\n| 5 | Introduction | nit | The convention \"identity $e$, and $1$ is the trivial group\" was contradicted by $1$ in $Q_8$, $I$ in $SL_2(\\mathbb{F}_3)$ and $0$ in additive groups. | Fixed. The convention now names the three exceptions ($0$ additively, $1$ in $Q_8$, $I$ in $SL_2(\\mathbb{F}_3)$) and says that $1$ in an exact sequence is the trivial group. The introduction is not a unit. |\n| 6 | Front matter `assumes` | nit | Units cited as warrants in solutions and examples were still missing from `assumes`. | Fixed. `assumes` now lists, each with the place it is used: [[grp.linear.order-of-gl]] (Exercise 6), [[grp.zoo.dn]] (Exercise 12), [[grp.zoo.d4]] and [[grp.zoo.q8]] (Exercise 3), [[grp.permutations.alternating-group]] and [[grp.linear.special-linear-group]] (Exercise 4), [[grp.products.dihedral-as-semidirect]] and [[grp.products.sn-as-semidirect]] (eg-standard-split), and also [[grp.products.complements-in-intermediate-and-quotient]], which the false statement on complements passing down cites as a warrant. Units cited only under \"Where else\" or as forward references are not prerequisites and are not listed. |\n\n**Units changed after round 2, not attacked again.** [[grp.extensions.retraction-gives-direct-product.proof-map-into-the-product]] (new closing paragraph, Uses, Packaging and comparison paragraph), [[grp.extensions.retraction-gives-direct-product.proof-kernel-of-the-retraction]] (the line on splitting and the Packaging line), [[grp.extensions.eg-s3-times-c2]] (one sentence), [[x.grp.extensions.split-extensions.06]] (one reason added), and, outside the units, the introduction's convention on identities and the front matter's `assumes`. No new concrete claim was introduced, so the script is unchanged and the `script` marks stand."
+    }
+  ],
+  "units": [
+    "grp.extensions.pair-d4-and-q8-over-c4",
+    "grp.extensions.section",
+    "grp.extensions.split-extension",
+    "grp.extensions.split-iff-complement",
+    "grp.extensions.retraction-gives-direct-product",
+    "grp.extensions.free-quotient-splits",
+    "grp.extensions.split-iff-complement.proof-image-of-the-section",
+    "grp.extensions.retraction-gives-direct-product.proof-kernel-of-the-retraction",
+    "grp.extensions.retraction-gives-direct-product.proof-map-into-the-product",
+    "grp.extensions.free-quotient-splits.proof-lift-a-basis",
+    "grp.extensions.eg-standard-split",
+    "grp.extensions.eg-s4-over-v4",
+    "grp.extensions.eg-s3-times-c2",
+    "grp.extensions.eg-z-squared-over-z",
+    "grp.extensions.false-every-extension-splits",
+    "grp.extensions.false-split-means-direct",
+    "grp.extensions.false-complement-passes-down",
+    "grp.extensions.false-abstract-product-means-split",
+    "grp.extensions.false-free-abelian-quotient-splits",
+    "x.grp.extensions.split-extensions.01",
+    "x.grp.extensions.split-extensions.02",
+    "x.grp.extensions.split-extensions.03",
+    "x.grp.extensions.split-extensions.04",
+    "x.grp.extensions.split-extensions.05",
+    "x.grp.extensions.split-extensions.06",
+    "x.grp.extensions.split-extensions.07",
+    "x.grp.extensions.split-extensions.08",
+    "x.grp.extensions.split-extensions.09",
+    "x.grp.extensions.split-extensions.10",
+    "x.grp.extensions.split-extensions.11",
+    "x.grp.extensions.split-extensions.12",
+    "x.grp.extensions.split-extensions.13"
+  ]
+}

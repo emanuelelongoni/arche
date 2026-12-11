@@ -1,0 +1,37 @@
+id: grp.actions.stabilisers-conjugate.proof-move-the-condition
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof that $G_{g \cdot x} = g G_x g^{-1}$.**
+
+  *Idea.* An element $h$ fixes $g \cdot x$ exactly when $g^{-1} h g$ (apply $g$, then $h$, then undo $g$) fixes $x$.
+
+  Let $h \in G$. Then
+
+  $$h \in G_{g \cdot x} \iff h \cdot (g \cdot x) = g \cdot x \iff (g^{-1} h g) \cdot x = x \iff g^{-1} h g \in G_x \iff h \in g G_x g^{-1} .$$
+
+  The second equivalence is obtained by acting by $g^{-1}$ on both sides in one direction and by $g$ in the other, together with both axioms of an action. The last holds because $g^{-1} h g = k$ with $k \in G_x$ is the same as $h = g k g^{-1}$ with $k \in G_x$.
+
+  For the consequences: the map $k \mapsto g k g^{-1}$ is a bijection from $G_x$ to $g G_x g^{-1}$ with inverse $m \mapsto g^{-1} m g$, so the two stabilisers have the same order. If $G_x$ is normal in $G$ then $g G_x g^{-1} = G_x$ for every $g$, so all the stabilisers along the orbit equal $G_x$. $\blacksquare$
+source:
+  path: lessons/groups/actions/02-orbit-stabiliser.md
+  first: 223
+  last: 238
+cited_uses:
+- atom: grp.actions.action
+  citation: '[[grp.actions.action]], [[grp.actions.stabiliser]], and for the last consequence [[grp.cosets.normal-subgroup]].'
+- atom: grp.actions.stabiliser
+  citation: '[[grp.actions.action]], [[grp.actions.stabiliser]], and for the last consequence [[grp.cosets.normal-subgroup]].'
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.actions.action]], [[grp.actions.stabiliser]], and for the last consequence [[grp.cosets.normal-subgroup]].'
+legacy_target: grp.actions.stabilisers-conjugate
+references:
+- grp.actions.action
+- grp.actions.stabiliser
+- grp.cosets.normal-subgroup
+annotations:
+  uses_note:
+  - '[[grp.actions.action]], [[grp.actions.stabiliser]], and for the last consequence [[grp.cosets.normal-subgroup]].'
+  packaging:
+  - Direct; a chain of equivalences.

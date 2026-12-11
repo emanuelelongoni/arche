@@ -1,0 +1,32 @@
+id: x.grp.solvable.derived-series.03.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  **Answer.** $1$ if the group is abelian, $2$ otherwise. Every group of order $p^3$ is metabelian.
+
+  Let $G$ have order $p^3$ and be non-abelian. Then $G' \ne 1$, so the derived length is at least $2$. The centre $Z(G)$ is non-trivial ([[grp.pgroups.centre-nontrivial]]) and not all of $G$. If $|Z(G)| = p^2$, then $G/Z(G)$ has order $p$, so it is cyclic, and a group whose quotient by its centre is cyclic is abelian ([[grp.cosets.quotient-by-centre-cyclic]]), which is not the case. So $|Z(G)| = p$ and $G/Z(G)$ has order $p^2$, so it is abelian ([[grp.pgroups.order-p-squared]]). Hence $G' \le Z(G)$, because a quotient by a normal subgroup is abelian exactly when the derived subgroup lies in it. So $G'$ is a non-trivial subgroup of a group of order $p$: $G' = Z(G)$, abelian, and $G'' = 1$. The derived length is $2$.
+
+  For $p = 2$ the non-abelian groups are $D_4$ and $Q_8$. For every $p$, one non-abelian group of order $p^3$ is the group of unitriangular $3 \times 3$ matrices over $\mathbb{F}_p$ (for $p = 2$ it is $D_4$); the script checks the answer on it for $p = 2, 3, 5$, on $Q_8$, and on the group of maps $x \mapsto ax + b$ of $\mathbb{Z}/9$ with $a \in \lbrace 1, 4, 7 \rbrace$, a non-abelian group of order $27$ with an element of order $9$.
+source:
+  path: lessons/groups/solvable/03-derived-series.md
+  first: 450
+  last: 467
+solves: x.grp.solvable.derived-series.03
+techniques:
+- atom: tech.translate-into-commutator-language
+  citation: '[[tech.translate-into-commutator-language]]: "$G/Z(G)$ is abelian" becomes "$G'' \le Z(G)$".'
+references:
+- grp.cosets.quotient-by-centre-cyclic
+- grp.pgroups.centre-nontrivial
+- grp.pgroups.order-p-cubed
+- grp.pgroups.order-p-squared
+- lesson.grp.solvable.derived-subgroup
+- tech.translate-into-commutator-language
+annotations:
+  technique_note:
+  - '[[tech.translate-into-commutator-language]]: "$G/Z(G)$ is abelian" becomes "$G'' \le Z(G)$".'
+  related_uses:
+  - The same argument shows that a group with $G/Z(G)$ abelian has every commutator central, a step in
+    [[lesson.grp.solvable.derived-subgroup]]; groups of order $p^3$ are classified in [[grp.pgroups.order-p-cubed]];
+    that every finite $p$-group is solvable is in `lesson.grp.solvable.orders-and-symmetric-groups`.

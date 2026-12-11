@@ -1,0 +1,33 @@
+id: x.grp.nilpotent.p-groups-nilpotent.11.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  **Answer.** False.
+
+  Let $P = \mathbb{Z}[\tfrac1p]/\mathbb{Z}$, written additively: the rationals with denominator a power of $p$, modulo the integers. It is infinite, and each element has order a power of $p$. Let $B$ be the set of functions $f : P \to \mathbb{F}_p$ that are zero outside a finite set, a group under addition of exponent $p$. Let $P$ act on $B$ by translation, $(t \cdot f)(q) = f(q - t)$, and let $W = B \rtimes P$, with product $(f, t)(g, u) = (f + t \cdot g, t + u)$. This is the restricted wreath product $C_p \wr P$ ([[grp.products.wreath-product]]).
+
+  *Every element has order a power of $p$.* Let $(f, t) \in W$, where $t$ has order $p^k$. Then $(f, t)^{p^k} = \big(\sum_{j=0}^{p^k - 1} (jt) \cdot f,\; 0\big)$, an element of $B$, whose order divides $p$. So the order of $(f, t)$ divides $p^{k+1}$.
+
+  *The centre is trivial.* Let $(f, t)$ be central, and let $\delta_q \in B$ be the function equal to $1$ at $q$ and $0$ elsewhere. Then $(f, t)(\delta_0, 0) = (f + \delta_t, t)$ and $(\delta_0, 0)(f, t) = (\delta_0 + f, t)$, so $\delta_t = \delta_0$ and $t = 0$. Next, $(f, 0)$ commutes with $(0, u)$ exactly when $u \cdot f = f$; if this holds for every $u \in P$, then $f$ takes the same value at every point of $P$, because $P$ acts transitively on itself. A function with finite support on the infinite set $P$ that is constant is zero. So $(f, t) = (0, 0)$.
+
+  The finite analogue behaves differently: in $C_p \wr C_{p^k}$ every function is finitely supported, and the non-zero constant functions are central. The infinite set $P$ is exactly what removes them. The locally dihedral group of [[grp.nilpotent.false-infinite-p-groups-nilpotent]] shows the opposite failure: a non-trivial centre, and still not nilpotent.
+source:
+  path: lessons/groups/nilpotent/03-p-groups-nilpotent.md
+  first: 753
+  last: 774
+solves: x.grp.nilpotent.p-groups-nilpotent.11
+techniques: []
+references:
+- grp.nilpotent.false-infinite-p-groups-nilpotent
+- grp.pgroups.centre-nontrivial
+- grp.pgroups.false-infinite-p-group-has-centre
+- grp.products.wreath-product
+annotations:
+  technique_note:
+  - None from the registry. The solution builds a witness by a standard construction and checks the two
+    properties directly.
+  related_uses:
+  - '[[grp.pgroups.false-infinite-p-group-has-centre]], which uses an infinite elementary abelian group
+    in place of $P$; [[grp.pgroups.centre-nontrivial]], whose proof by counting fixed points needs the
+    finite set.'

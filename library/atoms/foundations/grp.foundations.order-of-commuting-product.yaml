@@ -1,0 +1,28 @@
+id: grp.foundations.order-of-commuting-product
+kind: statement
+cluster: foundations
+status: draft
+body: |-
+  **Theorem (the order of a product of two commuting elements).** Let $a, b \in G$ with $ab = ba$, of finite orders $m = |a|$ and $n = |b|$. Put $L = \operatorname{lcm}(m, n)$ and $d = \gcd(m, n)$, let $C = \langle a \rangle \cap \langle b \rangle$ be the set of elements that are both a power of $a$ and a power of $b$, and let $c = |C|$. Then:
+
+  1. $ab$ has finite order, and $|ab|$ divides $L$;
+  2. $|ab|$ is a multiple of $L/d$;
+  3. $C$ is a subgroup of $G$, its order $c$ divides $d$, and $|ab|$ is a multiple of $L/c$;
+  4. if $C = \lbrace e \rbrace$, then $|ab| = L$.
+
+  So $|ab|$ is one of the multiples of $L/d$ that divide $L$. Since $c$ divides $d$, the number $L/c = (L/d) \cdot (d/c)$ is a multiple of $L/d$, so part 3 contains part 2; part 2 is stated separately because it needs only the numbers $m$ and $n$, and part 3 needs to know $C$. When $d = 1$ the bounds $L/d$ and $L$ are both $mn$, and the theorem becomes part 1 of [[grp.foundations.commuting-coprime-orders]].
+
+  Parts 2 and 3 are lower bounds and part 1 an upper bound; none of them is a formula for $|ab|$. In $\mathbb{Z}/12$ the residues $2$ and $2$ have $L/d = L/c = 1$ and $L = 6$, and their sum has order $3$. The converse of part 4 is false ([[grp.foundations.false-order-lcm-forces-trivial-intersection]]), and the conclusion $|ab| = L$ fails for some commuting pairs ([[grp.foundations.false-commuting-product-order-is-lcm]]). Exercise 20 limits the primes that can divide $L / |ab|$.
+source:
+  path: lessons/groups/foundations/13-coprime-orders.md
+  first: 147
+  last: 158
+references:
+- grp.foundations.commuting-coprime-orders
+- grp.foundations.false-commuting-product-order-is-lcm
+- grp.foundations.false-order-lcm-forces-trivial-intersection
+relations:
+- relation: illuminates
+  target: grp.permutations.order-from-cycle-type
+  reason: Disjoint cycles commute and their cyclic subgroups share only the identity, so part 4 gives
+    the lcm of the lengths as the order of their product, whether or not the lengths are coprime.

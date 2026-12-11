@@ -1,0 +1,29 @@
+id: x.grp.classification.what-classifying-means.09.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **Answer.** C, G, A, E, B, F. Lines D and H do not belong.
+
+  C introduces $g$ and $k$. G comes next: it turns $g^k = e$ into $\varphi(g^k) = \varphi(e)$. A starts from the equation G ends with, and E from the one A ends with, so they can follow only in that order. B collects the chain, and F reads off the conclusion from B.
+
+  Line D is a non-sequitur: two numbers that divide the same number need not be equal ($2$ and $4$ both divide $8$). Line H is false: $\varphi(g^{-1}) = \varphi(g)^{-1}$, which differs from $\varphi(g)$ whenever $\varphi(g)$ has order greater than $2$.
+source:
+  path: lessons/groups/classification/01-what-classifying-means.md
+  first: 514
+  last: 540
+solves: x.grp.classification.what-classifying-means.09
+techniques:
+- atom: tech.transport-structure-along-an-isomorphism
+  citation: '[[tech.transport-structure-along-an-isomorphism]].'
+references:
+- grp.classification.standard-invariants.proof-carry-across
+- grp.homs.aut-of-cyclic
+- tech.transport-structure-along-an-isomorphism
+annotations:
+  technique_note:
+  - '[[tech.transport-structure-along-an-isomorphism]].'
+  related_uses:
+  - This is part 3 of [[grp.classification.standard-invariants.proof-carry-across]]. The same chain, with
+    a homomorphism that is not injective, shows only that $|\varphi(g)|$ divides $|g|$; that weaker fact
+    bounds homomorphisms in [[grp.homs.aut-of-cyclic]].

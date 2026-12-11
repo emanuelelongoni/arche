@@ -1,0 +1,60 @@
+id: grp.free.psl2z-is-free-product.proof-products-of-two-positive-matrices
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof B of injectivity in statement 3: products of $T$ and $L$ have no negative entry.**
+
+  *Idea.* Group a reduced sequence into pairs $s u$ and $s u^2$. These go to $\overline{T}$ and $\overline{L}$, and a product of matrices $T$ and $L$ has entries $\ge 0$ that add up to at least $3$. What is left over at the two ends is one of six small matrices, each of which has entries of both signs or is $\pm I$.
+
+  Statements 1 and 2 and the existence of $f$ are taken from Proof A. Call a matrix *non-negative* if all four entries are $\ge 0$.
+
+  *Products of $T$ and $L$.* For a non-negative matrix,
+
+  $$\begin{pmatrix} p & q \\ r & s \end{pmatrix} T = \begin{pmatrix} p & p + q \\ r & r + s \end{pmatrix}, \qquad \begin{pmatrix} p & q \\ r & s \end{pmatrix} L = \begin{pmatrix} p + q & q \\ r + s & s \end{pmatrix}$$
+
+  are non-negative, and the sum of the entries does not decrease. $T$ and $L$ are non-negative with entry sum $3$. So by induction on $k$: a product $P$ of $k \ge 1$ factors, each $T$ or $L$, is non-negative with entry sum at least $3$.
+
+  *The shape of a reduced sequence.* A reduced sequence $w$ of $C_2 \ast C_3$ alternates between $s$ and terms $u^{e}$ with $e \in \lbrace 1, 2 \rbrace$. Reading from the left, set aside a first term $u^{e_0}$ if $w$ begins in $C_3$ (put $e_0 = 0$ otherwise); what follows begins with $s$ and consists of $k \ge 0$ pairs $s\, u^{e_1}, \dots, s\, u^{e_k}$, followed by one more $s$ if the sequence ends in $C_2$ (put $\delta = 1$ then, and $\delta = 0$ otherwise). By $(\ddagger)$, $f(s u) = \overline{T}$ and $f(s u^2) = \overline{L}$. So
+
+  $$f(w) = \overline{U}^{e_0}\ \overline{P}\ \overline{S}^{\delta},$$
+
+  where $P$ is the product of $k$ matrices, the $i$-th being $T$ if $e_i = 1$ and $L$ if $e_i = 2$ (and $P = I$ if $k = 0$).
+
+  *If $f(w) = e$.* Then $\overline{P} = \overline{U}^{-e_0}\, \overline{S}^{-\delta}$, that is, $P = \pm U^{-e_0} S^{-\delta}$. For the six pairs $(e_0, \delta)$ the matrix $U^{-e_0} S^{-\delta}$ is, up to sign:
+
+  - $(0, 0)$: $I$;
+  - $(0, 1)$: $S^{-1} = -S$;
+  - $(1, 0)$: $U^{-1} = -U^2$, because $U^3 = -I$;
+  - $(2, 0)$: $U^{-2} = -U$;
+  - $(1, 1)$: $U^{-1} S^{-1} = (SU)^{-1} = (-T)^{-1} = -T^{-1}$;
+  - $(2, 1)$: $U^{-2} S^{-1} = (S U^2)^{-1} = (-L)^{-1} = -L^{-1}$.
+
+  (Here $SU = S^2 \cdot S^{-1} U = -T$ and $SU^2 = -L$.) Each of the five matrices
+
+  $$S = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix},\quad U^2 = \begin{pmatrix} -1 & -1 \\ 1 & 0 \end{pmatrix},\quad U = \begin{pmatrix} 0 & -1 \\ 1 & 1 \end{pmatrix},\quad T^{-1} = \begin{pmatrix} 1 & -1 \\ 0 & 1 \end{pmatrix},\quad L^{-1} = \begin{pmatrix} 1 & 0 \\ -1 & 1 \end{pmatrix}$$
+
+  has a positive entry and a negative entry. So neither it nor its negative is non-negative, and neither is $\pm I$.
+
+  If $k \ge 1$: $P$ is non-negative with entry sum at least $3$. It is not $I$ (entry sum $2$), not $-I$ (negative entries), and not $\pm$ one of the five matrices. So $P = \pm U^{-e_0} S^{-\delta}$ is impossible. If $k = 0$: $P = I$, so $U^{-e_0} S^{-\delta} = \pm I$, which by the list happens only for $(e_0, \delta) = (0, 0)$. Then $w$ has no terms at all. So the only reduced sequence in the kernel of $f$ is the empty one. $\blacksquare$
+source:
+  path: lessons/groups/free/12-ping-pong.md
+  first: 442
+  last: 482
+cited_uses:
+- atom: grp.free.free-product-normal-form
+  citation: '[[grp.free.free-product-normal-form]] (statement 3), [[grp.homs.injective-iff-trivial-kernel]];
+    statements 1 and 2 of the theorem.'
+- atom: grp.homs.injective-iff-trivial-kernel
+  citation: '[[grp.free.free-product-normal-form]] (statement 3), [[grp.homs.injective-iff-trivial-kernel]];
+    statements 1 and 2 of the theorem.'
+legacy_target: grp.free.psl2z-is-free-product
+references:
+- grp.free.free-product-normal-form
+- grp.homs.injective-iff-trivial-kernel
+annotations:
+  uses_note:
+  - '[[grp.free.free-product-normal-form]] (statement 3), [[grp.homs.injective-iff-trivial-kernel]]; statements
+    1 and 2 of the theorem.'
+  packaging:
+  - Direct, with an induction on the number of factors for the non-negativity.

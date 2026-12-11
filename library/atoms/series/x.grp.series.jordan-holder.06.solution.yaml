@@ -1,0 +1,27 @@
+id: x.grp.series.jordan-holder.06.solution
+kind: solution
+cluster: series
+status: draft
+body: '**Answer.** Step 6. The diamond lemma gives $G/M \cong N/D$, which is the factor at position $1$
+  of $G > N > D > \cdots$, not at position $0$. Nothing gives $G/M \cong G/N$, and it is false in general:
+  in $C_6$ with $M = U_3$, $N = U_2$, the top factors are $C_6/U_3 \cong C_2$ and $C_6/U_2 \cong C_3$.
+  Steps 1 to 5 are correct deductions from the induction hypothesis, which is the claim for shorter series;
+  an induction is allowed to assume it, so these steps are not where the argument breaks. The correct
+  conclusion, in Proof B, is that the two series are equivalent by a bijection that exchanges positions
+  $0$ and $1$.'
+source:
+  path: lessons/groups/series/05-jordan-holder.md
+  first: 626
+  last: 646
+solves: x.grp.series.jordan-holder.06
+techniques: []
+references:
+- grp.series.false-equivalent-refinements-match-in-order
+- grp.series.false-every-order-of-factors-occurs
+annotations:
+  technique_note:
+  - None from the registry. The solution checks each step against the diamond lemma and tests the claim
+    on the smallest group with two composition series whose factors come in different orders.
+  related_uses:
+  - '[[grp.series.false-every-order-of-factors-occurs]]; [[grp.series.false-equivalent-refinements-match-in-order]]
+    is the same mistake for the refinements of the Schreier theorem.'

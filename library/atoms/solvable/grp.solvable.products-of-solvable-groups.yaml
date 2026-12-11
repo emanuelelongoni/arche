@@ -1,0 +1,19 @@
+id: grp.solvable.products-of-solvable-groups
+kind: statement
+cluster: solvable
+status: draft
+body: |-
+  **Theorem (products of solvable groups).**
+
+  1. If $G_1, \dots, G_n$ are finitely many solvable groups, the direct product $G_1 \times \dots \times G_n$ is solvable, and its derived length is the largest of the $\operatorname{dl}(G_j)$.
+  2. If $H$ is a solvable subgroup of a group $G$ and $K$ is a solvable normal subgroup of $G$, then $HK$ is a solvable subgroup of $G$, with $\operatorname{dl}(HK) \le \operatorname{dl}(H) + \operatorname{dl}(K)$. If $H$ is normal too, then $HK$ is a solvable normal subgroup.
+source:
+  path: lessons/groups/solvable/04-closure-properties.md
+  first: 138
+  last: 143
+references: []
+relations:
+- relation: uses
+  target: grp.homs.second-isomorphism
+  reason: The proof that HK is solvable identifies HK/K with H/(H cap K), a quotient of the solvable group
+    H.

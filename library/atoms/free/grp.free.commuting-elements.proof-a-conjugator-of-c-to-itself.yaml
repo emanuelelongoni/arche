@@ -1,0 +1,45 @@
+id: grp.free.commuting-elements.proof-a-conjugator-of-c-to-itself
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof A of the theorem on commuting elements: an element commuting with $c$ conjugates $c$ to itself.**
+
+  *Idea.* After conjugating, $u$ is a cyclically reduced word $c$, and $v$ commutes with $c$ exactly when $v c v^{-1} = c$. The conjugacy theorem then says $v = c^k p$ with $c = pq = qp$ as words, and two words that commute as words are powers of one word.
+
+  Powers of one element commute: $t^i t^j = t^{i+j} = t^j t^i$. Conversely let $uv = vu$. If $u = e$, take $t = v$, $i = 0$, $j = 1$. Otherwise let $u = a c a^{-1}$ with $c \ne \epsilon$ the cyclic reduction of $u$ and $a$ its conjugating part ([[grp.free.cyclically-reduced-word]]), and put $v' = a^{-1} v a$. Then
+
+  $$c\, v' = a^{-1} u a\, a^{-1} v a = a^{-1} u v a = a^{-1} v u a = v' c,$$
+
+  so $v' c v'^{-1} = c$. By statement 1 of [[grp.free.conjugacy-in-free-groups]], applied with $d = c$ and $g = v'$, there are words $p, q$ and an integer $k$ with $c = pq$ and $c = qp$ as words and $v' = c^k p$.
+
+  If $p = \epsilon$ then $v' = c^k$; if $q = \epsilon$ then $p = c$ and $v' = c^{k+1}$. In both cases put $t_0 = c$. Otherwise $p$ and $q$ are non-empty words with $pq = qp$, and by statement 3 of [[grp.free.rotations-of-a-word]] there is a word $t_0$ with $p = t_0^i$ and $q = t_0^j$ as words, $i, j \ge 1$. Then $c = t_0^{i+j}$ as words. The word $t_0$ is a block of the reduced word $c$, so it is reduced, and $p$ and $c$ are reduced words that are concatenations of copies of $t_0$; so in $F$ they are the powers $t_0^i$ and $t_0^{i+j}$ (statement 3 of [[grp.free.reduced-words-form-a-group]]). Hence $v' = c^k p = t_0^{k(i+j) + i}$. In every case $c$ and $v'$ are powers of $t_0$. Put $t = a\, t_0\, a^{-1}$. Since $x \mapsto a x a^{-1}$ is a homomorphism, $u = a c a^{-1}$ and $v = a v' a^{-1}$ are powers of $t$. $\blacksquare$
+source:
+  path: lessons/groups/free/05-cyclic-reduction.md
+  first: 290
+  last: 305
+cited_uses:
+- atom: grp.free.conjugacy-in-free-groups
+  citation: '[[grp.free.cyclically-reduced-word]], [[grp.free.conjugacy-in-free-groups]], [[grp.free.rotations-of-a-word]],
+    [[grp.free.reduced-words-form-a-group]].'
+- atom: grp.free.cyclically-reduced-word
+  citation: '[[grp.free.cyclically-reduced-word]], [[grp.free.conjugacy-in-free-groups]], [[grp.free.rotations-of-a-word]],
+    [[grp.free.reduced-words-form-a-group]].'
+- atom: grp.free.reduced-words-form-a-group
+  citation: '[[grp.free.cyclically-reduced-word]], [[grp.free.conjugacy-in-free-groups]], [[grp.free.rotations-of-a-word]],
+    [[grp.free.reduced-words-form-a-group]].'
+- atom: grp.free.rotations-of-a-word
+  citation: '[[grp.free.cyclically-reduced-word]], [[grp.free.conjugacy-in-free-groups]], [[grp.free.rotations-of-a-word]],
+    [[grp.free.reduced-words-form-a-group]].'
+legacy_target: grp.free.commuting-elements
+references:
+- grp.free.conjugacy-in-free-groups
+- grp.free.cyclically-reduced-word
+- grp.free.reduced-words-form-a-group
+- grp.free.rotations-of-a-word
+annotations:
+  uses_note:
+  - '[[grp.free.cyclically-reduced-word]], [[grp.free.conjugacy-in-free-groups]], [[grp.free.rotations-of-a-word]],
+    [[grp.free.reduced-words-form-a-group]].'
+  packaging:
+  - Direct, after reducing to the case where $u$ is cyclically reduced.

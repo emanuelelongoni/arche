@@ -1,0 +1,16 @@
+id: grp.cosets.compatible-partition
+kind: definition
+cluster: cosets
+status: draft
+body: |-
+  **Definition (a partition compatible with the operation).** Let $M$ be a set with an associative operation and an identity $e$ (a monoid; for instance a group). For a partition of $M$ into blocks, write $a \sim b$ when $a$ and $b$ lie in the same block and $[a]$ for the block containing $a$. The partition is **compatible with the operation** when
+
+  $$a \sim a' \ \text{ and } \ b \sim b' \quad \Longrightarrow \quad ab \sim a'b' .$$
+
+  Then the rule $[a][b] = [ab]$ is a well-defined operation on the set of blocks, since by compatibility the block of $ab$ does not change when $a$ and $b$ are replaced by other elements of their blocks. This operation is associative, because $[a]([b][c]) = [a(bc)] = [(ab)c] = ([a][b])[c]$, and $[e]$ is an identity for it. If $M$ is a group, $[a^{-1}]$ is an inverse of $[a]$, so the blocks form a group. Compatibility is a real condition: the example [[grp.cosets.eg-partition-of-multiplicative-integers]] is a partition for which it fails.
+source:
+  path: lessons/groups/cosets/11-quotient-group.md
+  first: 185
+  last: 191
+references:
+- grp.cosets.eg-partition-of-multiplicative-integers

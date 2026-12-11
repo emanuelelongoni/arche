@@ -1,0 +1,29 @@
+id: x.tech.check-well-definedness.11.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* One could build an explicit isomorphism out of the quotient by choosing representatives and checking. But a group of order $4$ is determined by whether it has an element of order $4$, and orders in a quotient can be computed with any representative.
+
+  **Answer.** It is the Klein four-group $V_4 = C_2 \times C_2$.
+
+  $N = \lbrace e, r^2 \rbrace$ is the centre of $D_4$, so it is normal, and the quotient has $8/2 = 4$ elements. For a rotation, $(r^i)^2 = r^{2i}$, which is $e$ or $r^2$; a reflection has square $e$. So $g^2 \in N$ for every $g$, that is, $(gN)^2 = N$ in the quotient. A group of order $4$ in which every element has square the identity has no element of order $4$, so it is not cyclic, and the only other group of order $4$ is $V_4$ ([[grp.classification.order-up-to-7]]).
+source:
+  path: lessons/techniques/check-well-definedness.md
+  first: 488
+  last: 505
+solves: x.tech.check-well-definedness.11
+techniques:
+- atom: tech.work-in-a-quotient
+  citation: '[[tech.work-in-a-quotient]]: "$g^2$ lies in $N$" becomes "$(gN)^2$ is the identity".'
+references:
+- grp.classification.order-up-to-7
+- grp.cosets.order-in-quotient
+- grp.pgroups.order-p-squared
+- grp.zoo.d4
+- tech.work-in-a-quotient
+annotations:
+  technique_note:
+  - '[[tech.work-in-a-quotient]]: "$g^2$ lies in $N$" becomes "$(gN)^2$ is the identity".'
+  related_uses:
+  - '[[grp.zoo.d4]]; [[grp.pgroups.order-p-squared]]; [[grp.cosets.order-in-quotient]].'

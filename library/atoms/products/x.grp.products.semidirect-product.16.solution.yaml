@@ -1,0 +1,37 @@
+id: x.grp.products.semidirect-product.16.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  The group is defined because $t$ is a unit modulo $p$ with $t^q \equiv 1$. Elements $(x, 0)$ form $\widehat{N} \cong \mathbb{Z}/p$: the identity and $p - 1$ elements of order $p$, since every non-identity element of a group of prime order generates it ([[grp.cosets.prime-order-cyclic]]).
+
+  Let $j \ne 0$ in $\mathbb{Z}/q$ and put $u = t^j$. Since $t$ has prime order $q$ modulo $p$ and $q$ does not divide $j$, $u \not\equiv 1 \pmod p$. By the power formula [[grp.products.semidirect-inverse-and-powers]],
+
+  $$(x, j)^q = \bigl(x\,(1 + u + \cdots + u^{q-1}),\ qj\bigr) = \bigl(x\,(1 + u + \cdots + u^{q-1}),\ 0\bigr) .$$
+
+  Modulo $p$, $(u - 1)(1 + u + \cdots + u^{q-1}) = u^q - 1 = t^{jq} - 1 = 0$. The residue $u - 1$ is not $0$, and the units modulo the prime $p$ are $p - 1$ in number ([[grp.homs.units-mod-p-cyclic]]), so they are all the non-zero residues; so $u - 1$ has an inverse modulo $p$, and multiplying by it gives $1 + u + \cdots + u^{q-1} = 0$. Hence $(x, j)^q = (0, 0)$. Since $(x, j) \ne (0, 0)$ and $q$ is prime, the order of $(x, j)$ is $q$. There are $p(q - 1)$ such elements, and $1 + (p - 1) + p(q - 1) = pq$ accounts for the whole group. $\blacksquare$
+source:
+  path: lessons/groups/products/07-semidirect-product.md
+  first: 953
+  last: 974
+solves: x.grp.products.semidirect-product.16
+techniques:
+- atom: tech.count-elements-by-order
+  citation: '[[tech.count-elements-by-order]].'
+references:
+- grp.cosets.prime-order-cyclic
+- grp.homs.units-mod-p-cyclic
+- grp.products.affine-group-classes
+- grp.products.semidirect-inverse-and-powers
+- grp.sylow.order-pq-structure
+- tech.count-elements-by-order
+annotations:
+  packaging:
+  - 'Direct: a power is computed with a geometric sum.'
+  technique_note:
+  - '[[tech.count-elements-by-order]].'
+  related_uses:
+  - The count shows that the group has $p(q-1)/(q-1) = p$ subgroups of order $q$, since each holds $q
+    - 1$ elements of order $q$; this is the number of Sylow $q$-subgroups, as in [[grp.sylow.order-pq-structure]].
+    The same geometric sum shows that an affine map $x \mapsto ux + b$ of $\mathbb{Z}/p$ with $u \ne 1$
+    has the same order as $u$; the classes of these maps are found in [[grp.products.affine-group-classes]].

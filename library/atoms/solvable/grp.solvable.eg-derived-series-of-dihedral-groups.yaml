@@ -1,0 +1,22 @@
+id: grp.solvable.eg-derived-series-of-dihedral-groups
+kind: example
+cluster: solvable
+status: draft
+body: |-
+  **Example (dihedral groups are metabelian).** Let $D_n = \langle r, s \rangle$ with $r^n = s^2 = e$ and $srs^{-1} = r^{-1}$, of order $2n$. Then $D_n$ is metabelian for every $n \ge 1$, and it is abelian only for $n = 1$ and $n = 2$.
+
+  *Metabelian.* The rotations $\langle r \rangle$ form a subgroup of index $2$, hence normal, and $D_n/\langle r \rangle$ has order $2$, hence is abelian. So $D_n' \le \langle r \rangle$. A subgroup of the cyclic group $\langle r \rangle$ is abelian, so $D_n'' = 1$.
+
+  *Abelian only for $n \le 2$.* Using $s r^{-1} s^{-1} = (s r s^{-1})^{-1} = r$,
+
+  $$[r, s] = r \cdot (s r^{-1} s^{-1}) = r^2 .$$
+
+  For $n \ge 3$, $r^2 \ne e$, so $r$ and $s$ do not commute and $D_n$ has derived length exactly $2$. For $n = 1$, $D_1$ has order $2$; for $n = 2$, $r^2 = e$ and $[r,s] = e$, so $r$ and $s$ commute and $D_2 \cong V_4$. Both are abelian, of derived length $1$.
+
+  In fact $D_n' = \langle r^2 \rangle$, of order $n$ for $n$ odd and $n/2$ for $n$ even ([[grp.solvable.eg-derived-subgroup-of-dihedral-groups]]), but the derived length needs only $D_n' \le \langle r \rangle$ and $[r,s] \ne e$.
+source:
+  path: lessons/groups/solvable/03-derived-series.md
+  first: 321
+  last: 333
+references:
+- grp.solvable.eg-derived-subgroup-of-dihedral-groups

@@ -1,0 +1,37 @@
+id: x.grp.nilpotent.stability-groups.08.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  **Answer.** Step 3: *the stabiliser in $K$ of every tuple in $T$ is trivial.* A marker accepts this statement, in any wording, with or without a reason; the conclusion of step 4 then follows from it by [[grp.actions.orbit-stabiliser-finite-count]].
+
+  *The reason.* If $a \in K$ fixes $(y_1, \dots, y_d) \in T$, the elements fixed by $a$ form a subgroup containing $y_1, \dots, y_d$; these generate $G$ by hypothesis, so $a$ fixes every element and $a = \mathrm{id}$.
+
+  *Why $K$ is a group.* No hypothesis on $N$ beyond being a subgroup is needed. If $a, b \in K$ and $g \in G$, then $b(g) = gn$ with $n \in N$, and $a(gn) \in gnN = gN$, so $ab \in K$. If $a(h) = g$, then $g \in hN$, so $h \in gN$; so $a^{-1} \in K$.
+
+  The hypothesis on the tuples holds whenever $N$ lies in the Frattini subgroup of $G$: then $y_1, \dots, y_d$ together with $N$ generate $G$, and elements of the Frattini subgroup can be dropped from a generating set ([[grp.nilpotent.generators-modulo-frattini]], cited here and not assumed). For $N = \Phi(P)$ in a $p$-group it is [[grp.pgroups.burnside-basis]], and then the claim is part 1 of [[grp.nilpotent.action-on-frattini-quotient]].
+source:
+  path: lessons/groups/nilpotent/08-stability-groups.md
+  first: 675
+  last: 702
+solves: x.grp.nilpotent.stability-groups.08
+techniques:
+- atom: tech.check-on-generators
+  citation: '[[tech.let-the-group-act]], [[tech.check-on-generators]].'
+- atom: tech.let-the-group-act
+  citation: '[[tech.let-the-group-act]], [[tech.check-on-generators]].'
+references:
+- grp.actions.orbit-stabiliser
+- grp.actions.orbit-stabiliser-finite-count
+- grp.cosets.lagrange
+- grp.nilpotent.action-on-frattini-quotient
+- grp.nilpotent.generators-modulo-frattini
+- grp.pgroups.burnside-basis
+- tech.check-on-generators
+- tech.let-the-group-act
+annotations:
+  technique_note:
+  - '[[tech.let-the-group-act]], [[tech.check-on-generators]].'
+  related_uses:
+  - A free action counted to give a divisibility is the proof of Lagrange's theorem by cosets ([[grp.cosets.lagrange]])
+    and the case of trivial stabilisers of [[grp.actions.orbit-stabiliser]].

@@ -1,0 +1,30 @@
+id: x.grp.abelian.invariant-factors.09.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  *Proof.* Both groups have order $mn = \gcd(m, n) \operatorname{lcm}(m, n)$. Compare elementary divisors one prime at a time. For a prime $p$, let $a = v_p(m)$ and $b = v_p(n)$. Splitting by [[grp.products.crt]], the $p$-power elementary divisors of $C_m \times C_n$ are those of $p^a$ and $p^b$ that exceed $1$. Since $v_p(\gcd(m, n)) = \min(a, b)$ and $v_p(\operatorname{lcm}(m, n)) = \max(a, b)$, those of the other group are those of $p^{\min(a, b)}$ and $p^{\max(a, b)}$ that exceed $1$. The pairs $\lbrace a, b \rbrace$ and $\lbrace \min(a, b), \max(a, b) \rbrace$ are equal. So the two groups have the same elementary divisors and are isomorphic by [[grp.abelian.isomorphism-criterion]]. $\blacksquare$
+
+  *Invariant factors.* $\gcd(m, n)$ divides $\operatorname{lcm}(m, n)$. If $\gcd(m, n) > 1$, the invariant factors are $\gcd(m, n), \operatorname{lcm}(m, n)$. If $\gcd(m, n) = 1$ and $mn > 1$, the group is cyclic, with the single invariant factor $mn$. If $m = n = 1$ the group is trivial and there are none. For instance $C_{12} \times C_{18} \cong C_6 \times C_{36}$.
+source:
+  path: lessons/groups/abelian/07-invariant-factors.md
+  first: 634
+  last: 653
+solves: x.grp.abelian.invariant-factors.09
+techniques:
+- atom: tech.argue-one-prime-at-a-time
+  citation: '[[tech.argue-one-prime-at-a-time]].'
+references:
+- grp.abelian.invariant-factors
+- grp.abelian.isomorphism-criterion
+- grp.abelian.pair-order-8-and-order-72
+- grp.products.crt
+- lesson.grp.abelian.generators
+- tech.argue-one-prime-at-a-time
+annotations:
+  technique_note:
+  - '[[tech.argue-one-prime-at-a-time]].'
+  related_uses:
+  - The opening pair [[grp.abelian.pair-order-8-and-order-72]] does this for $C_{12} \times C_{18}$. Proof
+    A of [[grp.abelian.invariant-factors]] is the same comparison for any number of factors, and the test
+    for two generators in Exercise 13 of [[lesson.grp.abelian.generators]] is the case $\gcd(m, n) > 1$.

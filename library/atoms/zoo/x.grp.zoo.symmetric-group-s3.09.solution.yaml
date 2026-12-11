@@ -1,0 +1,29 @@
+id: x.grp.zoo.symmetric-group-s3.09.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Missing step.** Conjugating a transposition relabels its entries: $z (1\,2) z^{-1} = (z(1)\,z(2))$. So $(z(1)\,z(2)) = (1\,2)$, which says that $z$ maps the set $\lbrace 1, 2 \rbrace$ to itself. Since $z$ is a bijection of $\lbrace 1, 2, 3 \rbrace$, it then maps the remaining point $3$ to itself.
+
+  The relabelling rule holds because $z (1\,2) z^{-1}$ sends $z(1)$ to $z((1\,2)(1)) = z(2)$, sends $z(2)$ to $z(1)$, and fixes $z(3)$.
+source:
+  path: lessons/groups/zoo/03-symmetric-group-s3.md
+  first: 668
+  last: 687
+solves: x.grp.zoo.symmetric-group-s3.09
+techniques:
+- atom: tech.conjugate-by-relabelling
+  citation: '[[tech.conjugate-by-relabelling]]: the conjugate of $(1\,2)$ by $z$ is read off by applying
+    $z$ to its entries.'
+references:
+- grp.permutations.conjugacy-is-cycle-type
+- grp.zoo.s3-automorphisms
+- grp.zoo.s3-subgroup-lattice
+- tech.conjugate-by-relabelling
+annotations:
+  technique_note:
+  - '[[tech.conjugate-by-relabelling]]: the conjugate of $(1\,2)$ by $z$ is read off by applying $z$ to
+    its entries.'
+  related_uses:
+  - Proof A of [[grp.zoo.s3-subgroup-lattice]], where the same rule shows the subgroups of order $2$ are
+    not normal; Proof A of [[grp.zoo.s3-automorphisms]]; the centre of $S_n$ for $n \ge 3$ ([[grp.permutations.conjugacy-is-cycle-type]]).

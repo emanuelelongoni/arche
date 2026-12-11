@@ -1,0 +1,14 @@
+id: grp.foundations.false-prime-power-formula-for-any-base.witness
+kind: witness
+cluster: foundations
+status: draft
+body: |-
+  $n = 1$, $k = 1$: $\varphi(1) = 1$, but $1^1 - 1^0 = 0$. With $n \ge 2$: $n = 4$, $k = 1$, where $\varphi(4) = 2$ and $4 - 1 = 3$; and $n = 6$, $k = 2$, where $\varphi(36) = 12$ and $36 - 6 = 30$.
+
+  *Where the argument fails.* The proof of part 2 used that the integers not coprime to $p^k$ are exactly the multiples of $p$, because $p$ is the only prime dividing $p^k$. For $n = 4$ the integers in $1, \dots, 4$ not coprime to $4$ are $2$ and $4$, the multiples of $2$, not those of $4$. What is true for every $n \ge 1$ and $k \ge 1$ is $\varphi(n^k) = n^{k-1}\varphi(n)$: $n^k$ and $n$ have the same prime divisors, so by part 3 $\varphi(n^k) = n^k \prod_{p \mid n} (1 - 1/p) = n^{k-1}\varphi(n)$. For a prime $n$ this is part 2.
+source:
+  path: lessons/groups/foundations/12-generators-and-totient.md
+  first: 419
+  last: 427
+refutes: grp.foundations.false-prime-power-formula-for-any-base
+references: []

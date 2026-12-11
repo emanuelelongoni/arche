@@ -1,0 +1,18 @@
+id: grp.solvable.false-solvable-has-subgroup-of-every-order.witness
+kind: witness
+cluster: solvable
+status: draft
+body: |-
+  $A_4$, of order $12$, solvable ($A_4 > V_4 > 1$ has abelian factors), has no subgroup of order $6$ ([[grp.permutations.a4-no-subgroup-of-order-6]]). Its subgroups have orders $1, 2, 3, 4, 12$. It is a witness of least order. Let $|G| < 12$. If $|G|$ is a prime power, $G$ has a subgroup of every order dividing $|G|$ ([[grp.pgroups.subgroups-of-every-order]]). Otherwise $|G|$ is $6$ or $10$, whose divisors are $1$, two primes and $|G|$ itself, and a subgroup of each prime order exists by Cauchy's theorem ([[grp.actions.cauchy]]).
+
+  *Where the argument fails.* Hall's theorem asks the order to be coprime to the index. For $d = 6$ in a group of order $12$ the index is $2$, which shares the prime $2$ with $6$: a subgroup of order $6$ would take only part of the Sylow $2$-subgroup, and nothing in the induction produces such a part. The groups in which every divisor of the order occurs include the supersolvable groups ([[grp.solvable.supersolvable-subgroups-of-every-order]]).
+source:
+  path: lessons/groups/solvable/08-hall-theorems.md
+  first: 429
+  last: 437
+refutes: grp.solvable.false-solvable-has-subgroup-of-every-order
+references:
+- grp.actions.cauchy
+- grp.permutations.a4-no-subgroup-of-order-6
+- grp.pgroups.subgroups-of-every-order
+- grp.solvable.supersolvable-subgroups-of-every-order

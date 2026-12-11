@@ -1,0 +1,64 @@
+id: x.grp.permutations.a5-simple.16.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  *Step 1: what $K$ contains.* The order of each element of $K$ divides $12$, so $K$ contains no five-cycle: its elements are $e$, some number $t$ of double transpositions and some number $r$ of $3$-cycles, with $1 + t + r = 12$. The $3$-cycles of $K$ come in pairs $\lbrace y, y^{-1} \rbrace$ with $y \ne y^{-1}$, so $r$ is even, and $t = 11 - r$ is odd. In particular $K$ contains at least one double transposition.
+
+  Recall that a double transposition fixes exactly one point.
+
+  *Step 2: any two double transpositions in $K$ fix the same point.* Suppose $s, s' \in K$ are double transpositions, $s$ fixing the point $p$ and $s'$ fixing a different point $q$. Then $s$ moves $q$; let $a = s(q)$, which is neither $q$ nor $p$, and let $b, c$ be the remaining two points, so that
+
+  $$s = (q\,a)(b\,c) .$$
+
+  The double transposition $s'$ fixes $q$, so it moves $p, a, b, c$, and it is one of
+
+  $$(p\,a)(b\,c), \qquad (p\,b)(a\,c), \qquad (p\,c)(a\,b) .$$
+
+  Multiplying out, with the right-hand factor applied first:
+
+  $$(q\,a)(b\,c)\cdot(p\,a)(b\,c) = (p\,q\,a), \qquad (q\,a)(b\,c)\cdot(p\,b)(a\,c) = (p\,c\,q\,a\,b), \qquad (q\,a)(b\,c)\cdot(p\,c)(a\,b) = (p\,b\,q\,a\,c) .$$
+
+  (For the second: $p \mapsto b \mapsto c$; $c \mapsto a \mapsto q$; $q \mapsto q \mapsto a$; $a \mapsto c \mapsto b$; $b \mapsto p \mapsto p$. The third is the second with $b$ and $c$ exchanged. For the first, $(b\,c)$ cancels and $(q\,a)(p\,a)$ sends $p \mapsto a \mapsto q$, $q \mapsto q \mapsto a$, $a \mapsto p \mapsto p$.) The product $s s'$ lies in $K$, and $K$ contains no five-cycle. So
+
+  $$s' = (p\,a)(b\,c), \qquad s s' = (p\,q\,a) \in K .$$
+
+  Let $L$ be the set of even permutations that map the set $\lbrace b, c \rbrace$ to itself. A permutation mapping $\lbrace b, c \rbrace$ to itself is a permutation of $\lbrace b, c \rbrace$ times a permutation of $\lbrace p, q, a \rbrace$; there are $2 \times 6 = 12$ of them, and the even ones are
+
+  $$L = \lbrace e,\ (p\,q\,a),\ (p\,a\,q),\ (b\,c)(p\,q),\ (b\,c)(p\,a),\ (b\,c)(q\,a) \rbrace .$$
+
+  $L$ is a subgroup of $A_5$, being the intersection of $A_5$ with the subgroup of permutations mapping $\lbrace b, c \rbrace$ to itself. All six of its elements lie in $K$: $e$; $s s' = (p\,q\,a)$ and its inverse $(p\,a\,q)$; $s = (b\,c)(q\,a)$; $s' = (b\,c)(p\,a)$; and $s s' s^{-1}$, which is $s'$ with $s$ applied to its entries, namely $(q\,p)(c\,b) = (b\,c)(p\,q)$. So $L \le K$, and $[K : L] = 12 / 6 = 2$. A subgroup of index $2$ is normal ([[grp.cosets.index-two-normal]]), so $h L h^{-1} = L$ for every $h \in K$.
+
+  Now let $h \in K$. The element $h (p\,q\,a) h^{-1}$ lies in $L$ and has order $3$, so it is $(p\,q\,a)$ or $(p\,a\,q)$, the only elements of order $3$ in $L$. By [[grp.permutations.conjugation-relabels]] it is the $3$-cycle $(h(p)\,h(q)\,h(a))$. So $h$ maps $\lbrace p, q, a \rbrace$ to itself, hence maps $\lbrace b, c \rbrace$ to itself, and $h$ is even: $h \in L$. This shows $K \subseteq L$, which is impossible because $|K| = 12$ and $|L| = 6$.
+
+  So two double transpositions in $K$ never fix different points.
+
+  *Step 3: every element of $K$ fixes that point.* By Steps 1 and 2 there is a point $i$ that every double transposition in $K$ fixes, and $K$ contains at least one double transposition, $s$ say. Let $y \in K$ be a $3$-cycle. Then $y s y^{-1}$ is a double transposition in $K$, and it fixes the point $y(i)$ only. By Step 2 it fixes $i$. So $y(i) = i$. The identity fixes $i$ too. So every element of $K$ fixes $i$. $\blacksquare$
+
+  *What follows.* The even permutations fixing $i$ number $12$, so $K$ is all of them: $A_5$ has exactly five subgroups of order $12$, the stabilisers of the five points, each a copy of $A_4$. In particular $t = 3$ and $r = 8$.
+source:
+  path: lessons/groups/permutations/10-a5-simple.md
+  first: 907
+  last: 952
+solves: x.grp.permutations.a5-simple.16
+techniques:
+- atom: tech.conjugate-by-relabelling
+  citation: '[[tech.conjugate-by-relabelling]], used three times: for $s s'' s^{-1}$, for $h (p\,q\,a)
+    h^{-1}$ and for $y s y^{-1}$. No technique in the registry records the opening move, which is to sort
+    the elements of $K$ by cycle type and use the parity of their numbers.'
+references:
+- grp.cosets.index-two-normal
+- grp.permutations.a4-no-subgroup-of-order-6
+- grp.permutations.conjugation-relabels
+- grp.permutations.subgroups-of-a5
+- tech.conjugate-by-relabelling
+annotations:
+  technique_note:
+  - '[[tech.conjugate-by-relabelling]], used three times: for $s s'' s^{-1}$, for $h (p\,q\,a) h^{-1}$
+    and for $y s y^{-1}$. No technique in the registry records the opening move, which is to sort the
+    elements of $K$ by cycle type and use the parity of their numbers.'
+  related_uses:
+  - With actions available, the same statement is proved in [[grp.permutations.subgroups-of-a5]] from
+    the sizes of the orbits of $K$ on the five points. The subgroup $L$ of Step 2 is one of the ten subgroups
+    of order $6$ of Exercise 12. That a subgroup of index $2$ is normal, and so is preserved by conjugation,
+    is used in the same way in [[grp.permutations.a4-no-subgroup-of-order-6]].

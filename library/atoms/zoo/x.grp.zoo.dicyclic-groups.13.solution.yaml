@@ -1,0 +1,41 @@
+id: x.grp.zoo.dicyclic-groups.13.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** $m = 7$.
+
+  *$m \ge 7$.* Suppose $G = \mathrm{Dic}_3$ is a subgroup of $S_m$, so that $G$ acts on the $m$ points and only $e$ fixes every point. Each orbit has size $12/|H|$, where $H$ is the stabiliser of one of its points ([[grp.actions.orbit-stabiliser-finite-count]]), and the stabilisers of the other points of the orbit are the conjugates of $H$ ([[grp.actions.stabilisers-conjugate]]). So a normal subgroup contained in $H$ fixes every point of the orbit.
+
+  The element $a^3$ moves some point; let $O_1$ be its orbit and $H_1$ the stabiliser of a point of $O_1$. If $|H_1|$ were even, $H_1$ would contain an element of order $2$ ([[grp.actions.cauchy]]), which must be $a^3$; then the normal subgroup $\lbrace e, a^3 \rbrace$ would fix every point of $O_1$, which is not so. So $|H_1|$ is odd, hence $1$ or $3$, and $|O_1|$ is $12$ or $4$.
+
+  The element $a^2$ moves some point; let $O_2$ be its orbit and $H_2$ the stabiliser of a point of $O_2$. If $3$ divided $|H_2|$, then $H_2$ would contain an element of order $3$, that is, $a^2$ or $a^4$, and so the normal subgroup $\langle a^2 \rangle$, which would then fix every point of $O_2$. So $|H_2|$ is $1$, $2$ or $4$, and $|O_2|$ is $12$, $6$ or $3$.
+
+  If $O_1 = O_2$, its size is in both lists, so it is $12$ and $m \ge 12$. Otherwise $m \ge |O_1| + |O_2| \ge 4 + 3 = 7$.
+
+  *$m = 7$ works.* In $S_7$ let $x = (1\,2\,3)(4\,6)(5\,7)$ and $y = (1\,2)(4\,5\,6\,7)$. Then $|x| = 6$, $|y| = 4$, $x^3 = (4\,6)(5\,7) = y^2$, and $yxy^{-1}$ is obtained by applying $y$ to the entries of the cycles of $x$: $yxy^{-1} = (2\,1\,3)(5\,7)(6\,4) = (1\,3\,2)(4\,6)(5\,7) = x^{-1}$. By Exercise 9(b), $\langle x, y \rangle$ has at most $12$ elements. It contains the $6$ elements of $\langle x \rangle$ and also $y$, which is not in $\langle x \rangle$ because it does not commute with $x$; so its order is more than $6$ and divisible by $6$, hence $12$. So $\langle x, y \rangle$ is dicyclic of order $12$. It has an orbit of size $3$ and an orbit of size $4$, as the lower bound predicted.
+source:
+  path: lessons/groups/zoo/08-dicyclic-groups.md
+  first: 746
+  last: 769
+solves: x.grp.zoo.dicyclic-groups.13
+techniques:
+- atom: tech.let-the-group-act
+  citation: '[[tech.let-the-group-act]]: the question about subgroups of $S_m$ is turned into one about
+    orbits and stabilisers.'
+references:
+- grp.actions.cauchy
+- grp.actions.coset-action
+- grp.actions.orbit-stabiliser-finite-count
+- grp.actions.stabilisers-conjugate
+- grp.cosets.core
+- grp.zoo.q8
+- tech.let-the-group-act
+annotations:
+  technique_note:
+  - '[[tech.let-the-group-act]]: the question about subgroups of $S_m$ is turned into one about orbits
+    and stabilisers.'
+  related_uses:
+  - 'The same argument shows that $Q_8$ is not a subgroup of $S_7$: every subgroup other than $\lbrace
+    e \rbrace$ contains $-1$, so a faithful action has an orbit of size $8$ ([[grp.zoo.q8]]). The kernel
+    of the action on the cosets of $H$ is the core of $H$ ([[grp.cosets.core]], [[grp.actions.coset-action]]).'

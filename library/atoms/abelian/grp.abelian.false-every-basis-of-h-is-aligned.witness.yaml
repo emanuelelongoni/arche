@@ -1,0 +1,15 @@
+id: grp.abelian.false-every-basis-of-h-is-aligned.witness
+kind: witness
+cluster: abelian
+status: draft
+body: |-
+  $H = \langle (2, 0), (0, 4) \rangle \le \mathbb{Z}^2$, which has the aligned basis $2e_1, 4e_2$. The vectors $(2, 0)$ and $(2, 4)$ form another basis of $H$: $(2, 4) - (2, 0) = (0, 4)$, so they generate $H$, and they are independent since their determinant is $8 \ne 0$. Suppose $(2, 0) = a f$ and $(2, 4) = b f'$ with $a, b > 0$ and $f, f'$ a basis of $\mathbb{Z}^2$, in either order. Then $a$ divides $\gcd(2, 0) = 2$ and $b$ divides $\gcd(2, 4) = 2$, so $ab$ is $1$, $2$ or $4$. The determinant of the matrix with rows $(2, 0)$ and $(2, 4)$ is $8$, and it equals $ab$ times the determinant of the matrix with rows $f$ and $f'$. So that determinant is $\pm 8/(ab)$, one of $\pm 8, \pm 4, \pm 2$, never $\pm 1$, and $f, f'$ is not a basis ([[grp.abelian.bases-and-unimodular-matrices]]). So $(2, 0), (2, 4)$ is not of the aligned form, whatever the order and whatever the $d_i$.
+
+  *Where the argument fails.* Aligned bases are chosen together: the basis of $F$ and the basis of $H$. Fixing the basis of $H$ first removes that freedom. What is true for every basis of $H$ is that the matrix taking an aligned basis to it is unimodular ([[grp.abelian.bases-and-unimodular-matrices]]).
+source:
+  path: lessons/groups/abelian/10-smith-normal-form.md
+  first: 658
+  last: 666
+refutes: grp.abelian.false-every-basis-of-h-is-aligned
+references:
+- grp.abelian.bases-and-unimodular-matrices

@@ -1,0 +1,27 @@
+id: x.grp.zoo.a5-and-s5.06.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** $H = \langle (1\,2\,3), (1\,2)(4\,5) \rangle = \lbrace e, (1\,2\,3), (1\,3\,2), (1\,2)(4\,5), (1\,3)(4\,5), (2\,3)(4\,5) \rbrace$. It is not conjugate to $K = \mathrm{Sym}(\lbrace 1, 2, 3 \rbrace)$.
+
+  Let $c = (1\,2\,3)$ and $t = (1\,2)(4\,5)$. By relabelling $t c t^{-1} = (2\,1\,3) = c^{-1}$, so the six listed elements are closed under multiplication ($t c^k = c^{-k} t$, and the list is the set of $c^k$ and $c^k t$); restricting each to $\lbrace 1, 2, 3 \rbrace$ gives the six permutations of that set, injectively, so $H \cong S_3$. The points $1, 2, 3$ are moved by $c$, and $4, 5$ by $t$, so $H$ fixes no point.
+
+  Conjugation preserves cycle type. $K$ contains three transpositions, $(1\,2)$, $(1\,3)$, $(2\,3)$; $H$ contains none. So no conjugate of $K$ is $H$.
+source:
+  path: lessons/groups/zoo/11-a5-and-s5.md
+  first: 693
+  last: 710
+solves: x.grp.zoo.a5-and-s5.06
+techniques: []
+references:
+- grp.permutations.false-isomorphic-subgroups-of-sn-are-conjugate
+- grp.zoo.a5-subgroups
+- grp.zoo.false-isomorphic-subgroups-are-conjugate
+annotations:
+  technique_note:
+  - None from the registry. The subgroup is built by hand, and conjugacy is ruled out by counting transpositions.
+  related_uses:
+  - $H$ is one of the ten subgroups of order $6$ of $A_5$ ([[grp.zoo.a5-subgroups]]); [[grp.zoo.false-isomorphic-subgroups-are-conjugate]],
+    where the witness is in $S_4$; the two kinds of subgroup isomorphic to $S_3$ in $S_5$ are the first
+    case of the general distinction between intransitive and twisted embeddings in [[grp.permutations.false-isomorphic-subgroups-of-sn-are-conjugate]].

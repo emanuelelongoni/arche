@@ -1,0 +1,37 @@
+id: x.grp.linear.psl-simple.19.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  $\mathbb{F}_4^\ast$ has order $3$, so $a^3 = 1$ for every $a \in \mathbb{F}_4^\ast$; if also $a^2 = 1$ then $a = a^3 a^{-2} = 1$. So the centre $\lbrace aI : a^2 = 1 \rbrace$ of $SL_2(\mathbb{F}_4)$ is trivial.
+
+  $SL_2(\mathbb{F}_4)$ acts on the $5$ points of $P^1(\mathbb{F}_4)$, and the kernel of the action consists of the scalar matrices of determinant $1$ ([[grp.linear.projective-line-action]]), so it is trivial. This gives an injective homomorphism $SL_2(\mathbb{F}_4) \to S_5$. Its image has order $|SL_2(\mathbb{F}_4)| = 4 \cdot 15 = 60$, so it is a subgroup of index $2$ in $S_5$, and the only subgroup of index $2$ in $S_5$ is $A_5$ ([[grp.permutations.unique-subgroup-of-index-two]]). So $SL_2(\mathbb{F}_4) \cong A_5$.
+
+  Consequences, in both directions: the simplicity of $A_5$ ([[grp.permutations.a5-simple]]) gives a fourth proof that $PSL_2(\mathbb{F}_4) = SL_2(\mathbb{F}_4)$ is simple, and [[grp.linear.psl-simple]] for $n = 2$, $F = \mathbb{F}_4$ gives another proof that $A_5$ is simple.
+source:
+  path: lessons/groups/linear/10-psl-simple.md
+  first: 1126
+  last: 1142
+solves: x.grp.linear.psl-simple.19
+techniques:
+- atom: tech.act-on-lines
+  citation: '[[tech.act-on-lines]]; [[tech.identify-by-a-faithful-action-and-order]].'
+- atom: tech.identify-by-a-faithful-action-and-order
+  citation: '[[tech.act-on-lines]]; [[tech.identify-by-a-faithful-action-and-order]].'
+references:
+- grp.linear.exceptional-cases-solvable
+- grp.linear.projective-line-action
+- grp.linear.psl-simple
+- grp.linear.small-projective-groups-by-the-line
+- grp.permutations.a5-simple
+- grp.permutations.unique-subgroup-of-index-two
+- grp.zoo.s4-cube
+- tech.act-on-lines
+- tech.identify-by-a-faithful-action-and-order
+annotations:
+  technique_note:
+  - '[[tech.act-on-lines]]; [[tech.identify-by-a-faithful-action-and-order]].'
+  related_uses:
+  - '[[grp.linear.small-projective-groups-by-the-line]] does $q = 2, 3, 4$ together; statements 1 and
+    2 of [[grp.linear.exceptional-cases-solvable]] are the cases $q = 2, 3$; [[grp.zoo.s4-cube]] identifies
+    the rotations of the cube with $S_4$ by the same comparison of orders.'

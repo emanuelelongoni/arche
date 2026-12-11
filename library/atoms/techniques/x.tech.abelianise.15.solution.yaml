@@ -1,0 +1,58 @@
+id: x.tech.abelianise.15.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* Every homomorphism to an abelian group factors through the abelianisation, and every abelian group onto which $T(l, m, n)$ maps is a quotient of it, so the largest one is the abelianisation; for a presented group it is computed from exponent sums, and that is mechanical. Here the choice of move is the easy part, and the statement says nearly as much; the exercise is an exploration of what the answers say about the groups, and of where they say nothing.
+
+  **(b) first.** The exponent-sum vectors are $(l, 0)$, $(0, m)$ and $(n, n)$. The first two span a subgroup of finite index in $\mathbb{Z}^2$, so the abelianisation is finite. *Its order is $\gcd(lm, ln, mn)$, and it is $C_{d_1} \times C_{d_2}$ with $d_1 = \gcd(l, m, n)$ and $d_1 d_2 = \gcd(lm, ln, mn)$.* The reason: by [[grp.abelian.smith-normal-form]] there are integer matrices $P$ and $Q$ with integer inverses such that $P M Q$ is diagonal with entries $d_1, d_2$ (and a row of zeros), where $M$ is the $3 \times 2$ matrix with these rows; the quotient is then $\mathbb{Z}/d_1 \times \mathbb{Z}/d_2$. Multiplying $M$ by such matrices does not change the greatest common divisor of its entries, or of its $2 \times 2$ minors: each entry or minor of the product is an integer combination of entries or minors of $M$, and $P^{-1}$, $Q^{-1}$ give the reverse. For the diagonal form these are $d_1$ and $d_1 d_2$. For $M$ they are $\gcd(l, m, n)$ and $\gcd(lm, ln, mn)$, the minors being $lm$, $ln$ and $-mn$.
+
+  **(a)** For $(2, 3, n)$, $d_1 = 1$, so the abelianisation is cyclic of order $\gcd(6, 2n, 3n)$:
+
+  - $n = 2$: order $2$. The group is $S_3$, with $S_3^{\mathrm{ab}} \cong C_2$.
+  - $n = 3$: order $3$. The group is $A_4$, with $A_4^{\mathrm{ab}} \cong C_3$.
+  - $n = 4$: order $2$. The group is $S_4$.
+  - $n = 5$: order $1$. The group is $A_5$, perfect.
+  - $n = 6$: order $6$. The group is infinite ([[grp.free.polyhedral-presentations]]); the abelianisation does not show it.
+  - $n = 7$: order $1$, and yet the group is not trivial (see (c)).
+
+  The identifications for $n \le 5$ are [[grp.free.polyhedral-presentations]], and coset enumeration gives the orders $6$, $12$, $24$, $60$.
+
+  **(c)** *The abelianisation is trivial exactly when $l$, $m$, $n$ are pairwise coprime.* If a prime $p$ divides two of them, it divides each of $lm$, $ln$, $mn$. Conversely, if a prime $p$ divides all of $lm$, $ln$, $mn$, then from $p \mid lm$ it divides $l$ or $m$, say $l$; then $p \nmid m$ and $p \nmid n$ if they are pairwise coprime, but $p \mid mn$ forces $p \mid m$ or $p \mid n$, a contradiction. The case where $p$ divides $m$ is the same with the letters exchanged.
+
+  So $T(2, 3, 5)$, $T(2, 3, 7)$, $T(2, 5, 7)$, $T(3, 4, 5)$ and so on all have trivial abelianisation, and the move says nothing about them. They are not trivial, and each can be seen to be non-trivial by a homomorphism onto a group of permutations ([[grp.free.von-dyck]]): images $x$ of $a$ and $y$ of $b$ with $x^l$, $y^m$ and $(xy)^n$ the identity. $T(2, 3, 5) \cong A_5$. For $T(2, 3, 7)$: the permutations $x = (1\,4)(2\,7)$ and $y = (1\,2\,3)(4\,5\,6)$ of seven points have orders $2$ and $3$, and their product $xy = (1\,7\,2\,3\,4\,5\,6)$ has order $7$, so $T(2, 3, 7)$ maps onto the group they generate, which has $168$ elements; that group is in fact isomorphic to $PSL_2(\mathbb{F}_7)$ ([[grp.zoo.psl2-f7]]), which is stated here and not shown. For $T(2, 5, 7)$: $x = (1\,7)(2\,5)$ and $y = (3\,7\,4\,5\,6)$ have orders $2$ and $5$, and $xy$ has order $7$; they generate a group of order $2520$. For $T(3, 4, 5)$: $x = (1\,3\,2)(4\,5\,6)$ and $y = (1\,4)(2\,3\,5\,6)$ have orders $3$ and $4$, and $xy$ has order $5$; they generate a group of order $360$. Beyond non-triviality, all of them except $T(2, 3, 5)$ are infinite, by the criterion below.
+
+  *What else a reader might find.* $T(l, m, n)$ is finite exactly when $\frac{1}{l} + \frac{1}{m} + \frac{1}{n} > 1$ (stated in [[grp.free.polyhedral-presentations]], not proved here). Among pairwise coprime triples only $(2, 3, 5)$ and its rearrangements satisfy this, so all the others are infinite groups with no non-trivial abelian quotient. For $(l, m, n) = (2, 2, n)$ the formula gives $C_2$ for $n$ odd and $C_2 \times C_2$ for $n$ even, the abelianisation of $D_n$; for $(3, 3, 3)$ it gives $C_3 \times C_3$, as in Exercise 12.
+source:
+  path: lessons/techniques/abelianise.md
+  first: 572
+  last: 610
+solves: x.tech.abelianise.15
+techniques:
+- atom: tech.abelianise
+  citation: '[[tech.abelianise]], with [[tech.diagonalise-the-relation-matrix]] for the formula; [[tech.detect-in-a-concrete-model]]
+    for the image of $T(2, 3, 7)$.'
+- atom: tech.detect-in-a-concrete-model
+  citation: '[[tech.abelianise]], with [[tech.diagonalise-the-relation-matrix]] for the formula; [[tech.detect-in-a-concrete-model]]
+    for the image of $T(2, 3, 7)$.'
+- atom: tech.diagonalise-the-relation-matrix
+  citation: '[[tech.abelianise]], with [[tech.diagonalise-the-relation-matrix]] for the formula; [[tech.detect-in-a-concrete-model]]
+    for the image of $T(2, 3, 7)$.'
+references:
+- grp.abelian.smith-normal-form
+- grp.free.invariants-from-presentations
+- grp.free.polyhedral-presentations
+- grp.free.von-dyck
+- grp.linear.finite-subgroups-of-so3
+- grp.zoo.psl2-f7
+- tech.abelianise
+- tech.abelianise.false-trivial-abelianisation-means-trivial
+- tech.detect-in-a-concrete-model
+- tech.diagonalise-the-relation-matrix
+annotations:
+  technique_note:
+  - '[[tech.abelianise]], with [[tech.diagonalise-the-relation-matrix]] for the formula; [[tech.detect-in-a-concrete-model]]
+    for the image of $T(2, 3, 7)$.'
+  related_uses:
+  - '[[grp.free.invariants-from-presentations]]; [[tech.abelianise.false-trivial-abelianisation-means-trivial]];
+    [[grp.linear.finite-subgroups-of-so3]], where the finite cases appear as rotation groups.'

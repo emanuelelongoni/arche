@@ -1,0 +1,28 @@
+id: grp.abelian.exponent.proof-assemble-from-lcm
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **Proof B of the exponent theorem: assemble the exponent one order at a time.**
+
+  *Idea.* The exponent is the least common multiple of finitely many element orders. Two commuting elements give an element of order the least common multiple of their orders, by the lemma; repeat along the list of orders.
+
+  By [[grp.abelian.maximal-order-and-exponent]] (statement 1), only finitely many orders occur in $G$, say $n_1, n_2, \dots, n_k$, and $\exp(G) = \operatorname{lcm}(n_1, \dots, n_k)$. We show by induction on $i$, for $i = 1, \dots, k$, that $G$ has an element $c_i$ of order $\ell_i = \operatorname{lcm}(n_1, \dots, n_i)$. For $i = 1$, take any element of order $n_1$. Suppose $c_i$ has order $\ell_i$ and $i < k$, and let $b$ be an element of order $n_{i+1}$. The elements $c_i$ and $b$ commute because $G$ is abelian, so by [[grp.abelian.element-of-lcm-order]] the group contains an element of order $\operatorname{lcm}(\ell_i, n_{i+1}) = \ell_{i+1}$. For $i = k$ this gives an element of order $\ell_k = \exp(G)$. $\blacksquare$
+source:
+  path: lessons/groups/abelian/01-exponent.md
+  first: 190
+  last: 201
+cited_uses:
+- atom: grp.abelian.element-of-lcm-order
+  citation: '[[grp.abelian.maximal-order-and-exponent]], [[grp.abelian.element-of-lcm-order]].'
+- atom: grp.abelian.maximal-order-and-exponent
+  citation: '[[grp.abelian.maximal-order-and-exponent]], [[grp.abelian.element-of-lcm-order]].'
+legacy_target: grp.abelian.exponent
+references:
+- grp.abelian.element-of-lcm-order
+- grp.abelian.maximal-order-and-exponent
+annotations:
+  uses_note:
+  - '[[grp.abelian.maximal-order-and-exponent]], [[grp.abelian.element-of-lcm-order]].'
+  packaging:
+  - Induction on the number of element orders already absorbed.

@@ -1,0 +1,22 @@
+id: grp.sylow.false-binomial-congruence-for-any-modulus.witness
+kind: witness
+cluster: sylow
+status: draft
+body: |-
+  $d = 6$, $n = 1$, $m = 2$: $\binom{12}{6} = 924 = 6 \cdot 154$, so the left side is $0$ modulo $6$ and the right side is $2$. No case with $d$ not prime and $d^n m < 12$ is a witness: those cases are $n = 0$, where both sides are $m$; $m = 1$, where both sides are $1$; and $d = 4$, $n = 1$, $m = 2$, where $\binom{8}{4} = 70 \equiv 2 \pmod 4$. In group terms, $A_4$ has order $12 = 6 \cdot 2$ and no subgroup of order $6$ ([[grp.permutations.a4-no-subgroup-of-order-6]]), so no argument of Wielandt's kind could have worked for $d = 6$; [[grp.sylow.false-prime-power-in-place-of-prime]] collects such failures for the other Sylow theorems.
+
+  *Where the argument fails.* In Proof A, at the step "every other orbit has size divisible by $p^{n-k+1}$". In a cyclic group of order $12$ the stabilisers of subsets of size $6$ have order $1$, $2$, $3$ or $6$, so the orbits have $12$, $6$, $4$ or $2$ elements. The orbit of size $2$ is the one formed by the cosets of the subgroup of order $6$, the orbit that the proof sets apart; the orbit of size $4$, with stabiliser of order $3$, is not a multiple of $6$. For a prime $p$ the divisors of $p^n$ smaller than $p^n$ are $p^j$ with $j < n$, and each leaves a factor $p$ in the orbit size; for $d = 6$ the divisor $3$ leaves the factor $4$. In Proof B, at the first line: $\binom{6}{2} = 15$ is not divisible by $6$, so $(1 + x)^6 \ne 1 + x^6$ modulo $6$. For $d = 4$ Proof B fails in the same way, since $\binom{4}{2} = 6$ is not divisible by $4$.
+
+  The congruence for $d = 4$ is nevertheless true for every $n \ge 0$ and $m \ge 1$, by an argument that neither proof here gives. Let $a \ge 1$. Over the integers $(1 + x)^2 = (1 + x^2) + 2x$, so by the binomial theorem
+
+  $$(1 + x)^{2a} = (1 + x^2)^a + 2ax\,(1 + x^2)^{a-1} + \sum_{j=2}^{a} \binom{a}{j} (2x)^j (1 + x^2)^{a-j} .$$
+
+  Every term of the last sum has the factor $2^j$ with $j \ge 2$, so all its coefficients are divisible by $4$. The middle term has only odd powers of $x$, because $1 + x^2$ has only even ones. So the coefficient of $x^{2b}$ on the two sides gives $\binom{2a}{2b} \equiv \binom{a}{b} \pmod 4$ for $0 \le b \le a$. Applied with $(a, b) = (2^{i-1} m, 2^{i-1})$ for $i = t, t - 1, \dots, 1$, it gives $\binom{2^t m}{2^t} \equiv \binom{m}{1} = m \pmod 4$ for every $t \ge 0$, and $t = 2n$ is the case $d = 4$. So $d = 4$ is not a witness for any $n$ and $m$. The modulus $8$ does give one: for $d = 8$, $n = 1$, $m = 2$, $\binom{16}{8} = 12870 \equiv 6 \pmod 8$.
+source:
+  path: lessons/groups/sylow/02-existence.md
+  first: 424
+  last: 438
+refutes: grp.sylow.false-binomial-congruence-for-any-modulus
+references:
+- grp.permutations.a4-no-subgroup-of-order-6
+- grp.sylow.false-prime-power-in-place-of-prime

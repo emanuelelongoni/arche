@@ -1,0 +1,31 @@
+id: grp.homs.characteristic-implies-normal.proof-conjugations-are-automorphisms
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof that characteristic subgroups are normal.**
+
+  *Idea.* Normality asks for invariance under the conjugations, and the conjugations are among the automorphisms.
+
+  Let $H$ be characteristic in $G$ and let $g \in G$. The conjugation $c_g$ is an automorphism of $G$ ([[grp.homs.conjugation-automorphism]]), so $c_g(H) = H$ by form (b) of [[grp.homs.characteristic-equivalent-forms]]. But $c_g(H) = g H g^{-1}$. So $g H g^{-1} = H$ for every $g \in G$, which is the definition of a normal subgroup ([[grp.cosets.normal-subgroup]]). $\blacksquare$
+source:
+  path: lessons/groups/homomorphisms/11-characteristic-subgroups.md
+  first: 267
+  last: 276
+cited_uses:
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.homs.conjugation-automorphism]], [[grp.homs.characteristic-equivalent-forms]], [[grp.cosets.normal-subgroup]].'
+- atom: grp.homs.characteristic-equivalent-forms
+  citation: '[[grp.homs.conjugation-automorphism]], [[grp.homs.characteristic-equivalent-forms]], [[grp.cosets.normal-subgroup]].'
+- atom: grp.homs.conjugation-automorphism
+  citation: '[[grp.homs.conjugation-automorphism]], [[grp.homs.characteristic-equivalent-forms]], [[grp.cosets.normal-subgroup]].'
+references:
+- grp.cosets.normal-subgroup
+- grp.homs.characteristic-equivalent-forms
+- grp.homs.conjugation-automorphism
+annotations:
+  uses_note:
+  - '[[grp.homs.conjugation-automorphism]], [[grp.homs.characteristic-equivalent-forms]], [[grp.cosets.normal-subgroup]].'
+  packaging:
+  - Direct. One idea; there is no other.
+proves: grp.homs.characteristic-implies-normal

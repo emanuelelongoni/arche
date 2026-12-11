@@ -1,0 +1,35 @@
+id: grp.nilpotent.normal-meets-centre.proof-commute-down-with-g
+kind: proof
+cluster: nilpotent
+status: draft
+body: |-
+  **Proof A that normal subgroups meet the centre: commute $N$ down.**
+
+  *Idea.* Commute $N$ with $G$ again and again. The chain stays inside $N$, because $N$ is normal, and it stays inside the lower central series, so it reaches $\lbrace e \rbrace$. Its last non-trivial term commutes with everything.
+
+  Let $G$ have class $c$, so $\gamma_{c+1}(G) = \lbrace e \rbrace$. Put $N_1 = N$ and $N_{k+1} = [N_k, G]$ for $k \ge 1$.
+
+  *The chain stays in $N$.* $N_1 = N$. If $N_k \le N$, each generator $[x, g]$ of $N_{k+1}$ has $x \in N$, so $[x, g] \in N$ because $N$ is normal; hence $N_{k+1} \le N$.
+
+  *The chain lies under the lower central series.* $N_1 \le G = \gamma_1(G)$. If $N_k \le \gamma_k(G)$, then $N_{k+1} = [N_k, G] \le [\gamma_k(G), G] = \gamma_{k+1}(G)$.
+
+  So $N_{c+1} \le \gamma_{c+1}(G) = \lbrace e \rbrace$. Since $N_1 = N$ is not trivial, there is a largest index $m$ with $N_m \ne \lbrace e \rbrace$, and $1 \le m \le c$. Then $[N_m, G] = N_{m+1} = \lbrace e \rbrace$, so every element of $N_m$ commutes with every element of $G$: $N_m \le Z(G)$. Together with $N_m \le N$ this gives $\lbrace e \rbrace \ne N_m \le N \cap Z(G)$. $\blacksquare$
+source:
+  path: lessons/groups/nilpotent/02-nilpotent-groups.md
+  first: 270
+  last: 285
+cited_uses:
+- atom: grp.nilpotent.lower-central-series
+  citation: '[[grp.nilpotent.lower-central-series]], [[grp.nilpotent.nilpotent-group]].'
+- atom: grp.nilpotent.nilpotent-group
+  citation: '[[grp.nilpotent.lower-central-series]], [[grp.nilpotent.nilpotent-group]].'
+legacy_target: grp.nilpotent.normal-meets-centre
+references:
+- grp.nilpotent.lower-central-series
+- grp.nilpotent.nilpotent-group
+annotations:
+  uses_note:
+  - '[[grp.nilpotent.lower-central-series]], [[grp.nilpotent.nilpotent-group]].'
+  packaging:
+  - 'Direct: two inductions on $k$, then the last non-trivial term of a chain that ends at $\lbrace e
+    \rbrace$.'

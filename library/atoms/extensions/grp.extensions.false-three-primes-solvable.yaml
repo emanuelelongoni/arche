@@ -1,0 +1,19 @@
+id: grp.extensions.false-three-primes-solvable
+kind: refuted-claim
+cluster: extensions
+status: draft
+body: |-
+  **False statement (three primes).** *"A finite group whose order is divisible by at most three primes is solvable."*
+
+  *Why it is tempting.* Burnside's theorem ([[grp.solvable.burnside-paqb]]) says exactly this for two primes, and nothing in its statement suggests that two is special.
+source:
+  path: lessons/groups/extensions/11-characters.md
+  first: 685
+  last: 693
+references:
+- grp.solvable.burnside-paqb
+relations:
+- relation: same-idea-as
+  target: grp.solvable.false-three-primes-always-solvable
+  reason: Both refute the extension of Burnside's theorem to three primes with the witness A_5, of order
+    60.

@@ -1,0 +1,19 @@
+id: grp.extensions.eg-inverting-cyclic-index-two
+kind: example
+cluster: extensions
+status: draft
+body: |-
+  **Example (a cyclic kernel inverted by the quotient $C_2$: dihedral and dicyclic).** Let $A = \mathbb{Z}/m$ with $m \ge 3$, and let $Q = C_2 = \langle t \rangle$ act by $t \cdot a = -a$. Then $A^Q = \lbrace a : 2a = 0 \rbrace$, which is $\lbrace 0, m/2 \rbrace$ for even $m$ and $\lbrace 0 \rbrace$ for odd $m$, and $N(a) = a + (-a) = 0$. By [[grp.extensions.h2-of-cyclic]], $H^2(C_2, A) \cong A^Q$.
+
+  - For odd $m$ there is one class, the split one: $A \rtimes C_2$, which is the dihedral group $D_m$ ([[grp.zoo.dn]]).
+  - For even $m$ there are two classes. The class $0$ gives $D_m$. The class of $a = m/2$ gives a group with a lift $u$ of $t$ such that $u^2 = \iota(m/2)$, where $m/2$ is the element of order $2$ in $A$, and $u\, \iota(a)\, u^{-1} = \iota(-a)$ for every $a \in A$: the dicyclic group of order $2m$ ([[grp.zoo.dicn]]), which for $m = 4$ is $Q_8$.
+
+  The two groups for even $m$ are told apart by their involutions. In $G_f$, $(a, t)^2 = (a + t \cdot a + f(t, t), e) = (f(t, t), e)$. For $f = 0$ all $m$ elements $(a, t)$ are involutions, and with $m/2 \in A$ there are $m + 1$. For $f(t, t) = m/2$ none of them is, and $m/2$ is the only involution. The script checks the class counts and the involution counts for $3 \le m \le 8$.
+source:
+  path: lessons/groups/extensions/03-factor-sets.md
+  first: 355
+  last: 362
+references:
+- grp.extensions.h2-of-cyclic
+- grp.zoo.dicn
+- grp.zoo.dn

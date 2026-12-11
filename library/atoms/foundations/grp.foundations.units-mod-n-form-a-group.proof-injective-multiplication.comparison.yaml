@@ -1,0 +1,28 @@
+id: grp.foundations.units-mod-n-form-a-group.proof-injective-multiplication.comparison
+kind: comparison
+cluster: foundations
+status: draft
+body: '**Comparing the two proofs.** They use different ideas. Proof A finds the inverse: Bézout''s identity
+  hands over $u$, and the proof works the same way for residues of integers mod $n$, for residues of polynomials
+  over a field modulo a polynomial, and for residues modulo an element in any ring where Bézout''s identity
+  holds. (It does not give inverses in those rings themselves: $2$ has none in the integers, nor $x$ among
+  the polynomials.) Proof B never finds the inverse: it proves that multiplication by $[a]$ is injective
+  and lets the finiteness of $\mathbb{Z}/n$ do the rest ([[tech.compare-sizes-to-force-equality]]). That
+  second idea needs only cancellation and finiteness, so it proves in the same words that in a finite
+  commutative monoid every element $a$ that can be cancelled (that is, $ax = ay$ implies $x = y$) is invertible.
+  In particular, in a finite commutative ring with no zero divisors every non-zero element can be cancelled
+  and so is invertible, which is how one shows that a finite integral domain is a field. It also shows
+  the inverse is unique in a way Proof A hides: since $\mu$ is a bijection, exactly one $[u]$ has $[a][u]
+  = [1]$. At the level of arithmetic the difference is smaller than it looks, because the fact on divisors
+  of a product used in Proof B is usually itself proved from Bézout''s identity or from unique factorisation.
+  Proof A generalises to residues in rings with a Bézout identity, which may be infinite (for instance
+  real polynomials modulo $x^2 + 1$); Proof B generalises to finite structures with cancellation.'
+source:
+  path: lessons/groups/foundations/02-group-axioms.md
+  first: 200
+  last: 217
+source_proof_group:
+- grp.foundations.units-mod-n-form-a-group.proof-bezout
+- grp.foundations.units-mod-n-form-a-group.proof-injective-multiplication
+references:
+- tech.compare-sizes-to-force-equality

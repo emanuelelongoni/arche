@@ -1,0 +1,15 @@
+id: grp.cosets.eg-product-of-cosets-in-s3
+kind: example
+cluster: cosets
+status: draft
+body: |-
+  **Example (a product of two cosets that is not a coset).** In $S_3$ let $H = \lbrace e, (1\,2) \rbrace$ and $a = (1\,3)$. Then $(1\,3)(1\,2) = (1\,2\,3)$, so $aH = \lbrace (1\,3), (1\,2\,3) \rbrace$. The four products of an element of $aH$ with an element of $aH$ are
+
+  $$(1\,3)(1\,3) = e, \quad (1\,3)(1\,2\,3) = (1\,2), \quad (1\,2\,3)(1\,3) = (2\,3), \quad (1\,2\,3)(1\,2\,3) = (1\,3\,2),$$
+
+  so $(aH)(aH)$ has four elements. Every coset of $H$, left or right, has two, so $(aH)(aH)$ is not a coset of either kind; condition 7 fails, as it must for a subgroup that is not normal. With the normal subgroup $A_3$ in place of $H$, the same computation gives $(aA_3)(aA_3) = a^2 A_3 = A_3$.
+source:
+  path: lessons/groups/cosets/08-normal-subgroups.md
+  first: 375
+  last: 381
+references: []

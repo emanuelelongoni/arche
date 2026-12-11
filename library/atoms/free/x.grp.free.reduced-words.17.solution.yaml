@@ -1,0 +1,36 @@
+id: x.grp.free.reduced-words.17.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  (a) Each step shortens a word by $2$, so the system terminates. Two occurrences of $a\, b$ cannot share a place (the shared place would hold $b$ and $a$), so two different steps act on disjoint places and commute: locally confluent. By [[grp.free.confluence-lemma]] every word has exactly one irreducible form. The irreducible words have no $a$ immediately followed by $b$, so every $b$ comes before every $a$: they are $b^m a^n$, $m, n \ge 0$.
+
+  (b) If $u \to v$, the irreducible form of $v$ is an irreducible form of $u$, so it is the irreducible form of $u$, by uniqueness. A reversed step is a step read backwards. So the irreducible form is constant along a chain, and equivalent words have the same one. Conversely a word is equivalent to its irreducible form, so words with the same irreducible form are equivalent. A step on $u$ is a step on $uv$, and likewise on $v$, exactly as in Exercise 11; so $u_1 \sim u_2$ and $v_1 \sim v_2$ give $u_1 v_1 \sim u_2 v_2$. Hence $[u][v] = [uv]$ is well defined. It is associative, and $[\epsilon]$ is neutral, because concatenation is ([[grp.free.word-monoid]]). So the classes form a monoid ([[grp.foundations.monoid]]).
+
+  (c) In $b^m a^n b^p a^q$ the only subwords $a\, b$ are at the junction of $a^n$ and $b^p$. Deleting $a\, b$ there $k = \min(n, p)$ times leaves $b^{m + p - k} a^{n + q - k}$, which is irreducible. So $[b^m a^n][b^p a^q] = [b^{m + p - \min(n,p)} a^{n + q - \min(n,p)}]$.
+
+  (d) $[a][b] = [a\, b] = [\epsilon]$, so $[b]$ is a right inverse of $[a]$. A left inverse would be a class $[b^m a^n]$ with $[b^m a^n][a] = [\epsilon]$; but $b^m a^{n+1}$ is irreducible and is not $\epsilon$, so by (b) it is not equivalent to $\epsilon$. So $[a]$ has no left inverse, it is not invertible ([[grp.foundations.invertible-element]]), and $M$ is not a group. In particular $[b][a] = [b\, a] \ne [\epsilon]$.
+
+  (e) With both rules the system still terminates (each step shortens by $2$). The overlaps are $a\, b\, a$, where $a\, b \to \epsilon$ and $b\, a \to \epsilon$ both leave $a$, and $b\, a\, b$, where both leave $b$; occurrences that do not overlap commute. So the system is locally confluent, and the irreducible words, with no $a$ next to $b$, are $a^n$ and $b^n$, $n \ge 0$. Now $[a][b] = [b][a] = [\epsilon]$, every class $[a^n]$ has inverse $[b^n]$, and $M$ is a group in which $[a^n] \mapsto n$, $[b^n] \mapsto -n$ is an isomorphism onto the integers: this is the removal system for one symbol, with $b$ in the part of $a^{-1}$.
+
+  A reader might also find, from (c), that the classes $[b^m a^m]$ are exactly the elements equal to their own square, and that the product of two of them is the one with the larger $m$.
+source:
+  path: lessons/groups/free/03-reduced-words.md
+  first: 920
+  last: 949
+solves: x.grp.free.reduced-words.17
+techniques: []
+references:
+- grp.foundations.false-one-sided-inverse-is-two-sided
+- grp.foundations.invertible-element
+- grp.foundations.monoid
+- grp.free.confluence-lemma
+- grp.free.free-product-normal-form
+- grp.free.word-monoid
+annotations:
+  technique_note:
+  - None from the registry. The solution checks the hypotheses of [[grp.free.confluence-lemma]] and computes
+    with irreducible forms.
+  related_uses:
+  - An element with a one-sided inverse that is not invertible is the subject of [[grp.foundations.false-one-sided-inverse-is-two-sided]];
+    normal forms from a terminating, locally confluent system reappear in [[grp.free.free-product-normal-form]].

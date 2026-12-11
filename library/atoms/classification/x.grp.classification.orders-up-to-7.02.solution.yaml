@@ -1,0 +1,32 @@
+id: x.grp.classification.orders-up-to-7.02.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **Answer.** Two lists occur: $1, 2, 4, 4$ (the group $C_4$) and $1, 2, 2, 2$ (the group $V_4$). So there are two groups of order $4$.
+
+  *Which lists can occur.* By Lagrange's theorem each order divides $4$, and only $e$ has order $1$. So the list is $1$ followed by three numbers from $\lbrace 2, 4 \rbrace$. If some element $g$ has order $4$, then $G = \langle g \rangle$, and the elements $g, g^2, g^3$ have orders $4, 2, 4$; the list is $1, 2, 4, 4$. Otherwise the list is $1, 2, 2, 2$. The lists $1, 4, 4, 4$ and $1, 2, 2, 4$ do not occur, because an element of order $4$ forces exactly the list $1, 2, 4, 4$.
+
+  *Each list gives one group.* With the list $1, 2, 4, 4$ the group is cyclic of order $4$, so it is $C_4$. With the list $1, 2, 2, 2$, write $G = \lbrace e, x, y, z \rbrace$. Then $xy$ is none of $e$, $x$, $y$: $xy = e$ gives $y = x^{-1} = x$; $xy = x$ gives $y = e$; $xy = y$ gives $x = e$. So $xy = z$, and the same argument gives $yx = z$, $xz = zx = y$ and $yz = zy = x$. Every product is now known, and it is the table of $V_4$.
+
+  *Examples.* $C_4$ has the first list and $V_4 = C_2 \times C_2$ the second.
+source:
+  path: lessons/groups/classification/02-orders-up-to-7.md
+  first: 423
+  last: 442
+solves: x.grp.classification.orders-up-to-7.02
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.distinguish-by-an-invariant]]: the list of element orders is preserved by isomorphisms,
+    so groups with different lists are different.'
+references:
+- grp.classification.order-8
+- grp.pgroups.order-p-squared
+- tech.distinguish-by-an-invariant
+annotations:
+  technique_note:
+  - '[[tech.distinguish-by-an-invariant]]: the list of element orders is preserved by isomorphisms, so
+    groups with different lists are different.'
+  related_uses:
+  - The same invariant separates the five groups of order $8$ ([[grp.classification.order-8]]) and the
+    two groups of order $p^2$ ([[grp.pgroups.order-p-squared]]).

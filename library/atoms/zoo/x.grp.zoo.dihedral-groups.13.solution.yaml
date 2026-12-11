@@ -1,0 +1,42 @@
+id: x.grp.zoo.dihedral-groups.13.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  (a) *Two rotations* never generate: they lie in the proper subgroup $\langle \rho \rangle$.
+
+  *Two reflections* $\sigma\rho^i, \sigma\rho^j$ generate if and only if $\gcd(j - i, n) = 1$, by [[grp.zoo.dn-minimal-generating-sets]].
+
+  *A rotation $\rho^a$ and a reflection $\sigma\rho^i$* generate if and only if $\gcd(a, n) = 1$. If $\gcd(a, n) = 1$ then $\rho^a$ has order $n$, so $\langle \rho^a \rangle = \langle \rho \rangle$; the subgroup generated contains all rotations and a reflection, hence more than $n$ elements, and its order divides $2n$ ([[grp.cosets.lagrange]]), so it is $D_n$. If $d = \gcd(a, n) > 1$, let $K = \langle \rho^d \rangle \cup \sigma\rho^i\langle \rho^d \rangle$. By the multiplication rule, products of two elements of $K$ are again in $K$: for integers $u, v$,
+
+  $$\rho^{du}\rho^{dv} = \rho^{d(u+v)}, \quad \rho^{du} \cdot \sigma\rho^{i + dv} = \sigma\rho^{i + d(v - u)}, \quad \sigma\rho^{i+du} \cdot \rho^{dv} = \sigma\rho^{i + d(u+v)}, \quad \sigma\rho^{i+du} \cdot \sigma\rho^{i+dv} = \rho^{d(v-u)} .$$
+
+  A non-empty finite subset of a group closed under products is a subgroup ([[grp.foundations.finite-subgroup-test]]), so $K$ is a subgroup. It has $2n/d < 2n$ elements and contains $\rho^a$ (as $d$ divides $a$) and $\sigma\rho^i$. So they do not generate.
+
+  (b) $9$, $12$, $30$, $18$.
+
+  (c) *Conjecture:* the number is $\tfrac{3}{2}\, n\, \varphi(n)$. *Proof.* Pairs of the mixed type: there are $\varphi(n)$ rotations $\rho^a$ with $0 \le a < n$ and $\gcd(a, n) = 1$, and $n$ reflections, giving $n\varphi(n)$ subsets. Pairs of reflections: the ordered pairs $(i, j)$ in $\mathbb{Z}/n$ with $\gcd(j - i, n) = 1$ number $n\varphi(n)$ ($n$ choices of $i$, then $\varphi(n)$ choices of $j - i$); each subset is counted twice, since $\gcd(i - j, n) = \gcd(j - i, n)$, and $i \ne j$ automatically as $n \ge 3$. That gives $\tfrac12 n\varphi(n)$. The total is $\tfrac32 n\varphi(n)$; it is an integer because $\varphi(n)$ is even for $n \ge 3$. The values $\varphi(3) = 2$, $\varphi(4) = 2$, $\varphi(5) = 4$, $\varphi(6) = 2$ give the counts in (b).
+
+  *What else one might find.* The proportion of generating pairs among all $\binom{2n}{2}$ pairs is $\tfrac{3\varphi(n)}{2(2n - 1)}$, which for prime $n$ tends to $\tfrac34$: two elements of $D_p$ chosen at random fail to generate essentially only when both are rotations. The subgroup $K$ of (a) is a dihedral group of order $2n/d$; the next lesson of the cluster shows that every subgroup of $D_n$ is of this kind or is a group of rotations.
+source:
+  path: lessons/groups/zoo/04-dihedral-groups.md
+  first: 809
+  last: 836
+solves: x.grp.zoo.dihedral-groups.13
+techniques:
+- atom: tech.rewrite-to-a-normal-form
+  citation: '[[tech.rewrite-to-a-normal-form]], to see that $K$ is closed under products.'
+references:
+- grp.cosets.lagrange
+- grp.foundations.cyclic-classification
+- grp.foundations.finite-subgroup-test
+- grp.permutations.generators-of-sn
+- grp.zoo.dn-minimal-generating-sets
+- tech.rewrite-to-a-normal-form
+annotations:
+  technique_note:
+  - '[[tech.rewrite-to-a-normal-form]], to see that $K$ is closed under products.'
+  related_uses:
+  - 'Counting generating pairs by first describing the subgroup each pair generates: the generators of
+    a cyclic group number $\varphi(n)$ ([[grp.foundations.cyclic-classification]]); pairs generating $S_n$
+    ([[grp.permutations.generators-of-sn]]).'

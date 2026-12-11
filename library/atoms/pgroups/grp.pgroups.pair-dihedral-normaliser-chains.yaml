@@ -1,0 +1,46 @@
+id: grp.pgroups.pair-dihedral-normaliser-chains
+kind: comparison
+cluster: pgroups
+status: draft
+body: |-
+  **One subgroup of order 2, in two dihedral groups.**
+
+  *Case 1: $\langle s \rangle$ in $D_4$, of order $8$.* An element $g$ normalises $\langle s \rangle = \lbrace e, s \rbrace$ exactly when $g s g^{-1} = s$. By the products above, conjugating $s$ by $r^i$ or by $r^i s$ gives $r^{2i} s$, which is $s$ exactly when $r^{2i} = e$, that is $i \in \lbrace 0, 2 \rbrace$. So
+
+  $$N_{D_4}(\langle s \rangle) = \lbrace e, r^2, s, r^2 s \rbrace = \langle s, r^2 \rangle ,$$
+
+  of order $4$. It has index $2$ in $D_4$, so it is normal ([[grp.cosets.index-two-normal]]) and its own normaliser is $D_4$. The subgroups $\langle s \rangle < \langle s, r^2 \rangle < D_4$ have orders $2, 4, 8$.
+
+  *Case 2: $\langle s \rangle$ in $D_8$, of order $16$.* Now $|r| = 8$. As before, $g$ normalises $\langle s \rangle$ when $r^{2i} = e$, now meaning $i \in \lbrace 0, 4 \rbrace$:
+
+  $$N_{D_8}(\langle s \rangle) = \langle s, r^4 \rangle = \lbrace e, r^4, s, r^4 s \rbrace .$$
+
+  This subgroup is not normal: $r s r^{-1} = r^2 s$ is not in it. Conjugating its elements by $r^i$ or by $r^i s$ fixes $e$ and $r^4$ and sends $s$ to $r^{2i} s$ and $r^4 s$ to $r^{2i + 4} s$, so the conjugate stays inside exactly when $r^{2i} \in \lbrace e, r^4 \rbrace$, that is when $i$ is even. So
+
+  $$N_{D_8}(\langle s, r^4 \rangle) = \langle s, r^2 \rangle ,$$
+
+  of order $8$ and index $2$, whose normaliser is $D_8$. The chain is
+
+  $$\langle s \rangle \ <\ \langle s, r^4 \rangle \ <\ \langle s, r^2 \rangle \ <\ D_8 ,$$
+
+  of orders $2, 4, 8, 16$, each term the normaliser of the one before.
+
+  *For contrast.* In $S_3$ the subgroup $\langle (1\,2) \rangle$ is its own normaliser: conjugating $(1\,2)$ by $(1\,3)$ or by $(1\,2\,3)$ gives $(2\,3)$, and by $(2\,3)$ or by $(1\,3\,2)$ gives $(1\,3)$, so only $e$ and $(1\,2)$ normalise it.
+
+  **Prompt.** In both dihedral cases, take the normaliser again and again. How large is each step, where does the process stop, and what is each term to the next? Does the same happen in $S_3$?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  In $D_4$ and in $D_8$ each normaliser is exactly twice as large as the subgroup it normalises, and the process stops only when it reaches the whole group: in two steps for $D_4$, in three for $D_8$. Each term is normal in the next, because a subgroup is normal in its normaliser; but the early terms are not normal in the whole group. So the subgroup $\langle s \rangle$ sits at the bottom of a chain of subgroups, each normal of index $2$ in the next, that climbs to the whole group.
+
+  In $S_3$ the first step already fails. The theorem of this lesson says that in a finite $p$-group the first behaviour is forced: a proper subgroup is always strictly smaller than its normaliser ([[grp.pgroups.normalisers-grow]]), so the climb can only stop at the whole group. The group $S_3$ has order $6$, not a prime power.
+
+  </details>
+source:
+  path: lessons/groups/pgroups/05-normalisers-grow.md
+  first: 146
+  last: 181
+references:
+- grp.cosets.index-two-normal
+- grp.pgroups.normalisers-grow

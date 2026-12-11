@@ -1,0 +1,30 @@
+id: grp.actions.action-on-subsets.proof-check-the-axioms
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof that translation and conjugation are actions on subsets.**
+
+  *Idea.* Each rule moves a subset one element at a time, and on single elements each rule is already an action; injectivity on elements keeps the size.
+
+  *Left translation.* $eS = S$. For $a, b \in G$, $(ab)S = \lbrace abs : s \in S \rbrace = a\lbrace bs : s \in S \rbrace = a(bS)$, by associativity. The map $s \mapsto as$ from $S$ to $aS$ is onto by definition and injective because $as = as'$ gives $s = s'$ on multiplying by $a^{-1}$ on the left; so $|aS| = |S|$.
+
+  *Conjugation.* $eSe^{-1} = S$, and $(ab)S(ab)^{-1} = a(bSb^{-1})a^{-1}$ because $(ab)s(ab)^{-1} = a(bsb^{-1})a^{-1}$ for each $s$. The map $s \mapsto asa^{-1}$ is injective, since $asa^{-1} = as'a^{-1}$ gives $s = s'$ on multiplying by $a^{-1}$ on the left and $a$ on the right; so $|aSa^{-1}| = |S|$.
+
+  Both rules satisfy the two axioms of an action ([[grp.actions.action]]), and both keep sizes, so each carries $\mathcal{P}_k(G)$ to itself. For the remark on right translation: $a \cdot S = Sa^{-1}$ gives $(ab) \cdot S = S b^{-1} a^{-1} = a \cdot (b \cdot S)$, while $S \mapsto Sa$ gives $S(ab) = (Sa)b$, which is $b$ applied after $a$, the wrong order ([[grp.actions.false-right-multiplication-is-a-left-action]]). The order matters only when $G$ is not abelian. If $G$ is abelian, $S(ab) = S(ba) = (Sb)a$, so the rule is a left action. If $ab \ne ba$ for some $a, b$, take $S = \lbrace e \rbrace$: the left-action axiom would need $\lbrace ab \rbrace = \lbrace ba \rbrace$. $\blacksquare$
+source:
+  path: lessons/groups/actions/07-subgroups-and-subsets.md
+  first: 271
+  last: 284
+cited_uses:
+- atom: grp.actions.action
+  citation: '[[grp.actions.action]].'
+legacy_target: grp.actions.action-on-subsets
+references:
+- grp.actions.action
+- grp.actions.false-right-multiplication-is-a-left-action
+annotations:
+  uses_note:
+  - '[[grp.actions.action]].'
+  packaging:
+  - Direct.

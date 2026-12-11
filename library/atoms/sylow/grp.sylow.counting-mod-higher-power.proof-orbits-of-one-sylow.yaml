@@ -1,0 +1,41 @@
+id: grp.sylow.counting-mod-higher-power.proof-orbits-of-one-sylow
+kind: proof
+cluster: sylow
+status: draft
+body: |-
+  **Proof of the congruence modulo a higher power: compute every orbit of $S$, not only the fixed points.**
+
+  *Idea.* The stabiliser in $S$ of another Sylow subgroup $R$ is $S \cap N_G(R)$, and the lemma says this is $S \cap R$. So the orbit of $R$ has $[S : S \cap R]$ elements, a power of $p$ that the hypothesis makes a multiple of $p^j$.
+
+  *Part 1.* Let $S$ act on $\operatorname{Syl}_p(G)$ by conjugation and let $R$ be a Sylow $p$-subgroup. The stabiliser of $R$ in $S$ is
+
+  $$\lbrace s \in S : sRs^{-1} = R \rbrace = S \cap N_G(R) .$$
+
+  We show $S \cap N_G(R) = S \cap R$. Since $R \le N_G(R)$, we have $S \cap R \le S \cap N_G(R)$. For the other inclusion, $S \cap N_G(R)$ is a subgroup of $S$, so its order is a power of $p$ ([[grp.cosets.lagrange]]), and it is contained in $N_G(R)$; by part 1 of the lemma [[grp.sylow.normaliser-p-elements]], applied to the Sylow $p$-subgroup $R$, it is contained in $R$. It is also contained in $S$. So $S \cap N_G(R) \le S \cap R$. By [[grp.actions.orbit-stabiliser-index]] the orbit of $R$ has $[S : S \cap R]$ elements. The orbits partition $\operatorname{Syl}_p(G)$, which gives the formula for $n_p$ as a sum.
+
+  *Part 2.* The orbit of $S$ is $\lbrace S \rbrace$, of size $[S : S] = 1$. Let $R \ne S$. The number $[S : S \cap R]$ divides $|S|$, so it is a power of $p$; by hypothesis it is at least $p^j$; a power of $p$ that is at least $p^j$ is a multiple of $p^j$. So every orbit other than $\lbrace S \rbrace$ has size divisible by $p^j$, and
+
+  $$n_p = 1 + (\text{a sum of multiples of } p^j) \equiv 1 \pmod{p^j} .$$
+
+  For $j = 1$ the hypothesis always holds: if $R \ne S$ then $S \cap R \ne S$, since otherwise $S \le R$ and then $S = R$ by maximality of $S$; so $[S : S \cap R] \ge p$. $\blacksquare$
+source:
+  path: lessons/groups/sylow/03-conjugacy-and-counting.md
+  first: 430
+  last: 449
+cited_uses:
+- atom: grp.actions.orbit-stabiliser-index
+  citation: '[[grp.sylow.normaliser-p-elements]], [[grp.actions.orbit-stabiliser-index]], [[grp.cosets.lagrange]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.sylow.normaliser-p-elements]], [[grp.actions.orbit-stabiliser]], [[grp.cosets.lagrange]].'
+- atom: grp.sylow.normaliser-p-elements
+  citation: '[[grp.sylow.normaliser-p-elements]], [[grp.actions.orbit-stabiliser]], [[grp.cosets.lagrange]].'
+legacy_target: grp.sylow.counting-mod-higher-power
+references:
+- grp.actions.orbit-stabiliser-index
+- grp.cosets.lagrange
+- grp.sylow.normaliser-p-elements
+annotations:
+  uses_note:
+  - '[[grp.sylow.normaliser-p-elements]], [[grp.actions.orbit-stabiliser-index]], [[grp.cosets.lagrange]].'
+  packaging:
+  - Direct. No second proof with a different idea is known to the writer of this lesson.

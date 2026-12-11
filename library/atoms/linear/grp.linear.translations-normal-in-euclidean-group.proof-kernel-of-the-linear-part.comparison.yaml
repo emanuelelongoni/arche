@@ -1,0 +1,25 @@
+id: grp.linear.translations-normal-in-euclidean-group.proof-kernel-of-the-linear-part.comparison
+kind: comparison
+cluster: linear
+status: draft
+body: '**Comparing the two proofs.** Both rest on one fact, that each element of $O_2$ is additive: $s(y
+  + a) = s(y) + s(a)$. Proof A uses it to compute a conjugate, and so delivers the explicit formula of
+  part 1 first and normality as a consequence; it then needs the formula a second time to check that $L$
+  is a homomorphism. Proof B uses it once, to show that "subtract the image of $0$" respects composition,
+  and gets normality and the quotient together without writing a conjugate; the formula of part 1 then
+  falls out of the kernel. So both prove all four parts, and the difference is in the order: Proof A reaches
+  the formula of part 1 first and directly, Proof B last, as a by-product. Both generalise in the same
+  way, to the group of all maps $x \mapsto Ax + a$ with $A$ invertible over any field, which is the affine
+  group ([[grp.linear.affine-group]]), and to the isometries of $\mathbb{R}^n$: Proof A because $A\, t_a\,
+  A^{-1} = t_{Aa}$ for every invertible linear $A$, Proof B because "subtract the image of $0$" respects
+  composition for every affine map. What Proof B gains is economy: one computation gives the homomorphism,
+  and normality and the quotient follow from it with no conjugate written down.'
+source:
+  path: lessons/groups/linear/13-plane-isometries.md
+  first: 335
+  last: 354
+source_proof_group:
+- grp.linear.translations-normal-in-euclidean-group.proof-conjugation-formula
+- grp.linear.translations-normal-in-euclidean-group.proof-kernel-of-the-linear-part
+references:
+- grp.linear.affine-group

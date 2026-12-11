@@ -1,0 +1,44 @@
+id: x.grp.sylow.conjugacy-and-counting.16.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  (a) If $[S : S \cap R] \ge p^2$ held for every Sylow $p$-subgroup $R \ne S$, then part 2 of [[grp.sylow.counting-mod-higher-power]] with $j = 2$ would give $n_p \equiv 1 \pmod{p^2}$. So there is a Sylow $p$-subgroup $R \ne S$ with $[S : S \cap R] < p^2$. This index is a power of $p$, and it is not $1$, since $S \cap R = S$ would give $S \le R$ and $S = R$. So $[S : D] = p$ for $D = S \cap R$. Since $|R| = |S|$ ([[grp.sylow.maximal-has-full-order]]), also $[R : D] = p$.
+
+  $D$ is a subgroup of index $p$ in the group $S$, whose order is a power of $p$; so $p$ is the smallest prime dividing $|S|$, and a subgroup whose index is the smallest prime dividing the order is normal ([[grp.actions.smallest-prime-index]]). So $D$ is normal in $S$, and for the same reason in $R$. That says $S \le N_G(D)$ and $R \le N_G(D)$.
+
+  (b) $36 = 2^2 \cdot 3^2$ and $n_3 = 4 \not\equiv 1 \pmod 9$. By (a) there are Sylow $3$-subgroups $S \ne R$, of order $9$, with $D = S \cap R$ of order $3$, and $M = N_G(D)$ contains $S$ and $R$. Since $S \le M \le G$, the order of $M$ is a multiple of $9$ dividing $36$: it is $9$, $18$ or $36$. $S$ and $R$ are subgroups of $M$ of order $9$, the full power of $3$ in $|M|$, so they are two different Sylow $3$-subgroups of $M$, and $n_3(M) \ge 2$. But if $|M|$ were $9$ or $18$ then $n_3(M)$ would divide $1$ or $2$ and be $1$ modulo $3$, so $n_3(M) = 1$. Hence $|M| = 36$, that is, $N_G(D) = G$: the subgroup $D$ of order $3$ is normal in $G$. $\blacksquare$
+
+  Such groups exist: $C_3 \times A_4$ has order $36$ and four Sylow $3$-subgroups, any two of which meet in the factor $C_3$.
+source:
+  path: lessons/groups/sylow/03-conjugacy-and-counting.md
+  first: 997
+  last: 1018
+solves: x.grp.sylow.conjugacy-and-counting.16
+techniques:
+- atom: tech.narrow-the-sylow-count
+  citation: '[[tech.normalise-a-sylow-intersection]], [[tech.use-the-smallest-prime-divisor]], [[tech.narrow-the-sylow-count]]
+    (inside $M$).'
+- atom: tech.normalise-a-sylow-intersection
+  citation: '[[tech.normalise-a-sylow-intersection]], [[tech.use-the-smallest-prime-divisor]], [[tech.narrow-the-sylow-count]]
+    (inside $M$).'
+- atom: tech.use-the-smallest-prime-divisor
+  citation: '[[tech.normalise-a-sylow-intersection]], [[tech.use-the-smallest-prime-divisor]], [[tech.narrow-the-sylow-count]]
+    (inside $M$).'
+references:
+- grp.actions.smallest-prime-index
+- grp.sylow.counting-mod-higher-power
+- grp.sylow.maximal-has-full-order
+- grp.sylow.no-simple-below-60
+- grp.sylow.simple-of-order-60
+- tech.narrow-the-sylow-count
+- tech.normalise-a-sylow-intersection
+- tech.use-the-smallest-prime-divisor
+annotations:
+  technique_note:
+  - '[[tech.normalise-a-sylow-intersection]], [[tech.use-the-smallest-prime-divisor]], [[tech.narrow-the-sylow-count]]
+    (inside $M$).'
+  related_uses:
+  - This is how the orders at which counting elements fails, because Sylow subgroups overlap, are handled
+    in [[grp.sylow.no-simple-below-60]]; the same normaliser of an intersection produces a subgroup of
+    index $5$ in [[grp.sylow.simple-of-order-60]].

@@ -1,0 +1,42 @@
+id: x.grp.pgroups.order-p-squared.15.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  Write $V = C_p \times C_p$ additively. As in [[grp.pgroups.eg-order-p-squared-lines-in-the-plane]], $V$ is the plane $\mathbb{F}_p^2$, and a map $f: V \to V$ that preserves addition also satisfies $f(kx) = k f(x)$, because $kx$ is $x$ added to itself $k$ times. So the automorphisms of $V$ are the invertible linear maps of the plane.
+
+  (b) A linear map is determined by the images $f(e_1), f(e_2)$ of $e_1 = (1, 0)$ and $e_2 = (0, 1)$, and every pair of images occurs. The map is invertible exactly when $f(e_1), f(e_2)$ is a basis. Count the ordered bases: $f(e_1)$ can be any of the $p^2 - 1$ non-zero vectors, and then $f(e_2)$ any of the $p^2 - p$ vectors outside the line through $f(e_1)$. So there are $(p^2 - 1)(p^2 - p)$ automorphisms: $3 \times 2 = 6$ for $p = 2$ and $8 \times 6 = 48$ for $p = 3$.
+
+  (a) Given $u \ne 0$, choose $v$ outside the line through $u$; then $u, v$ is a basis. Likewise choose a basis $u', v'$. The linear map with $u \mapsto u'$ and $v \mapsto v'$ carries a basis to a basis, so it is an automorphism, and it carries $u$ to $u'$.
+
+  (c) Write $C_{p^2}$ as the integers modulo $p^2$. An endomorphism is $x \mapsto kx$ for some $k$ (the image of $1$ determines it), and it is an automorphism exactly when $k$ is prime to $p$, that is when $1 \mapsto k$ is a generator. There are $p^2 - p = p(p - 1)$ such $k$. An automorphism preserves orders, so it cannot carry an element of order $p$ to one of order $p^2$; there are at least two orbits. There are exactly two: the generators form one orbit, since $1 \mapsto k$ for each unit $k$; and the elements of order $p$, which are $jp$ with $j$ prime to $p$, form one orbit, since $x \mapsto jx$ carries $p$ to $jp$.
+
+  For $p = 2$, (b) gives $6$: the automorphisms of $V_4$ permute its three elements of order $2$ in all $6$ ways. $C_4$ has only $2$ automorphisms.
+source:
+  path: lessons/groups/pgroups/02-order-p-squared.md
+  first: 688
+  last: 709
+solves: x.grp.pgroups.order-p-squared.15
+techniques:
+- atom: tech.count-by-successive-choices
+  citation: '[[tech.do-linear-algebra-over-fp]], [[tech.count-by-successive-choices]], [[tech.pin-down-a-map-by-generator-images]].'
+- atom: tech.do-linear-algebra-over-fp
+  citation: '[[tech.do-linear-algebra-over-fp]], [[tech.count-by-successive-choices]], [[tech.pin-down-a-map-by-generator-images]].'
+- atom: tech.pin-down-a-map-by-generator-images
+  citation: '[[tech.do-linear-algebra-over-fp]], [[tech.count-by-successive-choices]], [[tech.pin-down-a-map-by-generator-images]].'
+references:
+- grp.homs.aut-of-cyclic
+- grp.linear.order-of-gl
+- grp.pgroups.eg-order-p-squared-lines-in-the-plane
+- grp.pgroups.elementary-abelian-automorphisms
+- grp.zoo.gl2-f3
+- tech.count-by-successive-choices
+- tech.do-linear-algebra-over-fp
+- tech.pin-down-a-map-by-generator-images
+annotations:
+  technique_note:
+  - '[[tech.do-linear-algebra-over-fp]], [[tech.count-by-successive-choices]], [[tech.pin-down-a-map-by-generator-images]].'
+  related_uses:
+  - '[[grp.pgroups.elementary-abelian-automorphisms]] and [[grp.linear.order-of-gl]], the same count in
+    dimension $n$; [[grp.homs.aut-of-cyclic]] for part (c); [[grp.zoo.gl2-f3]], the group of order $48$
+    in part (b).'

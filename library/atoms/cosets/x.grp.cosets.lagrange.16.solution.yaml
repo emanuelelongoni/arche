@@ -1,0 +1,31 @@
+id: x.grp.cosets.lagrange.16.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  (a) By [[grp.cosets.lagrange]], $|G| = m |H|$, where $m$ is the number of left cosets of $H$. Since $H \ne G$, there is an element outside $H$, whose coset is not $H$, so $m \ge 2$. Also $m$ divides $|G|$. So $m$ has a prime factor $q$, and $q$ divides $|G|$; since $p$ is the smallest prime dividing $|G|$, $q \ge p$. So $m \ge q \ge p$ and $|H| = |G| / m \le |G| / p$.
+
+  (b) If $|G|$ is odd, then $p \ge 3$, so $|H| \le |G| / 3$ and $|K| \le |G| / 3$. Both contain $e$, so $|H \cup K| \le |H| + |K| - 1 \le 2|G|/3 - 1 < |G|$. $\blacksquare$
+source:
+  path: lessons/groups/cosets/02-lagrange.md
+  first: 660
+  last: 680
+solves: x.grp.cosets.lagrange.16
+techniques:
+- atom: tech.use-the-smallest-prime-divisor
+  citation: '[[tech.use-the-smallest-prime-divisor]].'
+references:
+- grp.actions.smallest-prime-index
+- grp.cosets.index-two-normal
+- grp.cosets.lagrange
+- grp.foundations.union-of-two-subgroups
+- tech.use-the-smallest-prime-divisor
+annotations:
+  packaging:
+  - Direct.
+  technique_note:
+  - '[[tech.use-the-smallest-prime-divisor]].'
+  related_uses:
+  - 'Part (b) holds for every group, finite or not, by a different argument: [[grp.foundations.union-of-two-subgroups]].
+    The index of a proper subgroup is at least the smallest prime $p$ dividing $|G|$, and when it equals
+    $p$ the subgroup is normal ([[grp.actions.smallest-prime-index]]); for $p = 2$ that is [[grp.cosets.index-two-normal]].'

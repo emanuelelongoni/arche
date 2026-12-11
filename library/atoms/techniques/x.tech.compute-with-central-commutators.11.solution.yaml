@@ -1,0 +1,29 @@
+id: x.tech.compute-with-central-commutators.11.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* The statement says that the commutator $[x, y] = xyx^{-1}y^{-1}$ is multiplicative in its first variable, for powers of one element; the proof is the product rule with the conjugation removed, then an induction.
+
+  **Answer.** B, E, G, A, D. Lines C and F do not belong.
+
+  B is the product rule ([[grp.solvable.commutator-identities]]) and E removes the conjugation using centrality; G is the induction for $m \ge 0$, using E with $a = x$, $b = x^m$; A treats negative $m$ using E with $a = x^{-m}$, $b = x^m$, and the case $-m > 0$ from G, so it must come after G; D concludes. Line C is false: in the dihedral group $D_4 = \langle r, s \rangle$ of order $8$, with $r$ a rotation of order $4$ and $s$ a reflection, the commutator $[r, s] = r^2$ is central, but $r$ and $s$ do not commute. Line F is false for the same pair, with $m = 1$.
+source:
+  path: lessons/techniques/compute-with-central-commutators.md
+  first: 491
+  last: 516
+solves: x.tech.compute-with-central-commutators.11
+techniques:
+- atom: tech.compute-with-central-commutators
+  citation: '[[tech.compute-with-central-commutators]], together with an induction on $m$.'
+references:
+- grp.nilpotent.class-two-identities
+- grp.solvable.central-commutator-powers
+- grp.solvable.commutator-identities
+- tech.compute-with-central-commutators
+annotations:
+  technique_note:
+  - '[[tech.compute-with-central-commutators]], together with an induction on $m$.'
+  related_uses:
+  - '[[grp.solvable.central-commutator-powers]], which needs only that $[x, y]$ commutes with $x$ and
+    $y$; [[grp.nilpotent.class-two-identities]]; Exercise 12.'

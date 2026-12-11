@@ -1,0 +1,22 @@
+id: grp.free.basis-criterion
+kind: statement
+cluster: free
+status: draft
+body: |-
+  **Theorem (basis criterion).** Let $G$ be a group and $X \subseteq G$. Treat the elements of $X$ as symbols, so that "a reduced word in $X$" is a reduced word in these symbols and their formal inverses, and its value is the product in $G$. Let $\mathrm{ev} \colon F(X) \to G$ be the homomorphism that is the identity on $X$. The following are equivalent:
+
+  1. $X$ is a free basis of $G$;
+  2. $\mathrm{ev}$ is an isomorphism;
+  3. $X$ generates $G$, and no non-empty reduced word in $X$ has value $e$ in $G$.
+
+  Whatever $G$ is, if no non-empty reduced word in $X$ has value $e$, then $X$ is a free basis of the subgroup $\langle X \rangle$ it generates (apply the theorem to $\langle X \rangle$ in place of $G$).
+source:
+  path: lessons/groups/free/04-free-group.md
+  first: 154
+  last: 162
+references: []
+relations:
+- relation: uses
+  target: grp.homs.injective-iff-trivial-kernel
+  reason: The evaluation map F(X) -> G is injective exactly when its kernel, the set of reduced words
+    with value e, is trivial.

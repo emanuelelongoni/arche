@@ -1,0 +1,27 @@
+id: grp.foundations.finite-group-is-torsion.proof-two-powers-coincide
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof that every element of a finite group has finite order.**
+
+  *Idea.* There are more powers $g^0, g^1, \dots, g^N$ than there are elements of $G$, so two of them coincide, and cancelling gives a positive power equal to $e$.
+
+  Let $|G| = N$ and $g \in G$. The $N + 1$ elements $g^0, g^1, \dots, g^N$ all lie in $G$, which has $N$ elements, so two of them are equal (the pigeonhole principle): $g^i = g^j$ with $0 \le j < i \le N$. Multiplying on the right by $g^{-j}$ gives $g^{i-j} = e$. So $i - j$ is a positive exponent of $g$, and $|g| \le i - j \le N$. $\blacksquare$
+
+
+  The bound also follows from [[grp.foundations.distinct-powers]]: if $|g|$ were infinite, $G$ would contain infinitely many different powers of $g$, and if $|g| = n$ then $G$ contains $n$ different powers, so $n \le N$. This is not a second idea: the proof of part 2 of [[grp.foundations.distinct-powers]] is the same cancellation of $g^j$ from $g^i = g^j$.
+source:
+  path: lessons/groups/foundations/04-order-of-element.md
+  first: 184
+  last: 195
+cited_uses: []
+legacy_target: grp.foundations.finite-group-is-torsion
+references:
+- grp.foundations.distinct-powers
+annotations:
+  uses_note:
+  - '`grp.foundations.laws-of-exponents`, `grp.foundations.cancellation` (in the form: multiply both sides
+    by $g^{-j}$).'
+  packaging:
+  - Direct; the pigeonhole principle.

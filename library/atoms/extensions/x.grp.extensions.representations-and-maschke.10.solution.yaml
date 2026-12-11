@@ -1,0 +1,34 @@
+id: x.grp.extensions.representations-and-maschke.10.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** (a) $u = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$, of order $p$. (b) None exists.
+
+  (a) By induction $u^k = \begin{pmatrix} 1 & k \\ 0 & 1 \end{pmatrix}$, so $u^k = I$ exactly when $p$ divides $k$: the order of $u$ is $p$. Let $K$ contain $\mathbb{F}_p$ and suppose $u = sds^{-1}$ with $s \in GL_2(K)$ and $d$ diagonal. The diagonal entries of $d$ are eigenvalues of $u$. Since $(u - I)^2 = 0$, an eigenvalue $\lambda$ with eigenvector $v \ne 0$ satisfies $(\lambda - 1)^2 v = (u - I)^2 v = 0$, so $\lambda = 1$. Hence $d = I$ and $u = sIs^{-1} = I$, which is false.
+
+  (b) Let $A \in GL_n(\mathbb{C})$ have finite order $m$, and let $C_m = \langle c \rangle$. Since $A^m = I$, the rule $c^k \mapsto A^k$ is a well-defined homomorphism $C_m \to GL_n(\mathbb{C})$, that is, a representation of $C_m$ on $\mathbb{C}^n$. By [[grp.extensions.complete-reducibility]], $\mathbb{C}^n$ is a direct sum of irreducible invariant subspaces, and by part 1 of [[grp.extensions.irreducibles-of-abelian-groups]] each of them is a line, because $C_m$ is abelian. A non-zero vector from each line gives a basis of $\mathbb{C}^n$ consisting of eigenvectors of $A$. If $s$ is the matrix with these vectors as columns, $s^{-1}As$ is diagonal.
+
+  The two parts differ in one thing only: $|\langle u \rangle| = p$ is $0$ in $\mathbb{F}_p$, and $m$ is invertible in $\mathbb{C}$.
+source:
+  path: lessons/groups/extensions/10-representations-and-maschke.md
+  first: 716
+  last: 738
+solves: x.grp.extensions.representations-and-maschke.10
+techniques: []
+references:
+- grp.extensions.complete-reducibility
+- grp.extensions.false-maschke-for-infinite-groups
+- grp.extensions.irreducibles-of-abelian-groups
+- grp.linear.unipotent-matrix
+- grp.sylow.sylow-of-gl
+annotations:
+  technique_note:
+  - None from the registry. Part (a) computes powers and eigenvalues. Part (b) reads a matrix of finite
+    order as a representation of a cyclic group and applies two theorems of the lesson to it.
+  related_uses:
+  - The matrix $u$ generates a Sylow $p$-subgroup of $GL_2(\mathbb{F}_p)$, a group of order $p(p - 1)^2(p
+    + 1)$ ([[grp.sylow.sylow-of-gl]]), and every element of $p$-power order in $GL_n(\mathbb{F}_p)$ is
+    conjugate to an upper unitriangular matrix, whose only eigenvalue is $1$ ([[grp.linear.unipotent-matrix]]).
+    The witness of [[grp.extensions.false-maschke-for-infinite-groups]] is the same matrix over $\mathbb{C}$,
+    where it has infinite order. Exercise 5 is the statement about groups behind part (a).

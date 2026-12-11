@@ -1,0 +1,27 @@
+id: grp.permutations.eg-cycles-s3-and-s4-by-shape
+kind: example
+cluster: permutations
+status: draft
+body: |-
+  **Example ($S_3$ and $S_4$, sorted by the shape of the decomposition).** The *shape* here is the list of cycle lengths. The lesson [[lesson.grp.permutations.order-and-cycle-type]] makes this the cycle type.
+
+  $S_3$ has $6 = 3!$ elements: the identity $e$; the three transpositions $(1\,2)$, $(1\,3)$, $(2\,3)$; and the two $3$-cycles $(1\,2\,3)$ and $(1\,3\,2)$.
+
+  $S_4$ has $24 = 4!$ elements:
+
+  | Shape | Elements | Number |
+  |---|---|---|
+  | identity | $e$ | $1$ |
+  | one transposition | $(1\,2)$, $(1\,3)$, $(1\,4)$, $(2\,3)$, $(2\,4)$, $(3\,4)$ | $6$ |
+  | two disjoint transpositions | $(1\,2)(3\,4)$, $(1\,3)(2\,4)$, $(1\,4)(2\,3)$ | $3$ |
+  | one $3$-cycle | $(1\,2\,3)$, $(1\,3\,2)$, $(1\,2\,4)$, $(1\,4\,2)$, $(1\,3\,4)$, $(1\,4\,3)$, $(2\,3\,4)$, $(2\,4\,3)$ | $8$ |
+  | one $4$-cycle | $(1\,2\,3\,4)$, $(1\,2\,4\,3)$, $(1\,3\,2\,4)$, $(1\,3\,4\,2)$, $(1\,4\,2\,3)$, $(1\,4\,3\,2)$ | $6$ |
+
+  The counts: a transposition is a choice of $2$ points from $4$, $6$ ways. Three points can be arranged into a $3$-cycle in $2$ ways, $(a\,b\,c)$ or $(a\,c\,b)$, and there are $4$ choices of the three points. A $4$-cycle written to start at $1$ is $(1\,b\,c\,d)$ with $b, c, d$ the other three points in some order, $3! = 6$ ways, and each $4$-cycle has exactly one spelling starting at $1$. A pair of disjoint transpositions is determined by the partner of $1$, $3$ ways. And $1 + 6 + 3 + 8 + 6 = 24$, so by the uniqueness in [[grp.permutations.cycle-decomposition]] the list is complete and has no repeats.
+source:
+  path: lessons/groups/permutations/01-cycles.md
+  first: 361
+  last: 377
+references:
+- grp.permutations.cycle-decomposition
+- lesson.grp.permutations.order-and-cycle-type

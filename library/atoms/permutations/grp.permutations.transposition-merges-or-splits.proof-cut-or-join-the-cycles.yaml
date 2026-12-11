@@ -1,0 +1,40 @@
+id: grp.permutations.transposition-merges-or-splits.proof-cut-or-join-the-cycles
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  **Proof that a transposition merges or splits cycles: multiply out.**
+
+  *Idea.* Only the cycles through $a$ and $b$ can change. Writing them so that they start at $a$ and at $b$, the product can be read off.
+
+  *Right multiplication.* Write $\sigma = \gamma\mu$, where $\gamma$ is the product of the cycles of $\sigma$ through $a$ and $b$ (one cycle or two), and $\mu$ is the product of the other cycles. $\mu$ fixes $a$, $b$ and every point of $\gamma$, so the cycles of $\sigma(a\,b) = \mu\,\gamma(a\,b)$ are those of $\mu$ together with those of $\gamma(a\,b)$, and only $\gamma(a\,b)$ needs to be computed.
+
+  If $a$ and $b$ lie in one cycle, write it as $\gamma = (a\,x_1\,\cdots\,x_r\,b\,y_1\,\cdots\,y_s)$. Apply $(a\,b)$ first and then $\gamma$. The point $a$ goes to $b$ and then to $y_1$, or to $a$ if $s = 0$. Each $y_i$ is fixed by $(a\,b)$ and goes to $y_{i+1}$, and $y_s$ goes to $a$. The point $b$ goes to $a$ and then to $x_1$, or to $b$ if $r = 0$. Each $x_i$ goes to $x_{i+1}$, and $x_r$ goes to $b$. So $\gamma(a\,b) = (a\,y_1\,\cdots\,y_s)(b\,x_1\,\cdots\,x_r)$: one cycle has become two.
+
+  If they lie in different cycles, write $\gamma = (a\,x_1\,\cdots\,x_r)(b\,y_1\,\cdots\,y_s)$. The point $a$ goes to $b$ and then to $y_1$, or to $b$ if $s = 0$. Each $y_i$ goes to $y_{i+1}$, and $y_s$ goes to $b$. The point $b$ goes to $a$ and then to $x_1$, or to $a$ if $r = 0$. Each $x_i$ goes to $x_{i+1}$, and $x_r$ goes to $a$. So $\gamma(a\,b) = (a\,y_1\,\cdots\,y_s\,b\,x_1\,\cdots\,x_r)$: two cycles have become one.
+
+  *Left multiplication.* $(a\,b)\,\sigma = (a\,b)\,\big(\sigma\,(a\,b)\big)\,(a\,b)^{-1}$, a conjugate of $\sigma(a\,b)$. By [[grp.permutations.conjugation-relabels]], conjugation replaces each cycle by a cycle of the same length, so $(a\,b)\sigma$ has as many cycles as $\sigma(a\,b)$. $\blacksquare$
+source:
+  path: lessons/groups/permutations/04-generators-of-sn.md
+  first: 316
+  last: 331
+cited_uses:
+- atom: grp.permutations.conjugation-relabels
+  citation: '[[grp.permutations.cycle-decomposition]], [[grp.permutations.disjoint-permutations-commute]],
+    [[grp.permutations.conjugation-relabels]].'
+- atom: grp.permutations.cycle-decomposition
+  citation: '[[grp.permutations.cycle-decomposition]], [[grp.permutations.disjoint-permutations-commute]],
+    [[grp.permutations.conjugation-relabels]].'
+- atom: grp.permutations.disjoint-permutations-commute
+  citation: '[[grp.permutations.cycle-decomposition]], [[grp.permutations.disjoint-permutations-commute]],
+    [[grp.permutations.conjugation-relabels]].'
+legacy_target: grp.permutations.transposition-merges-or-splits
+references:
+- grp.permutations.conjugation-relabels
+- grp.permutations.cycle-decomposition
+- grp.permutations.disjoint-permutations-commute
+annotations:
+  uses_note:
+  - '[[grp.permutations.cycle-decomposition]], [[grp.permutations.disjoint-permutations-commute]], [[grp.permutations.conjugation-relabels]].'
+  packaging:
+  - Direct; two cases.

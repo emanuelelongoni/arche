@@ -1,0 +1,24 @@
+id: grp.pgroups.order-of-aut-divides
+kind: statement
+cluster: pgroups
+status: draft
+body: |-
+  **Theorem (a multiple of the order of $\operatorname{Aut}(G)$).** Let $G$ be a finite $p$-group of order $p^n$ with $d = d(G) \ge 1$. An ordered $d$-tuple $(y_1, \dots, y_d)$ of elements of $G$ is a *generating $d$-tuple* if $G = \langle y_1, \dots, y_d \rangle$.
+
+  1. $G$ has exactly $p^{d(n-d)} \cdot \lvert GL_d(\mathbb{F}_p) \rvert$ generating $d$-tuples.
+  2. $\operatorname{Aut}(G)$ acts on the set of generating $d$-tuples by $\alpha \cdot (y_1, \dots, y_d) = (\alpha(y_1), \dots, \alpha(y_d))$, and only the identity fixes a tuple. Hence
+     $$\lvert \operatorname{Aut}(G) \rvert \quad \text{divides} \quad p^{d(n-d)} \cdot \lvert GL_d(\mathbb{F}_p) \rvert = p^{d(n-d)} (p^d - 1)(p^d - p) \cdots (p^d - p^{d-1}) ,$$
+     and the quotient is the number of orbits of $\operatorname{Aut}(G)$ on generating $d$-tuples.
+  3. Equality holds exactly when any generating $d$-tuple can be carried to any other by an automorphism.
+
+  A prime $q \ne p$ that divides $\lvert \operatorname{Aut}(G) \rvert$ therefore divides $p^i - 1$ for some $i$ with $1 \le i \le d$. For the trivial group, $d = 0$, the only generating $0$-tuple is the empty one and the statement reads $1$ divides $1$.
+source:
+  path: lessons/groups/pgroups/14-automorphisms.md
+  first: 174
+  last: 184
+references: []
+relations:
+- relation: generalises
+  target: grp.pgroups.elementary-abelian-automorphisms
+  reason: For G elementary abelian, n = d, the bound reads |Aut(G)| divides |GL_d(F_p)|, and there it
+    is an equality.

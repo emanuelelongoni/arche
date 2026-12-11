@@ -1,0 +1,35 @@
+id: grp.homs.kernel-image-subgroups.proof-subgroup-test
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof that kernels and images of subgroups are subgroups.**
+
+  *Idea.* Check the three conditions of the subgroup test; each one is a part of [[grp.homs.hom-preserves-structure]] or the product rule.
+
+  *Part 1: $\ker f$.* By Part 1 of [[grp.homs.hom-preserves-structure]], $f(e) = e$, so $e \in \ker f$. If $a, b \in \ker f$ then $f(ab) = f(a) f(b) = e\,e = e$, so $ab \in \ker f$. If $a \in \ker f$ then $f(a^{-1}) = f(a)^{-1} = e^{-1} = e$ by Part 2 of the same theorem, so $a^{-1} \in \ker f$.
+
+  *Part 2: $f(L)$.* Since $e \in L$, $e = f(e) \in f(L)$. Let $x, y \in f(L)$, say $x = f(a)$ and $y = f(b)$ with $a, b \in L$. Then $xy = f(a) f(b) = f(ab)$, and $ab \in L$ because $L$ is a subgroup, so $xy \in f(L)$. Also $x^{-1} = f(a)^{-1} = f(a^{-1})$, and $a^{-1} \in L$, so $x^{-1} \in f(L)$.
+
+  By the subgroup test ([[grp.foundations.subgroup]]) both sets are subgroups. Taking $L = G$ gives that $\operatorname{im} f$ is a subgroup of $H$. $\blacksquare$
+
+
+  Only one idea is offered here. The kernel is also the fibre over $e$, and the set of elements sent into any subgroup of $H$ is a subgroup of $G$; the lesson on kernels and normal subgroups of this cluster proves that, and obtains Part 1 again as its case for the trivial subgroup of $H$. It is the same subgroup test applied to a larger family.
+source:
+  path: lessons/groups/homomorphisms/01-homomorphisms.md
+  first: 204
+  last: 219
+cited_uses:
+- atom: grp.foundations.subgroup
+  citation: '[[grp.homs.hom-preserves-structure]], [[grp.foundations.subgroup]].'
+- atom: grp.homs.hom-preserves-structure
+  citation: '[[grp.homs.hom-preserves-structure]], [[grp.foundations.subgroup]].'
+legacy_target: grp.homs.kernel-image-subgroups
+references:
+- grp.foundations.subgroup
+- grp.homs.hom-preserves-structure
+annotations:
+  uses_note:
+  - '[[grp.homs.hom-preserves-structure]], [[grp.foundations.subgroup]].'
+  packaging:
+  - Direct.

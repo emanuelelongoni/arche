@@ -1,0 +1,31 @@
+id: grp.linear.p-subgroups-fix-a-vector
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  **Theorem (finite $p$-subgroups of $GL_n$ in characteristic $p$).** Let $F$ have characteristic $p$, let $n \ge 1$, and let $P$ be a finite subgroup of $GL_n(F)$ whose order is a power of $p$.
+
+  1. Some non-zero $v \in F^n$ has $gv = v$ for every $g \in P$.
+  2. There is $h \in GL_n(F)$ with $h^{-1} P h \le U_n(F)$. Equivalently, there is a chain of subspaces $0 = W_0 < W_1 < \cdots < W_n = F^n$ with $\dim W_j = j$ such that $(g - I) W_j \subseteq W_{j-1}$ for every $g \in P$ and every $j$.
+  3. Every finite group of order $p^k$ is isomorphic to a subgroup of $U_{p^k}(\mathbb{F}_p)$.
+
+  The hypothesis is that $|P|$ is a power of the characteristic of $F$, and it cannot be weakened in any of three ways. A prime power of the wrong prime is not enough: in characteristic $2$ the cyclic group of order $3$ of Witness 1 of [[grp.linear.false-nilpotent-linear-groups-are-triangularisable]] fixes no non-zero vector. A prime power in characteristic $0$ is not enough: over $\mathbb{C}$ the copy of $Q_8$, of order $8$, in Witness 2 of the same false statement fixes no non-zero vector. And an order divisible by the characteristic is not enough: $GL_2(\mathbb{F}_2)$, of order $6$, contains that cyclic group of order $3$, which moves each of the three non-zero vectors of $\mathbb{F}_2^2$, so $GL_2(\mathbb{F}_2)$ fixes none of them.
+source:
+  path: lessons/groups/linear/05-unitriangular-and-heisenberg.md
+  first: 226
+  last: 234
+references:
+- grp.linear.false-nilpotent-linear-groups-are-triangularisable
+relations:
+- relation: uses
+  target: grp.actions.fixed-point-congruence
+  reason: Proof A lets the p-group act on the finite F_p-span of an orbit, a set of p-power size with
+    the fixed point 0, so there are at least p fixed points.
+- relation: uses
+  target: grp.sylow.containment
+  reason: Proof B, over F_q only, puts a p-subgroup inside a Sylow p-subgroup, which is conjugate to U_n(F_q),
+    and U_n(F_q) fixes e_1.
+- relation: uses
+  target: grp.permutations.cayley
+  reason: Part 3 embeds a group of order p^k in S_(p^k) and then, by permutation matrices, in GL_(p^k)(F_p),
+    where part 2 conjugates it into the unitriangular matrices.

@@ -1,0 +1,50 @@
+id: grp.series.endomorphism-chains-stabilise.proof-apply-the-chain-conditions-to-kernels-and-images
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof of the theorem on the two chains.**
+
+  *Idea.* The kernels of the powers increase and the images decrease. Kernels are normal for free and images are normal because $f$ is, so each chain condition on normal subgroups applies to one of the sequences. Part 4 is two short computations, each of which can be run backwards.
+
+  *Part 1.* If $f^k(x) = e$ then $f^{k+1}(x) = f(f^k(x)) = f(e) = e$; so $K_k \le K_{k+1}$. And $I_{k+1} = f^k(f(G)) \le f^k(G) = I_k$. Each $K_k$ is the kernel of the homomorphism $f^k$, so it is normal ([[grp.homs.kernel-normal]]). If $f$ is normal, each $I_k$ is normal by part 2 of [[grp.series.normal-endomorphism-properties]].
+
+  *Part 2.* Suppose $K_n = K_{n+1}$. We show $K_{m+1} = K_m$ for every $m \ge n$ by induction on $m$; the case $m = n$ is the hypothesis. Let $m > n$ and $x \in K_{m+1}$. Then $f^m(f(x)) = e$, so $f(x) \in K_m = K_{m-1}$ by the induction hypothesis, so $f^{m-1}(f(x)) = e$, that is, $x \in K_m$. Hence $K_{m+1} \le K_m$, and the other inclusion is part 1.
+
+  Suppose $I_n = I_{n+1}$. For every $k$ we have $f(I_k) = f(f^k(G)) = I_{k+1}$. So $I_{n+2} = f(I_{n+1}) = f(I_n) = I_{n+1}$, and in the same way $I_{m+1} = I_m$ for every $m \ge n$, by induction on $m$.
+
+  *Part 3.* By part 1 the $K_k$ form an ascending sequence of normal subgroups, so under Max-n it is eventually constant; in particular $K_n = K_{n+1}$ for some $n$. If $f$ is normal the $I_k$ form a descending sequence of normal subgroups, so under Min-n there is $n$ with $I_n = I_{n+1}$.
+
+  *Part 4 (a).* Suppose $I_n = I_{2n}$ and let $x \in G$. Then $f^n(x) \in I_n = I_{2n}$, so $f^n(x) = f^{2n}(y) = f^n(f^n(y))$ for some $y \in G$. Put $k = f^n(y)^{-1} x$. Then $f^n(k) = f^n(f^n(y))^{-1} f^n(x) = e$, so $k \in K_n$, and $x = f^n(y)\, k \in I_n K_n$. Conversely suppose $G = I_n K_n$ as a set of products. Then $I_n = f^n(G) = \lbrace f^n(a)\, f^n(k) : a \in I_n,\ k \in K_n \rbrace = f^n(I_n) = I_{2n}$, because $f^n(k) = e$ for $k \in K_n$.
+
+  *Part 4 (b).* Suppose $K_n = K_{2n}$ and let $z \in I_n \cap K_n$. Write $z = f^n(x)$. Then $f^{2n}(x) = f^n(z) = e$, so $x \in K_{2n} = K_n$, so $z = f^n(x) = e$. Conversely suppose $I_n \cap K_n = 1$ and let $x \in K_{2n}$. Then $f^n(x)$ lies in $I_n$, and in $K_n$ because $f^n(f^n(x)) = e$; so $f^n(x) = e$ and $x \in K_n$. Hence $K_{2n} \le K_n$, and the other inclusion is part 1. $\blacksquare$
+
+
+  The mathematics offers one idea here. It is the idea of Proof A of [[grp.series.endomorphisms-under-chain-conditions]], applied to both sequences at once.
+source:
+  path: lessons/groups/series/12-fitting-lemma.md
+  first: 271
+  last: 292
+cited_uses:
+- atom: grp.homs.kernel-normal
+  citation: '[[grp.homs.kernel-normal]]; [[grp.series.normal-endomorphism-properties]], part 2; [[grp.series.chain-conditions]].'
+- atom: grp.series.chain-conditions
+  citation: '[[grp.homs.kernel-normal]]; [[grp.series.normal-endomorphism-properties]], part 2; [[grp.series.chain-conditions]].'
+- atom: grp.series.normal-endomorphism-properties
+  citation: '[[grp.homs.kernel-normal]]; [[grp.series.normal-endomorphism-properties]], part 2; [[grp.series.chain-conditions]].'
+legacy_target: grp.series.endomorphism-chains-stabilise
+references:
+- grp.homs.kernel-normal
+- grp.series.chain-conditions
+- grp.series.endomorphisms-under-chain-conditions
+- grp.series.normal-endomorphism-properties
+- tech.dualise-the-statement
+- tech.iterate-until-the-chain-stabilises
+annotations:
+  uses_note:
+  - '[[grp.homs.kernel-normal]]; [[grp.series.normal-endomorphism-properties]], part 2; [[grp.series.chain-conditions]].'
+  packaging:
+  - Direct, with two inductions on the exponent in part 2. The move is [[tech.iterate-until-the-chain-stabilises]].
+    The statements about images are those about kernels with ascending and descending, kernel and image
+    exchanged ([[tech.dualise-the-statement]]); what does not survive the exchange is normality, which
+    kernels have for nothing and images must be given.

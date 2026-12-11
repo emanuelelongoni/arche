@@ -1,0 +1,42 @@
+id: grp.cosets.product-is-subgroup.proof-one-step-test
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof B: suppose it is a subgroup, see what is forced, and check that this is enough.**
+
+  *Idea.* If $HK$ is a subgroup, then it contains each $kh$, because $kh$ is the inverse of $h^{-1} k^{-1} \in HK$; so $KH \subseteq HK$ is necessary. The one-step subgroup test shows that this necessary condition is also sufficient.
+
+  First a claim about any two subgroups $A$ and $B$ of $G$: *if $BA \subseteq AB$, then $AB$ is a subgroup and $AB \subseteq BA$.*
+
+  To prove the claim, suppose $BA \subseteq AB$. The set $AB$ contains $e = ee$. Let $x = ab$ and $y = a'b'$ be elements of $AB$, with $a, a' \in A$ and $b, b' \in B$. Then
+
+  $$x y^{-1} = a b b'^{-1} a'^{-1} = a \,(b b'^{-1} a'^{-1}) .$$
+
+  The element $b b'^{-1} a'^{-1}$ is a product of the element $b b'^{-1}$ of $B$ and the element $a'^{-1}$ of $A$, so it lies in $BA$, hence in $AB$: it equals $a'' b''$ for some $a'' \in A$ and $b'' \in B$. So $x y^{-1} = (a a'') b''$ lies in $AB$. By the one-step subgroup test ([[grp.foundations.subgroup]]), $AB$ is a subgroup. Finally, if $x \in AB$ then $x^{-1} \in AB$ because $AB$ is a subgroup, say $x^{-1} = ab$; then $x = b^{-1} a^{-1}$ lies in $BA$. So $AB \subseteq BA$, which proves the claim.
+
+  Now the theorem.
+
+  - *(a) implies (b).* Let $k \in K$ and $h \in H$. The element $h^{-1} k^{-1}$ lies in $HK$, and $HK$ is a subgroup, so its inverse $kh$ lies in $HK$. So $KH \subseteq HK$.
+  - *(b) implies (a) and (e).* The claim with $A = H$ and $B = K$ gives that $HK$ is a subgroup and $HK \subseteq KH$; with (b), $HK = KH$.
+  - *(c) implies (d) and (e).* The claim with $A = K$ and $B = H$ gives that $KH$ is a subgroup and $KH \subseteq HK$; with (c), $HK = KH$.
+  - *(d) implies (c).* This is "(a) implies (b)" with $H$ and $K$ exchanged.
+  - *(e) implies (b) and (c).* Each is half of (e).
+
+  These implications connect all five statements: (a) and (b) imply each other and imply (e); (c) and (d) imply each other and imply (e); and (e) implies (b) and (c). The statement about the join is proved as in Proof A. $\blacksquare$
+source:
+  path: lessons/groups/cosets/04-product-of-subgroups.md
+  first: 236
+  last: 263
+cited_uses:
+- atom: grp.foundations.subgroup
+  citation: '[[grp.foundations.subgroup]].'
+legacy_target: grp.cosets.product-is-subgroup
+references:
+- grp.foundations.subgroup
+annotations:
+  uses_note:
+  - '[[grp.foundations.subgroup]].'
+  packaging:
+  - Direct, through a claim about any two subgroups; the claim is found by assuming the conclusion and
+    asking what it forces.

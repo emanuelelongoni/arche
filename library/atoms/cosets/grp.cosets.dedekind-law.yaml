@@ -1,0 +1,28 @@
+id: grp.cosets.dedekind-law
+kind: statement
+cluster: cosets
+status: draft
+body: |-
+  **Theorem (Dedekind's modular law).** Let $H$, $K$, $L$ be subgroups of $G$ with $H \le L$. Then
+
+  $$H(K \cap L) = HK \cap L \qquad\text{and}\qquad (K \cap L)H = KH \cap L .$$
+
+  These are equalities of sets; neither side need be a subgroup. The first equality can also be written $H(K \cap L) = L \cap HK$; with letters $A \le B$ and $C$ it reads $A(B \cap C) = B \cap AC$ after renaming. Only $L$ needs to be a subgroup: $H$ may be any subset of $L$ and $K$ any subset of $G$ (Exercise 8 for the first equality; the second follows by the mirror argument of Exercise 2, which also uses only that $L$ is a subgroup containing $H$).
+source:
+  path: lessons/groups/cosets/06-dedekind-law.md
+  first: 118
+  last: 124
+references: []
+relations:
+- relation: contrasts-with
+  target: grp.cosets.false-modular-law-for-joins
+  reason: The law is an identity of sets with the product set HK; replacing HK by the join of H and K,
+    as lattice theory would, breaks it in D_4.
+- relation: illuminates
+  target: grp.cosets.eg-gcd-lcm-law-in-z
+  reason: For subgroups of Z the law is the identity gcd(a, lcm(b, c)) = lcm(gcd(a, b), c) for c dividing
+    a.
+- relation: contrasts-with
+  target: grp.order.modular-lattice
+  reason: Dedekind's law holds for the set products of any subgroups H ≤ L and K, while the modular law
+    for joins fails in D_4 for H = <s>, K = <rs>, L = <s, r^2>, where HK ∩ L = H and (H ∨ K) ∩ L = L.

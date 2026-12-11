@@ -1,0 +1,63 @@
+id: grp.order.m3-n5-criterion.proof-a-modular-failure-spans-a-diamond
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof of the criterion with the pentagon and the diamond.**
+
+  *Idea.* Distributivity cancels by one expansion. $N_5$ and $M_3$ do not cancel. A lattice with no pentagon is modular, and in a modular lattice a triple at which (D) fails is pulled into a diamond by squeezing it between the join $d$ of its pairwise meets and the meet $u$ of its pairwise joins.
+
+  *1 implies 2.* Let $x \wedge z = y \wedge z$ and $x \vee z = y \vee z$. Then
+
+  $$x = x \wedge (x \vee z) = x \wedge (y \vee z) = (x \wedge y) \vee (x \wedge z) = (x \wedge y) \vee (y \wedge z) = y \wedge (x \vee z) = y \wedge (y \vee z) = y ,$$
+
+  by absorption, the hypothesis, (D), the hypothesis, (D) read backwards with $y$ in front, the hypothesis, and absorption.
+
+  *2 implies 3.* In $N_5$, $a \wedge b = c \wedge b$ and $a \vee b = c \vee b$ with $a \ne c$; in $M_3$, $p \wedge r = q \wedge r = 0$ and $p \vee r = q \vee r = 1$ with $p \ne q$. A sublattice isomorphic to either carries these equations into $L$, as in the proof of [[grp.order.pentagon-criterion]], and breaks statement 2.
+
+  *3 implies 1.* Suppose $L$ has no sublattice isomorphic to $N_5$ or $M_3$. By [[grp.order.pentagon-criterion]], $L$ is modular. Suppose, for a contradiction, that $x \wedge (y \vee z) \ne (x \wedge y) \vee (x \wedge z)$, and define $d$ and $u$ as in the statement. Both are unchanged by any permutation of $x, y, z$. Put $x_1 = (x \wedge u) \vee d$, $y_1 = (y \wedge u) \vee d$, $z_1 = (z \wedge u) \vee d$.
+
+  (a) $d \le u$: each pairwise meet, say $x \wedge y$, lies below $x \le x \vee y$, below $y \le y \vee z$ and below $x \le z \vee x$, so below $u$.
+
+  (b) *Two forms of $x_1$.* Since $x \le x \vee y$ and $x \le z \vee x$, $x \wedge u = x \wedge (y \vee z)$; since $x \wedge y \le x$ and $z \wedge x \le x$, $x \vee d = x \vee (y \wedge z)$. Since $d \le u$, (M) gives $x_1 = d \vee (x \wedge u) = (d \vee x) \wedge u$. So $d \le x_1 \le u$, and the same holds for $y_1$ and $z_1$.
+
+  (c) *$x_1 \wedge y_1 = d$.* As $x_1 \le u$ and $y_1 = (y \vee d) \wedge u$ by (b), $x_1 \wedge y_1 = x_1 \wedge (y \vee d)$. Since $d \le y \vee d$, (M) gives $x_1 \wedge (y \vee d) = \bigl((x \wedge u) \vee d\bigr) \wedge (y \vee d) = d \vee \bigl((x \wedge u) \wedge (y \vee d)\bigr)$. Now $y \vee d = y \vee (z \wedge x)$, which lies below $y \vee z$, so $(x \wedge u) \wedge (y \vee d) = x \wedge (y \vee z) \wedge (y \vee (z \wedge x)) = x \wedge (y \vee (z \wedge x))$. Since $z \wedge x \le x$, (M) gives $x \wedge (y \vee (z \wedge x)) = (z \wedge x) \vee (y \wedge x)$, which lies below $d$. So $x_1 \wedge y_1 = d$. Since $d$, $u$ and the recipe for $x_1, y_1, z_1$ are symmetric in $x, y, z$, every two of $x_1, y_1, z_1$ meet in $d$.
+
+  (d) *$x_1 \vee y_1 = u$.* Work in $L^{\mathrm{op}}$, which is modular by statement 2 of [[grp.order.modular-lattice]]. Its meet is $\vee$ and its join is $\wedge$, so the element called $d$ when the recipe is applied in $L^{\mathrm{op}}$ is $(x \vee y) \wedge (y \vee z) \wedge (z \vee x) = u$, the element called $u$ there is $d$, and the element called $x_1$ there is $(x \vee d) \wedge u$, which is $x_1$ by (b); likewise for $y_1$ and $z_1$. Step (c), made in $L^{\mathrm{op}}$, says that the meet in $L^{\mathrm{op}}$ of $x_1$ and $y_1$ is the element called $d$ there; that is, $x_1 \vee y_1 = u$. (Step (c) did not use the failure of (D).) So every two of $x_1, y_1, z_1$ join to $u$.
+
+  (e) *$d \ne u$.* By (M) with $(x \wedge y) \vee (z \wedge x) \le x$, $x \wedge d = x \wedge \bigl(((x \wedge y) \vee (z \wedge x)) \vee (y \wedge z)\bigr) = (x \wedge y) \vee (z \wedge x) \vee (x \wedge y \wedge z) = (x \wedge y) \vee (x \wedge z)$, and by (b) $x \wedge u = x \wedge (y \vee z)$. These differ by hypothesis, so $d \ne u$, and $d < u$ by (a).
+
+  (f) *Five distinct elements.* If $x_1 = y_1$, then $x_1 = x_1 \wedge y_1 = d$ and $x_1 = x_1 \vee y_1 = u$, against (e). If $x_1 = d$, then $y_1 = x_1 \vee y_1 = u$ and $z_1 = x_1 \vee z_1 = u$, so $d = y_1 \wedge z_1 = u$, against (e). If $x_1 = u$, then $y_1 = x_1 \wedge y_1 = d$ and $z_1 = d$, so $u = y_1 \vee z_1 = d$. The same holds for $y_1$ and $z_1$. So $d < x_1, y_1, z_1 < u$ with $x_1, y_1, z_1$ distinct; and two of them are incomparable, since if $x_1 \le y_1$ then $x_1 = x_1 \wedge y_1 = d$.
+
+  (g) By (c), (d) and (f), $\lbrace d, x_1, y_1, z_1, u \rbrace$ is closed under meet and join, and its order is that of $M_3$; by statement 4 of [[grp.order.sublattice-and-homomorphism]] it is a sublattice isomorphic to $M_3$. This contradicts the hypothesis, so (D) holds. $\blacksquare$
+source:
+  path: lessons/groups/order/12-modular-lattice.md
+  first: 533
+  last: 564
+cited_uses:
+- atom: grp.order.lattice
+  citation: '[[grp.order.pentagon-criterion]], [[grp.order.modular-lattice]] (statement 2), [[grp.order.lattice]],
+    [[grp.order.sublattice-and-homomorphism]].'
+- atom: grp.order.modular-lattice
+  citation: '[[grp.order.pentagon-criterion]], [[grp.order.modular-lattice]] (statement 2), [[grp.order.lattice]],
+    [[grp.order.sublattice-and-homomorphism]].'
+- atom: grp.order.pentagon-criterion
+  citation: '[[grp.order.pentagon-criterion]], [[grp.order.modular-lattice]] (statement 2), [[grp.order.lattice]],
+    [[grp.order.sublattice-and-homomorphism]].'
+- atom: grp.order.sublattice-and-homomorphism
+  citation: '[[grp.order.pentagon-criterion]], [[grp.order.modular-lattice]] (statement 2), [[grp.order.lattice]],
+    [[grp.order.sublattice-and-homomorphism]].'
+legacy_target: grp.order.m3-n5-criterion
+references:
+- grp.order.lattice
+- grp.order.modular-lattice
+- grp.order.pentagon-criterion
+- grp.order.sublattice-and-homomorphism
+- tech.dualise-the-statement
+annotations:
+  uses_note:
+  - '[[grp.order.pentagon-criterion]], [[grp.order.modular-lattice]] (statement 2), [[grp.order.lattice]],
+    [[grp.order.sublattice-and-homomorphism]].'
+  packaging:
+  - A cycle of three implications; the last by contradiction, with the diamond built explicitly and its
+    joins obtained from its meets by duality ([[tech.dualise-the-statement]]).

@@ -1,0 +1,29 @@
+id: grp.abelian.dual-group.proof-count-killed-characters.comparison
+kind: comparison
+cluster: abelian
+status: draft
+body: '**Comparing the two proofs.** Proof A builds an isomorphism, and the choices it makes are visible:
+  a decomposition of $G$, a generator of each factor, and for each factor the generator of its dual that
+  the generator is sent to. Different choices can give the same isomorphism: for $C_4$, sending $g$ to
+  $\chi_1$ is the same as sending $g^{-1}$ to $\chi_3$ ([[grp.abelian.eg-characters-of-c4]]). Proof B
+  makes no choice and builds no isomorphism. It matches $\widehat{G}[n]$ with $G[n]$ by a count: $\widehat{G}[n]$
+  is the annihilator $(G^n)^\perp$, a subgroup defined from $G$ alone, and part 2 of [[grp.abelian.character-extension]]
+  gives its size $[G : G^n]$; it leaves the existence of an isomorphism to [[grp.abelian.isomorphism-criterion]].
+  That criterion rests on the existence and uniqueness of primary cyclic decompositions ([[grp.abelian.finite-structure]]),
+  so Proof B does not avoid the structure theorem; it moves its use into a quoted result. What Proof B
+  shows that Proof A hides is that the agreement of the counts has a reason free of choices. Neither generalises
+  to infinite groups, where the conclusion fails ([[grp.abelian.false-dual-isomorphic-infinite]]); the
+  identity $\widehat{G}[n] = (G^n)^\perp$ of Proof B holds for every abelian group.'
+source:
+  path: lessons/groups/abelian/08-characters.md
+  first: 406
+  last: 419
+source_proof_group:
+- grp.abelian.dual-group.proof-cyclic-factors
+- grp.abelian.dual-group.proof-count-killed-characters
+references:
+- grp.abelian.character-extension
+- grp.abelian.eg-characters-of-c4
+- grp.abelian.false-dual-isomorphic-infinite
+- grp.abelian.finite-structure
+- grp.abelian.isomorphism-criterion

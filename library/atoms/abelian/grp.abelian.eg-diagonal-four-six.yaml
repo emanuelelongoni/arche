@@ -1,0 +1,16 @@
+id: grp.abelian.eg-diagonal-four-six
+kind: example
+cluster: abelian
+status: draft
+body: |-
+  **Example (a diagonal matrix that is not yet in Smith normal form).** The matrix with diagonal entries $4, 6$ is diagonal, but $4$ does not divide $6$. Proof A goes on: add row 2 to row 1, subtract column 1 from column 2, exchange the columns, subtract $2$ times column 1 from column 2, subtract $3$ times row 1 from row 2, and multiply row 2 by $-1$:
+
+  $$\begin{pmatrix} 4 & 0 \\ 0 & 6 \end{pmatrix} \to \begin{pmatrix} 4 & 6 \\ 0 & 6 \end{pmatrix} \to \begin{pmatrix} 4 & 2 \\ 0 & 6 \end{pmatrix} \to \begin{pmatrix} 2 & 4 \\ 6 & 0 \end{pmatrix} \to \begin{pmatrix} 2 & 0 \\ 6 & -12 \end{pmatrix} \to \begin{pmatrix} 2 & 0 \\ 0 & -12 \end{pmatrix} \to \begin{pmatrix} 2 & 0 \\ 0 & 12 \end{pmatrix}.$$
+
+  The first step is Step 3 of Proof A: the entry $6$, not divisible by the corner, is brought into row 1, and the next step leaves the remainder $2 < 4$. So $C_4 \times C_6 \cong C_2 \times C_{12}$, which is the passage from elementary divisors $4, 2, 3$ to invariant factors $2, 12$ in lesson 07 ([[grp.abelian.invariant-factors]]), done by matrices. Both groups have $1$ element of order $1$, $3$ of order $2$, $2$ of order $3$, $4$ of order $4$, $6$ of order $6$ and $8$ of order $12$.
+source:
+  path: lessons/groups/abelian/10-smith-normal-form.md
+  first: 615
+  last: 621
+references:
+- grp.abelian.invariant-factors

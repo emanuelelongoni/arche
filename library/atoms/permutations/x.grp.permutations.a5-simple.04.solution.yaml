@@ -1,0 +1,36 @@
+id: x.grp.permutations.a5-simple.04.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answer.** The missing step: *$g$ is a $3$-cycle, so it is even and lies in $A_5$; since $N$ is normal in $A_5$, $y = g x g^{-1}$ lies in $N$; and since $N$ is a subgroup containing $x$ and $y$, the product $x y$ lies in $N$.*
+
+  Without this step the last line computes an element and gives no reason why it belongs to $N$. Three facts are needed, and each has its own reason:
+
+  1. $g \in A_5$, because a $3$-cycle is an even permutation ([[grp.permutations.sign-of-a-cycle]]). Normality of $N$ in $A_5$ says nothing about conjugates by odd permutations.
+  2. $y \in N$, by the definition of a normal subgroup ([[grp.cosets.normal-subgroup]]).
+  3. $x y \in N$, because a subgroup is closed under products.
+
+  The computation in the last line is right: $(c\,d)$ commutes with $(b\,f)$ and squares to $e$, and $(a\,b)(b\,f)$ sends $f \mapsto b \mapsto a$, $a \mapsto a \mapsto b$, $b \mapsto f \mapsto f$.
+source:
+  path: lessons/groups/permutations/10-a5-simple.md
+  first: 584
+  last: 609
+solves: x.grp.permutations.a5-simple.04
+techniques:
+- atom: tech.commutate-to-shrink-support
+  citation: '[[tech.commutate-to-shrink-support]].'
+references:
+- grp.cosets.normal-subgroup
+- grp.linear.psl-simple
+- grp.permutations.an-simple
+- grp.permutations.commutator-shrinks-support
+- grp.permutations.sign-of-a-cycle
+- tech.commutate-to-shrink-support
+annotations:
+  technique_note:
+  - '[[tech.commutate-to-shrink-support]].'
+  related_uses:
+  - The same membership step, "a conjugate of $x$ times a power of $x$ stays in the normal subgroup",
+    opens [[grp.permutations.commutator-shrinks-support]] and the proofs of [[grp.permutations.an-simple]];
+    with transvections in place of $3$-cycles it opens [[grp.linear.psl-simple]].

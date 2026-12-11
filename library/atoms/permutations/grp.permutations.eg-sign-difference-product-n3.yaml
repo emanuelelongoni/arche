@@ -1,0 +1,23 @@
+id: grp.permutations.eg-sign-difference-product-n3
+kind: example
+cluster: permutations
+status: draft
+body: |-
+  **Example (the difference product for three variables).** For $n = 3$,
+
+  $$\Delta = (x_2 - x_1)(x_3 - x_1)(x_3 - x_2) .$$
+
+  Under $(1\,2)$, which puts $x_2$ for $x_1$ and $x_1$ for $x_2$,
+
+  $$(1\,2) \cdot \Delta = (x_1 - x_2)(x_3 - x_2)(x_3 - x_1) = -\Delta ,$$
+
+  since the first factor is the negative of $x_2 - x_1$ and the other two are the factors $x_3 - x_1$ and $x_3 - x_2$ of $\Delta$ in the other order. Under $(1\,2\,3)$, which puts $x_2$ for $x_1$, $x_3$ for $x_2$ and $x_1$ for $x_3$,
+
+  $$(1\,2\,3) \cdot \Delta = (x_3 - x_2)(x_1 - x_2)(x_1 - x_3) = (x_3 - x_2) \cdot \big(-(x_2 - x_1)\big) \cdot \big(-(x_3 - x_1)\big) = \Delta .$$
+
+  Two factors change sign, matching the two inversions of $(1\,2\,3)$ in the table of $S_3$ above.
+source:
+  path: lessons/groups/permutations/05-sign.md
+  first: 451
+  last: 465
+references: []

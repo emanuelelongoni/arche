@@ -1,0 +1,49 @@
+id: grp.homs.inner-automorphisms.proof-first-isomorphism
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof A of the theorem on inner automorphisms: the first isomorphism theorem.**
+
+  *Idea.* $\operatorname{Inn}(G)$ is by definition the image of the homomorphism $c \colon G \to \operatorname{Aut}(G)$, and the kernel of $c$ is $Z(G)$; the first isomorphism theorem does the rest. Normality is a separate one-line computation: conjugating a conjugation by an automorphism gives a conjugation.
+
+  *1.* By [[grp.homs.conjugation-automorphism]], $c$ is a homomorphism, and $\operatorname{Inn}(G)$ is its image. The image of a homomorphism is a subgroup of the target ([[grp.homs.kernel-image-subgroups]]).
+
+  *2.* Let $f \in \operatorname{Aut}(G)$ and $a, x \in G$. Put $y = f^{-1}(x)$. Since $f$ is a homomorphism,
+  $$(f c_a f^{-1})(x) = f(a y a^{-1}) = f(a)\, f(y)\, f(a^{-1}) = f(a)\, x\, f(a)^{-1} = c_{f(a)}(x),$$
+  using $f(y) = x$ and $f(a^{-1}) = f(a)^{-1}$. So $f c_a f^{-1} = c_{f(a)} \in \operatorname{Inn}(G)$, and hence $f \operatorname{Inn}(G) f^{-1} \subseteq \operatorname{Inn}(G)$ for every automorphism $f$. Applying this to $f^{-1}$ in place of $f$ gives $f^{-1} \operatorname{Inn}(G) f \subseteq \operatorname{Inn}(G)$, that is $\operatorname{Inn}(G) \subseteq f \operatorname{Inn}(G) f^{-1}$. So $f \operatorname{Inn}(G) f^{-1} = \operatorname{Inn}(G)$ and $\operatorname{Inn}(G)$ is normal in $\operatorname{Aut}(G)$ ([[grp.cosets.normal-subgroup]]).
+
+  *3.* Regard $c$ as a map from $G$ onto its image $\operatorname{Inn}(G)$. It is a surjective homomorphism, and its kernel is $Z(G)$ by part 3 of [[grp.homs.conjugation-automorphism]]. By the first isomorphism theorem ([[grp.homs.first-isomorphism]]), the rule $g Z(G) \mapsto c_g$ is a well-defined isomorphism from $G / Z(G)$ onto $\operatorname{Inn}(G)$. For finite $G$, Lagrange's theorem ([[grp.cosets.lagrange]]) gives $|G/Z(G)| = |G| / |Z(G)|$. If $Z(G)$ is trivial, $c$ is injective and so is an isomorphism from $G$ onto $\operatorname{Inn}(G)$. $\blacksquare$
+source:
+  path: lessons/groups/homomorphisms/09-automorphisms.md
+  first: 246
+  last: 261
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.homs.conjugation-automorphism]], [[grp.homs.kernel-image-subgroups]], [[grp.cosets.normal-subgroup]],
+    [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.homs.conjugation-automorphism]], [[grp.homs.kernel-image-subgroups]], [[grp.cosets.normal-subgroup]],
+    [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
+- atom: grp.homs.conjugation-automorphism
+  citation: '[[grp.homs.conjugation-automorphism]], [[grp.homs.kernel-image-subgroups]], [[grp.cosets.normal-subgroup]],
+    [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.homs.conjugation-automorphism]], [[grp.homs.kernel-image-subgroups]], [[grp.cosets.normal-subgroup]],
+    [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
+- atom: grp.homs.kernel-image-subgroups
+  citation: '[[grp.homs.conjugation-automorphism]], [[grp.homs.kernel-image-subgroups]], [[grp.cosets.normal-subgroup]],
+    [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
+legacy_target: grp.homs.inner-automorphisms
+references:
+- grp.cosets.lagrange
+- grp.cosets.normal-subgroup
+- grp.homs.conjugation-automorphism
+- grp.homs.first-isomorphism
+- grp.homs.kernel-image-subgroups
+annotations:
+  uses_note:
+  - '[[grp.homs.conjugation-automorphism]], [[grp.homs.kernel-image-subgroups]], [[grp.cosets.normal-subgroup]],
+    [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
+  packaging:
+  - Direct.

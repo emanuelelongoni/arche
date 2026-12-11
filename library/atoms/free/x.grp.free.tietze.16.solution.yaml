@@ -1,0 +1,60 @@
+id: x.grp.free.tietze.16.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  (a) By statement 3 of [[grp.free.homs-out-of-a-presentation]] the largest abelian quotient is $A = \langle a, b \mid a^mb^{-n},\ aba^{-1}b^{-1} \rangle$. Write $m = dm'$, $n = dn'$; then $\gcd(m', n') = 1$, and there are integers $u, v$ with $um' + vn' = 1$. Let $C_d = \langle x \rangle$ with $\lvert x \rvert = d$, and write the elements of $C_d \times \mathbb{Z}$ as pairs $(x^i, k)$.
+
+  *From $A$.* Send $a \mapsto (x^u, n')$ and $b \mapsto (x^{-v}, m')$. The target is abelian, so the commutator has value $e$. The relator $a^mb^{-n}$ has the value $(x^{um + vn},\ mn' - nm')$. Now $um + vn = d(um' + vn') = d$, so $x^{um+vn} = x^d = e$; and $mn' - nm' = dm'n' - dn'm' = 0$. By [[grp.free.von-dyck]] there is a homomorphism $f \colon A \to C_d \times \mathbb{Z}$ with these values.
+
+  *To $A$.* In $A$ put $c = \bar a^{m'}\bar b^{-n'}$ and $t = \bar a^{v}\bar b^{u}$. Since $A$ is abelian, $c^d = \bar a^{m}\bar b^{-n} = e$. So $g(x^i, k) = c^i t^k$ is well defined, and it is a homomorphism $C_d \times \mathbb{Z} \to A$ because $A$ is abelian.
+
+  *The composites.* In $C_d \times \mathbb{Z}$:
+
+  $$f(c) = (x^{um' + vn'},\ n'm' - m'n') = (x, 0), \qquad f(t) = (x^{uv - vu},\ vn' + um') = (e, 1) ,$$
+
+  so $f \circ g$ fixes $(x, 0)$ and $(e, 1)$, which generate. In $A$, using commutativity:
+
+  $$g(f(\bar a)) = c^u t^{n'} = \bar a^{um' + vn'}\,\bar b^{-un' + un'} = \bar a, \qquad g(f(\bar b)) = c^{-v} t^{m'} = \bar a^{-vm' + vm'}\,\bar b^{vn' + um'} = \bar b .$$
+
+  So $g \circ f$ fixes the generators of $A$. Both composites are identity maps and $A \cong C_d \times \mathbb{Z}$.
+
+  (b) In the symmetric group on $\lbrace 1, \dots, m + n - 1 \rbrace$ let $\alpha = (1\,2\,\dots\,m)$ and $\beta = (m\ \ m{+}1\ \dots\ m{+}n{-}1)$, cycles of lengths $m$ and $n$ sharing the one point $m$. Then $\alpha^m = e = \beta^n$, so $a \mapsto \alpha$, $b \mapsto \beta$ satisfies the relator and defines a homomorphism from $G$. Compose right to left: $\alpha\beta$ sends $m \mapsto m + 1 \mapsto m + 1$ (as $n \ge 2$, $\beta(m) = m+1$, which $\alpha$ fixes), and $\beta\alpha$ sends $m \mapsto 1 \mapsto 1$ (as $m \ge 2$, $\alpha(m) = 1 \ne m$, which $\beta$ fixes). So $\alpha\beta \ne \beta\alpha$: the images of $\bar a$ and $\bar b$ do not commute, and neither do $\bar a$ and $\bar b$.
+
+  (c) $C_d \times \mathbb{Z}$ is infinite cyclic exactly when $d = 1$: for $d > 1$ it has the element $(x, 0)$ of order $d$, and $\mathbb{Z}$ has no element of finite order other than $0$. So the answer is: exactly when $m$ and $n$ are coprime. Together with (b): for coprime $m, n \ge 2$ the group $G$ has largest abelian quotient $\mathbb{Z}$ and is not cyclic. The case $(m, n) = (2, 3)$ is the group $T$, and there $f$ can be taken as $\bar a \mapsto 3$, $\bar b \mapsto 2$.
+source:
+  path: lessons/groups/free/10-tietze.md
+  first: 1007
+  last: 1042
+solves: x.grp.free.tietze.16
+techniques:
+- atom: tech.abelianise
+  citation: '[[tech.abelianise]], [[tech.mutually-inverse-homs]], [[tech.define-on-generators-and-check-relations]]
+    in (a); [[tech.detect-in-a-concrete-model]] in (b).'
+- atom: tech.define-on-generators-and-check-relations
+  citation: '[[tech.abelianise]], [[tech.mutually-inverse-homs]], [[tech.define-on-generators-and-check-relations]]
+    in (a); [[tech.detect-in-a-concrete-model]] in (b).'
+- atom: tech.detect-in-a-concrete-model
+  citation: '[[tech.abelianise]], [[tech.mutually-inverse-homs]], [[tech.define-on-generators-and-check-relations]]
+    in (a); [[tech.detect-in-a-concrete-model]] in (b).'
+- atom: tech.mutually-inverse-homs
+  citation: '[[tech.abelianise]], [[tech.mutually-inverse-homs]], [[tech.define-on-generators-and-check-relations]]
+    in (a); [[tech.detect-in-a-concrete-model]] in (b).'
+references:
+- grp.abelian.smith-normal-form
+- grp.free.false-abelianisation-z-means-infinite-cyclic
+- grp.free.homs-out-of-a-presentation
+- grp.free.von-dyck
+- tech.abelianise
+- tech.define-on-generators-and-check-relations
+- tech.detect-in-a-concrete-model
+- tech.mutually-inverse-homs
+- x.grp.free.tietze.03
+annotations:
+  technique_note:
+  - '[[tech.abelianise]], [[tech.mutually-inverse-homs]], [[tech.define-on-generators-and-check-relations]]
+    in (a); [[tech.detect-in-a-concrete-model]] in (b).'
+  related_uses:
+  - '[[grp.abelian.smith-normal-form]] reduces the one-row matrix $(m, -n)$ to $(d, 0)$ by the same change
+    of generators; [[grp.free.false-abelianisation-z-means-infinite-cyclic]]; [[x.grp.free.tietze.03]]
+    is the case $(2, 3)$ done by moves.'

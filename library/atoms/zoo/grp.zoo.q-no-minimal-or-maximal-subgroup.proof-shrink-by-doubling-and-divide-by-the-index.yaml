@@ -1,0 +1,35 @@
+id: grp.zoo.q-no-minimal-or-maximal-subgroup.proof-shrink-by-doubling-and-divide-by-the-index
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof of [[grp.zoo.q-no-minimal-or-maximal-subgroup]] (double a generator; divide by the index).**
+
+  *Idea.* Downwards, a cyclic subgroup $\langle x \rangle$ contains the smaller $\langle 2x \rangle$. Upwards, a maximal subgroup would have a quotient of prime order $p$, and no such quotient exists because every rational is $p$ times a rational.
+
+  *Part 1.* Take $x \ne 0$ in $S$. Then $\lbrace 0 \rbrace \ne \langle 2x \rangle \le \langle x \rangle \le S$. If $x \in \langle 2x \rangle$, then $x = 2kx$ for an integer $k$, so $(2k - 1)x = 0$; a product of non-zero rationals is non-zero, so $2k = 1$, which is impossible. Hence $\langle 2x \rangle$ is a non-zero subgroup properly contained in $S$. (It is the cyclic group $\langle x \rangle$ that is doubled, not $S$: see [[grp.zoo.false-doubling-always-shrinks]].)
+
+  *Part 2.* Suppose $H$ is a maximal proper subgroup. As $\mathbb{Q}$ is abelian, $H$ is normal, and by the correspondence theorem ([[grp.homs.correspondence]]) the quotient $K = \mathbb{Q}/H$ is a non-zero group whose only subgroups are $\lbrace 0 \rbrace$ and $K$. Take $y \ne 0$ in $K$; then $\langle y \rangle = K$, so $K$ is cyclic. If $y$ had infinite order, $\langle 2y \rangle$ would be a non-zero proper subgroup. So $y$ has finite order $n > 1$; and if $n = dd'$ with $1 < d < n$, then $\langle dy \rangle$ has order $d'$ and would be a non-zero proper subgroup. So $n$ is a prime $p$, and $pk = 0$ for all $k \in K$. In $\mathbb{Q}$ this says $px \in H$ for every rational $x$. But every rational $w$ is $p \cdot (w/p)$, so $\mathbb{Q} \subseteq H$, against $H \ne \mathbb{Q}$. $\blacksquare$
+source:
+  path: lessons/groups/zoo/14-rationals-and-pruefer-groups.md
+  first: 312
+  last: 324
+cited_uses:
+- atom: grp.cosets.quotient-group
+  citation: '[[grp.homs.correspondence]], [[grp.cosets.quotient-group]]. Exercise 16 gives a second argument
+    for Part 2 that names a subgroup strictly between $H$ and $\mathbb{Q}$.'
+- atom: grp.homs.correspondence
+  citation: '[[grp.homs.correspondence]], [[grp.cosets.quotient-group]]. Exercise 16 gives a second argument
+    for Part 2 that names a subgroup strictly between $H$ and $\mathbb{Q}$.'
+legacy_target: grp.zoo.q-no-minimal-or-maximal-subgroup
+references:
+- grp.cosets.quotient-group
+- grp.homs.correspondence
+- grp.zoo.false-doubling-always-shrinks
+- grp.zoo.q-no-minimal-or-maximal-subgroup
+annotations:
+  uses_note:
+  - '[[grp.homs.correspondence]], [[grp.cosets.quotient-group]]. Exercise 16 gives a second argument for
+    Part 2 that names a subgroup strictly between $H$ and $\mathbb{Q}$.'
+  packaging:
+  - Part 1 direct; Part 2 by contradiction.

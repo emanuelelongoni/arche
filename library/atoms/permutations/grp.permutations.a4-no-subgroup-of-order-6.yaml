@@ -1,0 +1,21 @@
+id: grp.permutations.a4-no-subgroup-of-order-6
+kind: statement
+cluster: permutations
+status: draft
+body: '**Theorem ($A_4$ has no subgroup of order $6$).** $A_4$ has order $12$, and no subgroup of $A_4$
+  has order $6$. Equivalently, $A_4$ has no subgroup of index $2$. So the converse of Lagrange''s theorem
+  is false: a divisor of the order of a finite group need not be the order of a subgroup.'
+source:
+  path: lessons/groups/permutations/09-s4-and-a4.md
+  first: 212
+  last: 214
+references: []
+relations:
+- relation: illuminates
+  target: grp.order.modular-chain-lengths
+  reason: Because A_4 has no subgroup of order 6, {e} < <(1 2 3)> < A_4 is a maximal chain of length 2
+    beside {e} < <(1 2)(3 4)> < V < A_4 of length 3, so Sub(A_4) is not modular.
+- relation: contrasts-with
+  target: grp.actions.cauchy
+  reason: Every prime divisor of the order of a finite group is the order of an element, and so of a subgroup;
+    the composite divisor 6 of 12 is not the order of any subgroup of A_4.

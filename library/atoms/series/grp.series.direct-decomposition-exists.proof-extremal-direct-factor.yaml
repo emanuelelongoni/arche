@@ -1,0 +1,43 @@
+id: grp.series.direct-decomposition-exists.proof-extremal-direct-factor
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof B of the existence theorem: a smallest bad direct factor, or a largest good one.**
+
+  *Idea.* Use each chain condition in its form with minimal or maximal members. Under Min-n, a smallest direct factor without a Remak decomposition cannot exist. Under Max-n, a largest direct factor with one must be all of $G$.
+
+  Good and bad are as in Proof A, and Steps 1 and 2 of Proof A are used. Every direct factor of $G$ is a normal subgroup of $G$, so Min-n gives a minimal member, and Max-n a maximal member, of any non-empty set of direct factors of $G$ ([[grp.series.chain-conditions]], form (b)).
+
+  *With Min-n.* Suppose $G$ is bad. The set of bad direct factors of $G$ contains $G$, so it has a minimal member $M$. By Step 2, $M = A \times B$ with $A$ bad and $B \ne 1$. By part 1 of [[grp.series.direct-factors-compose]], $A$ is a direct factor of $G$. And $A < M$, since $A = M$ would give $B = B \cap A = 1$. So $A$ is a bad direct factor of $G$ strictly inside $M$, against the choice of $M$. Hence $G$ is good.
+
+  *With Max-n.* First a claim.
+
+  *Claim: every direct factor $L \ne 1$ of $G$ has an indecomposable direct factor.* The set of direct factors $K$ of $L$ with $K \ne L$ contains $1$. Its members are direct factors of $G$ (part 1 of [[grp.series.direct-factors-compose]]), so it has a maximal member $K$. Write $L = M \times K$; then $M \ne 1$ because $K \ne L$. If $M$ were decomposable, say $M = A \times B$ with $A \ne 1$, $B \ne 1$, then $L = B \times AK$ by the same part 1 (with $A$ and $B$ exchanged). So $AK$ is a direct factor of $L$. It is not $L$, because $B \ne 1$ and $B \cap AK = 1$. And it properly contains $K$, because $A \ne 1$ and $A \cap K \le M \cap K = 1$. This contradicts the maximality of $K$. So $M$ is an indecomposable direct factor of $L$.
+
+  Now the set of good direct factors of $G$ contains $1$, so it has a maximal member $N$. Write $G = L \times N$. Suppose $L \ne 1$. By the claim $L = M \times K$ with $M$ indecomposable. By part 1 of [[grp.series.direct-factors-compose]], $G = K \times MN$, so $MN$ is a direct factor of $G$. Since $M$ and $N$ are normal in $G$ and $M \cap N \le L \cap N = 1$, $MN = M \times N$, which is good by Step 1. And $MN$ properly contains $N$, because $M \ne 1$ and $M \cap N = 1$. This contradicts the maximality of $N$. So $L = 1$ and $G = N$ is good. $\blacksquare$
+source:
+  path: lessons/groups/series/11-indecomposable-groups.md
+  first: 349
+  last: 368
+cited_uses:
+- atom: grp.order.acc-iff-maximal-condition
+  citation: '[[grp.series.direct-factors-compose]]; [[grp.series.chain-conditions]] in form (b), which
+    rests on [[grp.order.acc-iff-maximal-condition]]; Steps 1 and 2 of Proof A.'
+- atom: grp.series.chain-conditions
+  citation: '[[grp.series.direct-factors-compose]]; [[grp.series.chain-conditions]] in form (b), which
+    rests on [[grp.order.acc-iff-maximal-condition]]; Steps 1 and 2 of Proof A.'
+- atom: grp.series.direct-factors-compose
+  citation: '[[grp.series.direct-factors-compose]]; [[grp.series.chain-conditions]] in form (b), which
+    rests on [[grp.order.acc-iff-maximal-condition]]; Steps 1 and 2 of Proof A.'
+legacy_target: grp.series.direct-decomposition-exists
+references:
+- grp.order.acc-iff-maximal-condition
+- grp.series.chain-conditions
+- grp.series.direct-factors-compose
+annotations:
+  uses_note:
+  - '[[grp.series.direct-factors-compose]]; [[grp.series.chain-conditions]] in form (b), which rests on
+    [[grp.order.acc-iff-maximal-condition]]; Steps 1 and 2 of Proof A.'
+  packaging:
+  - Contradiction with an extremal choice, once for each chain condition.

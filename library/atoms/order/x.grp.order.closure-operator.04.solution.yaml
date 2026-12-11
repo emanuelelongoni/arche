@@ -1,0 +1,42 @@
+id: x.grp.order.closure-operator.04.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** (a) $\lbrace (1\,2), (1\,3), (2\,3) \rbrace = (1\,2) A_3$. (b) $3 + 4\mathbb{Z}$. (c) $\lbrace 1, 2, 3 \rbrace$, $\lbrace 4, 5 \rbrace$, $\lbrace 6 \rbrace$; $14$ pairs. (d) All nine pairs; and $\lbrace (1, 2), (2, 3), (1, 3) \rbrace$.
+
+  (a) By [[grp.order.eg-cosets-with-the-empty-set]], with $g = (1\,2)$ the answer is $g \langle g^{-1} A \rangle$. Here $g^{-1}A = \lbrace e, (1\,2)(1\,3) \rbrace = \lbrace e, (1\,3\,2) \rbrace$, which generates $A_3$. So the answer is $(1\,2)A_3 = \lbrace (1\,2), (1\,2)(1\,2\,3), (1\,2)(1\,3\,2) \rbrace = \lbrace (1\,2), (2\,3), (1\,3) \rbrace$.
+
+  (b) With $g = 3$: $\langle 0, 4, 12 \rangle = 4\mathbb{Z}$, so the answer is $3 + 4\mathbb{Z}$.
+
+  (c) Two elements are related exactly when a zigzag of given pairs joins them ([[grp.order.generated-equivalence]]). $1, 2, 3$ are joined by $1$–$2$–$3$, and $4, 5$ by one step; $6$ meets no pair. The relation has $3^2 + 2^2 + 1^2 = 14$ pairs.
+
+  (d) The transitive relations are the closed sets of the rules $(\lbrace (x, y), (y, z) \rbrace, (x, z))$. For the first relation, the first stage adds $(1, 3)$ from $(1, 2), (2, 3)$, then $(2, 1)$ and $(3, 2)$ in the same way; the second stage adds $(1, 1)$ from $(1, 2), (2, 1)$, and $(2, 2)$ and $(3, 3)$ likewise. All nine pairs are present, and the set of all pairs is transitive. For the second, the first stage adds only $(1, 3)$, and $\lbrace (1, 2), (2, 3), (1, 3) \rbrace$ is transitive: the only chained pairs are $(1, 2), (2, 3)$. Note the transitive closure need not be reflexive; in the first relation it is, because $1$ leads back to itself.
+source:
+  path: lessons/groups/order/10-closure-operator.md
+  first: 646
+  last: 667
+solves: x.grp.order.closure-operator.04
+techniques:
+- atom: tech.define-the-smallest-such-object
+  citation: '[[tech.define-the-smallest-such-object]]: (a) and (b) find the least coset by asking which
+    subgroups $H$ make $gH$ contain the set. [[tech.generate-from-above-and-from-below]]: (c) and (d)
+    build the closure from the given pairs.'
+- atom: tech.generate-from-above-and-from-below
+  citation: '[[tech.define-the-smallest-such-object]]: (a) and (b) find the least coset by asking which
+    subgroups $H$ make $gH$ contain the set. [[tech.generate-from-above-and-from-below]]: (c) and (d)
+    build the closure from the given pairs.'
+references:
+- grp.order.eg-cosets-with-the-empty-set
+- grp.order.eg-normal-closures
+- grp.order.generated-equivalence
+- grp.order.generated-equivalence.proof-zigzags-from-below
+- tech.define-the-smallest-such-object
+- tech.generate-from-above-and-from-below
+annotations:
+  technique_note:
+  - '[[tech.define-the-smallest-such-object]]: (a) and (b) find the least coset by asking which subgroups
+    $H$ make $gH$ contain the set. [[tech.generate-from-above-and-from-below]]: (c) and (d) build the
+    closure from the given pairs.'
+  related_uses:
+  - '[[grp.order.generated-equivalence.proof-zigzags-from-below]]; [[grp.order.eg-normal-closures]].'

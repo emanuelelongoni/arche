@@ -1,0 +1,24 @@
+id: grp.classification.eg-four-groups-of-order-30
+kind: example
+cluster: classification
+status: draft
+body: |-
+  **Example (the four groups of order 30 side by side).** In each group let $a$ generate the subgroup of order $15$ and let $b$ be an involution, so that $b a b^{-1} = a^t$.
+
+  | Group | $t$ | Order of centre | Involutions | Conjugacy classes | Elements of order $6$ | Elements of order $10$ | Elements of order $30$ |
+  |---|---|---|---|---|---|---|---|
+  | $C_{30}$ | $1$ | $30$ | $1$ | $30$ | $2$ | $4$ | $8$ |
+  | $D_{15}$ | $14$ | $1$ | $15$ | $9$ | $0$ | $0$ | $0$ |
+  | $C_5 \times S_3$ | $11$ | $5$ | $3$ | $15$ | $0$ | $12$ | $0$ |
+  | $C_3 \times D_5$ | $4$ | $3$ | $5$ | $12$ | $10$ | $0$ | $0$ |
+
+  Every one of the four has exactly $2$ elements of order $3$, $4$ of order $5$ and $8$ of order $15$: these lie in the cyclic subgroup of order $15$, which has $\varphi(3) = 2$, $\varphi(5) = 4$ and $\varphi(15) = 8$ elements of these orders, and every element of odd order lies in it ([[grp.classification.twice-odd-index-two]]). The remaining elements are the $15$ products $a^i b$. Such an element has order $2$, $6$, $10$ or $30$, according as $(a^i b)^2 = a^{i(1+t)}$ is $e$, of order $3$, of order $5$, or of order $15$.
+
+  $C_{30}$ is abelian, so its centre is the whole group. In the three non-abelian groups the centre is the part of $\langle a \rangle$ fixed by $b$: nothing but $e$ for $D_{15}$, the subgroup $\langle a^3 \rangle$ of order $5$ for $C_5 \times S_3$, the subgroup $\langle a^5 \rangle$ of order $3$ for $C_3 \times D_5$. The number of involutions is $15$ divided by the order of the centre in the three non-abelian groups, as part 4 of [[grp.classification.twice-odd-with-cyclic-half]] gives ($m_1 m_2 = 15$). The classes: $D_{15}$ has the identity, seven classes of two rotations $r^{\pm i}$, and one class of $15$ reflections. In a direct product $(g, h)(x, y)(g, h)^{-1} = (g x g^{-1}, h y h^{-1})$, so $(x, y)$ and $(x', y')$ are conjugate exactly when $x$ is conjugate to $x'$ and $y$ to $y'$, and the classes of the product are the products of a class of each factor. So $C_5 \times S_3$ has $5 \cdot 3$ classes ($C_5$, being abelian, has $5$ and $S_3$ has $3$: the identity, the two $3$-cycles, the three transpositions) and $C_3 \times D_5$ has $3 \cdot 4$ ($D_5$ has $4$: the identity, two classes of two rotations, the five reflections).
+source:
+  path: lessons/groups/classification/09-order-30.md
+  first: 294
+  last: 307
+references:
+- grp.classification.twice-odd-index-two
+- grp.classification.twice-odd-with-cyclic-half

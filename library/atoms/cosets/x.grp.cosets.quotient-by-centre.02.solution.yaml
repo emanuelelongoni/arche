@@ -1,0 +1,33 @@
+id: x.grp.cosets.quotient-by-centre.02.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** (a) False. (b) True. (c) True. (d) False. (e) True.
+
+  (a) A cyclic $G/Z(G)$ is trivial by [[grp.cosets.quotient-by-centre-cyclic]], so it never has order $4$.
+
+  (b) $G = D_4$ (the pair).
+
+  (c) $G = S_3$: its centre is trivial, so $S_3 / Z(S_3)$ is isomorphic to $S_3$ by $g Z(S_3) \mapsto g$.
+
+  (d) $G = C_4 = \lbrace 0, 1, 2, 3 \rbrace$ under addition mod $4$ and $N = \lbrace 0, 2 \rbrace$. $G$ is abelian, so $Z(G) = G \ne N$, and $G/N$ has order $2$, so it is cyclic. [[grp.cosets.cyclic-over-central]] concludes only that $G$ is abelian, which makes $Z(G)$ the whole group, possibly larger than $N$.
+
+  (e) This is [[grp.cosets.quotient-by-centre-cyclic]].
+source:
+  path: lessons/groups/cosets/13-quotient-by-centre.md
+  first: 437
+  last: 466
+solves: x.grp.cosets.quotient-by-centre.02
+techniques:
+- atom: tech.rule-out-cyclic-central-quotient
+  citation: '[[tech.rule-out-cyclic-central-quotient]], in (a) and (e).'
+references:
+- grp.cosets.cyclic-over-central
+- grp.cosets.quotient-by-centre-cyclic
+- tech.rule-out-cyclic-central-quotient
+annotations:
+  technique_note:
+  - '[[tech.rule-out-cyclic-central-quotient]], in (a) and (e).'
+  related_uses:
+  - Exercise 21 settles, for every group of order at most $8$, whether it occurs as $G/Z(G)$.

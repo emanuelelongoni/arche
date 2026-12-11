@@ -1,0 +1,15 @@
+id: grp.order.false-complemented-means-squarefree-cyclic.witness
+kind: witness
+cluster: order
+status: draft
+body: |-
+  $V_4 = \lbrace e, a, b, ab \rbrace$. The complement of $\lbrace e \rbrace$ is $V_4$ and the reverse; each subgroup of order $2$ meets each of the other two in $\lbrace e \rbrace$ and joins it to $V_4$, so it has two complements. $V_4$ is not cyclic. It is the smallest witness: a group of order $1$, $2$ or $3$ is trivial or cyclic of prime order, hence cyclic of squarefree order, and the other group of order $4$, $C_4$, has a subgroup of order $2$ with no complement (the only subgroup whose intersection with it is $\lbrace e \rbrace$ is $\lbrace e \rbrace$ itself, and its join with that is not $C_4$). $S_3$ is another witness: its four non-trivial proper subgroups pairwise meet in $\lbrace e \rbrace$ and join to $S_3$.
+
+  *Where the argument fails.* A lattice of subsets is complemented and distributive. Proof A of [[grp.order.boolean-subgroup-lattice]] uses distributivity to get a cyclic group; complements alone do not give it, and in $V_4$ the complement of a subgroup of order $2$ is not even unique, which cannot happen in a distributive lattice.
+source:
+  path: lessons/groups/order/13-mixed-sheet.md
+  first: 332
+  last: 340
+refutes: grp.order.false-complemented-means-squarefree-cyclic
+references:
+- grp.order.boolean-subgroup-lattice

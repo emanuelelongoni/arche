@@ -1,0 +1,43 @@
+id: x.grp.nilpotent.frattini-subgroup.04.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  (a) *Every maximal subgroup contains $pG$ for some prime $p$.* Let $M$ be a maximal subgroup. By the correspondence theorem ([[grp.homs.correspondence]]) the group $G/M$ has no subgroups other than itself and the trivial one, and it is not trivial. Take $y \ne 0$ in it; then $\langle y \rangle = G/M$, so $G/M$ is cyclic. An infinite cyclic group has proper non-trivial subgroups, and a cyclic group of order $n$ has one for each divisor of $n$ other than $1$ and $n$ ([[grp.zoo.cn-subgroup-lattice]]). So $G/M$ has prime order $p$. Then $p$ times any element of $G/M$ is $0$, that is, $pG \le M$.
+
+  *$\bigcap_p pG \le \Phi(G)$.* If $G$ has no maximal subgroup, $\Phi(G) = G$. Otherwise each maximal subgroup contains some $pG$, hence contains $\bigcap_p pG$, and so does their intersection.
+
+  *$\Phi(G) \le pG$ for every prime $p$.* Let $x \notin pG$; we find a maximal subgroup that does not contain $x$. The quotient $V = G/pG$ is an abelian group in which $p$ times every element is $0$, so it is a vector space over $\mathbb{F}_p$ and its subgroups are its subspaces ([[grp.pgroups.elementary-abelian]]). The vector $v = x + pG$ is not $0$. Every vector space has a basis containing any given non-zero vector (for a space of infinite dimension this is a consequence of Zorn's lemma, and it is taken as known from linear algebra). Choose a basis $B$ of $V$ containing $v$, and let $W$ be the span of $B \setminus \lbrace v \rbrace$. Every vector is uniquely $w + cv$ with $w \in W$ and $c \in \mathbb{F}_p$, so $W$ has exactly $p$ cosets in $V$, and $v \notin W$. A subgroup of prime index is maximal, because the index of a subgroup strictly between would be a divisor of $p$ other than $1$ and $p$ ([[grp.cosets.index-multiplicative]]). The preimage $M$ of $W$ in $G$ is therefore a maximal subgroup of $G$ (correspondence theorem again), and $x \notin M$ because $v \notin W$. So $x \notin \Phi(G)$.
+
+  Together: $\Phi(G) \le \bigcap_p pG \le \Phi(G)$.
+
+  (b) $\Phi(\mathbb{Z}) = \bigcap_p p\mathbb{Z} = \lbrace 0 \rbrace$, since a non-zero integer is divisible by only finitely many primes. $\Phi(\mathbb{Q}) = \mathbb{Q}$, since $p\mathbb{Q} = \mathbb{Q}$ for every $p$: each rational $q$ is $p \cdot (q/p)$. In $\mathbb{Z}/n$, if $p$ does not divide $n$ then multiplication by $p$ is a bijection and $p(\mathbb{Z}/n)$ is the whole group; if $p$ divides $n$ then $p(\mathbb{Z}/n) = \langle p \rangle$. So $\Phi(\mathbb{Z}/n)$ is the intersection of the $\langle p \rangle$ over the primes dividing $n$, which is $\langle \operatorname{rad}(n) \rangle$. All three agree with the examples. $\blacksquare$
+source:
+  path: lessons/groups/nilpotent/09-frattini-subgroup.md
+  first: 583
+  last: 607
+solves: x.grp.nilpotent.frattini-subgroup.04
+techniques:
+- atom: tech.do-linear-algebra-over-fp
+  citation: '[[tech.do-linear-algebra-over-fp]], [[tech.lift-from-a-quotient]].'
+- atom: tech.lift-from-a-quotient
+  citation: '[[tech.do-linear-algebra-over-fp]], [[tech.lift-from-a-quotient]].'
+references:
+- grp.abelian.divisible-group
+- grp.cosets.index-multiplicative
+- grp.homs.correspondence
+- grp.order.abelian-maximal-subgroup-criterion
+- grp.pgroups.elementary-abelian
+- grp.pgroups.maximal-subgroup-count
+- grp.zoo.cn-subgroup-lattice
+- tech.do-linear-algebra-over-fp
+- tech.lift-from-a-quotient
+annotations:
+  technique_note:
+  - '[[tech.do-linear-algebra-over-fp]], [[tech.lift-from-a-quotient]].'
+  related_uses:
+  - The criterion that an abelian group has a maximal subgroup exactly when $pG \ne G$ for some prime
+    $p$ is [[grp.order.abelian-maximal-subgroup-criterion]]. For a finite $p$-group, abelian or not, the
+    same hyperplane argument in $G/\Phi(G)$ counts the maximal subgroups ([[grp.pgroups.maximal-subgroup-count]]).
+    A group with $pG = G$ for all $p$ is called divisible ([[grp.abelian.divisible-group]]); by (a) those
+    are the abelian groups with $\Phi(G) = G$.

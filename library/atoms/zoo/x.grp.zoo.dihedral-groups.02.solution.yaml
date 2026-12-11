@@ -1,0 +1,27 @@
+id: x.grp.zoo.dihedral-groups.02.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** $\rho = (1\,2\,3\,4\,5\,6\,7\,8)$; $\sigma = (2\,8)(3\,7)(4\,6)$, fixing vertices $1$ and $5$ and exchanging the ends of no edge; $\sigma\rho = (1\,8)(2\,7)(3\,6)(4\,5)$, fixing no vertex and exchanging the ends of the edges $\lbrace 1, 8 \rbrace$ and $\lbrace 4, 5 \rbrace$; $\rho\sigma = (1\,2)(3\,8)(4\,7)(5\,6)$, fixing no vertex and exchanging the ends of the edges $\lbrace 1, 2 \rbrace$ and $\lbrace 5, 6 \rbrace$.
+
+  $\rho$ and $\sigma$ are the case $n = 8$ of statement 3 of [[grp.zoo.dn-vertex-labelling]]: $\sigma$ sends $j \mapsto 10 - j$ for $2 \le j \le 8$. For the products, compose right to left. $\sigma\rho$ sends $j \mapsto j + 1 \mapsto 10 - (j + 1) = 9 - j$ for $1 \le j \le 7$, and $8 \mapsto 1 \mapsto 1$; so it is $j \mapsto 9 - j$ throughout. $\rho\sigma$ sends $1 \mapsto 1 \mapsto 2$ and $j \mapsto 10 - j \mapsto 11 - j$ for $3 \le j \le 8$, and $2 \mapsto 8 \mapsto 1$; so it is $j \mapsto 3 - j$ modulo $8$. An edge joins two consecutive numbers (or $8$ and $1$), and its ends are exchanged when the two numbers form one of the transpositions.
+
+  The axis of $\sigma$ passes through two opposite vertices, and the axes of $\sigma\rho$ and $\rho\sigma = \sigma\rho^7$ through the midpoints of two opposite edges, as [[grp.zoo.dn-axis-convention]] says for $n$ even and $k$ odd.
+source:
+  path: lessons/groups/zoo/04-dihedral-groups.md
+  first: 555
+  last: 572
+solves: x.grp.zoo.dihedral-groups.02
+techniques: []
+references:
+- grp.permutations.cycle-decomposition
+- grp.zoo.d4
+- grp.zoo.dn-axis-convention
+- grp.zoo.dn-vertex-labelling
+annotations:
+  technique_note:
+  - None from the registry. The cycle forms are computed from the definitions by composing two maps.
+  related_uses:
+  - The same computation for the square is the starting point of [[grp.zoo.d4]]; composing permutations
+    right to left is set up in [[grp.permutations.cycle-decomposition]].

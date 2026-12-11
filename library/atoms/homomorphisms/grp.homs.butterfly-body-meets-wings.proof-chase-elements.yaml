@@ -1,0 +1,27 @@
+id: grp.homs.butterfly-body-meets-wings.proof-chase-elements
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof B of the lemma: chase one element.**
+
+  *Idea.* An element of $C$ that is a product $ay$ with $a \in A_0$ and $y \in A \cap B_0$ forces $a$ into $B$, because $a = xy^{-1}$ and both $x$ and $y$ lie in $B$.
+
+  *Part 1.* Let $g \in L$, say $g = ax$ with $a \in A_0$ and $x \in C$. Then $g = x(x^{-1}ax)$, and $x^{-1}ax \in A_0 \subseteq L_0$ because $x \in A$ and $A_0 \trianglelefteq A$. So $L \subseteq CL_0$. Conversely $C \subseteq L$ and $L_0 \subseteq L$, and $L$ is a subgroup ([[grp.homs.butterfly-normality]], part 3), so $CL_0 \subseteq L$. Thus $L = CL_0$. Taking inverses, and using that a subgroup is the set of inverses of its own elements and that the inverses of the elements of $XY$ form the set $Y^{-1}X^{-1}$: $\ L = L^{-1} = (CL_0)^{-1} = L_0^{-1}C^{-1} = L_0 C$. The right wing is the mirror case.
+
+  *Part 2.* $K \subseteq C$ by part 2 of the normality theorem, and $K \subseteq L_0$ by its part 3; so $K \subseteq C \cap L_0$. Conversely let $x \in C \cap L_0$, and write $x = ay$ with $a \in A_0$ and $y \in A \cap B_0$. Then $a = xy^{-1}$. Here $x \in B$, because $x \in C$; and $y \in B_0 \subseteq B$. So $a \in B$, and $a \in A_0 \cap B$. Hence $x = ay \in (A_0 \cap B)(A \cap B_0) = K$. So $C \cap L_0 = K$. For the right wing, an element $x = by$ of $C \cap R_0$ with $b \in B_0$ and $y \in A_0 \cap B$ has $b = xy^{-1} \in A$, since $x \in A$ and $y \in A_0 \subseteq A$; so $b \in A \cap B_0$ and $x \in (A \cap B_0)(A_0 \cap B) = K$. With $K \subseteq R_0$ from part 4 of the normality theorem, $C \cap R_0 = K$. $\blacksquare$
+source:
+  path: lessons/groups/homomorphisms/08-butterfly.md
+  first: 291
+  last: 304
+cited_uses:
+- atom: grp.homs.butterfly-normality
+  citation: '[[grp.homs.butterfly-normality]].'
+legacy_target: grp.homs.butterfly-body-meets-wings
+references:
+- grp.homs.butterfly-normality
+annotations:
+  uses_note:
+  - '[[grp.homs.butterfly-normality]].'
+  packaging:
+  - Direct; double inclusion.

@@ -1,0 +1,57 @@
+id: grp.extensions.hom-representation.proof-a-basis-of-eigenvectors
+kind: proof
+cluster: extensions
+status: draft
+body: |-
+  **Proof of the lemma on the representation on linear maps.**
+
+  *Idea.* Parts 1 and 2 are read off the formula. For the character, use bases of eigenvectors of $g$ on $V$ and on $W$: the maps sending one basis vector of $V$ to one basis vector of $W$ are then eigenvectors of $g$ on $\operatorname{Hom}(V, W)$.
+
+  *Part 1.* For fixed $g$ the map $T \mapsto \sigma(g)T\rho(g)^{-1}$ is linear in $T$. For $g, h \in G$,
+
+  $$(gh) \cdot T = \sigma(g)\sigma(h)\,T\,\rho(h)^{-1}\rho(g)^{-1} = g \cdot (h \cdot T),$$
+
+  using $\rho(gh)^{-1} = \rho(h)^{-1}\rho(g)^{-1}$, and $e \cdot T = T$. So $T \mapsto g \cdot T$ is invertible, with inverse $T \mapsto g^{-1} \cdot T$, and $g \mapsto (T \mapsto g \cdot T)$ is a homomorphism from $G$ to $GL(\operatorname{Hom}(V, W))$.
+
+  *Part 2.* $g \cdot T = T$ means $\sigma(g)T\rho(g)^{-1} = T$, that is, $\sigma(g)T = T\rho(g)$. This holds for all $g$ exactly when $T$ is a homomorphism of representations.
+
+  *Part 3.* Fix $g \in G$. By part 1 of [[grp.extensions.character-values]] there are a basis $v_1, \dots, v_m$ of $V$ with $\rho(g)v_i = \alpha_i v_i$ and a basis $w_1, \dots, w_n$ of $W$ with $\sigma(g)w_j = \beta_j w_j$, where every $\alpha_i$ and $\beta_j$ is a root of unity; so $\chi_V(g) = \sum_i \alpha_i$ and $\chi_W(g) = \sum_j \beta_j$. For each pair $(j, i)$ let $E_{ji} : V \to W$ be the linear map with $E_{ji}v_i = w_j$ and $E_{ji}v_l = 0$ for $l \ne i$. The $mn$ maps $E_{ji}$ are a basis of $\operatorname{Hom}(V, W)$: in the two bases they are the matrices with a single entry $1$. Now
+
+  $$(g \cdot E_{ji})\,v_l = \sigma(g)\,E_{ji}\,\rho(g)^{-1}v_l = \alpha_l^{-1}\,\sigma(g)E_{ji}v_l = \begin{cases} \alpha_i^{-1}\beta_j\, w_j & l = i, \\ 0 & l \ne i. \end{cases}$$
+
+  So $g \cdot E_{ji} = \alpha_i^{-1}\beta_j\,E_{ji}$: in the basis $(E_{ji})$ the matrix of $T \mapsto g \cdot T$ is diagonal, and by (T3) its trace is
+
+  $$\sum_{i,j} \alpha_i^{-1}\beta_j = \Big(\sum_i \overline{\alpha_i}\Big)\Big(\sum_j \beta_j\Big) = \overline{\chi_V(g)}\,\chi_W(g),$$
+
+  where $\alpha_i^{-1} = \overline{\alpha_i}$ because $|\alpha_i| = 1$.
+
+  *The consequence.* By part 2 the fixed space of $\operatorname{Hom}(V, W)$ is $\operatorname{Hom}_G(V, W)$, and by part 3 its character is $\overline{\chi_V}\chi_W$. So [[grp.extensions.fixed-space-dimension]] gives $\dim\operatorname{Hom}_G(V, W) = \tfrac{1}{|G|}\sum_g \chi_W(g)\overline{\chi_V(g)}$, which is $\langle \chi_W, \chi_V \rangle$ by definition. $\blacksquare$
+source:
+  path: lessons/groups/extensions/11-characters.md
+  first: 422
+  last: 449
+cited_uses:
+- atom: grp.extensions.character-values
+  citation: '[[grp.extensions.character-values]] (part 1), [[grp.extensions.fixed-space-dimension]]; fact
+    (T3). Technique: [[tech.interpret-the-fixed-points]], in the form: a linear map fixed by the group
+    is a homomorphism of representations.'
+- atom: grp.extensions.fixed-space-dimension
+  citation: '[[grp.extensions.character-values]] (part 1), [[grp.extensions.fixed-space-dimension]]; fact
+    (T3). Technique: [[tech.interpret-the-fixed-points]], in the form: a linear map fixed by the group
+    is a homomorphism of representations.'
+- atom: tech.interpret-the-fixed-points
+  citation: '[[grp.extensions.character-values]] (part 1), [[grp.extensions.fixed-space-dimension]]; fact
+    (T3). Technique: [[tech.interpret-the-fixed-points]], in the form: a linear map fixed by the group
+    is a homomorphism of representations.'
+legacy_target: grp.extensions.hom-representation
+references:
+- grp.extensions.character-values
+- grp.extensions.fixed-space-dimension
+- tech.interpret-the-fixed-points
+annotations:
+  uses_note:
+  - '[[grp.extensions.character-values]] (part 1), [[grp.extensions.fixed-space-dimension]]; fact (T3).
+    Technique: [[tech.interpret-the-fixed-points]], in the form: a linear map fixed by the group is a
+    homomorphism of representations.'
+  packaging:
+  - Direct.

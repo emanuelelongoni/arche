@@ -1,0 +1,28 @@
+id: grp.permutations.embeds-in-alternating-and-linear-groups.proof-double-the-points
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  **A second proof of existence in part 1, with degree $2n$.**
+
+  *Idea.* Let each permutation act on two copies of the points at once; it then has every cycle twice, and two copies of anything are even.
+
+  *Proof.* Let $n = |G|$ and embed $G$ in $S_n$ by Cayley's theorem. Write the points of $\lbrace 1, \dots, 2n \rbrace$ as $i$ and $i' = i + n$ for $1 \le i \le n$. For $\sigma \in S_n$ let $\delta(\sigma)$ be the permutation with $\delta(\sigma)(i) = \sigma(i)$ and $\delta(\sigma)(i') = \sigma(i)'$. Then $\delta(\sigma) = \sigma\,\sigma'$, where $\sigma'$ is the copy of $\sigma$ acting on the primed points; the two factors have disjoint supports, and $\mathrm{sgn}\,\delta(\sigma) = \mathrm{sgn}(\sigma)^2 = 1$. The map $\delta$ is a homomorphism (it is defined point by point, and for any $\tau \in S_n$, $\delta(\sigma)\delta(\tau)$ sends $i$ to $\sigma\tau(i)$ and $i'$ to $\sigma\tau(i)'$), and it is injective since $\delta(\sigma)$ restricted to $1, \dots, n$ is $\sigma$. So $G$ embeds in $A_{2n}$.
+source:
+  path: lessons/groups/permutations/07-cayley.md
+  first: 330
+  last: 342
+cited_uses:
+- atom: grp.permutations.cayley
+  citation: '[[grp.permutations.cayley]], [[grp.permutations.sign]].'
+- atom: grp.permutations.sign
+  citation: '[[grp.permutations.cayley]], [[grp.permutations.sign]].'
+legacy_target: grp.permutations.embeds-in-alternating-and-linear-groups
+references:
+- grp.permutations.cayley
+- grp.permutations.sign
+annotations:
+  uses_note:
+  - '[[grp.permutations.cayley]], [[grp.permutations.sign]].'
+  packaging:
+  - Direct.

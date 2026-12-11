@@ -1,0 +1,35 @@
+id: grp.foundations.isomorphism-is-an-equivalence.proof-apply-f-to-both-sides
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof of the proposition on composing and inverting isomorphisms: apply $f$ to both sides.**
+
+  *Idea.* The inverse of a bijection is a bijection, and the equation $f^{-1}(xy) = f^{-1}(x) f^{-1}(y)$ becomes true after applying the injective map $f$ to both sides.
+
+  *Part 1.* The identity map is a bijection, and it sends $ab$ to $ab$, which is the product of the images of $a$ and $b$.
+
+  *Part 2.* The inverse of a bijection is a bijection. Let $x, y \in H$, and put $a = f^{-1}(x)$, $b = f^{-1}(y)$, so that $f(a) = x$ and $f(b) = y$. Since $f$ respects products, $f(ab) = f(a) f(b) = xy$. Applying $f^{-1}$ to both sides gives $ab = f^{-1}(xy)$, that is, $f^{-1}(x) f^{-1}(y) = f^{-1}(xy)$.
+
+  *Part 3.* A composite of bijections is a bijection, with inverse $f^{-1} \circ k^{-1}$. For $a, b \in G$, $(k \circ f)(ab) = k\big(f(a) f(b)\big) = k(f(a))\, k(f(b))$, using first that $f$ respects products and then that $k$ does.
+
+  The three parts are reflexivity, symmetry and transitivity of "is isomorphic to". $\blacksquare$
+
+
+  The mathematics offers no second idea here. Part 4 of [[grp.foundations.transport-of-structure]] (the transported operation is the only one that makes $f$ respect products) gives part 2 at once, since the operation of $H$ is such an operation; but its proof is the same application of $f^{-1}$.
+source:
+  path: lessons/groups/foundations/10-cyclic-groups.md
+  first: 204
+  last: 221
+cited_uses:
+- atom: grp.foundations.isomorphic-groups
+  citation: '[[grp.foundations.isomorphic-groups]].'
+legacy_target: grp.foundations.isomorphism-is-an-equivalence
+references:
+- grp.foundations.isomorphic-groups
+- grp.foundations.transport-of-structure
+annotations:
+  uses_note:
+  - '[[grp.foundations.isomorphic-groups]].'
+  packaging:
+  - Direct.

@@ -1,0 +1,27 @@
+id: x.grp.classification.orders-4p-and-p-squared-q.01.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **Answer.** Order $44 = 4 \cdot 11$, with $11 \equiv 3 \pmod 4$: four groups, $C_{44}$, $C_{22} \times C_2$, $D_{22}$ and $\mathrm{Dic}_{11}$. Order $52 = 4 \cdot 13$, with $13 \equiv 1 \pmod 4$: five groups, $C_{52}$, $C_{26} \times C_2$, $D_{26}$, $\mathrm{Dic}_{13}$ and $F_{52}$.
+
+  The actions: in $D_{22}$ and $D_{26}$, $V_4$ acts with one involution in the kernel and the other two inverting $a$. In $\mathrm{Dic}_{11}$ and $\mathrm{Dic}_{13}$, $b$ of order $4$ acts by $b a b^{-1} = a^{-1}$, so $b^2$ fixes $a$. In $F_{52}$, $b$ acts by $b a b^{-1} = a^5$: the elements of order $4$ modulo $13$ are $5$ and $8$, since $5^2 = 25 \equiv -1$ and $8 = -5$. For $11$ there is no element of order $4$: the solutions of $t^4 \equiv 1 \pmod{11}$ are only $1$ and $10$, since the units modulo $11$ form a cyclic group of order $10$ and $\gcd(4, 10) = 2$.
+
+  Both primes are at least $5$, so [[grp.classification.order-4p]] applies, and the number of groups is decided by the prime modulo $4$.
+source:
+  path: lessons/groups/classification/08-orders-4p-and-p-squared-q.md
+  first: 553
+  last: 570
+solves: x.grp.classification.orders-4p-and-p-squared-q.01
+techniques: []
+references:
+- grp.classification.order-30
+- grp.classification.order-4p
+- x.grp.classification.orders-2p-pq-and-p-squared.01
+annotations:
+  technique_note:
+  - None from the registry. The solution applies the theorem on order $4p$ and finds a square root of
+    $-1$ modulo $13$.
+  related_uses:
+  - The same reading-off of a classification for a new prime appears in [[x.grp.classification.orders-2p-pq-and-p-squared.01]]
+    for orders $pq$, and in [[grp.classification.order-30]] for orders $2 \cdot 3 \cdot 5$ and its relatives.

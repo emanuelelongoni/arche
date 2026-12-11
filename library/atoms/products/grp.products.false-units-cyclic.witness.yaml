@@ -1,0 +1,15 @@
+id: grp.products.false-units-cyclic.witness
+kind: witness
+cluster: products
+status: draft
+body: |-
+  $n = 8$: the units $1, 3, 5, 7$ all square to $1$ modulo $8$, so $U(8)$ has no element of order $4$ and is $C_2 \times C_2$ ([[grp.products.eg-units-mod-8-and-15]]). By the list above, $8$ is the smallest witness. Theorem 8 gives infinitely many more: if $n = m_1 m_2$ with $m_1, m_2 \ge 3$ coprime, then $U(n) \cong U(m_1) \times U(m_2)$, and both factors have even order (each contains $-1 \ne 1$, of order $2$, so $2$ divides its order by Lagrange's theorem), so $U(n)$ is not cyclic by Theorem 4. Examples: $n = 12, 15, 20, 21, 24, 28, \dots$
+
+  *Where the argument fails.* For a prime $p$, $\mathbb{Z}/p$ is a field, and a polynomial of degree $d$ has at most $d$ roots in a field; that is what makes $U(p)$ cyclic. $\mathbb{Z}/8$ is not a field, and $x^2 = 1$ has four roots there. Exercise 15 counts these roots for every $n$.
+source:
+  path: lessons/groups/products/03-crt.md
+  first: 509
+  last: 517
+refutes: grp.products.false-units-cyclic
+references:
+- grp.products.eg-units-mod-8-and-15

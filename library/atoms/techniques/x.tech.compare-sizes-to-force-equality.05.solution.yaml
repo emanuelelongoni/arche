@@ -1,0 +1,33 @@
+id: x.tech.compare-sizes-to-force-equality.05.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* Two orders, $35$ or $21$ for the source and $24$ for the target, and a subgroup, the image, whose order divides both. That is the squeeze. No set is to be shown equal to another.
+
+  **Answer.** (a) True. (b) False.
+
+  (a) Let $\varphi$ be such a homomorphism. Its image is a subgroup of $S_4$, so its order divides $24$ ([[grp.cosets.lagrange]]); and it is isomorphic to the quotient of the source by the kernel ([[grp.homs.first-isomorphism]]), so its order divides $35$. Since $\gcd(35, 24) = 1$ the image is trivial.
+
+  (b) $\gcd(21, 24) = 3$, so the same argument only says that the image has order $1$ or $3$, and order $3$ occurs. Let the source be $\mathbb{Z}/21$ and send $k$ to $(1\,2\,3)^k$. This is well defined because $(1\,2\,3)^{21} = e$, it is a homomorphism by the laws of exponents, and it is not trivial.
+source:
+  path: lessons/techniques/compare-sizes-to-force-equality.md
+  first: 304
+  last: 326
+solves: x.tech.compare-sizes-to-force-equality.05
+techniques:
+- atom: tech.squeeze-by-coprime-divisibility
+  citation: '[[tech.squeeze-by-coprime-divisibility]] in (a). (b) needs no technique from the registry:
+    it is a witness, found where the squeeze stops working.'
+references:
+- grp.cosets.coprime-orders-meet-trivially
+- grp.cosets.lagrange
+- grp.homs.first-isomorphism
+- grp.products.aut-of-coprime-product
+- tech.squeeze-by-coprime-divisibility
+annotations:
+  technique_note:
+  - '[[tech.squeeze-by-coprime-divisibility]] in (a). (b) needs no technique from the registry: it is
+    a witness, found where the squeeze stops working.'
+  related_uses:
+  - '[[grp.cosets.coprime-orders-meet-trivially]]; [[grp.products.aut-of-coprime-product]].'

@@ -1,0 +1,43 @@
+id: grp.order.preorder-quotient.proof-principal-down-sets
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof B of the theorem on preorders: compare what lies below.**
+
+  *Idea.* Replace each element by the set of elements below it. Then $\preccurlyeq$ becomes inclusion of sets, which is already a partial order, and two elements become equal exactly when they are equivalent.
+
+  For $x \in X$ let $D(x) = \lbrace z \in X : z \preccurlyeq x \rbrace$. We claim
+
+  $$x \preccurlyeq y \iff D(x) \subseteq D(y) . \qquad (\ast)$$
+
+  If $x \preccurlyeq y$ and $z \in D(x)$, then $z \preccurlyeq x \preccurlyeq y$, so $z \in D(y)$ by transitivity. If $D(x) \subseteq D(y)$, then $x \in D(x)$ by reflexivity, so $x \in D(y)$, which says $x \preccurlyeq y$.
+
+  Applying $(\ast)$ in both directions, $x \approx y$ holds exactly when $D(x) \subseteq D(y)$ and $D(y) \subseteq D(x)$, that is when $D(x) = D(y)$. So $\approx$ is the kernel of the map $D$, the relation "same image under $D$", and a kernel is an equivalence relation ([[grp.order.kernel-of-a-map]]). This is statement 1.
+
+  By [[grp.order.canonical-factorisation]], the rule $[x] \mapsto D(x)$ is a well-defined bijection from $X/{\approx}$ onto the family $\mathcal{D} = \lbrace D(x) : x \in X \rbrace$. By $(\ast)$, $x \preccurlyeq y$ holds exactly when $D(x) \subseteq D(y)$, and the right side depends only on $[x]$ and $[y]$: this is statement 2. So the relation $\le$ on classes is inclusion on $\mathcal{D}$, carried back along a bijection. Inclusion is a partial order on any family of sets, and a relation carried along a bijection keeps each of the three axioms, because each axiom is a statement about elements and the bijection matches elements one to one. This is statement 3. $\blacksquare$
+source:
+  path: lessons/groups/order/04-poset.md
+  first: 325
+  last: 344
+cited_uses:
+- atom: grp.order.canonical-factorisation
+  citation: '[[grp.order.kernel-of-a-map]], [[grp.order.canonical-factorisation]], [[grp.order.interval-and-down-set]]
+    (the sets $D(x)$ are the principal down-sets of the preorder).'
+- atom: grp.order.interval-and-down-set
+  citation: '[[grp.order.kernel-of-a-map]], [[grp.order.canonical-factorisation]], [[grp.order.interval-and-down-set]]
+    (the sets $D(x)$ are the principal down-sets of the preorder).'
+- atom: grp.order.kernel-of-a-map
+  citation: '[[grp.order.kernel-of-a-map]], [[grp.order.canonical-factorisation]], [[grp.order.interval-and-down-set]]
+    (the sets $D(x)$ are the principal down-sets of the preorder).'
+legacy_target: grp.order.preorder-quotient
+references:
+- grp.order.canonical-factorisation
+- grp.order.interval-and-down-set
+- grp.order.kernel-of-a-map
+annotations:
+  uses_note:
+  - '[[grp.order.kernel-of-a-map]], [[grp.order.canonical-factorisation]], [[grp.order.interval-and-down-set]]
+    (the sets $D(x)$ are the principal down-sets of the preorder).'
+  packaging:
+  - 'Direct: an explicit map into a poset that is already known.'

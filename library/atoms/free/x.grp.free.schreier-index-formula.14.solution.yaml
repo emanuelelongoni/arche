@@ -1,0 +1,43 @@
+id: x.grp.free.schreier-index-formula.14.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  *One answer.* $\Omega = \lbrace 1, 2, 3, 4 \rbrace$, $\omega = 1$, $\varphi(a) = (1\,2)(3\,4)$, $\varphi(b) = (2\,3)$. A smaller one: $\Omega = \lbrace 1, 2, 3 \rbrace$, $\omega = 1$, $\varphi(a) = (1\,2)$, $\varphi(b) = (2\,3)$.
+
+  *How the first is found.* The core of $H$ has the vertices $1, 2$ and the edges $1 \xrightarrow{a} 2$, $2 \xrightarrow{a} 1$, $1 \xrightarrow{b} 1$. Reading $g = a\,b\,a^{-1}$ from $1$ leads to $2$, and no $b$-edge starts at $2$; so $g \notin H$. Follow the proof of [[grp.free.finite-index-completion]]: add the rest of the walk reading $g$, namely $2 \xrightarrow{b} 3$ and, for the letter $a^{-1}$, a new vertex $4$ with $4 \xrightarrow{a} 3$. Now complete. For $a$: edges start at $1, 2, 4$ and end at $2, 1, 3$; add $3 \xrightarrow{a} 4$. For $b$: edges start at $1, 2$ and end at $1, 3$; send $3, 4$ to $2, 4$, say $3 \xrightarrow{b} 2$ and $4 \xrightarrow{b} 4$. In the completed graph the letter $a$ moves the vertices as $(1\,2)(3\,4)$ and $b$ as $(2\,3)$, and reading $g$ from $1$ gives $1, 2, 3, 4$.
+
+  *From the graph to a homomorphism.* In a complete folded graph let $\rho_x$ be the permutation $v \mapsto v \cdot x$ of the vertices, for $x \in X$. Reading a word applies these in the order of the letters, which is the opposite of the order in which a product of permutations is applied. So define $\varphi$ on the basis by $\varphi(x) = \rho_x^{-1}$ ([[grp.free.homs-from-a-free-group]]). Then for a word $w = y_1 \cdots y_r$,
+
+  $$\varphi(w)^{-1} = \varphi(y_r)^{-1} \circ \dots \circ \varphi(y_1)^{-1}, \quad \text{which sends } v \text{ to } v \cdot w ,$$
+
+  since it applies the step for $y_1$ first. So $\varphi(w)$ fixes the base vertex exactly when $w$ is read along a closed walk there, that is, when $w \in K$. Here $\rho_a$ and $\rho_b$ are their own inverses, so $\varphi(a) = (1\,2)(3\,4)$ and $\varphi(b) = (2\,3)$. Every $h \in H \le K$ has $\varphi(h)(1) = 1$, and $\varphi(g)(1) \ne 1$ because $g \notin K$.
+
+  *Check of the smaller answer.* With $a$ acting as $(1\,2)$ and $b$ as $(2\,3)$: $a^2$ and $b$ fix $1$, so every element of $H$ does; and reading $a\,b\,a^{-1}$ from $1$ gives $1, 2, 3, 3$.
+source:
+  path: lessons/groups/free/14-schreier-index-formula.md
+  first: 1190
+  last: 1213
+solves: x.grp.free.schreier-index-formula.14
+techniques:
+- atom: tech.build-a-set-to-act-on
+  citation: '[[tech.extend-a-partial-permutation]] (proposed with this lesson); [[tech.build-a-set-to-act-on]]:
+    the set is made of the vertices that the subgroup and the element force to exist.'
+- atom: tech.extend-a-partial-permutation
+  citation: '[[tech.extend-a-partial-permutation]] (proposed with this lesson); [[tech.build-a-set-to-act-on]]:
+    the set is made of the vertices that the subgroup and the element force to exist.'
+references:
+- grp.actions.transitive-is-coset-action
+- grp.free.eg-completing-a-core
+- grp.free.finite-index-completion
+- grp.free.homs-from-a-free-group
+- grp.free.residually-finite
+- tech.build-a-set-to-act-on
+- tech.extend-a-partial-permutation
+annotations:
+  technique_note:
+  - '[[tech.extend-a-partial-permutation]] (proposed with this lesson); [[tech.build-a-set-to-act-on]]:
+    the set is made of the vertices that the subgroup and the element force to exist.'
+  related_uses:
+  - '[[grp.free.eg-completing-a-core]]; [[grp.free.residually-finite]], the case $H = \lbrace e \rbrace$;
+    [[grp.actions.transitive-is-coset-action]], which turns a subgroup of finite index into an action.'

@@ -1,0 +1,47 @@
+id: x.grp.zoo.quaternion-group.01.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** $ij = k$, $jk = i$, $ki = j$, $ji = -k$, $kj = -i$, $ik = -j$, and the table (row times column) is:
+
+  | $\cdot$ | $1$ | $-1$ | $i$ | $-i$ | $j$ | $-j$ | $k$ | $-k$ |
+  |---|---|---|---|---|---|---|---|---|
+  | $1$ | $1$ | $-1$ | $i$ | $-i$ | $j$ | $-j$ | $k$ | $-k$ |
+  | $-1$ | $-1$ | $1$ | $-i$ | $i$ | $-j$ | $j$ | $-k$ | $k$ |
+  | $i$ | $i$ | $-i$ | $-1$ | $1$ | $k$ | $-k$ | $-j$ | $j$ |
+  | $-i$ | $-i$ | $i$ | $1$ | $-1$ | $-k$ | $k$ | $j$ | $-j$ |
+  | $j$ | $j$ | $-j$ | $-k$ | $k$ | $-1$ | $1$ | $i$ | $-i$ |
+  | $-j$ | $-j$ | $j$ | $k$ | $-k$ | $1$ | $-1$ | $-i$ | $i$ |
+  | $k$ | $k$ | $-k$ | $j$ | $-j$ | $-i$ | $i$ | $-1$ | $1$ |
+  | $-k$ | $-k$ | $k$ | $-j$ | $j$ | $i$ | $-i$ | $1$ | $-1$ |
+
+  *Inverses first.* From $i^2 = -1$ and $(-1)^2 = 1$: $i \cdot (-i) = -i^2 = 1$, so $i^{-1} = -i$; likewise $j^{-1} = -j$ and $k^{-1} = -k$.
+
+  *The six products.*
+
+  - Multiply $ijk = -1$ on the right by $k^{-1} = -k$: $ij = (-1)(-k) = k$.
+  - Multiply $ijk = -1$ on the left by $i^{-1} = -i$: $jk = (-i)(-1) = i$.
+  - Multiply $ij = k$ on the left by $i^{-1} = -i$: $j = -ik$, so $ik = -j$.
+  - Multiply $ij = k$ on the right by $j^{-1} = -j$: $i = -kj$, so $kj = -i$.
+  - Multiply $jk = i$ on the left by $j^{-1} = -j$: $k = -ji$, so $ji = -k$.
+  - Finally $ki = k(jk) = (kj)k = (-i)k = -(ik) = j$, using $jk = i$, then $kj = -i$, then $ik = -j$.
+
+  *The table.* Since $-1$ commutes with everything, $(\pm x)(\pm y) = \pm\pm\, xy$, so each entry is a sign times one of the products just found, or a square, or a product with $\pm 1$.
+source:
+  path: lessons/groups/zoo/07-quaternion-group.md
+  first: 454
+  last: 495
+solves: x.grp.zoo.quaternion-group.01
+techniques: []
+references:
+- grp.zoo.q8-generators
+- grp.zoo.q8-multiplication
+annotations:
+  technique_note:
+  - None from the registry. Each product is obtained by multiplying a known relation by an inverse on
+    one side.
+  related_uses:
+  - The same table, with $A, B, C$ in place of $i, j, k$, is item 5 of [[grp.zoo.q8-multiplication]],
+    where it was computed from matrices instead of derived from relations; the rules of this exercise
+    are a presentation of $Q_8$ equivalent to the one in [[grp.zoo.q8-generators]].

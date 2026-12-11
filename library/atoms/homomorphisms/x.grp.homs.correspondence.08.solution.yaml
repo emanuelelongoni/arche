@@ -1,0 +1,30 @@
+id: x.grp.homs.correspondence.08.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** Step 2. The rule does not define a map unless $N \subseteq M$.
+
+  A coset of $N$ has many names: $aN = bN$ whenever $a^{-1}b \in N$. For $\varphi$ to be a map, $aN = bN$ must force $aM = bM$, that is $a^{-1}b \in N$ must force $a^{-1}b \in M$; this holds for all $a, b$ exactly when $N \subseteq M$. Witness: $G = C_6 = \langle a \rangle$, $N = \langle a^3 \rangle$, $M = \langle a^2 \rangle$. Then $eN = a^3 N$, but $eM = M \ne a^3 M$ because $a^3 \notin M$. In this witness the claim itself fails: $MN = G$, so the left side is trivial, while $G/M$ has order $2$ ([[grp.homs.false-third-without-containment]]).
+
+  Steps 3 to 6 would be correct for a well-defined $\varphi$. Step 1 is true ([[grp.cosets.normal-intersection-and-product]]). The correct conclusion uses $MN$ throughout: $aN \mapsto aMN$ is well defined because $N \subseteq MN$, and the third theorem gives $(G/N)/(MN/N) \cong G/MN$.
+source:
+  path: lessons/groups/homomorphisms/07-correspondence.md
+  first: 667
+  last: 693
+solves: x.grp.homs.correspondence.08
+techniques:
+- atom: tech.check-well-definedness
+  citation: '[[tech.check-well-definedness]].'
+references:
+- grp.cosets.normal-intersection-and-product
+- grp.homs.false-any-rule-on-cosets
+- grp.homs.false-third-without-containment
+- grp.homs.quotient-universal-property
+- tech.check-well-definedness
+annotations:
+  technique_note:
+  - '[[tech.check-well-definedness]].'
+  related_uses:
+  - The same check is what [[grp.homs.quotient-universal-property]] packages once and for all; a map on
+    cosets that fails it is [[grp.homs.false-any-rule-on-cosets]].

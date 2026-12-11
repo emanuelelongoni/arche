@@ -1,0 +1,15 @@
+id: grp.series.false-every-series-has-an-unrefinable-refinement.witness
+kind: witness
+cluster: series
+status: draft
+body: |-
+  The group $\mathbb{Z}$ under addition. Let $\mathbb{Z} = G_0 \ge \cdots \ge G_n = 0$ be any series of $\mathbb{Z}$; it is subnormal, since $\mathbb{Z}$ is abelian. Let $G_j$ be the last term that is not $0$, so $G_j = m\mathbb{Z}$ for some $m \ge 1$ and $G_{j+1} = 0$. Insert $2m\mathbb{Z}$ between $G_j$ and $G_{j+1}$. The result is a subnormal series, and $2m\mathbb{Z}$ is a new term: every earlier term contains $m\mathbb{Z}$, which $2m\mathbb{Z}$ does not, and every later term is $0$. So every subnormal series of $\mathbb{Z}$ has a proper subnormal refinement, and no refinement of it is unrefinable.
+
+  *Where the argument fails.* At the bound on the number of non-trivial factors, which needs $|G|$ finite. In a series of $\mathbb{Z}$ without repetition the last non-trivial factor is $m\mathbb{Z}/0 \cong \mathbb{Z}$, infinite cyclic, and an infinite cyclic group always has a proper non-trivial subgroup to insert; nothing bounds the number of non-trivial factors. That $\mathbb{Z}$ has no composition series is taken up in [[lesson.grp.series.composition-series]].
+source:
+  path: lessons/groups/series/02-series-and-refinements.md
+  first: 406
+  last: 414
+refutes: grp.series.false-every-series-has-an-unrefinable-refinement
+references:
+- lesson.grp.series.composition-series

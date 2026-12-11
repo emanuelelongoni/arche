@@ -1,0 +1,38 @@
+id: x.grp.actions.colourings.16.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  (a) For $d = 1$ the condition $x_0 \ne x_0$ fails, so $P(1) = 0 = (k-1) - (k-1)$. For $d \ge 2$, consider the sequences with $x_t \ne x_{t+1}$ for $t = 0, \dots, d-2$ only: there are $k(k-1)^{d-1}$, choosing $x_0$ and then each next term different from the one before. Such a sequence fails the last condition, $x_{d-1} \ne x_0$, exactly when $x_{d-1} = x_0$; then $(x_0, \dots, x_{d-2})$ satisfies all the conditions for length $d - 1$ (its last condition, $x_{d-2} \ne x_0$, is $x_{d-2} \ne x_{d-1}$), and conversely each sequence counted by $P(d-1)$ extends in exactly one way, by $x_{d-1} = x_0$. So $P(d) = k(k-1)^{d-1} - P(d-1)$. If $P(d-1) = (k-1)^{d-1} + (-1)^{d-1}(k-1)$, then
+
+  $$P(d) = k(k-1)^{d-1} - (k-1)^{d-1} + (-1)^d (k-1) = (k-1)^d + (-1)^d (k-1),$$
+
+  and the formula follows by induction on $d$. For $d = 2$ this gives $k(k-1)$, as it should.
+
+  (b) A rotation carries a proper colouring to a proper one, because it carries neighbours to neighbours; so $C_n$ acts on the set of proper colourings and [[grp.actions.orbit-counting]] applies to it. Let $d = \gcd(n, j)$. By Proof A of [[grp.actions.necklace-count]], the cycles of $r^j$ are the cosets of the subgroup $\langle j \rangle$ of $\mathbb{Z}/n\mathbb{Z}$, which has $n/d$ elements. So does $\langle d \rangle$, and a cyclic group has only one subgroup of each order ([[grp.foundations.subgroups-of-cyclic]]), so $\langle j \rangle = \langle d \rangle$ and the cycles are the classes of beads modulo $d$. So a colouring fixed by $r^j$ has the form $f(i) = x_{i \bmod d}$ for a sequence $(x_0, \dots, x_{d-1})$, and it is proper exactly when $x_t \ne x_{t+1 \bmod d}$ for every $t$, since bead $i + 1$ is in class $t + 1$ modulo $d$ when bead $i$ is in class $t$. So $r^j$ fixes $P(d)$ proper colourings. The number of $j$ in $\lbrace 0, \dots, n-1 \rbrace$ with $\gcd(n, j) = d$ is the number of rotations of order $n/d$, which is $\varphi(n/d)$ ([[grp.foundations.elements-of-order-d-in-cyclic]]). Grouping by $d$ gives the formula. $\blacksquare$
+
+  (c) $n = 4$, $k = 3$: $P(1) = 0$, $P(2) = 6$, $P(4) = 16 + 2 = 18$, and $\frac14\big(2 \cdot 0 + 1 \cdot 6 + 1 \cdot 18\big) = 6$, as in [[grp.actions.eg-neighbouring-beads-differ]]. $n = 6$, $k = 3$: $P(1) = 0$, $P(2) = 6$, $P(3) = 8 - 2 = 6$, $P(6) = 64 + 2 = 66$, and $\frac16\big(\varphi(6) \cdot 0 + \varphi(3) \cdot 6 + \varphi(2) \cdot 6 + \varphi(1) \cdot 66\big) = \frac{12 + 6 + 66}{6} = 14$.
+source:
+  path: lessons/groups/actions/12-colourings.md
+  first: 800
+  last: 828
+solves: x.grp.actions.colourings.16
+techniques:
+- atom: tech.count-orbits-by-averaging
+  citation: '[[tech.count-orbits-by-averaging]], on a set of colourings where the fixed colourings must
+    be recounted.'
+references:
+- grp.actions.eg-neighbouring-beads-differ
+- grp.actions.necklace-count
+- grp.actions.orbit-counting
+- grp.foundations.elements-of-order-d-in-cyclic
+- grp.foundations.subgroups-of-cyclic
+- tech.count-orbits-by-averaging
+- x.grp.actions.colourings.12
+annotations:
+  technique_note:
+  - '[[tech.count-orbits-by-averaging]], on a set of colourings where the fixed colourings must be recounted.'
+  related_uses:
+  - The recurrence in (a) is a deletion argument of the kind that gives the chromatic polynomial of a
+    graph, outside group theory; the regrouping by $\gcd$ is Proof A of [[grp.actions.necklace-count]];
+    Exercise 2(b) and [[x.grp.actions.colourings.12]] also count fixed points on a stable subset.

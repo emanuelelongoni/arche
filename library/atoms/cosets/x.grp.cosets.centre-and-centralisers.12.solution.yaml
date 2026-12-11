@@ -1,0 +1,27 @@
+id: x.grp.cosets.centre-and-centralisers.12.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** Step (3).
+
+  Step (3) asserts $g^{-1} x g = x$ for an arbitrary $g \in G$, which says that $x$ is central. Nothing in the hypotheses gives this. Every other step is a rule of group arithmetic or the hypothesis $c \in C_G(x)$, and step (6) only reuses (3). The claim is false: in $S_3$, $C((1\,2)) = \lbrace e, (1\,2) \rbrace$, and conjugating $(1\,2)$ by $(1\,3)$ gives $(2\,3)$, which does not commute with $(1\,2)$ ([[grp.cosets.false-centraliser-is-normal]]).
+
+  If $x$ is central the argument is correct and proves something true, since then $C_G(x) = G$. In general the correct statement is $g C_G(x) g^{-1} = C_G(g x g^{-1})$ ([[grp.cosets.centraliser-of-conjugate]]).
+source:
+  path: lessons/groups/cosets/12-centre-and-centralisers.md
+  first: 749
+  last: 774
+solves: x.grp.cosets.centre-and-centralisers.12
+techniques: []
+references:
+- grp.cosets.centraliser-of-conjugate
+- grp.cosets.false-centraliser-is-normal
+- grp.cosets.false-normal-abelian-is-central
+- x.grp.actions.orbit-stabiliser.10
+annotations:
+  technique_note:
+  - None from the registry. Each step is tested against the hypotheses and the rules of group arithmetic.
+  related_uses:
+  - The same slip, treating a conjugate as equal to the original, is the flaw in [[x.grp.actions.orbit-stabiliser.10]]
+    (stabilisers along an orbit) and in [[grp.cosets.false-normal-abelian-is-central]].

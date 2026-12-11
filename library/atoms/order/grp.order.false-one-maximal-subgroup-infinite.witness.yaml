@@ -1,0 +1,15 @@
+id: grp.order.false-one-maximal-subgroup-infinite.witness
+kind: witness
+cluster: order
+status: draft
+body: |-
+  $\mathbb{Q} \times C_2$, with $C_2 = \lbrace 0, 1 \rbrace$. Its only maximal subgroup is $\mathbb{Q} \times \lbrace 0 \rbrace$ ([[grp.order.false-proper-subgroup-in-maximal]]). It is not cyclic: a cyclic group is finite or isomorphic to $\mathbb{Z}$, and $\mathbb{Q} \times C_2$ is infinite with an element $(0, 1)$ of order $2$, which $\mathbb{Z}$ does not have.
+
+  *Where the argument fails.* The proof takes $x$ outside the maximal subgroup $M$ and puts $\langle x \rangle$ inside a maximal subgroup, which must then be $M$. For $x = (0, 1)$ or $x = (1, 1)$ the subgroup $\langle x \rangle$ is proper, but no maximal subgroup contains it: the only maximal subgroup does not contain $x$. In a finite group the climb from $\langle x \rangle$ to a maximal subgroup always ends; here it does not. Statements 2 and 3 of the theorem fail as well: $\lbrace 0 \rbrace \times C_2$ is a proper subgroup not inside $\mathbb{Q} \times \lbrace 0 \rbrace$, so there is no greatest proper subgroup, and the lattice is not a chain.
+source:
+  path: lessons/groups/order/13-mixed-sheet.md
+  first: 323
+  last: 331
+refutes: grp.order.false-one-maximal-subgroup-infinite
+references:
+- grp.order.false-proper-subgroup-in-maximal

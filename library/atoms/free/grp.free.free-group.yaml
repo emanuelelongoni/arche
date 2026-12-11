@@ -1,0 +1,24 @@
+id: grp.free.free-group
+kind: definition
+cluster: free
+status: draft
+body: |-
+  **Definition (free group, free basis, the group of reduced words).** Let $X$ be a set. A group $F$ together with a map $i \colon X \to F$ is *free on $X$* if for every group $G$ and every map $\varphi \colon X \to G$ there is exactly one homomorphism $f \colon F \to G$ with $f \circ i = \varphi$, that is, with $f(i(x)) = \varphi(x)$ for every $x \in X$. This is the *universal property*; it has an existence half (some $f$) and a uniqueness half (only one). When $X$ is a subset of a group $G$ and $G$ is free on $X$ with $i$ the inclusion, $X$ is a *free basis* of $G$. A group is *free* if it is free on some set.
+
+  The *free group on $X$*, written $F(X)$, is the set of reduced words in $X$ with the product
+
+  $$u \ast v = \rho(uv),$$
+
+  the reduced form of the concatenation, together with the map $i \colon X \to F(X)$ sending each symbol $x$ to the one-letter word $x$. That this is a group is [[grp.free.reduced-words-form-a-group]], and that it is free on $X$ is [[grp.free.universal-property]]. For $X = \lbrace x_1, \dots, x_n \rbrace$ it is written $F(x_1, \dots, x_n)$, or $F_n$ when the names of the symbols do not matter. The symbol $x$ and the one-letter word $x$ are written alike.
+source:
+  path: lessons/groups/free/04-free-group.md
+  first: 116
+  last: 124
+references:
+- grp.free.reduced-words-form-a-group
+- grp.free.universal-property
+relations:
+- relation: contrasts-with
+  target: grp.abelian.free-abelian-group
+  reason: The free abelian group on X has the same universal property with the target groups restricted
+    to abelian ones; Z x Z is free abelian on (1, 0) and (0, 1) and is not free on them (grp.free.false-z-squared-is-free).

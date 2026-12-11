@@ -1,0 +1,29 @@
+id: x.grp.zoo.klein-four-and-elementary-abelian.03.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  *The five sets are subgroups.* $\lbrace e \rbrace$ and $V$ are. For $x \in \lbrace a, b, ab \rbrace$ the set $\lbrace e, x \rbrace$ contains $e$, is closed under products because $x^2 = e$, and contains inverses because $x^{-1} = x$; it is $\langle x \rangle$.
+
+  *There are no others.* Let $H$ be a subgroup. If $H$ contains two different elements $x, y$ of $\lbrace a, b, ab \rbrace$, it contains $xy$, which is the third element of that set by [[grp.zoo.v4]], item 3; then $H$ contains all four elements and $H = V$. Otherwise $H$ contains at most one element other than $e$, so $H = \lbrace e \rbrace$ or $H = \lbrace e, x \rbrace$ for some $x$. So $H$ is one of the five.
+
+  *The lines.* The inclusions among the five are: $\lbrace e \rbrace$ in all of them, and each $\langle x \rangle$ in $V$; no $\langle x \rangle$ contains a different $\langle y \rangle$, since both have two elements. Now the covering relations. Between $\lbrace e \rbrace$ and $\langle x \rangle$ nothing lies strictly, because a set strictly between would have more than one and fewer than two elements. Between $\langle x \rangle$ and $V$ nothing lies strictly, because a subgroup strictly containing $\langle x \rangle$ contains a second element of $\lbrace a, b, ab \rbrace$ and so, by the argument above, is $V$. And $\lbrace e \rbrace < V$ is not a covering relation, because $\langle a \rangle$ lies strictly between. So the lines are exactly the six drawn. $\blacksquare$
+source:
+  path: lessons/groups/zoo/02-klein-four-and-elementary-abelian.md
+  first: 544
+  last: 569
+solves: x.grp.zoo.klein-four-and-elementary-abelian.03
+techniques: []
+references:
+- grp.zoo.d4
+- grp.zoo.q8
+- grp.zoo.s3
+- grp.zoo.v4
+annotations:
+  technique_note:
+  - 'None from the registry. The solution uses closure under products: a subgroup containing two involutions
+    contains their product.'
+  related_uses:
+  - The same closure argument shows that a subgroup of $S_3$ containing two different transpositions is
+    all of $S_3$ ([[grp.zoo.s3]]); the subgroup lattices of $D_4$ and $Q_8$ are drawn in [[grp.zoo.d4]]
+    and [[grp.zoo.q8]].

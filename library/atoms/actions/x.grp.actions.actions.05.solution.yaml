@@ -1,0 +1,38 @@
+id: x.grp.actions.actions.05.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** (a) True. (b) True. (c) False.
+
+  (a) The kernel of the action of $H$ is the set of $h \in H$ fixing every point, which is $H \cap K$, where $K$ is the kernel of the action of $G$. As $K = \lbrace e \rbrace$, so is $H \cap K$.
+
+  (b) Let $G$ have order $7$ and act on a set of $5$ points, with kernel $K$. By [[grp.actions.kernel-is-intersection-of-stabilisers]] $K$ is a subgroup, so by Lagrange's theorem its order divides $7$: it is $\lbrace e \rbrace$ or $G$. If $K = \lbrace e \rbrace$ the action is faithful, and [[grp.actions.quotient-acts-faithfully]] gives that $7$ divides $5! = 120$, which is false. So $K = G$: every element fixes every point.
+
+  (c) Let $G = C_8 = \langle c \rangle$. A faithful action on $4$ points is an injective homomorphism $C_8 \to S_4$, and it would send $c$ to an element of order $8$ in $S_4$. The cycle types of $S_4$ have lengths $1$; $2$; $2, 2$; $3$; $4$, so the orders of its elements are $1, 2, 3, 4$ ([[grp.permutations.order-from-cycle-type]]). No element has order $8$, so $C_8$ has no faithful action on $4$ points. Note that $8$ divides $4! = 24$: the divisibility in [[grp.actions.quotient-acts-faithfully]] is necessary for a faithful action, not sufficient.
+source:
+  path: lessons/groups/actions/01-actions.md
+  first: 419
+  last: 442
+solves: x.grp.actions.actions.05
+techniques:
+- atom: tech.compare-the-order-with-n-factorial
+  citation: '[[tech.list-the-possible-kernels]], [[tech.compare-the-order-with-n-factorial]].'
+- atom: tech.list-the-possible-kernels
+  citation: '[[tech.list-the-possible-kernels]], [[tech.compare-the-order-with-n-factorial]].'
+references:
+- grp.abelian.converse-of-lagrange
+- grp.actions.kernel-is-intersection-of-stabilisers
+- grp.actions.n-factorial
+- grp.actions.quotient-acts-faithfully
+- grp.permutations.order-from-cycle-type
+- grp.sylow.no-simple-below-60
+- tech.compare-the-order-with-n-factorial
+- tech.list-the-possible-kernels
+annotations:
+  technique_note:
+  - '[[tech.list-the-possible-kernels]], [[tech.compare-the-order-with-n-factorial]].'
+  related_uses:
+  - The argument of (b) shows that a simple group with a non-trivial action on $n$ points has order dividing
+    $n!$ (Exercise 11), and it is the engine of [[grp.actions.n-factorial]] and of [[grp.sylow.no-simple-below-60]].
+    Part (c) is one of the many ways in which the converse of a divisibility fails; compare [[grp.abelian.converse-of-lagrange]].

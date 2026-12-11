@@ -1,0 +1,39 @@
+id: x.grp.pgroups.normalisers-grow.15.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  (a) $G$ acts on its subgroups by conjugation, the orbit of $H$ is the set of its conjugates, and its stabiliser is $N_G(H)$; so $H$ has $[G : N_G(H)]$ conjugates ([[grp.actions.number-of-conjugates]]). This index divides $|G| = p^n$, so it is a power of $p$. It is $1$ exactly when $N_G(H) = G$, that is when $H$ is normal.
+
+  (b) Conjugation preserves order, so $G$ acts on the set $\mathcal{S}_k$ of its subgroups of order $p^k$. The fixed points of this action are the normal subgroups of order $p^k$, by (a). Every other orbit has size a power of $p$ greater than $1$, so a multiple of $p$. The non-normal subgroups of order $p^k$ are the union of these orbits, so their number is a multiple of $p$. Equivalently, by the fixed-point congruence ([[grp.actions.fixed-point-congruence]]), the number of subgroups of order $p^k$ is congruent modulo $p$ to the number of normal ones.
+
+  (c) $D_4$ has five subgroups of order $2$: $\langle r^2 \rangle$ is normal, and the four $\langle r^i s \rangle$ are not, falling into two orbits $\lbrace \langle s \rangle, \langle r^2 s \rangle \rbrace$ and $\lbrace \langle rs \rangle, \langle r^3 s \rangle \rbrace$ of size $2$. Four is divisible by $2$. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/05-normalisers-grow.md
+  first: 820
+  last: 841
+solves: x.grp.pgroups.normalisers-grow.15
+techniques:
+- atom: tech.act-by-conjugation-on-subgroups
+  citation: '[[tech.act-by-conjugation-on-subgroups]], [[tech.count-fixed-points-mod-p]], [[tech.interpret-the-fixed-points]].'
+- atom: tech.count-fixed-points-mod-p
+  citation: '[[tech.act-by-conjugation-on-subgroups]], [[tech.count-fixed-points-mod-p]], [[tech.interpret-the-fixed-points]].'
+- atom: tech.interpret-the-fixed-points
+  citation: '[[tech.act-by-conjugation-on-subgroups]], [[tech.count-fixed-points-mod-p]], [[tech.interpret-the-fixed-points]].'
+references:
+- grp.actions.fixed-point-congruence
+- grp.actions.number-of-conjugates
+- grp.pgroups.counting-normal-subgroups
+- grp.pgroups.counting-subgroups
+- grp.pgroups.subgroups-of-every-order.proof-conjugation-fixes-a-subgroup
+- tech.act-by-conjugation-on-subgroups
+- tech.count-fixed-points-mod-p
+- tech.interpret-the-fixed-points
+annotations:
+  technique_note:
+  - '[[tech.act-by-conjugation-on-subgroups]], [[tech.count-fixed-points-mod-p]], [[tech.interpret-the-fixed-points]].'
+  related_uses:
+  - Combined with [[grp.pgroups.counting-normal-subgroups]], (b) shows that the number of all subgroups
+    of order $p^k$ is $1$ modulo $p$, which is [[grp.pgroups.counting-subgroups]]; that lesson gives a
+    proof through [[grp.pgroups.subgroups-of-every-order.proof-conjugation-fixes-a-subgroup]] in the other
+    direction.

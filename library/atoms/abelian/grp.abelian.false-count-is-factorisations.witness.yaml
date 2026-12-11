@@ -1,0 +1,16 @@
+id: grp.abelian.false-count-is-factorisations.witness
+kind: witness
+cluster: abelian
+status: draft
+body: |-
+  $n = 6$ has two factorisations, $6$ and $2 \cdot 3$, but only one abelian group of order $6$, since $C_2 \times C_3 \cong C_6$. This is the smallest witness: for $n < 6$ the counts agree.
+
+  *Where the argument fails.* At distinctness: different factorisations can give the same group ([[grp.abelian.false-different-lists-different-groups]]). Counting factorisations counts lists, not groups. The correct count restricts to factorisations into a divisor chain ([[grp.abelian.number-of-abelian-groups]]), or to factorisations into prime powers; either is a normal form. For $p^a$ every factorisation is into prime powers, which is why prime powers give the right answer.
+source:
+  path: lessons/groups/abelian/07-invariant-factors.md
+  first: 426
+  last: 434
+refutes: grp.abelian.false-count-is-factorisations
+references:
+- grp.abelian.false-different-lists-different-groups
+- grp.abelian.number-of-abelian-groups

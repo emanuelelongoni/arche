@@ -1,0 +1,24 @@
+id: grp.abelian.eg-q-mod-z-into-prufer-groups
+kind: example
+cluster: abelian
+status: draft
+body: |-
+  **Example ($\mathbb{Q}/\mathbb{Z}$ is the direct sum of the Prüfer groups).** $\mathbb{Q}/\mathbb{Z}$ is a torsion group, and its $p$-primary component is $\mathbb{Z}(p^\infty)$ by form (b) of [[grp.abelian.prufer-group]]. So by [[grp.abelian.torsion-primary-decomposition]]
+
+  $$\mathbb{Q}/\mathbb{Z} = \bigoplus_{p} \mathbb{Z}(p^\infty) ,$$
+
+  an internal direct sum over all primes. In the invariants of [[grp.abelian.divisible-structure]]: $r_0 = 0$ and $r_p = 1$ for every prime $p$.
+
+  The proof of the decomposition is a recipe. Take $x = \overline{7/60}$, of order $60 = 4 \cdot 3 \cdot 5$. Then $q_1 = 15$, $q_2 = 20$, $q_3 = 12$, and $1 = 3 \cdot 15 + 2 \cdot 20 - 7 \cdot 12$. The components of $x$ are
+
+  $$45x = \overline{315/60} = \overline{1/4} , \qquad 40x = \overline{280/60} = \overline{2/3} , \qquad -84x = \overline{-588/60} = \overline{1/5} ,$$
+
+  and indeed $\tfrac14 + \tfrac23 + \tfrac15 = \tfrac{67}{60} = 1 + \tfrac{7}{60}$. This is the splitting of a fraction into partial fractions with prime power denominators, read modulo $1$; uniqueness of the components says that the partial fractions are unique modulo integers.
+source:
+  path: lessons/groups/abelian/11-divisible.md
+  first: 579
+  last: 591
+references:
+- grp.abelian.divisible-structure
+- grp.abelian.prufer-group
+- grp.abelian.torsion-primary-decomposition

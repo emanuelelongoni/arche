@@ -1,0 +1,25 @@
+id: grp.solvable.eg-counting-homomorphisms-to-abelian-groups
+kind: example
+cluster: solvable
+status: draft
+body: |-
+  **Example (counting homomorphisms to a cyclic group).** Let $C_m$ be cyclic of order $m$. By [[grp.solvable.abelianisation-universal-property]], the homomorphisms $G \to C_m$ correspond one to one with the homomorphisms $G^{\mathrm{ab}} \to C_m$, so only $G^{\mathrm{ab}}$ matters.
+
+  *Homomorphisms from a cyclic group.* A homomorphism from $C_k = \langle u \rangle$ to $C_m$ is fixed by the image $x$ of $u$, which must satisfy $x^k = e$; conversely each such $x$ gives one, $u^a \mapsto x^a$, which is well defined because $u^a = u^b$ forces $k \mid a - b$ and then $x^a = x^b$. In $C_m = \langle g \rangle$ the element $g^t$ satisfies $(g^t)^k = e$ exactly when $m \mid tk$, that is, when $m / \gcd(k,m)$ divides $t$; there are $\gcd(k, m)$ such $t$ with $0 \le t < m$. So there are $\gcd(k, m)$ homomorphisms $C_k \to C_m$.
+
+  *From a Klein four-group.* Write it as $\lbrace e, u, v, uv \rbrace$ with $u^2 = v^2 = e$ and $uv = vu$. A homomorphism to $C_m$ is fixed by the images $x$ of $u$ and $y$ of $v$, each with square $e$; conversely any such pair gives one, $u^a v^b \mapsto x^a y^b$, because $C_m$ is abelian and $x^2 = y^2 = e$. So there are $\gcd(2, m)^2$.
+
+  *Results.* Using the abelianisations found above:
+
+  - $S_n$ for $n \ge 2$: $S_n^{\mathrm{ab}} \cong C_2$, so $\gcd(2, m)$ homomorphisms $S_n \to C_m$.
+  - $D_n$: $\gcd(2, m)$ for $n$ odd, and $\gcd(2, m)^2$ for $n$ even.
+  - $Q_8$: $\gcd(2, m)^2$.
+  - $A_4$: $A_4^{\mathrm{ab}} \cong C_3$, so $\gcd(3, m)$.
+
+  For instance there are exactly $4$ homomorphisms from $D_4$ to $C_2$ and $4$ from $Q_8$ to $C_2$, and only $2$ from $D_5$ or from $S_5$ to $C_2$. No homomorphism from $A_4$ onto $C_2$ exists, although $A_4$ has even order; this is another way to see that $A_4$ has no subgroup of index $2$.
+source:
+  path: lessons/groups/solvable/02-derived-subgroup.md
+  first: 305
+  last: 320
+references:
+- grp.solvable.abelianisation-universal-property

@@ -1,0 +1,30 @@
+id: x.grp.abelian.divisible.11.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  Let $f : D \to G$ be a homomorphism. Its image $f(D)$ is divisible, by part 1 of [[grp.abelian.divisible-closure]] applied to $f : D \to f(D)$. It is a subgroup of the finitely generated abelian group $G$, so it is finitely generated ([[grp.abelian.subgroups-of-n-generated]]). A finitely generated divisible group is $0$ (part 5 of the same proposition). So $f(D) = 0$.
+
+  If $H \le \mathbb{Z}^n$ and $\theta : \mathbb{Q} \to H$ were an isomorphism, then $\theta$ would be a non-zero homomorphism from the divisible group $\mathbb{Q}$ to the finitely generated group $\mathbb{Z}^n$. $\blacksquare$
+
+  The argument shows more: a finitely generated abelian group is reduced, and every homomorphism from a divisible group to a reduced group is zero, because its image is a divisible subgroup.
+source:
+  path: lessons/groups/abelian/11-divisible.md
+  first: 942
+  last: 959
+solves: x.grp.abelian.divisible.11
+techniques: []
+references:
+- grp.abelian.divisible-and-reduced-parts
+- grp.abelian.divisible-closure
+- grp.abelian.eg-q-has-no-basis
+- grp.abelian.subgroups-of-n-generated
+- grp.zoo.q-divisibility-consequences
+annotations:
+  technique_note:
+  - 'None from the registry. The solution combines two stated theorems: images of divisible groups are
+    divisible, and subgroups of finitely generated abelian groups are finitely generated.'
+  related_uses:
+  - '[[grp.zoo.q-divisibility-consequences]] proves the case of homomorphisms from $\mathbb{Q}$ to finite
+    groups; the same remark, that an image of a divisible group is divisible, proves part 3 of [[grp.abelian.divisible-and-reduced-parts]];
+    [[grp.abelian.eg-q-has-no-basis]].'

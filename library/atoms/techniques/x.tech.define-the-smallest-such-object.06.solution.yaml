@@ -1,0 +1,35 @@
+id: x.tech.define-the-smallest-such-object.06.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* $J$ is given by generators, and its existence is not in question; the claim is that conjugation carries it into itself. A property of all of $J$ that holds on the generating set $U$ is proved by finding a subgroup that contains $U$ and on which the property holds.
+
+  **Answer.** D, E, A, B. Lines C and F do not belong.
+
+  D introduces $g$ and the subgroup $g^{-1} J g$. E shows that this subgroup contains $U$, using the normality of each $N_i$ for the element $g^{-1}$. A applies the minimality of $J$ to the subgroup of D and E, and rewrites the inclusion by conjugating with $g$. B concludes. Each line uses the one before it, so no other order is a proof.
+
+  C is false: a union of subgroups is in general not a subgroup (in $V_4$ the union of two subgroups of order $2$ has $3$ elements). F is false: two normal subgroups need not commute elementwise ($A_4$ and $S_4$ in $S_4$ do not). Neither is needed.
+source:
+  path: lessons/techniques/define-the-smallest-such-object.md
+  first: 335
+  last: 361
+solves: x.tech.define-the-smallest-such-object.06
+techniques:
+- atom: tech.check-on-generators
+  citation: '[[tech.check-on-generators]]: the elements $x$ with $g x g^{-1} \in J$ form the subgroup
+    $g^{-1} J g$, which contains $U$ and so contains $J$. Nothing is shown to exist, so the move of this
+    lesson is not made; its universal property is only used.'
+references:
+- grp.cosets.normality-on-generators
+- grp.order.normal-subgroup-lattice
+- grp.solvable.derived-subgroup-functorial
+- tech.check-on-generators
+annotations:
+  technique_note:
+  - '[[tech.check-on-generators]]: the elements $x$ with $g x g^{-1} \in J$ form the subgroup $g^{-1}
+    J g$, which contains $U$ and so contains $J$. Nothing is shown to exist, so the move of this lesson
+    is not made; its universal property is only used.'
+  related_uses:
+  - '[[grp.order.normal-subgroup-lattice]]; [[grp.solvable.derived-subgroup-functorial]], where the same
+    argument with an automorphism in place of a conjugation shows that $G''$ is characteristic; [[grp.cosets.normality-on-generators]].'

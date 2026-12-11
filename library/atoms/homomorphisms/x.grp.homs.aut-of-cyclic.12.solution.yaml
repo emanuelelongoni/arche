@@ -1,0 +1,35 @@
+id: x.grp.homs.aut-of-cyclic.12.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  Let $G = (\mathbb{Z}/p^e)^\times$. By [[grp.homs.units-mod-odd-prime-power]] it is cyclic of order $N = p^{e-1}(p - 1)$. As $p^e \ge 3$, $-1 \not\equiv 1$, and $(-1)^2 = 1$, so $-1$ has order $2$ in $G$; it is the only element of order $2$, because a cyclic group has only one subgroup of order $2$ ([[grp.foundations.subgroups-of-cyclic]]). A solution $x$ of $x^2 \equiv -1$ is coprime to $p$, so it is a unit.
+
+  *If $-1$ is a square.* Let $x^2 \equiv -1$. Then $x^4 \equiv 1$ and $x^2 \not\equiv 1$, so the order of $x$ divides $4$ and does not divide $2$: it is $4$. By Lagrange's theorem ([[grp.cosets.lagrange]]) $4$ divides $N = p^{e-1}(p-1)$, and since $p^{e-1}$ is odd, $4$ divides $p - 1$.
+
+  *If $p \equiv 1 \pmod 4$.* Then $4$ divides $N$, and the cyclic group $G$ has an element $x$ of order $4$ (if $c$ generates $G$, take $x = c^{N/4}$, of order $4$ by [[grp.foundations.order-of-power]]). Then $x^2$ has order $2$, so $x^2 = -1$, the only element of order $2$. $\blacksquare$
+
+  For $p = 2$ the answer is different: $-1$ is a square modulo $2$ but not modulo $4$, since odd squares are $1$ modulo $4$.
+source:
+  path: lessons/groups/homomorphisms/10-aut-of-cyclic.md
+  first: 726
+  last: 745
+solves: x.grp.homs.aut-of-cyclic.12
+techniques:
+- atom: tech.count-elements-by-order
+  citation: '[[tech.count-elements-by-order]].'
+references:
+- grp.abelian.unique-subgroup-of-order-p-cyclic
+- grp.cosets.lagrange
+- grp.foundations.order-of-power
+- grp.foundations.subgroups-of-cyclic
+- grp.homs.units-mod-odd-prime-power
+- grp.sylow.order-pq
+- tech.count-elements-by-order
+annotations:
+  technique_note:
+  - '[[tech.count-elements-by-order]].'
+  related_uses:
+  - The same argument shows that $(\mathbb{Z}/p)^\times$ contains an element of order $d$ exactly when
+    $d$ divides $p - 1$, which is used in [[grp.sylow.order-pq]] to decide when $C_q$ has an automorphism
+    of order $p$; the uniqueness of the element of order $2$ in a cyclic group also drives [[grp.abelian.unique-subgroup-of-order-p-cyclic]].

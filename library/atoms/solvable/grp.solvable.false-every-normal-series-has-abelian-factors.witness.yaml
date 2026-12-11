@@ -1,0 +1,16 @@
+id: grp.solvable.false-every-normal-series-has-abelian-factors.witness
+kind: witness
+cluster: solvable
+status: draft
+body: |-
+  $S_4$ is solvable, and $S_4 > V_4 > 1$ is a normal series: $V_4$ is normal in $S_4$, being the union of $\lbrace e \rbrace$ and a conjugacy class. But $S_4/V_4$ has order $6$ and is not abelian, since $[(1\,2), (1\,3)] = (1\,2\,3) \notin V_4$. (It is isomorphic to $S_3$.)
+
+  *Where the argument fails.* The definition asks for one abelian series. Solvability gives a lower bound on every abelian series, through [[grp.solvable.derived-series-descends-fastest]], and says nothing about series whose factors are not abelian. What is true: every normal series of a solvable group can be *refined* to one with abelian factors. Each factor is solvable, by the closure properties of [[lesson.grp.solvable.closure-properties]], and the derived series of each factor, lifted back into the group, cuts it into abelian steps.
+source:
+  path: lessons/groups/solvable/03-derived-series.md
+  first: 366
+  last: 374
+refutes: grp.solvable.false-every-normal-series-has-abelian-factors
+references:
+- grp.solvable.derived-series-descends-fastest
+- lesson.grp.solvable.closure-properties

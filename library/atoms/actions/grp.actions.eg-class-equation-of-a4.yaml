@@ -1,0 +1,27 @@
+id: grp.actions.eg-class-equation-of-a4
+kind: example
+cluster: actions
+status: draft
+body: |-
+  **Example (the class equation of $A_4$, and its normal subgroups).** $A_4$ is the group of the twelve even permutations of four points: $e$, the three products of two disjoint transpositions, and the eight $3$-cycles ([[grp.zoo.a4]]).
+
+  *Centralisers.* For a permutation $g$, the conjugate $g x g^{-1}$ is $x$ with its entries renamed by $g$, so $g$ commutes with $x$ exactly when the renaming gives $x$ back. Take $x = (1\,2)(3\,4)$. Renaming by $g$ gives $(g(1)\,g(2))(g(3)\,g(4))$, which equals $x$ exactly when $g$ carries the pairs $\lbrace 1, 2 \rbrace$ and $\lbrace 3, 4 \rbrace$ to pairs of the same split. The four elements $e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3)$ of $V_4$ do. A $3$-cycle does not: it fixes one point $d$ and moves the partner of $d$ to another point, so the pair containing $d$ is not carried to a pair of the split. So $C_{A_4}((1\,2)(3\,4)) = V_4$, of order $4$, and the class of $(1\,2)(3\,4)$ has $12 / 4 = 3$ elements: the three products of two transpositions. Now take $x = (1\,2\,3)$, which fixes only the point $4$. The renamed cycle $g x g^{-1}$ fixes only $g(4)$, so if $g$ commutes with $x$ then $g(4) = 4$. The elements of $A_4$ fixing $4$ are $e, (1\,2\,3), (1\,3\,2)$, and all three commute with $x$, being its powers. So $C_{A_4}((1\,2\,3))$ has order $3$, and the class of $(1\,2\,3)$ has $12 / 3 = 4$ elements:
+
+  $$\mathrm{cl}_{A_4}((1\,2\,3)) = \lbrace (1\,2\,3),\ (1\,3\,4),\ (1\,4\,2),\ (2\,4\,3) \rbrace .$$
+
+  The remaining four $3$-cycles, $(1\,3\,2), (1\,2\,4), (1\,4\,3), (2\,3\,4)$, form one more class of size $4$, by the same count for $(1\,3\,2)$. The centre is $\lbrace e \rbrace$. So
+
+  $$12 = 1 + 3 + 4 + 4 .$$
+
+  In $S_4$ the eight $3$-cycles form one class ([[grp.permutations.conjugacy-is-cycle-type]]); in the subgroup $A_4$ they split into two. Fewer elements are available to conjugate by.
+
+  *Normal subgroups from the class sizes.* By [[grp.actions.normal-subgroup-is-union-of-classes]], a normal subgroup of $A_4$ is a union of classes containing $\lbrace e \rbrace$, and its order divides $12$ ([[grp.cosets.lagrange]]). The possible sums are $1$, $1 + 3 = 4$, $1 + 4 = 5$, $1 + 3 + 4 = 8$, $1 + 4 + 4 = 9$ and $1 + 3 + 4 + 4 = 12$. Of these only $1$, $4$ and $12$ divide $12$. Each of those is reached by exactly one union, and each union is a subgroup: $\lbrace e \rbrace$, $V_4$ and $A_4$. So these are the normal subgroups of $A_4$.
+source:
+  path: lessons/groups/actions/06-class-equation.md
+  first: 363
+  last: 377
+references:
+- grp.actions.normal-subgroup-is-union-of-classes
+- grp.cosets.lagrange
+- grp.permutations.conjugacy-is-cycle-type
+- grp.zoo.a4

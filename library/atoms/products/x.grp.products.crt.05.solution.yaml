@@ -1,0 +1,23 @@
+id: x.grp.products.crt.05.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  (a) Suppose a prime $p$ divides every $d/d_i$. Then $p$ divides $d/d_1$, which divides $d$, so by Euclid's lemma $p$ divides some $d_j$. Since the $d_i$ are pairwise coprime, $p$ divides no $d_i$ with $i \ne j$. Then $d/d_j = \prod_{i \ne j} d_i$ is a product of integers not divisible by $p$, so it is not divisible by $p$, by Euclid's lemma. This contradicts the choice of $p$. So no prime divides all the $d/d_i$, and their gcd is $1$.
+
+  (b) Suppose the $d_i$ are not pairwise coprime: a prime $p$ divides $d_i$ and $d_j$ for some $i \ne j$. For each $k$, the number $d/d_k = \prod_{l \ne k} d_l$ has $d_i$ among its factors if $k \ne i$, and $d_j$ if $k = i$. Either way $p$ divides $d/d_k$. So $p$ divides $\gcd(d/d_1, \dots, d/d_n)$, which is then not $1$. $\blacksquare$
+source:
+  path: lessons/groups/products/03-crt.md
+  first: 623
+  last: 640
+solves: x.grp.products.crt.05
+techniques: []
+references:
+- grp.products.cyclic-coprime-splitting.proof-bezout-map
+- grp.products.lcm-equals-product
+annotations:
+  technique_note:
+  - None from the registry. Both parts follow one prime through a product with Euclid's lemma.
+  related_uses:
+  - Step 1 of [[grp.products.cyclic-coprime-splitting.proof-bezout-map]], which needs (a) to write $1
+    = \sum k_i\, d/d_i$; [[grp.products.lcm-equals-product]], whose "only if" half is the same argument.

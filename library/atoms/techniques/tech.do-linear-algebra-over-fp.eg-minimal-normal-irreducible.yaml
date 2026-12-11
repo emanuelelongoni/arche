@@ -1,0 +1,24 @@
+id: tech.do-linear-algebra-over-fp.eg-minimal-normal-irreducible
+kind: example
+cluster: techniques
+status: draft
+body: |-
+  **Minimal normal subgroups as irreducible actions.** *Serves* [[grp.solvable.minimal-normal-irreducible-action]].
+
+  *Claim.* Let $N$ be an elementary abelian normal subgroup of a group $G$, of order $p^n$. Then conjugation gives a homomorphism $G \to GL_n(\mathbb{F}_p)$ with kernel $C_G(N)$, and the subgroups of $N$ that are normal in $G$ are exactly the subspaces of $N$ mapped to themselves by every matrix in the image. In particular, if $N \ne 1$, then $N$ is a minimal normal subgroup of $G$ exactly when no subspace other than $0$ and $N$ is invariant.
+
+  For $g \in G$, conjugation by $g$ maps $N$ onto $N$, because $N$ is normal, and restricts to an automorphism of $N$; by the second instance it is linear. The map sending $g$ to this linear map is a homomorphism, because conjugation by $gh$ is conjugation by $h$ followed by conjugation by $g$, and its kernel is the set of $g$ that commute with every element of $N$. A subgroup $K \le N$ is a subspace, and it is normal in $G$ exactly when every conjugation maps it onto itself.
+
+  *$A_4$.* $N = V_4 = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$ is normal in $A_4$ and abelian, so conjugation by its own elements is the identity on it, and $A_4 = V_4 \langle t \rangle$ with $t = (1\,2\,3)$. A subspace of dimension $1$ over $\mathbb{F}_2$ is $\lbrace e, v \rbrace$, invariant exactly when $t v t^{-1} = v$. Conjugation by $t$ replaces each symbol in a cycle by its image under $t$, so it sends $(1\,2)(3\,4)$ to $(2\,3)(1\,4)$, and it fixes none of the three elements of order $2$. So no line is invariant, and $V_4$ is a minimal normal subgroup of $A_4$ ([[grp.solvable.eg-minimal-normal-subgroups-of-s4-and-a4]]).
+
+  *A group of order $56$.* Let $A$ be the $3 \times 3$ matrix over $\mathbb{F}_2$ with $A e_1 = e_2$, $A e_2 = e_3$, $A e_3 = e_1 + e_2$. Then $A^3 = A + I$, since $A^3 e_1 = A e_3 = e_1 + e_2 = (A + I) e_1$ and likewise on $e_2, e_3$. So $A$ is a root of $x^3 + x + 1$, which divides $x^7 - 1$ over $\mathbb{F}_2$ (the quotient is $x^4 + x^2 + x + 1$); hence $A^7 = I$, and $A \ne I$, so $A$ has order $7$. Let $G$ be the group of maps $x \mapsto A^k x + v$ of $\mathbb{F}_2^3$, with $0 \le k < 7$ and $v \in \mathbb{F}_2^3$; it has order $56$, and the translations $N$ form a normal subgroup isomorphic to $C_2^3$, the kernel of $x \mapsto A^k x + v \mapsto k$. Conjugating the translation by $v$ by the map $a \colon x \mapsto A x$ gives the translation by $A v$. Translations commute with each other, since $N$ is abelian, so conjugation by an element of $N$ is the identity on $N$; and every element $x \mapsto A^k x + v$ of $G$ is the power $a^k$ followed by the translation by $v$, so $G = N \langle a \rangle$ and the image of $G$ in $GL_3(\mathbb{F}_2)$ is $\langle A \rangle$. A subgroup of $N$ is therefore normal in $G$ exactly when its subspace is mapped to itself by $A$. The cyclic group $\langle A \rangle$ of order $7$ permutes the $7$ non-zero vectors. No non-zero vector is fixed: $A v = v$ would say $(A + I) v = 0$, but $A + I$ is invertible, since $(A + I)(A^2 + A) = A^3 + A = I$. So every orbit on non-zero vectors has size $7$, by [[grp.actions.orbit-stabiliser-finite-count]], and there is only one. An invariant subspace is $0$ together with a union of orbits, so it has $1$ or $8$ elements. So $N$ is a minimal normal subgroup of $G$, of order $8$, although $N$ has $14$ proper non-trivial subgroups. With the cyclic permutation matrix $P \colon e_1 \mapsto e_2 \mapsto e_3 \mapsto e_1$ in place of $A$ (a group of order $24$), the image of the group is $\langle P \rangle$ by the same reasoning, so a subspace mapped to itself by $P$ gives a subgroup normal in the whole group; the line spanned by $e_1 + e_2 + e_3$ and the plane of vectors with coordinate sum $0$ are such subspaces, and $N$ is not minimal.
+
+  The disguise: "minimal normal subgroup" is a condition on the lattice of normal subgroups of a non-abelian group. The move turns it into a condition on one matrix, or on a group of matrices, which can be decided by a computation in $\mathbb{F}_p^n$.
+source:
+  path: lessons/techniques/do-linear-algebra-over-fp.md
+  first: 174
+  last: 186
+references:
+- grp.actions.orbit-stabiliser-finite-count
+- grp.solvable.eg-minimal-normal-subgroups-of-s4-and-a4
+- grp.solvable.minimal-normal-irreducible-action

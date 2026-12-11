@@ -1,0 +1,21 @@
+id: grp.series.false-sum-of-nilpotent-endomorphisms-is-nilpotent.witness
+kind: witness
+cluster: series
+status: draft
+body: |-
+  $G = V_4 = \langle a \rangle \times \langle b \rangle$, in which every endomorphism is normal and every sum is defined. Let $f$ be the endomorphism with $f(a) = e$, $f(b) = a$, and $g$ the one with $g(a) = b$, $g(b) = e$. Then $f \circ f = 0$ and $g \circ g = 0$, and
+
+  $$(f + g)(a) = e \cdot b = b, \qquad (f + g)(b) = a \cdot e = a .$$
+
+  So $f + g$ exchanges $a$ and $b$: it is an automorphism. As matrices over the field with two elements ([[grp.products.endomorphisms-as-matrices]]) this is $\begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} + \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix} = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$. Order $4$ is the least possible: in a group of order $1$, $2$ or $3$ the only nilpotent endomorphism is $0$.
+
+  *Where the argument fails.* Both proofs call on the dichotomy, to know that $f + g$ is nilpotent as soon as it is not an automorphism and that $f \circ h^{-1}$ is nilpotent; and $V_4$ is decomposable. One might hope to avoid the dichotomy by expanding $(f + g)^m$ directly into the $2^m$ composites of $f$'s and $g$'s, as in Proof A. That works when $f \circ g = g \circ f$: in an abelian group, a sum of two *commuting* nilpotent endomorphisms is nilpotent, by the same expansion. Here $f \circ g \ne g \circ f$: $(f \circ g)(a) = f(b) = a$ and $(g \circ f)(a) = g(e) = e$, and the composite $f \circ g \circ f \circ g \circ \cdots$ never vanishes on $a$.
+
+  The writer looked for the other missing hypothesis as well: two nilpotent endomorphisms of an indecomposable finite group, *not both normal*, with a defined sum that is not nilpotent. The script found none in the eighteen indecomposable groups it tries, of orders up to $24$. Whether one exists is not known to the writer.
+source:
+  path: lessons/groups/series/12-fitting-lemma.md
+  first: 601
+  last: 615
+refutes: grp.series.false-sum-of-nilpotent-endomorphisms-is-nilpotent
+references:
+- grp.products.endomorphisms-as-matrices

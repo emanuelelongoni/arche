@@ -1,0 +1,34 @@
+id: x.grp.sylow.sylow-in-concrete-groups.16.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  **Answer.** $(p-1)^2 p^{p-1}$ of order $p^2$, and $p^p - 1 + (p-1)p^{p-1}$ of order $p$; no other orders occur except $1$.
+
+  An element $g$ of $W_2$ is given by $u = f_1 \in \mathbb{Z}/p$ and a function $f = f_2$ from $\mathbb{Z}/p$ to $\mathbb{Z}/p$: $g(x_1, x_2) = (x_1 + u, x_2 + f(x_1))$. By induction on $m$,
+
+  $$g^m(x_1, x_2) = \Bigl( x_1 + mu,\ x_2 + \sum_{i=0}^{m-1} f(x_1 + iu) \Bigr) .$$
+
+  *$u = 0$.* Then $g^m$ adds $m f(x_1)$ to the second digit, so $g$ has order $p$ unless $f = 0$. This gives $p^p - 1$ elements of order $p$.
+
+  *$u \ne 0$.* For $1 \le m < p$, $g^m$ moves the first digit, so $g^m \ne e$. At $m = p$ the first digit returns, and $x_1 + iu$ runs through all of $\mathbb{Z}/p$ as $i$ runs from $0$ to $p - 1$, so $g^p$ adds $\Sigma = \sum_{y \in \mathbb{Z}/p} f(y)$ to the second digit everywhere. If $\Sigma = 0$, $g$ has order $p$; otherwise $g^p$ has order $p$ and $g$ has order $p^2$. The functions $f$ with $\Sigma = 0$ number $p^{p-1}$ (choose $f(1), \dots, f(p-1)$ freely; $f(0)$ is then fixed). So there are $(p-1) p^{p-1}$ elements of order $p$ and $(p - 1)(p^p - p^{p-1}) = (p-1)^2 p^{p-1}$ of order $p^2$.
+
+  *Check.* $1 + (p^p - 1) + (p-1)p^{p-1} + (p-1)^2 p^{p-1} = p^p + (p-1)p^{p-1} \cdot p = p^{p+1} = |W_2|$. For $p = 2$: two elements of order $4$ and five of order $2$, as in $D_4$.
+source:
+  path: lessons/groups/sylow/05-sylow-in-concrete-groups.md
+  first: 760
+  last: 783
+solves: x.grp.sylow.sylow-in-concrete-groups.16
+techniques:
+- atom: tech.count-elements-by-order
+  citation: '[[tech.count-elements-by-order]].'
+references:
+- grp.sylow.eg-gl2-f3
+- grp.sylow.false-sylow-2-of-sn-is-dihedral
+- tech.count-elements-by-order
+annotations:
+  technique_note:
+  - '[[tech.count-elements-by-order]].'
+  related_uses:
+  - Counting elements of order $2$ is how [[grp.sylow.eg-gl2-f3]] tells its Sylow $2$-subgroup apart from
+    the dihedral group of order $16$; element orders also refute [[grp.sylow.false-sylow-2-of-sn-is-dihedral]].

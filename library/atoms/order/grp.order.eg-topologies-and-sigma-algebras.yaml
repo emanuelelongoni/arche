@@ -1,0 +1,27 @@
+id: grp.order.eg-topologies-and-sigma-algebras
+kind: example
+cluster: order
+status: draft
+body: |-
+  **Example (topologies and $\sigma$-algebras, families of families).** Let $\operatorname{Top}(X) \subseteq \mathcal{P}(\mathcal{P}(X))$ be the set of topologies on $X$ ([[grp.order.topology-and-sigma-algebra]]).
+
+  *It is intersection-closed in $\mathcal{P}(\mathcal{P}(X))$.* The intersection of the empty subfamily is $\mathcal{P}(X)$, which is a topology. Let $(\mathcal{T}_i)_{i \in I}$ be a non-empty family of topologies and $\mathcal{T} = \bigcap_i \mathcal{T}_i$. It contains $\varnothing$ and $X$, which lie in every $\mathcal{T}_i$. A subfamily $\mathcal{S} \subseteq \mathcal{T}$ is a subfamily of each $\mathcal{T}_i$, so $\bigcup \mathcal{S} \in \mathcal{T}_i$ for each $i$, and $\bigcup \mathcal{S} \in \mathcal{T}$; in the same way the intersection of two members of $\mathcal{T}$ is in $\mathcal{T}$. This is the argument that an intersection of subgroups is a subgroup, one level up. So for every family $\mathcal{S}$ of subsets of $X$ there is a least topology containing it, the *topology generated* by $\mathcal{S}$, the intersection of all topologies containing $\mathcal{S}$ ([[grp.order.intersection-structure]]). The same argument shows that the $\sigma$-algebras on $X$ form an intersection-closed family, with $\mathcal{P}(X)$ as the empty intersection, so every family generates a $\sigma$-algebra.
+
+  *From below.* The generated topology can be described in two stages: let $\mathcal{B}$ be the set of intersections of finitely many members of $\mathcal{S}$ ($X$ being the intersection of none), and $\mathcal{T}$ the set of unions of subfamilies of $\mathcal{B}$ ($\varnothing$ being the union of none). Then $\mathcal{T}$ contains $\mathcal{S}$; a union of unions of members of $\mathcal{B}$ is one; and $\bigl(\bigcup_i B_i\bigr) \cap \bigl(\bigcup_j B'_j\bigr) = \bigcup_{i, j} (B_i \cap B'_j)$ with each $B_i \cap B'_j \in \mathcal{B}$; so $\mathcal{T}$ is a topology, and every topology containing $\mathcal{S}$ contains $\mathcal{B}$ and then $\mathcal{T}$. The second stage takes unions of arbitrarily many sets, a rule with infinitely many premises.
+
+  *The union of two need not be one.* On $X = \lbrace 1, 2, 3 \rbrace$, $\mathcal{T}_1 = \lbrace \varnothing, \lbrace 1 \rbrace, X \rbrace$ and $\mathcal{T}_2 = \lbrace \varnothing, \lbrace 2 \rbrace, X \rbrace$ are topologies, and $\mathcal{T}_1 \cup \mathcal{T}_2$ is not, since it lacks $\lbrace 1 \rbrace \cup \lbrace 2 \rbrace$. Likewise $\Sigma_1 = \lbrace \varnothing, \lbrace 1 \rbrace, \lbrace 2, 3 \rbrace, X \rbrace$ and $\Sigma_2 = \lbrace \varnothing, \lbrace 2 \rbrace, \lbrace 1, 3 \rbrace, X \rbrace$ are $\sigma$-algebras whose union lacks $\lbrace 1, 2 \rbrace$. The same happens for two subgroups ([[grp.order.false-closure-of-union]]). Unlike subgroups, even the union of a chain of topologies can fail to be one ([[grp.order.false-every-closure-is-finitary]]).
+source:
+  path: lessons/groups/order/10-closure-operator.md
+  first: 479
+  last: 487
+references:
+- grp.order.false-closure-of-union
+- grp.order.false-every-closure-is-finitary
+- grp.order.intersection-structure
+- grp.order.topology-and-sigma-algebra
+relations:
+- relation: contrasts-with
+  target: grp.order.union-of-chain-of-subgroups
+  reason: Topologies and sigma-algebras are intersection-closed families of families like subgroups, but
+    their operations take infinitely many arguments, and a union of a chain of topologies need not be
+    a topology, while a union of a chain of subgroups is a subgroup.

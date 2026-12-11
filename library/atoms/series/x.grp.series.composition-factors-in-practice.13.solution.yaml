@@ -1,0 +1,46 @@
+id: x.grp.series.composition-factors-in-practice.13.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  Let $G = S_n \times C_2$ with $C_2 = \lbrace e, z \rbrace$, and write $A = A_n \times 1$, a normal subgroup isomorphic to $A_n$. By [[grp.series.composition-factors-of-products]] and [[grp.series.composition-factors-of-symmetric-groups]], the factors of $G$ are $C_2, A_n, C_2$. Let $M$ be a maximal normal subgroup. $G/M$ is the top factor of a composition series, so it is $C_2$ or $A_n$ ([[grp.series.jordan-holder]]).
+
+  *$G/M \cong A_n$ is impossible.* Then $|M| = 4$. $M \cap A$ is normal in $A$, which is simple, and smaller than $A$, so $M \cap A = 1$. For $m \in M$ and $x \in A$, the commutator $m x m^{-1} x^{-1}$ lies in $M$ and in $A$, both normal, so it is $e$: $M$ centralises $A$. The centraliser of $A_n$ in $S_n$ is normal in $S_n$ (it is the centraliser of a normal subgroup), so by [[grp.permutations.normal-subgroups-of-sn]] it is $1$, $A_n$ or $S_n$; it is not $A_n$ or $S_n$, which are not abelian, so it is $1$. Hence the centraliser of $A$ in $G$ is $1 \times C_2$, of order $2$, and cannot contain $M$.
+
+  *$G/M \cong C_2$.* Then $M$ has index $2$ and contains every square. Every $3$-cycle $t$ is a square, $t = (t^2)^2$, so $M \supseteq A$, since the $3$-cycles generate $A_n$ ([[grp.permutations.an-generated-by-3-cycles]]). The quotient $G/A$ has order $4$, and the square of every element of $G$ lies in $A$ (the square of a permutation is even, and $z^2 = e$), so $G/A \cong C_2 \times C_2$. Its three subgroups of order $2$ pull back to the three subgroups of index $2$ containing $A$:
+
+  $$M_1 = A_n \times C_2, \qquad M_2 = S_n \times 1, \qquad M_3 = \lbrace (\sigma, w) : w = e \text{ exactly when } \sigma \text{ is even} \rbrace .$$
+
+  *Counting.* $M_2 \cong S_n$ has one composition series. $\sigma \mapsto (\sigma, w_\sigma)$, with $w_\sigma = e$ for even $\sigma$ and $z$ for odd, is an isomorphism $S_n \to M_3$ (it is a homomorphism because the sign is), so $M_3$ has one, $M_3 > A > 1$. In $M_1 = A_n \times C_2$ the same two arguments, with $M_1$ in place of $G$, show that its maximal normal subgroups are $A$ (quotient $C_2$: index $2$, so it contains every $3$-cycle) and a normal subgroup of order $2$ (quotient $A_n$), which centralises $A$ and so is $1 \times C_2$; each is simple, so $c(M_1) = 2$. In all, $c(G) = 2 + 1 + 1 = 4$, and the series are
+
+  $$\begin{aligned} &G > A_n \times C_2 > A_n \times 1 > 1, && G > A_n \times C_2 > 1 \times C_2 > 1, \\ &G > S_n \times 1 > A_n \times 1 > 1, && G > M_3 > A_n \times 1 > 1. \end{aligned}$$
+
+  $\blacksquare$
+source:
+  path: lessons/groups/series/06-composition-factors-in-practice.md
+  first: 784
+  last: 809
+solves: x.grp.series.composition-factors-in-practice.13
+techniques:
+- atom: tech.take-a-maximal-normal-subgroup
+  citation: '[[tech.trap-a-commutator-in-two-normal-subgroups]]; [[tech.take-a-maximal-normal-subgroup]].'
+- atom: tech.trap-a-commutator-in-two-normal-subgroups
+  citation: '[[tech.trap-a-commutator-in-two-normal-subgroups]]; [[tech.take-a-maximal-normal-subgroup]].'
+references:
+- grp.permutations.an-generated-by-3-cycles
+- grp.permutations.normal-subgroups-of-sn
+- grp.series.composition-factors-of-products
+- grp.series.composition-factors-of-symmetric-groups
+- grp.series.counting-composition-series
+- grp.series.eg-three-groups-with-factors-c2-and-a5
+- grp.series.jordan-holder
+- tech.take-a-maximal-normal-subgroup
+- tech.trap-a-commutator-in-two-normal-subgroups
+annotations:
+  technique_note:
+  - '[[tech.trap-a-commutator-in-two-normal-subgroups]]; [[tech.take-a-maximal-normal-subgroup]].'
+  related_uses:
+  - 'The same pair of arguments gives $c(GL_2(\mathbb{F}_4)) = 2$ in Exercise 2 and the two series of
+    $A_5 \times C_2$ in [[grp.series.eg-three-groups-with-factors-c2-and-a5]]. The third subgroup $M_3$,
+    a "diagonal" copy of $S_n$, is what part 3 of [[grp.series.counting-composition-series]] would miss:
+    the formula would give $\binom{3}{1} \cdot 1 \cdot 1 = 3$.'

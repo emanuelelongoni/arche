@@ -1,0 +1,29 @@
+id: x.tech.pass-through-a-characteristic-subgroup.03.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* The argument has the shape of the move, so the question to put to it is the one the move always raises: is the subgroup passed through really characteristic in the normal subgroup, that is, does it survive every automorphism of $K$ and not only the conjugations of $K$?
+
+  **Answer.** Step 4.
+
+  Not every automorphism is a conjugation. $K$ is a copy of $V_4$: each of $r^2$, $s$, $r^2 s$ has order $2$ and the product of any two of them is the third. So every permutation of these three elements, with $e$ fixed, is an automorphism of $K$, and the one that exchanges $s$ and $r^2 s$ moves $\lbrace e, s \rbrace$ to $\lbrace e, r^2 s \rbrace$. That automorphism even comes from $D_4$: it is the restriction of $c_r$, since $r s r^{-1} = r^2 s$ and $r$ commutes with $r^2$. So the conclusion is false as well as unproved: $\lbrace e, s \rbrace$ is not normal in $D_4$.
+
+  Steps 1, 2 and 3 are true, and step 5 is a valid inference from steps 1 and 4. Step 5 is the move; it fails here only because its hypothesis, supplied by step 4, fails.
+source:
+  path: lessons/techniques/pass-through-a-characteristic-subgroup.md
+  first: 283
+  last: 308
+solves: x.tech.pass-through-a-characteristic-subgroup.03
+techniques: []
+references:
+- grp.zoo.d4-normality-not-transitive
+- grp.zoo.false-subgroups-of-abelian-groups-are-characteristic
+- tech.pass-through-a-characteristic-subgroup.false-normal-in-the-middle-will-do
+annotations:
+  technique_note:
+  - None from the registry. The solution exhibits an automorphism of $K$ that moves the subgroup, and
+    confirms with one conjugation that the conclusion is false.
+  related_uses:
+  - '[[tech.pass-through-a-characteristic-subgroup.false-normal-in-the-middle-will-do]], which is this
+    example; [[grp.zoo.false-subgroups-of-abelian-groups-are-characteristic]]; [[grp.zoo.d4-normality-not-transitive]].'

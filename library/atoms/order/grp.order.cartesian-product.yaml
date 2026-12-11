@@ -1,0 +1,21 @@
+id: grp.order.cartesian-product
+kind: definition
+cluster: order
+status: draft
+body: |-
+  **Definition (Cartesian product).** Let $(X_i)_{i \in I}$ be a family of sets. Its *Cartesian product* is the set of families $(x_i)_{i \in I}$ with $x_i \in X_i$ for every $i$:
+
+  $$\prod_{i \in I} X_i = \Bigl\lbrace\, x \subseteq I \times \bigcup_{i \in I} X_i \ :\ x \text{ is a family indexed by } I \text{ and } x_i \in X_i \text{ for every } i \in I \,\Bigr\rbrace .$$
+
+  The condition $x \subseteq I \times \bigcup_i X_i$ only makes the product a subset of a set already known; every family indexed by $I$ with $x_i \in X_i$ for every $i$ satisfies it.
+
+  An element of the product picks one element from each $X_i$, and is also called a *choice function* for the family. For each $j \in I$ the *projection* $\pi_j \colon \prod_{i} X_i \to X_j$ sends $x$ to $x_j$.
+
+  Ordered pairs are taken as known, with $(s_1, s_2) = (t_1, t_2)$ exactly when $s_1 = t_1$ and $s_2 = t_2$, and $X_1 \times X_2$ is the set of pairs $(s_1, s_2)$ with $s_1 \in X_1$ and $s_2 \in X_2$. Families, relations and maps are built from pairs, so pairs cannot be defined as families without going in a circle. Sending $(s_1, s_2)$ to the family $\lbrace (1, s_1), (2, s_2) \rbrace$ is a bijection from $X_1 \times X_2$ to $\prod_{i \in [2]} X_i$, and the two are identified through it. That identification is only a bijection used for notation: wherever an object is built from pairs (a family $x \subseteq I \times X$, a relation $R \subseteq X \times Y$, the graph of a map), $\times$ means the set of ordered pairs, never the set of families indexed by $[2]$.
+
+  Special cases. For $I = [n]$ the product is written $X_1 \times \dots \times X_n$ and its elements are the $n$-tuples $(x_1, \dots, x_n)$ with $x_i \in X_i$. When every $X_i$ is the same set $X$, the condition "$x_i \in X$ for every $i$" says exactly that $x$ is a family of elements of $X$, so the product is the set $X^I$ of all families of elements of $X$ indexed by $I$; for $I$ empty it is $\lbrace \varnothing \rbrace$. Each such family is the graph of exactly one map $I \to X$, and each map $I \to X$ has one graph, so $X^I$ is also called the set of maps $I \to X$. And $X^n$ means $X^{[n]}$. For $I$ the set of positive whole numbers the product is the set of sequences whose $i$-th term lies in $X_i$.
+source:
+  path: lessons/groups/order/01-sets-families-multisets.md
+  first: 111
+  last: 123
+references: []

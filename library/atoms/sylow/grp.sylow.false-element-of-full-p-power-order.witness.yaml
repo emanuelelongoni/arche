@@ -1,0 +1,14 @@
+id: grp.sylow.false-element-of-full-p-power-order.witness
+kind: witness
+cluster: sylow
+status: draft
+body: |-
+  $V_4 = \lbrace e, a, b, ab \rbrace$ with $p = 2$ and $p^n = 4$: each of $a$, $b$, $ab$ has order $2$. It is the smallest witness: a group of order $1$, $2$ or $3$ has $n \le 1$ for every prime, and then the statement holds. A witness that is not a $p$-group is $A_4$ with $p = 2$: its elements have orders $1$, $2$ and $3$, and none has order $4$. No smaller group will do for that: every order below $12$ that is divisible by the square of a prime ($4$, $8$, $9$) is a prime power. The dihedral group $D_6$, of order $12$, is another witness.
+
+  *Where the argument fails.* Every proof of existence produces a subgroup and says nothing about whether it is cyclic. In the inductive proof, the subgroup is a preimage of a subgroup of a quotient, and a group with a central subgroup of order $p$ and a cyclic quotient by it need not be cyclic: $V_4$ is such a group, with quotient of order $2$.
+source:
+  path: lessons/groups/sylow/02-existence.md
+  first: 388
+  last: 396
+refutes: grp.sylow.false-element-of-full-p-power-order
+references: []

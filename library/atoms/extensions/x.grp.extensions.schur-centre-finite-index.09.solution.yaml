@@ -1,0 +1,26 @@
+id: x.grp.extensions.schur-centre-finite-index.09.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** Step 2: *$c^n = y c^n y^{-1} = (y c y^{-1})^n$; the first equality because $c^n$ is central (step 1), the second because conjugation by $y$ is a homomorphism.*
+
+  Step 3 uses exactly the equation $c^n = (y c y^{-1})^n$, and nothing before step 3 provides it. The first equality needs centrality, which is where the hypothesis on $Z(G)$ enters; without it, $c^n$ and $(y c y^{-1})^n$ are conjugate but need not be equal.
+source:
+  path: lessons/groups/extensions/07-schur-centre-finite-index.md
+  first: 502
+  last: 523
+solves: x.grp.extensions.schur-centre-finite-index.09
+techniques: []
+references:
+- grp.extensions.commutator-power-shortens
+- grp.extensions.schur-centre-finite-index
+- grp.extensions.transfer-into-central-subgroup
+annotations:
+  technique_note:
+  - None from the registry. The missing step is the observation that a central element equals each of
+    its conjugates, together with the fact that conjugation is a homomorphism.
+  related_uses:
+  - This is [[grp.extensions.commutator-power-shortens]], used in Proof B of [[grp.extensions.schur-centre-finite-index]].
+    The move "a central element equals each of its conjugates, so a power can be conjugated freely" is
+    also how [[grp.extensions.transfer-into-central-subgroup]] evaluates the transfer of a central element.

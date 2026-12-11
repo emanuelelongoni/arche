@@ -1,0 +1,28 @@
+id: x.grp.foundations.subgroup-lattice.08.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  The set of subgroups $K$ of $G$ with $H \subseteq K \ne G$ is finite, since $G$ has finitely many subsets, and it is not empty, since it contains $H$. Choose a member $M$ of largest order. Then $M$ is maximal: it is not $G$, and if $K$ were a subgroup with $M \subsetneq K \subsetneq G$, then $K$ would contain $H$, differ from $G$, and have more elements than $M$, against the choice of $M$. $\blacksquare$
+
+  The same can be phrased as a climb: if $H$ is not maximal, choose $H_1$ strictly between $H$ and $G$; if $H_1$ is not maximal, choose $H_2$, and so on. The orders strictly increase and stay below $\lvert G \rvert$, so the climb stops, and it can stop only at a maximal subgroup.
+source:
+  path: lessons/groups/foundations/09-subgroup-lattice.md
+  first: 763
+  last: 778
+solves: x.grp.foundations.subgroup-lattice.08
+techniques:
+- atom: tech.choose-an-extremal-object
+  citation: '[[tech.choose-an-extremal-object]].'
+references:
+- grp.foundations.finitely-generated-has-maximal.proof-union-of-chain-stays-proper
+- grp.sylow.containment
+- tech.choose-an-extremal-object
+annotations:
+  technique_note:
+  - '[[tech.choose-an-extremal-object]].'
+  related_uses:
+  - For infinite finitely generated groups the largest member need not exist and Zorn's lemma is used
+    instead ([[grp.foundations.finitely-generated-has-maximal.proof-union-of-chain-stays-proper]]); the
+    climb above is Proof B of the same theorem with the list of elements replaced by a choice at each
+    step. Choosing a largest subgroup with a property is also how [[grp.sylow.containment]] is proved.

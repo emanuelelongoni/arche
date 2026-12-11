@@ -1,0 +1,15 @@
+id: grp.solvable.false-solvable-has-composition-series.witness
+kind: witness
+cluster: solvable
+status: draft
+body: |-
+  $\mathbb{Z}$ is abelian, hence solvable, and has no composition series. Suppose $\mathbb{Z} = G_0 > G_1 > \dots > G_n = 0$ were one, with $n \ge 1$ and repetitions removed. The last factor is $G_{n-1}/0 \cong G_{n-1}$, a non-zero subgroup of $\mathbb{Z}$, so $G_{n-1} = m\mathbb{Z}$ for some $m \ge 1$. Then $2m\mathbb{Z}$ is a subgroup of $m\mathbb{Z}$ other than $0$ and $m\mathbb{Z}$, normal because $\mathbb{Z}$ is abelian, so $G_{n-1}$ is not simple. This contradicts the factors of a composition series being simple.
+
+  *Where the argument fails.* The proof that a finite group has a composition series chooses a maximal proper normal subgroup at each step and stops because the order drops. In $\mathbb{Z}$ the descent $\mathbb{Z} > 2\mathbb{Z} > 4\mathbb{Z} > \dots$ never stops, and no term can be the last before $0$. So for infinite groups only (a) and (b) define solvability; a solvable group that does have a composition series is finite, a fact for the lesson [[lesson.grp.solvable.closure-properties]].
+source:
+  path: lessons/groups/solvable/03-derived-series.md
+  first: 393
+  last: 401
+refutes: grp.solvable.false-solvable-has-composition-series
+references:
+- lesson.grp.solvable.closure-properties

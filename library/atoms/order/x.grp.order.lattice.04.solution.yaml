@@ -1,0 +1,35 @@
+id: x.grp.order.lattice.04.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** Seven. Take $x, y, z$, an element $T$ above all three, and for each pair an element above that pair only: $w_{xy}$ above $x$ and $y$, $w_{xz}$ above $x$ and $z$, $w_{yz}$ above $y$ and $z$, with no other relations between distinct elements.
+
+  Its covers are $x, y \lessdot w_{xy}$; $x, z \lessdot w_{xz}$; $y, z \lessdot w_{yz}$; and $x, y, z \lessdot T$: three elements at the bottom and four at the top.
+
+  *The example works.* It is a partial order: no element lies strictly above one of $w_{xy}, w_{xz}, w_{yz}, T$, so the only chains $u < v < w$ would need $v$ to be one of $x, y, z$ and $u$ below it, and nothing lies strictly below $x$, $y$ or $z$; so transitivity has no case to check. The upper bounds of $\lbrace x, y \rbrace$ are $w_{xy}$ and $T$, which are incomparable, so $\lbrace x, y \rbrace$ has no least upper bound; the same holds for the other two pairs. The only upper bound of $\lbrace x, y, z \rbrace$ is $T$, since each $w$ lies above only two of the three; so $T$ is its supremum.
+
+  *No smaller poset works.* Let $P$ be any such poset and $T$ the supremum of $\lbrace x, y, z \rbrace$. $T$ is an upper bound of $\lbrace x, y \rbrace$. If every upper bound of $\lbrace x, y \rbrace$ lay above $T$, then $T$ would be the supremum of $\lbrace x, y \rbrace$; so some upper bound $w$ of $\lbrace x, y \rbrace$ satisfies $T \not\le w$. Then $w$ is not above $z$: an upper bound of all three lies above $T$. So $w$ lies above $x$ and $y$ but not $z$; it is not $x$, $y$ or $z$, which are pairwise incomparable, and not $T$. In the same way there are an element above $x$ and $z$ but not $y$, and an element above $y$ and $z$ but not $x$. These three elements are distinct, because each is above a different pair of $x, y, z$ and not above the third. With $x$, $y$, $z$ and $T$ that makes seven distinct elements.
+source:
+  path: lessons/groups/order/09-lattice.md
+  first: 608
+  last: 627
+solves: x.grp.order.lattice.04
+techniques:
+- atom: tech.read-the-hasse-diagram
+  citation: '[[tech.read-the-hasse-diagram]]: the upper bounds of each pair are read off the upward lines
+    of the diagram. The lower bound uses no technique from the registry: it shows that each pair needs
+    an upper bound of its own, avoiding $T$.'
+references:
+- grp.order.eg-finite-divisor-sets
+- grp.order.eg-hasse-diagrams
+- grp.order.false-bounded-pairs-have-suprema
+- tech.read-the-hasse-diagram
+annotations:
+  technique_note:
+  - '[[tech.read-the-hasse-diagram]]: the upper bounds of each pair are read off the upward lines of the
+    diagram. The lower bound uses no technique from the registry: it shows that each pair needs an upper
+    bound of its own, avoiding $T$.'
+  related_uses:
+  - '[[grp.order.false-bounded-pairs-have-suprema]] is the same failure for one pair; [[grp.order.eg-finite-divisor-sets]]
+    shows it among divisors; [[grp.order.eg-hasse-diagrams]].'

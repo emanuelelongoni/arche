@@ -1,0 +1,29 @@
+id: grp.homs.eg-out-small-groups
+kind: example
+cluster: homomorphisms
+status: draft
+body: |-
+  **Example (automorphism groups of some small groups).** The table is a selection, not a list of all groups up to order $10$: it leaves out, for instance, $C_7$, $C_8$, $C_2^3$ and $\mathbb{Z}/4 \times \mathbb{Z}/2$, the last of which is Exercise 4. The orders below come from this lesson and from the exercises named. For the cyclic rows: an automorphism $f$ of $C_n = \langle g \rangle$ is fixed by $f(g)$ ([[grp.homs.determined-on-generators]]), which has order $n$ ([[grp.homs.isomorphism-invariants]]). Conversely, if $g^k$ has order $n$, the power map $x \mapsto x^k$ is an endomorphism, because $C_n$ is abelian and so $(xy)^k = x^k y^k$; its image contains $\langle g^k \rangle$, which has $n$ elements and so is all of $C_n$; and a surjective map from a finite set to itself is a bijection. So $|\operatorname{Aut}(C_n)|$ is the number of elements of order $n$ in $C_n$: for $n = 2, 3, 4, 5, 6$ these are $g^k$ with $k = 1$; $1, 2$; $1, 3$; $1, 2, 3, 4$; $1, 5$. ([[grp.homs.aut-of-cyclic]] proves in general that $\operatorname{Aut}(C_n)$ has $\varphi(n)$ elements, $\varphi$ being Euler's function.)
+
+  | Group | order of Aut | order of Inn | order of Out | where |
+  |---|---|---|---|---|
+  | $C_2$ | $1$ | $1$ | $1$ | cyclic |
+  | $C_3$ | $2$ | $1$ | $2$ | cyclic |
+  | $C_4$ | $2$ | $1$ | $2$ | cyclic |
+  | $V_4$ | $6$ | $1$ | $6$ | theorem above |
+  | $C_5$ | $4$ | $1$ | $4$ | cyclic |
+  | $C_6$ | $2$ | $1$ | $2$ | cyclic |
+  | $S_3$ | $6$ | $6$ | $1$ | theorem above |
+  | $D_4$ | $8$ | $4$ | $2$ | example above |
+  | $Q_8$ | $24$ | $4$ | $6$ | Exercise 11 |
+  | $D_5$ | $20$ | $10$ | $2$ | Exercise 12 |
+
+  For abelian groups the middle column is $1$ and $\operatorname{Out} = \operatorname{Aut}$. Apart from $C_2$, whose only automorphism is the identity map $c_e$, $S_3$ is the only group in the table all of whose automorphisms are inner. $\operatorname{Aut}(V_4)$ and $\operatorname{Out}(Q_8)$ are non-abelian of order $6$; both are copies of $S_3$, by the theorem on $V_4$ and by Exercise 11.
+source:
+  path: lessons/groups/homomorphisms/09-automorphisms.md
+  first: 460
+  last: 477
+references:
+- grp.homs.aut-of-cyclic
+- grp.homs.determined-on-generators
+- grp.homs.isomorphism-invariants

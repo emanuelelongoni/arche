@@ -1,0 +1,21 @@
+id: grp.products.eg-dihedral
+kind: example
+cluster: products
+status: draft
+body: |-
+  **Example (dihedral groups).** Inversion $x \mapsto -x$ is an automorphism of $\mathbb{Z}/n$ whose square is the identity, so $C_n \rtimes_{-1} C_2$ is defined for every $n \ge 1$, with $(i, j)(k, l) = (i + (-1)^j k,\ j + l)$.
+
+  - For $n = 3$ this is Case 1 of the pair: $(i, j) \mapsto r^i s^j$ is a bijection onto the six symmetries of the triangle, and the pair showed that it turns this multiplication into composition. So $C_3 \rtimes_{-1} C_2 \cong S_3$ ([[grp.zoo.s3]]).
+  - For $n \ge 3$, label the corners of a regular $n$-gon by $\mathbb{Z}/n$ in order round the polygon, and let $\rho : x \mapsto x + 1$ (a rotation) and $\sigma : x \mapsto -x$ (a reflection). Then $\sigma \rho \sigma^{-1}$ sends $x$ to $-(-x + 1) = x - 1$, so $\sigma \rho \sigma^{-1} = \rho^{-1}$ and hence $\sigma^j \rho^i \sigma^{-j} = \rho^{(-1)^j i}$. This is condition $(\ast)$ of the universal property [[grp.products.semidirect-universal-property]] for $\alpha(i) = \rho^i$ and $\beta(j) = \sigma^j$, so $(i, j) \mapsto \rho^i \sigma^j$ is a homomorphism into $D_n$. It is injective: if $\rho^i \sigma^j$ is the identity, it sends $0$ to $i$, so $i = 0$; then $\sigma^j$ is the identity, and $\sigma$ is not, since it sends $1$ to $-1 \ne 1$ when $n \ge 3$, so $j = 0$. Both groups have $2n$ elements ([[grp.zoo.dn]]), so it is an isomorphism. So $C_n \rtimes_{-1} C_2 \cong D_n$. This is developed in [[grp.products.dihedral-as-semidirect]].
+  - For $n = 1, 2$ inversion is the identity of $\mathbb{Z}/n$, so the action is trivial and the product is $C_n \times C_2$.
+  - The same rule on $\mathbb{Z} \times \mathbb{Z}/2$ gives $\mathbb{Z} \rtimes_{-1} C_2$. The pair $(k, j)$ corresponds to the map $x \mapsto (-1)^j x + k$ of $\mathbb{Z}$, and composing two such maps multiplies their pairs by the twisted rule, since $(-1)^j\bigl((-1)^l x + m\bigr) + k = (-1)^{j+l} x + \bigl(k + (-1)^j m\bigr)$. This is the infinite dihedral group, [[grp.zoo.infinite-dihedral]].
+source:
+  path: lessons/groups/products/07-semidirect-product.md
+  first: 485
+  last: 492
+references:
+- grp.products.dihedral-as-semidirect
+- grp.products.semidirect-universal-property
+- grp.zoo.dn
+- grp.zoo.infinite-dihedral
+- grp.zoo.s3

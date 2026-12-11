@@ -1,0 +1,34 @@
+id: x.tech.choose-an-extremal-object.08.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* A normal subgroup of index $p$ is one that cannot be enlarged among proper normal subgroups and whose quotient is as small as possible. Taking a proper normal subgroup of largest order gives the first property for free, and the rest of the proof shows that the quotient is then forced to have order $p$.
+
+  **Answer.** D, G, A, E, B. Lines C and F do not belong.
+
+  D chooses $N$. G uses the choice and the correspondence theorem. A uses G's conclusion that there are only two normal subgroups. E uses A's conclusion that $G/N$ is abelian, together with G. B uses E. Each line needs the one before it, so no other order is a proof.
+
+  C assumes what is to be proved: that $G/N$ has the least order among non-trivial quotients is true, but nothing yet shows that a quotient of order $p$ exists. F is false: in $D_4$ the subgroup $\lbrace e, s \rbrace$ is not normal, since $r s r^{-1} = r^2 s$.
+source:
+  path: lessons/techniques/choose-an-extremal-object.md
+  first: 376
+  last: 403
+solves: x.tech.choose-an-extremal-object.08
+techniques:
+- atom: tech.choose-an-extremal-object
+  citation: '[[tech.choose-an-extremal-object]]; [[tech.take-a-maximal-normal-subgroup]].'
+- atom: tech.take-a-maximal-normal-subgroup
+  citation: '[[tech.choose-an-extremal-object]]; [[tech.take-a-maximal-normal-subgroup]].'
+references:
+- grp.pgroups.maximal-subgroups
+- grp.pgroups.subgroups-of-every-order
+- grp.series.composition-series-exists.proof-descend-through-maximal-normal-subgroups
+- tech.choose-an-extremal-object
+- tech.take-a-maximal-normal-subgroup
+annotations:
+  technique_note:
+  - '[[tech.choose-an-extremal-object]]; [[tech.take-a-maximal-normal-subgroup]].'
+  related_uses:
+  - '[[grp.pgroups.subgroups-of-every-order]]; [[grp.pgroups.maximal-subgroups]], whose maximal subgroups
+    are all normal of index $p$; [[grp.series.composition-series-exists.proof-descend-through-maximal-normal-subgroups]].'

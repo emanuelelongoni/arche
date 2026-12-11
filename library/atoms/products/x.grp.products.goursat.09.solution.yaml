@@ -1,0 +1,30 @@
+id: x.grp.products.goursat.09.solution
+kind: solution
+cluster: products
+status: draft
+body: '**Answer.** Step 5 is wrong. A quintuple includes the isomorphism $\theta$, and a pair of sections
+  with isomorphic quotients $Q$ gives one subgroup for each isomorphism, that is $|\operatorname{Aut}(Q)|$
+  subgroups. For trivial quotients that is $1$, so step 3 is right; but $\mathbb{Z}/3$ has two automorphisms,
+  $x \mapsto x$ and $x \mapsto -x$ ([[grp.homs.aut-of-cyclic]]), so the pair in step 4 gives two subgroups:
+  $\lbrace (x, x) \rbrace$ and $\lbrace (x, -x) \rbrace$. The right count is $4 + 2 = 6$, as in [[x.grp.products.goursat.01]].'
+source:
+  path: lessons/groups/products/05-goursat.md
+  first: 693
+  last: 713
+solves: x.grp.products.goursat.09
+techniques:
+- atom: tech.count-by-successive-choices
+  citation: '[[tech.count-by-successive-choices]]: the third choice, of an isomorphism, is the one the
+    faulty count leaves out.'
+references:
+- grp.homs.aut-of-cyclic
+- grp.products.false-subgroup-count-multiplies
+- grp.products.subgroups-of-cp-squared
+- tech.count-by-successive-choices
+- x.grp.products.goursat.01
+annotations:
+  technique_note:
+  - '[[tech.count-by-successive-choices]]: the third choice, of an isomorphism, is the one the faulty
+    count leaves out.'
+  related_uses:
+  - '[[grp.products.subgroups-of-cp-squared]], whose Proof B counts the $p - 1$ graphs; [[grp.products.false-subgroup-count-multiplies]].'

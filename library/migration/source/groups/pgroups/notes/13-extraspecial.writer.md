@@ -1,0 +1,52 @@
+# Writer's doubts: `13-extraspecial`
+
+Written by the writer of the lesson on 9 December 2026, before any attack. These are the units the writer was least sure of; nothing here has been checked.
+
+## Least sure of
+
+No claim of the plan entry was found to be false. Its numbers (19 and 11 involutions, 2^(2n) ± 2^n − 1, p^(2n) + p − 1 classes, maximal abelian subgroups of order p^(n+1), the four witnesses) all agree with the script. Two places where the plan is loose rather than wrong:
+
+- The plan defines the central product only "of two groups with centres of order p", but its own example C_4 o D_4 glues a proper subgroup of the centre of C_4. The lesson defines the central product for any pair of isomorphic central subgroups.
+- The plan's idea line for "at most two" ("show D_4 o D_4 = Q_8 o Q_8 ... so at most two groups remain") skips a step: that a central product is determined up to isomorphism by its factors (and that the identification of the centres does not matter for odd p). The lesson supplies this with the normal form theorem. This is the unit to attack first.
+
+Proved in general but scripted only on instances:
+
+- `grp.pgroups.extraspecial-normal-form`, part 3 (same data implies isomorphic): the argument is that the product formula and the three reduction rules hold in both groups, so the bijection of reduced words is a homomorphism. The writer is fairly sure, but the step "the same reductions give w*(a, b, c) = w*(a°, b°, c°)" carries the whole theorem. Script: for 13 central products of order 32, 128, 243 the map of generators onto the model E(p, data) is an isomorphism; the product formula on 300 random pairs each. Nothing at p ≥ 5 beyond order 125 (where only invariants are computed), nothing at n ≥ 4.
+- `grp.pgroups.extraspecial-classification.proof-identify-coincidences-among-central-products`: Step 1 (a standard pair in each factor, in particular the scaling x -> x^a, y -> y^b for odd p), Step 2 (the two substitutions; every commutator in them was computed by hand and the script asserts them at order 32, 128 and 243, p = 2 and 3 only), and the paragraph "The named groups", which claims that an iterated external central product has a symplectic family made of one standard pair per factor. For p ≥ 5 Step 2 is checked by nothing but the hand computation.
+- `grp.pgroups.extraspecial-power-form`, part 4 for p = 2: the count of zeros by the product of the sums of (−1)^q over the planes. Scripted for n = 2, 3 (and n = 1 through the models). The general n rests on the proof.
+- `grp.pgroups.extraspecial-classes`, part 2: dim W^perp = 2n − dim W, proved by restricting functionals. Part 3 was scripted by listing all abelian subgroups at orders 8, 27, 32, 243 and for two of the four products of order 128; part 2 is not scripted separately.
+- `grp.pgroups.extraspecial-symplectic-form.proof-duality-across-a-maximal-abelian-subgroup`: uses that Hom(E, Z) has |E| elements for E elementary abelian, and that G/A is elementary abelian because A contains G' = Phi(G). Not scripted as such (the script checks |A| = p^(n+1) and C_G(A) = A for all maximal abelian A in the groups above).
+- `grp.pgroups.extraspecial-central-product-decomposition`: the theorem is stated with a symplectic family of exactly n pairs where |G| = p^(1+2n), while the inductive proof of part 1 does not assume that form of the order and produces it. A checker should confirm there is no circularity with `extraspecial-symplectic-form` (part 2 of the decomposition uses the dimension 2n from that theorem; part 1 does not).
+- Exercise 14 (level 4): parts (b) and (c), in particular that f is non-degenerate on U (taken from "E is extraspecial with E/Z = U") and the choice of η. Scripted only at order 243 (K has order 81, centre of order 9, exponent 3, and is E x <w>), i.e. p = 3, n = 2.
+- Exercise 13: the structure in (a) to (c) is argued; the finer counts in (d) (18 + 2 and 10 + 10 subgroups D_4 and Q_8; the isomorphism types C_2 x D_4, C_2 x Q_8, C_4 o D_4 of the subgroups of order 16; 110 and 78 subgroups) come from the script, which identifies the subgroups of order 16 by element orders only. The text gives an argument for "exactly two Q_8" and for the 24 Klein subgroups, and none for the types of the subgroups of order 16.
+- Exercise 15: the solution never shows that every map g -> g λ(g) is an automorphism (it is not needed for the inclusion-and-count argument). Scripted on six groups of order at most 32.
+- Exercise 8: the remark that (a, b, c) -> (ka, b, kc) is an automorphism of H_p was checked by hand only.
+- `grp.pgroups.eg-extraspecial-groups-of-order-32`: "six C_2^3 and nine C_4 x C_2" is from the script (types identified by element orders); the argument that D_4 o Q_8 has no elementary abelian subgroup of order 8 is by hand and its conclusion is asserted by the script.
+- `grp.pgroups.false-extraspecial-of-order-p-fourth`: that the nine groups built are all the non-abelian groups of order 16 is quoted from `grp.pgroups.order-16-list`, a lesson not yet written. The script only shows that the nine are pairwise non-isomorphic and that none is extraspecial. The statement itself rests on the theorem, not on the list.
+
+Further:
+
+- The two proof units of the classification are two halves of one proof; the lesson says so. A second idea is given only for the single claim D_4 o D_4 ≅ Q_8 o Q_8 (generators against counting), in the comparison paragraph. Only one idea is offered for the decomposition theorem.
+- The definition unit `grp.pgroups.central-product` carries two propositions and has a proof unit `of=` the definition, as the exemplar does for the stabiliser. It is marked `script` although its general statements are proved, not scripted; the Check record says which.
+- `grp.pgroups.extraspecial-classification` and `grp.pgroups.extraspecial-classes` are marked `script` because their concrete numbers are asserted for small p and n; the general theorems are not machine-checked, and the Check record says so. A stricter reading of FORMAT section 8 would mark them `none`.
+- "Where else" pointers to lessons not yet written (grp.products central products, grp.pgroups.aut-acts-on-frattini-quotient, order-16 units, grp.linear.counting-subspaces) describe those units from the blueprint's gist lines only.
+- The Connections section names the Arf invariant and quadratic forms over F_2 without proof; nothing in the lesson depends on those names.
+
+## Departures from the plan
+
+- `grp.pgroups.central-product` is defined for any isomorphic central subgroups A, B (the plan: centres of order p), and includes the external/internal comparison with a proof unit `...proof-multiplication-map-and-its-kernel`.
+- Theorems added, each with a proof: `grp.pgroups.central-product-of-extraspecial-groups` (plan: a true-or-false theme), `grp.pgroups.extraspecial-normal-form`, `grp.pgroups.extraspecial-power-form`.
+- Proofs added: `grp.pgroups.extraspecial-symplectic-form.proof-duality-across-a-maximal-abelian-subgroup` (order only), `grp.pgroups.extraspecial-classes.proof-average-the-centraliser-orders` (class count only).
+- `grp.pgroups.extraspecial-symplectic-form` has a part 3 (symplectic basis); `grp.pgroups.extraspecial-central-product-decomposition` is stated through "symplectic families"; `grp.pgroups.extraspecial-classes` has a part 2 on centralisers; the classification adds independence of the identification of centres, M o M ≅ H o M, and the criterion by the data (parity of Σ ε_i δ_i for p = 2).
+- The pair shows three gluings (D_4 with D_4, D_4 with Q_8, Q_8 with Q_8) where the plan has two. The theme "prove D_4 o D_4 ≅ Q_8 o Q_8 by two commuting quaternion subgroups" is not an exercise: it is the witness of the first false statement and Step 2 of the classification; Exercise 11 asks for the same move in C_4 o D_4.
+- Examples: an example on order 243 is added; the pair id `grp.pgroups.pair-gluing-two-groups-of-order-8` and the example ids are the writer's.
+- Exercise themes changed: the definition is checked on a selection of groups (Exercise 1), not on every group of order 16; "prove the order is p^(1+2n)" and "prove maximal abelian subgroups have order p^(n+1)" are proved in the Proofs section, and Exercises 16 and 10 treat the determinant argument and the number of such subgroups; "a central product of extraspecial groups is extraspecial" is a theorem; the class-count theme is the theorem and Exercise 17 only applies it; the find-the-flaw witness is C_2 x D_4. Exercises 14 to 17 are not in the plan. 17 exercises.
+- Techniques: the plan's `tech.linearise-over-f-p`, `tech.move-central-commutators`, `tech.count-involutions` are not in the registry; registry ids are used and `tech.turn-the-commutator-into-a-form` is proposed.
+- Commutator convention x y x^-1 y^-1 (lessons 09, 10), not the blueprint header's.
+
+## Overlaps and ids
+
+- Heavy overlap with the planned lesson `central-products` of `grp.products`: `grp.products.central-product`, `central-product-recognition` (proved here as part 2 of `grp.pgroups.central-product`), `central-product-centre` (proved here inside `central-product-of-extraspecial-groups`), `d4-d4-is-q8-q8` (the same generators r_1, s_1 r_2, r_2, s_2 r_1, and the same quadratic-form count), `central-product-of-order-p-cubed`, `central-product-depends-on-amalgam` (Exercise 8 is a different witness), and the example of the Pauli group. These ids are cited, none is redefined.
+- `grp.nilpotent.class-two-commutator-pairing` (planned) lists "extraspecial groups as central products: the pairing is a non-degenerate symplectic form" among its examples; `grp.pgroups.class-two-commutator-pairing` (lesson 09) already says the form exists; Exercise 16 of lesson 09 proves the even index for |G'| = p. The present theorem on the form repeats that argument for the extraspecial case.
+- `grp.pgroups.order-16-list` and `grp.pgroups.order-16-invariants` (lesson 14, not written) are cited for the nine non-abelian groups of order 16.
+- Ids wanted and not found: a unit for "a finite-dimensional vector space and its dual have the same dimension / a functional on a subspace extends" (said in words); a unit for the Kronecker product of matrices (defined in the statement of Exercise 12); a zoo id for the Pauli group C_4 o D_4 (described in words); a unit for Krull–Schmidt (mentioned in words in the first false statement). `grp.homs.inn` does not exist; `grp.homs.inner-automorphisms` is cited.

@@ -1,0 +1,17 @@
+id: grp.series.false-one-maximal-normal-subgroup-means-indecomposable.witness
+kind: witness
+cluster: series
+status: draft
+body: |-
+  $G = \mathbb{Q} \times C_2$, which is decomposable as written. Its only maximal normal subgroup is $\mathbb{Q} \times 1$. Indeed let $M$ be a maximal normal subgroup. Then $G/M$ is simple ([[grp.homs.maximal-normal-subgroup]], part 1) and abelian, so of prime order $p$ ([[grp.homs.simple-abelian]]). For $x \in \mathbb{Q}$ the element $(x, e)$ is $p$ times $(x/p, e)$ in additive notation for the first coordinate, so its image in $G/M$ is the $p$-th power of an element of a group of order $p$, which is the identity. So $\mathbb{Q} \times 1 \le M$. Since $\mathbb{Q} \times 1$ has index $2$ in $G$ and $M \ne G$, $M = \mathbb{Q} \times 1$. And $\mathbb{Q} \times 1$ is a maximal normal subgroup, its quotient having order $2$.
+
+  *Where the argument fails.* At "every normal subgroup other than $G$ lies in a maximal normal subgroup". The factor $1 \times C_2$ is a normal subgroup other than $G$ and does not lie in $\mathbb{Q} \times 1$; it lies in no maximal normal subgroup at all. In Proof A the failing step is "$H$ has a maximal normal subgroup": $\mathbb{Q}$ has none ([[grp.homs.false-every-group-has-maximal-normal]]). For finite groups the criterion is not vacuous and not necessary: $D_4$ is indecomposable with three maximal normal subgroups.
+source:
+  path: lessons/groups/series/11-indecomposable-groups.md
+  first: 676
+  last: 684
+refutes: grp.series.false-one-maximal-normal-subgroup-means-indecomposable
+references:
+- grp.homs.false-every-group-has-maximal-normal
+- grp.homs.maximal-normal-subgroup
+- grp.homs.simple-abelian

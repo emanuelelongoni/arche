@@ -1,0 +1,15 @@
+id: grp.linear.false-sl-faithful-on-points.witness
+kind: witness
+cluster: linear
+status: draft
+body: |-
+  $-I \in SL_2(\mathbb{F}_3)$: it has determinant $(-1)^2 = 1$, it is not $I$ because $-1 \ne 1$ in $\mathbb{F}_3$, and it fixes all four points of $P^1(\mathbb{F}_3)$. This is the smallest witness: $SL_2(\mathbb{F}_2)$ acts faithfully. In general the kernel is $\lbrace aI : a^n = 1 \rbrace$, of order $\gcd(n, q - 1)$ over $\mathbb{F}_q$ ([[grp.linear.centre-of-gl]]); the statement is true exactly when $1$ is the only $n$-th root of unity in $F$, for example for $SL_3(\mathbb{F}_2)$, $SL_3(\mathbb{F}_3)$ and $SL_2(\mathbb{F}_4)$.
+
+  *Where the argument fails.* $\det(aI) = a^n$, not $a$. The group that acts faithfully is the quotient $PSL_n(F)$.
+source:
+  path: lessons/groups/linear/07-projective-space.md
+  first: 487
+  last: 495
+refutes: grp.linear.false-sl-faithful-on-points
+references:
+- grp.linear.centre-of-gl

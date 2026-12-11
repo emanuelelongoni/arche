@@ -1,0 +1,46 @@
+id: grp.linear.orders-of-unipotent-matrices.proof-binomial-theorem-in-characteristic-p
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof of the theorem on orders of unipotent matrices.**
+
+  *Idea.* $I$ and $N$ commute, so $(I + N)^k$ is expanded by the binomial theorem. In characteristic $p$ all the middle coefficients of the $p$-th power vanish; in characteristic $0$ the lowest surviving term $kN^r$ cannot vanish.
+
+  *1.* Since $I$ and $N$ commute, $(I + N)^p = \sum_{i=0}^{p} \binom{p}{i} N^i$. For $0 < i < p$ the prime $p$ divides $\binom{p}{i}$: it divides $p! = \binom{p}{i}\, i!\, (p - i)!$ but none of the factors of $i!\,(p - i)!$, all of which are less than $p$. In characteristic $p$ those terms vanish, so $(I + N)^p = I + N^p$. Induction on $k$: if $g^{p^k} = I + N^{p^k}$, then, since $N^{p^k}$ is again a matrix commuting with $I$,
+
+  $$g^{p^{k+1}} = \bigl(I + N^{p^k}\bigr)^p = I + \bigl(N^{p^k}\bigr)^p = I + N^{p^{k+1}} .$$
+
+  So $g^{p^k} = I$ exactly when $N^{p^k} = 0$. By [[grp.linear.unipotent-matrix]], $N^n = 0$, so $N^{p^e} = 0$ and $g^{p^e} = I$. Hence the order of $g$ divides $p^e$ ([[grp.foundations.order-of-element]]); it is $p^m$ for some $m \le e$. Then $g^{p^m} = I$, so $N^{p^m} = 0$; and if $m \ge 1$, $g^{p^{m-1}} \ne I$, so $N^{p^{m-1}} \ne 0$. So $m$ is the least integer with $N^{p^m} = 0$.
+
+  *2.* Let $N_0 = e_{12} + e_{23} + \cdots + e_{n-1,n}$, so $J_n = I + N_0$. Then $N_0 e_1 = 0$ and $N_0 e_j = e_{j-1}$ for $j \ge 2$, so $N_0^r e_{r+1} = e_1 \ne 0$ for $r \le n - 1$. So $N_0^r \ne 0$ for $r < n$, while $N_0^n = 0$. By part 1 the order of $J_n$ is the least $p^m$ with $p^m \ge n$, which is $p^e$. Every element of $U_n(F)$ is unipotent ([[grp.linear.unipotent-matrix]]), so by part 1 its order divides $p^e$, and $J_n \in U_n(F)$ has order $p^e$: the exponent of $U_n(F)$ is $p^e$. For $n \ge 2$ we have $e \ge 1$, and $e = 1$ exactly when $n \le p$.
+
+  *3.* Let $F$ have characteristic $0$ and $g \ne I$, so $N \ne 0$. Since $N^n = 0$, there is a largest $r$ with $N^r \ne 0$, and $1 \le r \le n - 1$. Suppose $g^k = I$ for some $k \ge 1$. Then
+
+  $$0 = (I + N)^k - I = kN + \binom{k}{2} N^2 + \cdots + N^k .$$
+
+  Multiply by $N^{r-1}$: every term $\binom{k}{i} N^{i + r - 1}$ with $i \ge 2$ has $i + r - 1 \ge r + 1$, so it vanishes, and what is left is $k N^r = 0$. In characteristic $0$, $k \ne 0$ in $F$, so $N^r = 0$, a contradiction. So no positive power of $g$ is $I$. $\blacksquare$
+
+
+  The argument of part 3 shows more: in any characteristic, if $g^k = I$ for a $k$ that is not zero in $F$, then $g = I$. In characteristic $p$ this is another way to see that the order of a unipotent matrix is a power of $p$.
+source:
+  path: lessons/groups/linear/05-unitriangular-and-heisenberg.md
+  first: 425
+  last: 448
+cited_uses:
+- atom: grp.foundations.order-of-element
+  citation: '[[grp.linear.unipotent-matrix]], [[grp.foundations.order-of-element]]; the binomial theorem
+    for commuting matrices.'
+- atom: grp.linear.unipotent-matrix
+  citation: '[[grp.linear.unipotent-matrix]], [[grp.foundations.order-of-element]]; the binomial theorem
+    for commuting matrices.'
+legacy_target: grp.linear.orders-of-unipotent-matrices
+references:
+- grp.foundations.order-of-element
+- grp.linear.unipotent-matrix
+annotations:
+  uses_note:
+  - '[[grp.linear.unipotent-matrix]], [[grp.foundations.order-of-element]]; the binomial theorem for commuting
+    matrices.'
+  packaging:
+  - Direct, with an induction on $k$ in part 1; part 3 by contradiction.

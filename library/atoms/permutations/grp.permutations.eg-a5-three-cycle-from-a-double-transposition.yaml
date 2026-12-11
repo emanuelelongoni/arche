@@ -1,0 +1,19 @@
+id: grp.permutations.eg-a5-three-cycle-from-a-double-transposition
+kind: example
+cluster: permutations
+status: draft
+body: |-
+  **Example (a $3$-cycle from $(1\,2)(3\,4)$).** Let $x = (1\,2)(3\,4)$ and $g = (1\,2\,5)$. Applying $g$ to the entries of $x$ gives
+
+  $$g x g^{-1} = (2\,5)(3\,4) .$$
+
+  The two double transpositions $x$ and $g x g^{-1}$ share the transposition $(3\,4)$, which cancels in their product:
+
+  $$x \cdot g x g^{-1} = (1\,2)(3\,4)(2\,5)(3\,4) = (1\,2)(2\,5) = (1\,2\,5), \qquad g x g^{-1} \cdot x = (2\,5)(1\,2) = (1\,5\,2) .$$
+
+  Either product is a $3$-cycle, and both lie in every normal subgroup of $A_5$ that contains $x$. The second product is the element $g x g^{-1} x^{-1}$ of Proof B, because $x^{-1} = x$. The fifth point is essential: $g$ had to move a point of $x$ to the point that $x$ fixes.
+source:
+  path: lessons/groups/permutations/10-a5-simple.md
+  first: 372
+  last: 382
+references: []

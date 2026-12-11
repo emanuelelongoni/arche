@@ -1,0 +1,42 @@
+id: x.grp.order.subgroup-lattice.02.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** (a) True. (b) True. (c) True. (d) True. (e) False. (f) False. (g) False.
+
+  (a) If $L \le H$ and $L \le K$, then $L \le H \cap K$ and $L \le H \vee K$.
+
+  (b) If $H, K \le L$, then $H \cap K \le L$, and $H \vee K \le L$ because $L$ is a subgroup containing $H$ and $K$. The family is $\operatorname{Sub}(L)$.
+
+  (c) Each $x \in L$ gives the inner automorphism $c_x$, and "$H$ is normalised by $L$" says $c_x(H) = H$ for all $x \in L$, which, since $c_{x^{-1}} = c_x^{-1}$ and $L$ is closed under inverses, is the same as $c_x(H) \subseteq H$ for all $x \in L$. So these are the $E$-invariant subgroups for $E = \lbrace c_x : x \in L \rbrace$, a complete sublattice by [[grp.order.normal-subgroup-lattice]].
+
+  (d) The intersection of two such subgroups is normal and lies in $L$; their join is normal, by [[grp.order.normal-subgroup-lattice]], and lies in $L$ by (b).
+
+  (e) In $S_3$, $T_{12}$ and $T_{13}$ have order $2$ and their join $S_3$ has order $6$.
+
+  (f) The same pair: $T_{12}$, $T_{13}$ are abelian and $S_3$ is not.
+
+  (g) In $V_4$, $\langle a \rangle$ and $\langle b \rangle$ are cyclic and their join $V_4$ is not. Meets are fine in (e), (f) and (g): a subgroup of a $2$-group, of an abelian group or of a cyclic group has the same property.
+source:
+  path: lessons/groups/order/11-subgroup-lattice.md
+  first: 625
+  last: 654
+solves: x.grp.order.subgroup-lattice.02
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]]: the witnesses for (e), (f) and (g) are found in $S_3$
+    and $V_4$.'
+references:
+- grp.order.eg-abelian-subgroups-of-s3
+- grp.order.false-finitely-generated-subgroups-lattice
+- grp.order.false-join-of-normal-abelian
+- grp.order.normal-subgroup-lattice
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]]: the witnesses for (e), (f) and (g) are found in $S_3$ and
+    $V_4$.'
+  related_uses:
+  - '[[grp.order.eg-abelian-subgroups-of-s3]], where the abelian subgroups are shown not even to form
+    a lattice; [[grp.order.false-finitely-generated-subgroups-lattice]]; [[grp.order.false-join-of-normal-abelian]].'

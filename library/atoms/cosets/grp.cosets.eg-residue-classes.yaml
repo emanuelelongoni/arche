@@ -1,0 +1,20 @@
+id: grp.cosets.eg-residue-classes
+kind: example
+cluster: cosets
+status: draft
+body: '**Example (residue classes).** Let $n \ge 0$ and let $n\mathbb{Z}$ be the subgroup of multiples
+  of $n$ in the additive group $\mathbb{Z}$. Its cosets are the sets $a + n\mathbb{Z}$. In additive notation
+  the criterion [[grp.cosets.coset-equality]] reads $a + n\mathbb{Z} = b + n\mathbb{Z}$ exactly when $-a
+  + b \in n\mathbb{Z}$, that is, when $n$ divides $b - a$: the cosets are the residue classes modulo $n$.
+  For $n \ge 1$, division with remainder writes every integer as $r + nq$ with $0 \le r < n$, in exactly
+  one way, so $\lbrace 0, 1, \dots, n - 1 \rbrace$ is a transversal ([[grp.cosets.transversal]]) and there
+  are exactly $n$ cosets. Since $\mathbb{Z}$ is abelian, $a + n\mathbb{Z} = n\mathbb{Z} + a$ and the distinction
+  between left and right does not arise. For $n = 0$ the subgroup is $\lbrace 0 \rbrace$, each coset $\lbrace
+  a \rbrace$ has one element, and the only transversal is $\mathbb{Z}$ itself.'
+source:
+  path: lessons/groups/cosets/01-cosets.md
+  first: 355
+  last: 357
+references:
+- grp.cosets.coset-equality
+- grp.cosets.transversal

@@ -1,0 +1,70 @@
+id: grp.permutations.a5-simple.proof-force-a-3-cycle
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  **Proof B that $A_5$ is simple: force a $3$-cycle.**
+
+  *Idea.* Start from any element $x \ne e$ of a normal subgroup $N$. For a well-chosen $3$-cycle $g$, the element $g x g^{-1} x^{-1}$ lies in $N$ and is a $3$-cycle. Then the lemma on $3$-cycles finishes.
+
+  Let $N \ne \lbrace e \rbrace$ be a normal subgroup of $A_5$, and choose $x \in N$ with $x \ne e$. For any $g \in A_5$, the element
+
+  $$w = (g x g^{-1})\, x^{-1}$$
+
+  lies in $N$: the first factor is in $N$ because $N$ is normal in $A_5$ and $g \in A_5$, the second because $N$ is a subgroup. Every $3$-cycle is even ([[grp.permutations.sign-of-a-cycle]]), so $g$ may be any $3$-cycle. The element $x$ is a $3$-cycle, a double transposition or a $5$-cycle, since these are the cycle types of the elements of $A_5$ other than $e$.
+
+  *Case 1: $x$ is a $3$-cycle.* Then $N$ contains a $3$-cycle already.
+
+  *Case 2: $x$ is a double transposition.* Write $x = (a\,b)(c\,d)$, and let $f$ be the fifth point. Take $g = (a\,b\,f)$. Conjugating by $g$ applies $g$ to every entry ([[grp.permutations.conjugation-relabels]]): $g$ sends $a \mapsto b$, $b \mapsto f$ and fixes $c$ and $d$, so
+
+  $$g x g^{-1} = (b\,f)(c\,d) .$$
+
+  Since $x^{-1} = x$, and $(c\,d)$ commutes with $(a\,b)$ and has square $e$,
+
+  $$w = (b\,f)(c\,d)\,(a\,b)(c\,d) = (b\,f)(a\,b) .$$
+
+  Reading from the right: $a \mapsto b \mapsto f$; $f \mapsto f \mapsto b$; $b \mapsto a \mapsto a$. So $w = (a\,f\,b)$, a $3$-cycle in $N$.
+
+  *Case 3: $x$ is a $5$-cycle.* Write $x = (a\,b\,c\,d\,f)$ and take $g = (a\,b\,c)$. Applying $g$ to every entry of $x$,
+
+  $$g x g^{-1} = (b\,c\,a\,d\,f) .$$
+
+  Now compute $w = (g x g^{-1}) x^{-1}$ point by point. The permutation $x^{-1}$ sends $a \mapsto f$, $b \mapsto a$, $c \mapsto b$, $d \mapsto c$, $f \mapsto d$, and $g x g^{-1}$ sends $b \mapsto c$, $c \mapsto a$, $a \mapsto d$, $d \mapsto f$, $f \mapsto b$. So the product, with $x^{-1}$ applied first, sends
+
+  $$a \mapsto f \mapsto b, \qquad b \mapsto a \mapsto d, \qquad d \mapsto c \mapsto a, \qquad c \mapsto b \mapsto c, \qquad f \mapsto d \mapsto f .$$
+
+  So $w = (a\,b\,d)$, a $3$-cycle in $N$.
+
+  In every case $N$ contains a $3$-cycle. By [[grp.permutations.normal-subgroup-containing-a-3-cycle]] with $n = 5$, $N = A_5$. So the only normal subgroups of $A_5$ are $\lbrace e \rbrace$ and $A_5$. $\blacksquare$
+source:
+  path: lessons/groups/permutations/10-a5-simple.md
+  first: 272
+  last: 309
+cited_uses:
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.permutations.normal-subgroup-containing-a-3-cycle]], [[grp.permutations.conjugation-relabels]],
+    [[grp.permutations.sign-of-a-cycle]], [[grp.cosets.normal-subgroup]].'
+- atom: grp.permutations.conjugation-relabels
+  citation: '[[grp.permutations.normal-subgroup-containing-a-3-cycle]], [[grp.permutations.conjugation-relabels]],
+    [[grp.permutations.sign-of-a-cycle]], [[grp.cosets.normal-subgroup]].'
+- atom: grp.permutations.normal-subgroup-containing-a-3-cycle
+  citation: '[[grp.permutations.normal-subgroup-containing-a-3-cycle]], [[grp.permutations.conjugation-relabels]],
+    [[grp.permutations.sign-of-a-cycle]], [[grp.cosets.normal-subgroup]].'
+- atom: grp.permutations.sign-of-a-cycle
+  citation: '[[grp.permutations.normal-subgroup-containing-a-3-cycle]], [[grp.permutations.conjugation-relabels]],
+    [[grp.permutations.sign-of-a-cycle]], [[grp.cosets.normal-subgroup]].'
+legacy_target: grp.permutations.a5-simple
+references:
+- grp.cosets.normal-subgroup
+- grp.permutations.conjugation-relabels
+- grp.permutations.normal-subgroup-containing-a-3-cycle
+- grp.permutations.sign-of-a-cycle
+- tech.catch-one-generator-and-conjugate
+- tech.commutate-to-shrink-support
+annotations:
+  uses_note:
+  - '[[grp.permutations.normal-subgroup-containing-a-3-cycle]], [[grp.permutations.conjugation-relabels]],
+    [[grp.permutations.sign-of-a-cycle]], [[grp.cosets.normal-subgroup]].'
+  packaging:
+  - Direct, by cases on the cycle type of one element. The moves are [[tech.commutate-to-shrink-support]]
+    (the element $g x g^{-1} x^{-1}$ moves three points, where $x$ moved four or five) and then [[tech.catch-one-generator-and-conjugate]].

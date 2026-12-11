@@ -1,0 +1,43 @@
+id: x.grp.solvable.schur-zassenhaus.10.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  **Answer.** E, B, X, A, F, C. Lines D and Y do not belong.
+
+  E introduces $Z$, which every other line uses. B needs $Z$ to be $Z(P)$ to call it characteristic. X needs $Z$ normal (B) to form $G/Z$, and $Z \ne 1$ (E) for $|G/Z| < |G|$. A applies the induction hypothesis to the normal Hall subgroup found in X. F works in the $K$ of A. C finishes with the $H$ of F.
+
+  D reaches a true conclusion by an invalid reason: normality is not transitive, and a normal subgroup of a normal subgroup need not be normal in $G$ ([[grp.zoo.false-normal-in-normal-is-normal]]); line B gives the right reason, that $Z$ is characteristic. Y is false: $N/Z$ need not be abelian. For instance, in $G = C_7 \times S_3 \times C_5$ with $N = C_7 \times S_3$ (order $42$, index $5$) and $p = 7$, the Sylow subgroup $P = C_7$ is normal in $G$, $Z = P$, and $N/Z \cong S_3$. Nor does the proof need it: the induction hypothesis covers every normal Hall subgroup of a smaller group.
+source:
+  path: lessons/groups/solvable/07-schur-zassenhaus.md
+  first: 723
+  last: 749
+solves: x.grp.solvable.schur-zassenhaus.10
+techniques:
+- atom: tech.induct-on-the-order
+  citation: '[[tech.pass-through-a-characteristic-subgroup]], [[tech.work-in-a-quotient]], [[tech.lift-from-a-quotient]],
+    [[tech.induct-on-the-order]].'
+- atom: tech.lift-from-a-quotient
+  citation: '[[tech.pass-through-a-characteristic-subgroup]], [[tech.work-in-a-quotient]], [[tech.lift-from-a-quotient]],
+    [[tech.induct-on-the-order]].'
+- atom: tech.pass-through-a-characteristic-subgroup
+  citation: '[[tech.pass-through-a-characteristic-subgroup]], [[tech.work-in-a-quotient]], [[tech.lift-from-a-quotient]],
+    [[tech.induct-on-the-order]].'
+- atom: tech.work-in-a-quotient
+  citation: '[[tech.pass-through-a-characteristic-subgroup]], [[tech.work-in-a-quotient]], [[tech.lift-from-a-quotient]],
+    [[tech.induct-on-the-order]].'
+references:
+- grp.solvable.p-groups-solvable.proof-induct-through-the-centre
+- grp.solvable.schur-zassenhaus.proof-reduce-to-abelian-by-frattini-argument
+- grp.zoo.false-normal-in-normal-is-normal
+- tech.induct-on-the-order
+- tech.lift-from-a-quotient
+- tech.pass-through-a-characteristic-subgroup
+- tech.work-in-a-quotient
+annotations:
+  technique_note:
+  - '[[tech.pass-through-a-characteristic-subgroup]], [[tech.work-in-a-quotient]], [[tech.lift-from-a-quotient]],
+    [[tech.induct-on-the-order]].'
+  related_uses:
+  - '[[grp.solvable.schur-zassenhaus.proof-reduce-to-abelian-by-frattini-argument]]; [[grp.solvable.p-groups-solvable.proof-induct-through-the-centre]],
+    which also divides by a non-trivial centre and inducts.'

@@ -1,0 +1,46 @@
+id: grp.pgroups.normal-meets-centre.proof-union-of-classes
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof A of the main theorem: a normal subgroup is a union of conjugacy classes.**
+
+  *Idea.* Count the elements of $N$ class by class. The classes of size $1$ inside $N$ are exactly the elements of $N \cap Z(G)$, and every other class has size divisible by $p$; since $|N|$ is divisible by $p$, so is $|N \cap Z(G)|$.
+
+  Let $|G| = p^n$. For $x \in N$ and $g \in G$, the conjugate $g x g^{-1}$ lies in $N$ because $N$ is normal ([[grp.cosets.normal-subgroup]]). So the conjugacy class of every element of $N$ lies inside $N$. The conjugacy classes of $G$ partition $G$, so $N$ is the disjoint union of the classes of $G$ that it meets.
+
+  By [[grp.pgroups.class-sizes-powers-of-p]], every class has size $p^k$ for some $k \ge 0$. A class $\lbrace g x g^{-1} : g \in G \rbrace$ has size $1$ exactly when $g x g^{-1} = x$ for every $g$, that is when $x \in Z(G)$. So the classes of size $1$ inside $N$ are the singletons $\lbrace x \rbrace$ with $x \in N \cap Z(G)$, and every other class inside $N$ has size divisible by $p$. Adding up,
+
+  $$|N| = |N \cap Z(G)| + \sum_{i} |K_i| ,$$
+
+  where $K_1, K_2, \dots$ are the classes of size greater than $1$ inside $N$. By Lagrange's theorem ([[grp.cosets.lagrange]]), $|N|$ divides $p^n$, and $|N| > 1$, so $p$ divides $|N|$. Each $|K_i|$ is divisible by $p$. Hence $p$ divides $|N \cap Z(G)|$. Since $e \in N \cap Z(G)$, this number is at least $1$, so it is at least $p$, and $N \cap Z(G) \ne 1$. $\blacksquare$
+
+
+  *The same count as a fixed-point congruence.* Because $N$ is normal, $G$ acts on the set $N$ by conjugation, $g \cdot x = g x g^{-1}$. The fixed points are the elements of $N$ that commute with all of $G$, that is $N \cap Z(G)$. The fixed-point congruence ([[grp.actions.fixed-point-congruence]]) gives $|N \cap Z(G)| \equiv |N| \equiv 0 \pmod p$. This is Proof A in other words: the orbits are the classes inside $N$, and the congruence is the displayed sum read modulo $p$. It is one idea, not two.
+source:
+  path: lessons/groups/pgroups/03-normal-meets-centre.md
+  first: 176
+  last: 193
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.cosets.normal-subgroup]], [[grp.pgroups.class-sizes-powers-of-p]], [[grp.cosets.lagrange]].'
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.cosets.normal-subgroup]], [[grp.pgroups.class-sizes-powers-of-p]], [[grp.cosets.lagrange]].'
+- atom: grp.pgroups.class-sizes-powers-of-p
+  citation: '[[grp.cosets.normal-subgroup]], [[grp.pgroups.class-sizes-powers-of-p]], [[grp.cosets.lagrange]].'
+legacy_target: grp.pgroups.normal-meets-centre
+references:
+- grp.actions.fixed-point-congruence
+- grp.cosets.lagrange
+- grp.cosets.normal-subgroup
+- grp.pgroups.class-sizes-powers-of-p
+annotations:
+  uses_note:
+  - '[[grp.cosets.normal-subgroup]], [[grp.pgroups.class-sizes-powers-of-p]], [[grp.cosets.lagrange]].'
+  packaging:
+  - 'Direct: a count.'
+relations:
+- relation: same-idea-as
+  target: grp.pgroups.centre-nontrivial.proof-class-equation
+  reason: Both write a set (N, or G) as a union of conjugacy classes of G, note that the non-central classes
+    have sizes divisible by p, and read off that p divides the number of central elements in the set.

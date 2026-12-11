@@ -1,0 +1,27 @@
+id: grp.classification.eg-nine-groups-table
+kind: example
+cluster: classification
+status: draft
+body: |-
+  **Example (the nine groups side by side).** For each group: the number of elements of each order, the centre, and three ways to meet it.
+
+  | Group | Elements by order | Centre | As permutations | As units modulo $n$ | As symmetries |
+  |---|---|---|---|---|---|
+  | trivial | one of order $1$ | whole group | the identity | $(\mathbb{Z}/2\mathbb{Z})^\times$ | an object with no symmetry |
+  | $C_2$ | $1$; one of order $2$ | whole group | $\langle (1\,2) \rangle$ | $(\mathbb{Z}/3\mathbb{Z})^\times$ | the rotations of a rectangle that is not a square |
+  | $C_3$ | $1$; two of order $3$ | whole group | $\langle (1\,2\,3) \rangle$ | none | the rotations of an equilateral triangle |
+  | $C_4$ | $1$; one of order $2$; two of order $4$ | whole group | $\langle (1\,2\,3\,4) \rangle$ | $(\mathbb{Z}/5\mathbb{Z})^\times$ | the rotations of a square |
+  | $V_4$ | $1$; three of order $2$ | whole group | $\lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$ | $(\mathbb{Z}/8\mathbb{Z})^\times$ | all symmetries of a rectangle that is not a square |
+  | $C_5$ | $1$; four of order $5$ | whole group | $\langle (1\,2\,3\,4\,5) \rangle$ | none | the rotations of a regular pentagon |
+  | $C_6$ | $1$; one of order $2$; two of order $3$; two of order $6$ | whole group | $\langle (1\,2)(3\,4\,5) \rangle$ | $(\mathbb{Z}/7\mathbb{Z})^\times$ | the rotations of a regular hexagon |
+  | $S_3$ | $1$; three of order $2$; two of order $3$ | trivial | all permutations of three points | none | all symmetries of an equilateral triangle |
+  | $C_7$ | $1$; six of order $7$ | whole group | $\langle (1\,2\,3\,4\,5\,6\,7) \rangle$ | none | the rotations of a regular heptagon |
+
+  Why "none" in the units column. A unit group $(\mathbb{Z}/n\mathbb{Z})^\times$ is abelian, so it is never $S_3$. Its order $\varphi(n)$ is $1$ for $n = 1, 2$ and even for $n \ge 3$, because the units modulo $n$ pair off as $u$ and $n - u$, and $u = n - u$ would force $n = 2u$ with $u$ prime to $n$, so $u = 1$ and $n = 2$. So no unit group has order $3$, $5$ or $7$.
+
+  The permutation $(1\,2)(3\,4\,5)$ has order $6$, the least common multiple of $2$ and $3$, so it generates a copy of $C_6$ inside $S_5$. There is no copy of $C_6$ inside $S_3$, whose largest element order is $3$; a copy inside $S_n$ needs $n \ge 5$. Indeed, the order of a permutation is the least common multiple of the lengths of its disjoint cycles, so an element of order $6$ has a cycle of length divisible by $2$ and a cycle of length divisible by $3$. If these are one cycle, its length is at least $6$; if they are two disjoint cycles, they move at least $2 + 3 = 5$ points. Either way $n \ge 5$.
+source:
+  path: lessons/groups/classification/02-orders-up-to-7.md
+  first: 326
+  last: 344
+references: []

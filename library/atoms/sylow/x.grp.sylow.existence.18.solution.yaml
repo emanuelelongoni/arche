@@ -1,0 +1,40 @@
+id: x.grp.sylow.existence.18.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  (a) The counts are $3$ and $1$ for $S_3$; $1$ and $1$ for $C_6$; $1$ and $4$ for $A_4$; $4$ for $S_4$. Several are already in this lesson: $S_3$ with $p = 3$ and $C_6$ with $p = 2$ in the pair, $S_3$ with $p = 2$ in Exercise 2, $A_4$ with $p = 2$ in Exercise 6, $S_4$ in [[grp.sylow.eg-subsets-of-s4]]. For $C_6 = \langle a \rangle$ with $p = 3$, the subsets of size $3$ with non-trivial stabiliser are the two cosets of $\langle a^2 \rangle$, one orbit of size $2$. For $A_4$ with $p = 3$, the subsets of size $3$ fall into four orbits of size $4$, one for each subgroup of order $3$, and $17$ of size $12$.
+
+  (b) The subgroups of order $p^n$ number $3$ and $1$ in $S_3$, $1$ and $1$ in $C_6$, $1$ and $4$ in $A_4$, and $4$ in $S_4$: the same numbers. *Conjecture:* the number of orbits of size prime to $p$ equals the number of subgroups of order $p^n$, and each such orbit has $m$ elements.
+
+  (c) Let $S$ have size $p^n$ and stabiliser of order $p^j$, $j \le n$ (part 2 of [[grp.sylow.stabiliser-of-a-subset]]). Its orbit has $p^{n-j} m$ elements, which is prime to $p$ exactly when $j = n$, and then it is $m$. By part 3 of the lemma, $j = n$ exactly when $S$ is a right coset of a subgroup of order $p^n$, and then the orbit of $S$ is the set of left cosets of a subgroup $K$ of order $p^n$ and contains exactly one subgroup, $K$. Send each orbit of size prime to $p$ to the subgroup it contains. Different orbits are disjoint, so they contain different subgroups: the map is injective. Every subgroup $K$ of order $p^n$ is a subset of size $p^n$ and a right coset of itself, so by part 3 its stabiliser is $K$ and its orbit has size $m$, prime to $p$; that orbit is sent to $K$. So the map is a bijection.
+
+  (d) Let $s$ be the number of subgroups of order $p^n$. Adding the orbit sizes, $\binom{p^n m}{p^n} = s m + (\text{a multiple of } p)$. With the congruence, $s m \equiv m \pmod p$, and since $p \nmid m$, $s \equiv 1 \pmod p$. Once the subgroups of order $p^n$ are known to be the Sylow $p$-subgroups ([[grp.sylow.maximal-has-full-order]]), this is the congruence $n_p \equiv 1 \pmod p$ of [[grp.sylow.counting]], proved with no normalisers and no conjugacy.
+
+  *What else a reader might find.* The orbits of size prime to $p$ all have the same size $m$, while the others need not; the count is the same with $p^k$ in place of $p^n$, which is Exercise 19; and the argument says nothing about conjugacy: it counts the subgroups of order $p^n$ without relating them to one another.
+source:
+  path: lessons/groups/sylow/02-existence.md
+  first: 832
+  last: 858
+solves: x.grp.sylow.existence.18
+techniques:
+- atom: tech.count-two-ways
+  citation: '[[tech.tabulate-and-guess]], [[tech.count-two-ways]].'
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.tabulate-and-guess]], [[tech.count-two-ways]].'
+references:
+- grp.pgroups.counting-subgroups
+- grp.sylow.counting
+- grp.sylow.counting.proof-orbit-stabiliser-on-sylows
+- grp.sylow.eg-subsets-of-s4
+- grp.sylow.maximal-has-full-order
+- grp.sylow.stabiliser-of-a-subset
+- tech.count-two-ways
+- tech.tabulate-and-guess
+annotations:
+  technique_note:
+  - '[[tech.tabulate-and-guess]], [[tech.count-two-ways]].'
+  related_uses:
+  - 'Lesson on conjugacy and counting: [[grp.sylow.counting.proof-orbit-stabiliser-on-sylows]] proves
+    $n_p \equiv 1$ by letting a Sylow subgroup act on the others; the comparison after it mentions this
+    count. [[grp.pgroups.counting-subgroups]] is the analogue inside a $p$-group.'

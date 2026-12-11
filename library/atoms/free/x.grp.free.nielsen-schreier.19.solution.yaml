@@ -1,0 +1,78 @@
+id: x.grp.free.nielsen-schreier.19.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  *From subgroups to pairs of permutations.* Let $H$ have index $3$ and number its right cosets $1, 2, 3$ with $H$ itself numbered $1$. Right multiplication by $a$ permutes the cosets, $Hg \mapsto Hga$; call the permutation of $\lbrace 1, 2, 3 \rbrace$ that it gives $\alpha$, and define $\beta$ from $b$ in the same way. For a word $w$ write $i \cdot w$ for the result of applying to $i$ the permutations of the letters of $w$ in order ($\alpha^{-1}$ for $a^{-1}$, and so on); then the coset numbered $1 \cdot w$ is $Hw$. So every number is $1 \cdot w$ for some $w$ (the pair is *transitive*), and $H = \lbrace w : 1 \cdot w = 1 \rbrace$.
+
+  *From pairs to subgroups.* Conversely let $\alpha, \beta$ be permutations of $\lbrace 1, 2, 3 \rbrace$ forming a transitive pair, and put $H = \lbrace w : 1 \cdot w = 1 \rbrace$. It is a subgroup, $Hw = Hw'$ exactly when $1 \cdot w = 1 \cdot w'$, and so $H$ has index $3$ and the pair obtained from $H$, with the coset $Hw$ numbered $1 \cdot w$, is $(\alpha, \beta)$. The only freedom was the numbering of the two cosets other than $H$. So the subgroups of index $3$ correspond to the transitive pairs, two pairs giving the same subgroup exactly when one is obtained from the other by exchanging the names $2$ and $3$. Exchanging $2$ and $3$ never leaves a transitive pair unchanged: if it did, the exchange would commute with $\alpha$ and $\beta$, and since it fixes $1$ it would fix every $1 \cdot w$, that is, every number.
+
+  *Counting.* There are $36$ pairs. A pair is not transitive exactly when $\alpha$ and $\beta$ both lie in a subgroup of $S_3$ that contains no $3$-cycle and not two different transpositions (two different transpositions generate $S_3$), that is, in one of the three subgroups of order $2$. Each of those contains $4$ pairs, and the pair $(e, e)$ is counted three times: $12 - 2 = 10$ pairs. So $26$ pairs are transitive, and there are $26 / 2 = 13$ subgroups of index $3$.
+
+  *Conjugacy.* For a word $g$, the words fixing the number $1 \cdot g$ form the subgroup $g^{-1}Hg$. So the conjugates of $H$ are obtained from the same pair $(\alpha, \beta)$ by choosing another base point, that is, by renaming $1, 2, 3$ in any way. Hence the conjugacy classes of subgroups of index $3$ correspond to the transitive pairs up to renaming by all six permutations.
+
+  - If $\alpha$ and $\beta$ are both powers of one $3$-cycle, not both $e$ ($8$ pairs): renaming by a $3$-cycle changes nothing and renaming by a transposition inverts both. The $8$ pairs fall into $4$ classes of $2$, and each class is one subgroup, which is therefore normal. These are the kernels of the homomorphisms onto $C_3$ with $(a, b) \mapsto (0, 1), (1, 0), (1, 1), (1, 2)$.
+  - Otherwise $\alpha$ and $\beta$ generate $S_3$ ($26 - 8 = 18$ pairs). Only the identity commutes with both, so the six renamings give six different pairs: $3$ classes of $6$ pairs, each class consisting of $3$ subgroups conjugate to one another and not normal. In the three classes, $(\alpha, \beta)$ is (transposition, another transposition), (transposition, $3$-cycle), ($3$-cycle, transposition).
+
+  So there are $7$ conjugacy classes: $4$ normal subgroups and $3$ classes of three subgroups each; $4 + 9 = 13$.
+
+  *Transversals and bases.* One subgroup from each class, with the least-word transversal for the order $a < a^{-1} < b < b^{-1}$ (computed by the check script):
+
+  | $a$ moves the cosets | $b$ moves the cosets | class size | transversal | free basis |
+  |---|---|---|---|---|
+  | fixes all | $1 \to 2 \to 3 \to 1$ | $1$ | $\epsilon, b, b^{-1}$ | $a,\ b^{-1}ab,\ bab^{-1},\ b^3$ |
+  | $1 \to 2 \to 3 \to 1$ | fixes all | $1$ | $\epsilon, a, a^{-1}$ | $b,\ a^{-1}ba,\ aba^{-1},\ a^3$ |
+  | $1 \to 2 \to 3 \to 1$ | $1 \to 2 \to 3 \to 1$ | $1$ | $\epsilon, a, a^{-1}$ | $a^{-1}b,\ ba^{-1},\ a^3,\ aba$ |
+  | $1 \to 2 \to 3 \to 1$ | $1 \to 3 \to 2 \to 1$ | $1$ | $\epsilon, a, a^{-1}$ | $ab,\ ba,\ a^{-1}ba^{-1},\ a^3$ |
+  | exchanges $2, 3$ | exchanges $1, 2$ | $3$ | $\epsilon, b, ba$ | $a,\ b^2,\ ba^2b^{-1},\ bab\,a^{-1}b^{-1}$ |
+  | exchanges $2, 3$ | $1 \to 2 \to 3 \to 1$ | $3$ | $\epsilon, b, b^{-1}$ | $a,\ b^{-1}ab^{-1},\ bab,\ b^3$ |
+  | $1 \to 2 \to 3 \to 1$ | exchanges $2, 3$ | $3$ | $\epsilon, a, a^{-1}$ | $b,\ a^{-1}ba^{-1},\ a^3,\ aba$ |
+
+  For instance, in the fifth row $a$ fixes the coset $H$, so $a \in H$; $b$ leads from coset $1$ to coset $2$ and $a$ from $2$ to $3$, which gives the transversal $\epsilon, b, ba$; and $\gamma(b, b) = b^2$ because $b$ leads from $2$ back to $1$.
+
+  *What the bases have in common.* Every one has four elements. For one subgroup this is forced once one basis has four elements ([[grp.free.rank]]), but the thirteen subgroups are distinct, so equality of their ranks needs a separate reason. It is a count: there are $3 \cdot 2 = 6$ pairs $(t, x)$, and exactly $2$ of them give $e$, one for each non-empty member of the transversal, as in Exercise 6. The conjecture this suggests, that a subgroup of index $k$ in $F(a, b)$ is free of rank $2k - (k - 1) = k + 1$, is true and is a case of [[grp.free.schreier-index-formula]].
+
+  *What else a reader might find.* The three subgroups of index $2$ ([[grp.free.eg-index-two-subgroups-of-f2]]) fit the same scheme, with pairs of permutations of two cosets. The same subgroup has many Schreier transversals and many bases. The drawing with three points and six arrows, on which this solution was silently computed, is the coset graph of [[grp.free.coset-graph]], and the count of all subgroups of a given index is [[grp.free.counting-finite-index-subgroups]].
+source:
+  path: lessons/groups/free/13-nielsen-schreier.md
+  first: 1056
+  last: 1098
+solves: x.grp.free.nielsen-schreier.19
+techniques:
+- atom: tech.act-on-cosets
+  citation: '[[tech.act-on-cosets]] and [[tech.classify-actions-up-to-equivalence]]: subgroups of index
+    $3$ are read as actions on three points, up to renaming. [[tech.rewrite-along-a-transversal]] for
+    the bases. [[tech.tabulate-and-guess]] for the conjecture.'
+- atom: tech.classify-actions-up-to-equivalence
+  citation: '[[tech.act-on-cosets]] and [[tech.classify-actions-up-to-equivalence]]: subgroups of index
+    $3$ are read as actions on three points, up to renaming. [[tech.rewrite-along-a-transversal]] for
+    the bases. [[tech.tabulate-and-guess]] for the conjecture.'
+- atom: tech.rewrite-along-a-transversal
+  citation: '[[tech.act-on-cosets]] and [[tech.classify-actions-up-to-equivalence]]: subgroups of index
+    $3$ are read as actions on three points, up to renaming. [[tech.rewrite-along-a-transversal]] for
+    the bases. [[tech.tabulate-and-guess]] for the conjecture.'
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.act-on-cosets]] and [[tech.classify-actions-up-to-equivalence]]: subgroups of index
+    $3$ are read as actions on three points, up to renaming. [[tech.rewrite-along-a-transversal]] for
+    the bases. [[tech.tabulate-and-guess]] for the conjecture.'
+references:
+- grp.free.coset-graph
+- grp.free.counting-finite-index-subgroups
+- grp.free.eg-index-two-subgroups-of-f2
+- grp.free.finitely-many-subgroups-of-index-n
+- grp.free.normal-subgroups-by-quotient
+- grp.free.rank
+- grp.free.schreier-index-formula
+- tech.act-on-cosets
+- tech.classify-actions-up-to-equivalence
+- tech.rewrite-along-a-transversal
+- tech.tabulate-and-guess
+annotations:
+  technique_note:
+  - '[[tech.act-on-cosets]] and [[tech.classify-actions-up-to-equivalence]]: subgroups of index $3$ are
+    read as actions on three points, up to renaming. [[tech.rewrite-along-a-transversal]] for the bases.
+    [[tech.tabulate-and-guess]] for the conjecture.'
+  related_uses:
+  - '[[grp.free.finitely-many-subgroups-of-index-n]], where the correspondence with transitive actions
+    is proved for any finitely generated group; [[grp.free.normal-subgroups-by-quotient]], which counts
+    the four normal ones.'

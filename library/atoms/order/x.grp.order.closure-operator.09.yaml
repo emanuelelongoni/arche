@@ -1,0 +1,24 @@
+id: x.grp.order.closure-operator.09
+kind: problem
+cluster: order
+status: draft
+body: |-
+  Find the wrong step in this proof.
+
+  *Claim.* For every closure operator $c$ on $X$, the union of a chain of closed sets is closed.
+
+  1. Let $(C_i)_{i \in I}$ be a chain of closed sets and $U = \bigcup_i C_i$.
+  2. By (C1), $U \subseteq c(U)$.
+  3. Let $x \in c(U)$.
+  4. Since $c(U) = \bigcup_i c(C_i)$, there is an $i$ with $x \in c(C_i)$.
+  5. $C_i$ is closed, so $x \in c(C_i) = C_i \subseteq U$.
+  6. So $c(U) \subseteq U$, and with step 2, $c(U) = U$: $U$ is closed.
+source:
+  path: lessons/groups/order/10-closure-operator.md
+  first: 773
+  last: 797
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

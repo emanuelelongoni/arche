@@ -1,0 +1,34 @@
+id: grp.linear.pgl2-sharply-three-transitive.proof-rescale-a-basis-to-hit-the-third-line
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof B of statement 1: rescale a basis so that its sum lies on the third line.**
+
+  *Idea.* Three distinct lines $L_1, L_2, L_3$ of $F^2$ determine a basis up to one common scalar: spanning vectors $v_1 \in L_1$, $v_2 \in L_2$ scaled so that $v_1 + v_2$ spans $L_3$. A matrix is then determined, up to a scalar, by where it sends such a basis.
+
+  *Adapted pairs.* Call a pair $(v_1, v_2)$ *adapted* to the triple $(L_1, L_2, L_3)$ if $v_1$ spans $L_1$, $v_2$ spans $L_2$, and $v_1 + v_2$ spans $L_3$. An adapted pair exists. Choose non-zero $v_1 \in L_1$, $v_2 \in L_2$ and $w \in L_3$. Since $L_1 \ne L_2$, the vectors $v_1, v_2$ are not proportional, so they form a basis of $F^2$, and $w = \alpha v_1 + \beta v_2$ for some $\alpha, \beta \in F$. If $\beta = 0$ then $w$ lies in $L_1$, so $L_3 = L_1$, which is false; so $\beta \ne 0$, and in the same way $\alpha \ne 0$. Then $(\alpha v_1, \beta v_2)$ is adapted.
+
+  An adapted pair is unique up to a common scalar. If $(u_1, u_2)$ is also adapted, then $u_1 = \lambda_1 v_1$ and $u_2 = \lambda_2 v_2$ with $\lambda_1, \lambda_2 \in F^\ast$, since each $L_i$ is a line. Also $u_1 + u_2 = \mu (v_1 + v_2)$ for some $\mu$, since both span $L_3$. Comparing coefficients in the basis $v_1, v_2$ gives $\lambda_1 = \mu = \lambda_2$.
+
+  *Existence.* Let $(v_1, v_2)$ be adapted to $(L_1, L_2, L_3)$ and $(u_1, u_2)$ adapted to $(M_1, M_2, M_3)$. Both are ordered bases, so exactly one matrix $A$ has $A v_1 = u_1$ and $A v_2 = u_2$ ([[grp.linear.regular-action-on-bases]]). It sends $L_1$ to $M_1$, $L_2$ to $M_2$, and $L_3 = \langle v_1 + v_2 \rangle$ to $\langle u_1 + u_2 \rangle = M_3$.
+
+  *Uniqueness.* Let $B \in GL_2(F)$ send $L_i$ to $M_i$ for $i = 1, 2, 3$. Then $(B v_1, B v_2)$ is adapted to $(M_1, M_2, M_3)$: $B v_i$ spans $M_i$, and $B v_1 + B v_2 = B(v_1 + v_2)$ spans $M_3$. By uniqueness of adapted pairs, $B v_i = \lambda u_i$ for one $\lambda \in F^\ast$ and both $i$. So $B$ and $\lambda A$ agree on a basis, $B = \lambda A$, and $\pi(B) = \pi(A)$. $\blacksquare$
+source:
+  path: lessons/groups/linear/06-projective-line.md
+  first: 221
+  last: 238
+cited_uses:
+- atom: grp.linear.projective-line-action
+  citation: '[[grp.linear.regular-action-on-bases]], [[grp.linear.projective-line-action]].'
+- atom: grp.linear.regular-action-on-bases
+  citation: '[[grp.linear.regular-action-on-bases]], [[grp.linear.projective-line-action]].'
+legacy_target: grp.linear.pgl2-sharply-three-transitive
+references:
+- grp.linear.projective-line-action
+- grp.linear.regular-action-on-bases
+annotations:
+  uses_note:
+  - '[[grp.linear.regular-action-on-bases]], [[grp.linear.projective-line-action]].'
+  packaging:
+  - Direct.

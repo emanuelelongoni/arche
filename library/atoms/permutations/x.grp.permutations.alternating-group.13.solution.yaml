@@ -1,0 +1,44 @@
+id: x.grp.permutations.alternating-group.13.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  (a) Let $(a\,b\,c)$ be a $3$-cycle and let $d, e$ be two further points, which exist because $n \ge 5$. Put $x = (a\,b)(d\,e)$ and $y = (a\,c)(d\,e)$; both are even. Each is its own inverse, so $[x, y] = (xy)^2$. Since $(d\,e)$ is disjoint from $(a\,b)$ and $(a\,c)$, it commutes with them, and $(d\,e)^2 = e$; so $xy = (a\,b)(a\,c) = (a\,c\,b)$, and $[x, y] = (a\,c\,b)^2 = (a\,b\,c)$.
+
+  (b) *$V$ is a normal subgroup of $A_4$.* $V$ is closed under products (the product of two different non-identity elements is the third, as in the non-example of this lesson) and each element is its own inverse. $V$ consists of $e$ and all permutations of cycle type $2^2$ in $S_4$, and conjugation preserves cycle type ([[grp.permutations.conjugacy-is-cycle-type]]), so $g V g^{-1} = V$ for all $g \in S_4$, in particular for $g \in A_4$.
+
+  *The quotient is abelian.* $A_4 / V$ has order $12/4 = 3$, so it is cyclic and abelian. For $x, y \in A_4$, the coset of $[x, y]$ is the commutator of the cosets of $x$ and $y$ in $A_4 / V$ ([[grp.cosets.quotient-group]]), which is the identity coset. So $[x, y] \in V$.
+
+  *They generate $V$.* $[(1\,2\,3), (1\,2\,4)] = (1\,2)(3\,4)$. For any $g$, $g[x, y]g^{-1} = [gxg^{-1}, gyg^{-1}]$, so conjugates of commutators are commutators; conjugating by $(1\,2\,3)$ and by $(1\,3\,2)$ gives $(1\,4)(2\,3)$ and $(1\,3)(2\,4)$. So all three non-identity elements of $V$ are commutators, and they generate $V$.
+
+  (c) A $3$-cycle is not in $V$, and every commutator of $A_4$ is.
+source:
+  path: lessons/groups/permutations/06-alternating-group.md
+  first: 819
+  last: 842
+solves: x.grp.permutations.alternating-group.13
+techniques:
+- atom: tech.abelianise
+  citation: '[[tech.write-generators-as-commutators]] in (a): each member of the generating set of $3$-cycles
+    is written as a commutator inside $A_n$. [[tech.abelianise]] in (b): the commutators are trapped in
+    $V$ by passing to the abelian quotient $A_4 / V$.'
+- atom: tech.write-generators-as-commutators
+  citation: '[[tech.write-generators-as-commutators]] in (a): each member of the generating set of $3$-cycles
+    is written as a commutator inside $A_n$. [[tech.abelianise]] in (b): the commutators are trapped in
+    $V$ by passing to the abelian quotient $A_4 / V$.'
+references:
+- grp.cosets.quotient-group
+- grp.permutations.commutators-in-sn
+- grp.permutations.conjugacy-is-cycle-type
+- grp.solvable.derived-subgroup
+- grp.solvable.sn-not-solvable
+- tech.abelianise
+- tech.write-generators-as-commutators
+annotations:
+  technique_note:
+  - '[[tech.write-generators-as-commutators]] in (a): each member of the generating set of $3$-cycles
+    is written as a commutator inside $A_n$. [[tech.abelianise]] in (b): the commutators are trapped in
+    $V$ by passing to the abelian quotient $A_4 / V$.'
+  related_uses:
+  - '[[grp.permutations.commutators-in-sn]] for $S_n$; [[grp.solvable.sn-not-solvable]], where (a) shows
+    that $A_n$ equals its own derived subgroup for $n \ge 5$; [[grp.solvable.derived-subgroup]].'

@@ -1,0 +1,40 @@
+id: grp.zoo.a4-normal-subgroups.proof-unions-of-classes
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof A of the theorem on normal subgroups: sums of class sizes.**
+
+  *Idea.* A normal subgroup is a union of classes containing $\lbrace e \rbrace$ whose total divides 12; only the totals $1$, $4$ and $12$ survive.
+
+  Let $N \trianglelefteq A_4$. Then $N$ is a union of conjugacy classes and contains $\lbrace e \rbrace$ ([[grp.cosets.normal-subgroup]]). The possible totals were listed in Proof B of the subgroup theorem: $1, 4, 5, 8, 9, 12$. By Lagrange's theorem $|N|$ divides 12, which leaves $1, 4, 12$.
+
+  If $|N| = 1$ then $N = 1$; if $|N| = 12$ then $N = A_4$. A total of 4 arises only as $1 + 3$, so a normal subgroup of order 4 is $\lbrace e \rbrace \cup \lbrace a, b, c \rbrace = V$. Conversely $V$ is a subgroup and a union of classes, so it is closed under conjugation and is normal. $\blacksquare$
+source:
+  path: lessons/groups/zoo/09-alternating-group-a4.md
+  first: 324
+  last: 335
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.cosets.normal-subgroup]], [[grp.cosets.lagrange]], [[grp.zoo.a4-elements-and-classes]],
+    [[grp.zoo.v4]].'
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.cosets.normal-subgroup]], [[grp.cosets.lagrange]], [[grp.zoo.a4-elements-and-classes]],
+    [[grp.zoo.v4]].'
+- atom: grp.zoo.a4-elements-and-classes
+  citation: '[[grp.cosets.normal-subgroup]], [[grp.cosets.lagrange]], [[grp.zoo.a4-elements-and-classes]],
+    [[grp.zoo.v4]].'
+- atom: grp.zoo.v4
+  citation: '[[grp.cosets.normal-subgroup]], [[grp.cosets.lagrange]], [[grp.zoo.a4-elements-and-classes]],
+    [[grp.zoo.v4]].'
+legacy_target: grp.zoo.a4-normal-subgroups
+references:
+- grp.cosets.lagrange
+- grp.cosets.normal-subgroup
+- grp.zoo.a4-elements-and-classes
+- grp.zoo.v4
+annotations:
+  uses_note:
+  - '[[grp.cosets.normal-subgroup]], [[grp.cosets.lagrange]], [[grp.zoo.a4-elements-and-classes]], [[grp.zoo.v4]].'
+  packaging:
+  - Direct; a finite search.

@@ -1,0 +1,14 @@
+id: grp.abelian.false-finite-subgroup-of-division-ring-cyclic.witness
+kind: witness
+cluster: abelian
+status: draft
+body: |-
+  In the real quaternions, a division ring in which $i^2 = j^2 = k^2 = -1$ and $ij = k = -ji$, the eight elements $\pm 1, \pm i, \pm j, \pm k$ form a subgroup, the quaternion group $Q_8$. Its element orders are $1$ (once), $2$ (for $-1$) and $4$ (six times), so it has no element of order $8$ and is not cyclic.
+
+  *Where the argument fails.* At the root count. All eight elements of $Q_8$ are roots of $X^4 - 1$, and the six elements $\pm i, \pm j, \pm k$ are roots of $X^2 + 1$. The usual proof of the root count writes $f = (X - c)q$ for a root $c$ and argues that another root $a$ satisfies $0 = f(a) = (a - c)q(a)$. Evaluating a product at $a$ gives the product of the values only when $a$ commutes with the coefficients. Here $X^2 + 1 = (X - i)(X + i)$, and at $a = j$: $j^2 + 1 = 0$, while $(j - i)(j + i) = j^2 + ji - ij - i^2 = -1 - k - k + 1 = -2k \ne 0$. Proof A also loses the exponent theorem, since $Q_8$ is not abelian; but $Q_8$ has an element of order $\exp(Q_8) = 4$ anyway, so that is not where this witness breaks the argument.
+source:
+  path: lessons/groups/abelian/01-exponent.md
+  first: 279
+  last: 287
+refutes: grp.abelian.false-finite-subgroup-of-division-ring-cyclic
+references: []

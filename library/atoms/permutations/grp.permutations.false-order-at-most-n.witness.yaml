@@ -1,0 +1,14 @@
+id: grp.permutations.false-order-at-most-n.witness
+kind: witness
+cluster: permutations
+status: draft
+body: |-
+  $(1\,2\,3)(4\,5)$ in $S_5$ has order $\operatorname{lcm}(3, 2) = 6 > 5$. No smaller $n$ works: in $S_1, \dots, S_4$ every partition of $n$ has lcm at most $n$. Curiously the statement is true again for $n = 6$, where the largest order is $6$; Exercise 20 finds every $n$ for which it fails.
+
+  *Where the argument fails.* The order is the lcm of the cycle lengths, and an lcm of numbers adding up to $n$ can exceed $n$ when the numbers are coprime: $3 + 2 = 5$ but $3 \cdot 2 = 6$.
+source:
+  path: lessons/groups/permutations/02-order-and-cycle-type.md
+  first: 333
+  last: 341
+refutes: grp.permutations.false-order-at-most-n
+references: []

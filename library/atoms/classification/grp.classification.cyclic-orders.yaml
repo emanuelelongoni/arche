@@ -1,0 +1,27 @@
+id: grp.classification.cyclic-orders
+kind: statement
+cluster: classification
+status: draft
+body: |-
+  **Theorem (the orders with only one group).** For an integer $n \ge 1$ the following are equivalent.
+
+  1. Every group of order $n$ is cyclic; that is, $\operatorname{gnu}(n) = 1$.
+  2. $\gcd(n, \varphi(n)) = 1$.
+  3. $n$ is squarefree, and no two primes $p$, $q$ dividing $n$ satisfy $p \mid q - 1$.
+
+  The equivalence of 2 and 3 is arithmetic. The step from 1 to 2 builds a non-cyclic group whenever $\gcd(n, \varphi(n)) > 1$. The step from 2 to 1 is the substance: no group of such an order can fail to be cyclic. For $n = pq$ with primes $p < q$ the theorem says what [[grp.sylow.order-pq]] says about cyclicity: every group of order $pq$ is cyclic exactly when $p \nmid q - 1$.
+source:
+  path: lessons/groups/classification/10-orders-16-to-31-and-counting.md
+  first: 217
+  last: 225
+references:
+- grp.sylow.order-pq
+relations:
+- relation: generalises
+  target: grp.classification.eg-order-15
+  reason: Order 15 is n = 3 x 5 with 3 not dividing 5 - 1, so gcd(15, phi(15)) = gcd(15, 8) = 1 and the
+    theorem gives the one group of order 15 at once.
+- relation: contrasts-with
+  target: grp.classification.false-squarefree-cyclic
+  reason: A squarefree order is not enough for every group to be cyclic; the theorem names the extra condition,
+    that no prime factor divides another prime factor minus 1.

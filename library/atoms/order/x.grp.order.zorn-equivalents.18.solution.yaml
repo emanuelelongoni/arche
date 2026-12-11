@@ -1,0 +1,25 @@
+id: x.grp.order.zorn-equivalents.18.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  (a) Let $g \ne e$. Suppose first $e < g$. Multiplying on the right by $g$ gives $g < g^2$, and in general $g^k < g^{k+1}$ from $g^{k-1} < g^k$. So $e < g < g^2 < \cdots$, and $g^k \ne e$ for every $k \ge 1$: $g$ has infinite order ([[grp.foundations.order-of-element]]). Suppose instead $g < e$. Multiplying on the right by $g^{-1}$ gives $e < g^{-1}$, so $g^{-1}$ has infinite order by the first case, and so has $g$. The order is total, so one of the two cases occurs.
+
+  (b) Let $G$ have a right-invariant well-ordering and suppose $g \ne e$. Replacing $g$ by $g^{-1}$ if necessary (as in (a)), assume $e < g$. Multiplying on the right by $g^{-1}$ gives $g^{-1} < e$, and multiplying that on the right by $g^{-k}$ gives $g^{-(k+1)} < g^{-k}$ for every $k \ge 0$. So the non-empty set $\lbrace g^{-k} : k \in \mathbb{N} \rbrace$ has no least element: below each $g^{-k}$ lies $g^{-(k+1)}$. This contradicts the well-ordering. So $G = \lbrace e \rbrace$, which has the one total order, a well-ordering.
+
+  (c) The usual order: $a < b$ implies $a + c < b + c$.
+source:
+  path: lessons/groups/order/08-zorn-equivalents.md
+  first: 1006
+  last: 1027
+solves: x.grp.order.zorn-equivalents.18
+techniques: []
+references:
+- grp.foundations.order-of-element
+- grp.order.false-translation-invariant-well-order
+annotations:
+  technique_note:
+  - None from the registry. Each part multiplies one inequality by a power of $g$ and follows the inequalities.
+  related_uses:
+  - '[[grp.order.false-translation-invariant-well-order]], the case $C_2$; Exercise 21, which proves a
+    converse of (a) for abelian groups; [[grp.foundations.order-of-element]].'

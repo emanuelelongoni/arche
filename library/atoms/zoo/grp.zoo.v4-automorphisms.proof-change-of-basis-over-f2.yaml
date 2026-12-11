@@ -1,0 +1,30 @@
+id: grp.zoo.v4-automorphisms.proof-change-of-basis-over-f2
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof B of $\operatorname{Aut}(V_4) \cong S_3$: automorphisms are changes of basis over $\mathbb{F}_2$.**
+
+  *Idea.* $V_4$ is the plane $\mathbb{F}_2^2$, its automorphisms are the invertible $2 \times 2$ matrices over $\mathbb{F}_2$, and these act faithfully on the three non-zero vectors.
+
+  Identify $V_4$ with $\mathbb{F}_2^2$ (item 7 of [[grp.zoo.v4]]). By [[grp.zoo.elementary-abelian-automorphisms]] with $p = n = 2$ (or directly: an additive map $f$ satisfies $f(0 \cdot v) = f(0) = 0 = 0 \cdot f(v)$ and $f(1 \cdot v) = 1 \cdot f(v)$, so it is linear), the automorphisms of $\mathbb{F}_2^2$ are the elements of $GL_2(\mathbb{F}_2)$. An invertible matrix has columns forming an ordered basis: the first column is any of the $3$ non-zero vectors, the second any of the $2$ non-zero vectors other than the first. So $|GL_2(\mathbb{F}_2)| = 3 \times 2 = 6$.
+
+  $GL_2(\mathbb{F}_2)$ permutes the set of the three non-zero vectors $(1,0)$, $(0,1)$, $(1,1)$, which gives a homomorphism to the symmetric group on that set. Its kernel is trivial: a linear map fixing $(1,0)$ and $(0,1)$ fixes a basis and is the identity. So $GL_2(\mathbb{F}_2)$ embeds in a group of order $6$; having order $6$ itself, it is isomorphic to it, that is to $S_3$. $\blacksquare$
+source:
+  path: lessons/groups/zoo/02-klein-four-and-elementary-abelian.md
+  first: 305
+  last: 318
+cited_uses:
+- atom: grp.zoo.elementary-abelian-automorphisms
+  citation: '[[grp.zoo.v4]], [[grp.zoo.elementary-abelian-automorphisms]].'
+- atom: grp.zoo.v4
+  citation: '[[grp.zoo.v4]], [[grp.zoo.elementary-abelian-automorphisms]].'
+legacy_target: grp.zoo.v4-automorphisms
+references:
+- grp.zoo.elementary-abelian-automorphisms
+- grp.zoo.v4
+annotations:
+  uses_note:
+  - '[[grp.zoo.v4]], [[grp.zoo.elementary-abelian-automorphisms]].'
+  packaging:
+  - Direct; an injective homomorphism between groups of the same finite order.

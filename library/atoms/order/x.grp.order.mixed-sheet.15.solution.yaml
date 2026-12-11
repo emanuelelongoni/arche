@@ -1,0 +1,35 @@
+id: x.grp.order.mixed-sheet.15.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** A, C, E, D, B. Lines F and G do not belong.
+
+  A defines the family; C checks that every chain has an upper bound in the family (the union, which is a subgroup and normal since each member is); E applies Zorn's lemma; D uses the correspondence theorem ([[grp.homs.correspondence]]) for normal subgroups to show that $G/M$ has no normal subgroups other than the two trivial ones and is not trivial; B concludes.
+
+  F is false in general: $M$ is maximal among normal subgroups, not among all subgroups. In $A_5$, which is simple ([[grp.permutations.a5-simple]]), the trivial subgroup is maximal among proper normal subgroups, and it is not a maximal subgroup, as it lies in $\langle (1\,2\,3) \rangle$ ([[grp.order.false-maximal-normal-is-maximal]]). G gives a false reason: a subgroup of a finitely generated group need not be finitely generated, and C's argument does not need it.
+source:
+  path: lessons/groups/order/13-mixed-sheet.md
+  first: 730
+  last: 755
+solves: x.grp.order.mixed-sheet.15
+techniques:
+- atom: tech.lift-from-a-quotient
+  citation: '[[tech.take-a-maximal-object-by-zorn]] (lines A, C, E); [[tech.lift-from-a-quotient]] (line
+    D).'
+- atom: tech.take-a-maximal-object-by-zorn
+  citation: '[[tech.take-a-maximal-object-by-zorn]] (lines A, C, E); [[tech.lift-from-a-quotient]] (line
+    D).'
+references:
+- grp.homs.correspondence
+- grp.order.false-maximal-normal-is-maximal
+- grp.order.maximal-normal-subgroup-exists
+- grp.order.maximal-subgroup-exists
+- grp.permutations.a5-simple
+- tech.lift-from-a-quotient
+- tech.take-a-maximal-object-by-zorn
+annotations:
+  technique_note:
+  - '[[tech.take-a-maximal-object-by-zorn]] (lines A, C, E); [[tech.lift-from-a-quotient]] (line D).'
+  related_uses:
+  - '[[grp.order.maximal-normal-subgroup-exists]]; [[grp.order.maximal-subgroup-exists]]; [[grp.order.false-maximal-normal-is-maximal]].'

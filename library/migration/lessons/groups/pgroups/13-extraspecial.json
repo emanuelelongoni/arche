@@ -1,0 +1,284 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.pgroups.extraspecial",
+    "title": "Extraspecial groups",
+    "cluster": "grp.pgroups",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.pgroups.class-two-identities",
+        "reason": "Every proof of the lesson computes with central commutators. The rules [xy, z] = [x, z][y, z], [x^m, y] = [x, y]^m and (xy)^m = x^m y^m [y, x]^(m(m-1)/2) are used in the proofs of the form, of the decomposition, of the normal form and of the power form."
+      },
+      {
+        "id": "grp.pgroups.class-two-commutator-pairing",
+        "reason": "The form on G/Z(G) of the main theorem is the commutator pairing of that theorem, written with exponents; Proof A of the theorem on the form cites it for the three properties."
+      },
+      {
+        "id": "grp.pgroups.non-abelian-order-p-cubed-shape",
+        "reason": "The proof of the decomposition uses that a non-abelian group of order p^3 has centre of order p; the example on order p^3 uses that Z = G' = Phi there."
+      },
+      {
+        "id": "grp.pgroups.p-th-power-map-class-two",
+        "reason": "The power form is linear for odd p because x -> x^p is then a homomorphism; the classification and Exercise 14 use this."
+      },
+      {
+        "id": "grp.pgroups.order-p-cubed",
+        "reason": "The classification names the factors of order p^3 by that theorem, and for n = 1 it is that theorem; the example on C_4 o D_4 recognises Q_8 by its six elements of order 4."
+      },
+      {
+        "id": "grp.pgroups.omega-of-order-p-cubed",
+        "reason": "Step 1 of the proof of the classification, for odd p, uses that in a non-abelian group of order p^3 and exponent p^2 the elements with g^p = e form a subgroup of order p^2."
+      },
+      {
+        "id": "grp.pgroups.central-quotient-of-order-p-squared",
+        "reason": "The comparison of the two proofs of the class count, and Exercise 9, point to that theorem, where the class of a non-central element is a coset of G' for the same reason; no proof here depends on it."
+      },
+      {
+        "id": "grp.pgroups.elementary-abelian",
+        "reason": "G/Z(G) is treated as a vector space over F_p, its subgroups as subspaces and homomorphisms from it to Z(G) as linear functionals."
+      },
+      {
+        "id": "grp.pgroups.elementary-abelian-subgroup-count",
+        "reason": "Exercises 10 and 13 use the numbers of lines, planes and hyperplanes of F_p^4."
+      },
+      {
+        "id": "grp.pgroups.frattini-of-p-group",
+        "reason": "The definition is unpacked with Phi(G) = G^p G' and with the fact that G/Phi(G) is elementary abelian; the proofs that a subgroup or a central product is extraspecial compute Phi this way."
+      },
+      {
+        "id": "grp.pgroups.normal-meets-centre",
+        "reason": "Exercise 5 uses that a non-trivial normal subgroup of a p-group meets the centre."
+      },
+      {
+        "id": "grp.pgroups.normal-of-order-p-central",
+        "reason": "Exercise 7 uses that a normal subgroup of order p of a p-group is central."
+      },
+      {
+        "id": "grp.pgroups.centre-index-at-least-p-squared",
+        "reason": "The example on C_4 o D_4 and Exercise 13 use that the centre of a non-abelian p-group has index at least p^2."
+      },
+      {
+        "id": "grp.pgroups.order-16-list",
+        "reason": "The false statement on order p^4 quotes the list of the nine non-abelian groups of order 16 from that lesson, which is not yet written."
+      },
+      {
+        "id": "grp.products.direct-product",
+        "reason": "The external central product is a quotient of a direct product."
+      },
+      {
+        "id": "grp.products.centre-of-product",
+        "reason": "The subgroup divided out in the definition of the central product lies in Z(G) x Z(H), the centre of G x H."
+      },
+      {
+        "id": "grp.products.internal-direct-product",
+        "reason": "Exercise 14 recognises a direct product from two commuting subgroups that generate and have intersection {e}."
+      },
+      {
+        "id": "grp.homs.first-isomorphism",
+        "reason": "The proof about central products identifies HK with a quotient of H x K; several proofs compare the index of a kernel with the order of an image."
+      },
+      {
+        "id": "grp.homs.correspondence",
+        "reason": "Subgroups of G that contain Z(G) are matched with subgroups of G/Z(G) in the theorem on classes and abelian subgroups and in Exercises 5, 10 and 13."
+      },
+      {
+        "id": "grp.homs.inner-automorphisms",
+        "reason": "Exercise 15 uses that the inner automorphisms form a group isomorphic to G/Z(G)."
+      },
+      {
+        "id": "grp.cosets.product-formula",
+        "reason": "The proof of the decomposition computes |HC| = |H||C|/|H cap C|."
+      },
+      {
+        "id": "grp.cosets.lagrange",
+        "reason": "Orders of subgroups and of elements of a p-group are powers of p; used throughout."
+      },
+      {
+        "id": "grp.actions.orbit-counting",
+        "reason": "Proof B of the class count writes the number of classes as the average order of a centraliser."
+      },
+      {
+        "id": "grp.solvable.derived-subgroup",
+        "reason": "The definition uses the derived subgroup G'."
+      },
+      {
+        "id": "grp.nilpotent.frattini-subgroup-definition",
+        "reason": "The definition uses the Frattini subgroup Phi(G)."
+      },
+      {
+        "id": "grp.zoo.d4",
+        "reason": "D_4 is one of the two extraspecial groups of order 8 and a building block of the examples."
+      },
+      {
+        "id": "grp.zoo.q8",
+        "reason": "Q_8 is the other extraspecial group of order 8."
+      },
+      {
+        "id": "grp.zoo.heisenberg-p",
+        "reason": "The Heisenberg group is the extraspecial group of order p^3 and exponent p, for odd p."
+      },
+      {
+        "id": "grp.zoo.dn",
+        "reason": "The dihedral groups of order 16 and 32 are the witnesses of a false statement and of Exercise 7."
+      }
+    ],
+    "techniques": [
+      "tech.turn-the-commutator-into-a-form",
+      "tech.find-a-central-element-in-a-normal-subgroup",
+      "tech.ask-what-the-proof-used",
+      "tech.do-linear-algebra-over-fp",
+      "tech.compute-with-central-commutators",
+      "tech.count-elements-by-order",
+      "tech.induct-on-the-order",
+      "tech.rewrite-to-a-normal-form",
+      "tech.change-the-presentation",
+      "tech.separate-existence-completeness-distinctness",
+      "tech.distinguish-by-an-invariant",
+      "tech.fibres-are-cosets",
+      "tech.map-into-a-product-by-components",
+      "tech.compare-sizes-to-force-equality",
+      "tech.count-orbits-by-averaging",
+      "tech.count-two-ways",
+      "tech.realise-inside-a-concrete-group",
+      "tech.search-the-small-groups-first",
+      "tech.drop-a-hypothesis",
+      "tech.translate-into-commutator-language",
+      "tech.lift-from-a-quotient"
+    ],
+    "connections": [
+      {
+        "from": "grp.pgroups.extraspecial-symplectic-form",
+        "rel": "specialises",
+        "to": "grp.pgroups.class-two-commutator-pairing",
+        "reason": "The commutator pairing G/Z x G/Z -> G' exists whenever G' lies in Z(G); for an extraspecial group both G/Z and G' are vector spaces over F_p, G' of dimension one, and the pairing becomes an alternating bilinear form with trivial radical."
+      },
+      {
+        "from": "grp.pgroups.extraspecial-classification",
+        "rel": "generalises",
+        "to": "grp.pgroups.order-p-cubed",
+        "reason": "For n = 1 the two extraspecial groups of order p^3 are the two non-abelian groups of order p^3 of that theorem, and the invariants that separate them (involutions for p = 2, exponent for odd p) are the same."
+      },
+      {
+        "from": "grp.pgroups.extraspecial-central-product-decomposition",
+        "rel": "uses",
+        "to": "grp.pgroups.non-abelian-order-p-cubed-shape",
+        "reason": "Each factor <x_i, y_i> is a non-abelian group of order p^3, and the proof needs that its centre has order p to identify that centre with Z(G)."
+      },
+      {
+        "from": "grp.pgroups.extraspecial-normal-form",
+        "rel": "generalises",
+        "to": "grp.pgroups.heisenberg-recognition",
+        "reason": "For n = 1 and data (0, 0) the normal form x^a y^b z^c, its product rule and the isomorphism it gives are those of the recognition theorem for the Heisenberg group."
+      },
+      {
+        "from": "grp.pgroups.central-product",
+        "rel": "same-idea-as",
+        "to": "grp.products.central-product",
+        "reason": "Both define the central product as (G x H)/D with D the pairs (a, t(a)^-1), and inside a group as two commuting subgroups that generate; this lesson states only what it needs for centres of order p."
+      },
+      {
+        "from": "grp.pgroups.false-central-products-of-different-factors-differ",
+        "rel": "same-idea-as",
+        "to": "grp.products.d4-d4-is-q8-q8",
+        "reason": "Both exhibit the generators r_1, s_1 r_2 and r_2, s_2 r_1 of two commuting quaternion subgroups of D_4 o D_4."
+      },
+      {
+        "from": "grp.pgroups.extraspecial-classes",
+        "rel": "generalises",
+        "to": "grp.pgroups.central-quotient-of-order-p-squared",
+        "reason": "In both, the class of a non-central element x is the coset x G', because g -> [x, g] is a homomorphism onto G'; there the central quotient has order p^2, here it has order p^(2n)."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/extraspecial.py"
+      ],
+      "attack": {
+        "date": "2026-12-10",
+        "objections": 6,
+        "open": 0,
+        "note": "first mathematical attack with SageMath"
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 99,
+      "last": 112,
+      "text": "# Extraspecial groups\n\nThroughout, $p$ is a prime and all groups are finite. Commutators are $[x, y] = x y x^{-1} y^{-1}$ ([[grp.solvable.commutator]]), as in [[lesson.grp.pgroups.class-two-and-order-p-cubed]], so that $xy = [x, y]\\,yx$ and $x y x^{-1} = [x, y]\\, y$. The blueprint of this cluster writes $x^{-1} y^{-1} x y$; in a group whose commutators are central the two agree, as that lesson shows, and that covers every extraspecial group. The only groups of this lesson with non-central commutators are the dihedral groups $D_8$ and $D_{16}$; there $[r, s] = r^2$ is computed in this lesson's convention (the other gives $r^{-2}$), and the subgroup $G'$ is the same in both. $G'$ is the derived subgroup ([[grp.solvable.derived-subgroup]]) and $\\Phi(G)$ the Frattini subgroup ([[grp.nilpotent.frattini-subgroup-definition]]); for a $p$-group, $\\Phi(G) = G^p G'$ is generated by the $p$-th powers and the commutators, and $G/\\Phi(G)$ is elementary abelian ([[grp.pgroups.frattini-of-p-group]]).\n\nThe groups used:\n\n- $D_4 = \\langle r, s \\rangle$ with $|r| = 4$, $|s| = 2$, $s r s^{-1} = r^{-1}$ ([[grp.zoo.d4]]); its centre is $\\lbrace e, r^2 \\rbrace$.\n- $Q_8 = \\lbrace \\pm 1, \\pm i, \\pm j, \\pm k \\rbrace$ with $i^2 = j^2 = k^2 = ijk = -1$ ([[grp.zoo.q8]]); its centre is $\\lbrace 1, -1 \\rbrace$.\n- For odd $p$: the Heisenberg group $H_p$, of order $p^3$ and exponent $p$ ([[grp.zoo.heisenberg-p]]), and the group $M_{p^3} = C_{p^2} \\rtimes C_p$, generated by $x$ of order $p^2$ and $y$ of order $p$ with $y x y^{-1} = x^{1+p}$, of order $p^3$ and exponent $p^2$. By [[grp.pgroups.order-p-cubed]] these are the two non-abelian groups of order $p^3$, as $D_4$ and $Q_8$ are the two of order $8$.\n- $D_8$ and $D_{16}$, the dihedral groups of order $16$ and $32$ ([[grp.zoo.dn]]).\n\n## Two cases first"
+    },
+    {
+      "first": 146,
+      "last": 147,
+      "text": "## Statements"
+    },
+    {
+      "first": 269,
+      "last": 270,
+      "text": "## Proofs"
+    },
+    {
+      "first": 553,
+      "last": 554,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 628,
+      "last": 629,
+      "text": "## Exercises"
+    },
+    {
+      "first": 1089,
+      "last": 1172,
+      "text": "## Techniques in this lesson\n\n**[[tech.do-linear-algebra-over-fp]]: recognise an elementary abelian quotient as a vector space over $\\mathbb{F}_p$ and use dimension, bases, subspaces and linear maps.** This is the frame of the whole lesson: $G/Z$ is a vector space, the commutator is a form on it, the $p$-th power is a function on it, subgroups containing $Z$ are subspaces. Used in Proof A of the theorem on the form, in the proofs of the power form and of the theorem on classes and abelian subgroups, and in Exercises 2, 3, 10, 13, 14 and 15. Where else: [[grp.pgroups.elementary-abelian]]; [[grp.pgroups.burnside-basis]]; [[grp.linear.aut-of-elementary-abelian]].\n\n**[[tech.compute-with-central-commutators]]: when all commutators are central, the commutator is multiplicative in each variable and $(xy)^m = x^m y^m [y, x]^{m(m-1)/2}$.** Used in every proof: the bilinearity of $f$, the homomorphisms $g \\mapsto [x, g]$, the product rule of the normal form, the formula for $q(u + v)$, and the changes of generators in the classification; and in Exercises 2, 4 and 14. Where else: [[grp.pgroups.class-two-identities]]; [[grp.pgroups.p-th-power-map-class-two]]; [[grp.nilpotent.class-two-commutator-pairing]].\n\n**[[tech.induct-on-the-order]].** The decomposition theorem splits off one subgroup of order $p^3$ and applies the induction hypothesis to its centraliser, which is extraspecial of smaller order; Proof A of the theorem on the form is the same induction on the dimension. Where else: [[grp.pgroups.subgroups-of-every-order]]; [[grp.pgroups.normalisers-grow]].\n\n**[[tech.rewrite-to-a-normal-form]]: push every word into a fixed shape and count the shapes.** The normal form theorem writes every element as $x_1^{a_1} y_1^{b_1} \\cdots z^c$ and reads the multiplication off the relations. Where else: [[grp.pgroups.heisenberg-recognition]]; [[grp.pgroups.cyclic-index-p-normal-form]].\n\n**[[tech.change-the-presentation]]: replace generators by better ones until the relations are recognised.** Steps 1 and 2 of the first half of the classification ($y_i \\mapsto y_i x_j$, and for odd $p$ $x_j \\mapsto x_j x_i^{-1}$), the witness of the false statement on $D_4 \\circ D_4$ and $Q_8 \\circ Q_8$, and Exercise 11(b). Where else: [[grp.pgroups.non-abelian-order-p-cubed-odd.proof-kernel-of-the-p-th-power-map]]; [[grp.pgroups.cyclic-maximal-subgroup.proof-action-on-the-cyclic-subgroup]]; [[grp.products.d4-d4-is-q8-q8]].\n\n**[[tech.separate-existence-completeness-distinctness]].** The classification is proved as three claims: both groups exist (central products), every extraspecial group is one of them (reduction of the data), and the two differ (a count). Where else: [[grp.pgroups.order-p-cubed]]; [[grp.pgroups.order-p-squared-classification]].\n\n**[[tech.distinguish-by-an-invariant]] and [[tech.count-elements-by-order]].** The two groups of each order are told apart by the number of solutions of $x^p = e$; the count is done on $G/Z$, as the number of zeros of $q$. Used in the second half of the classification, in the pair, in the examples, and in Exercises 3, 6, 8, 11 and 13. Where else: [[grp.pgroups.order-p-cubed.proof-distinct-by-exponent-and-commutativity]]; [[grp.pgroups.cyclic-maximal-subgroup.proof-distinct-by-involutions-and-centre]]; [[grp.pgroups.counting-elements-of-order-p]].\n\n**[[tech.fibres-are-cosets]]: the fibres of a homomorphism are the cosets of its kernel.** In Proof A of the theorem on classes, $g \\mapsto [x, g]$ is onto $Z$ with kernel $C_G(x)$, so the centraliser has index $p$. Where else: [[grp.pgroups.central-quotient-of-order-p-squared]]; [[grp.actions.orbit-stabiliser]].\n\n**[[tech.map-into-a-product-by-components]].** Step 3 of the decomposition maps $G$ to $Z \\times Z$ by two commutators; the kernel is the intersection of two centralisers, so its index is at most $p^2$ (Exercise 9 shows what goes wrong with one map). Proof B of the theorem on the form does the same with all of $A/Z$ at once. Where else: [[grp.pgroups.frattini-of-p-group]], where the maps onto $C_p$ are combined.\n\n**[[tech.compare-sizes-to-force-equality]].** $|HC| \\ge |G|$ gives $G = HC$; a class of $p$ elements inside a coset of $p$ elements is the coset; two inequalities give $|G/A| = |A/Z|$ in Proof B; and Exercise 15. Where else: [[grp.pgroups.central-quotient-of-order-p-squared]]; [[grp.cosets.lagrange]].\n\n**[[tech.count-orbits-by-averaging]].** Proof B of the number of classes. Where else: [[grp.actions.orbit-counting]]; [[grp.pgroups.non-abelian-order-p-cubed-shape.proof-classes-by-counting-commuting-pairs]].\n\n**[[tech.count-two-ways]].** Exercise 10 counts the pairs (line, isotropic plane containing it). Where else: [[grp.pgroups.counting-subgroups]]; [[grp.pgroups.elementary-abelian-subgroup-count]].\n\n**[[tech.lift-from-a-quotient]].** Subgroups containing $Z$ are the preimages of subspaces of $G/Z$: part 2 of the theorem on classes and abelian subgroups, Exercises 5, 10 and 13. Where else: [[grp.homs.correspondence]]; [[grp.pgroups.subgroups-of-every-order]].\n\n**[[tech.realise-inside-a-concrete-group]].** Exercise 12 finds $D_4 \\circ D_4$ as a group of $4 \\times 4$ matrices; the non-example finds $C_4 \\circ D_4$ as the group generated by the Pauli matrices and $i$. Where else: [[grp.zoo.q8]]; [[grp.zoo.heisenberg-p]].\n\n**[[tech.search-the-small-groups-first]] and [[tech.drop-a-hypothesis]].** The false statements and Exercises 6, 7 and 8 drop one of the three equalities of the definition, or the hypothesis on the centres, and find the witnesses among $D_8$, $C_2 \\times D_4$, $C_4 \\circ D_4$ and $D_{16}$. Where else: [[grp.pgroups.false-centre-of-order-p]]; [[grp.products.central-product-depends-on-amalgam]].\n\n**[[tech.translate-into-commutator-language]] and [[tech.find-a-central-element-in-a-normal-subgroup]].** Exercise 5. The second is a proposal of this cluster, not yet in the registry. Where else: [[grp.pgroups.normal-meets-centre]]; [[grp.pgroups.normal-of-order-p-central]].\n\n[[tech.ask-what-the-proof-used]] is named in the solution of Exercise 16. Exercises 1, 7(b), 16 and 17 use no technique of the registry; each says so in its solution.\n\nOne move of this lesson is not in the registry and is proposed in `proposals.yaml`: **[[tech.turn-the-commutator-into-a-form]]**, \"when $G' \\le Z(G)$, read $[x, y]$ as a bilinear alternating form on $G/Z(G)$, so that commuting becomes orthogonality, centralisers become orthogonal complements and abelian subgroups become isotropic subspaces\". It is what Proof A of the theorem on the form, the theorem on classes and abelian subgroups, and Exercises 10, 13 and 14 have in common, beyond plain linear algebra over $\\mathbb{F}_p$.\n\n## Connections\n\n- **What the lesson uses.** The calculus of central commutators and the commutator pairing ([[grp.pgroups.class-two-identities]], [[grp.pgroups.class-two-commutator-pairing]]); the description of $\\Phi(G)$ for a $p$-group ([[grp.pgroups.frattini-of-p-group]]); vector spaces over $\\mathbb{F}_p$ ([[grp.pgroups.elementary-abelian]]); and the groups of order $p^3$ ([[grp.pgroups.non-abelian-order-p-cubed-shape]], [[grp.pgroups.order-p-cubed]], [[grp.pgroups.omega-of-order-p-cubed]]), which are both the case $n = 1$ and the building blocks.\n- **What it generalises and specialises.** The form $f$ specialises the commutator pairing of any group with $G' \\le Z(G)$ ([[grp.pgroups.class-two-commutator-pairing]], [[grp.nilpotent.class-two-commutator-pairing]]) to the case where it is a non-degenerate form with values in $\\mathbb{F}_p$. The classification generalises the list of non-abelian groups of order $p^3$. The normal form generalises [[grp.pgroups.heisenberg-recognition]]. The description of the classes generalises part 3 of [[grp.pgroups.central-quotient-of-order-p-squared]].\n- **Overlap with the cluster on products.** Central products are planned there in general ([[grp.products.central-product]], [[grp.products.central-product-recognition]], [[grp.products.central-product-centre]]), and so are the isomorphism $D_4 \\circ D_4 \\cong Q_8 \\circ Q_8$ ([[grp.products.d4-d4-is-q8-q8]]) and the order and centre of a central product of groups of order $p^3$ ([[grp.products.central-product-of-order-p-cubed]]). This lesson proves what it needs of these, for centres of order $p$, in [[grp.pgroups.central-product]] and [[grp.pgroups.central-product-of-extraspecial-groups]].\n- **What uses it.** The outline of the groups of order $16$ ([[grp.pgroups.order-16-list]]) uses the central product $C_4 \\circ D_4$ and the fact that no group of order $16$ is extraspecial. In a $p$-group with $|G'| = p$ the same form lives on $G/Z(G)$ and gives $[G : Z(G)] = p^{2k}$ ([[x.grp.pgroups.class-two-and-order-p-cubed.16]]).\n- **What it is easily confused with.** A centre of order $p$ is not enough, nor a derived subgroup of order $p$ ([[grp.pgroups.false-centre-of-order-p-extraspecial]], [[grp.pgroups.false-derived-of-order-p-extraspecial]]). A central product is not a direct product: the factors share their centre, and they are not determined by the group ([[grp.pgroups.false-central-products-of-different-factors-differ]]). For $p = 2$ the function $q$ is not linear, and the elements with $x^2 = e$ do not form a subgroup; for odd $p$ it is linear and they do ([[grp.pgroups.p-th-power-map-class-two]]).\n- **Outside group theory.** Parts 2 and 3 of the theorem on the form are the standard facts about symplectic vector spaces (even dimension, symplectic bases, maximal isotropic subspaces of half the dimension); for $p = 2$ the function $q$ is a quadratic form whose associated bilinear form is $f$, and the sign $(-1)^s$ that separates the two groups is what is called the Arf invariant of $q$. The matrices of Exercise 12 and of the non-example are the Pauli matrices and their tensor products, used in quantum computing; the lesson uses nothing from there. No other connection outside group theory was looked for.\n\n## Check record\n\n**Attack, 10 December 2026.** The mathematical review re-derived the product law, orthogonal decomposition, basis substitutions, and subgroup counts, and supplied a proof of the order-$16$ subgroup types in Exercise 13. [SageMath checks](../../audit/cas/sage/pgroups-13.py) independently enumerate extraspecial groups and subgroups, and verify counts from their quadratic and alternating forms.\n\n**Script.** `checks/extraspecial.py` is plain Python and runs in about ten to fifteen seconds. It builds:\n\n- the models $E(p, \\text{data})$: tuples $(a_1, b_1, \\dots, a_n, b_n, c)$ with the product rule of the normal form theorem, with associativity asserted in full up to order $32$ and on $20000$ random triples above;\n- central products as quotients of direct products by a central subgroup, independently of that product rule: $D_4 \\circ D_4$, $D_4 \\circ Q_8$, $Q_8 \\circ Q_8$ (order $32$); the four triple products of order $128$; $H_3 \\circ H_3$, $H_3 \\circ M_{27}$, $M_{27} \\circ M_{27}$ with both identifications of the centres (order $243$); $C_4 \\circ D_4$ and $C_4 \\circ Q_8$;\n- nine non-abelian groups of order $16$, $D_{16}$, the semidihedral group of order $32$, two groups of real or complex matrices, and two central products of $C_2 \\times D_4$ with itself, of order $64$.\n\nA line of its output starting `ok` names a unit whose concrete claims were asserted; a line starting `instances` names a general statement that was only tested on the groups listed.\n\nUnits marked `script`, and what is asserted:\n\n- the pair: the table of squares in $D_4$ and $Q_8$ and the $19$, $11$, $19$ involutions;\n- the definition of an extraspecial group: that $D_4$, $Q_8$, $H_3$, $C_9 \\rtimes C_3$, $H_5$, $C_{25} \\rtimes C_5$ satisfy it; the definition of the central product: in the six central products of order $32$ and $243$ the factors embed, commute, generate and meet in the centre (the general statements 1 and 2 are proved, not scripted);\n- the classification: every central product built reduces, by the substitutions of the proof, to data $L_+$ or $L_-$ and is isomorphic to the model with that data by the map of generators; the numbers of involutions for $n = 1, 2, 3$; the exponents and the number of solutions of $x^3 = e$ for $p = 3$, $n = 1, 2$, and the exponents for $p = 5$, $n = 1$; the criterion by $\\sum \\varepsilon_i \\delta_i$. The theorem for general $p$ and $n$ is not scripted;\n- the theorem on classes: the class numbers $5, 11, 29$ (order $p^3$), $17$, $65$, $83$; that each non-central class is a coset of the centre; and, by listing all abelian subgroups of the groups of order $8$, $27$, $32$, $243$ and of two groups of order $128$, that the maximal ones have order $p^{n+1}$ and are their own centralisers. Part 2 and the general statement are not scripted;\n- the four examples and the four false statements: every count and order in them, the isomorphisms $Q_8 \\circ Q_8 \\to D_4 \\circ D_4$ and $C_4 \\circ Q_8 \\to C_4 \\circ D_4$ by the stated generators, the six and nine (and fifteen) maximal abelian subgroups of each type at order $32$, the $40$ at order $243$, and the nine groups of order $16$. That those nine are all the non-abelian groups of order $16$ is quoted, not checked;\n- Exercises 1, 2, 3, 6, 7, 8, 10, 11, 12, 13, 17: the stated answers and witnesses. Exercise 5 is checked on six groups by listing all subgroups; Exercise 14 at order $243$; Exercise 15 on six groups. These three contain general proofs, which the script does not check.\n\nUnits without a `script` mark: the theorems on the central product of extraspecial groups, on the form, on the decomposition, on the normal form and on the power form, and all eleven proofs. They are general statements and arguments. The script tests them as instances: $51$ random runs of the splitting of the decomposition proof on $17$ groups (each step asserted), the Gram matrix of each family found, bilinearity of the commutator, the uniqueness of the normal form and the product formula, and the formulas for $q$. The script does not check Exercises 4, 9 and 16.\n\n**Departures from the plan**\n\n- The central product ([[grp.pgroups.central-product]]) is defined for any pair of isomorphic central subgroups, not only for centres of order $p$, because the plan's own example $C_4 \\circ D_4$ needs that; the unit also states and proves the passage between the external and the internal form.\n- Three theorems are added, each with a proof: [[grp.pgroups.central-product-of-extraspecial-groups]] (the plan had it as a true-or-false item), [[grp.pgroups.extraspecial-normal-form]] (needed for \"at most two\": the plan's idea line passes from \"the same factors\" to \"isomorphic\" without it) and [[grp.pgroups.extraspecial-power-form]] (the plan's second proof of the classification, made a statement).\n- Proofs added: [[grp.pgroups.central-product.proof-multiplication-map-and-its-kernel]], [[grp.pgroups.extraspecial-symplectic-form.proof-duality-across-a-maximal-abelian-subgroup]], [[grp.pgroups.extraspecial-classes.proof-average-the-centraliser-orders]].\n- The classification states in addition that the central product of extraspecial groups does not depend on the identification of the centres, the coincidence $M_{p^3} \\circ M_{p^3} \\cong H_p \\circ M_{p^3}$ explicitly, and the criterion by the data of a symplectic family.\n- [[grp.pgroups.extraspecial-symplectic-form]] has a part 3 (a symplectic basis exists) beyond the plan; [[grp.pgroups.extraspecial-central-product-decomposition]] is stated through symplectic families (elements $x_i, y_i$ with prescribed commutators), with the plan's statement as its consequence; [[grp.pgroups.extraspecial-classes]] has a part 2 (centralisers of subgroups containing $Z$) beyond the plan.\n- The pair shows three gluings ($D_4$ with $D_4$, $D_4$ with $Q_8$, $Q_8$ with $Q_8$) where the plan has two.\n- The plan's two proofs of the classification are kept with their slugs but are presented as two halves of one proof, which is what they are.\n- Exercise themes: \"check the definition for each group of order 16\" became Exercise 1 on a selection, with the nine non-abelian groups in the false statement; \"a central product of extraspecial groups is extraspecial\" became a theorem; \"maximal abelian subgroups have order $p^{n+1}$\" is proved in the theorem and Exercise 10 counts them instead; the find-the-flaw exercise uses $C_2 \\times D_4$ as the group with a larger centre; \"the order is $p^{1+2n}$\" is proved three times in the Proofs section and Exercise 16 treats the determinant argument instead; \"prove that $D_4 \\circ D_4 \\cong Q_8 \\circ Q_8$ by finding two commuting quaternion subgroups\" is not an exercise: it is the witness of the first false statement and Step 2 of the classification, and Exercise 11 asks for the same move in $C_4 \\circ D_4$; the class count is proved in the theorem (twice) and Exercise 17 only applies it. Exercises 14, 15, 16 and 17 are not in the plan. An example on order $243$ is added.\n- The plan's technique ids `tech.linearise-over-f-p`, `tech.move-central-commutators` and `tech.count-involutions` are not in the registry; `tech.do-linear-algebra-over-fp`, `tech.compute-with-central-commutators` and `tech.count-elements-by-order` are used. One technique is proposed.\n- Commutators are $x y x^{-1} y^{-1}$, as in lessons 09 and 10, not $x^{-1} y^{-1} x y$ as in the header of the plan.\n- Planned `assumes`: all are listed (`grp.pgroups.central-quotient-of-order-p-squared` only as a pointer: no proof depends on it). Others are added; see the front matter."
+    }
+  ],
+  "units": [
+    "grp.pgroups.pair-gluing-two-groups-of-order-8",
+    "grp.pgroups.extraspecial-group",
+    "grp.pgroups.central-product",
+    "grp.pgroups.central-product-of-extraspecial-groups",
+    "grp.pgroups.extraspecial-symplectic-form",
+    "grp.pgroups.extraspecial-central-product-decomposition",
+    "grp.pgroups.extraspecial-normal-form",
+    "grp.pgroups.extraspecial-power-form",
+    "grp.pgroups.extraspecial-classification",
+    "grp.pgroups.extraspecial-classes",
+    "grp.pgroups.central-product.proof-multiplication-map-and-its-kernel",
+    "grp.pgroups.central-product-of-extraspecial-groups.proof-test-against-each-factor",
+    "grp.pgroups.extraspecial-symplectic-form.proof-radical-of-the-commutator-pairing-is-the-centre",
+    "grp.pgroups.extraspecial-symplectic-form.proof-duality-across-a-maximal-abelian-subgroup",
+    "grp.pgroups.extraspecial-central-product-decomposition.proof-split-off-a-hyperbolic-pair",
+    "grp.pgroups.extraspecial-normal-form.proof-collect-and-compare-products",
+    "grp.pgroups.extraspecial-power-form.proof-expand-the-power-of-a-product",
+    "grp.pgroups.extraspecial-classification.proof-identify-coincidences-among-central-products",
+    "grp.pgroups.extraspecial-classification.proof-distinct-by-counting-solutions-of-x-to-the-p",
+    "grp.pgroups.extraspecial-classes.proof-commutators-with-a-fixed-element-fill-the-centre",
+    "grp.pgroups.extraspecial-classes.proof-average-the-centraliser-orders",
+    "grp.pgroups.eg-extraspecial-groups-of-order-p-cubed",
+    "grp.pgroups.eg-extraspecial-groups-of-order-32",
+    "grp.pgroups.eg-extraspecial-groups-of-order-243",
+    "grp.pgroups.eg-pauli-group-not-extraspecial",
+    "grp.pgroups.false-central-products-of-different-factors-differ",
+    "grp.pgroups.false-centre-of-order-p-extraspecial",
+    "grp.pgroups.false-derived-of-order-p-extraspecial",
+    "grp.pgroups.false-extraspecial-of-order-p-fourth",
+    "x.grp.pgroups.extraspecial.01",
+    "x.grp.pgroups.extraspecial.02",
+    "x.grp.pgroups.extraspecial.03",
+    "x.grp.pgroups.extraspecial.04",
+    "x.grp.pgroups.extraspecial.05",
+    "x.grp.pgroups.extraspecial.06",
+    "x.grp.pgroups.extraspecial.07",
+    "x.grp.pgroups.extraspecial.08",
+    "x.grp.pgroups.extraspecial.09",
+    "x.grp.pgroups.extraspecial.10",
+    "x.grp.pgroups.extraspecial.11",
+    "x.grp.pgroups.extraspecial.12",
+    "x.grp.pgroups.extraspecial.13",
+    "x.grp.pgroups.extraspecial.14",
+    "x.grp.pgroups.extraspecial.15",
+    "x.grp.pgroups.extraspecial.16",
+    "x.grp.pgroups.extraspecial.17"
+  ]
+}

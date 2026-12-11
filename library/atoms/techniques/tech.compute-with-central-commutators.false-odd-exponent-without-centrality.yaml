@@ -1,0 +1,15 @@
+id: tech.compute-with-central-commutators.false-odd-exponent-without-centrality
+kind: refuted-claim
+cluster: techniques
+status: draft
+body: |-
+  **False: "if every commutator of $G$ has order dividing an odd number $n$, then $x \mapsto x^n$ is a homomorphism."**
+
+  *Why it is tempting.* Here $[x, y] = xyx^{-1}y^{-1}$. With central commutators the statement is true: the collection formula $(xy)^n = x^n y^n [y, x]^{n(n-1)/2}$ holds ([[grp.solvable.power-of-product-with-central-commutator]]), and $n(n-1)/2$ is a multiple of $n$ ([[grp.nilpotent.power-map-in-class-two]]). The hypothesis on orders looks like the part that matters.
+source:
+  path: lessons/techniques/compute-with-central-commutators.md
+  first: 224
+  last: 234
+references:
+- grp.nilpotent.power-map-in-class-two
+- grp.solvable.power-of-product-with-central-commutator

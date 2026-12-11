@@ -1,0 +1,41 @@
+id: x.grp.classification.simple-groups-up-to-200.08.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **Answer.** True.
+
+  Let $|G| = 105 = 3 \cdot 5 \cdot 7$. The values allowed for $n_7$ are $1$ and $15$, and for $n_5$ are $1$ and $21$; neither prime is forced. If $n_7 = 15$ and $n_5 = 21$, then $G$ has $15 \cdot 6 = 90$ elements of order $7$ and $21 \cdot 4 = 84$ of order $5$, distinct subgroups of prime order meeting only in $e$; that is more than $105$. So $n_7 = 1$ or $n_5 = 1$.
+
+  If $n_7 = 1$ we are done. Suppose $n_5 = 1$, and let $P_5$ be the normal Sylow $5$-subgroup. The quotient $G/P_5$ has order $21$, and $21$ is forced at $7$ (the divisors of $3$ are $1$ and $3$, and $3 \not\equiv 1 \pmod 7$), so $G/P_5$ has a normal subgroup of order $7$. Its preimage $H$ in $G$ is a normal subgroup of order $35$ ([[grp.homs.correspondence]]). A group of order $35$ is cyclic, since $5$ does not divide $7 - 1$ ([[grp.sylow.order-pq]]). A cyclic group has exactly one subgroup of each order dividing its own, so $H$ has exactly one subgroup $P_7$ of order $7$; it is characteristic in $H$, hence normal in $G$ ([[grp.homs.characteristic-subgroup]]). It is a Sylow $7$-subgroup of $G$. So in either case the Sylow $7$-subgroup is normal.
+
+  For example, $C_{105}$ and $C_5 \times (C_7 \rtimes C_3)$, with $C_3$ acting faithfully on $C_7$ (as the maps $x \mapsto 2^j x$ act on the translations $x \mapsto x + b$ of $\mathbb{F}_7$), both have a normal Sylow $7$-subgroup, as they must.
+source:
+  path: lessons/groups/classification/11-simple-groups-up-to-200.md
+  first: 532
+  last: 551
+solves: x.grp.classification.simple-groups-up-to-200.08
+techniques:
+- atom: tech.count-elements-until-no-room
+  citation: '[[tech.count-elements-until-no-room]], [[tech.lift-from-a-quotient]], [[tech.pass-through-a-characteristic-subgroup]].'
+- atom: tech.lift-from-a-quotient
+  citation: '[[tech.count-elements-until-no-room]], [[tech.lift-from-a-quotient]], [[tech.pass-through-a-characteristic-subgroup]].'
+- atom: tech.pass-through-a-characteristic-subgroup
+  citation: '[[tech.count-elements-until-no-room]], [[tech.lift-from-a-quotient]], [[tech.pass-through-a-characteristic-subgroup]].'
+references:
+- grp.classification.order-30
+- grp.classification.simple-up-to-200.proof-sieve-then-hand-cases
+- grp.homs.characteristic-subgroup
+- grp.homs.correspondence
+- grp.sylow.order-pq
+- grp.sylow.order-pqr.proof-normal-complement
+- tech.count-elements-until-no-room
+- tech.lift-from-a-quotient
+- tech.pass-through-a-characteristic-subgroup
+annotations:
+  technique_note:
+  - '[[tech.count-elements-until-no-room]], [[tech.lift-from-a-quotient]], [[tech.pass-through-a-characteristic-subgroup]].'
+  related_uses:
+  - The count is the one that removes order $105$ in [[grp.classification.simple-up-to-200.proof-sieve-then-hand-cases]];
+    passing through the quotient and a characteristic subgroup is how [[grp.sylow.order-pqr.proof-normal-complement]]
+    and [[grp.classification.order-30]] find their normal subgroups.

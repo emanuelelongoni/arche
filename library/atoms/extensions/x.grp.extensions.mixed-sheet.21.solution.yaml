@@ -1,0 +1,69 @@
+id: x.grp.extensions.mixed-sheet.21.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  (a) For $T \in A$ the map $\rho(g) T \bar\rho(g)^{-1}$ is linear, and it maps $U$ into $W$ because $W$ is invariant. The rule is additive in $T$; $e \cdot T = T$; and $(gh) \cdot T = \rho(g)\rho(h)\, T\, \bar\rho(h)^{-1}\bar\rho(g)^{-1} = g \cdot (h \cdot T)$. So $A$ is a $G$-module. The characteristic of $F$ does not divide $n$, so $n$ is invertible in $F$, and $T \mapsto n^{-1} T$ is inverse to $T \mapsto nT$.
+
+  (b) A linear section $s$ exists: choose a basis of $U$ and a preimage in $V$ of each basis vector. Compose $d(g)$ with $q$:
+
+  $$q\, d(g) = q\, \rho(g)\, s\, \bar\rho(g)^{-1} - q\, s = \bar\rho(g)\, (q\, s)\, \bar\rho(g)^{-1} - \mathrm{id}_U = \mathrm{id}_U - \mathrm{id}_U = 0 .$$
+
+  So $d(g)$ maps $U$ into $\ker q = W$, that is $d(g) \in A$. For $g, h \in G$, using $\rho(h) s \bar\rho(h)^{-1} = d(h) + s$:
+
+  $$d(gh) = \rho(g)\big(d(h) + s\big)\bar\rho(g)^{-1} - s = g \cdot d(h) + \big(\rho(g)\, s\, \bar\rho(g)^{-1} - s\big) = d(g) + g \cdot d(h) .$$
+
+  This is the rule that defines a derivation ([[grp.extensions.derivation]]). The derivation $d$ measures how far $s$ is from commuting with $G$: $d = 0$ exactly when $\rho(g) s = s \bar\rho(g)$ for all $g$.
+
+  (c) By (a) and [[grp.extensions.order-kills-cohomology]], part 3, $d$ is principal: $d(g) = T_0 - g \cdot T_0$ for all $g$, where $T_0 \in A$ is the element with $n T_0 = \sum_{y \in G} d(y)$. Put $s' = s + T_0$. Then
+
+  $$\rho(g)\, s'\, \bar\rho(g)^{-1} - s' = d(g) + g \cdot T_0 - T_0 = 0 ,$$
+
+  so $\rho(g) s' = s' \bar\rho(g)$: $s'$ is a homomorphism of representations from $U$ to $V$. And $q s' = q s + q T_0 = \mathrm{id}_U$, because $T_0$ maps into $W = \ker q$.
+
+  Let $U' = s'(U)$. It is invariant, being the image of a homomorphism of representations ([[grp.extensions.kernel-and-image-invariant]]). If $v = s'(x)$ lies in $W$, then $x = q s'(x) = q(v) = 0$, so $W \cap U' = 0$. For any $v \in V$, the vector $v - s' q(v)$ is killed by $q$, so it lies in $W$, and $v = (v - s'q(v)) + s'q(v)$. So $V = W \oplus U'$.
+
+  (d) $T_0 = \frac{1}{n} \sum_y d(y) = \frac{1}{n} \sum_y \rho(y) s \bar\rho(y)^{-1} - s$, so
+
+  $$s' = \frac{1}{n} \sum_{y \in G} \rho(y)\, s\, \bar\rho(y)^{-1} :$$
+
+  the average of the conjugates of $s$. Proof A of Maschke's theorem ([[grp.extensions.maschke]]) starts from a linear projection $p$ of $V$ onto $W$ and averages its conjugates $\rho(y) p \rho(y)^{-1}$. The two are the same computation: $p = \mathrm{id}_V - s q$ is a projection onto $W$ with kernel $s(U)$, and since $q \rho(y)^{-1} = \bar\rho(y)^{-1} q$,
+
+  $$\frac{1}{n} \sum_y \rho(y)\,(\mathrm{id}_V - s q)\,\rho(y)^{-1} = \mathrm{id}_V - s' q ,$$
+
+  the projection onto $W$ with kernel $s'(U)$. What this exercise adds is the reason the average works: the failure of a section to be equivariant is a derivation, and when $n$ is invertible on the module every derivation is principal. The same averaging of derivations proves conjugacy of complements in the Schur–Zassenhaus theorem for an abelian kernel ([[grp.extensions.schur-zassenhaus-abelian-kernel]]). Its existence assertion uses averaging of factor sets.
+source:
+  path: lessons/groups/extensions/12-mixed-sheet.md
+  first: 780
+  last: 826
+solves: x.grp.extensions.mixed-sheet.21
+techniques:
+- atom: tech.average-over-the-group
+  citation: '[[tech.choose-a-section-and-measure-its-failure]]: the section is linear, and its failure
+    to commute with $G$ is the derivation $d$. [[tech.average-over-the-group]]: the element $T_0$ is an
+    average.'
+- atom: tech.choose-a-section-and-measure-its-failure
+  citation: '[[tech.choose-a-section-and-measure-its-failure]]: the section is linear, and its failure
+    to commute with $G$ is the derivation $d$. [[tech.average-over-the-group]]: the element $T_0$ is an
+    average.'
+references:
+- grp.extensions.complements-and-h1
+- grp.extensions.derivation
+- grp.extensions.eg-averaging-a-projection
+- grp.extensions.eg-averaging-in-a4
+- grp.extensions.false-maschke-in-any-characteristic
+- grp.extensions.kernel-and-image-invariant
+- grp.extensions.maschke
+- grp.extensions.order-kills-cohomology
+- grp.extensions.schur-zassenhaus-abelian-kernel
+- tech.average-over-the-group
+- tech.choose-a-section-and-measure-its-failure
+annotations:
+  technique_note:
+  - '[[tech.choose-a-section-and-measure-its-failure]]: the section is linear, and its failure to commute
+    with $G$ is the derivation $d$. [[tech.average-over-the-group]]: the element $T_0$ is an average.'
+  related_uses:
+  - '[[grp.extensions.eg-averaging-a-projection]] and [[grp.extensions.eg-averaging-in-a4]], the two averages
+    side by side; [[grp.extensions.complements-and-h1]], where derivations count complements of a subgroup
+    in the way that they here measure complements of a subspace; [[grp.extensions.false-maschke-in-any-characteristic]],
+    where $n$ is not invertible in the field and the argument stops at part (c).'

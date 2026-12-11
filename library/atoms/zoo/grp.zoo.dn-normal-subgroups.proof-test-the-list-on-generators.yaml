@@ -1,0 +1,39 @@
+id: grp.zoo.dn-normal-subgroups.proof-test-the-list-on-generators
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof 2 of the theorem on normal subgroups: test each subgroup of the list against $r$ and $s$.**
+
+  *Idea.* The subgroup theorem already lists every subgroup. A subgroup is normal as soon as conjugation by each of the two generators maps it into itself, so test the two generators on each entry of the list.
+
+  The normaliser $N_{D_n}(H)$ is a subgroup, so it is all of $D_n$ as soon as it contains $r$ and $s$ ([[tech.check-on-generators]]). And for a finite $H$, $g H g^{-1} \subseteq H$ already gives $g H g^{-1} = H$, the two sets having the same size. So $H$ is normal if and only if $r H r^{-1} \subseteq H$ and $s H s^{-1} \subseteq H$. By [[grp.zoo.dn-subgroups]] each $H$ is a $R_d$ or an $H_{d,k}$. Let $n \ge 1$.
+
+  *$R_d$.* Conjugation by $r$ fixes every rotation, and $s r^{dj} s^{-1} = r^{-dj} \in R_d$. So every $R_d$ is normal.
+
+  *$H_{d,k}$.* Its rotations are $R_d$, which we have just seen are carried into $R_d$. On its reflections: $r (s r^m) r^{-1} = s r^{m-2}$ and $s (s r^m) s^{-1} = r^m s = s r^{-m}$. For $s r^m \in H_{d,k}$, that is $m \equiv k \pmod d$, the first lies in $H_{d,k}$ iff $m - 2 \equiv k$, that is $d \mid 2$, and the second iff $-m \equiv k$, that is $d \mid 2k$. So $H_{d,k}$ is normal iff $d \mid 2$ and $d \mid 2k$. For $d = 1$ this holds and $H_{1,0} = D_n$. For $d = 2$, which is a divisor of $n$ only when $n$ is even, it holds for both $k = 0$ and $k = 1$. For $d \ge 3$ it fails. $\blacksquare$
+source:
+  path: lessons/groups/zoo/05-dihedral-subgroups-and-centre.md
+  first: 329
+  last: 344
+cited_uses:
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.zoo.dn-subgroups]], (N3) of [[grp.zoo.dn]], [[grp.cosets.normal-subgroup]], [[grp.cosets.normaliser]].'
+- atom: grp.cosets.normaliser
+  citation: '[[grp.zoo.dn-subgroups]], (N3) of [[grp.zoo.dn]], [[grp.cosets.normal-subgroup]], [[grp.cosets.normaliser]].'
+- atom: grp.zoo.dn
+  citation: '[[grp.zoo.dn-subgroups]], (N3) of [[grp.zoo.dn]], [[grp.cosets.normal-subgroup]], [[grp.cosets.normaliser]].'
+- atom: grp.zoo.dn-subgroups
+  citation: '[[grp.zoo.dn-subgroups]], (N3) of [[grp.zoo.dn]], [[grp.cosets.normal-subgroup]], [[grp.cosets.normaliser]].'
+legacy_target: grp.zoo.dn-normal-subgroups
+references:
+- grp.cosets.normal-subgroup
+- grp.cosets.normaliser
+- grp.zoo.dn
+- grp.zoo.dn-subgroups
+- tech.check-on-generators
+annotations:
+  uses_note:
+  - '[[grp.zoo.dn-subgroups]], (N3) of [[grp.zoo.dn]], [[grp.cosets.normal-subgroup]], [[grp.cosets.normaliser]].'
+  packaging:
+  - Direct, entry by entry through a complete list.

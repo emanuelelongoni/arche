@@ -1,0 +1,35 @@
+id: grp.products.crt-prime-powers.proof-split-inside
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof B of Theorem 6: split the generator.**
+
+  *Idea.* Apply Theorem 5 to the generator $1$ of $\mathbb{Z}/n$ with $d_i = p_i^{a_i}$, then identify each factor with $\mathbb{Z}/d_i$ by reducing modulo $d_i$; the reduction map of the statement is the composite.
+
+  Let $d_i = p_i^{a_i}$ and $e_i = n / d_i$. For $i \ne j$ a prime dividing $d_i$ is $p_i$, which does not divide $d_j$, so the $d_i$ are pairwise coprime; and $e_i$ is coprime to $d_i$ by (E1), being a product of the $d_j$ with $j \ne i$. The element $1$ of $\mathbb{Z}/n$ has order $n = d_1 \cdots d_r$. By Theorem 5 (in additive notation), with $a = 1$ and $a_i = e_i$, the subgroup $\langle e_i \rangle$ has $d_i$ elements, and the addition map $\mu : \langle e_1 \rangle \times \cdots \times \langle e_r \rangle \to \mathbb{Z}/n$, $\mu(x_1, \dots, x_r) = x_1 + \cdots + x_r$, is an isomorphism. So $\mathbb{Z}/n$ is the internal direct sum of the $\langle e_i \rangle$.
+
+  Since $d_i$ divides $n$, reduction modulo $d_i$ is a well-defined homomorphism $\mathbb{Z}/n \to \mathbb{Z}/d_i$. Let $\beta_i : \langle e_i \rangle \to \mathbb{Z}/d_i$ be its restriction. It is injective: if $k e_i \equiv 0 \pmod{d_i}$, then $d_i$ divides $k$, because $d_i$ is coprime to $e_i$ (Euclid's lemma in the Bezout form used for (E2)); so $n = d_i e_i$ divides $k e_i$, and $k e_i = 0$ in $\mathbb{Z}/n$. An injective map between two sets of $d_i$ elements is bijective, so $\beta_i$ is an isomorphism.
+
+  Now let $\rho : \mathbb{Z}/n \to \mathbb{Z}/d_1 \times \cdots \times \mathbb{Z}/d_r$ be the reduction map of the statement, and let $x \in \mathbb{Z}/n$, written as $x = x_1 + \cdots + x_r$ with $x_j \in \langle e_j \rangle$, that is $(x_1, \dots, x_r) = \mu^{-1}(x)$. For $j \ne i$, $d_i$ divides $e_j$, so $x_j \equiv 0 \pmod{d_i}$; hence $x \bmod d_i = x_i \bmod d_i = \beta_i(x_i)$. So $\rho = (\beta_1 \times \cdots \times \beta_r) \circ \mu^{-1}$, a composite of isomorphisms, and $\rho$ is an isomorphism. The same computation shows that $\rho$ maps $\langle e_i \rangle$ onto $0 \times \cdots \times \mathbb{Z}/d_i \times \cdots \times 0$, which is the last sentence of the theorem. $\blacksquare$
+
+
+  The two proofs differ as the external and internal views of [[lesson.grp.products.internal-direct-product]] do: A maps $\mathbb{Z}/n$ out to a product and reads off the subgroups afterwards; B finds the factors as subgroups first and recovers the reduction map as the inverse of addition, corrected factor by factor by the isomorphisms $\beta_i$. Without the $\beta_i$, Proof B would give only some isomorphism between the two sides, not the one in the statement: for $n = 6$, identifying $\langle 3 \rangle$ with $\mathbb{Z}/2$ and $\langle 2 \rangle$ with $\mathbb{Z}/3$ by $3 \mapsto 1$ and $2 \mapsto 1$ gives $(s, t) \mapsto 3s + 2t$, whose reduction is $(s, 2t)$, not $(s, t)$.
+source:
+  path: lessons/groups/products/03-crt.md
+  first: 383
+  last: 398
+cited_uses:
+- atom: grp.products.cyclic-coprime-splitting
+  citation: '[[grp.products.cyclic-coprime-splitting]], (E1), and the Bezout form of Euclid''s lemma from
+    the proof of (E2).'
+legacy_target: grp.products.crt-prime-powers
+references:
+- grp.products.cyclic-coprime-splitting
+- lesson.grp.products.internal-direct-product
+annotations:
+  uses_note:
+  - '[[grp.products.cyclic-coprime-splitting]], (E1), and the Bezout form of Euclid''s lemma from the
+    proof of (E2).'
+  packaging:
+  - 'Direct: an isomorphism built inside, then compared with the reduction map.'

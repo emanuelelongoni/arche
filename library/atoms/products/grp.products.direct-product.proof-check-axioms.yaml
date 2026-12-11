@@ -1,0 +1,37 @@
+id: grp.products.direct-product.proof-check-axioms
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof that $G \times H$ is a group.**
+
+  *Idea.* Each axiom is an equation between pairs, and it holds because it holds in each entry.
+
+  *Closure.* The product of two pairs is a pair with first entry in $G$ and second entry in $H$.
+
+  *Associativity.* For pairs $(g, h)$, $(g', h')$, $(g'', h'')$,
+
+  $$\big((g, h)(g', h')\big)(g'', h'') = \big((g g') g'', (h h') h''\big) = \big(g (g' g''), h (h' h'')\big) = (g, h)\big((g', h')(g'', h'')\big),$$
+
+  using associativity in $G$ for the first entry and in $H$ for the second.
+
+  *Identity.* $(e, e)(g, h) = (eg, eh) = (g, h)$ and $(g, h)(e, e) = (g, h)$.
+
+  *Inverses.* $(g, h)(g^{-1}, h^{-1}) = (g g^{-1}, h h^{-1}) = (e, e)$, and likewise in the other order.
+
+  The same four checks, made in $n$ entries, show that $G_1 \times \cdots \times G_n$ is a group. $\blacksquare$
+source:
+  path: lessons/groups/products/01-direct-product.md
+  first: 234
+  last: 255
+cited_uses:
+- atom: grp.foundations.group
+  citation: '[[grp.foundations.group]].'
+references:
+- grp.foundations.group
+annotations:
+  uses_note:
+  - '[[grp.foundations.group]].'
+  packaging:
+  - Direct.
+proves: grp.products.direct-product-group-laws

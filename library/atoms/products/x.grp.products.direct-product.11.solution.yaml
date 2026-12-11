@@ -1,0 +1,34 @@
+id: x.grp.products.direct-product.11.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  $\theta$ is a homomorphism by part (a) of [[grp.products.product-universal-property]].
+
+  *Injective.* Let $N$ be the kernel of $\theta$: the set of $x \in P$ with $q_1(x) = e$ and $q_2(x) = e$. Let $j : N \to P$ be the inclusion and $t : N \to P$ the homomorphism sending everything to $e$. Then $q_1 \circ j$ and $q_2 \circ j$ send every element of $N$ to $e$, by the definition of $N$, and so do $q_1 \circ t$ and $q_2 \circ t$. Apply the property of $P$ with $K = N$ and $\alpha$, $\beta$ the trivial homomorphisms: there is only one homomorphism $\psi : N \to P$ with $q_1 \circ \psi = \alpha$ and $q_2 \circ \psi = \beta$, and both $j$ and $t$ are such homomorphisms. So $j = t$, that is, every element of $N$ is $e$. So $\theta$ is injective.
+
+  *Surjective.* Let $(g, h) \in G \times H$. The maps $\alpha : \mathbb{Z} \to G$, $k \mapsto g^k$, and $\beta : \mathbb{Z} \to H$, $k \mapsto h^k$, are homomorphisms from the integers under addition ([[grp.foundations.laws-of-exponents]]). The property of $P$ gives a homomorphism $\psi : \mathbb{Z} \to P$ with $q_1 \circ \psi = \alpha$ and $q_2 \circ \psi = \beta$. Then
+
+  $$\theta(\psi(1)) = (q_1(\psi(1)), q_2(\psi(1))) = (\alpha(1), \beta(1)) = (g, h) .$$
+
+  So $\theta$ is onto, and hence an isomorphism. $\blacksquare$
+
+  The argument uses only the uniqueness half of the property (for $K = N$) and only the existence half (for $K = \mathbb{Z}$); the proof of part (b) in the lesson uses both halves for the groups $P$ and $G \times H$ themselves.
+source:
+  path: lessons/groups/products/01-direct-product.md
+  first: 804
+  last: 827
+solves: x.grp.products.direct-product.11
+techniques: []
+references:
+- grp.foundations.laws-of-exponents
+- grp.free.free-group
+- grp.products.coproduct-of-abelian-groups
+- grp.products.product-universal-property
+annotations:
+  technique_note:
+  - 'None from the registry. The solution tests the defining property on two chosen groups: a subgroup,
+    to detect the kernel, and the integers, to reach a chosen element.'
+  related_uses:
+  - Testing a universal property on $\mathbb{Z}$, which "picks out one element", recurs for free groups
+    ([[grp.free.free-group]]) and for the direct sum of abelian groups ([[grp.products.coproduct-of-abelian-groups]]).

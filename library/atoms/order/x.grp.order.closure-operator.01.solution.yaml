@@ -1,0 +1,43 @@
+id: x.grp.order.closure-operator.01.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** Intersection-closed: (a), (b), (g), (h), (j). Not: (c), (d), (e), (f), (i).
+
+  (a) and (b): [[grp.order.eg-closed-families-in-a-group]].
+
+  (c) The empty subfamily has intersection $S_3$, which is not abelian, since $(1\,2)(1\,3) \ne (1\,3)(1\,2)$ (the pair). Every non-empty subfamily is fine: its intersection is a subgroup of an abelian subgroup, so abelian.
+
+  (d) Again the empty subfamily fails: $V_4$ is not cyclic, as each of its elements has order at most $2$. A non-empty intersection of cyclic subgroups is a subgroup of a cyclic group, so cyclic ([[grp.foundations.subgroups-of-cyclic]]).
+
+  (e) $G$ itself is infinite, so the empty subfamily fails. Non-empty intersections of finite subgroups are finite subgroups.
+
+  (f) The family contains $\mathbb{Z}$ and is closed under intersections of two members, but $\bigcap_p p\mathbb{Z} = \lbrace 0 \rbrace$ has infinite index ([[grp.order.false-finite-index-intersections]]).
+
+  (g) $G$ is a subsemigroup. If $b, b'$ lie in every member of a non-empty family, so does $bb'$. The empty set is a subsemigroup, so intersections that come out empty cause no trouble.
+
+  (h) $Y \times Y$ is transitive. If $(x, y)$ and $(y, z)$ lie in every member of a non-empty family of transitive relations, so does $(x, z)$.
+
+  (i) The empty subfamily gives $Y \times Y$, which contains $(1, 2)$ and $(2, 1)$ with $1 \ne 2$, so it is not antisymmetric. (A non-empty intersection of partial orders is one: it contains every $(y, y)$, and antisymmetry and transitivity pass to subsets of pairs and to intersections respectively.)
+
+  (j) $P$ is a down-set, and if $y$ lies in every member of a non-empty family of down-sets and $x \le y$, then $x$ lies in each member.
+
+  The failures in (c), (d), (e) and (i) are only at the empty subfamily: adding the whole set to each of those families makes it intersection-closed.
+source:
+  path: lessons/groups/order/10-closure-operator.md
+  first: 558
+  last: 593
+solves: x.grp.order.closure-operator.01
+techniques: []
+references:
+- grp.foundations.subgroups-of-cyclic
+- grp.order.eg-abelian-subgroups-of-s3
+- grp.order.eg-closed-families-in-a-group
+- grp.order.false-finite-index-intersections
+annotations:
+  technique_note:
+  - None from the registry. Each family is tested against the definition, and the empty subfamily is checked
+    on its own.
+  related_uses:
+  - '[[grp.order.eg-abelian-subgroups-of-s3]], where the same family fails to be a lattice; [[grp.order.false-finite-index-intersections]].'

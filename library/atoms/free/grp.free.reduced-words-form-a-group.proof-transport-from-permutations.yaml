@@ -1,0 +1,74 @@
+id: grp.free.reduced-words-form-a-group.proof-transport-from-permutations
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof A of the group axioms: carry them across from a group of permutations.**
+
+  *Idea.* Let each letter permute the set of reduced words by multiplying on the left. Every reduced word then gives a permutation, different words give different permutations (look at where the empty word goes), and the product $\ast$ becomes composition of permutations, which is associative.
+
+  Let $R$ be the set of reduced words in $X$. For a letter $y$ define $\lambda_y \colon R \to R$ by
+
+  $$\lambda_y(w) = \begin{cases} y\, w & \text{if } w \text{ does not begin with } y^{-1} \text{ (including } w = \epsilon\text{)}, \\ w' & \text{if } w = y^{-1} w' . \end{cases}$$
+
+  Both outputs are reduced: in the first case the only adjacent pair that is new is $y$ followed by the first letter of $w$, which is not $y^{-1}$; in the second case $w'$ is a final segment of a reduced word.
+
+  *Step 1: $\lambda_{y^{-1}} \circ \lambda_y$ is the identity of $R$.* Let $w \in R$. If $w$ does not begin with $y^{-1}$, then $\lambda_y(w) = yw$ begins with $y = (y^{-1})^{-1}$, so $\lambda_{y^{-1}}$ deletes that $y$ and returns $w$. If $w = y^{-1} w'$, then $\lambda_y(w) = w'$, and $w'$ does not begin with $y$, since $y^{-1} y$ would be an inverse pair in $w$; so $\lambda_{y^{-1}}(w') = y^{-1} w' = w$. Applying Step 1 to the letter $y^{-1}$ gives $\lambda_y \circ \lambda_{y^{-1}} = \mathrm{id}_R$ as well. So each $\lambda_y$ is a permutation of $R$ with inverse $\lambda_{y^{-1}}$.
+
+  For an arbitrary word $w = y_1 \cdots y_k$, reduced or not, put $\lambda_w = \lambda_{y_1} \circ \cdots \circ \lambda_{y_k}$, and $\lambda_\epsilon = \mathrm{id}_R$. Directly from this definition, $\lambda_{pq} = \lambda_p \circ \lambda_q$ for any words $p$ and $q$.
+
+  *Step 2: deleting an inverse pair does not change $\lambda_w$.* If $w' = p\, y\, y^{-1} q$ and $w = pq$, then $\lambda_{w'} = \lambda_p \circ \lambda_y \circ \lambda_{y^{-1}} \circ \lambda_q = \lambda_p \circ \lambda_q = \lambda_w$ by Step 1. A reduced form of $w$ is reached from $w$ by such deletions, so $\lambda_w = \lambda_r$ for every reduced word $r$ obtained from $w$ by deleting inverse pairs.
+
+  *Step 3: for reduced $u$, $\lambda_u(\epsilon) = u$.* By induction on $\ell(u)$. For $u = \epsilon$ both sides are $\epsilon$. Otherwise $u = y u'$ with $u'$ reduced, and $\lambda_u(\epsilon) = \lambda_y(\lambda_{u'}(\epsilon)) = \lambda_y(u')$ by the induction hypothesis. Since $u$ is reduced, $u'$ does not begin with $y^{-1}$, so $\lambda_y(u') = y u' = u$.
+
+  *Uniqueness of the reduced form, again.* If $r$ and $r'$ are reduced words both obtained from $w$ by deleting inverse pairs, Step 2 gives $\lambda_r = \lambda_w = \lambda_{r'}$, and evaluating at $\epsilon$ with Step 3 gives $r = r'$. So $\rho(w)$ and the product $u \ast v = \rho(uv)$ are well defined without appeal to [[grp.free.reduced-words]].
+
+  *Transport.* Define $\Phi \colon R \to \mathrm{Sym}(R)$ by $\Phi(u) = \lambda_u$. It is injective by Step 3, since $u = \Phi(u)(\epsilon)$. It turns $\ast$ into composition: by Step 2 and the rule for concatenation,
+
+  $$\Phi(u \ast v) = \lambda_{\rho(uv)} = \lambda_{uv} = \lambda_u \circ \lambda_v = \Phi(u) \circ \Phi(v) .$$
+
+  Now the axioms. *Associativity:* $\Phi((u \ast v) \ast w) = \Phi(u) \circ \Phi(v) \circ \Phi(w) = \Phi(u \ast (v \ast w))$, because composition of maps is associative, and $\Phi$ is injective, so $(u \ast v) \ast w = u \ast (v \ast w)$. *Identity:* $\epsilon u = u = u \epsilon$ are reduced, so $\epsilon \ast u = u = u \ast \epsilon$. *Inverses:* if $u = y_1 \cdots y_k$ is reduced, its formal inverse $y_k^{-1} \cdots y_1^{-1}$ is reduced, because the adjacent pair $y_{j+1}^{-1} y_j^{-1}$ is an inverse pair exactly when $y_j^{-1} = y_{j+1}$, that is, exactly when $y_j y_{j+1}$ is one. By Step 1 applied $k$ times, $\Phi(u \ast u^{-1}) = \lambda_{y_1} \circ \cdots \circ \lambda_{y_k} \circ \lambda_{y_k^{-1}} \circ \cdots \circ \lambda_{y_1^{-1}} = \mathrm{id}_R = \Phi(\epsilon)$, so $u \ast u^{-1} = \epsilon$; the same with $u^{-1}$ in place of $u$ gives $u^{-1} \ast u = \epsilon$. This proves statement 1.
+
+  For statement 2: the adjacent pairs of $uv$ are those of $u$, those of $v$, and the pair at the junction; none is an inverse pair, so $uv$ is reduced and $u \ast v = uv$. For statement 3: by statement 2, $(y_1 \cdots y_j) \ast y_{j+1} = y_1 \cdots y_{j+1}$ for each $j < k$, because $y_j y_{j+1}$ is not an inverse pair; induction on $j$ gives $y_1 \cdots y_k = y_1 \ast \cdots \ast y_k$ (bracketed from the left, and then in any way, by associativity). The word $x^{-1}$ is the formal inverse of the word $x$, hence its inverse in $F(X)$. So every element is a product of elements of $X$ and their inverses, and $X$ generates $F(X)$ ([[grp.foundations.generated-subgroup]]). $\blacksquare$
+
+  The image $\Phi(R)$ is closed under composition and inverses, so it is a subgroup of $\mathrm{Sym}(R)$, and $\Phi$ is an isomorphism from $F(X)$ onto it: $F(X)$ is realised as a group of permutations of its own reduced words.
+source:
+  path: lessons/groups/free/04-free-group.md
+  first: 181
+  last: 214
+cited_uses:
+- atom: grp.foundations.generated-subgroup
+  citation: '[[grp.free.word]], [[grp.free.elementary-reduction]], [[grp.foundations.generated-subgroup]];
+    not [[grp.free.reduced-words]].'
+- atom: grp.free.elementary-reduction
+  citation: '[[grp.free.word]], [[grp.free.elementary-reduction]], [[grp.foundations.generated-subgroup]];
+    not [[grp.free.reduced-words]].'
+- atom: grp.free.reduced-words
+  citation: '[[grp.free.word]], [[grp.free.elementary-reduction]], [[grp.foundations.generated-subgroup]];
+    not [[grp.free.reduced-words]].'
+- atom: grp.free.word
+  citation: '[[grp.free.word]], [[grp.free.elementary-reduction]], [[grp.foundations.generated-subgroup]];
+    not [[grp.free.reduced-words]].'
+legacy_target: grp.free.reduced-words-form-a-group
+references:
+- grp.foundations.generated-subgroup
+- grp.free.elementary-reduction
+- grp.free.reduced-words
+- grp.free.word
+annotations:
+  uses_note:
+  - '[[grp.free.word]], [[grp.free.elementary-reduction]], [[grp.foundations.generated-subgroup]]; not
+    [[grp.free.reduced-words]].'
+  packaging:
+  - 'Direct: transport of structure along an injective map into a group of permutations.'
+relations:
+- relation: same-idea-as
+  target: grp.permutations.cayley
+  reason: Both realise a group as permutations of a set, each element acting by multiplication on the
+    left, and recover an element from the permutation; here the permutations of the set of reduced words
+    are defined before the group is known to exist, and an element is recovered as the image of the empty
+    word.
+- relation: same-idea-as
+  target: grp.free.reduced-words.proof-van-der-waerden-action
+  reason: Both let each letter permute the set of reduced words; that proof reads off the uniqueness of
+    the reduced form, this one also carries the group axioms across from the group of permutations.

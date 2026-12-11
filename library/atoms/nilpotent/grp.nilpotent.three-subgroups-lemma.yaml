@@ -1,0 +1,30 @@
+id: grp.nilpotent.three-subgroups-lemma
+kind: statement
+cluster: nilpotent
+status: draft
+body: |-
+  **Theorem (the three subgroups lemma).** Let $H$, $K$ and $L$ be subgroups of a group $G$ and let $N$ be a normal subgroup of $G$. If
+
+  $$[H, K, L] \le N \quad \text{and} \quad [K, L, H] \le N, \quad \text{then} \quad [L, H, K] \le N .$$
+
+  Two forms are used most.
+
+  - *With $N = 1$.* If $[H, K, L] = 1$ and $[K, L, H] = 1$ then $[L, H, K] = 1$.
+  - *For normal subgroups.* If $H$, $K$ and $L$ are normal in $G$ then $[H, K, L] \le [K, L, H]\,[L, H, K]$.
+
+  The subgroups $H$, $K$, $L$ need not be normal, and nothing is assumed finite. The subgroup $N$ must be normal in $G$ ([[grp.nilpotent.false-three-subgroups-without-normality]]); it is enough that $N$ is normal in $\langle H, K, L \rangle$, since the lemma can be applied inside that subgroup. By part 1 of [[grp.nilpotent.commutator-subgroup-basics]], each of the three subgroups can be written in other ways, for instance $[H, K, L] = [[K, H], L] = [L, [H, K]]$.
+source:
+  path: lessons/groups/nilpotent/04-commutator-calculus.md
+  first: 189
+  last: 200
+references:
+- grp.nilpotent.commutator-subgroup-basics
+- grp.nilpotent.false-three-subgroups-without-normality
+relations:
+- relation: uses
+  target: grp.nilpotent.hall-witt
+  reason: Proof A reads the identity in the quotient by N, where two of its three factors are the identity.
+- relation: uses
+  target: grp.solvable.commutator-identities
+  reason: The three subgroups lemma is about subgroups [[H,K],L] in the sense of grp.solvable.commutator-of-subgroups,
+    and its proof expands commutators with the product rules and the conjugation rule proved here.

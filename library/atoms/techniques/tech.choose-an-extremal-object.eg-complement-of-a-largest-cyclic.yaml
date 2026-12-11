@@ -1,0 +1,25 @@
+id: tech.choose-an-extremal-object.eg-complement-of-a-largest-cyclic
+kind: example
+cluster: techniques
+status: draft
+body: |-
+  **Two extremal choices in one proof.** *Serves* [[grp.abelian.cyclic-of-maximal-order-is-direct-factor]] and [[grp.abelian.finite-structure]].
+
+  *Claim.* Let $A$ be a finite abelian $p$-group and $u \in A$ an element of the largest order. Then $A = \langle u \rangle \times X$ for some subgroup $X$.
+
+  The first extremal object, $u$, is in the hypothesis. The proof [[grp.abelian.cyclic-of-maximal-order-is-direct-factor.proof-largest-subgroup-missing-the-cyclic]] makes a second one. The subgroups of $A$ that meet $\langle u \rangle$ only in the identity form a finite family containing $\lbrace e \rbrace$; choose a member $X$ of largest order, so that no member strictly contains $X$. *Improvement step.* If $\langle u \rangle X \ne A$, pass to $\bar A = A / X$ and write $\bar z$ for the image of $z \in A$. There $\bar u$ still has the largest order. Indeed $\bar u^k$ is the identity exactly when $u^k \in X$, which, as $\langle u \rangle \cap X = \lbrace e \rbrace$, happens exactly when $u^k = e$; so $|\bar u| = |u|$. And every $\bar z$ has order dividing $|z|$, which is at most $|u|$. Also $\langle \bar u \rangle \ne \bar A$, so some $\bar y$ of order $p$ lies outside $\langle \bar u \rangle$ (part 3 of [[grp.abelian.roots-in-a-cyclic-subgroup-of-maximal-order]]). Its preimage $X \langle y \rangle$ strictly contains $X$. It still meets $\langle u \rangle$ only in the identity: if $u^k \in X\langle y \rangle$, then $\bar u^k$ lies in $\langle \bar y \rangle \cap \langle \bar u \rangle$, which is trivial because $\langle \bar y \rangle$ has prime order and $\bar y \notin \langle \bar u \rangle$; so $u^k \in X$, and $u^k = e$. That is against the choice of $X$. So $\langle u \rangle X = A$ and the product is direct.
+
+  The first choice is what makes the second one work: the lemma used in $\bar A$ needs an element of the *largest* order there. Repeating the theorem on $X$ writes $A$ as a product of cyclic groups, which is [[tech.split-off-an-element-of-maximal-order]] and gives [[grp.abelian.finite-structure]].
+
+  *An instance.* In $A = \mathbb{Z}/4 \times \mathbb{Z}/2$ take $u = (1, 1)$, of order $4$, the largest. Then $\langle u \rangle = \lbrace (0,0), (1,1), (2,0), (3,1) \rbrace$. The subgroups meeting it only in $(0,0)$ are $\lbrace (0,0) \rbrace$, $\langle (0,1) \rangle$ and $\langle (2,1) \rangle$, and both subgroups of order $2$ are complements. With $u = (2, 0)$, of order $2$ and not the largest, the subgroups $\langle (0,1) \rangle$ and $\langle (2,1) \rangle$ are again maximal among those meeting $\langle u \rangle$ only in the identity, but $\langle u \rangle$ together with either has order $4$, not $8$; in fact $\langle (2,0) \rangle$ has no complement ([[grp.abelian.false-every-cyclic-subgroup-is-a-factor]]).
+source:
+  path: lessons/techniques/choose-an-extremal-object.md
+  first: 146
+  last: 156
+references:
+- grp.abelian.cyclic-of-maximal-order-is-direct-factor
+- grp.abelian.cyclic-of-maximal-order-is-direct-factor.proof-largest-subgroup-missing-the-cyclic
+- grp.abelian.false-every-cyclic-subgroup-is-a-factor
+- grp.abelian.finite-structure
+- grp.abelian.roots-in-a-cyclic-subgroup-of-maximal-order
+- tech.split-off-an-element-of-maximal-order

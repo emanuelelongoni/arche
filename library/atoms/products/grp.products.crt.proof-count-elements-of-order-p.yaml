@@ -1,0 +1,27 @@
+id: grp.products.crt.proof-count-elements-of-order-p
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof D of (3) implies (1): too many elements of order $p$.**
+
+  *Idea.* A prime dividing both $m$ and $n$ gives a copy of $C_p \times C_p$ inside the product, with $p^2 - 1$ elements of order $p$, while a cyclic group has at most $p - 1$.
+
+  Suppose $\gcd(m, n) > 1$ and let $p$ be a prime dividing both. In $\mathbb{Z}/m$, $px = 0$ means $m \mid px$, that is $(m/p) \mid x$; so exactly $p$ residues satisfy $px = 0$, namely the multiples of $m/p$. The same holds in $\mathbb{Z}/n$. In the product, $p(a, b) = (0, 0)$ exactly when $pa = 0$ and $pb = 0$, so exactly $p^2$ elements satisfy it. Each of them other than $(0, 0)$ has order dividing the prime $p$ and not $1$, so of order $p$. The product therefore has $p^2 - 1$ elements of order $p$.
+
+  A cyclic group of order $mn$ has exactly $\varphi(p) = p - 1$ elements of order $p$ ([[grp.foundations.elements-of-order-d-in-cyclic]]). Since $p \ge 2$, $p^2 - 1 > p - 1$, so $\mathbb{Z}/m \times \mathbb{Z}/n$ is not cyclic. $\blacksquare$
+source:
+  path: lessons/groups/products/03-crt.md
+  first: 254
+  last: 267
+cited_uses:
+- atom: grp.foundations.elements-of-order-d-in-cyclic
+  citation: '[[grp.foundations.elements-of-order-d-in-cyclic]].'
+legacy_target: grp.products.crt
+references:
+- grp.foundations.elements-of-order-d-in-cyclic
+annotations:
+  uses_note:
+  - '[[grp.foundations.elements-of-order-d-in-cyclic]].'
+  packaging:
+  - 'Contrapositive: not (1) implies not (3).'

@@ -1,0 +1,43 @@
+id: tech.expand-one-plus-nilpotent-binomially
+kind: technique
+cluster: techniques
+status: draft
+body: Write an element as 1 + N with N nilpotent (or divisible by p) and expand (1 + N)^k by the binomial
+  theorem; in characteristic p the p-th power is 1 + N^p.
+source:
+  path: lessons/techniques/registry.yaml
+details:
+  id: tech.expand-one-plus-nilpotent-binomially
+  name: Expand a power of one plus a nilpotent
+  move: Write an element as 1 + N with N nilpotent (or divisible by p) and expand (1 + N)^k by the binomial
+    theorem; in characteristic p the p-th power is 1 + N^p.
+  cue: The order is needed of a unitriangular matrix, or of a unit congruent to 1 modulo p.
+  instances:
+  - grp.sylow.sylow-of-gl
+  - grp.zoo.heisenberg-p
+  - grp.pgroups.order-p-cubed
+  - grp.homs.aut-of-cyclic
+  - grp.zoo.units-mod-n
+  near:
+  - tech.compute-with-central-commutators
+  - tech.stabilise-a-flag
+references: []
+relations:
+- relation: catalogue-instance
+  target: grp.homs.aut-of-cyclic
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.pgroups.order-p-cubed
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.sylow.sylow-of-gl
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.zoo.heisenberg-p
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: confusable-with
+  target: tech.compute-with-central-commutators
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.stabilise-a-flag
+  reason: The technique catalogue identifies these moves as easily confused.

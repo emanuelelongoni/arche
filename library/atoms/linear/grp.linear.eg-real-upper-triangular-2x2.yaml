@@ -1,0 +1,16 @@
+id: grp.linear.eg-real-upper-triangular-2x2
+kind: example
+cluster: linear
+status: draft
+body: |-
+  **Example ($B_2(\mathbb{R})$ written out).** For $a, d, a', d' \in \mathbb{R}^\ast$ and $b, b' \in \mathbb{R}$,
+
+  $$\begin{pmatrix} a & b \\ 0 & d \end{pmatrix} \begin{pmatrix} a' & b' \\ 0 & d' \end{pmatrix} = \begin{pmatrix} aa' & ab' + bd' \\ 0 & dd' \end{pmatrix}, \qquad \begin{pmatrix} a & b \\ 0 & d \end{pmatrix}^{-1} = \begin{pmatrix} 1/a & -b/(ad) \\ 0 & 1/d \end{pmatrix}.$$
+
+  The diagonal of the product is the product of the diagonals, $(aa', dd')$, which is the homomorphism $\delta$ of [[grp.linear.unitriangular-normal-in-triangular]] for $n = 2$. All the non-commutativity is in the corner: the product in the other order has corner $a'b + b'd$, which differs from $ab' + bd'$ in general. Case 2 of the pair is the instance $a = 1, b = 1, d = 2$ and $a' = 3, b' = 0, d' = 1$.
+source:
+  path: lessons/groups/linear/01-gl-and-sl.md
+  first: 343
+  last: 349
+references:
+- grp.linear.unitriangular-normal-in-triangular

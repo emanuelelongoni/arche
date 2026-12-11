@@ -1,0 +1,17 @@
+id: grp.extensions.false-m-and-n-determine-the-group.witness
+kind: witness
+cluster: extensions
+status: draft
+body: |-
+  $m = 5$, $n = 4$. With $r = 4$, $G(5, 4, 4)$ is the dicyclic group of order $20$: $b$ inverts $a$, so $b^2$ is central and the centre has order $2$. With $r = 2$, $G(5, 4, 2) \cong F_{20}$, and its centre is trivial. Both satisfy $\gcd(5, 4(r - 1)) = 1$, and both have $G' \cong C_5$ and $G/G' \cong C_4$. They are not isomorphic, since their centres have different orders.
+
+  *Least order.* By [[grp.extensions.z-group-isomorphism]], two non-isomorphic Z-groups with the same $m$ and $n$ need two different cyclic subgroups of $(\mathbb{Z}/m)^\times$ of order dividing $n$, each non-trivial modulo every prime of $m$. A check of all splittings $N = mn$ with $N < 20$ (done by the script) finds at most one subgroup each time; at $N = 20$ the subgroups $\lbrace 1, 4 \rbrace$ and $\lbrace 1, 2, 3, 4 \rbrace$ of $(\mathbb{Z}/5)^\times$ both qualify.
+
+  *Where the argument fails.* The splitting gives $G \cong G' \rtimes C_n$, but a semidirect product depends on the action of $C_n$ on $G'$, not only on the two groups. The action is recorded by the subgroup $\langle r \rangle$.
+source:
+  path: lessons/groups/extensions/09-all-sylow-cyclic.md
+  first: 397
+  last: 407
+refutes: grp.extensions.false-m-and-n-determine-the-group
+references:
+- grp.extensions.z-group-isomorphism

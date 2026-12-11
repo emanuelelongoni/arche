@@ -1,0 +1,34 @@
+id: grp.series.equivalence-ignores-trivial-factors.proof-isomorphisms-preserve-triviality
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof of the lemma on trivial factors.**
+
+  *Idea.* Equal terms of a descending chain sit next to each other, so deleting the repeats removes exactly the trivial factors; and an isomorphism never matches a trivial group with a non-trivial one.
+
+  A factor $G_i / G_{i+1}$ has one element exactly when $G_{i+1} = G_i$.
+
+  *1.* If $G_i = G_k$ with $i < k$, then every $G_j$ with $i \le j \le k$ satisfies $G_i \ge G_j \ge G_k = G_i$, so $G_j = G_i$: equal terms form a block of consecutive positions. Deleting every term equal to the one before it keeps the first term of each block. If one block ends at position $k$, so that $G_{k+1} \ne G_k$, the next term kept is $G_{k+1}$, and the term kept just before it equals $G_k$. So two consecutive terms of $S^\circ$ are $G_k$ and $G_{k+1}$ for an index $k$ with $G_k \ne G_{k+1}$, and every such index arises exactly once, in order. Each kept pair satisfies $G_{k+1} \trianglelefteq G_k$, because $S$ is subnormal. So $S^\circ$ is a subnormal series without repeated terms, and its factors are the factors $G_k / G_{k+1}$ with $G_k \ne G_{k+1}$, that is, the non-trivial factors of $S$, in their order in $S$.
+
+  *2.* As $S$ and $T$ are equivalent, $a = b$ and there is a bijection $\sigma$ of $\lbrace 0, \dots, a-1 \rbrace$ with $G_i / G_{i+1} \cong H_{\sigma(i)} / H_{\sigma(i)+1}$. Isomorphic groups have the same number of elements, so $\sigma$ sends the indices of trivial factors of $S$ to indices of trivial factors of $T$, and the indices of non-trivial factors to indices of non-trivial factors. As $\sigma$ is a bijection, $S$ and $T$ have the same number of non-trivial factors, and so, having the same length $a$, the same number of trivial ones. Restricted to the indices of non-trivial factors, $\sigma$ is a bijection between them, and by 1 these are the factors of $S^\circ$ and of $T^\circ$, which have the same length. So $S^\circ$ and $T^\circ$ are equivalent.
+
+  *3.* If $S^\circ$ and $T^\circ$ are equivalent, they have the same length $c$, so $S$ and $T$ each have $c$ non-trivial factors, and, as $a = b$, each has $a - c$ trivial factors. Match the non-trivial factors by the given bijection (through 1) and the trivial factors in any way; all trivial groups are isomorphic. This is a bijection of $\lbrace 0, \dots, a-1 \rbrace$ of the kind required. $\blacksquare$
+source:
+  path: lessons/groups/series/05-jordan-holder.md
+  first: 216
+  last: 231
+cited_uses:
+- atom: grp.series.refinement
+  citation: '[[grp.series.subnormal-subgroup]], [[grp.series.refinement]].'
+- atom: grp.series.subnormal-subgroup
+  citation: '[[grp.series.subnormal-subgroup]], [[grp.series.refinement]].'
+legacy_target: grp.series.equivalence-ignores-trivial-factors
+references:
+- grp.series.refinement
+- grp.series.subnormal-subgroup
+annotations:
+  uses_note:
+  - '[[grp.series.subnormal-subgroup]], [[grp.series.refinement]].'
+  packaging:
+  - Direct.

@@ -1,0 +1,19 @@
+id: grp.actions.normal-of-smallest-prime-order-is-central
+kind: statement
+cluster: actions
+status: draft
+body: |-
+  **Theorem (a normal subgroup of smallest prime order is central).** Let $G$ be a finite group and $p$ the smallest prime dividing $|G|$. Every normal subgroup of $G$ of order $p$ is contained in $Z(G)$.
+
+  Both hypotheses are needed: see the two false statements at the end of the section on examples.
+source:
+  path: lessons/groups/actions/06-class-equation.md
+  first: 199
+  last: 203
+references: []
+relations:
+- relation: same-idea-as
+  target: grp.actions.smallest-prime-index
+  reason: Both map G into a group whose order has no prime factor at least p other than p itself (Aut(N)
+    of order p - 1 here, S_p there), and both conclude because no prime factor of |G| is smaller than
+    p.

@@ -1,0 +1,41 @@
+id: grp.free.ping-pong
+kind: statement
+cluster: free
+status: draft
+body: |-
+  **Theorem (the ping-pong lemma).** Let a group $G$ act on a set $\Omega$. Let $(a_i)_{i \in I}$ be a family of elements of $G$, let $(x_i)_{i \in I}$ be distinct symbols, and let $\varphi \colon F(\lbrace x_i : i \in I \rbrace) \to G$ be the homomorphism with $\varphi(x_i) = a_i$ for every $i$ ([[grp.free.universal-property]]).
+
+  1. *(Two elements, two sets.)* Let $a, b \in G$, and let $A, B$ be subsets of $\Omega$ that are **disjoint** and **non-empty**, with
+
+  $$a^n \cdot B \subseteq A \quad\text{and}\quad b^n \cdot A \subseteq B \qquad \text{for every integer } n \ne 0 .$$
+
+  Then the homomorphism $F(x, y) \to G$ with $x \mapsto a$, $y \mapsto b$ is injective.
+
+  2. *(A family of elements, one set each.)* Suppose $I$ has at least two members, and let $(X_i)_{i \in I}$ be non-empty, pairwise disjoint subsets of $\Omega$ with
+
+  $$a_i^n \cdot X_j \subseteq X_i \qquad \text{for all } i \ne j \text{ in } I \text{ and every integer } n \ne 0 .$$
+
+  Then $\varphi$ is injective.
+
+  3. *(With a point outside the sets.)* Let $I$ be any set, let $(X_i)_{i \in I}$ be subsets of $\Omega$ and let $p \in \Omega$ be a point that lies in none of them, with
+
+  $$a_i^n \cdot p \in X_i \quad (i \in I,\ n\ne 0), \qquad a_i^n \cdot X_j \subseteq X_i \quad (i,j \in I,\ i\ne j,\ n\ne 0),$$
+
+  where $n$ ranges over the integers. Then $\varphi$ is injective.
+
+  In each case the conclusion says: the elements $a_i$ are pairwise different, no non-empty reduced word in them has value $e$, and they are a free basis of the subgroup $\langle a_i : i \in I \rangle$ ([[grp.free.basis-criterion]]). In particular each $a_i$ has infinite order.
+
+  Statement 1 is statement 2 for a family of two. What is used where: the inclusions are used for **every** non-zero exponent, since a block of a reduced word can have any non-zero exponent ([[grp.free.false-ping-pong-checked-on-generators-only]]). In statements 1 and 2, "disjoint" and "non-empty" are used once, at the end, to find a point that is moved; Exercise 10 shows how much of them is needed. With three or more sets, statement 2 needs no conjugation in its proof; with exactly two it does. Statement 3 needs neither disjointness nor conjugation: the point $p$ does their work.
+source:
+  path: lessons/groups/free/12-ping-pong.md
+  first: 146
+  last: 170
+references:
+- grp.free.basis-criterion
+- grp.free.false-ping-pong-checked-on-generators-only
+- grp.free.universal-property
+relations:
+- relation: specialises
+  target: grp.free.ping-pong-for-free-products
+  reason: For infinite cyclic subgroups H = <a> and K = <b> the hypotheses of the two lemmas are the same,
+    and H * K is free on the two generators by consequence (a) of grp.free.free-product-presentation.

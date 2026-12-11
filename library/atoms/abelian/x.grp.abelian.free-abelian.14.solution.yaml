@@ -1,0 +1,40 @@
+id: x.grp.abelian.free-abelian.14.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** (a) False. (b) True. (c) False.
+
+  (a) Surjections exist, for instance $(x, y) \mapsto (x, y \bmod 2)$. For any surjection $f$ and any homomorphism $s : \mathbb{Z} \times C_2 \to \mathbb{Z}^2$, the element $t = (0, 1)$ of order $2$ goes to $s(t)$ with $2s(t) = s(2t) = 0$. But $\mathbb{Z}^2$ has no element of finite order except $0$, so $s(t) = 0$, and $f(s(t)) = 0 \ne t$. No section exists.
+
+  (b) Let $f$ be onto and $K = \ker f$. By [[grp.abelian.surjection-onto-free-splits]], $\mathbb{Z}^3 \cong K \times \mathbb{Z}^2$. By [[grp.abelian.subgroups-of-free-abelian]], $K$ is free of some rank $r \le 3$. A basis of $K$ together with a basis of $\mathbb{Z}^2$ (placed in the second factor) is a basis of $K \times \mathbb{Z}^2$, so this group is free of rank $r + 2$. Since it is isomorphic to $\mathbb{Z}^3$, $r + 2 = 3$ ([[grp.abelian.rank-well-defined]]). So $r = 1$ and $K \cong \mathbb{Z}$.
+
+  (c) Any two non-zero elements $x = a/2^k$ and $y = c/2^l$ satisfy the relation $(2^k c)x - (2^l a)y = 0$, so a basis has at most one element. It is not $\lbrace 0 \rbrace$, and it is not cyclic: if $x = a/2^k \ne 0$ generated it, then $a / 2^{k+1} \in \mathbb{Z}[\tfrac12]$ would be $mx$ for an integer $m$, and $m = \tfrac12$. So it has no basis.
+source:
+  path: lessons/groups/abelian/09-free-abelian.md
+  first: 736
+  last: 759
+solves: x.grp.abelian.free-abelian.14
+techniques:
+- atom: tech.split-with-a-section
+  citation: '[[tech.test-against-infinite-groups]] (part (c)); [[tech.split-with-a-section]] (parts (a)
+    and (b)).'
+- atom: tech.test-against-infinite-groups
+  citation: '[[tech.test-against-infinite-groups]] (part (c)); [[tech.split-with-a-section]] (parts (a)
+    and (b)).'
+references:
+- grp.abelian.eg-q-has-no-basis
+- grp.abelian.eg-subgroups-of-q-not-isomorphic
+- grp.abelian.false-every-surjection-splits
+- grp.abelian.rank-well-defined
+- grp.abelian.subgroups-of-free-abelian
+- grp.abelian.surjection-onto-free-splits
+- tech.split-with-a-section
+- tech.test-against-infinite-groups
+annotations:
+  technique_note:
+  - '[[tech.test-against-infinite-groups]] (part (c)); [[tech.split-with-a-section]] (parts (a) and (b)).'
+  related_uses:
+  - Part (a) is the reason [[grp.abelian.false-every-surjection-splits]] holds for $\mathbb{Z} \to \mathbb{Z}/2$;
+    part (c) repeats [[grp.abelian.eg-q-has-no-basis]] inside a smaller group, and $\mathbb{Z}[\tfrac12]$
+    returns among the subgroups of $\mathbb{Q}$ in [[grp.abelian.eg-subgroups-of-q-not-isomorphic]].

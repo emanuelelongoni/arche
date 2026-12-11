@@ -1,0 +1,33 @@
+id: grp.permutations.disjoint-permutations-commute.proof-check-pointwise
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  **Proof A that disjoint permutations commute: check at each point.**
+
+  *Idea.* Each point is moved by $\sigma$, by $\tau$, or by neither, never by both. In each case one of the two permutations does nothing, both to the point and to its image.
+
+  *A lemma: a permutation maps its support to itself.* If $x \in \operatorname{supp}(\sigma)$ then $\sigma(x) \in \operatorname{supp}(\sigma)$. For if $\sigma$ fixed $\sigma(x)$, then $\sigma(\sigma(x)) = \sigma(x)$, and injectivity of $\sigma$ would give $\sigma(x) = x$.
+
+  Now let $x \in X$. Because the supports are disjoint, exactly one of three cases holds.
+
+  - *$\sigma$ moves $x$.* Then $\tau$ fixes $x$, and by the lemma $\sigma(x)$ is also moved by $\sigma$, so $\tau$ fixes $\sigma(x)$ as well. Hence $\sigma\tau(x) = \sigma(x)$ and $\tau\sigma(x) = \tau(\sigma(x)) = \sigma(x)$.
+  - *$\tau$ moves $x$.* The same argument with the roles exchanged gives $\sigma\tau(x) = \tau(x) = \tau\sigma(x)$.
+  - *Neither moves $x$.* Then $\sigma\tau(x) = x = \tau\sigma(x)$.
+
+  So $\sigma\tau$ and $\tau\sigma$ agree at every point, and are equal. The three cases also show that $\sigma\tau$ moves $x$ exactly when $\sigma$ or $\tau$ does: in the first case $\sigma\tau(x) = \sigma(x) \ne x$, in the second $\sigma\tau(x) = \tau(x) \ne x$, in the third $\sigma\tau(x) = x$. That is $\operatorname{supp}(\sigma\tau) = \operatorname{supp}(\sigma) \cup \operatorname{supp}(\tau)$. $\blacksquare$
+source:
+  path: lessons/groups/permutations/01-cycles.md
+  first: 259
+  last: 276
+cited_uses:
+- atom: grp.permutations.cycle
+  citation: '[[grp.permutations.cycle]] (support, disjoint).'
+legacy_target: grp.permutations.disjoint-permutations-commute
+references:
+- grp.permutations.cycle
+annotations:
+  uses_note:
+  - '[[grp.permutations.cycle]] (support, disjoint).'
+  packaging:
+  - Direct; a case split on the point.

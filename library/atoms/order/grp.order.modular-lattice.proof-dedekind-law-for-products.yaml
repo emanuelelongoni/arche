@@ -1,0 +1,69 @@
+id: grp.order.modular-lattice.proof-dedekind-law-for-products
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof A of the theorem on modular lattices: Dedekind's law, with joins read as products.**
+
+  *Idea.* For permuting subgroups the join is the product set, and for product sets Dedekind's law $H(K \cap L) = HK \cap L$ holds whenever $H \le L$.
+
+  *Statement 1.* The inequality $x \vee (y \wedge z) \le (x \vee y) \wedge z$ for $x \le z$ is statement 3 of [[grp.order.lattice-inequalities]]; with it, (M) is equivalent to the reverse inequality, by antisymmetry.
+
+  *Statement 2.* In $L^{\mathrm{op}}$ the order is reversed and meet and join exchange places ([[grp.order.lattice]]). So (M) in $L^{\mathrm{op}}$ says: for all $x, y, z$ with $z \le x$ in $L$, $x \wedge (y \vee z) = (x \wedge y) \vee z$. Rename $x$ as $z$ and $z$ as $x$: for all $x \le z$ in $L$, $z \wedge (y \vee x) = (z \wedge y) \vee x$, which by commutativity is $(x \vee y) \wedge z = x \vee (y \wedge z)$, the law (M) in $L$. So $L^{\mathrm{op}}$ satisfies (M) exactly when $L$ does. Let $K$ be a sublattice of a modular lattice $L$. Its meets and joins are those of $L$ ([[grp.order.sublattice-and-homomorphism]], statement 1), and $x \le z$ in $K$ exactly when $x \le z$ in $L$; so each instance of (M) in $K$ is an instance of (M) in $L$, and holds. Intervals are sublattices, as noted at the start of the lesson.
+
+  *Statement 3.* Let $H, K \in \mathcal{L}$. They permute, so $H \vee K = HK$ by statement 3 of [[grp.order.join-of-subgroups]]. Now let $H, K, L \in \mathcal{L}$ with $H \le L$. Since $\mathcal{L}$ is a sublattice, $K \cap L \in \mathcal{L}$, so $H$ and $K \cap L$ permute and $H \vee (K \cap L) = H(K \cap L)$. Dedekind's law ([[grp.cosets.dedekind-law]]) gives $H(K \cap L) = HK \cap L$, because $H \le L$. (It is proved by following one element: if $x = hk \in L$ with $h \in H$ and $k \in K$, then $k = h^{-1} x \in L$ because $h^{-1} \in H \le L$, so $x \in H(K \cap L)$; and $H(K \cap L)$ lies in $HK$ and in $HL = L$.) Hence
+
+  $$H \vee (K \wedge L) = H(K \cap L) = HK \cap L = (H \vee K) \wedge L .$$
+
+  The meets and joins of $\mathcal{L}$ are those of $\operatorname{Sub}(G)$, so this is (M) in $\mathcal{L}$.
+
+  For (a): $\operatorname{NSub}(G)$ is a sublattice of $\operatorname{Sub}(G)$, and any two normal subgroups permute ([[grp.order.normal-subgroup-lattice]], statements 2 and 3). For (b): if every subgroup is normal, then $\mathcal{L} = \operatorname{Sub}(G) = \operatorname{NSub}(G)$. Every subgroup of an abelian group is normal, and so is every subgroup of $Q_8$ ([[grp.zoo.q8-hamiltonian]]). $\blacksquare$
+source:
+  path: lessons/groups/order/12-modular-lattice.md
+  first: 311
+  last: 330
+cited_uses:
+- atom: grp.cosets.dedekind-law
+  citation: '[[grp.order.lattice-inequalities]], [[grp.order.lattice]], [[grp.order.sublattice-and-homomorphism]],
+    [[grp.order.join-of-subgroups]], [[grp.cosets.dedekind-law]], [[grp.order.normal-subgroup-lattice]],
+    [[grp.zoo.q8-hamiltonian]].'
+- atom: grp.order.join-of-subgroups
+  citation: '[[grp.order.lattice-inequalities]], [[grp.order.lattice]], [[grp.order.sublattice-and-homomorphism]],
+    [[grp.order.join-of-subgroups]], [[grp.cosets.dedekind-law]], [[grp.order.normal-subgroup-lattice]],
+    [[grp.zoo.q8-hamiltonian]].'
+- atom: grp.order.lattice
+  citation: '[[grp.order.lattice-inequalities]], [[grp.order.lattice]], [[grp.order.sublattice-and-homomorphism]],
+    [[grp.order.join-of-subgroups]], [[grp.cosets.dedekind-law]], [[grp.order.normal-subgroup-lattice]],
+    [[grp.zoo.q8-hamiltonian]].'
+- atom: grp.order.lattice-inequalities
+  citation: '[[grp.order.lattice-inequalities]], [[grp.order.lattice]], [[grp.order.sublattice-and-homomorphism]],
+    [[grp.order.join-of-subgroups]], [[grp.cosets.dedekind-law]], [[grp.order.normal-subgroup-lattice]],
+    [[grp.zoo.q8-hamiltonian]].'
+- atom: grp.order.normal-subgroup-lattice
+  citation: '[[grp.order.lattice-inequalities]], [[grp.order.lattice]], [[grp.order.sublattice-and-homomorphism]],
+    [[grp.order.join-of-subgroups]], [[grp.cosets.dedekind-law]], [[grp.order.normal-subgroup-lattice]],
+    [[grp.zoo.q8-hamiltonian]].'
+- atom: grp.order.sublattice-and-homomorphism
+  citation: '[[grp.order.lattice-inequalities]], [[grp.order.lattice]], [[grp.order.sublattice-and-homomorphism]],
+    [[grp.order.join-of-subgroups]], [[grp.cosets.dedekind-law]], [[grp.order.normal-subgroup-lattice]],
+    [[grp.zoo.q8-hamiltonian]].'
+- atom: grp.zoo.q8-hamiltonian
+  citation: '[[grp.order.lattice-inequalities]], [[grp.order.lattice]], [[grp.order.sublattice-and-homomorphism]],
+    [[grp.order.join-of-subgroups]], [[grp.cosets.dedekind-law]], [[grp.order.normal-subgroup-lattice]],
+    [[grp.zoo.q8-hamiltonian]].'
+legacy_target: grp.order.modular-lattice
+references:
+- grp.cosets.dedekind-law
+- grp.order.join-of-subgroups
+- grp.order.lattice
+- grp.order.lattice-inequalities
+- grp.order.normal-subgroup-lattice
+- grp.order.sublattice-and-homomorphism
+- grp.zoo.q8-hamiltonian
+annotations:
+  uses_note:
+  - '[[grp.order.lattice-inequalities]], [[grp.order.lattice]], [[grp.order.sublattice-and-homomorphism]],
+    [[grp.order.join-of-subgroups]], [[grp.cosets.dedekind-law]], [[grp.order.normal-subgroup-lattice]],
+    [[grp.zoo.q8-hamiltonian]].'
+  packaging:
+  - Direct.

@@ -1,0 +1,47 @@
+id: grp.linear.monomial-group.proof-permute-the-eigenlines-of-the-diagonal-group
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof of the theorem on the monomial group.**
+
+  *Idea.* A monomial matrix sends each $e_j$ to a multiple of some $e_{w(j)}$, so it is a diagonal matrix times a permutation matrix. For the normaliser: when $F$ has at least three elements, the lines $\langle e_1 \rangle, \dots, \langle e_n \rangle$ are the only lines carried to themselves by every diagonal matrix, so anything that normalises $T$ must permute these $n$ lines.
+
+  *1.* Let $g$ be an invertible monomial matrix. For each $j$ let $w(j)$ be the row of the non-zero entry $d_j$ of column $j$. Each row contains exactly one non-zero entry, so $w$ is a bijection of $\lbrace 1, \dots, n \rbrace$. Then $ge_j = d_j e_{w(j)} = P_w\,\mathrm{diag}(d_1, \dots, d_n)\,e_j$ for every $j$, so $g = P_w d$ with $d = \mathrm{diag}(d_1, \dots, d_n) \in T$, and $g = (P_w d P_w^{-1}) P_w = t P_w$ with $t = P_w d P_w^{-1} \in T$ by statement 2 of [[grp.linear.permutation-matrices-and-inversions]]. Conversely every $tP_w$ is monomial and invertible. So $N = TW$ as a set.
+
+  $N$ is a subgroup: $I \in N$; $(tP_w)(t'P_v) = t\,(P_w t' P_w^{-1})\,P_{wv}$ lies in $TW$; and $(tP_w)^{-1} = (P_w^{-1} t^{-1} P_w) P_{w^{-1}}$ lies in $TW$. $T$ is normal in $N$, because $T$ is abelian and $P_w T P_w^{-1} = T$. A permutation matrix that is diagonal is $I$, so $T \cap W = \lbrace I \rbrace$. By [[grp.products.internal-semidirect-product]], $N$ is the internal semidirect product of $T$ by $W$, and the expression $tP_w$ is unique. Under $T \cong (F^\ast)^n$ and $W \cong S_n$ the action of $W$ on $T$ by conjugation is $w \cdot (t_1, \dots, t_n) = (t_{w^{-1}(1)}, \dots, t_{w^{-1}(n)})$, which is the action of $S_n$ on the functions from $\lbrace 1, \dots, n \rbrace$ to $F^\ast$ by permuting the coordinates; the semidirect product for this action is the wreath product named. Over $\mathbb{F}_q$, $|N| = |T|\,|W| = (q-1)^n n!$.
+
+  *2.* Let $g \in N \cap B$. Being invertible and upper triangular, $g$ has non-zero diagonal entries. Each row of $g$ has only one non-zero entry, which must therefore be the diagonal one. So $g$ is diagonal. Conversely $T \subseteq N \cap B$.
+
+  *3.* Let $F$ have at least three elements. First, a non-zero vector $v$ with $tv \in \langle v \rangle$ for every $t \in T$ is a multiple of some $e_i$. Suppose not: then $v$ has two non-zero coordinates, $v_i$ and $v_k$ with $i \ne k$. Choose $a \in F^\ast$ with $a \ne 1$, which exists because $F^\ast$ has at least two elements, and let $t \in T$ have $a$ in place $i$ and $1$ elsewhere on the diagonal. If $tv = \lambda v$, coordinate $k$ gives $\lambda = 1$ and coordinate $i$ gives $a = \lambda$; this contradicts $a \ne 1$. So the lines fixed by every element of $T$ are exactly $\langle e_1 \rangle, \dots, \langle e_n \rangle$.
+
+  Now let $g \in GL_n(F)$ with $gTg^{-1} = T$. For each $j$ and each $t \in T$, $t\,(g e_j) = g\,(g^{-1} t g)\,e_j$, and $g^{-1}tg \in T$ multiplies $e_j$ by a scalar; so $t$ carries the line $\langle ge_j \rangle$ to itself. By the first step $ge_j$ is a multiple of some $e_{w(j)}$. So every column of $g$ has exactly one non-zero entry; as $g$ is invertible, no row is zero and no two columns are proportional, so the $n$ non-zero entries lie in $n$ different rows, and $g$ is monomial. Conversely $N$ normalises $T$ by 1. $\blacksquare$
+source:
+  path: lessons/groups/linear/08-borel-and-bruhat.md
+  first: 375
+  last: 392
+cited_uses:
+- atom: grp.cosets.normaliser
+  citation: '[[grp.linear.permutation-matrices-and-inversions]], [[grp.products.internal-semidirect-product]],
+    [[grp.products.wreath-product]], [[grp.cosets.normaliser]].'
+- atom: grp.linear.permutation-matrices-and-inversions
+  citation: '[[grp.linear.permutation-matrices-and-inversions]], [[grp.products.internal-semidirect-product]],
+    [[grp.products.wreath-product]], [[grp.cosets.normaliser]].'
+- atom: grp.products.internal-semidirect-product
+  citation: '[[grp.linear.permutation-matrices-and-inversions]], [[grp.products.internal-semidirect-product]],
+    [[grp.products.wreath-product]], [[grp.cosets.normaliser]].'
+- atom: grp.products.wreath-product
+  citation: '[[grp.linear.permutation-matrices-and-inversions]], [[grp.products.internal-semidirect-product]],
+    [[grp.products.wreath-product]], [[grp.cosets.normaliser]].'
+legacy_target: grp.linear.monomial-group
+references:
+- grp.cosets.normaliser
+- grp.linear.permutation-matrices-and-inversions
+- grp.products.internal-semidirect-product
+- grp.products.wreath-product
+annotations:
+  uses_note:
+  - '[[grp.linear.permutation-matrices-and-inversions]], [[grp.products.internal-semidirect-product]],
+    [[grp.products.wreath-product]], [[grp.cosets.normaliser]].'
+  packaging:
+  - Direct; the first step of 3 by contradiction.

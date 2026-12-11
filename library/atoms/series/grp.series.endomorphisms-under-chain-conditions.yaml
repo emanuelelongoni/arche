@@ -1,0 +1,26 @@
+id: grp.series.endomorphisms-under-chain-conditions
+kind: statement
+cluster: series
+status: draft
+body: |-
+  **Theorem (endomorphisms under a chain condition).** Let $G$ be a group and $f : G \to G$ a homomorphism.
+
+  1. If $G$ satisfies Max-n and $f$ is surjective, then $f$ is injective.
+  2. If $G$ satisfies Min and $f$ is injective, then $f$ is surjective.
+
+  In both cases $f$ is then an automorphism of $G$. Put without $f$: a group with Max-n is not isomorphic to $G/N$ for any normal subgroup $N \ne 1$, and a group with Min is not isomorphic to any proper subgroup of itself. A group in which every surjective endomorphism is injective is called *Hopfian*.
+
+  Part 1 needs only normal subgroups because kernels are normal. Part 2 uses the images of the powers of $f$, which are subgroups and need not be normal, and Min cannot be weakened to Min-sn there ([[grp.series.false-injective-endomorphism-is-surjective-under-min-sn]]). The two parts cannot be exchanged ([[grp.series.false-endomorphism-theorem-with-the-conditions-exchanged]]).
+source:
+  path: lessons/groups/series/10-chain-conditions.md
+  first: 232
+  last: 241
+references:
+- grp.series.false-endomorphism-theorem-with-the-conditions-exchanged
+- grp.series.false-injective-endomorphism-is-surjective-under-min-sn
+relations:
+- relation: illuminates
+  target: grp.series.fitting-lemma
+  reason: Fitting's lemma applies both chain conditions to the kernels and the images of the powers of
+    one endomorphism at once; this theorem is the case where one of the two chains is constant from the
+    start.

@@ -1,0 +1,50 @@
+id: grp.zoo.binary-words-hamming-weight.proof-count-overlapping-ones
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof A of the theorem on binary words: sort the positions into four kinds.**
+
+  *Idea.* Check the group axioms letter by letter; then count the $1$s of $u \oplus v$ by sorting the positions according to the letters of $u$ and $v$ there.
+
+  *1. The group axioms.* For each position $i$, the letter $(u \oplus v)_i$ is in $\lbrace 0, 1 \rbrace$, so $u \oplus v \in B_n$: the operation is closed.
+
+  Associativity. The letter $((u \oplus v) \oplus w)_i$ is $1$ exactly when an odd number of the three letters $u_i, v_i, w_i$ equal $1$. Indeed $(u \oplus v)_i = 1$ exactly when exactly one of $u_i, v_i$ is $1$, and then $((u \oplus v) \oplus w)_i = 1$ exactly when $w_i = 0$; while $(u \oplus v)_i = 0$ exactly when none or both of $u_i, v_i$ are $1$, and then $((u \oplus v) \oplus w)_i = 1$ exactly when $w_i = 1$. In both cases the number of $1$s among $u_i, v_i, w_i$ is odd exactly when the letter is $1$. The same argument applied to $(u \oplus (v \oplus w))_i$, with the roles of $u$ and $w$ exchanged, gives the same description. The description is the same for both brackets, so $(u \oplus v) \oplus w = u \oplus (v \oplus w)$.
+
+  Identity. Let $0$ be the word with every letter $0$. Then $(0 \oplus u)_i = 1$ exactly when $u_i \ne 0$, that is when $u_i = 1$; so $0 \oplus u = u$, and likewise $u \oplus 0 = u$.
+
+  Inverses. $(u \oplus u)_i = 0$ for every $i$, since $u_i = u_i$; so $u \oplus u = 0$ and $u$ is its own inverse.
+
+  Commutativity. The condition $u_i \ne v_i$ is symmetric in $u$ and $v$, so $u \oplus v = v \oplus u$.
+
+  So $(B_n, \oplus)$ is an abelian group in which every element other than $0$ has order $2$, an elementary abelian $2$-group, with $2^n$ elements since each of the $n$ letters has two values. The operation is letter by letter, and on one letter it is the group $\lbrace 0, 1 \rbrace$ with $1 \oplus 1 = 0$, which is $C_2$; so $B_n$ is the direct product of $n$ copies of $C_2$.
+
+  *2. Differences.* By the definition of $\oplus$, $(u \oplus v)_i = 1$ exactly when $u_i \ne v_i$. So the $1$s of $u \oplus v$ mark the positions where $u$ and $v$ differ, and $\operatorname{wt}(u \oplus v) = d(u, v)$.
+
+  *3. The weight formula.* Sort the $n$ positions into four kinds: $u_i = v_i = 1$; $u_i = 1, v_i = 0$; $u_i = 0, v_i = 1$; $u_i = v_i = 0$. Let $c = \operatorname{wt}(u \wedge v)$, the number of positions of the first kind. The $1$s of $u$ are at positions of the first two kinds, so there are $\operatorname{wt}(u) - c$ of the second kind; likewise $\operatorname{wt}(v) - c$ of the third. The word $u \oplus v$ has its $1$s exactly at the positions of the second and third kinds, so
+
+  $$\operatorname{wt}(u \oplus v) = (\operatorname{wt}(u) - c) + (\operatorname{wt}(v) - c) = \operatorname{wt}(u) + \operatorname{wt}(v) - 2 \operatorname{wt}(u \wedge v) .$$
+
+  *4. Parity.* Reducing the formula modulo $2$ removes the term $2c$, so $\pi(u \oplus v) = \pi(u) + \pi(v)$ in $\mathbb{Z}/2$: $\pi$ is a homomorphism. It is surjective because $n \ge 1$ and the word $1 0 \dots 0$ has weight $1$. Its kernel is the set of words of even weight, a subgroup. By the first isomorphism theorem ([[grp.homs.first-isomorphism]]) the quotient of $B_n$ by the kernel is isomorphic to $\mathbb{Z}/2$, so the kernel has index $2$ and order $2^n / 2 = 2^{n-1}$.
+
+  *5. The triangle inequality.* By the group laws, $(u \oplus v) \oplus (v \oplus w) = u \oplus (v \oplus v) \oplus w = u \oplus w$. Applying part 3 to the words $u \oplus v$ and $v \oplus w$, and using that a weight is never negative,
+
+  $$d(u, w) = \operatorname{wt}(u \oplus w) \le \operatorname{wt}(u \oplus v) + \operatorname{wt}(v \oplus w) = d(u, v) + d(v, w) . \qquad \blacksquare$$
+source:
+  path: lessons/groups/zoo/02-klein-four-and-elementary-abelian.md
+  first: 381
+  last: 412
+cited_uses:
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.products.direct-product]], [[grp.homs.first-isomorphism]].'
+- atom: grp.products.direct-product
+  citation: '[[grp.products.direct-product]], [[grp.homs.first-isomorphism]].'
+legacy_target: grp.zoo.binary-words-hamming-weight
+references:
+- grp.homs.first-isomorphism
+- grp.products.direct-product
+annotations:
+  uses_note:
+  - '[[grp.products.direct-product]], [[grp.homs.first-isomorphism]].'
+  packaging:
+  - Direct; parts 4 and 5 are corollaries of part 3.

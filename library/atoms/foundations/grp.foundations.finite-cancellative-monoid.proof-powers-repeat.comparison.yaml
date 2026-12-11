@@ -1,0 +1,18 @@
+id: grp.foundations.finite-cancellative-monoid.proof-powers-repeat.comparison
+kind: comparison
+cluster: foundations
+status: draft
+body: |-
+  **Comparing the two proofs.** Proof A finds the inverse of $a$ as an element that the translation by $a$ carries to $e$, without saying which. Proof B names it: the inverse of $a$ is a power of $a$. That extra information is what [[grp.foundations.order-of-element]] develops: in a finite group the least $k \ge 1$ with $a^k = e$ is the order of $a$, and $a^{-1} = a^{k-1}$. Proof A generalises in another direction: it cancels only the element $a$ itself, so it shows that in any finite monoid an element $a$ with $ax = ay \Rightarrow x = y$ is invertible, whether or not other elements can be cancelled.
+
+  *What the two proofs used.* Each cancels only on the left. Right cancellation, assumed in the statement, is never used; so a finite monoid with left cancellation alone is a group. The identity, on the other hand, is used in both (as the target of $\lambda_a$ in A, and to write $a^j = a^j e$ in B), and it cannot be dropped from the version with left cancellation alone: see [[grp.foundations.false-one-sided-cancellation-suffices]]. It can be dropped when both cancellation laws are kept (Exercise 11).
+source:
+  path: lessons/groups/foundations/03-first-consequences.md
+  first: 409
+  last: 426
+source_proof_group:
+- grp.foundations.finite-cancellative-monoid.proof-injective-translation-is-onto
+- grp.foundations.finite-cancellative-monoid.proof-powers-repeat
+references:
+- grp.foundations.false-one-sided-cancellation-suffices
+- grp.foundations.order-of-element

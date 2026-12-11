@@ -1,0 +1,38 @@
+id: grp.zoo.gl2-f3-not-a-direct-product.proof-centre-and-elements-of-order-eight
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof that $GL_2(\mathbb{F}_3)$ is not $SL_2(\mathbb{F}_3) \times C_2$ or $S_4 \times C_2$.**
+
+  *Idea.* An isomorphism preserves the centre and the orders of elements; compute both in the three groups.
+
+  In a direct product $H \times K$ the centre is $Z(H) \times Z(K)$, and the order of $(x, y)$ is the least common multiple of the orders of $x$ and $y$ ([[grp.products.direct-product]]). $Z(SL_2(\mathbb{F}_3)) = \lbrace \pm I \rbrace$ ([[grp.zoo.sl2-f3-data-sheet]]), so $SL_2(\mathbb{F}_3) \times C_2$ has a centre of order $4$, while $Z(GL_2(\mathbb{F}_3))$ has order $2$ ([[grp.zoo.gl2-f3-data-sheet]]). Element orders in $SL_2(\mathbb{F}_3)$ are $1, 2, 3, 4, 6$, and in $S_4$ they are $1, 2, 3, 4$. The least common multiple of one of these numbers and $1$ or $2$ (an element order of $C_2$) is again one of $1, 2, 3, 4, 6$, never $8$. $GL_2(\mathbb{F}_3)$ has twelve elements of order $8$. An isomorphism maps the centre onto the centre and preserves orders, so neither isomorphism exists. The normal subgroup $SL_2(\mathbb{F}_3)$, with quotient $C_2$, and the central subgroup $\lbrace \pm I \rbrace$, with quotient $S_4$, are given by the determinant and by [[grp.zoo.gl2-f3-acts-on-four-lines]]. $\blacksquare$
+source:
+  path: lessons/groups/zoo/13-matrix-groups-over-small-fields.md
+  first: 473
+  last: 482
+cited_uses:
+- atom: grp.products.direct-product
+  citation: '[[grp.products.direct-product]], [[grp.zoo.sl2-f3-data-sheet]], [[grp.zoo.gl2-f3-data-sheet]],
+    [[grp.zoo.gl2-f3-acts-on-four-lines]].'
+- atom: grp.zoo.gl2-f3-acts-on-four-lines
+  citation: '[[grp.products.direct-product]], [[grp.zoo.sl2-f3-data-sheet]], [[grp.zoo.gl2-f3-data-sheet]],
+    [[grp.zoo.gl2-f3-acts-on-four-lines]].'
+- atom: grp.zoo.gl2-f3-data-sheet
+  citation: '[[grp.products.direct-product]], [[grp.zoo.sl2-f3-data-sheet]], [[grp.zoo.gl2-f3-data-sheet]],
+    [[grp.zoo.gl2-f3-acts-on-four-lines]].'
+- atom: grp.zoo.sl2-f3-data-sheet
+  citation: '[[grp.products.direct-product]], [[grp.zoo.sl2-f3-data-sheet]], [[grp.zoo.gl2-f3-data-sheet]],
+    [[grp.zoo.gl2-f3-acts-on-four-lines]].'
+legacy_target: grp.zoo.gl2-f3-not-a-direct-product
+references:
+- grp.products.direct-product
+- grp.zoo.gl2-f3-acts-on-four-lines
+- grp.zoo.gl2-f3-data-sheet
+- grp.zoo.sl2-f3-data-sheet
+annotations:
+  uses_note:
+  - '[[grp.products.direct-product]], [[grp.zoo.sl2-f3-data-sheet]], [[grp.zoo.gl2-f3-data-sheet]], [[grp.zoo.gl2-f3-acts-on-four-lines]].'
+  packaging:
+  - 'Direct: invariants that differ.'

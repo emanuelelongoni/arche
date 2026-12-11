@@ -1,0 +1,45 @@
+id: grp.nilpotent.commutators-of-series-terms.proof-induct-with-three-subgroups
+kind: proof
+cluster: nilpotent
+status: draft
+body: |-
+  **Proof A that $[\gamma_i, \gamma_j] \le \gamma_{i+j}$: induction on $j$ with the three subgroups lemma.**
+
+  *Idea.* Write $\gamma_{j+1}$ as $[\gamma_j, G]$. Then $[\gamma_{j+1}, \gamma_i]$ is a triple commutator of $\gamma_j$, $G$, $\gamma_i$, and the other two bracketings are covered by the induction hypothesis.
+
+  The statement to prove by induction on $j$ is: for every $i \ge 1$, $[\gamma_i, \gamma_j] \le \gamma_{i+j}$. All the terms $\gamma_m$ are normal in $G$ ([[grp.nilpotent.lower-central-series]]).
+
+  *The case $j = 1$.* $[\gamma_i, \gamma_1] = [\gamma_i, G] = \gamma_{i+1}$ by definition.
+
+  *The step.* Assume the statement for $j$ and every $i$. Fix $i$. By part 1 of [[grp.nilpotent.commutator-subgroup-basics]],
+
+  $$[\gamma_i, \gamma_{j+1}] = [\gamma_{j+1}, \gamma_i] = [[\gamma_j, G], \gamma_i] = [\gamma_j, G, \gamma_i] .$$
+
+  The form of [[grp.nilpotent.three-subgroups-lemma]] for the normal subgroups $H = \gamma_j$, $K = G$, $L = \gamma_i$ gives
+
+  $$[\gamma_j, G, \gamma_i] \le [G, \gamma_i, \gamma_j]\,[\gamma_i, \gamma_j, G] .$$
+
+  For the first factor: $[G, \gamma_i] = \gamma_{i+1}$, and $[\gamma_{i+1}, \gamma_j] \le \gamma_{i+j+1}$ by the induction hypothesis for the index $i + 1$. For the second: $[\gamma_i, \gamma_j] \le \gamma_{i+j}$ by the induction hypothesis, so by part 6 of the lemma on commutator subgroups $[[\gamma_i, \gamma_j], G] \le [\gamma_{i+j}, G] = \gamma_{i+j+1}$. Both factors lie in the subgroup $\gamma_{i+j+1}$, so their product does. $\blacksquare$
+source:
+  path: lessons/groups/nilpotent/04-commutator-calculus.md
+  first: 359
+  last: 380
+cited_uses:
+- atom: grp.nilpotent.commutator-subgroup-basics
+  citation: '[[grp.nilpotent.three-subgroups-lemma]], [[grp.nilpotent.lower-central-series]], [[grp.nilpotent.commutator-subgroup-basics]].'
+- atom: grp.nilpotent.lower-central-series
+  citation: '[[grp.nilpotent.three-subgroups-lemma]], [[grp.nilpotent.lower-central-series]], [[grp.nilpotent.commutator-subgroup-basics]].'
+- atom: grp.nilpotent.three-subgroups-lemma
+  citation: '[[grp.nilpotent.three-subgroups-lemma]], [[grp.nilpotent.lower-central-series]], [[grp.nilpotent.commutator-subgroup-basics]].'
+legacy_target: grp.nilpotent.commutators-of-series-terms
+references:
+- grp.nilpotent.commutator-subgroup-basics
+- grp.nilpotent.lower-central-series
+- grp.nilpotent.three-subgroups-lemma
+- tech.rotate-with-three-subgroups-lemma
+annotations:
+  uses_note:
+  - '[[grp.nilpotent.three-subgroups-lemma]], [[grp.nilpotent.lower-central-series]], [[grp.nilpotent.commutator-subgroup-basics]].'
+  packaging:
+  - 'Induction on $j$, with the statement quantified over all $i$ so that the step may use the index $i
+    + 1$. Technique: [[tech.rotate-with-three-subgroups-lemma]].'

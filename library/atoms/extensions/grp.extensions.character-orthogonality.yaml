@@ -1,0 +1,28 @@
+id: grp.extensions.character-orthogonality
+kind: statement
+cluster: extensions
+status: draft
+body: |-
+  **Theorem (orthogonality of irreducible characters).** Let $V$ and $W$ be irreducible representations of the finite group $G$ over $\mathbb{C}$. Then
+
+  $$\langle \chi_W, \chi_V \rangle = \begin{cases} 1 & \text{if } V \cong W, \\ 0 & \text{if } V \not\cong W. \end{cases}$$
+
+  So the irreducible characters $\chi_1, \dots, \chi_r$ of $G$ satisfy $\langle \chi_i, \chi_j \rangle = 1$ if $i = j$ and $0$ otherwise: the rows of the character table are orthonormal when each column is weighted by the size of its class and the total is divided by $|G|$.
+
+  Each hypothesis is used. Irreducibility: for the permutation character $\pi$ of $S_3$ on three points $\langle \pi, \pi \rangle = 2$ ([[grp.extensions.eg-decomposing-by-inner-products]]). The field $\mathbb{C}$: Schur's lemma is used in the form that needs an algebraically closed field, and over $\mathbb{R}$ the theorem fails ([[grp.extensions.false-norm-one-test-over-the-reals]]). Finiteness of $G$ is needed for the inner product to be defined.
+source:
+  path: lessons/groups/extensions/11-characters.md
+  first: 266
+  last: 274
+references:
+- grp.extensions.eg-decomposing-by-inner-products
+- grp.extensions.false-norm-one-test-over-the-reals
+relations:
+- relation: uses
+  target: grp.extensions.schur-lemma
+  reason: Proof A applies both parts of Schur's lemma to the average of a linear map; Proof B applies
+    them to find the dimension of the space of homomorphisms between two irreducible representations.
+- relation: generalises
+  target: grp.abelian.orthogonality-relations
+  reason: For a finite abelian group the irreducible characters are the homomorphisms to the non-zero
+    complex numbers, and the theorem becomes the first formula of relation 3 of that unit.

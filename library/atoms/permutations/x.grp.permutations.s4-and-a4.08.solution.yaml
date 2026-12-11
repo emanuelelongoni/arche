@@ -1,0 +1,27 @@
+id: x.grp.permutations.s4-and-a4.08.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answer.** Step 3. A subgroup is a union of classes only if it is normal ([[grp.permutations.normal-iff-union-of-classes]]), and nothing makes $H$ normal: its index is $4$, not $2$.
+
+  *The conclusion is false.* The permutations fixing $4$ form a subgroup of order $6$, a copy of $S_3$. It contains $(1\,2)$ but not the conjugate $(1\,4) = (2\,4)(1\,2)(2\,4)^{-1}$, so it is not a union of classes. Steps 2, 4 and 5 are correct: the class sizes are those of [[grp.permutations.eg-conjugacy-classes-of-s4]], and the listed sums are all the sums of subsets of $3, 6, 6, 8$. The same argument, with step 3 justified, does prove something: $S_4$ has no *normal* subgroup of order $6$.
+source:
+  path: lessons/groups/permutations/09-s4-and-a4.md
+  first: 679
+  last: 701
+solves: x.grp.permutations.s4-and-a4.08
+techniques: []
+references:
+- grp.permutations.a4-no-subgroup-of-order-6
+- grp.permutations.eg-conjugacy-classes-of-s4
+- grp.permutations.false-union-of-classes-of-right-size-is-a-subgroup
+- grp.permutations.normal-iff-union-of-classes
+annotations:
+  technique_note:
+  - None from the registry. The flaw is found by asking which hypothesis of [[grp.permutations.normal-iff-union-of-classes]]
+    step 3 needs, and checking it against a known subgroup of order $6$.
+  related_uses:
+  - Proof B of [[grp.permutations.a4-no-subgroup-of-order-6]] is the correct use of the same step, where
+    the index is $2$; [[grp.permutations.false-union-of-classes-of-right-size-is-a-subgroup]] is the opposite
+    error, a union of classes taken to be a subgroup.

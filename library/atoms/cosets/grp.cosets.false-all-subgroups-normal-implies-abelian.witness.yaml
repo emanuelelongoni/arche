@@ -1,0 +1,17 @@
+id: grp.cosets.false-all-subgroups-normal-implies-abelian.witness
+kind: witness
+cluster: cosets
+status: draft
+body: |-
+  $Q_8 = \lbrace \pm 1, \pm i, \pm j, \pm k \rbrace$. Its six subgroups are $\lbrace 1 \rbrace$, $\lbrace \pm 1 \rbrace$, $\langle i \rangle = \lbrace \pm 1, \pm i \rbrace$, $\langle j \rangle$, $\langle k \rangle$ and $Q_8$. Its classes are $\lbrace 1 \rbrace$, $\lbrace -1 \rbrace$, $\lbrace \pm i \rbrace$, $\lbrace \pm j \rbrace$, $\lbrace \pm k \rbrace$ ([[grp.cosets.eg-classes-of-small-groups]]), and each of the six subgroups is a union of classes, so each is normal by condition 5. Yet $ij = k$ and $ji = -k$. No smaller group will do: the only non-abelian group of order less than $8$ is $S_3$ ([[grp.classification.order-up-to-7]]), which has a subgroup that is not normal. The other non-abelian group of order $8$ met so far, $D_4$, is not a witness either (its subgroup $\langle s \rangle$ is not normal).
+
+  *Where the argument fails.* Normality of $\langle x \rangle$ gives $y x y^{-1} = x^m$ for some $m$, and nothing forces $m = 1$: in $Q_8$, $j i j^{-1} = -i = i^3$. A non-abelian group whose subgroups are all normal is studied as a Dedekind group in [[grp.cosets.dedekind-group]].
+source:
+  path: lessons/groups/cosets/08-normal-subgroups.md
+  first: 400
+  last: 408
+refutes: grp.cosets.false-all-subgroups-normal-implies-abelian
+references:
+- grp.classification.order-up-to-7
+- grp.cosets.dedekind-group
+- grp.cosets.eg-classes-of-small-groups

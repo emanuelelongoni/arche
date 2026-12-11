@@ -1,0 +1,27 @@
+id: x.grp.abelian.free-abelian.09.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** The missing expression is $f(a) - f(s(f(a)))$.
+
+  The equality $f(k) = f(a) - f(s(f(a)))$ holds because $f$ is a homomorphism, so it carries a difference to the difference of the images. The equality $f(a) - f(s(f(a))) = f(a) - f(a)$ holds because $f \circ s$ is the identity of $F$, applied to the element $y = f(a)$.
+source:
+  path: lessons/groups/abelian/09-free-abelian.md
+  first: 622
+  last: 639
+solves: x.grp.abelian.free-abelian.09
+techniques:
+- atom: tech.split-with-a-section
+  citation: '[[tech.split-with-a-section]].'
+references:
+- grp.abelian.divisible-group
+- grp.abelian.surjection-onto-free-splits.proof-lift-a-basis
+- tech.split-with-a-section
+annotations:
+  technique_note:
+  - '[[tech.split-with-a-section]].'
+  related_uses:
+  - This is the step "$A = K + s(F)$" of [[grp.abelian.surjection-onto-free-splits.proof-lift-a-basis]].
+    The same decomposition $a = (a - s(f(a))) + s(f(a))$ splits a divisible subgroup off in [[grp.abelian.divisible-group]],
+    with a homomorphism onto the subgroup in place of $s \circ f$.

@@ -1,0 +1,32 @@
+id: x.grp.solvable.supersolvable-groups.06.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  **Answer.** $A_4$, of order $12$.
+
+  $A_4$ is not supersolvable ([[grp.solvable.eg-a4-not-supersolvable]]). Its proper subgroups have orders $1, 2, 3$ and $4$: there are one of order $1$, three of order $2$, four of order $3$ and one of order $4$ ($V_4$), and none of order $6$. Each has prime power order, so each is supersolvable ([[grp.solvable.p-groups-supersolvable]]). No smaller group is an answer, because every group of order less than $12$ is supersolvable (the same example).
+source:
+  path: lessons/groups/solvable/09-supersolvable-groups.md
+  first: 659
+  last: 674
+solves: x.grp.solvable.supersolvable-groups.06
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]].'
+references:
+- grp.solvable.eg-a4-not-supersolvable
+- grp.solvable.false-converse-of-derived-subgroup-theorem
+- grp.solvable.false-solvable-has-subgroup-of-every-order
+- grp.solvable.false-supersolvable-closed-under-extensions
+- grp.solvable.p-groups-supersolvable
+- tech.search-the-small-groups-first
+- tech.take-a-minimal-counterexample
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]].'
+  related_uses:
+  - $A_4$ is the first witness against several statements of this lesson ([[grp.solvable.false-supersolvable-closed-under-extensions]],
+    [[grp.solvable.false-converse-of-derived-subgroup-theorem]]) and of lesson 8 ([[grp.solvable.false-solvable-has-subgroup-of-every-order]]).
+    A group that fails a property while all its proper subgroups have it is the natural object of [[tech.take-a-minimal-counterexample]];
+    Exercise 15 studies one.

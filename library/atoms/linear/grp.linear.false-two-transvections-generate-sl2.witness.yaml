@@ -1,0 +1,14 @@
+id: grp.linear.false-two-transvections-generate-sl2.witness
+kind: witness
+cluster: linear
+status: draft
+body: |-
+  $F = \mathbb{F}_4$. Both matrices have entries $0$ and $1$, and the matrices with entries in the subfield $\mathbb{F}_2 = \lbrace 0, 1 \rbrace$ and determinant $1$ form a subgroup of $SL_2(\mathbb{F}_4)$ (closed under products, and under inverses because the inverse has rows $(d, -b)$, $(-c, a)$). So the two matrices generate a subgroup of $SL_2(\mathbb{F}_2)$, of order $6$, inside $SL_2(\mathbb{F}_4)$, of order $60$.
+
+  *Where the argument fails.* Over $\mathbb{Z}$ and over $\mathbb{F}_p$ every $E_{12}(c)$ that is needed is a power of $E_{12}(1)$, and powers give $E_{12}(c)$ only for $c$ in the prime field. Over $\mathbb{F}_4$ nothing else makes up for this: every product of the two generators and their inverses has entries in the prime field $\mathbb{F}_2$, so no $E_{12}(c)$ with $c \notin \mathbb{F}_2$, such as $E_{12}(w)$, is reached. Generation needs $E_{12}(c)$ for every $c \in F$.
+source:
+  path: lessons/groups/linear/04-transvections.md
+  first: 442
+  last: 450
+refutes: grp.linear.false-two-transvections-generate-sl2
+references: []

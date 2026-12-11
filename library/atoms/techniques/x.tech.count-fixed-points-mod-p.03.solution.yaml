@@ -1,0 +1,28 @@
+id: x.tech.count-fixed-points-mod-p.03.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* A group of order $3$, namely $\langle \sigma \rangle$, acts on $13$ points, so the move gives a congruence. But the question is about one permutation, whose cycle type answers it completely.
+
+  **Answer.** $1$, $4$, $7$ and $10$.
+
+  The order of a permutation is the least common multiple of its cycle lengths ([[grp.permutations.order-from-cycle-type]]), so $\sigma$ has order $3$ exactly when all its cycles have length $1$ or $3$ and at least one has length $3$. With $k$ cycles of length $3$, where $1 \le k$ and $3k \le 13$, the number of fixed points is $13 - 3k$, which for $k = 1, 2, 3, 4$ is $10, 7, 4, 1$. Each occurs, for instance with the $3$-cycles $(1\,2\,3)$, $(4\,5\,6)$, $(7\,8\,9)$, $(10\,11\,12)$ taken $k$ at a time.
+
+  The move alone gives only "congruent to $13 \equiv 1$ modulo $3$", which leaves $13$ in the list; excluding it needs $\sigma \ne e$, and showing that each remaining value occurs needs a construction. The cycle type does all three at once.
+source:
+  path: lessons/techniques/count-fixed-points-mod-p.md
+  first: 270
+  last: 289
+solves: x.tech.count-fixed-points-mod-p.03
+techniques: []
+references:
+- grp.permutations.conjugacy-is-cycle-type
+- grp.permutations.cycle-decomposition
+- grp.permutations.order-from-cycle-type
+annotations:
+  technique_note:
+  - None from the registry. The solution reads off the cycle type.
+  related_uses:
+  - '[[grp.permutations.cycle-decomposition]]; [[grp.permutations.conjugacy-is-cycle-type]], where cycle
+    types also decide conjugacy.'

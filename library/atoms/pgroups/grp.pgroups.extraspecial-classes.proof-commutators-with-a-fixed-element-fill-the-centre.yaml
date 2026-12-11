@@ -1,0 +1,47 @@
+id: grp.pgroups.extraspecial-classes.proof-commutators-with-a-fixed-element-fill-the-centre
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof A of the theorem on classes, centralisers and abelian subgroups.**
+
+  *Idea.* For fixed $x$, the map $g \mapsto [x, g]$ is a homomorphism into $Z$; if $x$ is not central it is onto, so its kernel $C_G(x)$ has index $p$ and the conjugates $[g, x]\,x$ of $x$ fill the coset $Zx$. For subgroups, commuting is the vanishing of $f$, and the dimension of $W^\perp$ is found from non-degeneracy.
+
+  *Part 1.* Let $x \notin Z$. By part 2 of [[grp.pgroups.class-two-identities]], $\gamma_x : G \to Z$, $\gamma_x(g) = [x, g]$, is a homomorphism. Its kernel is $C_G(x)$. Since $x \notin Z$, some $[x, g] \ne e$, so the image is a non-trivial subgroup of $Z$, which has prime order; so $\gamma_x$ is onto and $[G : C_G(x)] = p$ ([[grp.homs.first-isomorphism]]). Every conjugate of $x$ is $g x g^{-1} = [g, x]\, x \in Zx = xZ$. The class of $x$ has $[G : C_G(x)] = p$ elements and lies in $xZ$, which has $p$ elements; so the class is $xZ$. There are $(p^{1+2n} - p)/p = p^{2n} - 1$ cosets of $Z$ other than $Z$, and each of the $p$ elements of $Z$ is a class by itself. Total: $p^{2n} + p - 1$.
+
+  *Part 2.* Two elements $x, y$ commute exactly when $f(\bar x, \bar y) = 0$. So $A$ is abelian exactly when $f$ vanishes on $W \times W$, and $g \in C_G(A)$ exactly when $f(\bar g, w) = 0$ for all $w \in W$, that is, $\bar g \in W^\perp$; as $Z \le C_G(A)$, this says $C_G(A)/Z = W^\perp$. For the dimension, let $W^\ast$ be the space of linear maps $W \to \mathbb{F}_p$, of dimension $\dim W$, and define
+
+  $$\rho : V \to W^\ast, \qquad \rho(v) = \bigl( w \mapsto f(v, w) \bigr) .$$
+
+  It is linear, and its kernel is $W^\perp$. It is onto: the map $V \to V^\ast$, $v \mapsto f(v, \,\cdot\,)$, is linear and injective by non-degeneracy, and $\dim V^\ast = \dim V$, so it is bijective; and every linear map $W \to \mathbb{F}_p$ extends to $V$ (extend a basis of $W$ to a basis of $V$ and send the new basis vectors to $0$). So a given $\lambda \in W^\ast$ extends to some $f(v, \,\cdot\,)$, and $\rho(v) = \lambda$. Hence $\dim W^\perp = \dim V - \dim W^\ast = 2n - \dim W$, and $|C_G(A)| = p \cdot p^{2n - \dim W} = p^{2n+2}/|A|$.
+
+  *Part 3.* Let $B$ be any abelian subgroup. Then $A = BZ$ is an abelian subgroup containing $Z$ and $B$. By part 2, $W = A/Z$ is isotropic, so $W \subseteq W^\perp$ and $\dim W \le 2n - \dim W$; so $\dim W \le n$ and $|B| \le |A| \le p^{n+1}$. Now let $A$ be abelian and maximal among abelian subgroups. Then $A = AZ$, so $Z \le A$; and as in Step 1 of Proof B of [[grp.pgroups.extraspecial-symplectic-form]], $C_G(A) = A$: an element $g$ centralising $A$ generates with $A$ an abelian subgroup, so $g \in A$. By part 2, $W^\perp = C_G(A)/Z = A/Z = W$, so $\dim W = 2n - \dim W$, $\dim W = n$ and $|A| = p^{n+1}$. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/13-extraspecial.md
+  first: 515
+  last: 532
+cited_uses:
+- atom: grp.homs.correspondence
+  citation: '[[grp.pgroups.class-two-identities]], [[grp.pgroups.extraspecial-symplectic-form]], [[grp.homs.first-isomorphism]],
+    [[grp.homs.correspondence]].'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.pgroups.class-two-identities]], [[grp.pgroups.extraspecial-symplectic-form]], [[grp.homs.first-isomorphism]],
+    [[grp.homs.correspondence]].'
+- atom: grp.pgroups.class-two-identities
+  citation: '[[grp.pgroups.class-two-identities]], [[grp.pgroups.extraspecial-symplectic-form]], [[grp.homs.first-isomorphism]],
+    [[grp.homs.correspondence]].'
+- atom: grp.pgroups.extraspecial-symplectic-form
+  citation: '[[grp.pgroups.class-two-identities]], [[grp.pgroups.extraspecial-symplectic-form]], [[grp.homs.first-isomorphism]],
+    [[grp.homs.correspondence]].'
+legacy_target: grp.pgroups.extraspecial-classes
+references:
+- grp.homs.correspondence
+- grp.homs.first-isomorphism
+- grp.pgroups.class-two-identities
+- grp.pgroups.extraspecial-symplectic-form
+annotations:
+  uses_note:
+  - '[[grp.pgroups.class-two-identities]], [[grp.pgroups.extraspecial-symplectic-form]], [[grp.homs.first-isomorphism]],
+    [[grp.homs.correspondence]].'
+  packaging:
+  - Direct.

@@ -1,0 +1,20 @@
+id: grp.series.false-same-order-same-composition-factors.witness
+kind: witness
+cluster: series
+status: draft
+body: |-
+  $C_{60}$, with factors $C_2, C_2, C_3, C_5$, and $A_5$, with the single factor $A_5$ ([[grp.series.eg-c60-and-a5]]). Order $60$ is the least possible. In a group of order less than $60$ every composition factor is a simple group of order less than $60$, hence abelian ([[grp.sylow.no-simple-below-60]]) and of prime order ([[grp.homs.simple-abelian]]); the primes multiply to the order of the group ([[grp.series.order-from-factors]]), so they are its prime factors and the factors depend only on the order. At order $60$ itself, $A_5$ is the only exception: a group of order $60$ that is not simple has a normal subgroup $N \ne 1, G$, and $N$ and $G/N$ have order less than $60$, so by [[grp.series.length-additive]] all its factors have prime order. That $A_5$ is the only simple group of order $60$ is [[grp.sylow.simple-of-order-60]].
+
+  *Where the argument fails.* The order of a group is the product of the orders of its factors, and a non-abelian simple factor contributes several primes at once. Even the order and the composition length together do not fix the factors: $A_8$ and $PSL_3(\mathbb{F}_4)$ are simple, of the same order $20160$, and not isomorphic, since $A_8$ contains the element $(1\,2\,3)(4\,5\,6\,7\,8)$ of order $15$ and $PSL_3(\mathbb{F}_4)$ has no element of order $15$. That fact belongs to the cluster on linear groups and is neither proved nor checked here.
+source:
+  path: lessons/groups/series/06-composition-factors-in-practice.md
+  first: 444
+  last: 452
+refutes: grp.series.false-same-order-same-composition-factors
+references:
+- grp.homs.simple-abelian
+- grp.series.eg-c60-and-a5
+- grp.series.length-additive
+- grp.series.order-from-factors
+- grp.sylow.no-simple-below-60
+- grp.sylow.simple-of-order-60

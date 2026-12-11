@@ -1,0 +1,15 @@
+id: grp.abelian.false-quotient-is-a-complementary-subgroup.witness
+kind: witness
+cluster: abelian
+status: draft
+body: |-
+  $G = C_4 = \langle g \rangle$ and $H = \langle g^2 \rangle$. Then $G/H$ has order $2$, and the only subgroup of order $2$ in $C_4$ is $H$ itself, which meets $H$ in all of $H$. And $C_4 \not\cong H \times G/H \cong C_2 \times C_2$, since $C_4$ has an element of order $4$.
+
+  *Where the argument fails.* $\sigma(H) = \varphi^{-1}(H^\perp)$ is built from $H^\perp$ and an isomorphism $\varphi$, and nothing in that construction refers to where $H$ sits in $G$. Here $H^\perp = \lbrace \chi_0, \chi_2 \rbrace$ ([[grp.abelian.eg-characters-of-c4]]), and both isomorphisms $\varphi$ send $g^2$ to $\chi_2$, so $\sigma(H) = H$.
+source:
+  path: lessons/groups/abelian/08-characters.md
+  first: 618
+  last: 626
+refutes: grp.abelian.false-quotient-is-a-complementary-subgroup
+references:
+- grp.abelian.eg-characters-of-c4

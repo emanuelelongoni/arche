@@ -1,0 +1,52 @@
+id: grp.homs.units-mod-odd-prime-power.proof-lift-a-generator
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof B of parts 3 and 1: lift a primitive root once, and it lifts for ever.**
+
+  *Idea.* A primitive root $c$ modulo $p$ has $c^{p-1} = 1 + pu$ by Fermat. If $p \nmid u$, the order of $c^{p-1}$ modulo $p^e$ is $p^{e-1}$ by the lemma, which forces the order of $c$ to be $(p-1)p^{e-1}$ for every $e$. And moving from $g$ to $g + p$ changes $u$ modulo $p$, so one of the two works.
+
+  *First claim of part 3.* Let $c$ be a primitive root modulo $p$ with $c^{p-1} \not\equiv 1 \pmod{p^2}$. By Fermat's little theorem ([[grp.cosets.fermat-euler]]) $c^{p-1} \equiv 1 \pmod p$, so $c^{p-1} = 1 + pu$, and $p \nmid u$ by the hypothesis. As $p$ is odd, [[grp.homs.order-of-one-plus-p]] with $j = 1$ says $c^{p-1}$ has order $p^{e-1}$ modulo $p^e$. Let $m$ be the order of $c$ modulo $p^e$. As in Proof A, $p - 1$ divides $m$, by [[grp.homs.order-of-image-element]] applied to reduction modulo $p$. Then by [[grp.foundations.order-of-power]] the order of $c^{p-1}$ is $m / \gcd(m, p-1) = m/(p-1)$. So $m/(p-1) = p^{e-1}$, and $m = (p-1)p^{e-1} = \varphi(p^e)$: $c$ is a primitive root modulo $p^e$.
+
+  *Second claim of part 3.* Let $g$ be a primitive root modulo $p$ with $g^{p-1} \equiv 1 \pmod{p^2}$. Then $g + p \equiv g \pmod p$ is also a primitive root modulo $p$. By the binomial theorem, every term of $(g + p)^{p-1} = \sum_{i} \binom{p-1}{i} g^{p-1-i} p^i$ with $i \ge 2$ is divisible by $p^2$, so
+
+  $$(g + p)^{p-1} \equiv g^{p-1} + (p-1) g^{p-2} p \equiv 1 + p^2 g^{p-2} - p g^{p-2} \equiv 1 - p g^{p-2} \pmod{p^2} .$$
+
+  Since $p \nmid g$, $p$ does not divide $g^{p-2}$, so $p^2$ does not divide $p g^{p-2}$, and $(g+p)^{p-1} \not\equiv 1 \pmod{p^2}$.
+
+  *Part 1.* A primitive root $g$ modulo $p$ exists ([[grp.abelian.finite-subgroup-of-field-cyclic]]); one of $g$, $g + p$ satisfies the condition, and by the first claim it generates $(\mathbb{Z}/p^e)^\times$, which has order $\varphi(p^e) = p^{e-1}(p-1)$. $\blacksquare$
+source:
+  path: lessons/groups/homomorphisms/10-aut-of-cyclic.md
+  first: 314
+  last: 333
+cited_uses:
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  citation: '[[grp.cosets.fermat-euler]], [[grp.homs.order-of-one-plus-p]], [[grp.homs.order-of-image-element]],
+    [[grp.foundations.order-of-power]], [[grp.abelian.finite-subgroup-of-field-cyclic]].'
+- atom: grp.cosets.fermat-euler
+  citation: '[[grp.cosets.fermat-euler]], [[grp.homs.order-of-one-plus-p]], [[grp.homs.order-of-image-element]],
+    [[grp.foundations.order-of-power]], [[grp.abelian.finite-subgroup-of-field-cyclic]].'
+- atom: grp.foundations.order-of-power
+  citation: '[[grp.cosets.fermat-euler]], [[grp.homs.order-of-one-plus-p]], [[grp.homs.order-of-image-element]],
+    [[grp.foundations.order-of-power]], [[grp.abelian.finite-subgroup-of-field-cyclic]].'
+- atom: grp.homs.order-of-image-element
+  citation: '[[grp.cosets.fermat-euler]], [[grp.homs.order-of-one-plus-p]], [[grp.homs.order-of-image-element]],
+    [[grp.foundations.order-of-power]], [[grp.abelian.finite-subgroup-of-field-cyclic]].'
+- atom: grp.homs.order-of-one-plus-p
+  citation: '[[grp.cosets.fermat-euler]], [[grp.homs.order-of-one-plus-p]], [[grp.homs.order-of-image-element]],
+    [[grp.foundations.order-of-power]], [[grp.abelian.finite-subgroup-of-field-cyclic]].'
+legacy_target: grp.homs.units-mod-odd-prime-power
+references:
+- grp.abelian.finite-subgroup-of-field-cyclic
+- grp.cosets.fermat-euler
+- grp.foundations.order-of-power
+- grp.homs.order-of-image-element
+- grp.homs.order-of-one-plus-p
+- grp.homs.powers-near-one
+annotations:
+  uses_note:
+  - '[[grp.cosets.fermat-euler]], [[grp.homs.order-of-one-plus-p]], [[grp.homs.order-of-image-element]],
+    [[grp.foundations.order-of-power]], [[grp.abelian.finite-subgroup-of-field-cyclic]].'
+  packaging:
+  - Direct; the lifting from $p^2$ to every $p^e$ is carried by the induction inside [[grp.homs.powers-near-one]].

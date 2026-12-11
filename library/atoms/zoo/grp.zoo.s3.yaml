@@ -1,0 +1,55 @@
+id: grp.zoo.s3
+kind: definition
+cluster: zoo
+status: draft
+body: |-
+  **Data sheet ($S_3$).** $S_3$ is the group of the six permutations of $\lbrace 1, 2, 3 \rbrace$ under composition. With $a = (1\,2\,3)$ and $b = (1\,2)$, its elements are
+
+  $$e, \quad a = (1\,2\,3), \quad a^2 = (1\,3\,2), \quad b = (1\,2), \quad ab = (1\,3), \quad a^2 b = (2\,3),$$
+
+  so every element is $a^i b^j$ for exactly one $i \in \lbrace 0, 1, 2 \rbrace$ and $j \in \lbrace 0, 1 \rbrace$. The generators satisfy
+
+  $$a^3 = e, \qquad b^2 = e, \qquad b a b^{-1} = a^{-1},$$
+
+  and the last relation lets any product be put in the form $a^i b^j$: $b a = a^{-1} b = a^2 b$. The multiplication table, with the row element on the left (applied second) and the column element on the right (applied first):
+
+  | $xy$ | $e$ | $(1\,2\,3)$ | $(1\,3\,2)$ | $(1\,2)$ | $(1\,3)$ | $(2\,3)$ |
+  |---|---|---|---|---|---|---|
+  | $e$ | $e$ | $(1\,2\,3)$ | $(1\,3\,2)$ | $(1\,2)$ | $(1\,3)$ | $(2\,3)$ |
+  | $(1\,2\,3)$ | $(1\,2\,3)$ | $(1\,3\,2)$ | $e$ | $(1\,3)$ | $(2\,3)$ | $(1\,2)$ |
+  | $(1\,3\,2)$ | $(1\,3\,2)$ | $e$ | $(1\,2\,3)$ | $(2\,3)$ | $(1\,2)$ | $(1\,3)$ |
+  | $(1\,2)$ | $(1\,2)$ | $(2\,3)$ | $(1\,3)$ | $e$ | $(1\,3\,2)$ | $(1\,2\,3)$ |
+  | $(1\,3)$ | $(1\,3)$ | $(1\,2)$ | $(2\,3)$ | $(1\,2\,3)$ | $e$ | $(1\,3\,2)$ |
+  | $(2\,3)$ | $(2\,3)$ | $(1\,3)$ | $(1\,2)$ | $(1\,3\,2)$ | $(1\,2\,3)$ | $e$ |
+
+  The table is not symmetric about its diagonal: $(1\,2)(1\,3) = (1\,3\,2)$ but $(1\,3)(1\,2) = (1\,2\,3)$. So $S_3$ is not abelian.
+
+  | Invariant | Value | Where |
+  |---|---|---|
+  | Order | $6$ | above |
+  | Elements by order | one of order $1$, three of order $2$ (the transpositions), two of order $3$ (the $3$-cycles) | [[grp.zoo.s3-exponent]] |
+  | Exponent | $6$; no element has order $6$ | [[grp.zoo.s3-exponent]] |
+  | Other models | $D_3$ (the symmetries of an equilateral triangle) and $GL_2(\mathbb{F}_2)$ | [[grp.zoo.s3-realisations]] |
+  | Subgroups | six: $1$, three of order $2$, $A_3 = \lbrace e, a, a^2 \rbrace$, $S_3$ | [[grp.zoo.s3-subgroup-lattice]] |
+  | Normal subgroups | $1$, $A_3$, $S_3$ | [[grp.zoo.s3-subgroup-lattice]] |
+  | Conjugacy classes | sizes $1, 3, 2$ | [[grp.zoo.s3-classes-and-centre]] |
+  | Centre | trivial | [[grp.zoo.s3-classes-and-centre]] |
+  | Derived subgroup, abelianisation | $A_3$, and $S_3 / A_3 \cong C_2$ | [[grp.zoo.s3-classes-and-centre]] |
+  | Automorphisms | all inner; $\mathrm{Aut}(S_3) \cong S_3$ | [[grp.zoo.s3-automorphisms]] |
+
+  $A_3$ is the alternating group of degree $3$: the even permutations of three points are the identity and the two $3$-cycles, each $3$-cycle being a product of two transpositions, for instance $(1\,2\,3) = (1\,3)(1\,2)$.
+source:
+  path: lessons/groups/zoo/03-symmetric-group-s3.md
+  first: 116
+  last: 152
+references:
+- grp.zoo.s3-automorphisms
+- grp.zoo.s3-classes-and-centre
+- grp.zoo.s3-exponent
+- grp.zoo.s3-realisations
+- grp.zoo.s3-subgroup-lattice
+relations:
+- relation: specialises
+  target: grp.zoo.dn
+  reason: D_3 acts faithfully on the three vertices of a triangle and has 6 = 3! elements, so it is all
+    of S_3.

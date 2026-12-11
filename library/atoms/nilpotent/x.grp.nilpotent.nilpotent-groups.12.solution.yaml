@@ -1,0 +1,55 @@
+id: x.grp.nilpotent.nilpotent-groups.12.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  (a) *Existence.* Let $\mathcal{N}$ be the set of normal subgroups $N$ with $G/N$ nilpotent. It contains $G$, and it is finite because $G$ is. By Exercise 11, $\mathcal{N}$ is closed under intersecting two of its members, so by induction on the number of members, the intersection $R$ of all of them lies in $\mathcal{N}$. By construction $R$ is contained in every member.
+
+  *$R$ is a term of the lower series.* The lower central series is a decreasing chain of subgroups of the finite group $G$, so $\gamma_k(G) = \gamma_{k+1}(G)$ for some $k$; then $\gamma_{j+1} = [\gamma_j, G]$ gives $\gamma_j(G) = \gamma_k(G)$ for all $j \ge k$. Fix such a $k$.
+
+  - $G/\gamma_k(G)$ is nilpotent: $\gamma_k(G/\gamma_k(G)) = \gamma_k(G)\gamma_k(G)/\gamma_k(G)$ is trivial ([[grp.nilpotent.series-terms-characteristic]]). So $R \le \gamma_k(G)$.
+  - $G/R$ is nilpotent, of class $d$ say, so $\gamma_{d+1}(G) R / R = \gamma_{d+1}(G/R)$ is trivial and $\gamma_{d+1}(G) \le R$. If $d + 1 \ge k$ then $\gamma_{d+1}(G) = \gamma_k(G)$; if $d + 1 < k$ then $\gamma_k(G) \le \gamma_{d+1}(G)$. Either way $\gamma_k(G) \le R$.
+
+  So $R = \gamma_k(G)$. Finiteness was used twice: to make $\mathcal{N}$ finite and to make the lower series stop.
+
+  (b) *The group.* $s r s (x) = -( -x + 1) = x - 1$, so $s r s = r^{-1}$, and $s r^a s = r^{-a}$ for every integer $a$. The elements of $D_\infty$ are $r^a$ and $r^a s$ for $a \in \mathbb{Z}$: these maps are $x \mapsto x + a$ and $x \mapsto -x + a$, they are all different, and the set of them is closed under composition and inverses. For $g = r^b s$ we get $g^{-1} r^a g = s r^{-b} r^a r^b s = r^{-a}$, so
+
+  $$[r^a, g] = r^{-2a} \text{ if } g \notin \langle r \rangle, \qquad [r^a, g] = e \text{ if } g \in \langle r \rangle .$$
+
+  *The lower series.* $\langle r^2 \rangle$ is normal, since $s r^2 s = r^{-2}$, and the quotient $D_\infty/\langle r^2 \rangle$ has the four elements given by $e, r, s, rs$, each of which squares into $\langle r^2 \rangle$ (as $s^2 = (rs)^2 = e$). A group in which every element squares to the identity is abelian ([[grp.foundations.exponent-two-abelian]]), so $\gamma_2 \le \langle r^2 \rangle$; and $\gamma_2$ contains $[r, s] = r^{-2}$, so $\gamma_2 = \langle r^2 \rangle$. If $\gamma_i = \langle r^{2^{i-1}} \rangle$, the displayed formula gives $\gamma_{i+1} = [\gamma_i, D_\infty] = \langle r^{2^i} \rangle$. So $\gamma_i(D_\infty) = \langle r^{2^{i-1}} \rangle \ne \lbrace e \rbrace$ for every $i \ge 2$, and $D_\infty$ is not nilpotent.
+
+  *No smallest $R$.* For each $i$, $D_\infty/\gamma_i$ is nilpotent, of class at most $i - 1$, as in (a). A smallest $R$ would lie in every $\gamma_i$. But the intersection of the $\langle r^{2^{i-1}} \rangle$ is trivial: $r^m$ lies in all of them only if $2^{i-1}$ divides $m$ for every $i$, so $m = 0$. Then $R = \lbrace e \rbrace$ and $D_\infty \cong D_\infty / R$ would be nilpotent, which it is not. $\blacksquare$
+source:
+  path: lessons/groups/nilpotent/02-nilpotent-groups.md
+  first: 742
+  last: 771
+solves: x.grp.nilpotent.nilpotent-groups.12
+techniques:
+- atom: tech.define-the-smallest-such-object
+  citation: '[[tech.subdirect-embedding]], [[tech.define-the-smallest-such-object]], and [[tech.test-against-infinite-groups]]
+    in (b).'
+- atom: tech.subdirect-embedding
+  citation: '[[tech.subdirect-embedding]], [[tech.define-the-smallest-such-object]], and [[tech.test-against-infinite-groups]]
+    in (b).'
+- atom: tech.test-against-infinite-groups
+  citation: '[[tech.subdirect-embedding]], [[tech.define-the-smallest-such-object]], and [[tech.test-against-infinite-groups]]
+    in (b).'
+references:
+- grp.foundations.exponent-two-abelian
+- grp.nilpotent.fitting-subgroup
+- grp.nilpotent.series-terms-characteristic
+- grp.solvable.derived-subgroup
+- grp.zoo.infinite-dihedral
+- tech.define-the-smallest-such-object
+- tech.subdirect-embedding
+- tech.test-against-infinite-groups
+annotations:
+  technique_note:
+  - '[[tech.subdirect-embedding]], [[tech.define-the-smallest-such-object]], and [[tech.test-against-infinite-groups]]
+    in (b).'
+  related_uses:
+  - The subgroup $R$ is the *nilpotent residual* of $G$; the same construction with "abelian" gives $G'$
+    ([[grp.solvable.derived-subgroup]]) and with "solvable" the solvable residual. The dual object, the
+    largest normal nilpotent subgroup, is [[grp.nilpotent.fitting-subgroup]]. For $k \ge 1$ the quotients
+    $D_\infty/\gamma_{k+1}$ are the dihedral groups $D_{2^k}$ of Exercise 13, and [[grp.zoo.infinite-dihedral]]
+    has more on $D_\infty$.

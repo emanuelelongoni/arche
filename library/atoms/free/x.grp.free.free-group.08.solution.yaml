@@ -1,0 +1,26 @@
+id: x.grp.free.free-group.08.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  Step (D) is wrong. Its premises are true, but a word whose two overlapping pieces $u_1 m$ and $m\, w_1$ are reduced need not be reduced when the overlap $m$ is empty: then $u_1 m\, w_1 = u_1 w_1$, and the last letter of $u_1$ and the first letter of $w_1$ may form an inverse pair. A witness: $u = ab$, $v = b^{-1}$, $w = a^{-1}$. Here $c = b$ and $d = \epsilon$ (the last letter $b^{-1}$ of $v$ and the first letter $a^{-1}$ of $w$ are not inverse), so $\ell(c) + \ell(d) = 1 = \ell(v)$, $m = \epsilon$, $u_1 = a$ and $w_1 = a^{-1}$. The word $u_1 m\, w_1 = a\, a^{-1}$ is not reduced, and in fact $(u \ast v) \ast w = a \ast a^{-1} = \epsilon$.
+
+  When $m$ is not empty, (D) is right: any two adjacent letters of $u_1 m\, w_1$ lie together in $u_1 m$ or in $m\, w_1$. Step (A) is [[grp.free.reduced-product-length]], and (B), (C) and (E) are correct as stated (E depends on D). When $m$ is empty the argument can be repaired by cancelling further: both bracketings then equal $u_1 \ast w_1$. This is the "three-way cancellation" that makes a direct proof of associativity by cases tedious, and it is why the lesson proves associativity in other ways ([[grp.free.reduced-words-form-a-group]]).
+source:
+  path: lessons/groups/free/04-free-group.md
+  first: 635
+  last: 655
+solves: x.grp.free.free-group.08
+techniques: []
+references:
+- grp.free.false-overlapping-reduced-words
+- grp.free.reduced-product-length
+- grp.free.reduced-words-form-a-group
+- grp.free.reduced-words-form-a-group.proof-associativity-from-unique-reduced-form
+annotations:
+  technique_note:
+  - None from the registry; the solution finds the case in which a general-looking step breaks and gives
+    a witness.
+  related_uses:
+  - '[[grp.free.false-overlapping-reduced-words]], the same false step stated on its own; [[grp.free.reduced-words-form-a-group.proof-associativity-from-unique-reduced-form]],
+    which avoids the case split.'

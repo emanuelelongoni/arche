@@ -1,0 +1,21 @@
+id: x.grp.actions.actions.10
+kind: problem
+cluster: actions
+status: draft
+body: |-
+  Let $G$ act on $X$, let $Y$ be a set, and let $F$ be the set of all functions from $X$ to $Y$. Here is a "proof" that $(g \cdot f)(x) = f(g \cdot x)$ defines an action of $G$ on $F$. Find the step that is wrong, say why, and show that the claim itself is false.
+
+  > (1) For $f \in F$ and $x \in X$, $(e \cdot f)(x) = f(e \cdot x) = f(x)$, so $e \cdot f = f$.
+  > (2) Let $g, h \in G$, $f \in F$ and $x \in X$. By the definition, applied to $g$ and the function $h \cdot f$: $(g \cdot (h \cdot f))(x) = (h \cdot f)(g \cdot x)$.
+  > (3) By the definition again, applied to $h$ and $f$ at the point $g \cdot x$: $(h \cdot f)(g \cdot x) = f(h \cdot (g \cdot x))$.
+  > (4) By the second law of the action on $X$: $f(h \cdot (g \cdot x)) = f((gh) \cdot x)$.
+  > (5) By the definition: $f((gh) \cdot x) = ((gh) \cdot f)(x)$. So $g \cdot (h \cdot f) = (gh) \cdot f$.
+source:
+  path: lessons/groups/actions/01-actions.md
+  first: 525
+  last: 550
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

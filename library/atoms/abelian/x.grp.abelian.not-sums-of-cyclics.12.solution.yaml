@@ -1,0 +1,52 @@
+id: x.grp.abelian.not-sums-of-cyclics.12.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** $1, 1, 1, 5, 5, 35, 1$. In general $A/nA$ is cyclic of order $n'$, where $n'$ is the largest divisor of $n$ coprime to $6$.
+
+  *Multiples of $2$ and $3$ do nothing.* $2A = A$ and $3A = A$ ([[grp.abelian.eg-subgroups-of-q-not-isomorphic]], with $m = 6$). Write $n = 2^i 3^j n'$ with $\gcd(n', 6) = 1$. Then $nA = n' \cdot 2^i 3^j A = n'A$.
+
+  *$A/n'A$ is cyclic of order $n'$ when $\gcd(n', 6) = 1$.* Consider the homomorphism $\rho : \mathbb{Z} \to A/n'A$, $c \mapsto c + n'A$.
+
+  Kernel: if $c \in n'A$, then $c = n' a/6^k$ for some integer $a$ and $k \ge 0$, so $6^k c = n'a$. Since $\gcd(n', 6^k) = 1$, $n'$ divides $c$. Conversely $n'\mathbb{Z} \subseteq n'A$. So $\ker \rho = n'\mathbb{Z}$.
+
+  Image: let $a/6^k \in A$. Since $\gcd(6^k, n') = 1$ there is an integer $w$ with $w 6^k \equiv 1 \pmod{n'}$; write $1 - w6^k = n't$. Then
+
+  $$\frac{a}{6^k} - wa = \frac{a(1 - w 6^k)}{6^k} = n' \cdot \frac{at}{6^k} \in n'A ,$$
+
+  so $a/6^k + n'A = \rho(wa)$. Hence $\rho$ is surjective.
+
+  By the first isomorphism theorem ([[grp.homs.first-isomorphism]]), $A/n'A \cong \mathbb{Z}/n'\mathbb{Z}$.
+
+  *The values.* $n' = 1$ for $n = 2, 3, 4, 36$; $n' = 5$ for $n = 5$ and $n = 10$; $n' = 35$ for $n = 35$.
+source:
+  path: lessons/groups/abelian/12-not-sums-of-cyclics.md
+  first: 808
+  last: 837
+solves: x.grp.abelian.not-sums-of-cyclics.12
+techniques:
+- atom: tech.bezout-on-exponents
+  citation: '[[tech.study-the-nth-power-map]], [[tech.identify-a-quotient-by-a-surjection]], [[tech.bezout-on-exponents]]
+    (the inverse $w$ of $6^k$ modulo $n''$).'
+- atom: tech.identify-a-quotient-by-a-surjection
+  citation: '[[tech.study-the-nth-power-map]], [[tech.identify-a-quotient-by-a-surjection]], [[tech.bezout-on-exponents]]
+    (the inverse $w$ of $6^k$ modulo $n''$).'
+- atom: tech.study-the-nth-power-map
+  citation: '[[tech.study-the-nth-power-map]], [[tech.identify-a-quotient-by-a-surjection]], [[tech.bezout-on-exponents]]
+    (the inverse $w$ of $6^k$ modulo $n''$).'
+references:
+- grp.abelian.eg-subgroups-of-q-not-isomorphic
+- grp.abelian.rank-well-defined.proof-count-f-mod-2f
+- grp.homs.first-isomorphism
+- tech.bezout-on-exponents
+- tech.identify-a-quotient-by-a-surjection
+- tech.study-the-nth-power-map
+annotations:
+  technique_note:
+  - '[[tech.study-the-nth-power-map]], [[tech.identify-a-quotient-by-a-surjection]], [[tech.bezout-on-exponents]]
+    (the inverse $w$ of $6^k$ modulo $n''$).'
+  related_uses:
+  - For a free abelian group of rank $r$ the same quotient has $n^r$ elements ([[grp.abelian.rank-well-defined.proof-count-f-mod-2f]]);
+    here the orders $1$ and $5$ for $n = 2$ and $n = 5$ fit no single $r$, which shows again that $A$
+    is not free. [[grp.abelian.eg-subgroups-of-q-not-isomorphic]].

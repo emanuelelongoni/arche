@@ -1,0 +1,23 @@
+id: grp.free.false-a-defined-generator-can-always-be-removed
+kind: refuted-claim
+cluster: free
+status: draft
+body: |-
+  **False: "if $z^{-1}w$ is a relator, the generator $z$ and this relator may be struck out."**
+
+  *Why it is tempting.* The relator says $z = w$, so $z$ looks superfluous; the conditions on $w$ and on the other relators in (T4) are easy to overlook.
+
+  *Witness 1 ($w$ involves $z$).* $\langle z \mid z^{-1}z^3 \rangle$: the relator reduces to $z^2$, and the group is $C_2$. Striking out $z$ and the relator leaves $\langle\ \mid\ \rangle$, the trivial group.
+
+  *Witness 2 ($z$ occurs in another relator).* $\langle a, z \mid z^{-1}a,\ z^2 \rangle$ is $C_2$: eliminating $z$ correctly, by [[grp.free.generator-elimination]], turns $z^2$ into $a^2$ and gives $\langle a \mid a^2 \rangle$. Striking out $z$ and $z^{-1}a$ leaves the word $z^2$, which is no longer a word in the generators; dropping it too gives $\langle a \mid\ \rangle \cong \mathbb{Z}$.
+
+  *Witness 3, for (T3) ($w$ involves the new generator).* Adding to $\langle\ \mid\ \rangle$ a generator $z$ with the "definition" $z^{-1}z$ gives $\langle z \mid z^{-1}z \rangle = \langle z \mid\ \rangle \cong \mathbb{Z}$, not the trivial group.
+
+  *Where the argument fails.* (T4) is the reverse of (T3), and (T3) adds a symbol that is new, defined by a word in the old generators, to relators that are words in the old generators. In Proof A of [[grp.free.tietze-moves-preserve-the-group]] the homomorphism $\beta$ sends $z$ to the value of $w$ in the smaller group; if $w$ involves $z$ there is no such value, and if another relator involves $z$ it is not a relator of the smaller presentation at all. The correct procedure when $z$ occurs elsewhere is to substitute first.
+source:
+  path: lessons/groups/free/10-tietze.md
+  first: 582
+  last: 594
+references:
+- grp.free.generator-elimination
+- grp.free.tietze-moves-preserve-the-group

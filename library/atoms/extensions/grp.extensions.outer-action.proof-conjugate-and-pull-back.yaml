@@ -1,0 +1,60 @@
+id: grp.extensions.outer-action.proof-conjugate-and-pull-back
+kind: proof
+cluster: extensions
+status: draft
+body: |-
+  **Proof of the outer action.**
+
+  *Idea.* Conjugation by $g$ preserves the normal subgroup $\iota(N)$, and $\iota$ carries it back to $N$. Two lifts of the same element of $Q$ differ by an element of $\iota(N)$, which acts by an inner automorphism.
+
+  *Part 1.* $\iota(N)$ is the kernel of $\pi$, so it is normal in $G$ ([[grp.cosets.normal-subgroup]]), and $g\, \iota(n)\, g^{-1} \in \iota(N)$. As $\iota$ is injective, there is exactly one element $\kappa_g(n)$ of $N$ with $\iota(\kappa_g(n)) = g\, \iota(n)\, g^{-1}$, so $\kappa_g$ is a well-defined map $N \to N$. For $n, n' \in N$,
+
+  $$\iota(\kappa_g(n n')) = g\, \iota(n)\, \iota(n')\, g^{-1} = \big(g\, \iota(n)\, g^{-1}\big)\big(g\, \iota(n')\, g^{-1}\big) = \iota\big(\kappa_g(n)\, \kappa_g(n')\big),$$
+
+  and injectivity of $\iota$ gives $\kappa_g(nn') = \kappa_g(n)\kappa_g(n')$. For $g, h \in G$,
+
+  $$\iota(\kappa_{gh}(n)) = g\, h\, \iota(n)\, h^{-1} g^{-1} = g\, \iota(\kappa_h(n))\, g^{-1} = \iota\big(\kappa_g(\kappa_h(n))\big),$$
+
+  so $\kappa_{gh} = \kappa_g \kappa_h$; also $\kappa_e$ is the identity. Hence $\kappa_g \kappa_{g^{-1}} = \kappa_{g^{-1}} \kappa_g = \kappa_e$, so $\kappa_g$ is a bijective homomorphism, an automorphism of $N$, and $g \mapsto \kappa_g$ is a homomorphism $G \to \operatorname{Aut}(N)$. Finally $\iota(\kappa_{\iota(m)}(n)) = \iota(m)\, \iota(n)\, \iota(m)^{-1} = \iota(m n m^{-1})$, so $\kappa_{\iota(m)} = c_m$.
+
+  *Part 2.* If $\pi(g) = \pi(h)$ then $\pi(g^{-1} h) = e$, so $g^{-1} h \in \ker \pi = \iota(N)$, say $g^{-1} h = \iota(m)$. By Part 1, $\kappa_h = \kappa_{g \iota(m)} = \kappa_g\, \kappa_{\iota(m)} = \kappa_g\, c_m$. Since $c_m \in \operatorname{Inn}(N)$, the cosets $\kappa_h \operatorname{Inn}(N)$ and $\kappa_g \operatorname{Inn}(N)$ are equal.
+
+  *Part 3.* Every $q \in Q$ is $\pi(g)$ for some $g$, because $\pi$ is surjective, and by Part 2 the coset $\kappa_g \operatorname{Inn}(N)$ does not depend on the choice of $g$; so $\psi_E$ is well defined. $\operatorname{Inn}(N)$ is normal in $\operatorname{Aut}(N)$ ([[grp.homs.inner-automorphisms]]), so $\operatorname{Out}(N)$ is a group ([[grp.homs.outer-automorphism-group]]) and
+
+  $$\psi_E(\pi(g)\pi(h)) = \psi_E(\pi(gh)) = \kappa_{gh} \operatorname{Inn}(N) = \kappa_g \kappa_h \operatorname{Inn}(N) = \big(\kappa_g \operatorname{Inn}(N)\big)\big(\kappa_h \operatorname{Inn}(N)\big) .$$
+
+  *Part 4.* If $N$ is abelian then $c_m$ is the identity for every $m$, so $\operatorname{Inn}(N)$ is trivial and Part 2 gives $\kappa_h = \kappa_g$ whenever $\pi(g) = \pi(h)$. So $q \cdot n = \kappa_g(n)$, for any $g$ with $\pi(g) = q$, is well defined. Taking $g = e$ for $q = e$ gives $e \cdot n = n$; taking lifts $g$ of $q$ and $h$ of $q'$, the product $gh$ lifts $qq'$, and $(qq') \cdot n = \kappa_{gh}(n) = \kappa_g(\kappa_h(n)) = q \cdot (q' \cdot n)$. Each map $n \mapsto q \cdot n$ is the automorphism $\kappa_g$.
+
+  *Part 5.* Let $\theta$ be a morphism from $E = (G, \iota, \pi)$ to $E' = (G', \iota', \pi')$ and write $\kappa'$ for the automorphisms defined by $E'$. For $g \in G$ the element $\theta(g)$ lifts $\pi'(\theta(g)) = \pi(g)$, and
+
+  $$\iota'\big(\kappa'_{\theta(g)}(n)\big) = \theta(g)\, \iota'(n)\, \theta(g)^{-1} = \theta(g)\, \theta(\iota(n))\, \theta(g)^{-1} = \theta\big(g\, \iota(n)\, g^{-1}\big) = \theta\big(\iota(\kappa_g(n))\big) = \iota'(\kappa_g(n)) .$$
+
+  So $\kappa'_{\theta(g)} = \kappa_g$, and $\psi_{E'}(\pi(g)) = \psi_E(\pi(g))$ for every $g$. $\blacksquare$
+source:
+  path: lessons/groups/extensions/01-extension-problem.md
+  first: 226
+  last: 257
+cited_uses:
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.extensions.extension]], [[grp.cosets.normal-subgroup]], [[grp.homs.inner-automorphisms]],
+    [[grp.homs.outer-automorphism-group]].'
+- atom: grp.extensions.extension
+  citation: '[[grp.extensions.extension]], [[grp.cosets.normal-subgroup]], [[grp.homs.inner-automorphisms]],
+    [[grp.homs.outer-automorphism-group]].'
+- atom: grp.homs.inner-automorphisms
+  citation: '[[grp.extensions.extension]], [[grp.cosets.normal-subgroup]], [[grp.homs.inner-automorphisms]],
+    [[grp.homs.outer-automorphism-group]].'
+- atom: grp.homs.outer-automorphism-group
+  citation: '[[grp.extensions.extension]], [[grp.cosets.normal-subgroup]], [[grp.homs.inner-automorphisms]],
+    [[grp.homs.outer-automorphism-group]].'
+legacy_target: grp.extensions.outer-action
+references:
+- grp.cosets.normal-subgroup
+- grp.extensions.extension
+- grp.homs.inner-automorphisms
+- grp.homs.outer-automorphism-group
+annotations:
+  uses_note:
+  - '[[grp.extensions.extension]], [[grp.cosets.normal-subgroup]], [[grp.homs.inner-automorphisms]], [[grp.homs.outer-automorphism-group]].'
+  packaging:
+  - Direct, part by part.

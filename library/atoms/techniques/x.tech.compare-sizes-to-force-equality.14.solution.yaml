@@ -1,0 +1,32 @@
+id: x.tech.compare-sizes-to-force-equality.14.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* The argument tries to apply the move, and the move needs one finite set mapped into itself. Look for the step that produces that set.
+
+  **Answer.** Step (4) is wrong, and the claim is false.
+
+  $\varphi(g^k) = \varphi(g)^k$ lies in $\langle \varphi(g) \rangle$, not in $\langle g \rangle$, and nothing makes $\varphi(g)$ a power of $g$. So $\varphi$ need not map $H$ into $H$, and step (5) has no finite set to work on.
+
+  *A witness.* Let $G$ be the group of sequences $(x_0, x_1, x_2, \dots)$ of elements of $\mathbb{Z}/2$ with only finitely many non-zero terms, under termwise addition ([[grp.products.direct-sum]]). Every element has order $1$ or $2$. The shift $\varphi(x_0, x_1, \dots) = (0, x_0, x_1, \dots)$ is a homomorphism, injective because it loses no term, and not surjective: $(1, 0, 0, \dots)$ is not a value, since every value starts with $0$.
+
+  For finite $G$ the claim is true, by the move applied to $G$ itself.
+source:
+  path: lessons/techniques/compare-sizes-to-force-equality.md
+  first: 511
+  last: 544
+solves: x.tech.compare-sizes-to-force-equality.14
+techniques:
+- atom: tech.test-against-infinite-groups
+  citation: '[[tech.test-against-infinite-groups]].'
+references:
+- grp.homs.false-injective-endo-onto
+- grp.products.direct-sum
+- tech.compare-sizes-to-force-equality.false-injective-endomorphism-is-onto
+- tech.test-against-infinite-groups
+annotations:
+  technique_note:
+  - '[[tech.test-against-infinite-groups]].'
+  related_uses:
+  - '[[grp.homs.false-injective-endo-onto]]; [[tech.compare-sizes-to-force-equality.false-injective-endomorphism-is-onto]].'

@@ -1,0 +1,45 @@
+id: x.grp.permutations.cayley.15.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False.
+
+  *What the column condition says.* Let the rows be $r_1, \dots, r_n$ and let $i \ne j$. If $\pi_{ij}$ fixed a symbol $x$, write $x = r_i(t)$; then $r_j(t) = \pi_{ij}(x) = x = r_i(t)$, two equal entries in column $t$. So $\pi_{ij}$ has no fixed point. Also, for a symbol $x = r_1(t)$, the elements of $A_1$ send $x$ to $r_1(t), r_2(t), \dots, r_n(t)$, the $n$ distinct entries of column $t$.
+
+  (a) Let $n = 4$ and $A_1 = \lbrace e, a, b, c \rbrace$. The fixed-point-free elements of $S_4$ have cycle type $4$ or $2^2$.
+
+  *Case 1: $A_1$ contains a $4$-cycle*, say $a = (x_0\,x_1\,x_2\,x_3)$, indices read modulo $4$. For each $t$, the four images $x_t$, $a(x_t) = x_{t+1}$, $b(x_t)$, $c(x_t)$ are distinct, so $b(x_t) \in \lbrace x_{t+2}, x_{t+3} \rbrace$. If $b(x_t) = x_{t+2}$ for some $t$, then $b(x_{t-1}) \in \lbrace x_{t+1}, x_{t+2} \rbrace$ and differs from $b(x_t) = x_{t+2}$ because $b$ is injective, so $b(x_{t-1}) = x_{t+1} = x_{(t-1)+2}$. Repeating this, $b(x_s) = x_{s+2}$ for every $s$, and $b = a^2$. Otherwise $b(x_t) = x_{t+3}$ for every $t$, and $b = a^3$. The same holds for $c$, and $b \ne c$, so $\lbrace b, c \rbrace = \lbrace a^2, a^3 \rbrace$ and $A_1 = \langle a \rangle$.
+
+  *Case 2: $A_1$ contains no $4$-cycle.* Then $a$, $b$, $c$ are three distinct elements of cycle type $2^2$, and $S_4$ has exactly three, so $A_1 = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$.
+
+  In both cases $A_1$ is a subgroup, so the table is coherent by [[grp.permutations.coherent-table-is-coset]].
+
+  (b) Take the Latin square with rows
+
+  $$1\,2\,3\,4\,5, \quad 2\,1\,4\,5\,3, \quad 3\,4\,5\,1\,2, \quad 4\,5\,2\,3\,1, \quad 5\,3\,1\,2\,4.$$
+
+  Each column contains each symbol once (the columns read $12345$, $21453$, $34521$, $45132$, $53214$). Since row $1$ is $1\,2\,3\,4\,5$, $\pi_{12}$ is row $2$ read as a permutation: $1 \mapsto 2$, $2 \mapsto 1$, $3 \mapsto 4$, $4 \mapsto 5$, $5 \mapsto 3$, that is $(1\,2)(3\,4\,5)$, of order $6$. If the table were coherent, $A_1$ would be a subgroup of order $5$ by the theorem, and by Lagrange's theorem its elements would have orders dividing $5$. So the table is not coherent.
+
+  In order $4$ the column condition forces coherence. This already fails at order $5$.
+source:
+  path: lessons/groups/permutations/07-cayley.md
+  first: 802
+  last: 836
+solves: x.grp.permutations.cayley.15
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]]: for part (b) the search for a witness starts in the
+    smallest order where the argument of part (a) has room to fail.'
+references:
+- grp.foundations.latin-square
+- grp.free.rows-closed-test
+- grp.permutations.coherent-table-is-coset
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]]: for part (b) the search for a witness starts in the smallest
+    order where the argument of part (a) has room to fail.'
+  related_uses:
+  - '[[grp.foundations.latin-square]], the related fact that every group table is a Latin square; [[grp.free.rows-closed-test]];
+    [[grp.permutations.coherent-table-is-coset]].'

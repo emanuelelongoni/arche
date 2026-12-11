@@ -1,0 +1,40 @@
+id: grp.abelian.product-of-cyclics-covers.proof-rearrange-factors
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **Proof that the product of the cyclic subgroups covers the group.**
+
+  *Idea.* In an abelian group the factors of any product can be put in any order, so powers of the same generator can always be gathered together.
+
+  *Part 1.* Let $P$ be the set of products $g_1^{k_1} \cdots g_n^{k_n}$ with $k_i \in \mathbb{Z}$. Taking all $k_i = 0$ gives $e \in P$, and taking $k_i = 1$ and the others $0$ gives $g_i \in P$. For two elements of $P$,
+
+  $$\big(g_1^{k_1} \cdots g_n^{k_n}\big)\big(g_1^{l_1} \cdots g_n^{l_n}\big) = g_1^{k_1 + l_1} \cdots g_n^{k_n + l_n},$$
+
+  because in an abelian group the $2n$ factors on the left may be reordered so that the two powers of each $g_i$ stand together, and $g_i^{k_i} g_i^{l_i} = g_i^{k_i + l_i}$. Likewise $(g_1^{k_1} \cdots g_n^{k_n})^{-1} = g_n^{-k_n} \cdots g_1^{-k_1} = g_1^{-k_1} \cdots g_n^{-k_n}$, the first step because the inverse of a product is the product of the inverses in reverse order, the second by reordering. So $P$ is a subgroup containing every $g_i$. Every subgroup containing $g_1, \dots, g_n$ contains their powers and the products of those powers, so it contains $P$. Hence $P$ is the smallest subgroup containing $g_1, \dots, g_n$, which is $\langle g_1, \dots, g_n \rangle$ ([[grp.foundations.generated-subgroup]]).
+
+  *Part 2.* In the direct product the operation is componentwise ([[grp.products.direct-product]]), so
+
+  $$\mu\big((x_1, \dots, x_n)(y_1, \dots, y_n)\big) = (x_1 y_1)(x_2 y_2) \cdots (x_n y_n) = (x_1 \cdots x_n)(y_1 \cdots y_n),$$
+
+  the second equality by reordering the factors. So $\mu$ is a homomorphism. An element of $\langle g_i \rangle$ is a power $g_i^{k_i}$, so the image of $\mu$ is the set $P$ of part 1.
+
+  *Part 3.* The map $\mathbb{Z} \to \langle g_i \rangle$, $k \mapsto g_i^k$, is a homomorphism by the power law $g_i^{k + l} = g_i^k g_i^l$, so the map $\mathbb{Z}^n \to \langle g_1 \rangle \times \cdots \times \langle g_n \rangle$ that applies it in each coordinate is a homomorphism onto the product. Its composite with $\mu$ is $\varphi$, so $\varphi$ is a homomorphism with the same image as $\mu$. $\blacksquare$
+source:
+  path: lessons/groups/abelian/02-generators.md
+  first: 131
+  last: 152
+cited_uses:
+- atom: grp.foundations.generated-subgroup
+  citation: '[[grp.foundations.generated-subgroup]], [[grp.products.direct-product]].'
+- atom: grp.products.direct-product
+  citation: '[[grp.foundations.generated-subgroup]], [[grp.products.direct-product]].'
+legacy_target: grp.abelian.product-of-cyclics-covers
+references:
+- grp.foundations.generated-subgroup
+- grp.products.direct-product
+annotations:
+  uses_note:
+  - '[[grp.foundations.generated-subgroup]], [[grp.products.direct-product]].'
+  packaging:
+  - Direct.

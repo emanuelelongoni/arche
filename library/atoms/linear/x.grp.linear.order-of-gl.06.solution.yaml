@@ -1,0 +1,36 @@
+id: x.grp.linear.order-of-gl.06.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **Answer.** (a) $1$, $(q + 1)(q^2 - 1)$ and $(q^2 - 1)(q^2 - q)$. (b) $1$, $49$, $294$ and $168$.
+
+  *A general count.* Let $0 \le r \le n$. Sort the $n \times n$ matrices of rank $r$ by their column space $W$, a subspace of dimension $r$; there are $\binom{n}{r}_q$ choices of $W$ ([[grp.linear.counting-subspaces]]). Fix $W$ and an ordered basis $w_1, \dots, w_r$ of it. A matrix $M$ with column space inside $W$ has each column a combination of $w_1, \dots, w_r$, so $M = [w_1 \cdots w_r]\, C$ for exactly one $r \times n$ matrix $C$ (the coefficients), and the column space of $M$ is all of $W$ exactly when the linear map $C : \mathbb{F}_q^n \to \mathbb{F}_q^r$ is onto, that is, when $C$ has rank $r$. An $r \times n$ matrix has rank $r$ exactly when its $r$ rows are linearly independent (row rank equals column rank), and by [[grp.linear.count-independent-tuples]] there are $N_q(n, r) = \prod_{i=0}^{r-1} (q^n - q^i)$ such lists of rows. So
+
+  $$\#\lbrace M : \mathrm{rank}\, M = r \rbrace = \binom{n}{r}_q \prod_{i=0}^{r-1} (q^n - q^i) .$$
+
+  (a) $n = 2$: rank $0$ is only the zero matrix; rank $1$ gives $(q + 1)(q^2 - 1)$, since there are $q + 1$ lines; rank $2$ gives $(q^2 - 1)(q^2 - q) = |GL_2(\mathbb{F}_q)|$. Check: $1 + (q^2 - 1)(q + 1) + (q^2 - 1)(q^2 - q) = 1 + (q^2 - 1)(q^2 + 1) = q^4$. So $q^3 + q^2 - q$ matrices are singular.
+
+  (b) $n = 3$, $q = 2$: rank $1$: $7 \cdot 7 = 49$; rank $2$: $7 \cdot (8 - 1)(8 - 2) = 294$; rank $3$: $168$. Check: $1 + 49 + 294 + 168 = 512 = 2^9$. So $344$ of the $512$ matrices are singular.
+source:
+  path: lessons/groups/linear/02-order-of-gl.md
+  first: 559
+  last: 581
+solves: x.grp.linear.order-of-gl.06
+techniques:
+- atom: tech.count-by-successive-choices
+  citation: '[[tech.count-by-successive-choices]].'
+references:
+- grp.actions.orbit-stabiliser
+- grp.linear.count-independent-tuples
+- grp.linear.counting-subspaces
+- grp.linear.order-of-gl
+- tech.count-by-successive-choices
+annotations:
+  technique_note:
+  - '[[tech.count-by-successive-choices]].'
+  related_uses:
+  - The case $r = n$ is [[grp.linear.order-of-gl]]. Exercise 5 is the wrong way to count the singular
+    $2 \times 2$ matrices. The matrices of rank $r$ form a single orbit of $GL_n \times GL_n$ acting by
+    $(g, h) \cdot M = g M h^{-1}$, which is the method of [[grp.actions.orbit-stabiliser]] applied to
+    rank.

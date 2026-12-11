@@ -1,0 +1,65 @@
+id: grp.actions.cauchy.proof-rotate-tuples-with-product-e
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof A of Cauchy's theorem: rotate the $p$-tuples with product $e$.**
+
+  *Idea.* Build a set on which a group of order $p$ acts, chosen so that the fixed points are exactly the solutions of $x^p = e$. The set has a multiple of $p$ elements, so the number of fixed points is a multiple of $p$ too, and the identity cannot be the only solution.
+
+  Let
+
+  $$X = \lbrace (x_1, x_2, \dots, x_p) \in G^p : x_1 x_2 \cdots x_p = e \rbrace ,$$
+
+  the set of $p$-tuples of elements of $G$ whose product, taken in order, is $e$.
+
+  *The size of $X$.* Given any $x_1, \dots, x_{p-1} \in G$ there is exactly one $x_p \in G$ with $x_1 \cdots x_{p-1} x_p = e$, namely $x_p = (x_1 \cdots x_{p-1})^{-1}$. So forgetting the last entry is a bijection from $X$ to $G^{p-1}$, and $|X| = |G|^{p-1}$. Since $p$ divides $|G|$ and $p - 1 \ge 1$, $p$ divides $|X|$.
+
+  *The rotation keeps $X$.* Let $\rho(x_1, x_2, \dots, x_p) = (x_2, \dots, x_p, x_1)$. If $x_1 x_2 \cdots x_p = e$, then
+
+  $$x_2 \cdots x_p x_1 = x_1^{-1} (x_1 x_2 \cdots x_p) x_1 = x_1^{-1} e \, x_1 = e ,$$
+
+  where the first equality inserts $x_1^{-1} x_1 = e$ at the front and uses associativity. So $\rho$ maps $X$ to $X$. Applying $\rho$ $p$ times moves every entry once round the tuple and back to its place, so $\rho^p$ is the identity map of $X$.
+
+  *An action of a group of order $p$.* Let $C_p = \langle c \rangle$ be a cyclic group of order $p$, and put $c^k \cdot t = \rho^k(t)$ for $t \in X$. This is well defined: if $c^k = c^l$ then $p$ divides $k - l$, and $\rho^p$ is the identity, so $\rho^k = \rho^l$. It is an action ([[grp.actions.action]]): $c^0 \cdot t = t$, and $c^k \cdot (c^l \cdot t) = \rho^k(\rho^l(t)) = \rho^{k+l}(t) = (c^k c^l) \cdot t$.
+
+  *The fixed points.* A tuple fixed by every element of $C_p$ is fixed by $c$, so $(x_2, \dots, x_p, x_1) = (x_1, x_2, \dots, x_p)$. Comparing entries gives $x_1 = x_2$, $x_2 = x_3$, ..., $x_{p-1} = x_p$, so the tuple is $(a, a, \dots, a)$ for some $a \in G$, and it lies in $X$ exactly when $a^p = e$. Conversely every such constant tuple is fixed by $\rho$, hence by every power of $\rho$. So
+
+  $$\operatorname{Fix}_{C_p}(X) = \lbrace (a, a, \dots, a) : a \in G,\ a^p = e \rbrace ,$$
+
+  which is in bijection with the set of solutions of $a^p = e$ in $G$.
+
+  *The count.* $C_p$ has order $p = p^1$, so by [[grp.actions.fixed-point-congruence]] every orbit has size $1$ or $p$, and $|\operatorname{Fix}_{C_p}(X)| \equiv |X| \equiv 0 \pmod p$. The tuple $(e, e, \dots, e)$ is fixed, so the number of fixed tuples is a positive multiple of $p$, hence at least $p \ge 2$. So there is a fixed tuple $(a, \dots, a)$ with $a \ne e$ and $a^p = e$. The order of $a$ divides $p$ and is not $1$, so it is $p$, and $\langle a \rangle$ is a subgroup of order $p$. $\blacksquare$
+source:
+  path: lessons/groups/actions/09-cauchy.md
+  first: 190
+  last: 221
+cited_uses:
+- atom: grp.actions.action
+  citation: '[[grp.actions.action]], [[grp.actions.fixed-points]], [[grp.actions.fixed-point-congruence]],
+    [[grp.foundations.order-of-element]].'
+- atom: grp.actions.fixed-point-congruence
+  citation: '[[grp.actions.action]], [[grp.actions.fixed-points]], [[grp.actions.fixed-point-congruence]],
+    [[grp.foundations.order-of-element]].'
+- atom: grp.actions.fixed-points
+  citation: '[[grp.actions.action]], [[grp.actions.fixed-points]], [[grp.actions.fixed-point-congruence]],
+    [[grp.foundations.order-of-element]].'
+- atom: grp.foundations.order-of-element
+  citation: '[[grp.actions.action]], [[grp.actions.fixed-points]], [[grp.actions.fixed-point-congruence]],
+    [[grp.foundations.order-of-element]].'
+legacy_target: grp.actions.cauchy
+references:
+- grp.actions.action
+- grp.actions.fixed-point-congruence
+- grp.actions.fixed-points
+- grp.foundations.order-of-element
+annotations:
+  uses_note:
+  - '[[grp.actions.action]], [[grp.actions.fixed-points]], [[grp.actions.fixed-point-congruence]], [[grp.foundations.order-of-element]].'
+  packaging:
+  - 'Direct: a count modulo $p$.'
+relations:
+- relation: uses
+  target: grp.actions.fixed-point-congruence
+  reason: A group of order p rotates the p-tuples with product e; the number of fixed tuples is congruent
+    to |G|^(p-1), hence to 0, modulo p.

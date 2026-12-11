@@ -1,0 +1,23 @@
+id: grp.order.false-unique-maximal-is-greatest.witness
+kind: witness
+cluster: order
+status: draft
+body: |-
+  Let $P = \mathbb{Z} \cup \lbrace \omega \rbrace$, where $\omega$ is a new element, ordered by the usual order on $\mathbb{Z}$ and with $\omega$ comparable only to itself. Then $\omega$ is maximal, since nothing else is comparable with it; no integer is maximal, since $n < n + 1$. So $\omega$ is the only maximal element, and it is not greatest, since $0 \not\le \omega$. The witness must be infinite, by the theorem.
+
+  Among groups: let $G = \mathbb{Q} \times C_2$, with $\mathbb{Q}$ under addition and $C_2 = \lbrace 0, 1 \rbrace$ written additively, and order its proper subgroups by inclusion. Let $M = \mathbb{Q} \times \lbrace 0 \rbrace$.
+
+  - $M$ is maximal. If $L$ is a subgroup strictly containing $M$, then $L$ contains some $(q, 1)$, and also $(q, 0) \in M$, so $L$ contains $(q, 1) - (q, 0) = (0, 1)$. Then $L$ contains $(q', 0) + (0, c) = (q', c)$ for every $q' \in \mathbb{Q}$ and $c \in C_2$, so $L = G$.
+  - $M$ is the only maximal subgroup. Let $L$ be a maximal subgroup. By the correspondence theorem ([[grp.homs.correspondence]]; $L$ is normal since $G$ is abelian), the quotient $G/L$ has no subgroup other than itself and the trivial one, and it is not trivial; so it is cyclic of prime order $p$ (Exercise 12 proves this). Every $q \in \mathbb{Q}$ is $p$ times $q/p$, so the coset of $(q, 0)$ is $p$ times the coset of $(q/p, 0)$, which is the identity of $G/L$ because $G/L$ has order $p$. So $(q, 0) \in L$ for every $q$, that is $M \subseteq L$, and $L = M$ because $M$ is maximal and $L$ is proper.
+  - $M$ is not greatest. The proper subgroup $\lbrace 0 \rbrace \times C_2 = \lbrace (0, 0), (0, 1) \rbrace$ does not lie in $M$.
+
+  *Where the argument fails.* The proof for finite posets finds, above any $x$, a maximal element, and that element must be the only one. Here, above $x = \lbrace 0 \rbrace \times C_2$, the proper subgroups are the sets $A \times C_2$ with $A$ a proper subgroup of $\mathbb{Q}$, and $\mathbb{Q}$ has no maximal subgroup ([[grp.order.abelian-maximal-subgroup-criterion]]), so the climb of Proof A never stops. The group $G$ is not finitely generated, so [[grp.order.maximal-subgroup-exists]] does not apply either.
+source:
+  path: lessons/groups/order/04-poset.md
+  first: 434
+  last: 448
+refutes: grp.order.false-unique-maximal-is-greatest
+references:
+- grp.homs.correspondence
+- grp.order.abelian-maximal-subgroup-criterion
+- grp.order.maximal-subgroup-exists

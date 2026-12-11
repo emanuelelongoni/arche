@@ -1,0 +1,49 @@
+id: x.grp.actions.actions.14.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  A faithful action of $C_n$ on $k$ points is the same as a permutation of $k$ points of order exactly $n$ (Exercise 1). The order of a permutation is the least common multiple of its cycle lengths ([[grp.permutations.order-from-cycle-type]]), so $\mu(n)$ is the least sum of positive integers whose least common multiple is $n$.
+
+  (a) Searching the ways to write small numbers as sums gives this table.
+
+  | $n$ | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
+  |---|---|---|---|---|---|---|---|---|---|---|---|
+  | $\mu(n)$ | 2 | 3 | 4 | 5 | 5 | 7 | 8 | 9 | 7 | 11 | 7 |
+
+  For example $\mu(6) = 2 + 3$, $\mu(10) = 2 + 5$ and $\mu(12) = 4 + 3$, while $\mu(8) = 8$ because a cycle length divisible by $8$ is needed.
+
+  (b) *Conjecture.* If $n = q_1 q_2 \cdots q_t$ with $q_1, \dots, q_t$ powers of distinct primes, then $\mu(n) = q_1 + q_2 + \dots + q_t$.
+
+  *Proof.* Disjoint cycles of lengths $q_1, \dots, q_t$ form a permutation of $q_1 + \dots + q_t$ points of order $\mathrm{lcm}(q_1, \dots, q_t) = n$, since the $q_i$ are pairwise coprime. So $\mu(n) \le q_1 + \dots + q_t$.
+
+  For the reverse inequality, let a permutation of $k$ points have order $n$ and cycle lengths $\ell_1, \dots, \ell_r$, so $\ell_1 + \dots + \ell_r = k$ and $\mathrm{lcm}(\ell_1, \dots, \ell_r) = n$. Let $q_i = p^a$. The power of $p$ in a least common multiple is the largest power of $p$ in any of the numbers, so $p^a$ divides some $\ell_j$. Assign each $q_i$ to one such cycle $j$. For a cycle $j$, let $Q_j$ be the set of prime powers assigned to it. They are pairwise coprime and each divides $\ell_j$, so their product divides $\ell_j$, and $\ell_j \ge \prod_{q \in Q_j} q$. For whole numbers $a, b \ge 2$, $ab - a - b = (a - 1)(b - 1) - 1 \ge 0$, so $ab \ge a + b$; by induction on the number of factors, a product of numbers each at least $2$ is at least their sum. So $\ell_j \ge \sum_{q \in Q_j} q$, which also holds when $Q_j$ is empty. Adding over the cycles,
+
+  $$k = \sum_j \ell_j \ge \sum_j \sum_{q \in Q_j} q = q_1 + \dots + q_t . \qquad \blacksquare$$
+
+  (c) $\mu(n) = n$ exactly when $n$ is a power of a prime. If $n$ is a prime power, the formula gives $n$. If $n$ has at least two distinct prime factors, write $n = q_1 m$ with $m = q_2 \cdots q_t$. Both $q_1$ and $m$ are at least $2$, and they are coprime, so they are not both $2$; hence $(q_1 - 1)(m - 1) \ge 2$ and $q_1 m - q_1 - m = (q_1 - 1)(m - 1) - 1 \ge 1$. Also $m \ge q_2 + \dots + q_t$, as in (b). So $\mu(n) = q_1 + q_2 + \dots + q_t \le q_1 + m < q_1 m = n$.
+
+  *What else a reader might find.* The function $\mu$ is far from increasing: $\mu(11) = 11$ but $\mu(12) = 7$. A cyclic group of order $n$ always acts faithfully on $n$ points, by left multiplication on itself, and (c) says that this is the most economical faithful action only for prime powers. For non-cyclic groups the question is harder, as $Q_8$ in Exercise 8 shows.
+source:
+  path: lessons/groups/actions/01-actions.md
+  first: 623
+  last: 660
+solves: x.grp.actions.actions.14
+techniques:
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.tabulate-and-guess]].'
+references:
+- grp.permutations.order-from-cycle-type
+- tech.compute-order-as-lcm
+- tech.tabulate-and-guess
+- x.grp.actions.orbit-stabiliser.16
+annotations:
+  technique_note:
+  - '[[tech.tabulate-and-guess]].'
+  related_uses:
+  - The least common multiple of cycle lengths is also the tool for the largest order of an element of
+    $S_n$, and the order of a product of two commuting elements whose cyclic subgroups meet only in $e$,
+    such as two disjoint cycles or two elements of coprime orders, is the least common multiple of their
+    orders ([[tech.compute-order-as-lcm]]); without that condition it can be smaller, as for $g$ and $g^{-1}$.
+    Tabulating small cases before a conjecture is also the method of [[x.grp.actions.orbit-stabiliser.16]],
+    on groups with few conjugacy classes.

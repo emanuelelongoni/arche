@@ -1,0 +1,44 @@
+id: grp.free.mobius-action-on-irrationals.proof-read-the-map-off-a-column
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof of the lemma on the action on irrational numbers.**
+
+  *Idea.* $M \ast z$ is the ratio of the two coordinates of the vector $M (z, 1)$. Multiplying a vector by a non-zero number does not change that ratio, and matrix multiplication is associative.
+
+  Let $M = \begin{pmatrix} p & q \\ r & s \end{pmatrix} \in SL_2(\mathbb{Z})$ and $z \in \Omega$.
+
+  *Statement 1.* If $rz + s = 0$ with $r \ne 0$, then $z = -s/r$ is rational; with $r = 0$ it forces $s = 0$, and then $\det M = ps - qr = 0$. Both are impossible, so $rz + s \ne 0$. Suppose $M \ast z = c$ is rational. Then $pz + q = c(rz + s)$, so $(p - cr) z = cs - q$. As $z$ is irrational and $p - cr$, $cs - q$ are rational, this forces $p - cr = 0$ and $cs - q = 0$. Then $\det M = ps - qr = (cr)s - (cs)r = 0$, a contradiction. So $M \ast z$ is irrational.
+
+  *Statement 2.* By the definition,
+
+  $$M \begin{pmatrix} z \\ 1 \end{pmatrix} = \begin{pmatrix} pz + q \\ rz + s \end{pmatrix} = (rz + s) \begin{pmatrix} M \ast z \\ 1 \end{pmatrix}, \qquad rz + s \ne 0. \qquad (\dagger)$$
+
+  So $M \ast z$ is the one number $c$ such that $M(z, 1)$ is a non-zero multiple of $(c, 1)$. From the definition, $I \ast z = z$. Let $N \in SL_2(\mathbb{Z})$. By $(\dagger)$ for $N$ and $z$, then for $M$ and the irrational number $N \ast z$,
+
+  $$(MN) \begin{pmatrix} z \\ 1 \end{pmatrix} = M \left( N \begin{pmatrix} z \\ 1 \end{pmatrix} \right) = \lambda\, M \begin{pmatrix} N \ast z \\ 1 \end{pmatrix} = \lambda \mu \begin{pmatrix} M \ast (N \ast z) \\ 1 \end{pmatrix}$$
+
+  with non-zero numbers $\lambda, \mu$. So $(MN)(z, 1)$ is a non-zero multiple of $(M \ast (N \ast z), 1)$, and therefore $(MN) \ast z = M \ast (N \ast z)$.
+
+  *Statement 3.* $(-M) \ast z = \dfrac{-pz - q}{-rz - s} = M \ast z$. So $M \ast z$ depends only on the coset $\overline{M} = \lbrace M, -M \rbrace$, and $\overline{M} \cdot z = M \ast z$ is well defined. It is an action: $\overline{I} \cdot z = z$, and $(\overline{M}\, \overline{N}) \cdot z = \overline{MN} \cdot z = (MN) \ast z = M \ast (N \ast z) = \overline{M} \cdot (\overline{N} \cdot z)$.
+
+  *Statement 4.* From the entries: $S \ast z = \dfrac{0 \cdot z - 1}{z + 0} = -\dfrac1z$; $U \ast z = \dfrac{-1}{z + 1}$; $U^2 = \begin{pmatrix} -1 & -1 \\ 1 & 0 \end{pmatrix}$, so $U^2 \ast z = \dfrac{-z - 1}{z} = -1 - \dfrac1z$; and $T \ast z = \dfrac{z + 1}{1} = z + 1$. $\blacksquare$
+source:
+  path: lessons/groups/free/12-ping-pong.md
+  first: 376
+  last: 401
+cited_uses:
+- atom: grp.actions.action
+  citation: '[[grp.actions.action]], [[grp.cosets.quotient-group]].'
+- atom: grp.cosets.quotient-group
+  citation: '[[grp.actions.action]], [[grp.cosets.quotient-group]].'
+legacy_target: grp.free.mobius-action-on-irrationals
+references:
+- grp.actions.action
+- grp.cosets.quotient-group
+annotations:
+  uses_note:
+  - '[[grp.actions.action]], [[grp.cosets.quotient-group]].'
+  packaging:
+  - Direct.

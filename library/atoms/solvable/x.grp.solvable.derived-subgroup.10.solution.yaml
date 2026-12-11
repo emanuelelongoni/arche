@@ -1,0 +1,36 @@
+id: x.grp.solvable.derived-subgroup.10.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  Since $A_n' \le A_n$, it is enough to show that every $3$-cycle lies in $A_n'$, because the $3$-cycles generate $A_n$ ([[grp.permutations.an-generated-by-3-cycles]]). Let $(a\,b\,c)$ be a $3$-cycle. As $n \ge 5$, there are two further points $d$ and $f$ (the letter $e$ is kept for the identity), all five distinct. Both $(a\,b\,d)$ and $(a\,c\,f)$ are $3$-cycles, so they lie in $A_n$, and
+
+  $$[(a\,b\,d), (a\,c\,f)] = (a\,b\,c) .$$
+
+  To check it, follow each point through $(a\,b\,d)(a\,c\,f)(a\,d\,b)(a\,f\,c)$ from right to left: $a \mapsto f \mapsto f \mapsto a \mapsto b$; $b \mapsto b \mapsto a \mapsto c \mapsto c$; $c \mapsto a \mapsto d \mapsto d \mapsto a$; $d \mapsto d \mapsto b \mapsto b \mapsto d$; $f \mapsto c \mapsto c \mapsto f \mapsto f$; other points are fixed. So $(a\,b\,c) \in A_n'$, and $A_n' = A_n$. $\blacksquare$
+
+  For $n = 3$, $A_3$ is abelian and $A_3' = \lbrace e \rbrace$; for $n = 4$, $A_4' = V_4$ ([[grp.solvable.eg-derived-subgroup-of-symmetric-groups]]). The argument needs five distinct points to write a $3$-cycle as a commutator of two even permutations, and for $n \le 4$ it cannot be done: the $3$-cycles are not in $A_n'$.
+source:
+  path: lessons/groups/solvable/02-derived-subgroup.md
+  first: 586
+  last: 605
+solves: x.grp.solvable.derived-subgroup.10
+techniques:
+- atom: tech.write-generators-as-commutators
+  citation: '[[tech.write-generators-as-commutators]].'
+references:
+- grp.permutations.an-generated-by-3-cycles
+- grp.permutations.an-simple
+- grp.solvable.eg-derived-subgroup-of-symmetric-groups
+- grp.solvable.perfect-group
+- grp.solvable.sn-not-solvable
+- tech.write-generators-as-commutators
+annotations:
+  technique_note:
+  - '[[tech.write-generators-as-commutators]].'
+  related_uses:
+  - 'Another proof: $A_n$ is simple for $n \ge 5$ ([[grp.permutations.an-simple]]) and not abelian, so
+    it is perfect, as for any non-abelian simple group ([[grp.solvable.perfect-group]]). The proof given
+    here does not need simplicity, and is the first step of one proof that $S_n$ is not solvable for $n
+    \ge 5$ ([[grp.solvable.sn-not-solvable]]). The same move, with transvections in place of $3$-cycles,
+    is Exercise 12.'

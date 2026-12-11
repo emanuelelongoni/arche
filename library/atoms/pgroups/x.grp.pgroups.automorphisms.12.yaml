@@ -1,0 +1,23 @@
+id: x.grp.pgroups.automorphisms.12
+kind: problem
+cluster: pgroups
+status: draft
+body: |-
+  Let $G$ be a group, $z$ an element of the centre of $G$ with $z^p = e$, and $\lambda \colon G \to \mathbb{Z}/p$ a homomorphism with $\lambda(z) = 0$. Put $\sigma(g) = g z^{\lambda(g)}$. Here is a proof that $\sigma^p$ is the identity map, with one step left out.
+
+  1. $\sigma$ is a homomorphism: $\sigma(gh) = gh z^{\lambda(g) + \lambda(h)} = g z^{\lambda(g)} h z^{\lambda(h)}$, because $z$ is central.
+  2. (missing)
+  3. Hence, by induction on $k \ge 1$, $\sigma^k(g) = g z^{k\lambda(g)}$ for every $g \in G$.
+  4. So $\sigma^p(g) = g (z^p)^{\lambda(g)} = g$.
+
+  (a) Supply step 2, and show how step 3 follows from it.
+  (b) Show by an example that the conclusion can fail when $\lambda(z) \ne 0$.
+source:
+  path: lessons/groups/pgroups/14-automorphisms.md
+  first: 920
+  last: 949
+task:
+  level: 2
+  marking: judged
+  form: fill-step
+references: []

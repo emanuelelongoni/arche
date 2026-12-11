@@ -1,0 +1,34 @@
+id: grp.solvable.solvable-equivalent-definitions.proof-derived-series-descends-fastest
+kind: proof
+cluster: solvable
+status: draft
+body: |-
+  **Proof that (a), (b) and (b$'$) are equivalent, and the statement on length.**
+
+  *Idea.* The derived series is itself a normal series with abelian factors, and by the previous theorem it lies below every abelian series.
+
+  *(a) implies (b$'$).* Suppose $G^{(n)} = 1$. Consider $G = G^{(0)} \ge G^{(1)} \ge \dots \ge G^{(n)} = 1$. Each term is normal in $G$, by Part 3 of [[grp.solvable.derived-series-functorial]]. Each factor $G^{(i)}/G^{(i+1)} = G^{(i)}/\big(G^{(i)}\big)'$ is abelian: the commutator of two cosets $aG^{(i+1)}$ and $bG^{(i+1)}$ is $[a,b]G^{(i+1)}$, and $[a,b] \in \big(G^{(i)}\big)' = G^{(i+1)}$ for $a, b \in G^{(i)}$.
+
+  *(b$'$) implies (b).* If $G_{i+1}$ is normal in $G$, it is normal in every subgroup of $G$ that contains it, in particular in $G_i$. So a normal series with abelian factors is an abelian series.
+
+  *(b) implies (a).* Let $G = G_0 \ge \dots \ge G_n = 1$ be an abelian series. By [[grp.solvable.derived-series-descends-fastest]], $G^{(n)} \le G_n = 1$.
+
+  *Length.* The last paragraph shows that an abelian series of length $n$ forces $G^{(n)} = 1$, so the derived length is at most the length of every abelian series. If $d$ is the derived length, the derived series stopped at $G^{(d)} = 1$ is a normal series with abelian factors of length $d$, by the first paragraph. So $d$ is the least length. $\blacksquare$
+source:
+  path: lessons/groups/solvable/03-derived-series.md
+  first: 242
+  last: 257
+cited_uses:
+- atom: grp.solvable.derived-series-descends-fastest
+  citation: '[[grp.solvable.derived-series-functorial]], [[grp.solvable.derived-series-descends-fastest]].'
+- atom: grp.solvable.derived-series-functorial
+  citation: '[[grp.solvable.derived-series-functorial]], [[grp.solvable.derived-series-descends-fastest]].'
+legacy_target: grp.solvable.solvable-equivalent-definitions
+references:
+- grp.solvable.derived-series-descends-fastest
+- grp.solvable.derived-series-functorial
+annotations:
+  uses_note:
+  - '[[grp.solvable.derived-series-functorial]], [[grp.solvable.derived-series-descends-fastest]].'
+  packaging:
+  - A cycle of implications.

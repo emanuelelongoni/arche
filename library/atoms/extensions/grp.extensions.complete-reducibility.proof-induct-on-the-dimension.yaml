@@ -1,0 +1,25 @@
+id: grp.extensions.complete-reducibility.proof-induct-on-the-dimension
+kind: proof
+cluster: extensions
+status: draft
+body: |-
+  **Proof of complete reducibility.**
+
+  *Idea.* Split off an invariant subspace with Maschke's theorem and repeat; the dimension goes down, so the process stops.
+
+  Strong induction on $n = \dim V$. If $n = 0$, $V$ is the sum of no subspaces. Let $n \ge 1$ and suppose the statement holds for all representations of $G$ over $F$ of dimension less than $n$. If $V$ is irreducible, take $k = 1$ and $U_1 = V$. Otherwise $V \ne 0$ is reducible, so there is an invariant subspace $W$ with $0 \ne W \ne V$. By [[grp.extensions.maschke]] there is an invariant subspace $U$ with $V = W \oplus U$. Then $\dim W < n$, and $\dim U = n - \dim W < n$ because $W \ne 0$. The subrepresentations $W$ and $U$ are representations of the same group over the same field, so by the induction hypothesis $W = U_1 \oplus \dots \oplus U_j$ and $U = U_{j+1} \oplus \dots \oplus U_k$ with each $U_i$ an irreducible invariant subspace of $W$ or of $U$. A subspace of $W$ that is invariant under the action on $W$ is an invariant subspace of $V$, and it is irreducible as a subrepresentation of $V$ exactly when it is so as a subrepresentation of $W$, since in both cases the condition is about its own subspaces; likewise for $U$. So $V = U_1 \oplus \dots \oplus U_k$ is the decomposition wanted. $\blacksquare$
+source:
+  path: lessons/groups/extensions/10-representations-and-maschke.md
+  first: 273
+  last: 282
+cited_uses:
+- atom: grp.extensions.maschke
+  citation: '[[grp.extensions.maschke]].'
+legacy_target: grp.extensions.complete-reducibility
+references:
+- grp.extensions.maschke
+annotations:
+  uses_note:
+  - '[[grp.extensions.maschke]].'
+  packaging:
+  - Strong induction on the dimension.

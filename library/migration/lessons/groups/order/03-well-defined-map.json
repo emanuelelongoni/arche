@@ -1,0 +1,214 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.order.well-defined-map",
+    "title": "Maps on classes, well-definedness and the quotient set",
+    "cluster": "grp.order",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.order.binary-relation",
+        "reason": "Proof A of the theorem on maps on classes builds the graph of the induced map as a relation and uses that a map is a relation that is total and single-valued."
+      },
+      {
+        "id": "grp.order.equivalence-and-partition",
+        "reason": "The quotient set is defined as the set of classes, which partition the set; the canonical factorisation reads the domain as the disjoint union of the classes of the kernel."
+      },
+      {
+        "id": "grp.order.classes-equal-or-disjoint",
+        "reason": "Every proof turns an equality of classes [x] = [y] into the relation x ~ y and back."
+      },
+      {
+        "id": "grp.order.kernel-of-a-map",
+        "reason": "The theorem on maps on classes says when the induced map is injective in terms of the kernel of f, the relation f(x) = f(y), and the canonical factorisation divides by that relation."
+      },
+      {
+        "id": "grp.order.one-sided-inverses",
+        "reason": "Proof B of the theorem on maps on classes uses that a surjection has a right inverse, and the definition of a transversal uses right inverses of the projection."
+      },
+      {
+        "id": "grp.order.equivalence-from-subset",
+        "reason": "Proof A of the theorem on congruences on a group, and the solution of Exercise 13, use that 'x^{-1} y lies in N' is an equivalence relation exactly when N is a subgroup."
+      },
+      {
+        "id": "grp.order.counting-by-classes",
+        "reason": "The canonical factorisation and the solution of Exercise 3 add up the sizes of the fibres of a map on a finite set."
+      },
+      {
+        "id": "grp.foundations.group",
+        "reason": "The theorems on operations and on congruences are about groups; their proofs multiply by inverses."
+      },
+      {
+        "id": "grp.cosets.coset",
+        "reason": "The pair, the false statements and Exercises 7, 11 and 12 work with left and right cosets and with the criterion gH = g'H iff g^{-1} g' lies in H."
+      },
+      {
+        "id": "grp.cosets.normal-subgroup",
+        "reason": "The theorem on congruences on a group identifies congruences with normal subgroups, and Proof B uses gN = Ng."
+      },
+      {
+        "id": "grp.cosets.index-multiplicative",
+        "reason": "The solution of Exercise 14(b) writes the index of the intersection of H and K in G as the index of H in G times the index of the intersection in H, to see that the index of H, and likewise that of K, divides it."
+      },
+      {
+        "id": "grp.homs.homomorphism",
+        "reason": "The theorem on maps between quotients is stated for homomorphisms, and the solutions of Exercises 3, 6, 9 and 14 use that a homomorphism carries products to products and multiples to multiples."
+      }
+    ],
+    "techniques": [
+      "tech.check-well-definedness",
+      "tech.factor-through-the-quotient",
+      "tech.fibres-are-cosets",
+      "tech.turn-coset-equality-into-membership",
+      "tech.bound-the-index-of-an-intersection",
+      "tech.count-by-successive-choices",
+      "tech.take-least-exponent-and-divide"
+    ],
+    "connections": [
+      {
+        "from": "grp.cosets.coset-multiplication-well-defined",
+        "rel": "specialises",
+        "to": "grp.order.well-defined-operation",
+        "reason": "Multiplication of the cosets of a normal subgroup N is the operation induced on the quotient set by 'x^{-1} y lies in N', whose compatibility on each side is checked with gN = Ng."
+      },
+      {
+        "from": "grp.homs.quotient-universal-property",
+        "rel": "specialises",
+        "to": "grp.order.well-defined-map",
+        "reason": "A homomorphism out of G that is trivial on N is constant on the cosets of N, so the theorem gives the induced map on G/N; the extra step is that the induced map is again a homomorphism."
+      },
+      {
+        "from": "grp.homs.first-isomorphism",
+        "rel": "specialises",
+        "to": "grp.order.canonical-factorisation",
+        "reason": "For a homomorphism f the classes of the kernel relation are the cosets of the kernel subgroup, so the middle bijection of the canonical factorisation is a bijection from G/ker f onto the image, and it is an isomorphism because it is induced from a homomorphism."
+      },
+      {
+        "from": "grp.actions.orbit-stabiliser",
+        "rel": "uses",
+        "to": "grp.order.well-defined-map",
+        "reason": "The bijection gG_x -> g.x is the map induced on the left cosets of G_x by g -> g.x; it is well defined and injective because the kernel of g -> g.x is exactly 'same left coset of G_x'."
+      },
+      {
+        "from": "grp.homs.third-isomorphism",
+        "rel": "uses",
+        "to": "grp.order.map-between-quotients",
+        "reason": "For normal subgroups N <= M of G the identity of G induces the surjective homomorphism G/N -> G/M, whose kernel is M/N; Exercise 14 does this."
+      },
+      {
+        "from": "grp.order.congruence-on-group",
+        "rel": "contrasts-with",
+        "to": "grp.order.false-class-of-identity-is-subgroup",
+        "reason": "For an arbitrary equivalence relation on a group the class of the identity need not be a subgroup; compatibility with the multiplication is exactly what makes it a normal subgroup."
+      },
+      {
+        "from": "grp.order.false-left-coset-to-right-coset",
+        "rel": "same-idea-as",
+        "to": "grp.cosets.false-gh-to-hg-well-defined",
+        "reason": "The two units state the same false statement with the same witness in S_3; this lesson adds the corrected rule gH -> Hg^{-1}."
+      },
+      {
+        "from": "grp.order.false-coset-product-any-subgroup",
+        "rel": "same-idea-as",
+        "to": "grp.cosets.false-quotient-by-any-subgroup",
+        "reason": "Both say that the cosets of a subgroup that is not normal cannot be multiplied by representatives; this lesson gives the witness (1 3)H = (1 2 3)H in S_3."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/well_defined_map.py"
+      ],
+      "attack": {
+        "date": "2026-12-05",
+        "objections": 22,
+        "open": 0,
+        "note": "two rounds: round 1 (2026-12-04) read the whole lesson and raised 17 (1 error, 3 gaps, 7 unclear, 6 nits), all fixed; round 2 (2026-12-05) read the 18 units changed in round 1, which include every unit with an error or gap, and the section on techniques, and raised 5 (1 unclear, 4 nits), all fixed; the round-2 changes have not been attacked again"
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 69,
+      "last": 75,
+      "text": "# Maps on classes, well-definedness and the quotient set\n\nThroughout, $\\sim$ is an equivalence relation on a set $X$, and $[x]$ is the class of $x \\in X$, the set of all $y \\in X$ with $x \\sim y$ ([[grp.order.equivalence-relation]]). Two classes are equal exactly when their elements are related, and otherwise they are disjoint ([[grp.order.classes-equal-or-disjoint]]). For an integer $n \\ge 1$, $[x]_n$ is the residue class of the integer $x$ modulo $n$ and $\\mathbb{Z}/n$ is the set of these classes. Permutations compose right to left.\n\n## Two cases first"
+    },
+    {
+      "first": 100,
+      "last": 101,
+      "text": "## Statements"
+    },
+    {
+      "first": 159,
+      "last": 160,
+      "text": "## Proofs"
+    },
+    {
+      "first": 337,
+      "last": 338,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 423,
+      "last": 424,
+      "text": "## Exercises"
+    },
+    {
+      "first": 993,
+      "last": 1066,
+      "text": "## Techniques in this lesson\n\n**[[tech.check-well-definedness]]: take two representatives of one class and show the outputs agree.** The move of the whole lesson. Used in Proof B of [[grp.order.well-defined-map]], in the examples on residues, cosets and conjugacy classes, and in Exercises 1, 2, 5, 6, 7, 8, 9, 10, 12, 17, 18 and 20. In Exercises 8 and 9 the move is the one that the flawed argument leaves out. Where else: the sign of a permutation ([[grp.permutations.sign]]); the transfer ([[grp.extensions.transfer]]); the rank of a free abelian group ([[grp.abelian.rank-well-defined]]).\n\n**[[tech.factor-through-the-quotient]]: define the map on $G$ and check that it is constant on the classes.** Used in Proof A of [[grp.order.canonical-factorisation]], in the proof of [[grp.order.map-between-quotients]], and in Exercises 6, 9, 14 and 15. Exercise 15 shows why the move is always available: the quotient set is characterised by it. Where else: [[grp.homs.quotient-universal-property]], [[grp.homs.first-isomorphism]], [[grp.homs.third-isomorphism]].\n\n**[[tech.fibres-are-cosets]]: for a homomorphism, each non-empty fibre is a coset of the kernel.** Used in the example on squares modulo $7$ and in Exercise 3, where it explains why the fibres of $x \\mapsto 2x$ have one size and those of $x \\mapsto x^2$ do not. Where else: [[grp.actions.orbit-stabiliser]], [[grp.cosets.product-formula]].\n\n**[[tech.turn-coset-equality-into-membership]]: rewrite $aH = bH$ as $a^{-1}b \\in H$.** Used in the proof of [[grp.order.map-between-quotients]], in Proof A of [[grp.order.congruence-on-group]], and in Exercises 7, 10, 12 and 13. Where else: [[grp.cosets.coset]], [[grp.cosets.quotient-group]], [[grp.actions.coset-action]].\n\n**[[tech.bound-the-index-of-an-intersection]]: send a coset of $H \\cap K$ to the pair of cosets containing it.** Used in Exercise 14. Where else: [[grp.cosets.poincare]], [[grp.cosets.index-of-intersection]].\n\n**[[tech.count-by-successive-choices]]: choose one piece at a time and multiply.** Used to count transversals, one element from each coset, in the example on $S_3$ and in Exercise 11. Where else: [[grp.linear.order-of-gl]].\n\n**[[tech.take-least-exponent-and-divide]]: take the least positive number with a property and divide by it.** Used in Exercise 19 for the period $p$ of a congruence on $\\mathbb{N}$. Where else: [[grp.foundations.subgroups-of-z]], [[grp.foundations.order-of-element]].\n\n**Two moves not in the registry**, both planned for this lesson and proposed for the registry (they are named here in plain text, since they have no registered id yet).\n\n- *Change one argument at a time* (proposed id `tech.change-one-argument-at-a-time`): to show that a function of several arguments respects a relation, change one argument and keep the others fixed, then join the steps by transitivity. Used in [[grp.order.well-defined-operation.proof-change-one-argument-at-a-time]] and in Exercise 4, and implicitly in Exercise 17(a), where $x^k \\sim x'^k$ is reached one factor at a time. Where else: the proof that congruence modulo $n$ respects addition, through $a' + b$; the proof that the limit of a product is the product of the limits, through $x y_n$.\n- *Define without choosing* (proposed id `tech.define-without-choosing`): define an object from the class itself, or define the map in the direction in which its input is a single element, so that no representative is chosen and nothing has to be checked. Used in [[grp.order.well-defined-map.proof-graph-is-single-valued]], in [[grp.order.canonical-factorisation.proof-send-each-value-to-its-fibre]], in [[grp.order.congruence-on-group.proof-set-product-of-cosets]], in the corrected rule $gH \\mapsto Hg^{-1}$ of [[grp.order.false-left-coset-to-right-coset]], and in Exercise 20. Where else: the sign of a permutation through inversions ([[grp.permutations.sign]]); the rank of a free abelian group through $A/2A$ ([[grp.abelian.rank-well-defined]]).\n\nExercises 4 and 16 use no registered technique; each says so in its solution, with what it uses in its place.\n\n## Connections\n\n- **What this lesson uses.** Equivalence relations, their classes and the partition they give ([[grp.order.equivalence-and-partition]]), the kernel of a map ([[grp.order.kernel-of-a-map]]), and right inverses of surjections ([[grp.order.one-sided-inverses]]). The group-theoretic statements use cosets and normal subgroups ([[grp.cosets.coset]], [[grp.cosets.normal-subgroup]]). Proof B of the theorem on maps on classes uses a transversal, and for an arbitrary set that is the axiom of choice ([[grp.order.choice-formulations]]); Proof A does not.\n- **What specialises it.** The theorem on maps on classes, read for a normal subgroup and a homomorphism trivial on it, is the universal property of a quotient group ([[grp.homs.quotient-universal-property]]). The canonical factorisation, read for a homomorphism, is the first isomorphism theorem ([[grp.homs.first-isomorphism]]): the classes of the kernel relation are the cosets of the kernel subgroup. Multiplication of the cosets of a normal subgroup ([[grp.cosets.coset-multiplication-well-defined]]) is the theorem on operations for the relation of [[grp.order.congruence-on-group]], and the map $G/N \\to G/M$ of Exercise 14 is the theorem on maps between quotients applied to the identity, which leads to [[grp.homs.third-isomorphism]].\n- **What uses it.** The orbit–stabiliser theorem ([[grp.actions.orbit-stabiliser]]) is the canonical factorisation of $g \\mapsto g \\cdot x$, whose kernel relation is \"same left coset of the stabiliser\". The partial order induced on the classes of a preorder ([[grp.order.preorder-quotient]]) is a relation that descends to a quotient set, checked in the same way. That every equivalence relation has a transversal is one of the forms of choice in [[grp.order.choice-formulations]].\n- **What it is easily confused with.** Well defined against injective ([[grp.order.false-well-defined-so-injective]]); compatible on one side against compatible on both ([[grp.order.false-one-sided-compatibility]]); the order of a coset against the order of a representative ([[grp.order.false-order-of-a-coset]]). The class of the identity of an arbitrary equivalence relation on a group need not be a subgroup ([[grp.order.false-class-of-identity-is-subgroup]]); compatibility is what makes it a normal subgroup.\n- **The same false statements elsewhere.** [[grp.order.false-left-coset-to-right-coset]] is [[grp.cosets.false-gh-to-hg-well-defined]] and [[grp.order.false-coset-product-any-subgroup]] is [[grp.cosets.false-quotient-by-any-subgroup]], stated in the cluster on cosets; this lesson gives them as instances of a single criterion.\n- **Outside group theory.** Fractions (Exercise 2), residues as roots of unity and the circle as $\\mathbb{R}/\\mathbb{Z}$ (the example on roots of unity), and dimension and rank (Exercise 20) are the same construction. No further connection was looked for.\n\n## Check record\n\n**Attack, round 1.** The first attack, on 4 December 2026, by a second agent given only the text. It re-derived the proofs and solutions, recomputed the concrete claims with its own script, and raised 17 objections: 1 error, 3 gaps, 7 unclear, 6 nits. Every unit of the lesson was examined: the units named below, and all the others, which the attacker listed as examined and found sound. So every unit is marked `attacked`. The writer checked each objection's mathematics before acting on it, and accepted all 17. None is open and no unit is disputed.\n\n1. **[[grp.order.false-order-of-a-coset]]** (error). \"Where the argument fails\" said that the least $k \\ge 1$ with $g^k \\in H$ is defined for every $H$. It is not a function of the coset when $H$ is not normal: in $S_3$ with $H = \\lbrace e, (1\\,2) \\rbrace$, $(1\\,3)$ gives $2$ and $(1\\,2\\,3)$ gives $3$, and the two lie in one coset. Checked and confirmed. *Fixed:* the sentence now says the number is defined for normal $H$, and gives this witness for $H$ not normal. The script asserts the witness.\n2. **[[x.grp.order.well-defined-map.09]]** (gap). The example showed that the constructed $\\psi$ fails, not that no $\\psi$ exists. *Fixed:* the solution now shows that the zero map is the only homomorphism $\\mathbb{Z}/2 \\to \\mathbb{Z}$ and that it sends $1 + 2\\mathbb{Z}$ to $0$, which is $\\varphi(c)$ for no odd $c$.\n3. **[[grp.order.congruence-on-group.proof-set-product-of-cosets]]** (gap). Part 2 did not show that the class of $e$ is $N$, and the proof did not prove the bijection or the identification with $G/N$. *Fixed:* part 2 now ends with the class of $e$, and a closing paragraph proves the bijection and identifies the operation with the set product of cosets, the product of $G/N$.\n4. **[[x.grp.order.well-defined-map.19]]** (gap). Counting congruences by pairs $(i, p)$ in (c) needs different pairs to give different relations. *Fixed:* (b) now shows how $(i, p)$ is read off from $\\sim_{i,p}$, and that equality is none of them; (c) cites this. The script now asserts, on its truncation, that the sixteen relations with $i \\le 3$, $p \\le 4$ are distinct.\n5. **[[x.grp.order.well-defined-map.10]]** (unclear). The order A, E, D, C, G was also valid, because line D did not depend on line C. Checked and confirmed: D introduced $y^{-1}ny$ for itself. *Fixed:* D now begins \"The factor $y^{-1}ny$ in this product\", which refers to the product of C, so D must follow C and the order A, E, C, D, G is forced. The solution now gives the dependencies that force it.\n6. **[[grp.order.well-defined-map.proof-compose-with-a-section]]**, comparison paragraph (unclear). It said that Proof A generalises where Proof B does not, because a section need not be a homomorphism. That is misleading: $f \\circ s$ is $\\bar f$ for every section, and the one-line check that $\\bar f$ is a homomorphism is the same for both proofs. *Fixed:* the sentence is replaced by that check, with the remark that the section need not be a homomorphism and $\\bar f$ does not need it to be.\n7. **[[x.grp.order.well-defined-map.04]]**, Where else, and the proposed technique \"change one argument at a time\" in the section on techniques (unclear). The proof that a product of two normal subgroups is normal distributes conjugation and has no middle term. *Fixed:* in both places that instance is replaced by congruence modulo $n$ respecting addition, through $a' + b$. The instance in `proposals.yaml` is not affected (it does not list that proof).\n8. **[[x.grp.order.well-defined-map.01]]**, Where else (unclear). Reducing an exponent modulo an order is not the check that makes the sign well defined. *Fixed:* the clause now says that $(-1)^m$ depends only on $m$ modulo $2$, and that the independence of the parity from the factorisation is a separate check, in [[grp.permutations.sign]].\n9. **[[grp.order.eg-powers-of-two-mod-3]]** (unclear). $2^x$ for negative $x$ was not explained, and \"Exercise 1 asks when such a rule is a map\" overstated. *Fixed:* a parenthesis says that $2$ is a unit modulo $3$, so $2^x$ is read modulo $3$; the last sentence now says that Exercise 1(g) tests three more rules of this kind. The script asserts $2 \\cdot 2 \\equiv 1 \\pmod 3$.\n10. **[[x.grp.order.well-defined-map.14]]** and **[[x.grp.order.well-defined-map.13]]** (unclear). The statements cued the method: 14(a) gave the map $g(H \\cap K) \\mapsto (gH, gK)$, and 13(b) gave the answer \"namely the class of $e$\". *Fixed:* 14(a) now asks only for the bound on the index, and the map is introduced in the solution; 13(b) no longer names the subgroup.\n11. **Check record** (unclear). It said the script asserts the answers to Exercises 8, 9 and 10, whose rule-marked answers are a step and an order, which no script asserts; objection 5 shows the order was in fact not unique. *Fixed:* the script paragraph below now says that for Exercises 8, 9 and 10 the script checks the witnesses only. Those three exercises no longer carry the mark `script`, and the script prints \"witnesses only\" for them.\n12. **[[x.grp.order.well-defined-map.11]]** (nit). The closing argument that a subgroup left transversal is a right transversal counted cosets, which works only for finite index. *Fixed:* the argument now shows $G = TH = HT$ and that $T$ meets each right coset once, for any index.\n13. **[[x.grp.order.well-defined-map.12]]**, Where else (nit). Part (a) is a parallel confusion to [[grp.order.false-well-defined-so-injective]], not its opposite. *Fixed:* \"a companion to\".\n14. **[[x.grp.order.well-defined-map.04]]** (nit). \"Supply the missing expression\" for two blanks. *Fixed:* \"Fill in the two blanks\".\n15. **[[grp.order.eg-class-functions]]** (nit). The check of the conjugation formula left out the points not of the form $\\sigma(a_i)$. *Fixed:* the sentence now says both sides fix every other point.\n16. **[[grp.order.well-defined-operation]]** (nit). \"has inverses\" was listed as though it did not presuppose an identity. *Fixed:* the sentence now treats associativity and commutativity, then the identity, then inverses given that identity.\n17. **[[x.grp.order.well-defined-map.01]]**, **[[x.grp.order.well-defined-map.02]]**, **[[x.grp.order.well-defined-map.05]]**, **[[x.grp.order.well-defined-map.18]]** (nit). The witnesses asked for are not unique, so a rule cannot mark them as given. *Fixed:* each solution now has a line **Marking.** saying that the verdicts are fixed and any valid witness is accepted; Exercise 18 asks only for the verdicts, and its line says so.\n\n**Units whose text changed after round 1:** [[grp.order.well-defined-operation]], [[grp.order.well-defined-map.proof-compose-with-a-section]] (comparison paragraph), [[grp.order.congruence-on-group.proof-set-product-of-cosets]], [[grp.order.eg-class-functions]], [[grp.order.eg-powers-of-two-mod-3]], [[grp.order.false-order-of-a-coset]], [[x.grp.order.well-defined-map.01]], [[x.grp.order.well-defined-map.02]], [[x.grp.order.well-defined-map.04]], [[x.grp.order.well-defined-map.05]], [[x.grp.order.well-defined-map.09]], [[x.grp.order.well-defined-map.10]], [[x.grp.order.well-defined-map.11]], [[x.grp.order.well-defined-map.12]], [[x.grp.order.well-defined-map.13]], [[x.grp.order.well-defined-map.14]], [[x.grp.order.well-defined-map.18]], [[x.grp.order.well-defined-map.19]]; also the section on techniques and this record. This changed text was attacked in round 2.\n\n**Attack, round 2.** A second attack, on 5 December 2026, by an agent given only the text. It examined the 18 units changed after round 1, which include every unit that had an error or gap, and the section on techniques, relying on [[grp.order.map-between-quotients]] and [[grp.order.congruence-on-group.proof-class-of-the-identity]]. It re-derived the proofs and solutions and recomputed the concrete claims by brute force: the verdicts and witnesses of Exercises 1, 5 and 18; the coset lists in $D_4$ and its 16 transversals, of which 2 are subgroups; $|GL_2(\\mathbb{F}_3)| = 48$ and $|SL_2(\\mathbb{F}_3)| = 24$; the five conjugacy classes of $S_4$; and the products in $S_3$. It confirmed each fix of round 1 and found no error or gap. It raised 5 objections: 1 unclear, 4 nits. The writer checked each one and accepted all 5. None is open and no unit is disputed. Every unit it examined was already marked `attacked`.\n\n18. **[[x.grp.order.well-defined-map.09]]** (unclear). The solution said that $\\varphi(c_{CD}) = \\varphi(c_C c_D)$ \"holds only if $\\varphi$ takes the same value at any two elements of $CD$\". As written that is false: for particular cosets it can hold by chance ($C = D = 2\\mathbb{Z}$ gives $c_{CD} = 0 = c_C c_D$ with $\\varphi$ the identity). Checked and confirmed. *Fixed:* the solution now says that the equation may hold by chance for particular cosets, but holds for every choice of the elements $c_C$ only if $\\varphi$ is constant on every coset of $N$, that is $N \\subseteq \\ker \\varphi$, and proves this by taking $C = D = N$, where the equation reads $\\varphi(c_N) = \\varphi(c_N)^2$ with $c_N$ any element of $N$.\n19. **[[grp.order.congruence-on-group.proof-set-product-of-cosets]]** (nit). Part 2 began \"The classes of $\\sim_N$ are the left cosets of $N$\" without saying that $\\sim_N$ is an equivalence relation, and *Uses* omitted [[grp.order.well-defined-operation]], which the closing paragraph invokes. *Fixed:* part 2 now first says that $\\sim_N$ is an equivalence relation because $N$ is a subgroup ([[grp.order.equivalence-from-subset]]); both units are added to *Uses*.\n20. **[[grp.order.well-defined-map.proof-compose-with-a-section]]**, comparison paragraph (nit). \"For groups the two proofs give the same thing\" holds for any sets, and the hypotheses for the one-line homomorphism check left out $N \\subseteq \\ker f$, without which $\\bar f$ does not exist. Checked and confirmed. *Fixed:* the paragraph now says that $f \\circ s = \\bar f$ for any sets, by the uniqueness paragraph of Proof B, and that the one line applies when $f$ is a homomorphism constant on the cosets of $N$, that is $N \\subseteq \\ker f$.\n21. **[[x.grp.order.well-defined-map.14]]**, part (b) (nit). The solution used multiplicativity of the index without citing it or listing it among the assumptions. *Fixed:* (b) now cites [[grp.cosets.index-multiplicative]] and notes that $[G : H \\cap K]$ is finite by (a); that unit is added to `assumes` with a reason.\n22. **[[grp.order.eg-class-functions]]** (nit). The step from \"conjugating one cycle relabels its points\" to \"the cycle type is constant on each conjugacy class\" needed that conjugating a product of disjoint cycles gives the product of the conjugated cycles, still disjoint; Exercise 5(b) says so, the example did not. *Fixed:* the example now says it, with the reason: conjugation by $\\sigma$ respects products, and $\\sigma$, being injective, carries disjoint sets of points to disjoint sets.\n\n**Units whose text changed after round 2:** [[x.grp.order.well-defined-map.09]], [[grp.order.congruence-on-group.proof-set-product-of-cosets]], [[grp.order.well-defined-map.proof-compose-with-a-section]] (comparison paragraph), [[x.grp.order.well-defined-map.14]], [[grp.order.eg-class-functions]]; also the front matter (`assumes`) and this record. These changes have not been attacked again. None of them changes a concrete claim, so the script is unchanged.\n\n**Script.** `checks/well_defined_map.py` (plain Python, about six seconds) asserts every concrete claim of the units marked `script`: the pair (adding residues modulo $6$ for all representatives in a range, and the cosets and products in $S_3$); the examples on residues between moduli, on fractions, on the determinant on $GL_2(\\mathbb{F}_3)/SL_2(\\mathbb{F}_3)$ and cycle types on $S_4$, on orders in quotients, on squares modulo $7$ and the sign on $S_3$, on the transversals of $\\lbrace e, (1\\,2) \\rbrace$ in $S_3$, and on powers of $2$ modulo $3$; the witnesses of all six false statements, including a search of all group tables of orders $1$ to $5$, which are all commutative, the bijection $gH \\mapsto Hg^{-1}$ for every subgroup of $S_3$, $D_4$ and $S_4$, and the least exponents $2$ and $3$ in one coset of $\\lbrace e, (1\\,2) \\rbrace$; and the answers to Exercises 1, 3, 11, 12 and 17 (for 17, every $k$ from $-6$ to $12$ in $S_3$, the table, the homomorphism witnesses, and $S_3 \\times C_5$ for $k$ from $0$ to $30$).\n\nFor Exercises 8, 9 and 10 the script checks the witnesses and computations only: $[0]_3 = [3]_3$ with $[0]_6 \\ne [3]_6$; the choice $\\lbrace 0, 1 \\rbrace$ in $\\mathbb{Z}/2$ and its failure, and that $0$ is the only $u$ in a range with $u + u = 0$; and the products in $S_3$ that show line F false, with $y^{-1}ny \\in A_3$. Which step is flawed, and the order of the lines, are not script-checked; the attacker re-derived them.\n\nIt also asserts instances only, which do not earn the mark `script`: the theorem on congruences on a group for $S_3$ and $D_4$ (the script lists all $203$ and all $4140$ equivalence relations, and finds that the left compatible ones are exactly the six and ten relations \"same left coset of $H$\", and those compatible on both sides exactly the ones with $H$ normal; this is also Exercise 13 for those groups); the example on roots of unity for $n = 6$; Exercise 2 on fractions with small numerators and denominators; Exercise 5 on $S_4$ and the one matrix witness; Exercise 6 for $m, n \\le 15$, and the count of homomorphisms for $m, n \\le 6$ by brute force; Exercise 7 for every subgroup and every element of $S_3$, $D_4$ and $S_4$; Exercise 14 for every pair of subgroups of $S_4$; Exercise 18 on representatives up to $23$; and Exercise 19 for $i \\le 3$ and $p \\le 4$ on the numbers below $40$, which confirms the listed congruences and that the sixteen relations are distinct, but not that the list is complete.\n\nNo unit has been read by a mathematician."
+    }
+  ],
+  "units": [
+    "grp.order.pair-residues-and-transposition-cosets",
+    "grp.order.quotient-set",
+    "grp.order.well-defined-map",
+    "grp.order.canonical-factorisation",
+    "grp.order.well-defined-operation",
+    "grp.order.congruence-on-group",
+    "grp.order.map-between-quotients",
+    "grp.order.transversal",
+    "grp.order.well-defined-map.proof-graph-is-single-valued",
+    "grp.order.well-defined-map.proof-compose-with-a-section",
+    "grp.order.canonical-factorisation.proof-quotient-by-the-kernel",
+    "grp.order.canonical-factorisation.proof-send-each-value-to-its-fibre",
+    "grp.order.well-defined-operation.proof-change-one-argument-at-a-time",
+    "grp.order.well-defined-operation.proof-product-relation",
+    "grp.order.congruence-on-group.proof-class-of-the-identity",
+    "grp.order.congruence-on-group.proof-set-product-of-cosets",
+    "grp.order.map-between-quotients.proof-compose-then-factor",
+    "grp.order.transversal.proof-section-and-its-image",
+    "grp.order.eg-residues-between-moduli",
+    "grp.order.eg-fractions-sum",
+    "grp.order.eg-class-functions",
+    "grp.order.eg-order-in-quotient",
+    "grp.order.eg-squares-mod-7-and-sign",
+    "grp.order.eg-transversals-in-s3",
+    "grp.order.eg-roots-of-unity",
+    "grp.order.eg-powers-of-two-mod-3",
+    "grp.order.false-coset-product-any-subgroup",
+    "grp.order.false-left-coset-to-right-coset",
+    "grp.order.false-residues-any-moduli",
+    "grp.order.false-well-defined-so-injective",
+    "grp.order.false-order-of-a-coset",
+    "grp.order.false-one-sided-compatibility",
+    "x.grp.order.well-defined-map.01",
+    "x.grp.order.well-defined-map.02",
+    "x.grp.order.well-defined-map.03",
+    "x.grp.order.well-defined-map.04",
+    "x.grp.order.well-defined-map.05",
+    "x.grp.order.well-defined-map.06",
+    "x.grp.order.well-defined-map.07",
+    "x.grp.order.well-defined-map.08",
+    "x.grp.order.well-defined-map.09",
+    "x.grp.order.well-defined-map.10",
+    "x.grp.order.well-defined-map.11",
+    "x.grp.order.well-defined-map.12",
+    "x.grp.order.well-defined-map.13",
+    "x.grp.order.well-defined-map.14",
+    "x.grp.order.well-defined-map.15",
+    "x.grp.order.well-defined-map.16",
+    "x.grp.order.well-defined-map.17",
+    "x.grp.order.well-defined-map.18",
+    "x.grp.order.well-defined-map.19",
+    "x.grp.order.well-defined-map.20"
+  ]
+}

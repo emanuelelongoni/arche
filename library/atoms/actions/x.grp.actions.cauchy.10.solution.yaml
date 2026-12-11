@@ -1,0 +1,26 @@
+id: x.grp.actions.cauchy.10.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  The prime $p$ divides $n! = 1 \cdot 2 \cdots n$, so it divides one of the factors $k \le n$ (a prime dividing a product divides a factor), and then $p \le k \le n$. So the $p$-cycle $(1\,2\,\cdots\,p)$ is a permutation of $1, \dots, n$. Its order is the least common multiple of its cycle lengths, $p$ and $1$ ([[grp.permutations.order-from-cycle-type]]), which is $p$. $\blacksquare$
+
+  By the same rule for the order of a permutation, the elements of order $p$ in $S_n$ are exactly the products of one or more disjoint $p$-cycles.
+source:
+  path: lessons/groups/actions/09-cauchy.md
+  first: 703
+  last: 718
+solves: x.grp.actions.cauchy.10
+techniques: []
+references:
+- grp.permutations.order-from-cycle-type
+- grp.sylow.sylow-of-sn
+annotations:
+  technique_note:
+  - None from the registry. The element is written down.
+  related_uses:
+  - For $A_n$ the $p$-cycle is even when $p$ is odd, and $(1\,2)(3\,4)$ serves for $p = 2$ when $n \ge
+    4$. The same direct construction gives an element of order $p$ in $GL_n(\mathbb{F}_q)$, the permutation
+    matrix of a $p$-cycle, for every prime $p \le n$; a larger prime dividing $|GL_n(\mathbb{F}_q)|$,
+    such as $3$ dividing $|GL_1(\mathbb{F}_7)| = 6$, needs another element; a Sylow subgroup of $S_n$
+    is built from such cycles in [[grp.sylow.sylow-of-sn]].

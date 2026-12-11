@@ -1,0 +1,25 @@
+id: grp.permutations.regular-representations-centralise.proof-conjugate-by-inversion
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  **Proof B of part 3: carry part 2 across the inversion map.**
+
+  *Idea.* Part 3 is part 2 seen through the relabelling $x \mapsto x^{-1}$ of $G$, which turns left translations into right ones.
+
+  *Proof.* Proof A shows parts 1 and 2 and that $\iota\,\lambda(g)\,\iota^{-1} = \rho(g)$ for all $g$, so $\iota\,\lambda(G)\,\iota^{-1} = \rho(G)$. Since $\iota = \iota^{-1}$, also $\iota\,\rho(g)\,\iota^{-1} = \iota\iota\,\lambda(g)\,\iota\iota = \lambda(g)$, so $\iota\,\rho(G)\,\iota^{-1} = \lambda(G)$. Conjugation by $\iota$ is an automorphism of $\mathrm{Sym}(G)$, and an automorphism carries the centraliser of a subset to the centraliser of the image of that subset: $f$ commutes with every element of $S$ exactly when $\iota f \iota^{-1}$ commutes with every element of $\iota S \iota^{-1}$. Applying this to $S = \lambda(G)$ and part 2: the centraliser of $\rho(G) = \iota\,\lambda(G)\,\iota^{-1}$ is $\iota\,\rho(G)\,\iota^{-1} = \lambda(G)$.
+source:
+  path: lessons/groups/permutations/07-cayley.md
+  first: 253
+  last: 265
+cited_uses:
+- atom: grp.cosets.centraliser
+  citation: Parts 1 and 2 from Proof A, [[grp.cosets.centraliser]].
+legacy_target: grp.permutations.regular-representations-centralise
+references:
+- grp.cosets.centraliser
+annotations:
+  uses_note:
+  - Parts 1 and 2 from Proof A, [[grp.cosets.centraliser]].
+  packaging:
+  - Direct, by transport of structure.

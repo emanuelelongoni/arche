@@ -1,0 +1,30 @@
+id: x.grp.sylow.existence.20.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  **Answer.** (a) $C_2 \times C_2 \times C_2$ (or $S_4$). (b) None. (c) $A_4$ (or $S_4$). (d) None.
+
+  (a) Write $C_2 \times C_2 \times C_2$ additively as the vector space $\mathbb{F}_2^3$; its subgroups are its subspaces, and those of order $4$ are the planes. Each plane is the kernel of exactly one non-zero linear map $\mathbb{F}_2^3 \to \mathbb{F}_2$, and each of the $2^3 - 1 = 7$ non-zero maps has a plane as kernel. So there are $7$.
+
+  (b) and (d): by Exercise 19 the number of subgroups of order $p^k$ in a finite group is congruent to $1$ modulo $p$, whenever $p^k$ divides the order (if it does not, the number is $0$, by Lagrange's theorem). Six is not $1$ modulo $2$, and two is not $1$ modulo $3$; and neither is $0$.
+
+  (c) $A_4$ has eight $3$-cycles, two in each subgroup of order $3$, so it has four such subgroups; $4 \equiv 1 \pmod 3$.
+source:
+  path: lessons/groups/sylow/02-existence.md
+  first: 887
+  last: 911
+solves: x.grp.sylow.existence.20
+techniques:
+- atom: tech.do-linear-algebra-over-fp
+  citation: '[[tech.do-linear-algebra-over-fp]] in (a).'
+references:
+- grp.pgroups.counting-subgroups
+- grp.pgroups.elementary-abelian
+- tech.do-linear-algebra-over-fp
+annotations:
+  technique_note:
+  - '[[tech.do-linear-algebra-over-fp]] in (a).'
+  related_uses:
+  - '[[grp.pgroups.elementary-abelian]] treats such groups as vector spaces; [[grp.pgroups.counting-subgroups]]
+    counts subspaces of every dimension modulo $p$.'

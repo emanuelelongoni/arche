@@ -1,0 +1,18 @@
+id: grp.series.eg-grid-in-z
+kind: example
+cluster: series
+status: draft
+body: |-
+  **Example (an infinite group).** In $\mathbb{Z}$ take $\mathcal{H} : \mathbb{Z} \ge 2\mathbb{Z} \ge 0$ and $\mathcal{K} : \mathbb{Z} \ge 3\mathbb{Z} \ge 0$. Their factors are $C_2, \mathbb{Z}$ and $C_3, \mathbb{Z}$ (using $2\mathbb{Z} \cong \mathbb{Z} \cong 3\mathbb{Z}$), so they are not equivalent. For integers $a, b \ge 1$, $a\mathbb{Z} + b\mathbb{Z} = \gcd(a,b)\mathbb{Z}$ and $a\mathbb{Z} \cap b\mathbb{Z} = \operatorname{lcm}(a,b)\mathbb{Z}$. The grid gives $H_{0,1} = 2\mathbb{Z} + 3\mathbb{Z} = \mathbb{Z}$ and $H_{1,1} = 2\mathbb{Z} \cap 3\mathbb{Z} = 6\mathbb{Z}$, and symmetrically for $\mathcal{K}$:
+
+  $$\mathcal{H}^\ast:\ \mathbb{Z} \ge \mathbb{Z} \ge 2\mathbb{Z} \ge 6\mathbb{Z} \ge 0, \qquad \mathcal{K}^\ast:\ \mathbb{Z} \ge \mathbb{Z} \ge 3\mathbb{Z} \ge 6\mathbb{Z} \ge 0,$$
+
+  with factors $1, C_2, C_3, \mathbb{Z}$ and $1, C_3, C_2, \mathbb{Z}$. After deleting repetitions: $\mathbb{Z} > 2\mathbb{Z} > 6\mathbb{Z} > 0$ and $\mathbb{Z} > 3\mathbb{Z} > 6\mathbb{Z} > 0$. Neither is a composition series, since the factor $6\mathbb{Z} \cong \mathbb{Z}$ is not simple, and no refinement ever will be: $\mathbb{Z}$ has no composition series ([[grp.series.false-every-group-has-a-composition-series]]). The theorem still applies, because it needs no finiteness. Each refinement has exactly one infinite factor, as every series of $\mathbb{Z}$ does. Every term is $a\mathbb{Z}$ for some $a \ge 0$ ([[grp.foundations.subgroups-of-cyclic]]), and the first term $\mathbb{Z}$ is not $0$; let $A$ be the last term other than $0$. The factor $A/0 \cong A \cong \mathbb{Z}$ is infinite. Every factor above it is $a\mathbb{Z}/b\mathbb{Z}$ with $b \ne 0$, so $a$ divides $b$ and the factor has order $b/a$; every factor below it is $0/0$. Exercise 14 proves the same count, that two series with cyclic factors have equally many infinite factors, for any group, under an assumption about refinements that part (a) of [[x.grp.series.series-and-refinements.16]] proves.
+source:
+  path: lessons/groups/series/04-schreier-refinement.md
+  first: 398
+  last: 404
+references:
+- grp.foundations.subgroups-of-cyclic
+- grp.series.false-every-group-has-a-composition-series
+- x.grp.series.series-and-refinements.16

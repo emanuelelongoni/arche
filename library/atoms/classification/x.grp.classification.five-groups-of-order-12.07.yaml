@@ -1,0 +1,23 @@
+id: x.grp.classification.five-groups-of-order-12.07
+kind: problem
+cluster: classification
+status: draft
+body: |-
+  Here is a "proof" that $\mathrm{Dic}_3 \cong D_6$. Exactly one step is wrong. Which, and why?
+
+  1. In $\mathrm{Dic}_3 = \langle a, b \rangle$ the element $a$ has order $6$, and in $D_6 = \langle r, s \rangle$ the element $r$ has order $6$.
+  2. Every element of $\mathrm{Dic}_3$ is $a^i b^j$ for exactly one pair with $0 \le i < 6$ and $j \in \lbrace 0, 1 \rbrace$, and every element of $D_6$ is $r^i s^j$ for exactly one such pair.
+  3. Define $f(a^i b^j) = r^i s^j$ for every integer $i$ and $j \in \lbrace 0, 1 \rbrace$. This is well defined: since $a$ has order $6$, $a^i b^j$ is the product with exponent $i$ reduced modulo $6$, so by step 2 the element $a^i b^j$ determines $j$, and $i$ modulo $6$; and since $r$ has order $6$, $r^i s^j$ depends only on $j$ and on $i$ modulo $6$. By step 2, $f$ is a bijection.
+  4. In both groups the second generator inverts the first: $b a^k = a^{-k} b$ and $s r^k = r^{-k} s$ for all $k$.
+  5. For $j = 0$, $f(a^i \cdot a^k b^l) = f(a^{i+k} b^l) = r^{i+k} s^l = f(a^i) f(a^k b^l)$; and for $j = 1$, $l = 0$, $f(a^i b \cdot a^k) = f(a^{i-k} b) = r^{i-k} s = f(a^i b) f(a^k)$.
+  6. For $j = l = 1$, $(a^i b)(a^k b) = a^{i-k} b^2$, and $f(a^{i-k} b^2) = r^{i-k} s^2 = f(a^i b) f(a^k b)$.
+  7. So $f$ is a bijective homomorphism, an isomorphism.
+source:
+  path: lessons/groups/classification/05-five-groups-of-order-12.md
+  first: 576
+  last: 596
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

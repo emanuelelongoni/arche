@@ -1,0 +1,35 @@
+id: x.grp.products.internal-semidirect-product.06.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** (b) $S_3$: one class of $3$. $D_4$: two classes, $\lbrace \langle s \rangle, \langle r^2 s \rangle \rbrace$ and $\lbrace \langle rs \rangle, \langle r^3 s \rangle \rbrace$. (c) $\langle b \rangle$ and $\langle ab \rangle$; not conjugate.
+
+  (a) Each complement is isomorphic to $G/N$ by [[grp.products.semidirect-unique-factorisation]], part 3, so any two are isomorphic. Let $H$ be a complement and $g \in G$. Conjugation by $g$ is an automorphism of $G$ that maps $N$ onto $gNg^{-1} = N$. It carries $NH$ onto $N \cdot gHg^{-1}$ and $N \cap H$ onto $N \cap gHg^{-1}$, because a bijective homomorphism respects products of subsets and intersections. So $N \cdot gHg^{-1} = G$ and $N \cap gHg^{-1} = \lbrace e \rbrace$.
+
+  (b) In $S_3$ the three transpositions are conjugate, so their three subgroups form one class. In $D_4$, $r s r^{-1} = r^2 s$ and $r (rs) r^{-1} = r^3 s$, using $s r^{-1} = r s$; and the conjugacy class of $s$ is $\lbrace s, r^2 s \rbrace$, that of $rs$ is $\lbrace rs, r^3 s \rbrace$ ([[grp.zoo.dn]]). So no conjugate of $\langle s \rangle$ is $\langle rs \rangle$.
+
+  (c) The complements are the subgroups of order $2$ other than $\langle a \rangle$: $\langle b \rangle$ and $\langle ab \rangle$. Conjugation in an abelian group is trivial, so each is its own only conjugate. So complements are always isomorphic, but need not be conjugate, even in an abelian group.
+source:
+  path: lessons/groups/products/08-internal-semidirect-product.md
+  first: 668
+  last: 689
+solves: x.grp.products.internal-semidirect-product.06
+techniques:
+- atom: tech.transport-structure-along-an-isomorphism
+  citation: '[[tech.transport-structure-along-an-isomorphism]], in (a): conjugation by $g$ carries the
+    three defining conditions of a complement to themselves.'
+references:
+- grp.products.complements-are-isomorphic
+- grp.products.semidirect-unique-factorisation
+- grp.solvable.schur-zassenhaus
+- grp.zoo.dn
+- tech.transport-structure-along-an-isomorphism
+annotations:
+  technique_note:
+  - '[[tech.transport-structure-along-an-isomorphism]], in (a): conjugation by $g$ carries the three defining
+    conditions of a complement to themselves.'
+  related_uses:
+  - Conjugacy of complements is the subject of [[grp.products.complements-are-isomorphic]], and in the
+    coprime case of [[grp.solvable.schur-zassenhaus]]; Exercise 21 proves it when $N$ is abelian of order
+    coprime to its index. Part (c) shows that the coprimality cannot simply be dropped there.

@@ -1,0 +1,39 @@
+id: grp.actions.two-forms-agree.proof-inverse-element-gives-inverse-map
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof that the two forms agree.**
+
+  *Idea.* The law (A2) says that $g \mapsto \rho_g$ turns products into composites; then the inverse element $g^{-1}$ gives the inverse map, because $g g^{-1} = e$ acts as the identity by (A1).
+
+  *Part 1.* Let $g \in G$ and $x \in X$. By (A2) and then (A1),
+
+  $$\rho_g(\rho_{g^{-1}}(x)) = g \cdot (g^{-1} \cdot x) = (g g^{-1}) \cdot x = e \cdot x = x ,$$
+
+  and in the same way, with $g^{-1}$ in place of $g$ and $(g^{-1})^{-1} = g$, we get $\rho_{g^{-1}}(\rho_g(x)) = x$. So $\rho_{g^{-1}}$ is a two-sided inverse of $\rho_g$, and $\rho_g$ is a bijection, an element of $\mathrm{Sym}(X)$. For $g, h \in G$ and $x \in X$, (A2) gives $\rho_{gh}(x) = (gh) \cdot x = g \cdot (h \cdot x) = \rho_g(\rho_h(x))$, so $\rho_{gh} = \rho_g \rho_h$, and $g \mapsto \rho_g$ is a homomorphism.
+
+  *Part 2.* A homomorphism sends the identity to the identity ([[grp.homs.homomorphism]]), so $\rho(e) = \mathrm{id}_X$ and $e \cdot x = \rho(e)(x) = x$, which is (A1). For (A2): $(gh) \cdot x = \rho(gh)(x) = (\rho(g)\rho(h))(x) = \rho(g)(\rho(h)(x)) = g \cdot (h \cdot x)$, using that $\rho$ is a homomorphism and that the product in $\mathrm{Sym}(X)$ is composition.
+
+  *Part 3.* Start from a map $(g, x) \mapsto g \cdot x$, build $g \mapsto \rho_g$ by part 1 and then a map by part 2: it sends $(g, x)$ to $\rho_g(x) = g \cdot x$, the map we started with. Start from a homomorphism $\rho$, build the map $g \cdot x = \rho(g)(x)$ by part 2 and then the homomorphism of part 1: it sends $g$ to the map $x \mapsto g \cdot x = \rho(g)(x)$, which is $\rho(g)$. $\blacksquare$
+
+
+  Each law has one job here. Law (A2) makes $g \mapsto \rho_g$ compatible with products. Law (A1) is used only to show that $\rho_g$ is invertible, and it cannot be dropped: Exercise 4 gives a map satisfying (A2) alone whose maps $\rho_g$ are not bijections. No proof by a different idea is offered, since there is only one thing to check.
+source:
+  path: lessons/groups/actions/01-actions.md
+  first: 163
+  last: 182
+cited_uses:
+- atom: grp.foundations.group
+  citation: '[[grp.foundations.group]], [[grp.homs.homomorphism]].'
+- atom: grp.homs.homomorphism
+  citation: '[[grp.foundations.group]], [[grp.homs.homomorphism]].'
+legacy_target: grp.actions.two-forms-agree
+references:
+- grp.foundations.group
+- grp.homs.homomorphism
+annotations:
+  uses_note:
+  - '[[grp.foundations.group]], [[grp.homs.homomorphism]].'
+  packaging:
+  - Direct.

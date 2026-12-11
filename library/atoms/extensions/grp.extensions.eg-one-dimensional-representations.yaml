@@ -1,0 +1,16 @@
+id: grp.extensions.eg-one-dimensional-representations
+kind: example
+cluster: extensions
+status: draft
+body: |-
+  **Example (one-dimensional representations are homomorphisms to $F^\times$).** A representation on the space $F$ is a homomorphism $\lambda : G \to GL_1(F) = F^\times$, the group of non-zero elements of $F$ under multiplication: $g$ acts as multiplication by $\lambda(g)$. Every one-dimensional representation is isomorphic to one of these (send a chosen non-zero vector to $1$). Two of them, $\lambda$ and $\mu$, are isomorphic only if they are equal: an isomorphism $F \to F$ is multiplication by some $c \ne 0$, and $c\lambda(g) = \mu(g)c$ gives $\lambda(g) = \mu(g)$. So the one-dimensional representations of $G$ over $F$, up to isomorphism, are the homomorphisms $G \to F^\times$.
+
+  For $F = \mathbb{C}$ these are the characters of $G$ in the sense of [[grp.abelian.character]]. By [[grp.extensions.irreducibles-of-abelian-groups]] they are all the irreducible complex representations of a finite abelian group $A$, and by [[grp.abelian.dual-group]] there are exactly $|A|$ of them. For the cyclic group $C_n = \langle c \rangle$ they are $c \mapsto \zeta^k$ for $k = 0, 1, \dots, n - 1$, where $\zeta = e^{2\pi i/n}$.
+source:
+  path: lessons/groups/extensions/10-representations-and-maschke.md
+  first: 368
+  last: 372
+references:
+- grp.abelian.character
+- grp.abelian.dual-group
+- grp.extensions.irreducibles-of-abelian-groups

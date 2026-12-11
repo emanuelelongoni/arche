@@ -1,0 +1,36 @@
+id: x.grp.products.goursat.17.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  By [[grp.products.goursat]] a subgroup is a Goursat quintuple $(A, A_0, B, B_0, \theta)$. A cyclic group of order $m$ has exactly one subgroup of each order $a$ dividing $m$, and it is cyclic ([[grp.foundations.subgroups-of-cyclic]]). So choose $a \mid m$ and $b \mid n$; this fixes $A$ (cyclic of order $a$) and $B$ (cyclic of order $b$). The quotients $A/A_0$ and $B/B_0$ are cyclic, as quotients of cyclic groups, and they must have the same order $d$, which divides both $a$ and $b$, that is $d \mid \gcd(a, b)$. For each such $d$, $A_0$ must be the one subgroup of $A$ of order $a/d$ and $B_0$ the one subgroup of $B$ of order $b/d$, and both quotients are cyclic of order $d$. The isomorphisms between two cyclic groups of order $d$ are as many as the automorphisms of $C_d$, namely $\varphi(d)$ ([[grp.homs.aut-of-cyclic]]). So the number of subgroups is
+
+  $$\sum_{a \mid m} \ \sum_{b \mid n} \ \sum_{d \mid \gcd(a, b)} \varphi(d) = \sum_{a \mid m} \ \sum_{b \mid n} \gcd(a, b) ,$$
+
+  by the identity $\sum_{d \mid g} \varphi(d) = g$ ([[grp.foundations.totient-sum]]). $\blacksquare$
+
+  For $m = n = p$ the sum is $1 + 1 + 1 + p = p + 3$, as in [[grp.products.subgroups-of-cp-squared]]; for $C_2 \times C_4$ it is $1 + 1 + 1 + 1 + 2 + 2 = 8$; for $C_4 \times C_4$ it is $15$.
+source:
+  path: lessons/groups/products/05-goursat.md
+  first: 871
+  last: 892
+solves: x.grp.products.goursat.17
+techniques:
+- atom: tech.count-by-successive-choices
+  citation: '[[tech.count-by-successive-choices]]: the orders $a$ and $b$, then the order $d$ of the quotient,
+    then an isomorphism.'
+references:
+- grp.foundations.subgroups-of-cyclic
+- grp.foundations.totient-sum
+- grp.homs.aut-of-cyclic
+- grp.products.crt-general-gcd
+- grp.products.goursat
+- grp.products.subgroups-of-cp-squared
+- tech.count-by-successive-choices
+annotations:
+  technique_note:
+  - '[[tech.count-by-successive-choices]]: the orders $a$ and $b$, then the order $d$ of the quotient,
+    then an isomorphism.'
+  related_uses:
+  - '[[grp.foundations.totient-sum]]; [[grp.products.crt-general-gcd]], where the same divisors of $m$
+    and $n$ are compared; Exercise 16.'

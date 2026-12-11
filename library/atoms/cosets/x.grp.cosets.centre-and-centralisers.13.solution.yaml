@@ -1,0 +1,31 @@
+id: x.grp.cosets.centre-and-centralisers.13.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** B, C, D, E, A, F, G. Line H does not belong.
+
+  B introduces $g$ and $h$. Each of C, D, E starts from what the line before it reaches: C ends with an equation, D starts from "that equation", D ends with a condition, E starts from "that condition". A reads the equivalence that E states. F says "also", so it comes after A, and G needs both A and F. Line H is not needed, and it is false in general ([[grp.cosets.false-centraliser-is-normal]]).
+source:
+  path: lessons/groups/cosets/12-centre-and-centralisers.md
+  first: 775
+  last: 799
+solves: x.grp.cosets.centre-and-centralisers.13
+techniques:
+- atom: tech.fibres-are-cosets
+  citation: '[[tech.fibres-are-cosets]], [[tech.turn-coset-equality-into-membership]].'
+- atom: tech.turn-coset-equality-into-membership
+  citation: '[[tech.fibres-are-cosets]], [[tech.turn-coset-equality-into-membership]].'
+references:
+- grp.actions.orbit-stabiliser
+- grp.cosets.conjugates-of-subgroup-count
+- grp.cosets.false-centraliser-is-normal
+- tech.fibres-are-cosets
+- tech.turn-coset-equality-into-membership
+annotations:
+  technique_note:
+  - '[[tech.fibres-are-cosets]], [[tech.turn-coset-equality-into-membership]].'
+  related_uses:
+  - The same chain, with a stabiliser in place of $C$, is the proof of [[grp.actions.orbit-stabiliser]];
+    with the normaliser of a subgroup in place of $C$ and conjugate subgroups in place of conjugate elements,
+    it is [[grp.cosets.conjugates-of-subgroup-count]].

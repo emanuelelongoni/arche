@@ -1,0 +1,39 @@
+id: x.grp.series.indecomposable-groups.09.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Answer.** One of order $12$: $S_3 \times C_2$ (which is $D_6$). One of order $18$: $S_3 \times C_3$. Two of order $24$: $S_3 \times C_4$ and $S_3 \times V_4$.
+
+  Let $N \trianglelefteq G$ with $N \cong S_3$. The centre of $S_3$ is trivial and every automorphism of $S_3$ is inner ([[grp.homs.aut-of-s3]]), so $G = N \times C$ with $C = C_G(N)$, by [[grp.series.complete-normal-subgroup-is-a-direct-factor]]. Then $|C| = |G|/6$ and $G \cong S_3 \times C$. Conversely $S_3 \times C$ has the normal subgroup $S_3 \times 1$ for any group $C$.
+
+  - $|G| = 12$: $|C| = 2$, $C \cong C_2$.
+  - $|G| = 18$: $|C| = 3$, $C \cong C_3$.
+  - $|G| = 24$: $|C| = 4$, so $C \cong C_4$ or $C \cong V_4$. The two groups $S_3 \times C_4$ and $S_3 \times V_4$ are not isomorphic: their centres are $1 \times C_4$ and $1 \times V_4$ ([[grp.products.centre-of-product]], part 3), a cyclic group and a non-cyclic one.
+source:
+  path: lessons/groups/series/11-indecomposable-groups.md
+  first: 884
+  last: 903
+solves: x.grp.series.indecomposable-groups.09
+techniques:
+- atom: tech.act-on-normal-subgroup-by-automorphisms
+  citation: '[[tech.act-on-normal-subgroup-by-automorphisms]]; [[tech.distinguish-by-an-invariant]] (the
+    centre) for the last step.'
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.act-on-normal-subgroup-by-automorphisms]]; [[tech.distinguish-by-an-invariant]] (the
+    centre) for the last step.'
+references:
+- grp.homs.aut-of-s3
+- grp.products.centre-of-product
+- grp.products.holomorph-of-complete-group
+- grp.series.complete-normal-subgroup-is-a-direct-factor
+- grp.series.eg-symmetric-group-as-a-normal-subgroup
+- grp.zoo.s3-times-c2
+- tech.act-on-normal-subgroup-by-automorphisms
+- tech.distinguish-by-an-invariant
+annotations:
+  technique_note:
+  - '[[tech.act-on-normal-subgroup-by-automorphisms]]; [[tech.distinguish-by-an-invariant]] (the centre)
+    for the last step.'
+  related_uses:
+  - '[[grp.series.eg-symmetric-group-as-a-normal-subgroup]]; [[grp.zoo.s3-times-c2]]; [[grp.products.holomorph-of-complete-group]].'

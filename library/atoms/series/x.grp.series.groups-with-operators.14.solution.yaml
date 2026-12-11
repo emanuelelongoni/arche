@@ -1,0 +1,31 @@
+id: x.grp.series.groups-with-operators.14.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Answer.** P, A, B, C, then D and E in either order, then F: both P, A, B, C, D, E, F and P, A, B, C, E, D, F are correct. Lines X and Y do not belong.
+
+  P sets up the induction, which E uses on $M$. A is the base and says so, so it follows P, and B begins "otherwise", so it follows A. C needs the set of B; D needs $M$ from C, and uses part 6 of [[grp.series.operator-isomorphism-theorems]] for "$G/M$ is $W$-simple". E needs $M$ from C and $|M| < |G|$, true since $M \ne G$, and the induction of P; it does not use D, and D does not use E, so the two may come in either order. F needs both: the series from E, with $G$ put on top, and D for the $W$-simplicity of the new top factor $G/M$. X is false: a maximal normal $W$-subgroup need not be a maximal subgroup, and a $W$-simple quotient need not have prime order ($V_4$ in the pair). Y is false in general ([[grp.series.false-every-subgroup-is-admissible]]), and not needed: $M$ was chosen among $W$-subgroups.
+source:
+  path: lessons/groups/series/07-groups-with-operators.md
+  first: 776
+  last: 801
+solves: x.grp.series.groups-with-operators.14
+techniques:
+- atom: tech.induct-on-the-order
+  citation: '[[tech.take-a-maximal-normal-subgroup]]; [[tech.induct-on-the-order]].'
+- atom: tech.take-a-maximal-normal-subgroup
+  citation: '[[tech.take-a-maximal-normal-subgroup]]; [[tech.induct-on-the-order]].'
+references:
+- grp.series.chief-series
+- grp.series.composition-series-exists
+- grp.series.false-every-subgroup-is-admissible
+- grp.series.operator-isomorphism-theorems
+- tech.induct-on-the-order
+- tech.take-a-maximal-normal-subgroup
+annotations:
+  technique_note:
+  - '[[tech.take-a-maximal-normal-subgroup]]; [[tech.induct-on-the-order]].'
+  related_uses:
+  - Without operators this is Proof A of [[grp.series.composition-series-exists]]; for chief series it
+    is the existence of chief series in [[grp.series.chief-series]].

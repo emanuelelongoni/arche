@@ -1,0 +1,22 @@
+id: grp.pgroups.order-p-squared.proof-two-normal-subgroups-of-order-p.comparison
+kind: comparison
+cluster: pgroups
+status: draft
+body: |-
+  **Comparing the three proofs.** Proofs A and B both rest on [[grp.pgroups.centre-nontrivial]], which is the class equation in disguise; they differ in what they do with it, so they count as two ideas. Proof A works in the quotient $G/Z(G)$ and needs the lemma on cyclic quotients ([[grp.cosets.quotient-by-centre-cyclic]]). Proof B works with one element and its centraliser and needs only Lagrange's theorem. Both generalise in the same direction, to "the centre of a non-abelian group never has prime index" and so to [[grp.pgroups.centre-index-at-least-p-squared]]: Proof A because a quotient of prime order is cyclic, Proof B because a subgroup of prime index has nothing strictly between it and the whole group. Proof B also gives the finer information of the centraliser proposition, which is what settles the class sizes of a non-abelian group of order $p^3$.
+
+  Proof C has a different skeleton. It never mentions the centre or conjugacy classes, and it proves at the same time that $G$ is isomorphic to $C_{p^2}$ or to $C_p \times C_p$ (though not that these two differ). It uses the normality of subgroups of the smallest prime index ([[grp.actions.smallest-prime-index]]), which is where the equality of the two primes enters: in a group of order $pq$ with $p < q$, a subgroup of order $q$ has index $p$ and is normal, but a subgroup of order $p$ has index $q$ and need not be ([[grp.pgroups.false-order-two-primes-abelian]]). Proof C does not extend to order $p^3$, where subgroups of order $p$ have index $p^2$.
+source:
+  path: lessons/groups/pgroups/02-order-p-squared.md
+  first: 192
+  last: 219
+source_proof_group:
+- grp.pgroups.order-p-squared.proof-quotient-by-centre-cyclic
+- grp.pgroups.order-p-squared.proof-centraliser-too-big
+- grp.pgroups.order-p-squared.proof-two-normal-subgroups-of-order-p
+references:
+- grp.actions.smallest-prime-index
+- grp.cosets.quotient-by-centre-cyclic
+- grp.pgroups.centre-index-at-least-p-squared
+- grp.pgroups.centre-nontrivial
+- grp.pgroups.false-order-two-primes-abelian

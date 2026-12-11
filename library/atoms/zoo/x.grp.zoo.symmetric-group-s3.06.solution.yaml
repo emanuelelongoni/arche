@@ -1,0 +1,39 @@
+id: x.grp.zoo.symmetric-group-s3.06.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** (a) False. (b) False. (c) True. (d) False. (e) True.
+
+  (a) The elements with $g^2 = e$ are $e$ and the three transpositions: four elements, and $4$ does not divide $6$. Directly, $(1\,2)(1\,3) = (1\,3\,2)$ is not in the set.
+
+  (b) A quotient $S_3 / N$ needs $N$ normal, and the normal subgroups are $1$, $A_3$, $S_3$ ([[grp.zoo.s3-subgroup-lattice]]), giving quotients of orders $6$, $2$, $1$. None has order $3$.
+
+  (c) The image of a homomorphism $f : S_3 \to C_3$ has order dividing $3$, by Lagrange's theorem in $C_3$. By the first isomorphism theorem it is isomorphic to $S_3 / \ker f$, whose order is $6$, $2$ or $1$ by (b). The only order dividing $3$ among these is $1$, so the image is trivial. Another route: $f(t)$ has order dividing $2$ and dividing $3$, so $f(t) = e$ for every transposition $t$, and the transpositions generate $S_3$.
+
+  (d) The elements of order $3$ are the two $3$-cycles, which lie in the subgroup $A_3$; they generate $A_3 \ne S_3$.
+
+  (e) Two different transpositions already generate $S_3$ (Proof B of [[grp.zoo.s3-subgroup-lattice]]).
+source:
+  path: lessons/groups/zoo/03-symmetric-group-s3.md
+  first: 589
+  last: 618
+solves: x.grp.zoo.symmetric-group-s3.06
+techniques:
+- atom: tech.list-the-possible-kernels
+  citation: '[[tech.list-the-possible-kernels]] in (b) and (c): a homomorphism''s kernel is one of $1$,
+    $A_3$, $S_3$.'
+references:
+- grp.foundations.exponent-two-abelian
+- grp.zoo.a5
+- grp.zoo.s3-subgroup-lattice
+- tech.list-the-possible-kernels
+annotations:
+  technique_note:
+  - '[[tech.list-the-possible-kernels]] in (b) and (c): a homomorphism''s kernel is one of $1$, $A_3$,
+    $S_3$.'
+  related_uses:
+  - 'The same kernel list shows that every homomorphism from $A_5$ is injective or trivial ([[grp.zoo.a5]]);
+    for part (a) in general: if the elements with $g^2 = e$ form a subgroup, that subgroup is abelian
+    by [[grp.foundations.exponent-two-abelian]], so they never form a subgroup in a group with two non-commuting
+    elements of order $2$.'

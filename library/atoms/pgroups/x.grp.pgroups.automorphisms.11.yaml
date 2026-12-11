@@ -1,0 +1,23 @@
+id: x.grp.pgroups.automorphisms.11
+kind: problem
+cluster: pgroups
+status: draft
+body: |-
+  Let $G$ be a finite $p$-group with $d = d(G) \ge 1$, and let $\mathcal{T}$ be the set of ordered $d$-tuples of elements of $G$ that generate $G$. The lines below, in the right order, prove that $\lvert \operatorname{Aut}(G) \rvert$ divides $\lvert \mathcal{T} \rvert$. Two of the lines do not belong to the proof. Give the order of the others.
+
+  - (A) Hence the stabiliser of every tuple in $\mathcal{T}$ is trivial.
+  - (B) Since any generating $d$-tuple can be sent to any other by an automorphism, $\mathcal{T}$ is a single orbit.
+  - (C) The set $\mathcal{T}$ is the disjoint union of the orbits, so $\lvert \operatorname{Aut}(G) \rvert$ divides $\lvert \mathcal{T} \rvert$.
+  - (D) For $\alpha \in \operatorname{Aut}(G)$ and $t = (y_1, \dots, y_d) \in \mathcal{T}$ put $\alpha \cdot t = (\alpha(y_1), \dots, \alpha(y_d))$; the elements $\alpha(y_k)$ generate $\alpha(G) = G$, so $\alpha \cdot t \in \mathcal{T}$, and this is an action of $\operatorname{Aut}(G)$ on $\mathcal{T}$.
+  - (E) Therefore every orbit has exactly $\lvert \operatorname{Aut}(G) \rvert$ elements.
+  - (F) Each $y_k$ lies outside $\Phi(G)$, so $\alpha(y_k) = y_k$.
+  - (G) Suppose $\alpha \cdot t = t$ for some $t = (y_1, \dots, y_d) \in \mathcal{T}$. Then $\alpha$ agrees with the identity on a generating set of $G$, so $\alpha$ is the identity.
+source:
+  path: lessons/groups/pgroups/14-automorphisms.md
+  first: 894
+  last: 919
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

@@ -1,0 +1,32 @@
+id: grp.cosets.index-splits-across-a-subgroup.proof-product-formula-twice
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof A of the index formula, for finite $L$ and $K$: divide two product formulas.**
+
+  *Idea.* Write $\lvert LK \rvert$ and $\lvert HK \rvert$ by the product formula and divide.
+
+  By [[grp.cosets.product-formula]], $\lvert LK \rvert = \lvert L \rvert \lvert K \rvert / \lvert L \cap K \rvert$ and $\lvert HK \rvert = \lvert H \rvert \lvert K \rvert / \lvert H \cap K \rvert$. Dividing,
+
+  $$\frac{\lvert LK \rvert}{\lvert HK \rvert} = \frac{\lvert L \rvert}{\lvert H \rvert} \cdot \frac{\lvert H \cap K \rvert}{\lvert L \cap K \rvert} = \frac{[L:H]}{[L \cap K : H \cap K]} ,$$
+
+  where the last step uses Lagrange's theorem ([[grp.cosets.lagrange]]) for $H \le L$ and for $H \cap K \le L \cap K$. Multiplying by $[L \cap K : H \cap K]$ gives the formula. $\blacksquare$
+source:
+  path: lessons/groups/cosets/06-dedekind-law.md
+  first: 239
+  last: 252
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.cosets.product-formula]], [[grp.cosets.lagrange]].'
+- atom: grp.cosets.product-formula
+  citation: '[[grp.cosets.product-formula]], [[grp.cosets.lagrange]].'
+legacy_target: grp.cosets.index-splits-across-a-subgroup
+references:
+- grp.cosets.lagrange
+- grp.cosets.product-formula
+annotations:
+  uses_note:
+  - '[[grp.cosets.product-formula]], [[grp.cosets.lagrange]].'
+  packaging:
+  - Direct computation.

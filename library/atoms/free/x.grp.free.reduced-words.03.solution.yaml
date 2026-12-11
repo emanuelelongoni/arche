@@ -1,0 +1,29 @@
+id: x.grp.free.reduced-words.03.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  Every removal step shortens a word by exactly $2$ letters ([[grp.free.reduction-order]], statement 2). So every removal sequence from $w$ to $r$ has exactly $(\ell(w) - \ell(r))/2$ steps: there is only one possible number of steps, and every such sequence is one of least length. A least one exists because at least one sequence exists, as $r \le w$. Finiteness of $X$ plays no part; neither does the number of sequences, which is finite anyway (each step chooses one of fewer than $\ell(w)$ places).
+
+  A removal sequence from $w$ that cannot be continued ends at a word to which no removal step applies, that is, at a reduced word. By [[grp.free.reduced-words]] that word is $\rho(w)$, whatever the sequence. So every such sequence has $(\ell(w) - \ell(\rho(w)))/2$ steps.
+source:
+  path: lessons/groups/free/03-reduced-words.md
+  first: 574
+  last: 589
+solves: x.grp.free.reduced-words.03
+techniques: []
+references:
+- grp.free.eg-sorting-system
+- grp.free.reduced-words
+- grp.free.reduction-order
+- grp.permutations.sign
+annotations:
+  technique_note:
+  - None from the registry. The solution reads the number of steps off the lengths, which is statement
+    2 of [[grp.free.reduction-order]].
+  related_uses:
+  - Applied to [[grp.free.eg-sorting-system]], where each step lowers the number of pairs out of order
+    by exactly one and the irreducible words $a^m b^n$ have none, the same count shows that every way
+    of sorting a word takes the same number of swaps, namely the number of pairs out of order (the example
+    itself states only an upper bound); the number of steps to reduce a permutation to the identity by
+    adjacent transpositions, each putting one pair in order, is counted the same way in [[grp.permutations.sign]].

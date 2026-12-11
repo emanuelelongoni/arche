@@ -1,0 +1,34 @@
+id: grp.cosets.conjugate.proof-three-axioms-from-e-inverse-product
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof A that conjugacy is an equivalence relation: one group axiom for each property.**
+
+  *Idea.* Reflexivity comes from the identity, symmetry from inverses, transitivity from products.
+
+  *Reflexive.* $x = e x e^{-1}$, since $e^{-1} = e$ and $e$ is an identity. So $x$ is conjugate to $x$.
+
+  *Symmetric.* Suppose $y = g x g^{-1}$. Multiply on the left by $g^{-1}$ and on the right by $g$: $g^{-1} y g = g^{-1} g x g^{-1} g = x$, by associativity and $g^{-1} g = e$. Since $(g^{-1})^{-1} = g$, this says $x = g^{-1} y (g^{-1})^{-1}$, so $x$ is conjugate to $y$, by $g^{-1}$.
+
+  *Transitive.* Suppose $y = g x g^{-1}$ and $z = h y h^{-1}$. Then $z = h g x g^{-1} h^{-1} = (hg) x (hg)^{-1}$, using associativity and $(hg)^{-1} = g^{-1} h^{-1}$ ([[grp.foundations.inverse-of-product]]). So $z$ is conjugate to $x$, by $hg$.
+
+  The classes of an equivalence relation partition the set, and the class of $x$ is the set of all $y$ conjugate to $x$, which is $\operatorname{Cl}_G(x)$. $\blacksquare$
+source:
+  path: lessons/groups/cosets/07-conjugation.md
+  first: 216
+  last: 231
+cited_uses:
+- atom: grp.foundations.group
+  citation: '[[grp.foundations.group]], [[grp.foundations.inverse-of-product]].'
+- atom: grp.foundations.inverse-of-product
+  citation: '[[grp.foundations.group]], [[grp.foundations.inverse-of-product]].'
+legacy_target: grp.cosets.conjugate
+references:
+- grp.foundations.group
+- grp.foundations.inverse-of-product
+annotations:
+  uses_note:
+  - '[[grp.foundations.group]], [[grp.foundations.inverse-of-product]].'
+  packaging:
+  - 'Direct: the three properties in turn.'

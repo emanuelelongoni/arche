@@ -1,0 +1,26 @@
+id: grp.foundations.cyclic-group-on-symbols.proof-transport-from-residues.comparison
+kind: comparison
+cluster: foundations
+status: draft
+body: '**Comparing the two proofs.** They are different ideas. Proof A checks the axioms by hand and needs
+  nothing beyond arithmetic of remainders and the definition of powers. Proof B checks no group axiom:
+  once $f$ is seen to be a well-defined bijection, it sees that the symbols are a renaming of $\mathbb{Z}/n$
+  and lets [[grp.foundations.transport-of-structure]] do the work. The agreement of the two meanings of
+  $a^k$, which Proof A proves by an induction on the symbols themselves, reduces in Proof B to the familiar
+  fact that the $k$-th multiple of $[1]$ in $\mathbb{Z}/n$ is $[k]$, carried across $f$ because isomorphisms
+  respect powers. The inductions have not gone away. Proof B itself proves, by a two-line induction in
+  $\mathbb{Z}/n$, that the $k$-th multiple of $[1]$ is $[k]$; and the induction on the symbols is replaced
+  by the one in the proof of part 1 of [[grp.foundations.isomorphism-preserves-order]], which is already
+  proved. Proof B shows what Proof A hides, that $C_n$ is $\mathbb{Z}/n$ in other clothes, so it anticipates
+  part 2 of the classification. Proof B also generalises: any group structure, not only that of the residues,
+  can be carried onto a set of new names in the same way.'
+source:
+  path: lessons/groups/foundations/10-cyclic-groups.md
+  first: 316
+  last: 333
+source_proof_group:
+- grp.foundations.cyclic-group-on-symbols.proof-check-each-axiom
+- grp.foundations.cyclic-group-on-symbols.proof-transport-from-residues
+references:
+- grp.foundations.isomorphism-preserves-order
+- grp.foundations.transport-of-structure

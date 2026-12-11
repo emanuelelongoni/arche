@@ -1,0 +1,15 @@
+id: grp.linear.false-point-stabiliser-is-smaller-gl.witness
+kind: witness
+cluster: linear
+status: draft
+body: |-
+  $n = 2$, $q = 2$: the stabiliser of $10$ in $GL_2(\mathbb{F}_2)$ is $\lbrace I, E_{12}(1) \rbrace$, of order $2$, and $GL_1(\mathbb{F}_2)$ is trivial. The statement is false for every $n \ge 2$ and every $q$: the stabiliser has order $q^{n-1}(q - 1)\,|GL_{n-1}(\mathbb{F}_q)|$, which is larger than $|GL_{n-1}(\mathbb{F}_q)|$ because $q^{n-1} \ge 2$.
+
+  *Where the argument fails.* The map from the stabiliser to $GL_{n-1}(\mathbb{F}_q)$, sending a matrix to its block $A$, is a surjective homomorphism, and it is not injective: its kernel consists of the matrices with $A = I$, of which there are $q^{n-1}(q - 1)$. The first row is forgotten by the quotient space. The stabiliser is built from $Q$, $F^\ast$ and $GL_{n-1}$ as in [[grp.linear.point-stabiliser-structure]].
+source:
+  path: lessons/groups/linear/07-projective-space.md
+  first: 496
+  last: 504
+refutes: grp.linear.false-point-stabiliser-is-smaller-gl
+references:
+- grp.linear.point-stabiliser-structure

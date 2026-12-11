@@ -1,0 +1,37 @@
+id: x.grp.zoo.matrix-groups-over-small-fields.11.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** (a) False. (b) True. (c) True. (d) False.
+
+  (a) A subgroup of index $2$ is normal ([[grp.cosets.index-two-normal]]), and $PSL_2(\mathbb{F}_7)$ is simple ([[grp.zoo.psl2-f7-classes-and-simplicity]]), with no normal subgroup of order $84$.
+
+  (b) $PSL_2(\mathbb{F}_7) \cong GL_3(\mathbb{F}_2)$ ([[grp.zoo.psl2-f7-fano-model]]), which acts transitively on the seven non-zero vectors of $\mathbb{F}_2^3$ (any non-zero vector is the first column of an invertible matrix). The stabiliser of $e_1$ has index $7$ ([[grp.actions.orbit-stabiliser-index]]), and the isomorphism carries it to a subgroup of index $7$.
+
+  (c) The action in (b) is faithful, so it embeds $PSL_2(\mathbb{F}_7)$ in $S_7$ with image $K$ of order $168$. The sign restricted to $K$ has kernel $K \cap A_7$, a normal subgroup of $K$ of index $1$ or $2$ ([[grp.permutations.alternating-group]]); $K$ is simple, with no normal subgroup of index $2$, so $K \cap A_7 = K$ and $K \le A_7$.
+
+  (d) $|S_6| = 720$ and $720 / 168$ is not an integer, so by Lagrange's theorem no subgroup of $S_6$ has order $168$.
+source:
+  path: lessons/groups/zoo/13-matrix-groups-over-small-fields.md
+  first: 865
+  last: 891
+solves: x.grp.zoo.matrix-groups-over-small-fields.11
+techniques:
+- atom: tech.list-the-possible-kernels
+  citation: '[[tech.list-the-possible-kernels]].'
+references:
+- grp.actions.orbit-stabiliser-index
+- grp.cosets.index-two-normal
+- grp.permutations.alternating-group
+- grp.sylow.simple-of-order-60
+- grp.zoo.a5-icosahedron
+- grp.zoo.psl2-f7-classes-and-simplicity
+- grp.zoo.psl2-f7-fano-model
+- tech.list-the-possible-kernels
+annotations:
+  technique_note:
+  - '[[tech.list-the-possible-kernels]].'
+  related_uses:
+  - The argument of (c), that a simple group acting faithfully acts by even permutations, appears in [[grp.zoo.a5-icosahedron]]
+    and in the proof that a simple group of order $60$ is $A_5$ ([[grp.sylow.simple-of-order-60]]).

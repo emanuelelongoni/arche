@@ -1,0 +1,15 @@
+id: grp.solvable.false-supersolvable-closed-under-extensions.witness
+kind: witness
+cluster: solvable
+status: draft
+body: |-
+  $G = A_4$ and $N = V_4$. $V_4$ is abelian of order $4$, so supersolvable (for instance $V_4 > \langle (1\,2)(3\,4) \rangle > 1$, every subgroup of an abelian group being normal). $A_4/V_4$ has order $3$, so it is cyclic. $A_4$ is not supersolvable ([[grp.solvable.eg-a4-not-supersolvable]]). This is a witness of least order, since every group of order less than $12$ is supersolvable (same example).
+
+  *Where the argument fails.* The natural proof lifts a normal series of $G/N$ to $G$ and continues it by a normal series of $N$. The lifted terms are normal in $G$; the terms from $N$ are normal in $N$ but need not be normal in $G$. Here $\langle (1\,2)(3\,4) \rangle$ is normal in $V_4$ and not in $A_4$: conjugating by $(1\,2\,3)$ gives $\langle (2\,3)(1\,4) \rangle$. Exercise 8 is this argument with the flaw hidden. What the argument does prove is that $G$ is supersolvable when $N$ has a series of subgroups **normal in $G$** with cyclic factors.
+source:
+  path: lessons/groups/solvable/09-supersolvable-groups.md
+  first: 480
+  last: 488
+refutes: grp.solvable.false-supersolvable-closed-under-extensions
+references:
+- grp.solvable.eg-a4-not-supersolvable

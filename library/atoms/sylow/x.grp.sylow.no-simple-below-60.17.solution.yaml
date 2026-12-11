@@ -1,0 +1,58 @@
+id: x.grp.sylow.no-simple-below-60.17.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  (a) A computer search, or a patient hand search organised by the factorisation, gives the survivors $56, 60, 105, 120, 132, 144, 168, 180$; the check script confirms the list.
+
+  (b)
+  - $56 = 2^3 \cdot 7$: a Sylow $2$- or $7$-subgroup is normal ([[grp.sylow.mersenne-order]]).
+  - $105 = 3 \cdot 5 \cdot 7$: the Sylow $7$-subgroup is normal ([[grp.sylow.order-pqr]]).
+  - $132$: Exercise 8, by counting elements.
+  - $144$: Exercise 10, by the normaliser of a Sylow intersection.
+  - $180$: Exercise 11, by counting, the simplicity of $A_6$ and an intersection.
+  - $120$: Exercise 13, by the simplicity of $A_6$.
+  - $60$: $A_5$ is simple ([[grp.permutations.a5-simple]]).
+  - $168$: $\mathrm{GL}_3(\mathbb{F}_2)$ is simple ([[grp.linear.psl-simple]]; over $\mathbb{F}_2$ the only scalar matrix is the identity and every determinant is $1$, so $\mathrm{GL}_3(\mathbb{F}_2) = \mathrm{PSL}_3(\mathbb{F}_2)$).
+
+  (c) Together with the main theorem, every non-abelian simple group of order below $200$ has order $60$ or $168$, which is the order part of [[grp.classification.simple-up-to-200]]. That statement says more, that there is only one group of each of these orders up to isomorphism; this lesson does not prove that ([[grp.sylow.simple-of-order-60]] does it for $60$).
+
+  A reader might also notice: the only odd survivor is $105$, and it falls to the theorem on order $pqr$; tests (iv) and (v) never exclude an order that (iv) alone does not (Exercise 14(a)), so (v) can be dropped from the list without changing it; and the survivors that are not orders of simple groups each needed one idea beyond the factorial tests: a count, an intersection, or the simplicity of a larger alternating group.
+source:
+  path: lessons/groups/sylow/09-no-simple-below-60.md
+  first: 844
+  last: 875
+solves: x.grp.sylow.no-simple-below-60.17
+techniques:
+- atom: tech.compare-the-order-with-n-factorial
+  citation: '[[tech.tabulate-and-guess]], [[tech.compare-the-order-with-n-factorial]], [[tech.count-elements-until-no-room]],
+    [[tech.normalise-a-sylow-intersection]].'
+- atom: tech.count-elements-until-no-room
+  citation: '[[tech.tabulate-and-guess]], [[tech.compare-the-order-with-n-factorial]], [[tech.count-elements-until-no-room]],
+    [[tech.normalise-a-sylow-intersection]].'
+- atom: tech.normalise-a-sylow-intersection
+  citation: '[[tech.tabulate-and-guess]], [[tech.compare-the-order-with-n-factorial]], [[tech.count-elements-until-no-room]],
+    [[tech.normalise-a-sylow-intersection]].'
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.tabulate-and-guess]], [[tech.compare-the-order-with-n-factorial]], [[tech.count-elements-until-no-room]],
+    [[tech.normalise-a-sylow-intersection]].'
+references:
+- grp.classification.simple-up-to-200
+- grp.linear.psl-simple
+- grp.permutations.a5-simple
+- grp.sylow.eg-table-below-60
+- grp.sylow.eg-unforced-orders
+- grp.sylow.mersenne-order
+- grp.sylow.order-pqr
+- grp.sylow.simple-of-order-60
+- tech.compare-the-order-with-n-factorial
+- tech.count-elements-until-no-room
+- tech.normalise-a-sylow-intersection
+- tech.tabulate-and-guess
+annotations:
+  technique_note:
+  - '[[tech.tabulate-and-guess]], [[tech.compare-the-order-with-n-factorial]], [[tech.count-elements-until-no-room]],
+    [[tech.normalise-a-sylow-intersection]].'
+  related_uses:
+  - '[[grp.sylow.eg-unforced-orders]] is a search of the same kind for the arithmetic test alone; [[grp.sylow.eg-table-below-60]]
+    is its exhaustive version below $60$.'

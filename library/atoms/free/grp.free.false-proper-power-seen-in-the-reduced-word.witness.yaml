@@ -1,0 +1,15 @@
+id: grp.free.false-proper-power-seen-in-the-reduced-word.witness
+kind: witness
+cluster: free
+status: draft
+body: |-
+  $a b b a^{-1} = (a b a^{-1})^2$ is a proper power, but the word $a b b a^{-1}$ is not a repeated block: a block would have length $1$ or $2$, and neither $a^4$ nor $abab$ is the word.
+
+  *Where the argument fails.* The powers of $u c u^{-1}$ are $u c^n u^{-1}$, not repeated blocks. The test is correct after cyclic reduction (statement 2 of [[grp.free.roots-in-free-groups]]): the cyclic reduction of $a b b a^{-1}$ is $bb = b^2$. The "if" direction of the false statement is true.
+source:
+  path: lessons/groups/free/05-cyclic-reduction.md
+  first: 510
+  last: 518
+refutes: grp.free.false-proper-power-seen-in-the-reduced-word
+references:
+- grp.free.roots-in-free-groups

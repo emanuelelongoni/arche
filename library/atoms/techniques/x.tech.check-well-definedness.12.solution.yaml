@@ -1,0 +1,41 @@
+id: x.tech.check-well-definedness.12.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* The two products are two decompositions of one group $A$, so each statement says that a number read off a chosen decomposition is a property of $A$. Two decompositions are not linked by any simple formula. So either find two decompositions that disagree, or compare each decomposition with a quantity that is defined from $A$ alone.
+
+  **Answer.** (a) False. (b) True.
+
+  (a) $\mathbb{Z}/6 \cong \mathbb{Z}/2 \times \mathbb{Z}/3$, because the element $(1, 1)$ of $\mathbb{Z}/2 \times \mathbb{Z}/3$ has order $\operatorname{lcm}(2, 3) = 6$ ([[grp.products.crt]]), so it generates this group of order $6$. One factor against two.
+
+  (b) Let $A$ be the common group, written additively, and suppose $A \cong \mathbb{Z}/m_1 \times \dots \times \mathbb{Z}/m_k$. An element $(x_1, \dots, x_k)$ satisfies $2x = 0$ exactly when $2x_i \equiv 0 \pmod{m_i}$ for each $i$. In $\mathbb{Z}/m$ the equation $2y \equiv 0$ has the two solutions $0$ and $m/2$ when $m$ is even, and only $y = 0$ when $m$ is odd. So the number of solutions of $2x = 0$ in $A$ is $2^e$, where $e$ is the number of $m_i$ that are even. An isomorphism carries solutions of $2x = 0$ to solutions of $2x = 0$, so this number is defined from $A$ without any decomposition, and so is $e$; the same count for the $n_j$ gives the same $e$. For example $\mathbb{Z}/2 \times \mathbb{Z}/6 \cong \mathbb{Z}/2 \times \mathbb{Z}/2 \times \mathbb{Z}/3$, with $e = 2$ both times, and $4$ solutions.
+source:
+  path: lessons/techniques/check-well-definedness.md
+  first: 506
+  last: 529
+solves: x.tech.check-well-definedness.12
+techniques:
+- atom: tech.check-well-definedness
+  citation: '[[tech.check-well-definedness]], comparing each decomposition with the choice-free count;
+    [[tech.study-the-nth-power-map]] (proposed by the abelian cluster; not yet in the registry) for the
+    count, which is the size of the kernel of $x \mapsto 2x$.'
+- atom: tech.study-the-nth-power-map
+  citation: '[[tech.check-well-definedness]], comparing each decomposition with the choice-free count;
+    [[tech.study-the-nth-power-map]] (proposed by the abelian cluster; not yet in the registry) for the
+    count, which is the size of the kernel of $x \mapsto 2x$.'
+references:
+- grp.abelian.finite-structure
+- grp.abelian.invariant-factors
+- grp.products.crt
+- tech.check-well-definedness
+- tech.check-well-definedness.eg-rank
+- tech.study-the-nth-power-map
+annotations:
+  technique_note:
+  - '[[tech.check-well-definedness]], comparing each decomposition with the choice-free count; [[tech.study-the-nth-power-map]]
+    (proposed by the abelian cluster; not yet in the registry) for the count, which is the size of the
+    kernel of $x \mapsto 2x$.'
+  related_uses:
+  - '[[tech.check-well-definedness.eg-rank]], where $F/2F$ plays the same part; [[grp.abelian.finite-structure]],
+    whose uniqueness half extends this count to all primes and powers; [[grp.abelian.invariant-factors]].'

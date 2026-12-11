@@ -1,0 +1,33 @@
+id: grp.products.coproduct-of-abelian-groups.proof-finite-sums-of-images
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof that the direct sum is the coproduct of abelian groups.**
+
+  *Idea.* An element of the direct sum has finitely many non-zero coordinates, so the sum of their images is a finite sum in $B$, and because $B$ is abelian that sum is additive.
+
+  *Existence and uniqueness of $\varphi$.* Since $B$ is abelian, the images of any two $\varphi_i$ commute elementwise. Part 2 of [[grp.products.homs-from-sum-commuting-images]] then gives exactly one homomorphism with $\varphi \circ \iota_i = \varphi_i$, and it is given by the displayed finite sum. (Directly: for $S$ a finite set containing both supports, $\sum_{i \in S} \varphi_i(f(i) + g(i)) = \sum_{i \in S} \varphi_i(f(i)) + \sum_{i \in S} \varphi_i(g(i))$ by additivity of each $\varphi_i$ and by commutativity and associativity of addition in $B$.)
+
+  *$\Phi$ is a bijection.* Surjective: given $(\varphi_i)_i$, the $\varphi$ just built has $\Phi(\varphi) = (\varphi_i)_i$. Injective: if $\varphi \circ \iota_i = \psi \circ \iota_i$ for every $i$, then $\varphi = \psi$ by the uniqueness just proved.
+
+  *$\Phi$ is additive.* For each $i$ and $a \in A_i$, $((\varphi + \psi) \circ \iota_i)(a) = \varphi(\iota_i(a)) + \psi(\iota_i(a))$, so $(\varphi + \psi) \circ \iota_i = \varphi \circ \iota_i + \psi \circ \iota_i$, which is the $i$-th coordinate of $\Phi(\varphi) + \Phi(\psi)$. $\blacksquare$
+source:
+  path: lessons/groups/products/06-infinite-products-and-direct-sums.md
+  first: 307
+  last: 320
+cited_uses:
+- atom: grp.products.homs-from-sum-commuting-images
+  citation: '[[grp.products.homs-from-sum-commuting-images]], [[grp.products.infinite-direct-product]].'
+- atom: grp.products.infinite-direct-product
+  citation: '[[grp.products.homs-from-sum-commuting-images]], [[grp.products.infinite-direct-product]].'
+legacy_target: grp.products.coproduct-of-abelian-groups
+references:
+- grp.products.homs-from-sum-commuting-images
+- grp.products.infinite-direct-product
+annotations:
+  uses_note:
+  - '[[grp.products.homs-from-sum-commuting-images]], [[grp.products.infinite-direct-product]].'
+  packaging:
+  - Direct. The direct computation in brackets is the same idea as the general theorem with the commuting
+    given by $B$ being abelian; it is one proof, not two.

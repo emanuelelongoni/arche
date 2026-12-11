@@ -1,0 +1,19 @@
+id: grp.zoo.a4-derived-subgroup-and-quotient
+kind: statement
+cluster: zoo
+status: draft
+body: |-
+  **Theorem (derived subgroup, quotient and the extension).**
+
+  1. The derived subgroup of $A_4$ is $V$. The quotient $A_4 / V$ is cyclic of order 3, so the abelianisation of $A_4$ is $C_3$.
+  2. $A_4$ is the internal semidirect product of the normal subgroup $V$ by the subgroup $P_4 = \langle x \rangle$: $V \cap P_4 = 1$ and $V P_4 = A_4$. Conjugation by $x$ permutes $a, b, c$ cyclically: $x a x^{-1} = c$, $x c x^{-1} = b$, $x b x^{-1} = a$.
+source:
+  path: lessons/groups/zoo/09-alternating-group-a4.md
+  first: 205
+  last: 210
+references: []
+relations:
+- relation: illuminates
+  target: grp.solvable.solvable-group
+  reason: The chain 1 < V < A_4 has abelian factors V and C_3, so A_4 is solvable, while its only proper
+    non-trivial normal subgroup V is not a direct factor.

@@ -1,0 +1,48 @@
+id: x.grp.actions.orbit-counting.12.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  (a) From the tables of [[grp.actions.eg-s4-and-a4-class-by-class]] and Exercise 10 (the fixed points by cycle type are $5, 3, 1, 2, 0, 1, 0$ for the seven types of $S_5$, with $1, 10, 15, 20, 20, 30, 24$ elements):
+
+  | $n$ | $m_1$ | $m_2$ | $m_3$ | $m_4$ |
+  |---|---|---|---|---|
+  | $4$ | $24/24 = 1$ | $48/24 = 2$ | $120/24 = 5$ | |
+  | $5$ | $120/120 = 1$ | $240/120 = 2$ | $600/120 = 5$ | $1800/120 = 15$ |
+
+  For example $\sum f^3$ over $S_4$ is $64 + 6 \cdot 8 + 8 \cdot 1 = 120$, and $\sum f^4$ over $S_5$ is $625 + 10 \cdot 81 + 15 \cdot 1 + 20 \cdot 16 + 30 \cdot 1 = 1800$.
+
+  (b) *Conjecture.* For $k \le n$, $m_k(n)$ is the number of ways to split a set of $k$ elements into non-empty blocks: $1, 2, 5, 15$ for $k = 1, 2, 3, 4$.
+
+  *Proof.* Let $S_n$ act on the set $X^k$ of $k$-tuples of points by $g \cdot (x_1, \dots, x_k) = (g \cdot x_1, \dots, g \cdot x_k)$; this is an action, as for pairs in [[grp.actions.orbits-on-pairs]]. A tuple is fixed by $g$ exactly when each entry is, so $g$ fixes $f(g)^k$ tuples, and by [[grp.actions.orbit-counting]] $m_k(n)$ is the number of orbits on $X^k$. To a tuple attach its *pattern*: the split of the positions $1, \dots, k$ into blocks, positions $i$ and $j$ lying in one block when $x_i = x_j$. A permutation does not change the pattern, since $g \cdot x_i = g \cdot x_j$ exactly when $x_i = x_j$. Conversely two tuples with the same pattern lie in one orbit: if the pattern has $b$ blocks, each tuple has $b$ distinct values, one per block; the map sending the value of the first tuple on each block to the value of the second on the same block is a bijection between two sets of $b$ points, and it extends to a permutation of all $n$ points, which carries the first tuple to the second. So the orbits match the patterns that occur, and a pattern with $b$ blocks occurs exactly when $b \le n$. For $k \le n$ every split of the $k$ positions has at most $k \le n$ blocks, so all of them occur.
+
+  (c) For $k > n$, $m_k(n)$ is the number of splits of a $k$-element set into at most $n$ blocks, which is smaller than the number of all splits. For example $m_2(1) = 1$ and $m_3(2) = 4$, since the split into three single positions cannot occur with two points.
+
+  *What else a reader might find.* The numbers $1, 2, 5, 15, 52, \dots$ are the Bell numbers. Since $m_1 = 1$ and $m_2 = 2$, the number of fixed points of a random permutation has mean $1$ and variance $1$ for $n \ge 2$ ([[grp.actions.eg-symmetric-group-moments]]); the moments agree with those of a Poisson distribution of mean $1$ up to the $n$-th, which is one way to see that the probability of no fixed point tends to $1/e$.
+source:
+  path: lessons/groups/actions/10-orbit-counting.md
+  first: 742
+  last: 774
+solves: x.grp.actions.orbit-counting.12
+techniques:
+- atom: tech.build-a-set-to-act-on
+  citation: '[[tech.tabulate-and-guess]], [[tech.build-a-set-to-act-on]], [[tech.count-orbits-by-averaging]].'
+- atom: tech.count-orbits-by-averaging
+  citation: '[[tech.tabulate-and-guess]], [[tech.build-a-set-to-act-on]], [[tech.count-orbits-by-averaging]].'
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.tabulate-and-guess]], [[tech.build-a-set-to-act-on]], [[tech.count-orbits-by-averaging]].'
+references:
+- grp.actions.cauchy
+- grp.actions.eg-s4-and-a4-class-by-class
+- grp.actions.eg-symmetric-group-moments
+- grp.actions.orbit-counting
+- grp.actions.orbits-on-pairs
+- tech.build-a-set-to-act-on
+- tech.count-orbits-by-averaging
+- tech.tabulate-and-guess
+annotations:
+  technique_note:
+  - '[[tech.tabulate-and-guess]], [[tech.build-a-set-to-act-on]], [[tech.count-orbits-by-averaging]].'
+  related_uses:
+  - Acting on tuples to turn a power of $f(g)$ into a count of orbits is part 1 of [[grp.actions.orbits-on-pairs]];
+    acting on tuples with a different purpose proves [[grp.actions.cauchy]].

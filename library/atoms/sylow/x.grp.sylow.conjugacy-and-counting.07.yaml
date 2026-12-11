@@ -1,0 +1,23 @@
+id: x.grp.sylow.conjugacy-and-counting.07
+kind: problem
+cluster: sylow
+status: draft
+body: |-
+  The following argument claims to show that any two subgroups of order $p$ of a finite group $G$ are conjugate. Exactly one step is wrong. Which, and why?
+
+  > Let $A$ and $B$ be subgroups of $G$ of order $p$, and let $\Omega$ be the set of conjugates of $A$. Both $A$ and $B$ act on $\Omega$ by conjugation.
+  > (1) A member $R$ of $\Omega$ is fixed by $A$ exactly when $A \le N_G(R)$, and fixed by $B$ exactly when $B \le N_G(R)$.
+  > (2) A $p$-subgroup of $G$ that is contained in $N_G(R)$ is contained in $R$.
+  > (3) So if $A$ fixes $R$ then $A \le R$ by (2), and $A = R$ because both have order $p$. Hence $A$ fixes exactly one member of $\Omega$, namely $A$.
+  > (4) The number of members of $\Omega$ fixed by a group of order $p$ is congruent to $|\Omega|$ modulo $p$. By (3), $|\Omega| \equiv 1 \pmod p$.
+  > (5) By (4) applied to $B$, the number of members of $\Omega$ fixed by $B$ is $1$ modulo $p$, so $B$ fixes some $R \in \Omega$.
+  > (6) By (1) and (2), $B \le R$, and $B = R$ because both have order $p$. So $B$ is a conjugate of $A$.
+source:
+  path: lessons/groups/sylow/03-conjugacy-and-counting.md
+  first: 756
+  last: 783
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

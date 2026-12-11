@@ -1,0 +1,20 @@
+id: grp.abelian.false-every-abelian-group-sum-of-cyclics
+kind: refuted-claim
+cluster: abelian
+status: draft
+body: |-
+  **False: "every abelian group is a direct sum of cyclic groups."**
+
+  *Why it is tempting.* It is true for every finitely generated abelian group ([[grp.abelian.finitely-generated-structure]]), and every abelian group is the union of its finitely generated subgroups. One expects to decompose each finitely generated subgroup and let the decompositions grow with the subgroup.
+source:
+  path: lessons/groups/abelian/12-not-sums-of-cyclics.md
+  first: 452
+  last: 460
+references:
+- grp.abelian.finitely-generated-structure
+relations:
+- relation: generalises
+  target: grp.abelian.false-torsion-free-is-free
+  reason: A torsion-free direct sum of cyclic groups is free abelian (part 1 of the theorem on direct
+    sums of cyclic groups), so "every torsion-free group is free" is this false statement restricted to
+    torsion-free groups; both have the witness Q.

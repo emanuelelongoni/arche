@@ -1,0 +1,26 @@
+id: grp.linear.orders-of-simple-psl
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  **Theorem (orders of the small simple groups $PSL_n(\mathbb{F}_q)$).** With $|PSL_n(\mathbb{F}_q)| = |SL_n(\mathbb{F}_q)| / \gcd(n, q - 1)$ and $|PSL_2(\mathbb{F}_q)| = q(q^2 - 1)/\gcd(2, q - 1)$:
+
+  | group | $PSL_2(\mathbb{F}_4)$ | $PSL_2(\mathbb{F}_5)$ | $PSL_2(\mathbb{F}_7)$ | $PSL_2(\mathbb{F}_8)$ | $PSL_2(\mathbb{F}_9)$ | $PSL_2(\mathbb{F}_{11})$ | $PSL_2(\mathbb{F}_{13})$ |
+  |---|---|---|---|---|---|---|---|
+  | order | $60$ | $60$ | $168$ | $504$ | $360$ | $660$ | $1092$ |
+
+  | group | $PSL_3(\mathbb{F}_2)$ | $PSL_3(\mathbb{F}_3)$ | $PSL_3(\mathbb{F}_4)$ | $PSL_4(\mathbb{F}_2)$ |
+  |---|---|---|---|---|
+  | order | $168$ | $5616$ | $20160$ | $20160$ |
+
+  All eleven groups are simple, by [[grp.linear.psl-simple]]. The simple groups $PSL_n(\mathbb{F}_q)$ of order less than $2000$ are the seven groups of the first table and $PSL_3(\mathbb{F}_2)$; their orders are $60, 60, 168, 168, 360, 504, 660, 1092$. Two orders occur twice in that list, $60$ and $168$, and $20160 = 8!/2$ occurs twice in the second table.
+
+  Equal orders do not by themselves give isomorphic groups. $PSL_2(\mathbb{F}_4) \cong PSL_2(\mathbb{F}_5)$ and $PSL_2(\mathbb{F}_7) \cong PSL_3(\mathbb{F}_2)$ are theorems of the next lesson ([[grp.linear.exceptional-isomorphisms]]), while $PSL_3(\mathbb{F}_4)$ and $PSL_4(\mathbb{F}_2)$ are not isomorphic ([[grp.linear.same-order-not-isomorphic]]); none of this is proved here.
+source:
+  path: lessons/groups/linear/10-psl-simple.md
+  first: 270
+  last: 284
+references:
+- grp.linear.exceptional-isomorphisms
+- grp.linear.psl-simple
+- grp.linear.same-order-not-isomorphic

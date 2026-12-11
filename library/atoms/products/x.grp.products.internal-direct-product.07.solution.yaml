@@ -1,0 +1,28 @@
+id: x.grp.products.internal-direct-product.07.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** (a) $S_3$ with $H = \langle (1\,2) \rangle$ and $K = \langle (1\,3) \rangle$; the least order is $6$. (b) $S_3$ with $H = A_3$ and $K = \langle (1\,2) \rangle$.
+
+  (a) $H \cap K = \lbrace e \rbrace$, and $(1\,2)(1\,3) = (1\,3\,2)$ while $(1\,3)(1\,2) = (1\,2\,3)$. If two elements do not commute the group is not abelian, and every group of order less than $6$ is abelian (orders $1, 2, 3, 5$ give cyclic groups, and a group of order $4$ is $C_4$ or $C_2 \times C_2$, Exercise 11). So $6$ is least.
+
+  (b) $A_3$ has index $2$, so it is normal; $A_3 \cap K = \lbrace e \rbrace$; and $(1\,2)(1\,2\,3) = (2\,3) \ne (1\,3) = (1\,2\,3)(1\,2)$. So one normal subgroup is not enough: the lemma [[grp.products.normal-trivial-intersection-commute]] needs both.
+source:
+  path: lessons/groups/products/02-internal-direct-product.md
+  first: 637
+  last: 654
+solves: x.grp.products.internal-direct-product.07
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]].'
+references:
+- grp.cosets.false-permuting-means-commuting
+- grp.products.false-one-normal-suffices
+- grp.products.normal-trivial-intersection-commute
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]].'
+  related_uses:
+  - $S_3$ is the smallest witness for [[grp.products.false-one-normal-suffices]] and for [[grp.cosets.false-permuting-means-commuting]].

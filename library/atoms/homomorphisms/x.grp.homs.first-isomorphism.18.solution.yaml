@@ -1,0 +1,63 @@
+id: x.grp.homs.first-isomorphism.18.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  (a) *$(2, 3)$.* Two pairs differ by a multiple of $(2, 3)$ only if they give the same value of $3x - 2y$, which suggests $f(x, y) = 3x - 2y$, a homomorphism $G \to \mathbb{Z}$. It is surjective, since $f(1, 1) = 1$. If $3x = 2y$ then $2$ divides $x$, say $x = 2k$, and then $y = 3k$; so $\ker f = N_{2,3}$. Hence $G/N_{2,3} \cong \mathbb{Z}$.
+
+  *$(0, 3)$.* The homomorphism $(x, y) \mapsto (x,\ y + 3\mathbb{Z})$ from $G$ to $\mathbb{Z} \times \mathbb{Z}/3\mathbb{Z}$ is surjective with kernel $\lbrace (0, 3k) \rbrace = N_{0,3}$. Hence $G/N_{0,3} \cong \mathbb{Z} \times \mathbb{Z}/3\mathbb{Z}$. (This is also a case of [[grp.homs.quotient-of-product]].)
+
+  *$(2, 2)$.* Let $f(x, y) = (x - y,\ x + 2\mathbb{Z})$, a homomorphism $G \to \mathbb{Z} \times \mathbb{Z}/2\mathbb{Z}$. Its kernel is the set of $(x, x)$ with $x$ even, which is $N_{2,2}$. It is surjective: $(m, \bar c)$ with $c \in \lbrace 0, 1 \rbrace$ is $f(c, c - m)$. Hence $G/N_{2,2} \cong \mathbb{Z} \times \mathbb{Z}/2\mathbb{Z}$.
+
+  (b) *Conjecture.* The three answers are $\mathbb{Z} \times \mathbb{Z}/d\mathbb{Z}$ with $d = 1, 3, 2$, and in each case $d$ is the greatest common divisor of $a$ and $b$. So: $G/N_{a,b} \cong \mathbb{Z} \times \mathbb{Z}/d\mathbb{Z}$ where $d = \gcd(a, b)$; when $d = 1$ this is $\mathbb{Z}$.
+
+  *Test.* $(a, b) = (4, 6)$, $d = 2$. The proof below gives the map $f(x, y) = (3x - 2y,\ (-x + y) + 2\mathbb{Z})$. Indeed $f(4, 6) = (0, \bar 2) = (0, \bar 0)$; and if $3x = 2y$ then $(x, y) = (2k, 3k)$, and $-x + y = k$ is even exactly when $(x, y)$ is a multiple of $(4, 6)$.
+
+  *Proof.* Write $a = d a'$ and $b = d b'$. Then $a'$ and $b'$ are coprime, so there are integers $u, v$ with $u a' + v b' = 1$. Define
+
+  $$f : G \to \mathbb{Z} \times \mathbb{Z}/d\mathbb{Z}, \qquad f(x, y) = \big(b' x - a' y,\ (ux + vy) + d\mathbb{Z}\big) .$$
+
+  Both components are homomorphisms, so $f$ is one.
+
+  *Kernel.* Suppose $b'x - a'y = 0$ and put $t = ux + vy$. Then
+
+  $$x = (ua' + vb')x = u a' x + v (b' x) = u a' x + v a' y = a' t, \qquad y = (ua' + vb')y = u (a' y) + v b' y = u b' x + v b' y = b' t .$$
+
+  So $(x, y) = t(a', b')$. The second component of $f(x, y)$ is $t + d\mathbb{Z}$, which is zero exactly when $t = ds$ for an integer $s$, and then $(x, y) = s(a, b) \in N_{a,b}$. Conversely $f(a, b) = \big(b'a - a'b,\ (ua + vb) + d\mathbb{Z}\big) = \big(d(b'a' - a'b'),\ d(ua' + vb') + d\mathbb{Z}\big) = (0, d\mathbb{Z})$, the identity, so $N_{a,b} \subseteq \ker f$. Hence $\ker f = N_{a,b}$.
+
+  *Surjective.* Given $(m, c + d\mathbb{Z})$, put $x = vm + a'c$ and $y = -um + b'c$. Then $b'x - a'y = (b'v + a'u)m + (a'b' - a'b')c = m$ and $ux + vy = (uv - uv)m + (ua' + vb')c = c$.
+
+  By [[grp.homs.first-isomorphism]], $G/N_{a,b} \cong \mathbb{Z} \times \mathbb{Z}/d\mathbb{Z}$. $\blacksquare$
+
+  (c) Under the isomorphism, the elements of finite order of $\mathbb{Z} \times \mathbb{Z}/d\mathbb{Z}$ are the pairs with first entry $0$, and there are $d$ of them. The first entry of $f(x, y)$ is $0$ exactly when $(x, y) = t(a', b')$, by the computation of the kernel. So the elements of finite order in $G/N_{a,b}$ are the $d$ cosets of $(0,0), (a', b'), 2(a', b'), \dots, (d-1)(a', b')$; they form a cyclic subgroup of order $d$. Geometrically: the cosets of the points of $\mathbb{Z} \times \mathbb{Z}$ on the line through the origin and $(a, b)$.
+
+  *What else a reader might find.* The map $(x, y) \mapsto (b'x - a'y,\ ux + vy)$ is an automorphism of $\mathbb{Z} \times \mathbb{Z}$, given by an integer matrix of determinant $b'v + a'u = 1$, and it carries $(a, b)$ to $(0, d)$. So the conjecture is the case $(0, d)$, which is a case of [[grp.homs.quotient-of-product]], moved by an automorphism as in Exercise 11. Dividing by two pairs instead of one, $\langle (a, b), (c, e) \rangle$ with $ae - bc \ne 0$, gives a finite group of order $\lvert ae - bc \rvert$.
+source:
+  path: lessons/groups/homomorphisms/05-first-isomorphism.md
+  first: 981
+  last: 1026
+solves: x.grp.homs.first-isomorphism.18
+techniques:
+- atom: tech.identify-a-quotient-by-a-surjection
+  citation: '[[tech.tabulate-and-guess]], [[tech.identify-a-quotient-by-a-surjection]], [[tech.map-into-a-product-by-components]].'
+- atom: tech.map-into-a-product-by-components
+  citation: '[[tech.tabulate-and-guess]], [[tech.identify-a-quotient-by-a-surjection]], [[tech.map-into-a-product-by-components]].'
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.tabulate-and-guess]], [[tech.identify-a-quotient-by-a-surjection]], [[tech.map-into-a-product-by-components]].'
+references:
+- grp.abelian.finitely-generated-structure
+- grp.abelian.smith-normal-form
+- grp.abelian.torsion-subgroup
+- grp.homs.first-isomorphism
+- grp.homs.quotient-of-product
+- tech.identify-a-quotient-by-a-surjection
+- tech.map-into-a-product-by-components
+- tech.tabulate-and-guess
+annotations:
+  technique_note:
+  - '[[tech.tabulate-and-guess]], [[tech.identify-a-quotient-by-a-surjection]], [[tech.map-into-a-product-by-components]].'
+  related_uses:
+  - Changing the basis of $\mathbb{Z}^n$ until the subgroup divided out is spanned by multiples of basis
+    vectors is [[grp.abelian.smith-normal-form]], and the description of the quotient that results is
+    [[grp.abelian.finitely-generated-structure]]. The subgroup in (c) is the torsion subgroup of the quotient
+    ([[grp.abelian.torsion-subgroup]]).

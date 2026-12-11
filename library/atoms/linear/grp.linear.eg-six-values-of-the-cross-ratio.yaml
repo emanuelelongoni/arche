@@ -1,0 +1,32 @@
+id: grp.linear.eg-six-values-of-the-cross-ratio
+kind: example
+cluster: linear
+status: draft
+body: |-
+  **Example (the $24$ orderings of four points give six cross-ratios).** Let $(z_1, z_2, z_3, z_4)$ be distinct points of $F$ with cross-ratio $\lambda$. Reorder them by $\sigma \in S_4$, putting the point $z_{\sigma^{-1}(i)}$ in place $i$, and compute the new cross-ratio from the formula. A computation with the formula (asserted by the script, as an identity of rational functions) gives:
+
+  | reorderings $\sigma$ | new cross-ratio |
+  |---|---|
+  | $e,\ (1\,2)(3\,4),\ (1\,3)(2\,4),\ (1\,4)(2\,3)$ | $\lambda$ |
+  | the coset of $(1\,2)$ | $1/\lambda$ |
+  | the coset of $(2\,3)$ | $1 - \lambda$ |
+  | the coset of $(1\,3)$ | $\lambda/(\lambda - 1)$ |
+  | the coset of $(1\,2\,3)$ | $1/(1 - \lambda)$ |
+  | the coset of $(1\,3\,2)$ | $(\lambda - 1)/\lambda$ |
+
+  Here "coset" means left coset of $V_4 = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$, the normal Klein four-group of $S_4$ ([[grp.permutations.klein-four-in-s4]]). For instance, $\sigma = (1\,2\,3)$ puts $z_3, z_1, z_2, z_4$ in places $1, 2, 3, 4$. And, swapping $z_2$ and $z_3$ gives
+
+  $$\frac{(z_4 - z_3)(z_2 - z_1)}{(z_4 - z_1)(z_2 - z_3)} = 1 - \frac{(z_4 - z_2)(z_3 - z_1)}{(z_4 - z_1)(z_3 - z_2)},$$
+
+  because, writing $1$ over the denominator $(z_4 - z_1)(z_3 - z_2)$, the numerator of the right-hand side is $(z_4 - z_1)(z_3 - z_2) - (z_4 - z_2)(z_3 - z_1)$, which expands to $(z_4 - z_3)(z_1 - z_2)$; and $(z_4 - z_3)(z_1 - z_2)/((z_4 - z_1)(z_3 - z_2))$ is the left-hand side, with the signs of two factors changed. Writing $f_\sigma$ for the function in the table, the reordering rule is a left action of $S_4$ on quadruples, and $\operatorname{cr}(\sigma \cdot Q) = f_\sigma(\operatorname{cr}(Q))$ for every quadruple $Q$; so $f_{\sigma\tau} = f_\sigma \circ f_\tau$, and $\sigma \mapsto f_\sigma$ is a homomorphism from $S_4$ onto the group of the six functions under composition. Its kernel is $V_4$. The six functions permute the three values $0, 1, \infty$ (reading $1/0 = \infty$), each a different way, so the group of functions is a copy of $S_3$: this is the surjection $S_4 \to S_3$ with kernel $V_4$. That the double transpositions keep the cross-ratio is proved without computation in Exercise 12.
+source:
+  path: lessons/groups/linear/06-projective-line.md
+  first: 377
+  last: 394
+references:
+- grp.permutations.klein-four-in-s4
+relations:
+- relation: illuminates
+  target: grp.permutations.s4-modulo-v4
+  reason: The 24 reorderings of four points act on the cross-ratio through a homomorphism from S_4 onto
+    a group of six functions isomorphic to S_3, with kernel the Klein four-group of double transpositions.

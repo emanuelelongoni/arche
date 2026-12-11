@@ -1,0 +1,21 @@
+id: grp.zoo.eg-sl2-f3-as-q8-by-c3
+kind: example
+cluster: zoo
+status: draft
+body: '**Example ($SL_2(\mathbb{F}_3)$ as $Q_8 \rtimes C_3$).** The element $r = \begin{pmatrix} 0 & 1
+  \\ -1 & -1 \end{pmatrix}$ has trace $-1$ and determinant $1$, so it has order $3$ (data sheet). Multiplying
+  out, $r a r^{-1} = b$, $r b r^{-1} = c$ and $r c r^{-1} = a$: conjugation by $r$ permutes the three
+  subgroups of order $4$ of $Q$ cyclically, and so it is an automorphism of $Q \cong Q_8$ of order $3$.
+  $Q$ is normal, $\langle r \rangle \cap Q = \lbrace I \rbrace$ (the orders $3$ and $8$ are coprime),
+  and $|Q \langle r \rangle| = 8 \cdot 3 = 24$, so $SL_2(\mathbb{F}_3)$ is the internal semidirect product
+  $Q \rtimes \langle r \rangle$, with $C_3$ acting on $Q_8$ by rotating $a \to b \to c$. It is not the
+  direct product $Q_8 \times C_3$: that group has a centre of order $2 \cdot 3 = 6$, while $SL_2(\mathbb{F}_3)$
+  has a centre of order $2$ ([[grp.zoo.sl2-f3-data-sheet]]). (A non-trivial action alone would not settle
+  this: a semidirect product with a non-trivial action can still be isomorphic to the direct product,
+  for instance when the action is by inner automorphisms, such as $Q_8$ acting on itself by conjugation.)'
+source:
+  path: lessons/groups/zoo/13-matrix-groups-over-small-fields.md
+  first: 595
+  last: 597
+references:
+- grp.zoo.sl2-f3-data-sheet

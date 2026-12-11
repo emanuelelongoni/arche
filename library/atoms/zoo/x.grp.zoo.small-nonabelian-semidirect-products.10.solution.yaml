@@ -1,0 +1,33 @@
+id: x.grp.zoo.small-nonabelian-semidirect-products.10.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** Step (5), in its second half.
+
+  The first half of step (5) is true ([[grp.products.semidirect-isomorphism-criterion]]). The second half is false. The automorphisms of $C_4$ are $g \mapsto g$ and $g \mapsto g^{-1}$, so composing with one sends $\psi$ to $\psi$ or to $g \mapsto \alpha^{-1} = \alpha^3$. Conjugating inside the abelian group $\mathrm{Aut}(\mathbb{Z}/5)$ changes nothing. Neither move changes the image of $C_4$ in $\mathrm{Aut}(\mathbb{Z}/5)$, which has order $4$ for $\psi$ and order $2$ for $\varphi$. So no sequence of the two moves carries $\psi$ to $\varphi$. Steps (1) to (4) are correct.
+
+  The conclusion is in fact false: $F_{20}$ has trivial centre and $\mathrm{Dic}_5$ has a centre of order $2$ ([[grp.zoo.f20-not-dicyclic]]).
+source:
+  path: lessons/groups/zoo/12-small-nonabelian-semidirect-products.md
+  first: 712
+  last: 736
+solves: x.grp.zoo.small-nonabelian-semidirect-products.10
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.distinguish-by-an-invariant]].'
+references:
+- grp.products.false-same-image-same-product
+- grp.products.semidirect-cyclic-acting-group
+- grp.products.semidirect-isomorphism-criterion
+- grp.zoo.f20-not-dicyclic
+- grp.zoo.false-nontrivial-semidirect-products-of-same-factors-are-isomorphic
+- tech.distinguish-by-an-invariant
+annotations:
+  technique_note:
+  - '[[tech.distinguish-by-an-invariant]].'
+  related_uses:
+  - The size of the image of the acting group is the invariant behind [[grp.zoo.false-nontrivial-semidirect-products-of-same-factors-are-isomorphic]];
+    with the same image, or conjugate images, and a finite cyclic acting group the products do agree ([[grp.products.semidirect-cyclic-acting-group]]),
+    but images of the same size are not enough, as the three actions of $C_2$ on $C_8$ in that false statement
+    show. Another pair of semidirect products told apart by an invariant is in [[grp.products.false-same-image-same-product]].

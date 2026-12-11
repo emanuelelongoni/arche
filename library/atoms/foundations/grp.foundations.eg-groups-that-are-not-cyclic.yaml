@@ -1,0 +1,25 @@
+id: grp.foundations.eg-groups-that-are-not-cyclic
+kind: example
+cluster: foundations
+status: draft
+body: |-
+  **Non-examples (groups that are not cyclic).**
+
+  - *$V_4$ and $(\mathbb{Z}/8)^\times$.* Both have order $4$ and every element squares to $e$ ([[grp.zoo.v4]], [[grp.foundations.eg-units-mod-8]]), so every order is at most $2 < 4$; neither is cyclic, by part 2 of [[grp.foundations.order-of-cyclic-group]].
+  - *$S_3$.* It is not abelian: $(1\,2)(2\,3) = (1\,2\,3)$ while $(2\,3)(1\,2) = (1\,3\,2)$. So it is not cyclic, by [[grp.foundations.cyclic-is-abelian]]. (Its orders are $1, 2, 3$, all below $6$, which gives the same answer.)
+  - *$Q_8$.* Every element has order at most $4 < 8$ ([[grp.zoo.q8]]).
+  - *$(\mathbb{Q}, +)$.* It is not even finitely generated ([[grp.foundations.q-not-finitely-generated]]). Directly: if $\mathbb{Q} = \langle c \rangle$, then $c \ne 0$, and $c/2 = mc$ for some integer $m$, so $m = 1/2$, which is not an integer.
+  - *$(\mathbb{R}, +)$.* A cyclic group is the image of $\mathbb{Z}$ under $k \mapsto g^k$, so it is finite or countable; $\mathbb{R}$ is uncountable.
+
+  Exercise 13 adds $\mathbb{Z} \times \mathbb{Z}$, $\mathbb{Q}^\times$ and $\mathbb{Q}_{>0}$.
+source:
+  path: lessons/groups/foundations/10-cyclic-groups.md
+  first: 409
+  last: 419
+references:
+- grp.foundations.cyclic-is-abelian
+- grp.foundations.eg-units-mod-8
+- grp.foundations.order-of-cyclic-group
+- grp.foundations.q-not-finitely-generated
+- grp.zoo.q8
+- grp.zoo.v4

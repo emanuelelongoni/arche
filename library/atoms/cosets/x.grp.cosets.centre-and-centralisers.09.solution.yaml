@@ -1,0 +1,42 @@
+id: x.grp.cosets.centre-and-centralisers.09.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  (a) Let $g \in C_G(x)$. Then $x \in C_G(g)$, and $C_G(g)$ is a subgroup ([[grp.cosets.centraliser]]), so it contains every power of $x$, in particular $x^k$. So $g$ commutes with $x^k$.
+
+  (b) Since $\gcd(k, n) = 1$ there are integers $a, b$ with $ak + bn = 1$. Then $x = x^{ak + bn} = (x^k)^a (x^n)^b = (x^k)^a$, using $x^n = e$. So $x$ is a power of $x^k$, and (a) applied to $x^k$ and the exponent $a$ gives $C_G(x^k) \subseteq C_G((x^k)^a) = C_G(x)$. With (a), equality.
+
+  (c) Let $G = \mathbb{Z} \times S_3$, with the first factor written additively and products taken coordinate by coordinate, and let $x = (1, c)$ with $c = (1\,2\,3)$. Then $x$ has infinite order, since its first coordinate does. Its centraliser is $\mathbb{Z} \times C_{S_3}(c) = \mathbb{Z} \times A_3$, because $(m, \sigma)$ commutes with $(1, c)$ exactly when $\sigma$ commutes with $c$, and $C_{S_3}(c) = A_3$ ([[grp.cosets.eg-centres-of-small-groups]]). But $x^3 = (3, c^3) = (3, e)$, and $(3, e)$ commutes with every $(m, \sigma)$. So $C_G(x^3) = G \ne C_G(x)$. For the same $x$, $k = 2$ happens to give equality, since $x^2 = (2, c^2)$ and $c^2$ also generates $A_3$. What fails for elements of infinite order is the argument of (b): $x$ is a power of $x^k$ only when $k = \pm 1$, since $(x^k)^a = x$ would give $x^{ka - 1} = e$, which for $x$ of infinite order forces $ka = 1$. The condition $k \ne 0$ in the question excludes the empty case $x^0 = e$, whose centraliser is $G$ for every $x$.
+source:
+  path: lessons/groups/cosets/12-centre-and-centralisers.md
+  first: 690
+  last: 711
+solves: x.grp.cosets.centre-and-centralisers.09
+techniques:
+- atom: tech.bezout-on-exponents
+  citation: '[[tech.check-on-generators]] in (a), [[tech.bezout-on-exponents]] in (b), [[tech.test-against-infinite-groups]]
+    in (c).'
+- atom: tech.check-on-generators
+  citation: '[[tech.check-on-generators]] in (a), [[tech.bezout-on-exponents]] in (b), [[tech.test-against-infinite-groups]]
+    in (c).'
+- atom: tech.test-against-infinite-groups
+  citation: '[[tech.check-on-generators]] in (a), [[tech.bezout-on-exponents]] in (b), [[tech.test-against-infinite-groups]]
+    in (c).'
+references:
+- grp.cosets.centraliser
+- grp.cosets.eg-centres-of-small-groups
+- grp.foundations.order-of-power
+- tech.bezout-on-exponents
+- tech.check-on-generators
+- tech.test-against-infinite-groups
+annotations:
+  technique_note:
+  - '[[tech.check-on-generators]] in (a), [[tech.bezout-on-exponents]] in (b), [[tech.test-against-infinite-groups]]
+    in (c).'
+  related_uses:
+  - 'The same identity $x = (x^k)^a$ shows that $\langle x^k \rangle = \langle x \rangle$ when $k$ is
+    coprime to $n$ ([[grp.foundations.order-of-power]]), and that conjugation by $x$ and by $x^k$ fix
+    the same subgroups in that case. Equivalently, (a) is parts 2 and 3 of [[grp.cosets.centraliser]]:
+    $C_G(x) = C_G(\langle x \rangle)$ by part 2 with $S = \lbrace x \rbrace$, and $C_G(\langle x \rangle)
+    \subseteq C_G(x^k)$ by part 3, since $x^k \in \langle x \rangle$.'

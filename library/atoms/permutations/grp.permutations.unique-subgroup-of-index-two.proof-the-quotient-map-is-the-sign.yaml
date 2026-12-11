@@ -1,0 +1,28 @@
+id: grp.permutations.unique-subgroup-of-index-two.proof-the-quotient-map-is-the-sign
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  **Proof B: the quotient map is the sign.**
+
+  *Idea.* A subgroup of index $2$ is the kernel of a homomorphism onto a group of order $2$, and there is only one non-trivial homomorphism from $S_n$ to a group of order $2$.
+
+  Let $n \ge 2$ and $H \le S_n$ of index $2$. $H$ is normal ([[grp.cosets.index-two-normal]]), so the quotient map $q : S_n \to S_n / H$ is a homomorphism onto a group of order $2$ with kernel $H$. A group of order $2$ is isomorphic to $\lbrace 1, -1 \rbrace$ under multiplication, by the isomorphism sending the identity to $1$ and the other element to $-1$; composing, we get a homomorphism $\phi : S_n \to \lbrace 1, -1 \rbrace$ onto, with kernel $H$. By [[grp.permutations.sign-is-unique]], $\operatorname{sgn}$ is the only homomorphism from $S_n$ onto $\lbrace 1, -1 \rbrace$, so $\phi = \operatorname{sgn}$ and $H = \ker \phi = A_n$.
+source:
+  path: lessons/groups/permutations/06-alternating-group.md
+  first: 343
+  last: 355
+cited_uses:
+- atom: grp.cosets.index-two-normal
+  citation: '[[grp.cosets.index-two-normal]], [[grp.permutations.sign-is-unique]].'
+- atom: grp.permutations.sign-is-unique
+  citation: '[[grp.cosets.index-two-normal]], [[grp.permutations.sign-is-unique]].'
+legacy_target: grp.permutations.unique-subgroup-of-index-two
+references:
+- grp.cosets.index-two-normal
+- grp.permutations.sign-is-unique
+annotations:
+  uses_note:
+  - '[[grp.cosets.index-two-normal]], [[grp.permutations.sign-is-unique]].'
+  packaging:
+  - Direct.

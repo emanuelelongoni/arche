@@ -1,0 +1,45 @@
+id: x.grp.cosets.cosets.06.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** (a) Left and right cosets agree: $\langle i \rangle$ and $\lbrace j, -j, k, -k \rbrace$. (b) The left cosets are $H$ and
+
+  $$\begin{aligned} (1\,2)(3\,4) H &= \lbrace (1\,2)(3\,4), (2\,4\,3), (1\,4\,3) \rbrace, \\ (1\,3)(2\,4) H &= \lbrace (1\,3)(2\,4), (1\,4\,2), (2\,3\,4) \rbrace, \\ (1\,4)(2\,3) H &= \lbrace (1\,4)(2\,3), (1\,3\,4), (1\,2\,4) \rbrace ; \end{aligned}$$
+
+  the right cosets are $H$ and
+
+  $$\begin{aligned} H (1\,2)(3\,4) &= \lbrace (1\,2)(3\,4), (1\,3\,4), (2\,3\,4) \rbrace, \\ H (1\,3)(2\,4) &= \lbrace (1\,3)(2\,4), (1\,2\,4), (2\,4\,3) \rbrace, \\ H (1\,4)(2\,3) &= \lbrace (1\,4)(2\,3), (1\,4\,2), (1\,4\,3) \rbrace . \end{aligned}$$
+
+  Only $H$ itself is both a left and a right coset.
+
+  (a) $j \langle i \rangle = \lbrace j, ji, -j, -ji \rbrace = \lbrace j, -k, -j, k \rbrace$ and $\langle i \rangle j = \lbrace j, ij, -j, -ij \rbrace = \lbrace j, k, -j, -k \rbrace$, the same set. The subgroup has $4$ elements and $Q_8$ has $8$, so these two cosets, $\langle i \rangle$ and $\lbrace \pm j, \pm k \rbrace$, are all of them on each side.
+
+  (b) $H = \lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$. The three products of two disjoint transpositions are not in $H$ and lie in different left cosets: for two of them, $x$ and $y$, the element $x^{-1} y = xy$ is the third, which is not in $H$. So they represent three distinct left cosets, and with $H$ these are four cosets of size $3$ covering the $12$ elements of $A_4$. For instance $(1\,2)(3\,4)(1\,2\,3) = (2\,4\,3)$ and $(1\,2)(3\,4)(1\,3\,2) = (1\,4\,3)$. The right cosets are found in the same way, with the factors in the other order: $(1\,2\,3)(1\,2)(3\,4) = (1\,3\,4)$ and $(1\,3\,2)(1\,2)(3\,4) = (2\,3\,4)$.
+
+  If a left coset $gH$ equals a right coset $Hk$, then $g \in Hk$, so $Hk = Hg$ by [[grp.cosets.coset-equality]]; so $gH$ is a right coset exactly when $gH = Hg$. Each of the three cosets above contains its representative $g$, a product of two transpositions, and comparing the lists shows $gH \ne Hg$ in all three cases: for instance $(2\,4\,3) \in (1\,2)(3\,4)H$ but $(2\,4\,3) \notin H(1\,2)(3\,4)$. So only $H$ is both.
+
+  The set $\lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$, a copy of $V_4$, meets every left coset and every right coset exactly once: it is a left and a right transversal at the same time.
+source:
+  path: lessons/groups/cosets/01-cosets.md
+  first: 578
+  last: 609
+solves: x.grp.cosets.cosets.06
+techniques:
+- atom: tech.turn-coset-equality-into-membership
+  citation: '[[tech.turn-coset-equality-into-membership]]: the representatives are shown to give distinct
+    cosets by testing whether $x^{-1} y \in H$.'
+references:
+- grp.cosets.coset-equality
+- grp.cosets.dedekind-group
+- grp.zoo.a4
+- grp.zoo.q8
+- tech.turn-coset-equality-into-membership
+annotations:
+  technique_note:
+  - '[[tech.turn-coset-equality-into-membership]]: the representatives are shown to give distinct cosets
+    by testing whether $x^{-1} y \in H$.'
+  related_uses:
+  - Which left cosets are also right cosets is answered in general by Exercise 18. The subgroups of $Q_8$
+    all have the property seen in (a) ([[grp.zoo.q8]], [[grp.cosets.dedekind-group]]). $A_4$ and its subgroups
+    are in [[grp.zoo.a4]].

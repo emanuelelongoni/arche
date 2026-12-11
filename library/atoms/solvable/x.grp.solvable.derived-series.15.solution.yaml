@@ -1,0 +1,56 @@
+id: x.grp.solvable.derived-series.15.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  **Answer.** (a) $2$, $3$, $3$. (b), (c) $U_n$ has derived length $\lceil \log_2 n \rceil$ and $B_n$ has derived length $1 + \lceil \log_2 n \rceil$. (d) Over $\mathbb{F}_2$, $B_n = U_n$, of derived length $\lceil \log_2 n \rceil$.
+
+  Write $E_{ij}$ for the matrix with $1$ in place $(i,j)$ and $0$ elsewhere, and $x_{ij}(z) = I + zE_{ij}$ for $i < j$ and $z \in F$. For $m \ge 1$ let $N(m)$ be the set of $n \times n$ matrices $A$ with $A_{ij} = 0$ unless $j - i \ge m$, and $U(m) = \lbrace I + A : A \in N(m) \rbrace$. So $U(1) = U_n$, and $U(m) = 1$ once $m \ge n$.
+
+  *Step 1: $B_n' = U_n$.* The diagonal of a product of upper triangular matrices is the product of the diagonals, so taking the diagonal is a homomorphism from $B_n$ onto the abelian group $(F^\times)^n$, with kernel $U_n$; hence $B_n' \le U_n$. For a diagonal matrix $h$ with entries $t_1, \dots, t_n$, $h x_{ij}(z) h^{-1} = x_{ij}(t_i t_j^{-1} z)$, so $[h, x_{ij}(z)] = x_{ij}((t_i t_j^{-1} - 1) z)$. Taking $t_i = t \ne 0, 1$ and all other entries $1$, every $x_{ij}(w)$ is a commutator. The $x_{ij}(w)$ generate $U_n$: multiplying a unitriangular matrix on the left by suitable $x_{ij}(w)$ clears its entries above the diagonal row by row, from the bottom row up, until the identity is reached. So $U_n \le B_n'$.
+
+  *Step 2: $U(m)$ is a group and $U(m)' \le U(2m)$.* If $A \in N(a)$ and $C \in N(b)$ then $AC \in N(a + b)$: the entry $(AC)_{ik} = \sum_j A_{ij} C_{jk}$ has a non-zero term only if $j - i \ge a$ and $k - j \ge b$. Hence $(I + A)(I + C) = I + (A + C + AC)$ lies in $U(m)$ when $A, C \in N(m)$, and $(I + A)^{-1} = I - A + A^2 - \dots \pm A^{n-1}$ (a finite sum, since $A^n = 0$) lies in $U(m)$. So $U(m)$ is a subgroup. The map $I + A \mapsto A + N(2m)$, from $U(m)$ to the additive group $N(m)/N(2m)$, is a homomorphism, because $A + C + AC \equiv A + C$ modulo $N(2m)$. Its image is abelian and its kernel is $U(2m)$, so $U(m)' \le U(2m)$.
+
+  *Step 3: $U(2m) \le U(m)'$.* For $i < j < k$, $[x_{ij}(z), x_{jk}(1)] = x_{ik}(z)$, by multiplying out (all products $E_{ij}E_{ij}$, $E_{jk}E_{ij}$, $E_{ik}E_{ij}$ and so on vanish except $E_{ij}E_{jk} = E_{ik}$). If $k - i \ge 2m$, take $j = i + m$; then $x_{ij}(z)$ and $x_{jk}(1)$ both lie in $U(m)$, so $x_{ik}(z) \in U(m)'$. The $x_{ik}(z)$ with $k - i \ge 2m$ generate $U(2m)$, by the same clearing of entries as in Step 1, which never leaves $U(2m)$. So $U(2m) \le U(m)'$.
+
+  *Conclusion.* By Steps 2 and 3, $U(m)' = U(2m)$, so by induction $U_n^{(k)} = U(2^k)$. This is trivial exactly when $2^k \ge n$, so $U_n$ has derived length $\lceil \log_2 n \rceil$. By Step 1 and Part 0 of [[grp.solvable.derived-series-functorial]], $B_n^{(k+1)} = U_n^{(k)}$, so $B_n$ has derived length $1 + \lceil \log_2 n \rceil$ (for $n \ge 2$; and $B_1 = F^\times$ has length $1$, which the formula also gives). For $n = 2, 3, 4$ this is $2, 3, 3$, which answers (a). The guess in (b) comes from tabulating (a) together with $n = 5$ (length $4$) and seeing the jumps at $n = 3$ and $n = 5$, just after the powers of $2$.
+
+  (d) Over $\mathbb{F}_2$, the only diagonal entry available is $1$, so $B_n = U_n$; Steps 2 and 3 did not use the size of $F$, so the derived length is $\lceil \log_2 n \rceil$. For $n = 2$ this is the group of order $2$ in [[grp.solvable.eg-triangular-matrices-2x2]].
+
+  A reader might also find: $U(m)/U(m+1)$ is central in $U_n/U(m+1)$, which says that $U_n$ is nilpotent of class $n - 1$, far more than its derived length; this is the subject of [[grp.nilpotent.central-series]]. Every subgroup of $GL_n(\mathbb{F}_p)$ of $p$-power order is conjugate into $U_n$ ([[grp.sylow.sylow-of-gl]]), which gives another proof that finite $p$-groups are solvable.
+source:
+  path: lessons/groups/solvable/03-derived-series.md
+  first: 706
+  last: 738
+solves: x.grp.solvable.derived-series.15
+techniques:
+- atom: tech.reduce-to-the-identity-by-generators
+  citation: '[[tech.tabulate-and-guess]] for (b); [[tech.reduce-to-the-identity-by-generators]] for the
+    generation of $U_n$ and $U(2m)$; [[tech.write-generators-as-commutators]], in the variant that places
+    generators inside a derived subgroup, for Steps 1 and 3.'
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.tabulate-and-guess]] for (b); [[tech.reduce-to-the-identity-by-generators]] for the
+    generation of $U_n$ and $U(2m)$; [[tech.write-generators-as-commutators]], in the variant that places
+    generators inside a derived subgroup, for Steps 1 and 3.'
+- atom: tech.write-generators-as-commutators
+  citation: '[[tech.tabulate-and-guess]] for (b); [[tech.reduce-to-the-identity-by-generators]] for the
+    generation of $U_n$ and $U(2m)$; [[tech.write-generators-as-commutators]], in the variant that places
+    generators inside a derived subgroup, for Steps 1 and 3.'
+references:
+- grp.nilpotent.central-series
+- grp.solvable.derived-series-functorial
+- grp.solvable.eg-triangular-matrices-2x2
+- grp.solvable.sn-not-solvable
+- grp.sylow.sylow-of-gl
+- tech.reduce-to-the-identity-by-generators
+- tech.tabulate-and-guess
+- tech.write-generators-as-commutators
+annotations:
+  technique_note:
+  - '[[tech.tabulate-and-guess]] for (b); [[tech.reduce-to-the-identity-by-generators]] for the generation
+    of $U_n$ and $U(2m)$; [[tech.write-generators-as-commutators]], in the variant that places generators
+    inside a derived subgroup, for Steps 1 and 3.'
+  related_uses:
+  - That triangular matrices form a solvable group is a stated result of the cluster, `grp.solvable.triangular-matrices-solvable`,
+    in `lesson.grp.solvable.mixed-sheet`. Writing generators as commutators is how [[grp.solvable.sn-not-solvable]]
+    shows that $A_n$ is perfect, with $3$-cycles in place of the $x_{ij}(z)$.

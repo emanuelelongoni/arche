@@ -1,0 +1,34 @@
+id: x.grp.linear.exceptional-isomorphisms.09.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  Compare centres and numbers of elements of order $2$; both are preserved by isomorphisms.
+
+  *Centres.* $Z(S_5)$ is trivial ([[grp.permutations.centre-of-sn]]). $Z(SL_2(\mathbb{F}_5)) = \lbrace I, -I \rbrace$ ([[grp.linear.centre-of-gl]]). In $A_5 \times C_2$ the element $(e, c)$, with $c$ the generator of $C_2$, is central. So $S_5$ is isomorphic to neither of the other two.
+
+  *Elements of order $2$.* $SL_2(\mathbb{F}_5)$ has exactly one, $-I$, by the lemma in the proof of [[grp.linear.sl2-f3-structure]] ($1 \ne -1$ in $\mathbb{F}_5$). In $A_5 \times C_2$ the element $(a, c^j)$ has order $2$ exactly when $a^2 = e$ and $(a, c^j) \ne (e, e)$: there are $16$ choices of $a$ ($e$ and the $15$ products of two disjoint transpositions) and $2$ of $j$, less the identity, so $31$ elements. Since $1 \ne 31$, $SL_2(\mathbb{F}_5) \not\cong A_5 \times C_2$.
+
+  (For the record, $S_5$ has $10 + 15 = 25$ elements of order $2$, so the count alone separates all three.)
+source:
+  path: lessons/groups/linear/11-exceptional-isomorphisms.md
+  first: 968
+  last: 986
+solves: x.grp.linear.exceptional-isomorphisms.09
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.distinguish-by-an-invariant]].'
+references:
+- grp.linear.centre-of-gl
+- grp.linear.false-sl2-f5-is-s5
+- grp.linear.sl2-f3-structure
+- grp.permutations.centre-of-sn
+- grp.zoo.gl2-f3-not-a-direct-product
+- grp.zoo.pair-q8-and-d4
+- tech.distinguish-by-an-invariant
+annotations:
+  technique_note:
+  - '[[tech.distinguish-by-an-invariant]].'
+  related_uses:
+  - '[[grp.linear.false-sl2-f5-is-s5]]; [[grp.zoo.gl2-f3-not-a-direct-product]], the same comparison one
+    size down, with $SL_2(\mathbb{F}_3) \times C_2$, $S_4 \times C_2$ and $GL_2(\mathbb{F}_3)$; [[grp.zoo.pair-q8-and-d4]].'

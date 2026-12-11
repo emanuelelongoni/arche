@@ -1,0 +1,33 @@
+id: x.grp.nilpotent.finite-characterisation.09.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  **Answer.** Step (4). Two normal subgroups can share far more than $e$; nothing makes $H \cap K$ trivial. The other steps are correct.
+
+  A marker accepts step (4) with any reason that says that $H \cap K$ need not be trivial (for instance "$H \cap K$ can be larger than $\lbrace e \rbrace$", or "being normal and lying in both does not make a subgroup trivial"). For the group, a marker accepts any group with normal subgroups $H$, $K$ and elements $h \in H$, $k \in K$ with $hk \ne kh$, and checks that $hk \ne kh$; any non-abelian group with $H = K = G$ will do, for instance $S_3$ with $h = (1\,2)$ and $k = (1\,2\,3)$. The expected answer is the one below.
+
+  A group where the conclusion fails: $Q_8$ with $H = \langle i \rangle$ and $K = \langle j \rangle$, each of index $2$ and so normal. Here $H \cap K = \lbrace \pm 1 \rbrace$ and $[i, j] = (-i)(-j) i j = (ij)(ij) = k^2 = -1 \ne 1$.
+
+  Steps (1) to (3) and (5) prove a true theorem once (4) is replaced by a hypothesis: if $H \cap K = \lbrace e \rbrace$ then $H$ and $K$ commute elementwise. For Sylow subgroups for different primes the intersection is trivial by Lagrange's theorem, which is how part 1 of [[grp.nilpotent.direct-product-of-sylows]] goes.
+source:
+  path: lessons/groups/nilpotent/06-finite-characterisation.md
+  first: 651
+  last: 677
+solves: x.grp.nilpotent.finite-characterisation.09
+techniques:
+- atom: tech.trap-a-commutator-in-two-normal-subgroups
+  citation: '[[tech.trap-a-commutator-in-two-normal-subgroups]].'
+references:
+- grp.nilpotent.commutator-subgroup-basics
+- grp.nilpotent.direct-product-of-sylows
+- grp.products.normal-trivial-intersection-commute
+- grp.sylow.order-pq
+- tech.trap-a-commutator-in-two-normal-subgroups
+annotations:
+  technique_note:
+  - '[[tech.trap-a-commutator-in-two-normal-subgroups]].'
+  related_uses:
+  - '[[grp.products.normal-trivial-intersection-commute]] is the correct statement; the same commutator
+    lands in $H \cap K$ in [[grp.sylow.order-pq]], and in [[grp.nilpotent.commutator-subgroup-basics]]
+    the subgroup $[H, K]$ is shown to lie in $H \cap K$.'

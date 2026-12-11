@@ -1,0 +1,33 @@
+id: grp.order.eg-finite-divisor-sets
+kind: example
+cluster: order
+status: draft
+body: |-
+  **Example (finite sets of numbers under divisibility).** Each set below is ordered by divisibility; an upper bound of a set of numbers is a common multiple lying in the set.
+
+  - $P_1 = \lbrace 1, 2, 3, 4, 12 \rbrace$ is a lattice. Its incomparable pairs are $2, 3$ and $3, 4$; each has $12$ as its only upper bound and $1$ as its only lower bound, so $12$ is the join and $1$ the meet. Comparable pairs have the smaller as meet and the larger as join. But $P_1$ is not a sublattice of $D(12)$: in $D(12)$ the join of $2$ and $3$ is $6$, which is not in $P_1$.
+  - $P_2 = \lbrace 1, 2, 3, 4, 9 \rbrace$ is not a lattice: $4$ and $9$ have no upper bound in $P_2$, since a common multiple of $4$ and $9$ is a multiple of $36$. Neither do $2$ and $3$.
+  - In $P_3 = \lbrace 1, 2, 3, 4, 12, 24, 36 \rbrace$ the upper bounds of $\lbrace 2, 3 \rbrace$ are the multiples of $6$ in $P_3$, namely $12$, $24$ and $36$; and $12$ divides the other two, so $2 \vee 3 = 12$. But $24$ and $36$ have no upper bound, since a common multiple is a multiple of $72$. So $P_3$ is not a lattice.
+  - In $P_4 = \lbrace 1, 2, 3, 30, 42 \rbrace$ the upper bounds of $\lbrace 2, 3 \rbrace$ are $30$ and $42$, and neither divides the other, so $\lbrace 2, 3 \rbrace$ has two upper bounds and no join. Dually, the lower bounds of $\lbrace 30, 42 \rbrace$ are $1$, $2$ and $3$, and $\lbrace 30, 42 \rbrace$ has no meet. Its Hasse diagram:
+
+  ```
+     30      42
+      | \    / |
+      |  \  /  |
+      |   \/   |
+      |   /\   |
+      |  /  \  |
+      | /    \ |
+      2        3
+       \      /
+        \    /
+          1
+  ```
+
+  $P_4$ is the four-element poset of [[grp.order.false-bounded-pairs-have-suprema]] with $1$ added at the bottom.
+source:
+  path: lessons/groups/order/09-lattice.md
+  first: 378
+  last: 401
+references:
+- grp.order.false-bounded-pairs-have-suprema

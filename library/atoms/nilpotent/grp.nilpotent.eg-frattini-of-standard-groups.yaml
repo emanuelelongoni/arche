@@ -1,0 +1,25 @@
+id: grp.nilpotent.eg-frattini-of-standard-groups
+kind: example
+cluster: nilpotent
+status: draft
+body: |-
+  **Example (cyclic groups, elementary abelian groups, $D_4$ and $Q_8$).**
+
+  *Cyclic groups.* The subgroups of $\mathbb{Z}/n$ are the groups $\langle d \rangle$ for the positive divisors $d$ of $n$, and $\langle d \rangle \le \langle d' \rangle$ exactly when $d'$ divides $d$ ([[grp.zoo.cn-subgroup-lattice]]). So the maximal subgroups are the $\langle p \rangle$ for the primes $p$ dividing $n$. A residue lies in all of them exactly when it is divisible by every prime dividing $n$, that is, by $\operatorname{rad}(n)$. Hence
+
+  $$\Phi(\mathbb{Z}/n) = \langle \operatorname{rad}(n) \rangle , \qquad \text{of order } n/\operatorname{rad}(n) \text{ and index } \operatorname{rad}(n) .$$
+
+  So $\Phi(\mathbb{Z}/12) = \lbrace 0, 6 \rbrace$, $\Phi(\mathbb{Z}/8) = \lbrace 0, 2, 4, 6 \rbrace$ and $\Phi(\mathbb{Z}/30) = \lbrace 0 \rbrace$. The Frattini subgroup of a cyclic group is trivial exactly when $n$ is a product of distinct primes, and a cyclic group of order $p^k$ with $k \ge 1$ has $\Phi$ of index $p$.
+
+  *Elementary abelian groups.* Let $E = (\mathbb{Z}/p)^n$. For a vector $v \ne 0$ choose a coordinate $i$ with $v_i \ne 0$. The subgroup of vectors whose $i$-th coordinate is $0$ has index $p$, so it is maximal (a subgroup strictly between it and $E$ would have index strictly between $1$ and $p$ and dividing $p$), and it does not contain $v$. So $\Phi(E)$ is trivial.
+
+  *$D_4$ and $Q_8$.* In $D_4$ the subgroups of order $4$ are $\langle r \rangle$, $\langle r^2, s \rangle$ and $\langle r^2, rs \rangle$, and every subgroup of order $1$ or $2$ lies in one of them ([[grp.zoo.d4-subgroup-lattice]]). So these three are the maximal subgroups and $\Phi(D_4) = \langle r^2 \rangle$, of order $2$. In $Q_8$ the maximal subgroups are $\langle i \rangle$, $\langle j \rangle$ and $\langle k \rangle$ ([[grp.zoo.q8-subgroup-lattice]]), which meet in $\Phi(Q_8) = \lbrace 1, -1 \rbrace$. In both groups the Frattini subgroup is the centre and also the derived subgroup. More $p$-groups are worked in [[grp.pgroups.eg-frattini-of-small-p-groups]].
+source:
+  path: lessons/groups/nilpotent/09-frattini-subgroup.md
+  first: 396
+  last: 408
+references:
+- grp.pgroups.eg-frattini-of-small-p-groups
+- grp.zoo.cn-subgroup-lattice
+- grp.zoo.d4-subgroup-lattice
+- grp.zoo.q8-subgroup-lattice

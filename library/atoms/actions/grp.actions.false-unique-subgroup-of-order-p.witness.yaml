@@ -1,0 +1,15 @@
+id: grp.actions.false-unique-subgroup-of-order-p.witness
+kind: witness
+cluster: actions
+status: draft
+body: |-
+  $V_4$ with $p = 2$ has three subgroups of order $2$: $\lbrace e, a \rbrace$, $\lbrace e, b \rbrace$, $\lbrace e, ab \rbrace$. So does $S_3$. With $p$ odd, $C_3 \times C_3$, the pairs $(x, y)$ of elements of $C_3$ multiplied componentwise ([[grp.products.direct-product]]), has four subgroups of order $3$ (Exercise 16).
+
+  *Where the argument fails.* The count in Proof A gives the number of solutions of $x^p = e$ only modulo $p$, so the number of subgroups of order $p$ is known only modulo $p$: it is $1$, or $p + 1$, or $2p + 1$, and so on. For $V_4$ it is $3 = 2 + 1$.
+source:
+  path: lessons/groups/actions/09-cauchy.md
+  first: 434
+  last: 442
+refutes: grp.actions.false-unique-subgroup-of-order-p
+references:
+- grp.products.direct-product

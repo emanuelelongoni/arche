@@ -1,0 +1,26 @@
+id: x.grp.homs.second-isomorphism.04.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** False.
+
+  *Witness.* $G = S_4$, $N = V_4$, and $H$ the copy of $S_3$ fixing $4$. By the opening pair, $HN = S_4$. But $H$ is not normal: $(1\,4)(1\,2)(1\,4)^{-1} = (2\,4)$, which moves $4$ and so is not in $H$.
+
+  The theorem still gives $S_4/V_4 \cong H/(H \cap V_4) = H$. A subgroup can be isomorphic to a quotient of $G$ without being normal; what is normal here is $N$, and the isomorphism says nothing about how $G$ conjugates $H$.
+source:
+  path: lessons/groups/homomorphisms/06-second-isomorphism.md
+  first: 446
+  last: 463
+solves: x.grp.homs.second-isomorphism.04
+techniques: []
+references:
+- grp.cosets.false-factorisation-needs-normal-factor
+- x.grp.homs.second-isomorphism.15
+annotations:
+  technique_note:
+  - None from the registry. The witness is the opening pair, and one conjugate is computed with the rule
+    that conjugating a cycle relabels its entries.
+  related_uses:
+  - '[[grp.cosets.false-factorisation-needs-normal-factor]], a factorisation of $S_4$ with neither factor
+    normal; [[x.grp.homs.second-isomorphism.15]], where complements of one normal subgroup are compared.'

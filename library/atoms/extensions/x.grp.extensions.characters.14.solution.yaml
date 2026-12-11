@@ -1,0 +1,63 @@
+id: x.grp.extensions.characters.14.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  (a) For a representation $(V, \rho)$ of $G$ define the linear map
+
+  $$T_V = \sum_{g \in G}\overline{f(g)}\,\rho(g) : V \to V .$$
+
+  *Step 1: $T_V$ commutes with the action.* For $h \in G$,
+
+  $$\rho(h)\,T_V\,\rho(h)^{-1} = \sum_{g}\overline{f(g)}\,\rho(hgh^{-1}) = \sum_{k}\overline{f(h^{-1}kh)}\,\rho(k) = \sum_{k}\overline{f(k)}\,\rho(k) = T_V ,$$
+
+  where $k = hgh^{-1}$ runs through $G$ as $g$ does, and $f(h^{-1}kh) = f(k)$ because $f$ is a class function. So $T_V$ is a homomorphism of representations from $V$ to itself.
+
+  *Step 2: $T_V = 0$ if $V$ is irreducible.* By part 2 of [[grp.extensions.schur-lemma]], $T_V = \lambda\,\mathrm{id}$ for some $\lambda \in \mathbb{C}$. Taking traces,
+
+  $$\lambda\dim V = \operatorname{tr}T_V = \sum_{g}\overline{f(g)}\,\chi_V(g) = |G|\,\langle \chi_V, f \rangle = 0 .$$
+
+  As $\dim V \ne 0$, $\lambda = 0$.
+
+  *Step 3: $T_V = 0$ for every $V$.* Write $V = U_1 \oplus \dots \oplus U_k$ with the $U_i$ irreducible invariant subspaces ([[grp.extensions.complete-reducibility]]). Each $\rho(g)$ maps $U_i$ into itself, so $T_V$ does, and on $U_i$ it is $T_{U_i}$, which is $0$ by Step 2. So $T_V$ is $0$ on each summand, hence on $V$.
+
+  *Step 4: the regular representation.* Apply Step 3 to $V = \mathbb{C}[G]$, with basis $(e_g)$ and $\rho(g)e_x = e_{gx}$, and evaluate at the basis vector $e_e$:
+
+  $$0 = T_V\,e_e = \sum_{g}\overline{f(g)}\,e_g .$$
+
+  The $e_g$ are linearly independent, so $\overline{f(g)} = 0$ for every $g$. Hence $f = 0$.
+
+  (b) Let $\chi_1, \dots, \chi_r$ be the irreducible characters. They are linearly independent ([[grp.extensions.character-determines-representation]], part 4). Let $a$ be any class function and put
+
+  $$f = a - \sum_{i=1}^{r}\langle a, \chi_i \rangle\,\chi_i .$$
+
+  This is a class function, and by orthogonality $\langle f, \chi_j \rangle = \langle a, \chi_j \rangle - \langle a, \chi_j \rangle = 0$ for each $j$; hence also $\langle \chi_j, f \rangle = \overline{\langle f, \chi_j \rangle} = 0$. By (a), $f = 0$, so $a = \sum_i \langle a, \chi_i \rangle\chi_i$. So the $\chi_i$ span the class functions, and being independent they are a basis. The space of class functions has dimension equal to the number $k$ of conjugacy classes ([[grp.extensions.character]]), and all bases of a space have the same number of elements. So $r = k$.
+source:
+  path: lessons/groups/extensions/11-characters.md
+  first: 1105
+  last: 1149
+solves: x.grp.extensions.characters.14
+techniques:
+- atom: tech.commute-with-an-irreducible-action
+  citation: '[[tech.commute-with-an-irreducible-action]], [[tech.take-the-trace]].'
+- atom: tech.take-the-trace
+  citation: '[[tech.commute-with-an-irreducible-action]], [[tech.take-the-trace]].'
+references:
+- grp.abelian.orthogonality-relations
+- grp.extensions.character
+- grp.extensions.character-determines-representation
+- grp.extensions.character-orthogonality.proof-average-a-linear-map-and-apply-schur
+- grp.extensions.complete-reducibility
+- grp.extensions.maschke-converse
+- grp.extensions.schur-lemma
+- tech.commute-with-an-irreducible-action
+- tech.take-the-trace
+annotations:
+  technique_note:
+  - '[[tech.commute-with-an-irreducible-action]], [[tech.take-the-trace]].'
+  related_uses:
+  - Proof A of orthogonality, [[grp.extensions.character-orthogonality.proof-average-a-linear-map-and-apply-schur]],
+    makes an operator commute with the action by summing over the group and then identifies it by Schur's
+    lemma and a trace, as Steps 1 and 2 do; in [[grp.extensions.maschke-converse]] and in Step 4 here
+    a statement about all representations is tested on the regular one; [[grp.abelian.orthogonality-relations]]
+    gives the abelian case, where the count is $|\widehat{G}| = |G|$.

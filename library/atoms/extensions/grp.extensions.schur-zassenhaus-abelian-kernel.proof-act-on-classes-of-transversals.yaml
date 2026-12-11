@@ -1,0 +1,75 @@
+id: grp.extensions.schur-zassenhaus-abelian-kernel.proof-act-on-classes-of-transversals
+kind: proof
+cluster: extensions
+status: draft
+body: |-
+  **Proof B of the Schur–Zassenhaus theorem: let $G$ act on classes of transversals.**
+
+  *Idea.* Let $G$ act on the set of all transversals of $A$ by left multiplication. Measure the difference of two transversals by one element of $A$, and call two transversals equivalent when the difference is $e$. Then $A$ moves the classes by $n$-th powers, which coprimality makes a regular action; so the stabiliser of a class meets every coset of $A$ once, and is a complement.
+
+  In this proof $A$ is a subgroup of $G$, written multiplicatively. Let $n = [G : A]$. A *transversal* is a subset $R \subseteq G$ meeting each coset of $A$ in exactly one element ([[grp.extensions.section]]); for a coset $X$, write $r_X$ for the element of $R$ in $X$, and let $\mathcal{T}$ be the set of transversals. Left and right cosets of $A$ coincide, since $A$ is normal.
+
+  *(i) The difference.* For $R, S \in \mathcal{T}$ and a coset $X = r_X A$, write $s_X = r_X b$ with $b \in A$; then $s_X r_X^{-1} = r_X b r_X^{-1} \in A$, since $A$ is normal. Define
+
+  $$\delta(R, S) = \prod_{X} s_X\, r_X^{-1} \in A,$$
+
+  the product over the $n$ cosets $X$. Since $A$ is abelian, the product does not depend on the order of the factors. If $T$ is a third transversal, rearranging in $A$ gives $\delta(R, S)\, \delta(S, T) = \prod_X (t_X s_X^{-1})(s_X r_X^{-1}) = \delta(R, T)$. And $\delta(R, R) = e$, so $\delta(S, R) = \delta(R, S)^{-1}$.
+
+  *(ii) $G$ acts, and $\delta$ follows it.* For $g \in G$ and $R \in \mathcal{T}$, the set $gR$ is a transversal: left multiplication by $g$ permutes the cosets of $A$, and $gR \cap gX = g(R \cap X)$ has one element, $g r_X$. So $G$ acts on $\mathcal{T}$ by left multiplication, and the element of $gR$ in the coset $gX$ is $g r_X$. Hence
+
+  $$\delta(gR, gS) = \prod_X (g s_X)(g r_X)^{-1} = \prod_X g\, (s_X r_X^{-1})\, g^{-1} = g\, \delta(R, S)\, g^{-1},$$
+
+  because conjugation by $g$ is an automorphism of the normal subgroup $A$ and so carries a product to the product of the images.
+
+  *(iii) $A$ moves by $n$-th powers.* For $a \in A$, the element $a r_X$ lies in $X$, since $a r_X = r_X (r_X^{-1} a r_X) \in r_X A$. So the element of $aR$ in $X$ is $a r_X$, and $\delta(R, aR) = \prod_X a\, r_X r_X^{-1} = a^n$.
+
+  *(iv) Classes.* Write $R \sim S$ when $\delta(R, S) = e$. By (i) this is an equivalence relation; let $\Omega$ be the set of classes $[R]$. By (ii), $\delta(gR, gS) = e$ if and only if $\delta(R, S) = e$, so $g [R] = [gR]$ is a well-defined action of $G$ on $\Omega$.
+
+  *The line where coprimality is used.* Since $\gcd(|A|, n) = 1$, the map $a \mapsto a^n$ is a bijection of $A$ (item 4 of [[grp.extensions.order-kills-cohomology]], written multiplicatively).
+
+  *(v) $A$ acts regularly on $\Omega$.* Transitively: given $R, S \in \mathcal{T}$, let $b = \delta(R, S)$ and choose $a \in A$ with $a^n = b$. By (i) and (iii), $\delta(aR, S) = \delta(aR, R)\, \delta(R, S) = a^{-n} b = e$, so $a[R] = [S]$. Freely: if $a[R] = [R]$ then $e = \delta(R, aR) = a^n$, and $a = e$ since $a \mapsto a^n$ is one to one.
+
+  *Existence.* $\mathcal{T}$ is not empty (choose one element in each coset). Fix $\omega \in \Omega$ and let $H = G_\omega$ be its stabiliser. For $g \in G$, by (v) there is $a \in A$ with $g\omega = a\omega$; then $a^{-1} g \in H$, so $g \in aH$. Hence $G = AH$. And $A \cap H$ is the stabiliser of $\omega$ in $A$, which is $\lbrace e \rbrace$ by (v). So $H$ is a complement of $A$.
+
+  *Conjugacy.* Let $K$ be any complement of $A$. It is a transversal. It meets each coset $gA$: write $g = ak$ with $a \in A$, $k \in K$ (as $G = AK$); then $gA = k (k^{-1} a k) A = kA$, so $k \in gA$. It meets each coset at most once: if $k, k' \in K$ lie in one coset, then $k^{-1} k' \in A \cap K = \lbrace e \rbrace$. For $k \in K$, $kK = K$, so $K \le G_{[K]}$. By the existence part, $G_{[K]}$ is also a complement of $A$, hence also a transversal; a transversal contained in another is equal to it, since both meet each coset exactly once. So $K = G_{[K]}$. Now let $K'$ be another complement. By (v), $[K'] = a[K]$ for some $a \in A$, so by the same argument and [[grp.actions.stabilisers-conjugate]],
+
+  $$K' = G_{[K']} = G_{a[K]} = a\, G_{[K]}\, a^{-1} = a K a^{-1} .$$
+
+  *Item 3* is proved as in Proof A. $\blacksquare$
+source:
+  path: lessons/groups/extensions/05-derivations-and-schur-zassenhaus.md
+  first: 342
+  last: 383
+cited_uses:
+- atom: grp.actions.stabilisers-conjugate
+  citation: '[[grp.extensions.section]], [[grp.extensions.order-kills-cohomology]] (item 4 only), [[grp.actions.stabilisers-conjugate]],
+    [[grp.products.complement]], and for item 3 [[grp.cosets.lagrange]] and [[grp.cosets.product-formula]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.extensions.section]], [[grp.extensions.order-kills-cohomology]] (item 4 only), [[grp.actions.stabilisers-conjugate]],
+    [[grp.products.complement]], and for item 3 [[grp.cosets.lagrange]] and [[grp.cosets.product-formula]].'
+- atom: grp.cosets.product-formula
+  citation: '[[grp.extensions.section]], [[grp.extensions.order-kills-cohomology]] (item 4 only), [[grp.actions.stabilisers-conjugate]],
+    [[grp.products.complement]], and for item 3 [[grp.cosets.lagrange]] and [[grp.cosets.product-formula]].'
+- atom: grp.extensions.order-kills-cohomology
+  citation: '[[grp.extensions.section]], [[grp.extensions.order-kills-cohomology]] (item 4 only), [[grp.actions.stabilisers-conjugate]],
+    [[grp.products.complement]], and for item 3 [[grp.cosets.lagrange]] and [[grp.cosets.product-formula]].'
+- atom: grp.extensions.section
+  citation: '[[grp.extensions.section]], [[grp.extensions.order-kills-cohomology]] (item 4 only), [[grp.actions.stabilisers-conjugate]],
+    [[grp.products.complement]], and for item 3 [[grp.cosets.lagrange]] and [[grp.cosets.product-formula]].'
+- atom: grp.products.complement
+  citation: '[[grp.extensions.section]], [[grp.extensions.order-kills-cohomology]] (item 4 only), [[grp.actions.stabilisers-conjugate]],
+    [[grp.products.complement]], and for item 3 [[grp.cosets.lagrange]] and [[grp.cosets.product-formula]].'
+legacy_target: grp.extensions.schur-zassenhaus-abelian-kernel
+references:
+- grp.actions.stabilisers-conjugate
+- grp.cosets.lagrange
+- grp.cosets.product-formula
+- grp.extensions.order-kills-cohomology
+- grp.extensions.section
+- grp.products.complement
+annotations:
+  uses_note:
+  - '[[grp.extensions.section]], [[grp.extensions.order-kills-cohomology]] (item 4 only), [[grp.actions.stabilisers-conjugate]],
+    [[grp.products.complement]], and for item 3 [[grp.cosets.lagrange]] and [[grp.cosets.product-formula]].'
+  packaging:
+  - Direct; the complement is a point stabiliser.

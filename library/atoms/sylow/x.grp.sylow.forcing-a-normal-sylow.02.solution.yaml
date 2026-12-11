@@ -1,0 +1,39 @@
+id: x.grp.sylow.forcing-a-normal-sylow.02.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  **Answer.** (a) $n_{23} = 1$ and $n_{31} = 1$; $n_2$ may be any of $1, 7, 23, 31, 161, 217, 713, 4991$. (b) The product of the Sylow $7$-, $23$- and $31$-subgroups.
+
+  (a) At $23$: $m = 434 = 2 \cdot 7 \cdot 31$, with divisors $1, 2, 7, 14, 31, 62, 217, 434$, whose residues modulo $23$ are $1, 2, 7, 14, 8, 16, 10, 20$. Only $1$ is $1$ modulo $23$. At $31$: $m = 322 = 2 \cdot 7 \cdot 23$, with divisors $1, 2, 7, 14, 23, 46, 161, 322$, whose residues modulo $31$ are $1, 2, 7, 14, 23, 15, 6, 12$. Only $1$ again. At $2$: $m = 4991 = 7 \cdot 23 \cdot 31$ is odd, so each of its eight divisors is $1$ modulo $2$, and the counting theorem excludes none of them.
+
+  (b) By (a) and the order $9982$ example [[grp.sylow.eg-order-9982]], the order is forced at $7$, $23$ and $31$, so the Sylow subgroups $P_7$, $P_{23}$, $P_{31}$ are normal ([[grp.sylow.forced-means-normal]]). Any two of them meet in $\lbrace e \rbrace$, since the order of the intersection divides two distinct primes.
+
+  *A normal subgroup of index $2$.* Since $P_{23}$ is normal, $P_7 P_{23}$ is a subgroup. It is normal, because $g P_7 P_{23} g^{-1} = (g P_7 g^{-1})(g P_{23} g^{-1}) = P_7 P_{23}$ for every $g \in G$, and it has order $7 \cdot 23 = 161$ by the product formula ([[grp.cosets.product-formula]]). In the same way $N = (P_7 P_{23}) P_{31}$ is a normal subgroup. Its order is $161 \cdot 31 = 4991$, because $P_7 P_{23} \cap P_{31}$ has order dividing both $161$ and $31$, which are coprime, and so is $\lbrace e \rbrace$. So $[G : N] = 9982 / 4991 = 2$.
+
+  *$N$ is cyclic.* For normal subgroups $A$, $B$ with $A \cap B = \lbrace e \rbrace$, elements $x \in A$ and $y \in B$ commute: $x y x^{-1} y^{-1}$ lies in $A$ (as $y x^{-1} y^{-1} \in A$) and in $B$ (as $x y x^{-1} \in B$), so it is $e$. Take generators $x_7, x_{23}, x_{31}$ of the three Sylow subgroups. They commute in pairs and have coprime orders, so $x_7 x_{23}$ has order $161$ and $x_7 x_{23} x_{31}$ has order $161 \cdot 31 = 4991$ ([[grp.foundations.commuting-coprime-orders]]). This element lies in $N$, whose order is $4991$, so it generates $N$, and $N$ is cyclic.
+source:
+  path: lessons/groups/sylow/07-forcing-a-normal-sylow.md
+  first: 368
+  last: 393
+solves: x.grp.sylow.forcing-a-normal-sylow.02
+techniques:
+- atom: tech.multiply-by-a-normal-subgroup
+  citation: '[[tech.narrow-the-sylow-count]], [[tech.multiply-by-a-normal-subgroup]].'
+- atom: tech.narrow-the-sylow-count
+  citation: '[[tech.narrow-the-sylow-count]], [[tech.multiply-by-a-normal-subgroup]].'
+references:
+- grp.cosets.product-formula
+- grp.foundations.commuting-coprime-orders
+- grp.nilpotent.finite-characterisation
+- grp.products.internal-product-of-many
+- grp.sylow.eg-order-9982
+- grp.sylow.forced-means-normal
+- tech.multiply-by-a-normal-subgroup
+- tech.narrow-the-sylow-count
+annotations:
+  technique_note:
+  - '[[tech.narrow-the-sylow-count]], [[tech.multiply-by-a-normal-subgroup]].'
+  related_uses:
+  - The lesson on normalisers and inheritance, where a group all of whose Sylow subgroups are normal is
+    shown to be their direct product; [[grp.products.internal-product-of-many]]; [[grp.nilpotent.finite-characterisation]].

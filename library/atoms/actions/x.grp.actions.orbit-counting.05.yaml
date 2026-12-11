@@ -1,0 +1,22 @@
+id: x.grp.actions.orbit-counting.05
+kind: problem
+cluster: actions
+status: draft
+body: |-
+  The following argument claims to show that a finite group $G$ acting on a finite set $X$ has exactly $|X| / |G|$ orbits. Exactly one step is wrong. Which, and why?
+
+  > Let $x \in X$.
+  > (1) The map $G \to G \cdot x$, $g \mapsto g \cdot x$, is surjective, by the definition of the orbit.
+  > (2) Suppose $g \cdot x = h \cdot x$. Acting by $h^{-1}$ on both sides gives $(h^{-1} g) \cdot x = x$.
+  > (3) So $h^{-1} g = e$, that is $g = h$.
+  > (4) So the map is injective, hence a bijection, and every orbit has $|G|$ points.
+  > (5) The orbits partition $X$, so $|X|$ is $|G|$ times the number of orbits.
+source:
+  path: lessons/groups/actions/10-orbit-counting.md
+  first: 542
+  last: 566
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

@@ -1,0 +1,49 @@
+id: grp.nilpotent.finite-characterisation
+kind: statement
+cluster: nilpotent
+status: draft
+body: |-
+  **Theorem (finite nilpotent groups, seven ways).** Let $G$ be a finite group and let $p_1, \dots, p_k$ be the distinct primes dividing $|G|$ (so $k = 0$ when $G$ is trivial). The following are equivalent.
+
+  - (a) $G$ is nilpotent.
+  - (b) $G$ satisfies the normaliser condition: every proper subgroup $H$ of $G$ is a proper subgroup of $N_G(H)$.
+  - (c) Every subgroup of $G$ is subnormal in $G$.
+  - (d) Every maximal subgroup of $G$ is normal in $G$.
+  - (e) Every Sylow subgroup of $G$ is normal in $G$; that is, $n_p(G) = 1$ for every prime $p$.
+  - (f) There are Sylow subgroups $P_i \in \mathrm{Syl}_{p_i}(G)$, one for each $i$, such that $G$ is the internal direct product $P_1 \times \cdots \times P_k$.
+  - (g) Any two elements of $G$ whose orders are coprime commute.
+
+  When they hold, the $P_i$ of (f) are the only Sylow subgroups of $G$, and the multiplication map $P_1 \times \cdots \times P_k \to G$, $(x_1, \dots, x_k) \mapsto x_1 \cdots x_k$, is an isomorphism.
+
+  Finiteness is used. The implications from (a) to (b), (c) and (d) hold in every group ([[lesson.grp.nilpotent.normaliser-condition]]), and (a) implies (g) for elements of finite order in every group ([[grp.nilpotent.coprime-orders-commute]]). None of these converses holds for infinite groups. For (b), (d) and (g) this library gives witnesses: [[grp.nilpotent.false-normaliser-condition-implies-nilpotent]] gives a non-nilpotent group satisfying (b) and (d), and [[grp.nilpotent.false-coprime-commuting-in-infinite-groups]] one satisfying (g). For (c) the witness is a deeper construction, which is cited here and not proved in this library: Heineken and Mohamed (1968) built an infinite group with trivial centre, hence not nilpotent, in which every subgroup is subnormal. Since (c) $\Rightarrow$ (b) $\Rightarrow$ (d) in every group (Steps 2 and 3 of Proof A below use no finiteness), that group is a witness for (b) and (d) as well. The library's witness for (b) and (d), the locally dihedral $2$-group, does not serve for (c). It is $G = A \rtimes \langle t \rangle$, with $A = \mathbb{Z}[\tfrac12]/\mathbb{Z}$ written multiplicatively and $t$ of order $2$ acting by $t a t^{-1} = a^{-1}$, and in it the subgroup $\langle t \rangle = \lbrace e, t \rbrace$ is not subnormal. Suppose $\langle t \rangle = H_0 \trianglelefteq H_1 \trianglelefteq \cdots \trianglelefteq H_n = G$. For $x \in H_i$ with $i \ge 1$, the commutator $[x, t] = (x^{-1} t^{-1} x) \, t$ lies in $H_{i-1}$, because $t \in H_{i-1}$ and $H_{i-1}$ is normal in $H_i$. So, starting from any element of $G$ and taking the commutator with $t$ $n$ times, one lands in $\langle t \rangle$. But for $a \in A$, $[a, t] = a^{-1} (t a t) = a^{-2}$, so $n$ such commutators turn $a$ into $a^{(-2)^n}$; if $a$ has order $2^{n+1}$, this element has order $2$ and lies in $A$, so it is neither $e$ nor $t$. Conditions (e) and (f) need Sylow subgroups of the full order, which an infinite group need not have.
+source:
+  path: lessons/groups/nilpotent/06-finite-characterisation.md
+  first: 158
+  last: 172
+references:
+- grp.nilpotent.coprime-orders-commute
+- grp.nilpotent.false-coprime-commuting-in-infinite-groups
+- grp.nilpotent.false-normaliser-condition-implies-nilpotent
+- lesson.grp.nilpotent.normaliser-condition
+relations:
+- relation: uses
+  target: grp.nilpotent.p-groups-nilpotent
+  reason: A finite group that is the direct product of its Sylow subgroups is nilpotent because each factor
+    is a finite p-group, hence nilpotent, and a finite direct product of nilpotent groups is nilpotent.
+- relation: uses
+  target: grp.sylow.frattini-argument
+  reason: Proof B obtains (e) from (d) by applying G = M N_G(P) to a normal maximal subgroup M containing
+    N_G(P).
+- relation: uses
+  target: grp.nilpotent.subgroups-subnormal
+  reason: Step 1 of Proof A, from (a) to (c), is that theorem; the rest of the cycle brings (c) back to
+    (a) for finite groups.
+- relation: generalises
+  target: grp.abelian.primary-decomposition
+  reason: A finite abelian group satisfies (e), since every subgroup is normal, and condition (f) for
+    it is the decomposition into p-primary parts.
+- relation: uses
+  target: grp.sylow.all-sylow-normal
+  reason: The step from "every Sylow subgroup is normal" to "G is the direct product of its Sylow subgroups"
+    is this theorem; the step from the normaliser condition to "every Sylow subgroup is normal" is the
+    normaliser theorem of this lesson.

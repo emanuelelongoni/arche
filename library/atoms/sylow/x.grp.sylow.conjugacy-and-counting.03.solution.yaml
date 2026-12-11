@@ -1,0 +1,46 @@
+id: x.grp.sylow.conjugacy-and-counting.03.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  **Answer.**
+
+  | Order | Lists |
+  |---|---|
+  | $40 = 2^3 \cdot 5$ | $n_2 \in \lbrace 1, 5 \rbrace$, $n_5 \in \lbrace 1 \rbrace$ |
+  | $56 = 2^3 \cdot 7$ | $n_2 \in \lbrace 1, 7 \rbrace$, $n_7 \in \lbrace 1, 8 \rbrace$ |
+  | $105 = 3 \cdot 5 \cdot 7$ | $n_3 \in \lbrace 1, 7 \rbrace$, $n_5 \in \lbrace 1, 21 \rbrace$, $n_7 \in \lbrace 1, 15 \rbrace$ |
+
+  Only for order $40$ does the list force a normal Sylow subgroup: the Sylow $5$-subgroup.
+
+  By [[grp.sylow.counting]], $n_p$ divides $m = |G|/p^n$ and $n_p \equiv 1 \pmod p$. So list the divisors of $m$ and keep those that are $1$ modulo $p$.
+
+  *Order $40$.* For $p = 2$: $m = 5$, divisors $1, 5$, both odd. For $p = 5$: $m = 8$, divisors $1, 2, 4, 8$, of which only $1$ is $1$ modulo $5$.
+
+  *Order $56$.* For $p = 2$: $m = 7$, divisors $1, 7$, both odd. For $p = 7$: $m = 8$, divisors $1, 2, 4, 8$; $1$ and $8$ are $1$ modulo $7$.
+
+  *Order $105$.* For $p = 3$: $m = 35$, divisors $1, 5, 7, 35$, with residues $1, 2, 1, 2$ modulo $3$. For $p = 5$: $m = 21$, divisors $1, 3, 7, 21$, with residues $1, 3, 2, 1$ modulo $5$. For $p = 7$: $m = 15$, divisors $1, 3, 5, 15$, with residues $1, 3, 5, 1$ modulo $7$.
+
+  A Sylow $p$-subgroup is normal exactly when $n_p = 1$ ([[grp.sylow.normal-iff-unique]]). For order $40$ the list for $p = 5$ is $\lbrace 1 \rbrace$. For $56$ and $105$ every list has a second entry, so the lists alone decide nothing; later lessons of the cluster bring in further arguments for such orders.
+source:
+  path: lessons/groups/sylow/03-conjugacy-and-counting.md
+  first: 643
+  last: 674
+solves: x.grp.sylow.conjugacy-and-counting.03
+techniques:
+- atom: tech.narrow-the-sylow-count
+  citation: '[[tech.narrow-the-sylow-count]].'
+references:
+- grp.sylow.counting
+- grp.sylow.no-simple-below-60
+- grp.sylow.normal-iff-unique
+- grp.sylow.order-p2q
+- grp.sylow.order-pq
+- grp.sylow.order-pqr
+- tech.narrow-the-sylow-count
+annotations:
+  technique_note:
+  - '[[tech.narrow-the-sylow-count]].'
+  related_uses:
+  - This list is the first step in [[grp.sylow.order-pq]], [[grp.sylow.order-p2q]], [[grp.sylow.order-pqr]]
+    and in every line of the table behind [[grp.sylow.no-simple-below-60]].

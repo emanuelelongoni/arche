@@ -1,0 +1,32 @@
+id: x.grp.order.closure-operator.13.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  (a) and (b) are statements 1 and 2 of [[grp.order.galois-closure]] for the commuting relation, where $f = g = C$.
+
+  (c) $A \subseteq \langle A \rangle$ and $C$ reverses inclusion, so $C(\langle A \rangle) \subseteq C(A)$. Conversely, $C(C(A))$ is a centraliser, so a subgroup ([[grp.cosets.centraliser]]), and contains $A$ by (a); so it contains $\langle A \rangle$. Applying $C$ and (b): $C(\langle A \rangle) \supseteq C(C(C(A))) = C(A)$.
+
+  (d) $A \subseteq C(A)$ says that each $a \in A$ commutes with each element of $A$.
+
+  (e) Let $H$ be abelian, so $H \subseteq C(H)$ by (d). Suppose $C(H) = H$ and $H \le K$ with $K$ abelian. Then $K \subseteq C(K) \subseteq C(H) = H$, by (d) and order-reversal, so $K = H$: $H$ is maximal. Conversely, let $H$ be maximal abelian and $x \in C(H)$. The set $T = H \cup \lbrace x \rbrace$ is commutative ($H$ is abelian, and $x$ commutes with $H$ and with itself), so $T \subseteq C(T)$ by (d). The centraliser $C(T)$ is a subgroup ([[grp.cosets.centraliser]]) containing $T$, so it contains $\langle T \rangle$; and $C(T) = C(\langle T \rangle)$ by (c). So $\langle T \rangle \subseteq C(\langle T \rangle)$, and by (d) $\langle T \rangle$ is an abelian subgroup containing $H$. By maximality it equals $H$, so $x \in H$. So $C(H) \subseteq H$, and $C(H) = H$. $\blacksquare$
+source:
+  path: lessons/groups/order/10-closure-operator.md
+  first: 870
+  last: 889
+solves: x.grp.order.closure-operator.13
+techniques:
+- atom: tech.double-inclusion
+  citation: '[[tech.double-inclusion]] in (c) and (e). The move proposed below as *apply a Galois map
+    three times* gives (b), and is used again in (c).'
+references:
+- grp.cosets.centraliser
+- grp.order.eg-maximal-abelian-subgroups
+- grp.order.galois-closure
+- tech.double-inclusion
+annotations:
+  technique_note:
+  - '[[tech.double-inclusion]] in (c) and (e). The move proposed below as *apply a Galois map three times*
+    gives (b), and is used again in (c).'
+  related_uses:
+  - '[[grp.order.eg-maximal-abelian-subgroups]]; Exercise 10.'

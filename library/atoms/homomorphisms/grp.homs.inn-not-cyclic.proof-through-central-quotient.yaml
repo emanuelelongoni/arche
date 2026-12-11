@@ -1,0 +1,34 @@
+id: grp.homs.inn-not-cyclic.proof-through-central-quotient
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof A that $\operatorname{Inn}(G)$ is never non-trivial cyclic: carry the statement across the isomorphism.**
+
+  *Idea.* $\operatorname{Inn}(G)$ is a copy of $G/Z(G)$, and a group whose quotient by its centre is cyclic is abelian.
+
+  Suppose $\operatorname{Inn}(G)$ is cyclic. By [[grp.homs.inner-automorphisms]], $G / Z(G) \cong \operatorname{Inn}(G)$, and a group isomorphic to a cyclic group is cyclic ([[grp.homs.isomorphism-invariants]], part 3). So $G/Z(G)$ is cyclic, and by [[grp.cosets.quotient-by-centre-cyclic]] $G$ is abelian. Then $Z(G) = G$, and $\operatorname{Inn}(G) \cong G/G$ is trivial.
+
+  For the second sentence: $\operatorname{Inn}(G)$ is trivial exactly when $c_g = \mathrm{id}_G$ for every $g$, that is, by part 3 of [[grp.homs.conjugation-automorphism]], exactly when every $g$ lies in $Z(G)$, which says that $G$ is abelian. $\blacksquare$
+source:
+  path: lessons/groups/homomorphisms/09-automorphisms.md
+  first: 312
+  last: 323
+cited_uses:
+- atom: grp.cosets.quotient-by-centre-cyclic
+  citation: '[[grp.homs.inner-automorphisms]], [[grp.cosets.quotient-by-centre-cyclic]], [[grp.homs.isomorphism-invariants]].'
+- atom: grp.homs.inner-automorphisms
+  citation: '[[grp.homs.inner-automorphisms]], [[grp.cosets.quotient-by-centre-cyclic]], [[grp.homs.isomorphism-invariants]].'
+- atom: grp.homs.isomorphism-invariants
+  citation: '[[grp.homs.inner-automorphisms]], [[grp.cosets.quotient-by-centre-cyclic]], [[grp.homs.isomorphism-invariants]].'
+legacy_target: grp.homs.inn-not-cyclic
+references:
+- grp.cosets.quotient-by-centre-cyclic
+- grp.homs.conjugation-automorphism
+- grp.homs.inner-automorphisms
+- grp.homs.isomorphism-invariants
+annotations:
+  uses_note:
+  - '[[grp.homs.inner-automorphisms]], [[grp.cosets.quotient-by-centre-cyclic]], [[grp.homs.isomorphism-invariants]].'
+  packaging:
+  - Direct, through an isomorphism.

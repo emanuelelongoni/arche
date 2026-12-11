@@ -1,0 +1,22 @@
+id: x.tech.count-fixed-points-mod-p.07
+kind: problem
+cluster: techniques
+status: draft
+body: |-
+  The argument below sets out to prove that every normal subgroup of order $p^2$ of a finite $p$-group $G$ lies in the centre $Z(G)$. Exactly one step is wrong. Which, and why? Is the claim true?
+
+  1. Since $N$ is normal, $g n g^{-1} \in N$ for all $g \in G$, $n \in N$, so $G$ acts on $N$ by conjugation.
+  2. An element of $N$ is fixed by all of $G$ exactly when it commutes with every element of $G$, so the fixed points are the elements of $N \cap Z(G)$.
+  3. $G$ is a $p$-group and $|N| = p^2$, so $|N \cap Z(G)| \equiv 0 \pmod p$.
+  4. $e \in N \cap Z(G)$, so $|N \cap Z(G)| \ge p$.
+  5. $N \cap Z(G)$ is a subgroup of $N$ whose elements commute with all of $N$, so it is normal in $N$; by step 4 and Lagrange's theorem $N / (N \cap Z(G))$ has order $1$ or $p$, and so it is cyclic.
+  6. A group whose quotient by a central subgroup is cyclic is abelian. Since $N / (N \cap Z(G))$ is cyclic, every element of $N$ commutes with every element of $G$, so $N \le Z(G)$.
+source:
+  path: lessons/techniques/count-fixed-points-mod-p.md
+  first: 352
+  last: 378
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

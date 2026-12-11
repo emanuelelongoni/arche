@@ -1,0 +1,43 @@
+id: x.grp.products.crt.08.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  (a) *If.* The element $(x, y)$ has order $\operatorname{lcm}(n, m)$ by [[grp.products.order-in-product]], and $\operatorname{lcm}(n, m) = nm / \gcd(n, m) = nm$, the order of the group. So $(x, y)$ generates.
+
+  *Only if.* Let $l = \operatorname{lcm}(n, m)$. For any element, $(x^i, y^j)^l = ((x^n)^{il/n}, (y^m)^{jl/m}) = (e, e)$, since $n$ and $m$ divide $l$. So every element has order at most $l$. If the group is cyclic, some element has order $nm$, so $nm \le l = nm/\gcd(n, m)$, which forces $\gcd(n, m) = 1$.
+
+  (b) By [[grp.foundations.order-of-power]], $|x^a| = n / \gcd(a, n)$ and $|y^b| = m / \gcd(b, m)$. These divide $n$ and $m$, which are coprime, so they are coprime, and their lcm is their product. So
+
+  $$|(x^a, y^b)| = \frac{n}{\gcd(a, n)} \cdot \frac{m}{\gcd(b, m)} ,$$
+
+  which equals $nm$ exactly when both gcds are $1$. That proves the criterion.
+
+  Now count generators. $C_n \times C_m$ is cyclic of order $nm$, so it has $\varphi(nm)$ generators ([[grp.foundations.generators-of-cyclic]]). Its elements are the pairs $(x^a, y^b)$ with $0 \le a < n$ and $0 \le b < m$, each exactly once, and by the criterion the generators among them are those with $\gcd(a, n) = 1$ and $\gcd(b, m) = 1$: there are $\varphi(n)\varphi(m)$ of them. So $\varphi(nm) = \varphi(n)\varphi(m)$. $\blacksquare$
+source:
+  path: lessons/groups/products/03-crt.md
+  first: 690
+  last: 715
+solves: x.grp.products.crt.08
+techniques:
+- atom: tech.compute-order-as-lcm
+  citation: '[[tech.compute-order-as-lcm]] in both parts; [[tech.count-two-ways]] in (b), where the generators
+    of one cyclic group of order $nm$ are counted once as $\varphi(nm)$ and once as pairs.'
+- atom: tech.count-two-ways
+  citation: '[[tech.compute-order-as-lcm]] in both parts; [[tech.count-two-ways]] in (b), where the generators
+    of one cyclic group of order $nm$ are counted once as $\varphi(nm)$ and once as pairs.'
+references:
+- grp.foundations.generators-of-cyclic
+- grp.foundations.order-of-power
+- grp.foundations.totient-multiplicative
+- grp.products.crt-units
+- grp.products.order-in-product
+- tech.compute-order-as-lcm
+- tech.count-two-ways
+annotations:
+  technique_note:
+  - '[[tech.compute-order-as-lcm]] in both parts; [[tech.count-two-ways]] in (b), where the generators
+    of one cyclic group of order $nm$ are counted once as $\varphi(nm)$ and once as pairs.'
+  related_uses:
+  - '[[grp.products.crt-units]], which reaches $\varphi(nm) = \varphi(n)\varphi(m)$ through units instead
+    of generators; [[grp.foundations.totient-multiplicative]]; Exercise 12.'

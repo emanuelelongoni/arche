@@ -1,0 +1,39 @@
+id: x.grp.extensions.all-sylow-cyclic.09.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  By strong induction on $|G|$. If $|G|$ is a power of $q$, then $G$ itself is a normal Sylow $q$-subgroup. Otherwise let $p$ be the smallest prime dividing $|G|$; then $p < q$. By [[grp.extensions.cyclic-sylow-smallest-prime]], $G$ has a normal $p$-complement $K$, of order $|G|/p^a$, where $p^a$ is the largest power of $p$ dividing $|G|$ ([[grp.extensions.normal-p-complement]]). So $|K| < |G|$, the largest power of $q$ dividing $|G|$ also divides $|K|$, and $q$ is the largest prime dividing $|K|$. $K$ is a Z-group ([[grp.extensions.z-group-is-solvable]], Part 1), so by the induction hypothesis $K$ has a normal Sylow $q$-subgroup $Q$, which is then the only Sylow $q$-subgroup of $K$ ([[grp.sylow.normal-iff-unique]]). An automorphism of $K$ carries $Q$ to a Sylow $q$-subgroup of $K$, that is to $Q$; so $Q$ is characteristic in $K$, and $K$ is normal in $G$, so $Q$ is normal in $G$ ([[grp.homs.characteristic-in-normal]]). $|Q|$ is the full power of $q$ dividing $|G|$, so $Q$ is a Sylow $q$-subgroup of $G$, and it is normal. $\blacksquare$
+
+  *Another route.* With $G = G(m, n, r)$: if $q \mid m$, use Exercise 5(a). If $q \mid n$, let $q^f$ be the power of $q$ in $n$ and $Q = \langle b^{n/q^f} \rangle$. The order of $r$ modulo each prime power $p^e$ dividing $m$ divides $n$, so it is prime to $p$, and so it divides $p - 1$ (the part of $\varphi(p^e) = p^{e-1}(p-1)$ prime to $p$); every prime factor of $p - 1$ is less than $p \le q$. So the order of $r$ modulo $m$ is prime to $q$, divides $n/q^f$, and $b^{n/q^f}$ commutes with $a$. Then $Q$ is central, so normal.
+source:
+  path: lessons/groups/extensions/09-all-sylow-cyclic.md
+  first: 612
+  last: 627
+solves: x.grp.extensions.all-sylow-cyclic.09
+techniques:
+- atom: tech.induct-on-the-order
+  citation: '[[tech.induct-on-the-order]], [[tech.use-the-smallest-prime-divisor]], [[tech.pass-through-a-characteristic-subgroup]].'
+- atom: tech.pass-through-a-characteristic-subgroup
+  citation: '[[tech.induct-on-the-order]], [[tech.use-the-smallest-prime-divisor]], [[tech.pass-through-a-characteristic-subgroup]].'
+- atom: tech.use-the-smallest-prime-divisor
+  citation: '[[tech.induct-on-the-order]], [[tech.use-the-smallest-prime-divisor]], [[tech.pass-through-a-characteristic-subgroup]].'
+references:
+- grp.extensions.cyclic-sylow-smallest-prime
+- grp.extensions.normal-p-complement
+- grp.extensions.z-group-is-solvable
+- grp.homs.characteristic-in-normal
+- grp.solvable.supersolvable-sylow-tower
+- grp.sylow.normal-iff-unique
+- grp.sylow.order-pqr
+- tech.induct-on-the-order
+- tech.pass-through-a-characteristic-subgroup
+- tech.use-the-smallest-prime-divisor
+annotations:
+  technique_note:
+  - '[[tech.induct-on-the-order]], [[tech.use-the-smallest-prime-divisor]], [[tech.pass-through-a-characteristic-subgroup]].'
+  related_uses:
+  - 'The same induction gives a *Sylow tower*: listing the primes as $p_1 < \dots < p_s$, $G$ has normal
+    subgroups $G = K_0 > K_1 > \dots > K_s = \lbrace e \rbrace$ with $K_{i-1}/K_i$ a Sylow $p_i$-subgroup.
+    Supersolvable groups have the same tower ([[grp.solvable.supersolvable-sylow-tower]]). A largest-prime
+    Sylow subgroup is shown normal by counting in [[grp.sylow.order-pqr]].'

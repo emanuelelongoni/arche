@@ -1,0 +1,29 @@
+id: grp.homs.subgroups-above
+kind: definition
+cluster: homomorphisms
+status: draft
+body: |-
+  **Definition and proposition (the subgroups above $N$; lattice isomorphisms).** Let $N \trianglelefteq G$. Write
+
+  $$\operatorname{Sub}(G; N) = \lbrace H : N \le H \le G \rbrace$$
+
+  for the set of subgroups of $G$ that contain $N$, ordered by inclusion. It is the interval from $N$ to $G$ in $\operatorname{Sub}(G)$, and $\operatorname{Sub}(G) = \operatorname{Sub}(G; \lbrace e \rbrace)$.
+
+  *Proposition.* $\operatorname{Sub}(G; N)$ is a complete lattice ([[grp.order.complete-lattice]]). For every non-empty family $(H_i)_{i \in I}$ of members of $\operatorname{Sub}(G; N)$, both the intersection $\bigcap_i H_i$ and the join $\big\langle \bigcup_i H_i \big\rangle$ lie in $\operatorname{Sub}(G;N)$, and they are the meet and the join of the family in $\operatorname{Sub}(G;N)$; so meets and joins of non-empty families are computed in $\operatorname{Sub}(G; N)$ exactly as in $\operatorname{Sub}(G)$ ([[grp.order.subgroup-lattice]]). The empty family has meet $G$ and join $N$.
+
+  *Lattice isomorphism.* Let $G'$ be a group. A bijection $f : \operatorname{Sub}(G; N) \to \operatorname{Sub}(G')$ such that
+
+  $$A \le B \iff f(A) \le f(B) \qquad \text{for all } A, B \in \operatorname{Sub}(G;N)$$
+
+  is a *lattice isomorphism* (an order isomorphism of the two posets, [[grp.order.order-isomorphism]]). Both directions of the "if and only if" are part of the definition: an order-preserving bijection need not have an order-preserving inverse ([[grp.order.false-monotone-bijection-is-isomorphism]]).
+
+  The definition makes sense for any subgroup $N$; normality is what the correspondence theorem below needs.
+source:
+  path: lessons/groups/homomorphisms/07-correspondence.md
+  first: 187
+  last: 203
+references:
+- grp.order.complete-lattice
+- grp.order.false-monotone-bijection-is-isomorphism
+- grp.order.order-isomorphism
+- grp.order.subgroup-lattice

@@ -1,0 +1,28 @@
+id: x.grp.order.sets-families-multisets.13.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** Step (3).
+
+  A one-to-one pairing of the cycles that respects lengths exists exactly when, for each length, $\sigma$ and $\tau$ have the same number of cycles of that length: when their multisets of cycle lengths agree. Equal sets of lengths do not give that. For $\sigma = (1\,2)$ and $\tau = (1\,2)(3\,4)$ in $S_5$ the sets are both $\lbrace 1, 2 \rbrace$, but $\sigma$ has one cycle of length $2$ and three of length $1$, and $\tau$ has two of length $2$ and one of length $1$; no pairing exists, and indeed the two are not conjugate.
+
+  The other steps are sound. With "same set" replaced by "same multiset" in (3), the argument is a correct proof of the direction "same cycle type implies conjugate" of [[grp.permutations.conjugacy-is-cycle-type]]; step (2) is the computation that makes it work.
+source:
+  path: lessons/groups/order/01-sets-families-multisets.md
+  first: 731
+  last: 755
+solves: x.grp.order.sets-families-multisets.13
+techniques: []
+references:
+- grp.order.false-set-of-cycle-lengths
+- grp.order.multiset-as-orbit.proof-match-the-fibres
+- grp.permutations.conjugacy-is-cycle-type
+annotations:
+  technique_note:
+  - None from the registry. Each step is tested against what its hypothesis supplies; step (3) asks for
+    a multiset and is given a set.
+  related_uses:
+  - 'The pairing in step (3), done correctly, is the construction in [[grp.order.multiset-as-orbit.proof-match-the-fibres]]:
+    equal multiplicities give a bijection block by block. The same slip, replacing a multiset by its support,
+    is [[grp.order.false-set-of-cycle-lengths]].'

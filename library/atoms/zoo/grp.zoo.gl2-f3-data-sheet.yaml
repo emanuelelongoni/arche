@@ -1,0 +1,33 @@
+id: grp.zoo.gl2-f3-data-sheet
+kind: statement
+cluster: zoo
+status: draft
+body: |-
+  **Theorem (data sheet of $GL_2(\mathbb{F}_3)$).** Let $G = GL_2(\mathbb{F}_3)$, with $d$, $h$, $u$, $a$ and $\pi$ as in [[grp.zoo.sl2-f3]] and [[grp.zoo.gl2-f3]]. Two non-scalar matrices are conjugate exactly when they have the same characteristic polynomial.
+
+  | Class of | Characteristic polynomial | Size | Order | Determinant | Image under $\pi$ |
+  |---|---|---|---|---|---|
+  | $I$ | $(x - 1)^2$ | $1$ | $1$ | $1$ | identity |
+  | $-I$ | $(x + 1)^2$ | $1$ | $2$ | $1$ | identity |
+  | $d$ | $x^2 - 1$ | $12$ | $2$ | $-1$ | transposition |
+  | $u$ | $(x - 1)^2$ | $8$ | $3$ | $1$ | $3$-cycle |
+  | $-u$ | $(x + 1)^2$ | $8$ | $6$ | $1$ | $3$-cycle |
+  | $a$ | $x^2 + 1$ | $6$ | $4$ | $1$ | double transposition |
+  | $h$ | $x^2 - x - 1$ | $6$ | $8$ | $-1$ | $4$-cycle |
+  | $h^{-1}$ | $x^2 + x - 1$ | $6$ | $8$ | $-1$ | $4$-cycle |
+
+  | | |
+  |---|---|
+  | Number of elements of order $1, 2, 3, 4, 6, 8$ | $1, 13, 8, 6, 8, 12$ |
+  | Class equation | $48 = 1 + 1 + 12 + 8 + 8 + 6 + 6 + 6$ |
+  | Centre | $\lbrace I, -I \rbrace$ |
+  | Derived subgroup | $SL_2(\mathbb{F}_3)$, with quotient $\lbrace \pm 1 \rbrace$ given by the determinant |
+  | Normal subgroups (five) | $\lbrace I \rbrace$, $\lbrace \pm I \rbrace$, $Q$, $SL_2(\mathbb{F}_3)$, $G$ |
+  | Subgroups ($55$) | by order: $1$ of order $1$, $13$ of order $2$, $4$ of order $3$, $9$ of order $4$, $12$ of order $6$, $7$ of order $8$, $4$ of order $12$, $3$ of order $16$, $1$ of order $24$, $1$ of order $48$; of these, $30$ contain $-I$ and $25$ do not |
+source:
+  path: lessons/groups/zoo/13-matrix-groups-over-small-fields.md
+  first: 225
+  last: 247
+references:
+- grp.zoo.gl2-f3
+- grp.zoo.sl2-f3

@@ -1,0 +1,27 @@
+id: x.grp.zoo.symmetric-group-s4.03.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  Let $\sigma \in S_4$, $\sigma \ne e$. Write $\sigma$ as a product of disjoint cycles of length at least $2$, leaving out fixed points ([[grp.permutations.cycle-decomposition]]); since $\sigma \ne e$ there is at least one cycle. The cycles are disjoint, so their lengths add up to at most $4$, and each length is at least $2$.
+
+  If there is one cycle, $\sigma$ is a cycle (of length $2$, $3$ or $4$). If there are two or more, two of them already use at least $2 + 2 = 4$ points, so there are exactly two, each of length exactly $2$, and they use all four points: $\sigma$ is a product of two disjoint transpositions. Three or more cycles would need at least $6$ points. $\blacksquare$
+source:
+  path: lessons/groups/zoo/10-symmetric-group-s4.md
+  first: 525
+  last: 540
+solves: x.grp.zoo.symmetric-group-s4.03
+techniques: []
+references:
+- grp.permutations.cycle-decomposition
+- grp.zoo.a4
+- grp.zoo.s4-cycle-types
+- grp.zoo.s5
+annotations:
+  technique_note:
+  - None from the registry. The solution reads the claim off the disjoint cycle decomposition by bounding
+    the total length.
+  related_uses:
+  - The cycle types of [[grp.zoo.s4-cycle-types]]; the same bound in $S_5$ leaves the types $2$, $3$,
+    $4$, $5$, $2+2$, $3+2$ ([[grp.zoo.s5]]); [[grp.zoo.a4]], whose non-identity elements are $3$-cycles
+    and double transpositions.

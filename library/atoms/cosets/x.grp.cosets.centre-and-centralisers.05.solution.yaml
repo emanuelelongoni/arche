@@ -1,0 +1,35 @@
+id: x.grp.cosets.centre-and-centralisers.05.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** (a) The invertible diagonal matrices. (b) The matrices $\begin{pmatrix} a & b \\ 0 & a \end{pmatrix}$ with $a \ne 0$. (c) The matrices $\begin{pmatrix} a & -b \\ b & a \end{pmatrix}$ with $a^2 + b^2 \ne 0$. All three are abelian.
+
+  Write $A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$.
+
+  (a) $AD = \begin{pmatrix} \lambda a & \mu b \\ \lambda c & \mu d \end{pmatrix}$ and $DA = \begin{pmatrix} \lambda a & \lambda b \\ \mu c & \mu d \end{pmatrix}$. Equality means $(\mu - \lambda) b = 0$ and $(\lambda - \mu) c = 0$, so $b = c = 0$. This is the case $n = 2$ of [[grp.cosets.eg-centraliser-of-diagonal-matrix]]. Diagonal matrices commute with each other.
+
+  (b) By the computation of Exercise 4, $AU = UA$ exactly when $c = 0$ and $a = d$. The determinant is then $a^2$, non-zero exactly when $a \ne 0$. Such a matrix is $aI + bN$ with $N = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$, and any two matrices of the form $aI + bN$ commute, because $I$ and $N$ commute.
+
+  (c) $AJ = \begin{pmatrix} b & -a \\ d & -c \end{pmatrix}$ and $JA = \begin{pmatrix} -c & -d \\ a & b \end{pmatrix}$. Equality means $b = -c$ and $a = d$. So $A = \begin{pmatrix} a & -c \\ c & a \end{pmatrix}$; renaming $c$ as $b$ gives the form in the answer, which is $aI + bJ$. Its determinant is $a^2 + b^2$. Any two matrices $aI + bJ$ commute, because $I$ and $J$ commute.
+
+  Over the real numbers $a^2 + b^2 \ne 0$ means that $a$ and $b$ are not both $0$, and $aI + bJ \mapsto a + bi$ identifies the centraliser of $J$ with the non-zero complex numbers under multiplication. Over the field with $5$ elements it means more: $1^2 + 2^2 = 5 = 0$, so $I + 2J$ is not invertible, and the centraliser has $25 - 1 - 8 = 16$ elements. The script checks (a), (b) and (c) over the fields with $3$, $5$ and $7$ elements; these are instances only.
+source:
+  path: lessons/groups/cosets/12-centre-and-centralisers.md
+  first: 588
+  last: 615
+solves: x.grp.cosets.centre-and-centralisers.05
+techniques: []
+references:
+- grp.cosets.eg-centraliser-of-diagonal-matrix
+- grp.linear.conjugacy-classes-of-gl2
+- grp.linear.tori-of-gl2
+annotations:
+  technique_note:
+  - None from the registry. Each centraliser is found by solving the linear equations $AX = XA$ in the
+    entries of $A$.
+  related_uses:
+  - 'All three centralisers are abelian because each is the set of invertible matrices of the form $aI
+    + bX$ for one matrix $X$: for any $2 \times 2$ matrix that is not scalar this holds, which is part
+    of [[grp.linear.tori-of-gl2]] and of [[grp.linear.conjugacy-classes-of-gl2]], where the class sizes
+    are read off these centralisers.'

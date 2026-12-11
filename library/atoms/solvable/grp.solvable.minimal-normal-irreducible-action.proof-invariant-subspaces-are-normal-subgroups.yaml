@@ -1,0 +1,35 @@
+id: grp.solvable.minimal-normal-irreducible-action.proof-invariant-subspaces-are-normal-subgroups
+kind: proof
+cluster: solvable
+status: draft
+body: |-
+  **Proof of the theorem on the action: invariant subspaces are normal subgroups.**
+
+  *Idea.* Conjugation is an automorphism of $N$, and automorphisms of an elementary abelian group are linear. A subgroup of $N$ is a subspace, and it is normal in $G$ exactly when every conjugation keeps it.
+
+  *Proof.* (1) Since $N \trianglelefteq G$, $c_g$ maps $N$ to $N$; it is a homomorphism, $c_g(xy) = gxyg^{-1} = gxg^{-1}\,gyg^{-1}$, with inverse $c_{g^{-1}}$. A group automorphism of $N$ is $\mathbb{F}_p$-linear: it respects sums, which are products, and multiples, which are powers, since $c_g(x^k) = c_g(x)^k$. Also $c_{gh} = c_g \circ c_h$, because $ghx(gh)^{-1} = g(hxh^{-1})g^{-1}$. So $g \mapsto c_g$ is a homomorphism $G \to GL(N)$. Its kernel is the set of $g$ with $gxg^{-1} = x$ for all $x \in N$, which is $C_G(N)$; this is [[grp.homs.n-over-c]] with $H = N$ and $N_G(N) = G$. Since $N$ is abelian, every element of $N$ commutes with every element of $N$, so $N \le C_G(N)$, and the action factors through $G/N$. By the first isomorphism theorem, $G/C_G(N)$ is isomorphic to the image, a subgroup of $GL(N)$; choosing a basis of $N$ identifies $GL(N)$ with $GL_d(\mathbb{F}_p)$, where $d$ is the dimension and $p^d = |N|$.
+
+  (2) A subgroup $K$ of $N$ is closed under products and powers, so it is a subspace; conversely a subspace is closed under sums and negatives, which are products and inverses, so it is a subgroup. $K$ is normal in $G$ when $gKg^{-1} \subseteq K$ for every $g$, that is, when $c_g(K) \subseteq K$ for every $g$: exactly when $K$ is $G$-invariant.
+
+  (3) By (2), the normal subgroups of $G$ inside $N$ are the $G$-invariant subspaces of $N$. So "the only normal subgroups of $G$ inside $N$ are $1$ and $N$" says "the only $G$-invariant subspaces are $0$ and $N$". $\blacksquare$
+source:
+  path: lessons/groups/solvable/06-minimal-normal-and-maximal-subgroups.md
+  first: 249
+  last: 262
+cited_uses:
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.homs.n-over-c]], [[grp.homs.first-isomorphism]], [[grp.pgroups.elementary-abelian]].'
+- atom: grp.homs.n-over-c
+  citation: '[[grp.homs.n-over-c]], [[grp.homs.first-isomorphism]], [[grp.pgroups.elementary-abelian]].'
+- atom: grp.pgroups.elementary-abelian
+  citation: '[[grp.homs.n-over-c]], [[grp.homs.first-isomorphism]], [[grp.pgroups.elementary-abelian]].'
+legacy_target: grp.solvable.minimal-normal-irreducible-action
+references:
+- grp.homs.first-isomorphism
+- grp.homs.n-over-c
+- grp.pgroups.elementary-abelian
+annotations:
+  uses_note:
+  - '[[grp.homs.n-over-c]], [[grp.homs.first-isomorphism]], [[grp.pgroups.elementary-abelian]].'
+  packaging:
+  - Direct; a translation of definitions.

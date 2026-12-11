@@ -1,0 +1,17 @@
+id: grp.classification.false-twice-odd-cyclic-half.witness
+kind: witness
+cluster: classification
+status: draft
+body: |-
+  $C_6 \times C_3$, of order $18$. Its elements of odd order form $C_3 \times C_3$, in which every element other than $e$ has order $3$, and by [[grp.classification.twice-odd-index-two]] that is its only subgroup of order $9$. No smaller witness exists: for $2m < 18$ with $m$ odd, $m$ is $1$ or a prime, and a group of prime order is cyclic. Two more of the five groups of order $18$ are witnesses, $S_3 \times C_3$ and $\mathrm{Dih}(C_3 \times C_3)$ ([[grp.classification.order-18]]).
+
+  *Where the argument fails.* The subgroup of index $2$ has order $m$, and the step "a group of order $m$ is cyclic" holds for $m = 15, 33, 35$ but not for $m = 9$ or $m = 21$. The orders $m$ for which every group of order $m$ is cyclic are characterised in [[grp.classification.cyclic-orders]].
+source:
+  path: lessons/groups/classification/09-order-30.md
+  first: 338
+  last: 346
+refutes: grp.classification.false-twice-odd-cyclic-half
+references:
+- grp.classification.cyclic-orders
+- grp.classification.order-18
+- grp.classification.twice-odd-index-two

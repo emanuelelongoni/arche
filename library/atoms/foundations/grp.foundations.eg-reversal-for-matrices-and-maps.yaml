@@ -1,0 +1,22 @@
+id: grp.foundations.eg-reversal-for-matrices-and-maps
+kind: example
+cluster: foundations
+status: draft
+body: |-
+  **Example (the order reverses: matrices and maps).**
+
+  *Matrices.* In the group of invertible $2 \times 2$ real matrices under multiplication, let
+
+  $$A = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}, \qquad B = \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix}, \qquad AB = \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}.$$
+
+  Then $A^{-1}$ and $B^{-1}$ have $-1$ in place of the off-diagonal $1$, and
+
+  $$(AB)^{-1} = \begin{pmatrix} 1 & -1 \\ -1 & 2 \end{pmatrix} = B^{-1}A^{-1}, \qquad A^{-1}B^{-1} = \begin{pmatrix} 2 & -1 \\ -1 & 1 \end{pmatrix} \ne (AB)^{-1} .$$
+
+  *Maps.* In the group of bijections of the real line under composition, let $f(x) = 2x$ and $g(x) = x + 1$. Then $(f \circ g)(x) = 2x + 2$: first add one, then double. To undo this, first halve and then subtract one: $(f \circ g)^{-1}(y) = y/2 - 1 = (g^{-1} \circ f^{-1})(y)$. The other order, $(f^{-1} \circ g^{-1})(y) = (y - 1)/2$, is the inverse of $g \circ f$, not of $f \circ g$. This is the rule of [[grp.foundations.inverse-of-product]], seen in the everyday form: to undo putting on socks and then shoes, take off the shoes first.
+source:
+  path: lessons/groups/foundations/03-first-consequences.md
+  first: 429
+  last: 441
+references:
+- grp.foundations.inverse-of-product

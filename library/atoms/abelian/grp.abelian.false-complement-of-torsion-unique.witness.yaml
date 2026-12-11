@@ -1,0 +1,15 @@
+id: grp.abelian.false-complement-of-torsion-unique.witness
+kind: witness
+cluster: abelian
+status: draft
+body: |-
+  $G = \mathbb{Z} \times C_2$ ([[grp.zoo.z]]), with $T(G) = \lbrace 0 \rbrace \times C_2$. Both $\langle (1, 0) \rangle$ and $\langle (1, 1) \rangle$ are infinite cyclic and meet $T(G)$ only in $0$, and each, together with $T(G)$, gives all of $G$: $(z, c) = z(1, 0) + (0, c) = z(1, 1) + (0, c - z)$, with $c - z$ read modulo $2$. They are different subgroups, since $(1, 1)$ is not a multiple of $(1, 0)$.
+
+  *Where the argument fails.* A complement is the image of a section of $G \to G / T(G)$, and a section can be changed by adding any homomorphism from $G / T(G)$ to $T(G)$; here the homomorphism $\mathbb{Z} \to C_2$ with $1 \mapsto 1$ turns the first section into the second. Only the isomorphism type of the complement is determined. Exercise 14 counts the complements: there are $\lvert T(G) \rvert^s$ of them.
+source:
+  path: lessons/groups/abelian/10-smith-normal-form.md
+  first: 640
+  last: 648
+refutes: grp.abelian.false-complement-of-torsion-unique
+references:
+- grp.zoo.z

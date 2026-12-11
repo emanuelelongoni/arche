@@ -1,0 +1,60 @@
+id: grp.abelian.isomorphism-criterion.proof-cycle-of-implications
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **Proof of the isomorphism criterion.**
+
+  *Idea.* An isomorphism preserves the orders of elements; the orders of elements give the sizes $|G[n]|$; the sizes give the elementary divisors; and the elementary divisors give the group.
+
+  *(a) implies (e).* Let $\varphi : G \to H$ be an isomorphism. For $g \in G$ and $m \ge 1$, $\varphi(g)^m = \varphi(g^m)$, and this is $e$ exactly when $g^m = e$, because $\varphi$ is injective. So $\varphi(g)$ has the same order as $g$, and $\varphi$, being a bijection, matches the elements of order $d$ in $G$ with those in $H$.
+
+  *(e) implies (c).* By [[grp.foundations.order-of-element]], $g^n = e$ exactly when the order of $g$ divides $n$. So $|G[n]| = \sum_{d \mid n} N_G(d)$, where $N_G(d)$ is the number of elements of $G$ of order $d$, and likewise for $H$. The two sums agree term by term ([[tech.count-elements-by-order]]).
+
+  *(c) implies (d).* By [[grp.cosets.lagrange]], $g^{|G|} = e$ for every $g \in G$, so $G[|G|] = G$. Taking $n = |G|$ in (c) gives $|G| = |H[\,|G|\,]| \le |H|$, and taking $n = |H|$ gives $|H| \le |G|$. So $|G| = |H|$, and the rest of (d) is a case of (c).
+
+  *(d) implies (b).* Let $p$ be a prime and $k \ge 1$. If $p^k$ divides $|G|$, then so does $p^{k-1}$, and (d) gives $|G[p^j]| = |H[p^j]|$ for $j = k$ and $j = k - 1$ (for $j = 0$ both sides are $1$). By [[grp.abelian.finite-structure]], $r_{p,k}(G) = r_{p,k}(H)$. If $p^k$ does not divide $|G| = |H|$, then no elementary divisor of $G$ or of $H$ is divisible by $p^k$, because they multiply to $|G|$; so $r_{p,k}(G) = 0 = r_{p,k}(H)$. The number of elementary divisors equal to $p^k$ is $r_{p,k} - r_{p,k+1}$, so $G$ and $H$ have the same elementary divisors.
+
+  *(b) implies (a).* Let $q_1, \dots, q_s$ be the common list. By [[grp.abelian.finite-structure]] choose primary cyclic decompositions $G = \langle g_1 \rangle \times \cdots \times \langle g_s \rangle$ and $H = \langle h_1 \rangle \times \cdots \times \langle h_s \rangle$, numbered so that $|g_i| = |h_i| = q_i$; this is possible because the two lists of orders agree up to order. By [[grp.products.internal-product-of-many]], $G$ is isomorphic to the external product of the $\langle g_i \rangle$, and $H$ to that of the $\langle h_i \rangle$. By [[grp.foundations.cyclic-classification]], $\langle g_i \rangle \cong C_{q_i} \cong \langle h_i \rangle$, and isomorphisms of the factors, applied coordinate by coordinate, give an isomorphism of the external products ([[grp.products.direct-product]]). So $G \cong C_{q_1} \times \cdots \times C_{q_s} \cong H$. Exercise 8 writes this isomorphism out. $\blacksquare$
+
+
+  No proof by a different idea is given. The step from (d) to (b) can be made with either proof of uniqueness. With Proof B it becomes an induction on the order from (c) to (b), after which (b) implies (a) as above. The $p$-th power map sends $G[pn]$ onto $G^p \cap G[n] = G^p[n]$ with kernel $G[p]$ (if $y = g^p$ lies in $G[n]$ then $g^{pn} = e$), so $|G^p[n]| = |G[pn]| / |G[p]|$, and equal counts for $G$ and $H$ pass to $G^p$ and $H^p$. The induction is on $|G|$. By the step (c) implies (d), $|G| = |H|$. If $|G| = 1$, both groups are trivial and both lists of elementary divisors are empty. Otherwise let $p$ be a prime dividing $|G|$. Some elementary divisor of $G$ is a power of $p$, because they multiply to $|G|$, so $|G[p]| \ge p$ by fact (i) in Proof B on subgroups and quotients, and $|G^p| = |G| / |G[p]| < |G|$ by [[grp.abelian.power-and-torsion-subgroups]]; so by induction $G^p$ and $H^p$ have the same elementary divisors. Taking $p$-th powers lowers each $p$-power elementary divisor by one step, drops those equal to $p$, and leaves the others unchanged (fact (ii) in Proof B on subgroups and quotients), so $G$ and $H$ have the same $p$-power elementary divisors of order at least $p^2$; and $|G[p]| = |H[p]|$ says they have the same number of $p$-power elementary divisors. So the $p$-power elementary divisors agree, one prime at a time, which is (b).
+source:
+  path: lessons/groups/abelian/06-finite-structure.md
+  first: 267
+  last: 286
+cited_uses:
+- atom: grp.abelian.finite-structure
+  citation: '[[grp.foundations.order-of-element]], [[grp.cosets.lagrange]], [[grp.abelian.finite-structure]],
+    [[grp.products.internal-product-of-many]], [[grp.foundations.cyclic-classification]], [[grp.products.direct-product]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.foundations.order-of-element]], [[grp.cosets.lagrange]], [[grp.abelian.finite-structure]],
+    [[grp.products.internal-product-of-many]], [[grp.foundations.cyclic-classification]], [[grp.products.direct-product]].'
+- atom: grp.foundations.cyclic-classification
+  citation: '[[grp.foundations.order-of-element]], [[grp.cosets.lagrange]], [[grp.abelian.finite-structure]],
+    [[grp.products.internal-product-of-many]], [[grp.foundations.cyclic-classification]], [[grp.products.direct-product]].'
+- atom: grp.foundations.order-of-element
+  citation: '[[grp.foundations.order-of-element]], [[grp.cosets.lagrange]], [[grp.abelian.finite-structure]],
+    [[grp.products.internal-product-of-many]], [[grp.foundations.cyclic-classification]], [[grp.products.direct-product]].'
+- atom: grp.products.direct-product
+  citation: '[[grp.foundations.order-of-element]], [[grp.cosets.lagrange]], [[grp.abelian.finite-structure]],
+    [[grp.products.internal-product-of-many]], [[grp.foundations.cyclic-classification]], [[grp.products.direct-product]].'
+- atom: grp.products.internal-product-of-many
+  citation: '[[grp.foundations.order-of-element]], [[grp.cosets.lagrange]], [[grp.abelian.finite-structure]],
+    [[grp.products.internal-product-of-many]], [[grp.foundations.cyclic-classification]], [[grp.products.direct-product]].'
+legacy_target: grp.abelian.isomorphism-criterion
+references:
+- grp.abelian.finite-structure
+- grp.abelian.power-and-torsion-subgroups
+- grp.cosets.lagrange
+- grp.foundations.cyclic-classification
+- grp.foundations.order-of-element
+- grp.products.direct-product
+- grp.products.internal-product-of-many
+- tech.count-elements-by-order
+annotations:
+  uses_note:
+  - '[[grp.foundations.order-of-element]], [[grp.cosets.lagrange]], [[grp.abelian.finite-structure]],
+    [[grp.products.internal-product-of-many]], [[grp.foundations.cyclic-classification]], [[grp.products.direct-product]].'
+  packaging:
+  - A cycle of implications, (a) to (e) to (c) to (d) to (b) to (a).

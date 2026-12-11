@@ -1,0 +1,44 @@
+id: grp.linear.normal-subgroups-of-primitive-groups.proof-stabiliser-is-maximal
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof B of statement 2 on normal subgroups: $NG_x$ lies above a maximal subgroup.**
+
+  *Idea.* The product $NG_x$ is a subgroup containing the maximal subgroup $G_x$, so it is $G_x$ or $G$ ([[tech.supplement-a-maximal-subgroup]]). The first case puts $N$ inside every stabiliser; the second makes $N$ transitive.
+
+  Let the action be primitive and fix $x \in X$. By statement 4 of [[grp.linear.primitive-iff-maximal-stabiliser]], $G_x$ is a maximal subgroup. Because $N$ is normal, $NG_x = \lbrace ns : n \in N, s \in G_x \rbrace$ is a subgroup of $G$ ([[grp.cosets.product-is-subgroup]]), and it contains $G_x$. So $NG_x = G_x$ or $NG_x = G$.
+
+  *Case $NG_x = G_x$.* Then $N \le G_x$. For every $g \in G$, $N = gNg^{-1} \le gG_xg^{-1} = G_{g \cdot x}$, by normality of $N$ and [[grp.actions.stabilisers-conjugate]]. Since $G$ is transitive, every point is some $g \cdot x$, so $N$ lies in every stabiliser: $N \le K$.
+
+  *Case $NG_x = G$.* Then $X = G \cdot x = (NG_x) \cdot x = N \cdot (G_x \cdot x) = N \cdot x$, so $N$ is transitive. $\blacksquare$
+source:
+  path: lessons/groups/linear/09-iwasawa.md
+  first: 309
+  last: 323
+cited_uses:
+- atom: grp.actions.kernel-of-action
+  citation: '[[grp.linear.primitive-iff-maximal-stabiliser]], [[grp.cosets.product-is-subgroup]], [[grp.actions.stabilisers-conjugate]],
+    [[grp.actions.kernel-of-action]].'
+- atom: grp.actions.stabilisers-conjugate
+  citation: '[[grp.linear.primitive-iff-maximal-stabiliser]], [[grp.cosets.product-is-subgroup]], [[grp.actions.stabilisers-conjugate]],
+    [[grp.actions.kernel-of-action]].'
+- atom: grp.cosets.product-is-subgroup
+  citation: '[[grp.linear.primitive-iff-maximal-stabiliser]], [[grp.cosets.product-is-subgroup]], [[grp.actions.stabilisers-conjugate]],
+    [[grp.actions.kernel-of-action]].'
+- atom: grp.linear.primitive-iff-maximal-stabiliser
+  citation: '[[grp.linear.primitive-iff-maximal-stabiliser]], [[grp.cosets.product-is-subgroup]], [[grp.actions.stabilisers-conjugate]],
+    [[grp.actions.kernel-of-action]].'
+legacy_target: grp.linear.normal-subgroups-of-primitive-groups
+references:
+- grp.actions.kernel-of-action
+- grp.actions.stabilisers-conjugate
+- grp.cosets.product-is-subgroup
+- grp.linear.primitive-iff-maximal-stabiliser
+- tech.supplement-a-maximal-subgroup
+annotations:
+  uses_note:
+  - '[[grp.linear.primitive-iff-maximal-stabiliser]], [[grp.cosets.product-is-subgroup]], [[grp.actions.stabilisers-conjugate]],
+    [[grp.actions.kernel-of-action]].'
+  packaging:
+  - Direct, in two cases.

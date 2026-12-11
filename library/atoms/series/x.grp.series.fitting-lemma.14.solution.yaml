@@ -1,0 +1,65 @@
+id: x.grp.series.fitting-lemma.14.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  (a) Write $K$ for the stable kernel and $H$ for the stable image.
+
+  | $A$ | $p$ | $n$ | order of $K$ | order of $H$ |
+  |---|---|---|---|---|
+  | $C_{12}$ | $2$ | $2$ | $4$ | $3$ |
+  | $C_{12}$ | $3$ | $1$ | $3$ | $4$ |
+  | $C_{12}$ | $5$ | $0$ | $1$ | $12$ |
+  | $C_4 \times C_6$ | $2$ | $2$ | $8$ | $3$ |
+  | $C_4 \times C_6$ | $3$ | $1$ | $3$ | $8$ |
+  | $C_4 \times C_6$ | $5$ | $0$ | $1$ | $24$ |
+
+  For $C_{12}$ these are rows of [[grp.series.eg-power-maps-on-cyclic-groups]]. In $C_4 \times C_6$ with $p = 2$: $f_2^j(x) = x^{2^j}$, and the elements with $x^2 = e$ number $2 \cdot 2 = 4$, those with $x^4 = e$ number $4 \cdot 2 = 8$, and $x^8 = e$ has the same $8$ solutions. With $p = 3$: $x^3 = e$ and $x^9 = e$ both have $3$ solutions. With $p = 5$: $f_5$ is injective, since no element has order $5$.
+
+  (b) *Conjecture from the table.* $K$ is the set $A_p$ of elements whose order is a power of $p$; $H$ is the set $A_{p'}$ of elements whose order is not divisible by $p$; and the least $n$ is given by $p^n = $ the largest order of an element of $A_p$.
+
+  *Proof.* $f_p$ is an endomorphism because $A$ is abelian, and it is normal for the same reason; $A$ is finite, so Fitting's lemma applies. Since $f_p^j(x) = x^{p^j}$,
+
+  $$\ker f_p^j = \lbrace x \in A : x^{p^j} = e \rbrace ,$$
+
+  and $K$ is the union of these, which is the set of elements whose order divides some power of $p$: $K = A_p$. Let $p^n$ be the largest order of an element of $A_p$. Then $\ker f_p^n = A_p$, while $\ker f_p^{n-1}$ misses an element of order $p^n$ (if $n \ge 1$). So the kernels stop exactly at $n$, and the images stop at the same step because $|\operatorname{im} f_p^j| = |A| / |\ker f_p^j|$.
+
+  By Fitting's lemma $A = H \times K$ and $f_p$ is injective on $H$. Let $h \in H$. If $p$ divided the order $d$ of $h$, then $h^{d/p}$ would be an element of $H$ of order $p$, so a non-identity element of $H \cap \ker f_p$; so $p \nmid d$, and $H \subseteq A_{p'}$. Conversely let $x \in A_{p'}$ have order $d$ with $p \nmid d$, and write $x = hk$ with $h \in H$, $k \in K$. Then $e = x^d = h^d k^d$, so $k^d = h^{-d} \in H \cap K = 1$. The order of $k$ divides $d$ and is a power of $p$, so it is $1$: $k = e$ and $x = h \in H$. So $H = A_{p'}$.
+
+  (c) For every prime $p$, $A = A_p \times A_{p'}$: the elements of $p$-power order and the elements of order prime to $p$ are subgroups, and $A$ is their direct product. Applying the same to $A_{p'}$ and a second prime $q$, and so on through the primes dividing $|A|$ (the orders fall, so this ends), gives
+
+  $$A = A_{p_1} \times A_{p_2} \times \cdots \times A_{p_t} ,$$
+
+  the decomposition of a finite abelian group into its primary parts ([[grp.abelian.primary-decomposition]]). So Fitting's lemma for the power maps is another route to that theorem. At each step one checks that the $q$-part of $A_{p'}$ is $A_q$, which holds because an element of $q$-power order has order prime to $p$.
+
+  (d) For $f_m : x \mapsto x^m$ the same proof gives: $K$ is the set of elements whose order divides a power of $m$, which is the product of the $A_p$ over the primes $p$ dividing $m$; $H$ is the set of elements of order coprime to $m$, the product of the other $A_p$; and the least $n$ is the least $j$ such that $m^j$ is divisible by the order of every element of $K$. For cyclic $A$ this is the rule of [[grp.series.eg-power-maps-on-cyclic-groups]].
+
+  *What else a reader might find.* The projection of $A$ onto $A_{p'}$ along $A_p$ is itself a power map $x \mapsto x^c$, for any $c$ with $c \equiv 0$ modulo the order of $A_p$ and $c \equiv 1$ modulo the order of $A_{p'}$; this is how [[grp.abelian.primary-decomposition.proof-bezout-idempotents]] proceeds. For a non-abelian group $x \mapsto x^p$ need not be an endomorphism, and the elements of $p$-power order need not form a subgroup ([[grp.abelian.false-primary-parts-nonabelian]]).
+source:
+  path: lessons/groups/series/12-fitting-lemma.md
+  first: 982
+  last: 1031
+solves: x.grp.series.fitting-lemma.14
+techniques:
+- atom: tech.iterate-until-the-chain-stabilises
+  citation: '[[tech.tabulate-and-guess]] for (a) and the conjecture; [[tech.iterate-until-the-chain-stabilises]],
+    through Fitting''s lemma, for the proof.'
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.tabulate-and-guess]] for (a) and the conjecture; [[tech.iterate-until-the-chain-stabilises]],
+    through Fitting''s lemma, for the proof.'
+references:
+- grp.abelian.coprime-splitting
+- grp.abelian.false-primary-parts-nonabelian
+- grp.abelian.primary-decomposition
+- grp.abelian.primary-decomposition.proof-bezout-idempotents
+- grp.abelian.subgroup-and-quotient-types.proof-kernels-and-images-of-powers
+- grp.series.eg-power-maps-on-cyclic-groups
+- tech.iterate-until-the-chain-stabilises
+- tech.tabulate-and-guess
+annotations:
+  technique_note:
+  - '[[tech.tabulate-and-guess]] for (a) and the conjecture; [[tech.iterate-until-the-chain-stabilises]],
+    through Fitting''s lemma, for the proof.'
+  related_uses:
+  - '[[grp.abelian.primary-decomposition]]; [[grp.abelian.coprime-splitting]]; [[grp.abelian.subgroup-and-quotient-types.proof-kernels-and-images-of-powers]],
+    which also reads the structure of an abelian group from the kernels and images of power maps.'

@@ -1,0 +1,35 @@
+id: grp.nilpotent.upper-central-series.proof-preimage-of-a-centre
+kind: proof
+cluster: nilpotent
+status: draft
+body: |-
+  **Proof of the properties of the upper series.**
+
+  *Idea.* By the lemma on central cosets, membership in $Z_{i+1}$ is a condition on commutators; each property is that condition read in the right place.
+
+  *Parts 1 and 2, by induction on $i$.* $Z_0 = 1$ is normal. Suppose $Z_i$ is normal. The centre of $G/Z_i$ is a normal subgroup of $G/Z_i$ ([[grp.cosets.centre]]), so its preimage $Z_{i+1}$ is a normal subgroup of $G$ that contains $Z_i$, and $Z_{i+1}/Z_i = Z(G/Z_i)$ ([[grp.homs.correspondence]]). By part 1 of [[grp.nilpotent.central-modulo-n]] with $N = Z_i$, $x \in Z_{i+1}$ exactly when $x Z_i$ is central in $G/Z_i$, exactly when $[x, g] \in Z_i$ for every $g$. For $i = 0$ this says that $x \in Z_1$ exactly when $[x, g] = e$ for every $g$, that is $Z_1 = Z(G)$.
+
+  *Part 3.* Fix $k$ and write $\bar G = G/Z_k$ and $\bar y = y Z_k$. Induct on $i$. For $i = 0$ both sides are trivial. Suppose $Z_i(\bar G) = Z_{i+k}/Z_k$. By part 2 applied in $\bar G$, $\bar x \in Z_{i+1}(\bar G)$ exactly when $[\bar x, \bar g] \in Z_i(\bar G)$ for every $g \in G$. Now $[\bar x, \bar g] = \overline{[x, g]}$ by (C3) for the quotient map, and since $Z_k \le Z_{i+k}$ (part 1), a coset $\bar y$ lies in $Z_{i+k}/Z_k$ exactly when $y \in Z_{i+k}$. So $\bar x \in Z_{i+1}(\bar G)$ exactly when $[x, g] \in Z_{i+k}$ for every $g$, which by part 2 is exactly when $x \in Z_{i+k+1}$. Hence $Z_{i+1}(\bar G) = Z_{i+1+k}/Z_k$.
+
+  *Part 4.* If $Z_{k+1} = Z_k$, then by part 2, $Z_{k+2} = \lbrace x : [x, g] \in Z_{k+1} \text{ for all } g \rbrace = \lbrace x : [x, g] \in Z_k \text{ for all } g \rbrace = Z_{k+1}$. Repeating the step gives $Z_i = Z_k$ for every $i \ge k$. $\blacksquare$
+source:
+  path: lessons/groups/nilpotent/01-central-series.md
+  first: 192
+  last: 205
+cited_uses:
+- atom: grp.cosets.centre
+  citation: '[[grp.nilpotent.central-modulo-n]], [[grp.cosets.centre]], [[grp.homs.correspondence]], (C3).'
+- atom: grp.homs.correspondence
+  citation: '[[grp.nilpotent.central-modulo-n]], [[grp.cosets.centre]], [[grp.homs.correspondence]], (C3).'
+- atom: grp.nilpotent.central-modulo-n
+  citation: '[[grp.nilpotent.central-modulo-n]], [[grp.cosets.centre]], [[grp.homs.correspondence]], (C3).'
+legacy_target: grp.nilpotent.upper-central-series
+references:
+- grp.cosets.centre
+- grp.homs.correspondence
+- grp.nilpotent.central-modulo-n
+annotations:
+  uses_note:
+  - '[[grp.nilpotent.central-modulo-n]], [[grp.cosets.centre]], [[grp.homs.correspondence]], (C3).'
+  packaging:
+  - Induction on $i$, for parts 1, 2 and 3.

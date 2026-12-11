@@ -1,0 +1,44 @@
+id: x.grp.order.well-defined-map.14.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  (a) Send the left coset $g(H \cap K)$ to the pair $(gH, gK)$, an element of the product of the set of left cosets of $H$ and the set of left cosets of $K$. We show that this rule is a well-defined injective map.
+
+  *Well defined.* By [[grp.order.map-between-quotients]], applied twice to the identity map of $G$: $g(H \cap K) \mapsto gH$ is well defined because $H \cap K \subseteq H$, and $g(H \cap K) \mapsto gK$ because $H \cap K \subseteq K$. So the pair is well defined.
+
+  *Injective.* If $gH = g'H$ and $gK = g'K$ then $g^{-1}g' \in H$ and $g^{-1}g' \in K$, so $g^{-1}g' \in H \cap K$ and $g(H \cap K) = g'(H \cap K)$.
+
+  An injective map into a finite set of $[G : H][G : K]$ pairs gives $[G : H \cap K] \le [G : H][G : K]$; in particular $[G : H \cap K]$ is finite.
+
+  (b) Since $H \cap K \le H \le G$ and $[G : H \cap K]$ is finite by (a), the index is multiplicative ([[grp.cosets.index-multiplicative]]): $[G : H \cap K] = [G : H][H : H \cap K]$, all three numbers being finite. So $[G : H]$ divides $[G : H \cap K]$, and likewise $[G : K]$ does. Two coprime numbers that both divide an integer have a product that divides it, so $[G : H][G : K]$ divides $[G : H \cap K]$. With (a), equality.
+
+  (c) The identity map of $G$ is a homomorphism carrying $N$ into $M$, so by [[grp.order.map-between-quotients]] the rule $gN \mapsto gM$ is a well-defined homomorphism $G/N \to G/M$. Every coset $gM$ is the image of $gN$, so it is surjective. Its kernel is the set of $gN$ with $gM = M$, that is with $g \in M$: the set $M/N$ of cosets of $N$ contained in $M$. $\blacksquare$
+
+  By the first isomorphism theorem, (c) gives $(G/N)/(M/N) \cong G/M$.
+source:
+  path: lessons/groups/order/03-well-defined-map.md
+  first: 784
+  last: 813
+solves: x.grp.order.well-defined-map.14
+techniques:
+- atom: tech.bound-the-index-of-an-intersection
+  citation: '[[tech.bound-the-index-of-an-intersection]], [[tech.factor-through-the-quotient]].'
+- atom: tech.factor-through-the-quotient
+  citation: '[[tech.bound-the-index-of-an-intersection]], [[tech.factor-through-the-quotient]].'
+references:
+- grp.cosets.index-multiplicative
+- grp.cosets.index-of-intersection
+- grp.cosets.poincare
+- grp.homs.third-isomorphism
+- grp.order.map-between-quotients
+- grp.products.crt
+- tech.bound-the-index-of-an-intersection
+- tech.factor-through-the-quotient
+annotations:
+  technique_note:
+  - '[[tech.bound-the-index-of-an-intersection]], [[tech.factor-through-the-quotient]].'
+  related_uses:
+  - Part (a) and (b) are [[grp.cosets.poincare]] and [[grp.cosets.index-of-intersection]]; when $H$ and
+    $K$ are normal the map of (a) is a homomorphism $G/(H \cap K) \to G/H \times G/K$, the map of [[grp.products.crt]].
+    Part (c) is [[grp.homs.third-isomorphism]].

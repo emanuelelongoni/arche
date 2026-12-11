@@ -1,0 +1,30 @@
+id: x.grp.free.words-and-relations.08.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False.
+
+  (a) Call the elements $e, a, b$, with $e$ the identity. The column of $a$ already has $a$ in the row of $e$, so $aa \ne a$, and $aa \in \lbrace e, b \rbrace$. If $aa = e$, then row $a$ forces $ab = b$; but the column of $b$ already has $b$ in the row of $e$. So $aa = b$, and then $ab = e$. The column of $a$ now holds $a, b$, so $ba = e$, and row $b$ forces $bb = a$. This is the table of the cyclic group $\lbrace e, x, x^2 \rbrace$ with $a = x$ and $b = x^2$, so it is a group table, associative in particular.
+
+  (b) Take three elements $e, a, b$ with $e$ a two-sided identity and $aa = b$, $ab = ba = e$, $bb = e$. Let $T = \lbrace a \rbrace$. Then $T$ generates: a closed set containing $a$ contains $aa = b$ and $ab = e$. The only triple from $T$ is $(a, a, a)$, and $(aa)a = ba = e = ab = a(aa)$. But $(ab)b = eb = b$ while $a(bb) = ae = a$. So the operation is not associative.
+
+  In [[grp.free.associativity-on-generators]] only the middle factor is restricted to $T$; the outer two range over all of $M$. This witness shows that the restriction cannot be extended to the outer factors.
+source:
+  path: lessons/groups/free/01-words-and-relations.md
+  first: 697
+  last: 719
+solves: x.grp.free.words-and-relations.08
+techniques: []
+references:
+- grp.foundations.check-on-generators
+- grp.foundations.false-latin-square-is-group
+- grp.free.associativity-on-generators
+- grp.free.false-latin-square-with-identity-is-a-group
+annotations:
+  technique_note:
+  - None from the registry. Part (a) fills the table cell by cell; part (b) is settled by a witness.
+  related_uses:
+  - 'For four elements (a) is still true, and for five it is false: [[grp.free.false-latin-square-with-identity-is-a-group]]
+    and [[grp.foundations.false-latin-square-is-group]]. Checking a property on generators only, legitimately,
+    appears in [[grp.foundations.check-on-generators]].'

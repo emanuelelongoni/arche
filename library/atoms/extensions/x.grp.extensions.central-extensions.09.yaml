@@ -1,0 +1,23 @@
+id: x.grp.extensions.central-extensions.09
+kind: problem
+cluster: extensions
+status: draft
+body: |-
+  Let $E = (G, \iota, \pi)$ be a central extension of $A$ by an abelian group $Q$, with commutator pairing $c$. The lines below, put in the right order, prove that $c(x x', y) = c(x, y) + c(x', y)$. Two lines do not belong. Give the order and name the two lines.
+
+  - **A.** Let $x, x', y \in Q$, and choose lifts $g$ of $x$, $g'$ of $x'$ and $h$ of $y$.
+  - **B.** Then $g g'$ is a lift of $x x'$, so $\iota(c(x x', y)) = [g g', h]$.
+  - **C.** Expanding the commutator of line B by the product rule for commutators, $[g g', h] = \big(g\, [g', h]\, g^{-1}\big)\, [g, h]$.
+  - **D.** In the first factor of line C, the commutator $[g', h]$ lies in $\iota(A)$, which is central, so $g\, [g', h]\, g^{-1} = [g', h]$.
+  - **E.** Hence $\iota(c(xx', y)) = [g', h]\, [g, h] = \iota(c(x', y) + c(x, y))$, and since $\iota$ is injective, $c(xx', y) = c(x, y) + c(x', y)$.
+  - **F.** Since $G$ is abelian, $[g, h] = e$.
+  - **G.** Since $Q$ is abelian, $x x' = x' x$, and so $g g' = g' g$.
+source:
+  path: lessons/groups/extensions/04-central-extensions.md
+  first: 619
+  last: 642
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

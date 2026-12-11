@@ -1,0 +1,30 @@
+id: grp.cosets.index-of-intersection-equality.proof-onto-pairs
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof B of the equality criterion: every pair of congruences has a solution.**
+
+  *Idea.* The injection $\psi$ of Proof B of Poincaré's inequality is a bijection exactly when every coset of $H$ meets every coset of $K$; and when two cosets meet is known.
+
+  Let $\psi(g(H \cap K)) = (gH, gK)$, injective by Proof B of [[grp.cosets.poincare]]. Its target has $[G:H][G:K]$ elements, a finite number. An injective map into a finite set has a domain as large as the target exactly when it is onto, so equality holds if and only if $\psi$ is onto.
+
+  The pair $(aH, bK)$ is in the image if and only if some $g$ has $gH = aH$ and $gK = bK$, that is (since $gH = aH$ exactly when $g \in aH$), if and only if $aH \cap bK$ is non-empty. By Part 3 of [[grp.cosets.intersection-of-cosets]] that holds if and only if $a^{-1} b \in HK$. So $\psi$ is onto if and only if $a^{-1} b \in HK$ for all $a, b \in G$. Taking $a = e$ shows that this requires every $b$ to lie in $HK$; conversely, if $HK = G$ there is nothing to check. So $\psi$ is onto if and only if $HK = G$. The equivalence with $KH = G$ is shown at the end of Proof A. $\blacksquare$
+source:
+  path: lessons/groups/cosets/05-poincare.md
+  first: 239
+  last: 252
+cited_uses:
+- atom: grp.cosets.intersection-of-cosets
+  citation: '[[grp.cosets.poincare]] (Proof B), [[grp.cosets.intersection-of-cosets]].'
+- atom: grp.cosets.poincare
+  citation: '[[grp.cosets.poincare]] (Proof B), [[grp.cosets.intersection-of-cosets]].'
+legacy_target: grp.cosets.index-of-intersection-equality
+references:
+- grp.cosets.intersection-of-cosets
+- grp.cosets.poincare
+annotations:
+  uses_note:
+  - '[[grp.cosets.poincare]] (Proof B), [[grp.cosets.intersection-of-cosets]].'
+  packaging:
+  - Direct.

@@ -1,0 +1,30 @@
+id: x.grp.linear.plane-isometries.11.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **Answer.** (a) One answer: the reflection in the line $x_1 = 0$, followed by the reflection in the line $x_1 = 1/2$. Any pair whose composite, in the order given, equals $t_{(1, 0)}$ is correct; part (b) says what such pairs look like. Part (b) is a proof and is marked by a reader.
+
+  (a) The reflection in $x_1 = 0$ is $\mathrm{Ref}(\pi/2)$. The reflection in $x_1 = 1/2$ is $t_c\, \mathrm{Ref}(\pi/2)\, t_{-c}$ with $c = (1/2, 0)$, which is $t_{c - \mathrm{Ref}(\pi/2)c}\, \mathrm{Ref}(\pi/2) = t_{(1, 0)}\, \mathrm{Ref}(\pi/2)$ ([[grp.linear.eg-reflection-in-a-line-off-the-origin]]). The composite, the reflection in $x_1 = 0$ first, is $t_{(1, 0)}\, \mathrm{Ref}(\pi/2)\, \mathrm{Ref}(\pi/2) = t_{(1, 0)}$, since a reflection is its own inverse.
+
+  (b) Let $\ell$ and $m$ have directions at angles $p$ and $q$. The reflections in $\ell$ and in $m$ have linear parts $\mathrm{Ref}(p)$ and $\mathrm{Ref}(q)$ ([[grp.linear.eg-reflection-in-a-line-off-the-origin]]). The linear-part map is a homomorphism ([[grp.linear.translations-normal-in-euclidean-group]]), so the composite has linear part $\mathrm{Ref}(p)\mathrm{Ref}(q) = \mathrm{Rot}(2(p - q))$. A translation has linear part the identity, so $2(p - q)$ is a multiple of $2\pi$ and $p - q$ is a multiple of $\pi$: the lines have the same direction, and are parallel or equal. If they were equal, the composite would be a reflection followed by itself, the identity. So they are parallel and different. The translation vector is then twice the vector from $m$ to $\ell$, perpendicular to both, as in (a), where it is twice $(1/2, 0)$. The order matters: with the reflection in $x_1 = 1/2$ applied first, the composite is $t_{(-1, 0)}$.
+source:
+  path: lessons/groups/linear/13-plane-isometries.md
+  first: 680
+  last: 698
+solves: x.grp.linear.plane-isometries.11
+techniques: []
+references:
+- grp.linear.eg-reflection-in-a-line-off-the-origin
+- grp.linear.translations-normal-in-euclidean-group
+- grp.zoo.dn
+- grp.zoo.infinite-dihedral
+annotations:
+  technique_note:
+  - None from the registry. Part (b) applies the linear-part homomorphism to the composite and compares
+    with the linear part of a translation.
+  related_uses:
+  - Two reflections in parallel lines generate the infinite dihedral group ([[grp.zoo.infinite-dihedral]];
+    Exercise 13 is the same picture on the line). Two reflections in lines through a point generate a
+    dihedral group, finite or infinite according as the angle between them is a rational multiple of $\pi$
+    or not ([[grp.zoo.dn]]).

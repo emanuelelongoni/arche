@@ -1,0 +1,38 @@
+id: x.grp.free.schreier-index-formula.05.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  By [[grp.free.counting-finite-index-subgroups]], with $n = 3$ the weights are $((k-j)!)^2$:
+
+  $$N(2) = 2 \cdot 2^2 - 1^2 \cdot 1 = 7, \qquad N(3) = 3 \cdot 6^2 - (2^2 \cdot 1 + 1^2 \cdot 7) = 108 - 11 = 97 .$$
+
+  With $n = 2$ and $N(1), \dots, N(4) = 1, 3, 13, 71$:
+
+  $$N(5) = 5 \cdot 120 - (24 \cdot 1 + 6 \cdot 3 + 2 \cdot 13 + 1 \cdot 71) = 600 - 139 = 461 .$$
+
+  *Index 2 again.* A subgroup of index $2$ is normal with quotient $C_2$ ([[grp.cosets.index-two-normal]]), so it is the kernel of a surjection $F_n \to C_2$, and of only one, because $C_2$ has no automorphism but the identity ([[grp.free.normal-subgroups-by-quotient]]). A homomorphism $F_n \to C_2$ is a choice of $n$ images; all $2^n$ choices but one are surjective. So there are $2^n - 1$ subgroups of index $2$: $7$ for $n = 3$, in agreement, and the recursion gives $N(2) = 2 \cdot 2^{n-1} - 1$ in general.
+source:
+  path: lessons/groups/free/14-schreier-index-formula.md
+  first: 942
+  last: 963
+solves: x.grp.free.schreier-index-formula.05
+techniques:
+- atom: tech.sort-homomorphisms-by-image
+  citation: '[[tech.sort-homomorphisms-by-image]] (proposed in this cluster) for the second count; the
+    first applies the recursion.'
+references:
+- grp.cosets.index-two-normal
+- grp.free.counting-finite-index-subgroups
+- grp.free.eg-index-two-subgroups-of-f2
+- grp.free.finitely-many-subgroups-of-index-n
+- grp.free.normal-subgroups-by-quotient
+- grp.free.rank.proof-count-homs-to-c2
+- tech.sort-homomorphisms-by-image
+annotations:
+  technique_note:
+  - '[[tech.sort-homomorphisms-by-image]] (proposed in this cluster) for the second count; the first applies
+    the recursion.'
+  related_uses:
+  - '[[grp.free.rank.proof-count-homs-to-c2]]; [[grp.free.eg-index-two-subgroups-of-f2]]; [[grp.free.finitely-many-subgroups-of-index-n]],
+    which bounds these numbers without computing them.'

@@ -1,0 +1,52 @@
+id: grp.free.universal-property.proof-evaluate-words
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof of the universal property: evaluate the words.**
+
+  *Idea.* Send a reduced word to the product of the images of its letters. Cancelling $y\, y^{-1}$ multiplies by $\varphi(y) \varphi(y)^{-1} = e$, so evaluating a word and evaluating its reduced form give the same element, and that makes evaluation respect $\ast$. Uniqueness holds because $X$ generates $F(X)$.
+
+  For an arbitrary word $w = y_1 \cdots y_k$ write $\mathrm{val}(w) = \varphi(y_1) \cdots \varphi(y_k)$, with $\varphi(x^{-1}) = \varphi(x)^{-1}$ and $\mathrm{val}(\epsilon) = e$; this is the value of $w$ under the assignment $\varphi$ ([[grp.free.word]]). Two facts:
+
+  - $\mathrm{val}(pq) = \mathrm{val}(p)\, \mathrm{val}(q)$ for all words $p$, $q$, since the product for $pq$ is the product for $p$ followed by the product for $q$.
+  - $\varphi(y^{-1}) = \varphi(y)^{-1}$ for every letter $y$: for $y = x$ this is the convention, and for $y = x^{-1}$ it says $\varphi(x) = (\varphi(x)^{-1})^{-1}$. So deleting an inverse pair does not change the value: $\mathrm{val}(p\, y\, y^{-1} q) = \mathrm{val}(p)\, \varphi(y) \varphi(y)^{-1} \mathrm{val}(q) = \mathrm{val}(pq)$. Hence $\mathrm{val}(w) = \mathrm{val}(\rho(w))$ for every word $w$.
+
+  Let $f$ be $\mathrm{val}$ restricted to reduced words. For reduced $u$ and $v$,
+
+  $$f(u \ast v) = \mathrm{val}(\rho(uv)) = \mathrm{val}(uv) = \mathrm{val}(u)\, \mathrm{val}(v) = f(u)\, f(v),$$
+
+  so $f$ is a homomorphism, and $f(x) = \varphi(x)$ for $x \in X$. *Uniqueness.* If $g \colon F(X) \to G$ is a homomorphism with $g(x) = \varphi(x)$ for all $x \in X$, then $f$ and $g$ agree on $X$, which generates $F(X)$ by statement 3 of [[grp.free.reduced-words-form-a-group]]; so $f = g$ by [[grp.foundations.check-on-generators]]. *Image.* The image of $f$ is a subgroup of $G$ ([[grp.homs.homomorphism]]) containing $\varphi(X)$, so it contains $\langle \varphi(X) \rangle$; and each value $f(w)$ is a product of elements of $\varphi(X)$ and their inverses, so it lies in $\langle \varphi(X) \rangle$ ([[grp.foundations.generated-subgroup]]). $\blacksquare$
+source:
+  path: lessons/groups/free/04-free-group.md
+  first: 237
+  last: 255
+cited_uses:
+- atom: grp.foundations.check-on-generators
+  citation: '[[grp.free.word]], [[grp.free.reduced-words-form-a-group]], [[grp.foundations.check-on-generators]],
+    [[grp.foundations.generated-subgroup]], [[grp.homs.homomorphism]].'
+- atom: grp.foundations.generated-subgroup
+  citation: '[[grp.free.word]], [[grp.free.reduced-words-form-a-group]], [[grp.foundations.check-on-generators]],
+    [[grp.foundations.generated-subgroup]], [[grp.homs.homomorphism]].'
+- atom: grp.free.reduced-words-form-a-group
+  citation: '[[grp.free.word]], [[grp.free.reduced-words-form-a-group]], [[grp.foundations.check-on-generators]],
+    [[grp.foundations.generated-subgroup]], [[grp.homs.homomorphism]].'
+- atom: grp.free.word
+  citation: '[[grp.free.word]], [[grp.free.reduced-words-form-a-group]], [[grp.foundations.check-on-generators]],
+    [[grp.foundations.generated-subgroup]], [[grp.homs.homomorphism]].'
+- atom: grp.homs.homomorphism
+  citation: '[[grp.free.word]], [[grp.free.reduced-words-form-a-group]], [[grp.foundations.check-on-generators]],
+    [[grp.foundations.generated-subgroup]], [[grp.homs.homomorphism]].'
+legacy_target: grp.free.universal-property
+references:
+- grp.foundations.check-on-generators
+- grp.foundations.generated-subgroup
+- grp.free.reduced-words-form-a-group
+- grp.free.word
+- grp.homs.homomorphism
+annotations:
+  uses_note:
+  - '[[grp.free.word]], [[grp.free.reduced-words-form-a-group]], [[grp.foundations.check-on-generators]],
+    [[grp.foundations.generated-subgroup]], [[grp.homs.homomorphism]].'
+  packaging:
+  - 'Direct: an explicit formula, then uniqueness on generators.'

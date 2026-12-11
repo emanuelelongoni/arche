@@ -1,0 +1,227 @@
+techniques:
+- id: tech.count-extensions-through-automorphisms
+  name: Count extensions on a middle group
+  move: Fix a middle group G and a normal subgroup K; the equivalence classes of extensions with that
+    middle group are the cosets of the image of Aut(G)_K in Aut(K) x Aut(G/K), and the self-equivalences
+    form the kernel of that map.
+  instances:
+  - grp.extensions.false-isomorphic-middle-groups-equivalent
+  - grp.extensions.eg-c9-two-ways
+  - x.grp.extensions.extension-problem.12
+  - x.grp.extensions.extension-problem.13
+  - x.grp.extensions.extension-problem.14
+  near:
+  - tech.classify-actions-up-to-equivalence
+  - tech.count-orbits-by-averaging
+- id: tech.evaluate-a-word-on-lifts
+  name: Evaluate a relation of the quotient on lifts
+  move: If a word in the quotient equals the identity, the same word evaluated on lifts lies in the kernel;
+    how it changes when the lifts change gives an invariant of the extension.
+  instances:
+  - grp.extensions.h2-of-cyclic
+  - grp.extensions.false-any-function-is-a-factor-set
+  - x.grp.extensions.factor-sets.06
+  - x.grp.extensions.factor-sets.12
+  - x.grp.extensions.factor-sets.14
+  - grp.extensions.commutator-pairing
+  - grp.extensions.central-extensions-of-c2-by-v4
+  - x.grp.extensions.central-extensions.11
+  - x.grp.extensions.central-extensions.15
+  - grp.extensions.commutators-depend-on-cosets
+  near:
+  - tech.take-an-outside-element-and-find-its-relations
+  - tech.choose-a-section-and-measure-its-failure
+  - tech.distinguish-by-an-invariant
+- id: tech.reindex-a-product-along-a-bijection
+  name: Reindex a product along a bijection
+  move: In an abelian group the product of x_sigma(i) over i equals the product of the x_i for any permutation
+    sigma (in particular for y -> xy on a group), so a product that seems to depend on a choice is unchanged.
+  instances:
+  - grp.extensions.transfer.proof-change-the-transversal-and-reindex
+  - x.grp.extensions.transfer.08
+  - grp.extensions.order-kills-cohomology
+  - grp.extensions.maschke
+  near:
+  - tech.average-over-the-group
+  - tech.check-well-definedness
+- id: tech.control-fusion-in-the-normaliser
+  name: Control fusion in the normaliser
+  move: When two subsets of a Sylow subgroup P are conjugate in G, find two Sylow subgroups inside the
+    normaliser or centraliser of one of them and conjugate one to the other there, so that the conjugating
+    element can be taken in N_G(P).
+  instances:
+  - grp.extensions.burnside-fusion
+  - grp.extensions.burnside-normal-complement.proof-transfer-is-a-power-map-on-p
+  - x.grp.extensions.burnside-normal-complement.16
+  near:
+  - tech.frattini-argument
+  - tech.normalise-a-sylow-intersection
+- id: tech.fixed-point-free-action-makes-commutators
+  name: A fixed-point-free action makes everything a commutator
+  move: If an automorphism sigma of a finite abelian group A fixes only e, then x -> sigma(x) x^-1 is
+    a bijection of A, so every element of A is a commutator with an element inducing sigma.
+  instances:
+  - grp.extensions.cyclic-sylow-in-or-out-of-derived.proof-coprime-automorphisms-of-a-cyclic-p-group
+  - grp.extensions.all-sylow-cyclic.proof-one-prime-at-a-time-in-a-quotient
+  - grp.homs.fixed-point-free-automorphism
+  - grp.extensions.coprime-automorphism-of-cyclic-p-group.proof-kernel-of-reduction-is-a-p-group
+  near:
+  - tech.compare-sizes-to-force-equality
+  - tech.act-on-normal-subgroup-by-automorphisms
+- id: tech.commute-with-an-irreducible-action
+  name: What commutes with an irreducible action is a scalar
+  move: When a linear map commutes with every operator of an irreducible finite-dimensional representation
+    over an algebraically closed field, replace it by a scalar (Schur's lemma); a map between two irreducible
+    representations that commutes with the actions is zero or an isomorphism.
+  instances:
+  - grp.extensions.irreducibles-of-abelian-groups.proof-commuting-operators-are-scalars
+  - x.grp.extensions.representations-and-maschke.11
+  - x.grp.extensions.representations-and-maschke.15
+  near:
+  - tech.interpret-the-fixed-points
+  - tech.average-over-the-group
+- id: tech.eigenspaces-of-commuting-maps-are-invariant
+  name: Eigenspaces of commuting maps are invariant
+  move: An eigenspace of a linear map is carried to itself by every linear map that commutes with it,
+    so a commuting family can be restricted to it; over an algebraically closed field this gives a common
+    eigenvector, and for an abelian group acting linearly an invariant line.
+  instances:
+  - grp.extensions.commuting-maps-common-eigenvector.proof-restrict-to-an-eigenspace
+  - grp.extensions.irreducibles-of-abelian-groups.proof-common-eigenvector
+  - x.grp.extensions.representations-and-maschke.04
+  - x.grp.extensions.representations-and-maschke.13
+  - x.grp.extensions.representations-and-maschke.16
+  near:
+  - tech.restrict-the-action-to-a-subgroup
+  - tech.commute-with-an-irreducible-action
+- id: tech.take-the-trace
+  name: Take the trace
+  move: Turn a statement about a linear map into a statement about a number by taking its trace; the trace
+    of a projection is the dimension of its image, the trace of a scalar on a space of dimension d is d
+    times the scalar, and the trace of an average of operators is the average of their traces.
+  instances:
+  - grp.extensions.fixed-space-dimension.proof-trace-of-the-averaging-projection
+  - grp.extensions.character-orthogonality.proof-average-a-linear-map-and-apply-schur
+  - x.grp.extensions.characters.12
+  - x.grp.extensions.characters.14
+  near:
+  - tech.average-over-the-group
+  - tech.count-orbits-by-averaging
+  - tech.commute-with-an-irreducible-action
+- id: tech.take-inner-products-with-the-irreducible-characters
+  name: Take inner products with the irreducible characters
+  move: To find how a representation splits, do not look for subspaces; compute the inner product of its
+    character with each irreducible character, which is the multiplicity, and the inner product of the
+    character with itself, which is the sum of the squares of the multiplicities.
+  instances:
+  - grp.extensions.character-determines-representation.proof-multiplicities-are-inner-products
+  - grp.extensions.permutation-character.proof-read-the-diagonal-of-a-permutation-matrix
+  - grp.extensions.eg-decomposing-by-inner-products
+  - grp.extensions.eg-table-of-s4
+  - x.grp.extensions.characters.01
+  - x.grp.extensions.characters.04
+  - x.grp.extensions.characters.07
+  - x.grp.extensions.characters.17
+  near:
+  - tech.count-orbits-by-averaging
+  - tech.pass-to-the-character-group
+  - tech.distinguish-by-an-invariant
+- id: tech.complete-the-table-from-the-regular-character
+  name: Complete the table from the regular character
+  move: Once some irreducible characters are known, use that the squares of all the degrees add up to the
+    order of the group to find the missing degrees, and that the sum of degree times value is zero at
+    every non-identity element to find the missing values.
+  instances:
+  - grp.extensions.eg-table-of-s4
+  - x.grp.extensions.characters.02
+  - x.grp.extensions.characters.03
+  - x.grp.extensions.characters.13
+  - x.grp.extensions.characters.16
+  near:
+  - tech.abelianise
+  - tech.compare-sizes-to-force-equality
+  - tech.take-inner-products-with-the-irreducible-characters
+cross_cluster_proofs:
+- id: grp.solvable.burnside-paqb.proof-prime-power-class
+  of: grp.solvable.burnside-paqb
+  in: lessons/groups/extensions/11-characters.md
+  note: Conditional proof. It reduces Burnside's p^a q^b theorem to grp.extensions.prime-power-class
+    (a finite group with a conjugacy class of prime-power size greater than 1 is not simple), which is
+    stated and not proved in this library. grp.solvable.burnside-paqb should stay marked as stated,
+    not proved, although the gate now finds a proof unit for it.
+cross_links:
+- from: grp.extensions.split-iff-complement
+  rel: equivalent-to
+  to: grp.products.split-iff-section
+  reason: the same criterion, stated for an extension here and for a normal subgroup there; grp.products
+    should link back
+- from: grp.extensions.retraction-gives-direct-product
+  rel: equivalent-to
+  to: grp.products.retraction-gives-direct-factor
+  reason: the same statement in the two clusters; grp.products should link back
+- from: grp.extensions.free-quotient-splits
+  rel: generalises
+  to: grp.products.infinite-cyclic-quotient-splits
+  reason: an infinite cyclic group is free of rank one
+- from: grp.extensions.false-complement-passes-down
+  rel: contrasts-with
+  to: grp.products.complements-in-intermediate-and-quotient
+  reason: complements pass to intermediate subgroups and quotients in the stated sense, but not in the
+    tempting one refuted here
+- from: grp.extensions.commutator-pairing
+  rel: generalises
+  to: grp.pgroups.class-two-commutator-pairing
+  reason: the pairing is defined for any central extension, not only for p-groups of class two
+- from: grp.extensions.commutator-pairing
+  rel: generalises
+  to: grp.nilpotent.class-two-commutator-pairing
+  reason: a group of class two is a central extension of an abelian group by its centre
+- from: grp.extensions.central-extensions-of-cyclic
+  rel: generalises
+  to: grp.cosets.quotient-by-centre-cyclic
+  reason: a central extension with cyclic quotient is abelian; G/Z(G) cyclic is the case of the extension
+    of Z(G) by G/Z(G)
+- from: grp.extensions.schur-zassenhaus-abelian-kernel
+  rel: equivalent-to
+  to: grp.solvable.schur-zassenhaus-abelian-case
+  reason: the same statement planned in two clusters
+- from: grp.extensions.burnside-fusion
+  rel: same-idea-as
+  to: x.grp.sylow.conjugacy-and-counting.15
+  reason: the same fusion argument appears as an exercise in the Sylow cluster
+- from: grp.extensions.cyclic-numbers
+  rel: equivalent-to
+  to: grp.classification.cyclic-orders
+  reason: the same statement (every group of order n is cyclic iff gcd(n, phi(n)) = 1); lesson 09 proves
+    it from the structure of groups with all Sylow subgroups cyclic
+disputed:
+- what: grp.extensions.schur-zassenhaus-abelian-kernel (lesson 05) and grp.solvable.schur-zassenhaus-abelian-case
+    (grp.solvable plan) are the same statement with the same two planned proofs. One id should be retired
+    or made an alias; until then they are linked as equivalent-to.
+requests:
+- what: 'Extend depends_on of grp.extensions in clusters.yaml: plan.yaml assumes anchors of grp.series,
+    grp.free, grp.order, grp.classification and grp.permutations, which are not listed there (exercise
+    ideas also draw on grp.zoo, grp.nilpotent and grp.linear).
+
+    '
+- what: Register x.grp.extensions.split-extensions.10 as an instance of tech.supplement-a-maximal-subgroup
+    and x.grp.extensions.split-extensions.12 as an instance of tech.tabulate-and-guess in lessons/techniques/registry.yaml.
+- what: Register grp.extensions.factor-set and x.grp.extensions.factor-sets.14 as instances of tech.take-an-outside-element-and-find-its-relations
+    in lessons/techniques/registry.yaml.
+- what: In lessons/techniques/registry.yaml, tech.pair-off-with-an-involution cites grp.actions.cauchy
+    as an instance, but the proofs of Cauchy in grp.actions act by C_p on p-tuples, by the class equation
+    and on subsets; the pairing by inverses is grp.actions.eg-p-equals-two-by-inverses. Cite that example
+    instead.
+- what: grp.classification should link grp.classification.cyclic-orders to grp.extensions.cyclic-numbers
+    (equivalent-to), which lesson 09 of grp.extensions proves by a different route.
+notes:
+- 'Resolved in the second run: the gate now reads a cluster''s plan.yaml, so the earlier request to copy
+  plan.yaml into lessons/blueprint/ is withdrawn and lessons cite planned ids in [[...]].'
+- grp.extensions.false-isomorphic-kernels-isomorphic-quotients repeats grp.homs.false-iso-subgroups-iso-quotients
+  and grp.homs.false-iso-quotients-iso-kernels with the same witness; lesson 01 keeps it as the planned
+  id and cross-refers to both.
+- Lesson 05 proves grp.extensions.schur-zassenhaus-abelian-kernel twice (proof-average-the-factor-set,
+  proof-act-on-classes-of-transversals); both are also proofs of grp.solvable.schur-zassenhaus-abelian-case.
+  They keep the grp.extensions ids because a proof id extends the id of the statement it proves.
+- Lesson 08 proves the cyclic-Sylow-2 normal complement theorem, which extends grp.sylow.twice-odd-order
+  from Sylow 2-subgroups of order 2 to any cyclic Sylow 2-subgroup.

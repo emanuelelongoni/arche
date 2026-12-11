@@ -1,0 +1,14 @@
+id: grp.products.false-semidirect-twist-by-bijections.witness
+kind: witness
+cluster: products
+status: draft
+body: |-
+  Let $N = \mathbb{Z}/3$ and $H = \mathbb{Z}/2$, and let $\varphi_1$ be the bijection of $\mathbb{Z}/3$ that swaps $0$ and $1$ and fixes $2$; then $\varphi_1 \circ \varphi_1 = \mathrm{id} = \varphi_0$, so $\varphi$ is a homomorphism into $\operatorname{Sym}(N)$. The twisted rule gives $(0, 1)(0, 0) = (0 + \varphi_1(0), 1) = (1, 1)$, so $(0, 0)$ is not an identity. No other pair is: if $(x, y)(n, h) = (n, h)$ for all $(n, h)$ then $y = 0$ from the second coordinate and $x + n = n$ from the first, so $(x, y) = (0, 0)$. There is no identity, so no group.
+
+  *Where the argument fails.* Proof A uses $\varphi_h(e) = e$ for the identity, and both proofs use that $\varphi_{h_1}$ respects products in $N$. A bijection of $N$ that is not a homomorphism need do neither.
+source:
+  path: lessons/groups/products/07-semidirect-product.md
+  first: 563
+  last: 571
+refutes: grp.products.false-semidirect-twist-by-bijections
+references: []

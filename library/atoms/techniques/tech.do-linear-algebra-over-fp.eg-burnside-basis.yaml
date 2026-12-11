@@ -1,0 +1,33 @@
+id: tech.do-linear-algebra-over-fp.eg-burnside-basis
+kind: example
+cluster: techniques
+status: draft
+body: |-
+  **Generators of a finite $p$-group.** *Serves* [[grp.pgroups.burnside-basis]], [[grp.pgroups.frattini-of-p-group]] and [[grp.pgroups.maximal-subgroup-count]].
+
+  *Claim.* Let $G$ be a finite $p$-group. Then $\Phi(G) = G' G^p$; the quotient $G/\Phi(G)$ is a vector space over $\mathbb{F}_p$ of some dimension $d$; a subset of $G$ generates $G$ exactly when its image spans $G/\Phi(G)$; so $d(G) = d$, and $G$ has exactly $(p^d - 1)/(p - 1)$ maximal subgroups.
+
+  Put $N = G' G^p$, a normal subgroup as in the previous instance, and $V = G/N$, a vector space over $\mathbb{F}_p$ for the same reason.
+
+  *$N \le \Phi(G)$.* Every maximal subgroup $M$ of $G$ is normal of index $p$ ([[grp.pgroups.maximal-subgroups]]). Then $G/M$ has order $p$, so it is abelian with every element of order dividing $p$, and $M$ contains all commutators and all $p$-th powers: $N \le M$.
+
+  *$\Phi(G) \le N$; here the move is made inside the proof.* A hyperplane $W$ of $V$ (a subspace of dimension $\dim V - 1$) has index $p$ in $V$, so its preimage in $G$ has index $p$ ([[grp.homs.correspondence]]), and a subgroup of prime index is maximal, by Lagrange's theorem. So $\Phi(G)$ lies in the preimage of every hyperplane, that is, in the preimage of the intersection of all hyperplanes of $V$. That intersection is $0$: for $v \ne 0$, extend $v$ to a basis $v, v_2, \dots, v_d$, and the span of $v_2, \dots, v_d$ is a hyperplane not containing $v$. So $\Phi(G) \le N$, and $\Phi(G) = N$.
+
+  *Generation.* If a subset $S$ generates $G$, its image generates $V$, that is, spans it. Conversely, if the image of $S$ spans $V$, then $\langle S \rangle \Phi(G) = G$; so $S$ together with the elements of $\Phi(G)$ generates $G$, and since $G$ is finite and the elements of $\Phi(G)$ are non-generators ([[grp.nilpotent.frattini-subgroup]]), $S$ alone generates $G$. So $d(G)$ is the least size of a spanning set of $V$, which is $d$. The maximal subgroups are the preimages of the hyperplanes of $V$; a hyperplane is the kernel of a non-zero linear map $V \to \mathbb{F}_p$, determined up to the $p - 1$ non-zero scalars, and there are $p^d - 1$ such maps.
+
+  Values. In $D_4$, every square is $e$ or $r^2$ and $D_4' = \langle r^2 \rangle$, so $\Phi(D_4) = \langle r^2 \rangle$, $d = 2$, and the $3$ maximal subgroups are $\langle r \rangle$, $\langle r^2, s \rangle$ and $\langle r^2, rs \rangle$. In $Q_8$, $\Phi = \lbrace \pm 1 \rbrace$, $d = 2$, and the maximal subgroups are $\langle i \rangle$, $\langle j \rangle$, $\langle k \rangle$. In the Heisenberg group of order $27$ ([[grp.zoo.heisenberg-p]]), every cube is $e$ and the derived subgroup is the centre, of order $3$; so $\Phi$ is the centre, $d = 2$, and there are $4$ maximal subgroups. In $D_4 \times C_2$, $d = 3$ and there are $7$.
+
+  The disguise: $G$ is not abelian, the vector space is a quotient whose kernel has to be identified, and the identification itself is the move (hyperplanes meet in $0$). The step back from $V$ to $G$ is [[tech.discard-non-generators]].
+source:
+  path: lessons/techniques/do-linear-algebra-over-fp.md
+  first: 157
+  last: 173
+references:
+- grp.homs.correspondence
+- grp.nilpotent.frattini-subgroup
+- grp.pgroups.burnside-basis
+- grp.pgroups.frattini-of-p-group
+- grp.pgroups.maximal-subgroup-count
+- grp.pgroups.maximal-subgroups
+- grp.zoo.heisenberg-p
+- tech.discard-non-generators

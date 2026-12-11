@@ -1,0 +1,31 @@
+id: x.grp.abelian.p-groups.03.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** (a) False. (b) True. (c) False.
+
+  (a) In $C_4 \times C_2 = \langle x \rangle \times \langle y \rangle$, $\langle y \rangle$ is a direct factor, with complement $\langle x \rangle$, but $|y| = 2 < 4$.
+
+  (b) Let $A = \langle u \rangle \times X$. Every $a \in A$ is $zg$ with $z \in \langle u \rangle$ and $g \in X$ in exactly one way, so $\pi(zg) = g$ defines a map $\pi : A \to X$. It is a homomorphism, because $(zg)(z'g') = (zz')(gg')$ in the abelian group $A$; it is onto, since $\pi(g) = g$; and its kernel is $\langle u \rangle$. By [[grp.homs.first-isomorphism]], $X \cong A / \langle u \rangle$. So every complement is isomorphic to $A / \langle u \rangle$, and any two are isomorphic to each other.
+
+  (c) In $C_4 \times C_2$ with $u = x$, the element $xy$ lies outside $\langle x \rangle$ and has order $4 = |x|$.
+source:
+  path: lessons/groups/abelian/05-p-groups.md
+  first: 548
+  last: 571
+solves: x.grp.abelian.p-groups.03
+techniques:
+- atom: tech.identify-a-quotient-by-a-surjection
+  citation: '[[tech.identify-a-quotient-by-a-surjection]], in (b).'
+references:
+- grp.abelian.false-complement-unique
+- grp.abelian.false-greedy-largest-orders
+- grp.homs.first-isomorphism
+- tech.identify-a-quotient-by-a-surjection
+annotations:
+  technique_note:
+  - '[[tech.identify-a-quotient-by-a-surjection]], in (b).'
+  related_uses:
+  - Part (b) is why the complement in [[grp.abelian.false-complement-unique]] is unique up to isomorphism
+    though not as a subgroup; part (c) is the trap in [[grp.abelian.false-greedy-largest-orders]].

@@ -1,0 +1,42 @@
+id: x.grp.extensions.schur-centre-finite-index.04.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **True.**
+
+  Write $Z = Z(G)$. The quotient $G/Z$ has order $4$. It is not cyclic, since a group whose quotient by its centre is cyclic is abelian ([[grp.cosets.quotient-by-centre-cyclic]]), and then $Z = G$ would have index $1$. So $G/Z \cong V_4$: it is abelian and every element of it has order dividing $2$. Choose $a, b$ whose cosets generate $G/Z$; the four cosets are $Z$, $aZ$, $bZ$, $abZ$.
+
+  Since $G/Z$ is abelian, every commutator lies in $Z$ ([[grp.solvable.derived-subgroup]]): $G' \le Z$. Put $c = [a, b]$, which is central. By [[grp.extensions.commutators-depend-on-cosets]], each commutator equals $[u, v]$ with $u, v \in \lbrace e, a, b, ab \rbrace$. Those with $u = e$, $v = e$ or $u = v$ are $e$. By the product rules with $c$ central, $[a, ab] = [a, a]\,(a [a, b] a^{-1}) = c$ and $[b, ab] = [b, a]\,(a [b, b] a^{-1}) = c^{-1}$, and the inverse rule gives the rest: every commutator is $e$, $c$ or $c^{-1}$. Since $c$ commutes with $a$ and $b$, [[grp.solvable.central-commutator-powers]] gives $c^2 = [a^2, b]$, and $a^2 \in Z$ because $(aZ)^2 = Z$ in $V_4$; so $c^2 = e$ and $c = c^{-1}$. Therefore $G' = \lbrace e, c \rbrace$. Finally $c \ne e$, since otherwise every commutator would be trivial and $G$ abelian. So $|G'| = 2$.
+source:
+  path: lessons/groups/extensions/07-schur-centre-finite-index.md
+  first: 398
+  last: 415
+solves: x.grp.extensions.schur-centre-finite-index.04
+techniques:
+- atom: tech.compute-with-central-commutators
+  citation: '[[tech.rule-out-cyclic-central-quotient]] (to get $G/Z \cong V_4$); [[tech.expand-a-commutator-of-products]]
+    (for $[a, ab]$ and $[b, ab]$); [[tech.compute-with-central-commutators]] (for $c^2 = [a^2, b] = e$).'
+- atom: tech.expand-a-commutator-of-products
+  citation: '[[tech.rule-out-cyclic-central-quotient]] (to get $G/Z \cong V_4$); [[tech.expand-a-commutator-of-products]]
+    (for $[a, ab]$ and $[b, ab]$); [[tech.compute-with-central-commutators]] (for $c^2 = [a^2, b] = e$).'
+- atom: tech.rule-out-cyclic-central-quotient
+  citation: '[[tech.rule-out-cyclic-central-quotient]] (to get $G/Z \cong V_4$); [[tech.expand-a-commutator-of-products]]
+    (for $[a, ab]$ and $[b, ab]$); [[tech.compute-with-central-commutators]] (for $c^2 = [a^2, b] = e$).'
+references:
+- grp.cosets.quotient-by-centre-cyclic
+- grp.extensions.commutator-pairing
+- grp.extensions.commutators-depend-on-cosets
+- grp.pgroups.order-p-cubed
+- grp.solvable.central-commutator-powers
+- grp.solvable.derived-subgroup
+- tech.compute-with-central-commutators
+- tech.expand-a-commutator-of-products
+- tech.rule-out-cyclic-central-quotient
+annotations:
+  technique_note:
+  - '[[tech.rule-out-cyclic-central-quotient]] (to get $G/Z \cong V_4$); [[tech.expand-a-commutator-of-products]]
+    (for $[a, ab]$ and $[b, ab]$); [[tech.compute-with-central-commutators]] (for $c^2 = [a^2, b] = e$).'
+  related_uses:
+  - The same computation for $G/Z \cong C_p \times C_p$ gives $|G'| = p$, as in the groups of order $p^3$
+    ([[grp.pgroups.order-p-cubed]]); the commutator here is the pairing of [[grp.extensions.commutator-pairing]].

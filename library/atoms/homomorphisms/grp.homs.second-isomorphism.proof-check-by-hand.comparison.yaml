@@ -1,0 +1,30 @@
+id: grp.homs.second-isomorphism.proof-check-by-hand.comparison
+kind: comparison
+cluster: homomorphisms
+status: draft
+body: '**Comparing the two proofs.** For parts 1 to 3 the ideas differ. Proof A gets each fact from a
+  general statement about homomorphisms: $HN$ is a subgroup because it is a preimage, and $H \cap N$ is
+  normal in $H$ because it is a kernel. Proof B computes with products, moving elements of $N$ past elements
+  of $H$. For part 4 the two proofs share one idea. Proof B is Proof A with the proof of the first isomorphism
+  theorem written out for this one map. The checks it makes by hand (well defined, injective) are the
+  two directions of the equivalence $h(H \cap N) = h''(H \cap N) \iff hN = h''N$, and the first isomorphism
+  theorem makes the same two checks once, for every homomorphism. What Proof A gains by defining its map
+  on $H$ rather than on $H/(H \cap N)$ is that there is nothing to check for well-definedness: a map defined
+  on elements needs no choice of representative. This is the habit of [[tech.identify-a-quotient-by-a-surjection]].
+  Proof B has two advantages. It shows exactly which hypothesis each step uses, and it proves part 5 directly,
+  without passing to the normaliser. Proof A generalises unchanged to every setting with a first isomorphism
+  theorem: for subspaces $U, W$ of a vector space it gives $(U + W)/W \cong U/(U \cap W)$, hence $\dim(U
+  + W) + \dim(U \cap W) = \dim U + \dim W$, and for a subring and an ideal it gives the corresponding
+  statement for rings. A third approach, counting, shows only that the two quotients have the same order
+  when $H$ is finite ([[grp.homs.diamond-indices]]). Equal orders do not give an isomorphism, so counting
+  proves the index statement and not the theorem.'
+source:
+  path: lessons/groups/homomorphisms/06-second-isomorphism.md
+  first: 216
+  last: 243
+source_proof_group:
+- grp.homs.second-isomorphism.proof-restrict-the-projection
+- grp.homs.second-isomorphism.proof-check-by-hand
+references:
+- grp.homs.diamond-indices
+- tech.identify-a-quotient-by-a-surjection

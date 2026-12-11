@@ -1,0 +1,15 @@
+id: grp.extensions.false-smallest-prime-abelian-sylow.witness
+kind: witness
+cluster: extensions
+status: draft
+body: |-
+  $G = A_4$ and $p = 2$, the smallest prime dividing $12$. The Sylow $2$-subgroup $V_4$ is abelian. A normal $2$-complement would be a normal subgroup of order $3$, but $A_4$ has four Sylow $3$-subgroups. Order $12$ is the least: by [[grp.extensions.cyclic-sylow-smallest-prime]], $P$ must be abelian and not cyclic, so $|P| \ge p^2$, and $G$ must not be a $p$-group; for $p = 2$ this gives $|G| = 2^a m$ with $a \ge 2$, $m$ odd and $m \ge 3$, so $|G| \ge 4 \cdot 3 = 12$; for odd $p$ it gives $|G| \ge p^2 q$ with $q > p$ a prime, at least $9 \cdot 5 = 45$.
+
+  *Where the argument fails.* At the step "$[N:C]$ divides $p - 1$", which used $|\mathrm{Aut}(P)| = p^{a-1}(p-1)$, true only for cyclic $P$. Here $\mathrm{Aut}(V_4) \cong GL_2(\mathbb{F}_2)$ has order $6$, and $N_G(V_4)/C_G(V_4) = A_4/V_4$ has order $3$, a prime larger than $p$.
+source:
+  path: lessons/groups/extensions/08-burnside-normal-complement.md
+  first: 397
+  last: 405
+refutes: grp.extensions.false-smallest-prime-abelian-sylow
+references:
+- grp.extensions.cyclic-sylow-smallest-prime

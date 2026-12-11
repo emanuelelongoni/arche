@@ -1,0 +1,37 @@
+id: grp.actions.decomposition-into-transitive-actions.proof-restrict-to-an-orbit
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof that every action is a disjoint union of transitive ones.**
+
+  *Idea.* An element of $G$ moves a point only to places the point could already reach, so the action never leaves an orbit; inside an orbit any point reaches any other through the base point.
+
+  *Statement 1.* Let $O = G \cdot x$, let $g \in G$ and let $y \in O$, say $y = h \cdot x$. Then $g \cdot y = g \cdot (h \cdot x) = (gh) \cdot x \in O$. So $g \cdot O \subseteq O$ for every $g$. Applying this to $g^{-1}$, for $y \in O$ the point $g^{-1} \cdot y$ lies in $O$, and $y = (g g^{-1}) \cdot y = g \cdot (g^{-1} \cdot y) \in g \cdot O$. So $O \subseteq g \cdot O$, and $g \cdot O = O$.
+
+  *Statement 2.* By statement 1 the rule sends $G \times O$ into $O$. The two axioms of an action hold for points of $O$ because they hold for all points of $X$. The orbit $O$ is not empty, since $x = e \cdot x \in O$. For $y, z \in O$, write $y = h \cdot x$ and $z = k \cdot x$; then $(k h^{-1}) \cdot y = (k h^{-1} h) \cdot x = k \cdot x = z$. So the action on $O$ is transitive.
+
+  *Statement 3.* The orbits partition $X$ ([[grp.actions.orbits-partition]]), and by statement 1 each $g$ sends the orbit of $y$ into itself, so $g \cdot y$ is determined by the action on that orbit.
+
+  *Statement 4.* Each $y$ in the union lies in exactly one $X_i$, so $g \cdot y$ is well defined, and it lies in that $X_i$. The first axiom holds at $y$ because it holds for the action on $X_i$. For the second, $h \cdot y$ lies in $X_i$, so $g \cdot (h \cdot y)$ is also computed by the action on $X_i$, and there it equals $(gh) \cdot y$. The orbit of $y$ is contained in its $X_i$, since that action keeps $y$ inside $X_i$, and it is all of $X_i$ because that action is transitive. $\blacksquare$
+source:
+  path: lessons/groups/actions/03-transitive-and-regular.md
+  first: 256
+  last: 271
+cited_uses:
+- atom: grp.actions.action
+  citation: '[[grp.actions.action]], [[grp.actions.orbit]], [[grp.actions.orbits-partition]].'
+- atom: grp.actions.orbit
+  citation: '[[grp.actions.action]], [[grp.actions.orbit]], [[grp.actions.orbits-partition]].'
+- atom: grp.actions.orbits-partition
+  citation: '[[grp.actions.action]], [[grp.actions.orbit]], [[grp.actions.orbits-partition]].'
+legacy_target: grp.actions.decomposition-into-transitive-actions
+references:
+- grp.actions.action
+- grp.actions.orbit
+- grp.actions.orbits-partition
+annotations:
+  uses_note:
+  - '[[grp.actions.action]], [[grp.actions.orbit]], [[grp.actions.orbits-partition]].'
+  packaging:
+  - Direct.

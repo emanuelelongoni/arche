@@ -1,0 +1,34 @@
+id: grp.products.semidirect-centre.proof-test-on-two-kinds-of-generator
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof of the theorem on the centre: test against two kinds of generator.**
+
+  *Idea.* An element is central once it commutes with a generating set. The elements $(m, e)$ and $(e, k)$ generate $G$; commuting with the first kind gives condition 3, with the second kind conditions 1 and 2.
+
+  The centraliser of $(n, h)$ is a subgroup, so $(n, h)$ is central exactly when it commutes with every element of a generating set ([[grp.foundations.check-on-generators]]). The elements $(m, e)$, $m \in N$, and $(e, k)$, $k \in H$, form a generating set, since every element is $(m, e)(e, k)$ by part 3 of [[grp.products.semidirect-structure]].
+
+  *Against $(m, e)$.* $(n, h)(m, e) = (n\, \varphi_h(m),\ h)$ and $(m, e)(n, h) = (m n,\ h)$. These are equal exactly when $n\, \varphi_h(m) = m n$, that is, $\varphi_h(m) = n^{-1} m n$. Required for all $m$, this is condition 3.
+
+  *Against $(e, k)$.* $(n, h)(e, k) = (n\, \varphi_h(e),\ hk) = (n,\ hk)$ and $(e, k)(n, h) = (\varphi_k(n),\ kh)$. These are equal exactly when $hk = kh$ and $\varphi_k(n) = n$. Required for all $k$, this is conditions 1 and 2.
+
+  If $N$ is abelian then $n^{-1} m n = m$ for all $m$, so condition 3 reads $\varphi_h = \mathrm{id}_N$. $\blacksquare$
+source:
+  path: lessons/groups/products/07-semidirect-product.md
+  first: 448
+  last: 463
+cited_uses:
+- atom: grp.foundations.check-on-generators
+  citation: '[[grp.foundations.check-on-generators]], [[grp.products.semidirect-structure]].'
+- atom: grp.products.semidirect-structure
+  citation: '[[grp.foundations.check-on-generators]], [[grp.products.semidirect-structure]].'
+legacy_target: grp.products.semidirect-centre
+references:
+- grp.foundations.check-on-generators
+- grp.products.semidirect-structure
+annotations:
+  uses_note:
+  - '[[grp.foundations.check-on-generators]], [[grp.products.semidirect-structure]].'
+  packaging:
+  - Direct.

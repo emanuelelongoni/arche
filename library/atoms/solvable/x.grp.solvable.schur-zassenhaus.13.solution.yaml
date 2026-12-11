@@ -1,0 +1,36 @@
+id: x.grp.solvable.schur-zassenhaus.13.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  (a) $U \cap N = 1$, since its order divides the coprime numbers $|U|$ and $|N|$. So $UN$ is a subgroup ($N$ is normal) of order $|U||N|$, in which $N$ is normal of index $|U|$, coprime to $|N|$: $N$ is a normal Hall subgroup of $UN$, and $U$ is a complement of it. Another complement of $N$ in $UN$ is $UN \cap H$: by Dedekind's law with $N \le UN$, $UN = UN \cap NH = N(UN \cap H)$, and $(UN \cap H) \cap N \le H \cap N = 1$. The quotient $UN/N \cong U$ is solvable, so part (b) of the conjugacy theorem, applied in $UN$, gives $x \in UN$ with $U = x(UN \cap H)x^{-1} \le xHx^{-1}$.
+
+  (b) Apply (a) to the cyclic, hence solvable, group $U = \langle g \rangle$: $g \in xHx^{-1}$ for some $x$, so $x^{-1} g x \in H$.
+
+  (c) If $N$ is solvable, the same argument works with part (a) of the conjugacy theorem in place of part (b): in $UN$ the normal Hall subgroup $N$ is solvable, so its complements $U$ and $UN \cap H$ are conjugate.
+
+  Note that (b) needs no hypothesis on $N$ or $G/N$ at all, and that by the odd order theorem the hypothesis of (a) can be dropped entirely, since one of $U$ and $N$ has odd order.
+source:
+  path: lessons/groups/solvable/07-schur-zassenhaus.md
+  first: 797
+  last: 820
+solves: x.grp.solvable.schur-zassenhaus.13
+techniques:
+- atom: tech.apply-dedekind-modular-law
+  citation: '[[tech.apply-dedekind-modular-law]], [[tech.squeeze-by-coprime-divisibility]], [[tech.multiply-by-a-normal-subgroup]].'
+- atom: tech.multiply-by-a-normal-subgroup
+  citation: '[[tech.apply-dedekind-modular-law]], [[tech.squeeze-by-coprime-divisibility]], [[tech.multiply-by-a-normal-subgroup]].'
+- atom: tech.squeeze-by-coprime-divisibility
+  citation: '[[tech.apply-dedekind-modular-law]], [[tech.squeeze-by-coprime-divisibility]], [[tech.multiply-by-a-normal-subgroup]].'
+references:
+- grp.solvable.hall-containment
+- grp.sylow.containment
+- tech.apply-dedekind-modular-law
+- tech.multiply-by-a-normal-subgroup
+- tech.squeeze-by-coprime-divisibility
+annotations:
+  technique_note:
+  - '[[tech.apply-dedekind-modular-law]], [[tech.squeeze-by-coprime-divisibility]], [[tech.multiply-by-a-normal-subgroup]].'
+  related_uses:
+  - '[[grp.sylow.containment]], the analogue for $p$-subgroups; [[grp.solvable.hall-containment]], the
+    analogue for $\pi$-subgroups of solvable groups.'

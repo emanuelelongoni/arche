@@ -1,0 +1,28 @@
+id: grp.classification.dihedral-from-inverting-involution
+kind: statement
+cluster: classification
+status: draft
+body: |-
+  **Lemma (recognising a dihedral group).** Let $n \ge 3$ and let $G$ be a group of order $2n$.
+
+  1. If $G$ has an element $\rho$ of order $n$ and an element $\sigma$ of order $2$ with $\sigma \rho \sigma^{-1} = \rho^{-1}$, then $\sigma \notin \langle \rho \rangle$ and $G \cong D_n$, by an isomorphism carrying $\rho$ to $r$ and $\sigma$ to $s$.
+  2. If $G$ has elements $\alpha$ and $\beta$ of order $2$ whose product $\alpha\beta$ has order $n$, then $G \cong D_n$.
+
+  None of the hypotheses of part 1 can be dropped, the order $2n$ of $G$ and the bound $n \ge 3$ included. For each, here is a group in which the others hold and the conclusion fails.
+
+  - *$\sigma$ of order $2$.* In $\mathrm{Dic}_3$ the element $c = x y^2$ has order $6$ and $y c y^{-1} = c^{-1}$, but $y$ has order $4$, and $\mathrm{Dic}_3$ is not $D_6$ (the lesson on the five groups of order $12$ treats this in general).
+  - *$\sigma$ inverts $\rho$.* In $C_6 \times C_2$, written additively, $\rho = (1, 0)$ has order $6$ and $\sigma = (0, 1)$ has order $2$, but $\sigma$ fixes $\rho$, and the group is abelian, so it is not $D_6$.
+  - *$\rho$ of order $n$.* In $C_6 \times C_2$ take $n = 6$, $\rho = (3, 0)$ of order $2$ and $\sigma = (0, 1)$. An element of order $2$ is its own inverse, so $\sigma$ inverts $\rho$; again the group is not $D_6$.
+  - *$G$ of order $2n$.* In $D_6$ the reflection $s$ inverts $r^2$, of order $3$, but $D_6$ has $12$ elements, not $6$, so it is not $D_3$.
+  - *$n \ge 3$.* In $C_4 = \langle b \rangle$, with $n = 2$, take $\rho = \sigma = b^2$. Both have order $2$ and $\sigma$ inverts $\rho$, but $\sigma \in \langle \rho \rangle$, and $C_4$ is not $D_2 \cong V_4$, since $V_4$ has no element of order $4$.
+source:
+  path: lessons/groups/classification/06-order-12-completeness.md
+  first: 196
+  last: 209
+references: []
+relations:
+- relation: illuminates
+  target: grp.classification.order-2p
+  reason: In the non-abelian case of order 2p an element of order 2 inverts an element of order p, and
+    part 1 of the lemma with n = p names the group as D_p; the lemma allows any n at least 3, which is
+    what order 12 needs (n = 6).

@@ -1,0 +1,31 @@
+id: grp.free.heisenberg-presentation
+kind: statement
+cluster: free
+status: draft
+body: |-
+  **Theorem (the Heisenberg presentation).** For a commutative ring $A$ (here $\mathbb{Z}$ or $\mathbb{Z}/m$) and $x, y, z \in A$ let
+
+  $$U(x, y, z) = \begin{pmatrix} 1 & x & z \\ 0 & 1 & y \\ 0 & 0 & 1 \end{pmatrix}, \qquad U(x, y, z)\, U(x', y', z') = U(x + x',\ y + y',\ z + z' + x y'). \qquad \text{(H1)}$$
+
+  These matrices form a group $H(A)$ under multiplication, the group of upper unitriangular $3 \times 3$ matrices over $A$, with $U(x, y, z)^{-1} = U(-x, -y, -z + xy)$. Let
+
+  $$G = \langle a, b, c \mid a b a^{-1} b^{-1} c^{-1},\ a c a^{-1} c^{-1},\ b c b^{-1} c^{-1} \rangle ,$$
+
+  whose relators say that $c = a b a^{-1} b^{-1}$ and that $c$ commutes with $a$ and with $b$.
+
+  1. $G \cong H(\mathbb{Z})$, by $a \mapsto U(1, 0, 0)$, $b \mapsto U(0, 1, 0)$, $c \mapsto U(0, 0, 1)$.
+  2. Every element of $G$ is $a^i b^j c^k$ for exactly one triple of integers $(i, j, k)$, and
+
+  $$(a^i b^j c^k)(a^l b^m c^n) = a^{i+l}\, b^{j+m}\, c^{\,k+n-jl} .$$
+
+  3. Let $m \ge 1$ and let $G_m$ be the group with the same generators, the same three relators and in addition $a^m$, $b^m$, $c^m$. Then $G_m \cong H(\mathbb{Z}/m)$ by the same rule, and $\lvert G_m \rvert = m^3$; every element is $a^i b^j c^k$ for exactly one triple with $0 \le i, j, k < m$. For a prime $p$, $G_p$ is the Heisenberg group $H_p$ of [[grp.zoo.heisenberg-p]], of order $p^3$.
+source:
+  path: lessons/groups/free/09-presentations-of-standard-groups.md
+  first: 306
+  last: 323
+references:
+- grp.zoo.heisenberg-p
+relations:
+- relation: uses
+  target: grp.zoo.heisenberg-p
+  reason: The model modulo a prime is the group of unitriangular matrices of the zoo.

@@ -1,0 +1,15 @@
+id: grp.permutations.false-centraliser-of-a-cycle-is-cyclic.witness
+kind: witness
+cluster: permutations
+status: draft
+body: |-
+  $(1\,2)$ in $S_4$ commutes with $(3\,4)$, which is not a power of $(1\,2)$; the centraliser is $\lbrace e, (1\,2), (3\,4), (1\,2)(3\,4) \rbrace$, of order $2 \cdot 1^2 \cdot 2! = 4$. This is the smallest case: for $n \le 3$ every $k$-cycle with $k \ge 2$ has $k \ge n - 1$. Likewise $(5\,6)$ commutes with $(1\,2\,3\,4)$ in $S_6$, whose centraliser has order $4 \cdot 2! = 8$.
+
+  *Where the argument fails.* Proof A of the long-cycle theorem shows that a permutation commuting with a cycle agrees with a power of it on the cycle's support. Off the support it is free, as long as it permutes the fixed points of the cycle among themselves ([[x.grp.permutations.conjugacy.11]]). When the cycle has at least two fixed points, there is something to permute.
+source:
+  path: lessons/groups/permutations/03-conjugacy.md
+  first: 432
+  last: 440
+refutes: grp.permutations.false-centraliser-of-a-cycle-is-cyclic
+references:
+- x.grp.permutations.conjugacy.11

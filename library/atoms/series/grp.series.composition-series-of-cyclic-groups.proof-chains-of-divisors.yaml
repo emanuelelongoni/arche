@@ -1,0 +1,51 @@
+id: grp.series.composition-series-of-cyclic-groups.proof-chains-of-divisors
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof A for cyclic groups: chains of divisors.**
+
+  *Idea.* A subgroup of $C_n$ is fixed by its order, so a series is a chain of divisors of $n$; a factor is simple exactly when the step from one divisor to the next is a prime.
+
+  Let $C_n = \langle a \rangle$. By [[grp.foundations.subgroups-of-cyclic]], for each divisor $d$ of $n$ there is exactly one subgroup $U_d$ of order $d$, every subgroup is one of these, and $U_e \le U_d$ exactly when $e$ divides $d$. Since $C_n$ is abelian, every subgroup is normal in every subgroup that contains it, so every chain of subgroups is a subnormal series. A series without repeated terms is therefore
+
+  $$C_n = U_{d_0} > U_{d_1} > \cdots > U_{d_m} = 1, \qquad d_0 = n,\ d_m = 1,\ d_{i} \mid d_{i-1},\ d_i \ne d_{i-1} .$$
+
+  Its $i$-th factor $U_{d_{i-1}} / U_{d_i}$ is a quotient of a cyclic group, so it is cyclic ([[grp.cosets.quotient-of-cyclic]]), and by Lagrange's theorem it has order $q_i = d_{i-1} / d_i$. It is abelian, so by [[grp.homs.simple-abelian]] it is simple exactly when $q_i$ is prime. So the series is a composition series exactly when every $q_i$ is prime, and then its factors are $C_{q_1}, \dots, C_{q_m}$ in order.
+
+  Send such a composition series to the sequence $(q_1, \dots, q_m)$. Its terms are primes and their product is $d_0 / d_m = n$. In the other direction, a sequence of primes with product $n$ gives the divisors $d_i = n / (q_1 \cdots q_i)$, with $d_i = d_{i-1} / q_i$ and $d_m = 1$, hence a composition series. The divisors determine the primes and the primes determine the divisors, so the two rules are inverse to each other. This proves parts 1 and 2.
+
+  For part 3: by uniqueness of prime factorisation, a sequence of primes with product $n$ has length $m = a_1 + \cdots + a_k$ and contains $p_j$ exactly $a_j$ times. Such a sequence is fixed by choosing which $a_1$ of the $m$ places hold $p_1$, then which $a_2$ of the remaining places hold $p_2$, and so on, which can be done in
+
+  $$\binom{m}{a_1} \binom{m - a_1}{a_2} \cdots \binom{a_k}{a_k} = \frac{m!}{a_1! \cdots a_k!}$$
+
+  ways. $\blacksquare$
+source:
+  path: lessons/groups/series/03-composition-series.md
+  first: 319
+  last: 340
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.foundations.subgroups-of-cyclic]], [[grp.cosets.quotient-of-cyclic]], [[grp.cosets.lagrange]],
+    [[grp.homs.simple-abelian]].'
+- atom: grp.cosets.quotient-of-cyclic
+  citation: '[[grp.foundations.subgroups-of-cyclic]], [[grp.cosets.quotient-of-cyclic]], [[grp.cosets.lagrange]],
+    [[grp.homs.simple-abelian]].'
+- atom: grp.foundations.subgroups-of-cyclic
+  citation: '[[grp.foundations.subgroups-of-cyclic]], [[grp.cosets.quotient-of-cyclic]], [[grp.cosets.lagrange]],
+    [[grp.homs.simple-abelian]].'
+- atom: grp.homs.simple-abelian
+  citation: '[[grp.foundations.subgroups-of-cyclic]], [[grp.cosets.quotient-of-cyclic]], [[grp.cosets.lagrange]],
+    [[grp.homs.simple-abelian]].'
+legacy_target: grp.series.composition-series-of-cyclic-groups
+references:
+- grp.cosets.lagrange
+- grp.cosets.quotient-of-cyclic
+- grp.foundations.subgroups-of-cyclic
+- grp.homs.simple-abelian
+annotations:
+  uses_note:
+  - '[[grp.foundations.subgroups-of-cyclic]], [[grp.cosets.quotient-of-cyclic]], [[grp.cosets.lagrange]],
+    [[grp.homs.simple-abelian]].'
+  packaging:
+  - An explicit bijection, then a count.

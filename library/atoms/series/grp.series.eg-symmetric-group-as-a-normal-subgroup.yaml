@@ -1,0 +1,22 @@
+id: grp.series.eg-symmetric-group-as-a-normal-subgroup
+kind: example
+cluster: series
+status: draft
+body: |-
+  **Example ($S_3$ as a normal subgroup; and what happens without each hypothesis).** $Z(S_3) = 1$ and every automorphism of $S_3$ is inner ([[grp.homs.aut-of-s3]]). So by [[grp.series.complete-normal-subgroup-is-a-direct-factor]]:
+
+  *if a group $G$ has a normal subgroup $N$ isomorphic to $S_3$, then $G = N \times C_G(N)$.*
+
+  For instance in $D_6$ the normal subgroup $N = \langle r^2, s \rangle$ is isomorphic to $S_3$, and $C_{D_6}(N) = \langle r^3 \rangle$: the decomposition of the pair is forced. The same holds with $S_n$ in place of $S_3$ for every $n$ other than $2$ and $6$, given that all automorphisms of those $S_n$ are inner; that is the planned theorem [[grp.permutations.aut-of-sn]], which this library has not yet proved.
+
+  *Without "every automorphism is inner".* $A_4 \trianglelefteq S_4$ and $Z(A_4) = 1$. But $C_{S_4}(A_4) = 1$, so $A_4 \, C_{S_4}(A_4) = A_4 \ne S_4$, and $A_4$ is not a direct factor of $S_4$ (which is indecomposable). The proof breaks at the step "the automorphism $x \mapsto g x g^{-1}$ of $N$ is inner": for $g = (1\,2)$ no element of $A_4$ induces the same automorphism of $A_4$.
+
+  *Without "$Z(N) = 1$".* Let $N$ be the subgroup of order $2$ of $C_4$. Its only automorphism is the identity, which is inner. But $Z(N) = N$, and $C_{C_4}(N) = C_4$: the product $N C_G(N)$ is all of $G$, as Proof A shows it must be, but $N \cap C_G(N) = N \ne 1$. And $N$ is not a direct factor of the indecomposable group $C_4$.
+source:
+  path: lessons/groups/series/11-indecomposable-groups.md
+  first: 580
+  last: 590
+references:
+- grp.homs.aut-of-s3
+- grp.permutations.aut-of-sn
+- grp.series.complete-normal-subgroup-is-a-direct-factor

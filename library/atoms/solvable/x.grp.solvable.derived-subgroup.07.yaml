@@ -1,0 +1,23 @@
+id: x.grp.solvable.derived-subgroup.07
+kind: problem
+cluster: solvable
+status: draft
+body: |-
+  Let $N$ be a normal subgroup of $G$. The lines below, in the right order, prove that $G/N$ is abelian if and only if $G' \le N$. Two lines do not belong. Give the order and name the two lines that do not belong.
+
+  - **A.** Conversely, suppose $G' \le N$. Then for all $a, b \in G$, $[q(a), q(b)] = q([a,b]) = N$, the identity of $G/N$, so $q(a)$ and $q(b)$ commute, by the identity $xy = [x,y]\,yx$.
+  - **B.** Since $N$ is abelian, every commutator of two elements of $N$ is $e$.
+  - **C.** Let $q : G \to G/N$ be the quotient map, $q(g) = gN$, and let $a, b \in G$.
+  - **D.** Every element of $G/N$ is $q(a)$ for some $a$, so $G/N$ is abelian.
+  - **E.** Suppose $G/N$ is abelian. Then $q(a)$ and $q(b)$ commute, so $q([a,b]) = [q(a), q(b)] = N$, that is, $[a,b] \in N$.
+  - **F.** Since $[a,b] = [b,a]$ for all $a$ and $b$, it is enough to treat pairs with $a$ before $b$.
+  - **G.** So $N$ is a subgroup containing every commutator, and therefore it contains the subgroup they generate: $G' \le N$.
+source:
+  path: lessons/groups/solvable/02-derived-subgroup.md
+  first: 521
+  last: 544
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

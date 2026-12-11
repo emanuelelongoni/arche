@@ -1,0 +1,16 @@
+id: grp.pgroups.maximal-subgroups-containing-a-subgroup
+kind: statement
+cluster: pgroups
+status: draft
+body: |-
+  **Lemma (maximal subgroups containing a subgroup).** Let $G$ have order $p^n$ with $n \ge 1$, let $d = d(G)$ and $\Phi = \Phi(G)$, and let $H$ be a subgroup with $H \ne G$. Then $H\Phi$ is a subgroup; write $|H\Phi / \Phi| = p^w$. Then $w < d$, and $H$ lies in exactly
+
+  $$\frac{p^{d-w} - 1}{p - 1} = 1 + p + \cdots + p^{d-w-1} \equiv 1 \pmod p$$
+
+  maximal subgroups of $G$. They are the preimages in $G$ of the subgroups of index $p$ of $G/\Phi$ that contain $H\Phi/\Phi$. For $H = \lbrace e \rbrace$ this is the count of all maximal subgroups, [[grp.pgroups.maximal-subgroup-count]]. The number depends on $H$ through $w$; only its residue modulo $p$ does not.
+source:
+  path: lessons/groups/pgroups/08-counting-subgroups.md
+  first: 157
+  last: 163
+references:
+- grp.pgroups.maximal-subgroup-count

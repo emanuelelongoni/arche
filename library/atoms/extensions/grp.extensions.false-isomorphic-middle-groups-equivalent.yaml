@@ -1,0 +1,32 @@
+id: grp.extensions.false-isomorphic-middle-groups-equivalent
+kind: refuted-claim
+cluster: extensions
+status: draft
+body: |-
+  **False: "two extensions of $N$ by $Q$ with isomorphic middle groups are equivalent."**
+
+  *Why it is tempting.* In [[grp.extensions.eg-extensions-of-c2-by-c2]], and for all extensions of order less than $8$ (below), the middle group is the only thing that differs between classes.
+
+  *Witness with $N$ and $Q$ of prime order.* The extensions $E_1$ and $E_2$ of $C_3$ by $C_3$ on $C_9$ in [[grp.extensions.eg-c9-two-ways]].
+
+  *Witness of least order.* $N = V_4 = \lbrace e, a, b, c \rbrace$, $Q = C_2$, middle group $C_4 \times C_2 = \langle x \rangle \times \langle y \rangle$ with $x$ of order $4$ and $y$ of order $2$. The elements of order at most $2$ form $K = \lbrace e, x^2, y, x^2 y \rbrace \cong V_4$, of index $2$, and every element outside $K$ has square $x^2$. For an extension $E = (C_4 \times C_2, \iota, \pi)$ with $\iota(V_4) = K$, let $\sigma(E) \in V_4$ be the element with $\iota(\sigma(E)) = t^2$ for a lift $t$ of the generator of $Q$. It does not depend on $t$, since $(t\, \iota(m))^2 = t^2 \iota(m)^2 = t^2$ in an abelian group whose subgroup $\iota(V_4)$ has exponent $2$, and it is unchanged by equivalence by the argument of [[grp.extensions.eg-extensions-of-c2-by-c2]]. Choosing $\iota$ to send $a$, $b$ or $c$ to $x^2$ gives three extensions with $\sigma = a, b, c$: three pairwise inequivalent extensions on one middle group. All three have trivial action, since $C_4 \times C_2$ is abelian; with the trivial action there are four classes in all, these three and one on $V_4 \times C_2$ ([[x.grp.extensions.extension-problem.13]] finds every class).
+
+  *Why order $8$ is least.* If $N$ or $Q$ is trivial there is one class: $\pi$ or $\iota$ is an isomorphism, and $\pi'^{-1}\pi$ or $\iota'\iota^{-1}$ is an equivalence. Otherwise $|N|\,|Q| \le 7$ forces $(|N|, |Q|)$ to be $(2, 2)$, $(2, 3)$ or $(3, 2)$. For $(2, 2)$ see [[grp.extensions.eg-extensions-of-c2-by-c2]]. In the other two cases $N$ and $Q$ are cyclic of prime order and the middle group, of order $6$, is $C_6$ or $S_3$ ([[grp.classification.order-up-to-7]]); use [[grp.extensions.count-classes-on-a-middle-group]], where $P = \operatorname{Aut}(C_2) \times \operatorname{Aut}(C_3)$ or $\operatorname{Aut}(C_3) \times \operatorname{Aut}(C_2)$ has order $2$, its non-identity element being inversion on the factor $C_3$. Write $C_6 = \mathbb{Z}/6$.
+
+  - For $(|N|, |Q|) = (2, 3)$ the only middle group is $C_6$: $S_3$ has no normal subgroup of order $2$, since its three subgroups of order $2$ are conjugate to one another. In $C_6$ the subgroup $K = \lbrace 0, 3 \rbrace$ is the only one of order $2$, and the inversion $x \mapsto -x$ of $C_6$ fixes $K$ pointwise and inverts $C_6 / K \cong C_3$. So $\rho$ is onto.
+  - For $(|N|, |Q|) = (3, 2)$ the middle groups are $C_6$ and $S_3$, and in each the subgroup $K$ of order $3$ is the only one of its order: $\lbrace 0, 2, 4 \rbrace$ in $C_6$ and $A_3$ in $S_3$. In $C_6$ the inversion inverts $K$ and induces the identity on $C_6 / K \cong C_2$; in $S_3$ conjugation by a transposition inverts $A_3$ and induces the identity on $S_3 / A_3 \cong C_2$. So $\rho$ is onto.
+
+  So each middle group of order $6$ carries one class. With $N$ and $Q$ of prime order, the least witness is the one of order $9$ above, since $8$ is not a product of two primes.
+
+  *Where the argument fails.* An isomorphism of middle groups need not be the identity on $N$ and on $Q$. In both witnesses one extension is a twist of the other ([[grp.extensions.twisted-classes]]): by inversion of $Q$ on $C_9$, by an automorphism of $V_4$ moving $a$ to $b$ on $C_4 \times C_2$. On a fixed middle group $G$ and image $K$, a witness appears exactly when $\rho$ in [[grp.extensions.count-classes-on-a-middle-group]] is not onto; in $C_4 \times C_2$ every automorphism fixes $x^2$, the only non-identity square, so the image of $\rho$ in $\operatorname{Aut}(K) \cong S_3$ has order at most $2$.
+source:
+  path: lessons/groups/extensions/01-extension-problem.md
+  first: 346
+  last: 363
+references:
+- grp.classification.order-up-to-7
+- grp.extensions.count-classes-on-a-middle-group
+- grp.extensions.eg-c9-two-ways
+- grp.extensions.eg-extensions-of-c2-by-c2
+- grp.extensions.twisted-classes
+- x.grp.extensions.extension-problem.13

@@ -1,0 +1,35 @@
+id: x.grp.classification.five-groups-of-order-12.02.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  The missing step: in a group of order $2$ every element has order dividing $2$ (by Lagrange's theorem, [[grp.cosets.lagrange]]), so its square is the identity. Applied to $\alpha$ in the group of step 2, $\alpha \circ \alpha$ is the identity of $X$; by step 1 this is the restriction of $c_{y^2}$, so $c_{y^2}(x) = x$.
+
+  Any wording that says "the square of $\alpha$ is the identity because the automorphism group of $X$ has order $2$" fills the step. A direct computation, $y^2 x y^{-2} = y x^2 y^{-1} = (y x y^{-1})^2 = x^4 = x$, also proves the conclusion of step 4, but it does not use steps 1 and 2, so it is not the missing step of this proof.
+source:
+  path: lessons/groups/classification/05-five-groups-of-order-12.md
+  first: 464
+  last: 483
+solves: x.grp.classification.five-groups-of-order-12.02
+techniques:
+- atom: tech.act-on-normal-subgroup-by-automorphisms
+  citation: '[[tech.act-on-normal-subgroup-by-automorphisms]]: conjugation sends $\langle y \rangle$ into
+    the automorphism group of $X$, and the size of that group decides how $y^2$ acts. The closing move
+    of step 4, testing commutation with $y^2$ on the generators only, is part of the given proof, not
+    of the missing step, so it is not tagged.'
+references:
+- grp.classification.order-12
+- grp.classification.twist-congruence.proof-homomorphism-to-units
+- grp.cosets.lagrange
+- tech.act-on-normal-subgroup-by-automorphisms
+- x.grp.classification.five-groups-of-order-12.13
+annotations:
+  technique_note:
+  - '[[tech.act-on-normal-subgroup-by-automorphisms]]: conjugation sends $\langle y \rangle$ into the
+    automorphism group of $X$, and the size of that group decides how $y^2$ acts. The closing move of
+    step 4, testing commutation with $y^2$ on the generators only, is part of the given proof, not of
+    the missing step, so it is not tagged.'
+  related_uses:
+  - Proof B of the twist congruence, [[grp.classification.twist-congruence.proof-homomorphism-to-units]];
+    the action on a normal subgroup of order $4$ in Exercise 13 ([[x.grp.classification.five-groups-of-order-12.13]]);
+    the action on a normal subgroup of order $3$ in [[grp.classification.order-12]].

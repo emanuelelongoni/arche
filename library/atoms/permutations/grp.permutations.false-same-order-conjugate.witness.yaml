@@ -1,0 +1,15 @@
+id: grp.permutations.false-same-order-conjugate.witness
+kind: witness
+cluster: permutations
+status: draft
+body: |-
+  $(1\,2)$ and $(1\,2)(3\,4)$ in $S_4$ both have order $2$. Their cycle types $2, 1, 1$ and $2, 2$ differ, so they are not conjugate. $n = 4$ is the smallest case: in $S_3$ each order other than $1$ belongs to one cycle type.
+
+  *Where the argument fails.* The order is the least common multiple of the cycle lengths ([[grp.permutations.order-from-cycle-type]]), and different partitions can have the same least common multiple. Conjugacy needs the whole partition, not its least common multiple.
+source:
+  path: lessons/groups/permutations/03-conjugacy.md
+  first: 414
+  last: 422
+refutes: grp.permutations.false-same-order-conjugate
+references:
+- grp.permutations.order-from-cycle-type

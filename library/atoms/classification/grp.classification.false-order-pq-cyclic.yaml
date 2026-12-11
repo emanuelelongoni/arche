@@ -1,0 +1,19 @@
+id: grp.classification.false-order-pq-cyclic
+kind: refuted-claim
+cluster: classification
+status: draft
+body: |-
+  **False: "a group whose order is a product of two distinct primes is cyclic."**
+
+  *Why it is tempting.* A group of order $pq$ has an element of order $p$ and an element of order $q$ (Cauchy's theorem, [[grp.actions.cauchy]]), and it seems their product should have order $pq$. For some pairs of primes the statement is true: every group of order $15$ is cyclic.
+source:
+  path: lessons/groups/classification/02-orders-up-to-7.md
+  first: 372
+  last: 380
+references:
+- grp.actions.cauchy
+relations:
+- relation: contrasts-with
+  target: grp.sylow.order-pq
+  reason: A group of order pq with p < q is cyclic when p does not divide q - 1 (order 15), and need not
+    be when it does (order 6, witness S_3).

@@ -1,0 +1,21 @@
+id: grp.extensions.eg-characters-of-an-abelian-group
+kind: example
+cluster: extensions
+status: draft
+body: |-
+  **Example (an abelian group: nothing new).** Let $A$ be a finite abelian group. Every irreducible representation of $A$ has dimension $1$ ([[grp.extensions.irreducibles-of-abelian-groups]]), so by [[grp.extensions.linear-characters]] the irreducible characters of $A$ are exactly the homomorphisms $A \to \mathbb{C}^\times$: the elements of the dual group $\widehat{A}$ of [[grp.abelian.character]]. There are $|A|$ of them ([[grp.abelian.dual-group]]), every conjugacy class is a single element, and the character table is the square table of that lesson; the first table of the pair is the case $A = C_3$. For $\chi, \psi \in \widehat{A}$ the theorem [[grp.extensions.character-orthogonality]] reads
+
+  $$\sum_{x \in A} \chi(x)\overline{\psi(x)} = \begin{cases} |A| & \chi = \psi, \\ 0 & \chi \ne \psi, \end{cases}$$
+
+  which is the first formula of relation 3 in [[grp.abelian.orthogonality-relations]]. There it is proved by translating the sum by one element of the group; here it comes from Schur's lemma. The first proof does not extend to a non-abelian group, where characters of degree greater than $1$ are not homomorphisms; the second does not need the group to be abelian.
+source:
+  path: lessons/groups/extensions/11-characters.md
+  first: 605
+  last: 611
+references:
+- grp.abelian.character
+- grp.abelian.dual-group
+- grp.abelian.orthogonality-relations
+- grp.extensions.character-orthogonality
+- grp.extensions.irreducibles-of-abelian-groups
+- grp.extensions.linear-characters

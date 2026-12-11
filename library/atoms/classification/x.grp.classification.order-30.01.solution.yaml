@@ -1,0 +1,38 @@
+id: x.grp.classification.order-30.01.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **Answer.** (a) $b_1$: $t = 14$, $D_{15}$. $b_2$: $t = 11$, $C_5 \times S_3$. $b_3$: $t = 4$, $C_3 \times D_5$. (b) No.
+
+  (a) The element $a$ is a product of disjoint cycles of lengths $3$ and $5$, so it has order $15$. To conjugate a cycle by a permutation, apply the permutation to each entry of the cycle.
+
+  - $b_1$ fixes $1$ and $4$ and swaps $2 \leftrightarrow 3$, $5 \leftrightarrow 8$, $6 \leftrightarrow 7$. So $b_1 a b_1^{-1} = (1\,3\,2)(4\,8\,7\,6\,5)$, which is $a^{-1}$, because each cycle is reversed. So $t \equiv -1 \equiv 14$.
+  - $b_2 a b_2^{-1} = (1\,3\,2)(4\,5\,6\,7\,8)$: the $3$-cycle is reversed and the $5$-cycle is unchanged. Write $u = (1\,2\,3)$ and $v = (4\,5\,6\,7\,8)$, commuting, so $a^t = u^t v^t$; this equals $u^{-1} v$ exactly when $t \equiv -1 \pmod 3$ and $t \equiv 1 \pmod 5$, that is $t = 11$.
+  - $b_3 a b_3^{-1} = (1\,2\,3)(4\,8\,7\,6\,5) = u v^{-1}$, so $t \equiv 1 \pmod 3$ and $t \equiv -1 \pmod 5$, that is $t = 4$.
+
+  Each $b_i$ is an involution, which is not a power of $a$ since $a$ has odd order, and $b_i$ normalises $\langle a \rangle$. So $\langle a, b_i \rangle = \langle a \rangle \cup \langle a \rangle b_i$ has order $30$, and $a$ generates its subgroup of order $15$. By [[grp.classification.order-30]] the twist names the group: $14$ for $D_{15}$, $11$ for $C_5 \times S_3$, $4$ for $C_3 \times D_5$. The products can also be seen directly. Since $u$ and $v$ commute and have orders $3$ and $5$, $a^{10} = u^{10} v^{10} = u$ and $a^6 = u^6 v^6 = v$, so $u$ and $v$ lie in every $\langle a, b_i \rangle$. Then $\langle a, b_2 \rangle$ contains $\langle v \rangle$ and $\langle u, (2\,3) \rangle \cong S_3$, which move disjoint sets of points and so commute elementwise and meet in $e$; their product has $5 \cdot 6 = 30$ elements, so $\langle a, b_2 \rangle = \langle v \rangle \times \langle u, (2\,3) \rangle \cong C_5 \times S_3$. In the same way $\langle a, b_3 \rangle = \langle u \rangle \times \langle v, (5\,8)(6\,7) \rangle \cong C_3 \times D_5$, the second factor having order $10$ because $(5\,8)(6\,7)$ inverts $v$.
+
+  (b) An element of order $30$ in $S_8$ would be a product of disjoint cycles whose lengths have least common multiple $30$, so each of the primes $2$, $3$ and $5$ divides the length of some cycle. If three different cycles carry the three primes, they need at least $2 + 3 + 5 = 10$ points. If one cycle carries two of them, $p$ and $q$, its length is at least $pq$, and $pq \ge p + q$ because $pq - p - q = (p - 1)(q - 1) - 1 \ge 0$; with a cycle for the third prime, the cycles again need at least $10$ points. If one cycle carries all three, it has length at least $30$. Each case needs more than $8$ points. So $S_8$ has no element of order $30$ and no subgroup isomorphic to $C_{30}$. With the same $a$ the twist $1$ cannot occur: an involution commuting with $a$ would have to preserve each cycle of $a$, and the permutations of the cycle $(1\,2\,3)$ commuting with it are its powers, of odd order, and likewise for the $5$-cycle.
+source:
+  path: lessons/groups/classification/09-order-30.md
+  first: 376
+  last: 404
+solves: x.grp.classification.order-30.01
+techniques:
+- atom: tech.conjugate-by-relabelling
+  citation: '[[tech.conjugate-by-relabelling]], [[tech.eliminate-from-a-complete-list]].'
+- atom: tech.eliminate-from-a-complete-list
+  citation: '[[tech.conjugate-by-relabelling]], [[tech.eliminate-from-a-complete-list]].'
+references:
+- grp.classification.eg-recognise-from-order-statistics
+- grp.classification.order-30
+- grp.permutations.conjugacy-is-cycle-type
+- tech.conjugate-by-relabelling
+- tech.eliminate-from-a-complete-list
+annotations:
+  technique_note:
+  - '[[tech.conjugate-by-relabelling]], [[tech.eliminate-from-a-complete-list]].'
+  related_uses:
+  - Conjugating by relabelling is how the classes of $S_n$ are found ([[grp.permutations.conjugacy-is-cycle-type]]);
+    naming a group by one invariant from a complete list is the method of [[grp.classification.eg-recognise-from-order-statistics]].

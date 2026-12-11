@@ -1,0 +1,370 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.classification.orders-16-to-31-and-counting",
+    "title": "Orders 16 to 31, order 27, and how many groups there are of each order",
+    "cluster": "grp.classification",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.classification.order-statistics",
+        "reason": "The number gnu(n) of groups of order n is defined there and used throughout; the order statistics are used in the opening pair and in Exercises 2, 5 and 12."
+      },
+      {
+        "id": "grp.classification.order-up-to-15",
+        "reason": "The census below 16 (28 groups, and the values gnu(1) to gnu(15)) is taken from it in the theorem on orders 16 to 31, in the false statement on orders with one group, and in Exercises 6 and 9."
+      },
+      {
+        "id": "grp.classification.eg-census-of-small-groups",
+        "reason": "The example on powers of 2 points to its figures for order 1024 and for all orders up to 2000 instead of repeating them."
+      },
+      {
+        "id": "grp.pgroups.centre-nontrivial",
+        "reason": "Both proofs of the theorem on order 27 start from a non-trivial centre."
+      },
+      {
+        "id": "grp.pgroups.order-p-squared",
+        "reason": "The proofs of the theorem on order 27 use that G/Z(G), of order 9, is abelian; the false statement on exponent 3 uses that groups of order 9 are abelian."
+      },
+      {
+        "id": "grp.pgroups.order-p-cubed",
+        "reason": "The theorem on order 27 is its case p = 3, proved here in full; the false statement on groups of order p^3 compares with its case p = 2."
+      },
+      {
+        "id": "grp.cosets.quotient-by-centre-cyclic",
+        "reason": "The proofs of the theorem on order 27 use it to show that the centre of a non-abelian group of order 27 has order 3; Exercise 10 uses it at order 255."
+      },
+      {
+        "id": "grp.classification.eg-order-9",
+        "reason": "The proofs of the theorem on order 27 identify G/Z(G) as C_3 x C_3 through it."
+      },
+      {
+        "id": "grp.classification.twist-congruence",
+        "reason": "Both proofs of the theorem on order 27 use part 3 for a twist to exist; Proof A uses part 2 for t^3 = 1 mod 9, and Proof B and Exercise 12 use part 1 to compute b^k a b^-k and to solve the congruence for a twist."
+      },
+      {
+        "id": "grp.classification.twist-determines-the-group",
+        "reason": "Both proofs of the theorem on order 27 identify the group of exponent 9 by its twist."
+      },
+      {
+        "id": "grp.classification.twist-up-to-generator-change",
+        "reason": "Proof A of the theorem on order 27 replaces b by b^2 to turn the twist 7 into 4; Proof B does the same with part 1 of the twist congruence."
+      },
+      {
+        "id": "grp.free.metacyclic-by-generators",
+        "reason": "The group C_9 x| C_3 of the theorem on order 27, the groups of Exercise 12 and the models of the examples on orders 16 and 24 exist by it."
+      },
+      {
+        "id": "grp.zoo.heisenberg-p",
+        "reason": "The Heisenberg group over F_3 is one of the five groups of order 27."
+      },
+      {
+        "id": "grp.abelian.finite-structure",
+        "reason": "The abelian groups of orders 16, 24 and 27 in the theorem, the table and the examples, and Exercise 1."
+      },
+      {
+        "id": "grp.products.cancellation",
+        "reason": "Proof A of the theorem that gnu(n) is at most gnu(nm) is cancellation of C_m."
+      },
+      {
+        "id": "grp.products.direct-product",
+        "reason": "The map G -> G x C_m, the direct products in the lists of orders 16 and 24, and the constructions of Exercises 4 and 13."
+      },
+      {
+        "id": "grp.products.semidirect-product",
+        "reason": "The models of the examples on orders 16 and 24, and the constructions of Exercises 4 and 13."
+      },
+      {
+        "id": "grp.products.crt",
+        "reason": "The arithmetic that n coprime to phi(n) forces a direct product of cyclic groups of coprime orders to be cyclic, in Proof A of the theorem on cyclic orders."
+      },
+      {
+        "id": "grp.homs.aut-of-cyclic",
+        "reason": "The proofs of the theorem on cyclic orders use that the automorphism group of C_m has order phi(m); so does Exercise 10."
+      },
+      {
+        "id": "grp.homs.n-over-c",
+        "reason": "Proof B of the theorem on cyclic orders, and Exercise 10, embed N_G(P)/C_G(P) in Aut(P)."
+      },
+      {
+        "id": "grp.homs.correspondence",
+        "reason": "The proofs of the theorem on order 27 show that a subgroup of index 3 containing the centre is normal; the proof of the theorem on orders 16 to 31 passes to a simple quotient."
+      },
+      {
+        "id": "grp.foundations.commuting-coprime-orders",
+        "reason": "Proof A of the theorem on cyclic orders multiplies commuting generators of coprime orders; so do Exercises 10 and 13."
+      },
+      {
+        "id": "grp.foundations.exponent-two-abelian",
+        "reason": "The false statement on exponent 3 starts from it."
+      },
+      {
+        "id": "grp.actions.cauchy",
+        "reason": "Exercises 10 and 13 and the false statement on exponent 3 take elements of prime order."
+      },
+      {
+        "id": "grp.actions.orbit-stabiliser",
+        "reason": "Proof A of the theorem on cyclic orders counts the conjugates of a self-normalising subgroup as an index."
+      },
+      {
+        "id": "grp.cosets.lagrange",
+        "reason": "Every proof here bounds orders of subgroups and elements by it; groups of prime order are cyclic by it in the table."
+      },
+      {
+        "id": "grp.cosets.product-formula",
+        "reason": "The proofs of the theorem on order 27 and Proof A of the theorem on cyclic orders compute |HK|."
+      },
+      {
+        "id": "grp.sylow.counting",
+        "reason": "The opening pair, Exercises 10 and 14 count Sylow subgroups."
+      },
+      {
+        "id": "grp.sylow.order-pq",
+        "reason": "The rows 21, 22 and 26 of the table, the opening pair, and Exercises 7 and 14."
+      },
+      {
+        "id": "grp.sylow.no-simple-below-60",
+        "reason": "The proof of the theorem on orders 16 to 31 uses it to show that every group of order between 2 and 52 has a normal subgroup of prime index, which is what makes the search of the script exhaustive."
+      },
+      {
+        "id": "grp.sylow.sylow-of-gl",
+        "reason": "Exercise 8 identifies a Sylow 3-subgroup of GL_3(F_3) as the upper unitriangular matrices."
+      },
+      {
+        "id": "grp.linear.order-of-gl",
+        "reason": "Exercise 8 computes the order of GL_3(F_3)."
+      },
+      {
+        "id": "grp.classification.order-2p",
+        "reason": "The rows 22 and 26 of the table, Exercises 9 and 14."
+      },
+      {
+        "id": "grp.classification.order-18",
+        "reason": "The row 18 of the table and the opening pair's prediction for order 18."
+      },
+      {
+        "id": "grp.classification.order-4p",
+        "reason": "The rows 20 and 28 of the table and Exercise 14 at orders 44 and 52."
+      },
+      {
+        "id": "grp.classification.order-p-squared-q-scheme",
+        "reason": "Exercise 14 at order 50."
+      },
+      {
+        "id": "grp.classification.order-30",
+        "reason": "The row 30 of the table and Exercise 9."
+      },
+      {
+        "id": "grp.classification.twice-odd-with-cyclic-half",
+        "reason": "Exercise 9 explains the count at order 2n through it."
+      },
+      {
+        "id": "grp.classification.eg-order-21",
+        "reason": "The row 21 of the table and Exercise 7."
+      },
+      {
+        "id": "grp.classification.eg-orders-22-25-26",
+        "reason": "The row 25 of the table."
+      },
+      {
+        "id": "grp.classification.dih-cp-cp",
+        "reason": "The group Dih(C_3 x C_3) in the row 18 of the table."
+      },
+      {
+        "id": "grp.classification.f4p",
+        "reason": "The group F_20 in the row 20 of the table."
+      },
+      {
+        "id": "grp.classification.eg-s3-times-c2-is-d6",
+        "reason": "The example on order 24 rewrites C_2 x D_6 as C_2 x C_2 x S_3."
+      },
+      {
+        "id": "grp.zoo.dn",
+        "reason": "The dihedral groups in the table, the examples and Exercises 11 and 12."
+      },
+      {
+        "id": "grp.zoo.dicn",
+        "reason": "The dicyclic groups Dic_4 = Q_16, Dic_5, Dic_6, Dic_7 and Q_32 in the examples and Exercise 12."
+      },
+      {
+        "id": "grp.zoo.q8",
+        "reason": "Q_8 as a factor at orders 16 and 24, and in the false statement on order p^3."
+      },
+      {
+        "id": "grp.zoo.d4",
+        "reason": "D_4 as a factor at orders 16 and 24, and in the false statement on order p^3."
+      },
+      {
+        "id": "grp.zoo.a4",
+        "reason": "C_2 x A_4 at order 24 and in Exercise 2."
+      },
+      {
+        "id": "grp.zoo.s4",
+        "reason": "S_4 at order 24 and in Exercise 2."
+      },
+      {
+        "id": "grp.zoo.sl2-f3",
+        "reason": "SL_2(F_3) at order 24 and in Exercise 2."
+      },
+      {
+        "id": "grp.zoo.dic3",
+        "reason": "C_2 x Dic_3 at order 24."
+      },
+      {
+        "id": "grp.zoo.elementary-abelian",
+        "reason": "C_2^4 and C_3^3 in the table."
+      },
+      {
+        "id": "grp.extensions.burnside-normal-complement",
+        "reason": "Proof B of the theorem on cyclic orders quotes it. That proof is not on the default route; this cluster does not depend on the cluster on extensions, and no other unit uses it."
+      }
+    ],
+    "techniques": [
+      "tech.tabulate-and-guess",
+      "tech.separate-existence-completeness-distinctness",
+      "tech.distinguish-by-an-invariant",
+      "tech.take-a-minimal-counterexample",
+      "tech.build-a-semidirect-product",
+      "tech.compute-with-central-commutators",
+      "tech.induct-through-the-centre",
+      "tech.ask-for-the-converse",
+      "tech.eliminate-from-a-complete-list",
+      "tech.rule-out-cyclic-central-quotient",
+      "tech.split-cases-by-largest-element-order",
+      "tech.take-an-outside-element-and-find-its-relations",
+      "tech.act-on-normal-subgroup-by-automorphisms",
+      "tech.squeeze-by-coprime-divisibility",
+      "tech.map-into-a-product-by-components",
+      "tech.list-the-possible-kernels",
+      "tech.narrow-the-sylow-count",
+      "tech.argue-one-prime-at-a-time",
+      "tech.expand-one-plus-nilpotent-binomially",
+      "tech.search-the-small-groups-first",
+      "tech.classify-actions-up-to-equivalence"
+    ],
+    "connections": [
+      {
+        "from": "grp.classification.order-27",
+        "rel": "specialises",
+        "to": "grp.pgroups.order-p-cubed",
+        "reason": "The five groups of order 27 are the case p = 3 of the classification of the groups of order p^3, and the proof here is that proof with p = 3 written out."
+      },
+      {
+        "from": "grp.classification.order-27",
+        "rel": "contrasts-with",
+        "to": "grp.classification.order-8",
+        "reason": "At p = 2 one non-abelian group of order p^3 (Q_8) has no complement to its cyclic subgroup of index p; at p = 3 both non-abelian groups have a complemented normal subgroup of index 3, elementary abelian in H_3 and cyclic in the twist model. The cube map is a homomorphism there, unlike the square map in Q_8."
+      },
+      {
+        "from": "grp.classification.cyclic-orders",
+        "rel": "generalises",
+        "to": "grp.classification.eg-order-15",
+        "reason": "Order 15 is n = 3 x 5 with 3 not dividing 5 - 1, so gcd(15, phi(15)) = gcd(15, 8) = 1 and the theorem gives the one group of order 15 at once."
+      },
+      {
+        "from": "grp.classification.cyclic-orders",
+        "rel": "contrasts-with",
+        "to": "grp.classification.false-squarefree-cyclic",
+        "reason": "A squarefree order is not enough for every group to be cyclic; the theorem names the extra condition, that no prime factor divides another prime factor minus 1."
+      },
+      {
+        "from": "grp.classification.gnu-doubling",
+        "rel": "uses",
+        "to": "grp.products.cancellation",
+        "reason": "Injectivity of G -> G x C_m on isomorphism classes is cancellation of the factor C_m; Proof B proves the cancellation it needs by counting homomorphisms."
+      },
+      {
+        "from": "grp.classification.cyclic-orders.proof-normal-complement",
+        "rel": "uses",
+        "to": "grp.extensions.burnside-normal-complement",
+        "reason": "Proof B splits off a Sylow subgroup of prime order, which is central in its normaliser by the coprimality condition, with Burnside's theorem."
+      },
+      {
+        "from": "grp.classification.eg-table-16-to-31",
+        "rel": "uses",
+        "to": "grp.sylow.no-simple-below-60",
+        "reason": "The counts at orders 16 and 24 come from a search over groups with a normal subgroup of prime index, and the search misses nothing because no group of order below 60 has a non-abelian simple quotient."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/orders_16_to_31.py"
+      ],
+      "attack": {
+        "date": "2026-12-10",
+        "objections": 10,
+        "open": 0,
+        "note": "first mathematical attack and independent recheck in SageMath"
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 168,
+      "last": 176,
+      "text": "# Orders 16 to 31, order 27, and how many groups there are of each order\n\nLesson 7 of this cluster ([[lesson.grp.classification.list-up-to-15]]) listed the $28$ groups of order at most $15$. This lesson goes on to order $31$, proves the classification of order $27$ here, and then turns from listing to counting: for which $n$ is there only one group of order $n$, why the number never drops when $n$ is multiplied, and why orders divisible by a high power of $2$ carry most of the groups.\n\nNotation. $\\operatorname{gnu}(n)$ is the number of groups of order $n$ up to isomorphism ([[grp.classification.order-statistics]]). $\\varphi$ is Euler's function: $\\varphi(n)$ is the number of integers $k$ with $1 \\le k \\le n$ and $\\gcd(k, n) = 1$, so $\\varphi(n) = \\prod_{p} p^{a_p - 1}(p - 1)$ over the primes $p$ dividing $n$, where $p^{a_p}$ is the exact power of $p$ dividing $n$. $D_n$ is the dihedral group of order $2n$ and $\\mathrm{Dic}_n$ the dicyclic group of order $4n$, given by $a^{2n} = e$, $b^2 = a^n$, $b a b^{-1} = a^{-1}$ ([[grp.zoo.dicn]]); $\\mathrm{Dic}_2 = Q_8$ and $Q_{16} = \\mathrm{Dic}_4$. A twist is written $b a b^{-1} = a^t$, as in [[grp.classification.twist-congruence]]. $C_p^k$ is the direct product of $k$ copies of $C_p$.\n\n## Two cases first"
+    },
+    {
+      "first": 204,
+      "last": 205,
+      "text": "## Statements"
+    },
+    {
+      "first": 240,
+      "last": 241,
+      "text": "## Proofs"
+    },
+    {
+      "first": 368,
+      "last": 369,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 492,
+      "last": 493,
+      "text": "## Exercises"
+    },
+    {
+      "first": 835,
+      "last": 897,
+      "text": "## Techniques in this lesson\n\n- [[tech.tabulate-and-guess]]: compute a quantity for a run of cases, tabulate, and look for the pattern. Used in the opening pair and the table of orders $16$ to $31$, in Exercise 6 (which $n$ have one group) and Exercise 15 (growth of $\\operatorname{gnu}(2^k)$). Elsewhere: [[x.grp.classification.list-up-to-15.15]] and the census [[grp.classification.eg-census-of-small-groups]].\n- [[tech.separate-existence-completeness-distinctness]]: split a classification into existence, completeness and distinctness. Used in both proofs of [[grp.classification.order-27]] and in Exercise 12. Elsewhere: [[grp.classification.order-up-to-15.proof-assemble]], [[grp.classification.order-18]].\n- [[tech.distinguish-by-an-invariant]]: separate groups by something every isomorphism preserves. Used in [[grp.classification.eg-order-27-invariants]] and Exercises 2, 5, 11 and 12. Elsewhere: [[grp.classification.order-12-five-distinct]], [[grp.classification.order-4p-distinct]].\n- [[tech.take-a-minimal-counterexample]]: a smallest failing group has all proper subgroups and quotients good. Used in Proof A of [[grp.classification.cyclic-orders]]. Elsewhere: [[grp.solvable.schur-zassenhaus]], [[grp.sylow.existence]].\n- [[tech.build-a-semidirect-product]]: choose $N$, $H$ and a non-trivial action. Used in Exercises 4(b) and 13. Elsewhere: [[grp.classification.eg-affine-model]], [[grp.classification.f4p]].\n- [[tech.compute-with-central-commutators]]: with central commutators, $(xy)^n = x^n y^n$ times a commutator to the power $n(n-1)/2$. Used for the cube map in Proof A of [[grp.classification.order-27]] and for the normal form there. Elsewhere: [[grp.pgroups.order-p-cubed]] for every odd $p$.\n- [[tech.induct-through-the-centre]]: pass to $G/Z$ for a central $Z$, use what is known there, and lift. Used in both proofs of [[grp.classification.order-27]], where $G/Z(G)$ of order $9$ is known and its generators are lifted; the outline in [[grp.classification.eg-why-powers-of-two]] runs the same move backwards. Elsewhere: [[grp.pgroups.subgroups-of-every-order]].\n- [[tech.ask-for-the-converse]]: [[grp.classification.false-one-group-iff-prime]] is the converse of \"a prime order has one group\", tested and refuted; [[grp.classification.false-all-abelian-means-cyclic]] asks the same of a weaker hypothesis. Elsewhere: [[grp.classification.false-order-statistics-complete]].\n- [[tech.eliminate-from-a-complete-list]] (proposed in this cluster): identify an unknown group from a complete list by invariants. Used in Exercise 8. Elsewhere: [[x.grp.classification.order-8.01]], [[grp.classification.eg-recognise-from-order-statistics]].\n- [[tech.rule-out-cyclic-central-quotient]]: a group with cyclic quotient by a central subgroup is abelian. Used for the centre in both proofs of [[grp.classification.order-27]] and in Exercise 10. Elsewhere: [[grp.classification.nonabelian-order-8]].\n- [[tech.split-cases-by-largest-element-order]]: split by the largest element order, which equals the exponent in these finite $p$-groups. Used in both proofs of [[grp.classification.order-27]] (exponent $3$ or $9$). Elsewhere: [[grp.classification.order-8.proof-largest-element-order]].\n- [[tech.take-an-outside-element-and-find-its-relations]]: take $b$ outside a normal cyclic subgroup and pin down its twist and its power. Used in Proof B of [[grp.classification.order-27]] and in Exercise 12. Elsewhere: [[grp.classification.order-8]], [[grp.classification.order-4p.proof-semidirect-cases]].\n- [[tech.act-on-normal-subgroup-by-automorphisms]]: let the group act on a normal subgroup and bound the image in its automorphism group. Used in Step 2 of Proof A and in Proof B of [[grp.classification.cyclic-orders]], and in Exercise 10. Elsewhere: [[grp.classification.order-30]], [[grp.sylow.order-pq]].\n- [[tech.squeeze-by-coprime-divisibility]]: an order dividing two coprime numbers is $1$. Used in Step 2 of Proof A of [[grp.classification.cyclic-orders]], in Proof B, and in Exercise 10. Elsewhere: [[grp.foundations.commuting-coprime-orders]].\n- [[tech.map-into-a-product-by-components]]: a homomorphism into $A \\times C$ is a pair of homomorphisms. Used in Proof B of [[grp.classification.gnu-doubling]]. Elsewhere: [[grp.products.crt]].\n- [[tech.list-the-possible-kernels]]: sort homomorphisms out of $X$ by their kernels. Used in Proof B of [[grp.classification.gnu-doubling]]. Elsewhere: [[grp.sylow.simple-of-order-60]], [[grp.permutations.normal-subgroups-of-sn]].\n- [[tech.narrow-the-sylow-count]]: the divisors of the index congruent to $1$ modulo $p$. Used in the opening pair and Exercises 10 and 14. Elsewhere: [[grp.sylow.order-pq]], [[grp.classification.order-30.proof-by-counting]].\n- [[tech.argue-one-prime-at-a-time]]: split a finite abelian group into its primary parts. Used in Exercise 1. Elsewhere: [[grp.abelian.primary-decomposition]].\n- [[tech.expand-one-plus-nilpotent-binomially]]: $(I + N)^p = I + N^p$ in characteristic $p$. Used in Exercise 8. Elsewhere: [[grp.sylow.sylow-of-gl]].\n- [[tech.search-the-small-groups-first]]: test a statement on the smallest cases in turn. Used in Exercise 9, where the odd orders $3, 5, 7, 11, 13$ pass and $15$ is the first failure. Elsewhere: [[grp.classification.false-same-order-isomorphic]], [[grp.classification.false-proper-subgroups-abelian]].\n- [[tech.classify-actions-up-to-equivalence]]: list the semidirect products of $N$ by $H$ by listing actions up to automorphisms of $N$ and of $H$. Used at order $50$ in Exercise 14. Elsewhere: [[grp.classification.order-p-squared-q-scheme]], [[grp.classification.order-18]].\n\n## Connections\n\n- **What the results use.** The theorem on order $27$ uses the centre of a $p$-group ([[grp.pgroups.centre-nontrivial]]), the cyclic quotient by the centre ([[grp.cosets.quotient-by-centre-cyclic]]) and the twist theorems of [[lesson.grp.classification.orders-2p-pq-and-p-squared]]. The theorem on cyclic orders uses the automorphism group of a cyclic group ([[grp.homs.aut-of-cyclic]]) and, in Proof B only, Burnside's normal complement theorem ([[grp.extensions.burnside-normal-complement]]). The theorem on multiplying the order is cancellation ([[grp.products.cancellation]]). The census of orders $16$ and $24$ uses [[grp.sylow.no-simple-below-60]] to make the search exhaustive.\n- **What they specialise and generalise.** The theorem on order $27$ is the case $p = 3$ of [[grp.pgroups.order-p-cubed]], and at $p = 2$ it changes shape ([[grp.classification.false-p-cubed-same-shape]]). The theorem on cyclic orders generalises the cyclic case of [[grp.sylow.order-pq]] and the example of order $15$ ([[grp.classification.eg-order-15]]) from two primes to any number. It can also be reached through the theorem that a group whose Sylow subgroups are all cyclic is metacyclic ([[grp.extensions.all-sylow-cyclic]]): when $\\gcd(n, \\varphi(n)) = 1$ the Sylow subgroups have prime order, so the group is an extension of a cyclic group by a cyclic group, and the condition forbids a non-trivial action of the one on the other, as in Step 2 of Proof A.\n- **What it is easily confused with.** A squarefree order is not enough ([[grp.classification.false-squarefree-cyclic]], [[grp.classification.false-pq-cyclic]]); having only abelian groups is weaker than having only one group ([[grp.classification.false-all-abelian-means-cyclic]]); and order statistics do not separate the groups of order $27$, as they did not at order $16$ ([[grp.classification.false-order-statistics-complete]]).\n- **What uses these results.** The lesson on simple groups of order at most $200$ ([[lesson.grp.classification.simple-groups-up-to-200]]) must rule out each order in turn, and an order with a single group needs no further argument to exclude non-abelian simple groups. The theorem on multiplying the order gives at once that every multiple of an order with a non-cyclic group has one too, which the arithmetic condition of the theorem on cyclic orders also shows.\n\n## Check record\n\n**Attack, 10 December 2026.** Two independent reviews examined all 36 units and re-derived the proofs and solutions. SageMath 10.10 with GAP 4.15.1 recomputed the finite claims. The mathematical objections and their resolutions follow.\n\n1. Connections (error, CAS and reading): the complemented subgroup in $H_3$ is elementary abelian, not cyclic of order nine. Corrected.\n2. Example on order 24 (error, CAS): twelve groups in families 2 and 3 are non-abelian, not nine. Corrected.\n3. Assumption on the normal prime-index subgroup (nit): excluded the trivial group.\n4. False statement on order $p^3$ (unclear): squaring need not be a homomorphism at order 8, but is in the abelian cases. Qualified.\n5. Exercise 8 (gap): the binomial computation gives exponent dividing $p$ only for $n\\le p$; Sylow identification uses the order comparison. Corrected.\n6. Exercise 10 (unclear): line C has an invalid inference, not a false conclusion. Corrected.\n7. Example on growth and Exercise 15 (gap): distinguished maps from types, supplied a bound by counting marked group generators, qualified the census observations and the partition comparison. In the odd-prime construction the exponent is $1$ in the trivial case.\n8. Exercise 9 (unclear): stated the scope of the conclusion and clarified the script rule for finite exhaustive search.\n9. Exercise 6 (nit): cited Exercise 14 for the value at 50.\n10. Techniques, connections, Exercise 7 and cyclic orders (unclear): qualified the exponent, non-abelian simplicity, prime divisibility and cyclicity statements.\n\n**Independent computations.** GAP confirmed the named isomorphism types, the census counts through 2000, all bilinear maps in the stated small dimensions, and finite samples of the general statements. The independent SageMath checks are `lessons/audit/cas/sage/classification-10.py` and `lessons/audit/cas/sage/classification-10-census.py`. General proofs were checked by reading, not proved by these computations.\n\n**The rule for `script` used in this cluster.** A unit keeps `script` only when the script asserts every concrete claim it makes about named finite groups; general facts it merely cites do not take `script` away. A unit whose own statement is general (about every $n$ or $p$, about every group of an order, \"no smaller witness\", or a complete list resting on a classification proof, unless the finite cases are exhaustively asserted), or that proves a general claim by its own argument, is `none`. In this lesson one kind of claim needs a word: a value $\\operatorname{gnu}(n)$ is a claim about every group of order $n$, but for every $n \\le 52$ the script computes it by an exhaustive search (described in [[grp.classification.orders-16-to-31.proof-assemble]]) whose completeness rests on two cited facts, [[grp.sylow.no-simple-below-60]] and [[x.grp.classification.orders-16-to-31-and-counting.03]], with the correspondence theorem. Such values are treated as concrete claims asserted by the script. The theorems themselves, whose proofs are general, stay `none`.\n\n**Units marked `script`.** The pair [[grp.classification.pair-order-15-and-order-16]]; the examples [[grp.classification.eg-table-16-to-31]], [[grp.classification.eg-order-16-families]], [[grp.classification.eg-order-24-families]] and [[grp.classification.eg-order-27-invariants]]; the false statement [[grp.classification.false-p-cubed-same-shape]]; and Exercises 1, 2, 5, 6, 8, 9 and 14. Every other unit is `none`: the four theorems and their seven proofs; [[grp.classification.eg-why-powers-of-two]] (reported growth rate); [[grp.classification.false-one-group-iff-prime]], [[grp.classification.false-exponent-three-abelian]] and [[grp.classification.false-all-abelian-means-cyclic]] (minimality claims, or claims about every group of an order resting on proofs); and Exercises 3, 4, 7, 10, 11, 12, 13 and 15 (arguments, or claims about every group of an order proved by the solution). The script still checks the instances in many of these, as listed below.\n\n**Script.** `checks/orders_16_to_31.py`, plain Python, builds groups as multiplication tables and asserts, unit by unit:\n\n- *The search.* For every $n \\le 52$ it builds all groups with a normal subgroup of prime index from its own lists of smaller order, as in the proof of [[grp.classification.orders-16-to-31]], checks the group axioms on every table it keeps, and asserts the number of classes found: the values of the theorem for $16 \\le n \\le 31$, the totals $65$ and $93$, the values $1$ to $15$ of [[grp.classification.order-up-to-15]], and the values up to $49$ reported in [[grp.classification.eg-census-of-small-groups]], with $\\operatorname{gnu}(50) = 5$, $\\operatorname{gnu}(51) = 1$, $\\operatorname{gnu}(52) = 5$. Isomorphism is decided by invariants (order, class size and number of square roots of each element, order of the derived subgroup) and, where they agree, by an explicit search for an isomorphism on a generating set.\n- *The pair.* The Sylow counts and cubes modulo $5$; the five abelian groups of order $16$ and the partitions of $4$; the involution counts $9$ of $D_8$ and $1$ of $Q_{16}$; that these seven are pairwise non-isomorphic; $\\gcd(15, 8) = 1$, $\\gcd(16, 8) = 8$, $\\varphi(5) = \\varphi(8) = 4$, $\\varphi(9) = 6$; $\\operatorname{gnu}(16) = 14$, $\\operatorname{gnu}(17) = 1$, $\\operatorname{gnu}(18) = 5$, $\\operatorname{gnu}(32) = 51$, and seven abelian groups of order $32$.\n- *The table and the examples on orders 16, 24 and 27.* Every named group is built, has the stated order, and the named groups of each order are pairwise non-isomorphic and match the classes of the search one to one. For order $16$: the six with an element of order $8$, the non-abelian ones, that $\\langle X, Z \\rangle$ has order $8$ and is $D_4$, that $\\langle iI \\rangle$ is central of order $4$ and meets it in $\\lbrace \\pm I \\rbrace$, that the automorphism of $C_4 \\times C_2$ has order $2$, and that none of the seven groups of families 3 and 4 is a direct product of two proper subgroups (by a search over pairs of normal subgroups). For order $24$: the same for the six of family 3, that $C_2 \\times D_6 \\cong C_2 \\times C_2 \\times S_3$, that $C_3 \\rtimes D_4$ with cyclic kernel is $D_{12}$, the kernel $\\langle r^2, s \\rangle$ of the other action, and that the fifteen order statistics are distinct. For order $27$: every entry of the table.\n- *The false statements.* For [[grp.classification.false-p-cubed-same-shape]]: the complements in both groups, the normality of the subgroups named, the counts $13$ and $4$, and that $Q_8$ has one subgroup of order $2$ and no complement to a subgroup of order $4$. As instances only: $\\operatorname{gnu}(n) = 1$ at $15$, $33$, $35$, $51$ and at no composite $n < 15$; that $H_3$ has exponent $3$ and is non-abelian; that every group of order $1$, $3$, $9$ is abelian (by the search); that groups of orders $4$, $9$ and $45$ are all abelian (by the search) and $V_4$, $C_3 \\times C_3$ and $C_{15} \\times C_3$ are not cyclic.\n- *The exercises.* Exercise 1: the partition counts, the number of abelian classes the search finds at orders $36, 40, 45, 48, 50$, and the four groups of order $36$. Exercise 2: the involution counts and centres. Exercise 5: the order statistics, centres and numbers of squares of the four groups named, and the cyclic and non-cyclic centres. Exercise 6: the list of $n \\le 50$ and its agreement with the search. Exercise 8: the order $11232$ of $GL_3(\\mathbb{F}_3)$ by counting matrices, and that the unitriangular group has order $27$, is not abelian, has exponent $3$ and is isomorphic to $H_3$. Exercise 9: $\\operatorname{gnu}(2p) = 2$ for $p = 3, 5, 7, 11, 13$, $\\operatorname{gnu}(30) = 4$, and the four solutions of $t^2 \\equiv 1 \\pmod{15}$. Exercise 14: every value in the table, and for order $50$ the three conjugacy classes of elements of order at most $2$ in $GL_2(\\mathbb{F}_5)$ and the two in $(\\mathbb{Z}/25)^\\times$, and that the five groups named are pairwise non-isomorphic and match the five classes of the search. As instances only, for units marked `none`: Exercise 4 (the arithmetic, that $2$ has order $5$ modulo $31$, and that $C_{31} \\rtimes C_5$ is not abelian); Exercise 10 (the divisor arithmetic, $85 \\equiv 1 \\pmod 3$ and $\\gcd(255, 16) = 1$); Exercise 11 (the inequality for odd $n \\le 25$ from the search, and the centres of $D_n$ for odd $n \\le 25$); Exercise 12 (the six groups of order $32$, their involution counts $17, 9, 3, 1$, that they are pairwise non-isomorphic, and that the search's $51$ classes of order $32$ contain exactly six with an element of order $16$); Exercise 13 (the two constructions for every $n \\le 40$ with $\\gcd(n, \\varphi(n)) > 1$, each giving a non-cyclic group of order $n$); Exercise 15 (the group axioms, central $W$ and exponent dividing $4$ for every $\\beta$ with $r + s \\le 4$, the three maps named in (b), the four classes of order $8$ and the eight of order $16$ that arise, and the partition numbers).\n\nWhat the script does not check: the proofs, the reported growth rate of Higman and Sims, and the completeness of the search beyond the argument that the lesson gives for it."
+    }
+  ],
+  "units": [
+    "grp.classification.pair-order-15-and-order-16",
+    "grp.classification.order-27",
+    "grp.classification.cyclic-orders",
+    "grp.classification.gnu-doubling",
+    "grp.classification.orders-16-to-31",
+    "grp.classification.order-27.proof-centre-and-cube-map",
+    "grp.classification.order-27.proof-twist-for-exponent-nine",
+    "grp.classification.cyclic-orders.proof-minimal-counterexample",
+    "grp.classification.cyclic-orders.proof-normal-complement",
+    "grp.classification.gnu-doubling.proof-cancellation",
+    "grp.classification.gnu-doubling.proof-count-homomorphisms",
+    "grp.classification.orders-16-to-31.proof-assemble",
+    "grp.classification.eg-table-16-to-31",
+    "grp.classification.eg-order-16-families",
+    "grp.classification.eg-order-24-families",
+    "grp.classification.eg-order-27-invariants",
+    "grp.classification.eg-why-powers-of-two",
+    "grp.classification.false-one-group-iff-prime",
+    "grp.classification.false-exponent-three-abelian",
+    "grp.classification.false-p-cubed-same-shape",
+    "grp.classification.false-all-abelian-means-cyclic",
+    "x.grp.classification.orders-16-to-31-and-counting.01",
+    "x.grp.classification.orders-16-to-31-and-counting.02",
+    "x.grp.classification.orders-16-to-31-and-counting.03",
+    "x.grp.classification.orders-16-to-31-and-counting.04",
+    "x.grp.classification.orders-16-to-31-and-counting.05",
+    "x.grp.classification.orders-16-to-31-and-counting.06",
+    "x.grp.classification.orders-16-to-31-and-counting.07",
+    "x.grp.classification.orders-16-to-31-and-counting.08",
+    "x.grp.classification.orders-16-to-31-and-counting.09",
+    "x.grp.classification.orders-16-to-31-and-counting.10",
+    "x.grp.classification.orders-16-to-31-and-counting.11",
+    "x.grp.classification.orders-16-to-31-and-counting.12",
+    "x.grp.classification.orders-16-to-31-and-counting.13",
+    "x.grp.classification.orders-16-to-31-and-counting.14",
+    "x.grp.classification.orders-16-to-31-and-counting.15"
+  ]
+}

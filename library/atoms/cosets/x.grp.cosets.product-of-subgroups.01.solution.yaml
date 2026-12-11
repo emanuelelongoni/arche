@@ -1,0 +1,28 @@
+id: x.grp.cosets.product-of-subgroups.01.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** (a) $HK = KH = \lbrace e, s, sr^2, r^2 \rbrace$, a subgroup. (b) $HK = \lbrace e, s, sr, r \rbrace$ and $KH = \lbrace e, s, sr, r^3 \rbrace$; $HK$ is not a subgroup.
+
+  Use $s^2 = e$ and $r^a s = s r^{-a}$.
+
+  (a) The products are $e$, $sr^2$, $s$ and $s \cdot sr^2 = r^2$. In the other order, $sr^2 \cdot s = s (r^2 s) = s s r^{-2} = r^{2}$, since $r^{-2} = r^2$. So $HK = KH$, and by [[grp.cosets.product-is-subgroup]] $HK$ is a subgroup; it is the four-group $\lbrace e, r^2, s, sr^2 \rbrace$.
+
+  (b) The products are $e$, $sr$, $s$ and $s \cdot sr = r$. In the other order, $sr \cdot s = s (rs) = s s r^{-1} = r^3$. So $HK \ne KH$, and $HK$ is not a subgroup; for instance $r \in HK$ but $r^2 \notin HK$.
+source:
+  path: lessons/groups/cosets/04-product-of-subgroups.md
+  first: 409
+  last: 431
+solves: x.grp.cosets.product-of-subgroups.01
+techniques: []
+references:
+- grp.cosets.product-is-subgroup
+- grp.zoo.dn
+annotations:
+  technique_note:
+  - None from the registry. The products are computed from the relations of $D_4$ and the theorem on when
+    $HK$ is a subgroup is applied to them.
+  related_uses:
+  - Exercise 18 does the same computation in every $D_n$ and finds the rule. The structure of $D_n$ is
+    collected in [[grp.zoo.dn]].

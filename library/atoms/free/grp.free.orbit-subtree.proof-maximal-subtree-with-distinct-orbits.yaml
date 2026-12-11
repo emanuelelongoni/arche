@@ -1,0 +1,35 @@
+id: grp.free.orbit-subtree.proof-maximal-subtree-with-distinct-orbits
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof of the lemma on a subtree that meets every orbit once.**
+
+  *Idea.* Take a subtree that is as large as possible subject to its vertices lying in different orbits. If it missed an orbit, a translate of some vertex of a missed orbit would be adjacent to it and could be added.
+
+  Let $\mathcal{D}$ be the family of subtrees $D$ with $v_0 \in D$ such that no two different vertices of $D$ lie in the same orbit. It contains $\lbrace v_0 \rbrace$. Order $\mathcal{D}$ by inclusion. Let $\mathcal{C}$ be a non-empty chain in $\mathcal{D}$ and $U$ the union of its members. Any two vertices of $U$ lie in a common member of $\mathcal{C}$, because of any two members one contains the other; so they are joined by a walk inside that member, hence inside $U$, and if they lie in the same orbit they are equal. So $U \in \mathcal{D}$, and $U$ is an upper bound of $\mathcal{C}$. By Zorn's lemma ([[grp.order.zorn]]) $\mathcal{D}$ has a maximal member $D$.
+
+  Let $W$ be the set of vertices whose orbit meets $D$, that is, $W = \lbrace g \cdot d : g \in G,\ d \in D \rbrace$. It is a union of orbits. Suppose $W$ is not the whole vertex set, and take $u \in W$ and $v \notin W$. Along a walk from $u$ to $v$ there is a first vertex $z'$ outside $W$; the vertex $z$ before it is in $W$, and the two are adjacent. Write $z = g \cdot d$ with $d \in D$. Since $g^{-1}$ acts as an automorphism, $g^{-1} \cdot z'$ is adjacent to $g^{-1} \cdot z = d$; and $g^{-1} \cdot z' \notin W$, because it lies in the orbit of $z'$. Put $D' = D \cup \lbrace g^{-1} \cdot z' \rbrace$. The new vertex is joined to $d$ by an edge and so to every vertex of $D$ by a walk in $D'$; hence $D'$ is a subtree. Its orbit does not meet $D$; hence the vertices of $D'$ lie in different orbits. So $D' \in \mathcal{D}$ and $D'$ is strictly larger than $D$, which contradicts maximality. Therefore $W$ is the whole vertex set: every orbit meets $D$, and by the definition of $\mathcal{D}$ it meets $D$ in exactly one vertex.
+
+  *Countably many vertices.* Fix a list $z_1, z_2, \dots$ of the vertices. Start with $D_0 = \lbrace v_0 \rbrace$, and let $D_{n+1}$ be $D_n$ together with the first vertex of the list that is adjacent to a vertex of $D_n$ and whose orbit does not meet $D_n$; if there is none, stop, and then the argument above shows that $D_n$ meets every orbit. Otherwise let $D$ be the union of all $D_n$; it is in $\mathcal{D}$, as a union of a chain. If some orbit did not meet $D$, the argument above would give a vertex $z_j$ adjacent to some vertex of $D$, so adjacent to a vertex of $D_m$ for some $m$, with orbit not meeting $D$. At every stage after the $m$-th this $z_j$ is available and is not chosen, so a vertex earlier in the list is chosen; but only $j - 1$ vertices are earlier, and no vertex is chosen twice. So $D$ meets every orbit. $\blacksquare$
+source:
+  path: lessons/groups/free/13-nielsen-schreier.md
+  first: 255
+  last: 269
+cited_uses:
+- atom: grp.actions.orbit
+  citation: '[[grp.order.zorn]]; [[grp.actions.orbit]]; the definitions in [[grp.free.free-action-on-a-tree]].'
+- atom: grp.free.free-action-on-a-tree
+  citation: '[[grp.order.zorn]]; [[grp.actions.orbit]]; the definitions in [[grp.free.free-action-on-a-tree]].'
+- atom: grp.order.zorn
+  citation: '[[grp.order.zorn]]; [[grp.actions.orbit]]; the definitions in [[grp.free.free-action-on-a-tree]].'
+legacy_target: grp.free.orbit-subtree
+references:
+- grp.actions.orbit
+- grp.free.free-action-on-a-tree
+- grp.order.zorn
+annotations:
+  uses_note:
+  - '[[grp.order.zorn]]; [[grp.actions.orbit]]; the definitions in [[grp.free.free-action-on-a-tree]].'
+  packaging:
+  - A maximal object by Zorn's lemma, then a contradiction with maximality.

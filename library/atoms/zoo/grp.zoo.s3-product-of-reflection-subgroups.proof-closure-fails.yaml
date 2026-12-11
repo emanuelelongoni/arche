@@ -1,0 +1,25 @@
+id: grp.zoo.s3-product-of-reflection-subgroups.proof-closure-fails
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof B: the square of $st$ escapes.**
+
+  *Idea.* $st$ is a $3$-cycle, and its square is $ts$, which is a $3$-cycle different from $st$; so $HK$ is not closed under multiplication.
+
+  By the first lemma of Proof B of [[grp.zoo.s3-subgroup-lattice]], the product $st$ of two different transpositions is a $3$-cycle, so it has order $3$ and $(st)^2 = (st)^{-1} = t^{-1} s^{-1} = ts$. Now $ts$ is a $3$-cycle, so it is none of $e, s, t$; and $ts = (st)^{-1} \ne st$ because $st$ does not have order dividing $2$. So $(st)(st) = ts$ lies outside $HK = \lbrace e, s, t, st \rbrace$, which is therefore not closed under products, and not a subgroup. The same element shows $KH \ne HK$: $ts \in KH$ and $ts \notin HK$. The four elements $e, s, t, st$ are distinct because $s \ne t$ and the first three have order at most $2$ while $st$ has order $3$. $\blacksquare$
+source:
+  path: lessons/groups/zoo/03-symmetric-group-s3.md
+  first: 369
+  last: 380
+cited_uses:
+- atom: grp.zoo.s3-subgroup-lattice
+  citation: Proof B of [[grp.zoo.s3-subgroup-lattice]] (the product of two different transpositions).
+legacy_target: grp.zoo.s3-product-of-reflection-subgroups
+references:
+- grp.zoo.s3-subgroup-lattice
+annotations:
+  uses_note:
+  - Proof B of [[grp.zoo.s3-subgroup-lattice]] (the product of two different transpositions).
+  packaging:
+  - 'Direct: an explicit product outside the set.'

@@ -1,0 +1,35 @@
+id: x.grp.order.poset.13.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  *Tests.* $C_n$: exactly when $n$ is a power of a prime and $n > 1$ (Exercise 3). $V_4$: no, three subgroups of order $2$. $S_3$: no, subgroups of orders $2$ and $3$. $D_4$: no, five subgroups of order $2$. $Q_8$: yes, $\lbrace \pm 1 \rbrace$.
+
+  *Conjecture.* A finite group $G$ has a least non-trivial subgroup if and only if $G$ is a non-trivial $p$-group, for some prime $p$, with exactly one subgroup of order $p$.
+
+  *Proof.* The minimal non-trivial subgroups are exactly the subgroups of prime order (Exercise 12, (a) and (b)). By statement 2 of [[grp.order.maximal-and-greatest]], for least and minimal, a least non-trivial subgroup is the only minimal one. So if $G$ has a least non-trivial subgroup $L$, then $G$ is non-trivial and $L$ is its only subgroup of prime order. If two distinct primes $p, q$ divided $|G|$, Cauchy's theorem ([[grp.actions.cauchy]]) would give elements of orders $p$ and $q$ and so two different subgroups of prime order. So $|G|$ is a power of one prime $p$, and $L$ is the only subgroup of order $p$.
+
+  Conversely let $G$ be a non-trivial $p$-group with exactly one subgroup $L$ of order $p$. Let $H$ be a non-trivial subgroup. Its order is a power of $p$ greater than $1$ by Lagrange's theorem, so it has an element $h$ of order $p^j$ with $j \ge 1$, and $h^{p^{j-1}}$ has order $p$ ([[grp.foundations.order-of-power]]). The subgroup it generates has order $p$, so it is $L$, and $L \subseteq H$. So $L$ is least. $\blacksquare$
+
+  *What is known.* The finite $p$-groups with exactly one subgroup of order $p$ are the cyclic $p$-groups and, for $p = 2$, the generalised quaternion groups, of which $Q_8$ is the smallest ([[grp.pgroups.unique-subgroup-of-order-p]]). A reader might also notice that in all these groups the least non-trivial subgroup $L$ is central, and this holds in any group whose elements all have order a power of $p$ and which has exactly one subgroup $L$ of order $p$. For $g$ in the group, $gLg^{-1}$ is a subgroup of order $p$, so it is $L$; conjugation by $g$ is then an automorphism $\varphi_g$ of $L$, and $g \mapsto \varphi_g$ is a homomorphism. An automorphism of $L$ is determined by the image of a generator, which is one of the $p - 1$ elements of $L$ other than $e$, so the automorphisms of $L$ form a group with at most $p - 1$ elements, and the order of $\varphi_g$ in it is at most $p - 1$. That order also divides $|g|$, a power of $p$, because $\varphi_g^{|g|} = \varphi_{g^{|g|}} = \varphi_e$ is the identity; a power of $p$ that is at most $p - 1$ is $1$. So $\varphi_g$ is the identity, and $g$ commutes with every element of $L$. A reader might also ask about infinite groups. There the conclusion "finite $p$-group" fails: the Prüfer $2$-group has a least non-trivial subgroup, of order $2$, and is infinite. Read with "$p$-group" meaning a group in which every element has order a power of $p$, the equivalence holds for every group, but the proof must avoid Cauchy's theorem. If $L$ is least, it is minimal (a least element is minimal), so it has prime order $p$ by Exercise 12(a), and $L \subseteq \langle g \rangle$ for every $g \ne e$. So every $g \ne e$ has finite order, since otherwise $\langle g \rangle$ would be infinite cyclic, with no finite subgroup other than $\lbrace e \rbrace$, and could not contain $L$; and no prime $q \ne p$ divides $|g|$, since otherwise $\langle g \rangle$ would have a subgroup of order $q$, which cannot contain $L$ of order $p$. Every subgroup of order $p$ is non-trivial, so it contains $L$, and it equals $L$ because the two have the same finite number of elements; so $L$ is the only subgroup of order $p$. The converse is the second half of the proof above, with its first step replaced: a non-trivial subgroup $H$ contains some $h \ne e$, whose order is $p^j$ with $j \ge 1$ by hypothesis. The rest of that half needs no finiteness: $h^{p^{j-1}}$ has order $p$ ([[grp.foundations.order-of-power]]), so it generates a subgroup of order $p$, which is $L$ by hypothesis, and $L \subseteq H$. $\mathbb{Z}$, which has no minimal non-trivial subgroup, satisfies neither side.
+source:
+  path: lessons/groups/order/04-poset.md
+  first: 813
+  last: 834
+solves: x.grp.order.poset.13
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]].'
+references:
+- grp.actions.cauchy
+- grp.foundations.order-of-power
+- grp.order.lattice
+- grp.order.maximal-and-greatest
+- grp.pgroups.unique-subgroup-of-order-p
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]].'
+  related_uses:
+  - The dual question, a greatest proper subgroup, is Exercise 11. Subgroups of prime order are the atoms
+    of the subgroup lattice ([[grp.order.lattice]]).

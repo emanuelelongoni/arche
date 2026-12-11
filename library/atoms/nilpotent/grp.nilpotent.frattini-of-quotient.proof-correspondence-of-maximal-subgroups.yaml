@@ -1,0 +1,37 @@
+id: grp.nilpotent.frattini-of-quotient.proof-correspondence-of-maximal-subgroups
+kind: proof
+cluster: nilpotent
+status: draft
+body: |-
+  **Proof of the theorem on quotients.**
+
+  *Idea.* The maximal subgroups of $G/N$ are the $M/N$ with $M$ a maximal subgroup of $G$ that contains $N$. So $\Phi(G/N)$ is an intersection over fewer subgroups than $\Phi(G)$, unless every maximal subgroup contains $N$.
+
+  By the correspondence theorem ([[grp.homs.correspondence]]), $L \mapsto L/N$ is a bijection from the subgroups of $G$ containing $N$ to the subgroups of $G/N$, and $L_1 \le L_2$ exactly when $L_1/N \le L_2/N$. Let $N \le M \ne G$. A subgroup strictly between $M$ and $G$ contains $N$, so it corresponds to a subgroup strictly between $M/N$ and $G/N$, and conversely. Hence $M/N$ is a maximal subgroup of $G/N$ exactly when $M$ is a maximal subgroup of $G$. Let $\mathcal{M}_N$ be the set of maximal subgroups of $G$ that contain $N$.
+
+  *Part 1.* If $\mathcal{M}_N$ is empty, then $G/N$ has no maximal subgroup, $\Phi(G/N) = G/N$, and there is nothing to prove. Otherwise let $R$ be the intersection of the members of $\mathcal{M}_N$. A coset $gN$ lies in $M/N$ exactly when $g \in M$, for $M \ge N$; so $\Phi(G/N) = \bigcap (M/N) = R/N$. Now $\Phi(G) \le R$, because $\Phi(G)$ lies in every maximal subgroup, and $N \le R$. So $\Phi(G) N \le R$, and $\Phi(G)N/N \le R/N = \Phi(G/N)$.
+
+  *Part 2.* Let $N \le \Phi(G)$. Then every maximal subgroup of $G$ contains $N$, so $\mathcal{M}_N$ is the set of all maximal subgroups of $G$. If it is empty, then $\Phi(G) = G$ and $\Phi(G/N) = G/N = \Phi(G)/N$. Otherwise $R = \Phi(G)$ and $\Phi(G/N) = R/N = \Phi(G)/N$.
+
+  *Part 3.* Take $N = \Phi(G)$ in part 2: $\Phi(G/\Phi(G)) = \Phi(G)/\Phi(G)$, the trivial subgroup. $\blacksquare$
+source:
+  path: lessons/groups/nilpotent/09-frattini-subgroup.md
+  first: 346
+  last: 361
+cited_uses:
+- atom: grp.homs.correspondence
+  citation: '[[grp.homs.correspondence]], [[grp.nilpotent.frattini-subgroup-definition]]. Technique: [[tech.lift-from-a-quotient]].'
+- atom: grp.nilpotent.frattini-subgroup-definition
+  citation: '[[grp.homs.correspondence]], [[grp.nilpotent.frattini-subgroup-definition]]. Technique: [[tech.lift-from-a-quotient]].'
+- atom: tech.lift-from-a-quotient
+  citation: '[[grp.homs.correspondence]], [[grp.nilpotent.frattini-subgroup-definition]]. Technique: [[tech.lift-from-a-quotient]].'
+legacy_target: grp.nilpotent.frattini-of-quotient
+references:
+- grp.homs.correspondence
+- grp.nilpotent.frattini-subgroup-definition
+- tech.lift-from-a-quotient
+annotations:
+  uses_note:
+  - '[[grp.homs.correspondence]], [[grp.nilpotent.frattini-subgroup-definition]]. Technique: [[tech.lift-from-a-quotient]].'
+  packaging:
+  - Direct.

@@ -1,0 +1,16 @@
+id: grp.order.false-closure-of-union.witness
+kind: witness
+cluster: order
+status: draft
+body: |-
+  Generated subgroups in $V_4 = \lbrace e, a, b, ab \rbrace$ ([[grp.zoo.v4]]). With $A = \lbrace a \rbrace$ and $B = \lbrace b \rbrace$: $\langle a \rangle \cup \langle b \rangle = \lbrace e, a, b \rbrace$ has three elements, while $\langle a, b \rangle = V_4$ has four.
+
+  *Where the argument fails.* The reverse inclusion would need $c(A) \cup c(B)$ to be closed, so that it contains $c(A \cup B)$. Closed sets are closed under intersection, not union; the closure operators for which it holds are exactly those whose closed sets are also closed under unions of two, such as the invariant subsets of an action ([[grp.order.eg-closed-families-in-a-group]]).
+source:
+  path: lessons/groups/order/10-closure-operator.md
+  first: 491
+  last: 499
+refutes: grp.order.false-closure-of-union
+references:
+- grp.order.eg-closed-families-in-a-group
+- grp.zoo.v4

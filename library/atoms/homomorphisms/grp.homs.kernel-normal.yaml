@@ -1,0 +1,30 @@
+id: grp.homs.kernel-normal
+kind: statement
+cluster: homomorphisms
+status: draft
+body: |-
+  **Theorem (kernels are exactly the normal subgroups).**
+
+  1. The kernel of every homomorphism $f : G \to H$ is a normal subgroup of $G$.
+  2. Every normal subgroup $N$ of $G$ is the kernel of a homomorphism defined on $G$, namely the projection $\pi : G \to G/N$.
+  3. Every nonempty fibre of a homomorphism $f : G \to H$ is a coset of its kernel $K$, on either side: for $a, x \in G$, $\ f(x) = f(a)$ if and only if $x \in aK$, if and only if $x \in Ka$. So $f^{-1}(\lbrace f(a) \rbrace) = aK = Ka$.
+
+  So a subgroup of $G$ is normal if and only if it is the kernel of some homomorphism from $G$ to some group.
+source:
+  path: lessons/groups/homomorphisms/04-kernels-and-projections.md
+  first: 109
+  last: 117
+references: []
+relations:
+- relation: uses
+  target: grp.cosets.normal-subgroup
+  reason: The kernel of a homomorphism satisfies condition 2 of the definition, since φ(g k g^{-1}) =
+    φ(g)φ(g)^{-1} = e; Exercise 17 shows this and the converse.
+- relation: uses
+  target: grp.homs.fibres-of-homomorphism
+  reason: The fibre through a equals both a ker f and (ker f) a, so a ker f = (ker f) a for every a in
+    G, which is one of the descriptions of a normal subgroup.
+- relation: equivalent-to
+  target: grp.cosets.normal-subgroup
+  reason: 'The theorem adds one more description to the list of equivalent descriptions of a normal subgroup:
+    a subgroup of G is normal exactly when it is the kernel of a homomorphism defined on G.'

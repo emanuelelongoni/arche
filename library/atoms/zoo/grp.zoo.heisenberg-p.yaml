@@ -1,0 +1,31 @@
+id: grp.zoo.heisenberg-p
+kind: definition
+cluster: zoo
+status: draft
+body: |-
+  **Definition (the Heisenberg group $H_p$).** Let $p$ be a prime. For $a, b, c \in \mathbb{F}_p$ let
+
+  $$U(a, b, c) = \begin{pmatrix} 1 & a & c \\ 0 & 1 & b \\ 0 & 0 & 1 \end{pmatrix} .$$
+
+  Multiplying out gives
+
+  $$U(a, b, c)\, U(a', b', c') = U(a + a',\ b + b',\ c + c' + ab'), \qquad \text{(H1)}$$
+
+  so these $p^3$ matrices form a group $H_p$ under multiplication, with identity $U(0, 0, 0) = I$ and $U(a, b, c)^{-1} = U(-a, -b, -c + ab)$. It is the group of upper unitriangular $3 \times 3$ matrices over $\mathbb{F}_p$, which is a Sylow $p$-subgroup of $GL_3(\mathbb{F}_p)$ ([[grp.sylow.sylow-of-gl]]). It is a semidirect product. By (H1), $U(a, b, c) \mapsto a$ is a homomorphism from $H_p$ onto the additive group $\mathbb{F}_p$, and its kernel is $N = \lbrace U(0, b, c) : b, c \in \mathbb{F}_p \rbrace$, which is therefore normal ([[grp.homs.kernel-normal]]); by (H1) again, $U(0, b, c)\, U(0, b', c') = U(0, b + b', c + c')$, so $N \cong C_p \times C_p$. By (H1), $U(1, 0, 0)^a = U(a, 0, 0)$, so $\langle U(1, 0, 0) \rangle = \lbrace U(a, 0, 0) : a \in \mathbb{F}_p \rbrace \cong C_p$; it meets $N$ only in $I$, and $U(a, b, c) = U(0, b, c)\, U(a, 0, 0)$ by (H1), so $N \langle U(1, 0, 0) \rangle = H_p$. By (H1) and the formula for the inverse
+
+  $$U(1, 0, 0)\, U(0, b, c)\, U(1, 0, 0)^{-1} = U(0,\ b,\ c + b),$$
+
+  a shear of $\mathbb{F}_p^2$, of order $p$. For $p = 2$ this is the group of Case 2 of [[grp.zoo.pair-matrices-and-unitriangular]], which is $D_4$.
+source:
+  path: lessons/groups/zoo/12-small-nonabelian-semidirect-products.md
+  first: 180
+  last: 194
+references:
+- grp.homs.kernel-normal
+- grp.sylow.sylow-of-gl
+- grp.zoo.pair-matrices-and-unitriangular
+relations:
+- relation: specialises
+  target: grp.sylow.sylow-of-gl
+  reason: The Heisenberg group is the group of upper unitriangular 3 x 3 matrices over F_p, which is a
+    Sylow p-subgroup of GL_3(F_p), the case n = 3 of that theorem.

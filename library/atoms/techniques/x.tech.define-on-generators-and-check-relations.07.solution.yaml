@@ -1,0 +1,32 @@
+id: x.tech.define-on-generators-and-check-relations.07.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* Steps 5 and 6 speak of a homomorphism $\varphi$ into $G$ whose image contains $a$ and $b$, and step 6 shows that its source is $S_3$. So step 4 must produce a homomorphism $S_3 \to G$ hitting $a$ and $b$. Steps 1 to 3 have collected three relations among $a$ and $b$, and $S_3$ has a presentation with three relators of the same shape.
+
+  **The missing step.** $S_3$ has the presentation $\langle r, s \mid r^3,\ s^2,\ s r s r \rangle$, with $r = (1\,2\,3)$ and $s = (1\,2)$. In $G$, put $a$ for $r$ and $b$ for $s$: $a^3 = e$ and $b^2 = e$ by step 1, and
+
+  $$b a b a = (b a b^{-1})\, b^2\, a = a^{-1} \cdot e \cdot a = e$$
+
+  by step 3. All three relators have value $e$, so by [[grp.free.von-dyck]] there is a homomorphism $\varphi \colon S_3 \to G$ with $\varphi(r) = a$ and $\varphi(s) = b$.
+source:
+  path: lessons/techniques/define-on-generators-and-check-relations.md
+  first: 382
+  last: 408
+solves: x.tech.define-on-generators-and-check-relations.07
+techniques:
+- atom: tech.define-on-generators-and-check-relations
+  citation: '[[tech.define-on-generators-and-check-relations]].'
+references:
+- grp.classification.order-2p
+- grp.classification.order-8
+- grp.free.presentation-recognition
+- grp.free.von-dyck
+- tech.define-on-generators-and-check-relations
+annotations:
+  technique_note:
+  - '[[tech.define-on-generators-and-check-relations]].'
+  related_uses:
+  - '[[grp.classification.order-2p]] is this proof with a prime $p$ in place of $3$; [[grp.classification.order-8]]
+    uses it for $D_4$ and $Q_8$; [[grp.free.presentation-recognition]] packages steps 4 to 6 as one statement.'

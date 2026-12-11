@@ -1,0 +1,42 @@
+id: x.grp.abelian.characters.17.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  *The condition for $C_n$.* Let $C_n = \langle g \rangle$. Its automorphisms are $\alpha_k(x) = x^k$ for $k$ prime to $n$ ([[grp.homs.aut-of-cyclic]]); write $k'$ for an inverse of $k$ modulo $n$, so that $\alpha_k^{-1} = \alpha_{k'}$. An isomorphism $\varphi$ sends $g$ to a generator $\chi$ of $\widehat{C_n}$, of order $n$. Then $\varphi(\alpha_k(g)) = \chi^k$, while $\alpha_k^\ast(\chi) = \chi \circ \alpha_{k'}$ sends $x$ to $\chi(x^{k'}) = \chi(x)^{k'}$, so it is $\chi^{k'}$. Both sides are homomorphisms in $x$, so compatibility at $x = g$ for all $\alpha$ is enough, and it says $\chi^k = \chi^{k'}$, that is $k \equiv k' \pmod n$, that is $k^2 \equiv 1 \pmod n$, for every $k$ prime to $n$. The condition does not depend on which generator $\chi$ is.
+
+  (a) For $n = 5$, $k = 2$ gives $k^2 = 4 \not\equiv 1$. So no compatible isomorphism exists.
+
+  (b) *Conjecture from small cases.* Testing $k^2 \equiv 1$ for all units: $n = 1, 2, 3, 4, 6, 8, 12$ pass; $5, 7, 9, 10, 16$ fail. *Answer:* exactly the divisors of $24$.
+
+  *If $n$ divides $24$*, write $n = 2^b 3^c$ with $b \le 3$, $c \le 1$, and let $k$ be prime to $n$. If $b \ge 1$, $k$ is odd, and $k^2 - 1 = (k-1)(k+1)$ is a product of two consecutive even numbers, one divisible by $4$, so $8$ divides it. If $c = 1$, $3$ does not divide $k$, so $3$ divides $k - 1$ or $k + 1$. Either way $n$ divides $k^2 - 1$.
+
+  *If $n$ does not divide $24$*, then $n$ is divisible by a prime $p \ge 5$, or by $9$, or by $16$. Write $n = q r$ with $q$ the full power of $p$ (respectively of $3$, of $2$) in $n$, so $q$ and $r$ are coprime, and choose $k$ with $k \equiv u \pmod q$ and $k \equiv 1 \pmod r$ ([[grp.products.crt]]), where $u = 2$, $2$, $3$ respectively. Then $k$ is prime to $n$. Modulo $p$, $k^2 \equiv 4 \not\equiv 1$ as $p \ge 5$; modulo $9$, $k^2 \equiv 4$; modulo $16$, $k^2 \equiv 9$. In each case $k^2 \not\equiv 1 \pmod n$.
+
+  (c) For $\chi \in \widehat{G}$, $(\alpha^\ast)^{-1}(\chi) = \chi \circ \alpha$. So $\alpha^{\ast\ast}(\mathrm{ev}_x)(\chi) = \mathrm{ev}_x(\chi \circ \alpha) = \chi(\alpha(x)) = \mathrm{ev}_{\alpha(x)}(\chi)$. No hypothesis on $G$ or $\alpha$ was used.
+
+  *What else a reader might find.* An isomorphism $G \to \widehat{G}$ chosen without choices would be compatible with all automorphisms; (a) and (b) show that for most cyclic groups no isomorphism is. The group $\widehat{\widehat{G}}$ is isomorphic to $G$ "for free", $\widehat{G}$ only after a choice. The divisors of $24$ also turn up as the $n$ for which $(\mathbb{Z}/n)^\times$ has exponent at most $2$, which is the same condition read in the unit group.
+source:
+  path: lessons/groups/abelian/08-characters.md
+  first: 1017
+  last: 1046
+solves: x.grp.abelian.characters.17
+techniques:
+- atom: tech.pin-down-a-map-by-generator-images
+  citation: '[[tech.pin-down-a-map-by-generator-images]], [[tech.transport-structure-along-an-isomorphism]].'
+- atom: tech.transport-structure-along-an-isomorphism
+  citation: '[[tech.pin-down-a-map-by-generator-images]], [[tech.transport-structure-along-an-isomorphism]].'
+references:
+- grp.abelian.double-dual
+- grp.abelian.dual-group
+- grp.homs.aut-of-cyclic
+- grp.products.crt
+- grp.zoo.units-mod-n
+- tech.pin-down-a-map-by-generator-images
+- tech.transport-structure-along-an-isomorphism
+annotations:
+  technique_note:
+  - '[[tech.pin-down-a-map-by-generator-images]], [[tech.transport-structure-along-an-isomorphism]].'
+  related_uses:
+  - The contrast is the one between [[grp.abelian.dual-group]] and [[grp.abelian.double-dual]], and between
+    the two proofs of [[grp.abelian.dual-group]]. The units modulo $n$ are described in [[grp.zoo.units-mod-n]].

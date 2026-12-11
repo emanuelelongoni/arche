@@ -1,0 +1,52 @@
+id: grp.permutations.sign-is-unique.proof-transpositions-are-conjugate-and-generate
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  **Proof that the sign is the only one: transpositions are conjugate and generate.**
+
+  *Idea.* A homomorphism to an abelian group is constant on each conjugacy class. All transpositions form one class and they generate $S_n$, so one value fixes the whole homomorphism.
+
+  *One value on all transpositions.* All transpositions have the same cycle type, so each is conjugate to $(1\,2)$ ([[grp.permutations.conjugacy-is-cycle-type]]): $\tau = \pi (1\,2) \pi^{-1}$ for some $\pi$. Since $A$ is abelian, $\varphi(\tau) = \varphi(\pi)\,a\,\varphi(\pi)^{-1} = a$.
+
+  *$a^2 = 1_A$.* $a^2 = \varphi((1\,2))\varphi((1\,2)) = \varphi((1\,2)^2) = \varphi(e) = 1_A$.
+
+  *The formula.* Every $\sigma \in S_n$ is a product of transpositions, $\sigma = \tau_1 \cdots \tau_m$ ([[grp.permutations.generators-of-sn]], part (i)). Then $\varphi(\sigma) = a^m$, which is $1_A$ when $m$ is even and $a$ when $m$ is odd, because $a^2 = 1_A$. By the parity theorem [[grp.permutations.sign]] the parity of $m$ is that of $\sigma$.
+
+  *Conversely.* Let $a \in A$ with $a^2 = 1_A$, and let $\psi : \lbrace 1, -1 \rbrace \to A$ send $1$ to $1_A$ and $-1$ to $a$. Checking the four products, $\psi$ is a homomorphism; the only one that needs the hypothesis is $\psi((-1)(-1)) = \psi(1) = 1_A = a^2 = \psi(-1)\psi(-1)$. So $\psi \circ \operatorname{sgn}$ is a homomorphism, as a composite of two, and it is the rule of the theorem. Two different $a$ give homomorphisms with different values at $(1\,2)$. So the homomorphisms $S_n \to A$ correspond one to one to the solutions of $a^2 = 1_A$.
+
+  With $A = \lbrace 1, -1 \rbrace$ both elements satisfy $a^2 = 1$: $a = 1$ gives the trivial homomorphism and $a = -1$ gives $\operatorname{sgn}$. $\blacksquare$
+
+
+  No second proof with a different idea is given here. Another route goes through the alternating group: a homomorphism to an abelian group kills every commutator, and the commutators generate $A_n$ ([[grp.permutations.commutators-in-sn]]), so the kernel contains $A_n$, which has index $2$. That route needs the next lesson.
+source:
+  path: lessons/groups/permutations/05-sign.md
+  first: 396
+  last: 415
+cited_uses:
+- atom: grp.homs.homomorphism
+  citation: '[[grp.permutations.conjugacy-is-cycle-type]], [[grp.permutations.generators-of-sn]], [[grp.permutations.sign]],
+    [[grp.homs.homomorphism]].'
+- atom: grp.permutations.conjugacy-is-cycle-type
+  citation: '[[grp.permutations.conjugacy-is-cycle-type]], [[grp.permutations.generators-of-sn]], [[grp.permutations.sign]],
+    [[grp.homs.homomorphism]].'
+- atom: grp.permutations.generators-of-sn
+  citation: '[[grp.permutations.conjugacy-is-cycle-type]], [[grp.permutations.generators-of-sn]], [[grp.permutations.sign]],
+    [[grp.homs.homomorphism]].'
+- atom: grp.permutations.sign
+  citation: '[[grp.permutations.conjugacy-is-cycle-type]], [[grp.permutations.generators-of-sn]], [[grp.permutations.sign]],
+    [[grp.homs.homomorphism]].'
+legacy_target: grp.permutations.sign-is-unique
+references:
+- grp.homs.homomorphism
+- grp.permutations.commutators-in-sn
+- grp.permutations.conjugacy-is-cycle-type
+- grp.permutations.generators-of-sn
+- grp.permutations.sign
+annotations:
+  uses_note:
+  - '[[grp.permutations.conjugacy-is-cycle-type]], [[grp.permutations.generators-of-sn]], [[grp.permutations.sign]],
+    [[grp.homs.homomorphism]].'
+  packaging:
+  - 'Direct: a homomorphism is fixed by its values on a generating set, and here all the generators are
+    conjugate.'

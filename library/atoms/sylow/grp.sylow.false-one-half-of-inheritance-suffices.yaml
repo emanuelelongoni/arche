@@ -1,0 +1,17 @@
+id: grp.sylow.false-one-half-of-inheritance-suffices
+kind: refuted-claim
+cluster: sylow
+status: draft
+body: |-
+  **False statement.** *Let $N$ be normal in $G$ and $P$ a $p$-subgroup of $G$. If $P \cap N$ is a Sylow $p$-subgroup of $N$, or if $PN/N$ is a Sylow $p$-subgroup of $G/N$, then $P$ is a Sylow $p$-subgroup of $G$.*
+
+  *Why it is tempting.* The theorems on normal subgroups and quotients give both conditions for a Sylow subgroup, and the two together do give the converse (Exercise 18).
+
+  *Witnesses.* For the first condition: $G = S_3$, $N = A_3$, $p = 2$, $P = \lbrace e \rbrace$. Then $P \cap N = \lbrace e \rbrace$ is the Sylow $2$-subgroup of $A_3$, which has order $3$; but $P$ is not a Sylow $2$-subgroup of $S_3$, and $PN/N$ is trivial in $S_3/A_3$, of order $2$. For the second: $G = S_4$, $N = V_4$, $p = 2$, $P = \langle (1\,2) \rangle$. Its image $PV_4/V_4$ has order $2$, the full power of $2$ in $|S_4/V_4| = 6$, so it is a Sylow $2$-subgroup of the quotient; but $P \cap V_4 = \lbrace e \rbrace$ is not a Sylow $2$-subgroup of $V_4$, and $P$, of order $2$, is not one of $S_4$.
+
+  *Where the argument fails.* $|P| = |P \cap N| \cdot |PN/N|$, and each condition fixes only one factor at the full power of $p$; the other factor can fall short.
+source:
+  path: lessons/groups/sylow/04-normalisers-and-inheritance.md
+  first: 576
+  last: 584
+references: []

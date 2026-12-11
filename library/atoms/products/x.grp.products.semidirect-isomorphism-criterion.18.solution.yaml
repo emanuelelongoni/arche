@@ -1,0 +1,48 @@
+id: x.grp.products.semidirect-isomorphism-criterion.18.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  (a) Conjugation by $s$ has square $c_{s^2} = \mathrm{id}$, and conjugation by $r$ has square $c_{r^2} = \mathrm{id}$ because $r^2$ is central in $D_4$. So $c \mapsto c_s$ and $c \mapsto c_r$ define homomorphisms $C_2 \to \operatorname{Aut}(D_4)$.
+
+  $D_4$ has $5$ involutions: $r^2$ and the four reflections $s r^i$. In $D_4 \times C_2$ the element $(n, h)$ has square $(n^2, e)$, so the involutions are the pairs with $n^2 = e$ other than the identity: $6 \cdot 2 - 1 = 11$.
+
+  In a product where $c$ acts as conjugation by $w$, $(n, c)^2 = (n\, w n w^{-1}, e)$, which is the identity exactly when $w n w^{-1} = n^{-1}$.
+
+  - $w = s$: for $n = r^i$, $s r^i s^{-1} = r^{-i}$, true for all four. For $n = s r^i$, a reflection, $n^{-1} = n$, and $s (s r^i) s^{-1} = r^i s = s r^{-i}$, which equals $s r^i$ exactly when $r^{2i} = e$, that is $i \in \lbrace 0, 2 \rbrace$. So $6$ involutions outside $\widehat{N}$, and $5 + 6 = 11$ in $G_s$.
+  - $w = r$: for $n = r^i$, $r r^i r^{-1} = r^i$, which is $r^{-i}$ exactly for $i \in \lbrace 0, 2 \rbrace$. For $n = s r^i$: $r (s r^i) r^{-1} = s r^{-1} r^i r^{-1} = s r^{i-2} \ne s r^i$. So $2$ involutions outside, and $5 + 2 = 7$ in $G_r$.
+
+  (b) $G_s \cong D_4 \times C_2$: $t(c) = s$ is a homomorphism $C_2 \to D_4$, since $s^2 = e$, and [[grp.products.inner-action-gives-direct-product]] gives the isomorphism $(n, h) \mapsto (n\, t(h), h)$. $G_r \not\cong D_4 \times C_2$, having $7$ involutions against $11$.
+
+  The difference: the elements $n$ with $c_n = c_r$ are $r$ and $r^3 = r \cdot r^2$ (the coset of $r$ modulo the centre $\lbrace e, r^2 \rbrace$), both of order $4$. So there is no homomorphism $t : C_2 \to D_4$ with $c_{t(c)} = c_r$, and the theorem does not apply. For $c_s$ the element $s$ of order $2$ is available.
+source:
+  path: lessons/groups/products/12-semidirect-isomorphism-criterion.md
+  first: 995
+  last: 1022
+solves: x.grp.products.semidirect-isomorphism-criterion.18
+techniques:
+- atom: tech.count-elements-by-order
+  citation: '[[tech.shear-the-complement]] for $G_s$; [[tech.count-elements-by-order]] and [[tech.distinguish-by-an-invariant]]
+    for $G_r$.'
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.shear-the-complement]] for $G_s$; [[tech.count-elements-by-order]] and [[tech.distinguish-by-an-invariant]]
+    for $G_r$.'
+- atom: tech.shear-the-complement
+  citation: '[[tech.shear-the-complement]] for $G_s$; [[tech.count-elements-by-order]] and [[tech.distinguish-by-an-invariant]]
+    for $G_r$.'
+references:
+- grp.classification.false-inequivalent-actions-differ
+- grp.products.false-inner-action-gives-direct-product
+- grp.products.inner-action-gives-direct-product
+- grp.zoo.d4-automorphisms
+- tech.count-elements-by-order
+- tech.distinguish-by-an-invariant
+- tech.shear-the-complement
+annotations:
+  technique_note:
+  - '[[tech.shear-the-complement]] for $G_s$; [[tech.count-elements-by-order]] and [[tech.distinguish-by-an-invariant]]
+    for $G_r$.'
+  related_uses:
+  - '[[grp.products.false-inner-action-gives-direct-product]] is the same phenomenon in $Q_8$; $G_s$ against
+    the trivial action is the witness of [[grp.classification.false-inequivalent-actions-differ]]; the
+    inner automorphisms of $D_4$ are in [[grp.zoo.d4-automorphisms]].'

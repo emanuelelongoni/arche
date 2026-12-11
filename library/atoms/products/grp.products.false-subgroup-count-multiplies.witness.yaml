@@ -1,0 +1,14 @@
+id: grp.products.false-subgroup-count-multiplies.witness
+kind: witness
+cluster: products
+status: draft
+body: |-
+  $C_2$ has $2$ subgroups but $C_2 \times C_2$ has $5$. $S_3$ has $6$ and $C_2$ has $2$, but $S_3 \times C_2$ has $16$ (Exercise 8).
+
+  *Where the argument fails.* The products are the subgroups whose Goursat quotient is trivial. For finite $G$ and $H$ the count is the sum, over pairs of sections $(A, A_0)$ of $G$ and $(B, B_0)$ of $H$ with $A/A_0 \cong B/B_0$, of the number of isomorphisms $A/A_0 \to B/B_0$. The pairs with trivial quotients contribute the product of the two numbers. So the count is never smaller than the product, and it equals the product exactly when no section of $G$ with non-trivial quotient has its quotient isomorphic to the quotient of a section of $H$.
+source:
+  path: lessons/groups/products/05-goursat.md
+  first: 463
+  last: 471
+refutes: grp.products.false-subgroup-count-multiplies
+references: []

@@ -1,0 +1,21 @@
+id: x.grp.free.tietze.09
+kind: problem
+cluster: free
+status: draft
+body: |-
+  Here is an argument that $P = \langle a, b \mid a^4,\ b^4,\ a^2b^{-2},\ aba^{-1}b^{-1} \rangle$ is infinite. Exactly one step is wrong. Which, and why? What is the order of $P$?
+
+  1. $a^4$ is a consequence of the other three relators: $a^4 = (a^2)^2 = (b^2)^2 = b^4 = e$.
+  2. $b^4$ is a consequence of the other three relators: $b^4 = (b^2)^2 = (a^2)^2 = a^4 = e$.
+  3. So both may be removed: $P = \langle a, b \mid a^2b^{-2},\ aba^{-1}b^{-1} \rangle$.
+  4. Add a generator $c$ with $c = ab^{-1}$ and eliminate $a = cb$. The relator $a^2b^{-2}$ becomes $cbcb^{-1}$ and the commutator becomes $cbc^{-1}b^{-1}$; as $b$ and $c$ commute, the first is equivalent to $c^2$. So the group of step 3 is $\langle b, c \mid c^2,\ cbc^{-1}b^{-1} \rangle$.
+  5. The group $\langle b, c \mid c^2,\ cbc^{-1}b^{-1} \rangle$ maps onto $\mathbb{Z}$ by $b \mapsto 1$, $c \mapsto 0$, so it is infinite.
+source:
+  path: lessons/groups/free/10-tietze.md
+  first: 813
+  last: 836
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

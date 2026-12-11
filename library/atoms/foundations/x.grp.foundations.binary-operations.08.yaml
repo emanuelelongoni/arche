@@ -1,0 +1,24 @@
+id: x.grp.foundations.binary-operations.08
+kind: problem
+cluster: foundations
+status: draft
+body: |-
+  Let $M$ be a monoid with neutral element $e$, and let $a, b \in M$ with $ab = ba$. The lines below, put in the right order, prove that $b a^n = a^n b$ for every $n \ge 0$. Two lines do not belong to the proof. Give the order and name the two lines.
+
+  - **A.** Now let $n \ge 0$ and suppose that $b a^n = a^n b$; we show that $b a^{n+1} = a^{n+1} b$.
+  - **B.** For $n = 0$: $b a^0 = b e = b = e b = a^0 b$.
+  - **C.** By the definition of powers, $b a^{n+1} = b (a^n a)$, and by the associative law this is $(b a^n) a$.
+  - **D.** By the induction hypothesis $(b a^n) a = (a^n b) a$, and by the associative law this is $a^n (b a)$.
+  - **E.** By the hypothesis $ab = ba$, $a^n (b a) = a^n (a b)$; by the associative law this is $(a^n a) b$, which is $a^{n+1} b$ by the definition of powers.
+  - **F.** Since $b$ commutes with $a$, it commutes with every element of $M$.
+  - **G.** This completes the induction step. Together with the case $n = 0$, treated first, it proves $b a^n = a^n b$ for every $n \ge 0$, by induction on $n$.
+  - **H.** Since $a^n$ is invertible, multiply both sides on the left by its inverse.
+source:
+  path: lessons/groups/foundations/01-binary-operations.md
+  first: 683
+  last: 709
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

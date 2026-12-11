@@ -1,0 +1,64 @@
+id: grp.free.free-product-presentation.proof-check-the-universal-property-of-the-union
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof of the presentation theorem: check the universal property of the union.**
+
+  *Idea.* By von Dyck's theorem, a homomorphism out of $P$ is a choice of images for all the generators such that all the relators hold; because each relator involves the generators of one $G_i$ only, that is the same as one homomorphism out of each $G_i$.
+
+  For a word $w$ in $X_i$ write $\tilde w$ for its value in $G_i$ and $\bar w$ for its value in $P$.
+
+  *The maps $j_i$.* Apply [[grp.free.von-dyck]] to $G_i = \langle X_i \mid R_i \rangle$ and the map $X_i \to P$, $x \mapsto \bar x$. The value of a relator $r \in R_i$ under this map is $\bar r$, which is $e$ because $r$ is one of the relators of $P$ ([[grp.free.presentation-is-largest-model]], statement 2). So there is exactly one homomorphism $j_i \colon G_i \to P$ with $j_i(\tilde x) = \bar x$ for $x \in X_i$, and $j_i(\tilde w) = \bar w$ for every word $w$ in $X_i$.
+
+  *Existence of the induced map.* Let $f_i \colon G_i \to K$ be homomorphisms. Each symbol $x$ of $X = \bigcup_i X_i$ lies in exactly one $X_i$, because the sets are pairwise disjoint; define $\varphi \colon X \to K$ by $\varphi(x) = f_i(\tilde x)$ for $x \in X_i$. Let $r \in R_i$. The value of $r$ under $\varphi$ involves only symbols of $X_i$, and it equals $f_i(\tilde r)$, because a homomorphism sends the value of a word to the value of the word at the images ([[grp.free.von-dyck]], statement 2, for $f_i$). Since $\tilde r = e$ in $G_i$, this value is $e$. So every relator of $P$ has value $e$ under $\varphi$, and von Dyck's theorem gives a homomorphism $f \colon P \to K$ with $f(\bar x) = \varphi(x)$ for all $x \in X$. For $x \in X_i$, $f(j_i(\tilde x)) = f(\bar x) = \varphi(x) = f_i(\tilde x)$. So $f \circ j_i$ and $f_i$ agree on the elements $\tilde x$, which generate $G_i$ ([[grp.free.presentation-is-largest-model]], statement 1); hence $f \circ j_i = f_i$ ([[grp.foundations.check-on-generators]]).
+
+  *Uniqueness.* If $f' \colon P \to K$ has $f' \circ j_i = f_i$ for all $i$, then $f'(\bar x) = f'(j_i(\tilde x)) = f_i(\tilde x) = \varphi(x)$ for every $x \in X$, so $f' = f$ by the uniqueness in von Dyck's theorem. So $(P, (j_i))$ is a free product. By [[grp.free.free-product-unique]] it is isomorphic to $\ast_i\, G_i$ by the isomorphism carrying $\bar x$ to $\iota_i(\tilde x)$.
+
+  *Consequence (a).* The group $\langle X \mid \ \rangle$ is $F(X)$ modulo the trivial subgroup, and the quotient map $F(X) \to \langle X \mid \ \rangle$ is an isomorphism carrying $x$ to $\bar x$. So the theorem with $R = S = \emptyset$, together with the remark on isomorphic factors under (b) below, says that $F(X \cup Y)$, with the homomorphisms $F(X) \to F(X \cup Y)$ and $F(Y) \to F(X \cup Y)$ that are the identity on symbols, is a free product of $F(X)$ and $F(Y)$. With one-element sets $X_x = \lbrace x \rbrace$ for $x \in X$ it says that $F(X)$ is a free product of the groups $F(\lbrace x \rbrace)$, each infinite cyclic by [[grp.free.cyclic-and-abelian-presentations]], statement 2. This is the theorem for a family; no iteration over two factors at a time is used, and $X$ may be infinite.
+
+  *Consequence (b).* $C_m \cong \langle a \mid a^m \rangle$ and $\mathbb{Z} \cong \langle b \mid \ \rangle$ by [[grp.free.cyclic-and-abelian-presentations]]. If $\theta_i \colon G_i \to G_i'$ are isomorphisms and $(P, (j_i))$ is a free product of the $G_i'$, then $(P, (j_i \circ \theta_i))$ is a free product of the $G_i$: a family $f_i$ out of the $G_i$ corresponds to the family $f_i \circ \theta_i^{-1}$ out of the $G_i'$, and $f \circ j_i = f_i \circ \theta_i^{-1}$ exactly when $f \circ j_i \circ \theta_i = f_i$. So the theorem for $\langle a \mid a^m \rangle$ and $\langle b \mid b^n \rangle$ gives (b).
+
+  *Consequence (c).* Each $G_i$ has a presentation ([[grp.free.every-group-a-quotient]]). Replacing each symbol $x$ of the $i$-th presentation by the pair $(i, x)$ makes the sets of symbols pairwise disjoint without changing the groups presented. The theorem and the remark under (b) then give a free product of the family. $\blacksquare$
+source:
+  path: lessons/groups/free/11-free-products.md
+  first: 329
+  last: 350
+cited_uses:
+- atom: grp.foundations.check-on-generators
+  citation: '[[grp.free.von-dyck]], [[grp.free.presentation-is-largest-model]], [[grp.foundations.check-on-generators]],
+    [[grp.free.free-product-unique]], [[grp.free.cyclic-and-abelian-presentations]], [[grp.free.every-group-a-quotient]].'
+- atom: grp.free.cyclic-and-abelian-presentations
+  citation: '[[grp.free.von-dyck]], [[grp.free.presentation-is-largest-model]], [[grp.foundations.check-on-generators]],
+    [[grp.free.free-product-unique]], [[grp.free.cyclic-and-abelian-presentations]], [[grp.free.every-group-a-quotient]].'
+- atom: grp.free.every-group-a-quotient
+  citation: '[[grp.free.von-dyck]], [[grp.free.presentation-is-largest-model]], [[grp.foundations.check-on-generators]],
+    [[grp.free.free-product-unique]], [[grp.free.cyclic-and-abelian-presentations]], [[grp.free.every-group-a-quotient]].'
+- atom: grp.free.free-product-unique
+  citation: '[[grp.free.von-dyck]], [[grp.free.presentation-is-largest-model]], [[grp.foundations.check-on-generators]],
+    [[grp.free.free-product-unique]], [[grp.free.cyclic-and-abelian-presentations]], [[grp.free.every-group-a-quotient]].'
+- atom: grp.free.presentation-is-largest-model
+  citation: '[[grp.free.von-dyck]], [[grp.free.presentation-is-largest-model]], [[grp.foundations.check-on-generators]],
+    [[grp.free.free-product-unique]], [[grp.free.cyclic-and-abelian-presentations]], [[grp.free.every-group-a-quotient]].'
+- atom: grp.free.von-dyck
+  citation: '[[grp.free.von-dyck]], [[grp.free.presentation-is-largest-model]], [[grp.foundations.check-on-generators]],
+    [[grp.free.free-product-unique]], [[grp.free.cyclic-and-abelian-presentations]], [[grp.free.every-group-a-quotient]].'
+legacy_target: grp.free.free-product-presentation
+references:
+- grp.foundations.check-on-generators
+- grp.free.cyclic-and-abelian-presentations
+- grp.free.every-group-a-quotient
+- grp.free.free-product-unique
+- grp.free.presentation-is-largest-model
+- grp.free.von-dyck
+- tech.universal-property-uniqueness
+annotations:
+  uses_note:
+  - '[[grp.free.von-dyck]], [[grp.free.presentation-is-largest-model]], [[grp.foundations.check-on-generators]],
+    [[grp.free.free-product-unique]], [[grp.free.cyclic-and-abelian-presentations]], [[grp.free.every-group-a-quotient]].'
+  packaging:
+  - 'Direct: the universal property is verified, and uniqueness of free products does the identification
+    ([[tech.universal-property-uniqueness]]). Only one proof is given. A second would define mutually
+    inverse homomorphisms between $P$ and the group of reduced sequences on generators; it rests on the
+    same two facts (von Dyck''s theorem one way, the universal property of the free product the other
+    way), so it is the same idea in other packaging.'

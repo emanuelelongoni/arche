@@ -1,0 +1,39 @@
+id: x.tech.do-linear-algebra-over-fp.07.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* Whether some elements generate a group can be refuted in any quotient: if they generated, their images would generate the quotient. An elementary abelian quotient turns the question into one about spanning, which is a determinant.
+
+  **Answer.** False.
+
+  Let $V = F/F'F^2$ with $F = F(a, b, c)$. By [[tech.do-linear-algebra-over-fp.eg-rank-of-a-free-group]], $V \cong \mathbb{F}_2^3$, with $a, b, c$ mapping to the standard basis $e_1, e_2, e_3$; the image of a word is the vector of its exponent sums modulo $2$. The images of $ab$, $bc$, $ca$ are $e_1 + e_2$, $e_2 + e_3$, $e_1 + e_3$, whose sum is $0$. So they span a subspace of dimension at most $2$, and the subgroup they generate maps into it. Since $F$ maps onto $V$, the subgroup is not $F$.
+
+  The prime matters. The integer matrix with rows $(1,1,0)$, $(0,1,1)$, $(1,0,1)$ has determinant $2$. Modulo $3$ it is invertible, so $F/F'F^3$ shows nothing. In the abelianisation $\mathbb{Z}^3$ the images generate a subgroup of index $2$, the determinant. The subgroup $H = \langle ab, bc, ca \rangle$ of $F$ itself even has infinite index: it is free by [[grp.free.nielsen-schreier]], of rank at most $3$ since it has three generators, while a subgroup of finite index $k$ in $F$ is free of rank $2k + 1$ ([[grp.free.schreier-index-formula]]), which is $3$ only for $k = 1$, and $H \ne F$.
+source:
+  path: lessons/techniques/do-linear-algebra-over-fp.md
+  first: 360
+  last: 379
+solves: x.tech.do-linear-algebra-over-fp.07
+techniques:
+- atom: tech.abelianise
+  citation: '[[tech.do-linear-algebra-over-fp]]; [[tech.abelianise]] only in the side remark on the abelianisation
+    $\mathbb{Z}^3$.'
+- atom: tech.do-linear-algebra-over-fp
+  citation: '[[tech.do-linear-algebra-over-fp]]; [[tech.abelianise]] only in the side remark on the abelianisation
+    $\mathbb{Z}^3$.'
+references:
+- grp.free.automorphisms-onto-gln-z
+- grp.free.free-group-needs-rank-generators
+- grp.free.nielsen-schreier
+- grp.free.schreier-index-formula
+- tech.abelianise
+- tech.do-linear-algebra-over-fp
+- tech.do-linear-algebra-over-fp.eg-rank-of-a-free-group
+- x.tech.abelianise.11
+annotations:
+  technique_note:
+  - '[[tech.do-linear-algebra-over-fp]]; [[tech.abelianise]] only in the side remark on the abelianisation
+    $\mathbb{Z}^3$.'
+  related_uses:
+  - '[[grp.free.free-group-needs-rank-generators]]; [[grp.free.automorphisms-onto-gln-z]]; [[x.tech.abelianise.11]].'

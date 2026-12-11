@@ -1,0 +1,239 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.pgroups.subgroups-of-every-order",
+    "title": "Subgroups, and normal subgroups, of every order",
+    "cluster": "grp.pgroups",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.pgroups.p-group",
+        "reason": "Every statement is about a group of order p^n for a prime p."
+      },
+      {
+        "id": "grp.pgroups.centre-nontrivial",
+        "reason": "Proof A, Proof B and the proof of the central chain each begin from a non-trivial centre, of G or of a quotient of G."
+      },
+      {
+        "id": "grp.pgroups.normal-meets-centre",
+        "reason": "The proof of the theorem on normal subgroups around a normal subgroup N finds a central element of order p inside N. The solution of Exercise 10 uses it to show that a subgroup of order p^2 contains the centre."
+      },
+      {
+        "id": "grp.pgroups.normal-of-order-p-central",
+        "reason": "The proof that the chain through N can be taken central uses that a normal subgroup of order p of a p-group is central; so do the example on Proof B in C_2 x D_4, the witness with j < k for the false statement on normal subgroups inside any subgroup, and the solutions of Exercises 2, 6, 10, 13 and 14."
+      },
+      {
+        "id": "grp.cosets.centre",
+        "reason": "The centre is a subgroup, and every subgroup of it is normal in G; Proof B and the central chain use both."
+      },
+      {
+        "id": "grp.cosets.quotient-group",
+        "reason": "Every proof passes to a quotient G/Z by a normal subgroup Z and uses that its order is |G|/|Z|."
+      },
+      {
+        "id": "grp.cosets.lagrange",
+        "reason": "Orders of elements and subgroups of a p-group are powers of p; the second proof of the theorem on generators uses only this."
+      },
+      {
+        "id": "grp.foundations.order-of-power",
+        "reason": "A suitable power of a non-identity element of p-power order has order exactly p; every proof uses this to find a subgroup of order p."
+      },
+      {
+        "id": "grp.homs.correspondence",
+        "reason": "Every proof pulls a subgroup of a quotient G/Z back to G, and uses that the preimage is a subgroup containing Z, normal when the subgroup of the quotient is normal, of order multiplied by |Z|, and that inclusions are kept."
+      },
+      {
+        "id": "grp.homs.third-isomorphism",
+        "reason": "The solution of Exercise 14 maps G/N onto G/Z(G) when N lies in the centre."
+      },
+      {
+        "id": "grp.actions.cauchy",
+        "reason": "The solutions of Exercises 7 and 12 find an element of prime order in a group that need not be a p-group."
+      },
+      {
+        "id": "grp.pgroups.order-p-squared",
+        "reason": "The solutions of Exercises 11 and 15 use that groups of order p^2 are abelian."
+      },
+      {
+        "id": "grp.cosets.quotient-by-centre-cyclic",
+        "reason": "The solutions of Exercises 10 and 14 conclude that a group is abelian from a cyclic quotient by its centre."
+      },
+      {
+        "id": "grp.actions.smallest-prime-index",
+        "reason": "The solution of Exercise 10 uses that a subgroup of index p in a group of order p^3 is normal."
+      },
+      {
+        "id": "grp.actions.fixed-point-congruence",
+        "reason": "The solution of Exercise 9 counts fixed points of a p-group modulo p."
+      },
+      {
+        "id": "grp.cosets.index-two-normal",
+        "reason": "The witness for the false converse of Lagrange's theorem in A_4, and the solution of Exercise 16, use that a subgroup of index 2 is normal."
+      },
+      {
+        "id": "grp.cosets.coset",
+        "reason": "The solution of Exercise 3 uses that distinct cosets of a subgroup are disjoint and each has as many elements as the subgroup."
+      },
+      {
+        "id": "grp.foundations.subgroups-of-cyclic",
+        "reason": "The false statement on uniqueness, and the solutions of Exercises 13 and 14, use that a cyclic group of order p^n has exactly one subgroup of each order p^k."
+      },
+      {
+        "id": "grp.foundations.exponent-two-abelian",
+        "reason": "The answer to the prompt of the pair, the example on Proof B in C_2 x D_4, and the solutions of Exercises 15(a), 16(b) and 16(c) use that a group in which every element squares to the identity is abelian."
+      },
+      {
+        "id": "grp.homs.characteristic-subgroup",
+        "reason": "The false statement on characteristic subgroups, and the note after the solution of Exercise 17, use the definition of a characteristic subgroup and that a characteristic subgroup of a normal subgroup is normal."
+      },
+      {
+        "id": "grp.actions.n-factorial",
+        "reason": "The solution of Exercise 5 lets A_5 act on the cosets of a subgroup of small index and uses that the kernel of the resulting map to S_m lies in that subgroup."
+      },
+      {
+        "id": "grp.permutations.a5-simple",
+        "reason": "The solution of Exercise 5 uses that A_5 is simple, so that the kernel of its action on cosets is trivial."
+      },
+      {
+        "id": "grp.abelian.primary-decomposition",
+        "reason": "The second route in the solution of Exercise 12 splits a finite abelian group into the direct product of its Sylow subgroups."
+      }
+    ],
+    "techniques": [
+      "tech.induct-through-the-centre",
+      "tech.lift-from-a-quotient",
+      "tech.induct-on-the-order",
+      "tech.adjoin-elements-and-count-the-growth",
+      "tech.count-elements-by-order",
+      "tech.compare-the-order-with-n-factorial",
+      "tech.count-fixed-points-mod-p",
+      "tech.rule-out-cyclic-central-quotient",
+      "tech.use-the-smallest-prime-divisor",
+      "tech.build-normal-subgroups-from-classes",
+      "tech.tabulate-and-guess",
+      "tech.do-linear-algebra-over-fp",
+      "tech.argue-one-prime-at-a-time"
+    ],
+    "connections": [
+      {
+        "from": "grp.pgroups.subgroups-of-every-order",
+        "rel": "contrasts-with",
+        "to": "grp.permutations.a4-no-subgroup-of-order-6",
+        "reason": "The converse of Lagrange's theorem holds for groups of prime power order and fails for A_4 at the divisor 6; the first step of Proof A, a central element of prime order, is not available in A_4, whose centre is trivial."
+      },
+      {
+        "from": "grp.pgroups.subgroups-of-every-order",
+        "rel": "generalises",
+        "to": "grp.pgroups.abelian-subgroups-of-every-order",
+        "reason": "The lemma is the theorem for abelian groups of order p^n, where every subgroup is normal."
+      },
+      {
+        "from": "grp.pgroups.abelian-subgroups-of-every-order",
+        "rel": "specialises",
+        "to": "grp.abelian.converse-of-lagrange",
+        "reason": "A finite abelian group has a subgroup of every order dividing its order; the lemma is the case of order p^n. Exercise 12 proves the general case by the same induction."
+      },
+      {
+        "from": "grp.pgroups.normal-subgroups-around-a-normal-subgroup",
+        "rel": "generalises",
+        "to": "grp.pgroups.subgroups-of-every-order",
+        "reason": "Taking N to be the trivial subgroup, part 2 is the theorem."
+      },
+      {
+        "from": "grp.pgroups.counting-normal-subgroups",
+        "rel": "generalises",
+        "to": "grp.pgroups.subgroups-of-every-order",
+        "reason": "A number congruent to 1 modulo p is at least 1, so the congruence for the number of normal subgroups of order p^k gives at least one of each order."
+      },
+      {
+        "from": "grp.pgroups.central-chain",
+        "rel": "illuminates",
+        "to": "grp.nilpotent.p-groups-nilpotent",
+        "reason": "The chain is a central series of G, with every factor of order p, so its existence shows at once that a finite p-group is nilpotent."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/subgroups_of_every_order.py"
+      ],
+      "attack": {
+        "date": "2026-12-05",
+        "objections": 15,
+        "open": 0,
+        "note": "two rounds: round 1 read the whole lesson; round 2 the 8 units round 1 changed or found an error in, the front matter, the Techniques entry, the Connections and the Check record"
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 83,
+      "last": 91,
+      "text": "# Subgroups, and normal subgroups, of every order\n\nThroughout, $p$ is a prime and $G$ is a group of order $p^n$ with $n \\ge 0$ ([[grp.pgroups.p-group]]). By Lagrange's theorem ([[grp.cosets.lagrange]]) every subgroup of $G$, every quotient of $G$ and every element of $G$ has order a power of $p$. The dihedral group $D_4$ of order $8$ is written $D_4 = \\langle r, s \\rangle$ with $|r| = 4$, $|s| = 2$ and $s r s^{-1} = r^{-1}$; its elements are $r^i$ and $r^i s$ for $0 \\le i \\le 3$. The quaternion group is $Q_8 = \\lbrace \\pm 1, \\pm i, \\pm j, \\pm k \\rbrace$ with $i^2 = j^2 = k^2 = ijk = -1$.\n\nOne small fact is used in every proof, so it is stated once here. **If $x$ is a non-identity element of a $p$-group, of order $p^t$ with $t \\ge 1$, then $x^{p^{t-1}}$ has order exactly $p$**, by the formula for the order of a power ([[grp.foundations.order-of-power]]): its order is $p^t / \\gcd(p^t, p^{t-1}) = p$. So every non-trivial subgroup of a $p$-group contains an element of order $p$, and Cauchy's theorem is not needed for that.\n\n## Two cases first"
+    },
+    {
+      "first": 122,
+      "last": 123,
+      "text": "## Statements"
+    },
+    {
+      "first": 156,
+      "last": 157,
+      "text": "## Proofs"
+    },
+    {
+      "first": 270,
+      "last": 271,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 357,
+      "last": 358,
+      "text": "## Exercises"
+    },
+    {
+      "first": 754,
+      "last": 824,
+      "text": "## Techniques in this lesson\n\n**[[tech.induct-through-the-centre]]: divide by a central subgroup of order $p$ and induct.** Used in Proof A of the theorem, in the proof of part 1 of the theorem on normal subgroups around $N$ (with the central subgroup chosen inside $N$), in Exercise 8 (Proof A's steps, put in order) and in Exercise 14 (where the central subgroup is the unique normal subgroup of order $p$). The proof of the central chain is the same move made from the bottom upwards. Where else: [[grp.pgroups.normalisers-grow.proof-centre-induction]], [[grp.pgroups.maximal-subgroups.proof-centre-inside-or-outside]], [[grp.nilpotent.p-groups-nilpotent]].\n\n**[[tech.lift-from-a-quotient]]: solve the problem in $G/N$ and take the preimage.** Used in every proof of this lesson: in the lemma and Proof A (quotient by a subgroup of order $p$), in Proof B (quotient by the centre), in the central chain (quotient by the last term built), in part 2 of the theorem on $N$ (quotient by $N$), and in Exercises 12 and 16. Where else: [[grp.homs.correspondence]], [[grp.sylow.existence]], [[grp.pgroups.maximal-subgroups]].\n\n**[[tech.induct-on-the-order]]: strong induction on the order, through a subgroup or a quotient.** Used in Proof B, where the exponent drops by $c$ (with $|Z(G)| = p^c$) and not by one, and in Exercise 12, where the prime changes from step to step. (The proof of the lemma, like Proof A, is plain induction on the exponent and is not counted here; its move is [[tech.lift-from-a-quotient]].) Where else: [[grp.actions.cauchy]], [[grp.abelian.finite-structure]], [[grp.sylow.existence]].\n\n**[[tech.adjoin-elements-and-count-the-growth]] (proposed): add generators one at a time, each outside the subgroup so far.** Each addition multiplies the order by at least a prime, which bounds the number of generators. Used in Proof B of the corollary and in Exercise 15(a), where starting from an element of large order, or from two elements that do not commute, saves a generator. Where else: no other place in the library is known to the writer yet; the move would also bound the number of generators of any finite group by the number of prime factors of its order.\n\n**[[tech.count-elements-by-order]]: count subgroups through the elements they contain.** Used in Exercises 1, 6, 10 and 13: a subgroup of order $p$ holds $p - 1$ elements of order $p$, and distinct ones share none. Where else: [[grp.pgroups.order-p-squared-classification.proof-distinct-by-elements-of-order-p]], [[grp.pgroups.counting-elements-of-order-p]].\n\n**[[tech.compare-the-order-with-n-factorial]].** Used in Exercise 5, to rule out subgroups of index $2$, $3$ and $4$ in $A_5$. Where else: [[grp.actions.n-factorial]], [[grp.sylow.simple-of-order-60]].\n\n**[[tech.count-fixed-points-mod-p]].** Used in Exercise 9: a $p$-group acting by conjugation on a set of $p$ elements with one fixed point fixes all of them. Where else: [[grp.pgroups.centre-nontrivial.proof-fixed-points-of-conjugation]], [[grp.pgroups.normalisers-grow.proof-fixed-cosets]].\n\n**[[tech.rule-out-cyclic-central-quotient]].** Used in Exercise 10, to show the centre of a non-abelian group of order $p^3$ has order $p$, and in Exercise 14, to show that $G$ is abelian once $G/N$ is cyclic with $N$ central. Where else: [[grp.pgroups.order-p-squared.proof-quotient-by-centre-cyclic]], [[grp.pgroups.order-p-cubed]].\n\n**[[tech.use-the-smallest-prime-divisor]].** Used in Exercise 10: a subgroup of index $p$ in a group of order $p^3$ is normal. Where else: [[grp.actions.smallest-prime-index]], [[grp.cosets.index-two-normal]].\n\n**[[tech.build-normal-subgroups-from-classes]].** Used in Exercise 11: a normal subgroup of $D_8$ containing $s$ contains the whole class of $s$, of size $4$, and so has order at least $8$. Where else: [[grp.permutations.a4-no-subgroup-of-order-6]], [[grp.permutations.normal-subgroups-of-sn]].\n\n**[[tech.argue-one-prime-at-a-time]].** Used in the second route of Exercise 12, which splits a finite abelian group into its Sylow subgroups and applies the lemma to each. Where else: [[grp.abelian.primary-decomposition]], [[grp.nilpotent.finite-characterisation]].\n\n**[[tech.tabulate-and-guess]].** Used in Exercise 13. Where else: [[grp.pgroups.counting-subgroups]], [[grp.classification.order-up-to-15]].\n\n**[[tech.do-linear-algebra-over-fp]].** Used in Exercise 15(b), where a subgroup generated by $m$ vectors has at most $p^m$ elements, and in Exercise 16(c), where the subgroups of index $2$ are the planes of a $3$-dimensional space over $\\mathbb{F}_2$. Where else: [[grp.pgroups.elementary-abelian]], [[grp.pgroups.burnside-basis]].\n\nExercises 2, 3, 4, 7 and 17 use none of these techniques; each says so in its solution, with what it uses in their place.\n\n## Connections\n\n- **What the results use.** Above all, that a non-trivial $p$-group has a non-trivial centre ([[grp.pgroups.centre-nontrivial]]): it is the first step of Proof A, of Proof B and of the central chain. The theorem on normal subgroups around $N$ also uses that a non-trivial normal subgroup meets the centre ([[grp.pgroups.normal-meets-centre]]), and its chain is central because a normal subgroup of order $p$ is central ([[grp.pgroups.normal-of-order-p-central]]). Every proof pulls back along a quotient by the correspondence theorem ([[grp.homs.correspondence]]).\n- **What uses them.** The fact that a subgroup of a $p$-group can be enlarged inside its normaliser ([[grp.pgroups.subgroups-subnormal]]) and the counting theorems ([[grp.pgroups.counting-subgroups]]) take subgroups of every order as known. With the existence of Sylow subgroups ([[grp.sylow.existence]]) the theorem gives every finite group a subgroup of every prime power order dividing its order (see the solution of Exercise 4(c)).\n- **What they generalise and specialise.** The theorem generalises the lemma on abelian $p$-groups, which is the prime power case of the converse of Lagrange's theorem for abelian groups ([[grp.abelian.converse-of-lagrange]], Exercise 12). The theorem on normal subgroups around $N$ generalises the main theorem (take $N$ trivial). The central chain is a central series with every factor of order $p$, so it shows directly that finite $p$-groups are nilpotent ([[grp.nilpotent.p-groups-nilpotent]]). The congruence for the number of normal subgroups of each order ([[grp.pgroups.counting-normal-subgroups]]) is a stronger statement than the main theorem.\n- **What they contrast with.** For groups whose order has two prime factors, a subgroup of every order may fail to exist ($A_4$, [[grp.permutations.a4-no-subgroup-of-order-6]]) or exist without the normal ones ($S_4$, [[grp.pgroups.eg-s4-has-every-order]]).\n- **What they are easily confused with.** \"Some normal subgroup of each order\" is not \"every subgroup is normal\", not \"exactly one of each order\", not \"a characteristic subgroup of each order\", and not \"a normal subgroup inside any given subgroup\". Each is a false statement above with a witness. A chain in which each term is normal in the next is not a chain of normal subgroups of $G$ ([[grp.pgroups.eg-chain-not-normal-in-d4]]).\n- No connection was looked for outside group theory.\n\n## Check record\n\n**Attack, round 1 (2026-12-04).** A second agent, given only the text, re-derived every proof and solution and examined all 39 units, which are now marked `attacked`. Its own brute-force script confirmed every concrete count (Exercises 1, 2, 5, 6, 10, 11, 13, 16, the examples, the pair and the witnesses of the false statements), and it found no false step in any proof. It raised ten objections, about side remarks, explanations, notation and well-posedness; none is open and no unit is disputed.\n\n1. `x.grp.pgroups.subgroups-of-every-order.05` (error, small): the \"Where else\" claim that a simple group of order $n > 2$ has no subgroup of index $m$ with $n > m!$ is false for $m = 1$. Fixed: the claim now requires $m > 1$, and says why $m = 1$ is excluded.\n2. `grp.pgroups.false-unique-subgroup-of-each-order` (unclear): \"where the argument fails\" placed the varying choice in the centre, but $Z(D_4)$ has one subgroup of order $2$. Fixed: Proof A chooses at every level; in $D_4$ the choice that varies is made in $D_4 / Z(D_4) \\cong V_4$. The script now asserts that the three normal subgroups of order $4$ are the preimages of the three subgroups of order $2$ of that quotient.\n3. `grp.pgroups.false-characteristic-subgroup-of-every-order` (unclear): the same defect for $Q_8$, whose central choice is forced, and the reason given for normality covered only the first level. Fixed: the level of the moving choice is named for $V_4$ and for $Q_8$, and the reason normality survives at every level (conjugation by $g$ acts on $G/Z$ as conjugation by $gZ$) is given. The script asserts the forced choice in $Q_8$ and the cycle on $\\langle i \\rangle, \\langle j \\rangle, \\langle k \\rangle$.\n4. `x.grp.pgroups.subgroups-of-every-order.06` (nit): $r$ was both the rotation and the exponent. Fixed: the exponent is now $d$.\n5. `x.grp.pgroups.subgroups-of-every-order.03` (unclear): a rule-marked fill-step whose gap could also be filled by quoting the order clause of the correspondence theorem. Fixed: the statement now asks for the count from the cosets of $Z$ and forbids quoting that clause.\n6. `grp.pgroups.pair-d4-q8-and-a4` (nit): the answer said the chains start at the centre, and did not name the quotient of order $4$. Fixed: the chains start at the trivial subgroup with the centre as first non-trivial term, and the quotient is named $V_4$, with the reason; the script asserts both.\n7. `x.grp.pgroups.subgroups-of-every-order.13` (nit): part (b) presumed the list of groups of order $27$. Fixed: the five groups are named in the statement.\n8. Front matter `assumes` (nit): several exercise and false-statement citations were missing, and Exercise 4(c), at level 1, rested on Sylow's theorem, which belongs to a later cluster. Fixed: the missing entries are added, and 4(c) now asks about a group of order $48$ that has a subgroup of order $16$, so that no Sylow theorem is needed; the general statement through [[grp.sylow.existence]] moved to its \"Where else\". The script checks an instance in $S_4 \\times C_2$.\n9. Check record (nit): the front matter and this section disagreed. Fixed: both record this round.\n10. Techniques section, [[tech.induct-on-the-order]] (nit): the lemma's proof is plain induction on the exponent, not strong induction on the order. Fixed: the lemma is no longer listed under that technique; a note says its move is [[tech.lift-from-a-quotient]].\n\n**Attack, round 2 (2026-12-05).** A second agent, given only the text, re-examined the 8 units that round 1 changed or found an error in (`grp.pgroups.pair-d4-q8-and-a4`, `grp.pgroups.false-unique-subgroup-of-each-order`, `grp.pgroups.false-characteristic-subgroup-of-every-order` and Exercises 3, 4, 5, 6 and 13), together with the entry for [[tech.induct-on-the-order]] in the Techniques section, the front matter (`assumes` and `checks.attack`), the Connections bullet \"What uses them\" and this Check record. Its own script (76 assertions) confirmed the pair, the preimages in $D_4$, the automorphism groups of $V_4$ and $Q_8$ and the absence of the characteristic subgroups, and the answers to Exercises 4, 5, 6 and 13; by hand it re-derived Exercises 3, 4(c) and 5, the \"where the argument fails\" paragraphs, the Techniques note and the unit count. It found no error and no gap, and judged that each round-1 fix answers its objection. It raised five objections; none is open and no unit is disputed.\n\n11. `grp.pgroups.pair-d4-q8-and-a4` (nit): the answer called $D_4 / \\langle r^2 \\rangle$ the Klein four-group \"since a group of order $4$ with no element of order $4$ is not cyclic\", which shows only that it is not cyclic. Fixed: the answer now argues from exponent $2$: the quotient is abelian by [[grp.foundations.exponent-two-abelian]], so two distinct non-identity elements $a, b$ give the four distinct elements $e, a, b, ab$, each squaring to the identity, which is $V_4$. The script now also asserts that every commutator of $D_4$ lies in $\\langle r^2 \\rangle$ and that there are four cosets. The same citation was added where the same step recurs, in [[grp.pgroups.eg-proof-b-in-c2-x-d4]] and in Exercise 16(b).\n12. `x.grp.pgroups.subgroups-of-every-order.03` (nit): \"Where else\" named the clause \"orders multiplied by $|N|$\", but in this exercise $N$ is the preimage being counted, and the multiplier is the order of the subgroup divided by, $|Z|$. Fixed: the clause is now described as multiplying by the order of the subgroup divided by (here $|Z|$).\n13. Check record, Script paragraph (nit): Exercise 6 still gave the formula as $2^r - 1$ after round 1 renamed the exponent $d$. Fixed: $2^d - 1$, here and in a comment of the script.\n14. `x.grp.pgroups.subgroups-of-every-order.04` and this Check record (unclear): the Script paragraph counted the instance of (c) in $S_4 \\times C_2$ among the assertions that earn `script`, while instance checks do not; and (b) is not checked at all. Answered and fixed: the concrete claims of Exercise 4 are its three witnesses, for (a), (d) and (e); (b) and (c) are general statements proved from the theorem, which no finite check could establish. The script now asserts the three witnesses in the block for Exercise 4 (three normal subgroups of order $2$ in $V_4$; no subgroup of order $6$ in $A_4$; one normal subgroup of each order in $C_6$), and prints the $S_4 \\times C_2$ check as an instance; the Script paragraph says the mark rests on the witnesses, and the instance moved to the paragraph on instances.\n15. Front matter `assumes` (nit): the reason for [[grp.foundations.exponent-two-abelian]] omitted Exercise 16(b), and the reason for [[grp.pgroups.normal-of-order-p-central]] omitted [[grp.pgroups.eg-proof-b-in-c2-x-d4]] and [[grp.pgroups.false-normal-subgroup-inside-any-subgroup]], both of which cite it. Fixed: both reasons are completed, the first also naming the pair and the example on $C_2 \\times D_4$ after objection 11.\n\n**Script.** `checks/subgroups_of_every_order.py` builds every group it uses from an explicit multiplication (permutations, matrices over $\\mathbb{F}_p$, quaternion units, semidirect products), checks closure and the identity and inverses for each, checks associativity for each group of order at most $64$ (the groups of order $125$ are checked only for closure, identity and inverses), and finds subgroups by adjoining one element at a time. It asserts:\n\n- the pair: the chains in $D_4$ and $Q_8$ are central chains of normal subgroups whose first non-trivial term is the centre; that $D_4 / \\langle r^2 \\rangle$ has four cosets, that every square of $D_4$ and every commutator of two elements of $D_4$ lies in $\\langle r^2 \\rangle$, so that the quotient is abelian with every element squaring to the identity; the normal subgroups of $D_4$ of orders $2$ and $4$; that every subgroup of $Q_8$ is normal; the centre, the normal subgroups and the subgroup orders of $A_4$;\n- the examples: the chains in $D_8$, the Heisenberg group of order $27$ and the unitriangular group $U$ of order $64$ (each term normal, the orders, the commutator condition, the centres, and that the entries used define homomorphisms); in $C_2 \\times D_4$ the centre, the normal subgroups by order ($1, 3, 7, 7, 1$), the ones inside and above the centre, and the two named subgroups; the subgroup orders and normal subgroups of $S_4$ and the listed subgroups; the chain in $D_4$ through $\\langle s \\rangle$;\n- the witnesses of all five false statements, including the subgroup $\\langle s \\rangle \\times \\langle s \\rangle$ of $D_4 \\times D_4$ and, by finding all automorphisms, that no subgroup of order $2$ of $V_4$ and no subgroup of order $4$ of $Q_8$ is characteristic; and the levels at which the choices are made: that the normal subgroups of order $4$ of $D_4$ are the preimages of the subgroups of order $2$ of $D_4 / Z(D_4)$, that $Q_8$ has one element of order $2$, and that the automorphism $i \\mapsto j \\mapsto k$ permutes $\\langle i \\rangle, \\langle j \\rangle, \\langle k \\rangle$ in one cycle;\n- the answers to Exercises 1, 2 (also for $p = 5$), 4 (the witnesses $V_4$, $A_4$ and $C_6$ for the false parts (a), (d) and (e), which are its only concrete claims: (b) and (c) are general statements, proved from the theorem in the solution), 5 (by listing all subgroups of the five groups), 6 (for nine groups of order $16$, together with the formula $2^d - 1$), 7, 11 (the witness in $D_8$, and the claim for all five groups of order $8$), 13 (the table, the groups of order $27$, and nine groups of order $16$), 16 and 17.\n\nIt also checks instances only, which do not earn the mark `script`: the lemma on abelian groups for five groups; Exercise 4(c) for a subgroup of order $16$ of $S_4 \\times C_2$ and a subgroup of order $8$ inside it; Exercise 8 (the witnesses against lines F and G, not the order of the lines); Exercise 10 for $D_4$, $Q_8$ and the two non-abelian groups of order $27$ and of order $125$; Exercise 14 for all groups of order $8$, two of order $9$, three of order $27$ and nine of order $16$; and Exercise 15 by computing the least number of generators of seven groups. The general statements and proofs are not checked by the script; the units marked `attacked` without `script` have been checked by the attacker's re-derivation only."
+    }
+  ],
+  "units": [
+    "grp.pgroups.pair-d4-q8-and-a4",
+    "grp.pgroups.abelian-subgroups-of-every-order",
+    "grp.pgroups.subgroups-of-every-order",
+    "grp.pgroups.central-chain",
+    "grp.pgroups.normal-subgroups-around-a-normal-subgroup",
+    "grp.pgroups.quotients-of-every-order",
+    "grp.pgroups.abelian-subgroups-of-every-order.proof-quotient-by-an-element-of-order-p",
+    "grp.pgroups.subgroups-of-every-order.proof-quotient-by-central-element",
+    "grp.pgroups.subgroups-of-every-order.proof-through-the-whole-centre",
+    "grp.pgroups.central-chain.proof-iterate-the-centre-of-the-quotient",
+    "grp.pgroups.normal-subgroups-around-a-normal-subgroup.proof-central-element-inside-n",
+    "grp.pgroups.quotients-of-every-order.proof-along-the-central-chain",
+    "grp.pgroups.quotients-of-every-order.proof-adjoin-outside-elements",
+    "grp.pgroups.eg-chains-in-three-groups",
+    "grp.pgroups.eg-proof-b-in-c2-x-d4",
+    "grp.pgroups.eg-s4-has-every-order",
+    "grp.pgroups.eg-chain-not-normal-in-d4",
+    "grp.pgroups.false-every-subgroup-normal",
+    "grp.pgroups.false-converse-of-lagrange",
+    "grp.pgroups.false-unique-subgroup-of-each-order",
+    "grp.pgroups.false-normal-subgroup-inside-any-subgroup",
+    "grp.pgroups.false-characteristic-subgroup-of-every-order",
+    "x.grp.pgroups.subgroups-of-every-order.01",
+    "x.grp.pgroups.subgroups-of-every-order.02",
+    "x.grp.pgroups.subgroups-of-every-order.03",
+    "x.grp.pgroups.subgroups-of-every-order.04",
+    "x.grp.pgroups.subgroups-of-every-order.05",
+    "x.grp.pgroups.subgroups-of-every-order.06",
+    "x.grp.pgroups.subgroups-of-every-order.07",
+    "x.grp.pgroups.subgroups-of-every-order.08",
+    "x.grp.pgroups.subgroups-of-every-order.09",
+    "x.grp.pgroups.subgroups-of-every-order.10",
+    "x.grp.pgroups.subgroups-of-every-order.11",
+    "x.grp.pgroups.subgroups-of-every-order.12",
+    "x.grp.pgroups.subgroups-of-every-order.13",
+    "x.grp.pgroups.subgroups-of-every-order.14",
+    "x.grp.pgroups.subgroups-of-every-order.15",
+    "x.grp.pgroups.subgroups-of-every-order.16",
+    "x.grp.pgroups.subgroups-of-every-order.17"
+  ]
+}

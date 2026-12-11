@@ -1,0 +1,31 @@
+id: grp.pgroups.modular-group-properties.proof-sum-a-geometric-series
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof B of part 2: sum a geometric series in the exponent.**
+
+  *Idea.* The power formula of the normal-form theorem holds for every action $x \mapsto x^r$; for $r = 1 + p^{n-2}$ the series $1 + \rho + \cdots + \rho^{p-1}$ can be summed.
+
+  Let $N = p^{n-1}$, $r = 1 + p^{n-2}$ and $\rho = r^b$. By the binomial theorem $\rho = (1 + p^{n-2})^b \equiv 1 + b\,p^{n-2} \pmod N$, since $2(n-2) \ge n - 1$; for the same reason $\rho^i \equiv 1 + ib\,p^{n-2} \pmod N$. So
+
+  $$1 + \rho + \cdots + \rho^{p-1} \equiv p + b\,p^{n-2}\,(0 + 1 + \cdots + (p-1)) = p + b\,p^{n-2} \cdot \frac{p(p-1)}{2} \pmod N .$$
+
+  If $p$ is odd, $(p-1)/2$ is an integer and $p^{n-2} \cdot p = N$, so the sum is $\equiv p$. If $p = 2$ the sum is $2 + b\,2^{n-2}$. By part 5 of [[grp.pgroups.cyclic-index-p-normal-form]], with $j = p$ and $y^{bp} = e$,
+
+  $$(x^a y^b)^p = x^{a(1 + \rho + \cdots + \rho^{p-1})} = \begin{cases} x^{ap} & p \text{ odd}, \\ x^{2a + ab\,2^{n-2}} & p = 2 . \end{cases} \qquad \blacksquare$$
+source:
+  path: lessons/groups/pgroups/11-cyclic-maximal-subgroup.md
+  first: 406
+  last: 423
+cited_uses:
+- atom: grp.pgroups.cyclic-index-p-normal-form
+  citation: '[[grp.pgroups.cyclic-index-p-normal-form]] (part 5).'
+legacy_target: grp.pgroups.modular-group-properties
+references:
+- grp.pgroups.cyclic-index-p-normal-form
+annotations:
+  uses_note:
+  - '[[grp.pgroups.cyclic-index-p-normal-form]] (part 5).'
+  packaging:
+  - Direct.

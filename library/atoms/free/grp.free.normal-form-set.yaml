@@ -1,0 +1,21 @@
+id: grp.free.normal-form-set
+kind: definition
+cluster: free
+status: draft
+body: |-
+  **Definition (normal forms for a set of relations).** Let $S$ be a set of symbols and $R$ a set of relations in $S$. A *move* on a word is one of:
+
+  - (a) insert or delete a factor $s\, s^{-1}$ or $s^{-1} s$, for some $s \in S$, anywhere in the word;
+  - (b) replace a factor $u$ by $v$, or a factor $v$ by $u$, where $u = v$ is a relation of $R$ (a relation $w$ means $w = \epsilon$, so $w$ may be inserted or deleted).
+
+  A set $W$ of words is a *set of normal forms for $(S, R)$* if every word in $S$ can be turned into some member of $W$ by finitely many moves.
+
+  If a chain of moves turns $u$ into $v$, the relation $u = v$ is *derived* from $R$. A derived relation may be used as a move, since a chain of moves on a factor is a chain of moves on the whole word, and moves can be run backwards. The usual steps of algebra in a group are chains of moves: from $xy = xz$ one gets $y = z$ by $y \to x^{-1} x y \to x^{-1} x z \to z$, and substituting, inverting and multiplying both sides by a word are handled in the same way. So relations obtained from $R$ by ordinary algebra may be used as moves.
+
+  The definition asks only that every word reaches $W$. It does not ask that it reach only one member, nor that different members have different values in some group; "normal form" is earned when a model shows that, as in [[grp.free.model-gives-lower-bound]].
+source:
+  path: lessons/groups/free/01-words-and-relations.md
+  first: 173
+  last: 184
+references:
+- grp.free.model-gives-lower-bound

@@ -1,0 +1,59 @@
+id: x.grp.series.mixed-sheet.11.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  (a) Conjugation by $g$ is an automorphism $\gamma$ of $G$. It maps $G$ to $G$, $1$ to $1$, and if $G_{i+1} \trianglelefteq G_i$ with simple quotient then $\gamma(G_{i+1}) \trianglelefteq \gamma(G_i)$ with quotient isomorphic to $G_i/G_{i+1}$. So $g \cdot \sigma \in \mathcal{C}$; and $e \cdot \sigma = \sigma$, $g \cdot (h \cdot \sigma) = (gh) \cdot \sigma$ because conjugation by $gh$ is conjugation by $h$ followed by conjugation by $g$. An element $g$ fixes $\sigma$ exactly when $g G_i g^{-1} = G_i$ for every $i$, that is, $g \in N_G(G_i)$ for every $i$. So $\sigma$ is a fixed point exactly when every $G_i$ is normal in $G$. A composition series with all terms normal is a chief series (nothing can be inserted, as its factors are simple), and a composition series that is a chief series has all terms normal.
+
+  (b) A group of order $p^n$ acting on a finite set $X$ has $|X|$ congruent modulo $p$ to the number of fixed points ([[grp.actions.fixed-point-congruence]]). By (a) the fixed points on $\mathcal{C}$ are the chief series that are composition series; in a $p$-group every chief series is a composition series ([[x.grp.series.chief-series.07]]). So $c(G)$ is congruent to the number of chief series.
+
+  For $c(G) \equiv 1$ use induction on $n$; $c(1) = 1$. Let $n \ge 1$. By the recursion, $c(G)$ is the sum of $c(M)$ over the maximal normal subgroups $M$ of $G$ ([[grp.series.counting-composition-series]]). A maximal normal subgroup $M$ has a simple quotient of $p$-power order, so of order $p$, and is therefore a maximal subgroup; conversely every maximal subgroup of $G$ is normal ([[grp.pgroups.maximal-subgroups]]). So the sum runs over the maximal subgroups, whose number is congruent to $1$ modulo $p$ ([[grp.pgroups.maximal-subgroup-count]]), and each term is congruent to $1$ by the induction hypothesis. Hence $c(G) \equiv 1$.
+
+  (c) *$S_4$.* The composition series are $S_4 > A_4 > V_4 > \langle v \rangle > 1$ for the three elements $v \ne e$ of $V_4$. These are conjugate in $S_4$, so there is one orbit of size $3$; the stabiliser of a series is the centraliser of $v$, of order $8$. There is no fixed point, in agreement with (a): the chief series of $S_4$ is not a composition series.
+
+  *$D_4$.* The seven composition series pass through one of the three subgroups of order $4$. Through $\langle r \rangle$: one series, fixed. Through $\langle r^2, s \rangle$: three, ending in $\langle r^2 \rangle$, $\langle s \rangle$ or $\langle r^2 s \rangle$; the first is fixed and the other two are exchanged by $r$, since $r s r^{-1} = r^2 s$. Through $\langle r^2, rs \rangle$: likewise. So the orbits have sizes $1, 1, 1, 2, 2$, and the three fixed points are the three chief series of $D_4$; $7 \equiv 3 \equiv 1$ modulo $2$.
+
+  For $D_4 \times C_2$ the two numbers are $75$ and $27$.
+source:
+  path: lessons/groups/series/14-mixed-sheet.md
+  first: 717
+  last: 744
+solves: x.grp.series.mixed-sheet.11
+techniques:
+- atom: tech.act-by-conjugation-on-subgroups
+  citation: '[[tech.act-by-conjugation-on-subgroups]], here on chains of subgroups; [[tech.interpret-the-fixed-points]]:
+    they are the chief series; [[tech.count-fixed-points-mod-p]]; [[tech.induct-on-the-order]] for the
+    second congruence.'
+- atom: tech.count-fixed-points-mod-p
+  citation: '[[tech.act-by-conjugation-on-subgroups]], here on chains of subgroups; [[tech.interpret-the-fixed-points]]:
+    they are the chief series; [[tech.count-fixed-points-mod-p]]; [[tech.induct-on-the-order]] for the
+    second congruence.'
+- atom: tech.induct-on-the-order
+  citation: '[[tech.act-by-conjugation-on-subgroups]], here on chains of subgroups; [[tech.interpret-the-fixed-points]]:
+    they are the chief series; [[tech.count-fixed-points-mod-p]]; [[tech.induct-on-the-order]] for the
+    second congruence.'
+- atom: tech.interpret-the-fixed-points
+  citation: '[[tech.act-by-conjugation-on-subgroups]], here on chains of subgroups; [[tech.interpret-the-fixed-points]]:
+    they are the chief series; [[tech.count-fixed-points-mod-p]]; [[tech.induct-on-the-order]] for the
+    second congruence.'
+references:
+- grp.actions.fixed-point-congruence
+- grp.pgroups.maximal-subgroup-count
+- grp.pgroups.maximal-subgroups
+- grp.series.counting-composition-series
+- tech.act-by-conjugation-on-subgroups
+- tech.count-fixed-points-mod-p
+- tech.induct-on-the-order
+- tech.interpret-the-fixed-points
+- x.grp.series.chief-series.07
+- x.grp.series.chief-series.10
+- x.grp.series.composition-series.11
+annotations:
+  technique_note:
+  - '[[tech.act-by-conjugation-on-subgroups]], here on chains of subgroups; [[tech.interpret-the-fixed-points]]:
+    they are the chief series; [[tech.count-fixed-points-mod-p]]; [[tech.induct-on-the-order]] for the
+    second congruence.'
+  related_uses:
+  - '[[grp.pgroups.maximal-subgroup-count]] is the same congruence for one step; [[x.grp.series.composition-series.11]]
+    and [[x.grp.series.chief-series.10]] count the series of $C_p \times C_p$ and of $D_4 \times C_2$
+    directly; [[grp.series.counting-composition-series]].'

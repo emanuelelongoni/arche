@@ -1,0 +1,39 @@
+id: grp.actions.pair-triangle-colourings-and-square-conjugation
+kind: comparison
+cluster: actions
+status: draft
+body: |-
+  **Two actions of groups of prime power order.**
+
+  *Case 1: turning the colourings of a triangle.* Colour each corner of an equilateral triangle black or white. There are $2^3 = 8$ colourings. The group $C_3$ of rotations through multiples of a third of a turn acts on them: a rotation carries a colouring to the colouring it produces when the triangle is turned. Sort the colourings by the number of black corners:
+
+  | Black corners | Colourings | Orbit sizes |
+  |---|---|---|
+  | $0$ | $1$ | $1$ |
+  | $1$ | $3$ | $3$ |
+  | $2$ | $3$ | $3$ |
+  | $3$ | $1$ | $1$ |
+
+  A rotation keeps the number of black corners, and a third of a turn moves a single black corner to each of the three positions in turn, so the three colourings with one black corner form one orbit; likewise for one white corner. So $8 = 1 + 3 + 3 + 1$, and exactly $2$ colourings, all black and all white, are fixed by every rotation.
+
+  *Case 2: the symmetries of a square, conjugating one another.* Let $D_4 = \lbrace e, r, r^2, r^3, s, rs, r^2 s, r^3 s \rbrace$, with $r$ a quarter turn and $s$ a reflection, so that $s r s^{-1} = r^{-1}$. Let $D_4$ act on itself by conjugation, $g \cdot x = g x g^{-1}$. The orbits are the conjugacy classes:
+
+  $$\lbrace e \rbrace, \quad \lbrace r^2 \rbrace, \quad \lbrace r, r^3 \rbrace, \quad \lbrace s, r^2 s \rbrace, \quad \lbrace rs, r^3 s \rbrace .$$
+
+  For instance $r s r^{-1} = r (s r^{-1} s^{-1}) s = r \cdot r \cdot s = r^2 s$. So $8 = 1 + 1 + 2 + 2 + 2$, and exactly $2$ elements, $e$ and $r^2$, are fixed by every conjugation: they form the centre.
+
+  **Prompt.** In each case write down the order of the group, the number of points, the sizes of the orbits and the number of fixed points. What do the orbit sizes have in common with the order of the group? What does that force on the number of points minus the number of fixed points?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  In Case 1 the group has order $3$, there are $8$ points, the orbits have sizes $1, 1, 3, 3$ and $2$ points are fixed: $8 - 2 = 6$ is a multiple of $3$. In Case 2 the group has order $8 = 2^3$, there are $8$ points, the orbits have sizes $1, 1, 2, 2, 2$ and $2$ points are fixed: $8 - 2 = 6$ is a multiple of $2$.
+
+  In both, every orbit has size a power of the prime: an orbit size divides the order of the group, and the only divisors of $p^n$ are $1, p, \dots, p^n$. So an orbit is either a single fixed point or has size divisible by $p$. Taking away the fixed points leaves a sum of multiples of $p$: the number of fixed points is congruent to the number of points modulo $p$. Neither case says which points are fixed, or how many beyond their residue modulo $p$; the count fixes only the residue.
+
+  </details>
+source:
+  path: lessons/groups/actions/08-fixed-point-congruence.md
+  first: 90
+  last: 120
+references: []

@@ -1,0 +1,36 @@
+id: grp.abelian.order-p-squared.proof-two-subgroups-of-order-p
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **Proof A of the theorem on order $p^2$: two subgroups of order $p$.**
+
+  *Idea.* Split by the largest order of an element. If it is $p^2$ the group is cyclic. If it is $p$, any two different subgroups of order $p$ meet only in $e$ and together fill the group.
+
+  By [[grp.cosets.lagrange]] every element of $A$ other than $e$ has order $p$ or $p^2$. If some element has order $p^2$, it generates $A$, and $A$ is cyclic.
+
+  Otherwise every element other than $e$ has order $p$. Take $u \ne e$; then $\langle u \rangle$ has order $p < p^2$, so there is $v \in A$ outside $\langle u \rangle$. The subgroup $\langle u \rangle \cap \langle v \rangle$ of $\langle v \rangle$ has order $1$ or $p$, by [[grp.cosets.lagrange]]; if it had order $p$ it would be $\langle v \rangle$, and $v$ would lie in $\langle u \rangle$. So $\langle u \rangle \cap \langle v \rangle = \lbrace e \rbrace$, the products $u^i v^j$ with $0 \le i, j < p$ are $p^2$ distinct elements, and $\langle u \rangle \langle v \rangle = A$. By [[grp.products.internal-direct-product]], $A = \langle u \rangle \times \langle v \rangle \cong C_p \times C_p$.
+
+  *Not both.* $C_{p^2}$ has an element of order $p^2$; in $C_p \times C_p$ every element $(a, b)$ satisfies $(a, b)^p = (a^p, b^p) = (e, e)$, so no element has order $p^2$. $\blacksquare$
+
+  The proof shows a little more: when $A$ is not cyclic, $A = \langle u \rangle \times \langle v \rangle$ for *every* $u \ne e$ and *every* $v \notin \langle u \rangle$.
+source:
+  path: lessons/groups/abelian/05-p-groups.md
+  first: 341
+  last: 356
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.cosets.lagrange]], [[grp.products.internal-direct-product]].'
+- atom: grp.products.internal-direct-product
+  citation: '[[grp.cosets.lagrange]], [[grp.products.internal-direct-product]].'
+legacy_target: grp.abelian.order-p-squared
+references:
+- grp.cosets.lagrange
+- grp.products.internal-direct-product
+- tech.split-cases-by-largest-element-order
+annotations:
+  uses_note:
+  - '[[grp.cosets.lagrange]], [[grp.products.internal-direct-product]].'
+  packaging:
+  - Two cases, by the largest order of an element ([[tech.split-cases-by-largest-element-order]]); direct
+    in each.

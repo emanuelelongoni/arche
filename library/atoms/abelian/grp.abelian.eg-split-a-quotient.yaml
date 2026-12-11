@@ -1,0 +1,20 @@
+id: grp.abelian.eg-split-a-quotient
+kind: example
+cluster: abelian
+status: draft
+body: |-
+  **Example (splitting a group given as a quotient).** Let $B = C_8 \times C_4 = \langle x \rangle \times \langle y \rangle$ with $|x| = 8$, $|y| = 4$, let $N = \langle x^4 y^2 \rangle = \lbrace e, x^4 y^2 \rbrace$, and let $Q = B / N$, of order $16$. Write $\bar g = gN$.
+
+  - $\bar x$ has order $8$: $x^k \in N$ exactly when $x^k = e$, since the only other element of $N$ involves $y$. Every element of $B$ satisfies $g^8 = e$, so $8$ is the largest order in $Q$.
+  - $\bar y$ has order $4$: $y^k \in N$ exactly when $y^k = e$. And $\bar y^2 = \bar x^4$, because $y^2 x^{-4} = x^4 y^2 \in N$. So $\bar y \notin \langle \bar x \rangle$ (a power $\bar x^k$ is $x^k N$, and $y x^{-k} \notin N$), but $\bar y^2 \in \langle \bar x \rangle$: the coset of $\bar y$ in $Q / \langle \bar x \rangle$ has order $2$.
+
+  Part 1 of the lemma finds the root: $\bar y^2 = \bar x^4 = (\bar x^2)^2$, so $c = \bar x^2$, and $w = \bar y \bar x^{-2} = \overline{x^6 y}$ satisfies $w^2 = \bar y^2 \bar x^{-4} = \bar e$. Also $w \notin \langle \bar x \rangle$, because $w \langle \bar x \rangle = \bar y \langle \bar x \rangle$. So $w$ has order $2$, $\langle \bar x \rangle \cap \langle w \rangle = \lbrace \bar e \rbrace$, and $8 \cdot 2 = 16 = |Q|$:
+
+  $$Q = \langle \bar x \rangle \times \langle w \rangle \cong C_8 \times C_2 .$$
+
+  The other complement of $\langle \bar x \rangle$ is $\langle w \bar x^4 \rangle$. The naive guess, $\langle \bar y \rangle$, is not a complement: it meets $\langle \bar x \rangle$ in $\lbrace \bar e, \bar x^4 \rbrace$.
+source:
+  path: lessons/groups/abelian/05-p-groups.md
+  first: 387
+  last: 398
+references: []

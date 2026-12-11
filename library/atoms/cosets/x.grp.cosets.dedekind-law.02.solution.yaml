@@ -1,0 +1,25 @@
+id: x.grp.cosets.dedekind-law.02.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** (3) Then $k = xh^{-1}$. Since $h \in H \subseteq L$ and $L$ is a subgroup, $h^{-1} \in L$; since also $x \in L$, the product $xh^{-1}$ lies in $L$. So $k \in L$.
+
+  The hypothesis $H \le L$ is used here, to get $h^{-1} \in L$, and in step (1), to get $h \in L$. The step mirrors Proof A of [[grp.cosets.dedekind-law]], with the factor from $H$ on the right, so it is removed by multiplying on the right by $h^{-1}$.
+source:
+  path: lessons/groups/cosets/06-dedekind-law.md
+  first: 356
+  last: 376
+solves: x.grp.cosets.dedekind-law.02
+techniques: []
+references:
+- grp.cosets.dedekind-law
+- grp.cosets.dedekind-law.proof-chase-an-element
+- grp.cosets.product-fibres
+annotations:
+  technique_note:
+  - None from the registry. The missing step solves $x = kh$ for $k$ and checks membership of $L$ factor
+    by factor.
+  related_uses:
+  - '[[grp.cosets.dedekind-law.proof-chase-an-element]]; the mirror rearrangement $k = h^{-1}x$ (Proof
+    A) appears in [[grp.cosets.product-fibres]].'

@@ -1,0 +1,23 @@
+id: x.grp.pgroups.normal-meets-centre.06
+kind: problem
+cluster: pgroups
+status: draft
+body: |-
+  The lines below, in the right order, form the inductive step of a proof that a normal subgroup $N \ne 1$ of a finite $p$-group $G$ meets $Z(G)$ in more than the identity, assuming the result for all $p$-groups of smaller order. Two lines do not belong. Give the order of the others and name the two that do not belong.
+
+  - **A.** By the hypothesis for smaller groups, applied to $\bar G$ and $\bar N$, some coset other than $Z_0$ lies in $\bar N \cap Z(\bar G)$; write it $x Z_0$ with $x \in N$, so that $x \ne e$.
+  - **B.** Choose $z \in Z(G)$ of order $p$ and put $Z_0 = \langle z \rangle$. If $z \in N$ we are done, so suppose $z \notin N$; then $N \cap Z_0 = 1$.
+  - **C.** So $c$ lies in $N \cap Z_0$, which is trivial; hence $x$ commutes with every $g \in G$, and $x$ is a non-identity element of $N \cap Z(G)$.
+  - **D.** For $g \in G$ put $c = x^{-1} g^{-1} x g$. Then $c \in N$ because $N$ is normal, and $c \in Z_0$ because $x Z_0$ is central in $\bar G$.
+  - **E.** The image $\bar N = N Z_0 / Z_0$ is a normal subgroup of $\bar G = G/Z_0$, and it is not trivial, because $N \ne 1$ and $N \cap Z_0 = 1$.
+  - **F.** Since $\bar G / \bar N$ is cyclic, $G$ is abelian, and every element of $N$ is central.
+  - **G.** Since every subgroup of $G$ meets $Z_0$, the subgroup $N$ meets $Z_0$.
+source:
+  path: lessons/groups/pgroups/03-normal-meets-centre.md
+  first: 533
+  last: 558
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

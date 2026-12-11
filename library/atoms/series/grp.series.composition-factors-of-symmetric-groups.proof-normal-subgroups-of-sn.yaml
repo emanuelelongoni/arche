@@ -1,0 +1,41 @@
+id: grp.series.composition-factors-of-symmetric-groups.proof-normal-subgroups-of-sn
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof A: read the maximal normal subgroup off the list of normal subgroups.**
+
+  *Idea.* The second term of a composition series is a maximal normal subgroup, and for $n \ge 5$ the list of normal subgroups of $S_n$ leaves only $A_n$.
+
+  *Small $n$.* $S_1$ has one element, and its only composition series is the series of length $0$. $S_2$ has order $2$, so it is simple and its only composition series is $S_2 > 1$; here $A_2 = 1$. For $n = 3, 4$, and for $A_3$ and $A_4$, see [[grp.series.eg-s3-a4-s4]]; $A_1 = A_2 = 1$ since the only even permutation of at most two points is the identity, and $A_3$ has order $3$, so $A_3 \cong C_3$.
+
+  *$n \ge 5$.* Let $S_n = G_0 > G_1 > \cdots$ be a composition series. Then $G_1$ is a normal subgroup of $S_n$, different from $S_n$, with $S_n / G_1$ simple ([[grp.homs.maximal-normal-subgroup]]). By [[grp.permutations.normal-subgroups-of-sn]] the normal subgroups of $S_n$ are $1$, $A_n$ and $S_n$. $G_1 = 1$ is impossible: then $S_n \cong S_n / 1$ would be simple, but $A_n$ is a normal subgroup of $S_n$ other than $1$ (it contains the $3$-cycle $(1\,2\,3)$) and other than $S_n$ (it has index $2$). So $G_1 = A_n$, and the top factor $S_n / A_n$ has order $2$, so it is $C_2$. $A_n$ is simple ([[grp.permutations.an-simple]]): its only normal subgroups are $1$ and $A_n$, so its only maximal normal subgroup is $1$, and $G_2 = 1$. So every composition series of $S_n$ is $S_n > A_n > 1$, and one exists, so there is exactly one; its factors are $C_2$ and $A_n$. Part 3 for $n \ge 5$ is the simplicity of $A_n$ again: a simple group $S$ has the single composition series $S > 1$. $\blacksquare$
+source:
+  path: lessons/groups/series/06-composition-factors-in-practice.md
+  first: 265
+  last: 276
+cited_uses:
+- atom: grp.homs.maximal-normal-subgroup
+  citation: '[[grp.homs.maximal-normal-subgroup]], [[grp.permutations.normal-subgroups-of-sn]], [[grp.permutations.an-simple]],
+    [[grp.series.eg-s3-a4-s4]].'
+- atom: grp.permutations.an-simple
+  citation: '[[grp.homs.maximal-normal-subgroup]], [[grp.permutations.normal-subgroups-of-sn]], [[grp.permutations.an-simple]],
+    [[grp.series.eg-s3-a4-s4]].'
+- atom: grp.permutations.normal-subgroups-of-sn
+  citation: '[[grp.homs.maximal-normal-subgroup]], [[grp.permutations.normal-subgroups-of-sn]], [[grp.permutations.an-simple]],
+    [[grp.series.eg-s3-a4-s4]].'
+- atom: grp.series.eg-s3-a4-s4
+  citation: '[[grp.homs.maximal-normal-subgroup]], [[grp.permutations.normal-subgroups-of-sn]], [[grp.permutations.an-simple]],
+    [[grp.series.eg-s3-a4-s4]].'
+legacy_target: grp.series.composition-factors-of-symmetric-groups
+references:
+- grp.homs.maximal-normal-subgroup
+- grp.permutations.an-simple
+- grp.permutations.normal-subgroups-of-sn
+- grp.series.eg-s3-a4-s4
+annotations:
+  uses_note:
+  - '[[grp.homs.maximal-normal-subgroup]], [[grp.permutations.normal-subgroups-of-sn]], [[grp.permutations.an-simple]],
+    [[grp.series.eg-s3-a4-s4]].'
+  packaging:
+  - Direct, by cases on $n$.

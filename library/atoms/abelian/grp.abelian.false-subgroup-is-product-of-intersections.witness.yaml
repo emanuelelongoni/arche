@@ -1,0 +1,15 @@
+id: grp.abelian.false-subgroup-is-product-of-intersections.witness
+kind: witness
+cluster: abelian
+status: draft
+body: |-
+  $G = C_2 \times C_2 = \langle a \rangle \times \langle b \rangle$ and $H = \langle ab \rangle$. Then $H \cap \langle a \rangle = H \cap \langle b \rangle = \lbrace e \rbrace$, and their product is $\lbrace e \rbrace \ne H$.
+
+  *Where the argument fails.* A subgroup need not line up with a given decomposition. The proofs of [[grp.abelian.subgroup-and-quotient-types]] avoid the question: they compare the sizes of $H[p^k]$ and $G[p^k]$, which are defined without any decomposition.
+source:
+  path: lessons/groups/abelian/06-finite-structure.md
+  first: 418
+  last: 426
+refutes: grp.abelian.false-subgroup-is-product-of-intersections
+references:
+- grp.abelian.subgroup-and-quotient-types

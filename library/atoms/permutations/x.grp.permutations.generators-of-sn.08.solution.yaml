@@ -1,0 +1,39 @@
+id: x.grp.permutations.generators-of-sn.08.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answers.** (a) True. (b) True. (c) False. (d) True. (e) False.
+
+  (a) Relabelling $(1\,2)$ by $(1\,2\,3)$ gives $(2\,3)$, so the group contains $(1\,2)$ and $(2\,3)$, whose graph is connected. It is also part (iv) of [[grp.permutations.generators-of-sn]] with $n = 3$.
+
+  (b) $b - a = 2$ is coprime to $5$ ([[grp.permutations.transposition-and-n-cycle]]).
+
+  (c) Both generators send the edges of the square $1$–$2$–$3$–$4$ to edges, so they generate a group of order at most $8$; it is in fact $8$ (Exercise 6(b)).
+
+  (d) The graph has edges $1$–$2$, $2$–$3$, $3$–$4$: a path through all four points, so connected.
+
+  (e) The graph has components $\lbrace 1, 2, 3 \rbrace$ and $\lbrace 4, 5 \rbrace$. The group generated is the set of permutations mapping each component onto itself, of order $3! \cdot 2! = 12$ ([[grp.permutations.transposition-graph]]), and $(3\,4)$ is not in it. Four transpositions are enough in number, but they are badly placed: three of them close a triangle.
+source:
+  path: lessons/groups/permutations/04-generators-of-sn.md
+  first: 611
+  last: 640
+solves: x.grp.permutations.generators-of-sn.08
+techniques:
+- atom: tech.check-on-generators
+  citation: '[[tech.check-on-generators]] in (c), where it is enough that both generators preserve the
+    square.'
+references:
+- grp.cosets.normal-subgroup
+- grp.permutations.generators-of-sn
+- grp.permutations.transposition-and-n-cycle
+- grp.permutations.transposition-graph
+- grp.permutations.transposition-graph.proof-conjugate-along-a-path
+- tech.check-on-generators
+annotations:
+  technique_note:
+  - '[[tech.check-on-generators]] in (c), where it is enough that both generators preserve the square.'
+  related_uses:
+  - The same check on generators shows in [[grp.permutations.transposition-graph.proof-conjugate-along-a-path]]
+    that $\langle T \rangle$ maps each component onto itself, and in [[grp.cosets.normal-subgroup]] that
+    a subgroup is normal once the generators of the group normalise it.

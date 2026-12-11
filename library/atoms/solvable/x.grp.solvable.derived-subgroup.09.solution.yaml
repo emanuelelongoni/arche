@@ -1,0 +1,43 @@
+id: x.grp.solvable.derived-subgroup.09.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  (a) $Z(G)$ is a normal subgroup ([[grp.cosets.centre]]), so this is statement 2 of [[grp.solvable.abelian-quotient-criterion]] with $N = Z(G)$.
+
+  (b) By (a), every commutator is central. Let $x, y \in G$ and $c = [x,y]$; then $x$ and $y$ commute with $c$. We show $[x^k, y] = c^k$ for $k \ge 1$ by induction on $k$. For $k = 1$ it is the definition. For the step,
+
+  $$[x^{k+1}, y] = x^{k+1} y x^{-k-1} y^{-1} = x \,(x^k y x^{-k} y^{-1})\, y x^{-1} y^{-1} = x\,[x^k, y]\,x^{-1} \cdot [x, y] = [x^k, y]\,[x,y] ,$$
+
+  where the third equality inserts $x^{-1}x$ after the bracket, and the last uses that $[x^k, y] = c^k$ (the induction hypothesis) is central, so that conjugating it by $x$ leaves it unchanged. So $[x^{k+1}, y] = c^k c = c^{k+1}$. With $k = n$: $c^n = [x^n, y] = e$, because $x^n \in Z(G)$ commutes with $y$.
+
+  So every commutator $c$ satisfies $c^n = e$. They all lie in $Z(G)$, so they commute with one another, and $G'$, the subgroup they generate, is abelian. In an abelian group the elements $c$ with $c^n = e$ form a subgroup, since $(cd)^n = c^n d^n$. That subgroup contains every commutator, so it is all of $G'$. $\blacksquare$
+source:
+  path: lessons/groups/solvable/02-derived-subgroup.md
+  first: 563
+  last: 585
+solves: x.grp.solvable.derived-subgroup.09
+techniques:
+- atom: tech.compute-with-central-commutators
+  citation: '[[tech.translate-into-commutator-language]], [[tech.compute-with-central-commutators]].'
+- atom: tech.translate-into-commutator-language
+  citation: '[[tech.translate-into-commutator-language]], [[tech.compute-with-central-commutators]].'
+references:
+- grp.cosets.centre
+- grp.extensions.schur-centre-finite-index
+- grp.nilpotent.nilpotent-group
+- grp.solvable.abelian-quotient-criterion
+- grp.solvable.central-commutator-powers
+- grp.solvable.false-derived-subgroup-is-set-of-commutators
+- grp.zoo.heisenberg-p
+- tech.compute-with-central-commutators
+- tech.translate-into-commutator-language
+annotations:
+  technique_note:
+  - '[[tech.translate-into-commutator-language]], [[tech.compute-with-central-commutators]].'
+  related_uses:
+  - The rule $[x^m, y^n] = [x,y]^{mn}$ when $[x,y]$ is central is [[grp.solvable.central-commutator-powers]]
+    in the commutator lesson. A group with $G/Z(G)$ abelian is nilpotent of class at most $2$ ([[grp.nilpotent.nilpotent-group]]);
+    the Heisenberg group [[grp.zoo.heisenberg-p]] is the standard example, and the group of [[grp.solvable.false-derived-subgroup-is-set-of-commutators]]
+    is another. A related and harder theorem of Schur says that $G'$ is finite whenever $Z(G)$ has finite
+    index in $G$ ([[grp.extensions.schur-centre-finite-index]]).

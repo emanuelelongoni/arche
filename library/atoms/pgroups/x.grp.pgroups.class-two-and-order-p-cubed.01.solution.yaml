@@ -1,0 +1,30 @@
+id: x.grp.pgroups.class-two-and-order-p-cubed.01.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** $[x, y] = -1$ when $x \ne y$ and $[x, x] = 1$; $24$ pairs; $Q_8' = \lbrace \pm 1 \rbrace$.
+
+  $[i, j] = i j i^{-1} j^{-1} = (ij)(-i)(-j) = k \cdot ij = k \cdot k = -1$, using $i^{-1} = -i$, $j^{-1} = -j$ and that $-1$ is central. The relations $i \to j \to k \to i$ are symmetric under the cyclic change of letters, so $[j, k] = [k, i] = -1$, and $[j, i] = [i, j]^{-1} = -1$, and likewise for the other two. Of course $[x, x] = 1$.
+
+  For the count: $-1$ is central and all commutators lie in $\lbrace \pm 1 \rbrace$, so $[x, y]$ depends only on the cosets $xZ$, $yZ$ of $Z = \lbrace \pm 1 \rbrace$ ([[grp.pgroups.class-two-commutator-pairing]]). It is $-1$ exactly when the two cosets are different and both are among $\lbrace \pm i \rbrace$, $\lbrace \pm j \rbrace$, $\lbrace \pm k \rbrace$: $3 \cdot 2$ ordered pairs of cosets, with $2 \cdot 2$ choices of elements in them, so $24$. The commutators generate $\lbrace \pm 1 \rbrace$.
+source:
+  path: lessons/groups/pgroups/09-class-two-and-order-p-cubed.md
+  first: 443
+  last: 460
+solves: x.grp.pgroups.class-two-and-order-p-cubed.01
+techniques:
+- atom: tech.compute-with-central-commutators
+  citation: '[[tech.compute-with-central-commutators]].'
+references:
+- grp.pgroups.class-two-commutator-pairing
+- grp.pgroups.pair-d4-and-q8-commutators-and-squares
+- grp.solvable.pair-commutators-in-s3-and-d4
+- tech.compute-with-central-commutators
+annotations:
+  technique_note:
+  - '[[tech.compute-with-central-commutators]].'
+  related_uses:
+  - The same count for $D_4$ is in [[grp.solvable.pair-commutators-in-s3-and-d4]], and is $24$ again,
+    as [[grp.pgroups.pair-d4-and-q8-commutators-and-squares]] predicts; Exercise 7 counts the pairs for
+    every non-abelian group of order $p^3$.

@@ -1,0 +1,20 @@
+id: grp.series.false-normal-series-with-simple-factors-exists.witness
+kind: witness
+cluster: series
+status: draft
+body: |-
+  $A_4$. Its normal subgroups are $1$, $V_4$ and $A_4$ ([[grp.zoo.a4-normal-subgroups]]), so its normal series without repeated terms are $A_4 > 1$ and $A_4 > V_4 > 1$. The first has the factor $A_4$ and the second the factor $V_4$; neither is simple. In terms of lengths: $\operatorname{cl}(A_4) = 2 < 3 = l(A_4)$.
+
+  *Least order.* A normal series without repeated terms and with simple factors is a chief series and a composition series at once, so it exists exactly when $\operatorname{cl}(G) = l(G)$ (part 3 of [[grp.series.length-inequalities]]). For a group of order less than $12$ this holds. A group of prime order is simple. A group of order $4$, $8$ or $9$ has a chief series with factors of prime order ([[x.grp.series.chief-series.07]]). A group of order $6$ or $10$ has a subgroup of order $3$ or $5$, of index $2$ and so normal, and $G > C_q > 1$ is such a series. Among the five groups of order $12$, $A_4$ is the only one for which it fails (Exercise 23).
+
+  *The failing step.* In "refine a chief series to a composition series; its terms are normal": the terms that the refinement adds are normal in the term above, not in $G$. The three subgroups of order $2$ of $V_4$ are permuted by conjugation with a $3$-cycle. The same witness refutes "chief factors are simple" ([[grp.series.false-chief-factors-are-simple]]); the present statement is what that one would give for series.
+source:
+  path: lessons/groups/series/14-mixed-sheet.md
+  first: 396
+  last: 406
+refutes: grp.series.false-normal-series-with-simple-factors-exists
+references:
+- grp.series.false-chief-factors-are-simple
+- grp.series.length-inequalities
+- grp.zoo.a4-normal-subgroups
+- x.grp.series.chief-series.07

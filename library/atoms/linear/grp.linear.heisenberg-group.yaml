@@ -1,0 +1,21 @@
+id: grp.linear.heisenberg-group
+kind: definition
+cluster: linear
+status: draft
+body: |-
+  **Definition and proposition (the Heisenberg group).** Let $R$ be a commutative ring with $1$; the cases used are a field $F$, the integers $\mathbb{Z}$, and $\mathbb{Z}/m$. The *Heisenberg group* $H(R)$ is $U_3(R)$, the set of $3 \times 3$ upper unitriangular matrices with entries in $R$, under matrix multiplication. Write $(a, b, c)$ for the matrix with rows $(1, a, c)$, $(0, 1, b)$, $(0, 0, 1)$. Then:
+
+  1. $H(R)$ is a group, with
+  $$(a, b, c)(a', b', c') = (a + a',\ b + b',\ c + c' + a b'), \qquad (a, b, c)^{-1} = (-a,\ -b,\ -c + ab),$$
+  and identity $(0, 0, 0)$.
+  2. $[(a, b, c), (a', b', c')] = (0,\ 0,\ ab' - a'b)$. The third entry is the determinant of the $2 \times 2$ matrix with columns $(a, b)$ and $(a', b')$.
+  3. $Z(H(R)) = H(R)' = \lbrace (0, 0, c) : c \in R \rbrace$, and $(a, b, c) \mapsto (a, b)$ is a surjective homomorphism onto $(R^2, +)$ with kernel $Z(H(R))$. So $H(R)/Z(H(R)) \cong R^2$.
+
+  For a field $F$, $H(F) = U_3(F)$: the equalities $Z(H(F)) = H(F)' = \lbrace (0, 0, c) \rbrace$ of part 3 are the case $n = 3$ of [[grp.linear.unitriangular-group]], and $H(F)/Z(H(F)) \cong F^2$ is part 4 of [[grp.linear.superdiagonal-filtration]] with $n = 3$ and $k = 1$.
+source:
+  path: lessons/groups/linear/05-unitriangular-and-heisenberg.md
+  first: 183
+  last: 193
+references:
+- grp.linear.superdiagonal-filtration
+- grp.linear.unitriangular-group

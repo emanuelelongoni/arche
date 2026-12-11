@@ -1,0 +1,35 @@
+id: x.grp.free.words-and-relations.01.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  **Answer.** (a) $r^4$. (b) $r^3$. (c) $r^4 s$.
+
+  The rule $sr = r^{-1}s$ says $srs^{-1} = r^{-1}$, so $s r^k s^{-1} = (srs^{-1})^k = r^{-k}$ for every integer $k$ ([[grp.foundations.conjugate-power]]), that is $s r^k = r^{-k} s$. Each $s$ is moved to the right with this rule, and exponents are then reduced with $r^5 = e$ and $s^2 = e$.
+
+  (a) $(r^2 s)(r^3 s) = r^2 (s r^3) s = r^2 r^{-3} s s = r^{-1} = r^4$.
+
+  (b) $s r^3 s r = (s r^3) s r = r^{-3} s s r = r^{-3} r = r^{-2} = r^3$.
+
+  (c) $r s r^2 = r (s r^2) = r\, r^{-2} s = r^{-1} s = r^4 s$. Its inverse is $s^{-1} r^{-4} = s r = r^{-1} s = r^4 s$: the element is its own inverse, as every element $r^i s$ is, since $(r^i s)^2 = r^i r^{-i} s^2 = e$.
+source:
+  path: lessons/groups/free/01-words-and-relations.md
+  first: 548
+  last: 573
+solves: x.grp.free.words-and-relations.01
+techniques:
+- atom: tech.rewrite-to-a-normal-form
+  citation: '[[tech.rewrite-to-a-normal-form]].'
+references:
+- grp.foundations.conjugate-power
+- grp.free.eg-q8-from-a-template
+- grp.free.metacyclic-by-generators.proof-realise-as-maps-of-pairs
+- grp.zoo.dn-normal-form
+- tech.rewrite-to-a-normal-form
+annotations:
+  technique_note:
+  - '[[tech.rewrite-to-a-normal-form]].'
+  related_uses:
+  - The same pushing is Step 1 of [[grp.free.metacyclic-by-generators.proof-realise-as-maps-of-pairs]]
+    and the table of [[grp.zoo.dn-normal-form]]; with the extra rule $b^2 = a^2$ it gives the table of
+    the quaternion group in [[grp.free.eg-q8-from-a-template]].

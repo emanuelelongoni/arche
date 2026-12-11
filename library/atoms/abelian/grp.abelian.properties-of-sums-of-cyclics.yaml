@@ -1,0 +1,24 @@
+id: grp.abelian.properties-of-sums-of-cyclics
+kind: statement
+cluster: abelian
+status: draft
+body: |-
+  **Theorem (what every direct sum of cyclic groups has).** Let $A$ be a direct sum of cyclic groups, with cyclic basis $X$. Let $X_{\mathrm{fin}}$ be the set of elements of $X$ of finite order and $X_\infty$ the set of those of infinite order.
+
+  1. $T(A) = \bigoplus_{x \in X_{\mathrm{fin}}} \langle x \rangle$, the subgroup $F = \bigoplus_{x \in X_\infty} \langle x \rangle$ is free abelian with basis $X_\infty$, and $A = T(A) \oplus F$. So the torsion subgroup of a direct sum of cyclic groups is a direct summand, and a torsion-free direct sum of cyclic groups is free abelian.
+  2. For every $a \in A$ with $a \ne 0$ there is an integer $n \ge 1$ such that $a$ is not divisible by $n$ in $A$. In other words $\bigcap_{n \ge 1} nA = 0$. If $A$ is torsion-free, then every $a \ne 0$ is divisible in $A$ by only finitely many integers $n \ge 1$; in particular, for every prime $p$ there is $k \ge 1$ with $a \notin p^k A$.
+  3. The only divisible subgroup of $A$ is $0$, and every homomorphism from a divisible group to $A$ is zero.
+  4. $A$ is indecomposable if and only if $A$ is isomorphic to $\mathbb{Z}$ or to a cyclic group of order $p^k$ for a prime $p$ and some $k \ge 1$.
+
+  Parts 2 and 3 are the tests used below to show that a group is not a direct sum of cyclic groups. Having $\bigcap_{n \ge 1} nA = 0$ and no divisible subgroup other than $0$ is not sufficient: $\mathbb{Z}[1/2]$ has both properties and is not a direct sum of cyclic groups ([[grp.abelian.q-not-sum-of-cyclics]]).
+source:
+  path: lessons/groups/abelian/12-not-sums-of-cyclics.md
+  first: 150
+  last: 159
+references:
+- grp.abelian.q-not-sum-of-cyclics
+relations:
+- relation: contrasts-with
+  target: grp.abelian.divisible-group
+  reason: In a divisible group every element is divisible by every n; in a direct sum of cyclic groups
+    only 0 is. A group that is both is 0.

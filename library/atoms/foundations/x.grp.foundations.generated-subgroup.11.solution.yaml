@@ -1,0 +1,31 @@
+id: x.grp.foundations.generated-subgroup.11.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  (a) A group in which every square is $e$ is abelian ([[grp.foundations.exponent-two-abelian]]). So the generators commute in pairs, and by [[grp.foundations.generated-by-commuting]] every element of $G$ is $a_1^{k_1} a_2^{k_2} \cdots a_n^{k_n}$ with integers $k_i$. Write $k_i = 2q_i + \rho_i$ with $\rho_i \in \lbrace 0, 1 \rbrace$; then $a_i^{k_i} = (a_i^2)^{q_i} a_i^{\rho_i} = a_i^{\rho_i}$ by the laws of exponents ([[grp.foundations.laws-of-exponents]]). So every element is $a_1^{\rho_1} \cdots a_n^{\rho_n}$ with each $\rho_i \in \lbrace 0, 1 \rbrace$, and there are at most $2^n$ such expressions.
+
+  (b) An $n$-tuple has $2$ choices in each coordinate, so $E_n$ has $2^n$ elements. Every element $x$ of $E_n$ satisfies $x + x = 0$. The $n$ tuples with a single coordinate $1$ generate $E_n$, since every tuple is the sum of those whose coordinate $1$ it shares. If $m < n$ elements generated $E_n$, then by (a), applied to $E_n$ with those $m$ generators, $E_n$ would have at most $2^m < 2^n$ elements. So $d(E_n) = n$.
+source:
+  path: lessons/groups/foundations/08-generated-subgroup.md
+  first: 738
+  last: 756
+solves: x.grp.foundations.generated-subgroup.11
+techniques:
+- atom: tech.rewrite-to-a-normal-form
+  citation: '[[tech.rewrite-to-a-normal-form]]: every word is pushed into the shape $a_1^{\rho_1} \cdots
+    a_n^{\rho_n}$, and counting shapes bounds the order.'
+references:
+- grp.foundations.exponent-two-abelian
+- grp.foundations.generated-by-commuting
+- grp.foundations.laws-of-exponents
+- grp.free.von-dyck
+- grp.zoo.dn
+- tech.rewrite-to-a-normal-form
+annotations:
+  technique_note:
+  - '[[tech.rewrite-to-a-normal-form]]: every word is pushed into the shape $a_1^{\rho_1} \cdots a_n^{\rho_n}$,
+    and counting shapes bounds the order.'
+  related_uses:
+  - '[[grp.zoo.dn]], where every element is written as $r^i$ or $r^i s$; [[grp.free.von-dyck]]; Exercise
+    17.'

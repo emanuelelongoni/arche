@@ -1,0 +1,24 @@
+id: x.grp.zoo.small-nonabelian-semidirect-products.09.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** B, C, D, E, A, F. Lines G and H do not belong.
+
+  B introduces $x$. C must come before D, because D uses $a = 0$, which C proves. E records what C and D give. A begins "Conversely", so it follows the forward direction B–E, and F combines the two directions. Line G is false: $H_p$ is not abelian, and its central quotient is $C_p \times C_p$, which is not cyclic. Line H is false as a general statement (an abelian group of order $p^3$ is its own centre), and in any case it would not give the elements of the centre.
+source:
+  path: lessons/groups/zoo/12-small-nonabelian-semidirect-products.md
+  first: 687
+  last: 711
+solves: x.grp.zoo.small-nonabelian-semidirect-products.09
+techniques: []
+references:
+- grp.zoo.dicn-element-orders
+- grp.zoo.dn-centre
+annotations:
+  technique_note:
+  - None from the registry. The centre is found by testing commutation with two elements and then checking
+    the converse.
+  related_uses:
+  - Testing commutation with generators only is how the centres of $D_n$ and $\mathrm{Dic}_n$ are found
+    ([[grp.zoo.dn-centre]], [[grp.zoo.dicn-element-orders]]).

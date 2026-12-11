@@ -1,0 +1,25 @@
+id: x.grp.pgroups.order-p-squared.10
+kind: problem
+cluster: pgroups
+status: draft
+body: |-
+  The lines below, put in the right order, prove that a group $G$ of order $p^2$ is abelian without using its centre. Two lines do not belong. Give the order of the lines that belong.
+
+  A. By Lagrange's theorem every element of $G$ other than $e$ then has order $p$.
+  B. Choose $x \ne e$ and put $H = \langle x \rangle$, a subgroup of order $p$.
+  C. $H \cap K$ is a subgroup of $K$ that does not contain $y$, so by Lagrange's theorem it is $\lbrace e \rbrace$.
+  D. Since $G$ is abelian, the subgroups $H$ and $K$ are normal.
+  E. Choose $y \in G$ outside $H$ and put $K = \langle y \rangle$, another subgroup of order $p$.
+  F. If some element of $G$ has order $p^2$ then $G$ is cyclic, hence abelian; so suppose from now on that no element has order $p^2$.
+  G. $H$ and $K$ have index $p$, the smallest prime dividing $p^2$, so both are normal; with the two lines before, $G$ is the internal direct product of $H$ and $K$, which is isomorphic to $C_p \times C_p$ and abelian.
+  H. Since $H \cap K = \lbrace e \rbrace$, the product formula gives $\lvert HK \rvert = p \cdot p = p^2$, so $HK = G$.
+  I. Two cyclic subgroups always meet only in the identity, so $H \cap K = \lbrace e \rbrace$.
+source:
+  path: lessons/groups/pgroups/02-order-p-squared.md
+  first: 567
+  last: 594
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

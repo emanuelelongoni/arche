@@ -1,0 +1,16 @@
+id: grp.linear.false-psl-equals-pgl.witness
+kind: witness
+cluster: linear
+status: draft
+body: |-
+  $n = 2$, $q = 3$. By the formulas in [[grp.linear.projective-groups]], $|PSL_2(\mathbb{F}_3)| = 24/2 = 12$ and $|PGL_2(\mathbb{F}_3)| = 48/2 = 24$. Concretely, $\pi(\mathrm{diag}(2, 1))$ is not in $\pi(SL_2(\mathbb{F}_3))$: every matrix $s \cdot cI$ with $s \in SL_2(\mathbb{F}_3)$ and $c \in \mathbb{F}_3^\ast$ has determinant $c^2 = 1$, while $\det \mathrm{diag}(2, 1) = 2$.
+
+  *Where the argument fails.* To rescale $g$ to determinant $1$ one divides by $c$ with $c^n = \det g$, an $n$-th root of $\det g$, and $\det g$ need not have one. The index of $\pi(SL_n(\mathbb{F}_q))$ in $PGL_n(\mathbb{F}_q)$ is $\gcd(n, q - 1)$ ([[grp.linear.psl-inside-pgl]]), so the statement holds exactly when $\gcd(n, q - 1) = 1$.
+source:
+  path: lessons/groups/linear/03-centres-and-projective-groups.md
+  first: 333
+  last: 341
+refutes: grp.linear.false-psl-equals-pgl
+references:
+- grp.linear.projective-groups
+- grp.linear.psl-inside-pgl

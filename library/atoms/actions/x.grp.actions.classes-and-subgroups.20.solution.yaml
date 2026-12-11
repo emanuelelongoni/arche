@@ -1,0 +1,24 @@
+id: x.grp.actions.classes-and-subgroups.20.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** Step (3) is wrong. Step (2) leaves $3$ as a possible size, and it occurs: the three transpositions form a class of size $3$, which is odd. In fact the class equation is $6 = 1 + 2 + 3$, and $Z(S_3) = \lbrace e \rbrace$.
+
+  Steps (1) and (2) are true, and (4) and (5) follow correctly from what comes before them. The same argument is valid for a group of order $p^n$ with $p$ prime, where every class size greater than $1$ is a power of $p$ greater than $1$ ([[grp.actions.eg-centre-of-a-p-group]]).
+source:
+  path: lessons/groups/actions/11-classes-and-subgroups.md
+  first: 1006
+  last: 1027
+solves: x.grp.actions.classes-and-subgroups.20
+techniques: []
+references:
+- grp.actions.eg-centre-of-a-p-group
+- grp.actions.false-every-group-has-non-trivial-centre
+- grp.actions.fixed-point-congruence
+annotations:
+  technique_note:
+  - None from the registry. The flaw is found by computing one class.
+  related_uses:
+  - '[[grp.actions.false-every-group-has-non-trivial-centre]] states the general error; [[grp.actions.fixed-point-congruence]]
+    is the correct version for $p$-groups acting on any finite set.'

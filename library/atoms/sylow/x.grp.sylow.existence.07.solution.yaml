@@ -1,0 +1,28 @@
+id: x.grp.sylow.existence.07.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  **Answer.** Step (3).
+
+  The cosets of a subgroup form a group under $(aX)(bX) = abX$ only when the subgroup is normal ([[grp.cosets.quotient-group]]), and $X$ need not be. In $S_3$ with $p = 2$ and $X = \lbrace e, (1\,2) \rbrace$, the coset $(1\,3) X$ is $\lbrace (1\,3), (1\,2\,3) \rbrace$. Multiplying representatives, $(1\,3)(1\,3) = e \in X$ but $(1\,2\,3)(1\,3) = (2\,3) \notin X$, so the "product" of $(1\,3)X$ with itself depends on the representatives chosen. Step (5) also needs $X$ normal, but it is correct once (3) is; step (6) is Lagrange's theorem for $X \le Q$, counting the cosets of $X$ in $Q$, and needs nothing more. The error is made at (3). The theorem is true; only the proof is broken.
+
+  The repair is the one made in [[grp.sylow.existence.proof-class-equation-induction]]: take $x$ in the centre, so that $\langle x \rangle$ is normal, and when the centre has order prime to $p$ use a centraliser instead.
+source:
+  path: lessons/groups/sylow/02-existence.md
+  first: 568
+  last: 593
+solves: x.grp.sylow.existence.07
+techniques: []
+references:
+- grp.cosets.quotient-group
+- grp.pgroups.subgroups-of-every-order
+- grp.sylow.existence.proof-class-equation-induction
+- tech.induct-through-the-centre
+annotations:
+  technique_note:
+  - None from the registry. Each step is tested against what it needs; the witness shows that the need
+    in step (3) is not met.
+  related_uses:
+  - The same need, a normal subgroup of order $p$, is met by a central element in [[grp.pgroups.subgroups-of-every-order]]
+    and in [[tech.induct-through-the-centre]].

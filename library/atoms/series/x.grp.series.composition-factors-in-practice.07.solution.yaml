@@ -1,0 +1,33 @@
+id: x.grp.series.composition-factors-in-practice.07.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  (a) *Maximal.* This is (b) of [[grp.series.unique-composition-series]].
+
+  *Minimal.* A minimal normal subgroup is a normal subgroup $N \ne 1$ containing no normal subgroup of $G$ other than $1$ and $N$. There is at least one, since $G \ne 1$ is finite: take a normal subgroup $N \ne 1$ of least order. Let $N$ and $N'$ be minimal normal. Both are normal, so subnormal, and by (c) of [[grp.series.unique-composition-series]] one contains the other, say $N' \le N$. Then $N'$ is a normal subgroup of $G$ inside $N$ other than $1$, so $N' = N$ by minimality. $\blacksquare$
+
+  (b) $A_4$. Its normal subgroups are $1$, $V_4$ and $A_4$ ([[grp.permutations.normal-subgroups-of-s4]]), so $V_4$ is both its only maximal normal subgroup and its only minimal normal subgroup. It has three composition series ([[grp.series.eg-s3-a4-s4]]). The uniqueness fails one step down: $V_4$ has three maximal normal subgroups.
+source:
+  path: lessons/groups/series/06-composition-factors-in-practice.md
+  first: 630
+  last: 650
+solves: x.grp.series.composition-factors-in-practice.07
+techniques: []
+references:
+- grp.permutations.normal-subgroups-of-s4
+- grp.series.eg-s3-a4-s4
+- grp.series.minimal-normal-subgroup
+- grp.series.unique-composition-series
+annotations:
+  technique_note:
+  - None from the registry. The solution reads off (b) and (c) of the criterion and tests it on a known
+    list of normal subgroups.
+  related_uses:
+  - 'Minimal normal subgroups are the subject of [[grp.series.minimal-normal-subgroup]]; the criterion
+    (b) applied at every term, not only at the top, is what [[grp.series.unique-composition-series]] requires,
+    and $A_4$ and $\mathrm{Dic}_3$, of order $12$, are the smallest groups where checking only the top
+    goes wrong: each has exactly one maximal normal subgroup and more than one composition series, while
+    every group of order less than $12$ with exactly one maximal normal subgroup has exactly one composition
+    series. $A_4$ is the smallest such group that also has exactly one minimal normal subgroup; $\mathrm{Dic}_3$
+    has two, $\langle a^2 \rangle$ and $\langle a^3 \rangle$.'

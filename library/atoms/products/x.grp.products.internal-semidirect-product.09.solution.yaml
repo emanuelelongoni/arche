@@ -1,0 +1,46 @@
+id: x.grp.products.internal-semidirect-product.09.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** (c) No, yes, yes, no; for $\mathbb{F}_q$, exactly when $\gcd(n, q - 1) = 1$.
+
+  (a) Let $a \ne 1$ in $F^\ast$, $d = \operatorname{diag}(a, 1, \dots, 1)$, and let $x$ be the elementary matrix with $1$ in position $(1, 2)$ and otherwise the identity. Then $x d x^{-1}$ has $(1, 2)$ entry $1 - a \ne 0$, so it is not diagonal and not in $D$.
+
+  (b) *Suppose $K$ is a normal complement.* $K$ and $SL_n(F)$ are normal and meet only in $I$, so they commute elementwise ([[grp.products.normal-trivial-intersection-commute]]). Every elementary matrix lies in $SL_n(F)$, so every element of $K$ commutes with every elementary matrix and is therefore scalar ([[grp.linear.centraliser-of-elementary-matrices]]). Write $K = \lbrace aI : a \in A \rbrace$ for a subgroup $A$ of $F^\ast$. By [[grp.products.semidirect-unique-factorisation]] the map $K \to GL_n(F)/SL_n(F)$ is an isomorphism, and the determinant identifies the quotient with $F^\ast$ ([[grp.linear.sl-normal-in-gl]]). Since $\det(aI) = a^n$, the map $a \mapsto a^n$ is a bijection $A \to F^\ast$. So every element of $F^\ast$ is an $n$-th power. If $b \in F^\ast$ has $b^n = 1$, write $b = a^n$ with $a \in A$; then $a^n \in A$ and $(a^n)^n = b^n = 1 = 1^n$, so by injectivity on $A$, $a^n = 1$, that is $b = 1$. So $a \mapsto a^n$ is injective on $F^\ast$ as well, and with the surjectivity it is a bijection of $F^\ast$. Finally $A = F^\ast$: for $b \in F^\ast$ there is $a \in A$ with $a^n = b^n$, because $a \mapsto a^n$ maps $A$ onto $F^\ast$, and injectivity on $F^\ast$ gives $b = a \in A$. So $K = \lbrace aI : a \in F^\ast \rbrace$ is the group of non-zero scalar matrices.
+
+  *Conversely,* suppose $a \mapsto a^n$ is a bijection of $F^\ast$, and let $Z$ be the group of non-zero scalar matrices. $Z$ is central, so normal. $aI \in SL_n(F)$ means $a^n = 1$, so $a = 1$: $Z \cap SL_n(F) = \lbrace I \rbrace$. For $A \in GL_n(F)$ choose $c$ with $c^n = \det A$; then $A = (c^{-1}A)(cI)$ with $\det(c^{-1}A) = 1$. So $Z$ is a normal complement, and $GL_n(F)$ is the internal direct product of $SL_n(F)$ and $Z$.
+
+  (c) Over $\mathbb{F}_3$, $\mathbb{R}$ and $\mathbb{C}$, $(-1)^2 = 1^2$, so squaring is not injective, and $GL_2(\mathbb{F}_3)$ and $GL_2(\mathbb{C})$ have no normal complement of $SL_2$. On $\mathbb{F}_3^\ast = \lbrace 1, 2 \rbrace$, $a^3 = a$, a bijection; on $\mathbb{R}^\ast$, $a \mapsto a^3$ is strictly increasing and takes every non-zero real value. So $GL_3(\mathbb{F}_3)$ and $GL_3(\mathbb{R})$ are the internal direct products of $SL_3$ with the scalars. For $\mathbb{F}_q$, the group $\mathbb{F}_q^\ast$ is finite of order $q - 1$, so $a \mapsto a^n$ is a bijection exactly when it is injective, exactly when no $b \ne 1$ has $b^n = 1$. If a prime $p$ divides $\gcd(n, q - 1)$, Cauchy's theorem ([[grp.actions.cauchy]]) gives $b$ of order $p$, and $b^n = 1$. If $b \ne 1$ has $b^n = 1$, its order is greater than $1$ and divides both $n$ and $q - 1$. So the condition is $\gcd(n, q - 1) = 1$.
+source:
+  path: lessons/groups/products/08-internal-semidirect-product.md
+  first: 741
+  last: 766
+solves: x.grp.products.internal-semidirect-product.09
+techniques:
+- atom: tech.identify-a-quotient-by-a-surjection
+  citation: '[[tech.trap-a-commutator-in-two-normal-subgroups]], through the lemma that normal subgroups
+    meeting only in the identity commute; [[tech.identify-a-quotient-by-a-surjection]], in reading $GL_n/SL_n$
+    through the determinant.'
+- atom: tech.trap-a-commutator-in-two-normal-subgroups
+  citation: '[[tech.trap-a-commutator-in-two-normal-subgroups]], through the lemma that normal subgroups
+    meeting only in the identity commute; [[tech.identify-a-quotient-by-a-surjection]], in reading $GL_n/SL_n$
+    through the determinant.'
+references:
+- grp.actions.cauchy
+- grp.linear.centraliser-of-elementary-matrices
+- grp.linear.false-gl-is-sl-times-scalars
+- grp.linear.sl-normal-in-gl
+- grp.products.eg-orthogonal-by-a-reflection
+- grp.products.normal-trivial-intersection-commute
+- grp.products.semidirect-unique-factorisation
+- tech.identify-a-quotient-by-a-surjection
+- tech.trap-a-commutator-in-two-normal-subgroups
+annotations:
+  technique_note:
+  - '[[tech.trap-a-commutator-in-two-normal-subgroups]], through the lemma that normal subgroups meeting
+    only in the identity commute; [[tech.identify-a-quotient-by-a-surjection]], in reading $GL_n/SL_n$
+    through the determinant.'
+  related_uses:
+  - '[[grp.linear.false-gl-is-sl-times-scalars]]; the orthogonal case [[grp.products.eg-orthogonal-by-a-reflection]],
+    where a normal complement of order $2$ must also be central; Exercise 8(c).'

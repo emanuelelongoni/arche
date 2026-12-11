@@ -1,0 +1,47 @@
+id: x.grp.linear.order-of-gl.16.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  (a) An element of $U_n(\mathbb{F}_q)$ has $1$ on the diagonal, $0$ below it, and any of $q$ values in each of the $n(n-1)/2$ places above it; every such matrix has determinant $1$ and so lies in $GL_n(\mathbb{F}_q)$. So $|U_n(\mathbb{F}_q)| = q^{n(n-1)/2}$. By [[grp.linear.order-of-gl]] this is the largest power of $p$ dividing $|GL_n(\mathbb{F}_q)|$. A subgroup whose order is the largest power of $p$ dividing the order of the group is a Sylow $p$-subgroup by definition.
+
+  (b) Let $G = GL_2(\mathbb{F}_q)$ and $U = U_2(\mathbb{F}_q)$, the matrices $\begin{pmatrix} 1 & x \\ 0 & 1 \end{pmatrix}$. By (a) and the Sylow conjugacy theorem ([[grp.sylow.conjugacy]]), the Sylow $p$-subgroups are the conjugates of $U$, and their number is $[G : N_G(U)]$.
+
+  *The vectors fixed by $U$.* $\begin{pmatrix} 1 & x \\ 0 & 1 \end{pmatrix} \begin{pmatrix} v_1 \\ v_2 \end{pmatrix} = \begin{pmatrix} v_1 + x v_2 \\ v_2 \end{pmatrix}$, so $v$ is fixed by every element of $U$ exactly when $v_2 = 0$ (take $x = 1$). The vectors fixed by all of $U$ form the line $\langle e_1 \rangle$, and the vectors fixed by all of $gUg^{-1}$ form $g\langle e_1 \rangle$, because $gug^{-1}v = v$ exactly when $u(g^{-1}v) = g^{-1}v$.
+
+  *The normaliser.* If $gUg^{-1} = U$, the two descriptions of the fixed vectors give $g\langle e_1 \rangle = \langle e_1 \rangle$, so the first column of $g$ is a multiple of $e_1$ and $g \in B_2(\mathbb{F}_q)$. Conversely $U$ is normal in $B_2(\mathbb{F}_q)$ ([[grp.linear.unitriangular-normal-in-triangular]]). So $N_G(U) = B_2(\mathbb{F}_q)$, of order $(q - 1)^2 q$, and the number of Sylow $p$-subgroups is
+
+  $$\frac{q(q-1)^2(q+1)}{q(q-1)^2} = q + 1 .$$
+
+  *Lines.* Send each Sylow $p$-subgroup to the line of vectors fixed by all its elements: $gUg^{-1} \mapsto g\langle e_1 \rangle$, well defined by the computation above. Different subgroups go to different lines: if $g\langle e_1 \rangle = h\langle e_1 \rangle$ then $h^{-1}g \in B_2(\mathbb{F}_q) = N_G(U)$, so $gUg^{-1} = hUh^{-1}$. There are $q + 1$ lines and $q + 1$ subgroups, so the correspondence is a bijection. $\blacksquare$
+
+  The same holds if "fixes a line" is read as "carries the line to itself": $U$ carries no line other than $\langle e_1 \rangle$ to itself. For if $U$ carries $\langle v \rangle$ to itself with $v_2 \ne 0$, then the element with $x = 1$ gives $(v_1 + v_2, v_2) = c\,(v_1, v_2)$ for some $c$; the second entries give $c = 1$, and then the first give $v_2 = 0$, a contradiction. Conjugating by $g$, as above, $gUg^{-1}$ carries only the line $g\langle e_1 \rangle$ to itself.
+
+  The count agrees with the Sylow counting theorem: $q + 1 \equiv 1 \pmod p$. For $q = 2$, $GL_2(\mathbb{F}_2) \cong S_3$ has $3$ Sylow $2$-subgroups, one for each transposition.
+source:
+  path: lessons/groups/linear/02-order-of-gl.md
+  first: 812
+  last: 842
+solves: x.grp.linear.order-of-gl.16
+techniques:
+- atom: tech.act-by-conjugation-on-subgroups
+  citation: '[[tech.stabilise-a-flag]], [[tech.act-by-conjugation-on-subgroups]].'
+- atom: tech.stabilise-a-flag
+  citation: '[[tech.stabilise-a-flag]], [[tech.act-by-conjugation-on-subgroups]].'
+references:
+- grp.linear.order-of-gl
+- grp.linear.sylow-subgroups-of-sl2
+- grp.linear.unitriangular-normal-in-triangular
+- grp.sylow.conjugacy
+- grp.sylow.sylow-of-gl
+- tech.act-by-conjugation-on-subgroups
+- tech.stabilise-a-flag
+- x.grp.linear.gl-and-sl.16
+annotations:
+  technique_note:
+  - '[[tech.stabilise-a-flag]], [[tech.act-by-conjugation-on-subgroups]].'
+  related_uses:
+  - The statement (a) for $q = p$ is [[grp.sylow.sylow-of-gl]]. For $n \ge 3$ the normaliser of $U_n$
+    is still $B_n$ ([[x.grp.linear.gl-and-sl.16]]), so the Sylow $p$-subgroups of $GL_n(\mathbb{F}_q)$
+    correspond to the complete flags, counted in Exercise 7. The Sylow subgroups of $SL_2(\mathbb{F}_q)$
+    for every prime are found in [[grp.linear.sylow-subgroups-of-sl2]].

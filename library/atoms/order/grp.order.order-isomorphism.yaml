@@ -1,0 +1,25 @@
+id: grp.order.order-isomorphism
+kind: statement
+cluster: order
+status: draft
+body: |-
+  **Definition and theorem (order isomorphism).** An *order isomorphism* from $P$ to $Q$ is a bijection $f \colon P \to Q$ such that $x \le y \iff f(x) \le f(y)$ for all $x, y \in P$. If one exists, $P$ and $Q$ are *isomorphic*, written $P \cong Q$. An order isomorphism from $P$ to itself is an *automorphism* of $P$. An order isomorphism from $P$ to $Q^{\mathrm{op}}$, that is, a bijection with $x \le y \iff f(y) \le f(x)$, is an *anti-isomorphism* from $P$ to $Q$.
+
+  For a map $f \colon P \to Q$ the following are equivalent:
+
+  - (a) $f$ is an order isomorphism;
+  - (b) $f$ is a surjective order embedding;
+  - (c) $f$ is order-preserving and has a two-sided inverse $g \colon Q \to P$ that is order-preserving.
+
+  Moreover:
+
+  1. Every order embedding is injective, and it is an order isomorphism from $P$ onto its image $f(P)$ with the order induced from $Q$.
+  2. The identity of $P$ is an automorphism; the inverse of an order isomorphism and the composite of two order isomorphisms are order isomorphisms. So the automorphisms of $P$ form a subgroup $\operatorname{Aut}(P)$ of the group of all permutations of $P$.
+
+  A bijection that is only order-preserving need not be an order isomorphism ([[grp.order.false-monotone-bijection-is-isomorphism]]); in (c) the inverse must be assumed order-preserving.
+source:
+  path: lessons/groups/order/05-order-isomorphism.md
+  first: 188
+  last: 203
+references:
+- grp.order.false-monotone-bijection-is-isomorphism

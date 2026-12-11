@@ -1,0 +1,39 @@
+id: x.grp.nilpotent.nilpotent-groups.14.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  *Elements of $H$ and $K$ commute.* Let $h \in H$ and $k \in K$. Then $[h, k] = h^{-1} (k^{-1} h k) \in H$, because $H$ is normal, and $[h, k] = (h^{-1} k^{-1} h) k \in K$, because $K$ is normal. So $[h, k] \in H \cap K = \lbrace e \rbrace$, and $hk = kh$.
+
+  *$HK$ is a copy of $H \times K$.* $HK$ is a subgroup because $H$ is normal ([[grp.cosets.product-is-subgroup]]). The map $H \times K \to HK$, $(h, k) \mapsto hk$, is surjective by definition, and it is a homomorphism because $(hk)(h'k') = (h h')(k k')$, moving $k$ past $h'$. Its kernel consists of the pairs with $hk = e$, so $h = k^{-1} \in H \cap K$ and $h = k = e$. So $HK \cong H \times K$; this is the internal direct product ([[grp.products.internal-direct-product]]).
+
+  *Nilpotency.* If $H$ and $K$ are nilpotent of classes $a$ and $b$, then $HK \cong H \times K$ is nilpotent of class $\max(a, b)$ by [[grp.nilpotent.closure-properties]], part 3. Conversely, if $HK$ is nilpotent, so are its subgroups $H$ and $K$, by part 1. $\blacksquare$
+
+  The hypothesis $H \cap K = \lbrace e \rbrace$ makes the proof short, but the conclusion that $HK$ is nilpotent holds for any two normal nilpotent subgroups; that is Fitting's theorem, [[grp.nilpotent.fitting-subgroup]]. Normality of both cannot be dropped: [[grp.nilpotent.false-generated-by-nilpotent-subgroups]].
+source:
+  path: lessons/groups/nilpotent/02-nilpotent-groups.md
+  first: 816
+  last: 835
+solves: x.grp.nilpotent.nilpotent-groups.14
+techniques:
+- atom: tech.recognise-a-product-from-inside
+  citation: '[[tech.trap-a-commutator-in-two-normal-subgroups]], [[tech.recognise-a-product-from-inside]].'
+- atom: tech.trap-a-commutator-in-two-normal-subgroups
+  citation: '[[tech.trap-a-commutator-in-two-normal-subgroups]], [[tech.recognise-a-product-from-inside]].'
+references:
+- grp.cosets.product-is-subgroup
+- grp.nilpotent.closure-properties
+- grp.nilpotent.direct-product-of-sylows
+- grp.nilpotent.false-generated-by-nilpotent-subgroups
+- grp.nilpotent.fitting-subgroup
+- grp.products.internal-direct-product
+- grp.products.internal-product-of-many
+- tech.recognise-a-product-from-inside
+- tech.trap-a-commutator-in-two-normal-subgroups
+annotations:
+  technique_note:
+  - '[[tech.trap-a-commutator-in-two-normal-subgroups]], [[tech.recognise-a-product-from-inside]].'
+  related_uses:
+  - The same recognition of a direct product gives [[grp.nilpotent.direct-product-of-sylows]], where the
+    normal subgroups are Sylow subgroups for different primes, and it extends to any finite number of
+    normal subgroups in [[grp.products.internal-product-of-many]].

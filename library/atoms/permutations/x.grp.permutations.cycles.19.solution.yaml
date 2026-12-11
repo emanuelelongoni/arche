@@ -1,0 +1,42 @@
+id: x.grp.permutations.cycles.19.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  (a) *Out-shuffle.* The new deck is top half and bottom half alternately, starting with the top half: positions $0, 1, \dots, m-1$ go to $0, 2, \dots, 2m-2$, so $i \mapsto 2i$ for $i \le m - 1$; positions $m, \dots, 2m-1$ go to $1, 3, \dots, 2m-1$, so $i \mapsto 2(i - m) + 1 = 2i - (2m - 1)$. For $i \le m - 1$, $2i \le 2m - 2$; for $m \le i \le 2m - 2$, $2i - (2m - 1)$ lies between $1$ and $2m - 3$. In both cases the new position is $2i$ reduced modulo $2m - 1$. The bottom card $2m - 1$ goes to $2m - 1$. *In-shuffle.* Positions $1, \dots, m$ go to $2, 4, \dots, 2m$, so $i \mapsto 2i$; positions $m + 1, \dots, 2m$ go to $1, 3, \dots, 2m - 1$, so $i \mapsto 2(i - m) - 1 = 2i - (2m + 1)$. Both are $2i$ modulo $2m + 1$.
+
+  (b)
+
+  | Cards | Out-shuffle (positions $0$ and $2m-1$ fixed) | In-shuffle |
+  |---|---|---|
+  | $6$ | $(1\,2\,4\,3)$ | $(1\,2\,4)(3\,6\,5)$ |
+  | $8$ | $(1\,2\,4)(3\,6\,5)$ | $(1\,2\,4\,8\,7\,5)(3\,6)$ |
+  | $10$ | $(1\,2\,4\,8\,7\,5)(3\,6)$ | $(1\,2\,4\,8\,5\,10\,9\,7\,3\,6)$ |
+
+  For example, the out-shuffle of $6$ cards is doubling modulo $5$ on positions $0$ to $4$: $1 \mapsto 2 \mapsto 4 \mapsto 8 \equiv 3 \mapsto 6 \equiv 1$.
+
+  (c) *Observation.* The in-shuffle of $2m$ cards has the same cycles as the out-shuffle of $2m + 2$ cards. *Explanation.* By (a), both are $x \mapsto 2x$ modulo $2m + 1$ on the positions $1, \dots, 2m$; the out-shuffle of $2m + 2$ cards also fixes its top and bottom positions, $0$ and $2m + 1$. In card terms: an out-shuffle never moves its top and bottom cards, and on the cards between them it acts as an in-shuffle. *A further pattern.* The cycle through position $1$ is $1, 2, 4, 8, \dots$, the powers of $2$ modulo $M$ (with $M = 2m - 1$ or $2m + 1$). A position $x$ returns after $k$ shuffles when $2^k x \equiv x$ modulo $M$; if $x$ and $M$ have no common factor, $x$ can be cancelled and this says $2^k \equiv 1$, the same condition as for position $1$. So every position prime to $M$ lies in a cycle of the same length as position $1$, while a position sharing a factor with $M$ can lie in a shorter cycle, as $3$ does in $(3\,6)$ for $M = 9$.
+
+  (d) Out-shuffle of $8$: the cycles have lengths $3, 3, 1, 1$. By Part 2 of [[grp.permutations.orbits-of-a-permutation]], the $k$-th power fixes a point in a cycle of length $L$ exactly when $L$ divides $k$, so the deck returns exactly when $3$ divides $k$: $3$ out-shuffles. In-shuffle of $8$: lengths $6$ and $2$, so the deck returns exactly when both $6$ and $2$ divide $k$: $6$ in-shuffles.
+
+  A reader might go on to ask for the number of out-shuffles that restore a deck of $52$ cards. It is the least $k$ with $2^k \equiv 1$ modulo $51$, which is $8$.
+source:
+  path: lessons/groups/permutations/01-cycles.md
+  first: 941
+  last: 975
+solves: x.grp.permutations.cycles.19
+techniques:
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.tabulate-and-guess]].'
+references:
+- grp.permutations.orbits-of-a-permutation
+- grp.permutations.order-from-cycle-type
+- grp.zoo.units-mod-n
+- tech.tabulate-and-guess
+annotations:
+  technique_note:
+  - '[[tech.tabulate-and-guess]].'
+  related_uses:
+  - The number of shuffles that restore a deck is the order of the permutation, the least common multiple
+    of its cycle lengths ([[grp.permutations.order-from-cycle-type]]). The length of the cycle through
+    $1$ is the order of $2$ in the group of units modulo $M$ ([[grp.zoo.units-mod-n]]).

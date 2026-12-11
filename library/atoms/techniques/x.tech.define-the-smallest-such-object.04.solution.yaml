@@ -1,0 +1,50 @@
+id: x.tech.define-the-smallest-such-object.04.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* "One that contains all the others" asks for a largest member of a family of normal subgroups, so the question is whether the family is closed under joins. For two normal subgroups the join is their product, and the order of a product is controlled by the orders of the factors. The existence part is the closure argument of Problem 3 for a condition that is not "of prime-power order": what it practises is noticing that "order prime to $p$" also survives products of normal subgroups. The new work is the computation, where the move gives no description and the obvious description from the inside fails.
+
+  **Answer.** Write $O_{p'}(G)$ for the subgroup. For $D_6$: $O_{2'} = \lbrace e, r^2, r^4 \rbrace$ and $O_{3'} = \lbrace e, r^3 \rbrace$. For $A_4$: $O_{2'} = \lbrace e \rbrace$ and $O_{3'} = V$.
+
+  *Existence.* Let $\mathcal{Q}$ be the set of normal subgroups of $G$ whose order is prime to $p$. It contains $\lbrace e \rbrace$. If $N, K \in \mathcal{Q}$, then $NK$ is a subgroup because $N$ is normal ([[grp.cosets.product-is-subgroup]]); it is normal because $g\,nk\,g^{-1} = (gng^{-1})(gkg^{-1})$; and its order $|N|\,|K| / |N \cap K|$ ([[grp.cosets.product-formula]]) divides $|N|\,|K|$, which is prime to $p$. So $\mathcal{Q}$ is closed under products of two members. It is finite: list its members as $N_1, \dots, N_k$. By induction on $j$, $N_1 \cdots N_j \in \mathcal{Q}$ for each $j$, so $N_1 \cdots N_k$ is a member that contains every member. Two members that each contain every member contain each other, so it is unique.
+
+  *$D_6$, of order $12$.* The rotation $r^k$ has order $6 / \gcd(k, 6)$, and each reflection $r^i s$ has order $2$; so the elements of order $3$ are $r^2$ and $r^4$, and $\langle r^2 \rangle = \lbrace e, r^2, r^4 \rbrace$ is the only subgroup of order $3$. Conjugation maps it to a subgroup of order $3$, so to itself, and it is normal. A normal subgroup of odd order has order $1$ or $3$, so $O_{2'}(D_6) = \langle r^2 \rangle$.
+
+  For $p = 3$ the candidates have order $1$, $2$ or $4$. The half turn $r^3$ commutes with $r$ and with $s$, since $s r^3 s = r^{-3} = r^3$; so $\lbrace e, r^3 \rbrace$ is central, and normal. A normal subgroup $\lbrace e, y \rbrace$ of order $2$ is central, since every conjugate of $y$ lies in it and is not $e$. The centre of $D_6$ is $\lbrace e, r^3 \rbrace$: for $k \ne 0, 3$ the rotation $r^k$ does not commute with $s$, as $s r^k s = r^{-k} \ne r^k$; and no reflection commutes with $r$, as $r (r^i s) r^{-1} = r^{i+2} s$ (using $s r^{-1} = r s$). So $\lbrace e, r^3 \rbrace$ is the only normal subgroup of order $2$. A normal subgroup of order $4$ would be a normal Sylow $2$-subgroup, so the only one ([[grp.sylow.normal-iff-unique]]), and it would contain every element of order $2$, since each lies in some Sylow $2$-subgroup ([[grp.sylow.containment]]). But $D_6$ has seven elements of order $2$, the half turn and the six reflections, and a group of order $4$ has at most three. So $O_{3'}(D_6) = \lbrace e, r^3 \rbrace$.
+
+  *$A_4$.* Its normal subgroups are $\lbrace e \rbrace$, $V$ and $A_4$ ([[grp.permutations.normal-subgroups-of-s4]]), of orders $1$, $4$ and $12$. Only $\lbrace e \rbrace$ has odd order, and $\lbrace e \rbrace$ and $V$ have order prime to $3$. So $O_{2'}(A_4) = \lbrace e \rbrace$ and $O_{3'}(A_4) = V$.
+
+  *What the move does not give.* It gives no description from the inside, and the first guess fails: in $D_6$ the elements of order prime to $3$ are $e$, $r^3$ and the six reflections, eight elements, and $8$ does not divide $12$, so they do not form a subgroup ([[grp.cosets.lagrange]]).
+source:
+  path: lessons/techniques/define-the-smallest-such-object.md
+  first: 287
+  last: 312
+solves: x.tech.define-the-smallest-such-object.04
+techniques:
+- atom: tech.define-the-smallest-such-object
+  citation: '[[tech.define-the-smallest-such-object]] for the existence; [[tech.show-normal-by-uniqueness]]
+    for the subgroup of order $3$.'
+- atom: tech.show-normal-by-uniqueness
+  citation: '[[tech.define-the-smallest-such-object]] for the existence; [[tech.show-normal-by-uniqueness]]
+    for the subgroup of order $3$.'
+references:
+- grp.cosets.lagrange
+- grp.cosets.product-formula
+- grp.cosets.product-is-subgroup
+- grp.extensions.normal-p-complement
+- grp.nilpotent.p-core-self-centralising
+- grp.permutations.normal-subgroups-of-s4
+- grp.sylow.containment
+- grp.sylow.normal-iff-unique
+- tech.define-the-smallest-such-object
+- tech.show-normal-by-uniqueness
+annotations:
+  technique_note:
+  - '[[tech.define-the-smallest-such-object]] for the existence; [[tech.show-normal-by-uniqueness]] for
+    the subgroup of order $3$.'
+  related_uses:
+  - Problem 3, the same closure by a count of orders for normal $p$-subgroups; [[grp.extensions.normal-p-complement]],
+    a normal subgroup of order prime to $p$ with quotient a $p$-group, which when it exists is $O_{p'}(G)$;
+    [[grp.nilpotent.p-core-self-centralising]], whose hypotheses are that $G$ is solvable and $O_{p'}(G)$
+    is trivial.

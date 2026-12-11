@@ -1,0 +1,38 @@
+id: x.grp.homs.butterfly.14.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  *$\delta$ is a homomorphism.* Its components $x \mapsto xL_0$ and $x \mapsto xR_0$ are restrictions to $C$ of the projections $L \to L/L_0$ and $R \to R/R_0$, which are homomorphisms because $L_0 \trianglelefteq L$ and $R_0 \trianglelefteq R$ ([[grp.homs.butterfly-normality]]). A map into a direct product whose components are homomorphisms is a homomorphism, since the product is computed componentwise. So $\Gamma = \delta(C)$ is a subgroup.
+
+  *Kernel.* $\delta(x)$ is the identity exactly when $x \in L_0$ and $x \in R_0$; for $x \in C$ this means $x \in (C \cap L_0) \cap (C \cap R_0) = K \cap K = K$, by part 2 of [[grp.homs.butterfly-body-meets-wings]].
+
+  *Projections.* The first projection of $\Gamma$ is $\lbrace xL_0 : x \in C \rbrace$, which is all of $L/L_0$ by part 1 of the lemma; likewise the second is all of $R/R_0$.
+
+  *A graph.* Suppose $(u, v)$ and $(u, v')$ both lie in $\Gamma$, say $u = xL_0 = x'L_0$, $v = xR_0$, $v' = x'R_0$ with $x, x' \in C$. Then $x^{-1}x' \in C \cap L_0 = K = C \cap R_0$, so $xR_0 = x'R_0$ and $v = v'$. With the first projection onto, this says $\Gamma$ is the graph of a function $\theta : L/L_0 \to R/R_0$, $\theta(xL_0) = xR_0$. The same argument with the factors exchanged shows that each $v$ occurs with only one $u$, so $\theta$ is injective; the second projection is onto, so $\theta$ is surjective. Finally, since $\Gamma$ is a subgroup, $(u, \theta(u))(u', \theta(u')) = (uu', \theta(u)\theta(u'))$ lies in $\Gamma$, so $\theta(uu') = \theta(u)\theta(u')$. So $\theta$ is an isomorphism. $\blacksquare$
+
+  The kernel computation also gives $C/K \cong \Gamma$ by the first isomorphism theorem: the body is isomorphic to the graph, and the graph to either wing by a projection.
+source:
+  path: lessons/groups/homomorphisms/08-butterfly.md
+  first: 753
+  last: 774
+solves: x.grp.homs.butterfly.14
+techniques:
+- atom: tech.map-into-a-product-by-components
+  citation: '[[tech.map-into-a-product-by-components]]. The two wing projections are combined into one
+    homomorphism into the product, whose kernel is the intersection of their kernels.'
+references:
+- grp.homs.butterfly-body-meets-wings
+- grp.homs.butterfly-normality
+- grp.products.crt
+- grp.products.goursat
+- tech.map-into-a-product-by-components
+annotations:
+  technique_note:
+  - '[[tech.map-into-a-product-by-components]]. The two wing projections are combined into one homomorphism
+    into the product, whose kernel is the intersection of their kernels.'
+  related_uses:
+  - 'Goursat''s lemma ([[grp.products.goursat]]) describes every subgroup of a direct product by such
+    data: $\Gamma$ is the subgroup that it attaches to the isomorphism $\theta$ between the subquotients
+    $L/L_0$ and $R/R_0$. The same move embeds $\mathbb{Z}/mn\mathbb{Z}$ in $\mathbb{Z}/m\mathbb{Z} \times
+    \mathbb{Z}/n\mathbb{Z}$ for coprime $m$ and $n$ ([[grp.products.crt]]).'

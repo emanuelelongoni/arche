@@ -1,0 +1,34 @@
+id: x.grp.homs.simple-groups.04.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** (a) Order $4$: $G = C_4 = \langle c \rangle$ with $N = \langle c^2 \rangle$ (or $V_4$ with any subgroup of order $2$). (b) Order $6$: $G = S_3$ with $N = A_3$.
+
+  (a) In $C_4$, $N = \langle c^2 \rangle$ has order $2$ and $C_4/N$ has order $2$; both are simple, having prime order ([[grp.homs.simple-abelian]]). $C_4$ is not simple, since $N$ is a normal subgroup other than $\lbrace e \rbrace$ and $C_4$. No smaller group works: a group of order $1$ is not a witness, since then $N$ is trivial and not simple; and a group of prime order $2$ or $3$ is itself simple.
+
+  (b) $A_3$ has order $3$ and $S_3/A_3$ has order $2$, both simple; $S_3$ is not simple because of $A_3$ (Exercise 1(c)). No smaller non-abelian group exists: every group of order at most $5$ is abelian, since a group of prime order is cyclic and a group of order $4$ is abelian ([[grp.pgroups.order-p-squared]]).
+
+  So the class of simple groups is not closed under extensions.
+source:
+  path: lessons/groups/homomorphisms/12-simple-groups.md
+  first: 597
+  last: 616
+solves: x.grp.homs.simple-groups.04
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]]: the witnesses are $C_4$, the smallest group that
+    is neither trivial nor of prime order, and $S_3$, the smallest non-abelian group.'
+references:
+- grp.homs.false-extension-determined-by-ends
+- grp.homs.simple-abelian
+- grp.pgroups.order-p-squared
+- grp.series.composition-series
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]]: the witnesses are $C_4$, the smallest group that is neither
+    trivial nor of prime order, and $S_3$, the smallest non-abelian group.'
+  related_uses:
+  - '[[grp.homs.false-extension-determined-by-ends]] uses the same groups; a group with a composition
+    series of length $2$ is exactly such an extension ([[grp.series.composition-series]]).'

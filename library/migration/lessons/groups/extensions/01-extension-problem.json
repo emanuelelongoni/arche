@@ -1,0 +1,246 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.extensions.extension-problem",
+    "title": "The extension problem and when two extensions are the same",
+    "cluster": "grp.extensions",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.homs.first-isomorphism",
+        "reason": "The definition identifies G/ι(N) with Q through π, and the proof of the count of classes writes every surjection with kernel K as an isomorphism G/K → Q composed with the quotient map."
+      },
+      {
+        "id": "grp.cosets.normal-subgroup",
+        "reason": "The image ι(N) is normal in G because it is a kernel; the outer action conjugates it into itself."
+      },
+      {
+        "id": "grp.homs.automorphism-group",
+        "reason": "The outer action takes values in Aut(N), and the twists and the count of classes use the groups Aut(N), Aut(Q) and Aut(G)."
+      },
+      {
+        "id": "grp.homs.inner-automorphisms",
+        "reason": "The outer action is well defined only modulo Inn(N), which is normal in Aut(N); the proof uses f c_m f^{-1} = c_{f(m)}."
+      },
+      {
+        "id": "grp.homs.outer-automorphism-group",
+        "reason": "Out(N) = Aut(N)/Inn(N) is the target of the outer action."
+      },
+      {
+        "id": "grp.homs.injective-iff-trivial-kernel",
+        "reason": "Both proofs of the five lemma show injectivity by showing that the kernel of θ is trivial."
+      },
+      {
+        "id": "grp.classification.order-up-to-7",
+        "reason": "The example of the extensions of C2 by C2 uses that a group of order 4 is abelian, and the least-order arguments of the false statements use the list of groups of order at most 7."
+      },
+      {
+        "id": "grp.pgroups.order-p-squared",
+        "reason": "The example on C9 lists all extensions of C3 by C3 using that a group of order 9 is C9 or C3 x C3."
+      },
+      {
+        "id": "grp.homs.aut-of-cyclic",
+        "reason": "The example on C9 uses that the automorphisms of Z/9 are the maps x -> ux with u prime to 3."
+      },
+      {
+        "id": "grp.homs.automorphisms-permute-classes",
+        "reason": "The example of S4 over A4 shows that conjugation by (1 2) is not inner on A4 because it moves a 3-cycle out of its A4-class."
+      },
+      {
+        "id": "grp.cosets.lagrange",
+        "reason": "Proof B of the five lemma, the example of the extensions of C2 by C2 and the least-order arguments of the false statements use |G| = |N| |G/N| for a finite group G with normal subgroup N."
+      },
+      {
+        "id": "grp.series.composition-series",
+        "reason": "The statement of the extension problem and the solution of Exercise 11 use that every finite group has a composition series."
+      },
+      {
+        "id": "grp.series.jordan-holder",
+        "reason": "The statement of the extension problem explains its place in the classification of finite groups through composition factors, which Jordan–Hölder makes an invariant."
+      },
+      {
+        "id": "grp.classification.order-8",
+        "reason": "The solutions of Exercises 3, 12 and 13 run through the five groups of order 8, C8, C4 x C2, C2^3, D4 and Q8, as the complete list."
+      },
+      {
+        "id": "grp.nilpotent.nilpotent-group",
+        "reason": "The solution of Exercise 6 uses that abelian groups are nilpotent and that a group with trivial centre, whose upper central series never grows, is not."
+      },
+      {
+        "id": "grp.products.internal-direct-product",
+        "reason": "The solution of Exercise 16 concludes that G is the direct product of two normal subgroups that meet in e and together generate G."
+      },
+      {
+        "id": "grp.homs.aut-of-s3",
+        "reason": "The remark after Exercise 16 gives S3 as a group with trivial centre all of whose automorphisms are inner."
+      },
+      {
+        "id": "grp.zoo.a4-automorphisms",
+        "reason": "The example of S4 over A4 notes that Aut(A4) has 24 elements, so that Out(A4) has order 2."
+      },
+      {
+        "id": "grp.zoo.a4-elements-and-classes",
+        "reason": "The example of S4 over A4 uses that (1 2 3) and (1 3 2) lie in different conjugacy classes of A4, and lists the class of (1 2 3)."
+      },
+      {
+        "id": "grp.pgroups.aut-of-small-p-groups",
+        "reason": "The example on C9 and the solution of Exercise 14 use that the automorphisms of C_p x C_p are the invertible 2 x 2 matrices over F_p; both also give the reason in a clause."
+      },
+      {
+        "id": "grp.solvable.solvable-equivalent-definitions",
+        "reason": "The remark after Exercise 11 uses that a finite group is solvable exactly when its composition factors have prime order."
+      },
+      {
+        "id": "grp.permutations.centre-of-sn",
+        "reason": "The remark after Exercise 16 uses that S_n has trivial centre for n >= 3."
+      },
+      {
+        "id": "grp.permutations.aut-of-sn",
+        "reason": "The remark after Exercise 16 uses that every automorphism of S_n is inner for n >= 3, n != 6."
+      }
+    ],
+    "techniques": [
+      "tech.check-well-definedness",
+      "tech.act-on-normal-subgroup-by-automorphisms",
+      "tech.transport-structure-along-an-isomorphism",
+      "tech.compare-sizes-to-force-equality",
+      "tech.distinguish-by-an-invariant",
+      "tech.search-the-small-groups-first",
+      "tech.drop-a-hypothesis",
+      "tech.choose-a-section-and-measure-its-failure",
+      "tech.pin-down-a-map-by-generator-images",
+      "tech.look-at-the-smallest-case",
+      "tech.lift-from-a-quotient",
+      "tech.assemble-from-normal-subgroup-and-quotient",
+      "tech.tabulate-and-guess",
+      "tech.recognise-a-product-from-inside",
+      "tech.realise-inside-a-concrete-group"
+    ],
+    "connections": [
+      {
+        "from": "grp.extensions.equivalence-is-isomorphism",
+        "rel": "uses",
+        "to": "grp.homs.injective-iff-trivial-kernel",
+        "reason": "The injectivity half of both proofs shows that the kernel of θ is trivial, pushing an element of it into the kernel of π, then into ι(N), where ι' detects it."
+      },
+      {
+        "from": "grp.extensions.outer-action",
+        "rel": "uses",
+        "to": "grp.homs.inner-automorphisms",
+        "reason": "Changing the lift of q by an element m of N changes the automorphism of N by the inner automorphism c_m, so only the class modulo Inn(N) is defined."
+      },
+      {
+        "from": "grp.extensions.count-classes-on-a-middle-group",
+        "rel": "same-idea-as",
+        "to": "grp.actions.orbit-stabiliser",
+        "reason": "The extensions on a fixed (G, K) are a set on which Aut(K) × Aut(G/K) acts freely and transitively; the classes are the orbits of the image of Aut(G)_K, and the self-equivalences are the kernel of that image map, as stabilisers are in orbit–stabiliser."
+      },
+      {
+        "from": "grp.extensions.twisted-classes",
+        "rel": "contrasts-with",
+        "to": "grp.extensions.equivalence-is-isomorphism",
+        "reason": "An equivalence must be the identity on N and on Q; an isomorphism of pairs may move both, and twisting by Aut(N) × Aut(Q) is exactly the difference."
+      },
+      {
+        "from": "grp.extensions.extension-problem",
+        "rel": "uses",
+        "to": "grp.series.jordan-holder",
+        "reason": "A finite group is built from its composition factors by successive extensions, and Jordan–Hölder says which factors, so classification reduces to simple groups plus extension problems."
+      },
+      {
+        "from": "grp.extensions.false-isomorphic-kernels-isomorphic-quotients",
+        "rel": "same-idea-as",
+        "to": "grp.homs.false-iso-subgroups-iso-quotients",
+        "reason": "The same statement with the same witness, C4 x C2 with <(2,0)> and <(0,1)>; the homomorphisms cluster meets it among quotients, this lesson among extensions."
+      },
+      {
+        "from": "grp.extensions.extension",
+        "rel": "generalises",
+        "to": "grp.products.semidirect-product",
+        "reason": "A semidirect product N ⋊ Q with the inclusion of N and the projection to Q is an extension of N by Q; the split extensions of lesson.grp.extensions.split-extensions are exactly those equivalent to one of these."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/extension_problem.py"
+      ],
+      "attack": {
+        "date": "2026-12-05",
+        "objections": 14,
+        "open": 0,
+        "note": "two rounds: round 1 read the whole lesson; round 2 the 8 changed units, the front matter assumes, the Techniques section and the Check record; the round-2 fixes were not re-attacked"
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 87,
+      "last": 93,
+      "text": "# The extension problem and when two extensions are the same\n\nA normal subgroup $N$ of a group $G$ cuts $G$ into two pieces, $N$ and $G/N$. This lesson asks the reverse question: given the two pieces, which groups can be assembled from them, and when should two assemblies count as the same? Throughout, groups are written multiplicatively with identity $e$, and for an element $m$ of a group, $c_m$ is the inner automorphism $x \\mapsto m x m^{-1}$.\n\n## Two cases first"
+    },
+    {
+      "first": 116,
+      "last": 117,
+      "text": "## Statements"
+    },
+    {
+      "first": 182,
+      "last": 183,
+      "text": "## Proofs"
+    },
+    {
+      "first": 302,
+      "last": 303,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 404,
+      "last": 405,
+      "text": "## Exercises"
+    },
+    {
+      "first": 842,
+      "last": 912,
+      "text": "## Techniques in this lesson\n\n**[[tech.act-on-normal-subgroup-by-automorphisms]]: let $G$ act on a normal subgroup by conjugation.** The outer action is this move made into an invariant of the extension: $g \\mapsto \\kappa_g$ is a homomorphism $G \\to \\operatorname{Aut}(N)$, and $\\iota(N)$ acts through $\\operatorname{Inn}(N)$. Used in [[grp.extensions.outer-action]], in [[grp.extensions.eg-outer-action]], and in Exercises 1, 16 (where its kernel $C_G(\\iota(N))$ is the complement) and 17 (where it embeds the extension in $\\operatorname{Aut}(N) \\times Q$). Where else: [[grp.homs.n-over-c]]; [[grp.extensions.burnside-normal-complement]].\n\n**[[tech.check-well-definedness]]: take two representatives and compare.** Lifts of an element of $Q$ differ by an element of $\\iota(N)$, so whatever is defined from a lift must be checked against the choice. Used in [[grp.extensions.outer-action]] part 2 and Exercise 2 (the automorphisms change by an inner one), in the definition of $\\beta$ in the proof of [[grp.extensions.twisted-classes]], in the invariant $\\sigma$ of [[grp.extensions.eg-extensions-of-c2-by-c2]] and of [[grp.extensions.false-isomorphic-middle-groups-equivalent]], and in Exercise 15. Where else: [[grp.cosets.quotient-group]]; [[grp.extensions.transfer]].\n\n**[[tech.transport-structure-along-an-isomorphism]]: carry a statement across an isomorphism.** An isomorphism of middle groups carries one extension to another with the same middle group, and part 3 of [[grp.extensions.count-classes-on-a-middle-group]] and the proof of [[grp.extensions.twisted-classes]] move extensions along it instead of re-proving anything. Where else: [[grp.actions.stabilisers-conjugate]]; [[grp.homs.characteristic-subgroup]].\n\n**[[tech.compare-sizes-to-force-equality]]: an injective map between finite sets of one size is bijective.** Proof B of [[grp.extensions.equivalence-is-isomorphism]], which needs finiteness. Where else: [[grp.cosets.lagrange]]; [[grp.homs.fixed-point-free-automorphism]].\n\n**[[tech.distinguish-by-an-invariant]]: compute something every equivalence preserves.** The action, the outer action and the square of a lift ($\\sigma$) separate classes in [[grp.extensions.eg-extensions-of-c2-by-c2]], [[grp.extensions.eg-outer-action]], [[grp.extensions.false-isomorphic-middle-groups-equivalent]] and Exercises 13 and 14. Where else: [[grp.classification.order-8]]; [[grp.extensions.false-pairing-determines-class]].\n\n**[[tech.search-the-small-groups-first]] and [[tech.look-at-the-smallest-case]]: test on the small groups, and settle the smallest case fully.** The witnesses of the false statements here are all small groups: $C_4$ and $V_4$, of order $4$, the least possible; $C_4 \\times C_2$, of order $8$, the least possible for each of the three statements it refutes ([[grp.extensions.false-isomorphic-middle-groups-equivalent]], [[grp.extensions.false-isomorphic-kernels-isomorphic-quotients]] and the dual statement inside that unit); $V_4$ again for the two weakened five lemmas; and $S_3 \\times C_2$ for lifts that fail to give an action. Exercises 5, 6 and 10 ask for such witnesses ($D_4$, $S_3$ and $C_2$ inside $C_4$; in Exercise 6 the order $6$ is shown to be least), and Exercise 14 starts from $p = 2$. Where else: [[grp.zoo.counterexamples]]; [[grp.pgroups.order-p-squared]].\n\n**[[tech.drop-a-hypothesis]]: remove one hypothesis and look for a witness.** The two false versions of the five lemma, [[grp.extensions.false-five-lemma-kernel-into-kernel]] and [[grp.extensions.false-five-lemma-without-quotient]], drop one condition each. Where else: [[grp.cosets.lagrange]]; [[grp.zoo.counterexamples]].\n\n**[[tech.choose-a-section-and-measure-its-failure]]: pick lifts and record how far they are from a homomorphism.** Exercise 8 (the flaw is to ignore the failure) and [[grp.extensions.false-lifts-give-an-action]] (the failure is an inner automorphism). This is the starting point of [[grp.extensions.factor-set]]. Where else: [[grp.extensions.transfer]]; [[grp.solvable.schur-zassenhaus]].\n\n**[[tech.pin-down-a-map-by-generator-images]]: a homomorphism is fixed by the image of a generator.** Exercises 4 and 9, and the automorphisms of $C_9$ in [[grp.extensions.eg-c9-two-ways]]. Where else: [[grp.homs.aut-of-cyclic]]; [[grp.products.semidirect-isomorphism-criterion]].\n\n**[[tech.lift-from-a-quotient]] and [[tech.assemble-from-normal-subgroup-and-quotient]]: pull a series of $Q$ back to $G$ and join it to a series of $N$.** Exercise 11. Where else: [[grp.solvable.closure-properties]]; [[grp.homs.correspondence]].\n\n**[[tech.tabulate-and-guess]]: tabulate small cases and conjecture.** Exercise 14. Where else: [[grp.classification.order-up-to-15]]; [[grp.pgroups.counting-subgroups]].\n\n**[[tech.recognise-a-product-from-inside]]: find two normal subgroups meeting only in $e$ whose product is the group.** Exercise 16. Where else: [[grp.products.internal-direct-product]]; [[grp.sylow.order-pq]].\n\n**[[tech.realise-inside-a-concrete-group]]: model the group inside a known one.** Exercise 17, where every extension of a centreless $N$ lives inside $\\operatorname{Aut}(N) \\times Q$. Where else: [[grp.permutations.cayley]]; [[grp.products.holomorph]].\n\n**A move without a registry entry.** To count extensions on one middle group, compare $\\operatorname{Aut}(G)_K$ with $\\operatorname{Aut}(K) \\times \\operatorname{Aut}(G/K)$: [[grp.extensions.count-classes-on-a-middle-group]], used in [[grp.extensions.eg-c9-two-ways]], [[grp.extensions.false-isomorphic-middle-groups-equivalent]] and Exercises 12, 13 and 14. Exercises 3, 7 and 12 are tagged with no technique from the registry, and each says what it does instead.\n\n## Connections\n\n- **What this lesson uses.** The first isomorphism theorem ([[grp.homs.first-isomorphism]]) identifies $G/\\iota(N)$ with $Q$ and turns each surjection with kernel $K$ into an isomorphism $G/K \\to Q$. Inner and outer automorphisms ([[grp.homs.inner-automorphisms]], [[grp.homs.outer-automorphism-group]]) are the target of the outer action. Lagrange's theorem gives $|G| = |N|\\,|G/N|$, used in Proof B of the five lemma, in [[grp.extensions.eg-extensions-of-c2-by-c2]] and in the least-order arguments of the false statements. Composition series and Jordan–Hölder ([[grp.series.composition-series]], [[grp.series.jordan-holder]]) explain why the extension problem is the problem.\n- **What uses it.** Every later lesson of the cluster works up to equivalence. [[lesson.grp.extensions.split-extensions]] picks out the extensions equivalent to a semidirect product; [[grp.extensions.factor-set]] turns the classes with abelian kernel and a fixed action into the group $H^2(Q, N)$, and its count must agree with [[grp.extensions.count-classes-on-a-middle-group]] (it does on every case computed here: Exercises 13 and 14); [[grp.extensions.derivation]] gives the self-equivalences of Exercise 15 their name.\n- **What it is the same idea as.** The count of classes on one middle group is an orbit count ([[grp.actions.orbit-stabiliser]]): $\\operatorname{Aut}(K) \\times \\operatorname{Aut}(G/K)$ acts simply transitively on the extensions on $(G, K)$, and the classes are the orbits of the image of $\\operatorname{Aut}(G)_K$. The injectivity half of the five lemma is the argument of [[grp.homs.injective-iff-trivial-kernel]] carried through two kernels in turn.\n- **What it generalises.** A semidirect product ([[grp.products.semidirect-product]]) and a direct product ([[grp.products.direct-product]]) are extensions, with the inclusion and the projection; the classification of semidirect products up to isomorphism by actions up to automorphisms ([[grp.products.semidirect-isomorphism-criterion]]) is the split case of [[grp.extensions.twisted-classes]].\n- **What it is easily confused with.** Equivalence of extensions and isomorphism of middle groups: [[grp.extensions.false-isomorphic-middle-groups-equivalent]]. Isomorphic kernels and isomorphic quotients inside one group: [[grp.extensions.false-isomorphic-kernels-isomorphic-quotients]] is the same statement, with the same witness, as [[grp.homs.false-iso-subgroups-iso-quotients]], met there among quotients and here among extensions. A morphism of extensions and a homomorphism that merely respects $N$: [[grp.extensions.false-five-lemma-kernel-into-kernel]]. The action of $Q$ on $N$, which exists for abelian $N$, and the outer action, which is all there is in general: [[grp.extensions.false-lifts-give-an-action]].\n- **Outside group theory.** The five lemma and the notion of equivalent extensions are the same for modules over a ring, where the classes with fixed ends form a group $\\operatorname{Ext}^1$. No further connection was looked for.\n\n## Check record\n\nWritten on 5 December 2026, and attacked twice the same day. Every unit is marked `attacked`: round 1 examined all of them.\n\n**Attack, round 1 (5 December 2026).** A second agent, given only the text, re-derived every proof and exercise solution by hand and recomputed by its own brute-force scripts the classes of extensions for kernel and quotient $C_2$ and $C_2$, $C_3$ and $C_3$, $C_2$ and $C_3$, $C_3$ and $C_2$, $V_4$ and $C_2$, $C_2$ and $C_4$, $C_5$ and $C_5$, $C_2$ and $V_4$, $C_4$ and $C_2$, the table of Exercise 3, $|\\operatorname{Aut}(A_4)| = 24$ and the non-conjugacy of $(1\\,2\\,3)$ and $(1\\,3\\,2)$ in $A_4$, all in agreement with the text. It found no step of any proof or solution wrong. It raised nine objections, all fixed:\n\n1. Techniques in this lesson (not a unit), the paragraph on searching the small groups; error. \"Every false statement here has its least witness found among $C_4$, $V_4$, $S_3$, $C_4 \\times C_2$ and $D_4$\" was false: the witness for lifts that fail to give an action is $S_3 \\times C_2$, the two weakened five lemmas have witnesses of order $2$ once $N$ or $Q$ may be trivial, and $D_4$ witnesses no false statement. Answer: fixed: the paragraph now names the witness of each false statement and claims leastness only where a unit proves it (order $4$, order $8$ twice, and order $6$ in Exercise 6).\n2. Front matter `assumes`; gap. Solutions used the groups of order $8$, nilpotency, the internal direct product and the automorphisms of $S_3$ without listing them, and the example on $A_4$ stated $|\\operatorname{Aut}(A_4)| = 24$ without a source. Answer: fixed: [[grp.classification.order-8]], [[grp.nilpotent.nilpotent-group]], [[grp.products.internal-direct-product]], [[grp.homs.aut-of-s3]] and [[grp.zoo.a4-automorphisms]] are added to `assumes` with reasons, and the example cites the last. [[grp.homs.correspondence]] is not added: Exercise 11 proves by hand the part of it that it uses, and cites it only as a cross-reference.\n3. grp.extensions.eg-outer-action; unclear. The conclusion for $A_4$ by $C_2$ followed already from the short five lemma, since $S_4$ and $A_4 \\times C_2$ are not isomorphic. Answer: fixed, but not as the attacker proposed: \"no isomorphism of pairs exists\" is equally empty when the middle groups differ. The example now says that the middle groups already differ, with the reason (orders of elements), that the $A_4$ case shows how an outer action is computed for a non-abelian kernel, and that the $D_4$ case is the one where middle group and image are the same and only the action separates the extensions; it says so in the $D_4$ paragraph. The script asserts the orders of elements.\n4. grp.extensions.false-isomorphic-middle-groups-equivalent (\"Why order 8 is least\"); unclear. The cases $(|N|, |Q|) = (2, 3)$ and $(3, 2)$ were merged, and \"in each middle group of order $6$ the subgroup $K$ is the only subgroup of its order\" read wrongly for $S_3$ with $K$ of order $2$. Answer: fixed: the two cases are separate; for $(2, 3)$ the text says that $S_3$ is not a middle group, because its subgroups of order $2$ are conjugate. The script asserts the new claims.\n5. grp.extensions.false-five-lemma-kernel-into-kernel; nit. The true statement was credited to Part 2 of [[grp.extensions.twisted-classes]], which only asserts that some isomorphism exists. Answer: fixed: $\\theta$ is shown to be a morphism from the twist $E^{(\\alpha,\\beta)}$ to $E'$, hence an isomorphism by the short five lemma.\n6. grp.extensions.equivalence-is-isomorphism.proof-injective-and-equal-orders (the comparison paragraph); nit. The same steps prove the short five lemma for modules, not the five lemma. Answer: fixed.\n7. x.grp.extensions.extension-problem.07 (Where else); nit. The kernel argument was credited to [[grp.homs.first-isomorphism]] instead of [[grp.homs.injective-iff-trivial-kernel]]. Answer: fixed.\n8. x.grp.extensions.extension-problem.09 and the Check record; unclear. The exercise answers a question about every $n \\ge 1$, which a script can check only for finitely many $n$, so the `script` mark claimed too much. Answer: fixed: the unit is no longer marked `script`, and the script's check of it, for $n \\le 60$, is listed below among the instances.\n9. grp.extensions.eg-c9-two-ways and x.grp.extensions.extension-problem.14 (b); nit. \"Upper triangular\" holds only for matrices acting on column vectors, and the convention was not stated. Answer: fixed: both units now say \"acting on column vectors\".\n\n**Attack, round 2 (5 December 2026).** A second agent, given only the text, examined the units that changed after round 1 or had an objection in it: [[grp.extensions.equivalence-is-isomorphism.proof-injective-and-equal-orders]], [[grp.extensions.eg-c9-two-ways]], [[grp.extensions.eg-outer-action]], [[grp.extensions.false-isomorphic-middle-groups-equivalent]], [[grp.extensions.false-five-lemma-kernel-into-kernel]], and Exercises 7, 9 and 14; also the front matter `assumes`, the section \"Techniques in this lesson\" and this record. It re-derived each by hand and recomputed by script the $A_4$-class of $(1\\,2\\,3)$, the orders of the elements of $A_4 \\times C_2$, Exercise 14 for $p = 2, 3, 5$ and Exercise 9 for $n \\le 60$, all in agreement with the text. It found all nine round-1 objections resolved. It raised five new objections, all fixed:\n\n1. grp.extensions.false-isomorphic-middle-groups-equivalent (\"Why order 8 is least\"); error. \"All groups involved are cyclic or $S_3$\" was false for $(|N|, |Q|) = (2, 2)$, where $V_4$ is a middle group; the argument was not affected, since that case is settled by [[grp.extensions.eg-extensions-of-c2-by-c2]]. Answer: fixed: the sentence now speaks only of the cases $(2, 3)$ and $(3, 2)$, where $N$ and $Q$ are cyclic of prime order and the middle group is $C_6$ or $S_3$.\n2. grp.extensions.eg-outer-action; nit. That $(1\\,2\\,3)$ and $(1\\,3\\,2)$ are not conjugate in $A_4$ had neither a reason nor a citation. Answer: fixed: the example now cites [[grp.zoo.a4-elements-and-classes]] (added to `assumes`) and gives the reason: $A_4 = V \\langle (1\\,2\\,3) \\rangle$, so the class of $(1\\,2\\,3)$ is its set of conjugates by $V$, which is listed and does not contain $(1\\,3\\,2)$. The script asserts the product decomposition, the list and the exclusion.\n3. Techniques in this lesson (not a unit), the paragraph on searching the small groups; nit. \"The least possible for both statements it refutes\" miscounted: $C_4 \\times C_2$ refutes three statements, each with order $8$ least. Answer: fixed: \"each of the three statements it refutes\", with the two units named and the dual statement mentioned.\n4. Front matter `assumes` and Connections; nit. (a) Lagrange's theorem is used also in [[grp.extensions.eg-extensions-of-c2-by-c2]], so \"Lagrange's theorem enters only Proof B\" was false. (b) The remark after Exercise 11 (solvable exactly when the composition factors have prime order) and the remark after Exercise 16 ($S_n$ for $n \\ge 3$, $n \\ne 6$, has trivial centre and only inner automorphisms) rested on uncited facts. Answer: fixed: (a) the `assumes` reason for [[grp.cosets.lagrange]] and the Connections sentence now name Proof B, the example of $C_2$ by $C_2$ and the least-order arguments of the false statements, which also use $|G| = |N|\\,|G/N|$; (b) the remarks now cite [[grp.solvable.solvable-equivalent-definitions]], [[grp.permutations.centre-of-sn]] and [[grp.permutations.aut-of-sn]], and all three are added to `assumes`.\n5. grp.extensions.eg-c9-two-ways and x.grp.extensions.extension-problem.14 (b); nit. That the automorphisms of $C_p \\times C_p$ are the invertible matrices over $\\mathbb{F}_p$, and that they permute the lines transitively, were stated without reason. Answer: fixed: both units now say why (a homomorphism respects multiplication by integers, so it is $\\mathbb{F}_p$-linear; a non-zero vector is the first column of an invertible matrix) and cite [[grp.pgroups.aut-of-small-p-groups]], added to `assumes`. The script now asserts, for $p = 3$, that the automorphisms are exactly the $48$ invertible matrices, that they permute the four lines transitively, and that those fixing $K$ are upper triangular with every diagonal pair occurring.\n\n**Changed after round 2, and not re-attacked.** The text of six units changed: [[grp.extensions.eg-c9-two-ways]], [[grp.extensions.eg-outer-action]], [[grp.extensions.false-isomorphic-middle-groups-equivalent]], and Exercises 11, 14 and 16 (in Exercises 11 and 16 only the remark after the proof); so did the front matter `assumes`, the sections \"Techniques in this lesson\" and \"Connections\", and this record. No attacker has read these changes.\n\n**Script.** `checks/extension_problem.py` builds every group as a multiplication table and computes extensions without using any theorem of the lesson: for groups $N$, $Q$ and each group $G$ of order $|N|\\,|Q|$ from the known lists of small groups (orders up to $9$, and $25$, $12$ where needed), it enumerates all pairs $(\\iota, \\pi)$ and finds the equivalence classes as orbits of $\\operatorname{Aut}(G)$. It asserts every concrete claim of the pair; of [[grp.extensions.eg-extensions-of-c2-by-c2]], [[grp.extensions.eg-c9-two-ways]] (with the automorphisms of $C_3 \\times C_3$ as invertible matrices, their transitive action on the lines and the stabiliser of $K$) and [[grp.extensions.eg-outer-action]] (with the $A_4$-class of $(1\\,2\\,3)$); of all six false statements, including each \"least order\" claim, checked by brute force over the groups of smaller order; and the answers of Exercises 1, 3, 4, 5, 6, 10, 12 and 13. These units are marked `script`.\n\nIt also checks instances only, which do not earn the mark: the short five lemma for every morphism between extensions of order $4$, $8$ and $9$; the count of [[grp.extensions.count-classes-on-a-middle-group]] for every normal subgroup of every group in eight cases (kernel and quotient $C_2$ and $C_2$, $C_2$ and $C_3$, $C_3$ and $C_2$, $C_3$ and $C_3$, $V_4$ and $C_2$, $C_4$ and $C_2$, $C_2$ and $V_4$, $C_2$ and $C_4$); the twist and the change of action in [[grp.extensions.twisted-classes]] on $D_4$; the answer of Exercise 9 for $n \\le 60$; the table of Exercise 14 for $p = 2, 3, 5$, its invariant $c$ and its counts of self-equivalences; Exercise 15 for seventeen extensions on six middle groups; Exercises 16 and 17 for $N = S_3$, $Q = C_2$. The count for Exercise 13 is also checked a second way, by normalised factor sets for each action of $C_2$ on $V_4$.\n\n**Not checked by any script.** All proofs; the fill-step, order-lines and find-flaw exercises (2, 7, 8); the general statements of Exercises 9, 11, 14, 15, 16 and 17. The lists of groups of small order are taken from [[grp.classification.order-up-to-7]], [[grp.classification.order-8]] and [[grp.pgroups.order-p-squared]], and the script asserts only that the groups in each list are pairwise non-isomorphic."
+    }
+  ],
+  "units": [
+    "grp.extensions.pair-two-ways-to-differ",
+    "grp.extensions.extension",
+    "grp.extensions.equivalence-is-isomorphism",
+    "grp.extensions.outer-action",
+    "grp.extensions.twisted-classes",
+    "grp.extensions.count-classes-on-a-middle-group",
+    "grp.extensions.extension-problem",
+    "grp.extensions.equivalence-is-isomorphism.proof-chase-kernel-and-image",
+    "grp.extensions.equivalence-is-isomorphism.proof-injective-and-equal-orders",
+    "grp.extensions.outer-action.proof-conjugate-and-pull-back",
+    "grp.extensions.twisted-classes.proof-read-off-the-twist",
+    "grp.extensions.count-classes-on-a-middle-group.proof-free-action-and-cosets",
+    "grp.extensions.eg-extensions-of-c2-by-c2",
+    "grp.extensions.eg-c9-two-ways",
+    "grp.extensions.eg-outer-action",
+    "grp.extensions.false-kernel-and-quotient-determine-group",
+    "grp.extensions.false-isomorphic-middle-groups-equivalent",
+    "grp.extensions.false-isomorphic-kernels-isomorphic-quotients",
+    "grp.extensions.false-five-lemma-kernel-into-kernel",
+    "grp.extensions.false-five-lemma-without-quotient",
+    "grp.extensions.false-lifts-give-an-action",
+    "x.grp.extensions.extension-problem.01",
+    "x.grp.extensions.extension-problem.02",
+    "x.grp.extensions.extension-problem.03",
+    "x.grp.extensions.extension-problem.04",
+    "x.grp.extensions.extension-problem.05",
+    "x.grp.extensions.extension-problem.06",
+    "x.grp.extensions.extension-problem.07",
+    "x.grp.extensions.extension-problem.08",
+    "x.grp.extensions.extension-problem.09",
+    "x.grp.extensions.extension-problem.10",
+    "x.grp.extensions.extension-problem.11",
+    "x.grp.extensions.extension-problem.12",
+    "x.grp.extensions.extension-problem.13",
+    "x.grp.extensions.extension-problem.14",
+    "x.grp.extensions.extension-problem.15",
+    "x.grp.extensions.extension-problem.16",
+    "x.grp.extensions.extension-problem.17"
+  ]
+}

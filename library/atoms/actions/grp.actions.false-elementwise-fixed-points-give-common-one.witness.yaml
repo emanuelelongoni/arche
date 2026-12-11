@@ -1,0 +1,15 @@
+id: grp.actions.false-elementwise-fixed-points-give-common-one.witness
+kind: witness
+cluster: actions
+status: draft
+body: |-
+  Let $V_4 = \lbrace e, a, b, c \rbrace$, with $a^2 = b^2 = c^2 = e$ and $ab = c$. It has three subgroups of order $2$, $\langle a \rangle$, $\langle b \rangle$ and $\langle c \rangle$, each with $2$ left cosets. Let $V_4$ act by left multiplication on the set $X$ of these $6$ cosets. The element $a$ fixes the two cosets of $\langle a \rangle$: $a x \langle a \rangle = x a \langle a \rangle = x \langle a \rangle$, using that $V_4$ is abelian. Likewise $b$ and $c$ each fix two cosets, and $e$ fixes all six. But $a$ swaps the two cosets of $\langle b \rangle$, and so on round, so each of the three pairs of cosets is an orbit of size $2$ and no point is fixed by all of $V_4$.
+
+  *Where the argument fails.* The congruence says $|\operatorname{Fix}(g)| \equiv |X| \equiv |\operatorname{Fix}_{V_4}(X)| \pmod 2$. Here $|X| = 6$, so all three numbers are even: $|\operatorname{Fix}(a)| = 2$ and $|\operatorname{Fix}_{V_4}(X)| = 0$ agree modulo $2$. A congruence says nothing about whether a number is $0$ or $2$. The congruence alone forces a fixed point only when $p$ does not divide $|X|$; when $p$ divides $|X|$, it forces more fixed points only once one is known (statement 2 of [[grp.actions.fixed-point-exists]]).
+source:
+  path: lessons/groups/actions/08-fixed-point-congruence.md
+  first: 329
+  last: 337
+refutes: grp.actions.false-elementwise-fixed-points-give-common-one
+references:
+- grp.actions.fixed-point-exists

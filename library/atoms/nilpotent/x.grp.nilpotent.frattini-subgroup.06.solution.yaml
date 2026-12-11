@@ -1,0 +1,37 @@
+id: x.grp.nilpotent.frattini-subgroup.06.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  **Answer.** (a) $96$. (b) $384$. (c) $24$ each.
+
+  (a) A pair fails to generate exactly when both its elements lie in one maximal subgroup, since every proper subgroup of a finite group lies in a maximal one. The maximal subgroups of $A_4$ are $V_4$ and the four subgroups of order $3$ ([[grp.zoo.a4-subgroup-lattice]]). There are $16$ pairs inside $V_4$ and $9$ inside each subgroup of order $3$. Two different maximal subgroups of $A_4$ meet only in $e$, so the only pair counted more than once is $(e, e)$, which is counted $5$ times. The number of pairs that fail is $16 + 4 \cdot 9 - 4 = 48$, and $144 - 48 = 96$ pairs generate.
+
+  (b) Let $G = SL_2(\mathbb{F}_3)$ and $Z = \Phi(G)$. By part 1 of [[grp.nilpotent.generators-modulo-frattini]], a pair $(x, y)$ generates $G$ exactly when $(xZ, yZ)$ generates $G/Z \cong A_4$. Each of the $96$ generating pairs of cosets contains $2 \cdot 2 = 4$ pairs of elements. So $G$ has $4 \cdot 96 = 384$ ordered generating pairs.
+
+  (c) Each of the three groups has a Frattini subgroup of order $2$ with quotient $V_4$ ([[grp.nilpotent.eg-generating-pairs-through-the-frattini-quotient]]). Two elements of $V_4$ generate it exactly when they are different and neither is the identity: $3 \cdot 2 = 6$ pairs. As in (b), each group has $4 \cdot 6 = 24$.
+source:
+  path: lessons/groups/nilpotent/09-frattini-subgroup.md
+  first: 635
+  last: 658
+solves: x.grp.nilpotent.frattini-subgroup.06
+techniques:
+- atom: tech.lift-from-a-quotient
+  citation: '[[tech.put-it-inside-a-maximal-subgroup]] in (a), [[tech.lift-from-a-quotient]] in (b) and
+    (c).'
+- atom: tech.put-it-inside-a-maximal-subgroup
+  citation: '[[tech.put-it-inside-a-maximal-subgroup]] in (a), [[tech.lift-from-a-quotient]] in (b) and
+    (c).'
+references:
+- grp.nilpotent.action-on-frattini-quotient
+- grp.nilpotent.eg-generating-pairs-through-the-frattini-quotient
+- grp.nilpotent.generators-modulo-frattini
+- grp.zoo.a4-subgroup-lattice
+- tech.lift-from-a-quotient
+- tech.put-it-inside-a-maximal-subgroup
+annotations:
+  technique_note:
+  - '[[tech.put-it-inside-a-maximal-subgroup]] in (a), [[tech.lift-from-a-quotient]] in (b) and (c).'
+  related_uses:
+  - The general count, for tuples of any length, is Exercise 8. For a $p$-group it gives $|\Phi(G)|^d\,|GL_d(\mathbb{F}_p)|$
+    generating $d$-tuples when $d$ is the least number of generators, which is the count behind [[grp.nilpotent.action-on-frattini-quotient]].

@@ -1,0 +1,45 @@
+id: grp.free.cyclic-and-abelian-presentations.proof-normal-forms-and-the-named-group
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof of the theorem on cyclic groups and products.**
+
+  *Idea.* In each case the relators push every word into a standard shape, and the named group, with the named images, satisfies the relators and gives the shapes different values. The recognition theorem does the rest.
+
+  *Statement 1.* The move $a^{-1} \to a^{-1} a^n \to a^{n-1}$ (insert the relator, then delete $a^{-1} a$) removes inverse letters, and deleting copies of the relator $a^n$ turns $a^k$, $k \ge 0$, into $a^{k'}$ with $k'$ the remainder of $k$ on division by $n$. So $W = \lbrace a^k : 0 \le k < n \rbrace$ is a set of normal forms. In $C_n$, $x^n = e$, so $\varphi(a) = x$ satisfies the relator; $x$ generates $C_n$; and the values $x^k$, $0 \le k < n$, are different because $\lvert x \rvert = n$. By [[grp.free.presentation-recognition]], statement 2, $\langle a \mid a^n \rangle \cong C_n$.
+
+  *Statement 2.* With no relators, free cancellation turns every word into $a^k$ for some $k \in \mathbb{Z}$, so these words form a set of normal forms. In $\mathbb{Z}$, with $\varphi(a) = 1$, the value of $a^k$ is $k$, so the values are different and $1$ generates. Recognition gives $\langle a \mid \ \rangle \cong \mathbb{Z}$. (This is also [[grp.free.free-group-small-rank]], since $\langle a \mid \ \rangle = F(a)$.)
+
+  *Statement 3.* The relator $a b a^{-1} b^{-1}$ gives the relation $ab = ba$, and from it ordinary algebra derives $a^{-1} b = b a^{-1}$, $a b^{-1} = b^{-1} a$ and $a^{-1} b^{-1} = b^{-1} a^{-1}$ (as in [[grp.free.eg-z-squared]]); these may be used as moves ([[grp.free.normal-form-set]]). With them every letter $a^{\pm 1}$ can be carried to the left of every letter $b^{\pm 1}$, giving $a^p b^q$ with $p, q \in \mathbb{Z}$. As in statement 1, the relators $a^m$ and $b^n$ turn this into $a^i b^j$ with $0 \le i < m$ and $0 \le j < n$. So these $mn$ words are normal forms. In $C_m \times C_n$ the elements $(y, e)$ and $(e, x)$ have orders $m$ and $n$ and commute, so they satisfy the three relators; they generate, since $a^i b^j$ has value $(y^i, x^j)$; and these $mn$ values are different. Recognition gives the isomorphism.
+
+  *Statement 4.* [[grp.free.eg-z-squared]] shows that the words $a^p b^q$, $p, q \in \mathbb{Z}$, are normal forms for the relation $ab = ba$, and that in $\mathbb{Z} \times \mathbb{Z}$ with $a \mapsto (1, 0)$ and $b \mapsto (0, 1)$ the relation holds, the two values generate, and $a^p b^q$ has value $(p, q)$, so the values are different. Recognition gives the isomorphism. $\blacksquare$
+source:
+  path: lessons/groups/free/08-von-dyck.md
+  first: 292
+  last: 307
+cited_uses:
+- atom: grp.free.eg-z-squared
+  citation: '[[grp.free.presentation-recognition]], [[grp.free.normal-form-set]], [[grp.free.eg-z-squared]],
+    [[grp.products.direct-product]].'
+- atom: grp.free.normal-form-set
+  citation: '[[grp.free.presentation-recognition]], [[grp.free.normal-form-set]], [[grp.free.eg-z-squared]],
+    [[grp.products.direct-product]].'
+- atom: grp.free.presentation-recognition
+  citation: '[[grp.free.presentation-recognition]], [[grp.free.normal-form-set]], [[grp.free.eg-z-squared]],
+    [[grp.products.direct-product]].'
+- atom: grp.products.direct-product
+  citation: '[[grp.free.presentation-recognition]], [[grp.free.normal-form-set]], [[grp.free.eg-z-squared]],
+    [[grp.products.direct-product]].'
+legacy_target: grp.free.cyclic-and-abelian-presentations
+references:
+- grp.free.eg-z-squared
+- grp.free.free-group-small-rank
+- grp.free.normal-form-set
+- grp.free.presentation-recognition
+- grp.products.direct-product
+annotations:
+  uses_note:
+  - '[[grp.free.presentation-recognition]], [[grp.free.normal-form-set]], [[grp.free.eg-z-squared]], [[grp.products.direct-product]].'
+  packaging:
+  - 'Direct, four times: an upper bound by normal forms and a model.'

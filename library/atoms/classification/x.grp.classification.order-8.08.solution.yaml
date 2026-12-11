@@ -1,0 +1,37 @@
+id: x.grp.classification.order-8.08.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  (a) *With $N \cong C_4$.* Take $N = \langle r \rangle$, of index $2$ and so normal, and $H = \lbrace e, s \rbrace$. Then $N \cap H = \lbrace e \rbrace$ because $s$ is not a rotation, and $NH$ has $4 \cdot 2 / 1 = 8$ elements by the product formula, so $NH = D_4$.
+
+  *With $N \cong V_4$.* Take $N = \lbrace e, r^2, s, r^2 s \rbrace$. It is a subgroup: $r^2$, $s$ and $r^2 s$ are involutions, and the product of any two of them is the third ($r^2 \cdot s = r^2 s$, and $s \cdot r^2 s = r^{-2} s^2 = r^2$ since $s r^2 s^{-1} = r^{-2}$, and the other products follow, as the three commute). It has index $2$, so it is normal, and $H = \lbrace e, rs \rbrace$. Since $rs \notin N$, again $N \cap H = \lbrace e \rbrace$ and $NH = D_4$.
+
+  The two are different splittings: in the first the normal factor is cyclic, in the second it is not.
+
+  (b) Every subgroup of $Q_8$ other than $\lbrace 1 \rbrace$ contains $-1$. Indeed, such a subgroup contains some $g \ne 1$; if $g = -1$ we are done, and otherwise $g$ is one of $\pm i, \pm j, \pm k$, and $g^2 = -1$ lies in the subgroup. So if $N$ and $H$ are both different from $\lbrace 1 \rbrace$, then $-1 \in N \cap H$, and $N \cap H \ne \lbrace 1 \rbrace$. (Proper subgroups are not even needed for this: the conclusion holds as soon as both are non-trivial.) $\blacksquare$
+source:
+  path: lessons/groups/classification/03-order-8.md
+  first: 576
+  last: 598
+solves: x.grp.classification.order-8.08
+techniques:
+- atom: tech.recognise-a-product-from-inside
+  citation: '[[tech.recognise-a-product-from-inside]] in (a); [[tech.rule-out-a-complement-by-element-orders]]
+    in (b): every element of order $2$ of the group lies in $N$, so no complement can contain one.'
+- atom: tech.rule-out-a-complement-by-element-orders
+  citation: '[[tech.recognise-a-product-from-inside]] in (a); [[tech.rule-out-a-complement-by-element-orders]]
+    in (b): every element of order $2$ of the group lies in $N$, so no complement can contain one.'
+references:
+- grp.pgroups.unique-subgroup-of-order-p
+- grp.products.complement
+- tech.recognise-a-product-from-inside
+- tech.rule-out-a-complement-by-element-orders
+annotations:
+  technique_note:
+  - '[[tech.recognise-a-product-from-inside]] in (a); [[tech.rule-out-a-complement-by-element-orders]]
+    in (b): every element of order $2$ of the group lies in $N$, so no complement can contain one.'
+  related_uses:
+  - Complements and split extensions are [[grp.products.complement]]; the same obstruction (the only involution
+    lies in every non-trivial subgroup) shows in [[grp.pgroups.unique-subgroup-of-order-p]] that generalised
+    quaternion groups never split, and Exercise 10 below uses the fact about $-1$ again.

@@ -1,0 +1,38 @@
+id: grp.linear.eg-reduce-a-matrix-over-f5
+kind: example
+cluster: linear
+status: draft
+body: |-
+  **Example (a matrix over $\mathbb{F}_5$ reduced to $u\,P_w\,b$, and its permutation read from ranks).** Let
+
+  $$g = \begin{pmatrix} 4 & 3 & 4 \\ 1 & 2 & 0 \\ 0 & 4 & 2 \end{pmatrix} \in GL_3(\mathbb{F}_5).$$
+
+  *By the algorithm.* Column $1$: the lowest non-zero entry is in row $2$, so $w(1) = 2$, with pivot $1$. Clear above it: add $1$ times row $2$ to row $1$, that is, multiply on the left by $E_{12}(1)$; row $1$ becomes $(5, 5, 4) = (0, 0, 4)$. Clear to the right of the pivot: add $3$ times column $1$ to column $2$ (multiply on the right by $E_{12}(3)$), which turns the entry $2$ of row $2$ into $2 + 3 = 0$ and changes nothing else, column $1$ being zero outside row $2$. Now
+
+  $$m = \begin{pmatrix} 0 & 0 & 4 \\ 1 & 0 & 0 \\ 0 & 4 & 2 \end{pmatrix}.$$
+
+  Column $2$: the lowest non-zero entry is in row $3$, so $w(2) = 3$, with pivot $4$. Nothing above it needs clearing. To its right stands $2$: add $2$ times column $2$ to column $3$ (multiply on the right by $E_{23}(2)$), since $2 + 2 \cdot 4 = 10 = 0$. Column $3$ now has its only non-zero entry in row $1$, so $w(3) = 1$:
+
+  $$E_{12}(1)\; g\; E_{12}(3)\,E_{23}(2) = \begin{pmatrix} 0 & 0 & 4 \\ 1 & 0 & 0 \\ 0 & 4 & 0 \end{pmatrix} = P_w\,\mathrm{diag}(1, 4, 4), \qquad w = 231.$$
+
+  Solving for $g$, with $E_{ab}(c)^{-1} = E_{ab}(-c)$:
+
+  $$g = E_{12}(4)\; P_w\; b, \qquad b = \mathrm{diag}(1, 4, 4)\,E_{23}(3)\,E_{12}(2) = \begin{pmatrix} 1 & 2 & 0 \\ 0 & 4 & 2 \\ 0 & 0 & 4 \end{pmatrix}.$$
+
+  Here $\ell(w) = 2$, and $U_w$ consists of the unitriangular matrices with zero in place $(2, 3)$: the value $1$ stands to the right of $2$ and of $3$ in the list $231$, so the places $(1, 2)$ and $(1, 3)$ are free, while $2$ stands to the left of $3$. The left factor $E_{12}(4)$ is in $U_w$, as [[grp.linear.bruhat-normal-form]] says it must be.
+
+  *By ranks, without reducing.* The numbers $r_g(i, j)$, with $i$ indexing the rows of the table and $j$ the columns, are
+
+  | | $j = 1$ | $j = 2$ | $j = 3$ |
+  |---|---|---|---|
+  | $i = 1$ | $1$ | $2$ | $3$ |
+  | $i = 2$ | $1$ | $2$ | $2$ |
+  | $i = 3$ | $0$ | $1$ | $1$ |
+
+  For example $r_g(2, 2)$ is the rank of $\begin{pmatrix} 1 & 2 \\ 0 & 4 \end{pmatrix}$, which is $2$, and $r_g(2, 3) = 2$ because the block has only two rows. In column $j = 1$ the entries jump from $0$ (the value for $j = 0$) in rows $1$ and $2$, the lowest being row $2$: $w(1) = 2$. From $j = 1$ to $j = 2$ they increase in rows $1, 2, 3$: $w(2) = 3$. From $j = 2$ to $j = 3$ only in row $1$: $w(3) = 1$. So $w = 231$, as found.
+source:
+  path: lessons/groups/linear/08-borel-and-bruhat.md
+  first: 659
+  last: 687
+references:
+- grp.linear.bruhat-normal-form

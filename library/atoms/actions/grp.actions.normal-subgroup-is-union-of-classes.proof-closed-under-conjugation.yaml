@@ -1,0 +1,45 @@
+id: grp.actions.normal-subgroup-is-union-of-classes.proof-closed-under-conjugation
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof that normal subgroups are the subgroups that are unions of classes.**
+
+  *Idea.* "Normal" says that $N$ is closed under conjugation, and a set closed under conjugation is a union of orbits of conjugation.
+
+  A subgroup $N$ is normal when $g n g^{-1} \in N$ for every $g \in G$ and $n \in N$ ([[grp.cosets.normal-subgroup]]). If $N$ is normal and $n \in N$, then every element $g n g^{-1}$ of $\mathrm{cl}(n)$ lies in $N$, so $\mathrm{cl}(n) \subseteq N$. Every $n \in N$ lies in its own class, so $N$ is the union of the classes $\mathrm{cl}(n)$ with $n \in N$. Conversely, if $N$ is a union of classes and $n \in N$, then the class of $n$ is one of them, because classes are disjoint or equal; so $g n g^{-1} \in \mathrm{cl}(n) \subseteq N$ for every $g$, and $N$ is normal.
+
+  *Item 1.* When $N$ is normal, $g \cdot n = g n g^{-1}$ lies in $N$ for $n \in N$, and the two axioms hold because they hold on all of $G$ ([[grp.actions.conjugation-action]]). So $G$ acts on $N$. The orbit of $n$ is still $\mathrm{cl}(n)$, which lies in $N$, and $n$ is fixed exactly when $n \in Z(G)$, by item 3 of [[grp.actions.conjugation-action]]. So the fixed points are the elements of $N \cap Z(G)$.
+
+  *Item 2.* The orbits partition $N$ ([[grp.actions.orbits-partition]]). The one-element orbits are the sets $\lbrace z \rbrace$ with $z \in N \cap Z(G)$, and together they contribute $|N \cap Z(G)|$. Each other orbit is $\mathrm{cl}(b_j)$ for exactly one $j$, of size $[G : C_G(b_j)]$ by [[grp.actions.class-size-is-centraliser-index]].
+
+  *Item 3.* Each term divides $|G|$ by the same theorem and is greater than $1$. A divisor $d > 1$ of $|G|$ has a prime factor $q$, which divides $|G|$, so $q \ge p$ and $d \ge q \ge p$. $\blacksquare$
+source:
+  path: lessons/groups/actions/06-class-equation.md
+  first: 287
+  last: 302
+cited_uses:
+- atom: grp.actions.class-size-is-centraliser-index
+  citation: '[[grp.cosets.normal-subgroup]], [[grp.actions.conjugation-action]], [[grp.actions.orbits-partition]],
+    [[grp.actions.class-size-is-centraliser-index]].'
+- atom: grp.actions.conjugation-action
+  citation: '[[grp.cosets.normal-subgroup]], [[grp.actions.conjugation-action]], [[grp.actions.orbits-partition]],
+    [[grp.actions.class-size-is-centraliser-index]].'
+- atom: grp.actions.orbits-partition
+  citation: '[[grp.cosets.normal-subgroup]], [[grp.actions.conjugation-action]], [[grp.actions.orbits-partition]],
+    [[grp.actions.class-size-is-centraliser-index]].'
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.cosets.normal-subgroup]], [[grp.actions.conjugation-action]], [[grp.actions.orbits-partition]],
+    [[grp.actions.class-size-is-centraliser-index]].'
+legacy_target: grp.actions.normal-subgroup-is-union-of-classes
+references:
+- grp.actions.class-size-is-centraliser-index
+- grp.actions.conjugation-action
+- grp.actions.orbits-partition
+- grp.cosets.normal-subgroup
+annotations:
+  uses_note:
+  - '[[grp.cosets.normal-subgroup]], [[grp.actions.conjugation-action]], [[grp.actions.orbits-partition]],
+    [[grp.actions.class-size-is-centraliser-index]].'
+  packaging:
+  - Direct; two inclusions for the "if and only if".

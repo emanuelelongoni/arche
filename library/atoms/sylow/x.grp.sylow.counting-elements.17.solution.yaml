@@ -1,0 +1,40 @@
+id: x.grp.sylow.counting-elements.17.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  (a) The counting theorem allows $n_7 \in \lbrace 1, 15 \rbrace$, $n_5 \in \lbrace 1, 6, 21 \rbrace$, $n_3 \in \lbrace 1, 7, 10, 70 \rbrace$ and $n_2 \in \lbrace 1, 3, 5, 7, 15, 21, 35, 105 \rbrace$. If every $n_p$ took its least value above $1$, the elements of prime order would number $15 \cdot 6 + 6 \cdot 4 + 7 \cdot 2 + 3 \cdot 1 = 131$, and with $e$ that is $132 < 210$. So the count leaves room for a group with no normal Sylow subgroup, and some other argument is needed.
+
+  (b) Let $t$ be an element of order $2$ ([[grp.actions.cauchy]]). Left multiplication by $t$ is a permutation of the $210$ elements of $G$ with no fixed point whose square is the identity, so it is a product of $105$ disjoint transpositions, an odd permutation ([[grp.permutations.sign]]). As $g \mapsto (x \mapsto gx)$ is a homomorphism into the symmetric group on $G$ ([[grp.permutations.cayley]]), composing with the sign gives a homomorphism from $G$ onto $\lbrace 1, -1 \rbrace$; its kernel $H$ is normal of order $105 = 3 \cdot 5 \cdot 7$. By [[grp.sylow.order-pqr]] applied to $H$, the Sylow $7$-subgroup $R$ of $H$ is normal in $H$ and is its only subgroup of order $7$. So $R$ is characteristic in $H$, and since $H$ is normal in $G$, $R$ is normal in $G$ ([[grp.homs.characteristic-subgroup]]). $\blacksquare$
+
+  The arithmetic would not have given this inside $H$ either: $105$ is not forced at $7$, since $15 \equiv 1 \pmod 7$. It is the theorem on order $pqr$, a count followed by a quotient, that settles $H$.
+source:
+  path: lessons/groups/sylow/08-counting-elements.md
+  first: 867
+  last: 888
+solves: x.grp.sylow.counting-elements.17
+techniques:
+- atom: tech.act-on-itself-by-translation
+  citation: '[[tech.act-on-itself-by-translation]], [[tech.track-a-parity-invariant]], [[tech.pass-through-a-characteristic-subgroup]].'
+- atom: tech.pass-through-a-characteristic-subgroup
+  citation: '[[tech.act-on-itself-by-translation]], [[tech.track-a-parity-invariant]], [[tech.pass-through-a-characteristic-subgroup]].'
+- atom: tech.track-a-parity-invariant
+  citation: '[[tech.act-on-itself-by-translation]], [[tech.track-a-parity-invariant]], [[tech.pass-through-a-characteristic-subgroup]].'
+references:
+- grp.actions.cauchy
+- grp.homs.characteristic-subgroup
+- grp.permutations.cayley
+- grp.permutations.sign
+- grp.sylow.order-30
+- grp.sylow.order-pqr
+- grp.sylow.twice-odd-order
+- tech.act-on-itself-by-translation
+- tech.pass-through-a-characteristic-subgroup
+- tech.track-a-parity-invariant
+annotations:
+  technique_note:
+  - '[[tech.act-on-itself-by-translation]], [[tech.track-a-parity-invariant]], [[tech.pass-through-a-characteristic-subgroup]].'
+  related_uses:
+  - Proof B of [[grp.sylow.order-30]]; [[grp.sylow.twice-odd-order]]; Proof B of [[grp.sylow.order-pqr]],
+    whose idea, a normal complement for the smallest prime, gives the same conclusion for every order
+    without a square factor.

@@ -1,0 +1,59 @@
+id: grp.series.chief-factor-centraliser-properties.proof-kernel-of-the-action-on-the-factor
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof of the theorem on centralisers of chief factors.**
+
+  *Idea.* $C_G(H/K)$ is the kernel of the action of $G$ on $H/K$. The centre of $H/K$ is a subgroup that the action cannot move, so for a chief factor it is everything or nothing; and when the action is trivial, no subgroup of $H/K$ can be moved.
+
+  *Part 1.* For $g \in G$ let $\theta_g$ be the map $hK \mapsto g \cdot (hK)$, an automorphism of $H/K$ by the definition in [[grp.series.chief-series]]. For $g, g' \in G$, $\theta_{g g'}(hK) = (g g' h g'^{-1} g^{-1})K = \theta_g(\theta_{g'}(hK))$, so $g \mapsto \theta_g$ is a homomorphism $\theta : G \to \operatorname{Aut}(H/K)$ ([[grp.homs.automorphism-group]]). Its kernel is the set of $g$ with $g \cdot (hK) = hK$ for all $h \in H$, which is $C$ by the remark in the definition. So $C \trianglelefteq G$, and $G/C$ is isomorphic to the image of $\theta$ ([[grp.homs.first-isomorphism]]). If $g \in K$ then $g h g^{-1} h^{-1} = g (h g^{-1} h^{-1}) \in K$ because $K \trianglelefteq G$; so $K \le C$. Finally $gK$ commutes with $hK$ in $G/K$ exactly when $g h g^{-1} h^{-1} \in K$; so $gK \in C_{G/K}(H/K)$ exactly when $g \in C$, that is, $C/K = C_{G/K}(H/K)$.
+
+  *Part 2.* For $h \in H$, the coset $hK$ lies in the centre of $H/K$ exactly when $h x h^{-1} x^{-1} \in K$ for all $x \in H$, that is, when $h \in C$. So $Z(H/K) = (H \cap C)/K$. The centre $Z(H/K)$ is characteristic in $H/K$ ([[grp.homs.centre-characteristic]]), and $H/K \trianglelefteq G/K$, so $Z(H/K) \trianglelefteq G/K$ ([[grp.homs.characteristic-in-normal]]). As $H/K$ is a minimal normal subgroup of $G/K$ (part 1 of [[grp.series.chief-iff-minimal-normal-factors]]), $Z(H/K)$ is $H/K$ or trivial. In the first case $H/K$ is abelian and $H \cap C = H$, that is, $H \le C$. In the second case $H/K$ is not abelian, since it is not trivial, and $H \cap C = K$.
+
+  *Part 3.* Let $C = G$. Then every $g \in G$ fixes every element of $H/K$, so every subgroup $Y$ of $H/K$ satisfies $g \cdot Y = Y$, which says that $Y$ is normal in $G/K$. By minimality of $H/K$ in $G/K$, the only subgroups of $H/K$ are $1$ and $H/K$, and $H/K \ne 1$. By part 1 of [[grp.homs.simple-abelian]], $H/K$ is cyclic of prime order.
+
+  *Part 4.* Let $\varphi : H/K \to H'/K'$ be a $G$-isomorphism, and write $\theta_g$, $\theta'_g$ for the automorphisms of $H/K$ and $H'/K'$ given by $g$. The condition on $\varphi$ is $\varphi \theta_g = \theta'_g \varphi$, that is, $\theta'_g = \varphi \theta_g \varphi^{-1}$. So $\theta'_g$ is the identity exactly when $\theta_g$ is: $C_G(H'/K') = C_G(H/K)$. $\blacksquare$
+source:
+  path: lessons/groups/series/09-chief-series.md
+  first: 415
+  last: 430
+cited_uses:
+- atom: grp.homs.automorphism-group
+  citation: '[[grp.homs.automorphism-group]], [[grp.homs.first-isomorphism]], [[grp.homs.centre-characteristic]],
+    [[grp.homs.characteristic-in-normal]], [[grp.series.chief-iff-minimal-normal-factors]], [[grp.homs.simple-abelian]].'
+- atom: grp.homs.centre-characteristic
+  citation: '[[grp.homs.automorphism-group]], [[grp.homs.first-isomorphism]], [[grp.homs.centre-characteristic]],
+    [[grp.homs.characteristic-in-normal]], [[grp.series.chief-iff-minimal-normal-factors]], [[grp.homs.simple-abelian]].'
+- atom: grp.homs.characteristic-in-normal
+  citation: '[[grp.homs.automorphism-group]], [[grp.homs.first-isomorphism]], [[grp.homs.centre-characteristic]],
+    [[grp.homs.characteristic-in-normal]], [[grp.series.chief-iff-minimal-normal-factors]], [[grp.homs.simple-abelian]].'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.homs.automorphism-group]], [[grp.homs.first-isomorphism]], [[grp.homs.centre-characteristic]],
+    [[grp.homs.characteristic-in-normal]], [[grp.series.chief-iff-minimal-normal-factors]], [[grp.homs.simple-abelian]].'
+- atom: grp.homs.simple-abelian
+  citation: '[[grp.homs.automorphism-group]], [[grp.homs.first-isomorphism]], [[grp.homs.centre-characteristic]],
+    [[grp.homs.characteristic-in-normal]], [[grp.series.chief-iff-minimal-normal-factors]], [[grp.homs.simple-abelian]].'
+- atom: grp.series.chief-iff-minimal-normal-factors
+  citation: '[[grp.homs.automorphism-group]], [[grp.homs.first-isomorphism]], [[grp.homs.centre-characteristic]],
+    [[grp.homs.characteristic-in-normal]], [[grp.series.chief-iff-minimal-normal-factors]], [[grp.homs.simple-abelian]].'
+legacy_target: grp.series.chief-factor-centraliser-properties
+references:
+- grp.homs.automorphism-group
+- grp.homs.centre-characteristic
+- grp.homs.characteristic-in-normal
+- grp.homs.first-isomorphism
+- grp.homs.simple-abelian
+- grp.series.chief-iff-minimal-normal-factors
+- grp.series.chief-series
+- tech.act-on-normal-subgroup-by-automorphisms
+- tech.pass-through-a-characteristic-subgroup
+- tech.transport-structure-along-an-isomorphism
+annotations:
+  uses_note:
+  - '[[grp.homs.automorphism-group]], [[grp.homs.first-isomorphism]], [[grp.homs.centre-characteristic]],
+    [[grp.homs.characteristic-in-normal]], [[grp.series.chief-iff-minimal-normal-factors]], [[grp.homs.simple-abelian]].'
+  packaging:
+  - Direct. Part 1 is [[tech.act-on-normal-subgroup-by-automorphisms]] applied to the normal subgroup
+    $H/K$ of $G/K$; part 2 is [[tech.pass-through-a-characteristic-subgroup]]; part 4 is [[tech.transport-structure-along-an-isomorphism]].
+    One idea; no second proof is given.

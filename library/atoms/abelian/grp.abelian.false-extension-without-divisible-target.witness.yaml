@@ -1,0 +1,16 @@
+id: grp.abelian.false-extension-without-divisible-target.witness
+kind: witness
+cluster: abelian
+status: draft
+body: |-
+  $G = B = \mathbb{Z}$, $H = 2\mathbb{Z}$, $f(2k) = k$. An extension $g$ would have $2g(1) = g(2) = f(2) = 1$, and no integer has double $1$. A finite witness: $G = \mathbb{Z}/4$, $H = \lbrace 0, 2 \rbrace$, $B = \mathbb{Z}/2$ and $f(2) = 1$; each of the two homomorphisms $\mathbb{Z}/4 \to \mathbb{Z}/2$ sends $2 = 1 + 1$ to $0$. The finite witness is the one of [[grp.abelian.false-homomorphisms-into-any-group-extend]] in lesson 08, which makes the same statement for finite groups and characters.
+
+  *Where the argument fails.* At the one-element step. By [[grp.abelian.extend-by-one-element]], extending $g$ from $M$ to $M + \langle x \rangle$ requires an element $d$ with $nd = g(nx)$. In the first witness $M = 2\mathbb{Z}$, $x = 1$, $n = 2$, and the equation is $2d = 1$ in $\mathbb{Z}$. The use of Zorn's lemma is unaffected: a maximal partial extension exists for every target $B$; it just need not be defined on all of $G$. Part 2 of the theorem says that the hypothesis is exactly what is needed: if all extensions exist for the pairs $n\mathbb{Z} \le \mathbb{Z}$, the target is divisible.
+source:
+  path: lessons/groups/abelian/11-divisible.md
+  first: 643
+  last: 651
+refutes: grp.abelian.false-extension-without-divisible-target
+references:
+- grp.abelian.extend-by-one-element
+- grp.abelian.false-homomorphisms-into-any-group-extend

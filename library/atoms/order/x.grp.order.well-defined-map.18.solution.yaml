@@ -1,0 +1,37 @@
+id: x.grp.order.well-defined-map.18.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) False. (d) True. (e) False.
+
+  (a) If $x \equiv x' \pmod 4$ then $4$ divides $(x - x')z$, so $xz \equiv x'z$, and likewise $zx \equiv zx'$. By [[grp.order.well-defined-operation]], (c) implies (a).
+
+  (b) $0 \equiv 4$, but $\max(0, 1) = 1$ and $\max(4, 1) = 4 \equiv 0$.
+
+  (c) $2 \equiv 6$, but $\gcd(3, 2) = 1$ and $\gcd(3, 6) = 3$.
+
+  (d) By (a) and induction on $y$: $x^{y} \equiv x'^{y}$ when $x \equiv x'$.
+
+  (e) The exponent cannot be changed: $0 \equiv 4$, but $2^0 = 1$ and $2^4 = 16 \equiv 0$. So the rule is compatible in the first argument and not in the second.
+
+  **Marking.** Only the true/false verdicts are asked for and marked; the witnesses above are one choice among many.
+source:
+  path: lessons/groups/order/03-well-defined-map.md
+  first: 895
+  last: 926
+solves: x.grp.order.well-defined-map.18
+techniques:
+- atom: tech.check-well-definedness
+  citation: '[[tech.check-well-definedness]].'
+references:
+- grp.foundations.integers-mod-n
+- grp.order.eg-powers-of-two-mod-3
+- grp.order.well-defined-operation
+- tech.check-well-definedness
+annotations:
+  technique_note:
+  - '[[tech.check-well-definedness]].'
+  related_uses:
+  - The same checks make $\mathbb{Z}/n$ a ring ([[grp.foundations.integers-mod-n]]); part (e) is [[grp.order.eg-powers-of-two-mod-3]]
+    with another modulus, and Exercise 1(g) finds when the exponent can be reduced.

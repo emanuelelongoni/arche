@@ -1,0 +1,37 @@
+id: x.grp.homs.kernels-and-projections.13.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  (a) The union is $\lbrace e, r^2, r, r^3, s, r^2 s \rbrace$, with $6$ elements. A subgroup of $D_4$ has order dividing $8$ ([[grp.cosets.lagrange]]), so this is not a subgroup. Directly: $r$ and $s$ lie in it and $rs$ does not.
+
+  (b) An element $x \in G$ lies in $U$ exactly when its coset $xN$ is one of the cosets in $\mathcal{S}$, since the cosets partition $G$ and $x \in xN$. That is, $U = \lbrace x : \pi(x) \in \mathcal{S} \rbrace = \pi^{-1}(\mathcal{S})$. By [[grp.homs.preimage-of-subgroup]], the preimage of a subgroup is a subgroup containing $\ker \pi$, and $\ker \pi = N$ by [[grp.homs.canonical-projection]].
+
+  (c) Let $\mathcal{S}$ be the set of cosets of $N$ contained in $U$. Since $U$ is a union of cosets, an element $x$ lies in $U$ exactly when $xN \subseteq U$, so $\mathcal{S} = \lbrace xN : x \in U \rbrace = \pi(U)$, the image of a subgroup, which is a subgroup of $G/N$ by [[grp.homs.image-of-normal-subgroup]].
+
+  So a union of cosets of $N$ is a subgroup if and only if the cosets it consists of form a subgroup of $G/N$; in particular it then contains $N$, the identity of $G/N$.
+
+  (d) $D_4$ has four cosets of $N$, so there are $2^4 = 16$ unions of cosets (the empty union included). By (b) and (c) the subgroups among them correspond to the subgroups of $D_4/N$. That quotient has order $4$ and every element squares into $N$ (the squares in $D_4$ are $e$ and $r^2$), so it has five subgroups: the trivial one, three of order $2$, and itself. So exactly $5$ of the $16$ unions are subgroups: $N$, $\langle r \rangle$, $\lbrace e, r^2, s, r^2 s \rbrace$, $\lbrace e, r^2, rs, r^3 s \rbrace$ and $D_4$.
+source:
+  path: lessons/groups/homomorphisms/04-kernels-and-projections.md
+  first: 643
+  last: 664
+solves: x.grp.homs.kernels-and-projections.13
+techniques:
+- atom: tech.lift-from-a-quotient
+  citation: '[[tech.lift-from-a-quotient]].'
+references:
+- grp.cosets.lagrange
+- grp.homs.canonical-projection
+- grp.homs.correspondence
+- grp.homs.false-union-of-cosets-is-subgroup
+- grp.homs.image-of-normal-subgroup
+- grp.homs.preimage-of-subgroup
+- tech.lift-from-a-quotient
+annotations:
+  technique_note:
+  - '[[tech.lift-from-a-quotient]].'
+  related_uses:
+  - Parts (b) and (c) together are the bijection of [[grp.homs.correspondence]] between the subgroups
+    of $G/N$ and the subgroups of $G$ containing $N$. The false statement [[grp.homs.false-union-of-cosets-is-subgroup]]
+    is part (a) in $\mathbb{Z}$.

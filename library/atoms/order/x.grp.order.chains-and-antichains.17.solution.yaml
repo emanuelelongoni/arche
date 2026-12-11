@@ -1,0 +1,40 @@
+id: x.grp.order.chains-and-antichains.17.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** (a) True. (b) True. (c) False. (d) False. (e) True.
+
+  (a) Two elements of the subset are two elements of the chain, so they are comparable, and the subset is non-empty.
+
+  (b) Let $C$ be a chain of the finite poset $P$. The chains containing $C$ form a non-empty finite set (it contains $C$); choose one, $D$, with the most elements. If a chain $E$ strictly contained $D$, it would contain $C$ and have more elements than $D$. So $D$ is a maximal chain containing $C$.
+
+  (c) False in general: $\mathbb{Z}$ in its usual order is a chain, and maximal since nothing else is in the poset, and it has no maximal element. For finite posets it is true. A maximal chain is non-empty, so a finite poset that has one is non-empty and therefore has a maximal element ([[grp.order.finite-poset-has-maximal]]); so Exercise 2 applies, and by its part (c) the maximal chain contains a maximal element.
+
+  (d) False: in $P = \lbrace x, y, z \rbrace$ with $x < y$ only, the maximal chains are $\lbrace x, y \rbrace$ and $\lbrace z \rbrace$. Among subgroup posets: $A_4$ ([[grp.order.false-all-maximal-chains-same-length]]).
+
+  (e) As in (b): among the antichains containing the given one, one with the most elements is a maximal antichain.
+source:
+  path: lessons/groups/order/06-chains-and-antichains.md
+  first: 853
+  last: 882
+solves: x.grp.order.chains-and-antichains.17
+techniques:
+- atom: tech.choose-an-extremal-object
+  citation: '[[tech.choose-an-extremal-object]] in (b) and (e): a chain, or an antichain, with the most
+    elements among those containing the given one is chosen, and it is maximal because a larger one would
+    have more elements. Parts (c) and (d) give witnesses.'
+references:
+- grp.order.false-all-maximal-chains-same-length
+- grp.order.finite-poset-has-maximal
+- grp.order.hausdorff-maximality
+- grp.order.zorn
+- tech.choose-an-extremal-object
+annotations:
+  technique_note:
+  - '[[tech.choose-an-extremal-object]] in (b) and (e): a chain, or an antichain, with the most elements
+    among those containing the given one is chosen, and it is maximal because a larger one would have
+    more elements. Parts (c) and (d) give witnesses.'
+  related_uses:
+  - '[[grp.order.zorn]], which replaces the finite choice in (b) by Zorn''s lemma, giving the Hausdorff
+    maximality principle ([[grp.order.hausdorff-maximality]]); Exercise 2.'

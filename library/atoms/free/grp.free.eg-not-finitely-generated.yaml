@@ -1,0 +1,21 @@
+id: grp.free.eg-not-finitely-generated
+kind: example
+cluster: free
+status: draft
+body: |-
+  **Example (groups that are not finitely generated).**
+
+  - $\mathbb{Q}$, by [[grp.free.q-not-finitely-generated]], and the dyadic rationals $\mathbb{Z}[1/2]$, by [[grp.free.fg-subgroup-not-fg.proof-dyadic-translations]].
+  - $\mathbb{Q}/\mathbb{Z}$. Finitely many elements $q_i + \mathbb{Z}$ have representatives with a common denominator $D$, so they lie in the image of $\frac{1}{D}\mathbb{Z}$, which is cyclic of order $D$. So every finitely generated subgroup of $\mathbb{Q}/\mathbb{Z}$ is finite, while $\mathbb{Q}/\mathbb{Z}$ is infinite (the elements $1/n + \mathbb{Z}$ for $n \ge 2$ are distinct).
+  - The Prüfer $2$-group ([[grp.zoo.q-and-q-mod-z]]), the subgroup of $\mathbb{Q}/\mathbb{Z}$ of elements $m/2^j + \mathbb{Z}$. It is the union of the strictly increasing cyclic subgroups $\langle 1/2^j + \mathbb{Z} \rangle$ of order $2^j$, and any finite subset lies in one of them. It is the image of $\mathbb{Z}[1/2]$ under $\mathbb{Q} \to \mathbb{Q}/\mathbb{Z}$.
+  - The group $F$ of finitary permutations of $\mathbb{Z}$, by [[grp.free.fg-subgroup-not-fg.proof-finitary-permutations-of-the-integers]].
+  - The direct sum $\bigoplus_{i \ge 1} C_2$: sequences of $0$s and $1$s with only finitely many $1$s, added coordinatewise modulo $2$. It is countable. But it is abelian and every element is its own inverse, so $n$ elements $v_1, \dots, v_n$ generate only the sums $\varepsilon_1 v_1 + \dots + \varepsilon_n v_n$ with $\varepsilon_i \in \lbrace 0, 1 \rbrace$, at most $2^n$ elements, while the group is infinite.
+source:
+  path: lessons/groups/free/02-finitely-generated-groups.md
+  first: 403
+  last: 411
+references:
+- grp.free.fg-subgroup-not-fg.proof-dyadic-translations
+- grp.free.fg-subgroup-not-fg.proof-finitary-permutations-of-the-integers
+- grp.free.q-not-finitely-generated
+- grp.zoo.q-and-q-mod-z

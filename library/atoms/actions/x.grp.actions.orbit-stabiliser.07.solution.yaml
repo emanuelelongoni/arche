@@ -1,0 +1,38 @@
+id: x.grp.actions.orbit-stabiliser.07.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  Let $n = |X|$; the set $X$ is finite because it is a single orbit of a finite group, and $n \ge 2$. Count the set
+
+  $$P = \lbrace (g, x) \in G \times X : g \cdot x = x \rbrace$$
+
+  in two ways.
+
+  *By $x$.* For each $x$ there are $|G_x|$ elements $g$ with $(g, x) \in P$. The action is transitive, so $G \cdot x = X$, and [[grp.actions.orbit-stabiliser-finite-count]] gives $|G_x| = |G| / n$ for every $x$. So $|P| = n \cdot |G| / n = |G|$.
+
+  *By $g$.* For each $g$ let $f(g)$ be the number of points of $X$ fixed by $g$. Then $|P| = \sum_{g \in G} f(g)$.
+
+  So $\sum_{g \in G} f(g) = |G|$. Suppose every element of $G$ fixed at least one point. The identity fixes all $n \ge 2$ points, and each of the other $|G| - 1$ elements fixes at least one, so the sum would be at least $n + (|G| - 1) \ge |G| + 1$. That contradicts the sum being $|G|$. So some element fixes no point. $\blacksquare$
+source:
+  path: lessons/groups/actions/02-orbit-stabiliser.md
+  first: 448
+  last: 473
+solves: x.grp.actions.orbit-stabiliser.07
+techniques:
+- atom: tech.count-two-ways
+  citation: '[[tech.count-two-ways]].'
+references:
+- grp.actions.orbit-counting
+- grp.actions.orbit-stabiliser-finite-count
+- tech.count-two-ways
+annotations:
+  packaging:
+  - Contradiction, resting on a count of one set in two ways.
+  technique_note:
+  - '[[tech.count-two-ways]].'
+  related_uses:
+  - 'The same count of pairs $(g, x)$, without the assumption of transitivity, is the proof of [[grp.actions.orbit-counting]].
+    Exercise 9 is this statement for the action of $G$ on the left cosets of $H$ by left multiplication,
+    proved another way: an element $g$ fixes the coset $aH$ exactly when $g \in aHa^{-1}$, and there are
+    at least two cosets because $H \ne G$.'

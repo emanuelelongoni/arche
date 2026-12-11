@@ -1,0 +1,46 @@
+id: x.grp.linear.order-of-gl.07.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **Answer.** (a) $(q^2 + 1)(q^2 + q + 1)$. (b) $(q^2 + q + 1)(q + 1)$. (c) $\prod_{i=1}^n \dfrac{q^i - 1}{q - 1} = (1)(1 + q)(1 + q + q^2) \cdots (1 + q + \dots + q^{n-1})$.
+
+  (a) By [[grp.linear.counting-subspaces]], $\binom{4}{2}_q = \dfrac{(q^4 - 1)(q^3 - 1)}{(q - 1)(q^2 - 1)} = (q^2 + 1)(q^2 + q + 1)$, since $q^4 - 1 = (q^2 - 1)(q^2 + 1)$ and $q^3 - 1 = (q - 1)(q^2 + q + 1)$. For $q = 2$ this is $35$, as in [[grp.linear.eg-subspace-counts]].
+
+  (b) Choose $L$ first: $q^2 + q + 1$ lines. The planes containing $L$ correspond to the lines of the two-dimensional quotient $\mathbb{F}_q^3 / L$, by sending $P$ to $P/L$ (a subspace containing $L$ is determined by its image in the quotient, and has dimension one more); there are $q + 1$ of them. So there are $(q^2 + q + 1)(q + 1)$ flags; $21$ for $q = 2$.
+
+  (c) $GL_n(\mathbb{F}_q)$ acts on complete flags by $g \cdot (W_k) = (gW_k)$. It is transitive: given a flag, choose a basis $w_1, \dots, w_n$ with $W_k = \langle w_1, \dots, w_k \rangle$ for each $k$ (extend a basis of $W_1$ to one of $W_2$, and so on); the matrix with columns $w_1, \dots, w_n$ carries the standard flag $V_k = \langle e_1, \dots, e_k \rangle$ to the given one. The stabiliser of the standard flag is $B_n(\mathbb{F}_q)$ ([[x.grp.linear.gl-and-sl.08]]), whose elements have $n$ non-zero diagonal entries and $n(n-1)/2$ free entries above the diagonal, so $|B_n(\mathbb{F}_q)| = (q - 1)^n q^{n(n-1)/2}$. By [[grp.actions.orbit-stabiliser-finite-count]] and the second form of [[grp.linear.order-of-gl]], the number of flags is
+
+  $$\frac{q^{n(n-1)/2} \prod_{i=1}^n (q^i - 1)}{(q - 1)^n q^{n(n-1)/2}} = \prod_{i=1}^n \frac{q^i - 1}{q - 1} .$$
+
+  For $n = 3$ this is $(q + 1)(q^2 + q + 1)$, agreeing with (b).
+source:
+  path: lessons/groups/linear/02-order-of-gl.md
+  first: 582
+  last: 607
+solves: x.grp.linear.order-of-gl.07
+techniques:
+- atom: tech.compute-order-by-orbit-and-stabiliser
+  citation: '[[tech.stabilise-a-flag]], [[tech.compute-order-by-orbit-and-stabiliser]] (here run backwards,
+    to find the size of an orbit from the orders of the group and of a stabiliser).'
+- atom: tech.stabilise-a-flag
+  citation: '[[tech.stabilise-a-flag]], [[tech.compute-order-by-orbit-and-stabiliser]] (here run backwards,
+    to find the size of an orbit from the orders of the group and of a stabiliser).'
+references:
+- grp.actions.orbit-stabiliser-finite-count
+- grp.linear.borel-subgroup
+- grp.linear.bruhat
+- grp.linear.counting-subspaces
+- grp.linear.eg-subspace-counts
+- grp.linear.flag-action
+- grp.linear.order-of-gl
+- tech.compute-order-by-orbit-and-stabiliser
+- tech.stabilise-a-flag
+- x.grp.linear.gl-and-sl.08
+annotations:
+  technique_note:
+  - '[[tech.stabilise-a-flag]], [[tech.compute-order-by-orbit-and-stabiliser]] (here run backwards, to
+    find the size of an orbit from the orders of the group and of a stabiliser).'
+  related_uses:
+  - The number of complete flags is the index of the Borel subgroup ([[grp.linear.borel-subgroup]], [[grp.linear.flag-action]]),
+    and at $q = 1$ the product becomes $n!$, the order of the group $W$ of permutation matrices in [[grp.linear.bruhat]].

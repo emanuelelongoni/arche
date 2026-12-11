@@ -1,0 +1,31 @@
+id: grp.permutations.generators-of-sn.proof-conjugate-up-from-two-generators.comparison
+kind: comparison
+cluster: permutations
+status: draft
+body: '**Comparing the proofs.** Proof A is the shortest and the most reusable: it needs the cycle decomposition,
+  and after that only the relabelling rule, applied once in each of parts (ii) and (iii). Its pattern,
+  "build each member of a known generating set from the new set", is the one used again for $A_n$ and
+  the $3$-cycles ([[grp.permutations.an-generated-by-3-cycles]]). Proof B does not use the cycle decomposition.
+  It is an algorithm, and it gives more: every swap it makes exchanges two neighbours that are out of
+  order, since the entry carried to the right is the largest of those not yet in place, so each swap lowers
+  the inversion count by exactly one (the lemma in the proof of [[grp.permutations.adjacent-length-is-inversions]]),
+  and it uses exactly $\mathrm{inv}(\sigma)$ swaps. That proof runs the same greedy step with any such
+  pair. Row reduction of matrices is the same idea for $GL_n$. Proof D shows something the others hide:
+  a subgroup of $S_n$ that contains the full stabiliser of a point and moves that point everywhere is
+  $S_n$. It uses cosets in place of cycles, and its pattern recurs in the study of $k$-transitive groups
+  ([[grp.permutations.k-transitive-by-stabilisers]]). Parts (iv) and (v) have no proof that avoids conjugation
+  here. With only two generators, products of the generators and their inverses are all there is, and
+  the conjugates of one generator by powers of the other are the products that are easiest to control.'
+source:
+  path: lessons/groups/permutations/04-generators-of-sn.md
+  first: 250
+  last: 267
+source_proof_group:
+- grp.permutations.generators-of-sn.proof-split-each-cycle
+- grp.permutations.generators-of-sn.proof-sort-by-adjacent-swaps
+- grp.permutations.generators-of-sn.proof-fill-the-cosets-of-a-point-stabiliser
+- grp.permutations.generators-of-sn.proof-conjugate-up-from-two-generators
+references:
+- grp.permutations.adjacent-length-is-inversions
+- grp.permutations.an-generated-by-3-cycles
+- grp.permutations.k-transitive-by-stabilisers

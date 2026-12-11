@@ -1,0 +1,33 @@
+id: x.grp.series.jordan-holder.08.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Answer.** *Since $D$ is normal in $M$ and $G_i \le M$, the subgroup $D_i = D \cap G_i$ is normal in $G_i$, so its image $D_i G_{i+1} / G_{i+1}$ is a normal subgroup of $G_i / G_{i+1}$; a normal subgroup of a simple group is trivial or the whole group.*
+
+  The first part of the argument is [[grp.series.series-on-subgroups-and-quotients]], part 1. The missing step is where normality of $D$ is used: for a subgroup that is not normal the image is only a subgroup of the simple factor, and need not be trivial or everything ([[grp.series.false-subgroups-inherit-composition-series]]). The image of a normal subgroup under the quotient map $G_i \to G_i / G_{i+1}$ is normal because the map is onto. The last step uses [[grp.series.equivalence-ignores-trivial-factors]], part 1.
+source:
+  path: lessons/groups/series/05-jordan-holder.md
+  first: 674
+  last: 693
+solves: x.grp.series.jordan-holder.08
+techniques:
+- atom: tech.restrict-and-project-a-series
+  citation: '[[tech.restrict-and-project-a-series]]: restrict a composition series of $M$ to the subgroup
+    $D$, whose factors embed in those of $M$.'
+references:
+- grp.series.equivalence-ignores-trivial-factors
+- grp.series.false-subgroups-inherit-composition-series
+- grp.series.jordan-holder
+- grp.series.series-on-subgroups-and-quotients
+- grp.solvable.closure-properties
+- tech.restrict-and-project-a-series
+- x.grp.series.composition-series.13
+annotations:
+  technique_note:
+  - '[[tech.restrict-and-project-a-series]]: restrict a composition series of $M$ to the subgroup $D$,
+    whose factors embed in those of $M$.'
+  related_uses:
+  - Proof B of [[grp.series.jordan-holder]] uses this claim for $D = M \cap N$; [[x.grp.series.composition-series.13]]
+    does the same together with the quotient; [[grp.solvable.closure-properties]] passes solvability to
+    subgroups by the same restriction.

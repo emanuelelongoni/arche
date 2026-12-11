@@ -1,0 +1,33 @@
+id: x.grp.series.chief-series.02.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  *$Q_8$.* The subgroups are $1$, $\lbrace \pm 1 \rbrace$, $\langle i \rangle$, $\langle j \rangle$, $\langle k \rangle$, $Q_8$, all normal, and each subgroup of order $4$ contains $-1$ ([[grp.zoo.q8-subgroup-lattice]]). A chain from $Q_8$ to $1$ that cannot be lengthened passes through one subgroup of order $4$ and then $\lbrace \pm 1 \rbrace$. So there are three chief series,
+
+  $$Q_8 > \langle i \rangle > \lbrace \pm 1 \rbrace > 1, \qquad Q_8 > \langle j \rangle > \lbrace \pm 1 \rbrace > 1, \qquad Q_8 > \langle k \rangle > \lbrace \pm 1 \rbrace > 1,$$
+
+  each with factors of orders $2, 2, 2$.
+
+  *$D_6$.* The normal subgroups are $1$, $\langle r^3 \rangle$, $\langle r^2 \rangle$, $\langle r \rangle$, $\langle r^2, s \rangle$, $\langle r^2, sr \rangle$ and $D_6$, of orders $1, 2, 3, 6, 6, 6, 12$ ([[grp.zoo.dn-normal-subgroups]]). Every normal subgroup of order $2$ or $3$ lies in $\langle r \rangle$, of order $6$, so a chain of normal subgroups from $D_6$ to $1$ that cannot be lengthened has the form $D_6 > X > Y > 1$ with $|X| = 6$ and $|Y| \in \lbrace 2, 3 \rbrace$; and every such chain is a chief series, because its indices are prime. If $Y = \langle r^3 \rangle$, then $X \ni r^3$. The subgroups $\langle r^2, s \rangle$ and $\langle r^2, sr \rangle$ do not contain $r^3$, since a subgroup containing $r^2$ and $r^3$ contains $r = r^3 (r^2)^{-1}$, and then it contains $\langle r \rangle$, of order $6$, so it is $\langle r \rangle$. So $X = \langle r \rangle$. If $Y = \langle r^2 \rangle$, all three subgroups of order $6$ contain it. So there are four chief series:
+
+  $$D_6 > \langle r \rangle > \langle r^3 \rangle > 1 \quad (\text{orders } 2, 3, 2), \qquad D_6 > X > \langle r^2 \rangle > 1 \quad (\text{orders } 2, 2, 3)$$
+
+  for $X = \langle r \rangle$, $\langle r^2, s \rangle$, $\langle r^2, sr \rangle$.
+source:
+  path: lessons/groups/series/09-chief-series.md
+  first: 568
+  last: 591
+solves: x.grp.series.chief-series.02
+techniques: []
+references:
+- grp.series.counting-composition-series
+- grp.series.eg-chief-series-of-standard-groups
+- grp.zoo.dn-normal-subgroups
+- grp.zoo.q8-subgroup-lattice
+annotations:
+  technique_note:
+  - None from the registry. The chief series are the longest chains in a known list of normal subgroups.
+  related_uses:
+  - '[[grp.series.eg-chief-series-of-standard-groups]]; the count of composition series of the same groups
+    is in [[grp.series.counting-composition-series]].'

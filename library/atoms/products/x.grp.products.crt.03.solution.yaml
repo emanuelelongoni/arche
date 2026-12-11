@@ -1,0 +1,36 @@
+id: x.grp.products.crt.03.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** Three classes: $\lbrace C_6 \times C_4,\ C_{12} \times C_2 \rbrace$, $\lbrace C_{24},\ C_3 \times C_8 \rbrace$, $\lbrace C_2 \times C_2 \times C_6 \rbrace$.
+
+  *Isomorphisms.* $C_3 \times C_8 \cong C_{24}$ by [[grp.products.crt]], as $\gcd(3, 8) = 1$. Next, $C_6 \cong C_2 \times C_3$ and $C_3 \times C_4 \cong C_{12}$, again by [[grp.products.crt]], so after regrouping and reordering factors ([[grp.products.product-commutative-associative]])
+
+  $$C_6 \times C_4 \cong C_2 \times C_3 \times C_4 \cong C_2 \times C_{12} \cong C_{12} \times C_2 .$$
+
+  (This is also [[grp.products.crt-general-gcd]] with $\gcd(6, 4) = 2$, $\operatorname{lcm}(6, 4) = 12$.)
+
+  *Non-isomorphisms.* An isomorphism preserves the number of elements of each order ([[grp.foundations.isomorphism-preserves-order]]). Count elements of order $2$. In $C_{24}$ there is one. In $C_2 \times C_{12}$ the elements with square $e$ are the pairs whose entries have order dividing $2$: $2 \times 2 = 4$ of them, so $3$ of order $2$. In $C_2 \times C_2 \times C_6$ the same count gives $2 \times 2 \times 2 - 1 = 7$. So the three classes are distinct.
+source:
+  path: lessons/groups/products/03-crt.md
+  first: 577
+  last: 598
+solves: x.grp.products.crt.03
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.distinguish-by-an-invariant]].'
+references:
+- grp.abelian.finite-structure
+- grp.foundations.isomorphism-preserves-order
+- grp.products.crt
+- grp.products.crt-general-gcd
+- grp.products.eg-abelian-groups-of-order-8
+- grp.products.product-commutative-associative
+- tech.distinguish-by-an-invariant
+annotations:
+  technique_note:
+  - '[[tech.distinguish-by-an-invariant]].'
+  related_uses:
+  - '[[grp.products.eg-abelian-groups-of-order-8]]; [[grp.abelian.finite-structure]], where these classes
+    are the invariant factor forms $C_{24}$, $C_2 \times C_{12}$ and $C_2 \times C_2 \times C_6$.'

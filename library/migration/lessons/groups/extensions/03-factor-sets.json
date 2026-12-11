@@ -1,0 +1,204 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.extensions.factor-sets",
+    "title": "Factor sets and the second cohomology group for an abelian kernel",
+    "cluster": "grp.extensions",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.extensions.extension",
+        "reason": "Every theorem is about extensions of an abelian group A by a group Q, and the bijection of the main theorem is onto equivalence classes in the sense defined there."
+      },
+      {
+        "id": "grp.extensions.outer-action",
+        "reason": "Item 4 gives the action of Q on an abelian kernel by conjugation by lifts; the factor-set theorem is stated for a fixed action, and its proof uses item 5 (equivalent extensions have the same action)."
+      },
+      {
+        "id": "grp.extensions.equivalence-is-isomorphism",
+        "reason": "The proof of injectivity in the factor-set theorem builds a morphism of extensions; the five lemma makes it an isomorphism and shows that equivalence is symmetric, so that \"equivalence class\" makes sense."
+      },
+      {
+        "id": "grp.extensions.section",
+        "reason": "Factor sets are defined from normalised sections; the proof uses that two sections over the same point differ by an element of the kernel."
+      },
+      {
+        "id": "grp.extensions.split-extension",
+        "reason": "The theorem on the zero class is a criterion for this definition."
+      },
+      {
+        "id": "grp.extensions.split-iff-complement",
+        "reason": "Proof A for cyclic quotients shows splitting by exhibiting a complement; the solution of Exercise 15 turns a splitting into a subgroup isomorphic to the quotient."
+      },
+      {
+        "id": "grp.extensions.free-quotient-splits",
+        "reason": "The remark after the theorem on cyclic quotients deduces H^2(Z, A) = 0 from it."
+      },
+      {
+        "id": "grp.homs.first-isomorphism",
+        "reason": "Both proofs for cyclic quotients pass from a surjective homomorphism with kernel B^2 (or N(A)) to an isomorphism of quotients."
+      },
+      {
+        "id": "grp.products.semidirect-product",
+        "reason": "The zero class is the class of the semidirect product, whose multiplication (n, h)(m, k) = (n f(h)(m), hk) is the product of the group built from the zero cocycle."
+      },
+      {
+        "id": "grp.order.well-defined-map",
+        "reason": "The class of an extension is defined through a choice of section, and the proofs check that it does not depend on the choice."
+      },
+      {
+        "id": "grp.homs.aut-of-cyclic",
+        "reason": "The false statements on non-zero factor sets and on counting groups (Aut(C_2) trivial, Aut(C_3) = C_2) and Exercises 4, 14 and 15 list the actions of a cyclic group on a finite cyclic kernel through the automorphisms a -> ua of Z/m with u a unit. (Exercise 3 needs the automorphisms of Z, which its solution finds directly.)"
+      },
+      {
+        "id": "grp.zoo.q8",
+        "reason": "Case 2 of the opening pair computes with the multiplication of Q_8, and Exercise 10 uses that Q_8 is not abelian."
+      },
+      {
+        "id": "grp.classification.order-8",
+        "reason": "The solution of Exercise 2 names groups of order 8 by their numbers of involutions and elements of order 4, and needs the list of the five groups for that."
+      },
+      {
+        "id": "grp.zoo.dn",
+        "reason": "The example of a cyclic kernel inverted by C_2 identifies the split class with the dihedral group."
+      },
+      {
+        "id": "grp.zoo.dicn",
+        "reason": "The same example identifies the other class, for even m, with the dicyclic group; Exercise 15 names the dicyclic group of order 12."
+      },
+      {
+        "id": "grp.zoo.infinite-dihedral",
+        "reason": "The solution of Exercise 3 identifies the split extension of Z by C_2 with the sign action as the infinite dihedral group."
+      },
+      {
+        "id": "grp.cosets.lagrange",
+        "reason": "The solutions of Exercises 5 and 13 use that the order of an element, and of a subgroup or image, divides the order of a finite group."
+      }
+    ],
+    "techniques": [
+      "tech.choose-a-section-and-measure-its-failure",
+      "tech.evaluate-a-product-two-ways",
+      "tech.check-well-definedness",
+      "tech.take-an-outside-element-and-find-its-relations",
+      "tech.distinguish-by-an-invariant",
+      "tech.bezout-on-exponents",
+      "tech.tabulate-and-guess",
+      "tech.diagonalise-the-relation-matrix",
+      "tech.search-the-small-groups-first"
+    ],
+    "connections": [
+      {
+        "from": "grp.extensions.split-iff-class-zero",
+        "rel": "specialises",
+        "to": "grp.extensions.factor-set",
+        "reason": "The split extensions with a given action form the single class 0 of the bijection between equivalence classes and H^2(Q, A)."
+      },
+      {
+        "from": "grp.extensions.group-from-cocycle",
+        "rel": "generalises",
+        "to": "grp.products.semidirect-product",
+        "reason": "For the zero cocycle the product (a, x)(b, y) = (a + x.b + f(x, y), xy) is the multiplication of the semidirect product A x| Q."
+      },
+      {
+        "from": "grp.extensions.factor-set",
+        "rel": "uses",
+        "to": "grp.extensions.outer-action",
+        "reason": "The cocycle identity has an action term x.f(y, z), and the action is the one item 4 of the outer-action theorem attaches to an extension with abelian kernel."
+      },
+      {
+        "from": "grp.extensions.central-extension",
+        "rel": "specialises",
+        "to": "grp.extensions.factor-set",
+        "reason": "A central extension is an extension with abelian kernel and trivial action, so its classes are H^2(Q, A) for the trivial action and the cocycle identity loses its action term."
+      },
+      {
+        "from": "grp.extensions.complements-and-h1",
+        "rel": "same-idea-as",
+        "to": "grp.extensions.factor-set",
+        "reason": "Both measure a section by how far it is from a homomorphism; there a homomorphic section is changed by a function c with dc = 0 (a derivation), here a section is changed by any c, which adds dc to the factor set."
+      },
+      {
+        "from": "grp.extensions.h2-of-cyclic",
+        "rel": "illuminates",
+        "to": "grp.pgroups.cyclic-maximal-subgroup",
+        "reason": "Exercise 14 lists the groups of order 16 with a cyclic subgroup of index 2 as the classes in H^2(C_2, C_8) under the four actions."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/factor_sets.py"
+      ],
+      "attack": {
+        "date": "2026-12-05",
+        "objections": 15,
+        "open": 0,
+        "note": "two rounds: round 1 read the whole lesson; round 2 the 9 changed units, the introduction and the changed front-matter reasons; the round-2 fixes were not re-attacked"
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 71,
+      "last": 83,
+      "text": "# Factor sets and the second cohomology group for an abelian kernel\n\nThroughout, $Q$ is a group with identity $e$, and $A$ is an abelian group written additively, with zero $0$. An extension of $A$ by $Q$ is written $1 \\to A \\xrightarrow{\\iota} G \\xrightarrow{\\pi} Q \\to 1$, with kernel $A$ and quotient $Q$ ([[grp.extensions.extension]]); some books call the same thing an extension of $Q$ by $A$. The middle group $G$ is written multiplicatively. Since $\\iota$ is a homomorphism, $\\iota(a)\\iota(b) = \\iota(a + b)$, and sums in $A$ become products in $G$; since it is injective, an element of $\\iota(A)$ names exactly one element of $A$. The steps of the proofs in the Proofs section always write $\\iota$. Elsewhere (in the *Idea* lines of proofs, the false statements, the solutions of exercises and the commentary) a shorthand is used in both directions. Inside $G$, an element $a \\in A$ sometimes stands for $\\iota(a)$, with sums in $A$ written as products in $G$: for instance $u^2 = a$ means $u^2 = \\iota(a)$, and $u\\, b\\, u^{-1} = t \\cdot b$ means $u\\, \\iota(b)\\, u^{-1} = \\iota(t \\cdot b)$. Conversely, an element of $\\iota(A)$ is sometimes written additively, as the element of $A$ it names, and $\\iota(A)$ itself is sometimes written $A$: for instance $2u^2 = 0$ means $u^4 = e$ when $u^2 \\in \\iota(A)$, and $G = A \\cup uA$ means $G = \\iota(A) \\cup u\\,\\iota(A)$.\n\nBy item 4 of [[grp.extensions.outer-action]], an extension with abelian kernel has an *action*: for $x \\in Q$ and any $g \\in G$ with $\\pi(g) = x$,\n\n$$\\iota(x \\cdot a) = g\\, \\iota(a)\\, g^{-1} ,$$\n\nand $x \\cdot a$ does not depend on the lift $g$ chosen. This is an action of $Q$ on $A$ by automorphisms.\n\n## Two cases first"
+    },
+    {
+      "first": 123,
+      "last": 124,
+      "text": "## Statements"
+    },
+    {
+      "first": 185,
+      "last": 186,
+      "text": "## Proofs"
+    },
+    {
+      "first": 353,
+      "last": 354,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 407,
+      "last": 408,
+      "text": "## Exercises"
+    },
+    {
+      "first": 781,
+      "last": 848,
+      "text": "## Techniques in this lesson\n\n**[[tech.choose-a-section-and-measure-its-failure]]: pick representatives and record how far they are from multiplying correctly.** This is the subject of the lesson. The factor set is the measurement; its change under a new section is a coboundary; its class is the invariant. Used in the opening pair, in the proofs of [[grp.extensions.factor-set]] and [[grp.extensions.split-iff-class-zero]], in Proof B for cyclic quotients (a section of powers of one lift), and in Exercises 1, 7 and 9. Where else: [[grp.extensions.central-extension]], where the action term disappears; [[grp.extensions.transfer]], where the failure of a transversal is multiplied up instead of recorded; [[grp.solvable.schur-zassenhaus]], where it is averaged away.\n\n**[[tech.evaluate-a-product-two-ways]]: compute one product with two bracketings.** The cocycle identity is what associativity of $s(x)s(y)s(z)$ says (item 1 of the factor-set theorem), and conversely associativity of the twisted product is the cocycle identity (item 1 of [[grp.extensions.group-from-cocycle]]). Where else: the uniqueness of identities and inverses ([[grp.foundations.group]]), and [[grp.foundations.exponent-two-abelian]].\n\n**[[tech.check-well-definedness]]: show that a definition through a choice does not depend on it.** The class of an extension is defined through a section, and item 2 of the factor-set theorem checks that another section gives a cohomologous cocycle; item 3 checks that an equivalent extension gives the same class. Item 1 of [[grp.extensions.h2-of-cyclic]] does the same for the lift $u$ of $t$. Where else: [[grp.cosets.quotient-group]], [[grp.extensions.transfer]], [[grp.permutations.sign]].\n\n**[[tech.take-an-outside-element-and-find-its-relations]]: describe a group by an element outside a normal subgroup.** For a cyclic quotient, a lift $u$ of the generator is described by $u^n \\in A^Q$ and by its action on $A$, and [[grp.extensions.h2-of-cyclic]] says these two data are the whole extension. Used in Proof A for cyclic quotients, in the example of the dihedral and dicyclic groups, and in Exercises 2, 3, 12 and 14. Where else: [[grp.classification.order-8]], [[grp.pgroups.order-p-cubed]], [[grp.pgroups.cyclic-maximal-subgroup]].\n\n**[[tech.distinguish-by-an-invariant]]: tell groups apart by something isomorphisms preserve.** Used to name the middle groups of classes by counting involutions (the example of the dihedral and dicyclic groups, Exercises 2 and 14), by abelianness (Exercises 3, 10 and 14), and, in Exercise 10, with a class invariant in place of a group invariant: $f(x, y) - f(y, x)$, which coboundaries do not change. Where else: [[grp.classification.order-8]], [[grp.classification.order-12]].\n\n**[[tech.bezout-on-exponents]]: use $1 = \\alpha n + \\beta m$ to divide by $n$ in a group of order $m$.** Used in Exercise 5, to write a fixed element as a norm. Where else: [[grp.foundations.order-of-power]], [[grp.solvable.schur-zassenhaus]], [[grp.extensions.order-kills-cohomology]].\n\n**[[tech.tabulate-and-guess]]: compute small cases and look for the pattern.** Used in Exercise 8, on sums of classes and on extensions of $C_p$ by $C_p$. Where else: [[grp.classification.order-up-to-15]].\n\n**[[tech.diagonalise-the-relation-matrix]]: present an abelian group as $\\mathbb{Z}^n$ modulo relations and change bases.** Used in Exercise 12, for the middle groups of $H^2(C_6, \\mathbb{Z})$. Where else: [[grp.abelian.smith-normal-form]], [[grp.abelian.finitely-generated-structure]].\n\n**[[tech.search-the-small-groups-first]]: try the smallest cases in turn.** Used in the least-order claims of the false statements on factor sets and on counting groups, where every module of order below $8$ is run through. Where else: [[grp.zoo.counterexamples]].\n\nOne move recurs that the registry does not list: *evaluate a relation of $Q$ on lifts.* If a word $w$ in $Q$ equals $e$, the same word in lifts lies in the kernel, and how it changes with the lifts gives an invariant. Here it is $t^n = e$ giving $u^n \\in A^Q$ (item 1 of [[grp.extensions.h2-of-cyclic]]), $u$ commuting with $u^2$ in [[grp.extensions.false-any-function-is-a-factor-set]] and Exercise 6, and $u^6$ in Exercise 12. It is proposed for the registry in the report on this lesson, not yet registered.\n\nExercises 4, 11, 13 and 15 use none of these techniques; each says so in its solution, with what it uses in their place. Exercise 6 uses none either: its solution tests each step against the definition.\n\n## Connections\n\n- **What the lesson uses.** The action of an extension with abelian kernel ([[grp.extensions.outer-action]]), the definition of equivalence and the five lemma ([[grp.extensions.extension]], [[grp.extensions.equivalence-is-isomorphism]]), sections and splitting ([[grp.extensions.section]], [[grp.extensions.split-extension]], [[grp.extensions.split-iff-complement]]), and the semidirect product ([[grp.products.semidirect-product]]).\n- **What it specialises to.** The split extensions form the class $0$ ([[grp.extensions.split-iff-class-zero]]); central extensions are the case of the trivial action ([[grp.extensions.central-extension]]), where the cocycle identity loses its action term and, for abelian $Q$, the antisymmetric part $f(x, y) - f(y, x)$ becomes the commutator pairing ([[grp.extensions.commutator-pairing]]). The cyclic case is computed completely ([[grp.extensions.h2-of-cyclic]]) and gives the groups with a cyclic normal subgroup of index $2$ (the example of dihedral and dicyclic groups, Exercises 2, 3 and 14), which [[grp.pgroups.cyclic-maximal-subgroup]] reaches by hand.\n- **What it is the same idea as.** [[grp.extensions.complements-and-h1]] measures a homomorphic section against another: two homomorphic sections differ by a cochain $c$ with $dc = 0$, a derivation, and the complements correspond to derivations up to principal ones. Here a section is any function, so changing it by $c$ adds $dc$, and what survives is the class in $Z^2 / B^2$. The two lessons are the degrees $1$ and $2$ of one construction.\n- **What it is easily confused with.** A factor set with its class (a non-zero factor set may be cohomologous to $0$); classes with groups (several classes can share a middle group); the groups $Q$ and $A$ with the module (the action changes $H^2$). Each is a false statement above with a witness. The hypothesis that $A$ is abelian cannot be dropped as stated ([[grp.extensions.false-lifts-give-an-action]]).\n- **What uses it.** The next lesson of this cluster classifies central extensions through it ([[grp.extensions.central-extension]]); the lesson after that shows $|Q| \\cdot H^2(Q, A) = 0$ for finite $Q$ and deduces that extensions of coprime order split ([[grp.extensions.order-kills-cohomology]], [[grp.extensions.schur-zassenhaus-abelian-kernel]]); the classification of the groups of order $p^3$ and of $p$-groups with a cyclic subgroup of index $p$ can be read as computations of $H^2$ of a cyclic group.\n- No connection outside group theory was looked for, beyond the carry of school arithmetic in the opening pair.\n\n## Check record\n\nWritten on 5 December 2026, and attacked twice on the same day (rounds 1 and 2 below). Every unit is marked `attacked`; the units whose every concrete claim the script asserts are also marked `script`.\n\n**Script.** `checks/factor_sets.py` builds every module by its multiplication table, enumerates all normalised functions $Q \\times Q \\to A$ and keeps those satisfying the cocycle identity, enumerates coboundaries from normalised cochains, and builds the group of each cocycle to identify its middle group by abelianness and the numbers of elements of each order. It asserts every concrete claim of these units, which carry the mark `script` as well as `attacked`: the opening pair (the carries for $\\mathbb{Z}/100$; the sign table of $Q_8$ computed from $2 \\times 2$ complex matrices, its asymmetry and the cocycle identity); the false statements on arbitrary functions, on non-zero factor sets (with the least-order sweep) and on counting groups by classes (with the sweep of all modules below order $8$, and the modules of order $8$ quoted); and the answers of Exercises 1, 2, 4, 10, 11, 14 and 15. It also checks instances only, which do not earn the mark: item 5 of the definition (for six modules, $H^2$ computed from all functions $Q \\times Q \\to A$ and all functions $Q \\to A$ has the same order as the normalised one, and subtracting $d$ of the constant $f(e, e)$ normalises every cocycle); the example of dihedral and dicyclic groups for $3 \\le m \\le 8$ (class counts and involution counts; the example is stated for every $m$); the finite case of the false statement on the action (the remark on $\\mathbb{Z}$ is not checked); for Exercise 12, the Smith normal forms of the six vectors $(k, -6)$ and the values $\\gcd(k, 6)$, but not the identification of $H^2(C_6, \\mathbb{Z})$ or of the middle groups; the theorem on cyclic quotients for fifteen modules (every cocycle has $\\Phi(f) \\in A^Q$; $\\Phi(dc) = N(c(t))$; $f$ is a coboundary exactly when $\\Phi(f) \\in N(A)$; every carry cocycle with $a \\in A^Q$ is a cocycle and $f_a + f_b = f_{a+b}$; every cocycle is cohomologous to its carry cocycle; a carry cocycle with $a \\notin A^Q$ is not a cocycle); the formula of Exercise 13 for the same fifteen modules; the claims of Exercise 6 about $\\mathbb{Z}/4$ with inversion; and part (a) and the cases $p = 2, 3$ of part (c) of Exercise 8. The definitions, theorems and proofs carry `attacked` without `script`: they are general statements that no finite check covers.\n\n### Attack round 1 (5 December 2026)\n\nThe attacker read the whole lesson, re-derived every proof and solution by hand, and recomputed every concrete claim by brute force in its own scripts, including the sign table of $Q_8$, the answers of Exercises 1, 2, 4, 9, 10, 11, 12, 13, 14 and 15, the least-order sweeps of the false statements and the class counts of the example. It found no false mathematical statement. It raised nine objections, one *unclear*, one *gap* and seven *nits*. All nine were checked and accepted; all are fixed, and none is open.\n\n1. [[grp.extensions.two-cocycle]], unclear: the definition uses normalised cocycles and cochains without saying that the usual definition with all functions gives the same group. *Fixed:* item 5 of the definition says so, and the proof [[grp.extensions.two-cocycle.proof-everything-is-additive]] now proves it (the identity at $(e, e, z)$ and $(x, e, e)$ fixes $f(e, z)$ and $f(x, e)$, subtracting $d$ of a constant normalises $f$, and a normalised $dc$ forces $c(e) = 0$). The script checks six instances.\n2. [[x.grp.extensions.factor-sets.08]], gap: part (b) did not check that the Baer sum $E''$ has the given action, or that $s''$ is normalised. *Fixed:* both checks are added after the computation of the factor set of $s''$.\n3. [[grp.extensions.h2-of-cyclic.proof-reduce-to-the-carry-cocycle]], nit: the step $a = \\Phi(f_a)$ fails for $n = 1$. *Fixed:* the step is stated for $n \\ge 2$, and the case $n = 1$, where $N(A) = A$, is treated separately.\n4. [[x.grp.extensions.factor-sets.12]], nit: the solution did not check that $(k, -6)$ lies in $\\ker \\varphi$. *Fixed:* $\\varphi(k, -6) = \\iota(k)\\, u^{-6} = e$ is added.\n5. The comparison paragraph at the end of [[grp.extensions.h2-of-cyclic.proof-reduce-to-the-carry-cocycle]], nit: it said that Exercise 1 and the examples are done by Proof B, but they use the $u^n$ description of item 1 and the formula $A^Q / N(A)$. *Fixed:* the clause is removed.\n6. Techniques section against [[x.grp.extensions.factor-sets.12]], nit: the section listed Exercise 12 under [[tech.take-an-outside-element-and-find-its-relations]] and the exercise did not. *Fixed:* the solution does make the move (a lift $u$ outside the normal cyclic subgroup, with $u^6 = \\iota(k)$ and its action on the kernel), so the technique is added to its Techniques line.\n7. [[x.grp.extensions.factor-sets.07]], nit: the reason of step (3) did not cover the change from $\\iota(c(xy))^{-1}$ to $\\iota(-c(xy))$. *Fixed:* the reason now says that $\\iota$ is a homomorphism, and the solution mentions the change. The same unstated step in item 2 of [[grp.extensions.factor-set.proof-associativity-is-the-cocycle-identity]] is fixed the same way.\n8. Front matter, nit: the reason for `grp.classification.order-8` cited Exercise 6, which counts nothing, and the reason for `grp.homs.aut-of-cyclic` cited Exercise 3, whose kernel is $\\mathbb{Z}$. *Fixed:* Exercise 6 is dropped from the first reason. Exercise 3 is dropped from the second, rather than writing \"of $\\mathbb{Z}/m$ or of $\\mathbb{Z}$\", because the planned statement `grp.homs.aut-of-cyclic` is about $\\operatorname{Aut}(\\mathbb{Z}/n)$ only; the solution of Exercise 3 now finds the automorphisms of $\\mathbb{Z}$ itself (the image of $1$ must be a generator, $1$ or $-1$).\n9. [[grp.extensions.eg-inverting-cyclic-index-two]], nit: \"$u^2 = m/2$\" equates an element of $G$ with an element of $A$. *Fixed:* the example now writes $u^2 = \\iota(m/2)$ and $u\\, \\iota(a)\\, u^{-1} = \\iota(-a)$. The attacker's premise that the lesson keeps $\\iota$ explicit everywhere else is not quite right: the solutions of Exercises 2, 3, 6, 8 and 14 also write $u^2 = a$. Rather than rewrite them, the introduction now states that shorthand for solutions.\n\nAdded after round 1, and re-derived in round 2: item 5 of [[grp.extensions.two-cocycle]] and its proof; the new sentences in the solutions of Exercises 3, 7, 8 and 12; the case $n = 1$ in Proof B; the new reason in the proof of the factor-set theorem; the new wording of the example; the convention sentence in the introduction; and the changed front-matter reasons.\n\n### Attack round 2 (5 December 2026)\n\nThe second attacker re-derived by hand the text changed after round 1 and checked that each round-1 objection was resolved. *Units examined:* the introduction (including the shorthand sentence); [[grp.extensions.two-cocycle]] (all five items); [[grp.extensions.two-cocycle.proof-everything-is-additive]]; [[grp.extensions.factor-set.proof-associativity-is-the-cocycle-identity]]; [[grp.extensions.h2-of-cyclic.proof-reduce-to-the-carry-cocycle]] with the comparison paragraph after it (reading the statement of [[grp.extensions.h2-of-cyclic]] and Proof A for context); [[grp.extensions.eg-inverting-cyclic-index-two]]; [[x.grp.extensions.factor-sets.03]], [[x.grp.extensions.factor-sets.07]], [[x.grp.extensions.factor-sets.08]] and [[x.grp.extensions.factor-sets.12]]; the front-matter reasons for `grp.homs.aut-of-cyclic` and `grp.classification.order-8`; and the Techniques paragraph on [[tech.take-an-outside-element-and-find-its-relations]]. It also recomputed, in its own scripts, the unnormalised $H^2$ of five small modules (always equal in order to the normalised one) and the Baer sum of Exercise 8(b) for four modules (in each, $D$ is normal, $s''$ has factor set $f + g$ and the action is the given one). It judged all nine round-1 objections resolved and found no false statement and no failing proof. It raised six objections, one *unclear* and five *nits*. All six were checked and accepted; all are fixed, and none is open.\n\n1. [[grp.extensions.two-cocycle.proof-everything-is-additive]], nit: the proof now proves item 5, but its title, *Idea* and *Uses* did not say so, and it showed only that the map of item 5 is onto with trivial kernel, without saying that it is a well-defined homomorphism. *Fixed:* the title and the *Idea* now cover item 5; the item-5 paragraph first notes that $Z^2 \\le Z^2_{\\mathrm{all}}$ and $B^2 \\le B^2_{\\mathrm{all}} \\le Z^2_{\\mathrm{all}}$ (the expansion and the proof that $d$ is a homomorphism do not use $c(e) = 0$), so that inclusion induces a homomorphism of quotients, and then shows it is onto with kernel $0$; *Uses* adds the induced homomorphism on a quotient.\n2. The introduction, nit: the shorthand \"$a \\in A$ stands for $\\iota(a)$\" was stated for solutions only, but it is also used in false statements, in the *Idea* of Proof A and in commentary, and the reverse form (an element of $\\iota(A)$ written additively, $\\iota(A)$ written $A$) appears in Exercises 3 and 6. *Fixed:* the introduction now says that the steps of the proofs always write $\\iota$ (checked: they do), and that elsewhere the shorthand is used in both directions, with an example of each.\n3. The comparison paragraph after [[grp.extensions.h2-of-cyclic.proof-reduce-to-the-carry-cocycle]], unclear: (a) \"Proof B generalises to computing $H^2$ for other groups\" was followed by \"Neither proof extends to a non-cyclic $Q$\"; (b) \"it shows exactly which $c$ splits the extension\" is off by a sign, since Proof B's $c$ has $dc = f_a$ and the splitting needs $-c$. *Fixed:* (a) now says that Proof B's method computes $H^2$ for other groups but neither proof's conclusion extends; (b) now says that Proof B exhibits the homomorphic section $t^i \\mapsto \\iota(-c(t^i))\\, u^i$, and notes that it is $t^i \\mapsto v^i$ for Proof A's $v = \\iota(-b)\\, u$.\n4. [[grp.extensions.h2-of-cyclic.proof-reduce-to-the-carry-cocycle]], nit: the opening list of steps taken from Proof A omitted the cocycle formula $a_{s(t)} = \\Phi(f_s)$, which the proof cites and which alone gives the last sentence of item 2, and omitted $\\Phi(f_a) = a$ for $n \\ge 2$. *Fixed:* both are added to the list, with what the cocycle formula gives.\n5. [[x.grp.extensions.factor-sets.08]], nit: part (b) did not say that $\\pi''$ is well defined or onto, and used $(e, \\iota'(b)) D = (\\iota(b), e) D$ before stating it. *Fixed:* well-definedness ($\\pi$ kills $\\iota(A)$) and surjectivity ($\\pi''(s''(x)) = x$) are added, the identity is stated before the kernel is computed, and the kernel computation is written out.\n6. Front matter, reason for `grp.homs.aut-of-cyclic`, nit: it cited Exercise 2, whose actions are given in the statement and whose only list of actions is on $V_4$. *Fixed:* Exercise 2 is dropped; the reason now cites the false statements on non-zero factor sets ($\\operatorname{Aut}(C_2)$ trivial) and on counting groups ($\\operatorname{Aut}(C_3) \\cong C_2$), which do use it, with Exercises 4, 14 and 15.\n\nChanged after round 2, and so not re-attacked (there is no third round): [[grp.extensions.two-cocycle.proof-everything-is-additive]] (title, *Idea*, the item-5 paragraph, *Uses*); [[grp.extensions.h2-of-cyclic.proof-reduce-to-the-carry-cocycle]] (the opening list and the comparison paragraph); [[x.grp.extensions.factor-sets.08]] (part (b)); the introduction's shorthand sentence; and the front-matter reason for `grp.homs.aut-of-cyclic`. No concrete claim changed, so the script is unchanged."
+    }
+  ],
+  "units": [
+    "grp.extensions.pair-carry-and-quaternion-signs",
+    "grp.extensions.two-cocycle",
+    "grp.extensions.factor-set",
+    "grp.extensions.group-from-cocycle",
+    "grp.extensions.split-iff-class-zero",
+    "grp.extensions.h2-of-cyclic",
+    "grp.extensions.two-cocycle.proof-everything-is-additive",
+    "grp.extensions.factor-set.proof-associativity-is-the-cocycle-identity",
+    "grp.extensions.group-from-cocycle.proof-expand-both-bracketings",
+    "grp.extensions.split-iff-class-zero.proof-correct-the-section",
+    "grp.extensions.h2-of-cyclic.proof-nth-power-of-a-lift",
+    "grp.extensions.h2-of-cyclic.proof-reduce-to-the-carry-cocycle",
+    "grp.extensions.eg-inverting-cyclic-index-two",
+    "grp.extensions.false-any-function-is-a-factor-set",
+    "grp.extensions.false-nonzero-factor-set-means-nonsplit",
+    "grp.extensions.false-classes-count-groups",
+    "grp.extensions.false-h2-ignores-the-action",
+    "x.grp.extensions.factor-sets.01",
+    "x.grp.extensions.factor-sets.02",
+    "x.grp.extensions.factor-sets.03",
+    "x.grp.extensions.factor-sets.04",
+    "x.grp.extensions.factor-sets.05",
+    "x.grp.extensions.factor-sets.06",
+    "x.grp.extensions.factor-sets.07",
+    "x.grp.extensions.factor-sets.08",
+    "x.grp.extensions.factor-sets.09",
+    "x.grp.extensions.factor-sets.10",
+    "x.grp.extensions.factor-sets.11",
+    "x.grp.extensions.factor-sets.12",
+    "x.grp.extensions.factor-sets.13",
+    "x.grp.extensions.factor-sets.14",
+    "x.grp.extensions.factor-sets.15"
+  ]
+}

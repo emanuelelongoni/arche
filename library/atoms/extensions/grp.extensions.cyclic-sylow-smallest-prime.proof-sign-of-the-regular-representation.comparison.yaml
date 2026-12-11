@@ -1,0 +1,24 @@
+id: grp.extensions.cyclic-sylow-smallest-prime.proof-sign-of-the-regular-representation.comparison
+kind: comparison
+cluster: extensions
+status: draft
+body: '**Comparing the two proofs.** The ideas differ. Proof A works for every prime and is two lines
+  once Burnside''s theorem is known; all its weight is in the transfer. Proof B uses no transfer and no
+  fusion, only that the sign is a homomorphism on any symmetric group; but nothing like the sign exists
+  for odd primes: the abelianisation of $S_N$ has order $2$ for $N \ge 2$ ([[grp.solvable.eg-derived-subgroup-of-symmetric-groups]]),
+  so every homomorphism from $S_N$ to an abelian group factors through the sign, and none maps onto a
+  group of order $3$. So Proof B cannot be run for $p = 3$. Proof B also finds the complement as the last
+  of a chain of subgroups each of index $2$ in the one before, which Proof A does not show. The case $a
+  = 1$ of Proof B is the parity argument planned for [[grp.sylow.twice-odd-order]]; Exercise 17 of [[lesson.grp.extensions.transfer]]
+  reaches the same chain by composing the transfer with $P \to P/P^2$.'
+source:
+  path: lessons/groups/extensions/08-burnside-normal-complement.md
+  first: 320
+  last: 348
+source_proof_group:
+- grp.extensions.cyclic-sylow-smallest-prime.proof-no-room-in-the-automorphism-group
+- grp.extensions.cyclic-sylow-smallest-prime.proof-sign-of-the-regular-representation
+references:
+- grp.solvable.eg-derived-subgroup-of-symmetric-groups
+- grp.sylow.twice-odd-order
+- lesson.grp.extensions.transfer

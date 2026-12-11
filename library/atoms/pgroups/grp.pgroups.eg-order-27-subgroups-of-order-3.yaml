@@ -1,0 +1,25 @@
+id: grp.pgroups.eg-order-27-subgroups-of-order-3
+kind: example
+cluster: pgroups
+status: draft
+body: |-
+  **Example (order $27$).** There are five groups of order $27$ ([[grp.pgroups.order-p-cubed]]). Their numbers of elements of order $3$ and of subgroups of order $3$ are:
+
+  | group | elements of order $3$ | subgroups of order $3$ |
+  |---|---|---|
+  | $C_{27}$ | $2$ | $1$ |
+  | $C_9 \times C_3$ | $8$ | $4$ |
+  | $M_{27} = C_9 \rtimes C_3$ | $8$ | $4$ |
+  | $C_3 \times C_3 \times C_3$ | $26$ | $13$ |
+  | the Heisenberg group $H_3$ | $26$ | $13$ |
+
+  Only the cyclic group has one, as the main theorem says, and the others have at least $p + 1 = 4$. Each count is congruent to $1$ modulo $3$. In $M_{27}$ the nine elements with $g^3 = e$ form a normal subgroup $C_3 \times C_3$ ([[grp.pgroups.modular-group-properties]]); in $H_3$, of exponent $3$ ([[grp.zoo.heisenberg-p]]), each of the four subgroups of order $9$ is normal and isomorphic to $C_3 \times C_3$. These are the normal subgroups promised by [[grp.pgroups.odd-non-cyclic-has-normal-rank-two]].
+source:
+  path: lessons/groups/pgroups/12-unique-subgroup-of-order-p.md
+  first: 435
+  last: 447
+references:
+- grp.pgroups.modular-group-properties
+- grp.pgroups.odd-non-cyclic-has-normal-rank-two
+- grp.pgroups.order-p-cubed
+- grp.zoo.heisenberg-p

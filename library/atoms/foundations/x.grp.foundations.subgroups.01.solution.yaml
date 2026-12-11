@@ -1,0 +1,47 @@
+id: x.grp.foundations.subgroups.01.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answer.** Yes: (a), (c), (d), (h), (i), (k). No: (b), (e), (f), (g), (j), (l).
+
+  (a) Yes: $4\mathbb{Z}$, by statement 1 of [[grp.foundations.subgroups-of-z]].
+
+  (b) No: $1 + 1 = 2$ is not odd. (Also $0$ is not odd.)
+
+  (c) Yes: it contains $1$, and for positive $x, y$ the quotient $x y^{-1}$ is positive.
+
+  (d) Yes: it is $\langle 2 \rangle$, a subgroup by [[grp.foundations.powers-form-a-subgroup]].
+
+  (e) No: $2$ is in it and $2^{-1} = \tfrac12$ is not, since $2^k \ge 1$ for $k \ge 0$.
+
+  (f) No: $2 \cdot 2 = 4$ has modulus $4$. (Also $1$ has modulus $1$.)
+
+  (g) No: $(1\,2)(1\,3) = (1\,3\,2)$ is not in the set.
+
+  (h) Yes: it is $\langle (1\,2\,3) \rangle$, as $(1\,2\,3)^2 = (1\,3\,2)$ and $(1\,2\,3)^3 = e$.
+
+  (i) Yes: it contains $I$, and $\det(AB^{-1}) = \det A / \det B$ is $\pm 1$ when $\det A$ and $\det B$ are.
+
+  (j) No: $2I$ has determinant $4$, an integer, and its inverse $\tfrac12 I$ has determinant $\tfrac14$.
+
+  (k) Yes: the zero function lies in it, and $f - g$ is continuous with $(f - g)(0) = 0$ when $f$ and $g$ are.
+
+  (l) No: the identity of the group is the zero function, which does not take the value $1$ at $0$. (Also $(f + g)(0) = 2$.)
+source:
+  path: lessons/groups/foundations/07-subgroups.md
+  first: 548
+  last: 598
+solves: x.grp.foundations.subgroups.01
+techniques: []
+references:
+- grp.foundations.eg-subgroups-of-numbers-and-matrices
+- grp.foundations.false-union-of-subgroups
+- grp.foundations.powers-form-a-subgroup
+- grp.foundations.subgroups-of-z
+annotations:
+  technique_note:
+  - None from the registry. Each part checks the one-step test or names one element that breaks it.
+  related_uses:
+  - Parts (c), (d) and (i) are cases of the examples in [[grp.foundations.eg-subgroups-of-numbers-and-matrices]];
+    part (g) is half of [[grp.foundations.false-union-of-subgroups]].

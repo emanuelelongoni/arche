@@ -1,0 +1,32 @@
+id: x.grp.zoo.dihedral-subgroups-and-centre.08.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** C, B, E, A, D, F. Lines G and H do not belong.
+
+  C fixes the reflection. B uses normality: conjugating by $r$ moves the exponent by $-2$ (multiplication rule: $r s r^k r^{-1} = s r^{k-1} r^{-1}$). E multiplies the two reflections. A takes the subgroup generated. D uses that $2$ is prime to $n$, so $r^2$ has order $n/\gcd(2, n) = n$. F concludes.
+
+  G is false: a union of classes has no reason to have order dividing $n$; the order divides $2n$. H is a non sequitur: even order does not force the whole group (the subgroup $\lbrace e, s \rbrace$ has even order).
+source:
+  path: lessons/groups/zoo/05-dihedral-subgroups-and-centre.md
+  first: 583
+  last: 609
+solves: x.grp.zoo.dihedral-subgroups-and-centre.08
+techniques:
+- atom: tech.build-normal-subgroups-from-classes
+  citation: '[[tech.build-normal-subgroups-from-classes]]: the proof uses that a normal subgroup containing
+    an element contains its conjugates.'
+references:
+- grp.permutations.a5-simple
+- grp.permutations.normal-subgroups-of-sn
+- grp.zoo.dn-normal-subgroups.proof-unions-of-classes
+- tech.build-normal-subgroups-from-classes
+annotations:
+  technique_note:
+  - '[[tech.build-normal-subgroups-from-classes]]: the proof uses that a normal subgroup containing an
+    element contains its conjugates.'
+  related_uses:
+  - '[[grp.zoo.dn-normal-subgroups.proof-unions-of-classes]]; the normal subgroups of $S_n$, where a normal
+    subgroup containing a transposition contains all of them ([[grp.permutations.normal-subgroups-of-sn]]);
+    the simplicity of $A_5$ ([[grp.permutations.a5-simple]]).'

@@ -1,0 +1,68 @@
+id: grp.sylow.normaliser-p-elements.proof-absorb-then-cauchy
+kind: proof
+cluster: sylow
+status: draft
+body: |-
+  **Proof A of the lemma: absorb $T$ into $S$, then look for an element of order $p$ in the quotient.**
+
+  *Idea.* Inside $N$ the subgroup $S$ is normal, so $S$ times any $p$-subgroup of $N$ is again a $p$-subgroup, and it cannot be larger than $S$. An element of order $p$ in $N/S$ would likewise give a $p$-subgroup larger than $S$.
+
+  *Part 1.* Let $T \le N$ be a $p$-subgroup. For $s \in S$ and $t \in T$ we have $tst^{-1} \in S$ and $t^{-1}st \in S$, because $t \in N$. So $ts = (tst^{-1})\,t \in ST$ and $st = t\,(t^{-1}st) \in TS$, which shows $TS \subseteq ST$ and $ST \subseteq TS$. Hence $ST = TS$, and $ST$ is a subgroup of $G$ ([[grp.cosets.product-is-subgroup]]). Its order is
+
+  $$|ST| = \frac{|S| \cdot |T|}{|S \cap T|}$$
+
+  by [[grp.cosets.product-formula]]. Here $|S|$ and $|T|$ are powers of $p$, and $|S \cap T|$ divides $|T|$ ([[grp.cosets.lagrange]]), so it is a power of $p$ too. The quotient is a whole number of the form $p^a p^b / p^c$, a power of $p$. So $ST$ is a $p$-subgroup of $G$, and it contains $S$, since $s = se$. As $S$ is contained in no larger $p$-subgroup, $ST = S$. Therefore $T \subseteq ST = S$.
+
+  *Part 2.* Let $x \in N$ have order $p^k$. Then $\langle x \rangle$ is a $p$-subgroup of $G$ contained in $N$, so $\langle x \rangle \le S$ by part 1, and $x \in S$.
+
+  *Part 3.* Suppose, for a contradiction, that $p$ divides $[N : S]$. Since $S$ is normal in $N$, the quotient group $N/S$ exists ([[grp.cosets.quotient-group]]) and has order $[N : S]$. By Cauchy's theorem ([[grp.actions.cauchy]]) it has an element of order $p$, which generates a subgroup $C$ of $N/S$ of order $p$. By the correspondence theorem ([[grp.homs.correspondence]]) the set $K = \lbrace x \in N : xS \in C \rbrace$ is a subgroup of $N$ containing $S$, with $K/S = C$. So $|K| = |K/S| \cdot |S| = p\,|S|$, a power of $p$. Then $K$ is a $p$-subgroup of $G$ that properly contains $S$, which contradicts the maximality of $S$. So $p \nmid [N : S]$.
+
+  *Part 4.* Let $R$ be a Sylow $p$-subgroup of $G$ with $R \le N$. By part 1, $R \le S$; and $R$ is contained in no larger $p$-subgroup, so $R = S$. For the group $N$: $S$ is a $p$-subgroup of $N$, and any $p$-subgroup of $N$ containing $S$ is a $p$-subgroup of $G$ containing $S$, so it is $S$; thus $S$ is a Sylow $p$-subgroup of $N$. If $R$ is any Sylow $p$-subgroup of $N$, then $R$ is a $p$-subgroup of $G$ inside $N$, so $R \le S$ by part 1, and $R = S$ because $R$ is contained in no larger $p$-subgroup of $N$. $\blacksquare$
+source:
+  path: lessons/groups/sylow/03-conjugacy-and-counting.md
+  first: 193
+  last: 212
+cited_uses:
+- atom: grp.actions.cauchy
+  citation: '[[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]], [[grp.cosets.lagrange]],
+    [[grp.cosets.quotient-group]], [[grp.actions.cauchy]], [[grp.homs.correspondence]]. Not [[grp.sylow.existence]],
+    and no Sylow theorem.'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]], [[grp.cosets.lagrange]],
+    [[grp.cosets.quotient-group]], [[grp.actions.cauchy]], [[grp.homs.correspondence]]. Not [[grp.sylow.existence]],
+    and no Sylow theorem.'
+- atom: grp.cosets.product-formula
+  citation: '[[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]], [[grp.cosets.lagrange]],
+    [[grp.cosets.quotient-group]], [[grp.actions.cauchy]], [[grp.homs.correspondence]]. Not [[grp.sylow.existence]],
+    and no Sylow theorem.'
+- atom: grp.cosets.product-is-subgroup
+  citation: '[[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]], [[grp.cosets.lagrange]],
+    [[grp.cosets.quotient-group]], [[grp.actions.cauchy]], [[grp.homs.correspondence]]. Not [[grp.sylow.existence]],
+    and no Sylow theorem.'
+- atom: grp.cosets.quotient-group
+  citation: '[[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]], [[grp.cosets.lagrange]],
+    [[grp.cosets.quotient-group]], [[grp.actions.cauchy]], [[grp.homs.correspondence]]. Not [[grp.sylow.existence]],
+    and no Sylow theorem.'
+- atom: grp.homs.correspondence
+  citation: '[[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]], [[grp.cosets.lagrange]],
+    [[grp.cosets.quotient-group]], [[grp.actions.cauchy]], [[grp.homs.correspondence]]. Not [[grp.sylow.existence]],
+    and no Sylow theorem.'
+- atom: grp.sylow.existence
+  citation: '[[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]], [[grp.cosets.lagrange]],
+    [[grp.cosets.quotient-group]], [[grp.actions.cauchy]], [[grp.homs.correspondence]]. Not [[grp.sylow.existence]],
+    and no Sylow theorem.'
+legacy_target: grp.sylow.normaliser-p-elements
+references:
+- grp.actions.cauchy
+- grp.cosets.lagrange
+- grp.cosets.product-formula
+- grp.cosets.product-is-subgroup
+- grp.cosets.quotient-group
+- grp.homs.correspondence
+- grp.sylow.existence
+annotations:
+  uses_note:
+  - '[[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]], [[grp.cosets.lagrange]], [[grp.cosets.quotient-group]],
+    [[grp.actions.cauchy]], [[grp.homs.correspondence]]. Not [[grp.sylow.existence]], and no Sylow theorem.'
+  packaging:
+  - Parts 1, 2 and 4 direct; part 3 by contradiction.

@@ -1,0 +1,45 @@
+id: x.grp.foundations.first-consequences.13.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answer.** (a) False. (b) True. (c) False.
+
+  (a) Let $S$ have two elements $p, q$ with $x \ast y = x$ for all $x, y$. It is associative: $(x \ast y) \ast z = x = x \ast (y \ast z)$. For each $a$, $Sa = \lbrace p \ast a, q \ast a \rbrace = \lbrace p, q \rbrace = S$. But $pS = \lbrace p \rbrace \ne S$, while in a group every left translation is onto ([[grp.foundations.translations-are-bijections]]). So $S$ is not a group. (This is the mirror image of the witness to [[grp.foundations.false-one-sided-division]].)
+
+  (b) Since $a_0 \in S = Sa_0$, there is $e \in S$ with $ea_0 = a_0$. Let $b \in S$. Since $b \in a_0S$, $b = a_0x$ for some $x$, and then $eb = (ea_0)x = a_0x = b$. So $e$ is a left identity. For each $b$, since $e \in Sb$, some $y$ has $yb = e$: a left inverse. By [[grp.foundations.one-sided-axioms]], $S$ is a group.
+
+  (c) Let $S$ be the residues $0, 1$ modulo $2$ under multiplication, and $a_0 = 1$. Then $1 \cdot S = S \cdot 1 = S$. But $S$ is not a group: an identity would have to be $1$, because $0 \cdot 1 = 0 \ne 1$; and $0 \cdot y = 0 \ne 1$ for every $y$, so $0$ has no inverse. In any monoid the identity $e$ has $eS = Se = S$, so (c) asks nothing beyond having an identity. What (b) adds is the condition on $Sa$ for *every* $a$, which supplies the left inverses.
+source:
+  path: lessons/groups/foundations/03-first-consequences.md
+  first: 911
+  last: 936
+solves: x.grp.foundations.first-consequences.13
+techniques:
+- atom: tech.ask-what-the-proof-used
+  citation: '[[tech.ask-what-the-proof-used]]: (b) is read off from Proof A of [[grp.foundations.division-characterisation]],
+    which used $aS = S$ for one element only. [[tech.drop-a-hypothesis]]: (a) drops the condition on one
+    $a_0S$ and (c) weakens the condition on every $Sa$ to one $Sa_0$, and each finds a witness.'
+- atom: tech.drop-a-hypothesis
+  citation: '[[tech.ask-what-the-proof-used]]: (b) is read off from Proof A of [[grp.foundations.division-characterisation]],
+    which used $aS = S$ for one element only. [[tech.drop-a-hypothesis]]: (a) drops the condition on one
+    $a_0S$ and (c) weakens the condition on every $Sa$ to one $Sa_0$, and each finds a witness.'
+references:
+- grp.foundations.division-characterisation
+- grp.foundations.false-one-sided-division
+- grp.foundations.finite-cancellative-monoid
+- grp.foundations.one-sided-axioms
+- grp.foundations.translations-are-bijections
+- tech.ask-what-the-proof-used
+- tech.drop-a-hypothesis
+annotations:
+  technique_note:
+  - '[[tech.ask-what-the-proof-used]]: (b) is read off from Proof A of [[grp.foundations.division-characterisation]],
+    which used $aS = S$ for one element only. [[tech.drop-a-hypothesis]]: (a) drops the condition on one
+    $a_0S$ and (c) weakens the condition on every $Sa$ to one $Sa_0$, and each finds a witness.'
+  related_uses:
+  - The same economy appears in [[grp.foundations.finite-cancellative-monoid]], where only left cancellation
+    was used, and in the theorem on one-sided axioms, where a left identity and left inverses replace
+    the two-sided ones. The witnesses $x \ast y = x$ and $x \ast y = y$ are the smallest non-empty semigroups
+    that are not groups and have no zero element (an element $z$ with $zx = xz = z$ for every $x$); they
+    are standard first tests for any claim about semigroups.

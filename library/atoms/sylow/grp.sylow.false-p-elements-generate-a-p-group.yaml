@@ -1,0 +1,19 @@
+id: grp.sylow.false-p-elements-generate-a-p-group
+kind: refuted-claim
+cluster: sylow
+status: draft
+body: |-
+  **False: "a $p$-subgroup and a $p$-element always generate a $p$-subgroup."** (The hypothesis that $N$ is normal, dropped from [[grp.sylow.product-with-normal-p-subgroup]].)
+
+  *Why it is tempting.* It holds when the $p$-subgroup is normal, by the product theorem; it holds in every abelian group and in every $p$-group; and the words "$p$-subgroup" and "$p$-element" make it sound like a closure property.
+source:
+  path: lessons/groups/sylow/01-sylow-subgroups.md
+  first: 309
+  last: 319
+references:
+- grp.sylow.product-with-normal-p-subgroup
+relations:
+- relation: contrasts-with
+  target: grp.sylow.product-with-normal-p-subgroup
+  reason: The product theorem says a normal p-subgroup and a p-subgroup generate a p-subgroup; in S_3
+    two subgroups of order 2, neither normal, generate the whole group of order 6.

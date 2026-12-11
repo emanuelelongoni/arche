@@ -1,0 +1,42 @@
+id: x.tech.check-well-definedness.17.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* A representative of a coset is chosen and the question asks whether something depends on it, which looks like the cue. But the choices of a generating coset and of a representative are used to prove a statement, "$G$ is abelian", that does not mention them, and nothing is defined from them. So any choice will do and there is nothing to check: the answer to the last question is no, and the work is to lift an equation from $G/Z$ to $G$.
+
+  Choose $g \in G$ such that the coset $gZ$ generates $G/Z$. For $x \in G$, the coset $xZ$ is a power $(gZ)^a = g^a Z$, so $x = g^a z$ for some integer $a$ and some $z \in Z$. Let $y = g^b w$ be another element, with $w \in Z$. Since $z$ and $w$ commute with everything,
+
+  $$x y = g^a z g^b w = g^{a + b} z w \quad\text{and}\quad y x = g^b w g^a z = g^{a + b} w z = g^{a + b} z w .$$
+
+  So $xy = yx$. The argument used only that $gZ$ generates $G/Z$ and that $g$ lies in $gZ$, so it runs unchanged with any generating coset and any representative of it.
+source:
+  path: lessons/techniques/check-well-definedness.md
+  first: 642
+  last: 661
+solves: x.tech.check-well-definedness.17
+techniques:
+- atom: tech.rule-out-cyclic-central-quotient
+  citation: '[[tech.work-in-a-quotient]], read upwards: the equation $xZ = (gZ)^a$, which holds in the
+    small group $G/Z$, is lifted to $x = g^a z$ with an error $z$ that is central and so does no harm.
+    [[tech.rule-out-cyclic-central-quotient]] is the habit of applying this result once it is proved,
+    so it is not tagged here.'
+- atom: tech.work-in-a-quotient
+  citation: '[[tech.work-in-a-quotient]], read upwards: the equation $xZ = (gZ)^a$, which holds in the
+    small group $G/Z$, is lifted to $x = g^a z$ with an error $z$ that is central and so does no harm.
+    [[tech.rule-out-cyclic-central-quotient]] is the habit of applying this result once it is proved,
+    so it is not tagged here.'
+references:
+- grp.cosets.quotient-by-centre-cyclic
+- grp.nilpotent.central-series
+- grp.pgroups.order-p-squared
+- tech.rule-out-cyclic-central-quotient
+- tech.work-in-a-quotient
+annotations:
+  technique_note:
+  - '[[tech.work-in-a-quotient]], read upwards: the equation $xZ = (gZ)^a$, which holds in the small group
+    $G/Z$, is lifted to $x = g^a z$ with an error $z$ that is central and so does no harm. [[tech.rule-out-cyclic-central-quotient]]
+    is the habit of applying this result once it is proved, so it is not tagged here.'
+  related_uses:
+  - '[[grp.cosets.quotient-by-centre-cyclic]]; [[grp.pgroups.order-p-squared]], which uses this to show
+    that groups of order $p^2$ are abelian; [[grp.nilpotent.central-series]].'

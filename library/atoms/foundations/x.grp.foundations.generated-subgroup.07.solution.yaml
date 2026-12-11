@@ -1,0 +1,33 @@
+id: x.grp.foundations.generated-subgroup.07.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answer.** For example B, G, C, E, H, A, F. Line D does not belong. An order of the seven other lines is correct exactly when B comes first, F comes last, G and C both come before E, and H comes before A. There are twenty such orders, for example also B, C, G, E, H, A, F and B, H, A, G, C, E, F and B, G, H, A, C, E, F; in eight of them A comes directly after H, which reads best, since A begins with "So" and draws its conclusion from H. Likewise E, which begins with "Hence", reads best directly after G and C. Exactly four orders do both: B, G, C, E, H, A, F; B, C, G, E, H, A, F; B, H, A, G, C, E, F; and B, H, A, C, G, E, F. The other sixteen are still correct, since the marking rule is the four constraints above. The two halves of the proof (G, C, E for one inclusion and H, A for the other) do not depend on each other, so they may be interleaved.
+
+  B introduces $I$ and $W$ and must come first; F concludes and must come last. G and C check the conditions of the subgroup test, and E draws the conclusion from them and gives one inclusion, so G, C come before E. H proves the claim that A uses, so H comes before A, and A gives the other inclusion. Line D is not needed, and it is false in general: $S$ need not be finite, and even for finite $S$ the set $W$ can be infinite ($S = \lbrace 1 \rbrace$ in $\mathbb{Z}$).
+source:
+  path: lessons/groups/foundations/08-generated-subgroup.md
+  first: 661
+  last: 685
+solves: x.grp.foundations.generated-subgroup.07
+techniques:
+- atom: tech.define-the-smallest-such-object
+  citation: '[[tech.define-the-smallest-such-object]]: the subgroup is defined as the smallest one containing
+    $S$ and then described from inside. [[tech.induct-on-word-length]] in line H.'
+- atom: tech.induct-on-word-length
+  citation: '[[tech.define-the-smallest-such-object]]: the subgroup is defined as the smallest one containing
+    $S$ and then described from inside. [[tech.induct-on-word-length]] in line H.'
+references:
+- grp.cosets.core
+- grp.cosets.normal-closure
+- grp.order.generated-from-below
+- tech.define-the-smallest-such-object
+- tech.induct-on-word-length
+annotations:
+  technique_note:
+  - '[[tech.define-the-smallest-such-object]]: the subgroup is defined as the smallest one containing
+    $S$ and then described from inside. [[tech.induct-on-word-length]] in line H.'
+  related_uses:
+  - '[[grp.cosets.normal-closure]], described both as an intersection and by products of conjugates; [[grp.order.generated-from-below]];
+    [[grp.cosets.core]], the largest normal subgroup inside a given one.'

@@ -1,0 +1,45 @@
+id: x.grp.permutations.class-splitting.17.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  Let $K$ be the class of $x$ in $G$; it lies in $H$, since $H$ is normal. Write $[y]_H$ for the class of $y$ in $H$, and let $\mathcal{P}$ be the set of classes of $H$ contained in $K$.
+
+  *$G$ acts on $\mathcal{P}$.* For $g \in G$ and $y \in K$, put $g \cdot [y]_H = g [y]_H g^{-1}$. This is $[g y g^{-1}]_H$: an element of $[y]_H$ is $h y h^{-1}$ with $h \in H$, and $g h y h^{-1} g^{-1} = (g h g^{-1})(g y g^{-1})(g h g^{-1})^{-1}$, where $g h g^{-1}$ runs over all of $H$ as $h$ does, by normality. So $g \cdot [y]_H$ is a class of $H$ inside $K$, and the two axioms of an action hold because conjugation by $gg'$ is conjugation by $g'$ followed by conjugation by $g$.
+
+  *The action is transitive.* Every element of $K$ is $g x g^{-1}$ for some $g$, so every class in $\mathcal{P}$ is $g \cdot [x]_H$.
+
+  *The stabiliser of $[x]_H$ is $H\,C_G(x)$.* $g \cdot [x]_H = [x]_H$ exactly when $g x g^{-1} = h x h^{-1}$ for some $h \in H$, that is, when $h^{-1} g \in C_G(x)$ for some $h \in H$, that is, when $g \in H\,C_G(x)$. (The set $H\,C_G(x)$ is a subgroup because $H$ is normal, [[grp.cosets.product-is-subgroup]]; it is also a stabiliser, which gives the same conclusion.)
+
+  By the orbit–stabiliser theorem ([[grp.actions.orbit-stabiliser-index]]), $|\mathcal{P}| = [G : H\,C_G(x)]$. The classes in $\mathcal{P}$ all have the same size, because $y \mapsto g y g^{-1}$ is a bijection from $[x]_H$ onto $g \cdot [x]_H$, with inverse conjugation by $g^{-1}$.
+
+  *Index $2$.* A subgroup of index $2$ is normal ([[grp.cosets.index-two-normal]]), so what was proved applies to it. If $[G : H] = 2$, then $H \le H\,C_G(x) \le G$ and the index of $H\,C_G(x)$ is $1$ or $2$. It is $1$, that is $H\,C_G(x) = G$, exactly when $C_G(x) \not\subseteq H$, that is, when some element outside $H$ commutes with $x$. So the class is one class of $H$ in that case and two of equal size otherwise; this is (a) and (b) of Exercise 14 and the count in (c). For the rest of (c): when $C_G(x) \subseteq H$ the stabiliser of $[x]_H$ is $H\,C_G(x) = H$, so every $g$ outside $H$ moves $[x]_H$. The element $g$ permutes the two-element set $\mathcal{P}$ and moves one of its elements, so it exchanges the two: conjugation by $g$ carries each of the two classes onto the other.
+
+  *Divisibility.* $H \le H\,C_G(x) \le G$, so $[G : H] = [G : H\,C_G(x)] \cdot [H\,C_G(x) : H]$ ([[grp.cosets.index-multiplicative]]), and the number of pieces divides $[G : H]$. $\blacksquare$
+source:
+  path: lessons/groups/permutations/08-class-splitting.md
+  first: 829
+  last: 856
+solves: x.grp.permutations.class-splitting.17
+techniques:
+- atom: tech.let-the-group-act
+  citation: '[[tech.let-the-group-act]], [[tech.restrict-the-action-to-a-subgroup]].'
+- atom: tech.restrict-the-action-to-a-subgroup
+  citation: '[[tech.let-the-group-act]], [[tech.restrict-the-action-to-a-subgroup]].'
+references:
+- grp.actions.orbit-stabiliser-index
+- grp.cosets.index-multiplicative
+- grp.cosets.index-two-normal
+- grp.cosets.product-is-subgroup
+- grp.sylow.frattini-argument
+- tech.let-the-group-act
+- tech.restrict-the-action-to-a-subgroup
+annotations:
+  packaging:
+  - 'Direct: an action, its orbit and its stabiliser.'
+  technique_note:
+  - '[[tech.let-the-group-act]], [[tech.restrict-the-action-to-a-subgroup]].'
+  related_uses:
+  - The action of $G$ on the classes of a normal subgroup is the starting point of Clifford theory in
+    representation theory, outside this library. The same shape of argument, $G$ acting transitively on
+    objects attached to a normal subgroup $H$, with $H$ already transitive, gives $G = H\,N_G(P)$ in [[grp.sylow.frattini-argument]].

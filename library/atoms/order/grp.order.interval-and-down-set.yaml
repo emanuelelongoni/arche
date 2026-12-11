@@ -1,0 +1,23 @@
+id: grp.order.interval-and-down-set
+kind: definition
+cluster: order
+status: draft
+body: |-
+  **Definition (intervals, down-sets, up-sets).** Let $P$ be a poset.
+
+  - For $a, b \in P$ the *interval* $[a, b]$ is $\lbrace x \in P : a \le x \le b \rbrace$, with the induced order. It is empty unless $a \le b$.
+  - A *down-set* (or *lower set*) is a subset $D \subseteq P$ such that $x \in D$ and $y \le x$ imply $y \in D$. An *up-set* is a down-set of the dual: $x \in U$ and $x \le y$ imply $y \in U$.
+  - The *principal down-set* of $a$ is ${\downarrow} a = \lbrace x \in P : x \le a \rbrace$, and the *principal up-set* is ${\uparrow} a = \lbrace x \in P : a \le x \rbrace$. Each is a down-set or up-set by transitivity, and $[a, b] = {\uparrow} a \cap {\downarrow} b$.
+
+  Among the subgroups of a group $G$ ordered by inclusion, ${\downarrow} H$ is the set of subgroups of $H$, ${\uparrow} H$ is the set of subgroups containing $H$, and $[H, G]$ is the set of subgroups between $H$ and $G$.
+source:
+  path: lessons/groups/order/04-poset.md
+  first: 198
+  last: 206
+references: []
+relations:
+- relation: illuminates
+  target: grp.homs.correspondence
+  reason: The correspondence theorem says that for N normal in G the interval [N, G] in the poset of subgroups
+    of G has the same shape as the poset of all subgroups of G/N; the example of [Z(D_4), D_4] shows the
+    shape of the subgroups of V_4.

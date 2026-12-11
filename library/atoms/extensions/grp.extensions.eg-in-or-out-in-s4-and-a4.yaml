@@ -1,0 +1,19 @@
+id: grp.extensions.eg-in-or-out-in-s4-and-a4
+kind: example
+cluster: extensions
+status: draft
+body: |-
+  **Example (the in-or-out theorem in groups that are not Z-groups).** The theorem [[grp.extensions.cyclic-sylow-in-or-out-of-derived]] needs only the one Sylow subgroup to be cyclic.
+
+  *$S_4$ at $p = 3$.* $P = \langle (1\,2\,3) \rangle$. Its normaliser has order $24/n_3 = 24/4 = 6$; it is the copy of $S_3$ on the points $1, 2, 3$, and the transposition $(1\,2)$ in it inverts $(1\,2\,3)$. So $N_G(P) \ne C_G(P) = P$, and the theorem says $P \le S_4' = A_4$, which is right: $3$-cycles are even.
+
+  *$A_4$ at $p = 3$.* $P = \langle (1\,2\,3) \rangle$ again, but now $n_3 = 4$ makes $N_{A_4}(P)$ of order $3$, so $N_{A_4}(P) = C_{A_4}(P) = P$. The theorem says $P \cap A_4' = \lbrace e \rbrace$, which is right: $A_4' = V_4$ has order $4$. Here Burnside's theorem gives $V_4$ as the normal $3$-complement.
+
+  The Sylow $2$-subgroups are not cyclic in either group, and the theorem says nothing about them; [[grp.extensions.false-in-or-out-without-cyclic]] shows that for $S_4$ it would be false.
+source:
+  path: lessons/groups/extensions/09-all-sylow-cyclic.md
+  first: 345
+  last: 353
+references:
+- grp.extensions.cyclic-sylow-in-or-out-of-derived
+- grp.extensions.false-in-or-out-without-cyclic

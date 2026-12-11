@@ -1,0 +1,27 @@
+id: grp.extensions.eg-decomposing-by-inner-products
+kind: example
+cluster: extensions
+status: draft
+body: |-
+  **Example (finding the irreducible summands without finding any subspace).** Use the table of $S_3$ from the pair, with classes of sizes $1, 3, 2$ and rows $1_G = (1, 1, 1)$, $\operatorname{sgn} = (1, -1, 1)$, $\chi_S = (2, 0, -1)$. It is the full character table, since $1 + 1 + 4 = 6$ ([[grp.extensions.permutation-character]], part 4).
+
+  *Three points.* The permutation character of $S_3$ on three points is $\pi = (3, 1, 0)$. Its multiplicities, by part 1 of [[grp.extensions.character-determines-representation]]:
+
+  $$\langle \pi, 1_G \rangle = \tfrac16(3 + 3 + 0) = 1, \qquad \langle \pi, \operatorname{sgn} \rangle = \tfrac16(3 - 3 + 0) = 0, \qquad \langle \pi, \chi_S \rangle = \tfrac16(6 + 0 + 0) = 1 .$$
+
+  So $\mathbb{C}^3$ is the sum of one trivial line and one copy of the plane, as the pair found by hand, and $\langle \pi, \pi \rangle = \tfrac16(9 + 3 + 0) = 2 = 1^2 + 1^2$. A character with $\langle \chi, \chi \rangle = 2$ is the sum of two irreducible characters that are different.
+
+  *Six points.* The regular character is $(6, 0, 0)$, with multiplicities $\tfrac16 \cdot 6 \cdot 1 = 1$, $1$ and $\tfrac16 \cdot 6 \cdot 2 = 2$: each irreducible representation occurs as often as its degree.
+
+  *Nine points.* Let $S_3$ act on the nine ordered pairs $(x, y)$ of points by $\sigma \cdot (x, y) = (\sigma(x), \sigma(y))$. A pair is fixed exactly when both entries are, so the permutation character is $\pi^2 = (9, 1, 0)$. Then
+
+  $$\langle \pi^2, 1_G \rangle = \tfrac16(9 + 3) = 2, \qquad \langle \pi^2, \operatorname{sgn} \rangle = \tfrac16(9 - 3) = 1, \qquad \langle \pi^2, \chi_S \rangle = \tfrac16(18) = 3 .$$
+
+  So the nine-dimensional representation is two trivial lines, one sign line and three planes: $2 + 1 + 3 \cdot 2 = 9$. As a check, $\langle \pi^2, \pi^2 \rangle = \tfrac16(81 + 3) = 14 = 2^2 + 1^2 + 3^2$. The multiplicity $2$ of the trivial character is the number of orbits on pairs: the pairs with equal entries and the pairs with different entries.
+source:
+  path: lessons/groups/extensions/11-characters.md
+  first: 646
+  last: 662
+references:
+- grp.extensions.character-determines-representation
+- grp.extensions.permutation-character

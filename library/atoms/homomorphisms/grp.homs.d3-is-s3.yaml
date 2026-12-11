@@ -1,0 +1,20 @@
+id: grp.homs.d3-is-s3
+kind: statement
+cluster: homomorphisms
+status: draft
+body: |-
+  **Theorem (the symmetries of a triangle are all the permutations of its corners).** Let $D_3$ be the group of the six symmetries of an equilateral triangle with corners $1, 2, 3$, with $r$ and $s$ as in Case 1, so that $r$ has order $3$, $s$ has order $2$ and $s r s^{-1} = r^{-1}$.
+
+  1. The map $\varphi \colon D_3 \to S_3$ that sends each symmetry to the permutation of the corners it causes is an isomorphism. On the elements written in the form $s^i r^k$ with $i \in \lbrace 0, 1 \rbrace$ and $k \in \lbrace 0, 1, 2 \rbrace$ it is
+  $$\varphi(s^i r^k) = (2\,3)^i (1\,2\,3)^k .$$
+  2. For $n \ge 4$, the map from $D_n$, the group of the $2n$ symmetries of a regular $n$-gon, to $S_n$ that sends a symmetry to the permutation of the $n$ corners it causes is an injective homomorphism and is not surjective, because $2n < n!$. In particular $D_n$ is not isomorphic to $S_n$ for $n \ge 4$.
+source:
+  path: lessons/groups/homomorphisms/02-isomorphisms.md
+  first: 170
+  last: 176
+references: []
+relations:
+- relation: contrasts-with
+  target: grp.permutations.cayley
+  reason: Cayley's theorem embeds D_3 in S_6, through the action of D_3 on its own six elements; the action
+    on the three vertices embeds D_3 in S_3, and that embedding is onto.

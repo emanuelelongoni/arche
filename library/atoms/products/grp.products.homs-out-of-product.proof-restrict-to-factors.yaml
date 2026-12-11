@@ -1,0 +1,42 @@
+id: grp.products.homs-out-of-product.proof-restrict-to-factors
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof of the theorem on maps out of a product.**
+
+  *Idea.* Restrict $\varphi$ to the two factors. The restrictions have commuting images because the factors commute. Conversely, the product $\alpha(g)\beta(h)$ respects multiplication exactly when $\beta(h)$ can be moved past $\alpha(g')$.
+
+  *Part 1.* The inclusions $\iota_1$ and $\iota_2$ are homomorphisms ([[grp.products.factors-in-product]]), so $\alpha$ and $\beta$ are homomorphisms, being composites of homomorphisms. For $g \in G$ and $h \in H$, the elements $(g, e)$ and $(e, h)$ commute and their product is $(g, h)$. Applying $\varphi$ to $(g, e)(e, h) = (g, h) = (e, h)(g, e)$ gives
+
+  $$\alpha(g) \beta(h) = \varphi(g, h) = \beta(h) \alpha(g) .$$
+
+  *Part 2.* Let $(g, h), (g', h') \in G \times H$. Then
+
+  $$\varphi\big( (g, h)(g', h') \big) = \alpha(g g') \beta(h h') = \alpha(g) \alpha(g') \beta(h) \beta(h') ,$$
+
+  because $\alpha$ and $\beta$ are homomorphisms, while
+
+  $$\varphi(g, h) \varphi(g', h') = \alpha(g) \beta(h) \alpha(g') \beta(h') .$$
+
+  The two agree because $\beta(h) \alpha(g') = \alpha(g') \beta(h)$ by hypothesis. So $\varphi$ is a homomorphism. Also $\varphi(\iota_1(g)) = \alpha(g) \beta(e) = \alpha(g)$ and $\varphi(\iota_2(h)) = \beta(h)$. If $\varphi'$ is any homomorphism with $\varphi' \circ \iota_1 = \alpha$ and $\varphi' \circ \iota_2 = \beta$, then $\varphi'(g, h) = \varphi'(g, e) \varphi'(e, h) = \alpha(g) \beta(h) = \varphi(g, h)$.
+
+  *The bijection.* Part 1 says that $\varphi \mapsto (\varphi \circ \iota_1, \varphi \circ \iota_2)$ lands in the set of pairs with commuting images and that $\varphi$ is recovered from the pair, so the map is injective; part 2 says every such pair is reached. If $K$ is abelian, any two of its elements commute, so every pair qualifies. $\blacksquare$
+source:
+  path: lessons/groups/products/04-homs-and-automorphisms-of-products.md
+  first: 282
+  last: 305
+cited_uses:
+- atom: grp.homs.homomorphism
+  citation: '[[grp.products.factors-in-product]], [[grp.homs.homomorphism]].'
+- atom: grp.products.factors-in-product
+  citation: '[[grp.products.factors-in-product]], [[grp.homs.homomorphism]].'
+legacy_target: grp.products.homs-out-of-product
+references:
+- grp.homs.homomorphism
+- grp.products.factors-in-product
+annotations:
+  uses_note:
+  - '[[grp.products.factors-in-product]], [[grp.homs.homomorphism]].'
+  packaging:
+  - Direct.

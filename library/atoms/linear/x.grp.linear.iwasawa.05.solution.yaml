@@ -1,0 +1,26 @@
+id: x.grp.linear.iwasawa.05.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **The missing line.** $s(NA)s^{-1} = NA$.
+
+  *Reasons.* Conjugation by $s$ is an automorphism of $G$, so $s(NA)s^{-1} = (sNs^{-1})(sAs^{-1})$. The first factor is $N$ because $N$ is normal in $G$. The second is $A$ because $A$ is normal in $G_x$ and $s \in G_x$.
+
+  This is the only line that uses $A \trianglelefteq G_x$. If $A$ is merely a subgroup of $G_x$ the line can fail: see [[grp.linear.false-iwasawa-with-any-abelian-subgroup]].
+source:
+  path: lessons/groups/linear/09-iwasawa.md
+  first: 642
+  last: 664
+solves: x.grp.linear.iwasawa.05
+techniques: []
+references:
+- grp.cosets.normality-on-generators
+- grp.linear.false-iwasawa-with-any-abelian-subgroup
+- grp.linear.iwasawa.proof-normal-subgroup-times-point-stabiliser
+annotations:
+  technique_note:
+  - None from the registry. The solution conjugates a product of two subgroups factor by factor.
+  related_uses:
+  - The line is step 3 of [[grp.linear.iwasawa.proof-normal-subgroup-times-point-stabiliser]]. Checking
+    normality only on a set of elements that generate the group, here $N \cup G_x$, is [[grp.cosets.normality-on-generators]].

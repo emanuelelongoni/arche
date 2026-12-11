@@ -1,0 +1,36 @@
+id: x.grp.actions.cauchy.06.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** For $p = 2$: $n$ elements and $n$ subgroups if $n$ is odd, $n + 1$ of each if $n$ is even. For odd $p$ (which then divides $n$): $p - 1$ elements and one subgroup.
+
+  *The reflections.* Each $r^k s$ has order $2$: $(r^k s)^2 = r^k (s r^k s^{-1}) = r^k r^{-k} = e$, using $s^{-1} = s$ and $s r^k s^{-1} = (s r s^{-1})^k = r^{-k}$. So all $n$ elements outside $\langle r \rangle$ have order $2$.
+
+  *The rotations.* $\langle r \rangle$ is cyclic of order $n$, and $r^j$ has order $n / \gcd(n, j)$ ([[grp.foundations.order-of-power]]). This is the prime $p$ exactly when $\gcd(n, j) = n/p$, which needs $p$ to divide $n$, and then means $j = (n/p) u$ with $1 \le u \le p - 1$; that gives $p - 1$ rotations of order $p$.
+
+  *$p = 2$.* If $n$ is odd, no rotation has order $2$, so there are $n$ elements of order $2$. If $n$ is even, there is one more, $r^{n/2}$, so $n + 1$. Each lies in its own subgroup of order $2$, so the subgroups number the same.
+
+  *$p$ odd.* An odd prime dividing $2n$ divides $n$. The reflections have order $2$, so the elements of order $p$ are the $p - 1$ rotations just found, and they lie in one subgroup, by [[grp.actions.count-of-elements-of-order-p]].
+
+  Check: $n$ is odd when $n$ is, and $n + 1$ is odd when $n$ is even, so the number of elements of order $2$ is always odd; and $p - 1 \equiv -1$, $1 \equiv 1 \pmod p$.
+source:
+  path: lessons/groups/actions/09-cauchy.md
+  first: 601
+  last: 624
+solves: x.grp.actions.cauchy.06
+techniques:
+- atom: tech.count-elements-by-order
+  citation: '[[tech.count-elements-by-order]].'
+references:
+- grp.actions.count-of-elements-of-order-p
+- grp.foundations.order-of-power
+- grp.zoo.dn
+- tech.count-elements-by-order
+- x.grp.actions.class-equation.07
+annotations:
+  technique_note:
+  - '[[tech.count-elements-by-order]].'
+  related_uses:
+  - The conjugacy classes of $D_n$, which split these elements further, are found in [[x.grp.actions.class-equation.07]];
+    the dihedral groups are catalogued in [[grp.zoo.dn]].

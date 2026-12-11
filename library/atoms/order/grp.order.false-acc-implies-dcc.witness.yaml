@@ -1,0 +1,15 @@
+id: grp.order.false-acc-implies-dcc.witness
+kind: witness
+cluster: order
+status: draft
+body: |-
+  The subgroups of $\mathbb{Z}$ have the ascending chain condition and not the descending one; the subgroups of the Prüfer $2$-group have the descending and not the ascending one (the pair). Without groups: $\mathbb{N}$ in its usual order has the DCC (it is well-ordered) and not the ACC.
+
+  *Where the argument fails.* Dualising a poset exchanges the two conditions ([[tech.dualise-the-statement]]), but the dual of a poset is another poset. The dual of the subgroups of $\mathbb{Z}$ is not the subgroups of $\mathbb{Z}$; it is divisibility on $\mathbb{N}$, by $n\mathbb{Z} \mapsto n$, since $m\mathbb{Z} \supseteq n\mathbb{Z}$ exactly when $m \mid n$. The subgroup $\lbrace 0 \rbrace$ corresponds to $0$, the top of $(\mathbb{N}, \mid)$. This poset has the DCC instead.
+source:
+  path: lessons/groups/order/06-chains-and-antichains.md
+  first: 448
+  last: 456
+refutes: grp.order.false-acc-implies-dcc
+references:
+- tech.dualise-the-statement

@@ -1,0 +1,26 @@
+id: grp.homs.eg-cyclic-groups-as-quotients-of-z
+kind: example
+cluster: homomorphisms
+status: draft
+body: |-
+  **Example (every cyclic group is a quotient of $\mathbb{Z}$).** This is a worked application of the first isomorphism theorem. It reaches the classification of cyclic groups, [[grp.foundations.cyclic-classification]]: every cyclic group is isomorphic to $\mathbb{Z}$ or to $\mathbb{Z}/n\mathbb{Z}$ for one $n \ge 1$, and two cyclic groups of the same order are isomorphic. That statement belongs to the cluster on foundations, where it is proved without quotients; here it falls out of a single homomorphism.
+
+  Let $C = \langle a \rangle$ be a cyclic group. Define $\varphi : \mathbb{Z} \to C$ by $\varphi(k) = a^k$. It is a homomorphism from the additive group $\mathbb{Z}$, because $a^{k + l} = a^k a^l$ ([[grp.foundations.laws-of-exponents]]), and it is surjective, because every element of $\langle a \rangle$ is a power of $a$. Its kernel is a subgroup of $\mathbb{Z}$, so $\ker \varphi = n\mathbb{Z}$ for exactly one integer $n \ge 0$ ([[grp.foundations.subgroups-of-z]]). By [[grp.homs.first-isomorphism]], applied to this surjection ([[tech.identify-a-quotient-by-a-surjection]]),
+
+  $$\mathbb{Z}/n\mathbb{Z} \cong C, \qquad k + n\mathbb{Z} \mapsto a^k .$$
+
+  If $n = 0$ the kernel is $\lbrace 0 \rbrace$, so $\mathbb{Z}/n\mathbb{Z}$ is a copy of $\mathbb{Z}$ and $C \cong \mathbb{Z}$; then $a$ has infinite order. If $n \ge 1$ then $C \cong \mathbb{Z}/n\mathbb{Z}$, which has $n$ elements; so $n = \lvert C \rvert$, and $n$ is also the order of $a$, the least positive integer with $a^n = e$, because $\ker\varphi = n\mathbb{Z}$ is the set of all $k$ with $a^k = e$. So two cyclic groups of the same order, finite or infinite, are both isomorphic to the same $\mathbb{Z}/n\mathbb{Z}$, and hence to each other.
+
+  The pattern is the method of [[grp.homs.eg-define-on-the-group-not-the-cosets]] with $G = \mathbb{Z}$: nothing was defined on cosets of $n\mathbb{Z}$, and the integer $n$ was not chosen in advance but read off as the generator of the kernel. The fourth proof of [[grp.homs.homs-from-cyclic]] uses the isomorphism found here.
+source:
+  path: lessons/groups/homomorphisms/05-first-isomorphism.md
+  first: 420
+  last: 430
+references:
+- grp.foundations.cyclic-classification
+- grp.foundations.laws-of-exponents
+- grp.foundations.subgroups-of-z
+- grp.homs.eg-define-on-the-group-not-the-cosets
+- grp.homs.first-isomorphism
+- grp.homs.homs-from-cyclic
+- tech.identify-a-quotient-by-a-surjection

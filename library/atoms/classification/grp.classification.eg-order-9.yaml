@@ -1,0 +1,24 @@
+id: grp.classification.eg-order-9
+kind: example
+cluster: classification
+status: draft
+body: |-
+  **Example (order 9).** Let $|G| = 9$. A group of order $p^2$ is abelian ([[grp.pgroups.order-p-squared]]), so $G$ is abelian. The order of each element divides $9$.
+
+  *If $G$ has an element of order $9$*, it generates $G$, and $G \cong C_9$.
+
+  *If not*, every element other than $e$ has order $3$. Take $a \ne e$ and $b \notin \langle a \rangle$ (possible, as $\langle a \rangle$ has only $3$ elements). Then $\langle a \rangle \cap \langle b \rangle$ is a subgroup of $\langle b \rangle$ other than $\langle b \rangle$, so it is $\lbrace e \rbrace$ by Lagrange's theorem. Both subgroups are normal, since $G$ is abelian, and their product has $3 \cdot 3 / 1 = 9$ elements, so it is $G$. Hence $G$ is the internal direct product of $\langle a \rangle$ and $\langle b \rangle$ ([[grp.products.internal-direct-product]]), and $G \cong C_3 \times C_3$.
+
+  *Different.* $C_9$ has six elements of order $9$; $C_3 \times C_3$ has none, its eight elements other than $e$ all having order $3$. So there are exactly two groups of order $9$. The same argument, word for word, gives exactly two groups of order $p^2$ for every prime $p$: $C_{p^2}$ and $C_p \times C_p$.
+source:
+  path: lessons/groups/classification/04-orders-2p-pq-and-p-squared.md
+  first: 334
+  last: 342
+references:
+- grp.pgroups.order-p-squared
+- grp.products.internal-direct-product
+relations:
+- relation: uses
+  target: grp.pgroups.order-p-squared
+  reason: The example starts from the fact that a group of order 9 is abelian and then splits on whether
+    there is an element of order 9.

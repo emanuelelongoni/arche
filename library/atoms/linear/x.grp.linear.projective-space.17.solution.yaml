@@ -1,0 +1,35 @@
+id: x.grp.linear.projective-space.17.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) False.
+
+  (a) The number of orbits of the finite group $H$ on a finite set is the average over $h \in H$ of the number of elements fixed by $h$ ([[grp.actions.orbit-counting]]). Each $h$ fixes as many hyperplanes as points (statement 2 of [[grp.linear.points-and-hyperplanes]]), so the two averages are equal.
+
+  (b), (c) Let $H$ be the stabiliser of the point $100$ in $GL_3(\mathbb{F}_2)$. On points its orbits have sizes $1$ and $6$; on lines they have sizes $3$ and $4$ ([[grp.linear.eg-fano-plane-and-a-point-stabiliser]]). It fixes a point and no line. For every $n \ge 3$ and every $q$ a point stabiliser is a witness for (c), by the proof of statement 3 of [[grp.linear.points-and-hyperplanes]].
+
+  In the witness the number of orbits is $2$ on both sides, as (a) requires.
+source:
+  path: lessons/groups/linear/07-projective-space.md
+  first: 944
+  last: 967
+solves: x.grp.linear.projective-space.17
+techniques:
+- atom: tech.count-orbits-by-averaging
+  citation: '[[tech.count-orbits-by-averaging]].'
+references:
+- grp.actions.false-equal-fixed-point-counts-isomorphic
+- grp.actions.necklace-count
+- grp.actions.orbit-counting
+- grp.linear.eg-fano-plane-and-a-point-stabiliser
+- grp.linear.false-same-fixed-points-means-equivalent
+- grp.linear.points-and-hyperplanes
+- tech.count-orbits-by-averaging
+annotations:
+  technique_note:
+  - '[[tech.count-orbits-by-averaging]].'
+  related_uses:
+  - Two actions with equal fixed-point counts and different orbit sizes for a subgroup is [[grp.linear.false-same-fixed-points-means-equivalent]]
+    and [[grp.actions.false-equal-fixed-point-counts-isomorphic]]; counting orbits of a subgroup from
+    the fixed points of its elements is also how necklaces are counted ([[grp.actions.necklace-count]]).

@@ -1,0 +1,33 @@
+id: x.grp.cosets.poincare.04.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** All four are true.
+
+  (a) By Poincaré's inequality $[G : H \cap K]$ is finite. The tower law for $H \cap K \le H \le G$ gives $[G : H \cap K] = [G:H]\,[H : H \cap K]$, a multiple of $[G:H]$; in the same way it is a multiple of $[G:K]$. A common multiple of two numbers is a multiple of their least common multiple.
+
+  (b) By Lagrange's theorem each index in a finite group is a quotient of orders, so the inequality reads $|G| / |H \cap K| \le (|G| / |H|)(|G| / |K|)$. Multiplying both sides by the positive number $|H||K||H \cap K| / |G|$ turns it into $|H||K| \le |G||H \cap K|$, which is the second inequality multiplied by $|G|$. Each step can be reversed. The second form is [[grp.cosets.intersection-lower-bound]].
+
+  (c) Apply [[grp.cosets.index-of-intersection]] with the roles of $H$ and $K$ exchanged: $[K : K \cap H] \le [G:H]$, which is finite. So $K$ is the union of finitely many left cosets of $K \cap H$, each with as many elements as $K \cap H$. If $K \cap H$ were finite, $K$ would be finite.
+
+  (d) By (a), $[G : H \cap K]$ is a multiple of $\mathrm{lcm}(4, 6) = 12$, and by Poincaré's inequality it is at most $24$; so it is $12$ or $24$. In $\mathbb{Z}$, $4\mathbb{Z} \cap 6\mathbb{Z} = 12\mathbb{Z}$ gives $12$. In $\mathbb{Z} \times \mathbb{Z}$, $H = 4\mathbb{Z} \times \mathbb{Z}$ and $K = \mathbb{Z} \times 6\mathbb{Z}$ have indices $4$ and $6$, and $H \cap K = 4\mathbb{Z} \times 6\mathbb{Z}$ has index $24$, its cosets being fixed by a remainder mod $4$ and a remainder mod $6$.
+source:
+  path: lessons/groups/cosets/05-poincare.md
+  first: 487
+  last: 513
+solves: x.grp.cosets.poincare.04
+techniques:
+- atom: tech.bound-the-index-of-an-intersection
+  citation: '[[tech.bound-the-index-of-an-intersection]], in (d), together with the lower bound from (a).'
+references:
+- grp.cosets.coprime-indices
+- grp.cosets.index-of-intersection
+- grp.cosets.intersection-lower-bound
+- tech.bound-the-index-of-an-intersection
+annotations:
+  technique_note:
+  - '[[tech.bound-the-index-of-an-intersection]], in (d), together with the lower bound from (a).'
+  related_uses:
+  - The argument of (c), through [[grp.cosets.index-of-intersection]], reappears in Exercise 15; statement
+    (b) is [[grp.cosets.intersection-lower-bound]]; the squeeze in (d) is the proof of [[grp.cosets.coprime-indices]].

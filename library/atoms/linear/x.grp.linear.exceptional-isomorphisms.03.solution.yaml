@@ -1,0 +1,45 @@
+id: x.grp.linear.exceptional-isomorphisms.03.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **(a) True.** Statement 3 of [[grp.linear.small-projective-groups-by-the-line]]: $\pi$ maps $SL_2(\mathbb{F}_4)$ isomorphically onto $PGL_2(\mathbb{F}_4)$, which is isomorphic to $A_5$.
+
+  **(b) True.** $G = PSL_2(\mathbb{F}_8)$ is a group of permutations of the nine points of $P^1(\mathbb{F}_8)$, so it is a subgroup of $S_9$. The even permutations in $G$ form a subgroup of index $1$ or $2$ ([[grp.permutations.subgroup-half-even]]). A subgroup of index $2$ is normal, and $G$ is simple ([[grp.linear.psl-simple]]) with more than two elements, so the index is $1$: $G \le A_9$.
+
+  **(c) True.** In $G = PSL_2(\mathbb{F}_{11})$, of order $11 \cdot 120/2 = 660$, let
+
+  $$a : z \mapsto -\frac{1}{z}, \qquad b : z \mapsto \frac{2}{5z + 1}.$$
+
+  The matrix $B$ of $b$, with rows $(0, 2), (5, 1)$, has determinant $-10 = 1$ and trace $1$, so $B^2 = B - I$ and $B^3 = B^2 - B = -I$: $b^3 = e$ and $b \ne e$. Also $a^2 = e$. The composite $ab$ (first $b$) is $z \mapsto -(5z + 1)/2 = -6(5z + 1) = 3z + 5$, using $1/2 = 6$ and $-30 = 3$, $-6 = 5$ modulo $11$. It fixes the point $3$, since $3 \cdot 3 + 5 = 14 = 3$, and in the coordinate $y = z - 3$ it is $y \mapsto 3y$. Its $n$-th power is $y \mapsto 3^n y$, and $3^5 = 243 = 1$ in $\mathbb{F}_{11}$ while $3 \ne 1$. So $(ab)^5 = e$ and $ab \ne e$.
+
+  So $a, b$ satisfy $a^2 = b^3 = (ab)^5 = e$. As in Proof B of [[grp.linear.psl2-f9-is-a6]]: by [[grp.free.polyhedral-presentations]] and von Dyck's theorem there is a homomorphism from $A_5$ onto $\langle a, b \rangle$, it is injective because $A_5$ is simple and $a \ne e$, and so $\langle a, b \rangle$ has order $60$ and index $660/60 = 11$.
+source:
+  path: lessons/groups/linear/11-exceptional-isomorphisms.md
+  first: 818
+  last: 846
+solves: x.grp.linear.exceptional-isomorphisms.03
+techniques:
+- atom: tech.define-on-generators-and-check-relations
+  citation: '[[tech.identify-by-a-faithful-action-and-order]] in (b), with the step from $S_9$ to $A_9$
+    by simplicity; [[tech.define-on-generators-and-check-relations]] in (c).'
+- atom: tech.identify-by-a-faithful-action-and-order
+  citation: '[[tech.identify-by-a-faithful-action-and-order]] in (b), with the step from $S_9$ to $A_9$
+    by simplicity; [[tech.define-on-generators-and-check-relations]] in (c).'
+references:
+- grp.actions.simple-group-embeds-in-an
+- grp.free.polyhedral-presentations
+- grp.linear.psl-simple
+- grp.linear.psl2-f9-is-a6
+- grp.linear.psl2-f9-is-a6.proof-icosahedral-subgroup-of-index-six
+- grp.linear.small-projective-groups-by-the-line
+- grp.permutations.subgroup-half-even
+- tech.define-on-generators-and-check-relations
+- tech.identify-by-a-faithful-action-and-order
+annotations:
+  technique_note:
+  - '[[tech.identify-by-a-faithful-action-and-order]] in (b), with the step from $S_9$ to $A_9$ by simplicity;
+    [[tech.define-on-generators-and-check-relations]] in (c).'
+  related_uses:
+  - '[[grp.actions.simple-group-embeds-in-an]]; [[grp.linear.psl2-f9-is-a6.proof-icosahedral-subgroup-of-index-six]];
+    Exercise 12 looks for such pairs $a, b$ systematically.'

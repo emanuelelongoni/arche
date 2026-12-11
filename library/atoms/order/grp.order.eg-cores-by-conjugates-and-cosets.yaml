@@ -1,0 +1,13 @@
+id: grp.order.eg-cores-by-conjugates-and-cosets
+kind: example
+cluster: order
+status: draft
+body: |-
+  **Example (two cores, two ways).** *In $S_3$*, let $H = \langle (1\,2) \rangle$, of index $3$. Its normaliser is $H$ itself, so it has three conjugates, $\langle (1\,2) \rangle$, $\langle (1\,3) \rangle$, $\langle (2\,3) \rangle$, which meet in $\lbrace e \rbrace$: $\operatorname{core}(H) = \lbrace e \rbrace$, of index $6 = 3!$. By cosets: $S_3$ permutes the three cosets of $H$, the kernel is the core, trivial, and $S_3$ maps isomorphically onto the symmetric group of the cosets.
+
+  *In $D_4$*, with $D_4 = \langle r, s \rangle$, $r = (1\,2\,3\,4)$, $s = (2\,4)$, let $H = \langle s \rangle$, of index $4$. Its normaliser is $\langle s, r^2 \rangle$, of index $2$, so $H$ has two conjugates, $\langle s \rangle$ and $r \langle s \rangle r^{-1} = \langle r^2 s \rangle$, since $r s r^{-1} = r \cdot r s = r^2 s$, using $s r^{-1} = r s$. They meet in $\lbrace e \rbrace$, so $\operatorname{core}(H) = \lbrace e \rbrace$, of index $8$, which is a multiple of $4$ and divides $4! = 24$. By cosets: $D_4$ acts faithfully on the four cosets of $\langle s \rangle$, an embedding of $D_4$ in $S_4$. For the centre $Z = \langle r^2 \rangle$, normal of index $4$, the core is $Z$, of index $4$: the bound $n \mid [G : \operatorname{core}]$ is attained when $H$ is normal.
+source:
+  path: lessons/groups/order/13-mixed-sheet.md
+  first: 318
+  last: 322
+references: []

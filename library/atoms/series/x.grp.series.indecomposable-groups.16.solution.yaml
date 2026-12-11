@@ -1,0 +1,40 @@
+id: x.grp.series.indecomposable-groups.16.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  Let $n \in N$ and write $n = hk$ with $h \in H$, $k \in K$. Let $u = |h|$ and $v = |k|$; $u$ divides $|H|$ and $v$ divides $|K|$, so $u$ and $v$ are coprime, and there is an integer $w$ with $vw \equiv 1 \pmod u$. Since $h$ and $k$ commute,
+
+  $$n^{vw} = h^{vw} k^{vw} = h^{vw} = h ,$$
+
+  because $k^v = e$ and $h^{vw} = h$ as $vw \equiv 1$ modulo the order of $h$. So $h$ is a power of $n$ and lies in $N$; then $k = h^{-1}n \in N$ too. Hence every element of $N$ is a product of an element of $N \cap H$ and an element of $N \cap K$: $N = (N \cap H)(N \cap K)$.
+
+  The two subgroups $N \cap H$ and $N \cap K$ of $N$ commute elementwise (elements of $H$ commute with elements of $K$) and meet only in $e$, so each is normalised by the other and by itself, hence normal in their product $N$. So $N = (N \cap H) \times (N \cap K)$.
+
+  Coprimality is used once, to find $w$. Without it the diagonal of $C_2 \times C_2$ is a counterexample ([[grp.series.false-normal-subgroup-of-a-product-is-a-product]]): there $u = v = 2$ and no power of $n = (a, a)$ equals $(a, e)$.
+source:
+  path: lessons/groups/series/11-indecomposable-groups.md
+  first: 1069
+  last: 1090
+solves: x.grp.series.indecomposable-groups.16
+techniques:
+- atom: tech.bezout-on-exponents
+  citation: '[[tech.bezout-on-exponents]]; [[tech.project-onto-a-factor]], since the statement says that
+    a subgroup is recovered from its intersections with the two factors.'
+- atom: tech.project-onto-a-factor
+  citation: '[[tech.bezout-on-exponents]]; [[tech.project-onto-a-factor]], since the statement says that
+    a subgroup is recovered from its intersections with the two factors.'
+references:
+- grp.abelian.primary-decomposition
+- grp.foundations.primary-factorisation-of-element
+- grp.products.coprime-normal-subgroups
+- grp.series.false-normal-subgroup-of-a-product-is-a-product
+- tech.bezout-on-exponents
+- tech.project-onto-a-factor
+annotations:
+  technique_note:
+  - '[[tech.bezout-on-exponents]]; [[tech.project-onto-a-factor]], since the statement says that a subgroup
+    is recovered from its intersections with the two factors.'
+  related_uses:
+  - '[[grp.products.coprime-normal-subgroups]]; [[grp.foundations.primary-factorisation-of-element]];
+    [[grp.abelian.primary-decomposition]].'

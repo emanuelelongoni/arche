@@ -1,0 +1,41 @@
+id: x.grp.free.tietze.17.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  For finite groups $G$ and $K$ write $h(G, K)$ for the number of homomorphisms $G \to K$ and $s(G, K)$ for the number of those that are onto.
+
+  *Sorting by image.* Every homomorphism $G \to K$ has an image, a subgroup $L \le K$, and is a homomorphism of $G$ onto $L$; conversely a homomorphism of $G$ onto a subgroup $L$ of $K$ is a homomorphism $G \to K$ with image $L$. So
+
+  $$h(G, K) = \sum_{L \le K} s(G, L), \qquad \text{that is,} \qquad s(G, K) = h(G, K) - \sum_{L < K} s(G, L) , \tag{3}$$
+
+  the last sum over the proper subgroups of $K$.
+
+  *Claim: $s(G_1, K) = s(G_2, K)$ for every finite group $K$.* Induct on $\lvert K \rvert$. In (3), the term $h(G_i, K)$ is the same for $i = 1, 2$ by hypothesis, and each $s(G_i, L)$ with $L$ a proper subgroup of $K$ is the same for $i = 1, 2$ by the induction hypothesis, since $\lvert L \rvert < \lvert K \rvert$. (For $\lvert K \rvert = 1$ the sum is empty.) So the left sides agree.
+
+  *Conclusion.* Take $K = G_2$. Then $s(G_1, G_2) = s(G_2, G_2) \ge 1$, because the identity map is onto. So there is a homomorphism of $G_1$ onto $G_2$, and $\lvert G_1 \rvert \ge \lvert G_2 \rvert$. By symmetry $\lvert G_2 \rvert \ge \lvert G_1 \rvert$. So the orders are equal, and a map of $G_1$ onto $G_2$ between finite sets of equal size is a bijection: the homomorphism is an isomorphism. $\blacksquare$
+
+  The hypothesis was used only for the finitely many groups $H$ that are subgroups of $G_1$ or of $G_2$. The statement fails for infinite groups ([[grp.free.false-equal-counts-on-a-few-groups-imply-isomorphic]], Witness 2). The equality for finite targets cannot in that case be applied with the groups themselves as targets.
+source:
+  path: lessons/groups/free/10-tietze.md
+  first: 1043
+  last: 1068
+solves: x.grp.free.tietze.17
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.sort-homomorphisms-by-image]], [[tech.compare-sizes-to-force-equality]].'
+- atom: tech.sort-homomorphisms-by-image
+  citation: '[[tech.sort-homomorphisms-by-image]], [[tech.compare-sizes-to-force-equality]].'
+references:
+- grp.free.counting-finite-index-subgroups
+- grp.free.false-equal-counts-on-a-few-groups-imply-isomorphic
+- grp.free.homs-from-a-free-group
+- tech.compare-sizes-to-force-equality
+- tech.sort-homomorphisms-by-image
+annotations:
+  technique_note:
+  - '[[tech.sort-homomorphisms-by-image]], [[tech.compare-sizes-to-force-equality]].'
+  related_uses:
+  - 'The recursion (3) is how homomorphisms onto a group are counted from all homomorphisms in [[grp.free.homs-from-a-free-group]]
+    and how transitive actions are counted in [[grp.free.counting-finite-index-subgroups]]. For $D_4$
+    and $Q_8$ the separating target is $D_4$: $36$ homomorphisms against $28$.'

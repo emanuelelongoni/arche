@@ -1,0 +1,16 @@
+id: grp.classification.false-unforced-means-simple.witness
+kind: witness
+cluster: classification
+status: draft
+body: |-
+  $n = 12$. The values allowed for $n_2$ are $1$ and $3$, and for $n_3$ are $1$ and $4$, so neither prime is forced. But no group of order $12$ is simple: each has a normal Sylow subgroup ([[grp.classification.order-12-normal-sylow]]). It is the smallest witness with $n > 1$: every $n$ with $1 < n < 12$ is a prime power or is forced at some prime. (For $n = 1$ the hypothesis holds vacuously, as no prime divides $1$, and the group of order $1$ is not simple by definition; that degenerate case is set aside.)
+
+  *Where the argument fails.* An allowed value is only a necessary condition. The action on the Sylow subgroups must also fit, which is test T4: by part 5 of [[grp.classification.simple-order-filters]], a non-abelian simple group of order $12$ with three Sylow $2$-subgroups would need $12$ to divide $3!/2 = 3$.
+source:
+  path: lessons/groups/classification/11-simple-groups-up-to-200.md
+  first: 322
+  last: 330
+refutes: grp.classification.false-unforced-means-simple
+references:
+- grp.classification.order-12-normal-sylow
+- grp.classification.simple-order-filters

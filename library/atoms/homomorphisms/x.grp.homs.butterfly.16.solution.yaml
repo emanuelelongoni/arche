@@ -1,0 +1,69 @@
+id: x.grp.homs.butterfly.16.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  (a) Proof A of the normality theorem uses $A_0 \trianglelefteq A$ only through "$xA_0x^{-1} = A_0$ for $x \in C$" (in part 1; in part 3, for $L = A_0 C$ and $L_0 = A_0(A \cap B_0)$ to be subgroups; and for $L_0 \trianglelefteq L$), and $B_0 \trianglelefteq B$ only through "$xB_0x^{-1} = B_0$ for $x \in C$". Proof B of the lemma on the body and the wings uses the normality theorem, the containments $A_0 \le A$, $B_0 \le B$, and, in part 1, $A_0 \trianglelefteq A$ only through $x^{-1}A_0x = A_0$ for $x \in C$ (and, for the right wing, $B_0 \trianglelefteq B$ only through the same for $B_0$). Proof C of the butterfly lemma uses only these two results and the rewriting of coset equality as membership. This suggests:
+
+  *Weak butterfly lemma.* Let $A_0 \le A \le G$ and $B_0 \le B \le G$ be subgroups such that $C = A \cap B$ normalises both $A_0$ and $B_0$. Then $C$, $K$, $L$, $L_0$, $R$, $R_0$ are subgroups, $K \trianglelefteq C$, $L_0 \trianglelefteq L$, $R_0 \trianglelefteq R$, and $L/L_0 \cong C/K \cong R/R_0$.
+
+  *Proof by reduction.* Put $A' = A_0 C$ and $B' = B_0 C$. These are subgroups, since $C$ normalises $A_0$ and $B_0$ ([[grp.cosets.normalising-product]]), and $A_0 \trianglelefteq A'$: conjugation by elements of $A_0$ and of $C$ maps $A_0$ onto itself, and these generate $A'$. Likewise $B_0 \trianglelefteq B'$. So $(A', A_0;\ B', B_0)$ is a butterfly configuration in the original sense. Its six subgroups are those of the original data:
+  - $A' \cap B' = C$: both contain $C$, and $A' \le A$, $B' \le B$ give $A' \cap B' \le C$;
+  - $A_0 \cap B' = A_0 \cap B$: since $B' \le B$ the left side lies in the right; and $A_0 \cap B = A_0 \cap C \le C \le B'$;
+  - $A' \cap B_0 = A \cap B_0$ in the same way;
+  - so its $K$, $L = A_0(A' \cap B') = A_0 C$, $L_0$, $R$ and $R_0$ are those of the original data.
+
+  The butterfly lemma for $(A', A_0;\ B', B_0)$ is therefore the weak lemma. $\blacksquare$
+
+  (b) Let $A = \lbrace e, (1\,4)(2\,3) \rbrace$, $A_0 = \lbrace e \rbrace$, $B = \lbrace e, (1\,2\,4\,3), (1\,4)(2\,3), (1\,3\,4\,2), (1\,4), (2\,3), (1\,2)(3\,4), (1\,3)(2\,4) \rbrace$ (the group $Q$ of [[grp.homs.eg-butterfly-two-sylows-in-s4]]) and $B_0 = \lbrace e, (1\,4) \rbrace$. Conjugating $(1\,4)$ by $(1\,2\,4\,3) \in B$ gives $(2\,3)$, so $B_0$ is not normal in $B$. But $C = A \cap B = \lbrace e, (1\,4)(2\,3) \rbrace$, and $(1\,4)(2\,3)$ commutes with $(1\,4)$, so $C$ normalises $B_0$ (and the trivial $A_0$). Then $A_0 \cap B = \lbrace e \rbrace$, $A \cap B_0 = \lbrace e \rbrace$, $K = \lbrace e \rbrace$; $L = C$, $L_0 = \lbrace e \rbrace$; $R = B_0 C = \lbrace e, (1\,4), (2\,3), (1\,4)(2\,3) \rbrace$, $R_0 = B_0$. Both wings have order $2$, and $\theta$ sends the coset of $(1\,4)(2\,3)$ to $(1\,4)(2\,3)B_0 = \lbrace (1\,4)(2\,3), (2\,3) \rbrace$. The check script confirms that the weak lemma holds in every one of the configurations in $S_4$ that satisfy its hypotheses.
+
+  (c) No, not without changing the statement. Take any group with a subgroup $A \ne \lbrace e \rbrace$, and put $A_0 = \lbrace e \rbrace$, $B = \lbrace e \rbrace$ and $B_0 = A$. Then $C = \lbrace e \rbrace$ normalises everything, but $A \cap B_0 = A$, so $K = A$ does not lie in $C$, and "$C/K$" means nothing. The containments are what put $A_0 \cap B$ and $A \cap B_0$ inside $C$; they are used in Proof B of the lemma ($y \in B_0 \subseteq B$) and in the identity $A_0 \cap C = A_0 \cap B$.
+source:
+  path: lessons/groups/homomorphisms/08-butterfly.md
+  first: 818
+  last: 847
+solves: x.grp.homs.butterfly.16
+techniques:
+- atom: tech.ask-what-the-proof-used
+  citation: '[[tech.ask-what-the-proof-used]], [[tech.drop-a-hypothesis]], [[tech.multiply-by-a-normal-subgroup]],
+    [[tech.check-on-generators]]. Part (a) marks every use of the normality hypotheses and restates the
+    theorem with only those; its reduction makes $A_0 C$ a subgroup because $C$ normalises $A_0$, and
+    shows $A_0 \trianglelefteq A_0 C$ by checking conjugation on the elements of $A_0$ and $C$, which
+    generate $A_0 C$; part (c) drops a further hypothesis and finds a witness that it is needed.'
+- atom: tech.check-on-generators
+  citation: '[[tech.ask-what-the-proof-used]], [[tech.drop-a-hypothesis]], [[tech.multiply-by-a-normal-subgroup]],
+    [[tech.check-on-generators]]. Part (a) marks every use of the normality hypotheses and restates the
+    theorem with only those; its reduction makes $A_0 C$ a subgroup because $C$ normalises $A_0$, and
+    shows $A_0 \trianglelefteq A_0 C$ by checking conjugation on the elements of $A_0$ and $C$, which
+    generate $A_0 C$; part (c) drops a further hypothesis and finds a witness that it is needed.'
+- atom: tech.drop-a-hypothesis
+  citation: '[[tech.ask-what-the-proof-used]], [[tech.drop-a-hypothesis]], [[tech.multiply-by-a-normal-subgroup]],
+    [[tech.check-on-generators]]. Part (a) marks every use of the normality hypotheses and restates the
+    theorem with only those; its reduction makes $A_0 C$ a subgroup because $C$ normalises $A_0$, and
+    shows $A_0 \trianglelefteq A_0 C$ by checking conjugation on the elements of $A_0$ and $C$, which
+    generate $A_0 C$; part (c) drops a further hypothesis and finds a witness that it is needed.'
+- atom: tech.multiply-by-a-normal-subgroup
+  citation: '[[tech.ask-what-the-proof-used]], [[tech.drop-a-hypothesis]], [[tech.multiply-by-a-normal-subgroup]],
+    [[tech.check-on-generators]]. Part (a) marks every use of the normality hypotheses and restates the
+    theorem with only those; its reduction makes $A_0 C$ a subgroup because $C$ normalises $A_0$, and
+    shows $A_0 \trianglelefteq A_0 C$ by checking conjugation on the elements of $A_0$ and $C$, which
+    generate $A_0 C$; part (c) drops a further hypothesis and finds a witness that it is needed.'
+references:
+- grp.cosets.normalising-product
+- grp.homs.eg-butterfly-two-sylows-in-s4
+- grp.homs.second-isomorphism
+- tech.ask-what-the-proof-used
+- tech.check-on-generators
+- tech.drop-a-hypothesis
+- tech.multiply-by-a-normal-subgroup
+annotations:
+  technique_note:
+  - '[[tech.ask-what-the-proof-used]], [[tech.drop-a-hypothesis]], [[tech.multiply-by-a-normal-subgroup]],
+    [[tech.check-on-generators]]. Part (a) marks every use of the normality hypotheses and restates the
+    theorem with only those; its reduction makes $A_0 C$ a subgroup because $C$ normalises $A_0$, and
+    shows $A_0 \trianglelefteq A_0 C$ by checking conjugation on the elements of $A_0$ and $C$, which
+    generate $A_0 C$; part (c) drops a further hypothesis and finds a witness that it is needed.'
+  related_uses:
+  - The same rereading turns the second isomorphism theorem into its version in which $H$ only normalises
+    $N$ (part 5 of [[grp.homs.second-isomorphism]]); the trick of replacing $A$ by $A_0C$ is the passage
+    to a normaliser used there.

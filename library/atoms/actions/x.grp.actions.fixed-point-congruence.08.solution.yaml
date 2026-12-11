@@ -1,0 +1,35 @@
+id: x.grp.actions.fixed-point-congruence.08.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** D, B, F, A, E. Lines C and G do not belong.
+
+  D sets up the action. B begins "that action", so it follows D, and it identifies the fixed points as $N \cap Z(G)$. F counts that set modulo $p$, which needs the set named in B. A begins "that number" and uses F's conclusion. E draws the conclusion from A.
+
+  Line C is false reasoning: $N$ being abelian says its elements commute with each other, not with every element of $G$. (The conclusion of the exercise is true, but not for that reason.) Line G is unwarranted and false in general: Lagrange's theorem says only that $|Z(G)|$ divides $p^n$, and in an abelian group of order $p^2$ the centre has order $p^2$.
+source:
+  path: lessons/groups/actions/08-fixed-point-congruence.md
+  first: 502
+  last: 527
+solves: x.grp.actions.fixed-point-congruence.08
+techniques:
+- atom: tech.act-by-conjugation-on-elements
+  citation: '[[tech.act-by-conjugation-on-elements]], [[tech.count-fixed-points-mod-p]], [[tech.interpret-the-fixed-points]].'
+- atom: tech.count-fixed-points-mod-p
+  citation: '[[tech.act-by-conjugation-on-elements]], [[tech.count-fixed-points-mod-p]], [[tech.interpret-the-fixed-points]].'
+- atom: tech.interpret-the-fixed-points
+  citation: '[[tech.act-by-conjugation-on-elements]], [[tech.count-fixed-points-mod-p]], [[tech.interpret-the-fixed-points]].'
+references:
+- grp.pgroups.normal-meets-centre.proof-fixed-points-of-conjugation
+- tech.act-by-conjugation-on-elements
+- tech.count-fixed-points-mod-p
+- tech.interpret-the-fixed-points
+annotations:
+  technique_note:
+  - '[[tech.act-by-conjugation-on-elements]], [[tech.count-fixed-points-mod-p]], [[tech.interpret-the-fixed-points]].'
+  related_uses:
+  - '[[grp.pgroups.normal-meets-centre.proof-fixed-points-of-conjugation]] is the same argument for any
+    non-trivial normal subgroup; Exercise 15 uses the result to count normal subgroups of order $p$; for
+    groups that are not $p$-groups a normal subgroup of order $p$ need not be central (the rotations of
+    order $3$ in $S_3$).'

@@ -1,0 +1,33 @@
+id: grp.products.crt.proof-kernel-and-counting
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof B of the equivalence of (1) and (2): the kernel.**
+
+  *Idea.* The kernel of reduction $\mathbb{Z} \to \mathbb{Z}/m \times \mathbb{Z}/n$ is $\operatorname{lcm}(m, n)\mathbb{Z}$, so its image has $\operatorname{lcm}(m, n)$ elements; that is all of the product exactly when the lcm is $mn$.
+
+  Part (a) is proved at the start of Proof A. Let $\pi : \mathbb{Z} \to \mathbb{Z}/m \times \mathbb{Z}/n$, $\pi(k) = (k \bmod m,\ k \bmod n)$. It is a homomorphism, for the same reason as $\theta$. Its kernel is the set of integers divisible by both $m$ and $n$, which is $m\mathbb{Z} \cap n\mathbb{Z} = l\mathbb{Z}$ with $l = \operatorname{lcm}(m, n)$ ([[grp.foundations.lattice-of-z]]). By the first isomorphism theorem ([[grp.homs.first-isomorphism]]) the image $\pi(\mathbb{Z})$ is isomorphic to $\mathbb{Z}/l$, so it has exactly $l$ elements. Since $\pi(k) = \theta(k \bmod mn)$, the image of $\theta$ is the image of $\pi$.
+
+  So $\theta$ is surjective exactly when $l = mn$, that is when $\gcd(m, n) = mn / l = 1$. Both groups have $mn$ elements, so $\theta$ is bijective exactly when it is surjective. Hence (1) and (2) are equivalent. $\blacksquare$
+source:
+  path: lessons/groups/products/03-crt.md
+  first: 228
+  last: 239
+cited_uses:
+- atom: grp.foundations.lattice-of-z
+  citation: '[[grp.foundations.lattice-of-z]], [[grp.homs.first-isomorphism]], [[grp.homs.homomorphism]].'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.foundations.lattice-of-z]], [[grp.homs.first-isomorphism]], [[grp.homs.homomorphism]].'
+- atom: grp.homs.homomorphism
+  citation: '[[grp.foundations.lattice-of-z]], [[grp.homs.first-isomorphism]], [[grp.homs.homomorphism]].'
+legacy_target: grp.products.crt
+references:
+- grp.foundations.lattice-of-z
+- grp.homs.first-isomorphism
+- grp.homs.homomorphism
+annotations:
+  uses_note:
+  - '[[grp.foundations.lattice-of-z]], [[grp.homs.first-isomorphism]], [[grp.homs.homomorphism]].'
+  packaging:
+  - Direct; both directions at once.

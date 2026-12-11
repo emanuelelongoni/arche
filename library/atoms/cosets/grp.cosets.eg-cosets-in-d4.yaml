@@ -1,0 +1,20 @@
+id: grp.cosets.eg-cosets-in-d4
+kind: example
+cluster: cosets
+status: draft
+body: |-
+  **Example (cosets in $D_4$).** Label the corners of a square $1, 2, 3, 4$ anticlockwise. Let $r = (1\,2\,3\,4)$, the quarter turn, and $s = (2\,4)$, the reflection in the diagonal through corners $1$ and $3$. The eight symmetries are $e, r, r^2, r^3, s, rs, r^2 s, r^3 s$, and $s r = r^3 s$ (equivalently $s r s^{-1} = r^{-1}$). Conjugating the $k$-th power, $s r^k s^{-1} = (s r s^{-1})^k = r^{-k}$ ([[grp.foundations.conjugate-power]]), so $s r^k = r^{-k} s$ for every integer $k$.
+
+  *The rotations.* $R = \lbrace e, r, r^2, r^3 \rbrace$ has two left cosets, $R$ and $sR = \lbrace s, rs, r^2 s, r^3 s \rbrace$, the four reflections. The right cosets are the same two sets.
+
+  *A reflection.* $H = \lbrace e, s \rbrace$ has the four left cosets $r^k H = \lbrace r^k, r^k s \rbrace$ for $k = 0, 1, 2, 3$. The right cosets are $H r^k = \lbrace r^k, s r^k \rbrace = \lbrace r^k, r^{-k} s \rbrace$:
+
+  $$H, \quad Hr = \lbrace r, r^3 s \rbrace, \quad H r^2 = \lbrace r^2, r^2 s \rbrace, \quad H r^3 = \lbrace r^3, r s \rbrace .$$
+
+  So $H$ and $r^2 H$ are both left and right cosets, while $rH = \lbrace r, rs \rbrace$ and $r^3 H = \lbrace r^3, r^3 s \rbrace$ are not right cosets. The reason is that $r^2$ commutes with $s$ and $r$ does not.
+source:
+  path: lessons/groups/cosets/01-cosets.md
+  first: 370
+  last: 380
+references:
+- grp.foundations.conjugate-power

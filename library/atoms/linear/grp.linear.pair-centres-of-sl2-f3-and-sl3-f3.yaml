@@ -1,0 +1,33 @@
+id: grp.linear.pair-centres-of-sl2-f3-and-sl3-f3
+kind: comparison
+cluster: linear
+status: draft
+body: |-
+  **Two special linear groups over the field with three elements.**
+
+  *Case 1: $SL_2(\mathbb{F}_3)$.* This group has $24$ elements ([[grp.linear.order-of-sl]]). Let $u = E_{12}(1)$ and $l = E_{21}(1)$; both have determinant $1$, so both lie in $SL_2(\mathbb{F}_3)$. For any matrix $A$ with rows $(a, b)$ and $(c, d)$ over $\mathbb{F}_3$,
+
+  $$Au = \begin{pmatrix} a & a + b \\ c & c + d \end{pmatrix}, \quad uA = \begin{pmatrix} a + c & b + d \\ c & d \end{pmatrix}, \quad Al = \begin{pmatrix} a + b & b \\ c + d & d \end{pmatrix}, \quad lA = \begin{pmatrix} a & b \\ a + c & b + d \end{pmatrix}.$$
+
+  Comparing entries, $Au = uA$ exactly when $c = 0$ and $a = d$, and $Al = lA$ exactly when $b = 0$ and $a = d$. So the only matrices commuting with both $u$ and $l$ are the scalar matrices $aI$. A scalar matrix commutes with every matrix, and $\det(aI) = a^2$, which is $1$ for both $a = 1$ and $a = 2$ (since $2^2 = 4 = 1$). So the centre of $SL_2(\mathbb{F}_3)$ is $\lbrace I, 2I \rbrace = \lbrace I, -I \rbrace$, of order $2$.
+
+  *Case 2: $SL_3(\mathbb{F}_3)$.* This group has $5616$ elements. A matrix $A = (a_{kl})$ commutes with $E_{ij}(1) = I + e_{ij}$ exactly when it commutes with $e_{ij}$. The product $A e_{ij}$ has column $j$ equal to column $i$ of $A$ and every other column zero; $e_{ij} A$ has row $i$ equal to row $j$ of $A$ and every other row zero. They are equal exactly when the entries of column $i$ of $A$ other than $a_{ii}$ are zero, the entries of row $j$ other than $a_{jj}$ are zero, and $a_{ii} = a_{jj}$. Doing this for the six ordered pairs $(i, j)$ of distinct indices leaves only $A = aI$. Now $\det(aI) = a^3$, and in $\mathbb{F}_3$ every $a$ has $a^3 = a$ ($1^3 = 1$, $2^3 = 8 = 2$). So $\det(aI) = 1$ only for $a = 1$, and the centre of $SL_3(\mathbb{F}_3)$ is $\lbrace I \rbrace$.
+
+  **Prompt.** In both cases, which matrices commute with the elementary transvections $E_{ij}(1)$? Which of those lie in the group, and what decides how many? Predict the order of the centre of $SL_2(\mathbb{F}_5)$ and of $SL_3(\mathbb{F}_7)$.
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  In both cases the matrices that commute with every $E_{ij}(1)$ are the scalar matrices, and these transvections lie in the group. So the centre consists of the scalar matrices $aI$ in the group, that is, those with $\det(aI) = a^n = 1$: the centre is the group of $n$-th roots of $1$ in the field, written as scalar matrices. Both elements of $\mathbb{F}_3^\ast$ are square roots of $1$, but only $1$ is a cube root of $1$, which is why the first centre has order $2$ and the second is trivial.
+
+  In $\mathbb{F}_5$ the square roots of $1$ are $1$ and $4$, so the centre of $SL_2(\mathbb{F}_5)$ has order $2$. In $\mathbb{F}_7$ the cube roots of $1$ are $1$, $2$ and $4$ ($2^3 = 8 = 1$ and $4^3 = 64 = 1$), so the centre of $SL_3(\mathbb{F}_7)$ has order $3$. The general count is $\gcd(n, q - 1)$: here $\gcd(2, 2) = 2$, $\gcd(3, 2) = 1$, $\gcd(2, 4) = 2$ and $\gcd(3, 6) = 3$.
+
+  Dividing out the centre gives a group of order $24/2 = 12$ in Case 1 and leaves $SL_3(\mathbb{F}_3)$ as it was in Case 2. Those quotients are the projective special linear groups of this lesson.
+
+  </details>
+source:
+  path: lessons/groups/linear/03-centres-and-projective-groups.md
+  first: 96
+  last: 119
+references:
+- grp.linear.order-of-sl

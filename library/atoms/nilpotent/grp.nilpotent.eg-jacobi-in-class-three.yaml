@@ -1,0 +1,24 @@
+id: grp.nilpotent.eg-jacobi-in-class-three
+kind: example
+cluster: nilpotent
+status: draft
+body: |-
+  **Example (the shape of the identity in a group of class at most $3$).** Let $G$ be a group with $\gamma_4 = 1$. Then every $[c, g]$ with $c \in \gamma_2$ lies in $\gamma_3$, and $\gamma_3 \le Z(G)$. For all $x, y, z \in G$,
+
+  $$[x, y, z]\,[y, z, x]\,[z, x, y] = e . \qquad (\ast)$$
+
+  *Proof.* Two facts about $c \in \gamma_2$, $t \in \gamma_3$ and $z \in G$, and one about $x, y \in G$. First, $[ct, z] = [c, z]^t\,[t, z] = [c, z]$ by (C2), since $t$ is central. Second, $[c^{-1}, z] = \bigl([c, z]^{c^{-1}}\bigr)^{-1} = [c, z]^{-1}$ by (C6), since $[c, z]$ is central. Third, by (C6) and (C4), $[x, y^{-1}] = \bigl([x, y]^{-1}\bigr)^{y^{-1}} = [x, y]^{-1}\,t$ with $t = [[x, y]^{-1}, y^{-1}] \in \gamma_3$. Together,
+
+  $$[x, y^{-1}, z] = \bigl[[x, y]^{-1}\,t,\ z\bigr] = \bigl[[x, y]^{-1}, z\bigr] = [x, y, z]^{-1},$$
+
+  and this element is central, so conjugating it by $y$ changes nothing. The same holds for the other two factors. So in $G$ the Hall–Witt identity reads $[x, y, z]^{-1}[y, z, x]^{-1}[z, x, y]^{-1} = e$. The three factors lie in the abelian group $\gamma_3$, so inverting gives $(\ast)$. $\square$
+
+  *An instance.* In $D_8 = \langle r, s \rangle$, of class $3$, take $x = r$, $y = z = s$. By the formulas of the pair, $[r, s, s] = [r^{-2}, s] = r^4$, $[s, s, r] = [e, r] = e$ and $[s, r, s] = [r^2, s] = r^{-4} = r^4$. The product is $r^4 \cdot e \cdot r^4 = e$.
+
+  *What $(\ast)$ is.* Write the abelian groups $\gamma_1/\gamma_2$ and $\gamma_3$ additively. By [[grp.nilpotent.lower-factors-from-generators]] the commutator induces maps that are additive in each variable, and $(\ast)$ becomes $[[\bar{x}, \bar{y}], \bar{z}] + [[\bar{y}, \bar{z}], \bar{x}] + [[\bar{z}, \bar{x}], \bar{y}] = 0$, the Jacobi identity of a Lie bracket. In general the direct sum of all the factors $\gamma_i/\gamma_{i+1}$ of a group carries a bracket induced by the commutator, well defined because $[\gamma_i, \gamma_j] \le \gamma_{i+j}$, and it satisfies the Jacobi identity for the same reason: the Hall–Witt identity, read modulo the next term. This lesson proves that only for three elements of $G$ and a group with $\gamma_4 = 1$, as above. For any group $G$, applying $(\ast)$ to $G/\gamma_4$ shows that the left side of $(\ast)$ always lies in $\gamma_4$.
+source:
+  path: lessons/groups/nilpotent/04-commutator-calculus.md
+  first: 482
+  last: 496
+references:
+- grp.nilpotent.lower-factors-from-generators

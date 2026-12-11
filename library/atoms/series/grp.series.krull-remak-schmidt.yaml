@@ -1,0 +1,67 @@
+id: grp.series.krull-remak-schmidt
+kind: statement
+cluster: series
+status: draft
+body: |-
+  **Theorem (Krull–Remak–Schmidt).** Let $G \ne 1$ be a group that satisfies Max-n and Min-n. Then $G$ has a Remak decomposition, and if
+
+  $$G = H_1 \times \cdots \times H_r = K_1 \times \cdots \times K_s$$
+
+  are two Remak decompositions of $G$, then $r = s$ and there is a permutation $\sigma$ of $\lbrace 1, \dots, r \rbrace$ with $H_i \cong K_{\sigma(i)}$ for every $i$.
+
+  So the number of factors of a Remak decomposition and the isomorphism types of the factors, counted with multiplicity, depend only on $G$. In particular this holds for every non-trivial finite group and for every non-trivial group with a chief series ([[grp.series.composition-series-iff-chain-conditions]]).
+
+  What the theorem does not say:
+
+  - It does not say that $H_i = K_{\sigma(i)}$ as subgroups ([[grp.series.false-factors-are-unique-as-subgroups]]). When that is true is the subject of [[grp.series.unique-decomposition-without-central-automorphisms]].
+  - It does not say that every direct factor of $G$ is a product of some of the $H_i$ ([[grp.series.false-direct-factor-is-a-product-of-given-factors]]); a direct factor is only isomorphic to such a product (Exercise 18).
+  - It says nothing without the chain conditions. A group with neither may have no Remak decomposition at all ([[grp.series.eg-infinite-direct-sum-has-no-remak-decomposition]]), and the consequences drawn from the theorem below fail for such groups ([[grp.series.false-cancellation-in-all-groups]]).
+
+  Where the hypotheses are used. Existence needs one chain condition ([[grp.series.direct-decomposition-exists]]). In the comparison, both chain conditions are used for one purpose only: each $H_i$ inherits them, so that [[grp.series.sum-of-several-normal-endomorphisms]] applies to the normal endomorphisms of $H_i$. Normality of the subgroups is what makes the projections normal endomorphisms; for decompositions as a semidirect product there is no such theorem ([[grp.series.false-semidirect-decompositions-are-unique]]).
+source:
+  path: lessons/groups/series/13-krull-remak-schmidt.md
+  first: 209
+  last: 225
+references:
+- grp.series.composition-series-iff-chain-conditions
+- grp.series.direct-decomposition-exists
+- grp.series.eg-infinite-direct-sum-has-no-remak-decomposition
+- grp.series.false-cancellation-in-all-groups
+- grp.series.false-direct-factor-is-a-product-of-given-factors
+- grp.series.false-factors-are-unique-as-subgroups
+- grp.series.false-semidirect-decompositions-are-unique
+- grp.series.sum-of-several-normal-endomorphisms
+- grp.series.unique-decomposition-without-central-automorphisms
+relations:
+- relation: uses
+  target: grp.series.direct-decomposition-exists
+  reason: The uniqueness theorem compares two Remak decompositions; this theorem says that a group with
+    Max-n or Min-n has at least one.
+- relation: uses
+  target: grp.series.sum-of-nilpotent-normal-endomorphisms
+  reason: The exchange step restricts projections that add up to the identity to an indecomposable factor;
+    since a sum of nilpotent normal endomorphisms cannot be the identity, one of them is an automorphism.
+- relation: uses
+  target: grp.series.sum-of-nilpotent-normal-endomorphisms
+  reason: The projections of one decomposition, restricted to an indecomposable factor of the other and
+    projected back, are normal endomorphisms whose sum is the identity; that theorem, with the dichotomy,
+    makes one of them an automorphism.
+- relation: uses
+  target: grp.series.direct-decomposition-exists
+  reason: The existence theorem provides the decompositions that this theorem compares; existence needs
+    one chain condition and uniqueness is proved here with both.
+- relation: generalises
+  target: grp.abelian.finite-structure
+  reason: The uniqueness of the orders in a decomposition of a finite abelian group into cyclic groups
+    of prime power order is the theorem for a finite abelian group, whose indecomposable direct factors
+    are those cyclic groups.
+- relation: same-idea-as
+  target: grp.series.jordan-holder
+  reason: Both say that two ways of breaking a group into pieces that cannot be broken further give the
+    same pieces up to isomorphism and order; here the pieces are direct factors and the proof replaces
+    one factor at a time, there the pieces are factors of a series and the proof replaces one term at
+    a time.
+- relation: illuminates
+  target: grp.series.length-inequalities
+  reason: By that theorem every Remak decomposition has r(G) members, so the first term of the chain of
+    inequalities can be read off any one of them.

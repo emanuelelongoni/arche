@@ -1,0 +1,15 @@
+id: grp.actions.false-smallest-prime-index-exists.witness
+kind: witness
+cluster: actions
+status: draft
+body: |-
+  $A_4$ has order $12$ and no subgroup of index $2$, that is, of order $6$ ([[grp.permutations.a4-no-subgroup-of-order-6]]). In brief: a subgroup $K$ of index $2$ is normal with a quotient of order $2$, so $g^2 \in K$ for every $g \in A_4$; each $3$-cycle $c$ is a square, $c = (c^2)^2$, so $K$ would contain all eight $3$-cycles, more than its six elements. The orders of the subgroups of $A_4$ are $1, 2, 3, 4$ and $12$.
+
+  *Where the argument fails.* The theorem is conditional: if a subgroup of index $p$ exists, it is normal. It gives no subgroup. Lagrange's theorem has no converse, and this witness is the smallest example of that.
+source:
+  path: lessons/groups/actions/05-n-factorial.md
+  first: 369
+  last: 377
+refutes: grp.actions.false-smallest-prime-index-exists
+references:
+- grp.permutations.a4-no-subgroup-of-order-6

@@ -1,0 +1,18 @@
+id: grp.homs.eg-dihedral-quotients
+kind: example
+cluster: homomorphisms
+status: draft
+body: |-
+  **Example (quotients of dihedral groups read off from a subgroup).** In $D_n$, of order $2n$, let $r$ be a rotation of order $n$ and $s$ a reflection, so that $srs^{-1} = r^{-1}$ and $D_n = \lbrace r^k, sr^k : 0 \le k < n \rbrace$ ([[grp.zoo.dn]]).
+
+  - The rotations $R = \langle r \rangle$ form a subgroup of index $2$, hence a normal one ([[grp.cosets.index-two-normal]]). The subgroup $\langle s \rangle = \lbrace e, s \rbrace$ meets $R$ only in $e$, and $\langle s \rangle R$ has $2 \cdot n = 2n$ elements, so it is $D_n$. By [[grp.homs.complement-copies-quotient]], $D_n/R \cong \langle s \rangle$, cyclic of order $2$.
+  - In $D_6$ (order $12$), let $N = \langle r^2 \rangle = \lbrace e, r^2, r^4 \rbrace$. It is normal, because conjugation by $s$ sends $r^2$ to $r^{-2} = r^4 \in N$ and conjugation by $r$ fixes it. Let $H = \lbrace e, r^3, s, r^3 s \rbrace$. The rotation $r^3$ commutes with $s$, since $sr^3s^{-1} = r^{-3} = r^3$, and $r^3, s, r^3 s$ all have order $2$. So $H$ is a subgroup, a copy of $V_4$. It meets $N$ only in $e$, and $|HN| = 4 \cdot 3 = 12$ by [[grp.homs.diamond-indices]], so $HN = D_6$. Hence $D_6/\langle r^2 \rangle \cong H \cong V_4$, with no multiplication table of cosets written down.
+source:
+  path: lessons/groups/homomorphisms/06-second-isomorphism.md
+  first: 322
+  last: 327
+references:
+- grp.cosets.index-two-normal
+- grp.homs.complement-copies-quotient
+- grp.homs.diamond-indices
+- grp.zoo.dn

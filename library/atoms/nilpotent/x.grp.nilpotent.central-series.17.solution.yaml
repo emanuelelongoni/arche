@@ -1,0 +1,42 @@
+id: x.grp.nilpotent.central-series.17.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  (a) $S_3$: upper $\lbrace 1 \rbrace$, lower $\lbrace S_3, A_3 \rbrace$: no. $D_4$, $Q_8$, $D_8$: yes ([[grp.nilpotent.eg-series-of-small-p-groups]]). $C_2 \times D_4$: no ([[grp.nilpotent.false-upper-equals-lower]]). $D_4 \times D_4$: by [[grp.nilpotent.series-of-products]], $Z_1 = \langle r^2 \rangle \times \langle r^2 \rangle = \gamma_2$, of order $4$, and $Z_2 = G = \gamma_1$, $Z_0 = 1 = \gamma_3$: yes.
+
+  (b) *Claim.* The two sets are equal exactly when $Z_c = G$ for some $c$ and, with $c$ least, $Z_i = \gamma_{c+1-i}$ for $0 \le i \le c$.
+
+  *Proof.* The upper set contains $Z_0 = 1$ and the lower set contains $\gamma_1 = G$. If the sets are equal, $1$ is some $\gamma_j$ and the theorem gives $Z_{j-1} = G$. So suppose $Z_c = G$ with $c$ least. Then $Z_0 < Z_1 < \cdots < Z_c$ strictly: if $Z_i = Z_{i+1}$ with $i < c$, stalling would give $Z_c = Z_i \ne G$. Likewise $\gamma_1 > \cdots > \gamma_{c+1} = 1$ strictly: $\gamma_j \ne 1$ for $j \le c$ (else $Z_{j-1} = G$ with $j - 1 < c$), and if $\gamma_j = \gamma_{j+1}$ with $j \le c$, stalling would give $\gamma_{c+1} = \gamma_j \ne 1$. So each set has exactly $c + 1$ members, each is a chain under inclusion, and two chains of the same members list them in the same order of size. Hence the sets are equal exactly when $Z_i = \gamma_{c+1-i}$ for every $i$. For $c \le 1$ this always holds; for $c = 2$ it says exactly $Z(G) = G'$.
+
+  (c) *Conjecture.* If $G$ and $H$ are non-trivial and both have the property, then $G \times H$ has it if and only if $G$ and $H$ have the same class $c$.
+
+  *Test.* $D_4$ has $c = 2$ and $D_8$ has $c = 3$. In $D_4 \times D_8$, $Z_1 = Z(D_4) \times Z(D_8)$ has order $4$, while $\gamma_3 = \gamma_3(D_4) \times \gamma_3(D_8) = 1 \times \langle r^4 \rangle$ has order $2$. They differ, so the product does not have the property, as conjectured.
+
+  *Proof.* If both have class $c$, then by [[grp.nilpotent.series-of-products]], $Z_i(G \times H) = Z_i(G) \times Z_i(H) = \gamma_{c+1-i}(G) \times \gamma_{c+1-i}(H) = \gamma_{c+1-i}(G \times H)$, and $G \times H$ has class $c$. If $G$ has class $c$ and $H$ class $d$ with $1 \le d < c$, then $G \times H$ has class $c$, and $\gamma_c(G \times H) = \gamma_c(G) \times \gamma_c(H) = \gamma_c(G) \times 1$, because $\gamma_c(H) \le \gamma_{d+1}(H) = 1$. But $Z_1(G \times H) = Z(G) \times Z(H)$ and $Z(H) \ne 1$ (Exercise 3(e)). So $Z_1 \ne \gamma_c$.
+
+  *What else a reader might find.* Every non-abelian group $G$ of order $p^3$ has the property. Its centre is non-trivial, because $G$ is a $p$-group ([[grp.pgroups.centre-nontrivial]]), and not all of $G$; and $G/Z(G)$ is not cyclic, since otherwise $G$ would be abelian ([[grp.cosets.quotient-by-centre-cyclic]]), so $\lvert G/Z(G) \rvert \ne p$ and $\lvert Z(G) \rvert = p$. Then $G/Z(G)$ has order $p^2$ and is abelian ([[grp.pgroups.order-p-squared]]), so $G' \le Z(G)$; and $G' \ne 1$ as $G$ is not abelian; so $G' = Z(G)$, and $G$ has class $2$ with $Z_1 = \gamma_2$. Every $D_{2^a}$ with $a \ge 1$ has it, by Exercise 12: $Z_i = \langle r^{2^{a-i}} \rangle = \gamma_{a+1-i}$ for $0 \le i \le a - 1$, and $Z_a = D_{2^a} = \gamma_1$. Whether a group has the property is not decided by its order: $C_2 \times D_4$ and $D_8$ both have order $16$.
+source:
+  path: lessons/groups/nilpotent/01-central-series.md
+  first: 831
+  last: 860
+solves: x.grp.nilpotent.central-series.17
+techniques:
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.tabulate-and-guess]].'
+references:
+- grp.cosets.quotient-by-centre-cyclic
+- grp.nilpotent.eg-series-of-small-p-groups
+- grp.nilpotent.false-upper-equals-lower
+- grp.nilpotent.maximal-class
+- grp.nilpotent.series-of-products
+- grp.pgroups.centre-nontrivial
+- grp.pgroups.order-p-squared
+- tech.tabulate-and-guess
+annotations:
+  technique_note:
+  - '[[tech.tabulate-and-guess]].'
+  related_uses:
+  - Groups of class $2$ with $Z(G) = G'$ include the extraspecial $p$-groups. A natural family to test
+    next is the $p$-groups of maximal class ([[grp.nilpotent.maximal-class]]), to which every $D_{2^a}$
+    with $a \ge 2$ belongs.

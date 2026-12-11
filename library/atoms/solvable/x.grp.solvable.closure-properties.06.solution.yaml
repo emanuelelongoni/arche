@@ -1,0 +1,32 @@
+id: x.grp.solvable.closure-properties.06.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  Define $\varphi : G \to G/M \times G/N$ by $\varphi(g) = (gM, gN)$. Each coordinate is a homomorphism, so $\varphi$ is a homomorphism, and $\varphi(g)$ is the identity exactly when $g \in M$ and $g \in N$. So $\ker \varphi = M \cap N$, and by the first isomorphism theorem ([[grp.homs.first-isomorphism]]) $G/(M \cap N)$ is isomorphic to a subgroup of $G/M \times G/N$. That product is solvable by [[grp.solvable.products-of-solvable-groups]], and a subgroup of a solvable group is solvable by part 1 of [[grp.solvable.closure-properties]].
+
+  For the second claim, a finite group has finitely many normal subgroups, so the intersection of those with solvable quotient is $N_1 \cap \dots \cap N_r$ for finitely many such $N_i$. By induction on $r$, using the first part at each step, $G/(N_1 \cap \dots \cap N_r)$ is solvable. (This intersection is the solvable residual, by part 3 of [[grp.solvable.solvable-residual]]: it contains $G^{(\infty)}$, and it is contained in it because $G^{(\infty)}$ is one of the $N_i$.) $\blacksquare$
+
+  Also $\operatorname{dl}(G/(M \cap N)) \le \max(\operatorname{dl}(G/M), \operatorname{dl}(G/N))$, by the formula for the derived length of a product.
+source:
+  path: lessons/groups/solvable/04-closure-properties.md
+  first: 518
+  last: 535
+solves: x.grp.solvable.closure-properties.06
+techniques:
+- atom: tech.map-into-a-product-by-components
+  citation: '[[tech.map-into-a-product-by-components]].'
+references:
+- grp.homs.first-isomorphism
+- grp.products.crt
+- grp.solvable.closure-properties
+- grp.solvable.products-of-solvable-groups
+- grp.solvable.solvable-residual
+- tech.map-into-a-product-by-components
+annotations:
+  technique_note:
+  - '[[tech.map-into-a-product-by-components]].'
+  related_uses:
+  - With $G = \mathbb{Z}$, $M = m\mathbb{Z}$ and $N = n\mathbb{Z}$ the same embedding is the map behind
+    [[grp.products.crt]]; with abelian in place of solvable it shows that $G/(M \cap N)$ is abelian when
+    $G/M$ and $G/N$ are.

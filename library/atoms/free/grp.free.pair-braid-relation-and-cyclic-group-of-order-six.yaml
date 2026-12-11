@@ -1,0 +1,41 @@
+id: grp.free.pair-braid-relation-and-cyclic-group-of-order-six
+kind: comparison
+cluster: free
+status: draft
+body: |-
+  **Two pairs of presentations.**
+
+  *Case 1: $B = \langle x, y \mid xyx = yxy \rangle$ and $T = \langle a, b \mid a^2 = b^3 \rangle$.* Nothing about the two lists suggests the same group. In $B$, give names to two elements: $a = xyx$ and $b = xy$. Then
+
+  $$a^2 = (xyx)(xyx) = (xyx)(yxy) = (xy)(xy)(xy) = b^3 ,$$
+
+  where the second equality replaces the second factor by means of the relation, and the third only regroups the six letters. So the elements $a, b$ of $B$ satisfy the relation of $T$. The old generators can be recovered from the new names: $b^{-1} a = (xy)^{-1}(xyx) = x$ and $a^{-1} b^2 = (xyx)^{-1}(xy)(xy) = x^{-1}y^{-1}x^{-1}\,x\,y\,x\,y = y$.
+
+  Now start from $T$ and give names to two of its elements: $x = b^{-1}a$ and $y = a^{-1}b^2$. Then $xy = b^{-1} a\, a^{-1} b^2 = b$ and $xyx = b\, b^{-1} a = a$, while $yxy = a^{-1} b^2\, b = a^{-1} b^3 = a^{-1} a^2 = a$, by the relation of $T$. So $xyx = yxy$: these elements of $T$ satisfy the relation of $B$. And $a$, $b$ are recovered as $xyx$ and $xy$.
+
+  *Case 2: $K = \langle a, b \mid a^2,\ b^3,\ aba^{-1}b^{-1} \rangle$ and $L = \langle c \mid c^6 \rangle$.* In $K$ name the element $c = ab$. Since $a$ and $b$ commute, $c^k = a^k b^k$ for every $k$, so $c^6 = (a^2)^3 (b^3)^2 = e$: the relation of $L$ holds. The old generators are recovered: $c^3 = a^3 b^3 = a$ and $c^4 = a^4 b^4 = b$. In the other direction, in $L$ name $a = c^3$ and $b = c^4$. Then $a^2 = c^6 = e$, $b^3 = c^{12} = e$, and $a$, $b$ commute, being powers of $c$: the relations of $K$ hold. And $c$ is recovered as $ab = c^7 = c$.
+
+  **Prompt.** In each case, list the kinds of step that were taken, in the order in which they could be taken to pass from the first presentation to the second. What must be checked at each kind of step for the group to stay the same?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  Four kinds of step occur, and no others.
+
+  1. *A new name.* A new symbol is introduced for a word in the old generators ($a = xyx$ and $b = xy$; $c = ab$). Nothing is to be checked: the word names an element already there.
+  2. *A new relation.* A relation among the symbols is derived from those present ($a^2 = b^3$, $x = b^{-1}a$, $y = a^{-1}b^2$; $c^6 = e$, $a = c^3$, $b = c^4$). What is checked is that it follows from the relations present.
+  3. *An old name is dropped.* A generator that the relations express through the others ($x = b^{-1}a$, $y = a^{-1}b^2$; $a = c^3$, $b = c^4$) is replaced by that expression everywhere and removed. What is checked is that the expression does not involve the generator itself.
+  4. *An old relation is dropped.* A relation that follows from the others is removed (in Case 1, after the replacement the relation $xyx = yxy$ reads $a b^{-3} a = e$, which follows from $a^2 = b^3$). What is checked is that it follows from the relations that remain.
+
+  Each step keeps the group, for a reason that can be stated once and for all ([[grp.free.tietze-moves-preserve-the-group]]). The claim that every pair of finite presentations of one group is joined by such steps is Tietze's theorem ([[grp.free.tietze]]). Case 1 is proved in full as [[grp.free.trefoil-two-presentations]], and Case 2 is written out move by move in [[grp.free.eg-c2-times-c3-to-c6]].
+
+  </details>
+source:
+  path: lessons/groups/free/10-tietze.md
+  first: 113
+  last: 141
+references:
+- grp.free.eg-c2-times-c3-to-c6
+- grp.free.tietze
+- grp.free.tietze-moves-preserve-the-group
+- grp.free.trefoil-two-presentations

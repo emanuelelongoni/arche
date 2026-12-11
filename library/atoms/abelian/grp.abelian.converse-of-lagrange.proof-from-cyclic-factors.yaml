@@ -1,0 +1,44 @@
+id: grp.abelian.converse-of-lagrange.proof-from-cyclic-factors
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **A third proof of the converse of Lagrange's theorem: split the divisor among cyclic factors.**
+
+  *Idea.* A cyclic group has a subgroup of every order dividing its order. So write $G$ as a product of cyclic groups, split $d$ into factors dividing the orders of the factors, and take the product of the corresponding subgroups.
+
+  Let $G$ be a finite abelian group and $d$ a positive divisor of $|G|$. By [[grp.abelian.invariant-factors]] (either proof), or by [[grp.abelian.finite-structure]], $G$ is the internal direct product of cyclic subgroups $Z_1, \dots, Z_k$ of orders $n_1, \dots, n_k$, so $d \mid n_1 \cdots n_k$. None of these routes uses the converse of Lagrange's theorem or Cauchy's theorem for abelian groups: the structure theorem takes the sizes of the primary components from the covering argument $(\ast)$ in [[grp.abelian.primary-component.proof-union-and-surjection]], and its $p$-group half ([[grp.abelian.p-group-product-of-cyclics]]) controls elements of largest order by Lagrange's theorem alone; Proof B of the invariant factor theorem uses the exponent theorem, whose two proofs use neither theorem. (Cauchy's theorem is offered in the lesson on primary decomposition only as an alternative source of $(\ast)$, and its own proofs do not use the converse of Lagrange's theorem, so even that route is not circular.)
+
+  *Splitting $d$.* For positive integers $n_1, \dots, n_k$ and a positive integer $d$ dividing $n_1 \cdots n_k$, there are positive integers $e_1, \dots, e_k$ with $e_i \mid n_i$ and $e_1 \cdots e_k = d$. By induction on $k$. For $k = 0$ the product $n_1 \cdots n_k$ is empty and equal to $1$, so $d = 1$, and the empty list will do: its product is $1$. (This is the case of the trivial group $G$, whose only subgroup has order $1$.) For $k \ge 1$ put $e_1 = \gcd(d, n_1)$. The integers $d / e_1$ and $n_1 / e_1$ are coprime, and $d / e_1$ divides $(n_1 / e_1)(n_2 \cdots n_k)$, since $d$ divides $n_1 n_2 \cdots n_k$. An integer that divides a product and is coprime to one factor divides the other, so $d / e_1$ divides $n_2 \cdots n_k$. The induction hypothesis, applied to $d / e_1$ and $n_2, \dots, n_k$, gives $e_2, \dots, e_k$.
+
+  *The subgroup.* Let $Y_i$ be the subgroup of $Z_i$ of order $e_i$, which exists because $Z_i$ is cyclic and $e_i \mid n_i$ ([[grp.foundations.subgroups-of-cyclic]]). Let $H = Y_1 Y_2 \cdots Y_k$, the set of products $y_1 \cdots y_k$ with $y_i \in Y_i$. It is a subgroup, because $G$ is abelian: a product of two such products, or the inverse of one, is again one, by rearranging. Each element of $H$ is such a product in only one way, because each element of $G$ is a product of one element from each $Z_i$ in only one way. So $|H| = e_1 \cdots e_k = d$. $\blacksquare$
+
+  For example, in $G = C_6 \times C_{36}$ and $d = 24$: $e_1 = \gcd(24, 6) = 6$ and $e_2 = 4$, which divides $36$; the subgroup is $C_6$ times the subgroup of order $4$ of $C_{36}$.
+
+
+  This is the third proof promised in [[lesson.grp.abelian.converse-of-lagrange]]. It needs only the existence of a decomposition into cyclic subgroups, with no divisibility between the orders. Its last step, multiplying independent pieces, is Step 3 of [[grp.abelian.converse-of-lagrange.proof-one-prime-at-a-time]], but the pieces are cut along cyclic factors instead of along primes, and Step 2 there, finding subgroups of every order in a group of prime power order, is replaced by the same fact for cyclic groups; the structure theorem has done the rest of the work. It also shows more than the statement: it produces a subgroup of order $d$ that is a product of subgroups of the cyclic factors $Z_i$.
+source:
+  path: lessons/groups/abelian/07-invariant-factors.md
+  first: 329
+  last: 346
+cited_uses:
+- atom: grp.abelian.finite-structure
+  citation: '[[grp.abelian.invariant-factors]] or [[grp.abelian.finite-structure]] (existence only), [[grp.foundations.subgroups-of-cyclic]].'
+- atom: grp.abelian.invariant-factors
+  citation: '[[grp.abelian.invariant-factors]] or [[grp.abelian.finite-structure]] (existence only), [[grp.foundations.subgroups-of-cyclic]].'
+- atom: grp.foundations.subgroups-of-cyclic
+  citation: '[[grp.abelian.invariant-factors]] or [[grp.abelian.finite-structure]] (existence only), [[grp.foundations.subgroups-of-cyclic]].'
+legacy_target: grp.abelian.converse-of-lagrange
+references:
+- grp.abelian.converse-of-lagrange.proof-one-prime-at-a-time
+- grp.abelian.finite-structure
+- grp.abelian.invariant-factors
+- grp.abelian.p-group-product-of-cyclics
+- grp.abelian.primary-component.proof-union-and-surjection
+- grp.foundations.subgroups-of-cyclic
+- lesson.grp.abelian.converse-of-lagrange
+annotations:
+  uses_note:
+  - '[[grp.abelian.invariant-factors]] or [[grp.abelian.finite-structure]] (existence only), [[grp.foundations.subgroups-of-cyclic]].'
+  packaging:
+  - Direct, with an induction on the number of factors, starting at none, for the arithmetic.

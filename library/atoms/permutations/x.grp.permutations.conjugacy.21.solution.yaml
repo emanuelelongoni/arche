@@ -1,0 +1,36 @@
+id: x.grp.permutations.conjugacy.21.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) False.
+
+  (a) Let $n \ge 4$ and $\sigma \in S_n$. Exercise 18 ([[x.grp.permutations.conjugacy.18]]) writes $\sigma = ts$ with $s^2 = t^2 = e$, where on each cycle $(a_0\,a_1\,\dots\,a_{k-1})$ of $\sigma$, indices modulo $k$, $s$ sends $a_i \mapsto a_{-i}$ and $t$ sends $a_i \mapsto a_{1-i}$. Such $s$ and $t$ are involutions unless they are $e$. On a cycle of length $k \ge 2$, $t$ moves $a_0$ to $a_1$; on a cycle of length $k \ge 3$, $s$ moves $a_1$ to $a_{k-1} \ne a_1$. So if $\sigma$ has a cycle of length at least $3$, both $s$ and $t$ are involutions and we are done. Otherwise every cycle of $\sigma$ has length $1$ or $2$, and there are three cases.
+
+  - $\sigma = e$. Then $\sigma = (1\,2)(1\,2)$, a product of two involutions.
+  - $\sigma = (a_1\,b_1)(a_2\,b_2)\cdots(a_r\,b_r)$, disjoint, with $r \ge 2$. Then $\sigma = \alpha\beta$ with $\alpha = (a_1\,b_1)$ and $\beta = (a_2\,b_2)\cdots(a_r\,b_r)$. Each is a non-empty product of disjoint transpositions, so it has order $\operatorname{lcm}(2, \dots, 2) = 2$ ([[grp.permutations.order-from-cycle-type]]).
+  - $\sigma = (a\,b)$, a single transposition. Since $n \ge 4$ there are two more points $c, d$. Then $\alpha = (a\,b)(c\,d)$ and $\beta = (c\,d)$ are involutions, and $\alpha\beta = (a\,b)(c\,d)(c\,d) = (a\,b)$, because disjoint transpositions commute ([[grp.permutations.disjoint-permutations-commute]]) and $(c\,d)^2 = e$.
+
+  So every element of $S_n$ is a product of two involutions when $n \ge 4$.
+
+  (b) The elements of $S_3$ are $e$, three transpositions and two $3$-cycles, of orders $1$, $2$ and $3$, so the involutions are the transpositions. A product of a transposition with itself is $e$. Two different transpositions of $\lbrace 1, 2, 3 \rbrace$ share exactly one point; write them $(a\,b)$ and $(a\,c)$. Then $(a\,b)(a\,c)$ sends $a \mapsto c$, $c \mapsto a \mapsto b$ and $b \mapsto a$, so it is the $3$-cycle $(a\,c\,b)$. So no transposition of $S_3$, for instance $(1\,2)$, is a product of two involutions. This is the step of (a) that needs $n \ge 4$: for a single transposition there is no second pair $c, d$. (The same failure happens in $S_2$, whose only involution is $(1\,2)$, with square $e$.)
+
+  (c) If $\alpha$ and $\beta$ commute and $\alpha^2 = \beta^2 = e$, then $(\alpha\beta)^2 = \alpha\beta\alpha\beta = \alpha^2\beta^2 = e$. So a product of two commuting involutions has order $1$ or $2$, and the $3$-cycle $(1\,2\,3)$, of order $3$, is not one, in any $S_n$ with $n \ge 3$. The factors in (a) need not commute.
+source:
+  path: lessons/groups/permutations/03-conjugacy.md
+  first: 1004
+  last: 1033
+solves: x.grp.permutations.conjugacy.21
+techniques: []
+references:
+- grp.permutations.disjoint-permutations-commute
+- grp.permutations.order-from-cycle-type
+- grp.zoo.dn
+- x.grp.permutations.conjugacy.18
+annotations:
+  technique_note:
+  - None from the registry. Part (a) repairs the factorisation of Exercise 18 in the cases where one factor
+    is $e$; parts (b) and (c) give witnesses.
+  related_uses:
+  - The factorisation into two reflections is the structure of the dihedral group [[grp.zoo.dn]]; Exercise
+    18 ([[x.grp.permutations.conjugacy.18]]) is the version that allows a factor to be $e$.

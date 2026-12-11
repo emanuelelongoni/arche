@@ -1,0 +1,39 @@
+id: x.grp.homs.correspondence.17.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  Strong induction on $n$. If $n = 0$, the chain $G_0 = \lbrace e \rbrace = G$ works. Let $n \ge 1$.
+
+  *A central subgroup of order $p$.* The centre $Z(G)$ is not trivial, so it has an element $y \ne e$. By Lagrange's theorem its order is $p^j$ with $j \ge 1$, and $z = y^{p^{j-1}}$ has order $p^j/\gcd(p^j, p^{j-1}) = p$ ([[grp.foundations.order-of-power]]). It lies in $Z(G)$, a subgroup. Let $P = \langle z \rangle$, of order $p$. Every element of $G$ commutes with $z$, so $g z^i g^{-1} = z^i$ for all $g$ and $i$, and $P$ is normal in $G$.
+
+  *Below.* $G/P$ has order $p^{n-1}$. By the induction hypothesis it has a chain $\lbrace P \rbrace = \mathcal{G}_0 < \mathcal{G}_1 < \cdots < \mathcal{G}_{n-1} = G/P$ of normal subgroups with $|\mathcal{G}_k| = p^k$.
+
+  *Lift.* By part 1 of [[grp.homs.correspondence]], $\mathcal{G}_k = H_k/P$ for a unique subgroup $H_k$ of $G$ containing $P$. By part 2, $P = H_0 < H_1 < \cdots < H_{n-1} = G$. By part 4, $|H_k| = p^k \cdot p = p^{k+1}$. By part 5, each $H_k$ is normal in $G$. Put $G_0 = \lbrace e \rbrace$ and $G_{k+1} = H_k$ for $0 \le k \le n-1$. Then $G_1 = P$ has order $p$, and the chain $\lbrace e \rbrace < P = G_1 < G_2 < \cdots < G_n = G$ has all the required properties.
+
+  *Where the centre was used.* To make $P$ normal: an arbitrary subgroup of order $p$ need not be normal (in $D_4$, of order $8$, the subgroup $\langle s \rangle$ is not), and it is the central one that the induction can divide by.
+source:
+  path: lessons/groups/homomorphisms/07-correspondence.md
+  first: 868
+  last: 893
+solves: x.grp.homs.correspondence.17
+techniques:
+- atom: tech.induct-on-the-order
+  citation: '[[tech.induct-on-the-order]], [[tech.lift-from-a-quotient]].'
+- atom: tech.lift-from-a-quotient
+  citation: '[[tech.induct-on-the-order]], [[tech.lift-from-a-quotient]].'
+references:
+- grp.abelian.converse-of-lagrange
+- grp.foundations.order-of-power
+- grp.homs.correspondence
+- grp.homs.eg-induct-through-a-normal-subgroup-of-prime-order
+- grp.pgroups.centre-nontrivial
+- tech.induct-on-the-order
+- tech.lift-from-a-quotient
+annotations:
+  technique_note:
+  - '[[tech.induct-on-the-order]], [[tech.lift-from-a-quotient]].'
+  related_uses:
+  - The same three moves prove [[grp.abelian.converse-of-lagrange]] ([[grp.homs.eg-induct-through-a-normal-subgroup-of-prime-order]]).
+    The fact that was allowed is [[grp.pgroups.centre-nontrivial]], and a chain of normal subgroups with
+    factors of order $p$ is a chief series of a $p$-group, met again in the cluster on series.

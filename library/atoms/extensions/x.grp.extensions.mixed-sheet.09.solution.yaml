@@ -1,0 +1,63 @@
+id: x.grp.extensions.mixed-sheet.09.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** (a) True. (b) True. (c) False. (d) True.
+
+  Every Sylow subgroup of $G$ has prime order, so it is cyclic: $G$ is a Z-group ([[grp.extensions.cyclic-numbers]], part 1).
+
+  (a) A Z-group is solvable ([[grp.extensions.z-group-is-solvable]]).
+
+  (b) The Sylow $2$-subgroups are cyclic and $2$ is the smallest prime dividing $210$, so $G$ has a normal $2$-complement $K$ ([[grp.extensions.cyclic-sylow-smallest-prime]]): a normal subgroup of order $105$, which is the set of all elements of odd order ([[grp.extensions.normal-p-complement]], item 2). So there is a subgroup of index $2$. If $M$ is any subgroup of index $2$, then $M$ contains every element of odd order ([[grp.cosets.index-two-contains-squares]], item 2), so $K \subseteq M$, and $|K| = |M| = 105$ gives $M = K$.
+
+  (c) Let $G = C_{10} \times G(7, 3, 2)$, of order $10 \cdot 21 = 210$. Its subgroup $C_5 \times G(7, 3, 2)$ has index $2$ and is not abelian, so it is not cyclic.
+
+  (d) The count of [[grp.sylow.counting]] does not decide this: the number of Sylow $7$-subgroups divides $30$ and is congruent to $1$ modulo $7$, which allows $1$ and $15$. Use the structure theorem [[grp.extensions.all-sylow-cyclic]] instead: $G = \langle a \rangle \langle b \rangle$ with $\langle a \rangle = G'$ of order $m$, $b$ of order $n$, $mn = 210$, $\gcd(m, n) = 1$ and $b a b^{-1} = a^r$. The prime $7$ divides exactly one of $m$ and $n$.
+
+  - If $7 \mid m$: the cyclic group $\langle a \rangle$ has exactly one subgroup $S$ of order $7$ ([[grp.foundations.subgroups-of-cyclic]]). For $g \in G$ the subgroup $g S g^{-1}$ lies in $g \langle a \rangle g^{-1} = \langle a \rangle$ and has order $7$, so it is $S$. So $S$ is a normal Sylow $7$-subgroup.
+  - If $7 \mid n$: then $m$ divides $30$. Put $c = b^{n/7}$, of order $7$. Conjugation by $c$ is an automorphism of $\langle a \rangle$ whose order divides $7$. The order of $\operatorname{Aut}(\langle a \rangle)$ is $\varphi(m)$ ([[grp.homs.aut-of-cyclic]]), and for $m \in \lbrace 1, 3, 5, 15 \rbrace$ (the odd divisors of $30$; $m$ is odd by part 3 of the theorem) $\varphi(m)$ is $1, 2, 4, 8$. So the order of that automorphism divides $7$ and a power of $2$: it is $1$, and $c$ commutes with $a$. It also commutes with $b$, being a power of $b$. So $c$ is central, and $\langle c \rangle$ is a normal Sylow $7$-subgroup.
+
+  *Remark.* The argument of (d) works for the largest prime $q$ dividing any square-free order: when $q$ divides $n$, the number $\varphi(m)$ is a product of numbers $p - 1$ with $p < q$ prime, so $q$ does not divide it. So in a group of square-free order the Sylow subgroup for the largest prime is normal.
+source:
+  path: lessons/groups/extensions/12-mixed-sheet.md
+  first: 418
+  last: 451
+solves: x.grp.extensions.mixed-sheet.09
+techniques:
+- atom: tech.act-on-normal-subgroup-by-automorphisms
+  citation: '[[tech.use-the-smallest-prime-divisor]] in (b); [[tech.act-on-normal-subgroup-by-automorphisms]]
+    in (d), where the order of $\operatorname{Aut}(\langle a \rangle)$ leaves no room for an element of
+    order $7$; [[tech.narrow-the-sylow-count]] is the method that fails in (d).'
+- atom: tech.narrow-the-sylow-count
+  citation: '[[tech.use-the-smallest-prime-divisor]] in (b); [[tech.act-on-normal-subgroup-by-automorphisms]]
+    in (d), where the order of $\operatorname{Aut}(\langle a \rangle)$ leaves no room for an element of
+    order $7$; [[tech.narrow-the-sylow-count]] is the method that fails in (d).'
+- atom: tech.use-the-smallest-prime-divisor
+  citation: '[[tech.use-the-smallest-prime-divisor]] in (b); [[tech.act-on-normal-subgroup-by-automorphisms]]
+    in (d), where the order of $\operatorname{Aut}(\langle a \rangle)$ leaves no room for an element of
+    order $7$; [[tech.narrow-the-sylow-count]] is the method that fails in (d).'
+references:
+- grp.cosets.index-two-contains-squares
+- grp.extensions.all-sylow-cyclic
+- grp.extensions.cyclic-numbers
+- grp.extensions.cyclic-sylow-smallest-prime
+- grp.extensions.eg-small-z-groups
+- grp.extensions.false-three-primes-solvable
+- grp.extensions.normal-p-complement
+- grp.extensions.z-group-is-solvable
+- grp.foundations.subgroups-of-cyclic
+- grp.homs.aut-of-cyclic
+- grp.sylow.counting
+- tech.act-on-normal-subgroup-by-automorphisms
+- tech.narrow-the-sylow-count
+- tech.use-the-smallest-prime-divisor
+- x.grp.extensions.mixed-sheet.06
+annotations:
+  technique_note:
+  - '[[tech.use-the-smallest-prime-divisor]] in (b); [[tech.act-on-normal-subgroup-by-automorphisms]]
+    in (d), where the order of $\operatorname{Aut}(\langle a \rangle)$ leaves no room for an element of
+    order $7$; [[tech.narrow-the-sylow-count]] is the method that fails in (d).'
+  related_uses:
+  - '[[grp.extensions.eg-small-z-groups]], which lists the groups of orders $30$ and $42$; [[x.grp.extensions.mixed-sheet.06]]
+    for (b); [[grp.extensions.false-three-primes-solvable]] for what (a) does not extend to.'

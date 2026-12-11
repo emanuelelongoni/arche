@@ -1,0 +1,40 @@
+id: grp.linear.pair-pgl2-f3-and-sl2-f3
+kind: comparison
+cluster: linear
+status: draft
+body: |-
+  **Two cases: $PGL_2(\mathbb{F}_3)$ and $SL_2(\mathbb{F}_3)$, two groups of order $24$ that act on the four points $\infty, 0, 1, 2$ of $P^1(\mathbb{F}_3)$.**
+
+  *Case 1.* $PGL_2(\mathbb{F}_3)$ has $4 \cdot 3 \cdot 2 = 24$ elements, and they are $24$ different permutations of the four points. There are only $4! = 24$ permutations of four points. So every permutation of $\infty, 0, 1, 2$ is a Möbius map. For instance
+
+  $$z \mapsto z + 1 \ \text{ is } (0\ 1\ 2), \qquad z \mapsto -z \ \text{ is } (1\ 2), \qquad z \mapsto 1/z \ \text{ is } (\infty\ 0), \qquad z \mapsto -1/z \ \text{ is } (\infty\ 0)(1\ 2).$$
+
+  *Case 2.* $SL_2(\mathbb{F}_3)$ has $3 \cdot (3^2 - 1) = 24$ elements, and it acts on the same four points. Suppose $A \in SL_2(\mathbb{F}_3)$ has $A^2 = I$. With $\tau$ the trace of $A$, the Cayley–Hamilton theorem gives $A^2 - \tau A + I = 0$, so $\tau A = 2I = -I$. Then $\tau \ne 0$, so $A = -\tau^{-1} I$ is a scalar matrix $aI$ with $a^2 = 1$: $A = I$ or $A = -I$. So $SL_2(\mathbb{F}_3)$ has exactly one element of order $2$, the matrix $-I$. The group of all permutations of four points has nine elements of order $2$: six transpositions and three products of two disjoint transpositions.
+
+  | | $PGL_2(\mathbb{F}_3)$ | $SL_2(\mathbb{F}_3)$ |
+  |---|---|---|
+  | order | $24$ | $24$ |
+  | acts on | the $4$ points of $P^1(\mathbb{F}_3)$ | the $4$ points of $P^1(\mathbb{F}_3)$ |
+  | elements acting as the identity | $1$ | $2$: $I$ and $-I$ |
+  | different permutations obtained | $24$ | $12$ |
+  | elements of order $2$ | $9$ | $1$ |
+
+  **Both groups have order $24$ and both act on four points. Which of them is $S_4$, and what in the table decides it?**
+
+  <details><summary>Answer</summary>
+
+  $PGL_2(\mathbb{F}_3)$ is isomorphic to $S_4$ and $SL_2(\mathbb{F}_3)$ is not.
+
+  The first is decided by two rows together: only the identity fixes every point, so the action is an injective homomorphism into the group of permutations of four points, and the orders agree, so it is onto. An injective homomorphism into $S_n$ together with a count is the tool for every isomorphism of this lesson; the work is in finding the set to act on.
+
+  The second is decided by the last row. An isomorphism carries elements of order $2$ to elements of order $2$, so two isomorphic groups have the same number of them, and $1 \ne 9$. The row above it does not decide anything: that this action of $SL_2(\mathbb{F}_3)$ has a kernel does not exclude that some other action is faithful. A non-isomorphism needs an invariant, a quantity that every isomorphism preserves ([[tech.distinguish-by-an-invariant]]).
+
+  Equal orders decided nothing in either case.
+
+  </details>
+source:
+  path: lessons/groups/linear/11-exceptional-isomorphisms.md
+  first: 170
+  last: 200
+references:
+- tech.distinguish-by-an-invariant

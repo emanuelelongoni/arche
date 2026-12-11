@@ -1,0 +1,39 @@
+id: grp.products.pair-klein-and-c2-c3
+kind: comparison
+cluster: products
+status: draft
+body: |-
+  **Two automorphism groups, written as arrays.**
+
+  *Case 1: $C_2 \times C_2$.* Write the group additively: its elements are the pairs $(x, y)$ with $x, y \in \lbrace 0, 1 \rbrace$, added modulo $2$. Put $e_1 = (1, 0)$ and $e_2 = (0, 1)$. Every element is $x e_1 + y e_2$, so a homomorphism $\varphi$ from the group to itself is fixed by $\varphi(e_1)$ and $\varphi(e_2)$: $\varphi(x, y) = x \varphi(e_1) + y \varphi(e_2)$. Conversely every choice of $\varphi(e_1)$ and $\varphi(e_2)$ gives a homomorphism by this formula, since the group is abelian and every element added to itself gives $0$. Record $\varphi$ as the array whose first column is $\varphi(e_1)$ and whose second column is $\varphi(e_2)$. The map $\varphi$ is bijective exactly when $\varphi(e_1)$ and $\varphi(e_2)$ are non-zero and different: then $\varphi(e_1)$, $\varphi(e_2)$ and $\varphi(e_1) + \varphi(e_2)$ are the three non-zero elements, so $\varphi$ is onto, and a map from a set of four elements onto itself is bijective; if instead one image is $0$ or the two are equal, the image has at most two elements. So there are $3 \times 2 = 6$ automorphisms, with arrays
+
+  $$\begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}, \quad \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}, \quad \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}, \quad \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix}, \quad \begin{pmatrix} 0 & 1 \\ 1 & 1 \end{pmatrix}, \quad \begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix} .$$
+
+  These are exactly the $2 \times 2$ matrices over $\mathbb{F}_2$ with determinant $1$. Only the first has both off-diagonal entries equal to $0$. The second exchanges the two factors $C_2 \times 0$ and $0 \times C_2$; the third fixes $e_1$ and sends $e_2$ to $(1, 1)$, so it carries the factor $0 \times C_2$ onto the diagonal subgroup. Five of the six automorphisms move at least one factor.
+
+  *Case 2: $C_2 \times C_3$.* Write the elements as pairs $(x, y)$ with $x$ modulo $2$ and $y$ modulo $3$. An automorphism preserves the order of every element. The only element of order $2$ is $(1, 0)$, and the elements of order $3$ are $(0, 1)$ and $(0, 2)$. So an automorphism $\varphi$ has $\varphi(1, 0) = (1, 0)$ and $\varphi(0, 1) \in \lbrace (0, 1), (0, 2) \rbrace$, and these two images fix $\varphi$ because $(1, 0)$ and $(0, 1)$ generate the group. Both choices give automorphisms: the identity and $(x, y) \mapsto (x, -y)$. Written as arrays in the same way, with the first column the image of $(1, 0)$ and the second the image of $(0, 1)$, they are
+
+  $$\begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}, \qquad \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix} ,$$
+
+  and both carry each factor onto itself.
+
+  **Prompt.** In both cases an automorphism was recorded as a $2 \times 2$ array. What kind of object is each entry of the array: from where to where does it go? Why could five automorphisms in Case 1 move a factor, and none in Case 2?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  Each entry is a homomorphism between factors. The entry in row $i$ and column $j$ records the $i$-th coordinate of the image of the $j$-th generator, which is the homomorphism "include the $j$-th factor, apply $\varphi$, project to the $i$-th factor". So the diagonal entries go from a factor to itself and the two other entries go from one factor to the other.
+
+  In Case 1 every entry is a homomorphism $C_2 \to C_2$, of which there are two, and the arrays that give automorphisms are the invertible matrices over $\mathbb{F}_2$. In Case 2 the off-diagonal entries are homomorphisms $C_3 \to C_2$ and $C_2 \to C_3$, and each of these is trivial, since the image of an element has order dividing both $2$ and $3$ ([[grp.homs.homs-between-cyclic]]). So every array is diagonal, every automorphism keeps both factors, and the automorphism group is $\operatorname{Aut}(C_2) \times \operatorname{Aut}(C_3) \cong C_2$.
+
+  The general statements are [[grp.products.endomorphisms-as-matrices]] (every homomorphism between products of abelian groups is such an array) and [[grp.products.aut-of-product-factorwise]] (the automorphisms keeping both factors are the pairs of automorphisms of the factors).
+
+  </details>
+source:
+  path: lessons/groups/products/04-homs-and-automorphisms-of-products.md
+  first: 150
+  last: 177
+references:
+- grp.homs.homs-between-cyclic
+- grp.products.aut-of-product-factorwise
+- grp.products.endomorphisms-as-matrices

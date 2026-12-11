@@ -1,0 +1,32 @@
+id: x.grp.linear.psl-simple.14.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  (a) **True.** $\mathbb{Q}$ is infinite, so by statement 2 of [[grp.linear.infinite-simple-linear-groups]], $SL_n(\mathbb{Q})$ is simple exactly when $1$ is the only rational number $a$ with $a^n = 1$. A rational $a$ with $a^n = 1$ has absolute value $1$, so $a = \pm 1$, and $(-1)^n = 1$ exactly when $n$ is even.
+
+  (b) **False.** Let $F = \mathbb{F}_2(x)$, the field of rational functions in one variable over $\mathbb{F}_2$. It is infinite ($1, x, x^2, \dots$ are distinct) and $1 + 1 = 0$ in it. If $a^2 = 1$ in $F$ then $(a - 1)^2 = a^2 - 2a + 1 = 0$, so $a = 1$. So the centre of $SL_2(F)$ is trivial and $SL_2(F)$ is simple, by the same theorem. The statement is true for fields in which $-1 \ne 1$, where $-I$ generates a normal subgroup of order $2$.
+
+  (c) **True.** $(2, F)$ is not exceptional, so by statement 1 of [[grp.linear.normal-subgroups-of-sl-and-gl]] such a subgroup lies in the centre $\lbrace aI : a^2 = 1 \rbrace = \lbrace I, -I \rbrace$.
+source:
+  path: lessons/groups/linear/10-psl-simple.md
+  first: 973
+  last: 995
+solves: x.grp.linear.psl-simple.14
+techniques:
+- atom: tech.test-against-infinite-groups
+  citation: '[[tech.test-against-infinite-groups]] for (b): the statement is tested on an infinite field
+    of characteristic $2$ and fails there.'
+references:
+- grp.linear.eg-real-and-complex-projective-groups
+- grp.linear.false-sl-simple
+- grp.linear.infinite-simple-linear-groups
+- grp.linear.normal-subgroups-of-sl-and-gl
+- tech.test-against-infinite-groups
+annotations:
+  technique_note:
+  - '[[tech.test-against-infinite-groups]] for (b): the statement is tested on an infinite field of characteristic
+    $2$ and fails there.'
+  related_uses:
+  - '[[grp.linear.infinite-simple-linear-groups]]; [[grp.linear.eg-real-and-complex-projective-groups]];
+    [[grp.linear.false-sl-simple]] is the finite version of (b).'

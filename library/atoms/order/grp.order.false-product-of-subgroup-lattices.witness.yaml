@@ -1,0 +1,15 @@
+id: grp.order.false-product-of-subgroup-lattices.witness
+kind: witness
+cluster: order
+status: draft
+body: |-
+  $C_2 \times C_2$, with $C_2 = \lbrace e, a \rbrace$. It has five subgroups: the trivial one, $C_2 \times \lbrace e \rbrace$, $\lbrace e \rbrace \times C_2$, the diagonal $\Delta = \lbrace (e, e), (a, a) \rbrace$, and the whole group. The products $A \times B$ number $2 \cdot 2 = 4$; the diagonal is the one missed, since its two projections are both $C_2$, so the only product it could be is $C_2 \times C_2$, which has four elements. So $\operatorname{Sub}(C_2 \times C_2)$ has five elements and $\operatorname{Sub}(C_2) \times \operatorname{Sub}(C_2)$ has four; they are not even isomorphic as posets. Another: $S_3 \times C_2$ has $16$ subgroups, of which $6 \cdot 2 = 12$ are products (Exercise 4).
+
+  *Where the argument fails.* Proof A of the theorem needs an integer $u$ with $u \equiv 1 \pmod{|G|}$ and $u \equiv 0 \pmod{|H|}$; for $|G| = |H| = 2$ none exists, and $(a, a)^u$ is $(a, a)$ or $(e, e)$, never $(a, e)$. In Proof B the common quotient $C_2$ of the two factors gives the diagonal. This is [[tech.drop-a-hypothesis]] applied to coprimality.
+source:
+  path: lessons/groups/order/11-subgroup-lattice.md
+  first: 527
+  last: 535
+refutes: grp.order.false-product-of-subgroup-lattices
+references:
+- tech.drop-a-hypothesis

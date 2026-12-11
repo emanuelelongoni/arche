@@ -1,0 +1,18 @@
+id: grp.classification.order-6.proof-coset-action.comparison
+kind: comparison
+cluster: classification
+status: draft
+body: |-
+  **Comparing the two proofs for order 6.** They rest on different ideas. Proof A builds the group from the inside: it finds a normal cyclic subgroup, derives the relations of an outside element, and reads off the whole multiplication rule, so it shows *why* the non-abelian group is the symmetry group of a triangle (a rotation $a$ and a reflection $b$ that inverts it). Proof B identifies the group without writing a relation: it works from the outside, by a faithful action on three points and a comparison of orders, and it shows *where* the group lives: on the three cosets of a subgroup of order $2$, which for $S_3$ are the three points it permutes. Only after the group is known to be $S_3$ does step 4 read the relations off $S_3$ and carry them back. Proof A needs the dichotomy, with its normal subgroup of index $2$. Proof B needs no normal subgroup given in advance: besides Lagrange's theorem (in steps 2 and 3) and the rule for commuting elements of coprime orders (in the abelian case, step 2), it uses only that a group of even order has an involution, that the kernel of the coset action is a normal subgroup lying in the subgroup (step 3), and, in step 4, two facts about $S_3$: it has only one subgroup of order $3$, and every transposition inverts both $3$-cycles.
+
+  The two generalise in different directions. Proof A is the proof for every order $2p$ with $p$ an odd prime: there $t^2 \equiv 1 \pmod p$ again leaves only $t = \pm 1$. Proof B does not carry over in that way, since a subgroup of order $2$ in a group of order $2p$ has index $p$, and $S_p$ is far larger than $2p$ once $p > 3$; but its move (find a subgroup of small index and let the group act on its cosets) is the one used to show that groups of many orders are not simple.
+
+  The two proofs for order 4 also rest on different ideas: Proof A uses the dichotomy and the fact that a group in which every square is $e$ is abelian; Proof B uses only the cancellation laws, and associativity in Case 1 to read products of $a$ with itself as powers. A related fact about tables, which the script checks by search and Proof B does not prove: on four symbols with a fixed identity $e$ there are exactly four squares in which every row and column contains each symbol once and the row and column of $e$ are the identity, and all four are group tables (they are the four tables of Exercise 14(a)). Up to renaming the symbols other than $e$, they are two tables, those of $C_4$ and $V_4$. At side $4$, then, associativity is not an extra condition.
+source:
+  path: lessons/groups/classification/02-orders-up-to-7.md
+  first: 251
+  last: 284
+source_proof_group:
+- grp.classification.order-6.proof-largest-order
+- grp.classification.order-6.proof-coset-action
+references: []

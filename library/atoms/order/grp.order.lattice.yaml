@@ -1,0 +1,28 @@
+id: grp.order.lattice
+kind: statement
+cluster: order
+status: draft
+body: |-
+  **Definition and theorem (lattice, as an order and as an algebra).**
+
+  *As an order.* A *lattice* is a poset $L$ in which every two elements $x, y$ have an infimum $x \wedge y$ (their *meet*) and a supremum $x \vee y$ (their *join*). The set may be empty.
+
+  *As an algebra.* A *lattice* is a set $L$ with two binary operations $\wedge$ and $\vee$ such that for all $x, y, z \in L$:
+
+  - (L1) commutativity: $x \wedge y = y \wedge x$ and $x \vee y = y \vee x$;
+  - (L2) associativity: $(x \wedge y) \wedge z = x \wedge (y \wedge z)$ and $(x \vee y) \vee z = x \vee (y \vee z)$;
+  - (L3) absorption: $x \wedge (x \vee y) = x$ and $x \vee (x \wedge y) = x$.
+
+  **Theorem.**
+
+  1. If $(L, \le)$ is a lattice as an order, its meet and join satisfy (L1), (L2) and (L3), and for all $x, y$: $x \le y \iff x \wedge y = x \iff x \vee y = y$.
+  2. If $(L, \wedge, \vee)$ is a lattice as an algebra, then $x \wedge x = x$ and $x \vee x = x$ for all $x$ (idempotence), and $x \wedge y = x \iff x \vee y = y$. The relation defined by $x \le y \iff x \wedge y = x$ is a partial order on $L$, and in it $x \wedge y$ is the infimum and $x \vee y$ the supremum of $\lbrace x, y \rbrace$. So $(L, \le)$ is a lattice as an order.
+  3. The two passages are inverse to each other. Starting from a lattice order, passing to its meet and join, and then to the order defined by statement 2, gives the order started from. Starting from two operations satisfying (L1) to (L3), passing to the order of statement 2, and then to its meet and join, gives the operations started from.
+
+  If $L$ is a lattice, so is its dual $L^{\mathrm{op}}$ ([[grp.order.poset]]), with the same elements: an infimum in $L^{\mathrm{op}}$ is a supremum in $L$, so meet and join exchange places. Each statement about lattices therefore has a dual, obtained by exchanging $\le$ with $\ge$ and $\wedge$ with $\vee$, which holds as well.
+source:
+  path: lessons/groups/order/09-lattice.md
+  first: 142
+  last: 160
+references:
+- grp.order.poset

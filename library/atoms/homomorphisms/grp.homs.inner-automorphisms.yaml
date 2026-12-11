@@ -1,0 +1,36 @@
+id: grp.homs.inner-automorphisms
+kind: statement
+cluster: homomorphisms
+status: draft
+body: |-
+  **Theorem (the inner automorphism group).**
+
+  1. $\operatorname{Inn}(G)$ is a subgroup of $\operatorname{Aut}(G)$.
+  2. For every $f \in \operatorname{Aut}(G)$ and every $a \in G$,
+  $$f \, c_a \, f^{-1} = c_{f(a)} .$$
+  So $f \operatorname{Inn}(G) f^{-1} = \operatorname{Inn}(G)$ for every automorphism $f$: $\operatorname{Inn}(G)$ is a normal subgroup of $\operatorname{Aut}(G)$.
+  3. The rule $g Z(G) \mapsto c_g$ is a well-defined isomorphism
+  $$G / Z(G) \;\xrightarrow{\ \cong\ }\; \operatorname{Inn}(G) .$$
+  In particular, if $G$ is finite then $|\operatorname{Inn}(G)| = |G| / |Z(G)|$; and $\operatorname{Inn}(G) \cong G$ when $Z(G)$ is trivial.
+source:
+  path: lessons/groups/homomorphisms/09-automorphisms.md
+  first: 156
+  last: 166
+references: []
+relations:
+- relation: uses
+  target: grp.cosets.conjugation-preserves-structure
+  reason: The theorem shows that each map x ↦ g x g^{-1} is an automorphism and that conjugating by g
+    and then by h is conjugating by hg, so g ↦ (x ↦ g x g^{-1}) is a homomorphism from G to Aut(G).
+- relation: illuminates
+  target: grp.cosets.quotient-by-centre-cyclic
+  reason: g Z(G) -> (x -> g x g^{-1}) identifies G/Z(G) with the group of inner automorphisms, so the
+    theorem says that a group whose inner automorphisms form a cyclic group is abelian (Exercise 9).
+- relation: uses
+  target: grp.homs.first-isomorphism
+  reason: Sending g to conjugation by g is a homomorphism from G to Aut(G) with kernel Z(G) and image
+    Inn(G).
+- relation: uses
+  target: grp.homs.first-isomorphism
+  reason: Proof A applies the first isomorphism theorem to the homomorphism g -> c_g from G onto Inn(G),
+    whose kernel is Z(G).

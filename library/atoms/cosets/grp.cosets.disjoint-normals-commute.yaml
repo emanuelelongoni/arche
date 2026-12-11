@@ -1,0 +1,23 @@
+id: grp.cosets.disjoint-normals-commute
+kind: statement
+cluster: cosets
+status: draft
+body: |-
+  **Theorem (normal subgroups that meet only in the identity commute).** Let $N, M \trianglelefteq G$.
+
+  1. For all $n \in N$ and $m \in M$, the element $n m n^{-1} m^{-1}$ lies in $N \cap M$.
+  2. If $N \cap M = \lbrace e \rbrace$, then $nm = mn$ for all $n \in N$ and $m \in M$.
+  3. In particular, if $N$ and $M$ are finite of coprime orders, they commute elementwise.
+
+  Both subgroups must be normal: [[grp.cosets.false-disjoint-subgroups-commute]] has one normal and one not. No finiteness is assumed in parts 1 and 2.
+source:
+  path: lessons/groups/cosets/09-normal-calculus.md
+  first: 224
+  last: 232
+references:
+- grp.cosets.false-disjoint-subgroups-commute
+relations:
+- relation: illuminates
+  target: grp.series.minimal-normal-subgroups-commute
+  reason: Two different minimal normal subgroups meet only in the identity, so they commute elementwise
+    by this theorem; Exercise 19 proves it.

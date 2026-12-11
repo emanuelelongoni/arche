@@ -1,0 +1,79 @@
+id: grp.solvable.supersolvable-sylow-tower.proof-induct-from-the-largest-prime
+kind: proof
+cluster: solvable
+status: draft
+body: |-
+  **Proof B of the tower theorem: the largest prime first, by induction through a minimal normal subgroup.**
+
+  *Idea.* Take a minimal normal subgroup $N$, of prime order $r$, and get a normal Sylow $p_1$-subgroup of $G/N$ by induction. If $r < p_1$, a Sylow $p_1$-subgroup acts on $N$ through a group of order $r - 1$, which is too small for a $p_1$-group to act on by any automorphism other than the identity; so it centralises $N$ and is normal. Then the whole tower follows by induction on the quotient.
+
+  *Step 1: the Sylow $p_1$-subgroup is normal.* Write $p = p_1$ and $a = a_1$. We prove, by induction on $|G|$, that every non-trivial finite supersolvable group has a normal Sylow subgroup for the largest prime dividing its order. Let $N$ be a minimal normal subgroup of $G$; it has prime order $r$ ([[grp.solvable.supersolvable-chief-factors]]), and $r \le p$.
+
+  If $p$ does not divide $|G/N|$, then $p$ divides $|N| = r$, so $r = p$ and $a = 1$, and $N$ is a normal Sylow $p$-subgroup.
+
+  Otherwise $p$ divides $|G/N|$ and is the largest prime dividing it. $G/N$ is supersolvable ([[grp.solvable.supersolvable-closure]]) and smaller than $G$, so by induction it has a normal Sylow $p$-subgroup, of the form $P_1/N$ with $P_1$ normal in $G$ ([[grp.homs.correspondence]]). If $r = p$, then $|P_1| = p \cdot p^{a-1} = p^a$, and $P_1$ is a normal Sylow $p$-subgroup of $G$. If $r \ne p$, then $r < p$ and $|P_1| = r p^a$. Let $S$ be a Sylow $p$-subgroup of $P_1$ ([[grp.sylow.existence]]), of order $p^a$. Then $S \cap N = 1$ by Lagrange's theorem, so $|NS| = r p^a$ ([[grp.cosets.product-formula]]) and $P_1 = NS$. The group $S$ acts on $N$ by conjugation, since $N$ is normal: this is a homomorphism from $S$ to $\operatorname{Aut}(N)$, which has order $r - 1$ ([[grp.homs.aut-of-cyclic]]). The order of its image divides $|S| = p^a$ and $r - 1$. Now $0 < r - 1 < p$, so $p$ does not divide $r - 1$, and the image is trivial: every element of $S$ commutes with every element of $N$. Then every element $ns$ of $P_1 = NS$ normalises $S$, since $(ns) S (ns)^{-1} = n S n^{-1} = S$. So $S$ is a normal Sylow $p$-subgroup of $P_1$, hence the only subgroup of $P_1$ of order $p^a$ ([[grp.sylow.normal-iff-unique]]). Every automorphism of $P_1$ maps $S$ to a subgroup of order $p^a$, so to $S$; that is, $S$ is characteristic in $P_1$, and since $P_1$ is normal in $G$, $S$ is normal in $G$ ([[grp.homs.characteristic-subgroup]]). It is a Sylow $p$-subgroup of $G$.
+
+  *Step 2: the tower.* By induction on $|G|$ we prove statement 1. If $G = 1$ there is nothing to prove. Otherwise let $P$ be the normal Sylow $p_1$-subgroup from Step 1. The group $G/P$ is supersolvable, of order $p_2^{a_2} \cdots p_k^{a_k}$, so by induction it has a chief series with factor orders not increasing from the bottom up, made of primes among $p_2, \dots, p_k$. Its terms are $Y/P$ with $Y$ normal in $G$, and the chain of the $Y$ runs from $G$ down to $P$ with the same factor orders. Below $P$, take a chief series of $G$ through $P$ ([[grp.series.chief-series-exists]]); its terms below $P$ form a chain of normal subgroups of $G$ from $P$ to $1$ whose factors have prime order dividing $|P| = p_1^{a_1}$, so order $p_1$. Joined, the two chains form a normal series of $G$ with factors of prime order, hence a chief series; from the bottom up its factor orders are $a_1$ copies of $p_1$ followed by the non-increasing orders above $P$, all at most $p_2 < p_1$. That is statement 1, and statements 2 and 3 follow from it as in Proof A. $\blacksquare$
+
+
+  *Comparing the two proofs.* Proof A is local: it never looks beyond a section of order $pq$, and the fact it needs, that a group of order $pq$ with $p < q$ has a normal subgroup of order $q$, is a fact about the smallest prime. Proof B is global: it finds the Sylow subgroup for the largest prime directly, and the fact it needs is that a $p$-group can act on a group of prime order $r < p$ only as the identity, because $p$ does not divide $r - 1$. That is the same arithmetic seen from the other side. Proof A gives more along the way: any chief series can be sorted by exchanges of neighbours, so for instance a normal subgroup of $G$ that is a term of some chief series can be kept while the factors above and below it are sorted separately. Proof B shows where supersolvability is spent: on $N$ having prime order. For $A_4$ the same step fails because $N = V_4$ has $\operatorname{Aut}(V_4)$ of order $6$, divisible by $3$ ([[grp.solvable.false-largest-prime-sylow-normal-in-solvable-group]]).
+source:
+  path: lessons/groups/solvable/09-supersolvable-groups.md
+  first: 370
+  last: 387
+cited_uses:
+- atom: grp.cosets.product-formula
+  citation: '[[grp.solvable.supersolvable-chief-factors]], [[grp.solvable.supersolvable-closure]], [[grp.homs.correspondence]],
+    [[grp.sylow.existence]], [[grp.cosets.product-formula]], [[grp.homs.aut-of-cyclic]], [[grp.sylow.normal-iff-unique]],
+    [[grp.homs.characteristic-subgroup]], [[grp.series.chief-series-exists]].'
+- atom: grp.homs.aut-of-cyclic
+  citation: '[[grp.solvable.supersolvable-chief-factors]], [[grp.solvable.supersolvable-closure]], [[grp.homs.correspondence]],
+    [[grp.sylow.existence]], [[grp.cosets.product-formula]], [[grp.homs.aut-of-cyclic]], [[grp.sylow.normal-iff-unique]],
+    [[grp.homs.characteristic-subgroup]], [[grp.series.chief-series-exists]].'
+- atom: grp.homs.characteristic-subgroup
+  citation: '[[grp.solvable.supersolvable-chief-factors]], [[grp.solvable.supersolvable-closure]], [[grp.homs.correspondence]],
+    [[grp.sylow.existence]], [[grp.cosets.product-formula]], [[grp.homs.aut-of-cyclic]], [[grp.sylow.normal-iff-unique]],
+    [[grp.homs.characteristic-subgroup]], [[grp.series.chief-series-exists]].'
+- atom: grp.homs.correspondence
+  citation: '[[grp.solvable.supersolvable-chief-factors]], [[grp.solvable.supersolvable-closure]], [[grp.homs.correspondence]],
+    [[grp.sylow.existence]], [[grp.cosets.product-formula]], [[grp.homs.aut-of-cyclic]], [[grp.sylow.normal-iff-unique]],
+    [[grp.homs.characteristic-subgroup]], [[grp.series.chief-series-exists]].'
+- atom: grp.series.chief-series-exists
+  citation: '[[grp.solvable.supersolvable-chief-factors]], [[grp.solvable.supersolvable-closure]], [[grp.homs.correspondence]],
+    [[grp.sylow.existence]], [[grp.cosets.product-formula]], [[grp.homs.aut-of-cyclic]], [[grp.sylow.normal-iff-unique]],
+    [[grp.homs.characteristic-subgroup]], [[grp.series.chief-series-exists]].'
+- atom: grp.solvable.supersolvable-chief-factors
+  citation: '[[grp.solvable.supersolvable-chief-factors]], [[grp.solvable.supersolvable-closure]], [[grp.homs.correspondence]],
+    [[grp.sylow.existence]], [[grp.cosets.product-formula]], [[grp.homs.aut-of-cyclic]], [[grp.sylow.normal-iff-unique]],
+    [[grp.homs.characteristic-subgroup]], [[grp.series.chief-series-exists]].'
+- atom: grp.solvable.supersolvable-closure
+  citation: '[[grp.solvable.supersolvable-chief-factors]], [[grp.solvable.supersolvable-closure]], [[grp.homs.correspondence]],
+    [[grp.sylow.existence]], [[grp.cosets.product-formula]], [[grp.homs.aut-of-cyclic]], [[grp.sylow.normal-iff-unique]],
+    [[grp.homs.characteristic-subgroup]], [[grp.series.chief-series-exists]].'
+- atom: grp.sylow.existence
+  citation: '[[grp.solvable.supersolvable-chief-factors]], [[grp.solvable.supersolvable-closure]], [[grp.homs.correspondence]],
+    [[grp.sylow.existence]], [[grp.cosets.product-formula]], [[grp.homs.aut-of-cyclic]], [[grp.sylow.normal-iff-unique]],
+    [[grp.homs.characteristic-subgroup]], [[grp.series.chief-series-exists]].'
+- atom: grp.sylow.normal-iff-unique
+  citation: '[[grp.solvable.supersolvable-chief-factors]], [[grp.solvable.supersolvable-closure]], [[grp.homs.correspondence]],
+    [[grp.sylow.existence]], [[grp.cosets.product-formula]], [[grp.homs.aut-of-cyclic]], [[grp.sylow.normal-iff-unique]],
+    [[grp.homs.characteristic-subgroup]], [[grp.series.chief-series-exists]].'
+legacy_target: grp.solvable.supersolvable-sylow-tower
+references:
+- grp.cosets.product-formula
+- grp.homs.aut-of-cyclic
+- grp.homs.characteristic-subgroup
+- grp.homs.correspondence
+- grp.series.chief-series-exists
+- grp.solvable.false-largest-prime-sylow-normal-in-solvable-group
+- grp.solvable.supersolvable-chief-factors
+- grp.solvable.supersolvable-closure
+- grp.sylow.existence
+- grp.sylow.normal-iff-unique
+annotations:
+  uses_note:
+  - '[[grp.solvable.supersolvable-chief-factors]], [[grp.solvable.supersolvable-closure]], [[grp.homs.correspondence]],
+    [[grp.sylow.existence]], [[grp.cosets.product-formula]], [[grp.homs.aut-of-cyclic]], [[grp.sylow.normal-iff-unique]],
+    [[grp.homs.characteristic-subgroup]], [[grp.series.chief-series-exists]].'
+  packaging:
+  - 'Two inductions on $|G|$: one for the normal Sylow subgroup, one for the tower.'

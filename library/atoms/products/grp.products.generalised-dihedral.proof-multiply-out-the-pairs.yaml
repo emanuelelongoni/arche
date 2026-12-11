@@ -1,0 +1,58 @@
+id: grp.products.generalised-dihedral.proof-multiply-out-the-pairs
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof of the theorem on generalised dihedral groups.**
+
+  *Idea.* Parts 1 and 4 are computations with the product rule for pairs. Parts 2 and 3 are the general criteria for a semidirect product to be abelian and for an element to be central, read for the inversion action.
+
+  *Part 1.* By the product rule, $(a, s)(a, s) = (a a^{-1}, s^2) = (e, e)$, and $(a, s)$ is not the identity. So $(a, s)$ has order $2$ and is its own inverse. For $b \in A$,
+
+  $$(a, s)(b, e)(a, s)^{-1} = (a b^{-1}, s)(a, s) = (a b^{-1} a^{-1}, e) = (b^{-1}, e),$$
+
+  where the last step uses that $A$ is abelian.
+
+  *Part 2.* A semidirect product $N \rtimes_\varphi H$ is abelian exactly when $N$ and $H$ are abelian and the action is trivial ([[grp.products.semidirect-abelian-iff]]). Here $A$ and $C_2$ are abelian, and the action is trivial exactly when $\iota$ is the identity map, that is, $a^{-1} = a$, or $a^2 = e$, for every $a$. With the trivial action the product rule is that of $A \times C_2$ ([[grp.products.semidirect-direct-iff-trivial-action]]).
+
+  *Part 3.* By the theorem on the centre ([[grp.products.semidirect-centre]]), with $N = A$ abelian, $(a, h)$ is central exactly when $h$ is central in $C_2$, which always holds; $\varphi_k(a) = a$ for every $k \in C_2$, which says $a^{-1} = a$; and $\varphi_h = \mathrm{id}_A$. Suppose some element of $A$ is not its own inverse. Then $\varphi_s = \iota$ is not the identity, so the third condition forces $h = e$, and the central elements are the $(a, e)$ with $a^2 = e$.
+
+  *Part 4.* Let $a, b \in A$. Conjugating $(a, s)$ by an element of $A$:
+
+  $$(b, e)(a, s)(b, e)^{-1} = (ba, s)(b^{-1}, e) = (b a b, s) = (a b^2, s) .$$
+
+  Conjugating by an element outside $A$, which is its own inverse by part 1:
+
+  $$(b, s)(a, s)(b, s) = (b a^{-1}, e)(b, s) = (b a^{-1} b, s) = \bigl(a\, (a^{-1} b)^2, s\bigr) .$$
+
+  Both results are $(ac, s)$ with $c \in A^2$, and the first formula reaches every such element. So the class of $(a, s)$ is $\lbrace (ac, s) : c \in A^2 \rbrace$. The map $c \mapsto (ac, s)$ is a bijection from $A^2$ to this class, so the class has $|A^2|$ elements, and two elements $(a, s)$, $(a', s)$ are in the same class exactly when $a' \in a A^2$. So the classes outside $A$ correspond to the cosets of $A^2$ in $A$, and there are $[A : A^2]$ of them. $\blacksquare$
+source:
+  path: lessons/groups/products/10-semidirect-families.md
+  first: 380
+  last: 407
+cited_uses:
+- atom: grp.products.semidirect-abelian-iff
+  citation: '[[grp.products.semidirect-product]], [[grp.products.semidirect-abelian-iff]], [[grp.products.semidirect-direct-iff-trivial-action]],
+    [[grp.products.semidirect-centre]].'
+- atom: grp.products.semidirect-centre
+  citation: '[[grp.products.semidirect-product]], [[grp.products.semidirect-abelian-iff]], [[grp.products.semidirect-direct-iff-trivial-action]],
+    [[grp.products.semidirect-centre]].'
+- atom: grp.products.semidirect-direct-iff-trivial-action
+  citation: '[[grp.products.semidirect-product]], [[grp.products.semidirect-abelian-iff]], [[grp.products.semidirect-direct-iff-trivial-action]],
+    [[grp.products.semidirect-centre]].'
+- atom: grp.products.semidirect-product
+  citation: '[[grp.products.semidirect-product]], [[grp.products.semidirect-abelian-iff]], [[grp.products.semidirect-direct-iff-trivial-action]],
+    [[grp.products.semidirect-centre]].'
+legacy_target: grp.products.generalised-dihedral
+references:
+- grp.products.semidirect-abelian-iff
+- grp.products.semidirect-centre
+- grp.products.semidirect-direct-iff-trivial-action
+- grp.products.semidirect-product
+annotations:
+  uses_note:
+  - '[[grp.products.semidirect-product]], [[grp.products.semidirect-abelian-iff]], [[grp.products.semidirect-direct-iff-trivial-action]],
+    [[grp.products.semidirect-centre]].'
+  packaging:
+  - 'Direct. One proof is given: each part is a computation, and no second idea was found that is more
+    than the same computation rearranged.'

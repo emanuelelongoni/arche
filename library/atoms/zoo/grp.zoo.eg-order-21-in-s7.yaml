@@ -1,0 +1,25 @@
+id: grp.zoo.eg-order-21-in-s7
+kind: example
+cluster: zoo
+status: draft
+body: |-
+  **Example (the relation $ba = a^2 b$ in $S_7$, and the order in which to read it).** In the symmetric group on $\lbrace 0, 1, \dots, 6 \rbrace$ take
+
+  $$a = (0\,1\,2\,3\,4\,5\,6), \qquad b = (1\,2\,4)(5\,3\,6) .$$
+
+  The cycle $(5\,3\,6)$ is the cycle $(3\,6\,5)$ written from another starting point, so $b$ is the permutation of [[grp.zoo.c7-c3]]: $a(x) = x + 1$ and $b(x) = 2x$ modulo $7$.
+
+  *Products right to left, the convention of this library.* $ba$ means "first $a$, then $b$". Follow each point: $0 \mapsto 1 \mapsto 2$, $2 \mapsto 3 \mapsto 6$, $6 \mapsto 0 \mapsto 0$; $1 \mapsto 2 \mapsto 4$, $4 \mapsto 5 \mapsto 3$, $3 \mapsto 4 \mapsto 1$; $5 \mapsto 6 \mapsto 5$. So
+
+  $$ba = (0\,2\,6)(1\,4\,3), \quad \text{with } 5 \text{ fixed}.$$
+
+  As a map, $ba(x) = b(x + 1) = 2x + 2$. Now $a^2 b$ means "first $b$, then $a$ twice": $a^2 b(x) = 2x + 2$, the same map. So $ba = a^2 b = (0\,2\,6)(1\,4\,3)$, and equivalently $b a b^{-1} = a^2$. The product has order $3$ and fixes exactly one point, $5$, as part 5 of [[grp.zoo.affine-group-of-fp]] predicts: $f_{2,2}$ fixes $2(1 - 2)^{-1} = -2 = 5$.
+
+  *Products left to right, the convention of many books and computer systems.* There $ba$ means "first $b$, then $a$", the map $x \mapsto 2x + 1 = (0\,1\,3)(2\,5\,4)$ with $6$ fixed, and $a^2 b$ means "first $a$ twice, then $b$", the map $x \mapsto 2(x + 2) = 2x + 4 = (0\,4\,5)(1\,6\,2)$ with $3$ fixed. These differ, so read left to right "$ba = a^2 b$" is false. The relation that holds is $ab = ba^2$, and both sides are again the permutation $(0\,2\,6)(1\,4\,3)$, the map "first $a$, then $b$". The permutations are the same in both conventions; only the names of the products change, and each relation is reversed letter by letter. In the same way $bab^{-1} = a^2$ read right to left says what $b^{-1}ab = a^2$ says read left to right.
+source:
+  path: lessons/groups/zoo/12-small-nonabelian-semidirect-products.md
+  first: 443
+  last: 457
+references:
+- grp.zoo.affine-group-of-fp
+- grp.zoo.c7-c3

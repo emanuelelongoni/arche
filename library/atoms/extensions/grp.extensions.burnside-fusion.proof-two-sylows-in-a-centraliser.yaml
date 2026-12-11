@@ -1,0 +1,51 @@
+id: grp.extensions.burnside-fusion.proof-two-sylows-in-a-centraliser
+kind: proof
+cluster: extensions
+status: draft
+body: |-
+  **Proof of the fusion lemma: two Sylow subgroups in one centraliser.**
+
+  *Idea.* Both $P$ and $gPg^{-1}$ centralise $y$, so both are Sylow subgroups of the centraliser $C_G(y)$. Conjugating one to the other inside $C_G(y)$ corrects $g$ by an element that does not move $y$.
+
+  Let $C = C_G(y) = \lbrace c \in G : cy = yc \rbrace$, a subgroup of $G$ ([[grp.cosets.centraliser]]).
+
+  *$P \le C$.* $P$ is abelian and $y \in P$, so every element of $P$ commutes with $y$.
+
+  *$gPg^{-1} \le C$.* Let $w \in P$. Since $P$ is abelian, $w$ commutes with $x$, so
+
+  $$(gwg^{-1})\,y = (gwg^{-1})(gxg^{-1}) = g\,wx\,g^{-1} = g\,xw\,g^{-1} = (gxg^{-1})(gwg^{-1}) = y\,(gwg^{-1}) .$$
+
+  *Both are Sylow $p$-subgroups of $C$.* Both have order $p^a$, the largest power of $p$ dividing $|G|$. Since $|C|$ divides $|G|$, no larger power of $p$ divides $|C|$, and $p^a$ divides $|C|$ by Lagrange's theorem because $P \le C$. So $P$ and $gPg^{-1}$ are subgroups of $C$ of order the full power of $p$ in $|C|$, that is, Sylow $p$-subgroups of $C$ ([[grp.sylow.sylow-theorems]]).
+
+  *Correct $g$ inside $C$.* By the conjugacy of Sylow subgroups in the group $C$ ([[grp.sylow.conjugacy]]), there is $c \in C$ with $c\,(gPg^{-1})\,c^{-1} = P$. Put $u = cg$. Then $uPu^{-1} = P$, so $u \in N_G(P)$, and
+
+  $$u x u^{-1} = c\,(g x g^{-1})\,c^{-1} = c\, y\, c^{-1} = y ,$$
+
+  because $c$ commutes with $y$. $\blacksquare$
+source:
+  path: lessons/groups/extensions/08-burnside-normal-complement.md
+  first: 217
+  last: 241
+cited_uses:
+- atom: grp.cosets.centraliser
+  citation: '[[grp.cosets.centraliser]], [[grp.cosets.lagrange]], [[grp.sylow.sylow-theorems]], [[grp.sylow.conjugacy]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.cosets.centraliser]], [[grp.cosets.lagrange]], [[grp.sylow.sylow-theorems]], [[grp.sylow.conjugacy]].'
+- atom: grp.sylow.conjugacy
+  citation: '[[grp.cosets.centraliser]], [[grp.cosets.lagrange]], [[grp.sylow.sylow-theorems]], [[grp.sylow.conjugacy]].'
+- atom: grp.sylow.sylow-theorems
+  citation: '[[grp.cosets.centraliser]], [[grp.cosets.lagrange]], [[grp.sylow.sylow-theorems]], [[grp.sylow.conjugacy]].'
+legacy_target: grp.extensions.burnside-fusion
+references:
+- grp.cosets.centraliser
+- grp.cosets.lagrange
+- grp.sylow.conjugacy
+- grp.sylow.sylow-theorems
+- lesson.grp.sylow.conjugacy-and-counting
+annotations:
+  uses_note:
+  - '[[grp.cosets.centraliser]], [[grp.cosets.lagrange]], [[grp.sylow.sylow-theorems]], [[grp.sylow.conjugacy]].'
+  packaging:
+  - Direct. The same argument, with "$P$ is abelian" replaced by "$x$ and $y$ commute with every element
+    of $P$", is Exercise 15 of [[lesson.grp.sylow.conjugacy-and-counting]]; its part (c) shows the abelian
+    hypothesis cannot simply be dropped.

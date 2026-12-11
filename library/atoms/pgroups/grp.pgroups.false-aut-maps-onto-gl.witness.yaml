@@ -1,0 +1,15 @@
+id: grp.pgroups.false-aut-maps-onto-gl.witness
+kind: witness
+cluster: pgroups
+status: draft
+body: |-
+  $D_4$: the image of $\rho$ has order $2$ and $GL_2(\mathbb{F}_2)$ has order $6$. The linear map of $V$ that exchanges the cosets $A = \lbrace r, r^3 \rbrace$ and $B = \lbrace s, r^2 s \rbrace$ is induced by no automorphism, because $A$ consists of elements of order $4$ and $B$ of elements of order $2$. The same happens in $C_4 \times C_2$, where the image also has order $2$.
+
+  *Where the argument fails.* At "a homomorphism can be defined by saying where generators go". That is so only if the proposed images satisfy every relation that the generators satisfy. The pair $(s, r)$ generates $D_4$, but $s^2 = e$ while $r^2 \ne e$, so no homomorphism sends $r \mapsto s$ and $s \mapsto r$. The number of orbits of $\operatorname{Aut}(G)$ on generating $d$-tuples measures the failure ([[grp.pgroups.order-of-aut-divides]]): for $D_4$ there are $24/8 = 3$ orbits, the pairs (rotation, reflection), (reflection, rotation) and (reflection, reflection).
+source:
+  path: lessons/groups/pgroups/14-automorphisms.md
+  first: 605
+  last: 613
+refutes: grp.pgroups.false-aut-maps-onto-gl
+references:
+- grp.pgroups.order-of-aut-divides

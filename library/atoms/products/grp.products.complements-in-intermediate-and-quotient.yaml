@@ -1,0 +1,23 @@
+id: grp.products.complements-in-intermediate-and-quotient
+kind: statement
+cluster: products
+status: draft
+body: |-
+  **Theorem (complements in subgroups and quotients).** Let $H$ be a complement of $N$ in $G$.
+
+  1. If $N \le K \le G$, then $K \cap H$ is a complement of $N$ in $K$.
+  2. If $H \le L \le G$, then $L \cap N \trianglelefteq L$ and $H$ is a complement of $L \cap N$ in $L$.
+  3. If $M \trianglelefteq G$ and $M \le N$, then $N/M \trianglelefteq G/M$ and $HM/M$ is a complement of $N/M$ in $G/M$.
+
+  So being complemented passes from $N$ to $N$ inside a larger subgroup and to $N/M$ in a quotient. It does not pass to normal subgroups of $G$ contained in $N$ ([[grp.products.false-complement-passes-to-smaller-normal]]).
+source:
+  path: lessons/groups/products/09-complements-and-splitting.md
+  first: 226
+  last: 234
+references:
+- grp.products.false-complement-passes-to-smaller-normal
+relations:
+- relation: uses
+  target: grp.products.semidirect-intermediate-subgroups
+  reason: Parts 1 and 3 are that theorem read with H as a complement, and the proof cites it for them;
+    part 2 is not in that theorem and is proved here.

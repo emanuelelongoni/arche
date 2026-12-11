@@ -1,0 +1,28 @@
+id: grp.sylow.sylow-subgroup
+kind: definition
+cluster: sylow
+status: draft
+body: |-
+  **Definition (Sylow $p$-subgroup).** Let $G$ be a finite group and $p$ a prime, and write $|G| = p^n m$ with $p$ not dividing $m$.
+
+  - *Formulation A (maximal).* A **Sylow $p$-subgroup** of $G$ is a $p$-subgroup $P$ of $G$ that is not properly contained in any $p$-subgroup of $G$: whenever $Q$ is a $p$-subgroup of $G$ with $P \le Q$, then $Q = P$.
+  - *Formulation B (full order).* A subgroup of $G$ of order exactly $p^n$.
+
+  The set of Sylow $p$-subgroups of $G$ is written $\mathrm{Syl}_p(G)$, and its size is written $n_p(G)$, or $n_p$ when the group is understood.
+
+  In this lesson "Sylow $p$-subgroup" means formulation A. Part (c) of [[grp.sylow.first-facts]] shows that a subgroup as in B is one as in A. The converse, that every maximal $p$-subgroup has order $p^n$, is a theorem proved in the lesson on conjugacy and counting; once it is proved, the two formulations name the same subgroups and either may be used.
+
+  If $p$ does not divide $|G|$, then $n = 0$, the only $p$-subgroup is $\lbrace e \rbrace$ by Lagrange's theorem, and so $\mathrm{Syl}_p(G) = \lbrace \lbrace e \rbrace \rbrace$ and $n_p(G) = 1$. The interesting case is $p$ dividing $|G|$.
+
+  *Three remarks used throughout*, each from Lagrange's theorem ([[grp.cosets.lagrange]]) and the fact that the only divisors of $p^k$ are the powers $p^j$ with $j \le k$:
+
+  1. A subgroup of a $p$-group is a $p$-group: its order divides a power of $p$.
+  2. An element $g$ is a $p$-element exactly when $\langle g \rangle$ is a $p$-subgroup, because $|\langle g \rangle|$ is the order of $g$.
+  3. Every element of a $p$-group is a $p$-element: its order divides the order of the group.
+source:
+  path: lessons/groups/sylow/01-sylow-subgroups.md
+  first: 111
+  last: 128
+references:
+- grp.cosets.lagrange
+- grp.sylow.first-facts

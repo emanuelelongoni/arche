@@ -1,0 +1,329 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.sylow.order-60-and-168",
+    "title": "A simple group of order 60 is A_5; a first look at order 168",
+    "cluster": "grp.sylow",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.sylow.sylow-theorems",
+        "reason": "Every proof reads the possible values of n_p from the counting conditions (n_p is 1 modulo p, divides the index of a Sylow p-subgroup, and equals the index of its normaliser) and uses that the Sylow p-subgroups are conjugate, so that conjugation permutes them transitively."
+      },
+      {
+        "id": "grp.sylow.normal-iff-unique",
+        "reason": "In a simple group n_p is not 1 for any prime p dividing the order; the proof of the theorem on several Sylow 5-subgroups and the solutions of Exercises 10, 12 and 18 use that a normal Sylow subgroup of a subgroup is the only Sylow subgroup of that subgroup for its prime, and the solution of Exercise 16(c) the converse, that the only Sylow 5-subgroup of a subgroup of order 10 is normal in it."
+      },
+      {
+        "id": "grp.sylow.conjugacy",
+        "reason": "Step 1 of the proof of the theorem on several Sylow 5-subgroups, Step 1 of Proof B of the theorem on order 60 and the solutions of Exercises 4, 12 and 16 use that the Sylow p-subgroups are conjugate."
+      },
+      {
+        "id": "grp.sylow.counting",
+        "reason": "Every proof narrows n_p by the conditions that n_p divides the index of a Sylow p-subgroup, is 1 modulo p and equals the index of its normaliser."
+      },
+      {
+        "id": "grp.cosets.lagrange",
+        "reason": "Step 2 of the proof of the theorem on several Sylow 5-subgroups and Proof A of the theorem on order 60 list the possible orders of subgroups as divisors of the order of the group."
+      },
+      {
+        "id": "grp.sylow.elements-of-order-p",
+        "reason": "Six subgroups of order 5 give 24 elements of order 5, and eight of order 7 give 48 elements of order 7; the proof of the theorem on several Sylow 5-subgroups, Proof A of the theorem on order 60, Part 2 of the proof on order 168 and the solutions of Exercises 1, 9 and 11 count with it."
+      },
+      {
+        "id": "grp.sylow.order-30",
+        "reason": "Steps 1 and 3 of the proof of the theorem on several Sylow 5-subgroups, the false statement on several Sylow 5-subgroups and the solutions of Exercises 12 and 18 use that a group of order 30 has exactly one subgroup of order 5."
+      },
+      {
+        "id": "grp.sylow.order-12",
+        "reason": "The proof of the theorem on several Sylow 5-subgroups passes from a normal subgroup of order 12 to a normal Sylow subgroup of it; Proof A of the Sylow numbers of a simple group of order 60 and the solutions of Exercises 9, 10 and 18 use part 1 or part 2."
+      },
+      {
+        "id": "grp.sylow.order-pq-structure",
+        "reason": "Step 3 of the proof of the theorem on several Sylow 5-subgroups and the solution of Exercise 18 use that a group of order 15 has one subgroup of order 5; the solution of Exercise 15 uses that a non-abelian group of order 21 has seven subgroups of order 3."
+      },
+      {
+        "id": "grp.sylow.order-pq",
+        "reason": "Part 3 of the proof on order 168 and the solution of Exercise 8 use that a group of order 21 is cyclic or the non-abelian group of order 21."
+      },
+      {
+        "id": "grp.sylow.sylow-count-factorial",
+        "reason": "Proof B of the theorem on order 60, the theorem on order 168 and the solutions of Exercises 7, 8 (line C), 11 and 12 turn n_p = k Sylow subgroups into a homomorphism to S_k whose kernel is the intersection of their normalisers and is not the whole group."
+      },
+      {
+        "id": "grp.sylow.sylow-of-quotient",
+        "reason": "The solution of Exercise 12 uses that the Sylow 5-subgroups of G/K are the images PK/K of those of G."
+      },
+      {
+        "id": "grp.sylow.eg-a5",
+        "reason": "The opening pair, the proof of the simplicity of A_5 from the theorem on several Sylow 5-subgroups, Proof B of the Sylow numbers and the solutions of Exercises 2, 3 and 4 take the Sylow subgroups of A_5 and their normalisers from it."
+      },
+      {
+        "id": "grp.sylow.sylow-of-gl",
+        "reason": "The example of GL_3(F_2) takes from it that the unitriangular matrices form a Sylow 2-subgroup, equal to its own normaliser, and that n_2 = 21."
+      },
+      {
+        "id": "grp.actions.coset-action",
+        "reason": "Proof A of the theorem on order 60 lets G act on the cosets of a subgroup of index 5 and Proof B lets A_6 act on the cosets of a subgroup of index 6; in both the kernel is the core of the subgroup. Part 1 of the proof on order 168, Proof B of the Sylow numbers and the solutions of Exercises 12 and 17 use the same action."
+      },
+      {
+        "id": "grp.actions.n-factorial",
+        "reason": "A simple group of order 60 has no subgroup of index 2, 3 or 4, and one of order 168 none of index below 7, because the order does not divide k! for those k."
+      },
+      {
+        "id": "grp.permutations.sign",
+        "reason": "A homomorphism into S_n from a group with no subgroup of index 2 lands in A_n, because its composite with the sign has kernel of index 1 or 2; Proofs A and B of the theorem on order 60 use this."
+      },
+      {
+        "id": "grp.cosets.index-two-normal",
+        "reason": "A non-abelian simple group has no subgroup of index 2, because such a subgroup would be normal."
+      },
+      {
+        "id": "grp.permutations.an-simple",
+        "reason": "Proof B of the theorem on order 60 uses that A_6 is simple, so that its action on the six cosets of a subgroup of order 60 is faithful; the solution of Exercise 16 uses it too."
+      },
+      {
+        "id": "grp.permutations.order-from-cycle-type",
+        "reason": "The theorem on order 168 uses that no permutation of eight points has order 21; the solution of Exercise 6 reads orders in A_5 from cycle types."
+      },
+      {
+        "id": "grp.homs.characteristic-subgroup",
+        "reason": "The proof of the theorem on several Sylow 5-subgroups and the solution of Exercise 18 use that a characteristic subgroup of a normal subgroup is normal."
+      },
+      {
+        "id": "grp.homs.correspondence",
+        "reason": "Step 3 of the proof of the theorem on several Sylow 5-subgroups pulls back a normal subgroup of order 5 of G/N to a normal subgroup of G of order 5|N|; Exercise 12 compares subgroups containing K."
+      },
+      {
+        "id": "grp.pgroups.order-p-squared",
+        "reason": "Proof A of the theorem on order 60 uses that a Sylow 2-subgroup, of order 4, is abelian, so that it normalises each of its subgroups."
+      },
+      {
+        "id": "grp.cosets.product-formula",
+        "reason": "Part 3 of the proof on order 168 and the solutions of Exercises 12, 13 and 18 compute the orders of products of two subgroups."
+      },
+      {
+        "id": "grp.cosets.product-is-subgroup",
+        "reason": "The solution of Exercise 18 uses that PL is a subgroup when P normalises L."
+      },
+      {
+        "id": "grp.foundations.subgroups-of-cyclic",
+        "reason": "The solution of Exercise 2 uses that a cyclic group of order 30 has exactly one subgroup of order 5."
+      },
+      {
+        "id": "grp.actions.orbit-stabiliser",
+        "reason": "The solution of Exercise 16 reads the orbit sizes of a subgroup of A_6 of order 60 as indices of point stabilisers."
+      },
+      {
+        "id": "grp.actions.transitive-is-coset-action",
+        "reason": "The solution of Exercise 16 identifies two transitive actions on six points whose point stabilisers correspond, which is the argument of that statement."
+      },
+      {
+        "id": "grp.foundations.commuting-coprime-orders",
+        "reason": "The theorem on order 168 multiplies commuting elements of orders 7 and 3 to get one of order 21."
+      },
+      {
+        "id": "grp.actions.cauchy",
+        "reason": "The proofs take elements, and subgroups, of prime order from Cauchy's theorem, for example of orders 3 and 7 in a group of order 21."
+      },
+      {
+        "id": "grp.homs.aut-of-cyclic",
+        "reason": "The solution of Exercise 5 uses that the automorphism group of a cyclic group of order 5 has order 4."
+      },
+      {
+        "id": "grp.linear.order-of-gl",
+        "reason": "The example of GL_3(F_2) counts its 168 elements by choosing the columns one at a time."
+      },
+      {
+        "id": "grp.linear.psl-simple",
+        "reason": "The example of GL_3(F_2), and the solutions of Exercises 13 and 14, use that GL_3(F_2) = PSL_3(F_2) is simple."
+      },
+      {
+        "id": "grp.permutations.normal-subgroups-of-sn",
+        "reason": "The solutions of Exercises 7 and 12 use that the only normal subgroups of S_6 are the identity, A_6 and S_6."
+      },
+      {
+        "id": "grp.permutations.classes-of-a5",
+        "reason": "The solution of Exercise 3 uses that the fifteen elements of order 2 of A_5 are conjugate in A_5."
+      },
+      {
+        "id": "grp.permutations.count-by-cycle-type",
+        "reason": "The solution of Exercise 11 counts the 144 five-cycles of A_6."
+      },
+      {
+        "id": "grp.permutations.a4-no-subgroup-of-order-6",
+        "reason": "The comparison of the two proofs of the theorem on order 60 uses that A_4 has no subgroup of index 2, to show that the general principle behind Proof A needs simplicity."
+      },
+      {
+        "id": "grp.permutations.small-index-in-an",
+        "reason": "The solution of Exercise 16(b) uses that A_6 has no proper subgroup of index 2 or 3."
+      },
+      {
+        "id": "grp.homs.simple-group",
+        "reason": "The definition of a simple group; every theorem of the lesson is about simple groups or proves simplicity."
+      }
+    ],
+    "techniques": [
+      "tech.identify-by-a-faithful-action-and-order",
+      "tech.act-on-cosets",
+      "tech.act-by-conjugation-on-subgroups",
+      "tech.normalise-a-sylow-intersection",
+      "tech.count-elements-until-no-room",
+      "tech.follow-a-sylow-into-subgroup-or-quotient",
+      "tech.pass-through-a-characteristic-subgroup",
+      "tech.lift-from-a-quotient",
+      "tech.compare-the-order-with-n-factorial",
+      "tech.narrow-the-sylow-count",
+      "tech.list-the-possible-kernels",
+      "tech.count-elements-by-order",
+      "tech.count-two-ways",
+      "tech.orbit-sizes-divide-the-order",
+      "tech.interpret-the-fixed-points",
+      "tech.act-on-normal-subgroup-by-automorphisms",
+      "tech.distinguish-by-an-invariant",
+      "tech.conjugate-by-relabelling",
+      "tech.realise-inside-a-concrete-group",
+      "tech.show-normal-by-uniqueness"
+    ],
+    "connections": [
+      {
+        "from": "grp.sylow.order-60-several-sylow-5",
+        "rel": "generalises",
+        "to": "grp.permutations.a5-simple",
+        "reason": "A_5 has order 60 and six Sylow 5-subgroups, so the theorem gives its simplicity; the proof counts subgroups and uses no conjugacy classes of A_5."
+      },
+      {
+        "from": "grp.sylow.simple-of-order-60",
+        "rel": "uses",
+        "to": "grp.permutations.an-simple",
+        "reason": "Proof B needs that A_6 is simple, so that A_6 acts faithfully on the six cosets of the image of G; Proof A needs nothing about A_6."
+      },
+      {
+        "from": "grp.sylow.simple-of-order-60",
+        "rel": "specialises",
+        "to": "grp.sylow.simple-embeds-in-alternating",
+        "reason": "Proof A is the case n = 5 of the embedding into A_n of a simple group that has a proper subgroup of index n and no subgroup of index 2 (every non-abelian simple group qualifies), in the case where the orders are equal, so that the embedding is onto."
+      },
+      {
+        "from": "grp.sylow.order-60-sylow-numbers",
+        "rel": "uses",
+        "to": "grp.sylow.order-12",
+        "reason": "Proof A rules out n_2 = 15 by finding a subgroup of order 12 with two Sylow 2-subgroups, which the theorem on order 12 forces to have a normal subgroup of order 3."
+      },
+      {
+        "from": "grp.linear.psl2-f5-is-a5",
+        "rel": "uses",
+        "to": "grp.sylow.simple-of-order-60",
+        "reason": "One planned proof that PSL_2(F_5) is A_5 shows that it is simple of order 60 and applies the theorem."
+      },
+      {
+        "from": "grp.sylow.eg-gl3-f2",
+        "rel": "illuminates",
+        "to": "grp.sylow.simple-168-first-facts",
+        "reason": "Every conclusion of the theorem is computed in GL_3(F_2), together with the values n_3 = 28 and n_2 = 21 that the theorem leaves open."
+      },
+      {
+        "from": "grp.classification.simple-up-to-200",
+        "rel": "uses",
+        "to": "grp.sylow.simple-168-first-facts",
+        "reason": "Identifying a simple group of order 168 starts from its eight Sylow 7-subgroups, their non-abelian normalisers of order 21 and the absence of subgroups of small index."
+      },
+      {
+        "from": "grp.sylow.simple-168-first-facts",
+        "rel": "uses",
+        "to": "grp.zoo.c7-c3",
+        "reason": "The normaliser of a Sylow 7-subgroup has order 21 and is not abelian, so it is the non-abelian group of order 21."
+      },
+      {
+        "from": "grp.sylow.false-six-sylow-5-in-order-120",
+        "rel": "same-idea-as",
+        "to": "grp.linear.false-sl2-f5-is-s5",
+        "reason": "Both are refuted by the single element of order 2 of SL_2(F_5), which S_5 does not share."
+      },
+      {
+        "from": "grp.sylow.false-six-sylow-5-in-order-120",
+        "rel": "contrasts-with",
+        "to": "grp.sylow.simple-of-order-60",
+        "reason": "In order 60 six Sylow 5-subgroups force simplicity and so a faithful action on them; in order 120 the kernel of that action can have order 2."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/order_60_and_168.py"
+      ],
+      "attack": {
+        "date": "2026-12-05",
+        "objections": 17,
+        "open": 0,
+        "note": "two rounds: round 1 read the whole lesson (13 objections); round 2 the eight changed units including the error and gap units, the front matter, introduction, Techniques, Connections and the Check record (4 objections); all 17 answered; the small edits after round 2 have not been re-examined"
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 131,
+      "last": 142,
+      "text": "# A simple group of order $60$ is $A_5$; a first look at order $168$\n\nThroughout, $G$ is a finite group and $p$ a prime. We write $\\mathrm{Syl}_p(G)$ for the set of Sylow $p$-subgroups of $G$ and $n_p = n_p(G)$ for their number. From the Sylow theorems ([[grp.sylow.sylow-theorems]]) we use: if $|G| = p^a m$ with $p \\nmid m$, the Sylow $p$-subgroups are the subgroups of order $p^a$; they are conjugate; $n_p = [G : N_G(P)]$ for each $P \\in \\mathrm{Syl}_p(G)$, $n_p$ divides $m$ and $n_p \\equiv 1 \\pmod p$; and $P$ is normal exactly when $n_p = 1$. A group is *simple* if it is not $\\lbrace e \\rbrace$ and its only normal subgroups are $\\lbrace e \\rbrace$ and itself ([[grp.homs.simple-group]]). Neither $60$ nor $168$ is a power of a prime, so if $|G|$ is one of them and $p$ divides $|G|$, a Sylow $p$-subgroup of $G$ is neither $\\lbrace e \\rbrace$ nor $G$; in a simple group of order $60$ or $168$ it is therefore not normal, and $n_p \\ne 1$ for every prime $p$ dividing $|G|$. (Such a group is also not abelian, since an abelian simple group has prime order.)\n\nTwo moves recur, and each proof below spells them out where it uses them.\n\n- *Faithful actions.* If a simple group $G$ acts on a set of $k > 1$ points and some element moves some point, the kernel of the action is a normal subgroup other than $G$, so it is $\\lbrace e \\rbrace$ and $G$ is isomorphic to a group of permutations of the $k$ points. Acting on the cosets of a proper subgroup, or by conjugation on $k > 1$ Sylow subgroups, always moves some point.\n- *Even images.* If a group $H$ has no subgroup of index $2$, then every homomorphism $\\varphi : H \\to S_k$ has image in $A_k$: the composite of $\\varphi$ with the sign is a homomorphism onto a subgroup of $\\lbrace 1, -1 \\rbrace$, and its kernel has index $1$ or $2$ in $H$, so index $1$ ([[grp.permutations.sign]]). A non-abelian simple group has no subgroup of index $2$, since such a subgroup would be normal ([[grp.cosets.index-two-normal]]). Together these are the statement [[grp.sylow.simple-embeds-in-alternating]] of the lesson on orders below $60$.\n\n## Two cases first"
+    },
+    {
+      "first": 173,
+      "last": 174,
+      "text": "## Statements"
+    },
+    {
+      "first": 202,
+      "last": 203,
+      "text": "## Proofs"
+    },
+    {
+      "first": 326,
+      "last": 327,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 378,
+      "last": 379,
+      "text": "## Exercises"
+    },
+    {
+      "first": 848,
+      "last": 928,
+      "text": "## Techniques in this lesson\n\n- [[tech.identify-by-a-faithful-action-and-order]]: embed a group in $S_n$ by a faithful action and compare orders, and the absence of subgroups of index $2$, to name the image. Here: Step 3 of Proof A and Steps 1 to 3 of Proof B of [[grp.sylow.simple-of-order-60]], and Exercises 11, 12 and 16. Elsewhere: [[grp.sylow.order-12]], [[grp.linear.exceptional-isomorphisms]], [[grp.zoo.s4]].\n- [[tech.act-on-cosets]]: act on the cosets of a subgroup to get a homomorphism to a symmetric group whose kernel is the core. Here: Step 0 and Step 3 of Proof A, Step 2 of Proof B, part 1 of [[grp.sylow.simple-168-first-facts]], Exercises 12, 16 and 17. Elsewhere: [[grp.actions.coset-action]], [[grp.sylow.order-12.proof-act-on-cosets]], [[grp.sylow.normal-core-of-a-sylow]].\n- [[tech.act-by-conjugation-on-subgroups]]: let the group permute a family of conjugate subgroups. Here: the opening pair, Step 1 of Proof B, part 3 of the theorem on order $168$, Exercises 3 and 16. Elsewhere: [[grp.sylow.counting]], [[grp.sylow.sylow-count-factorial]], [[grp.sylow.conjugacy]].\n- [[tech.normalise-a-sylow-intersection]]: study the normaliser of the intersection of two overlapping Sylow subgroups. Here: Step 2 of Proof A of [[grp.sylow.simple-of-order-60]] when $n_2 = 15$, Proof A of [[grp.sylow.order-60-sylow-numbers]], Exercise 9. Elsewhere: [[grp.sylow.sylow-intersection-normaliser]], [[grp.sylow.no-simple-below-60]].\n- [[tech.count-elements-until-no-room]]: count elements of prime order until the group overflows. Here: Step 2 of Proof A (forcing two Sylow $2$-subgroups to overlap), Exercises 1 and 9. Elsewhere: [[grp.sylow.order-pqr]], [[grp.sylow.order-p2q]], [[grp.sylow.pair-order-56-and-order-30]].\n- [[tech.follow-a-sylow-into-subgroup-or-quotient]]: a Sylow subgroup of $G$ inside a normal subgroup or seen in a quotient. Here: Step 1 of the proof of [[grp.sylow.order-60-several-sylow-5]] (a subgroup of order $5$ of $N$ is a Sylow subgroup of $G$), Exercises 10 and 12. Elsewhere: [[grp.sylow.sylow-of-quotient]], [[grp.sylow.sylow-of-normal-subgroup]], [[grp.sylow.frattini-argument]].\n- [[tech.pass-through-a-characteristic-subgroup]]: inside a normal subgroup, a subgroup defined without choices is normal in the whole group. Here: Step 2 of the proof of [[grp.sylow.order-60-several-sylow-5]], Exercise 18. Elsewhere: [[grp.sylow.order-30.proof-count-then-cyclic-15]], [[grp.sylow.normal-sylow-of-normal-subgroup]], [[grp.homs.characteristic-subgroup]].\n- [[tech.lift-from-a-quotient]]: solve the problem in $G/N$ and take the preimage. Here: Step 3 of the proof of [[grp.sylow.order-60-several-sylow-5]]. Elsewhere: [[grp.homs.correspondence]], [[grp.pgroups.subgroups-of-every-order]], [[grp.sylow.normal-sylow-index]].\n- [[tech.compare-the-order-with-n-factorial]]: a subgroup of index $k$ in a simple group forces $|G|$ to divide $k!$. Here: Step 0 of Proof A, part 1 of the theorem on order $168$, Exercises 6, 8 and 14. Elsewhere: [[grp.sylow.sylow-count-factorial]], [[grp.sylow.prime-power-factorial-test]], [[grp.actions.n-factorial]].\n- [[tech.narrow-the-sylow-count]]: list the divisors of the index that are $1$ modulo $p$. Here: every proof, and Exercises 4, 5 and 11. Elsewhere: [[grp.sylow.order-pq]], [[grp.sylow.forced-means-normal]], [[grp.sylow.order-p2q]].\n- [[tech.list-the-possible-kernels]]: a homomorphism out of a simple group is injective or trivial. Here: every faithful action in the lesson, and Exercises 7, 8, 12 and 17. Elsewhere: [[grp.permutations.homomorphic-images-of-sn]], [[grp.homs.simple-group]].\n- [[tech.count-elements-by-order]]: Exercise 1. Elsewhere: [[grp.sylow.elements-of-order-p]], [[grp.foundations.totient-sum]].\n- [[tech.count-two-ways]]: Exercises 3 and 15 count pairs of a subgroup and a normaliser containing it. Elsewhere: [[grp.actions.orbit-counting]], [[grp.cosets.product-formula]].\n- [[tech.orbit-sizes-divide-the-order]]: Exercise 3, where the cycle type of an element's action is forced by its fixed points, and Exercise 16(c), where the orbits of a subgroup of $A_6$ of order $60$ must have sizes $5 + 1$ or $6$. Elsewhere: [[grp.actions.class-equation]], [[grp.sylow.counting]].\n- [[tech.interpret-the-fixed-points]]: a Sylow subgroup fixed by conjugation is normalised. Exercises 3 and 15. Elsewhere: [[grp.sylow.conjugacy]], [[grp.sylow.containment]].\n- [[tech.act-on-normal-subgroup-by-automorphisms]]: Exercise 5, where a subgroup of order $3$ acts on a normal subgroup of order $5$ through a group of order $4$. Elsewhere: [[grp.sylow.order-pq.proof-semidirect-and-aut-of-cyclic]], [[grp.homs.n-over-c]].\n- [[tech.distinguish-by-an-invariant]]: the false statements on order $60$ and order $120$ tell groups apart by their numbers of elements of each order and their centres. Elsewhere: [[grp.classification.order-8]], [[grp.classification.order-12]].\n- [[tech.conjugate-by-relabelling]]: the opening pair computes the six-point action by applying an element to the entries of a $5$-cycle, Exercise 13 computes $BAB^{-1}$ the same way, and Exercise 16(c) finds the action of $(1\\,2)$ on the six Sylow $5$-subgroups of $S_5$ by it. Elsewhere: [[grp.permutations.conjugacy-is-cycle-type]], [[grp.sylow.eg-a5]].\n- [[tech.realise-inside-a-concrete-group]]: [[grp.sylow.eg-gl3-f2]] and Exercise 13 compute in $GL_3(\\mathbb{F}_2)$ as permutations of seven vectors, and the false statement on order $120$ builds $SL_2(\\mathbb{F}_5)$. Elsewhere: [[grp.sylow.eg-affine-maps]], [[grp.sylow.eg-gl2-f3]].\n- [[tech.show-normal-by-uniqueness]]: Step 2 of the proof of [[grp.sylow.order-60-several-sylow-5]], Exercises 10 and 18. Elsewhere: [[grp.sylow.normal-iff-unique]], [[grp.sylow.order-pq]].\n\nExercise 2 uses none of these techniques; it says so and says what it does instead. The two recurring moves of the introduction, that a group with no subgroup of index $2$ maps into $A_n$ and that a simple group acts faithfully whenever it moves a point, are not separate entries in the registry; the first is close to [[tech.track-a-parity-invariant]] and the second is [[tech.list-the-possible-kernels]].\n\n## Connections\n\n- **What the lesson uses.** The Sylow theorems in their collected form ([[grp.sylow.sylow-theorems]]), the count of elements of prime order ([[grp.sylow.elements-of-order-p]]), and the theorems on orders $12$, $15$ and $30$ ([[grp.sylow.order-12]], [[grp.sylow.order-pq-structure]], [[grp.sylow.order-30]]). From other clusters: the action on cosets and its kernel ([[grp.actions.coset-action]]), the sign ([[grp.permutations.sign]]), and for Proof B the simplicity of $A_6$ ([[grp.permutations.an-simple]]). The example of $GL_3(\\mathbb{F}_2)$ uses [[grp.sylow.sylow-of-gl]] for its Sylow $2$-subgroups and [[grp.linear.psl-simple]] for its simplicity.\n- **What it re-proves.** [[grp.sylow.order-60-several-sylow-5]] gives the simplicity of $A_5$ ([[grp.permutations.a5-simple]]) without conjugacy classes; the proof is written out above as [[grp.permutations.a5-simple.proof-six-sylow-5-subgroups]].\n- **What it specialises.** Proof A of [[grp.sylow.simple-of-order-60]] is the case of equal orders of the embedding in $A_n$ of a simple group that has a proper subgroup of index $n$ and no subgroup of index $2$ ([[grp.sylow.simple-embeds-in-alternating]]), which the lesson on orders below $60$ states in general.\n- **What uses it.** The planned proof that $PSL_2(\\mathbb{F}_5) \\cong A_5$ by simplicity and order ([[grp.linear.psl2-f5-is-a5]]); the list of simple groups of order at most $200$ ([[grp.classification.simple-up-to-200]]), which needs both the uniqueness at $60$ and, at $168$, the facts proved here as a start; and the mixed sheet of this cluster.\n- **What it illuminates.** [[grp.sylow.eg-gl3-f2]] shows every part of [[grp.sylow.simple-168-first-facts]] in one group, the simple group of order $168$ of the zoo ([[grp.zoo.psl2-f7]]); that this group is also $PSL_2(\\mathbb{F}_7)$ is [[grp.linear.psl2-f7-is-gl3-f2]].\n- **What it is easily confused with.** Order $60$ alone does not give $A_5$ ([[grp.sylow.false-order-60-means-a5]]); several Sylow $5$-subgroups give simplicity only in order $60$ ([[grp.sylow.false-several-sylow-5-means-simple]]); and six Sylow $5$-subgroups do not pin down a group of order $120$ ([[grp.sylow.false-six-sylow-5-in-order-120]]), for the same reason that $SL_2(\\mathbb{F}_5)$ is not $S_5$ ([[grp.linear.false-sl2-f5-is-s5]]).\n\n## Check record\n\n**Attack, round 1 (5 December 2026).** One attacking agent, given only this lesson file, read all of it: the front matter, the introduction, every unit, the techniques and the connections. It re-derived every proof and every solution by hand, checked the proofs for circular dependence and found none, and recomputed every number with its own code (permutations, Cayley tables and $3 \\times 3$ matrices over $\\mathbb{F}_2$) in $A_5$, $A_6$, $S_5$, $S_6$, $GL_3(\\mathbb{F}_2)$, $SL_2(\\mathbb{F}_5)$, $A_5 \\times C_2$, $C_{60}$, $D_{30}$, $A_4 \\times C_5$, $S_3 \\times C_{10}$, $D_5 \\times C_6$ and the affine group of order $55$. It found no wrong number and no invalid step in a main proof. It raised $13$ objections: $2$ errors, $2$ gaps, $6$ unclear, $3$ nits. Each was checked again by the writer before it was answered.\n\n1. *Error*, [[grp.sylow.simple-of-order-60.proof-six-sylow-5-subgroups]]: the \"general principle\" in the comparison of the two proofs omitted hypotheses; $C_2$ is simple, its subgroup $\\lbrace e \\rbrace$ has index $2$, and $C_2$ does not embed in $A_2$. Accepted. The principle now says exactly what it needs: a simple group with a proper subgroup of index $n$ and no subgroup of index $2$ (every non-abelian simple group qualifies) embeds in $A_n$, and is $A_n$ when its order is $n!/2$; the paragraph says where each hypothesis is used and gives $C_2$ as the witness. The same omission in the front-matter connection to [[grp.sylow.simple-embeds-in-alternating]] and in the Connections section was corrected the same way.\n2. *Unclear*, same unit: the sentence on order $360$ misdescribed Exercise 11. Accepted. It now says that Step 1 alone shows a simple group of order $360$ with six Sylow $5$-subgroups would be $A_6$, which has $36$, so there is none.\n3. *Error*, front matter: the reasons for [[grp.sylow.order-30]] and [[grp.homs.correspondence]] named Step 2 where Step 3 was meant, and the first omitted Exercise 18. Accepted and corrected; the reason for [[grp.sylow.order-30]] now names Steps 1 and 3, the false statement on several Sylow $5$-subgroups and Exercises 12 and 18.\n4. *Nit*, front matter: several prerequisites cited in proofs and solutions were not in `assumes`, and some reasons were incomplete. Accepted. Added [[grp.sylow.conjugacy]], [[grp.sylow.counting]], [[grp.cosets.lagrange]], [[grp.sylow.order-pq]], [[grp.cosets.product-is-subgroup]] and [[grp.foundations.subgroups-of-cyclic]], and, for the new solution of Exercise 16(c), [[grp.actions.orbit-stabiliser]] and [[grp.actions.transitive-is-coset-action]]; completed the reasons for [[grp.sylow.elements-of-order-p]] and [[grp.sylow.order-pq-structure]].\n5. *Unclear*, [[grp.sylow.simple-of-order-60.proof-index-five-subgroup]]: \"If any two ... met only in $e$\" could be read as \"some two\". Accepted; now \"If every two\".\n6. *Unclear*, [[x.grp.sylow.order-60-and-168.01]]: the same ambiguity in part (c). Accepted; now \"every two different Sylow $2$-subgroups meet only in $e$\".\n7. *Gap*, [[x.grp.sylow.order-60-and-168.04]]: the claim that every allowed value of $n_2$ occurs had no witness for $3$. Accepted. The solution now lists a witness for each of $1, 3, 5, 15$, with a proof that $S_3 \\times C_{10}$ has exactly three Sylow $2$-subgroups; the script asserts it.\n8. *Gap*, [[x.grp.sylow.order-60-and-168.16]]: part (c) sketched a proof through automorphisms of $S_6$, applied to an automorphism of $A_6$, without the facts linking the two. Accepted, but not fixed in the way proposed. The attacker proposed citing that every automorphism of $A_6$ extends to $S_6$; that statement is not in the library's plan, so it was not used. Part (c) now has a complete proof that works inside $S_6$ and $A_6$: a subgroup $J$ of order $60$ has orbits $5 + 1$ or $6$; if it fixes a point it is a point stabiliser; if it is transitive, its point stabilisers have order $10$, every subgroup of order $10$ of a copy of $A_5$ is the normaliser of a Sylow $5$-subgroup and they are all conjugate, so an isomorphism $J \\to K$ is induced by a permutation $\\sigma$ of the six points; and $\\sigma$ can be taken even because the odd permutation $\\tau = (1\\,6)(2\\,4)(3\\,5)$, the action of $(1\\,2) \\in S_5$, normalises $K$. Nothing is claimed about automorphisms of $A_6$. The script asserts each concrete step.\n9. *Unclear*, [[x.grp.sylow.order-60-and-168.08]]: line E stated a false general claim about permutations of order $21$. Accepted; line E now speaks of permutations of eight points and says why cycles of length $14$ and $21$ do not fit. The answer is unchanged.\n10. *Unclear*, [[grp.sylow.order-60-several-sylow-5.proof-orders-of-a-normal-subgroup]]: the *Idea* said every normal subgroup of order prime to $5$ lifts to one of the first kind, which fails for order $12$. Accepted; the *Idea* now separates order $12$ (pass to a characteristic subgroup) from orders $2, 3, 4, 6$ (lift from the quotient).\n11. *Nit*, [[grp.sylow.false-order-60-means-a5]]: \"$A_5$ has none of order $4$\" did not separate $A_5$ from $A_4 \\times C_5$ or $D_{30}$, and \"the first step of both proofs\" misdescribed Proof A. Accepted; the sentence now compares the sets of element orders, and the failure paragraph says where each proof uses simplicity.\n12. *Unclear*, Check record and the marks of Exercises 9 and 17: the `script` mark claimed more than a script can check for an exercise about an arbitrary group. Accepted. Exercises 1, 9 and 17 are about an arbitrary group of order $60$; the script checks only their arithmetic (Exercises 1 and 9) or the instance $A_5$ (Exercise 17), so they no longer carry `script`. Exercise 1 was not named in the objection but has the same character.\n13. *Nit*, introduction: the reason given for $n_p \\ne 1$ was non-commutativity. Accepted; the introduction now says that $60$ and $168$ are not prime powers, so a Sylow subgroup is proper and non-trivial.\n\nNo objection was rejected and none is open; no unit is disputed.\n\n**Changed after round 1.** Units whose text changed: [[grp.sylow.order-60-several-sylow-5.proof-orders-of-a-normal-subgroup]], [[grp.sylow.simple-of-order-60.proof-index-five-subgroup]], [[grp.sylow.simple-of-order-60.proof-six-sylow-5-subgroups]], [[grp.sylow.false-order-60-means-a5]], [[x.grp.sylow.order-60-and-168.01]], [[x.grp.sylow.order-60-and-168.04]], [[x.grp.sylow.order-60-and-168.08]] and [[x.grp.sylow.order-60-and-168.16]]. Outside the units, the front matter, the introduction, the Techniques and Connections sections and this record changed. These changes were examined in round 2, below. Every unit is marked `attacked` because round 1 examined every unit and round 2 re-examined the eight changed units.\n\n**Attack, round 2 (5 December 2026).** A fresh attacking agent, given only this lesson file, read the front matter, the introduction, this record, the eight units changed after round 1 (including every unit where round 1 found an error or a gap), the Techniques and Connections sections, and the units that depend on them: [[grp.sylow.false-several-sylow-5-means-simple]], [[grp.sylow.order-60-sylow-numbers.proof-narrow-and-normalise]] and Exercises 9, 12 and 17. It re-derived every step by hand and recomputed with its own permutation code the numbering of the six Sylow $5$-subgroups, the worked conjugation and the displayed images, the properties of $K$, the permutation $\\tau$ and the homomorphism $\\Phi$; it found by search that $A_6$ has exactly twelve subgroups of order $60$ in two classes of six, and ran the construction of $\\sigma$ in Exercise 16(c) for all $720$ pairs of a conjugate $J$ of $K$ and an isomorphism $J \\to K$. It confirmed that all four errors and gaps of round 1 are resolved and that the counts of round 1 are right, and found no wrong number and no invalid step. It raised $4$ objections: $0$ errors, $0$ gaps, $1$ unclear, $3$ nits. Each was checked again by the writer before it was answered.\n\n1. *Unclear*, [[grp.sylow.simple-of-order-60.proof-six-sylow-5-subgroups]]: the general principle was said to need \"exactly these hypotheses\", which claims too much, since the argument uses simplicity only to make the core of the subgroup trivial; and \"neither hypothesis can be dropped\" was supported by a witness for one hypothesis only. Accepted. The paragraph now says the principle \"uses\" these hypotheses, adds the witness for simplicity ($A_4$ has no subgroup of index $2$, since it has no subgroup of order $6$, and its normal subgroup $V_4$ has index $3$, but $A_4$ does not embed in $A_3$), and says that what the argument uses of simplicity is only that the subgroup contains no non-trivial normal subgroup of $G$. [[grp.permutations.a4-no-subgroup-of-order-6]] was added to `assumes`, and the script asserts the two witnesses.\n2. *Nit*, front matter: several reasons in `assumes` left out places where the prerequisite is cited. Accepted. The reason for [[grp.sylow.conjugacy]] now names Exercise 4; that for [[grp.sylow.eg-a5]] Exercises 2 and 4; that for [[grp.actions.coset-action]] part 1 of the proof on order $168$, Proof B of the Sylow numbers and Exercises 12 and 17; that for [[grp.sylow.sylow-count-factorial]] line C of Exercise 8; and that for [[grp.sylow.normal-iff-unique]] Exercise 16(c), which now also cites it at the step from $n_5(L) = 1$ to a normal subgroup of order $5$.\n3. *Nit*, [[x.grp.sylow.order-60-and-168.16]]: part (c) needed $K$ to be transitive but said only that it moves every point, leaving the step to the reader. Accepted. The sentence now says that $K$ fixes no point, so by the *Orbits* paragraph applied to $K$ it is transitive, and its point stabilisers have order $10$; the script asserts that $K$ is transitive with point stabilisers of order $10$.\n4. *Nit*, Techniques: the entry for [[tech.identify-by-a-faithful-action-and-order]] said \"both steps of Proof B\", which has three steps. Accepted; it now says \"Steps 1 to 3 of Proof B\".\n\nNo objection was rejected and none is open; no unit is disputed. Over both rounds there were $17$ objections ($2$ errors, $2$ gaps, $7$ unclear, $6$ nits), all answered.\n\n**Changed after round 2.** Units whose text changed: [[grp.sylow.simple-of-order-60.proof-six-sylow-5-subgroups]] (the comparison paragraph that follows the proof) and [[x.grp.sylow.order-60-and-168.16]]. Outside the units, the front matter (the reasons named in objection 2, the new entry in `assumes` and `checks.attack`), the Techniques section and this record changed. There is no third round: these edits have not been re-examined by an attacker, and the `attacked` mark on the two changed units refers to their text as round 2 read it.\n\n**Script.** `checks/order_60_and_168.py` builds every group it uses from scratch, as Cayley tables of permutations stored as tuples with the lesson's convention (the right factor acts first), of matrices over $\\mathbb{F}_2$ and $\\mathbb{F}_5$, of affine maps, or of pairs; it does not rely on sympy's convention for multiplying permutations, and uses sympy only for divisors. It asserts:\n\n- for [[grp.sylow.pair-sylow-2-and-sylow-5-in-a5]]: the five subgroups $V_i$ are the Sylow $2$-subgroups of $A_5$ and $gV_ig^{-1} = V_{g(i)}$ for all $g$ and $i$; the stabiliser of $V_5$; the labelling of the six Sylow $5$-subgroups by words $abc$ and the worked conjugation by $s$; the three displayed images; that the six-point action is faithful, even and transitive and contains no $3$-cycle; and the cycle type of the image of every element, by order;\n- the arithmetic of the proofs of [[grp.sylow.order-60-several-sylow-5]], [[grp.sylow.order-60-sylow-numbers]] and [[grp.sylow.simple-168-first-facts]] (the allowed Sylow numbers, the factorials, the possible orders of $N$ and of $M$, the element counts, and that no permutation of $8$ points has order $21$), and, as instances, the Sylow numbers and normalisers of $A_5$ and the absence of subgroups of index $2$, $3$, $4$ in $A_5$;\n- instances of both proofs of [[grp.sylow.simple-of-order-60]]: the action of $A_5$ on the cosets of $N(V_5)$ is faithful and even; $A_6$ is simple, acts faithfully and evenly on the six cosets of the image $K$, and carries $K$ onto a point stabiliser; and, for the comparison after Proof B, the witnesses $C_2$ (simple, $\\lbrace e \\rbrace$ of index $2$, $A_2$ trivial) and $A_4$ (not simple, no subgroup of order $6$, $V_4$ normal of index $3$, order larger than that of $A_3$);\n- every number in [[grp.sylow.eg-gl3-f2]]: the order $168$, that matrix product is composition, that every determinant is $1$ and $I$ is the only scalar matrix, the census $1, 21, 56, 42, 48$, the Sylow numbers $8, 28, 21$ and the normaliser orders $21, 6, 8$, the permutations $A$ and $B$, $BAB^{-1} = A^2$, the unitriangular Sylow $2$-subgroup and its element orders, the stabiliser of order $24$, simplicity by normal closures, faithfulness of the action on the eight Sylow $7$-subgroups, and that each Sylow $3$-subgroup lies in exactly two of the eight normalisers;\n- the witnesses of the three false statements: $C_{60}$, $A_4 \\times C_5$ and $D_{30}$ (order $60$, $n_5 = 1$, not simple, the sets of element orders, $16$ elements of order $60$ in $C_{60}$); the affine group of order $55$ ($n_5 = 11$, $n_{11} = 1$) and the arithmetic showing no smaller order other than $30$ allows $n_5 > 1$; $S_5$, $SL_2(\\mathbb{F}_5)$ (also as permutations of the $24$ non-zero vectors) and $A_5 \\times C_2$, with $n_5 = 6$ and normalisers of order $20$; $25$, $1$ and $31$ elements of order $2$; centres of orders $1, 2, 2$, kernels of the six-point action of orders $1, 2, 2$, and an odd image for $S_5$;\n- the answers of Exercises 3, 4, 13 and 16: for Exercise 4, the fifteen Sylow $2$-subgroups of $D_{30}$ as described and the three of $S_3 \\times C_{10}$; for Exercise 16, that $A_6$ has exactly twelve subgroups of order $60$, each simple with the element orders of $A_5$ and its own normaliser, in two classes of six, the point stabilisers and the conjugates of $K$; that each has orbits $5 + 1$ or $6$, with point stabilisers of order $10$ when transitive; that $K$ moves every point and is transitive, with point stabilisers of order $10$; that the subgroups of order $10$ of $A_5$ are the six normalisers of Sylow $5$-subgroups, all conjugate; that $(1\\,2)$ acts on the six subgroups as $\\tau = (1\\,6)(2\\,4)(3\\,5)$, sending $abc$ to $cba$, which is odd and normalises $K$; that the class of $K$ under $S_6$ equals its class under $A_6$; and that the image of $S_5$ is transitive of index $6$;\n- the arithmetic of Exercises 1, 8 (line E) and 9, and instances behind Exercises 2, 5, 6, 7, 10, 11, 12, 14, 15, 17 and 18: the five subgroups of order $12$ of $A_5$ are the normalisers $N(V_i)$, each with the census of $A_4$; $n_5(A_6) = 36$ and $A_6$ has $144$ elements of order $5$; the image of $S_5$ in $S_6$ and $S_6$ acting faithfully on its cosets; that $GL_3(\\mathbb{F}_2)$ has no elements of order $14$ or $21$ and no subgroup of order $56$; that the action of $A_5$ on five cosets is faithful with image $A_5$; and that in $A_5$ no Sylow $5$-subgroup normalises a subgroup of order $3$ or $4$.\n\nThe script prints one line per unit checked and finishes in about two seconds.\n\n**What the marks mean, and what nothing checks.** Units marked `script` (the pair, the example of $GL_3(\\mathbb{F}_2)$, the three false statements, and Exercises 3, 4, 13 and 16) are about named groups, and every concrete claim in them is asserted. The theorems, the proofs and the other exercises carry `attacked` only: the script checks instances and arithmetic behind them, which does not earn the mark, and nothing but the attack checks their arguments. In particular, Exercises 1, 9 and 17 are about an arbitrary group of order $60$, and the script checks only their arithmetic or the instance $A_5$; nothing checks the general arguments of Proofs A and B, the proof for order $168$, or the counting argument of Exercise 15 for an arbitrary simple group of order $168$. The simplicity of $GL_3(\\mathbb{F}_2)$ is cited and also confirmed by the script for that one group; the uniqueness of the simple group of order $168$ is not claimed."
+    }
+  ],
+  "units": [
+    "grp.sylow.pair-sylow-2-and-sylow-5-in-a5",
+    "grp.sylow.order-60-several-sylow-5",
+    "grp.sylow.simple-of-order-60",
+    "grp.sylow.order-60-sylow-numbers",
+    "grp.sylow.simple-168-first-facts",
+    "grp.sylow.order-60-several-sylow-5.proof-orders-of-a-normal-subgroup",
+    "grp.permutations.a5-simple.proof-six-sylow-5-subgroups",
+    "grp.sylow.simple-of-order-60.proof-index-five-subgroup",
+    "grp.sylow.simple-of-order-60.proof-six-sylow-5-subgroups",
+    "grp.sylow.order-60-sylow-numbers.proof-narrow-and-normalise",
+    "grp.sylow.order-60-sylow-numbers.proof-read-off-a5",
+    "grp.sylow.simple-168-first-facts.proof-factorials-and-eight-points",
+    "grp.sylow.eg-gl3-f2",
+    "grp.sylow.false-order-60-means-a5",
+    "grp.sylow.false-several-sylow-5-means-simple",
+    "grp.sylow.false-six-sylow-5-in-order-120",
+    "x.grp.sylow.order-60-and-168.01",
+    "x.grp.sylow.order-60-and-168.02",
+    "x.grp.sylow.order-60-and-168.03",
+    "x.grp.sylow.order-60-and-168.04",
+    "x.grp.sylow.order-60-and-168.05",
+    "x.grp.sylow.order-60-and-168.06",
+    "x.grp.sylow.order-60-and-168.07",
+    "x.grp.sylow.order-60-and-168.08",
+    "x.grp.sylow.order-60-and-168.09",
+    "x.grp.sylow.order-60-and-168.10",
+    "x.grp.sylow.order-60-and-168.11",
+    "x.grp.sylow.order-60-and-168.12",
+    "x.grp.sylow.order-60-and-168.13",
+    "x.grp.sylow.order-60-and-168.14",
+    "x.grp.sylow.order-60-and-168.15",
+    "x.grp.sylow.order-60-and-168.16",
+    "x.grp.sylow.order-60-and-168.17",
+    "x.grp.sylow.order-60-and-168.18"
+  ]
+}

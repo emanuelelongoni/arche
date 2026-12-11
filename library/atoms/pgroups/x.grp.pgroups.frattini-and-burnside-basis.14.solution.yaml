@@ -1,0 +1,38 @@
+id: x.grp.pgroups.frattini-and-burnside-basis.14.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  Write $\Phi = \Phi(G)$; it is characteristic ([[grp.pgroups.frattini-of-p-group]], part 4), so $\beta(\Phi) = \Phi$ for every automorphism $\beta$.
+
+  (a) The identity is in $A$. Let $\alpha, \beta \in A$ and $x \in G$. Then $\beta(x) = x f$ with $f \in \Phi$, so $\alpha\beta(x) = \alpha(x)\alpha(f) \in x\Phi \cdot \Phi = x\Phi$, using $\alpha(f) \in \Phi$. And $x = \alpha(\alpha^{-1}(x)) \in \alpha^{-1}(x)\Phi$, so $\alpha^{-1}(x) \in x\Phi^{-1} = x\Phi$. So $A$ is closed under products and inverses.
+
+  (b) If $(y_i) \in T$ and $\alpha \in A$, then $\alpha(y_i) \in y_i \Phi = x_i \Phi$, so $(\alpha(y_i)) \in T$. The rule is an action: the identity automorphism fixes every tuple, and $(\alpha\beta) \cdot t = \alpha \cdot (\beta \cdot t)$. Each tuple in $T$ generates $G$: its image is the basis $(\pi(x_i))$, so part 1 of [[grp.pgroups.burnside-basis]] applies. If $\alpha$ fixes $(y_i)$, then $\alpha$ and the identity agree on the generating set $\lbrace y_1, \dots, y_d \rbrace$; the elements on which two homomorphisms agree form a subgroup, which contains a generating set, so it is $G$ and $\alpha$ is the identity.
+
+  (c) By (b) the stabiliser of every point of $T$ is trivial, so by [[grp.actions.orbit-stabiliser-finite-count]] every orbit of $A$ on $T$ has exactly $|A|$ points. The orbits partition $T$, so $|A|$ divides $|T|$. Each $y_i$ ranges over a coset of $\Phi$, so $|T| = |\Phi|^d$, a power of $p$. Hence $|A|$ is a power of $p$. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/07-frattini-and-burnside-basis.md
+  first: 783
+  last: 806
+solves: x.grp.pgroups.frattini-and-burnside-basis.14
+techniques:
+- atom: tech.let-the-group-act
+  citation: '[[tech.let-the-group-act]], [[tech.pin-down-a-map-by-generator-images]].'
+- atom: tech.pin-down-a-map-by-generator-images
+  citation: '[[tech.let-the-group-act]], [[tech.pin-down-a-map-by-generator-images]].'
+references:
+- grp.actions.orbit-stabiliser-finite-count
+- grp.linear.regular-action-on-bases
+- grp.pgroups.aut-acts-on-frattini-quotient
+- grp.pgroups.burnside-basis
+- grp.pgroups.elementary-abelian-automorphisms
+- grp.pgroups.frattini-of-p-group
+- tech.let-the-group-act
+- tech.pin-down-a-map-by-generator-images
+annotations:
+  technique_note:
+  - '[[tech.let-the-group-act]], [[tech.pin-down-a-map-by-generator-images]].'
+  related_uses:
+  - This is the proof by a free action of [[grp.pgroups.aut-acts-on-frattini-quotient]], where $A$ is
+    the kernel of the action of $\mathrm{Aut}(G)$ on $G/\Phi(G)$. A free action counted the same way bounds
+    $|\mathrm{Aut}(C_p^n)|$ in [[grp.pgroups.elementary-abelian-automorphisms]] and proves [[grp.linear.regular-action-on-bases]].

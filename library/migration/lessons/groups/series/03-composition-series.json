@@ -1,0 +1,313 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.series.composition-series",
+    "title": "Composition series",
+    "cluster": "grp.series",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.series.subnormal-subgroup",
+        "reason": "A composition series is a subnormal series in the sense defined there (written downwards, factors G_i/G_(i+1), length counting repeated terms); the theorem on series through a subnormal subgroup uses that a subgroup is subnormal exactly when it is a term of a subnormal series."
+      },
+      {
+        "id": "grp.series.refinement",
+        "reason": "The theorem that a series without repeated terms is a composition series exactly when it has no proper subnormal refinement is stated with refinements and proper refinements as defined there."
+      },
+      {
+        "id": "grp.series.subnormal-closure-properties",
+        "reason": "The solution of Exercise 15 uses that subnormality is transitive and that H cap K is subnormal in K when H is subnormal in G; the comparison after the proofs of existence uses transitivity to pass the chain conditions on subnormal subgroups from G to a term of the descent."
+      },
+      {
+        "id": "grp.series.order-from-factors",
+        "reason": "The proof of the theorem on abelian groups, the false statement on length (minimality of A_5) and Exercises 4 and 12 use that the order of a finite group is the product of the orders of the factors of a series."
+      },
+      {
+        "id": "grp.series.splicing-series",
+        "reason": "Proof B of the theorem on series through a normal subgroup pulls a composition series of each factor back into the gap between two terms; Exercises 6(d) and 16 splice series of a normal subgroup and of its quotient."
+      },
+      {
+        "id": "grp.series.series-on-subgroups-and-quotients",
+        "reason": "The solutions of Exercises 6(a) and 13 use the series induced on a subgroup and on a quotient, with factors that are subgroups or quotients of the old factors; the false statement on subgroups names the place where this stops helping."
+      },
+      {
+        "id": "grp.homs.simple-group",
+        "reason": "Composition series are defined by asking every factor to be simple; the trivial group is not simple."
+      },
+      {
+        "id": "grp.homs.maximal-normal-subgroup",
+        "reason": "Every use of a maximal normal subgroup M here passes through the equivalence \"M is a maximal normal subgroup of G exactly when G/M is simple\", which is that unit's and is cited, not proved."
+      },
+      {
+        "id": "grp.homs.correspondence",
+        "reason": "The proof that a series without repeated terms is a composition series exactly when it cannot be refined turns subgroups between G_(i+1) and G_i into subgroups of G_i/G_(i+1); Exercise 3(b) lifts a series of a quotient."
+      },
+      {
+        "id": "grp.homs.third-isomorphism",
+        "reason": "Proof B of the theorem on series through a normal subgroup identifies the factors of a pulled-back series with factors of the quotient."
+      },
+      {
+        "id": "grp.homs.second-isomorphism",
+        "reason": "The solution of Exercise 13 identifies (N cap G_i)/(N cap G_(i+1)) with a normal subgroup of G_i/G_(i+1)."
+      },
+      {
+        "id": "grp.homs.simple-abelian",
+        "reason": "Both proofs of the theorem on cyclic groups and the proof of the theorem on abelian groups use that an abelian group is simple exactly when it has prime order."
+      },
+      {
+        "id": "grp.cosets.lagrange",
+        "reason": "The length bound in Proof B of existence (a chain of subgroups of a finite group G without repeated terms has at most log_2 |G| steps) applies Lagrange's theorem to each step; Proof A for cyclic groups gets the orders of the factors of a cyclic group from it."
+      },
+      {
+        "id": "grp.cosets.index-multiplicative",
+        "reason": "The length bound in Proof B of existence multiplies the indices of the steps of a chain; the solution of Exercise 10(a) uses [G:N] = [G:M][M:N]."
+      },
+      {
+        "id": "grp.cosets.quotient-of-cyclic",
+        "reason": "Proof A of the theorem on cyclic groups uses that a quotient of a cyclic group is cyclic of the expected order."
+      },
+      {
+        "id": "grp.foundations.subgroups-of-cyclic",
+        "reason": "Both proofs of the theorem on cyclic groups use that C_n has exactly one subgroup of each order d dividing n, and that the one of order e lies in the one of order d exactly when e divides d."
+      },
+      {
+        "id": "grp.foundations.subgroups-of-infinite-cyclic",
+        "reason": "The witness that Z has no composition series uses that every non-trivial subgroup of Z is infinite cyclic."
+      },
+      {
+        "id": "grp.permutations.normal-subgroups-of-s4",
+        "reason": "The example of S_4 and A_4 reads off their maximal normal subgroups from the lists of normal subgroups."
+      },
+      {
+        "id": "grp.permutations.normal-subgroups-of-sn",
+        "reason": "The example of S_5 and Exercise 8 use that for n >= 5 the normal subgroups of S_n are 1, A_n and S_n."
+      },
+      {
+        "id": "grp.permutations.an-simple",
+        "reason": "The example of S_5, Exercise 8 and the false statements with witness A_5 use that A_n is simple for n >= 5."
+      },
+      {
+        "id": "grp.permutations.finitary-alternating-group-simple",
+        "reason": "The example of an infinite group with a composition series, the witness that subgroups need not inherit composition series, and Exercises 6, 7 and 14 use that the even permutations of finite support of an infinite set form a simple group."
+      },
+      {
+        "id": "grp.sylow.no-simple-below-60",
+        "reason": "Used only to show that A_5 is a smallest witness to two false statements."
+      },
+      {
+        "id": "grp.classification.order-up-to-7",
+        "reason": "Lists the groups of order at most 7. Used for the minimality of V_4 in the false statement on uniqueness and of S_3 in Exercise 7(b); in Exercise 2 to know that no group of order 4 or 6 is simple and to recognise the non-abelian subgroups <r^2, s> and <r^2, rs> of order 6 of D_6 as S_3; and in Exercises 3(a) and 3(b) to recognise a non-abelian group of order 6 as S_3."
+      },
+      {
+        "id": "grp.zoo.s3",
+        "reason": "The example of S_3 reads its normal subgroups 1, A_3, S_3 off the data sheet."
+      },
+      {
+        "id": "grp.cosets.index-two-normal",
+        "reason": "Exercise 2 (the subgroups of index 2 of D_4, Q_8 and D_6) and Exercise 14(e) (the translations in D_infinity) use that a subgroup of index 2 is normal."
+      },
+      {
+        "id": "grp.cosets.dedekind-law",
+        "reason": "Case 2 of the solution of Exercise 13 uses Dedekind's law to get G_i = G_(i+1) A_i from G_i N = G_(i+1) N."
+      },
+      {
+        "id": "grp.cosets.finite-index-contains-normal",
+        "reason": "The solution of Exercise 16 uses that a subgroup of finite index contains a normal subgroup of finite index."
+      },
+      {
+        "id": "grp.pgroups.centre-nontrivial",
+        "reason": "The solution of Exercise 12 uses that a non-trivial finite p-group has non-trivial centre, to show that a simple p-group is abelian."
+      },
+      {
+        "id": "grp.products.subgroups-of-cp-squared",
+        "reason": "The solution of Exercise 11(b) uses that C_p x C_p has exactly p + 1 subgroups of order p."
+      },
+      {
+        "id": "grp.series.normal-closure-series",
+        "reason": "The proof in Exercise 17 decides subnormality of a reflection subgroup by its normal closure series (a subgroup is subnormal exactly when that series reaches it); the Where else of Exercise 15 refers to it."
+      },
+      {
+        "id": "grp.zoo.q8-subgroup-lattice",
+        "reason": "Exercise 2 takes from it that -1 is the only element of order 2 of Q_8, so that its subgroups of order 4 are the cyclic groups <i>, <j>, <k>."
+      },
+      {
+        "id": "grp.zoo.pruefer-group-subgroups",
+        "reason": "The comparison after the proofs of existence uses that the subgroups of Z(p^infinity) are its finite layers and itself, forming one chain, so that it has the descending chain condition on subgroups and no maximal proper subgroup."
+      },
+      {
+        "id": "grp.homs.false-every-group-has-maximal-normal",
+        "reason": "The remark after the theorem on maximal normal subgroups takes from it that (Q, +) has no maximal normal subgroup, the witness that finiteness is needed."
+      },
+      {
+        "id": "grp.permutations.centre-of-sn",
+        "reason": "Exercise 4(b) distinguishes S_5 from A_5 x C_2 by the trivial centre of S_5."
+      },
+      {
+        "id": "grp.permutations.sign",
+        "reason": "Exercise 7(c) defines the sign of a permutation of finite support through the sign on a finite set containing its support, and uses that it is a homomorphism there."
+      },
+      {
+        "id": "grp.zoo.z",
+        "reason": "The opening pair and the first false statement use the integers under addition."
+      },
+      {
+        "id": "grp.zoo.v4",
+        "reason": "V_4 is the smallest group with more than one composition series."
+      }
+    ],
+    "techniques": [
+      "tech.take-a-maximal-normal-subgroup",
+      "tech.induct-on-the-order",
+      "tech.choose-an-extremal-object",
+      "tech.iterate-until-the-chain-stabilises",
+      "tech.lift-from-a-quotient",
+      "tech.assemble-from-normal-subgroup-and-quotient",
+      "tech.restrict-and-project-a-series",
+      "tech.apply-dedekind-modular-law",
+      "tech.induct-along-a-series",
+      "tech.combine-all-conjugates",
+      "tech.test-against-infinite-groups",
+      "tech.search-the-small-groups-first",
+      "tech.drop-a-hypothesis"
+    ],
+    "connections": [
+      {
+        "from": "grp.series.composition-series",
+        "rel": "uses",
+        "to": "grp.series.subnormal-subgroup",
+        "reason": "A composition series is a subnormal series whose factors are simple, so each of its terms is a subnormal subgroup."
+      },
+      {
+        "from": "grp.series.composition-iff-unrefinable",
+        "rel": "uses",
+        "to": "grp.homs.correspondence",
+        "reason": "The subgroups that can be inserted between G_(i+1) and G_i are the preimages of the normal subgroups of G_i/G_(i+1), by the correspondence theorem."
+      },
+      {
+        "from": "grp.series.composition-series-exists",
+        "rel": "uses",
+        "to": "grp.series.maximal-normal-subgroup",
+        "reason": "Proof A takes a maximal normal subgroup at each step, so that the top factor is simple, and continues inside it."
+      },
+      {
+        "from": "grp.series.maximal-normal-subgroup",
+        "rel": "specialises",
+        "to": "grp.order.maximal-normal-subgroup-exists",
+        "reason": "A finite group is finitely generated, so the finite case is a case of the statement for finitely generated groups; the finite case needs only a choice of largest order, not Zorn's lemma."
+      },
+      {
+        "from": "grp.series.composition-series-through-a-normal-subgroup",
+        "rel": "specialises",
+        "to": "grp.series.refine-to-composition-series",
+        "reason": "Lesson 04 proves, by the Schreier refinement theorem, that in any group with a composition series every subnormal series without repetition refines to one; here the group is finite and the length bound log_2 |G| does the work."
+      },
+      {
+        "from": "grp.series.jordan-holder",
+        "rel": "uses",
+        "to": "grp.series.composition-iff-unrefinable",
+        "reason": "The proof of Jordan-Holder from the Schreier refinement theorem needs that a composition series has no proper subnormal refinement, so that refining it only repeats terms."
+      },
+      {
+        "from": "grp.series.composition-series-of-cyclic-groups",
+        "rel": "illuminates",
+        "to": "grp.series.arithmetic-from-jordan-holder",
+        "reason": "Composition series of C_n are the ordered factorisations of n into primes, so the Jordan-Holder theorem for C_n is the uniqueness of prime factorisation."
+      },
+      {
+        "from": "grp.series.abelian-composition-series",
+        "rel": "uses",
+        "to": "grp.homs.simple-abelian",
+        "reason": "The factors of a composition series of an abelian group are simple abelian groups, hence of prime order, and the order formula then makes the group finite."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/composition_series.py"
+      ],
+      "attack": {
+        "date": "2026-12-05",
+        "objections": 21,
+        "open": 0,
+        "note": "two rounds: round 1 read the whole lesson; round 2 the 17 changed units and units with an error or gap, and the assumes list"
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 119,
+      "last": 125,
+      "text": "# Composition series\n\nThroughout, a series of a group $G$ is written downwards, $G = G_0 \\ge G_1 \\ge \\cdots \\ge G_n = 1$, as in [[grp.series.subnormal-subgroup]]. It is subnormal when $G_{i+1} \\trianglelefteq G_i$ for each $i$; its factors are the groups $G_i / G_{i+1}$; its length is $n$, repeated terms counted. Refinements and proper refinements are as in [[grp.series.refinement]]. A group is *simple* if it is not trivial and its only normal subgroups are $1$ and itself ([[grp.homs.simple-group]]); the trivial group is not simple. $C_n$ is the cyclic group of order $n$, and $D_n$ is the dihedral group of order $2n$.\n\n## Two cases first"
+    },
+    {
+      "first": 158,
+      "last": 159,
+      "text": "## Statements"
+    },
+    {
+      "first": 217,
+      "last": 218,
+      "text": "## Proofs"
+    },
+    {
+      "first": 371,
+      "last": 372,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 461,
+      "last": 462,
+      "text": "## Exercises"
+    },
+    {
+      "first": 865,
+      "last": 941,
+      "text": "## Techniques in this lesson\n\n**[[tech.take-a-maximal-normal-subgroup]]: choose a maximal normal subgroup $M$, so that $G/M$ is simple, and continue inside $M$.** Used in Proof A of [[grp.series.composition-series-exists]], in Proof B for cyclic groups, in the examples of $S_3$, $A_4$, $S_4$ and $S_5$, and in Exercise 2. Where else: [[grp.series.jordan-holder]] (the proof through two maximal normal subgroups); [[grp.series.counting-composition-series]].\n\n**[[tech.induct-on-the-order]]: prove a statement about finite groups by strong induction on the order.** Used in Proof A of existence. Where else: [[grp.sylow.existence]]; [[grp.actions.cauchy]].\n\n**[[tech.choose-an-extremal-object]]: take a largest or smallest object of a kind and show it has the property.** Used in the proof of [[grp.series.maximal-normal-subgroup]] (a proper normal subgroup of largest order), in Proof B of existence (a longest series) and in Exercise 6(c). Where else: [[grp.sylow.containment]]; [[grp.abelian.finite-structure]].\n\n**[[tech.iterate-until-the-chain-stabilises]]: repeat a construction and use a bound or a chain condition to find where it stops.** Used in Proof A of [[grp.series.composition-series-through-a-normal-subgroup]]: insert a term while some factor is not simple; the length bound stops the insertions. Where else: [[grp.series.chain-conditions]]; [[grp.series.fitting-lemma]].\n\n**[[tech.lift-from-a-quotient]]: solve the problem in $G/N$ and take preimages.** Used in the proof of [[grp.series.composition-iff-unrefinable]], in Proof B of [[grp.series.composition-series-through-a-normal-subgroup]] and in Exercise 3. Where else: [[grp.homs.correspondence]]; [[grp.pgroups.subgroups-of-every-order]].\n\n**[[tech.assemble-from-normal-subgroup-and-quotient]]: prove a property of $G$ from the same property of $N$ and of $G/N$.** Used in Exercise 6(d) and Exercise 16, where a composition series of $G$ is spliced from one of $N$ and one of $G/N$. Where else: [[grp.series.series-with-factors-in-a-class]]; [[grp.solvable.closure-properties]].\n\n**[[tech.restrict-and-project-a-series]]: intersect a series with a subgroup, or push it into a quotient.** Used in Exercises 6(a) and 13. Where else: [[grp.series.series-on-subgroups-and-quotients]]; [[grp.solvable.closure-properties]].\n\n**[[tech.apply-dedekind-modular-law]]: intersect a factorisation with a subgroup containing one factor.** Used in Exercise 13, Case 2. Where else: [[grp.series.schreier-refinement]] (through the butterfly lemma); [[grp.cosets.dedekind-law]].\n\n**[[tech.induct-along-a-series]]: handle one factor at a time, down a series.** Used in the proof of [[grp.series.abelian-composition-series]] and in Exercise 9. Where else: [[grp.series.jordan-holder]]; [[grp.solvable.solvable-group]].\n\n**[[tech.combine-all-conjugates]]: make a subgroup normal by taking its core or its normal closure.** Used in Exercise 16 (a normal subgroup inside a subgroup of finite index) and Exercise 17 (the normal closure series of a reflection subgroup). Where else: [[grp.series.normal-closure-series]]; [[grp.cosets.core]].\n\n**[[tech.test-against-infinite-groups]]: check a statement in $\\mathbb{Z}$, $\\mathbb{Q}$, $\\mathbb{Q}/\\mathbb{Z}$, $D_\\infty$ and infinite permutation groups.** Used in the false statements on existence and on subgroups, and in Exercises 6(b) and 14. Where else: [[grp.homs.false-every-group-has-maximal-normal]]; [[grp.series.chain-conditions]].\n\n**[[tech.search-the-small-groups-first]]: test on the standard small groups.** Used for the minimality of $V_4$, of $S_3$ (Exercise 7) and of $A_5$, and in Exercises 5 and 17. Where else: [[grp.zoo.counterexamples]].\n\n**[[tech.drop-a-hypothesis]]: remove one hypothesis and look for a witness.** Used in [[grp.series.false-unrefinable-series-is-a-composition-series]] (the hypothesis \"without repeated terms\") and in the remark that finiteness is needed for [[grp.series.maximal-normal-subgroup]]. Where else: [[grp.series.false-subnormal-defect-at-most-two]].\n\nExercises 1, 4, 8, 10, 11, 12 and 15 use none of these. Each says so in its solution, with what it uses in their place.\n\n## Connections\n\n- **What the lesson uses.** Series, subnormal series and refinements from lesson 01 ([[grp.series.subnormal-subgroup]], [[grp.series.refinement]]); the order formula, induced series and splicing from lesson 02 ([[grp.series.order-from-factors]], [[grp.series.series-on-subgroups-and-quotients]], [[grp.series.splicing-series]]); from the cluster on homomorphisms, simple groups, the correspondence theorem and the equivalence \"maximal normal exactly when the quotient is simple\" ([[grp.homs.simple-group]], [[grp.homs.correspondence]], [[grp.homs.maximal-normal-subgroup]]), and the simple abelian groups ([[grp.homs.simple-abelian]]). The theorem that composition series are the series that cannot be refined uses the correspondence theorem and nothing about finiteness.\n- **What uses it.** The Schreier refinement theorem and the Jordan–Hölder theorem ([[grp.series.schreier-refinement]], [[grp.series.jordan-holder]]): one proof of Jordan–Hölder rests on the fact that a composition series cannot be properly refined, another on taking two different maximal normal subgroups. The counting of composition series in [[grp.series.counting-composition-series]] starts from Proof A of existence. Solvable groups ([[grp.solvable.solvable-group]]) are, among finite groups, those whose composition factors have prime order.\n- **What it specialises.** The theorem on refining a series is the finite case of [[grp.series.refine-to-composition-series]], which needs the Schreier refinement theorem when the group is infinite. The existence of maximal normal subgroups in finite groups is a case of [[grp.order.maximal-normal-subgroup-exists]] for finitely generated groups.\n- **What it illuminates.** The composition series of $C_n$ are the ordered prime factorisations of $n$, so the Jordan–Hölder theorem for $C_n$ is the uniqueness of prime factorisation ([[grp.series.arithmetic-from-jordan-holder]]). In the other direction, the theorem on abelian groups proves Jordan–Hölder for finite abelian groups from that arithmetic.\n- **What it is easily confused with.** A maximal normal subgroup is not a maximal subgroup, and a maximal subgroup is not a maximal normal subgroup (Exercise 5). A series that cannot be refined is a composition series only if it has no repeated terms. Having a composition series is not having finite order, and it does not pass to arbitrary subgroups. Each of these is a false statement or an exercise above, with a witness.\n\n## Check record\n\n**Script.** `checks/composition_series.py` (plain Python, no libraries) builds the groups as permutation groups, finds normal subgroups as joins of normal closures of elements, and lists all composition series by descending through maximal normal subgroups. It asserts: the claims about $\\mathbb{Z}/12$ in the pair (the claims about $\\mathbb{Z}$ are not checked by script, so the pair is marked `none`); every claim of the examples of cyclic groups, of $S_3$, $A_4$, $S_4$ (including that $S_4$ is not simple and that $\\langle (1\\,2)(3\\,4) \\rangle$ is one of the terms $K$) and of $S_5$ (including that $120$ has five prime factors); the witnesses to the false statements on unrefinable series ($C_2$), on uniqueness ($V_4$, and one series each for $1$, $C_2$, $C_3$, $C_4$), on maximal normal subgroups and on length ($A_5$); and the answers to Exercises 1, 2, 3, 4 and 5 (for Exercise 2 also the squares of $D_4$, that the subgroups of order $4$ of $Q_8$ are the three generated by its six elements of order $4$, and that $\\langle r^2, s \\rangle$ and $\\langle r^2, rs \\rangle$ in $D_6$ have order $6$ and are not abelian). For Exercise 4 it also checks, on the five groups of order $12$ ($C_{12}$, $C_2 \\times C_6$, $A_4$, $D_6$, $\\mathrm{Dic}_3$), the remark in its Where else that groups of order $12$ have composition factors $C_2, C_2, C_3$; that these five are all the groups of order $12$ is not checked by script, and the remark is a pointer to [[grp.series.groups-with-given-small-factors]]. For the minimality of $A_5$ in two false statements, the lesson gives a proof from [[grp.sylow.no-simple-below-60]]; the script also checks the two statements on the 112 groups of order less than $60$ that it builds (all cyclic groups $C_1$ to $C_{59}$, the dihedral groups $D_3$ to $D_{29}$, and 26 others: $V_4$, $S_3$, $A_4$, $S_4$, $Q_8$, $\\mathrm{Dic}_3$, $SL_2(\\mathbb{F}_3)$ and direct products of small groups). That search is not exhaustive. The script also checks instances only, which do not earn the mark `script`: Exercise 7(a) and 7(b) (part (c) is about infinite groups, which no script builds, so Exercise 7 is not marked `script`); the formula of [[grp.series.composition-series-of-cyclic-groups]] for $n \\le 300$ (counting chains of divisors with prime steps) and on the groups $C_n$ for $n = 1, 2, 6, 8, 9, 12, 30, 36$; Exercise 8 for $n = 5$; Exercise 10(c); Exercise 11 for $C_{72}$, $C_2 \\times C_2$, $C_3 \\times C_3$, $C_5 \\times C_5$; Exercise 12 for seven groups of orders $8$ and $9$; the conclusion of Exercise 13(a) for every normal subgroup and every composition series of eight groups; Exercise 15 for seven groups; and Exercise 17 for $3 \\le n \\le 24$.\n\n**Attack.**\n\n### Round 1 (attack of the whole lesson)\n\nOn 5 December 2026 one attacker, given only this file, read every unit, re-derived every proof and solution, and recomputed by brute force: $D_4$ has $7$ composition series, $D_6$ has $4$, $A_4$ and $S_4$ have $3$ each, $Q_8$ has $3$, $C_{30}$ has $6$; the series of $C_{12}$, $C_6$ and $C_8$; the single refinement in Exercise 3(b); the values $10$ and $6$ in Exercise 11; the subnormal subgroups of $S_4$ in Exercise 15(c); and that $\\langle s \\rangle$ is a term of a composition series of $D_n$ for $n = 4, 8$ and not for $n = 3, 5, 6, 12$. Every main proof was re-derived without objection. It raised twelve objections. All are answered; none is open, and no unit is disputed. Every unit is now marked `attacked`.\n\n**The objections, and what was done about each.**\n\n1. [[x.grp.series.composition-series.13]], error. Part (b) asked to show that \"each factor of the given series is a factor of exactly one of them\". Factors of different series are compared only up to isomorphism, and so read the claim is false: for $V_4 > \\langle x \\rangle > 1$ and $N = \\langle x \\rangle$, $C_2$ is a factor of both series. **Fixed.** Part (b) now asks for the statement about indices: each $i$ is in exactly one case of (a), and $G_i / G_{i+1}$ is isomorphic to a factor of the series of $N$ or of $G/N$ according to the case. The solution ends with a proof of this and gives the $V_4$ example to show why the statement is about indices.\n2. Front matter `assumes`, and Exercises 2, 3, 11, 12, 13, 14, 16, 17, gap. Solutions cited units not in `assumes`: [[grp.cosets.dedekind-law]] (Exercise 13), [[grp.pgroups.centre-nontrivial]] (12), [[grp.products.subgroups-of-cp-squared]] (11(b)), [[grp.cosets.index-two-normal]] (14(e), and used uncited in 2), [[grp.cosets.finite-index-contains-normal]] (16), [[grp.series.normal-closure-series]] (17). Exercise 2 used the groups of orders $4$ and $6$ uncited, and the reason for [[grp.classification.order-up-to-7]] named 3(b) where 3(a) cites it. **Fixed.** All six are in `assumes` with reasons; Exercise 2 now cites [[grp.cosets.index-two-normal]] and [[grp.classification.order-up-to-7]], Exercise 3(b) cites the latter, and its reason now names every use (the false statement on uniqueness, Exercises 2, 3(a), 3(b) and 7(b)). [[grp.zoo.s3]] was added for objection 8.\n3. The comparison after the two proofs of existence (inside [[grp.series.composition-series-exists.proof-take-a-series-of-greatest-length]]), unclear, close to error. \"Proof A generalises to any group in which the descent is forced to stop, which again is a chain condition\" is false if read as the descending chain condition: the Prüfer group $\\mathbb{Z}(p^\\infty)$ has it on all subgroups, has no composition series, and has no maximal normal subgroup. **Fixed.** The sentence now asks for both things Proof A needs (a maximal normal subgroup at each non-trivial step, and a descent that reaches $1$), gives $\\mathbb{Z}(p^\\infty)$ as the reason both are needed, and says both hold under the ascending and the descending chain condition on subnormal subgroups.\n4. [[x.grp.series.composition-series.07]] and this record, gap. Exercise 7 was marked `script`, but 7(c) is about $\\mathrm{FSym}(\\mathbb{N})$ and $\\mathrm{FAlt}(\\mathbb{N}) \\times C_2$, which no script builds; and 7(a), 7(c), 4(a), 4(b) have many right answers, so rule marking needs a stated criterion. **Fixed.** Exercise 7 is marked `attacked` only, the script's line for it says it covers parts (a) and (b), and the Script paragraph above lists it among the instances. Exercises 4 and 7 now have a *Marking* paragraph after the answer: in 4(a), 4(b) any pairwise non-isomorphic groups shown to have the stated factors; in 7(a) any group shown to have exactly two composition series; in 7(c) any infinite group shown to have one of length $2$; 7(b) is fixed up to isomorphism.\n5. [[x.grp.series.composition-series.06]], unclear. \"Give a proof or a witness for each\" cannot be marked by a rule. **Fixed** in the wording, and **answered** on the marking: FORMAT.md section 5 defines a `true-false` exercise as rule-marked on the verdict, with the reason in the solution, so `marking=rule` stays. The statement now says that only the four verdicts are marked and that the solution gives a proof or a witness for each.\n6. [[x.grp.series.composition-series.15]], gap. In (c), \"Neither $\\langle (1\\,2) \\rangle$ nor $\\langle (1\\,2\\,3) \\rangle$ is subnormal in $S_4$\" had no reason. **Fixed.** The solution now observes that the argument \"last terms are bottom\" in (b) used only that $S$ is simple and subnormal, so a simple subnormal subgroup is bottom; each of the two is simple, and neither is one of the three bottom subgroups found. The script already asserted both non-subnormality claims.\n7. [[x.grp.series.composition-series.09]], nit. Under rule marking, B, E, A, D, F was also defensible, D announcing the induction and F supplying its step. **Fixed.** Line D now begins \"Applying the step just made for $i = n-1, \\dots, 0$ in turn\", so it must follow F, and the solution says so.\n8. [[grp.series.eg-s3-a4-s4]], nit. For $S_4$ the candidate $1$ was never excluded, and the normal subgroups of $S_3$ were listed without a citation. **Fixed.** The $S_4$ item now says $1$ is not maximal normal because $S_4$ is not simple ($V_4$ is normal), and the $S_3$ item cites [[grp.zoo.s3]]. The script asserts that $S_4$ is not simple.\n9. [[grp.series.eg-groups-without-composition-series]], nit. \"That $\\mathbb{Z} \\times F$ has no composition series for any finite group $F$ is part of Exercise 14\", but Exercise 14 treats only $F = C_2$ and $S_3$. **Fixed.** It now says the case $F = S_3$ is Exercise 14(d) and $F = C_2$ is 14(c), and that the argument of 14(d) works for every finite $F$.\n10. [[x.grp.series.composition-series.07]], Where else, nit. \"Every term has exactly one maximal normal subgroup\" is wrong for the last term $1$. **Fixed.** It now says \"every non-trivial term\", and names the series whose terms are meant.\n11. [[x.grp.series.composition-series.06]], Where else for (c), nit. In \"has all such series of length at most $n$\", \"such\" could be read as \"composition series\". **Fixed.** It now says \"every subnormal series without repeated terms has length at most $n$\".\n12. [[x.grp.series.composition-series.17]], nit. The proof called $\\langle \\rho^2, s \\rangle$ \"a dihedral group of order $m$\" also for $m = 2, 4$, outside $D_n$ with $n \\ge 3$, and the recursion passes through these. **Fixed.** The proof now says what \"$D_m = \\langle \\rho, s \\rangle$\" means (generators and relations), that for $m = 4, 2, 1$ it is $D_4$, $V_4$, $C_2$, and that the computation uses only the relations, so it applies unchanged.\n\n### Round 2 (second attack: changed units and units with an error or gap)\n\nOn 5 December 2026 a second attacker examined the seventeen units changed in round 1 or touched by an error or gap: Proof B of existence with the comparison after it ([[grp.series.composition-series-exists.proof-take-a-series-of-greatest-length]]), [[grp.series.eg-s3-a4-s4]], [[grp.series.eg-s5]], [[grp.series.eg-groups-without-composition-series]] and Exercises 2, 3, 4, 6, 7, 9, 11, 12, 13, 14, 15, 16 and 17; and the `assumes` list. It recomputed by brute force the counts of composition series of $S_3$ ($1$), $A_4$ ($3$), $S_4$ ($3$), $S_5$ ($1$), $D_4$ ($7$), $Q_8$ ($3$), $D_6$ ($4$), $V_4$ ($3$), $C_{72}$ ($10$) and $C_5 \\times C_5$ ($6$); the maximal normal subgroups of $A_4$ and $S_4$; Exercise 3(a) and 3(b); that $S_4$ has $30$ subgroups, $7$ of them subnormal, with the bottom subgroups as stated; and that $\\langle s \\rangle$ is subnormal in $D_n$, $3 \\le n \\le 24$, exactly for $n = 4, 8, 16$. It re-derived Proof B of existence and Exercises 6, 9, 11, 12, 13, 14, 15, 16 (main argument) and 17 without objection, and found the round-1 fixes 2 and 5 to 12 correct. It raised nine objections. All are answered; none is open, and no unit is disputed. Every unit it examined stays marked `attacked`.\n\n1. The comparison after the proofs of existence (in [[grp.series.composition-series-exists.proof-take-a-series-of-greatest-length]]), error. It credited the argument for groups with chain conditions to Proof B, which needs a bound on lengths known in advance; under the ascending and descending chain conditions on subnormal subgroups the argument is Proof A, and the paragraph's own last sentence said so. \"Proof A generalises to any group in which ... the descent reaches $1$\" was close to a tautology, and \"groups with operators\" was unsupported. This also completes round-1 objection 3. **Fixed.** The paragraph now says Proof B generalises word for word only under a length bound (Exercise 6(c)), and proves the chain-condition case by Proof A: normal subgroups of a term of the descent are subnormal in $G$ by transitivity, so the ascending condition gives a maximal normal subgroup at each step, and the descending condition stops the descent, which can stop only at $1$. The tautology and the mention of groups with operators are gone.\n2. [[x.grp.series.composition-series.04]] and [[x.grp.series.composition-series.07]], unclear (marking). The *Marking* paragraphs ask a marker to assess an argument, which is not marking by a fixed rule. **Fixed.** Both exercises are now `marking=judged`, and each *Marking* paragraph says what a reader must check.\n3. [[x.grp.series.composition-series.16]], unclear. \"The interesting cases are groups such as $\\mathrm{FAlt}(\\mathbb{N}) \\times C_2$\" misled: there every subgroup of finite index contains $\\mathrm{FAlt}(\\mathbb{N}) \\times 1$ and is normal, a case of Exercise 13. **Fixed.** The remark now proves that, and gives instead $G = \\mathrm{FAlt}(\\mathbb{N}) \\times S_3$ with $H = \\mathrm{FAlt}(\\mathbb{N}) \\times \\langle (1\\,2) \\rangle$, of index $3$ and not normal.\n4. [[x.grp.series.composition-series.04]], gap. The solution applied [[grp.series.order-from-factors]], a statement about finite groups, to a group not known to be finite. **Fixed.** The solution now proves by induction up the series that $G_i$ is finite with $|G_i| = |G_i / G_{i+1}|\\,|G_{i+1}|$, and says this is the argument of Part 1 of the proof for abelian groups.\n5. [[grp.series.composition-series-exists.proof-take-a-series-of-greatest-length]] and `assumes`, nit. The length bound, stated for any chain without repeated terms, was justified by the order formula for series, while the reason for [[grp.cosets.lagrange]] claimed it. **Fixed.** The bound is now stated for any chain of subgroups and proved from Lagrange's theorem at each step and [[grp.cosets.index-multiplicative]]; the proof's *Uses* and the reasons for both units say so, and the reason for [[grp.series.order-from-factors]] no longer claims the bound.\n6. The comparison after the proofs of existence, nit. The facts about $\\mathbb{Z}(p^\\infty)$ had no source. **Fixed.** They now cite [[grp.zoo.pruefer-group-subgroups]] (its subgroups are its finite layers and itself; it has no maximal proper subgroup), with the one-line reason for the descending chain condition; the unit is in `assumes`.\n7. [[x.grp.series.composition-series.02]], nit. The lists of subgroups of order $4$ of $D_4$ and of index $2$ of $Q_8$ had no reason for completeness, and recognising $\\langle r^2, s \\rangle$, $\\langle r^2, rs \\rangle$ as $S_3$ was not in the reason for [[grp.classification.order-up-to-7]]. **Fixed.** For $D_4$ the solution now argues, as for $D_6$, that a subgroup of index $2$ contains the squares $e, r^2$ and is $\\langle r^2 \\rangle$ together with one of three cosets; for $Q_8$ it uses that $-1$ is its only element of order $2$ ([[grp.zoo.q8-subgroup-lattice]], now in `assumes`), so subgroups of order $4$ are cyclic; for $D_6$ it shows the two subgroups of order $6$ are not abelian. The reason for [[grp.classification.order-up-to-7]] names this use. The script asserts the new claims.\n8. [[x.grp.series.composition-series.04]] and [[x.grp.series.composition-series.07]], nit. \"$S_5$ has trivial centre\" and the sign on permutations of finite support had no source or reason. **Fixed.** Exercise 4(b) cites [[grp.permutations.centre-of-sn]]; Exercise 7(c) now defines the sign through a finite set containing the support, shows it does not depend on that set, and gets the homomorphism property from [[grp.permutations.sign]]. Both units are in `assumes`.\n9. Front matter `assumes`, nit. The reason for [[grp.series.order-from-factors]] omitted the false statement on length, and [[grp.homs.false-every-group-has-maximal-normal]] was cited but not listed. **Fixed.** The reason now names the false statement on length; the unit is in `assumes`, with the remark after the theorem on maximal normal subgroups as its use."
+    }
+  ],
+  "units": [
+    "grp.series.pair-c12-and-z",
+    "grp.series.composition-series",
+    "grp.series.maximal-normal-subgroup",
+    "grp.series.composition-iff-unrefinable",
+    "grp.series.composition-series-exists",
+    "grp.series.composition-series-through-a-normal-subgroup",
+    "grp.series.composition-series-of-cyclic-groups",
+    "grp.series.abelian-composition-series",
+    "grp.series.maximal-normal-subgroup.proof-take-a-largest-proper-normal-subgroup",
+    "grp.series.composition-iff-unrefinable.proof-insert-a-normal-subgroup-of-a-factor",
+    "grp.series.composition-series-exists.proof-descend-through-maximal-normal-subgroups",
+    "grp.series.composition-series-exists.proof-take-a-series-of-greatest-length",
+    "grp.series.composition-series-through-a-normal-subgroup.proof-refine-until-the-length-bound",
+    "grp.series.composition-series-through-a-normal-subgroup.proof-splice-composition-series-of-the-factors",
+    "grp.series.composition-series-of-cyclic-groups.proof-chains-of-divisors",
+    "grp.series.composition-series-of-cyclic-groups.proof-choose-the-top-factor-and-induct",
+    "grp.series.abelian-composition-series.proof-simple-abelian-is-cyclic-of-prime-order",
+    "grp.series.eg-cyclic-groups",
+    "grp.series.eg-s3-a4-s4",
+    "grp.series.eg-s5",
+    "grp.series.eg-infinite-simple-group",
+    "grp.series.eg-groups-without-composition-series",
+    "grp.series.false-every-group-has-a-composition-series",
+    "grp.series.false-unrefinable-series-is-a-composition-series",
+    "grp.series.false-composition-series-is-unique",
+    "grp.series.false-subgroups-inherit-composition-series",
+    "grp.series.false-maximal-normal-subgroup-is-a-maximal-subgroup",
+    "grp.series.false-length-is-the-number-of-prime-factors",
+    "x.grp.series.composition-series.01",
+    "x.grp.series.composition-series.02",
+    "x.grp.series.composition-series.03",
+    "x.grp.series.composition-series.04",
+    "x.grp.series.composition-series.05",
+    "x.grp.series.composition-series.06",
+    "x.grp.series.composition-series.07",
+    "x.grp.series.composition-series.08",
+    "x.grp.series.composition-series.09",
+    "x.grp.series.composition-series.10",
+    "x.grp.series.composition-series.11",
+    "x.grp.series.composition-series.12",
+    "x.grp.series.composition-series.13",
+    "x.grp.series.composition-series.14",
+    "x.grp.series.composition-series.15",
+    "x.grp.series.composition-series.16",
+    "x.grp.series.composition-series.17"
+  ]
+}

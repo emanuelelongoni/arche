@@ -1,0 +1,27 @@
+id: grp.sylow.sylow-of-normal-subgroup
+kind: statement
+cluster: sylow
+status: draft
+body: |-
+  **Theorem (Sylow subgroups of a normal subgroup).** Let $N$ be a normal subgroup of the finite group $G$ and $P \in \operatorname{Syl}_p(G)$.
+
+  (a) $P \cap N$ is a Sylow $p$-subgroup of $N$.
+
+  (b) Every Sylow $p$-subgroup $Q$ of $N$ has this form: there is a Sylow $p$-subgroup $P'$ of $G$ containing $Q$, and $Q = P' \cap N$ for every such $P'$.
+
+  (c) $n_p(N)$ divides $n_p(G)$. More exactly, $n_p(G) = n_p(N) \cdot [N_G(P \cap N) : N_G(P)]$.
+
+  Normality of $N$ is needed for (a) ([[grp.sylow.false-intersection-with-subgroup-is-sylow]]) and for the divisibility in (c) ([[grp.sylow.false-sylow-count-divides]]). Part (b) holds for every subgroup in place of $N$: it is part (a) of [[grp.sylow.sylow-of-subgroup]], and Proof B below proves it without using that $N$ is normal.
+source:
+  path: lessons/groups/sylow/04-normalisers-and-inheritance.md
+  first: 177
+  last: 187
+references:
+- grp.sylow.false-intersection-with-subgroup-is-sylow
+- grp.sylow.false-sylow-count-divides
+- grp.sylow.sylow-of-subgroup
+relations:
+- relation: contrasts-with
+  target: grp.sylow.false-intersection-with-subgroup-is-sylow
+  reason: For a normal subgroup N every Sylow subgroup of G meets N in a Sylow subgroup of N; for a subgroup
+    that is not normal this fails already in S_3, and only some conjugate works.

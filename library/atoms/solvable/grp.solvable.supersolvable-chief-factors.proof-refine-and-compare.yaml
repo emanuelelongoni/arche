@@ -1,0 +1,50 @@
+id: grp.solvable.supersolvable-chief-factors.proof-refine-and-compare
+kind: proof
+cluster: solvable
+status: draft
+body: |-
+  **Proof B of the theorem on chief factors: refine to prime steps, then compare chief series.**
+
+  *Idea.* A cyclic factor can be cut into prime steps by subgroups that are normal in $G$, because a cyclic group has only one subgroup of each order. A normal series with prime steps is a chief series, and all chief series have the same factors.
+
+  *(a) $\Rightarrow$ (b).* Let $G = G_0 \ge \dots \ge G_n = 1$ be a normal series with cyclic factors. Suppose some factor $G_i/G_{i+1}$ has order $m$ that is neither $1$ nor a prime, and let $q$ be a prime dividing $m$. The cyclic group $G_i/G_{i+1}$ has exactly one subgroup of order $m/q$ ([[grp.foundations.subgroups-of-cyclic]]); write it $Y/G_{i+1}$ with $G_{i+1} \le Y \le G_i$. For $g \in G$, conjugation by $g$ maps $G_i$ onto $G_i$ and $G_{i+1}$ onto $G_{i+1}$, both being normal in $G$, so it maps $Y$ onto a subgroup $Y'$ with $G_{i+1} \le Y' \le G_i$ and $|Y'/G_{i+1}| = |Y/G_{i+1}| = m/q$; by uniqueness $Y' = Y$. So $Y$ is normal in $G$. Inserting $Y$ replaces the factor $G_i/G_{i+1}$ by $G_i/Y$, of prime order $q$, and $Y/G_{i+1}$, a subgroup of a cyclic group and so cyclic, of order $m/q$. Both new factors have order greater than $1$, since $m/q > 1$ when $m$ is not a prime, so the number of factors of order greater than $1$ has grown by one. That number cannot exceed the number of prime factors of $|G|$, counted with multiplicity, because the orders of the factors multiply to $|G|$ (Lagrange's theorem, one step at a time). So after finitely many insertions every factor has order $1$ or a prime; deleting repeated terms gives (b).
+
+  *(b) $\Rightarrow$ (c).* Let $G = G_0 > \dots > G_n = 1$ be a normal series whose factors have prime order; it has no repeated terms. A normal subgroup $L$ of $G$ with $G_{i+1} < L < G_i$ would give $|L/G_{i+1}|$ a divisor of the prime $|G_i/G_{i+1}|$ other than $1$ and that prime, which Lagrange's theorem rules out. So the series cannot be refined, and it is a chief series.
+
+  *(c) $\Rightarrow$ (d).* Any two chief series of $G$ have the same factors up to isomorphism and order ([[grp.series.chief-jordan-holder]]). If one has all its factors of prime order, so has every other.
+
+  *(d) $\Rightarrow$ (a).* $G$ has a chief series ([[grp.series.chief-series-exists]]); its factors have prime order, so they are cyclic. The "in particular" follows as at the end of Proof A. $\blacksquare$
+
+
+  *Comparing the two proofs.* Proof B is shorter, but it leans on the Jordan–Hölder theorem for chief series, and the step (c) $\Rightarrow$ (d) is where all the work of that theorem is spent. Proof A needs no comparison of series: it shows directly that every chief factor is a section of one factor of any given normal series, which is a small case of the Schreier refinement theorem ([[grp.series.schreier-refinement]]) proved by hand, and it explains *why* the answer is a prime: a cyclic minimal normal subgroup has only one subgroup of each prime order, and that subgroup is normal. Proof B's step (b) $\Rightarrow$ (c) is what Proof A of the tower theorem reuses, to see that a reordered series is still a chief series. Both proofs use the same fact about cyclic groups, that a subgroup is determined by its order; in Proof A it makes a subgroup of a chief factor normal, in Proof B it makes a subgroup of a cyclic factor normal.
+source:
+  path: lessons/groups/solvable/09-supersolvable-groups.md
+  first: 266
+  last: 283
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.foundations.subgroups-of-cyclic]], [[grp.cosets.lagrange]], [[grp.series.chief-jordan-holder]],
+    [[grp.series.chief-series-exists]].'
+- atom: grp.foundations.subgroups-of-cyclic
+  citation: '[[grp.foundations.subgroups-of-cyclic]], [[grp.cosets.lagrange]], [[grp.series.chief-jordan-holder]],
+    [[grp.series.chief-series-exists]].'
+- atom: grp.series.chief-jordan-holder
+  citation: '[[grp.foundations.subgroups-of-cyclic]], [[grp.cosets.lagrange]], [[grp.series.chief-jordan-holder]],
+    [[grp.series.chief-series-exists]].'
+- atom: grp.series.chief-series-exists
+  citation: '[[grp.foundations.subgroups-of-cyclic]], [[grp.cosets.lagrange]], [[grp.series.chief-jordan-holder]],
+    [[grp.series.chief-series-exists]].'
+legacy_target: grp.solvable.supersolvable-chief-factors
+references:
+- grp.cosets.lagrange
+- grp.foundations.subgroups-of-cyclic
+- grp.series.chief-jordan-holder
+- grp.series.chief-series-exists
+- grp.series.schreier-refinement
+annotations:
+  uses_note:
+  - '[[grp.foundations.subgroups-of-cyclic]], [[grp.cosets.lagrange]], [[grp.series.chief-jordan-holder]],
+    [[grp.series.chief-series-exists]].'
+  packaging:
+  - A cycle of implications; (a) $\Rightarrow$ (b) by repeated insertion, which stops because the number
+    of non-trivial factors is bounded.

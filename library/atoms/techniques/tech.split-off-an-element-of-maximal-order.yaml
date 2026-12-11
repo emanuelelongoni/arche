@@ -1,0 +1,50 @@
+id: tech.split-off-an-element-of-maximal-order
+kind: technique
+cluster: techniques
+status: draft
+body: 'In a finite abelian p-group, take an element of the largest order: the cyclic subgroup it generates
+  has a complement, so split it off and induct.'
+source:
+  path: lessons/techniques/registry.yaml
+details:
+  id: tech.split-off-an-element-of-maximal-order
+  name: Split off a cyclic subgroup of maximal order
+  move: 'In a finite abelian p-group, take an element of the largest order: the cyclic subgroup it generates
+    has a complement, so split it off and induct.'
+  cue: A finite abelian group to be written as a product of cyclic groups.
+  instances:
+  - grp.abelian.finite-structure
+  - grp.abelian.exponent
+  - grp.abelian.invariant-factors
+  - grp.classification.order-8
+  near:
+  - tech.choose-an-extremal-object
+  - tech.split-with-a-section
+  - tech.split-cases-by-largest-element-order
+  - tech.compute-order-as-lcm
+references: []
+relations:
+- relation: catalogue-instance
+  target: grp.abelian.exponent
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.abelian.finite-structure
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.abelian.invariant-factors
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.classification.order-8
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: confusable-with
+  target: tech.choose-an-extremal-object
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.compute-order-as-lcm
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.split-cases-by-largest-element-order
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.split-with-a-section
+  reason: The technique catalogue identifies these moves as easily confused.

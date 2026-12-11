@@ -1,0 +1,36 @@
+id: x.grp.homs.aut-of-cyclic.07.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** (a) $C_2 \times C_2 \times C_2 \times C_3 \times C_4$ (the factors in any order), of order $96$. (b) $16$. (c) $12$.
+
+  (a) $360 = 8 \cdot 9 \cdot 5$, pairwise coprime prime powers. By [[grp.homs.units-mod-n-decomposition]], $(\mathbb{Z}/360)^\times \cong (\mathbb{Z}/8)^\times \times (\mathbb{Z}/9)^\times \times (\mathbb{Z}/5)^\times$. The first factor is $C_2 \times C_2$ ([[grp.homs.units-mod-power-of-two]]), the second is cyclic of order $6$ and the third cyclic of order $4$ ([[grp.homs.units-mod-odd-prime-power]]). The order is $4 \cdot 6 \cdot 4 = 96 = \varphi(360)$. To reach factors of prime-power order, split $C_6 \cong C_2 \times C_3$ ([[grp.products.crt]]): $(\mathbb{Z}/360)^\times \cong C_2 \times C_2 \times C_2 \times C_3 \times C_4$. By [[grp.abelian.finite-structure]] the orders $2, 2, 2, 3, 4$ of such factors are determined by the group, so this is the only answer up to the order of the factors; other correct decompositions, such as $C_2 \times C_2 \times C_6 \times C_4$ or $C_2 \times C_2 \times C_2 \times C_{12}$, are the same group with some factors merged.
+
+  (b) Every solution is a unit modulo $360$, since $x \cdot x \equiv 1$, so the solutions with $0 \le x < 360$ correspond to the elements of $(\mathbb{Z}/360)^\times$ that square to $1$. An element of a direct product squares to the identity exactly when each coordinate does. In $C_2 \times C_2$ all $4$ elements do; in $C_6$ and in $C_4$, exactly $2$ do (the elements of the unique subgroup of order $2$). So there are $4 \cdot 2 \cdot 2 = 16$ solutions.
+
+  (c) The order of an element of a direct product is the least common multiple of the orders of its coordinates ([[grp.products.order-in-product]]). The coordinates have orders dividing $2$, $6$ and $4$, so every order divides $\operatorname{lcm}(2, 6, 4) = 12$; and an element whose coordinates in $(\mathbb{Z}/8)^\times$, $(\mathbb{Z}/9)^\times$, $(\mathbb{Z}/5)^\times$ have orders $1$, $6$, $4$ (for instance the unit $\equiv 1 \pmod 8$, $\equiv 2 \pmod 9$, $\equiv 2 \pmod 5$, which is $137$) has order $\operatorname{lcm}(1, 6, 4) = 12$. So the largest order is $12$, and in particular the group is not cyclic.
+source:
+  path: lessons/groups/homomorphisms/10-aut-of-cyclic.md
+  first: 615
+  last: 634
+solves: x.grp.homs.aut-of-cyclic.07
+techniques:
+- atom: tech.compute-order-as-lcm
+  citation: '[[tech.compute-order-as-lcm]].'
+references:
+- grp.abelian.exponent
+- grp.abelian.finite-structure
+- grp.homs.units-mod-n-decomposition
+- grp.homs.units-mod-odd-prime-power
+- grp.homs.units-mod-power-of-two
+- grp.permutations.order-from-cycle-type
+- grp.products.crt
+- grp.products.order-in-product
+- tech.compute-order-as-lcm
+annotations:
+  technique_note:
+  - '[[tech.compute-order-as-lcm]].'
+  related_uses:
+  - Element orders in products are computed the same way for permutations from their disjoint cycles ([[grp.permutations.order-from-cycle-type]]);
+    the largest order $12$ is the exponent of the group, in the sense of [[grp.abelian.exponent]].

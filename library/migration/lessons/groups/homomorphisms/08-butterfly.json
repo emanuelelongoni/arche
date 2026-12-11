@@ -1,0 +1,290 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.homs.butterfly",
+    "title": "Zassenhaus's butterfly lemma",
+    "cluster": "grp.homs",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.cosets.normal-subgroup",
+        "reason": "Every statement is about normal subgroups; the hand proof of the normality theorem uses that x N x^{-1} is contained in N for every x of the larger group, and that the inclusion for all x (so also for x^{-1}) gives equality."
+      },
+      {
+        "id": "grp.cosets.normaliser",
+        "reason": "Proof A of the normality theorem shows that L_0 is normal in L by showing that the normaliser of L_0 in L, a subgroup, contains A_0 and A cap B; Exercise 3 shows A_0 normal in D_6 in the same way, from the generators r and s."
+      },
+      {
+        "id": "grp.cosets.normalising-product",
+        "reason": "Proof A of the normality theorem obtains that A_0(A cap B) and A_0(A cap B_0) are subgroups because the second factor normalises A_0; the reduction in Exercise 16(a) obtains A_0 C and B_0 C as subgroups in the same way."
+      },
+      {
+        "id": "grp.cosets.normal-intersection-and-product",
+        "reason": "Proof A of the normality theorem uses that the product of two normal subgroups of A cap B is a normal subgroup; Exercise 6(b) uses that intersections and products of normal subgroups of G are normal in G, and Exercise 13(a) that MN and M cap N are normal in G."
+      },
+      {
+        "id": "grp.cosets.permutable-subgroups",
+        "reason": "Proof A of the lemma on the body and the wings uses that a normal subgroup permutes with every subgroup: (A cap B_0)A_0 = A_0(A cap B_0) and C L_0 = L_0 C; the repair in Exercise 9 makes the first of these rearrangements, and Exercise 11 uses NH = HN."
+      },
+      {
+        "id": "grp.cosets.dedekind-law",
+        "reason": "Proof A of the lemma on the body and the wings computes (A cap B) cap A_0(A cap B_0) by Dedekind's law, with A cap B_0 inside A cap B; Exercise 9 repairs a step with it."
+      },
+      {
+        "id": "grp.cosets.coset-equality",
+        "reason": "Proof C of the butterfly lemma and the solution of Exercise 14 rewrite x L_0 = x' L_0 as x^{-1} x' in L_0, and likewise for R_0 and K; the solution of Exercise 10 uses the direction from membership to equality for K (x' in Kx = xK gives x'K = xK)."
+      },
+      {
+        "id": "grp.cosets.quotient-group",
+        "reason": "The three quotients L/L_0, C/K and R/R_0, with the product (xN)(yN) = xyN, are the groups the lemma compares."
+      },
+      {
+        "id": "grp.cosets.lagrange",
+        "reason": "The opening pair and the false statement without normality use that the order of a subgroup of a finite group divides the order of the group (3 does not divide 8; 4 does not divide 6); Exercise 2(a) uses it for V_4 cap T (an order dividing 4 and 3), Exercise 7 to bound the order of a proper subgroup of S_3 or D_4, and Exercises 12 and 17 to compare orders."
+      },
+      {
+        "id": "grp.cosets.product-formula",
+        "reason": "Exercise 12 counts the sets A_0 C, A_0(A cap B_0) and K with |HK| = |H||K| / |H cap K|, which holds for any two finite subgroups; the sign example (|V_4 B| = 24, |V_4 B_0| = 12), Exercise 2(a) (|V_4 T| = 12), Exercise 3(a) (|A_0 B| = 12) and Exercise 17(a) (|V_4 B| = 24) count products in the same way."
+      },
+      {
+        "id": "grp.cosets.index-two-normal",
+        "reason": "Case 2 of the opening pair uses that a subgroup of index 2 is normal for V_4 in the dihedral group of order 8 and for A_3 in the copy of S_3 fixing 4; the sign example uses it for A_3 in that copy of S_3."
+      },
+      {
+        "id": "grp.foundations.intersection-of-subgroups",
+        "reason": "Proof A of the normality theorem uses that A_0 cap B and A cap B_0 are subgroups."
+      },
+      {
+        "id": "grp.foundations.lattice-of-z",
+        "reason": "The opening pair, the example in the integers, the false statements in Z and Exercises 1, 4 and 15 compute in Z with mZ cap nZ = lcm(m, n)Z and mZ + nZ = gcd(m, n)Z."
+      },
+      {
+        "id": "grp.homs.canonical-projection",
+        "reason": "Proof B of the normality theorem and Proof B of the butterfly lemma start from the projection A -> A/A_0, a surjective homomorphism with kernel A_0."
+      },
+      {
+        "id": "grp.homs.kernel-normal",
+        "reason": "Proof B of the normality theorem obtains A_0 cap B and A cap B_0 as kernels of restrictions of projections, hence normal in A cap B."
+      },
+      {
+        "id": "grp.homs.image-of-normal-subgroup",
+        "reason": "Proof B of the normality theorem uses part 1 (the image of a subgroup is a subgroup) for P = pi(A cap B); it and Proof B of the butterfly lemma use part 2, that the image of a normal subgroup of A cap B is normal in the image of A cap B."
+      },
+      {
+        "id": "grp.homs.image-preimage-formulas",
+        "reason": "Proof B of the normality theorem and Proof B of the butterfly lemma compute f^{-1}(f(X)) = X ker f = (ker f) X, in either order as part 1 of the formulas states, to identify L, L_0 and K as preimages, and f(f^{-1}(Y)) = Y cap im f."
+      },
+      {
+        "id": "grp.homs.preimage-of-subgroup",
+        "reason": "Proof B of the normality theorem and Proof B of the butterfly lemma: a preimage of a subgroup is a subgroup containing the kernel (for L, L_0 and K), and a preimage of a normal subgroup is normal."
+      },
+      {
+        "id": "grp.homs.second-isomorphism",
+        "reason": "Proof A of the butterfly lemma applies the second isomorphism theorem inside L to H = A cap B and N = L_0; Exercises 2, 11 and 13 compare the lemma with it."
+      },
+      {
+        "id": "grp.homs.correspondence-for-surjections",
+        "reason": "Proof B of the butterfly lemma applies the correspondence along the surjections L -> P and A cap B -> P, where P is the image of A cap B in A/A_0, to obtain both quotient isomorphisms with P/P_0."
+      },
+      {
+        "id": "grp.homs.correspondence",
+        "reason": "Exercise 4 finds the subgroups of the cyclic group of order 36 and their intersections and sums by the correspondence with the subgroups of Z that contain 36Z."
+      },
+      {
+        "id": "grp.homs.first-isomorphism",
+        "reason": "The proof of Exercise 10 ends with the first isomorphism theorem for a surjection L -> C/K with kernel L_0; the solution of Exercise 14 obtains C/K isomorphic to the graph Gamma from the homomorphism delta with kernel K."
+      },
+      {
+        "id": "grp.homs.isomorphism-equivalence",
+        "reason": "Proofs A and B of the butterfly lemma compose two isomorphisms to obtain L/L_0 isomorphic to R/R_0."
+      },
+      {
+        "id": "grp.zoo.z",
+        "reason": "The opening pair, the example on gcd and lcm and Exercises 1 and 15 take place in the integers."
+      },
+      {
+        "id": "grp.zoo.s4",
+        "reason": "The opening pair, the sign example, the example of two Sylow subgroups and Exercises 7, 16 and 17 take place in S_4; Exercise 17(b) uses its list of subgroups."
+      },
+      {
+        "id": "grp.permutations.normal-subgroups-of-s4",
+        "reason": "Exercise 17(b) uses that the normal subgroups of S_4 are 1, V_4, A_4 and S_4."
+      },
+      {
+        "id": "grp.zoo.eg-v4-normal-in-s4",
+        "reason": "The sign example and Exercise 17(a) use that V_4, the identity with the three products of two disjoint transpositions, is normal in S_4; Exercise 2(a) deduces from it that V_4 is normal in A_4."
+      },
+      {
+        "id": "grp.zoo.a4",
+        "reason": "Exercise 2 works in A_4 with V_4 as its normal subgroup of order 4; Exercise 17(b) uses that the normal subgroups of A_4 are 1, V_4 and A_4."
+      },
+      {
+        "id": "grp.cosets.centre",
+        "reason": "The example of two Sylow subgroups takes A_0 and B_0 to be centres of dihedral subgroups of order 8, which are normal in them."
+      },
+      {
+        "id": "grp.cosets.prime-order-cyclic",
+        "reason": "Exercise 7 (a group of order 2 or 3 is cyclic, hence abelian) and Exercise 17(b) (a group of order 2, 3 or 5 is abelian)."
+      },
+      {
+        "id": "grp.cosets.order-of-element-divides",
+        "reason": "Exercises 7 and 17(b): in a group of order 4 every element has order 1, 2 or 4."
+      },
+      {
+        "id": "grp.foundations.exponent-two-abelian",
+        "reason": "Exercises 7 and 17(b): a group of order 4 with no element of order 4 has x^2 = e for every x, and so is abelian."
+      },
+      {
+        "id": "grp.zoo.v4",
+        "reason": "The false statement on distributing intersections and Exercises 6(a) and 9 use the Klein four-group, in which the product of two different elements of order 2 is the third."
+      },
+      {
+        "id": "grp.zoo.dn",
+        "reason": "Exercise 3 works in D_6 with r^6 = s^2 = e and s r s^{-1} = r^{-1}."
+      }
+    ],
+    "techniques": [
+      "tech.slide-across-the-diamond",
+      "tech.apply-dedekind-modular-law",
+      "tech.multiply-by-a-normal-subgroup",
+      "tech.check-on-generators",
+      "tech.show-normal-as-a-kernel",
+      "tech.work-in-a-quotient",
+      "tech.lift-from-a-quotient",
+      "tech.identify-a-quotient-by-a-surjection",
+      "tech.check-well-definedness",
+      "tech.turn-coset-equality-into-membership",
+      "tech.map-into-a-product-by-components",
+      "tech.search-the-small-groups-first",
+      "tech.tabulate-and-guess",
+      "tech.ask-what-the-proof-used",
+      "tech.drop-a-hypothesis",
+      "tech.look-at-the-smallest-case"
+    ],
+    "connections": [
+      {
+        "from": "grp.homs.butterfly",
+        "rel": "uses",
+        "to": "grp.homs.second-isomorphism",
+        "reason": "Proof A applies the second isomorphism theorem inside L = A_0(A cap B) to H = A cap B and N = L_0, once for each wing."
+      },
+      {
+        "from": "grp.homs.butterfly",
+        "rel": "generalises",
+        "to": "grp.homs.second-isomorphism",
+        "reason": "Exercise 11: with A = G, A_0 = N, B = H and B_0 = {e} the lemma reads HN/N isomorphic to H/(H cap N)."
+      },
+      {
+        "from": "grp.homs.butterfly-body-meets-wings",
+        "rel": "uses",
+        "to": "grp.cosets.dedekind-law",
+        "reason": "Proof A computes (A cap B) cap A_0(A cap B_0) as (A_0 cap B)(A cap B_0) by Dedekind's law, with A cap B_0 inside A cap B."
+      },
+      {
+        "from": "grp.homs.butterfly",
+        "rel": "uses",
+        "to": "grp.homs.correspondence-for-surjections",
+        "reason": "Proof B passes to A/A_0, where both the wing L/L_0 and the body quotient C/K become P/P_0 for the image P of A cap B."
+      },
+      {
+        "from": "grp.series.schreier-refinement",
+        "rel": "uses",
+        "to": "grp.homs.butterfly",
+        "reason": "Each factor of the two refinements in Schreier's theorem is matched with a factor of the other by one application of the lemma to a step G_{i+1} normal in G_i of one series and a step H_{j+1} normal in H_j of the other; Exercise 13 does this for two series of length 2, with one configuration for each of the four pairs of steps."
+      },
+      {
+        "from": "grp.homs.false-intersection-distributes",
+        "rel": "contrasts-with",
+        "to": "grp.cosets.dedekind-law",
+        "reason": "Intersection does not distribute over products of subgroups (witness in V_4); Dedekind's law is the case that holds, when one factor lies in the subgroup intersected with, and that is the case the lemma needs."
+      },
+      {
+        "from": "grp.homs.butterfly",
+        "rel": "illuminates",
+        "to": "grp.products.goursat",
+        "reason": "Exercise 14: the image of A cap B in L/L_0 x R/R_0 is the graph of the butterfly isomorphism, a subgroup of the product of the kind Goursat's lemma describes."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/butterfly.py"
+      ],
+      "attack": {
+        "date": "2026-12-05",
+        "objections": 25,
+        "open": 0,
+        "note": "two rounds: round 1 read the whole lesson; round 2 the 15 units changed in round 1, the units with an error or gap, and the front matter"
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 109,
+      "last": 117,
+      "text": "# Zassenhaus's butterfly lemma\n\nThroughout, $G$ is a group with identity $e$. For subsets $X, Y$ of $G$ write $XY = \\lbrace xy : x \\in X,\\ y \\in Y \\rbrace$; in an additive group this is the sum $X + Y$. A subgroup $N$ of a group $H$ is normal in $H$, written $N \\trianglelefteq H$, when $hNh^{-1} = N$ for every $h \\in H$ ([[grp.cosets.normal-subgroup]]); then the cosets of $N$ in $H$ form the quotient group $H/N$ ([[grp.cosets.quotient-group]]). Permutations compose right to left: $(\\sigma\\tau)(i) = \\sigma(\\tau(i))$.\n\nThe second isomorphism theorem ([[grp.homs.second-isomorphism]]) takes one subgroup and one normal subgroup and matches two sides of a diamond. The butterfly lemma takes two pairs, a subgroup with a normal subgroup inside it on each side, and matches three quotients built from them. It is the tool that compares two series of subgroups term by term ([[grp.series.schreier-refinement]]).\n\n## Two cases first"
+    },
+    {
+      "first": 154,
+      "last": 155,
+      "text": "## Statements"
+    },
+    {
+      "first": 219,
+      "last": 220,
+      "text": "## Proofs"
+    },
+    {
+      "first": 360,
+      "last": 361,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 446,
+      "last": 447,
+      "text": "## Exercises"
+    },
+    {
+      "first": 875,
+      "last": 959,
+      "text": "## Techniques in this lesson\n\n**[[tech.slide-across-the-diamond]]: pass between $H/(H \\cap N)$ and $HN/N$.** Used in Proof A of the butterfly lemma (inside $L$, with $H = C$ and $N = L_0$), in Exercise 2(a) and in Exercise 13 (the two middle matchings). Where else: [[grp.homs.second-isomorphism]] itself and its corollary [[grp.homs.complement-copies-quotient]]; the refinement of series, [[grp.series.schreier-refinement]].\n\n**[[tech.apply-dedekind-modular-law]]: intersect a factorisation with a subgroup that contains one factor.** Used in Proof A of the lemma on the body and the wings, and in the repair in Exercise 9. Where else: [[grp.cosets.dedekind-law]] and [[grp.cosets.modular-identity-for-permuting-subgroups]]; the modular law for normal subgroups, [[grp.cosets.normal-lattice-modular]].\n\n**[[tech.multiply-by-a-normal-subgroup]]: the product of a subgroup with a subgroup it normalises is a subgroup, of order $|H||N|/|H \\cap N|$.** Used in Proof A of the normality theorem (for $L$ and $L_0$), in the reduction of Exercise 16(a), and for the orders in Exercises 2, 3 and 12. Where else: [[grp.homs.second-isomorphism]], part 1; [[grp.cosets.product-formula]].\n\n**[[tech.check-on-generators]]: show the elements with a property form a subgroup containing a generating set.** Used in Proof A of the normality theorem: the normaliser of $L_0$ in $L$ contains $A_0$ and $C$, which generate $L$; in Exercise 3, where the normaliser of $A_0$ contains the generators $r$ and $s$ of $D_6$; and in the reduction of Exercise 16(a), where $A_0 \\trianglelefteq A_0 C$ is checked on the elements of $A_0$ and $C$. Where else: [[grp.cosets.normality-on-generators]]; [[grp.foundations.check-on-generators]].\n\n**[[tech.show-normal-as-a-kernel]]: prove a subgroup normal by exhibiting a homomorphism with that kernel.** Used in Proof B of the normality theorem (part 1) and in Exercise 10, where $L_0$ comes out as the kernel of a map onto $C/K$. Where else: [[grp.homs.kernel-normal]]; $A_n$ as the kernel of the sign, [[grp.permutations.alternating-group]].\n\n**[[tech.work-in-a-quotient]] and [[tech.lift-from-a-quotient]]: pass to $A/A_0$, solve there, take preimages.** Used in Proof B of the normality theorem and Proof B of the butterfly lemma, where $L$, $L_0$ and $K$ are recovered as preimages of $P$, $P_0$ and $P_0$. Where else: [[grp.homs.correspondence]]; induction through a normal subgroup, [[grp.homs.eg-induct-through-a-normal-subgroup-of-prime-order]].\n\n**[[tech.identify-a-quotient-by-a-surjection]] and [[tech.check-well-definedness]].** Exercise 10 identifies $L/L_0$ with $C/K$ by a surjection out of $L$, and its missing step is the well-definedness check for a map defined through a factorisation $ax$. Proof C of the butterfly lemma checks well-definedness of $\\theta$ through the chain $(\\ast)$. Where else: [[grp.homs.first-isomorphism]]; [[grp.homs.quotient-universal-property]].\n\n**[[tech.turn-coset-equality-into-membership]]: rewrite $xN = x'N$ as $x^{-1}x' \\in N$.** Used in Proof C of the butterfly lemma, where the chain $(\\ast)$ turns both coset equalities into membership in $K$; the solutions of Exercises 10 and 14 make the same rewriting in passing, inside other moves. Where else: [[grp.cosets.coset-equality]]; [[grp.cosets.quotient-group]].\n\n**[[tech.map-into-a-product-by-components]]: combine two homomorphisms into one into a product.** Used in Exercise 14. Where else: [[grp.products.crt]]; [[grp.products.goursat]].\n\n**[[tech.search-the-small-groups-first]].** Used in Exercises 6 and 7 to find witnesses. Where else: [[grp.zoo.counterexamples]].\n\n**[[tech.tabulate-and-guess]].** Used in Exercise 15. Where else: [[grp.foundations.totient-sum]].\n\n**[[tech.ask-what-the-proof-used]] and [[tech.drop-a-hypothesis]].** Used in Exercise 16, and in the false statement without normality. Where else: part 5 of [[grp.homs.second-isomorphism]]; [[grp.homs.false-third-without-normal-middle]].\n\n**[[tech.look-at-the-smallest-case]].** The opening pair works out the smallest instances, wings of order $2$, before any statement. Where else: [[grp.homs.pair-s4-and-integers]].\n\nExercises 1, 4, 5, 8, 11 and 17 use none of the registered techniques; each says so and says what it does in place of one.\n\n## Connections\n\n- **What the lemma uses.** The normality theorem uses only closure properties of normal subgroups and normalisers ([[grp.cosets.normal-intersection-and-product]], [[grp.cosets.normalising-product]]), or, in Proof B, kernels and preimages. Proof A of the lemma on the body and the wings is Dedekind's law ([[grp.cosets.dedekind-law]]). Proof A of the butterfly lemma is the second isomorphism theorem ([[grp.homs.second-isomorphism]]) applied twice; Proof B is the correspondence along a surjection ([[grp.homs.correspondence-for-surjections]]); Proof C needs only the lemma.\n- **What it generalises.** The second isomorphism theorem is the case $A = G$, $A_0 = N$, $B = H$, $B_0 = \\lbrace e \\rbrace$ (Exercise 11). For finite groups, the equality of orders is a count with the product formula that needs no normality (Exercise 12).\n- **What uses it.** Schreier's refinement theorem ([[grp.series.schreier-refinement]]) inserts the subgroups $G_{i+1}(G_i \\cap H_j)$ into one series $(G_i)$ and $H_{j+1}(H_j \\cap G_i)$ into the other series $(H_j)$, and the lemma, applied to the steps $G_{i+1} \\trianglelefteq G_i$ and $H_{j+1} \\trianglelefteq H_j$, matches the factors ([[grp.series.butterfly-grid]]); Exercise 13 is the case of two series of length $2$. The Jordan–Hölder theorem ([[grp.series.jordan-holder]]) follows. The series cluster's lessons on subnormal series, refinements and composition series are written, and its lesson on Schreier's theorem is planned; it cites this lemma rather than proving it again.\n- **What it illuminates.** The image of the body in the product of the two wings is the graph of the isomorphism (Exercise 14), a subgroup of the product of the kind Goursat's lemma describes ([[grp.products.goursat]]).\n- **What it is easily confused with.** The bottom of the body is $(A_0 \\cap B)(A \\cap B_0)$, not $A_0 \\cap B_0$ ([[grp.homs.false-butterfly-denominator]]). The wings are slices of $A/A_0$ and $B/B_0$, not the whole quotients ([[grp.homs.false-wing-is-whole-quotient]]). The lower subgroups are normal in the upper ones next to them, not in $A$ or $B$ ([[grp.homs.false-lower-wing-normal-in-a]]). Intersection does not distribute over products; Dedekind's law is the special case that holds ([[grp.homs.false-intersection-distributes]]).\n- No connection was looked for outside group theory, apart from the identity of gcd and lcm in $\\mathbb{Z}$ ([[grp.homs.eg-butterfly-gcd-lcm]]), which the lemma proves as a statement about integers.\n\n## Check record\n\n**Written** on 5 December 2026.\n\n**Attack, round 1 (5 December 2026).** An independent agent, given only this file, read the whole lesson. It re-derived by hand every proof (both proofs of the normality theorem, both proofs of the lemma on the body and the wings, the three proofs of the butterfly lemma) and every exercise solution, checking each warrant and citation, and recomputed with throwaway scripts, permutations composed right to left: all $30$ subgroups and all $8649$ butterfly configurations of $S_4$ (the conclusions of the three theorems in each), the configurations with $A \\ne B$, $A_0 \\ne \\lbrace e \\rbrace$ and non-abelian wings (exactly four, none with $B_0 \\ne \\lbrace e \\rbrace$), every configuration of $S_3$ and $D_4$ for Exercise 7, the weak lemma of Exercise 16 on all $12729$ configurations of $S_4$ that meet its hypotheses, the examples, Exercises 1 to 4, the table of Exercise 15(a), and the identity of gcd and lcm with the rule of Exercise 15 for all $a \\mid a' \\le 60$, $b \\mid b' \\le 60$. Every concrete computation checked out. It raised $14$ objections: one error (a false sentence), five gaps (warrants, front matter, the claim about Exercise 13), one point of unclear wording and seven nits. All $14$ were fixed, $0$ answered without a change, and $0$ are open; no unit is disputed. Every unit was examined in this round; the units changed in answer to an objection are listed for the next round.\n\n1. **`grp.homs.false-wing-is-whole-quotient`, error.** \"Why it is tempting\" said that in Case 2 of the pair and in the sign example the left wing is all of $A/A_0$. In the sign example $L_0 = A_4 \\ne V_4 = A_0$, so the left wing is $S_4/A_4$, of order $2$, not $S_4/V_4$, of order $6$; there it is the right wing that is the whole of $B/B_0$. *Fixed:* it now says that in Case 2 both wings are the whole quotients, $A/A_0$ and $B/B_0$, and that in the sign example the right wing is all of $B/B_0$. (In Case 2, $L = A$, $L_0 = A_0$, $R = B$ and $R_0 = B_0$.) The script now asserts both readings.\n2. **Front matter `assumes`, Exercises 7 and 17(b), gap.** Exercise 17(b) cited [[grp.cosets.prime-order-cyclic]] and [[grp.pgroups.order-p-squared]] for \"a group of order at most $5$ is abelian\", and Exercise 7 used \"a group of order $1$, $2$ or $3$ is cyclic\" without a citation; neither unit was in `assumes`. *Fixed:* Exercise 7 now cites [[grp.cosets.prime-order-cyclic]]. In Exercise 17(b) the citation of the $p$-groups cluster, which comes after this one, was replaced by a short argument: in a group of order $4$ every element has order $1$, $2$ or $4$ ([[grp.cosets.order-of-element-divides]]); an element of order $4$ makes the group cyclic, and otherwise every square is $e$ and the group is abelian ([[grp.foundations.exponent-two-abelian]]). All three ids are in `assumes`, with reasons naming the exercises.\n3. **Front matter, reason for [[grp.cosets.index-two-normal]], gap.** The reason named uses that do not occur ($A_4$ in $S_4$, a subgroup of order $6$ in $D_6$, Exercise 3). *Fixed:* it now names the actual uses: $V_4$ in the dihedral group of order $8$ and $A_3$ in the copy of $S_3$ fixing $4$ in Case 2 of the pair, and $A_3$ in that copy of $S_3$ in the sign example.\n4. **Connection to [[grp.series.schreier-refinement]] and `x.grp.homs.butterfly.13`, gap.** The connection, and the \"Where else\" of Exercise 13, said that each matching comes from one step of each series; but the outer two matchings of Exercise 13 used $\\langle G, MN;\\ G, MN \\rangle$ and $\\langle M \\cap N, \\lbrace e \\rbrace;\\ M \\cap N, \\lbrace e \\rbrace \\rangle$, and neither $MN$ nor $M \\cap N$ is a term of $G \\ge M \\ge \\lbrace e \\rbrace$ or $G \\ge N \\ge \\lbrace e \\rbrace$. *Fixed:* the solution now uses $\\langle G, M;\\ G, N \\rangle$ (with $C = L = R = G$ and $K = L_0 = R_0 = MN$) and $\\langle M, \\lbrace e \\rbrace;\\ N, \\lbrace e \\rbrace \\rangle$ (with $C = L = R = M \\cap N$ and $K = L_0 = R_0 = \\lbrace e \\rbrace$), re-derived here, so that the four configurations are exactly the four pairs of steps, and says so; the check of the hypotheses now needs only $M, N \\trianglelefteq G$. The connection's reason adds \"with one configuration for each of the four pairs of steps\".\n5. **`x.grp.homs.butterfly.16` (a), and the comparison of the three proofs of the butterfly lemma, gap.** The solution said Proof B of the lemma on the body and the wings uses only the normality theorem and the containments, but its part 1 uses $A_0 \\trianglelefteq A$ directly ($x^{-1}ax \\in A_0$); and the comparison said Proofs A and C extend \"without change\" to the weak hypothesis, although Proof A of the lemma permutes $A \\cap B_0$ with $A_0$ by $A_0 \\trianglelefteq A$. *Fixed:* the inventory in the solution now includes that use, through $x^{-1}A_0x = A_0$ for $x \\in C$; the comparison now says the proofs extend once each appeal to $A_0 \\trianglelefteq A$ or $B_0 \\trianglelefteq B$ is replaced by \"$C$ normalises $A_0$\" or \"$C$ normalises $B_0$\", since every such appeal conjugates by an element of $C$ or permutes with a subgroup of $C$, and a subgroup that normalises $A_0$ permutes with it.\n6. **`grp.homs.butterfly-normality.proof-kernels-and-preimages` and `grp.homs.butterfly.proof-kill-a0-first`, gap.** Several steps used $f^{-1}(f(X))$ with the kernel on the other side from the formula as `assumes` recorded it ($X \\ker f$), and Proof B of the butterfly lemma swapped the factors of $K$ while claiming to use only part 1 of the normality theorem. *Fixed:* part 1 of [[grp.homs.image-preimage-formulas]] states both orders, $f^{-1}(f(X)) = XK = KX$, and the text now says so where it is used. The `assumes` reason records both orders; Proof B of the normality theorem says, before its display, that the formula gives the product with the kernel in either order (the kernel being normal in $C$), and in part 3 that it is used with the kernel first; Proof B of the butterfly lemma says the same for $L$ and writes $\\sigma^{-1}(P_0) = (A \\cap B_0)(A_0 \\cap B) = (A_0 \\cap B)(A \\cap B_0) = K$ from the formula, with no appeal to part 2 of the normality theorem.\n7. **`x.grp.homs.butterfly.01`, unclear.** The last sentence contrasted \"all of $B$ is reached on the right\" with \"only a slice of $A/A_0$ on the left\", but $R_0 = 20\\mathbb{Z} \\ne B_0 = 40\\mathbb{Z}$, so the right wing is also a proper slice. *Fixed:* it now says that $R = B$ but $R_0 \\ne B_0$, so each wing is a proper slice, of order $2$, of $A/A_0$ (order $12$) and of $B/B_0$ (order $4$). The script asserts $R_0 = 20 \\ne 40$.\n8. **`x.grp.homs.butterfly.10`, step (i), nit.** The factorisation $ax$ was attributed to part 3 of the normality theorem, and $K \\trianglelefteq C$ is its part 2. *Fixed:* the factorisation is by the definition $L = A_0 C$; $L$ is a group by part 3 and $K \\trianglelefteq C$ by part 2.\n9. **`grp.homs.pair-butterflies-in-z-and-s4`, Case 2, nit.** \"A subgroup of $A \\cap B_0$ has order dividing $8$ and $3$\" gave the wrong reason. *Fixed:* $A \\cap B_0$ is itself a subgroup of $A$ and of $B_0$, so its order divides $8$ and $3$.\n10. **`x.grp.homs.butterfly.02` (c), nit.** The question gave $A$ and $A_0$ but not $B$ and $B_0$. *Fixed:* it now asks whether the lemma applies whatever $B_0 \\trianglelefteq B \\le A_4$ are chosen, and the answer says no, for every choice.\n11. **`x.grp.homs.butterfly.16`, statement, nit.** Parts (a) and (c) stated the moves [[tech.ask-what-the-proof-used]] and [[tech.drop-a-hypothesis]] as instructions. *Fixed:* (a) now asks for a condition weaker than the two normality hypotheses under which the conclusions still hold, and for that version with a proof; (c) asks whether that version is still true when $A_0$ need not lie in $A$, nor $B_0$ in $B$. The method is left to the solution.\n12. **Techniques notes, nit.** Exercise 3 (normality of $A_0$ checked on the generators $r$, $s$) and Exercise 16(a) (\"these generate $A'$\") use [[tech.check-on-generators]] without saying so, and the Techniques section listed [[tech.multiply-by-a-normal-subgroup]] for Exercise 16(a) while that exercise's note did not. *Fixed:* Exercise 3's note adds [[tech.check-on-generators]]; Exercise 16's note adds both techniques and says where each move is made; the Techniques entry for [[tech.check-on-generators]] names Exercises 3 and 16(a).\n13. **Front matter, reasons incomplete, nit.** [[grp.cosets.product-formula]] is also used in the sign example and Exercises 2(a), 3(a) and 17(a); [[grp.homs.first-isomorphism]] also in Exercise 14; [[grp.zoo.eg-v4-normal-in-s4]] also in Exercise 2(a); [[grp.zoo.a4]] also in Exercise 17(b); and \"a centre is normal\", in the example of two Sylow subgroups, had no citation. *Fixed:* the four reasons are extended (that for [[grp.zoo.eg-v4-normal-in-s4]] also names Exercise 17(a), which uses it too), and the example now cites [[grp.cosets.centre]], which is in `assumes`.\n14. **`grp.homs.false-lower-wing-normal-in-a`, witness, nit.** \"$C = A \\cap B_0$\" read as a redefinition of $C$. *Fixed:* \"$C = A \\cap B = \\lbrace e, (1\\,2) \\rbrace$, and $A \\cap B_0 = C$ since $B_0 = B$\".\n\n**Attack, round 2 (5 December 2026).** An independent agent, given only this file, examined the units changed in round 1 and the units with an error or gap objection: the opening pair; Proof B of the normality theorem; Proofs B and C of the butterfly lemma, with the comparison of the three proofs; the example of two Sylow subgroups; the false statements [[grp.homs.false-wing-is-whole-quotient]] and [[grp.homs.false-lower-wing-normal-in-a]]; Exercises 1, 2, 3, 7, 10, 13, 16 and 17; and the front matter (every `assumes` reason against the text, and every connection). It re-derived each of these proofs and solutions by hand, including the Schreier refinement behind Exercise 13, and recomputed with throwaway scripts, permutations composed right to left: the $30$ subgroups and $8649$ configurations of $S_4$, the weak lemma of Exercise 16 on its $12729$ configurations, the four configurations behind Exercise 17, Exercise 7 in $S_3$ and $D_4$, and every concrete claim of the units listed. Every concrete claim checked out, and it found the $14$ round-1 fixes in place. It raised $11$ objections: no error, one gap, four points of unclear wording and six nits. Ten were fixed and one was answered without a change; none is open, and no unit is disputed. Every unit changed in this round had been examined in it, and each change answers an objection on that unit; the changed units are listed for any later round.\n\n1. **`grp.homs.butterfly.proof-wing-to-wing`, gap.** The proof ended \"this gives statements 1 and 2\", but never showed the last clause of statement 1, that the inverse of $xK \\mapsto xL_0$ sends $axL_0$ to $xK$ for $a \\in A_0$, $x \\in C$. *Fixed:* the proof now ends with that clause: $ax = x(x^{-1}ax)$ with $x^{-1}ax \\in A_0 \\subseteq L_0$, because $x \\in A$ and $A_0 \\trianglelefteq A$, so $axL_0 = xL_0$, the image of $xK$.\n2. **Comparison of the three proofs of the butterfly lemma (in `grp.homs.butterfly.proof-wing-to-wing`), unclear.** (a) The last sentence said the lemma \"carries over to the settings in which the series of a group are compared\" because the proofs use only products, intersections, images and preimages; it named no setting, Schreier's theorem uses the lemma inside one group, and Proofs A and C use quotients and cosets. (b) Proof B was said to reach the weaker hypothesis after $A$ is replaced by $A_0C$, omitting $B$. *Fixed:* the sentence of (a) is deleted, since no setting is treated in the library to which it could point; (b) now reads \"after $A$ and $B$ are replaced by $A_0 C$ and $B_0 C$ (Exercise 16)\".\n3. **`grp.homs.butterfly.proof-kill-a0-first`, nit.** In *The body*, the correspondence was applied to $\\ker\\sigma \\le K \\le C$ before $K$ was shown to be a subgroup; and the proof defined $\\sigma$ and $\\rho$ with codomain $A/A_0$, then used them as maps onto $P$. *Fixed:* $K$ is now first shown to be a subgroup of $C$ containing $\\ker\\sigma$, as the preimage of the subgroup $P_0$ ([[grp.homs.preimage-of-subgroup]], part 1), and then the correspondence gives $K \\trianglelefteq C$; the notation paragraph takes $\\sigma : C \\to P$ and $\\rho : L \\to P$ with codomain $P$ from the start, pointing to *The wing* for $\\pi(A_0 C) = \\pi(C)$.\n4. **`x.grp.homs.butterfly.02` (c), unclear.** \"Does the lemma apply ...?\" could be read as \"do its hypotheses hold\" (answer no) or \"does its conclusion hold\" (for $B = V_4$, or $B$ of order at most $2$, it does). *Fixed:* (c) now asks whether there is a choice of $B_0 \\trianglelefteq B \\le A_4$ for which the hypotheses are satisfied; the answer is still no, and the solution adds that the conclusion can still hold, with the instance $B = V_4$, $B_0 = \\lbrace e \\rbrace$ ($C = L = R = V_4$, $K = L_0 = R_0 = A_0$), re-derived here and asserted by the script, and a pointer to Exercise 16.\n5. **`x.grp.homs.butterfly.17`, unclear.** The exercise is `marking=rule`, but (b) said \"Show that there is none\", which asks for a proof. *Fixed:* section 5 of the format does define example-hunt (\"produce an object ... or show none exists\") as rule-marked, the verdict being marked and the reason given in the solution; to make the marked answer explicit, (b) now asks \"Is there such a configuration in $S_4$ ... that also has $B_0 \\ne \\lbrace e \\rbrace$?\", and the answer reads \"No, there is none\", followed by the proof.\n6. **`x.grp.homs.butterfly.10`, \"Where else\", unclear.** It called the exercise \"Proof A of the butterfly lemma unpacked, the body as a common source\", but Proof A maps the body quotient into the wing, while the exercise maps $L$ onto the body quotient, which is why it needs step (ii). *Fixed:* \"Where else\" now says that Proof A gives the same isomorphism in the other direction and needs no such check, that here the map starts from $L$ and an element of $L$ factors as $ax$ in more than one way, so the value must be shown not to depend on the factors; it points to the same check for a factorisation $hk$ in Proof A of [[grp.homs.complement-copies-quotient]] and to the surjection out of a group in Proof A of [[grp.homs.second-isomorphism]]. (Neither proof of the second isomorphism theorem in the library maps $HN$ onto $H/(H \\cap N)$, so the suggested comparison with such a proof was not made.)\n7. **`x.grp.homs.butterfly.07`, nit.** The hand argument for $S_3$ covered only $A \\ne B$, and $D_4$ rested on the script alone. *Fixed:* the solution now treats $A = B$ ($K \\trianglelefteq C = A$ by part 2 of the normality theorem) and, for $A \\ne B$ in either group, notes that one of $A$, $B$ is proper, of order at most $3$ in $S_3$ or $4$ in $D_4$ by Lagrange's theorem, hence abelian (orders $1$, $2$, $3$ as before; order $4$ by the argument of Exercise 17(b)), so that $K$ is normal in it. The script now also asserts that two different subgroups of $D_4$ include one of order at most $4$, and that the subgroups of order at most $4$ of $D_4$ and at most $3$ of $S_3$ are abelian; the `assumes` reasons for [[grp.cosets.lagrange]], [[grp.cosets.order-of-element-divides]] and [[grp.foundations.exponent-two-abelian]] name Exercise 7.\n8. **`x.grp.homs.butterfly.16` (a), nit.** The inventory of the uses of $A_0 \\trianglelefteq A$ in Proof A of the normality theorem left out that $L = A_0 C$ is a subgroup because $C$ normalises $A_0$. *Fixed:* the parenthesis now reads \"in part 1; in part 3, for $L = A_0 C$ and $L_0 = A_0(A \\cap B_0)$ to be subgroups; and for $L_0 \\trianglelefteq L$\".\n9. **`grp.homs.false-wing-is-whole-quotient`, \"Where the argument fails\", nit.** \"Comparing whole quotients is the business of Schreier's theorem\" overstated it: Schreier's theorem matches slices, and the whole quotients need not be isomorphic. *Fixed:* \"Schreier's theorem does not compare the whole quotients either: it cuts each $A/A_0$ into slices, one for each step of the other series, and matches slices with slices.\"\n10. **Front matter `assumes`, nit.** Eight reasons left out uses. *Fixed:* [[grp.cosets.normalising-product]] now names Exercise 16(a); [[grp.cosets.permutable-subgroups]] the repair in Exercise 9 and Exercise 11; [[grp.cosets.normal-intersection-and-product]] Exercise 13(a); [[grp.homs.preimage-of-subgroup]] Proof B of the butterfly lemma; [[grp.homs.image-of-normal-subgroup]] its part 1 in Proof B of the normality theorem; [[grp.cosets.lagrange]] Exercises 2(a) and 7; [[grp.zoo.v4]] Exercise 9; and [[grp.cosets.coset-equality]] Exercise 14, with the use in Exercise 10 described as the direction from membership to equality, for $K$ only.\n11. **Notation, nit.** $P$ names the image $\\pi(C)$ in both Proofs B and a Sylow subgroup in [[grp.homs.eg-butterfly-two-sylows-in-s4]]. *Answered:* each unit says what $P$ is when it first appears, as section 9 of the format asks, and no unit uses both meanings: the two Proofs B never mention the Sylow subgroups, the example never mentions $\\pi$, and Exercise 16(b), the only other unit that refers to the example, names its $Q$ explicitly and never $P$. Renaming either would touch several units, the front matter and the Techniques section for no gain in a reading of any one unit.\n\n**Script.** `checks/butterfly.py` (plain Python, permutations composed right to left as in the text) asserts:\n\n- every concrete claim of the opening pair (both cases: the six subgroups, the cosets, the orders, and that $6$ and $(1\\,3)$ represent the coset other than the identity on all three edges), of the sign example and of the example of two Sylow subgroups (every subgroup listed, the centres, the collapse of the wings in the second choice);\n- the witness of each of the five false statements, the conjugations named and the orders in $\\mathbb{Z}$, including that the four-element set of Witness 1 is not closed and, from round 1, both readings of \"why it is tempting\" in [[grp.homs.false-wing-is-whole-quotient]];\n- the answers of Exercises 1 to 4 (from round 1 also $R_0 \\ne B_0$ in Exercise 1 and that $B$ is abelian in Exercise 3), the witness of Exercise 7 with the claims about $S_3$ and $D_4$ (by trying every configuration in them, and, from round 2, the facts about their subgroups that the hand argument uses), the remark added to Exercise 2(c) in round 2, and Exercise 17: the configuration of (a), the claim of (b) by trying every configuration in $S_4$, and, from round 1, each fact about the subgroups of $S_4$ and $A_4$ that the hand proof of (b) uses;\n- the witnesses in Exercises 5(b), 6(a), 6(c) and 8 (against line U).\n\nIt also checks instances of general claims: for every configuration in $S_4$, the conclusions of the normality theorem, of the lemma on the body and the wings and of the butterfly lemma (orders and the explicit maps), the formula of Exercise 12, and parts (a) and (c) of Exercise 5; part (b) of Exercise 6 on every configuration of normal subgroups of $S_4$; the identity of the example on gcd and lcm and the rule of Exercise 15 for all $a \\mid a' \\le 60$ and $b \\mid b' \\le 60$, with the table of Exercise 15(a); and the weak lemma of Exercise 16 for every configuration in $S_4$ that satisfies its hypotheses, with the instance of Exercise 16(b) and the witness of 16(c). For each exercise of which only part is asserted, the script's output line says which part.\n\n**Marks.** A unit is marked `script` only where the script asserts every concrete claim in it; instances of a general claim, a general proof, and the answer to an order-lines or find-flaw exercise do not earn the mark. So `script` is on the opening pair, the sign example, the example of two Sylow subgroups, the five false statements (each claims that a statement fails, and the witness settles it), and Exercises 1, 2, 3, 4, 7 and 17. In round 1 the mark `script` was removed from Exercises 5 and 6 (their true parts are general claims, checked only on instances), 8 (the order of the lines is not asserted) and 9 (the wrong step is a find-flaw answer); the writer had marked them for their concrete parts alone, which this lesson's own rule does not allow. Every unit is marked `attacked`, since round 1 read the whole lesson and every change made after it answers an objection on the unit changed; every unit changed after round 2 was examined in round 2."
+    }
+  ],
+  "units": [
+    "grp.homs.pair-butterflies-in-z-and-s4",
+    "grp.homs.butterfly-configuration",
+    "grp.homs.butterfly-normality",
+    "grp.homs.butterfly-body-meets-wings",
+    "grp.homs.butterfly",
+    "grp.homs.butterfly-normality.proof-conjugate-by-hand",
+    "grp.homs.butterfly-normality.proof-kernels-and-preimages",
+    "grp.homs.butterfly-body-meets-wings.proof-dedekind",
+    "grp.homs.butterfly-body-meets-wings.proof-chase-elements",
+    "grp.homs.butterfly.proof-diamond",
+    "grp.homs.butterfly.proof-kill-a0-first",
+    "grp.homs.butterfly.proof-wing-to-wing",
+    "grp.homs.eg-butterfly-sign-in-s4",
+    "grp.homs.eg-butterfly-two-sylows-in-s4",
+    "grp.homs.eg-butterfly-gcd-lcm",
+    "grp.homs.false-butterfly-without-normality",
+    "grp.homs.false-intersection-distributes",
+    "grp.homs.false-butterfly-denominator",
+    "grp.homs.false-wing-is-whole-quotient",
+    "grp.homs.false-lower-wing-normal-in-a",
+    "x.grp.homs.butterfly.01",
+    "x.grp.homs.butterfly.02",
+    "x.grp.homs.butterfly.03",
+    "x.grp.homs.butterfly.04",
+    "x.grp.homs.butterfly.05",
+    "x.grp.homs.butterfly.06",
+    "x.grp.homs.butterfly.07",
+    "x.grp.homs.butterfly.08",
+    "x.grp.homs.butterfly.09",
+    "x.grp.homs.butterfly.10",
+    "x.grp.homs.butterfly.11",
+    "x.grp.homs.butterfly.12",
+    "x.grp.homs.butterfly.13",
+    "x.grp.homs.butterfly.14",
+    "x.grp.homs.butterfly.15",
+    "x.grp.homs.butterfly.16",
+    "x.grp.homs.butterfly.17"
+  ]
+}

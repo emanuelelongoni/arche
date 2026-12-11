@@ -1,0 +1,42 @@
+id: grp.cosets.pair-two-towers-of-index-six
+kind: comparison
+cluster: cosets
+status: draft
+body: |-
+  **Two towers, each with total index $6$.**
+
+  *Case 1: $6\mathbb{Z} \le 2\mathbb{Z} \le \mathbb{Z}$, under addition.* The cosets of $2\mathbb{Z}$ in $\mathbb{Z}$ are the even integers and the odd integers. The cosets of $6\mathbb{Z}$ are the six residue classes $r + 6\mathbb{Z}$ with $r = 0, 1, \dots, 5$. Sort the six classes by the coset of $2\mathbb{Z}$ that contains them:
+
+  | Coset of $2\mathbb{Z}$ | the cosets of $6\mathbb{Z}$ inside it |
+  |---|---|
+  | even integers $= 0 + 2\mathbb{Z}$ | $0 + 6\mathbb{Z}$, $2 + 6\mathbb{Z}$, $4 + 6\mathbb{Z}$ |
+  | odd integers $= 1 + 2\mathbb{Z}$ | $1 + 6\mathbb{Z}$, $3 + 6\mathbb{Z}$, $5 + 6\mathbb{Z}$ |
+
+  The second row is the first row moved by $1$.
+
+  *Case 2: $V_4 \le A_4 \le S_4$.* Here $V_4 = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$. The left cosets of $A_4$ in $S_4$ are $A_4$, the even permutations, and $(1\,2) A_4$, the odd ones. The left cosets of $V_4$ inside them:
+
+  | Coset of $A_4$ | the left cosets of $V_4$ inside it |
+  |---|---|
+  | $A_4$ | $V_4$, $(1\,2\,3) V_4$, $(1\,3\,2) V_4$ |
+  | $(1\,2) A_4$ | $(1\,2) V_4$, $(2\,3) V_4$, $(1\,3) V_4$ |
+
+  The second row is the first row multiplied on the left by $(1\,2)$: the products are $(1\,2)(1\,2\,3) = (2\,3)$ and $(1\,2)(1\,3\,2) = (1\,3)$.
+
+  **Prompt.** In each case count the cosets of the middle subgroup in the whole group, the cosets of the smallest subgroup in the middle one, and the cosets of the smallest subgroup in the whole group. What relation holds in both? In Case 2 the orders of the groups give the answer at once. What takes their place in Case 1, where every group is infinite?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  In both cases there are $2$ cosets of the middle subgroup, $3$ cosets of the smallest subgroup inside the middle one, and $6 = 2 \times 3$ cosets of the smallest subgroup in the whole group.
+
+  The tables show why. Each coset of the middle subgroup is cut into cosets of the smallest one, and every row has as many entries as the first, because each row is the first row translated by one element. The first row lists the cosets of the smallest subgroup that lie inside the middle subgroup. So the total is (number of rows) $\times$ (length of the first row).
+
+  In Case 2 one can also divide orders: $24/4 = (24/12)(12/4)$. In Case 1 there are no finite orders to divide, and the count of rows and columns is all there is. That count is the proof of the tower law below, and it does not need the group to be finite.
+
+  </details>
+source:
+  path: lessons/groups/cosets/03-index.md
+  first: 74
+  last: 107
+references: []

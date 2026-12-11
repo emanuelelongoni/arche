@@ -1,0 +1,19 @@
+id: grp.products.eg-hom-counts-of-cyclic-products
+kind: example
+cluster: products
+status: draft
+body: '**Example ($|\operatorname{Hom}(C_m \times C_n, C_k)| = \gcd(m, k) \gcd(n, k)$).** $C_k$ is abelian,
+  so by [[grp.products.homs-out-of-product]] the homomorphisms $C_m \times C_n \to C_k$ are the pairs
+  of homomorphisms $C_m \to C_k$ and $C_n \to C_k$, with no condition. There are $\gcd(m, k)$ of the first
+  and $\gcd(n, k)$ of the second ([[grp.homs.homs-between-cyclic]]). For instance $|\operatorname{Hom}(C_4
+  \times C_6, C_8)| = 4 \cdot 2 = 8$. Into a non-abelian group the count can be smaller than the product
+  of the two counts, as Exercise 2 shows for $C_2 \times C_2 \to S_3$: $10$ rather than $4 \cdot 4 = 16$.
+  It need not be smaller: every homomorphism $C_3 \to S_3$ has image in the abelian subgroup $A_3$, so
+  every pair commutes and $|\operatorname{Hom}(C_3 \times C_3, S_3)| = 3 \cdot 3 = 9$.'
+source:
+  path: lessons/groups/products/04-homs-and-automorphisms-of-products.md
+  first: 528
+  last: 530
+references:
+- grp.homs.homs-between-cyclic
+- grp.products.homs-out-of-product

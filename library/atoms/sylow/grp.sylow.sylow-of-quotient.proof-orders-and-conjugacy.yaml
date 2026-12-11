@@ -1,0 +1,90 @@
+id: grp.sylow.sylow-of-quotient.proof-orders-and-conjugacy
+kind: proof
+cluster: sylow
+status: draft
+body: |-
+  **Proof of the theorem on quotients (orders for (a), conjugacy for the rest).**
+
+  *Idea.* $PN/N$ is a copy of $P/(P \cap N)$, so a $p$-group, and its index in $G/N$ is $[G : PN]$, which divides $[G:P]$ and so is prime to $p$. Conjugation in $G/N$ is conjugation in $G$ followed by the projection.
+
+  *(a).* $PN$ is a subgroup containing the normal subgroup $N$, and $PN/N \cong P / (P \cap N)$ by the second isomorphism theorem ([[grp.homs.second-isomorphism]]). So $|PN/N| = |P| / |P \cap N|$, a power of $p$. Its index in $G/N$ is
+
+  $$[G/N : PN/N] = \frac{|G|/|N|}{|PN|/|N|} = [G : PN] ,$$
+
+  which divides $[G : P] = m$, since $[G : P] = [G : PN] \, [PN : P]$. So $p \nmid [G/N : PN/N]$, and $PN/N$ has the full $p$-power order in $|G/N|$. By [[grp.sylow.first-facts]] (c) in $G/N$, $PN/N \in \operatorname{Syl}_p(G/N)$. Nothing here needs $P \not\le N$: if $P \le N$, the same computation says that $PN/N$ is trivial and that $p \nmid |G/N|$.
+
+  *(b).* Let $X \in \operatorname{Syl}_p(G/N)$. By the conjugacy theorem in $G/N$, $X = (gN)(PN/N)(gN)^{-1}$ for some $g \in G$. Since $(gN)(yN)(gN)^{-1} = g y g^{-1} N$, this is the set of cosets $g y g^{-1} N$ with $y \in PN$, that is, $X = (g PN g^{-1})/N$. And $g PN g^{-1} = (gPg^{-1})(gNg^{-1}) = (gPg^{-1}) N$. So $X = P'N/N$ with $P' = gPg^{-1} \in \operatorname{Syl}_p(G)$.
+
+  *(c).* Let $G$ act on $\operatorname{Syl}_p(G/N)$ by $g \cdot X = (gN) X (gN)^{-1}$. A conjugate of a Sylow subgroup of $G/N$ is one ([[grp.sylow.first-facts]] (b) in $G/N$), and since $g \mapsto gN$ is a homomorphism this is an action; it is transitive by the conjugacy theorem in $G/N$. By the computation in (b), $g$ fixes $PN/N$ exactly when $(gPNg^{-1})/N = PN/N$. Subgroups of $G/N$ correspond one to one to subgroups of $G$ containing $N$ ([[grp.homs.correspondence]]), so this happens exactly when $g PN g^{-1} = PN$, that is, when $g \in N_G(PN)$. By the orbit–stabiliser theorem, $n_p(G/N) = [G : N_G(PN)]$. If $g \in N_G(P)$ then $g PN g^{-1} = (gPg^{-1})(gNg^{-1}) = PN$; so $N_G(P) \le N_G(PN)$, and
+
+  $$n_p(G) = [G : N_G(P)] = [G : N_G(PN)] \, [N_G(PN) : N_G(P)] = n_p(G/N) \, [N_G(PN) : N_G(P)] .$$
+
+  *(d).* $PN/N$ is trivial exactly when $PN = N$, that is, when $P \le N$. If $P \le N$, then $p^n = |P|$ divides $|N|$ by Lagrange's theorem, so $p \nmid |G|/|N| = [G : N]$. Conversely, if $p \nmid [G : N]$, then $|PN/N|$ is a power of $p$ dividing $|G/N| = [G : N]$, so it is $1$, and $P \le N$. The condition $p \nmid [G:N]$ does not depend on $P$, so either all Sylow $p$-subgroups of $G$ lie in $N$ or none does.
+
+
+
+  Only one proof is given. Part (a) can also be reached by maximality: a $p$-subgroup of $G/N$ containing $PN/N$ has the form $R/N$, and a Sylow $p$-subgroup of $R$ containing $P$ is $P$ itself by maximality of $P$; then (a) of the theorem on normal subgroups, applied in $R$, and the orders finish. That route uses the theorem on normal subgroups and the same arithmetic, so it is not a different idea.
+source:
+  path: lessons/groups/sylow/04-normalisers-and-inheritance.md
+  first: 369
+  last: 393
+cited_uses:
+- atom: grp.actions.orbit-stabiliser
+  citation: '[[grp.homs.second-isomorphism]], [[grp.cosets.permutable-subgroups]], [[grp.cosets.index-multiplicative]],
+    [[grp.cosets.quotient-group]], [[grp.sylow.first-facts]] (b) and (c), [[grp.sylow.conjugacy]] in $G/N$,
+    [[grp.homs.correspondence]], [[grp.actions.orbit-stabiliser]], [[grp.sylow.counting]], [[grp.cosets.lagrange]].'
+- atom: grp.cosets.index-multiplicative
+  citation: '[[grp.homs.second-isomorphism]], [[grp.cosets.permutable-subgroups]], [[grp.cosets.index-multiplicative]],
+    [[grp.cosets.quotient-group]], [[grp.sylow.first-facts]] (b) and (c), [[grp.sylow.conjugacy]] in $G/N$,
+    [[grp.homs.correspondence]], [[grp.actions.orbit-stabiliser]], [[grp.sylow.counting]], [[grp.cosets.lagrange]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.homs.second-isomorphism]], [[grp.cosets.permutable-subgroups]], [[grp.cosets.index-multiplicative]],
+    [[grp.cosets.quotient-group]], [[grp.sylow.first-facts]] (b) and (c), [[grp.sylow.conjugacy]] in $G/N$,
+    [[grp.homs.correspondence]], [[grp.actions.orbit-stabiliser]], [[grp.sylow.counting]], [[grp.cosets.lagrange]].'
+- atom: grp.cosets.permutable-subgroups
+  citation: '[[grp.homs.second-isomorphism]], [[grp.cosets.permutable-subgroups]], [[grp.cosets.index-multiplicative]],
+    [[grp.cosets.quotient-group]], [[grp.sylow.first-facts]] (b) and (c), [[grp.sylow.conjugacy]] in $G/N$,
+    [[grp.homs.correspondence]], [[grp.actions.orbit-stabiliser]], [[grp.sylow.counting]], [[grp.cosets.lagrange]].'
+- atom: grp.cosets.quotient-group
+  citation: '[[grp.homs.second-isomorphism]], [[grp.cosets.permutable-subgroups]], [[grp.cosets.index-multiplicative]],
+    [[grp.cosets.quotient-group]], [[grp.sylow.first-facts]] (b) and (c), [[grp.sylow.conjugacy]] in $G/N$,
+    [[grp.homs.correspondence]], [[grp.actions.orbit-stabiliser]], [[grp.sylow.counting]], [[grp.cosets.lagrange]].'
+- atom: grp.homs.correspondence
+  citation: '[[grp.homs.second-isomorphism]], [[grp.cosets.permutable-subgroups]], [[grp.cosets.index-multiplicative]],
+    [[grp.cosets.quotient-group]], [[grp.sylow.first-facts]] (b) and (c), [[grp.sylow.conjugacy]] in $G/N$,
+    [[grp.homs.correspondence]], [[grp.actions.orbit-stabiliser]], [[grp.sylow.counting]], [[grp.cosets.lagrange]].'
+- atom: grp.homs.second-isomorphism
+  citation: '[[grp.homs.second-isomorphism]], [[grp.cosets.permutable-subgroups]], [[grp.cosets.index-multiplicative]],
+    [[grp.cosets.quotient-group]], [[grp.sylow.first-facts]] (b) and (c), [[grp.sylow.conjugacy]] in $G/N$,
+    [[grp.homs.correspondence]], [[grp.actions.orbit-stabiliser]], [[grp.sylow.counting]], [[grp.cosets.lagrange]].'
+- atom: grp.sylow.conjugacy
+  citation: '[[grp.homs.second-isomorphism]], [[grp.cosets.permutable-subgroups]], [[grp.cosets.index-multiplicative]],
+    [[grp.cosets.quotient-group]], [[grp.sylow.first-facts]] (b) and (c), [[grp.sylow.conjugacy]] in $G/N$,
+    [[grp.homs.correspondence]], [[grp.actions.orbit-stabiliser]], [[grp.sylow.counting]], [[grp.cosets.lagrange]].'
+- atom: grp.sylow.counting
+  citation: '[[grp.homs.second-isomorphism]], [[grp.cosets.permutable-subgroups]], [[grp.cosets.index-multiplicative]],
+    [[grp.cosets.quotient-group]], [[grp.sylow.first-facts]] (b) and (c), [[grp.sylow.conjugacy]] in $G/N$,
+    [[grp.homs.correspondence]], [[grp.actions.orbit-stabiliser]], [[grp.sylow.counting]], [[grp.cosets.lagrange]].'
+- atom: grp.sylow.first-facts
+  citation: '[[grp.homs.second-isomorphism]], [[grp.cosets.permutable-subgroups]], [[grp.cosets.index-multiplicative]],
+    [[grp.cosets.quotient-group]], [[grp.sylow.first-facts]] (b) and (c), [[grp.sylow.conjugacy]] in $G/N$,
+    [[grp.homs.correspondence]], [[grp.actions.orbit-stabiliser]], [[grp.sylow.counting]], [[grp.cosets.lagrange]].'
+legacy_target: grp.sylow.sylow-of-quotient
+references:
+- grp.actions.orbit-stabiliser
+- grp.cosets.index-multiplicative
+- grp.cosets.lagrange
+- grp.cosets.permutable-subgroups
+- grp.cosets.quotient-group
+- grp.homs.correspondence
+- grp.homs.second-isomorphism
+- grp.sylow.conjugacy
+- grp.sylow.counting
+- grp.sylow.first-facts
+annotations:
+  uses_note:
+  - '[[grp.homs.second-isomorphism]], [[grp.cosets.permutable-subgroups]], [[grp.cosets.index-multiplicative]],
+    [[grp.cosets.quotient-group]], [[grp.sylow.first-facts]] (b) and (c), [[grp.sylow.conjugacy]] in $G/N$,
+    [[grp.homs.correspondence]], [[grp.actions.orbit-stabiliser]], [[grp.sylow.counting]], [[grp.cosets.lagrange]].'
+  packaging:
+  - Direct.

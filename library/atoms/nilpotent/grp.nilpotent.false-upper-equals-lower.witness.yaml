@@ -1,0 +1,21 @@
+id: grp.nilpotent.false-upper-equals-lower.witness
+kind: witness
+cluster: nilpotent
+status: draft
+body: |-
+  $G = C_2 \times D_4$, of order $16$. By [[grp.nilpotent.series-of-products]] and the series of $D_4$ from the pair, $Z_1 = C_2 \times \langle r^2 \rangle$, of order $4$, and $Z_2 = G$; while $\gamma_2 = 1 \times \langle r^2 \rangle$, of order $2$, and $\gamma_3 = 1$. So $c = 2$, but $Z_1 \ne \gamma_2$.
+
+  *No group of order below $16$ is a witness.* A group of order at most $7$ whose upper series reaches $G$ is abelian, since the only non-abelian group of those orders is $S_3$ ([[grp.classification.order-up-to-7]]), whose centre is trivial. An abelian group has $c \le 1$, and then $Z_0 = 1 = \gamma_2$ and $Z_1 = G = \gamma_1$. The groups of order $8$ are the three abelian ones, $D_4$ and $Q_8$ ([[grp.classification.order-8]]), and the last two were computed above. For orders $9$ to $15$, the non-abelian groups are $D_5$, $D_7$ and, of order $12$, $A_4$, $D_6$ and the dicyclic group $\mathrm{Dic}_3$ ([[grp.classification.order-up-to-15]]). None of them has an upper series that reaches the group: $D_5$ and $D_7$ have trivial centre (Exercise 12, $n$ odd), $A_4$ has trivial centre ([[grp.nilpotent.eg-where-the-series-stall]]), and the upper series of $D_6$ and of $\mathrm{Dic}_3$ stop at a subgroup of order $2$ ([[grp.nilpotent.eg-where-the-series-stall]] and Exercise 1). The abelian groups are not witnesses, as above. So $16$ is the least order of a witness.
+
+  *Where the argument fails.* The squeeze gives only inclusions. An abelian direct factor sits in the centre and enlarges every $Z_i$, but contributes nothing to any $\gamma_i$ with $i \ge 2$.
+source:
+  path: lessons/groups/nilpotent/01-central-series.md
+  first: 377
+  last: 387
+refutes: grp.nilpotent.false-upper-equals-lower
+references:
+- grp.classification.order-8
+- grp.classification.order-up-to-15
+- grp.classification.order-up-to-7
+- grp.nilpotent.eg-where-the-series-stall
+- grp.nilpotent.series-of-products

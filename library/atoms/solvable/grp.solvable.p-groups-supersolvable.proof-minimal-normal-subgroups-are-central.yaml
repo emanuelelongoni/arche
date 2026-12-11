@@ -1,0 +1,36 @@
+id: grp.solvable.p-groups-supersolvable.proof-minimal-normal-subgroups-are-central
+kind: proof
+cluster: solvable
+status: draft
+body: |-
+  **Proof B that $p$-groups are supersolvable: every chief factor is central of order $p$.**
+
+  *Idea.* In a $p$-group a non-trivial normal subgroup meets the centre, and a central subgroup is normal; so a minimal normal subgroup is central of order $p$. Apply this to every chief factor and use the theorem on chief factors.
+
+  Let $H/K$ be a chief factor of $G$. Then $H/K$ is a minimal normal subgroup of $G/K$: a normal subgroup of $G/K$ strictly between $1$ and $H/K$ would be $L/K$ with $L$ normal in $G$ and $K < L < H$ ([[grp.homs.correspondence]]). The group $G/K$ has order a power of $p$, and $H/K$ is a non-trivial normal subgroup, so $H/K$ meets the centre of $G/K$ in a non-trivial subgroup ([[grp.pgroups.normal-meets-centre]]). Choose $c \ne e$ in that intersection and, as in Proof A, a power $w$ of $c$ of order $p$. Then $\langle w \rangle$ is central in $G/K$, hence normal in $G/K$, and $1 < \langle w \rangle \le H/K$; by minimality $\langle w \rangle = H/K$, which has order $p$. So every chief factor of $G$ has order $p$, and by (d) $\Rightarrow$ (b) of [[grp.solvable.supersolvable-chief-factors]] $G$ has a normal series with factors of order $p$; there are $n$ of them, since the orders multiply to $p^n$. $\blacksquare$
+
+
+  *Comparing the two proofs.* Both rest on one fact, that a $p$-group has a non-trivial centre (the fact that a normal subgroup meets the centre is proved from it). Proof A builds the series from the bottom up, one central subgroup at a time; it uses nothing from this lesson. Proof B shows more: every chief factor of a $p$-group is central, that is, every element of $G$ acts on it by conjugation as the identity. This is the property that singles out the nilpotent groups among the supersolvable ones ([[grp.nilpotent.chief-factors-central]]); for a supersolvable group in general, $G$ acts on a chief factor of order $p$ through a cyclic group of order dividing $p - 1$ ([[grp.solvable.supersolvable-derived-subgroup]]), and for $p$-groups that group must be trivial because $p$ does not divide $p - 1$.
+source:
+  path: lessons/groups/solvable/09-supersolvable-groups.md
+  first: 320
+  last: 331
+cited_uses:
+- atom: grp.homs.correspondence
+  citation: '[[grp.pgroups.normal-meets-centre]], [[grp.homs.correspondence]], [[grp.solvable.supersolvable-chief-factors]].'
+- atom: grp.pgroups.normal-meets-centre
+  citation: '[[grp.pgroups.normal-meets-centre]], [[grp.homs.correspondence]], [[grp.solvable.supersolvable-chief-factors]].'
+- atom: grp.solvable.supersolvable-chief-factors
+  citation: '[[grp.pgroups.normal-meets-centre]], [[grp.homs.correspondence]], [[grp.solvable.supersolvable-chief-factors]].'
+legacy_target: grp.solvable.p-groups-supersolvable
+references:
+- grp.homs.correspondence
+- grp.nilpotent.chief-factors-central
+- grp.pgroups.normal-meets-centre
+- grp.solvable.supersolvable-chief-factors
+- grp.solvable.supersolvable-derived-subgroup
+annotations:
+  uses_note:
+  - '[[grp.pgroups.normal-meets-centre]], [[grp.homs.correspondence]], [[grp.solvable.supersolvable-chief-factors]].'
+  packaging:
+  - Direct, factor by factor.

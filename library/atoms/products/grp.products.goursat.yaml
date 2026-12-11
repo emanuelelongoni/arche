@@ -1,0 +1,34 @@
+id: grp.products.goursat
+kind: statement
+cluster: products
+status: draft
+body: |-
+  **Theorem (Goursat's lemma).** A *section* of $G$ is a pair $(A, A_0)$ with $A \le G$ and $A_0 \trianglelefteq A$; its *quotient* is the group $A/A_0$. A section is also written $A/A_0$ when the pair, and not only the quotient group, is meant: $0/0$ and $(\mathbb{Z}/2)/(\mathbb{Z}/2)$ are two different sections of $\mathbb{Z}/2$ with trivial quotient. Call a *Goursat quintuple* for $(G, H)$ a quintuple $(A, A_0, B, B_0, \theta)$ in which $A \le G$, $A_0 \trianglelefteq A$, $B \le H$, $B_0 \trianglelefteq B$, and $\theta : A/A_0 \to B/B_0$ is an isomorphism of groups.
+
+  1. Let $L \le G \times H$, with projections $A$, $B$ and axis parts $A_0$, $B_0$. Then $A_0 \trianglelefteq A$ and $B_0 \trianglelefteq B$, and there is exactly one map $\theta_L : A/A_0 \to B/B_0$ with $\theta_L(aA_0) = bB_0$ whenever $(a, b) \in L$. It is an isomorphism, and
+  $$L = \lbrace (a, b) \in A \times B : \theta_L(aA_0) = bB_0 \rbrace .$$
+  2. Let $Q = (A, A_0, B, B_0, \theta)$ be a Goursat quintuple, and put $L_Q = \lbrace (a, b) \in A \times B : \theta(aA_0) = bB_0 \rbrace$. Then $L_Q$ is a subgroup of $G \times H$, its projections are $A$ and $B$, its axis parts are $A_0$ and $B_0$, and $\theta_{L_Q} = \theta$.
+  3. So $L \mapsto (A, A_0, B, B_0, \theta_L)$ and $Q \mapsto L_Q$ are mutually inverse bijections between the set of subgroups of $G \times H$ and the set of Goursat quintuples for $(G, H)$.
+  4. If $G$ and $H$ are finite, then $|L| = |A| \cdot |B_0| = |A_0| \cdot |B|$.
+
+  In the picture of the pair: $L$ contains $A_0 \times B_0$, is a union of cosets of it inside $A \times B$, and $L / (A_0 \times B_0)$ is the graph of $\theta_L$. $L$ is a product $A \times B$ exactly when $A_0 = A$, or equivalently $B_0 = B$ (Exercise 6). The isomorphism $\theta_L$ is the *Goursat isomorphism* of $L$, and $A/A_0 \cong B/B_0$ its *Goursat quotient*.
+source:
+  path: lessons/groups/products/05-goursat.md
+  first: 173
+  last: 183
+references: []
+relations:
+- relation: illuminates
+  target: grp.products.false-subgroups-are-products
+  reason: Goursat's lemma lists every subgroup of G x H by an isomorphism between quotients of subgroups
+    of the factors; the products A x B are the subgroups for which those quotients are trivial, and the
+    diagonal of C_2 x C_2 is the graph of the identity map of C_2.
+- relation: illuminates
+  target: grp.homs.butterfly
+  reason: For A_0 normal in A and B_0 normal in B inside one group, the image of A cap B in (A/A_0) x
+    (B/B_0) under x -> (xA_0, xB_0) is a subgroup whose Goursat isomorphism is the butterfly isomorphism;
+    Exercise 19 carries this out.
+- relation: illuminates
+  target: grp.products.false-subgroups-are-products
+  reason: The witness there, the diagonal of C_2 x C_2, is the subgroup with Goursat data (C_2, 1, C_2,
+    1, identity); the products A x B are exactly the subgroups whose Goursat quotient is trivial.

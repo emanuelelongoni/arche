@@ -1,0 +1,22 @@
+id: x.grp.free.ping-pong.08
+kind: problem
+cluster: free
+status: draft
+body: |-
+  The following argument claims to prove that $T$ and $L$ are a free basis. Exactly one step is wrong. Which, and why?
+
+  > (1) For every integer $n$, $T^n (x, y) = (x + ny, y)$ and $L^n (x, y) = (x, y + nx)$.
+  > (2) The sets $A = \lbrace |x| > |y| \rbrace$ and $B = \lbrace |x| < |y| \rbrace$ are disjoint and non-empty.
+  > (3) For $(x, y) \in B$ and $n \ne 0$: $|x + ny| \ge |n||y| - |x|$, by the triangle inequality.
+  > (4) Since $|n| \ge 1$ and $|x| < |y|$, we get $|n||y| - |x| > |y|$.
+  > (5) By (3) and (4), $T^n \cdot B \subseteq A$ for all $n \ne 0$; exchanging the coordinates, $L^n \cdot A \subseteq B$ for all $n \ne 0$.
+  > (6) So a non-empty reduced word in $T$ and $L$ that begins and ends with a power of $T$ maps $B$ into $A$ and is not $I$; every other non-empty reduced word is conjugate to one of these by a power of $T$. Hence $T$ and $L$ are a free basis.
+source:
+  path: lessons/groups/free/12-ping-pong.md
+  first: 926
+  last: 950
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

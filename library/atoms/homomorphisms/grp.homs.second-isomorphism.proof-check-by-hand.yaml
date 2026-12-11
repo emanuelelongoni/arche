@@ -1,0 +1,47 @@
+id: grp.homs.second-isomorphism.proof-check-by-hand
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof B of the second isomorphism theorem: compute with products, and check the map on cosets by hand.**
+
+  *Idea.* Every argument moves an element of $N$ past an element of $H$, writing $nh = h(h^{-1}nh)$ with $h^{-1}nh \in N$. Then the map is defined on the cosets of $H \cap N$ and checked directly: well defined, a homomorphism, injective, onto. Only $hNh^{-1} = N$ for $h \in H$ is used, so the proof gives part 5 at the same time as parts 1 to 4.
+
+  Assume only that $N \le G$ and $hNh^{-1} = N$ for every $h \in H$; then also $h^{-1}Nh = N$, applying the hypothesis to $h^{-1} \in H$.
+
+  *Part 1.* First, $e = ee \in HN$. Let $h, h' \in H$ and $n, n' \in N$. Then
+
+  $$(hn)(h'n') = (hh')\,(h'^{-1} n h')\, n' ,$$
+
+  and $h'^{-1} n h' \in N$ by the hypothesis, so the product lies in $HN$. Also $(hn)^{-1} = n^{-1}h^{-1} = h^{-1}(h n^{-1} h^{-1})$, and $h n^{-1} h^{-1} \in N$, so the inverse lies in $HN$. Hence $HN$ is a subgroup. It equals $NH$, because $hn = (hnh^{-1})h \in NH$ and $nh = h(h^{-1}nh) \in HN$. A subgroup containing $H$ and $N$ contains every $hn$, so $HN$ is the smallest such subgroup.
+
+  *Part 2.* Let $x = hn \in HN$. Then $xNx^{-1} = h(nNn^{-1})h^{-1} = hNh^{-1} = N$, using $nNn^{-1} = N$ (as $n \in N$) and the hypothesis.
+
+  *Part 3.* $H \cap N$ is a subgroup, being an intersection of subgroups. For $h \in H$ and $x \in H \cap N$, the element $hxh^{-1}$ lies in $H$ because $H$ is closed under products and inverses, and lies in $N$ by the hypothesis. So $h(H \cap N)h^{-1} \subseteq H \cap N$ for every $h \in H$, which is normality in $H$.
+
+  *Part 4.* By parts 2 and 3 both quotients are groups. For $h, h' \in H$,
+
+  $$h(H \cap N) = h'(H \cap N) \iff h^{-1}h' \in H \cap N \iff h^{-1}h' \in N \iff hN = h'N .$$
+
+  The first and last steps are [[grp.cosets.coset-equality]]. The middle step holds because $h^{-1}h'$ lies in $H$ in any case. Reading the equivalence from left to right shows that $\varphi$ is well defined: equal cosets of $H \cap N$ give equal values. Reading it from right to left shows that $\varphi$ is injective. It is a homomorphism: $\varphi\big(h(H \cap N)\cdot h'(H \cap N)\big) = \varphi\big(hh'(H \cap N)\big) = hh'N = (hN)(h'N)$. It is onto: an element of $HN/N$ is $xN$ with $x = hn$, and $xN = hN = \varphi\big(h(H \cap N)\big)$. $\blacksquare$
+source:
+  path: lessons/groups/homomorphisms/06-second-isomorphism.md
+  first: 216
+  last: 243
+cited_uses:
+- atom: grp.cosets.coset-equality
+  citation: '[[grp.cosets.normal-subgroup]], [[grp.cosets.coset-equality]], [[grp.cosets.quotient-group]].'
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.cosets.normal-subgroup]], [[grp.cosets.coset-equality]], [[grp.cosets.quotient-group]].'
+- atom: grp.cosets.quotient-group
+  citation: '[[grp.cosets.normal-subgroup]], [[grp.cosets.coset-equality]], [[grp.cosets.quotient-group]].'
+legacy_target: grp.homs.second-isomorphism
+references:
+- grp.cosets.coset-equality
+- grp.cosets.normal-subgroup
+- grp.cosets.quotient-group
+annotations:
+  uses_note:
+  - '[[grp.cosets.normal-subgroup]], [[grp.cosets.coset-equality]], [[grp.cosets.quotient-group]].'
+  packaging:
+  - Direct. Well-definedness and injectivity are the two directions of one chain of equivalences.

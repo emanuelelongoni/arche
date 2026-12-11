@@ -1,0 +1,20 @@
+id: grp.actions.kernel-is-intersection-of-stabilisers.proof-conjugate-directly.comparison
+kind: comparison
+cluster: actions
+status: draft
+body: '**Comparing the two proofs.** They are two ideas. Proof A borrows normality from the theory of
+  homomorphisms and shows nothing about why it holds. Proof B shows the mechanism: conjugating by $g$
+  moves the point being tested from $x$ to $g^{-1} \cdot x$, and that is harmless only because $k$ fixes
+  every point. The same computation applied to one stabiliser gives $g G_x g^{-1} = G_{g \cdot x}$ ([[grp.actions.stabilisers-conjugate]]):
+  a single stabiliser is carried to another stabiliser, so it need not be normal, while the intersection
+  of all of them is carried to itself. Proof A generalises without change to anything defined as "sent
+  to the identity by a homomorphism"; Proof B is what one writes when no homomorphism is in view.'
+source:
+  path: lessons/groups/actions/01-actions.md
+  first: 197
+  last: 216
+source_proof_group:
+- grp.actions.kernel-is-intersection-of-stabilisers.proof-unwind-the-definitions
+- grp.actions.kernel-is-intersection-of-stabilisers.proof-conjugate-directly
+references:
+- grp.actions.stabilisers-conjugate

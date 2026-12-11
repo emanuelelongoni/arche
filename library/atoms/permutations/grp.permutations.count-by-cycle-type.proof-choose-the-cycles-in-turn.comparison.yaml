@@ -1,0 +1,24 @@
+id: grp.permutations.count-by-cycle-type.proof-choose-the-cycles-in-turn.comparison
+kind: comparison
+cluster: permutations
+status: draft
+body: '**Comparing the two proofs.** Proof B builds a permutation by a sequence of choices and multiplies;
+  Proof A starts from all $n!$ arrangements and divides once by the number of ways to rewrite one permutation.
+  Both end with a division by $\prod m_i!$ for the order of cycles of equal length, so they share that
+  step; the difference is in how the factor $\prod i^{m_i}$ appears (as rotations of a written cycle in
+  Proof A, as $\ell!/(\ell-1)!$ in Proof B). Proof A shows more. The $P = \prod_i i^{m_i} m_i!$ ways of
+  rewriting a permutation in the template are themselves the effect of permutations that commute with
+  it: rotating a written cycle is applying a power of that cycle, and swapping two brackets of equal length
+  is a relabelling that carries one cycle to the other. That is the first sign that $P$ is the order of
+  the centraliser ([[grp.permutations.centraliser-of-permutation]]), and the count is orbit–stabiliser
+  in disguise. Proof B is the one to adapt when the cycles must satisfy extra conditions, for instance
+  when only some points may be moved.'
+source:
+  path: lessons/groups/permutations/02-order-and-cycle-type.md
+  first: 221
+  last: 240
+source_proof_group:
+- grp.permutations.count-by-cycle-type.proof-fill-a-template-and-divide
+- grp.permutations.count-by-cycle-type.proof-choose-the-cycles-in-turn
+references:
+- grp.permutations.centraliser-of-permutation

@@ -1,0 +1,18 @@
+id: grp.foundations.elements-of-order-d-multiple-of-phi
+kind: statement
+cluster: foundations
+status: draft
+body: |-
+  **Theorem (elements of order $d$ come in blocks of $\varphi(d)$).** Let $G$ be a finite group and $d \ge 1$. The number of elements of $G$ of order $d$ equals $\varphi(d)$ times the number of cyclic subgroups of $G$ of order $d$. In particular it is a multiple of $\varphi(d)$.
+
+  A cyclic subgroup of order $d$ means a subgroup $\langle x \rangle$, for some $x \in G$, with $d$ elements. The count may be $0$. Finiteness is used only so that the two numbers are finite; in an infinite group the same argument matches the elements of order $d$ with the cyclic subgroups of order $d$, each subgroup taking $\varphi(d)$ of them. Since $\varphi(d)$ is even for $d \ge 3$ (Exercise 8), a finite group has an even number of elements of each order $d \ge 3$.
+source:
+  path: lessons/groups/foundations/12-generators-and-totient.md
+  first: 154
+  last: 158
+references: []
+relations:
+- relation: uses
+  target: grp.foundations.generators-of-cyclic
+  reason: The elements of order d that generate one cyclic subgroup H of order d are the generators of
+    H, and the theorem on generators says there are exactly phi(d) of them.

@@ -1,0 +1,30 @@
+id: x.grp.cosets.poincare.06.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** C, A, B, D, E, F. Lines X and Y do not belong.
+
+  C introduces the objects. A and B give the two divisibilities; A first makes sure that $[G : H \cap K]$ is a finite number, so that dividing it has a meaning, and B refers back to A, so it comes after it. D combines them, which needs both. E needs the divisibility from D and the bound. F applies the equality criterion to the equality from E.
+
+  X is false: in $S_4$, the subgroups $D$ of order $8$ and $A_4$ of order $12$ have coprime indices $3$ and $2$ and meet in $V_4$ ([[grp.cosets.eg-s4-dihedral-meets-others]]). Y is a correct deduction when $G$ is finite, but it assumes $G$ finite, which the statement does not, and the proof has no use for $|G|$.
+source:
+  path: lessons/groups/cosets/05-poincare.md
+  first: 551
+  last: 577
+solves: x.grp.cosets.poincare.06
+techniques:
+- atom: tech.bound-the-index-of-an-intersection
+  citation: '[[tech.bound-the-index-of-an-intersection]]: the bound of line E, with equality from coprime
+    indices.'
+references:
+- grp.cosets.coprime-indices
+- grp.cosets.eg-s4-dihedral-meets-others
+- grp.solvable.hall-existence
+- tech.bound-the-index-of-an-intersection
+annotations:
+  technique_note:
+  - '[[tech.bound-the-index-of-an-intersection]]: the bound of line E, with equality from coprime indices.'
+  related_uses:
+  - '[[grp.cosets.coprime-indices]]; [[grp.solvable.hall-existence]], where Hall subgroups of coprime
+    indices are intersected.'

@@ -1,0 +1,20 @@
+id: grp.actions.false-complement-one-class-for-infinite-groups.witness
+kind: witness
+cluster: actions
+status: draft
+body: |-
+  The infinite dihedral group ([[grp.zoo.infinite-dihedral]]), with elements $r^k$ and $r^k s$ for $k \in \mathbb{Z}$, where $r$ has infinite order, $s^2 = e$ and $s r s^{-1} = r^{-1}$. Let $H = \langle r \rangle$, of index $2$. For $k \ne 0$, $(r^i s)\, r^k\, (r^i s)^{-1} = r^{-k} \ne r^k$, so no element outside $H$ commutes with $r^k$, and condition (i) holds. But
+
+  $$r^j (r^k s) r^{-j} = r^{k + 2j} s, \qquad (r^j s)(r^k s)(r^j s)^{-1} = r^{2j - k} s ,$$
+
+  so conjugation never changes the parity of $k$: the elements outside $H$ form two classes, $\lbrace r^k s : k \text{ even} \rbrace$ and $\lbrace r^k s : k \text{ odd} \rbrace$.
+
+  *Where the argument fails.* Steps 1 and 2 of Proof A survive: the map $h \mapsto h a h^{-1}$ from $H$ to $G \setminus H$ is injective. Step 3 compares the sizes of two finite sets; for infinite sets an injection need not be onto, and here its image is only half of $G \setminus H$. Testing a counting proof in this way, by running it in an infinite group, is [[tech.test-against-infinite-groups]].
+source:
+  path: lessons/groups/actions/11-classes-and-subgroups.md
+  first: 551
+  last: 563
+refutes: grp.actions.false-complement-one-class-for-infinite-groups
+references:
+- grp.zoo.infinite-dihedral
+- tech.test-against-infinite-groups

@@ -1,0 +1,42 @@
+id: x.grp.foundations.exponents.14.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answer.** (c) $(ab)^2 = a^3 b^2$, $(ab)^3 = e$, $(ab^2)^3 = e$; if $a \ne e$, $ab$ has order $3$. (d) The maps $x \mapsto 2^i x + t$ of the residues modulo $7$, with $a(x) = x + 1$ and $b(x) = 2x$.
+
+  (a) The relation says $b a b^{-1} = a^2$. By statement 1 of [[grp.foundations.order-of-conjugate]], $b a^j b^{-1} = (a^2)^j = a^{2j}$, so $b a^j = a^{2j} b$. Then induction on $i$: for $i = 0$ there is nothing to prove, and if $b^i a^j = a^{2^i j} b^i$ then
+
+  $$b^{i+1} a^j = b\,(b^i a^j) = b\, a^{2^i j} b^i = a^{2^{i+1} j}\, b\, b^i = a^{2^{i+1} j} b^{i+1} .$$
+
+  (b) Induction on $n$. For $n = 1$, $ab = a^{1} b$. If $(ab)^n = a^{2^n - 1} b^n$, then by (a) with $i = n$, $j = 1$,
+
+  $$(ab)^{n+1} = a^{2^n - 1} b^n a b = a^{2^n - 1} a^{2^n} b^n b = a^{2^{n+1} - 1} b^{n+1} .$$
+
+  (c) By (b), $(ab)^2 = a^3 b^2$ and $(ab)^3 = a^7 b^3 = e$. For $ab^2$: by (a) with $i = 2$, $b^2 a^j = a^{4j} b^2$, and the same induction as in (b) gives $(ab^2)^n = a^{1 + 4 + \cdots + 4^{n-1}} b^{2n}$; for $n = 3$ the exponent of $a$ is $1 + 4 + 16 = 21 = 3 \cdot 7$, so $(ab^2)^3 = (a^7)^3 (b^3)^2 = e$. If $ab = e$ then $b = a^{-1}$ commutes with $a$, and the relation gives $a^{-1} a = a^2 a^{-1}$, that is $e = a$. So if $a \ne e$ then $ab \ne e$, and as $(ab)^3 = e$ with $3$ prime, $ab$ has order $3$.
+
+  (d) In the permutations of the residues modulo $7$, let $a(x) = x + 1$ and $b(x) = 2x$. Since $2 \cdot 4 = 8 \equiv 1$, $b$ is a bijection with inverse $x \mapsto 4x$. Then $b a b^{-1}(x) = 2(4x + 1) = 8x + 2 \equiv x + 2 = a^2(x)$, so $ba = a^2 b$; $a^7(x) = x + 7 \equiv x$ and $b^3(x) = 8x \equiv x$; and $a$ has order $7$ and $b$ has order $3$, since $a^k(x) = x + k$ and $b^k(x) = 2^k x$, with $2^1 = 2$ and $2^2 = 4$ not $\equiv 1$. The maps $x \mapsto 2^i x + t$, $0 \le i \le 2$, $t$ a residue, are the $21$ elements of the group they generate, a model of [[grp.zoo.c7-c3]].
+source:
+  path: lessons/groups/foundations/05-exponents.md
+  first: 806
+  last: 836
+solves: x.grp.foundations.exponents.14
+techniques:
+- atom: tech.realise-inside-a-concrete-group
+  citation: '[[tech.rewrite-to-a-normal-form]]: the relation moves every $b$ to the right of every $a$,
+    so each product becomes $a^j b^i$. [[tech.realise-inside-a-concrete-group]] in (d).'
+- atom: tech.rewrite-to-a-normal-form
+  citation: '[[tech.rewrite-to-a-normal-form]]: the relation moves every $b$ to the right of every $a$,
+    so each product becomes $a^j b^i$. [[tech.realise-inside-a-concrete-group]] in (d).'
+references:
+- grp.foundations.eg-relation-forces-a-fifth-power
+- grp.foundations.order-of-conjugate
+- grp.zoo.c7-c3
+- tech.realise-inside-a-concrete-group
+- tech.rewrite-to-a-normal-form
+annotations:
+  technique_note:
+  - '[[tech.rewrite-to-a-normal-form]]: the relation moves every $b$ to the right of every $a$, so each
+    product becomes $a^j b^i$. [[tech.realise-inside-a-concrete-group]] in (d).'
+  related_uses:
+  - '[[grp.foundations.eg-relation-forces-a-fifth-power]]; [[grp.zoo.c7-c3]].'

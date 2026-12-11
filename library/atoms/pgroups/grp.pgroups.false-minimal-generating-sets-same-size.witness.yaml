@@ -1,0 +1,14 @@
+id: grp.pgroups.false-minimal-generating-sets-same-size.witness
+kind: witness
+cluster: pgroups
+status: draft
+body: |-
+  $C_6 = \mathbb{Z}/6$. The set $\lbrace 1 \rbrace$ generates it, and so does $\lbrace 2, 3 \rbrace$, where $2$ has order $3$ and $3$ has order $2$; neither $\langle 2 \rangle$ (order $3$) nor $\langle 3 \rangle$ (order $2$) is the whole group. So $\lbrace 1 \rbrace$ and $\lbrace 2, 3 \rbrace$ are minimal generating sets of sizes $1$ and $2$.
+
+  *Where the argument fails.* At the step "$G/\Phi(G)$ is a vector space". Here the maximal subgroups $\lbrace 0, 2, 4 \rbrace$ and $\lbrace 0, 3 \rbrace$ have indices $2$ and $3$, $\Phi(C_6)$ is trivial, and $C_6 / \Phi(C_6) = C_6$ is a vector space over no field. The two generators $2$ and $3$ live at different primes, and no notion of dimension sees both at once.
+source:
+  path: lessons/groups/pgroups/07-frattini-and-burnside-basis.md
+  first: 419
+  last: 427
+refutes: grp.pgroups.false-minimal-generating-sets-same-size
+references: []

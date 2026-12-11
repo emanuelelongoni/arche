@@ -1,0 +1,18 @@
+id: grp.free.free-subgroup-of-so3
+kind: statement
+cluster: free
+status: draft
+body: |-
+  **Theorem (two rotations of space that satisfy no relation).** Let
+
+  $$\alpha = \frac{1}{3} \begin{pmatrix} 1 & -2\sqrt{2} & 0 \\ 2\sqrt{2} & 1 & 0 \\ 0 & 0 & 3 \end{pmatrix}, \qquad \beta = \frac{1}{3} \begin{pmatrix} 3 & 0 & 0 \\ 0 & 1 & -2\sqrt{2} \\ 0 & 2\sqrt{2} & 1 \end{pmatrix} .$$
+
+  These are the rotations of $\mathbb{R}^3$ through the angle $\theta = \arccos \tfrac13$ about the $z$-axis and about the $x$-axis: $\cos \theta = \tfrac13$, $\sin \theta = \tfrac{2\sqrt2}{3}$. Both lie in $SO(3)$ ([[grp.linear.orthogonal-group]]), and they are a free basis of the subgroup of $SO(3)$ that they generate.
+
+  The same holds for the rotations through $\theta$ about any two perpendicular axes, in either sense, since a rotation of space that carries the $z$-axis and the $x$-axis to the two given axes conjugates $\alpha$ and $\beta$, or their inverses, to the two given rotations, and conjugation is an isomorphism; this remark is not proved in detail here. What the proof uses about the angle: its cosine is $\tfrac13$, so that $3\cos\theta$ and $(3 \sin \theta)/\sqrt{2}$ are integers and the matrices can be studied modulo $3$.
+source:
+  path: lessons/groups/free/12-ping-pong.md
+  first: 253
+  last: 261
+references:
+- grp.linear.orthogonal-group

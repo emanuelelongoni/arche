@@ -1,0 +1,37 @@
+id: x.tech.lift-from-a-quotient.05.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* Subgroups of given orders are wanted, and the normal Sylow $7$-subgroup $N$ has a quotient of order $8$, a $2$-group, whose subgroups of every order are known. The move gives the orders divisible by $7$. The orders not divisible by $7$ cannot be reached from $N$; for them a Sylow $2$-subgroup serves.
+
+  The divisors of $56 = 2^3 \cdot 7$ are $1, 2, 4, 8, 7, 14, 28, 56$.
+
+  *Orders divisible by $7$.* Let $N$ be the Sylow $7$-subgroup, of order $7$. The quotient $G/N$ has order $8$, so by [[grp.pgroups.subgroups-of-every-order]] it has subgroups $\overline{X}_1, \overline{X}_2, \overline{X}_4, \overline{X}_8$ of orders $1, 2, 4, 8$. Their preimages are subgroups of $G$ containing $N$ of orders $7, 14, 28, 56$ ([[grp.homs.correspondence]]).
+
+  *Orders dividing $8$.* $G$ has a Sylow $2$-subgroup $P$ of order $8$ ([[grp.sylow.existence]]), and $P$, a group of order $2^3$, has subgroups of orders $1, 2, 4, 8$, again by [[grp.pgroups.subgroups-of-every-order]].
+
+  So every divisor of $56$ is the order of a subgroup. The hypothesis cannot be dropped. Let $G$ be the group of maps $v \mapsto av + b$ of the field $\mathbb{F}_8$ with $a$ a power of a fixed generator of order $7$ of the multiplicative group, a group of order $56$ with eight Sylow $7$-subgroups. A subgroup of order $28$ would have index $2$, so it would contain every element of odd order ([[grp.cosets.index-two-contains-squares]]), and $G$ has $48$ elements of order $7$. Nor is there a subgroup of order $14$: its subgroup $P$ of order $7$ would have index $2$ in it, so be normal in it, while $P$ is its own normaliser in $G$, because the number of Sylow $7$-subgroups, $8$, equals $[G : N_G(P)]$ ([[grp.sylow.counting]]), so that $\lvert N_G(P) \rvert = 7$.
+source:
+  path: lessons/techniques/lift-from-a-quotient.md
+  first: 302
+  last: 323
+solves: x.tech.lift-from-a-quotient.05
+techniques:
+- atom: tech.lift-from-a-quotient
+  citation: '[[tech.lift-from-a-quotient]].'
+references:
+- grp.abelian.clt-groups
+- grp.cosets.index-two-contains-squares
+- grp.homs.correspondence
+- grp.homs.eg-induct-through-a-normal-subgroup-of-prime-order
+- grp.pgroups.subgroups-of-every-order
+- grp.sylow.counting
+- grp.sylow.existence
+- tech.lift-from-a-quotient
+- tech.lift-from-a-quotient.eg-sylow-from-a-central-element
+annotations:
+  technique_note:
+  - '[[tech.lift-from-a-quotient]].'
+  related_uses:
+  - '[[grp.abelian.clt-groups]]; [[tech.lift-from-a-quotient.eg-sylow-from-a-central-element]]; [[grp.homs.eg-induct-through-a-normal-subgroup-of-prime-order]].'

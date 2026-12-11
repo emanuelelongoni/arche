@@ -1,0 +1,36 @@
+id: grp.foundations.one-sided-axioms.proof-left-inverse-of-the-left-inverse
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof A of the theorem on one-sided axioms: take a left inverse of the left inverse.**
+
+  *Idea.* To show that a left inverse $b$ of $a$ is also a right inverse, take a left inverse $c$ of $b$ and evaluate $(cb)(ab)$ in two ways. Only the hypotheses may be used: there is no right identity, no cancellation and no uniqueness of inverses yet, since each of those was proved above from the full group axioms.
+
+  Let $a \in S$ and let $b$ be any left inverse of $a$, so that $ba = e$ (one exists by hypothesis). Applying the hypothesis to $b$, there is $c \in S$ with $cb = e$.
+
+  *$b$ is a right inverse of $a$.* Since $e$ is a left identity, $ab = e(ab)$. Since $e = cb$, this is $(cb)(ab)$. By associativity, $(cb)(ab) = c\,((ba)\,b)$. Since $ba = e$ this is $c\,(eb)$, and since $e$ is a left identity, $eb = b$, so it is $cb$, which is $e$. Altogether
+
+  $$ab = e(ab) = (cb)(ab) = c\,((ba)\,b) = c\,(eb) = cb = e .$$
+
+  *$e$ is a right identity.* For any $a \in S$, with $b$ as above,
+
+  $$ae = a(ba) = (ab)a = ea = a ,$$
+
+  using $ba = e$, associativity, $ab = e$ (just proved), and that $e$ is a left identity.
+
+  So $e$ is a two-sided identity and each $a$ has $b$ with $ab = ba = e$. Together with associativity these are the axioms of a group.
+
+  *The right-hand version.* Define a new operation on $S$ by $a \circ b = ba$. It is associative: $(a \circ b) \circ c = c(ba)$ and $a \circ (b \circ c) = (cb)a$, which are equal by associativity of the original operation. An element $e$ with $xe = x$ for all $x$ satisfies $e \circ x = x$ for all $x$, and $ab = e$ is the same as $b \circ a = e$. So the right-hand hypotheses for the original operation are the left-hand hypotheses for $\circ$, and by what was just proved $(S, \circ)$ is a group with identity $e$. Its axioms, read back through $a \circ b = ba$, say that $e$ is a two-sided identity for the original operation and that for each $a$ some $b$ has $ab = ba = e$. So $S$ is a group. $\blacksquare$
+source:
+  path: lessons/groups/foundations/03-first-consequences.md
+  first: 301
+  last: 324
+cited_uses: []
+legacy_target: grp.foundations.one-sided-axioms
+references: []
+annotations:
+  uses_note:
+  - Associativity and the two hypotheses; nothing proved earlier in this lesson.
+  packaging:
+  - Direct; the right-hand version by passing to the opposite operation.

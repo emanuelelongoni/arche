@@ -1,0 +1,48 @@
+id: grp.free.sanov-subgroup.proof-two-regions-of-the-plane
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof of the theorem on two shears: two regions of the plane.**
+
+  *Idea.* The regions $|x| > |y|$ and $|x| < |y|$ of the pair. A power of $a_m$ adds a multiple of $y$ of size at least $2|y|$ to $x$; if $|x|$ was smaller than $|y|$ it is now larger.
+
+  The group $SL_2(\mathbb{R})$ acts on $\Omega = \mathbb{R}^2$ by $M \cdot v = Mv$, since $Iv = v$ and $(MN)v = M(Nv)$. Let $A = \lbrace (x, y) : |x| > |y| \rbrace$ and $B = \lbrace (x, y) : |x| < |y| \rbrace$. They are disjoint, and non-empty: $(1, 0) \in A$, $(0, 1) \in B$.
+
+  *Powers.* For every integer $n$,
+
+  $$a_m^n = \begin{pmatrix} 1 & nm \\ 0 & 1 \end{pmatrix}, \qquad b_m^n = \begin{pmatrix} 1 & 0 \\ nm & 1 \end{pmatrix} .$$
+
+  Indeed $\begin{pmatrix} 1 & s \\ 0 & 1 \end{pmatrix} \begin{pmatrix} 1 & t \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} 1 & s + t \\ 0 & 1 \end{pmatrix}$ for all real $s, t$, so $s \mapsto \begin{pmatrix} 1 & s \\ 0 & 1 \end{pmatrix}$ is a homomorphism from $(\mathbb{R}, +)$, and it sends $nm = m + \dots + m$ to the $n$-th power of the image of $m$, for negative $n$ as well. The same for the lower triangular matrices.
+
+  *$a_m^n$ throws $B$ into $A$.* Let $(x, y) \in B$ and $n \ne 0$. Then $a_m^n (x, y) = (x + nmy,\ y)$, and
+
+  $$|x + nmy| \ \ge\ |nm|\,|y| - |x| \ \ge\ 2|y| - |x| \ >\ |y| .$$
+
+  The first inequality is the triangle inequality in the form $|s + t| \ge |t| - |s|$. The second uses $|nm| = |n||m| \ge 2$, which is where $|m| \ge 2$ and $n \ne 0$ enter. The third is $|y| - |x| > 0$, the definition of $B$. So the first coordinate of the image is larger in absolute value than the second: $a_m^n \cdot B \subseteq A$.
+
+  *$b_m^n$ throws $A$ into $B$.* Let $(x, y) \in A$ and $n \ne 0$. Then $b_m^n (x, y) = (x,\ y + nmx)$ and $|y + nmx| \ge |nm||x| - |y| \ge 2|x| - |y| > |x|$, by the same three steps with $x$ and $y$ exchanged. So $b_m^n \cdot A \subseteq B$.
+
+  By statement 1 of [[grp.free.ping-pong]], $a_m$ and $b_m$ are a free basis of the subgroup they generate. For $m = 2$ the entries are integers and the determinants are $1$, so the subgroup lies in $SL_2(\mathbb{Z})$. $\blacksquare$
+
+
+  No second proof with a different idea is given. The argument is the one of [[x.grp.free.reduced-words.16]], where $m = 2$; Exercise 18 shows what a different kind of argument (the trace of a product, and the fact that the entries of a word are polynomials in $m$) can say about other values of $m$.
+source:
+  path: lessons/groups/free/12-ping-pong.md
+  first: 348
+  last: 375
+cited_uses:
+- atom: grp.actions.action
+  citation: '[[grp.free.ping-pong]], [[grp.actions.action]].'
+- atom: grp.free.ping-pong
+  citation: '[[grp.free.ping-pong]], [[grp.actions.action]].'
+legacy_target: grp.free.sanov-subgroup
+references:
+- grp.actions.action
+- grp.free.ping-pong
+- x.grp.free.reduced-words.16
+annotations:
+  uses_note:
+  - '[[grp.free.ping-pong]], [[grp.actions.action]].'
+  packaging:
+  - 'Direct: verify the hypotheses of the lemma.'

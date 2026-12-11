@@ -1,0 +1,15 @@
+id: grp.cosets.eg-gcd-lcm-law-in-z
+kind: example
+cluster: cosets
+status: draft
+body: |-
+  **Example (the law in $\mathbb{Z}$ is an identity of whole numbers).** Let $a, b, c$ be positive integers and put $H = a\mathbb{Z}$, $K = b\mathbb{Z}$, $L = c\mathbb{Z}$. Then $H \le L$ exactly when $c$ divides $a$. In that case $K \cap L = \mathrm{lcm}(b, c)\mathbb{Z}$ and $H + K = \gcd(a, b)\mathbb{Z}$, so Dedekind's law says
+
+  $$\gcd\bigl(a, \mathrm{lcm}(b, c)\bigr) = \mathrm{lcm}\bigl(\gcd(a, b), c\bigr) \qquad\text{whenever } c \text{ divides } a .$$
+
+  For $a = 24$, $b = 18$, $c = 4$ both sides are $12$ (the first case of the pair). Without the condition the identity fails: for $a = 2$, $b = 1$, $c = 3$ the left side is $\gcd(2, 3) = 1$ and the right side is $\mathrm{lcm}(1, 3) = 3$. The identity can also be seen prime by prime: for one prime $p$, with $\alpha$, $\beta$, $\gamma$ the exponents of $p$ in $a$, $b$, $c$ and $\gamma \le \alpha$, it says $\min(\alpha, \max(\beta, \gamma)) = \max(\min(\alpha, \beta), \gamma)$, which holds by checking the three cases $\beta \le \gamma$, $\gamma < \beta \le \alpha$, $\alpha < \beta$.
+source:
+  path: lessons/groups/cosets/06-dedekind-law.md
+  first: 271
+  last: 277
+references: []

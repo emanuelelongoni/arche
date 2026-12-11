@@ -1,0 +1,27 @@
+id: grp.products.unique-representation-iff-trivial-intersection.proof-move-to-one-side
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof that unique representation means trivial intersection.**
+
+  *Idea.* An equation $hk = h'k'$ rearranges to $h'^{-1} h = k' k^{-1}$, whose left side is in $H$ and whose right side is in $K$.
+
+  *If $H \cap K = \lbrace e \rbrace$ then $HK$ has unique representation.* Suppose $hk = h'k'$ with $h, h' \in H$ and $k, k' \in K$. Multiply on the left by $h'^{-1}$ and on the right by $k^{-1}$: $h'^{-1} h = k' k^{-1}$. The left side lies in $H$, because $H$ is a subgroup, and the right side lies in $K$, because $K$ is a subgroup. So this element lies in $H \cap K = \lbrace e \rbrace$. Hence $h'^{-1} h = e$, so $h = h'$, and $k' k^{-1} = e$, so $k = k'$.
+
+  *If $HK$ has unique representation then $H \cap K = \lbrace e \rbrace$.* Let $x \in H \cap K$. Then $x \cdot e = e \cdot x$, where on the left $x$ is taken as the element of $H$ and $e$ as the element of $K$, and on the right $e$ is taken as the element of $H$ and $x$ as the element of $K$. Unique representation gives $x = e$. $\blacksquare$
+source:
+  path: lessons/groups/products/02-internal-direct-product.md
+  first: 232
+  last: 243
+cited_uses:
+- atom: grp.foundations.subgroup
+  citation: '[[grp.foundations.subgroup]].'
+legacy_target: grp.products.unique-representation-iff-trivial-intersection
+references:
+- grp.foundations.subgroup
+annotations:
+  uses_note:
+  - '[[grp.foundations.subgroup]].'
+  packaging:
+  - Direct, in each direction.

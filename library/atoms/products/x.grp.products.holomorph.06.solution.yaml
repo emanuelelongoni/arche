@@ -1,0 +1,48 @@
+id: x.grp.products.holomorph.06.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.**
+
+  | $G$ | $S_3$ | $D_4$ | $Q_8$ | $A_4$ | $C_8$ |
+  |---|---|---|---|---|---|
+  | number of elements of $P(G)$ | $36$ | $32$ | $32$ | $144$ | $8$ |
+  | index in the holomorph | $1$ | $2$ | $6$ | $2$ | $4$ |
+
+  $P(G)$ is the set $LR$ of [[grp.products.left-and-right-translations]], since $x \mapsto gxh$ is $\lambda(g)\rho(h^{-1})$. By that theorem it is a subgroup with $|G|^2/|Z(G)|$ elements, and its index in the holomorph is $|\operatorname{Aut}(G)|/|\operatorname{Inn}(G)|$, where $|\operatorname{Inn}(G)| = |G|/|Z(G)|$.
+
+  - $S_3$: centre trivial, $36$ elements; $\operatorname{Aut}(S_3) = \operatorname{Inn}(S_3)$, index $1$.
+  - $D_4$: centre of order $2$, $64/2 = 32$; eight automorphisms, four inner ([[grp.zoo.d4-automorphisms]]), index $2$.
+  - $Q_8$: centre of order $2$, $32$ elements; $24$ automorphisms, four inner ([[grp.zoo.q8-automorphisms]]), index $6$.
+  - $A_4$: centre trivial, $144$ elements; $24$ automorphisms, twelve inner ([[grp.zoo.a4-automorphisms]]), index $2$.
+  - $C_8$: abelian, so $Z = G$ and $P(G) = L$ has $64/8 = 8$ elements; four automorphisms, one inner, index $4$.
+
+  So $D_4$ and $Q_8$ each have $32$ two-sided translations, but holomorphs of different orders, $64$ and $192$. (The two groups of two-sided translations are $(D_4 \times D_4)/\Delta_Z$ and $(Q_8 \times Q_8)/\Delta_Z$, the central products that [[grp.products.d4-d4-is-q8-q8]] shows to be isomorphic; the check script confirms only that they have the same number of elements of each order.)
+source:
+  path: lessons/groups/products/11-holomorph.md
+  first: 854
+  last: 882
+solves: x.grp.products.holomorph.06
+techniques:
+- atom: tech.left-and-right-translations-commute
+  citation: '[[tech.left-and-right-translations-commute]]: the two-sided translations are the image of
+    $G \times G$, and the count is the order of that image.'
+references:
+- grp.homs.outer-automorphism-group
+- grp.products.central-product
+- grp.products.d4-d4-is-q8-q8
+- grp.products.diagonal-subgroup
+- grp.products.left-and-right-translations
+- grp.zoo.a4-automorphisms
+- grp.zoo.d4-automorphisms
+- grp.zoo.q8-automorphisms
+- tech.left-and-right-translations-commute
+annotations:
+  technique_note:
+  - '[[tech.left-and-right-translations-commute]]: the two-sided translations are the image of $G \times
+    G$, and the count is the order of that image.'
+  related_uses:
+  - The kernel of $G \times G \to LR$ is a diagonal subgroup in the sense of [[grp.products.diagonal-subgroup]];
+    the quotient $(G \times G)/\Delta_Z$ is a central product of $G$ with itself ([[grp.products.central-product]]);
+    the quotient $\operatorname{Aut}(G)/\operatorname{Inn}(G)$ is [[grp.homs.outer-automorphism-group]].

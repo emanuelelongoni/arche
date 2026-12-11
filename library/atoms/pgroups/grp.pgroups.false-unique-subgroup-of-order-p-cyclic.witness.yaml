@@ -1,0 +1,15 @@
+id: grp.pgroups.false-unique-subgroup-of-order-p-cyclic.witness
+kind: witness
+cluster: pgroups
+status: draft
+body: |-
+  $Q_8$: its only element of order $2$ is $-1$, so $\langle -1 \rangle$ is its only subgroup of order $2$, and $Q_8$ is not cyclic, since it has no element of order $8$.
+
+  *Where the argument fails.* The proof for abelian groups takes $x$ of largest order and $y$ outside $\langle x \rangle$ with $y^p \in \langle x \rangle$, writes $y^p = x^{pm}$, and observes that $y x^{-m}$ has order $p$ and lies outside $\langle x \rangle$. The last step uses $(y x^{-m})^p = y^p x^{-mp}$, which needs $x$ and $y$ to commute. In $Q_8$ with $x = i$ and $y = j$: $j^2 = -1 = i^2$, so $m = 1$, and $j i^{-1} = j(-i) = k$ has order $4$, not $2$. The full answer is [[grp.pgroups.unique-subgroup-of-order-p]]: cyclic, or generalised quaternion.
+source:
+  path: lessons/groups/pgroups/08-counting-subgroups.md
+  first: 378
+  last: 386
+refutes: grp.pgroups.false-unique-subgroup-of-order-p-cyclic
+references:
+- grp.pgroups.unique-subgroup-of-order-p

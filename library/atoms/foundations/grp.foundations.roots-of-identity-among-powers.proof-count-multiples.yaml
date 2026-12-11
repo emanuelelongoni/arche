@@ -1,0 +1,41 @@
+id: grp.foundations.roots-of-identity-among-powers.proof-count-multiples
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof A: solve $n \mid jm$ for $j$.**
+
+  *Idea.* Write the power as $g^j$ with $0 \le j < n$. Then $(g^j)^m = e$ means $n \mid jm$; cancelling the common factor $d$ leaves a coprime divisor, which must divide $j$. Count the multiples of $n/d$ below $n$.
+
+  *Proof.* By [[grp.foundations.distinct-powers]] every power of $g$ is $g^j$ for exactly one $j$ with $0 \le j \le n - 1$. Write $n = d n'$ and $m = d m'$; by (C), $\gcd(n', m') = 1$. (If $m = 0$ then $d = n$, $n' = 1$ and $m' = 0$, and $\gcd(1, 0) = 1$.) For such $j$, by the laws of exponents and the criterion of [[grp.foundations.order-of-element]],
+
+  $$(g^j)^m = e \iff g^{jm} = e \iff d n' \mid j d m' \iff n' \mid j m' \iff n' \mid j .$$
+
+  The third step divides by $d \ge 1$. The last step is (E) in one direction, since $\gcd(n', m') = 1$, and is immediate in the other. The $j$ with $0 \le j \le n - 1$ divisible by $n' = n/d$ are $j = i n/d$ for $i = 0, 1, \dots, d - 1$: there are $d$ of them, and the corresponding powers are $(g^{n/d})^i$. By [[grp.foundations.order-of-power]], $g^{n/d}$ has order $n/\gcd(n, n/d) = n/(n/d) = d$, so by [[grp.foundations.distinct-powers]] these $d$ elements are all the powers of $g^{n/d}$.
+
+  The same computation with $d$ in place of $m$ (which is allowed, since $\gcd(d, n) = d$) gives the same set, so the solutions of $x^m = e$ and of $x^d = e$ among the powers of $g$ coincide. $\blacksquare$
+source:
+  path: lessons/groups/foundations/06-order-of-power.md
+  first: 212
+  last: 227
+cited_uses:
+- atom: grp.foundations.distinct-powers
+  citation: '[[grp.foundations.order-of-element]], [[grp.foundations.distinct-powers]], [[grp.foundations.order-of-power]],
+    (C) and (E).'
+- atom: grp.foundations.order-of-element
+  citation: '[[grp.foundations.order-of-element]], [[grp.foundations.distinct-powers]], [[grp.foundations.order-of-power]],
+    (C) and (E).'
+- atom: grp.foundations.order-of-power
+  citation: '[[grp.foundations.order-of-element]], [[grp.foundations.distinct-powers]], [[grp.foundations.order-of-power]],
+    (C) and (E).'
+legacy_target: grp.foundations.roots-of-identity-among-powers
+references:
+- grp.foundations.distinct-powers
+- grp.foundations.order-of-element
+- grp.foundations.order-of-power
+annotations:
+  uses_note:
+  - '[[grp.foundations.order-of-element]], [[grp.foundations.distinct-powers]], [[grp.foundations.order-of-power]],
+    (C) and (E).'
+  packaging:
+  - 'Direct: the solution set is computed as a set of exponents.'

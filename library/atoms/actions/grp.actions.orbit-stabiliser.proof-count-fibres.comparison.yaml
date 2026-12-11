@@ -1,0 +1,20 @@
+id: grp.actions.orbit-stabiliser.proof-count-fibres.comparison
+kind: comparison
+cluster: actions
+status: draft
+body: |-
+  **Comparing the two proofs.** They rest on the same fact, the lemma, so by the standard of this library they are one idea in two forms, not two ideas. They differ in what they deliver and in what they need.
+
+  - Proof A gives a bijection, so it works for infinite groups and infinite orbits, and it gives more than a count: the bijection respects the action ($\varphi(k \cdot gH) = k \cdot \varphi(gH)$ where $G$ acts on cosets by $k \cdot gH = kgH$), which is the starting point of [[grp.actions.transitive-is-coset-action]]. For the formula with orders it needs Lagrange's theorem.
+  - Proof B needs $G$ to be finite and gives only the count, but it is self-contained. Applied to a finite group $G$ acting on the left cosets of a subgroup $H$ by $k \cdot gH = kgH$, where the orbit of the coset $H$ is the set of all cosets and its stabiliser is $H$, it gives $|G| = [G : H] \cdot |H|$. That is Lagrange's theorem, so Proof B proves Lagrange's theorem again instead of using it.
+
+  No proof of this theorem by a different idea is known to the writer of this lesson.
+source:
+  path: lessons/groups/actions/02-orbit-stabiliser.md
+  first: 200
+  last: 222
+compares:
+- grp.actions.orbit-stabiliser.proof-coset-bijection
+- grp.actions.orbit-stabiliser.proof-count-fibres
+references:
+- grp.actions.transitive-is-coset-action

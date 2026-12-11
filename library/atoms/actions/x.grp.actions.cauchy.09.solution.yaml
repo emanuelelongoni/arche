@@ -1,0 +1,36 @@
+id: x.grp.actions.cauchy.09.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** (a) False. (b) False. (c) True. (d) True.
+
+  (a) and (b): let $G = C_4 = \langle g \rangle$, $N = \lbrace e, g^2 \rbrace$ and $x = g$. Then $gN$ has order $2$, since $gN \ne N$ and $g^2 \in N$. The coset $gN = \lbrace g, g^3 \rbrace$, and both its elements have order $4$.
+
+  (c) $x^{|x|} = e$, so $(xN)^{|x|} = x^{|x|} N = N$, and the order $p$ of $xN$ divides $|x|$ ([[grp.foundations.order-of-element]], applied in $G/N$).
+
+  (d) By (c) and [[grp.foundations.order-of-power]], $x^{|x|/p}$ has order $p$.
+source:
+  path: lessons/groups/actions/09-cauchy.md
+  first: 678
+  last: 702
+solves: x.grp.actions.cauchy.09
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]]: the witness for (a) and (b) is found among the groups
+    of order $4$, the first order at which a group has a normal subgroup other than itself and $\lbrace
+    e \rbrace$.'
+references:
+- grp.actions.false-lift-has-order-p
+- grp.foundations.order-of-element
+- grp.foundations.order-of-power
+- grp.homs.correspondence
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]]: the witness for (a) and (b) is found among the groups of
+    order $4$, the first order at which a group has a normal subgroup other than itself and $\lbrace e
+    \rbrace$.'
+  related_uses:
+  - '[[grp.actions.false-lift-has-order-p]]; passing information from a quotient back to the group is
+    the subject of [[grp.homs.correspondence]].'

@@ -1,0 +1,14 @@
+id: grp.products.false-quotient-lifts-to-subgroup.witness
+kind: witness
+cluster: products
+status: draft
+body: |-
+  $G = C_4 = \lbrace 0, 1, 2, 3 \rbrace$ and $N = \lbrace 0, 2 \rbrace$. Then $G/N$ has order $2$, but the only subgroup of $C_4$ of order $2$ is $N$ itself, which cannot be a complement of $N$. No smaller witness exists: a group with a normal subgroup other than $\lbrace e \rbrace$ and $G$ has order at least $4$, since a group of prime order has no other subgroups.
+
+  *Where the argument fails.* A choice of one element in each coset, such as $\lbrace 0, 1 \rbrace$, need not be closed under multiplication: $1 + 1 = 2 \notin \lbrace 0, 1 \rbrace$. A complement is a transversal that happens to be a subgroup, and the hypothesis $N \trianglelefteq G$ does not supply one. Exercise 7 tests four natural extra hypotheses.
+source:
+  path: lessons/groups/products/08-internal-semidirect-product.md
+  first: 503
+  last: 511
+refutes: grp.products.false-quotient-lifts-to-subgroup
+references: []

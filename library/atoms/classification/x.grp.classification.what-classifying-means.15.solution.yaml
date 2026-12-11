@@ -1,0 +1,38 @@
+id: x.grp.classification.what-classifying-means.15.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **Answer.** $G \mapsto$ yes if $G$ has an element of order $p^2$, no if not. Yes corresponds to $C_{p^2}$, no to $C_p \times C_p$.
+
+  The rule is an invariant by [[grp.classification.standard-invariants]], part 3. To show it is complete, it is enough to show that each value is taken by exactly one isomorphism class.
+
+  *Value yes.* If $G$ has an element $g$ of order $p^2$, then $\langle g \rangle$ has $p^2$ elements, so $G = \langle g \rangle$ is cyclic of order $p^2$, and all such groups are isomorphic by [[grp.classification.order-complete-on-cyclic]].
+
+  *Value no.* Let $G$ have no element of order $p^2$. By [[grp.pgroups.order-p-squared]], $G$ is abelian. Every element other than $e$ has order dividing $p^2$ by Lagrange's theorem, not $1$ and not $p^2$, so it has order $p$. Choose $a \ne e$ and then $b \notin \langle a \rangle$; this is possible since $\langle a \rangle$ has only $p$ elements. Then $\langle a \rangle \cap \langle b \rangle$ is a subgroup of $\langle b \rangle$ of order less than $p$ (it does not contain $b$), so it is $\lbrace e \rbrace$. Both subgroups are normal because $G$ is abelian, and their product has $p \cdot p / 1 = p^2$ elements, so it is $G$. By [[grp.products.internal-direct-product]], $G \cong \langle a \rangle \times \langle b \rangle \cong C_p \times C_p$.
+
+  *Both values occur, on different classes.* $C_{p^2}$ has an element of order $p^2$; in $C_p \times C_p$ every element $x$ has $x^p = e$. So the classification of groups of order $p^2$ is: exactly two groups, $C_{p^2}$ and $C_p \times C_p$, told apart by this invariant. $\blacksquare$
+source:
+  path: lessons/groups/classification/01-what-classifying-means.md
+  first: 661
+  last: 682
+solves: x.grp.classification.what-classifying-means.15
+techniques:
+- atom: tech.separate-existence-completeness-distinctness
+  citation: '[[tech.separate-existence-completeness-distinctness]].'
+references:
+- grp.classification.order-12
+- grp.classification.order-8
+- grp.classification.order-complete-on-cyclic
+- grp.classification.standard-invariants
+- grp.pgroups.order-p-cubed
+- grp.pgroups.order-p-squared
+- grp.products.internal-direct-product
+- tech.separate-existence-completeness-distinctness
+annotations:
+  technique_note:
+  - '[[tech.separate-existence-completeness-distinctness]].'
+  related_uses:
+  - The same three claims, made for each order in turn, are the shape of [[grp.classification.order-8]]
+    and [[grp.classification.order-12]]. Being cyclic is the complete invariant here; on groups of order
+    $p^3$ it no longer is ([[grp.pgroups.order-p-cubed]]).

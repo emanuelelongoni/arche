@@ -1,0 +1,27 @@
+id: x.grp.products.holomorph.11.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** Step 4.
+
+  Step 3 says $\sigma(g) = gk$: the element $k$ stands on the right of $g$. The left translation $\lambda(k)$ is $g \mapsto kg$. So $\sigma$ is right multiplication by $k$, which is $\rho(k^{-1})$, and it equals $\lambda(k)$ only when $gk = kg$ for all $g$, that is, when $k$ is central. In $S_3$, where the centre is trivial, no right multiplication by $k \ne e$ is a left translation.
+
+  Steps 1 to 3 are correct, and they are Proof A of part 1 of [[grp.products.centraliser-of-regular-representation]]: the centraliser of $L$ is $R$. Step 5 is a correct deduction from step 4. The corrected conclusion is that the centraliser of $L$ is $R$, which is contained in $L$ exactly when $G$ is abelian.
+source:
+  path: lessons/groups/products/11-holomorph.md
+  first: 991
+  last: 1014
+solves: x.grp.products.holomorph.11
+techniques: []
+references:
+- grp.permutations.false-right-multiplication-is-a-homomorphism
+- grp.products.centraliser-of-regular-representation
+- grp.products.false-regular-self-centralising
+annotations:
+  technique_note:
+  - None from the registry. The argument is read line by line, keeping track of the side on which each
+    factor stands.
+  related_uses:
+  - The false conclusion is [[grp.products.false-regular-self-centralising]]. The same confusion of sides
+    is behind [[grp.permutations.false-right-multiplication-is-a-homomorphism]].

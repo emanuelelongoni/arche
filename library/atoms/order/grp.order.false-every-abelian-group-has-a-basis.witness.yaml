@@ -1,0 +1,15 @@
+id: grp.order.false-every-abelian-group-has-a-basis.witness
+kind: witness
+cluster: order
+status: draft
+body: |-
+  $\mathbb{Q}$. Any two non-zero rationals $\tfrac{a}{b}, \tfrac{c}{d}$ satisfy $cb \cdot \tfrac{a}{b} - ad \cdot \tfrac{c}{d} = 0$ with integer coefficients $cb$ and $ad$ that are not zero; so a $\mathbb{Z}$-independent subset of $\mathbb{Q}$ has at most one element. A single element $q$ spans only $\langle q \rangle$, which is not $\mathbb{Q}$ ([[grp.order.eg-families-not-closed-under-chain-unions]]), and the empty set spans $\lbrace 0 \rbrace$. So $\mathbb{Q}$ has no basis.
+
+  *Where the argument fails.* Zorn's lemma still gives a maximal independent set, for instance $\lbrace 1 \rbrace$. The failing step is "a vector outside the span can be adjoined": $\tfrac12 \notin \mathbb{Z} \cdot 1$, yet $\lbrace 1, \tfrac12 \rbrace$ is dependent, by $1 \cdot 1 - 2 \cdot \tfrac12 = 0$. In the proof of the step, from $cv + \sum c_i v_i = 0$ with $c \ne 0$ one divides by $c$, and in $\mathbb{Z}$ that is not possible.
+source:
+  path: lessons/groups/order/07-zorn.md
+  first: 512
+  last: 520
+refutes: grp.order.false-every-abelian-group-has-a-basis
+references:
+- grp.order.eg-families-not-closed-under-chain-unions

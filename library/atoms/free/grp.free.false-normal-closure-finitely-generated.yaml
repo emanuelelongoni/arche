@@ -1,0 +1,19 @@
+id: grp.free.false-normal-closure-finitely-generated
+kind: refuted-claim
+cluster: free
+status: draft
+body: |-
+  **False: "the normal closure of a finite set in a finitely generated free group is finitely generated" (and so "subgroups of finitely presented groups are finitely presented").**
+
+  *Why it is tempting.* Finitely many relators should need only finitely many generators; and a subgroup of finite index in a finitely generated group is finitely generated ([[grp.free.schreier-lemma]]).
+source:
+  path: lessons/groups/free/07-presentations.md
+  first: 428
+  last: 441
+references:
+- grp.free.schreier-lemma
+relations:
+- relation: uses
+  target: grp.free.fg-subgroup-not-fg
+  reason: The witness maps the normal closure of a in F(a, b) onto the translations of the dyadic group,
+    which are not finitely generated.

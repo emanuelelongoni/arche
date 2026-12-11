@@ -1,0 +1,82 @@
+id: grp.extensions.factor-set.proof-associativity-is-the-cocycle-identity
+kind: proof
+cluster: extensions
+status: draft
+body: |-
+  **Proof of the factor-set theorem: associativity is the cocycle identity.**
+
+  *Idea.* Multiply three representatives $s(x)\, s(y)\, s(z)$ in the two possible bracketings. Pushing every correction to the front, past the representatives, turns each correction $a$ that passes $s(x)$ into $x \cdot a$. The two results are equal because $G$ is associative, and their equality is the cocycle identity.
+
+  Write $E = (G, \iota, \pi)$. We use one rule throughout. If $\pi(g) = x$, then by the definition of the action
+
+  $$g\, \iota(a) = \iota(x \cdot a)\, g \qquad \text{for all } a \in A . \qquad (\dagger)$$
+
+  *$f_s$ is well defined.* $\pi\big(s(x)s(y)s(xy)^{-1}\big) = xy(xy)^{-1} = e$, so $s(x)s(y)s(xy)^{-1}$ lies in $\ker \pi = \iota(A)$, and since $\iota$ is injective it is $\iota(a)$ for exactly one $a \in A$. So
+
+  $$s(x)\, s(y) = \iota\big(f_s(x, y)\big)\, s(xy) . \qquad (\ast)$$
+
+  *Item 1.* Since $s(e) = e$, $f_s(e, y)$ is given by $\iota(f_s(e, y)) = s(y)s(y)^{-1} = e$, so $f_s(e, y) = 0$; likewise $f_s(x, e) = 0$. For the identity, compute $s(x)s(y)s(z)$ twice. Grouping the first two factors and applying $(\ast)$ twice:
+
+  $$\big(s(x)s(y)\big)s(z) = \iota(f_s(x, y))\, s(xy)\, s(z) = \iota(f_s(x, y))\, \iota(f_s(xy, z))\, s(xyz) = \iota\big(f_s(x, y) + f_s(xy, z)\big)\, s(xyz) .$$
+
+  Grouping the last two, applying $(\ast)$, then $(\dagger)$ with $g = s(x)$, then $(\ast)$ again:
+
+  $$s(x)\big(s(y)s(z)\big) = s(x)\, \iota(f_s(y, z))\, s(yz) = \iota(x \cdot f_s(y, z))\, s(x)\, s(yz) = \iota\big(x \cdot f_s(y, z) + f_s(x, yz)\big)\, s(xyz) .$$
+
+  $G$ is associative, so the two are equal. Cancelling $s(xyz)$ on the right and using that $\iota$ is injective gives $x \cdot f_s(y, z) + f_s(x, yz) = f_s(x, y) + f_s(xy, z)$.
+
+  *Item 2.* $s'(x)$ and $s(x)$ both lie over $x$, so $\pi(s'(x) s(x)^{-1}) = e$ and $s'(x) s(x)^{-1} = \iota(c(x))$ for exactly one $c(x) \in A$. Since $s'(e) = s(e) = e$, $c(e) = 0$, so $c \in C^1(Q, A)$. Conversely, for any $c \in C^1(Q, A)$, the element $\iota(c(x)) s(x)$ lies over $x$ and equals $e$ when $x = e$, so $x \mapsto \iota(c(x)) s(x)$ is a normalised section. Now compute, using $(\dagger)$ to move $\iota(c(y))$ to the left past $s(x)$, then $(\ast)$, and $\iota(c(xy))^{-1} = \iota(-c(xy))$ because $\iota$ is a homomorphism:
+
+  $$\begin{aligned} s'(x)\, s'(y)\, s'(xy)^{-1} &= \iota(c(x))\, s(x)\, \iota(c(y))\, s(y)\, s(xy)^{-1}\, \iota(c(xy))^{-1} \\ &= \iota(c(x))\, \iota(x \cdot c(y))\, \iota(f_s(x, y))\, \iota(-c(xy)) \\ &= \iota\big(c(x) + x \cdot c(y) + f_s(x, y) - c(xy)\big) . \end{aligned}$$
+
+  So $f_{s'} = f_s + dc$. Any two normalised sections differ in this way, so their factor sets are cohomologous, and $[E] = [f_s]$ does not depend on $s$. This is the check that a definition through a choice does not depend on it ([[grp.order.well-defined-map]]).
+
+  *Item 3.* Let $\theta$ be a morphism from $E$ to $E' = (G', \iota', \pi')$, so $\theta \circ \iota = \iota'$ and $\pi' \circ \theta = \pi$. The two extensions have the same action by item 5 of [[grp.extensions.outer-action]]; directly: if $\pi(g) = x$ then $\pi'(\theta(g)) = x$, and $\iota'(x \cdot a) = \theta(g\, \iota(a)\, g^{-1}) = \theta(g)\, \iota'(a)\, \theta(g)^{-1}$, which is the action of $E'$ applied to $a$. Next, $s' = \theta \circ s$ is a normalised section of $E'$, since $\pi' \theta s(x) = \pi s(x) = x$ and $\theta(e) = e$. Applying $\theta$ to $(\ast)$ gives $s'(x) s'(y) = \theta(\iota(f_s(x, y)))\, s'(xy) = \iota'(f_s(x, y))\, s'(xy)$, so $f_{s'} = f_s$ and $[E'] = [E]$. Equivalence is a symmetric relation by [[grp.extensions.equivalence-is-isomorphism]], so the same holds whichever extension the morphism starts from.
+
+  *Item 4.* By items 2 and 3, $E \mapsto [E]$ is constant on each equivalence class of extensions with the given action, so it induces a map on the set of classes.
+
+  *Surjective.* For $f \in Z^2(Q, A)$, the group $G_f$ of [[grp.extensions.group-from-cocycle]] is an extension of $A$ by $Q$ with the given action and a normalised section with factor set $f$. Its class is $[f]$.
+
+  *Injective.* Let $E = (G, \iota, \pi)$ and $E' = (G', \iota', \pi')$ have the given action and $[E] = [E']$. Choose normalised sections $s$ of $E$ and $s'$ of $E'$; then $f_{s'} - f_s = dc$ for some $c \in C^1(Q, A)$. By item 2, $s''(x) = \iota'(-c(x))\, s'(x)$ is a normalised section of $E'$ with factor set $f_{s'} + d(-c) = f_{s'} - dc = f_s$. Write $f = f_s = f_{s''}$. Every $g \in G$ can be written as $\iota(a)\, s(x)$ in exactly one way: $x$ must be $\pi(g)$, and then $g\, s(x)^{-1} \in \ker \pi = \iota(A)$ determines $a$. The same holds in $G'$ with $s''$. Define $\theta \colon G \to G'$ by $\theta(\iota(a) s(x)) = \iota'(a) s''(x)$. In $G$, by $(\dagger)$ and $(\ast)$,
+
+  $$\iota(a)\, s(x)\, \iota(b)\, s(y) = \iota(a)\, \iota(x \cdot b)\, s(x)\, s(y) = \iota\big(a + x \cdot b + f(x, y)\big)\, s(xy),$$
+
+  and the same computation in $G'$, with the same action and the same $f$, gives $\iota'(a)\, s''(x)\, \iota'(b)\, s''(y) = \iota'\big(a + x \cdot b + f(x, y)\big)\, s''(xy)$. So $\theta$ is a homomorphism. Also $\theta(\iota(a)) = \theta(\iota(a) s(e)) = \iota'(a)$ and $\pi'(\theta(\iota(a) s(x))) = x = \pi(\iota(a) s(x))$. So $\theta$ is a morphism of extensions, and $E$ and $E'$ are equivalent. $\blacksquare$
+source:
+  path: lessons/groups/extensions/03-factor-sets.md
+  first: 209
+  last: 252
+cited_uses:
+- atom: grp.extensions.equivalence-is-isomorphism
+  citation: '[[grp.extensions.section]], [[grp.extensions.outer-action]] (items 4 and 5), [[grp.extensions.equivalence-is-isomorphism]],
+    [[grp.extensions.two-cocycle]], [[grp.extensions.group-from-cocycle]] for surjectivity, [[grp.order.well-defined-map]].'
+- atom: grp.extensions.group-from-cocycle
+  citation: '[[grp.extensions.section]], [[grp.extensions.outer-action]] (items 4 and 5), [[grp.extensions.equivalence-is-isomorphism]],
+    [[grp.extensions.two-cocycle]], [[grp.extensions.group-from-cocycle]] for surjectivity, [[grp.order.well-defined-map]].'
+- atom: grp.extensions.outer-action
+  citation: '[[grp.extensions.section]], [[grp.extensions.outer-action]] (items 4 and 5), [[grp.extensions.equivalence-is-isomorphism]],
+    [[grp.extensions.two-cocycle]], [[grp.extensions.group-from-cocycle]] for surjectivity, [[grp.order.well-defined-map]].'
+- atom: grp.extensions.section
+  citation: '[[grp.extensions.section]], [[grp.extensions.outer-action]] (items 4 and 5), [[grp.extensions.equivalence-is-isomorphism]],
+    [[grp.extensions.two-cocycle]], [[grp.extensions.group-from-cocycle]] for surjectivity, [[grp.order.well-defined-map]].'
+- atom: grp.extensions.two-cocycle
+  citation: '[[grp.extensions.section]], [[grp.extensions.outer-action]] (items 4 and 5), [[grp.extensions.equivalence-is-isomorphism]],
+    [[grp.extensions.two-cocycle]], [[grp.extensions.group-from-cocycle]] for surjectivity, [[grp.order.well-defined-map]].'
+- atom: grp.order.well-defined-map
+  citation: '[[grp.extensions.section]], [[grp.extensions.outer-action]] (items 4 and 5), [[grp.extensions.equivalence-is-isomorphism]],
+    [[grp.extensions.two-cocycle]], [[grp.extensions.group-from-cocycle]] for surjectivity, [[grp.order.well-defined-map]].'
+legacy_target: grp.extensions.factor-set
+references:
+- grp.extensions.equivalence-is-isomorphism
+- grp.extensions.group-from-cocycle
+- grp.extensions.outer-action
+- grp.extensions.section
+- grp.extensions.two-cocycle
+- grp.order.well-defined-map
+annotations:
+  uses_note:
+  - '[[grp.extensions.section]], [[grp.extensions.outer-action]] (items 4 and 5), [[grp.extensions.equivalence-is-isomorphism]],
+    [[grp.extensions.two-cocycle]], [[grp.extensions.group-from-cocycle]] for surjectivity, [[grp.order.well-defined-map]].'
+  packaging:
+  - Direct. Item 1 evaluates one product in two ways; item 4 shows a map is well defined, surjective and
+    injective.

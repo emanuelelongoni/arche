@@ -1,0 +1,19 @@
+id: grp.nilpotent.frattini-supplement.proof-discard-the-generators-of-phi.comparison
+kind: comparison
+cluster: nilpotent
+status: draft
+body: |-
+  **Comparing the two proofs.** Proof A works with subgroups and uses the definition of $\Phi(G)$ as an intersection; Proof B works with elements and uses the description of $\Phi(G)$ as the non-generators. These are different ideas, joined by the theorem on non-generators.
+
+  - Proof A needs every proper subgroup of $G$ to lie in a maximal subgroup, and nothing about $\Phi(G)$. So it covers every finitely generated group, whatever its Frattini subgroup is.
+  - Proof B needs $\Phi(G)$ to be finitely generated, and nothing about $G$. It shows why finiteness matters: a non-generator can be removed, and so can finitely many, one after another, but nothing lets infinitely many be removed at once. In the additive group $\mathbb{Q}$ every element is a non-generator and still the set of all of them generates ([[grp.nilpotent.false-frattini-supplement-infinite]]).
+  - Proof A gives part 2 as well, because it produces the supplement $M$. Proof B does not produce subgroups.
+source:
+  path: lessons/groups/nilpotent/09-frattini-subgroup.md
+  first: 288
+  last: 307
+source_proof_group:
+- grp.nilpotent.frattini-supplement.proof-put-h-inside-a-maximal-subgroup
+- grp.nilpotent.frattini-supplement.proof-discard-the-generators-of-phi
+references:
+- grp.nilpotent.false-frattini-supplement-infinite

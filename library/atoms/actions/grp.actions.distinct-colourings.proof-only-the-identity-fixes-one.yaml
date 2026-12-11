@@ -1,0 +1,28 @@
+id: grp.actions.distinct-colourings.proof-only-the-identity-fixes-one
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof B: average the fixed colourings.**
+
+  *Idea.* Count the orbits of $G$ on the injective colourings by averaging: the identity fixes all of them and every other element fixes none.
+
+  The set $I$ of injective colourings is carried to itself by $G$, as in Proof A, so $G$ acts on it and [[grp.actions.orbit-counting]] applies to that action. The identity fixes all $|I|$ of them. If $g \ne e$, then since the action on $X$ is faithful, $g$ moves some point $x$, and then so does $g^{-1}$. An injective colouring fixed by $g$ would satisfy $f(g^{-1} \cdot x) = f(x)$ with $g^{-1} \cdot x \ne x$, which injectivity forbids. So $g$ fixes no colouring in $I$, and the number of orbits is $(|I| + 0 + \cdots + 0)/|G| = |I| / |G|$. $\blacksquare$
+source:
+  path: lessons/groups/actions/12-colourings.md
+  first: 299
+  last: 310
+cited_uses:
+- atom: grp.actions.orbit-counting
+  citation: '[[grp.actions.orbit-counting]], [[grp.actions.permutation-representation]].'
+- atom: grp.actions.permutation-representation
+  citation: '[[grp.actions.orbit-counting]], [[grp.actions.permutation-representation]].'
+legacy_target: grp.actions.distinct-colourings
+references:
+- grp.actions.orbit-counting
+- grp.actions.permutation-representation
+annotations:
+  uses_note:
+  - '[[grp.actions.orbit-counting]], [[grp.actions.permutation-representation]].'
+  packaging:
+  - Direct.

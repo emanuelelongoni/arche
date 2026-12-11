@@ -1,0 +1,32 @@
+id: grp.zoo.psl2-f7-classes-and-simplicity
+kind: statement
+cluster: zoo
+status: draft
+body: |-
+  **Theorem (classes of $PSL_2(\mathbb{F}_7)$, and its simplicity).** $PSL_2(\mathbb{F}_7)$ has six conjugacy classes:
+
+  | Elements $\pm A$ with | Representative | Size | Order |
+  |---|---|---|---|
+  | $A = \pm I$ | $\pm I$ | $1$ | $1$ |
+  | $\operatorname{tr} A = 0$ | $w$ | $21$ | $2$ |
+  | $\operatorname{tr} A = \pm 1$ | $\pm \begin{pmatrix} 0 & 1 \\ -1 & 1 \end{pmatrix}$ | $56$ | $3$ |
+  | $\operatorname{tr} A = \pm 3$ | $\pm \begin{pmatrix} 0 & 1 \\ -1 & 3 \end{pmatrix}$ | $42$ | $4$ |
+  | $\operatorname{tr} A = \pm 2$, $A \ne \pm I$: first class | $t$ | $24$ | $7$ |
+  | $\operatorname{tr} A = \pm 2$, $A \ne \pm I$: second class | $t^{-1}$ | $24$ | $7$ |
+
+  So the numbers of elements of order $1, 2, 3, 4, 7$ are $1, 21, 56, 42, 48$, and $168 = 1 + 21 + 56 + 42 + 24 + 24$. The powers $t, t^2, t^4$ lie in the class of $t$ and $t^3, t^5, t^6$ in the class of $t^{-1}$. No sum of $1$ and some of the numbers $21, 56, 42, 24, 24$ is a divisor of $168$ other than $1$ and $168$, so $PSL_2(\mathbb{F}_7)$ is simple ([[grp.homs.simple-group]]).
+source:
+  path: lessons/groups/zoo/13-matrix-groups-over-small-fields.md
+  first: 257
+  last: 270
+references:
+- grp.homs.simple-group
+relations:
+- relation: specialises
+  target: grp.linear.psl-simple
+  reason: It is the case n = 2, q = 7 of the simplicity of PSL_n(F_q), proved here by class sizes alone
+    instead of by Iwasawa's criterion.
+- relation: same-idea-as
+  target: grp.zoo.a5-normal-subgroups
+  reason: Both prove simplicity by listing the class sizes and showing that no union of classes containing
+    the identity has a size that is a proper divisor of the order other than 1.

@@ -1,0 +1,33 @@
+id: grp.order.subgroups-of-cyclic-as-divisors.proof-one-subgroup-of-each-order
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof A: one subgroup of each order.**
+
+  *Idea.* $C_n$ has exactly one subgroup of each order $d$ dividing $n$, and the subgroup of order $d$ lies inside the subgroup of order $d'$ exactly when $d \mid d'$: one way by writing a generator as a power, the other by Lagrange's theorem.
+
+  *Statement 1.* Let $G = \langle g \rangle$ have order $n$. For each $d \mid n$, $H_d = \langle g^{n/d} \rangle$ is the only subgroup of order $d$, and every subgroup of $G$ is one of these ([[grp.foundations.subgroups-of-cyclic]]). So $d \mapsto H_d$ is a bijection from $D(n)$ to $\operatorname{Sub}(G)$. If $d \mid d'$, write $d' = dk$; then $n/d = (n/d') k$, so $g^{n/d} = (g^{n/d'})^k$ lies in $H_{d'}$, and therefore $H_d \le H_{d'}$. Conversely, if $H_d \le H_{d'}$ then $H_d$ is a subgroup of the finite group $H_{d'}$, so $d$ divides $d'$ by Lagrange's theorem ([[grp.cosets.lagrange]]). So $d \mid d' \iff H_d \le H_{d'}$.
+
+  *Statement 2.* If $m \mid m'$ then $m' \in m\mathbb{Z}$, and $m\mathbb{Z}$ is a subgroup, so it contains every multiple of $m'$: $m'\mathbb{Z} \subseteq m\mathbb{Z}$. If $m'\mathbb{Z} \subseteq m\mathbb{Z}$ then $m' \in m\mathbb{Z}$, which says $m \mid m'$. Every subgroup of $\mathbb{Z}$ is $m\mathbb{Z}$ for some $m \in \mathbb{N}$ ([[grp.foundations.subgroups-of-z]]), so the map is surjective. It is injective: if $m\mathbb{Z} = m'\mathbb{Z}$ then $m \mid m'$ and $m' \mid m$, and divisibility is antisymmetric on $\mathbb{N}$ (let $m' = mk$ and $m = m'l$ with integers $k, l$; if $m \ne 0$ then $m = mkl$, so $kl = 1$, and $k \ge 0$ because $m > 0$ and $m' = mk \ge 0$, so $k = 1$ and $m' = m$; if $m = 0$ then $m' = mk = 0$). So it is a bijection that reverses and reflects the order, an anti-isomorphism. $\blacksquare$
+source:
+  path: lessons/groups/order/05-order-isomorphism.md
+  first: 348
+  last: 359
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.foundations.subgroups-of-cyclic]], [[grp.cosets.lagrange]], [[grp.foundations.subgroups-of-z]].'
+- atom: grp.foundations.subgroups-of-cyclic
+  citation: '[[grp.foundations.subgroups-of-cyclic]], [[grp.cosets.lagrange]], [[grp.foundations.subgroups-of-z]].'
+- atom: grp.foundations.subgroups-of-z
+  citation: '[[grp.foundations.subgroups-of-cyclic]], [[grp.cosets.lagrange]], [[grp.foundations.subgroups-of-z]].'
+legacy_target: grp.order.subgroups-of-cyclic-as-divisors
+references:
+- grp.cosets.lagrange
+- grp.foundations.subgroups-of-cyclic
+- grp.foundations.subgroups-of-z
+annotations:
+  uses_note:
+  - '[[grp.foundations.subgroups-of-cyclic]], [[grp.cosets.lagrange]], [[grp.foundations.subgroups-of-z]].'
+  packaging:
+  - Direct.

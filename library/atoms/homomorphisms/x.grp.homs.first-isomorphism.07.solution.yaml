@@ -1,0 +1,44 @@
+id: x.grp.homs.first-isomorphism.07.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** (a) $2$. (b) $4$. (c) $3$.
+
+  *The method.* Let $N$ be a normal subgroup of $G$. By part 3 of [[grp.homs.quotient-universal-property]], the homomorphisms $f : G \to H$ whose kernel contains $N$ correspond one to one to the homomorphisms $g : G/N \to H$, and by part 2 the kernel of $f$ is exactly $N$ when $g$ is injective. So
+
+  $$\text{the number of homomorphisms } G \to H \;=\; \sum_{N \trianglelefteq G} \big(\text{the number of injective homomorphisms } G/N \to H\big),$$
+
+  and only those $N$ count for which $G/N$ is isomorphic to a subgroup of $H$. In all three parts $H$ is cyclic, so $G/N$ must be cyclic. A cyclic group $C_m$ has exactly one subgroup of each order $d$ dividing $m$, and it is cyclic ([[grp.foundations.subgroups-of-cyclic]]). An injective homomorphism from $C_d$ to $C_m$ sends a generator to one of the generators of that subgroup, and each choice gives one ([[grp.homs.homs-from-cyclic]]).
+
+  (a) Normal subgroups of $S_3$: $\lbrace e \rbrace$, $A_3$, $S_3$, with quotients $S_3$ (not cyclic: none), $C_2$ (one injective homomorphism into $C_6$, onto the subgroup of order $2$), and the trivial group (one). Total $2$.
+
+  (b) Normal subgroups of $D_4$ (Exercise 6): the quotient by $\lbrace e \rbrace$ is $D_4$ and by the centre is $V_4$, neither cyclic; each of the three subgroups of order $4$ has quotient $C_2$, which has one injective homomorphism into $C_4$; and $D_4$ itself gives the trivial homomorphism. Total $3 + 1 = 4$.
+
+  (c) Normal subgroups of $A_4$: $\lbrace e \rbrace$ (quotient $A_4$, not cyclic), $V$ (quotient of order $3$, so $C_3$; the subgroup of order $3$ of $C_6$ has two generators, so two injective homomorphisms), and $A_4$ (one). Total $3$.
+source:
+  path: lessons/groups/homomorphisms/05-first-isomorphism.md
+  first: 716
+  last: 745
+solves: x.grp.homs.first-isomorphism.07
+techniques:
+- atom: tech.factor-through-the-quotient
+  citation: '[[tech.list-the-possible-kernels]], [[tech.factor-through-the-quotient]].'
+- atom: tech.list-the-possible-kernels
+  citation: '[[tech.list-the-possible-kernels]], [[tech.factor-through-the-quotient]].'
+references:
+- grp.foundations.subgroups-of-cyclic
+- grp.homs.homs-from-cyclic
+- grp.homs.quotient-universal-property
+- grp.products.hom-counts-determine-group
+- grp.solvable.derived-subgroup
+- tech.factor-through-the-quotient
+- tech.list-the-possible-kernels
+annotations:
+  technique_note:
+  - '[[tech.list-the-possible-kernels]], [[tech.factor-through-the-quotient]].'
+  related_uses:
+  - 'Every homomorphism to an abelian group factors through the quotient by the derived subgroup, which
+    organises the same count ([[grp.solvable.derived-subgroup]]): in (b) all four homomorphisms factor
+    through $D_4/\langle r^2 \rangle \cong V_4$. That such counts carry a great deal of information about
+    a finite group is [[grp.products.hom-counts-determine-group]].'

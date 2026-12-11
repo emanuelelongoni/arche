@@ -1,0 +1,29 @@
+id: grp.series.cancellation-and-roots.proof-count-homomorphisms
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof B of cancellation and roots, for finite groups only: count homomorphisms.**
+
+  *Idea.* For a finite test group $T$, the number of homomorphisms from $T$ into a product is the product of the numbers for the factors. So these numbers can be divided, where Proof A subtracted. A finite group is determined by the numbers of homomorphisms it receives.
+
+  This is Proof A of [[grp.products.cancellation]], which is written out there ([[grp.products.cancellation.proof-divide-the-hom-counts]]) and does not use the present lesson; only its outline is repeated. Let $G$, $H$, $K$ be finite and write $\hom(T, X)$ for the number of homomorphisms $T \to X$. A homomorphism into a product is a pair of homomorphisms into the factors, so $\hom(T, G \times H) = \hom(T, G)\, \hom(T, H)$. If $G \times H \cong G \times K$, then $\hom(T, G)\, \hom(T, H) = \hom(T, G)\, \hom(T, K)$ for every finite $T$, and $\hom(T, G) \ge 1$ because the trivial map is a homomorphism; dividing, $\hom(T, H) = \hom(T, K)$ for every finite $T$, and then $H \cong K$ by [[grp.products.hom-counts-determine-group]]. If $G^n \cong H^n$, then $\hom(T, G)^n = \hom(T, H)^n$, so $\hom(T, G) = \hom(T, H)$ for every finite $T$, and $G \cong H$ by the same theorem. $\blacksquare$
+source:
+  path: lessons/groups/series/13-krull-remak-schmidt.md
+  first: 494
+  last: 505
+cited_uses:
+- atom: grp.products.cancellation
+  citation: '[[grp.products.cancellation]], [[grp.products.hom-counts-determine-group]].'
+- atom: grp.products.hom-counts-determine-group
+  citation: '[[grp.products.cancellation]], [[grp.products.hom-counts-determine-group]].'
+legacy_target: grp.series.cancellation-and-roots
+references:
+- grp.products.cancellation
+- grp.products.cancellation.proof-divide-the-hom-counts
+- grp.products.hom-counts-determine-group
+annotations:
+  uses_note:
+  - '[[grp.products.cancellation]], [[grp.products.hom-counts-determine-group]].'
+  packaging:
+  - Direct; a citation of a proof given in the cluster on products.

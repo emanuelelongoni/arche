@@ -1,0 +1,46 @@
+id: x.grp.free.presentations-of-standard-groups.02.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  **Answer.** (a) $A_4$, order $12$. (b) $S_3$, order $6$. (c) $D_4$, order $8$. (d) $S_4$, order $24$.
+
+  All four are triangle presentations, and by [[grp.free.triangle-presentation-symmetry]] the exponents may be rearranged.
+
+  (a) $T(3, 3, 2) \cong T(2, 3, 3) = P_3 \cong A_4$. Concretely $a \mapsto (1\,2\,3)$, $b \mapsto (2\,3\,4)$ works: the product sends $1 \mapsto 1 \mapsto 2$, $2 \mapsto 3 \mapsto 1$, $3 \mapsto 4 \mapsto 4$, $4 \mapsto 2 \mapsto 3$, so it is $(1\,2)(3\,4)$, of order $2$; the relators hold, the two images generate $A_4$ (a 3-cycle and a double transposition, [[grp.zoo.a4-generators-and-presentation]], part 1), and a homomorphism from a group of order $12$ onto a group of order $12$ is an isomorphism.
+
+  (b) $T(2, 2, 3)$ is the second presentation of $D_3$ in [[grp.free.dihedral-presentation]], and $D_3 \cong S_3$; it is also the presentation of $S_3$ by two adjacent transpositions.
+
+  (c) From $(ab)^2 = e$ and $b^2 = e$: $b a b^{-1} = b a b = a^{-1}$. So the relators say $a^4 = e$, $b^2 = e$, $b a b a = e$, which is the presentation $\langle r, s \mid r^4, s^2, srsr \rangle$ of $D_4$ with $r = a$, $s = b$ (the relator $abab$ is a conjugate of $baba$).
+
+  (d) $T(2, 4, 3) \cong T(2, 3, 4) = P_4 \cong S_4$. Concretely $a \mapsto (1\,2)$, $b \mapsto (1\,2\,3\,4)$: the product sends $1 \mapsto 2 \mapsto 1$, $2 \mapsto 3 \mapsto 3$, $3 \mapsto 4 \mapsto 4$, $4 \mapsto 1 \mapsto 2$, so it is $(2\,3\,4)$, of order $3$, and the two images generate $S_4$ ([[grp.permutations.generators-of-sn]]).
+source:
+  path: lessons/groups/free/09-presentations-of-standard-groups.md
+  first: 827
+  last: 855
+solves: x.grp.free.presentations-of-standard-groups.02
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.define-on-generators-and-check-relations]], [[tech.compare-sizes-to-force-equality]];
+    the rearrangement of exponents is applied as a theorem.'
+- atom: tech.define-on-generators-and-check-relations
+  citation: '[[tech.define-on-generators-and-check-relations]], [[tech.compare-sizes-to-force-equality]];
+    the rearrangement of exponents is applied as a theorem.'
+references:
+- grp.classification.order-8
+- grp.free.dihedral-presentation
+- grp.free.presentation-recognition
+- grp.free.tietze
+- grp.free.triangle-presentation-symmetry
+- grp.permutations.generators-of-sn
+- grp.zoo.a4-generators-and-presentation
+- tech.compare-sizes-to-force-equality
+- tech.define-on-generators-and-check-relations
+annotations:
+  technique_note:
+  - '[[tech.define-on-generators-and-check-relations]], [[tech.compare-sizes-to-force-equality]]; the
+    rearrangement of exponents is applied as a theorem.'
+  related_uses:
+  - Recognising a presentation after a change of generators is the subject of [[grp.free.tietze]]. Identifying
+    a group from a model of the right size is [[grp.free.presentation-recognition]], and the same comparison
+    of orders identifies the groups of order $8$ in [[grp.classification.order-8]].

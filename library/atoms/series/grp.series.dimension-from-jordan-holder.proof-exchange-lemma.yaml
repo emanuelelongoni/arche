@@ -1,0 +1,44 @@
+id: grp.series.dimension-from-jordan-holder.proof-exchange-lemma
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof B of the first claim of part 2 of the dimension theorem: exchange vectors one at a time.**
+
+  *Idea.* If $u_1, \dots, u_m$ are linearly independent and lie in the span of $v_1, \dots, v_n$, then the $u$'s can be fed into the spanning list one at a time, each pushing out one of the $v$'s and leaving the span unchanged. If there were more $u$'s than $v$'s, the $v$'s would run out first, and the remaining $u$'s would depend on the earlier ones.
+
+  *Exchange lemma.* Let $u_1, \dots, u_m$ be linearly independent vectors in the span $S$ of $v_1, \dots, v_n$. We show that for each $k \le \min(m, n)$ the $v$'s can be renumbered so that $u_1, \dots, u_k, v_{k+1}, \dots, v_n$ span $S$. For $k = 0$ there is nothing to do. Suppose it holds for some $k < \min(m, n)$. Then $u_{k+1} \in S$, so
+
+  $$u_{k+1} = a_1 u_1 + \cdots + a_k u_k + b_{k+1} v_{k+1} + \cdots + b_n v_n$$
+
+  for some scalars. Some $b_j$ is not zero, for otherwise $u_{k+1}$ would be a combination of $u_1, \dots, u_k$, against independence. Renumber $v_{k+1}, \dots, v_n$ so that $b_{k+1} \ne 0$. Then
+
+  $$v_{k+1} = b_{k+1}^{-1}\big(u_{k+1} - a_1 u_1 - \cdots - a_k u_k - b_{k+2} v_{k+2} - \cdots - b_n v_n\big),$$
+
+  so the span of $u_1, \dots, u_{k+1}, v_{k+2}, \dots, v_n$ contains $v_{k+1}$ and hence the whole list $u_1, \dots, u_k, v_{k+1}, \dots, v_n$, whose span is $S$; it is contained in $S$ too. This completes the step. Now if $m > n$, the case $k = n$ says that $u_1, \dots, u_n$ span $S$, so $u_{n+1} \in S$ is a combination of $u_1, \dots, u_n$, against independence. Hence $m \le n$.
+
+  *Part 2.* Let $v_1, \dots, v_n$ be a basis and $B$ another. Any $n + 1$ distinct elements of $B$ would be independent vectors in the span of $v_1, \dots, v_n$, which the lemma forbids; so $B$ is finite, with $m \le n$ elements. Exchanging the roles of the two bases gives $n \le m$. $\blacksquare$
+
+  This proves only that every basis has $n$ elements. The second claim, $n = l_K(V)$, does not come from the exchange lemma: by part 1 the basis $v_1, \dots, v_n$ gives a $K$-composition series of length $n$, and $l_K(V)$ is well defined by part 3 of [[grp.series.operator-jordan-holder]], as in Proof A.
+source:
+  path: lessons/groups/series/07-groups-with-operators.md
+  first: 362
+  last: 385
+cited_uses:
+- atom: grp.series.operator-jordan-holder
+  citation: For the first claim, only the definitions of span, linear independence and basis; nothing
+    from group theory. For the second, part 1 of the theorem and part 3 of [[grp.series.operator-jordan-holder]].
+legacy_target: grp.series.dimension-from-jordan-holder
+references:
+- grp.series.operator-jordan-holder
+annotations:
+  uses_note:
+  - For the first claim, only the definitions of span, linear independence and basis; nothing from group
+    theory. For the second, part 1 of the theorem and part 3 of [[grp.series.operator-jordan-holder]].
+  packaging:
+  - Induction on the number of vectors exchanged, then a contradiction.
+relations:
+- relation: same-idea-as
+  target: grp.series.krull-remak-schmidt
+  reason: Both replace the members of one decomposition by members of another one at a time while keeping
+    the whole space or group generated; here basis vectors are exchanged, there direct factors.

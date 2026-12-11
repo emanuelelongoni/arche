@@ -1,0 +1,21 @@
+id: grp.products.semidirect-structure
+kind: statement
+cluster: products
+status: draft
+body: |-
+  **Theorem (the two factors inside the product).** Let $G = N \rtimes_\varphi H$.
+
+  1. The map $\iota_N : n \mapsto (n, e)$ is an injective homomorphism $N \to G$ with image $\widehat{N}$, and $\widehat{N}$ is normal in $G$.
+  2. The map $\iota_H : h \mapsto (e, h)$ is an injective homomorphism $H \to G$ with image $\widehat{H}$, a subgroup of $G$.
+  3. $\widehat{N} \cap \widehat{H} = \lbrace (e, e) \rbrace$, and every $g \in G$ is $(n, e)(e, h)$ for exactly one pair $(n, h) \in N \times H$, namely the pair of coordinates of $g$: if $g = (n, h)$ then $g = (n, e)(e, h)$.
+  4. The projection $\pi : (n, h) \mapsto h$ is a surjective homomorphism $G \to H$ with kernel $\widehat{N}$, so $G / \widehat{N} \cong H$.
+  5. Conjugation by $(e, h)$ acts on $\widehat{N}$ as $\varphi_h$ acts on $N$:
+
+  $$(e, h)\,(n, e)\,(e, h)^{-1} = \bigl(\varphi_h(n), e\bigr) .$$
+
+  So inside $G$ the twist becomes conjugation: the homomorphism $\varphi$ is recovered from $G$ and its two subgroups $\widehat{N}$, $\widehat{H}$.
+source:
+  path: lessons/groups/products/07-semidirect-product.md
+  first: 189
+  last: 201
+references: []

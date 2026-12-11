@@ -1,0 +1,31 @@
+id: grp.pgroups.extraspecial-classification
+kind: statement
+cluster: pgroups
+status: draft
+body: |-
+  **Theorem (classification of extraspecial groups).** Let $p$ be a prime and $n \ge 1$. Up to isomorphism there are exactly two extraspecial groups of order $p^{1+2n}$, and by [[grp.pgroups.extraspecial-symplectic-form]] every extraspecial $p$-group has such an order.
+
+  - *$p = 2$.* The two groups are the central product of $n$ copies of $D_4$, and the central product of $n - 1$ copies of $D_4$ and one copy of $Q_8$ (for $n = 1$: $D_4$ and $Q_8$). The first has $2^{2n} + 2^n - 1$ elements of order $2$ and the second has $2^{2n} - 2^n - 1$. Moreover $D_4 \circ D_4 \cong Q_8 \circ Q_8$, and a central product of copies of $D_4$ and $Q_8$, with centres identified, is isomorphic to the first group if the number of copies of $Q_8$ is even and to the second if it is odd.
+  - *$p$ odd.* The two groups are the central product of $n$ copies of $H_p$, which has exponent $p$, and the central product of $n - 1$ copies of $H_p$ and one copy of $M_{p^3} = C_{p^2} \rtimes C_p$, which has exponent $p^2$ and exactly $p^{2n}$ elements with $x^p = e$ (for $n = 1$: $H_p$ and $M_{p^3}$). Moreover $M_{p^3} \circ M_{p^3} \cong H_p \circ M_{p^3}$, and a central product of copies of $H_p$ and $M_{p^3}$ is isomorphic to the first group exactly when no copy of $M_{p^3}$ occurs.
+
+  Here "the central product of $n$ groups of order $p^3$" means the iterated external central product $(\cdots(E_1 \circ_{\theta_1} E_2) \cdots) \circ_{\theta_{n-1}} E_n$ with the centres identified at each step; by [[grp.pgroups.central-product-of-extraspecial-groups]] each step gives an extraspecial group, whose centre has order $p$, so the next step makes sense. The isomorphism type does not depend on the isomorphisms $\theta_i$ chosen, nor on the order of the factors. In terms of a symplectic family with data $(\varepsilon_i, \delta_i)$: for $p = 2$ the group is the first one exactly when $\sum_i \varepsilon_i \delta_i$ is even; for odd $p$ exactly when all $\varepsilon_i$ and $\delta_i$ are $0$.
+
+  For $n = 1$ the theorem is the non-abelian part of [[grp.pgroups.order-p-cubed]].
+source:
+  path: lessons/groups/pgroups/13-extraspecial.md
+  first: 250
+  last: 259
+references:
+- grp.pgroups.central-product-of-extraspecial-groups
+- grp.pgroups.extraspecial-symplectic-form
+- grp.pgroups.order-p-cubed
+relations:
+- relation: generalises
+  target: grp.pgroups.non-abelian-order-p-cubed-odd
+  reason: A non-abelian group of order p^3 is extraspecial (Z = G' = Phi of order p), and the two extraspecial
+    groups of order p^(1+2n) for odd p, told apart by exponent, are at n = 1 the two groups of this theorem.
+- relation: generalises
+  target: grp.pgroups.order-p-cubed
+  reason: For n = 1 the two extraspecial groups of order p^3 are the two non-abelian groups of order p^3
+    of that theorem, and the invariants that separate them (involutions for p = 2, exponent for odd p)
+    are the same.

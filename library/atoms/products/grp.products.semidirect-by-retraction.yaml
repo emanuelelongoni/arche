@@ -1,0 +1,21 @@
+id: grp.products.semidirect-by-retraction
+kind: statement
+cluster: products
+status: draft
+body: |-
+  **Theorem (the retraction criterion).** Let $N$ and $H$ be subgroups of $G$. Then $N \trianglelefteq G$ and $G = N \rtimes H$ if and only if there is an endomorphism $r : G \to G$ with
+
+  $$r \circ r = r, \qquad \ker r = N, \qquad r(G) = H .$$
+
+  Such an $r$, when it exists, is unique: $r(nh) = h$. So the idempotent endomorphisms of $G$ correspond one to one to the pairs $(N, H)$ with $G = N \rtimes H$; the identity map corresponds to $(\lbrace e \rbrace, G)$ and the trivial endomorphism to $(G, \lbrace e \rbrace)$.
+source:
+  path: lessons/groups/products/08-internal-semidirect-product.md
+  first: 229
+  last: 235
+references: []
+relations:
+- relation: contrasts-with
+  target: grp.products.retraction-gives-direct-factor
+  reason: An idempotent endomorphism whose image is the complement H and whose kernel is N gives only
+    G = N ⋊ H; a homomorphism onto N that is the identity on N gives a normal complement, so a direct
+    product.

@@ -1,0 +1,32 @@
+id: grp.linear.p-subgroups-fix-a-vector.proof-conjugate-into-a-sylow-subgroup
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof B of the theorem on $p$-subgroups, over a finite field: conjugate into a Sylow subgroup.**
+
+  *Idea.* Over $\mathbb{F}_q$ the group $U_n(\mathbb{F}_q)$ is already a Sylow $p$-subgroup, and the Sylow theorems put every $p$-subgroup inside a conjugate of it.
+
+  Let $F = \mathbb{F}_q$ with $q$ a power of $p$, and $P \le GL_n(\mathbb{F}_q)$ of order a power of $p$. By [[x.grp.linear.order-of-gl.16]], $U = U_n(\mathbb{F}_q)$ is a Sylow $p$-subgroup of $GL_n(\mathbb{F}_q)$ (for $q = p$ this is [[grp.sylow.sylow-of-gl]]). By [[grp.sylow.containment]], $P$ lies in some Sylow $p$-subgroup $S$, and by [[grp.sylow.conjugacy]], $S = hUh^{-1}$ for some $h \in GL_n(\mathbb{F}_q)$. So $h^{-1} P h \le U$, which is part 2. Every element of $U$ fixes $e_1$, since its first column is $e_1$; so for $g \in P$, $g (h e_1) = h (h^{-1} g h) e_1 = h e_1$, and $h e_1 \ne 0$ is fixed by $P$, which is part 1. Part 3 follows from part 2 with $F = \mathbb{F}_p$ exactly as in Proof A. $\blacksquare$
+source:
+  path: lessons/groups/linear/05-unitriangular-and-heisenberg.md
+  first: 467
+  last: 478
+cited_uses:
+- atom: grp.sylow.conjugacy
+  citation: '[[x.grp.linear.order-of-gl.16]], [[grp.sylow.containment]], [[grp.sylow.conjugacy]].'
+- atom: grp.sylow.containment
+  citation: '[[x.grp.linear.order-of-gl.16]], [[grp.sylow.containment]], [[grp.sylow.conjugacy]].'
+- atom: x.grp.linear.order-of-gl.16
+  citation: '[[x.grp.linear.order-of-gl.16]], [[grp.sylow.containment]], [[grp.sylow.conjugacy]].'
+legacy_target: grp.linear.p-subgroups-fix-a-vector
+references:
+- grp.sylow.conjugacy
+- grp.sylow.containment
+- grp.sylow.sylow-of-gl
+- x.grp.linear.order-of-gl.16
+annotations:
+  uses_note:
+  - '[[x.grp.linear.order-of-gl.16]], [[grp.sylow.containment]], [[grp.sylow.conjugacy]].'
+  packaging:
+  - Direct.

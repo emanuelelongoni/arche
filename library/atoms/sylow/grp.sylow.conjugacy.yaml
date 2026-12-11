@@ -1,0 +1,24 @@
+id: grp.sylow.conjugacy
+kind: statement
+cluster: sylow
+status: draft
+body: |-
+  **Theorem (conjugacy of Sylow subgroups).** Let $G$ be a finite group and $p$ a prime. If $S$ and $T$ are Sylow $p$-subgroups of $G$, then $T = gSg^{-1}$ for some $g \in G$. Equivalently: $G$ acts on $\operatorname{Syl}_p(G)$ by conjugation, and this action is transitive.
+
+  Both hypotheses are needed: $G$ finite ([[grp.sylow.false-conjugacy-in-infinite-groups]]) and $S$, $T$ maximal among $p$-subgroups ([[grp.sylow.false-same-order-means-conjugate]]).
+source:
+  path: lessons/groups/sylow/03-conjugacy-and-counting.md
+  first: 134
+  last: 138
+references:
+- grp.sylow.false-conjugacy-in-infinite-groups
+- grp.sylow.false-same-order-means-conjugate
+relations:
+- relation: uses
+  target: grp.sylow.first-facts
+  reason: Conjugacy is proved by letting a Sylow p-subgroup act on the set of its conjugates, which part
+    (b) shows to be Sylow p-subgroups again.
+- relation: uses
+  target: grp.actions.fixed-point-congruence
+  reason: Both proofs find a fixed point of a p-subgroup, among the conjugates of S in Proof A and among
+    the cosets of P in Proof B, by counting fixed points modulo p.

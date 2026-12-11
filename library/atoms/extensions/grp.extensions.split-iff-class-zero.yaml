@@ -1,0 +1,25 @@
+id: grp.extensions.split-iff-class-zero
+kind: statement
+cluster: extensions
+status: draft
+body: '**Theorem (split means class zero).** Let $E$ be an extension of an abelian group $A$ by $Q$, with
+  its action, and let $s$ be a normalised section. For $c \in C^1(Q, A)$, the section $x \mapsto \iota(c(x))\,
+  s(x)$ is a homomorphism if and only if $dc = -f_s$. Consequently $E$ splits ([[grp.extensions.split-extension]])
+  if and only if $[E] = 0$ in $H^2(Q, A)$. The extensions with a given action that split are exactly those
+  equivalent to the standard extension $1 \to A \to A \rtimes Q \to Q \to 1$, whose class is $0$.'
+source:
+  path: lessons/groups/extensions/03-factor-sets.md
+  first: 165
+  last: 167
+references:
+- grp.extensions.split-extension
+relations:
+- relation: uses
+  target: grp.extensions.split-iff-complement
+  reason: For an abelian kernel, a section is homomorphic exactly when its factor set is zero, and the
+    class of the factor set is zero exactly when some section is homomorphic, which by split-iff-complement
+    means a complement exists.
+- relation: specialises
+  target: grp.extensions.factor-set
+  reason: The split extensions with a given action form the single class 0 of the bijection between equivalence
+    classes and H^2(Q, A).

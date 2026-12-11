@@ -1,0 +1,28 @@
+id: grp.actions.regular-criteria
+kind: statement
+cluster: actions
+status: draft
+body: |-
+  **Theorem (criteria for a regular action).** Let $G$ act on $X$. For $x \in X$ write $\omega_x : G \to X$ for the *orbit map* $g \mapsto g \cdot x$.
+
+  1. The action is free if and only if, for every $x \in X$, distinct elements send $x$ to distinct points: $g \cdot x = h \cdot x$ implies $g = h$. That is, every orbit map is injective.
+  2. Suppose the action is transitive and let $x \in X$. The following are equivalent:
+     (a) the action is regular;
+     (b) $G_x = \lbrace e \rbrace$ for this one point $x$;
+     (c) the orbit map $\omega_x$ is a bijection from $G$ to $X$.
+  3. Suppose $G$ is finite and the action is transitive. Then the action is regular if and only if $|G| = |X|$.
+
+  Transitivity is used in 2 and 3. Without it, (b) does not give (a): $C_2 = \lbrace e, (1\,2) \rbrace$ acting on the set with elements $1, 2, 3$ has $G_1 = \lbrace e \rbrace$ but $G_3 = C_2$ (the witness of [[grp.actions.false-abelian-faithful-is-free]]). And $|G| = |X|$ does not give regularity ([[grp.actions.false-equal-sizes-means-regular]]). Finiteness is used in 3: Exercise 11 shows the count fails for infinite groups.
+source:
+  path: lessons/groups/actions/03-transitive-and-regular.md
+  first: 134
+  last: 145
+references:
+- grp.actions.false-abelian-faithful-is-free
+- grp.actions.false-equal-sizes-means-regular
+relations:
+- relation: specialises
+  target: grp.actions.transitive-is-coset-action
+  reason: A regular action is a transitive action whose stabiliser is trivial, so it is equivalent to
+    the action of G on the cosets of the trivial subgroup, that is on G by left multiplication; the orbit
+    map of criterion (c) is the bijection that realises this.

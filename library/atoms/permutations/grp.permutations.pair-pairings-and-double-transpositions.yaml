@@ -1,0 +1,52 @@
+id: grp.permutations.pair-pairings-and-double-transpositions
+kind: comparison
+cluster: permutations
+status: draft
+body: |-
+  **Three pairings, and three products of two transpositions.**
+
+  *Case 1: $S_4$ moving the pairings.* A permutation $\sigma$ carries the pairing $ab \mid cd$ to the pairing $\sigma(a)\sigma(b) \mid \sigma(c)\sigma(d)$. For instance $(1\,2\,3)$ carries $\pi_1 = 12 \mid 34$ to $23 \mid 14$, which is $\pi_3$. Working each entry out the same way:
+
+  | $\sigma$ | image of $\pi_1$ | image of $\pi_2$ | image of $\pi_3$ |
+  |---|---|---|---|
+  | $(1\,2)$ | $\pi_1$ | $\pi_3$ | $\pi_2$ |
+  | $(1\,2\,3)$ | $\pi_3$ | $\pi_1$ | $\pi_2$ |
+  | $(1\,2\,3\,4)$ | $\pi_3$ | $\pi_2$ | $\pi_1$ |
+  | $d_1 = (1\,2)(3\,4)$ | $\pi_1$ | $\pi_2$ | $\pi_3$ |
+  | $d_2 = (1\,3)(2\,4)$ | $\pi_1$ | $\pi_2$ | $\pi_3$ |
+  | $d_3 = (1\,4)(2\,3)$ | $\pi_1$ | $\pi_2$ | $\pi_3$ |
+
+  For instance $d_1$ carries $\pi_2 = 13 \mid 24$ to $24 \mid 13$, which is $\pi_2$ again.
+
+  *Case 2: $S_4$ conjugating $d_1, d_2, d_3$.* Conjugating by $\sigma$ applies $\sigma$ to the entries of each cycle ([[grp.permutations.conjugation-relabels]]), so $\sigma (a\,b)(c\,d) \sigma^{-1} = (\sigma(a)\,\sigma(b))(\sigma(c)\,\sigma(d))$. For instance $(1\,2\,3)\, d_1\, (1\,2\,3)^{-1} = (2\,3)(1\,4) = d_3$. Working each one out:
+
+  | $\sigma$ | $\sigma d_1 \sigma^{-1}$ | $\sigma d_2 \sigma^{-1}$ | $\sigma d_3 \sigma^{-1}$ |
+  |---|---|---|---|
+  | $(1\,2)$ | $d_1$ | $d_3$ | $d_2$ |
+  | $(1\,2\,3)$ | $d_3$ | $d_1$ | $d_2$ |
+  | $(1\,2\,3\,4)$ | $d_3$ | $d_2$ | $d_1$ |
+  | $d_1$ | $d_1$ | $d_2$ | $d_3$ |
+  | $d_2$ | $d_1$ | $d_2$ | $d_3$ |
+  | $d_3$ | $d_1$ | $d_2$ | $d_3$ |
+
+  The last three rows hold because $V$ is abelian: $d_1 d_2 = d_3 = d_2 d_1$, and likewise for the other pairs (see [[grp.permutations.klein-four-in-s4]]).
+
+  **Prompt.** In each case, which of the $24$ elements of $S_4$ move nothing at all? Compare the two tables row by row: what do you notice, and why? What does the answer suggest about the set of elements that move nothing?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  The two tables are the same table with $\pi_i$ written as $d_i$. That is no accident: $\sigma$ carries $ab \mid cd$ to $\sigma(a)\sigma(b) \mid \sigma(c)\sigma(d)$, and carries $(a\,b)(c\,d)$ by conjugation to $(\sigma(a)\,\sigma(b))(\sigma(c)\,\sigma(d))$. The two actions are one action, on three objects that can be drawn either as pairings or as permutations.
+
+  The elements that move nothing are, in both cases, exactly $e, d_1, d_2, d_3$: the set $V$. The tables show that these four move nothing and that $(1\,2)$, $(1\,2\,3)$, $(1\,2\,3\,4)$ move something. For the rest: suppose $\sigma$ fixes all three pairings, and let $v$ be the element of $V$ with $v(1) = \sigma(1)$ (the elements $e, d_1, d_2, d_3$ send $1$ to $1, 2, 3, 4$). Then $\tau = v^{-1}\sigma$ also fixes all three pairings, and $\tau(1) = 1$. Fixing $\pi_1$ means $\tau$ sends the set with elements $1, 2$ to the one of the two sets of $\pi_1$ that contains $\tau(1) = 1$, so $\tau(2) = 2$; fixing $\pi_2$ gives $\tau(3) = 3$ in the same way; so $\tau = e$ and $\sigma = v \in V$.
+
+  An action of $S_4$ on three objects is a homomorphism from $S_4$ to the symmetric group of those objects, a copy of $S_3$, and the elements that move nothing form its kernel. So $V$ is a kernel, and therefore a normal subgroup; the image has $24/4 = 6$ elements, all of the copy of $S_3$; and $S_4/V$ is isomorphic to $S_3$. That is the content of this lesson, found by looking at three objects.
+
+  </details>
+source:
+  path: lessons/groups/permutations/09-s4-and-a4.md
+  first: 138
+  last: 179
+references:
+- grp.permutations.conjugation-relabels
+- grp.permutations.klein-four-in-s4

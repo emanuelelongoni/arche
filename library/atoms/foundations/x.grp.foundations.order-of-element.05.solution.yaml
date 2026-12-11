@@ -1,0 +1,28 @@
+id: x.grp.foundations.order-of-element.05.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answer.** One correct line is (3) $(ba)^k = (ba)^{k-1}(ba) = a^{-1} b^{-1} b a = e$.
+
+  *Marking rule.* Accept any line that derives $(ba)^k = e$ from line (2) using only the group axioms and the rules for powers (the laws of exponents, cancellation, the rule for the inverse of a product), without assuming that $a$ and $b$ commute and without using $|ab| = |ba|$ or its proof by conjugation. For example, "$(ba)^{-1} = a^{-1} b^{-1} = (ba)^{k-1}$ by the rule for the inverse of a product, so $(ba)^k = e$" is correct. Other correct lines are $(ba)^k = (ba)(ba)^{k-1} = b a a^{-1} b^{-1} = e$, and "multiply the equation of line (2) on the right by $ba$, which gives $(ba)^k = a^{-1} b^{-1} b a = e$". A line that does not reach $(ba)^k = e$, or that uses that $a$ and $b$ commute, is wrong.
+
+  In the line given first, the first equality is a law of exponents, the second substitutes line (2), and the third cancels $b^{-1} b$ and then $a^{-1} a$. For $k = 1$ the proof still works: line (1) reads $ab = a e b$ and line (2) reads $e = a^{-1} b^{-1}$.
+
+  This proof regroups one product and uses only the associative law and inverses. It is not a new idea: multiplying line (1) on the left by $a^{-1}$ and on the right by $a$ gives $a^{-1} (ab)^k a = (ba)^k$, which is part 1 of [[grp.foundations.order-of-conjugate]] for $x = a^{-1}$ and $g = ab$, and the regrouping is the same inner cancellation as in Proof A there. What it saves is the induction on $k$: the cancellation is done in one step, for this one conjugate. The last sentence of the proof covers infinite orders too, since equal sets of positive exponents are empty together.
+source:
+  path: lessons/groups/foundations/04-order-of-element.md
+  first: 503
+  last: 528
+solves: x.grp.foundations.order-of-element.05
+techniques: []
+references:
+- grp.foundations.order-of-conjugate
+annotations:
+  technique_note:
+  - None from the registry. The missing line is a law of exponents followed by a substitution and two
+    cancellations.
+  related_uses:
+  - The proofs in [[grp.foundations.order-of-conjugate]] reach $|ab| = |ba|$ through $ba = a^{-1}(ab)a$.
+    Regrouping a long product in two ways is also the move in `grp.foundations.generalised-associativity`
+    (lesson 1).

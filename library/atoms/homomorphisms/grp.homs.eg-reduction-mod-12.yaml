@@ -1,0 +1,22 @@
+id: grp.homs.eg-reduction-mod-12
+kind: example
+cluster: homomorphisms
+status: draft
+body: '**Example (reduction modulo $12$).** Let $f : \mathbb{Z} \to \mathbb{Z}/12\mathbb{Z}$ send $a$
+  to $a + 12\mathbb{Z}$, written $\bar a$. It is the projection of $\mathbb{Z}$ onto its quotient by $12\mathbb{Z}$,
+  so its kernel is $12\mathbb{Z}$. The subgroups of $\mathbb{Z}/12\mathbb{Z}$ are the six subgroups $\langle
+  \bar d \rangle$ for $d = 1, 2, 3, 4, 6, 12$ ([[grp.foundations.subgroups-of-cyclic]]), and $\langle
+  \bar d \rangle$ consists of the classes of the multiples of $d$. So the preimage of $\langle \bar d
+  \rangle$ is $d\mathbb{Z}$: the six preimages are $\mathbb{Z}, 2\mathbb{Z}, 3\mathbb{Z}, 4\mathbb{Z},
+  6\mathbb{Z}, 12\mathbb{Z}$, exactly the subgroups of $\mathbb{Z}$ that contain $12\mathbb{Z}$, as part
+  3 of [[grp.homs.image-preimage-formulas]] says they must be. Going the other way, $f(m\mathbb{Z}) =
+  \langle \bar m \rangle = \langle \overline{\gcd(m, 12)} \rangle$, and part 1 reads $f^{-1}(f(m\mathbb{Z}))
+  = m\mathbb{Z} + 12\mathbb{Z} = \gcd(m, 12)\,\mathbb{Z}$. For instance $f(9\mathbb{Z}) = \lbrace \bar
+  0, \bar 3, \bar 6, \bar 9 \rbrace$ and its preimage is $3\mathbb{Z}$.'
+source:
+  path: lessons/groups/homomorphisms/04-kernels-and-projections.md
+  first: 304
+  last: 306
+references:
+- grp.foundations.subgroups-of-cyclic
+- grp.homs.image-preimage-formulas

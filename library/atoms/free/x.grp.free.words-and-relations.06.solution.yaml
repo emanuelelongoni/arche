@@ -1,0 +1,35 @@
+id: x.grp.free.words-and-relations.06.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  **Answer.** (a) With $a = A$, $b = B$, $c = C$. (b) Exactly for $(a, b, c) = (A, B, C)$, $(B, C, A)$ and $(C, A, B)$. For the other three, $abc = I$.
+
+  *Squares.* $A^2$ is the diagonal matrix with entries $i^2$ and $(-i)^2$, which is $-I$. $B^2$ has rows $(0 \cdot 0 + 1 \cdot (-1),\ 0)$ and $(0,\ -1)$, so $B^2 = -I$. $C^2$ is the diagonal matrix with entries $i \cdot i$ and $i \cdot i$, so $C^2 = -I$. So $a^2 = b^2 = c^2 = -I$ whatever the naming, and only the relation $c^2 = abc$ can fail.
+
+  *Products of two.* Multiplying out,
+
+  $$AB = \begin{pmatrix} 0 & i \\ i & 0 \end{pmatrix} = C, \qquad BC = \begin{pmatrix} i & 0 \\ 0 & -i \end{pmatrix} = A, \qquad CA = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix} = B,$$
+
+  and in the other order $BA = -C$, $CB = -A$, $AC = -B$.
+
+  *The six namings.* $ABC = C \cdot C = -I$, $BCA = A \cdot A = -I$ and $CAB = B \cdot B = -I$, so these three satisfy $c^2 = abc$. But $ACB = (-B)B = -B^2 = I$, $BAC = (-C)C = I$ and $CBA = (-A)A = I$, while $c^2 = -I$, so these three fail.
+
+  (a) With $a = A$, $b = B$, $c = C$ all relations hold. The matrices $A$ and $B$ generate $Q$: the powers of $A$ are $I, A, -I, -A$, and multiplying them by $B$ gives $B$, $AB = C$, $-B$ and $-AB = -C$. So $A, B, C$ generate $Q$, which has $8$ elements, and $Q$ fits.
+source:
+  path: lessons/groups/free/01-words-and-relations.md
+  first: 645
+  last: 677
+solves: x.grp.free.words-and-relations.06
+techniques: []
+references:
+- grp.free.eg-q8-from-a-template
+- grp.zoo.q8-automorphisms
+- grp.zoo.q8-multiplication
+annotations:
+  technique_note:
+  - None from the registry. The solution computes in a given group of matrices.
+  related_uses:
+  - The full table of $Q$ is [[grp.zoo.q8-multiplication]]. That this template is fitted only by $Q$ is
+    shown in [[grp.free.eg-q8-from-a-template]]; the cyclic symmetry of the answer to (b) reflects the
+    automorphism of $Q$ that permutes $A \to B \to C \to A$, one of those counted in [[grp.zoo.q8-automorphisms]].

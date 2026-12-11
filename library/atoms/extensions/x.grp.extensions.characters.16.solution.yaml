@@ -1,0 +1,76 @@
+id: x.grp.extensions.characters.16.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **One line of development.**
+
+  (a) $D_3 \cong S_3$: degrees $1, 1, 2$ (the pair). $D_4$: $1, 1, 1, 1, 2$ (Exercise 2). $D_5$: $1, 1, 2, 2$ (Exercise 13(a)). $D_6$, of order $12$: the derived subgroup is $\langle r^2 \rangle$, of index $4$, so there are four linear characters; the remaining squares add up to $8$, which forces two characters of degree $2$. So $1, 1, 1, 1, 2, 2$.
+
+  (b) *Conjecture.* No irreducible character of $D_n$ has degree greater than $2$. If $n$ is odd there are $2$ of degree $1$ and $(n - 1)/2$ of degree $2$; if $n$ is even there are $4$ of degree $1$ and $(n - 2)/2$ of degree $2$.
+
+  *Proof.* The derived subgroup of $D_n$ is $\langle r^2 \rangle$ ([[grp.zoo.dn-derived-subgroup-and-quotients]]). If $n$ is odd, $\langle r^2 \rangle = \langle r \rangle$ has index $2$; if $n$ is even, $\langle r^2 \rangle$ has order $n/2$ and index $4$. So the number of linear characters is $2$ or $4$ ([[grp.extensions.linear-characters]]). The subgroup $\langle r \rangle$ is abelian of index $2$, so every irreducible character has degree at most $2$ ([[x.grp.extensions.representations-and-maschke.13]]). With $m$ characters of degree $2$, the sum of the squares of the degrees is $2n$ ([[grp.extensions.permutation-character]], part 4): $2 + 4m = 2n$ for odd $n$, giving $m = (n - 1)/2$, and $4 + 4m = 2n$ for even $n$, giving $m = (n - 2)/2$.
+
+  The linear characters themselves: a homomorphism $\lambda : D_n \to \mathbb{C}^\times$ has $\lambda(s) = \pm 1$ and, from $srs = r^{-1}$, $\lambda(r) = \lambda(r)^{-1}$, so $\lambda(r) = \pm 1$; also $\lambda(r)^n = 1$, so $\lambda(r) = 1$ when $n$ is odd. That allows at most $2$ (for $n$ odd) or $4$ (for $n$ even) homomorphisms, which is the number there are; so each allowed choice of signs occurs.
+
+  (c) *The representations.* Write the elements of $D_n$ as $r^j$ and $r^js$ with $0 \le j < n$; they multiply by the rule $sr^j = r^{-j}s$ ([[grp.zoo.dn-normal-form]]), so that
+
+  $$(r^is^a)(r^js^b) = r^{\,i + (-1)^a j}\,s^{a + b} \qquad (a, b \in \lbrace 0, 1 \rbrace) .$$
+
+  $D_n$ is the group of symmetries of a regular $n$-gon; place its centre at the origin and one vertex on the positive first axis, and let $r$ be the rotation through $\theta = 2\pi/n$ and $s$ the reflection in the first axis. Each symmetry is then a linear map of the plane, and composition of symmetries is composition of linear maps, so sending a symmetry to its matrix is a representation $\rho_1$ of $D_n$, with
+
+  $$\rho_1(r) = \begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{pmatrix}, \qquad \rho_1(s) = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix},$$
+
+  on $\mathbb{C}^2$. For an integer $k$, the map $\varphi_k : D_n \to D_n$, $\varphi_k(r^js^a) = r^{kj}s^a$, is well defined, since $r^{kj}$ depends only on $j$ modulo $n$, and it is a homomorphism: by the product rule, $\varphi_k$ of the product $(r^is^a)(r^js^b)$ is $r^{k(i + (-1)^aj)}s^{a + b}$, and the product of the images $r^{ki}s^a$ and $r^{kj}s^b$ is $r^{ki + (-1)^akj}s^{a + b}$, the same element. So $\rho_k = \rho_1 \circ \varphi_k$ is a representation of $D_n$ on $\mathbb{C}^2$. Its character $\chi_k$ is
+
+  $$\chi_k(r^j) = 2\cos\frac{2\pi jk}{n}, \qquad \chi_k(r^js) = 0 ,$$
+
+  because $\rho_k(r^j)$ is the rotation through $jk\theta$, with trace $2\cos(jk\theta)$, and $\rho_k(r^js)$ is that rotation times $\rho_1(s)$, a matrix with diagonal entries $\cos(jk\theta)$ and $-\cos(jk\theta)$.
+
+  *Irreducibility.* Using $4\cos^2 x = 2 + 2\cos 2x$,
+
+  $$\langle \chi_k, \chi_k \rangle = \frac{1}{2n}\sum_{j=0}^{n-1}4\cos^2\frac{2\pi jk}{n} = \frac{1}{2n}\Big(2n + 2\operatorname{Re}\sum_{j=0}^{n-1}\eta^j\Big), \qquad \eta = e^{4\pi ik/n} .$$
+
+  If $n$ does not divide $2k$, then $\eta \ne 1$ and $\eta^n = 1$, so $\sum_{j=0}^{n-1}\eta^j = (\eta^n - 1)/(\eta - 1) = 0$ and $\langle \chi_k, \chi_k \rangle = 1$: $\chi_k$ is irreducible ([[grp.extensions.character-determines-representation]], part 3). This applies to every $k$ with $0 < k < n/2$.
+
+  *They are different, and they are all.* For $0 < k < n/2$ the angles $2\pi k/n$ lie strictly between $0$ and $\pi$, where the cosine is strictly decreasing; so the values $\chi_k(r) = 2\cos(2\pi k/n)$ are different for different $k$, and the $\chi_k$ are different characters. The number of such $k$ is $(n - 1)/2$ for odd $n$ and $(n - 2)/2$ for even $n$: exactly the number $m$ of irreducible characters of degree $2$ found in (b). So these are all of them.
+
+  **What else a reader might find.**
+
+  - For $n = 4$, $k = 1$: the values $2\cos(\pi j/2)$ at $e, r, r^2, r^3$ are $2, 0, -2, 0$, the row $\chi$ of Exercise 2. For $n = 3$, $k = 1$: $2, -1, -1$ at $e, r, r^2$, the row of the plane in the pair.
+  - For $k = 0$, and for $k = n/2$ when $n$ is even, the computation gives $\langle \chi_k, \chi_k \rangle = 2$: these representations are reducible, the sum of the two linear characters with $\lambda(r) = 1$, respectively the two with $\lambda(r) = -1$. And $\chi_{n - k} = \chi_k$.
+  - The values need not be rational: for $n = 5$, $2\cos(2\pi/5) = (\sqrt5 - 1)/2$.
+  - The total number of irreducible characters is $(n + 3)/2$ for odd $n$ and $(n + 6)/2$ for even $n$, which is the number of conjugacy classes of $D_n$ ([[grp.zoo.dn-conjugacy-classes]]), as fact 1 of [[grp.extensions.character-table-facts]] says. That fact was not used.
+source:
+  path: lessons/groups/extensions/11-characters.md
+  first: 1182
+  last: 1236
+solves: x.grp.extensions.characters.16
+techniques:
+- atom: tech.abelianise
+  citation: '[[tech.tabulate-and-guess]], [[tech.abelianise]], [[tech.complete-the-table-from-the-regular-character]].'
+- atom: tech.complete-the-table-from-the-regular-character
+  citation: '[[tech.tabulate-and-guess]], [[tech.abelianise]], [[tech.complete-the-table-from-the-regular-character]].'
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.tabulate-and-guess]], [[tech.abelianise]], [[tech.complete-the-table-from-the-regular-character]].'
+references:
+- grp.extensions.character-determines-representation
+- grp.extensions.character-table-facts
+- grp.extensions.linear-characters
+- grp.extensions.permutation-character
+- grp.zoo.dn-automorphisms
+- grp.zoo.dn-conjugacy-classes
+- grp.zoo.dn-derived-subgroup-and-quotients
+- grp.zoo.dn-normal-form
+- tech.abelianise
+- tech.complete-the-table-from-the-regular-character
+- tech.tabulate-and-guess
+- x.grp.extensions.representations-and-maschke.13
+annotations:
+  technique_note:
+  - '[[tech.tabulate-and-guess]], [[tech.abelianise]], [[tech.complete-the-table-from-the-regular-character]].'
+  related_uses:
+  - '[[x.grp.extensions.representations-and-maschke.13]], whose bound by the index of an abelian subgroup
+    is what keeps all degrees at most $2$ here; Exercise 5, where the same three steps (count the linear
+    characters, bound the degrees, add the squares) settle the groups of order $p^3$; [[grp.zoo.dn-automorphisms]],
+    where the maps $r \mapsto r^k$ with $k$ prime to $n$ appear as automorphisms.'

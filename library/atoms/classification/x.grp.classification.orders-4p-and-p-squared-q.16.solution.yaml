@@ -1,0 +1,43 @@
+id: x.grp.classification.orders-4p-and-p-squared-q.16.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  *(a)* For each of $p = 3, 5, 7$: three classes, represented by $I$, $-I$ and $\mathrm{diag}(1, -1)$; and two solutions, $t \equiv \pm 1$. With $p = 3$ these are the data of Proof A of [[grp.classification.order-18]], which found five groups of order $18$.
+
+  *(b)* **Conjecture:** for every odd prime $p$ there are exactly five groups of order $2p^2$, namely $C_{2p^2}$, $C_{2p} \times C_p$, $D_{p^2}$, $D_p \times C_p$ and $\mathrm{Dih}(C_p \times C_p)$.
+
+  *Proof.* Let $|G| = 2p^2$. A subgroup $P$ of order $p^2$ has index $2$, so it is normal; take an involution $b$, so that $G \cong P \rtimes \langle b \rangle$ with $b$ acting by an automorphism $\theta$ of $P$ with $\theta^2 = \mathrm{id}$.
+
+  - $P = C_{p^2}$: the twist satisfies $t^2 \equiv 1 \pmod{p^2}$, so $p^2$ divides $(t - 1)(t + 1)$; the factors differ by $2$ and $p$ is odd, so $p^2$ divides one of them, and $t \equiv \pm 1$. This gives $C_{2p^2}$ and $D_{p^2}$.
+  - $P = C_p \times C_p = \mathbb{F}_p^2$: $\theta$ is a matrix $M$ with $M^2 = I$. As $2$ is invertible modulo $p$, the splitting $v = \tfrac12(v + Mv) + \tfrac12(v - Mv)$ of Proof A of [[grp.classification.order-18]] works verbatim, so $M$ is conjugate to exactly one of $I$, $\mathrm{diag}(1, -1)$, $-I$, which give $C_p \times C_p \times C_2 \cong C_{2p} \times C_p$, $C_p \times D_p$ and $\mathrm{Dih}(C_p \times C_p)$.
+
+  Conjugate matrices give isomorphic groups, by the "if" half of part 2 of [[grp.classification.order-p-squared-q-scheme]] with $\alpha$ the conjugating matrix and $\beta$ the identity; Exercise 10 writes out the case $p = 3$. The five are different: the centres have orders $2p^2$, $2p^2$, $1$, $p$, $1$ (in the order listed in the conjecture), the two abelian ones differ in having an element of order $p^2$, and so do $D_{p^2}$ and $\mathrm{Dih}(C_p \times C_p)$.
+
+  A reader might go on to notice that order $8 = 2 \cdot 2^2$ also has five groups, though the proof does not apply there. For $p = 2$ it breaks at two steps: there may be no element of order $2$ outside the subgroup of order $4$ ($Q_8$ has none), so the group need not split; and $2$ is not invertible modulo $2$, so a matrix $M$ with $M^2 = I$ over $\mathbb{F}_2$ need not be diagonalisable, as $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ shows. This proof does not explain why the count at $p = 2$ is also five. The count for $2p^2$ is also an instance of the scheme of [[grp.classification.order-p-squared-q-scheme]] with $q = 2$.
+source:
+  path: lessons/groups/classification/08-orders-4p-and-p-squared-q.md
+  first: 891
+  last: 915
+solves: x.grp.classification.orders-4p-and-p-squared-q.16
+techniques:
+- atom: tech.classify-matrices-by-canonical-form
+  citation: '[[tech.tabulate-and-guess]], [[tech.classify-matrices-by-canonical-form]], [[tech.do-linear-algebra-over-fp]].'
+- atom: tech.do-linear-algebra-over-fp
+  citation: '[[tech.tabulate-and-guess]], [[tech.classify-matrices-by-canonical-form]], [[tech.do-linear-algebra-over-fp]].'
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.tabulate-and-guess]], [[tech.classify-matrices-by-canonical-form]], [[tech.do-linear-algebra-over-fp]].'
+references:
+- grp.classification.order-18
+- grp.classification.order-p-squared-q-scheme
+- grp.zoo.gl2-f3
+- tech.classify-matrices-by-canonical-form
+- tech.do-linear-algebra-over-fp
+- tech.tabulate-and-guess
+- x.grp.classification.orders-2p-pq-and-p-squared.13
+annotations:
+  technique_note:
+  - '[[tech.tabulate-and-guess]], [[tech.classify-matrices-by-canonical-form]], [[tech.do-linear-algebra-over-fp]].'
+  related_uses:
+  - Tabulating and then proving in [[x.grp.classification.orders-2p-pq-and-p-squared.13]]; canonical forms
+    of matrices in [[grp.zoo.gl2-f3]] and Proof A of [[grp.classification.order-18]].

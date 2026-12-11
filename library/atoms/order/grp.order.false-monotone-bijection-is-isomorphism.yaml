@@ -1,0 +1,20 @@
+id: grp.order.false-monotone-bijection-is-isomorphism
+kind: refuted-claim
+cluster: order
+status: draft
+body: |-
+  **False: "an order-preserving bijection is an order isomorphism."**
+
+  *Why it is tempting.* For groups it is true: a bijective homomorphism has a homomorphism as its inverse ([[grp.homs.inverse-of-isomorphism]]). And in the first examples (subsets, divisors) the natural bijections carry the order both ways.
+source:
+  path: lessons/groups/order/05-order-isomorphism.md
+  first: 436
+  last: 444
+references:
+- grp.homs.inverse-of-isomorphism
+relations:
+- relation: contrasts-with
+  target: grp.homs.inverse-of-isomorphism
+  reason: The inverse of a bijective homomorphism of groups is a homomorphism, but the inverse of a bijective
+    order-preserving map need not preserve order; the identity from a two-element antichain to a two-element
+    chain is the witness.

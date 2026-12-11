@@ -1,0 +1,26 @@
+id: x.grp.series.indecomposable-groups.03.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Answer.** (a) $g y g^{-1} = g\, \varepsilon(x)\, g^{-1} = \varepsilon(g x g^{-1})$. The first equality substitutes $y = \varepsilon(x)$; the second is the hypothesis on $\varepsilon$. The result is a value of $\varepsilon$, so it lies in the image $H$.
+
+  (b) No. The image of every normal endomorphism is a normal subgroup, idempotent or not.
+
+  (c) Let $t = (1\,2)$ and let $\varepsilon$ send every odd permutation to $t$ and every even permutation to $e$. It is the sign homomorphism followed by an isomorphism of the group of order $2$ onto $\langle t \rangle$, so it is an endomorphism; and $\varepsilon(t) = t$, so $\varepsilon \circ \varepsilon = \varepsilon$. Its image $\langle t \rangle$ is not normal. With $g = (1\,3)$ and $x = t$: $g x g^{-1} = (3\,2)$ is odd, so $\varepsilon(g x g^{-1}) = (1\,2)$, while $g\, \varepsilon(x)\, g^{-1} = (2\,3)$.
+source:
+  path: lessons/groups/series/11-indecomposable-groups.md
+  first: 735
+  last: 758
+solves: x.grp.series.indecomposable-groups.03
+techniques: []
+references:
+- grp.homs.false-image-of-normal-is-normal
+- grp.series.direct-factors-and-idempotents
+- grp.series.normal-endomorphism
+annotations:
+  technique_note:
+  - None from the registry. Part (a) applies the definition of a normal endomorphism once.
+  related_uses:
+  - Part 2 of [[grp.series.direct-factors-and-idempotents]]; [[grp.series.normal-endomorphism]], where
+    the same step shows that the images of all powers of a normal endomorphism are normal; [[grp.homs.false-image-of-normal-is-normal]].

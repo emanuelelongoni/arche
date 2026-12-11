@@ -1,0 +1,26 @@
+id: grp.order.equivalence-relation
+kind: definition
+cluster: order
+status: draft
+body: |-
+  **Definition (equivalence relation, class).** A relation $\sim$ on $X$ is an *equivalence relation* if it is
+
+  - *reflexive*: $x \sim x$ for every $x \in X$;
+  - *symmetric*: $x \sim y$ implies $y \sim x$;
+  - *transitive*: $x \sim y$ and $y \sim z$ imply $x \sim z$.
+
+  The *class* of $x \in X$ is $[x] = \lbrace y \in X : x \sim y \rbrace$; by symmetry it is also $\lbrace y \in X : y \sim x \rbrace$. The set of classes is written $X/{\sim}$ ([[grp.order.quotient-set]]).
+
+  A *partial order* keeps reflexivity and transitivity and replaces symmetry by *antisymmetry*: $x \sim y$ and $y \sim x$ imply $x = y$ ([[grp.order.poset]]). A relation that is both an equivalence relation and a partial order is equality (Exercise 5).
+source:
+  path: lessons/groups/order/02-equivalence-and-partition.md
+  first: 112
+  last: 122
+references:
+- grp.order.poset
+- grp.order.quotient-set
+relations:
+- relation: specialises
+  target: grp.order.binary-relation
+  reason: An equivalence relation on X is a relation on X that is reflexive, symmetric and transitive,
+    three of the properties defined in grp.order.binary-relation.

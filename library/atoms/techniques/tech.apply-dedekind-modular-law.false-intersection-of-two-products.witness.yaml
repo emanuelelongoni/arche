@@ -1,0 +1,15 @@
+id: tech.apply-dedekind-modular-law.false-intersection-of-two-products.witness
+kind: witness
+cluster: techniques
+status: draft
+body: |-
+  In $V_4$ take $H = \langle a \rangle$, $K = \langle b \rangle$ and $N = \langle ab \rangle$. Then $HN = KN = V_4$, so the left side is $V_4$, while $(H \cap K)N = N$ has two elements. It is the smallest witness. In $C_1$, $C_2$, $C_3$ and $C_4$ the subgroups form a chain, so the product of two subgroups is the larger and the intersection is the smaller, and in a chain taking the larger and the smaller distribute over each other: $HN \cap KN = \min\big(\max(H, N), \max(K, N)\big) = \max\big(\min(H, K), N\big) = (H \cap K)N$. So the claim holds there for every triple (the check script also verifies each), and $V_4$ is the only other group of order at most $4$.
+
+  *The step that breaks.* The second step, $H \cap KN = H \cap K$. Here $KN = V_4$, so $H \cap KN = H$, while $H \cap K = \lbrace e \rbrace$. The move removes the factor $N$, which lies in the subgroup; it gives no rule for $H \cap KN$, in which neither $K$ nor $N$ is inside $H$. The same confusion lies behind the false shortcut $D = A^\ast \cap B^\ast$ in the butterfly lemma ([[grp.homs.false-butterfly-denominator]]).
+source:
+  path: lessons/techniques/apply-dedekind-modular-law.md
+  first: 216
+  last: 226
+refutes: tech.apply-dedekind-modular-law.false-intersection-of-two-products
+references:
+- grp.homs.false-butterfly-denominator

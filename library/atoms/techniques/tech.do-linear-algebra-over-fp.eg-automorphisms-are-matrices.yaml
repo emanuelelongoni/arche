@@ -1,0 +1,23 @@
+id: tech.do-linear-algebra-over-fp.eg-automorphisms-are-matrices
+kind: example
+cluster: techniques
+status: draft
+body: |-
+  **Automorphisms of $C_p^n$.** *Serves* [[grp.linear.aut-of-elementary-abelian]] and [[grp.pgroups.elementary-abelian-automorphisms]].
+
+  *Claim.* $\operatorname{Aut}(C_p^n) \cong GL_n(\mathbb{F}_p)$, a group of order $(p^n - 1)(p^n - p) \cdots (p^n - p^{n-1})$.
+
+  Let $E = C_p^n$, written additively, and let $f$ be an automorphism. For an integer $m \ge 0$, $f(m \cdot v) = f(v + \cdots + v) = f(v) + \cdots + f(v) = m \cdot f(v)$, so $f$ is linear over $\mathbb{F}_p$. Conversely an invertible linear map preserves addition. So $\operatorname{Aut}(E)$ is the group of invertible linear maps of $E$, and a choice of basis identifies it with $GL_n(\mathbb{F}_p)$. An invertible matrix is a list of $n$ linearly independent columns, counted as in the previous instance ([[grp.linear.order-of-gl]]).
+
+  Values. $\operatorname{Aut}(V_4)$ has $3 \cdot 2 = 6$ elements, and it is $S_3$ ([[grp.zoo.v4-automorphisms]]). $\operatorname{Aut}(C_2^3)$ has $7 \cdot 6 \cdot 4 = 168$ elements, and $\operatorname{Aut}(C_3 \times C_3)$ has $8 \cdot 6 = 48$.
+
+  The disguise is slight: the question is about bijections of a set of $8$ elements that respect an operation, and there are $7! = 5040$ bijections of $C_2^3$ fixing $0$ to sort through. Read as linear algebra, an automorphism is three choices, the images of a basis. Compare groups of the same orders that are not elementary abelian: $\operatorname{Aut}(C_4 \times C_2)$ has $8$ elements and $\operatorname{Aut}(C_8)$ has $4$. For them an automorphism is still fixed by the images of generators, but the images must have the right orders and the count is not a count of bases.
+source:
+  path: lessons/techniques/do-linear-algebra-over-fp.md
+  first: 133
+  last: 143
+references:
+- grp.linear.aut-of-elementary-abelian
+- grp.linear.order-of-gl
+- grp.pgroups.elementary-abelian-automorphisms
+- grp.zoo.v4-automorphisms

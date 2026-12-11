@@ -1,0 +1,17 @@
+id: grp.abelian.false-cyclic-decomposition-unique.witness
+kind: witness
+cluster: abelian
+status: draft
+body: |-
+  $C_2 \times C_2 = \lbrace e, x, y, xy \rbrace$ is the internal direct product of any two of its three subgroups of order $2$: of $\langle x \rangle$ and $\langle y \rangle$, of $\langle x \rangle$ and $\langle xy \rangle$, and of $\langle y \rangle$ and $\langle xy \rangle$. So it has three different decompositions into cyclic subgroups of prime power order. A witness with factors of different orders: $C_4 \times C_2 = \langle x \rangle \times \langle y \rangle$ with $|x| = 4$, $|y| = 2$. Its cyclic subgroups of order $4$ are $\langle x \rangle$ and $\langle xy \rangle$, both containing $x^2$, and its subgroups of order $2$ are $\langle x^2 \rangle$, $\langle y \rangle$, $\langle x^2 y \rangle$. Each subgroup of order $4$ together with either of the two subgroups of order $2$ other than $\langle x^2 \rangle$ gives a decomposition: four in all, for instance $\langle x \rangle \times \langle y \rangle = \langle x \rangle \times \langle x^2 y \rangle$.
+
+  *What is true.* The orders of the factors, $2, 2$ and $4, 2$ here, are the same in every such decomposition; that is the uniqueness part of [[grp.abelian.finite-structure]].
+
+  *Where the argument fails.* Both proofs of uniqueness compare each $B_j$ with $A_{r_j}$, a subgroup defined by a property of single elements, which the decomposition cannot change. With two factors for the same prime there is no such subgroup to compare with: $A_2$ is the whole group, and in $C_2 \times C_2$ nothing distinguishes one element of order $2$ from another.
+source:
+  path: lessons/groups/abelian/04-primary-decomposition.md
+  first: 389
+  last: 399
+refutes: grp.abelian.false-cyclic-decomposition-unique
+references:
+- grp.abelian.finite-structure

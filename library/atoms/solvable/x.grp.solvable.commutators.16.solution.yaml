@@ -1,0 +1,41 @@
+id: x.grp.solvable.commutators.16.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  **Answer.** The smallest order is $24$. In $S_4$ let $x = (1\,2\,3\,4)$ and $y = (1\,3)$. Then $x y x^{-1} = (2\,4)$, by relabelling, so $c = [x,y] = (2\,4)(1\,3) = (1\,3)(2\,4) = x^2$. It commutes with $x$, being a power of $x$, and with $y = (1\,3)$, since $(1\,3)(2\,4)$ is the product of $(1\,3)$ with a transposition disjoint from it. It is not central: $(1\,2)$ conjugates it to $(2\,3)(1\,4) \ne c$.
+
+  *No smaller group.* Suppose $G$, $x$, $y$ are as required, and let $H = \langle x, y \rangle$ and $c = [x,y]$.
+
+  - $c$ is central in $H$, because the centraliser of $c$ is a subgroup containing $x$ and $y$. Since $c$ is not central in $G$, $H \ne G$, and $c \ne e$. So $x$ and $y$ do not commute, $H$ is not abelian, and its centre contains $c \ne e$.
+  - A non-abelian group of order at most $7$ is $S_3$ ([[grp.classification.order-up-to-7]]), whose centre is trivial. So $|H| \ge 8$, and $|G| \ge 2|H| \ge 16$ by Lagrange's theorem, as $H$ is a proper subgroup.
+  - Suppose $|G| < 24$. Then $[G : H] = 2$, because index $3$ or more would give $|G| \ge 24$. So $|H| \in \lbrace 8, 9, 10, 11 \rbrace$. A group of order $9$ is abelian ([[grp.pgroups.order-p-squared]]), and so is one of prime order $11$. A non-abelian group of order $10$ is $D_5$ ([[grp.classification.order-2p]]), whose centre is trivial: a rotation $r^i \ne e$ does not commute with a reflection $s$, as $s r^i s^{-1} = r^{-i} \ne r^i$ because $5$ is odd, and no reflection commutes with $r$. So $|H| = 8$ and $|G| = 16$.
+  - $H$ has index $2$, so it is normal in $G$ ([[grp.cosets.index-two-normal]]). Its centre is not trivial ([[grp.pgroups.centre-nontrivial]]), and it is not of order $4$ or more, since then $H/Z(H)$ would have order at most $2$ and be cyclic, making $H$ abelian ([[grp.cosets.quotient-by-centre-cyclic]]). So $Z(H) = \lbrace e, c \rbrace$.
+  - For $g \in G$, conjugation by $g$ maps $H$ onto $H$ (as $H$ is normal) and is an automorphism of $H$, so it maps $Z(H)$ onto $Z(H)$. It fixes $e$, so it fixes $c$. Hence $c$ commutes with every $g \in G$, a contradiction.
+
+  So $|G| \ge 24$, and $S_4$ shows $24$ is attained. $\blacksquare$
+source:
+  path: lessons/groups/solvable/01-commutators.md
+  first: 734
+  last: 757
+solves: x.grp.solvable.commutators.16
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]].'
+references:
+- grp.classification.order-2p
+- grp.classification.order-up-to-7
+- grp.cosets.index-two-normal
+- grp.cosets.quotient-by-centre-cyclic
+- grp.homs.characteristic-subgroup
+- grp.pgroups.centre-nontrivial
+- grp.pgroups.order-p-squared
+- grp.zoo.counterexamples
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]].'
+  related_uses:
+  - The last step, that the centre of a normal subgroup is normal, is the case of [[grp.homs.characteristic-subgroup]]
+    used most often. Bounding the order of a witness by the classification of small groups is also how
+    [[grp.zoo.counterexamples]] records its smallest witnesses.

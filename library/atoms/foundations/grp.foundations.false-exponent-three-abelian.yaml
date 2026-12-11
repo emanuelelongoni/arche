@@ -1,0 +1,25 @@
+id: grp.foundations.false-exponent-three-abelian
+kind: refuted-claim
+cluster: foundations
+status: draft
+body: |-
+  **False: "a group in which $x^3 = e$ for every $x$ is abelian."**
+
+  *Why it is tempting.* With $2$ in place of $3$ it is a theorem ([[grp.foundations.exponent-two-abelian]]), and an exponent law looks like a strong constraint on a group.
+source:
+  path: lessons/groups/foundations/15-mixed-sheet.md
+  first: 337
+  last: 351
+references:
+- grp.foundations.exponent-two-abelian
+relations:
+- relation: specialises
+  target: grp.foundations.false-cube-law-abelian
+  reason: A group in which every cube is e satisfies the cube law with both sides equal to e, so the claim
+    that such groups are abelian is the false cube-law claim restricted to them; the Heisenberg group
+    over F_3 refutes both.
+- relation: contrasts-with
+  target: grp.foundations.exponent-two-abelian
+  reason: The proof for squares uses that each element is its own inverse; for cubes the inverse of x
+    is x^2, and the Heisenberg group over the field with three elements shows that nothing replaces the
+    argument.

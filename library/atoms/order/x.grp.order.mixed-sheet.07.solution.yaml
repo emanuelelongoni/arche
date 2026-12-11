@@ -1,0 +1,43 @@
+id: x.grp.order.mixed-sheet.07.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** (a) $C_{p^3}$, $p$ prime. (b) $C_{pq}$, $p \ne q$ primes. (c) $C_{pqr}$, $p, q, r$ distinct primes. (d) None. (e) $C_{p^\infty}$, $p$ prime.
+
+  In (a) to (d) the lattice is finite, so the group is finite ([[grp.order.finitely-many-subgroups]]).
+
+  (a) A finite group whose subgroups form a chain is $C_{p^k}$ ([[grp.order.one-maximal-subgroup]]), with $k + 1$ subgroups; four subgroups gives $k = 3$.
+
+  (b) A group with exactly four subgroups is $C_{p^3}$ or $C_{pq}$ ([[x.grp.order.subgroup-lattice.15]]). The first has a chain; $\operatorname{Sub}(C_{pq}) \cong D(pq)$ is the square. Equivalently, apply [[grp.order.boolean-subgroup-lattice]] with $|X| = 2$.
+
+  (c) By [[grp.order.boolean-subgroup-lattice]], the group is cyclic of squarefree order with $\omega(n) = 3$.
+
+  (d) A group with exactly five subgroups is $C_{p^4}$ or $V_4$ ([[x.grp.order.subgroup-lattice.15]]). The first gives a chain of five and the second the diamond: a bottom, a top and three incomparable elements between. Neither is a pentagon.
+
+  (e) The lattice is a chain, so the group is $C_{p^k}$ or $C_{p^\infty}$ ([[grp.order.subgroups-form-a-chain]]); it has infinitely many subgroups, so it is $C_{p^\infty}$. Conversely $\operatorname{Sub}(C_{p^\infty})$ is $P_0 \subsetneq P_1 \subsetneq \cdots$ with $C_{p^\infty}$ above all of them, which is the poset of (e).
+source:
+  path: lessons/groups/order/13-mixed-sheet.md
+  first: 531
+  last: 562
+solves: x.grp.order.mixed-sheet.07
+techniques:
+- atom: tech.read-the-hasse-diagram
+  citation: '[[tech.read-the-hasse-diagram]]: the number of elements, the atoms and the comparabilities
+    are read off each diagram and matched against the known lattices.'
+references:
+- grp.order.boolean-subgroup-lattice
+- grp.order.eg-subgroup-lattices-of-small-groups
+- grp.order.false-every-lattice-is-a-subgroup-lattice
+- grp.order.finitely-many-subgroups
+- grp.order.one-maximal-subgroup
+- grp.order.subgroups-form-a-chain
+- tech.read-the-hasse-diagram
+- x.grp.order.order-isomorphism.17
+- x.grp.order.subgroup-lattice.15
+annotations:
+  technique_note:
+  - '[[tech.read-the-hasse-diagram]]: the number of elements, the atoms and the comparabilities are read
+    off each diagram and matched against the known lattices.'
+  related_uses:
+  - '[[grp.order.false-every-lattice-is-a-subgroup-lattice]]; [[x.grp.order.order-isomorphism.17]]; [[grp.order.eg-subgroup-lattices-of-small-groups]].'

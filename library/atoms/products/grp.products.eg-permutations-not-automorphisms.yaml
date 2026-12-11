@@ -1,0 +1,17 @@
+id: grp.products.eg-permutations-not-automorphisms
+kind: example
+cluster: products
+status: draft
+body: '**Non-example (a permutation fixing $0$ need not be an automorphism).** In $C_2 \times C_2$ every
+  permutation of the three non-zero elements, with $0$ fixed, is an automorphism ([[grp.homs.aut-of-v4]]):
+  the only rule for addition among non-zero elements is that the sum of two different ones is the third,
+  and every permutation respects that. In $C_3 \times C_3$ this fails. There are $8! = 40320$ permutations
+  of the eight non-zero elements, but only $48$ automorphisms. For instance, let $\tau$ exchange $(1,
+  0)$ and $(2, 0)$ and fix every other element. Then $\tau(1, 0) + \tau(0, 1) = (2, 0) + (0, 1) = (2,
+  1)$, while $\tau\big((1, 0) + (0, 1)\big) = \tau(1, 1) = (1, 1)$. So $\tau$ is not a homomorphism.'
+source:
+  path: lessons/groups/products/04-homs-and-automorphisms-of-products.md
+  first: 531
+  last: 533
+references:
+- grp.homs.aut-of-v4

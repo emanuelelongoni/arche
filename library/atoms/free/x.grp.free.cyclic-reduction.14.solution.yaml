@@ -1,0 +1,40 @@
+id: x.grp.free.cyclic-reduction.14.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  Suppose $\theta \colon A \times B \to F$ is an isomorphism with $A$ and $B$ non-trivial. Choose $x \in A$ and $y \in B$ other than the identity, and put $s = \theta(x, e)$ and $t = \theta(e, y)$. In $A \times B$ the elements $(x, e)$ and $(e, y)$ commute, since products are taken componentwise ([[grp.products.direct-product]]); so $s$ and $t$ commute, and they are not $e$ because $\theta$ is injective. By [[grp.free.commuting-elements]] there are $w \in F$ and integers $i, j$ with $s = w^i$ and $t = w^j$; both $i$ and $j$ are non-zero because $s, t \ne e$. Then
+
+  $$w^{ij} = s^j = \theta(x^j, e) \quad \text{and} \quad w^{ij} = t^i = \theta(e, y^i),$$
+
+  so $(x^j, e) = (e, y^i)$ by injectivity, which gives $x^j = e$ and $y^i = e$. Hence $w^{ij} = \theta(e, e) = e$ with $ij \ne 0$, and by [[grp.free.free-groups-torsion-free]] $w = e$. Then $s = e$, a contradiction. $\blacksquare$
+
+  The same proof works for any group in which commuting elements are powers of one element and there is no element of finite order other than $e$. It does not need $F$ to have rank at least $2$; for rank $1$ it says that $\mathbb{Z}$ is not a direct product of two non-trivial groups.
+source:
+  path: lessons/groups/free/05-cyclic-reduction.md
+  first: 825
+  last: 844
+solves: x.grp.free.cyclic-reduction.14
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.distinguish-by-an-invariant]]: the property "commuting elements are powers of one
+    element, and no element other than $e$ has finite order" is preserved by isomorphisms, holds in $F$,
+    and fails in every direct product of two non-trivial groups (if both factors are torsion-free, the
+    first half fails: the computation above, made in $A \times B$ itself, gives $x^j = e$ with $j \ne
+    0$).'
+references:
+- grp.free.commuting-elements
+- grp.free.false-free-times-z-is-free
+- grp.free.false-z-squared-is-free
+- grp.free.free-group-directly-indecomposable
+- grp.free.free-groups-torsion-free
+- grp.products.direct-product
+- tech.distinguish-by-an-invariant
+annotations:
+  technique_note:
+  - '[[tech.distinguish-by-an-invariant]]: the property "commuting elements are powers of one element,
+    and no element other than $e$ has finite order" is preserved by isomorphisms, holds in $F$, and fails
+    in every direct product of two non-trivial groups (if both factors are torsion-free, the first half
+    fails: the computation above, made in $A \times B$ itself, gives $x^j = e$ with $j \ne 0$).'
+  related_uses:
+  - '[[grp.free.free-group-directly-indecomposable]]; [[grp.free.false-free-times-z-is-free]]; [[grp.free.false-z-squared-is-free]].'

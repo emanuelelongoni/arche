@@ -1,0 +1,33 @@
+id: grp.sylow.twice-odd-order.proof-normal-complement
+kind: proof
+cluster: sylow
+status: draft
+body: |-
+  **Proof B of the theorem on order twice an odd number: a normal complement to a Sylow $2$-subgroup.**
+
+  *Idea.* A Sylow $2$-subgroup of order $2$ is central in its own normaliser, and Burnside's normal complement theorem then supplies a normal subgroup of order $k$.
+
+  Since $2$ divides $|G|$ exactly once, a Sylow $2$-subgroup $P = \lbrace e, t \rbrace$ has order $2$. If $g \in N_G(P)$ then $g t g^{-1}$ lies in $P$ and is not $e$, so $g t g^{-1} = t$. Hence every element of $N_G(P)$ commutes with every element of $P$, that is, $P$ lies in the centre of $N_G(P)$. By Burnside's normal complement theorem ([[grp.extensions.burnside-normal-complement]]), $G$ has a normal subgroup $N$ with $N \cap P = \lbrace e \rbrace$ and $NP = G$; so $|N| = 2k/2 = k$ and $N$ has index $2$.
+
+  The image of an element of odd order $r$ in $G/N$, a group of order $2$, has order dividing both $r$ and $2$, so it is trivial: $N$ contains every element of odd order. Its own elements have odd order, by [[grp.cosets.lagrange]]. Uniqueness follows as in Proof A, and so does the last sentence. $\blacksquare$
+source:
+  path: lessons/groups/sylow/09-no-simple-below-60.md
+  first: 265
+  last: 278
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.sylow.sylow-theorems]], [[grp.extensions.burnside-normal-complement]], [[grp.cosets.lagrange]].'
+- atom: grp.extensions.burnside-normal-complement
+  citation: '[[grp.sylow.sylow-theorems]], [[grp.extensions.burnside-normal-complement]], [[grp.cosets.lagrange]].'
+- atom: grp.sylow.sylow-theorems
+  citation: '[[grp.sylow.sylow-theorems]], [[grp.extensions.burnside-normal-complement]], [[grp.cosets.lagrange]].'
+legacy_target: grp.sylow.twice-odd-order
+references:
+- grp.cosets.lagrange
+- grp.extensions.burnside-normal-complement
+- grp.sylow.sylow-theorems
+annotations:
+  uses_note:
+  - '[[grp.sylow.sylow-theorems]], [[grp.extensions.burnside-normal-complement]], [[grp.cosets.lagrange]].'
+  packaging:
+  - Direct.

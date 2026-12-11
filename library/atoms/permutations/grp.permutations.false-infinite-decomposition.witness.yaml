@@ -1,0 +1,17 @@
+id: grp.permutations.false-infinite-decomposition.witness
+kind: witness
+cluster: permutations
+status: draft
+body: |-
+  Let $s : \mathbb{Z} \to \mathbb{Z}$, $s(n) = n + 1$. It is a permutation, with inverse $n \mapsto n - 1$. It moves every point, but a product of finitely many cycles moves only finitely many points (the union of their supports). So $s$ is not such a product. Its single orbit is all of $\mathbb{Z}$, and $s^k(n) = n + k \ne n$ for every $k \ge 1$: no point ever returns.
+
+  A second witness fails for a different reason. Let $t$ exchange $2j$ and $2j + 1$ for every integer $j$. Every orbit of $t$ is finite, with two points, but there are infinitely many, so $t$ is not a product of finitely many cycles either.
+
+  *Where the arguments fail.* Proof A of the theorem takes one cycle for each orbit with at least two points: for $s$ there is no least $m \ge 1$ with $s^m(n) = n$, so the orbit is not a cycle (Part 2 of [[grp.permutations.orbits-of-a-permutation]]); for $t$ there are infinitely many cycles to multiply. Proof B inducts on the number of moved points, which is infinite for both. What does hold for every set is the partition into orbits, and the decomposition for permutations that move only finitely many points (Exercise 18).
+source:
+  path: lessons/groups/permutations/01-cycles.md
+  first: 449
+  last: 459
+refutes: grp.permutations.false-infinite-decomposition
+references:
+- grp.permutations.orbits-of-a-permutation

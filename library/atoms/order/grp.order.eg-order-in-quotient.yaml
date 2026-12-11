@@ -1,0 +1,19 @@
+id: grp.order.eg-order-in-quotient
+kind: example
+cluster: order
+status: draft
+body: '**Example (the order of a coset is defined; the order of "a representative" is not).** Let $N \trianglelefteq
+  G$. The order of $gN$ in the group $G/N$ is a property of the coset, defined with no choice: it is the
+  least $k \ge 1$ with $(gN)^k = N$, that is with $g^k \in N$ ([[grp.cosets.order-in-quotient]]). The
+  order of a representative is not a function of the coset. In $G = \mathbb{Z}$ with $N = 4\mathbb{Z}$,
+  the coset $1 + 4\mathbb{Z}$ has order $4$ in $\mathbb{Z}/4\mathbb{Z}$, while every element of it is
+  a non-zero integer and so has infinite order; the coset $4\mathbb{Z}$ has order $1$ and contains $0$,
+  of order $1$, and $4$, of infinite order. In $G = \mathbb{Z}/8$ with $N = \lbrace 0, 4 \rbrace$, the
+  coset $N$ has order $1$ and contains elements of orders $1$ and $2$; the coset $2 + N = \lbrace 2, 6
+  \rbrace$ has order $2$, and both its elements have order $4$.'
+source:
+  path: lessons/groups/order/03-well-defined-map.md
+  first: 352
+  last: 354
+references:
+- grp.cosets.order-in-quotient

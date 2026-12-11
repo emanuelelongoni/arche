@@ -1,0 +1,25 @@
+id: x.grp.products.internal-direct-product.05.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** Step (5).
+
+  Steps (1) to (4) are correct: (4) is [[grp.products.unique-representation-iff-trivial-intersection]], which needs no normality. Step (5) says that elements of $K$ commute with elements of $H$, which would follow from [[grp.products.normal-trivial-intersection-commute]] if both subgroups were normal; but $K$ is not normal. It is false: $(1\,2)(1\,2\,3) = (2\,3)$ while $(1\,2\,3)(1\,2) = (1\,3)$. Step (6) would be correct if (5) were. The conclusion is false, as $S_3$ is not abelian.
+source:
+  path: lessons/groups/products/02-internal-direct-product.md
+  first: 589
+  last: 612
+solves: x.grp.products.internal-direct-product.05
+techniques: []
+references:
+- grp.products.false-one-normal-suffices
+- grp.products.internal-semidirect-product
+- grp.products.normal-trivial-intersection-commute
+- grp.products.unique-representation-iff-trivial-intersection
+annotations:
+  technique_note:
+  - None from the registry. Each step is tested against the hypotheses that the cited result needs.
+  related_uses:
+  - The same unjustified swap is the flaw in [[grp.products.false-one-normal-suffices]]; with only one
+    subgroup normal, the correct conclusion is a semidirect product, [[grp.products.internal-semidirect-product]].

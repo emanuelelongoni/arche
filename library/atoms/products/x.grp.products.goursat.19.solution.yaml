@@ -1,0 +1,48 @@
+id: x.grp.products.goursat.19.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  All four products are subgroups: $A \cap B$ and $A \cap B_0$ are subgroups of $A$ and $A_0 \trianglelefteq A$, so $(A \cap B)A_0$ and $(A \cap B_0)A_0$ are subgroups of $A$ containing $A_0$ ([[grp.cosets.subgroup-times-normal]]); likewise on the other side.
+
+  Let $\varphi : A \cap B \to (A/A_0) \times (B/B_0)$, $\varphi(x) = (xA_0, xB_0)$. It is a homomorphism, each coordinate being a quotient map restricted to $A \cap B$, so its image $M$ is a subgroup of $(A/A_0) \times (B/B_0)$. Compute the data of $M$ in the sense of [[grp.products.goursat]]:
+
+  - first projection: $\lbrace xA_0 : x \in A \cap B \rbrace = (A \cap B)A_0 / A_0$;
+  - first axis part: the cosets $xA_0$ with $x \in A \cap B$ and $xB_0 = B_0$, that is $x \in A \cap B \cap B_0 = A \cap B_0$; this is $(A \cap B_0)A_0 / A_0$;
+  - second projection: $(A \cap B)B_0 / B_0$;
+  - second axis part: $(A_0 \cap B)B_0 / B_0$, in the same way.
+
+  By part 1 of Goursat's lemma the first axis part is normal in the first projection and the second in the second, and the two quotients are isomorphic:
+
+  $$\frac{(A \cap B)A_0/A_0}{(A \cap B_0)A_0/A_0} \cong \frac{(A \cap B)B_0/B_0}{(A_0 \cap B)B_0/B_0} .$$
+
+  By the correspondence theorem for $A \to A/A_0$ ([[grp.homs.correspondence]]), which matches subgroups of $A$ containing $A_0$ with subgroups of $A/A_0$ and preserves normality, $(A \cap B_0)A_0 \trianglelefteq (A \cap B)A_0$; likewise on the other side. By the third isomorphism theorem ([[grp.homs.third-isomorphism]]), each side of the display is isomorphic to the corresponding quotient in the statement. $\blacksquare$
+source:
+  path: lessons/groups/products/05-goursat.md
+  first: 926
+  last: 954
+solves: x.grp.products.goursat.19
+techniques:
+- atom: tech.lift-from-a-quotient
+  citation: '[[tech.project-onto-a-factor]]: the subgroup $M$ is studied through its projections and axis
+    parts. [[tech.lift-from-a-quotient]]: normality found in $A/A_0$ is carried up to $A$.'
+- atom: tech.project-onto-a-factor
+  citation: '[[tech.project-onto-a-factor]]: the subgroup $M$ is studied through its projections and axis
+    parts. [[tech.lift-from-a-quotient]]: normality found in $A/A_0$ is carried up to $A$.'
+references:
+- grp.cosets.subgroup-times-normal
+- grp.homs.butterfly
+- grp.homs.correspondence
+- grp.homs.third-isomorphism
+- grp.products.goursat
+- grp.series.jordan-holder
+- grp.series.schreier-refinement
+- tech.lift-from-a-quotient
+- tech.project-onto-a-factor
+annotations:
+  technique_note:
+  - '[[tech.project-onto-a-factor]]: the subgroup $M$ is studied through its projections and axis parts.
+    [[tech.lift-from-a-quotient]]: normality found in $A/A_0$ is carried up to $A$.'
+  related_uses:
+  - '[[grp.homs.butterfly]], of which this is the statement; [[grp.series.schreier-refinement]], which
+    uses it; [[grp.series.jordan-holder]].'

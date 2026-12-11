@@ -1,0 +1,30 @@
+id: grp.actions.stabiliser-of-subset-under-translation.proof-free-action-of-the-stabiliser
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof B of part 3: the stabiliser acts on $S$ without fixed points.**
+
+  *Idea.* $K$ permutes the elements of $S$ by left multiplication, and only $e$ fixes an element; so every orbit of $K$ on $S$ has $|K|$ elements.
+
+  By part 2 of the theorem (whose proof above is two lines and uses only part 1), $K$ is finite. Let $K$ act on the set $S$ by $k \cdot s = ks$. This lands in $S$ because $kS = S$, and it is an action because it is left multiplication. The stabiliser of $s \in S$ in $K$ is $\lbrace k \in K : ks = s \rbrace = \lbrace e \rbrace$, since $ks = s$ gives $k = e$ on multiplying by $s^{-1}$ on the right. By [[grp.actions.orbit-stabiliser-finite-count]] every orbit of $K$ on $S$ has $|K| / 1 = |K|$ elements. The orbits partition $S$ ([[grp.actions.orbits-partition]]), so $|S|$ is $|K|$ times the number of orbits. $\blacksquare$
+source:
+  path: lessons/groups/actions/07-subgroups-and-subsets.md
+  first: 301
+  last: 312
+cited_uses:
+- atom: grp.actions.orbit-stabiliser-finite-count
+  citation: '[[grp.actions.orbit-stabiliser-finite-count]], [[grp.actions.orbits-partition]], and part
+    2 of the theorem.'
+- atom: grp.actions.orbits-partition
+  citation: '[[grp.actions.orbit-stabiliser]], [[grp.actions.orbits-partition]], and part 2 of the theorem.'
+legacy_target: grp.actions.stabiliser-of-subset-under-translation
+references:
+- grp.actions.orbit-stabiliser-finite-count
+- grp.actions.orbits-partition
+annotations:
+  uses_note:
+  - '[[grp.actions.orbit-stabiliser-finite-count]], [[grp.actions.orbits-partition]], and part 2 of the
+    theorem.'
+  packaging:
+  - 'Direct: an action with trivial stabilisers.'

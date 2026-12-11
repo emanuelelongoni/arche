@@ -1,0 +1,33 @@
+id: x.grp.sylow.order-60-and-168.14.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  **Answer.** (a), (b), (c) False. (d), (e) True.
+
+  (a) Part 3 of [[grp.sylow.simple-168-first-facts]]: an element $g$ of order $14$ would centralise the subgroup $\langle g^2 \rangle$ of order $7$, whose centraliser is that subgroup itself.
+
+  (b), (c) Indices $3$ and $4$ are ruled out by part 1.
+
+  (d) $GL_3(\mathbb{F}_2)$ is simple of order $168$, and the stabiliser of a non-zero vector has $168/7 = 24$ elements ([[grp.sylow.eg-gl3-f2]]).
+
+  (e) Part 2.
+source:
+  path: lessons/groups/sylow/10-order-60-and-168.md
+  first: 706
+  last: 737
+solves: x.grp.sylow.order-60-and-168.14
+techniques:
+- atom: tech.compare-the-order-with-n-factorial
+  citation: '[[tech.compare-the-order-with-n-factorial]].'
+references:
+- grp.sylow.eg-gl3-f2
+- grp.sylow.simple-168-first-facts
+- grp.sylow.sylow-count-factorial
+- tech.compare-the-order-with-n-factorial
+annotations:
+  technique_note:
+  - '[[tech.compare-the-order-with-n-factorial]].'
+  related_uses:
+  - The same bound on the index appears in Exercise 6 for order $60$ and in [[grp.sylow.sylow-count-factorial]];
+    part (d) shows the bound $7$ is attained, as index $5$ is attained in order $60$.

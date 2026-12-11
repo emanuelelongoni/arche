@@ -1,0 +1,24 @@
+id: grp.permutations.subgroup-half-even
+kind: statement
+cluster: permutations
+status: draft
+body: |-
+  **Theorem (a subgroup is even, or half even).** Let $H$ be a subgroup of $S_n$. Then exactly one of the following holds.
+
+  1. Every element of $H$ is even: $H \le A_n$.
+  2. $H$ contains an odd permutation. Then exactly half of the elements of $H$ are even (for $H$ finite, which it is), $H \cap A_n$ is a normal subgroup of $H$ of index $2$, and the odd elements of $H$ form the coset $h(H \cap A_n)$ for any odd $h \in H$.
+source:
+  path: lessons/groups/permutations/06-alternating-group.md
+  first: 158
+  last: 163
+references: []
+relations:
+- relation: generalises
+  target: grp.permutations.alternating-group
+  reason: For n >= 2 the case H = S_n of the half-even theorem is the statement that A_n has index 2 in
+    S_n, and the two proofs of the half-even theorem are the two proofs of that statement carried out
+    inside H.
+- relation: specialises
+  target: grp.cosets.index-two-meets-subgroup
+  reason: For n >= 2 the half-even theorem is the general fact about a subgroup of index 2 meeting a subgroup
+    K, applied to A_n in S_n.

@@ -1,0 +1,39 @@
+id: grp.abelian.product-of-all-elements-sharp.proof-translate-by-an-involution
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **Proof A: pair by inverses, then pair by a translation.**
+
+  *Idea.* Pairing $x$ with $x^{-1}$ leaves the subgroup $G[2]$. Inside $G[2]$, pair $x$ with $sx$ for one fixed $s \ne e$: every pair has product $s$, and this holds for every choice of $s$.
+
+  Let $E = G[2]$, the set of $x \in G$ with $x^2 = e$; it is a subgroup, and its elements other than $e$ are the elements of order $2$ of $G$. By [[grp.abelian.product-of-all-elements]], $P$ is the product of the elements of order $2$, which equals the product $P_E$ of all the elements of $E$, since the extra factor is $e$.
+
+  If $E = \lbrace e \rbrace$, then $P = P_E = e$: case 1. If $E = \lbrace e, t \rbrace$, then $P = P_E = t$: case 2.
+
+  Let $E$ have more than two elements, and let $s \in E$ with $s \ne e$. The map $x \mapsto sx$ sends $E$ to $E$, is its own inverse because $s(sx) = s^2 x = x$, and fixes no element because $sx = x$ would give $s = e$. So $E$ is the disjoint union of the two-element sets $\lbrace x, sx \rbrace$. In particular $|E| = 2m$ for an integer $m$, the number of these sets. The product of the two members of each set is $x \cdot sx = s x^2 = s$, since $x^2 = e$. Multiplying over the $m$ sets, which is allowed because $G$ is abelian,
+
+  $$P_E = s^m \qquad \text{for every } s \in E \text{ with } s \ne e .$$
+
+  If $m$ were odd, then $s^m = s$, because $s^2 = e$; so $P_E = s$ for every $s \ne e$ in $E$, which would make all the elements of $E$ other than $e$ equal to one another, against $|E| > 2$. So $m$ is even, $s^m = e$, and $P = P_E = e$: case 3.
+
+  The last sentences of the statement are proved in Proof B. $\blacksquare$
+source:
+  path: lessons/groups/abelian/13-mixed-sheet.md
+  first: 159
+  last: 179
+cited_uses:
+- atom: grp.abelian.power-and-torsion-subgroups
+  citation: '[[grp.abelian.product-of-all-elements]]; that $G[2]$ is a subgroup ([[grp.abelian.power-and-torsion-subgroups]]).'
+- atom: grp.abelian.product-of-all-elements
+  citation: '[[grp.abelian.product-of-all-elements]]; that $G[2]$ is a subgroup ([[grp.abelian.power-and-torsion-subgroups]]).'
+legacy_target: grp.abelian.product-of-all-elements-sharp
+references:
+- grp.abelian.power-and-torsion-subgroups
+- grp.abelian.product-of-all-elements
+annotations:
+  uses_note:
+  - '[[grp.abelian.product-of-all-elements]]; that $G[2]$ is a subgroup ([[grp.abelian.power-and-torsion-subgroups]]).'
+  packaging:
+  - Direct, by cases on the size of $G[2]$; the case of more than two elements contains a short argument
+    by contradiction for the parity of $m$.

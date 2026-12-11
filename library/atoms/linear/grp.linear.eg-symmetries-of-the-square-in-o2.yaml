@@ -1,0 +1,26 @@
+id: grp.linear.eg-symmetries-of-the-square-in-o2
+kind: example
+cluster: linear
+status: draft
+body: |-
+  **Example (the symmetries of a square, inside $O_2$).** Let $Q$ be the set of the four corners $(1, 1)$, $(-1, 1)$, $(-1, -1)$, $(1, -1)$, and let $G$ be the set of isometries $f$ with $f(Q) = Q$.
+
+  *They fix $0$.* By [[grp.linear.euclidean-group-decomposition]], $f(x) = Ax + a$, so $f$ carries the average of points to the average of their images: $f\bigl(\tfrac14 \sum_k q_k\bigr) = \tfrac14 \sum_k (A q_k + a) = \tfrac14 \sum_k f(q_k)$. The average of the four corners is $0$, and $f$ permutes them, so $f(0) = 0$ and $G \subseteq O_2$.
+
+  *There are eight.* The four rotations $\mathrm{Rot}(k\pi/2)$, $k = 0, 1, 2, 3$, and the four reflections $\mathrm{Ref}(k\pi/4)$, in the $x_1$-axis, the diagonal $x_1 = x_2$, the $x_2$-axis and the diagonal $x_1 = -x_2$, all permute $Q$. There are no others. An element $s$ of $G$ is linear and $(1, 1), (1, -1)$ is a basis, so $s$ is determined by $s(1, 1)$ and $s(1, -1)$. The first is one of $4$ corners. The second is a corner at distance $d((1, 1), (1, -1)) = 2$ from the first, and each corner has exactly two corners at distance $2$ (the opposite corner is at distance $2\sqrt{2}$). That leaves at most $4 \times 2 = 8$ elements.
+
+  *They form $D_4$.* $G$ is a subgroup of $O_2$, being the set of elements of $O_2$ that carry $Q$ onto $Q$. Let $r = \mathrm{Rot}(\pi/2)$ and $f = \mathrm{Ref}(0)$. By [[grp.linear.rotation-reflection-rules]], $r$ has order $4$, $f$ has order $2$, $f r f = \mathrm{Rot}(-\pi/2) = r^{-1}$, and $r^k f = \mathrm{Rot}(k\pi/2)\mathrm{Ref}(0) = \mathrm{Ref}(k\pi/4)$. So the eight elements are $r^k$ and $r^k f$ for $k = 0, \dots, 3$, with the relations of the dihedral group of order $8$ ([[grp.zoo.dn]], [[grp.zoo.d4]]). The same computation with the regular $n$-gon whose corners are $\mathrm{Rot}(2\pi k/n) e_1$ gives $\mathrm{Rot}(2\pi k/n)$ and $\mathrm{Ref}(\pi k/n)$, a copy of $D_n$ in $O_2$.
+source:
+  path: lessons/groups/linear/13-plane-isometries.md
+  first: 371
+  last: 379
+references:
+- grp.linear.euclidean-group-decomposition
+- grp.linear.rotation-reflection-rules
+- grp.zoo.d4
+- grp.zoo.dn
+relations:
+- relation: illuminates
+  target: grp.zoo.d4
+  reason: The eight symmetries of the square with corners (1, 1), (-1, 1), (-1, -1), (1, -1) are the matrices
+    Rot(k pi/2) and Ref(k pi/4), with r = Rot(pi/2) of order 4, f = Ref(0) of order 2 and f r f = r^(-1).

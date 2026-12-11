@@ -1,0 +1,28 @@
+id: grp.classification.simple-order-filters
+kind: statement
+cluster: classification
+status: draft
+body: |-
+  **Theorem (what the order of a non-abelian simple group must satisfy).** Let $G$ be a non-abelian simple group of order $n$.
+
+  1. $n$ is not a power of a prime.
+  2. $n$ is not twice an odd number.
+  3. For every prime $p$ dividing $n$, $n_p(G) > 1$.
+  4. If $H$ is a subgroup of $G$ of index $k > 1$, then $G$ is isomorphic to a subgroup of $A_k$. In particular $n$ divides $k!/2$.
+  5. For every prime $p$ dividing $n$, $n$ divides $n_p(G)!/2$.
+
+  So $n$ passes the sieve: parts 1, 2, 3 and 5 are the tests T1 to T4, since $n_p(G)$ is itself an allowed value, greater than $1$ by part 3.
+
+  The hypothesis that $G$ is not abelian is used in parts 1 and 2; in part 3, whose proof uses part 1; in part 4, to know that $n > 2$; and so in part 5, which rests on parts 3 and 4. Without it every part fails for some group. $C_5$ has prime-power order, and $C_2$ has order twice $1$ ([[grp.classification.false-simple-order-not-prime-power]]). In $C_5$ there is one Sylow $5$-subgroup, so part 3 fails; and part 5 would ask $5$ to divide $1!/2$, which is not even an integer. In $C_2$ the subgroup $H = \lbrace e \rbrace$ has index $k = 2$, but $A_2$ has one element and cannot contain a copy of $C_2$, so part 4 fails. The converse fails: an order that passes the sieve need not be the order of a simple group ([[grp.classification.false-filters-suffice]]).
+source:
+  path: lessons/groups/classification/11-simple-groups-up-to-200.md
+  first: 164
+  last: 176
+references:
+- grp.classification.false-filters-suffice
+- grp.classification.false-simple-order-not-prime-power
+relations:
+- relation: uses
+  target: grp.classification.twice-odd-index-two
+  reason: Part 2 of the theorem on filters is the theorem on order twice an odd number, read as a statement
+    about simple groups.

@@ -1,0 +1,33 @@
+id: grp.products.product-abelian-iff.proof-through-the-centre
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof B: through the centre, and through subgroups.**
+
+  *Idea.* A group is abelian exactly when it equals its centre, and the centre of the product is the product of the centres. A subgroup of a cyclic group is cyclic, and each factor is a subgroup of the product up to isomorphism.
+
+  *Part 1.* A group $X$ is abelian exactly when $Z(X) = X$. By part 3 of [[grp.products.centre-of-product]], $Z(G \times H) = Z(G) \times Z(H)$. For subsets $A \subseteq G$ and $B \subseteq H$, $A \times B = G \times H$ exactly when $A = G$ and $B = H$, since $G$ and $H$ are not empty. So $G \times H$ is abelian exactly when $Z(G) = G$ and $Z(H) = H$.
+
+  *Part 2.* By [[grp.products.factors-in-product]], $G \times 1$ is a subgroup of $G \times H$ isomorphic to $G$. Every subgroup of a cyclic group is cyclic ([[grp.foundations.subgroups-of-cyclic]]), so if $G \times H$ is cyclic then so is $G \times 1$, and hence $G$. The same holds for $H$. $\blacksquare$
+source:
+  path: lessons/groups/products/01-direct-product.md
+  first: 447
+  last: 460
+cited_uses:
+- atom: grp.foundations.subgroups-of-cyclic
+  citation: '[[grp.products.centre-of-product]], [[grp.products.factors-in-product]], [[grp.foundations.subgroups-of-cyclic]].'
+- atom: grp.products.centre-of-product
+  citation: '[[grp.products.centre-of-product]], [[grp.products.factors-in-product]], [[grp.foundations.subgroups-of-cyclic]].'
+- atom: grp.products.factors-in-product
+  citation: '[[grp.products.centre-of-product]], [[grp.products.factors-in-product]], [[grp.foundations.subgroups-of-cyclic]].'
+legacy_target: grp.products.product-abelian-iff
+references:
+- grp.foundations.subgroups-of-cyclic
+- grp.products.centre-of-product
+- grp.products.factors-in-product
+annotations:
+  uses_note:
+  - '[[grp.products.centre-of-product]], [[grp.products.factors-in-product]], [[grp.foundations.subgroups-of-cyclic]].'
+  packaging:
+  - Direct.

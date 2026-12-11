@@ -1,0 +1,46 @@
+id: grp.foundations.generated-by-commuting.proof-sort-the-word
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof A of the theorem on commuting generators: sort the letters of a word.**
+
+  *Idea.* Commuting letters can be put in any order without changing the value of a word; so collect all the letters equal to one element of $S$ into a single power.
+
+  *Any two letters commute.* Let $x^{\varepsilon}$ and $y^{\delta}$ be letters, with $x, y \in S$ and $\varepsilon, \delta = \pm 1$. Since $xy = yx$, part 1 of [[grp.foundations.commuting-powers]] gives $x^{\varepsilon} y^{\delta} = y^{\delta} x^{\varepsilon}$.
+
+  *Reordering does not change the value.* If two adjacent letters of a word are swapped, the value is unchanged: it is $p\,(ab)\,q = p\,(ba)\,q$, where $a, b$ are the two letters and $p, q$ the values of the parts before and after, by [[grp.foundations.generalised-associativity]] and the previous paragraph. Any rearrangement of a finite sequence can be reached by swapping adjacent entries one pair at a time (move the entry wanted first to the front by adjacent swaps, then the entry wanted second to the second place, and so on). So every rearrangement of the letters of a word has the same value.
+
+  *Part 2.* Take a word in $S$ and let $s_1, \dots, s_r$ be the distinct elements of $S$ that occur in its letters. Rearrange the letters so that all letters $s_1^{\pm 1}$ come first, then all letters $s_2^{\pm 1}$, and so on. By the laws of exponents ([[grp.foundations.laws-of-exponents]]) each block $s_i^{\varepsilon} \cdots s_i^{\varepsilon'}$ equals $s_i^{k_i}$ with $k_i$ the sum of its signs. So the value is $s_1^{k_1} \cdots s_r^{k_r}$. Every element of $\langle S \rangle$ is the value of a word ([[grp.foundations.generated-subgroup]], part 2), which gives part 2. Conversely every such product lies in $\langle S \rangle$ by part 3 of that theorem, which gives the description of $\langle a_1, \dots, a_r \rangle$ when $S$ is finite (a power $a^0 = e$ may be inserted for each element of $S$ that does not occur).
+
+  *Part 1.* Let $u, v \in \langle S \rangle$ be the values of words $\mathbf{u}$ and $\mathbf{v}$. Then $uv$ is the value of the concatenation $\mathbf{u}\mathbf{v}$ and $vu$ is the value of $\mathbf{v}\mathbf{u}$. The second is a rearrangement of the first, so $uv = vu$. $\blacksquare$
+source:
+  path: lessons/groups/foundations/08-generated-subgroup.md
+  first: 270
+  last: 285
+cited_uses:
+- atom: grp.foundations.commuting-powers
+  citation: '[[grp.foundations.generated-subgroup]] (parts 2 and 3), [[grp.foundations.commuting-powers]],
+    [[grp.foundations.generalised-associativity]], [[grp.foundations.laws-of-exponents]].'
+- atom: grp.foundations.generalised-associativity
+  citation: '[[grp.foundations.generated-subgroup]] (parts 2 and 3), [[grp.foundations.commuting-powers]],
+    [[grp.foundations.generalised-associativity]], [[grp.foundations.laws-of-exponents]].'
+- atom: grp.foundations.generated-subgroup
+  citation: '[[grp.foundations.generated-subgroup]] (parts 2 and 3), [[grp.foundations.commuting-powers]],
+    [[grp.foundations.generalised-associativity]], [[grp.foundations.laws-of-exponents]].'
+- atom: grp.foundations.laws-of-exponents
+  citation: '[[grp.foundations.generated-subgroup]] (parts 2 and 3), [[grp.foundations.commuting-powers]],
+    [[grp.foundations.generalised-associativity]], [[grp.foundations.laws-of-exponents]].'
+legacy_target: grp.foundations.generated-by-commuting
+references:
+- grp.foundations.commuting-powers
+- grp.foundations.generalised-associativity
+- grp.foundations.generated-subgroup
+- grp.foundations.laws-of-exponents
+annotations:
+  uses_note:
+  - '[[grp.foundations.generated-subgroup]] (parts 2 and 3), [[grp.foundations.commuting-powers]], [[grp.foundations.generalised-associativity]],
+    [[grp.foundations.laws-of-exponents]].'
+  packaging:
+  - Direct; the claim that adjacent swaps reach every rearrangement is an induction on the length of the
+    sequence.

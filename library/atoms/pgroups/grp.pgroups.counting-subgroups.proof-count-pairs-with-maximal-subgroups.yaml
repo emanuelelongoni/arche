@@ -1,0 +1,46 @@
+id: grp.pgroups.counting-subgroups.proof-count-pairs-with-maximal-subgroups
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof A of the theorem on subgroups: count pairs $(H, M)$ with $M$ maximal.**
+
+  *Idea.* Count the pairs $(H, M)$ with $|H| = p^k$, $M$ maximal and $H \le M$. Counted by $M$: there are $1$ modulo $p$ maximal subgroups, and by induction each holds $1$ modulo $p$ subgroups of order $p^k$. Counted by $H$: each $H$ lies in $1$ modulo $p$ maximal subgroups. So the number of $H$ is $1$ modulo $p$.
+
+  The proof is by induction on $n$, for all $k$ at once: the statement to prove for $n$ is that every group of order $p^n$ has $s_k \equiv 1 \pmod p$ for every $k$ with $0 \le k \le n$. If $n = 0$, then $G$ is trivial and $s_0(G) = 1$. Let $n \ge 1$ and suppose the statement holds for $n - 1$. For $k = n$ the only subgroup of order $p^n$ is $G$, so $s_n(G) = 1$. Let $0 \le k \le n - 1$, let $\mathcal{M}$ be the set of maximal subgroups of $G$, and let
+
+  $$P = \lbrace (H, M) : M \in \mathcal{M},\ H \le M,\ |H| = p^k \rbrace .$$
+
+  *Counted by $M$.* Each $M \in \mathcal{M}$ has index $p$ ([[grp.pgroups.maximal-subgroups]]), so order $p^{n-1}$, and $k \le n - 1$. By the induction hypothesis $s_k(M) \equiv 1 \pmod p$. The number of maximal subgroups is $(p^d - 1)/(p - 1)$ with $d = d(G)$, and $d \ge 1$ because $G \ne \lbrace e \rbrace$ ([[grp.pgroups.maximal-subgroup-count]], or the lemma with $H = \lbrace e \rbrace$), which is congruent to $1$ modulo $p$. So
+
+  $$|P| = \sum_{M \in \mathcal{M}} s_k(M) \equiv |\mathcal{M}| \equiv 1 \pmod p .$$
+
+  *Counted by $H$.* Each subgroup $H$ of order $p^k$ is not $G$, because $k < n$. By the lemma [[grp.pgroups.maximal-subgroups-containing-a-subgroup]] it lies in a number $c(H)$ of maximal subgroups with $c(H) \equiv 1 \pmod p$. So
+
+  $$|P| = \sum_{|H| = p^k} c(H) \equiv s_k(G) \pmod p .$$
+
+  Comparing, $s_k(G) \equiv 1 \pmod p$. $\blacksquare$
+
+  The number $c(H)$ is not the same for all $H$ (in $D_4$ it is $3$ for $\langle r^2 \rangle$ and $1$ for $\langle s \rangle$; see [[grp.pgroups.eg-double-count-in-d4]]). The proof needs only that all the $c(H)$ have the same residue.
+source:
+  path: lessons/groups/pgroups/08-counting-subgroups.md
+  first: 213
+  last: 236
+cited_uses:
+- atom: grp.pgroups.maximal-subgroup-count
+  citation: '[[grp.pgroups.maximal-subgroups]], [[grp.pgroups.maximal-subgroup-count]], [[grp.pgroups.maximal-subgroups-containing-a-subgroup]].'
+- atom: grp.pgroups.maximal-subgroups
+  citation: '[[grp.pgroups.maximal-subgroups]], [[grp.pgroups.maximal-subgroup-count]], [[grp.pgroups.maximal-subgroups-containing-a-subgroup]].'
+- atom: grp.pgroups.maximal-subgroups-containing-a-subgroup
+  citation: '[[grp.pgroups.maximal-subgroups]], [[grp.pgroups.maximal-subgroup-count]], [[grp.pgroups.maximal-subgroups-containing-a-subgroup]].'
+legacy_target: grp.pgroups.counting-subgroups
+references:
+- grp.pgroups.eg-double-count-in-d4
+- grp.pgroups.maximal-subgroup-count
+- grp.pgroups.maximal-subgroups
+- grp.pgroups.maximal-subgroups-containing-a-subgroup
+annotations:
+  uses_note:
+  - '[[grp.pgroups.maximal-subgroups]], [[grp.pgroups.maximal-subgroup-count]], [[grp.pgroups.maximal-subgroups-containing-a-subgroup]].'
+  packaging:
+  - Induction on $n$; in the step, one set counted in two ways, modulo $p$.

@@ -1,0 +1,47 @@
+id: grp.pgroups.pair-d8-and-q16
+kind: comparison
+cluster: pgroups
+status: draft
+body: |-
+  **Two groups of order $16$ around a cyclic group of order $8$.**
+
+  *Case 1: $D_8$, the symmetries of a regular octagon.* Let $x$ be the rotation through one eighth of a turn and $y$ a reflection ([[grp.zoo.dn]]). The rotations $e, x, \dots, x^7$ form a cyclic subgroup $\langle x \rangle$ of order $8$, the other eight symmetries are the reflections $x^c y$ with $0 \le c \le 7$, and
+
+  $$y x y^{-1} = x^{-1}, \qquad y^2 = e .$$
+
+  Every reflection is an involution; indeed $(x^c y)^2 = x^c\,(y x^c y^{-1})\,y^2 = x^c x^{-c} y^2 = y^2 = e$. Inside $\langle x \rangle$ there are four elements of order $8$ (the $x^a$ with $a$ odd), two of order $4$ ($x^2$ and $x^6$) and one involution, $x^4$. So $D_8$ has $9$ involutions, $2$ elements of order $4$ and $4$ of order $8$.
+
+  *Case 2: $Q_{16}$, a group of $2 \times 2$ complex matrices.* Let $\zeta = e^{2\pi i/8}$, a complex number with $\zeta^4 = -1$ and $\zeta^8 = 1$, and put
+
+  $$X = \begin{pmatrix} \zeta & 0 \\ 0 & \zeta^{-1} \end{pmatrix}, \qquad Y = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix} .$$
+
+  Then $X$ has order $8$, with $X^4 = -I$, and $Y^2 = -I$. Multiplying out, $Y \begin{pmatrix} a & 0 \\ 0 & b \end{pmatrix} Y^{-1} = \begin{pmatrix} b & 0 \\ 0 & a \end{pmatrix}$ for all $a, b$, so
+
+  $$Y X Y^{-1} = X^{-1}, \qquad Y^2 = X^4 .$$
+
+  The sixteen matrices $X^a$ and $X^a Y$ with $0 \le a \le 7$ are different from one another (eight are diagonal with different entries, eight have zero diagonal and different entries), and the two relations show that a product of any two of them is again one of them: $Y X^a = X^{-a} Y$ moves every $Y$ to the right, and $Y^2$ is replaced by $X^4$. So they form a group of order $16$, called $Q_{16}$. Again $\langle X \rangle$ is cyclic of order $8$ and $Y$ lies outside it. This time
+
+  $$(X^c Y)^2 = X^c\,(Y X^c Y^{-1})\,Y^2 = X^c X^{-c}\, Y^2 = Y^2 = X^4 = -I$$
+
+  for every $c$: each of the eight elements outside $\langle X \rangle$ has order $4$. So $Q_{16}$ has $1$ involution ($X^4$), $10$ elements of order $4$ and $4$ of order $8$.
+
+  **Prompt.** Both groups have order $16$, a cyclic subgroup of order $8$, and an outside element that inverts its generator. What is the one difference between the two descriptions? In $Q_{16}$, could a different choice of the outside element make its square the identity, so that $Q_{16}$ would turn out to be $D_8$ after all? Which elements are central in each group, and what is the quotient by the centre?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  In both groups there is an element $x$ of order $8$ and an element $y$ outside $\langle x \rangle$ with $y x y^{-1} = x^{-1}$; the only difference is $y^2$, which is $e$ in $D_8$ and $x^4$ in $Q_{16}$. These two facts fix the whole multiplication table: every element is $x^a y^b$ with $0 \le a < 8$ and $b \in \lbrace 0, 1 \rbrace$, and a product of two such elements is brought back to this form by $y x^a = x^{-a} y$ and the value of $y^2$.
+
+  No other choice of the outside element helps. The outside elements are the $x^c y$, and the computation above shows that each of them has the same square as $y$: the factor $x^c$ is cancelled by its own conjugate $x^{-c}$. So the groups are different: one has $9$ involutions and the other $1$. The value of $y^2$ is not free either. Since $y$ commutes with $y^2$ and inverts every element of $\langle x \rangle$, the element $y^2 = x^s$ satisfies $x^s = x^{-s}$, so $s \in \lbrace 0, 4 \rbrace$. For the action $x \mapsto x^{-1}$ these are the only two groups.
+
+  In both groups $x^a$ commutes with $y$ exactly when $x^a = x^{-a}$, that is $a \in \lbrace 0, 4 \rbrace$, and no element $x^a y$ commutes with $x$ (it conjugates $x$ to $x^{-1} \ne x$). So the centre is $\lbrace e, x^4 \rbrace$ in both. In the quotient by the centre the image of $x$ has order $4$, the image of $y$ inverts it and has square the identity (in $Q_{16}$ because $y^2 = x^4$ is now trivial): both quotients are $D_4$.
+
+  Two questions remain, and this lesson answers them. Which other actions on $\langle x \rangle$ can an outside element have, when $\langle x \rangle$ has order $p^{n-1}$? An outside element of a group of order $p^n$ acts by $x \mapsto x^r$ with $r^p \equiv 1$, so this is a question about the units modulo $p^{n-1}$. And for each action, when can the outside element be corrected so that its $p$-th power is $e$? For inversion the outside elements all have the same square, so the extension splits exactly when that square is already $e$. For the other non-trivial actions an outside element with $p$-th power $e$ always exists.
+
+  </details>
+source:
+  path: lessons/groups/pgroups/11-cyclic-maximal-subgroup.md
+  first: 132
+  last: 169
+references:
+- grp.zoo.dn

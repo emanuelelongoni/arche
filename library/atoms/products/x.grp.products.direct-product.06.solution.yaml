@@ -1,0 +1,30 @@
+id: x.grp.products.direct-product.06.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** The centre is $\lbrace (e, 0), (r^2, 0), (e, 1), (r^2, 1) \rbrace$, isomorphic to $C_2 \times C_2$. There are ten classes: for each $c \in \lbrace 0, 1 \rbrace$, the classes $\lbrace (e, c) \rbrace$, $\lbrace (r^2, c) \rbrace$, $\lbrace (r, c), (r^3, c) \rbrace$, $\lbrace (s, c), (r^2 s, c) \rbrace$ and $\lbrace (rs, c), (r^3 s, c) \rbrace$. The classes partition the group, since conjugacy is an equivalence relation ([[grp.cosets.conjugate]]), so the class equation is
+
+  $$16 = 1 + 1 + 1 + 1 + 2 + 2 + 2 + 2 + 2 + 2 .$$
+
+  *The classes of $D_4$.* The eight elements of $D_4$ are $r^k$ and $r^k s$ for $k = 0, 1, 2, 3$ ([[grp.zoo.dn]]). Every element of $D_4$ is a product of $r$'s and $s$'s, so conjugation by it is a composite of conjugations by $r$ and by $s$; a set closed under these two conjugations is therefore closed under all conjugations, and the class of an element is the smallest such set containing it. From $s r s^{-1} = r^{-1}$, conjugating $r^k$ by $s$ gives $r^{-k}$, and conjugating by a power of $r$ fixes it. So $r^2$ is conjugate only to itself, and the class of $r$ is $\lbrace r, r^3 \rbrace$. For the reflections, $r (r^k s) r^{-1} = r^{k+1} s r^{-1} = r^{k+1} r s = r^{k+2} s$, using $s r^{-1} = r s$, and $s (r^k s) s^{-1} = r^{-k} s$. So the class of $s$ is $\lbrace s, r^2 s \rbrace$ and the class of $rs$ is $\lbrace rs, r^3 s \rbrace$. The classes of $D_4$ are $\lbrace e \rbrace$, $\lbrace r^2 \rbrace$, $\lbrace r, r^3 \rbrace$, $\lbrace s, r^2 s \rbrace$, $\lbrace rs, r^3 s \rbrace$, and the centre is $\lbrace e, r^2 \rbrace$.
+
+  *The product.* $C_2$ is abelian, with two classes of size $1$. By [[grp.products.centre-of-product]], the classes of $D_4 \times C_2$ are the products of a class of $D_4$ and a class of $C_2$, which gives the ten listed, and the centre is $\lbrace e, r^2 \rbrace \times C_2$. Each of its non-identity elements has order $2$, so it is isomorphic to $C_2 \times C_2$, not to $C_4$.
+source:
+  path: lessons/groups/products/01-direct-product.md
+  first: 692
+  last: 711
+solves: x.grp.products.direct-product.06
+techniques: []
+references:
+- grp.actions.class-equation
+- grp.cosets.conjugate
+- grp.products.centre-of-product
+- grp.zoo.dn
+annotations:
+  technique_note:
+  - None from the registry. The classes of $D_4$ are computed from the relation $s r s^{-1} = r^{-1}$,
+    and [[grp.products.centre-of-product]] is applied to the product.
+  related_uses:
+  - The class equation is [[grp.actions.class-equation]]; the conjugacy classes of every dihedral group
+    are in [[grp.zoo.dn]].

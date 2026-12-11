@@ -1,0 +1,14 @@
+id: grp.solvable.false-reduction-without-divisor-closure.witness
+kind: witness
+cluster: solvable
+status: draft
+body: |-
+  $S = \lbrace 780 \rbrace$, with $780 = 60 \cdot 13 = 2^2 \cdot 3 \cdot 5 \cdot 13$. In a group of order $780$, $n_{13}$ divides $60$ and is $1$ modulo $13$. The divisors of $60$ are $1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30, 60$, with remainders $1, 2, 3, 4, 5, 6, 10, 12, 2, 7, 4, 8$ modulo $13$; only $1$ qualifies. So every group of order $780$ has a normal Sylow $13$-subgroup, proper and non-trivial, and no group of order $780$ is simple. Yet $A_5 \times C_{13}$ has order $780$ and is not solvable, since it contains $A_5 \times 1 \cong A_5$.
+
+  *Where the argument fails.* In the induction step, $G = A_5 \times C_{13}$ splits along $N = 1 \times C_{13}$, and the quotient $G/N \cong A_5$ has order $60$, which is not in $S$. The hypothesis says nothing about order $60$, and order $60$ is where the obstruction lives.
+source:
+  path: lessons/groups/solvable/05-orders-and-symmetric-groups.md
+  first: 432
+  last: 440
+refutes: grp.solvable.false-reduction-without-divisor-closure
+references: []

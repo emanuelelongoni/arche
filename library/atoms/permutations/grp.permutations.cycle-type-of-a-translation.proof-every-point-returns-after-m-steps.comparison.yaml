@@ -1,0 +1,20 @@
+id: grp.permutations.cycle-type-of-a-translation.proof-every-point-returns-after-m-steps.comparison
+kind: comparison
+cluster: permutations
+status: draft
+body: '**Comparing the two proofs.** Proof A names the cycles (they are the right cosets of $\langle g
+  \rangle$) and takes the count from Lagrange''s theorem. Proof B counts before identifying the cosets:
+  it shows that all cycles have the same length because the return condition $g^k x = x$ reduces by cancellation
+  to $g^k=e$, independently of $x$, and it gets "$m$ divides $n$" as a by-product. So Proof B, applied
+  to any element $g$, proves Lagrange''s theorem for cyclic subgroups, hence that the order of every element
+  divides $|G|$. Proof A is the one that generalises to subgroups that are not cyclic: the orbits of any
+  subgroup $H$ acting by left translation are the right cosets $Hx$ ([[tech.act-on-itself-by-translation]]).'
+source:
+  path: lessons/groups/permutations/07-cayley.md
+  first: 283
+  last: 295
+source_proof_group:
+- grp.permutations.cycle-type-of-a-translation.proof-cycles-are-right-cosets
+- grp.permutations.cycle-type-of-a-translation.proof-every-point-returns-after-m-steps
+references:
+- tech.act-on-itself-by-translation

@@ -1,0 +1,34 @@
+id: x.grp.linear.transvections.11.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **Answer.** (a) $2$, $3$, $2$, $2$. (b) $4$ and $1$.
+
+  (a) A homomorphism $\varphi$ from a group $G$ to an abelian group sends each commutator to $\varphi(x)\varphi(y)\varphi(x)^{-1}\varphi(y)^{-1} = 1$, so it is trivial on $G'$ and is the composite of $G \to G/G'$ with a homomorphism from $G/G'$; conversely every homomorphism from $G/G'$ gives one from $G$. So the number of homomorphisms from $G$ to $C_m$ is the number from $G/G'$. For $G = GL_n(\mathbb{F}_q)$ other than $GL_2(\mathbb{F}_2)$, $G' = SL_n(\mathbb{F}_q)$ ([[grp.linear.sl-perfect]]), and $G/G' \cong \mathbb{F}_q^\ast$ by the determinant ([[grp.homs.first-isomorphism]]). This is a cyclic group $C_{q-1}$, because a finite subgroup of the multiplicative group of a field is cyclic ([[grp.abelian.finite-subgroup-of-field-cyclic]]); in the three cases, $3$ generates $\mathbb{F}_7^\ast$ (its powers are $3, 2, 6, 4, 5, 1$), $w$ generates $\mathbb{F}_4^\ast = \lbrace 1, w, w^2 \rbrace$, and $\mathbb{F}_3^\ast$ has order $2$. A homomorphism $C_{q-1} \to C_m$ is fixed by the image $y$ of a generator, which can be any $y$ with $y^{q-1} = 1$. If $z$ generates $C_m$, then $(z^k)^{q-1} = 1$ exactly when $m \mid k(q - 1)$, that is when $m/\gcd(m, q - 1)$ divides $k$, which happens for $\gcd(m, q - 1)$ values of $k$ in $0, \dots, m - 1$. So the count is $\gcd(m, q - 1)$: $\gcd(4, 6) = 2$, $\gcd(6, 3) = 3$, $\gcd(6, 2) = 2$. For $GL_2(\mathbb{F}_2)$ the formula would give $\gcd(4, 1) = 1$, which is wrong: $GL_2(\mathbb{F}_2)'$ has order $3$ ([[grp.linear.false-derived-subgroup-of-gl2-f2]]), the quotient has order $2$, and there are $\gcd(4, 2) = 2$ homomorphisms, the trivial one and the one with kernel of order $3$.
+
+  (b) By the correspondence theorem ([[grp.homs.correspondence]]), the subgroups between $SL_n(\mathbb{F}_q)$ and $GL_n(\mathbb{F}_q)$ correspond to the subgroups of $GL_n(\mathbb{F}_q)/SL_n(\mathbb{F}_q) \cong \mathbb{F}_q^\ast \cong C_{q-1}$ (cyclic, as in (a)), and a cyclic group of order $q - 1$ has exactly one subgroup for each divisor of $q - 1$ ([[grp.foundations.subgroups-of-cyclic]]). For $q = 7$ the divisors of $6$ are $1, 2, 3, 6$: four subgroups. For $q = 2$, $GL_3(\mathbb{F}_2) = SL_3(\mathbb{F}_2)$: one.
+source:
+  path: lessons/groups/linear/04-transvections.md
+  first: 697
+  last: 716
+solves: x.grp.linear.transvections.11
+techniques:
+- atom: tech.abelianise
+  citation: '[[tech.abelianise]]: homomorphisms to an abelian group are counted on $G/G''$.'
+references:
+- grp.abelian.finite-subgroup-of-field-cyclic
+- grp.foundations.subgroups-of-cyclic
+- grp.homs.correspondence
+- grp.homs.first-isomorphism
+- grp.linear.false-derived-subgroup-of-gl2-f2
+- grp.linear.psl-inside-pgl
+- grp.linear.sl-perfect
+- grp.solvable.abelianisation
+- tech.abelianise
+- x.grp.linear.centres-and-projective-groups.16
+annotations:
+  technique_note:
+  - '[[tech.abelianise]]: homomorphisms to an abelian group are counted on $G/G''$.'
+  related_uses:
+  - '[[grp.linear.psl-inside-pgl]]; [[grp.solvable.abelianisation]]; [[x.grp.linear.centres-and-projective-groups.16]].'

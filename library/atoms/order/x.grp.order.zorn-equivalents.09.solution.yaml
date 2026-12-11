@@ -1,0 +1,34 @@
+id: x.grp.order.zorn-equivalents.09.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** Step (5).
+
+  An element above every $x_n$ is perfectly possible: the construction chose one element at each of countably many steps, and nothing forces it to exhaust what lies above. Witness: $P = [0, 1]$ in the usual order, $x_n = \tfrac12 - \tfrac{1}{n + 3}$. The $x_n$ increase strictly, $C$ is a chain, $u = \tfrac12$ is an upper bound of it, and $u$ is not maximal, since $\tfrac12 < 1$. Every chain of $[0, 1]$ has the upper bound $1$, so the hypothesis holds.
+
+  Steps (1) to (4) are correct: (2) is a sequence of choices, one after another, which the axiom of choice allows (with a choice function $c$ on the subsets of $P$, put $x_{n+1} = c(\lbrace y : x_n < y \rbrace)$). The repair is to continue the climb past $u$, and past every later limit, which needs transfinite recursion and Hartogs' lemma to stop it (Proof B of [[grp.order.zorn]]); or to avoid the climb, by bounding a maximal chain (Proof A).
+source:
+  path: lessons/groups/order/08-zorn-equivalents.md
+  first: 789
+  last: 814
+solves: x.grp.order.zorn-equivalents.09
+techniques:
+- atom: tech.iterate-until-the-chain-stabilises
+  citation: None from the registry. The flaw is found by producing a poset where the step's conclusion
+    fails. The argument being criticised makes the move [[tech.iterate-until-the-chain-stabilises]] with
+    no chain condition to stop it.
+references:
+- grp.order.acc-iff-maximal-condition
+- grp.order.zorn
+- grp.order.zorn.proof-transfinite-climb
+- tech.iterate-until-the-chain-stabilises
+annotations:
+  technique_note:
+  - None from the registry. The flaw is found by producing a poset where the step's conclusion fails.
+    The argument being criticised makes the move [[tech.iterate-until-the-chain-stabilises]] with no chain
+    condition to stop it.
+  related_uses:
+  - '[[grp.order.acc-iff-maximal-condition]], where the same countable climb is correct because the ascending
+    chain condition stops it; [[grp.order.zorn.proof-transfinite-climb]], where the climb is continued
+    through the ordinals.'

@@ -1,0 +1,29 @@
+id: grp.free.eg-presentations-from-the-product-rule
+kind: example
+cluster: free
+status: draft
+body: |-
+  **Example (five presentations from the product rule).** Each line applies [[grp.free.product-presentations]] to presentations already proved, and counts $\lvert G \rvert \cdot \lvert H \rvert$ normal forms $\bar u \bar v$.
+
+  1. $C_2 \times C_4 = \langle a, b \mid a^2,\ b^4,\ aba^{-1}b^{-1} \rangle$, from $\langle a \mid a^2 \rangle$ and $\langle b \mid b^4 \rangle$; $8$ elements $a^i b^j$. (This is also statement 3 of [[grp.free.cyclic-and-abelian-presentations]].)
+  2. $C_2 \times C_2 \times C_2 = \langle a, b, c \mid a^2,\ b^2,\ c^2,\ aba^{-1}b^{-1},\ aca^{-1}c^{-1},\ bcb^{-1}c^{-1} \rangle$, by applying the rule to $C_2 \times C_2 = \langle a, b \mid a^2, b^2, aba^{-1}b^{-1} \rangle$ and $\langle c \mid c^2 \rangle$; $8$ elements. With $k$ factors the same construction uses $k$ generators and $k + \binom{k}{2}$ relators.
+  3. $C_3 \rtimes C_4$, with a generator of $C_4$ inverting $C_3$: $\langle c, b \mid c^3,\ b^4,\ b c b^{-1} = c^{-1} \rangle$; $12$ elements $c^i b^j$. Here $X = \lbrace c \rbrace$, $Y = \lbrace b \rbrace$ and $w_{c,b} = c^{-1}$. This is $\mathrm{Dic}_3$, as in the previous example.
+  4. $C_3 \times S_3 = \langle c, r, s \mid c^3,\ r^3,\ s^2,\ srsr,\ crc^{-1}r^{-1},\ csc^{-1}s^{-1} \rangle$, from $\langle c \mid c^3 \rangle$ and the presentation $\langle r, s \mid r^3, s^2, srsr \rangle$ of $D_3 \cong S_3$; $18$ elements.
+  5. $A_4 = V_4 \rtimes C_3$. Let $u = (1\,2)(3\,4)$, $v = (1\,3)(2\,4)$ and $c = (1\,2\,3)$; then $V_4 = \lbrace e, u, v, uv \rbrace$ is normal in $A_4$, $\langle c \rangle$ is a complement, and conjugation by $c$ relabels the points by $c$: $c u c^{-1} = (2\,3)(1\,4) = uv$ and $c v c^{-1} = (2\,1)(3\,4) = u$ ([[grp.products.eg-a4]]). With $V_4 = \langle u, v \mid u^2, v^2, (uv)^2 \rangle$ and $C_3 = \langle c \mid c^3 \rangle$ the rule gives
+
+  $$A_4 \cong \langle u, v, c \mid u^2,\ v^2,\ (uv)^2,\ c^3,\ c u c^{-1} = uv,\ c v c^{-1} = u \rangle ,$$
+
+  with the $12$ elements $u^i v^j c^k$. Compare the presentation $\langle a, b \mid a^2, b^3, (ab)^3 \rangle$ of the same group: three generators and six relators that display the structure, against two generators and three relators that hide it.
+
+  In 5 the rule was applied to an *internal* semidirect product: $A_4$ is isomorphic to the external product $V_4 \rtimes_\varphi C_3$, with $\varphi$ the conjugation action, by $(n, h) \mapsto nh$ ([[grp.products.internal-semidirect-product]]).
+
+  **Non-examples.** The five false statements below are the non-examples of this lesson: each is a presentation that looks like one of the theorems with a relator missing or an exponent changed, and each has a model that is too large or infinite.
+source:
+  path: lessons/groups/free/09-presentations-of-standard-groups.md
+  first: 718
+  last: 734
+references:
+- grp.free.cyclic-and-abelian-presentations
+- grp.free.product-presentations
+- grp.products.eg-a4
+- grp.products.internal-semidirect-product

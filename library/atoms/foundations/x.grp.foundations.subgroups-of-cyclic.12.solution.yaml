@@ -1,0 +1,36 @@
+id: x.grp.foundations.subgroups-of-cyclic.12.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  (a) Let $G = \langle g \rangle$. Two non-trivial subgroups are $\langle g^j \rangle$ and $\langle g^k \rangle$ with $j, k \ge 1$ ([[grp.foundations.subgroups-of-infinite-cyclic]]). The element $g^{jk} = (g^j)^k = (g^k)^j$ lies in both, and $g^{jk} \ne e$ because $jk \ne 0$ and the powers of an element of infinite order are pairwise different ([[grp.foundations.distinct-powers]]).
+
+  (b) Let $P = \mathbb{Z} \times \lbrace 0 \rbrace$ and $Q = \lbrace 0 \rbrace \times \mathbb{Z}$. Each is a subgroup other than the zero subgroup, and $P \cap Q = \lbrace (0, 0) \rbrace$. If $\mathbb{Z} \times \mathbb{Z}$ were cyclic, it would be infinite cyclic, since it contains the infinitely many elements $(k, 0)$, and (a) would give $P \cap Q \ne \lbrace (0, 0) \rbrace$. So it is not cyclic. A subgroup of an infinite cyclic group is cyclic ([[grp.foundations.subgroups-of-cyclic]]), and a group isomorphic to a cyclic group is cyclic (part 4 of [[grp.foundations.isomorphism-preserves-order]]); so $\mathbb{Z} \times \mathbb{Z}$ is isomorphic to no such subgroup. $\blacksquare$
+source:
+  path: lessons/groups/foundations/11-subgroups-of-cyclic.md
+  first: 768
+  last: 784
+solves: x.grp.foundations.subgroups-of-cyclic.12
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.distinguish-by-an-invariant]]: "any two subgroups other than the trivial one have
+    an intersection other than the trivial one" is kept by isomorphisms, holds for infinite cyclic groups,
+    and fails for $\mathbb{Z} \times \mathbb{Z}$.'
+references:
+- grp.abelian.finite-structure
+- grp.foundations.distinct-powers
+- grp.foundations.false-finitely-generated-abelian-is-cyclic
+- grp.foundations.false-two-generators-not-cyclic
+- grp.foundations.isomorphism-preserves-order
+- grp.foundations.subgroups-of-cyclic
+- grp.foundations.subgroups-of-infinite-cyclic
+- tech.distinguish-by-an-invariant
+annotations:
+  technique_note:
+  - '[[tech.distinguish-by-an-invariant]]: "any two subgroups other than the trivial one have an intersection
+    other than the trivial one" is kept by isomorphisms, holds for infinite cyclic groups, and fails for
+    $\mathbb{Z} \times \mathbb{Z}$.'
+  related_uses:
+  - '[[grp.foundations.false-finitely-generated-abelian-is-cyclic]]; [[grp.foundations.false-two-generators-not-cyclic]];
+    finitely generated abelian groups in general are [[grp.abelian.finite-structure]] and its infinite
+    companions.'

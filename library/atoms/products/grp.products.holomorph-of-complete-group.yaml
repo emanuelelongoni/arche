@@ -1,0 +1,23 @@
+id: grp.products.holomorph-of-complete-group
+kind: statement
+cluster: products
+status: draft
+body: |-
+  **Theorem (the holomorph of a complete group).** Let $G$ be a *complete* group ([[grp.permutations.complete-group]]): $Z(G) = \lbrace e \rbrace$ and every automorphism of $G$ is inner. Then:
+
+  1. the holomorph inside $\mathrm{Sym}(G)$ is the internal direct product $L \times R$, and $\Psi : G \times G \to N_{\mathrm{Sym}(G)}(L)$, $(g, h) \mapsto \lambda(g)\rho(h)$, is an isomorphism;
+  2. the map $G \times G \to \operatorname{Hol}(G)$, $(g, h) \mapsto (g h^{-1},\ c_h)$, is an isomorphism.
+
+  So $\operatorname{Hol}(G) \cong G \times G$. Both hypotheses are used: the trivial centre makes the maps injective, and the absence of outer automorphisms makes them surjective. Neither can be dropped ([[grp.products.false-holomorph-is-g-times-g]]). No finiteness is assumed.
+source:
+  path: lessons/groups/products/11-holomorph.md
+  first: 317
+  last: 324
+references:
+- grp.permutations.complete-group
+- grp.products.false-holomorph-is-g-times-g
+relations:
+- relation: specialises
+  target: grp.series.complete-normal-subgroup-is-a-direct-factor
+  reason: Proof B applies to the copy of G in Hol(G) the argument that a complete normal subgroup is a
+    direct factor with its centraliser as the other factor.

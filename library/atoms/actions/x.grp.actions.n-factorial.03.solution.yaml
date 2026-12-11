@@ -1,0 +1,56 @@
+id: x.grp.actions.n-factorial.03.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) True.
+
+  (a) The primes dividing $21$ are $3$ and $7$, so $3$ is the smallest, and [[grp.actions.smallest-prime-index]] applies.
+
+  (b) Let $G$ be the set of maps $x \mapsto ax + b$ of the integers modulo $7$ with $a \in \lbrace 1, 2, 4 \rbrace$ and $b$ any residue. The composite of $x \mapsto ax + b$ and $x \mapsto a'x + b'$ is $x \mapsto aa'x + (ab' + b)$, and $\lbrace 1, 2, 4 \rbrace$ is closed under multiplication modulo $7$ (it is the set of powers of $2$), so $G$ is closed under composition. Each of these maps is a bijection, because $a$ is invertible modulo $7$, and a finite set of bijections that is closed under composition is a group: each element has finite order, so its inverse is one of its powers. So $G$ is a group, of order $3 \cdot 7 = 21$. Let $H$ be the set of the three maps $x \mapsto ax$, a subgroup of order $3$ and index $7$. Conjugating $x \mapsto 2x$ by the translation $t \colon x \mapsto x + 1$ gives $x \mapsto 2(x - 1) + 1 = 2x - 1$, which is not in $H$. So $H$ is not normal.
+
+  The method of [[grp.actions.eg-normal-by-core-arithmetic]] shows why nothing forces normality here: $[H : N]$ divides $6!$ and $|H| = 3$, and $3$ divides $6!$.
+
+  (c) Let $H$ have index $2$ in a group $G$ of any size, with core $N$. By part 3 of [[grp.actions.n-factorial]], $[H : N]$ divides $1! = 1$. So $H = N$, which is normal.
+source:
+  path: lessons/groups/actions/05-n-factorial.md
+  first: 476
+  last: 501
+solves: x.grp.actions.n-factorial.03
+techniques:
+- atom: tech.act-on-cosets
+  citation: '(a) [[tech.use-the-smallest-prime-divisor]]. (b) [[tech.realise-inside-a-concrete-group]]:
+    the witness is built as a group of maps $x \mapsto ax + b$. (c) [[tech.act-on-cosets]] and [[tech.show-normal-as-a-kernel]]:
+    $H$ is the kernel of the action on its two cosets.'
+- atom: tech.realise-inside-a-concrete-group
+  citation: '(a) [[tech.use-the-smallest-prime-divisor]]. (b) [[tech.realise-inside-a-concrete-group]]:
+    the witness is built as a group of maps $x \mapsto ax + b$. (c) [[tech.act-on-cosets]] and [[tech.show-normal-as-a-kernel]]:
+    $H$ is the kernel of the action on its two cosets.'
+- atom: tech.show-normal-as-a-kernel
+  citation: '(a) [[tech.use-the-smallest-prime-divisor]]. (b) [[tech.realise-inside-a-concrete-group]]:
+    the witness is built as a group of maps $x \mapsto ax + b$. (c) [[tech.act-on-cosets]] and [[tech.show-normal-as-a-kernel]]:
+    $H$ is the kernel of the action on its two cosets.'
+- atom: tech.use-the-smallest-prime-divisor
+  citation: '(a) [[tech.use-the-smallest-prime-divisor]]. (b) [[tech.realise-inside-a-concrete-group]]:
+    the witness is built as a group of maps $x \mapsto ax + b$. (c) [[tech.act-on-cosets]] and [[tech.show-normal-as-a-kernel]]:
+    $H$ is the kernel of the action on its two cosets.'
+references:
+- grp.actions.eg-normal-by-core-arithmetic
+- grp.actions.n-factorial
+- grp.actions.smallest-prime-index
+- grp.cosets.index-two-normal
+- grp.sylow.order-pq
+- grp.zoo.c7-c3
+- tech.act-on-cosets
+- tech.realise-inside-a-concrete-group
+- tech.show-normal-as-a-kernel
+- tech.use-the-smallest-prime-divisor
+annotations:
+  technique_note:
+  - '(a) [[tech.use-the-smallest-prime-divisor]]. (b) [[tech.realise-inside-a-concrete-group]]: the witness
+    is built as a group of maps $x \mapsto ax + b$. (c) [[tech.act-on-cosets]] and [[tech.show-normal-as-a-kernel]]:
+    $H$ is the kernel of the action on its two cosets.'
+  related_uses:
+  - The group in (b) is the non-abelian group of order $21$ ([[grp.zoo.c7-c3]]); its subgroup of order
+    $7$ is normal by part (a), which is the first step in classifying the groups of order $pq$ ([[grp.sylow.order-pq]]).
+    Part (c) is [[grp.cosets.index-two-normal]], proved there by comparing left and right cosets.

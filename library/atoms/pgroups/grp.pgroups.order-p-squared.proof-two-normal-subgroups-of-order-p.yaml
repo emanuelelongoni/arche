@@ -1,0 +1,76 @@
+id: grp.pgroups.order-p-squared.proof-two-normal-subgroups-of-order-p
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof C of the theorem: two normal subgroups of order $p$.**
+
+  *Idea.* If no element has order $p^2$, take two different subgroups of order $p$. Each has index $p$, the smallest prime dividing $p^2$, so each is normal; they meet only in $e$, so their elements commute with one another, and together they fill $G$.
+
+  By Lagrange's theorem the order of every element of $G$ is $1$, $p$ or $p^2$.
+
+  *Case 1: some $g \in G$ has order $p^2$.* Then $\langle g \rangle$ has $p^2$ elements, so it is $G$, and any two elements $g^i, g^j$ commute because $g^i g^j = g^{i+j} = g^j g^i$.
+
+  *Case 2: no element has order $p^2$.* Then every element other than $e$ has order $p$. Choose $x \ne e$ and put $H = \langle x \rangle$, a subgroup of order $p$. Since $p < p^2$ there is $y \in G$ outside $H$; put $K = \langle y \rangle$, also of order $p$. The intersection $H \cap K$ is a subgroup of $K$, so its order divides $p$; it is not all of $K$, because $y \in K$ and $y \notin H$; so $H \cap K = \lbrace e \rbrace$.
+
+  Both $H$ and $K$ have index $p$ in $G$, and $p$ is the smallest (indeed the only) prime dividing $\lvert G \rvert = p^2$, so both are normal by [[grp.actions.smallest-prime-index]]. (For $p = 2$ this is the fact that a subgroup of index $2$ is normal, [[grp.cosets.index-two-normal]].)
+
+  The elements of $H$ commute with those of $K$. Let $h \in H$ and $k \in K$. The element $h k h^{-1} k^{-1}$ equals $h \cdot (k h^{-1} k^{-1})$, a product of two elements of $H$ since $H$ is normal, and it equals $(h k h^{-1}) \cdot k^{-1}$, a product of two elements of $K$ since $K$ is normal. So it lies in $H \cap K = \lbrace e \rbrace$, and $hk = kh$.
+
+  By the product formula ([[grp.cosets.product-formula]]) the set $HK$ has $\lvert H \rvert \lvert K \rvert / \lvert H \cap K \rvert = p^2$ elements, so $HK = G$. Two elements of $G$ can therefore be written $hk$ and $h'k'$ with $h, h' \in H$ and $k, k' \in K$. Using that elements of $H$ commute with elements of $K$, and that $H$ and $K$ are cyclic and so abelian,
+
+  $$(hk)(h'k') = h h' k k' = h' h k' k = (h'k')(hk) .$$
+
+  So $G$ is abelian. In this case [[grp.products.internal-direct-product]] gives more: $G$ is isomorphic to $H \times K \cong C_p \times C_p$. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/02-order-p-squared.md
+  first: 192
+  last: 219
+cited_uses:
+- atom: grp.actions.smallest-prime-index
+  citation: '[[grp.cosets.lagrange]], [[grp.actions.smallest-prime-index]], [[grp.cosets.normal-subgroup]],
+    [[grp.cosets.product-formula]]; [[grp.products.internal-direct-product]] and [[grp.foundations.cyclic-classification]]
+    (a group of order $p$ is $C_p$) only for the isomorphism type. It uses neither the centre nor any
+    count of conjugacy classes.'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.cosets.lagrange]], [[grp.actions.smallest-prime-index]], [[grp.cosets.normal-subgroup]],
+    [[grp.cosets.product-formula]]; [[grp.products.internal-direct-product]] and [[grp.foundations.cyclic-classification]]
+    (a group of order $p$ is $C_p$) only for the isomorphism type. It uses neither the centre nor any
+    count of conjugacy classes.'
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.cosets.lagrange]], [[grp.actions.smallest-prime-index]], [[grp.cosets.normal-subgroup]],
+    [[grp.cosets.product-formula]]; [[grp.products.internal-direct-product]] and [[grp.foundations.cyclic-classification]]
+    (a group of order $p$ is $C_p$) only for the isomorphism type. It uses neither the centre nor any
+    count of conjugacy classes.'
+- atom: grp.cosets.product-formula
+  citation: '[[grp.cosets.lagrange]], [[grp.actions.smallest-prime-index]], [[grp.cosets.normal-subgroup]],
+    [[grp.cosets.product-formula]]; [[grp.products.internal-direct-product]] and [[grp.foundations.cyclic-classification]]
+    (a group of order $p$ is $C_p$) only for the isomorphism type. It uses neither the centre nor any
+    count of conjugacy classes.'
+- atom: grp.foundations.cyclic-classification
+  citation: '[[grp.cosets.lagrange]], [[grp.actions.smallest-prime-index]], [[grp.cosets.normal-subgroup]],
+    [[grp.cosets.product-formula]]; [[grp.products.internal-direct-product]] and [[grp.foundations.cyclic-classification]]
+    (a group of order $p$ is $C_p$) only for the isomorphism type. It uses neither the centre nor any
+    count of conjugacy classes.'
+- atom: grp.products.internal-direct-product
+  citation: '[[grp.cosets.lagrange]], [[grp.actions.smallest-prime-index]], [[grp.cosets.normal-subgroup]],
+    [[grp.cosets.product-formula]]; [[grp.products.internal-direct-product]] and [[grp.foundations.cyclic-classification]]
+    (a group of order $p$ is $C_p$) only for the isomorphism type. It uses neither the centre nor any
+    count of conjugacy classes.'
+legacy_target: grp.pgroups.order-p-squared
+references:
+- grp.actions.smallest-prime-index
+- grp.cosets.index-two-normal
+- grp.cosets.lagrange
+- grp.cosets.normal-subgroup
+- grp.cosets.product-formula
+- grp.foundations.cyclic-classification
+- grp.products.internal-direct-product
+annotations:
+  uses_note:
+  - '[[grp.cosets.lagrange]], [[grp.actions.smallest-prime-index]], [[grp.cosets.normal-subgroup]], [[grp.cosets.product-formula]];
+    [[grp.products.internal-direct-product]] and [[grp.foundations.cyclic-classification]] (a group of
+    order $p$ is $C_p$) only for the isomorphism type. It uses neither the centre nor any count of conjugacy
+    classes.'
+  packaging:
+  - A case split on the largest order of an element; each case direct.

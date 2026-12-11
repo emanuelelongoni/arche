@@ -1,0 +1,32 @@
+id: x.grp.zoo.alternating-group-a4.10.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Step 3 is wrong.** $4 = 3 + 1$ is also congruent to 1 modulo 3. So $n_3$ is 1 or 4, and the claim is false: $A_4$ has four subgroups of order 3 (the $P_i$), none of them normal.
+
+  What survives is this. If $n_3 = 4$, the four subgroups of order 3 meet pairwise only in $e$, so they contain $4 \cdot 2 = 8$ elements of order 3. That leaves $12 - 8 = 4$ elements, and a Sylow 2-subgroup has 4 elements, none of order 3; so there is exactly one Sylow 2-subgroup, and it is normal. In $A_4$ it is $V$. So every group of order 12 has a normal Sylow 3-subgroup or a normal Sylow 2-subgroup.
+source:
+  path: lessons/groups/zoo/09-alternating-group-a4.md
+  first: 731
+  last: 753
+solves: x.grp.zoo.alternating-group-a4.10
+techniques:
+- atom: tech.count-elements-until-no-room
+  citation: '[[tech.narrow-the-sylow-count]]: list the divisors of the index that are 1 modulo $p$. [[tech.count-elements-until-no-room]]:
+    with $n_3 = 4$, count the elements of order 3 and see what room is left.'
+- atom: tech.narrow-the-sylow-count
+  citation: '[[tech.narrow-the-sylow-count]]: list the divisors of the index that are 1 modulo $p$. [[tech.count-elements-until-no-room]]:
+    with $n_3 = 4$, count the elements of order 3 and see what room is left.'
+references:
+- grp.classification.order-12
+- grp.sylow.order-p2q
+- tech.count-elements-until-no-room
+- tech.narrow-the-sylow-count
+annotations:
+  technique_note:
+  - '[[tech.narrow-the-sylow-count]]: list the divisors of the index that are 1 modulo $p$. [[tech.count-elements-until-no-room]]:
+    with $n_3 = 4$, count the elements of order 3 and see what room is left.'
+  related_uses:
+  - The same count is the start of the classification of groups of order 12 ([[grp.classification.order-12]])
+    and of the proof that a group of order $p^2 q$ has a normal Sylow subgroup ([[grp.sylow.order-p2q]]).

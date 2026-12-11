@@ -1,0 +1,92 @@
+id: x.grp.actions.classes-and-subgroups.16.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** Exactly $C_4$, $V_4$, $D_5$ and $A_4$.
+
+  (a) The fourteen solutions are listed in [[grp.actions.eg-unit-fraction-solutions]]. Twelve survive the divisibility test; $(2, 3, 10, 15)$ and $(3, 4, 4, 6)$ fail it.
+
+  (b) The abelian groups of order $4$ have four one-element classes, centraliser orders $(4,4,4,4)$. $D_5$ has the classes $\lbrace e \rbrace$, $\lbrace r, r^4 \rbrace$, $\lbrace r^2, r^3 \rbrace$ and the five reflections, so $(2, 5, 5, 10)$. $A_4$ has class equation $12 = 1 + 3 + 4 + 4$, so $(3, 3, 4, 12)$: Case 1 of [[grp.actions.pair-a4-in-s4-and-v4-in-a4]] finds its classes $\lbrace e \rbrace$, the three double transpositions, and two classes of four $3$-cycles. Conjecture: these four are all.
+
+  (c) Let $G$ have four classes and $n = |G|$. Its centraliser orders, sorted, form a surviving solution with $m_4 = n$, as in Proof A of [[grp.actions.few-classes]]. Let $z$ be the number of entries equal to $n$; these are the central classes, so $z = |Z(G)|$. Two tests use the centre.
+
+  - *T1.* If $G$ is not abelian, $n/z = [G:Z(G)]$ is not prime, since a group of prime order is cyclic ([[grp.cosets.quotient-by-centre-cyclic]]).
+  - *T2.* If $x$ is not central, $Z(G)$ is a subgroup of $C_G(x)$ and $x \in C_G(x) \setminus Z(G)$, so $z$ divides $|C_G(x)|$ and $|C_G(x)| \ge 2z$.
+
+  $(2,3,12,12)$: $z = 2$ does not divide $3$. $(2,4,8,8)$: $z = 2$ and $2 < 2z$. $(2,6,6,6)$: $n/z = 2$. $(3,3,6,6)$: $n/z = 3$. All four fail. $(4,4,4,4)$: $G$ is abelian of order $4$; if it has an element of order $4$ it is $C_4$, and otherwise every element other than $e$ has order $2$, the product $ab$ of two of them is the third, and $G \cong V_4$.
+
+  The other seven candidates have $z = 1$. Two more facts: an element $x$ lies in $C_G(x)$, so its order divides $|C_G(x)|$; and an element $t$ with $|C_G(t)| = 2$ has $C_G(t) = \lbrace e, t \rbrace$, so $t$ has order $2$ and commutes with no other element except $e$. Below, a class is named by the centraliser order of its elements.
+
+  - $(2,3,8,24)$, class sizes $12, 8, 3$. Let $x$ be in the class with centraliser order $8$. The elements of $C_G(x)$ have orders dividing $8$, so none is in the class with centraliser order $3$ (whose elements have order $3$), and none is in the class with centraliser order $2$ (whose elements commute with nothing but $e$ and themselves). So $C_G(x) \subseteq \lbrace e \rbrace \cup \mathrm{cl}(x)$, which has $4 < 8$ elements. Impossible.
+  - $(2,3,9,18)$, class sizes $9, 6, 2$. Let $x$ have centraliser order $9$. $C_G(x)$ has order $3^2$, so it is abelian ([[x.grp.actions.class-equation.08]]), and its elements have orders dividing $9$, so none has centraliser order $2$. Hence $C_G(x)$ is the union of $\lbrace e \rbrace$ and the classes with centraliser orders $9$ and $3$ ($1 + 2 + 6 = 9$ elements). Take $y$ with centraliser order $3$; then $y \in C_G(x)$, which is abelian, so $C_G(y) \supseteq C_G(x)$ has at least $9$ elements. Impossible.
+  - $(2,4,6,12)$, class sizes $6, 3, 2$. By Cauchy's theorem ([[grp.actions.cauchy]]) there is $y$ of order $3$; $3$ divides $|C_G(y)|$, which is not $12$ because the centre is trivial, so $y$ has centraliser order $6$. Again by Cauchy, $C_G(y)$ contains some $u$ of order $2$. Then $u$ commutes with $y \notin \lbrace e, u \rbrace$, so its centraliser order is not $2$; it is not $6$, because that class consists of conjugates of $y$, of order $3$; it is not $12$; so it is $4$. But $y \in C_G(u)$ has order $3$, which does not divide $4$. Impossible.
+  - $(2,4,5,20)$ and $(2,3,7,42)$. Let $p = 5$ or $7$ respectively and let $x$ have centraliser order $p$. The elements of $C_G(x)$ other than $e$ have order $p$, so they lie in classes whose centraliser order is divisible by $p$, which is only the class of $x$. Comparing sizes ($1 + 4 = 5$, $1 + 6 = 7$), $P = C_G(x) = \lbrace e \rbrace \cup \mathrm{cl}(x)$: a subgroup of order $p$ that is a union of classes, hence normal ([[grp.actions.normal-subgroup-is-union-of-classes]]). $P$ is abelian and contains $x$, so $P \subseteq C_G(P) \subseteq C_G(x) = P$. Conjugation gives a homomorphism $G \to \mathrm{Aut}(P)$ with kernel $C_G(P) = P$ ([[grp.homs.n-over-c]]), so $G/P$ is isomorphic to a subgroup of $\mathrm{Aut}(P)$, which is isomorphic to the multiplicative group of $\mathbb{Z}/p$ ([[grp.homs.aut-of-cyclic]]) and so abelian. Hence $G/P$ is abelian of order $4$ or $6$, with that many classes, and by Exercise 12, $k(G) \ge 5$ or $k(G) \ge 7$. Impossible.
+  - $(2,5,5,10)$, class sizes $5, 2, 2$. Let $x$ have centraliser order $5$; $x$ has order $5$, so $P = \langle x \rangle = C_G(x)$ has index $2$ and is normal. Let $t$ have centraliser order $2$; $t$ has order $2$, and $t \notin P$. Then $t x t^{-1} = x^j$ for some $j$, and $x = t^2 x t^{-2} = x^{j^2}$, so $j^2 \equiv 1 \pmod 5$ and $j \equiv \pm 1$. If $j \equiv 1$, then $t \in C_G(x) = P$, which is false. So $t x t^{-1} = x^{-1}$. The elements of $G$ are $x^i$ and $x^i t$ for $0 \le i < 5$, and they multiply by the rules $x^5 = e$, $t^2 = e$, $t x t^{-1} = x^{-1}$, which are the rules of $D_5$; so $x^i t^\epsilon \mapsto r^i s^\epsilon$ is an isomorphism $G \cong D_5$.
+  - $(3,3,4,12)$, class sizes $4, 4, 3$. The elements of the two classes of size $4$ have centraliser order $3$, so they have order $3$: there are $8$ elements of order $3$, lying in $4$ subgroups of order $3$ (each holds two of them, and two different ones meet only in $e$). Let $\Omega$ be the set of these four subgroups, and let $G$ act on $\Omega$ by conjugation, with kernel $M$. $M$ is normal, so it is a union of classes containing $e$ whose size divides $12$: the possible sizes are $1$, $1 + 3 = 4$ and $12$ (the sums $5$, $8$, $9$ do not divide $12$). If some $Q \in \Omega$ is normal in $G$, then the class of an element of order $3$ in $Q$ lies in $Q$ and has at most $2$ elements, not $4$. If $M = G$, every $Q$ is normal. If $|M| = 4$, take any $Q \in \Omega$. Since $M$ is normal, $MQ = QM$ is a subgroup ([[grp.cosets.permutable-subgroups]], [[grp.cosets.product-is-subgroup]]); $M \cap Q$ is a subgroup of both, so its order divides $4$ and $3$ and it is $\lbrace e \rbrace$; so $|MQ| = |M||Q|/|M \cap Q| = 12$ ([[grp.cosets.product-formula]]), that is $MQ = G$. As $M$ is the kernel it normalises $Q$, and so does $Q$; hence $G = MQ$ normalises $Q$. Both are impossible, so $M = \lbrace e \rbrace$ and $G$ is isomorphic to a subgroup $L$ of $\mathrm{Sym}(\Omega) \cong S_4$ of order $12$ ([[grp.actions.permutation-representation]]). $L$ has index $2$, so it is normal and $S_4/L$ has order $2$; hence $\sigma^2 \in L$ for every $\sigma \in S_4$. Every $3$-cycle $c$ is a square, $c = (c^2)^2$, so $L$ contains the eight $3$-cycles and $e$. Then $L \cap A_4$ is a subgroup of $A_4$ ([[grp.permutations.alternating-group]]) with at least $9$ elements, so it is $A_4$, and $L = A_4$.
+
+  So the groups with exactly four classes are $C_4$, $V_4$, $D_5$ and $A_4$.
+
+  *What else a reader might find.* For five classes the same first steps apply: the $147$ solutions of the equation with five terms, the divisibility test and the tests T1 and T2 on the centre. Identifying the survivors takes more work than above, and is not done here; the candidates include $(3, 4, 4, 8, 24)$ and $(3, 4, 5, 5, 60)$, which are the centraliser orders of $S_4$ and of $A_5$, and recognising those two groups from their class sizes needs arguments well beyond the ones used for four classes. The five candidates with trivial centre that were ruled out above show that the arithmetic alone is far from deciding: each passes the divisibility test and both tests on the centre, and each needed an argument about elements.
+source:
+  path: lessons/groups/actions/11-classes-and-subgroups.md
+  first: 888
+  last: 929
+solves: x.grp.actions.classes-and-subgroups.16
+techniques:
+- atom: tech.act-on-normal-subgroup-by-automorphisms
+  citation: '[[tech.rule-out-cyclic-central-quotient]] (test T1); [[tech.build-normal-subgroups-from-classes]]
+    (the kernel $M$ in the case of order $12$, found among the unions of classes; the subgroups $P$ are
+    shown normal by the converse fact, as in Exercise 5 (b), which is not the move); [[tech.act-on-normal-subgroup-by-automorphisms]]
+    (the candidates of orders $20$ and $42$); [[tech.identify-by-a-faithful-action-and-order]] (order
+    $12$).'
+- atom: tech.build-normal-subgroups-from-classes
+  citation: '[[tech.rule-out-cyclic-central-quotient]] (test T1); [[tech.build-normal-subgroups-from-classes]]
+    (the kernel $M$ in the case of order $12$, found among the unions of classes; the subgroups $P$ are
+    shown normal by the converse fact, as in Exercise 5 (b), which is not the move); [[tech.act-on-normal-subgroup-by-automorphisms]]
+    (the candidates of orders $20$ and $42$); [[tech.identify-by-a-faithful-action-and-order]] (order
+    $12$).'
+- atom: tech.identify-by-a-faithful-action-and-order
+  citation: '[[tech.rule-out-cyclic-central-quotient]] (test T1); [[tech.build-normal-subgroups-from-classes]]
+    (the kernel $M$ in the case of order $12$, found among the unions of classes; the subgroups $P$ are
+    shown normal by the converse fact, as in Exercise 5 (b), which is not the move); [[tech.act-on-normal-subgroup-by-automorphisms]]
+    (the candidates of orders $20$ and $42$); [[tech.identify-by-a-faithful-action-and-order]] (order
+    $12$).'
+- atom: tech.rule-out-cyclic-central-quotient
+  citation: '[[tech.rule-out-cyclic-central-quotient]] (test T1); [[tech.build-normal-subgroups-from-classes]]
+    (the kernel $M$ in the case of order $12$, found among the unions of classes; the subgroups $P$ are
+    shown normal by the converse fact, as in Exercise 5 (b), which is not the move); [[tech.act-on-normal-subgroup-by-automorphisms]]
+    (the candidates of orders $20$ and $42$); [[tech.identify-by-a-faithful-action-and-order]] (order
+    $12$).'
+references:
+- grp.actions.cauchy
+- grp.actions.eg-unit-fraction-solutions
+- grp.actions.few-classes
+- grp.actions.normal-subgroup-is-union-of-classes
+- grp.actions.pair-a4-in-s4-and-v4-in-a4
+- grp.actions.permutation-representation
+- grp.classification.order-up-to-15
+- grp.cosets.permutable-subgroups
+- grp.cosets.product-formula
+- grp.cosets.product-is-subgroup
+- grp.cosets.quotient-by-centre-cyclic
+- grp.homs.aut-of-cyclic
+- grp.homs.n-over-c
+- grp.permutations.alternating-group
+- tech.act-on-normal-subgroup-by-automorphisms
+- tech.build-normal-subgroups-from-classes
+- tech.identify-by-a-faithful-action-and-order
+- tech.rule-out-cyclic-central-quotient
+- x.grp.actions.class-equation.08
+- x.grp.actions.orbit-stabiliser.16
+annotations:
+  technique_note:
+  - '[[tech.rule-out-cyclic-central-quotient]] (test T1); [[tech.build-normal-subgroups-from-classes]]
+    (the kernel $M$ in the case of order $12$, found among the unions of classes; the subgroups $P$ are
+    shown normal by the converse fact, as in Exercise 5 (b), which is not the move); [[tech.act-on-normal-subgroup-by-automorphisms]]
+    (the candidates of orders $20$ and $42$); [[tech.identify-by-a-faithful-action-and-order]] (order
+    $12$).'
+  related_uses:
+  - The cases of two and three classes are [[grp.actions.few-classes]] and [[x.grp.actions.orbit-stabiliser.16]].
+    The groups of small order are classified in [[grp.classification.order-up-to-15]], which this solution
+    did not need.

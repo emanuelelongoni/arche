@@ -1,0 +1,35 @@
+id: x.grp.series.krull-remak-schmidt.14.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **(a)** $D_6$, which has exactly the two decompositions $\langle r^2, s \rangle \times \langle r^3 \rangle$ and $\langle r^2, sr \rangle \times \langle r^3 \rangle$ (Exercise 2).
+
+  **(b)** $C_2 \times C_4 = \langle a \rangle \times \langle b \rangle$ with $\lbrace \langle a \rangle, \langle b \rangle \rbrace$ and $\lbrace \langle ab^2 \rangle, \langle ab \rangle \rbrace$ (Exercise 1). Another: $C_3 \times C_3$ has four subgroups of order $3$ and so two disjoint pairs of them.
+
+  **(c)** $G = S_3 \times C_3$. It is not abelian, it is decomposable, and its centre is $1 \times C_3$. To see that it has only one Remak decomposition, use that the Remak decompositions form one orbit under the central automorphisms ([[grp.series.remak-decompositions-and-central-automorphisms]]). A homomorphism $z : G \to Z(G) \cong C_3$ is trivial on $S_3 \times 1$, because $S_3$ has no normal subgroup of index $3$; so it is $z(x, c) = (e, c^k)$ with $k \in \lbrace 0, 1, 2 \rbrace$. Then $\mathrm{id} + z$ fixes $S_3 \times 1$ elementwise and maps $1 \times C_3$ into itself. For $k = 2$ it is not injective; for $k = 0$ and $k = 1$ it is a central automorphism that maps each of the two coordinate subgroups onto itself. So the orbit of the decomposition $\lbrace S_3 \times 1, 1 \times C_3 \rbrace$ is a single point.
+source:
+  path: lessons/groups/series/13-krull-remak-schmidt.md
+  first: 1048
+  last: 1069
+solves: x.grp.series.krull-remak-schmidt.14
+techniques:
+- atom: tech.homomorphisms-to-the-centre
+  citation: '[[tech.search-the-small-groups-first]]: the witnesses are the first groups in which the phenomena
+    occur. [[tech.homomorphisms-to-the-centre]] in (c).'
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]]: the witnesses are the first groups in which the phenomena
+    occur. [[tech.homomorphisms-to-the-centre]] in (c).'
+references:
+- grp.series.eg-two-decompositions-of-d6
+- grp.series.remak-decompositions-and-central-automorphisms
+- grp.zoo.counterexamples
+- tech.homomorphisms-to-the-centre
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]]: the witnesses are the first groups in which the phenomena
+    occur. [[tech.homomorphisms-to-the-centre]] in (c).'
+  related_uses:
+  - '[[grp.series.eg-two-decompositions-of-d6]]; Exercise 11, whose criterion gives (c) from the fact
+    that there is no non-trivial homomorphism $S_3 \to C_3$ and none $C_3 \to Z(S_3) = 1$; [[grp.zoo.counterexamples]].'

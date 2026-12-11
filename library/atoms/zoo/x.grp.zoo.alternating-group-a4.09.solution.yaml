@@ -1,0 +1,26 @@
+id: x.grp.zoo.alternating-group-a4.09.solution
+kind: solution
+cluster: zoo
+status: draft
+body: '**Missing step.** The 3-cycles generate $A_4$. The subgroup they generate contains the eight 3-cycles
+  and $e$, so it has at least 9 elements; its order divides 12, and the only divisor of 12 that is at
+  least 9 is 12. So it is all of $A_4$.'
+source:
+  path: lessons/groups/zoo/09-alternating-group-a4.md
+  first: 709
+  last: 730
+solves: x.grp.zoo.alternating-group-a4.09
+techniques:
+- atom: tech.check-on-generators
+  citation: '[[tech.check-on-generators]]: a statement (here, lying in the kernel) is proved for a generating
+    set and then holds on the subgroup generated.'
+references:
+- grp.permutations.sign
+- tech.check-on-generators
+annotations:
+  technique_note:
+  - '[[tech.check-on-generators]]: a statement (here, lying in the kernel) is proved for a generating
+    set and then holds on the subgroup generated.'
+  related_uses:
+  - The same step shows that $A_n$ has no surjection onto $C_2$ for any $n$ (Exercise 16), and that the
+    sign is the only non-trivial homomorphism from $S_n$ to $C_2$ ([[grp.permutations.sign]]).

@@ -1,0 +1,31 @@
+id: x.grp.zoo.dihedral-group-of-order-8.02.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** (a) The identity and the half turn: $\lbrace e, r^2 \rbrace$. (b) $\lbrace I, U(0,0,1) \rbrace$, the identity and the matrix whose only non-zero entry off the diagonal is in the top right corner.
+
+  (a) An element commutes with every element of $D_4$ exactly when it commutes with $r$ and with $s$: the set of elements commuting with a given $z$ is a subgroup (the centraliser of $z$), and if it contains $r$ and $s$ it contains the group they generate. A rotation $r^k$ commutes with $r$, and commutes with $s$ exactly when $s r^k s^{-1} = r^{-k}$ equals $r^k$, that is $r^{2k} = e$, $k \in \lbrace 0, 2 \rbrace$. A reflection $r^i s$ does not commute with $r$: $r (r^i s) = r^{i+1} s$ while $(r^i s) r = r^{i - 1} s$, and these differ because $r^2 \ne e$. So $Z(D_4) = \lbrace e, r^2 \rbrace$. Geometrically: the half turn is the one non-identity symmetry that commutes with every reflection, since it maps every line through the centre to itself.
+
+  (b) With $U(a,b,c)U(a',b',c') = U(a+a', b+b', c+c'+ab')$, the two products of $U(a,b,c)$ and $U(a',b',c')$ differ only in the last entry, $c + c' + ab'$ against $c + c' + a'b$. So $U(a,b,c)$ is central exactly when $ab' = a'b$ for all $a', b' \in \mathbb{F}_2$. Taking $(a', b') = (1, 0)$ gives $b = 0$, and $(a', b') = (0, 1)$ gives $a = 0$; conversely $a = b = 0$ makes both sides $0$. So the centre is $\lbrace U(0,0,c) \rbrace = \lbrace I, U(0,0,1) \rbrace$. Under the isomorphism of [[grp.zoo.d4-realisations]], $r^2 \mapsto U(1,1,0)^2 = U(0,0,1)$, as it must: an isomorphism carries centre to centre.
+source:
+  path: lessons/groups/zoo/06-dihedral-group-of-order-8.md
+  first: 503
+  last: 520
+solves: x.grp.zoo.dihedral-group-of-order-8.02
+techniques:
+- atom: tech.check-on-generators
+  citation: '[[tech.check-on-generators]] in (a): commuting with $r$ and $s$ is tested instead of commuting
+    with all eight elements.'
+references:
+- grp.zoo.d4-realisations
+- grp.zoo.dn
+- grp.zoo.heisenberg-p
+- tech.check-on-generators
+annotations:
+  technique_note:
+  - '[[tech.check-on-generators]] in (a): commuting with $r$ and $s$ is tested instead of commuting with
+    all eight elements.'
+  related_uses:
+  - The centre of every $D_n$ is found the same way ([[grp.zoo.dn]]); the centre of the unitriangular
+    group over $\mathbb{F}_p$ is found as in (b) ([[grp.zoo.heisenberg-p]]).

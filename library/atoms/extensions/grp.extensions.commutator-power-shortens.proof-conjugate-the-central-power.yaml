@@ -1,0 +1,34 @@
+id: grp.extensions.commutator-power-shortens.proof-conjugate-the-central-power
+kind: proof
+cluster: extensions
+status: draft
+body: |-
+  **Proof of the lemma on powers of a commutator.**
+
+  *Idea.* Since $c^n$ is central, conjugating it by $y$ does not change it, so one copy of $c$ may be followed by $n$ copies of $y c y^{-1}$; and $c \cdot y c y^{-1}$ is a single commutator.
+
+  The quotient $G/Z(G)$ has order $n$, so by Lagrange's theorem the $n$-th power of every element of it is the identity; for the coset of $c$ this says $c^n \in Z(G)$.
+
+  Conjugation by $y$ is a homomorphism $G \to G$, so $y c^n y^{-1} = (y c y^{-1})^n$. Since $c^n$ is central, $y c^n y^{-1} = c^n$. Hence
+
+  $$c^{n+1} = c \cdot c^n = c \, (y c y^{-1})^n = \big(c \cdot y c y^{-1}\big) \, (y c y^{-1})^{n-1} .$$
+
+  By the second product rule of [[grp.solvable.commutator-identities]], $[x, y\,y] = [x, y] \, (y [x, y] y^{-1}) = c \cdot y c y^{-1}$, so the first factor is $[x, y^2]$. By the conjugation rule, $y c y^{-1} = y [x, y] y^{-1} = [y x y^{-1}, y y y^{-1}] = [y x y^{-1}, y]$. Substituting both gives the identity. When $n = 1$ the last factor is the empty product $e$, and the identity reads $c^2 = [x, y^2]$; it holds because then $G$ is abelian and both sides are $e$. $\blacksquare$
+source:
+  path: lessons/groups/extensions/07-schur-centre-finite-index.md
+  first: 190
+  last: 205
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.cosets.lagrange]] (in $G/Z(G)$), [[grp.solvable.commutator-identities]].'
+- atom: grp.solvable.commutator-identities
+  citation: '[[grp.cosets.lagrange]] (in $G/Z(G)$), [[grp.solvable.commutator-identities]].'
+legacy_target: grp.extensions.commutator-power-shortens
+references:
+- grp.cosets.lagrange
+- grp.solvable.commutator-identities
+annotations:
+  uses_note:
+  - '[[grp.cosets.lagrange]] (in $G/Z(G)$), [[grp.solvable.commutator-identities]].'
+  packaging:
+  - Direct.

@@ -1,0 +1,52 @@
+id: grp.pgroups.hamming-code.proof-syndrome-homomorphism
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof: the syndrome map is a homomorphism onto $\mathbb{F}_2^r$.**
+
+  *Idea.* The code is the kernel of a homomorphism onto $\mathbb{F}_2^r$, so it has $2^n / 2^r$ elements. The syndrome of the word with a single $1$ in position $i$ is column $i$ of $M_r$, the number $i$ in binary; the columns are non-zero and different, which gives distance $3$ and the decoding rule.
+
+  Write $\varepsilon_i$ for the word with a single $1$, in position $i$; so $s(\varepsilon_i)$ is column $i$ of $M_r$, which is $i$ written in binary.
+
+  *Part 1.* Matrix multiplication distributes over addition, so $s(u + v) = M_r u + M_r v = s(u) + s(v)$ and $s$ is a homomorphism. Its kernel $H_r$ is a subgroup, so it is a linear code (it has at least the two words found in part 2). The columns in positions $1, 2, 4, \dots, 2^{r-1}$ are the binary expansions of the powers of $2$, which are the standard basis vectors of $\mathbb{F}_2^r$; so the image of $s$, a subgroup, contains a basis and is all of $\mathbb{F}_2^r$. By the first isomorphism theorem ([[grp.homs.first-isomorphism]]), $\mathbb{F}_2^n / H_r \cong \mathbb{F}_2^r$, so $|H_r| = 2^n / 2^r = 2^{n - r}$, and $n - r = 2^r - r - 1$.
+
+  *Part 2.* By [[grp.pgroups.linear-code-distance-is-weight]], $d(H_r)$ is the least weight of a non-zero codeword. A word of weight $1$ is some $\varepsilon_i$, and $s(\varepsilon_i) \ne 0$ because $i \ge 1$. A word of weight $2$ is $\varepsilon_i + \varepsilon_j$ with $i \ne j$, and $s(\varepsilon_i + \varepsilon_j)$ is the sum of columns $i$ and $j$, which is $0$ only if the columns are equal; different numbers have different binary expansions, so it is not $0$. Since $r \ge 2$ we have $n \ge 3$, and
+
+  $$s(\varepsilon_1 + \varepsilon_2 + \varepsilon_3) = (0, \dots, 0, 1) + (0, \dots, 1, 0) + (0, \dots, 1, 1) = 0 ,$$
+
+  so $\varepsilon_1 + \varepsilon_2 + \varepsilon_3$ is a codeword of weight $3$. Hence $d(H_r) = 3$.
+
+  *Part 3.* $v \in H_r$ exactly when $s(v) = 0$, by definition. If $v = c + \varepsilon_i$ with $c \in H_r$, then $s(v) = s(c) + s(\varepsilon_i) = 0 + s(\varepsilon_i)$, which is $i$ in binary; and $v + \varepsilon_i = c$. $\blacksquare$
+
+
+  The fibres of $s$ are the cosets of $H_r$. The coset $s^{-1}(t)$ for $t \ne 0$ does not contain $0$, and it contains exactly one word of weight $1$, namely $\varepsilon_i$ with $i$ the number whose binary expansion is $t$; so $\varepsilon_i$ is the word of least weight in the coset. For a received word $v$ with $s(v) = t$, the decoding rule replaces $v$ by $v + \varepsilon_i$, which lies in $H_r$ (not in the coset of $v$) and is the codeword nearest to $v$: it is at distance $1$ from $v$, and two codewords at distance at most $1$ from $v$ would be at distance at most $2$ from each other, against part 2. Exercise 17 turns this into the statement that $H_r$ is perfect.
+source:
+  path: lessons/groups/pgroups/06-elementary-abelian.md
+  first: 426
+  last: 447
+cited_uses:
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.homs.homomorphism]], [[grp.homs.first-isomorphism]], [[grp.pgroups.linear-code-distance-is-weight]],
+    [[grp.pgroups.elementary-abelian]].'
+- atom: grp.homs.homomorphism
+  citation: '[[grp.homs.homomorphism]], [[grp.homs.first-isomorphism]], [[grp.pgroups.linear-code-distance-is-weight]],
+    [[grp.pgroups.elementary-abelian]].'
+- atom: grp.pgroups.elementary-abelian
+  citation: '[[grp.homs.homomorphism]], [[grp.homs.first-isomorphism]], [[grp.pgroups.linear-code-distance-is-weight]],
+    [[grp.pgroups.elementary-abelian]].'
+- atom: grp.pgroups.linear-code-distance-is-weight
+  citation: '[[grp.homs.homomorphism]], [[grp.homs.first-isomorphism]], [[grp.pgroups.linear-code-distance-is-weight]],
+    [[grp.pgroups.elementary-abelian]].'
+legacy_target: grp.pgroups.hamming-code
+references:
+- grp.homs.first-isomorphism
+- grp.homs.homomorphism
+- grp.pgroups.elementary-abelian
+- grp.pgroups.linear-code-distance-is-weight
+annotations:
+  uses_note:
+  - '[[grp.homs.homomorphism]], [[grp.homs.first-isomorphism]], [[grp.pgroups.linear-code-distance-is-weight]],
+    [[grp.pgroups.elementary-abelian]].'
+  packaging:
+  - Direct.

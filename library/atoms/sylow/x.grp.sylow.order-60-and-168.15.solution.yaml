@@ -1,0 +1,36 @@
+id: x.grp.sylow.order-60-and-168.15.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  By part 4 of [[grp.sylow.simple-168-first-facts]], $n_3 \in \lbrace 7, 28 \rbrace$; we rule out $7$ by counting pairs.
+
+  Let $P_1, \dots, P_8$ be the Sylow $7$-subgroups and $N_i = N_G(P_i)$, of order $21$ and not abelian (parts 2 and 3). A non-abelian group of order $21$ has exactly $7$ subgroups of order $3$ ([[grp.sylow.order-pq-structure]], part 3, with $p = 3$, $q = 7$). Each of them is a subgroup of order $3$ of $G$, that is a Sylow $3$-subgroup of $G$. Count the set of pairs $(T, i)$ with $T \in \mathrm{Syl}_3(G)$ and $T \le N_i$. For each $i$ there are $7$ choices of $T$, so the set has $8 \cdot 7 = 56$ elements.
+
+  Suppose $n_3 = 7$. For each $T$ the number of $i$ with $T \le N_i$ is at most $8$, and these seven numbers add up to $56 = 7 \cdot 8$; so each is $8$. Take any $T$: it lies in every $N_i$, so it normalises every Sylow $7$-subgroup, and so it lies in the kernel of the action of $G$ by conjugation on the eight Sylow $7$-subgroups. That kernel is $\lbrace e \rbrace$, by the proof of part 3. This contradiction shows $n_3 \ne 7$, so $n_3 = 28$.
+
+  With $n_3 = 28$ the count says that a Sylow $3$-subgroup lies in two of the $N_i$ on average; in $GL_3(\mathbb{F}_2)$ each lies in exactly two ([[grp.sylow.eg-gl3-f2]]).
+source:
+  path: lessons/groups/sylow/10-order-60-and-168.md
+  first: 738
+  last: 757
+solves: x.grp.sylow.order-60-and-168.15
+techniques:
+- atom: tech.count-two-ways
+  citation: '[[tech.count-two-ways]], [[tech.interpret-the-fixed-points]].'
+- atom: tech.interpret-the-fixed-points
+  citation: '[[tech.count-two-ways]], [[tech.interpret-the-fixed-points]].'
+references:
+- grp.sylow.binomial-congruence.proof-count-in-a-cyclic-group
+- grp.sylow.eg-gl3-f2
+- grp.sylow.order-pq-structure
+- grp.sylow.simple-168-first-facts
+- tech.count-two-ways
+- tech.interpret-the-fixed-points
+annotations:
+  technique_note:
+  - '[[tech.count-two-ways]], [[tech.interpret-the-fixed-points]].'
+  related_uses:
+  - Counting pairs of a small subgroup and a normaliser containing it is the order-$2$ part of Exercise
+    3; the faithful action on Sylow $7$-subgroups is part 3 of [[grp.sylow.simple-168-first-facts]]; counting
+    a set of pairs two ways is the proof [[grp.sylow.binomial-congruence.proof-count-in-a-cyclic-group]].

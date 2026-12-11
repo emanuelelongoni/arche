@@ -1,0 +1,39 @@
+id: grp.zoo.dn-presentation-w-z.proof-substitute-generators
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof of the theorem on three presentations.**
+
+  *Idea.* Change the generators and rewrite the relations ([[tech.change-the-presentation]]). The substitutions are checked by building homomorphisms in both directions and seeing that they undo one another.
+
+  *1.* With $w^2 = e$ we have $w^{-1} = w$. Then $(wz)^2 = e$ reads $wzwz = e$, that is $wzw = z^{-1}$ on multiplying on the right by $z^{-1}$; conversely $wzw = z^{-1}$ gives $wzwz = e$. So the relations $w^2 = z^n = (wz)^2 = e$ are the relations $s^2 = r^n = e$, $srs = r^{-1}$ for $r = z$, $s = w$, and parts 1 to 3 of [[grp.zoo.dn-presentation-rotation-reflection]] apply; part 3 gives the isomorphism with $D_n$ when the order is $2n$.
+
+  *2.* Let $\Pi_1 = \langle r, s \mid r^n, s^2, srsr \rangle$ and $\Pi_3 = \langle x, y \mid x^2, y^2, (xy)^n \rangle$. The second presentation is $\Pi_1$ with $w$ written for $s$ and $z$ for $r$, since $srsr = (sr)^2$. By part 5 of [[grp.zoo.dn-presentation-rotation-reflection]], $\Pi_1 \cong D_n$ has order $2n$.
+
+  By von Dyck's theorem ([[grp.free.von-dyck]]) there is a homomorphism $\alpha \colon \Pi_1 \to \Pi_3$ with $\alpha(r) = xy$, $\alpha(s) = x$, because the relators of $\Pi_1$ become $(xy)^n = e$, $x^2 = e$ and $(x \cdot xy)^2 = y^2 = e$ in $\Pi_3$. There is a homomorphism $\beta \colon \Pi_3 \to \Pi_1$ with $\beta(x) = s$, $\beta(y) = sr$, because the relators of $\Pi_3$ become $s^2 = e$, $(sr)^2 = e$ and $(s \cdot sr)^n = r^n = e$ in $\Pi_1$. Then $\beta\alpha(r) = s \cdot sr = r$ and $\beta\alpha(s) = s$, so $\beta\alpha$ is the identity on generators and hence on $\Pi_1$; and $\alpha\beta(x) = x$, $\alpha\beta(y) = x \cdot xy = y$, so $\alpha\beta$ is the identity on $\Pi_3$. So $\alpha$ and $\beta$ are mutually inverse isomorphisms. $\blacksquare$
+
+  *Remark.* In the language of [[grp.free.tietze]]: add to $\Pi_1$ the generator $y$ with the relation $y = sr$; then $r = sy$ follows, so $r$ can be removed, replacing it by $sy$ in the relators; these become $(sy)^n$, $s^2$ and $y^2$. Renaming $s$ as $x$ gives $\Pi_3$.
+source:
+  path: lessons/groups/zoo/04-dihedral-groups.md
+  first: 410
+  last: 425
+cited_uses:
+- atom: grp.free.presentation
+  citation: '[[grp.zoo.dn-presentation-rotation-reflection]], [[grp.free.presentation]], [[grp.free.von-dyck]].'
+- atom: grp.free.von-dyck
+  citation: '[[grp.zoo.dn-presentation-rotation-reflection]], [[grp.free.presentation]], [[grp.free.von-dyck]].'
+- atom: grp.zoo.dn-presentation-rotation-reflection
+  citation: '[[grp.zoo.dn-presentation-rotation-reflection]], [[grp.free.presentation]], [[grp.free.von-dyck]].'
+legacy_target: grp.zoo.dn-presentation-w-z
+references:
+- grp.free.presentation
+- grp.free.tietze
+- grp.free.von-dyck
+- grp.zoo.dn-presentation-rotation-reflection
+- tech.change-the-presentation
+annotations:
+  uses_note:
+  - '[[grp.zoo.dn-presentation-rotation-reflection]], [[grp.free.presentation]], [[grp.free.von-dyck]].'
+  packaging:
+  - 'Direct: two homomorphisms inverse to one another.'

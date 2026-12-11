@@ -1,0 +1,18 @@
+id: grp.cosets.eg-reflection-subgroup-of-d4
+kind: example
+cluster: cosets
+status: draft
+body: '**Non-example (the cosets of a reflection in $D_4$).** Number the corners of a square $1, 2, 3,
+  4$ anticlockwise, and let $r = (1\,2\,3\,4)$ and $s = (2\,4)$. Then $sr = r^3 s$, from $s r s^{-1} =
+  r^{-1}$. Let $H = \lbrace e, s \rbrace$. Its four cosets are $H$, $rH = \lbrace r, rs \rbrace$, $r^2H
+  = \lbrace r^2, r^2s \rbrace$ and $r^3H = \lbrace r^3, r^3s \rbrace$, where $rs = (1\,2)(3\,4)$ and $r^3s
+  = (1\,4)(2\,3)$. Multiply $H$ by $rH$ through representatives: $e \cdot r = r \in rH$, while $s \cdot
+  r = r^3 s \in r^3H$. The two answers are different cosets, so the cosets of $H$ do not form a group
+  under this rule. By [[grp.cosets.coset-multiplication-well-defined]] that had to happen, since $r s
+  r^{-1} = r^2 s \notin H$.'
+source:
+  path: lessons/groups/cosets/11-quotient-group.md
+  first: 445
+  last: 447
+references:
+- grp.cosets.coset-multiplication-well-defined

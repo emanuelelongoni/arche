@@ -1,0 +1,46 @@
+id: grp.actions.n-factorial
+kind: statement
+cluster: actions
+status: draft
+body: |-
+  **Theorem (the $n!$ theorem).** Let $H$ be a subgroup of a group $G$, and let $N = \operatorname{core}_G(H)$ be the intersection of all the conjugates of $H$ in $G$.
+
+  1. $N$ is the kernel of the action of $G$ on the set $G/H$ of left cosets of $H$. It is a normal subgroup of $G$ contained in $H$, and the quotient group $G/N$ is isomorphic to a subgroup of $\mathrm{Sym}(G/H)$, namely to the group of permutations of the cosets that the elements of $G$ produce. That group of permutations is transitive on $G/H$.
+
+  Suppose now that the index $[G : H] = n$ is finite. Then:
+
+  2. $G/N$ is isomorphic to a subgroup of $S_n$. So the index $[G : N]$ is finite, $n$ divides $[G : N]$, and $[G : N]$ divides $n!$.
+  3. $[H : N]$ divides $(n-1)!$.
+
+  Part 1 needs no finiteness at all. Parts 2 and 3 need only that the index of $H$ is finite; $G$ itself may be infinite. Since $[G : N] = n\,[H : N]$, the divisibility in part 3 and the divisibility "$[G:N]$ divides $n!$" in part 2 say the same thing.
+source:
+  path: lessons/groups/actions/05-n-factorial.md
+  first: 133
+  last: 144
+references: []
+relations:
+- relation: specialises
+  target: grp.actions.quotient-acts-faithfully
+  reason: The n! theorem is the theorem applied to the action of G on the n left cosets of a subgroup
+    H, whose kernel is the core of H.
+- relation: uses
+  target: grp.actions.coset-action
+  reason: The n! theorem applies the first isomorphism theorem to the homomorphism from G to the symmetric
+    group of G/H, whose kernel is the core of H by part 5.
+- relation: uses
+  target: grp.actions.coset-action
+  reason: The theorem is the first isomorphism theorem applied to the homomorphism from G to the symmetric
+    group of the set of cosets of H, whose kernel is the core of H, followed by Lagrange's theorem in
+    S_n.
+- relation: generalises
+  target: grp.permutations.cayley
+  reason: For H the trivial subgroup the set of cosets is G itself and the core is trivial, so part 1
+    says that G is isomorphic to a subgroup of the symmetric group of the set G.
+- relation: illuminates
+  target: grp.cosets.poincare
+  reason: A subgroup of index n has at most n conjugates, so Poincaré's theorem bounds the index of the
+    core by n^n; part 2 improves the bound to n! and adds that the index divides n!.
+- relation: illuminates
+  target: grp.order.finite-index-sublattice
+  reason: It bounds by n! the index of the normal subgroup found inside a subgroup of index n, which is
+    Proof B.

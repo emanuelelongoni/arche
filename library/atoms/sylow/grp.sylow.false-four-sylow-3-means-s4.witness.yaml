@@ -1,0 +1,18 @@
+id: grp.sylow.false-four-sylow-3-means-s4.witness
+kind: witness
+cluster: sylow
+status: draft
+body: |-
+  $\mathrm{SL}_2(\mathbb{F}_3)$, the $2 \times 2$ matrices of determinant $1$ over the field with $3$ elements, and $A_4 \times C_2$. Both have order $24$ and $n_3 = 4$, like $S_4$. They differ from $S_4$, and from each other, in their element orders:
+
+  - $S_4$: $1$ element of order $1$, $9$ of order $2$, $8$ of order $3$, $6$ of order $4$;
+  - $\mathrm{SL}_2(\mathbb{F}_3)$: $1$ of order $1$, $1$ of order $2$, $8$ of order $3$, $6$ of order $4$, $8$ of order $6$;
+  - $A_4 \times C_2$: $1$ of order $1$, $7$ of order $2$, $8$ of order $3$, $8$ of order $6$.
+
+  *Where the argument fails.* In order $12$, $n_3$ equals the index $[G : P] = 4$, so each Sylow $3$-subgroup is its own normaliser and the kernel, the intersection of the normalisers, is trivial. In order $24$, $[G : P] = 8$ while $n_3 = 4$, so $|N_G(P)| = 6$, and the four normalisers can share more than $e$. In both witnesses they share a central subgroup of order $2$, which is the kernel of the action; the image is then a group of order $12$, which is $A_4$. In $S_4$ the kernel is trivial.
+source:
+  path: lessons/groups/sylow/08-counting-elements.md
+  first: 448
+  last: 460
+refutes: grp.sylow.false-four-sylow-3-means-s4
+references: []

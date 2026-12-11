@@ -1,0 +1,31 @@
+id: x.grp.homs.simple-groups.07.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** E, A, B, C, D. Lines F and G do not belong.
+
+  Line E fixes the element. Line A uses the hypothesis on $A/K$ and the rule $(gK)^m = g^m K$ for products of cosets ([[grp.cosets.quotient-group]]); line B reads $g^m K = K$ as $g^m \in K$; line C uses the hypothesis on $K$; line D finishes.
+
+  Line F is false: the group of all sequences $(x_1, x_2, \dots)$ of elements of $C_2$, multiplied entry by entry, is a torsion group and infinite. Line G is false and not needed: in $A = K = C_3$ the quotient is trivial, so $m = 1$, but $K$ has elements of order $3$.
+source:
+  path: lessons/groups/homomorphisms/12-simple-groups.md
+  first: 667
+  last: 692
+solves: x.grp.homs.simple-groups.07
+techniques:
+- atom: tech.assemble-from-normal-subgroup-and-quotient
+  citation: '[[tech.assemble-from-normal-subgroup-and-quotient]]: the property "finite order" is found
+    first for the image of $g$ in $A/K$ and then for an element of $K$, and the two are put together.'
+references:
+- grp.cosets.quotient-group
+- grp.homs.eg-extension-closed-classes
+- grp.solvable.closure-properties
+- tech.assemble-from-normal-subgroup-and-quotient
+annotations:
+  technique_note:
+  - '[[tech.assemble-from-normal-subgroup-and-quotient]]: the property "finite order" is found first for
+    the image of $g$ in $A/K$ and then for an element of $K$, and the two are put together.'
+  related_uses:
+  - Exercise 6(b) and (e); [[grp.homs.eg-extension-closed-classes]]; [[grp.solvable.closure-properties]],
+    where solvability is assembled from a normal subgroup and its quotient in the same way.

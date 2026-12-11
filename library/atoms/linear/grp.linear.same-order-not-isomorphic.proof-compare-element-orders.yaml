@@ -1,0 +1,50 @@
+id: grp.linear.same-order-not-isomorphic.proof-compare-element-orders
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof B that $PSL_3(\mathbb{F}_4) \not\cong A_8$: an element of order $6$.**
+
+  *Idea.* The set of orders of elements is an invariant. In $PSL_3(\mathbb{F}_4)$ the centraliser of an element of order $2$ turns out to have $64$ elements, so no element of order $3$ commutes with one, and there is no element of order $6$ ([[tech.count-elements-by-order]]).
+
+  *$A_8$.* $(1\ 2\ 3)(4\ 5)(6\ 7)$ is even and has order $6$; $(1\ 2\ 3)(4\ 5\ 6\ 7\ 8)$ is even and has order $15$ ([[grp.permutations.order-from-cycle-type]]).
+
+  *Counting transvections.* A transvection of $\mathbb{F}_4^3$ is $t_{u,f} : v \mapsto v + f(v)u$ with $u \ne 0$, $f \ne 0$ a linear form and $f(u) = 0$; and $t_{u,f} = t_{u',f'}$ exactly when $u' = cu$, $f' = c^{-1}f$ for some $c \in \mathbb{F}_4^\ast$ ([[grp.linear.transvection-properties]], statement 2). There are $63$ choices of $u$, and for each the forms vanishing at $u$ form a space of dimension $2$, with $15$ non-zero elements. So there are $63 \cdot 15 = 945$ pairs, each transvection comes from exactly $3$ of them, and there are $315$ transvections.
+
+  Two different transvections have different images in $PSL_3(\mathbb{F}_4)$. Suppose $t' = c\,t$ with transvections $t, t'$ and $c \ne 1$. The fixed planes of $t$ and $t'$ meet in at least a line; a non-zero $v$ on it has $t'v = v$ and $c\,tv = cv \ne v$, a contradiction.
+
+  So, by the lemma of Proof A, $PSL_3(\mathbb{F}_4)$ has exactly $315$ elements of order $2$, forming one class. The size of a class is the index of the centraliser of one of its elements ([[grp.actions.class-size-is-centraliser-index]]), so the centraliser of an element of order $2$ has $20160/315 = 64$ elements.
+
+  *No element of order $6$.* If $g \in PSL_3(\mathbb{F}_4)$ had order $6$, then $g^3$ would have order $2$, and $g^2$, of order $3$, would commute with it. So the centraliser of $g^3$, of order $64$, would contain an element of order $3$, against Lagrange's theorem ([[grp.cosets.lagrange]]).
+
+  An isomorphism preserves orders of elements, so the groups are not isomorphic. $\blacksquare$
+source:
+  path: lessons/groups/linear/11-exceptional-isomorphisms.md
+  first: 627
+  last: 648
+cited_uses:
+- atom: grp.actions.class-size-is-centraliser-index
+  citation: The lemma of Proof A; [[grp.linear.transvection-properties]], [[grp.actions.class-size-is-centraliser-index]],
+    [[grp.cosets.lagrange]], [[grp.permutations.order-from-cycle-type]].
+- atom: grp.cosets.lagrange
+  citation: The lemma of Proof A; [[grp.linear.transvection-properties]], [[grp.actions.class-size-is-centraliser-index]],
+    [[grp.cosets.lagrange]], [[grp.permutations.order-from-cycle-type]].
+- atom: grp.linear.transvection-properties
+  citation: The lemma of Proof A; [[grp.linear.transvection-properties]], [[grp.actions.class-size-is-centraliser-index]],
+    [[grp.cosets.lagrange]], [[grp.permutations.order-from-cycle-type]].
+- atom: grp.permutations.order-from-cycle-type
+  citation: The lemma of Proof A; [[grp.linear.transvection-properties]], [[grp.actions.class-size-is-centraliser-index]],
+    [[grp.cosets.lagrange]], [[grp.permutations.order-from-cycle-type]].
+legacy_target: grp.linear.same-order-not-isomorphic
+references:
+- grp.actions.class-size-is-centraliser-index
+- grp.cosets.lagrange
+- grp.linear.transvection-properties
+- grp.permutations.order-from-cycle-type
+- tech.count-elements-by-order
+annotations:
+  uses_note:
+  - The lemma of Proof A; [[grp.linear.transvection-properties]], [[grp.actions.class-size-is-centraliser-index]],
+    [[grp.cosets.lagrange]], [[grp.permutations.order-from-cycle-type]].
+  packaging:
+  - Direct, with one step by contradiction.

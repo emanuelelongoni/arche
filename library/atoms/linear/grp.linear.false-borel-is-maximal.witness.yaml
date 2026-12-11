@@ -1,0 +1,15 @@
+id: grp.linear.false-borel-is-maximal.witness
+kind: witness
+cluster: linear
+status: draft
+body: |-
+  $GL_3(\mathbb{F}_2)$: $B$ has order $8$ and lies in the stabiliser $P_{\lbrace 2 \rbrace}$ of the point $\langle e_1 \rangle$, of order $24$, which is not the whole group of order $168$. The same inclusions $B < P_{\lbrace 2 \rbrace} < GL_3(F)$ are proper over every field.
+
+  *The step that fails.* For $n \ge 3$ there are more than two double cosets, and a subgroup can contain $B$ and some of the others without containing all. Equivalently, the action on flags is not primitive: the flags with a given point form a block. By [[grp.linear.parabolic-subgroups]] exactly $2^{n-1}$ subgroups contain $B$, and $B$ is maximal only for $n = 2$.
+source:
+  path: lessons/groups/linear/08-borel-and-bruhat.md
+  first: 756
+  last: 764
+refutes: grp.linear.false-borel-is-maximal
+references:
+- grp.linear.parabolic-subgroups

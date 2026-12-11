@@ -1,0 +1,36 @@
+id: grp.foundations.totient-sum.proof-fractions-in-lowest-terms
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof B of the totient identity: reduce the fractions $k/n$.**
+
+  *Idea.* Each of the $n$ fractions $1/n, 2/n, \dots, n/n$ has a lowest-terms form $a/d$ with $d$ dividing $n$, and each such form with $1 \le a \le d$ occurs exactly once.
+
+  Let $n \ge 1$, and let $P$ be the set of pairs $(d, a)$ of integers with $d$ a divisor of $n$, $1 \le a \le d$ and $\gcd(a, d) = 1$. For a fixed $d$ there are $\varphi(d)$ such $a$, so $|P| = \sum_{d \mid n} \varphi(d)$. We build a bijection from $\lbrace 1, \dots, n \rbrace$ to $P$.
+
+  *The map.* For $1 \le k \le n$ let $c = \gcd(k, n)$, $d = n/c$ and $a = k/c$, and put $f(k) = (d, a)$. Then $d$ divides $n$; $\gcd(a, d) = 1$, because dividing two integers by their greatest common divisor leaves integers with greatest common divisor $1$; $a \ge 1$ since $k \ge 1$; and $a \le d$ since $k \le n$. So $f(k) \in P$, and $a/d = k/n$.
+
+  *$f$ is injective.* If $f(k) = f(k')$ then $k/n = a/d = k'/n$, so $k = k'$.
+
+  *$f$ is surjective.* Let $(d, a) \in P$ and put $k = a \cdot (n/d)$. Then $1 \le k \le d \cdot (n/d) = n$, and $\gcd(k, n) = \gcd(a \cdot n/d,\ d \cdot n/d) = (n/d)\gcd(a, d) = n/d$, so $f(k) = (n/(n/d),\ k/(n/d)) = (d, a)$.
+
+  So $f$ is a bijection and $n = |P| = \sum_{d \mid n} \varphi(d)$. $\blacksquare$
+source:
+  path: lessons/groups/foundations/12-generators-and-totient.md
+  first: 241
+  last: 258
+cited_uses:
+- atom: grp.foundations.totient
+  citation: The definition [[grp.foundations.totient]] and the arithmetic of greatest common divisors;
+    no group theory.
+legacy_target: grp.foundations.totient-sum
+references:
+- grp.foundations.totient
+- tech.count-two-ways
+annotations:
+  uses_note:
+  - The definition [[grp.foundations.totient]] and the arithmetic of greatest common divisors; no group
+    theory.
+  packaging:
+  - 'Direct: an explicit bijection, then a count of the target by its first coordinate ([[tech.count-two-ways]]).'

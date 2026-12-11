@@ -1,0 +1,50 @@
+id: x.grp.free.von-dyck.15.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  Use $D_n = \langle r, s \mid r^n, s^2, srsr \rangle$ ([[grp.free.dihedral-presentation]]). By [[grp.free.homs-out-of-a-presentation]], $h(n)$ is the number of pairs $(x, y)$ in $S_3$ with $x^n = e$, $y^2 = e$ and $(yx)^2 = e$.
+
+  (a) For each $n$, sort by $x$. The condition $y^2 = e$ leaves $y = e$ or one of the three transpositions.
+
+  - $x = e$: every such $y$ works, $4$ pairs, for every $n$.
+  - $x$ a transposition: $x^n = e$ exactly when $n$ is even. Then $y = e$ works ($(x)^2 = e$), $y = x$ works ($e^2 = e$), and $y$ another transposition fails ($yx$ is a $3$-cycle). So $2$ pairs for each of the $3$ transpositions, when $n$ is even.
+  - $x$ a $3$-cycle: $x^n = e$ exactly when $3$ divides $n$. Then $y = e$ fails ($x^2 \ne e$), and $y$ any transposition works ($yx$ is a transposition). So $3$ pairs for each of the $2$ three-cycles, when $3$ divides $n$.
+
+  | $n$ | $1$ | $2$ | $3$ | $4$ | $5$ | $6$ |
+  |---|---|---|---|---|---|---|
+  | $h(n)$ | $4$ | $10$ | $10$ | $10$ | $4$ | $16$ |
+
+  (b) *Guess.* The value seems to depend only on whether $2$ and $3$ divide $n$: $4$ when neither does, $10$ when exactly one does, $16$ when both do. So $h(n) = 4 + 6 \cdot [\,2 \mid n\,] + 6 \cdot [\,3 \mid n\,]$, where $[\,P\,]$ is $1$ if $P$ holds and $0$ otherwise.
+
+  *Proof.* The case analysis in (a) was made for a general $n$: it gives $4$ pairs with $x = e$, $3 \times 2 = 6$ with $x$ a transposition when $n$ is even and none otherwise, and $2 \times 3 = 6$ with $x$ a $3$-cycle when $3$ divides $n$ and none otherwise. Every element of $S_3$ is $e$, a transposition or a $3$-cycle, so these are all the pairs.
+
+  (c) Onto homomorphisms need $x$ and $y$ to generate $S_3$. Among the pairs found, those with $x = e$ generate at most two elements, and those with $x$ a transposition and $y \in \lbrace e, x \rbrace$ generate two. The pairs with $x$ a $3$-cycle and $y$ a transposition generate $S_3$. So there are $6$ onto homomorphisms when $3$ divides $n$ and none otherwise: $D_n$ maps onto $D_3 \cong S_3$ exactly when $3$ divides $n$, as Exercise 7 predicts for $n \ge 3$ (for $n = 1, 2$ the order $2n < 6$ rules it out, and $3$ does not divide $n$), and then in $6 = 3 \cdot \varphi_{\mathrm E}(3)$ ways, with $\varphi_{\mathrm E}$ Euler's totient.
+
+  *What else a reader might find.* The homomorphisms that are not onto have image of order $1$ or $2$: one trivial homomorphism and $3 + 6[\,2 \mid n\,]$ onto a subgroup of order $2$, which matches the count of homomorphisms from $D_n$ onto $C_2$ (one for $n$ odd, three for $n$ even, from [[grp.free.eg-largest-abelian-quotients]]) times the three subgroups of order $2$ in $S_3$. Replacing $S_3$ by $D_m$ and sorting by $x$ in the same way gives $m \gcd(n, m)$ pairs with $x$ a rotation and $y$ a reflection, $\gcd(n, m, 2) \gcd(m, 2)$ with $x$ and $y$ rotations, and, when $n$ is even, $2m \gcd(m, 2)$ with $x$ a reflection. So $\lvert \mathrm{Hom}(D_n, D_m) \rvert = m \gcd(n, m) + \gcd(n, m, 2) \gcd(m, 2) + 2m \gcd(m, 2) \cdot [\,2 \mid n\,]$, a count that depends on $m$, on $\gcd(n, m)$ and on the parity of $n$; for $m = 3$ it is the formula of (b). It depends on $m$ itself, not only on $\gcd(n, m)$ and parities: $\lvert \mathrm{Hom}(D_1, D_3) \rvert = 4$ but $\lvert \mathrm{Hom}(D_1, D_5) \rvert = 6$.
+source:
+  path: lessons/groups/free/08-von-dyck.md
+  first: 881
+  last: 916
+solves: x.grp.free.von-dyck.15
+techniques:
+- atom: tech.pin-down-a-map-by-generator-images
+  citation: '[[tech.tabulate-and-guess]], [[tech.pin-down-a-map-by-generator-images]].'
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.tabulate-and-guess]], [[tech.pin-down-a-map-by-generator-images]].'
+references:
+- grp.free.dihedral-presentation
+- grp.free.eg-homs-from-f2-to-s3
+- grp.free.eg-largest-abelian-quotients
+- grp.free.homs-out-of-a-presentation
+- grp.free.normal-subgroups-by-quotient
+- tech.pin-down-a-map-by-generator-images
+- tech.tabulate-and-guess
+annotations:
+  technique_note:
+  - '[[tech.tabulate-and-guess]], [[tech.pin-down-a-map-by-generator-images]].'
+  related_uses:
+  - 'Counting homomorphisms out of a free group instead, where every pair counts, gives $36$ for $F_2
+    \to S_3$ ([[grp.free.eg-homs-from-f2-to-s3]]). [[grp.free.normal-subgroups-by-quotient]] turns counts
+    of onto homomorphisms into counts of normal subgroups: here $6 / \lvert \mathrm{Aut}(S_3) \rvert =
+    1$ normal subgroup of $D_n$ with quotient $S_3$ when $3$ divides $n$.'

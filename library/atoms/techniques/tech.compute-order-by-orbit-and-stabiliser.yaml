@@ -1,0 +1,49 @@
+id: tech.compute-order-by-orbit-and-stabiliser
+kind: technique
+cluster: techniques
+status: draft
+body: To find the order of a group, find a set on which it acts transitively, count the points, and find
+  the order of the stabiliser of one point; the order of the group is the product.
+source:
+  path: lessons/techniques/registry.yaml
+details:
+  id: tech.compute-order-by-orbit-and-stabiliser
+  name: Compute an order from an orbit and a stabiliser
+  move: To find the order of a group, find a set on which it acts transitively, count the points, and
+    find the order of the stabiliser of one point; the order of the group is the product.
+  cue: 'The order is asked of a group given as the symmetries of something: a solid, a vector space, a
+    set of points.'
+  instances:
+  - grp.actions.orbit-stabiliser
+  - grp.linear.order-of-gl
+  - grp.zoo.s4
+  - grp.zoo.a5
+  - grp.linear.finite-subgroups-of-so3
+  near:
+  - tech.fibres-are-cosets
+  - tech.count-by-successive-choices
+  - tech.identify-by-a-faithful-action-and-order
+  - tech.stabilise-a-flag
+references: []
+relations:
+- relation: catalogue-instance
+  target: grp.linear.order-of-gl
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.zoo.a5
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.zoo.s4
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: confusable-with
+  target: tech.count-by-successive-choices
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.fibres-are-cosets
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.identify-by-a-faithful-action-and-order
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.stabilise-a-flag
+  reason: The technique catalogue identifies these moves as easily confused.

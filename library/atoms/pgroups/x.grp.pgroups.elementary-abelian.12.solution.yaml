@@ -1,0 +1,33 @@
+id: x.grp.pgroups.elementary-abelian.12.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  Write $A$ additively. By the primary decomposition ([[grp.abelian.primary-decomposition]]), $A = A_{p_1} \times \cdots \times A_{p_t}$, where $A_{p}$ is the subgroup of elements of $p$-power order.
+
+  *If.* Suppose each $A_{p_i}$ is elementary abelian, and let $B \le A$. The elements of $B$ of $p_i$-power order form $B \cap A_{p_i}$, and the primary decomposition of $B$ gives $B = (B \cap A_{p_1}) \times \cdots \times (B \cap A_{p_t})$. By [[grp.pgroups.elementary-abelian-complements]] each $B \cap A_{p_i}$ has a complement $C_i$ in $A_{p_i}$. Let $C = C_1 \times \cdots \times C_t$. Then $B + C$ contains every $A_{p_i}$, so it is $A$. If $x \in B \cap C$, its component in $A_{p_i}$ lies in $(B \cap A_{p_i}) \cap C_i = 0$ for every $i$ (the components of an element of $B$ are multiples of it, so they lie in $B$; those of an element of $C$ lie in the $C_i$), so $x = 0$. So $A = B \times C$.
+
+  *Only if.* Suppose every subgroup is a direct factor, and suppose some $A_p$ is not elementary abelian. Then it has an element of order $p^a$ with $a \ge 2$, and a suitable multiple $x$ of it has order $p^2$. By hypothesis $\langle px \rangle$ has a complement $K$: $A = \langle px \rangle \times K$. Write $x = j px + k$ with $k \in K$. Multiplying by $p$ and using $p^2 x = 0$ gives $px = j p^2 x + pk = pk$. So $px \in \langle px \rangle \cap K = 0$, contradicting $|x| = p^2$. Hence every $A_p$ is elementary abelian.
+
+  For example, in $C_4$ the subgroup $\lbrace 0, 2 \rbrace$ has no complement, as the only subgroup of order $2$ is itself.
+source:
+  path: lessons/groups/pgroups/06-elementary-abelian.md
+  first: 815
+  last: 834
+solves: x.grp.pgroups.elementary-abelian.12
+techniques:
+- atom: tech.argue-one-prime-at-a-time
+  citation: '[[tech.argue-one-prime-at-a-time]].'
+references:
+- grp.abelian.finite-structure
+- grp.abelian.primary-decomposition
+- grp.pgroups.eg-c4-times-c2-not-elementary
+- grp.pgroups.elementary-abelian-complements
+- tech.argue-one-prime-at-a-time
+annotations:
+  technique_note:
+  - '[[tech.argue-one-prime-at-a-time]].'
+  related_uses:
+  - The complements of the elementary abelian parts come from [[grp.pgroups.elementary-abelian-complements]];
+    the failure for $C_4 \times C_2$ is [[grp.pgroups.eg-c4-times-c2-not-elementary]]; the primary decomposition
+    is also used in [[grp.abelian.finite-structure]].

@@ -1,0 +1,16 @@
+id: tech.define-on-generators-and-check-relations.false-relations-up-to-the-centre.witness
+kind: witness
+cluster: techniques
+status: draft
+body: |-
+  The smallest: $G = C_2 = \langle a \mid a^2 \rangle$ and $H = C_4 = \langle g \rangle$ with $a \mapsto g$. The relator has value $g^2$, which is central because $H$ is abelian, but $g^2 \ne e$; there is no homomorphism $C_2 \to C_4$ sending $a$ to $g$.
+
+  The witness that occurs in practice: $G = C_2 \times C_2 = \langle a, b \mid a^2,\ b^2,\ (ab)^2 \rangle$ and $H = Q_8$, with $a \mapsto i$ and $b \mapsto j$. The three relators have values $i^2 = -1$, $j^2 = -1$ and $(ij)^2 = k^2 = -1$: each is the central element $-1$, and none is $1$. There is no such homomorphism. In fact every homomorphism $C_2 \times C_2 \to Q_8$ has its image inside $\lbrace 1, -1 \rbrace$, because $1$ and $-1$ are the only elements of $Q_8$ whose square is $1$; there are $4$ of them.
+
+  *The step that breaks.* The move needs each relator to have value exactly $e$. If the values lie in a central subgroup $Z$ of $H$, what has been checked is that the relators have value $e$ in $H/Z$, and the move gives a homomorphism $G \to H/Z$. In the second witness that homomorphism is an isomorphism from $C_2 \times C_2$ onto $Q_8/\lbrace 1, -1 \rbrace$. A homomorphism to a quotient need not come from a homomorphism to the group.
+source:
+  path: lessons/techniques/define-on-generators-and-check-relations.md
+  first: 229
+  last: 241
+refutes: tech.define-on-generators-and-check-relations.false-relations-up-to-the-centre
+references: []

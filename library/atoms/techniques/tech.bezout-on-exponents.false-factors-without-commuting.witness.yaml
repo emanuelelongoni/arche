@@ -1,0 +1,15 @@
+id: tech.bezout-on-exponents.false-factors-without-commuting.witness
+kind: witness
+cluster: techniques
+status: draft
+body: |-
+  $G = S_3$, $a = (1\,2)$, $b = (1\,2\,3)$, of orders $2$ and $3$. Then $ab$ sends $1 \mapsto 2 \mapsto 1$, $2 \mapsto 3 \mapsto 3$ and $3 \mapsto 1 \mapsto 2$, so $ab = (2\,3)$, of order $2$. Its powers are $e$ and $(2\,3)$, and $b$ is not among them. No smaller group is a witness, since a witness needs two elements that do not commute.
+
+  *Where the argument fails.* The step $(ab)^{vn} = a^{vn} b^{vn}$ uses $ab = ba$. Here $1 = 2 \cdot 2 - 3$, and $(ab)^{-3} = (2\,3) \ne a$. This is [[grp.foundations.false-coprime-orders-without-commuting]].
+source:
+  path: lessons/techniques/bezout-on-exponents.md
+  first: 209
+  last: 217
+refutes: tech.bezout-on-exponents.false-factors-without-commuting
+references:
+- grp.foundations.false-coprime-orders-without-commuting

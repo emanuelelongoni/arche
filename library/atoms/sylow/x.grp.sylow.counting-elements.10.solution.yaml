@@ -1,0 +1,36 @@
+id: x.grp.sylow.counting-elements.10.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  **Answer.** (a) The group $\mathrm{AGL}_1(7)$ of maps $x \mapsto ax + b$ modulo $7$ with $a \ne 0$; it has $n_3 = 7$. (b) $C_7 \times S_3$. (c) $n_7$ divides $6$ and is $1$ modulo $7$.
+
+  (a) $\mathrm{AGL}_1(7)$ has $6 \times 7 = 42$ elements. For each point $c$ modulo $7$, the maps $x \mapsto a(x - c) + c$ with $a \in \lbrace 1, 2, 4 \rbrace$ form a subgroup of order $3$: composing two of them multiplies the values of $a$, and $\lbrace 1, 2, 4 \rbrace$ is closed under multiplication modulo $7$. A map with $a \ne 1$ fixes only the point $c$ with $ac + b = c$, so different points give different subgroups, and $n_3 \ge 7$. Since $n_3$ divides $14$ and is $1$ modulo $3$, $n_3 = 7$. Another answer: $F_{21} \times C_2$, also with $n_3 = 7$.
+
+  (b) In $C_7 \times S_3$ the elements of order $2$ are $(e, \tau)$ with $\tau$ one of the three transpositions of $S_3$, because the order of $(c, \sigma)$ is the least common multiple of the orders of $c$ and $\sigma$. Since $2$ divides $42$ once, the Sylow $2$-subgroups are the subgroups of order $2$, one for each element of order $2$; so $n_2 = 3$.
+
+  (c) The divisors of $6$ are $1, 2, 3, 6$, all less than $8$, so only $1$ is $1$ modulo $7$.
+
+  Every value of $n_2$ that the counting theorem allows happens at order $42$: $n_2 = 1$ in $C_{42}$ and in $F_{21} \times C_2$, $3$ in $C_7 \times S_3$, $7$ in $C_3 \times D_7$ and in $\mathrm{AGL}_1(7)$, $21$ in $D_{21}$.
+source:
+  path: lessons/groups/sylow/08-counting-elements.md
+  first: 678
+  last: 699
+solves: x.grp.sylow.counting-elements.10
+techniques:
+- atom: tech.narrow-the-sylow-count
+  citation: '[[tech.realise-inside-a-concrete-group]], [[tech.narrow-the-sylow-count]].'
+- atom: tech.realise-inside-a-concrete-group
+  citation: '[[tech.realise-inside-a-concrete-group]], [[tech.narrow-the-sylow-count]].'
+references:
+- grp.sylow.eg-order-56-both-ways
+- grp.sylow.false-every-sylow-of-pqr-normal
+- grp.sylow.order-pq
+- tech.narrow-the-sylow-count
+- tech.realise-inside-a-concrete-group
+annotations:
+  technique_note:
+  - '[[tech.realise-inside-a-concrete-group]], [[tech.narrow-the-sylow-count]].'
+  related_uses:
+  - '[[grp.sylow.false-every-sylow-of-pqr-normal]]; the groups of maps $x \mapsto ax + b$ are the non-abelian
+    groups of [[grp.sylow.order-pq]] and the groups of [[grp.sylow.eg-order-56-both-ways]].'

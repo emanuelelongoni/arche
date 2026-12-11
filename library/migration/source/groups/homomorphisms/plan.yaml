@@ -1,0 +1,385 @@
+cluster: grp.homs
+written_by: planning subagent
+note: "This route was written by a planning subagent because the cluster blueprint (lessons/blueprint/grp.homs.yaml) was not yet available; it is a plan, and the writing session may split, merge or add units as FORMAT.md allows."
+
+# Conventions of this file
+#   statements       ids this lesson owns (definitions and theorems). Every anchor of
+#                    grp.homs in blueprint/clusters.yaml is owned by exactly one lesson.
+#   must_cover       item numbers of the session's must-cover list; numbers only.
+#   techniques       ids from lessons/techniques/registry.yaml; a new one is written
+#                    as a mapping with proposed: true.
+#   assumes          ids from other clusters. grp.homs depends on grp.foundations and
+#                    grp.cosets (grp.order has no dependencies); ids from grp.products,
+#                    grp.zoo, grp.permutations, grp.abelian and grp.series are forward
+#                    references, used only for concrete examples or as links.
+#   D_n has order 2n throughout, as FORMAT.md fixes.
+
+lessons:
+
+  - n: 1
+    slug: homomorphisms
+    id: lesson.grp.homs.homomorphisms
+    title: "Homomorphisms, kernels and images"
+    hard: false
+    statements:
+      - {id: grp.homs.homomorphism, kind: definition, gist: "a map f from G to H with f(ab) = f(a)f(b) for all a, b; its kernel is the set of elements sent to the identity of H, its image the set of values"}
+      - {id: grp.homs.hom-preserves-structure, kind: theorem, gist: "a homomorphism sends e to e, a^-1 to f(a)^-1 and a^k to f(a)^k for every integer k, so the product rule alone is what has to be checked"}
+      - {id: grp.homs.kinds-of-homomorphism, kind: definition, gist: "monomorphism (embedding), epimorphism, isomorphism, endomorphism, automorphism; the trivial homomorphism, the identity map, inclusions; a composite of homomorphisms is a homomorphism"}
+      - {id: grp.homs.kernel-image-subgroups, kind: theorem, gist: "ker f is a subgroup of G, and f(K) is a subgroup of H for every subgroup K of G; in particular im f is a subgroup"}
+      - {id: grp.homs.fibres-of-homomorphism, kind: theorem, gist: "f(a) = f(b) iff a^-1 b lies in ker f; every non-empty fibre is a left coset, and equally a right coset, of the kernel"}
+      - {id: grp.homs.injective-iff-trivial-kernel, kind: theorem, gist: "f is injective iff ker f is the trivial subgroup"}
+      - {id: grp.homs.order-of-image-element, kind: theorem, gist: "if a has finite order then the order of f(a) divides the order of a, with equality when f is injective"}
+    proofs_wanted:
+      - "grp.homs.hom-preserves-structure: f(e) = e by evaluating f(ee) and cancelling; inverses by uniqueness of inverses; powers by induction and then negative exponents. One idea; say so."
+      - "grp.homs.injective-iff-trivial-kernel: two routes, directly from f(a) = f(b) iff f(a^-1 b) = e, and as the case 'every fibre has one element' of grp.homs.fibres-of-homomorphism. Say plainly that these are one idea in two packagings."
+    false_statements:
+      - {id: grp.homs.false-monoid-map-preserves-identity, gist: "a product-preserving map between monoids preserves the identity; witness the constant map 0 on the monoid ({0, 1}, times): the cancellation step of the group proof is not available"}
+      - {id: grp.homs.false-identity-and-inverses-suffice, gist: "a map that sends e to e and inverses to inverses is a homomorphism; witness x -> x^3 on (R, +), where f(1 + 1) = 8 but f(1) + f(1) = 2"}
+      - {id: grp.homs.false-hom-preserves-order, gist: "a homomorphism preserves the order of each element; witness reduction Z/4 -> Z/2, where 1 has order 4 and its image order 2; only divisibility survives"}
+      - {id: grp.homs.false-injective-endo-onto, gist: "an injective endomorphism is surjective; witness x -> 2x on Z; true for finite groups by counting"}
+    opening_cases:
+      - "case A: reduction modulo 6 from (Z, +) to (Z/6, +): sums go to sums, the elements sent to 0 are the multiples of 6, and the integers with a given residue form one coset of 6Z"
+      - "case B: the determinant from GL_2(R) to the non-zero reals under multiplication: det(AB) = det(A)det(B), the matrices sent to 1 form SL_2(R), and the matrices of a given determinant d form one coset of SL_2(R)"
+    techniques: [tech.evaluate-a-product-two-ways, tech.fibres-are-cosets, tech.turn-coset-equality-into-membership, tech.compare-sizes-to-force-equality, tech.drop-a-hypothesis, tech.search-the-small-groups-first]
+    must_cover: [2, 4, 5, 7, 16, 18, 20, 49, 72]
+    assumes: [grp.foundations.group, grp.foundations.subgroup, grp.foundations.order-of-element, grp.cosets.coset, grp.zoo.z, grp.zoo.cn, grp.zoo.s3]
+    notes: "Normality of the kernel is kept for lesson 4, which owns the anchor; here the kernel is shown to be a subgroup and the fibres to be cosets. Give a short worked example setting group homomorphisms beside linear maps of vector spaces and homomorphisms of rings and fields (each preserves every operation the structure has), and a remark on notation: some authors write maps on the right and exponents for images; this library writes f(a) and composes right to left. Standard exercises: which of a list of maps are homomorphisms (squaring, inversion, x -> gx, x -> gxg^-1, absolute value, exp, det, trace), composites, the image of an abelian or cyclic group."
+
+  - n: 2
+    slug: isomorphisms
+    id: lesson.grp.homs.isomorphisms
+    title: "Isomorphisms and what they preserve"
+    hard: false
+    statements:
+      - {id: grp.homs.isomorphic-groups, kind: definition, gist: "G and H are isomorphic when a bijective homomorphism between them exists; an isomorphism class; what 'unique up to isomorphism' and 'the cyclic group of order n' mean"}
+      - {id: grp.homs.inverse-of-isomorphism, kind: theorem, gist: "the inverse map of a bijective homomorphism is a homomorphism; an injective homomorphism is an isomorphism from G onto its image"}
+      - {id: grp.homs.isomorphism-equivalence, kind: theorem, gist: "on any set of groups, being isomorphic is reflexive, symmetric and transitive"}
+      - {id: grp.homs.isomorphism-invariants, kind: theorem, gist: "an isomorphism preserves the order of every element, hence the number of elements of each order; it preserves being abelian or cyclic, carries the centre onto the centre and subgroups to subgroups of the same order and index"}
+      - {id: grp.homs.d3-is-s3, kind: theorem, gist: "D_3, the symmetry group of a triangle, is isomorphic to S_3 by its action on the three vertices; for n >= 4 the same map from D_n to S_n is injective and not surjective"}
+      - {id: grp.homs.circle-models, kind: theorem, gist: "the complex numbers of modulus 1 under multiplication, the rotation matrices SO_2(R) and the quotient R/Z are isomorphic, by explicit maps"}
+    proofs_wanted:
+      - "grp.homs.d3-is-s3: two proofs, by writing the map on a rotation and a reflection and checking the multiplication table of six elements, and by letting D_3 act on the vertices, showing that only the identity fixes all three, and comparing orders 6 = 3!."
+      - "grp.homs.isomorphism-invariants (orders of elements): two routes, from grp.homs.order-of-image-element applied to f and to its inverse, and directly from f(a)^k = e iff a^k = e. One idea; say so."
+    false_statements:
+      - {id: grp.homs.false-same-order-isomorphic, gist: "two groups of the same order are isomorphic; witness C_4 and V_4, told apart by the number of elements of order 2"}
+      - {id: grp.homs.false-dn-is-sn, gist: "D_n is isomorphic to S_n for every n >= 3; witness n = 4, orders 8 and 24"}
+      - {id: grp.homs.false-hom-carries-centre, gist: "a homomorphism sends the centre into the centre; witness the inclusion of the subgroup generated by (1 2) into S_3; and a surjection need not reach the whole centre: witness the sign from S_3 to C_2"}
+      - {id: grp.homs.false-same-order-profile-isomorphic, gist: "two finite groups with the same number of elements of each order are isomorphic; witness C_3 x C_3 x C_3 and the upper unitriangular 3 x 3 matrices over F_3, each with 26 elements of order 3 (assert by script; ask whether order 27 is the least)"}
+      - {id: grp.homs.false-bijection-is-isomorphism, gist: "a bijection between isomorphic groups that sends e to e is an isomorphism; witness a transposition of two non-identity elements of C_4 that moves the element of order 2"}
+    opening_cases:
+      - "case A: the six symmetries of an equilateral triangle against the six permutations of its vertices: write both tables and see that relabelling turns one into the other"
+      - "case B: (Z/4, +) against the units {1, 2, 4, 3} of Z/5 under multiplication, matched by k -> 2^k: addition of exponents becomes multiplication of powers"
+    techniques: [tech.transport-structure-along-an-isomorphism, tech.distinguish-by-an-invariant, tech.identify-by-a-faithful-action-and-order, tech.compare-sizes-to-force-equality, tech.count-elements-by-order, tech.realise-inside-a-concrete-group]
+    must_cover: [12, 14, 36, 37, 44, 58, 63, 65, 75]
+    assumes: [grp.foundations.order-of-element, grp.foundations.cyclic-group, grp.cosets.centre, grp.cosets.quotient-group, grp.order.equivalence-and-partition, grp.zoo.s3, grp.zoo.dn, grp.zoo.v4, grp.zoo.q8, grp.zoo.circle, grp.zoo.heisenberg-p]
+    notes: "Say why the groups isomorphic to a given group do not form a set, so that isomorphism is an equivalence relation on any set of groups and a name such as 'the quaternion group' denotes any member of a class. Include a worked example of a list of conditions that fixes a group up to isomorphism (for instance: order 8, generated by a and b with a^4 = e, b^2 = a^2, bab^-1 = a^-1). For R/Z the map t + Z -> exp(2 pi i t) is checked by hand here; lesson 5 obtains it again without that check."
+
+  - n: 3
+    slug: maps-from-cyclic
+    id: lesson.grp.homs.maps-from-cyclic
+    title: "Homomorphisms out of cyclic groups; maps given on generators"
+    hard: false
+    statements:
+      - {id: grp.homs.determined-on-generators, kind: theorem, gist: "two homomorphisms that agree on a generating set are equal; the set where two homomorphisms agree is a subgroup"}
+      - {id: grp.homs.homs-from-cyclic, kind: theorem, gist: "for a of infinite order and any h in G there is exactly one homomorphism from <a> to G with a -> h; for a of order n there is one iff h^n = e, that is iff the order of h divides n; it is a^k -> h^k"}
+      - {id: grp.homs.counting-homs-from-cyclic, kind: theorem, gist: "the homomorphisms from C_n to G correspond to the solutions of x^n = e in G, and the injective ones to the elements of order exactly n; from Z to G they correspond to all elements of G"}
+      - {id: grp.homs.homs-between-cyclic, kind: theorem, gist: "there are gcd(m, n) homomorphisms from C_m to C_n; the endomorphisms of C_n are the n power maps x -> x^k, and composing them multiplies the exponents modulo n"}
+    proofs_wanted:
+      - "grp.homs.homs-from-cyclic (existence for finite order): two proofs. Here: a^k = a^l iff n divides k - l, so h^k = h^l and the rule a^k -> h^k does not depend on the exponent chosen. In lesson 5, as a second proof unit of this statement: k -> h^k is a homomorphism from Z whose kernel contains nZ, so it factors through Z/nZ. Compare what each has to check."
+    false_statements:
+      - {id: grp.homs.false-generator-image-arbitrary, gist: "any choice of image for a generator gives a homomorphism; witness C_3 = <a> to C_4 = <c> with a -> c: e = a^3 would have to go to c^3"}
+      - {id: grp.homs.false-two-generators-free-choice, gist: "sending the two generators of V_4 to any two elements of order dividing 4 gives a homomorphism; witness a -> i, b -> j into Q_8: the images do not square to the identity; in fact V_4 has only 4 homomorphisms into Q_8 and none is injective"}
+      - {id: grp.homs.false-hom-extends-from-subgroup, gist: "a homomorphism defined on a subgroup extends to the group; witness 2Z -> Z, 2k -> k: an extension F would need 2F(1) = 1"}
+      - {id: grp.homs.false-hom-count-symmetric, gist: "G has as many homomorphisms into H as H has into G; witness C_2 and S_3: four one way (the solutions of x^2 = e), two the other; true between cyclic groups"}
+    opening_cases:
+      - "case A: homomorphisms from Z to S_3: each of the six elements may be the image of 1, and that choice fixes the map"
+      - "case B: homomorphisms from C_4 = <a> to S_3: the image h of a must satisfy h^4 = e, which allows e and the three transpositions and forbids the 3-cycles"
+    techniques: [tech.pin-down-a-map-by-generator-images, tech.check-well-definedness, tech.check-on-generators, tech.count-elements-by-order, tech.take-least-exponent-and-divide, tech.realise-inside-a-concrete-group, tech.tabulate-and-guess]
+    must_cover: [27, 35, 39, 48, 71, 73]
+    assumes: [grp.foundations.cyclic-group, grp.foundations.order-of-element, grp.foundations.order-of-power, grp.foundations.generated-subgroup, grp.foundations.subgroups-of-cyclic, grp.order.well-defined-map, grp.zoo.q8, grp.zoo.v4, grp.zoo.s3]
+    notes: "Work the homomorphisms from C_4 and from V_4 into Q_8 in full, with Q_8 modelled as eight 2 x 2 complex matrices so that every product can be computed and scripted; conclude that Q_8 has no subgroup isomorphic to V_4. Write a remark on why the rule a^k -> h^k needs a check at all (one element, many exponents). The count of endomorphisms of C_n prepares lesson 10. The general criterion for maps on generators with relations belongs to grp.free.von-dyck: link, do not prove."
+
+  - n: 4
+    slug: kernels-and-projections
+    id: lesson.grp.homs.kernels-and-projections
+    title: "Kernels are the normal subgroups; images and preimages of subgroups"
+    hard: false
+    statements:
+      - {id: grp.homs.canonical-projection, kind: theorem, gist: "for N normal in G the map a -> aN is a surjective homomorphism from G onto G/N whose kernel is N"}
+      - {id: grp.homs.kernel-normal, kind: theorem, gist: "the kernel of a homomorphism is a normal subgroup, and every normal subgroup is the kernel of a homomorphism: normal subgroups and kernels are the same thing"}
+      - {id: grp.homs.image-and-preimage, kind: definition, gist: "the image f(S) of a subset S of G and the preimage of a subset T of H, as two maps between the families of subsets"}
+      - {id: grp.homs.image-preimage-set-rules, kind: theorem, gist: "preimages commute with unions, intersections and complements; images commute with unions, and f(A cap B) is contained in f(A) cap f(B), with equality when A or B is a union of fibres"}
+      - {id: grp.homs.preimage-of-subgroup, kind: theorem, gist: "the preimage of a subgroup of H is a subgroup of G containing ker f, a union of cosets of ker f; the preimage of a normal subgroup is normal"}
+      - {id: grp.homs.image-of-normal-subgroup, kind: theorem, gist: "if N is normal in G then f(N) is normal in im f, and so normal in H when f is surjective"}
+      - {id: grp.homs.image-preimage-formulas, kind: theorem, gist: "the preimage of f(K) is K ker f, and the image of the preimage of L is L cap im f; so K is a preimage iff K contains ker f"}
+    proofs_wanted:
+      - "grp.homs.kernel-normal (a kernel is normal): two proofs, by computing f(g k g^-1), and from grp.homs.fibres-of-homomorphism: the fibre over f(a) is both a(ker f) and (ker f)a."
+      - "grp.homs.preimage-of-subgroup (normal case): two proofs, by conjugating an element of the preimage, and by seeing the preimage of M as the kernel of G -> H -> H/M."
+      - "grp.homs.image-preimage-formulas: one idea (f(x) = f(k) iff x lies in k ker f); say so."
+    false_statements:
+      - {id: grp.homs.false-image-of-normal-is-normal, gist: "the image of a normal subgroup is normal in the codomain; witness the inclusion of H = <(1 2)> into S_3: H is normal in H, its image is not normal in S_3"}
+      - {id: grp.homs.false-image-of-intersection, gist: "f(A cap B) = f(A) cap f(B) for subgroups A, B; witness V_4 = {e, a, b, ab} onto C_2 with kernel <ab>: <a> and <b> meet trivially and both map onto C_2"}
+      - {id: grp.homs.false-preimage-of-image, gist: "the preimage of f(K) is K; same witness: the preimage of f(<a>) is all of V_4"}
+      - {id: grp.homs.false-union-of-cosets-is-subgroup, gist: "a union of cosets of a normal subgroup that contains the subgroup itself is a subgroup; witness 4Z together with 1 + 4Z in Z; it is a subgroup exactly when the cosets form a subgroup of the quotient"}
+    opening_cases:
+      - "case A: N = 6Z in Z: a -> a + 6Z has kernel exactly 6Z, and the subgroup {0, 2, 4} of Z/6 pulls back to 2Z, the union of three cosets of 6Z"
+      - "case B: N = {e, r^2} in D_4: g -> gN has kernel exactly N, and the subgroup of order 2 of D_4/N generated by rN pulls back to the rotation subgroup <r>, the union of two cosets of N"
+    techniques: [tech.show-normal-as-a-kernel, tech.turn-coset-equality-into-membership, tech.fibres-are-cosets, tech.multiply-by-a-normal-subgroup, tech.lift-from-a-quotient, tech.dualise-the-statement, tech.drop-a-hypothesis, tech.ask-for-the-converse]
+    must_cover: [6, 9, 11, 24, 30, 32, 38, 50, 51, 52, 55, 68]
+    assumes: [grp.cosets.normal-subgroup, grp.cosets.quotient-group, grp.cosets.coset, grp.cosets.product-is-subgroup, grp.cosets.index-two-normal, grp.zoo.d4, grp.zoo.v4, grp.zoo.s3]
+    notes: "Recall the definition of a normal subgroup by aN = Na in one line and cite grp.cosets.normal-subgroup; do not re-prove the quotient construction. The image and preimage rules of this lesson are the engine of lessons 6 and 7, so state them for an arbitrary homomorphism and then read them for the projection. Exercises should ask for the preimages of all subgroups under several concrete maps (sign on S_4, projection of D_4 or Q_8 by the centre, reduction Z -> Z/12)."
+
+  - n: 5
+    slug: first-isomorphism
+    id: lesson.grp.homs.first-isomorphism
+    title: "The universal property of the quotient and the first isomorphism theorem"
+    hard: true
+    statements:
+      - {id: grp.homs.quotient-universal-property, kind: theorem, gist: "for N normal in G and f a homomorphism from G to H: there is a homomorphism g from G/N to H with g(aN) = f(a) iff N lies in ker f; g is then unique, has the same image as f, and its kernel is (ker f)/N"}
+      - {id: grp.homs.first-isomorphism, kind: theorem, gist: "for a homomorphism f from G to H the rule a ker f -> f(a) is an isomorphism from G/ker f onto im f; every homomorphic image of G is isomorphic to a quotient of G"}
+      - {id: grp.homs.order-of-image, kind: theorem, gist: "for finite G, |G| = |ker f| |im f|; |im f| divides |G| and also |H| when H is finite, so a homomorphism between finite groups of coprime orders is trivial"}
+      - {id: grp.homs.quotient-of-product, kind: theorem, gist: "if N_1 is normal in H_1 and N_2 in H_2 then N_1 x N_2 is normal in H_1 x H_2 and the quotient is isomorphic to H_1/N_1 x H_2/N_2"}
+    proofs_wanted:
+      - "grp.homs.first-isomorphism: two proofs. By hand: define the map on cosets of K = ker f, and check that it is well defined, a homomorphism, injective and onto im f, each from f(a) = f(b) iff aK = bK. From grp.homs.quotient-universal-property with N = ker f: the induced map has kernel K/K. Compare: the first shows every check is the same equivalence read in a different direction; the second generalises to rings and modules unchanged."
+      - "grp.homs.quotient-universal-property: one idea (constant on cosets iff N is inside the kernel); give uniqueness from surjectivity of the projection."
+      - "grp.homs.homs-from-cyclic: write here the second proof promised in lesson 3, factoring k -> h^k through Z/nZ."
+      - "grp.foundations.cyclic-classification: a cross-cluster proof from k -> a^k and the subgroups of Z; list it in proposals.yaml under cross_cluster_proofs."
+    false_statements:
+      - {id: grp.homs.false-any-rule-on-cosets, gist: "a homomorphism f on G gives a map aN -> f(a) on G/N for any normal N; witness x + 6Z -> x + 4Z from Z/6 to Z/4: 0 and 6 name one coset and have different images, since 6Z is not inside 4Z"}
+      - {id: grp.homs.false-quotient-embeds, gist: "G/N is isomorphic to a subgroup of G; witness Q_8 modulo its centre, a copy of V_4, while Q_8 has only one element of order 2; also Z/2Z and Z"}
+      - {id: grp.homs.false-kernel-times-image, gist: "G is isomorphic to ker f x im f; witness squaring on C_4: kernel and image both of order 2, and C_2 x C_2 is not C_4"}
+      - {id: grp.homs.false-iso-subgroups-iso-quotients, gist: "isomorphic normal subgroups have isomorphic quotients; witness 2Z and 3Z in Z; finite witness <a^2> and <b> in C_4 x C_2 = <a> x <b>, with quotients V_4 and C_4"}
+      - {id: grp.homs.false-iso-quotients-iso-kernels, gist: "if G/M and G/N are isomorphic then so are M and N; witness <a> and <a^2, b> in C_4 x C_2, both of index 2"}
+    opening_cases:
+      - "case A: the determinant on GL_2(R): the cosets of SL_2(R) are the sets of matrices of one determinant, and multiplying two cosets multiplies the determinants, so the quotient is a copy of the non-zero reals"
+      - "case B: t -> exp(2 pi i t) from (R, +) onto the unit circle: the cosets of Z are the sets of reals with one fractional part, adding cosets multiplies the points of the circle"
+    techniques: [tech.factor-through-the-quotient, tech.identify-a-quotient-by-a-surjection, tech.check-well-definedness, tech.fibres-are-cosets, tech.turn-coset-equality-into-membership, tech.map-into-a-product-by-components, tech.squeeze-by-coprime-divisibility, tech.ask-what-the-proof-used]
+    must_cover: [23, 36, 41, 45, 76]
+    assumes: [grp.cosets.quotient-group, grp.cosets.normal-subgroup, grp.cosets.lagrange, grp.cosets.index, grp.order.well-defined-map, grp.foundations.subgroups-of-cyclic, grp.products.direct-product, grp.permutations.sign, grp.zoo.circle, grp.zoo.q8]
+    notes: "Hard because every later lesson rests on it and because well-definedness is where errors hide: the attacker should re-derive each check. Work a table of quotients identified by a surjection: GL_n(R)/SL_n(R), R/Z, the non-zero complex numbers modulo the circle, Z/nZ, S_n/A_n. The direct product and the sign are forward references used only as concrete objects; define the product in one line. Exercises should include maps that are not well defined, to be detected."
+
+  - n: 6
+    slug: second-isomorphism
+    id: lesson.grp.homs.second-isomorphism
+    title: "The second isomorphism theorem: the diamond"
+    hard: false
+    statements:
+      - {id: grp.homs.second-isomorphism, kind: theorem, gist: "for a subgroup H and a normal subgroup N of G (it is enough that H normalises N): HN is a subgroup, N is normal in HN, H cap N is normal in H, and h(H cap N) -> hN is an isomorphism from H/(H cap N) onto HN/N"}
+      - {id: grp.homs.restriction-of-projection, kind: theorem, gist: "the restriction to H of the projection G -> G/N has kernel H cap N and image HN/N; the subgroup of G lying over that image is HN"}
+      - {id: grp.homs.complement-copies-quotient, kind: theorem, gist: "if H cap N is trivial then HN/N is isomorphic to H; if moreover HN = G then G/N is isomorphic to H"}
+      - {id: grp.homs.diamond-indices, kind: theorem, gist: "the cosets of N that meet H correspond to the cosets of H cap N in H, for any two subgroups; so [HN : N] = [H : H cap N] when HN is a subgroup, and the product formula follows"}
+    proofs_wanted:
+      - "grp.homs.second-isomorphism: two proofs. Restrict the projection to H, read off kernel and image, and apply grp.homs.first-isomorphism: no well-definedness check is needed. Or define h(H cap N) -> hN on cosets and check by hand that it is well defined, a homomorphism and bijective. Compare what each must verify."
+      - "grp.cosets.product-formula: a cross-cluster proof from grp.homs.diamond-indices; list it in proposals.yaml."
+    false_statements:
+      - {id: grp.homs.false-product-of-subgroups-is-subgroup, gist: "HK is a subgroup for any subgroups H and K, so the theorem needs no normality; witness <(1 2)> and <(1 3)> in S_3, whose product has 4 elements"}
+      - {id: grp.homs.false-hn-over-n-is-h, gist: "HN/N is isomorphic to H; witness H = G = C_4 and N of order 2: the intersection is not trivial"}
+      - {id: grp.homs.false-diamond-other-side, gist: "HN/H is isomorphic to N/(H cap N) as well; witness H = <(1 2)>, N = A_3 in S_3: H is not normal in HN, so HN/H is not a group, although the two indices are both 3"}
+    opening_cases:
+      - "case A: in S_4 take H = the copy of S_3 fixing the point 4 and N = V_4: they meet trivially, HN is all of S_4, and S_4/V_4 is a copy of S_3"
+      - "case B: in Z take H = 4Z and N = 6Z: H + N = 2Z, H cap N = 12Z, and 2Z/6Z and 4Z/12Z are both cyclic of order 3"
+    techniques: [tech.slide-across-the-diamond, tech.multiply-by-a-normal-subgroup, tech.identify-a-quotient-by-a-surjection, tech.squeeze-by-coprime-divisibility, tech.check-well-definedness, tech.drop-a-hypothesis]
+    must_cover: [28, 31, 43]
+    assumes: [grp.cosets.product-is-subgroup, grp.cosets.product-formula, grp.cosets.normaliser, grp.cosets.permutable-subgroups, grp.cosets.lagrange, grp.zoo.s4, grp.zoo.s3, grp.zoo.v4]
+    notes: "Draw the diamond (G above HN, then H and N, then H cap N) and say which pair of opposite sides the theorem matches. Standard exercises: a subgroup whose order is coprime to [G : N] lies in N; a subgroup whose index is coprime to |N| contains N; a normal subgroup of index p and a subgroup not inside it; S_4/V_4; orders of HN/N in dihedral and symmetric groups. Lesson 12 uses this theorem for classes closed under extensions; lesson 8 uses the form in which H only normalises N."
+
+  - n: 7
+    slug: correspondence
+    id: lesson.grp.homs.correspondence
+    title: "The correspondence theorem and the third isomorphism theorem"
+    hard: true
+    statements:
+      - {id: grp.homs.subgroups-above, kind: definition, gist: "for N normal in G, the set of subgroups of G that contain N, ordered by inclusion: an interval of the subgroup lattice of G, closed under intersections and joins"}
+      - {id: grp.homs.order-iso-preserves-bounds, kind: theorem, gist: "an order isomorphism between complete lattices carries the meet and the join of any family to the meet and the join of the images"}
+      - {id: grp.homs.correspondence, kind: theorem, gist: "for N normal in G, H -> H/N is a bijection from the subgroups of G containing N to the subgroups of G/N, with inverse the preimage under the projection; it preserves inclusion, strict inclusion, intersections, joins, indices and normality"}
+      - {id: grp.homs.correspondence-for-surjections, kind: theorem, gist: "for a surjective homomorphism f from G onto H, image and preimage are inverse bijections between the subgroups of G containing ker f and the subgroups of H"}
+      - {id: grp.homs.third-isomorphism, kind: theorem, gist: "for N inside M, both normal in G: M/N is normal in G/N and (G/N)/(M/N) is isomorphic to G/M; more generally for N inside K inside L with N normal in G and K normal in L, L/K is isomorphic to (L/N)/(K/N), and [L : K] = [L/N : K/N]"}
+    proofs_wanted:
+      - "grp.homs.correspondence (the bijection): two proofs. From grp.homs.image-preimage-formulas of lesson 4: the two composites are the identity on the subgroups in question. Directly: a subgroup of G/N is a set of cosets, their union is a subgroup containing N, and it is the only one with that set of cosets."
+      - "grp.homs.third-isomorphism: two proofs. Get aN -> aM from grp.homs.quotient-universal-property, find its kernel M/N, apply the first isomorphism theorem. Or compose the two projections G -> G/N -> (G/N)/(M/N), find the kernel M, apply the first isomorphism theorem. The isomorphisms obtained are inverse to each other; say which checks each proof avoids."
+      - "grp.homs.order-iso-preserves-bounds: one idea (an order isomorphism and its inverse both preserve upper and lower bounds). It is a fact of grp.order; list the cross-link in proposals.yaml."
+    false_statements:
+      - {id: grp.homs.false-correspondence-all-subgroups, gist: "H -> HN/N is injective on all subgroups of G; witness D_4 with N = <r^2>: <s> and <s r^2> have the same image"}
+      - {id: grp.homs.false-index-below-n, gist: "[G : H] = [G/N : HN/N] for every subgroup H; witness G = C_4, N of order 2, H trivial: 4 against 2; it holds when H contains N"}
+      - {id: grp.homs.false-normal-upstairs-from-relative, gist: "if K/N is normal in H/N for some subgroup H of G then K is normal in G; witness N trivial, K = A_3, H = S_3 inside S_4: only normality in H is returned"}
+    opening_cases:
+      - "case A: Z and N = 12Z: the subgroups containing 12Z are dZ for d dividing 12, and they match the six subgroups of Z/12 with the same inclusions; dividing Z/12 by its subgroup 4Z/12Z gives Z/4"
+      - "case B: D_4 and N = <r^2>: the subgroups containing N are N, <r>, the two four-groups and D_4, and they match the five subgroups of D_4/N, a copy of V_4; dividing D_4/N by <r>/N gives a group of order 2, as D_4/<r> is"
+    techniques: [tech.lift-from-a-quotient, tech.work-in-a-quotient, tech.factor-through-the-quotient, tech.identify-a-quotient-by-a-surjection, tech.induct-on-the-order, tech.transport-structure-along-an-isomorphism, tech.drop-a-hypothesis]
+    must_cover: [1, 10, 19, 21, 22, 33, 34, 40, 42, 54, 56]
+    assumes: [grp.cosets.quotient-group, grp.cosets.index-multiplicative, grp.cosets.normal-subgroup, grp.order.order-isomorphism, grp.order.lattice, grp.order.complete-lattice, grp.order.subgroup-lattice, grp.zoo.d4, grp.zoo.v4]
+    notes: "Hard: the correspondence theorem has many clauses and each needs its own short proof (bijection, order, strict order, meets and joins, index, normality, quotients); write them as numbered parts of one statement. Write a remark comparing the three isomorphism theorems with rules for fractions: which cancellations are theorems, under which hypotheses, and which fail (use the false statements here, those of lesson 5, and grp.homs.false-extension-determined-by-ends of lesson 12, cited by id). Write a worked example of induction on the order through a normal subgroup of prime order and a lift along the correspondence, for instance a finite abelian group has a subgroup of every order dividing its order, given an element of each prime order; that statement is grp.abelian.converse-of-lagrange, so list the proof as cross-cluster."
+
+  - n: 8
+    slug: butterfly
+    id: lesson.grp.homs.butterfly
+    title: "Zassenhaus's butterfly lemma"
+    hard: true
+    statements:
+      - {id: grp.homs.butterfly-normality, kind: theorem, gist: "for subgroups A, B of G with A* normal in A and B* normal in B: A cap B* and A* cap B are normal in A cap B, so their product D is a normal subgroup of A cap B; A*(A cap B*) and A*(A cap B) are subgroups and the first is normal in the second"}
+      - {id: grp.homs.butterfly, kind: theorem, gist: "in the same setting the quotients A*(A cap B)/A*(A cap B*) and B*(A cap B)/B*(A* cap B) are both isomorphic to (A cap B)/D, hence to each other"}
+    proofs_wanted:
+      - "grp.homs.butterfly: one idea, the diamond: apply grp.homs.second-isomorphism inside A*(A cap B) to H = A cap B and N = A*(A cap B*), computing HN = A*(A cap B) and H cap N = D with grp.cosets.dedekind-law; the other wing follows by exchanging A and B. A variant that writes the surjection a x -> xD from A*(A cap B) and checks it by hand is the same idea unpacked: if both are written, say that they are one idea."
+      - "grp.homs.butterfly-normality: each product is a subgroup because one factor normalises the other; give the warrant for every normality claim separately."
+    false_statements:
+      - {id: grp.homs.false-butterfly-without-normality, gist: "A*(A cap B) is a subgroup even if A* is not normal in A; witness G = A = S_3, A* = <(1 2)>, B = <(1 3)>, B* trivial: the product has 4 elements"}
+      - {id: grp.homs.false-intersection-distributes, gist: "A cap (BC) = (A cap B)(A cap C) for subgroups of a group; witness V_4 with A = <ab>, B = <a>, C = <b>: the left side is A, the right side trivial; the modular law needs B inside A"}
+      - {id: grp.homs.false-butterfly-denominator, gist: "the subgroup D = (A* cap B)(A cap B*) is A* cap B*; witness G = Z, A = 2Z, A* = 8Z, B = 3Z, B* = 12Z: D = 12Z and A* cap B* = 24Z"}
+    opening_cases:
+      - "case A: G = Z, A = 2Z, A* = 8Z, B = 3Z, B* = 12Z: the left wing is 2Z/4Z, the right wing 6Z/12Z, the body 6Z/12Z, all of order 2"
+      - "case B: G = S_4, A = the dihedral subgroup of order 8 generated by (1 2 3 4) and (1 3), A* = V_4, B = the copy of S_3 fixing 4, B* = A_3: the left wing is A/V_4, the right wing B/A_3, the body <(1 3)>, all of order 2"
+    techniques: [tech.slide-across-the-diamond, tech.apply-dedekind-modular-law, tech.multiply-by-a-normal-subgroup, tech.identify-a-quotient-by-a-surjection, tech.check-well-definedness, tech.look-at-the-smallest-case]
+    must_cover: []
+    assumes: [grp.cosets.dedekind-law, grp.cosets.product-is-subgroup, grp.cosets.permutable-subgroups, grp.cosets.normaliser, grp.cosets.normal-subgroup, grp.zoo.s4, grp.zoo.z]
+    notes: "No must-cover item names this lemma; it is an anchor and the scope requires it. Hard: six subgroups and several normality claims; draw the butterfly and label every edge, and have a script confirm both opening cases and each witness with sympy. Exercises: recover the second isomorphism theorem as a special case; work the lemma in D_6, A_4 and Z/n; find the choices that make a wing trivial. State, as a connection only, that the lemma gives equivalent refinements of two series (grp.series.schreier-refinement)."
+
+  - n: 9
+    slug: automorphisms
+    id: lesson.grp.homs.automorphisms
+    title: "Automorphisms, conjugation and the inner automorphism group"
+    hard: false
+    statements:
+      - {id: grp.homs.automorphism-group, kind: definition, gist: "the automorphisms of G form a group Aut(G) under composition, a subgroup of the symmetric group on the set G"}
+      - {id: grp.homs.conjugation-automorphism, kind: theorem, gist: "for each g the map x -> g x g^-1 is an automorphism of G, and g -> (conjugation by g) is a homomorphism from G to Aut(G)"}
+      - {id: grp.homs.inner-automorphisms, kind: theorem, gist: "the conjugations form a normal subgroup Inn(G) of Aut(G), and G/Z(G) is isomorphic to Inn(G); the quotient Aut(G)/Inn(G) is the outer automorphism group"}
+      - {id: grp.homs.inn-not-cyclic, kind: theorem, gist: "Inn(G) is never cyclic of order greater than 1; in particular it is trivial iff G is abelian"}
+      - {id: grp.homs.inversion-automorphism, kind: theorem, gist: "x -> x^-1 is an automorphism iff G is abelian; x -> x^2 is an endomorphism iff G is abelian"}
+      - {id: grp.homs.aut-of-v4, kind: theorem, gist: "every permutation of the three non-identity elements of V_4 is an automorphism, so Aut(V_4) is isomorphic to S_3"}
+      - {id: grp.homs.aut-of-s3, kind: theorem, gist: "every automorphism of S_3 is inner, so Aut(S_3) is isomorphic to S_3"}
+      - {id: grp.homs.fixed-point-free-automorphism, kind: theorem, gist: "if an automorphism f of a finite group G fixes only e then every element of G is a^-1 f(a) for exactly one a; if moreover f composed with f is the identity then f is inversion and G is abelian of odd order"}
+    proofs_wanted:
+      - "grp.homs.inner-automorphisms: the isomorphism by one idea (first isomorphism theorem for g -> conjugation by g, kernel Z(G)); normality from the identity f c_g f^-1 = c_f(g). Say it is one idea."
+      - "grp.homs.aut-of-v4: two proofs. By the table: the product of two distinct non-identity elements is the third, so any permutation of the three respects products. By linear algebra: V_4 is a plane over the field of two elements and its automorphisms are the invertible 2 x 2 matrices, counted by choosing a basis, 3 times 2."
+      - "grp.homs.aut-of-s3: two proofs. An automorphism permutes the three transpositions and is fixed by that permutation, so there are at most 6, and Inn(S_3) already has 6. Or: an automorphism is fixed by the images of (1 2) and (1 2 3), at most 3 times 2 choices."
+    false_statements:
+      - {id: grp.homs.false-every-automorphism-inner, gist: "every automorphism is a conjugation; witness inversion on C_3, where every conjugation is the identity"}
+      - {id: grp.homs.false-aut-of-abelian-is-abelian, gist: "the automorphism group of an abelian group is abelian; witness V_4"}
+      - {id: grp.homs.false-same-aut-same-group, gist: "groups with isomorphic automorphism groups are isomorphic; witness C_3, C_4 and C_6, each with automorphism group of order 2; also V_4 and S_3"}
+      - {id: grp.homs.false-automorphism-extends, gist: "an automorphism of a subgroup extends to an automorphism of the group; witness the four-group {e, r^2, s, s r^2} in D_4 and the automorphism exchanging r^2 and s: r^2 is central in D_4 and s is not"}
+      - {id: grp.homs.false-fixed-point-free-infinite, gist: "the conclusion of grp.homs.fixed-point-free-automorphism holds for infinite groups; witness negation on Z: a -> -2a is not onto"}
+    opening_cases:
+      - "case A: S_3: the six conjugations are six different automorphisms, each visible as a permutation of the three transpositions, and there are no others"
+      - "case B: V_4: every conjugation is the identity, yet the three non-identity elements can be permuted in all six ways by automorphisms"
+    techniques: [tech.act-on-normal-subgroup-by-automorphisms, tech.show-normal-as-a-kernel, tech.identify-a-quotient-by-a-surjection, tech.pin-down-a-map-by-generator-images, tech.rule-out-cyclic-central-quotient, tech.identify-by-a-faithful-action-and-order, tech.compare-sizes-to-force-equality, tech.do-linear-algebra-over-fp, tech.transport-structure-along-an-isomorphism, tech.test-against-infinite-groups]
+    must_cover: [4, 8, 15, 46, 47, 60, 74]
+    assumes: [grp.cosets.centre, grp.cosets.quotient-by-centre-cyclic, grp.cosets.normal-subgroup, grp.cosets.quotient-group, grp.foundations.exponent-two-abelian, grp.zoo.v4, grp.zoo.s3, grp.zoo.d4, grp.zoo.q8]
+    notes: "Both opening cases give a group of six automorphisms, for opposite reasons; the prompt should bring that out. Exercises should compute Aut of several small groups with scripts (C_n for small n as a preview of lesson 10, D_4, Q_8 at level 4), show that a group with trivial automorphism group has order at most 2 in the finite case, and that isomorphic groups have isomorphic automorphism groups. Automorphisms of S_n belong to grp.permutations.aut-of-sn: link only. If time is short, grp.homs.aut-of-s3 and grp.homs.inn-not-cyclic may become exercises with full solutions."
+
+  - n: 10
+    slug: aut-of-cyclic
+    id: lesson.grp.homs.aut-of-cyclic
+    title: "Automorphisms of cyclic groups and the structure of the units modulo n"
+    hard: true
+    statements:
+      - {id: grp.homs.aut-of-cyclic, kind: theorem, gist: "the automorphisms of C_n are the power maps x -> x^k with k coprime to n, and k -> (x -> x^k) is an isomorphism from the units of Z/n onto Aut(C_n); Aut(Z) has order 2"}
+      - {id: grp.homs.units-mod-n-decomposition, kind: theorem, gist: "if n is the product of pairwise coprime prime powers q_1, ..., q_r then the unit group of Z/n is isomorphic to the direct product of the unit groups of the Z/q_i"}
+      - {id: grp.homs.units-mod-p-cyclic, kind: theorem, gist: "the unit group of Z/p is cyclic of order p - 1 for every prime p"}
+      - {id: grp.homs.order-of-one-plus-p, kind: theorem, gist: "for an odd prime p and e >= 1 the class of 1 + p has order p^(e-1) in the units of Z/p^e; for e >= 3 the class of 5 has order 2^(e-2) in the units of Z/2^e"}
+      - {id: grp.homs.units-mod-odd-prime-power, kind: theorem, gist: "for an odd prime p the units of Z/p^e form a cyclic group, generated by the product of 1 + p with a suitable power of a lift of a generator modulo p"}
+      - {id: grp.homs.units-mod-power-of-two, kind: theorem, gist: "the units of Z/2 and Z/4 are cyclic; for e >= 3 the units of Z/2^e are the direct product of the subgroup of order 2 generated by -1 and the cyclic subgroup of order 2^(e-2) generated by 5, and are not cyclic"}
+      - {id: grp.homs.cyclic-unit-groups, kind: theorem, gist: "the units of Z/n are cyclic exactly when n is 1, 2, 4, a power of an odd prime, or twice a power of an odd prime"}
+    proofs_wanted:
+      - "grp.homs.aut-of-cyclic: two proofs. From grp.homs.homs-between-cyclic: among the n power maps the bijective ones are those with exponent coprime to n, and composition multiplies exponents. Or: an automorphism sends a fixed generator to a generator, each generator occurs exactly once, and this matches Aut(C_n) with the generators and so with the units."
+      - "grp.homs.units-mod-odd-prime-power: two proofs. Build a generator as a product of commuting elements of coprime orders p - 1 and p^(e-1). Or lift: one of g and g + p generates the units modulo p^2, and a generator modulo p^2 generates modulo every p^e, by induction on e."
+      - "grp.homs.units-mod-power-of-two (not cyclic): two proofs. Exhibit two different elements of order 2, which a cyclic group cannot have. Or show by induction that every odd x satisfies x^(2^(e-2)) = 1 modulo 2^e, so no element has order 2^(e-1)."
+      - "grp.homs.units-mod-p-cyclic: one proof here, from grp.foundations.cyclic-by-counting and the bound on the number of roots of x^d - 1 in the field Z/p; link to grp.abelian.finite-subgroup-of-field-cyclic."
+    false_statements:
+      - {id: grp.homs.false-aut-of-cyclic-is-cyclic, gist: "the automorphism group of a cyclic group is cyclic; witness C_8, whose automorphism group is a four-group since 3, 5 and 7 all square to 1 modulo 8"}
+      - {id: grp.homs.false-primitive-root-lifts, gist: "a generator of the units modulo p stays a generator modulo p^2; witness 7 modulo 5 and modulo 25: 7 has order 4 in both, but the units modulo 25 have order 20"}
+      - {id: grp.homs.false-units-of-product-cyclic, gist: "if the units modulo m and modulo n are cyclic and gcd(m, n) = 1 then so are the units modulo mn; witness 3 and 5: the units modulo 15 are C_2 x C_4"}
+      - {id: grp.homs.false-two-plus-one-pattern, gist: "the class of 1 + 2 has order 2^(e-1) modulo 2^e, as 1 + p does for odd p; witness e = 3: 3 squared is 1 modulo 8; the binomial argument loses a factor at p = 2"}
+    opening_cases:
+      - "case A: C_5, written as Z/5: the automorphisms are multiplication by 1, 2, 3, 4, and they are the powers of doubling (2, 4, 3, 1), a cyclic group of order 4"
+      - "case B: C_8, written as Z/8: the automorphisms are multiplication by 1, 3, 5, 7, and each of 3, 5, 7 composed with itself is the identity, a four-group"
+    techniques: [tech.pin-down-a-map-by-generator-images, tech.expand-one-plus-nilpotent-binomially, tech.count-elements-by-order, tech.compute-order-as-lcm, tech.map-into-a-product-by-components, tech.take-least-exponent-and-divide, tech.bezout-on-exponents, tech.tabulate-and-guess, tech.strengthen-the-statement-to-induct]
+    must_cover: [17, 25, 26, 29]
+    assumes: [grp.foundations.cyclic-by-counting, grp.foundations.commuting-coprime-orders, grp.foundations.order-of-power, grp.foundations.subgroups-of-cyclic, grp.foundations.totient-sum, grp.cosets.lagrange, grp.products.direct-product, grp.products.crt, grp.zoo.units-mod-n, grp.abelian.finite-subgroup-of-field-cyclic]
+    notes: "Hard: the prime-power arguments turn on exact powers of p in binomial coefficients, and p = 2 behaves differently. The structure of the unit groups is also the subject of grp.zoo.units-mod-n: own the statements here under grp.homs ids, and record the overlap and a cross-link in proposals.yaml. Do not assert the cyclic criterion from memory: a script must compute, for every n up to a few hundred, whether the units are cyclic, and compare with the stated list; likewise the orders of 1 + p, of 5 and of the constructed generators. The decomposition uses the Chinese remainder theorem for rings, a forward reference to grp.products.crt: prove the map on units directly."
+
+  - n: 11
+    slug: characteristic-subgroups
+    id: lesson.grp.homs.characteristic-subgroups
+    title: "Characteristic and fully invariant subgroups; the N/C theorem"
+    hard: false
+    statements:
+      - {id: grp.homs.characteristic-subgroup, kind: definition, gist: "a subgroup H of G is invariant under an automorphism f when f(H) lies in H, and characteristic when this holds for every automorphism; equivalently f(H) = H for every automorphism; equivalently every automorphism of G restricts to an automorphism of H"}
+      - {id: grp.homs.characteristic-implies-normal, kind: theorem, gist: "a characteristic subgroup is normal, because conjugations are automorphisms"}
+      - {id: grp.homs.characteristic-transitive, kind: theorem, gist: "if K is characteristic in H and H is characteristic in G then K is characteristic in G"}
+      - {id: grp.homs.characteristic-in-normal, kind: theorem, gist: "if K is characteristic in H and H is normal in G then K is normal in G"}
+      - {id: grp.homs.centre-characteristic, kind: theorem, gist: "the centre of a group is characteristic; so is any subgroup that is the only one of its order, and the set of solutions of x^m = e when that set is a subgroup"}
+      - {id: grp.homs.normal-hall-characteristic, kind: theorem, gist: "a normal subgroup H of a finite group whose order is coprime to its index consists of all the elements whose order divides |H|; it is the only subgroup of its order and is characteristic"}
+      - {id: grp.homs.fully-invariant-subgroup, kind: definition, gist: "a subgroup carried into itself by every endomorphism; fully invariant implies characteristic implies normal; the subgroup generated by all n-th powers is fully invariant"}
+      - {id: grp.homs.n-over-c, kind: theorem, gist: "for a subgroup H of G, conjugation gives a homomorphism from N_G(H) to Aut(H) with kernel C_G(H); so C_G(H) is normal in N_G(H) and the quotient is isomorphic to a subgroup of Aut(H)"}
+    proofs_wanted:
+      - "grp.homs.normal-hall-characteristic: two proofs. On elements: if g^|H| = e then gH has order dividing both |H| and [G : H] in G/H, so g lies in H. On subgroups: for a subgroup K with |K| dividing |H|, grp.homs.second-isomorphism makes |KH/H| divide both numbers, so K lies in H. Say how close the two are: the same squeeze, applied to an element or to a subgroup."
+      - "grp.homs.characteristic-subgroup (equivalence of the forms): from f(H) inside H for all f, apply it to the inverse of f."
+      - "grp.homs.n-over-c: one idea, grp.homs.first-isomorphism for the conjugation map; say so."
+    false_statements:
+      - {id: grp.homs.false-normal-is-characteristic, gist: "a normal subgroup is characteristic; witness a subgroup of order 2 of V_4, moved by the automorphism exchanging two non-identity elements; compare C_4, where the subgroup of order 2 is characteristic"}
+      - {id: grp.homs.false-normal-in-characteristic, gist: "if K is normal in H and H is characteristic in G then K is normal in G; witness a subgroup of order 2 inside V_4 inside A_4"}
+      - {id: grp.homs.false-invariant-means-fixed, gist: "if f(H) lies in H for one automorphism f then f(H) = H; witness doubling on Q and H = Z; true for finite H"}
+      - {id: grp.homs.false-characteristic-is-fully-invariant, gist: "a characteristic subgroup is fully invariant; witness the centre of C_2 x S_3 and the endomorphism that projects onto C_2 and then sends its generator to (1 2) in S_3"}
+      - {id: grp.homs.false-coprime-without-normal, gist: "a subgroup whose order is coprime to its index is characteristic; witness <(1 2)> in S_3, which is not even normal"}
+      - {id: grp.homs.false-n-over-c-is-aut, gist: "N_G(H)/C_G(H) is isomorphic to the whole of Aut(H); witness G = H = V_4: the quotient is trivial and Aut(H) has order 6"}
+    opening_cases:
+      - "case A: the rotation subgroup <r> of D_4: it is the only cyclic subgroup of order 4, so every automorphism of D_4 must carry it to itself"
+      - "case B: A_3 in S_3: it is the set of elements whose cube is the identity, a description that every automorphism of S_3 respects"
+    techniques:
+      - tech.show-normal-by-uniqueness
+      - tech.pass-through-a-characteristic-subgroup
+      - tech.transport-structure-along-an-isomorphism
+      - tech.act-on-normal-subgroup-by-automorphisms
+      - tech.squeeze-by-coprime-divisibility
+      - tech.use-the-smallest-prime-divisor
+      - tech.work-in-a-quotient
+      - tech.test-against-infinite-groups
+      - {id: tech.describe-by-an-invariant-property, proposed: true, move: "Show that a subgroup is characteristic by describing it as the set of all elements with a property that every automorphism preserves (central, of order dividing m, an n-th power), or as generated by such a set.", near: [tech.show-normal-by-uniqueness, tech.pass-through-a-characteristic-subgroup]}
+    must_cover: [13, 53, 57, 64, 66, 67, 69, 70]
+    assumes: [grp.cosets.normal-subgroup, grp.cosets.centre, grp.cosets.centraliser, grp.cosets.normaliser, grp.cosets.lagrange, grp.cosets.quotient-group, grp.zoo.v4, grp.zoo.d4, grp.zoo.a4, grp.zoo.s3]
+    notes: "Contrast the three notions on small groups, by script where possible: for every subgroup of V_4, C_4, S_3, D_4, Q_8 and A_4 say whether it is normal, characteristic, fully invariant. Uses of the N/C theorem to set as exercises: a normal subgroup of order 2 is central; a normal subgroup of prime order p in a finite group whose order has no prime factor below p is central; N/C for the subgroups of D_4 and S_4. Record the proposed technique in proposals.yaml with instances. Other clusters and the registry cite the anchor grp.homs.characteristic-subgroup for the fact that a characteristic subgroup of a normal subgroup is normal, so the anchor unit must point to grp.homs.characteristic-in-normal. If time is short, grp.homs.centre-characteristic and the fully invariant material may shrink to worked examples and exercises."
+
+  - n: 12
+    slug: simple-groups
+    id: lesson.grp.homs.simple-groups
+    title: "Simple groups, maximal normal subgroups and extensions"
+    hard: false
+    statements:
+      - {id: grp.homs.simple-group, kind: definition, gist: "a group is simple when it is not trivial and its only normal subgroups are the trivial subgroup and itself"}
+      - {id: grp.homs.homs-from-simple, kind: theorem, gist: "a homomorphism out of a simple group is injective or trivial, and a non-trivial group with this property for every homomorphism is simple"}
+      - {id: grp.homs.simple-abelian, kind: theorem, gist: "an abelian group is simple iff it is cyclic of prime order; a non-trivial group has no subgroups besides the trivial one and itself iff it is cyclic of prime order"}
+      - {id: grp.homs.maximal-normal-subgroup, kind: theorem, gist: "a proper normal subgroup M is maximal among proper normal subgroups iff G/M is simple; every non-trivial finite group has such an M, hence a simple quotient"}
+      - {id: grp.homs.two-maximal-normal, kind: theorem, gist: "if M and N are different maximal normal subgroups then MN = G, G/M is isomorphic to N/(M cap N), and G/(M cap N) is isomorphic to G/M x G/N"}
+      - {id: grp.homs.unique-maximal-subgroup, kind: theorem, gist: "if a group has exactly one maximal subgroup M then M is normal and G/M is cyclic of prime order; a finite group with this property is cyclic of prime power order"}
+      - {id: grp.homs.short-exact-sequence, kind: definition, gist: "a sequence 1 -> N -> G -> Q -> 1 of homomorphisms in which each image is the next kernel; equivalently an embedding of N as a normal subgroup of G together with an isomorphism of the quotient with Q; G is then called an extension of N by Q"}
+      - {id: grp.homs.extension-closed-class, kind: theorem, gist: "suppose a class of groups is unchanged by isomorphism, contains each quotient of each member, and contains G whenever it contains a normal subgroup of G and the corresponding quotient; then for a subgroup H and a normal subgroup N of G that both belong to the class, HN belongs to it"}
+    proofs_wanted:
+      - "grp.homs.simple-abelian: two proofs. Every subgroup of an abelian group is normal, so any non-identity element generates the group; then exclude infinite and composite order by naming a proper subgroup. Or use the power endomorphisms x -> x^n: kernel and image are normal, so each is trivial or everything, for every n."
+      - "grp.homs.maximal-normal-subgroup: one idea, grp.homs.correspondence restricted to normal subgroups; say so."
+      - "grp.homs.extension-closed-class: one idea, grp.homs.second-isomorphism presents HN as an extension of N by a quotient of H."
+    false_statements:
+      - {id: grp.homs.false-simple-has-no-subgroups, gist: "a simple group has no subgroups besides the trivial one and itself; witness A_5, citing grp.permutations.a5-simple, with its subgroups of order 2, 3 and 5; true for abelian groups"}
+      - {id: grp.homs.false-maximal-subgroup-is-normal, gist: "a maximal subgroup is normal, so its quotient is simple; witness <(1 2)> in S_3, of prime index 3 and not normal"}
+      - {id: grp.homs.false-extension-determined-by-ends, gist: "N and Q determine the middle group of a short exact sequence up to isomorphism; witness C_4 and V_4, both extensions of C_2 by C_2; also C_6 and S_3"}
+      - {id: grp.homs.false-simple-quotient-unique, gist: "all simple quotients of a group are isomorphic; witness C_6, with quotients of order 2 and 3"}
+      - {id: grp.homs.false-every-group-has-maximal-normal, gist: "every non-trivial group has a maximal normal subgroup; witness (Q, +): a simple quotient would be cyclic of prime order p, but every element of a quotient of Q is p times another"}
+    opening_cases:
+      - "case A: Z/12: the quotients by the subgroups generated by 2 and by 3 have prime order and nothing lies strictly between those subgroups and the group; the quotient by the subgroup generated by 4 is cyclic of order 4, and the subgroup generated by 2 lies between"
+      - "case B: S_4 with its normal subgroups 1, V_4, A_4, S_4: the quotient by A_4 has order 2 and nothing normal lies between; the quotient by V_4 is a copy of S_3, which has the normal subgroup A_4/V_4"
+    techniques: [tech.list-the-possible-kernels, tech.take-a-maximal-normal-subgroup, tech.lift-from-a-quotient, tech.assemble-from-normal-subgroup-and-quotient, tech.slide-across-the-diamond, tech.map-into-a-product-by-components, tech.test-against-infinite-groups, tech.induct-on-the-order, tech.choose-an-extremal-object]
+    must_cover: [3, 6, 59, 61, 62]
+    assumes: [grp.cosets.normal-subgroup, grp.cosets.quotient-group, grp.cosets.lagrange, grp.cosets.index-two-normal, grp.foundations.subgroups-of-cyclic, grp.products.direct-product, grp.permutations.a5-simple, grp.zoo.s4, grp.zoo.a4, grp.zoo.q-and-q-mod-z]
+    notes: "Recall normality in the form aN = Na before the definition of simple, since simplicity is a statement about it. Nothing here proves a non-abelian group simple: that is grp.permutations and grp.linear, cited only. Instances of the closed-class theorem to work: finite p-groups, finite groups of order prime to p, abelian groups do not qualify (say why). The two-maximal-normal theorem is the first step towards grp.series.jordan-holder: link only. Splitting of sequences belongs to grp.products.complement: link only. If time is short, grp.homs.two-maximal-normal and the finite part of grp.homs.unique-maximal-subgroup may become exercises with full solutions."
+
+  - n: 13
+    slug: mixed-sheet
+    id: lesson.grp.homs.mixed-sheet
+    title: "Mixed sheet: homomorphisms and the isomorphism theorems"
+    hard: false
+    statements: []
+    proofs_wanted: []
+    false_statements: []
+    opening_cases: []
+    techniques: [tech.identify-a-quotient-by-a-surjection, tech.factor-through-the-quotient, tech.check-well-definedness, tech.slide-across-the-diamond, tech.lift-from-a-quotient, tech.pin-down-a-map-by-generator-images, tech.list-the-possible-kernels, tech.show-normal-as-a-kernel, tech.show-normal-by-uniqueness, tech.act-on-normal-subgroup-by-automorphisms, tech.distinguish-by-an-invariant, tech.squeeze-by-coprime-divisibility, tech.search-the-small-groups-first, tech.test-against-infinite-groups]
+    must_cover: [28, 35, 41, 42, 45, 53, 58, 59, 60, 61, 71]
+    assumes: [grp.foundations.subgroups-of-cyclic, grp.foundations.order-of-element, grp.cosets.lagrange, grp.cosets.product-formula, grp.cosets.quotient-group, grp.cosets.centre, grp.cosets.normaliser, grp.cosets.index-two-normal]
+    notes: "At least twenty exercises over all twelve lessons and over grp.foundations and grp.cosets, in an order that does not follow the route, with every form of FORMAT.md section 5 present and levels 1 to 4. No honest opening pair exists for a sheet: write the one sentence FORMAT.md allows. Each numbered item listed here should return as an exercise whose statement does not point to its home lesson. Include several exercises of the kind 'identify this quotient', 'count the homomorphisms from G to H' for small G and H (checked by script), 'which of these subgroups is characteristic', and find-flaw exercises built on a map that is not well defined and on a cancellation of quotients that is not a theorem."

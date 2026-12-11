@@ -1,0 +1,46 @@
+id: grp.zoo.psl2-f7-fano-model.proof-check-relations-on-generators
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof: three matrices over $\mathbb{F}_2$ satisfy the relations of the presentation.**
+
+  *Idea.* By the presentation, a map out of $PSL_2(\mathbb{F}_7)$ is given by any three elements that satisfy the six relations. Find three such matrices in $GL_3(\mathbb{F}_2)$; simplicity makes the map injective, and the orders agree.
+
+  *Order and action.* The count of the pair gives $|GL_3(\mathbb{F}_2)| = 7 \cdot 6 \cdot 4 = 168$, and the pair shows that only $I$ fixes all seven non-zero vectors, so the action on them is faithful.
+
+  *The relations.* Read off the columns: $T e_1 = e_2$, $T e_2 = e_3$, $T e_3 = e_1 + e_2$; $M e_1 = e_1$, $M e_2 = e_3$, $M e_3 = e_2 + e_3$; $W e_1 = e_1$, $W e_2 = e_3$, $W e_3 = e_2$. Arithmetic is modulo $2$.
+
+  - $T^7 = I$. $T^3 e_1 = T e_3 = e_1 + e_2 = (T + I) e_1$. Since $T^3$ and $T + I$ commute with $T$ and agree on $e_1$, they agree on $T e_1 = e_2$ and on $T^2 e_1 = e_3$, so $T^3 = T + I$. Then $T^6 = (T + I)^2 = T^2 + I$ and $T^7 = T^3 + T = I$.
+  - $M^3 = I$. $M e_1 = e_1$. $M^3 e_2 = M^2 e_3 = M(e_2 + e_3) = e_3 + e_2 + e_3 = e_2$, and $M^3 e_3 = M^3 (M e_2) = M (M^3 e_2) = M e_2 = e_3$.
+  - $M T M^{-1} = T^2$, that is $MT = T^2 M$. On $e_1$: $M e_2 = e_3$ and $T^2 e_1 = e_3$. On $e_2$: $M e_3 = e_2 + e_3$ and $T^2 e_3 = T(e_1 + e_2) = e_2 + e_3$. On $e_3$: $M(e_1 + e_2) = e_1 + e_3$ and $T^2(e_2 + e_3) = T(e_3 + e_1 + e_2) = e_1 + e_2 + e_2 + e_3 = e_1 + e_3$.
+  - $W^2 = I$: $W$ swaps $e_2$ and $e_3$.
+  - $(WM)^2 = I$. $WM$ fixes $e_1$ and $e_2$ ($W M e_2 = W e_3 = e_2$) and sends $e_3 \mapsto W(e_2 + e_3) = e_2 + e_3$; applying it twice sends $e_3 \mapsto e_2 + e_2 + e_3 = e_3$.
+  - $(TW)^3 = I$. $TW$ sends $e_1 \mapsto e_2$, $e_2 \mapsto T e_3 = e_1 + e_2$, $e_3 \mapsto T e_2 = e_3$. So $e_1 \mapsto e_2 \mapsto e_1 + e_2 \mapsto e_2 + e_1 + e_2 = e_1$, and $e_3$ is fixed.
+
+  *The isomorphism.* By von Dyck's theorem there is a homomorphism $\psi : P \to GL_3(\mathbb{F}_2)$ with $\tau \mapsto T$, $\mu \mapsto M$, $\omega \mapsto W$. With the isomorphism $\varphi : P \to PSL_2(\mathbb{F}_7)$ of [[grp.zoo.psl2-f7-presentation]], $\theta = \psi \circ \varphi^{-1}$ is a homomorphism $PSL_2(\mathbb{F}_7) \to GL_3(\mathbb{F}_2)$ with $t \mapsto T$, $m \mapsto M$, $w \mapsto W$. Its kernel is a normal subgroup; $PSL_2(\mathbb{F}_7)$ is simple ([[grp.zoo.psl2-f7-classes-and-simplicity]]), and the kernel is not everything because $\theta(t) = T \ne I$; so the kernel is trivial and $\theta$ is injective. Its image has $168$ elements, as many as $GL_3(\mathbb{F}_2)$, so $\theta$ is onto. It is the only homomorphism with these values, because $t$, $m$, $w$ generate $PSL_2(\mathbb{F}_7)$. An isomorphism preserves simplicity and the number of elements of each order, which gives the last sentence. $\blacksquare$
+
+
+  **On the choice of $T$, $M$, $W$.** They were not found by luck. Write $\mathbb{F}_8 = \mathbb{F}_2[\alpha]$ with $\alpha^3 = \alpha + 1$, and identify $e_1, e_2, e_3$ with $1, \alpha, \alpha^2$. Then $T$ is multiplication by $\alpha$, of order $7$, and $M$ is the squaring map $x \mapsto x^2$, which is $\mathbb{F}_2$-linear; $MT = T^2 M$ says $(\alpha x)^2 = \alpha^2 x^2$. So $\langle T, M \rangle$ is the group of maps $x \mapsto \alpha^i x^{2^j}$, of order $21$, matching $\langle t, m \rangle$, the upper triangular matrices in $PSL_2(\mathbb{F}_7)$. Given $T$ and $M$, the script finds that $W$ is the only matrix in $GL_3(\mathbb{F}_2)$ satisfying the three relations that involve it. The linear cluster plans other proofs of the same isomorphism ([[grp.linear.psl2-f7-is-gl3-f2]]): one labels the eight Sylow $7$-subgroups of $GL_3(\mathbb{F}_2)$ by the points of the projective line over $\mathbb{F}_7$, the other builds a Fano plane out of the subgroups of index $7$ of $PSL_2(\mathbb{F}_7)$. Those proofs explain the isomorphism; the one here verifies it with the least machinery.
+source:
+  path: lessons/groups/zoo/13-matrix-groups-over-small-fields.md
+  first: 570
+  last: 592
+cited_uses:
+- atom: grp.free.von-dyck
+  citation: '[[grp.zoo.psl2-f7-presentation]], [[grp.free.von-dyck]], [[grp.zoo.psl2-f7-classes-and-simplicity]].'
+- atom: grp.zoo.psl2-f7-classes-and-simplicity
+  citation: '[[grp.zoo.psl2-f7-presentation]], [[grp.free.von-dyck]], [[grp.zoo.psl2-f7-classes-and-simplicity]].'
+- atom: grp.zoo.psl2-f7-presentation
+  citation: '[[grp.zoo.psl2-f7-presentation]], [[grp.free.von-dyck]], [[grp.zoo.psl2-f7-classes-and-simplicity]].'
+legacy_target: grp.zoo.psl2-f7-fano-model
+references:
+- grp.free.von-dyck
+- grp.linear.psl2-f7-is-gl3-f2
+- grp.zoo.psl2-f7-classes-and-simplicity
+- grp.zoo.psl2-f7-presentation
+annotations:
+  uses_note:
+  - '[[grp.zoo.psl2-f7-presentation]], [[grp.free.von-dyck]], [[grp.zoo.psl2-f7-classes-and-simplicity]].'
+  packaging:
+  - 'Direct: define on generators, check relations, then an injective map between sets of the same size.'

@@ -1,0 +1,16 @@
+id: grp.products.false-holomorph-of-product.witness
+kind: witness
+cluster: products
+status: draft
+body: |-
+  $G = H = C_2$. Then $\operatorname{Hol}(C_2) \times \operatorname{Hol}(C_2)$ has order $2 \cdot 2 = 4$, while $\operatorname{Hol}(C_2 \times C_2) \cong S_4$ has order $24$. A second witness, in which the two factors are not isomorphic: $\operatorname{Hol}(S_3 \times C_2)$ has order $12 \cdot 12 = 144$, because $S_3 \times C_2 \cong D_6$ has $12$ automorphisms, while $\operatorname{Hol}(S_3) \times \operatorname{Hol}(C_2)$ has order $36 \cdot 2 = 72$.
+
+  *Where the argument fails.* The embedding is not onto, because $G \times H$ may have automorphisms that do not respect the factors ([[grp.products.false-aut-of-product]]): $C_2 \times C_2$ has six automorphisms, and only the identity is a pair. When $G$ and $H$ are finite of coprime orders, every automorphism is a pair ([[grp.products.aut-of-coprime-product]]) and the statement is true (Exercise 7(b)).
+source:
+  path: lessons/groups/products/11-holomorph.md
+  first: 668
+  last: 676
+refutes: grp.products.false-holomorph-of-product
+references:
+- grp.products.aut-of-coprime-product
+- grp.products.false-aut-of-product

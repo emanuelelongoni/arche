@@ -1,0 +1,21 @@
+id: grp.order.image-and-preimage
+kind: statement
+cluster: order
+status: draft
+body: |-
+  **Theorem (images and preimages).** Let $f \colon X \to Y$ be a map. For $A \subseteq X$ the *image* is $f(A) = \lbrace f(a) : a \in A \rbrace$, and for $B \subseteq Y$ the *preimage* is $f^{-1}(B) = \lbrace x \in X : f(x) \in B \rbrace$. The preimage is defined for every map, invertible or not. Let $(B_i)_{i \in I}$ be a family of subsets of $Y$ and $(A_i)_{i \in I}$ a family of subsets of $X$, with $I$ not empty.
+
+  1. Preimage commutes with every Boolean operation: for every $B \subseteq Y$,
+
+  $$f^{-1}\Bigl(\bigcup_{i} B_i\Bigr) = \bigcup_{i} f^{-1}(B_i), \qquad f^{-1}\Bigl(\bigcap_{i} B_i\Bigr) = \bigcap_{i} f^{-1}(B_i), \qquad f^{-1}(Y \setminus B) = X \setminus f^{-1}(B) .$$
+
+  2. Image commutes with unions, and only half of the law for intersections holds in general:
+
+  $$f\Bigl(\bigcup_{i} A_i\Bigr) = \bigcup_{i} f(A_i), \qquad f\Bigl(\bigcap_{i} A_i\Bigr) \subseteq \bigcap_{i} f(A_i) .$$
+
+  3. $f(A \cap A') = f(A) \cap f(A')$ for all $A, A' \subseteq X$ if and only if $f$ is injective.
+source:
+  path: lessons/groups/order/01-sets-families-multisets.md
+  first: 172
+  last: 184
+references: []

@@ -1,0 +1,31 @@
+id: grp.actions.coset-action.proof-kernel-is-largest-normal-subgroup-inside
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof C of part 5: the kernel is the largest normal subgroup inside $H$.**
+
+  *Idea.* The kernel is normal because it is a kernel, and it lies in $H$ because $H$ is a stabiliser; any normal subgroup inside $H$ fixes every coset, because conjugating it keeps it inside $H$.
+
+  Let $\mathcal{K} = \ker \mu$. It is a normal subgroup of $G$, as the kernel of the homomorphism $\mu$ of part 2 ([[grp.homs.kernel-normal]]). Every element of $\mathcal{K}$ fixes the coset $H$, so $\mathcal{K}$ lies in the stabiliser of $H$, which is $H$ by part 4 with $a = e$. Now let $N$ be any normal subgroup of $G$ with $N \subseteq H$. For $n \in N$ and $a \in G$, $a^{-1}na \in N$ because $N$ is normal, so $a^{-1}na \in H$, and then $naH = a(a^{-1}na)H = aH$, since $yH = H$ for $y \in H$. So $n$ fixes every coset and $N \subseteq \mathcal{K}$. Hence $\mathcal{K}$ is a normal subgroup of $G$ inside $H$ that contains every normal subgroup of $G$ inside $H$: it is the largest one. The core has the same property ([[grp.cosets.core]]), and a largest element is unique, so $\mathcal{K} = \operatorname{core}_G(H)$. $\blacksquare$
+source:
+  path: lessons/groups/actions/04-actions-on-cosets.md
+  first: 276
+  last: 287
+cited_uses:
+- atom: grp.actions.coset-action
+  citation: '[[grp.homs.kernel-normal]], [[grp.cosets.core]], parts 2 and 4 of [[grp.actions.coset-action]].'
+- atom: grp.cosets.core
+  citation: '[[grp.homs.kernel-normal]], [[grp.cosets.core]], parts 2 and 4 of [[grp.actions.coset-action]].'
+- atom: grp.homs.kernel-normal
+  citation: '[[grp.homs.kernel-normal]], [[grp.cosets.core]], parts 2 and 4 of [[grp.actions.coset-action]].'
+legacy_target: grp.actions.coset-action
+references:
+- grp.actions.coset-action
+- grp.cosets.core
+- grp.homs.kernel-normal
+annotations:
+  uses_note:
+  - '[[grp.homs.kernel-normal]], [[grp.cosets.core]], parts 2 and 4 of [[grp.actions.coset-action]].'
+  packaging:
+  - 'Direct: two inclusions, the second for an arbitrary normal subgroup.'

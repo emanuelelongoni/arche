@@ -1,0 +1,47 @@
+id: x.grp.pgroups.order-p-squared.16.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer to (a).** $n = 1, 2, 3, 4, 5, 7, 9, 11, 13, 15, 17, 19, 23, 25, 29$.
+
+  *Why these.* A group of order $1$ or of prime order is cyclic. A group of order $4$, $9$ or $25$ is abelian by [[grp.pgroups.order-p-squared]]. For $n = 15 = 3 \cdot 5$: $5$ is not $1$ modulo $3$, so every group of order $15$ is cyclic by [[grp.sylow.order-pq]].
+
+  *Why not the others.* If $d$ divides $n$ and $H$ is a non-abelian group of order $d$, then $H \times C_{n/d}$ is a non-abelian group of order $n$. Non-abelian groups exist for $d = 6, 10, 14, 22, 26$ (the dihedral groups $D_3$, $D_5$, $D_7$, $D_{11}$, $D_{13}$), $d = 8$ ($D_4$), $d = 21$ (the group $C_7 \rtimes C_3$ in which a generator of $C_3$ acts on $C_7$ by $x \mapsto 2x$, which works because $2^3 = 8 \equiv 1$ modulo $7$) and $d = 27$ (the Heisenberg group). Every $n \le 30$ off the list is divisible by one of these: $12, 18, 24, 30$ by $6$; $16$ by $8$; $20$ by $10$; $28$ by $14$; and the rest are on the list of $d$.
+
+  **(b) A rule.** The list for $n \le 30$ consists of $1$, the primes, the squares of primes, and $15$. A first guess: *$n$ is not divisible by the cube of a prime, and there are no primes $p, q$ dividing $n$ with $q$ dividing $p - 1$.* Each condition is needed: a cube $p^3$ dividing $n$ gives a non-abelian group of order $p^3$ ([[grp.pgroups.false-order-p-cubed-abelian]]); if $q$ divides $p - 1$ there is a non-abelian group $C_p \rtimes C_q$ ([[grp.sylow.order-pq]]). This guess fits every $n \le 30$.
+
+  **(c) The tests.** For $n = 45 = 3^2 \cdot 5$ the guess says every group is abelian, and that is true. Let $G$ have order $45$. The number of Sylow $5$-subgroups divides $9$ and is $1$ modulo $5$, so it is $1$; the number of Sylow $3$-subgroups divides $5$ and is $1$ modulo $3$, so it is $1$ ([[grp.sylow.counting]]). Both Sylow subgroups are normal and meet only in $e$, so $G$ is their direct product. The Sylow $3$-subgroup has order $9$ and is abelian by the theorem of this lesson, and the Sylow $5$-subgroup is cyclic, so $G$ is abelian.
+
+  For $n = 75 = 3 \cdot 5^2$ the guess also says abelian, and it is wrong. The matrix
+
+  $$A = \begin{pmatrix} 0 & -1 \\ 1 & -1 \end{pmatrix}$$
+
+  over $\mathbb{F}_5$ satisfies $A^2 + A + I = 0$, so $A^3 = I$ with $A \ne I$. Letting a generator of $C_3$ act on $C_5 \times C_5 = \mathbb{F}_5^2$ by $A$ gives a semidirect product of order $75$ that is not abelian. What went wrong is that $3$ divides $5^2 - 1 = 24$ without dividing $5 - 1$: the group $C_5 \times C_5$ has an automorphism of order $3$ although $C_5$ and $C_{25}$ have none.
+
+  *The corrected rule,* stated here and not proved: every group of order $n$ is abelian exactly when $n$ is not divisible by the cube of a prime and there are no primes $p, q$ dividing $n$ such that either $q$ divides $p - 1$, or $p^2$ divides $n$ and $q$ divides $p^2 - 1$. Equivalently: $n$ is cube-free, and for all primes $p, q$ dividing $n$, $q$ does not divide $p^a - 1$, where $p^a$ is the exact power of $p$ dividing $n$. It gives the same list up to $30$, says yes for $45$ and no for $75$. A reader might go on to find the analogous rule for "every group of order $n$ is cyclic", which needs $n$ square-free as well.
+source:
+  path: lessons/groups/pgroups/02-order-p-squared.md
+  first: 710
+  last: 739
+solves: x.grp.pgroups.order-p-squared.16
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.tabulate-and-guess]], [[tech.search-the-small-groups-first]].'
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.tabulate-and-guess]], [[tech.search-the-small-groups-first]].'
+references:
+- grp.classification.order-up-to-15
+- grp.pgroups.false-order-p-cubed-abelian
+- grp.pgroups.order-p-squared
+- grp.sylow.counting
+- grp.sylow.order-p2q
+- grp.sylow.order-pq
+- tech.search-the-small-groups-first
+- tech.tabulate-and-guess
+annotations:
+  technique_note:
+  - '[[tech.tabulate-and-guess]], [[tech.search-the-small-groups-first]].'
+  related_uses:
+  - '[[grp.classification.order-up-to-15]]; [[grp.sylow.order-p2q]], where the automorphisms of $C_p \times
+    C_p$ of order $q$ appear again; [[grp.sylow.order-pq]].'

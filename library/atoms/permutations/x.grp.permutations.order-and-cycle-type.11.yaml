@@ -1,0 +1,23 @@
+id: x.grp.permutations.order-and-cycle-type.11
+kind: problem
+cluster: permutations
+status: draft
+body: |-
+  The lines below, put in the right order, prove that $S_n$ has exactly $(n-1)!$ $n$-cycles, for $n \ge 2$. Two lines do not belong to this proof. Give the order of the others.
+
+  - (A) Conversely, every such list gives an $n$-cycle $(1\,a_2\,\dots\,a_n)$.
+  - (B) An $n$-cycle has order $n$.
+  - (C) So the $n$-cycles and the lists correspond one to one. A list is made by choosing $a_2$ among the $n - 1$ numbers $2, \dots, n$, then $a_3$ among the $n - 2$ numbers not yet used, and so on, down to one choice for $a_n$; so there are $(n-1)(n-2) \cdots 1 = (n-1)!$ lists, and as many $n$-cycles.
+  - (D) Every $n$-cycle $\sigma$ can be written in cycle notation with $1$ first, as $(1\,a_2\,a_3\,\dots\,a_n)$, and in only one way, since the entries after $1$ are forced to be $\sigma(1), \sigma^2(1), \dots, \sigma^{n-1}(1)$.
+  - (E) Each $n$-cycle can be written in $n$ ways, by choosing which entry comes first, so the count must be divided by $n$.
+  - (F) The $n$-cycles obtained in this way from two different lists are different, because the way of writing an $n$-cycle with $1$ first is unique.
+  - (G) In such an expression, $a_2, \dots, a_n$ is a *list*: the numbers $2, \dots, n$, each appearing exactly once.
+source:
+  path: lessons/groups/permutations/02-order-and-cycle-type.md
+  first: 643
+  last: 668
+task:
+  level: 1
+  marking: rule
+  form: order-lines
+references: []

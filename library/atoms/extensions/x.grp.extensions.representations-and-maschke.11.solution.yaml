@@ -1,0 +1,33 @@
+id: x.grp.extensions.representations-and-maschke.11.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  Let $(V, \rho)$ be faithful and irreducible over $\mathbb{C}$. It is finite-dimensional, since $G$ is finite (the remark after [[grp.extensions.irreducibles-of-abelian-groups]]).
+
+  Let $z \in Z(G)$ ([[grp.cosets.centre]]). For every $g \in G$, $\rho(z)\rho(g) = \rho(zg) = \rho(gz) = \rho(g)\rho(z)$, so $\rho(z)$ is a homomorphism of representations $V \to V$. By part 2 of [[grp.extensions.schur-lemma]], $\rho(z) = \lambda(z)\,\mathrm{id}$ with $\lambda(z) \in \mathbb{C}$, and $\lambda(z) \ne 0$ because $\rho(z)$ is invertible.
+
+  For $z, z' \in Z(G)$, $\lambda(zz')\,\mathrm{id} = \rho(zz') = \rho(z)\rho(z') = \lambda(z)\lambda(z')\,\mathrm{id}$, and $V \ne 0$, so $\lambda : Z(G) \to \mathbb{C}^\times$ is a homomorphism. If $\lambda(z) = 1$ then $\rho(z) = \mathrm{id} = \rho(e)$, so $z = e$ because $\rho$ is faithful. So $\lambda$ is injective, and $Z(G)$ is isomorphic to the finite subgroup $\lambda(Z(G))$ of $\mathbb{C}^\times$. A finite subgroup of the multiplicative group of a field is cyclic ([[grp.abelian.finite-subgroup-of-field-cyclic]]). So $Z(G)$ is cyclic. $\blacksquare$
+
+  For example an abelian group that is not cyclic, such as $V_4$, has no faithful irreducible complex representation; this also follows from [[grp.extensions.irreducibles-of-abelian-groups]], since its irreducible representations are homomorphisms to $\mathbb{C}^\times$ with cyclic image. The converse of the exercise is false (Exercise 16).
+source:
+  path: lessons/groups/extensions/10-representations-and-maschke.md
+  first: 739
+  last: 758
+solves: x.grp.extensions.representations-and-maschke.11
+techniques:
+- atom: tech.commute-with-an-irreducible-action
+  citation: '[[tech.commute-with-an-irreducible-action]].'
+references:
+- grp.abelian.finite-subgroup-of-field-cyclic
+- grp.cosets.centre
+- grp.extensions.irreducibles-of-abelian-groups
+- grp.extensions.schur-lemma
+- tech.commute-with-an-irreducible-action
+annotations:
+  technique_note:
+  - '[[tech.commute-with-an-irreducible-action]].'
+  related_uses:
+  - Proof A of [[grp.extensions.irreducibles-of-abelian-groups]], which is the case $Z(G) = G$; Exercise
+    15. The same use of [[grp.abelian.finite-subgroup-of-field-cyclic]], to make a group cyclic by embedding
+    it in the non-zero elements of a field, shows that $\mathrm{Aut}(C_p)$ is cyclic.

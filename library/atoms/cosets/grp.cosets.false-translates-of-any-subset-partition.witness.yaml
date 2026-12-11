@@ -1,0 +1,16 @@
+id: grp.cosets.false-translates-of-any-subset-partition.witness
+kind: witness
+cluster: cosets
+status: draft
+body: |-
+  $G = \mathbb{Z}$ and $S = \lbrace -1, 0, 1 \rbrace$. Then $1 + S = \lbrace 0, 1, 2 \rbrace$ meets $S$ in $\lbrace 0, 1 \rbrace$ and is not equal to $S$. This $S$ contains $0$ and the negative of each of its elements; what it lacks is closure under addition, since $1 + 1 = 2 \notin S$.
+
+  *Where the argument fails.* At the transitivity step of [[grp.cosets.coset.proof-equivalence-relation]]. The relation "$b - a \in S$" is reflexive and symmetric here, but $0$ is related to $1$ and $1$ to $2$ while $0$ is not related to $2$. In [[grp.cosets.coset.proof-overlapping-cosets-coincide]] the failing step is $kh^{-1} \in H$. Conversely, if the left translates of a set $S$ containing $e$ are pairwise equal or disjoint, then $S$ is a subgroup: for $s \in S$, the translates $sS$ and $S$ both contain $s$ (as $s = se$ and $s \in S$), so $sS = S$; this gives $s s' \in S$ for every $s' \in S$, and $e \in S = sS$ gives some $s'' \in S$ with $s s'' = e$, so $s^{-1} = s'' \in S$.
+source:
+  path: lessons/groups/cosets/01-cosets.md
+  first: 444
+  last: 452
+refutes: grp.cosets.false-translates-of-any-subset-partition
+references:
+- grp.cosets.coset.proof-equivalence-relation
+- grp.cosets.coset.proof-overlapping-cosets-coincide

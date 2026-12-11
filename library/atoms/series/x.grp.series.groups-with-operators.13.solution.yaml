@@ -1,0 +1,29 @@
+id: x.grp.series.groups-with-operators.13.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Answer.** Step (B). A normal subgroup of a normal subgroup need not be normal in the whole group.
+
+  *Witness.* $G = A_4$, $H = V_4$, $K = 1$. The normal subgroups of $A_4$ are $1$, $V_4$ and $A_4$, so nothing lies strictly between $1$ and $V_4$, but $V_4$ is not simple. In the argument, $L = \langle (1\,2)(3\,4) \rangle$ is normal in $V_4$ (which is abelian) and not normal in $A_4$, by the pair.
+
+  *What is true.* The hypothesis says that $H/K$ is $G$-simple (Exercise 4), not that it is simple. Steps (A), (C) and (D) are correct; (B) is what would need every operator on $H/K$ to come from $H$.
+source:
+  path: lessons/groups/series/07-groups-with-operators.md
+  first: 751
+  last: 775
+solves: x.grp.series.groups-with-operators.13
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]] (the witness $A_4$ comes from the standard list of
+    small groups).'
+references:
+- grp.series.chief-series
+- tech.search-the-small-groups-first
+- x.grp.series.groups-with-operators.06
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]] (the witness $A_4$ comes from the standard list of small groups).'
+  related_uses:
+  - The same failure of transitivity is part (c) of [[x.grp.series.groups-with-operators.06]]; chief factors
+    are described exactly in [[grp.series.chief-series]].

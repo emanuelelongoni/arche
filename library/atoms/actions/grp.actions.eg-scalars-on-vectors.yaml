@@ -1,0 +1,16 @@
+id: grp.actions.eg-scalars-on-vectors
+kind: example
+cluster: actions
+status: draft
+body: |-
+  **Example (a divisibility from a group that is not a $p$-group).** Let $q$ be a prime and let the multiplicative group $\mathbb{F}_q^\times$ of non-zero elements of the field $\mathbb{F}_q = \mathbb{Z}/q\mathbb{Z}$, of order $q - 1$, act on the set $\mathbb{F}_q^n$ of vectors of length $n$ by scaling, $c \cdot v = cv$. The zero vector is fixed. If $v \ne 0$, then $cv = v$ forces $c = 1$ (look at a non-zero entry of $v$ and cancel it), so the stabiliser of $v$ is trivial and its orbit has $q - 1$ elements. So $k = q - 1$ divides every index greater than $1$, and [[grp.actions.fixed-points-divisibility]] gives
+
+  $$q^n \equiv 1 \pmod{q - 1} .$$
+
+  For $q = 7$ and $n = 2$: $49 = 1 + 8 \times 6$, the $8$ being the number of lines through the origin in $\mathbb{F}_7^2$. Here $k = 6$ is not a prime power, and $\mathbb{F}_7^\times$ is not a $p$-group. The congruence itself is elementary ($q \equiv 1$ modulo $q - 1$); the example shows only that the divisibility statement asks for nothing about the group.
+source:
+  path: lessons/groups/actions/08-fixed-point-congruence.md
+  first: 304
+  last: 310
+references:
+- grp.actions.fixed-points-divisibility

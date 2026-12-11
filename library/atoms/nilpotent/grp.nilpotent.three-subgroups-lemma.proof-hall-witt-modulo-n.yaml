@@ -1,0 +1,55 @@
+id: grp.nilpotent.three-subgroups-lemma.proof-hall-witt-modulo-n
+kind: proof
+cluster: nilpotent
+status: draft
+body: |-
+  **Proof A of the three subgroups lemma: the Hall–Witt identity modulo $N$.**
+
+  *Idea.* Pass to $G/N$, so that $N$ becomes trivial. Then two factors of the identity are $e$, so the third is, and that says $K$ commutes with a generating set of $[L, H]$.
+
+  *Reduction to $N = 1$.* Let $f \colon G \to G/N$ be the quotient map. By part 5 of [[grp.nilpotent.commutator-subgroup-basics]], applied twice, $f([H, K, L]) = [f(H), f(K), f(L)]$, and likewise for the other two triple commutators. The hypotheses say that $[f(H), f(K), f(L)]$ and $[f(K), f(L), f(H)]$ are trivial, and the conclusion $[L, H, K] \le N$ says that $[f(L), f(H), f(K)]$ is trivial. So it is enough to prove the lemma for the subgroups $f(H), f(K), f(L)$ of $G/N$ and the trivial normal subgroup. This step needs $N$ to be normal: otherwise there is no group $G/N$.
+
+  *The case $N = 1$.* Assume $[H, K, L] = 1$ and $[K, L, H] = 1$, and let $h \in H$, $k \in K$, $l \in L$. Since $k^{-1} \in K$, the element $[h, k^{-1}]$ lies in $[H, K]$, so $[h, k^{-1}, l]$ is one of the generators of $[H, K, L]$ and equals $e$. In the same way $[k, l^{-1}, h] = e$. The Hall–Witt identity ([[grp.nilpotent.hall-witt]]) with $x = h$, $y = k$, $z = l$ is
+
+  $$[h, k^{-1}, l]^k\,[k, l^{-1}, h]^l\,[l, h^{-1}, k]^h = e,$$
+
+  and its first two factors are conjugates of $e$. So $[l, h^{-1}, k]^h = e$, hence $[l, h^{-1}, k] = e$: the element $k$ commutes with $[l, h^{-1}]$.
+
+  This holds for all $l \in L$, $h \in H$, $k \in K$. As $h$ runs over $H$ so does $h^{-1}$, so every generator $[l, h']$ of $[L, H]$, with $l \in L$ and $h' \in H$, commutes with every element of $K$; that is, the generators lie in the centraliser $C_G(K)$. The centraliser is a subgroup ([[grp.cosets.centraliser]]), so it contains the subgroup they generate: $[L, H] \le C_G(K)$. Therefore $[c, k] = e$ for all $c \in [L, H]$ and $k \in K$, and these elements are the generators of $[L, H, K]$. So $[L, H, K] = 1$.
+
+  *The form for normal subgroups.* Let $H, K, L$ be normal in $G$. By part 1 of [[grp.nilpotent.commutator-of-normal-products]], used twice, $[K, L, H]$ and $[L, H, K]$ are normal in $G$, so $N = [K, L, H]\,[L, H, K]$ is a normal subgroup containing both. The lemma, applied to the subgroups $K, L, H$ in this order, says: if $[K, L, H] \le N$ and $[L, H, K] \le N$ then $[H, K, L] \le N$. $\blacksquare$
+source:
+  path: lessons/groups/nilpotent/04-commutator-calculus.md
+  first: 315
+  last: 334
+cited_uses:
+- atom: grp.cosets.centraliser
+  citation: '[[grp.nilpotent.hall-witt]], [[grp.nilpotent.commutator-subgroup-basics]], [[grp.nilpotent.commutator-of-normal-products]],
+    [[grp.cosets.quotient-group]], [[grp.cosets.centraliser]].'
+- atom: grp.cosets.quotient-group
+  citation: '[[grp.nilpotent.hall-witt]], [[grp.nilpotent.commutator-subgroup-basics]], [[grp.nilpotent.commutator-of-normal-products]],
+    [[grp.cosets.quotient-group]], [[grp.cosets.centraliser]].'
+- atom: grp.nilpotent.commutator-of-normal-products
+  citation: '[[grp.nilpotent.hall-witt]], [[grp.nilpotent.commutator-subgroup-basics]], [[grp.nilpotent.commutator-of-normal-products]],
+    [[grp.cosets.quotient-group]], [[grp.cosets.centraliser]].'
+- atom: grp.nilpotent.commutator-subgroup-basics
+  citation: '[[grp.nilpotent.hall-witt]], [[grp.nilpotent.commutator-subgroup-basics]], [[grp.nilpotent.commutator-of-normal-products]],
+    [[grp.cosets.quotient-group]], [[grp.cosets.centraliser]].'
+- atom: grp.nilpotent.hall-witt
+  citation: '[[grp.nilpotent.hall-witt]], [[grp.nilpotent.commutator-subgroup-basics]], [[grp.nilpotent.commutator-of-normal-products]],
+    [[grp.cosets.quotient-group]], [[grp.cosets.centraliser]].'
+legacy_target: grp.nilpotent.three-subgroups-lemma
+references:
+- grp.cosets.centraliser
+- grp.cosets.quotient-group
+- grp.nilpotent.commutator-of-normal-products
+- grp.nilpotent.commutator-subgroup-basics
+- grp.nilpotent.hall-witt
+- tech.check-on-generators
+- tech.work-in-a-quotient
+annotations:
+  uses_note:
+  - '[[grp.nilpotent.hall-witt]], [[grp.nilpotent.commutator-subgroup-basics]], [[grp.nilpotent.commutator-of-normal-products]],
+    [[grp.cosets.quotient-group]], [[grp.cosets.centraliser]].'
+  packaging:
+  - 'Direct, after a reduction to a quotient. Techniques: [[tech.work-in-a-quotient]], [[tech.check-on-generators]].'

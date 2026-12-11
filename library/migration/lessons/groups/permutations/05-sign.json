@@ -1,0 +1,242 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.permutations.sign",
+    "title": "The sign of a permutation",
+    "cluster": "grp.permutations",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.homs.homomorphism",
+        "reason": "Part 3 of the parity theorem, the lemma on its three forms, Proof D, the theorem on the sign of a permutation of any finite set, the uniqueness theorem and the solutions of Exercises 12, 16, 17 and 21 are about homomorphisms to the group with elements 1 and -1 or to other groups; they use that a homomorphism sends e to e, inverses to inverses and products to products. Part 3 of the theorem on any finite set (sgn composed with the numbering isomorphism), the converse in the proof of the uniqueness theorem (psi composed with sgn) and Exercises 17 and 21 use that a composite of two homomorphisms is one. (Exercise 4 proves the facts it needs from scratch.)"
+      },
+      {
+        "id": "grp.permutations.cycle-decomposition",
+        "reason": "The count c(sigma) of cycles, fixed points included, is read from the decomposition into disjoint cycles; the proof of the sign formulas multiplies the signs of the disjoint cycles of sigma."
+      },
+      {
+        "id": "grp.permutations.disjoint-permutations-commute",
+        "reason": "Proof A of the parity theorem moves a transposition past a disjoint one."
+      },
+      {
+        "id": "grp.permutations.cycle-as-transpositions",
+        "reason": "The lemma that the three forms of the parity theorem are equivalent uses that every permutation of at least two points is a product of transpositions; the first proof of the sign of a cycle uses that a k-cycle is a product of k - 1 of them."
+      },
+      {
+        "id": "grp.permutations.generators-of-sn",
+        "reason": "The uniqueness theorem and the solution of Exercise 16 use that the transpositions generate S_n (part (i))."
+      },
+      {
+        "id": "grp.permutations.transposition-merges-or-splits",
+        "reason": "Proof B of the parity theorem, and Exercise 13, use that multiplying a permutation on the right by a transposition changes its number of cycles by exactly one."
+      },
+      {
+        "id": "grp.permutations.adjacent-length-is-inversions",
+        "reason": "Proof C of the parity theorem uses the lemma, proved in the proof of that theorem, that multiplying on the right by an adjacent transposition changes the number of inversions by exactly one; Proof C repeats its short reason."
+      },
+      {
+        "id": "grp.permutations.conjugation-relabels",
+        "reason": "Step 2 of Proof C of the parity theorem, Proof D and the solution of Exercise 14 conjugate a transposition into another by applying the conjugator to its entries."
+      },
+      {
+        "id": "grp.permutations.orbits-of-a-permutation",
+        "reason": "Part 4 of the proof of the theorem on the sign of a permutation of any finite set counts cycles, fixed points included, as orbits and carries the orbits along the numbering."
+      },
+      {
+        "id": "grp.permutations.sym-depends-only-on-cardinality",
+        "reason": "The theorem on the sign of a permutation of any finite set carries a permutation of X to one of {1, ..., N} by the isomorphism of that theorem."
+      },
+      {
+        "id": "grp.permutations.conjugacy-is-cycle-type",
+        "reason": "The second proof of the sign of a cycle, the uniqueness theorem and Exercise 16 use that permutations of the same cycle type (all k-cycles, all transpositions) are conjugate in S_n."
+      },
+      {
+        "id": "grp.permutations.order-from-cycle-type",
+        "reason": "The solutions of Exercises 3 and 9 compute the order of a permutation as the least common multiple of its cycle lengths."
+      },
+      {
+        "id": "grp.permutations.count-by-cycle-type",
+        "reason": "The example of signs by cycle type and the solution of Exercise 2 count the permutations of each cycle type."
+      },
+      {
+        "id": "grp.permutations.squares-in-sn",
+        "reason": "The false statement that every even permutation is a square uses the criterion for a permutation to be a square, through the number of cycles of each even length."
+      },
+      {
+        "id": "grp.homs.kernel-normal",
+        "reason": "The second solution of Exercise 12 uses that a kernel is a normal subgroup."
+      },
+      {
+        "id": "grp.homs.first-isomorphism",
+        "reason": "The second solution of Exercise 12 reads off the index of a kernel from the size of the image."
+      },
+      {
+        "id": "grp.foundations.cyclic-group",
+        "reason": "The solution of Exercise 21 works with a generator of the cyclic group of non-zero residues modulo a prime."
+      },
+      {
+        "id": "grp.zoo.q8",
+        "reason": "Exercise 16 asks for the homomorphisms from S_n to the quaternion group; the solution uses that 1 and -1 are its only elements of order at most 2."
+      }
+    ],
+    "techniques": [
+      "tech.track-a-parity-invariant",
+      "tech.check-well-definedness",
+      "tech.let-the-group-act",
+      "tech.induct-on-word-length",
+      "tech.conjugate-by-relabelling",
+      "tech.pin-down-a-map-by-generator-images",
+      "tech.abelianise",
+      "tech.fibres-are-cosets",
+      "tech.average-over-the-group",
+      "tech.count-by-successive-choices",
+      "tech.work-cycle-by-cycle"
+    ],
+    "connections": [
+      {
+        "from": "grp.permutations.sign.proof-count-cycles",
+        "rel": "uses",
+        "to": "grp.permutations.transposition-merges-or-splits",
+        "reason": "Proof B tracks (-1)^(n - c) along a product of transpositions, and each factor changes c by exactly one by that theorem."
+      },
+      {
+        "from": "grp.permutations.sign.proof-count-inversions",
+        "rel": "uses",
+        "to": "grp.permutations.adjacent-length-is-inversions",
+        "reason": "Proof C tracks (-1)^inv along a product of adjacent transpositions, using the lemma inside the proof of that theorem that each one changes inv by exactly one."
+      },
+      {
+        "from": "grp.permutations.sign.proof-count-cycles",
+        "rel": "same-idea-as",
+        "to": "grp.permutations.minimal-transposition-length",
+        "reason": "Both follow the number of cycles along a product of transpositions, one step at a time; the least length needs the size of the change, the parity theorem only its parity."
+      },
+      {
+        "from": "grp.permutations.sign-is-unique",
+        "rel": "uses",
+        "to": "grp.permutations.conjugacy-is-cycle-type",
+        "reason": "All transpositions are conjugate, so a homomorphism to an abelian group takes one value on all of them."
+      },
+      {
+        "from": "grp.permutations.alternating-group",
+        "rel": "uses",
+        "to": "grp.permutations.sign",
+        "reason": "The alternating group is the kernel of sgn, so it is a normal subgroup of index 2 once sgn is known to be a homomorphism onto a group of order 2."
+      },
+      {
+        "from": "grp.permutations.sign",
+        "rel": "illuminates",
+        "to": "grp.permutations.subgroup-half-even",
+        "reason": "Restricting sgn to a subgroup H gives a homomorphism onto {1, -1} or onto {1}; Exercise 12 proves the theorem this way and by a bijection."
+      },
+      {
+        "from": "grp.permutations.order-twice-odd",
+        "rel": "uses",
+        "to": "grp.permutations.sign-of-a-cycle",
+        "reason": "The proof finds the sign of left multiplication by an element of order 2^a from its cycles, an odd number of cycles of even length 2^a, each odd by the sign of a cycle."
+      },
+      {
+        "from": "grp.permutations.eg-sign-permutation-matrices",
+        "rel": "contrasts-with",
+        "to": "grp.permutations.sign.proof-act-on-the-difference-product",
+        "reason": "Both read the sign from an algebraic object on which permutations act; the determinant proves nothing new when det is defined by the Leibniz formula, which contains sgn, while the difference product needs nothing about signs."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/sign.py"
+      ],
+      "attack": {
+        "date": "2026-12-05",
+        "objections": 30,
+        "open": 0,
+        "note": "two rounds: round 1 read the whole lesson; round 2 re-read the 29 units changed after round 1 or touched by its gap objections"
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 81,
+      "last": 89,
+      "text": "# The sign of a permutation\n\nThroughout, $n \\ge 1$ and $S_n$ is the group of permutations of the set $\\lbrace 1, \\dots, n \\rbrace$. Products are read from right to left: $(\\sigma\\tau)(i) = \\sigma(\\tau(i))$, so in $\\sigma\\tau$ the permutation $\\tau$ acts first. A **transposition** $(a\\,b)$, with $a \\ne b$, swaps $a$ and $b$ and fixes every other point; it is its own inverse. The **adjacent transpositions** are $s_i = (i\\;\\,i{+}1)$ for $1 \\le i \\le n - 1$. For $\\sigma \\in S_n$, $c(\\sigma)$ is the number of cycles of $\\sigma$ **including its fixed points**, so $c(e) = n$, and the **row** of $\\sigma$ is the list $\\sigma(1)\\ \\sigma(2)\\ \\cdots\\ \\sigma(n)$. The group $\\lbrace 1, -1 \\rbrace$ is the set of these two integers under multiplication.\n\nEvery permutation of at least two points is a product of transpositions in many ways ([[grp.permutations.cycle-as-transpositions]]). The question of this lesson is what all those ways have in common.\n\n## Two cases first"
+    },
+    {
+      "first": 123,
+      "last": 124,
+      "text": "## Statements"
+    },
+    {
+      "first": 181,
+      "last": 182,
+      "text": "## Proofs"
+    },
+    {
+      "first": 416,
+      "last": 417,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 533,
+      "last": 534,
+      "text": "## Exercises"
+    },
+    {
+      "first": 1072,
+      "last": 1171,
+      "text": "## Techniques in this lesson\n\n**[[tech.track-a-parity-invariant]]: attach a two-valued quantity that every generator flips.** Used in Proof B (the parity of $n - c$), Proof C (the parity of $\\mathrm{inv}$), Exercise 13 (Proof B put in order) and Exercise 18 (the sign of a position of the 15-puzzle, alongside the colour of the empty cell); the quarter-turn example uses it with two quantities at once. Where else: [[grp.permutations.minimal-transposition-length]] and [[grp.permutations.adjacent-length-is-inversions]], where the quantity is kept whole instead of modulo $2$; the parity of word length in a group with a presentation whose relators all have even length ([[grp.free.symmetric-group-presentation]]).\n\n**[[tech.check-well-definedness]]: two representatives, one value.** The sign is defined from a factorisation, and a permutation has many. The lemma [[grp.permutations.parity-reduces-to-the-identity]] reduces well-definedness to the single factorisation question about $e$, and no proof uses the sign of [[grp.permutations.even-and-odd]] until part 2 of the parity theorem has been proved. Exercise 13 tests the point: line D uses that the sign is a well-defined homomorphism, which rests on the statement being proved. The same move makes the sign of a permutation of any finite set independent of the numbering ([[grp.permutations.sign-on-a-finite-set]]). Where else: maps on cosets in [[grp.homs.first-isomorphism]]; [[grp.permutations.false-parity-for-any-generating-set]], where the analogous definition is not well defined.\n\n**[[tech.induct-on-word-length]]: induct on the number of factors, handling cancellation.** Used in Proof A, where a cancellation of two neighbouring factors hands the problem to a shorter word. Where else: [[grp.free.symmetric-group-presentation]]; normal forms in free groups.\n\n**[[tech.let-the-group-act]]: find a set with exactly the right orbit.** Used in Proof D: $S_n$ acts on polynomials, and the orbit of $\\Delta$ is $\\lbrace \\Delta, -\\Delta \\rbrace$, which turns the action into a homomorphism to $\\lbrace 1, -1 \\rbrace$. It is not counted in Exercises 7, 15, 17 and 19, where the action is given in the statement. Where else: [[grp.permutations.cayley]]; [[grp.actions.orbit-stabiliser]].\n\n**[[tech.conjugate-by-relabelling]]: conjugate a cycle by applying the conjugator to its entries.** Used in Proof C (Step 2, $(a\\,b) = w\\,s_{b-1}\\,w^{-1}$), Proof D (moving the value from $(1\\,2)$ to $(a\\,b)$) and Exercise 14 ($(a\\,b) = s_a\\,(a{+}1\\;\\,b)\\,s_a$). Where else: [[grp.permutations.conjugation-relabels]]; [[grp.permutations.generators-of-sn]].\n\n**[[tech.pin-down-a-map-by-generator-images]]: a homomorphism is fixed by the images of generators.** Used in the proof of [[grp.permutations.sign-is-unique]] and in Exercises 16, 17 and 21. Where else: [[grp.homs.aut-of-cyclic]]; [[grp.homs.eg-homomorphisms-out-of-s3]].\n\n**[[tech.abelianise]]: push the question into an abelian quotient.** Used in Exercise 21, where a question about the permutations $\\mu_a$ is pushed through the sign of $\\operatorname{Sym}(U)$ into its abelian image $\\lbrace 1, -1 \\rbrace$ and becomes one about the homomorphism $a \\mapsto \\operatorname{sgn}(\\mu_a)$ out of a cyclic group. The uniqueness theorem is the statement that the sign is the largest abelian quotient of $S_n$. Where else: [[grp.permutations.commutators-in-sn]]; [[grp.solvable.derived-subgroup]].\n\n**[[tech.fibres-are-cosets]]: the elements with a given image form a coset.** Used in Exercise 12: the odd elements of $H$ are the coset $tE$ of the even ones. Where else: [[grp.permutations.subgroup-half-even]]; [[grp.homs.first-isomorphism]].\n\n**[[tech.average-over-the-group]]: average to make an invariant.** Used in Exercise 19: $\\tfrac12(f + t \\cdot f)$ is fixed by every permutation when $f$ is fixed by the even ones. Where else: invariant inner products for representations of finite groups.\n\n**[[tech.count-by-successive-choices]]: build the object piece by piece and multiply the options.** Used in Exercise 20, where inserting $n$ into a permutation of $n - 1$ points has $n$ options, one of which adds a cycle. Where else: [[grp.permutations.order-of-sn]]; [[grp.permutations.count-by-cycle-type]].\n\n**[[tech.work-cycle-by-cycle]]: answer the question on each cycle and assemble** (proposed by this cluster). Used in the proof of [[grp.permutations.sign-formulas]] and in Exercises 8, 9 and 10. Where else: [[grp.permutations.order-from-cycle-type]]; [[grp.permutations.squares-in-sn]].\n\nExercises 1 to 7, 11 and 15 use none of these techniques; each says so in its solution, with what it uses in their place.\n\n## Connections\n\n- **What the parity theorem uses.** Proof A uses only the rule for multiplying permutations and that disjoint transpositions commute. Proof B uses [[grp.permutations.transposition-merges-or-splits]], and is the proof of [[grp.permutations.minimal-transposition-length]] read modulo $2$. Proof C uses the lemma inside the proof of [[grp.permutations.adjacent-length-is-inversions]] and the conjugation formula [[grp.permutations.conjugation-relabels]]. Proof D uses an action on polynomials and the same conjugation formula. All four reach the other forms of the theorem through [[grp.permutations.parity-reduces-to-the-identity]], which needs [[grp.permutations.cycle-as-transpositions]].\n- **What uses it.** The alternating group is the kernel of the sign ([[grp.permutations.alternating-group]]), and the next lesson's theorems on it start here: a subgroup is either even or half even ([[grp.permutations.subgroup-half-even]]; Exercise 12), $A_n$ is the only subgroup of index $2$ ([[grp.permutations.unique-subgroup-of-index-two]], through [[grp.permutations.sign-is-unique]]), and commutators are even ([[grp.permutations.commutators-in-sn]]). In [[grp.permutations.order-twice-odd]] the sign of the regular representation finds a subgroup of index $2$.\n- **What it is the same idea as.** The uniqueness theorem says that the largest abelian quotient of $S_n$, for $n \\ge 2$, has order $2$; that is the abelianisation of $S_n$ ([[grp.solvable.derived-subgroup]]). The determinant of a permutation matrix is the sign ([[grp.permutations.eg-sign-permutation-matrices]]), and Proof D is the same idea as the determinant's change of sign under an exchange of columns.\n- **What it is easily confused with.** Parity of the permutation against parity of its order ([[grp.permutations.false-even-order-means-odd]]); the length of a cycle against its parity ([[grp.permutations.false-even-length-cycle-is-even]]); $(-1)^{c}$ against $(-1)^{n-c}$ ([[grp.permutations.false-sign-is-parity-of-cycle-count]]); even against square ([[grp.permutations.false-every-even-permutation-is-a-square]]); transpositions against other generators ([[grp.permutations.false-parity-for-any-generating-set]]); abelian targets against all targets ([[grp.permutations.false-every-hom-from-sn-factors-through-the-sign]]).\n- **A hypothesis with no witness given.** The parity theorem is stated for $S_n$ with $n$ finite. Proof A applies unchanged to permutations of an infinite set that move finitely many points. For permutations of an infinite set that move infinitely many points, no factorisation into finitely many transpositions exists, so the theorem says nothing; this lesson gives no witness to anything further.\n\n## Check record\n\nWritten by one agent on 4 December 2026.\n\n**Script.** `checks/sign.py` asserts every concrete claim of the units marked `script`: the factorisations and the exhaustive searches of the pair (all $363$ words of length at most $5$ in $S_3$ and all $9330$ in $S_4$, with the parity of each permutation equal to that of $n - c$); the example $(1\\,3\\,4) = (1\\,4)(1\\,3)$ in [[grp.permutations.even-and-odd]]; the four rewriting identities of Proof A, for every choice of distinct labels in $\\lbrace 1, \\dots, 5 \\rbrace$, and their identification with the $3$-cycles named there; the table of $S_3$; the tables of $S_5$ and $S_6$ (types, counts and signs, checked against a census of the groups); the difference product for $n = 3$; the quarter turn; the witnesses of all six false statements, including a search showing that for $n \\le 5$ every even permutation is a square and that in $S_6$ the non-squares among even permutations are exactly the type $4\\,2$; and the answers of Exercises 1, 2, 3, 5, 6, 8, 9, 10 and 15, including, since round 1, that Exercise 3(c) fails in $S_2$ and Exercise 6(b) in $S_n$ for $3 \\le n \\le 7$, and the subgroup and the single-generator identities in the witness of [[grp.permutations.false-parity-for-any-generating-set]]; and, since round 2, that with the single generator $(1\\,2\\,3)$ the length is determined modulo $3$, that $(1\\,2)$ and $(1\\,2\\,3)$ generate $S_3$, that a half turn of the cube is even on the corners and on the edges and a quarter turn the other way odd on both, the single cycle of even length in Exercise 1(b), and the list $3k$, $1 \\le k \\le 16$, in Exercise 10.\n\nIt also checks instances of general claims, which do not earn the mark `script`: the three formulas for the sign on $S_n$ for $n \\le 6$ and multiplicativity for $n \\le 4$; Proof A's rewriting procedure run on every word of length $3$ in $S_6$ and every word of length $5$ in nine of its transpositions, with the product preserved at each step and the point $a$ moved at the end; the factorisation of $(a\\,b)$ into $2(b-a)-1$ adjacent transpositions and the change of $\\mathrm{inv}$ by one, for small $n$; the change of $c$ by one; $\\sigma \\cdot \\Delta = (-1)^{\\mathrm{inv}(\\sigma)}\\Delta$ for $n \\le 4$ and the left-action identity on two non-symmetric polynomials over $S_3$; the inversions of the standard cycle; the two homomorphisms $S_n \\to \\lbrace 1, -1 \\rbrace$ for $n = 2, 3$; the reversal for $n \\le 13$; permutation matrices on $S_4$; Exercise 7 for $n \\le 8$; Exercise 11 for $n \\le 6$; Exercise 12 on all $30$ subgroups of $S_4$; Exercise 14 for $n \\le 8$; Exercise 16 for $n = 2, 3, 4$ and $m \\le 8$, by building each homomorphism from the images of generators; Exercise 17 for $n \\le 7$ and four cases of part (d); the parity facts of Exercise 18; [[grp.permutations.sign-on-a-finite-set]] on a set of five labels (all $120$ numberings give one sign, equal to $(-1)^{N - c}$; transpositions odd; multiplicativity on a sample); Exercise 19 for $n = 3$, including the expression of $g$ and of $\\Delta^2$ through $e_1, e_2, e_3$; Exercise 20 for $n \\le 6$; and Exercise 21 for the odd primes up to $31$.\n\nNothing checks Exercises 4 and 13, the general proofs, or the reasoning in any solution.\n\n**Attack, round 1 (2026-12-05).** A second agent, given only the text, read the whole lesson (\"Examined: all units\"), re-derived the proofs and solutions, and recomputed the concrete claims; it found no error and every computation correct. It checked in particular that no proof uses the sign before part 2 is proved, that Proof D's rule is a left action, Proof A's four rewriting identities and its descent, Proofs B and C, and Exercises 9(a), 9(d), 17 and 21 by search. It raised the seventeen objections below, labelled as the attacker labelled them: 2 *gap*, 6 *unclear*, 9 *nit*. Units unchanged, or changed only in wording as the objections asked, are marked `attacked`. Units whose statement, argument or answer changed, and the units added in answer to this round, were marked `none` after round 1: [[grp.permutations.sign]], [[grp.permutations.parity-reduces-to-the-identity]], [[x.grp.permutations.sign.13]], [[x.grp.permutations.sign.14]], and the new [[grp.permutations.sign-on-a-finite-set]] with its proof [[grp.permutations.sign-on-a-finite-set.proof-transport-by-a-numbering]]. Round 2 examined all six, and they are now marked `attacked`.\n\n1. *unclear*, [[grp.permutations.sign]] and [[grp.permutations.parity-reduces-to-the-identity]]. Part 3 was stated about $\\operatorname{sgn}$, which exists only once part 2 holds, so \"the three parts follow from any one\" was not what the lemma proved. Fixed: part 3 now says that there is a homomorphism $S_n \\to \\lbrace 1, -1 \\rbrace$ sending every transposition to $-1$; a sentence after the parts says that it is unique and is $\\operatorname{sgn}$, which is onto for $n \\ge 2$. The lemma, its proof's headings, the openings and closings of Proofs A–D, the comparison paragraph and the citation in the proof of [[grp.permutations.sign-formulas]] were brought into line.\n2. *gap*, [[grp.permutations.parity-reduces-to-the-identity.proof-reverse-one-factorisation]] (\"Part 2 implies part 1\"). Part 2 was applied with $m' = 0$, which it did not allow. Fixed: part 2 now says $m, m' \\ge 0$, the empty product being $e$, and the proof says that it uses $m' = 0$.\n3. *gap*, [[grp.permutations.even-and-odd]], affecting [[grp.permutations.eg-sign-quarter-turn]] and Exercises 8, 10, 17 and 21. The sign was defined only on $S_n$, but these units take signs of permutations of other finite sets, and Exercises 17 and 21 use that sign as a homomorphism. Fixed: the new theorem [[grp.permutations.sign-on-a-finite-set]] shows, by transport along any numbering $\\beta$, that the sign on $\\operatorname{Sym}(X)$ is well defined, equal to $\\operatorname{sgn}(\\beta\\pi\\beta^{-1})$ for every $\\beta$, a homomorphism, and $(-1)^{N - c}$. The definition points to it, and the six units cite it where they use it.\n4. *unclear*, [[grp.permutations.false-parity-for-any-generating-set]]. The text said \"$A_3$, generated by $(1\\,2\\,3)$\" but used $(1\\,3\\,2)$ as a factor, and $A_3$ is defined only in the next lesson. Fixed: the witness is the subgroup $\\lbrace e, (1\\,2\\,3), (1\\,3\\,2) \\rbrace$ of $S_3$ with its two $3$-cycles as generators, and a parenthesis adds the single-generator form $(1\\,2\\,3) = (1\\,2\\,3)^4$, $e = (1\\,2\\,3)^3$. The script asserts both.\n5. *unclear*, [[x.grp.permutations.sign.13]]. Line D, placed after B, was a true consequence, so \"D does not belong\" was not forced by a fixed rule. Fixed: the statement now says what the proof may use (the merge-or-split theorem, but no part of the parity theorem and nothing about the sign), that it ends with part 2 and that every line is needed; line D now uses that $\\operatorname{sgn}$ is a homomorphism, which is excluded wherever it is placed, and the solution says why it fails before B and after B.\n6. *unclear*, [[x.grp.permutations.sign.14]]. It was rule-marked but asked for a proof, and any odd-length factorisation into adjacent transpositions should be accepted. Fixed: it asks only for the statement of the missing step, keeps `marking=rule`, and the solution says that any such statement or any correct odd-length factorisation is accepted; the proof of the step stays in the solution.\n7. *unclear*, [[x.grp.permutations.sign.09]]. \"It is odd exactly when...\" read as being about the order. Fixed: \"the permutation is odd exactly when...\".\n8. *unclear*, the paragraph after the two proofs of [[grp.permutations.sign-of-a-cycle]]. It said the second proof finds the sign before any formula is known, and that this is why the sign formulas can be checked cycle by cycle. Fixed: the second proof shows from conjugation invariance alone that the sign depends only on the cycle type, still needs $\\operatorname{sgn} = (-1)^{\\mathrm{inv}}$ for its representative, and the formulas follow from multiplicativity.\n9. *nit*, [[grp.permutations.sign-formulas.proof-evaluate-on-a-cycle]]. \"(by its first proof, so that nothing here is circular)\" implied that the second proof would be circular. Fixed: \"(either proof)\".\n10. *nit*, [[grp.permutations.sign-is-unique]]. The title said \"the only homomorphism to $\\lbrace 1, -1 \\rbrace$\", but the trivial one exists. Fixed: the title says \"onto\".\n11. *nit*, [[x.grp.permutations.sign.03]](c) and [[x.grp.permutations.sign.06]](b). With $n$ unrestricted, 3(c) is true for $n = 1$ and 6(b) for $n \\le 2$. Fixed: Exercise 3 takes $n \\ge 2$, and both exercises say that a statement is false if it fails for some $n$; the solutions say for which $n$ it fails.\n12. *nit*, [[x.grp.permutations.sign.01]] (Where else). \"The four counts $13, 5, 5, 5$ differ.\" Fixed: \"are not all equal\".\n13. *nit*, [[x.grp.permutations.sign.03]] (Where else). The sentence about \"even order implies odd\" was garbled. Fixed as the attacker proposed.\n14. *nit*, [[grp.permutations.false-even-order-means-odd]]. \"The converse direction\" named the wrong statement. Fixed: 'The statement \"odd order implies even\" does hold'.\n15. *nit*, the front matter `assumes`. The reason for [[grp.permutations.conjugation-relabels]] omitted Step 2 of Proof C; the reason for [[grp.homs.homomorphism]] cited Exercise 4, which proves its facts from scratch, and omitted Exercise 17. Fixed: both reasons rewritten; an entry for [[grp.permutations.sym-depends-only-on-cardinality]] was added for the new theorem.\n16. *nit*, [[x.grp.permutations.sign.21]] (Techniques). The tag [[tech.abelianise]] was a weak match, since $U$ is already abelian. Answered and clarified: the registry's move includes pushing a question into the image of the sign, and that is the move here, with the sign of $\\operatorname{Sym}(U)$, not of $U$; a sentence after the tag, and the Techniques section, now say so.\n17. *nit*, [[x.grp.permutations.sign.10]] (Where else) and [[grp.permutations.sign.proof-act-on-the-difference-product]]. Exercise 21 finds the cycles of multiplication by a generator only, and Proof D's parenthesis spoke of a \"position $k$\" that its computation does not have. Fixed: \"by a generator of the non-zero residues\"; the parenthesis now names the argument place $k$ and the index $\\tau(k)$.\n\nOpen after round 1: none.\n\n**Circularity of the units the sign proofs rely on (2026-12-05).** The attacker could not see, from this file, whether the results that Proofs A–D, the lemma and the other proofs here cite are themselves proved without the sign. The fixer read those proofs in the other lessons of this cluster, without editing them:\n\n- [[grp.permutations.transposition-merges-or-splits.proof-cut-or-join-the-cycles]] (used by Proof B): multiplies out the cycles through $a$ and $b$; uses [[grp.permutations.cycle-decomposition]], [[grp.permutations.disjoint-permutations-commute]] and [[grp.permutations.conjugation-relabels]].\n- [[grp.permutations.adjacent-length-is-inversions.proof-each-adjacent-swap-moves-the-inversion-count-by-one]] (its lemma is used, and repeated, by Proof C): uses only the product of permutations.\n- [[grp.permutations.conjugation-relabels.proof-chase-one-point]] (Proofs C and D, Exercise 14): evaluates at every point; uses [[grp.permutations.cycle]], [[grp.cosets.conjugation-preserves-structure]] and [[grp.permutations.cycle-decomposition]].\n- [[grp.permutations.cycle-as-transpositions.proof-follow-each-point]] and [[grp.permutations.cycle-as-transpositions.proof-peel-off-the-last-point]] (the lemma, the first proof of the sign of a cycle, the new theorem): follow points through products; use [[grp.permutations.cycle]] and [[grp.permutations.cycle-decomposition]].\n- [[grp.permutations.disjoint-permutations-commute.proof-check-pointwise]] (Proof A) and [[grp.permutations.disjoint-permutations-commute.proof-conjugation-fixes-the-labels]].\n- [[grp.permutations.cycle-decomposition.proof-orbits-of-the-cyclic-subgroup]] and [[grp.permutations.cycle-decomposition.proof-induction-on-support]] (the sign formulas, and the proofs above), resting on [[grp.permutations.orbits-of-a-permutation.proof-least-return-time]], which involves no sign and which Part 4 of the proof of [[grp.permutations.sign-on-a-finite-set]] now cites directly (round 2).\n- [[grp.permutations.conjugacy-is-cycle-type.proof-align-and-read-off]] (the second proof of the sign of a cycle, the uniqueness theorem, Exercise 16).\n- [[grp.permutations.generators-of-sn.proof-split-each-cycle]], part (i) (the uniqueness theorem, Exercise 16); the other proofs of [[grp.permutations.generators-of-sn]] were searched and mention neither sign nor parity.\n- [[grp.permutations.sym-depends-only-on-cardinality.proof-relabel]] (the new theorem [[grp.permutations.sign-on-a-finite-set]]): a relabelling isomorphism; uses [[grp.permutations.symmetric-group]], [[grp.homs.homomorphism]] and [[grp.permutations.order-of-sn]].\n\nNone of them uses the sign, the parity theorem, or the words even and odd of permutations, so no proof here is circular and none is marked `disputed`. Two limits. [[grp.cosets.conjugation-preserves-structure]] and [[grp.homs.homomorphism]] lie outside this directory and were not read; they are general facts about groups, stated before permutations are signed. And one unit of the conjugacy lesson does use the sign, part 3 of [[grp.permutations.centraliser-distinct-cycle-lengths]] (with its proof [[grp.permutations.centraliser-distinct-cycle-lengths.proof-no-cycles-to-shuffle]]), which says so; nothing in this lesson cites it.\n\n**Attack, round 2 (2026-12-05).** A second agent, given only the text, re-read the units changed after round 1 and the units that round 1's two *gap* objections touched, 29 units in all: [[grp.permutations.sign]], [[grp.permutations.parity-reduces-to-the-identity]] with its proof [[grp.permutations.parity-reduces-to-the-identity.proof-reverse-one-factorisation]], [[grp.permutations.even-and-odd]], [[grp.permutations.sign-on-a-finite-set]] with its proof [[grp.permutations.sign-on-a-finite-set.proof-transport-by-a-numbering]], Proofs A–D of the parity theorem ([[grp.permutations.sign.proof-identity-is-not-an-odd-product]], [[grp.permutations.sign.proof-count-cycles]], [[grp.permutations.sign.proof-count-inversions]], [[grp.permutations.sign.proof-act-on-the-difference-product]]), [[grp.permutations.sign-of-a-cycle]] with both its proofs and the comparison paragraph, [[grp.permutations.sign-formulas.proof-evaluate-on-a-cycle]], [[grp.permutations.sign-is-unique]] with its proof, [[grp.permutations.eg-sign-quarter-turn]], [[grp.permutations.false-even-order-means-odd]], [[grp.permutations.false-parity-for-any-generating-set]], and Exercises 1, 3, 6, 8, 9, 10, 13, 14, 17 and 21. It re-derived each proof and solution by hand and recomputed the concrete claims with its own script: Exercise 1, the cycle structures of Exercise 8, the cycles of Exercise 10, the least $n$ in Exercise 9 by exhaustive search for $n \\le 8$, Exercise 17 for $n \\le 7$, Exercise 21 for the odd primes below $40$, Proof A's four rewriting identities, the factorisation and the inversions of $(a\\,b)$ for $n \\le 8$, and the identities in the witness of the false generating-set statement. All were right. It found that Exercise 13 has exactly one admissible order and that Proofs B and C and line C of Exercise 13 still read correctly with an empty factorisation. It found no *error* and no *gap*, and raised the thirteen objections below: 3 *unclear*, 10 *nit*. Each was fixed, as a direct fix of that objection, in the unit or front-matter entry it names, so the units keep `attacked`; the one exception is the second point of objection 2, answered with a reason; where a fix added a concrete claim to a unit marked `script`, the script now asserts it.\n\n1. *unclear*, [[grp.permutations.sign-on-a-finite-set.proof-transport-by-a-numbering]] (the paragraph after the proof). \"Part 2 can also be seen without part 1\" overclaimed: the conjugation argument shows only that $\\operatorname{sgn}(\\beta\\pi\\beta^{-1})$ does not depend on $\\beta$, and part 2 equates it with $\\operatorname{sgn}_X$, which needs part 1. Fixed as proposed: the paragraph now says exactly that, and that this number could serve as the definition of $\\operatorname{sgn}_X$.\n2. *nit*, the same proof, Part 4. The step from \"each cycle goes to a cycle of the same length\" to \"the cycles of $\\pi$ go to the cycles of $\\Phi(\\pi)$\" left disjointness and uniqueness implicit. Fixed as proposed: Part 4 now uses $\\Phi(\\pi)^j(\\beta(x)) = \\beta(\\pi^j(x))$ to match the orbits of $\\pi$ one to one with those of $\\Phi(\\pi)$, sizes kept, fixed points included, citing [[grp.permutations.orbits-of-a-permutation]] (added to `assumes`) and part 3 of [[grp.permutations.cycle-decomposition]]. On the further point that cycle decomposition was applied to $\\operatorname{Sym}(X)$ rather than $S_N$: [[grp.permutations.cycle-decomposition]] is stated for any finite set $X$, so that use was licensed.\n3. *unclear*, [[grp.permutations.false-parity-for-any-generating-set]]. The parenthesis \"with the single generator $(1\\,2\\,3)$ the same happens\" followed \"not determined modulo $2$ or modulo $3$\", but with one generator the length is determined modulo $3$. Fixed: the parenthesis says the parity still fails and the length is now determined modulo $3$; the script asserts it.\n4. *nit*, the same unit. The witness generates a subgroup, while the dropped hypothesis suggests generating sets of $S_n$. Fixed (the attacker's optional fix): a sentence adds the generating set $\\lbrace (1\\,2), (1\\,2\\,3) \\rbrace$ of $S_3$, with $e$ the empty product and $(1\\,2\\,3)^3$; the script asserts that it generates $S_3$.\n5. *nit*, [[grp.permutations.eg-sign-quarter-turn]]. \"Each turn multiplies both signs by $-1$\" is false for a half turn, and multiplicativity (part 3 of [[grp.permutations.sign-on-a-finite-set]]) was used without being cited. Fixed: the paragraph counts quarter turns, a half turn being two, and cites parts 3 and 4; the script asserts the half turn and the reverse quarter turn.\n6. *nit*, the comparison paragraph after the proofs of [[grp.permutations.sign-of-a-cycle]]. Only the first two formulas of [[grp.permutations.sign-formulas]] follow cycle by cycle. Fixed: \"the first two formulas\", and the third is attributed to Proof C or D.\n7. *unclear*, [[x.grp.permutations.sign.01]] (Where else). \"The four counts $13, 5, 5, 5$\" did not match part (b), which counts one cycle of even length. Fixed as proposed; the script asserts the count in (b).\n8. *nit*, [[x.grp.permutations.sign.09]](d). \"Which for $n \\le 7$ is a $4$-cycle\" suggested longer cycles for larger $n$. Fixed: every cycle length divides the order $4$, so the cycle is a $4$-cycle.\n9. *nit*, [[x.grp.permutations.sign.10]]. \"$17 \\nmid k$\" was vacuous for $k \\le 16$. Fixed: \"$1 \\le k \\le 16$\"; the script asserts the list.\n10. *nit*, [[x.grp.permutations.sign.21]] (Where else). Exercise 8(c) permutes all seven residues, $\\mu_3$ only the six non-zero ones. Fixed: \"restricted to the non-zero residues (the fixed point $0$ does not change the sign)\".\n11. *nit*, [[x.grp.permutations.sign.21]] (\"its value on $g$\"). It cited [[grp.permutations.sign-of-a-cycle]], a theorem about $S_n$, for a permutation of $U$. Fixed: it now cites part 4 of [[grp.permutations.sign-on-a-finite-set]], $(-1)^{(p-1)-1} = -1$, and keeps the reference to the sign of a cycle as a comparison.\n12. *nit*, [[x.grp.permutations.sign.13]] (Where else). For inversions, the analogue of line F is not \"changes by exactly one\" for an arbitrary transposition. Fixed: \"with line F replaced by Steps 1 and 2 of Proof C\".\n13. *nit*, the front matter, the `assumes` reason for [[grp.homs.homomorphism]] (following round-1 objection 15). Composites of homomorphisms are also used in the converse of the uniqueness proof and in part 3 of [[grp.permutations.sign-on-a-finite-set]], which the reason omitted. Fixed: the reason names both, and lists that theorem among the units about homomorphisms.\n\nRound 2 judged round 1's two *gap* objections (there were no *error* objections), objections 2 and 3, both resolved, apart from the wording points it raised as its objections 1, 2, 5 and 11, fixed above. It gave no verdict on round 1's *unclear* and *nit* objections. No round-1 objection was judged unresolved.\n\nOpen after round 2: none. No unit is marked `disputed`."
+    }
+  ],
+  "units": [
+    "grp.permutations.pair-sign-words-in-s3-and-s4",
+    "grp.permutations.inversions",
+    "grp.permutations.even-and-odd",
+    "grp.permutations.sign",
+    "grp.permutations.parity-reduces-to-the-identity",
+    "grp.permutations.sign-of-a-cycle",
+    "grp.permutations.sign-formulas",
+    "grp.permutations.sign-on-a-finite-set",
+    "grp.permutations.sign-is-unique",
+    "grp.permutations.parity-reduces-to-the-identity.proof-reverse-one-factorisation",
+    "grp.permutations.sign.proof-identity-is-not-an-odd-product",
+    "grp.permutations.sign.proof-count-cycles",
+    "grp.permutations.sign.proof-count-inversions",
+    "grp.permutations.sign.proof-act-on-the-difference-product",
+    "grp.permutations.sign-of-a-cycle.proof-write-the-cycle-as-transpositions",
+    "grp.permutations.sign-of-a-cycle.proof-count-the-inversions-of-a-standard-cycle",
+    "grp.permutations.sign-formulas.proof-evaluate-on-a-cycle",
+    "grp.permutations.sign-on-a-finite-set.proof-transport-by-a-numbering",
+    "grp.permutations.sign-is-unique.proof-transpositions-are-conjugate-and-generate",
+    "grp.permutations.eg-sign-s3-by-inversions",
+    "grp.permutations.eg-sign-by-cycle-type",
+    "grp.permutations.eg-sign-difference-product-n3",
+    "grp.permutations.eg-sign-reversal",
+    "grp.permutations.eg-sign-quarter-turn",
+    "grp.permutations.eg-sign-permutation-matrices",
+    "grp.permutations.false-even-order-means-odd",
+    "grp.permutations.false-even-length-cycle-is-even",
+    "grp.permutations.false-sign-is-parity-of-cycle-count",
+    "grp.permutations.false-every-even-permutation-is-a-square",
+    "grp.permutations.false-parity-for-any-generating-set",
+    "grp.permutations.false-every-hom-from-sn-factors-through-the-sign",
+    "x.grp.permutations.sign.01",
+    "x.grp.permutations.sign.02",
+    "x.grp.permutations.sign.03",
+    "x.grp.permutations.sign.04",
+    "x.grp.permutations.sign.05",
+    "x.grp.permutations.sign.06",
+    "x.grp.permutations.sign.07",
+    "x.grp.permutations.sign.08",
+    "x.grp.permutations.sign.09",
+    "x.grp.permutations.sign.10",
+    "x.grp.permutations.sign.11",
+    "x.grp.permutations.sign.12",
+    "x.grp.permutations.sign.13",
+    "x.grp.permutations.sign.14",
+    "x.grp.permutations.sign.15",
+    "x.grp.permutations.sign.16",
+    "x.grp.permutations.sign.17",
+    "x.grp.permutations.sign.18",
+    "x.grp.permutations.sign.19",
+    "x.grp.permutations.sign.20",
+    "x.grp.permutations.sign.21"
+  ]
+}

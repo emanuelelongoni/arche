@@ -1,0 +1,25 @@
+id: grp.permutations.coherent-table-is-coset
+kind: statement
+cluster: permutations
+status: draft
+body: |-
+  **Theorem (coherent tables are cosets of subgroups).** For a table of arrangements $r_1, \dots, r_n$ of a finite set $X$ with $k$ elements, the following are equivalent:
+
+  (a) the table is coherent;
+  (b) the transition set of some row is a subgroup of $\mathrm{Sym}(X)$;
+  (c) the transition set of every row is a subgroup of $\mathrm{Sym}(X)$;
+  (d) there is a subgroup $H \le \mathrm{Sym}(X)$ such that the rows are exactly the arrangements $h\, r_1$ with $h \in H$.
+
+  When they hold, every transition set equals $H$, and $n = |H|$ divides $k!$. Conversely, for every subgroup $H \le \mathrm{Sym}(X)$ and every arrangement $r$, the arrangements $h\, r$ with $h \in H$ form a coherent table whose transition set is $H$.
+
+  If one arrangement $r_0$ is fixed as a reference, $r \mapsto r\, r_0^{-1}$ identifies arrangements with permutations of $X$, and (d) says that the rows correspond to the right coset $H\,(r_1 r_0^{-1})$ of $H$ in $\mathrm{Sym}(X)$.
+source:
+  path: lessons/groups/permutations/07-cayley.md
+  first: 186
+  last: 197
+references: []
+relations:
+- relation: illuminates
+  target: grp.permutations.cayley
+  reason: The multiplication table of G, each row read as an arrangement of the elements of G, is a coherent
+    table whose common transition set is lambda(G).

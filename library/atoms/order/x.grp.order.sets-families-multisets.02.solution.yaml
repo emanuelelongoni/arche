@@ -1,0 +1,29 @@
+id: x.grp.order.sets-families-multisets.02.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** (a) $\lbrace 2, 4, 8, 10 \rbrace$; every residue except $0$ and $6$. (b) $\lbrace 0, 1, 5, 6, 7, 11 \rbrace$; $\lbrace 0, 1 \rbrace$.
+
+  Use the fibres listed in [[grp.order.eg-images-under-squaring-and-sign]]: over $0$, $\lbrace 0, 6 \rbrace$; over $1$, $\lbrace 1, 5, 7, 11 \rbrace$; over $4$, $\lbrace 2, 4, 8, 10 \rbrace$; over $9$, $\lbrace 3, 9 \rbrace$.
+
+  (a) $s(\lbrace 2 \rbrace) = \lbrace 4 \rbrace$, whose preimage is the whole fibre $\lbrace 2, 4, 8, 10 \rbrace$. And $s(\lbrace 1, 2, 3 \rbrace) = \lbrace 1, 4, 9 \rbrace$, whose preimage is the union of three fibres, everything except the fibre $\lbrace 0, 6 \rbrace$ over $0$.
+
+  (b) Of $0, 1, 2, 3$ only $0$ and $1$ are values, so the preimage is the union of the fibres over $0$ and $1$. Its image is $\lbrace 0, 1 \rbrace$, which is $\lbrace 0, 1, 2, 3 \rbrace \cap s(\mathbb{Z}/12)$.
+
+  In each case $A \subseteq s^{-1}(s(A))$ and $s(s^{-1}(B)) \subseteq B$, with equality failing because $s$ is neither injective nor surjective; Exercise 4 proves this in general.
+source:
+  path: lessons/groups/order/01-sets-families-multisets.md
+  first: 478
+  last: 502
+solves: x.grp.order.sets-families-multisets.02
+techniques: []
+references:
+- grp.order.eg-images-under-squaring-and-sign
+- grp.order.maps-induced-on-subgroups
+annotations:
+  technique_note:
+  - None from the registry. The answers are unions of fibres, read from the table of values.
+  related_uses:
+  - $s^{-1}(s(A))$ is the union of the fibres that meet $A$; for a homomorphism and a subgroup this union
+    is computed in Exercise 5. The set $s(s^{-1}(B)) = B \cap \operatorname{im} s$ reappears in [[grp.order.maps-induced-on-subgroups]].

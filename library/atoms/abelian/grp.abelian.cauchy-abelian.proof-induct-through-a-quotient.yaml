@@ -1,0 +1,44 @@
+id: grp.abelian.cauchy-abelian.proof-induct-through-a-quotient
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **Proof A of Cauchy's theorem: induct through a quotient.**
+
+  *Idea.* Pick any element $a \ne e$. Either $p$ divides its order, and a power of $a$ has order $p$; or $p$ survives into the smaller group $G / \langle a \rangle$, where induction gives an element, and a power of any element above it has order $p$.
+
+  We prove the statement for all finite abelian groups by strong induction on the order. Let $G$ be finite abelian of order $n$, let $p$ be a prime dividing $n$, and assume the statement for abelian groups of order less than $n$. Since $n \ge p \ge 2$, there is an element $a \ne e$. Let $m = |a|$, so $m > 1$.
+
+  *Case 1: $p$ divides $m$.* By [[grp.foundations.order-of-power]], $a^{m/p}$ has order $m / \gcd(m, m/p) = m / (m/p) = p$.
+
+  *Case 2: $p$ does not divide $m$.* Let $N = \langle a \rangle$, a subgroup of order $m$. Every subgroup of an abelian group is normal, since $gN = Ng$ when $g$ commutes with every element of $N$; so the quotient $G/N$ is a group ([[grp.cosets.quotient-group]]), abelian because $(gN)(hN) = ghN = hgN = (hN)(gN)$, and of order $n/m$ by Lagrange's theorem. The prime $p$ divides $n = m \cdot (n/m)$ and not $m$, so $p$ divides $n/m$. Since $m > 1$, $n/m < n$. By the induction hypothesis $G/N$ has an element $bN$ of order $p$. Let $k = |b|$. Then $(bN)^k = b^k N = N$, so the order $p$ of $bN$ divides $k$ ([[grp.foundations.order-of-element]]). By [[grp.foundations.order-of-power]], $b^{k/p}$ has order $p$.
+
+  In either case $G$ has an element $x$ of order $p$, and $\langle x \rangle$ is a subgroup of order $p$. $\blacksquare$
+source:
+  path: lessons/groups/abelian/03-converse-of-lagrange.md
+  first: 154
+  last: 169
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.cosets.lagrange]], [[grp.cosets.quotient-group]], [[grp.foundations.order-of-element]],
+    [[grp.foundations.order-of-power]].'
+- atom: grp.cosets.quotient-group
+  citation: '[[grp.cosets.lagrange]], [[grp.cosets.quotient-group]], [[grp.foundations.order-of-element]],
+    [[grp.foundations.order-of-power]].'
+- atom: grp.foundations.order-of-element
+  citation: '[[grp.cosets.lagrange]], [[grp.cosets.quotient-group]], [[grp.foundations.order-of-element]],
+    [[grp.foundations.order-of-power]].'
+- atom: grp.foundations.order-of-power
+  citation: '[[grp.cosets.lagrange]], [[grp.cosets.quotient-group]], [[grp.foundations.order-of-element]],
+    [[grp.foundations.order-of-power]].'
+legacy_target: grp.abelian.cauchy-abelian
+references:
+- grp.cosets.lagrange
+- grp.cosets.quotient-group
+- grp.foundations.order-of-element
+- grp.foundations.order-of-power
+annotations:
+  uses_note:
+  - '[[grp.cosets.lagrange]], [[grp.cosets.quotient-group]], [[grp.foundations.order-of-element]], [[grp.foundations.order-of-power]].'
+  packaging:
+  - Strong induction on $|G|$, with two cases.

@@ -1,0 +1,24 @@
+id: grp.linear.unitriangular-group.proof-stabilise-the-standard-flag.comparison
+kind: comparison
+cluster: linear
+status: draft
+body: '**Comparing the two proofs.** They rest on different ideas. Proof A computes in the ring of matrices:
+  the commutator of two group elements is, to leading order, the commutator $AB - BA$ of two matrices,
+  and $AB - BA$ can be computed and made non-zero on purpose. That gives every equality in the theorem,
+  including the upper central series, which needs a commutator that is provably *not* small. Proof B never
+  multiplies two matrices of $U_n(F)$ against each other; it uses only that each one moves $V_m$ into
+  $V_m$ and acts as the identity on each quotient $V_m / V_{m-1}$. So it gives inclusions and the bound
+  on the class, and for the equalities it borrows Proof A''s elementary commutators. In return Proof B
+  generalises where Proof A cannot: replace the vector space $F^n$ by any group $W$ with a chain of subgroups
+  $1 = W_0 \le W_1 \le \cdots \le W_n = W$, each normal in $W$, and $U_n(F)$ by the automorphisms of $W$
+  that carry each $W_m$ to itself and act as the identity on each $W_m / W_{m-1}$; the same argument,
+  in the semidirect product of $W$ by that group of automorphisms, shows that this group is nilpotent
+  of class at most $n - 1$ (a theorem of Kaloujnine). There is no ring of matrices there to compute in.'
+source:
+  path: lessons/groups/linear/05-unitriangular-and-heisenberg.md
+  first: 333
+  last: 378
+source_proof_group:
+- grp.linear.unitriangular-group.proof-powers-of-the-strictly-upper-triangular-matrices
+- grp.linear.unitriangular-group.proof-stabilise-the-standard-flag
+references: []

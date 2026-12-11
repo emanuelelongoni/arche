@@ -1,0 +1,37 @@
+id: grp.zoo.a4-tetrahedron.proof-act-on-the-four-vertices
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof A of the tetrahedron theorem: count by orbit and stabiliser, then name the image.**
+
+  *Idea.* $T$ moves $v_1$ to every vertex and fixes it by exactly three rotations, so $|T| = 4 \cdot 3 = 12$. The action on the vertices is faithful, so $T$ is a subgroup of order 12 in $S_4$, and there is only one.
+
+  *$T$ is a group and $\rho$ is a homomorphism.* The identity is in $T$. A composite of two orthogonal maps of determinant 1 that permute the vertices is again one, and so is the inverse of one. If $g(v_i) = v_{\rho(g)(i)}$ and $h(v_i) = v_{\rho(h)(i)}$, then $gh(v_i) = g(v_{\rho(h)(i)}) = v_{\rho(g)(\rho(h)(i))}$, so $\rho(gh) = \rho(g)\rho(h)$ with permutations composed right to left.
+
+  *$\rho$ is injective.* The vectors $v_1, v_2, v_3$ are linearly independent: the determinant of the matrix with rows $v_1, v_2, v_3$ is $4$. A linear map fixing a basis is the identity, so $\rho(g) = e$ forces $g = \mathrm{id}$.
+
+  *The orbit of $v_1$.* The half turns about the three coordinate axes are the diagonal matrices with entries $(1, -1, -1)$, $(-1, 1, -1)$, $(-1, -1, 1)$. They are orthogonal of determinant 1, and they send $v_1$ to $v_2$, $v_3$, $v_4$ respectively, while permuting the four vertices (Case 2). So the orbit of $v_1$ is all four vertices.
+
+  *The stabiliser of $v_1$.* Let $T_1 = \lbrace g \in T : g(v_1) = v_1 \rbrace$. Each $g \in T_1$ permutes $v_2, v_3, v_4$, and by injectivity of $\rho$ different elements permute them differently; so $T_1$ is isomorphic to a subgroup of the six permutations of three things. It contains the map $(x, y, z) \mapsto (z, x, y)$, which cycles $v_2, v_3, v_4$, so it has an element of order 3. It contains no $g$ that swaps two of $v_2, v_3, v_4$: such a $g$ would fix $v_1$ and the third vertex, say $v_k$, which are linearly independent. Let $n$ be a non-zero vector orthogonal to both. As $g$ is orthogonal and fixes $v_1$ and $v_k$, it maps $n$ to a vector of the same length orthogonal to both, so $g(n) = \pm n$. In the basis $v_1, v_k, n$ the matrix of $g$ is diagonal with entries $1, 1, \pm 1$, and $\det g = 1$ forces $g(n) = n$; then $g$ fixes a basis, so $g = \mathrm{id}$, which swaps nothing. A subgroup of the permutations of three things with an element of order 3 and no transposition has order 3. So $|T_1| = 3$.
+
+  *Order and image.* By orbit–stabiliser ([[grp.actions.orbit-stabiliser-finite-count]]), $|T| = 4 \cdot 3 = 12$; this is [[tech.compute-order-by-orbit-and-stabiliser]]. So $\rho(T)$ is a subgroup of $S_4$ of order 12, which is $A_4$ by [[grp.zoo.a4-unique-subgroup-of-order-12-in-s4]]. The twelve rotations of Case 2 lie in $T$, so they are all of $T$. $\blacksquare$
+source:
+  path: lessons/groups/zoo/09-alternating-group-a4.md
+  first: 383
+  last: 400
+cited_uses:
+- atom: grp.actions.orbit-stabiliser-finite-count
+  citation: '[[grp.actions.orbit-stabiliser-finite-count]], [[grp.zoo.a4-unique-subgroup-of-order-12-in-s4]].'
+- atom: grp.zoo.a4-unique-subgroup-of-order-12-in-s4
+  citation: '[[grp.actions.orbit-stabiliser]], [[grp.zoo.a4-unique-subgroup-of-order-12-in-s4]].'
+legacy_target: grp.zoo.a4-tetrahedron
+references:
+- grp.actions.orbit-stabiliser-finite-count
+- grp.zoo.a4-unique-subgroup-of-order-12-in-s4
+- tech.compute-order-by-orbit-and-stabiliser
+annotations:
+  uses_note:
+  - '[[grp.actions.orbit-stabiliser-finite-count]], [[grp.zoo.a4-unique-subgroup-of-order-12-in-s4]].'
+  packaging:
+  - Direct.

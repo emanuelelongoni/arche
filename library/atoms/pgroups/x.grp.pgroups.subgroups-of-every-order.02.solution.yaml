@@ -1,0 +1,29 @@
+id: x.grp.pgroups.subgroups-of-every-order.02.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** (a) $Z = \lbrace (0, 0, c) : c \in \mathbb{F}_3 \rbrace$. (b) $\lbrace e \rbrace < Z < \lbrace (a, 0, c) \rbrace < G$. (c) One, namely $Z$.
+
+  (a) $(a, b, c)(a', b', c')$ and $(a', b', c')(a, b, c)$ differ only in the last entry, by $a b' - a' b$. So $(a, b, c)$ is central exactly when $a b' = a' b$ for all $a', b'$; taking $(a', b') = (0, 1)$ gives $a = 0$ and taking $(1, 0)$ gives $b = 0$.
+
+  (b) $Z$ is normal because it is central. The map $(a, b, c) \mapsto b$ is a homomorphism onto $\mathbb{F}_3$ under addition, by the formula for the product; its kernel $\lbrace (a, 0, c) \rbrace$ has $9$ elements and is normal, and it contains $Z$.
+
+  (c) A normal subgroup of order $3$ of a $3$-group is central ([[grp.pgroups.normal-of-order-p-central]]), so it lies in $Z$; it has the same order as $Z$, so it is $Z$.
+source:
+  path: lessons/groups/pgroups/04-subgroups-of-every-order.md
+  first: 379
+  last: 402
+solves: x.grp.pgroups.subgroups-of-every-order.02
+techniques: []
+references:
+- grp.pgroups.normal-of-order-p-central
+- grp.zoo.heisenberg-p
+- lesson.grp.pgroups.normal-meets-centre
+annotations:
+  technique_note:
+  - None from the registry. The centre is read off the product formula, normality comes from a homomorphism
+    and from centrality, and (c) applies a theorem of [[lesson.grp.pgroups.normal-meets-centre]].
+  related_uses:
+  - The same computation for every prime $p$ is in [[grp.zoo.heisenberg-p]]. Exercise 10 counts the normal
+    subgroups of order $p^2$, which here number $4$.

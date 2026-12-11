@@ -1,0 +1,34 @@
+id: grp.free.associativity-on-generators.proof-middle-associative-elements-closed
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof that associativity can be checked on generators.**
+
+  *Idea.* The elements that may stand in the middle of a bracketing without harm form a closed set; it contains $T$; so it is everything.
+
+  Let $A$ be the set of $s \in M$ such that $(xs)y = x(sy)$ for all $x, y \in M$. By hypothesis $T \subseteq A$. Let $s, t \in A$ and $x, y \in M$. Then
+
+  $$\begin{aligned}
+  (x(st))y &= ((xs)t)y && \text{by } s \in A \text{ applied to the pair } x, t, \\
+  &= (xs)(ty) && \text{by } t \in A \text{ applied to the pair } xs, y, \\
+  &= x(s(ty)) && \text{by } s \in A \text{ applied to the pair } x, ty, \\
+  &= x((st)y) && \text{by } t \in A \text{ applied to the pair } s, y.
+  \end{aligned}$$
+
+  So $st \in A$: the set $A$ is closed under the operation. It contains $T$, and $T$ generates $M$, so $A = M$. That is, $(xz)y = x(zy)$ for all $x, y, z \in M$. $\blacksquare$
+source:
+  path: lessons/groups/free/01-words-and-relations.md
+  first: 272
+  last: 290
+cited_uses:
+- atom: grp.foundations.binary-operation
+  citation: '[[grp.foundations.binary-operation]].'
+legacy_target: grp.free.associativity-on-generators
+references:
+- grp.foundations.binary-operation
+annotations:
+  uses_note:
+  - '[[grp.foundations.binary-operation]].'
+  packaging:
+  - 'Direct: the set of elements with the property is shown to be closed and to contain the generators.'

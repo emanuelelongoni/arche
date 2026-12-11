@@ -1,0 +1,33 @@
+id: x.grp.extensions.transfer.06.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** False: $V_R(g) = V(g)$ always.
+
+  Take inverses in $r_i\, g = h_i\, r_{\sigma(i)}$: $g^{-1} r_i^{-1} = r_{\sigma(i)}^{-1} h_i^{-1}$. Put $t_i = r_i^{-1}$. Since $(H r)^{-1} = r^{-1} H$, inversion carries the right cosets of $H$ to the left cosets, so $t_1, \dots, t_n$ is a left transversal of $H$. The equation reads $g^{-1} t_i = t_{\sigma(i)}\, h_i^{-1}$: for the left transversal $t_1, \dots, t_n$, the factor of $g^{-1}$ at $i$ is $h_i^{-1}$. So
+
+  $$V(g^{-1}) = h_1^{-1} \cdots h_n^{-1} H' = \left( h_1 \cdots h_n H' \right)^{-1} = V_R(g)^{-1},$$
+
+  reordering in the abelian group $H/H'$. Since $V$ is a homomorphism, $V(g^{-1}) = V(g)^{-1}$, so $V_R(g) = V(g)$. In particular $V_R(g)$ does not depend on the right transversal either.
+source:
+  path: lessons/groups/extensions/06-transfer.md
+  first: 421
+  last: 440
+solves: x.grp.extensions.transfer.06
+techniques:
+- atom: tech.check-well-definedness
+  citation: '[[tech.check-well-definedness]]. Two recipes for the same object are compared by turning
+    one into the other.'
+references:
+- grp.cosets.index
+- grp.extensions.transfer
+- tech.check-well-definedness
+annotations:
+  technique_note:
+  - '[[tech.check-well-definedness]]. Two recipes for the same object are compared by turning one into
+    the other.'
+  related_uses:
+  - The same trick, inversion swapping left and right cosets, shows that the numbers of left and of right
+    cosets of a subgroup are equal ([[grp.cosets.index]]). Changing the transversal inside one recipe
+    is part 2 of [[grp.extensions.transfer]].

@@ -1,0 +1,14 @@
+id: grp.sylow.false-every-sylow-of-pqr-normal.witness
+kind: witness
+cluster: sylow
+status: draft
+body: |-
+  At the smallest prime: $S_3 \times C_5$, of order $30$, has $n_2 = 3$, and $D_{15}$ has $n_2 = 15$. At the middle prime: the group $\mathrm{AGL}_1(7)$ of maps $x \mapsto ax + b$ modulo $7$ with $a \ne 0$, of order $42 = 2 \cdot 3 \cdot 7$. Its elements of order $3$ are the maps with $a \in \lbrace 2, 4 \rbrace$; each fixes exactly one point, and the maps $x \mapsto a(x - c) + c$ with $a \in \lbrace 1, 2, 4 \rbrace$ form a subgroup of order $3$ for each of the $7$ points $c$. So $n_3 = 7$ (and also $n_2 = 7$). Its element orders are $1$ of order $1$, $7$ of order $2$, $14$ of order $3$, $14$ of order $6$ and $6$ of order $7$. Order $42$ is the smallest witness at the middle prime: the orders $pqr$ begin $30, 42, 66$, and at $30$ the middle prime is normal.
+
+  *Where the argument fails.* Step 1 of Proof A gives $n_r \in \lbrace 1, pq \rbrace$ because both other primes are less than $r$. For $q$ the allowed values are those of $\lbrace 1, r, pr \rbrace$ that are $1$ modulo $q$, and $r$ can be one of them ($7 \equiv 1 \pmod 3$). Then the count leaves room: in $\mathrm{AGL}_1(7)$ the $6 + 14 + 7 = 27$ elements of prime order are far fewer than $42$.
+source:
+  path: lessons/groups/sylow/08-counting-elements.md
+  first: 430
+  last: 438
+refutes: grp.sylow.false-every-sylow-of-pqr-normal
+references: []

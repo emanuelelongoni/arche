@@ -1,0 +1,33 @@
+id: x.grp.order.zorn.09.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  (a) $\mathbb{Q} \times C_2$, whose only maximal subgroup is $\mathbb{Q} \times \lbrace 0 \rbrace$ ([[grp.order.false-proper-subgroup-in-maximal]]). It is not cyclic: a cyclic group is $\mathbb{Z}$ or finite, $\mathbb{Q} \times C_2$ is infinite, and it has the element $(0, 1)$ of order $2$, which $\mathbb{Z}$ does not.
+
+  (b) Let $G$ be finitely generated with exactly one maximal subgroup $M$. Since $M \ne G$, there is $x \in G \setminus M$. If $\langle x \rangle \ne G$, then $\langle x \rangle$ is a proper subgroup and lies in a maximal subgroup by [[grp.order.maximal-subgroup-exists]]; that subgroup is $M$, so $x \in M$, which is false. So $G = \langle x \rangle$ is cyclic. A cyclic group is $\mathbb{Z}$ or $C_n$ ([[grp.foundations.subgroups-of-cyclic]]). $\mathbb{Z}$ has infinitely many maximal subgroups $p\mathbb{Z}$. In $C_n$ the subgroups correspond to the divisors $d$ of $n$, one containing another exactly when its order is a multiple of the other's, so the maximal subgroups are those of order $n/p$ for the primes $p$ dividing $n$. There is exactly one such prime exactly when $n = p^k$ with $k \ge 1$ ($C_1$ has no maximal subgroup). Conversely $C_{p^k}$, $k \ge 1$, has the one maximal subgroup of order $p^{k-1}$.
+
+  Finite generation is needed in (b), by (a). The script checks the count of maximal subgroups of $C_n$ for $n \le 40$.
+source:
+  path: lessons/groups/order/07-zorn.md
+  first: 747
+  last: 764
+solves: x.grp.order.zorn.09
+techniques:
+- atom: tech.test-against-infinite-groups
+  citation: '[[tech.test-against-infinite-groups]] in (a): a witness cannot be finitely generated, so
+    one looks among $\mathbb{Q}$ and its relatives.'
+references:
+- grp.foundations.subgroups-of-cyclic
+- grp.foundations.unique-maximal-subgroup
+- grp.order.eg-maximal-subgroups-of-z
+- grp.order.false-proper-subgroup-in-maximal
+- grp.order.false-unique-maximal-is-greatest
+- grp.order.maximal-subgroup-exists
+- tech.test-against-infinite-groups
+annotations:
+  technique_note:
+  - '[[tech.test-against-infinite-groups]] in (a): a witness cannot be finitely generated, so one looks
+    among $\mathbb{Q}$ and its relatives.'
+  related_uses:
+  - '[[grp.order.false-unique-maximal-is-greatest]]; [[grp.foundations.unique-maximal-subgroup]]; [[grp.order.eg-maximal-subgroups-of-z]].'

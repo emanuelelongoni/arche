@@ -1,0 +1,40 @@
+id: x.tech.count-two-ways.14.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* A finite group is cyclic when it has an element of order $n$. The hypothesis bounds the number of elements of each order, and the elements of $G$ are sorted by order with every order dividing $n$. So count $G$ by orders, and compare with the same count for the cyclic group $C_n$, which is the identity $\sum_{d \mid n} \varphi(d) = n$ of the worked instance.
+
+  For each divisor $d$ of $n$ let $\psi(d)$ be the number of elements of $G$ of order $d$. The order of every element divides $n$ ([[grp.cosets.order-of-element-divides]]), so counting $G$ by orders gives
+
+  $$n = \sum_{d \mid n} \psi(d).$$
+
+  *Claim: $\psi(d) \le \varphi(d)$ for every $d$.* If $\psi(d) = 0$ this holds. Otherwise take $x$ of order $d$. The $d$ elements of $\langle x \rangle$ all satisfy $y^d = e$, and by hypothesis there are at most $d$ solutions, so the solutions of $y^d = e$ are exactly the elements of $\langle x \rangle$. Every element of order $d$ is a solution, so it lies in $\langle x \rangle$, and it generates $\langle x \rangle$. A cyclic group of order $d$ has $\varphi(d)$ generators, so $\psi(d) = \varphi(d)$.
+
+  By [[tech.count-two-ways.eg-totient-sum]], $\sum_{d \mid n} \varphi(d) = n$. So
+
+  $$n = \sum_{d \mid n} \psi(d) \le \sum_{d \mid n} \varphi(d) = n,$$
+
+  and equality holds term by term. In particular $\psi(n) = \varphi(n) \ge 1$: $G$ has an element of order $n$, and is cyclic.
+source:
+  path: lessons/techniques/count-two-ways.md
+  first: 542
+  last: 567
+solves: x.tech.count-two-ways.14
+techniques:
+- atom: tech.count-two-ways
+  citation: '[[tech.count-two-ways]]: $G$ is counted by orders, and compared with $C_n$ counted the same
+    way.'
+references:
+- grp.abelian.finite-subgroup-of-field-cyclic
+- grp.cosets.order-of-element-divides
+- grp.foundations.totient-sum
+- grp.sylow.elements-of-order-p
+- tech.count-two-ways
+- tech.count-two-ways.eg-totient-sum
+annotations:
+  technique_note:
+  - '[[tech.count-two-ways]]: $G$ is counted by orders, and compared with $C_n$ counted the same way.'
+  related_uses:
+  - '[[grp.foundations.totient-sum]], where $C_n$ is counted by orders in the same way; [[grp.abelian.finite-subgroup-of-field-cyclic]],
+    which applies this exercise to a field, where $x^d = 1$ has at most $d$ roots; [[grp.sylow.elements-of-order-p]].'

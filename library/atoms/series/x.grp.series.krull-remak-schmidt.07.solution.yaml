@@ -1,0 +1,33 @@
+id: x.grp.series.krull-remak-schmidt.07.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **(a) False.** Both groups are finite. If they were isomorphic, part 1 of [[grp.series.cancellation-and-roots]] would give $D_4 \cong Q_8$. But $D_4$ has five elements of order $2$ and $Q_8$ has one ([[grp.zoo.d4]], [[grp.zoo.q8]]).
+
+  **(b) True.** $D_6 \cong S_3 \times C_2$ ([[grp.series.decomposition-of-dihedral-groups]], part 2) and $C_6 \cong C_2 \times C_3$ ([[grp.products.crt]]). So both groups are isomorphic to $S_3 \times C_2 \times C_3$, after reordering the factors.
+source:
+  path: lessons/groups/series/13-krull-remak-schmidt.md
+  first: 839
+  last: 857
+solves: x.grp.series.krull-remak-schmidt.07
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.distinguish-by-an-invariant]] in (a), after cancellation has reduced the question
+    to $D_4$ against $Q_8$: the number of elements of order $2$.'
+references:
+- grp.products.cancellation
+- grp.products.crt
+- grp.series.cancellation-and-roots
+- grp.series.decomposition-of-dihedral-groups
+- grp.series.eg-cancellation-used
+- grp.zoo.d4
+- grp.zoo.q8
+- tech.distinguish-by-an-invariant
+annotations:
+  technique_note:
+  - '[[tech.distinguish-by-an-invariant]] in (a), after cancellation has reduced the question to $D_4$
+    against $Q_8$: the number of elements of order $2$.'
+  related_uses:
+  - '[[grp.series.eg-cancellation-used]]; Exercise 8 separates the two groups of (a) without cancelling;
+    [[grp.products.cancellation]].'

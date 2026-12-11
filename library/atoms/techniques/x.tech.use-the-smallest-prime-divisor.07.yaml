@@ -1,0 +1,23 @@
+id: x.tech.use-the-smallest-prime-divisor.07
+kind: problem
+cluster: techniques
+status: draft
+body: |-
+  The lines below, in the right order, prove that every group $G$ of order $105$ has a normal subgroup of order $35$ and a normal subgroup of order $7$. Two lines do not belong. Give the order and name the two.
+
+  - **A.** In $M$, a subgroup of order $7$ has index $5$, the smallest prime dividing $35$, so it is normal in $M$, and it is the only subgroup of $M$ of order $7$.
+  - **B.** The Sylow $3$-subgroup has index $35$, so it is normal.
+  - **C.** If $n_5 = 21$ and $n_7 = 15$, there would be $21 \cdot 4 + 15 \cdot 6 = 174$ elements of order $5$ or $7$, more than $105$. So $G$ has a normal subgroup $S$ of order $5$ or of order $7$.
+  - **D.** Conjugation by any $g \in G$ carries $M$ to itself and so carries the only subgroup of $M$ of order $7$ to itself; it is normal in $G$.
+  - **E.** By the Sylow theorems $n_5 \in \lbrace 1, 21 \rbrace$ and $n_7 \in \lbrace 1, 15 \rbrace$.
+  - **F.** $G/S$ has order $21$ or $15$. In either case it has a subgroup of index $3$, of order $7$ or $5$, and $3$ is the smallest prime dividing $|G/S|$, so that subgroup is normal; its preimage $M$ is a normal subgroup of $G$ of order $35$.
+  - **G.** $7$ is the largest prime dividing $105$, so a subgroup of index $7$ is normal.
+source:
+  path: lessons/techniques/use-the-smallest-prime-divisor.md
+  first: 351
+  last: 378
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

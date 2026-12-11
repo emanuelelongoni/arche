@@ -1,0 +1,18 @@
+id: grp.series.false-injective-endomorphism-is-surjective-under-min-sn.witness
+kind: witness
+cluster: series
+status: draft
+body: |-
+  $S = \mathrm{FAlt}(\mathbb{N})$, which satisfies Min-sn and Min-n because it is simple. For $\sigma \in S$ define a map $f(\sigma) : \mathbb{N} \to \mathbb{N}$ by
+
+  $$f(\sigma)(1) = 1, \qquad f(\sigma)(n + 1) = \sigma(n) + 1 \quad (n \ge 1).$$
+
+  So $f(\sigma)$ acts on $\lbrace 2, 3, \dots \rbrace$ as $\sigma$ acts on $\lbrace 1, 2, \dots \rbrace$, with every label raised by $1$. It is a permutation of $\mathbb{N}$ that moves $n + 1$ exactly when $\sigma$ moves $n$, so it moves finitely many points; and if $\sigma$ is a product of transpositions $(i\ j)$, then $f(\sigma)$ is the product of the transpositions $(i{+}1\ \ j{+}1)$ in the same order, so it is even when $\sigma$ is. Also $f(\sigma\rho)(n+1) = \sigma(\rho(n)) + 1 = f(\sigma)(\rho(n) + 1) = f(\sigma)\bigl(f(\rho)(n+1)\bigr)$, and both sides fix $1$, so $f$ is a homomorphism $S \to S$. It is injective, since $f(\sigma)$ determines $\sigma$. It is not surjective: every $f(\sigma)$ fixes $1$, and $(1\,2\,3) \in S$ does not.
+
+  *Where the argument fails.* The proof of part 2 applies the descending condition to the images $f^k(S)$. Here $f^k(S)$ is the set of elements of $S$ fixing each of $1, \dots, k$, and $f(S) > f^2(S) > \cdots$ is strictly descending. These are subgroups of $S$ that are not subnormal, since the only subnormal subgroups of $S$ are $1$ and $S$; so Min-sn says nothing about them. Kernels are normal; images are not.
+source:
+  path: lessons/groups/series/10-chain-conditions.md
+  first: 518
+  last: 530
+refutes: grp.series.false-injective-endomorphism-is-surjective-under-min-sn
+references: []

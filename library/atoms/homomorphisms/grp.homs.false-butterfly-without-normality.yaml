@@ -1,0 +1,24 @@
+id: grp.homs.false-butterfly-without-normality
+kind: refuted-claim
+cluster: homomorphisms
+status: draft
+body: |-
+  **False: "the butterfly lemma holds when $A_0$ is only a subgroup of $A$" (the hypothesis $A_0 \trianglelefteq A$, dropped).**
+
+  *Why it is tempting.* The statement of the lemma mentions only products and intersections, which make sense for any subgroups; and in an abelian group every subgroup is normal, so the examples one tries first never test the hypothesis.
+
+  *Witness 1: $L$ is not a subgroup.* $G = A = S_3$, $A_0 = \lbrace e, (1\,2) \rbrace$, $B = \lbrace e, (1\,3) \rbrace$, $B_0 = \lbrace e \rbrace$. Then $C = A \cap B = B$, and
+
+  $$L = A_0 C = \lbrace e,\ (1\,2),\ (1\,3),\ (1\,2)(1\,3) \rbrace = \lbrace e,\ (1\,2),\ (1\,3),\ (1\,3\,2) \rbrace$$
+
+  has $4$ elements, and $4$ does not divide $6$, so $L$ is not a subgroup of $S_3$ ([[grp.cosets.lagrange]]).
+
+  *Witness 2: $L$ is a subgroup but $L_0$ is not normal in it.* $G = A = S_3$, $A_0 = \lbrace e, (1\,2) \rbrace$, $B = S_3$, $B_0 = \lbrace e \rbrace$. Then $C = S_3$, $L = A_0 S_3 = S_3$ and $L_0 = A_0$, and $(1\,3)(1\,2)(1\,3)^{-1} = (2\,3) \notin A_0$; so $L_0$ is not normal in $L$ and $L/L_0$ is not a group. The bottom of the body, $K = (A_0 \cap B)\lbrace e \rbrace = A_0$, is not normal in $C = S_3$ either.
+
+  *Where the argument fails.* In Proof A of the normality theorem, at the first use of $A_0 \trianglelefteq A$: for $x \in C$ and $y \in A_0$ the conjugate $xyx^{-1}$ need not lie in $A_0$. In Witness 1, $C$ does not normalise $A_0$, so the product $A_0 C$ is not a subgroup; in Witness 2, $C = S_3$ does not normalise $A_0$ or $A_0 \cap B$. What the proofs need is exactly that $C$ normalises $A_0$ and $B_0$ (Exercise 16), and in both witnesses that fails. The hypothesis $B_0 \trianglelefteq B$ is needed for the same reason, by the mirror witnesses.
+source:
+  path: lessons/groups/homomorphisms/08-butterfly.md
+  first: 395
+  last: 409
+references:
+- grp.cosets.lagrange

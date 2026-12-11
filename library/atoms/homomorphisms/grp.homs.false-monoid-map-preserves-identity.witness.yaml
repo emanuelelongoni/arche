@@ -1,0 +1,15 @@
+id: grp.homs.false-monoid-map-preserves-identity.witness
+kind: witness
+cluster: homomorphisms
+status: draft
+body: |-
+  Let $M$ be the monoid with elements $0$ and $1$ under ordinary multiplication; its identity is $1$. The constant map $f(x) = 0$ from $M$ to $M$ preserves products, since $f(xy) = 0 = 0 \cdot 0 = f(x) f(y)$. But $f(1) = 0 \ne 1$. A witness with a larger image: $x \mapsto \begin{pmatrix} x & 0 \\ 0 & 0 \end{pmatrix}$ from the real numbers under multiplication to the real $2 \times 2$ matrices under multiplication preserves products and sends $1$ to a matrix that is not the identity matrix.
+
+  *Where the argument fails.* Part 1 of the proof of [[grp.homs.hom-preserves-structure]] reaches $f(e) = f(e) f(e)$ and then multiplies by $f(e)^{-1}$. In the witness, $f(1) = 0$ satisfies $0 = 0 \cdot 0$, but $0$ has no inverse in $M$, so the step cannot be taken. A monoid can have elements other than its identity that equal their own square; a group cannot. This is why the definition of a homomorphism of monoids requires $f(1) = 1$ separately.
+source:
+  path: lessons/groups/homomorphisms/01-homomorphisms.md
+  first: 323
+  last: 331
+refutes: grp.homs.false-monoid-map-preserves-identity
+references:
+- grp.homs.hom-preserves-structure

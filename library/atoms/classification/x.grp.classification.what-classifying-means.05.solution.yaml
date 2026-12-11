@@ -1,0 +1,43 @@
+id: x.grp.classification.what-classifying-means.05.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  Write $D_6 = \lbrace r^i, r^i s : 0 \le i \le 5 \rbrace$, with $r$ a rotation of order $6$, $s$ a reflection, and $s r s^{-1} = r^{-1}$ ([[grp.zoo.dn]]). Look inside $D_6$ for the two factors.
+
+  *A copy of $C_2$.* Let $K = \lbrace e, r^3 \rbrace$. Since $s r^3 s^{-1} = r^{-3} = r^3$, and $r^3$ commutes with every power of $r$, the element $r^3$ commutes with the generators $r$ and $s$, hence with everything. So $K$ is central, and in particular normal.
+
+  *A copy of $S_3$.* Let $a = r^2$, of order $3$, and let $H = \lbrace a^i s^j : 0 \le i \le 2,\ 0 \le j \le 1 \rbrace = \lbrace e, r^2, r^4, s, r^2 s, r^4 s \rbrace$. From $s a s^{-1} = a^{-1}$ we get $s a^k = a^{-k} s$, so the product of two such elements is
+
+  $$a^i s^j \cdot a^k s^l = a^{i + (-1)^j k} s^{j + l},$$
+
+  with the exponent of $a$ read modulo $3$ and that of $s$ modulo $2$; hence $H$ is closed under multiplication and is a subgroup. In $S_3$ put $x = (1\,2\,3)$ and $y = (1\,2)$. Then $x^3 = y^2 = e$ and $y x y^{-1} = (2\,1\,3) = x^{-1}$, so the same rule $x^i y^j \cdot x^k y^l = x^{i + (-1)^j k} y^{j+l}$ holds, and the six products $x^i y^j$ are the six elements of $S_3$ ([[grp.zoo.s3]]). The bijection $x^i y^j \mapsto a^i s^j$ therefore respects the multiplication, so $H \cong S_3$. Also $H$ has index $2$ in $D_6$, so it is normal ([[grp.cosets.index-two-normal]]).
+
+  *They fill $D_6$ and meet only in $e$.* $H \cap K = \lbrace e \rbrace$, because $r^3$ is not among $e, r^2, r^4$ and is not a reflection. Then $|HK| = 6 \cdot 2 / 1 = 12$ by [[grp.cosets.product-formula]], so $HK = D_6$.
+
+  A group with two normal subgroups $H$ and $K$ that meet in $e$ and whose product is the whole group is their internal direct product ([[grp.products.internal-direct-product]]). Hence $D_6 \cong H \times K \cong S_3 \times C_2$. $\blacksquare$
+
+  The map can be written out: $(\sigma, z^j) \mapsto \sigma' r^{3j}$, where $\sigma \mapsto \sigma'$ is an isomorphism $S_3 \to H$ and $z$ generates $C_2$.
+source:
+  path: lessons/groups/classification/01-what-classifying-means.md
+  first: 417
+  last: 444
+solves: x.grp.classification.what-classifying-means.05
+techniques:
+- atom: tech.recognise-a-product-from-inside
+  citation: '[[tech.recognise-a-product-from-inside]].'
+references:
+- grp.classification.order-30
+- grp.cosets.index-two-normal
+- grp.cosets.product-formula
+- grp.products.internal-direct-product
+- grp.zoo.dn
+- grp.zoo.s3
+- tech.recognise-a-product-from-inside
+annotations:
+  technique_note:
+  - '[[tech.recognise-a-product-from-inside]].'
+  related_uses:
+  - The same recognition gives $D_{2m} \cong D_m \times C_2$ for every odd $m$, and it is how some of
+    the groups of order $30$ are split ([[grp.classification.order-30]]). Exercise 8 is a wrong proof
+    of the same fact.

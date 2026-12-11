@@ -1,0 +1,36 @@
+id: x.tech.do-linear-algebra-over-fp.10.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* The statement is about the centre, and the lines that reach for a vector space, C and F, each assert something that the hypotheses do not give. The proof that works uses that a group of prime-power order has a non-trivial centre and that a quotient by the centre is never cyclic and non-trivial.
+
+  **Answer.** B, E, D, A. Lines C and F do not belong.
+
+  This is the only order, because each line needs the one before it. B introduces $G$ and $Z$, which the other lines use. E gives the two possible orders of $Z$. D speaks of "these two orders", so it follows E, and it names $g$. A begins "Then", continuing D's supposition, and uses $g$. In E, the centre is not trivial by [[grp.pgroups.centre-nontrivial]]. In A, the step is [[grp.cosets.quotient-by-centre-cyclic]].
+
+  Line C is false: in $Q_8$ (with $p = 2$) the element $i$ has order $4$, and the group $C_9 \rtimes C_3$ of order $27$ has elements of order $9$. Besides, an exponent alone does not make a group a vector space ([[tech.do-linear-algebra-over-fp.false-exponent-p-is-enough]]): the line would also need $G/Z$ to be abelian, which it does not show. Line F is false for every $G$ in the statement: if $G/\Phi(G)$ had dimension $3$ then $\Phi(G)$ would be trivial, and since $\Phi(G) = G'G^p$ for a finite $p$-group ([[tech.do-linear-algebra-over-fp.eg-burnside-basis]]), $G'$ would be trivial and $G$ abelian. In $D_4$, for instance, $\Phi(D_4) = \langle r^2 \rangle$ and the dimension is $2$.
+
+  The proved statement is a familiar one: in $D_4$ and $Q_8$ the centre has order $2$, and in the Heisenberg group and in $C_9 \rtimes C_3$ it has order $3$.
+source:
+  path: lessons/techniques/do-linear-algebra-over-fp.md
+  first: 430
+  last: 458
+solves: x.tech.do-linear-algebra-over-fp.10
+techniques:
+- atom: tech.rule-out-cyclic-central-quotient
+  citation: '[[tech.rule-out-cyclic-central-quotient]].'
+references:
+- grp.cosets.quotient-by-centre-cyclic
+- grp.pgroups.centre-nontrivial
+- grp.pgroups.order-p-cubed
+- grp.pgroups.order-p-squared
+- tech.do-linear-algebra-over-fp.eg-burnside-basis
+- tech.do-linear-algebra-over-fp.false-exponent-p-is-enough
+- tech.rule-out-cyclic-central-quotient
+annotations:
+  technique_note:
+  - '[[tech.rule-out-cyclic-central-quotient]].'
+  related_uses:
+  - '[[grp.pgroups.order-p-squared]], where the same two facts show that a group of order $p^2$ is abelian;
+    [[grp.pgroups.order-p-cubed]]; [[grp.cosets.quotient-by-centre-cyclic]].'

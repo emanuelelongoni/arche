@@ -1,0 +1,31 @@
+id: grp.cosets.index-two-normal.proof-action-on-the-two-cosets.comparison
+kind: comparison
+cluster: cosets
+status: draft
+body: '**Comparing the three proofs.** Proof A works with the cosets as sets and needs both sides; it
+  shows the strongest form of part 1, that the two partitions are literally the same. Proof B never mentions
+  right cosets: it uses only that $gH = G \setminus H$ for $g \notin H$, and it is the shortest route
+  to condition 2. Proof C gives more structure: it exhibits $H$ as the kernel of a homomorphism from $G$
+  to the group of permutations of a two-point set, which has two elements, and that homomorphism is the
+  parity map $\varepsilon_H$ of [[grp.cosets.index-two-parity]] in disguise. It is also the only one of
+  the three that survives for larger index: for a subgroup of index $p$, where $p$ is the smallest prime
+  dividing $|G|$, the kernel of the action on the $p$ cosets is still the right object, though the last
+  step needs a count instead of "a permutation of a two-point set that fixes one point must fix the other
+  too" ([[grp.actions.smallest-prime-index]]; Exercise 21). Proofs A and B both turn on the same fact,
+  that the second left coset is the complement, and in that sense they are one idea in two packagings;
+  Proof C is a second idea. Proof A was met first as observation 3 in the solution of [[x.grp.cosets.cosets.15]],
+  and Proof B, together with the step from it to part 1, in the closing remark of [[x.grp.cosets.conjugation.06]];
+  this lesson states the result and gives Proofs A and B their place.'
+source:
+  path: lessons/groups/cosets/10-index-two.md
+  first: 234
+  last: 251
+source_proof_group:
+- grp.cosets.index-two-normal.proof-complement-is-the-other-coset
+- grp.cosets.index-two-normal.proof-chase-a-conjugate
+- grp.cosets.index-two-normal.proof-action-on-the-two-cosets
+references:
+- grp.actions.smallest-prime-index
+- grp.cosets.index-two-parity
+- x.grp.cosets.conjugation.06
+- x.grp.cosets.cosets.15

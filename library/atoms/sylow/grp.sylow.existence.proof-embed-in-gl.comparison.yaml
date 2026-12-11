@@ -1,0 +1,23 @@
+id: grp.sylow.existence.proof-embed-in-gl.comparison
+kind: comparison
+cluster: sylow
+status: draft
+body: |-
+  **Comparing the proofs of existence.** The three proofs have three different ideas, and the fourth, in the lesson on conjugacy and counting, has a fourth.
+
+  - *What each uses.* Proof A uses only the orbit–stabiliser theorem, the lemma on stabilisers of subsets and a congruence for one binomial coefficient: no Cauchy's theorem, no class equation, no quotient group. Proof B uses the class equation, quotient groups and Cauchy's theorem for abelian groups. Proof C uses Cayley's theorem, matrices over $\mathbb{F}_p$, the order of $GL_N(\mathbb{F}_p)$ and the descent theorem, whose proof is an orbit count on cosets. The fourth proof, [[grp.sylow.existence.proof-maximal-subgroup-index]], uses Cauchy's theorem for all finite groups, the normaliser of a maximal $p$-subgroup and the fixed-point congruence.
+  - *What each constructs.* Proof A finds the subgroup as the stabiliser of a set, and the set is a coset of the subgroup. Proof B finds it inside a centraliser or as the preimage of a subgroup of a quotient, and gives no description of it. Proof C finds it as the intersection of $G$ with a conjugate of a known subgroup of a larger group. The fourth proof constructs nothing: it shows that a $p$-subgroup that cannot be enlarged already has the full order.
+  - *Which give conjugacy for free.* The descent in Proof C does. Run with $H$ a $p$-subgroup of $G$ and $P$ any subgroup of $G$ of order $p^n$, it puts $H$ inside a conjugate of $P$; with $H$ of order $p^n$ it gives $H = gPg^{-1}$ (Exercise 15). That is Proof B of conjugacy in the lesson on conjugacy and counting ([[grp.sylow.conjugacy.proof-fixed-coset]]). The fourth proof is built from step 4 of Proof A of conjugacy there, so it comes with conjugacy and with the congruence $n_p \equiv 1 \pmod p$. Proof A gives the congruence, not conjugacy: carried one step further, its count shows that the number of subgroups of order $p^n$ is congruent to $1$ modulo $p$ (Exercise 18). Proof B gives neither.
+  - *Which generalise.* Proof A extends at once to subgroups of order $p^k$ for $k < n$ (Proof A of the next theorem) and to the count of those subgroups modulo $p$ (Exercise 19). Proof C works in any group in which $G$ can be placed and a subgroup of the full $p$-power order can be seen; the symmetric group $S_N$, whose Sylow subgroups are built by hand in [[grp.sylow.sylow-of-sn]], would do as well as $GL_N(\mathbb{F}_p)$. Proof B is the shape of many inductions on finite groups: a smaller subgroup, or a quotient by a central subgroup.
+source:
+  path: lessons/groups/sylow/02-existence.md
+  first: 302
+  last: 332
+source_proof_group:
+- grp.sylow.existence.proof-wielandt-subsets
+- grp.sylow.existence.proof-class-equation-induction
+- grp.sylow.existence.proof-embed-in-gl
+references:
+- grp.sylow.conjugacy.proof-fixed-coset
+- grp.sylow.existence.proof-maximal-subgroup-index
+- grp.sylow.sylow-of-sn

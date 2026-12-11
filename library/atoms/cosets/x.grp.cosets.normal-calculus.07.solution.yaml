@@ -1,0 +1,28 @@
+id: x.grp.cosets.normal-calculus.07.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  (a) $|N \cap M|$ divides both $|N|$ and $|M|$, by Lagrange's theorem in $N$ and in $M$ ([[grp.cosets.lagrange]]), so it is $1$. For $n \in N$ and $m \in M$, the element $n m n^{-1} m^{-1}$ is $(n m n^{-1}) m^{-1} \in M$ and $n (m n^{-1} m^{-1}) \in N$, because both subgroups are normal; so it lies in $N \cap M = \lbrace e \rbrace$, and $nm = mn$. The product formula gives $|NM| = |N||M| / 1$.
+
+  (b) Let $P$ and $Q$ be the normal subgroups of orders $3$ and $5$. By (a) they commute elementwise. Take $a \in P$ and $b \in Q$ other than $e$; they have orders $3$ and $5$, by Lagrange's theorem in $P$ and in $Q$. Since they commute and $\gcd(3, 5) = 1$, $ab$ has order $15$ ([[grp.foundations.commuting-coprime-orders]]). So $\langle ab \rangle$ has $15$ elements and is $G$, which is cyclic.
+source:
+  path: lessons/groups/cosets/09-normal-calculus.md
+  first: 669
+  last: 685
+solves: x.grp.cosets.normal-calculus.07
+techniques:
+- atom: tech.trap-a-commutator-in-two-normal-subgroups
+  citation: '[[tech.trap-a-commutator-in-two-normal-subgroups]].'
+references:
+- grp.cosets.lagrange
+- grp.foundations.commuting-coprime-orders
+- grp.products.internal-direct-product
+- grp.sylow.order-pq
+- tech.trap-a-commutator-in-two-normal-subgroups
+annotations:
+  technique_note:
+  - '[[tech.trap-a-commutator-in-two-normal-subgroups]].'
+  related_uses:
+  - Every group of order $15$ has such normal subgroups, by the Sylow theorems ([[grp.sylow.order-pq]]),
+    so every group of order $15$ is cyclic. The same commutator argument is the core of [[grp.products.internal-direct-product]].

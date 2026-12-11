@@ -1,0 +1,29 @@
+id: grp.foundations.elements-of-order-d-in-cyclic
+kind: statement
+cluster: foundations
+status: draft
+body: |-
+  **Theorem (the elements of each order in a cyclic group).** Let $G = \langle g \rangle$ be cyclic of finite order $n$.
+
+  1. The order of every element of $G$ divides $n$.
+  2. Let $d$ be a divisor of $n$ and let $0 \le k \le n - 1$. Then $|g^k| = d$ if and only if $k = r \cdot (n/d)$ for an integer $r$ with $0 \le r \le d - 1$ and $\gcd(r, d) = 1$.
+  3. Consequently, for each divisor $d$ of $n$, the group $G$ has exactly $\varphi(d)$ elements of order $d$, and it has no element whose order does not divide $n$. The elements of order $d$ are the generators of $\langle g^{n/d} \rangle$, which is the only subgroup of $G$ of order $d$ ([[grp.foundations.subgroups-of-cyclic]]); so all of them lie in that one subgroup.
+
+  Part 2 was set as [[x.grp.foundations.order-of-power.09]]; here it gets two proofs, one through the subgroups of $G$ and one by arithmetic alone. The hypothesis that $G$ is cyclic cannot be dropped ([[grp.foundations.false-phi-d-elements-in-any-group]]).
+source:
+  path: lessons/groups/foundations/12-generators-and-totient.md
+  first: 127
+  last: 135
+references:
+- grp.foundations.false-phi-d-elements-in-any-group
+- grp.foundations.subgroups-of-cyclic
+- x.grp.foundations.order-of-power.09
+relations:
+- relation: specialises
+  target: grp.foundations.elements-of-order-d-multiple-of-phi
+  reason: A cyclic group of order n has exactly one cyclic subgroup of order d when d divides n and none
+    otherwise, so the general count reads phi(d) or 0.
+- relation: contrasts-with
+  target: grp.foundations.false-phi-d-elements-in-any-group
+  reason: The count phi(d) holds in cyclic groups and fails in the Klein four-group, where three subgroups
+    of order 2 each contribute phi(2) = 1 element of order 2.

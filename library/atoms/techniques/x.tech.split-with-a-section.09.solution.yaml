@@ -1,0 +1,38 @@
+id: x.tech.split-with-a-section.09.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* Every element of order $4$ in $A$ has the largest order, so (a) is a case of splitting off a cyclic subgroup of maximal order. For (b) a complement would have index $2$, and subgroups of index $2$ are forced to contain certain elements.
+
+  **Answer.** (a) True. (b) False.
+
+  (a) The exponent of $A$ is $4$, so an element $u$ of order $4$ has maximal order, and $\langle u \rangle$ is a direct summand ([[grp.abelian.cyclic-of-maximal-order-is-direct-factor]]). For example $\langle (1, 2) \rangle$ is complemented by $\langle (0, 1) \rangle$: they meet only in $0$, since the multiples of $(1, 2)$ are $(0, 0), (1, 2), (2, 0), (3, 2)$, and $4 \cdot 4 = 16$.
+
+  (b) Let $N$ have order $2$; a complement $C$ would have order $8$, index $2$. For every $x \in A$ the coset $2x + C = 2(x + C)$ is $C$, because $A/C$ has order $2$; so $C \supseteq 2A = \lbrace (0, 0), (2, 0), (0, 2), (2, 2) \rbrace$, which consists of $0$ and all three elements of order $2$. So $C$ contains the non-zero element of $N$, and $C \cap N \ne \lbrace 0 \rbrace$.
+source:
+  path: lessons/techniques/split-with-a-section.md
+  first: 389
+  last: 411
+solves: x.tech.split-with-a-section.09
+techniques:
+- atom: tech.rule-out-a-complement-by-element-orders
+  citation: (a) [[tech.split-off-an-element-of-maximal-order]]; (b) [[tech.rule-out-a-complement-by-element-orders]],
+    with [[grp.cosets.index-two-contains-squares]].
+- atom: tech.split-off-an-element-of-maximal-order
+  citation: (a) [[tech.split-off-an-element-of-maximal-order]]; (b) [[tech.rule-out-a-complement-by-element-orders]],
+    with [[grp.cosets.index-two-contains-squares]].
+references:
+- grp.abelian.cyclic-of-maximal-order-is-direct-factor
+- grp.abelian.false-every-cyclic-subgroup-is-a-factor
+- grp.cosets.index-two-contains-squares
+- grp.extensions.false-complement-passes-down
+- tech.rule-out-a-complement-by-element-orders
+- tech.split-off-an-element-of-maximal-order
+annotations:
+  technique_note:
+  - (a) [[tech.split-off-an-element-of-maximal-order]]; (b) [[tech.rule-out-a-complement-by-element-orders]],
+    with [[grp.cosets.index-two-contains-squares]].
+  related_uses:
+  - The comparison with [[tech.split-off-an-element-of-maximal-order]] above; [[grp.extensions.false-complement-passes-down]],
+    where an order-$2$ subgroup of $C_4 \times C_2$ also fails; [[grp.abelian.false-every-cyclic-subgroup-is-a-factor]].

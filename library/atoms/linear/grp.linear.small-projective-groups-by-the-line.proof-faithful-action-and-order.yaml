@@ -1,0 +1,57 @@
+id: grp.linear.small-projective-groups-by-the-line.proof-faithful-action-and-order
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof of the theorem on the three smallest fields: a faithful action and a count.**
+
+  *Idea.* The action on the line is faithful, so $PGL_2(\mathbb{F}_q)$ is a group of permutations of $q + 1$ points. For $q = 2, 3, 4$ its order is so large that only one subgroup of $S_{q+1}$ has it ([[tech.identify-by-a-faithful-action-and-order]]).
+
+  Two Möbius maps that agree at every point are equal ([[grp.linear.projective-line-action]], statement 3), so $\varphi_q$ is an injective homomorphism, and $|PGL_2(\mathbb{F}_q)| = (q + 1)q(q - 1)$ ([[grp.linear.pgl2-sharply-three-transitive]], statement 3).
+
+  *$q = 2$.* The order is $3 \cdot 2 \cdot 1 = 6 = 3!$, so the injective map $\varphi_2$ is onto. The centres of $GL_2(\mathbb{F}_2)$ and $SL_2(\mathbb{F}_2)$ are trivial and every invertible matrix over $\mathbb{F}_2$ has determinant $1$, so the four groups coincide ([[grp.linear.exceptional-cases-solvable]], statement 1).
+
+  *$q = 3$.* The order is $4 \cdot 3 \cdot 2 = 24 = 4!$, so $\varphi_3$ is onto. $PSL_2(\mathbb{F}_3)$ has index $\gcd(2, 2) = 2$ in $PGL_2(\mathbb{F}_3)$ ([[grp.linear.psl-inside-pgl]], statement 4), so its image has index $2$ in the group of all permutations of four points; the only subgroup of index $2$ of $S_4$ is $A_4$ ([[grp.permutations.unique-subgroup-of-index-two]]).
+
+  *$q = 4$.* The order is $5 \cdot 4 \cdot 3 = 60 = 5!/2$, so the image of $\varphi_4$ is a subgroup of index $2$ of the group of permutations of five points, hence it is the group of even permutations, by the same uniqueness. Every element of $\mathbb{F}_4^\ast$ is a square, because $a = a^4 = (a^2)^2$; so $\pi(SL_2(\mathbb{F}_4)) = PGL_2(\mathbb{F}_4)$ ([[grp.linear.psl-inside-pgl]], statement 3). The kernel of $\pi$ on $SL_2(\mathbb{F}_4)$ is $\lbrace aI : a^2 = 1 \rbrace$, and in characteristic $2$ the equation $a^2 = 1$ reads $(a - 1)^2 = 0$, so the kernel is trivial and $\pi$ maps $SL_2(\mathbb{F}_4)$ isomorphically onto $PGL_2(\mathbb{F}_4)$. $\blacksquare$
+source:
+  path: lessons/groups/linear/11-exceptional-isomorphisms.md
+  first: 303
+  last: 318
+cited_uses:
+- atom: grp.linear.exceptional-cases-solvable
+  citation: '[[grp.linear.projective-line-action]], [[grp.linear.pgl2-sharply-three-transitive]], [[grp.linear.psl-inside-pgl]],
+    [[grp.permutations.unique-subgroup-of-index-two]], [[grp.linear.exceptional-cases-solvable]].'
+- atom: grp.linear.pgl2-sharply-three-transitive
+  citation: '[[grp.linear.projective-line-action]], [[grp.linear.pgl2-sharply-three-transitive]], [[grp.linear.psl-inside-pgl]],
+    [[grp.permutations.unique-subgroup-of-index-two]], [[grp.linear.exceptional-cases-solvable]].'
+- atom: grp.linear.projective-line-action
+  citation: '[[grp.linear.projective-line-action]], [[grp.linear.pgl2-sharply-three-transitive]], [[grp.linear.psl-inside-pgl]],
+    [[grp.permutations.unique-subgroup-of-index-two]], [[grp.linear.exceptional-cases-solvable]].'
+- atom: grp.linear.psl-inside-pgl
+  citation: '[[grp.linear.projective-line-action]], [[grp.linear.pgl2-sharply-three-transitive]], [[grp.linear.psl-inside-pgl]],
+    [[grp.permutations.unique-subgroup-of-index-two]], [[grp.linear.exceptional-cases-solvable]].'
+- atom: grp.permutations.unique-subgroup-of-index-two
+  citation: '[[grp.linear.projective-line-action]], [[grp.linear.pgl2-sharply-three-transitive]], [[grp.linear.psl-inside-pgl]],
+    [[grp.permutations.unique-subgroup-of-index-two]], [[grp.linear.exceptional-cases-solvable]].'
+legacy_target: grp.linear.small-projective-groups-by-the-line
+references:
+- grp.linear.exceptional-cases-solvable
+- grp.linear.exceptional-cases-solvable.proof-identify-by-the-action-on-the-line
+- grp.linear.pgl2-sharply-three-transitive
+- grp.linear.projective-line-action
+- grp.linear.psl-inside-pgl
+- grp.linear.psl-simple
+- grp.permutations.unique-subgroup-of-index-two
+- grp.sylow.simple-of-order-60
+- tech.identify-by-a-faithful-action-and-order
+annotations:
+  uses_note:
+  - '[[grp.linear.projective-line-action]], [[grp.linear.pgl2-sharply-three-transitive]], [[grp.linear.psl-inside-pgl]],
+    [[grp.permutations.unique-subgroup-of-index-two]], [[grp.linear.exceptional-cases-solvable]].'
+  packaging:
+  - 'Direct. For $q = 2, 3$ this is the argument of [[grp.linear.exceptional-cases-solvable.proof-identify-by-the-action-on-the-line]],
+    repeated so that the three cases stand together. There is a second route for $q = 4$ only: $PSL_2(\mathbb{F}_4)$
+    is simple of order $60$ ([[grp.linear.psl-simple]]), and every simple group of order $60$ is isomorphic
+    to $A_5$ ([[grp.sylow.simple-of-order-60]]). It gives no map, and it is the same as Proof B of the
+    next theorem.'

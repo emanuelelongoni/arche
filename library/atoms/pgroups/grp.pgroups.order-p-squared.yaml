@@ -1,0 +1,29 @@
+id: grp.pgroups.order-p-squared
+kind: statement
+cluster: pgroups
+status: draft
+body: |-
+  **Theorem (groups of order $p^2$ are abelian).** Let $p$ be a prime and let $G$ be a group of order $p^2$. Then $G$ is abelian.
+
+  Every proof below uses that $p$ is prime, through Lagrange's theorem: the subgroups of $G$, and the orders of its elements, can only have the sizes $1$, $p$ and $p^2$. The exponent $2$ matters too: groups of order $p^3$ need not be abelian ([[grp.pgroups.false-order-p-cubed-abelian]]).
+source:
+  path: lessons/groups/pgroups/02-order-p-squared.md
+  first: 120
+  last: 124
+references:
+- grp.pgroups.false-order-p-cubed-abelian
+relations:
+- relation: uses
+  target: grp.cosets.central-quotient-not-prime
+  reason: A group of order p^2 has a non-trivial centre, whose index 1 or p cannot be the prime p; Exercise
+    8(b) gives the argument.
+- relation: uses
+  target: grp.cosets.quotient-by-centre-cyclic
+  reason: Proof A rules out a centre of order p because the quotient by it would be cyclic of order p.
+- relation: uses
+  target: grp.pgroups.centre-nontrivial
+  reason: Proofs A and B both need a centre of order at least p; Proof C avoids it.
+- relation: contrasts-with
+  target: grp.sylow.order-pq
+  reason: An order with two prime factors forces commutativity when the primes are equal; when they differ,
+    S_3 shows it need not, and grp.sylow.order-pq says exactly when it does.

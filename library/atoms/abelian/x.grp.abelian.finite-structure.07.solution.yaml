@@ -1,0 +1,26 @@
+id: x.grp.abelian.finite-structure.07.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** Step (4).
+
+  The fact quoted in (4) is about the subgroups of one cyclic group. $P$ is not cyclic in general, and it can have several cyclic subgroups of the same order. In $C_4 \times C_2 = \langle x \rangle \times \langle y \rangle$, both $\lbrace \langle x \rangle, \langle y \rangle \rbrace$ and $\lbrace \langle xy \rangle, \langle y \rangle \rbrace$ are decompositions, and $\langle x \rangle \ne \langle xy \rangle$ although both have order $4$.
+
+  The other steps are sound. In (1), the order of a product of elements from the factors of an internal direct product is the least common multiple of their orders, since $(z_1 \cdots z_m)^n = e$ exactly when every $z_i^n = e$; for powers of $p$ that is the largest. (5) and (6) are correct once (4) is granted. The conclusion is true, by [[grp.abelian.type-of-p-group-unique]], but this argument does not prove it.
+source:
+  path: lessons/groups/abelian/06-finite-structure.md
+  first: 553
+  last: 578
+solves: x.grp.abelian.finite-structure.07
+techniques: []
+references:
+- grp.abelian.false-cyclic-decomposition-unique-as-subgroups
+- grp.abelian.false-subgroup-of-given-order-unique
+- grp.abelian.type-of-p-group-unique
+annotations:
+  technique_note:
+  - None from the registry. Each step is tested against its warrant.
+  related_uses:
+  - The same slip, treating a subgroup as determined by its order in a group that is not cyclic, is [[grp.abelian.false-subgroup-of-given-order-unique]]
+    and [[grp.abelian.false-cyclic-decomposition-unique-as-subgroups]].

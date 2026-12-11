@@ -1,0 +1,38 @@
+id: x.grp.actions.n-factorial.08.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** Step (5).
+
+  The theorem needs $3$ to be the smallest prime dividing $|G|$. Here $|G| = 12$ is even, so the smallest prime is $2$, and $2$ can divide $[H : N]$; step (4) even shows that $[H : N]$ divides the even number $4$. Steps (1) to (4) are correct, and step (6) is a correct deduction from (3) and (5).
+
+  The claim itself is false. In $D_6$ the subgroup $K = \lbrace e, r^3, s, r^3s \rbrace$ of the opening pair has index $3$, its core is $\lbrace e, r^3 \rbrace$, and $[K : N] = 2$.
+
+  *What the correct steps prove.* By (3), $[H : N]$ is $1$ or $2$, so $|N|$ is $4$ or $2$. So a group of order $12$ with a subgroup of order $4$ has a normal subgroup of order $4$ or of order $2$. In $A_4$ the first happens, in $D_6$ the second.
+source:
+  path: lessons/groups/actions/05-n-factorial.md
+  first: 576
+  last: 603
+solves: x.grp.actions.n-factorial.08
+techniques:
+- atom: tech.act-on-cosets
+  citation: 'None from the registry for finding the flaw: each step is tested against the hypotheses of
+    the statement it quotes. The correct steps are [[tech.act-on-cosets]] and [[tech.compare-the-order-with-n-factorial]].'
+- atom: tech.compare-the-order-with-n-factorial
+  citation: 'None from the registry for finding the flaw: each step is tested against the hypotheses of
+    the statement it quotes. The correct steps are [[tech.act-on-cosets]] and [[tech.compare-the-order-with-n-factorial]].'
+references:
+- grp.actions.false-prime-index-is-normal
+- grp.sylow.order-pq
+- tech.act-on-cosets
+- tech.compare-the-order-with-n-factorial
+annotations:
+  technique_note:
+  - 'None from the registry for finding the flaw: each step is tested against the hypotheses of the statement
+    it quotes. The correct steps are [[tech.act-on-cosets]] and [[tech.compare-the-order-with-n-factorial]].'
+  related_uses:
+  - 'The false statement [[grp.actions.false-prime-index-is-normal]] is the same slip with $S_3$ as witness.
+    Checking which prime is the smallest is also what separates the two cases in the classification of
+    the groups of order $pq$ ([[grp.sylow.order-pq]]): the subgroup of order $q$, of index the smaller
+    prime $p$, is always normal, and the subgroup of order $p$ need not be.'

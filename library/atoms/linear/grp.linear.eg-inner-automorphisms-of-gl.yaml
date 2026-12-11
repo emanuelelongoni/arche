@@ -1,0 +1,21 @@
+id: grp.linear.eg-inner-automorphisms-of-gl
+kind: example
+cluster: linear
+status: draft
+body: |-
+  **Example (inner automorphisms).** For any group $G$, conjugation $g \mapsto (x \mapsto gxg^{-1})$ is a homomorphism onto the group $\mathrm{Inn}(G)$ of inner automorphisms, with kernel $Z(G)$, so $\mathrm{Inn}(G) \cong G/Z(G)$ ([[grp.homs.inner-automorphisms]]). With the centres found here: $\mathrm{Inn}(GL_n(F)) \cong PGL_n(F)$ and $\mathrm{Inn}(SL_n(F)) \cong PSL_n(F)$.
+
+  More is true. Since $SL_n(F)$ is normal in $GL_n(F)$ ([[grp.linear.sl-normal-in-gl]]), conjugation by any $g \in GL_n(F)$ restricts to an automorphism of $SL_n(F)$. For $n \ge 2$, the elements of $GL_n(F)$ that act on $SL_n(F)$ as the identity are those commuting with every element of $SL_n(F)$, which are the non-zero scalar matrices by [[grp.linear.centraliser-of-elementary-matrices]]. So $PGL_n(F)$ is isomorphic to a group of automorphisms of $SL_n(F)$, in which the inner automorphisms form the subgroup $\pi(SL_n(F))$, of index $\gcd(n, q - 1)$ over $\mathbb{F}_q$. For example, $GL_2(\mathbb{F}_3)$ induces $24$ distinct automorphisms of $SL_2(\mathbb{F}_3)$, of which $12$ are inner.
+source:
+  path: lessons/groups/linear/03-centres-and-projective-groups.md
+  first: 325
+  last: 329
+references:
+- grp.homs.inner-automorphisms
+- grp.linear.centraliser-of-elementary-matrices
+- grp.linear.sl-normal-in-gl
+relations:
+- relation: specialises
+  target: grp.homs.inner-automorphisms
+  reason: Inn(G) ≅ G/Z(G) with G = GL_n(F), whose centre is the group of scalar matrices, reads Inn(GL_n(F))
+    ≅ PGL_n(F); with G = SL_n(F) it reads Inn(SL_n(F)) ≅ PSL_n(F).

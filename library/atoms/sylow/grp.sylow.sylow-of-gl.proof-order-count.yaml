@@ -1,0 +1,84 @@
+id: grp.sylow.sylow-of-gl.proof-order-count
+kind: proof
+cluster: sylow
+status: draft
+body: |-
+  **Proof A of the theorem on $GL_n$: count bases, then read the flag off $U$.**
+
+  *Idea.* Count invertible matrices column by column; the power of $p$ comes only from the sizes of the subspaces a new column must avoid, and the unitriangular matrices have exactly that power. For the normaliser, $U$ determines the standard flag through the subspaces that products of the matrices $u - I$ reach, so anything normalising $U$ fixes that flag.
+
+  *Part 1.* A matrix is invertible exactly when its columns form a basis. Choose the columns in turn: the $(i+1)$-th may be any vector outside the span of the first $i$, a subspace with $q^i$ vectors, so there are $q^n - q^i$ choices ([[grp.linear.order-of-gl]]). Hence
+
+  $$|G| = \prod_{i=0}^{n-1} (q^n - q^i) = \prod_{i=0}^{n-1} q^i \left(q^{n-i} - 1\right) = q^{n(n-1)/2} \prod_{j=1}^{n} (q^j - 1) .$$
+
+  Since $p$ divides $q$, each $q^j - 1$ with $j \ge 1$ is $-1$ modulo $p$, so $p$ does not divide the product, and the full power of $p$ in $|G|$ is $q^{n(n-1)/2}$. A unitriangular matrix is determined by its $n(n-1)/2$ entries above the diagonal, which may be any elements of $\mathbb{F}_q$, so $|U| = q^{n(n-1)/2}$. By part (c) of [[grp.sylow.first-facts]], $U$ is a Sylow $p$-subgroup. Nothing here uses a Sylow theorem: part (c) of the first facts rests on Lagrange's theorem alone.
+
+  *Part 2.* By [[grp.linear.unitriangular-normal-in-triangular]], $U$ is the kernel of the homomorphism from $B$ sending a matrix to its diagonal entries, so $U$ is normal in $B$ and $B \le N_G(U)$. Conversely, let $g \in N_G(U)$. Let $\mathcal{N}$ be the set of matrices $u - I$ with $u \in U$, the strictly upper triangular matrices. For $1 \le j \le n$ let $X_j$ be the set of all vectors $N_1 N_2 \cdots N_j v$ with $N_1, \dots, N_j \in \mathcal{N}$ and $v \in \mathbb{F}_q^n$, and put $V_0 = 0$, $V_n = \mathbb{F}_q^n$.
+
+  *Claim: $X_j = V_{n-j}$.* A strictly upper triangular matrix carries $V_i$ into $V_{i-1}$ for each $i \ge 1$, so $X_j \subseteq V_{n-j}$. For the other inclusion, let $w \in V_{n-j}$ with $j \le n - 1$. Let $E_{a,b}$ be the matrix with $1$ in row $a$ and column $b$ and $0$ elsewhere, so $E_{a,a+1} e_{a+1} = e_a$. Take $N_1$ to be the matrix whose column $n - j + 1$ is $w$ and whose other entries are $0$; it is strictly upper triangular because $w$ has non-zero entries only in rows $1, \dots, n - j$. Take $N_2 \cdots N_j = E_{n-j+1, n-j+2} \cdots E_{n-1, n}$, a product of $j - 1$ such matrices, and $v = e_n$. Then $N_2 \cdots N_j e_n = e_{n-j+1}$ and $N_1 e_{n-j+1} = w$. For $j = n$ both sides are $\lbrace 0 \rbrace$.
+
+  Since $g u g^{-1} \in U$ for every $u \in U$, we have $g N g^{-1} \in \mathcal{N}$ for every $N \in \mathcal{N}$, and
+
+  $$g \, N_1 N_2 \cdots N_j v = (g N_1 g^{-1}) (g N_2 g^{-1}) \cdots (g N_j g^{-1}) (g v) \in X_j .$$
+
+  So $g X_j \subseteq X_j$, and since $g$ is injective and $X_j$ is finite, $g V_{n-j} = V_{n-j}$ for every $j$. A matrix that maps every $V_i$ into itself is upper triangular ([[grp.linear.triangular-and-diagonal-groups]], the flag description). So $g \in B$, and $N_G(U) = B$.
+
+  *Part 3.* By part 1 of [[grp.sylow.counting]], $n_p(G) = [G : B]$. An invertible upper triangular matrix has $q - 1$ choices for each diagonal entry and $q$ for each entry above it, so $|B| = (q-1)^n q^{n(n-1)/2}$ and
+
+  $$[G : B] = \frac{\prod_{j=1}^{n} (q^j - 1)}{(q - 1)^n} = \prod_{j=1}^{n} \frac{q^j - 1}{q - 1} .$$
+
+  $G$ acts on complete flags. The action is transitive: given a flag $W_1 \subset \dots \subset W_{n-1}$, choose $w_j \in W_j$ outside $W_{j-1}$ (with $W_0 = 0$, $W_n = \mathbb{F}_q^n$); the matrix with columns $w_1, \dots, w_n$ carries the standard flag to the given one. The stabiliser of the standard flag is $B$, by the flag description. So the number of complete flags is $[G : B] = n_p(G)$ ([[grp.actions.orbit-stabiliser-index]]). For the bijection, send $gUg^{-1}$ to $g$ applied to the standard flag. This is well defined and injective because $gUg^{-1} = hUh^{-1}$ if and only if $h^{-1}g \in N_G(U) = B$, if and only if $g$ and $h$ carry the standard flag to the same flag. It is onto because the action on flags is transitive, every Sylow $p$-subgroup is some $gUg^{-1}$ ([[grp.sylow.conjugacy]]), and it carries $hPh^{-1}$ to $h$ applied to the flag of $P$. Finally $U$ fixes no other flag: if $U$ fixes $hF_0$, where $F_0$ is the standard flag, then $U \le hBh^{-1}$, a group in which $hUh^{-1}$ is a normal Sylow $p$-subgroup; by [[grp.sylow.normal-iff-unique]] it contains every $p$-subgroup of $hBh^{-1}$, so $U = hUh^{-1}$, $h \in B$ and $hF_0 = F_0$. Conjugating, each $gUg^{-1}$ fixes exactly one flag. $\blacksquare$
+source:
+  path: lessons/groups/sylow/05-sylow-in-concrete-groups.md
+  first: 269
+  last: 298
+cited_uses:
+- atom: grp.actions.orbit-stabiliser-index
+  citation: '[[grp.linear.order-of-gl]], [[grp.sylow.first-facts]], [[grp.linear.unitriangular-normal-in-triangular]],
+    [[grp.linear.triangular-and-diagonal-groups]], [[grp.sylow.counting]], [[grp.sylow.conjugacy]], [[grp.sylow.normal-iff-unique]],
+    [[grp.actions.orbit-stabiliser-index]].'
+- atom: grp.linear.order-of-gl
+  citation: '[[grp.linear.order-of-gl]], [[grp.sylow.first-facts]], [[grp.linear.unitriangular-normal-in-triangular]],
+    [[grp.linear.triangular-and-diagonal-groups]], [[grp.sylow.counting]], [[grp.sylow.conjugacy]], [[grp.sylow.normal-iff-unique]],
+    [[grp.actions.orbit-stabiliser]].'
+- atom: grp.linear.triangular-and-diagonal-groups
+  citation: '[[grp.linear.order-of-gl]], [[grp.sylow.first-facts]], [[grp.linear.unitriangular-normal-in-triangular]],
+    [[grp.linear.triangular-and-diagonal-groups]], [[grp.sylow.counting]], [[grp.sylow.conjugacy]], [[grp.sylow.normal-iff-unique]],
+    [[grp.actions.orbit-stabiliser]].'
+- atom: grp.linear.unitriangular-normal-in-triangular
+  citation: '[[grp.linear.order-of-gl]], [[grp.sylow.first-facts]], [[grp.linear.unitriangular-normal-in-triangular]],
+    [[grp.linear.triangular-and-diagonal-groups]], [[grp.sylow.counting]], [[grp.sylow.conjugacy]], [[grp.sylow.normal-iff-unique]],
+    [[grp.actions.orbit-stabiliser]].'
+- atom: grp.sylow.conjugacy
+  citation: '[[grp.linear.order-of-gl]], [[grp.sylow.first-facts]], [[grp.linear.unitriangular-normal-in-triangular]],
+    [[grp.linear.triangular-and-diagonal-groups]], [[grp.sylow.counting]], [[grp.sylow.conjugacy]], [[grp.sylow.normal-iff-unique]],
+    [[grp.actions.orbit-stabiliser]].'
+- atom: grp.sylow.counting
+  citation: '[[grp.linear.order-of-gl]], [[grp.sylow.first-facts]], [[grp.linear.unitriangular-normal-in-triangular]],
+    [[grp.linear.triangular-and-diagonal-groups]], [[grp.sylow.counting]], [[grp.sylow.conjugacy]], [[grp.sylow.normal-iff-unique]],
+    [[grp.actions.orbit-stabiliser]].'
+- atom: grp.sylow.first-facts
+  citation: '[[grp.linear.order-of-gl]], [[grp.sylow.first-facts]], [[grp.linear.unitriangular-normal-in-triangular]],
+    [[grp.linear.triangular-and-diagonal-groups]], [[grp.sylow.counting]], [[grp.sylow.conjugacy]], [[grp.sylow.normal-iff-unique]],
+    [[grp.actions.orbit-stabiliser]].'
+- atom: grp.sylow.normal-iff-unique
+  citation: '[[grp.linear.order-of-gl]], [[grp.sylow.first-facts]], [[grp.linear.unitriangular-normal-in-triangular]],
+    [[grp.linear.triangular-and-diagonal-groups]], [[grp.sylow.counting]], [[grp.sylow.conjugacy]], [[grp.sylow.normal-iff-unique]],
+    [[grp.actions.orbit-stabiliser]].'
+legacy_target: grp.sylow.sylow-of-gl
+references:
+- grp.actions.orbit-stabiliser-index
+- grp.linear.order-of-gl
+- grp.linear.triangular-and-diagonal-groups
+- grp.linear.unitriangular-normal-in-triangular
+- grp.sylow.conjugacy
+- grp.sylow.counting
+- grp.sylow.first-facts
+- grp.sylow.normal-iff-unique
+annotations:
+  uses_note:
+  - '[[grp.linear.order-of-gl]], [[grp.sylow.first-facts]], [[grp.linear.unitriangular-normal-in-triangular]],
+    [[grp.linear.triangular-and-diagonal-groups]], [[grp.sylow.counting]], [[grp.sylow.conjugacy]], [[grp.sylow.normal-iff-unique]],
+    [[grp.actions.orbit-stabiliser-index]].'
+  packaging:
+  - 'Direct: a count, then two inclusions, then an index.'

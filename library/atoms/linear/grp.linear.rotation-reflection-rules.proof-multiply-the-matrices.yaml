@@ -1,0 +1,43 @@
+id: grp.linear.rotation-reflection-rules.proof-multiply-the-matrices
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof A of the multiplication rules: multiply the matrices.**
+
+  *Idea.* Each rule is a product of $2 \times 2$ matrices whose entries collapse by the addition formulas for $\cos$ and $\sin$.
+
+  (R1). The product $\mathrm{Rot}(a)\mathrm{Rot}(b)$ has first column $(\cos a \cos b - \sin a \sin b,\ \sin a \cos b + \cos a \sin b) = (\cos(a + b), \sin(a + b))$ and second column $(-\cos a \sin b - \sin a \cos b,\ -\sin a \sin b + \cos a \cos b) = (-\sin(a + b), \cos(a + b))$. That is $\mathrm{Rot}(a + b)$.
+
+  (R2). Write $c_p = \cos 2p$, $s_p = \sin 2p$ and likewise for $q$. The product $\mathrm{Ref}(p)\mathrm{Ref}(q)$ has first column $(c_p c_q + s_p s_q,\ s_p c_q - c_p s_q) = (\cos 2(p - q), \sin 2(p - q))$ and second column $(c_p s_q - s_p c_q,\ s_p s_q + c_p c_q) = (-\sin 2(p - q), \cos 2(p - q))$. That is $\mathrm{Rot}(2(p - q))$.
+
+  (R3). First take $p = 0$. $\mathrm{Ref}(0)$ is the diagonal matrix with entries $1, -1$; multiplying a matrix by it on both sides changes the sign of the two off-diagonal entries, so $\mathrm{Ref}(0)\mathrm{Rot}(t)\mathrm{Ref}(0)$ has rows $(\cos t, \sin t)$ and $(-\sin t, \cos t)$, which is $\mathrm{Rot}(-t)$. For general $p$, use $\mathrm{Ref}(p) = \mathrm{Rot}(2p)\mathrm{Ref}(0)$ from the conventions, (R1), and the case $p = 0$:
+
+  $$\mathrm{Ref}(p)\mathrm{Rot}(t)\mathrm{Ref}(p) = \mathrm{Rot}(2p)\,\bigl[\mathrm{Ref}(0)\,\mathrm{Rot}(t + 2p)\,\mathrm{Ref}(0)\bigr] = \mathrm{Rot}(2p)\,\mathrm{Rot}(-t - 2p) = \mathrm{Rot}(-t) .$$
+
+  *The consequences.* $O_2$ is closed under composition, since a composite of isometries fixing $0$ is one; it contains the identity, $\mathrm{Rot}(0)$; and it contains the inverse of each element, by part 4 of [[grp.linear.o2-rotations-and-reflections]]. Composition of maps is associative. So $O_2$ is a group. $SO_2$ is a subgroup by (R1), with $\mathrm{Rot}(\theta)^{-1} = \mathrm{Rot}(-\theta)$, and it is abelian because $\mathrm{Rot}(a)\mathrm{Rot}(b) = \mathrm{Rot}(a + b) = \mathrm{Rot}(b)\mathrm{Rot}(a)$. The coset $SO_2\, \mathrm{Ref}(0)$ is the set of all $\mathrm{Rot}(2\varphi)\mathrm{Ref}(0) = \mathrm{Ref}(\varphi)$, that is the set of all reflections; by [[grp.linear.o2-rotations-and-reflections]] these two cosets make up $O_2$, so the index is $2$. The determinant is multiplicative, takes the value $1$ on rotations and $-1$ on reflections, so it is a homomorphism onto $\lbrace 1, -1 \rbrace$ with kernel $SO_2$. Finally, by (R3) with $p = 0$ and $t = \pi/2$, $\mathrm{Ref}(0)\mathrm{Rot}(\pi/2)\mathrm{Ref}(0) = \mathrm{Rot}(-\pi/2) \ne \mathrm{Rot}(\pi/2)$ (part 3 of the same theorem), so $\mathrm{Ref}(0)$ and $\mathrm{Rot}(\pi/2)$ do not commute. $\blacksquare$
+source:
+  path: lessons/groups/linear/13-plane-isometries.md
+  first: 253
+  last: 270
+cited_uses:
+- atom: grp.foundations.group
+  citation: '[[grp.linear.o2-rotations-and-reflections]], [[grp.foundations.group]], [[grp.foundations.subgroup]];
+    the addition formulas.'
+- atom: grp.foundations.subgroup
+  citation: '[[grp.linear.o2-rotations-and-reflections]], [[grp.foundations.group]], [[grp.foundations.subgroup]];
+    the addition formulas.'
+- atom: grp.linear.o2-rotations-and-reflections
+  citation: '[[grp.linear.o2-rotations-and-reflections]], [[grp.foundations.group]], [[grp.foundations.subgroup]];
+    the addition formulas.'
+legacy_target: grp.linear.rotation-reflection-rules
+references:
+- grp.foundations.group
+- grp.foundations.subgroup
+- grp.linear.o2-rotations-and-reflections
+annotations:
+  uses_note:
+  - '[[grp.linear.o2-rotations-and-reflections]], [[grp.foundations.group]], [[grp.foundations.subgroup]];
+    the addition formulas.'
+  packaging:
+  - Direct computation.

@@ -1,0 +1,27 @@
+id: x.grp.actions.cauchy.08.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** Step (5).
+
+  $(yN)^p = y^p N = N$ says that $y^p \in N$, not that $y^p = e$. Step (6) follows from (5), though its conclusion is false whenever (5) is; the other steps are correct. In step (4), $G/N$ is abelian because $(gN)(hN) = ghN = hgN = (hN)(gN)$, and $|G/N| = |G|/|x| < |G|$ because $|x| \ge 2$.
+
+  *An example.* Let $G = C_6 = \langle g \rangle$, $p = 2$, and $x = g^2$, of order $3$, prime to $2$. Then $N = \lbrace e, g^2, g^4 \rbrace$ and $G/N$ has order $2$. The coset $gN$ has order $2$, and $y = g$ is a legitimate choice of representative, but $y^2 = g^2 \ne e$: $g$ has order $6$.
+
+  *The repair.* Let $m = |y|$. Then $(yN)^m = N$, so $p$ divides $m$, and $y^{m/p}$ has order $p$. In the example, $g^{6/2} = g^3$ has order $2$.
+source:
+  path: lessons/groups/actions/09-cauchy.md
+  first: 650
+  last: 677
+solves: x.grp.actions.cauchy.08
+techniques: []
+references:
+- grp.actions.cauchy-abelian.proof-quotient-by-a-cyclic-subgroup
+- grp.actions.false-lift-has-order-p
+annotations:
+  technique_note:
+  - None from the registry. The step is tested against the definition of the order of a coset.
+  related_uses:
+  - '[[grp.actions.false-lift-has-order-p]] is the same slip, as a false statement; the correct argument
+    is [[grp.actions.cauchy-abelian.proof-quotient-by-a-cyclic-subgroup]].'

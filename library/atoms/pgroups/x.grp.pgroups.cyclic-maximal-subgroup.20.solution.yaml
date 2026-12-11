@@ -1,0 +1,51 @@
+id: x.grp.pgroups.cyclic-maximal-subgroup.20.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** $\lvert \operatorname{Aut}(D_{2^{n-1}}) \rvert = \lvert \operatorname{Aut}(Q_{2^n}) \rvert = 2^{2n-3}$, $\ \lvert \operatorname{Aut}(SD_{2^n}) \rvert = 2^{2n-4}$, $\ \lvert \operatorname{Aut}(M_{2^n}) \rvert = 2^n$. (For $n = 4$: $32$, $32$, $16$, $16$.)
+
+  *Automorphisms are pairs.* Let $G$ be one of the groups, with its pair $(x, y)$ of data $(r, s)$, and $N = 2^{n-1}$. An automorphism $\varphi$ carries $(x, y)$ to a pair $(\varphi(x), \varphi(y))$ with the same data, since orders, membership of $\langle x \rangle$ and the two relations are preserved; and $\varphi$ is determined by this pair, because $x$ and $y$ generate $G$. Conversely, if $(x', y')$ is any pair of $G$ with data $(r, s)$, then by part 3 of [[grp.pgroups.cyclic-index-p-normal-form]], with $G_1 = G_2 = G$, the map $x^a y^b \mapsto x'^a y'^b$ is an automorphism. So $\lvert \operatorname{Aut}(G) \rvert$ is the number of pairs $(x', y')$ of $G$ with data $(r, s)$: pairs with $x'$ of order $N$, $y' \notin \langle x' \rangle$, $y' x' y'^{-1} = x'^r$ and $y'^2 = x'^s$.
+
+  *Dihedral, quaternion, semidihedral.* Elements outside $\langle x \rangle$ have order at most $4 < N$, so $x'$ must be one of the $N/2$ generators of $\langle x \rangle$, and then $\langle x' \rangle = \langle x \rangle$. Every outside element $y' = x^c y$ conjugates each element of $\langle x \rangle$ to its $r$-th power, so $y' x' y'^{-1} = x'^r$ holds for all $N$ of them. It remains to count the outside elements with the right square, by [[grp.pgroups.two-groups-of-maximal-class-data]].
+
+  - Dihedral: $y'^2 = e$ for all $N$ outside elements. $\lvert \operatorname{Aut} \rvert = \frac{N}{2} \cdot N = 2^{2n-3}$.
+  - Quaternion: $x'^s = x'^{N/2} = z$, the only involution of $\langle x \rangle$, and $y'^2 = z$ for all $N$ outside elements. $\lvert \operatorname{Aut} \rvert = 2^{2n-3}$.
+  - Semidihedral: $y'^2 = e$ exactly when $c$ is even, $N/2$ elements. $\lvert \operatorname{Aut} \rvert = \frac{N}{2} \cdot \frac{N}{2} = 2^{2n-4}$.
+
+  *Modular.* By part 4 of [[grp.pgroups.modular-group-properties]], $M_{2^n}$ has $2^n - 2^{n-1} = 2^{n-1}$ elements of order $N$: the $x^a y^b$ with $a$ odd. Fix one, $x' = x^a y^b$. Its square lies in $\langle x \rangle$, so the involution $x'^{N/2} = (x'^2)^{N/4}$ of $\langle x' \rangle$ lies in $\langle x \rangle$ and is $z$. The element $y'$ must be an involution outside $\langle x' \rangle$; the involutions of $M_{2^n}$ are $z$, $y$, $zy$, so $y' \in \lbrace y, zy \rbrace$ (neither lies in $\langle x' \rangle$, whose only involution is $z$). The required relation is $y' x' y'^{-1} = x'^{1 + N/2} = x' z$. Since $z$ is central, $zy$ and $y$ act in the same way, and
+
+  $$y\, x' \,y^{-1} = (y x^a y^{-1})\, y^b = x^{a(1 + N/2)}\, y^b = z^a\, x^a y^b = z\, x',$$
+
+  because $a$ is odd. So both choices of $y'$ work for each of the $2^{n-1}$ choices of $x'$, and $\lvert \operatorname{Aut}(M_{2^n}) \rvert = 2^{n-1} \cdot 2 = 2^n$.
+
+  So in every case the automorphism group is a $2$-group. (For $Q_8$ this fails: $\lvert \operatorname{Aut}(Q_8) \rvert = 24$, because in $Q_8$ the outside elements have the same order as $x$ and $x'$ has six candidates.)
+source:
+  path: lessons/groups/pgroups/11-cyclic-maximal-subgroup.md
+  first: 1099
+  last: 1128
+solves: x.grp.pgroups.cyclic-maximal-subgroup.20
+techniques:
+- atom: tech.count-by-successive-choices
+  citation: '[[tech.pin-down-a-map-by-generator-images]] with [[tech.count-by-successive-choices]]: automorphisms
+    are counted as the admissible images of the two generators, first $x''$, then $y''$.'
+- atom: tech.pin-down-a-map-by-generator-images
+  citation: '[[tech.pin-down-a-map-by-generator-images]] with [[tech.count-by-successive-choices]]: automorphisms
+    are counted as the admissible images of the two generators, first $x''$, then $y''$.'
+references:
+- grp.pgroups.aut-of-small-p-groups
+- grp.pgroups.cyclic-index-p-normal-form
+- grp.pgroups.modular-group-properties
+- grp.pgroups.two-groups-of-maximal-class-data
+- grp.products.holomorph
+- lesson.grp.pgroups.order-p-cubed
+- tech.count-by-successive-choices
+- tech.pin-down-a-map-by-generator-images
+annotations:
+  technique_note:
+  - '[[tech.pin-down-a-map-by-generator-images]] with [[tech.count-by-successive-choices]]: automorphisms
+    are counted as the admissible images of the two generators, first $x''$, then $y''$.'
+  related_uses:
+  - '[[grp.pgroups.aut-of-small-p-groups]], where $\operatorname{Aut}(D_4)$ and $\operatorname{Aut}(Q_8)$
+    are found by the same count; Exercise 13 of [[lesson.grp.pgroups.order-p-cubed]]; [[grp.products.holomorph]],
+    which contains the dihedral case as a subgroup of the holomorph of $C_{2^{n-1}}$.'

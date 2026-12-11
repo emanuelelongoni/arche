@@ -1,0 +1,36 @@
+id: x.grp.cosets.poincare.10.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  (a) First, $H \not\subseteq K$. Otherwise $H \le K \le G$, and the tower law gives $2 = [G:H] = [G:K]\,[K:H] = 2\,[K:H]$, so $[K:H] = 1$ and $H = K$, against the hypothesis. Choose $h \in H$ with $h \notin K$. Then $hK \ne K$, so $K$ and $hK$ are two different left cosets of $K$, and since $[G:K] = 2$ they are all of them. Both lie in $HK$ ($K = eK$ and $hK$, with $e, h \in H$), so $HK \supseteq K \cup hK = G$. By [[grp.cosets.index-of-intersection-equality]], $[G : H \cap K] = 2 \times 2 = 4$.
+
+  (b) A subgroup of index $2$ is normal ([[grp.cosets.index-two-normal]]), so $xHx^{-1} = H$ and $xKx^{-1} = K$ for every $x \in G$. If $y \in H \cap K$ then $xyx^{-1}$ lies in $xHx^{-1} = H$ and in $xKx^{-1} = K$; so $x(H \cap K)x^{-1} \subseteq H \cap K$ for every $x$, and $H \cap K$ is normal. So the cosets of $H \cap K$ form a group $G/(H \cap K)$ under $(x(H \cap K))(y(H \cap K)) = xy(H \cap K)$ ([[grp.cosets.quotient-group]]), of order $4$ by (a). A subgroup of index $2$ contains the square of every element ([[grp.cosets.index-two-contains-squares]]), so $g^2 \in H \cap K$ for every $g \in G$, and $(g(H \cap K))^2 = g^2 (H \cap K) = H \cap K$, the identity of the quotient. $\blacksquare$
+
+  So the quotient is a group of order $4$ in which every element other than the identity has order $2$, like the Klein four-group [[grp.zoo.v4]].
+source:
+  path: lessons/groups/cosets/05-poincare.md
+  first: 650
+  last: 670
+solves: x.grp.cosets.poincare.10
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.compare-sizes-to-force-equality]], in (a): two different cosets of $K$ inside $HK$,
+    and only two cosets of $K$ in all, force $HK = G$.'
+references:
+- grp.cosets.coprime-indices
+- grp.cosets.index-of-intersection-equality
+- grp.cosets.index-two-contains-squares
+- grp.cosets.index-two-normal
+- grp.cosets.quotient-group
+- grp.cosets.two-subgroups-of-index-two
+- grp.zoo.v4
+- tech.compare-sizes-to-force-equality
+annotations:
+  technique_note:
+  - '[[tech.compare-sizes-to-force-equality]], in (a): two different cosets of $K$ inside $HK$, and only
+    two cosets of $K$ in all, force $HK = G$.'
+  related_uses:
+  - '[[grp.cosets.two-subgroups-of-index-two]] continues this: the elements in both subgroups or in neither
+    form a third subgroup of index $2$. [[grp.cosets.coprime-indices]] forces $HK = G$ by a count of the
+    same kind.'

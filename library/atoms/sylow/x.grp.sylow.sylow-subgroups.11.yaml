@@ -1,0 +1,21 @@
+id: x.grp.sylow.sylow-subgroups.11
+kind: problem
+cluster: sylow
+status: draft
+body: |-
+  Here is a "proof" that every Sylow $p$-subgroup $P$ of a finite group $G$ has index prime to $p$. Exactly one step is wrong. Which, and why?
+
+  1. Suppose, for a contradiction, that $p$ divides $[G : P]$.
+  2. The left cosets of $P$ form a group $G/P$ under the product $(xP)(yP) = xyP$, and its order is $[G:P]$, which $p$ divides.
+  3. By Cauchy's theorem, the group $G/P$ of step 2 has a subgroup of order $p$.
+  4. By the correspondence theorem, applied to the group $G/P$ of step 2, that subgroup is $H/P$ for a subgroup $H$ of $G$ containing $P$, and $|H| = p\,|P|$.
+  5. So $H$ is a $p$-subgroup properly containing $P$, against the maximality of $P$.
+source:
+  path: lessons/groups/sylow/01-sylow-subgroups.md
+  first: 558
+  last: 583
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

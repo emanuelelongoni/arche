@@ -1,0 +1,28 @@
+id: x.grp.classification.order-12-completeness.08.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **Step 4 is wrong.** Commuting is not passed along a chain: from "$b$ commutes with $b^2$" and "$b^2$ commutes with $a$" nothing follows about $b$ and $a$. In $\mathrm{Dic}_3$, $y$ commutes with $y^2$ and $y^2$ commutes with $x$, but $y x = x^2 y \ne x y$.
+
+  Steps 1 to 3 are correct, and step 5 is a correct deduction from what step 4 claims. So the claim is false, with $\mathrm{Dic}_3$ as a witness, and the argument loses exactly the group $\mathrm{Dic}_3$: a classification that used it would find only four groups of order $12$.
+
+  What steps 1 to 3 do prove is worth keeping: in a group of order $12$ with a normal subgroup $\langle a \rangle$ of order $3$, the square of every element of order $4$ commutes with $a$. So $a b^2$ has order $6$, which is Step 1 of Proof B in the case of a cyclic Sylow $2$-subgroup.
+source:
+  path: lessons/groups/classification/06-order-12-completeness.md
+  first: 787
+  last: 812
+solves: x.grp.classification.order-12-completeness.08
+techniques: []
+references:
+- grp.zoo.d4
+- grp.zoo.q8
+annotations:
+  technique_note:
+  - None from the registry. The flaw is found by testing each step against the group $\mathrm{Dic}_3$,
+    in which the hypotheses hold and the conclusion fails; the first step whose conclusion fails there
+    is the wrong one.
+  related_uses:
+  - The same false inference would make every group with a non-trivial centre abelian, since every element
+    commutes with a central element. In $D_4$ and $Q_8$ the centre has order $2$ and the group is not
+    abelian ([[grp.zoo.d4]], [[grp.zoo.q8]]).

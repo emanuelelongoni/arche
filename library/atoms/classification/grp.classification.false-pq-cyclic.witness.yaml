@@ -1,0 +1,15 @@
+id: grp.classification.false-pq-cyclic.witness
+kind: witness
+cluster: classification
+status: draft
+body: |-
+  $S_3$, of order $6 = 2 \cdot 3$, is not abelian. So are $D_p$ for every odd prime $p$ and the group of order $21$ above.
+
+  *Where the argument fails.* The argument for order $15$ concludes $t \equiv 1$ from $t^3 \equiv 1 \pmod 5$, and that step needs $3$ not to divide $5 - 1$ (part 4 of [[grp.classification.twist-congruence]]). At order $6$, $2$ divides $3 - 1$, and $t = 2 \equiv -1$ is a non-trivial solution.
+source:
+  path: lessons/groups/classification/04-orders-2p-pq-and-p-squared.md
+  first: 361
+  last: 369
+refutes: grp.classification.false-pq-cyclic
+references:
+- grp.classification.twist-congruence

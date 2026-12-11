@@ -1,0 +1,24 @@
+id: grp.free.trefoil-two-presentations
+kind: statement
+cluster: free
+status: draft
+body: |-
+  **Theorem (two presentations of one group).** Let $B = \langle x, y \mid xyx = yxy \rangle$ and $T = \langle a, b \mid a^2 = b^3 \rangle$, that is, $B = \langle x, y \mid xyx\,y^{-1}x^{-1}y^{-1} \rangle$ and $T = \langle a, b \mid a^2 b^{-3} \rangle$.
+
+  1. There is an isomorphism $\theta \colon B \to T$ with $\theta(\bar x) = \bar b^{-1} \bar a$ and $\theta(\bar y) = \bar a^{-1} \bar b^{2}$. Its inverse sends $\bar a \mapsto \bar x \bar y \bar x$ and $\bar b \mapsto \bar x \bar y$. The presentation of $T$ is obtained from that of $B$ by a finite sequence of Tietze moves.
+  2. The group is infinite: there is a homomorphism of $B$ onto $\mathbb{Z}$ with $\bar x, \bar y \mapsto 1$; on $T$ it reads $\bar a \mapsto 3$, $\bar b \mapsto 2$.
+  3. The group is not abelian: there is a homomorphism of $B$ onto $S_3$ with $\bar x \mapsto (1\,2)$, $\bar y \mapsto (2\,3)$; on $T$ it reads $\bar a \mapsto (1\,3)$, $\bar b \mapsto (1\,2\,3)$.
+  4. Its largest abelian quotient is infinite cyclic: $B/B' \cong \mathbb{Z}$, by the homomorphism of statement 2.
+
+  The group $B$ is the braid group on three strands, met as $B_3$ in [[grp.free.false-braid-relations-present-sn]]. It is also the group that topology attaches to the trefoil knot (stated only; nothing here uses it), which is where the name of the unit comes from.
+source:
+  path: lessons/groups/free/10-tietze.md
+  first: 202
+  last: 211
+references:
+- grp.free.false-braid-relations-present-sn
+relations:
+- relation: illuminates
+  target: grp.free.false-braid-relations-present-sn
+  reason: The group <s, t | sts = tst> met there as the braid relations without the squares is the group
+    <a, b | a^2 = b^3>, with a = sts and b = st.

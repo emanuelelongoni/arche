@@ -1,0 +1,57 @@
+id: grp.zoo.dn-normal-subgroups.proof-unions-of-classes
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof 1 of the theorem on normal subgroups: unions of classes.**
+
+  *Idea.* A normal subgroup is a union of conjugacy classes. If it holds one reflection, it holds that reflection's whole class, and a reflection and its conjugate by $r$ multiply to $r^{\pm 2}$. That forces almost everything.
+
+  For $n \le 2$ the group is abelian by [[grp.zoo.dn-centre]], so every subgroup is normal, and the list is all of [[grp.zoo.dn-subgroups]] for these $n$: for $n = 1$ the subgroups are $R_1 = \lbrace e \rbrace$ and $H_{1,0} = D_1$; for $n = 2$ they are $R_2 = \lbrace e \rbrace$, $R_1 = \langle r \rangle$, $H_{1,0} = D_2$, $H_{2,0}$ and $H_{2,1}$. Let $n \ge 3$ from now on, so that [[grp.zoo.dn-conjugacy-classes]] applies. A subgroup $N$ is normal exactly when it is a union of conjugacy classes ([[grp.cosets.normal-subgroup]]; [[tech.build-normal-subgroups-from-classes]]).
+
+  *The listed subgroups are normal.* A subgroup $R_d$ of the rotations contains the inverse of each of its elements, so it contains each class $\lbrace r^k, r^{-k} \rbrace$ that it meets. $D_n$ is normal in itself. For even $n$, $H_{2,0}$ and $H_{2,1}$ have order $2n/2 = n$, index $2$, so they are normal by [[grp.cosets.index-two-normal]]. (As unions of classes: $H_{2,0}$ is $\langle r^2 \rangle$, a union of rotation classes, together with the class of $s$.)
+
+  *There are no others.* Let $N$ be normal. If $N$ consists of rotations, it is a subgroup of $\langle r \rangle$, hence some $R_d$ by [[grp.zoo.dn-subgroups]]. Otherwise $N$ contains a reflection $s r^k$, and with it its conjugate $r (s r^k) r^{-1} = s r^{k-2}$. Then $N$ contains $(s r^k)(s r^{k-2}) = r^{-2}$, hence $\langle r^2 \rangle$.
+
+  - If $n$ is odd, $r^2$ has order $n/\gcd(2, n) = n$, so $\langle r^2 \rangle = \langle r \rangle$. Then $N$ contains $\langle r \rangle$ and $s r^k$, hence $s = (s r^k) r^{-k}$, hence $D_n$.
+  - If $n$ is even, $N \cap \langle r \rangle$ is a subgroup of $\langle r \rangle$ containing $\langle r^2 \rangle = R_2$, which has order $n/2$. Its order divides $n$ and is a multiple of $n/2$, so it is $R_2$ or $R_1 = \langle r \rangle$. In the second case $N = D_n$ as before. In the first, the subgroup theorem gives $N = H_{2,k}$ with $k \in \lbrace 0, 1 \rbrace$.
+
+  The count follows: $\tau(n)$ groups $R_d$, plus $D_n$, plus two more for even $n$. These are distinct by part 3 of [[grp.zoo.dn-subgroups]] ($D_n = H_{1,0}$). $\blacksquare$
+source:
+  path: lessons/groups/zoo/05-dihedral-subgroups-and-centre.md
+  first: 310
+  last: 328
+cited_uses:
+- atom: grp.cosets.index-two-normal
+  citation: '[[grp.zoo.dn-centre]], [[grp.zoo.dn-conjugacy-classes]], [[grp.zoo.dn-subgroups]], [[grp.cosets.normal-subgroup]],
+    [[grp.cosets.index-two-normal]], [[grp.foundations.order-of-power]].'
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.zoo.dn-centre]], [[grp.zoo.dn-conjugacy-classes]], [[grp.zoo.dn-subgroups]], [[grp.cosets.normal-subgroup]],
+    [[grp.cosets.index-two-normal]], [[grp.foundations.order-of-power]].'
+- atom: grp.foundations.order-of-power
+  citation: '[[grp.zoo.dn-centre]], [[grp.zoo.dn-conjugacy-classes]], [[grp.zoo.dn-subgroups]], [[grp.cosets.normal-subgroup]],
+    [[grp.cosets.index-two-normal]], [[grp.foundations.order-of-power]].'
+- atom: grp.zoo.dn-centre
+  citation: '[[grp.zoo.dn-centre]], [[grp.zoo.dn-conjugacy-classes]], [[grp.zoo.dn-subgroups]], [[grp.cosets.normal-subgroup]],
+    [[grp.cosets.index-two-normal]], [[grp.foundations.order-of-power]].'
+- atom: grp.zoo.dn-conjugacy-classes
+  citation: '[[grp.zoo.dn-centre]], [[grp.zoo.dn-conjugacy-classes]], [[grp.zoo.dn-subgroups]], [[grp.cosets.normal-subgroup]],
+    [[grp.cosets.index-two-normal]], [[grp.foundations.order-of-power]].'
+- atom: grp.zoo.dn-subgroups
+  citation: '[[grp.zoo.dn-centre]], [[grp.zoo.dn-conjugacy-classes]], [[grp.zoo.dn-subgroups]], [[grp.cosets.normal-subgroup]],
+    [[grp.cosets.index-two-normal]], [[grp.foundations.order-of-power]].'
+legacy_target: grp.zoo.dn-normal-subgroups
+references:
+- grp.cosets.index-two-normal
+- grp.cosets.normal-subgroup
+- grp.foundations.order-of-power
+- grp.zoo.dn-centre
+- grp.zoo.dn-conjugacy-classes
+- grp.zoo.dn-subgroups
+- tech.build-normal-subgroups-from-classes
+annotations:
+  uses_note:
+  - '[[grp.zoo.dn-centre]], [[grp.zoo.dn-conjugacy-classes]], [[grp.zoo.dn-subgroups]], [[grp.cosets.normal-subgroup]],
+    [[grp.cosets.index-two-normal]], [[grp.foundations.order-of-power]].'
+  packaging:
+  - Direct, by cases on whether $N$ meets the reflections and on the parity of $n$.

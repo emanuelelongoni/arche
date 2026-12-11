@@ -1,0 +1,45 @@
+id: grp.actions.number-of-conjugates.proof-orbit-stabiliser-on-subgroups
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof A of the theorem on the number of conjugates: orbit–stabiliser for the action on subgroups.**
+
+  *Idea.* The conjugates of $H$ are an orbit and the normaliser is the stabiliser; count the orbit by the index of the stabiliser.
+
+  By [[grp.actions.conjugation-on-subgroups]], $G$ acts on its subgroups by conjugation, the orbit of $H$ is the set of its conjugates, and the stabiliser of $H$ is $N = N_G(H)$. Statement 1 of [[grp.actions.orbit-stabiliser-index]] gives that the orbit has $[G : N]$ elements. That is the main formula.
+
+  *Statement 1.* If $G$ is finite, Lagrange's theorem ([[grp.cosets.lagrange]]) gives $[G : N] = |G| / |N|$, and $|G| = [G:N] \cdot |N|$ shows that it divides $|G|$.
+
+  *Statement 2.* By part 3 of [[grp.actions.conjugation-on-subgroups]], $H \le N \le G$. If $[G : H]$ is finite, the index is multiplicative along this chain ([[grp.cosets.index-multiplicative]]): $[G : H] = [G : N] \cdot [N : H]$, with both factors finite. So $[G : N]$ divides $[G : H]$ and is at most $[G:H]$, with equality exactly when $[N : H] = 1$, that is when $N = H$.
+
+  *Statement 3.* $H$ has one conjugate exactly when $[G : N] = 1$, that is $N = G$, which by part 5 of [[grp.actions.conjugation-on-subgroups]] says that $H$ is normal. $\blacksquare$
+source:
+  path: lessons/groups/actions/07-subgroups-and-subsets.md
+  first: 225
+  last: 240
+cited_uses:
+- atom: grp.actions.conjugation-on-subgroups
+  citation: '[[grp.actions.conjugation-on-subgroups]], [[grp.actions.orbit-stabiliser]], [[grp.cosets.lagrange]],
+    [[grp.cosets.index-multiplicative]].'
+- atom: grp.actions.orbit-stabiliser-index
+  citation: '[[grp.actions.conjugation-on-subgroups]], [[grp.actions.orbit-stabiliser-index]], [[grp.cosets.lagrange]],
+    [[grp.cosets.index-multiplicative]].'
+- atom: grp.cosets.index-multiplicative
+  citation: '[[grp.actions.conjugation-on-subgroups]], [[grp.actions.orbit-stabiliser]], [[grp.cosets.lagrange]],
+    [[grp.cosets.index-multiplicative]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.actions.conjugation-on-subgroups]], [[grp.actions.orbit-stabiliser]], [[grp.cosets.lagrange]],
+    [[grp.cosets.index-multiplicative]].'
+legacy_target: grp.actions.number-of-conjugates
+references:
+- grp.actions.conjugation-on-subgroups
+- grp.actions.orbit-stabiliser-index
+- grp.cosets.index-multiplicative
+- grp.cosets.lagrange
+annotations:
+  uses_note:
+  - '[[grp.actions.conjugation-on-subgroups]], [[grp.actions.orbit-stabiliser-index]], [[grp.cosets.lagrange]],
+    [[grp.cosets.index-multiplicative]].'
+  packaging:
+  - Direct.

@@ -1,0 +1,38 @@
+id: x.grp.solvable.orders-and-symmetric-groups.15.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  *Small cases first.* $n = 60$: $A_5$. $n = 120$: $S_5$, $A_5 \times C_2$. $n = 168$: the simple group $GL_3(\mathbb{F}_2)$ ([[grp.solvable.false-nonsolvable-contains-a5]]). $n = 180$: $A_5 \times C_3$. Every $n < 60$ is excluded by [[grp.solvable.order-below-60-solvable]].
+
+  *Conjecture.* There is a non-solvable group of order $n < 200$ exactly when $60$ or $168$ divides $n$; that is, for $n \in \lbrace 60, 120, 168, 180 \rbrace$.
+
+  *Proof.* If $G$ is non-solvable of order $n$, part (b) of [[grp.solvable.nonsolvable-section-criterion]] gives a composition factor $G_i/G_{i+1}$ that is non-abelian simple. Its order divides $n$ by Lagrange's theorem and is at most $n < 200$, so it is $60$ or $168$, and $60$ or $168$ divides $n$. Conversely, if $s \in \lbrace 60, 168 \rbrace$ divides $n$, take a simple group $T$ of order $s$ and form $T \times C_{n/s}$: it has order $n$ and contains $T \times 1 \cong T$, which is not solvable, so it is not solvable. The multiples of $60$ or $168$ below $200$ are $60, 120, 180$ and $168$.
+
+  *The principle.* The same proof shows: for every $n$, there is a non-solvable group of order $n$ if and only if $n$ is divisible by the order of some non-abelian simple group. So the question "which orders force solvability?" is a question about the orders of simple groups, which is what the reduction lemma ([[grp.solvable.solvable-orders-reduce-to-simple]]) says in another form.
+
+  *What else a reader might find.* For $n = 120$ there are at least three non-solvable groups: $S_5$, $A_5 \times C_2$ and $SL_2(\mathbb{F}_5)$, pairwise non-isomorphic (Exercise 10). Whether these are all is not settled here. The simple groups of order up to $200$ are listed in [[grp.classification.simple-up-to-200]].
+source:
+  path: lessons/groups/solvable/05-orders-and-symmetric-groups.md
+  first: 782
+  last: 803
+solves: x.grp.solvable.orders-and-symmetric-groups.15
+techniques:
+- atom: tech.ask-for-the-converse
+  citation: '[[tech.search-the-small-groups-first]]; [[tech.ask-for-the-converse]].'
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]]; [[tech.ask-for-the-converse]].'
+references:
+- grp.classification.simple-up-to-200
+- grp.solvable.false-nonsolvable-contains-a5
+- grp.solvable.false-reduction-without-divisor-closure
+- grp.solvable.nonsolvable-section-criterion
+- grp.solvable.order-below-60-solvable
+- grp.solvable.solvable-orders-reduce-to-simple
+- tech.ask-for-the-converse
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]]; [[tech.ask-for-the-converse]].'
+  related_uses:
+  - '[[grp.solvable.false-reduction-without-divisor-closure]]; Exercise 16.'

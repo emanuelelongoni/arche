@@ -1,0 +1,22 @@
+id: grp.classification.eg-order-27-invariants
+kind: example
+cluster: classification
+status: draft
+body: |-
+  **Example (telling the five groups of order 27 apart).**
+
+  | Group | Abelian | Exponent | Order of centre | Elements of order $3$ | Subgroups of order $3$ |
+  |---|---|---|---|---|---|
+  | $C_{27}$ | yes | $27$ | $27$ | $2$ | $1$ |
+  | $C_9 \times C_3$ | yes | $9$ | $27$ | $8$ | $4$ |
+  | $C_3^3$ | yes | $3$ | $27$ | $26$ | $13$ |
+  | $H_3$ | no | $3$ | $3$ | $26$ | $13$ |
+  | $C_9 \rtimes C_3$ | no | $9$ | $3$ | $8$ | $4$ |
+
+  The columns "abelian" and "exponent" separate all five, as the theorem says. The last two columns pair each non-abelian group with an abelian one: $H_3$ and $C_3^3$ have the same order statistics, and so do $C_9 \rtimes C_3$ and $C_9 \times C_3$ (eighteen elements of order $9$ each). So order statistics do not separate the groups of order $27$, as they did not at order $16$ ([[grp.classification.false-order-statistics-complete]]).
+source:
+  path: lessons/groups/classification/10-orders-16-to-31-and-counting.md
+  first: 432
+  last: 444
+references:
+- grp.classification.false-order-statistics-complete

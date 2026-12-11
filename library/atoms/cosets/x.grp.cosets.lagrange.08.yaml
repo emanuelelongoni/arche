@@ -1,0 +1,21 @@
+id: x.grp.cosets.lagrange.08
+kind: problem
+cluster: cosets
+status: draft
+body: |-
+  The following argument claims to prove that a finite group $G$ has a subgroup of every order dividing $|G|$. Exactly one step is wrong. Which, and why?
+
+  > (1) Let $n = |G|$ and let $d$ be a positive divisor of $n$.
+  > (2) Choose an element $g \in G$ of order $n$.
+  > (3) Put $k = n / d$, a positive integer, and $x = g^k$.
+  > (4) Then $|x| = n / \gcd(n, k) = n / k = d$, by the formula for the order of a power, since $k$ divides $n$.
+  > (5) So $\langle x \rangle$ is a subgroup of $G$ with $|x| = d$ elements.
+source:
+  path: lessons/groups/cosets/02-lagrange.md
+  first: 482
+  last: 503
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

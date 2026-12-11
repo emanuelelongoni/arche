@@ -1,0 +1,22 @@
+id: grp.free.finite-index-completion
+kind: statement
+cluster: free
+status: draft
+body: |-
+  **Theorem (a finitely generated subgroup is a free factor of a subgroup of finite index).** Let $H$ be a finitely generated subgroup of a free group $F = F(X)$. Say that $H$ is a *free factor* of a subgroup $K \ge H$ if some free basis of $K$ contains a free basis of $H$.
+
+  1. There is a subgroup $K$ of finite index in $F$ such that $H$ is a free factor of $K$. It can be taken of index equal to the number of vertices of $\mathrm{Core}(H)$.
+  2. For every $g \in F$ with $g \notin H$ there is such a $K$ with $g \notin K$; it can be taken of index at most the number of vertices of $\mathrm{Core}(H)$ plus $\ell(g)$.
+
+  The plan of the cluster states this for $F$ of finite rank; the proof does not use that. Statement 2 says that a finitely generated subgroup of a free group is the intersection of the subgroups of finite index that contain it. For $H$ trivial it says that every $g \ne e$ lies outside some subgroup of finite index, which is the residual finiteness of free groups ([[grp.free.residually-finite]], in a later lesson, where it is proved in other ways as well).
+source:
+  path: lessons/groups/free/14-schreier-index-formula.md
+  first: 303
+  last: 310
+references:
+- grp.free.residually-finite
+relations:
+- relation: uses
+  target: grp.free.core-graph
+  reason: The core of a finitely generated subgroup is a finite folded graph, and its partial permutations
+    are extended to permutations.

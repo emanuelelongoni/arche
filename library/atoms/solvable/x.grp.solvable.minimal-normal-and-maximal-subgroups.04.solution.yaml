@@ -1,0 +1,39 @@
+id: x.grp.solvable.minimal-normal-and-maximal-subgroups.04.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  (a) Since $A \ne 1$, choose $a \ne e$ in $A$, of order $m > 1$ ($m$ is finite since $A$ is), and a prime $p$ dividing $m$. Then $b = a^{m/p}$ has order $p$.
+
+  Let $\Omega = \lbrace x \in A : x^p = e \rbrace$. It contains $e$ and $b$. If $x, y \in \Omega$ then $(xy)^p = x^p y^p = e$, because $A$ is abelian and the factors of $(xy)^p$ may be rearranged; and $(x^{-1})^p = (x^p)^{-1} = e$. So $\Omega$ is a non-trivial subgroup of $A$.
+
+  $\Omega$ is normal in $G$. Let $g \in G$ and $x \in \Omega$. Then $gxg^{-1} \in A$ because $A$ is normal, and $(gxg^{-1})^p = g x^p g^{-1} = e$. So $gxg^{-1} \in \Omega$.
+
+  So $\Omega$ is a normal subgroup of $G$ with $1 \ne \Omega \le A$, and by hypothesis $\Omega = A$. Every $x \in A$ satisfies $x^p = e$, so every non-identity element has order dividing $p$ and greater than $1$, that is, order $p$.
+
+  (b) The proof used of conjugation by $g$ only that it is a homomorphism $A \to A$ that maps $A$ onto itself; the identity $(gxg^{-1})^p = gx^pg^{-1}$ is $\gamma(x)^p = \gamma(x^p)$ for $\gamma = $ conjugation by $g$. In the general setting: choose $p$ and $b$ as before and let $\Omega = \lbrace x \in A : x^p = e \rbrace$, a non-trivial subgroup as before. For $\gamma \in \Gamma$ and $x \in \Omega$, $\gamma(x)^p = \gamma(x^p) = \gamma(e) = e$, so $\gamma(\Omega) \subseteq \Omega$; since $\gamma$ is injective and $\Omega$ is finite, $\gamma(\Omega) = \Omega$. By hypothesis $\Omega = A$, and the conclusion follows as in (a). Part (a) is the case where $\Gamma$ is the set of conjugations by elements of $G$, restricted to $A$: the subgroups of $A$ kept by all of them are exactly the subgroups of $A$ normal in $G$.
+
+  (c) $G = A = A_5$, which is simple ([[grp.permutations.an-simple]]), so $A_5$ is a minimal normal subgroup of itself. It contains $(1\,2)(3\,4)$, $(1\,2\,3)$ and $(1\,2\,3\,4\,5)$, of orders $2$, $3$ and $5$. The step of (a) that fails is "$\Omega$ is a subgroup": for $p = 2$, the elements $(1\,2)(3\,4)$ and $(2\,3)(4\,5)$ satisfy $x^2 = e$, but their product $(1\,2)(3\,4)(2\,3)(4\,5) = (1\,2\,4\,5\,3)$ has order $5$. For $G = S_5$ and $A = A_5$ the same holds.
+source:
+  path: lessons/groups/solvable/06-minimal-normal-and-maximal-subgroups.md
+  first: 528
+  last: 555
+solves: x.grp.solvable.minimal-normal-and-maximal-subgroups.04
+techniques:
+- atom: tech.pass-through-a-characteristic-subgroup
+  citation: '[[tech.pass-through-a-characteristic-subgroup]]. The set $\Omega$ is defined without choices,
+    so every automorphism of $A$ keeps it, and normality in $G$ follows.'
+references:
+- grp.permutations.an-simple
+- grp.solvable.abelian-minimal-normal-prime-exponent
+- grp.solvable.minimal-normal-elementary-abelian.proof-characteristic-subgroups-of-the-minimal-normal
+- grp.solvable.nontrivial-normal-p-subgroup
+- tech.pass-through-a-characteristic-subgroup
+annotations:
+  technique_note:
+  - '[[tech.pass-through-a-characteristic-subgroup]]. The set $\Omega$ is defined without choices, so
+    every automorphism of $A$ keeps it, and normality in $G$ follows.'
+  related_uses:
+  - '[[grp.solvable.abelian-minimal-normal-prime-exponent]], which is part (a) for an abelian minimal
+    normal subgroup; [[grp.solvable.minimal-normal-elementary-abelian.proof-characteristic-subgroups-of-the-minimal-normal]];
+    part 3 of [[grp.solvable.nontrivial-normal-p-subgroup]].'

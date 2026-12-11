@@ -1,0 +1,34 @@
+id: x.grp.pgroups.class-two-and-order-p-cubed.03.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  First, $c^5 = [x^5, y] = [e, y] = e$ by the power rule, so exponents of $c$ may be read modulo $5$; and $[y, x] = c^{-1}$. All rules used are those of [[grp.pgroups.class-two-identities]].
+
+  (a) $[x^2 y, y^3] = [x, y^3]^2\,[y, y^3] = c^6 = c$: **$x^0 y^0 c^1$**.
+  (b) $[x y^2, x^3 y] = [x, x^3 y]\,[y, x^3 y]^2 = [x, y]\,[y, x]^{6} = c \cdot c^{-6} = c^{-5} = e$: **$x^0 y^0 c^0$**.
+  (c) $yx = xy\,[y, x] = x y c^{-1}$: **$x^1 y^1 c^4$**.
+  (d) $(x^2 y)^3 = (x^2)^3 y^3\,[y, x^2]^{3} = x^6 y^3 c^{-6} = x y^3 c^{-1}$: **$x^1 y^3 c^4$**.
+  (e) $(xy)^5 = x^5 y^5\,[y, x]^{10} = e$: **$x^0 y^0 c^0$**.
+  (f) $y^2 x^3 = x^3 y^2\,[y^2, x^3] = x^3 y^2 c^{-6}$: **$x^3 y^2 c^4$**.
+
+  In $H_5$ with $x = (1, 0, 0)$ and $y = (0, 1, 0)$ the hypotheses hold, $c = (0, 0, 1)$, the $125$ elements $x^a y^b c^k$ are distinct, and each answer can be checked by multiplying triples. Without the assumption of distinct forms the answers are still correct expressions, but need not be the only ones: if $G$ is abelian, $c = e$ and $x^a y^b c^k$ does not depend on $k$.
+source:
+  path: lessons/groups/pgroups/09-class-two-and-order-p-cubed.md
+  first: 485
+  last: 509
+solves: x.grp.pgroups.class-two-and-order-p-cubed.03
+techniques:
+- atom: tech.compute-with-central-commutators
+  citation: '[[tech.compute-with-central-commutators]].'
+references:
+- grp.pgroups.class-two-identities
+- grp.pgroups.eg-commutator-pairing-in-d4-and-heisenberg
+- grp.solvable.eg-commutators-in-heisenberg
+- tech.compute-with-central-commutators
+annotations:
+  technique_note:
+  - '[[tech.compute-with-central-commutators]].'
+  related_uses:
+  - '[[grp.pgroups.eg-commutator-pairing-in-d4-and-heisenberg]]; [[grp.solvable.eg-commutators-in-heisenberg]],
+    where the same rules are read off the matrices.'

@@ -1,0 +1,44 @@
+id: x.grp.homs.characteristic-subgroups.12.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  Let $N$ be normal of order $p$. Then $N$ is cyclic of order $p$ (Lagrange: every non-identity element generates it). By [[grp.homs.n-over-c]], $G / C_G(N)$ is isomorphic to a subgroup of $\operatorname{Aut}(N)$, which has order $p - 1$ ([[grp.homs.aut-of-cyclic]]). So $k = [G : C_G(N)]$ divides $p - 1$ (Lagrange in $\operatorname{Aut}(N)$), and $k$ divides $\lvert G \rvert$. If $k > 1$, let $q$ be a prime dividing $k$. Then $q$ divides $\lvert G \rvert$, so $q \ge p$ by hypothesis; and $q$ divides $p - 1$, so $q \le p - 1$. This is a contradiction, so $k = 1$ and $C_G(N) = G$: every element of $G$ commutes with every element of $N$, that is $N \subseteq Z(G)$. $\blacksquare$
+
+
+  *The hypothesis is needed.* $A_3$ is normal of order $3$ in $S_3$, and $Z(S_3)$ is trivial; here the prime $2 < 3$ divides $6$, and $S_3 / C_{S_3}(A_3) = S_3/A_3$ is all of $\operatorname{Aut}(A_3)$.
+
+  For $p = 2$ the hypothesis is empty and this is Exercise 6. When $p$ is the smallest prime dividing $\lvert G \rvert$ the hypothesis holds.
+source:
+  path: lessons/groups/homomorphisms/11-characteristic-subgroups.md
+  first: 795
+  last: 814
+solves: x.grp.homs.characteristic-subgroups.12
+techniques:
+- atom: tech.act-on-normal-subgroup-by-automorphisms
+  citation: '[[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.use-the-smallest-prime-divisor]],
+    [[tech.squeeze-by-coprime-divisibility]].'
+- atom: tech.squeeze-by-coprime-divisibility
+  citation: '[[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.use-the-smallest-prime-divisor]],
+    [[tech.squeeze-by-coprime-divisibility]].'
+- atom: tech.use-the-smallest-prime-divisor
+  citation: '[[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.use-the-smallest-prime-divisor]],
+    [[tech.squeeze-by-coprime-divisibility]].'
+references:
+- grp.actions.smallest-prime-index
+- grp.extensions.burnside-normal-complement
+- grp.homs.aut-of-cyclic
+- grp.homs.n-over-c
+- grp.sylow.order-pq
+- tech.act-on-normal-subgroup-by-automorphisms
+- tech.squeeze-by-coprime-divisibility
+- tech.use-the-smallest-prime-divisor
+annotations:
+  packaging:
+  - Contradiction on the prime $q$; the core is the squeeze of $k$ between $\lvert G \rvert$ and $p -
+    1$, which have no common prime factor.
+  technique_note:
+  - '[[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.use-the-smallest-prime-divisor]], [[tech.squeeze-by-coprime-divisibility]].'
+  related_uses:
+  - '[[grp.actions.smallest-prime-index]], the dual statement for subgroups of index $p$; [[grp.sylow.order-pq]];
+    [[grp.extensions.burnside-normal-complement]].'

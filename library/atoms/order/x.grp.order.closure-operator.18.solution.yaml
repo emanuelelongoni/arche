@@ -1,0 +1,33 @@
+id: x.grp.order.closure-operator.18.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  *The natural action.* By [[grp.order.eg-fixed-points-and-stabilisers]], the closed subgroups are $S_3$, the three subgroups of order $2$ and $\lbrace e \rbrace$; $A_3$ is not closed.
+
+  *Every subgroup closed.* What is missing is $A_3$, so add a point whose stabiliser is $A_3$. Let $S_3$ act on $Y = \lbrace 1, 2, 3, +, - \rbrace$, permuting $1, 2, 3$ as before, fixing $+$ and $-$ by even permutations and exchanging them by odd ones. This is an action because the parity of a product is the sum of the parities. The stabiliser of $+$ is $A_3$, and the subgroups closed before are still closed ($G_{\lbrace 1 \rbrace}$ is unchanged), so all six subgroups are closed.
+
+  *Only $S_3$ and $\lbrace e \rbrace$.* The action of $S_3$ on itself by left multiplication: $g \cdot y = gy$. Here $G_y = \lbrace e \rbrace$ for every $y$, so $G_B = \lbrace e \rbrace$ for $B \ne \varnothing$, and $G_\varnothing = S_3$.
+
+  *In general.* (i) $G_B = \bigcap_{y \in B} G_y$, so the closed subgroups are the intersections of point stabilisers, with $G$ as the empty intersection. (ii) $H$ is closed exactly when $H = G_{\operatorname{Fix}(H)}$ (statement 4 of [[grp.order.galois-closure]]). (iii) Every subgroup $H$ is a point stabiliser for some action: in the action of $G$ on the left cosets of $H$, the stabiliser of the coset $H$ is $H$. So in the action on the disjoint union of all the sets of left cosets, every subgroup is closed; the action on $\lbrace 1, 2, 3, +, - \rbrace$ above is the part of this one that is needed for $S_3$. (iv) $G_Y$, the least closed subgroup, is the kernel of the action, so $\lbrace e \rbrace$ is closed exactly when the action is faithful; for the trivial action only $G$ is closed. A reader might go on to ask which families of subgroups arise as the closed subgroups of some action; by (i) such a family must contain $G$ and be intersection-closed, and it must contain the conjugates of its members, since $G_{g \cdot B} = g G_B g^{-1}$, where $g \cdot B = \lbrace g \cdot y : y \in B \rbrace$.
+source:
+  path: lessons/groups/order/10-closure-operator.md
+  first: 982
+  last: 1001
+solves: x.grp.order.closure-operator.18
+techniques:
+- atom: tech.build-a-set-to-act-on
+  citation: '[[tech.build-a-set-to-act-on]]: the points $+$ and $-$, and the cosets in (iii), are built
+    so that a given subgroup appears as a stabiliser.'
+references:
+- grp.actions.cauchy
+- grp.order.eg-fixed-points-and-stabilisers
+- grp.order.galois-closure
+- grp.sylow.existence
+- tech.build-a-set-to-act-on
+annotations:
+  technique_note:
+  - '[[tech.build-a-set-to-act-on]]: the points $+$ and $-$, and the cosets in (iii), are built so that
+    a given subgroup appears as a stabiliser.'
+  related_uses:
+  - '[[grp.actions.cauchy]]; [[grp.sylow.existence]].'

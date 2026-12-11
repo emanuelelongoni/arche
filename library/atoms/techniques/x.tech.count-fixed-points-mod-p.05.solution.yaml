@@ -1,0 +1,32 @@
+id: x.tech.count-fixed-points-mod-p.05.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* A subgroup of a symmetric group acts on the points, and here its order is a prime power. Compare the number of points with the prime.
+
+  **Answer.** (a) True. (b) False.
+
+  (a) A subgroup $H$ of order $2^4$ acts on $\lbrace 1, \dots, 9 \rbrace$, and the number of points it fixes is congruent to $9$ modulo $2$, so it is odd, and not $0$.
+
+  (b) Now $6 \equiv 0 \pmod 3$, so the congruence allows no fixed point, and there is none in $H = \langle (1\,2\,3), (4\,5\,6) \rangle$. The two $3$-cycles are disjoint, so they commute, and $H = \lbrace (1\,2\,3)^i (4\,5\,6)^j : 0 \le i, j \le 2 \rbrace$ has $9$ elements. Its orbits are $\lbrace 1, 2, 3 \rbrace$ and $\lbrace 4, 5, 6 \rbrace$.
+source:
+  path: lessons/techniques/count-fixed-points-mod-p.md
+  first: 310
+  last: 333
+solves: x.tech.count-fixed-points-mod-p.05
+techniques:
+- atom: tech.count-fixed-points-mod-p
+  citation: '[[tech.count-fixed-points-mod-p]] for (a). For (b) the move only fails to rule out a witness,
+    and the witness is built directly.'
+references:
+- grp.sylow.sylow-of-sn
+- tech.count-fixed-points-mod-p
+- tech.count-fixed-points-mod-p.eg-three-pairings
+annotations:
+  technique_note:
+  - '[[tech.count-fixed-points-mod-p]] for (a). For (b) the move only fails to rule out a witness, and
+    the witness is built directly.'
+  related_uses:
+  - '[[grp.sylow.sylow-of-sn]], where Sylow subgroups of $S_n$ are built from disjoint cycles as in (b);
+    [[tech.count-fixed-points-mod-p.eg-three-pairings]].'

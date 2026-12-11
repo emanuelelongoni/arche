@@ -1,0 +1,30 @@
+id: x.grp.actions.cauchy.22.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  (a) Let $\mu_{p^\infty}$ be the set of complex numbers $z$ with $z^{p^k} = 1$ for some $k \ge 0$, under multiplication. It contains $1$; if $z^{p^k} = 1$ and $w^{p^l} = 1$ then, with $j$ the larger of $k$ and $l$, $(zw)^{p^j} = 1$ and $(z^{-1})^{p^k} = 1$; so it is a subgroup of the non-zero complex numbers. The numbers $e^{2\pi i / p^k}$, $k = 0, 1, 2, \dots$, lie in it and are all different, so it is infinite. An element with $z^{p^k} = 1$ has order dividing $p^k$, so a power of $p$.
+
+  (b) The integers $\mathbb{Z}$ under addition: for $n \ne 0$ and $k \ge 1$, $kn \ne 0$.
+
+  (c) The set of all complex numbers $z$ with $z^n = 1$ for some $n \ge 1$, a subgroup of the non-zero complex numbers by the argument of (a); $e^{2\pi i/q}$ has order $q$.
+
+  *The corollary.* Group (a) has every element of $p$-power order but is not of order $p^n$, so the direction "if every element has order a power of $p$, then $|G|$ is a power of $p$" needs finiteness; its proof used Cauchy's theorem, whose hypothesis "$q$ divides $|G|$" has no meaning here. The other direction is about groups of order $p^n$, which are finite by definition.
+source:
+  path: lessons/groups/actions/09-cauchy.md
+  first: 934
+  last: 957
+solves: x.grp.actions.cauchy.22
+techniques:
+- atom: tech.test-against-infinite-groups
+  citation: '[[tech.test-against-infinite-groups]].'
+references:
+- grp.zoo.q-and-q-mod-z
+- grp.zoo.z
+- tech.test-against-infinite-groups
+annotations:
+  technique_note:
+  - '[[tech.test-against-infinite-groups]].'
+  related_uses:
+  - The group in (a) is the Prüfer $p$-group and the group in (c) is isomorphic to $\mathbb{Q}/\mathbb{Z}$
+    ([[grp.zoo.q-and-q-mod-z]]); the group in (b) is [[grp.zoo.z]].

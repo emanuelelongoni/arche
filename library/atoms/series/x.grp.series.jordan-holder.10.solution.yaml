@@ -1,0 +1,27 @@
+id: x.grp.series.jordan-holder.10.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  $G$ has a composition series ([[grp.series.composition-series-exists]]), with factors $F_1, \dots, F_l$, $l = l(G)$. By [[grp.series.order-from-factors]], $|G| = |F_1| \cdots |F_l|$, so $\Omega(|G|) = \Omega(|F_1|) + \cdots + \Omega(|F_l|)$, since $\Omega$ adds over products (by unique factorisation, or by [[grp.series.arithmetic-from-jordan-holder]]). Each $F_i$ is simple, so non-trivial, so $\Omega(|F_i|) \ge 1$. Hence $\Omega(|G|) \ge l$, with equality exactly when $\Omega(|F_i|) = 1$ for every $i$, that is, every $F_i$ has prime order.
+
+  $A_5$: $l = 1$, $\Omega(60) = 4$. $S_5$: $l = 2$, $\Omega(120) = 5$. A non-abelian simple factor $F$ has $\Omega(|F|) \ge 2$, since a group of prime order is abelian.
+source:
+  path: lessons/groups/series/05-jordan-holder.md
+  first: 712
+  last: 727
+solves: x.grp.series.jordan-holder.10
+techniques: []
+references:
+- grp.series.arithmetic-from-jordan-holder
+- grp.series.composition-series-exists
+- grp.series.false-length-is-the-number-of-prime-factors
+- grp.series.order-from-factors
+- grp.solvable.solvable-group
+annotations:
+  technique_note:
+  - None from the registry. The proof applies the order formula and counts prime factors.
+  related_uses:
+  - '[[grp.series.false-length-is-the-number-of-prime-factors]]; equality holds exactly for the finite
+    solvable groups ([[grp.solvable.solvable-group]]), whose composition factors are the abelian simple
+    groups.'

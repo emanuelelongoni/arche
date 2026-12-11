@@ -1,0 +1,60 @@
+id: grp.sylow.simple-of-order-60.proof-six-sylow-5-subgroups
+kind: proof
+cluster: sylow
+status: draft
+body: |-
+  **Proof B of the theorem on the simple group of order $60$: six Sylow $5$-subgroups and the group $A_6$.**
+
+  *Idea.* Acting on its six Sylow $5$-subgroups, $G$ becomes a subgroup $K$ of $A_6$ of index $6$. Then $A_6$ acts on the six cosets of $K$; since $A_6$ is simple, this is an isomorphism of $A_6$ onto $A_6$, and it carries $K$ onto the stabiliser of a point, the even permutations of the other five points.
+
+  Let $G$ be simple of order $60$. As in Step 1 of Proof A, $n_5 \in \lbrace 1, 6 \rbrace$ and $n_5 \ne 1$, so $n_5 = 6$; nothing about the other primes is used.
+
+  *Step 1: $G$ is a subgroup of $A_6$ of index $6$.* Conjugation permutes the six Sylow $5$-subgroups; numbering them $1, \dots, 6$ gives a homomorphism $\varphi : G \to S_6$ ([[grp.sylow.sylow-count-factorial]]). The Sylow $5$-subgroups are conjugate, so some element of $G$ moves subgroup $1$ to subgroup $2$, and the kernel of $\varphi$ is not $G$. The kernel is normal and $G$ is simple, so it is $\lbrace e \rbrace$ and $\varphi$ is injective. $G$ is a non-abelian simple group, so it has no subgroup of index $2$ ([[grp.cosets.index-two-normal]]); hence the composite of $\varphi$ with the sign is trivial and $\varphi(G) \le A_6$ ([[grp.permutations.sign]]). Put $K = \varphi(G)$. Then $K \cong G$, $|K| = 60$ and $[A_6 : K] = 360/60 = 6$.
+
+  *Step 2: $A_6$ acting on the cosets of $K$.* Let $A_6$ act by left multiplication on the six left cosets of $K$, numbered $1, \dots, 6$ so that $K$ itself is number $6$. This gives a homomorphism $\psi : A_6 \to S_6$ whose kernel is the core of $K$, a normal subgroup of $A_6$ contained in $K$ ([[grp.actions.coset-action]]). The kernel is not $A_6$, since $K \ne A_6$. The group $A_6$ is simple ([[grp.permutations.an-simple]]), so the kernel is $\lbrace e \rbrace$ and $\psi$ is injective. $A_6$ is simple and not abelian, so it has no subgroup of index $2$, and as before $\psi(A_6) \le A_6$. Both have order $360$, so $\psi(A_6) = A_6$.
+
+  *Step 3: $K$ becomes a point stabiliser.* For $x \in A_6$, $xK = K$ exactly when $x \in K$. So the elements of $A_6$ whose image under $\psi$ fixes the point $6$ are exactly the elements of $K$, and $\psi(K)$ is the set of elements of $\psi(A_6) = A_6$ that fix $6$. That set is the group of even permutations of $1, \dots, 5$, which is $A_5$. Since $\psi$ is injective, $K \cong \psi(K) = A_5$, and so $G \cong K \cong A_5$. $\blacksquare$
+
+
+  The proof that $A_n$ is simple for $n \ge 5$ in the cluster on permutation groups works with $3$-cycles and does not use this lesson, so Proof B is not circular even though $A_5$ is the case $n = 5$ of that theorem.
+source:
+  path: lessons/groups/sylow/10-order-60-and-168.md
+  first: 260
+  last: 279
+cited_uses:
+- atom: grp.actions.coset-action
+  citation: '[[grp.sylow.counting]], [[grp.sylow.conjugacy]], [[grp.sylow.sylow-count-factorial]], [[grp.cosets.index-two-normal]],
+    [[grp.permutations.sign]], [[grp.actions.coset-action]], [[grp.permutations.an-simple]].'
+- atom: grp.cosets.index-two-normal
+  citation: '[[grp.sylow.counting]], [[grp.sylow.conjugacy]], [[grp.sylow.sylow-count-factorial]], [[grp.cosets.index-two-normal]],
+    [[grp.permutations.sign]], [[grp.actions.coset-action]], [[grp.permutations.an-simple]].'
+- atom: grp.permutations.an-simple
+  citation: '[[grp.sylow.counting]], [[grp.sylow.conjugacy]], [[grp.sylow.sylow-count-factorial]], [[grp.cosets.index-two-normal]],
+    [[grp.permutations.sign]], [[grp.actions.coset-action]], [[grp.permutations.an-simple]].'
+- atom: grp.permutations.sign
+  citation: '[[grp.sylow.counting]], [[grp.sylow.conjugacy]], [[grp.sylow.sylow-count-factorial]], [[grp.cosets.index-two-normal]],
+    [[grp.permutations.sign]], [[grp.actions.coset-action]], [[grp.permutations.an-simple]].'
+- atom: grp.sylow.conjugacy
+  citation: '[[grp.sylow.counting]], [[grp.sylow.conjugacy]], [[grp.sylow.sylow-count-factorial]], [[grp.cosets.index-two-normal]],
+    [[grp.permutations.sign]], [[grp.actions.coset-action]], [[grp.permutations.an-simple]].'
+- atom: grp.sylow.counting
+  citation: '[[grp.sylow.counting]], [[grp.sylow.conjugacy]], [[grp.sylow.sylow-count-factorial]], [[grp.cosets.index-two-normal]],
+    [[grp.permutations.sign]], [[grp.actions.coset-action]], [[grp.permutations.an-simple]].'
+- atom: grp.sylow.sylow-count-factorial
+  citation: '[[grp.sylow.counting]], [[grp.sylow.conjugacy]], [[grp.sylow.sylow-count-factorial]], [[grp.cosets.index-two-normal]],
+    [[grp.permutations.sign]], [[grp.actions.coset-action]], [[grp.permutations.an-simple]].'
+references:
+- grp.actions.coset-action
+- grp.cosets.index-two-normal
+- grp.permutations.an-simple
+- grp.permutations.sign
+- grp.sylow.conjugacy
+- grp.sylow.counting
+- grp.sylow.sylow-count-factorial
+annotations:
+  uses_note:
+  - '[[grp.sylow.counting]], [[grp.sylow.conjugacy]], [[grp.sylow.sylow-count-factorial]], [[grp.cosets.index-two-normal]],
+    [[grp.permutations.sign]], [[grp.actions.coset-action]], [[grp.permutations.an-simple]].'
+  packaging:
+  - 'Direct: two faithful actions and two comparisons of orders.'
+proves: grp.sylow.simple-of-order-60

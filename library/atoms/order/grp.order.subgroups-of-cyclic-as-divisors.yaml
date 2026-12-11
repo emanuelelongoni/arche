@@ -1,0 +1,21 @@
+id: grp.order.subgroups-of-cyclic-as-divisors
+kind: statement
+cluster: order
+status: draft
+body: |-
+  **Theorem (subgroups of cyclic groups as divisors).**
+
+  1. Let $G$ be cyclic of order $n \ge 1$. The map sending $d \in D(n)$ to the unique subgroup of $G$ of order $d$ is an order isomorphism from $D(n)$ to $\operatorname{Sub}(G)$. If $G = \langle g \rangle$, the subgroup of order $d$ is $\langle g^{n/d} \rangle$.
+  2. The map $m \mapsto m\mathbb{Z}$ from $\mathbb{N}$ to $\operatorname{Sub}(\mathbb{Z})$ is a bijection, and $m \mid m'$ if and only if $m'\mathbb{Z} \subseteq m\mathbb{Z}$. So it is an anti-isomorphism from $(\mathbb{N}, \mid)$ to $\operatorname{Sub}(\mathbb{Z})$: it sends $1$, the least element of $(\mathbb{N}, \mid)$, to $\mathbb{Z}$, and $0$, the greatest, to $\lbrace 0 \rbrace$.
+
+  So $\operatorname{Sub}(C_m) \cong \operatorname{Sub}(C_n)$ whenever $D(m) \cong D(n)$; Exercise 12 says exactly when that happens.
+source:
+  path: lessons/groups/order/05-order-isomorphism.md
+  first: 244
+  last: 251
+references: []
+relations:
+- relation: uses
+  target: grp.foundations.subgroups-of-cyclic
+  reason: Proof A needs the list of subgroups of a cyclic group, one of each order dividing the order
+    of the group.

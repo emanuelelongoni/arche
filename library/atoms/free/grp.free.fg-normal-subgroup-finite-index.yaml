@@ -1,0 +1,20 @@
+id: grp.free.fg-normal-subgroup-finite-index
+kind: statement
+cluster: free
+status: draft
+body: |-
+  **Theorem (finitely generated normal subgroups).** Let $N$ be a normal subgroup of a free group $F = F(X)$. If $N$ is finitely generated and $N \ne \lbrace e \rbrace$, then $N$ has finite index in $F$, and $X$ is finite.
+
+  Equivalently: a non-trivial normal subgroup of infinite index in a free group is not finitely generated. Each hypothesis is needed: "normal" ([[grp.free.false-finitely-generated-subgroups-have-finite-index]]), "non-trivial" (the trivial subgroup of $F_2$) and "free" ([[grp.free.false-fg-normal-subgroups-have-finite-index-in-any-group]]).
+source:
+  path: lessons/groups/free/14-schreier-index-formula.md
+  first: 285
+  last: 289
+references:
+- grp.free.false-fg-normal-subgroups-have-finite-index-in-any-group
+- grp.free.false-finitely-generated-subgroups-have-finite-index
+relations:
+- relation: uses
+  target: grp.free.core-graph
+  reason: A cyclically reduced closed walk at every vertex puts every vertex of the coset graph in the
+    core, which is finite.

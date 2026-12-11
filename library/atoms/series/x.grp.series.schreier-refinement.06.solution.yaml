@@ -1,0 +1,28 @@
+id: x.grp.series.schreier-refinement.06.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  (a) Let $\mathcal{C}$ and $\mathcal{C}'$ be composition series of lengths $n$ and $n'$. A composition series has no repeated terms ([[grp.series.composition-series]]), so $\mathcal{C}'$ is a subnormal series without repetition, and part 1 of [[grp.series.refine-to-composition-series]], applied with $\mathcal{C}$, gives $n' \le n$. Exchanging the two gives $n \le n'$.
+
+  (b) Let $n$ be the common length from (a). $G \ne 1$ because $S \ne G$, so $n \ge 1$. If $S = 1$, its only composition series has length $0 < n$. Otherwise take a chain $S = S_d \trianglelefteq \cdots \trianglelefteq S_0 = G$, append $1$ and delete repeated terms: a subnormal series of $G$ without repetition with $S$ as a term. By the theorem it refines to a composition series $\mathcal{C}$ of $G$, which has length $n$ by (a), and $S = C_p$ for some $p$ with $p \ge 1$, since $C_0 = G \ne S$. Then $C_p > \cdots > C_n = 1$ is a composition series of $S$ of length $n - p < n$, and by (a) applied to $S$ every composition series of $S$ has this length.
+source:
+  path: lessons/groups/series/04-schreier-refinement.md
+  first: 605
+  last: 623
+solves: x.grp.series.schreier-refinement.06
+techniques: []
+references:
+- grp.series.composition-series
+- grp.series.jordan-holder
+- grp.series.length-additive
+- grp.series.refine-to-composition-series
+- x.grp.series.composition-series.13
+annotations:
+  technique_note:
+  - None from the registry. Both parts apply the length bound of the theorem on refining to a composition
+    series, once in each direction in (a).
+  related_uses:
+  - The Jordan–Hölder theorem [[grp.series.jordan-holder]] gives the same factors as well as the same
+    length; [[grp.series.length-additive]] refines (b) for normal subgroups; [[x.grp.series.composition-series.13]]
+    reaches the lengths for a normal subgroup and its quotient directly.

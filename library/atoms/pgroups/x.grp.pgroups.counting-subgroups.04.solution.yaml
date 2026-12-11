@@ -1,0 +1,26 @@
+id: x.grp.pgroups.counting-subgroups.04.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  Every subgroup has order $p^k$ for some $k$ with $0 \le k \le n$, by Lagrange's theorem, so the total number of subgroups is $s_0(G) + s_1(G) + \cdots + s_n(G)$. By [[grp.pgroups.counting-subgroups]] each of these $n + 1$ terms is $1$ modulo $p$, so the sum is $n + 1$ modulo $p$. $\blacksquare$
+
+  *Checks.* $D_4$: $1 + 5 + 3 + 1 = 10$, and $n + 1 = 4$; both are even. $Q_8$: $1 + 1 + 3 + 1 = 6$, even. The Heisenberg group of order $27$: $1 + 13 + 4 + 1 = 19 \equiv 1$, and $n + 1 = 4 \equiv 1 \pmod 3$ (Exercise 1(d)).
+source:
+  path: lessons/groups/pgroups/08-counting-subgroups.md
+  first: 467
+  last: 482
+solves: x.grp.pgroups.counting-subgroups.04
+techniques: []
+references:
+- grp.pgroups.counting-normal-subgroups
+- grp.pgroups.counting-subgroups
+- x.grp.pgroups.normalisers-grow.15
+annotations:
+  technique_note:
+  - None from the registry. The solution adds up the congruences of [[grp.pgroups.counting-subgroups]]
+    over the possible orders.
+  related_uses:
+  - The same sum, with normal subgroups, gives that a group of order $p^n$ has $n + 1$ normal subgroups
+    modulo $p$ ([[grp.pgroups.counting-normal-subgroups]]); the non-normal subgroups are $0$ modulo $p$
+    in number, as in [[x.grp.pgroups.normalisers-grow.15]].

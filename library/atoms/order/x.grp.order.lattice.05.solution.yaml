@@ -1,0 +1,28 @@
+id: x.grp.order.lattice.05.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** On $\lbrace 0, 1 \rbrace$ let both operations be the minimum: $x \wedge y = x \vee y = \min(x, y)$. The relation $x \wedge y = x$ is the usual order $0 \le 1$, and the relation $x \vee y = y$ is the reverse order, $1 \le 0$.
+
+  The minimum is commutative, associative and idempotent, as on any chain. Absorption fails: $1 \wedge (1 \vee 0) = \min(1, \min(1, 0)) = 0 \ne 1$. So this is not a lattice.
+
+  $x \wedge y = x$ says $\min(x, y) = x$, that is $x \le y$ in the usual order. $x \vee y = y$ says $\min(x, y) = y$, that is $y \le x$. The two relations are partial orders, but opposite ones. In a lattice they coincide, by statement 2 of [[grp.order.lattice]], and the proof of that equality is exactly where absorption is used. So commutativity, associativity and idempotence make each operation alone give a partial order; absorption is the law that makes the two orders the same.
+source:
+  path: lessons/groups/order/09-lattice.md
+  first: 628
+  last: 645
+solves: x.grp.order.lattice.05
+techniques: []
+references:
+- grp.order.lattice
+- grp.order.lattice.proof-order-to-operations-and-back
+- x.grp.order.lattice.08
+annotations:
+  technique_note:
+  - None from the registry. The solution tries the smallest set with two elements and the simplest operation
+    on it, and tests each law.
+  related_uses:
+  - '[[grp.order.lattice.proof-order-to-operations-and-back]], statement 2, where absorption turns $x
+    \wedge y = x$ into $x \vee y = y$; [[x.grp.order.lattice.08]] is another case where one wrong law
+    spoils the conclusion.'

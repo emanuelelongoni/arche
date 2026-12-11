@@ -1,0 +1,19 @@
+id: grp.cosets.false-same-pieces-same-group
+kind: refuted-claim
+cluster: cosets
+status: draft
+body: |-
+  **False: "if $N \cong N'$ and $G/N \cong G'/N'$, then $G \cong G'$."**
+
+  *Why it is tempting.* By [[grp.cosets.lifting-from-quotient]], $|G| = |N||G/N| = |N'||G'/N'| = |G'|$ when these are finite, and the pieces are the same.
+source:
+  path: lessons/groups/cosets/11-quotient-group.md
+  first: 484
+  last: 492
+references:
+- grp.cosets.lifting-from-quotient
+relations:
+- relation: same-idea-as
+  target: grp.extensions.false-kernel-and-quotient-determine-group
+  reason: Both say that a normal subgroup and its quotient do not determine the group; the cluster on
+    extensions studies what further data does.

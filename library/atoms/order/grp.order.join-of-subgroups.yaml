@@ -1,0 +1,27 @@
+id: grp.order.join-of-subgroups
+kind: statement
+cluster: order
+status: draft
+body: |-
+  **Theorem (joins of subgroups from the inside).** Let $G$ be a group.
+
+  1. For a family $(H_i)_{i \in I}$ of subgroups, $\bigvee_i H_i$ is the set of all finite products $x_1 x_2 \cdots x_n$, $n \ge 0$, in which each factor lies in some $H_i$; the empty product, $n = 0$, is $e$.
+  2. For subgroups $H$ and $K$,
+  $$H \vee K = \lbrace h_1 k_1 h_2 k_2 \cdots h_n k_n : n \ge 1,\ h_j \in H,\ k_j \in K \rbrace .$$
+  3. $H \vee K = HK$ if and only if $HK = KH$. When this holds and $H, K$ are finite, $|H \vee K| = |H||K|/|H \cap K|$.
+  4. If $H$ *normalises* $K$, that is $hKh^{-1} = K$ for every $h \in H$, then $HK = KH$, so $H \vee K = HK$. In particular $H \vee K = HK$ whenever $H$ or $K$ is normal in $G$.
+  5. A family $(H_i)_{i \in I}$ is *directed* if it is non-empty and any two of its members lie in a third. The union of a directed family of subgroups is a subgroup, and it is the join $\bigvee_i H_i$. Every chain of subgroups is directed, so this extends [[grp.order.union-of-chain-of-subgroups]].
+
+  The converse of 4 fails: $HK = KH$ can hold when neither subgroup normalises the other ([[grp.order.false-permuting-subgroups-normalise]]).
+source:
+  path: lessons/groups/order/11-subgroup-lattice.md
+  first: 200
+  last: 211
+references:
+- grp.order.false-permuting-subgroups-normalise
+- grp.order.union-of-chain-of-subgroups
+relations:
+- relation: same-idea-as
+  target: grp.cosets.product-is-subgroup
+  reason: Both say that the set product HK is a subgroup exactly when HK = KH; here the same fact is read
+    as saying when the join of H and K in Sub(G) is made of products of length two.

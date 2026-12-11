@@ -1,0 +1,15 @@
+id: grp.free.false-every-group-has-a-maximal-subgroup.witness
+kind: witness
+cluster: free
+status: draft
+body: |-
+  $\mathbb{Q}$ ([[grp.free.q-not-finitely-generated]], statement 3).
+
+  *Where the argument fails.* Zorn's lemma needs every non-empty chain of subgroups different from $G$ to have an upper bound different from $G$. In $\mathbb{Q}$ the chain of subgroups $\frac{1}{n!}\mathbb{Z}$, $n = 1, 2, \dots$, consists of cyclic subgroups, all different from $\mathbb{Q}$, and its union is $\mathbb{Q}$, since every $m/n$ equals $(m \cdot (n-1)!)/n!$. By the chain criterion this failure is exactly the failure of finite generation.
+source:
+  path: lessons/groups/free/02-finitely-generated-groups.md
+  first: 482
+  last: 490
+refutes: grp.free.false-every-group-has-a-maximal-subgroup
+references:
+- grp.free.q-not-finitely-generated

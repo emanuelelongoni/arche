@@ -1,0 +1,20 @@
+id: grp.permutations.three-cycles-conjugate-in-an
+kind: statement
+cluster: permutations
+status: draft
+body: |-
+  **Theorem (3-cycles are conjugate in $A_n$).** Let $n \ge 5$. For any two $3$-cycles $x, y$ in $S_n$ there is an even permutation $g$ with $g x g^{-1} = y$.
+
+  The hypothesis $n \ge 5$ is needed: see [[grp.permutations.false-3-cycles-conjugate-in-every-an]].
+source:
+  path: lessons/groups/permutations/06-alternating-group.md
+  first: 186
+  last: 190
+references:
+- grp.permutations.false-3-cycles-conjugate-in-every-an
+relations:
+- relation: specialises
+  target: grp.permutations.splitting-by-centraliser
+  reason: The proof repairs an odd conjugator with the odd permutation (d e), which commutes with the
+    3-cycle; the criterion for a class of S_n to stay one class of A_n is the existence of such an odd
+    centralising element.

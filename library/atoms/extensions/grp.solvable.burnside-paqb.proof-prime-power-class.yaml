@@ -1,0 +1,119 @@
+id: grp.solvable.burnside-paqb.proof-prime-power-class
+kind: proof
+cluster: extensions
+status: draft
+body: |-
+  **Conditional proof of Burnside's $p^aq^b$ theorem. It assumes [[grp.extensions.prime-power-class]], which this library states and does not prove.**
+
+  The statement, from [[grp.solvable.burnside-paqb]]: if $p$ and $q$ are primes and $a, b \ge 0$, every group of order $p^aq^b$ is solvable.
+
+  *Idea.* A counterexample of least order is a non-abelian simple group. In it, a non-identity element of the centre of a Sylow $p$-subgroup has a centraliser containing that Sylow subgroup, so its conjugacy class has size a power of $q$; the size is not $1$ because the centre of the whole group is trivial. A simple group cannot have such a class, by the quoted theorem.
+
+  **What is proved here and what is quoted.** Every step below is proved from units of this library except the last, which applies [[grp.extensions.prime-power-class]]. So what follows is a proof of the implication "if [[grp.extensions.prime-power-class]] holds, then Burnside's theorem holds", and nothing more.
+
+  *Step 1: a counterexample of least order is simple and not abelian.* Suppose the theorem fails, and among all groups whose order has the form $p^aq^b$ for some primes $p, q$ and some $a, b \ge 0$, and which are not solvable, let $G$ be one of least order. Let $N$ be a normal subgroup of $G$ with $1 \ne N \ne G$. Then $|N|$ and $|G/N|$ divide $|G| = p^aq^b$, so each is of the form $p^cq^d$, and each is smaller than $|G|$. By the choice of $G$, both $N$ and $G/N$ are solvable, so $G$ is solvable by part 3 of [[grp.solvable.closure-properties]], against the assumption. Hence $G$ has no such $N$; and $G \ne 1$, since the trivial group is solvable. So $G$ is simple. It is not abelian, because abelian groups are solvable. (This step is the implication from 2 to 1 of [[grp.solvable.solvable-orders-reduce-to-simple]], for the set of integers $p^cq^d$.)
+
+  *Step 2: both primes occur.* If $p = q$, or $a = 0$, or $b = 0$, then $|G|$ is a power of one prime and $G$ is solvable by [[grp.solvable.p-groups-solvable]]. So $p \ne q$ and $a, b \ge 1$.
+
+  *Step 3: the centre of $G$ is trivial.* $Z(G)$ is a normal subgroup of $G$, and $Z(G) \ne G$ because $G$ is not abelian. As $G$ is simple, $Z(G) = 1$.
+
+  *Step 4: an element with a class of size a power of $q$.* Let $P$ be a Sylow $p$-subgroup of $G$ ([[grp.sylow.existence]]); it has order $p^a > 1$. By [[grp.pgroups.centre-nontrivial]] there is $z \in Z(P)$ with $z \ne e$. Every element of $P$ commutes with $z$, so $P \le C_G(z)$. The conjugacy class $C$ of $z$ has $[G : C_G(z)]$ elements ([[grp.actions.class-size-is-centraliser-index]]), and
+
+  $$[G : P] = [G : C_G(z)]\,[C_G(z) : P]$$
+
+  by Lagrange's theorem applied to $P \le C_G(z) \le G$ ([[grp.cosets.lagrange]]). So $|C|$ divides $[G : P] = q^b$, and $|C| = q^k$ for some $0 \le k \le b$.
+
+  *Step 5: $k \ge 1$.* If $|C| = 1$, then $gzg^{-1} = z$ for all $g \in G$, so $z \in Z(G)$, which is trivial by Step 3; but $z \ne e$.
+
+  *Step 6: the contradiction.* $G$ is a finite group with a conjugacy class of size $q^k$, $k \ge 1$. By [[grp.extensions.prime-power-class]] $G$ is not simple. This contradicts Step 1. So no counterexample exists. $\blacksquare$ (given [[grp.extensions.prime-power-class]])
+
+
+  *A remark on names.* Steps 4 and 5 are Exercise 18 of the lesson that states the theorem, where the roles of $p$ and $q$ are exchanged: there the element is taken in the centre of a Sylow $q$-subgroup and its class has size a power of $p$. Only one proof of the reduction is given, because the two primes play symmetric roles and the argument with the other Sylow subgroup is the same idea.
+source:
+  path: lessons/groups/extensions/11-characters.md
+  first: 573
+  last: 602
+cited_uses:
+- atom: grp.actions.class-size-is-centraliser-index
+  citation: '[[grp.extensions.prime-power-class]] (**quoted, not proved**), [[grp.solvable.closure-properties]]
+    (part 3), [[grp.solvable.p-groups-solvable]], [[grp.sylow.existence]], [[grp.pgroups.centre-nontrivial]],
+    [[grp.actions.class-size-is-centraliser-index]], [[grp.cosets.lagrange]], [[grp.homs.simple-group]].
+    Techniques: [[tech.take-a-minimal-counterexample]], [[tech.interpret-the-fixed-points]] (a class of
+    size $1$ means a central element).'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.extensions.prime-power-class]] (**quoted, not proved**), [[grp.solvable.closure-properties]]
+    (part 3), [[grp.solvable.p-groups-solvable]], [[grp.sylow.existence]], [[grp.pgroups.centre-nontrivial]],
+    [[grp.actions.class-size-is-centraliser-index]], [[grp.cosets.lagrange]], [[grp.homs.simple-group]].
+    Techniques: [[tech.take-a-minimal-counterexample]], [[tech.interpret-the-fixed-points]] (a class of
+    size $1$ means a central element).'
+- atom: grp.extensions.prime-power-class
+  citation: '[[grp.extensions.prime-power-class]] (**quoted, not proved**), [[grp.solvable.closure-properties]]
+    (part 3), [[grp.solvable.p-groups-solvable]], [[grp.sylow.existence]], [[grp.pgroups.centre-nontrivial]],
+    [[grp.actions.class-size-is-centraliser-index]], [[grp.cosets.lagrange]], [[grp.homs.simple-group]].
+    Techniques: [[tech.take-a-minimal-counterexample]], [[tech.interpret-the-fixed-points]] (a class of
+    size $1$ means a central element).'
+- atom: grp.homs.simple-group
+  citation: '[[grp.extensions.prime-power-class]] (**quoted, not proved**), [[grp.solvable.closure-properties]]
+    (part 3), [[grp.solvable.p-groups-solvable]], [[grp.sylow.existence]], [[grp.pgroups.centre-nontrivial]],
+    [[grp.actions.class-size-is-centraliser-index]], [[grp.cosets.lagrange]], [[grp.homs.simple-group]].
+    Techniques: [[tech.take-a-minimal-counterexample]], [[tech.interpret-the-fixed-points]] (a class of
+    size $1$ means a central element).'
+- atom: grp.pgroups.centre-nontrivial
+  citation: '[[grp.extensions.prime-power-class]] (**quoted, not proved**), [[grp.solvable.closure-properties]]
+    (part 3), [[grp.solvable.p-groups-solvable]], [[grp.sylow.existence]], [[grp.pgroups.centre-nontrivial]],
+    [[grp.actions.class-size-is-centraliser-index]], [[grp.cosets.lagrange]], [[grp.homs.simple-group]].
+    Techniques: [[tech.take-a-minimal-counterexample]], [[tech.interpret-the-fixed-points]] (a class of
+    size $1$ means a central element).'
+- atom: grp.solvable.closure-properties
+  citation: '[[grp.extensions.prime-power-class]] (**quoted, not proved**), [[grp.solvable.closure-properties]]
+    (part 3), [[grp.solvable.p-groups-solvable]], [[grp.sylow.existence]], [[grp.pgroups.centre-nontrivial]],
+    [[grp.actions.class-size-is-centraliser-index]], [[grp.cosets.lagrange]], [[grp.homs.simple-group]].
+    Techniques: [[tech.take-a-minimal-counterexample]], [[tech.interpret-the-fixed-points]] (a class of
+    size $1$ means a central element).'
+- atom: grp.solvable.p-groups-solvable
+  citation: '[[grp.extensions.prime-power-class]] (**quoted, not proved**), [[grp.solvable.closure-properties]]
+    (part 3), [[grp.solvable.p-groups-solvable]], [[grp.sylow.existence]], [[grp.pgroups.centre-nontrivial]],
+    [[grp.actions.class-size-is-centraliser-index]], [[grp.cosets.lagrange]], [[grp.homs.simple-group]].
+    Techniques: [[tech.take-a-minimal-counterexample]], [[tech.interpret-the-fixed-points]] (a class of
+    size $1$ means a central element).'
+- atom: grp.sylow.existence
+  citation: '[[grp.extensions.prime-power-class]] (**quoted, not proved**), [[grp.solvable.closure-properties]]
+    (part 3), [[grp.solvable.p-groups-solvable]], [[grp.sylow.existence]], [[grp.pgroups.centre-nontrivial]],
+    [[grp.actions.class-size-is-centraliser-index]], [[grp.cosets.lagrange]], [[grp.homs.simple-group]].
+    Techniques: [[tech.take-a-minimal-counterexample]], [[tech.interpret-the-fixed-points]] (a class of
+    size $1$ means a central element).'
+- atom: tech.interpret-the-fixed-points
+  citation: '[[grp.extensions.prime-power-class]] (**quoted, not proved**), [[grp.solvable.closure-properties]]
+    (part 3), [[grp.solvable.p-groups-solvable]], [[grp.sylow.existence]], [[grp.pgroups.centre-nontrivial]],
+    [[grp.actions.class-size-is-centraliser-index]], [[grp.cosets.lagrange]], [[grp.homs.simple-group]].
+    Techniques: [[tech.take-a-minimal-counterexample]], [[tech.interpret-the-fixed-points]] (a class of
+    size $1$ means a central element).'
+- atom: tech.take-a-minimal-counterexample
+  citation: '[[grp.extensions.prime-power-class]] (**quoted, not proved**), [[grp.solvable.closure-properties]]
+    (part 3), [[grp.solvable.p-groups-solvable]], [[grp.sylow.existence]], [[grp.pgroups.centre-nontrivial]],
+    [[grp.actions.class-size-is-centraliser-index]], [[grp.cosets.lagrange]], [[grp.homs.simple-group]].
+    Techniques: [[tech.take-a-minimal-counterexample]], [[tech.interpret-the-fixed-points]] (a class of
+    size $1$ means a central element).'
+legacy_target: grp.solvable.burnside-paqb
+references:
+- grp.actions.class-size-is-centraliser-index
+- grp.cosets.lagrange
+- grp.extensions.prime-power-class
+- grp.homs.simple-group
+- grp.pgroups.centre-nontrivial
+- grp.solvable.burnside-paqb
+- grp.solvable.closure-properties
+- grp.solvable.p-groups-solvable
+- grp.solvable.solvable-orders-reduce-to-simple
+- grp.sylow.existence
+- tech.interpret-the-fixed-points
+- tech.take-a-minimal-counterexample
+annotations:
+  uses_note:
+  - '[[grp.extensions.prime-power-class]] (**quoted, not proved**), [[grp.solvable.closure-properties]]
+    (part 3), [[grp.solvable.p-groups-solvable]], [[grp.sylow.existence]], [[grp.pgroups.centre-nontrivial]],
+    [[grp.actions.class-size-is-centraliser-index]], [[grp.cosets.lagrange]], [[grp.homs.simple-group]].
+    Techniques: [[tech.take-a-minimal-counterexample]], [[tech.interpret-the-fixed-points]] (a class of
+    size $1$ means a central element).'
+  packaging:
+  - Minimal counterexample, by contradiction.

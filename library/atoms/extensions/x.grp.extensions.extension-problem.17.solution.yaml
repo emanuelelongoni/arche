@@ -1,0 +1,44 @@
+id: x.grp.extensions.extension-problem.17.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  By [[grp.extensions.outer-action]] part 5 the map is well defined on classes. Write $\mathrm{pr} \colon \operatorname{Aut}(N) \to \operatorname{Out}(N)$ for the quotient map.
+
+  *A model for each $\psi$.* Given a homomorphism $\psi \colon Q \to \operatorname{Out}(N)$, let
+
+  $$P_\psi = \lbrace (\alpha, q) \in \operatorname{Aut}(N) \times Q : \mathrm{pr}(\alpha) = \psi(q) \rbrace .$$
+
+  It contains $(\mathrm{id}, e)$, and it is closed under products and inverses because $\mathrm{pr}$ and $\psi$ are homomorphisms; so it is a subgroup of $\operatorname{Aut}(N) \times Q$. Let $j \colon N \to P_\psi$, $j(n) = (c_n, e)$, and $p \colon P_\psi \to Q$, $p(\alpha, q) = q$. Then $j$ is a homomorphism, injective because $c_n = \mathrm{id}$ only for $n \in Z(N) = \lbrace e \rbrace$. The kernel of $p$ is the set of $(\alpha, e)$ with $\alpha$ inner, which is $j(N)$. And $p$ is onto, because the coset $\psi(q)$ is not empty. So $E_\psi = (P_\psi, j, p)$ is an extension of $N$ by $Q$. Its outer action is $\psi$: the element $(\alpha, q)$ conjugates $(c_n, e)$ to $(\alpha c_n \alpha^{-1}, e) = (c_{\alpha(n)}, e) = j(\alpha(n))$, so $\kappa_{(\alpha, q)} = \alpha$, whose class is $\psi(q)$. So the map is onto.
+
+  *Every extension is equivalent to its model.* Let $E = (G, \iota, \pi)$ have outer action $\psi$, and define $\Theta \colon G \to P_\psi$ by $\Theta(g) = (\kappa_g, \pi(g))$. It lands in $P_\psi$ because $\mathrm{pr}(\kappa_g) = \psi(\pi(g))$ by the definition of $\psi$, and it is a homomorphism because $g \mapsto \kappa_g$ and $\pi$ are. Also $\Theta(\iota(n)) = (\kappa_{\iota(n)}, e) = (c_n, e) = j(n)$ and $p \circ \Theta = \pi$. So $\Theta$ is a morphism from $E$ to $E_\psi$.
+
+  *So the map is injective.* Two extensions with the same outer action $\psi$ are both equivalent to $E_\psi$, hence to each other. $\blacksquare$
+
+  Exercise 16 is the case $\operatorname{Out}(N) = 1$: only the trivial homomorphism exists, and its model $P_\psi = \operatorname{Inn}(N) \times Q \cong N \times Q$. When $Z(N)$ is not trivial the map need not be injective: $N = C_2$ has $\operatorname{Out}(N) = 1$ and two classes of extensions by $C_2$. Whether every homomorphism $Q \to \operatorname{Out}(N)$ then comes from some extension is a harder question, not taken up here.
+source:
+  path: lessons/groups/extensions/01-extension-problem.md
+  first: 816
+  last: 841
+solves: x.grp.extensions.extension-problem.17
+techniques:
+- atom: tech.act-on-normal-subgroup-by-automorphisms
+  citation: '[[tech.act-on-normal-subgroup-by-automorphisms]]; [[tech.realise-inside-a-concrete-group]]
+    (every extension is modelled inside $\operatorname{Aut}(N) \times Q$).'
+- atom: tech.realise-inside-a-concrete-group
+  citation: '[[tech.act-on-normal-subgroup-by-automorphisms]]; [[tech.realise-inside-a-concrete-group]]
+    (every extension is modelled inside $\operatorname{Aut}(N) \times Q$).'
+references:
+- grp.extensions.factor-set
+- grp.extensions.outer-action
+- grp.products.holomorph
+- tech.act-on-normal-subgroup-by-automorphisms
+- tech.realise-inside-a-concrete-group
+annotations:
+  technique_note:
+  - '[[tech.act-on-normal-subgroup-by-automorphisms]]; [[tech.realise-inside-a-concrete-group]] (every
+    extension is modelled inside $\operatorname{Aut}(N) \times Q$).'
+  related_uses:
+  - '[[grp.products.holomorph]], another group built inside a product with $\operatorname{Aut}(N)$; [[grp.extensions.factor-set]],
+    the opposite case of an abelian kernel, where $\operatorname{Inn}(N)$ is trivial and the classes for
+    one action form $H^2$.'

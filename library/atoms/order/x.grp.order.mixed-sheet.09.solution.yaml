@@ -1,0 +1,40 @@
+id: x.grp.order.mixed-sheet.09.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  (a) If $G = \langle g \rangle$, then $g$ lies in no proper subgroup. If $G$ is not cyclic, every $g \in G$ lies in $\langle g \rangle$, which is proper. (For $G = \lbrace e \rbrace$, which is cyclic, there are no proper subgroups and their union is empty.)
+
+  (b) *If.* Let $\pi \colon G \to G/N \cong V_4$. $V_4$ is the union of its three subgroups of order $2$. Their preimages are three subgroups of $G$, each of index $2$, so proper, and every element of $G$ lies in one of them.
+
+  *Only if.* Let $G = H \cup K \cup L$ with $H, K, L$ proper. None of them lies in the union of the other two, for then $G$ would be the union of two proper subgroups, which is impossible ([[grp.foundations.union-of-two-subgroups]]). In particular $H, K, L$ are distinct and none contains another.
+
+  *All pairwise intersections are equal.* Let $x \in H \cap K$ and choose $y \in L$ outside $H \cup K$. Then $xy \notin H$, since otherwise $y = x^{-1}(xy) \in H$, and similarly $xy \notin K$; so $xy \in L$ and $x = (xy)y^{-1} \in L$. Hence $H \cap K \subseteq L$, so $H \cap K = H \cap K \cap L =: N$, and in the same way $H \cap L = K \cap L = N$.
+
+  *Counting.* By inclusion and exclusion, $|G| = |H| + |K| + |L| - 3|N| + |N| = |H| + |K| + |L| - 2|N|$. Name the three so that $|H| \ge |K| \ge |L|$. Then $|G| < 3|H|$, so $[G:H] < 3$, and $H$ is proper, so $[G:H] = 2$ and $H$ is normal ([[grp.cosets.index-two-normal]]). Then $HK$ is a subgroup strictly containing $H$ (as $K \not\subseteq H$), so $HK = G$, and by the product formula $|G| = |H||K|/|N|$ ([[grp.cosets.product-formula]]), that is $|K| = 2|N|$. In the same way $|L| = 2|N|$. Putting these into the count, $|G| = \tfrac{1}{2}|G| + 4|N| - 2|N|$, so $|N| = \tfrac{1}{4}|G|$ and $|K| = |L| = \tfrac{1}{2}|G|$.
+
+  *The quotient.* $H$, $K$ and $L$ all have index $2$, so they are normal, and $N = H \cap K$ is normal of index $4$. $G/N$ has order $4$ and three distinct subgroups $H/N$, $K/N$, $L/N$ of order $2$ (distinct because $H, K, L$ are, by [[grp.homs.correspondence]]). A cyclic group of order $4$ has one subgroup of order $2$; so $G/N$ is not cyclic, and $G/N \cong V_4$.
+
+  The script checks (a) and (b) on twenty-five groups, among them the ten that can be covered by three proper subgroups, from $V_4$ and $D_4$ to $C_3 \times V_4$ and the dihedral group of order $16$.
+source:
+  path: lessons/groups/order/13-mixed-sheet.md
+  first: 585
+  last: 613
+solves: x.grp.order.mixed-sheet.09
+techniques:
+- atom: tech.lift-from-a-quotient
+  citation: '[[tech.lift-from-a-quotient]] for the converse: three subgroups of $V_4$ are lifted to $G$.'
+references:
+- grp.cosets.index-two-normal
+- grp.cosets.product-formula
+- grp.foundations.union-of-two-subgroups
+- grp.homs.correspondence
+- tech.lift-from-a-quotient
+- x.grp.order.poset.07
+- x.grp.order.subgroup-lattice.15
+annotations:
+  technique_note:
+  - '[[tech.lift-from-a-quotient]] for the converse: three subgroups of $V_4$ are lifted to $G$.'
+  related_uses:
+  - '[[x.grp.order.poset.07]], which is the case of two subgroups; [[x.grp.order.subgroup-lattice.15]],
+    whose count of non-cyclic groups with five subgroups is a special case; Exercise 11.'

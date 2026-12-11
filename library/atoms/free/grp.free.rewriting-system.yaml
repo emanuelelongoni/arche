@@ -1,0 +1,17 @@
+id: grp.free.rewriting-system
+kind: definition
+cluster: free
+status: draft
+body: |-
+  **Definition (rewriting systems).** A *rewriting system* on a set $W$ is a relation $\to$ on $W$, read "rewrites in one step to". Write $u \to^\ast v$ if there is a chain $u = w_0 \to w_1 \to \dots \to w_n = v$ with $n \ge 0$.
+
+  - An element $w$ is *irreducible* if there is no $v$ with $w \to v$. An *irreducible form* of $w$ is an irreducible $t$ with $w \to^\ast t$.
+  - The system is *terminating* if there is no infinite chain $w_0 \to w_1 \to w_2 \to \cdots$.
+  - It is *locally confluent* if whenever $w \to u_1$ and $w \to u_2$ there is an $s$ with $u_1 \to^\ast s$ and $u_2 \to^\ast s$.
+
+  A set of *rules* $l_1 \to r_1, \dots, l_k \to r_k$, each a pair of words over an alphabet $A$, gives a rewriting system on $A^\ast$: $p\, l_i\, q \to p\, r_i\, q$ for all words $p, q$ and all $i$. The rules $y\, y^{-1} \to \epsilon$, one for each letter $y \in X^{\pm}$, give the *removal system* on $W(X)$, whose steps are the removal steps, whose relation $\to^\ast$ is $\ge$, and whose irreducible words are the reduced words.
+source:
+  path: lessons/groups/free/03-reduced-words.md
+  first: 168
+  last: 176
+references: []

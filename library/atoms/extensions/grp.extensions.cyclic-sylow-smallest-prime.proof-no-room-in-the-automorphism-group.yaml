@@ -1,0 +1,49 @@
+id: grp.extensions.cyclic-sylow-smallest-prime.proof-no-room-in-the-automorphism-group
+kind: proof
+cluster: extensions
+status: draft
+body: |-
+  **Proof A of the theorem on cyclic Sylow subgroups: no room in the automorphism group.**
+
+  *Idea.* $N_G(P)/C_G(P)$ acts faithfully on the cyclic group $P$, so its order divides $|\mathrm{Aut}(P)| = p^{a-1}(p-1)$; it is also prime to $p$, so it divides $p - 1$. Its prime factors divide $|G|$, so are at least $p$, and none of them can divide $p - 1$. So the quotient is trivial and Burnside's theorem applies.
+
+  Since $p$ divides $|G|$, $P = \langle x \rangle$ is cyclic of order $p^a$ with $a \ge 1$. Write $N = N_G(P)$ and $C = C_G(P)$. $P$ is abelian, so $P \le C \le N$.
+
+  *$[N:C]$ divides $p - 1$.* Conjugation gives a homomorphism $N \to \mathrm{Aut}(P)$ with kernel $C$, so $N/C$ embeds in $\mathrm{Aut}(P)$ ([[grp.homs.n-over-c]]) as a subgroup, and by Lagrange's theorem ([[grp.cosets.lagrange]]) $[N:C] = |N/C|$ divides $|\mathrm{Aut}(P)| = p^{a-1}(p-1)$ ([[grp.homs.aut-of-cyclic]]). Also $[N : P] = [N : C][C : P]$ and $[G : P] = [G : N][N : P]$ ([[grp.cosets.index-multiplicative]]), so $[N:C]$ divides $[G:P] = n$, which is prime to $p$. A divisor of $p^{a-1}(p-1)$ that is prime to $p$ divides $p - 1$.
+
+  *$[N:C] = 1$.* Suppose $[N : C] > 1$ and let $q$ be a prime dividing it. Then $q$ divides $|N|$, which divides $|G|$ by Lagrange's theorem, so $q \ge p$ because $p$ is the smallest prime dividing $|G|$. But $q$ divides $p - 1$, so $q \le p - 1$. This is impossible, so $N = C$.
+
+  So $N_G(P) = C_G(P)$, which is the first conclusion and also the hypothesis of Burnside's theorem ([[grp.extensions.burnside-normal-complement]]); that theorem gives a normal $p$-complement. $\blacksquare$
+source:
+  path: lessons/groups/extensions/08-burnside-normal-complement.md
+  first: 303
+  last: 319
+cited_uses:
+- atom: grp.cosets.index-multiplicative
+  citation: '[[grp.homs.n-over-c]], [[grp.homs.aut-of-cyclic]], [[grp.cosets.lagrange]], [[grp.cosets.index-multiplicative]],
+    [[grp.extensions.burnside-normal-complement]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.homs.n-over-c]], [[grp.homs.aut-of-cyclic]], [[grp.cosets.lagrange]], [[grp.cosets.index-multiplicative]],
+    [[grp.extensions.burnside-normal-complement]].'
+- atom: grp.extensions.burnside-normal-complement
+  citation: '[[grp.homs.n-over-c]], [[grp.homs.aut-of-cyclic]], [[grp.cosets.lagrange]], [[grp.cosets.index-multiplicative]],
+    [[grp.extensions.burnside-normal-complement]].'
+- atom: grp.homs.aut-of-cyclic
+  citation: '[[grp.homs.n-over-c]], [[grp.homs.aut-of-cyclic]], [[grp.cosets.lagrange]], [[grp.cosets.index-multiplicative]],
+    [[grp.extensions.burnside-normal-complement]].'
+- atom: grp.homs.n-over-c
+  citation: '[[grp.homs.n-over-c]], [[grp.homs.aut-of-cyclic]], [[grp.cosets.lagrange]], [[grp.cosets.index-multiplicative]],
+    [[grp.extensions.burnside-normal-complement]].'
+legacy_target: grp.extensions.cyclic-sylow-smallest-prime
+references:
+- grp.cosets.index-multiplicative
+- grp.cosets.lagrange
+- grp.extensions.burnside-normal-complement
+- grp.homs.aut-of-cyclic
+- grp.homs.n-over-c
+annotations:
+  uses_note:
+  - '[[grp.homs.n-over-c]], [[grp.homs.aut-of-cyclic]], [[grp.cosets.lagrange]], [[grp.cosets.index-multiplicative]],
+    [[grp.extensions.burnside-normal-complement]].'
+  packaging:
+  - Direct, with one step by contradiction.

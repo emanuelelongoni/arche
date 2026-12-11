@@ -1,0 +1,69 @@
+id: grp.products.inner-action-gives-direct-product.proof-shear-the-complement
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof A of the theorem on inner actions: shear the complement.**
+
+  *Idea.* Inside $G = N \rtimes_\varphi H$ the element $(e, h)$ acts on $\widehat{N}$ as conjugation by $t(h)$. Multiply it on the left by $(t(h)^{-1}, e)$ to cancel that: the elements $(t(h)^{-1}, h)$ commute with $\widehat{N}$, and because $t$ is a homomorphism they form a subgroup. A complement that commutes with $\widehat{N}$ makes the product direct.
+
+  *Part 1.* Define $s : H \to G$ by $s(h) = (t(h)^{-1}, h)$, and $K = s(H)$.
+
+  *$s$ is an injective homomorphism.* For $h, k \in H$,
+
+  $$s(h)\, s(k) = \bigl(t(h)^{-1}\, \varphi_h(t(k)^{-1}),\ hk\bigr) = \bigl(t(h)^{-1}\, t(h)\, t(k)^{-1}\, t(h)^{-1},\ hk\bigr) = \bigl((t(h)\, t(k))^{-1},\ hk\bigr) = \bigl(t(hk)^{-1},\ hk\bigr) = s(hk) ,$$
+
+  where the second step is the definition $\varphi_h = c_{t(h)}$ and the fourth uses that $t$ is a homomorphism. It is injective because the second coordinate of $s(h)$ is $h$. So $K$ is a subgroup of $G$ isomorphic to $H$.
+
+  *$K$ commutes elementwise with $\widehat{N}$.* For $n \in N$ and $h \in H$,
+
+  $$s(h)(n, e) = \bigl(t(h)^{-1}\, \varphi_h(n),\ h\bigr) = \bigl(t(h)^{-1}\, t(h)\, n\, t(h)^{-1},\ h\bigr) = \bigl(n\, t(h)^{-1},\ h\bigr) = (n, e)\, s(h) ,$$
+
+  the last step because $(n, e)(m, h) = (n \varphi_e(m), h) = (nm, h)$.
+
+  *$K$ is a complement of $\widehat{N}$.* An element of $K \cap \widehat{N}$ is $s(h)$ with second coordinate $e$, so $h = e$ and the element is $s(e) = (e, e)$. And every $(n, h)$ is $(n\, t(h), e)\, s(h)$, since $(n\, t(h), e)(t(h)^{-1}, h) = (n, h)$. So $\widehat{N} K = G$.
+
+  *$K$ is normal.* Every element of $G$ is $ak$ with $a \in \widehat{N}$ and $k \in K$. Conjugation by $k$ maps $K$ to itself, and conjugation by $a$ fixes every element of $K$, as $a$ commutes with it. So $gKg^{-1} = K$ for all $g$.
+
+  So $\widehat{N}$ and $K$ are normal subgroups of $G$ with $\widehat{N} \cap K = \lbrace e \rbrace$ and $\widehat{N} K = G$. By [[grp.products.internal-direct-product]], $(a, k) \mapsto ak$ is an isomorphism $\widehat{N} \times K \to G$. Composing with the isomorphisms $n \mapsto (n, e)$ and $s$ gives an isomorphism
+
+  $$\mu : N \times H \to G, \qquad \mu(n, h) = (n, e)\, s(h) = \bigl(n\, t(h)^{-1},\ h\bigr) .$$
+
+  The map $\theta(n, h) = (n\, t(h), h)$ satisfies $\mu(\theta(n, h)) = (n\, t(h)\, t(h)^{-1}, h) = (n, h)$ and $\theta(\mu(n, h)) = (n\, t(h)^{-1} t(h), h) = (n, h)$, so $\theta = \mu^{-1}$ is an isomorphism $G \to N \times H$, and $K = \mu(1 \times H) = \theta^{-1}(1 \times H)$.
+
+  *Part 2.* Take $N = H = G$ and $t = \mathrm{id}_G$, a homomorphism. Then $\varphi_h = c_h$ and $\theta(n, h) = (nh, h)$.
+
+  *Part 3.* The map $c : N \to \operatorname{Inn}(N)$, $n \mapsto c_n$, is a surjective homomorphism with kernel $Z(N)$ ([[grp.homs.inner-automorphisms]]). If $Z(N) = \lbrace e \rbrace$ it is an isomorphism. If every $\varphi_h$ is inner, $\varphi$ is a homomorphism from $H$ into $\operatorname{Inn}(N)$, and $t = c^{-1} \circ \varphi$ is a homomorphism $H \to N$ with $c_{t(h)} = \varphi_h$. Apply part 1. $\blacksquare$
+source:
+  path: lessons/groups/products/12-semidirect-isomorphism-criterion.md
+  first: 353
+  last: 389
+cited_uses:
+- atom: grp.homs.inner-automorphisms
+  citation: '[[grp.products.semidirect-product]], [[grp.products.internal-direct-product]], [[grp.homs.inner-automorphisms]];
+    [[tech.shear-the-complement]], [[tech.recognise-a-product-from-inside]].'
+- atom: grp.products.internal-direct-product
+  citation: '[[grp.products.semidirect-product]], [[grp.products.internal-direct-product]], [[grp.homs.inner-automorphisms]];
+    [[tech.shear-the-complement]], [[tech.recognise-a-product-from-inside]].'
+- atom: grp.products.semidirect-product
+  citation: '[[grp.products.semidirect-product]], [[grp.products.internal-direct-product]], [[grp.homs.inner-automorphisms]];
+    [[tech.shear-the-complement]], [[tech.recognise-a-product-from-inside]].'
+- atom: tech.recognise-a-product-from-inside
+  citation: '[[grp.products.semidirect-product]], [[grp.products.internal-direct-product]], [[grp.homs.inner-automorphisms]];
+    [[tech.shear-the-complement]], [[tech.recognise-a-product-from-inside]].'
+- atom: tech.shear-the-complement
+  citation: '[[grp.products.semidirect-product]], [[grp.products.internal-direct-product]], [[grp.homs.inner-automorphisms]];
+    [[tech.shear-the-complement]], [[tech.recognise-a-product-from-inside]].'
+legacy_target: grp.products.inner-action-gives-direct-product
+references:
+- grp.homs.inner-automorphisms
+- grp.products.internal-direct-product
+- grp.products.semidirect-product
+- tech.recognise-a-product-from-inside
+- tech.shear-the-complement
+annotations:
+  uses_note:
+  - '[[grp.products.semidirect-product]], [[grp.products.internal-direct-product]], [[grp.homs.inner-automorphisms]];
+    [[tech.shear-the-complement]], [[tech.recognise-a-product-from-inside]].'
+  packaging:
+  - Direct.

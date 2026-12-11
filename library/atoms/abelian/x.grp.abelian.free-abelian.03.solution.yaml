@@ -1,0 +1,28 @@
+id: x.grp.abelian.free-abelian.03.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  *If $(a, b)$ is in a basis, then $\gcd(a, b) = 1$.* A basis of $\mathbb{Z}^2$ has two elements ([[grp.abelian.rank-well-defined]]); let it be $(a, b), (c, d)$. By [[grp.abelian.bases-and-unimodular-matrices]], $ad - bc = \pm 1$. A common divisor of $a$ and $b$ divides $ad - bc$, so it divides $\pm 1$. Hence $\gcd(a, b) = 1$.
+
+  *If $\gcd(a, b) = 1$, then $(a, b)$ is in a basis.* By Bezout's identity there are integers $x, y$ with $ax + by = 1$. Put $(c, d) = (-y, x)$. Then $ad - bc = ax + by = 1$, so $(a, b), (c, d)$ is a basis, again by [[grp.abelian.bases-and-unimodular-matrices]]. $\blacksquare$
+
+  If $g = \gcd(a, b) > 1$, then $(a, b) = g(a', b')$ with $\gcd(a', b') = 1$. The vector $(a, b)$ is independent but not part of a basis, and the independent set $\lbrace (a, b) \rbrace$ extends to the independent set $\lbrace (a, b), (c', d') \rbrace$ with $(a', b'), (c', d')$ a basis, which generates a subgroup of index $g$ ([[grp.abelian.index-is-determinant]]). This is [[grp.abelian.false-independent-set-extends-to-basis]] for every non-primitive vector.
+source:
+  path: lessons/groups/abelian/09-free-abelian.md
+  first: 477
+  last: 494
+solves: x.grp.abelian.free-abelian.03
+techniques: []
+references:
+- grp.abelian.bases-and-unimodular-matrices
+- grp.abelian.false-independent-set-extends-to-basis
+- grp.abelian.index-is-determinant
+- grp.abelian.rank-well-defined
+annotations:
+  technique_note:
+  - None from the registry. Necessity reads off the determinant condition; sufficiency builds the second
+    vector from Bezout's identity.
+  related_uses:
+  - Exercise 4 proves the same criterion in $\mathbb{Z}^n$; Exercise 2 is the case $(a, b) = (5, 7)$,
+    done completely.

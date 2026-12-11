@@ -1,0 +1,26 @@
+id: x.grp.actions.cauchy.11.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  (a) Let $g \in G$. The conjugate $g t g^{-1}$ has the same order as $t$ ([[grp.actions.conjugacy-class]]), namely $2$, so $g t g^{-1} = t$ by uniqueness, that is $gt = tg$.
+
+  (b) $t$ has order $2$, and the order of an element divides $|G|$ (Lagrange's theorem), so $|G|$ is even. In $C_8 = \langle g \rangle$ the only element of order $2$ is $g^4$; in $Q_8$ it is $-1$. They are not isomorphic, since $C_8$ is abelian and $Q_8$ is not ($ij = k$ and $ji = -k$).
+
+  (c) False. $S_3$ has even order and trivial centre: no element other than $e$ commutes with all of $S_3$. It has three elements of order $2$, none of them central.
+source:
+  path: lessons/groups/actions/09-cauchy.md
+  first: 719
+  last: 740
+solves: x.grp.actions.cauchy.11
+techniques: []
+references:
+- grp.actions.conjugacy-class
+- grp.actions.order-pq-normal-subgroup.proof-uniqueness-gives-normality
+- grp.zoo.dicn
+annotations:
+  technique_note:
+  - None from the registry. Part (a) uses that conjugation keeps the order of an element.
+  related_uses:
+  - The same argument shows that a subgroup that is the only one of its order is normal ([[grp.actions.order-pq-normal-subgroup.proof-uniqueness-gives-normality]]);
+    the groups with exactly one element of order $2$ include the generalised quaternion groups ([[grp.zoo.dicn]]).

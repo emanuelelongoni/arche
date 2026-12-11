@@ -1,0 +1,36 @@
+id: grp.homs.pair-c5-and-c8
+kind: comparison
+cluster: homomorphisms
+status: draft
+body: |-
+  **Two cyclic groups, two shapes of automorphism group.** Write a cyclic group of order $n$ additively as $\mathbb{Z}/n = \lbrace 0, 1, \dots, n-1 \rbrace$ under addition modulo $n$. In this notation the power map $x \mapsto x^k$ becomes $\mu_k \colon x \mapsto kx$, reduced modulo $n$. Each $\mu_k$ is a homomorphism, because $k(x + y) = kx + ky$. An automorphism $f$ is fixed by $f(1)$, because $f(x) = f(1 + \dots + 1) = x f(1)$; so $f = \mu_k$ with $k = f(1)$ ([[grp.homs.determined-on-generators]]).
+
+  *Case 1: $\mathbb{Z}/5$.* Since $f(0) = 0$ and $f$ is injective, $f(1) \ne 0$, so $f$ is one of $\mu_1, \mu_2, \mu_3, \mu_4$. All four are bijective: on $0, 1, 2, 3, 4$,
+
+  $$\mu_2 \colon 0, 2, 4, 1, 3, \qquad \mu_3 \colon 0, 3, 1, 4, 2, \qquad \mu_4 \colon 0, 4, 3, 2, 1 .$$
+
+  So $\operatorname{Aut}(\mathbb{Z}/5) = \lbrace \mu_1, \mu_2, \mu_3, \mu_4 \rbrace$. Composing two of them gives $\mu_k \circ \mu_l = \mu_{kl}$, with $kl$ reduced modulo $5$. The powers of $\mu_2$ are $\mu_2$, $\mu_4$, $\mu_8 = \mu_3$ and $\mu_{16} = \mu_1$: every automorphism is a power of doubling, and $\operatorname{Aut}(\mathbb{Z}/5)$ is cyclic of order $4$.
+
+  *Case 2: $\mathbb{Z}/8$.* Here $\mu_k$ is bijective exactly when $k$ is odd. If $k$ is even, every value $kx$ reduced modulo $8$ is even, so $1$ is missed. If $k$ is odd and $kx \equiv ky \pmod 8$, then $8$ divides $k(x - y)$, and as $k$ is odd, $8$ divides $x - y$; so $\mu_k$ is injective, hence bijective on a finite set. So $\operatorname{Aut}(\mathbb{Z}/8) = \lbrace \mu_1, \mu_3, \mu_5, \mu_7 \rbrace$. Now
+
+  $$\mu_3 \circ \mu_3 = \mu_9 = \mu_1, \qquad \mu_5 \circ \mu_5 = \mu_{25} = \mu_1, \qquad \mu_7 \circ \mu_7 = \mu_{49} = \mu_1, \qquad \mu_3 \circ \mu_5 = \mu_{15} = \mu_7 .$$
+
+  Every element is its own inverse, so no element has order $4$, and this group of order $4$ is not cyclic: it is a copy of $V_4$.
+
+  **Prompt.** In both cases, what happens to the numbers $k$ when two automorphisms are composed, and which numbers $k$ occur? Both $\mathbb{Z}/5$ and $\mathbb{Z}/8$ are cyclic: why is one automorphism group cyclic and the other not? Count the solutions of $k^2 \equiv 1$ in each case.
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  In both, composing automorphisms multiplies the numbers $k$ modulo $n$, and the $k$ that occur are those coprime to $n$. So the automorphism group is the group of units modulo $n$ under multiplication; that is [[grp.homs.aut-of-cyclic]]. Whether it is cyclic is a question about multiplication modulo $n$, and the additive group being cyclic says nothing about it.
+
+  Modulo $5$ the equation $k^2 \equiv 1$ has only the solutions $1$ and $4$: $5$ divides $(k - 1)(k + 1)$, and since $5$ is prime it divides one of the factors. Modulo $8$ all four units solve it, because $8 = 2 \cdot 4$ can split between $k - 1$ and $k + 1$, both even. A cyclic group has at most one element of order $2$, so three elements of order $2$ rule out a cyclic group. The rest of the lesson finds, for every $n$, the shape of the units modulo $n$.
+
+  </details>
+source:
+  path: lessons/groups/homomorphisms/10-aut-of-cyclic.md
+  first: 108
+  last: 133
+references:
+- grp.homs.aut-of-cyclic
+- grp.homs.determined-on-generators

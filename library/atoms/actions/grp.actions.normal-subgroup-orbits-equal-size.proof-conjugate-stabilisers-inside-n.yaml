@@ -1,0 +1,33 @@
+id: grp.actions.normal-subgroup-orbits-equal-size.proof-conjugate-stabilisers-inside-n
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof B of statements 2 and 3: compare the stabilisers in $N$.**
+
+  *Idea.* Conjugation by $g$ is an automorphism of $N$ that carries the stabiliser in $N$ of $x$ to the stabiliser in $N$ of $g \cdot x$. An automorphism preserves indices, so the orbits of $N$ through $x$ and through $g \cdot x$ have the same size.
+
+  Let $x \in X$ and $g \in G$, and put $y = g \cdot x$. The stabiliser of $y$ in $N$ is $N_y = N \cap G_y = N \cap g G_x g^{-1}$, by [[grp.actions.stabilisers-conjugate]]. This equals $g N_x g^{-1}$. If $m \in N \cap g G_x g^{-1}$, write $m = g k g^{-1}$ with $k \in G_x$; then $k = g^{-1} m g$ lies in $N$ because $N$ is normal, so $k \in N_x$. Conversely, for $k \in N_x$ the element $g k g^{-1}$ lies in $N$ by normality and in $g G_x g^{-1}$, so in $N_y$.
+
+  Let $c : N \to N$ be $n \mapsto g n g^{-1}$. It maps $N$ into $N$ by normality, it is a homomorphism, and $n \mapsto g^{-1} n g$ is its inverse, so it is an automorphism of $N$; and $c(N_x) = N_y$. It carries the left coset $n N_x$ onto $c(n) N_y$, so it induces a bijection from the left cosets of $N_x$ in $N$ to the left cosets of $N_y$ in $N$, and $[N : N_x] = [N : N_y]$. By [[grp.actions.orbit-stabiliser-index]] applied to $N$, $|N \cdot x| = [N : N_x]$ and $|N \cdot y| = [N : N_y]$. Every point of $X$ is $g \cdot x$ for some $g$, by transitivity, so every orbit of $N$ has $[N : N_x]$ points. The divisibility claims follow as in Proof A. $\blacksquare$
+source:
+  path: lessons/groups/actions/03-transitive-and-regular.md
+  first: 320
+  last: 333
+cited_uses:
+- atom: grp.actions.orbit-stabiliser-index
+  citation: '[[grp.actions.stabilisers-conjugate]], [[grp.cosets.normal-subgroup]], [[grp.actions.orbit-stabiliser-index]].'
+- atom: grp.actions.stabilisers-conjugate
+  citation: '[[grp.actions.stabilisers-conjugate]], [[grp.cosets.normal-subgroup]], [[grp.actions.orbit-stabiliser]].'
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.actions.stabilisers-conjugate]], [[grp.cosets.normal-subgroup]], [[grp.actions.orbit-stabiliser]].'
+legacy_target: grp.actions.normal-subgroup-orbits-equal-size
+references:
+- grp.actions.orbit-stabiliser-index
+- grp.actions.stabilisers-conjugate
+- grp.cosets.normal-subgroup
+annotations:
+  uses_note:
+  - '[[grp.actions.stabilisers-conjugate]], [[grp.cosets.normal-subgroup]], [[grp.actions.orbit-stabiliser-index]].'
+  packaging:
+  - Direct.

@@ -1,0 +1,30 @@
+id: x.grp.foundations.first-consequences.15.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  Let $g \in G$ and put $B = \lbrace gb^{-1} : b \in A \rbrace$. The map $b \mapsto gb^{-1}$ from $A$ to $B$ is onto by the definition of $B$, and injective: if $gb^{-1} = gc^{-1}$ then $b^{-1} = c^{-1}$ by left cancellation ([[grp.foundations.cancellation]]), and taking inverses gives $b = c$ ([[grp.foundations.inverse-of-product]]). So $B$ has as many elements as $A$, more than $n/2$.
+
+  If $A$ and $B$ had no common element, $A \cup B$ would have more than $n/2 + n/2 = n$ elements, which is impossible inside $G$. So some $a$ lies in both: $a \in A$ and $a = gb^{-1}$ for some $b \in A$. Then $ab = g$.
+
+  *The bound is sharp.* In the group of residues modulo $2$ under addition, with $n = 2$, the subset $A = \lbrace 0 \rbrace$ has $n/2$ elements, and the only sum of two of its elements is $0 + 0 = 0$, so $1$ is not reached.
+source:
+  path: lessons/groups/foundations/03-first-consequences.md
+  first: 969
+  last: 986
+solves: x.grp.foundations.first-consequences.15
+techniques: []
+references:
+- grp.cosets.coset
+- grp.cosets.index
+- grp.cosets.product-formula
+- grp.foundations.cancellation
+- grp.foundations.inverse-of-product
+annotations:
+  technique_note:
+  - None from the registry. The solution uses that a translate of the set of inverses of $A$ has the size
+    of $A$, and that two subsets of a finite set whose sizes add up to more than the whole must meet.
+  related_uses:
+  - 'A larger example of the sharp case: a subgroup $H$ of index $2$ has exactly $n/2$ elements and every
+    product of two of them stays in $H$ ([[grp.cosets.index]]). Translates of subsets, and the fact that
+    they keep their size, are the basis of [[grp.cosets.coset]] and of [[grp.cosets.product-formula]].'

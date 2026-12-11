@@ -1,0 +1,28 @@
+id: grp.permutations.a4-not-simple.proof-v-is-a-proper-normal-subgroup
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  **Proof that $A_4$ is not simple.**
+
+  *Idea.* $V$ is normal in $S_4$, so in $A_4$, and its order $4$ is neither $1$ nor $12$.
+
+  $A_4$ is not trivial. By [[grp.permutations.klein-four-in-s4]], $V \le A_4$ and $\sigma V \sigma^{-1} = V$ for every $\sigma \in S_4$, in particular for every $\sigma \in A_4$; so $V \trianglelefteq A_4$. It has $4$ elements, so $V \ne \lbrace e \rbrace$ and $V \ne A_4$. $\blacksquare$
+source:
+  path: lessons/groups/permutations/09-s4-and-a4.md
+  first: 317
+  last: 326
+cited_uses:
+- atom: grp.homs.simple-group
+  citation: '[[grp.permutations.klein-four-in-s4]], [[grp.homs.simple-group]].'
+- atom: grp.permutations.klein-four-in-s4
+  citation: '[[grp.permutations.klein-four-in-s4]], [[grp.homs.simple-group]].'
+legacy_target: grp.permutations.a4-not-simple
+references:
+- grp.homs.simple-group
+- grp.permutations.klein-four-in-s4
+annotations:
+  uses_note:
+  - '[[grp.permutations.klein-four-in-s4]], [[grp.homs.simple-group]].'
+  packaging:
+  - 'Direct: a witness.'

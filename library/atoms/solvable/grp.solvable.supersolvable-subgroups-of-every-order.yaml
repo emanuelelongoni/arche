@@ -1,0 +1,28 @@
+id: grp.solvable.supersolvable-subgroups-of-every-order
+kind: statement
+cluster: solvable
+status: draft
+body: |-
+  **Theorem (subgroups of every order).** Let $G$ be a finite supersolvable group. For every positive divisor $d$ of $|G|$, $G$ has a subgroup of order $d$.
+
+  For a finite solvable group this fails ([[grp.solvable.false-solvable-has-subgroup-of-every-order]]: $A_4$ has no subgroup of order $6$); Hall's theorem gives a subgroup of order $d$ only when $d$ is coprime to $|G|/d$. The converse fails too ([[grp.solvable.false-subgroups-of-every-order-implies-supersolvable]]: $S_4$).
+source:
+  path: lessons/groups/solvable/09-supersolvable-groups.md
+  first: 239
+  last: 243
+references:
+- grp.solvable.false-solvable-has-subgroup-of-every-order
+- grp.solvable.false-subgroups-of-every-order-implies-supersolvable
+relations:
+- relation: uses
+  target: grp.solvable.schur-zassenhaus-abelian-case
+  reason: The planned proof in lesson 9 complements a normal subgroup of prime order p inside a subgroup
+    of order dp with p not dividing d.
+- relation: uses
+  target: grp.solvable.schur-zassenhaus-abelian-case
+  reason: Proof A needs, at each step, a complement of a normal subgroup of prime order p in a subgroup
+    of order dp with p not dividing d.
+- relation: contrasts-with
+  target: grp.solvable.false-solvable-has-subgroup-of-every-order
+  reason: A supersolvable group has a subgroup of every order dividing its order; a solvable group need
+    not (A_4 has none of order 6), and Hall's theorem gives only the orders coprime to their index.

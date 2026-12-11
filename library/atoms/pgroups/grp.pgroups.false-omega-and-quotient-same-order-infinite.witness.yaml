@@ -1,0 +1,15 @@
+id: grp.pgroups.false-omega-and-quotient-same-order-infinite.witness
+kind: witness
+cluster: pgroups
+status: draft
+body: |-
+  The group $A$ of complex roots of unity of order a power of $p$ ([[grp.zoo.q-and-q-mod-z]]), an abelian group in which every element has $p$-power order. $\Omega_1(A)$ is the group of $p$-th roots of unity, of order $p$. Every $\zeta \in A$ is a $p$-th power: if $\zeta = e^{2\pi i m / p^k}$, then $\eta = e^{2\pi i m / p^{k+1}}$ lies in $A$ and $\eta^p = \zeta$. So $A^p = A$ and $A/A^p$ is trivial.
+
+  *Where the argument fails.* In part 3 of the proof, at $|A^p| = |A| / |\Omega_1(A)|$: here $A/\Omega_1(A) \cong A^p = A$ is infinite, and the division of orders means nothing.
+source:
+  path: lessons/groups/pgroups/06-elementary-abelian.md
+  first: 549
+  last: 557
+refutes: grp.pgroups.false-omega-and-quotient-same-order-infinite
+references:
+- grp.zoo.q-and-q-mod-z

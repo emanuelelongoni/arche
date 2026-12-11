@@ -1,0 +1,37 @@
+id: x.grp.abelian.characters.01.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** The characters are $\chi_j(g^k) = \omega^{jk}$ for $j = 0, \dots, 5$. Order $6$: $\chi_1$ and $\chi_5$. Order $3$: $\chi_2$ and $\chi_4$. Real-valued: $\chi_0$ and $\chi_3$.
+
+  A character is fixed by $\chi(g)$, which satisfies $\chi(g)^6 = 1$, so $\chi(g) = \omega^j$ for some $j$; each $j$ gives a character by [[grp.abelian.dual-of-cyclic]]. The entry in row $\chi_j$ and column $g^k$ is $\omega^{jk}$, with $jk$ read modulo $6$:
+
+  | | $e$ | $g$ | $g^2$ | $g^3$ | $g^4$ | $g^5$ |
+  |---|---|---|---|---|---|---|
+  | $\chi_0$ | $1$ | $1$ | $1$ | $1$ | $1$ | $1$ |
+  | $\chi_1$ | $1$ | $\omega$ | $\omega^2$ | $\omega^3$ | $\omega^4$ | $\omega^5$ |
+  | $\chi_2$ | $1$ | $\omega^2$ | $\omega^4$ | $1$ | $\omega^2$ | $\omega^4$ |
+  | $\chi_3$ | $1$ | $\omega^3$ | $1$ | $\omega^3$ | $1$ | $\omega^3$ |
+  | $\chi_4$ | $1$ | $\omega^4$ | $\omega^2$ | $1$ | $\omega^4$ | $\omega^2$ |
+  | $\chi_5$ | $1$ | $\omega^5$ | $\omega^4$ | $\omega^3$ | $\omega^2$ | $\omega$ |
+
+  Here $\omega^3 = -1$. The map $\chi \mapsto \chi(g)$ is an isomorphism onto $\mu_6$, so the order of $\chi_j$ is the order of $\omega^j$, which is $6 / \gcd(6, j)$: $6$ for $j = 1, 5$, $3$ for $j = 2, 4$, $2$ for $j = 3$, $1$ for $j = 0$. All values of $\chi_j$ are powers of $\chi_j(g) = \omega^j$, so $\chi_j$ is real-valued exactly when $\omega^j$ is real, that is $\omega^j = \pm 1$, that is $j = 0$ or $j = 3$.
+source:
+  path: lessons/groups/abelian/08-characters.md
+  first: 629
+  last: 655
+solves: x.grp.abelian.characters.01
+techniques:
+- atom: tech.pin-down-a-map-by-generator-images
+  citation: '[[tech.pin-down-a-map-by-generator-images]].'
+references:
+- grp.abelian.dual-of-cyclic
+- grp.homs.aut-of-cyclic
+- tech.pin-down-a-map-by-generator-images
+annotations:
+  technique_note:
+  - '[[tech.pin-down-a-map-by-generator-images]].'
+  related_uses:
+  - The same listing of candidate images of a generator counts the automorphisms of a cyclic group in
+    [[grp.homs.aut-of-cyclic]], and the homomorphisms between cyclic groups in Exercise 16.

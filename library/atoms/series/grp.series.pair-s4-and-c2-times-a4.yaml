@@ -1,0 +1,37 @@
+id: grp.series.pair-s4-and-c2-times-a4
+kind: comparison
+cluster: series
+status: draft
+body: |-
+  **Two groups of order $24$ with the same factors.**
+
+  *Case 1: $S_4$.* Its normal subgroups are $1$, $V_4$, $A_4$ and $S_4$ ([[grp.permutations.normal-subgroups-of-sn]]). They form a chain, so $S_4$ has exactly one chief series,
+
+  $$S_4 > A_4 > V_4 > 1,$$
+
+  with factors of orders $2$, $3$, $4$ from the top: the groups $C_2$, $C_3$ and $V_4$. The factor $V_4$ is not simple; refining by a subgroup $\langle v \rangle$ of order $2$ of $V_4$ gives a composition series, so the composition factors are $C_2, C_3, C_2, C_2$.
+
+  *Case 2: $C_2 \times A_4$.* Write $Z = C_2 \times 1$, $A = 1 \times A_4$ and $V = 1 \times V_4$. The normal subgroups are $1$, $Z$, $V$, $ZV$, $A$ and the whole group $G$, of orders $1, 2, 4, 8, 12, 24$ ([[x.grp.series.chief-series.03]]). There are three chief series:
+
+  $$G > A > V > 1, \qquad G > ZV > V > 1, \qquad G > ZV > Z > 1,$$
+
+  with factors of orders $2, 3, 4$; $\ 3, 2, 4$; $\ 3, 4, 2$. In each the factors are the groups $C_2$, $C_3$ and $V_4$ (for $ZV/Z$ note that $ZV = Z \times V$). The composition factors are again $C_2, C_2, C_2, C_3$.
+
+  *What the two cases show.* The two groups have the same order, the same composition factors, the same chief length $3$, and chief factors that are isomorphic as groups. What differs is how the factors are put together, and each topic of this cluster sees the difference in its own way.
+
+  - *Minimal normal subgroups.* $S_4$ has one, $V_4$, so its socle has order $4$. $C_2 \times A_4$ has two, $Z$ and $V$, and its socle $ZV$ has order $8$.
+  - *Chief series.* One against three. Moreover the number of central chief factors differs. In $S_4$ only the top factor is central: $A_4/V_4$ is not central in $S_4/V_4$, a non-abelian group of order $6$, and $V_4$ is not central because $Z(S_4) = 1$. In $C_2 \times A_4$ two factors of each chief series are central (those of orders $2$ and $3$; for instance $G/V$ is abelian of order $6$, so $A/V$ is central). By the Jordan–Hölder theorem for chief series the matched factors are isomorphic as groups on which $G$ acts ([[grp.series.chief-jordan-holder]]), so the number of central factors does not depend on the chief series.
+  - *Direct decompositions.* $S_4$ is indecomposable, since it has only one minimal normal subgroup (part 2 of [[grp.series.indecomposability-criteria]]). $C_2 \times A_4 = Z \times A$ is a Remak decomposition with two members, because $A_4$ also has only one minimal normal subgroup.
+  - *Composition series.* $c(S_4) = 3$, one for each subgroup of order $2$ of $V_4$. For $G = C_2 \times A_4$ the maximal normal subgroups are $A$ and $ZV$, so $c(G) = c(A_4) + c(C_2^3) = 3 + 21 = 24$ ([[grp.series.counting-composition-series]]).
+
+  So neither the composition factors nor the chief factors, taken as abstract groups, determine a group. The statements below compare the lengths that the cluster has attached to a group, and describe the groups in which nothing is hidden in the way the factors are stacked: the direct products of simple groups.
+source:
+  path: lessons/groups/series/14-mixed-sheet.md
+  first: 170
+  last: 193
+references:
+- grp.permutations.normal-subgroups-of-sn
+- grp.series.chief-jordan-holder
+- grp.series.counting-composition-series
+- grp.series.indecomposability-criteria
+- x.grp.series.chief-series.03

@@ -1,0 +1,36 @@
+id: x.grp.linear.centres-and-projective-groups.08.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **Answer.** $\mathbb{R}$: order $2$. $\mathbb{C}$: trivial. $\mathbb{Q}$: infinite, and every element other than the identity has order $2$. $\mathbb{F}_q$: order $2$ for $q$ odd, trivial for $q$ even.
+
+  By [[grp.linear.psl-inside-pgl]] the group is isomorphic to $F^\ast/(F^\ast)^2$.
+
+  $\mathbb{R}$: the sign map $\mathbb{R}^\ast \to \lbrace 1, -1 \rbrace$ is a surjective homomorphism whose kernel is the set of positive reals, which is the set of squares (a square of a non-zero real is positive, and a positive real is the square of its square root). So $\mathbb{R}^\ast/(\mathbb{R}^\ast)^2 \cong \lbrace 1, -1 \rbrace$.
+
+  $\mathbb{C}$: every non-zero complex number $re^{i\theta}$ is the square of $\sqrt{r}\,e^{i\theta/2}$, so the quotient is trivial.
+
+  $\mathbb{Q}$: every $a \in \mathbb{Q}^\ast$ can be written uniquely as $a = \pm \prod_p p^{e_p}$, the product over primes, with integer exponents $e_p$, all but finitely many zero. Send $a$ to its sign together with the family $(e_p \bmod 2)_p$. This is a homomorphism from $\mathbb{Q}^\ast$ onto the group of pairs (a sign, a family of elements of $\mathbb{Z}/2$ almost all zero), onto because $-1$ and each prime are sent to the corresponding generators. Its kernel is the set of positive rationals with every exponent even, which is the set of squares: such an $a$ is the square of $\prod_p p^{e_p/2}$, and a square has positive sign and even exponents. So $\mathbb{Q}^\ast/(\mathbb{Q}^\ast)^2$ is isomorphic to that group of pairs, which is infinite because there are infinitely many primes, and in which every element is its own inverse. For instance, the images in $PGL_2(\mathbb{Q})/\pi(SL_2(\mathbb{Q}))$ of $\mathrm{diag}(2, 1)$, $\mathrm{diag}(3, 1)$, $\mathrm{diag}(5, 1)$, ... are all distinct.
+
+  $\mathbb{F}_q$: the order is $\gcd(2, q - 1)$, which is $2$ for $q$ odd and $1$ for $q$ even.
+source:
+  path: lessons/groups/linear/03-centres-and-projective-groups.md
+  first: 559
+  last: 582
+solves: x.grp.linear.centres-and-projective-groups.08
+techniques:
+- atom: tech.identify-a-quotient-by-a-surjection
+  citation: '[[tech.identify-a-quotient-by-a-surjection]].'
+references:
+- grp.linear.psl-inside-pgl
+- grp.linear.psl2-two-transitive
+- grp.linear.sl-normal-in-gl
+- tech.identify-a-quotient-by-a-surjection
+annotations:
+  technique_note:
+  - '[[tech.identify-a-quotient-by-a-surjection]].'
+  related_uses:
+  - The same group $F^\ast/(F^\ast)^2$ counts the orbits of $PSL_2(F)$ on ordered triples of distinct
+    points of the projective line ([[grp.linear.psl2-two-transitive]]). The quotient $GL_n(F)/SL_n(F)
+    \cong F^\ast$ of [[grp.linear.sl-normal-in-gl]] was found by the same move.

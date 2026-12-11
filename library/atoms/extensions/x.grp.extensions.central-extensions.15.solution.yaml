@@ -1,0 +1,69 @@
+id: x.grp.extensions.central-extensions.15.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  Write the kernel additively as $\mathbb{F}_p$ and the quotient as $\mathbb{F}_p^2$ with basis $e_1, e_2$.
+
+  (a) If $g$ lifts $u$, then $\pi(g^p) = pu = 0$, so $g^p \in \iota(\mathbb{F}_p)$. Another lift is $\iota(a)\, g$, and $(\iota(a)\, g)^p = \iota(pa)\, g^p = g^p$, as $\iota(a)$ is central. For lifts $g, h$ of $u, v$, the commutator $[g, h]$ is central, so [[grp.solvable.power-of-product-with-central-commutator]] gives $(gh)^p = g^p h^p [h, g]^{p(p-1)/2}$. Since $p$ is odd, $(p-1)/2$ is an integer and $p$ divides $p(p-1)/2$; and $[h, g]^p = e$ because the kernel has exponent $p$. So $(gh)^p = g^p h^p$ and $P(u + v) = P(u) + P(v)$.
+
+  (b) Choose lifts $u_1, u_2$ of $e_1, e_2$ and the section $s(x) = u_1^{x_1} u_2^{x_2}$, with $0 \le x_i < p$. Put $\gamma = c_E(e_2, e_1)$. By [[grp.solvable.central-commutator-powers]], $u_2^{x_2} u_1^{y_1} = [u_2^{x_2}, u_1^{y_1}]\, u_1^{y_1} u_2^{x_2} = \iota(x_2 y_1 \gamma)\, u_1^{y_1} u_2^{x_2}$. And $u_1^{x_1 + y_1}$ is $u_1^{x_1 + y_1 - p} u_1^p = \iota(P(e_1))\, u_1^{x_1 + y_1 - p}$ when $x_1 + y_1 \ge p$. So
+
+  $$f_s(x, y) = x_2 y_1\, \gamma + \kappa(x_1, y_1)\, P(e_1) + \kappa(x_2, y_2)\, P(e_2),$$
+
+  where $\kappa(i, j) = 1$ if $i + j \ge p$ and $0$ otherwise (the carry). So the class is determined by $\gamma$, $P(e_1)$ and $P(e_2)$, that is by $(c_E, P)$, since $c_E$ is fixed by $c_E(e_1, e_2) = -\gamma$ and $P$ by its values on a basis. Conversely, for any $\gamma, \alpha, \beta \in \mathbb{F}_p$, the same formula with $P(e_1) = \alpha$, $P(e_2) = \beta$ is a normalised cocycle: $x_2 y_1 \gamma$ is bilinear, and $\kappa(x_1, y_1)$ is the carry cocycle of [[grp.extensions.h2-of-cyclic]] composed with the projection $x \mapsto x_1$, and a cocycle composed with a homomorphism is a cocycle. In its group the invariants are $c = -\gamma$ on $(e_1, e_2)$ and $P(e_1) = \alpha$, $P(e_2) = \beta$, computed from $(0, e_1)^p$ and $(0, e_2)^p$. So every pair occurs. Both are invariants of the class: $c_E$ by item 5 of [[grp.extensions.commutator-pairing]], and $P$ because a morphism $\theta$ from $E$ to an extension $E' = (G', \iota', \pi')$ carries lifts to lifts ($\pi' \circ \theta = \pi$), $p$-th powers to $p$-th powers (it is a homomorphism), and is the identity on the kernel ($\theta \circ \iota = \iota'$), so $P_{E'} = P_E$. So different pairs belong to different classes, the classes correspond one to one to the pairs, and there are $p \cdot p^2 = p^3$ classes.
+
+  (c) The middle group $G$ has order $p^3$. It is abelian exactly when $c_E = 0$ ([[grp.extensions.commutator-pairing]]). Every element outside $\iota(\mathbb{F}_p)$ has $g^p = \iota(P(\pi(g)))$, so $G$ has exponent $p$ exactly when $P = 0$, and otherwise exponent $p^2$ (as $g^{p^2} = \iota(p P(\pi g)) = e$). By [[grp.pgroups.order-p-cubed]]:
+
+  | $c_E$ | $P$ | middle group | classes |
+  |---|---|---|---|
+  | $0$ | $0$ | $C_p^3$ | $1$ |
+  | $0$ | $\ne 0$ | $C_{p^2} \times C_p$ | $p^2 - 1$ |
+  | $\ne 0$ | $0$ | non-abelian of exponent $p$ | $p - 1$ |
+  | $\ne 0$ | $\ne 0$ | non-abelian of exponent $p^2$ | $(p-1)(p^2 - 1)$ |
+
+  The counts add up to $1 + (p^2 - 1) + (p - 1) + (p - 1)(p^2 - 1) = p^3$. For $p = 3$: $1$, $8$, $2$, $16$, out of $27$.
+
+  (d) For $p = 2$ the exponent $p(p-1)/2 = 1$ is not a multiple of $2$, and $P$ becomes the quadratic form $q_E$ with polar form $c_E$: it determines $c_E$, and it is additive only when $c_E = 0$. The number of classes is still $8 = p^3$, which is also $|\operatorname{Alt}(\mathbb{F}_2^2, \mathbb{F}_2)| \cdot |\operatorname{Hom}(\mathbb{F}_2^2, \mathbb{F}_2)| = 2 \cdot 4$, but the classes are no longer the pairs $(c_E, P)$ with $P$ a homomorphism. The four classes with $c_E = 0$ are the pairs $(0, P)$ with $P$ one of the four homomorphisms $0$, $x_1$, $x_2$, $x_1 + x_2$; for the four with $c_E \ne 0$, $P = q_E$ is not a homomorphism. All eight are sorted by the form alone ([[grp.extensions.central-extensions-of-c2-by-v4]]). The middle groups change too: $C_2^3$, $C_4 \times C_2$, $D_4$ and $Q_8$, with $1$, $3$, $3$ and $1$ classes, in place of the counts $1$, $p^2 - 1$, $p - 1$, $(p-1)(p^2-1)$ of the table, which would give $1$, $3$, $1$, $3$. A reader might also find that $\operatorname{GL}_2(\mathbb{F}_p)$ acts on the classes by changing the basis of the quotient, and that the orbits of $\operatorname{GL}_2(\mathbb{F}_p) \times \mathbb{F}_p^\times$ are exactly the four rows of the table, which is the count of [[grp.extensions.twisted-classes]].
+source:
+  path: lessons/groups/extensions/04-central-extensions.md
+  first: 738
+  last: 777
+solves: x.grp.extensions.central-extensions.15
+techniques:
+- atom: tech.choose-a-section-and-measure-its-failure
+  citation: '[[tech.compute-with-central-commutators]], [[tech.choose-a-section-and-measure-its-failure]],
+    [[tech.do-linear-algebra-over-fp]], [[tech.distinguish-by-an-invariant]].'
+- atom: tech.compute-with-central-commutators
+  citation: '[[tech.compute-with-central-commutators]], [[tech.choose-a-section-and-measure-its-failure]],
+    [[tech.do-linear-algebra-over-fp]], [[tech.distinguish-by-an-invariant]].'
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.compute-with-central-commutators]], [[tech.choose-a-section-and-measure-its-failure]],
+    [[tech.do-linear-algebra-over-fp]], [[tech.distinguish-by-an-invariant]].'
+- atom: tech.do-linear-algebra-over-fp
+  citation: '[[tech.compute-with-central-commutators]], [[tech.choose-a-section-and-measure-its-failure]],
+    [[tech.do-linear-algebra-over-fp]], [[tech.distinguish-by-an-invariant]].'
+references:
+- grp.extensions.central-extensions-of-c2-by-v4
+- grp.extensions.central-extensions-of-cyclic
+- grp.extensions.commutator-pairing
+- grp.extensions.count-classes-on-a-middle-group
+- grp.extensions.h2-of-cyclic
+- grp.extensions.twisted-classes
+- grp.pgroups.class-two-commutator-pairing
+- grp.pgroups.order-p-cubed
+- grp.solvable.central-commutator-powers
+- grp.solvable.power-of-product-with-central-commutator
+- tech.choose-a-section-and-measure-its-failure
+- tech.compute-with-central-commutators
+- tech.distinguish-by-an-invariant
+- tech.do-linear-algebra-over-fp
+annotations:
+  technique_note:
+  - '[[tech.compute-with-central-commutators]], [[tech.choose-a-section-and-measure-its-failure]], [[tech.do-linear-algebra-over-fp]],
+    [[tech.distinguish-by-an-invariant]].'
+  related_uses:
+  - The invariant $P$ is the $p$-th power map of a class-two $p$-group, which with the pairing classifies
+    extraspecial groups ([[grp.pgroups.class-two-commutator-pairing]]). The case of a cyclic quotient,
+    where only $P$ is left, is [[grp.extensions.central-extensions-of-cyclic]]. The orbit count in (d)
+    is an instance of [[grp.extensions.count-classes-on-a-middle-group]].

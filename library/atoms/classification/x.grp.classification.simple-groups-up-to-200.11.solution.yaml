@@ -1,0 +1,40 @@
+id: x.grp.classification.simple-groups-up-to-200.11.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **Answer.** (a) $F \times C_3$, where $F$ is the group of maps $x \mapsto ax + b$ of $\mathbb{F}_8$ with $a \ne 0$. (b) The group $\Gamma$ of maps $x \mapsto a\,\sigma^i(x) + b$ of $\mathbb{F}_8$, with $a \ne 0$, $b \in \mathbb{F}_8$, $i \in \lbrace 0, 1, 2 \rbrace$ and $\sigma(x) = x^2$.
+
+  (a) The maps $x \mapsto ax + b$ of the field $\mathbb{F}_8$ with $a \ne 0$ form a group $F$ under composition, of order $7 \cdot 8 = 56$. For each $c \in \mathbb{F}_8$, the maps $x \mapsto a(x - c) + c$ form a subgroup isomorphic to the multiplicative group $\mathbb{F}_8^{\times}$, which has order $7$. A map in it with $a \ne 1$ fixes only $c$, since $a(x - c) + c = x$ means $(a - 1)(x - c) = 0$. So these are eight different subgroups of order $7$, and as $n_7(F)$ divides $8$, $n_7(F) = 8$. The translations $x \mapsto x + b$ form the kernel of the homomorphism sending $x \mapsto ax + b$ to $a$, so they are a normal subgroup of order $8$. In $F \times C_3$ an element of order $7$ has trivial second component, so the Sylow $7$-subgroups are the eight subgroups $P \times \lbrace e \rbrace$, and the translations times $\lbrace e \rbrace$ form a normal subgroup of order $8$. So $F \times C_3$ has order $168$, eight Sylow $7$-subgroups, and is not simple.
+
+  (b) The map $\sigma(x) = x^2$ is an automorphism of the field $\mathbb{F}_8$, of order $3$: $\sigma^3(x) = x^8 = x$, and $\sigma$ is not the identity since $x^2 \ne x$ for $x \notin \lbrace 0, 1 \rbrace$. Because $\sigma$ respects sums and products, the composite of two maps of the form $x \mapsto a\,\sigma^i(x) + b$ is again of that form, and so is the inverse; so $\Gamma$ is a group. Its elements are all different: a map $g$ in $\Gamma$ gives back $b = g(0)$, then $a = g(1) - b$, then $\sigma^i(x) = (g(x) - b)/a$. So $|\Gamma| = 7 \cdot 8 \cdot 3 = 168$.
+
+  The translations are still normal: conjugating $x \mapsto x + c$ by $g(x) = a\,\sigma^i(x) + b$ gives $x \mapsto x + a\,\sigma^i(c)$. So $\Gamma$ is not simple. The eight subgroups of order $7$ found in (a) lie in $\Gamma$, and $n_7(\Gamma)$ divides $24$ and is $1$ modulo $7$, so it is $8$.
+
+  For $n_3$: a Sylow $3$-subgroup has order $3$, and $\langle \sigma \rangle$ is one. An element $g(x) = a\,\sigma^i(x) + b$ commutes with $\sigma$ exactly when $a\,\sigma^{i+1}(x) + b = a^2 \sigma^{i+1}(x) + b^2$ for all $x$; putting $x = 0$ gives $b = b^2$, and then $x = 1$ gives $a = a^2$. So $a = 1$ and $b \in \lbrace 0, 1 \rbrace$, and the centraliser of $\langle \sigma \rangle$ has $2 \cdot 3 = 6$ elements. The quotient $N_\Gamma(\langle \sigma \rangle) / C_\Gamma(\langle \sigma \rangle)$ embeds in the automorphism group of a group of order $3$, of order $2$ ([[grp.homs.n-over-c]]). If some $g$ conjugated $\sigma$ to $\sigma^2$, then $g \circ \sigma = \sigma^2 \circ g$, that is $a\,\sigma^{i+1}(x) + b = a^4 \sigma^{i+2}(x) + b^4$ for all $x$; putting $x = 0$ and then $x = 1$ gives $b = b^4$ and $a = a^4$, so $a^3 = 1$ and $a = 1$, as the order of $a$ divides $7$; then $\sigma^{i+1} = \sigma^{i+2}$, so $\sigma$ would be the identity. So the normaliser of $\langle \sigma \rangle$ is its centraliser, of order $6$, and $n_3(\Gamma) = 168/6 = 28$.
+
+  So $\Gamma$ has the same numbers of Sylow $7$- and Sylow $3$-subgroups as $\mathrm{PSL}_2(\mathbb{F}_7)$, and is not simple: it has $n_2 = 1$, against $21$. The Sylow numbers at two primes do not decide simplicity. In (a) the group $F \times C_3$ has $n_3 = 1$, since its subgroup $\lbrace e \rbrace \times C_3$ is central of order $3$ and so lies in every Sylow $3$-subgroup.
+source:
+  path: lessons/groups/classification/11-simple-groups-up-to-200.md
+  first: 598
+  last: 621
+solves: x.grp.classification.simple-groups-up-to-200.11
+techniques:
+- atom: tech.act-by-conjugation-on-subgroups
+  citation: '[[tech.realise-inside-a-concrete-group]], [[tech.act-by-conjugation-on-subgroups]].'
+- atom: tech.realise-inside-a-concrete-group
+  citation: '[[tech.realise-inside-a-concrete-group]], [[tech.act-by-conjugation-on-subgroups]].'
+references:
+- grp.classification.f4p
+- grp.classification.simple-order-filters
+- grp.homs.n-over-c
+- grp.sylow.affine-group-of-order-pq
+- tech.act-by-conjugation-on-subgroups
+- tech.realise-inside-a-concrete-group
+annotations:
+  technique_note:
+  - '[[tech.realise-inside-a-concrete-group]], [[tech.act-by-conjugation-on-subgroups]].'
+  related_uses:
+  - Affine maps of a finite field also model the groups of order $pq$ ([[grp.sylow.affine-group-of-order-pq]])
+    and the group of order $20$ ([[grp.classification.f4p]]); the number of conjugates of a subgroup as
+    the index of its normaliser is also used in part 5 of [[grp.classification.simple-order-filters]].

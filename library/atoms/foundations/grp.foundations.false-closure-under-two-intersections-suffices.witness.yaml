@@ -1,0 +1,18 @@
+id: grp.foundations.false-closure-under-two-intersections-suffices.witness
+kind: witness
+cluster: foundations
+status: draft
+body: |-
+  The finitely generated subgroups of $(\mathbb{Q}, +)$, ordered by inclusion. Each is $\langle c \rangle = \mathbb{Z}c$ for some rational $c$ (part 1 of [[grp.foundations.q-not-finitely-generated]]). The intersection of two of them, $\mathbb{Z}c \cap \mathbb{Z}c'$, is the set of $kc$ with $kc \in \mathbb{Z}c'$; the set of such integers $k$ is a subgroup $d\mathbb{Z}$ of $\mathbb{Z}$, so the intersection is $\mathbb{Z}(dc)$, again finitely generated. Also $\langle c, c' \rangle$ is finitely generated and is the join. So the family is a lattice, with meets that are intersections of two members. In fact the family is closed under every non-empty intersection, finite or infinite: such an intersection is a subgroup of $\mathbb{Q}$ ([[grp.foundations.intersection-of-subgroups]]) lying inside one member $\mathbb{Z}c$, the integers $k$ with $kc$ in it form a subgroup $d\mathbb{Z}$ of $\mathbb{Z}$, and so it is $\mathbb{Z}(dc)$, again finitely generated. The family fails to be closed only at the empty intersection. It is not complete: the subfamily of the $\langle 1/n \rangle$, $n \ge 1$, has no upper bound in it. An upper bound would contain every $1/n$, hence every $m/n$, hence all of $\mathbb{Q}$, which is not finitely generated (part 2 of the same theorem).
+
+  *Where the argument fails.* The proof of the theorem takes the join as the intersection of all upper bounds in the family. Here there are no upper bounds, and the intersection of the empty subfamily, $\mathbb{Q}$, is not in the family: the family is closed under every non-empty intersection, but not under the intersection of the empty subfamily.
+
+  Closure under all finite intersections, the empty one included, is not enough either. Let $\mathcal{I}$ be the family of cofinite subsets of $\mathbb{N} = \lbrace 0, 1, 2, \dots \rbrace$, those whose complement in $\mathbb{N}$ is finite. It contains $\mathbb{N}$, the intersection of the empty subfamily, and the intersection of two cofinite sets is cofinite, since its complement is the union of two finite sets. But the subfamily of the sets $A_n = \lbrace n + 1, n + 2, \dots \rbrace$, $n \ge 0$, has no lower bound in $\mathcal{I}$: a lower bound would lie inside every $A_n$, whose intersection is empty, and the empty set is not cofinite because $\mathbb{N}$ is infinite. So this subfamily has no meet, and $\mathcal{I}$ is not a complete lattice. Here the proof fails at the meet: this family is closed under every finite intersection, the empty one included, and fails only at infinite intersections, which need not be in the family.
+source:
+  path: lessons/groups/foundations/09-subgroup-lattice.md
+  first: 542
+  last: 552
+refutes: grp.foundations.false-closure-under-two-intersections-suffices
+references:
+- grp.foundations.intersection-of-subgroups
+- grp.foundations.q-not-finitely-generated

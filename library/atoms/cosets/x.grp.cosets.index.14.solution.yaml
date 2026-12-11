@@ -1,0 +1,31 @@
+id: x.grp.cosets.index.14.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** (1) If $gK = g'K$ then $g^{-1} g' \in K$; since $K \subseteq H$, also $g^{-1} g' \in H$, so $gH = g'H$.
+
+  The step is needed because one coset $gK$ has many names $g$, and $f$ must give the same value for all of them. Both equivalences are [[grp.cosets.coset-equality]]. This proves statement 1 of [[grp.cosets.index-multiplicative]] in the direction from $[G:K]$ to the two factors without choosing representatives, so without the axiom of choice.
+source:
+  path: lessons/groups/cosets/03-index.md
+  first: 645
+  last: 665
+solves: x.grp.cosets.index.14
+techniques:
+- atom: tech.check-well-definedness
+  citation: '[[tech.check-well-definedness]], [[tech.turn-coset-equality-into-membership]].'
+- atom: tech.turn-coset-equality-into-membership
+  citation: '[[tech.check-well-definedness]], [[tech.turn-coset-equality-into-membership]].'
+references:
+- grp.cosets.coset-equality
+- grp.cosets.coset-multiplication-well-defined
+- grp.cosets.index-multiplicative
+- grp.order.well-defined-map
+- tech.check-well-definedness
+- tech.turn-coset-equality-into-membership
+annotations:
+  technique_note:
+  - '[[tech.check-well-definedness]], [[tech.turn-coset-equality-into-membership]].'
+  related_uses:
+  - The same check that a rule on cosets does not depend on the representative is the heart of [[grp.cosets.coset-multiplication-well-defined]]
+    and of [[grp.order.well-defined-map]]. The map $f$ is the one whose fibres Proof A counts.

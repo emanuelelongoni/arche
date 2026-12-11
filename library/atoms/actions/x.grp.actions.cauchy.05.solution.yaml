@@ -1,0 +1,44 @@
+id: x.grp.actions.cauchy.05.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.**
+
+  | Group | $p$ | Elements of order $p$ | Subgroups of order $p$ |
+  |---|---|---|---|
+  | $S_4$ | $2$ | $9$ | $9$ |
+  | $S_4$ | $3$ | $8$ | $4$ |
+  | $S_5$ | $2$ | $25$ | $25$ |
+  | $S_5$ | $3$ | $20$ | $10$ |
+  | $S_5$ | $5$ | $24$ | $6$ |
+
+  The order of a permutation is the least common multiple of its cycle lengths ([[grp.permutations.order-from-cycle-type]]). So it is a prime $p$ exactly when every cycle has length $1$ or $p$ and at least one has length $p$.
+
+  *$p = 2$.* The elements of order $2$ are the products of disjoint transpositions. In $S_4$: $\binom{4}{2} = 6$ transpositions and $3$ products of two disjoint transpositions (the three ways to split four points into two pairs), $9$ in all. In $S_5$: $\binom{5}{2} = 10$ transpositions and $5 \cdot 3 = 15$ products of two (choose the fixed point, then split the other four into pairs), $25$ in all.
+
+  *$p = 3$.* Two disjoint $3$-cycles need six points, so the elements of order $3$ are the $3$-cycles. A $3$-cycle is determined by its three points and one of two cyclic orders: $\binom{4}{3} \cdot 2 = 8$ in $S_4$ and $\binom{5}{3} \cdot 2 = 20$ in $S_5$.
+
+  *$p = 5$.* The elements of order $5$ in $S_5$ are the $5$-cycles. Writing a $5$-cycle with $1$ first, the other four points can follow in $4! = 24$ orders.
+
+  The subgroups are found from [[grp.actions.count-of-elements-of-order-p]]: divide by $p - 1$. The congruences hold: $9$ and $25$ are odd, so each is congruent both to $-1$ and to $1$ modulo $2$, as the two congruences require (modulo $2$ they are the same condition); $8 \equiv 20 \equiv 2 \equiv -1 \pmod 3$ and $4 \equiv 10 \equiv 1 \pmod 3$; $24 \equiv -1$ and $6 \equiv 1 \pmod 5$.
+source:
+  path: lessons/groups/actions/09-cauchy.md
+  first: 569
+  last: 600
+solves: x.grp.actions.cauchy.05
+techniques:
+- atom: tech.count-elements-by-order
+  citation: '[[tech.count-elements-by-order]].'
+references:
+- grp.actions.count-of-elements-of-order-p
+- grp.permutations.conjugacy-is-cycle-type
+- grp.permutations.order-from-cycle-type
+- grp.sylow.counting
+- tech.count-elements-by-order
+annotations:
+  technique_note:
+  - '[[tech.count-elements-by-order]].'
+  related_uses:
+  - The $6$ subgroups of order $5$ in $S_5$ are its Sylow $5$-subgroups ([[grp.sylow.counting]]); the
+    $25$ elements of order $2$ in $S_5$ fall into the two conjugacy classes found in [[grp.permutations.conjugacy-is-cycle-type]].

@@ -1,0 +1,23 @@
+id: grp.actions.normal-subgroup-orbits-equal-size.proof-conjugate-stabilisers-inside-n.comparison
+kind: comparison
+cluster: actions
+status: draft
+body: '**Comparing the two proofs.** Proof A works on the side acted on: it moves a whole orbit of $N$
+  and sees another orbit. Proof B works on the acting side: it moves a stabiliser in $N$ and sees another
+  stabiliser. Proof A gives more, statement 1: the orbits of $N$ are permuted transitively by $G$, so
+  they form a system of blocks for $G$ ([[grp.permutations.primitive-group]]). Proof B shows instead that
+  the stabilisers in $N$ of the points form a single class under conjugation by $G$, though not necessarily
+  under conjugation by $N$ alone: for $D_4$ on the corners and its normal subgroup $N = \lbrace e, r^2,
+  s, r^2 s \rbrace$, the stabilisers in $N$ of corners $1$ and $2$ are $\lbrace e, s \rbrace$ and $\lbrace
+  e, r^2 s \rbrace$, which are not conjugate in $N$ because $N$ is abelian. Proof B compares indices,
+  so it needs no finiteness, which is why it uses an automorphism of $N$ and not a count. The two ideas
+  are different: one moves points, the other moves subgroups.'
+source:
+  path: lessons/groups/actions/03-transitive-and-regular.md
+  first: 320
+  last: 333
+source_proof_group:
+- grp.actions.normal-subgroup-orbits-equal-size.proof-translate-an-orbit
+- grp.actions.normal-subgroup-orbits-equal-size.proof-conjugate-stabilisers-inside-n
+references:
+- grp.permutations.primitive-group

@@ -1,0 +1,39 @@
+id: grp.pgroups.counting-subgroups.proof-conjugation-then-induct-through-the-centre
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof B of the theorem on subgroups: conjugation reduces the count to normal subgroups.**
+
+  *Idea.* $G$ permutes its subgroups of order $p^k$ by conjugation. Every orbit other than a fixed point has size divisible by $p$, and the fixed points are the normal subgroups. So $s_k \equiv \nu_k$, and $\nu_k \equiv 1$ by induction through the centre.
+
+  Let $\mathcal{S}_k$ be the set of subgroups of $G$ of order $p^k$. For $g \in G$ and $H \in \mathcal{S}_k$, the conjugate $g H g^{-1}$ is a subgroup, and it has order $p^k$ because $h \mapsto g h g^{-1}$ is a bijection from $H$ to it. The rule $g \cdot H = g H g^{-1}$ is an action of $G$ on $\mathcal{S}_k$: $e H e^{-1} = H$, and $(g g') H (g g')^{-1} = g (g' H g'^{-1}) g^{-1}$. A subgroup $H$ is a fixed point exactly when $g H g^{-1} = H$ for all $g \in G$, that is when $H$ is normal. Since $|G| = p^n$, the fixed-point congruence ([[grp.actions.fixed-point-congruence]]) gives
+
+  $$s_k(G) = |\mathcal{S}_k| \equiv \nu_k(G) \pmod p ,$$
+
+  and $\nu_k(G) \equiv 1 \pmod p$ by [[grp.pgroups.counting-normal-subgroups]], proved above by induction through central subgroups of order $p$. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/08-counting-subgroups.md
+  first: 257
+  last: 277
+cited_uses:
+- atom: grp.actions.fixed-point-congruence
+  citation: '[[grp.actions.fixed-point-congruence]], [[grp.pgroups.counting-normal-subgroups]] (with its
+    proof [[grp.pgroups.counting-normal-subgroups.proof-pairs-with-central-subgroups-of-order-p]]).'
+- atom: grp.pgroups.counting-normal-subgroups
+  citation: '[[grp.actions.fixed-point-congruence]], [[grp.pgroups.counting-normal-subgroups]] (with its
+    proof [[grp.pgroups.counting-normal-subgroups.proof-pairs-with-central-subgroups-of-order-p]]).'
+- atom: grp.pgroups.counting-normal-subgroups.proof-pairs-with-central-subgroups-of-order-p
+  citation: '[[grp.actions.fixed-point-congruence]], [[grp.pgroups.counting-normal-subgroups]] (with its
+    proof [[grp.pgroups.counting-normal-subgroups.proof-pairs-with-central-subgroups-of-order-p]]).'
+legacy_target: grp.pgroups.counting-subgroups
+references:
+- grp.actions.fixed-point-congruence
+- grp.pgroups.counting-normal-subgroups
+- grp.pgroups.counting-normal-subgroups.proof-pairs-with-central-subgroups-of-order-p
+annotations:
+  uses_note:
+  - '[[grp.actions.fixed-point-congruence]], [[grp.pgroups.counting-normal-subgroups]] (with its proof
+    [[grp.pgroups.counting-normal-subgroups.proof-pairs-with-central-subgroups-of-order-p]]).'
+  packaging:
+  - Direct, given the theorem on normal subgroups, which is proved by induction on $n$.

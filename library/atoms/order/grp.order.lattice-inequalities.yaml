@@ -1,0 +1,19 @@
+id: grp.order.lattice-inequalities
+kind: statement
+cluster: order
+status: draft
+body: |-
+  **Proposition (inequalities that hold in every lattice).** Let $L$ be a lattice and $x, y, z, x', y' \in L$.
+
+  1. *Monotonicity.* If $x \le y$ then $x \wedge z \le y \wedge z$ and $x \vee z \le y \vee z$. Consequently, if $x \le x'$ and $y \le y'$ then $x \wedge y \le x' \wedge y'$ and $x \vee y \le x' \vee y'$.
+  2. *The distributive inequalities.* $(x \wedge y) \vee (x \wedge z) \le x \wedge (y \vee z)$, and dually $x \vee (y \wedge z) \le (x \vee y) \wedge (x \vee z)$.
+  3. *The modular inequality.* If $x \le z$ then $x \vee (y \wedge z) \le (x \vee y) \wedge z$.
+
+  The reverse inequalities can fail (Exercise 6). The lattices in which the reverse of 2 always holds are the *distributive* lattices, and those in which the reverse of 3 holds whenever $x \le z$ are the *modular* lattices; they are the subject of [[grp.order.distributive-lattice]] and [[grp.order.modular-lattice]].
+source:
+  path: lessons/groups/order/09-lattice.md
+  first: 161
+  last: 169
+references:
+- grp.order.distributive-lattice
+- grp.order.modular-lattice

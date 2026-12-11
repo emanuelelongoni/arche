@@ -1,0 +1,19 @@
+id: grp.linear.false-pgl-simple.witness
+kind: witness
+cluster: linear
+status: draft
+body: |-
+  $PGL_2(\mathbb{F}_5)$, of order $120$: the subgroup $\pi(SL_2(\mathbb{F}_5))$ has index $\gcd(2, 4) = 2$ ([[grp.linear.psl-inside-pgl]]), so it is a normal subgroup of order $60$. (The next lesson identifies $PGL_2(\mathbb{F}_5)$ with $S_5$ and this subgroup with $A_5$: [[grp.linear.psl2-f5-is-a5]].)
+
+  *The step that fails in the witness.* On projective points $PGL_2(\mathbb F_5)$ is primitive, and the image of $Q$ is abelian and normal in the point stabiliser. Its conjugates generate the image of $SL_2(\mathbb F_5)$, which has index $2$. This index-two quotient also prevents $PGL_2(\mathbb F_5)$ from being perfect.
+
+  *What is true.* By [[grp.linear.normal-subgroups-of-sl-and-gl]], for $(n, q)$ not exceptional $PGL_n(\mathbb{F}_q)$ is simple exactly when $\gcd(n, q - 1) = 1$, and then it is equal to $\pi(SL_n(\mathbb{F}_q)) \cong PSL_n(\mathbb{F}_q)$.
+source:
+  path: lessons/groups/linear/10-psl-simple.md
+  first: 589
+  last: 599
+refutes: grp.linear.false-pgl-simple
+references:
+- grp.linear.normal-subgroups-of-sl-and-gl
+- grp.linear.psl-inside-pgl
+- grp.linear.psl2-f5-is-a5

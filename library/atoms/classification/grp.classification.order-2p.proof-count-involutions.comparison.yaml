@@ -1,0 +1,25 @@
+id: grp.classification.order-2p.proof-count-involutions.comparison
+kind: comparison
+cluster: classification
+status: draft
+body: '**Comparing the two proofs.** Both end with the same identification ([[grp.classification.twist-determines-the-group]]
+  applied to $D_p$), so the difference lies in how the twist $-1$ is found. Proof A gets it from arithmetic:
+  $t^2 \equiv 1$ modulo a prime has only the solutions $\pm 1$. Proof B gets it from element orders: an
+  involution times $a$ is again an involution. Proof A generalises to order $pq$, where the congruence
+  $t^p \equiv 1 \pmod q$ replaces $t^2 \equiv 1$. Proof B shows more about the dihedral group, that every
+  element outside the rotations is a reflection, and it is the argument that recognises dihedral groups
+  in general: a group with a cyclic subgroup of index $2$, all of whose other elements have order $2$,
+  is dihedral. The two proofs use the hypothesis that $p$ is odd at different steps. Proof A uses it three
+  times: to keep $1$ and $-1$ apart, to make the orders $p$ and $2$ coprime (for $\langle a \rangle \cap
+  \langle b \rangle = \lbrace e \rbrace$ and in the abelian branch), and to make $r^2 \ne e$ in $D_p$.
+  Proof B uses it, among other steps, to make $p^2 > 2p$, which is what makes the subgroup of order $p$
+  unique.'
+source:
+  path: lessons/groups/classification/04-orders-2p-pq-and-p-squared.md
+  first: 288
+  last: 307
+source_proof_group:
+- grp.classification.order-2p.proof-twist-is-plus-or-minus-one
+- grp.classification.order-2p.proof-count-involutions
+references:
+- grp.classification.twist-determines-the-group

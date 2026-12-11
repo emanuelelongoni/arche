@@ -1,0 +1,35 @@
+id: x.tech.bezout-on-exponents.11.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* The orders $M = |G|$ and $N = |H|$ are coprime, and each kills the elements of its own factor. An element $(g, h)$ of $S$ should then have $(g, e)$ and $(e, h)$ among its own powers, which is what is needed.
+
+  Let $A$ and $B$ be the images of $S$ under the projections to $G$ and to $H$; they are subgroups. Each $(g, h) \in S$ has $g \in A$ and $h \in B$ by the definition of $A$ and $B$, so $S \subseteq A \times B$. Write $uM + vN = 1$. For $(g, h) \in S$,
+
+  $$(g, h)^{vN} = (g^{vN},\ (h^N)^v) = (g^{1 - uM},\ e) = (g, e), \qquad (g, h)^{uM} = (e,\ h) ,$$
+
+  using $g^M = e$ and $h^N = e$ ([[grp.cosets.lagrange]]); so $(g, e)$ and $(e, h)$ lie in $S$. Now let $a \in A$ and $b \in B$; choose $(a, h) \in S$ and $(g, b) \in S$. Then $(a, e)$ and $(e, b)$ lie in $S$, and so does their product $(a, b)$. So $S = A \times B$.
+
+  *The hypothesis is needed.* In $\mathbb{Z}/2 \times \mathbb{Z}/2$ the subgroup $\lbrace (0, 0), (1, 1) \rbrace$ projects onto $\mathbb{Z}/2$ in both coordinates, but is not $\mathbb{Z}/2 \times \mathbb{Z}/2$.
+source:
+  path: lessons/techniques/bezout-on-exponents.md
+  first: 457
+  last: 478
+solves: x.tech.bezout-on-exponents.11
+techniques:
+- atom: tech.bezout-on-exponents
+  citation: '[[tech.bezout-on-exponents]].'
+references:
+- grp.cosets.lagrange
+- grp.products.aut-of-coprime-product
+- grp.products.false-subgroup-count-multiplies
+- grp.products.goursat
+- tech.bezout-on-exponents
+annotations:
+  technique_note:
+  - '[[tech.bezout-on-exponents]].'
+  related_uses:
+  - '[[grp.products.aut-of-coprime-product]] states it and deduces that automorphisms split too; [[grp.products.goursat]]
+    describes all subgroups of a product, and [[grp.products.false-subgroup-count-multiplies]] counts
+    them in the case above.'

@@ -1,0 +1,23 @@
+id: grp.products.dihedral-as-semidirect.proof-map-out-of-the-external-product.comparison
+kind: comparison
+cluster: products
+status: draft
+body: '**Comparing the two proofs.** Proof A works inside $D_n$: it needs a normal subgroup, and it gets
+  normality from the index, so it uses $|D_n| = 2n$ at the start. Proof B works from outside: it needs
+  only the three relations $r^n = e$, $s^2 = e$, $s r s^{-1} = r^{-1}$ to get a homomorphism, and uses
+  $|D_n| = 2n$ only at the end, for surjectivity. Proof B shows something Proof A hides: any group containing
+  elements $x, y$ with $x^n = e$, $y^2 = e$ and $y x y^{-1} = x^{-1}$ receives a homomorphism from $C_n
+  \rtimes_{-1} C_2$, so such a group has a subgroup $\langle x, y \rangle$ that is a quotient of a dihedral
+  group (Exercise 17 uses this). Proof A shows what Proof B hides: where the decomposition sits geometrically,
+  as rotations and one reflection, and that any reflection would serve as well as $s$. Proof A is the
+  pattern for recognising a product inside a given group; Proof B is the pattern for groups given by generators
+  and relations ([[grp.free.von-dyck]]).'
+source:
+  path: lessons/groups/products/10-semidirect-families.md
+  first: 358
+  last: 379
+source_proof_group:
+- grp.products.dihedral-as-semidirect.proof-rotations-and-one-reflection
+- grp.products.dihedral-as-semidirect.proof-map-out-of-the-external-product
+references:
+- grp.free.von-dyck

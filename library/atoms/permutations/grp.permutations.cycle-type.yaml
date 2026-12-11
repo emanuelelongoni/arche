@@ -1,0 +1,16 @@
+id: grp.permutations.cycle-type
+kind: definition
+cluster: permutations
+status: draft
+body: |-
+  **Definition (cycle type).** Let $\sigma \in S_n$. Write $\sigma$ as a product of disjoint cycles and count each fixed point of $\sigma$ as a cycle of length $1$. The lengths of these cycles are positive integers that add up to $n$, since every point lies in exactly one cycle. The *cycle type* of $\sigma$ is this list of lengths, written largest first; it is a partition of $n$. It does not depend on the way $\sigma$ was written, because the decomposition into disjoint cycles is unique up to the order of the factors ([[grp.permutations.cycle-decomposition]]).
+
+  For $i = 1, \dots, n$ let $m_i(\sigma)$ be the number of cycles of $\sigma$ of length $i$. Then $\sum_i i\, m_i(\sigma) = n$, and the numbers $m_i(\sigma)$ carry the same information as the cycle type. A second way to write the type lists each length with its number of cycles as an exponent: $1^{m_1} 2^{m_2} 3^{m_3} \cdots$, leaving out the lengths that do not occur.
+
+  For example, $\sigma = (1\,7\,3\,9)(2\,5)(4\,8)(6\,11\,10)$ in $S_{12}$ fixes $12$, so its cycle type is $(4, 3, 2, 2, 1)$, or $1^1 2^2 3^1 4^1$, with $m_1 = 1$, $m_2 = 2$, $m_3 = 1$, $m_4 = 1$. The identity of $S_n$ has type $(1, 1, \dots, 1) = 1^n$, and a $k$-cycle in $S_n$ has type $1^{n-k} k^1$.
+source:
+  path: lessons/groups/permutations/02-order-and-cycle-type.md
+  first: 88
+  last: 94
+references:
+- grp.permutations.cycle-decomposition

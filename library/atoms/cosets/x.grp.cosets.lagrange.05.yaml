@@ -1,0 +1,23 @@
+id: x.grp.cosets.lagrange.05
+kind: problem
+cluster: cosets
+status: draft
+body: |-
+  Let $G$ be a finite group and $H \le G$. The lines below, put in the right order, prove that $|G|$ is the number of left cosets of $H$ times $|H|$. Two lines do not belong. Give the order and name the two lines.
+
+  - **A.** Let $g_1 H, \dots, g_m H$ be the distinct left cosets of $H$.
+  - **B.** These $m$ sets are pairwise disjoint and their union is $G$, because the left cosets of $H$ partition $G$.
+  - **C.** So $|G|$ is the sum of the sizes of these $m$ sets.
+  - **D.** Each set in that sum, $g_i H$, has exactly $|H|$ elements, because $h \mapsto g_i h$ is a bijection from $H$ onto $g_i H$.
+  - **E.** So the sum has $m$ terms, each equal to $|H|$, and $|G| = m \cdot |H|$.
+  - **F.** Since $H$ is normal in $G$, $g_i H = H g_i$ for each $i$.
+  - **G.** Each $g_i H$ is a subgroup of $G$, so it has $|H|$ elements.
+source:
+  path: lessons/groups/cosets/02-lagrange.md
+  first: 421
+  last: 444
+task:
+  level: 1
+  marking: rule
+  form: order-lines
+references: []

@@ -1,0 +1,15 @@
+id: grp.cosets.false-translates-of-a-submonoid-partition.witness
+kind: witness
+cluster: cosets
+status: draft
+body: |-
+  $G = \mathbb{Z}$ and $S = \mathbb{N} = \lbrace 0, 1, 2, \dots \rbrace$, which contains $0$ and is closed under addition. Its translate $1 + \mathbb{N} = \lbrace 1, 2, 3, \dots \rbrace$ is a proper part of $\mathbb{N}$: the two meet without being equal.
+
+  *Where the argument fails.* At the symmetry step of [[grp.cosets.coset.proof-equivalence-relation]]. The relation "$b - a \in \mathbb{N}$" is $a \le b$: reflexive and transitive, not symmetric. The translates are nested instead of disjoint. An infinite group is needed for a witness, by the finite subgroup test.
+source:
+  path: lessons/groups/cosets/01-cosets.md
+  first: 453
+  last: 461
+refutes: grp.cosets.false-translates-of-a-submonoid-partition
+references:
+- grp.cosets.coset.proof-equivalence-relation

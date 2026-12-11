@@ -1,0 +1,22 @@
+id: grp.products.semidirect-centre
+kind: statement
+cluster: products
+status: draft
+body: |-
+  **Theorem (the centre).** An element $(n, h)$ of $N \rtimes_\varphi H$ is central if and only if all three of the following hold:
+
+  1. $h \in Z(H)$;
+  2. $\varphi_k(n) = n$ for every $k \in H$;
+  3. $\varphi_h(m) = n^{-1} m\, n$ for every $m \in N$, that is, $\varphi_h$ is conjugation by $n^{-1}$.
+
+  If $N$ is abelian, condition 3 says $\varphi_h = \mathrm{id}_N$.
+source:
+  path: lessons/groups/products/07-semidirect-product.md
+  first: 238
+  last: 246
+references: []
+relations:
+- relation: generalises
+  target: grp.products.centre-of-product
+  reason: For the trivial action the three conditions reduce to h central in H and n central in N, giving
+    Z(N x H) = Z(N) x Z(H).

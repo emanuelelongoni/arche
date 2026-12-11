@@ -1,0 +1,26 @@
+id: x.grp.zoo.dicyclic-groups.02.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** (a) $a$. (b) $a^2b$. (c) $a^6$. (d) $a^7$.
+
+  Use $ba^k = a^{-k}b$ and $b^2 = a^5$. (a) $a^3\,(b a^7)\,b = a^3a^{-7}b^2 = a^{-4}a^5 = a$. (b) By (a)'s method, $(a^7b)(a^kb) = a^{7-k+5}$, which is $e$ when $k \equiv 12 \equiv 2$ modulo $10$; so the inverse is $a^2b$. (c) $ba^4b^{-1} = a^{-4} = a^6$. (d) $a^4\,(ba^7)\,b^3 = a^4a^{-7}b^4 = a^{-3} = a^7$.
+source:
+  path: lessons/groups/zoo/08-dicyclic-groups.md
+  first: 516
+  last: 533
+solves: x.grp.zoo.dicyclic-groups.02
+techniques:
+- atom: tech.rewrite-to-a-normal-form
+  citation: '[[tech.rewrite-to-a-normal-form]].'
+references:
+- grp.sylow.order-pq
+- grp.zoo.dn
+- tech.rewrite-to-a-normal-form
+annotations:
+  technique_note:
+  - '[[tech.rewrite-to-a-normal-form]].'
+  related_uses:
+  - Products in a dihedral group are computed the same way from $sr = r^{-1}s$ ([[grp.zoo.dn]]); so are
+    products in the groups of order $pq$ ([[grp.sylow.order-pq]]).

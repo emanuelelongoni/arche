@@ -1,0 +1,23 @@
+id: x.grp.abelian.primary-decomposition.05
+kind: problem
+cluster: abelian
+status: draft
+body: |-
+  Let $A$ be a finite abelian group of order $n = p_1^{e_1} \cdots p_m^{e_m}$ with distinct primes $p_i$, and let $a_i \in A_{p_i}$ for each $i$ with $a_1 a_2 \cdots a_m = e$. Put some of the lines below in order to prove that every $a_i = e$. Two lines do not belong.
+
+  - **A.** Fix $j$, and put $q_j = n / p_j^{e_j}$.
+  - **B.** In that product every factor $a_i^{q_j}$ with $i \ne j$ equals $e$, because the order of $a_i$ is a power of $p_i$ dividing $n$, hence divides $p_i^{e_i}$, which divides $q_j$.
+  - **C.** Raising both sides of $a_1 a_2 \cdots a_m = e$ to the power $q_j$ and using that $A$ is abelian gives $a_1^{q_j} a_2^{q_j} \cdots a_m^{q_j} = e$.
+  - **D.** What is left of the product is $a_j^{q_j} = e$, so the order of $a_j$ divides $q_j$.
+  - **E.** The order of $a_j$ is a power of $p_j$, and $p_j$ does not divide $q_j$, so the order of $a_j$ is $1$ and $a_j = e$. As $j$ was arbitrary, every $a_i$ is $e$.
+  - **F.** The order of $a_j$ divides $n$, so $a_j^n = e$, and therefore $a_j = e$.
+  - **G.** The subgroups $A_{p_i}$ meet pairwise only in $e$, so $a_j = e$.
+source:
+  path: lessons/groups/abelian/04-primary-decomposition.md
+  first: 490
+  last: 515
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

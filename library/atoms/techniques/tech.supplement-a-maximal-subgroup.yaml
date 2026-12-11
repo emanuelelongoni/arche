@@ -1,0 +1,53 @@
+id: tech.supplement-a-maximal-subgroup
+kind: technique
+cluster: techniques
+status: draft
+body: If M is a maximal subgroup and N is a normal subgroup not contained in M, then MN is a subgroup
+  strictly larger than M, so G = MN.
+source:
+  path: lessons/techniques/registry.yaml
+details:
+  id: tech.supplement-a-maximal-subgroup
+  name: A maximal subgroup and a normal subgroup outside it
+  move: If M is a maximal subgroup and N is a normal subgroup not contained in M, then MN is a subgroup
+    strictly larger than M, so G = MN.
+  cue: A maximal subgroup (a point stabiliser of a primitive action, a subgroup of prime index) and a
+    normal subgroup.
+  instances:
+  - grp.nilpotent.frattini-subgroup
+  - grp.nilpotent.frattini-nilpotent
+  - grp.nilpotent.finite-characterisation
+  - grp.linear.iwasawa
+  - grp.permutations.primitive-group
+  near:
+  - tech.frattini-argument
+  - tech.discard-non-generators
+  - tech.multiply-by-a-normal-subgroup
+  - tech.use-orbits-of-a-normal-subgroup-as-blocks
+  - tech.take-a-maximal-normal-subgroup
+references: []
+relations:
+- relation: catalogue-instance
+  target: grp.linear.iwasawa
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.nilpotent.finite-characterisation
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.nilpotent.frattini-subgroup
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: confusable-with
+  target: tech.discard-non-generators
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.frattini-argument
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.multiply-by-a-normal-subgroup
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.take-a-maximal-normal-subgroup
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.use-orbits-of-a-normal-subgroup-as-blocks
+  reason: The technique catalogue identifies these moves as easily confused.

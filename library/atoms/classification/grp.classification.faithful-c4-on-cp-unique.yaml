@@ -1,0 +1,20 @@
+id: grp.classification.faithful-c4-on-cp-unique
+kind: statement
+cluster: classification
+status: draft
+body: '**Theorem (one faithful group).** Let $p \equiv 1 \pmod 4$ and let $i$ and $i'' = -i$ be the two
+  elements of order $4$ in $(\mathbb{Z}/p)^\times$. Let $G$ be a group of order $4p$ with an element $a$
+  of order $p$ generating a normal subgroup and an element $b$ of order $4$ with twist $i$ on $a$, and
+  let $G''$ be a group of order $4p$ with $a''$, $b''$ as before and twist $i''$. Then $G \cong G''$,
+  and both are isomorphic to $F_{4p}$.'
+source:
+  path: lessons/groups/classification/08-orders-4p-and-p-squared-q.md
+  first: 205
+  last: 207
+references: []
+relations:
+- relation: same-idea-as
+  target: grp.classification.twist-up-to-generator-change
+  reason: Replacing b by b^3 turns the twist i into i^3 = -i; part 2 of that theorem, which holds for
+    any orders m and n, is applied with n = 4 and k = 3, and the same move showed that the non-trivial
+    twists of order pq give one group.

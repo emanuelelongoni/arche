@@ -1,0 +1,23 @@
+id: grp.free.rows-closed-test
+kind: statement
+cluster: free
+status: draft
+body: |-
+  **Theorem (the rows test).** Let $M$ be a set with a binary operation and a two-sided identity $e$. For $a \in M$ let $\lambda_a \colon M \to M$ be the map $x \mapsto ax$; in the table of the operation, $\lambda_a$ is the row of $a$. The operation is associative if and only if, for all $a, b \in M$, the composite $\lambda_a \circ \lambda_b$ equals $\lambda_c$ for some $c \in M$. When this holds, $c = ab$.
+
+  Combined with the previous theorem: when $T$ generates $M$, it is enough that $\lambda_x \circ \lambda_s$ is a row for every $x \in M$ and every $s \in T$, since that says $x(sy) = (xs)y$ for all $y$.
+source:
+  path: lessons/groups/free/01-words-and-relations.md
+  first: 204
+  last: 208
+references: []
+relations:
+- relation: same-idea-as
+  target: grp.permutations.cayley
+  reason: The rows of a group table are the permutations x -> a x of Cayley's theorem; the test says that
+    an operation with a two-sided identity is associative exactly when its rows compose like the elements
+    that label them.
+- relation: same-idea-as
+  target: grp.permutations.coherent-table-is-coset
+  reason: The group-table test checks closure of the rows with the identity conventions in place. Coherence
+    checks the transitions after normalising by a reference row, even for rectangular tables.

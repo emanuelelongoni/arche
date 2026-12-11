@@ -1,0 +1,35 @@
+id: x.grp.products.internal-direct-product.14.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  $A[m]$ is a subgroup: it contains $0$, and if $ma = mb = 0$ then $m(a - b) = 0$. Likewise $A[n]$. Both are normal, as $A$ is abelian.
+
+  Since $\gcd(m, n) = 1$ there are integers $u$, $v$ with $um + vn = 1$. Let $a \in A$. Then
+
+  $$a = um \cdot a + vn \cdot a .$$
+
+  The element $um \cdot a$ lies in $A[n]$, because $n \cdot (um \cdot a) = u \cdot (mn \cdot a) = 0$; and $vn \cdot a$ lies in $A[m]$, because $m \cdot (vn \cdot a) = v \cdot (mn \cdot a) = 0$. So $A = A[m] + A[n]$.
+
+  If $a \in A[m] \cap A[n]$, then $a = u \cdot (m a) + v \cdot (n a) = 0$. So the intersection is $0$, and $A = A[m] \oplus A[n]$. $\blacksquare$
+
+  For $A = \mathbb{Z}/12$ with $m = 3$, $n = 4$ this gives $A[3] = \langle 4 \rangle$ and $A[4] = \langle 3 \rangle$, the decomposition of [[grp.products.eg-cyclic-coprime-factors]].
+source:
+  path: lessons/groups/products/02-internal-direct-product.md
+  first: 784
+  last: 807
+solves: x.grp.products.internal-direct-product.14
+techniques:
+- atom: tech.bezout-on-exponents
+  citation: '[[tech.bezout-on-exponents]].'
+references:
+- grp.abelian.primary-decomposition
+- grp.foundations.coprime-factorisation
+- grp.products.eg-cyclic-coprime-factors
+- tech.bezout-on-exponents
+annotations:
+  technique_note:
+  - '[[tech.bezout-on-exponents]].'
+  related_uses:
+  - Repeating the split one prime at a time gives [[grp.abelian.primary-decomposition]]; the same identity
+    $1 = um + vn$ splits an element of order $mn$ into commuting parts of orders $m$ and $n$ in [[grp.foundations.coprime-factorisation]].

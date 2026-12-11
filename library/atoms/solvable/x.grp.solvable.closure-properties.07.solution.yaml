@@ -1,0 +1,33 @@
+id: x.grp.solvable.closure-properties.07.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  (a) Let $G = G_0 > G_1 > \dots > G_n = 1$ be a composition series of a solvable group $G$. Each factor $G_i/G_{i+1}$ is simple and is a section of $G$, so by [[grp.solvable.nonsolvable-section-criterion]] (a) it is abelian; an abelian simple group is cyclic of prime order $p_i$, as shown in the proof of that theorem. By Lagrange's theorem applied step by step, $|G_i| = p_i |G_{i+1}|$, starting from $|G_n| = 1$; so every $G_i$ is finite and $|G| = p_0 p_1 \cdots p_{n-1}$. $\blacksquare$
+
+  (b) $\mathbb{Z}$ is abelian, so solvable. If it had a composition series, it would be finite by (a), and it is not. (Directly: the last non-trivial term $G_{n-1}$ of a composition series would be a simple subgroup of $\mathbb{Z}$; but a non-trivial subgroup $m\mathbb{Z}$ has the proper non-trivial subgroup $2m\mathbb{Z}$, normal because $\mathbb{Z}$ is abelian.) $\blacksquare$
+
+  So for solvable groups, having a composition series is the same as being finite; for groups in general it is not, since an infinite simple group has the composition series $G > 1$.
+source:
+  path: lessons/groups/solvable/04-closure-properties.md
+  first: 536
+  last: 553
+solves: x.grp.solvable.closure-properties.07
+techniques:
+- atom: tech.induct-along-a-series
+  citation: '[[tech.induct-along-a-series]], [[tech.test-against-infinite-groups]].'
+- atom: tech.test-against-infinite-groups
+  citation: '[[tech.induct-along-a-series]], [[tech.test-against-infinite-groups]].'
+references:
+- grp.series.chain-conditions
+- grp.solvable.false-infinite-group-has-solvable-radical
+- grp.solvable.false-infinite-product-of-solvable-is-solvable
+- grp.solvable.nonsolvable-section-criterion
+- tech.induct-along-a-series
+- tech.test-against-infinite-groups
+annotations:
+  technique_note:
+  - '[[tech.induct-along-a-series]], [[tech.test-against-infinite-groups]].'
+  related_uses:
+  - The chain conditions that decide when a group has a composition series are [[grp.series.chain-conditions]].
+    Infinite groups also break [[grp.solvable.false-infinite-product-of-solvable-is-solvable]] and [[grp.solvable.false-infinite-group-has-solvable-radical]].

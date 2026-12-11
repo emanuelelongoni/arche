@@ -1,0 +1,30 @@
+id: x.grp.homs.automorphisms.08.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  $\operatorname{Inn}(G)$ is a subgroup of $\operatorname{Aut}(G)$ ([[grp.homs.inner-automorphisms]]), and every subgroup of a cyclic group is cyclic ([[grp.foundations.subgroups-of-cyclic]]). So $\operatorname{Inn}(G)$ is cyclic, hence trivial by [[grp.homs.inn-not-cyclic]], and so $G$ is abelian.
+
+  The converse is false: $V_4$ is abelian and $\operatorname{Aut}(V_4) \cong S_3$ is not cyclic, not even abelian.
+
+  The same argument with "abelian" in place of "cyclic" gives only that $\operatorname{Inn}(G) \cong G/Z(G)$ is abelian, which does not force $G$ to be abelian ($D_4$ has $G/Z(G) \cong V_4$).
+source:
+  path: lessons/groups/homomorphisms/09-automorphisms.md
+  first: 730
+  last: 747
+solves: x.grp.homs.automorphisms.08
+techniques:
+- atom: tech.rule-out-cyclic-central-quotient
+  citation: '[[tech.rule-out-cyclic-central-quotient]].'
+references:
+- grp.classification.order-8
+- grp.foundations.subgroups-of-cyclic
+- grp.homs.inn-not-cyclic
+- grp.homs.inner-automorphisms
+- grp.pgroups.order-p-squared
+- tech.rule-out-cyclic-central-quotient
+annotations:
+  technique_note:
+  - '[[tech.rule-out-cyclic-central-quotient]].'
+  related_uses:
+  - '[[grp.pgroups.order-p-squared]]; [[grp.classification.order-8]]; Exercise 2(c) of this lesson.'

@@ -1,0 +1,16 @@
+id: grp.classification.false-filters-suffice.witness
+kind: witness
+cluster: classification
+status: draft
+body: |-
+  $n = 56 = 2^3 \cdot 7$. It is not a prime power and not twice an odd number. The values allowed are $1, 8$ for $n_7$ and $1, 7$ for $n_2$, and $56$ divides both $8!/2 = 20160$ and $7!/2 = 2520$. So $56$ passes the sieve. But no group of order $56$ is simple ([[grp.sylow.eg-order-56-both-ways]]). It is the smallest witness: by the table [[grp.classification.eg-sieve-table]], $56$ is the smallest order that passes the sieve.
+
+  *Where the argument fails.* Each test looks at one prime at a time. The arguments that finish orders $56$, $105$ and $132$ count the elements that the Sylow subgroups for two primes would need and find too few elements, which no test about a single prime can see.
+source:
+  path: lessons/groups/classification/11-simple-groups-up-to-200.md
+  first: 331
+  last: 339
+refutes: grp.classification.false-filters-suffice
+references:
+- grp.classification.eg-sieve-table
+- grp.sylow.eg-order-56-both-ways

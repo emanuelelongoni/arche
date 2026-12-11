@@ -1,0 +1,45 @@
+id: x.grp.abelian.p-groups.17.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  Let $G = (\mathbb{Z}/p^k)^\times$, the classes prime to $p$; $|G| = p^k - p^{k-1} = p^{k-1}(p - 1)$.
+
+  *Step 1: $(1 + p)^{p^j} = 1 + p^{j+1} t_j$ with $p \nmid t_j$, for every $j \ge 0$.* For $j = 0$, $t_0 = 1$. Suppose it holds for $j$, with $t = t_j$. By the binomial theorem,
+
+  $$\big(1 + p^{j+1} t\big)^p = 1 + p \cdot p^{j+1} t + \sum_{i=2}^{p} \binom{p}{i} p^{i(j+1)} t^i .$$
+
+  For $2 \le i \le p - 1$, $p$ divides $\binom{p}{i}$, so the term is divisible by $p^{1 + i(j+1)}$, hence by $p^{2j+3}$. For $i = p$ the term is divisible by $p^{p(j+1)}$, and $p \ge 3$ gives $p(j+1) \ge 3j + 3$. Both exponents are at least $j + 3$. So $(1 + p)^{p^{j+1}} = 1 + p^{j+2}(t + p s)$ for some integer $s$, and $t + ps$ is prime to $p$.
+
+  *Step 2: $1 + p$ has order $p^{k-1}$ in $G$.* By Step 1, $(1 + p)^{p^{k-1}} \equiv 1$ and, when $k \ge 2$, $(1+p)^{p^{k-2}} = 1 + p^{k-1} t_{k-2} \not\equiv 1 \pmod{p^k}$; so the order divides $p^{k-1}$ and not $p^{k-2}$. (For $k = 1$ it is $1 = p^0$.)
+
+  *Step 3: an element of order $p - 1$.* Reduction modulo $p$ is a homomorphism $\rho : G \to (\mathbb{Z}/p)^\times$, and it is onto, since a class modulo $p$ prime to $p$ is the reduction of the same integer taken modulo $p^k$. The group $(\mathbb{Z}/p)^\times$ is cyclic of order $p - 1$ ([[grp.abelian.finite-subgroup-of-field-cyclic]]); choose $g \in G$ with $\rho(g)$ a generator. Since $\rho(g)^{|g|} = 1$, $p - 1$ divides $|g|$, and $|g|$ divides $|G| = p^{k-1}(p-1)$; so $|g| = (p - 1) p^i$ for some $i$, and $g^{p^i}$ has order $p - 1$.
+
+  *Step 4.* The elements $g^{p^i}$ and $1 + p$ commute and have coprime orders $p - 1$ and $p^{k-1}$, so their product has order $(p - 1) p^{k-1} = |G|$ ([[grp.foundations.commuting-coprime-orders]]). So $G$ is cyclic. $\blacksquare$
+
+  *For $p = 2$.* Step 1 fails at $i = p = 2$: the term $2^{2(j+1)}$ is not divisible by $2^{j+3}$ when $j = 0$. Indeed $3^2 = 9 = 1 + 2^3$, not $1 + 2^2$ times an odd number. Squaring as in Exercise 15(a) then gives $3^{2^j} = 1 + 2^{j+2} t$ with $t$ odd for every $j \ge 1$. So for $k \ge 3$, taking $j = k - 2$ gives $3^{2^{k-2}} \equiv 1 \pmod{2^k}$: the order of $1 + 2 = 3$ divides $2^{k-2}$ and is not $2^{k-1}$. (It is exactly $2^{k-2}$: for $k \ge 4$ take $j = k - 3$, and for $k = 3$, $3 \not\equiv 1 \pmod 8$.) Exercise 15 shows that $(\mathbb{Z}/2^k)^\times$ is not cyclic for $k \ge 3$. For $k \le 2$ the statement still holds: $(\mathbb{Z}/2)^\times$ is trivial, and $(\mathbb{Z}/4)^\times = \lbrace 1, 3 \rbrace$ is cyclic, with $3$ of order $2 = 2^{k-1}$.
+source:
+  path: lessons/groups/abelian/05-p-groups.md
+  first: 873
+  last: 900
+solves: x.grp.abelian.p-groups.17
+techniques:
+- atom: tech.argue-one-prime-at-a-time
+  citation: '[[tech.compute-order-as-lcm]], in Step 4; [[tech.argue-one-prime-at-a-time]], since the parts
+    of order $p - 1$ and $p^{k-1}$ are found separately and put together.'
+- atom: tech.compute-order-as-lcm
+  citation: '[[tech.compute-order-as-lcm]], in Step 4; [[tech.argue-one-prime-at-a-time]], since the parts
+    of order $p - 1$ and $p^{k-1}$ are found separately and put together.'
+references:
+- grp.abelian.finite-subgroup-of-field-cyclic
+- grp.foundations.commuting-coprime-orders
+- grp.zoo.units-mod-n
+- tech.argue-one-prime-at-a-time
+- tech.compute-order-as-lcm
+annotations:
+  technique_note:
+  - '[[tech.compute-order-as-lcm]], in Step 4; [[tech.argue-one-prime-at-a-time]], since the parts of
+    order $p - 1$ and $p^{k-1}$ are found separately and put together.'
+  related_uses:
+  - The data sheet [[grp.zoo.units-mod-n]] lists which unit groups are cyclic; the field case is [[grp.abelian.finite-subgroup-of-field-cyclic]];
+    the case $p = 2$ is Exercise 15.

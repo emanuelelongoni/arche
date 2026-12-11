@@ -1,0 +1,64 @@
+id: x.grp.linear.projective-space.19.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  (a) *Three lines through each point.* Let $p \in X$. Each of the six other elements lies on exactly one line with $p$, and each line through $p$ contains two of them. So exactly three lines pass through $p$.
+
+  *Naming the elements.* Choose a line and call it $\lbrace a, b, d \rbrace$, and choose $c$ not on it. Let $e$ be the third element of the line through $a$ and $c$, and $f$ the third element of the line through $b$ and $c$. Then $e \ne b, d$: the only line through $a$ and $b$, or through $a$ and $d$, is $\lbrace a, b, d \rbrace$, which does not contain $c$. In the same way $f \ne a, d$. And $e \ne f$, since otherwise the different lines $\lbrace a, c, e \rbrace$ and $\lbrace b, c, e \rbrace$ would both contain $c$ and $e$. So $a, b, c, d, e, f$ are six different elements; call the seventh $g$.
+
+  *The lines are forced.* The three lines through $a$ are $\lbrace a, b, d \rbrace$, $\lbrace a, c, e \rbrace$ and one more, which contains none of $b, d, c, e$ (each already lies on a line with $a$); so it is $\lbrace a, f, g \rbrace$. The same argument at $b$, with the lines $\lbrace a, b, d \rbrace$ and $\lbrace b, c, f \rbrace$, gives $\lbrace b, e, g \rbrace$; at $c$, with $\lbrace a, c, e \rbrace$ and $\lbrace b, c, f \rbrace$, it gives $\lbrace c, d, g \rbrace$. That is six lines. The seventh contains none of $a, b, c, g$, each of which already lies on three of the six; so it is $\lbrace d, e, f \rbrace$.
+
+  *The bijection.* Send $a, b, c, d, e, f, g$ to $100, 010, 001, 110, 101, 011, 111$. The seven lines $\lbrace a, b, d \rbrace$, $\lbrace a, c, e \rbrace$, $\lbrace b, c, f \rbrace$, $\lbrace a, f, g \rbrace$, $\lbrace b, e, g \rbrace$, $\lbrace c, d, g \rbrace$, $\lbrace d, e, f \rbrace$ go to
+
+  $$\lbrace 100, 010, 110 \rbrace,\ \lbrace 100, 001, 101 \rbrace,\ \lbrace 010, 001, 011 \rbrace,\ \lbrace 100, 011, 111 \rbrace,\ \lbrace 010, 101, 111 \rbrace,\ \lbrace 001, 110, 111 \rbrace,\ \lbrace 110, 101, 011 \rbrace,$$
+
+  each of the form $\lbrace x, y, x + y \rbrace$, and these are the seven lines of the Fano plane.
+
+  (b) **Answer: $30$.** The group $S_7$ acts on the set of plane structures on $X$, by applying a permutation to every line. There is at least one plane structure (carry the Fano plane over by any bijection), and by (a) any two are carried to each other by a permutation: if $\beta$ and $\beta'$ are the bijections of (a) for $\mathcal{L}$ and $\mathcal{L}'$, then $\beta'^{-1}\beta$ carries $\mathcal{L}$ to $\mathcal{L}'$. So the action is transitive. The stabiliser of $\mathcal{L}$ corresponds under $\beta$ to the group of collineations of the Fano plane, which has order $168$ ([[grp.linear.fano-plane]]). By [[grp.actions.orbit-stabiliser-finite-count]] there are $7!/168 = 5040/168 = 30$ plane structures.
+
+  (c) **Answer: $30$ conjugates.** $K$ is the stabiliser of $\mathcal{L}_0$, of order $168$, and through a bijection $\beta$ as in (a) it acts on $X$ as $GL_3(\mathbb{F}_2)$ acts on the points of the Fano plane. Consider the action of $K$ on the $35$ three-element subsets of $X$. The seven lines form one orbit, since $GL_3(\mathbb{F}_2)$ is transitive on lines. The other $28$ subsets are the non-collinear ones, and they form one orbit, because $GL_3(\mathbb{F}_2)$ is transitive on non-collinear ordered triples ([[grp.linear.collinear-triples]]). So the only set of seven $3$-element subsets that $K$ carries to itself is $\mathcal{L}_0$: such a set is a union of orbits, and the orbits have sizes $7$ and $28$.
+
+  Let $\sigma \in S_7$ normalise $K$. For $k \in K$, $k\sigma(\mathcal{L}_0) = \sigma(\sigma^{-1}k\sigma)(\mathcal{L}_0) = \sigma(\mathcal{L}_0)$, because $\sigma^{-1}k\sigma \in K$. So $K$ carries the set $\sigma(\mathcal{L}_0)$ of seven $3$-element subsets to itself, hence $\sigma(\mathcal{L}_0) = \mathcal{L}_0$ and $\sigma \in K$. So $N_{S_7}(K) = K$, and the number of conjugates of $K$ is $[S_7 : K] = 30$ ([[grp.cosets.normaliser]]): one for each plane structure.
+
+  Since every collineation is an even permutation (Exercise 10), $K \le A_7$, and the same count inside $A_7$ gives orbits of $2520/168 = 15$ plane structures: the $30$ plane structures fall into two orbits of $15$ under $A_7$, and $A_7$ has two conjugacy classes of subgroups of this kind, of $15$ subgroups each.
+source:
+  path: lessons/groups/linear/07-projective-space.md
+  first: 992
+  last: 1027
+solves: x.grp.linear.projective-space.19
+techniques:
+- atom: tech.act-by-conjugation-on-subgroups
+  citation: '[[tech.compute-order-by-orbit-and-stabiliser]], used to count the orbit from the stabiliser;
+    [[tech.act-by-conjugation-on-subgroups]] in (c); [[tech.interpret-the-fixed-points]] (a permutation
+    normalising $K$ must fix what $K$ alone fixes).'
+- atom: tech.compute-order-by-orbit-and-stabiliser
+  citation: '[[tech.compute-order-by-orbit-and-stabiliser]], used to count the orbit from the stabiliser;
+    [[tech.act-by-conjugation-on-subgroups]] in (c); [[tech.interpret-the-fixed-points]] (a permutation
+    normalising $K$ must fix what $K$ alone fixes).'
+- atom: tech.interpret-the-fixed-points
+  citation: '[[tech.compute-order-by-orbit-and-stabiliser]], used to count the orbit from the stabiliser;
+    [[tech.act-by-conjugation-on-subgroups]] in (c); [[tech.interpret-the-fixed-points]] (a permutation
+    normalising $K$ must fix what $K$ alone fixes).'
+references:
+- grp.actions.orbit-stabiliser-finite-count
+- grp.cosets.normaliser
+- grp.linear.collinear-triples
+- grp.linear.fano-plane
+- grp.linear.s6-outer-automorphism-from-pgl2-f5
+- grp.permutations.outer-automorphism-of-s6
+- grp.permutations.small-index-in-an
+- tech.act-by-conjugation-on-subgroups
+- tech.compute-order-by-orbit-and-stabiliser
+- tech.interpret-the-fixed-points
+annotations:
+  technique_note:
+  - '[[tech.compute-order-by-orbit-and-stabiliser]], used to count the orbit from the stabiliser; [[tech.act-by-conjugation-on-subgroups]]
+    in (c); [[tech.interpret-the-fixed-points]] (a permutation normalising $K$ must fix what $K$ alone
+    fixes).'
+  related_uses:
+  - Counting the labellings of a structure as $n!$ divided by the order of its symmetry group is also
+    how the $5!/20 = 6$ labellings behind the outer automorphism of $S_6$ are counted ([[grp.linear.s6-outer-automorphism-from-pgl2-f5]],
+    [[grp.permutations.outer-automorphism-of-s6]]); the two classes of $15$ subgroups of $A_7$ of index
+    $15$ bear on [[grp.permutations.small-index-in-an]]; part (a) is Proof B of [[grp.linear.fano-plane]]
+    run without coordinates.

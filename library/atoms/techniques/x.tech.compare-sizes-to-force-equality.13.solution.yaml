@@ -1,0 +1,37 @@
+id: x.tech.compare-sizes-to-force-equality.13.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* One inclusion, $B \subseteq N_G(U)$, is free, and orders are available from the formula for $|GL_2(\mathbb{F}_p)|$ and from Sylow's theorems. So the plan is to pin down $|N_G(U)|$ and let the count give the reverse inclusion.
+
+  **Answer.** (d), (f), (i), (a), (g), (b), (e). Lines (c) and (h) do not belong. Other orders are also correct. Line (i) needs $|G|$, from (d); line (a) needs $[G : B]$, from (d), and $B \subseteq N_G(U)$, from (f); line (g) needs $n_p$, from (i), and that $n_p$ divides $p + 1$, from (a) and (i); then (b) and (e) come last, in that order. So an order is correct exactly when (d) comes before (i), (d) and (f) come before (a), (a) and (i) come before (g), and the order ends with (g), (b), (e). There are five such orders: the one above, and (d), (f), (a), (i), …; (d), (i), (f), (a), …; (f), (d), (i), (a), …; (f), (d), (a), (i), …, each ending (g), (b), (e).
+
+  The chain: (d) gives $|G|$ and $[G : B]$ ([[grp.linear.order-of-gl]]); (f) gives $B \subseteq N_G(U)$, because $U$ is the kernel of the map from $B$ to its diagonal ([[grp.linear.unitriangular-normal-in-triangular]]); (i) uses $|G|$ to see that $U$ is a Sylow $p$-subgroup, and identifies $n_p$ with an index ([[grp.sylow.counting]]); (a) is the tower law ([[grp.cosets.index-multiplicative]]); (g) uses $n_p \equiv 1 \pmod p$, and a number congruent to $1$ modulo $p$ between $1$ and $p + 1$ is $1$ or $p + 1$; (b) rules out $1$; (e) is the move.
+
+  Line (c) is true but proves the wrong thing. It is about the centraliser, and every element of the centraliser lies in the normaliser, not the other way round; so it gives $C_G(U) \subseteq B$ and says nothing about $N_G(U)$. Line (h) is false for $p \ge 3$: the diagonal matrix with entries $1$ and $-1$ conjugates $\begin{pmatrix} 1 & b \\ 0 & 1 \end{pmatrix}$ to $\begin{pmatrix} 1 & -b \\ 0 & 1 \end{pmatrix}$, so it normalises $U$, and it does not commute with $U$. (For $p = 2$ the equation in (h) holds, since $B = U$, but being abelian does not give it, and it fails for every odd $p$, so (h) cannot be part of a proof for all primes.)
+
+  There is a direct route as well. The vectors fixed by every element of $U$ are the multiples of $e_1$. If $g$ normalises $U$ and $u \in U$, then $u g e_1 = g (g^{-1} u g) e_1 = g e_1$, so $g e_1$ is fixed by $U$ and is a multiple of $e_1$: $g$ is upper triangular.
+source:
+  path: lessons/techniques/compare-sizes-to-force-equality.md
+  first: 479
+  last: 510
+solves: x.tech.compare-sizes-to-force-equality.13
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.compare-sizes-to-force-equality]]. The direct route uses no technique from the registry:
+    it follows the one line that $U$ fixes, and does not need the action on all the lines.'
+references:
+- grp.cosets.index-multiplicative
+- grp.linear.order-of-gl
+- grp.linear.unitriangular-normal-in-triangular
+- grp.sylow.counting
+- grp.sylow.normaliser-self-normalising
+- grp.sylow.sylow-of-gl
+- tech.compare-sizes-to-force-equality
+annotations:
+  technique_note:
+  - '[[tech.compare-sizes-to-force-equality]]. The direct route uses no technique from the registry: it
+    follows the one line that $U$ fixes, and does not need the action on all the lines.'
+  related_uses:
+  - '[[grp.sylow.sylow-of-gl]]; [[grp.sylow.normaliser-self-normalising]].'

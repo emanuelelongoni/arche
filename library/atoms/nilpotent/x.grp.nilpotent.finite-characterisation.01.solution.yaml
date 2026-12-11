@@ -1,0 +1,32 @@
+id: x.grp.nilpotent.finite-characterisation.01.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  **Answer.** (a) Nilpotent: $C_{12} \cong C_4 \times C_3$ and $C_2 \times C_6 \cong (C_2 \times C_2) \times C_3$. Not nilpotent: $A_4$, $D_6$, $\mathrm{Dic}_3$. (b) Nilpotent: $C_{20} \cong C_4 \times C_5$ and $C_2 \times C_{10} \cong (C_2 \times C_2) \times C_5$. Not nilpotent: $D_{10}$, $\mathrm{Dic}_5$, $F_{20}$.
+
+  A marker accepts the two lists of nilpotent and non-nilpotent groups exactly as above, and for each nilpotent group any direct product of groups of prime-power order isomorphic to it: the factors may come in any order, and a factor may be split further or written by another name, so $C_2 \times C_2 \times C_3$, $C_3 \times V_4$ and $C_3 \times C_2 \times C_2$ are all accepted for $C_2 \times C_6$. No reason is asked for in the answer; the paragraphs below give it.
+
+  Abelian groups are nilpotent, and a finite abelian group is the product of its Sylow subgroups; for $C_{12}$ these are the cyclic subgroups of orders $4$ and $3$, for $C_2 \times C_6 = C_2 \times C_2 \times C_3$ they are $C_2 \times C_2 \times \lbrace e \rbrace$ and $\lbrace e \rbrace \times \lbrace e \rbrace \times C_3$, and likewise at order $20$.
+
+  For each non-abelian group, condition (g) of [[grp.nilpotent.finite-characterisation]] fails, and one pair of non-commuting elements of coprime orders is enough. In $A_4$: $(1\,2)(3\,4)$ and $(1\,2\,3)$, of orders $2$ and $3$ (their two products are computed in the pair). In $D_6 = \langle r, s \rangle$: $s$ of order $2$ and $r^2$ of order $3$, with $s r^2 s^{-1} = r^{-2} \ne r^2$. In $\mathrm{Dic}_3$: $b$ of order $4$ and $a$ of order $3$, with $b a b^{-1} = a^{-1} \ne a$. In $D_{10}$: a reflection $s$ and $r^2$, of orders $2$ and $5$, with $s r^2 s^{-1} = r^{-2} \ne r^2$. In $\mathrm{Dic}_5$: $b$ and $a$, of orders $4$ and $5$. In $F_{20}$: $x \mapsto 2x$, of order $4$ since $2$ has order $4$ modulo $5$, and $x \mapsto x + 1$, of order $5$; composing them in the two orders gives $x \mapsto 2x + 2$ and $x \mapsto 2x + 1$.
+source:
+  path: lessons/groups/nilpotent/06-finite-characterisation.md
+  first: 487
+  last: 508
+solves: x.grp.nilpotent.finite-characterisation.01
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]].'
+references:
+- grp.classification.order-12
+- grp.nilpotent.eg-four-groups-against-seven-conditions
+- grp.nilpotent.finite-characterisation
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]].'
+  related_uses:
+  - The same test by one non-commuting pair settles the small cases of [[grp.nilpotent.eg-four-groups-against-seven-conditions]];
+    the groups of order $12$ are classified in [[grp.classification.order-12]], which this exercise does
+    not need.

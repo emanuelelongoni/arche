@@ -1,0 +1,28 @@
+id: x.grp.zoo.small-nonabelian-semidirect-products.02.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** (a) Only $2$. (b) $f^2 : x \mapsto 4x + 4$, $f^3 : x \mapsto 3x + 1$, $f^4 : x \mapsto x$; order $4$. (c) $s = 2$.
+
+  (a) $2x + 3 = x$ means $x = -3 = 2$; one solution.
+
+  (b) $f^2(x) = 2(2x + 3) + 3 = 4x + 9 = 4x + 4$. $f^3(x) = 2(4x + 4) + 3 = 8x + 11 = 3x + 1$. $f^4(x) = 2(3x + 1) + 3 = 6x + 5 = x$. None of $f, f^2, f^3$ is the identity, so the order is $4$, which is the order of the multiplier $2$ in $\mathbb{F}_5^\times$.
+
+  (c) $t_s m_2 t_s^{-1}(x) = 2(x - s) + s = 2x - s$, which is $2x + 3$ when $s = -3 = 2$, the fixed point found in (a).
+source:
+  path: lessons/groups/zoo/12-small-nonabelian-semidirect-products.md
+  first: 540
+  last: 563
+solves: x.grp.zoo.small-nonabelian-semidirect-products.02
+techniques: []
+references:
+- grp.zoo.affine-group-of-fp
+- grp.zoo.euclidean-plane-classification
+annotations:
+  technique_note:
+  - None from the registry. Each part is a direct calculation with the rule for composing maps $x \mapsto
+    cx + k$.
+  related_uses:
+  - Part 5 of [[grp.zoo.affine-group-of-fp]] is the general statement. A rotation of the plane about a
+    point $P$ is likewise the rotation about the origin conjugated by the translation to $P$ ([[grp.zoo.euclidean-plane-classification]]).

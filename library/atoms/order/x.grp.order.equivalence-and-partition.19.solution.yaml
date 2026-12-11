@@ -1,0 +1,40 @@
+id: x.grp.order.equivalence-and-partition.19.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  (a) $x \in \langle x \rangle$, so $x \sim x$; and the condition is symmetric in $x$ and $y$.
+
+  (b) *$C_6$:* the whole group is cyclic, so every two elements are related, and the full relation is transitive. *$S_3$:* the cyclic subgroups other than $\lbrace e \rbrace$ are the three of order $2$ and $A_3$. Each transposition lies only in its own subgroup of order $2$, and the two $3$-cycles lie in $A_3$. So $\sim$ is the relation with classes $\lbrace (1\,2) \rbrace$, $\lbrace (1\,3) \rbrace$, $\lbrace (2\,3) \rbrace$, $\lbrace (1\,2\,3), (1\,3\,2) \rbrace$: transitive. *$C_2 \times C_4$*, written additively: $(0, 2)$ lies in $\langle (0, 1) \rangle$ and in $\langle (1, 1) \rangle$, so $(0, 1) \sim (0, 2) \sim (1, 1)$. But $(0, 1)$ and $(1, 1)$ lie in no common cyclic subgroup: a cyclic subgroup containing both contains $(1, 0)$, so it would be the whole group, which has no element of order $8$. Not transitive. *$Q_8$:* $-1 = i^2 = j^2$, so $i \sim -1 \sim j$; but a cyclic subgroup containing $i$ and $j$ contains $k = ij$, hence all of $Q_8$, which is not cyclic. Not transitive.
+
+  (c) *Conjecture.* Call a cyclic subgroup *maximal cyclic* if no cyclic subgroup contains it strictly. Then $\sim$ is transitive if and only if any two different maximal cyclic subgroups meet only in $e$.
+
+  *Every cyclic subgroup lies in a maximal cyclic one.* Start from $\langle x \rangle$; while it is not maximal cyclic, replace it by a strictly larger cyclic subgroup. The orders increase strictly and are at most $|G|$, so this stops.
+
+  *Necessary.* Suppose $A \ne B$ are maximal cyclic, $A = \langle a \rangle$, $B = \langle b \rangle$, and $z \ne e$ lies in $A \cap B$. Then $a \sim z$ and $z \sim b$. If $a \sim b$, some cyclic $\langle c \rangle$ contains $a$ and $b$, so it contains $A$ and $B$; by maximality $A = \langle c \rangle = B$, a contradiction. So $\sim$ is not transitive.
+
+  *Sufficient.* Suppose different maximal cyclic subgroups meet only in $e$. Then each $x \ne e$ lies in exactly one maximal cyclic subgroup; call it $M(x)$. If $x \sim y$, a cyclic subgroup $\langle z \rangle$ contains both, and a maximal cyclic subgroup $M$ contains $\langle z \rangle$; then $M = M(x)$ and $M = M(y)$, so $M(x) = M(y)$. Conversely, if $M(x) = M(y)$ then $x$ and $y$ lie in the cyclic subgroup $M(x)$, so $x \sim y$. So $\sim$ is the kernel of the map $x \mapsto M(x)$, hence an equivalence relation ([[grp.order.kernel-of-a-map]]). Its classes are the sets $M \setminus \lbrace e \rbrace$, so counting by classes gives $|G| - 1 = \sum_M (|M| - 1)$ over the maximal cyclic subgroups $M$. $\blacksquare$
+
+  *Checks against (b).* In $Q_8$ the maximal cyclic subgroups $\langle i \rangle$, $\langle j \rangle$, $\langle k \rangle$ all contain $-1$; in $C_2 \times C_4$, $\langle (0, 1) \rangle$ and $\langle (1, 1) \rangle$ share $(0, 2)$. In $S_3$ the maximal cyclic subgroups are the three of order $2$ and $A_3$, and $5 = 1 + 1 + 1 + 2$.
+
+  *What else a reader might find.* The condition also holds in $D_4$ (maximal cyclic subgroups $\langle r \rangle$ and the four reflection subgroups of order $2$), in $S_4$, and in every group in which every element other than $e$ has prime order, since then every cyclic subgroup other than $\lbrace e \rbrace$ has prime order and two different ones meet in $e$. It fails whenever two elements of order $4$ have the same square and generate a group that is not cyclic, as in $Q_8$ and $C_2 \times C_4$.
+source:
+  path: lessons/groups/order/02-equivalence-and-partition.md
+  first: 877
+  last: 908
+solves: x.grp.order.equivalence-and-partition.19
+techniques: []
+references:
+- grp.order.false-sharing-a-power
+- grp.order.kernel-of-a-map
+- grp.order.zorn
+annotations:
+  technique_note:
+  - None from the registry. The relation is shown to be the kernel of a map, which is the move of [[grp.order.kernel-of-a-map]],
+    and the converse is a contrapositive through maximality.
+  related_uses:
+  - A finite group whose non-identity elements are split among subgroups meeting pairwise in $e$ is said
+    to have a partition; the maximal cyclic subgroups give one exactly in the non-cyclic groups found
+    here (a cyclic group has one maximal cyclic subgroup, itself, and so no partition into two or more
+    parts). Climbing to a maximal element of a finite ordered set is the finite case of [[grp.order.zorn]],
+    and the non-transitive relation of [[grp.order.false-sharing-a-power]] is a near neighbour.

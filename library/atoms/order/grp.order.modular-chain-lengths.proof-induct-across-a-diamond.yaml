@@ -1,0 +1,43 @@
+id: grp.order.modular-chain-lengths.proof-induct-across-a-diamond
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof A of statement 1: induct across a diamond.**
+
+  *Idea.* If two maximal chains from $a$ start with different covers $x_1$ and $y_1$, then $x_1 \vee y_1$ covers both, by the diamond isomorphism. A chain through $x_1 \vee y_1$ can then be compared with each of the two, in intervals where the induction hypothesis applies.
+
+  *The preliminary facts.* Let $C$ be a chain in $[a, b]$ that is maximal among chains in $[a, b]$. Every element of $C$ lies between $a$ and $b$, so $C \cup \lbrace a, b \rbrace$ is a chain in $[a, b]$ and, by maximality, equals $C$. Now let $a = x_0 < \cdots < x_n = b$. If some $z$ satisfies $x_{i - 1} < z < x_i$, adding $z$ gives a larger chain in $[a, b]$; so a maximal one has $x_{i - 1} \lessdot x_i$ for each $i$. Conversely, suppose each $x_{i - 1} \lessdot x_i$, and let $w \in [a, b]$ be comparable with every $x_i$ and not equal to any. Since $w \le b = x_n$, let $i$ be the least index with $w < x_i$; then $i \ge 1$, because $a \le w$ and $w \ne a$. Also $w < x_{i - 1}$ fails by the choice of $i$, so $x_{i - 1} < w < x_i$, against the cover. So no element can be added. (An element strictly between $x_{i - 1}$ and $x_i$ in $L$ lies in $[a, b]$, so covering in $L$ and in $[a, b]$ agree.)
+
+  *The induction.* For $n \ge 0$ let $P(n)$ be: for all $a \le b$ in $L$, if there is a maximal chain from $a$ to $b$ of length $n$, then every finite maximal chain from $a$ to $b$ has length $n$. $P(0)$ holds: then $a = b$, and the only chain from $a$ to $a$ is $\lbrace a \rbrace$.
+
+  Let $n \ge 1$, assume $P(n - 1)$, and let $a = x_0 \lessdot x_1 \lessdot \cdots \lessdot x_n = b$ and $a = y_0 \lessdot y_1 \lessdot \cdots \lessdot y_m = b$. Since $a \ne b$, $m \ge 1$.
+
+  *Case $x_1 = y_1$.* Then $x_1 \lessdot \cdots \lessdot x_n$ and $y_1 \lessdot \cdots \lessdot y_m$ are maximal chains from $x_1$ to $b$, of lengths $n - 1$ and $m - 1$, and $P(n - 1)$ gives $m = n$.
+
+  *Case $x_1 \ne y_1$.* First, $x_1 \wedge y_1 = a$: it lies in $[a, x_1] = \lbrace a, x_1 \rbrace$, and if it were $x_1$, then $a < x_1 \le y_1$ with $y_1$ covering $a$ would force $x_1 = y_1$. Let $c = x_1 \vee y_1 \le b$. Since $x_1$ covers $x_1 \wedge y_1 = a$, statement 1 of [[grp.order.diamond-isomorphism]] says that $c$ covers $y_1$; in the same way $c$ covers $x_1$. In particular $x_1 < c \le b$, so $n \ge 2$.
+
+  Next, a maximal chain from $c$ to $b$. For $1 \le i \le n$ put $c_i = x_i \vee y_1$, so that $c_1 = c$, $c_n = b$ and $c_{i - 1} \le c_i$. Fix $i \ge 2$ and put $w = c_{i - 1}$. Then $x_{i - 1} \le x_i \wedge w \le x_i$, and $x_i$ covers $x_{i - 1}$, so $x_i \wedge w$ is $x_i$ or $x_{i - 1}$. In the first case $x_i \le w$, and $c_i = x_i \vee x_{i - 1} \vee y_1 = x_i \vee w = w$. In the second, $x_i$ covers $x_i \wedge w$, so by the diamond isomorphism $x_i \vee w$ covers $w$, and $x_i \vee w = c_i$. So each $c_i$ equals or covers $c_{i - 1}$, and deleting repetitions from $c_1, \dots, c_n$ leaves a maximal chain from $c$ to $b$, of some length $\ell \le n - 1$.
+
+  Now $x_1 \lessdot c$ followed by that chain is a maximal chain from $x_1$ to $b$ of length $\ell + 1$, and $x_1 \lessdot \cdots \lessdot x_n$ is one of length $n - 1$; by $P(n - 1)$, $\ell + 1 = n - 1$. Then $y_1 \lessdot c$ followed by the same chain is a maximal chain from $y_1$ to $b$ of length $n - 1$, and $y_1 \lessdot \cdots \lessdot y_m$ is a finite maximal chain from $y_1$ to $b$; by $P(n - 1)$, $m - 1 = n - 1$. $\blacksquare$
+source:
+  path: lessons/groups/order/12-modular-lattice.md
+  first: 437
+  last: 458
+cited_uses:
+- atom: grp.order.chains-and-antichains
+  citation: '[[grp.order.diamond-isomorphism]] (statement 1), [[grp.order.covering-and-hasse]], [[grp.order.chains-and-antichains]].'
+- atom: grp.order.covering-and-hasse
+  citation: '[[grp.order.diamond-isomorphism]] (statement 1), [[grp.order.covering-and-hasse]], [[grp.order.chains-and-antichains]].'
+- atom: grp.order.diamond-isomorphism
+  citation: '[[grp.order.diamond-isomorphism]] (statement 1), [[grp.order.covering-and-hasse]], [[grp.order.chains-and-antichains]].'
+legacy_target: grp.order.modular-chain-lengths
+references:
+- grp.order.chains-and-antichains
+- grp.order.covering-and-hasse
+- grp.order.diamond-isomorphism
+annotations:
+  uses_note:
+  - '[[grp.order.diamond-isomorphism]] (statement 1), [[grp.order.covering-and-hasse]], [[grp.order.chains-and-antichains]].'
+  packaging:
+  - Induction on the length $n$ of one maximal chain, with the statement quantified over all intervals.

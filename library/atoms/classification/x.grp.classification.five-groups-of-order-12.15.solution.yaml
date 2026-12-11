@@ -1,0 +1,38 @@
+id: x.grp.classification.five-groups-of-order-12.15.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  *(a)* One. Among the powers of $a$, only $a^n$ has order $2$. As in the opening pair, $(a^i b)^2 = a^i (b a^i b^{-1}) b^2 = a^i a^{-i} a^n = a^n \ne e$, so the other $2n$ elements have order $4$.
+
+  *(b)* Working the cases gives: yes for $n = 3, 5$, no for $n = 2, 4, 6$. Rule: such $N$ and $C$ exist exactly when $n$ is odd; and then $NC$ has $n \cdot 4 = 4n$ elements, so $\mathrm{Dic}_n$ is a semidirect product of $C_n$ by $C_4$.
+
+  *$n$ odd.* Put $N = \langle a^2 \rangle$, cyclic of order $2n / 2 = n$. It is normal: $a$ commutes with $a^2$, and $b a^2 b^{-1} = a^{-2} \in N$. Put $C = \langle b \rangle = \lbrace e, b, a^n, a^n b \rbrace$, cyclic of order $4$. The elements $b$ and $a^n b$ are not powers of $a$. The element $a^n$ is an odd power of $a$; every element of $N$ is $a^{2k}$, and as $2n$ is even, $a^{2k} = a^n$ would need $2k \equiv n \pmod{2n}$, which is impossible for $n$ odd. So $N \cap C = \lbrace e \rbrace$.
+
+  *$n$ even.* Every subgroup of even order contains an involution, and by (a) the only one is $a^n$. Both $N$ (of order $n$, even) and $C$ (of order $4$) have even order, so both contain $a^n$, and $N \cap C \ne \lbrace e \rbrace$.
+
+  *(c)* $\mathrm{Dic}_2 = \langle a, b \mid a^4 = e,\ b^2 = a^2,\ b a b^{-1} = a^{-1} \rangle$, which is the presentation of $Q_8$ ([[grp.zoo.q8]]). So $\mathrm{Dic}_2 \cong Q_8$, and $\mathrm{Dic}_3$ is the next member of the family that contains $Q_8$.
+
+  A reader might go on to find that $\mathrm{Dic}_n$ is not abelian for $n \ge 2$, that its centre is $\lbrace e, a^n \rbrace$, that its quotient by the centre is $D_n$, and that for $n$ odd it is the twist family $x^n = y^4 = e$, $y x y^{-1} = x^{-1}$.
+source:
+  path: lessons/groups/classification/05-five-groups-of-order-12.md
+  first: 742
+  last: 768
+solves: x.grp.classification.five-groups-of-order-12.15
+techniques:
+- atom: tech.recognise-a-product-from-inside
+  citation: '[[tech.tabulate-and-guess]], [[tech.recognise-a-product-from-inside]].'
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.tabulate-and-guess]], [[tech.recognise-a-product-from-inside]].'
+references:
+- grp.classification.order-12.proof-normal-sylow-3
+- grp.zoo.q8
+- tech.recognise-a-product-from-inside
+- tech.tabulate-and-guess
+- x.grp.classification.orders-2p-pq-and-p-squared.13
+annotations:
+  technique_note:
+  - '[[tech.tabulate-and-guess]], [[tech.recognise-a-product-from-inside]].'
+  related_uses:
+  - Tabulating then proving in [[x.grp.classification.orders-2p-pq-and-p-squared.13]]; recognising a semidirect
+    product from inside in [[grp.classification.order-12.proof-normal-sylow-3]].

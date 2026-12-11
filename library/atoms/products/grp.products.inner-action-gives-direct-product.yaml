@@ -1,0 +1,38 @@
+id: grp.products.inner-action-gives-direct-product
+kind: statement
+cluster: products
+status: draft
+body: |-
+  **Theorem (an action by conjugation gives the direct product).** Let $t : H \to N$ be a **homomorphism**, and let $H$ act on $N$ by $\varphi_h = c_{t(h)}$, that is $\varphi_h(n) = t(h)\, n\, t(h)^{-1}$. (This $\varphi$ is a homomorphism $H \to \operatorname{Aut}(N)$, being the composite of $t$ with $n \mapsto c_n$.)
+
+  1. The map
+
+  $$\theta : N \rtimes_\varphi H \to N \times H, \qquad \theta(n, h) = \bigl(n\, t(h),\ h\bigr)$$
+
+  is an isomorphism onto the direct product. The set $K = \lbrace (t(h)^{-1}, h) : h \in H \rbrace$ is a complement of $\widehat{N}$ in $N \rtimes_\varphi H$ that is normal and commutes elementwise with $\widehat{N}$; it is $\theta^{-1}(1 \times H)$.
+
+  2. In particular, for every group $G$ the semidirect product $G \rtimes G$ in which $G$ acts on itself by conjugation, $\varphi_h(n) = h n h^{-1}$, is isomorphic to $G \times G$ by $(n, h) \mapsto (nh, h)$.
+
+  3. If $Z(N) = \lbrace e \rbrace$ and every $\varphi_h$ is an inner automorphism of $N$, then such a homomorphism $t$ exists, and so $N \rtimes_\varphi H \cong N \times H$.
+
+  Unless $\varphi$ is trivial, $\widehat{H}$ itself is not normal ([[grp.products.semidirect-direct-iff-trivial-action]]); the product is direct through the other complement $K$. The hypothesis that $t$ is a homomorphism cannot be weakened to "every $\varphi_h$ is inner" when $N$ has a centre ([[grp.products.false-inner-action-gives-direct-product]]).
+source:
+  path: lessons/groups/products/12-semidirect-isomorphism-criterion.md
+  first: 218
+  last: 232
+references:
+- grp.products.false-inner-action-gives-direct-product
+- grp.products.semidirect-direct-iff-trivial-action
+relations:
+- relation: contrasts-with
+  target: grp.products.semidirect-direct-iff-trivial-action
+  reason: The copy 1 x H makes the product direct only if the action is trivial, yet an action by inner
+    automorphisms that factors through a homomorphism psi from H to N (phi_h = conjugation by psi(h))
+    gives a group isomorphic to N x H through a different complement, as Exercise 10(b) shows for S_3
+    x| C_2. Without such a psi it can fail; for instance Q_8 x| C_2 with C_2 acting as conjugation by
+    i is not isomorphic to Q_8 x C_2.
+- relation: contrasts-with
+  target: grp.products.semidirect-direct-iff-trivial-action
+  reason: The given complement 1 x H is normal only for the trivial action, yet for an action phi_h =
+    conjugation by t(h), t a homomorphism, the group is N x H through the complement of pairs (t(h)^-1,
+    h).

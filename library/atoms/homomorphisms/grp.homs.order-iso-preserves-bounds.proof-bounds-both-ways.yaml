@@ -1,0 +1,45 @@
+id: grp.homs.order-iso-preserves-bounds.proof-bounds-both-ways
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof that order isomorphisms carry suprema to suprema.**
+
+  *Idea.* Being an upper bound is defined by inequalities, which $f$ preserves and reflects; being the least one needs, in addition, that every element of $Q$ is a value of $f$.
+
+  *Upper bounds.* For $u \in P$: $u$ is an upper bound of $S$ if and only if $s \le u$ for every $s \in S$, if and only if $f(s) \le f(u)$ for every $s \in S$ (because $f$ preserves and reflects order), if and only if $f(u)$ is an upper bound of $f(S)$.
+
+  *Least.* Suppose $u$ is the supremum of $S$. By the first step $f(u)$ is an upper bound of $f(S)$. Let $v'$ be any upper bound of $f(S)$ in $Q$. Since $f$ is surjective, $v' = f(v)$ for some $v \in P$, and by the first step $v$ is an upper bound of $S$. So $u \le v$, and since $f$ preserves order, $f(u) \le f(v) = v'$. Hence $f(u)$ is the supremum of $f(S)$.
+
+  *Converse.* The inverse map $f^{-1} : Q \to P$ is again an order isomorphism, because the condition $x \le y \iff f(x) \le f(y)$, read with $x = f^{-1}(x')$ and $y = f^{-1}(y')$, says $f^{-1}(x') \le f^{-1}(y') \iff x' \le y'$. Applying the previous step to $f^{-1}$ and the set $f(S)$: if $f(u)$ is the supremum of $f(S)$, then $u = f^{-1}(f(u))$ is the supremum of $f^{-1}(f(S)) = S$.
+
+  *Infima.* The same three steps with every inequality reversed.
+
+  *The consequence for subgroups.* By [[grp.homs.subgroups-above]], the infimum of a non-empty family $(H_i)$ in $\operatorname{Sub}(G;N)$ is $\bigcap_i H_i$ and its supremum is $\big\langle \bigcup_i H_i \big\rangle$. By what was just proved, $f$ sends them to the infimum and the supremum of the family $(f(H_i))$ in $\operatorname{Sub}(G')$, and these are $\bigcap_i f(H_i)$ and $\big\langle \bigcup_i f(H_i) \big\rangle$ by [[grp.order.subgroup-lattice]]. Finally $N$ is the least element of $\operatorname{Sub}(G;N)$, that is the supremum of the empty set, so $f(N)$ is the supremum of the empty set in $\operatorname{Sub}(G')$, the least element $\lbrace e' \rbrace$; likewise $f(G) = G'$, the infimum of the empty set. $\blacksquare$
+
+
+  All of the defining condition of an order isomorphism was used: preservation and reflection together in the step on upper bounds (an "if and only if", which the step "least" uses in both directions: from $u$ to $f(u)$, and from $v' = f(v)$ back to $v$), preservation again in the inequality $f(u) \le f(v)$, and surjectivity to reach every upper bound. No proof by a different idea is offered: the statement is a reformulation of the definitions.
+source:
+  path: lessons/groups/homomorphisms/07-correspondence.md
+  first: 264
+  last: 283
+cited_uses:
+- atom: grp.homs.subgroups-above
+  citation: '[[grp.order.order-isomorphism]], [[grp.order.supremum]], [[grp.homs.subgroups-above]], [[grp.order.subgroup-lattice]].'
+- atom: grp.order.order-isomorphism
+  citation: '[[grp.order.order-isomorphism]], [[grp.order.supremum]], [[grp.homs.subgroups-above]], [[grp.order.subgroup-lattice]].'
+- atom: grp.order.subgroup-lattice
+  citation: '[[grp.order.order-isomorphism]], [[grp.order.supremum]], [[grp.homs.subgroups-above]], [[grp.order.subgroup-lattice]].'
+- atom: grp.order.supremum
+  citation: '[[grp.order.order-isomorphism]], [[grp.order.supremum]], [[grp.homs.subgroups-above]], [[grp.order.subgroup-lattice]].'
+legacy_target: grp.homs.order-iso-preserves-bounds
+references:
+- grp.homs.subgroups-above
+- grp.order.order-isomorphism
+- grp.order.subgroup-lattice
+- grp.order.supremum
+annotations:
+  uses_note:
+  - '[[grp.order.order-isomorphism]], [[grp.order.supremum]], [[grp.homs.subgroups-above]], [[grp.order.subgroup-lattice]].'
+  packaging:
+  - Direct; the converse by applying the forward direction to the inverse map.

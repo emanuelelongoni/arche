@@ -1,0 +1,24 @@
+id: tech.fibres-are-cosets.eg-commutators-with-a-fixed-element
+kind: example
+cluster: techniques
+status: draft
+body: |-
+  **Commutators with one fixed element.** *Serves* [[grp.cosets.class-size-is-index]].
+
+  *Let $G$ be a finite group and $g \in G$. The map $\kappa(x) = x g x^{-1} g^{-1}$ takes exactly $[G : C_G(g)]$ values, each exactly $|C_G(g)|$ times. Its values are the elements $y g^{-1}$ with $y$ in the conjugacy class of $g$.*
+
+  Nothing about $\kappa$ looks like a homomorphism: $\kappa(e) = e$, but $\kappa(xy)$ is not $\kappa(x)\kappa(y)$ in general. Take it apart: $\kappa(x)$ is $x g x^{-1}$, the image of $g$ under conjugation by $x$, followed by right multiplication by $g^{-1}$. Right multiplication by $g^{-1}$ is injective, so $\kappa(x) = \kappa(x')$ exactly when $x g x^{-1} = x' g x'^{-1}$. So the fibres of $\kappa$ are the fibres of the orbit map $x \mapsto x g x^{-1}$ of the conjugation action, and by the move these are the left cosets of the stabiliser, which is the centraliser $C_G(g)$. There are $[G : C_G(g)]$ of them, each of size $|C_G(g)|$, and the values of $\kappa$ are the conjugates of $g$ multiplied on the right by $g^{-1}$.
+
+  *In $S_4$, with $g = (1\,2)$.* The conjugates of $(1\,2)$ are the six transpositions, so $C_{S_4}((1\,2))$ has $24/6 = 4$ elements; they are $e$, $(1\,2)$, $(3\,4)$ and $(1\,2)(3\,4)$. The six values $\tau (1\,2)$, for $\tau$ a transposition, are
+
+  $$e, \quad (3\,4)(1\,2) = (1\,2)(3\,4), \quad (1\,3)(1\,2) = (1\,2\,3), \quad (1\,4)(1\,2) = (1\,2\,4), \quad (2\,3)(1\,2) = (1\,3\,2), \quad (2\,4)(1\,2) = (1\,4\,2),$$
+
+  and each is taken by exactly $4$ of the $24$ elements $x$.
+
+  The disguise is that no subgroup appears in the definition of $\kappa$. It appears once $\kappa$ is written as an orbit map followed by a bijection.
+source:
+  path: lessons/techniques/fibres-are-cosets.md
+  first: 174
+  last: 188
+references:
+- grp.cosets.class-size-is-index

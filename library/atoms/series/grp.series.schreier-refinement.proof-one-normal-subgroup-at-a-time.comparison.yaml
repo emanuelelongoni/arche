@@ -1,0 +1,27 @@
+id: grp.series.schreier-refinement.proof-one-normal-subgroup-at-a-time.comparison
+kind: comparison
+cluster: series
+status: draft
+body: '**Comparing the two proofs.** Proof A uses the butterfly lemma and gives an explicit, symmetric
+  answer: the formula $H_{i+1}(H_i \cap K_j)$, the length $mn$, the matching $(i,j) \mapsto (j,i)$, and
+  the fact that matched factors are projective, not merely isomorphic. Proof B uses only the first and
+  second isomorphism theorems, Dedekind''s law and the series induced on a normal subgroup and on the
+  products $H_i N$ (parts 1 and 2 of [[grp.series.series-on-subgroups-and-quotients]]), through the special
+  case $\mathcal{K} = (G \ge N \ge 1)$ that the lesson on series worked as an exercise; it treats the
+  two series unequally, and the refinements it builds come out of a recursion, so it hides the formula,
+  the length and the projectivity. What Proof B shows that Proof A hides is that the theorem is a consequence
+  of its simplest case: once a series can be refined against one normal subgroup, induction does the rest.
+  That is also why Proof B is the one to reach for in a setting where only "refine against one normal
+  subgroup" is available. Both proofs carry over without change to groups with operators, where every
+  subgroup in sight is required to be invariant ([[grp.series.operator-jordan-holder]]); Proof A also
+  carries over to modular lattices, as the second proof of the next theorem shows.'
+source:
+  path: lessons/groups/series/04-schreier-refinement.md
+  first: 259
+  last: 301
+source_proof_group:
+- grp.series.schreier-refinement.proof-butterfly-grid
+- grp.series.schreier-refinement.proof-one-normal-subgroup-at-a-time
+references:
+- grp.series.operator-jordan-holder
+- grp.series.series-on-subgroups-and-quotients

@@ -1,0 +1,29 @@
+id: x.grp.classification.orders-2p-pq-and-p-squared.05.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **Answer.** One element of order $1$, six of order $7$, fourteen of order $3$; seven subgroups of order $3$ and one of order $7$.
+
+  Let $G$ be the group. There is exactly one subgroup $A$ of order $7$ (its number divides $3$ and is $1$ modulo $7$). Each element of order $7$ generates a subgroup of order $7$, so lies in $A$; so the elements of order $7$ are the six elements of $A$ other than $e$. An element outside $A$ has order dividing $21$, not $1$ and not $7$; and not $21$, since $G$ is not cyclic. So the other $14$ elements all have order $3$. Each subgroup of order $3$ contains exactly two of them, and two different subgroups of order $3$ meet only in $e$ (their intersection is a proper subgroup of a group of order $3$). So there are $14 / 2 = 7$ subgroups of order $3$.
+
+  *Check.* The number of subgroups of order $3$ must divide $7$ and be $1$ modulo $3$: $1$ or $7$. It is $7$, so none of them is normal, as befits a non-abelian group of order $21$.
+source:
+  path: lessons/groups/classification/04-orders-2p-pq-and-p-squared.md
+  first: 514
+  last: 531
+solves: x.grp.classification.orders-2p-pq-and-p-squared.05
+techniques:
+- atom: tech.count-elements-by-order
+  citation: '[[tech.count-elements-by-order]].'
+references:
+- grp.classification.simple-up-to-200
+- grp.sylow.no-simple-below-60
+- tech.count-elements-by-order
+annotations:
+  technique_note:
+  - '[[tech.count-elements-by-order]].'
+  related_uses:
+  - The same count shows that a non-abelian group of order $pq$ has $q(p-1)$ elements of order $p$ (Exercise
+    11); counting elements by their orders until no room is left drives [[grp.sylow.no-simple-below-60]]
+    and [[grp.classification.simple-up-to-200]].

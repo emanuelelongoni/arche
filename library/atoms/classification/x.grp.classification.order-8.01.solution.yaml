@@ -1,0 +1,49 @@
+id: x.grp.classification.order-8.01.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **Answer.** (a) $C_4 \times C_2$. (b) $C_4 \times C_2$. (c) $C_2^3$. (d) $D_4$. (e) $D_4$. (f) $C_8$.
+
+  By the theorem it is enough to find, for each group, whether it is abelian and how many involutions it has (the invariant table: abelian groups with $1$, $3$, $7$ involutions are $C_8$, $C_4 \times C_2$, $C_2^3$; non-abelian groups with $5$ and $1$ are $D_4$ and $Q_8$).
+
+  (a) The units are $1, 2, 4, 7, 8, 11, 13, 14$, with squares $1, 4, 1, 4, 4, 1, 4, 1$ modulo $15$. So the involutions are $4, 11, 14$: three. The group is abelian, so it is $C_4 \times C_2$.
+
+  (b) The units are $1, 3, 7, 9, 11, 13, 17, 19$, with squares $1, 9, 9, 1, 1, 9, 9, 1$ modulo $20$. The involutions are $9, 11, 19$: three, and the group is $C_4 \times C_2$.
+
+  (c) The units are $1, 5, 7, 11, 13, 17, 19, 23$, and every square is $1$ modulo $24$ ($25, 49, 121, 169, 289, 361, 529$ are all one more than a multiple of $24$). So it is $C_2^3$.
+
+  (d) Let $\rho = (1\,2\,3\,4)$ and $\sigma = (1\,3)$. Then $\sigma \rho \sigma^{-1} = (3\,2\,1\,4) = (1\,4\,3\,2) = \rho^{-1}$ and $\sigma^2 = e$, with $\sigma \notin \langle \rho \rangle$ ($\sigma \ne e$ and it fixes $2$, while $\rho, \rho^2, \rho^3$ do not). So the eight products $\rho^i \sigma^j$ are distinct, closed under multiplication by the rule of Proof A with $\varepsilon = 0$, and form $D_4$. In fact it is the group of symmetries of a square with corners $1, 2, 3, 4$ in turn; its order $8$ is the largest power of $2$ dividing $24$, so it is a Sylow $2$-subgroup of $S_4$ ([[grp.sylow.sylow-of-sn]]).
+
+  (e) Write $M(p, q, c)$ for the matrix with $p$ and $c$ just above the diagonal (in positions $(1,2)$ and $(2,3)$) and $q$ in the corner $(1,3)$. Multiplying out, $M(p, q, c)\,M(p', q', c') = M(p + p',\ q + q' + p c',\ c + c')$, so the square of $M(p, q, c)$ is $M(0, pc, 0)$ modulo $2$. So $M(p, q, c)$ has order $4$ exactly when $p = c = 1$ (two matrices), and the other five non-identity matrices are involutions. With $M(1, 0, 0)\,M(0, 0, 1) = M(1, 1, 1)$ and $M(0, 0, 1)\,M(1, 0, 0) = M(1, 0, 1)$, the group is not abelian. Five involutions and non-abelian: $D_4$. (It is a Sylow $2$-subgroup of the invertible $3 \times 3$ matrices over the integers modulo 2, [[grp.sylow.sylow-of-gl]].)
+
+  (f) The multiplicative group of a finite field is cyclic ([[grp.abelian.finite-subgroup-of-field-cyclic]]), and $F_9$ has $8$ non-zero elements, so the group is $C_8$. Directly: $(1 + x)^2 = 1 + 2x + x^2 = 2x$, and $(1 + x)^4 = (2x)^2 = 4x^2 = -4 = -1 \ne 1$, so $1 + x$ has order $8$.
+source:
+  path: lessons/groups/classification/03-order-8.md
+  first: 394
+  last: 423
+solves: x.grp.classification.order-8.01
+techniques:
+- atom: tech.eliminate-from-a-complete-list
+  citation: '[[tech.eliminate-from-a-complete-list]]: with the list of five in hand, two invariants decide
+    each case.'
+references:
+- grp.abelian.finite-subgroup-of-field-cyclic
+- grp.classification.order-12
+- grp.sylow.sylow-of-gl
+- grp.sylow.sylow-of-sn
+- grp.zoo.units-mod-n
+- tech.eliminate-from-a-complete-list
+annotations:
+  technique_note:
+  - '[[tech.eliminate-from-a-complete-list]]: with the list of five in hand, two invariants decide each
+    case.'
+  related_uses:
+  - The unit groups in general are [[grp.zoo.units-mod-n]]; no unit group modulo $n$ is $C_8$, since $\varphi(n)
+    = 8$ only for $n = 15, 16, 20, 24, 30$, which give $C_4 \times C_2$ or $C_2^3$. (If $\varphi(n) =
+    8$ and $p^k$ is the exact power of a prime $p$ dividing $n$, then $\varphi(p^k) = p^{k-1}(p - 1)$
+    divides $8$, because $\varphi$ is multiplicative. So $p - 1$ divides $8$, which leaves $p \in \lbrace
+    2, 3, 5 \rbrace$ (as $9$ is not prime); for $p = 2$ also $2^{k-1}$ divides $8$, so $k \le 4$, and
+    for $p = 3$ or $5$ the factor $p^{k-1}$ must be $1$, so $k = 1$. Hence $n$ divides $16 \cdot 3 \cdot
+    5 = 240$, and going through the divisors of $240$ gives the list.) The same elimination identifies
+    groups of order 12 from their invariants in [[grp.classification.order-12]].

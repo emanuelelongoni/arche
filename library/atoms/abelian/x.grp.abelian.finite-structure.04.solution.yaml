@@ -1,0 +1,35 @@
+id: x.grp.abelian.finite-structure.04.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** Modulo $15$: $4, 2$. Modulo $32$: $8, 2$. Modulo $36$: $2, 2, 3$.
+
+  *Modulo $15$.* The units are $1, 2, 4, 7, 8, 11, 13, 14$, so the group $U$ has order $8$ and is a $2$-group. Their squares modulo $15$ are $1, 4, 1, 4, 4, 1, 4, 1$. So $x^2 = 1$ has the $4$ solutions $1, 4, 11, 14$, and since $4^2 = 1$, every $x$ has $x^4 = 1$. By [[grp.abelian.finite-structure]], $r_{2,1} = \log_2 4 = 2$, $r_{2,2} = \log_2 (8 / 4) = 1$ and $r_{2,3} = 0$: two factors, one of order $4$ and one of order $2$.
+
+  *Modulo $32$.* The units are the $16$ odd residues. An odd square is $(2j + 1)^2 = 4j(j + 1) + 1$, and $j(j + 1)$ is even, so odd squares are $1$ modulo $8$: they lie among $1, 9, 17, 25$. Squaring $1, 3, 5, \dots, 15$ gives $1, 9, 25, 17, 17, 25, 9, 1$, and $(32 - a)^2 \equiv a^2$. So $x^2 = 1$ exactly for $x = 1, 15, 17, 31$. Next, $1^2 = 1$, $9^2 = 81 \equiv 17$, $17^2 = 289 \equiv 1$, $25^2 = 625 \equiv 17$; so $x^4 = (x^2)^2 = 1$ exactly when $x^2$ is $1$ or $17$, which happens for $1, 15, 17, 31$ and for $7, 9, 23, 25$: $8$ solutions. Every fourth power is $1$ or $17$, and $17^2 \equiv 1$, so $x^8 = 1$ for all $16$ units. The counts $|U[2]|, |U[4]|, |U[8]|$ are $4, 8, 16$, so $r_{2,1} = 2$, $r_{2,2} = 1$, $r_{2,3} = 1$, $r_{2,4} = 0$: two factors, of orders $8$ and $2$. Concretely, $5$ has order $8$ (its powers $5, 25, 29, 17, 21, 9, 13, 1$) and $-1 = 31$ is not among them, so $U = \langle 5 \rangle \times \langle 31 \rangle$.
+
+  *Modulo $36$.* The units are $1, 5, 7, 11, 13, 17, 19, 23, 25, 29, 31, 35$: order $12 = 4 \cdot 3$. Their squares are $1, 25, 13, 13, 25, 1, 1, 25, 13, 13, 25, 1$, so $x^2 = 1$ has the $4$ solutions $1, 17, 19, 35$. The $2$-power elementary divisors multiply to the $2$-part of the order, which is $4$, and there are $r_{2,1} = 2$ of them: $2, 2$. The $3$-power ones multiply to $3$: just $3$.
+source:
+  path: lessons/groups/abelian/06-finite-structure.md
+  first: 490
+  last: 509
+solves: x.grp.abelian.finite-structure.04
+techniques:
+- atom: tech.argue-one-prime-at-a-time
+  citation: '[[tech.study-the-nth-power-map]], [[tech.argue-one-prime-at-a-time]].'
+- atom: tech.study-the-nth-power-map
+  citation: '[[tech.study-the-nth-power-map]], [[tech.argue-one-prime-at-a-time]].'
+references:
+- grp.abelian.eg-units-mod-16
+- grp.abelian.eg-units-mod-20-and-24
+- grp.abelian.finite-structure
+- grp.zoo.units-mod-n
+- tech.argue-one-prime-at-a-time
+- tech.study-the-nth-power-map
+annotations:
+  technique_note:
+  - '[[tech.study-the-nth-power-map]], [[tech.argue-one-prime-at-a-time]].'
+  related_uses:
+  - The unit groups modulo $16$, $20$ and $24$ are worked in [[grp.abelian.eg-units-mod-16]] and [[grp.abelian.eg-units-mod-20-and-24]];
+    the general pattern is [[grp.zoo.units-mod-n]].

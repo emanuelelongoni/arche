@@ -1,0 +1,53 @@
+id: x.grp.series.indecomposable-groups.04.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) False, although $K \cong L$. (d) False in general, true for finite groups. (e) False in general, true for finite groups.
+
+  (a) Let $G = N \times K$. Since $N \le L$ and $L \subseteq G = NK$, [[grp.cosets.dedekind-intermediate]] gives $L = N(K \cap L)$ and $N \cap (K \cap L) = 1$. $N$ is normal in $L$ because it is normal in $G$; $K \cap L$ is normal in $L$ because $K$ is normal in $G$. So $L = N \times (K \cap L)$.
+
+  (b) $G = V_4$ and $N$ a subgroup of order $2$: $N$ and $G/N$ have order $2$ and are indecomposable, and $V_4$ is decomposable. The converse also fails: $D_4$ is indecomposable and has a normal subgroup $\langle r^2,s\rangle \cong V_4$. Moreover, $C_4$ and $V_4$ both have $N \cong G/N \cong C_2$, so $N$ and $G/N$ do not determine whether $G$ is decomposable.
+
+  (c) In $V_4 = \lbrace e, a, b, ab \rbrace$: $V_4 = \langle a \rangle \times \langle b \rangle = \langle a \rangle \times \langle ab \rangle$ and $\langle b \rangle \ne \langle ab \rangle$. What is true: $K \cong G/H \cong L$ ([[grp.products.direct-factor-quotient]], part 1).
+
+  (d) $G = \mathbb{Z} \times C_2$ is decomposable. A minimal normal subgroup of an abelian group is a subgroup with no subgroups other than $1$ and itself, so it is simple and has prime order ([[grp.homs.simple-abelian]]). The only elements of finite order in $\mathbb{Z} \times C_2$ are $(0, e)$ and $(0, c)$, where $c$ generates $C_2$. So the only minimal normal subgroup is $0 \times C_2$. It is not contained in the normal subgroup $\mathbb{Z} \times 1$, so part 2 of the criteria does not apply. For a finite group $G$ with exactly one minimal normal subgroup $M$ the statement is true: every normal subgroup other than $1$ contains a minimal normal subgroup ([[grp.series.minimal-normal-subgroup-exists]], part 1), which is $M$; now use part 2 of [[grp.series.indecomposability-criteria]].
+
+  (e) $\mathbb{Q}$ is indecomposable and not cyclic ([[grp.series.indecomposable-cyclic-groups]], part 3; it is not cyclic because $\tfrac{1}{2} \cdot \tfrac{a}{b}$ is not an integer multiple of $a/b \ne 0$). A finite abelian group $A \ne 1$ is the internal direct product of cyclic subgroups of prime power order ([[grp.abelian.finite-structure]]); say $A = Z_1 \times \cdots \times Z_s$ with every $Z_i \ne 1$. If $s \ge 2$, put $P = Z_2 \cdots Z_s \ne 1$. Every element of $A$ is a product $z_1 z_2 \cdots z_s$ with $z_i \in Z_i$ in exactly one way ([[grp.products.internal-product-of-many]]), so $Z_1 P = A$ and $Z_1 \cap P = 1$, and $A = Z_1 \times P$ is decomposable. So if $A$ is indecomposable then $s = 1$ and $A$ is cyclic of prime power order.
+source:
+  path: lessons/groups/series/11-indecomposable-groups.md
+  first: 759
+  last: 788
+solves: x.grp.series.indecomposable-groups.04
+techniques:
+- atom: tech.apply-dedekind-modular-law
+  citation: (a) [[tech.apply-dedekind-modular-law]]. (b), (c) [[tech.search-the-small-groups-first]].
+    (d), (e) [[tech.test-against-infinite-groups]].
+- atom: tech.search-the-small-groups-first
+  citation: (a) [[tech.apply-dedekind-modular-law]]. (b), (c) [[tech.search-the-small-groups-first]].
+    (d), (e) [[tech.test-against-infinite-groups]].
+- atom: tech.test-against-infinite-groups
+  citation: (a) [[tech.apply-dedekind-modular-law]]. (b), (c) [[tech.search-the-small-groups-first]].
+    (d), (e) [[tech.test-against-infinite-groups]].
+references:
+- grp.abelian.false-indecomposable-is-cyclic
+- grp.abelian.finite-structure
+- grp.cosets.dedekind-intermediate
+- grp.homs.simple-abelian
+- grp.products.direct-factor-quotient
+- grp.products.false-factor-unique-as-subgroup
+- grp.products.internal-product-of-many
+- grp.series.false-every-group-has-a-minimal-normal-subgroup
+- grp.series.indecomposability-criteria
+- grp.series.indecomposable-cyclic-groups
+- grp.series.minimal-normal-subgroup-exists
+- tech.apply-dedekind-modular-law
+- tech.search-the-small-groups-first
+- tech.test-against-infinite-groups
+annotations:
+  technique_note:
+  - (a) [[tech.apply-dedekind-modular-law]]. (b), (c) [[tech.search-the-small-groups-first]]. (d), (e)
+    [[tech.test-against-infinite-groups]].
+  related_uses:
+  - '[[grp.cosets.dedekind-intermediate]]; [[grp.products.false-factor-unique-as-subgroup]]; [[grp.series.false-every-group-has-a-minimal-normal-subgroup]];
+    [[grp.abelian.false-indecomposable-is-cyclic]].'

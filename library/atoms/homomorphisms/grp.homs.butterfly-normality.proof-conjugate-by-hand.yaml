@@ -1,0 +1,55 @@
+id: grp.homs.butterfly-normality.proof-conjugate-by-hand
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof A of the normality theorem: conjugate by hand.**
+
+  *Idea.* Every element of $C$ lies in $A$, so it normalises $A_0$, and in $B$, so it normalises $B_0$. Each claim follows from this and from the closure properties of normal subgroups; for $L_0 \trianglelefteq L$ it is enough to check conjugation by the two kinds of factor, $A_0$ and $C$.
+
+  *Part 1.* $A_0 \cap B$ and $A \cap B_0$ are subgroups, being intersections of subgroups ([[grp.foundations.intersection-of-subgroups]]). Since $A_0 \le A$, every element of $A_0 \cap B$ lies in $A \cap B = C$, so $A_0 \cap B = A_0 \cap C \le C$; likewise $A \cap B_0 \le C$ because $B_0 \le B$. Let $x \in C$ and $y \in A_0 \cap B$. Then $xyx^{-1} \in A_0$, because $x \in A$ and $A_0 \trianglelefteq A$; and $xyx^{-1} \in B$, because $x, y \in B$ and $B$ is a subgroup. So $x(A_0 \cap B)x^{-1} \subseteq A_0 \cap B$ for every $x \in C$. Applying this to $x^{-1}$, which also lies in $C$, gives the reverse inclusion after conjugating by $x$; so $A_0 \cap B \trianglelefteq C$. The same argument with the roles of $A$ and $B$ exchanged, using $B_0 \trianglelefteq B$ and $x \in B$, gives $A \cap B_0 \trianglelefteq C$.
+
+  *Part 2.* By part 1, $A_0 \cap B$ and $A \cap B_0$ are normal subgroups of $C$. The product of two normal subgroups of a group is a normal subgroup of it, and the two products in either order are equal ([[grp.cosets.normal-intersection-and-product]]). So $K$ is a normal subgroup of $C$ and $K = (A \cap B_0)(A_0 \cap B)$.
+
+  *Part 3: subgroups and inclusions.* $C \le A$ and $A_0 \trianglelefteq A$, so every element of $C$ normalises $A_0$; that is, $C$ lies in the normaliser of $A_0$. A subgroup lying in the normaliser of $A_0$ has a product with $A_0$ that is a subgroup ([[grp.cosets.normalising-product]]); so $L = A_0 C$ is a subgroup. The subgroup $A \cap B_0$ lies in $C$, hence also normalises $A_0$, and $L_0 = A_0(A \cap B_0)$ is a subgroup. Both lie in $A$, as products of elements of $A$. Since $e \in A \cap B_0$, $A_0 \subseteq L_0$; since $A \cap B_0 \subseteq C$, $L_0 \subseteq L$; since $e \in A_0$, $C \subseteq L$; and since $A_0 \cap B \subseteq A_0$, $K = (A_0 \cap B)(A \cap B_0) \subseteq A_0 (A \cap B_0) = L_0$.
+
+  *Part 3: $L_0 \trianglelefteq L$.* Let $T = \lbrace g \in L : gL_0g^{-1} = L_0 \rbrace$, the normaliser of $L_0$ in $L$; it is a subgroup of $L$ ([[grp.cosets.normaliser]]). Every element of $A_0$ lies in $T$, because $A_0 \subseteq L_0$ and a subgroup is carried onto itself by conjugation by any of its own elements. Every element $x$ of $C$ lies in $T$: for $a \in A_0$ and $y \in A \cap B_0$,
+
+  $$x(ay)x^{-1} = (xax^{-1})(xyx^{-1}),$$
+
+  where $xax^{-1} \in A_0$ because $x \in A$ and $A_0 \trianglelefteq A$, and $xyx^{-1} \in A \cap B_0$ by part 1. So $xL_0x^{-1} \subseteq L_0$, and the same for $x^{-1} \in C$ gives equality. The subgroup $T$ therefore contains $A_0$ and $C$, hence every product $ax$ with $a \in A_0$ and $x \in C$; that is, $T = L$, and $L_0 \trianglelefteq L$.
+
+  *Part 4.* Parts 1 to 3 applied to the mirror configuration give part 4: its $L$, $L_0$ and bottom of the body are $R$, $R_0$ and $(A \cap B_0)(A_0 \cap B)$, which equals $K$ by part 2. $\blacksquare$
+source:
+  path: lessons/groups/homomorphisms/08-butterfly.md
+  first: 221
+  last: 242
+cited_uses:
+- atom: grp.cosets.normal-intersection-and-product
+  citation: '[[grp.foundations.intersection-of-subgroups]], [[grp.cosets.normal-subgroup]], [[grp.cosets.normal-intersection-and-product]],
+    [[grp.cosets.normalising-product]], [[grp.cosets.normaliser]].'
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.foundations.intersection-of-subgroups]], [[grp.cosets.normal-subgroup]], [[grp.cosets.normal-intersection-and-product]],
+    [[grp.cosets.normalising-product]], [[grp.cosets.normaliser]].'
+- atom: grp.cosets.normaliser
+  citation: '[[grp.foundations.intersection-of-subgroups]], [[grp.cosets.normal-subgroup]], [[grp.cosets.normal-intersection-and-product]],
+    [[grp.cosets.normalising-product]], [[grp.cosets.normaliser]].'
+- atom: grp.cosets.normalising-product
+  citation: '[[grp.foundations.intersection-of-subgroups]], [[grp.cosets.normal-subgroup]], [[grp.cosets.normal-intersection-and-product]],
+    [[grp.cosets.normalising-product]], [[grp.cosets.normaliser]].'
+- atom: grp.foundations.intersection-of-subgroups
+  citation: '[[grp.foundations.intersection-of-subgroups]], [[grp.cosets.normal-subgroup]], [[grp.cosets.normal-intersection-and-product]],
+    [[grp.cosets.normalising-product]], [[grp.cosets.normaliser]].'
+legacy_target: grp.homs.butterfly-normality
+references:
+- grp.cosets.normal-intersection-and-product
+- grp.cosets.normal-subgroup
+- grp.cosets.normaliser
+- grp.cosets.normalising-product
+- grp.foundations.intersection-of-subgroups
+annotations:
+  uses_note:
+  - '[[grp.foundations.intersection-of-subgroups]], [[grp.cosets.normal-subgroup]], [[grp.cosets.normal-intersection-and-product]],
+    [[grp.cosets.normalising-product]], [[grp.cosets.normaliser]].'
+  packaging:
+  - Direct; part 4 by symmetry.

@@ -1,0 +1,26 @@
+id: x.grp.pgroups.normalisers-grow.08.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** Step (3).
+
+  The fixed-point congruence modulo $p$ holds for actions of a group of order a power of $p$. Here the acting group is $K$, of order $6$, which is not a power of $2$, so nothing says the number of fixed cosets is even. In fact $K$ has two orbits on the four cosets: $\lbrace K \rbrace$ and the other three cosets together, an orbit of size $3$. Only one coset is fixed, and $K$ is its own normaliser ([[grp.pgroups.eg-s3-in-s4]]). Each of the other steps follows correctly from the steps before it, though the conclusions of (4) and (6) are false, since they rest on (3); (1), (2) and (5) are true, and (5) is [[grp.actions.cosets-fixed-by-a-subgroup]].
+source:
+  path: lessons/groups/pgroups/05-normalisers-grow.md
+  first: 640
+  last: 662
+solves: x.grp.pgroups.normalisers-grow.08
+techniques: []
+references:
+- grp.actions.cosets-fixed-by-a-subgroup
+- grp.actions.p-subgroup-normaliser-congruence
+- grp.pgroups.eg-s3-in-s4
+- grp.pgroups.normalisers-grow.proof-h-acts-on-its-own-cosets
+annotations:
+  technique_note:
+  - None from the registry. Each step is tested against its stated reason.
+  related_uses:
+  - The correct form of the argument is [[grp.pgroups.normalisers-grow.proof-h-acts-on-its-own-cosets]],
+    which needs the acting subgroup to be a $p$-group; with $K$ replaced by a $2$-subgroup of $S_4$ of
+    index divisible by $2$, it works ([[grp.actions.p-subgroup-normaliser-congruence]]).

@@ -1,0 +1,23 @@
+id: x.grp.pgroups.centre.12.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** "$C_G(x)$ contains $x$, which is not in $Z(G)$, so $C_G(x) \ne Z(G)$."
+
+  Without this step the inequality $|C_G(x)| \ge p\,|Z(G)|$ has no warrant: a subgroup containing $Z(G)$ could be $Z(G)$ itself. Since $x$ commutes with itself, $x \in C_G(x)$; since $x \notin Z(G)$, the inclusion $Z(G) \subseteq C_G(x)$ is strict, and a strictly larger power of $p$ that is a multiple of $|Z(G)|$ is at least $p\,|Z(G)|$.
+source:
+  path: lessons/groups/pgroups/01-centre.md
+  first: 619
+  last: 636
+solves: x.grp.pgroups.centre.12
+techniques: []
+references:
+- grp.pgroups.centraliser-sandwich
+- grp.pgroups.centre-index-at-least-p-squared
+annotations:
+  technique_note:
+  - None from the registry. The step reads off the definition of a centraliser.
+  related_uses:
+  - The same strict inclusion is Proof B of [[grp.pgroups.centre-index-at-least-p-squared]], and it is
+    the first step of [[grp.pgroups.centraliser-sandwich]].

@@ -1,0 +1,39 @@
+id: x.grp.order.sets-families-multisets.11.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  (a) For $a \in S$ let $\lambda_a(x) = ax$ and $\rho_a(x) = xa$. By the cancellation laws both are injective maps from the finite set $S$ to itself, so both are surjective ([[grp.order.finite-injective-iff-surjective]]).
+
+  *An identity.* Fix $a \in S$. As $\lambda_a$ is onto, there is $e$ with $ae = a$. For any $b$, as $\rho_a$ is onto, $b = ya$ for some $y$, and then $be = yae = ya = b$. So $e$ is a right identity. In particular $ee = e$. For any $b$, $e(eb) = (ee)b = eb$, and cancelling $e$ on the left of $e(eb) = e b$ gives $eb = b$. So $e$ is a two-sided identity.
+
+  *Inverses.* For $b \in S$, as $\lambda_b$ is onto there is $b'$ with $bb' = e$, and as $\rho_b$ is onto there is $b''$ with $b''b = e$. Then $b'' = b''e = b''(bb') = (b''b)b' = eb' = b'$, so $b'$ is a two-sided inverse. With associativity, $S$ is a group.
+
+  (b) Let $f \colon G \to G$ be an injective homomorphism of a finite group. By [[grp.order.finite-injective-iff-surjective]] it is a bijection. Its inverse is a homomorphism: for $x, y \in G$, $f(f^{-1}(x) f^{-1}(y)) = x y = f(f^{-1}(xy))$, and $f$ is injective, so $f^{-1}(x) f^{-1}(y) = f^{-1}(xy)$. So $f$ is an automorphism.
+
+  (c) Neither statement holds without finiteness. For (a): the positive whole numbers under addition satisfy both cancellation laws and have no identity. The map $\lambda_1(x) = 1 + x$ is injective and misses $1$, so the step "$\lambda_a$ is injective, hence onto" fails, and with it the existence of $e$ with $1 + e = 1$. For (b): $n \mapsto 2n$ on $\mathbb{Z}$ is an injective homomorphism and not onto; the step "injective, hence a bijection" fails. In both examples the only step that uses finiteness is the passage from injective to surjective, and it is exactly the step that breaks.
+source:
+  path: lessons/groups/order/01-sets-families-multisets.md
+  first: 687
+  last: 710
+solves: x.grp.order.sets-families-multisets.11
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.compare-sizes-to-force-equality]], [[tech.test-against-infinite-groups]].'
+- atom: tech.test-against-infinite-groups
+  citation: '[[tech.compare-sizes-to-force-equality]], [[tech.test-against-infinite-groups]].'
+references:
+- grp.foundations.false-cancellative-semigroup-is-group
+- grp.foundations.finite-cancellative-semigroup
+- grp.foundations.finite-subgroup-test
+- grp.order.finite-injective-iff-surjective
+- tech.compare-sizes-to-force-equality
+- tech.test-against-infinite-groups
+annotations:
+  technique_note:
+  - '[[tech.compare-sizes-to-force-equality]], [[tech.test-against-infinite-groups]].'
+  related_uses:
+  - Part (a) is [[grp.foundations.finite-cancellative-semigroup]], and (c) is [[grp.foundations.false-cancellative-semigroup-is-group]].
+    The same passage from injective to surjective proves that a finite integral domain is a field, and
+    in [[grp.foundations.finite-subgroup-test]] it shows that a non-empty finite subset closed under products
+    is a subgroup.

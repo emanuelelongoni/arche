@@ -1,0 +1,35 @@
+id: x.grp.cosets.lagrange.04.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** (a) False. (b) False. (c) True.
+
+  (a) $S_3$ has order $6$. Its elements are $e$, the three transpositions, of order $2$, and the two $3$-cycles, of order $3$. None has order $6$.
+
+  (b) In $D_4$, written as permutations of the corners of a square with $r = (1\,2\,3\,4)$ and $s = (2\,4)$, take $R = \langle r \rangle = \lbrace e, r, r^2, r^3 \rbrace$ and $W = \lbrace e, r^2, s, r^2 s \rbrace$, where $r^2 = (1\,3)(2\,4)$ and $r^2 s = (1\,3)$. Both are subgroups of order $4$: $W$ is closed under products because $s$ commutes with $r^2$ (both $s r^2$ and $r^2 s$ equal $(1\,3)$) and each of its elements squares to $e$. $R$ has an element of order $4$; every element of $W$ has order $1$ or $2$. An isomorphism preserves the order of every element ([[grp.foundations.isomorphism-preserves-order]]), so $R$ and $W$ are not isomorphic.
+
+  (c) Let $P$ and $Q$ be distinct subgroups of order $3$. Then $P \cap Q$ is a subgroup of $P$, so its order divides $3$ ([[grp.cosets.lagrange]]); it is not $3$, since then $P = P \cap Q = Q$. So $P \cap Q = \lbrace e \rbrace$. Each subgroup of order $3$ has two elements other than $e$, and distinct subgroups share none of them. The group has $8$ elements other than $e$, so there are at most $8 / 2 = 4$ subgroups of order $3$.
+source:
+  path: lessons/groups/cosets/02-lagrange.md
+  first: 397
+  last: 420
+solves: x.grp.cosets.lagrange.04
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]].'
+references:
+- grp.cosets.lagrange
+- grp.foundations.isomorphism-preserves-order
+- grp.sylow.counting
+- grp.zoo.d4
+- grp.zoo.s3
+- tech.search-the-small-groups-first
+- x.grp.cosets.lagrange.11
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]].'
+  related_uses:
+  - 'The witnesses come from the standard list: $S_3$ ([[grp.zoo.s3]]) for (a) and $D_4$ ([[grp.zoo.d4]])
+    for (b). The count in (c) is the one made in general in [[x.grp.cosets.lagrange.11]], and it reappears
+    in [[grp.sylow.counting]].'

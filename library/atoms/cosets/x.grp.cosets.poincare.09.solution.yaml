@@ -1,0 +1,32 @@
+id: x.grp.cosets.poincare.09.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** (a) The coset $29 + 36\mathbb{Z}$. (b) None. (c) Four: $b = 2, 5, 8, 11$.
+
+  The solutions of a pair of congruences form $(a + 9\mathbb{Z}) \cap (b + 12\mathbb{Z})$. By Part 3 of [[grp.cosets.intersection-of-cosets]], written additively, this set is non-empty exactly when $b - a \in 9\mathbb{Z} + 12\mathbb{Z}$, and then it is one coset of $9\mathbb{Z} \cap 12\mathbb{Z}$. By [[grp.foundations.lattice-of-z]], $9\mathbb{Z} + 12\mathbb{Z} = 3\mathbb{Z}$ and $9\mathbb{Z} \cap 12\mathbb{Z} = 36\mathbb{Z}$.
+
+  (a) $5 - 2 = 3 \in 3\mathbb{Z}$, so the solutions form one coset of $36\mathbb{Z}$. Running through $5, 17, 29$, the numbers that are $5$ mod $12$ below $36$, the remainders mod $9$ are $5$, $8$, $2$; so $29$ is a solution, and the solutions are $29 + 36\mathbb{Z}$.
+
+  (b) $5 - 1 = 4 \notin 3\mathbb{Z}$, so there are none.
+
+  (c) A solution exists exactly when $b - 2 \in 3\mathbb{Z}$, that is, $b \equiv 2 \pmod 3$: $b = 2, 5, 8, 11$. So the map $x + 36\mathbb{Z} \mapsto (x + 9\mathbb{Z},\ x + 12\mathbb{Z})$ hits $9 \times 4 = 36$ of the $9 \times 12 = 108$ pairs: as many as there are cosets of $36\mathbb{Z}$, since the map is injective, and a fraction $1/3 = 1/[\mathbb{Z} : 9\mathbb{Z} + 12\mathbb{Z}]$ of all pairs, as [[grp.cosets.index-of-intersection-divides]] predicts.
+source:
+  path: lessons/groups/cosets/05-poincare.md
+  first: 626
+  last: 649
+solves: x.grp.cosets.poincare.09
+techniques: []
+references:
+- grp.cosets.eg-simultaneous-congruences
+- grp.cosets.index-of-intersection-divides
+- grp.cosets.intersection-of-cosets
+- grp.foundations.lattice-of-z
+- grp.products.crt
+annotations:
+  technique_note:
+  - None from the registry. The solution applies Part 3 of [[grp.cosets.intersection-of-cosets]] and the
+    description of sums and intersections of subgroups of $\mathbb{Z}$.
+  related_uses:
+  - '[[grp.products.crt]] treats the coprime case as an isomorphism of groups; [[grp.cosets.eg-simultaneous-congruences]].'

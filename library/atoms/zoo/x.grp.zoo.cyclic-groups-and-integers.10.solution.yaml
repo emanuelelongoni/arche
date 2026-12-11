@@ -1,0 +1,39 @@
+id: x.grp.zoo.cyclic-groups-and-integers.10.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  (a) The law of exponents $g^{j + k} = g^j g^k$ for all integers $j, k$ ([[grp.foundations.cyclic-group]]) says $\theta(j + k) = \theta(j)\theta(k)$. The image is the set of all powers of $g$, which is $\langle g \rangle$.
+
+  (b) The kernel of $\theta$ is a subgroup of $\mathbb{Z}$, so it is $n\mathbb{Z}$ for a unique $n \ge 0$ ([[grp.zoo.z-subgroups]], part 1). By the first isomorphism theorem ([[grp.homs.first-isomorphism]]), $\langle g \rangle \cong \mathbb{Z}/n\mathbb{Z}$.
+
+  If $n = 0$, the kernel is $\lbrace 0 \rbrace$: no positive power of $g$ is $e$, so $g$ has infinite order, and $\langle g \rangle \cong \mathbb{Z}/\lbrace 0 \rbrace \cong \mathbb{Z}$.
+
+  If $n \ge 1$, then $g^k = e$ exactly when $n$ divides $k$, so the least positive such $k$ is $n$ and $g$ has order $n$. And $\mathbb{Z}/n\mathbb{Z} \cong \mathbb{Z}/n$ by [[grp.zoo.z-subgroups]], part 4. So $\langle g \rangle \cong \mathbb{Z}/n$.
+
+  The two cases are distinguished by whether $g$ has finite order, so the order of $g$ decides which. $\blacksquare$
+source:
+  path: lessons/groups/zoo/01-cyclic-groups-and-integers.md
+  first: 719
+  last: 743
+solves: x.grp.zoo.cyclic-groups-and-integers.10
+techniques:
+- atom: tech.identify-a-quotient-by-a-surjection
+  citation: '[[tech.identify-a-quotient-by-a-surjection]]: the surjection $\theta : \mathbb{Z} \to \langle
+    g \rangle$ with kernel $n\mathbb{Z}$ identifies $\langle g \rangle$ with a quotient of $\mathbb{Z}$,
+    with no map on cosets written down by hand.'
+references:
+- grp.foundations.cyclic-classification
+- grp.foundations.cyclic-group
+- grp.homs.first-isomorphism
+- grp.zoo.cn-quotients.proof-reduce-modulo-the-index
+- grp.zoo.z-subgroups
+- tech.identify-a-quotient-by-a-surjection
+annotations:
+  technique_note:
+  - '[[tech.identify-a-quotient-by-a-surjection]]: the surjection $\theta : \mathbb{Z} \to \langle g \rangle$
+    with kernel $n\mathbb{Z}$ identifies $\langle g \rangle$ with a quotient of $\mathbb{Z}$, with no
+    map on cosets written down by hand.'
+  related_uses:
+  - This is [[grp.foundations.cyclic-classification]]; the same surjection, with $\mathbb{Z}$ replaced
+    by a free group, presents any group as a quotient ([[grp.homs.first-isomorphism]]); [[grp.zoo.cn-quotients.proof-reduce-modulo-the-index]].

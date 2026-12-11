@@ -1,0 +1,35 @@
+id: x.grp.cosets.centre-and-centralisers.17.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  Let $P = \lbrace (x, y) : xy = yx \rbrace$. For a fixed $x$, the pairs $(x, y)$ in $P$ are those with $y \in C_G(x)$, so
+
+  $$|P| = \sum_{x \in G} |C_G(x)| .$$
+
+  Group the terms by conjugacy class. If $x$ lies in the class $K$, then $|C_G(x)| = |G| / |K|$ by [[grp.cosets.class-size-is-index]]. The class $K$ has $|K|$ elements, each contributing $|G| / |K|$, so the class contributes $|G|$ in total. The classes partition $G$ ([[grp.cosets.conjugate]]), so $|P| = k\,|G|$. $\blacksquare$
+
+  *The counts.* $S_3$ has $3$ classes ([[grp.cosets.eg-classes-of-small-groups]]): $3 \cdot 6 = 18$. $A_4$ has $4$ classes (same example): $4 \cdot 12 = 48$. $S_4$ has $5$ classes, one for each cycle type $e$, $(1\,2)$, $(1\,2)(3\,4)$, $(1\,2\,3)$, $(1\,2\,3\,4)$ ([[grp.permutations.conjugacy-is-cycle-type]]): $5 \cdot 24 = 120$.
+source:
+  path: lessons/groups/cosets/12-centre-and-centralisers.md
+  first: 873
+  last: 892
+solves: x.grp.cosets.centre-and-centralisers.17
+techniques:
+- atom: tech.count-two-ways
+  citation: '[[tech.count-two-ways]].'
+references:
+- grp.actions.orbit-counting
+- grp.cosets.class-size-is-index
+- grp.cosets.commuting-probability
+- grp.cosets.conjugate
+- grp.cosets.eg-classes-of-small-groups
+- grp.permutations.conjugacy-is-cycle-type
+- tech.count-two-ways
+annotations:
+  technique_note:
+  - '[[tech.count-two-ways]].'
+  related_uses:
+  - 'The same double count for a general action is [[grp.actions.orbit-counting]]: for $G$ acting on itself
+    by conjugation, the number of points fixed by $y$ is $|C_G(y)|$, and the number of orbits is $k$.
+    Dividing by $|G|^2$ gives the probability that two elements commute, bounded in [[grp.cosets.commuting-probability]].'

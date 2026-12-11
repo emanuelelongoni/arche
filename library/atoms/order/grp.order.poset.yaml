@@ -1,0 +1,30 @@
+id: grp.order.poset
+kind: definition
+cluster: order
+status: draft
+body: |-
+  **Definition (partial order, poset).** A *partial order* on a set $P$ is a relation $\le$ on $P$ that is
+
+  - *reflexive*: $x \le x$ for every $x \in P$;
+  - *antisymmetric*: if $x \le y$ and $y \le x$ then $x = y$;
+  - *transitive*: if $x \le y$ and $y \le z$ then $x \le z$.
+
+  A *partially ordered set*, or *poset*, is a set with a partial order on it. The set may be empty, though some authors require it not to be.
+
+  An equivalence relation ([[grp.order.equivalence-relation]]) has the same first and third axioms and is *symmetric* in place of antisymmetric. A relation that is both an equivalence relation and a partial order is equality: $x \le y$ gives $y \le x$ by symmetry, and then $x = y$ by antisymmetry.
+
+  Some words that go with a partial order on $P$:
+
+  - $x < y$ means $x \le y$ and $x \ne y$; and $y \ge x$ means $x \le y$.
+  - $x$ and $y$ are *comparable* if $x \le y$ or $y \le x$, and *incomparable*, written $x \parallel y$, otherwise.
+  - The order is *total* (or *linear*) if every two elements are comparable.
+  - A *chain* is a non-empty subset in which every two elements are comparable. An *antichain* is a subset in which no two distinct elements are comparable. Both are developed in [[grp.order.chains-and-antichains]].
+  - If $Q \subseteq P$, the *induced order* on $Q$ is the restriction of $\le$ to pairs of elements of $Q$. It is again a partial order, because each axiom is a statement about one, two or three elements of $Q$, all of which are elements of $P$. With it $Q$ is a *subposet* of $P$.
+  - The *dual* of $P$ is the same set with the order reversed: $x \le^{\mathrm{op}} y$ means $y \le x$. It is a partial order because each axiom, with its variables renamed, is its own reverse.
+source:
+  path: lessons/groups/order/04-poset.md
+  first: 126
+  last: 145
+references:
+- grp.order.chains-and-antichains
+- grp.order.equivalence-relation

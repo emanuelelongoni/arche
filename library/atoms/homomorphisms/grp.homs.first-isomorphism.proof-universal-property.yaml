@@ -1,0 +1,29 @@
+id: grp.homs.first-isomorphism.proof-universal-property
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof B: from the universal property.**
+
+  *Idea.* The universal property hands over a homomorphism on $G/N$ for every normal $N$ inside the kernel, together with its image and its kernel. Take $N$ as large as allowed, $N = K$: the kernel of the induced map collapses.
+
+  $K = \ker f$ is a normal subgroup of $G$, and $K \subseteq \ker f$. By part 1 of [[grp.homs.quotient-universal-property]] with $N = K$ there is a map $g : G/K \to H$ with $g(aK) = f(a)$ for all $a$; this is the rule $\bar f$, so $\bar f$ is well defined. By part 2, $g$ is a homomorphism, $\operatorname{im} g = \operatorname{im} f$, and $g$ is injective because $N = \ker f$. So $g$ is a bijective homomorphism from $G/K$ onto $\operatorname{im} f$. The three consequences follow from this isomorphism exactly as at the end of Proof A. $\blacksquare$
+source:
+  path: lessons/groups/homomorphisms/05-first-isomorphism.md
+  first: 275
+  last: 284
+cited_uses:
+- atom: grp.homs.kernel-normal
+  citation: '[[grp.homs.quotient-universal-property]], [[grp.homs.kernel-normal]].'
+- atom: grp.homs.quotient-universal-property
+  citation: '[[grp.homs.quotient-universal-property]], [[grp.homs.kernel-normal]].'
+legacy_target: grp.homs.first-isomorphism
+references:
+- grp.homs.kernel-normal
+- grp.homs.quotient-universal-property
+- tech.factor-through-the-quotient
+annotations:
+  uses_note:
+  - '[[grp.homs.quotient-universal-property]], [[grp.homs.kernel-normal]].'
+  packaging:
+  - 'Direct: a special case of a more general statement ([[tech.factor-through-the-quotient]]).'

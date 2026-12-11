@@ -1,0 +1,43 @@
+id: x.grp.linear.order-of-gl.17.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  *Data.* Computed by the check script:
+
+  | $q$ | $2$ | $3$ | $4$ | $5$ | $7$ | $8$ | $9$ |
+  |---|---|---|---|---|---|---|---|
+  | Elements of order $2$ | $3$ | $13$ | $15$ | $31$ | $57$ | $63$ | $91$ |
+
+  *Conjecture.* $q^2 + q + 1$ for odd $q$ and $q^2 - 1$ for even $q$.
+
+  *Proof for odd $q$.* Let $A^2 = I$, $A \ne I$. Since $2 \ne 0$ in $\mathbb{F}_q$, every vector splits as $v = \tfrac12 (v + Av) + \tfrac12 (v - Av)$, where $A$ fixes the first part and negates the second (using $A^2 = I$). So $\mathbb{F}_q^2 = E_+ \oplus E_-$, where $E_\pm = \lbrace v : Av = \pm v \rbrace$; the sum is direct because $v = Av = -v$ forces $2v = 0$, so $v = 0$. As $A \ne I$, $E_- \ne 0$. Either $E_- = \mathbb{F}_q^2$, and $A = -I$; or $E_+$ and $E_-$ are two different lines. In the second case $A$ is determined by the ordered pair of lines $(E_+, E_-)$, and every ordered pair of distinct lines $(L, L')$ arises, from the matrix that fixes a basis vector of $L$ and negates one of $L'$. There are $(q + 1)q$ such pairs, so the total is $1 + q(q + 1) = q^2 + q + 1$.
+
+  *Proof for even $q$.* Now $-1 = 1$, and $A^2 = I$ means $(A - I)^2 = A^2 - 2A + I = A^2 + I = 0$. So $N = A - I$ is a non-zero matrix with $N^2 = 0$. Such an $N$ is not invertible, so its kernel and image are lines, and $N^2 = 0$ gives $\mathrm{im}\, N \subseteq \ker N$, so $\mathrm{im}\, N = \ker N = L$ for a line $L$. Conversely, for a line $L$, the matrices $N$ with $N(\mathbb{F}_q^2) \subseteq L$ and $N(L) = 0$ correspond to the linear maps from the one-dimensional quotient $\mathbb{F}_q^2/L$ to $L$, of which $q - 1$ are non-zero; each such $N$ has $N^2 = 0$, so $A = I + N$ is an involution. That gives $(q + 1)(q - 1) = q^2 - 1$.
+
+  *The difference.* For odd $q$ an involution is diagonalisable, with eigenvalues $\pm 1$; for even $q$ the only eigenvalue is $1$ and no involution is diagonalisable: each is a transvection, $I + N$ with $N^2 = 0$. For odd $q$ the involutions form two classes, $\lbrace -I \rbrace$ and the $q(q + 1)$ conjugates of $\mathrm{diag}(1, -1)$; for even $q$ they form one class. For $q = 3$ the count $13$ is also the number of automorphisms of order $2$ of $C_3 \times C_3$, and Exercise 10(a) found one of the $12$ that are not $-I$.
+
+  *What else a reader might find.* For $SL_2(\mathbb{F}_q)$ with $q$ odd: by the proof for odd $q$, every involution other than $-I$ has $E_+$ and $E_-$ as two lines, so in a basis of one vector from each it is $\mathrm{diag}(1, -1)$, and its determinant is $-1 \ne 1$. So $-I$ is the only involution of $SL_2(\mathbb{F}_q)$; this is the start of [[grp.linear.false-sylow-2-of-sl2-dihedral]].
+source:
+  path: lessons/groups/linear/02-order-of-gl.md
+  first: 843
+  last: 870
+solves: x.grp.linear.order-of-gl.17
+techniques:
+- atom: tech.classify-matrices-by-canonical-form
+  citation: '[[tech.tabulate-and-guess]], [[tech.classify-matrices-by-canonical-form]].'
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.tabulate-and-guess]], [[tech.classify-matrices-by-canonical-form]].'
+references:
+- grp.linear.conjugacy-classes-of-gl2
+- grp.linear.exceptional-isomorphisms
+- grp.linear.false-sylow-2-of-sl2-dihedral
+- grp.linear.transvection
+- tech.classify-matrices-by-canonical-form
+- tech.tabulate-and-guess
+annotations:
+  technique_note:
+  - '[[tech.tabulate-and-guess]], [[tech.classify-matrices-by-canonical-form]].'
+  related_uses:
+  - The classes of $GL_2(\mathbb{F}_q)$ by eigenvalues are [[grp.linear.conjugacy-classes-of-gl2]]; transvections
+    are [[grp.linear.transvection]]. Counting involutions to tell groups apart is used in [[grp.linear.exceptional-isomorphisms]].

@@ -1,0 +1,16 @@
+id: grp.cosets.false-modular-law-for-joins.witness
+kind: witness
+cluster: cosets
+status: draft
+body: |-
+  In [[grp.cosets.eg-pentagon-in-d4]]: $K \cap L = \lbrace e \rbrace$, so the left side is $\langle H \rangle = H$, with $2$ elements. $\langle H, K \rangle = D_4$, so the right side is $L$, with $4$ elements. No group of order less than $8$ has a witness (Exercise 12), so $D_4$ is a smallest one.
+
+  *Where the argument fails.* The proof of [[grp.cosets.modular-identity-for-permuting-subgroups]] replaces $\langle H, K \rangle$ by $HK$, which needs $HK = KH$. Here $HK = \lbrace e, s, sr, r \rbrace$ is strictly smaller than $\langle H, K \rangle$: the law correctly gives $HK \cap L = H$, and the extra elements $r^2$ and $sr^2$ of $L$ lie in the join but not in $HK$.
+source:
+  path: lessons/groups/cosets/06-dedekind-law.md
+  first: 324
+  last: 332
+refutes: grp.cosets.false-modular-law-for-joins
+references:
+- grp.cosets.eg-pentagon-in-d4
+- grp.cosets.modular-identity-for-permuting-subgroups

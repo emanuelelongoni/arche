@@ -1,0 +1,32 @@
+id: x.grp.permutations.generators-of-sn.19.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  (c) first. Read the tiles in the cyclic order of the cells $1, 2, 3, 4, 1, \dots$, skipping the gap. A move exchanges the gap with a tile in a neighbouring cell on the ring, so the tile passes the gap and no other tile, and the cyclic order in which the three tiles are read does not change. At the start it is $A, B, C$ (up to where one starts reading). So every reachable arrangement reads $A, B, C$ cyclically.
+
+  (a) **Answer: $12$.** An arrangement with cyclic order $A, B, C$ is fixed by the cell of the gap ($4$ choices) and the cell of $A$ among the other three ($3$ choices), after which $B$ and $C$ follow in order: $12$ arrangements. All of them can be reached. Sliding the gap once round the ring, through cells $1, 2, 3$ and back to $4$, takes the arrangement $A, B, C, \text{gap}$ (in cells $1$ to $4$) to $\text{gap}, B, C, A$, then $B, \text{gap}, C, A$, then $B, C, \text{gap}, A$, then $B, C, A, \text{gap}$. So one circuit rotates the tiles by one place. Doing this $0$, $1$ or $2$ times and then moving the gap to any cell reaches all $3 \cdot 4 = 12$.
+
+  (b) **Answer:** the three arrangements $A, B, C$; $B, C, A$; $C, A, B$ in cells $1, 2, 3$. As permutations of the three tiles they are the identity and the two $3$-cycles, a subgroup of order $3$ of the group $S_3$ of all six permutations of the tiles. No arrangement that swaps two tiles and fixes the third is reachable.
+
+  (d) On a $2 \times 3$ board the middle cells have three neighbours, so the gap is no longer confined to a ring, and the cyclic-order property is lost. A search by computer finds $360$ reachable arrangements of the $720$, and $60$ of them with the gap back in its starting cell: half of the $5! = 120$ permutations of the five tiles. What a reader might find next is that the reachable permutations of the tiles are exactly the even ones; the invariant that replaces the cyclic order is a parity, which is the subject of the next lesson ([[grp.permutations.sign]]) and of the group $A_n$ ([[grp.permutations.alternating-group]]). The same holds for the $4 \times 4$ fifteen puzzle.
+source:
+  path: lessons/groups/permutations/04-generators-of-sn.md
+  first: 870
+  last: 894
+solves: x.grp.permutations.generators-of-sn.19
+techniques: []
+references:
+- grp.permutations.alternating-group
+- grp.permutations.sign
+- grp.permutations.transposition-and-n-cycle.proof-relabel-to-adjacent-or-find-blocks
+- grp.permutations.transposition-graph.proof-conjugate-along-a-path
+- tech.track-a-parity-invariant
+annotations:
+  technique_note:
+  - 'None from the registry: the solution finds a quantity that each move preserves and then shows that
+    everything allowed by it is reached.'
+  related_uses:
+  - An invariant preserved by every generator bounds a generated subgroup in [[grp.permutations.transposition-and-n-cycle.proof-relabel-to-adjacent-or-find-blocks]]
+    (the blocks) and in [[grp.permutations.transposition-graph.proof-conjugate-along-a-path]] (the components);
+    for a parity invariant, see [[tech.track-a-parity-invariant]].

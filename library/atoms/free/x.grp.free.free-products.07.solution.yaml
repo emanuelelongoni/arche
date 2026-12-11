@@ -1,0 +1,38 @@
+id: x.grp.free.free-products.07.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  (a) Elements of $G$ commuting with $g$ are in the centraliser, since $\iota_G$ is a homomorphism. Conversely let $w = [x_1, \dots, x_k]$ be a reduced sequence with $g \cdot w = w \cdot g$, and suppose $w \notin G$; so $k \ge 1$, and either $k \ge 2$ or $x_1$ is a letter of $H$. Compute both products by the rule: a letter of $G$ multiplied onto an end of $w$ is added there if that end is a letter of $H$, and merged into it (and deleted if the result is $e$) if that end is a letter of $G$.
+
+  *Case 1: $x_1$ is a letter of $H$.* Then $g \cdot w = [g, x_1, \dots, x_k]$ has length $k + 1$ and first letter $g$. If $x_k$ is a letter of $G$, then $w \cdot g$ has length at most $k$. If $x_k$ is a letter of $H$, then $w \cdot g = [x_1, \dots, x_k, g]$ has first letter $x_1$, a letter of $H$. Either way $g \cdot w \ne w \cdot g$.
+
+  *Case 2: $x_1$ is a letter of $G$*, so $k \ge 2$ and $x_2$ is a letter of $H$. Then $g \cdot w$ is $[g x_1, x_2, \dots, x_k]$ if $g x_1 \ne e$ and $[x_2, \dots, x_k]$ if $g x_1 = e$; its length is at most $k$. If $x_k$ is a letter of $H$, then $w \cdot g = [x_1, \dots, x_k, g]$ has length $k + 1$: not equal. If $x_k$ is a letter of $G$ (so $k \ge 3$), then $w \cdot g$ is $[x_1, \dots, x_{k-1}, x_k g]$ or $[x_1, \dots, x_{k-1}]$. Compare with $g \cdot w$. If both have length $k$, their first letters are $g x_1$ and $x_1$, which differ because $g \ne e$. If both have length $k - 1$, they are $[x_2, \dots, x_k]$ and $[x_1, \dots, x_{k-1}]$, whose first letters $x_2$ and $x_1$ belong to different factors. If the lengths differ, the sequences differ. So again $g \cdot w \ne w \cdot g$.
+
+  Both cases contradict $g \cdot w = w \cdot g$. So $w \in G$, and then $w \in C_G(g)$.
+
+  (b) By (a), an element commuting with every $g \in G$, $g \ne e$, lies in $G$ (one such $g$ exists) and commutes with all of $G$; so it lies in the centre $Z(G)$. Conversely every element of $Z(G)$ commutes with every element of $G$. The answer is $Z(G)$, more exactly $\iota_G(Z(G))$.
+source:
+  path: lessons/groups/free/11-free-products.md
+  first: 723
+  last: 744
+solves: x.grp.free.free-products.07
+techniques:
+- atom: tech.rewrite-to-a-normal-form
+  citation: '[[tech.rewrite-to-a-normal-form]]: the two products are compared through their reduced sequences,
+    by first letters and lengths.'
+references:
+- grp.free.centralisers-cyclic
+- grp.free.torsion-in-free-products
+- tech.rewrite-to-a-normal-form
+annotations:
+  technique_note:
+  - '[[tech.rewrite-to-a-normal-form]]: the two products are compared through their reduced sequences,
+    by first letters and lengths.'
+  related_uses:
+  - 'Statement 5 of [[grp.free.torsion-in-free-products]] is proved by the same comparison. In a free
+    group the centraliser of a non-identity element is infinite cyclic ([[grp.free.centralisers-cyclic]]);
+    here the centraliser can be any group with non-trivial centre: take it as $G$ and choose $g$ in $Z(G)\setminus
+    \lbrace e \rbrace$. Every $C_G(g)$ with $g\ne e$ has non-trivial centre, since it contains $g$ in
+    its centre. Part (b) shows again that the centre of $G \ast H$ is trivial when both factors are non-trivial:
+    a central element lies in $Z(G)$ and, by symmetry, in $Z(H)$, and $G \cap H = \lbrace e \rbrace$.'

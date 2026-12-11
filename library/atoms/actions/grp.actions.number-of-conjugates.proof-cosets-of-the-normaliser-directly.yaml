@@ -1,0 +1,35 @@
+id: grp.actions.number-of-conjugates.proof-cosets-of-the-normaliser-directly
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof B of the main formula: a bijection from the cosets of the normaliser, by hand.**
+
+  *Idea.* Two elements conjugate $H$ to the same subgroup exactly when one, followed by the inverse of the other, normalises $H$.
+
+  Let $N = N_G(H)$ and let $a, b \in G$. Conjugating both sides of $aHa^{-1} = bHb^{-1}$ by $b^{-1}$ gives $(b^{-1}a)H(b^{-1}a)^{-1} = H$, and conjugating that by $b$ gives back the first equation; here the second axiom of the action, part 2 of [[grp.actions.conjugation-on-subgroups]], is used in the form $x(yHy^{-1})x^{-1} = (xy)H(xy)^{-1}$. So
+
+  $$aHa^{-1} = bHb^{-1} \iff b^{-1}a \in N \iff aN = bN ,$$
+
+  the last step by the criterion for two left cosets to be equal ([[grp.cosets.coset]]). Define $\psi$ on the left cosets of $N$ by $\psi(aN) = aHa^{-1}$. Read from right to left, the chain says that $\psi$ does not depend on the element chosen to name the coset; read from left to right, it says that $\psi$ is injective. Every conjugate of $H$ is $aHa^{-1} = \psi(aN)$ for some $a$, so $\psi$ is surjective. The number of left cosets of $N$ is $[G : N]$ ([[grp.cosets.index]]), which proves the main formula; statements 1 to 3 follow from it as in Proof A. $\blacksquare$
+source:
+  path: lessons/groups/actions/07-subgroups-and-subsets.md
+  first: 241
+  last: 256
+cited_uses:
+- atom: grp.actions.conjugation-on-subgroups
+  citation: '[[grp.actions.conjugation-on-subgroups]], [[grp.cosets.coset]], [[grp.cosets.index]].'
+- atom: grp.cosets.coset
+  citation: '[[grp.actions.conjugation-on-subgroups]], [[grp.cosets.coset]], [[grp.cosets.index]].'
+- atom: grp.cosets.index
+  citation: '[[grp.actions.conjugation-on-subgroups]], [[grp.cosets.coset]], [[grp.cosets.index]].'
+legacy_target: grp.actions.number-of-conjugates
+references:
+- grp.actions.conjugation-on-subgroups
+- grp.cosets.coset
+- grp.cosets.index
+annotations:
+  uses_note:
+  - '[[grp.actions.conjugation-on-subgroups]], [[grp.cosets.coset]], [[grp.cosets.index]].'
+  packaging:
+  - 'Direct: an explicit bijection.'

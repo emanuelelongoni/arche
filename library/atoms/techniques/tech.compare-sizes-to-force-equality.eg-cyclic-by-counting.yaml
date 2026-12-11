@@ -1,0 +1,26 @@
+id: tech.compare-sizes-to-force-equality.eg-cyclic-by-counting
+kind: example
+cluster: techniques
+status: draft
+body: |-
+  **A finite group with few roots of the identity is cyclic.** *Serves* [[grp.foundations.cyclic-by-counting]].
+
+  Let $G$ be a group of order $n$ such that for every divisor $d$ of $n$ the equation $x^d = e$ has at most $d$ solutions in $G$. *Then $G$ is cyclic.*
+
+  For each divisor $d$ of $n$ let $\psi(d)$ be the number of elements of order $d$ in $G$, and $\phi(d)$ Euler's function.
+
+  *First use of the move, on sets.* Suppose $\psi(d) > 0$ and let $g$ have order $d$. The $d$ elements of $\langle g \rangle$ all satisfy $x^d = e$, and there are at most $d$ solutions, so the set of solutions is exactly $\langle g \rangle$. Every element of order $d$ is a solution, hence lies in $\langle g \rangle$, and a cyclic group of order $d$ has exactly $\phi(d)$ elements of order $d$ ([[grp.foundations.order-of-power]]). So $\psi(d)$ is $0$ or $\phi(d)$; in either case $\psi(d) \le \phi(d)$.
+
+  *Second use, on numbers.* Every element has order dividing $n$ ([[grp.cosets.order-of-element-divides]]), so $\sum_{d \mid n} \psi(d) = n$. And $\sum_{d \mid n} \phi(d) = n$ ([[grp.foundations.totient-sum]]). Termwise $\psi(d) \le \phi(d)$ and the sums agree, so $\psi(d) = \phi(d)$ for every $d$. In particular $\psi(n) = \phi(n) \ge 1$: some element has order $n$, and $G$ is cyclic.
+
+  No element of order $n$ was found. Its existence was forced by the totals, which is the move with numbers in place of sets. The criterion fails for infinite groups ([[grp.foundations.false-counting-criterion-infinite]]), where there are no totals to compare.
+source:
+  path: lessons/techniques/compare-sizes-to-force-equality.md
+  first: 164
+  last: 176
+references:
+- grp.cosets.order-of-element-divides
+- grp.foundations.cyclic-by-counting
+- grp.foundations.false-counting-criterion-infinite
+- grp.foundations.order-of-power
+- grp.foundations.totient-sum

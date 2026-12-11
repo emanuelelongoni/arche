@@ -1,0 +1,15 @@
+id: grp.order.eg-maximal-subgroups-of-z
+kind: example
+cluster: order
+status: draft
+body: |-
+  **Example (the maximal subgroups of $\mathbb{Z}$, and the greatest proper subgroup of $C_8$).** The subgroups of $\mathbb{Z}$ are the sets $n\mathbb{Z}$ with $n \in \mathbb{N}$, and $m\mathbb{Z} \subseteq n\mathbb{Z}$ exactly when $n \mid m$ ([[grp.foundations.subgroups-of-cyclic]]). So $n\mathbb{Z}$ is proper exactly when $n \ne 1$, and it is maximal among proper subgroups exactly when the only $d \in \mathbb{N}$ with $d \mid n$ are $1$ and $n$, and $n \ne 1$; that is, when $n$ is prime. ($0\mathbb{Z} = \lbrace 0 \rbrace$ is not maximal, since it lies strictly inside $2\mathbb{Z}$.) The maximal subgroups are the $p\mathbb{Z}$ for $p$ prime. There are infinitely many, any two are incomparable, and so there is no greatest proper subgroup. Every proper subgroup lies in a maximal one: $n\mathbb{Z} \subseteq p\mathbb{Z}$ for any prime $p$ dividing $n$ (for $n = 0$, any prime).
+
+  Against this, $C_8 = \langle b \rangle$ has a greatest proper subgroup, $\langle b^2 \rangle$, as in the pair: its proper subgroups form a chain, and by statement 3 of [[grp.order.maximal-and-greatest]] the maximal one is greatest. Exercise 11 finds every group with a greatest proper subgroup.
+source:
+  path: lessons/groups/order/04-poset.md
+  first: 393
+  last: 397
+references:
+- grp.foundations.subgroups-of-cyclic
+- grp.order.maximal-and-greatest

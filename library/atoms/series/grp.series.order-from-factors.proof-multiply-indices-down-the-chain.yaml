@@ -1,0 +1,34 @@
+id: grp.series.order-from-factors.proof-multiply-indices-down-the-chain
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof A of the order formula: multiply the indices down the chain.**
+
+  *Idea.* The index is multiplicative for one step, $K \le H \le G$; a chain is many steps.
+
+  *Statement 1,* by induction on $n$. For $n = 0$ the chain is $G_0 = G$ alone, $[G : G] = 1$ and the product is empty, so equal to $1$. Suppose the statement holds for chains with $n$ steps, and let $G = G_0 \ge \cdots \ge G_{n+1}$. Apply [[grp.cosets.index-multiplicative]] to $G_{n+1} \le G_n \le G$:
+
+  $$[G : G_{n+1}] = [G : G_n]\,[G_n : G_{n+1}] ,$$
+
+  and the left side is finite exactly when both factors on the right are. By the induction hypothesis, $[G : G_n]$ is finite exactly when $[G_i : G_{i+1}]$ is finite for every $i < n$, and then it equals the product of those indices. Putting the two together, $[G : G_{n+1}]$ is finite exactly when every $[G_i : G_{i+1}]$ with $i \le n$ is finite, and then it is their product.
+
+  *Statement 2.* The elements of $G_i / G_{i+1}$ are the left cosets of $G_{i+1}$ in $G_i$ ([[grp.cosets.quotient-group]]), so $|G_i / G_{i+1}| = [G_i : G_{i+1}]$. The left cosets of the trivial subgroup are the one-element sets, so $[G : 1] = |G|$. Statement 1 for the chain ending at $G_n = 1$ gives the rest. A trivial factor contributes $1$ to the product, so the product may be taken over the non-trivial factors only. $\blacksquare$
+source:
+  path: lessons/groups/series/02-series-and-refinements.md
+  first: 204
+  last: 219
+cited_uses:
+- atom: grp.cosets.index-multiplicative
+  citation: '[[grp.cosets.index-multiplicative]], [[grp.cosets.quotient-group]].'
+- atom: grp.cosets.quotient-group
+  citation: '[[grp.cosets.index-multiplicative]], [[grp.cosets.quotient-group]].'
+legacy_target: grp.series.order-from-factors
+references:
+- grp.cosets.index-multiplicative
+- grp.cosets.quotient-group
+annotations:
+  uses_note:
+  - '[[grp.cosets.index-multiplicative]], [[grp.cosets.quotient-group]].'
+  packaging:
+  - Induction on the number of steps $n$.

@@ -1,0 +1,45 @@
+id: x.grp.permutations.a5-simple.03.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answer.** (a) False. (b) True. (c) True. (d) False. (e) True.
+
+  (a) The subgroup $V_5 = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$ is abelian, so its subgroup $\lbrace e, (1\,2)(3\,4) \rbrace$ is normal in it; that is a normal subgroup of $V_5$ other than $\lbrace e \rbrace$ and $V_5$. So $V_5$ is not simple. Simplicity of a group says nothing about its subgroups.
+
+  (b) The kernel of $f$ is a normal subgroup of $A_5$ ([[grp.homs.kernel-normal]]), so it is $\lbrace e \rbrace$ or $A_5$ by [[grp.permutations.a5-simple]]. If it were $\lbrace e \rbrace$, $f$ would be injective ([[grp.homs.injective-iff-trivial-kernel]]). So the kernel is $A_5$, which says that $f(x) = e$ for every $x$.
+
+  (c) Let $N$ be normal in $A_4$ and contain the $3$-cycle $x$. Then $N$ contains the class of $x$ in $A_4$, which has four elements. It also contains $x^2 = x^{-1}$, which lies in the other class of $3$-cycles, since that class consists of the inverses of the first ([[grp.permutations.eg-class-splitting-a4]]); so $N$ contains that class too. With $e$ that makes at least $9$ elements, and $|N|$ divides $12$, so $|N| = 12$.
+
+  (d) The set $A_5 \times \lbrace e \rbrace$ is the kernel of the homomorphism $(x, y) \mapsto y$ from $A_5 \times A_5$ to $A_5$, so it is a normal subgroup; it has $60$ elements, and the group has $3600$. So $A_5 \times A_5$ is not simple.
+
+  (e) Every element of $A_5$ other than $e$ has order $2$, $3$ or $5$. An element of order $3$ or $5$ lies in the subgroup it generates. An element of order $2$ is a double transposition; if it fixes the point $i$, it lies in the subgroup $V_i$ of order $4$. This is part 5 of [[grp.permutations.a5-census]].
+source:
+  path: lessons/groups/permutations/10-a5-simple.md
+  first: 554
+  last: 583
+solves: x.grp.permutations.a5-simple.03
+techniques:
+- atom: tech.list-the-possible-kernels
+  citation: '[[tech.list-the-possible-kernels]] for (b). The other parts use none from the registry: (a)
+    and (d) are settled by witnesses, (c) by counting two classes, (e) by the census.'
+references:
+- grp.homs.homs-from-simple
+- grp.homs.injective-iff-trivial-kernel
+- grp.homs.kernel-normal
+- grp.permutations.a5-census
+- grp.permutations.a5-simple
+- grp.permutations.eg-class-splitting-a4
+- grp.permutations.normal-subgroup-containing-a-3-cycle
+- grp.products.direct-product
+- grp.series.composition-series
+- tech.list-the-possible-kernels
+annotations:
+  technique_note:
+  - '[[tech.list-the-possible-kernels]] for (b). The other parts use none from the registry: (a) and (d)
+    are settled by witnesses, (c) by counting two classes, (e) by the census.'
+  related_uses:
+  - Part (b) is one half of [[grp.homs.homs-from-simple]]. Part (c) is the lemma [[grp.permutations.normal-subgroup-containing-a-3-cycle]]
+    for $n = 4$, where its proof does not apply. Part (d) is an instance of the fact that each factor
+    of a direct product is a normal subgroup ([[grp.products.direct-product]]); a group built from simple
+    pieces is described by a composition series ([[grp.series.composition-series]]).

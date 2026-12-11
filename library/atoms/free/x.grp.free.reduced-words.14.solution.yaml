@@ -1,0 +1,32 @@
+id: x.grp.free.reduced-words.14.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  *Freely equivalent words have equal values.* Let elements $a_G, b_G$ of a group $G$ be assigned to $a$ and $b$, and let words take values as in [[grp.free.word]]. The value of an inverse pair $y\, y^{-1}$ is $y_G y_G^{-1} = e$, so inserting or deleting one in a word $p\, q$ multiplies $p_G$ and $q_G$ around an extra factor $e$ and does not change the value. Hence $u \sim v$ implies that $u$ and $v$ have the same value, in every group and for every assignment.
+
+  *(a) and (b).* Work in $S_3$, with permutations composed right to left, and assign $a \mapsto \alpha = (1\,2)$ and $b \mapsto \beta = (1\,2\,3)$. Then $\alpha^{-1} = \alpha$ and $\beta^{-1} = (1\,3\,2)$. The value of $a\, b\, a^{-1}$ is $\alpha \beta \alpha = (1\,3\,2)$: it sends $1 \mapsto 2 \mapsto 3 \mapsto 3$, $3 \mapsto 3 \mapsto 1 \mapsto 2$, $2 \mapsto 1 \mapsto 2 \mapsto 1$. This is not $\beta$, which settles (b). The value of $a\, b\, a^{-1} b^{-1}$ is $(1\,3\,2) \beta^{-1} = (1\,3\,2)(1\,3\,2) = (1\,2\,3) \ne e$, while $\epsilon$ has value $e$; this settles (a).
+
+  *(c).* Assign $a \mapsto 1$ in the group of integers under addition (and $b \mapsto 0$). Then $a^2$ has value $2$ and $a^{-2}$ has value $-2$.
+
+  *Abelian groups.* In an abelian group the value of $a\, b\, a^{-1} b^{-1}$ is $a_G b_G a_G^{-1} b_G^{-1} = a_G a_G^{-1} b_G b_G^{-1} = e$, whatever $a_G$ and $b_G$ are. So it has the same value as $\epsilon$, and the test cannot tell them apart. $\blacksquare$
+source:
+  path: lessons/groups/free/03-reduced-words.md
+  first: 831
+  last: 856
+solves: x.grp.free.reduced-words.14
+techniques:
+- atom: tech.detect-in-a-concrete-model
+  citation: '[[tech.detect-in-a-concrete-model]].'
+references:
+- grp.free.free-group-small-rank
+- grp.free.presentation
+- grp.free.von-dyck
+- grp.free.word
+- tech.detect-in-a-concrete-model
+annotations:
+  technique_note:
+  - '[[tech.detect-in-a-concrete-model]].'
+  related_uses:
+  - The same test separates elements of groups given by presentations in [[grp.free.von-dyck]] and [[grp.free.presentation]];
+    with the free group in hand it shows that $F(a, b)$ is not abelian, in [[grp.free.free-group-small-rank]].

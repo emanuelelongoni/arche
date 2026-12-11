@@ -1,0 +1,50 @@
+id: x.grp.cosets.normal-calculus.18.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** (a) All except $D_4$ and $A_4$. (b) For instance: *if every normal subgroup of $G$ other than $G$ is cyclic, then $G$ is a T-group.* Among the T-groups of (a) it covers $S_3$, $D_5$, $Q_8$, the dicyclic group, the cyclic groups, $C_2 \times C_2$ and $C_3 \times C_3$; it misses $D_6$, $C_2 \times C_4$, $C_2 \times C_2 \times C_2$ and $C_2 \times C_6$.
+
+  (a) Abelian groups and $Q_8$ are Dedekind groups, so T-groups. $D_4$ and $A_4$ are not (the pair). For the rest, list the normal subgroups:
+
+  - $S_3$ and $D_5$: $\lbrace e \rbrace$, the rotations, the whole group ([[x.grp.cosets.normal-subgroups.18]]).
+  - $D_6$: $\lbrace e \rbrace$, $\langle r^3 \rangle$, $\langle r^2 \rangle$, $\langle r \rangle$, $\langle r^2, s \rangle$, $\langle r^2, rs \rangle$, $D_6$ ([[x.grp.cosets.normal-calculus.03]]). The two non-cyclic proper ones are copies of $D_3 \cong S_3$ with rotation subgroup $\langle r^2 \rangle$; their normal subgroups are $\lbrace e \rbrace$, $\langle r^2 \rangle$ and themselves.
+  - The dicyclic group: $y^2$ is central (it commutes with $y$, and $y^2 x y^{-2} = x$), and the subgroups are $\lbrace e \rbrace$, $\langle y^2 \rangle$, $\langle x \rangle$, $\langle x y^2 \rangle$ (cyclic of order $6$), the three cyclic subgroups $\langle x^t y \rangle$ of order $4$, and the whole group. The normal ones are $\lbrace e \rbrace$, $\langle y^2 \rangle$, $\langle x \rangle$, $\langle x y^2 \rangle$ and the whole group; the three subgroups of order $4$ are conjugate to one another and not normal.
+
+  In each of these four groups, take $K \trianglelefteq N \trianglelefteq G$. If $N = G$, $K \trianglelefteq G$. If $N$ is cyclic, $K$ is normal in $G$ by [[grp.cosets.subgroup-of-normal-cyclic]]. The only remaining case is $N \cong S_3$ in $D_6$, whose normal subgroups $\lbrace e \rbrace$, $\langle r^2 \rangle$, $N$ are normal in $D_6$. So these are T-groups.
+
+  (b) Let $K \trianglelefteq N \trianglelefteq G$. If $N = G$, then $K \trianglelefteq G$. Otherwise $N$ is cyclic by hypothesis, and $K$ is a subgroup of the cyclic normal subgroup $N$, so $K \trianglelefteq G$ by [[grp.cosets.subgroup-of-normal-cyclic]]. $\blacksquare$
+
+  *What it covers and misses.* Every proper normal subgroup of $S_3$, $D_5$ and the dicyclic group is in the lists above, and each is cyclic. The proper subgroups of $Q_8$, all normal, are $\lbrace 1 \rbrace$, $\lbrace \pm 1 \rbrace$, $\langle i \rangle$, $\langle j \rangle$ and $\langle k \rangle$ ([[grp.cosets.dedekind-group]]), each cyclic. In a cyclic group every subgroup is cyclic ([[grp.foundations.subgroups-of-cyclic]]). In $C_2 \times C_2$ and in $C_3 \times C_3$ every proper subgroup has order $1$ or a prime, by Lagrange's theorem ([[grp.cosets.lagrange]]), so it is cyclic ([[grp.cosets.prime-order-cyclic]]). The condition fails in $D_6$, whose copies of $S_3$ are proper, normal and not cyclic; there the argument of (a) was needed. It fails in the abelian groups $C_2 \times C_4$, $C_2 \times C_2 \times C_2$ and $C_2 \times C_6$, each of which contains a copy of $C_2 \times C_2$ as a proper subgroup, normal because the group is abelian and not cyclic because each of its elements has order at most $2$; these groups are T-groups because every subgroup of an abelian group is normal. The script checks all of this.
+
+  *What else a reader might find.* Both failures, $D_4$ and $A_4$, have a normal four-group with a subgroup of order $2$ that the whole group moves. Testing more dihedral groups suggests that $D_n$ is a T-group exactly when $4 \nmid n$, which is Exercise 20. A reader might also look for T-groups whose proper normal subgroups are not all cyclic or Dedekind; $D_6 \cong S_3 \times C_2$ is the first, and $S_3 \times C_n$ gives more to test. Testing suggests that it is a T-group exactly when $3 \nmid n$ (the script checks $n \le 12$). For $3 \mid n$ there is a failure: write $c$ for a generator of $C_n$ and $c' = c^{n/3}$, of order $3$. The subgroup $N = A_3 \times C_n$ is abelian, and it is normal, since conjugating $(a, z)$ by $(g, w)$ gives $(g a g^{-1}, z)$ with $g a g^{-1} \in A_3$; so $K = \langle ((1\,2\,3), c') \rangle \trianglelefteq N$; but conjugating by $((1\,2), e)$ gives $((1\,3\,2), c')$, which would be $((1\,2\,3)^t, c'^t)$ only if $t \equiv 2$ and $t \equiv 1 \pmod 3$ at once.
+source:
+  path: lessons/groups/cosets/09-normal-calculus.md
+  first: 900
+  last: 930
+solves: x.grp.cosets.normal-calculus.18
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.tabulate-and-guess]], [[tech.search-the-small-groups-first]].'
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.tabulate-and-guess]], [[tech.search-the-small-groups-first]].'
+references:
+- grp.classification.order-up-to-15
+- grp.cosets.dedekind-group
+- grp.cosets.lagrange
+- grp.cosets.prime-order-cyclic
+- grp.cosets.subgroup-of-normal-cyclic
+- grp.foundations.subgroups-of-cyclic
+- grp.series.subnormal-subgroup
+- grp.zoo.dic3
+- tech.search-the-small-groups-first
+- tech.tabulate-and-guess
+- x.grp.cosets.normal-calculus.03
+- x.grp.cosets.normal-subgroups.18
+annotations:
+  technique_note:
+  - '[[tech.tabulate-and-guess]], [[tech.search-the-small-groups-first]].'
+  related_uses:
+  - The list of small groups is [[grp.classification.order-up-to-15]]; groups in which normality is transitive
+    are the setting of [[grp.series.subnormal-subgroup]], where every subnormal subgroup of a T-group
+    is normal; the dicyclic group is [[grp.zoo.dic3]].

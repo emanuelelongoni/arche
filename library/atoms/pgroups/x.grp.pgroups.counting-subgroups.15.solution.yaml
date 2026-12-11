@@ -1,0 +1,58 @@
+id: x.grp.pgroups.counting-subgroups.15.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  By induction on $n$, for all $k$ at once. If $k = n$ then $\nu_n(G) = 1$; this covers $n = 0$. Let $n \ge 1$, $0 \le k \le n - 1$, and suppose the statement for groups of order $p^{n-1}$. Let $P$ be the set of pairs $(N, M)$ with $N \trianglelefteq G$, $|N| = p^k$, $M$ maximal and $N \le M$.
+
+  *Counted by $N$.* Each such $N$ is not $G$, so it lies in a number of maximal subgroups that is $1$ modulo $p$ ([[grp.pgroups.maximal-subgroups-containing-a-subgroup]]). So $|P| \equiv \nu_k(G) \pmod p$.
+
+  *Counted by $M$.* Fix a maximal subgroup $M$; it is normal in $G$ and has order $p^{n-1}$ ([[grp.pgroups.maximal-subgroups]]). Let $\mathcal{T}_M$ be the set of subgroups of $M$ of order $p^k$ that are normal in $M$; by the induction hypothesis $|\mathcal{T}_M| = \nu_k(M) \equiv 1 \pmod p$. For $g \in G$ and $L \in \mathcal{T}_M$: $g L g^{-1} \le g M g^{-1} = M$, it has order $p^k$, and it is normal in $M$, because for $m \in M$,
+
+  $$m (g L g^{-1}) m^{-1} = g\, (g^{-1} m g)\, L\, (g^{-1} m g)^{-1} g^{-1} = g L g^{-1} ,$$
+
+  since $g^{-1} m g \in M$ normalises $L$. So $G$ acts on $\mathcal{T}_M$ by conjugation. Its fixed points are the members of $\mathcal{T}_M$ that are normal in $G$; and every subgroup of $M$ of order $p^k$ that is normal in $G$ is normal in $M$, so these are exactly the $N$ with $(N, M) \in P$. By the fixed-point congruence ([[grp.actions.fixed-point-congruence]]) their number is congruent to $|\mathcal{T}_M|$ modulo $p$, hence to $1$. Summing over the maximal subgroups, whose number is $1$ modulo $p$ ([[grp.pgroups.maximal-subgroup-count]]), $|P| \equiv 1 \pmod p$.
+
+  So $\nu_k(G) \equiv 1 \pmod p$. $\blacksquare$
+
+  This proof uses the induction hypothesis on normal subgroups of $M$, not on normal subgroups of $G$ inside $M$, and conjugation by $G$ bridges the two. It is Proof A with the conjugation step of Proof B inserted in the count by $M$.
+source:
+  path: lessons/groups/pgroups/08-counting-subgroups.md
+  first: 697
+  last: 722
+solves: x.grp.pgroups.counting-subgroups.15
+techniques:
+- atom: tech.act-by-conjugation-on-subgroups
+  citation: '[[tech.count-two-ways]], [[tech.act-by-conjugation-on-subgroups]], [[tech.count-fixed-points-mod-p]],
+    [[tech.interpret-the-fixed-points]], [[tech.induct-on-the-order]].'
+- atom: tech.count-fixed-points-mod-p
+  citation: '[[tech.count-two-ways]], [[tech.act-by-conjugation-on-subgroups]], [[tech.count-fixed-points-mod-p]],
+    [[tech.interpret-the-fixed-points]], [[tech.induct-on-the-order]].'
+- atom: tech.count-two-ways
+  citation: '[[tech.count-two-ways]], [[tech.act-by-conjugation-on-subgroups]], [[tech.count-fixed-points-mod-p]],
+    [[tech.interpret-the-fixed-points]], [[tech.induct-on-the-order]].'
+- atom: tech.induct-on-the-order
+  citation: '[[tech.count-two-ways]], [[tech.act-by-conjugation-on-subgroups]], [[tech.count-fixed-points-mod-p]],
+    [[tech.interpret-the-fixed-points]], [[tech.induct-on-the-order]].'
+- atom: tech.interpret-the-fixed-points
+  citation: '[[tech.count-two-ways]], [[tech.act-by-conjugation-on-subgroups]], [[tech.count-fixed-points-mod-p]],
+    [[tech.interpret-the-fixed-points]], [[tech.induct-on-the-order]].'
+references:
+- grp.actions.fixed-point-congruence
+- grp.pgroups.counting-normal-subgroups.proof-pairs-with-central-subgroups-of-order-p
+- grp.pgroups.maximal-subgroup-count
+- grp.pgroups.maximal-subgroups
+- grp.pgroups.maximal-subgroups-containing-a-subgroup
+- tech.act-by-conjugation-on-subgroups
+- tech.count-fixed-points-mod-p
+- tech.count-two-ways
+- tech.induct-on-the-order
+- tech.interpret-the-fixed-points
+- x.grp.pgroups.counting-subgroups.14
+annotations:
+  technique_note:
+  - '[[tech.count-two-ways]], [[tech.act-by-conjugation-on-subgroups]], [[tech.count-fixed-points-mod-p]],
+    [[tech.interpret-the-fixed-points]], [[tech.induct-on-the-order]].'
+  related_uses:
+  - The first proof is [[grp.pgroups.counting-normal-subgroups.proof-pairs-with-central-subgroups-of-order-p]];
+    letting $G$ act on the normal subgroups of a normal subgroup is also the move of [[x.grp.pgroups.counting-subgroups.14]].

@@ -1,0 +1,24 @@
+id: x.grp.zoo.symmetric-group-s3.08
+kind: problem
+cluster: zoo
+status: draft
+body: |-
+  The lines below, put in the right order, prove that every automorphism of $S_3$ is inner. Two of the lines do not belong. Give the order of the lines that belong, and name the two that do not.
+
+  - A. Let $\alpha$ be an automorphism of $S_3$, and put $a = (1\,2\,3)$ and $b = (1\,2)$.
+  - B. Every element of $S_3$ is $a^i b^j$, so $\alpha(a^i b^j) = \alpha(a)^i \alpha(b)^j$, and $\alpha$ is determined by the pair $(\alpha(a), \alpha(b))$.
+  - C. In that pair, $\alpha(a)$ has order $3$ and $\alpha(b)$ has order $2$, because an automorphism keeps the order of each element; so there are $2$ choices for the first entry and $3$ for the second.
+  - D. So $S_3$ has at most $6$ automorphisms.
+  - E. On the other hand, $g \mapsto (x \mapsto g x g^{-1})$ is a homomorphism from $S_3$ to $\mathrm{Aut}(S_3)$ with kernel $Z(S_3)$, which is trivial, so $S_3$ has $6$ distinct inner automorphisms.
+  - F. Combining the last two lines, the inner automorphisms are all the automorphisms.
+  - G. Since $S_3$ is not abelian, every automorphism fixes $a$.
+  - H. Because $|S_3| = 3!$, Cayley's theorem shows $\mathrm{Aut}(S_3) \cong S_3$.
+source:
+  path: lessons/groups/zoo/03-symmetric-group-s3.md
+  first: 641
+  last: 667
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

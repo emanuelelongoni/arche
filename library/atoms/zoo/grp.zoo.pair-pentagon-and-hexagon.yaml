@@ -1,0 +1,48 @@
+id: grp.zoo.pair-pentagon-and-hexagon
+kind: comparison
+cluster: zoo
+status: draft
+body: |-
+  **The regular pentagon and the regular hexagon.**
+
+  In both cases label the vertices $0, 1, \dots, n-1$ clockwise, starting from a vertex at the top, and read the labels modulo $n$, so that the neighbours of vertex $x$ are $x + 1$ and $x - 1$. Each symmetry of the polygon is recorded by what it does to the labels. (The order theorem below shows that the lists that follow are complete.)
+
+  *Case 1: the pentagon, $n = 5$.* There are five rotations about the centre, through $0, 72, 144, 216$ and $288$ degrees clockwise; the rotation through $72k$ degrees is $x \mapsto x + k$. There are five reflections. The axis of each passes through one vertex and the midpoint of the opposite edge.
+
+  | Axis through vertex | Permutation of the labels | Formula |
+  |---|---|---|
+  | $0$ | $(1\,4)(2\,3)$ | $x \mapsto -x$ |
+  | $1$ | $(0\,2)(3\,4)$ | $x \mapsto 2 - x$ |
+  | $2$ | $(1\,3)(0\,4)$ | $x \mapsto 4 - x$ |
+  | $3$ | $(2\,4)(0\,1)$ | $x \mapsto 1 - x$ |
+  | $4$ | $(0\,3)(1\,2)$ | $x \mapsto 3 - x$ |
+
+  *Case 2: the hexagon, $n = 6$.* There are six rotations, $x \mapsto x + k$ for $k = 0, \dots, 5$, through multiples of $60$ degrees. There are six reflections, of two kinds: three have an axis through two opposite vertices, and three have an axis through the midpoints of two opposite edges.
+
+  | Axis through | Permutation of the labels | Formula |
+  |---|---|---|
+  | vertices $0$ and $3$ | $(1\,5)(2\,4)$ | $x \mapsto -x$ |
+  | vertices $1$ and $4$ | $(0\,2)(3\,5)$ | $x \mapsto 2 - x$ |
+  | vertices $2$ and $5$ | $(0\,4)(1\,3)$ | $x \mapsto 4 - x$ |
+  | midpoints of edges $01$ and $34$ | $(0\,1)(2\,5)(3\,4)$ | $x \mapsto 1 - x$ |
+  | midpoints of edges $12$ and $45$ | $(0\,3)(1\,2)(4\,5)$ | $x \mapsto 3 - x$ |
+  | midpoints of edges $23$ and $50$ | $(0\,5)(1\,4)(2\,3)$ | $x \mapsto 5 - x$ |
+
+  **Prompt.** How many symmetries does each polygon have, and how is that number related to $n$? What single shape do all the formulas have? Compose two reflections $x \mapsto c - x$ and $x \mapsto c' - x$: what kind of symmetry results? Reflect, rotate one step, reflect again in the same axis: what results? What differs between the two cases?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  The pentagon has $10 = 2 \cdot 5$ symmetries and the hexagon $12 = 2 \cdot 6$: in each case $n$ rotations and $n$ reflections. Every one is a map of the labels of the shape $x \mapsto x + b$ (a rotation) or $x \mapsto -x + b$ (a reflection), with $b$ taken modulo $n$. There are $n$ choices of $b$ and two choices of sign, which is where $2n$ comes from.
+
+  Applying $x \mapsto c' - x$ and then $x \mapsto c - x$ gives $x \mapsto c - (c' - x) = x + (c - c')$: a rotation, through $c - c'$ steps, that is through $2\pi(c - c')/n$. That angle is twice the angle between the axes. The reflection $x \mapsto c - x$ sends vertex $x$ to vertex $c - x$, and every point it fixes is equidistant from a point and its image. Take a vertex $x$ with $c - x \ne x$; the axis is then the perpendicular bisector of the chord from vertex $x$ to vertex $c - x$, a line through the centre and through the point of the circle at clockwise angle $\pi c/n$ from the top, the average of the angles $2\pi x/n$ and $2\pi(c - x)/n$ of the two vertices. Two such axes therefore meet at the angle $\pi(c - c')/n$. Part 5 of [[grp.zoo.dn-normal-form]] proves the position of the axes from the matrices. Applying $x \mapsto c - x$, then $x \mapsto x + 1$, then $x \mapsto c - x$ gives $x \mapsto c - ((c - x) + 1) = x - 1$: the rotation one step the other way. A reflection turns a rotation into its inverse.
+
+  The difference: a reflection $x \mapsto c - x$ fixes the vertex $x$ exactly when $2x = c$ modulo $n$. Modulo $5$ this has one solution for every $c$, so every axis passes through exactly one vertex. Modulo $6$ it has two solutions when $c$ is even and none when $c$ is odd, so the reflections fall into two kinds.
+
+  </details>
+source:
+  path: lessons/groups/zoo/04-dihedral-groups.md
+  first: 103
+  last: 141
+references:
+- grp.zoo.dn-normal-form

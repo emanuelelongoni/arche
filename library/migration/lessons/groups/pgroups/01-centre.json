@@ -1,0 +1,221 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.pgroups.centre",
+    "title": "The centre of a p-group is not trivial",
+    "cluster": "grp.pgroups",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.cosets.lagrange",
+        "reason": "Both proofs of the criterion for a finite p-group get \"every element has p-power order\" from |G| = p^n through Lagrange's theorem, and every proof here uses that subgroups and centralisers of a group of order p^n have p-power order."
+      },
+      {
+        "id": "grp.actions.cauchy",
+        "reason": "Proof A of the criterion gets an element of order q from a prime q dividing |G|. Exercises 6 and 15 also use it."
+      },
+      {
+        "id": "grp.actions.orbit-stabiliser",
+        "reason": "The size of the conjugacy class of x is [G : C_G(x)], the index of the stabiliser of x under conjugation; every proof about class sizes starts from this."
+      },
+      {
+        "id": "grp.actions.class-equation",
+        "reason": "Proof A of the centre theorem, Proof B of the criterion and the proof of the class-number theorem write |G| as |Z(G)| plus the sizes of the non-central classes."
+      },
+      {
+        "id": "grp.actions.fixed-point-congruence",
+        "reason": "Proof B of the centre theorem applies it to conjugation; Exercises 7, 8, 9, 11 and 15(b) use it."
+      },
+      {
+        "id": "grp.cosets.centre",
+        "reason": "Every statement here is about Z(G); the proofs use that it is a subgroup, and Proof A of the index theorem and Exercises 6 and 14 that it is normal."
+      },
+      {
+        "id": "grp.cosets.centraliser",
+        "reason": "The bound on class sizes and Proof B of the index theorem use that C_G(x) is a subgroup containing Z(G) and x."
+      },
+      {
+        "id": "grp.cosets.quotient-by-centre-cyclic",
+        "reason": "Proof A of the index theorem and Exercise 14 use that G/Z(G) cyclic forces G abelian."
+      },
+      {
+        "id": "grp.homs.first-isomorphism",
+        "reason": "Proof B of the criterion counts the image of a homomorphism from a product of cyclic groups onto an abelian group."
+      },
+      {
+        "id": "grp.cosets.normal-subgroup",
+        "reason": "Proof A of the index theorem and Exercise 14 form G/Z(G), which needs Z(G) normal; Exercise 5 and Exercise 9(c) start from a normal subgroup."
+      },
+      {
+        "id": "grp.cosets.quotient-group",
+        "reason": "Proof A of the index theorem and Exercise 14 work in G/Z(G); Exercise 5 and the false statement about G/Z(G) work in quotient groups, and Exercise 8 in the quotient V/L of an abelian group."
+      },
+      {
+        "id": "grp.homs.simple-group",
+        "reason": "Exercise 6 uses the definition of a simple group."
+      },
+      {
+        "id": "grp.products.semidirect-product",
+        "reason": "Exercise 13 and the false statement on infinite p-groups build their groups as semidirect products."
+      },
+      {
+        "id": "grp.actions.stabilisers-conjugate",
+        "reason": "Exercise 16(b) uses that the stabilisers of points in one orbit are conjugate, hence equal in an abelian group."
+      }
+    ],
+    "techniques": [
+      "tech.class-equation",
+      "tech.act-by-conjugation-on-elements",
+      "tech.count-fixed-points-mod-p",
+      "tech.rule-out-cyclic-central-quotient",
+      "tech.take-a-minimal-counterexample",
+      "tech.test-against-infinite-groups",
+      "tech.search-the-small-groups-first",
+      "tech.assemble-from-normal-subgroup-and-quotient",
+      "tech.act-on-normal-subgroup-by-automorphisms",
+      "tech.stabilise-a-flag",
+      "tech.build-a-semidirect-product",
+      "tech.expand-one-plus-nilpotent-binomially",
+      "tech.compare-the-order-with-n-factorial",
+      "tech.build-a-set-to-act-on",
+      "tech.orbit-sizes-divide-the-order",
+      "tech.count-two-ways",
+      "tech.tabulate-and-guess"
+    ],
+    "connections": [
+      {
+        "from": "grp.pgroups.centre-nontrivial",
+        "rel": "uses",
+        "to": "grp.actions.class-equation",
+        "reason": "Proof A reduces the class equation modulo p, using that every non-central class has size a positive power of p."
+      },
+      {
+        "from": "grp.pgroups.centre-nontrivial",
+        "rel": "specialises",
+        "to": "grp.actions.fixed-point-congruence",
+        "reason": "Proof B is the congruence for the action of G on itself by conjugation, whose fixed points are the elements of Z(G)."
+      },
+      {
+        "from": "grp.pgroups.normal-meets-centre",
+        "rel": "generalises",
+        "to": "grp.pgroups.centre-nontrivial",
+        "reason": "Taking N = G in \"a non-trivial normal subgroup N of a finite p-group G meets Z(G) non-trivially\" gives Z(G) non-trivial; Exercise 9(c) proves the general statement by the same congruence."
+      },
+      {
+        "from": "grp.pgroups.class-sizes-powers-of-p",
+        "rel": "illuminates",
+        "to": "grp.pgroups.order-p-squared",
+        "reason": "For n = 2 the bound p <= |class| <= p^(n-2) leaves no room for a non-central class, so a group of order p^2 is abelian; the remark after the proof of the class-size theorem says so."
+      },
+      {
+        "from": "grp.pgroups.centre-index-at-least-p-squared",
+        "rel": "uses",
+        "to": "grp.cosets.quotient-by-centre-cyclic",
+        "reason": "Proof A rules out index p because a group of prime order is cyclic."
+      },
+      {
+        "from": "grp.pgroups.p-group-iff-prime-power-order",
+        "rel": "uses",
+        "to": "grp.actions.cauchy",
+        "reason": "Proof A of the harder direction is Cauchy's theorem applied to a prime q other than p dividing |G|."
+      },
+      {
+        "from": "grp.nilpotent.p-groups-nilpotent",
+        "rel": "uses",
+        "to": "grp.pgroups.centre-nontrivial",
+        "reason": "The upper central series of a finite p-group climbs to G because each quotient G/Z_i(G) is again a p-group and, when not trivial, has non-trivial centre."
+      },
+      {
+        "from": "grp.pgroups.centre-nontrivial",
+        "rel": "contrasts-with",
+        "to": "grp.pgroups.false-infinite-p-group-has-centre",
+        "reason": "The element-wise definition of a p-group makes sense for infinite groups, but the theorem needs finiteness; the restricted wreath product is an infinite p-group of exponent p^2 with trivial centre."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/centre.py"
+      ],
+      "attack": {
+        "date": "2026-12-05",
+        "objections": 14,
+        "open": 0,
+        "note": "two rounds: round 1 read the whole lesson; round 2 the 11 units round 1 changed or found an error or gap in, the Techniques entries, the front matter and the Check record"
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 73,
+      "last": 79,
+      "text": "# The centre of a p-group is not trivial\n\nThroughout, $p$ is a prime, $G$ is a group with identity $e$, and $Z(G) = \\lbrace z \\in G : zg = gz \\text{ for all } g \\in G \\rbrace$ is its centre ([[grp.cosets.centre]]). For $x \\in G$, $C_G(x)$ is the centraliser of $x$, the subgroup of elements commuting with $x$ ([[grp.cosets.centraliser]]), and the conjugacy class of $x$ is $\\lbrace g x g^{-1} : g \\in G \\rbrace$. When $G$ acts on itself by conjugation, $g \\cdot x = g x g^{-1}$, the orbit of $x$ is its class and the stabiliser of $x$ is $C_G(x)$, so for a finite group the class of $x$ has $[G : C_G(x)]$ elements ([[grp.actions.orbit-stabiliser]]). The *class equation* of a finite group is the list of the sizes of its classes, written as a sum equal to $|G|$ ([[grp.actions.class-equation]]).\n\n## Two cases first"
+    },
+    {
+      "first": 106,
+      "last": 107,
+      "text": "## Statements"
+    },
+    {
+      "first": 150,
+      "last": 151,
+      "text": "## Proofs"
+    },
+    {
+      "first": 276,
+      "last": 277,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 363,
+      "last": 364,
+      "text": "## Exercises"
+    },
+    {
+      "first": 760,
+      "last": 827,
+      "text": "## Techniques in this lesson\n\n**[[tech.class-equation]]: write $|G|$ as $|Z(G)|$ plus the non-central class sizes, and use what is known about those sizes.** It is proposed in this cluster's `proposals.yaml`, since the registry has no entry for it. Used here in Proof A of the centre theorem (reduction modulo $p$), in Proof B of the criterion (a prime $q$ dividing every non-central class size), in the theorem on the number of classes (reduction modulo $p - 1$, and a bound), and in Exercises 2, 10, 14 and 17. Where else: [[grp.pgroups.normal-meets-centre]], where the equation is restricted to a normal subgroup; [[grp.actions.cauchy]], one of whose standard proofs runs along the same lines as Proof B of the criterion.\n\n**[[tech.act-by-conjugation-on-elements]]: let the group act on itself by conjugation.** The orbits are the classes, the stabilisers are the centralisers, the fixed points are the central elements. Used here in both proofs of the centre theorem and in Exercise 11. Where else: [[grp.actions.class-equation]]; [[grp.pgroups.centraliser-sandwich]].\n\n**[[tech.count-fixed-points-mod-p]]: a finite $p$-group acting on a finite set has as many fixed points as points, modulo $p$.** Used here in Proof B of the centre theorem and in Exercises 7, 8, 9, 11 and 15. Where else: [[grp.sylow.counting]]; [[grp.pgroups.normalisers-grow]]; [[grp.pgroups.counting-subgroups]].\n\n**[[tech.rule-out-cyclic-central-quotient]]: a central quotient that is cyclic forces commutativity.** Used here in Proof A of the index theorem and in Exercise 14. Where else: [[grp.pgroups.order-p-squared]]; [[grp.pgroups.non-abelian-order-p-cubed-shape]].\n\n**[[tech.take-a-minimal-counterexample]].** Used in Proof B of the criterion: every proper subgroup of a smallest counterexample satisfies the conclusion. Where else: [[grp.solvable.hall-existence]].\n\n**[[tech.test-against-infinite-groups]].** Used in the false statement on infinite $p$-groups, where the element-wise definition survives and the theorem does not. Where else: [[grp.zoo.q-and-q-mod-z]].\n\n**[[tech.search-the-small-groups-first]].** Used in Exercise 3, where $V_4$, $C_3$ and $C_3 \\times D_4$ settle (a) and (b). Where else: [[grp.zoo.counterexamples]].\n\n**[[tech.assemble-from-normal-subgroup-and-quotient]].** Used in Exercise 5: being a $p$-group passes from $N$ and $G/N$ to $G$. Where else: [[grp.solvable.closure-properties]].\n\n**[[tech.act-on-normal-subgroup-by-automorphisms]].** Used in Exercise 9(c), where $G$ acts on a normal subgroup $N$ by conjugation. Where else: [[grp.pgroups.normal-of-order-p-central]].\n\n**[[tech.stabilise-a-flag]].** Used in Exercise 8(b): the basis built there is a chain of subspaces fixed by $P$, with $P$ acting as the identity on each quotient. Where else: [[grp.sylow.sylow-of-gl]].\n\n**[[tech.build-a-semidirect-product]].** Used in Exercise 13 to build a group of order $p^4$ with centre of order $p$ for odd $p$, and in the false statement on infinite $p$-groups. Where else: [[grp.pgroups.order-p-cubed]].\n\n**[[tech.expand-one-plus-nilpotent-binomially]].** Used in Exercise 13: $J = I + N$ with $N^3 = 0$ has $J^p = I + pN + \\binom{p}{2} N^2$, which is $I$ for odd $p$ and not for $p = 2$. Where else: [[grp.sylow.sylow-of-gl]]; [[grp.homs.aut-of-cyclic]].\n\n**[[tech.compare-the-order-with-n-factorial]].** Used in the second proof of Exercise 16(b): a faithful action on $m$ points embeds the group in $S_m$, so $p^2$ must divide $m!$. Where else: [[grp.actions.n-factorial]]; [[grp.sylow.no-simple-below-60]].\n\n**[[tech.build-a-set-to-act-on]].** Used in Exercise 15(b): the $p$-tuples with product $e$. Where else: [[grp.actions.cauchy]].\n\n**[[tech.orbit-sizes-divide-the-order]].** Used in Exercise 16: orbit sizes of a $p$-group are $1$ or multiples of $p$. Where else: [[grp.actions.fixed-point-congruence]].\n\n**[[tech.count-two-ways]] and [[tech.tabulate-and-guess]].** Used in Exercise 17: the commuting pairs are counted by first entry and by classes, and a table of small cases suggests the bound. Where else: [[grp.actions.orbit-counting]].\n\nExercises 1, 4, 6 and 12 use none of these techniques; each says so in its solution, with what it uses in their place.\n\n## Connections\n\n- **What the lesson uses.** The class equation ([[grp.actions.class-equation]]) and, in its second packaging, the fixed-point congruence ([[grp.actions.fixed-point-congruence]]); both rest on [[grp.actions.orbit-stabiliser]] and Lagrange's theorem. The criterion for finite $p$-groups uses Cauchy's theorem ([[grp.actions.cauchy]]) in Proof A, and in Proof B the first isomorphism theorem and the class equation instead. Proof A of the index theorem uses [[grp.cosets.quotient-by-centre-cyclic]].\n- **What uses it.** Nearly everything in this cluster. The remark after the class-size theorem already gives [[grp.pgroups.order-p-squared]]. [[grp.pgroups.normal-meets-centre]] generalises the centre theorem from $G$ to any non-trivial normal subgroup (Exercise 9(c) proves it here). The induction through a central subgroup of order $p$ in [[grp.pgroups.subgroups-of-every-order]] starts from it, and so does the proof that finite $p$-groups are nilpotent ([[grp.nilpotent.p-groups-nilpotent]]): the quotient $G/Z(G)$ is again a $p$-group, so it has a non-trivial centre, and the upper central series rises to $G$.\n- **What it specialises.** Proof B shows the centre theorem is the fixed-point congruence for one action. Exercise 9 is the version for any action by automorphisms on a $p$-group.\n- **What it is easily confused with.** That $p$ divides $|Z(G)|$ does not say $|Z(G)| = p$ ([[grp.pgroups.false-centre-of-order-p]]), and it does not say $G/Z(G)$ is centreless ([[grp.pgroups.false-central-quotient-centreless]]). The theorem needs one prime for all classes ([[grp.pgroups.false-prime-power-class-sizes]]) and a finite group ([[grp.pgroups.false-infinite-p-group-has-centre]]).\n- **Outside group theory.** The linear version, Exercise 8, says that a finite $p$-group of matrices over $\\mathbb{F}_p$ can be put in unitriangular form; this is the start of the theory of representations in characteristic $p$. No other connection outside group theory was looked for.\n\n## Check record\n\n**Attack, round 1 (2026-12-04).** A second agent re-derived every unit of the lesson, with its own computer checks of the groups, centres, class equations and constructions, and found no false theorem, proof or answer. Every unit is marked `attacked`. It raised 11 objections; all are fixed, none is open or disputed.\n\n1. `x.grp.pgroups.centre.02`, error: the \"Where else\" called the divisibility test the only general test for groups that are not $p$-groups; $|Z(G)|$ divides $|G|$ and each class size divides $|G|/|Z(G)|$ as well, and $6 = 1 + 1 + 2 + 2$ and $6 = 1 + 1 + 1 + 3$ pass the first and fail the second. Fixed: the general tests are now listed (with the index of the centre never prime), and the claim that a list can pass them and not occur has a witness, $12 = 1 + 1 + 2 + 2 + 2 + 2 + 2$; the script asserts both order-6 lists fail, that the order-12 list passes, and that none of the five groups of order $12$ has it.\n2. `grp.pgroups.p-group-iff-prime-power-order`, unclear: the remark said the harder direction needs an element whose order is not a power of $p$, which Proof B does not produce. Fixed: the remark now names both routes, an element of order $q$ (Proof A) or counting (Proof B).\n3. `x.grp.pgroups.centre.01`, gap: in (b) the classes of reflections were found only by conjugating with powers of $r$, and the Techniques line claimed a centraliser check in (b). Fixed: all four conjugation rules (by $r$ and by $s$, on rotations and on reflections) are given, with why closure under the generators suffices; the Techniques line now says the centraliser check is in (a); the script asserts the four rules.\n4. `grp.pgroups.pair-dihedral-and-heisenberg`, nit: Case 1 used two of the four conjugation rules to claim whole classes, and Case 2 derived the count $27$ from the multiplication rule. Fixed: Case 1 gives all four rules and the generator argument; Case 2 counts the free entries; the script asserts the rules and the multiplication on all of $H_3$.\n5. `grp.pgroups.p-group-iff-prime-power-order.proof-minimal-counterexample` (comparison), nit: the generalised Proof A uses Cauchy's theorem for one prime, not for each prime outside $\\pi$. Fixed.\n6. Techniques section, `tech.class-equation`, unclear: Proof B of the criterion is not a proof of Cauchy's theorem. Fixed: it now says a standard proof of Cauchy's theorem runs along the same lines.\n7. `grp.pgroups.centre-nontrivial.proof-fixed-points-of-conjugation` (Idea) and the Techniques entry `tech.count-fixed-points-mod-p`, nit: finiteness dropped from the congruence. Fixed in both places.\n8. `x.grp.pgroups.centre.08` (\"Where else\"), nit: the Sylow property follows from the order count, not from (b). Fixed.\n9. `x.grp.pgroups.centre.13`, `.16`, `.14` (technique tags), nit: Exercise 13 makes the move `tech.expand-one-plus-nilpotent-binomially` and Exercise 16 the move `tech.compare-the-order-with-n-factorial` without tagging them; Exercise 14 was tagged `tech.rule-out-cyclic-central-quotient` but only cited the index theorem. Fixed: the two tags are added, to the front matter and to the Techniques section with other places; Exercise 14 now makes the move itself ($|Z(G)| = p^2$ would make $G/Z(G)$ cyclic of order $p$).\n10. Front matter `assumes` and *Uses.* lines, nit: several omissions and misattributions. Fixed: Proof B of the centre theorem now uses the criterion; the class-number proof uses the class equation; `grp.cosets.normal-subgroup`, `grp.products.semidirect-product` and `grp.actions.stabilisers-conjugate` are added to `assumes`; the reasons for the fixed-point congruence (now with Exercise 15(b)), for the centre (Proof A of the index theorem needs it normal) and for quotient groups (Proof A of the index theorem and Exercise 8, not Exercise 4) are corrected.\n11. Front matter against Check record, nit: `attack` recorded a finished attack with no objections while the record said none had been made. Fixed by this round: `attack` now records 11 objections, 0 open.\n\n**Attack, round 2 (2026-12-05).** A second agent, given only the text, examined the eleven units that round 1 changed or found an error or gap in ([[grp.pgroups.pair-dihedral-and-heisenberg]], [[grp.pgroups.p-group-iff-prime-power-order]], [[grp.pgroups.p-group-iff-prime-power-order.proof-minimal-counterexample]], [[grp.pgroups.centre-nontrivial.proof-fixed-points-of-conjugation]], [[grp.pgroups.class-number-congruence.proof-reduce-class-sizes-mod-p-minus-1]], `x.grp.pgroups.centre.01`, `.02`, `.08`, `.13`, `.14` and `.16`), the changed entries of the Techniques section, the front matter (`assumes`, `techniques`, `checks.attack`) and this record. It found no error and no gap, and every round-1 fix answers its objection. Its own scripts confirmed the rules, classes and centre of $D_4$; for $H_p$ with $p = 3, 5$ the product, inverse, conjugation, class equation and $p^2 + p - 1$ classes; Exercise 1 ($Q_8$ and $D_8$); the class equation of $C_2 \\times D_4$; Exercise 2 (the lists and the class equations of $C_{12}$, $C_2 \\times C_6$, $A_4$, $D_6$ and the dicyclic group of order $12$); the $p$-part of $|GL_d(\\mathbb{F}_p)|$ in Exercise 8 for $p = 2, 3, 5$ and $d \\le 6$; Exercise 13 for $p = 2, 3, 5$; Exercise 14 on both non-abelian groups of order $27$ and of order $125$; and Exercise 16 (the least faithful degrees by search, and the count of the power of $p$ in $m!$). It re-derived the other proofs in scope by hand. It raised three objections, one unclear point and two nits; all are fixed, none is open and no unit is disputed. The units changed in this round are [[grp.pgroups.p-group-iff-prime-power-order.proof-minimal-counterexample]] (the paragraph comparing the two proofs), `x.grp.pgroups.centre.14` and `x.grp.pgroups.centre.16`, with the front matter.\n\n1. [[grp.pgroups.p-group-iff-prime-power-order.proof-minimal-counterexample]] (the paragraph comparing the two proofs), unclear: it still said that Proof B \"proves the case of Cauchy's theorem that it needs\", but Proof B produces no element of order $q$; it proves only the consequence that Proof A draws from Cauchy's theorem, and the sentence sat badly with the round-1 fix to the Techniques entry on [[tech.class-equation]]. Fixed: the paragraph now says that Proof B runs along the same lines as a standard proof of Cauchy's theorem, that as written it proves only that some element has order that is not a power of $p$, and that its generalisation to a set of primes $\\pi$, taken as all primes other than $q$, gives an element of order $qm$, whose $m$-th power has order $q$: that is Cauchy's theorem, proved without it. The generalisation was checked by re-running both steps of Proof B with \"$p$-power\" replaced by \"$\\pi$-number\" ($\\pi$ may be infinite): Step 1 needs only that a divisor of a $\\pi$-number is one, and Step 2 only a prime outside $\\pi$ dividing $|G|$; neither uses Cauchy's theorem.\n2. `x.grp.pgroups.centre.14` and front matter `assumes`, nit: the solution now forms $G/Z(G)$ and cites [[grp.cosets.quotient-by-centre-cyclic]], but the reasons for that unit, for [[grp.cosets.quotient-group]] and for [[grp.cosets.normal-subgroup]] did not mention Exercise 14. Fixed: the three reasons, and the reason for [[grp.cosets.centre]] (which is normal), now name Exercise 14, and the solution says that $G/Z(G)$ exists because $Z(G)$ is normal.\n3. `x.grp.pgroups.centre.16`, part (b), *The bound*, nit: \"let $O$ be an orbit of size $p$\" did not say why one exists. Fixed: the solution now says that every orbit then has size $1$ or $p$, and that not all have size $1$ because the action is faithful and $G \\ne \\lbrace e \\rbrace$.\n\n**Script.** `checks/centre.py` builds the groups as sets closed under a multiplication rule and asserts the concrete claims of the units marked `script`: the classes and centre of $D_4$ and the class equation of $H_3$ in the pair; the conjugation formula, the classes and the class number $p^2 + p - 1$ of $H_p$ for $p = 3, 5$; the class equation and centre of $C_2 \\times D_4$; the centre of the unitriangular group for $(n, p) = (3, 2), (3, 3), (4, 2), (4, 3), (5, 2)$; the centres and class sizes of $S_3$ and $A_4$; the witnesses to the false statements about prime power class sizes, the order of the centre and the central quotient of $D_4$; the conjugation rules of $D_4$ and $D_8$ and the multiplication of $H_3$; and the answers to Exercises 1, 2, 3, 10, 13, 14, 15, 16 and 17, including for Exercise 2 the general tests on the order-6 lists and the order-12 witness, checked against the class equations of $C_{12}$, $C_2 \\times C_6$, $A_4$, $D_6$ and the dicyclic group of order $12$ (that these are all the groups of order $12$ is cited, not checked). For Exercise 13 it checks the group built from $J$ for $p = 3, 5$, and that for $p = 2$ the same construction has order $32$. For Exercise 14 it checks $D_4$, $Q_8$ and the two non-abelian groups of order $27$ and of order $125$. It also asserts instances that do not earn the mark `script`: the bound and congruence for the number of classes on seven groups, and, for the infinite wreath product, the same construction with $A$ finite (where the centre is the constant functions) and the two products computed in the false statement."
+    }
+  ],
+  "units": [
+    "grp.pgroups.pair-dihedral-and-heisenberg",
+    "grp.pgroups.p-group",
+    "grp.pgroups.p-group-iff-prime-power-order",
+    "grp.pgroups.centre-nontrivial",
+    "grp.pgroups.class-sizes-powers-of-p",
+    "grp.pgroups.centre-index-at-least-p-squared",
+    "grp.pgroups.class-number-congruence",
+    "grp.pgroups.p-group-iff-prime-power-order.proof-lagrange-and-cauchy",
+    "grp.pgroups.p-group-iff-prime-power-order.proof-minimal-counterexample",
+    "grp.pgroups.centre-nontrivial.proof-class-equation",
+    "grp.pgroups.centre-nontrivial.proof-fixed-points-of-conjugation",
+    "grp.pgroups.class-sizes-powers-of-p.proof-centraliser-index",
+    "grp.pgroups.centre-index-at-least-p-squared.proof-cyclic-quotient-by-centre",
+    "grp.pgroups.centre-index-at-least-p-squared.proof-centraliser-of-outside-element",
+    "grp.pgroups.class-number-congruence.proof-reduce-class-sizes-mod-p-minus-1",
+    "grp.pgroups.eg-heisenberg-class-equation",
+    "grp.pgroups.eg-c2-times-d4",
+    "grp.pgroups.eg-unitriangular-centre",
+    "grp.pgroups.eg-two-primes-centreless",
+    "grp.pgroups.eg-infinite-p-groups",
+    "grp.pgroups.false-infinite-p-group-has-centre",
+    "grp.pgroups.false-prime-power-class-sizes",
+    "grp.pgroups.false-centre-of-order-p",
+    "grp.pgroups.false-central-quotient-centreless",
+    "x.grp.pgroups.centre.01",
+    "x.grp.pgroups.centre.02",
+    "x.grp.pgroups.centre.03",
+    "x.grp.pgroups.centre.04",
+    "x.grp.pgroups.centre.05",
+    "x.grp.pgroups.centre.06",
+    "x.grp.pgroups.centre.07",
+    "x.grp.pgroups.centre.08",
+    "x.grp.pgroups.centre.09",
+    "x.grp.pgroups.centre.10",
+    "x.grp.pgroups.centre.11",
+    "x.grp.pgroups.centre.12",
+    "x.grp.pgroups.centre.13",
+    "x.grp.pgroups.centre.14",
+    "x.grp.pgroups.centre.15",
+    "x.grp.pgroups.centre.16",
+    "x.grp.pgroups.centre.17"
+  ]
+}

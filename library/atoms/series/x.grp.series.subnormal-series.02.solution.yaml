@@ -1,0 +1,28 @@
+id: x.grp.series.subnormal-series.02.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Answer.** Step (4).
+
+  $H \trianglelefteq K$ says that $H$ is carried onto itself by conjugation by elements *of $K$*, the inner automorphisms of $K$. It says nothing about other automorphisms of $K$, and $c$ is conjugation by $g$, which need not lie in $K$. Steps (1), (2), (3) and (5) are correct.
+
+  *A witness.* In $D_4$ take $H = \langle s \rangle$, $K = \langle r^2, s \rangle$ and $g = r$. Then $c$ is an automorphism of $K$ with $c(s) = r s r^{-1} = r^2 s \notin H$.
+
+  Step (4) becomes true if "$H \trianglelefteq K$" is replaced by "$H$ is characteristic in $K$", and then the argument proves [[grp.homs.characteristic-subgroup]].
+source:
+  path: lessons/groups/series/01-subnormal-series.md
+  first: 354
+  last: 380
+solves: x.grp.series.subnormal-series.02
+techniques: []
+references:
+- grp.homs.characteristic-subgroup
+- grp.series.subnormal-coprime-index-normal
+- grp.sylow.order-pqr
+annotations:
+  technique_note:
+  - None from the registry. Each step is tested against the definition of a normal subgroup.
+  related_uses:
+  - The corrected argument, with a characteristic subgroup, is the step that both proofs of [[grp.series.subnormal-coprime-index-normal]]
+    repeat at every level of the chain, and it is the step used in [[grp.sylow.order-pqr]].

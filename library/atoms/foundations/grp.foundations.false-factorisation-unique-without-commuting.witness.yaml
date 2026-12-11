@@ -1,0 +1,14 @@
+id: grp.foundations.false-factorisation-unique-without-commuting.witness
+kind: witness
+cluster: foundations
+status: draft
+body: |-
+  In $S_6$ let $g = (1\,2)(4\,5\,6)$, of order $6$, and take $m = 2$, $n = 3$. The commuting pair of the theorem is $x_0 = g^3 = (1\,2)$, $y_0 = g^4 = (4\,5\,6)$. Now let $x = (1\,3)$ and $y = (1\,2\,3)(4\,5\,6)$, of orders $2$ and $3$. The product $xy$ sends $1 \mapsto x(2) = 2$, $2 \mapsto x(3) = 1$, $3 \mapsto x(1) = 3$, and acts on $4, 5, 6$ as $y$ does; so $xy = (1\,2)(4\,5\,6) = g$. But $x \ne x_0$. Here $yx$ sends $1 \mapsto y(3) = 1$, so $yx \ne xy$.
+
+  *Where the argument fails.* In the uniqueness part of Proof A, $(x'y')^{vn} = x'^{\,vn} y'^{\,vn}$ needs $x'y' = y'x'$; in Proof B, the first step "$x'$ commutes with $g$" does.
+source:
+  path: lessons/groups/foundations/13-coprime-orders.md
+  first: 552
+  last: 560
+refutes: grp.foundations.false-factorisation-unique-without-commuting
+references: []

@@ -1,0 +1,38 @@
+id: x.grp.actions.cauchy.18.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  By Cauchy's theorem $G$ has an element $t$ of order $2$.
+
+  For $g \in G$ let $\lambda_g$ be the permutation $x \mapsto gx$ of the set $G$. The map $g \mapsto \lambda_g$ is a homomorphism from $G$ to the group of permutations of $G$ ([[grp.permutations.cayley]]). Number the elements of $G$ from $1$ to $2m$, so that the permutations of $G$ form a copy of $S_{2m}$, and compose with the sign homomorphism ([[grp.permutations.sign]]) to get a homomorphism $\varepsilon \colon G \to \lbrace 1, -1 \rbrace$, $\varepsilon(g) = \operatorname{sign}(\lambda_g)$.
+
+  Compute $\varepsilon(t)$. For every $x$, $tx \ne x$ (else $t = e$), and $\lambda_t(\lambda_t(x)) = t^2 x = x$. So $\lambda_t$ swaps $x$ and $tx$ for every $x$, and $G$ splits into $2m / 2 = m$ pairs $\lbrace x, tx \rbrace$. Thus $\lambda_t$ is a product of $m$ disjoint transpositions, and its sign is $(-1)^m = -1$ because $m$ is odd.
+
+  So $\varepsilon$ is onto $\lbrace 1, -1 \rbrace$. Its kernel $K$ is a normal subgroup of $G$, and $G/K \cong \lbrace 1, -1 \rbrace$ by the first isomorphism theorem ([[grp.homs.first-isomorphism]]), so $[G : K] = 2$. $\blacksquare$
+
+  The subgroup $K$ has odd order $m$. For instance, for $S_3$ ($m = 3$) it is $A_3$.
+source:
+  path: lessons/groups/actions/09-cauchy.md
+  first: 856
+  last: 877
+solves: x.grp.actions.cauchy.18
+techniques:
+- atom: tech.act-on-itself-by-translation
+  citation: '[[tech.act-on-itself-by-translation]], [[tech.show-normal-as-a-kernel]].'
+- atom: tech.show-normal-as-a-kernel
+  citation: '[[tech.act-on-itself-by-translation]], [[tech.show-normal-as-a-kernel]].'
+references:
+- grp.actions.simple-group-embeds-in-an
+- grp.homs.first-isomorphism
+- grp.homs.simple-group
+- grp.permutations.cayley
+- grp.permutations.sign
+- tech.act-on-itself-by-translation
+- tech.show-normal-as-a-kernel
+annotations:
+  technique_note:
+  - '[[tech.act-on-itself-by-translation]], [[tech.show-normal-as-a-kernel]].'
+  related_uses:
+  - It follows that a simple group of even order has order $2$ or order divisible by $4$ ([[grp.homs.simple-group]]).
+    Composing a permutation representation with the sign is also the idea behind [[grp.actions.simple-group-embeds-in-an]].

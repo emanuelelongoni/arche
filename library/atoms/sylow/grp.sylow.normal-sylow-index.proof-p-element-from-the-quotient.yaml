@@ -1,0 +1,38 @@
+id: grp.sylow.normal-sylow-index.proof-p-element-from-the-quotient
+kind: proof
+cluster: sylow
+status: draft
+body: |-
+  **Proof B of the index theorem: pull one element back, and absorb it.**
+
+  *Idea.* An element $aN$ of order $p$ in $G/N$ comes from a $p$-element $a$ of $G$; a normal Sylow subgroup holds every $p$-element, so $a \in N$ and $aN$ is trivial after all.
+
+  Suppose, for a contradiction, that $p$ divides $[G:N] = |G/N|$. By Cauchy's theorem there is $a \in G$ with $aN$ of order $p$ in $G/N$. Then $a^p N = (aN)^p = N$, so $a^p \in N$. Say $|N| = p^k$. By Lagrange's theorem the order of $a^p$ divides $p^k$, so $(a^p)^{p^k} = e$, that is $a^{p^{k+1}} = e$, and the order of $a$ divides $p^{k+1}$ ([[grp.foundations.order-of-element]]). So $a$ is a $p$-element. By [[grp.sylow.normal-iff-unique]] (iv), applied to the normal Sylow $p$-subgroup $N$, $a \in N$. Then $aN = N$, which has order $1$, not $p$. Hence $p$ does not divide $[G:N]$. $\blacksquare$
+source:
+  path: lessons/groups/sylow/01-sylow-subgroups.md
+  first: 282
+  last: 293
+cited_uses:
+- atom: grp.actions.cauchy
+  citation: '[[grp.actions.cauchy]], [[grp.cosets.quotient-group]], [[grp.foundations.order-of-element]],
+    [[grp.sylow.normal-iff-unique]].'
+- atom: grp.cosets.quotient-group
+  citation: '[[grp.actions.cauchy]], [[grp.cosets.quotient-group]], [[grp.foundations.order-of-element]],
+    [[grp.sylow.normal-iff-unique]].'
+- atom: grp.foundations.order-of-element
+  citation: '[[grp.actions.cauchy]], [[grp.cosets.quotient-group]], [[grp.foundations.order-of-element]],
+    [[grp.sylow.normal-iff-unique]].'
+- atom: grp.sylow.normal-iff-unique
+  citation: '[[grp.actions.cauchy]], [[grp.cosets.quotient-group]], [[grp.foundations.order-of-element]],
+    [[grp.sylow.normal-iff-unique]].'
+legacy_target: grp.sylow.normal-sylow-index
+references:
+- grp.actions.cauchy
+- grp.cosets.quotient-group
+- grp.foundations.order-of-element
+- grp.sylow.normal-iff-unique
+annotations:
+  uses_note:
+  - '[[grp.actions.cauchy]], [[grp.cosets.quotient-group]], [[grp.foundations.order-of-element]], [[grp.sylow.normal-iff-unique]].'
+  packaging:
+  - Contradiction.

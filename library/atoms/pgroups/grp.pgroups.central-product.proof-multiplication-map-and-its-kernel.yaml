@@ -1,0 +1,37 @@
+id: grp.pgroups.central-product.proof-multiplication-map-and-its-kernel
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof of the two statements about central products.**
+
+  *Idea.* Inside the quotient, compute with pairs; for the converse, multiplication $H \times K \to P$ is a homomorphism because the two subgroups commute, and its kernel is read off directly.
+
+  *Statement 1.* Write $D = D_\theta$. First, $D$ is a subgroup: $(a, \theta(a)^{-1})(a', \theta(a')^{-1}) = (aa', \theta(a)^{-1}\theta(a')^{-1}) = (aa', \theta(aa')^{-1})$, because $B$ is abelian and $\theta$ is a homomorphism; and $(a, \theta(a)^{-1})^{-1} = (a^{-1}, \theta(a^{-1})^{-1})$. The map $g \mapsto (g, e)D$ is the composite of the homomorphism $g \mapsto (g, e)$ and the quotient map, so it is a homomorphism. If $(g, e) \in D$ then $g = a$ and $e = \theta(a)^{-1}$ for some $a \in A$; since $\theta$ is injective, $a = e$, so $g = e$. So the map is injective, and likewise $h \mapsto (e, h)D$. In $G \times H$ we have $(g, e)(e, h) = (g, h) = (e, h)(g, e)$, so $\bar G$ and $\bar H$ commute elementwise and every element $(g, h)D$ of $P$ lies in $\bar G \bar H$. Finally $(g, e)D = (e, h)D$ exactly when $(g, h^{-1}) = (e, h)^{-1}(g, e) \in D$, that is, when $g = a \in A$ and $h^{-1} = \theta(a)^{-1}$, that is, $h = \theta(a)$. So $\bar G \cap \bar H = \lbrace (a, e)D : a \in A \rbrace$, and $(a, e)D = (e, \theta(a))D$. Since $|D| = |A|$, $|P| = |G|\,|H|/|A|$.
+
+  *Statement 2.* Let $a \in H \cap K$. As an element of $H$ it commutes with every element of $K$; as an element of $K$ it commutes with every element of $H$; so it commutes with every product $hk$, and $P = HK$. Hence $H \cap K \le Z(P)$. Define $\mu : H \times K \to P$ by $\mu(h, k) = hk$. For $h, h' \in H$ and $k, k' \in K$,
+
+  $$\mu\bigl((h, k)(h', k')\bigr) = h h' k k' = h k h' k' = \mu(h, k)\,\mu(h', k') ,$$
+
+  where the middle step moves $h'$ past $k$, which commute. So $\mu$ is a homomorphism, and it is surjective because $P = HK$. If $hk = e$ then $h = k^{-1} \in H \cap K$, so the kernel is $\lbrace (a, a^{-1}) : a \in H \cap K \rbrace$, which is $D_\theta$ for $A = B = H \cap K$ and $\theta$ the identity. By the first isomorphism theorem ([[grp.homs.first-isomorphism]]), $P \cong (H \times K)/D_\theta = H \circ_\theta K$, and $|P| = |H|\,|K|/|H \cap K|$. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/13-extraspecial.md
+  first: 271
+  last: 286
+cited_uses:
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.products.direct-product]], [[grp.products.centre-of-product]], [[grp.homs.first-isomorphism]].'
+- atom: grp.products.centre-of-product
+  citation: '[[grp.products.direct-product]], [[grp.products.centre-of-product]], [[grp.homs.first-isomorphism]].'
+- atom: grp.products.direct-product
+  citation: '[[grp.products.direct-product]], [[grp.products.centre-of-product]], [[grp.homs.first-isomorphism]].'
+legacy_target: grp.pgroups.central-product
+references:
+- grp.homs.first-isomorphism
+- grp.products.centre-of-product
+- grp.products.direct-product
+annotations:
+  uses_note:
+  - '[[grp.products.direct-product]], [[grp.products.centre-of-product]], [[grp.homs.first-isomorphism]].'
+  packaging:
+  - Direct.

@@ -1,0 +1,28 @@
+id: x.grp.homs.kernels-and-projections.07.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** Step (3).
+
+  That $f$ maps $G$ to $H$ says every value of $f$ lies in $H$; it does not say every element of $H$ is a value. Step (3) needs $y \in \operatorname{im} f$.
+
+  *Witness.* The inclusion $f$ of $\lbrace e, (1\,2) \rbrace$ in $S_3$, and $L = \lbrace e, (1\,3) \rbrace$. Then $f^{-1}(L) = \lbrace e \rbrace$ and $f(f^{-1}(L)) = \lbrace e \rbrace \ne L$: no element of the domain is sent to $(1\,3)$.
+
+  *Correct formula.* $f(f^{-1}(L)) = L \cap \operatorname{im} f$ ([[grp.homs.image-preimage-formulas]]). Steps (1) and (2) prove $\subseteq L$, and they also show $y = f(x) \in \operatorname{im} f$; steps (3) to (5) are correct once $y$ is taken in $L \cap \operatorname{im} f$. So the claim holds when $f$ is surjective.
+source:
+  path: lessons/groups/homomorphisms/04-kernels-and-projections.md
+  first: 515
+  last: 540
+solves: x.grp.homs.kernels-and-projections.07
+techniques: []
+references:
+- grp.homs.correspondence
+- grp.homs.false-image-of-normal-is-normal
+- grp.homs.image-preimage-formulas
+annotations:
+  technique_note:
+  - None from the registry. Each step is tested against the definitions of image and preimage.
+  related_uses:
+  - The same missing hypothesis, an element of the codomain assumed to be a value, is the flaw in [[grp.homs.false-image-of-normal-is-normal]].
+    The surjective case of the formula is half of [[grp.homs.correspondence]].

@@ -1,0 +1,18 @@
+id: grp.actions.fixed-points-divisibility
+kind: statement
+cluster: actions
+status: draft
+body: |-
+  **Proposition (a divisibility for fixed points).** Let a group $G$ act on a finite set $X$ ($G$ need not be finite). Let $k$ be a positive integer that divides the index $[G : G_x]$ for every $x \in X$ with $[G : G_x] > 1$. Then
+
+  $$|\operatorname{Fix}_G(X)| \equiv |X| \pmod k .$$
+
+  In particular, if $k$ also divides $|X|$, then $k$ divides the number of fixed points. That number may be $0$.
+
+  The indices $[G : G_x]$ are finite because $[G : G_x] = |G \cdot x|$ by [[grp.actions.orbit-stabiliser-index]] and $X$ is finite; the indices greater than $1$ are the sizes of the orbits with more than one point.
+source:
+  path: lessons/groups/actions/08-fixed-point-congruence.md
+  first: 144
+  last: 152
+references:
+- grp.actions.orbit-stabiliser-index

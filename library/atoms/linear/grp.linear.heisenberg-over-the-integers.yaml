@@ -1,0 +1,21 @@
+id: grp.linear.heisenberg-over-the-integers
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  **Theorem (the Heisenberg group over the integers).** In $H(\mathbb{Z})$ let $x = (1, 0, 0)$, $y = (0, 1, 0)$ and $z = (0, 0, 1)$, so that $z = [x, y]$.
+
+  1. Every element of $H(\mathbb{Z})$ can be written as $x^a y^b z^c$ with $a, b, c \in \mathbb{Z}$ in exactly one way; precisely, $x^a y^b z^c = (a,\ b,\ c + ab)$.
+  2. $H(\mathbb{Z})$ has the presentation $\langle x, y \mid [x, [x, y]] = [y, [x, y]] = e \rangle$: the homomorphism from this presented group to $H(\mathbb{Z})$ that sends each generator to the element of the same name is an isomorphism.
+  3. $H(\mathbb{Z})$ is nilpotent of class $2$ and has no element of finite order other than the identity.
+  4. For each $m \ge 2$, reducing all entries modulo $m$ is a surjective homomorphism $H(\mathbb{Z}) \to H(\mathbb{Z}/m)$, whose kernel is the set of $(a, b, c)$ with $m$ dividing each of $a$, $b$ and $c$.
+source:
+  path: lessons/groups/linear/05-unitriangular-and-heisenberg.md
+  first: 244
+  last: 251
+references: []
+relations:
+- relation: uses
+  target: grp.free.von-dyck
+  reason: The presentation <x, y | [x, [x, y]], [y, [x, y]]> maps onto H(Z) because the relations hold
+    there, and the normal form x^a y^b z^c shows the map is injective.

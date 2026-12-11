@@ -1,0 +1,36 @@
+id: x.grp.free.ping-pong.03.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  **Answer.** (a) $36$. (b) $3$.
+
+  By [[grp.free.sanov-subgroup]], $\Gamma$ is free on $\lbrace a, b \rbrace$. So a homomorphism from $\Gamma$ to a group $K$ is the free choice of the images of $a$ and $b$: there are $|K|^2$ of them ([[grp.free.homs-from-a-free-group]]).
+
+  (a) $|S_3|^2 = 36$.
+
+  (b) A subgroup of index $2$ is normal ([[grp.cosets.index-two-normal]]), with quotient of order $2$, so it is the kernel of a surjective homomorphism $\Gamma \to C_2$; and a surjective homomorphism onto $C_2$ is determined by its kernel, because the elements outside the kernel must all go to the non-identity element. There are $2^2 = 4$ homomorphisms $\Gamma \to C_2$, of which one is trivial. So there are $3$ subgroups of index $2$: the kernels of $(a, b) \mapsto (1, 0)$, $(0, 1)$ and $(1, 1)$ in $\mathbb{Z}/2$.
+
+  Without the theorem neither count is accessible: for a pair of matrices with a relation between them, a pair of images must respect the relation.
+source:
+  path: lessons/groups/free/12-ping-pong.md
+  first: 794
+  last: 815
+solves: x.grp.free.ping-pong.03
+techniques:
+- atom: tech.extend-from-a-free-basis
+  citation: '[[tech.extend-from-a-free-basis]].'
+references:
+- grp.cosets.index-two-normal
+- grp.free.eg-homomorphisms-out-of-c2-c3
+- grp.free.eg-homs-from-f2-counted
+- grp.free.eg-index-two-subgroups-of-f2
+- grp.free.homs-from-a-free-group
+- grp.free.sanov-subgroup
+- tech.extend-from-a-free-basis
+annotations:
+  technique_note:
+  - '[[tech.extend-from-a-free-basis]].'
+  related_uses:
+  - The same counts for $F_2$ itself are [[grp.free.eg-homs-from-f2-counted]] and [[grp.free.eg-index-two-subgroups-of-f2]];
+    for $C_2 \ast C_3$ the count of homomorphisms to $S_3$ is $4 \cdot 3 = 12$ ([[grp.free.eg-homomorphisms-out-of-c2-c3]]).

@@ -1,0 +1,35 @@
+id: x.grp.series.schreier-refinement.05.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  (a) $MN$ and $M \cap N$ are normal subgroups of $G$ (a product and an intersection of normal subgroups), and $M \cap N \le M, N \le MN$. Take
+
+  $$G \ \ge\ MN \ \ge\ M \ \ge\ M \cap N \ \ge\ 1 \qquad\text{and}\qquad G \ \ge\ MN \ \ge\ N \ \ge\ M \cap N \ \ge\ 1 .$$
+
+  Every term is normal in $G$, so each is normal in the one before, and the first refines $G \ge M \ge 1$, the second $G \ge N \ge 1$. The factors are $G/MN$, $MN/M$, $M/(M \cap N)$, $M \cap N$ and $G/MN$, $MN/N$, $N/(M \cap N)$, $M \cap N$. By [[grp.homs.second-isomorphism]], $MN/M \cong N/(M \cap N)$ and $M/(M \cap N) \cong MN/N$. So the bijection that fixes positions $0$ and $3$ and swaps positions $1$ and $2$ matches isomorphic factors, and the two series are equivalent.
+
+  (b) Here $m = n = 2$, with $H_1 = M$ and $K_1 = N$. $H_{0,0} = G$, $H_{0,1} = M(G \cap N) = MN$, $H_{1,0} = M$, $H_{1,1} = 1 \cdot (M \cap N) = M \cap N$, and $H_{1,2} = 1$: the first series of (a). Symmetrically $\mathcal{K}^\ast$ is the second. The swap $(i,j) \mapsto (j,i)$ fixes cells $(0,0)$ and $(1,1)$ and exchanges $(0,1)$ and $(1,0)$, which are positions $1$ and $2$ on both sides.
+
+  (c) The hypotheses $N \trianglelefteq G$ and $1 \trianglelefteq H$ hold. The four products are $A^\ast(A \cap B) = NH$, $A^\ast(A \cap B^\ast) = N$, $B^\ast(A \cap B) = H$, $B^\ast(A^\ast \cap B) = N \cap H$, so the lemma reads $NH/N \cong H/(N \cap H)$: the second isomorphism theorem. The lemma generalises it from one normal subgroup to two pairs.
+source:
+  path: lessons/groups/series/04-schreier-refinement.md
+  first: 579
+  last: 604
+solves: x.grp.series.schreier-refinement.05
+techniques:
+- atom: tech.slide-across-the-diamond
+  citation: '[[tech.slide-across-the-diamond]]: $MN/M$ is compared with $N/(M \cap N)$, and $MN/N$ with
+    $M/(M \cap N)$.'
+references:
+- grp.homs.butterfly
+- grp.homs.second-isomorphism
+- tech.slide-across-the-diamond
+- x.grp.series.series-and-refinements.12
+annotations:
+  technique_note:
+  - '[[tech.slide-across-the-diamond]]: $MN/M$ is compared with $N/(M \cap N)$, and $MN/N$ with $M/(M
+    \cap N)$.'
+  related_uses:
+  - '[[x.grp.series.series-and-refinements.12]], the case where only one of the two series is $G \ge N
+    \ge 1$; [[grp.homs.butterfly]].'

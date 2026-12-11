@@ -1,0 +1,49 @@
+id: grp.extensions.schur-centre-finite-index.proof-bounded-commutator-length
+kind: proof
+cluster: extensions
+status: draft
+body: |-
+  **Proof B of Schur's theorem, all four clauses: every element of $G'$ is a short product of commutators.**
+
+  *Idea.* Take a shortest expression of an element of $G'$ as a product of commutators. If it is long, some commutator $c$ occurs at least $n + 1$ times; the copies can be gathered at the front at the cost of conjugating the others, and then $c^{n+1}$ is replaced by $n$ commutators, giving a shorter expression.
+
+  Let $S$ be the set of commutators and $m = |S|$, so $m \le n^2$ by [[grp.extensions.commutators-depend-on-cosets]]. The set $S$ contains $e = [e, e]$, and it is closed under inverses ($[a, b]^{-1} = [b, a]$) and under conjugation ($g [a, b] g^{-1} = [g a g^{-1}, g b g^{-1}]$), both from [[grp.solvable.commutator-identities]]. Because it is closed under inverses, the subgroup it generates is the set of all finite products of its elements, so every $g \in G'$ is a product $g = s_1 s_2 \cdots s_L$ with every $s_i \in S$ (for $g = e$, take $L = 0$).
+
+  *Moving a commutator to the left.* If $u, c \in S$ then $u c = c \, (c^{-1} u c)$, and $c^{-1} u c$ is a conjugate of a commutator, so lies in $S$. Applying this repeatedly, a factor equal to $c$ standing at place $i$ of a product $s_1 \cdots s_L$ can be moved to any earlier place $j$: the factors at places $j, \dots, i - 1$ are replaced by their conjugates by $c^{-1}$, which are again in $S$, the factors after place $i$ are untouched, and the length stays $L$.
+
+  *A shortest expression has at most $nm$ factors.* Fix $g \in G'$ and choose an expression $g = s_1 \cdots s_L$ with $L$ as small as possible. Suppose $L > nm$. The $L$ factors take at most $m$ values, so some value $c$ occurs at least $n + 1$ times. Let $i_1 < i_2 < \dots < i_{n+1}$ be the places of $n + 1$ of these occurrences. Move the factor at place $i_1$ to place $1$, then the factor at place $i_2$ to place $2$, and so on, up to the factor at place $i_{n+1}$, moved to place $n + 1$. Each move alters only factors to the left of the one being moved, and leaves the factors before its target place alone, so when its turn comes the factor at place $i_j$ is still $c$, and the first $j - 1$ places already hold $c$. The result is an expression $g = c^{n+1} s'_{n+2} \cdots s'_L$ with every $s'_i \in S$. Write $c = [x, y]$. By [[grp.extensions.commutator-power-shortens]], $c^{n+1}$ is a product of $n$ elements of $S$. Substituting, $g$ is a product of $L - 1$ elements of $S$, against the choice of $L$. So $L \le nm$.
+
+  *Clause 2.* Every element of $G'$ is a product of at most $nm \le n \cdot n^2 = n^3$ commutators.
+
+  *Clauses 1 and 3.* Padding with factors $e \in S$, every element of $G'$ is a product of exactly $nm$ elements of $S$. There are $m^{nm}$ such products, so $|G'| \le m^{nm} \le (n^2)^{n \cdot n^2} = n^{2n^3}$; in particular $G'$ is finite.
+
+  *Clause 4.* Every element of $G'$ has order dividing $n$ by [[grp.extensions.derived-exponent-divides-index]]. This clause is cited, not proved by the argument above, which says nothing about orders. $\blacksquare$
+source:
+  path: lessons/groups/extensions/07-schur-centre-finite-index.md
+  first: 230
+  last: 256
+cited_uses:
+- atom: grp.extensions.commutator-power-shortens
+  citation: '[[grp.extensions.commutators-depend-on-cosets]], [[grp.extensions.commutator-power-shortens]],
+    [[grp.solvable.commutator-identities]]; for clause 4 only, [[grp.extensions.derived-exponent-divides-index]].'
+- atom: grp.extensions.commutators-depend-on-cosets
+  citation: '[[grp.extensions.commutators-depend-on-cosets]], [[grp.extensions.commutator-power-shortens]],
+    [[grp.solvable.commutator-identities]]; for clause 4 only, [[grp.extensions.derived-exponent-divides-index]].'
+- atom: grp.extensions.derived-exponent-divides-index
+  citation: '[[grp.extensions.commutators-depend-on-cosets]], [[grp.extensions.commutator-power-shortens]],
+    [[grp.solvable.commutator-identities]]; for clause 4 only, [[grp.extensions.derived-exponent-divides-index]].'
+- atom: grp.solvable.commutator-identities
+  citation: '[[grp.extensions.commutators-depend-on-cosets]], [[grp.extensions.commutator-power-shortens]],
+    [[grp.solvable.commutator-identities]]; for clause 4 only, [[grp.extensions.derived-exponent-divides-index]].'
+legacy_target: grp.extensions.schur-centre-finite-index
+references:
+- grp.extensions.commutator-power-shortens
+- grp.extensions.commutators-depend-on-cosets
+- grp.extensions.derived-exponent-divides-index
+- grp.solvable.commutator-identities
+annotations:
+  uses_note:
+  - '[[grp.extensions.commutators-depend-on-cosets]], [[grp.extensions.commutator-power-shortens]], [[grp.solvable.commutator-identities]];
+    for clause 4 only, [[grp.extensions.derived-exponent-divides-index]].'
+  packaging:
+  - Contradiction, on a shortest expression (clause 2); then counting.

@@ -1,0 +1,40 @@
+id: x.grp.extensions.representations-and-maschke.03.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** One exists: let $S_3$ permute the coordinates of $\mathbb{F}_3^3$, and take the plane $S$ of vectors with coordinate sum $0$.
+
+  $S$ is invariant, because a permutation of the entries does not change their sum. Suppose $U$ is an invariant subspace with $\mathbb{F}_3^3 = S \oplus U$. Then $U$ is a line, spanned by some $w = (a, b, c) \notin S$, and each permutation sends $w$ to a multiple of $w$, the multiplier being $1$ or $-1$ because these are the only non-zero elements of $\mathbb{F}_3$.
+
+  Apply $(1\,2)$: $(b, a, c) = \pm(a, b, c)$. With the sign $-$ we get $b = -a$ and $c = -c$, so $c = 0$ (as $2 \ne 0$ in $\mathbb{F}_3$) and $w = (a, -a, 0) \in S$, which is excluded. So the sign is $+$ and $a = b$.
+
+  Apply $(2\,3)$: $(a, c, b) = \pm(a, b, c)$. With the sign $-$ we get $a = -a$, so $a = 0$, and $c = -b$, so $w = (0, b, -b) \in S$, excluded. So the sign is $+$ and $b = c$.
+
+  Hence $w = (a, a, a)$, whose coordinate sum is $3a = 0$. So $w \in S$ after all, a contradiction. $S$ has no invariant complement.
+
+  This agrees with [[grp.extensions.maschke]]: $|S_3| = 6$ is $0$ in $\mathbb{F}_3$. Other answers are possible. In the same representation the line $L$ of constant vectors lies inside $S$ and also has no invariant complement; the invariant subspaces are exactly $0 \subset L \subset S \subset \mathbb{F}_3^3$ (the check script lists all subspaces). The regular representation $\mathbb{F}_3[S_3]$ with its subspace of coordinate sum $0$ is the answer given by [[grp.extensions.maschke-converse]].
+source:
+  path: lessons/groups/extensions/10-representations-and-maschke.md
+  first: 532
+  last: 555
+solves: x.grp.extensions.representations-and-maschke.03
+techniques:
+- atom: tech.interpret-the-fixed-points
+  citation: '[[tech.interpret-the-fixed-points]]: a complement of $S$ would be a line fixed, up to sign,
+    by every permutation, and the vectors with that property are found coordinate by coordinate.'
+references:
+- grp.extensions.eg-regular-representation-of-c3-over-three-fields
+- grp.extensions.eg-standard-representation-of-s3
+- grp.extensions.maschke
+- grp.extensions.maschke-converse
+- tech.interpret-the-fixed-points
+annotations:
+  technique_note:
+  - '[[tech.interpret-the-fixed-points]]: a complement of $S$ would be a line fixed, up to sign, by every
+    permutation, and the vectors with that property are found coordinate by coordinate.'
+  related_uses:
+  - The proof of [[grp.extensions.maschke-converse]], where the complement is a line of fixed vectors;
+    [[grp.extensions.eg-standard-representation-of-s3]], whose last step fails in characteristic $3$ for
+    the reason found here; [[grp.extensions.eg-regular-representation-of-c3-over-three-fields]], the same
+    chain of subspaces for $C_3$.

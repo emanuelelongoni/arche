@@ -1,0 +1,27 @@
+id: grp.cosets.poincare
+kind: statement
+cluster: cosets
+status: draft
+body: |-
+  **Theorem (Poincaré's inequality).** If $[G:H]$ and $[G:K]$ are finite, then
+
+  $$[G : H \cap K] \le [G:H]\,[G:K] .$$
+
+  In particular $H \cap K$ has finite index, and the intersection of finitely many subgroups of finite index has finite index.
+source:
+  path: lessons/groups/cosets/05-poincare.md
+  first: 129
+  last: 135
+references: []
+relations:
+- relation: uses
+  target: grp.cosets.index-multiplicative
+  reason: 'The planned proof grp.cosets.poincare.proof-tower-then-inject writes [G : H meet K] = [G:H][H
+    : H meet K] by the tower law.'
+- relation: uses
+  target: grp.cosets.index-multiplicative
+  reason: 'Proof A writes [G : H ∩ K] = [G:H][H : H ∩ K] by the tower law and bounds the second factor
+    by [G:K].'
+- relation: illuminates
+  target: grp.order.finite-index-sublattice
+  reason: It is the statement that the subgroups of finite index are closed under meets of two.

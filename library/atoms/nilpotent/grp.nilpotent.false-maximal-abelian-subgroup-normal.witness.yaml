@@ -1,0 +1,16 @@
+id: grp.nilpotent.false-maximal-abelian-subgroup-normal.witness
+kind: witness
+cluster: nilpotent
+status: draft
+body: |-
+  $A = \langle s, r^4 \rangle = \lbrace e, r^4, s, r^4 s \rbrace$ in $D_8$, of order $16$. It is abelian, since $r^4$ is central. Its centraliser lies in $C_{D_8}(s)$, which is $A$ by the pair, so $C_{D_8}(A) = A$ and no abelian subgroup contains $A$ strictly. But $s^r = r^{-2} s = r^6 s \notin A$, so $A$ is not normal.
+
+  No group of order $8$ is a witness. In an abelian group every subgroup is normal. In a non-abelian group $G$ of order $8$, a maximal abelian subgroup $B$ contains $Z(G)$ (otherwise $B Z(G)$ would be a larger abelian subgroup), $|Z(G)| = 2$, and $B \ne Z(G)$ (for $x \notin Z(G)$, $\langle x, Z(G) \rangle$ is abelian and larger). So $|B| = 4$, $B$ has index $2$, and $B$ is normal.
+
+  *Where the argument fails.* Maximality among abelian subgroups says nothing about conjugates of $A$, which are maximal abelian too. Maximality among abelian *normal* subgroups is what the proof of part 1 uses, when it enlarges $A$ by an element that is central modulo $A$.
+source:
+  path: lessons/groups/nilpotent/05-normaliser-condition.md
+  first: 454
+  last: 464
+refutes: grp.nilpotent.false-maximal-abelian-subgroup-normal
+references: []

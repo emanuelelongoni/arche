@@ -1,0 +1,24 @@
+id: grp.linear.borel-self-normalising
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  **Theorem ($U$ and $B$ determine the flag; $B$ is its own normaliser).** Let $n \ge 1$ and $G = GL_n(F)$.
+
+  1. A subspace $X$ of $F^n$ satisfies $uX = X$ for every $u \in U$ if and only if $X = V_k$ for some $0 \le k \le n$. So the standard flag is the only complete flag fixed by $U$, and the only one fixed by $B$.
+  2. $N_G(U) = B$ and $N_G(B) = B$.
+  3. Over $\mathbb{F}_q$, with $q$ a power of the prime $p$: $U$ is a Sylow $p$-subgroup of $GL_n(\mathbb{F}_q)$, that is, a subgroup whose order is the largest power of $p$ dividing the order of the group ([[grp.sylow.sylow-subgroup]]); each Sylow $p$-subgroup fixes exactly one complete flag, and this is a bijection from the Sylow $p$-subgroups to the complete flags. Their number is $\prod_{i=1}^{n} [i]_q$, which is congruent to $1$ modulo $p$.
+source:
+  path: lessons/groups/linear/08-borel-and-bruhat.md
+  first: 283
+  last: 289
+references:
+- grp.sylow.sylow-subgroup
+relations:
+- relation: specialises
+  target: grp.sylow.normaliser-self-normalising
+  reason: Over F_q the group U is a Sylow p-subgroup, B is its normaliser, and N(B) = B is the general
+    theorem N(N(P)) = N(P) in this case (Exercise 14).
+- relation: uses
+  target: grp.sylow.sylow-of-gl
+  reason: The count of Sylow p-subgroups as flags needs U to be a Sylow p-subgroup.

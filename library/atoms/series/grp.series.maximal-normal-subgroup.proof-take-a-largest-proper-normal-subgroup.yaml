@@ -1,0 +1,34 @@
+id: grp.series.maximal-normal-subgroup.proof-take-a-largest-proper-normal-subgroup
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof that maximal normal subgroups exist in a finite group.**
+
+  *Idea.* Among the proper normal subgroups that contain $N$, take one of largest order. A normal subgroup strictly above it would be a larger member of the same family.
+
+  Let $\mathcal{F}$ be the set of normal subgroups $K$ of $G$ with $N \le K$ and $K \ne G$. It contains $N$, so it is not empty, and it is finite because $G$ is finite and so has finitely many subsets. Choose $M \in \mathcal{F}$ of largest order. Then $M$ is normal in $G$, $M \ne G$, and $N \le M$.
+
+  Suppose $K$ is a normal subgroup of $G$ with $M < K < G$. Then $N \le M \le K$ and $K \ne G$, so $K \in \mathcal{F}$. And $K$ strictly contains the finite set $M$, so $|K| > |M|$. This contradicts the choice of $M$. So no such $K$ exists, and $M$ is a maximal normal subgroup of $G$. By [[grp.homs.maximal-normal-subgroup]], $G/M$ is simple.
+
+  For the last sentence of the theorem: if $G$ is not trivial, then $N = 1$ is a normal subgroup different from $G$, and the first part applies to it. $\blacksquare$
+
+
+  The proof uses finiteness only to know that the family $\mathcal{F}$ has a member of largest order. Any hypothesis that stops a strictly increasing chain of normal subgroups would do; that is the ascending chain condition on normal subgroups ([[grp.series.chain-conditions]]). For finitely generated groups the same conclusion holds with Zorn's lemma in place of a largest order ([[grp.order.maximal-normal-subgroup-exists]]). Climbing from $N$ through a strictly increasing chain $N < K_1 < K_2 < \cdots$ of proper normal subgroups until it stops is the same choice made one step at a time, not a second idea, so only one proof is given.
+source:
+  path: lessons/groups/series/03-composition-series.md
+  first: 219
+  last: 234
+cited_uses:
+- atom: grp.homs.maximal-normal-subgroup
+  citation: '[[grp.homs.maximal-normal-subgroup]] (only for "$G/M$ is simple").'
+legacy_target: grp.series.maximal-normal-subgroup
+references:
+- grp.homs.maximal-normal-subgroup
+- grp.order.maximal-normal-subgroup-exists
+- grp.series.chain-conditions
+annotations:
+  uses_note:
+  - '[[grp.homs.maximal-normal-subgroup]] (only for "$G/M$ is simple").'
+  packaging:
+  - 'Direct: an extremal choice, then a contradiction with it.'

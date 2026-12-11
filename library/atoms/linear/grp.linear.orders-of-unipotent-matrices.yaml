@@ -1,0 +1,24 @@
+id: grp.linear.orders-of-unipotent-matrices
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  **Theorem (orders of unipotent matrices).** Let $g \in GL_n(F)$ be unipotent and $N = g - I$.
+
+  1. If $F$ has characteristic $p$, then $g^{p^k} = I + N^{p^k}$ for every $k \ge 0$. The order of $g$ is $p^m$ for the least $m \ge 0$ with $N^{p^m} = 0$, and it divides $p^e$, where $p^e$ is the least power of $p$ with $p^e \ge n$.
+  2. If $F$ has characteristic $p$, the *Jordan block* $J_n = I + (e_{12} + e_{23} + \cdots + e_{n-1,n})$ has order exactly $p^e$. So $U_n(F)$ has exponent $p^e$, and for $n \ge 2$ it has exponent $p$ exactly when $n \le p$.
+  3. If $F$ has characteristic $0$ and $g \ne I$, then $g$ has infinite order.
+
+  For $F = \mathbb{F}_p$ and $g \in U_n(\mathbb{F}_p)$, parts 1 and 2 are the content of [[x.grp.linear.gl-and-sl.15]]; here $F$ is any field of characteristic $p$, finite or not, and $g$ any unipotent matrix, triangular or not.
+source:
+  path: lessons/groups/linear/05-unitriangular-and-heisenberg.md
+  first: 217
+  last: 225
+references:
+- x.grp.linear.gl-and-sl.15
+relations:
+- relation: generalises
+  target: x.grp.linear.gl-and-sl.15
+  reason: That exercise finds the orders of elements of U_n(F_p); the theorem gives g^(p^k) = I + N^(p^k)
+    for every unipotent matrix over every field of characteristic p, and infinite order in characteristic
+    0.

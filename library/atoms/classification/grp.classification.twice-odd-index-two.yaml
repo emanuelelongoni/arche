@@ -1,0 +1,23 @@
+id: grp.classification.twice-odd-index-two
+kind: statement
+cluster: classification
+status: draft
+body: |-
+  **Theorem (a group of order twice an odd number has a subgroup of index 2).** Let $G$ be a group of order $2m$ with $m$ odd.
+
+  1. $G$ has a normal subgroup $K$ of index $2$, so of order $m$.
+  2. $K$ is exactly the set of elements of $G$ of odd order. In particular $K$ is the only subgroup of $G$ of order $m$, and every automorphism of $G$ maps $K$ onto itself.
+  3. Every element of $G$ outside $K$ has even order.
+
+  The hypothesis that $m$ is odd is used twice: in part 1, to show that an involution is an odd permutation of the elements of $G$, and in part 2, where the order of every element of $K$ divides the odd number $m$. Without it the theorem fails: $A_4$, of order $12$, has no subgroup of index $2$ ([[grp.classification.false-four-times-odd-index-two]]).
+source:
+  path: lessons/groups/classification/09-order-30.md
+  first: 167
+  last: 175
+references:
+- grp.classification.false-four-times-odd-index-two
+relations:
+- relation: contrasts-with
+  target: grp.classification.false-four-times-odd-index-two
+  reason: For order 4m with m odd an involution is an even permutation of the group, and A_4 has no subgroup
+    of index 2.

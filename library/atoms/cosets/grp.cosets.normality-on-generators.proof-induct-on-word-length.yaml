@@ -1,0 +1,41 @@
+id: grp.cosets.normality-on-generators.proof-induct-on-word-length
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof B of part 1 of the test on generators: by induction on the length of a word.**
+
+  *Idea.* Write $g$ as a word in $T$ and the inverses of elements of $T$, and conjugate one letter at a time; write each element of $N$ as a word in $S$ and conjugate one letter at a time.
+
+  Suppose $t s t^{-1} \in N$ and $t^{-1} s t \in N$ for all $s \in S$ and $t \in T$.
+
+  *Step 1: one letter.* Let $u$ be an element of $T$ or the inverse of one; then $u N u^{-1} \subseteq N$. Indeed, an element of $N$ is a product $n = s_1^{\varepsilon_1} \cdots s_m^{\varepsilon_m}$ with $m \ge 0$, $s_j \in S$ and $\varepsilon_j = \pm 1$, the empty product ($m = 0$) being $e$ ([[grp.foundations.generated-subgroup]]), and by parts 2 and 3 of [[grp.cosets.conjugation-preserves-structure]]
+
+  $$u n u^{-1} = (u s_1 u^{-1})^{\varepsilon_1} \cdots (u s_m u^{-1})^{\varepsilon_m} .$$
+
+  Each $u s_j u^{-1}$ is $t s_j t^{-1}$ or $t^{-1} s_j t$ for some $t \in T$, so lies in $N$ by hypothesis; $N$ is closed under inverses and products and contains $e$; so $u n u^{-1} \in N$.
+
+  *Step 2: a word.* Every $g \in G$ is a product $u_1 u_2 \cdots u_k$ of letters as in Step 1, with $k \ge 0$ and the empty product equal to $e$. Induction on $k$ shows $g N g^{-1} \subseteq N$. For $k = 0$, $e N e^{-1} = N$. If the claim holds for $g' = u_2 \cdots u_k$, then $g N g^{-1} = u_1 (g' N g'^{-1}) u_1^{-1}$ (part 7 of [[grp.cosets.conjugation-preserves-structure]]: conjugating by $u_1 g'$ is conjugating by $g'$ and then by $u_1$), and $u_1 (g' N g'^{-1}) u_1^{-1} \subseteq u_1 N u_1^{-1} \subseteq N$, using that conjugation by $u_1$ preserves inclusions and then Step 1.
+
+  So condition 2 holds, and $N \trianglelefteq G$ by [[grp.cosets.normal-subgroup]]. The converse is as in Proof A. $\blacksquare$
+source:
+  path: lessons/groups/cosets/08-normal-subgroups.md
+  first: 294
+  last: 315
+cited_uses:
+- atom: grp.cosets.conjugation-preserves-structure
+  citation: '[[grp.foundations.generated-subgroup]], [[grp.cosets.conjugation-preserves-structure]], [[grp.cosets.normal-subgroup]].'
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.foundations.generated-subgroup]], [[grp.cosets.conjugation-preserves-structure]], [[grp.cosets.normal-subgroup]].'
+- atom: grp.foundations.generated-subgroup
+  citation: '[[grp.foundations.generated-subgroup]], [[grp.cosets.conjugation-preserves-structure]], [[grp.cosets.normal-subgroup]].'
+legacy_target: grp.cosets.normality-on-generators
+references:
+- grp.cosets.conjugation-preserves-structure
+- grp.cosets.normal-subgroup
+- grp.foundations.generated-subgroup
+annotations:
+  uses_note:
+  - '[[grp.foundations.generated-subgroup]], [[grp.cosets.conjugation-preserves-structure]], [[grp.cosets.normal-subgroup]].'
+  packaging:
+  - Induction on the length of a word in the generators of $G$.

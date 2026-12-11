@@ -1,0 +1,33 @@
+id: x.grp.cosets.lagrange.17.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) False.
+
+  (a) Suppose $H$ were finite, with $m$ left cosets. The cosets partition $G$ ([[grp.cosets.coset]]) and each has $|H|$ elements ([[grp.cosets.cosets-same-size]]), so $G$ would have $m |H|$ elements, a finite number. That contradicts $G$ being infinite.
+
+  (b) Let $G$ be the rationals $\mathbb{Q}$ under addition and $H = \mathbb{Z}$, which is infinite. For whole numbers $j \ge 1$, the cosets $2^{-j} + \mathbb{Z}$ are pairwise distinct: for $i < j$ the difference $2^{-i} - 2^{-j}$ lies strictly between $0$ and $1$, so it is not an integer. So $\mathbb{Z}$ has infinitely many cosets in $\mathbb{Q}$.
+
+  (c) Let $G$ be the non-zero real numbers under multiplication. The set $\lbrace 1, -1 \rbrace$ is a subgroup with two elements.
+source:
+  path: lessons/groups/cosets/02-lagrange.md
+  first: 681
+  last: 704
+solves: x.grp.cosets.lagrange.17
+techniques:
+- atom: tech.test-against-infinite-groups
+  citation: '[[tech.test-against-infinite-groups]].'
+references:
+- grp.cosets.coset
+- grp.cosets.cosets-same-size
+- grp.cosets.poincare
+- grp.zoo.q-and-q-mod-z
+- tech.test-against-infinite-groups
+annotations:
+  technique_note:
+  - '[[tech.test-against-infinite-groups]].'
+  related_uses:
+  - Part (a) says a subgroup of finite index in an infinite group is infinite; the finite-index subgroups
+    of an infinite group are the subject of [[grp.cosets.poincare]]. The group $\mathbb{Q}/\mathbb{Z}$
+    built from (b) is infinite and every element has finite order ([[grp.zoo.q-and-q-mod-z]]).

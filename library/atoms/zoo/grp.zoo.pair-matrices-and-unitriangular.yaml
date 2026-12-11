@@ -1,0 +1,32 @@
+id: grp.zoo.pair-matrices-and-unitriangular
+kind: comparison
+cluster: zoo
+status: draft
+body: |-
+  **Two groups of order 8, counted the same way.**
+
+  *Case 1: eight $2 \times 2$ matrices.* Let $M$ be the set of $2 \times 2$ real matrices that have exactly one non-zero entry in each row and each column, that entry being $1$ or $-1$. There are $2$ places for the entry of the first row, then $1$ place for the entry of the second, and $2^2$ choices of signs: $8$ matrices. Each permutes the coordinate axes and preserves lengths, and $M$ is closed under products and inverses. Which $X \in M$ satisfy $X^2 = I$? The diagonal ones, $\pm I$ and $\pm \mathrm{diag}(1, -1)$, all do. Of the other four, $X = \begin{pmatrix} 0 & \varepsilon \\ \delta & 0 \end{pmatrix}$ has $X^2 = \varepsilon\delta I$, so $X^2 = I$ when $\varepsilon = \delta$ and $X^2 = -I$ when $\varepsilon = -\delta$. So $6$ matrices solve $X^2 = I$, and the square of every matrix in $M$ is $I$ or $-I$.
+
+  *Case 2: eight $3 \times 3$ matrices over $\mathbb{F}_2$.* Write
+
+  $$U(a, b, c) = \begin{pmatrix} 1 & a & c \\ 0 & 1 & b \\ 0 & 0 & 1 \end{pmatrix}, \qquad a, b, c \in \mathbb{F}_2 .$$
+
+  Multiplying out gives $U(a, b, c)\, U(a', b', c') = U(a + a',\ b + b',\ c + c' + ab')$, so these $8$ matrices form a group $T$ under multiplication, with $U(a,b,c)^{-1} = U(a, b, c + ab)$. Squaring: $U(a, b, c)^2 = U(2a, 2b, 2c + ab) = U(0, 0, ab)$. So $U(a,b,c)^2 = I$ exactly when $ab = 0$, which holds for $3$ of the $4$ pairs $(a, b)$ and any $c$: $6$ solutions. The square of every element is $I$ or $U(0, 0, 1)$.
+
+  **Prompt.** In each case: how many elements solve $x^2 = e$, and what are the squares of all the elements? Is each group abelian? What do the two groups share, and what does the count of solutions of $x^2 = e$ say about which group of order $8$ each one is?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  Both groups have $6$ solutions of $x^2 = e$ (the identity and five elements of order $2$) and two elements of order $4$, whose squares are a single element $z$ ($-I$ in Case 1, $U(0,0,1)$ in Case 2). In both, $z$ commutes with everything. Neither group is abelian: $\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$ and $\mathrm{diag}(-1, 1)$ do not commute, and $U(1,0,0)\,U(0,1,0) = U(1,1,1)$ while $U(0,1,0)\,U(1,0,0) = U(1,1,0)$.
+
+  The count of solutions of $x^2 = e$ is preserved by isomorphisms, and among the five groups of order $8$ ([[grp.classification.order-8]]) it is $2$ for $C_8$, $4$ for $C_4 \times C_2$, $8$ for $C_2^3$, $2$ for $Q_8$, and $6$ for the symmetries of a square. So both groups are $D_4$. Case 1 is $D_4$ acting on the plane (the definition below), and Case 2 is the realisation of $D_4$ as unitriangular matrices ([[grp.zoo.d4-realisations]]). Exercise 14 proves, without the classification, that $5$ elements of order $2$ force a group of order $8$ to be $D_4$.
+
+  </details>
+source:
+  path: lessons/groups/zoo/06-dihedral-group-of-order-8.md
+  first: 90
+  last: 111
+references:
+- grp.classification.order-8
+- grp.zoo.d4-realisations

@@ -1,0 +1,35 @@
+id: x.grp.products.complements-and-splitting.04.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** Label each pairing by the point that $4$ is paired with in it: $P_1$ by $3$, $P_2$ by $2$, $P_3$ by $1$. Then $s$ sends a permutation of the pairings to the permutation of $1, 2, 3$ that it induces on these labels, extended by fixing $4$. The permutation exchanging $P_1$ and $P_3$ goes to $(1\,3)$. There are exactly four such homomorphisms.
+
+  By [[grp.products.split-iff-section]] the homomorphisms $s$ with $\pi \circ s = \mathrm{id}$ correspond to the complements of $\ker \pi = V_4$, and $s$ is the inverse of $\pi$ restricted to the complement. The complements are the four point stabilisers ([[grp.products.eg-complements-of-klein-in-s4]]), so there are four sections. Take the complement $\mathrm{Stab}(4)$.
+
+  If $\sigma$ fixes $4$, then $\sigma$ sends the pairing in which $4$ is paired with $i$ to the pairing in which $\sigma(4) = 4$ is paired with $\sigma(i)$. So in the labels above, $\pi(\sigma)$ acts on the labels $1, 2, 3$ exactly as $\sigma$ acts on the points $1, 2, 3$. The inverse of $\pi|_{\mathrm{Stab}(4)}$ therefore sends a permutation of the pairings to the permutation of the labels it induces, fixing $4$. Exchanging $P_1$ (label $3$) and $P_3$ (label $1$) while fixing $P_2$ (label $2$) is the permutation $(1\,3)$ of the labels, so $s$ sends it to $(1\,3)$. Check: $(1\,3)$ sends $P_1$ to $\lbrace\lbrace 3, 2 \rbrace, \lbrace 1, 4 \rbrace\rbrace = P_3$ and fixes $P_2$.
+
+  The other three sections are obtained by conjugating this one by the elements of $V_4$, since their images are the conjugates $v\,\mathrm{Stab}(4)\,v^{-1}$. They send the same permutation of the pairings to other elements: the section with image $\mathrm{Stab}(2)$ also sends it to $(1\,3)$, and those with images $\mathrm{Stab}(1)$ and $\mathrm{Stab}(3)$ send it to $(2\,4)$. So without the condition that the image fix $4$, both $(1\,3)$ and $(2\,4)$ are correct answers, each for the sections named.
+source:
+  path: lessons/groups/products/09-complements-and-splitting.md
+  first: 599
+  last: 622
+solves: x.grp.products.complements-and-splitting.04
+techniques:
+- atom: tech.split-with-a-section
+  citation: '[[tech.split-with-a-section]].'
+references:
+- grp.products.eg-complements-of-klein-in-s4
+- grp.products.infinite-cyclic-quotient-splits
+- grp.products.split-iff-section
+- lesson.grp.products.internal-semidirect-product
+- tech.show-normal-as-a-kernel
+- tech.split-with-a-section
+annotations:
+  technique_note:
+  - '[[tech.split-with-a-section]].'
+  related_uses:
+  - The same homomorphism $S_4 \to S_3$ shows that $V_4$ is normal ([[tech.show-normal-as-a-kernel]])
+    and is used to compute $\operatorname{Aut}(V_4)$; the split $S_4 = V_4 \rtimes S_3$ is one of the
+    examples of [[lesson.grp.products.internal-semidirect-product]]. Lifting generators of a quotient
+    to build a section is also how [[grp.products.infinite-cyclic-quotient-splits]] is proved.

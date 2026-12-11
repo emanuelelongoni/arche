@@ -1,0 +1,28 @@
+id: x.grp.permutations.cayley.14.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answer.** Table 1 is coherent, with transition set $\lbrace e, (a\,b)(c\,d), (a\,c)(b\,d), (a\,d)(b\,c) \rbrace$, a Klein four-group. Table 2 is not coherent.
+
+  *Table 1.* From row $1$ to row $2$ the entries change $a \mapsto b$, $b \mapsto a$, $c \mapsto d$, $d \mapsto c$, so $\pi_{12} = (a\,b)(c\,d)$. Likewise $\pi_{13} = (a\,c)(b\,d)$ and $\pi_{14} = (a\,d)(b\,c)$. So $A_1$ is the Klein four-group of $\mathrm{Sym}(\lbrace a, b, c, d \rbrace)$, a subgroup ([[grp.permutations.klein-four-in-s4]]), and by [[grp.permutations.coherent-table-is-coset]] every transition set equals it. As a check, $A_2$: from row $2$, $b\,a\,d\,c$, to row $3$, $c\,d\,a\,b$, the entries change $b \mapsto c$, $a \mapsto d$, $d \mapsto a$, $c \mapsto b$, which is $(a\,d)(b\,c)$, in $A_1$.
+
+  *Table 2.* $A_1 = \lbrace e, (a\,b), (a\,c)(b\,d), (a\,d)(b\,c) \rbrace$. It is not a subgroup: $(a\,b)\,(a\,c)(b\,d) = (a\,c\,b\,d)$, computed right to left, is not in it. From row $2$, $b\,a\,c\,d$: to row $1$ the change is $(a\,b)$; to row $3$, $c\,d\,a\,b$, it is $b \mapsto c$, $a \mapsto d$, $c \mapsto a$, $d \mapsto b$, that is $(a\,d\,b\,c)$; to row $4$, $d\,c\,b\,a$, it is $b \mapsto d$, $a \mapsto c$, $c \mapsto b$, $d \mapsto a$, that is $(a\,c\,b\,d)$. So $A_2 = \lbrace e, (a\,b), (a\,d\,b\,c), (a\,c\,b\,d) \rbrace \ne A_1$, and the table is not coherent.
+source:
+  path: lessons/groups/permutations/07-cayley.md
+  first: 775
+  last: 801
+solves: x.grp.permutations.cayley.14
+techniques: []
+references:
+- grp.free.rows-closed-test
+- grp.permutations.coherent-table-is-coset
+- grp.permutations.eg-cayley-tables-of-arrangements
+- grp.permutations.klein-four-in-s4
+annotations:
+  technique_note:
+  - None from the registry. The transition sets are computed from the definition, and the theorem on coherent
+    tables shortens the check for Table 1.
+  related_uses:
+  - '[[grp.permutations.eg-cayley-tables-of-arrangements]]; Exercise 15; [[grp.free.rows-closed-test]],
+    which decides whether a table is a group table by a related closure test on the rows themselves.'

@@ -1,0 +1,39 @@
+id: grp.extensions.schur-zassenhaus-abelian-kernel
+kind: statement
+cluster: extensions
+status: draft
+body: |-
+  **Theorem (Schur–Zassenhaus, abelian kernel).** Let $G$ be a finite group and $A$ an abelian normal subgroup of $G$ whose order is prime to its index: $\gcd(|A|, [G : A]) = 1$, that is, $A$ is an abelian normal Hall subgroup ([[grp.solvable.hall-subgroup]]).
+
+  1. $A$ has a complement in $G$.
+  2. Any two complements of $A$ are conjugate in $G$, and indeed conjugate by an element of $A$.
+  3. The complements of $A$ are exactly the subgroups of $G$ of order $[G : A]$.
+
+  The proofs use all four hypotheses (finite, abelian, normal, coprime), and three of them cannot be dropped from the statement. Without coprimality, a complement can fail to exist ($\lbrace 0, 2 \rbrace$ in $\mathbb{Z}/4$, [[grp.extensions.false-every-extension-splits]]) or complements can fail to be conjugate ([[grp.extensions.false-complements-are-conjugate]]). Without normality, a Hall subgroup can have no complement ([[grp.extensions.false-hall-subgroup-has-complement]]). Without finiteness, where coprimality has to be replaced by something, a finite kernel with a torsion-free quotient can have non-conjugate complements ([[grp.extensions.false-coprime-without-finiteness]]). The hypothesis that $A$ is abelian can be dropped, but not by these proofs: existence for any normal Hall subgroup is [[grp.solvable.schur-zassenhaus]], proved by reducing to the abelian case, and conjugacy needs more ([[grp.solvable.schur-zassenhaus-conjugacy]]). The same statement is planned in the cluster on solvable groups as [[grp.solvable.schur-zassenhaus-abelian-case]].
+source:
+  path: lessons/groups/extensions/05-derivations-and-schur-zassenhaus.md
+  first: 206
+  last: 214
+references:
+- grp.extensions.false-complements-are-conjugate
+- grp.extensions.false-coprime-without-finiteness
+- grp.extensions.false-every-extension-splits
+- grp.extensions.false-hall-subgroup-has-complement
+- grp.solvable.hall-subgroup
+- grp.solvable.schur-zassenhaus
+- grp.solvable.schur-zassenhaus-abelian-case
+- grp.solvable.schur-zassenhaus-conjugacy
+relations:
+- relation: specialises
+  target: grp.solvable.schur-zassenhaus
+  reason: It is the case of an abelian normal Hall subgroup, with conjugacy of complements added; the
+    general existence proof reduces to this case by induction and the Frattini argument.
+- relation: equivalent-to
+  target: grp.solvable.schur-zassenhaus-abelian-case
+  reason: The two ids name the same statement (an abelian normal Hall subgroup has a complement, and all
+    its complements are conjugate), planned in two clusters with the same two proofs; the duplication
+    is reported for the orchestrating session to resolve.
+- relation: uses
+  target: grp.extensions.order-kills-cohomology
+  reason: Proof A gets existence from H^2 = 0 and conjugacy from H^1 = 0, both by the theorem that |Q|
+    kills cohomology when multiplication by |Q| is bijective on A.

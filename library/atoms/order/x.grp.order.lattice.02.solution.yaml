@@ -1,0 +1,36 @@
+id: x.grp.order.lattice.02.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** (a) True. (b) True. (c) True. (d) False.
+
+  (a) and (b): [[grp.order.eg-divisibility-complete]] shows that every subset of $\mathbb{N}$ has an infimum in $(\mathbb{N}, \mid)$, and so, by statement 1 of [[grp.order.complete-lattice]], that it is a complete lattice, in particular a lattice.
+
+  (c) For positive $a, b$, the numbers $\gcd(a, b)$ and $\operatorname{lcm}(a, b)$ are positive, and they are the infimum and supremum of $a$ and $b$ in $(\mathbb{N}, \mid)$ ([[grp.order.eg-number-orders]]). An infimum or supremum taken in $(\mathbb{N}, \mid)$ that lies in the subset of positive integers is also the infimum or supremum there ([[grp.order.false-supremum-independent-of-ambient]]). So the positive integers form a lattice; indeed a sublattice of $(\mathbb{N}, \mid)$.
+
+  (d) The set of all positive integers has no upper bound among the positive integers: an upper bound $u > 0$ would be a multiple of $u + 1$, and a positive multiple of $u + 1$ is at least $u + 1 > u$. So this set has no supremum, and the lattice is not complete. The set of primes is another subset with no supremum, for the same reason.
+
+  What is missing is $0$. In $(\mathbb{N}, \mid)$ every positive integer divides $0$ and $0$ divides only itself, so $(\mathbb{N}, \mid)$ is the ordinal sum of the positive integers and the one-element poset $\lbrace 0 \rbrace$ ([[grp.order.disjoint-and-ordinal-sum]]): adding $0$ on top supplies the supremum of every infinite set.
+source:
+  path: lessons/groups/order/09-lattice.md
+  first: 564
+  last: 587
+solves: x.grp.order.lattice.02
+techniques: []
+references:
+- grp.order.complete-lattice
+- grp.order.disjoint-and-ordinal-sum
+- grp.order.eg-divisibility-complete
+- grp.order.eg-number-orders
+- grp.order.false-bounded-lattice-is-complete
+- grp.order.false-supremum-independent-of-ambient
+- x.grp.order.lattice.10
+annotations:
+  technique_note:
+  - None from the registry. Parts (a) to (c) quote examples and the definition; part (d) exhibits a subset
+    with no upper bound.
+  related_uses:
+  - '[[x.grp.order.lattice.10]], part (c), uses the positive integers as a sublattice of a complete lattice
+    that is not complete; [[grp.order.false-bounded-lattice-is-complete]] gives lattices with both a least
+    and a greatest element that are still not complete.'

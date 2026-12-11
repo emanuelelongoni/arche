@@ -1,0 +1,36 @@
+id: grp.series.order-from-factors.proof-normal-form-from-transversals
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof B of the order formula: every element has a normal form.**
+
+  *Idea.* Choose one representative of each coset at each level. Then every element of $G$ is, in exactly one way, a product of one chosen representative from each level followed by an element of the last term; count the products.
+
+  For each $i < n$ choose a left transversal $T_i$ of $G_{i+1}$ in $G_i$: a set containing exactly one element of each left coset of $G_{i+1}$ in $G_i$ ([[grp.cosets.transversal]]). Then $|T_i| = [G_i : G_{i+1}]$, and $T_i$ is not empty, because $G_{i+1}$ is itself one of the cosets. Define
+
+  $$\Phi : T_0 \times T_1 \times \cdots \times T_{n-1} \to \lbrace \text{left cosets of } G_n \text{ in } G \rbrace, \qquad (t_0, \dots, t_{n-1}) \mapsto t_0 t_1 \cdots t_{n-1}\, G_n .$$
+
+  *$\Phi$ is surjective.* Let $g \in G$. Since $g \in G_0$, it lies in exactly one left coset of $G_1$ in $G_0$; let $t_0 \in T_0$ be the representative of that coset, so $g \in t_0 G_1$ and $g_1 = t_0^{-1} g$ lies in $G_1$. Repeat with $g_1$ in place of $g$: there is $t_1 \in T_1$ with $g_2 = t_1^{-1} g_1 \in G_2$. After $n$ steps, $g_n = t_{n-1}^{-1} \cdots t_1^{-1} t_0^{-1} g$ lies in $G_n$, so $g = t_0 t_1 \cdots t_{n-1} g_n$ and $g G_n = t_0 \cdots t_{n-1} G_n = \Phi(t_0, \dots, t_{n-1})$.
+
+  *$\Phi$ is injective,* by induction on $n$; for $n = 0$ both sides have one element. Suppose $t_0 t_1 \cdots t_{n-1} G_n = u_0 u_1 \cdots u_{n-1} G_n$ with $t_i, u_i \in T_i$. Then $u_0 u_1 \cdots u_{n-1} = t_0 t_1 \cdots t_{n-1} h$ for some $h \in G_n$. Every $t_i$ and $u_i$ with $i \ge 1$ lies in $G_i \le G_1$, and $h \in G_n \le G_1$; so the element $x = u_0 (u_1 \cdots u_{n-1}) = t_0 (t_1 \cdots t_{n-1} h)$ lies in both $u_0 G_1$ and $t_0 G_1$. Two left cosets with a common element are equal, so $u_0 G_1 = t_0 G_1$, and since $T_0$ holds only one element of each coset, $u_0 = t_0$. Cancelling it leaves $t_1 \cdots t_{n-1} G_n = u_1 \cdots u_{n-1} G_n$, an equality of cosets of $G_n$ in $G_1$ for the chain $G_1 \ge \cdots \ge G_n$ of $n - 1$ steps, and the induction hypothesis gives $t_i = u_i$ for every $i \ge 1$.
+
+  So $\Phi$ is a bijection and $[G : G_n] = |T_0| \cdot |T_1| \cdots |T_{n-1}|$, the product of the indices, as an equality of cardinals. A product of finitely many non-empty sets is finite exactly when each of them is, which gives statement 1. Statement 2 follows from statement 1 as in Proof A. $\blacksquare$
+source:
+  path: lessons/groups/series/02-series-and-refinements.md
+  first: 220
+  last: 239
+cited_uses:
+- atom: grp.cosets.quotient-group
+  citation: '[[grp.cosets.transversal]], [[grp.cosets.quotient-group]].'
+- atom: grp.cosets.transversal
+  citation: '[[grp.cosets.transversal]], [[grp.cosets.quotient-group]].'
+legacy_target: grp.series.order-from-factors
+references:
+- grp.cosets.quotient-group
+- grp.cosets.transversal
+annotations:
+  uses_note:
+  - '[[grp.cosets.transversal]], [[grp.cosets.quotient-group]].'
+  packaging:
+  - An explicit bijection; injectivity by induction on $n$.

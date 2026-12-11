@@ -1,0 +1,22 @@
+id: tech.check-well-definedness.eg-rank
+kind: example
+cluster: techniques
+status: draft
+body: |-
+  **The rank of a free abelian group.** *Serves* [[grp.abelian.rank-well-defined]].
+
+  Let $F$ be an abelian group, written additively, with a basis $e_1, \dots, e_n$: every element of $F$ is $a_1 e_1 + \dots + a_n e_n$ for exactly one list of integers $a_1, \dots, a_n$. Bases here are finite lists. The rank is defined as "the number of elements of a basis", which chooses a basis. If $f_1, \dots, f_m$ is a second basis, writing each $f_j$ in the $e_i$ and each $e_i$ in the $f_j$ gives an integer matrix $P$ with $n$ rows and $m$ columns and an integer matrix $Q$ with $m$ rows and $n$ columns such that $PQ = I_n$ and $QP = I_m$, where $I_n$ is the identity matrix of size $n$. One way to finish uses traces: for any $P$ of size $n \times m$ and $Q$ of size $m \times n$, $\operatorname{tr}(PQ) = \sum_{i, j} P_{ij} Q_{ji} = \operatorname{tr}(QP)$, so $n = \operatorname{tr}(I_n) = \operatorname{tr}(PQ) = \operatorname{tr}(QP) = \operatorname{tr}(I_m) = m$. That route needs the matrices of a change of basis, and these exist only because $F$ is abelian. The route below uses no matrices: it compares each basis with a quantity that needs no basis, the quotient $F/2F$, where $2F = \lbrace 2x : x \in F \rbrace$. The same comparison, through the quotient by the squares or through the homomorphisms to $C_2$, proves that the rank of a free group is well defined ([[grp.free.rank]]), where the group is not abelian and a change of basis has no matrix.
+
+  Given the basis $e_1, \dots, e_n$, the rule $a_1 e_1 + \dots + a_n e_n \mapsto (a_1 \bmod 2, \dots, a_n \bmod 2)$ is a map $F \to (\mathbb{Z}/2)^n$, because the coefficients are unique. It is a homomorphism: adding $\sum a_i e_i$ and $\sum b_i e_i$ gives $\sum (a_i + b_i) e_i$, so by uniqueness the coefficients of a sum are the sums of the coefficients. It is onto: a list of residues $(c_1, \dots, c_n)$ with each $c_i \in \lbrace 0, 1 \rbrace$ is the image of $c_1 e_1 + \dots + c_n e_n$. Its kernel is the set of elements all of whose coefficients are even, which is $2F$: such an element is $2 \sum (a_i/2) e_i$, and conversely $2 \sum b_i e_i$ has the even coefficients $2 b_i$. By [[grp.homs.first-isomorphism]], $F/2F \cong (\mathbb{Z}/2)^n$ has $2^n$ elements. The same argument with the basis $f_1, \dots, f_m$ gives $\lvert F/2F \rvert = 2^m$. So $2^n = 2^m$ and $n = m$.
+
+  For instance $(1, 0), (0, 1)$ and $(2, 1), (1, 1)$ are two bases of $\mathbb{Z}^2$; the second is a basis because $(a, b) = (a - b)(2, 1) + (2b - a)(1, 1)$, with coefficients that are forced, as the matrix of the two vectors has determinant $2 \cdot 1 - 1 \cdot 1 = 1$. Both have $2$ elements, and $\mathbb{Z}^2/2\mathbb{Z}^2$ has $4$.
+
+  The disguise is that no map appears: the definition chooses a basis, and the check is a comparison of two bases through a number, $\lvert F/2F \rvert$, defined with no choice (the move's third form), not a substitution of one name into a rule.
+source:
+  path: lessons/techniques/check-well-definedness.md
+  first: 165
+  last: 175
+references:
+- grp.abelian.rank-well-defined
+- grp.free.rank
+- grp.homs.first-isomorphism

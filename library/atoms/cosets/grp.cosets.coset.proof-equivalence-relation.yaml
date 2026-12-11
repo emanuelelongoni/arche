@@ -1,0 +1,41 @@
+id: grp.cosets.coset.proof-equivalence-relation
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof A that the cosets partition $G$: an equivalence relation.**
+
+  *Idea.* Call $a$ and $b$ related when $a^{-1} b \in H$. The three properties of an equivalence relation come one each from the three conditions defining a subgroup, and the class of $a$ is $aH$.
+
+  Define $a \sim b$ to mean $a^{-1} b \in H$.
+
+  *Reflexive.* $a^{-1} a = e \in H$, because a subgroup contains the identity. So $a \sim a$.
+
+  *Symmetric.* If $a^{-1} b \in H$, then its inverse $(a^{-1} b)^{-1} = b^{-1} a$ lies in $H$, because a subgroup contains inverses ([[grp.foundations.inverse-of-product]] gives the inverse). So $b \sim a$.
+
+  *Transitive.* If $a^{-1} b \in H$ and $b^{-1} c \in H$, their product $(a^{-1} b)(b^{-1} c) = a^{-1} c$ lies in $H$, because a subgroup is closed under products. So $a \sim c$.
+
+  *The classes.* The class of $a$ is $\lbrace b \in G : a^{-1} b \in H \rbrace$. For $b \in G$, $a^{-1} b = h$ with $h \in H$ holds exactly when $b = ah$ with $h \in H$, that is, when $b \in aH$. So the class of $a$ is $aH$.
+
+  The classes of an equivalence relation partition the set on which it is defined ([[grp.order.equivalence-and-partition]]), so the left cosets partition $G$. For right cosets, define $a \approx b$ to mean $b a^{-1} \in H$; the same three steps, with products taken in the other order, show that $\approx$ is an equivalence relation whose class of $a$ is $Ha$. $\blacksquare$
+source:
+  path: lessons/groups/cosets/01-cosets.md
+  first: 191
+  last: 210
+cited_uses:
+- atom: grp.foundations.inverse-of-product
+  citation: '[[grp.foundations.subgroup]], [[grp.foundations.inverse-of-product]], [[grp.order.equivalence-and-partition]].'
+- atom: grp.foundations.subgroup
+  citation: '[[grp.foundations.subgroup]], [[grp.foundations.inverse-of-product]], [[grp.order.equivalence-and-partition]].'
+- atom: grp.order.equivalence-and-partition
+  citation: '[[grp.foundations.subgroup]], [[grp.foundations.inverse-of-product]], [[grp.order.equivalence-and-partition]].'
+legacy_target: grp.cosets.coset
+references:
+- grp.foundations.inverse-of-product
+- grp.foundations.subgroup
+- grp.order.equivalence-and-partition
+annotations:
+  uses_note:
+  - '[[grp.foundations.subgroup]], [[grp.foundations.inverse-of-product]], [[grp.order.equivalence-and-partition]].'
+  packaging:
+  - Direct.

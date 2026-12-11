@@ -1,0 +1,35 @@
+id: grp.permutations.cycle-type-of-a-translation.proof-every-point-returns-after-m-steps
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  **Proof B of the cycle type of a translation: every point returns after exactly $m$ steps.**
+
+  *Idea.* The length of the cycle through $x$ is the least $k > 0$ with $\lambda(g)^k(x) = x$, and that equation does not depend on $x$.
+
+  *Proof.* The cycle of a permutation $\sigma$ of a finite set through a point $x$ has length equal to the least $k \ge 1$ with $\sigma^k(x) = x$ ([[grp.permutations.cycle-decomposition]]). For $\sigma = \lambda(g)$ and any $x$, $\sigma^k(x) = g^k x$, which equals $x$ exactly when $g^k = e$, by cancelling $x$ on the right; and $g^k = e$ exactly when $m$ divides $k$ ([[grp.foundations.order-of-element]]). So the least such $k$ is $m$, for every $x$. Every cycle of $\lambda(g)$ therefore has length $m$. The cycles partition the $n$ points of $G$, so $m$ divides $n$ and there are $n/m$ cycles. The points visited are $g^k x$, precisely the right coset $\langle g\rangle x$. For $\rho(g)$ the iterates are $xg^{-k}$, precisely the left coset $x\langle g\rangle$, with the same return time. In either case the sign is $(-1)^{(m-1)n/m}$ by multiplying the signs of the cycles.
+source:
+  path: lessons/groups/permutations/07-cayley.md
+  first: 283
+  last: 295
+cited_uses:
+- atom: grp.foundations.order-of-element
+  citation: '[[grp.permutations.cycle-decomposition]], [[grp.foundations.order-of-element]], and for statement
+    3 [[grp.permutations.sign-of-a-cycle]].'
+- atom: grp.permutations.cycle-decomposition
+  citation: '[[grp.permutations.cycle-decomposition]], [[grp.foundations.order-of-element]], and for statement
+    3 [[grp.permutations.sign-of-a-cycle]].'
+- atom: grp.permutations.sign-of-a-cycle
+  citation: '[[grp.permutations.cycle-decomposition]], [[grp.foundations.order-of-element]], and for statement
+    3 [[grp.permutations.sign-of-a-cycle]].'
+legacy_target: grp.permutations.cycle-type-of-a-translation
+references:
+- grp.foundations.order-of-element
+- grp.permutations.cycle-decomposition
+- grp.permutations.sign-of-a-cycle
+annotations:
+  uses_note:
+  - '[[grp.permutations.cycle-decomposition]], [[grp.foundations.order-of-element]], and for statement
+    3 [[grp.permutations.sign-of-a-cycle]].'
+  packaging:
+  - Direct.

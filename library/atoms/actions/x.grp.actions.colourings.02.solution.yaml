@@ -1,0 +1,35 @@
+id: x.grp.actions.colourings.02.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** (a) $13$. (b) $3$. (c) $92$.
+
+  The molecules are the colourings of the six corners of a hexagon up to the group $D_6$ of order $12$, that is bracelets of $6$ beads.
+
+  (a) By [[grp.actions.bracelet-count]] with $n = 6$, $k = 2$: $N(6, 2) = 14$ and $B = 14/2 + (2^3 + 2^4)/4 = 7 + 6 = 13$.
+
+  (b) Restrict to the colourings with exactly two chlorine atoms, a set of $\binom62 = 15$ colourings carried to itself by every symmetry. The identity fixes all $15$. A rotation fixes such a colouring only if it is constant on each cycle; the rotations through $1, 2, 4, 5$ steps have cycles of length $6$ or $3$, too long for two chlorines, and the half turn has three $2$-cycles, so it fixes the $3$ colourings with the chlorines opposite. A reflection through two opposite corners has $2$ fixed corners and two $2$-cycles: it fixes the colouring with chlorine on both fixed corners and the $2$ with chlorine on one $2$-cycle, $3$ in all; there are three such reflections. A reflection through midpoints of opposite sides has three $2$-cycles: $3$ each, three reflections. By [[grp.actions.orbit-counting]], $(15 + 3 + 9 + 9)/12 = 36/12 = 3$. The three are the chlorines on adjacent corners, on two corners with one corner between them, and on opposite corners.
+
+  (c) $N(6, 3) = 130$ and $B = 130/2 + (27 + 81)/4 = 65 + 27 = 92$.
+source:
+  path: lessons/groups/actions/12-colourings.md
+  first: 457
+  last: 482
+solves: x.grp.actions.colourings.02
+techniques:
+- atom: tech.count-orbits-by-averaging
+  citation: '[[tech.count-orbits-by-averaging]].'
+references:
+- grp.actions.bracelet-count
+- grp.actions.eg-graphs-on-four-vertices
+- grp.actions.eg-six-bead-inventory
+- grp.actions.orbit-counting
+- tech.count-orbits-by-averaging
+annotations:
+  technique_note:
+  - '[[tech.count-orbits-by-averaging]].'
+  related_uses:
+  - '[[grp.actions.eg-six-bead-inventory]] reaches the count in (b), for rotations alone, by the cycle
+    index; [[grp.actions.eg-graphs-on-four-vertices]] counts graphs, another kind of chemical-looking
+    object, by the same average.'

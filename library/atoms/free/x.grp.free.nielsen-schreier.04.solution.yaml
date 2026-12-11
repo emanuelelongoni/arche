@@ -1,0 +1,36 @@
+id: x.grp.free.nielsen-schreier.04.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  The cosets correspond to the integers, and $T = \lbrace a^n : n \in \mathbb{Z} \rbrace$ has one word with each exponent sum and is closed under prefixes. The representative of a word with exponent sum $n$ is $a^n$. For every $n$,
+
+  $$\gamma(a^n, a) = a^{n+1} \cdot a^{-(n+1)} = e, \qquad \gamma(a^n, b) = a^n b\, a^{-(n+1)} .$$
+
+  By [[grp.free.schreier-basis]], $H$ is free on the elements $d_n = a^n b\, a^{-(n+1)}$, $n \in \mathbb{Z}$, and these are pairwise different. For example $d_0 = ba^{-1}$ and $d_{-1} = a^{-1}b$.
+
+  $H$ is not finitely generated. Finitely many elements of $H$ are products of finitely many $d_n^{\pm 1}$, so they lie in $\langle d_n : n \in I \rangle$ for a finite set $I$. For $k \notin I$ the homomorphism $H \to C_2$ that sends $d_k$ to the generator and the other basis elements to the identity is trivial on that subgroup and not on $d_k$. So no finite set generates $H$.
+source:
+  path: lessons/groups/free/13-nielsen-schreier.md
+  first: 720
+  last: 739
+solves: x.grp.free.nielsen-schreier.04
+techniques:
+- atom: tech.extend-from-a-free-basis
+  citation: '[[tech.rewrite-along-a-transversal]]; [[tech.extend-from-a-free-basis]] for the homomorphism
+    to $C_2$.'
+- atom: tech.rewrite-along-a-transversal
+  citation: '[[tech.rewrite-along-a-transversal]]; [[tech.extend-from-a-free-basis]] for the homomorphism
+    to $C_2$.'
+references:
+- grp.free.eg-normal-closure-of-a-by-a-transversal
+- grp.free.kernel-to-z2-infinite-rank
+- grp.free.schreier-basis
+- tech.extend-from-a-free-basis
+- tech.rewrite-along-a-transversal
+annotations:
+  technique_note:
+  - '[[tech.rewrite-along-a-transversal]]; [[tech.extend-from-a-free-basis]] for the homomorphism to $C_2$.'
+  related_uses:
+  - '[[grp.free.eg-normal-closure-of-a-by-a-transversal]]; [[grp.free.kernel-to-z2-infinite-rank]], where
+    the same is done for the kernel of the map onto $\mathbb{Z} \times \mathbb{Z}$.'

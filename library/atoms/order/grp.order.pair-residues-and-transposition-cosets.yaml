@@ -1,0 +1,32 @@
+id: grp.order.pair-residues-and-transposition-cosets
+kind: comparison
+cluster: order
+status: draft
+body: |-
+  **Two ways of adding classes, one of which fails.**
+
+  *Case 1: adding residues modulo $6$.* The class $[2]_6$ can be named by $2$ or by $8$, and $[5]_6$ by $5$ or by $-1$. Add the names: $2 + 5 = 7$ and $8 + (-1) = 7$. Here the sums happen to be equal, but they need not be: $8 + 5 = 13$ is a different integer. What does not change is the class of the sum: $7$ and $13$ both lie in $[1]_6$. The reason is that changing a name means adding a multiple of $6$. If $x' = x + 6a$ and $y' = y + 6b$ then $x' + y' = (x + y) + 6(a + b)$, and that lies in the class of $x + y$. So "the class of a sum of names" depends only on the two classes, and the rule $[x]_6 + [y]_6 = [x + y]_6$ is an addition on $\mathbb{Z}/6$.
+
+  *Case 2: "multiplying" the left cosets of a subgroup of $S_3$.* Let $H = \lbrace e, (1\,2) \rbrace$ in $S_3$. Its left cosets are
+
+  $$H = \lbrace e, (1\,2) \rbrace, \qquad (1\,3)H = \lbrace (1\,3), (1\,2\,3) \rbrace, \qquad (2\,3)H = \lbrace (2\,3), (1\,3\,2) \rbrace .$$
+
+  Here $(1\,3)(1\,2) = (1\,2\,3)$: apply $(1\,2)$ first, so $1 \mapsto 2 \mapsto 2$, $2 \mapsto 1 \mapsto 3$, $3 \mapsto 3 \mapsto 1$. So the coset $(1\,3)H$ can be named by $(1\,3)$ or by $(1\,2\,3)$. Try the rule $(xH)(yH) = xyH$ with $yH = (1\,3)H$, named by $(1\,3)$, and $xH = (1\,3)H$ named in its two ways:
+
+  $$(1\,3)(1\,3) = e, \qquad (1\,2\,3)(1\,3) = (2\,3) .$$
+
+  The first lies in the coset $H$ and the second in the coset $(2\,3)H$. One coset, two names, two different answers: the rule does not define a product of cosets of $H$.
+
+  **Prompt.** In each case a rule is given on names (representatives) of classes. What would have to be true of the rule for it to define something on the classes themselves? In Case 1, which property of the relation "differ by a multiple of $6$" did the argument use? In Case 2, which step of the same argument breaks?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  In both, a rule is written in terms of representatives, and it defines something on classes exactly when replacing a representative by another one of the same class does not change the class of the result. That is the only thing to check. In Case 1 it holds because "$x' - x$ is a multiple of $6$" survives adding the same integer: from $x' \sim x$ one gets $x' + y \sim x + y$, and similarly in the second argument. In Case 2 the relation is "$x^{-1} x' \in H$", which survives multiplying on the left, $(zx)^{-1}(zx') = x^{-1} x'$, but not on the right: $(1\,3) \sim (1\,2\,3)$, and multiplying both on the right by $(1\,3)$ gives $e$ and $(2\,3)$, which are not related. The step that breaks is compatibility with multiplication on one side. The theorem on operations below says that compatibility on both sides is exactly what is needed, and the theorem on congruences says that for cosets of a subgroup this happens exactly when the subgroup is normal.
+
+  </details>
+source:
+  path: lessons/groups/order/03-well-defined-map.md
+  first: 76
+  last: 99
+references: []

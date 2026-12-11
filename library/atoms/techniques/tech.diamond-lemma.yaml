@@ -1,0 +1,33 @@
+id: tech.diamond-lemma
+kind: technique
+cluster: techniques
+status: draft
+body: To show a terminating rewriting system has unique normal forms, show that any two single rewrites
+  of a word can be continued to a common word (local confluence), then induct on the termination order.
+source:
+  path: lessons/groups/free/proposals.yaml
+details:
+  id: tech.diamond-lemma
+  name: Join two one-step rewrites
+  move: To show a terminating rewriting system has unique normal forms, show that any two single rewrites
+    of a word can be continued to a common word (local confluence), then induct on the termination order.
+  instances:
+  - grp.free.confluence-lemma
+  - grp.free.reduced-words
+  - grp.free.false-local-confluence-suffices
+  near:
+  - tech.rewrite-to-a-normal-form
+references: []
+relations:
+- relation: catalogue-instance
+  target: grp.free.confluence-lemma
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.free.false-local-confluence-suffices
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.free.reduced-words
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: confusable-with
+  target: tech.rewrite-to-a-normal-form
+  reason: The technique catalogue identifies these moves as easily confused.

@@ -1,0 +1,15 @@
+id: grp.products.false-d2n-is-dn-times-c2.witness
+kind: witness
+cluster: products
+status: draft
+body: |-
+  $n = 2$: $D_4$ is not abelian, and $D_2 \times C_2$ is a product of three groups of order $2$, which is abelian.
+
+  *The step that fails.* For a direct product the subgroups $\langle r^2, s \rangle$ and $\langle r^n \rangle$ must meet only in $e$. When $n$ is even, $r^n = (r^2)^{n/2}$ lies in $\langle r^2, s \rangle$. When $n$ is odd the argument is sound, and the statement is true (Exercise 6(b)). It is false for every even $n$: the centre of $D_{2n}$ has order $2$ (Exercise 4), while the centre of $D_n \times C_2$ is $Z(D_n) \times C_2$ ([[grp.products.centre-of-product]]), of order $4$ for even $n \ge 4$ and of order $8$ for $n = 2$. Exercise 13 looks at the failing step once more.
+source:
+  path: lessons/groups/products/10-semidirect-families.md
+  first: 620
+  last: 628
+refutes: grp.products.false-d2n-is-dn-times-c2
+references:
+- grp.products.centre-of-product

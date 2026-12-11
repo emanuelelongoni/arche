@@ -1,0 +1,34 @@
+id: grp.solvable.supersolvable-maximal-subgroups-prime-index.proof-index-of-a-chief-factor
+kind: proof
+cluster: solvable
+status: draft
+body: |-
+  **Proof A that maximal subgroups have prime index: the index is the order of a chief factor.**
+
+  *Idea.* In a solvable group the index of a maximal subgroup is the order of a minimal normal subgroup of a quotient, and in a supersolvable group those orders are primes.
+
+  $G$ is solvable ([[grp.solvable.supersolvable-closure]], part 5). Let $K$ be the core of $M$, the intersection of its conjugates, a normal subgroup of $G$ inside $M$. Since $K \le M < G$, the group $G/K$ is not trivial, so it has a minimal normal subgroup. By [[grp.solvable.maximal-subgroup-prime-power-index]] every minimal normal subgroup of $G/K$ has order $[G:M]$. The group $G/K$ is supersolvable ([[grp.solvable.supersolvable-closure]], part 2), so its minimal normal subgroups have prime order ([[grp.solvable.supersolvable-chief-factors]]). So $[G:M]$ is a prime. $\blacksquare$
+source:
+  path: lessons/groups/solvable/09-supersolvable-groups.md
+  first: 388
+  last: 397
+cited_uses:
+- atom: grp.solvable.maximal-subgroup-prime-power-index
+  citation: '[[grp.solvable.supersolvable-closure]], [[grp.solvable.maximal-subgroup-prime-power-index]],
+    [[grp.solvable.supersolvable-chief-factors]].'
+- atom: grp.solvable.supersolvable-chief-factors
+  citation: '[[grp.solvable.supersolvable-closure]], [[grp.solvable.maximal-subgroup-prime-power-index]],
+    [[grp.solvable.supersolvable-chief-factors]].'
+- atom: grp.solvable.supersolvable-closure
+  citation: '[[grp.solvable.supersolvable-closure]], [[grp.solvable.maximal-subgroup-prime-power-index]],
+    [[grp.solvable.supersolvable-chief-factors]].'
+legacy_target: grp.solvable.supersolvable-maximal-subgroups-prime-index
+references:
+- grp.solvable.maximal-subgroup-prime-power-index
+- grp.solvable.supersolvable-chief-factors
+- grp.solvable.supersolvable-closure
+annotations:
+  uses_note:
+  - '[[grp.solvable.supersolvable-closure]], [[grp.solvable.maximal-subgroup-prime-power-index]], [[grp.solvable.supersolvable-chief-factors]].'
+  packaging:
+  - Direct.

@@ -1,0 +1,20 @@
+id: grp.solvable.supersolvable-maximal-subgroups-prime-index
+kind: statement
+cluster: solvable
+status: draft
+body: |-
+  **Theorem (maximal subgroups have prime index).** Let $G$ be a finite supersolvable group and $M$ a maximal subgroup of $G$. Then $[G:M]$ is a prime.
+
+  In a finite solvable group the index is only a prime power, and need not be a prime ([[grp.solvable.maximal-subgroup-prime-power-index]], [[grp.solvable.false-maximal-subgroup-has-prime-index]]). The converse of this theorem is true and is stated next.
+source:
+  path: lessons/groups/solvable/09-supersolvable-groups.md
+  first: 225
+  last: 229
+references:
+- grp.solvable.false-maximal-subgroup-has-prime-index
+- grp.solvable.maximal-subgroup-prime-power-index
+relations:
+- relation: uses
+  target: grp.solvable.maximal-subgroup-prime-power-index
+  reason: Proof A reads the index of a maximal subgroup as the order of a minimal normal subgroup of a
+    quotient, which that theorem gives, and supersolvability makes that order prime.

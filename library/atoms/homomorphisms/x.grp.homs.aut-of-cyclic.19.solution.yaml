@@ -1,0 +1,37 @@
+id: x.grp.homs.aut-of-cyclic.19.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  (a) Let $c = g + tp$. It is a primitive root modulo $p$, since $c \equiv g$. Its order modulo $p^2$ is a multiple of $p - 1$ (reduction modulo $p$ is a homomorphism and [[grp.homs.order-of-image-element]]) and divides $p(p - 1)$ ([[grp.cosets.lagrange]]), so it is $p - 1$ or $p(p-1)$; it is $p - 1$ exactly when $c^{p-1} \equiv 1 \pmod{p^2}$. Expand by the binomial theorem; the terms with $(tp)^i$, $i \ge 2$, are divisible by $p^2$:
+
+  $$c^{p-1} \equiv g^{p-1} + (p-1) g^{p-2} tp \equiv g^{p-1} - t p\, g^{p-2} \pmod{p^2} .$$
+
+  By Fermat ([[grp.cosets.fermat-euler]]) $g^{p-1} = 1 + ps$ for an integer $s$. So $c^{p-1} \equiv 1 + p(s - t g^{p-2}) \pmod{p^2}$, and this is $1$ exactly when $p$ divides $s - t g^{p-2}$, that is $t \equiv s \cdot (g^{p-2})^{-1} \pmod p$, where the inverse exists because $p \nmid g$. Exactly one $t$ with $0 \le t \le p - 1$ satisfies this. So exactly $p - 1$ of the $p$ lifts are primitive roots modulo $p^2$.
+
+  (b) Every primitive root modulo $p^2$ reduces to a primitive root modulo $p$, because reduction $(\mathbb{Z}/p^2)^\times \to (\mathbb{Z}/p)^\times$ is a surjective homomorphism (an integer prime to $p$ is a unit for both), and a surjective homomorphism carries a generator to a generator. The residues modulo $p^2$ that reduce to a given class modulo $p$ are its $p$ lifts $g + tp$. There are $\varphi(p - 1)$ primitive roots modulo $p$ (the generators of a cyclic group of order $p - 1$, [[grp.foundations.generators-of-cyclic]]), and each has $p - 1$ lifts that are primitive roots modulo $p^2$, by (a). So there are $(p - 1)\varphi(p - 1)$ primitive roots modulo $p^2$. A cyclic group of order $\varphi(p^2) = p(p-1)$ has $\varphi(p(p-1)) = \varphi(p)\varphi(p-1) = (p-1)\varphi(p-1)$ generators, using $\gcd(p, p-1) = 1$ ([[grp.homs.units-mod-n-decomposition]]). The two counts agree. $\blacksquare$
+
+  For $p = 5$, $g = 2$: the lifts are $2, 7, 12, 17, 22$, and all but $7$ are primitive roots modulo $25$; there are $4 \cdot \varphi(4) = 8$ primitive roots modulo $25$ in all.
+source:
+  path: lessons/groups/homomorphisms/10-aut-of-cyclic.md
+  first: 874
+  last: 895
+solves: x.grp.homs.aut-of-cyclic.19
+techniques:
+- atom: tech.expand-one-plus-nilpotent-binomially
+  citation: '[[tech.expand-one-plus-nilpotent-binomially]].'
+references:
+- grp.cosets.fermat-euler
+- grp.cosets.lagrange
+- grp.foundations.generators-of-cyclic
+- grp.homs.order-of-image-element
+- grp.homs.units-mod-n-decomposition
+- grp.homs.units-mod-odd-prime-power
+- tech.expand-one-plus-nilpotent-binomially
+annotations:
+  technique_note:
+  - '[[tech.expand-one-plus-nilpotent-binomially]].'
+  related_uses:
+  - The same expansion proves the second claim of part 3 of [[grp.homs.units-mod-odd-prime-power]], which
+    is the case of (a) saying at least one of $t = 0, 1$ works; counting generators of a cyclic group
+    by $\varphi$ is [[grp.foundations.generators-of-cyclic]].

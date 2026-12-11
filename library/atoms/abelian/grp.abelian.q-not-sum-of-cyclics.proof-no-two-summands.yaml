@@ -1,0 +1,27 @@
+id: grp.abelian.q-not-sum-of-cyclics.proof-no-two-summands
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **Proof A ($\mathbb{Q}$ cannot be split, so a sum of cyclic groups equal to it would be cyclic).**
+
+  *Idea.* Two different summands of a direct sum meet only in $0$, and two non-zero subgroups of $\mathbb{Q}$ never do. So a direct sum of cyclic subgroups inside $\mathbb{Q}$ has at most one summand.
+
+  Let $S$ be a subgroup of $\mathbb{Q}$ that is a direct sum of cyclic groups. By part 3 of [[grp.abelian.finitely-generated-subgroups-of-q]], $S$ is cyclic. So a subgroup of $\mathbb{Q}$ that is not cyclic is not a direct sum of cyclic groups: this is part 2 of the theorem. By part 4 of the same theorem $\mathbb{Q}$ is not cyclic, which gives part 1, and $\mathbb{Z}[1/m]$ is not cyclic for $m \ge 2$, which gives the instance named in part 2. $\blacksquare$
+source:
+  path: lessons/groups/abelian/12-not-sums-of-cyclics.md
+  first: 281
+  last: 290
+cited_uses:
+- atom: grp.abelian.finitely-generated-subgroups-of-q
+  citation: '[[grp.abelian.finitely-generated-subgroups-of-q]] (parts 2, 3 and 4). Nothing about divisibility
+    by all $n$.'
+legacy_target: grp.abelian.q-not-sum-of-cyclics
+references:
+- grp.abelian.finitely-generated-subgroups-of-q
+annotations:
+  uses_note:
+  - '[[grp.abelian.finitely-generated-subgroups-of-q]] (parts 2, 3 and 4). Nothing about divisibility
+    by all $n$.'
+  packaging:
+  - Contrapositive.

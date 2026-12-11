@@ -1,0 +1,54 @@
+id: x.grp.actions.classes-and-subgroups.17.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  *Claim.* Let $a, b$ be positive integers and $q = a/b$. If $q = 1/m_1 + \cdots + 1/m_k$ with positive integers $m_i$, then every $m_i \le (kb)^{2^{k-1}}$.
+
+  The claim is proved by induction on $k$, for all $a$ and $b$ at once.
+
+  *$k = 1$.* $m_1 = 1/q = b/a \le b$.
+
+  *From $k - 1$ to $k$, for $k \ge 2$.* Let $m$ be the least of the $m_i$. As in Proof A of [[grp.actions.unit-fraction-equation-finite]], $m \le k/q = kb/a \le kb$, and $kb \le (kb)^{2^{k-1}}$ because $kb \ge 1$. The other $k - 1$ entries satisfy
+
+  $$q - \frac{1}{m} = \frac{am - b}{bm} ,$$
+
+  a positive rational number, so $am - b \ge 1$, and it is written with denominator $b' = bm \le kb^2$. By the induction hypothesis for $k - 1$, with numerator $am - b$ and denominator $b'$, each of them is at most
+
+  $$\bigl((k-1)\, b'\bigr)^{2^{k-2}} \le \bigl(k \cdot kb^2\bigr)^{2^{k-2}} = (kb)^{2 \cdot 2^{k-2}} = (kb)^{2^{k-1}} .$$
+
+  This proves the claim.
+
+  *The groups.* If $G$ has exactly $k$ classes, the centraliser orders of representatives form a solution of $1 = 1/m_1 + \cdots + 1/m_k$ that contains $|G|$, as in the proof of [[grp.actions.finitely-many-groups-with-k-classes]]. Apply the claim with $a = b = 1$: $|G| \le k^{2^{k-1}}$. $\blacksquare$
+
+  For $k = 1, 2, 3$ the bound is $1^1 = 1$, $2^2 = 4$ and $3^4 = 81$, against the true largest orders $1$, $2$, $6$ ([[grp.actions.few-classes]]); for $k = 4$ it is $4^8 = 65536$, against $12$ (Exercise 16). The bound is far from sharp.
+source:
+  path: lessons/groups/actions/11-classes-and-subgroups.md
+  first: 930
+  last: 961
+solves: x.grp.actions.classes-and-subgroups.17
+techniques:
+- atom: tech.choose-an-extremal-object
+  citation: '[[tech.strengthen-the-statement-to-induct]]: the claim is made for every positive rational
+    with a named denominator, because removing a term changes both; [[tech.choose-an-extremal-object]]:
+    the least denominator is bounded first.'
+- atom: tech.strengthen-the-statement-to-induct
+  citation: '[[tech.strengthen-the-statement-to-induct]]: the claim is made for every positive rational
+    with a named denominator, because removing a term changes both; [[tech.choose-an-extremal-object]]:
+    the least denominator is bounded first.'
+references:
+- grp.actions.few-classes
+- grp.actions.finitely-many-groups-with-k-classes
+- grp.actions.unit-fraction-equation-finite
+- grp.linear.finite-subgroups-of-so3
+- tech.choose-an-extremal-object
+- tech.strengthen-the-statement-to-induct
+annotations:
+  technique_note:
+  - '[[tech.strengthen-the-statement-to-induct]]: the claim is made for every positive rational with a
+    named denominator, because removing a term changes both; [[tech.choose-an-extremal-object]]: the least
+    denominator is bounded first.'
+  related_uses:
+  - Proof A of [[grp.actions.unit-fraction-equation-finite]] is the same induction without the bookkeeping.
+    The equation $1 = \sum 1/m_i$ with a bound on its terms also classifies the finite rotation groups
+    ([[grp.linear.finite-subgroups-of-so3]]).

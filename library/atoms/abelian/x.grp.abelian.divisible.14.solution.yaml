@@ -1,0 +1,43 @@
+id: x.grp.abelian.divisible.14.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** (a) $12$. (b) $4$. (c) $1$. (d) $8$. (e) $2$.
+
+  A homomorphism $g$ from $\mathbb{Z}/n$ to an abelian group $W$ is determined by $d = g(1)$, and an element $d \in W$ occurs exactly when $nd = 0$: this is [[grp.abelian.extend-by-one-element]] with $K = 0$ and $x = 1$. So the homomorphisms $\mathbb{Z}/n \to W$ correspond to the elements of $W[n]$.
+
+  (a) $(\mathbb{Q}/\mathbb{Z})[12]$ consists of the classes $\overline{a/12}$, $0 \le a < 12$: twelve elements.
+
+  (b) $P[12] = P[4]$ for $P = \mathbb{Z}(2^\infty)$, with $4$ elements (part 2 of [[grp.abelian.subgroups-of-prufer]]).
+
+  (c) The image of a homomorphism $\mathbb{Z}(2^\infty) \to \mathbb{Z}/8$ is a divisible subgroup of a finite group, so it is $0$ (parts 1 and 5 of [[grp.abelian.divisible-closure]]). Only the zero homomorphism exists.
+
+  (d) A homomorphism from $\mathbb{Z}/4 \times \mathbb{Z}/2$ is determined by the images $d_1$ of $(1, 0)$ and $d_2$ of $(0, 1)$, and a pair $(d_1, d_2)$ occurs exactly when $4d_1 = 0$ and $2d_2 = 0$; then $(a, b) \mapsto ad_1 + bd_2$ is well defined. There are $|P[4]| \cdot |P[2]| = 4 \cdot 2 = 8$ pairs.
+
+  (e) By (b)'s principle with $n = 8$, we need $d = g(1) \in P[8]$ with $2d = \overline{1/4}$. The solutions of $2d = \overline{1/4}$ in $P$ are $\overline{1/8}$ and $\overline{5/8}$, and both are killed by $8$. So there are $2$ such homomorphisms, in agreement with Exercise 13(b): the index of $\lbrace 0, 2, 4, 6 \rbrace$ in $\mathbb{Z}/8$ is $2$.
+source:
+  path: lessons/groups/abelian/11-divisible.md
+  first: 1002
+  last: 1033
+solves: x.grp.abelian.divisible.14
+techniques:
+- atom: tech.pin-down-a-map-by-generator-images
+  citation: '[[tech.pin-down-a-map-by-generator-images]]; [[tech.study-the-nth-power-map]] for the sizes
+    of $P[n]$.'
+- atom: tech.study-the-nth-power-map
+  citation: '[[tech.pin-down-a-map-by-generator-images]]; [[tech.study-the-nth-power-map]] for the sizes
+    of $P[n]$.'
+references:
+- grp.abelian.divisible-closure
+- grp.abelian.dual-of-cyclic
+- grp.abelian.extend-by-one-element
+- grp.abelian.subgroups-of-prufer
+- tech.pin-down-a-map-by-generator-images
+- tech.study-the-nth-power-map
+annotations:
+  technique_note:
+  - '[[tech.pin-down-a-map-by-generator-images]]; [[tech.study-the-nth-power-map]] for the sizes of $P[n]$.'
+  related_uses:
+  - '[[grp.abelian.dual-of-cyclic]] counts characters of a cyclic group in the same way; (c) is the remark
+    of Exercise 11 for a finite target.'

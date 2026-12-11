@@ -1,0 +1,34 @@
+id: x.grp.permutations.order-and-cycle-type.12.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answer.** (ii).
+
+  (ii) is right. The cycle of $\sigma$ through $y$ is, as a set, the orbit $\lbrace \sigma^j(y) : j \in \mathbb{Z} \rbrace$ of $y$ under $\langle \sigma \rangle$ ([[grp.permutations.cycle-decomposition]]), and each point $\sigma^{im}(y)$ is in it, with $j = im$. Since these points are all $n$ points, that one cycle covers everything, which is the next line of the proof.
+
+  (i) is wrong twice. The order of $\sigma^m$ is $n$, but that does not make the order of $\sigma$ equal to $n$: it makes it a multiple of $n$ ([[grp.foundations.order-of-power]]). And even an element of order $n$ need not be an $n$-cycle: $(1\,2\,3)(4\,5)$ in $S_6$ has order $6$ and is not a $6$-cycle.
+
+  (iii) is true but does not lead to the conclusion: having $n$ different powers says that the order of $\sigma$ is at least $n$, and $(1\,2\,3)(4\,5)$ in $S_6$ has six different powers without being a $6$-cycle.
+
+  (iv) is circular: part 2 is about a power of a single cycle, so applying it to $\sigma$ assumes that $\sigma$ is an $n$-cycle, which is what is to be proved.
+source:
+  path: lessons/groups/permutations/02-order-and-cycle-type.md
+  first: 669
+  last: 703
+solves: x.grp.permutations.order-and-cycle-type.12
+techniques: []
+references:
+- grp.foundations.order-of-power
+- grp.permutations.centraliser-of-n-cycle
+- grp.permutations.cycle-decomposition
+- grp.permutations.power-of-a-cycle
+annotations:
+  technique_note:
+  - None from the registry. The step uses only that a power of $\sigma$ keeps every point inside its cycle
+    of $\sigma$.
+  related_uses:
+  - 'With the claim, Exercise 9(a) gives $\gcd(n, m) = 1$, and Exercise 9(c) then makes $\sigma$ a power
+    of $\sigma^m$; this is the step used to find the centraliser of an $n$-cycle ([[grp.permutations.centraliser-of-n-cycle]]).
+    Part 3 of [[grp.permutations.power-of-a-cycle]] gives the same fact for every power: each cycle of
+    $\sigma^m$ lies inside the support of one cycle of $\sigma$.'

@@ -1,0 +1,24 @@
+id: x.grp.pgroups.extraspecial.17.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: 'The number of classes is $p^{2n} + p - 1$, so $p^{2n} + p = 132$ with $p$ prime and $n \ge 1$.
+  Then $p^2 \le p^{2n} < 132$, so $p \le 11$. Try each prime: $132 - 2 = 130$, $132 - 3 = 129$, $132 -
+  5 = 127$, $132 - 7 = 125 = 5^3$ are not even powers of $2, 3, 5, 7$ respectively ($130$ and $129$ are
+  not powers of $2$ or $3$ at all, $127$ is not a power of $5$, and $125$ is not a power of $7$). And
+  $132 - 11 = 121 = 11^2$. So $p = 11$, $n = 1$: the group has order $11^3 = 1331$, and its largest abelian
+  subgroups have order $p^{n+1} = 121$.'
+source:
+  path: lessons/groups/pgroups/13-extraspecial.md
+  first: 1075
+  last: 1088
+solves: x.grp.pgroups.extraspecial.17
+techniques: []
+references:
+- grp.pgroups.extraspecial-classes
+- grp.pgroups.non-abelian-order-p-cubed-shape
+annotations:
+  technique_note:
+  - 'None from the registry: the solution substitutes into the formulas of [[grp.pgroups.extraspecial-classes]].'
+  related_uses:
+  - '[[grp.pgroups.non-abelian-order-p-cubed-shape]], part 4, the class count $p^2 + p - 1$.'

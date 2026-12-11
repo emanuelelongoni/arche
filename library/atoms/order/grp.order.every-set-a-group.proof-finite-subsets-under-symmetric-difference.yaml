@@ -1,0 +1,43 @@
+id: grp.order.every-set-a-group.proof-finite-subsets-under-symmetric-difference
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof of statement 1 (outline): the finite subsets under symmetric difference.**
+
+  *Idea.* A finite set is in bijection with a cyclic group. An infinite set is, with choice, in bijection with the set of its own finite subsets, which is a group under symmetric difference. A bijection with a group carries the group structure across.
+
+  *Status.* An outline for infinite sets: it quotes two facts of cardinal arithmetic, which this library has not proved.
+
+  - (C1) Assume AC. For every infinite set $X$ there is a bijection $X \times X \to X$.
+  - (C2) The Schröder–Bernstein theorem (ZF): if each of two sets injects into the other, there is a bijection between them.
+
+  *Transport of structure.* If $\beta \colon X \to G$ is a bijection onto a group $G$, then $x \ast y = \beta^{-1}(\beta(x)\beta(y))$ makes $X$ a group, and $\beta$ an isomorphism ([[grp.order.eg-group-structures-by-transport]]). So it is enough to find a group in bijection with $X$.
+
+  *Finite $X$.* If $X$ has $n \ge 1$ elements, list them as $x_0, \dots, x_{n-1}$ (finitely many choices) and use the bijection $x_k \mapsto k$ onto $\mathbb{Z}/n$.
+
+  *Infinite $X$.* Let $\mathrm{Fin}(X)$ be the set of finite subsets of $X$, with the operation $A \triangle B = (A \setminus B) \cup (B \setminus A)$. It is a group: $A \triangle B$ is finite; $x$ lies in $(A \triangle B) \triangle C$ exactly when it lies in an odd number of $A, B, C$, and so does $x \in A \triangle (B \triangle C)$, which gives associativity; $\varnothing$ is the identity; and $A \triangle A = \varnothing$. It remains to find a bijection $X \to \mathrm{Fin}(X)$.
+
+  - $x \mapsto \lbrace x \rbrace$ is an injection $X \to \mathrm{Fin}(X)$.
+  - An injection $\mathrm{Fin}(X) \to X$. By (C1) fix a bijection $b \colon X \times X \to X$, and define injections $\iota_n \colon X^n \to X$ for $n \ge 1$ by $\iota_1(x) = x$ and $\iota_{n+1}(t, x) = b(\iota_n(t), x)$, a recursion on $n$ needing no choice. Every infinite set has a countably infinite subset (Exercise 15(b), using (W), which follows from AC); so there is an injection $e \colon \mathbb{N} \to X$, and $(k, x) \mapsto b(e(k), x)$ injects $\mathbb{N} \times X$ into $X$. For each non-empty finite $A \subseteq X$ the set of tuples listing $A$ without repetition is non-empty; by AC choose one, $t(A)$, for every $A$ at once. Send $A \ne \varnothing$ to $(|A|, \iota_{|A|}(t(A)))$ and $\varnothing$ to $(0, x_0)$ for a fixed $x_0 \in X$. This is injective, because $|A|$ and $\iota_{|A|}(t(A))$ determine $t(A)$, which determines $A$; composing with the injection $\mathbb{N} \times X \to X$ gives an injection $\mathrm{Fin}(X) \to X$.
+
+  By (C2) there is a bijection $X \to \mathrm{Fin}(X)$, and transport gives a group structure on $X$. $\blacksquare$
+source:
+  path: lessons/groups/order/08-zorn-equivalents.md
+  first: 415
+  last: 438
+cited_uses:
+- atom: grp.foundations.group
+  citation: (C1), (C2) as quoted; [[grp.order.axiom-of-choice]]; [[grp.foundations.group]].
+- atom: grp.order.axiom-of-choice
+  citation: (C1), (C2) as quoted; [[grp.order.axiom-of-choice]]; [[grp.foundations.group]].
+legacy_target: grp.order.every-set-a-group
+references:
+- grp.foundations.group
+- grp.order.axiom-of-choice
+- grp.order.eg-group-structures-by-transport
+annotations:
+  uses_note:
+  - (C1), (C2) as quoted; [[grp.order.axiom-of-choice]]; [[grp.foundations.group]].
+  packaging:
+  - 'Direct: a bijection with a known group.'

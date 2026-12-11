@@ -1,0 +1,35 @@
+id: x.tech.lift-from-a-quotient.09.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* Each part asks for a subgroup of a given index, and the normal subgroup $K$ has a quotient of order $6$. Index and normality survive the move, so each part becomes a question about a group of order $6$; the move answers it whenever that group has the subgroup wanted, and for (c) it points to a witness when it does not.
+
+  **Answer.** (a) True. (b) True. (c) False.
+
+  (a) $G/K$ has order $6$, so by Cauchy's theorem ([[grp.actions.cauchy]]) it has an element of order $3$; the subgroup it generates has index $2$ in $G/K$, so it is normal ([[grp.cosets.index-two-normal]]). Its preimage is a normal subgroup of $G$ of index $2$ ([[grp.homs.correspondence]], parts 4 and 5).
+
+  (b) By Cauchy's theorem $G/K$ has an element of order $2$; the subgroup it generates has index $3$, and so does its preimage.
+
+  (c) $G = S_3$ with $K = \lbrace e \rbrace$. A normal subgroup of index $3$ would have order $2$, and none of the three subgroups of order $2$ is normal: for instance $(1\,3)(1\,2)(1\,3)^{-1} = (2\,3)$. Here the move gives no normal subgroup of index $3$ because $G/K \cong S_3$ has no normal subgroup of order $2$, and with $K$ trivial every subgroup contains $K$. Another witness is $S_4$ with $K = V_4$: the normal subgroups of $S_4$ are $\lbrace e \rbrace$, $V_4$, $A_4$ and $S_4$, of indices $24, 6, 2, 1$.
+source:
+  path: lessons/techniques/lift-from-a-quotient.md
+  first: 382
+  last: 409
+solves: x.tech.lift-from-a-quotient.09
+techniques:
+- atom: tech.lift-from-a-quotient
+  citation: '[[tech.lift-from-a-quotient]] in all three parts; in (c) it is followed by a witness.'
+references:
+- grp.actions.cauchy
+- grp.cosets.index-two-normal
+- grp.homs.correspondence
+- grp.sylow.order-pq
+- tech.lift-from-a-quotient
+- tech.lift-from-a-quotient.eg-maximal-subgroups-of-a-solvable-group
+annotations:
+  technique_note:
+  - '[[tech.lift-from-a-quotient]] in all three parts; in (c) it is followed by a witness.'
+  related_uses:
+  - '[[grp.sylow.order-pq]], on the two groups of order $6$; [[tech.lift-from-a-quotient.eg-maximal-subgroups-of-a-solvable-group]];
+    [[grp.homs.correspondence]].'

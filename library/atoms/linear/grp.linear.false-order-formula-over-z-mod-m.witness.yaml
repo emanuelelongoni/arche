@@ -1,0 +1,15 @@
+id: grp.linear.false-order-formula-over-z-mod-m.witness
+kind: witness
+cluster: linear
+status: draft
+body: |-
+  $m = 4$, $n = 1$. A $1 \times 1$ matrix $(a)$ over $\mathbb{Z}/4$ is invertible when $ab = 1$ for some $b$, which happens for $a = 1$ and $a = 3$ only; so there are $2$ invertible matrices, while the formula gives $4 - 1 = 3$. For $n = 2$ there are $96$ invertible matrices over $\mathbb{Z}/4$ (Exercise 13), against $(16 - 1)(16 - 4) = 180$.
+
+  *Where the argument fails.* In [[grp.linear.count-independent-tuples.proof-avoid-the-span]], at the first step: over a field every non-zero vector can start a basis, but over $\mathbb{Z}/4$ the non-zero element $2$ is not invertible, and the vector $2e_1$ of $(\mathbb{Z}/4)^2$ is not a column of any invertible matrix: a matrix with first column $2e_1$ and second column $(b, d)$ has determinant $2d$, which is even, while a matrix $A$ with an inverse $B$ has $\det A \det B = 1$, so its determinant is $1$ or $3$. "Non-zero" and "can be extended to a basis" part company as soon as the ring has a non-zero element that is not a unit.
+source:
+  path: lessons/groups/linear/02-order-of-gl.md
+  first: 434
+  last: 442
+refutes: grp.linear.false-order-formula-over-z-mod-m
+references:
+- grp.linear.count-independent-tuples.proof-avoid-the-span

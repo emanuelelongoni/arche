@@ -1,0 +1,28 @@
+id: grp.zoo.a5-missing-subgroup-orders.proof-act-on-the-cosets
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof A of the three missing orders: act on the cosets.**
+
+  *Idea.* A subgroup of index $k$ gives a homomorphism from $A_5$ to $S_k$ with kernel inside the subgroup. For $k \le 4$ the group $S_k$ is too small for the map to be injective, and a simple group has no other kernel.
+
+  Suppose $H \le A_5$ has order $15$, $20$ or $30$, so that its index $k$ is $4$, $3$ or $2$. Let $A_5$ act on the $k$ left cosets of $H$ by $g \cdot aH = gaH$. By [[grp.actions.n-factorial]] this gives a homomorphism $\varphi : A_5 \to S_k$ whose kernel is contained in $H$: an element of the kernel fixes the coset $H$, so it lies in $H$. Now $|S_k|$ is $24$, $6$ or $2$, less than $60$, so $\varphi$ is not injective. By [[grp.zoo.a5-normal-subgroups]], $\ker \varphi = A_5$. But $\ker \varphi \subseteq H \ne A_5$, a contradiction. $\blacksquare$
+source:
+  path: lessons/groups/zoo/11-a5-and-s5.md
+  first: 383
+  last: 392
+cited_uses:
+- atom: grp.actions.n-factorial
+  citation: '[[grp.actions.n-factorial]], [[grp.zoo.a5-normal-subgroups]].'
+- atom: grp.zoo.a5-normal-subgroups
+  citation: '[[grp.actions.n-factorial]], [[grp.zoo.a5-normal-subgroups]].'
+references:
+- grp.actions.n-factorial
+- grp.zoo.a5-normal-subgroups
+annotations:
+  uses_note:
+  - '[[grp.actions.n-factorial]], [[grp.zoo.a5-normal-subgroups]].'
+  packaging:
+  - Contradiction.
+proves: grp.zoo.a5-missing-subgroup-orders

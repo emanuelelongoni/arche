@@ -1,0 +1,28 @@
+id: grp.foundations.isomorphism-preserves-order.proof-count-the-powers
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof B of part 2: compare the sizes of the two cyclic subgroups.**
+
+  *Idea.* The order of an element is the number of its powers. $f$ carries the powers of $x$ bijectively onto the powers of $f(x)$, so the two numbers agree.
+
+  Parts 1 and 4 are proved in Proof A without part 2. By part 4, $f(\langle x \rangle) = \langle f(x) \rangle$, so $f$ restricted to $\langle x \rangle$ is a map onto $\langle f(x) \rangle$; it is injective because $f$ is. So $\langle x \rangle$ and $\langle f(x) \rangle$ are in bijection: both finite with the same number of elements, or both infinite. By part 3 of [[grp.foundations.powers-form-a-subgroup]], $|x| = |\langle x \rangle|$ and $|f(x)| = |\langle f(x) \rangle|$, the number of elements when finite. Hence $|x| = |f(x)|$. The count of elements of each order follows as in Proof A. $\blacksquare$
+source:
+  path: lessons/groups/foundations/10-cyclic-groups.md
+  first: 238
+  last: 249
+cited_uses:
+- atom: grp.foundations.isomorphism-preserves-order
+  citation: Parts 1 and 4 of [[grp.foundations.isomorphism-preserves-order]] (from Proof A), [[grp.foundations.powers-form-a-subgroup]].
+- atom: grp.foundations.powers-form-a-subgroup
+  citation: Parts 1 and 4 of [[grp.foundations.isomorphism-preserves-order]] (from Proof A), [[grp.foundations.powers-form-a-subgroup]].
+legacy_target: grp.foundations.isomorphism-preserves-order
+references:
+- grp.foundations.isomorphism-preserves-order
+- grp.foundations.powers-form-a-subgroup
+annotations:
+  uses_note:
+  - Parts 1 and 4 of [[grp.foundations.isomorphism-preserves-order]] (from Proof A), [[grp.foundations.powers-form-a-subgroup]].
+  packaging:
+  - Direct.

@@ -1,0 +1,72 @@
+id: grp.homs.quotient-universal-property.proof-constant-on-cosets
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof of the universal property.**
+
+  *Idea.* A map on $G$ comes from a map on the set of cosets exactly when it takes one value on each coset; for a homomorphism this happens exactly when it sends $N$ to $e$. Everything else is forced, because every element of $G/N$ is $\pi(a)$ for some $a$.
+
+  *Part 1.* (i) $\Rightarrow$ (ii). Let $a$ and $b$ lie in the same coset of $N$, so $b = an$ with $n \in N$. Then $f(b) = f(a) f(n) = f(a)$, because $f$ is a homomorphism and $n \in N \subseteq \ker f$.
+
+  (ii) $\Rightarrow$ (iii). For a coset $C$ of $N$ let $g(C)$ be the one value that $f$ takes on $C$. This defines a map $g : G/N \to H$ ([[grp.order.well-defined-map]]), and $g(aN) = f(a)$ because $a \in aN$.
+
+  (iii) $\Rightarrow$ (i). Let $g$ be a map with $g(aN) = f(a)$ for all $a$, and let $n \in N$. Then $nN = N = eN$, so $f(n) = g(nN) = g(eN) = f(e) = e$. Hence $n \in \ker f$.
+
+  *Part 2.* *Uniqueness.* Every element of $G/N$ has the form $aN$, and the value of $g$ there is prescribed: $g(aN) = f(a)$. So two maps with the property agree everywhere.
+
+  *$g$ is a homomorphism.* For $a, b \in G$,
+
+  $$g(aN \cdot bN) = g(abN) = f(ab) = f(a) f(b) = g(aN)\, g(bN),$$
+
+  by the product in $G/N$ ([[grp.cosets.quotient-group]]), the property of $g$, the fact that $f$ is a homomorphism, and the property of $g$ again.
+
+  *Image.* $\operatorname{im} g = \lbrace g(aN) : a \in G \rbrace = \lbrace f(a) : a \in G \rbrace = \operatorname{im} f$.
+
+  *Kernel.* $g(aN) = e$ exactly when $f(a) = e$, that is when $a \in \ker f$. So $\ker g = \lbrace aN : a \in \ker f \rbrace$. Each such coset lies inside $\ker f$, because $N \subseteq \ker f$ and $\ker f$ is closed under products; and a coset $aN$ that lies inside $\ker f$ has $a \in \ker f$. So $\ker g$ is the set of cosets of $N$ contained in $\ker f$.
+
+  *Injectivity.* If $N = \ker f$ and $g(aN) = g(bN)$, then $f(a) = f(b)$, so $f(a^{-1}b) = f(a)^{-1} f(b) = e$, so $a^{-1} b \in \ker f = N$ and $aN = bN$: $g$ is injective. Conversely, if $g$ is injective and $k \in \ker f$, then $g(kN) = f(k) = e = g(eN)$, so $kN = eN$ and $k \in N$; hence $\ker f \subseteq N$, and with (i) this gives $N = \ker f$.
+
+  *Part 3.* If $g : G/N \to H$ is a homomorphism then $g \circ \pi$ is a homomorphism, as a composite of two, and for $n \in N$ it sends $n$ to $g(N) = e$, the identity coset going to the identity. So $g \mapsto g \circ \pi$ does map into the set of homomorphisms whose kernel contains $N$. It is surjective onto that set by part 1 together with the fact, from part 2, that the induced map is a homomorphism. It is injective by the uniqueness in part 2: $g$ is the map induced by $g \circ \pi$. $\blacksquare$
+
+
+  Only one idea is on offer here. The implication (i) $\Rightarrow$ (iii) can also be written by choosing a representative of each coset and checking that the choice does not matter ([[tech.check-well-definedness]]); that is the same argument in other packaging, since "the choice does not matter" is statement (ii).
+source:
+  path: lessons/groups/homomorphisms/05-first-isomorphism.md
+  first: 217
+  last: 248
+cited_uses:
+- atom: grp.cosets.coset-equality
+  citation: '[[grp.homs.homomorphism]], [[grp.homs.kernel-normal]] (the projection $\pi$ is a homomorphism,
+    in part 3), [[grp.cosets.quotient-group]], [[grp.cosets.coset-equality]] (in the injectivity step),
+    [[grp.order.well-defined-map]].'
+- atom: grp.cosets.quotient-group
+  citation: '[[grp.homs.homomorphism]], [[grp.homs.kernel-normal]] (the projection $\pi$ is a homomorphism,
+    in part 3), [[grp.cosets.quotient-group]], [[grp.cosets.coset-equality]] (in the injectivity step),
+    [[grp.order.well-defined-map]].'
+- atom: grp.homs.homomorphism
+  citation: '[[grp.homs.homomorphism]], [[grp.homs.kernel-normal]] (the projection $\pi$ is a homomorphism,
+    in part 3), [[grp.cosets.quotient-group]], [[grp.cosets.coset-equality]] (in the injectivity step),
+    [[grp.order.well-defined-map]].'
+- atom: grp.homs.kernel-normal
+  citation: '[[grp.homs.homomorphism]], [[grp.homs.kernel-normal]] (the projection $\pi$ is a homomorphism,
+    in part 3), [[grp.cosets.quotient-group]], [[grp.cosets.coset-equality]] (in the injectivity step),
+    [[grp.order.well-defined-map]].'
+- atom: grp.order.well-defined-map
+  citation: '[[grp.homs.homomorphism]], [[grp.homs.kernel-normal]] (the projection $\pi$ is a homomorphism,
+    in part 3), [[grp.cosets.quotient-group]], [[grp.cosets.coset-equality]] (in the injectivity step),
+    [[grp.order.well-defined-map]].'
+legacy_target: grp.homs.quotient-universal-property
+references:
+- grp.cosets.coset-equality
+- grp.cosets.quotient-group
+- grp.homs.homomorphism
+- grp.homs.kernel-normal
+- grp.order.well-defined-map
+- tech.check-well-definedness
+annotations:
+  uses_note:
+  - '[[grp.homs.homomorphism]], [[grp.homs.kernel-normal]] (the projection $\pi$ is a homomorphism, in
+    part 3), [[grp.cosets.quotient-group]], [[grp.cosets.coset-equality]] (in the injectivity step), [[grp.order.well-defined-map]].'
+  packaging:
+  - Direct; part 1 is a cycle of three implications.

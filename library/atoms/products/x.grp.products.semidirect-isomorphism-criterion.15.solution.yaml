@@ -1,0 +1,48 @@
+id: x.grp.products.semidirect-isomorphism-criterion.15.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  *The method.* $\operatorname{Aut}(C_p)$ is cyclic of order $p - 1$ ([[grp.homs.units-mod-p-cyclic]]). $\operatorname{Aut}(C_{p^2})$ is cyclic of order $p(p - 1)$ for odd $p$ ([[grp.homs.units-mod-odd-prime-power]]) and is $\lbrace 1, 3 \rbrace$, of order $2$, for $p = 2$. So in every case $\operatorname{Aut}(N)$ is cyclic, say of order $M$, and $H$ is cyclic of order $m = q^2$ or $q$. By part 3 of [[grp.products.count-semidirect-products]] the classes of actions correspond to the subgroups of $\operatorname{Aut}(N)$ of order dividing $m$ (in an abelian group each subgroup is its own conjugacy class), and a cyclic group of order $M$ has one subgroup for each divisor of $M$. So
+
+  $$\text{number of classes of actions} = \text{number of common divisors of } m \text{ and } M = \text{number of divisors of } \gcd(m, M) .$$
+
+  (a) For $a$: $\gcd(4, 2) = 2$, $\gcd(4, 4) = 4$, $\gcd(4, 6) = 2$, $\gcd(4, 12) = 4$, $\gcd(9, 6) = 3$, $\gcd(9, 18) = 9$, with $2, 3, 2, 3, 2, 3$ divisors. For $b$: $\gcd(2, 6) = 2$, $\gcd(3, 20) = 1$, $\gcd(3, 42) = 3$, $\gcd(3, 6) = 3$, $\gcd(2, 2) = 2$, $\gcd(3, 2) = 1$, with $2, 1, 2, 2, 2, 1$ divisors. These are the numbers of classes of actions; that they are also the numbers of groups is shown in (b).
+
+  (b) **Formulas.**
+
+  $$a(p, q) = \begin{cases} 3 & \text{if } q^2 \text{ divides } p - 1, \\ 2 & \text{if } q \text{ divides } p - 1 \text{ and } q^2 \text{ does not}, \\ 1 & \text{otherwise;} \end{cases} \qquad b(p, q) = \begin{cases} 2 & \text{if } q \text{ divides } p(p - 1), \\ 1 & \text{otherwise.} \end{cases}$$
+
+  *Proof for $a$.* The number of classes of actions is the number of divisors of $\gcd(q^2, p - 1)$, which is $1$, $q$ or $q^2$, with $1$, $2$, $3$ divisors. If $q \ne p$, the orders $p$ and $q^2$ are coprime and $q^2$ is a prime power, so by part 2 of the counting theorem different classes give different groups. If $q = p$ then $q$ does not divide $p - 1$ and there is one class.
+
+  *Proof for $b$.* The number of classes is the number of divisors of $\gcd(q, M)$, with $M = p(p - 1)$ for odd $p$ and $M = 2$ for $p = 2$; note that $2 = p(p - 1)$ for $p = 2$, so $M = p(p-1)$ in all cases. This is $2$ if $q$ divides $p(p - 1)$ and $1$ if not. When there are two classes, one is the trivial action, with abelian product, and the other is non-trivial, with non-abelian product ([[grp.products.semidirect-abelian-iff]]); so the two groups differ. This argument does not need coprimality, which fails for $q = p$.
+
+  (c) $a$ takes the values $1, 2, 3$ and $b$ the values $1, 2$. The value $4$ does not occur for either: the acting group is cyclic of order $q$ or $q^2$, which has at most three subgroups, and $\operatorname{Aut}(N)$ is cyclic. More classes appear only when $\operatorname{Aut}(N)$ is not cyclic, as for $N = C_p \times C_p$ (Exercises 9 and 20) or $N = C_8$.
+
+  *What else a reader might find.* For $q = p$, $b(p, p) = 2$: the non-abelian group $C_{p^2} \rtimes C_p$ exists for every prime, with multiplier $1 + p$ of order $p$ modulo $p^2$ (for $p = 2$, multiplier $3$ and the group $D_4$). For $C_p \rtimes C_{q^k}$ the same proof gives one more than the largest $i \le k$ with $q^i$ dividing $p - 1$. Among the three groups counted by $a(5, 2)$ are the Frobenius and the dicyclic group of order $20$.
+source:
+  path: lessons/groups/products/12-semidirect-isomorphism-criterion.md
+  first: 913
+  last: 946
+solves: x.grp.products.semidirect-isomorphism-criterion.15
+techniques:
+- atom: tech.classify-actions-up-to-equivalence
+  citation: '[[tech.tabulate-and-guess]], [[tech.classify-actions-up-to-equivalence]].'
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.tabulate-and-guess]], [[tech.classify-actions-up-to-equivalence]].'
+references:
+- grp.classification.order-p-squared-q-scheme
+- grp.homs.units-mod-odd-prime-power
+- grp.homs.units-mod-p-cyclic
+- grp.products.count-semidirect-products
+- grp.products.metacyclic-construction
+- grp.products.order-p-cubed-as-semidirect
+- grp.products.semidirect-abelian-iff
+- tech.classify-actions-up-to-equivalence
+- tech.tabulate-and-guess
+annotations:
+  technique_note:
+  - '[[tech.tabulate-and-guess]], [[tech.classify-actions-up-to-equivalence]].'
+  related_uses:
+  - These counts are two of the runs in [[grp.classification.order-p-squared-q-scheme]]; the groups are
+    constructed in [[grp.products.metacyclic-construction]] and [[grp.products.order-p-cubed-as-semidirect]].

@@ -1,0 +1,51 @@
+id: grp.cosets.quotient-group.proof-set-product-of-cosets
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof B of the theorem on the quotient group: multiply cosets as sets.**
+
+  *Idea.* The product of the subsets $aN$ and $bN$ of $G$ is again a coset, namely $abN$. So the operation on $G/N$ is the multiplication of subsets, which involves no choice of representatives at all, and its associativity is that of subsets.
+
+  By [[grp.cosets.set-product-laws]] (associativity, and $NN = N$ because $N$ is a subgroup) and condition 3 of [[grp.cosets.normal-subgroup]] ($Nb = bN$):
+
+  $$(aN)(bN) = a(Nb)N = a(bN)N = ab(NN) = abN .$$
+
+  So the product of two cosets, as subsets of $G$, is a coset. This proves part 1, and it gives the well-definedness of the operation directly: $abN$ is determined by the sets $aN$ and $bN$, whichever elements are used to name them. The product of subsets is associative ([[grp.cosets.set-product-laws]], part 1), so the operation on $G/N$ is associative. The coset $N$ is an identity because $N(aN) = (eN)(aN) = eaN = aN$ by the display with $e$ in place of $a$, and likewise $(aN)N = (aN)(eN) = aeN = aN$. The coset $a^{-1}N$ is an inverse of $aN$ because $(a^{-1}N)(aN) = a^{-1}aN = N$ and $(aN)(a^{-1}N) = N$, by the display. The rule for powers in part 2, and parts 3 and 4, are proved as in Proof A. $\blacksquare$
+source:
+  path: lessons/groups/cosets/11-quotient-group.md
+  first: 294
+  last: 309
+cited_uses:
+- atom: grp.cosets.coset-equality
+  citation: '[[grp.cosets.set-product]], [[grp.cosets.set-product-laws]], [[grp.cosets.normal-subgroup]];
+    for the powers and parts 3 and 4, as in Proof A, [[grp.cosets.index]], [[grp.cosets.lagrange]], [[grp.cosets.coset-equality]].'
+- atom: grp.cosets.index
+  citation: '[[grp.cosets.set-product]], [[grp.cosets.set-product-laws]], [[grp.cosets.normal-subgroup]];
+    for the powers and parts 3 and 4, as in Proof A, [[grp.cosets.index]], [[grp.cosets.lagrange]], [[grp.cosets.coset-equality]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.cosets.set-product]], [[grp.cosets.set-product-laws]], [[grp.cosets.normal-subgroup]];
+    for the powers and parts 3 and 4, as in Proof A, [[grp.cosets.index]], [[grp.cosets.lagrange]], [[grp.cosets.coset-equality]].'
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.cosets.set-product]], [[grp.cosets.set-product-laws]], [[grp.cosets.normal-subgroup]];
+    for the powers and parts 3 and 4, as in Proof A, [[grp.cosets.index]], [[grp.cosets.lagrange]], [[grp.cosets.coset-equality]].'
+- atom: grp.cosets.set-product
+  citation: '[[grp.cosets.set-product]], [[grp.cosets.set-product-laws]], [[grp.cosets.normal-subgroup]];
+    for the powers and parts 3 and 4, as in Proof A, [[grp.cosets.index]], [[grp.cosets.lagrange]], [[grp.cosets.coset-equality]].'
+- atom: grp.cosets.set-product-laws
+  citation: '[[grp.cosets.set-product]], [[grp.cosets.set-product-laws]], [[grp.cosets.normal-subgroup]];
+    for the powers and parts 3 and 4, as in Proof A, [[grp.cosets.index]], [[grp.cosets.lagrange]], [[grp.cosets.coset-equality]].'
+legacy_target: grp.cosets.quotient-group
+references:
+- grp.cosets.coset-equality
+- grp.cosets.index
+- grp.cosets.lagrange
+- grp.cosets.normal-subgroup
+- grp.cosets.set-product
+- grp.cosets.set-product-laws
+annotations:
+  uses_note:
+  - '[[grp.cosets.set-product]], [[grp.cosets.set-product-laws]], [[grp.cosets.normal-subgroup]]; for
+    the powers and parts 3 and 4, as in Proof A, [[grp.cosets.index]], [[grp.cosets.lagrange]], [[grp.cosets.coset-equality]].'
+  packaging:
+  - Direct.

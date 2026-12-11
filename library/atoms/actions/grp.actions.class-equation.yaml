@@ -1,0 +1,31 @@
+id: grp.actions.class-equation
+kind: statement
+cluster: actions
+status: draft
+body: |-
+  **Theorem (the class equation).** Let $G$ be finite. The centre $Z(G)$ is the union of the conjugacy classes with one element. Let $a_1, \dots, a_k$ be one element from each conjugacy class with more than one element ($k = 0$ exactly when $G$ is abelian). Then
+
+  $$|G| = |Z(G)| + \sum_{i=1}^{k} [G : C_G(a_i)] .$$
+
+  Each term $[G : C_G(a_i)]$ is greater than $1$ and divides $|G|$; it also divides $[G : Z(G)]$. Written with class sizes, the same equation reads $|G| = |Z(G)| + \sum_{i=1}^{k} |\mathrm{cl}(a_i)|$.
+
+  The class equation is also written as the list of the sizes of all the classes, with a term $1$ for each central element: for $D_4$, $8 = 1 + 1 + 2 + 2 + 2$ in place of $8 = 2 + 2 + 2 + 2$. The two forms carry the same information, because the one-element classes are exactly the central elements, so the number of terms equal to $1$ in the second form is $|Z(G)|$. This lesson uses both.
+source:
+  path: lessons/groups/actions/06-class-equation.md
+  first: 178
+  last: 186
+references: []
+relations:
+- relation: specialises
+  target: grp.actions.orbit-equation
+  reason: The class equation is the orbit equation for a group acting on itself by conjugation, where
+    the fixed points are the central elements and each index is that of a centraliser.
+- relation: contrasts-with
+  target: grp.actions.orbit-counting
+  reason: The class equation adds up the sizes of the classes; the orbit-counting lemma applied to conjugation
+    counts the classes, and the number of classes need not divide |G| (the false statement on the number
+    of classes).
+- relation: uses
+  target: grp.cosets.class-size-is-index
+  reason: 'The class equation adds the sizes of the conjugacy classes, each written as [G : C_G(x)], with
+    the classes of the central elements gathered into |Z(G)|.'

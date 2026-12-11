@@ -1,0 +1,30 @@
+id: x.grp.order.equivalence-and-partition.05.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) True. (d) True.
+
+  (a) If $x \sim y$ then $y \sim x$ by symmetry, so $x = y$ by antisymmetry. So $\sim$ relates only equal elements, and by reflexivity it relates every element to itself: it is equality.
+
+  (b) The empty relation on a one-element set is symmetric and antisymmetric (nothing to test) and is not equality. The argument of (a) shows that a symmetric and antisymmetric relation is contained in equality; reflexivity is what makes it all of equality.
+
+  (c) "$x \le y$ and $y \le x$" gives $x = y$ by antisymmetry, and conversely $x \le x$ by reflexivity.
+
+  (d) Write $x \approx y$ for "$x \preceq y$ and $y \preceq x$". Reflexive: $x \preceq x$ twice. Symmetric: the definition is symmetric in $x$ and $y$. Transitive: from $x \preceq y \preceq z$ and $z \preceq y \preceq x$, transitivity of $\preceq$ gives $x \preceq z$ and $z \preceq x$.
+source:
+  path: lessons/groups/order/02-equivalence-and-partition.md
+  first: 533
+  last: 559
+solves: x.grp.order.equivalence-and-partition.05
+techniques: []
+references:
+- grp.order.poset
+- grp.order.preorder-quotient
+annotations:
+  technique_note:
+  - None from the registry. Each part combines the axioms directly.
+  related_uses:
+  - 'Part (d) on the relation "$y$ is a power of $x$" of Exercise 1(g) gives "$\langle x \rangle = \langle
+    y \rangle$", and in general it is the first step of [[grp.order.preorder-quotient]]: a preorder becomes
+    a partial order on the classes of $\approx$. Partial orders are the subject of [[grp.order.poset]].'

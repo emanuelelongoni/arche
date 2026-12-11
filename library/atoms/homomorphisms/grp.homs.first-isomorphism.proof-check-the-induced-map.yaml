@@ -1,0 +1,61 @@
+id: grp.homs.first-isomorphism.proof-check-the-induced-map
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof A of the first isomorphism theorem: define the map on cosets and check it by hand.**
+
+  *Idea.* Two elements of $G$ have the same image under $f$ exactly when they lie in the same coset of $K$. Read in one direction this says that $\bar f$ is well defined; read in the other it says that $\bar f$ is injective.
+
+  For $a, b \in G$,
+
+  $$f(a) = f(b) \iff f(a)^{-1} f(b) = e \iff f(a^{-1} b) = e \iff a^{-1} b \in K \iff aK = bK . \qquad (\ast)$$
+
+  The second step holds because $f$ is a homomorphism, so $f(a^{-1}b) = f(a)^{-1} f(b)$; the third is the definition of $K$; the last is the criterion for two left cosets to be equal ([[grp.cosets.coset-equality]], [[tech.turn-coset-equality-into-membership]]).
+
+  *$\bar f$ is well defined.* A coset can be written as $aK$ for many elements $a$. If $aK = bK$ then $f(a) = f(b)$, by $(\ast)$ read from right to left. So the value $f(a)$ depends only on the coset $aK$ ([[tech.check-well-definedness]]).
+
+  *$\bar f$ is a homomorphism.* $K$ is normal, so $G/K$ is a group with $(aK)(bK) = abK$, and $\bar f(aK \cdot bK) = \bar f(abK) = f(ab) = f(a) f(b) = \bar f(aK)\, \bar f(bK)$.
+
+  *$\bar f$ is injective.* If $\bar f(aK) = \bar f(bK)$, that is $f(a) = f(b)$, then $aK = bK$, by $(\ast)$ read from left to right.
+
+  *$\bar f$ is onto $\operatorname{im} f$.* Every element of $\operatorname{im} f$ is $f(a)$ for some $a \in G$, and $f(a) = \bar f(aK)$.
+
+  So $\bar f$ is a bijective homomorphism from $G/K$ to the group $\operatorname{im} f$, which is an isomorphism ([[grp.foundations.isomorphic-groups]]).
+
+  *The three consequences.* (1) If $f$ is surjective, $\operatorname{im} f = H$. (2) For $a \in G$, $\iota(\bar f(\pi(a))) = \bar f(aK) = f(a)$; and $\iota \circ \bar f$ is injective and a homomorphism, as a composite of two injective homomorphisms. (3) If $Q \cong \operatorname{im} f$ for a homomorphism $f$ out of $G$, then $Q \cong G/\ker f$ and $\ker f$ is normal. Conversely, $G/N$ is the image of the projection $\pi : G \to G/N$, so a group isomorphic to $G/N$ is isomorphic to the image of a homomorphism out of $G$. $\blacksquare$
+source:
+  path: lessons/groups/homomorphisms/05-first-isomorphism.md
+  first: 249
+  last: 274
+cited_uses:
+- atom: grp.cosets.coset-equality
+  citation: '[[grp.homs.homomorphism]], [[grp.homs.kernel-normal]], [[grp.cosets.quotient-group]], [[grp.cosets.coset-equality]],
+    [[grp.foundations.isomorphic-groups]].'
+- atom: grp.cosets.quotient-group
+  citation: '[[grp.homs.homomorphism]], [[grp.homs.kernel-normal]], [[grp.cosets.quotient-group]], [[grp.cosets.coset-equality]],
+    [[grp.foundations.isomorphic-groups]].'
+- atom: grp.foundations.isomorphic-groups
+  citation: '[[grp.homs.homomorphism]], [[grp.homs.kernel-normal]], [[grp.cosets.quotient-group]], [[grp.cosets.coset-equality]],
+    [[grp.foundations.isomorphic-groups]].'
+- atom: grp.homs.homomorphism
+  citation: '[[grp.homs.homomorphism]], [[grp.homs.kernel-normal]], [[grp.cosets.quotient-group]], [[grp.cosets.coset-equality]],
+    [[grp.foundations.isomorphic-groups]].'
+- atom: grp.homs.kernel-normal
+  citation: '[[grp.homs.homomorphism]], [[grp.homs.kernel-normal]], [[grp.cosets.quotient-group]], [[grp.cosets.coset-equality]],
+    [[grp.foundations.isomorphic-groups]].'
+legacy_target: grp.homs.first-isomorphism
+references:
+- grp.cosets.coset-equality
+- grp.cosets.quotient-group
+- grp.foundations.isomorphic-groups
+- grp.homs.homomorphism
+- grp.homs.kernel-normal
+- tech.check-well-definedness
+- tech.turn-coset-equality-into-membership
+annotations:
+  uses_note:
+  - '[[grp.homs.homomorphism]], [[grp.homs.kernel-normal]], [[grp.cosets.quotient-group]], [[grp.cosets.coset-equality]],
+    [[grp.foundations.isomorphic-groups]].'
+  packaging:
+  - 'Direct: an explicit map, with four checks that all come from one chain of equivalences.'

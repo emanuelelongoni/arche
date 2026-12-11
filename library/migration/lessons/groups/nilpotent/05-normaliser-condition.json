@@ -1,0 +1,312 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.nilpotent.normaliser-condition",
+    "title": "Normalisers grow, subgroups are subnormal, maximal subgroups are normal",
+    "cluster": "grp.nilpotent",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.nilpotent.nilpotent-group",
+        "reason": "Every theorem here is about a nilpotent group, and the proofs read its class off the upper or the lower central series."
+      },
+      {
+        "id": "grp.nilpotent.upper-central-series",
+        "reason": "Proof A of the normaliser condition, Proof A of subnormality and the order-lines exercise use the element criterion, that x lies in Z_{i+1} exactly when [x, g] lies in Z_i for every g, and that each Z_i is normal in G."
+      },
+      {
+        "id": "grp.nilpotent.lower-central-series",
+        "reason": "Proof B of the normaliser condition, Proof B of subnormality and Proof A of the theorem on supplements of G' use gamma_{i+1} = [gamma_i, G], that each gamma_i is normal, and that gamma_i is central modulo gamma_{i+1}."
+      },
+      {
+        "id": "grp.nilpotent.central-series",
+        "reason": "Z_c = G and gamma_{c+1} = 1 for a group of class c, which ends every chain built here; the comparison after Proof B of subnormality uses gamma_{c+1-k} <= Z_k to set the chain H gamma_{c+1-k} inside the chain H Z_k."
+      },
+      {
+        "id": "grp.nilpotent.central-quotient-criterion",
+        "reason": "Proof C of the normaliser condition inducts on the class through G/Z(G), which has class c - 1."
+      },
+      {
+        "id": "grp.nilpotent.central-modulo-n",
+        "reason": "The proof of the order bound for p-groups uses that a subgroup B/N of order p that is central in G/N satisfies [B, G] <= N."
+      },
+      {
+        "id": "grp.nilpotent.normal-meets-centre",
+        "reason": "The proof that a maximal abelian normal subgroup is self-centralising applies it to C_G(A)/A in G/A, and the proof of the order bound applies it to build a chain through A with factors of order p."
+      },
+      {
+        "id": "grp.nilpotent.closure-properties",
+        "reason": "Quotients of a nilpotent group are nilpotent; used for G/M in Proof B of the theorem on supplements of G' and for G/A in the theorem on abelian normal subgroups."
+      },
+      {
+        "id": "grp.nilpotent.p-groups-nilpotent",
+        "reason": "Part 3 of the theorem on abelian normal subgroups, Exercise 4 and Exercise 10 apply the theorems of this lesson to finite p-groups."
+      },
+      {
+        "id": "grp.nilpotent.dihedral-nilpotent",
+        "reason": "The pair and Exercise 14 use that D_{2^k} has class k; Exercise 2 uses that D_8 has class 3, and Exercise 7(a) uses that D_8' = gamma_2(D_8) = <r^2>."
+      },
+      {
+        "id": "grp.nilpotent.unitriangular-nilpotent",
+        "reason": "Exercises 7 and 16 use that the lower central series of the unitriangular group of degree 4 over F_2 is read off its superdiagonals."
+      },
+      {
+        "id": "grp.cosets.normaliser",
+        "reason": "The normaliser condition and every normaliser tower are stated with N_G(H); a subgroup is normal exactly when its normaliser is G."
+      },
+      {
+        "id": "grp.cosets.centraliser",
+        "reason": "The theorem on abelian normal subgroups is about C_G(A), a subgroup that is normal when A is."
+      },
+      {
+        "id": "grp.cosets.index-multiplicative",
+        "reason": "The proof of the theorem on powers multiplies the indices along a subnormal chain; Exercise 4 uses it to show that a subgroup of prime index is maximal."
+      },
+      {
+        "id": "grp.cosets.lagrange",
+        "reason": "The proof of the theorem on powers, and Step 1 of part 3 of the proof on maximal abelian normal subgroups, use that the order of an element of a finite group divides the order of the group."
+      },
+      {
+        "id": "grp.series.subnormal-subgroup",
+        "reason": "The theorem on subnormality is stated with subnormal chains and the defect."
+      },
+      {
+        "id": "grp.series.normal-closure-series",
+        "reason": "The defects claimed exactly (the false statement on towers, Exercises 2, 14 and 16) are read off the normal closure series, which reaches H after exactly d steps when H has defect d; Exercise 1 uses that a subgroup whose closure series stops above it is not subnormal."
+      },
+      {
+        "id": "grp.homs.correspondence",
+        "reason": "Proof C of the normaliser condition, both proofs on maximal subgroups and Proof B on supplements pass between subgroups of G containing a normal subgroup N and subgroups of G/N."
+      },
+      {
+        "id": "grp.homs.n-over-c",
+        "reason": "Part 2 of the theorem on abelian normal subgroups is the embedding of N_G(A)/C_G(A) in Aut(A) with N_G(A) = G."
+      },
+      {
+        "id": "grp.foundations.cyclic-classification",
+        "reason": "The proofs that a maximal subgroup has prime index, and Exercise 13, show that a non-trivial group with no proper non-trivial subgroup is cyclic, and rule out the infinite cyclic group."
+      },
+      {
+        "id": "grp.solvable.derived-subgroup",
+        "reason": "A subgroup M containing G' is normal and G/M is abelian exactly when G' <= M; used for maximal subgroups and for the theorem on supplements."
+      },
+      {
+        "id": "grp.actions.fixed-point-congruence",
+        "reason": "The solution of Exercise 4(b) counts the cosets fixed by a p-subgroup."
+      },
+      {
+        "id": "grp.actions.cauchy",
+        "reason": "The solution of Exercise 17 finds an element of prime order in a finite quotient."
+      },
+      {
+        "id": "grp.actions.n-factorial",
+        "reason": "The solution of Exercise 17 uses that the core of a subgroup of index n has finite index."
+      },
+      {
+        "id": "grp.sylow.frattini-argument",
+        "reason": "The solution of Exercise 15 uses G = M N_G(P) for a normal subgroup M and a Sylow subgroup P of M."
+      },
+      {
+        "id": "grp.nilpotent.false-infinite-p-groups-nilpotent",
+        "reason": "The false statement on infinite groups uses its model of the locally dihedral 2-group and its proof that this group is not nilpotent."
+      },
+      {
+        "id": "grp.solvable.commutator",
+        "reason": "Every proof writes x^g = x[x, g] and uses [x, y]^{-1} = [y, x] and [A, B] = [B, A]."
+      },
+      {
+        "id": "grp.cosets.quotient-by-centre-cyclic",
+        "reason": "The Heisenberg example shows that U/Z(U) is not cyclic, because U is not abelian."
+      },
+      {
+        "id": "grp.pgroups.order-p-squared-classification",
+        "reason": "The Heisenberg example identifies U/Z(U), of order p^2 and not cyclic, with C_p x C_p."
+      },
+      {
+        "id": "grp.zoo.q-and-q-mod-z",
+        "reason": "The false statement on infinite groups and Exercise 11 use that the proper subgroups of the Prüfer 2-group are its finite cyclic subgroups A_k."
+      },
+      {
+        "id": "grp.zoo.heisenberg-p",
+        "reason": "The Heisenberg example works in the group of upper unitriangular 3 x 3 matrices over F_p and uses that it has order p^3."
+      },
+      {
+        "id": "grp.nilpotent.eg-order-p-cubed",
+        "reason": "The Heisenberg example uses that this group is not abelian and that its centre has order p."
+      },
+      {
+        "id": "grp.sylow.conjugacy",
+        "reason": "The non-example of self-normalising Sylow subgroups counts the conjugates of the Sylow 3-subgroup of A_4 as the four Sylow 3-subgroups, so its normaliser has index 4; Exercise 15 works with a Sylow subgroup of a normal subgroup."
+      }
+    ],
+    "techniques": [
+      "tech.choose-an-extremal-object",
+      "tech.pass-to-quotient-by-centre",
+      "tech.lift-from-a-quotient",
+      "tech.multiply-by-a-normal-subgroup",
+      "tech.climb-by-normalisers",
+      "tech.supplement-a-maximal-subgroup",
+      "tech.induct-along-a-series",
+      "tech.abelianise",
+      "tech.take-a-self-centralising-normal-subgroup",
+      "tech.count-by-successive-choices",
+      "tech.count-fixed-points-mod-p",
+      "tech.act-on-cosets",
+      "tech.frattini-argument",
+      "tech.search-the-small-groups-first",
+      "tech.test-against-infinite-groups",
+      "tech.tabulate-and-guess"
+    ],
+    "connections": [
+      {
+        "from": "grp.nilpotent.normaliser-condition",
+        "rel": "generalises",
+        "to": "grp.pgroups.normalisers-grow",
+        "reason": "Finite p-groups are nilpotent, so the theorem for p-groups is the case of a nilpotent group of prime power order."
+      },
+      {
+        "from": "grp.nilpotent.subgroups-subnormal",
+        "rel": "generalises",
+        "to": "grp.nilpotent.normaliser-condition",
+        "reason": "If H is proper and H = H_0, H_1, ..., H_d = G is a subnormal chain without repetition, then H is normal in H_1, which is strictly larger than H, so H_1 <= N_G(H)."
+      },
+      {
+        "from": "grp.nilpotent.maximal-subgroups-normal",
+        "rel": "uses",
+        "to": "grp.nilpotent.normaliser-condition",
+        "reason": "Proof A applies the normaliser condition to a maximal subgroup M, whose normaliser is then G."
+      },
+      {
+        "from": "grp.nilpotent.maximal-subgroups-normal",
+        "rel": "uses",
+        "to": "grp.nilpotent.no-proper-supplement-of-derived",
+        "reason": "Proof B shows that M G' is not G, so G' <= M by maximality."
+      },
+      {
+        "from": "grp.nilpotent.powers-land-in-subgroups-of-finite-index",
+        "rel": "uses",
+        "to": "grp.nilpotent.subgroups-subnormal",
+        "reason": "The proof raises an element to the index of each step of a subnormal chain from H to G, which exists by the theorem on subnormality."
+      },
+      {
+        "from": "grp.nilpotent.abelian-normal-self-centralising",
+        "rel": "generalises",
+        "to": "grp.pgroups.maximal-normal-abelian-self-centralising",
+        "reason": "The proof for p-groups uses only that a non-trivial normal subgroup of a quotient meets its centre, which holds in every nilpotent group."
+      },
+      {
+        "from": "grp.nilpotent.abelian-normal-self-centralising",
+        "rel": "same-idea-as",
+        "to": "grp.nilpotent.fitting-self-centralising",
+        "reason": "Both show that a normal subgroup maximal of its kind contains its own centraliser, by finding in the centraliser an element that would enlarge it."
+      },
+      {
+        "from": "grp.nilpotent.false-normaliser-condition-in-solvable",
+        "rel": "contrasts-with",
+        "to": "grp.nilpotent.normaliser-condition",
+        "reason": "S_3 is solvable and the subgroup generated by a transposition is its own normaliser, so the normaliser condition needs nilpotency and not only solvability."
+      },
+      {
+        "from": "grp.nilpotent.wielandt-derived-in-frattini",
+        "rel": "uses",
+        "to": "grp.nilpotent.maximal-subgroups-normal",
+        "reason": "The direction from nilpotent to G' <= Phi(G) is the statement that every maximal subgroup contains G'."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/normaliser_condition.py"
+      ],
+      "attack": {
+        "date": "2026-12-05",
+        "objections": 22,
+        "open": 0,
+        "note": "two rounds: round 1 read the whole lesson; round 2 the 14 changed units and those with an error or gap"
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 115,
+      "last": 127,
+      "text": "# Normalisers grow, subgroups are subnormal, maximal subgroups are normal\n\nThroughout, $G$ is a group with identity $e$, finite or not unless a statement says otherwise. The conventions are those of the cluster: $[x, y] = x^{-1} y^{-1} x y$ and $x^g = g^{-1} x g$, so that $x^g = x[x, g]$; $\\gamma_1 = G$ and $\\gamma_{i+1} = [\\gamma_i, G]$; $Z_0 = 1$ and $Z_{i+1}/Z_i = Z(G/Z_i)$. A group is nilpotent of class $c$ when $Z_c = G$ with $c$ least, equivalently $\\gamma_{c+1} = 1$ with $c$ least ([[grp.nilpotent.nilpotent-group]]). $D_n = \\langle r, s \\rangle$ is the dihedral group of order $2n$, with $r^n = s^2 = e$ and $s r s = r^{-1}$, so $s r^j = r^{-j} s$. Permutations compose right to left. We write $N(H)$ for $N_G(H)$ when the group $G$ is clear. $H \\mathrel{\\trianglelefteq\\trianglelefteq} G$ says that $H$ is subnormal in $G$ ([[grp.series.subnormal-subgroup]]).\n\nTwo computations recur. In $D_n$, for every integer $j$,\n\n$$s^{r^j} = r^{-j} s r^{j} = r^{-2j} s, \\qquad s^{r^j s} = s r^{-j} \\cdot s \\cdot r^{j} s = r^{2j} s . \\qquad (\\ast)$$\n\nAnd for a subgroup $H$ and an element $g$: if $g^{-1} H g \\subseteq H$ and $g H g^{-1} \\subseteq H$, then $g^{-1} H g = H$, because applying the second inclusion after conjugating by $g$ gives $H \\subseteq g^{-1} H g$. So to show that every element of a *subgroup* $K$ normalises $H$, it is enough to show $k^{-1} H k \\subseteq H$ for every $k \\in K$, since $k^{-1}$ lies in $K$ too.\n\n## Two cases first"
+    },
+    {
+      "first": 158,
+      "last": 159,
+      "text": "## Statements"
+    },
+    {
+      "first": 202,
+      "last": 203,
+      "text": "## Proofs"
+    },
+    {
+      "first": 392,
+      "last": 393,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 507,
+      "last": 508,
+      "text": "## Exercises"
+    },
+    {
+      "first": 914,
+      "last": 1001,
+      "text": "## Techniques in this lesson\n\n**[[tech.choose-an-extremal-object]]: take a largest or smallest object of a kind and show it has the property, since otherwise a better one could be built.** Used in Proofs A and B of the normaliser condition (the largest $i$ with $Z_i \\le H$, the least $i$ with $\\gamma_i \\le H$), in the proof that a maximal abelian normal subgroup is self-centralising (an element of the centraliser outside $A$ would enlarge $A$), and in Exercises 11 and 15 (a proper subgroup of largest order containing a given one is maximal). Where else: [[grp.nilpotent.normal-meets-centre.proof-first-upper-term-meeting-n]]; [[grp.nilpotent.fitting-self-centralising]].\n\n**[[tech.pass-to-quotient-by-centre]]: prove the statement for $G/Z(G)$, of smaller class, and lift.** Used in Proof C of the normaliser condition. Where else: [[grp.nilpotent.p-groups-nilpotent.proof-induct-on-order-through-the-centre]]; [[grp.nilpotent.lower-centralises-upper.proof-induct-through-the-centre]].\n\n**[[tech.lift-from-a-quotient]]: solve in $G/N$ and take preimages.** Used in Proof C of the normaliser condition, in Proof A on maximal subgroups (the subgroups of $G/M$), and in Proof B on supplements ($G'M/M = (G/M)'$). Where else: [[grp.nilpotent.central-quotient-criterion]]; [[grp.nilpotent.frattini-of-quotient]].\n\n**[[tech.multiply-by-a-normal-subgroup]]: form $H N$ with $N$ normal.** Used in both proofs of subnormality and in Exercise 5 (the chains $H Z_i$ and $H \\gamma_i$), and in Proof B on maximal subgroups ($M G'$). Where else: [[grp.series.subnormal-times-normal]]; [[grp.nilpotent.fitting-theorem]].\n\n**[[tech.supplement-a-maximal-subgroup]]: a normal subgroup not inside a maximal subgroup $M$ supplements it.** Used in Proof B on maximal subgroups, with $G'$ as the normal subgroup. Where else: [[grp.nilpotent.frattini-subgroup.proof-maximal-subgroup-avoiding-x]]; [[grp.nilpotent.wielandt-derived-in-frattini]].\n\n**[[tech.climb-by-normalisers]]: climb from $H$ through $N_G(H)$, $N_G(N_G(H))$, … to $G$.** Used in part 2 of the theorem on subnormality and in Exercise 14. Where else: [[grp.pgroups.subgroups-subnormal]]; [[grp.pgroups.normalisers-grow]].\n\n**[[tech.induct-along-a-series]]: induct on the position in a series, handling one factor at each step.** Used in Proof A on supplements (down the lower series) and in the proof of the theorem on powers (down a subnormal chain). Where else: [[grp.nilpotent.central-series.proof-squeeze-any-central-series]]; [[grp.nilpotent.chief-factors-central]].\n\n**[[tech.abelianise]]: push the question into $G/G'$.** Used in the corollary on generators and in Exercises 7 and 8. Where else: [[grp.pgroups.burnside-basis]]; [[grp.nilpotent.cyclic-abelianisation]].\n\n**[[tech.take-a-self-centralising-normal-subgroup]]: choose a maximal abelian normal subgroup $A$; then $G/A$ acts faithfully on $A$.** Used in the theorem on maximal abelian normal subgroups and in Exercise 10. Where else: [[grp.pgroups.maximal-normal-abelian-self-centralising]]; [[grp.nilpotent.quotient-by-fitting-embeds]].\n\n**[[tech.count-by-successive-choices]]: count the options at each step and multiply.** Used in part 3 of the theorem on maximal abelian normal subgroups: at most $p^{j-1}$ images for the $j$-th generator. Where else: [[grp.linear.order-of-gl]]; [[grp.pgroups.elementary-abelian-automorphisms]].\n\n**[[tech.count-fixed-points-mod-p]]: a $p$-group acting on a finite set has as many fixed points as the size of the set, modulo $p$.** Used in Exercise 4(b). Where else: [[grp.pgroups.normalisers-grow.proof-fixed-cosets]]; [[grp.pgroups.centre-nontrivial]].\n\n**[[tech.act-on-cosets]]: the action on the cosets of $H$ has the core of $H$ as kernel.** Used in Exercise 17. Where else: [[grp.actions.n-factorial]]; [[grp.actions.smallest-prime-index]].\n\n**[[tech.frattini-argument]]: $G = M N_G(P)$ for $M$ normal and $P$ Sylow in $M$.** Used in Exercise 15. Where else: [[grp.nilpotent.finite-characterisation.proof-frattini-argument-on-a-maximal-subgroup]]; [[grp.nilpotent.frattini-nilpotent.proof-frattini-argument-on-a-sylow-subgroup]].\n\n**[[tech.search-the-small-groups-first]]: test on $S_3$, $D_4$, $Q_8$, $A_4$, … in turn.** Used in Exercises 3, 6 and 9, and behind every witness among the false statements. Where else: [[grp.nilpotent.false-solvable-implies-nilpotent]]; [[grp.series.false-every-subgroup-subnormal]].\n\n**[[tech.test-against-infinite-groups]]: check whether the statement survives in a Prüfer group or the infinite dihedral group.** Used in Exercises 11 and 12, and in the false statement on the locally dihedral $2$-group. Where else: [[grp.nilpotent.false-infinite-p-groups-nilpotent]]; [[grp.nilpotent.false-frattini-supplement-infinite]].\n\n**[[tech.tabulate-and-guess]]: compute a run of cases, tabulate, and look for a pattern.** Used in Exercise 16. Where else: [[x.grp.nilpotent.normaliser-condition.02]] supplies the table that Exercise 16 contrasts with; [[grp.nilpotent.eg-order-sixteen-by-class]].\n\nExercises 1, 2 and 13 use none of these techniques; each says so in its solution, with what it uses in their place.\n\n## Connections\n\n- **What the theorems use.** Only central series: the element criterion for the upper series, $\\gamma_{i+1} = [\\gamma_i, G]$ for the lower series, and the fact that a non-trivial normal subgroup of a nilpotent group meets the centre ([[grp.nilpotent.normal-meets-centre]]). Nothing is assumed finite except in part 3 of the theorem on maximal abelian normal subgroups.\n- **How they depend on each other.** The normaliser condition follows from subnormality (the first step of a subnormal chain without repetition is a larger subgroup normalising $H$), and the theorem on powers and Proof B on supplements use subnormality. Maximal subgroups are normal either through the normaliser condition (Proof A) or through the theorem on supplements (Proof B).\n- **What they generalise.** The theorems on $p$-groups [[grp.pgroups.normalisers-grow]], [[grp.pgroups.maximal-subgroups]], [[grp.pgroups.subgroups-subnormal]], [[grp.pgroups.homomorphism-onto-c-p]] and [[grp.pgroups.maximal-normal-abelian-self-centralising]] are the cases of prime power order, with the same proofs once the centre is replaced by the upper central series.\n- **What uses them.** The next lesson, [[lesson.grp.nilpotent.finite-characterisation]], proves that for finite groups each of the normaliser condition, subnormality of all subgroups and normality of all maximal subgroups is equivalent to nilpotency; Exercise 15 previews one step. Wielandt's theorem that a finite group is nilpotent exactly when $G' \\le \\Phi(G)$ ([[grp.nilpotent.wielandt-derived-in-frattini]]) restates \"every maximal subgroup contains $G'$\". The corollary on generators is the nilpotent form of [[grp.nilpotent.generators-modulo-frattini]] and gives [[grp.nilpotent.cyclic-abelianisation]].\n- **The same idea elsewhere.** The proof that a maximal abelian normal subgroup is self-centralising is the proof, one level up, that the Fitting subgroup of a finite solvable group contains its centraliser ([[grp.nilpotent.fitting-self-centralising]]).\n- **What they are easily confused with.** Subnormal is not normal ([[grp.nilpotent.false-subgroups-of-nilpotent-normal]]); a maximal abelian subgroup is not a maximal abelian normal subgroup ([[grp.nilpotent.false-maximal-abelian-subgroup-normal]]); the defect is not the number of steps of the tower (Exercise 16); and solvable groups have none of these properties ([[grp.nilpotent.false-normaliser-condition-in-solvable]]). For infinite groups the converses fail ([[grp.nilpotent.false-normaliser-condition-implies-nilpotent]]); the classes of groups beyond the nilpotent ones are outlined in [[grp.nilpotent.beyond-nilpotent]].\n- No connection was looked for outside group theory.\n\n## Check record\n\n**Attack, round 1 (5 December 2026).** A second agent, given only the lesson, read the whole of it: all 51 units, the front matter, the preamble, the Techniques and Connections sections and this record. It re-derived every proof and solution and recomputed every finite claim by brute force in its own scripts. It raised 16 objections: 1 error, 3 gaps, 4 unclear, 8 nits. All 16 were fixed; none is open, and no unit is disputed.\n\n1. `grp.nilpotent.abelian-normal-self-centralising.proof-central-element-of-the-quotient`, unclear. The remark after the proof said that the map $Ag \\mapsto (x_1^g, \\dots, x_a^g)$ is a \"restriction\" of the embedding of part 2 to the automorphisms that \"stabilise the chain\", and that at most $p^{a(a-1)/2}$ automorphisms do so; under the natural reading (each $A_j$ mapped to itself) the bound is false, for instance for $C_3 \\times C_3$. *Fixed:* the remark now defines the set $S$ of automorphisms that map each $A_j$ to itself and induce the identity on each factor $A_j/A_{j-1}$, proves $|S| \\le p^{a(a-1)/2}$, shows that the conjugation map, injective because $C_G(A) = A$, sends $G/A$ into $S$, and gives the $C_3 \\times C_3$ example (12 automorphisms) to show that both conditions are needed.\n2. `x.grp.nilpotent.normaliser-condition.12`, error. The solution wrote $\\gamma_i = \\langle r^{2^{i-1}} \\rangle$ for every $i$, which is wrong for $i = 1$. *Fixed:* $\\gamma_1 = D_\\infty$ and $\\gamma_i = \\langle r^{2^{i-1}} \\rangle$ for $i \\ge 2$.\n3. `grp.nilpotent.eg-s4-maximal-subgroup-of-index-four`, gap. The unit claimed that all three conclusions of the theorem fail but showed only two. *Fixed:* it now shows $S_4' = A_4$, of order $12$, which the subgroup of order $6$ does not contain; the script asserts it.\n4. `grp.nilpotent.maximal-subgroups-normal`, unclear. The commentary said \"both conclusions\" of a theorem with three. *Fixed:* \"all three conclusions\".\n5. `grp.nilpotent.false-supplement-of-derived-without-nilpotent`, gap. The step \"$H$ is not subnormal, so no proper normal subgroup contains it\" is not a valid inference in general. *Fixed:* the unit now says that the normal closure of $H$ is $S_3$, since the conjugates of $(1\\,2)$ are the three transpositions, so no proper normal subgroup contains $H$; non-subnormality follows. The script asserts the closure and the two proper normal subgroups.\n6. `x.grp.nilpotent.normaliser-condition.16`, gap. In (b) and (c) the towers, the set of conjugates of $w$ and $C_U(w)$ were stated without argument. *Fixed:* (c) now derives $w^g = 1 + E_{12} + g_{23} E_{13} + g_{24} E_{14}$ from the first column of $g^{-1}$ and the second row of $g$, and identifies $N(C_U(w))$ as the subgroup of order $32$ with $a_{23} = 0$; (b) now derives a formula for $x^g$, finds $N(\\langle x \\rangle)$ (the $16$ matrices with $a_{24} = a_{34} = 0$) and its normaliser (the $32$ with $a_{34} = 0$). The script asserts both formulas for all $64$ elements and the three normalisers.\n7. `x.grp.nilpotent.normaliser-condition.09`, unclear. A rule-marked exercise with several valid answers did not say what is accepted; in (b) $Q_8$ is as good as $D_4$. *Fixed:* the answer gives $D_4$ or $Q_8$ in (b), and a paragraph says what a marker accepts and checks in each part. The script asserts that exactly $D_4$ and $Q_8$, among the five groups of order $8$, qualify.\n8. `x.grp.nilpotent.normaliser-condition.07`, nit. Part (b) has many correct generating sets and gave one \"for instance\". *Fixed:* the answer states the accepted rule (three matrices with linearly independent first superdiagonals), and the solution proves it; the script checks the rule over all $64^3$ triples.\n9. `x.grp.nilpotent.normaliser-condition.10`, nit. The answer line gave only part (b). *Fixed:* it now gives part (a) too ($p^3$).\n10. `grp.nilpotent.subgroups-subnormal.proof-multiply-by-the-lower-series`, unclear. The last sentence of the comparison mixed two routes to subnormality. *Fixed:* it now says that part 2 gives the tower as a subnormal chain of at most $c$ steps (not the chain $H Z_i$), and that for a finite group the normaliser condition alone gives subnormality without the bound $c$.\n11. `x.grp.nilpotent.normaliser-condition.14`, nit. Letters $m$ and $j$ were used with two meanings. *Fixed:* the exponents in (a) and (b) are now $u$ and $v$.\n12. `grp.nilpotent.false-maximal-abelian-subgroup-normal`, nit. The case of an abelian group of order $8$ was not mentioned. *Fixed:* one sentence added.\n13. `grp.nilpotent.eg-maximal-abelian-normal-in-heisenberg`, nit. Two cited units were not in `assumes`. *Fixed:* `grp.zoo.heisenberg-p` and `grp.nilpotent.eg-order-p-cubed` are now assumed, with reasons.\n14. Front matter, nit. The reason for `grp.series.normal-closure-series` named the pair, which claims no defect, and the reason of the connection from the theorem on powers named the chain $H Z_i$, which that proof does not use. *Fixed:* both reasons corrected.\n15. `grp.nilpotent.abelian-normal-self-centralising`, nit. With $x^g = g^{-1} x g$, the map $g \\mapsto (x \\mapsto x^g)$ reverses products, and part 2 did not say which map it meant. *Fixed:* part 2 and its proof now name the map $g \\mapsto (y \\mapsto g y g^{-1})$ and say why the other one is not a homomorphism.\n16. Notation, nit. Several units wrote $N(H)$ without the group. *Fixed:* the preamble now says that $N(H)$ means $N_G(H)$ when $G$ is clear.\n\n**Attack, round 2 (5 December 2026).** A second agent, given the lesson and the list of units changed after round 1, examined the front matter, the preamble, the Check record and the 14 units changed in the fix: `grp.nilpotent.maximal-subgroups-normal`, `grp.nilpotent.abelian-normal-self-centralising`, its proof `grp.nilpotent.abelian-normal-self-centralising.proof-central-element-of-the-quotient`, `grp.nilpotent.subgroups-subnormal.proof-multiply-by-the-lower-series` with the comparison paragraph after it, `grp.nilpotent.eg-s4-maximal-subgroup-of-index-four`, `grp.nilpotent.false-maximal-abelian-subgroup-normal`, `grp.nilpotent.false-supplement-of-derived-without-nilpotent`, and Exercises 7, 9, 10, 12, 14 and 16. These include every unit that had an error or a gap in round 1. It re-derived the changed arguments and recomputed their finite claims by brute force in its own scripts; it found the four round-1 errors and gaps fixed. It raised 6 objections: 1 gap, 1 unclear, 4 nits. All 6 were fixed; none is open, and no unit is disputed.\n\n- R2.1. `grp.nilpotent.eg-s4-maximal-subgroup-of-index-four`, gap. Three claims were stated without reason: that the stabiliser of $4$ is not normal, that $A_4$ is the only subgroup of order $12$ (on which maximality rests), and that the eight $3$-cycles generate $A_4$. *Fixed:* the unit is now a list with a reason for each claim. A subgroup of order $12$ has index $2$, so it contains every square, hence the eight $3$-cycles; these generate a subgroup of $A_4$ with at least $9$ elements, which is $A_4$ by Lagrange's theorem; this gives both the uniqueness and the generation. Conjugation by $(3\\,4)$ sends the subgroup to the stabiliser of $3$, so it is not normal, and maximality then makes it its own normaliser. The script now asserts the squares, the conjugate and the transposition $(1\\,4)$ that tells the two stabilisers apart.\n- R2.2. `x.grp.nilpotent.normaliser-condition.10`, unclear. The exercise was marked `form=compute marking=rule`, but part (a) asks for a proof, which no rule can mark, and the answer line for (a) only restated the claim. *Fixed:* the unit is now `form=prove marking=judged`. Part (a) stays a proof, and the solution gives it in full, now with the remark that $a(a+1)/2$ increases with $a$. The answer line gives only part (b), whose values are unique. The lesson still has exercises in all eight forms, six of which are rule-marked forms.\n- R2.3. `x.grp.nilpotent.normaliser-condition.07`, nit. Part (a) is rule-marked, and its answer can be worded in many ways, but the solution did not say what a marker accepts. *Fixed:* the answer now says that any rule picking out exactly the same pairs is accepted, gives an example of another wording, and says that the marker checks it against the four cosets of $\\langle r^2 \\rangle$. The script already checks the rule over all $256$ pairs.\n- R2.4. `x.grp.nilpotent.normaliser-condition.12`, nit. In \"Where else\", \"its finite quotients $D_{2^k}$\" read as if every finite quotient of $D_\\infty$ were a $D_{2^k}$, and the same sentence named the quotient $D_3$. *Fixed:* it now says \"its finite quotients of the form $D_{2^k}$\" and names the normal subgroups that give $D_{2^k}$ and $D_3$.\n- R2.5. `x.grp.nilpotent.normaliser-condition.16`, nit. In (a), \"a subgroup $C \\le Z_j$ has defect at most $j$\" is false for $j = 0$: $C = 1$ has defect $1$, as the table in (d) records, and the argument needs $j \\ge 1$. *Fixed:* the claim now begins \"For $j \\ge 1$\".\n- R2.6. Front matter, nit. Three `assumes` reasons left out uses made by changed units. Step 1 of part 3 of the proof on maximal abelian normal subgroups cites Lagrange's theorem. The comparison after Proof B of subnormality cites $\\gamma_{c+1-k} \\le Z_k$ from `grp.nilpotent.central-series`. Exercise 7(a) takes $D_8' = \\langle r^2 \\rangle$, and Exercise 2 the class of $D_8$, from `grp.nilpotent.dihedral-nilpotent`. *Fixed:* the three reasons are extended. (Exercise 9 names the class of $D_8$ only in its \"Where else\" and does not cite the unit for it, so it is not added to the reason.)\n\n**Script.** `checks/normaliser_condition.py` builds every group concretely, as permutations ($S_3$, $A_4$, $S_4$, $A_5$, the dihedral groups, $C_4 \\times C_2$, $C_2^3$, $C_8$) or as matrices over $\\mathbb{F}_2$, $\\mathbb{F}_3$ or $\\mathbb{F}_5$ ($Q_8$ and $SL_2(\\mathbb{F}_3)$ inside $GL_2(\\mathbb{F}_3)$, the unitriangular groups), with the lesson's conventions for commutators and conjugates, and computes normalisers, towers, normal closure series (hence defects), centralisers and series by brute force. It asserts:\n\n- for the pair: the three normalisers in $D_8$ and their orders, the conjugates of $s$, the upper central series of $D_8$ and the equalities $N_1 = H Z_1$, $N_2 = H Z_2$, the commutator $[s, r^2] = r^4$, and the self-normalising subgroup of $S_3$;\n- for the examples on $D_4$, on the groups of order $8$, on $D_4$ and $Q_8$, on $S_3$ and $A_4$, and on $S_4$: every subgroup, normaliser, tower, defect, maximal subgroup and centraliser named, and the five groups of order $8$ are checked to be pairwise non-isomorphic;\n- for the false statements on $D_4$, $S_3$, $D_8$, $A_5$ and $SL_2(\\mathbb{F}_3)$: that each witness meets the hypotheses and fails the conclusion, with every element and subgroup named; that no group of order $8$ is a witness to the false statements on towers and on maximal abelian subgroups;\n- for the non-example in $S_4$: also that $S_4' = A_4$ is not inside the subgroup of order $6$, that the eight $3$-cycles generate $A_4$, that the subgroup of order $12$ contains every square and each $3$-cycle is the square of its inverse, and that conjugation by $(3\\,4)$ sends the stabiliser of $4$ to the stabiliser of $3$, which contains $(1\\,4)$ while the stabiliser of $4$ does not; for the false statement on supplements in $S_3$: also that $\\gamma_2 = \\gamma_3 = A_3$, that the normal closure of $\\langle (1\\,2) \\rangle$ is $S_3$, and that the proper normal subgroups $1$ and $A_3$ contain no transposition;\n- the answers of Exercises 1, 2, 6, 7, 9 and 16, including for Exercise 7 the rule for generating pairs of $D_8$, checked over all $256$ pairs, and the rule for generating triples of $U$, checked over all $64^3$ triples; for Exercise 9 that exactly $D_4$ and $Q_8$, among the five groups of order $8$, have more than one abelian subgroup of the largest order; and for Exercise 16 every matrix computed in the solution, the formulas for $x^g$ and $w^g$ for all $64$ elements $g$, the normalisers in both towers, and the table of the $46$ cyclic subgroups.\n\nIt also asserts instances only, which do not earn the mark `script` for the units concerned: the Heisenberg example for $p = 2, 3, 5$; Exercise 3(c) for every subgroup of index $4$ in $D_4$, $Q_8$, $C_4 \\times C_2$ and $D_8$, and parts (a), (b), (d); the arithmetic of Exercise 10; Exercise 14 for $k = 1, 2, 3, 4, 5$; the theorem on powers and Exercises 17(a) and 17(b) for every subgroup of $D_8$ and of the five groups of order $8$; Exercise 17(c) for $S_3$; for the false statement on the locally dihedral $2$-group, the computation of its finite pieces inside $D_{32}$; and the count of $12$ automorphisms of $C_3 \\times C_3$ in the remark after the proof on maximal abelian normal subgroups.\n\n**Not checked by the script.** The proofs; every statement about infinite groups (the locally dihedral $2$-group, the Prüfer group in Exercise 11, $D_\\infty$ in Exercise 12); the general arguments of Exercises 4, 5, 8, 13, 14, 15 and 17."
+    }
+  ],
+  "units": [
+    "grp.nilpotent.pair-d8-and-s3-normalisers",
+    "grp.nilpotent.normaliser-condition",
+    "grp.nilpotent.subgroups-subnormal",
+    "grp.nilpotent.maximal-subgroups-normal",
+    "grp.nilpotent.no-proper-supplement-of-derived",
+    "grp.nilpotent.generators-modulo-derived",
+    "grp.nilpotent.abelian-normal-self-centralising",
+    "grp.nilpotent.powers-land-in-subgroups-of-finite-index",
+    "grp.nilpotent.normaliser-condition.proof-first-upper-term-outside-h",
+    "grp.nilpotent.normaliser-condition.proof-last-lower-term-outside-h",
+    "grp.nilpotent.normaliser-condition.proof-induct-through-the-centre",
+    "grp.nilpotent.subgroups-subnormal.proof-multiply-by-the-upper-series",
+    "grp.nilpotent.subgroups-subnormal.proof-multiply-by-the-lower-series",
+    "grp.nilpotent.maximal-subgroups-normal.proof-normaliser-of-a-maximal-subgroup",
+    "grp.nilpotent.maximal-subgroups-normal.proof-supplement-the-derived-subgroup",
+    "grp.nilpotent.no-proper-supplement-of-derived.proof-lower-series-inside-h-gamma",
+    "grp.nilpotent.no-proper-supplement-of-derived.proof-subnormal-chain-to-a-normal-subgroup",
+    "grp.nilpotent.generators-modulo-derived.proof-apply-to-the-generated-subgroup",
+    "grp.nilpotent.abelian-normal-self-centralising.proof-central-element-of-the-quotient",
+    "grp.nilpotent.powers-land-in-subgroups-of-finite-index.proof-climb-the-subnormal-chain",
+    "grp.nilpotent.eg-normaliser-towers-in-d4",
+    "grp.nilpotent.eg-maximal-subgroups-of-order-eight",
+    "grp.nilpotent.eg-maximal-abelian-normal-in-d4-and-q8",
+    "grp.nilpotent.eg-maximal-abelian-normal-in-heisenberg",
+    "grp.nilpotent.eg-self-normalising-sylow-subgroups",
+    "grp.nilpotent.eg-s4-maximal-subgroup-of-index-four",
+    "grp.nilpotent.false-subgroups-of-nilpotent-normal",
+    "grp.nilpotent.false-normaliser-condition-in-solvable",
+    "grp.nilpotent.false-defect-at-most-two",
+    "grp.nilpotent.false-maximal-abelian-subgroup-normal",
+    "grp.nilpotent.false-normaliser-condition-implies-nilpotent",
+    "grp.nilpotent.false-supplement-of-derived-without-nilpotent",
+    "grp.nilpotent.false-powers-without-subnormality",
+    "grp.nilpotent.false-maximal-abelian-normal-self-centralising-in-any-group",
+    "x.grp.nilpotent.normaliser-condition.01",
+    "x.grp.nilpotent.normaliser-condition.02",
+    "x.grp.nilpotent.normaliser-condition.03",
+    "x.grp.nilpotent.normaliser-condition.04",
+    "x.grp.nilpotent.normaliser-condition.05",
+    "x.grp.nilpotent.normaliser-condition.06",
+    "x.grp.nilpotent.normaliser-condition.07",
+    "x.grp.nilpotent.normaliser-condition.08",
+    "x.grp.nilpotent.normaliser-condition.09",
+    "x.grp.nilpotent.normaliser-condition.10",
+    "x.grp.nilpotent.normaliser-condition.11",
+    "x.grp.nilpotent.normaliser-condition.12",
+    "x.grp.nilpotent.normaliser-condition.13",
+    "x.grp.nilpotent.normaliser-condition.14",
+    "x.grp.nilpotent.normaliser-condition.15",
+    "x.grp.nilpotent.normaliser-condition.16",
+    "x.grp.nilpotent.normaliser-condition.17"
+  ]
+}

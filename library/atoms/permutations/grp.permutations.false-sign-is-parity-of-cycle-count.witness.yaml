@@ -1,0 +1,14 @@
+id: grp.permutations.false-sign-is-parity-of-cycle-count.witness
+kind: witness
+cluster: permutations
+status: draft
+body: |-
+  The identity of $S_3$ has $c = 3$ cycles, all fixed points, so the formula gives $-1$, but the identity is even. The identity of $S_1$ fails in the same way.
+
+  *Where the argument fails.* $(-1)^{n - c} = (-1)^n (-1)^{c}$, so the false formula is right for every $\sigma$ when $n$ is even and wrong for every $\sigma$ when $n$ is odd. Counting the cycles is right; forgetting that the identity has $n$ of them is the error.
+source:
+  path: lessons/groups/permutations/05-sign.md
+  first: 497
+  last: 505
+refutes: grp.permutations.false-sign-is-parity-of-cycle-count
+references: []

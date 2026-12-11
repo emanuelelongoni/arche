@@ -1,0 +1,37 @@
+id: grp.free.reduced-product-length.proof-cancel-at-the-junction
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof that cancellation happens at the junction.**
+
+  *Idea.* Inside $u$ and inside $v$ nothing cancels, since both are reduced, so all cancellation in $uv$ happens where they meet. Cancel the longest possible block there; the two letters that then meet are not inverse, or the block could have been longer.
+
+  The words $c$ with $u = u'c$ and $v = c^{-1}v'$ for some $u'$ and $v'$ include $\epsilon$, and each has length at most $\ell(u)$, so one of greatest length exists. A suffix of $u$ is fixed by its length, so $c$ is unique, and $u'$ and $v'$ are then fixed by cancellation ([[grp.free.word-monoid]], statement 4).
+
+  *$uv$ reduces to $u'v'$ in $\ell(c)$ steps.* By induction on $\ell(c)$ we show $c\, c^{-1} \ge \epsilon$ in $\ell(c)$ steps. If $c = \epsilon$ there is nothing to do. If $c = d\, z$ with $z$ a letter, then $c^{-1} = z^{-1} d^{-1}$ ([[grp.free.word-monoid]], statement 5), and $c\, c^{-1} = d\, z\, z^{-1} d^{-1} \to d\, d^{-1}$, which reduces to $\epsilon$ in $\ell(d) = \ell(c) - 1$ further steps. Applying these steps in the middle of $u'\, c\, c^{-1} v'$ gives a removal sequence from $uv$ to $u'v'$ with $\ell(c)$ steps.
+
+  *$u'v'$ is reduced.* Two neighbouring letters of $u'v'$ are both in $u'$, or both in $v'$, or they are the last letter $z$ of $u'$ and the first letter $z'$ of $v'$. In the first case they are neighbours in $u$, since $u'$ is a prefix of $u$, so they are not an inverse pair; likewise in the second case, with $v$. In the third case suppose $z' = z^{-1}$. Then $u = u''\, z\, c$ and $v = c^{-1} z^{-1} v''$ for some $u''$ and $v''$, and $c^{-1} z^{-1} = (z\, c)^{-1}$. So $u$ ends with $zc$ and $v$ begins with $(zc)^{-1}$, and $zc$ is longer than $c$, against the choice of $c$. So $z' \ne z^{-1}$, and $u'v'$ is reduced. This proves statement 1, without using the uniqueness of reduced forms.
+
+  *Statement 2.* $u'v'$ is a reduced word below $uv$, so it is $\rho(uv)$ by [[grp.free.reduced-words]], and its length is $(\ell(u) - \ell(c)) + (\ell(v) - \ell(c))$. $\blacksquare$
+source:
+  path: lessons/groups/free/03-reduced-words.md
+  first: 364
+  last: 379
+cited_uses:
+- atom: grp.free.elementary-reduction
+  citation: '[[grp.free.word-monoid]], [[grp.free.elementary-reduction]], and for statement 2 [[grp.free.reduced-words]].'
+- atom: grp.free.reduced-words
+  citation: '[[grp.free.word-monoid]], [[grp.free.elementary-reduction]], and for statement 2 [[grp.free.reduced-words]].'
+- atom: grp.free.word-monoid
+  citation: '[[grp.free.word-monoid]], [[grp.free.elementary-reduction]], and for statement 2 [[grp.free.reduced-words]].'
+legacy_target: grp.free.reduced-product-length
+references:
+- grp.free.elementary-reduction
+- grp.free.reduced-words
+- grp.free.word-monoid
+annotations:
+  uses_note:
+  - '[[grp.free.word-monoid]], [[grp.free.elementary-reduction]], and for statement 2 [[grp.free.reduced-words]].'
+  packaging:
+  - Direct, with an extremal choice (the longest $c$) and a contradiction with that choice.

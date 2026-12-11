@@ -1,0 +1,37 @@
+id: grp.order.finite-poset-has-maximal.proof-climb-until-stuck
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof A of the theorem on finite posets: climb until stuck.**
+
+  *Idea.* Start at $x$ and keep stepping to a strictly larger element. The elements visited are all different, so in a finite set the climb must stop, and it stops only at a maximal element.
+
+  Let $n$ be the number of elements of $P$. Put $x_0 = x$. Suppose $x_0 < x_1 < \cdots < x_i$ have been chosen. If $x_i$ is maximal, stop. If not, there is an element strictly above $x_i$, by the definition of maximal; choose one and call it $x_{i+1}$.
+
+  The elements chosen are distinct. For $j < k$, transitivity applied along $x_j < x_{j+1} < \cdots < x_k$ gives $x_j \le x_k$. If $x_j = x_k$, then $x_{j+1} \le x_k = x_j$ by transitivity again, and with $x_j \le x_{j+1}$ antisymmetry gives $x_j = x_{j+1}$, contradicting $x_j < x_{j+1}$. So $x_j < x_k$, and in particular $x_j \ne x_k$.
+
+  Distinct elements of a set with $n$ elements number at most $n$, so the process stops after at most $n - 1$ steps, at some $x_i$. It stops only when $x_i$ is maximal, and $x = x_0 \le x_i$ by transitivity. Take $m = x_i$.
+
+  *Consequence 1.* A non-empty $P$ contains some $x$, and there is a maximal element above it. The dual of a finite non-empty poset is again one, and a maximal element of the dual is a minimal element of $P$.
+
+  *Consequence 2.* Let $m$ be the only maximal element and $x \in P$. By the theorem some maximal element lies above $x$, and it must be $m$. So $x \le m$ for every $x$, and $m$ is greatest. $\blacksquare$
+source:
+  path: lessons/groups/order/04-poset.md
+  first: 227
+  last: 244
+cited_uses:
+- atom: grp.order.extremal-elements
+  citation: '[[grp.order.poset]], [[grp.order.extremal-elements]].'
+- atom: grp.order.poset
+  citation: '[[grp.order.poset]], [[grp.order.extremal-elements]].'
+legacy_target: grp.order.finite-poset-has-maximal
+references:
+- grp.order.extremal-elements
+- grp.order.poset
+annotations:
+  uses_note:
+  - '[[grp.order.poset]], [[grp.order.extremal-elements]].'
+  packaging:
+  - 'Direct: a construction that is shown to terminate. It makes at most $n - 1$ choices, so no choice
+    principle is needed.'

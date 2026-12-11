@@ -1,0 +1,33 @@
+id: x.tech.split-with-a-section.02.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* Two subgroups of coprime orders $5$ and $4$ multiplying to $20$ are supplied by Sylow's theorems, one of them normal by counting. With both in hand, the product can be recognised from inside. Splitting by a section would need first a description of $G/P$, which may be $C_4$ or $V_4$, and then lifts satisfying its relations; that is longer and gives nothing more.
+
+  Let $|G| = 20 = 2^2 \cdot 5$. The number $n_5$ of subgroups of order $5$ divides $4$ and is $\equiv 1 \pmod 5$ ([[grp.sylow.counting]]); of $1, 2, 4$ only $1$ qualifies. So the subgroup $P$ of order $5$ is unique, hence normal ([[grp.sylow.normal-iff-unique]]). A subgroup $H$ of order $4$ exists ([[grp.sylow.existence]]). $|P \cap H|$ divides $5$ and $4$, so $P \cap H = \lbrace e \rbrace$, and $|P| \cdot |H| = 20$, so $PH = G$. Hence $G = P \rtimes H$ ([[grp.products.semidirect-finite-criterion]]).
+source:
+  path: lessons/techniques/split-with-a-section.md
+  first: 245
+  last: 260
+solves: x.tech.split-with-a-section.02
+techniques:
+- atom: tech.narrow-the-sylow-count
+  citation: '[[tech.narrow-the-sylow-count]], then [[tech.recognise-a-product-from-inside]].'
+- atom: tech.recognise-a-product-from-inside
+  citation: '[[tech.narrow-the-sylow-count]], then [[tech.recognise-a-product-from-inside]].'
+references:
+- grp.products.semidirect-finite-criterion
+- grp.sylow.counting
+- grp.sylow.existence
+- grp.sylow.normal-iff-unique
+- grp.sylow.order-pq
+- grp.zoo.f20
+- tech.narrow-the-sylow-count
+- tech.recognise-a-product-from-inside
+annotations:
+  technique_note:
+  - '[[tech.narrow-the-sylow-count]], then [[tech.recognise-a-product-from-inside]].'
+  related_uses:
+  - '[[grp.zoo.f20]], one of the groups of order $20$; [[grp.sylow.order-pq]]; Problem 3 of this lesson,
+    which gives a complement of $P$ when $G/P$ is cyclic, without the existence of a Sylow $2$-subgroup.'

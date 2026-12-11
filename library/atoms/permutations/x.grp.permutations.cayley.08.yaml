@@ -1,0 +1,19 @@
+id: x.grp.permutations.cayley.08
+kind: problem
+cluster: permutations
+status: draft
+body: |-
+  Find the first unjustified step in this proof, and say why it is wrong.
+
+  *Claim.* Every group $G$ is isomorphic to a subgroup of $\mathrm{Sym}(G)$.
+
+  *Proof.* (1) For $g \in G$ define $\varphi(g) : G \to G$ by $\varphi(g)(x) = xg$. (2) $\varphi(g)$ is a bijection, with inverse $\varphi(g^{-1})$, because $(xg)g^{-1} = x = (xg^{-1})g$. (3) For $g, h, x \in G$, $\varphi(gh)(x) = x(gh) = (xg)h$, and $(xg)h = \varphi(g)(\varphi(h)(x))$; so $\varphi(gh) = \varphi(g)\varphi(h)$. (4) If $\varphi(g)$ is the identity then $g = eg = \varphi(g)(e) = e$, so $\varphi$ is injective. (5) So $\varphi$ is an injective homomorphism, and $G \cong \varphi(G) \le \mathrm{Sym}(G)$.
+source:
+  path: lessons/groups/permutations/07-cayley.md
+  first: 649
+  last: 668
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

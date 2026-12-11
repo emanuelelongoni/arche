@@ -1,0 +1,31 @@
+id: grp.foundations.finite-cancellative-monoid.proof-injective-translation-is-onto
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof A of the theorem on finite cancellative monoids: an injective translation is onto.**
+
+  *Idea.* Left translation by $a$ is injective by cancellation; on a finite set it is then onto, so it reaches $e$.
+
+  Let $a \in M$ and consider the map $\lambda_a \colon M \to M$, $x \mapsto ax$. By left cancellation it is injective. An injective map from a finite set to itself is onto, since its image has as many elements as the set. So $e = \lambda_a(b) = ab$ for some $b \in M$. Then
+
+  $$a(ba) = (ab)a = ea = a = ae ,$$
+
+  and left cancellation of $a$ gives $ba = e$. So $b$ is a two-sided inverse of $a$. As $a$ was arbitrary, $M$ is a group. $\blacksquare$
+source:
+  path: lessons/groups/foundations/03-first-consequences.md
+  first: 395
+  last: 408
+cited_uses:
+- atom: grp.foundations.translations-are-bijections
+  citation: Left cancellation and finiteness. The step "injective, hence onto" is Proof B of [[grp.foundations.translations-are-bijections]]
+    in a monoid.
+legacy_target: grp.foundations.finite-cancellative-monoid
+references:
+- grp.foundations.translations-are-bijections
+annotations:
+  uses_note:
+  - Left cancellation and finiteness. The step "injective, hence onto" is Proof B of [[grp.foundations.translations-are-bijections]]
+    in a monoid.
+  packaging:
+  - Direct.

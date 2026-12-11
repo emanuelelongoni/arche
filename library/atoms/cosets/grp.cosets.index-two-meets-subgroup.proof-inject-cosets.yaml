@@ -1,0 +1,41 @@
+id: grp.cosets.index-two-meets-subgroup.proof-inject-cosets
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof A of the theorem on a subgroup meeting $H$: inject cosets.**
+
+  *Idea.* The cosets of $K \cap H$ in $K$ inject into the cosets of $H$ in $G$, so there are at most two of them; there is exactly one when $K \subseteq H$, and otherwise two.
+
+  By [[grp.cosets.index-of-intersection]], applied to the subgroups $K$ and $H$ (in that order), the rule $k(K \cap H) \mapsto kH$ is an injection from the left cosets of $K \cap H$ in $K$ to the left cosets of $H$ in $G$. So $[K : K \cap H] \le [G:H] = 2$. Now $[K : K \cap H] = 1$ exactly when $K \cap H = K$ ([[grp.cosets.index]]), that is, exactly when $K \subseteq H$. So either $K \subseteq H$, or $[K : K \cap H] = 2$, and not both.
+
+  In case (b): $K \cap H$ has index $2$ in the group $K$, so it is normal in $K$ by [[grp.cosets.index-two-normal]] applied inside $K$, and the left cosets of $K \cap H$ in $K$ are $K \cap H$ and $K \setminus (K \cap H) = K \setminus H$. So $K \setminus H = k(K \cap H)$ for any $k \in K \setminus H$, by part 1 of that theorem applied inside $K$. For the product: choose $k \in K \setminus H$. Then $KH \supseteq eH \cup kH = H \cup (G \setminus H) = G$, using $kH = G \setminus H$; and likewise $HK \supseteq H \cup Hk = G$. If $K$ is finite, Lagrange's theorem in $K$ gives $|K \cap H| = |K| / [K : K \cap H] = |K|/2$. $\blacksquare$
+source:
+  path: lessons/groups/cosets/10-index-two.md
+  first: 329
+  last: 340
+cited_uses:
+- atom: grp.cosets.index
+  citation: '[[grp.cosets.index-of-intersection]], [[grp.cosets.index]], [[grp.cosets.index-two-normal]],
+    and for the finite form [[grp.cosets.lagrange]].'
+- atom: grp.cosets.index-of-intersection
+  citation: '[[grp.cosets.index-of-intersection]], [[grp.cosets.index]], [[grp.cosets.index-two-normal]],
+    and for the finite form [[grp.cosets.lagrange]].'
+- atom: grp.cosets.index-two-normal
+  citation: '[[grp.cosets.index-of-intersection]], [[grp.cosets.index]], [[grp.cosets.index-two-normal]],
+    and for the finite form [[grp.cosets.lagrange]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.cosets.index-of-intersection]], [[grp.cosets.index]], [[grp.cosets.index-two-normal]],
+    and for the finite form [[grp.cosets.lagrange]].'
+legacy_target: grp.cosets.index-two-meets-subgroup
+references:
+- grp.cosets.index
+- grp.cosets.index-of-intersection
+- grp.cosets.index-two-normal
+- grp.cosets.lagrange
+annotations:
+  uses_note:
+  - '[[grp.cosets.index-of-intersection]], [[grp.cosets.index]], [[grp.cosets.index-two-normal]], and
+    for the finite form [[grp.cosets.lagrange]].'
+  packaging:
+  - Direct.

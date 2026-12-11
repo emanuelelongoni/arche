@@ -1,0 +1,34 @@
+id: x.grp.order.well-defined-map.09.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** Step (5).
+
+  By (2), $\psi(CD)$ is $\varphi$ of the element chosen in $CD$, which is $c_{CD}$. Step (4) shows that $c_C c_D$ lies in $CD$, but it need not be the chosen element. For particular cosets the equation $\varphi(c_{CD}) = \varphi(c_C c_D)$ may hold by chance, but it holds for every choice of the elements $c_C$ only if $\varphi$ is constant on every coset of $N$, that is only if $N \subseteq \ker \varphi$: take $C = D = N$, so that $CD = N$ and the equation reads $\varphi(c_N) = \varphi(c_N)^2$, that is $\varphi(c_N) = e$, where $c_N$ may be any element of $N$. That condition was never assumed. Steps (1) to (3) are correct: a choice of one element in each coset does make $\psi$ a map; the trouble is that the argument then never returns to the choice.
+
+  *Example.* $G = K = \mathbb{Z}$, $N = 2\mathbb{Z}$, $\varphi$ the identity, and the chosen elements $0 \in 2\mathbb{Z}$ and $1 \in 1 + 2\mathbb{Z}$. Then $\psi((1 + 2\mathbb{Z}) + (1 + 2\mathbb{Z})) = \psi(2\mathbb{Z}) = 0$, while $\psi(1 + 2\mathbb{Z}) + \psi(1 + 2\mathbb{Z}) = 2$. This shows that the constructed $\psi$ fails; no other $\psi$ does better. A homomorphism $\mathbb{Z}/2 \to \mathbb{Z}$ sends $1 + 2\mathbb{Z}$ to an element $u$ with $u + u = 0$, so $u = 0$, because $\mathbb{Z}$ has no element of order $2$; the zero map is the only one. It sends $1 + 2\mathbb{Z}$ to $0$, which is not $\varphi(c) = c$ for any odd $c$. So no $\psi$ as claimed exists.
+
+  When $N \subseteq \ker \varphi$ the map $\psi$ does not depend on the choice, and the argument becomes correct: step (5) then holds because $\varphi$ is constant on $CD$.
+source:
+  path: lessons/groups/order/03-well-defined-map.md
+  first: 657
+  last: 683
+solves: x.grp.order.well-defined-map.09
+techniques:
+- atom: tech.check-well-definedness
+  citation: '[[tech.check-well-definedness]], [[tech.factor-through-the-quotient]].'
+- atom: tech.factor-through-the-quotient
+  citation: '[[tech.check-well-definedness]], [[tech.factor-through-the-quotient]].'
+references:
+- grp.extensions.factor-set
+- grp.homs.quotient-universal-property
+- tech.check-well-definedness
+- tech.factor-through-the-quotient
+annotations:
+  technique_note:
+  - '[[tech.check-well-definedness]], [[tech.factor-through-the-quotient]].'
+  related_uses:
+  - The hypothesis that was missing is the hypothesis of [[grp.homs.quotient-universal-property]]. A choice
+    of coset representatives that is not a homomorphism, and the measure of how far it fails to be one,
+    is the start of [[grp.extensions.factor-set]].

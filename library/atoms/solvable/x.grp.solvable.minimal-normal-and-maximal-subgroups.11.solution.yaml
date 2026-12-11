@@ -1,0 +1,44 @@
+id: x.grp.solvable.minimal-normal-and-maximal-subgroups.11.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  **Answer.** Let $V = \mathbb{F}_2^3$ with basis $e_1, e_2, e_3$, and let $C$ be the linear map with $C e_1 = e_2$, $C e_2 = e_3$, $C e_3 = e_1 + e_2$. Let $G$ be the group of maps $v \mapsto C^k v + b$ of $V$, with $0 \le k \le 6$ and $b \in V$, of order $56$; the minimal normal subgroup is the group $T$ of translations $v \mapsto v + b$, of order $8$.
+
+  *$C$ permutes the seven non-zero vectors in a single cycle:*
+
+  $$e_1 \mapsto e_2 \mapsto e_3 \mapsto e_1 + e_2 \mapsto e_2 + e_3 \mapsto e_1 + e_2 + e_3 \mapsto e_1 + e_3 \mapsto e_1 .$$
+
+  (Each arrow applies $C$ linearly; for instance $C(e_1 + e_2 + e_3) = e_2 + e_3 + e_1 + e_2 = e_1 + e_3$.) So $C$ is invertible, $C^7 = I$, and $C^k \ne I$ for $0 < k < 7$.
+
+  *$G$ is a group.* The composite of $v \mapsto C^j v + c$ and then $v \mapsto C^k v + b$ is $v \mapsto C^{k+j} v + (C^k c + b)$, and the inverse of $v \mapsto C^k v + b$ is $v \mapsto C^{-k} v - C^{-k} b$. The map sending $v \mapsto C^k v + b$ to $C^k$ is a homomorphism onto the cyclic group $\langle C \rangle$ of order $7$, with kernel $T$. So $|G| = 7 \cdot 8 = 56$, $T \trianglelefteq G$, and $G$ is solvable: $T$ is abelian and $G/T \cong C_7$.
+
+  *$T$ is minimal normal.* Conjugating the translation by $c$ by the map $v \mapsto C^k v + b$ gives the translation by $C^k c$, as in Case 2 of the pair. So a normal subgroup of $G$ inside $T$ is a set of translations $\lbrace v \mapsto v + c : c \in W \rbrace$ with $W$ a subgroup of $V$ and $C W = W$ ([[grp.solvable.minimal-normal-irreducible-action]]). The non-zero vectors of $W$ form a set that $C$ maps to itself, so a union of cycles of $C$ on non-zero vectors; there is only one cycle, of length $7$. So $W$ is $0$ or $V$.
+
+  Any group of invertible linear maps of $\mathbb{F}_2^3$ with no invariant subspace other than $0$ and $\mathbb{F}_2^3$ can replace $\langle C \rangle$ and still make $T$ minimal normal; with all of $GL_3(\mathbb{F}_2)$ the result has order $8 \cdot 168$ and is not solvable, since it has $GL_3(\mathbb{F}_2)$ as a quotient.
+source:
+  path: lessons/groups/solvable/06-minimal-normal-and-maximal-subgroups.md
+  first: 703
+  last: 728
+solves: x.grp.solvable.minimal-normal-and-maximal-subgroups.11
+techniques:
+- atom: tech.build-a-semidirect-product
+  citation: '[[tech.realise-inside-a-concrete-group]], [[tech.build-a-semidirect-product]], [[tech.do-linear-algebra-over-fp]].'
+- atom: tech.do-linear-algebra-over-fp
+  citation: '[[tech.realise-inside-a-concrete-group]], [[tech.build-a-semidirect-product]], [[tech.do-linear-algebra-over-fp]].'
+- atom: tech.realise-inside-a-concrete-group
+  citation: '[[tech.realise-inside-a-concrete-group]], [[tech.build-a-semidirect-product]], [[tech.do-linear-algebra-over-fp]].'
+references:
+- grp.solvable.eg-minimal-normal-subgroups-of-s4-and-a4
+- grp.solvable.false-prime-power-indices-imply-solvable
+- grp.solvable.minimal-normal-irreducible-action
+- tech.build-a-semidirect-product
+- tech.do-linear-algebra-over-fp
+- tech.realise-inside-a-concrete-group
+annotations:
+  technique_note:
+  - '[[tech.realise-inside-a-concrete-group]], [[tech.build-a-semidirect-product]], [[tech.do-linear-algebra-over-fp]].'
+  related_uses:
+  - The pair of this lesson, Case 2 (dimension $1$ over $\mathbb{F}_7$); [[grp.solvable.eg-minimal-normal-subgroups-of-s4-and-a4]]
+    (dimension $2$ over $\mathbb{F}_2$); [[grp.solvable.false-prime-power-indices-imply-solvable]], where
+    $GL_3(\mathbb{F}_2)$ acts on the same space.

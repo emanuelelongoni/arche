@@ -1,0 +1,36 @@
+id: x.grp.sylow.existence.11.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) True. (d) False.
+
+  (a) $200 = 2^3 \cdot 25$ with $25$ odd, so [[grp.sylow.existence]] gives a subgroup of order $8$.
+
+  (b) The abelian group $C_8 \times C_5 \times C_5$ has order $200$; the $40$th power of each of its elements is $e$, so every element has order dividing $40$, and $25$ does not divide $40$.
+
+  (c) The subgroups of order $25$ are the Sylow $5$-subgroups. Their number $n_5$ divides $8$ and is congruent to $1$ modulo $5$ ([[grp.sylow.counting]]). The divisors $1, 2, 4, 8$ of $8$ leave remainders $1, 2, 4, 3$ on division by $5$, so $n_5 = 1$, and the one Sylow $5$-subgroup is normal ([[grp.sylow.normal-iff-unique]]).
+
+  (d) Let $G = D_{100}$, the symmetries of a regular $100$-gon, with $r$ the rotation of order $100$ and $s$ a reflection, so that $s r s^{-1} = r^{-1}$. The subgroup $P = \langle r^{25}, s \rangle = \lbrace r^{25i}, r^{25i} s : 0 \le i \le 3 \rbrace$ has order $8$. Now $r s r^{-1} = r \cdot r s = r^2 s$, using $s r^{-1} = r s$, and $r^2 s \notin P$ because $2$ is not a multiple of $25$. So $rPr^{-1} \ne P$. Every subgroup of order $8$ is a conjugate of $P$ ([[grp.sylow.conjugacy]]), so none is normal; or directly, a normal subgroup of order $8$ would be the only Sylow $2$-subgroup, and $P \ne rPr^{-1}$ are two.
+source:
+  path: lessons/groups/sylow/02-existence.md
+  first: 670
+  last: 696
+solves: x.grp.sylow.existence.11
+techniques:
+- atom: tech.narrow-the-sylow-count
+  citation: '[[tech.narrow-the-sylow-count]] in (c).'
+references:
+- grp.sylow.conjugacy
+- grp.sylow.counting
+- grp.sylow.existence
+- grp.sylow.forced-means-normal
+- grp.sylow.normal-iff-unique
+- grp.sylow.sylow-of-dihedral
+- tech.narrow-the-sylow-count
+annotations:
+  technique_note:
+  - '[[tech.narrow-the-sylow-count]] in (c).'
+  related_uses:
+  - '[[grp.sylow.forced-means-normal]] collects the orders where the count alone forces a normal Sylow
+    subgroup; the Sylow subgroups of dihedral groups are [[grp.sylow.sylow-of-dihedral]].'

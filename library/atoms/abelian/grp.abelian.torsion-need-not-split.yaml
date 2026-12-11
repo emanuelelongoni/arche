@@ -1,0 +1,37 @@
+id: grp.abelian.torsion-need-not-split
+kind: statement
+cluster: abelian
+status: draft
+body: |-
+  **Theorem (a torsion subgroup that is not a direct summand).** Let $P = \prod_p \mathbb{Z}/p\mathbb{Z}$ be the direct product of the groups $\mathbb{Z}/p\mathbb{Z}$, one for each prime $p$. An element of $P$ is a family $x = (x_p)_p$ with $x_p \in \mathbb{Z}/p\mathbb{Z}$. Let $T = T(P)$.
+
+  1. $T$ is the set of elements of finite support, that is, the external direct sum $\bigoplus_p \mathbb{Z}/p\mathbb{Z}$. So $T$ is a direct sum of cyclic groups.
+  2. If $x \in P$ and $x_p \ne 0$, then $x$ is not divisible by $p$ in $P$. So no element of $P$ other than $0$ is divisible by every prime.
+  3. $P/T$ is torsion-free, divisible and not $0$.
+  4. $T$ is not a direct summand of $P$: there is no subgroup $C$ of $P$ with $P = T \oplus C$. Equivalently, there is no homomorphism $r : P \to T$ with $r(t) = t$ for all $t \in T$.
+  5. $P$ is not isomorphic to $T \oplus (P/T)$, and $P$ is not a direct sum of cyclic groups.
+
+  By part 1 of [[grp.abelian.finitely-generated-structure]] the torsion subgroup of a finitely generated abelian group is a direct summand; by part 1 of [[grp.abelian.divisible-structure]] so is the torsion subgroup of a divisible group; by part 1 of [[grp.abelian.properties-of-sums-of-cyclics]] so is that of a direct sum of cyclic groups. $P$ is none of these.
+source:
+  path: lessons/groups/abelian/12-not-sums-of-cyclics.md
+  first: 179
+  last: 189
+references:
+- grp.abelian.divisible-structure
+- grp.abelian.finitely-generated-structure
+- grp.abelian.properties-of-sums-of-cyclics
+relations:
+- relation: contrasts-with
+  target: grp.abelian.divisible-structure
+  reason: In a divisible group the torsion subgroup is divisible and therefore a direct summand (part
+    1); lesson 12 gives a group whose torsion subgroup is not a summand, and there the torsion subgroup
+    is not divisible.
+- relation: contrasts-with
+  target: grp.abelian.finitely-generated-structure
+  reason: Part 1 of the structure theorem says that the torsion subgroup of a finitely generated abelian
+    group is a direct summand; in the product of the groups of prime order it is not.
+- relation: contrasts-with
+  target: grp.abelian.divisible-structure
+  reason: In a divisible group the torsion subgroup is divisible, hence a direct summand; in the product
+    of the groups of prime order the torsion subgroup is a direct sum of cyclic groups and the quotient
+    by it is divisible, the opposite arrangement, and it does not split.

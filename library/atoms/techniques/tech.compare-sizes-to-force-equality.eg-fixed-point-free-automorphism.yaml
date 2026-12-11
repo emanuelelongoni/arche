@@ -1,0 +1,22 @@
+id: tech.compare-sizes-to-force-equality.eg-fixed-point-free-automorphism
+kind: example
+cluster: techniques
+status: draft
+body: |-
+  **Automorphisms that fix only the identity.** *Serves* [[grp.homs.fixed-point-free-automorphism]].
+
+  Let $G$ be a finite group and $f$ an automorphism of $G$ with $f(a) = a$ only for $a = e$. *Then every element of $G$ is $a^{-1} f(a)$ for exactly one $a \in G$. If also $f f = \mathrm{id}_G$, then $f(g) = g^{-1}$ for every $g$, and $G$ is abelian.*
+
+  The map $\varphi(a) = a^{-1} f(a)$ is not a homomorphism in general, so "trivial kernel" is not available; injectivity has to be checked by hand. If $a^{-1} f(a) = b^{-1} f(b)$, then $b a^{-1} = f(b) f(a)^{-1} = f(b a^{-1})$, so $b a^{-1}$ is fixed by $f$, and $b a^{-1} = e$. So $\varphi$ is injective from $G$ to $G$, and $G$ is finite, so $\varphi$ is onto.
+
+  For the second statement, write $g = a^{-1} f(a)$. Then $f(g) = f(a)^{-1} f(f(a)) = f(a)^{-1} a = g^{-1}$. So $f$ is inversion, and inversion is a homomorphism only in an abelian group: $(xy)^{-1} = x^{-1} y^{-1}$ for all $x, y$ gives $y^{-1} x^{-1} = x^{-1} y^{-1}$, so any two inverses commute, and every element is an inverse.
+
+  The move is disguised twice: the map is not a homomorphism, and the conclusion ("every element has the form …") does not mention a map at all. For infinite groups the first statement fails: on $\mathbb{Z}$ with $f(a) = -a$ the values of $-a + f(a) = -2a$ are the even integers ([[grp.homs.false-fixed-point-free-infinite]]). An instance in a finite group is in [[grp.homs.eg-fixed-point-free]].
+source:
+  path: lessons/techniques/compare-sizes-to-force-equality.md
+  first: 153
+  last: 163
+references:
+- grp.homs.eg-fixed-point-free
+- grp.homs.false-fixed-point-free-infinite
+- grp.homs.fixed-point-free-automorphism

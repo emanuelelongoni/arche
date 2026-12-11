@@ -1,0 +1,66 @@
+id: grp.sylow.counting.proof-orbit-stabiliser-on-sylows
+kind: proof
+cluster: sylow
+status: draft
+body: |-
+  **Proof A of the counting theorem: $G$ and then $S$ acting on the set of Sylow subgroups.**
+
+  *Idea.* The number $n_p$ is the size of one orbit of $G$, hence an index. The same set with only $S$ acting has exactly one fixed point, hence $n_p \equiv 1$.
+
+  *Part 1.* $G$ acts on $\operatorname{Syl}_p(G)$ by $g \cdot R = gRg^{-1}$: the conjugate is a Sylow $p$-subgroup by (F2), and the two axioms hold as in step 1 of Proof A of [[grp.sylow.conjugacy]]. By the conjugacy theorem the orbit of $S$ is all of $\operatorname{Syl}_p(G)$. The stabiliser of $S$ is $\lbrace g \in G : gSg^{-1} = S \rbrace = N_G(S)$. By the orbit–stabiliser theorem ([[grp.actions.orbit-stabiliser-index]]),
+
+  $$n_p = |\operatorname{Syl}_p(G)| = [G : N_G(S)] ,$$
+
+  and this divides $|G|$ because $|G| = [G : N_G(S)] \cdot |N_G(S)|$.
+
+  *Part 2.* Let only the elements of $S$ act. A Sylow $p$-subgroup $R$ is fixed by $S$ exactly when $S \le N_G(R)$. Then $S \le R$ by part 1 of the lemma [[grp.sylow.normaliser-p-elements]], and so $S = R$, because $S$ is contained in no larger $p$-subgroup. Conversely $S$ is fixed by $S$. So $S$ has exactly one fixed point on $\operatorname{Syl}_p(G)$, and [[grp.actions.fixed-point-congruence]] gives $n_p \equiv 1 \pmod p$. Nothing in this part used that the action of $G$ is transitive.
+
+  *Part 3.* Since $S \le N_G(S) \le G$, the index is multiplicative ([[grp.cosets.index-multiplicative]]):
+
+  $$[G : S] = [G : N_G(S)] \cdot [N_G(S) : S] = n_p \cdot [N_G(S) : S] ,$$
+
+  using part 1. By [[grp.sylow.maximal-has-full-order]], $|S| = p^n$, so $[G : S] = p^n m / p^n = m$, and $n_p$ divides $m$. That theorem is proved below, and its Proof A does not use the counting theorem, so this forward reference makes no circle. $\blacksquare$
+source:
+  path: lessons/groups/sylow/03-conjugacy-and-counting.md
+  first: 290
+  last: 311
+cited_uses:
+- atom: grp.actions.fixed-point-congruence
+  citation: '[[grp.sylow.conjugacy]] (part 1), [[grp.sylow.normaliser-p-elements]] (part 2), [[grp.actions.orbit-stabiliser]],
+    [[grp.actions.fixed-point-congruence]], [[grp.cosets.index-multiplicative]], [[grp.sylow.maximal-has-full-order]]
+    (part 3, for $[G:S] = m$).'
+- atom: grp.actions.orbit-stabiliser-index
+  citation: '[[grp.sylow.conjugacy]] (part 1), [[grp.sylow.normaliser-p-elements]] (part 2), [[grp.actions.orbit-stabiliser-index]],
+    [[grp.actions.fixed-point-congruence]], [[grp.cosets.index-multiplicative]], [[grp.sylow.maximal-has-full-order]]
+    (part 3, for $[G:S] = m$).'
+- atom: grp.cosets.index-multiplicative
+  citation: '[[grp.sylow.conjugacy]] (part 1), [[grp.sylow.normaliser-p-elements]] (part 2), [[grp.actions.orbit-stabiliser]],
+    [[grp.actions.fixed-point-congruence]], [[grp.cosets.index-multiplicative]], [[grp.sylow.maximal-has-full-order]]
+    (part 3, for $[G:S] = m$).'
+- atom: grp.sylow.conjugacy
+  citation: '[[grp.sylow.conjugacy]] (part 1), [[grp.sylow.normaliser-p-elements]] (part 2), [[grp.actions.orbit-stabiliser]],
+    [[grp.actions.fixed-point-congruence]], [[grp.cosets.index-multiplicative]], [[grp.sylow.maximal-has-full-order]]
+    (part 3, for $[G:S] = m$).'
+- atom: grp.sylow.maximal-has-full-order
+  citation: '[[grp.sylow.conjugacy]] (part 1), [[grp.sylow.normaliser-p-elements]] (part 2), [[grp.actions.orbit-stabiliser]],
+    [[grp.actions.fixed-point-congruence]], [[grp.cosets.index-multiplicative]], [[grp.sylow.maximal-has-full-order]]
+    (part 3, for $[G:S] = m$).'
+- atom: grp.sylow.normaliser-p-elements
+  citation: '[[grp.sylow.conjugacy]] (part 1), [[grp.sylow.normaliser-p-elements]] (part 2), [[grp.actions.orbit-stabiliser]],
+    [[grp.actions.fixed-point-congruence]], [[grp.cosets.index-multiplicative]], [[grp.sylow.maximal-has-full-order]]
+    (part 3, for $[G:S] = m$).'
+legacy_target: grp.sylow.counting
+references:
+- grp.actions.fixed-point-congruence
+- grp.actions.orbit-stabiliser-index
+- grp.cosets.index-multiplicative
+- grp.sylow.conjugacy
+- grp.sylow.maximal-has-full-order
+- grp.sylow.normaliser-p-elements
+annotations:
+  uses_note:
+  - '[[grp.sylow.conjugacy]] (part 1), [[grp.sylow.normaliser-p-elements]] (part 2), [[grp.actions.orbit-stabiliser-index]],
+    [[grp.actions.fixed-point-congruence]], [[grp.cosets.index-multiplicative]], [[grp.sylow.maximal-has-full-order]]
+    (part 3, for $[G:S] = m$).'
+  packaging:
+  - Direct.

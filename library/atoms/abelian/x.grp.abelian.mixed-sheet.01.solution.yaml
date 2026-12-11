@@ -1,0 +1,37 @@
+id: x.grp.abelian.mixed-sheet.01.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** $n = 16, 48, 80, 81$. For $n = 48$: $C_{16} \times C_3$, $C_8 \times C_2 \times C_3$, $C_4 \times C_4 \times C_3$, $C_4 \times C_2 \times C_2 \times C_3$, $C_2 \times C_2 \times C_2 \times C_2 \times C_3$; in invariant factor form, $C_{48}$, $C_2 \times C_{24}$, $C_4 \times C_{12}$, $C_2 \times C_2 \times C_{12}$, $C_2 \times C_2 \times C_2 \times C_6$.
+
+  Write $n = p_1^{a_1} \cdots p_k^{a_k}$. The number of abelian groups of order $n$ is $\pi(a_1) \cdots \pi(a_k)$, where $\pi(a)$ is the number of partitions of $a$: one chooses, for each prime, the orders of the cyclic factors of the primary component ([[grp.abelian.number-of-abelian-groups]]). The values are $\pi(1) = 1$, $\pi(2) = 2$, $\pi(3) = 3$, $\pi(4) = 5$, $\pi(5) = 7$, and $\pi(a) \ge 7$ for $a \ge 5$, since each partition of $a$ gives a partition of $a + 1$ by adding a part $1$. Since $5$ is prime, a product of such numbers equals $5$ exactly when one factor is $5$ and the others are $1$: one exponent is $4$ and all the others are $1$. So $n = p^4 m$ with $m$ a product of distinct primes other than $p$.
+
+  For $p = 2$: $n = 16m$ with $m$ odd, squarefree and $16 m \le 100$, so $m \in \lbrace 1, 3, 5 \rbrace$ and $n \in \lbrace 16, 48, 80 \rbrace$. For $p = 3$: $n = 81m \le 100$, so $n = 81$. For $p \ge 5$, $p^4 \ge 625$.
+
+  For $n = 48 = 2^4 \cdot 3$ the $3$-primary component is $C_3$ and the $2$-primary component runs through the five partitions $4$, $3 + 1$, $2 + 2$, $2 + 1 + 1$, $1 + 1 + 1 + 1$. The invariant factor forms come from multiplying $3$ into the largest cyclic factor ([[grp.abelian.invariant-factors]], part 3).
+source:
+  path: lessons/groups/abelian/13-mixed-sheet.md
+  first: 246
+  last: 265
+solves: x.grp.abelian.mixed-sheet.01
+techniques:
+- atom: tech.argue-one-prime-at-a-time
+  citation: '[[tech.argue-one-prime-at-a-time]] and [[tech.count-by-successive-choices]]: a type is chosen
+    for each prime, and the numbers of choices multiply.'
+- atom: tech.count-by-successive-choices
+  citation: '[[tech.argue-one-prime-at-a-time]] and [[tech.count-by-successive-choices]]: a type is chosen
+    for each prime, and the numbers of choices multiply.'
+references:
+- grp.abelian.eg-order-72
+- grp.abelian.invariant-factors
+- grp.abelian.number-of-abelian-groups
+- tech.argue-one-prime-at-a-time
+- tech.count-by-successive-choices
+- x.grp.abelian.invariant-factors.11
+annotations:
+  technique_note:
+  - '[[tech.argue-one-prime-at-a-time]] and [[tech.count-by-successive-choices]]: a type is chosen for
+    each prime, and the numbers of choices multiply.'
+  related_uses:
+  - '[[x.grp.abelian.invariant-factors.11]] asks the same for exactly four groups; [[grp.abelian.eg-order-72]].'

@@ -1,0 +1,29 @@
+id: x.grp.order.sets-families-multisets.01.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** (a) $\lbrace 0, 3, 6, 9 \rbrace$; $\lbrace 0, 4, 8 \rbrace$; $\lbrace 1, 5, 9 \rbrace$; $\varnothing$. (b) $\lbrace 0, 6 \rbrace$; $\lbrace 0, 2, 4, 6, 8, 10 \rbrace$. (c) $\lbrace 1 \rbrace$; the three transpositions; $\lbrace 1, -1 \rbrace$.
+
+  (a) The values of $t$ at $0, 1, \dots, 11$ are $0, 3, 6, 9, 0, 3, 6, 9, 0, 3, 6, 9$. So the image is $\lbrace 0, 3, 6, 9 \rbrace$, the fibre over $0$ is $\lbrace 0, 4, 8 \rbrace$ and the fibre over $3$ is $\lbrace 1, 5, 9 \rbrace = 1 + \lbrace 0, 4, 8 \rbrace$. No value is $1$, so its preimage is empty: a preimage needs no inverse and may be empty.
+
+  (b) $3 \cdot 2k = 6k$, which is $0$ or $6$ modulo $12$, so the image is $\lbrace 0, 6 \rbrace$. The preimage of $\lbrace 0, 6 \rbrace$ is the union of the fibres over $0$ and over $6$, namely $\lbrace 0, 4, 8 \rbrace \cup \lbrace 2, 6, 10 \rbrace$.
+
+  (c) Every element of $A_3$ is even, so the image of $A_3$ is $\lbrace 1 \rbrace$. The odd permutations of $S_3$ are $(1\,2)$, $(1\,3)$ and $(2\,3)$. The identity is even and $(1\,2)$ is odd, so the image of $\lbrace e, (1\,2) \rbrace$ is $\lbrace 1, -1 \rbrace$.
+source:
+  path: lessons/groups/order/01-sets-families-multisets.md
+  first: 454
+  last: 477
+solves: x.grp.order.sets-families-multisets.01
+techniques: []
+references:
+- grp.homs.first-isomorphism
+- grp.order.eg-images-under-squaring-and-sign
+annotations:
+  technique_note:
+  - None from the registry. Each set is read off from the definition of image or preimage and a list of
+    values.
+  related_uses:
+  - The fibres of $t$ in (a) are cosets of the kernel $\lbrace 0, 4, 8 \rbrace$, as for every homomorphism
+    ([[grp.homs.first-isomorphism]]); compare the squaring map of [[grp.order.eg-images-under-squaring-and-sign]],
+    whose fibres are not.

@@ -1,0 +1,16 @@
+id: grp.classification.eg-order-15
+kind: example
+cluster: classification
+status: draft
+body: |-
+  **Example (order 15 is cyclic).** Let $|G| = 15$. The number of subgroups of order $5$ divides $3$ and is congruent to $1$ modulo $5$ ([[grp.sylow.counting]]); of $1$ and $3$ only $1$ qualifies. A subgroup of order $5$ exists by Cauchy's theorem; let $a$ generate it. Every conjugate of $\langle a \rangle$ is a subgroup of order $5$, hence equal to it, so $\langle a \rangle$ is normal. Let $b$ have order $3$ (Cauchy's theorem). By [[grp.classification.twist-congruence]], parts 2 to 4, the twist of $b$ on $a$ satisfies $t^3 \equiv 1 \pmod 5$, and since $3$ does not divide $5 - 1 = 4$, the only solution is $t \equiv 1$. So $a$ and $b$ commute, and $ab$ has order $15$ ([[grp.foundations.commuting-coprime-orders]]). Every group of order $15$ is cyclic.
+
+  A second route reaches the same end: the number of subgroups of order $3$ divides $5$ and is $1$ modulo $3$, so it is also $1$; both subgroups are normal and meet in $e$, so $G$ is their direct product $C_5 \times C_3 \cong C_{15}$.
+source:
+  path: lessons/groups/classification/04-orders-2p-pq-and-p-squared.md
+  first: 329
+  last: 333
+references:
+- grp.classification.twist-congruence
+- grp.foundations.commuting-coprime-orders
+- grp.sylow.counting

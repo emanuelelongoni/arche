@@ -1,0 +1,31 @@
+id: x.grp.abelian.invariant-factors.02.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** (a) $C_{12} \times C_{18}$: elementary divisors $4, 3, 2, 9$; invariant factors $6, 36$. $C_6 \times C_{10} \times C_{15}$: elementary divisors $2, 3, 2, 5, 3, 5$; invariant factors $30, 30$. (b) $3, 6, 180$. (c) $2, 2, 3, 4, 9$.
+
+  (a) Split each factor by [[grp.products.crt]]: $12 \to 4, 3$ and $18 \to 2, 9$. The largest $2$-power and the largest $3$-power give $4 \cdot 9 = 36$, the next ones $2 \cdot 3 = 6$. For the second group, $6 \to 2, 3$, $10 \to 2, 5$, $15 \to 3, 5$: each of the primes $2, 3, 5$ has two elementary divisors, each equal to the prime, so both invariant factors are $2 \cdot 3 \cdot 5 = 30$.
+
+  (b) The $2$-powers are $4, 2$, the $3$-powers $9, 3, 3$, the $5$-power $5$. The prime $3$ has the most, three, so $r = 3$. Then $d_3 = 4 \cdot 9 \cdot 5 = 180$, $d_2 = 2 \cdot 3 = 6$ and $d_1 = 3$; and $3 \mid 6 \mid 180$.
+
+  (c) Split each invariant factor into prime powers: $2 \to 2$; $6 \to 2, 3$; $36 \to 4, 9$.
+source:
+  path: lessons/groups/abelian/07-invariant-factors.md
+  first: 473
+  last: 494
+solves: x.grp.abelian.invariant-factors.02
+techniques:
+- atom: tech.argue-one-prime-at-a-time
+  citation: '[[tech.argue-one-prime-at-a-time]].'
+references:
+- grp.abelian.eg-three-products-of-order-5400
+- grp.abelian.invariant-factors
+- grp.products.crt
+- tech.argue-one-prime-at-a-time
+annotations:
+  technique_note:
+  - '[[tech.argue-one-prime-at-a-time]].'
+  related_uses:
+  - The same collection, largest with largest, is Proof A of [[grp.abelian.invariant-factors]]; splitting
+    into prime powers is the start of [[grp.abelian.eg-three-products-of-order-5400]].

@@ -1,0 +1,24 @@
+id: x.grp.nilpotent.p-groups-nilpotent.06
+kind: problem
+cluster: nilpotent
+status: draft
+body: |-
+  The argument below claims to prove that every finite $p$-group is nilpotent. Exactly one step is wrong. Name the step, and give a group that shows the principle used in that step to be false.
+
+  > Induct on $\lvert G \rvert$.
+  > (1) If $\lvert G \rvert = 1$, then $G$ is nilpotent, of class $0$.
+  > (2) If $\lvert G \rvert > 1$, the centre $Z(G)$ is not trivial, because $G$ is a non-trivial finite $p$-group ([[grp.pgroups.centre-nontrivial]]).
+  > (3) If $Z(G) = G$, then $G$ is abelian, hence nilpotent.
+  > (4) Otherwise $Z(G)$ is a $p$-group of smaller order than $G$, so by the induction hypothesis $Z(G)$ is nilpotent.
+  > (5) So $G$ has a non-trivial central subgroup, $Z(G)$, which is nilpotent; and a group with a non-trivial nilpotent central subgroup is nilpotent.
+  > Hence $G$ is nilpotent.
+source:
+  path: lessons/groups/nilpotent/03-p-groups-nilpotent.md
+  first: 639
+  last: 664
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references:
+- grp.pgroups.centre-nontrivial

@@ -1,0 +1,32 @@
+id: x.grp.solvable.minimal-normal-and-maximal-subgroups.18.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  *At least one.* If some maximal subgroup $M$ does not contain $N$, then $M$ is a complement of $N$ by [[grp.solvable.maximal-subgroup-complements-minimal-normal]], since $N$ is abelian ([[grp.solvable.minimal-normal-elementary-abelian]]). Otherwise $N$ lies in every maximal subgroup.
+
+  *Not both.* Suppose $N$ lies in every maximal subgroup and $H$ is a complement of $N$. Then $H \ne G$, since $H \cap N = 1 \ne N$. In the finite group $G$ the proper subgroup $H$ lies in some maximal subgroup $M$; then $N \le M$ and $H \le M$, so $G = NH \le M$, a contradiction.
+
+  *$Q_8$.* $N = \lbrace \pm 1 \rbrace$ is the only minimal normal subgroup (Exercise 1). The maximal subgroups are $\langle i \rangle$, $\langle j \rangle$, $\langle k \rangle$, of index $2$, and each contains $i^2 = j^2 = k^2 = -1$. So the first alternative holds, and $N$ has no complement; directly, a complement would have order $4$, but every non-trivial subgroup of $Q_8$ contains $-1$, the only element of order $2$.
+
+  *$S_4$.* $V_4$ does not lie in the point stabiliser $S_3$, which is a maximal complement of $V_4$ (the pair at the start of this lesson). So the second alternative holds.
+source:
+  path: lessons/groups/solvable/06-minimal-normal-and-maximal-subgroups.md
+  first: 887
+  last: 906
+solves: x.grp.solvable.minimal-normal-and-maximal-subgroups.18
+techniques:
+- atom: tech.supplement-a-maximal-subgroup
+  citation: '[[tech.supplement-a-maximal-subgroup]].'
+references:
+- grp.nilpotent.frattini-subgroup
+- grp.solvable.false-normal-subgroup-has-complement
+- grp.solvable.maximal-subgroup-complements-minimal-normal
+- grp.solvable.minimal-normal-elementary-abelian
+- tech.supplement-a-maximal-subgroup
+annotations:
+  technique_note:
+  - '[[tech.supplement-a-maximal-subgroup]].'
+  related_uses:
+  - '[[grp.nilpotent.frattini-subgroup]], the intersection of all maximal subgroups, which is where the
+    first alternative puts $N$; [[grp.solvable.false-normal-subgroup-has-complement]].'

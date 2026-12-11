@@ -1,0 +1,26 @@
+id: grp.free.normal-subgroups-by-quotient
+kind: statement
+cluster: free
+status: draft
+body: |-
+  **Theorem (normal subgroups with a given quotient).** Let $G$ be a finitely generated group and $Q$ a finite group.
+
+  1. For every $f \in \mathrm{Epi}(G, Q)$, $G / \ker f \cong Q$; and every normal subgroup $N$ of $G$ with $G/N \cong Q$ is the kernel of some $f \in \mathrm{Epi}(G, Q)$.
+  2. Two epimorphisms $f, f' \in \mathrm{Epi}(G, Q)$ have the same kernel exactly when $f' = \alpha \circ f$ for some $\alpha \in \mathrm{Aut}(Q)$, and then $\alpha$ is unique.
+  3. Hence the number of normal subgroups $N$ of $G$ with $G/N \cong Q$ is
+  $$\frac{\lvert \mathrm{Epi}(G, Q) \rvert}{\lvert \mathrm{Aut}(Q) \rvert} .$$
+
+  For $G = F_n$ the numerator is the number of generating $n$-tuples of $Q$. For example $F_2$ has $3/1 = 3$ normal subgroups with quotient $C_2$, $8/2 = 4$ with quotient $C_3$, and $18/6 = 3$ with quotient $S_3$.
+
+  Finite generation of $G$ is used only to make $\mathrm{Epi}(G, Q)$ finite: a homomorphism is fixed by the images of a finite generating set, of which there are finitely many choices.
+source:
+  path: lessons/groups/free/06-rank.md
+  first: 185
+  last: 196
+references: []
+relations:
+- relation: same-idea-as
+  target: grp.free.finitely-many-subgroups-of-index-n
+  reason: Both count subgroups by counting homomorphisms and dividing by the size of a group that acts
+    freely on the homomorphisms with the same subgroup; there Sym of the points other than 1 acts on transitive
+    homomorphisms to S_n, here Aut(Q) acts on epimorphisms onto Q.

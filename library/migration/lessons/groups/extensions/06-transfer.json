@@ -1,0 +1,226 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.extensions.transfer",
+    "title": "The transfer homomorphism",
+    "cluster": "grp.extensions",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.cosets.coset",
+        "reason": "The definition of the transfer uses that the left cosets of H partition G, so that g t_i lies in exactly one coset t_j H, and that xH = yH exactly when y^{-1} x lies in H."
+      },
+      {
+        "id": "grp.cosets.index",
+        "reason": "Every statement is for a subgroup of finite index n, the number of left cosets."
+      },
+      {
+        "id": "grp.actions.coset-action",
+        "reason": "Part 1 of the theorem on the transfer is that g permutes the left cosets of H, with (gg')(i) = g(g'(i)); the cycle formula follows the cycles of that permutation."
+      },
+      {
+        "id": "grp.solvable.commutator",
+        "reason": "The convention [a, b] = a b a^{-1} b^{-1}, used for the derived subgroup H'."
+      },
+      {
+        "id": "grp.solvable.derived-subgroup",
+        "reason": "The transfer takes values in H/H', which is abelian; every proof reorders factors there."
+      },
+      {
+        "id": "grp.solvable.abelianisation-universal-property",
+        "reason": "The solutions of Exercises 4 and 10 and the example on S_4 over D_4 use that a homomorphism to an abelian group factors through the abelianisation; the solution of Exercise 13 uses it to get a map from H/H' to K/K'."
+      },
+      {
+        "id": "grp.solvable.perfect-group",
+        "reason": "Exercise 4 is about groups with G' = G."
+      },
+      {
+        "id": "grp.solvable.eg-derived-subgroup-of-symmetric-groups",
+        "reason": "The example on S_4 over D_4, the solution of Exercise 10 (A_4' = V_4) and Exercise 16 (S_(n-1)' = A_(n-1)) use the derived subgroups found there."
+      },
+      {
+        "id": "grp.solvable.eg-derived-subgroup-of-dihedral-groups",
+        "reason": "The example on S_4 over D_4 uses D_4' = <r^2>."
+      },
+      {
+        "id": "grp.products.wreath-product",
+        "reason": "Proof B of the theorem on the transfer remarks that the group of monomial matrices it uses is the wreath product of H by S_n; the proof itself only multiplies monomial matrices."
+      },
+      {
+        "id": "grp.permutations.sign",
+        "reason": "The pair, the example on S_4 over D_4 and Exercise 16 identify a transfer with the sign or with a power of it."
+      },
+      {
+        "id": "grp.zoo.q8",
+        "reason": "Exercise 1 computes in Q_8 with i^2 = j^2 = k^2 = -1, ij = k, jk = i, ki = j."
+      },
+      {
+        "id": "grp.zoo.d4",
+        "reason": "Exercise 3 and the examples compute in D_4 with r = (1 2 3 4) and s = (2 4)."
+      },
+      {
+        "id": "grp.zoo.units-mod-n",
+        "reason": "The pair and Exercise 12 compute in the group of units modulo a prime."
+      },
+      {
+        "id": "grp.abelian.finite-subgroup-of-field-cyclic",
+        "reason": "The solution of Exercise 12 uses that the units modulo p form a cyclic group."
+      },
+      {
+        "id": "grp.actions.cauchy",
+        "reason": "The solution of Exercise 15 takes an element of order 2."
+      },
+      {
+        "id": "grp.foundations.subgroups-of-cyclic",
+        "reason": "The solution of Exercise 17 uses that a cyclic group has exactly one subgroup of each order dividing its order."
+      },
+      {
+        "id": "grp.homs.first-isomorphism",
+        "reason": "The solutions of Exercises 14, 15 and 17 read the order of a kernel off the order of the image."
+      },
+      {
+        "id": "grp.cosets.product-formula",
+        "reason": "The solution of Exercise 14 finds |PK| from |P|, |K| and |P cap K|."
+      },
+      {
+        "id": "grp.products.internal-direct-product",
+        "reason": "The solution of Exercise 14 recognises G as P x K from two normal subgroups with trivial intersection and product G."
+      },
+      {
+        "id": "grp.cosets.index-multiplicative",
+        "reason": "The solution of Exercise 13 builds a left transversal of K in G from transversals of H in G and of K in H, which has [G:H][H:K] elements."
+      }
+    ],
+    "techniques": [
+      "tech.use-the-transfer",
+      "tech.check-well-definedness",
+      "tech.act-on-cosets",
+      "tech.abelianise",
+      "tech.choose-a-section-and-measure-its-failure",
+      "tech.rewrite-along-a-transversal",
+      "tech.pair-off-with-an-involution",
+      "tech.count-fixed-points-mod-p",
+      "tech.check-on-generators",
+      "tech.recognise-a-product-from-inside"
+    ],
+    "connections": [
+      {
+        "from": "grp.extensions.transfer",
+        "rel": "uses",
+        "to": "grp.actions.coset-action",
+        "reason": "The index g(i) in g t_i = t_g(i) h_i is the action of g on the left cosets of H, and both the independence of the transversal and the homomorphism property reindex a product along that permutation."
+      },
+      {
+        "from": "grp.extensions.transfer-cycle-formula",
+        "rel": "uses",
+        "to": "grp.actions.coset-action",
+        "reason": "The formula takes one factor for each cycle of g on the left cosets of H."
+      },
+      {
+        "from": "grp.extensions.transfer",
+        "rel": "same-idea-as",
+        "to": "grp.extensions.factor-set",
+        "reason": "Both choose one representative from each coset and record, by an element of a subgroup, how far the representatives are from being closed under multiplication; both then show that changing the representatives changes the record in a controlled way (by a coboundary there, by conjugation by a diagonal matrix here)."
+      },
+      {
+        "from": "grp.extensions.transfer",
+        "rel": "illuminates",
+        "to": "grp.permutations.sign",
+        "reason": "For n odd the sign of S_n is the transfer from S_n to the stabiliser of a point, followed by the sign of S_(n-1) (Exercise 16); for n = 3 this is Case 2 of the pair."
+      },
+      {
+        "from": "grp.extensions.derived-exponent-divides-index",
+        "rel": "uses",
+        "to": "grp.extensions.transfer-into-central-subgroup",
+        "reason": "If [G:Z(G)] = n then g -> g^n is a homomorphism from G to the abelian group Z(G), so it kills every commutator."
+      },
+      {
+        "from": "grp.extensions.burnside-normal-complement",
+        "rel": "uses",
+        "to": "grp.extensions.transfer-cycle-formula",
+        "reason": "The transfer from G to a Sylow subgroup P that is central in its normaliser is computed on P by the cycle formula and turns out to be a power map, which is onto."
+      },
+      {
+        "from": "grp.extensions.transfer",
+        "rel": "uses",
+        "to": "grp.products.wreath-product",
+        "reason": "Proof B writes g as a monomial matrix with entries in H, that is as an element of the wreath product of H by S_n, and composes with the product of the entries modulo H'."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/transfer.py"
+      ],
+      "attack": {
+        "date": "2026-12-05",
+        "objections": 11,
+        "open": 0,
+        "note": "two rounds: round 1 read the whole lesson; round 2 the 7 changed units, the Techniques paragraph on tech.use-the-transfer and the record of round 1; the round-2 fixes were not re-attacked"
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 83,
+      "last": 89,
+      "text": "# The transfer homomorphism\n\nThroughout, $G$ is a group and $H \\le G$ is a subgroup of finite index $n = [G:H]$. A *left transversal* of $H$ is a list $t_1, \\dots, t_n$ of elements of $G$, one from each left coset of $H$, so that $G$ is the disjoint union of $t_1 H, \\dots, t_n H$. Commutators follow [[grp.solvable.commutator]]: $[a, b] = a b a^{-1} b^{-1}$. The derived subgroup $H'$ is the subgroup of $H$ generated by the commutators of elements of $H$; it is normal in $H$ and $H/H'$ is abelian ([[grp.solvable.derived-subgroup]]). Products in $H/H'$ are written multiplicatively, and since $H/H'$ is abelian a product of several cosets does not depend on the order of the factors.\n\n## Two cases first"
+    },
+    {
+      "first": 124,
+      "last": 125,
+      "text": "## Statements"
+    },
+    {
+      "first": 154,
+      "last": 155,
+      "text": "## Proofs"
+    },
+    {
+      "first": 268,
+      "last": 269,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 317,
+      "last": 318,
+      "text": "## Exercises"
+    },
+    {
+      "first": 701,
+      "last": 760,
+      "text": "## Techniques in this lesson\n\n**[[tech.use-the-transfer]]: build a homomorphism to an abelian group from a subgroup of finite index, and compute it along the cycles.** Used here in Exercises 14, 15 and 17, whose statements do not mention the transfer. Exercises 1, 2, 3, 5, 10, 11, 12 and 16 compute a transfer that their statements name, so they practise the computation and not the choice, and they are not tagged with it. The move pays when the subgroup is abelian and its elements are not fused too much in $G$ (central in $G$, or a Sylow subgroup central in its normaliser, as in [[grp.extensions.burnside-normal-complement]]), so that the cycle formula yields a power map. Being an abelian Sylow subgroup is not enough: for $V_4$ in $A_4$ the transfer is trivial (Exercise 10). Where else: [[grp.extensions.burnside-normal-complement]], [[grp.extensions.all-sylow-cyclic]], [[grp.extensions.schur-centre-finite-index]].\n\n**[[tech.check-well-definedness]]: a definition that chooses representatives must not depend on the choice.** Used in part 2 of the theorem (both proofs) and in Exercises 6 and 9. Where else: [[grp.permutations.sign]], [[grp.cosets.quotient-group]], [[grp.extensions.factor-set]].\n\n**[[tech.act-on-cosets]]: let $G$ permute the cosets of a subgroup.** The index $g(i)$ is this action, and the cycle formula follows its cycles. Used in part 1 of the theorem, the cycle formula, and Exercises 15, 16 and 17. Where else: [[grp.actions.n-factorial]], [[grp.actions.smallest-prime-index]].\n\n**[[tech.abelianise]]: push the question into an abelian quotient.** The transfer takes values in $H/H'$ because only there can the factors be reordered; and a transfer out of $G$ factors through $G/G'$. Used in the example on $S_4$ over $D_4$ and in Exercises 4, 10 and 13. Where else: [[grp.solvable.derived-subgroup]], [[grp.permutations.alternating-group]].\n\n**[[tech.choose-a-section-and-measure-its-failure]]: choose representatives and record how far they are from being closed under multiplication.** The transversal is the choice and the factors $h_i$ are the record; Proof A studies how the record changes when the representatives change, as for factor sets. Where else: [[grp.extensions.factor-set]], [[grp.extensions.central-extension]].\n\n**[[tech.rewrite-along-a-transversal]]: the elements $t_{g(i)}^{-1}\\, g\\, t_i$.** The factors of the transfer are the elements by which a transversal rewrites $g$; for $g$ running over generators of $G$ the same elements generate $H$, which is Schreier's lemma. Used here only in the definition. Where else: [[grp.free.schreier-lemma]], [[grp.free.nielsen-schreier]].\n\n**[[tech.pair-off-with-an-involution]]** in Exercise 15, **[[tech.count-fixed-points-mod-p]]** in Exercise 17, **[[tech.check-on-generators]]** in Exercise 16 and **[[tech.recognise-a-product-from-inside]]** in Exercise 14 each appear once. Where else, in order: [[grp.actions.eg-p-equals-two-by-inverses]], the case $p = 2$ of [[grp.actions.cauchy]]; [[grp.actions.fixed-point-congruence]]; [[grp.solvable.commutator-subgroup-criteria]]; [[grp.products.internal-direct-product]].\n\nExercises 1, 2, 3, 5, 7, 8, 11 and 12 use none of these techniques. Each says so in its solution, with what it uses in their place.\n\n## Connections\n\n- **What the transfer uses.** The action of $G$ on the left cosets of $H$ ([[grp.actions.coset-action]]) and the fact that $H/H'$ is abelian ([[grp.solvable.derived-subgroup]]). Nothing else: no finiteness of $G$, only of the index.\n- **What it is the same idea as.** The factor set of a section ([[grp.extensions.factor-set]]): there a section of $G \\to Q$ is chosen and its failure to be a homomorphism is recorded in the kernel; here a transversal of $H$ is chosen and the failure of $g$ to permute it exactly is recorded in $H$. In both, changing the choice changes the record by something that a quotient (cohomology classes there, $H/H'$ here) does not see.\n- **What uses it.** The power-map form ([[grp.extensions.transfer-into-central-subgroup]]) gives Schur's bound on the exponent of $G'$ when the centre has finite index ([[grp.extensions.derived-exponent-divides-index]], on the way to [[grp.extensions.schur-centre-finite-index]]). The cycle formula drives Burnside's normal complement theorem and the focal subgroup theorem ([[grp.extensions.burnside-normal-complement]], [[grp.extensions.focal-subgroup]]) and through them the structure of groups whose Sylow subgroups are all cyclic ([[grp.extensions.all-sylow-cyclic]]). Exercises 14, 15 and 17 are small cases of these.\n- **What it illuminates.** The sign of $S_n$, for $n$ odd, is a transfer (Exercise 16 and Case 2 of the pair), and the Legendre symbol is a transfer, which is Gauss's lemma (Exercise 12 and Case 1).\n- **What it is easily confused with.** The product in $H$ itself, which depends on the transversal; the quotient map $H \\to H/H'$, which is not the restriction of $V$; and the map $g \\mapsto g^n$, which is a homomorphism when $H$ is central but not when $H$ is merely abelian. Each is a false statement above with a witness.\n- **What generalises it.** Proof B writes the transfer as the \"determinant\" of a monomial matrix; for a linear representation of $H$ the same construction is the induced representation of $G$, whose determinant is related to the transfer. This cluster's lessons on representations and characters ([[grp.extensions.linear-representation]], [[grp.extensions.character]]) do not develop induction, so no connection is recorded in the front matter.\n\n## Check record\n\nWritten on 5 December 2026 and attacked twice the same day. Round 1 read the whole lesson, so every unit is marked `attacked`; round 2 read the units changed after round 1. The units whose every concrete claim the script asserts are also marked `script`. No unit is disputed. The changes made after round 2 were not attacked again.\n\n**Script.** `checks/transfer.py` asserts the concrete claims of the pair (both tables of factors, the values of $V$ on all six elements of each group, the squares modulo $7$, and the independence of the transversal in both cases); of the example on the integers (for $n \\le 7$ and $|a| \\le 20$) and the example on $S_4$ over $D_4$ (the derived subgroup, the four cosets, the cycle computation for $(1\\,2)$ and the values of $V$ on all of $S_4$); of the witnesses to the three false statements, including the product of three factors in two orders and the least order $4$; and the answers to Exercises 1, 2, 3, 4 (the instance $A_5$, with four of its subgroups), 5, 7 and 10, including for Exercise 10 the flawed and the correct factors, the products $a t = (2\\,4\\,3)$ and $t a = (1\\,3\\,4)$ that show the equation of step (3) false, the correct rewriting $a t = t (t^{-1} a t)$, that $t a t^{-1}$ is the factor of the right-coset recipe at $t$, and that steps (1) (with $a \\in H$ and $H$ normal) and (4) are correct. These units are marked `script`.\n\nThe script also checks instances only, which do not earn the mark `script`. For the three theorems and Proof B: well-definedness and the homomorphism property for nine pairs $(G, H)$ (all transversals where there are at most $600$, otherwise $600$ drawn at random), the cycle formula and its exact telescoped form for up to $40$ transversals of each, the power-map form for four central subgroups and two central elements, and the two matrix identities of Proof B ($M(gg') = M(g)M(g')$, and the change of transversal as conjugation by a diagonal matrix) for $S_4$ over $D_4$. For the exercises: Exercise 6 for five pairs and up to $60$ right transversals; Exercise 11 for six normal subgroups and part (b) on $V_4$ in $S_4$; Exercise 12 for every odd prime below $80$ (and by the definition of the transfer for primes up to $23$); Exercise 13 for three chains in $S_4$; Exercise 14 for $S_3 \\times C_5$; Exercise 15 for $S_3$, $D_5$, $D_7$ and $S_3 \\times C_3$; Exercise 16 for $n = 3, 4, 5$ on every element; Exercise 17 for five groups with a cyclic Sylow $2$-subgroup of order $4$ or $8$.\n\n### Attack round 1 (5 December 2026)\n\nThe attacker read the whole lesson and recomputed, from the left-transversal definition with explicit transversals, the pair (both tables, all six values in each group, and independence of the transversal in Case 2 over all $36$ numbered transversals), the example on $S_4$ over $D_4$, the witnesses of the false statements, and Exercises 1, 3, 6 (all $8^3$ right transversals), 10, 11(b), 12 (odd primes up to $31$) and 16 ($n = 3, 4, 5, 6$); it re-derived every proof and found that they hold. It raised seven objections: one *error*, one *unclear* and five *nits*. All seven were checked and accepted; all are fixed, and none is open.\n\n1. [[x.grp.extensions.transfer.10]], error: the solution said that step (3) \"writes $a t = h t$, the form for right cosets\", but the equation of step (3), $a t = (t a t^{-1})\\, t$, is itself false (its right side is $t a$), and solving $a t = h t$ would give $h = a$. *Fixed:* the statement of the exercise is unchanged, so step (3) is still the one wrong step; the solution now says that its equation is false, with $a t = (2\\,4\\,3)$ and $t a = (1\\,3\\,4)$, gives the correct rewriting $a t = t (t^{-1} a t)$, explains that $t a t^{-1}$ is what the right-coset recipe of Exercise 6 attaches to $t$ (step (3) multiplied in the wrong order), and says why steps (1), (2), (4) and (5) are correct. The attacker's other proposal, to make step (3) the true equation $t a = (t a t^{-1})\\, t$, was not taken: steps (2) and (3) would then form a consistent right-coset computation, and a reader could name step (4) as the wrong one, so the exercise would no longer have exactly one wrong step. \"Where else\" now says which steps follow which recipe. The script asserts the new claims.\n2. [[grp.extensions.transfer.proof-monomial-matrices]], nit: Proof B imported two computations from Proof A (the factor of $gg'$, and the factor for a new transversal) while its *Uses* named only part 1. *Fixed:* both one-line computations are now made inside Proof B, with the renumbering of the second transversal, and *Uses* says so.\n3. [[grp.extensions.transfer.proof-change-the-transversal-and-reindex]], unclear: $h'_i$ meant the factor of $g$ for the new transversal in one paragraph and the factor of $g'$ in Part 3. *Fixed:* the factor for the new transversal is now $\\tilde h_i$, in Proof A and in lines A, G and H and the solution of [[x.grp.extensions.transfer.09]]; $h'_i$ keeps the meaning \"factor of $g'$\" in Part 3, Proof B and Exercise 8.\n4. [[grp.extensions.eg-transfer-from-the-integers]], nit: \"possible only because $G$ is infinite\" fails for $n = 1$, where every group's transfer to itself is $G \\to G/G'$. *Fixed:* the sentence now says \"for $n \\ge 2$, where $H \\ne G$\", and adds the case $n = 1$.\n5. [[grp.extensions.false-transfer-restricts-to-projection]], nit: the minimality argument omitted the group of order $1$. *Fixed:* it now says \"order $1$, $2$ or $3$\"; the script checks order $1$ too.\n6. [[x.grp.extensions.transfer.11]], nit: \"Part (a) with $H$ central gives part 1\" of the theorem on central subgroups overstated it, since part 1 is for any $H$ and part (a) needs $H$ normal. *Fixed:* \"Where else\" now says part (a) gives part 1 in the case $H \\le Z(G)$, and that the same computation $z t_i = t_i z$ proves part 1 in general.\n7. The paragraph on [[tech.use-the-transfer]] in the Techniques section, nit: the list of exercises that compute a named transfer omitted Exercise 2. *Fixed:* the list is now Exercises 1, 2, 3, 5, 11, 12 and 16.\n\nChanged after round 1, and re-attacked in round 2: [[x.grp.extensions.transfer.10]], [[grp.extensions.transfer.proof-monomial-matrices]], [[grp.extensions.transfer.proof-change-the-transversal-and-reindex]], [[x.grp.extensions.transfer.09]], [[grp.extensions.eg-transfer-from-the-integers]], [[grp.extensions.false-transfer-restricts-to-projection]], [[x.grp.extensions.transfer.11]], the paragraph on [[tech.use-the-transfer]] in the Techniques section, the front matter and this Check record.\n\n### Attack round 2 (5 December 2026)\n\nThe attacker read the units changed after round 1: [[x.grp.extensions.transfer.10]] (statement, all five steps, solution, techniques, where else), [[x.grp.extensions.transfer.09]], [[x.grp.extensions.transfer.11]], [[grp.extensions.transfer.proof-change-the-transversal-and-reindex]], [[grp.extensions.transfer.proof-monomial-matrices]] with the paragraph comparing the two proofs, [[grp.extensions.eg-transfer-from-the-integers]], [[grp.extensions.false-transfer-restricts-to-projection]], the paragraph on [[tech.use-the-transfer]] in the Techniques section, and this record of round 1 (and Exercise 8 only for the notation $h'_i$). It recomputed Exercise 10 from both recipes, re-checked the order of the lines of Exercise 9, and found all seven round-1 objections resolved. It raised four new objections: one *unclear* and three *nits*. All four were checked and accepted; all are fixed, and none is open.\n\n1. [[x.grp.extensions.transfer.10]], nit: step (1) said \"$H$ is normal in $A_4$, so $a$ fixes every left coset of $H$\", but normality alone does not give this (an element outside a normal subgroup moves every coset); it needs $a \\in H$ too, so a careful reader might count step (1) as unwarranted in an exercise with exactly one wrong step. *Fixed:* step (1) now reads \"$a \\in H$ and $H$ is normal in $A_4$, so ...\", which is what the solution already used; the script now asserts $a \\in V_4$ and that $V_4$ is normal in $A_4$.\n2. The paragraph on [[tech.use-the-transfer]], nit: the list of exercises that compute a transfer their statements name omitted Exercise 10, which asks for $V(a)$. *Fixed:* the list is now Exercises 1, 2, 3, 5, 10, 11, 12 and 16. Exercise 10 is still not tagged with the technique, as the paragraph says of all of them.\n3. The paragraph on [[tech.use-the-transfer]], unclear: \"not fused too much in $G$ (central, or a Sylow subgroup)\" read as if being an abelian Sylow subgroup ensured little fusion, but $V_4$ is an abelian Sylow $2$-subgroup of $A_4$ and the transfer to it is trivial (Exercise 10's second check). *Fixed:* the parenthesis now reads \"central in $G$, or a Sylow subgroup central in its normaliser, as in [[grp.extensions.burnside-normal-complement]]\", followed by a sentence giving $V_4$ in $A_4$ as the warning case.\n4. [[grp.extensions.transfer.proof-monomial-matrices]], nit: since round 1 the proof computes the change of transversal itself and uses $k_i = t_i^{-1} t'_i \\in H$ from $t'_i H = t_i H$, but its *Uses* did not name [[grp.cosets.coset]]. *Fixed:* *Uses* now names it.\n\nChanged after round 2, and not re-attacked: [[x.grp.extensions.transfer.10]] (step (1) of the statement), [[grp.extensions.transfer.proof-monomial-matrices]] (its *Uses*), the paragraph on [[tech.use-the-transfer]] in the Techniques section, the front matter and this Check record."
+    }
+  ],
+  "units": [
+    "grp.extensions.pair-gauss-lemma-and-sign-of-s3",
+    "grp.extensions.transfer",
+    "grp.extensions.transfer-cycle-formula",
+    "grp.extensions.transfer-into-central-subgroup",
+    "grp.extensions.transfer.proof-change-the-transversal-and-reindex",
+    "grp.extensions.transfer.proof-monomial-matrices",
+    "grp.extensions.transfer-cycle-formula.proof-telescope-along-each-cycle",
+    "grp.extensions.transfer-cycle-formula.proof-choose-the-transversal-along-the-cycles",
+    "grp.extensions.transfer-into-central-subgroup.proof-conjugates-of-central-elements",
+    "grp.extensions.eg-transfer-from-the-integers",
+    "grp.extensions.eg-transfer-from-s4-to-d4",
+    "grp.extensions.false-transfer-without-abelianising",
+    "grp.extensions.false-transfer-restricts-to-projection",
+    "grp.extensions.false-power-map-with-abelian-subgroup",
+    "x.grp.extensions.transfer.01",
+    "x.grp.extensions.transfer.02",
+    "x.grp.extensions.transfer.03",
+    "x.grp.extensions.transfer.04",
+    "x.grp.extensions.transfer.05",
+    "x.grp.extensions.transfer.06",
+    "x.grp.extensions.transfer.07",
+    "x.grp.extensions.transfer.08",
+    "x.grp.extensions.transfer.09",
+    "x.grp.extensions.transfer.10",
+    "x.grp.extensions.transfer.11",
+    "x.grp.extensions.transfer.12",
+    "x.grp.extensions.transfer.13",
+    "x.grp.extensions.transfer.14",
+    "x.grp.extensions.transfer.15",
+    "x.grp.extensions.transfer.16",
+    "x.grp.extensions.transfer.17"
+  ]
+}

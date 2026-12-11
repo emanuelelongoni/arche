@@ -1,0 +1,24 @@
+id: x.grp.actions.cauchy.03
+kind: problem
+cluster: actions
+status: draft
+body: |-
+  Let $G$ be a finite group and $p$ a prime dividing $|G|$. The lines below, put in the right order, prove that $G$ has an element of order $p$. Two lines do not belong. Give the order and name the two lines that do not belong.
+
+  - **A.** Since $|X|$ is a multiple of $p$, so is the number of fixed tuples.
+  - **B.** Let $X$ be the set of $p$-tuples of elements of $G$ with product $e$; choosing the first $p - 1$ entries freely fixes the last, so $|X| = |G|^{p-1}$, a multiple of $p$.
+  - **C.** A tuple fixed by this action is fixed by one rotation, so all its entries are equal: the fixed tuples are the $(a, \dots, a)$ with $a^p = e$.
+  - **D.** The rotation $(x_1, \dots, x_p) \mapsto (x_2, \dots, x_p, x_1)$ sends $X$ into $X$, and rotating $p$ times gives back every tuple, so a cyclic group of order $p$ acts on $X$ by rotation.
+  - **E.** One fixed tuple is $(e, \dots, e)$, so there are at least $p \ge 2$ of them; another, $(a, \dots, a)$, has $a \ne e$ and $a^p = e$, so $|a| = p$.
+  - **F.** By the fixed-point congruence, the number of these fixed tuples is congruent to $|X|$ modulo $p$.
+  - **G.** Take any $g \ne e$ in $G$; a suitable power of $g$ has order $p$.
+  - **H.** Since $G$ is abelian, the product of the entries of a tuple does not depend on their order.
+source:
+  path: lessons/groups/actions/09-cauchy.md
+  first: 515
+  last: 541
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

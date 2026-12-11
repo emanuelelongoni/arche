@@ -1,0 +1,49 @@
+id: x.grp.products.homs-and-automorphisms-of-products.20.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  For finite groups $X$ and $T$ write $\hom(X, T)$ for the number of homomorphisms $X \to T$ and $\operatorname{sur}(X, T)$ for the number of surjective ones.
+
+  *Sort by image.* The image of a homomorphism $X \to T$ is a subgroup $K$ of $T$, and the homomorphisms with image exactly $K$ are the surjective homomorphisms $X \to K$, followed by the inclusion of $K$ in $T$. So
+
+  $$\hom(X, T) = \sum_{K \le T} \operatorname{sur}(X, K) .$$
+
+  *Induct on $|L|$.* We show $\operatorname{sur}(G, L) = \operatorname{sur}(H, L)$ for every finite group $L$, by strong induction on $|L|$. Taking $T = L$ above and moving the term $K = L$ to one side,
+
+  $$\operatorname{sur}(X, L) = \hom(X, L) - \sum_{K < L} \operatorname{sur}(X, K) ,$$
+
+  where $K$ runs over the proper subgroups of $L$. Put $X = G$ and then $X = H$. The first terms agree by hypothesis, and each proper subgroup $K$ is a finite group of smaller order, so $\operatorname{sur}(G, K) = \operatorname{sur}(H, K)$ by the induction hypothesis. Hence $\operatorname{sur}(G, L) = \operatorname{sur}(H, L)$.
+
+  *Conclude.* With $L = G$: $\operatorname{sur}(H, G) = \operatorname{sur}(G, G) \ge 1$, because of the identity, so there is a surjection $H \to G$ and $|H| \ge |G|$. With $L = H$: $|G| \ge |H|$. So $|G| = |H|$, and a surjective homomorphism $G \to H$ between finite sets of the same size is bijective, an isomorphism.
+
+  This is the mirror image of [[grp.products.hom-counts-determine-group]]: there homomorphisms *into* $G$ were sorted by kernel and counted from below by quotients; here homomorphisms *out of* $G$ are sorted by image and counted from below by subgroups.
+source:
+  path: lessons/groups/products/04-homs-and-automorphisms-of-products.md
+  first: 989
+  last: 1016
+solves: x.grp.products.homs-and-automorphisms-of-products.20
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.induct-on-the-order]]: the claim for $L$ was reduced to the claim for the proper subgroups
+    of $L$; [[tech.compare-sizes-to-force-equality]]: a surjection between groups of the same order is
+    bijective.'
+- atom: tech.induct-on-the-order
+  citation: '[[tech.induct-on-the-order]]: the claim for $L$ was reduced to the claim for the proper subgroups
+    of $L$; [[tech.compare-sizes-to-force-equality]]: a surjection between groups of the same order is
+    bijective.'
+references:
+- grp.actions.cauchy
+- grp.products.hom-counts-determine-group
+- grp.products.hom-counts-determine-group.proof-count-injective-homomorphisms
+- grp.sylow.existence
+- tech.compare-sizes-to-force-equality
+- tech.induct-on-the-order
+annotations:
+  technique_note:
+  - '[[tech.induct-on-the-order]]: the claim for $L$ was reduced to the claim for the proper subgroups
+    of $L$; [[tech.compare-sizes-to-force-equality]]: a surjection between groups of the same order is
+    bijective.'
+  related_uses:
+  - '[[grp.products.hom-counts-determine-group.proof-count-injective-homomorphisms]]; [[grp.actions.cauchy]];
+    [[grp.sylow.existence]].'

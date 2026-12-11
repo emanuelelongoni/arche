@@ -1,0 +1,21 @@
+id: grp.zoo.eg-look-in-symmetric-groups-first
+kind: example
+cluster: zoo
+status: draft
+body: '**Example (where to look first for a counterexample).** When a statement about subgroups, normality
+  or products looks doubtful, the place to hunt for a counterexample is among the symmetric groups and
+  their subgroups. Every group is isomorphic to a group of permutations of its own elements ([[grp.permutations.cayley]]),
+  so a finite group of order $n$ is isomorphic to a subgroup of $S_n$: a statement that fails in some
+  finite group fails in some subgroup of some $S_n$. The failure usually needs little room. $S_3$ is the
+  smallest group that is not abelian (the false statement [[grp.zoo.false-every-subgroup-is-normal]] shows
+  that every group of order less than $6$ is abelian), so a statement that holds in every abelian group
+  is tested first on $S_3$; if $S_3$ is not enough, $S_4$ and its subgroups ($D_4$, $A_4$) come next ([[tech.search-the-small-groups-first]]).
+  Every false statement below has a witness in $S_3$ or in $S_3 \times C_2$.'
+source:
+  path: lessons/groups/zoo/03-symmetric-group-s3.md
+  first: 413
+  last: 415
+references:
+- grp.permutations.cayley
+- grp.zoo.false-every-subgroup-is-normal
+- tech.search-the-small-groups-first

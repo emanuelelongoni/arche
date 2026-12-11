@@ -1,0 +1,39 @@
+id: x.grp.series.mixed-sheet.20.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  Use the description (ii) of [[grp.series.completely-reducible-groups]]: every normal subgroup is a direct factor.
+
+  (a) Let $G$ be completely reducible and $N \trianglelefteq G$; then $G = N \times K$ for some $K$. Let $L \trianglelefteq N$. As $N$ is a direct factor, $L \trianglelefteq G$ (part 3 of [[grp.series.direct-factors-and-normality]]), so $G = L \times L'$, and $N = N \cap L L' = L\,(N \cap L')$ by Dedekind's law ([[grp.cosets.dedekind-law]]); so $N = L \times (N \cap L')$. Thus every normal subgroup of $N$ is a direct factor of $N$, and $N$ is completely reducible. The quotient $G/N$ is isomorphic to $K$, a normal subgroup of $G$, so it is completely reducible by what was just shown.
+
+  (b) If $H$ and $K$ are internal direct products of simple subgroups, so is $H \times K$, of all of them together (part 2 of [[grp.series.direct-factors-compose]]).
+
+  (c) Let $G = U_0 \trianglerighteq U_1 \trianglerighteq \cdots \trianglerighteq U_d = U$. We show by induction on $j$ that $U_j \trianglelefteq G$. For $j = 0$ this is clear. If $U_j \trianglelefteq G$, then $U_j$ is a direct factor of $G$, and the normal subgroup $U_{j+1}$ of $U_j$ is normal in $G$ (part 3 of [[grp.series.direct-factors-and-normality]]).
+
+  (d) $A_5$ is simple, so completely reducible, and its subgroup $A_4$ is not: $V_4 \trianglelefteq A_4$ has no normal complement, as $A_4$ has no normal subgroup of order $3$. For extensions: $C_4$ has the normal subgroup $N$ of order $2$ with $N \cong C_4/N \cong C_2$ simple, and $C_4$ is not a product of two groups of order $2$.
+source:
+  path: lessons/groups/series/14-mixed-sheet.md
+  first: 979
+  last: 1005
+solves: x.grp.series.mixed-sheet.20
+techniques:
+- atom: tech.apply-dedekind-modular-law
+  citation: '[[tech.apply-dedekind-modular-law]] in (a); [[tech.induct-along-a-series]] in (c).'
+- atom: tech.induct-along-a-series
+  citation: '[[tech.apply-dedekind-modular-law]] in (a); [[tech.induct-along-a-series]] in (c).'
+references:
+- grp.cosets.dedekind-law
+- grp.series.completely-reducible-groups
+- grp.series.direct-factors-and-normality
+- grp.series.direct-factors-compose
+- grp.series.false-length-two-means-a-product
+- tech.apply-dedekind-modular-law
+- tech.induct-along-a-series
+annotations:
+  technique_note:
+  - '[[tech.apply-dedekind-modular-law]] in (a); [[tech.induct-along-a-series]] in (c).'
+  related_uses:
+  - Proof A of [[grp.series.completely-reducible-groups]] has the step of (a) for a complement of a minimal
+    normal subgroup; Exercise 3 characterises the groups with property (c); [[grp.series.false-length-two-means-a-product]]
+    is the second example of (d).

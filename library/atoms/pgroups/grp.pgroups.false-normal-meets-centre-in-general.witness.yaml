@@ -1,0 +1,15 @@
+id: grp.pgroups.false-normal-meets-centre-in-general.witness
+kind: witness
+cluster: pgroups
+status: draft
+body: |-
+  $G = S_3 \times C_2$, of order $12$, where $C_2 = \lbrace e, t \rbrace$ with $t^2 = e$. Its centre is $\lbrace (e, e), (e, t) \rbrace$, since $Z(S_3) = 1$. The subgroup $N = A_3 \times \lbrace e \rbrace$, of order $3$, is normal and meets the centre only in the identity. No smaller witness exists: in an abelian group the centre is the whole group, and the non-abelian groups of order less than $12$ are $S_3$ and the dihedral group of order $10$, which have trivial centre, and the two non-abelian groups of order $8$, which are $2$-groups ([[grp.classification.order-up-to-15]]).
+
+  *Where the argument fails.* In Proof A, $N$ is the union of the classes $\lbrace (e, e) \rbrace$ and $\lbrace (c, e), (c^2, e) \rbrace$, where $c$ is a $3$-cycle. The non-central class has size $2$, which is not divisible by $3$, the only prime dividing $|N| = 3$. Read modulo $3$ or modulo $2$, the sum $3 = |N \cap Z(G)| + 2$ gives only $|N \cap Z(G)| \equiv 1$, which does not force $|N \cap Z(G)| > 1$. In Proof B, the central element $z$ of prime order, here $(e, t)$ of order $2$, is not in $N$; the induction then needs the theorem for $\bar G = S_3$, which has trivial centre, and the image of $N$ there is $A_3$, which meets the trivial centre of $S_3$ only in the identity.
+source:
+  path: lessons/groups/pgroups/03-normal-meets-centre.md
+  first: 380
+  last: 388
+refutes: grp.pgroups.false-normal-meets-centre-in-general
+references:
+- grp.classification.order-up-to-15

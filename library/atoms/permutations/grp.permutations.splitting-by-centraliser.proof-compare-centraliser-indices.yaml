@@ -1,0 +1,53 @@
+id: grp.permutations.splitting-by-centraliser.proof-compare-centraliser-indices
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  **Proof B of the splitting criterion: compare two indices.**
+
+  *Idea.* A class has as many elements as the index of the centraliser. The centraliser of $x$ in $A_n$ is the even part of its centraliser in $S_n$, which has index $1$ or $2$ in it. So the $A_n$-class of $x$ is either the whole $S_n$-class or half of it.
+
+  Let $C = C_{S_n}(x)$. The elements of $A_n$ commuting with $x$ are the even elements of $C$, so $C_{A_n}(x) = C \cap A_n$. By [[grp.permutations.subgroup-half-even]] applied to the subgroup $C$, either $C \le A_n$ and $C \cap A_n = C$, or $C$ contains an odd permutation and $C \cap A_n$ has index $2$ in $C$. By [[grp.cosets.class-size-is-index]] and [[grp.cosets.lagrange]], in $S_n$ and in $A_n$,
+
+  $$|K| = \frac{n!}{|C|}, \qquad |[x]| = \frac{n!/2}{|C \cap A_n|},$$
+
+  where $[x]$ is the $A_n$-class of $x$.
+
+  *If $C$ contains an odd permutation,* $|C \cap A_n| = |C|/2$ and $|[x]| = n!/|C| = |K|$. As $[x] \subseteq K$ and the two have the same number of elements, $[x] = K$. This is part 1, with part 4 in this case.
+
+  *If $C \le A_n$,* $|[x]| = |K|/2$. Let $y \in K$, say $y = g x g^{-1}$. Then $C_{S_n}(y) = g C g^{-1}$ (an element commutes with $y$ exactly when its conjugate by $g^{-1}$ commutes with $x$), and $g C g^{-1} \le A_n$ because $A_n$ is normal in $S_n$. So the same count gives $|[y]| = |K|/2$ for every $y \in K$. The $A_n$-classes inside $K$ partition it, and each has $|K|/2$ elements, so there are exactly two. This is part 2 except its last sentence, part 3 (read in the contrapositive: if $x$ commutes with no odd permutation, neither does any $y \in K$), and part 4 in this case.
+
+  For the last sentence of part 2: for an odd $t$, conjugation by $t$ carries each $A_n$-class onto an $A_n$-class, because $t A_n t^{-1} = A_n$. It also maps $K$ onto $K$: $K$ is a class of $S_n$, so conjugation by $t$ and conjugation by $t^{-1}$ each map $K$ into $K$, and they are inverse to each other. So it permutes the two $A_n$-classes inside $K$. If it carried $[x]$ onto itself, then $t x t^{-1} = g x g^{-1}$ for some even $g$, and $g^{-1} t$ would be an odd permutation commuting with $x$. So it moves $[x]$, and a permutation of a set of two elements that moves one of them exchanges the two: conjugation by $t$ carries $[x]$ onto the other class and the other class onto $[x]$. $\blacksquare$
+source:
+  path: lessons/groups/permutations/08-class-splitting.md
+  first: 253
+  last: 274
+cited_uses:
+- atom: grp.cosets.class-size-is-index
+  citation: '[[grp.permutations.subgroup-half-even]], [[grp.permutations.alternating-group]], [[grp.permutations.conjugate-by-even-or-odd]],
+    [[grp.cosets.class-size-is-index]], [[grp.cosets.lagrange]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.permutations.subgroup-half-even]], [[grp.permutations.alternating-group]], [[grp.permutations.conjugate-by-even-or-odd]],
+    [[grp.cosets.class-size-is-index]], [[grp.cosets.lagrange]].'
+- atom: grp.permutations.alternating-group
+  citation: '[[grp.permutations.subgroup-half-even]], [[grp.permutations.alternating-group]], [[grp.permutations.conjugate-by-even-or-odd]],
+    [[grp.cosets.class-size-is-index]], [[grp.cosets.lagrange]].'
+- atom: grp.permutations.conjugate-by-even-or-odd
+  citation: '[[grp.permutations.subgroup-half-even]], [[grp.permutations.alternating-group]], [[grp.permutations.conjugate-by-even-or-odd]],
+    [[grp.cosets.class-size-is-index]], [[grp.cosets.lagrange]].'
+- atom: grp.permutations.subgroup-half-even
+  citation: '[[grp.permutations.subgroup-half-even]], [[grp.permutations.alternating-group]], [[grp.permutations.conjugate-by-even-or-odd]],
+    [[grp.cosets.class-size-is-index]], [[grp.cosets.lagrange]].'
+legacy_target: grp.permutations.splitting-by-centraliser
+references:
+- grp.cosets.class-size-is-index
+- grp.cosets.lagrange
+- grp.permutations.alternating-group
+- grp.permutations.conjugate-by-even-or-odd
+- grp.permutations.subgroup-half-even
+annotations:
+  uses_note:
+  - '[[grp.permutations.subgroup-half-even]], [[grp.permutations.alternating-group]], [[grp.permutations.conjugate-by-even-or-odd]],
+    [[grp.cosets.class-size-is-index]], [[grp.cosets.lagrange]].'
+  packaging:
+  - 'Direct: a count, then an inclusion between sets of the same size.'

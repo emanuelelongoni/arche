@@ -1,0 +1,62 @@
+id: grp.extensions.character-orthogonality.proof-dimension-of-the-fixed-space
+kind: proof
+cluster: extensions
+status: draft
+body: |-
+  **Proof B of orthogonality: the inner product is the dimension of a space of homomorphisms.**
+
+  *Idea.* The inner product $\langle \chi_W, \chi_V \rangle$ is the average of the character of $\operatorname{Hom}(V, W)$, hence the dimension of its fixed space, which is the space of homomorphisms of representations $V \to W$. Schur's lemma says that this space has dimension $0$ or $1$.
+
+  By [[grp.extensions.hom-representation]], for any representations $V$ and $W$,
+
+  $$\langle \chi_W, \chi_V \rangle = \dim \operatorname{Hom}_G(V, W) .$$
+
+  Now let $V$ and $W$ be irreducible.
+
+  *If $V \not\cong W$.* A homomorphism of representations $V \to W$ is zero or an isomorphism ([[grp.extensions.schur-lemma]], part 1), and there is no isomorphism. So $\operatorname{Hom}_G(V, W) = 0$ and the inner product is $0$.
+
+  *If $V \cong W$.* Fix an isomorphism of representations $S : V \to W$. Let $T : V \to W$ be any homomorphism of representations. Then $S^{-1}T : V \to V$ is a homomorphism of representations, since $S^{-1}$ is one ([[grp.extensions.kernel-and-image-invariant]], part 2) and a composite of two is one. By part 2 of [[grp.extensions.schur-lemma]], $S^{-1}T = \lambda\,\mathrm{id}$ for some $\lambda \in \mathbb{C}$, so $T = \lambda S$. Hence $\operatorname{Hom}_G(V, W)$ is spanned by the non-zero map $S$: it has dimension $1$, and the inner product is $1$. $\blacksquare$
+source:
+  path: lessons/groups/extensions/11-characters.md
+  first: 482
+  last: 506
+cited_uses:
+- atom: grp.extensions.fixed-space-dimension
+  citation: '[[grp.extensions.hom-representation]] (and through it [[grp.extensions.fixed-space-dimension]]),
+    [[grp.extensions.schur-lemma]] (both parts), [[grp.extensions.kernel-and-image-invariant]] (part 2).
+    Techniques: [[tech.interpret-the-fixed-points]], [[tech.commute-with-an-irreducible-action]].'
+- atom: grp.extensions.hom-representation
+  citation: '[[grp.extensions.hom-representation]] (and through it [[grp.extensions.fixed-space-dimension]]),
+    [[grp.extensions.schur-lemma]] (both parts), [[grp.extensions.kernel-and-image-invariant]] (part 2).
+    Techniques: [[tech.interpret-the-fixed-points]], [[tech.commute-with-an-irreducible-action]].'
+- atom: grp.extensions.kernel-and-image-invariant
+  citation: '[[grp.extensions.hom-representation]] (and through it [[grp.extensions.fixed-space-dimension]]),
+    [[grp.extensions.schur-lemma]] (both parts), [[grp.extensions.kernel-and-image-invariant]] (part 2).
+    Techniques: [[tech.interpret-the-fixed-points]], [[tech.commute-with-an-irreducible-action]].'
+- atom: grp.extensions.schur-lemma
+  citation: '[[grp.extensions.hom-representation]] (and through it [[grp.extensions.fixed-space-dimension]]),
+    [[grp.extensions.schur-lemma]] (both parts), [[grp.extensions.kernel-and-image-invariant]] (part 2).
+    Techniques: [[tech.interpret-the-fixed-points]], [[tech.commute-with-an-irreducible-action]].'
+- atom: tech.commute-with-an-irreducible-action
+  citation: '[[grp.extensions.hom-representation]] (and through it [[grp.extensions.fixed-space-dimension]]),
+    [[grp.extensions.schur-lemma]] (both parts), [[grp.extensions.kernel-and-image-invariant]] (part 2).
+    Techniques: [[tech.interpret-the-fixed-points]], [[tech.commute-with-an-irreducible-action]].'
+- atom: tech.interpret-the-fixed-points
+  citation: '[[grp.extensions.hom-representation]] (and through it [[grp.extensions.fixed-space-dimension]]),
+    [[grp.extensions.schur-lemma]] (both parts), [[grp.extensions.kernel-and-image-invariant]] (part 2).
+    Techniques: [[tech.interpret-the-fixed-points]], [[tech.commute-with-an-irreducible-action]].'
+legacy_target: grp.extensions.character-orthogonality
+references:
+- grp.extensions.fixed-space-dimension
+- grp.extensions.hom-representation
+- grp.extensions.kernel-and-image-invariant
+- grp.extensions.schur-lemma
+- tech.commute-with-an-irreducible-action
+- tech.interpret-the-fixed-points
+annotations:
+  uses_note:
+  - '[[grp.extensions.hom-representation]] (and through it [[grp.extensions.fixed-space-dimension]]),
+    [[grp.extensions.schur-lemma]] (both parts), [[grp.extensions.kernel-and-image-invariant]] (part 2).
+    Techniques: [[tech.interpret-the-fixed-points]], [[tech.commute-with-an-irreducible-action]].'
+  packaging:
+  - Direct, in two cases.

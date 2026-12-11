@@ -1,0 +1,32 @@
+id: x.tech.compute-with-central-commutators.14.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* Both look like questions about powers of products. But the hypothesis holds for all pairs, and the first thing to try with an identity in two free letters is to cancel. If cancelling does not finish, look for a group where the power of a product collects cleanly.
+
+  **Answer.** (a) True. (b) False.
+
+  (a) $xyxy = xxyy$; cancel $x$ on the left and $y$ on the right: $yx = xy$.
+
+  (b) Cancelling gives only $yxyx = xxyy$, that is $(yx)^2 = x^2 y^2$, which does not force commutativity. Let $U_3(\mathbb{F}_3)$ be the group of upper unitriangular $3 \times 3$ matrices over $\mathbb{F}_3$, and write $(a, b, z)$ for the matrix with $a$, $b$, $z$ in places $(1, 2)$, $(2, 3)$, $(1, 3)$, so that $(a, b, z)(a', b', z') = (a + a', b + b', z + z' + ab')$. Multiplying out, the commutator $[x, y] = xyx^{-1}y^{-1}$ of $(a, b, z)$ and $(a', b', z')$ is $(0, 0, ab' - a'b)$; it commutes with every element, since the term $ab'$ of the product vanishes when either factor has $a = b = 0$, and its cube is $(0, 0, 3(ab' - a'b)) = (0, 0, 0)$. So the collection formula for central commutators ([[grp.solvable.power-of-product-with-central-commutator]]) gives $(xy)^3 = x^3 y^3 [y, x]^3 = x^3 y^3$ for all $x, y$; and the group is not abelian, since $[(1,0,0), (0,1,0)] = (0, 0, 1)$. (Both sides are in fact $e$, since the group has exponent $3$.)
+source:
+  path: lessons/techniques/compute-with-central-commutators.md
+  first: 577
+  last: 600
+solves: x.tech.compute-with-central-commutators.14
+techniques:
+- atom: tech.compute-with-central-commutators
+  citation: None from the registry for (a), which cancels; [[tech.compute-with-central-commutators]] for
+    (b).
+references:
+- grp.foundations.exponent-two-abelian
+- grp.solvable.power-of-product-with-central-commutator
+- grp.zoo.false-exponent-p-means-abelian
+- tech.compute-with-central-commutators
+annotations:
+  technique_note:
+  - None from the registry for (a), which cancels; [[tech.compute-with-central-commutators]] for (b).
+  related_uses:
+  - '[[grp.foundations.exponent-two-abelian]], the other classical consequence of cancelling in squares;
+    [[grp.zoo.false-exponent-p-means-abelian]]; Exercise 13.'

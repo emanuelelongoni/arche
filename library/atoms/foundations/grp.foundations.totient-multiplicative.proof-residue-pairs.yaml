@@ -1,0 +1,43 @@
+id: grp.foundations.totient-multiplicative.proof-residue-pairs
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof A of the rules for $\varphi$: pairs of residues.**
+
+  *Idea.* For coprime $m$ and $n$, a residue mod $mn$ is fixed by its residues mod $m$ and mod $n$, every pair occurs, and the residue is coprime to $mn$ exactly when both members of the pair are coprime to their moduli.
+
+  For an integer $N \ge 1$ let $R_N = \lbrace 0, 1, \dots, N - 1 \rbrace$ and let $U_N$ be the set of $x \in R_N$ with $\gcd(x, N) = 1$. By count 1 of [[grp.foundations.totient]], $|U_N| = \varphi(N)$. For an integer $x$ write $x \bmod N$ for its remainder on division by $N$, an element of $R_N$.
+
+  *Part 1.* Let $m, n \ge 1$ with $\gcd(m, n) = 1$, and define $\rho : R_{mn} \to R_m \times R_n$ by $\rho(x) = (x \bmod m,\ x \bmod n)$.
+
+  - *$\rho$ is injective.* Suppose $\rho(x) = \rho(y)$. Then $m$ divides $x - y$ and $n$ divides $x - y$. Write $x - y = mt$. Then $n$ divides $mt$ and $\gcd(n, m) = 1$, so $n$ divides $t$ (Euclid's lemma), and $mn$ divides $x - y$. But $x, y \in R_{mn}$, so $|x - y| < mn$, and the only multiple of $mn$ in that range is $0$. So $x = y$.
+  - *$\rho$ is a bijection.* $R_{mn}$ and $R_m \times R_n$ both have $mn$ elements, and an injective map between finite sets of the same size is surjective ([[tech.compare-sizes-to-force-equality]]).
+  - *$\rho$ matches $U_{mn}$ with $U_m \times U_n$.* A prime divides $mn$ if and only if it divides $m$ or $n$ (Euclid's lemma). So $\gcd(x, mn) = 1$ if and only if $\gcd(x, m) = 1$ and $\gcd(x, n) = 1$. And $x$ and $x \bmod m$ differ by a multiple of $m$, so they have the same common divisors with $m$: $\gcd(x, m) = \gcd(x \bmod m, m)$, and likewise for $n$. Hence $x \in U_{mn}$ if and only if $\rho(x) \in U_m \times U_n$.
+
+  So $\rho$ restricts to a bijection from $U_{mn}$ onto $U_m \times U_n$, and $\varphi(mn) = \varphi(m)\varphi(n)$. (If $m = 1$, then $R_1 = U_1 = \lbrace 0 \rbrace$, and the argument still runs.)
+
+  *Part 2.* Let $p$ be prime and $k \ge 1$. The only prime dividing $p^k$ is $p$, so an integer $a$ fails to be coprime to $p^k$ exactly when $p$ divides $a$. The multiples of $p$ in $1, \dots, p^k$ are $p, 2p, \dots, p^{k-1} \cdot p$, which are $p^{k-1}$ numbers. So $\varphi(p^k) = p^k - p^{k-1} = p^{k-1}(p - 1)$.
+
+  *Part 3.* Induction on the number $r$ of distinct primes dividing $n$. If $r = 0$ then $n = 1$ and $\varphi(1) = 1$ is the empty product. If $r \ge 1$, write $n = n' \cdot p_r^{k_r}$ with $n' = p_1^{k_1} \cdots p_{r-1}^{k_{r-1}}$. The integers $n'$ and $p_r^{k_r}$ are coprime, since $p_r$ does not divide $n'$. By part 1, then part 2 and the induction hypothesis for $n'$,
+
+  $$\varphi(n) = \varphi(n')\,\varphi\bigl(p_r^{k_r}\bigr) = \prod_{i=1}^{r-1} p_i^{k_i - 1}(p_i - 1) \cdot p_r^{k_r - 1}(p_r - 1) .$$
+
+  Finally $p^{k-1}(p - 1) = p^k (1 - 1/p)$, so the product equals $n \prod_i (1 - 1/p_i)$. The induction used only $\varphi(1) = 1$ and parts 1 and 2, which is why these determine $\varphi$. $\blacksquare$
+source:
+  path: lessons/groups/foundations/12-generators-and-totient.md
+  first: 283
+  last: 308
+cited_uses:
+- atom: grp.foundations.totient
+  citation: '[[grp.foundations.totient]], Euclid''s lemma, unique factorisation; not the totient identity.'
+legacy_target: grp.foundations.totient-multiplicative
+references:
+- grp.foundations.totient
+- tech.compare-sizes-to-force-equality
+annotations:
+  uses_note:
+  - '[[grp.foundations.totient]], Euclid''s lemma, unique factorisation; not the totient identity.'
+  packaging:
+  - Part 1 direct, by an explicit bijection; part 2 a direct count; part 3 induction on the number of
+    prime divisors.

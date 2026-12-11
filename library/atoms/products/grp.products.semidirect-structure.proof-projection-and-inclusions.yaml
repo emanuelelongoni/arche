@@ -1,0 +1,39 @@
+id: grp.products.semidirect-structure.proof-projection-and-inclusions
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof of the structure theorem.**
+
+  *Idea.* The second coordinate multiplies on its own, so projecting onto it is a homomorphism, and its kernel is $\widehat{N}$. The rest is the product formula with one coordinate equal to $e$.
+
+  *Parts 1 and 2.* $(n, e)(m, e) = (n\, \varphi_e(m),\ e) = (nm, e)$ because $\varphi_e = \mathrm{id}_N$, and $(e, h)(e, k) = (e\, \varphi_h(e),\ hk) = (e, hk)$ because $\varphi_h(e) = e$. So $\iota_N$ and $\iota_H$ are homomorphisms. Both are injective, since a pair determines its coordinates. Their images $\widehat{N}$ and $\widehat{H}$ are therefore subgroups.
+
+  *Part 4.* The second coordinate of $(n_1, h_1)(n_2, h_2)$ is $h_1 h_2$, so $\pi$ is a homomorphism. It is surjective because $\pi(e, h) = h$. Its kernel is the set of pairs with second coordinate $e$, which is $\widehat{N}$. A kernel is normal ([[grp.homs.kernel-normal]]), which proves the rest of part 1, and the first isomorphism theorem ([[grp.homs.first-isomorphism]]) gives $G / \widehat{N} \cong H$.
+
+  *Part 3.* A pair in both $\widehat{N}$ and $\widehat{H}$ has the form $(n, e) = (e, h)$, so $n = e$ and $h = e$. For any $(n, h)$, $(n, e)(e, h) = (n\, \varphi_e(e),\ h) = (n, h)$. So every element is such a product, and the factors are determined because $(n, e)(e, h) = (n, h)$ shows that they can be read off from the element.
+
+  *Part 5.* $(e, h)^{-1} = (e, h^{-1})$ because $\iota_H$ is a homomorphism. Then
+
+  $$(e, h)(n, e)(e, h^{-1}) = \bigl(\varphi_h(n),\ h\bigr)(e, h^{-1}) = \bigl(\varphi_h(n)\, \varphi_h(e),\ e\bigr) = \bigl(\varphi_h(n), e\bigr) . \qquad \blacksquare$$
+source:
+  path: lessons/groups/products/07-semidirect-product.md
+  first: 310
+  last: 327
+cited_uses:
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.products.semidirect-product-is-a-group]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]].'
+- atom: grp.homs.kernel-normal
+  citation: '[[grp.products.semidirect-product-is-a-group]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]].'
+- atom: grp.products.semidirect-product-is-a-group
+  citation: '[[grp.products.semidirect-product-is-a-group]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]].'
+legacy_target: grp.products.semidirect-structure
+references:
+- grp.homs.first-isomorphism
+- grp.homs.kernel-normal
+- grp.products.semidirect-product-is-a-group
+annotations:
+  uses_note:
+  - '[[grp.products.semidirect-product-is-a-group]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]].'
+  packaging:
+  - Direct. Exercise 9 proves that $\widehat{N}$ is normal by conjugating directly instead.

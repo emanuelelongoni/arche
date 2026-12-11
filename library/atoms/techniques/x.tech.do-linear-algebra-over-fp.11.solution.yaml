@@ -1,0 +1,33 @@
+id: x.tech.do-linear-algebra-over-fp.11.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* Both groups are elementary abelian, so homomorphisms are linear maps and "onto" is a statement about rank.
+
+  **Answer.** $624$ surjective homomorphisms, with $13$ different kernels.
+
+  A homomorphism $\mathbb{F}_3^3 \to \mathbb{F}_3^2$ is a linear map, given by a $2 \times 3$ matrix; it is onto exactly when the matrix has rank $2$, that is, when its two rows are linearly independent in $\mathbb{F}_3^3$ (row rank equals column rank). Choose the first row: any of the $27 - 1 = 26$ non-zero vectors. Then the second: any of the $27 - 3 = 24$ vectors outside the line spanned by the first. So there are $26 \cdot 24 = 624$.
+
+  The kernel of a surjection has dimension $3 - 2 = 1$: it is a subgroup of order $3$. Two surjections $f, f'$ with the same kernel $K$ both induce isomorphisms from $\mathbb{F}_3^3 / K$ onto $\mathbb{F}_3^2$, so $f' = g \circ f$ for exactly one $g \in GL_2(\mathbb{F}_3)$; and $g \circ f$ is a surjection with kernel $K$ for every such $g$. So each kernel occurs $|GL_2(\mathbb{F}_3)| = 8 \cdot 6 = 48$ times, and there are $624 / 48 = 13$ kernels. That is all $(27 - 1)/(3 - 1) = 13$ subgroups of order $3$: each line is a kernel, since it can be extended to a basis $u, v, w$ and the map with $u \mapsto 0$, $v \mapsto e_1$, $w \mapsto e_2$ is onto.
+source:
+  path: lessons/techniques/do-linear-algebra-over-fp.md
+  first: 459
+  last: 478
+solves: x.tech.do-linear-algebra-over-fp.11
+techniques:
+- atom: tech.count-by-successive-choices
+  citation: '[[tech.do-linear-algebra-over-fp]] and [[tech.count-by-successive-choices]].'
+- atom: tech.do-linear-algebra-over-fp
+  citation: '[[tech.do-linear-algebra-over-fp]] and [[tech.count-by-successive-choices]].'
+references:
+- grp.homs.first-isomorphism
+- grp.linear.counting-subspaces
+- tech.count-by-successive-choices
+- tech.do-linear-algebra-over-fp
+annotations:
+  technique_note:
+  - '[[tech.do-linear-algebra-over-fp]] and [[tech.count-by-successive-choices]].'
+  related_uses:
+  - '[[grp.linear.counting-subspaces]]; [[grp.homs.first-isomorphism]]; Problem 2 of this lesson, where
+    hyperplanes are counted as kernels.'

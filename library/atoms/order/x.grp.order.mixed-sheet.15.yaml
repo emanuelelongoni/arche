@@ -1,0 +1,23 @@
+id: x.grp.order.mixed-sheet.15
+kind: problem
+cluster: order
+status: draft
+body: |-
+  Put lines in order to prove: *if $G$ is finitely generated and $N$ is a proper normal subgroup of $G$, there is a homomorphism from $G$ onto a simple group whose kernel contains $N$.* Two lines do not belong.
+
+  - A. Let $\mathcal{N}$ be the set of proper normal subgroups of $G$ containing $N$; it contains $N$.
+  - B. So $G/M$ is simple, and the quotient map $G \to G/M$ is onto, with kernel $M \supseteq N$.
+  - C. The union of a chain in $\mathcal{N}$ is a normal subgroup containing $N$; it is proper, since if it were $G$, the finitely many generators of $G$ would lie in one member of the chain, which would then be $G$.
+  - D. The normal subgroups of $G/M$ correspond to the normal subgroups of $G$ between $M$ and $G$, and by maximality these are only $M$ and $G$; also $G/M$ is not trivial, as $M \ne G$.
+  - E. By Zorn's lemma $\mathcal{N}$ has a maximal element $M$.
+  - F. So $M$ is a maximal subgroup of $G$.
+  - G. The union of a chain in $\mathcal{N}$ is proper, because every subgroup of a finitely generated group is finitely generated.
+source:
+  path: lessons/groups/order/13-mixed-sheet.md
+  first: 730
+  last: 755
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

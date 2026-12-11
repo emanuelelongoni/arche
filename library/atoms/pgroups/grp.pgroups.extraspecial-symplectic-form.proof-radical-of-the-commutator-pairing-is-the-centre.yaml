@@ -1,0 +1,43 @@
+id: grp.pgroups.extraspecial-symplectic-form.proof-radical-of-the-commutator-pairing-is-the-centre
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof A of the theorem on the commutator form: the pairing, then linear algebra.**
+
+  *Idea.* The commutator pairing of a group with central commutators is multiplicative in each variable and alternating, and the only elements whose pairing with every element is the identity are those of the centre. Written with exponents of $z$ this is a non-degenerate alternating form, and such a form splits off planes one at a time, so the dimension is even.
+
+  *Part 1.* $V = G/\Phi(G)$ is elementary abelian by [[grp.pgroups.frattini-of-p-group]], so it is a vector space over $\mathbb{F}_p$ in which $k \bar x = \overline{x^k}$ ([[grp.pgroups.elementary-abelian]]). Since $G' \le Z(G)$, [[grp.pgroups.class-two-commutator-pairing]] applies: $\beta(\bar x, \bar y) = [x, y]$ is a well-defined map $V \times V \to G' = Z$, multiplicative in each variable, with $\beta(u, u) = e$, and $\beta(u, v) = e$ for all $v$ only if $u = 0$. Every element of $Z = \langle z \rangle$ is $z^k$ for exactly one $k \in \mathbb{F}_p$; define $f(u, v)$ by $\beta(u, v) = z^{f(u, v)}$. Multiplicativity of $\beta$ in the first variable reads $z^{f(u + u', v)} = z^{f(u, v)} z^{f(u', v)}$, so $f(u + u', v) = f(u, v) + f(u', v)$, and likewise in the second variable; an additive map between vector spaces over $\mathbb{F}_p$ is linear (part 3 of [[grp.pgroups.elementary-abelian]]). So $f$ is bilinear, $f(u, u) = 0$, and $f$ is non-degenerate. Expanding $0 = f(u + v, u + v) = f(u, u) + f(u, v) + f(v, u) + f(v, v) = f(u, v) + f(v, u)$ gives $f(v, u) = -f(u, v)$. If $z$ is replaced by $z_1 = z^k$ with $k \not\equiv 0 \pmod p$, then $z^{f(u,v)} = z_1^{k^{-1} f(u, v)}$, so the new form is $k^{-1} f$.
+
+  *Parts 2 and 3.* We prove: if $W$ is a non-zero vector space of finite dimension over $\mathbb{F}_p$ with a non-degenerate alternating bilinear form $f$, then $\dim W$ is even and $W$ has a symplectic basis. Since $G$ is not abelian, $V \ne 0$, so this gives parts 2 and 3, with $|G| = |Z|\,|V| = p \cdot p^{2n}$.
+
+  Induct on $\dim W$. Take $u \ne 0$ in $W$. By non-degeneracy there is $v$ with $f(u, v) \ne 0$; dividing $v$ by this scalar, $f(u, v) = 1$. The vectors $u, v$ are linearly independent: if $v = cu$ then $f(u, v) = c\, f(u, u) = 0$, because $f$ is alternating. Let $P$ be the plane they span and
+
+  $$P^\perp = \lbrace w \in W : f(w, u) = 0 = f(w, v) \rbrace .$$
+
+  For any $w \in W$ put $w' = w - f(w, v)\,u + f(w, u)\,v$. Using $f(u, u) = 0 = f(v, v)$, $f(u, v) = 1$ and $f(v, u) = -1$:
+
+  $$f(w', u) = f(w, u) + f(w, u)\,f(v, u) = 0, \qquad f(w', v) = f(w, v) - f(w, v)\,f(u, v) = 0 .$$
+
+  So $w' \in P^\perp$ and $w \in P + P^\perp$. If $au + bv \in P^\perp$ then $0 = f(au + bv, v) = a$ and $0 = f(au + bv, u) = -b$; so $P \cap P^\perp = 0$. Hence $W = P \oplus P^\perp$ and $\dim P^\perp = \dim W - 2$. The form restricted to $P^\perp$ is alternating, and it is non-degenerate: if $w \in P^\perp$ and $f(w, w'') = 0$ for all $w'' \in P^\perp$, then also $f(w, P) = 0$, so $f(w, W) = 0$ and $w = 0$. If $P^\perp = 0$, then $\dim W = 2$ and $u, v$ is a symplectic basis. Otherwise, by induction, $\dim P^\perp$ is even and $P^\perp$ has a symplectic basis $e_2, f_2, \dots$; together with $e_1 = u$, $f_1 = v$ it is a symplectic basis of $W$, because $f$ vanishes between $P$ and $P^\perp$. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/13-extraspecial.md
+  first: 309
+  last: 330
+cited_uses:
+- atom: grp.pgroups.class-two-commutator-pairing
+  citation: '[[grp.pgroups.class-two-commutator-pairing]], [[grp.pgroups.frattini-of-p-group]], [[grp.pgroups.elementary-abelian]].'
+- atom: grp.pgroups.elementary-abelian
+  citation: '[[grp.pgroups.class-two-commutator-pairing]], [[grp.pgroups.frattini-of-p-group]], [[grp.pgroups.elementary-abelian]].'
+- atom: grp.pgroups.frattini-of-p-group
+  citation: '[[grp.pgroups.class-two-commutator-pairing]], [[grp.pgroups.frattini-of-p-group]], [[grp.pgroups.elementary-abelian]].'
+legacy_target: grp.pgroups.extraspecial-symplectic-form
+references:
+- grp.pgroups.class-two-commutator-pairing
+- grp.pgroups.elementary-abelian
+- grp.pgroups.frattini-of-p-group
+annotations:
+  uses_note:
+  - '[[grp.pgroups.class-two-commutator-pairing]], [[grp.pgroups.frattini-of-p-group]], [[grp.pgroups.elementary-abelian]].'
+  packaging:
+  - Direct for part 1; induction on the dimension for parts 2 and 3.

@@ -1,0 +1,33 @@
+id: x.grp.free.reduced-words.04.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  **Answer.** (a) $c = b\, a^{-1} b^{-1} a$, $\rho(uv) = a^2$, of length $2$. (b) $\rho(u^{-1} v) = a^{-1} b\, a\, b^{-1} a^{-1} a^{-1} b\, a\, b^{-1} a$, of length $10$; $\rho(u v^{-1}) = a\, b\, a^{-2} b^{-1} a$, of length $6$. (c) $\rho(w^n) = a\, b\, a^n b^{-1} a^{-1}$, of length $n + 4$.
+
+  (a) Compare the end of $u$, read backwards and inverted, with the start of $v$. The last letters of $u$, from the right, are $a, b^{-1}, a^{-1}, b, a$; their inverses are $a^{-1}, b, a, b^{-1}, a^{-1}$. The letters of $v$ are $a^{-1}, b, a, b^{-1}, a$. They agree in the first four places and differ in the fifth. So $c$ is the suffix of $u$ of length $4$, $c = b\, a^{-1} b^{-1} a$, with $u' = a$ and $v' = a$. By [[grp.free.reduced-product-length]], $\rho(uv) = u'v' = a\, a$, of length $5 + 5 - 8 = 2$.
+
+  (b) $u^{-1} = a^{-1} b\, a\, b^{-1} a^{-1}$ ends with $a^{-1}$ and $v$ begins with $a^{-1}$, which is not its inverse. So $c = \epsilon$ and $u^{-1} v$ is already reduced, of length $10$.
+
+  $v^{-1} = a^{-1} b\, a^{-1} b^{-1} a$. The inverses of the last letters of $u$, read from the right, are $a^{-1}, b, a, \dots$ and $v^{-1}$ begins $a^{-1}, b, a^{-1}$: they agree in two places. So $c = b^{-1} a$, $u' = a\, b\, a^{-1}$, $v' = a^{-1} b^{-1} a$, and $\rho(uv^{-1}) = a\, b\, a^{-1} a^{-1} b^{-1} a$, of length $10 - 4 = 6$.
+
+  (c) $w = (a\, b)\, a\, (a\, b)^{-1}$. For $n = 1$ the claim is that $w$ is reduced, which holds. Suppose $\rho(w^n) = a\, b\, a^n b^{-1} a^{-1}$. Then $\rho(w^{n+1}) = \rho(\rho(w^n)\, w)$, since $w^{n+1} = w^n w$ reduces to $\rho(w^n)\, w$ and both have the same reduced form ([[grp.free.free-equivalence-by-reduced-form]]). In $\rho(w^n)\, w = a\, b\, a^n b^{-1} a^{-1} \cdot a\, b\, a\, b^{-1} a^{-1}$ the junction cancels $b^{-1} a^{-1}$ against $a\, b$ and stops at $a^n$ against $a$ (an $a$ meets an $a$, which is not its inverse). So $\rho(w^{n+1}) = a\, b\, a^n a\, b^{-1} a^{-1} = a\, b\, a^{n+1} b^{-1} a^{-1}$. Its length is $n + 4$.
+source:
+  path: lessons/groups/free/03-reduced-words.md
+  first: 590
+  last: 615
+solves: x.grp.free.reduced-words.04
+techniques: []
+references:
+- grp.free.cyclically-reduced-word
+- grp.free.free-equivalence-by-reduced-form
+- grp.free.free-groups-torsion-free
+- grp.free.reduced-product-length
+- grp.free.reduced-product-length.proof-cancel-at-the-junction
+annotations:
+  technique_note:
+  - None from the registry. The solution applies [[grp.free.reduced-product-length]], finding $c$ by comparing
+    letters across the junction until they fail to cancel; (c) adds an induction on $n$.
+  related_uses:
+  - The same computation of the junction decides conjugacy and computes powers in [[grp.free.cyclically-reduced-word]]
+    and [[grp.free.free-groups-torsion-free]]; the extremal choice of $c$ is the one in the proof [[grp.free.reduced-product-length.proof-cancel-at-the-junction]].

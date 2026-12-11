@@ -1,0 +1,35 @@
+id: grp.homs.subgroups-above.proof-intersect-and-generate
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof that $\operatorname{Sub}(G;N)$ is a complete lattice with the meets and joins of $\operatorname{Sub}(G)$.**
+
+  *Idea.* The intersection and the join of subgroups that all contain $N$ still contain $N$, so the bounds computed in $\operatorname{Sub}(G)$ already lie in the smaller set.
+
+  Let $(H_i)_{i \in I}$ be a family in $\operatorname{Sub}(G;N)$ with $I$ not empty. The intersection $D = \bigcap_i H_i$ is a subgroup of $G$ ([[grp.order.subgroup-lattice]]), and it contains $N$ because every $H_i$ does; so $D \in \operatorname{Sub}(G;N)$. It is contained in every $H_i$, so it is a lower bound of the family. If $L \in \operatorname{Sub}(G;N)$ is any lower bound, then $L \subseteq H_i$ for every $i$, so $L \subseteq D$. Hence $D$ is the greatest lower bound, the meet, in $\operatorname{Sub}(G;N)$.
+
+  The join $J = \big\langle \bigcup_i H_i \big\rangle$ is the least subgroup of $G$ containing $\bigcup_i H_i$ ([[grp.foundations.generated-subgroup]]). Choose $i_0 \in I$, which is possible because $I$ is not empty; then $N \subseteq H_{i_0} \subseteq J$, so $J \in \operatorname{Sub}(G;N)$. It contains every $H_i$, so it is an upper bound. If $U \in \operatorname{Sub}(G;N)$ is any upper bound, then $U$ is a subgroup containing $\bigcup_i H_i$, so $J \subseteq U$. Hence $J$ is the join in $\operatorname{Sub}(G;N)$.
+
+  For the empty family every member of $\operatorname{Sub}(G;N)$ is both an upper and a lower bound, so the meet is the greatest member, $G$, and the join is the least member, $N$. Every family therefore has a meet and a join, which is the definition of a complete lattice ([[grp.order.complete-lattice]]). $\blacksquare$
+source:
+  path: lessons/groups/homomorphisms/07-correspondence.md
+  first: 250
+  last: 263
+cited_uses:
+- atom: grp.foundations.generated-subgroup
+  citation: '[[grp.order.subgroup-lattice]], [[grp.foundations.generated-subgroup]], [[grp.order.complete-lattice]].'
+- atom: grp.order.complete-lattice
+  citation: '[[grp.order.subgroup-lattice]], [[grp.foundations.generated-subgroup]], [[grp.order.complete-lattice]].'
+- atom: grp.order.subgroup-lattice
+  citation: '[[grp.order.subgroup-lattice]], [[grp.foundations.generated-subgroup]], [[grp.order.complete-lattice]].'
+legacy_target: grp.homs.subgroups-above
+references:
+- grp.foundations.generated-subgroup
+- grp.order.complete-lattice
+- grp.order.subgroup-lattice
+annotations:
+  uses_note:
+  - '[[grp.order.subgroup-lattice]], [[grp.foundations.generated-subgroup]], [[grp.order.complete-lattice]].'
+  packaging:
+  - Direct.

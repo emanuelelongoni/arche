@@ -1,0 +1,26 @@
+id: x.grp.order.order-isomorphism.06.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** G, A, B, C, D, E. Line F does not belong.
+
+  G introduces $f$, $x$ and $y$, so it comes first. A uses the hypothesis $x < y$ from G. B starts from the strict inequality A reaches and introduces $w$; C replaces $w$ by $f(z)$; D draws the conclusion about $z$; E closes the contradiction. F draws D's conclusion with the wrong warrant: preserving the order goes from $P$ to $Q$, and here the inequalities must be carried from $Q$ back to $P$, which needs reflection. With F in place of D the argument would prove that every order-preserving bijection carries covers to covers, which is false. Let $P = \lbrace 0, 1, 2 \rbrace$ with $0 < 2$ as its only relation between distinct elements, and let $Q$ be the same set with the chain order $0 < 1 < 2$. The identity $P \to Q$ is an order-preserving bijection, $2$ covers $0$ in $P$, and $2$ does not cover $0$ in $Q$.
+source:
+  path: lessons/groups/order/05-order-isomorphism.md
+  first: 628
+  last: 651
+solves: x.grp.order.order-isomorphism.06
+techniques:
+- atom: tech.transport-structure-along-an-isomorphism
+  citation: '[[tech.transport-structure-along-an-isomorphism]].'
+references:
+- grp.homs.isomorphism-invariants
+- grp.order.isomorphism-invariants
+- tech.transport-structure-along-an-isomorphism
+annotations:
+  technique_note:
+  - '[[tech.transport-structure-along-an-isomorphism]].'
+  related_uses:
+  - The same pattern (apply $f$, then use surjectivity and reflection to come back) proves every statement
+    of [[grp.order.isomorphism-invariants]]; for groups it is [[grp.homs.isomorphism-invariants]].

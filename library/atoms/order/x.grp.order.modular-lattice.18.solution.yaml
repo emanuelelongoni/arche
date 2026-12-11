@@ -1,0 +1,36 @@
+id: x.grp.order.modular-lattice.18.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  (a) Let $x \in L$. Among the elements $y$ that are joins of sets of atoms (the empty join being $0$) and satisfy $x \wedge y = 0$, choose one that is maximal; there is one, since $L$ is finite and $y = 0$ qualifies. Suppose $x \vee y \ne 1$. Since $1$ is the join of all atoms, some atom $p$ satisfies $p \not\le x \vee y$; otherwise $x \vee y$ would be an upper bound of all atoms and so $\ge 1$. Then $p \wedge (x \vee y)$ lies below the atom $p$ and is not $p$, so it is $0$. Since $y \le x \vee y$, (M) gives
+
+  $$(y \vee p) \wedge (x \vee y) = y \vee \bigl(p \wedge (x \vee y)\bigr) = y \vee 0 = y .$$
+
+  Hence $x \wedge (y \vee p) \le (x \vee y) \wedge (y \vee p) = y$, and also $x \wedge (y \vee p) \le x$, so $x \wedge (y \vee p) \le x \wedge y = 0$. But $y \vee p$ is a join of atoms, and $y \vee p \ne y$ because $p \not\le y$ (as $p \not\le x \vee y$). This contradicts the maximality of $y$. So $x \vee y = 1$, and $y$ is a complement of $x$.
+
+  (b) $\operatorname{Sub}(E)$ is finite and modular, as $E$ is abelian. Its atoms are the subgroups of order $p$. Every non-identity element of $E$ has order $p$ ([[grp.pgroups.elementary-abelian]]), so lies in an atom, and the join of all atoms contains every element: it is $E$. By (a), $H$ has a complement $K$: $H \cap K = \lbrace e \rbrace$ and $H \vee K = E$, and $H \vee K = HK$ since $E$ is abelian.
+
+  Modularity is used once, in the displayed step. The hypothesis on atoms cannot be dropped: the chain $0 < a < 1$ is modular, its only atom is $a \ne 1$, and $a$ has no complement.
+source:
+  path: lessons/groups/order/12-modular-lattice.md
+  first: 1194
+  last: 1217
+solves: x.grp.order.modular-lattice.18
+techniques:
+- atom: tech.choose-an-extremal-object
+  citation: '[[tech.choose-an-extremal-object]]: $y$ is chosen maximal among the joins of atoms that meet
+    $x$ in $0$, and if it were not a complement, one more atom would give a larger such join.'
+references:
+- grp.pgroups.elementary-abelian
+- grp.pgroups.elementary-abelian-complements
+- tech.choose-an-extremal-object
+- x.grp.order.modular-lattice.12
+annotations:
+  technique_note:
+  - '[[tech.choose-an-extremal-object]]: $y$ is chosen maximal among the joins of atoms that meet $x$
+    in $0$, and if it were not a complement, one more atom would give a larger such join.'
+  related_uses:
+  - '[[grp.pgroups.elementary-abelian-complements]] gives the same result for elementary abelian groups
+    by linear algebra; [[x.grp.order.modular-lattice.12]], where $\operatorname{Sub}(C_n)$ for squarefree
+    $n$ is complemented and $1$ is the join of the atoms; [[tech.choose-an-extremal-object]].'

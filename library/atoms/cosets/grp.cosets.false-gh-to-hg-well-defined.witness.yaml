@@ -1,0 +1,16 @@
+id: grp.cosets.false-gh-to-hg-well-defined.witness
+kind: witness
+cluster: cosets
+status: draft
+body: |-
+  In $S_3$ with $H = \lbrace e, (1\,2) \rbrace$, the elements $(1\,3)$ and $(1\,2\,3)$ name the same left coset, $\lbrace (1\,3), (1\,2\,3) \rbrace$. The rule sends it to $H(1\,3) = \lbrace (1\,3), (1\,3\,2) \rbrace$ if the first name is used, and to $H(1\,2\,3) = \lbrace (1\,2\,3), (2\,3) \rbrace$ if the second is used.
+
+  *Where the argument fails.* $aH = bH$ means $a^{-1} b \in H$, while $Ha = Hb$ means $a b^{-1} \in H$ ([[grp.cosets.coset-equality]]). These are different conditions: here $a^{-1} b = (1\,3)(1\,2\,3) = (1\,2) \in H$ and $a b^{-1} = (1\,3)(1\,3\,2) = (2\,3) \notin H$. Inserting the inverse, $gH \mapsto Hg^{-1}$, turns the second condition into the first ([[grp.cosets.left-right-bijection.proof-check-representatives]]).
+source:
+  path: lessons/groups/cosets/01-cosets.md
+  first: 408
+  last: 416
+refutes: grp.cosets.false-gh-to-hg-well-defined
+references:
+- grp.cosets.coset-equality
+- grp.cosets.left-right-bijection.proof-check-representatives

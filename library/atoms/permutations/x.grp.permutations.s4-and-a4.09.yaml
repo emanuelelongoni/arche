@@ -1,0 +1,24 @@
+id: x.grp.permutations.s4-and-a4.09
+kind: problem
+cluster: permutations
+status: draft
+body: |-
+  The lines below, in the right order, prove that $A_4$ has no subgroup of order $6$. Two lines do not belong. Give the order of the others.
+
+  - A. These four $3$-cycles fix four different points, so they are distinct; their inverses are four further $3$-cycles in $H$, distinct from one another and from the first four, since the inverse of a $3$-cycle fixes the same point and is a different $3$-cycle.
+  - B. Suppose $H \le A_4$ and $|H| = 6$. Then $[A_4 : H] = 2$, so $H$ is normal in $A_4$.
+  - C. With $e$, $H$ has at least $9$ elements, which contradicts $|H| = 6$.
+  - D. By Lagrange's theorem, $H$ contains an element of order $6$.
+  - E. $H$ contains an element of order $3$, and the elements of order $3$ in $A_4$ are the $3$-cycles; so $H$ contains a $3$-cycle $c$. Let $k$ be the point that $c$ fixes.
+  - F. For each $v \in V$, the conjugate $v c v^{-1}$ is a $3$-cycle fixing the point $v(k)$, and it lies in $H$ because $H$ is normal in $A_4$.
+  - G. Since $V$ is normal in $A_4$, $V$ is contained in $H$.
+  - H. The four elements of $V$ send $k$ to the four points $1, 2, 3, 4$, one each; so $H$ contains a $3$-cycle fixing each of the four points.
+source:
+  path: lessons/groups/permutations/09-s4-and-a4.md
+  first: 702
+  last: 728
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

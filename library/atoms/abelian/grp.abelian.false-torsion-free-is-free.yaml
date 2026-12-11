@@ -1,0 +1,19 @@
+id: grp.abelian.false-torsion-free-is-free
+kind: refuted-claim
+cluster: abelian
+status: draft
+body: |-
+  **False: "every torsion-free abelian group is free abelian."**
+
+  *Why it is tempting.* Part 3 of [[grp.abelian.torsion-subgroup]] says it for finitely generated groups, and $\mathbb{Z}$, $\mathbb{Z}^n$ and every subgroup of them are free.
+source:
+  path: lessons/groups/abelian/10-smith-normal-form.md
+  first: 622
+  last: 630
+references:
+- grp.abelian.torsion-subgroup
+relations:
+- relation: contrasts-with
+  target: grp.abelian.torsion-subgroup
+  reason: Part 3 of the torsion theorem needs finitely many generators to choose one integer m with mG
+    inside a free subgroup; Q is torsion-free, has no basis, and has no such m.

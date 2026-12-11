@@ -1,0 +1,19 @@
+id: grp.homs.eg-aut-of-z
+kind: example
+cluster: homomorphisms
+status: draft
+body: '**Example ($\operatorname{Aut}(\mathbb{Z})$ has two elements).** Let $f$ be an automorphism of
+  the additive group $\mathbb{Z}$ and put $m = f(1)$. A homomorphism carries integer multiples to integer
+  multiples ([[grp.homs.hom-preserves-structure]], written additively), so $f(n) = nm$ for every integer
+  $n$. Since $f$ is surjective, $1 = f(n) = nm$ for some integer $n$, so $m = \pm 1$. Both values occur:
+  $m = 1$ gives the identity, and $m = -1$ gives $n \mapsto -n$, which is the inversion map of an abelian
+  group and so an automorphism by [[grp.homs.inversion-automorphism]]. So $\operatorname{Aut}(\mathbb{Z})
+  = \lbrace \mathrm{id}, -\mathrm{id} \rbrace \cong C_2$. As $\mathbb{Z}$ is abelian, $\operatorname{Inn}(\mathbb{Z})$
+  is trivial and $\operatorname{Out}(\mathbb{Z}) \cong C_2$.'
+source:
+  path: lessons/groups/homomorphisms/09-automorphisms.md
+  first: 444
+  last: 446
+references:
+- grp.homs.hom-preserves-structure
+- grp.homs.inversion-automorphism

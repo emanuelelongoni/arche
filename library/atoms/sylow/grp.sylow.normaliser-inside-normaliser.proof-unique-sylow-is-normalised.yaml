@@ -1,0 +1,39 @@
+id: grp.sylow.normaliser-inside-normaliser.proof-unique-sylow-is-normalised
+kind: proof
+cluster: sylow
+status: draft
+body: |-
+  **Proof of the lemma on one normaliser inside another.**
+
+  *Idea.* Conjugation by an element of $N_G(P)$ maps $N_G(P)$ onto itself, so it maps the only Sylow $q$-subgroup of $N_G(P)$ to itself.
+
+  Write $N = N_G(P)$. The full power of $q$ dividing $|N|$ is $q^b$: it is at least $q^b$ by hypothesis and at most $q^b$ because $|N|$ divides $|G|$. So $Q$ has order $q^b$ and is a Sylow $q$-subgroup of $G$ ([[grp.sylow.sylow-theorems]]). Let $g \in N$. Then $g N g^{-1} = N$, so $g Q g^{-1}$ is a subgroup of $N$ of order $q^b$, that is, a Sylow $q$-subgroup of $N$; as $N$ has only one, $g Q g^{-1} = Q$, and $g \in N_G(Q)$. So $N \le N_G(Q)$. By [[grp.sylow.counting]] and [[grp.cosets.index-multiplicative]],
+
+  $$n_p(G) = [G : N] = [G : N_G(Q)] \, [N_G(Q) : N] = n_q(G) \, [N_G(Q) : N] ,$$
+
+  so $n_q(G)$ divides $n_p(G)$. The last sentence follows, since $n_q(G)$ is an allowed value that divides $n_p(G)$. $\blacksquare$
+
+
+  There is one proof, and the lemma is a small one; its interest is in when to reach for it. It is the move that settles order $4095$ below, where counting elements and factorials both fail. The same move appears in the previous lessons in disguise: in [[grp.sylow.false-every-allowed-count-occurs]], a Sylow $5$-subgroup of a group of order $30$ is normal in a subgroup of order $15$, which then lies in its normaliser.
+source:
+  path: lessons/groups/sylow/09-no-simple-below-60.md
+  first: 297
+  last: 312
+cited_uses:
+- atom: grp.cosets.index-multiplicative
+  citation: '[[grp.sylow.sylow-theorems]], [[grp.sylow.counting]], [[grp.cosets.index-multiplicative]].'
+- atom: grp.sylow.counting
+  citation: '[[grp.sylow.sylow-theorems]], [[grp.sylow.counting]], [[grp.cosets.index-multiplicative]].'
+- atom: grp.sylow.sylow-theorems
+  citation: '[[grp.sylow.sylow-theorems]], [[grp.sylow.counting]], [[grp.cosets.index-multiplicative]].'
+legacy_target: grp.sylow.normaliser-inside-normaliser
+references:
+- grp.cosets.index-multiplicative
+- grp.sylow.counting
+- grp.sylow.false-every-allowed-count-occurs
+- grp.sylow.sylow-theorems
+annotations:
+  uses_note:
+  - '[[grp.sylow.sylow-theorems]], [[grp.sylow.counting]], [[grp.cosets.index-multiplicative]].'
+  packaging:
+  - Direct.

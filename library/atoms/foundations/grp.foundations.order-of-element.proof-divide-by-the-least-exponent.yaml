@@ -1,0 +1,34 @@
+id: grp.foundations.order-of-element.proof-divide-by-the-least-exponent
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof of the criterion.**
+
+  *Idea.* Divide any exponent $k$ by the least positive exponent $n$. The remainder $r$ is again an exponent and lies between $0$ and $n - 1$, so the minimality of $n$ forces $r = 0$.
+
+  *Finite order.* Let $|g| = n$. If $n$ divides $k$, say $k = qn$, then $g^k = (g^n)^q = e^q = e$ by the laws of exponents. Conversely, suppose $g^k = e$. Division with remainder gives integers $q, r$ with $k = qn + r$ and $0 \le r < n$ ($q$ may be negative). By the laws of exponents,
+
+  $$g^r = g^{k - qn} = g^k \, (g^n)^{-q} = e \cdot e^{-q} = e .$$
+
+  So $r$ is an exponent of $g$ with $0 \le r < n$. Since $n$ is the least positive exponent, $r$ is not positive, so $r = 0$ and $n$ divides $k$.
+
+  *Infinite order.* Suppose $g$ has no positive exponent and $g^k = e$. Then $g^{-k} = (g^k)^{-1} = e^{-1} = e$ as well. If $k \ne 0$, one of $k$ and $-k$ is a positive exponent of $g$, which is impossible. So $k = 0$. $\blacksquare$
+
+
+  The same idea has a second packaging. The set $E$ of exponents of $g$ contains $0$ and is closed under addition and negation, since $g^{k + l} = g^k g^l$ and $g^{-k} = (g^k)^{-1}$. So $E$ is a subgroup of the integers under addition, and the subgroups of the integers are the sets $n\mathbb{Z}$ with $n \ge 0$ (`grp.foundations.subgroups-of-z`, lesson 5); when $E \ne \lbrace 0 \rbrace$, its least positive element is $n = |g|$. The proof of that theorem divides an arbitrary element by the least positive one, exactly as above, so the two packagings are one idea.
+source:
+  path: lessons/groups/foundations/04-order-of-element.md
+  first: 150
+  last: 167
+cited_uses:
+- atom: grp.foundations.group
+  citation: '[[grp.foundations.group]], `grp.foundations.laws-of-exponents`, division with remainder.'
+legacy_target: grp.foundations.order-of-element
+references:
+- grp.foundations.group
+annotations:
+  uses_note:
+  - '[[grp.foundations.group]], `grp.foundations.laws-of-exponents`, division with remainder.'
+  packaging:
+  - Direct; the finite case rests on the minimality of $n$.

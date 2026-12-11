@@ -1,0 +1,41 @@
+id: x.tech.split-with-a-section.01.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* The isomorphism type alone could be read off by row and column operations on the relation $(6, 4)$ ([[tech.diagonalise-the-relation-matrix]]): the row $(6, 4)$ reduces to $(2, 0)$, so $A \cong \mathbb{Z}/2 \times \mathbb{Z}$. That method gives the type and one complement, not all of them: keeping the change of basis, $(3, 2), (1, 1)$ is a basis of $\mathbb{Z}^2$ (the determinant is $3 - 2 = 1$) with $(6, 4) = 2 \cdot (3, 2)$, so $\langle [(1, 1)] \rangle$ is a complement; it is $\langle [(5, 3)] \rangle$ below, since $(5, 3) + (1, 1) = (6, 4)$. The question asks for all complements, which correspond to homomorphic sections of the map $A \to A/T$, so it asks for the move: find a map onto $\mathbb{Z}$, then count the lifts of $1$.
+
+  **Answer.** $T = \lbrace 0, [(3, 2)] \rbrace \cong C_2$, and $T$ has exactly two complements, $\langle [(2, 1)] \rangle$ and $\langle [(5, 3)] \rangle$. Here $[v]$ is the class of $v \in \mathbb{Z}^2$ in $A$.
+
+  *A map onto $\mathbb{Z}$.* The homomorphism $f(x, y) = 2x - 3y$ on $\mathbb{Z}^2$ sends $(6, 4)$ to $0$, so it induces $\bar f \colon A \to \mathbb{Z}$, which is onto because $f(2, 1) = 1$.
+
+  *Its kernel is $T$.* If $2x = 3y$ then $x = 3t$ and $y = 2t$ for some integer $t$, so $\ker f = \langle (3, 2) \rangle$ and $\ker \bar f = \lbrace [(3t, 2t)] \rbrace$. Now $(3t, 2t) \in \langle (6, 4) \rangle$ exactly when $t$ is even, so $\ker \bar f = \lbrace 0, [(3, 2)] \rbrace$, of order $2$. Every element of finite order maps to an element of finite order of $\mathbb{Z}$, that is to $0$, so $T \le \ker \bar f$; and $\ker \bar f$ is finite, so $\ker \bar f \le T$. Hence $T = \ker \bar f \cong C_2$ and $A/T \cong \mathbb{Z}$ through $\bar f$.
+
+  *The splittings.* $\mathbb{Z}$ is free on $1$, so a homomorphic section of $\bar f$ is fixed by any element of $\bar f^{-1}(1) = [(2, 1)] + T = \lbrace [(2, 1)], [(5, 3)] \rbrace$, with nothing to check. Each gives a complement, the subgroup it generates, and $A = T \oplus \langle [(2, 1)] \rangle \cong C_2 \times \mathbb{Z}$, direct because $A$ is abelian. The two complements differ, since a complement contains exactly one element over $1$. By [[grp.extensions.split-iff-complement]] every complement comes from a homomorphic section, so these are all.
+source:
+  path: lessons/techniques/split-with-a-section.md
+  first: 223
+  last: 244
+solves: x.tech.split-with-a-section.01
+techniques:
+- atom: tech.identify-a-quotient-by-a-surjection
+  citation: '[[tech.split-with-a-section]], with [[tech.identify-a-quotient-by-a-surjection]] to find
+    $T$.'
+- atom: tech.split-with-a-section
+  citation: '[[tech.split-with-a-section]], with [[tech.identify-a-quotient-by-a-surjection]] to find
+    $T$.'
+references:
+- grp.abelian.false-complement-of-torsion-unique
+- grp.extensions.split-iff-complement
+- tech.diagonalise-the-relation-matrix
+- tech.identify-a-quotient-by-a-surjection
+- tech.split-with-a-section
+- tech.split-with-a-section.eg-torsion-splits-off
+- x.grp.extensions.split-extensions.11
+annotations:
+  technique_note:
+  - '[[tech.split-with-a-section]], with [[tech.identify-a-quotient-by-a-surjection]] to find $T$.'
+  related_uses:
+  - '[[tech.split-with-a-section.eg-torsion-splits-off]], the general case; [[grp.abelian.false-complement-of-torsion-unique]];
+    [[x.grp.extensions.split-extensions.11]], which counts the complements when the quotient is infinite
+    cyclic.'

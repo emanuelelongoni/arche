@@ -1,0 +1,22 @@
+id: x.grp.linear.gl-and-sl.12
+kind: problem
+cluster: linear
+status: draft
+body: |-
+  The following argument claims that $U_n(F)$ is a normal subgroup of $GL_n(F)$ for every $n \ge 2$. Exactly one numbered step is wrong: it is false, and does not follow from the steps before it. Which, and why?
+
+  > Let $n \ge 2$, $g \in GL_n(F)$ and $u \in U_n(F)$, and put $v = gug^{-1}$.
+  > (1) The matrix $u - I$ is upper triangular with zeros on the diagonal, so $(u - I)^n = 0$.
+  > (2) $v - I = g(u - I)g^{-1}$, so $(v - I)^n = g(u - I)^n g^{-1} = 0$.
+  > (3) A matrix $N$ with $N^n = 0$ is upper triangular with zeros on the diagonal.
+  > (4) So $v - I$ is upper triangular with zeros on the diagonal, that is, $v \in U_n(F)$.
+  > Hence $gU_n(F)g^{-1} \subseteq U_n(F)$ for every $g$, and $U_n(F)$ is normal in $GL_n(F)$.
+source:
+  path: lessons/groups/linear/01-gl-and-sl.md
+  first: 685
+  last: 711
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

@@ -1,0 +1,33 @@
+id: x.grp.extensions.transfer.11.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  (a) Let $h \in H$. For each $i$, $t_i^{-1} h t_i \in H$ because $H$ is normal, and
+
+  $$h\, t_i = t_i \left( t_i^{-1} h t_i \right) .$$
+
+  So $h t_i \in t_i H$, the index of $h$ at $i$ is $i$ itself, and the factor is $t_i^{-1} h t_i$. Multiplying the factors gives the formula.
+
+  (b) **Answer.** $V(h) = e$ for every $h \in V_4$.
+
+  $V_4$ is abelian, so $V_4' = \lbrace e \rbrace$, and it has index $6$. The six permutations fixing $4$ form a transversal: two of them in the same coset would differ by an element of $V_4$ fixing $4$, and only $e$ is such. As $t$ runs over these six, $t^{-1} h t$ runs over the conjugates of $h$ by $S_3$. For $h \ne e$, conjugation by the permutations fixing $4$ permutes the three non-identity elements of $V_4$ transitively (conjugating relabels the entries, and the three elements correspond to the three ways to pair $4$ with one of $1, 2, 3$), with stabilisers of order $2$; so each of them appears exactly twice. The product is $\left( (1\,2)(3\,4) \cdot (1\,3)(2\,4) \cdot (1\,4)(2\,3) \right)^2 = e^2 = e$. For $h = e$ the value is $e$.
+source:
+  path: lessons/groups/extensions/06-transfer.md
+  first: 530
+  last: 555
+solves: x.grp.extensions.transfer.11
+techniques: []
+references:
+- grp.extensions.eg-transfer-from-s4-to-d4
+- grp.extensions.transfer-into-central-subgroup
+annotations:
+  technique_note:
+  - None from the registry. Part (a) reads the factors off the definition, using normality; part (b) counts
+    how often each conjugate occurs.
+  related_uses:
+  - 'Part (a) with $H \le Z(G)$ gives part 1 of [[grp.extensions.transfer-into-central-subgroup]] in that
+    case, and the same computation ($z t_i = t_i z$) proves part 1 in general; Exercise 3 computes $V(s)$
+    in this way. Part (b) also follows from the abelianisation: a transfer out of $S_4$ factors through
+    $S_4/A_4$, so it is trivial on $V_4 \le A_4$ ([[grp.extensions.eg-transfer-from-s4-to-d4]] uses the
+    same reasoning).'

@@ -1,0 +1,20 @@
+id: grp.abelian.power-and-torsion-subgroups
+kind: statement
+cluster: abelian
+status: draft
+body: |-
+  **Definition and proposition ($n$-th powers and $n$-torsion).** Let $G$ be an abelian group and $n$ a positive integer. Put
+
+  $$G[n] = \lbrace g \in G : g^n = e \rbrace, \qquad G^n = \lbrace g^n : g \in G \rbrace .$$
+
+  1. The $n$-th power map $\pi_n : G \to G$, $g \mapsto g^n$, is a homomorphism with kernel $G[n]$ and image $G^n$. So $G[n]$ and $G^n$ are subgroups of $G$.
+  2. $G / G[n] \cong G^n$.
+  3. If $G$ is finite, then $|G| = |G[n]| \cdot |G^n|$; equivalently $|G[n]| = [G : G^n]$.
+
+  Commutativity is used only to make $\pi_n$ a homomorphism. Without it, both sets can fail to be subgroups ([[grp.abelian.false-power-map-homomorphism-nonabelian]]).
+source:
+  path: lessons/groups/abelian/04-primary-decomposition.md
+  first: 109
+  last: 119
+references:
+- grp.abelian.false-power-map-homomorphism-nonabelian

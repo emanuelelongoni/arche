@@ -1,0 +1,34 @@
+id: x.grp.foundations.generators-and-totient.08.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  Let $U$ be the set of integers $a$ with $1 \le a \le n$ and $\gcd(a, n) = 1$, so $|U| = \varphi(n)$. For $n \ge 2$, $n \notin U$, so $U \subseteq \lbrace 1, \dots, n - 1 \rbrace$. Let $\sigma(a) = n - a$. It maps $\lbrace 1, \dots, n - 1 \rbrace$ to itself, and $\sigma(\sigma(a)) = a$. It maps $U$ to $U$: a common divisor of $a$ and $n$ divides $n - a$, and a common divisor of $n - a$ and $n$ divides $a = n - (n - a)$, so $\gcd(n - a, n) = \gcd(a, n)$.
+
+  (a) Let $n \ge 3$. A fixed point $a = \sigma(a)$ would satisfy $n = 2a$, and then $\gcd(a, n) = a = n/2 \ge 3/2$, so $a \ne 1$ is not coprime to $n$ and $a \notin U$. So $\sigma$ has no fixed point on $U$. Since $\sigma$ is its own inverse, $U$ splits into pairs $\lbrace a, n - a \rbrace$ with $a \ne n - a$, and $\varphi(n) = |U|$ is even.
+
+  (b) Let $n \ge 2$ and $S = \sum_{a \in U} a$. Since $\sigma$ is a bijection from $U$ to $U$, summing over $U$ in the order given by $\sigma$ gives $S = \sum_{a \in U} (n - a) = n\varphi(n) - S$. So $2S = n\varphi(n)$. (For $n = 2$, $U = \lbrace 1 \rbrace$ and $1 = \sigma(1)$ is a fixed point; the argument does not need $\sigma$ to be free of fixed points.)
+
+  (c) No. For $n = 1$, $U = \lbrace 1 \rbrace$, so the sum is $1$, while $n\varphi(n)/2 = 1/2$. The step that needs $n \ge 2$ is $U \subseteq \lbrace 1, \dots, n - 1 \rbrace$: for $n = 1$ the element $a = 1 = n$ belongs to $U$, and $\sigma(1) = 0$ lies outside the range, so $\sigma$ does not map $U$ to $U$.
+source:
+  path: lessons/groups/foundations/12-generators-and-totient.md
+  first: 617
+  last: 638
+solves: x.grp.foundations.generators-and-totient.08
+techniques:
+- atom: tech.pair-off-with-an-involution
+  citation: '[[tech.pair-off-with-an-involution]] in (a): $a \mapsto n - a$ pairs off $U$, and its fixed
+    points are excluded. In (b) the same involution evaluates one sum in two orders.'
+references:
+- grp.foundations.even-order-has-involution
+- grp.foundations.wilson-theorem
+- tech.pair-off-with-an-involution
+- x.grp.foundations.cyclic-groups.07
+annotations:
+  technique_note:
+  - '[[tech.pair-off-with-an-involution]] in (a): $a \mapsto n - a$ pairs off $U$, and its fixed points
+    are excluded. In (b) the same involution evaluates one sum in two orders.'
+  related_uses:
+  - '[[x.grp.foundations.cyclic-groups.07]], where the generators of a cyclic group are paired with their
+    inverses, which is (a) in the language of groups; [[grp.foundations.even-order-has-involution]]; the
+    product of all the units mod $p$ in [[grp.foundations.wilson-theorem]].'

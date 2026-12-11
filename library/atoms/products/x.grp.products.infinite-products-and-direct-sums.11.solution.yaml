@@ -1,0 +1,26 @@
+id: x.grp.products.infinite-products-and-direct-sums.11.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** By part (b) of [[grp.products.internal-direct-sum]], $x$ has only one reduced expression in $G$, so $F_1 = F_2$. But $F_1 \subseteq J$ and $F_2 \subseteq I \setminus J$ are disjoint, so $F_1 = F_2 = \varnothing$.
+
+  Two points in the given lines deserve their reasons. That $x$ is a product of elements of distinct members uses that the members commute elementwise (part (a) of the theorem) and Exercise 3, applied inside $A$. The reduced expression of $x$ found inside $A$ is also a reduced expression in $G$, since the definition only asks for elements of the members, wherever they are multiplied.
+source:
+  path: lessons/groups/products/06-infinite-products-and-direct-sums.md
+  first: 745
+  last: 766
+solves: x.grp.products.infinite-products-and-direct-sums.11
+techniques: []
+references:
+- grp.products.internal-direct-sum
+- grp.products.internal-product-of-many
+annotations:
+  technique_note:
+  - None from the registry. The missing step applies the uniqueness of reduced expressions to two expressions
+    known to live on disjoint sets of indices.
+  related_uses:
+  - For finitely many members this regrouping is the associativity of the internal product ([[grp.products.internal-product-of-many]]);
+    Exercise 15 uses the subgroups supported on a set $J$ in the same way; the external version is the
+    isomorphism $\bigoplus_{i \in I} G_i \cong \bigl(\bigoplus_{i \in J} G_i\bigr) \times \bigl(\bigoplus_{i
+    \notin J} G_i\bigr)$.

@@ -1,0 +1,55 @@
+id: grp.classification.order-2p.proof-only-inversion-has-order-two
+kind: proof
+cluster: sylow
+status: draft
+body: |-
+  **Proof for order $2q$: a group of order $2q$, with $q$ an odd prime, is cyclic or dihedral.**
+
+  This proves the statement [[grp.classification.order-2p]], which belongs to the cluster on classification, in the form: *if $q$ is an odd prime, every group of order $2q$ is isomorphic to $C_{2q}$ or to the dihedral group $D_q$ of order $2q$, and these two are not isomorphic.*
+
+  *Idea.* It is the case $p = 2$ of the classification, where $2$ always divides $q - 1$ and the only integer of order $2$ modulo $q$ is $-1$: the element of order $2$ can only act on $Q$ by inversion.
+
+  Apply [[grp.sylow.order-pq]] with $p = 2 < q$. Since $q$ is odd, $2$ divides $q - 1$, so there are exactly two groups of order $2q$ up to isomorphism: $C_{2q}$ and one non-abelian group. The dihedral group $D_q$ has order $2q$ and is not abelian for $q \ge 3$ ([[grp.zoo.dn]]). So $D_q$ is the non-abelian one, and every group of order $2q$ is cyclic or isomorphic to $D_q$.
+
+  The presentation agrees with the usual one. If $t^2 \equiv 1 \pmod q$, then $q$ divides $(t - 1)(t + 1)$, and since $q$ is prime, $t \equiv 1$ or $t \equiv -1$. So the only $t$ of order $2$ is $-1$, and the non-abelian group is
+
+  $$G_{-1} = \langle a, b \mid a^q = e,\ b^2 = e,\ b a b^{-1} = a^{-1} \rangle .$$
+
+  A rotation $r$ of the regular $q$-gon through $2\pi/q$ and a reflection $s$ generate $D_q$ and satisfy $r^q = e$, $s^2 = e$ and $s r s^{-1} = r^{-1}$ ([[grp.zoo.dn]]), so by von Dyck's theorem $a \mapsto r$, $b \mapsto s$ extends to a homomorphism from $G_{-1}$ onto $D_q$; both groups have order $2q$ (part 2 of [[grp.sylow.order-pq-presentation]]), so it is an isomorphism. In a non-abelian group of order $2q$, by [[grp.sylow.order-pq-relation]], every element $b$ of order $2$ satisfies $b a b^{-1} = a^{-1}$ for every $a$ in the subgroup of order $q$.
+
+  The statement for the prime $2$ itself, order $4$, is not a case of this lesson, because there $p = q$: a group of order $4$ is $C_4$ or $V_4$ ([[grp.pgroups.order-p-squared]] shows it is abelian). $\blacksquare$
+source:
+  path: lessons/groups/sylow/06-order-pq.md
+  first: 473
+  last: 492
+cited_uses:
+- atom: grp.free.von-dyck
+  citation: '[[grp.sylow.order-pq]], [[grp.sylow.order-pq-presentation]], [[grp.sylow.order-pq-relation]],
+    [[grp.zoo.dn]], [[grp.free.von-dyck]].'
+- atom: grp.sylow.order-pq
+  citation: '[[grp.sylow.order-pq]], [[grp.sylow.order-pq-presentation]], [[grp.sylow.order-pq-relation]],
+    [[grp.zoo.dn]], [[grp.free.von-dyck]].'
+- atom: grp.sylow.order-pq-presentation
+  citation: '[[grp.sylow.order-pq]], [[grp.sylow.order-pq-presentation]], [[grp.sylow.order-pq-relation]],
+    [[grp.zoo.dn]], [[grp.free.von-dyck]].'
+- atom: grp.sylow.order-pq-relation
+  citation: '[[grp.sylow.order-pq]], [[grp.sylow.order-pq-presentation]], [[grp.sylow.order-pq-relation]],
+    [[grp.zoo.dn]], [[grp.free.von-dyck]].'
+- atom: grp.zoo.dn
+  citation: '[[grp.sylow.order-pq]], [[grp.sylow.order-pq-presentation]], [[grp.sylow.order-pq-relation]],
+    [[grp.zoo.dn]], [[grp.free.von-dyck]].'
+legacy_target: grp.classification.order-2p
+references:
+- grp.classification.order-2p
+- grp.free.von-dyck
+- grp.pgroups.order-p-squared
+- grp.sylow.order-pq
+- grp.sylow.order-pq-presentation
+- grp.sylow.order-pq-relation
+- grp.zoo.dn
+annotations:
+  uses_note:
+  - '[[grp.sylow.order-pq]], [[grp.sylow.order-pq-presentation]], [[grp.sylow.order-pq-relation]], [[grp.zoo.dn]],
+    [[grp.free.von-dyck]].'
+  packaging:
+  - Direct; a special case of the classification.

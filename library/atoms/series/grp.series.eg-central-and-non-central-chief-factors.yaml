@@ -1,0 +1,19 @@
+id: grp.series.eg-central-and-non-central-chief-factors
+kind: example
+cluster: series
+status: draft
+body: |-
+  **Example (central and non-central chief factors).**
+
+  - *$D_4$ and $Q_8$: all central.* Every chief factor has order $2$, and a group of order $2$ has no automorphism besides the identity.
+  - *$S_3 > A_3 > 1$.* The top factor $S_3/A_3$ has order $2$ and is central. The bottom factor $A_3 = \langle (1\,2\,3) \rangle$ is not: $(1\,2)(1\,2\,3)(1\,2)^{-1} = (1\,3\,2)$. Its centraliser is $C_{S_3}(A_3) = A_3$.
+  - *$A_4 > V_4 > 1$.* The top factor $A_4/V_4$ is central: it is the whole of the abelian group $A_4/V_4$. The bottom factor $V_4$ is not central, since $t = (1\,2\,3)$ moves $a$; its centraliser $C_{A_4}(V_4)$ contains $V_4$ and not $t$, and a subgroup of $A_4$ containing $V_4$ has order $4$ or $12$, so it is $V_4$.
+
+  In general the top factor $G/G_1$ of a chief series is central exactly when $G/G_1$ is abelian, and then it has prime order (part 3 of [[grp.series.chief-factor-centraliser-properties]]). A finite group all of whose chief factors are central is nilpotent, and conversely ([[grp.nilpotent.chief-factors-central]]).
+source:
+  path: lessons/groups/series/09-chief-series.md
+  first: 458
+  last: 466
+references:
+- grp.nilpotent.chief-factors-central
+- grp.series.chief-factor-centraliser-properties

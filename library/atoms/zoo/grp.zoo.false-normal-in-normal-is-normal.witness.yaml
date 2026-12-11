@@ -1,0 +1,16 @@
+id: grp.zoo.false-normal-in-normal-is-normal.witness
+kind: witness
+cluster: zoo
+status: draft
+body: |-
+  $\langle s \rangle \trianglelefteq K_1 \trianglelefteq D_4$ and $\langle s \rangle \ntrianglelefteq D_4$ ([[grp.zoo.d4-normality-not-transitive]]). $D_4$ is the smallest witness: in a group of order less than $8$ every chain of normal subgroups ends in a normal subgroup (Exercise 13).
+
+  *Where the argument fails.* The tempting argument says: conjugation by $g \in G$ maps $K_1$ to itself, and $\langle s \rangle$ is normal in $K_1$, so conjugation by $g$ maps $\langle s \rangle$ to itself. But normality of $\langle s \rangle$ in $K_1$ controls conjugation by elements of $K_1$ only. Conjugation by $r \notin K_1$ is an automorphism of $K_1$ that is not inner in $K_1$ (every inner automorphism of the abelian $K_1$ is the identity), and it moves $s$ to $r^2 s$. If $\langle s \rangle$ were characteristic in $K_1$ the argument would go through ([[grp.homs.characteristic-subgroup]]).
+source:
+  path: lessons/groups/zoo/06-dihedral-group-of-order-8.md
+  first: 429
+  last: 437
+refutes: grp.zoo.false-normal-in-normal-is-normal
+references:
+- grp.homs.characteristic-subgroup
+- grp.zoo.d4-normality-not-transitive

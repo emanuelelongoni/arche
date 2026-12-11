@@ -1,0 +1,23 @@
+id: tech.ask-for-the-converse.eg-hall-converse
+kind: example
+cluster: techniques
+status: draft
+body: |-
+  **Hall subgroups and solvability.** *Serves* [[grp.solvable.hall-converse]] and [[grp.solvable.hall-existence]].
+
+  For a set $\pi$ of primes, a Hall $\pi$-subgroup of a finite group $G$ is a subgroup whose order is a product of primes in $\pi$ and whose index is divisible by no prime in $\pi$. A *$p$-complement* is a Hall subgroup for the set of all primes other than $p$: a subgroup of index the largest power of $p$ dividing $|G|$.
+
+  *Theorem (Hall).* A finite solvable group has a Hall $\pi$-subgroup for every set $\pi$ of primes ([[grp.solvable.hall-existence]]). *Converse.* Before it can be tested it has to be stated, and the quantifier matters. The theorem's conclusion is "for every $\pi$", so the converse is: if $G$ has a Hall $\pi$-subgroup for every $\pi$, then $G$ is solvable. Moving only one $\pi$ across the arrow gives a false statement (the second false statement below).
+
+  *Search.* Every group of order less than $60$ is solvable (a smaller non-solvable group would have a non-abelian simple composition factor of order less than $60$, and there is none, [[grp.sylow.no-simple-below-60]]), so the first test case is $A_5$, of order $60 = 2^2 \cdot 3 \cdot 5$. Its subgroups have orders $1, 2, 3, 4, 5, 6, 10, 12, 60$. It has a $5$-complement (a copy of $A_4$, of order $12$) but no $3$-complement (order $20$) and no $2$-complement (order $15$). So $A_5$ is consistent with the converse: it is not solvable, and it lacks some Hall subgroups. In the solvable group $S_4$ both complements exist: $\langle (1\,2\,3) \rangle$, of order $3$, is a $2$-complement, and the eight symmetries of a square with corners $1, 2, 3, 4$ form a $3$-complement.
+
+  *Proof.* Hall proved the converse, in the stronger form that a $p$-complement for every prime $p$ is enough ([[grp.solvable.hall-converse]]). The proof reduces to a minimal counterexample, which must be simple, and then needs Burnside's theorem that groups of order $p^a q^b$ are solvable ([[grp.solvable.burnside-paqb]]); neither step is done in this lesson. The move led to a true converse, and it gave no warning that the converse would be much harder than the theorem.
+source:
+  path: lessons/techniques/ask-for-the-converse.md
+  first: 181
+  last: 191
+references:
+- grp.solvable.burnside-paqb
+- grp.solvable.hall-converse
+- grp.solvable.hall-existence
+- grp.sylow.no-simple-below-60

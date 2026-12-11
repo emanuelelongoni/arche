@@ -1,0 +1,27 @@
+id: grp.nilpotent.stability-group-nilpotent.proof-filter-by-depth.comparison
+kind: comparison
+cluster: nilpotent
+status: draft
+body: '**Comparing the two proofs.** Both use that the chain is normal. Proof A uses it at one point,
+  to make $G_{i+j+1}$ normal in $\Gamma$, so that the three subgroups lemma applies. Proof B uses it throughout:
+  to compute in the quotient groups $G/G_{m+j}$ of the lemma and $G/G_{i+j+k}$ of the claim, and, in the
+  lemma, to conjugate $y \in G_m$ by $x$ and stay in $G_m$. Proof A never looks at an element; it needs
+  the Hall–Witt identity, through the three subgroups lemma, and the group $\Gamma$. Proof B never leaves
+  $G$ and $\mathrm{Aut}(G)$, and it proves more: the subgroups $A_j$ satisfy $[A_j, A_k] \le A_{j+k}$,
+  a filtration of $A$ indexed like the superdiagonals of a unitriangular matrix, of which the lower central
+  series is only the part with $k = 1$. Its lemma is a hand computation of one instance of the three subgroups
+  lemma (that $[G_m, [G, A_j]]$ lies in $G_{m+j}$), so the two proofs share that step; what differs is
+  that Proof B compares $ab$ with $ba$ directly instead of inducting on the action of $\gamma_j(A)$ on
+  subgroups, and this is the idea that gives the stronger filtration. Proof A generalises more readily
+  to other groups of automorphisms that act with $[G_i, A] \le G_{i+1}$ for chains defined by commutators,
+  as in Exercise 10. A third view of the case $n = 2$ is [[grp.nilpotent.stability-group-of-two-steps]],
+  which identifies the group instead of bounding its class.'
+source:
+  path: lessons/groups/nilpotent/08-stability-groups.md
+  first: 250
+  last: 287
+source_proof_group:
+- grp.nilpotent.stability-group-nilpotent.proof-three-subgroups-in-the-holomorph
+- grp.nilpotent.stability-group-nilpotent.proof-filter-by-depth
+references:
+- grp.nilpotent.stability-group-of-two-steps

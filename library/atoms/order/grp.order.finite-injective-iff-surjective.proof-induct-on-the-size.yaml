@@ -1,0 +1,27 @@
+id: grp.order.finite-injective-iff-surjective.proof-induct-on-the-size
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof B: induct on the size, then pass to a right inverse.**
+
+  *Idea.* For injective maps, remove one point and its image and use the induction hypothesis on what remains. For surjective maps, take a right inverse: it is injective, so by the first part it is a bijection, and then so is $f$.
+
+  *Injective implies surjective,* by induction on $n = |X| = |Y|$. For $n = 0$ both sets are empty and the empty map is surjective. Let $n \ge 1$ and let $f$ be injective. Pick $x_0 \in X$ and put $y_0 = f(x_0)$. For $x \ne x_0$ we have $f(x) \ne y_0$ by injectivity, so $f$ restricts to a map $f' \colon X \setminus \lbrace x_0 \rbrace \to Y \setminus \lbrace y_0 \rbrace$, between sets of $n - 1$ elements. It is injective because $f$ is. By the induction hypothesis $f'$ is surjective, so every $y \ne y_0$ is a value of $f$, and $y_0 = f(x_0)$ is one too.
+
+  *Surjective implies injective.* Let $f$ be surjective. By [[grp.order.one-sided-inverses]] it has a right inverse $h \colon Y \to X$, with $f \circ h = \mathrm{id}_Y$; as $Y$ is finite, building $h$ makes finitely many choices. Then $f$ is a left inverse of $h$, so $h$ is injective, by the same theorem. By the first part, applied to $h$ between sets of size $n$, $h$ is surjective, hence bijective. Then $f = f \circ (h \circ h^{-1}) = (f \circ h) \circ h^{-1} = h^{-1}$, which is a bijection, so $f$ is injective. $\blacksquare$
+source:
+  path: lessons/groups/order/01-sets-families-multisets.md
+  first: 331
+  last: 344
+cited_uses:
+- atom: grp.order.one-sided-inverses
+  citation: '[[grp.order.one-sided-inverses]].'
+legacy_target: grp.order.finite-injective-iff-surjective
+references:
+- grp.order.one-sided-inverses
+annotations:
+  uses_note:
+  - '[[grp.order.one-sided-inverses]].'
+  packaging:
+  - The first part by induction on the size of the sets; the second part direct, by reduction to the first.

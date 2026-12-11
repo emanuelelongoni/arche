@@ -1,0 +1,37 @@
+id: grp.extensions.transfer
+kind: statement
+cluster: extensions
+status: draft
+body: |-
+  **Theorem (the transfer).** Let $H$ be a subgroup of finite index $n$ in $G$, and let $t_1, \dots, t_n$ be a left transversal of $H$. For $g \in G$ and each $i$ there is exactly one index $g(i)$ with $g t_i \in t_{g(i)} H$; put
+
+  $$h_i = t_{g(i)}^{-1}\, g\, t_i \in H, \qquad \text{so that} \qquad g\, t_i = t_{g(i)}\, h_i .$$
+
+  1. For each $g$, the rule $i \mapsto g(i)$ is a permutation of $\lbrace 1, \dots, n \rbrace$, and $(gg')(i) = g(g'(i))$ for all $g, g' \in G$.
+  2. The coset
+  $$V(g) = h_1 h_2 \cdots h_n\, H' \in H/H'$$
+  depends only on $g$: not on the choice of transversal, nor on the order in which its members are numbered.
+  3. The map $V \colon G \to H/H'$ is a homomorphism. It is called the *transfer* from $G$ to $H/H'$.
+
+  The hypothesis that the index is finite is what makes the product finite. The passage to $H/H'$ cannot be dropped: [[grp.extensions.false-transfer-without-abelianising]].
+source:
+  path: lessons/groups/extensions/06-transfer.md
+  first: 126
+  last: 138
+references:
+- grp.extensions.false-transfer-without-abelianising
+relations:
+- relation: uses
+  target: grp.actions.coset-action
+  reason: The index g(i) in g t_i = t_g(i) h_i is the action of g on the left cosets of H, and both the
+    independence of the transversal and the homomorphism property reindex a product along that permutation.
+- relation: same-idea-as
+  target: grp.extensions.factor-set
+  reason: Both choose one representative from each coset and record, by an element of a subgroup, how
+    far the representatives are from being closed under multiplication; both then show that changing the
+    representatives changes the record in a controlled way (by a coboundary there, by conjugation by a
+    diagonal matrix here).
+- relation: illuminates
+  target: grp.permutations.sign
+  reason: For n odd the sign of S_n is the transfer from S_n to the stabiliser of a point, followed by
+    the sign of S_(n-1) (Exercise 16); for n = 3 this is Case 2 of the pair.

@@ -1,0 +1,35 @@
+id: grp.extensions.complements-and-h1
+kind: statement
+cluster: extensions
+status: draft
+body: |-
+  **Theorem (complements and $H^1$).** Let $E = (G, \iota, \pi)$ be an extension of an abelian group $A$ by $Q$, made a $Q$-module by the action of $E$. Suppose $E$ splits, and fix a homomorphic section $\sigma$ ([[grp.extensions.split-extension]]), whose image $K_0 = \sigma(Q)$ is a complement of $\iota(A)$.
+
+  1. For a function $c : Q \to A$, put $\sigma_c(x) = \iota(c(x))\, \sigma(x)$. Every section of $E$ is $\sigma_c$ for exactly one $c$, and $\sigma_c$ is a homomorphism if and only if $c$ is a derivation.
+  2. For each derivation $d$, the set $K_d = \lbrace \iota(d(x))\, \sigma(x) : x \in Q \rbrace$ is a complement of $\iota(A)$, and every complement of $\iota(A)$ is $K_d$ for exactly one $d \in Z^1(Q, A)$. So $d \mapsto K_d$ is a bijection from $Z^1(Q, A)$ onto the set of complements of $\iota(A)$.
+  3. For $a \in A$ and $d \in Z^1(Q, A)$: $\ \iota(a)\, K_d\, \iota(a)^{-1} = K_{d + d_a}$.
+  4. For derivations $d, d'$ the following are equivalent: (a) $K_{d'} = g K_d g^{-1}$ for some $g \in G$; (b) $K_{d'} = \iota(a) K_d \iota(a)^{-1}$ for some $a \in A$; (c) $d' - d \in B^1(Q, A)$.
+  5. So $K_d \mapsto [d]$ is a well-defined bijection from the set of conjugacy classes of complements of $\iota(A)$ (under conjugation by $G$) onto $H^1(Q, A)$. The class of $K_d$ is $\lbrace K_{d + b} : b \in B^1(Q, A) \rbrace$, with $|B^1(Q, A)|$ members, and there are $|Z^1(Q, A)|$ complements in all.
+
+  In $A \rtimes Q$ with $\sigma(x) = (0, x)$, the complement $K_d = \lbrace (d(x), x) : x \in Q \rbrace$ is the graph of $d$. The number of complements is $|Z^1|$, not $|H^1|$ ([[grp.extensions.false-h1-counts-complements]]).
+source:
+  path: lessons/groups/extensions/05-derivations-and-schur-zassenhaus.md
+  first: 176
+  last: 186
+references:
+- grp.extensions.false-h1-counts-complements
+- grp.extensions.split-extension
+relations:
+- relation: uses
+  target: grp.extensions.split-iff-complement
+  reason: The complements of A in A ⋊ Q are counted there through the homomorphic sections, which split-iff-complement
+    puts in bijection with them.
+- relation: same-idea-as
+  target: grp.extensions.factor-set
+  reason: Both measure a section by how far it is from a homomorphism; there a homomorphic section is
+    changed by a function c with dc = 0 (a derivation), here a section is changed by any c, which adds
+    dc to the factor set.
+- relation: uses
+  target: grp.extensions.split-iff-complement
+  reason: Complements correspond to homomorphic sections by s ↦ s(Q), and the theorem finds the homomorphic
+    sections among the sections x ↦ ι(c(x)) σ(x).

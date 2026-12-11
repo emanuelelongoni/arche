@@ -1,0 +1,60 @@
+id: x.grp.pgroups.normalisers-grow.17.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  (a) Let $P$ be a Sylow $p$-subgroup ([[grp.sylow.existence]]) and suppose $N_G(P) \ne G$. Then $N_G(P)$ lies in a maximal subgroup $M$ (a subgroup $M \ne G$ of largest order containing $N_G(P)$), which is normal by hypothesis. $P$ lies in $M$, and it is a Sylow $p$-subgroup of $M$, since its order is the largest power of $p$ dividing $|G|$ and hence $|M|$. By the Frattini argument ([[grp.sylow.frattini-argument]]), $G = M N_G(P)$. But $N_G(P) \subseteq M$, so $G = M$, a contradiction. So $N_G(P) = G$.
+
+  (b) By (a) and [[grp.nilpotent.direct-product-of-sylows]], $G$ is the internal direct product of its Sylow subgroups $P_1, \dots, P_r$, for distinct primes $p_1, \dots, p_r$: every element is uniquely $x_1 x_2 \cdots x_r$ with $x_i \in P_i$, and elements of different $P_i$ commute.
+
+  *$H$ splits along the primes.* Let $h = x_1 \cdots x_r \in H$. The orders $|x_i|$ are powers of distinct primes, so they are pairwise coprime. Fix $i$. By the Chinese remainder theorem choose an integer $u$ with $u \equiv 1$ modulo $|x_i|$ and $u \equiv 0$ modulo $|x_j|$ for each $j \ne i$. As the $x_j$ commute, $h^u = x_1^u \cdots x_r^u = x_i$. So $x_i \in H \cap P_i$. Writing $H_i = H \cap P_i$, this shows $H = H_1 H_2 \cdots H_r$.
+
+  *A normalising element.* Since $H \ne G$, some $H_i \ne P_i$. The group $P_i$ is a finite $p_i$-group, so by [[grp.pgroups.normalisers-grow]] there is $y \in P_i$ with $y H_i y^{-1} = H_i$ and $y \notin H_i$. For $j \ne i$, $y$ commutes with every element of $P_j$, so $y H_j y^{-1} = H_j$. Hence
+
+  $$y H y^{-1} = (y H_1 y^{-1}) \cdots (y H_r y^{-1}) = H_1 \cdots H_r = H .$$
+
+  So $y \in N_G(H)$. And $y \notin H$, because $y \in P_i$ and $H \cap P_i = H_i$ does not contain $y$. So $H < N_G(H)$.
+
+  (c) $C_6$: it is abelian, so its maximal subgroups (of orders $2$ and $3$) are normal; its order is not a prime power. $\blacksquare$
+
+  The converse of (b) holds in every finite group: if normalisers grow and $M$ is maximal, then $M < N_G(M)$ forces $N_G(M) = G$, as in Proof A of [[grp.pgroups.maximal-subgroups]]. So for finite groups "every maximal subgroup is normal" and "normalisers grow" are equivalent.
+source:
+  path: lessons/groups/pgroups/05-normalisers-grow.md
+  first: 874
+  last: 905
+solves: x.grp.pgroups.normalisers-grow.17
+techniques:
+- atom: tech.argue-one-prime-at-a-time
+  citation: '[[tech.choose-an-extremal-object]] (a maximal subgroup above $N_G(P)$) and [[tech.frattini-argument]]
+    for (a); [[tech.argue-one-prime-at-a-time]] and [[tech.climb-by-normalisers]] for (b).'
+- atom: tech.choose-an-extremal-object
+  citation: '[[tech.choose-an-extremal-object]] (a maximal subgroup above $N_G(P)$) and [[tech.frattini-argument]]
+    for (a); [[tech.argue-one-prime-at-a-time]] and [[tech.climb-by-normalisers]] for (b).'
+- atom: tech.climb-by-normalisers
+  citation: '[[tech.choose-an-extremal-object]] (a maximal subgroup above $N_G(P)$) and [[tech.frattini-argument]]
+    for (a); [[tech.argue-one-prime-at-a-time]] and [[tech.climb-by-normalisers]] for (b).'
+- atom: tech.frattini-argument
+  citation: '[[tech.choose-an-extremal-object]] (a maximal subgroup above $N_G(P)$) and [[tech.frattini-argument]]
+    for (a); [[tech.argue-one-prime-at-a-time]] and [[tech.climb-by-normalisers]] for (b).'
+references:
+- grp.nilpotent.direct-product-of-sylows
+- grp.nilpotent.false-normaliser-condition-implies-nilpotent
+- grp.nilpotent.finite-characterisation
+- grp.nilpotent.maximal-subgroups-normal
+- grp.nilpotent.normaliser-condition
+- grp.pgroups.maximal-subgroups
+- grp.pgroups.normalisers-grow
+- grp.sylow.existence
+- grp.sylow.frattini-argument
+- tech.argue-one-prime-at-a-time
+- tech.choose-an-extremal-object
+- tech.climb-by-normalisers
+- tech.frattini-argument
+annotations:
+  technique_note:
+  - '[[tech.choose-an-extremal-object]] (a maximal subgroup above $N_G(P)$) and [[tech.frattini-argument]]
+    for (a); [[tech.argue-one-prime-at-a-time]] and [[tech.climb-by-normalisers]] for (b).'
+  related_uses:
+  - These are two of the equivalent descriptions of a finite nilpotent group, [[grp.nilpotent.finite-characterisation]],
+    with [[grp.nilpotent.maximal-subgroups-normal]] and [[grp.nilpotent.normaliser-condition]]. For infinite
+    groups the two properties do not imply nilpotency ([[grp.nilpotent.false-normaliser-condition-implies-nilpotent]]).

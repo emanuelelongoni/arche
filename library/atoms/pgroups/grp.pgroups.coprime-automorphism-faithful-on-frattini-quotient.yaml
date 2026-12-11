@@ -1,0 +1,22 @@
+id: grp.pgroups.coprime-automorphism-faithful-on-frattini-quotient
+kind: statement
+cluster: pgroups
+status: draft
+body: |-
+  **Theorem (automorphisms of order prime to $p$ are seen on the Frattini quotient).** Let $G$ be a finite $p$-group and let $\alpha$ be an automorphism of $G$ whose order is prime to $p$. If $\alpha(x) \in x\Phi(G)$ for every $x \in G$, then $\alpha$ is the identity.
+
+  Equivalently: if $A$ is a subgroup of $\operatorname{Aut}(G)$ of order prime to $p$, then $\rho$ is injective on $A$, so $A$ is isomorphic to a subgroup of $GL_d(\mathbb{F}_p)$.
+
+  The condition on the order cannot be dropped ([[grp.pgroups.false-trivial-on-frattini-quotient-is-trivial]]), and the quotient $G/\Phi(G)$ cannot be replaced by the subgroup $\Phi(G)$ ([[grp.pgroups.false-coprime-automorphism-trivial-on-frattini-subgroup]]).
+source:
+  path: lessons/groups/pgroups/14-automorphisms.md
+  first: 185
+  last: 191
+references:
+- grp.pgroups.false-coprime-automorphism-trivial-on-frattini-subgroup
+- grp.pgroups.false-trivial-on-frattini-quotient-is-trivial
+relations:
+- relation: specialises
+  target: grp.nilpotent.stability-group-coprime
+  reason: The kernel K is a p-group acting on G, so it stabilises a chain of G, and an automorphism of
+    order prime to p that stabilises a chain is the identity.

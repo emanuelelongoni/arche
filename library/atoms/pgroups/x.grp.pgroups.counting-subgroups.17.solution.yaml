@@ -1,0 +1,36 @@
+id: x.grp.pgroups.counting-subgroups.17.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  Let $K$ be the unique subgroup of order $p^k$.
+
+  *Step 1: every subgroup of order at most $p^k$ lies in $K$.* Let $L$ have order $p^i$ with $i \le k$. By [[grp.pgroups.counting-subgroups-containing]] the number of subgroups of order $p^k$ containing $L$ is $1$ modulo $p$, so at least one exists, and it can only be $K$.
+
+  *Step 2: $K$ is cyclic.* Since $k < n$, there is $x \in G$ with $x \notin K$. If $\langle x \rangle$ had order at most $p^k$, it would lie in $K$ by Step 1; so $|\langle x \rangle| > p^k$. The cyclic group $\langle x \rangle$ has a subgroup of order $p^k$ ([[grp.zoo.cn-subgroup-lattice]]), which is a subgroup of $G$ of order $p^k$, hence equal to $K$. So $K \le \langle x \rangle$, and $K$ is cyclic.
+
+  *Step 3: one subgroup of order $p$ and one of order $p^2$.* Every subgroup of $G$ of order $p$, and, since $k \ge 2$, every subgroup of order $p^2$, lies in $K$ by Step 1. The cyclic group $K$ has exactly one subgroup of each of these orders. So $G$ has exactly one subgroup of order $p$ and exactly one of order $p^2$.
+
+  *Step 4.* By [[grp.pgroups.unique-subgroup-of-order-p]], $G$ is cyclic, or $p = 2$ and $G$ is generalised quaternion of order $2^m$ with $m \ge 3$. In the second case let $C$ be its cyclic subgroup of order $2^{m-1} \ge 4$ and $y \notin C$ an element of order $4$ ([[grp.pgroups.generalised-quaternion-properties]]). Then $\langle y \rangle$ and the subgroup of order $4$ of $C$ are two different subgroups of order $4$, since $y$ lies in the first and not the second. That contradicts Step 3. So $G$ is cyclic. $\blacksquare$
+
+  *Why $k > 1$.* $Q_8$ has exactly one subgroup of order $2$ and is not cyclic ([[grp.pgroups.false-unique-subgroup-of-order-p-cyclic]]). The proof uses $k \ge 2$ in Step 3, to get a unique subgroup of order $4$, which is what rules out the quaternion groups. And $k < n$ is needed for Step 2: every group has exactly one subgroup of order $p^n$.
+source:
+  path: lessons/groups/pgroups/08-counting-subgroups.md
+  first: 759
+  last: 782
+solves: x.grp.pgroups.counting-subgroups.17
+techniques: []
+references:
+- grp.pgroups.counting-subgroups-containing
+- grp.pgroups.cyclic-iff-one-maximal
+- grp.pgroups.false-unique-subgroup-of-order-p-cyclic
+- grp.pgroups.generalised-quaternion-properties
+- grp.pgroups.unique-subgroup-of-order-p
+- grp.zoo.cn-subgroup-lattice
+annotations:
+  technique_note:
+  - None from the registry. The solution uses the congruence for subgroups containing a given subgroup
+    only to know that one exists, and then two characterisations from other lessons.
+  related_uses:
+  - For $k = n - 1$ the statement is Exercise 10(b), and [[grp.pgroups.cyclic-iff-one-maximal]]; for $k
+    = 1$ the answer is [[grp.pgroups.unique-subgroup-of-order-p]].

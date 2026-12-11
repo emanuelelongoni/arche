@@ -1,0 +1,33 @@
+id: grp.series.normal-endomorphism
+kind: definition
+cluster: series
+status: draft
+body: |-
+  **Definition (normal endomorphism; nilpotent endomorphism).** Let $G$ be a group. An endomorphism $f$ of $G$ is *normal* if
+
+  $$f(g x g^{-1}) = g\, f(x)\, g^{-1} \qquad \text{for all } g, x \in G .$$
+
+  Two more forms of the same condition:
+
+  - (a) $f \circ c_g = c_g \circ f$ for every $g \in G$, where $c_g : x \mapsto g x g^{-1}$ is the inner automorphism given by $g$ ([[grp.homs.inner-automorphisms]]). That is, $f$ commutes with every inner automorphism.
+  - (b) Make $G$ a group with operators by letting each $g \in G$ act as $c_g$ (part 2 of [[grp.series.special-cases-of-operators]]). Then $f$ is normal exactly when it is an operator homomorphism from $G$ to $G$ ([[grp.series.operator-group]]).
+
+  Each form is the displayed equation written in other words.
+
+  An endomorphism $f$ of $G$ is *nilpotent* if $f^m = 0$ for some $m \ge 1$, that is, $f^m(x) = e$ for every $x \in G$.
+
+  Four remarks.
+
+  1. The identity $\mathrm{id}$ and the endomorphism $0$ are normal. In an abelian group every endomorphism is normal, because both sides of the condition are $f(x)$.
+  2. The condition was first met in [[grp.series.direct-factors-and-idempotents]], for endomorphisms with $f \circ f = f$: there the normal ones are exactly the projections of $G$ onto a direct factor along a direct complement.
+  3. "Normal" is a condition on the map, and it is stronger than "the image is a normal subgroup" (Exercise 3 (a)).
+  4. If $G \ne 1$, a nilpotent endomorphism is not injective: if $f$ is injective then so is $f^m$, and $0$ is not injective on a group with more than one element. In particular no endomorphism of a group $G \ne 1$ is both nilpotent and an automorphism. On the trivial group the one endomorphism is both.
+source:
+  path: lessons/groups/series/12-fitting-lemma.md
+  first: 136
+  last: 156
+references:
+- grp.homs.inner-automorphisms
+- grp.series.direct-factors-and-idempotents
+- grp.series.operator-group
+- grp.series.special-cases-of-operators

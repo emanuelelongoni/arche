@@ -1,0 +1,38 @@
+id: x.grp.actions.orbit-counting.07.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** (a) $3$; the stabiliser $\lbrace e, (2\,4) \rbrace$ has orbits with elements $1$; $3$; $2, 4$. (b) $2$; the stabiliser $\langle (1\,2\,3) \rangle$ has orbits with elements $4$; $1, 2, 3$. (c) $2$; the stabiliser, the maps $x \mapsto ax$, has orbits with elements $0$; $1, 2, 3, 4$. In each case the two numbers agree, as part 2 of [[grp.actions.orbits-on-pairs]] says.
+
+  (a) Of the eight symmetries, $e$ fixes $4$ corners, the reflections $(2\,4)$ and $(1\,3)$ in the diagonals fix $2$ each, and the other five fix none. So $\sum f(g)^2 = 16 + 4 + 4 = 24$, and the average is $24 / 8 = 3$. The stabiliser of $1$ has order $8 / 4 = 2$ ([[grp.actions.orbit-stabiliser-finite-count]]), so it is $\lbrace e, (2\,4) \rbrace$.
+
+  (b) $e$ fixes $4$ points, each of the eight $3$-cycles fixes $1$, and the three products of two transpositions fix none. So $\sum f(g)^2 = 16 + 8 = 24$, and the average is $24 / 12 = 2$. The stabiliser of $4$ has order $3$ and consists of $e$, $(1\,2\,3)$ and $(1\,3\,2)$.
+
+  (c) These maps form a group under composition: the composite of $x \mapsto ax + b$ and then $x \mapsto cx + d$ is $x \mapsto (ca)x + (cb + d)$, with $ca \ne 0$; the inverse of $x \mapsto ax + b$ is $x \mapsto a^{-1}x - a^{-1}b$. It acts transitively, since $x \mapsto x + b$ sends $0$ to $b$. The map with $a = 1$ and $b = 0$ is the identity and fixes $5$ points. The four maps with $a = 1$ and $b \ne 0$ fix none. If $a \ne 1$, then $ax + b = x$ has the single solution $x = b(1 - a)^{-1}$, so each of these $4 \cdot 5 - 5 = 15$ maps fixes exactly one point. So $\sum f(g) = 5 + 15 = 20$, confirming one orbit, and $\sum f(g)^2 = 25 + 15 = 40$, with average $40 / 20 = 2$. The stabiliser of $0$ consists of the maps with $b = 0$, and $x \mapsto ax$ carries $1$ to every non-zero element.
+
+  In (b) and (c) the average is $2$, so by part 3 of [[grp.actions.orbits-on-pairs]] the group is transitive on ordered pairs of distinct points; in (a) it is not: the corners $1, 2$ are neighbours and $1, 3$ are not.
+source:
+  path: lessons/groups/actions/10-orbit-counting.md
+  first: 598
+  last: 623
+solves: x.grp.actions.orbit-counting.07
+techniques:
+- atom: tech.count-orbits-by-averaging
+  citation: '[[tech.count-orbits-by-averaging]], [[tech.restrict-the-action-to-a-subgroup]].'
+- atom: tech.restrict-the-action-to-a-subgroup
+  citation: '[[tech.count-orbits-by-averaging]], [[tech.restrict-the-action-to-a-subgroup]].'
+references:
+- grp.actions.eg-symmetric-group-moments
+- grp.actions.orbit-stabiliser-finite-count
+- grp.actions.orbits-on-pairs
+- grp.zoo.f20
+- tech.count-orbits-by-averaging
+- tech.restrict-the-action-to-a-subgroup
+annotations:
+  technique_note:
+  - '[[tech.count-orbits-by-averaging]], [[tech.restrict-the-action-to-a-subgroup]].'
+  related_uses:
+  - 'The group of (c) is [[grp.zoo.f20]]. A transitive action in which the average of $|\mathrm{Fix}(g)|^2$
+    is $2$ is transitive on ordered pairs of distinct points: $S_n$ is one ([[grp.actions.eg-symmetric-group-moments]]),
+    and a general linear group acting on lines is another (Exercise 13).'

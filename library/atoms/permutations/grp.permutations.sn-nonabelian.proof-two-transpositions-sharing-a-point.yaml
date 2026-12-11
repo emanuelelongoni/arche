@@ -1,0 +1,30 @@
+id: grp.permutations.sn-nonabelian.proof-two-transpositions-sharing-a-point
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  **Proof that $\operatorname{Sym}(X)$ is abelian exactly when $|X| \le 2$.**
+
+  *Idea.* Two transpositions sharing one point do not commute; with at most two points there is no room for them.
+
+  Suppose $X$ has three distinct points $x, y, z$. Compute both products at $x$, right to left. For $(x\,y)(x\,z)$: first $(x\,z)$ sends $x$ to $z$, then $(x\,y)$ fixes $z$; so $x \mapsto z$. For $(x\,z)(x\,y)$: first $(x\,y)$ sends $x$ to $y$, then $(x\,z)$ fixes $y$; so $x \mapsto y$. As $y \ne z$, the two products differ, and $\operatorname{Sym}(X)$ is not abelian. In $S_3$ the two products are $(1\,2)(1\,3) = (1\,3\,2)$ and $(1\,3)(1\,2) = (1\,2\,3)$.
+
+  Suppose $X$ has at most two points. Then $\operatorname{Sym}(X)$ has at most $2! = 2$ elements (by [[grp.permutations.sym-depends-only-on-cardinality]] when $X$ is non-empty, and it has one element when $X$ is empty). A group with at most two elements is $\lbrace e \rbrace$ or $\lbrace e, t \rbrace$, and any two of its elements commute, since $e$ commutes with everything and $t$ with itself. $\blacksquare$
+source:
+  path: lessons/groups/permutations/01-cycles.md
+  first: 347
+  last: 358
+cited_uses:
+- atom: grp.permutations.cycle
+  citation: '[[grp.permutations.cycle]], [[grp.permutations.sym-depends-only-on-cardinality]].'
+- atom: grp.permutations.sym-depends-only-on-cardinality
+  citation: '[[grp.permutations.cycle]], [[grp.permutations.sym-depends-only-on-cardinality]].'
+legacy_target: grp.permutations.sn-nonabelian
+references:
+- grp.permutations.cycle
+- grp.permutations.sym-depends-only-on-cardinality
+annotations:
+  uses_note:
+  - '[[grp.permutations.cycle]], [[grp.permutations.sym-depends-only-on-cardinality]].'
+  packaging:
+  - Direct, in two cases; the first by a witness.

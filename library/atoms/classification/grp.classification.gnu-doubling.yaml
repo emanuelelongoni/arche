@@ -1,0 +1,20 @@
+id: grp.classification.gnu-doubling
+kind: statement
+cluster: classification
+status: draft
+body: |-
+  **Theorem (the count does not drop when the order is multiplied).** Let $G$ and $H$ be finite groups and $m \ge 1$. If $G \times C_m \cong H \times C_m$, then $G \cong H$. Consequently $G \mapsto G \times C_m$ is an injective map from the isomorphism classes of groups of order $n$ to those of order $nm$, and
+
+  $$\operatorname{gnu}(n) \le \operatorname{gnu}(nm) \qquad \text{for all } n, m \ge 1 .$$
+
+  In particular $\operatorname{gnu}(n) \le \operatorname{gnu}(2n)$. The hypothesis that $G$ and $H$ are finite is used in both proofs below.
+source:
+  path: lessons/groups/classification/10-orders-16-to-31-and-counting.md
+  first: 226
+  last: 232
+references: []
+relations:
+- relation: uses
+  target: grp.products.cancellation
+  reason: Injectivity of G -> G x C_m on isomorphism classes is cancellation of the factor C_m; Proof
+    B proves the cancellation it needs by counting homomorphisms.

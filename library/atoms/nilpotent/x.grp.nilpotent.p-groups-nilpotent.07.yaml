@@ -1,0 +1,23 @@
+id: x.grp.nilpotent.p-groups-nilpotent.07
+kind: problem
+cluster: nilpotent
+status: draft
+body: |-
+  Put the lines below in order to prove that a group of order $p^n$ with $n \ge 1$ has class at most $n$. Two lines do not belong; name them.
+
+  - **A.** Let $n \ge 1$, let $G$ have order $p^n$, and assume the statement for every group of order $p^m$ with $1 \le m < n$.
+  - **B.** The centre $Z(G)$ is non-trivial, since $G$ is a non-trivial finite $p$-group; write $\lvert Z(G) \rvert = p^k$, so that $1 \le k \le n$.
+  - **C.** If $k = n$, then $G = Z(G)$ is abelian, of class at most $1$, which is at most $n$.
+  - **D.** Otherwise $k < n$, and the quotient $G/Z(G)$ has order $p^{n-k}$ with $1 \le n - k < n$, so by the assumption its class is at most $n - k$.
+  - **E.** Since $Z(G)$ is central in $G$, the class of $G$ is at most one more than that of $G/Z(G)$, so at most $n - k + 1$, which is at most $n$ because $k \ge 1$.
+  - **F.** The subgroup $Z(G)$ has order $p^k < p^n$, so by the assumption $Z(G)$ has class at most $k$.
+  - **G.** Since $G$ is nilpotent, every subgroup of index $p$ in $G$ is normal.
+source:
+  path: lessons/groups/nilpotent/03-p-groups-nilpotent.md
+  first: 665
+  last: 688
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

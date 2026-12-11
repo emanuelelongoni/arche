@@ -1,0 +1,51 @@
+id: grp.actions.orbit-stabiliser.proof-coset-bijection
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof A of the orbit–stabiliser theorem: a bijection from cosets to points.**
+
+  *Idea.* Two elements of $G$ send $x$ to the same point exactly when they lie in the same left coset of $G_x$. So "which coset" and "which point" carry the same information.
+
+  Write $H = G_x$, a subgroup by [[grp.actions.stabiliser-is-subgroup]]. For $g, h \in G$, the lemma [[grp.actions.transporter-is-coset]] gives $g \cdot x = h \cdot x$ if and only if $g \in hH$, and $g \in hH$ if and only if $gH = hH$, because two left cosets are equal as soon as they share an element ([[grp.cosets.coset-equality]]) and, conversely, if $gH = hH$ then $g = ge \in gH = hH$. So
+
+  $$gH = hH \iff g \cdot x = h \cdot x . \qquad (\ast)$$
+
+  Define $\varphi$ from the set of left cosets of $H$ to $G \cdot x$ by $\varphi(gH) = g \cdot x$.
+
+  *$\varphi$ is well defined.* A coset can be written as $gH$ in many ways. If $gH = hH$ then $g \cdot x = h \cdot x$ by the forward direction of $(\ast)$, so the value does not depend on the element chosen to name the coset.
+
+  *$\varphi$ is injective.* If $\varphi(gH) = \varphi(hH)$, that is $g \cdot x = h \cdot x$, then $gH = hH$ by the backward direction of $(\ast)$.
+
+  *$\varphi$ is surjective.* Every point of the orbit is $g \cdot x$ for some $g \in G$, by the definition of the orbit, and $g \cdot x = \varphi(gH)$.
+
+  So the map is bijective.
+source:
+  path: lessons/groups/actions/02-orbit-stabiliser.md
+  first: 178
+  last: 199
+proves: grp.actions.orbit-stabiliser-bijection
+requires:
+- atom: grp.actions.transporter-is-coset
+  capability: apply
+  reason: Identifies equality of destinations.
+- atom: grp.cosets.coset-equality
+  capability: use equality criterion
+  reason: Identifies equality of left cosets.
+- atom: grp.actions.stabiliser-is-subgroup
+  capability: apply
+  reason: Makes Gₓ a subgroup so the coset criterion applies.
+scope_review: reconciled
+references:
+- grp.actions.stabiliser-is-subgroup
+- grp.actions.transporter-is-coset
+- grp.cosets.coset-equality
+steps:
+- id: transporter
+  output: The fibre above h·x is hGₓ.
+  technique: tech.fibres-are-cosets
+- id: bijection
+  output: gGₓ ↦ g·x is a bijection from left cosets to the orbit.
+  after:
+  - transporter
+  technique: tech.identify-image-with-coset-space

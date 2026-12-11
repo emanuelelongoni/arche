@@ -1,0 +1,22 @@
+id: grp.cosets.centre-from-generators
+kind: statement
+cluster: cosets
+status: draft
+body: |-
+  **Proposition (testing the centre on generators).** Let $S$ be a subset of $G$.
+
+  1. $Z(G) \subseteq C_G(S)$, whatever $S$ is.
+  2. If $S$ generates $G$, then $Z(G) = C_G(S)$: an element is central as soon as it commutes with each element of $S$.
+
+  So the centre of a group given by generators is found by testing each element against the generators only. Part 1 gives an upper bound from any set of elements; equality in part 2 needs $\langle S \rangle = G$ ([[grp.cosets.false-commuting-with-a-non-generating-set]]).
+source:
+  path: lessons/groups/cosets/12-centre-and-centralisers.md
+  first: 173
+  last: 180
+references:
+- grp.cosets.false-commuting-with-a-non-generating-set
+relations:
+- relation: same-idea-as
+  target: grp.cosets.normality-on-generators
+  reason: 'Both test a property on a generating set after showing that the elements with the property
+    form a subgroup: commuting with z here, normalising H there.'

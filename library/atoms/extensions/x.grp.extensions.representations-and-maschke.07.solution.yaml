@@ -1,0 +1,46 @@
+id: x.grp.extensions.representations-and-maschke.07.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** (a) $\mathbb{C}^3 = L \oplus S$ with $L$ spanned by $(1, 1, 1)$ and $S$ the plane of coordinate sum $0$, with basis $(1, -1, 0)$, $(0, 1, -1)$; the dimensions are $1$ and $2$. (b) Four lines, spanned by
+
+  $$v_0 = (1, 1, 1, 1), \quad v_1 = (1, -i, -1, i), \quad v_2 = (1, -1, 1, -1), \quad v_3 = (1, i, -1, -i),$$
+
+  on which $c$ acts as multiplication by $1$, $i$, $-1$, $-i$.
+
+  (a) $L$ and $S$ are invariant and $\mathbb{C}^3 = L \oplus S$, as in the pair: $v = m(1, 1, 1) + (v - m(1, 1, 1))$ with $m$ the mean of the entries, and $L \cap S = 0$ since $3 \ne 0$. $L$ is a line, so it is irreducible. $S$ is irreducible by [[grp.extensions.eg-standard-representation-of-s3]]: an invariant line in $S$ would be spanned by an eigenvector of $(1\,2)$, a multiple of $(1, 1, -2)$ or of $(1, -1, 0)$, and $(2\,3)$ sends these to $(1, -2, 1)$ and $(1, 0, -1)$, which are not multiples of them.
+
+  (b) Since $C_4$ is abelian, every irreducible summand is a line ([[grp.extensions.irreducibles-of-abelian-groups]]), spanned by an eigenvector of $\rho(c)$, and $\rho(c)^4 = \mathrm{id}$ forces the eigenvalue to be a fourth root of unity $i^k$. Try $v_k = \sum_{j=0}^{3} i^{-jk}\, e_{c^j}$. Then
+
+  $$\rho(c)v_k = \sum_{j=0}^{3} i^{-jk}\, e_{c^{j+1}} = \sum_{j=0}^{3} i^{-(j-1)k}\, e_{c^{j}} = i^k v_k ,$$
+
+  where the middle step replaces $j$ by $j - 1$ and reads the exponents modulo $4$. Writing out $i^{-jk}$ gives the four vectors of the answer. They are eigenvectors of $\rho(c)$ for four different eigenvalues, so they are linearly independent, and $\mathbb{C}[C_4] = \mathbb{C}v_0 \oplus \mathbb{C}v_1 \oplus \mathbb{C}v_2 \oplus \mathbb{C}v_3$.
+
+  The decomposition in (b) is the only one: an invariant line is spanned by an eigenvector of $\rho(c)$, and each eigenspace is one of the four lines. In (a) the summands are determined as well. $L$ is the only invariant line: on an invariant line each transposition acts as $1$ or $-1$, and all three act alike because they are conjugate and scalars commute; if they act as $1$ the line consists of fixed vectors, since the transpositions generate $S_3$, and it is $L$; if they act as $-1$, a spanning vector is $(a, -a, 0)$ by $(1\,2)$, and then $(2\,3)$ gives $(a, 0, -a) = (-a, a, 0)$, so $a = 0$. And $S$ is the only invariant complement of $L$ ([[grp.extensions.false-invariant-complement-is-unique]]).
+source:
+  path: lessons/groups/extensions/10-representations-and-maschke.md
+  first: 631
+  last: 661
+solves: x.grp.extensions.representations-and-maschke.07
+techniques:
+- atom: tech.pass-to-the-character-group
+  citation: 'None from the registry for (a), which tests eigenvectors. For (b), [[tech.pass-to-the-character-group]]:
+    there is one line for each of the four characters $c \mapsto i^k$ of $C_4$, and $v_k$ is built from
+    the values of the $k$-th character.'
+references:
+- grp.abelian.orthogonality-relations
+- grp.extensions.eg-regular-representation-of-c3-over-three-fields
+- grp.extensions.eg-standard-representation-of-s3
+- grp.extensions.false-invariant-complement-is-unique
+- grp.extensions.irreducibles-of-abelian-groups
+- tech.pass-to-the-character-group
+annotations:
+  technique_note:
+  - 'None from the registry for (a), which tests eigenvectors. For (b), [[tech.pass-to-the-character-group]]:
+    there is one line for each of the four characters $c \mapsto i^k$ of $C_4$, and $v_k$ is built from
+    the values of the $k$-th character.'
+  related_uses:
+  - '[[grp.extensions.eg-regular-representation-of-c3-over-three-fields]] for $C_3$. For any finite abelian
+    group $A$ the vectors $\sum_{a} \chi(a)^{-1} e_a$, one for each character $\chi$, split $\mathbb{C}[A]$
+    into $|A|$ lines; that they are linearly independent is the orthogonality of characters ([[grp.abelian.orthogonality-relations]]).'

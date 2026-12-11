@@ -1,0 +1,14 @@
+id: grp.order.topology-and-sigma-algebra
+kind: definition
+cluster: order
+status: draft
+body: |-
+  **Definition (topology, $\sigma$-algebra).** A *topology* on $X$ is a family $\mathcal{T}$ of subsets of $X$ such that $\varnothing \in \mathcal{T}$ and $X \in \mathcal{T}$, the union of every subfamily of $\mathcal{T}$ lies in $\mathcal{T}$, and the intersection of any two members of $\mathcal{T}$ lies in $\mathcal{T}$. Its members are the *open* sets. A *$\sigma$-algebra* on $X$ is a family $\Sigma$ of subsets of $X$ such that $X \in \Sigma$, $X \setminus A \in \Sigma$ whenever $A \in \Sigma$, and $\bigcup_{n \ge 1} A_n \in \Sigma$ for every sequence $A_1, A_2, \dots$ of members of $\Sigma$. A $\sigma$-algebra contains $\varnothing = X \setminus X$, and is closed under countable intersections, since $\bigcap_n A_n = X \setminus \bigcup_n (X \setminus A_n)$.
+
+  Both are families of subsets closed under operations, like the subgroups of a group; the difference is that their operations take infinitely many arguments ([[grp.order.eg-topologies-and-sigma-algebras]]).
+source:
+  path: lessons/groups/order/10-closure-operator.md
+  first: 271
+  last: 275
+references:
+- grp.order.eg-topologies-and-sigma-algebras

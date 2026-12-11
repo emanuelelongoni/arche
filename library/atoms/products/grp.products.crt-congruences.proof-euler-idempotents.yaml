@@ -1,0 +1,31 @@
+id: grp.products.crt-congruences.proof-euler-idempotents
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof B of Theorem 2: Euler's theorem builds the solution.**
+
+  *Idea.* For each $i$, a power of $M / m_i$ is $1$ modulo $m_i$ and $0$ modulo every other $m_j$. A combination of these powers with coefficients $a_i$ solves the system.
+
+  *Existence.* For each $i$ let $z_i = M / m_i$, the product of the $m_j$ with $j \ne i$. Each such $m_j$ is coprime to $m_i$, so $z_i$ is coprime to $m_i$ by (E1). By Euler's theorem ([[grp.cosets.fermat-euler]]), $y_i = z_i^{\varphi(m_i)}$ satisfies $y_i \equiv 1 \pmod{m_i}$. (When $m_i = 1$ every integer is $\equiv 1 \pmod 1$.) For $j \ne i$, $m_j$ divides $z_i$, and $\varphi(m_i) \ge 1$, so $m_j$ divides $y_i$: $y_i \equiv 0 \pmod{m_j}$. Put
+
+  $$x = a_1 y_1 + a_2 y_2 + \cdots + a_r y_r .$$
+
+  Modulo $m_i$ every term but the $i$-th is $0$ and the $i$-th is $a_i \cdot 1$, so $x \equiv a_i \pmod{m_i}$ for every $i$.
+
+  *Uniqueness.* If $x$ and $x'$ are both solutions, then each $m_i$ divides $x - x'$; the $m_i$ are pairwise coprime, so $M$ divides $x - x'$ by (E2). Conversely every integer congruent to $x$ modulo $M$ is a solution, since each $m_i$ divides $M$. $\blacksquare$
+source:
+  path: lessons/groups/products/03-crt.md
+  first: 280
+  last: 297
+cited_uses:
+- atom: grp.cosets.fermat-euler
+  citation: '[[grp.cosets.fermat-euler]], (E1), (E2).'
+legacy_target: grp.products.crt-congruences
+references:
+- grp.cosets.fermat-euler
+annotations:
+  uses_note:
+  - '[[grp.cosets.fermat-euler]], (E1), (E2).'
+  packaging:
+  - 'Direct: an explicit solution, then uniqueness.'

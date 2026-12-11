@@ -1,0 +1,24 @@
+id: grp.products.semidirect-cyclic-acting-group
+kind: statement
+cluster: products
+status: draft
+body: |-
+  **Theorem (a cyclic acting group).** Let $H = \langle x \rangle$ be cyclic and let $\varphi, \psi : H \to \operatorname{Aut}(N)$ be homomorphisms.
+
+  1. For any group $H$, cyclic or not: if $\varphi \sim \psi$ then $\varphi(H)$ and $\psi(H)$ are conjugate subgroups of $\operatorname{Aut}(N)$.
+  2. Suppose $H$ is **finite** cyclic. If $\varphi(H)$ and $\psi(H)$ are conjugate subgroups of $\operatorname{Aut}(N)$, then $\varphi \sim \psi$, and so $N \rtimes_\varphi H \cong N \rtimes_\psi H$. Explicitly: if $\alpha\, \varphi(H)\, \alpha^{-1} = \psi(H)$ then there is an integer $k$ prime to $|H|$ with $\psi_x^{\,k} = \alpha \varphi_x \alpha^{-1}$, and $(n, x^j) \mapsto (\alpha(n), x^{kj})$ is an isomorphism.
+  3. Suppose $H$ is **infinite** cyclic. Then $\varphi \sim \psi$ if and only if $\psi_x$ is conjugate in $\operatorname{Aut}(N)$ to $\varphi_x$ or to $\varphi_x^{-1}$.
+
+  So for a finite cyclic acting group the equivalence class of an action is the conjugacy class of its image, and nothing else about the action matters. Finiteness is used in part 2 to turn an exponent that is prime to the order of $\varphi_x$ into one that is prime to $|H|$; for $H$ infinite cyclic, conjugate images, and even equal images, do not suffice ([[grp.products.false-conjugate-images-infinite-cyclic]]). That $H$ is cyclic is used to know that a homomorphism is fixed by its value at $x$; for other $H$ part 2 fails ([[grp.products.false-same-image-same-product]]).
+source:
+  path: lessons/groups/products/12-semidirect-isomorphism-criterion.md
+  first: 200
+  last: 208
+references:
+- grp.products.false-conjugate-images-infinite-cyclic
+- grp.products.false-same-image-same-product
+relations:
+- relation: uses
+  target: grp.homs.aut-of-cyclic
+  reason: The proof changes the generator x of H to x^k with k prime to |H|, and x -> x^k is an automorphism
+    of H by that theorem.

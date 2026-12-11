@@ -1,0 +1,35 @@
+id: x.grp.classification.list-up-to-15.09.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **Answer.** (a) True. (b) True. (c) True. (d) False.
+
+  (a) The odd orders up to $15$ are $1, 3, 5, 7, 9, 11, 13, 15$, and the groups of these orders on the list are $C_1, C_3, C_5, C_7, C_9, C_3 \times C_3, C_{11}, C_{13}, C_{15}$, all abelian.
+
+  (b) The non-abelian groups and their centres, from the table: $S_3$, $D_5$, $A_4$, $D_7$ have trivial centre and even order, so the index is the order, $6, 10, 12, 14$. $D_4$ and $Q_8$ have centre of order $2$, index $4$. $D_6$ and $\mathrm{Dic}_3$ have centre of order $2$, index $6$. All even.
+
+  (c) The group is $A_4$, which has no subgroup of order $6$ ([[grp.classification.eg-a4-not-d6]]). Every other group on the list has a subgroup of each order dividing its order. Abelian groups do by [[grp.abelian.converse-of-lagrange]]. In $D_n$, for each divisor $d$ of $n$, $\langle r^{n/d} \rangle$ has order $d$ and $\langle r^{n/d}, s \rangle$ has order $2d$; every divisor of $2n$ is $d$ or $2d$ for a divisor $d$ of $n$, which covers $S_3, D_4, D_5, D_6, D_7$. $Q_8$ has $\langle a^2 \rangle$ and $\langle a \rangle$ of orders $2$ and $4$. $\mathrm{Dic}_3$ has $\langle a^3 \rangle$, $\langle a^2 \rangle$, $\langle b \rangle$, $\langle a \rangle$ of orders $2, 3, 4, 6$.
+
+  (d) Witness: $\mathrm{Dic}_3$, whose only element of order $2$ is $a^3$; it is neither cyclic nor $Q_8$. The groups on the list with one element of order $2$ are $C_2, C_4, C_6, C_8, Q_8, C_{10}, C_{12}, \mathrm{Dic}_3, C_{14}$.
+source:
+  path: lessons/groups/classification/07-list-up-to-15.md
+  first: 581
+  last: 607
+solves: x.grp.classification.list-up-to-15.09
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]]: each statement is tested on every group of the list
+    in turn.'
+references:
+- grp.abelian.clt-groups
+- grp.abelian.converse-of-lagrange
+- grp.classification.eg-a4-not-d6
+- grp.pgroups.unique-subgroup-of-order-p
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]]: each statement is tested on every group of the list in turn.'
+  related_uses:
+  - '[[grp.pgroups.unique-subgroup-of-order-p]], which says what (d) becomes for groups of prime power
+    order; [[grp.abelian.clt-groups]].'

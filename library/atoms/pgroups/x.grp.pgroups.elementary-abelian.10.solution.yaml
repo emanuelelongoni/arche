@@ -1,0 +1,30 @@
+id: x.grp.pgroups.elementary-abelian.10.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** $p^{mn}$ homomorphisms. Onto: $(p^m - 1)(p^m - p) \cdots (p^m - p^{n-1})$ if $m \ge n$, and none if $m < n$. One-to-one: $(p^n - 1)(p^n - p) \cdots (p^n - p^{m-1})$ if $m \le n$, and none if $m > n$. For $p = 2$ and $(m, n) = (3, 2)$: $64$ homomorphisms, $7 \cdot 6 = 42$ onto, none one-to-one; for $(2, 3)$: $64$, none onto, $42$ one-to-one.
+
+  By [[grp.pgroups.elementary-abelian]] the homomorphisms are the linear maps, each fixed by the images of $e_1, \dots, e_m$, which can be any $m$ vectors of $\mathbb{F}_p^n$: $(p^n)^m = p^{mn}$, the $n \times m$ matrices. The map is one-to-one exactly when the $m$ image vectors (the columns) are independent; counting independent tuples by successive choices gives the product. It is onto exactly when the rank is $n$, that is, when the $n$ rows, vectors of $\mathbb{F}_p^m$, are independent (row rank equals column rank); counting the rows in turn gives $(p^m - 1) \cdots (p^m - p^{n-1})$. A one-to-one map needs $p^m \le p^n$ and an onto map $p^m \ge p^n$.
+source:
+  path: lessons/groups/pgroups/06-elementary-abelian.md
+  first: 776
+  last: 791
+solves: x.grp.pgroups.elementary-abelian.10
+techniques:
+- atom: tech.count-by-successive-choices
+  citation: '[[tech.pin-down-a-map-by-generator-images]]; [[tech.count-by-successive-choices]].'
+- atom: tech.pin-down-a-map-by-generator-images
+  citation: '[[tech.pin-down-a-map-by-generator-images]]; [[tech.count-by-successive-choices]].'
+references:
+- grp.pgroups.elementary-abelian
+- grp.pgroups.elementary-abelian-automorphisms
+- grp.pgroups.maximal-subgroup-count
+- tech.count-by-successive-choices
+- tech.pin-down-a-map-by-generator-images
+annotations:
+  technique_note:
+  - '[[tech.pin-down-a-map-by-generator-images]]; [[tech.count-by-successive-choices]].'
+  related_uses:
+  - With $m = n$ both counts give $|GL_n(\mathbb{F}_p)|$ ([[grp.pgroups.elementary-abelian-automorphisms]]);
+    the onto maps $C_p^m \to C_p$ have kernels the hyperplanes, used in [[grp.pgroups.maximal-subgroup-count]].

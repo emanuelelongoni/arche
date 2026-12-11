@@ -1,0 +1,37 @@
+id: x.grp.cosets.normal-calculus.16.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  *Reduction to cyclic subgroups.* If every cyclic subgroup is normal, so is every subgroup $X$: for $x \in X$ and any $g$, $g x g^{-1} \in g \langle x \rangle g^{-1} = \langle x \rangle \subseteq X$.
+
+  *Conjugates in $Q_8$.* For $q, p \in Q_8$: if $q = \pm 1$, then $q$ is central and $p q p^{-1} = q$. If $q$ has order $4$, then $p q p^{-1}$ lies in $\langle q \rangle = \lbrace \pm 1, \pm q \rbrace$, which is normal in $Q_8$ ([[x.grp.cosets.normal-subgroups.02]]), and has order $4$, so it is $q$ or $-q = q^3 = q^{-1}$.
+
+  *A cyclic subgroup.* Let $x = (q, y)$ with $q \in Q_8$ and $y \in A$, and let $(p, z) \in Q_8 \times A$. Since $A$ is abelian, $(p, z)(q, y)(p, z)^{-1} = (p q p^{-1}, y)$. If $p q p^{-1} = q$, this is $x$. Otherwise $q$ has order $4$ and the conjugate is $(q^3, y)$. Let $d$ be the order of $y$; by hypothesis $d = m$ or $d = 2m$ with $m$ odd. Choose an integer $k$ with $k \equiv 3 \pmod 4$ and $k \equiv 1 \pmod m$; it exists by the Chinese remainder theorem, since $4$ and $m$ are coprime ([[grp.products.crt]]). Then $k$ is odd, so $k \equiv 1 \pmod{2m}$ as well (it is $1$ modulo $m$ and modulo $2$, which are coprime); in both cases $y^k = y$. Also $q^k = q^3$. So $x^k = (q^k, y^k) = (q^3, y)$, and the conjugate lies in $\langle x \rangle$. Writing $h$ for the conjugating element $(p, z)$, this gives $h x h^{-1} \in \langle x \rangle$, so $h x^t h^{-1} = (h x h^{-1})^t \in \langle x \rangle$ for every integer $t$ (part 3 of [[grp.cosets.conjugation-preserves-structure]]), and $\langle x \rangle \trianglelefteq Q_8 \times A$ by condition 2 of [[grp.cosets.normal-subgroup]]. Hence every cyclic subgroup is normal, and so every subgroup is.
+
+  Finally $Q_8 \times A$ is not abelian, since $(i, e)(j, e) = (k, e) \ne (-k, e) = (j, e)(i, e)$. $\blacksquare$
+
+  For any $E$ and $B$ as in the classification in [[grp.cosets.dedekind-group]], the abelian group $A = E \times B$ satisfies the hypothesis: an element $(x, b)$ has finite order $\mathrm{lcm}(|x|, |b|)$, where $|x|$ is $1$ or $2$ and $|b|$ is odd, so this order is $|b|$ or $2|b|$, not divisible by $4$. So Exercise 16 contains the "if" half of the classification. The script checks $Q_8 \times C_n$ for $n \le 8$ and $Q_8 \times C_2 \times C_2$.
+source:
+  path: lessons/groups/cosets/09-normal-calculus.md
+  first: 859
+  last: 880
+solves: x.grp.cosets.normal-calculus.16
+techniques: []
+references:
+- grp.cosets.conjugation-preserves-structure
+- grp.cosets.dedekind-group
+- grp.cosets.normal-subgroup
+- grp.cosets.permutable-subgroups
+- grp.cosets.subgroup-of-normal-cyclic
+- grp.nilpotent.dedekind-groups
+- grp.products.crt
+- x.grp.cosets.normal-subgroups.02
+annotations:
+  technique_note:
+  - None from the registry. The solution reduces normality to cyclic subgroups and then solves a pair
+    of congruences for the exponent that realises the conjugate as a power.
+  related_uses:
+  - The reduction to cyclic subgroups is part 3 of [[grp.cosets.permutable-subgroups]] in another setting;
+    Proof B of [[grp.cosets.subgroup-of-normal-cyclic]] also realises a conjugate as a power; [[grp.nilpotent.dedekind-groups]]
+    proves the converse.

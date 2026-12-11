@@ -1,0 +1,35 @@
+id: x.grp.abelian.invariant-factors.07.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** $(\mathbb{Z}/63)^\times$: $6, 6$; two generators. $(\mathbb{Z}/100)^\times$: $2, 20$; two generators. $(\mathbb{Z}/105)^\times$: $2, 2, 12$; three generators.
+
+  By the Chinese remainder theorem for rings, $(\mathbb{Z}/mn)^\times \cong (\mathbb{Z}/m)^\times \times (\mathbb{Z}/n)^\times$ when $m$ and $n$ are coprime ([[grp.zoo.units-mod-n]]). For a prime $q$, $(\mathbb{Z}/q)^\times$ is the multiplicative group of the field $\mathbb{Z}/q$, so it is cyclic of order $q - 1$ ([[grp.abelian.finite-subgroup-of-field-cyclic]]).
+
+  - $63 = 9 \cdot 7$. $(\mathbb{Z}/9)^\times$ has order $6$, and $2$ has order $6$ in it: $2^2 = 4$ and $2^3 = 8$ are not $1$ modulo $9$, and the order divides $6$. So $(\mathbb{Z}/63)^\times \cong C_6 \times C_6$, with elementary divisors $2, 3, 2, 3$ and invariant factors $6, 6$.
+  - $100 = 4 \cdot 25$. $(\mathbb{Z}/4)^\times = \lbrace 1, 3 \rbrace \cong C_2$. $(\mathbb{Z}/25)^\times$ has order $20$, and $2$ has order $20$ in it: $2^4 = 16 \not\equiv 1$ and $2^{10} = 1024 \equiv -1 \pmod{25}$, so the order divides $20$ but neither $4$ nor $10$. So $(\mathbb{Z}/100)^\times \cong C_2 \times C_{20}$, already a divisor chain.
+  - $105 = 3 \cdot 5 \cdot 7$. The group is $C_2 \times C_4 \times C_6$, with elementary divisors $2, 4, 2, 3$. The $2$-powers are $4, 2, 2$ and the $3$-power is $3$, so $r = 3$, $d_3 = 4 \cdot 3 = 12$, $d_2 = 2$, $d_1 = 2$.
+
+  The number of generators is the number of invariant factors ([[grp.abelian.generators-and-invariant-factors]]).
+source:
+  path: lessons/groups/abelian/07-invariant-factors.md
+  first: 594
+  last: 615
+solves: x.grp.abelian.invariant-factors.07
+techniques:
+- atom: tech.argue-one-prime-at-a-time
+  citation: '[[tech.argue-one-prime-at-a-time]].'
+references:
+- grp.abelian.eg-order-16
+- grp.abelian.eg-units-mod-21
+- grp.abelian.finite-subgroup-of-field-cyclic
+- grp.abelian.generators-and-invariant-factors
+- grp.zoo.units-mod-n
+- tech.argue-one-prime-at-a-time
+annotations:
+  technique_note:
+  - '[[tech.argue-one-prime-at-a-time]].'
+  related_uses:
+  - The unit groups of order $16$ are sorted in [[grp.abelian.eg-order-16]]; the units modulo $21$ are
+    split into primary components in [[grp.abelian.eg-units-mod-21]].

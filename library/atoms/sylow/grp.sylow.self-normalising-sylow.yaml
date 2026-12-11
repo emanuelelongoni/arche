@@ -1,0 +1,16 @@
+id: grp.sylow.self-normalising-sylow
+kind: statement
+cluster: sylow
+status: draft
+body: |-
+  **Proposition (when a Sylow subgroup is its own normaliser).** Let $G$ be a finite group with $|G| = p^n m$, $p \nmid m$, and let $S \in \operatorname{Syl}_p(G)$. Then
+
+  $$N_G(S) = S \quad\text{if and only if}\quad n_p(G) = [G : S] = m .$$
+
+  The condition on the right does not mention $S$, so if one Sylow $p$-subgroup is its own normaliser then all are. Since $n_p(G)$ always divides $m$ ([[grp.sylow.counting]]), the Sylow $p$-subgroups are self-normalising exactly when their number is as large as the counting theorem allows.
+source:
+  path: lessons/groups/sylow/04-normalisers-and-inheritance.md
+  first: 170
+  last: 176
+references:
+- grp.sylow.counting

@@ -1,0 +1,36 @@
+id: grp.products.semidirect-by-retraction.proof-kernel-and-image
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof of the retraction criterion.**
+
+  *Idea.* An idempotent endomorphism is the identity on its image, so it splits every $g$ as $\bigl(g\, r(g)^{-1}\bigr) \cdot r(g)$, a piece in the kernel times a piece in the image.
+
+  *If $G = N \rtimes H$.* Let $\pi : G \to H$ be the projection of [[grp.products.semidirect-unique-factorisation]], part 3, and let $r$ be $\pi$ followed by the inclusion of $H$ in $G$, so $r(nh) = h$. It is an endomorphism of $G$ with kernel $N$ and image $H$, and $r(r(nh)) = r(h) = h = r(nh)$.
+
+  *Conversely,* let $r$ be an endomorphism with $r \circ r = r$, kernel $N$ and image $H$. The kernel of a homomorphism is normal ([[grp.homs.kernel-normal]]), so $N \trianglelefteq G$, and the image $H$ is a subgroup. For $x \in H$, say $x = r(y)$, we have $r(x) = r(r(y)) = r(y) = x$; so $r$ is the identity on $H$. If $x \in N \cap H$ then $x = r(x) = e$, so $N \cap H = \lbrace e \rbrace$. For $g \in G$, $r(g) \in H$, so $r(r(g)) = r(g)$ and
+
+  $$r\bigl(g\, r(g)^{-1}\bigr) = r(g)\, r\bigl(r(g)\bigr)^{-1} = r(g)\, r(g)^{-1} = e .$$
+
+  So $g\, r(g)^{-1} \in N$ and $g = \bigl(g\, r(g)^{-1}\bigr)\, r(g) \in NH$. Hence $G = N \rtimes H$.
+
+  *Uniqueness.* If $r$ has kernel $N$ and image $H$ and is idempotent, then $r$ is the identity on $H$, as shown, so $r(nh) = r(n) r(h) = e \cdot h = h$. So $r$ is determined by the pair $(N, H)$, and different pairs give different $r$, since the pair is $(\ker r, r(G))$. $\blacksquare$
+source:
+  path: lessons/groups/products/08-internal-semidirect-product.md
+  first: 381
+  last: 398
+cited_uses:
+- atom: grp.homs.kernel-normal
+  citation: '[[grp.products.semidirect-unique-factorisation]], [[grp.homs.kernel-normal]].'
+- atom: grp.products.semidirect-unique-factorisation
+  citation: '[[grp.products.semidirect-unique-factorisation]], [[grp.homs.kernel-normal]].'
+legacy_target: grp.products.semidirect-by-retraction
+references:
+- grp.homs.kernel-normal
+- grp.products.semidirect-unique-factorisation
+annotations:
+  uses_note:
+  - '[[grp.products.semidirect-unique-factorisation]], [[grp.homs.kernel-normal]].'
+  packaging:
+  - Two directions, each direct.

@@ -1,0 +1,30 @@
+id: grp.zoo.cn-subgroup-lattice
+kind: statement
+cluster: zoo
+status: draft
+body: |-
+  **Theorem (the subgroups of $\mathbb{Z}/n$).** Let $n \ge 1$. For each positive divisor $d$ of $n$ put
+
+  $$H_d = \langle n/d \rangle = \lbrace 0,\ n/d,\ 2n/d,\ \dots,\ (d - 1)n/d \rbrace .$$
+
+  For $d = 1$ the generator $n/1 = n$ stands for $r_n(n) = 0$ (Conventions), and $H_1 = \lbrace 0 \rbrace$, as the displayed set says.
+
+  1. $H_d$ is a subgroup of $\mathbb{Z}/n$ of order $d$.
+  2. Every subgroup of $\mathbb{Z}/n$ equals $H_d$ for exactly one positive divisor $d$ of $n$. So $\mathbb{Z}/n$ has exactly one subgroup of each order dividing $n$, none of any other order, and as many subgroups as $n$ has positive divisors.
+  3. For positive divisors $d, d'$ of $n$: $H_d \subseteq H_{d'}$ if and only if $d$ divides $d'$. So the subgroups, ordered by inclusion, form a copy of the divisors of $n$ ordered by divisibility.
+  4. $H_d = \lbrace x \in \mathbb{Z}/n : dx = 0 \rbrace$.
+source:
+  path: lessons/groups/zoo/01-cyclic-groups-and-integers.md
+  first: 160
+  last: 171
+references: []
+relations:
+- relation: uses
+  target: grp.zoo.z-subgroups
+  reason: Proof B of the lattice theorem obtains the subgroups of Z/n as the images of the subgroups mZ
+    of Z with m dividing n, through the correspondence theorem.
+- relation: illuminates
+  target: grp.foundations.cyclic-by-counting
+  reason: Part 4 of the lattice theorem shows that in Z/n the equation dx = 0 has exactly d solutions
+    for each divisor d of n, so Z/n meets the hypothesis of that theorem with equality at every divisor;
+    that theorem is the converse.

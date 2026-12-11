@@ -1,0 +1,35 @@
+id: grp.free.multiplication-table-presentation.proof-table-relations-collapse-words-to-letters
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof of the multiplication-table presentation.**
+
+  *Idea.* The table relations rewrite every word to a single letter, so every element of the presented group is some $\bar x_g$; and the presented group maps onto $G$ with $\bar x_g \mapsto g$, which is then a bijection.
+
+  Let $P = \langle X_G \mid R_G \rangle$. In $P$ the relator $x_g x_h x_{gh}^{-1}$ gives $\bar x_g \bar x_h = \bar x_{gh}$ ([[grp.free.presentation-is-largest-model]], statement 2).
+
+  *The set $T = \lbrace \bar x_g : g \in G \rbrace$ is all of $P$.* With $g = h = e$: $\bar x_e \bar x_e = \bar x_e$, so $\bar x_e = e$. With $h = g^{-1}$: $\bar x_g \bar x_{g^{-1}} = \bar x_e = e$, so $\bar x_g^{-1} = \bar x_{g^{-1}}$. So $T$ contains $e$ and is closed under inverses, and it is closed under products by the table relations. It is a subgroup containing every generator $\bar x_g$, so $T = P$ (statement 1 of [[grp.free.presentation-is-largest-model]]).
+
+  *The map.* Let $\varphi(x_g) = g$. The elements $\varphi(x_g)$ are all of $G$, so they generate $G$, and each relator has value $g h (gh)^{-1} = e$. By [[grp.free.presentation-is-largest-model]], statement 3, there is a homomorphism $f \colon P \to G$, onto, with $f(\bar x_g) = g$. It is injective: two elements of $P$ are $\bar x_g$ and $\bar x_h$ for some $g, h$, and $f(\bar x_g) = f(\bar x_h)$ means $g = h$. So $f$ is an isomorphism.
+
+  If $\lvert G \rvert = n$ is finite, $X_G$ has $n$ symbols and $R_G$ consists of $n^2$ words, one for each pair $(g, h)$; different pairs give different words, since the first two letters name $g$ and $h$. $\blacksquare$
+
+
+  No second proof by another idea is given. One could show directly that $K_G$ from Proof B of [[grp.free.every-group-a-quotient]] is the normal closure of $R_G$, but that is this proof read inside $F(X_G)$.
+source:
+  path: lessons/groups/free/07-presentations.md
+  first: 305
+  last: 322
+cited_uses:
+- atom: grp.free.presentation-is-largest-model
+  citation: '[[grp.free.presentation-is-largest-model]].'
+legacy_target: grp.free.multiplication-table-presentation
+references:
+- grp.free.every-group-a-quotient
+- grp.free.presentation-is-largest-model
+annotations:
+  uses_note:
+  - '[[grp.free.presentation-is-largest-model]].'
+  packaging:
+  - Direct.

@@ -1,0 +1,30 @@
+id: grp.permutations.order-from-cycle-type.proof-which-powers-fix-a-point
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  **Proof B of the order theorem: ask which powers fix each point.**
+
+  *Idea.* A permutation is the identity when it fixes every point. A point in a cycle of length $k$ comes back to itself under $\sigma^m$ exactly when $k$ divides $m$.
+
+  Let $y$ be any point, and let $c = (a_0\,a_1\,\dots\,a_{k-1})$ be the cycle of $\sigma$ containing it, with $y = a_0$ (for a fixed point, $k = 1$ and $c$ is the point alone). On the set $\lbrace a_0, \dots, a_{k-1} \rbrace$ the permutation $\sigma$ agrees with $c$: $\sigma(a_i) = a_{i+1}$. So $\sigma$ maps this set to itself, and by the induction of part 1 of [[grp.permutations.power-of-a-cycle]], run with $\sigma$ in place of $c$, $\sigma^m(a_0) = a_m$ for every integer $m$, indices modulo $k$. Hence $\sigma^m(y) = y$ exactly when $k$ divides $m$.
+
+  Now $\sigma^m = e$ exactly when $\sigma^m$ fixes every point, that is, exactly when $m$ is divisible by the length of the cycle through every point, which is to say by every $k_i$. The least positive such $m$ is $\operatorname{lcm}(k_1, \dots, k_r)$, and that is $|\sigma|$ by [[grp.foundations.order-of-element]]. $\blacksquare$
+source:
+  path: lessons/groups/permutations/02-order-and-cycle-type.md
+  first: 186
+  last: 199
+cited_uses:
+- atom: grp.foundations.order-of-element
+  citation: Part 1 of [[grp.permutations.power-of-a-cycle]] (its induction), [[grp.foundations.order-of-element]].
+- atom: grp.permutations.power-of-a-cycle
+  citation: Part 1 of [[grp.permutations.power-of-a-cycle]] (its induction), [[grp.foundations.order-of-element]].
+legacy_target: grp.permutations.order-from-cycle-type
+references:
+- grp.foundations.order-of-element
+- grp.permutations.power-of-a-cycle
+annotations:
+  uses_note:
+  - Part 1 of [[grp.permutations.power-of-a-cycle]] (its induction), [[grp.foundations.order-of-element]].
+  packaging:
+  - Direct.

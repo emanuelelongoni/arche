@@ -1,0 +1,25 @@
+id: grp.nilpotent.eg-extraspecial-from-a-dot-product
+kind: example
+cluster: nilpotent
+status: draft
+body: |-
+  **Example (groups of order $p^{2n+1}$ with centre of order $p$).** Let $p$ be prime, $n \ge 1$, $U = V = \mathbb{F}_p^n$, $W = \mathbb{F}_p$ and $b(u, v) = u \cdot v$, the dot product. By [[grp.nilpotent.generalised-heisenberg]] the set $U \times V \times W$ with $(u, v, w)(u', v', w') = (u + u', v + v', w + w' + u \cdot v')$ is a group of order $p^{2n+1}$ and class at most $2$, with
+
+  $$[(u, v, w), (u', v', w')] = (0,\ 0,\ u \cdot v' - u' \cdot v) .$$
+
+  *Centre.* $(u, v, w)$ is central exactly when $u \cdot v' = u' \cdot v$ for all $u', v'$; taking $u' = 0$ and $v'$ the standard basis vectors gives $u = 0$, and taking $v' = 0$ gives $v = 0$. So $Z = \lbrace (0, 0, w) \rbrace$ has order $p$, and $G' = Z$, since $(0, 0, 1) = [(e_1, 0, 0), (0, e_1, 0)]$.
+
+  *The pairing.* $G/Z \cong \mathbb{F}_p^{2n}$ is elementary abelian, a vector space over $\mathbb{F}_p$ ([[grp.pgroups.elementary-abelian]]), and the commutator pairing is the standard symplectic form $\omega((u, v), (u', v')) = u \cdot v' - u' \cdot v$, non-degenerate by part 3 of [[grp.nilpotent.class-two-commutator-pairing]]. By [[grp.nilpotent.centre-index-square]], $[G : Z] = p^{2n}$ is a square, as it visibly is. For $n = 1$ this is $H(\mathbb{F}_p)$. Since $G/Z$ is elementary abelian, $\Phi(G) \le Z$ ([[grp.nilpotent.frattini-of-quotient]]), and since $G/\Phi(G)$ is elementary abelian ([[grp.pgroups.burnside-basis]]), $G' \le \Phi(G)$; so $\Phi(G) = Z(G) = G'$ has order $p$, and $G$ is extraspecial ([[grp.pgroups.extraspecial-group]]). For $p$ odd it has exponent $p$, by the special case of [[grp.nilpotent.power-map-in-class-two]] applied to a generating set of elements of order $p$ (Exercise 4).
+source:
+  path: lessons/groups/nilpotent/07-class-two.md
+  first: 379
+  last: 387
+references:
+- grp.nilpotent.centre-index-square
+- grp.nilpotent.class-two-commutator-pairing
+- grp.nilpotent.frattini-of-quotient
+- grp.nilpotent.generalised-heisenberg
+- grp.nilpotent.power-map-in-class-two
+- grp.pgroups.burnside-basis
+- grp.pgroups.elementary-abelian
+- grp.pgroups.extraspecial-group

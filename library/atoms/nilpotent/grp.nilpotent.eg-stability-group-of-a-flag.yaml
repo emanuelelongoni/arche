@@ -1,0 +1,24 @@
+id: grp.nilpotent.eg-stability-group-of-a-flag
+kind: example
+cluster: nilpotent
+status: draft
+body: '**Example (the stability group of a complete flag).** Let $V = \mathbb{F}_p^n$ with standard basis
+  $e_1, \dots, e_n$, and let $W_k = \langle e_1, \dots, e_{n-k} \rangle$, so that $V = W_0 > W_1 > \dots
+  > W_n = 0$ is a chain of $n$ steps, each factor of order $p$. The automorphisms of the group $V$ are
+  the invertible matrices ([[grp.pgroups.elementary-abelian]]). A matrix $g$ stabilises the chain exactly
+  when $g e_j - e_j \in \langle e_1, \dots, e_{j-1} \rangle$ for every $j$: necessity is the condition
+  at $x = e_j \in W_{n-j}$, and sufficiency holds because $g - 1$ is linear and then maps each $W_k$ into
+  $W_{k+1}$. Reading the $j$-th column, this says that $g$ is upper unitriangular. So the stability group
+  is $U_n(\mathbb{F}_p)$, of order $p^{n(n-1)/2}$, and by [[grp.nilpotent.unitriangular-nilpotent]] its
+  class is exactly $n - 1$. The bound of [[grp.nilpotent.stability-group-nilpotent]] is therefore attained
+  for every $n \ge 1$. In Proof B of that theorem, $A_j$ is the set of $g$ with $g e_m - e_m \in \langle
+  e_1, \dots, e_{m-j} \rangle$ for all $m$: the unitriangular matrices whose first $j - 1$ superdiagonals
+  vanish.'
+source:
+  path: lessons/groups/nilpotent/08-stability-groups.md
+  first: 410
+  last: 412
+references:
+- grp.nilpotent.stability-group-nilpotent
+- grp.nilpotent.unitriangular-nilpotent
+- grp.pgroups.elementary-abelian

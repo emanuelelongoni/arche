@@ -1,0 +1,29 @@
+id: grp.series.max-iff-subgroups-finitely-generated.proof-largest-finitely-generated-subgroup
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof B of the first half: a largest finitely generated subgroup.**
+
+  *Idea.* Among the finitely generated subgroups of $H$ take a maximal one. If it were not $H$, adding one more generator would give a larger one.
+
+  Let $G$ satisfy Max and let $H \le G$. Let $\mathcal{F}$ be the set of finitely generated subgroups of $H$. It is not empty, since $\lbrace e \rbrace \in \mathcal{F}$. By Max in the form (b) of [[grp.series.chain-conditions]], $\mathcal{F}$ has a maximal member $M = \langle x_1, \dots, x_k \rangle$. Suppose $M \ne H$, and take $x \in H \setminus M$. Then $\langle x_1, \dots, x_k, x \rangle$ is a finitely generated subgroup of $H$ that contains $M$ and the element $x \notin M$, so it is a member of $\mathcal{F}$ that properly contains $M$. This contradicts the choice of $M$. So $H = M$, which is finitely generated. $\blacksquare$
+source:
+  path: lessons/groups/series/10-chain-conditions.md
+  first: 256
+  last: 267
+cited_uses:
+- atom: grp.order.acc-iff-maximal-condition
+  citation: '[[grp.series.chain-conditions]] (form (b)), [[grp.order.acc-iff-maximal-condition]].'
+- atom: grp.series.chain-conditions
+  citation: '[[grp.series.chain-conditions]] (form (b)), [[grp.order.acc-iff-maximal-condition]].'
+legacy_target: grp.series.max-iff-subgroups-finitely-generated
+references:
+- grp.order.acc-iff-maximal-condition
+- grp.series.chain-conditions
+- tech.choose-an-extremal-object
+annotations:
+  uses_note:
+  - '[[grp.series.chain-conditions]] (form (b)), [[grp.order.acc-iff-maximal-condition]].'
+  packaging:
+  - 'Contradiction from a maximal member: [[tech.choose-an-extremal-object]].'

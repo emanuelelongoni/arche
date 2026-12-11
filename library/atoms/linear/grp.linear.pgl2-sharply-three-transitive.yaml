@@ -1,0 +1,24 @@
+id: grp.linear.pgl2-sharply-three-transitive
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  **Theorem ($PGL_2$ is sharply $3$-transitive on the projective line).** Let $F$ be any field.
+
+  1. For any two ordered triples $(z_1, z_2, z_3)$ and $(w_1, w_2, w_3)$ of distinct points of $P^1(F)$, exactly one element $g$ of $PGL_2(F)$ has $g \cdot z_i = w_i$ for $i = 1, 2, 3$. So $PGL_2(F)$ acts sharply $3$-transitively on $P^1(F)$, and in particular $2$-transitively and transitively.
+  2. The element sending $(z_1, z_2, z_3)$ to $(\infty, 0, 1)$ is
+
+  $$z \mapsto \frac{(z - z_2)(z_3 - z_1)}{(z - z_1)(z_3 - z_2)} \quad \text{if } z_1, z_2, z_3 \in F,$$
+
+  and, if one of $z_1, z_2, z_3$ is $\infty$, the map obtained from this formula by deleting the two factors that contain $\infty$; for instance $z \mapsto (z - z_2)/(z_3 - z_2)$ if $z_1 = \infty$.
+  3. Over $\mathbb{F}_q$, $|PGL_2(\mathbb{F}_q)| = (q + 1) q (q - 1)$, the number of ordered triples of distinct points of $P^1(\mathbb{F}_q)$.
+source:
+  path: lessons/groups/linear/06-projective-line.md
+  first: 140
+  last: 150
+references: []
+relations:
+- relation: same-idea-as
+  target: grp.linear.isometry-determined-by-three-points
+  reason: Both say that an element of the group is determined by the images of three points, and both
+    are proved by moving the points to a standard position and finding what fixes that position.

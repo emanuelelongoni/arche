@@ -1,0 +1,25 @@
+id: grp.homs.composite-of-homomorphisms.proof-apply-the-rule-twice
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof that composites are homomorphisms.**
+
+  *Idea.* Apply the product rule of $f$, then that of $g$.
+
+  For $a, b \in G$, $(g \circ f)(ab) = g(f(ab)) = g\big(f(a) f(b)\big) = g(f(a))\, g(f(b)) = (g \circ f)(a)\, (g \circ f)(b)$, using the product rule for $f$ in the second step and for $g$ in the third. A composite of injective maps is injective, of surjective maps surjective, and of bijective maps bijective; these are facts about maps of sets, so the three kinds named are preserved. $\blacksquare$
+source:
+  path: lessons/groups/homomorphisms/01-homomorphisms.md
+  first: 194
+  last: 203
+cited_uses:
+- atom: grp.homs.homomorphism
+  citation: '[[grp.homs.homomorphism]].'
+legacy_target: grp.homs.composite-of-homomorphisms
+references:
+- grp.homs.homomorphism
+annotations:
+  uses_note:
+  - '[[grp.homs.homomorphism]].'
+  packaging:
+  - Direct.

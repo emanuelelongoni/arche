@@ -1,0 +1,32 @@
+id: grp.actions.class-size-is-centraliser-index.proof-orbit-stabiliser-for-conjugation
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof A of the class-size theorem: orbit–stabiliser for conjugation.**
+
+  *Idea.* A class is an orbit and a centraliser is a stabiliser, so the orbit–stabiliser theorem says it all.
+
+  By [[grp.actions.conjugation-action]], under the conjugation action the orbit of $a$ is $\mathrm{cl}(a)$ and the stabiliser of $a$ is $C = C_G(a)$. The orbit–stabiliser theorem ([[grp.actions.orbit-stabiliser-bijection]]) says that $xC \mapsto x \cdot a = x a x^{-1}$ is a well-defined bijection from the left cosets of $C$ onto the orbit, so $|\mathrm{cl}(a)| = [G : C]$; and if $G$ is finite, $|G| = |\mathrm{cl}(a)| \cdot |C|$. The bijection being well defined and injective says exactly $xC = yC \iff x a x^{-1} = y a y^{-1}$; the middle condition $y^{-1} x \in C$ is equivalent to $xC = yC$ by the criterion for equal cosets ([[grp.cosets.coset]]). $\blacksquare$
+source:
+  path: lessons/groups/actions/06-class-equation.md
+  first: 245
+  last: 254
+cited_uses:
+- atom: grp.actions.conjugation-action
+  citation: '[[grp.actions.conjugation-action]], [[grp.actions.orbit-stabiliser]], [[grp.cosets.coset]].'
+- atom: grp.actions.orbit-stabiliser
+  citation: '[[grp.actions.conjugation-action]], [[grp.actions.orbit-stabiliser]], [[grp.cosets.coset]].'
+- atom: grp.cosets.coset
+  citation: '[[grp.actions.conjugation-action]], [[grp.actions.orbit-stabiliser]], [[grp.cosets.coset]].'
+legacy_target: grp.actions.class-size-is-centraliser-index
+references:
+- grp.actions.conjugation-action
+- grp.actions.orbit-stabiliser-bijection
+- grp.actions.orbit-stabiliser-index
+- grp.cosets.coset
+annotations:
+  uses_note:
+  - '[[grp.actions.conjugation-action]], [[grp.actions.orbit-stabiliser-index]], [[grp.cosets.coset]].'
+  packaging:
+  - 'Direct: a special case.'

@@ -1,0 +1,19 @@
+id: grp.foundations.eg-orders-of-units-mod-15
+kind: example
+cluster: foundations
+status: draft
+body: |-
+  **Example (orders of the units modulo 15).** The residues modulo $15$ coprime to $15$ are $1, 2, 4, 7, 8, 11, 13, 14$, a group of order $8$ under multiplication ([[grp.zoo.units-mod-n]]). Squaring each modulo $15$:
+
+  $$1^2 = 1,\quad 4^2 = 16 \equiv 1,\quad 11^2 = 121 \equiv 1,\quad 14^2 = 196 \equiv 1,$$
+  $$2^2 = 4,\quad 7^2 = 49 \equiv 4,\quad 8^2 = 64 \equiv 4,\quad 13^2 = 169 \equiv 4 .$$
+
+  So $1$ has order $1$, and $4, 11, 14$ have order $2$. Each of $2, 7, 8, 13$ has square $4 \ne 1$ and fourth power $4^2 \equiv 1$; its order divides $4$ by the criterion of [[grp.foundations.order-of-element]] and is not $1$ or $2$, so it is $4$. One element of order $1$, three of order $2$, four of order $4$. No element has order $8$, although the group has $8$ elements: [[grp.foundations.finite-group-is-torsion]] gives only $|g| \le |G|$.
+source:
+  path: lessons/groups/foundations/04-order-of-element.md
+  first: 324
+  last: 331
+references:
+- grp.foundations.finite-group-is-torsion
+- grp.foundations.order-of-element
+- grp.zoo.units-mod-n

@@ -1,0 +1,34 @@
+id: x.grp.abelian.not-sums-of-cyclics.04.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** $y_3 = 2$, $y_7 = 3$, $y_{11} = 9$, $y_{13} = 8$. The support of $x - 10y$ is $\lbrace 2, 5 \rbrace$ and its order is $10$.
+
+  At a prime $p$ not dividing $10$ the coordinate of $x - 10y$ is $0$ exactly when $10 y_p = 2$ in $\mathbb{Z}/p\mathbb{Z}$, that is, $5 y_p = 1$ (as $2$ is invertible modulo an odd prime). So $y_p$ is the inverse of $5$ modulo $p$, and there is exactly one such $y$. The inverses of $5$: modulo $3$, $5 \cdot 2 = 10 \equiv 1$; modulo $7$, $5 \cdot 3 = 15 \equiv 1$; modulo $11$, $5 \cdot 9 = 45 \equiv 1$; modulo $13$, $5 \cdot 8 = 40 \equiv 1$. At $p = 2$ and $p = 5$ the coordinate of $10y$ is $0$ whatever $y_p$ is, which is why $y_2$ and $y_5$ had to be prescribed.
+
+  Then $x - 10y$ has coordinate $x_2 = 1$ at $2$, coordinate $x_5 = 2$ at $5$, and $0$ elsewhere. Its coordinate at $2$ has order $2$ and its coordinate at $5$ has order $5$, so it is killed by $m$ exactly when $2 \mid m$ and $5 \mid m$: its order is $10$.
+source:
+  path: lessons/groups/abelian/12-not-sums-of-cyclics.md
+  first: 599
+  last: 616
+solves: x.grp.abelian.not-sums-of-cyclics.04
+techniques:
+- atom: tech.argue-one-prime-at-a-time
+  citation: '[[tech.work-in-a-quotient]] (the equation $x = 10y$ holds modulo the elements of finite support,
+    not in $P$), [[tech.argue-one-prime-at-a-time]].'
+- atom: tech.work-in-a-quotient
+  citation: '[[tech.work-in-a-quotient]] (the equation $x = 10y$ holds modulo the elements of finite support,
+    not in $P$), [[tech.argue-one-prime-at-a-time]].'
+references:
+- grp.abelian.divisible-closure
+- grp.abelian.eg-dividing-modulo-finite-support
+- tech.argue-one-prime-at-a-time
+- tech.work-in-a-quotient
+annotations:
+  technique_note:
+  - '[[tech.work-in-a-quotient]] (the equation $x = 10y$ holds modulo the elements of finite support,
+    not in $P$), [[tech.argue-one-prime-at-a-time]].'
+  related_uses:
+  - '[[grp.abelian.eg-dividing-modulo-finite-support]]; the same division coordinate by coordinate shows
+    that $q$ acts bijectively on a $p$-primary group in part 4 of [[grp.abelian.divisible-closure]].'

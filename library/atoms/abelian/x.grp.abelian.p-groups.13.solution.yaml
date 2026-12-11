@@ -1,0 +1,28 @@
+id: x.grp.abelian.p-groups.13.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  *Each is one of the three.* By the product theorem, an abelian group of order $p^3$ is isomorphic to $C_{p^{e_1}} \times \cdots \times C_{p^{e_m}}$ with $e_1 \ge \cdots \ge e_m \ge 1$ and $e_1 + \cdots + e_m = 3$. The lists are $(3)$, $(2, 1)$ and $(1, 1, 1)$.
+
+  *No two are isomorphic.* In $C_{p^{e_1}} \times \cdots \times C_{p^{e_m}}$ with $e_1$ largest, every element $(g_1, \dots, g_m)$ has $(g_1, \dots, g_m)^{p^{e_1}} = e$, since each $|g_i|$ divides $p^{e_i}$ and so $p^{e_1}$; and a generator of the first factor, with $e$ elsewhere, has order $p^{e_1}$. So the largest element order is $p^{e_1}$: $p^3$, $p^2$ and $p$ for the three groups. An isomorphism preserves the order of every element, hence the largest one. So the three groups are pairwise non-isomorphic.
+source:
+  path: lessons/groups/abelian/05-p-groups.md
+  first: 780
+  last: 795
+solves: x.grp.abelian.p-groups.13
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.distinguish-by-an-invariant]].'
+references:
+- grp.abelian.eg-order-16
+- grp.abelian.isomorphism-criterion
+- grp.abelian.number-of-abelian-groups
+- tech.distinguish-by-an-invariant
+annotations:
+  technique_note:
+  - '[[tech.distinguish-by-an-invariant]].'
+  related_uses:
+  - 'For order $p^4$ the largest order no longer separates the five groups ($C_{p^2} \times C_{p^2}$ and
+    $C_{p^2} \times C_p \times C_p$ share it), and a finer invariant is needed: [[grp.abelian.isomorphism-criterion]],
+    with the count of all groups in [[grp.abelian.number-of-abelian-groups]] and the case $16$ in [[grp.abelian.eg-order-16]].'

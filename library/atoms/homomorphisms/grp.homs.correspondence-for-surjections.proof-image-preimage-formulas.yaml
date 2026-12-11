@@ -1,0 +1,107 @@
+id: grp.homs.correspondence-for-surjections.proof-image-preimage-formulas
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof A of the correspondence for surjections: the two composites are identities.**
+
+  *Idea.* Going down and back up adds the kernel, which a subgroup containing the kernel already has; going up and back down cuts to the image, which is everything when $f$ is onto.
+
+  *Part 1.* Let $A \in \operatorname{Sub}(G;N)$ and $B \in \operatorname{Sub}(Q)$. Then $f(A)$ is a subgroup of $Q$ ([[grp.homs.image-of-normal-subgroup]], part 1), and $f^{-1}(B)$ is a subgroup of $G$ containing $\ker f = N$ ([[grp.homs.preimage-of-subgroup]], part 1). So the two rules are maps between $\operatorname{Sub}(G;N)$ and $\operatorname{Sub}(Q)$.
+
+  *Up after down.* By [[grp.homs.image-preimage-formulas]], part 1, $f^{-1}(f(A)) = AN$. Now $AN \supseteq Ae = A$, and $AN \subseteq A$ because $N \subseteq A$ and $A$ is closed under products. So $f^{-1}(f(A)) = A$.
+
+  *Down after up.* By the same theorem, part 2, $f(f^{-1}(B)) = B \cap \operatorname{im} f = B \cap Q = B$, because $f$ is surjective.
+
+  So the two maps are inverse to each other, and in particular both are bijections. Both preserve inclusion ([[grp.homs.image-preimage-set-rules]]). If $f(A) \subseteq f(A')$, then $A = f^{-1}(f(A)) \subseteq f^{-1}(f(A')) = A'$. So $A \subseteq A' \iff f(A) \subseteq f(A')$, and $A \mapsto f(A)$ is a lattice isomorphism.
+
+  For the rest let $N \le H \le K \le G$. Every step below uses only part 1, in the form
+
+  $$x \in H \iff f(x) \in f(H) \qquad \text{for } x \in G , \qquad (\ast)$$
+
+  which is $H = f^{-1}(f(H))$.
+
+  *Proper subgroups.* By part 1, $H \le K \iff f(H) \le f(K)$, and since $A \mapsto f(A)$ is injective, $H \ne K \iff f(H) \ne f(K)$.
+
+  *Meets and joins.* By part 1, $A \mapsto f(A)$ is a lattice isomorphism from $\operatorname{Sub}(G;N)$ to $\operatorname{Sub}(Q)$, so it carries intersections and joins of non-empty families to intersections and joins ([[grp.homs.order-iso-preserves-bounds]]).
+
+  *Index.* For $k, k' \in K$: $\ kH = k'H \iff k^{-1}k' \in H \iff f(k^{-1}k') \in f(H) \iff f(k)^{-1}f(k') \in f(H) \iff f(k)f(H) = f(k')f(H)$, by the criterion for equal left cosets ([[grp.cosets.coset-equality]]) in $K$ and in $f(K)$, by $(\ast)$, and because $f$ is a homomorphism. Read from left to right, the chain says that $kH \mapsto f(k)f(H)$ is well defined; read from right to left, that it is injective. It is onto the left cosets of $f(H)$ in $f(K)$, since every element of $f(K)$ is $f(k)$ with $k \in K$. So $[K : H] = [f(K) : f(H)]$.
+
+  *Normality and the quotient.* Let $f_K : K \to f(K)$, $f_K(k) = f(k)$, be the restriction of $f$ to $K$ with its codomain cut down to its image. It is a surjective homomorphism, and $f_K(H) = f(H)$. If $H \trianglelefteq K$, then $f(H) = f_K(H)$ is normal in $f(K)$ ([[grp.homs.image-of-normal-subgroup]], part 3). Conversely, if $f(H) \trianglelefteq f(K)$, then $f_K^{-1}(f(H))$ is normal in $K$ ([[grp.homs.preimage-of-subgroup]], part 2), and $f_K^{-1}(f(H)) = K \cap f^{-1}(f(H)) = K \cap H = H$ by $(\ast)$. When $H \trianglelefteq K$, let $\rho : f(K) \to f(K)/f(H)$ be the projection ([[grp.homs.canonical-projection]]). The composite $\rho \circ f_K : K \to f(K)/f(H)$, $k \mapsto f(k)f(H)$, is a homomorphism ([[grp.homs.composite-of-homomorphisms]]) and onto, as a composite of surjections. Its kernel is $\lbrace k \in K : f(k) \in f(H) \rbrace = H$ by $(\ast)$. The first isomorphism theorem ([[grp.homs.first-isomorphism]]) gives $K/H \cong f(K)/f(H)$ by $kH \mapsto f(k)f(H)$.
+
+  *The two special cases.* The index clause for the pair $N \le H$ gives $|f(H)| = [f(H) : f(N)] = [H : N]$, because $f(N)$ is the trivial subgroup of $Q$, as $N = \ker f$; when $H$ is finite this is $|H|/|N|$ by Lagrange's theorem ([[grp.cosets.lagrange]]). The normality clause with $K = G$, where $f(G) = Q$, says that $A \trianglelefteq G \iff f(A) \trianglelefteq Q$ for $A \in \operatorname{Sub}(G;N)$; so the bijection of part 1 sends the normal subgroups of $G$ containing $N$ to normal subgroups of $Q$, and every normal subgroup $B$ of $Q$ is reached, as $f(A)$ with $A = f^{-1}(B)$, which is then normal in $G$. $\blacksquare$
+source:
+  path: lessons/groups/homomorphisms/07-correspondence.md
+  first: 284
+  last: 315
+cited_uses:
+- atom: grp.cosets.coset-equality
+  citation: '[[grp.homs.image-of-normal-subgroup]], [[grp.homs.preimage-of-subgroup]], [[grp.homs.image-preimage-formulas]],
+    [[grp.homs.image-preimage-set-rules]], [[grp.homs.order-iso-preserves-bounds]], [[grp.cosets.coset-equality]],
+    [[grp.homs.canonical-projection]], [[grp.homs.composite-of-homomorphisms]], [[grp.homs.first-isomorphism]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.homs.image-of-normal-subgroup]], [[grp.homs.preimage-of-subgroup]], [[grp.homs.image-preimage-formulas]],
+    [[grp.homs.image-preimage-set-rules]], [[grp.homs.order-iso-preserves-bounds]], [[grp.cosets.coset-equality]],
+    [[grp.homs.canonical-projection]], [[grp.homs.composite-of-homomorphisms]], [[grp.homs.first-isomorphism]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.homs.canonical-projection
+  citation: '[[grp.homs.image-of-normal-subgroup]], [[grp.homs.preimage-of-subgroup]], [[grp.homs.image-preimage-formulas]],
+    [[grp.homs.image-preimage-set-rules]], [[grp.homs.order-iso-preserves-bounds]], [[grp.cosets.coset-equality]],
+    [[grp.homs.canonical-projection]], [[grp.homs.composite-of-homomorphisms]], [[grp.homs.first-isomorphism]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.homs.composite-of-homomorphisms
+  citation: '[[grp.homs.image-of-normal-subgroup]], [[grp.homs.preimage-of-subgroup]], [[grp.homs.image-preimage-formulas]],
+    [[grp.homs.image-preimage-set-rules]], [[grp.homs.order-iso-preserves-bounds]], [[grp.cosets.coset-equality]],
+    [[grp.homs.canonical-projection]], [[grp.homs.composite-of-homomorphisms]], [[grp.homs.first-isomorphism]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.homs.image-of-normal-subgroup]], [[grp.homs.preimage-of-subgroup]], [[grp.homs.image-preimage-formulas]],
+    [[grp.homs.image-preimage-set-rules]], [[grp.homs.order-iso-preserves-bounds]], [[grp.cosets.coset-equality]],
+    [[grp.homs.canonical-projection]], [[grp.homs.composite-of-homomorphisms]], [[grp.homs.first-isomorphism]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.homs.image-of-normal-subgroup
+  citation: '[[grp.homs.image-of-normal-subgroup]], [[grp.homs.preimage-of-subgroup]], [[grp.homs.image-preimage-formulas]],
+    [[grp.homs.image-preimage-set-rules]], [[grp.homs.order-iso-preserves-bounds]], [[grp.cosets.coset-equality]],
+    [[grp.homs.canonical-projection]], [[grp.homs.composite-of-homomorphisms]], [[grp.homs.first-isomorphism]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.homs.image-preimage-formulas
+  citation: '[[grp.homs.image-of-normal-subgroup]], [[grp.homs.preimage-of-subgroup]], [[grp.homs.image-preimage-formulas]],
+    [[grp.homs.image-preimage-set-rules]], [[grp.homs.order-iso-preserves-bounds]], [[grp.cosets.coset-equality]],
+    [[grp.homs.canonical-projection]], [[grp.homs.composite-of-homomorphisms]], [[grp.homs.first-isomorphism]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.homs.image-preimage-set-rules
+  citation: '[[grp.homs.image-of-normal-subgroup]], [[grp.homs.preimage-of-subgroup]], [[grp.homs.image-preimage-formulas]],
+    [[grp.homs.image-preimage-set-rules]], [[grp.homs.order-iso-preserves-bounds]], [[grp.cosets.coset-equality]],
+    [[grp.homs.canonical-projection]], [[grp.homs.composite-of-homomorphisms]], [[grp.homs.first-isomorphism]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.homs.order-iso-preserves-bounds
+  citation: '[[grp.homs.image-of-normal-subgroup]], [[grp.homs.preimage-of-subgroup]], [[grp.homs.image-preimage-formulas]],
+    [[grp.homs.image-preimage-set-rules]], [[grp.homs.order-iso-preserves-bounds]], [[grp.cosets.coset-equality]],
+    [[grp.homs.canonical-projection]], [[grp.homs.composite-of-homomorphisms]], [[grp.homs.first-isomorphism]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.homs.preimage-of-subgroup
+  citation: '[[grp.homs.image-of-normal-subgroup]], [[grp.homs.preimage-of-subgroup]], [[grp.homs.image-preimage-formulas]],
+    [[grp.homs.image-preimage-set-rules]], [[grp.homs.order-iso-preserves-bounds]], [[grp.cosets.coset-equality]],
+    [[grp.homs.canonical-projection]], [[grp.homs.composite-of-homomorphisms]], [[grp.homs.first-isomorphism]],
+    [[grp.cosets.lagrange]].'
+legacy_target: grp.homs.correspondence-for-surjections
+references:
+- grp.cosets.coset-equality
+- grp.cosets.lagrange
+- grp.homs.canonical-projection
+- grp.homs.composite-of-homomorphisms
+- grp.homs.first-isomorphism
+- grp.homs.image-of-normal-subgroup
+- grp.homs.image-preimage-formulas
+- grp.homs.image-preimage-set-rules
+- grp.homs.order-iso-preserves-bounds
+- grp.homs.preimage-of-subgroup
+annotations:
+  uses_note:
+  - '[[grp.homs.image-of-normal-subgroup]], [[grp.homs.preimage-of-subgroup]], [[grp.homs.image-preimage-formulas]],
+    [[grp.homs.image-preimage-set-rules]], [[grp.homs.order-iso-preserves-bounds]], [[grp.cosets.coset-equality]],
+    [[grp.homs.canonical-projection]], [[grp.homs.composite-of-homomorphisms]], [[grp.homs.first-isomorphism]],
+    [[grp.cosets.lagrange]].'
+  packaging:
+  - 'Direct: two maps, each composite computed; then each further clause from $(\ast)$.'

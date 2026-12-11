@@ -1,0 +1,22 @@
+id: grp.series.false-semidirect-decompositions-are-unique.witness
+kind: witness
+cluster: series
+status: draft
+body: |-
+  In $D_4 = \langle r, s \rangle$,
+
+  $$D_4 = \langle r \rangle \rtimes \langle s \rangle = \langle s, r^2 \rangle \rtimes \langle rs \rangle .$$
+
+  In the first, the normal subgroup is cyclic of order $4$; in the second it is $\lbrace e, s, r^2, s r^2 \rbrace \cong V_4$, and $rs$ is an element of order $2$ outside it. The complements are both of order $2$, and the normal factors $C_4$ and $V_4$ are not isomorphic.
+
+  *Where the tempting argument fails.* The proof of the theorem uses the projections onto both factors as normal endomorphisms. For $G = N \rtimes Q$ with $Q$ not normal, the map $nq \mapsto q$ is an endomorphism whose image $Q$ is not normal, so it is not a normal endomorphism; and $nq \mapsto n$ is in general not a homomorphism at all. The theorem on sums has nothing to apply to. What survives for a semidirect product is much weaker: the composition factors of $N$ and of $Q$ together are those of $G$.
+
+  **Dropping the hypotheses of the main theorem, in turn.** *Indecomposable:* without it the statement is empty, since $C_6$ is the product of the single factor $C_6$ and also of the two factors $C_2$ and $C_3$. *Normal subgroups:* [[grp.series.false-semidirect-decompositions-are-unique]]. *The chain conditions:* the consequence on cancellation fails ([[grp.series.false-cancellation-in-all-groups]]). The lesson has no witness of a group with two decompositions into finitely many indecomposable factors of different types. The writer believes that such groups exist, among finitely generated groups that satisfy Max-n and not Min-n, but none is constructed or checked here.
+source:
+  path: lessons/groups/series/13-krull-remak-schmidt.md
+  first: 683
+  last: 697
+refutes: grp.series.false-semidirect-decompositions-are-unique
+references:
+- grp.series.false-cancellation-in-all-groups
+- grp.series.false-semidirect-decompositions-are-unique

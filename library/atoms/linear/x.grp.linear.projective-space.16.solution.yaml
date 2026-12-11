@@ -1,0 +1,34 @@
+id: x.grp.linear.projective-space.16.solution
+kind: solution
+cluster: linear
+status: draft
+body: Write $G = SL_n(F)$. Suppose $H \ne S$ and choose $h \in H$ with $h \notin S$; put $y = h \cdot
+  x$, so $y \ne x$. Let $g \in G$ with $g \notin S$, and put $z = g \cdot x \ne x$. The pairs $(x, y)$
+  and $(x, z)$ are pairs of distinct points, so by [[grp.linear.sl-two-transitive-on-points]] some $k
+  \in G$ has $k \cdot x = x$ and $k \cdot y = z$. Then $k \in S \le H$ and $kh \cdot x = k \cdot y = z
+  = g \cdot x$, so $s = (kh)^{-1}g$ fixes $x$, that is $s \in S$. Hence $g = khs$ is a product of three
+  elements of $H$. So $H$ contains every element of $G$ outside $S$, and it contains $S$; $H = G$.
+source:
+  path: lessons/groups/linear/07-projective-space.md
+  first: 930
+  last: 943
+solves: x.grp.linear.projective-space.16
+techniques:
+- atom: tech.fibres-are-cosets
+  citation: '[[tech.fibres-are-cosets]]: the elements carrying $x$ to $z$ form the coset $khS$, which
+    is how $g$ is caught.'
+references:
+- grp.linear.iwasawa
+- grp.linear.sl-two-transitive-on-points
+- grp.permutations.primitive-iff-stabiliser-maximal
+- grp.permutations.two-transitive-is-primitive
+- tech.fibres-are-cosets
+annotations:
+  technique_note:
+  - '[[tech.fibres-are-cosets]]: the elements carrying $x$ to $z$ form the coset $khS$, which is how $g$
+    is caught.'
+  related_uses:
+  - The argument uses only $2$-transitivity; it is the proof that $G = S \cup ShS$ in [[grp.permutations.two-transitive-is-primitive]],
+    and the general statement, that a transitive action is primitive exactly when a point stabiliser is
+    maximal, is [[grp.permutations.primitive-iff-stabiliser-maximal]]. Maximality of the point stabiliser
+    is how primitivity enters Iwasawa's criterion ([[grp.linear.iwasawa]]).

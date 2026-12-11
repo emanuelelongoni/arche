@@ -1,0 +1,33 @@
+id: x.grp.permutations.sign.01.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answer.** $\operatorname{sgn}(\sigma) = -1$ each time: $13$ inversions; cycle type $4\,3\,1$; five transpositions; $8 - 3 = 5$.
+
+  (a) Count, for each position, the later entries smaller than the entry there. Entry $5$ (position $1$): $2, 1, 4, 3$, so $4$. Entry $2$: $1$, so $1$. Entry $8$: $1, 4, 7, 3, 6$, so $5$. Entry $1$: none. Entry $4$: $3$, so $1$. Entry $7$: $3, 6$, so $2$. Entries $3$ and $6$: none. Total $4 + 1 + 5 + 1 + 2 = 13$, odd.
+
+  (b) Following points: $1 \mapsto 5 \mapsto 4 \mapsto 1$, $2 \mapsto 2$, $3 \mapsto 8 \mapsto 6 \mapsto 7 \mapsto 3$. So $\sigma = (1\,5\,4)(3\,8\,6\,7)$ with $2$ fixed. Exactly one cycle has even length, so $\sigma$ is odd.
+
+  (c) $(1\,5\,4) = (1\,4)(1\,5)$ and $(3\,8\,6\,7) = (3\,7)(3\,6)(3\,8)$, so $\sigma = (1\,4)(1\,5)(3\,7)(3\,6)(3\,8)$, five transpositions.
+
+  (d) $c(\sigma) = 3$ (two cycles and the fixed point $2$), so $n - c(\sigma) = 5$.
+source:
+  path: lessons/groups/permutations/05-sign.md
+  first: 535
+  last: 556
+solves: x.grp.permutations.sign.01
+techniques: []
+references:
+- grp.permutations.adjacent-length-is-inversions
+- grp.permutations.even-and-odd
+- grp.permutations.minimal-transposition-length
+- grp.permutations.sign-formulas
+annotations:
+  technique_note:
+  - None from the registry. Each part reads the sign off one of the formulas of [[grp.permutations.sign-formulas]]
+    or off the definition [[grp.permutations.even-and-odd]].
+  related_uses:
+  - The counts $13$ in (a), $5$ in (c) and $5$ in (d), and the single cycle of even length in (b), are
+    not all equal; only their parities must agree; the least numbers of adjacent and of arbitrary transpositions
+    are $13$ and $5$ by [[grp.permutations.adjacent-length-is-inversions]] and [[grp.permutations.minimal-transposition-length]].

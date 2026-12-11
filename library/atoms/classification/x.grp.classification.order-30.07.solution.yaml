@@ -1,0 +1,35 @@
+id: x.grp.classification.order-30.07.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **Answer.** (a) Modulo $45$: $1, 19, 26, 44$. Modulo $63$: $1, 8, 55, 62$. (b) $C_{90}$, $C_9 \times D_5$, $C_5 \times D_9$, $D_{45}$; $C_{126}$, $C_7 \times D_9$, $C_9 \times D_7$, $D_{63}$. (c) For instance $C_3 \times C_{30}$.
+
+  (a) First modulo $9$: $9$ divides $(t - 1)(t + 1)$, and $3$ cannot divide both factors since it would divide their difference $2$; so $9$ divides $t - 1$ or $t + 1$, and $t \equiv \pm 1 \pmod 9$. Modulo the primes $5$ and $7$ the solutions are $\pm 1$ in the same way. By the Chinese remainder theorem each choice of signs gives one residue:
+
+  - modulo $45$: $(+, +) \to 1$; $t \equiv 1 \pmod 9$, $t \equiv -1 \pmod 5$ $\to 19$; $t \equiv -1 \pmod 9$, $t \equiv 1 \pmod 5$ $\to 26$; $(-, -) \to 44$.
+  - modulo $63$: $(+, +) \to 1$; $t \equiv -1 \pmod 9$, $t \equiv 1 \pmod 7$ $\to 8$; $t \equiv 1 \pmod 9$, $t \equiv -1 \pmod 7$ $\to 55$; $(-, -) \to 62$.
+
+  For instance $19 = 2 \cdot 9 + 1$ and $19 = 4 \cdot 5 - 1$.
+
+  (b) The cyclic factor collects the prime powers on which $t \equiv 1$, the dihedral factor those on which $t \equiv -1$ (part 3 of [[grp.classification.twice-odd-with-cyclic-half]]): $t = 19 \to C_9 \times D_5$, $t = 26 \to C_5 \times D_9$, $t = 8 \to C_7 \times D_9$, $t = 55 \to C_9 \times D_7$, and $t = 1$, $t = -1$ give the cyclic and the dihedral group.
+
+  (c) The groups on the list have an element of order $45$. In $C_3 \times C_{30}$ every element $x$ satisfies $x^{30} = e$, so no element has order $45$. Its subgroup of index $2$ is $C_3 \times C_{15}$, not cyclic.
+source:
+  path: lessons/groups/classification/09-order-30.md
+  first: 534
+  last: 560
+solves: x.grp.classification.order-30.07
+techniques: []
+references:
+- grp.classification.order-30
+- grp.classification.twice-odd-with-cyclic-half
+- grp.homs.aut-of-cyclic
+- grp.zoo.units-mod-n
+annotations:
+  technique_note:
+  - None from the registry. The solution solves the congruence one prime power at a time and recombines
+    the residues by the Chinese remainder theorem.
+  related_uses:
+  - The same splitting of $t^2 \equiv 1$ appears in the opening pair and in Proof A of [[grp.classification.order-30]];
+    the units modulo $n$ are described in [[grp.homs.aut-of-cyclic]] and [[grp.zoo.units-mod-n]].

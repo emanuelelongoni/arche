@@ -1,0 +1,52 @@
+id: x.grp.nilpotent.finite-characterisation.16.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  (a), (b) One line of search: a group that contains $S_3$, or any non-nilpotent proper subgroup, is not minimal; so look at groups whose small subgroups are all nilpotent. Going through the non-nilpotent groups of each order:
+
+  | order | group | normal Sylow subgroup | the other Sylow subgroup |
+  |---|---|---|---|
+  | $6$ | $S_3$ | $C_3$ | $C_2$, three of them |
+  | $10$ | $D_5$ | $C_5$ | $C_2$, five of them |
+  | $12$ | $A_4$ | $V_4$ | $C_3$, four of them |
+  | $12$ | $\mathrm{Dic}_3$ | $C_3$ | $C_4$, three of them |
+  | $14$ | $D_7$ | $C_7$ | $C_2$, seven of them |
+  | $20$ | $\mathrm{Dic}_5$ | $C_5$ | $C_4$, five of them |
+  | $21$ | $C_7 \rtimes C_3$ | $C_7$ | $C_3$, seven of them |
+  | $22$ | $D_{11}$ | $C_{11}$ | $C_2$, eleven of them |
+  | $24$ | $SL_2(\mathbb{F}_3)$ | $Q_8$ | $C_3$, four of them |
+  | $24$ | $C_3 \rtimes C_8$ | $C_3$ | $C_8$, three of them |
+
+  Here $C_7 \rtimes C_3$ is $C_7$ with a generator of $C_3$ acting by $x \mapsto x^2$ (the only other non-trivial action, $x \mapsto x^4$, is the same one for the other generator of $C_3$, so it gives an isomorphic group), and $C_3 \rtimes C_8$ is $C_3$ with a generator of $C_8$ acting by inversion, so that the subgroup of order $4$ of $C_8$ is the kernel of the action (and inversion is the only non-trivial automorphism of $C_3$, so there is only one such group). In each, every proper subgroup is nilpotent; the script checks this for all ten by listing their subgroups. For example in $\mathrm{Dic}_3$ the proper subgroups are $\lbrace e \rbrace$, $\langle b^2 \rangle$, $\langle a \rangle$, the three cyclic groups of order $4$ and $\langle a, b^2 \rangle \cong C_6$. Many non-nilpotent groups are not minimal: $D_6$, $D_9$, $C_3 \times S_3$, $D_{10}$, $F_{20}$, $S_4$, $C_2 \times A_4$ each contain a copy of $S_3$, $D_5$ or $A_4$. Checking that the ten are *all* of them needs the list of groups of each order up to $24$, which this solution takes as known.
+
+  (c) *Conjecture.* The order of a minimal non-nilpotent group has exactly two prime divisors; exactly one Sylow subgroup is normal; and the other Sylow subgroup is cyclic. All ten groups fit. This is Schmidt's theorem ([[grp.nilpotent.schmidt-minimal-non-nilpotent]]); its proof uses a minimal counterexample and is beyond this lesson.
+
+  (d) If $G = A \times B$ with $A$ and $B$ non-trivial, both are proper subgroups (identified with $A \times \lbrace e \rbrace$ and $\lbrace e \rbrace \times B$), so both are nilpotent, and so is their product ([[grp.nilpotent.closure-properties]]); the coprimality is not even needed. If every Sylow subgroup of $G$ were normal, $G$ would be nilpotent by [[grp.nilpotent.finite-characterisation]]. So at least one Sylow subgroup is not normal. $\blacksquare$
+
+  A reader might also find: every proper quotient of a minimal non-nilpotent group is nilpotent or minimal non-nilpotent; and in each of the ten, the non-normal Sylow subgroup $Q$ has its subgroup of index $q$ central (for $\mathrm{Dic}_3$, $\langle b^2 \rangle$; for $C_3 \rtimes C_8$, the subgroup of order $4$).
+source:
+  path: lessons/groups/nilpotent/06-finite-characterisation.md
+  first: 803
+  last: 845
+solves: x.grp.nilpotent.finite-characterisation.16
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]], [[tech.tabulate-and-guess]].'
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.search-the-small-groups-first]], [[tech.tabulate-and-guess]].'
+references:
+- grp.nilpotent.closure-properties
+- grp.nilpotent.false-proper-subgroups-nilpotent
+- grp.nilpotent.finite-characterisation
+- grp.nilpotent.schmidt-minimal-non-nilpotent
+- grp.solvable.burnside-paqb
+- grp.solvable.schur-zassenhaus
+- tech.search-the-small-groups-first
+- tech.tabulate-and-guess
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]], [[tech.tabulate-and-guess]].'
+  related_uses:
+  - Minimal counterexamples are the tool of [[grp.solvable.burnside-paqb]] and [[grp.solvable.schur-zassenhaus]];
+    the groups found here are the smallest witnesses for [[grp.nilpotent.false-proper-subgroups-nilpotent]].

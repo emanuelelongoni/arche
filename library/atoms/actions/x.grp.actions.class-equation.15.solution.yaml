@@ -1,0 +1,56 @@
+id: x.grp.actions.class-equation.15.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  (a) Both have centre of order $2$ and the class equation $8 = 1 + 1 + 2 + 2 + 2$ (the pair, and Exercise 1). Both have $5$ classes.
+
+  (b) *Guess.* $|Z(G)| = p$; every non-central class has $p$ elements; so the class equation is $p^3 = p + p \cdot (p^2 - 1)$, with $p$ classes of size $1$ and $p^2 - 1$ classes of size $p$, and $p^2 + p - 1$ classes in all. For $p = 2$ that is $8 = 2 + 2 \cdot 3$ and $5$ classes, matching (a).
+
+  (c) *Centre.* By [[grp.pgroups.centre-nontrivial]], $|Z(G)| \ne 1$, and it divides $p^3$. It is not $p^3$, since $G$ is not abelian. If it were $p^2$, then $G / Z(G)$ would have order $p$ and be cyclic, so $G$ would be abelian ([[grp.cosets.quotient-by-centre-cyclic]]). So $|Z(G)| = p$.
+
+  *Classes.* Let $a \notin Z(G)$. Then $C_G(a)$ contains $Z(G)$ and $a$, so $|C_G(a)| > p$; and $C_G(a) \ne G$ because $a$ is not central. Its order divides $p^3$, so it is $p^2$, and $|\mathrm{cl}(a)| = p^3 / p^2 = p$ ([[grp.actions.class-size-is-centraliser-index]]).
+
+  *Count.* The $p^3 - p$ non-central elements fall into classes of size $p$, so there are $(p^3 - p)/p = p^2 - 1$ of them; with the $p$ central elements, each a class, that gives $p^2 + p - 1$ classes. $\blacksquare$
+
+  For $p = 3$ there are two non-abelian groups of order $27$, the upper unitriangular $3 \times 3$ matrices over the field with three elements ([[grp.zoo.heisenberg-p]]) and $C_9 \rtimes C_3$; each has centre of order $3$ and $11$ classes, as predicted.
+
+  (d) No, for every prime $p$: there are non-abelian groups of order $p^4$ with centre of order $p^2$ and others with centre of order $p$, and the order of the centre is part of the class equation.
+
+  *Centre of order $p^2$.* Let $H$ be a non-abelian group of order $p^3$, for instance the group of upper unitriangular $3 \times 3$ matrices over the field with $p$ elements ([[grp.zoo.heisenberg-p]]), and let $G = H \times C_p$, with componentwise product. It has order $p^4$ and is not abelian, since $H$ is not. An element $(h, c)$ commutes with every $(h', c')$ exactly when $h$ commutes with every $h'$, because $C_p$ is abelian; so $Z(G) = Z(H) \times C_p$, which has order $p \cdot p = p^2$ by (c). For a non-central $(h, c)$ the same reasoning gives $C_G((h, c)) = C_H(h) \times C_p$, of order $p^2 \cdot p = p^3$ by (c), so every non-central class has $p$ elements and the class equation is $p^4 = p^2 + p \cdot (p^3 - p)$. For $p = 2$, take $H = D_4$ (the unitriangular group over the field with two elements is isomorphic to $D_4$; $H = Q_8$ would do as well and gives the same class sizes); the list of all class sizes of $D_4 \times C_2$ is $16 = 1 + 1 + 1 + 1 + 2 + 2 + 2 + 2 + 2 + 2$, with $10$ classes: each class of $D_4 \times C_2$ is a class of $D_4$ paired with one element of $C_2$.
+
+  *Centre of order $p$, for $p = 2$.* $D_8$, of order $16$, has centre $\lbrace e, r^4 \rbrace$ and class equation $16 = 1 + 1 + 2 + 2 + 2 + 4 + 4$ (Exercise 7 with $n = 8$), with $7$ classes. It also shows that classes of size $p^2$ can occur.
+
+  *Centre of order $p$, for odd $p$.* Write elements of $\mathbb{F}_p^3$ as columns, let $J$ be the $3 \times 3$ matrix with $1$ on the diagonal and just above it and $0$ elsewhere, and write $J = I + M$, so that $M e_1 = 0$, $M e_2 = e_1$, $M e_3 = e_2$ and $M^3 = 0$. For an integer $t \ge 0$ the binomial theorem (valid because $I$ and $M$ commute) gives $J^t = I + tM + \binom{t}{2} M^2$. For $t = p$ odd, $p$ divides both $p$ and $\binom{p}{2} = p(p-1)/2$, so $J^p = I$; and for $0 < t < p$, $J^t e_2 = e_2 + t e_1 \ne e_2$, so $J^t \ne I$. Let $G$ be the set of pairs $(v, t)$ with $v \in \mathbb{F}_p^3$ and $t$ an integer modulo $p$, with product $(v, t)(w, u) = (v + J^t w, t + u)$. Since $J$ has order $p$, this is the semidirect product $\mathbb{F}_p^3 \rtimes C_p$ ([[grp.products.semidirect-product]]), a group of order $p^4$. Its centre:
+
+  - If $(v, t)$ is central with $t \ne 0$, compare $(v, t)(w, 0) = (v + J^t w, t)$ with $(w, 0)(v, t) = (w + v, t)$: then $J^t w = w$ for every $w$, so $J^t = I$, which fails for $0 < t < p$. So central elements have $t = 0$.
+  - $(v, 0)$ commutes with $(w, u)$ exactly when $v + w = w + J^u v$, that is $J^u v = v$. This holds for every $u$ exactly when $Jv = v$, that is $Mv = 0$, that is $v$ is a multiple of $e_1$.
+
+  So $Z(G) = \lbrace (c e_1, 0) : c \in \mathbb{F}_p \rbrace$ has order $p$, and $G$ is not abelian. Its class equation begins $p^4 = p + \dots$, while that of $H \times C_p$ begins $p^4 = p^2 + \dots$. (For $p = 2$ this construction fails, since $J^2 = I + M^2 \ne I$ over $\mathbb{F}_2$; $D_8$ takes its place.)
+
+  *What else a reader might find.* For order $p^3$ the class sizes $1$ and $p$ forced the number of classes. For larger $p$-groups something weaker survives: every class size is a power of $p$, and every power of $p$ is $1$ more than a multiple of $p - 1$, so the number of classes is congruent to $|G|$ modulo $p - 1$. The argument of (c) also shows that in any group, a centraliser of a non-central element strictly contains the centre.
+source:
+  path: lessons/groups/actions/06-class-equation.md
+  first: 771
+  last: 812
+solves: x.grp.actions.class-equation.15
+techniques:
+- atom: tech.rule-out-cyclic-central-quotient
+  citation: '[[tech.rule-out-cyclic-central-quotient]], in (c). The count of classes in (c) applies the
+    class-size theorem directly and sets up no action.'
+references:
+- grp.actions.class-size-is-centraliser-index
+- grp.actions.orbit-counting
+- grp.cosets.quotient-by-centre-cyclic
+- grp.pgroups.centre-nontrivial
+- grp.pgroups.order-p-cubed
+- grp.products.semidirect-product
+- grp.zoo.heisenberg-p
+- tech.rule-out-cyclic-central-quotient
+annotations:
+  technique_note:
+  - '[[tech.rule-out-cyclic-central-quotient]], in (c). The count of classes in (c) applies the class-size
+    theorem directly and sets up no action.'
+  related_uses:
+  - The groups of order $p^3$ are classified in [[grp.pgroups.order-p-cubed]]. The squeeze on $|Z(G)|$
+    is Exercise 8 one order up. Counting classes by centraliser orders is the subject of [[grp.actions.orbit-counting]].

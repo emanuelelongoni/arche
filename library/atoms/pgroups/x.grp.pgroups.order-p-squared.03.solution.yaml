@@ -1,0 +1,26 @@
+id: x.grp.pgroups.order-p-squared.03.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** (3) Since $(gZ)^i = g^i Z$, the element $a$ lies in its own coset $aZ = g^i Z$, so $a = g^i z$ for some $z \in Z$; likewise $b = g^j w$ for some $w \in Z$.
+
+  The equality $(gZ)^i = g^i Z$ is the rule for multiplying cosets, $(xZ)(yZ) = xyZ$, applied $\lvert i \rvert$ times (for negative $i$, together with $(gZ)^{-1} = g^{-1}Z$). And $a = ae \in aZ$. Step (3) is where an equality of cosets becomes a statement about elements: $aZ = g^i Z$ means $(g^i)^{-1} a \in Z$, which is the same as $a = g^i z$ with $z \in Z$. Steps (4) and (5) need the names $z$ and $w$ that step (3) introduces.
+source:
+  path: lessons/groups/pgroups/02-order-p-squared.md
+  first: 391
+  last: 413
+solves: x.grp.pgroups.order-p-squared.03
+techniques:
+- atom: tech.turn-coset-equality-into-membership
+  citation: '[[tech.turn-coset-equality-into-membership]].'
+references:
+- grp.cosets.coset
+- grp.cosets.quotient-by-centre-cyclic
+- tech.turn-coset-equality-into-membership
+annotations:
+  technique_note:
+  - '[[tech.turn-coset-equality-into-membership]].'
+  related_uses:
+  - The proof that a coset is determined by any of its elements ([[grp.cosets.coset]]); [[grp.cosets.quotient-by-centre-cyclic]],
+    whose proof this is; Exercise 7, where the same rewriting exposes a wrong step.

@@ -1,0 +1,25 @@
+id: grp.products.eg-group-acting-on-itself-by-conjugation
+kind: example
+cluster: products
+status: draft
+body: '**Example ($G \rtimes G$ under conjugation; the holomorph of $S_3$).** For any group $G$, part
+  2 of [[grp.products.inner-action-gives-direct-product]] gives $G \rtimes G \cong G \times G$ when $G$
+  acts on itself by conjugation. For abelian $G$ this is empty, since conjugation is then the trivial
+  action. For $G = S_3$ the action is injective, because $Z(S_3)$ is trivial, and every automorphism of
+  $S_3$ is a conjugation ([[grp.homs.aut-of-s3]]); so $h \mapsto c_h$ is an isomorphism $S_3 \to \operatorname{Aut}(S_3)$,
+  and $S_3 \rtimes S_3$ under conjugation is the holomorph of $S_3$ with its second factor relabelled
+  ([[grp.products.holomorph]], [[grp.products.semidirect-relabel-factors]]). So $\operatorname{Hol}(S_3)
+  \cong S_3 \times S_3$, which is the case $G = S_3$ of [[grp.products.holomorph-of-complete-group]].
+  Under $(n, h) \mapsto (nh, h)$ the complement $\widehat{H} = \lbrace (e, h) \rbrace$ goes to the diagonal
+  $\lbrace (h, h) \rbrace$ of $G \times G$, and the complement that commutes with $\widehat{N}$ is $\lbrace
+  (h^{-1}, h) \rbrace$.'
+source:
+  path: lessons/groups/products/12-semidirect-isomorphism-criterion.md
+  first: 477
+  last: 479
+references:
+- grp.homs.aut-of-s3
+- grp.products.holomorph
+- grp.products.holomorph-of-complete-group
+- grp.products.inner-action-gives-direct-product
+- grp.products.semidirect-relabel-factors

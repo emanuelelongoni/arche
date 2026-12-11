@@ -1,0 +1,29 @@
+id: x.grp.zoo.alternating-group-a4.08.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** B, E, D, A. Lines C and F do not belong.
+
+  The order is forced, because each line after the first starts from the conclusion of the line before it: B shows that $A_4 / V$ is abelian, which E uses to get $D \le V$; D uses $D \le V$ to get that $D$ is $1$ or $V$; and A uses that to conclude $D = V$. No other order of B, D, E, A has every line's premise proved before it.
+
+  C draws a true conclusion from the wrong reason: that $V$ is abelian says the derived subgroup of $V$ is trivial, not that the derived subgroup of $A_4$ lies in $V$; what puts $D$ inside $V$ is that the quotient $A_4 / V$ is abelian (line E). F is false: the commutator of $(1\,2\,3)$ and $(1\,2\,4)$ is a double transposition, and no commutator is a 3-cycle, since all commutators lie in $D = V$.
+
+  For the record, the products in A: $(1\,2\,3)(1\,2)(3\,4) = (1\,3\,4)$ while $(1\,2)(3\,4)(1\,2\,3) = (2\,4\,3)$.
+source:
+  path: lessons/groups/zoo/09-alternating-group-a4.md
+  first: 682
+  last: 708
+solves: x.grp.zoo.alternating-group-a4.08
+techniques:
+- atom: tech.abelianise
+  citation: '[[tech.abelianise]]: the proof uses that a map to an abelian quotient kills the derived subgroup.'
+references:
+- grp.zoo.dn
+- grp.zoo.s4
+- tech.abelianise
+annotations:
+  technique_note:
+  - '[[tech.abelianise]]: the proof uses that a map to an abelian quotient kills the derived subgroup.'
+  related_uses:
+  - The derived subgroup of $S_4$ is found the same way ([[grp.zoo.s4]]), and so is that of $D_n$ ([[grp.zoo.dn]]).

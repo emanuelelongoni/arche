@@ -1,0 +1,23 @@
+id: grp.order.one-sided-inverses
+kind: statement
+cluster: order
+status: draft
+body: |-
+  **Theorem (one-sided inverses).** Let $f \colon X \to Y$ be a map.
+
+  1. If $X$ is not empty, $f$ has a *left inverse*, a map $g \colon Y \to X$ with $g \circ f = \mathrm{id}_X$, if and only if $f$ is injective.
+  2. $f$ has a *right inverse*, a map $h \colon Y \to X$ with $f \circ h = \mathrm{id}_Y$, if and only if $f$ is surjective.
+  3. If $f$ has a left inverse $g$ and a right inverse $h$, then $g = h$. So $f$ has a *two-sided inverse* if and only if $f$ is bijective, and the two-sided inverse, written $f^{-1}$, is unique.
+
+  The hypothesis that $X$ is not empty is used only in statement 1, and only for "injective implies a left inverse exists" ([[grp.order.false-injective-has-left-inverse]]).
+source:
+  path: lessons/groups/order/01-sets-families-multisets.md
+  first: 185
+  last: 193
+references:
+- grp.order.false-injective-has-left-inverse
+relations:
+- relation: uses
+  target: grp.order.axiom-of-choice
+  reason: The right-inverse half of the proof chooses one point in each fibre of a surjection; when there
+    are infinitely many fibres that choice is an instance of the axiom of choice.

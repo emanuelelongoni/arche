@@ -1,0 +1,25 @@
+id: grp.cosets.false-normal-product-has-normal-factor.witness
+kind: witness
+cluster: cosets
+status: draft
+body: |-
+  In $D_4$ let $H = \langle s \rangle$ and $K = \langle r^2 s \rangle$. Since $r^2$ is central, $s \cdot r^2 s = r^2$, so $HK = \lbrace e, s, r^2 s, r^2 \rbrace$, the four-group $V$, which is normal ([[x.grp.cosets.normal-subgroups.02]]). Neither factor is normal: $r s r^{-1} = r^2 s \notin H$ and $r (r^2 s) r^{-1} = r^4 s = s \notin K$. A witness with $HK = G$: in $S_4$ let $D$ be the symmetries of the square with corners $1, 2, 3, 4$ in order, of order $8$, and $S$ the permutations fixing $4$, of order $6$; then $DS = S_4$ ([[grp.cosets.eg-factorisations-of-s4]]), and neither factor is normal, since the normal subgroups of $S_4$ have orders $1, 4, 12, 24$ ([[grp.cosets.eg-normal-subgroups-of-s4]]). See also [[grp.cosets.false-factorisation-needs-normal-factor]].
+
+  No group of order less than $8$ is a witness: such a group is abelian, where every subgroup is normal ([[grp.cosets.abelian-all-normal]]), or $S_3$ ([[grp.classification.order-up-to-7]]). The normal subgroups of $S_3 = D_3$ are $\lbrace e \rbrace$, $A_3$ and $S_3$ ([[x.grp.cosets.normal-subgroups.18]]), so its non-normal subgroups are the three subgroups $\langle (1\,2) \rangle$, $\langle (1\,3) \rangle$, $\langle (2\,3) \rangle$ of order $2$ (by Lagrange's theorem any other subgroup has order $1$, $3$ or $6$, and a subgroup of order $3$ consists of $e$ and two elements of order $3$, the two $3$-cycles, so it is $A_3$); a product of one of them with itself is itself, not normal, and two different ones meet in $\lbrace e \rbrace$, so their product has $2 \cdot 2 / 1 = 4$ elements ([[grp.cosets.product-formula]]) and is not a subgroup, since $4$ does not divide $6$ ([[grp.cosets.lagrange]]). The script also checks all pairs in $S_3$.
+
+  *Where the argument fails.* Normality of $HK$ is a property of the set $HK$; conjugation may move $H$ and $K$ around inside $HK$, as $r$ swaps $\langle s \rangle$ and $\langle r^2 s \rangle$ inside $V$.
+source:
+  path: lessons/groups/cosets/09-normal-calculus.md
+  first: 500
+  last: 510
+refutes: grp.cosets.false-normal-product-has-normal-factor
+references:
+- grp.classification.order-up-to-7
+- grp.cosets.abelian-all-normal
+- grp.cosets.eg-factorisations-of-s4
+- grp.cosets.eg-normal-subgroups-of-s4
+- grp.cosets.false-factorisation-needs-normal-factor
+- grp.cosets.lagrange
+- grp.cosets.product-formula
+- x.grp.cosets.normal-subgroups.02
+- x.grp.cosets.normal-subgroups.18

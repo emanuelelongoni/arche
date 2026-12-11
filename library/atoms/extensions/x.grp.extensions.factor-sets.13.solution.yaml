@@ -1,0 +1,33 @@
+id: x.grp.extensions.factor-sets.13.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  The maps $\delta(a) = t \cdot a - a$ and $N$ are homomorphisms $A \to A$, with $\ker \delta = A^Q$, $\operatorname{im} \delta = (t - 1)A$, $\ker N = K$ and $\operatorname{im} N = N(A)$.
+
+  *$(t - 1)A \le K$.* $N(t \cdot a) = t \cdot a + t^2 \cdot a + \cdots + t^n \cdot a = N(a)$, since $t^n \cdot a = a$. So $N(t \cdot a - a) = 0$.
+
+  *The count.* By the first isomorphism theorem, $A / \ker \delta \cong \operatorname{im} \delta$ and $A / \ker N \cong \operatorname{im} N$, so by Lagrange's theorem $|A| = |A^Q|\, |(t - 1)A| = |K|\, |N(A)|$. By [[grp.extensions.h2-of-cyclic]],
+
+  $$|H^2(Q, A)| = \frac{|A^Q|}{|N(A)|} = \frac{|A| / |(t - 1)A|}{|A| / |K|} = \frac{|K|}{|(t - 1)A|} .$$
+
+  *The example.* For $t \cdot a = -a$ on $\mathbb{Z}/m$, $N(a) = a - a = 0$, so $K = A$, and $(t - 1)A = \lbrace -2a \rbrace = 2A$. So $|H^2| = |A / 2A|$, which is $2$ for even $m$ and $1$ for odd $m$, in agreement with [[grp.extensions.eg-inverting-cyclic-index-two]].
+source:
+  path: lessons/groups/extensions/03-factor-sets.md
+  first: 707
+  last: 728
+solves: x.grp.extensions.factor-sets.13
+techniques: []
+references:
+- grp.extensions.eg-inverting-cyclic-index-two
+- grp.extensions.h1-of-cyclic
+- grp.extensions.h2-of-cyclic
+- grp.extensions.transfer
+annotations:
+  technique_note:
+  - None from the registry. The solution applies the first isomorphism theorem to two endomorphisms of
+    $A$ and divides.
+  related_uses:
+  - The quotient $K / (t - 1)A$ is the first cohomology group of a cyclic group ([[grp.extensions.h1-of-cyclic]]),
+    so the exercise shows that $H^1$ and $H^2$ of a cyclic group acting on a finite module have the same
+    order. The same pair of maps, $t - 1$ and $N$, appears in the transfer ([[grp.extensions.transfer]]).

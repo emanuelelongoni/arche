@@ -1,0 +1,63 @@
+id: grp.products.unique-nontrivial-action-of-prime.proof-one-subgroup-of-order-p-up-to-conjugacy
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof of the theorem on an acting group of prime order.**
+
+  *Idea.* A non-trivial action of $C_p$ is the choice of a subgroup of order $p$ in $\operatorname{Aut}(N)$ together with a generator of it; the generator does not matter by the theorem on a cyclic acting group.
+
+  *Part 1.* Let $\varphi : C_p \to \operatorname{Aut}(N)$ be non-trivial. Its kernel is a subgroup of $C_p$ other than $C_p$, and the order of a subgroup divides $p$ ([[grp.cosets.lagrange]]), so the kernel is trivial: $\varphi$ is injective and its image has order $p$. Since $C_p$ is finite cyclic, parts 1 and 2 of [[grp.products.semidirect-cyclic-acting-group]] say that two homomorphisms from $C_p$ are equivalent if and only if their images are conjugate. So sending the equivalence class of a non-trivial $\varphi$ to the conjugacy class of the subgroup $\varphi(C_p)$ is well defined and injective. It is surjective onto the classes of subgroups of order $p$: if $P \le \operatorname{Aut}(N)$ has order $p$, choose $\gamma \ne \mathrm{id}$ in $P$; then $\gamma$ has order $p$ and generates $P$, and sending a generator of $C_p$ to $\gamma$ defines a homomorphism with image $P$ ([[grp.homs.homs-from-cyclic]]).
+
+  *Part 2.* By part 1, if all subgroups of order $p$ are conjugate then any two non-trivial actions are equivalent, and equivalent actions give isomorphic products by [[grp.products.semidirect-isomorphism-criterion]].
+
+  *Part 3.* A finite cyclic group has at most one subgroup of each order ([[grp.foundations.subgroups-of-cyclic]]), and an infinite cyclic group has no subgroup of order $p$ at all, since a non-identity power of its generator has infinite order. So in a cyclic $\operatorname{Aut}(N)$ there is at most one subgroup of order $p$. Now let $\operatorname{Aut}(N)$ be finite with cyclic Sylow $p$-subgroups, and let $P, P'$ be subgroups of order $p$. Each lies in a Sylow $p$-subgroup ([[grp.sylow.containment]]), say $P \le S$ and $P' \le S'$, and there is $\gamma$ with $\gamma S \gamma^{-1} = S'$ ([[grp.sylow.conjugacy]]). Then $\gamma P \gamma^{-1}$ and $P'$ are subgroups of order $p$ of the cyclic group $S'$, so they are equal. If $p$ divides $|\operatorname{Aut}(N)|$ and $p^2$ does not, the Sylow $p$-subgroups have order $p$ and are cyclic. $\blacksquare$
+source:
+  path: lessons/groups/products/12-semidirect-isomorphism-criterion.md
+  first: 338
+  last: 352
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.products.semidirect-cyclic-acting-group]], [[grp.products.semidirect-isomorphism-criterion]],
+    [[grp.homs.homs-from-cyclic]], [[grp.foundations.subgroups-of-cyclic]], [[grp.cosets.lagrange]], [[grp.sylow.containment]],
+    [[grp.sylow.conjugacy]].'
+- atom: grp.foundations.subgroups-of-cyclic
+  citation: '[[grp.products.semidirect-cyclic-acting-group]], [[grp.products.semidirect-isomorphism-criterion]],
+    [[grp.homs.homs-from-cyclic]], [[grp.foundations.subgroups-of-cyclic]], [[grp.cosets.lagrange]], [[grp.sylow.containment]],
+    [[grp.sylow.conjugacy]].'
+- atom: grp.homs.homs-from-cyclic
+  citation: '[[grp.products.semidirect-cyclic-acting-group]], [[grp.products.semidirect-isomorphism-criterion]],
+    [[grp.homs.homs-from-cyclic]], [[grp.foundations.subgroups-of-cyclic]], [[grp.cosets.lagrange]], [[grp.sylow.containment]],
+    [[grp.sylow.conjugacy]].'
+- atom: grp.products.semidirect-cyclic-acting-group
+  citation: '[[grp.products.semidirect-cyclic-acting-group]], [[grp.products.semidirect-isomorphism-criterion]],
+    [[grp.homs.homs-from-cyclic]], [[grp.foundations.subgroups-of-cyclic]], [[grp.cosets.lagrange]], [[grp.sylow.containment]],
+    [[grp.sylow.conjugacy]].'
+- atom: grp.products.semidirect-isomorphism-criterion
+  citation: '[[grp.products.semidirect-cyclic-acting-group]], [[grp.products.semidirect-isomorphism-criterion]],
+    [[grp.homs.homs-from-cyclic]], [[grp.foundations.subgroups-of-cyclic]], [[grp.cosets.lagrange]], [[grp.sylow.containment]],
+    [[grp.sylow.conjugacy]].'
+- atom: grp.sylow.conjugacy
+  citation: '[[grp.products.semidirect-cyclic-acting-group]], [[grp.products.semidirect-isomorphism-criterion]],
+    [[grp.homs.homs-from-cyclic]], [[grp.foundations.subgroups-of-cyclic]], [[grp.cosets.lagrange]], [[grp.sylow.containment]],
+    [[grp.sylow.conjugacy]].'
+- atom: grp.sylow.containment
+  citation: '[[grp.products.semidirect-cyclic-acting-group]], [[grp.products.semidirect-isomorphism-criterion]],
+    [[grp.homs.homs-from-cyclic]], [[grp.foundations.subgroups-of-cyclic]], [[grp.cosets.lagrange]], [[grp.sylow.containment]],
+    [[grp.sylow.conjugacy]].'
+legacy_target: grp.products.unique-nontrivial-action-of-prime
+references:
+- grp.cosets.lagrange
+- grp.foundations.subgroups-of-cyclic
+- grp.homs.homs-from-cyclic
+- grp.products.semidirect-cyclic-acting-group
+- grp.products.semidirect-isomorphism-criterion
+- grp.sylow.conjugacy
+- grp.sylow.containment
+annotations:
+  uses_note:
+  - '[[grp.products.semidirect-cyclic-acting-group]], [[grp.products.semidirect-isomorphism-criterion]],
+    [[grp.homs.homs-from-cyclic]], [[grp.foundations.subgroups-of-cyclic]], [[grp.cosets.lagrange]], [[grp.sylow.containment]],
+    [[grp.sylow.conjugacy]].'
+  packaging:
+  - Direct.

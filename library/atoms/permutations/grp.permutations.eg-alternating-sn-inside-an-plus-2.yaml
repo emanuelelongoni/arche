@@ -1,0 +1,13 @@
+id: grp.permutations.eg-alternating-sn-inside-an-plus-2
+kind: example
+cluster: permutations
+status: draft
+body: |-
+  **Example ($S_n$ inside $A_{n+2}$).** View $S_n$ inside $S_{n+2}$ as the permutations fixing $n + 1$ and $n + 2$, and let $t = (n{+}1\;\,n{+}2)$. Define $\phi(\sigma) = \sigma$ if $\sigma$ is even and $\phi(\sigma) = \sigma t$ if $\sigma$ is odd. Then $\phi(\sigma)$ is always even. Writing $\phi(\sigma) = \sigma t^{\varepsilon(\sigma)}$ with $\varepsilon(\sigma) = 0$ or $1$ according as $\sigma$ is even or odd, we have $\varepsilon(\sigma\tau) \equiv \varepsilon(\sigma) + \varepsilon(\tau) \pmod 2$ because $\operatorname{sgn}$ is a homomorphism; and $t$ commutes with every element of $S_n$ (disjoint supports) and $t^2 = e$. So $\phi(\sigma)\phi(\tau) = \sigma t^{\varepsilon(\sigma)} \tau t^{\varepsilon(\tau)} = \sigma\tau\, t^{\varepsilon(\sigma) + \varepsilon(\tau)} = \phi(\sigma\tau)$, and $\phi$ is a homomorphism. It is injective, because $\phi(\sigma)$ agrees with $\sigma$ on $\lbrace 1, \dots, n \rbrace$. For $n = 3$ the image in $A_5$ is
+
+  $$\lbrace e,\ (1\,2\,3),\ (1\,3\,2),\ (1\,2)(4\,5),\ (1\,3)(4\,5),\ (2\,3)(4\,5) \rbrace .$$
+source:
+  path: lessons/groups/permutations/06-alternating-group.md
+  first: 423
+  last: 427
+references: []

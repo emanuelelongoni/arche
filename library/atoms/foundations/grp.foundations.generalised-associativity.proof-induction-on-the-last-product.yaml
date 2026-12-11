@@ -1,0 +1,38 @@
+id: grp.foundations.generalised-associativity.proof-induction-on-the-last-product
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof A of generalised associativity: every bracketing equals the left-normed product.**
+
+  *Idea.* Instead of comparing two arbitrary bracketings, compare each one with a fixed one, the left-normed product. Split a bracketing at its outermost product; each half is left-normed by induction, and a lemma joins two left-normed products into one by moving the last factor across, one associative step at a time.
+
+  *Lemma.* For $n \ge 2$ and $1 \le k < n$: $L(a_1, \dots, a_k)\, L(a_{k+1}, \dots, a_n) = L(a_1, \dots, a_n)$.
+
+  *Proof of the lemma,* by induction on $n - k$. If $n - k = 1$, then $L(a_{k+1}, \dots, a_n) = L(a_n) = a_n$, and the left side is $L(a_1, \dots, a_{n-1})\, a_n$, which is $L(a_1, \dots, a_n)$ by definition. Let $n - k \ge 2$ and suppose the lemma holds whenever the second part has fewer than $n - k$ factors. The sequence $a_{k+1}, \dots, a_n$ has at least two terms, so by definition $L(a_{k+1}, \dots, a_n) = L(a_{k+1}, \dots, a_{n-1})\, a_n$. Hence
+
+  $$\begin{aligned} L(a_1, \dots, a_k)\, L(a_{k+1}, \dots, a_n) &= L(a_1, \dots, a_k) \bigl( L(a_{k+1}, \dots, a_{n-1})\, a_n \bigr) \\ &= \bigl( L(a_1, \dots, a_k)\, L(a_{k+1}, \dots, a_{n-1}) \bigr)\, a_n \\ &= L(a_1, \dots, a_{n-1})\, a_n \\ &= L(a_1, \dots, a_n) . \end{aligned}$$
+
+  The second line is the associative law. The third is the induction hypothesis for the sequence $a_1, \dots, a_{n-1}$ split after $a_k$, whose second part has $n - 1 - k$ factors. The fourth is the definition of $L$. This proves the lemma.
+
+  *The theorem,* by strong induction on $n$: every bracketed product of $a_1, \dots, a_n$ equals $L(a_1, \dots, a_n)$. For $n = 1$ the only bracketed product is $a_1 = L(a_1)$. Let $n \ge 2$ and suppose the claim for every number of factors less than $n$. A bracketed product of $a_1, \dots, a_n$ is $xy$ with $x$ a bracketed product of $a_1, \dots, a_k$ and $y$ one of $a_{k+1}, \dots, a_n$, for some $1 \le k \le n - 1$. Both have fewer than $n$ factors, so by the induction hypothesis $x = L(a_1, \dots, a_k)$ and $y = L(a_{k+1}, \dots, a_n)$, and by the lemma $xy = L(a_1, \dots, a_n)$.
+
+  The displayed consequence $(a_1 \cdots a_k)(a_{k+1} \cdots a_n) = a_1 \cdots a_n$ is the lemma, read with the brackets dropped. $\blacksquare$
+source:
+  path: lessons/groups/foundations/01-binary-operations.md
+  first: 189
+  last: 208
+cited_uses:
+- atom: grp.foundations.semigroup
+  citation: '[[grp.foundations.semigroup]] (the associative law, once in each step of the lemma).'
+legacy_target: grp.foundations.generalised-associativity
+references:
+- grp.foundations.semigroup
+annotations:
+  uses_note:
+  - '[[grp.foundations.semigroup]] (the associative law, once in each step of the lemma).'
+  packaging:
+  - 'Two inductions: on $n - k$ for the lemma, then strong induction on $n$. The statement proved, that
+    each bracketing equals one fixed bracketing, is equivalent to "any two bracketings agree", since $L(a_1,
+    \dots, a_n)$ is itself a bracketing. It is not stronger; what the choice of a fixed bracketing gives
+    the induction is a definite value for each half, which the lemma then joins.'

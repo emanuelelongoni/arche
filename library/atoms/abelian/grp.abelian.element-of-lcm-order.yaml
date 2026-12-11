@@ -1,0 +1,15 @@
+id: grp.abelian.element-of-lcm-order
+kind: statement
+cluster: abelian
+status: draft
+body: |-
+  **Lemma (an element of order $\operatorname{lcm}(m, n)$).** Let $a$ and $b$ be commuting elements of a group, of finite orders $m$ and $n$. For each prime $p$, give $p$ to $m$ if $p$ occurs in $m$ to at least as high a power as in $n$, and to $n$ otherwise; let $m'$ be the product of the full powers of $p$ in $m$ over the primes given to $m$, and $n'$ the product of the full powers of $p$ in $n$ over the primes given to $n$. Then $m'$ divides $m$, $n'$ divides $n$, $\gcd(m', n') = 1$, $m' n' = \operatorname{lcm}(m, n)$, and
+
+  $$a^{m/m'}\, b^{n/n'} \quad \text{has order} \quad \operatorname{lcm}(m, n).$$
+
+  For instance, with $m = 12 = 2^2 \cdot 3$ and $n = 18 = 2 \cdot 3^2$, the prime $2$ goes to $m$ and $3$ to $n$, so $m' = 4$, $n' = 9$, and $a^3 b^2$ has order $36$.
+source:
+  path: lessons/groups/abelian/01-exponent.md
+  first: 122
+  last: 128
+references: []

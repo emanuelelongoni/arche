@@ -1,0 +1,26 @@
+id: grp.foundations.false-cube-law-abelian.witness
+kind: witness
+cluster: foundations
+status: draft
+body: |-
+  The Heisenberg group over $\mathbb{F}_3$ ([[grp.zoo.heisenberg-p]] with $p = 3$; see also [[grp.linear.heisenberg-group]]): the $3 \times 3$ matrices
+
+  $$\begin{pmatrix} 1 & x & z \\ 0 & 1 & y \\ 0 & 0 & 1 \end{pmatrix}, \qquad x, y, z \in \mathbb{F}_3 ,$$
+
+  with entries in the field of three elements, under matrix multiplication. There are $27$ of them. Write such a matrix as $M = I + N$ with $N$ zero on and below the diagonal. Then $N^3 = 0$, and $I$ commutes with $N$, so the binomial theorem applies:
+
+  $$M^3 = I + 3N + 3N^2 + N^3 = I ,$$
+
+  since $3 = 0$ in $\mathbb{F}_3$. A product of two such matrices is again one, by multiplying out, and the inverse of $M$ is $M^2$, which is again one; so the $27$ matrices form a group. In it every cube is $I$, so the cube law holds with both sides equal to $I$. It is not abelian: with $X$ having $x = 1$, $y = z = 0$ and $Y$ having $y = 1$, $x = z = 0$, the product $XY$ has $x = y = z = 1$, while $YX$ has $x = y = 1$ and $z = 0$.
+
+  *Where the argument fails.* Statement 4 of [[grp.foundations.cube-law]] needs cubing to be injective, which needs that no element has order $3$. Here every element other than $I$ has order $3$, and cubing sends everything to $I$. Statements 1 to 3 still hold: every cube is $I$, which is central. The same group shows that a group in which every cube is the identity need not be abelian, [[grp.foundations.false-exponent-three-abelian]], and Exercise 17 shows that no group of order less than $27$ is a witness.
+source:
+  path: lessons/groups/foundations/05-exponents.md
+  first: 438
+  last: 454
+refutes: grp.foundations.false-cube-law-abelian
+references:
+- grp.foundations.cube-law
+- grp.foundations.false-exponent-three-abelian
+- grp.linear.heisenberg-group
+- grp.zoo.heisenberg-p

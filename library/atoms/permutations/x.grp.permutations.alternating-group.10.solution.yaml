@@ -1,0 +1,31 @@
+id: x.grp.permutations.alternating-group.10.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answer.** For $n = 1, 2, 3$ the set is empty and generates $\lbrace e \rbrace$, which equals $A_1$ and $A_2$ but not $A_3$. For $n = 4$ it generates the Klein four-group $V = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace \ne A_4$. For $n = 5$ it generates $A_5$.
+
+  *$n \le 3$.* A product of two disjoint transpositions needs four points. The empty set generates the trivial subgroup. $A_1 = A_2 = \lbrace e \rbrace$, but $A_3$ has order $3$.
+
+  *$n = 4$.* The products of two different members of $P_4$ are computed in the non-example of this lesson: each is the third member. Each member is its own inverse. So $V = P_4 \cup \lbrace e \rbrace$ is closed under products and inverses and is the subgroup generated, of order $4 \ne 12$.
+
+  *$n = 5$.* The products of two disjoint transpositions are even, so they generate a subgroup of $A_5$. It contains every $3$-cycle, since $(c\,d\,e) = (a\,b)(c\,d) \cdot (a\,b)(d\,e)$ where $a, b$ are the two other points; for example $(1\,2)(3\,4) \cdot (1\,2)(4\,5) = (3\,4\,5)$. The $3$-cycles generate $A_5$.
+source:
+  path: lessons/groups/permutations/06-alternating-group.md
+  first: 751
+  last: 770
+solves: x.grp.permutations.alternating-group.10
+techniques:
+- atom: tech.reach-a-known-generating-set
+  citation: '[[tech.reach-a-known-generating-set]]: for $n = 5$ the given set is shown to produce every
+    $3$-cycle, a set already known to generate.'
+references:
+- grp.permutations.smaller-generating-sets-of-an
+- tech.reach-a-known-generating-set
+annotations:
+  technique_note:
+  - '[[tech.reach-a-known-generating-set]]: for $n = 5$ the given set is shown to produce every $3$-cycle,
+    a set already known to generate.'
+  related_uses:
+  - '[[grp.permutations.smaller-generating-sets-of-an]]; Exercise 11 does the same for cycles of a fixed
+    length.'

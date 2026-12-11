@@ -1,0 +1,30 @@
+id: grp.zoo.d4-automorphisms.proof-conjugate-inside-the-octagon-group.comparison
+kind: comparison
+cluster: zoo
+status: draft
+body: '**Comparing the two proofs.** Both need the same upper bound, $|\mathrm{Aut}(D_4)| \le 8$, from
+  the orders of the images of $r$ and $s$; they differ in how they produce eight automorphisms and identify
+  the group they form. Proof A checks each candidate with the recognition lemma and finds $\alpha$ and
+  $\beta$ by hand; it shows why the count is $2 \times 4$. Proof B produces all eight at once as conjugations
+  in a larger group and explains the outer automorphism: it is a symmetry of the octagon that is not a
+  symmetry of the square. Proof B generalises only in part. For every $n \ge 3$, $D_n$ sits inside $D_{2n}$
+  as the symmetries of the $2n$-gon that map the $n$-gon on every other vertex to itself, a subgroup of
+  index $2$, and conjugation gives a homomorphism $D_{2n} \to \mathrm{Aut}(D_n)$. Its kernel is again
+  the centre $\lbrace e, \rho^n \rbrace$ of $D_{2n}$ (the computation of the second paragraph, with $8$
+  replaced by $2n$: a reflection $\rho^k\sigma$ commutes with $\rho^2$ only if $\rho^4 = e$, impossible
+  for $n \ge 3$), so the image has order $4n/2 = 2n$. But $|\mathrm{Aut}(D_n)| = n\varphi(n)$, where $\varphi$
+  is Euler''s function: the automorphisms are the maps $r \mapsto r^a$, $s \mapsto s r^b$ with $a$ a unit
+  modulo $n$ ([[grp.zoo.dn-automorphisms]]), which act on the labels of the vertices as the maps $x \mapsto
+  ax + b$ of $\mathbb{Z}/n$. The two counts agree exactly when $\varphi(n) = 2$, that is for $n = 3, 4,
+  6$. For $n = 5$ conjugation inside $D_{10}$ gives $10$ of the $20$ automorphisms of $D_5$; the others,
+  with $a = \pm 2$, are not conjugations by any symmetry of the decagon, and Proof A''s count of generator
+  images is what finds them.'
+source:
+  path: lessons/groups/zoo/06-dihedral-group-of-order-8.md
+  first: 397
+  last: 414
+source_proof_group:
+- grp.zoo.d4-automorphisms.proof-count-generator-images
+- grp.zoo.d4-automorphisms.proof-conjugate-inside-the-octagon-group
+references:
+- grp.zoo.dn-automorphisms

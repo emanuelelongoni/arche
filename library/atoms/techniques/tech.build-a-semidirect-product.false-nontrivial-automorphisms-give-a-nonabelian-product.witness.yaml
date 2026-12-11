@@ -1,0 +1,14 @@
+id: tech.build-a-semidirect-product.false-nontrivial-automorphisms-give-a-nonabelian-product.witness
+kind: witness
+cluster: techniques
+status: draft
+body: |-
+  $N = H = C_3$. $\operatorname{Aut}(\mathbb{Z}/3) = \lbrace \mu_1, \mu_2 \rbrace$ has order $2$. A homomorphism $C_3 \to \operatorname{Aut}(\mathbb{Z}/3)$ sends the generator to an element whose order divides $3$ and $2$, so to the identity. Every $C_3 \rtimes C_3$ is $C_3 \times C_3$. This is the smallest witness: $\operatorname{Aut}(N)$ is trivial when $|N| \le 2$, so $|N| \ge 3$ and $|H| \ge 2$; the products $6$ and $8$ come from $|N| = 3$ or $4$ with $|H| = 2$, and each of $C_3$, $C_4$, $V_4$ has an automorphism of order $2$, which $C_2$ can act by. Order $15$ gives another witness: $\operatorname{Aut}(\mathbb{Z}/5)$ has order $4$ and $\operatorname{Aut}(\mathbb{Z}/3)$ has order $2$, so neither $C_5 \rtimes C_3$ nor $C_3 \rtimes C_5$ has a non-trivial action.
+
+  *The step that breaks.* A homomorphism $H \to \operatorname{Aut}(N)$ sends $h$ to an element whose order divides the order of $h$. So the image of $H$ is a quotient of $H$ sitting inside $\operatorname{Aut}(N)$, and its order divides both $|H|$ and $|\operatorname{Aut}(N)|$. Non-trivial automorphisms are not enough; one is needed whose order shares a prime with $|H|$ (and, for $H$ not cyclic, more: a non-trivial quotient of $H$ must embed).
+source:
+  path: lessons/techniques/build-a-semidirect-product.md
+  first: 224
+  last: 234
+refutes: tech.build-a-semidirect-product.false-nontrivial-automorphisms-give-a-nonabelian-product
+references: []

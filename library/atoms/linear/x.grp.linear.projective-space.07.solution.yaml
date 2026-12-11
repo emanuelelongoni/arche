@@ -1,0 +1,39 @@
+id: x.grp.linear.projective-space.07.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **Answer.** (a) The matrix with rows $(1, 1, 0), (0, 1, 0), (0, 1, 1)$. (b) The matrix with rows $(1, 1, 1), (0, 1, 1), (0, 0, 1)$. Each answer is the only one: the stabiliser of $100$ acts faithfully on the four lines ([[grp.linear.eg-fano-plane-and-a-point-stabiliser]]), so at most one of its elements induces a given permutation of them. An answer is checked by applying the matrix to the three points of each line.
+
+  *How to find them.* The lines are the kernels of the forms $f_1 = (1, 0, 0)$, $f_2 = (1, 1, 0)$, $f_3 = (1, 0, 1)$, $f_4 = (1, 1, 1)$, and $g \cdot \ker f = \ker(fg^{-1})$ (statement 1 of [[grp.linear.points-and-hyperplanes]]). Over $\mathbb{F}_2$ a form is determined by its kernel, so $g$ sends $\ell_i$ to $\ell_j$ exactly when $f_i h = f_j$, where $h = g^{-1}$. Write $r_1, r_2, r_3$ for the rows of $h$; then $f_1 h = r_1$, $f_2 h = r_1 + r_2$, $f_3 h = r_1 + r_3$, $f_4 h = r_1 + r_2 + r_3$.
+
+  (a) We need $r_1 = f_2 = (1, 1, 0)$, $r_1 + r_2 = f_1$, so $r_2 = (0, 1, 0)$, and $r_1 + r_3 = f_3$, so $r_3 = (0, 1, 1)$. Then $r_1 + r_2 + r_3 = (1, 1, 1) = f_4$, as required. This $h$ has first column $(1, 0, 0)$, so it fixes $100$, and $h^2 = I$, so $g = h$. Check on points: $g$ sends $010 \mapsto 111$, $001 \mapsto 001$, $011 \mapsto 110$, so $g\ell_1 = \ell_2$.
+
+  (b) We need $r_1 = f_2 = (1, 1, 0)$, $r_1 + r_2 = f_3$, so $r_2 = (0, 1, 1)$, and $r_1 + r_3 = f_4$, so $r_3 = (0, 0, 1)$. Then $r_1 + r_2 + r_3 = (1, 0, 0) = f_1$, as required. So $h$ has rows $(1, 1, 0), (0, 1, 1), (0, 0, 1)$, and its inverse $g$ has rows $(1, 1, 1), (0, 1, 1), (0, 0, 1)$. Check on points: $g$ sends $010 \mapsto 110$, $001 \mapsto 111$, $011 \mapsto 001$, so $g\ell_1 = \ell_2$.
+
+  A transposition and a $4$-cycle on adjacent letters generate $S_4$ ([[grp.permutations.transposition-and-n-cycle]]), so these two matrices generate the stabiliser of $100$.
+source:
+  path: lessons/groups/linear/07-projective-space.md
+  first: 674
+  last: 698
+solves: x.grp.linear.projective-space.07
+techniques:
+- atom: tech.duality-by-transpose
+  citation: '[[tech.duality-by-transpose]]: the action on lines is computed as an action on forms, through
+    the inverse transpose.'
+references:
+- grp.actions.cube-is-s4
+- grp.linear.eg-fano-plane-and-a-point-stabiliser
+- grp.linear.pair-four-points-and-five-points
+- grp.linear.points-and-hyperplanes
+- grp.permutations.transposition-and-n-cycle
+- tech.duality-by-transpose
+- x.grp.linear.gl-and-sl.14
+annotations:
+  technique_note:
+  - '[[tech.duality-by-transpose]]: the action on lines is computed as an action on forms, through the
+    inverse transpose.'
+  related_uses:
+  - The automorphism $g \mapsto g^{-T}$ used here is studied in [[x.grp.linear.gl-and-sl.14]]; naming
+    a group by a faithful action on four objects is done for the rotations of a cube in [[grp.actions.cube-is-s4]]
+    and for $PGL_2(\mathbb{F}_3)$ in [[grp.linear.pair-four-points-and-five-points]].

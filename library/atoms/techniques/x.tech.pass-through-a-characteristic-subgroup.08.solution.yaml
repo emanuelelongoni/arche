@@ -1,0 +1,51 @@
+id: x.tech.pass-through-a-characteristic-subgroup.08.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* Counting alone gives only "one of the two is normal". The other must come from a normal subgroup that contains it, and the subgroup of order $15$ is normal because it has index $2$. So the skeleton is: count, build $H$, show $H$ normal and cyclic, pass each Sylow subgroup of $H$ through $H$.
+
+  **Answer.** 2, 4, 6, 1, 5, 7. Lines 3 and 8 do not belong.
+
+  *Why this order.* Line 2 gives the normal Sylow subgroup that line 4 needs to form the subgroup $P_3 P_5$ ([[grp.cosets.product-formula]]). Line 6 needs $H$ from line 4. Line 1 needs $H$ cyclic, from line 6. Line 5 cites lines 6 and 1. Line 7 repeats lines 1 and 5 for $P_3$, so it comes after them.
+
+  *Why line 3 does not belong.* Normality is not transitive, so "normal in normal" proves nothing ([[tech.pass-through-a-characteristic-subgroup.false-normal-in-the-middle-will-do]]). Its conclusion is true, but the reason given is not a reason.
+
+  *Why line 8 does not belong.* Its conclusion is true, as the proof shows, but its inference is invalid: $6$, the index of $P_5$, has two divisors that are $1$ modulo $5$, namely $1$ and $6$ itself, so the Sylow theorems alone allow $n_5 = 6$. It is the count of elements in line 2 that rules out $n_5 = 6$ and $n_3 = 10$ together, and it rules out only the two together.
+
+  *Another route after line 6.* Once $H$ is known to be normal of index $2$, uniqueness in $G$ follows without automorphisms: an element $x$ of odd order has $xH$ of order dividing both $2$ and $|x|$ in $G/H$, so $x \in H$. So every Sylow $5$-subgroup and every Sylow $3$-subgroup of $G$ lies in $H$, and $H$, being cyclic, has only one of each. Both routes need the subgroup $H$; neither can be had from counting in $G$ alone.
+source:
+  path: lessons/techniques/pass-through-a-characteristic-subgroup.md
+  first: 385
+  last: 417
+solves: x.tech.pass-through-a-characteristic-subgroup.08
+techniques:
+- atom: tech.count-elements-until-no-room
+  citation: '[[tech.count-elements-until-no-room]] in line 2, and [[tech.pass-through-a-characteristic-subgroup]]
+    in lines 1, 5 and 7; the other route is [[tech.squeeze-by-coprime-divisibility]] with [[tech.show-normal-by-uniqueness]].'
+- atom: tech.pass-through-a-characteristic-subgroup
+  citation: '[[tech.count-elements-until-no-room]] in line 2, and [[tech.pass-through-a-characteristic-subgroup]]
+    in lines 1, 5 and 7; the other route is [[tech.squeeze-by-coprime-divisibility]] with [[tech.show-normal-by-uniqueness]].'
+- atom: tech.show-normal-by-uniqueness
+  citation: '[[tech.count-elements-until-no-room]] in line 2, and [[tech.pass-through-a-characteristic-subgroup]]
+    in lines 1, 5 and 7; the other route is [[tech.squeeze-by-coprime-divisibility]] with [[tech.show-normal-by-uniqueness]].'
+- atom: tech.squeeze-by-coprime-divisibility
+  citation: '[[tech.count-elements-until-no-room]] in line 2, and [[tech.pass-through-a-characteristic-subgroup]]
+    in lines 1, 5 and 7; the other route is [[tech.squeeze-by-coprime-divisibility]] with [[tech.show-normal-by-uniqueness]].'
+references:
+- grp.classification.order-30
+- grp.cosets.product-formula
+- grp.sylow.order-30
+- tech.count-elements-until-no-room
+- tech.pass-through-a-characteristic-subgroup
+- tech.pass-through-a-characteristic-subgroup.eg-order-pqr
+- tech.pass-through-a-characteristic-subgroup.false-normal-in-the-middle-will-do
+- tech.show-normal-by-uniqueness
+- tech.squeeze-by-coprime-divisibility
+annotations:
+  technique_note:
+  - '[[tech.count-elements-until-no-room]] in line 2, and [[tech.pass-through-a-characteristic-subgroup]]
+    in lines 1, 5 and 7; the other route is [[tech.squeeze-by-coprime-divisibility]] with [[tech.show-normal-by-uniqueness]].'
+  related_uses:
+  - '[[grp.sylow.order-30]]; [[tech.pass-through-a-characteristic-subgroup.eg-order-pqr]], the general
+    case for $P_5$, the Sylow subgroup for the largest prime; [[grp.classification.order-30]].'

@@ -1,0 +1,25 @@
+id: x.grp.actions.colourings.04.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** "The subgroup $\langle j \rangle$ has $n / \gcd(n, j)$ elements, because $j$ is the $j$-th multiple of the element $1$, which has order $n$, and so $j$ has order $n / \gcd(n, j)$."
+
+  The reason is [[grp.foundations.order-of-power]], written additively: if an element has order $n$, its $j$-th power (here, its $j$-th multiple) has order $n / \gcd(n, j)$. The order of an element is the size of the cyclic subgroup it generates. With the size of each coset known, the number of cosets is $n$ divided by it, which is $\gcd(n, j)$.
+source:
+  path: lessons/groups/actions/12-colourings.md
+  first: 507
+  last: 524
+solves: x.grp.actions.colourings.04
+techniques: []
+references:
+- grp.actions.necklace-count
+- grp.foundations.order-of-power
+- grp.permutations.order-from-cycle-type
+annotations:
+  technique_note:
+  - None from the registry. The step is a known theorem applied to the element $j$ of $\mathbb{Z}/n\mathbb{Z}$.
+  related_uses:
+  - 'The same computation gives the cycle type of the $j$-th power of an $n$-cycle in $S_n$: $\gcd(n,
+    j)$ cycles of length $n/\gcd(n,j)$ ([[grp.permutations.order-from-cycle-type]] treats orders of permutations);
+    it is Proof A of [[grp.actions.necklace-count]].'

@@ -1,0 +1,19 @@
+id: grp.series.false-direct-factor-of-a-normal-subgroup-is-a-direct-factor
+kind: refuted-claim
+cluster: series
+status: draft
+body: |-
+  **False: "let $M \trianglelefteq G$ and $M = A \times B$ with $A \ne 1$, $B \ne 1$ and $A \trianglelefteq G$; then $A$ is a direct factor of $G$."**
+
+  *Why it is tempting.* A direct factor of a direct factor of $G$ is a direct factor of $G$ (part 1 of [[grp.series.direct-factors-compose]]). The statement replaces the outer "direct factor" by "normal subgroup" and, to make up for it, asks $A$ to be normal in $G$.
+source:
+  path: lessons/groups/series/14-mixed-sheet.md
+  first: 407
+  last: 417
+references:
+- grp.series.direct-factors-compose
+relations:
+- relation: contrasts-with
+  target: grp.series.direct-factors-compose
+  reason: A direct factor of a direct factor is a direct factor; with normal subgroup in place of the
+    outer direct factor this fails in D_4.

@@ -1,0 +1,24 @@
+id: grp.homs.eg-endomorphisms-of-c6
+kind: example
+cluster: homomorphisms
+status: draft
+body: |-
+  **Example (the six endomorphisms of $C_6$).** Let $C_6 = \langle c \rangle$. By [[grp.homs.homs-between-cyclic]] its endomorphisms are the power maps $p_k \colon x \mapsto x^k$ for $0 \le k \le 5$.
+
+  | $k$ | $p_k(c)$ | image of $p_k$ | kernel of $p_k$ |
+  |---|---|---|---|
+  | $0$ | $e$ | $\lbrace e \rbrace$ | $C_6$ |
+  | $1$ | $c$ | $C_6$ | $\lbrace e \rbrace$ |
+  | $2$ | $c^2$ | $\lbrace e, c^2, c^4 \rbrace$ | $\lbrace e, c^3 \rbrace$ |
+  | $3$ | $c^3$ | $\lbrace e, c^3 \rbrace$ | $\lbrace e, c^2, c^4 \rbrace$ |
+  | $4$ | $c^4$ | $\lbrace e, c^2, c^4 \rbrace$ | $\lbrace e, c^3 \rbrace$ |
+  | $5$ | $c^5$ | $C_6$ | $\lbrace e \rbrace$ |
+
+  Two of them, $p_1$ and $p_5$, are bijective; these are the automorphisms, studied in [[grp.homs.aut-of-cyclic]]. Composites multiply exponents modulo $6$: $p_5 \circ p_5 = p_{25} = p_1$, $p_2 \circ p_3 = p_6 = p_0$, and $p_4 \circ p_4 = p_{16} = p_4$.
+source:
+  path: lessons/groups/homomorphisms/03-maps-from-cyclic.md
+  first: 300
+  last: 313
+references:
+- grp.homs.aut-of-cyclic
+- grp.homs.homs-between-cyclic

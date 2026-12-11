@@ -1,0 +1,30 @@
+id: grp.series.unique-composition-series.proof-subnormal-subgroups-form-a-chain
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof B of (a) $\Leftrightarrow$ (c): the subnormal subgroups form a chain.**
+
+  *Idea.* Every subnormal subgroup lies on some composition series; and if the subnormal subgroups form a chain, each of them is trapped between two consecutive terms of any composition series and must equal one of them.
+
+  *(a) $\Rightarrow$ (c).* By [[grp.series.composition-series-through-a-normal-subgroup]], every subnormal subgroup of $G$ is a term of some composition series. If there is only one composition series, every subnormal subgroup is one of its terms, and the terms form a chain.
+
+  *(c) $\Rightarrow$ (a).* Let $G = G_0 > G_1 > \cdots > G_n = 1$ be any composition series and $X$ any subnormal subgroup. We show that $X$ is a term. Let $i$ be the largest index with $X \le G_i$. If $i = n$, then $X = 1 = G_n$. Otherwise $X \not\le G_{i+1}$; but $X$ and $G_{i+1}$ are both subnormal (a term of a subnormal series is subnormal), so by (c) one contains the other, and $G_{i+1} < X \le G_i$. Now $X$ is subnormal in $G_i$, by part 2 of [[grp.series.subnormal-closure-properties]], and $G_{i+1}$, being normal in $G_i$, is normal in $X$. The image $X / G_{i+1}$ of $X$ in the simple group $G_i / G_{i+1}$ is subnormal there, by part 4 of the same theorem. A subnormal subgroup $Y$ of a simple group $S$ is $1$ or $S$: in a chain $Y = Y_d \trianglelefteq \cdots \trianglelefteq Y_1 \trianglelefteq S$, the term $Y_1$ is $1$ or $S$, and if it is $S$ the chain is one step shorter, so induction on $d$ applies. As $X \ne G_{i+1}$, the image is not trivial, so $X / G_{i+1} = G_i / G_{i+1}$ and $X = G_i$. So every subnormal subgroup is a term of every composition series; the terms are subnormal; so the set of terms of each composition series is exactly the set of subnormal subgroups. A strictly decreasing chain is determined by its set of terms, so there is only one composition series. $\blacksquare$
+source:
+  path: lessons/groups/series/06-composition-factors-in-practice.md
+  first: 375
+  last: 388
+cited_uses:
+- atom: grp.series.composition-series-through-a-normal-subgroup
+  citation: '[[grp.series.composition-series-through-a-normal-subgroup]], [[grp.series.subnormal-closure-properties]].'
+- atom: grp.series.subnormal-closure-properties
+  citation: '[[grp.series.composition-series-through-a-normal-subgroup]], [[grp.series.subnormal-closure-properties]].'
+legacy_target: grp.series.unique-composition-series
+references:
+- grp.series.composition-series-through-a-normal-subgroup
+- grp.series.subnormal-closure-properties
+annotations:
+  uses_note:
+  - '[[grp.series.composition-series-through-a-normal-subgroup]], [[grp.series.subnormal-closure-properties]].'
+  packaging:
+  - Direct in both directions; the lemma on simple groups is an induction on the length of a chain.

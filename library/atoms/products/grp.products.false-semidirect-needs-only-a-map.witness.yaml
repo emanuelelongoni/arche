@@ -1,0 +1,15 @@
+id: grp.products.false-semidirect-needs-only-a-map.witness
+kind: witness
+cluster: products
+status: draft
+body: |-
+  Let $N = H = \mathbb{Z}/3$, and let $\varphi_0 = \varphi_2 = \mathrm{id}$ and $\varphi_1 = $ inversion. With $x = (0, 1)$, $y = (0, 2)$, $z = (1, 0)$, the formula gives $xy = (0, 0)$ and $(xy)z = (1, 0)$, but $yz = (0 + \varphi_2(1), 2) = (1, 2)$ and $x(yz) = (0 + \varphi_1(1), 0) = (2, 0)$. The multiplication is not associative.
+
+  *Where the argument fails.* At the step of Proof A of [[grp.products.semidirect-product-is-a-group]] that replaces $\varphi_{h_1}(\varphi_{h_2}(n_3))$ by $\varphi_{h_1 h_2}(n_3)$: here $h_1 = 1$, $h_2 = 2$, and $\varphi_1 \circ \varphi_2$ is inversion while $\varphi_{1+2} = \varphi_0$ is the identity.
+source:
+  path: lessons/groups/products/07-semidirect-product.md
+  first: 554
+  last: 562
+refutes: grp.products.false-semidirect-needs-only-a-map
+references:
+- grp.products.semidirect-product-is-a-group

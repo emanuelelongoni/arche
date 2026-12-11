@@ -1,0 +1,42 @@
+id: grp.order.zorn-for-set-families.proof-union-is-the-upper-bound
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof (the union is the upper bound).**
+
+  *Idea.* In a family ordered by inclusion the union of a chain is an upper bound as soon as it lies in the family. To get a maximal member above a given $A$, apply Zorn's lemma to the members that contain $A$.
+
+  Let $A \in \mathcal{F}$, and let $\mathcal{F}_A = \lbrace B \in \mathcal{F} : A \subseteq B \rbrace$, ordered by inclusion; inclusion is a partial order on any set of subsets of $S$ ([[grp.order.poset]]). $\mathcal{F}_A$ is non-empty, because $A \in \mathcal{F}_A$. Let $\mathcal{C}$ be a chain in $\mathcal{F}_A$ and $U = \bigcup \mathcal{C}$. Then $\mathcal{C}$ is a chain in $\mathcal{F}$, so $U \in \mathcal{F}$ because $\mathcal{F}$ is closed under unions of chains. $\mathcal{C}$ is non-empty, and each of its members contains $A$, so $A \subseteq U$ and $U \in \mathcal{F}_A$. Every member of $\mathcal{C}$ is a subset of $U$, so $U$ is an upper bound of $\mathcal{C}$ in $\mathcal{F}_A$. By Zorn's lemma ([[grp.order.zorn]]), $\mathcal{F}_A$ has a maximal element $M$.
+
+  $M$ is maximal in all of $\mathcal{F}$. Let $B \in \mathcal{F}$ with $M \subseteq B$. Then $A \subseteq M \subseteq B$, so $B \in \mathcal{F}_A$, and $B = M$ by the maximality of $M$ in $\mathcal{F}_A$. Finally, since $\mathcal{F}$ is non-empty, it has a member $A$, and the member $M$ found above is maximal in $\mathcal{F}$.
+source:
+  path: lessons/groups/order/07-zorn.md
+  first: 225
+  last: 237
+cited_uses:
+- atom: grp.order.chains-and-antichains
+  citation: '[[grp.order.zorn]], [[grp.order.poset]], [[grp.order.supremum]] (upper bounds), [[grp.order.chains-and-antichains]]
+    (chains are non-empty).'
+- atom: grp.order.poset
+  citation: '[[grp.order.zorn]], [[grp.order.poset]], [[grp.order.supremum]] (upper bounds), [[grp.order.chains-and-antichains]]
+    (chains are non-empty).'
+- atom: grp.order.supremum
+  citation: '[[grp.order.zorn]], [[grp.order.poset]], [[grp.order.supremum]] (upper bounds), [[grp.order.chains-and-antichains]]
+    (chains are non-empty).'
+- atom: grp.order.zorn
+  citation: '[[grp.order.zorn]], [[grp.order.poset]], [[grp.order.supremum]] (upper bounds), [[grp.order.chains-and-antichains]]
+    (chains are non-empty).'
+legacy_target: grp.order.zorn-for-set-families
+references:
+- grp.order.chains-and-antichains
+- grp.order.poset
+- grp.order.supremum
+- grp.order.zorn
+- tech.take-a-maximal-object-by-zorn
+annotations:
+  uses_note:
+  - '[[grp.order.zorn]], [[grp.order.poset]], [[grp.order.supremum]] (upper bounds), [[grp.order.chains-and-antichains]]
+    (chains are non-empty).'
+  packaging:
+  - 'Direct: Zorn''s lemma applied to the members above $A$ ([[tech.take-a-maximal-object-by-zorn]]).'

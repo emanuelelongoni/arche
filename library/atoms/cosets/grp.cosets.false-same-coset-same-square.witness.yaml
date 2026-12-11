@@ -1,0 +1,15 @@
+id: grp.cosets.false-same-coset-same-square.witness
+kind: witness
+cluster: cosets
+status: draft
+body: |-
+  $S_3$, $H = \lbrace e, (1\,2) \rbrace$, $a = (1\,3)$, $b = (1\,2\,3)$. Then $aH = bH = \lbrace (1\,3), (1\,2\,3) \rbrace$, but $a^2 = e$, so $a^2 H = H$, while $b^2 = (1\,3\,2) \notin H$, so $b^2 H \ne H$.
+
+  *Where the argument fails.* The condition to check is $(a^2)^{-1} b^2 = a^{-1} (a^{-1} b) b \in H$. The factor $a^{-1} b$ lies in $H$, but it sits between $a^{-1}$ and $b$, and nothing lets it be moved out. Here $a^{-1}(a^{-1}b)b = (1\,3\,2)$. Coset multiplication by representatives works only for normal subgroups ([[grp.cosets.coset-multiplication-well-defined]]).
+source:
+  path: lessons/groups/cosets/01-cosets.md
+  first: 426
+  last: 434
+refutes: grp.cosets.false-same-coset-same-square
+references:
+- grp.cosets.coset-multiplication-well-defined

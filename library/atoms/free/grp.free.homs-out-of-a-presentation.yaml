@@ -1,0 +1,25 @@
+id: grp.free.homs-out-of-a-presentation
+kind: statement
+cluster: free
+status: draft
+body: |-
+  **Theorem (homomorphisms out of a presentation).** Let $G = \langle X \mid R \rangle$ and let $H$ be a group. Call a map $\varphi \colon X \to H$ a *solution of $R$ in $H$* if $r(\varphi) = e$ for every $r \in R$.
+
+  1. The rule $f \mapsto (x \mapsto f(\bar x))$ is a bijection from $\mathrm{Hom}(G, H)$ to the set of solutions of $R$ in $H$. Under it, the homomorphisms onto $H$ correspond to the solutions whose values generate $H$.
+  2. Let $X = \lbrace x_1, \dots, x_k \rbrace$ be finite and let $H$ be abelian, written additively. For a word $w$ and $1 \le i \le k$ let $\varepsilon_i(w)$ be the exponent sum of $x_i$ in $w$: the number of letters $x_i$ minus the number of letters $x_i^{-1}$. Then $w(\varphi) = \sum_i \varepsilon_i(w)\, \varphi(x_i)$, so $\varphi$ is a solution exactly when $\sum_{i=1}^{k} \varepsilon_i(r)\, \varphi(x_i) = 0$ for every $r \in R$: one linear equation with integer coefficients for each relator.
+  3. Let $C$ be the set of words $x y x^{-1} y^{-1}$ with $x, y \in X$, and let $A = \langle X \mid R \cup C \rangle$. Then $A$ is abelian, and the homomorphism $p \colon G \to A$ with $p(\bar x) = \bar x$ given by [[grp.free.von-dyck]] is onto with kernel the derived subgroup $G'$. So $G / G' \cong A$: the largest abelian quotient of $G$ is presented by adding the commutators of the generators to the relators.
+source:
+  path: lessons/groups/free/08-von-dyck.md
+  first: 218
+  last: 224
+references:
+- grp.free.von-dyck
+relations:
+- relation: generalises
+  target: grp.free.homs-from-a-free-group
+  reason: With R empty every map X -> H is a solution, and statement 1 becomes the bijection between Hom(F(X),
+    H) and the maps X -> H.
+- relation: same-idea-as
+  target: grp.solvable.abelianisation-universal-property
+  reason: Statement 3 computes G/G' from a presentation by adding the commutators of generators; homomorphisms
+    to abelian groups then factor through it, which is the universal property of the abelianisation.

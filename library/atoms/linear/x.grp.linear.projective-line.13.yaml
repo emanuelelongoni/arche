@@ -1,0 +1,24 @@
+id: x.grp.linear.projective-line.13
+kind: problem
+cluster: linear
+status: draft
+body: |-
+  The following argument claims that $PSL_2(\mathbb{F}_q)$ is $3$-transitive on $P^1(\mathbb{F}_q)$ for every $q$. Exactly one step is wrong. Which, and why?
+
+  > Let $(L_1, L_2, L_3)$ and $(M_1, M_2, M_3)$ be ordered triples of distinct points.
+  > (1) Choose $v_1 \in L_1$, $v_2 \in L_2$ spanning these lines with $v_1 + v_2$ spanning $L_3$, and $u_1 \in M_1$, $u_2 \in M_2$ spanning these lines with $u_1 + u_2$ spanning $M_3$. This can be done as in Proof B of sharp $3$-transitivity.
+  > (2) Let $A$ be the matrix with $A v_1 = u_1$ and $A v_2 = u_2$; it exists and is invertible since both pairs are bases.
+  > (3) $A$ sends $L_1$ to $M_1$, $L_2$ to $M_2$, and $L_3 = \langle v_1 + v_2 \rangle$ to $\langle u_1 + u_2 \rangle = M_3$.
+  > (4) Let $\delta = \det A$, and let $A'$ be the matrix with $A' v_1 = \delta^{-1} u_1$ and $A' v_2 = u_2$. Then $\det A' = \delta^{-1} \det A = 1$.
+  > (5) $A'$ still sends $L_1$ to $M_1$ and $L_2$ to $M_2$, since $\delta^{-1} u_1$ spans $M_1$.
+  > (6) $A'$ sends $L_3 = \langle v_1 + v_2 \rangle$ to $\langle \delta^{-1} u_1 + u_2 \rangle = M_3$.
+  > So $A' \in SL_2(\mathbb{F}_q)$ carries the first triple to the second.
+source:
+  path: lessons/groups/linear/06-projective-line.md
+  first: 754
+  last: 780
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

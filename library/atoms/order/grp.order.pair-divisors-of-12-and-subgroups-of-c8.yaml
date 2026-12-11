@@ -1,0 +1,39 @@
+id: grp.order.pair-divisors-of-12-and-subgroups-of-c8
+kind: comparison
+cluster: order
+status: draft
+body: |-
+  **Nothing above against everything below.**
+
+  *Case 1: the proper divisors of $12$.* The positive divisors of $12$ other than $12$ are $1, 2, 3, 4, 6$. Order them by divisibility. The divisibilities between distinct elements are
+
+  $$1 \mid 2,\quad 1 \mid 3,\quad 1 \mid 4,\quad 1 \mid 6,\quad 2 \mid 4,\quad 2 \mid 6,\quad 3 \mid 6 ,$$
+
+  and there are no others: $4$ and $6$ divide nothing else in the list, $2 \nmid 3$, $3 \nmid 4$, $4 \nmid 6$ and $6 \nmid 4$. Nothing in the list is a proper multiple of $4$, and nothing is a proper multiple of $6$. But no element of the list is a multiple of every element: a common multiple of $4$ and $6$ is a multiple of $12$.
+
+  The same picture appears among subgroups. The cyclic group $C_{12} = \langle a \rangle$ has exactly one subgroup of each order $d$ dividing $12$, namely $\langle a^{12/d} \rangle$, and the subgroup of order $d$ lies inside the subgroup of order $d'$ exactly when $d \mid d'$ ([[grp.foundations.subgroups-of-cyclic]]). So the proper subgroups of $C_{12}$ are arranged exactly as the proper divisors of $12$: the two of orders $4$ and $6$, $\langle a^3 \rangle$ and $\langle a^2 \rangle$, lie inside no larger proper subgroup, and no proper subgroup contains both.
+
+  *Case 2: the proper subgroups of $C_8$.* Let $C_8 = \langle b \rangle$. Its subgroups are $\lbrace e \rbrace$, $\langle b^4 \rangle = \lbrace e, b^4 \rbrace$, $\langle b^2 \rangle = \lbrace e, b^2, b^4, b^6 \rbrace$ and $C_8$ itself. The three proper ones satisfy
+
+  $$\lbrace e \rbrace \subseteq \langle b^4 \rangle \subseteq \langle b^2 \rangle .$$
+
+  Nothing proper lies strictly above $\langle b^2 \rangle$, and $\langle b^2 \rangle$ contains every proper subgroup.
+
+  **Prompt.** In each case, find the elements that have nothing strictly above them, and ask whether some element lies above every element. Why do the two questions have different answers in Case 1 and the same answer in Case 2? What would have to happen in Case 1 for $4$ to lie above everything?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  In both cases the elements with nothing strictly above them are found by looking at the top of the picture: $4$ and $6$ in Case 1, $\langle b^2 \rangle$ in Case 2. In Case 2 this element also lies above every element; in Case 1 neither $4$ nor $6$ does, because each fails to lie above the other.
+
+  The difference is comparability. In Case 2 any two proper subgroups are comparable: one lies inside the other. Then an element with nothing strictly above it must lie above each other element $x$, since $x$ is either above it (and then equal to it) or below it. In Case 1, $4$ and $6$ are incomparable, and that is what blocks $4$: for $4$ to lie above everything, $3$ and $6$ would both have to divide $4$, and the second would give the first, by transitivity, since $3 \mid 6$.
+
+  So "nothing strictly above" and "above everything" are two different conditions. They are called *maximal* and *greatest*, and this lesson is about when they agree.
+
+  </details>
+source:
+  path: lessons/groups/order/04-poset.md
+  first: 94
+  last: 123
+references:
+- grp.foundations.subgroups-of-cyclic

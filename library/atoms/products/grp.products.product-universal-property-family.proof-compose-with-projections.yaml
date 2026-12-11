@@ -1,0 +1,32 @@
+id: grp.products.product-universal-property-family.proof-compose-with-projections
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof of the universal property of the product of a family.**
+
+  *Idea.* An element of the product is nothing but its family of coordinates, so a map into the product is nothing but its family of coordinate maps.
+
+  *Existence.* Define $\varphi(k) = (\alpha_i(k))_{i \in I}$; it is a component function because $\alpha_i(k) \in G_i$. For $k, k' \in K$ and every $i$, $\varphi(kk')(i) = \alpha_i(kk') = \alpha_i(k) \alpha_i(k') = (\varphi(k) \varphi(k'))(i)$, because $\alpha_i$ is a homomorphism and multiplication in the product is componentwise. So $\varphi$ is a homomorphism, and $p_i(\varphi(k)) = \alpha_i(k)$.
+
+  *Uniqueness.* If $\psi : K \to \prod_i G_i$ has $p_i \circ \psi = \alpha_i$ for all $i$, then for each $k$ the family $\psi(k)$ has $i$-th coordinate $p_i(\psi(k)) = \alpha_i(k)$ for every $i$, so $\psi(k) = \varphi(k)$.
+
+  So $\varphi \mapsto (p_i \circ \varphi)_i$ is injective (by uniqueness) and surjective (by existence). Finally, $\varphi(k) \in \bigoplus_i G_i$ means that $\operatorname{supp} \varphi(k) = \lbrace i : \alpha_i(k) \neq e \rbrace$ is finite. $\blacksquare$
+source:
+  path: lessons/groups/products/06-infinite-products-and-direct-sums.md
+  first: 271
+  last: 284
+cited_uses:
+- atom: grp.homs.homomorphism
+  citation: '[[grp.products.infinite-direct-product]], [[grp.homs.homomorphism]].'
+- atom: grp.products.infinite-direct-product
+  citation: '[[grp.products.infinite-direct-product]], [[grp.homs.homomorphism]].'
+legacy_target: grp.products.product-universal-property-family
+references:
+- grp.homs.homomorphism
+- grp.products.infinite-direct-product
+annotations:
+  uses_note:
+  - '[[grp.products.infinite-direct-product]], [[grp.homs.homomorphism]].'
+  packaging:
+  - Direct; existence and uniqueness separately.

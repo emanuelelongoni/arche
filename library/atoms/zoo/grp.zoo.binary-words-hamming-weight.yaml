@@ -1,0 +1,23 @@
+id: grp.zoo.binary-words-hamming-weight
+kind: statement
+cluster: zoo
+status: draft
+body: |-
+  **Theorem (binary words).** Let $n \ge 1$ and let $B_n$ be the set of words $u = u_1 u_2 \dots u_n$ with each letter $u_i \in \lbrace 0, 1 \rbrace$. Define, letter by letter,
+
+  - $u \oplus v$ (exclusive or): its $i$-th letter is $1$ when $u_i \ne v_i$ and $0$ when $u_i = v_i$;
+  - $u \wedge v$ (and): its $i$-th letter is $1$ when $u_i = v_i = 1$ and $0$ otherwise;
+  - the **weight** $\operatorname{wt}(u)$: the number of letters of $u$ equal to $1$.
+
+  Then:
+
+  1. $(B_n, \oplus)$ is a group, with identity the word $0 0 \dots 0$, in which every element is its own inverse. It is the direct product of $n$ copies of $C_2$, an elementary abelian $2$-group of order $2^n$.
+  2. The word $u \oplus v$ has a $1$ exactly in the positions where $u$ and $v$ differ. So $\operatorname{wt}(u \oplus v)$ is the number $d(u, v)$ of positions where $u$ and $v$ differ: if $u$ is sent and $v$ is received, it is the number of letters changed in transmission.
+  3. $\operatorname{wt}(u \oplus v) = \operatorname{wt}(u) + \operatorname{wt}(v) - 2 \operatorname{wt}(u \wedge v)$.
+  4. The parity map $\pi(u) = \operatorname{wt}(u) \bmod 2$ is a surjective homomorphism from $B_n$ onto the additive group $\mathbb{Z}/2$. Its kernel, the set of words of even weight, is a subgroup of index $2$, of order $2^{n-1}$.
+  5. $d(u, w) \le d(u, v) + d(v, w)$ for all words $u, v, w$.
+source:
+  path: lessons/groups/zoo/02-klein-four-and-elementary-abelian.md
+  first: 196
+  last: 210
+references: []

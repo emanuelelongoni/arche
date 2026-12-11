@@ -1,0 +1,49 @@
+id: grp.products.aut-of-coprime-product.proof-torsion-parts-are-characteristic
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof of Theorem 9: each factor is the set of elements killed by its order.**
+
+  *Idea.* With $a = |G|$ and $b = |H|$ coprime, raising $(g, h)$ to the power $a$ kills the first entry and leaves the second recognisable; so $G \times 1$ is defined by an equation that automorphisms and subgroups respect. Bezout then pulls the entries of an element apart inside any subgroup.
+
+  Write $a = |G|$ and $b = |H|$, and choose integers $u, v$ with $ua + vb = 1$ (Bezout).
+
+  *Part 1.* For $(g, h) \in G \times H$, $(g, h)^a = (g^a, h^a) = (e, h^a)$, since $g^a = e$ ([[grp.foundations.order-divides-group-order]]). And $h^a = e$ exactly when $|h|$ divides $a$ ([[grp.foundations.order-of-element]]); since $|h|$ also divides $b$, which is coprime to $a$, this happens exactly when $|h| = 1$, that is $h = e$. So $(g, h)^a = e$ if and only if $(g, h) \in G_1$. The same argument with the roles exchanged describes $H_1$. An automorphism $\sigma$ satisfies $\sigma(x)^a = \sigma(x^a)$, so $x^a = e$ if and only if $\sigma(x)^a = e$; hence $\sigma(G_1) = G_1$, and likewise $\sigma(H_1) = H_1$.
+
+  *Part 2.* Let $L \le G \times H$ and let $A$ and $B$ be its images under the two projections; they are subgroups, and $L \subseteq A \times B$. Take $(g, h) \in L$. Then $g^{vb} = g^{1 - ua} = g$ and $h^{vb} = e$, so $(g, h)^{vb} = (g, e)$, which therefore lies in $L$. Likewise $(g, h)^{ua} = (e, h) \in L$. Now let $(g, h) \in A \times B$: there are $(g, h') \in L$ and $(g', h) \in L$, so $(g, e)$ and $(e, h)$ lie in $L$, and so does their product $(g, h)$. Hence $L = A \times B$. Any subgroup of the form $A' \times B'$ has projections $A'$ and $B'$, so $A$ and $B$ are the only possible choices.
+
+  *Part 3.* For $\alpha \in \operatorname{Aut}(G)$ and $\beta \in \operatorname{Aut}(H)$, the map $\alpha \times \beta : (g, h) \mapsto (\alpha(g), \beta(h))$ is an automorphism of $G \times H$, with inverse $\alpha^{-1} \times \beta^{-1}$, and $(\alpha \times \beta)(\alpha' \times \beta') = \alpha\alpha' \times \beta\beta'$. So $(\alpha, \beta) \mapsto \alpha \times \beta$ is a homomorphism $\operatorname{Aut}(G) \times \operatorname{Aut}(H) \to \operatorname{Aut}(G \times H)$; it is injective, since $\alpha \times \beta$ determines $\alpha$ and $\beta$ by its values on $G_1$ and $H_1$. For surjectivity let $\sigma \in \operatorname{Aut}(G \times H)$. By part 1, $\sigma(g, e) = (\alpha(g), e)$ and $\sigma(e, h) = (e, \beta(h))$ for maps $\alpha : G \to G$ and $\beta : H \to H$, which are automorphisms because $\sigma$ restricts to automorphisms of $G_1 \cong G$ and $H_1 \cong H$. Then $\sigma(g, h) = \sigma(g, e)\sigma(e, h) = (\alpha(g), \beta(h))$, so $\sigma = \alpha \times \beta$. $\blacksquare$
+
+
+  The step "$|h|$ divides $a$ and $b$, so $|h| = 1$" in part 1, and the Bezout step in part 2, are the two coprimality moves of this lesson; part 1 alone, applied to the abelian group $\mathbb{Z}/m \times \mathbb{Z}/n$ with $\gcd(m, n) = 1$, is the reason $\mathbb{Z}/m \times 0$ is the set of elements killed by $m$. Without $\gcd(m, n) = 1$ this fails: in $\mathbb{Z}/2 \times \mathbb{Z}/2$ every element is killed by $2$ ([[grp.products.false-aut-of-product]]).
+source:
+  path: lessons/groups/products/03-crt.md
+  first: 433
+  last: 450
+cited_uses:
+- atom: grp.foundations.lattice-of-z
+  citation: '[[grp.foundations.order-divides-group-order]], [[grp.foundations.order-of-element]], [[grp.foundations.lattice-of-z]],
+    [[grp.homs.automorphism-group]].'
+- atom: grp.foundations.order-divides-group-order
+  citation: '[[grp.foundations.order-divides-group-order]], [[grp.foundations.order-of-element]], [[grp.foundations.lattice-of-z]],
+    [[grp.homs.automorphism-group]].'
+- atom: grp.foundations.order-of-element
+  citation: '[[grp.foundations.order-divides-group-order]], [[grp.foundations.order-of-element]], [[grp.foundations.lattice-of-z]],
+    [[grp.homs.automorphism-group]].'
+- atom: grp.homs.automorphism-group
+  citation: '[[grp.foundations.order-divides-group-order]], [[grp.foundations.order-of-element]], [[grp.foundations.lattice-of-z]],
+    [[grp.homs.automorphism-group]].'
+legacy_target: grp.products.aut-of-coprime-product
+references:
+- grp.foundations.lattice-of-z
+- grp.foundations.order-divides-group-order
+- grp.foundations.order-of-element
+- grp.homs.automorphism-group
+- grp.products.false-aut-of-product
+annotations:
+  uses_note:
+  - '[[grp.foundations.order-divides-group-order]], [[grp.foundations.order-of-element]], [[grp.foundations.lattice-of-z]],
+    [[grp.homs.automorphism-group]].'
+  packaging:
+  - Direct, in three parts.

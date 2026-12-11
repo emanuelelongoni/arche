@@ -1,0 +1,21 @@
+id: grp.cosets.centraliser-of-conjugate
+kind: statement
+cluster: cosets
+status: draft
+body: |-
+  **Proposition (centralisers of conjugates).** For $g, x \in G$,
+
+  $$C_G(g x g^{-1}) = g\, C_G(x)\, g^{-1},$$
+
+  and for a subset $S$ of $G$, $C_G(g S g^{-1}) = g\, C_G(S)\, g^{-1}$. So conjugate elements have conjugate centralisers, which are isomorphic and have the same index ([[grp.cosets.conjugate-subgroup]]).
+source:
+  path: lessons/groups/cosets/12-centre-and-centralisers.md
+  first: 187
+  last: 193
+references:
+- grp.cosets.conjugate-subgroup
+relations:
+- relation: specialises
+  target: grp.actions.stabilisers-conjugate
+  reason: The formula C_G(g x g^{-1}) = g C_G(x) g^{-1} is the formula G_{g·x} = g G_x g^{-1} for the
+    action by conjugation.

@@ -1,0 +1,15 @@
+id: grp.free.false-length-is-additive.witness
+kind: witness
+cluster: free
+status: draft
+body: |-
+  $u = a$, $v = a^{-1}$: both reduced, but $\rho(uv) = \epsilon$, of length $0$, not $2$.
+
+  *Where the argument fails.* The two words can cancel against each other at the junction: [[grp.free.reduced-product-length]] gives $\ell(u) + \ell(v) - 2\ell(c)$, which is $\ell(u) + \ell(v)$ only when $u$ or $v$ is empty, or the last letter of $u$ is not the inverse of the first letter of $v$.
+source:
+  path: lessons/groups/free/03-reduced-words.md
+  first: 464
+  last: 472
+refutes: grp.free.false-length-is-additive
+references:
+- grp.free.reduced-product-length

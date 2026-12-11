@@ -1,0 +1,31 @@
+id: grp.actions.orbit-stabiliser-bijection
+kind: statement
+cluster: actions
+status: draft
+body: For a left action of G on X and x ∈ X, the map gGₓ ↦ g·x is a bijection from the left coset space
+  G/Gₓ to the orbit G·x.
+source:
+  path: lessons/groups/actions/02-orbit-stabiliser.md
+  first: 115
+  last: 122
+references: []
+requires:
+- atom: grp.actions.action
+  capability: read
+  reason: Specifies a left action.
+- atom: grp.actions.orbit
+  capability: read
+  reason: Identifies the target of the map.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: Identifies the subgroup H.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The domain consists of left cosets.
+relations:
+- relation: implies-in-context
+  target: grp.actions.orbit-stabiliser-index
+  reason: Taking cardinalities of the two sets gives the index equality.
+- relation: implies-in-context
+  target: grp.actions.orbit-stabiliser-finite-count
+  reason: For finite G, compose the index equality with Lagrange applied to the stabiliser.

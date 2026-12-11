@@ -1,0 +1,33 @@
+id: grp.cosets.normal-union-of-classes.proof-unwind-the-definition
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof that a normal subgroup is a union of classes.**
+
+  *Idea.* Condition 5 of the definition, and then counting.
+
+  1. By condition 5 of [[grp.cosets.normal-subgroup]], $N$ contains the class of each of its elements, so $N$ is the union of those classes. Distinct classes are disjoint, since conjugacy is an equivalence relation ([[grp.cosets.conjugate]]). The class of $e$ is $\lbrace e \rbrace$, because $g e g^{-1} = e$, and $e \in N$.
+  2. If $N$ is finite, the classes inside it are finitely many finite disjoint sets whose union is $N$, so their sizes add up to $|N|$.
+  3. If $G$ is finite, then so is $N$, and part 2 applies; and $|N|$ divides $|G|$ by Lagrange's theorem ([[grp.cosets.lagrange]]). $\blacksquare$
+source:
+  path: lessons/groups/cosets/08-normal-subgroups.md
+  first: 328
+  last: 339
+cited_uses:
+- atom: grp.cosets.conjugate
+  citation: '[[grp.cosets.normal-subgroup]], [[grp.cosets.conjugate]], [[grp.cosets.lagrange]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.cosets.normal-subgroup]], [[grp.cosets.conjugate]], [[grp.cosets.lagrange]].'
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.cosets.normal-subgroup]], [[grp.cosets.conjugate]], [[grp.cosets.lagrange]].'
+legacy_target: grp.cosets.normal-union-of-classes
+references:
+- grp.cosets.conjugate
+- grp.cosets.lagrange
+- grp.cosets.normal-subgroup
+annotations:
+  uses_note:
+  - '[[grp.cosets.normal-subgroup]], [[grp.cosets.conjugate]], [[grp.cosets.lagrange]].'
+  packaging:
+  - Direct.

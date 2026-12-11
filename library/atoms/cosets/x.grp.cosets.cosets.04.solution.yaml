@@ -1,0 +1,24 @@
+id: x.grp.cosets.cosets.04.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** Multiplying $e = ah$ on the right by $h^{-1}$ gives $a = h^{-1}$, and $h^{-1} \in H$ because a subgroup contains the inverse of each of its elements.
+
+  Both facts are needed: the equation to solve for $a$, and the reason why the solution lies in $H$. For the converse, if $a \in H$ then $aH = H$ by rule 5 of [[grp.cosets.set-product-laws]], which is a subgroup. So $aH$ is a subgroup exactly when $a \in H$, and then it is $H$ itself: a subgroup has only one coset that is a subgroup.
+source:
+  path: lessons/groups/cosets/01-cosets.md
+  first: 540
+  last: 557
+solves: x.grp.cosets.cosets.04
+techniques: []
+references:
+- grp.cosets.cosets-characterised.proof-translate-back-to-a-subgroup
+- grp.cosets.eg-odd-integers
+- grp.cosets.set-product-laws
+annotations:
+  technique_note:
+  - None from the registry. The step solves an equation in the group and uses that $H$ contains inverses.
+  related_uses:
+  - '[[grp.cosets.cosets-characterised.proof-translate-back-to-a-subgroup]] proves the same statement
+    from the criterion for equal cosets instead. [[grp.cosets.eg-odd-integers]] is an instance.'

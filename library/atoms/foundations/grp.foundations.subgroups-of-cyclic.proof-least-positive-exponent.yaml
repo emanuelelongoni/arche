@@ -1,0 +1,65 @@
+id: grp.foundations.subgroups-of-cyclic.proof-least-positive-exponent
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof A of the theorem on subgroups: divide by the least positive exponent.**
+
+  *Idea.* A non-trivial subgroup contains a positive power of $g$; take the least one, $g^m$. Dividing any other exponent by $m$ leaves a remainder that is also an exponent of an element of $H$, and smaller than $m$, so it is $0$. When $g$ has order $n$, the same division applied to $n$ shows $m \mid n$, and the order of $H$ is then $n/m$, which determines $m$.
+
+  *Part 1.* Let $H \le G$ with $H \ne \lbrace e \rbrace$, and choose $h \in H$ with $h \ne e$. Since $G = \langle g \rangle$, $h = g^k$ for some integer $k$, and $k \ne 0$ because $g^0 = e$. Also $h^{-1} = g^{-k}$ lies in $H$. One of $k$ and $-k$ is positive, so the set of positive integers $j$ with $g^j \in H$ is not empty, and it has a least element $m$.
+
+  Since $H$ is a subgroup containing $g^m$, it contains every power of $g^m$ (part 2 of [[grp.foundations.powers-form-a-subgroup]]): $\langle g^m \rangle \subseteq H$. Conversely, let $x \in H$ and write $x = g^k$. Division with remainder gives $k = qm + r$ with integers $q, r$ and $0 \le r \le m - 1$. By the laws of exponents ([[grp.foundations.laws-of-exponents]]),
+
+  $$g^r = g^{k - qm} = g^k \,(g^m)^{-q} ,$$
+
+  a product of $g^k \in H$ and a power of $g^m \in H$, so $g^r \in H$. If $r$ were positive it would be a positive integer smaller than $m$ with $g^r \in H$, against the choice of $m$. So $r = 0$ and $x = (g^m)^q \in \langle g^m \rangle$. Hence $H = \langle g^m \rangle$, and $H$ is cyclic. The trivial subgroup is $\langle e \rangle$.
+
+  *Part 2: the order of a subgroup divides $n$.* Let $g$ have finite order $n$ and let $H \le G$. Now $g^n = e \in H$, so the set of positive $j$ with $g^j \in H$ contains $n$ and is never empty; let $m$ be its least element. The argument of part 1 applies word for word (it used $H \ne \lbrace e \rbrace$ only to find a positive exponent), so $H = \langle g^m \rangle$. Apply the division to $n$ itself: $n = qm + r$ with $0 \le r \le m - 1$, and $g^r = g^n (g^m)^{-q} \in H$, so $r = 0$ and $m \mid n$. The order of $\langle g^m \rangle$ is the order of $g^m$ ([[grp.foundations.order-of-cyclic-group]]), which is $n / \gcd(n, m) = n/m$ ([[grp.foundations.order-of-power]]). So $|H| = n/m$ divides $n$.
+
+  *Existence.* Let $d$ be a positive divisor of $n$. Then $n/d$ is a positive divisor of $n$, so $\gcd(n, n/d) = n/d$, and $g^{n/d}$ has order $n / (n/d) = d$ ([[grp.foundations.order-of-power]]). So $\langle g^{n/d} \rangle$ is a subgroup of order $d$.
+
+  *Uniqueness.* Let $H \le G$ have order $d$. By the paragraph on the order, $H = \langle g^m \rangle$ for a positive divisor $m$ of $n$ with $n/m = d$. So $m = n/d$, and $H = \langle g^{n/d} \rangle$. Any two subgroups of order $d$ are therefore equal.
+
+  *The equation.* Among the powers of $g$, which are all the elements of $G$, the solutions of $x^d = e$ are exactly the powers of $g^{n/d}$, since $\gcd(d, n) = d$ ([[grp.foundations.roots-of-identity-among-powers]]). So $\lbrace x \in G : x^d = e \rbrace = \langle g^{n/d} \rangle$.
+
+  *The bijection.* $H \mapsto |H|$ takes values in $D(n)$; it is onto $D(n)$ by existence and one-to-one by uniqueness. $\blacksquare$
+source:
+  path: lessons/groups/foundations/11-subgroups-of-cyclic.md
+  first: 190
+  last: 215
+cited_uses:
+- atom: grp.foundations.laws-of-exponents
+  citation: '[[grp.foundations.powers-form-a-subgroup]], [[grp.foundations.laws-of-exponents]], [[grp.foundations.order-of-cyclic-group]],
+    [[grp.foundations.order-of-power]], [[grp.foundations.roots-of-identity-among-powers]], and division
+    with remainder.'
+- atom: grp.foundations.order-of-cyclic-group
+  citation: '[[grp.foundations.powers-form-a-subgroup]], [[grp.foundations.laws-of-exponents]], [[grp.foundations.order-of-cyclic-group]],
+    [[grp.foundations.order-of-power]], [[grp.foundations.roots-of-identity-among-powers]], and division
+    with remainder.'
+- atom: grp.foundations.order-of-power
+  citation: '[[grp.foundations.powers-form-a-subgroup]], [[grp.foundations.laws-of-exponents]], [[grp.foundations.order-of-cyclic-group]],
+    [[grp.foundations.order-of-power]], [[grp.foundations.roots-of-identity-among-powers]], and division
+    with remainder.'
+- atom: grp.foundations.powers-form-a-subgroup
+  citation: '[[grp.foundations.powers-form-a-subgroup]], [[grp.foundations.laws-of-exponents]], [[grp.foundations.order-of-cyclic-group]],
+    [[grp.foundations.order-of-power]], [[grp.foundations.roots-of-identity-among-powers]], and division
+    with remainder.'
+- atom: grp.foundations.roots-of-identity-among-powers
+  citation: '[[grp.foundations.powers-form-a-subgroup]], [[grp.foundations.laws-of-exponents]], [[grp.foundations.order-of-cyclic-group]],
+    [[grp.foundations.order-of-power]], [[grp.foundations.roots-of-identity-among-powers]], and division
+    with remainder.'
+legacy_target: grp.foundations.subgroups-of-cyclic
+references:
+- grp.foundations.laws-of-exponents
+- grp.foundations.order-of-cyclic-group
+- grp.foundations.order-of-power
+- grp.foundations.powers-form-a-subgroup
+- grp.foundations.roots-of-identity-among-powers
+annotations:
+  uses_note:
+  - '[[grp.foundations.powers-form-a-subgroup]], [[grp.foundations.laws-of-exponents]], [[grp.foundations.order-of-cyclic-group]],
+    [[grp.foundations.order-of-power]], [[grp.foundations.roots-of-identity-among-powers]], and division
+    with remainder.'
+  packaging:
+  - Direct; the key step is a contradiction with the least choice of $m$.

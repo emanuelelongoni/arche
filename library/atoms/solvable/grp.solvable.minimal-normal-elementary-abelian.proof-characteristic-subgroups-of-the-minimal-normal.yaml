@@ -1,0 +1,39 @@
+id: grp.solvable.minimal-normal-elementary-abelian.proof-characteristic-subgroups-of-the-minimal-normal
+kind: proof
+cluster: solvable
+status: draft
+body: |-
+  **Proof A of the anchor: characteristic subgroups of $N$.**
+
+  *Idea.* The derived subgroup $N'$ is characteristic in $N$, so normal in $G$, and it is strictly smaller than $N$ because $N$ is solvable. Minimality makes it trivial, so $N$ is abelian, and the previous theorem finishes.
+
+  *Proof.* $N$ is a subgroup of the solvable group $G$, so $N$ is solvable ([[grp.solvable.closure-properties]]), and $N \ne 1$. A non-trivial solvable group has $N' \ne N$, since otherwise every term of its derived series would be $N$. The derived subgroup $N'$ is characteristic in $N$ ([[grp.solvable.derived-series-functorial]], part 3): an automorphism carries commutators to commutators. As $N \trianglelefteq G$, $N'$ is normal in $G$ ([[grp.homs.characteristic-subgroup]]). So $N'$ is a normal subgroup of $G$ contained in $N$ and different from $N$; by minimality $N' = 1$, and $N$ is abelian. $N$ is finite because $G$ is. By [[grp.solvable.abelian-minimal-normal-prime-exponent]], $N$ is an elementary abelian $p$-group for some prime $p$. $\blacksquare$
+source:
+  path: lessons/groups/solvable/06-minimal-normal-and-maximal-subgroups.md
+  first: 213
+  last: 222
+cited_uses:
+- atom: grp.homs.characteristic-subgroup
+  citation: '[[grp.solvable.closure-properties]], [[grp.solvable.derived-series-functorial]], [[grp.homs.characteristic-subgroup]],
+    [[grp.solvable.abelian-minimal-normal-prime-exponent]].'
+- atom: grp.solvable.abelian-minimal-normal-prime-exponent
+  citation: '[[grp.solvable.closure-properties]], [[grp.solvable.derived-series-functorial]], [[grp.homs.characteristic-subgroup]],
+    [[grp.solvable.abelian-minimal-normal-prime-exponent]].'
+- atom: grp.solvable.closure-properties
+  citation: '[[grp.solvable.closure-properties]], [[grp.solvable.derived-series-functorial]], [[grp.homs.characteristic-subgroup]],
+    [[grp.solvable.abelian-minimal-normal-prime-exponent]].'
+- atom: grp.solvable.derived-series-functorial
+  citation: '[[grp.solvable.closure-properties]], [[grp.solvable.derived-series-functorial]], [[grp.homs.characteristic-subgroup]],
+    [[grp.solvable.abelian-minimal-normal-prime-exponent]].'
+legacy_target: grp.solvable.minimal-normal-elementary-abelian
+references:
+- grp.homs.characteristic-subgroup
+- grp.solvable.abelian-minimal-normal-prime-exponent
+- grp.solvable.closure-properties
+- grp.solvable.derived-series-functorial
+annotations:
+  uses_note:
+  - '[[grp.solvable.closure-properties]], [[grp.solvable.derived-series-functorial]], [[grp.homs.characteristic-subgroup]],
+    [[grp.solvable.abelian-minimal-normal-prime-exponent]].'
+  packaging:
+  - Direct.

@@ -1,0 +1,25 @@
+id: grp.pgroups.order-p-cubed
+kind: statement
+cluster: pgroups
+status: draft
+body: |-
+  **Theorem (the groups of order $p^3$).** Let $p$ be a prime. Every group of order $p^3$ is isomorphic to exactly one of five groups:
+
+  - if $p$ is odd: $C_{p^3}$, $C_{p^2} \times C_p$, $C_p^3$, $H_p$ and $C_{p^2} \rtimes C_p$;
+  - if $p = 2$: $C_8$, $C_4 \times C_2$, $C_2^3$, $D_4$ and $Q_8$.
+
+  The first three are abelian and the last two are not. For odd $p$, $H_p$ has exponent $p$ and $C_{p^2} \rtimes C_p$ has exponent $p^2$. For $p = 2$, $D_4$ and $Q_8$ both have exponent $4$; $D_4$ has five elements of order $2$ and $Q_8$ has one.
+source:
+  path: lessons/groups/pgroups/10-order-p-cubed.md
+  first: 176
+  last: 183
+references: []
+relations:
+- relation: uses
+  target: grp.pgroups.p-th-power-map-class-two
+  reason: For odd p the two non-abelian groups of order p^3 are told apart by the kernel of the p-th power
+    map, which this lesson shows is a subgroup of order p^2 or p^3.
+- relation: uses
+  target: grp.pgroups.non-abelian-order-p-cubed-shape
+  reason: Proof A of the odd case takes from it that the commutator of two non-commuting elements is central;
+    the invariants take Phi(G) = Z(G) of order p.

@@ -1,0 +1,16 @@
+id: grp.free.false-injective-endomorphism-is-surjective.witness
+kind: witness
+cluster: free
+status: draft
+body: |-
+  $F(a) \to F(a)$, $a \mapsto a^2$. Since $F(a)$ is infinite cyclic ([[grp.free.free-group-small-rank]]), $a^n \mapsto a^{2n}$ is injective, and its image $\lbrace a^{2n} \rbrace$ does not contain $a$. Exercise 9 gives a witness in rank $2$.
+
+  *Where it fails.* The image $\langle a^2 \rangle$ is free of rank $1$, the same rank as $F(a)$, and still a proper subgroup. A subspace of full dimension contains a basis of the whole space; a subgroup of full rank need not contain a free basis of the whole group. Contrast [[grp.free.false-surjective-endomorphism-is-injective]]: in finite rank surjective implies injective, but injective does not imply surjective, even in rank $1$.
+source:
+  path: lessons/groups/free/06-rank.md
+  first: 396
+  last: 404
+refutes: grp.free.false-injective-endomorphism-is-surjective
+references:
+- grp.free.false-surjective-endomorphism-is-injective
+- grp.free.free-group-small-rank

@@ -1,0 +1,24 @@
+id: tech.define-the-smallest-such-object.eg-fitting-subgroup
+kind: example
+cluster: techniques
+status: draft
+body: |-
+  **The Fitting subgroup: closure under joins is a theorem.** *Serves* [[grp.nilpotent.fitting-subgroup]].
+
+  Let $G$ be finite. *Claim: $G$ has a largest nilpotent normal subgroup $F(G)$.*
+
+  The nilpotent normal subgroups form a family containing $\lbrace e \rbrace$. If $N$ and $K$ are members, then $NK$ is a normal subgroup, and it is nilpotent by Fitting's theorem ([[grp.nilpotent.fitting-theorem]]). So the family is closed under joins of two members. As $G$ is finite, there are finitely many members, and the product of all of them is a member that contains every member.
+
+  The shape is that of Problem 3, but the closure step is no longer a count of orders. That a product of two nilpotent normal subgroups is nilpotent is a real theorem, and for abelian normal subgroups the corresponding statement is false (see below). The finiteness was used too: in an infinite group the join of infinitely many nilpotent normal subgroups need not be nilpotent ([[grp.nilpotent.false-fitting-in-infinite-groups]]).
+
+  *From the inside.* $F(G)$ is the product of the subgroups $O_p(G)$ of Problem 3 over the primes $p$ dividing $|G|$ ([[grp.nilpotent.fitting-as-product-of-p-cores]]). *In $S_4$:* a non-trivial nilpotent group has non-trivial centre ([[grp.nilpotent.normal-meets-centre]]), and $A_4$ and $S_4$ have trivial centre; $V$ is abelian, so nilpotent. So the nilpotent normal subgroups are $\lbrace e \rbrace$ and $V$, and $F(S_4) = V = O_2(S_4)\,O_3(S_4)$.
+source:
+  path: lessons/techniques/define-the-smallest-such-object.md
+  first: 147
+  last: 157
+references:
+- grp.nilpotent.false-fitting-in-infinite-groups
+- grp.nilpotent.fitting-as-product-of-p-cores
+- grp.nilpotent.fitting-subgroup
+- grp.nilpotent.fitting-theorem
+- grp.nilpotent.normal-meets-centre

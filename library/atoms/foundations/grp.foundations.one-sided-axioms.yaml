@@ -1,0 +1,16 @@
+id: grp.foundations.one-sided-axioms
+kind: statement
+cluster: foundations
+status: draft
+body: |-
+  **Theorem (one-sided axioms suffice).** Let $S$ be a semigroup. Call $e \in S$ a *left identity* if $ex = x$ for every $x \in S$, and, given such an $e$, call $b$ a *left inverse* of $a$ (with respect to $e$) if $ba = e$. Suppose that $S$ has a left identity $e$ and that every element of $S$ has a left inverse with respect to $e$. Then $S$ is a group: $e$ is a two-sided identity, and every left inverse $b$ of $a$ also satisfies $ab = e$.
+
+  The same holds with *right* in place of *left* throughout: a semigroup with an element $e$ such that $xe = x$ for all $x$, in which every $a$ has some $b$ with $ab = e$, is a group.
+
+  Conversely, a group has a left identity and left inverses (its identity and its inverses), so a semigroup is a group if and only if it has a left identity with respect to which every element has a left inverse. The two sides must match: a left identity with right inverses is not enough ([[grp.foundations.false-left-identity-with-right-inverses]]).
+source:
+  path: lessons/groups/foundations/03-first-consequences.md
+  first: 152
+  last: 158
+references:
+- grp.foundations.false-left-identity-with-right-inverses

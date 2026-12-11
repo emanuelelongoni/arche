@@ -1,0 +1,33 @@
+id: grp.classification.eg-sieve-table
+kind: example
+cluster: classification
+status: draft
+body: |-
+  **Example (the sieve run up to 200).** Up to $200$ there are $139$ orders that are neither $1$, nor a prime ($46$ of them), nor a power of a prime other than a prime ($4, 8, 16, 32, 64, 128, 9, 27, 81, 25, 125, 49, 121, 169$, fourteen in all). The table sorts them by the first of the tests T2, T3, T4 that each one fails, applying the tests in that order.
+
+  | First test failed | Number | Orders |
+  |---|---|---|
+  | T2, twice an odd number | 49 | every order $4j + 2$ from $6$ to $198$ |
+  | T3, forced at some prime | 71 | 15, 20, 21, 28, 33, 35, 39, 40, 44, 45, 51, 52, 55, 57, 63, 65, 68, 69, 75, 76, 77, 84, 85, 87, 88, 91, 92, 93, 95, 99, 100, 104, 111, 115, 116, 117, 119, 123, 124, 129, 133, 135, 136, 140, 141, 143, 145, 147, 148, 152, 153, 155, 156, 159, 161, 164, 165, 171, 172, 175, 176, 177, 183, 184, 185, 187, 188, 189, 195, 196, 200 |
+  | T4, too large for every allowed $n_p!/2$ at some prime | 11 | 12, 24, 36, 48, 72, 80, 96, 108, 112, 160, 192 |
+  | none: passes the sieve | 8 | 56, 60, 105, 120, 132, 144, 168, 180 |
+
+  Of the four tests, T3 removes the most orders. For each survivor from $60$ on, the values $d > 1$ allowed for $n_p$ with $n$ dividing $d!/2$ are:
+
+  | $n$ | values left for each prime |
+  |---|---|
+  | 60 | $n_2$: 5, 15; $n_3$: 10; $n_5$: 6 |
+  | 105 | $n_3$: 7; $n_5$: 21; $n_7$: 15 |
+  | 120 | $n_2$: 15; $n_3$: 10, 40; $n_5$: 6 |
+  | 132 | $n_2$: 11, 33; $n_3$: 22; $n_{11}$: 12 |
+  | 144 | $n_2$: 9; $n_3$: 16 |
+  | 168 | $n_2$: 7, 21; $n_3$: 7, 28; $n_7$: 8 |
+  | 180 | $n_2$: 9, 15, 45; $n_3$: 10; $n_5$: 6, 36 |
+
+  For $A_5$ the actual values are $n_2 = 5$, $n_3 = 10$, $n_5 = 6$, one from each row of order $60$. The one survivor below $60$, order $56$, is removed by a count of elements in the Sylow cluster ([[grp.sylow.eg-order-56-both-ways]]).
+source:
+  path: lessons/groups/classification/11-simple-groups-up-to-200.md
+  first: 278
+  last: 301
+references:
+- grp.sylow.eg-order-56-both-ways

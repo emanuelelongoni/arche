@@ -1,0 +1,43 @@
+id: grp.zoo.heisenberg-p-exponent.proof-induct-with-a-central-commutator
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof B of the power formula: collect central commutators.**
+
+  *Idea.* Write $U(a, b, c)$ as a power of $Y = U(0, 1, 0)$, times a power of $X = U(1, 0, 0)$, times a central element. Raising to the $n$-th power means moving copies of $X^a$ past copies of $Y^b$; each move costs one central commutator, and there are $\binom{n}{2}$ moves.
+
+  *Step 1: a power rule.* Let $u, v$ be elements of any group such that $w = [v, u] = v u v^{-1} u^{-1}$ commutes with $u$ and with $v$. Then $vu = wuv$. By induction on $k \ge 0$, $v^k u = w^k u v^k$: the case $k = 0$ is $u = u$, and $v^{k+1} u = v\, w^k u v^k = w^k (vu) v^k = w^k\, w u v\, v^k = w^{k+1} u v^{k+1}$, using that $w$ commutes with $v$. Now by induction on $n \ge 0$,
+
+  $$(uv)^n = u^n v^n w^{\binom{n}{2}} .$$
+
+  For $n = 0$ both sides are $e$. If it holds for $n$, then $(uv)^{n+1} = u^n v^n w^{\binom{n}{2}}\, uv = u^n (v^n u) v\, w^{\binom{n}{2}} = u^n w^n u v^n v\, w^{\binom{n}{2}} = u^{n+1} v^{n+1} w^{n + \binom{n}{2}}$, using that $w$ commutes with $u$ and $v$; and $n + \binom{n}{2} = \binom{n+1}{2}$.
+
+  *Step 2: apply it in $H_p$.* Let $Z = U(0, 0, 1)$. By (H1), $X^a = U(a, 0, 0)$, $Y^b = U(0, b, 0)$, $Z^c = U(0, 0, c)$ and $Y^b X^a = U(a, b, 0)$, since every cross term that occurs is a product with a zero entry. So $U(a, b, c) = Y^b X^a Z^c$. By part 1 of [[grp.zoo.heisenberg-p-data-sheet]], $[X^a, Y^b] = U(0, 0, a \cdot b - 0 \cdot 0) = Z^{ab}$, which is central. Apply step 1 with $u = Y^b$ and $v = X^a$, so that $w = [X^a, Y^b] = Z^{ab}$:
+
+  $$(Y^b X^a)^n = Y^{nb} X^{na} Z^{\binom{n}{2} ab} = U\!\left(na,\ nb,\ \binom{n}{2} ab\right) .$$
+
+  Since $Z^c$ is central, $(Y^b X^a Z^c)^n = (Y^b X^a)^n Z^{nc} = U\!\left(na,\ nb,\ nc + \binom{n}{2} ab\right)$. The consequences for odd $p$ and for $p = 2$ follow from the formula as in Proof A. $\blacksquare$
+source:
+  path: lessons/groups/zoo/12-small-nonabelian-semidirect-products.md
+  first: 419
+  last: 440
+cited_uses:
+- atom: grp.solvable.commutator
+  citation: '[[grp.solvable.commutator]], [[grp.zoo.heisenberg-p-data-sheet]].'
+- atom: grp.zoo.heisenberg-p-data-sheet
+  citation: '[[grp.solvable.commutator]], [[grp.zoo.heisenberg-p-data-sheet]].'
+legacy_target: grp.zoo.heisenberg-p-exponent
+references:
+- grp.solvable.commutator
+- grp.zoo.heisenberg-p-data-sheet
+annotations:
+  uses_note:
+  - '[[grp.solvable.commutator]], [[grp.zoo.heisenberg-p-data-sheet]].'
+  packaging:
+  - Induction on $k$, then on $n$.
+relations:
+- relation: same-idea-as
+  target: grp.solvable.power-of-product-with-central-commutator
+  reason: Step 1 of the proof is that identity, (uv)^n = u^n v^n [v, u]^(n(n-1)/2) when [v, u] commutes
+    with u and v, proved inline by the same induction.

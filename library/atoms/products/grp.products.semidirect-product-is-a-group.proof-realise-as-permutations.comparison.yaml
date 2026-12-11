@@ -1,0 +1,25 @@
+id: grp.products.semidirect-product-is-a-group.proof-realise-as-permutations.comparison
+kind: comparison
+cluster: products
+status: draft
+body: '**Comparing the two proofs.** Both rest on the same two facts: each $\varphi_h$ is a homomorphism
+  of $N$, and $\varphi$ is a homomorphism of $H$. Proof B does not avoid them: it needs both to show that
+  $S$ is closed under products and inverses. What it gets for free is associativity, which composition
+  of maps always has, so the one long computation of Proof A becomes a short one about maps. Proof B also
+  shows more. When $\varphi$ is injective, the first coordinate alone is enough to recover $(n, h)$: $\rho_{n,h}(e)
+  = n$ gives $n$, and then $\rho_{n,h}$ gives $\varphi_h$ and so $h$. So $(n, h) \mapsto \rho_{n,h}$ embeds
+  $N \rtimes_\varphi H$ in $\operatorname{Sym}(N)$. For $N = \mathbb{Z}/5$ and $H$ the units acting by
+  multiplication this embedding is Case 2 of the pair: the maps $x \mapsto ax + b$. With $H = \operatorname{Aut}(N)$
+  the same maps give the holomorph ([[grp.products.holomorph-as-normaliser]]). Proof A generalises in
+  another direction: the same check, with a correction term from $H \times H$ to $N$ added to the first
+  coordinate of each product, is how a group is built from a factor set ([[grp.extensions.group-from-cocycle]]).'
+source:
+  path: lessons/groups/products/07-semidirect-product.md
+  first: 284
+  last: 309
+source_proof_group:
+- grp.products.semidirect-product-is-a-group.proof-check-the-axioms
+- grp.products.semidirect-product-is-a-group.proof-realise-as-permutations
+references:
+- grp.extensions.group-from-cocycle
+- grp.products.holomorph-as-normaliser

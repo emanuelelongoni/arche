@@ -1,0 +1,41 @@
+id: grp.nilpotent.coprime-orders-commute.proof-central-commutator-of-coprime-order
+kind: proof
+cluster: nilpotent
+status: draft
+body: |-
+  **Proof B of part 1, for every nilpotent group: a central commutator of coprime order.**
+
+  *Idea.* Induct on the class. Modulo the centre the two elements commute, so their commutator $z$ is central. A central commutator behaves like a product: $z^n$ is the commutator of $x$ with $y^n$, and $z^m$ the commutator of $x^m$ with $y$. So the order of $z$ divides both orders, and is $1$.
+
+  Let $G$ be nilpotent of class $c$, and $x, y \in G$ of finite orders $m$ and $n$ with $\gcd(m, n) = 1$. We prove $xy = yx$ by induction on $c$. If $c = 0$ then $G$ is trivial. Let $c \ge 1$ and write $Z = Z(G)$. The quotient $G/Z$ is nilpotent of class $c - 1$ ([[grp.nilpotent.central-quotient-criterion]]). In it, $(xZ)^m = x^m Z = Z$, so the order of $xZ$ divides $m$; likewise the order of $yZ$ divides $n$; so these orders are coprime, and by the induction hypothesis $xZ$ and $yZ$ commute. That is, $z = [x, y] = x^{-1} y^{-1} x y$ lies in $Z$.
+
+  From $x^{-1} y^{-1} x y = z$ we get $y^{-1} x y = x z$. We claim $y^{-j} x y^{j} = x z^{j}$ for every $j \ge 0$. It holds for $j = 0$, and if it holds for $j$ then
+
+  $$y^{-(j+1)} x y^{j+1} = y^{-1} (x z^{j}) y = (y^{-1} x y) z^{j} = x z^{j+1} ,$$
+
+  using that $z$ is central. With $j = n$, since $y^n = e$, this reads $x = x z^n$, so $z^n = e$.
+
+  Again from $y^{-1} x y = x z$ with $z$ central, $y^{-1} x^{j} y = (y^{-1} x y)^{j} = (x z)^{j} = x^{j} z^{j}$ for every $j \ge 0$. With $j = m$, since $x^m = e$, this reads $e = z^m$.
+
+  So the order of $z$ divides $m$ and $n$, which are coprime; hence $z = e$ and $xy = yx$. $\blacksquare$
+source:
+  path: lessons/groups/nilpotent/06-finite-characterisation.md
+  first: 303
+  last: 324
+cited_uses:
+- atom: grp.foundations.order-of-element
+  citation: '[[grp.nilpotent.central-quotient-criterion]], and the order of an element: $g^j = e$ exactly
+    when $|g|$ divides $j$ ([[grp.foundations.order-of-element]]).'
+- atom: grp.nilpotent.central-quotient-criterion
+  citation: '[[grp.nilpotent.central-quotient-criterion]], and the order of an element: $g^j = e$ exactly
+    when $|g|$ divides $j$ ([[grp.foundations.order-of-element]]).'
+legacy_target: grp.nilpotent.coprime-orders-commute
+references:
+- grp.foundations.order-of-element
+- grp.nilpotent.central-quotient-criterion
+annotations:
+  uses_note:
+  - '[[grp.nilpotent.central-quotient-criterion]], and the order of an element: $g^j = e$ exactly when
+    $|g|$ divides $j$ ([[grp.foundations.order-of-element]]).'
+  packaging:
+  - Induction on the nilpotency class.

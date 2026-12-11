@@ -1,0 +1,30 @@
+id: x.grp.order.order-isomorphism.04.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** (a) $20$. (b) $4$. (c) $\binom{m + k - 1}{k}$ and $\binom{m}{k}$. (d) $64$.
+
+  Write $\mathbf{k} = \lbrace 1 < 2 < \dots < k \rbrace$. A map $f \colon \mathbf{k} \to \mathbf{m}$ is order-preserving iff $f(1) \le f(2) \le \dots \le f(k)$: the condition for consecutive elements is part of the definition, and it gives the condition for all $i \le j$ by transitivity. A weakly increasing sequence of length $k$ with values in $\mathbf{m}$ is determined by its multiset of values, since sorting the multiset recovers the sequence, and every multiset of size $k$ on $\mathbf{m}$ sorts to one such sequence. So the number is the number of multisets of size $k$ on an $m$-element set, $\binom{m + k - 1}{k}$ ([[grp.order.multiset-as-orbit]], statement 3). For $k = 3$, $m = 4$ this is $\binom{6}{3} = 20$.
+
+  An order-preserving map from a chain is an order embedding iff it is injective (the last paragraph of [[grp.order.false-monotone-bijection-is-isomorphism]], and an embedding is injective). Injective and weakly increasing means strictly increasing, and a strictly increasing sequence is determined by its set of values, a $k$-element subset of $\mathbf{m}$: $\binom{m}{k}$, which is $4$ for $k = 3$, $m = 4$.
+
+  (d) In an antichain the only relations are $x \le x$, and $f(x) \le f(x)$ always holds, so every map is order-preserving: $4^3 = 64$.
+source:
+  path: lessons/groups/order/05-order-isomorphism.md
+  first: 582
+  last: 603
+solves: x.grp.order.order-isomorphism.04
+techniques: []
+references:
+- grp.order.chains-and-antichains
+- grp.order.false-monotone-bijection-is-isomorphism
+- grp.order.multiset-as-orbit
+annotations:
+  technique_note:
+  - None from the registry. The count turns order-preserving maps from a chain into multisets and uses
+    a known count.
+  related_uses:
+  - The same correspondence between weakly increasing sequences and multisets is Proof B of [[grp.order.multiset-as-orbit]].
+    Counting order-preserving maps out of a chain counts the chains with repetition in the target, a theme
+    of [[grp.order.chains-and-antichains]].

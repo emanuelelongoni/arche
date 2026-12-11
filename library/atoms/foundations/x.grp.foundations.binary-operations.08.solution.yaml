@@ -1,0 +1,27 @@
+id: x.grp.foundations.binary-operations.08.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answer.** B, A, C, D, E, G. Lines F and H do not belong.
+
+  B is the base case, and G says it was treated first, so B opens the proof and G closes it. A states the induction hypothesis and the goal. C starts from $b a^{n+1}$, the left side of the goal, and ends at $(b a^n) a$; D starts there and ends at $a^n (b a)$; E starts there and ends at $a^{n+1} b$. So the order of C, D, E is forced, and they must follow A, which introduces the hypothesis D uses.
+
+  F is false: in $\mathrm{Map}(\lbrace 1, 2 \rbrace)$ the identity commutes with the swap $[2, 1]$, and the swap does not commute with the constant map $[1, 1]$, since $[2,1] \circ [1,1] = [2, 2]$ and $[1,1] \circ [2,1] = [1, 1]$. H assumes that $a^n$ is invertible, which is not given in a monoid.
+source:
+  path: lessons/groups/foundations/01-binary-operations.md
+  first: 683
+  last: 709
+solves: x.grp.foundations.binary-operations.08
+techniques: []
+references:
+- grp.cosets.centraliser
+- grp.foundations.powers-in-a-monoid
+annotations:
+  technique_note:
+  - None from the registry. The proof is an induction on $n$, and the order is found by matching where
+    each line starts with where the previous line ends.
+  related_uses:
+  - The same induction is the first step of law 3 in Proof A of [[grp.foundations.powers-in-a-monoid]].
+    Its consequence, that the elements commuting with $b$ are closed under products, is the first step
+    in showing that a centraliser is a subgroup ([[grp.cosets.centraliser]]).

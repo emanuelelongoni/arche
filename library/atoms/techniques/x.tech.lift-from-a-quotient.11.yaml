@@ -1,0 +1,24 @@
+id: x.tech.lift-from-a-quotient.11
+kind: problem
+cluster: techniques
+status: draft
+body: |-
+  Let $G$ be a finite group and $N$ a normal subgroup with $N \ne G$. The lines below, put in an order that gives a proof and with every line that is false or not used removed, prove that $\Phi(G)N$ is a subgroup of $G$ containing $N$ and that $\Phi(G)N/N \le \Phi(G/N)$. Give an order of the lines by their numbers, and say which lines are removed.
+
+  - **(1)** $\Phi(G) N \le M$, since $\Phi(G)$ and $N$ both lie in the subgroup $M$; taking images in $G/N$, $\Phi(G)N/N \le M/N = \overline{M}$.
+  - **(2)** Conversely, every maximal subgroup of $G/N$ is $M/N$ for a maximal subgroup $M$ of $G$, so $\Phi(G/N) \le \Phi(G)N/N$.
+  - **(3)** Let $\overline{M}$ be a maximal subgroup of $G/N$; there is one, since $G/N$ is finite and not trivial. Let $M$ be its preimage in $G$.
+  - **(4)** $\Phi(G)N$ is a subgroup of $G$ containing $N$, because $N$ is normal.
+  - **(5)** Since $\overline{M}$ was any maximal subgroup of $G/N$, the subgroup $\Phi(G)N/N$ lies in their intersection, which is $\Phi(G/N)$.
+  - **(6)** $\Phi(G) \le M$, since $M$ is one of the maximal subgroups whose intersection is $\Phi(G)$.
+  - **(7)** Every maximal subgroup of $G$ contains $N$, so $N \le \Phi(G)$.
+  - **(8)** $M$ contains $N$, and $M$ is a maximal subgroup of $G$: a subgroup $L$ with $M < L < G$ would contain $N$, and $L/N$ would lie strictly between $\overline{M}$ and $G/N$.
+source:
+  path: lessons/techniques/lift-from-a-quotient.md
+  first: 435
+  last: 463
+task:
+  level: 3
+  marking: rule
+  form: order-lines
+references: []

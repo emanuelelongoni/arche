@@ -1,0 +1,32 @@
+id: grp.nilpotent.grun-lemma.proof-commutator-map-is-a-homomorphism
+kind: proof
+cluster: nilpotent
+status: draft
+body: |-
+  **Proof A of Grün's lemma: the commutator with an element of $Z_2$ is a homomorphism.**
+
+  *Idea.* For $x \in Z_2$, the map $g \mapsto [x, g]$ is a homomorphism from $G$ to the abelian group $Z(G)$, so it kills $G'$; if $G' = G$ it kills everything, and $x$ is central.
+
+  Let $x \in Z_2(G)$ and define $\varphi(g) = [x, g]$. By the element criterion, $\varphi(g) \in Z(G)$ for every $g$. For $g, h \in G$, (C4) gives
+
+  $$\varphi(gh) = [x, gh] = [x, h]\, [x, g]^h = [x, h]\, [x, g] = [x, g]\, [x, h] = \varphi(g)\, \varphi(h),$$
+
+  where the third equality holds because $[x, g]$ is central, so conjugating it by $h$ leaves it unchanged, and the fourth because $[x, h]$ is central. So $\varphi$ is a homomorphism from $G$ to the abelian group $Z(G)$. Its image is abelian, so its kernel contains $G'$ ([[grp.solvable.derived-subgroup]]). If $G = G'$ the kernel is $G$, that is $[x, g] = e$ for every $g$, and $x \in Z(G)$. So $Z_2(G) \le Z(G)$, and the reverse inclusion holds always. The last sentence of the theorem is stalling ([[grp.nilpotent.upper-central-series]], part 4). $\blacksquare$
+source:
+  path: lessons/groups/nilpotent/01-central-series.md
+  first: 304
+  last: 317
+cited_uses:
+- atom: grp.nilpotent.upper-central-series
+  citation: '[[grp.nilpotent.upper-central-series]], [[grp.solvable.derived-subgroup]], (C4).'
+- atom: grp.solvable.derived-subgroup
+  citation: '[[grp.nilpotent.upper-central-series]], [[grp.solvable.derived-subgroup]], (C4).'
+legacy_target: grp.nilpotent.grun-lemma
+references:
+- grp.nilpotent.upper-central-series
+- grp.solvable.derived-subgroup
+annotations:
+  uses_note:
+  - '[[grp.nilpotent.upper-central-series]], [[grp.solvable.derived-subgroup]], (C4).'
+  packaging:
+  - Direct.

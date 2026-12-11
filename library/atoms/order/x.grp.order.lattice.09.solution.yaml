@@ -1,0 +1,32 @@
+id: x.grp.order.lattice.09.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** Step 3: *Applying the order-preserving map $f$ to $f(m) \le m$ gives $f(f(m)) \le f(m)$, so $f(m) \in \mathrm{Pre}(f)$.*
+
+  Step 4 needs $f(m)$ to be an element of $\mathrm{Pre}(f)$, and that is what step 3 provides. It is the second use of the hypothesis that $f$ is order-preserving; the first is in step 1.
+source:
+  path: lessons/groups/order/09-lattice.md
+  first: 734
+  last: 755
+solves: x.grp.order.lattice.09
+techniques:
+- atom: tech.define-the-smallest-such-object
+  citation: '[[tech.double-inclusion]]: $f(m) = m$ is proved as $f(m) \le m$ and $m \le f(m)$. [[tech.define-the-smallest-such-object]]:
+    $m$ is the least pre-fixed point, defined as an infimum.'
+- atom: tech.double-inclusion
+  citation: '[[tech.double-inclusion]]: $f(m) = m$ is proved as $f(m) \le m$ and $m \le f(m)$. [[tech.define-the-smallest-such-object]]:
+    $m$ is the least pre-fixed point, defined as an infimum.'
+references:
+- grp.order.false-fixed-point-without-hypotheses
+- grp.order.knaster-tarski.proof-meet-of-the-pre-fixed-points
+- tech.define-the-smallest-such-object
+- tech.double-inclusion
+annotations:
+  technique_note:
+  - '[[tech.double-inclusion]]: $f(m) = m$ is proved as $f(m) \le m$ and $m \le f(m)$. [[tech.define-the-smallest-such-object]]:
+    $m$ is the least pre-fixed point, defined as an infimum.'
+  related_uses:
+  - '[[grp.order.knaster-tarski.proof-meet-of-the-pre-fixed-points]] is this proof; [[grp.order.false-fixed-point-without-hypotheses]]
+    shows step 3 failing for a map that is not order-preserving.'

@@ -1,0 +1,24 @@
+id: x.grp.solvable.orders-and-symmetric-groups.08
+kind: problem
+cluster: solvable
+status: draft
+body: |-
+  The lines below, in the right order, prove that a group of order $p^2q^2$, for primes $p < q$ with $(p, q) \ne (2, 3)$, is solvable. Two lines do not belong. Give the order of the others.
+
+  > A. Let $G$ have order $p^2q^2$ with $p < q$ primes and $(p, q) \ne (2, 3)$.
+  > B. The number $n_q$ divides $p^2$ and is $1$ modulo $q$, so $n_q \in \lbrace 1, p, p^2 \rbrace$.
+  > C. The value $p$ is excluded, because $1 < p < q$, so $p$ is not $1$ modulo $q$.
+  > D. The value $p^2$ remains to be excluded. If $n_q = p^2$, then $q$ divides $p^2 - 1 = (p-1)(p+1)$; as $0 < p - 1 < q$, $q$ divides $p + 1$, and $p + 1 \le q$ forces $q = p + 1$, so $p = 2$ and $q = 3$, which is excluded.
+  > E. Hence $n_q = 1$, and the Sylow $q$-subgroup $Q$ is normal in $G$.
+  > F. $Q$ has order $q^2$ and $G/Q$ has order $p^2$, so both are abelian, and $G$ is solvable.
+  > X. In the same way $n_p = 1$, because $n_p$ divides $q^2$ and no power of $q$ other than $1$ is $1$ modulo $p$.
+  > Y. So $G$ is abelian, being built from two abelian groups.
+source:
+  path: lessons/groups/solvable/05-orders-and-symmetric-groups.md
+  first: 618
+  last: 644
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

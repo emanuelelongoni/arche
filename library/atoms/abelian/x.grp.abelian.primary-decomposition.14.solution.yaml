@@ -1,0 +1,42 @@
+id: x.grp.abelian.primary-decomposition.14.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  (a) **Answer.** For $n = 2$: $G[2]$ is not a subgroup and $G^2$ is. For $n = 3$: $G[3]$ is a subgroup and $G^3$ is not. The elements of $S_3$ are $e$, three transpositions (order $2$) and two $3$-cycles (order $3$). So $G[2] = \lbrace e, (1\,2), (1\,3), (2\,3) \rbrace$, which has $4$ elements and $4 \nmid 6$; $G^2$ is $\lbrace e \rbrace$ together with the squares of the $3$-cycles, which are the $3$-cycles, so $G^2 = \lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$, a subgroup. $G[3] = \lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$ is the same subgroup; $G^3$ consists of $e$ and the three transpositions (each is its own cube), not a subgroup.
+
+  (b) **Answer.** Exactly when $n \equiv 0$ or $1 \pmod 6$. Every element of $S_3$ satisfies $g^6 = e$, so $g^n$ depends only on $n$ modulo $6$. For $n \equiv 0$ the map is constant at $e$ and for $n \equiv 1$ it is the identity; both are homomorphisms. For the other residues compare the two sides of $f(ab) = f(a) f(b)$ at $a = (1\,2)$, $b = (1\,3)$, where $ab = (1\,3\,2)$ is a $3$-cycle. For $n \equiv 2, 4$: $n$ is even, so $f(a) = f(b) = e$, while $3 \nmid n$, so $f(ab) \ne e$. For $n \equiv 3$: $f(a) f(b) = ab \ne e$, while $f(ab) = e$. For $n \equiv 5$: $f(g) = g^{-1}$, and $f(ab) = b^{-1} a^{-1} = ba \ne ab = f(a) f(b)$.
+
+  (c) **Answer.** The quaternion group $Q_8$ ([[grp.zoo.q8]]) with $n = 2$. Its elements are $\pm 1, \pm i, \pm j, \pm k$; $1$ has order $1$, $-1$ has order $2$, and the other six have order $4$ and square to $-1$. So $G[2] = \lbrace 1, -1 \rbrace$ and $G^2 = \lbrace 1, -1 \rbrace$, both subgroups, but $2 \cdot 2 = 4 \ne 8$.
+
+  (d) *Conjecture and proof.* If the map $\pi_n : g \mapsto g^n$ is a homomorphism of $G$, then $G[n] = \ker \pi_n$ is a normal subgroup, $G^n = \operatorname{im} \pi_n$ is a subgroup, and $G / G[n] \cong G^n$ by [[grp.homs.first-isomorphism]]; for finite $G$, $|G| = |G[n]| \cdot |G^n|$. This is the proof of [[grp.abelian.power-and-torsion-subgroups]], which used commutativity only to make $\pi_n$ a homomorphism. In (c), $\pi_2$ is not a homomorphism of $Q_8$: $(ij)^2 = k^2 = -1$ but $i^2 j^2 = 1$.
+
+  *What else a reader might find.* The squaring map of a group $G$ is a homomorphism only if $G$ is abelian: $abab = aabb$ gives $ba = ab$ on cancelling $a$ on the left and $b$ on the right. The same holds for $g \mapsto g^{-1}$. For larger $n$ there are non-abelian groups whose $n$-th power map is a homomorphism without being the identity or the constant map; such groups are studied under the name $n$-abelian. In $S_3$ and $Q_8$ only the two trivial cases occur: for $Q_8$, exactly $n \equiv 0, 1 \pmod 4$.
+source:
+  path: lessons/groups/abelian/04-primary-decomposition.md
+  first: 716
+  last: 742
+solves: x.grp.abelian.primary-decomposition.14
+techniques:
+- atom: tech.identify-a-quotient-by-a-surjection
+  citation: '[[tech.search-the-small-groups-first]], [[tech.identify-a-quotient-by-a-surjection]], [[tech.study-the-nth-power-map]].'
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]], [[tech.identify-a-quotient-by-a-surjection]], [[tech.study-the-nth-power-map]].'
+- atom: tech.study-the-nth-power-map
+  citation: '[[tech.search-the-small-groups-first]], [[tech.identify-a-quotient-by-a-surjection]], [[tech.study-the-nth-power-map]].'
+references:
+- grp.abelian.dual-group
+- grp.abelian.false-power-map-homomorphism-nonabelian
+- grp.abelian.power-and-torsion-subgroups
+- grp.homs.first-isomorphism
+- grp.zoo.q8
+- tech.identify-a-quotient-by-a-surjection
+- tech.search-the-small-groups-first
+- tech.study-the-nth-power-map
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]], [[tech.identify-a-quotient-by-a-surjection]], [[tech.study-the-nth-power-map]].'
+  related_uses:
+  - The witnesses in (a) are [[grp.abelian.false-power-map-homomorphism-nonabelian]]. The isomorphism
+    in (d) is the first isomorphism theorem used as in [[grp.homs.first-isomorphism]]; $G / G[n] \cong
+    G^n$ for abelian $G$ is used again in [[grp.abelian.dual-group]].

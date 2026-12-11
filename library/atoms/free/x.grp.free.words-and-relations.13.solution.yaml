@@ -1,0 +1,36 @@
+id: x.grp.free.words-and-relations.13.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  (a) Evaluate $(ab)^{-1}$ in two ways. Since $(ab)^2 = e$, $(ab)^{-1} = ab$. Also $(ab)^{-1} = b^{-1} a^{-1}$, and $b^{-1} = b$, $a^{-1} = a$ because $a^2 = b^2 = e$. So $ab = ba$.
+
+  (b) Let $S = \lbrace a, b \rbrace$ and $R$ the relations $ab = ba$, $a^m = \epsilon$, $b^n = \epsilon$. As in [[grp.free.eg-z-squared]], the relation $ab = ba$ lets every letter $a^{\pm 1}$ be carried to the left of every letter $b^{\pm 1}$, so every word becomes $a^p b^q$ with $p, q \in \mathbb{Z}$. Inserting or deleting copies of $a^m$ and $b^n$ brings $p$ into $0 \le p < m$ and $q$ into $0 \le q < n$. So the $mn$ words $a^p b^q$ with $0 \le p < m$, $0 \le q < n$ are normal forms, and by [[grp.free.normal-forms-bound-order]] the group $\langle a, b \rangle$ has at most $mn$ elements. The bound is reached in $C_m \times C_n$ with $a = (x, e)$ and $b = (e, y)$, for generators $x$ of $C_m$ and $y$ of $C_n$: the elements $a^p b^q = (x^p, y^q)$ are all different. This is also the case $t = 1$ of [[grp.free.metacyclic-by-generators]]. $\blacksquare$
+source:
+  path: lessons/groups/free/01-words-and-relations.md
+  first: 817
+  last: 835
+solves: x.grp.free.words-and-relations.13
+techniques:
+- atom: tech.detect-in-a-concrete-model
+  citation: (a) [[tech.evaluate-a-product-two-ways]]. (b) [[tech.rewrite-to-a-normal-form]], [[tech.detect-in-a-concrete-model]].
+- atom: tech.evaluate-a-product-two-ways
+  citation: (a) [[tech.evaluate-a-product-two-ways]]. (b) [[tech.rewrite-to-a-normal-form]], [[tech.detect-in-a-concrete-model]].
+- atom: tech.rewrite-to-a-normal-form
+  citation: (a) [[tech.evaluate-a-product-two-ways]]. (b) [[tech.rewrite-to-a-normal-form]], [[tech.detect-in-a-concrete-model]].
+references:
+- grp.foundations.exponent-two-abelian
+- grp.free.eg-z-squared
+- grp.free.metacyclic-by-generators
+- grp.free.normal-forms-bound-order
+- grp.products.crt
+- tech.detect-in-a-concrete-model
+- tech.evaluate-a-product-two-ways
+- tech.rewrite-to-a-normal-form
+annotations:
+  technique_note:
+  - (a) [[tech.evaluate-a-product-two-ways]]. (b) [[tech.rewrite-to-a-normal-form]], [[tech.detect-in-a-concrete-model]].
+  related_uses:
+  - Part (a) is a case of [[grp.foundations.exponent-two-abelian]]. Part (b) with $\lvert G \rvert = mn$
+    added gives a template that defines $C_m \times C_n$ uniquely; whether that group is cyclic is the
+    question of [[grp.products.crt]].

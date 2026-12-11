@@ -1,0 +1,41 @@
+id: x.grp.pgroups.elementary-abelian.16.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** By weight:
+
+  - weight $0$: $0000000$;
+  - weight $3$: $0010110$, $0011001$, $0100101$, $0101010$, $1000011$, $1001100$, $1110000$;
+  - weight $4$: $0001111$, $0110011$, $0111100$, $1010101$, $1011010$, $1100110$, $1101001$;
+  - weight $7$: $1111111$.
+
+  So the weights occur $1, 7, 7, 1$ times. The codewords of weight $3$ have their $1$s in the positions
+
+  $$\lbrace 1,2,3 \rbrace,\ \lbrace 1,4,5 \rbrace,\ \lbrace 1,6,7 \rbrace,\ \lbrace 2,4,6 \rbrace,\ \lbrace 2,5,7 \rbrace,\ \lbrace 3,4,7 \rbrace,\ \lbrace 3,5,6 \rbrace .$$
+
+  *The list.* By the encoding rule of [[grp.pgroups.eg-hamming-code-h3]], each choice of $x_3 x_5 x_6 x_7$ gives exactly one codeword; running through the $16$ choices gives the list.
+
+  *Subgroup.* $H_3$ is the kernel of the syndrome homomorphism, so it is a subgroup, of order $2^{7-3} = 16$ ([[grp.pgroups.hamming-code]]).
+
+  *Weights.* A codeword of weight $3$ has $1$s at three positions $i, j, k$ whose binary expansions sum to $0$, that is, $k$ is the binary sum of $i$ and $j$. Each pair $i < j$ determines $k$, and each triple arises from its three pairs: $\binom{7}{2} / 3 = 7$ triples, the seven listed (they are the lines of the Fano plane on the points $1, \dots, 7$, with $i, j, k$ collinear when their binary expansions sum to $0$). The word $1111111$ is a codeword, since the sum of the binary expansions of $1, \dots, 7$ is $0$ (each of the three digits is $1$ in exactly four of them). Adding $1111111$ is a bijection of the code that exchanges weight $w$ with weight $7 - w$, so there are $7$ codewords of weight $4$ (the complements of the triples) and one of weight $7$. Weights $1, 2, 5, 6$ do not occur: $1$ and $2$ because $d(H_3) = 3$, and $5, 6$ by the bijection. $1 + 7 + 7 + 1 = 16$.
+source:
+  path: lessons/groups/pgroups/06-elementary-abelian.md
+  first: 893
+  last: 921
+solves: x.grp.pgroups.elementary-abelian.16
+techniques:
+- atom: tech.count-two-ways
+  citation: '[[tech.count-two-ways]]: the triples are counted through the pairs they contain.'
+references:
+- grp.linear.fano-plane
+- grp.pgroups.eg-hamming-code-h3
+- grp.pgroups.eg-small-elementary-abelian-counts
+- grp.pgroups.hamming-code
+- tech.count-two-ways
+annotations:
+  technique_note:
+  - '[[tech.count-two-ways]]: the triples are counted through the pairs they contain.'
+  related_uses:
+  - The Fano plane is [[grp.linear.fano-plane]], and also the lattice of $C_2^3$ ([[grp.pgroups.eg-small-elementary-abelian-counts]]);
+    the codewords of weight $3$ and $4$ are the same configuration in two guises.

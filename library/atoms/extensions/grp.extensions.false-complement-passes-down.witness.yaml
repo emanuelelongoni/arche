@@ -1,0 +1,16 @@
+id: grp.extensions.false-complement-passes-down.witness
+kind: witness
+cluster: extensions
+status: draft
+body: |-
+  $G = C_4 \times C_2$, written additively. Let $N = C_4 \times \lbrace 0 \rbrace = \langle (1, 0) \rangle$, which has the complement $\lbrace 0 \rbrace \times C_2 = \langle (0, 1) \rangle$. Let $M = \langle (2, 0) \rangle \le N$, normal since $G$ is abelian. A complement of $M$ would have order $4$. The subgroups of order $4$ are $\langle (1, 0) \rangle$, $\langle (1, 1) \rangle$ and $\langle (2, 0), (0, 1) \rangle$, and each contains $(2, 0)$: $2 \cdot (1, 1) = (2, 0)$. So $M$ has no complement. The dihedral group $D_4$ is a second witness: $\langle r \rangle$ has the complement $\langle s \rangle$, and the centre $\langle r^2 \rangle$ lies in all three subgroups of order $4$. Order $8$ is the least possible: in a group of order at most $7$ (the cyclic groups, $V_4$ and $S_3$, by [[grp.classification.order-up-to-7]]) every normal subgroup has a complement except the subgroup of order $2$ in $C_4$, and the only normal subgroup of $C_4$ containing it and different from $C_4$ is itself, which has no complement.
+
+  *Where the argument fails.* A complement of $M$ in $G$ would pass to the intermediate subgroup $N$: by Exercise 8, applied to $M \le N \le G$, if $L$ complements $M$ in $G$ then $N \cap L$ complements $M$ in $N$. So $M$ can have a complement in $G$ only if it already has one inside $N$, and the complement $K$ of $N$ does not help with that. Here $N \cong C_4$ and $M$ is its subgroup of order $2$, which has no complement in $N$ ([[grp.extensions.false-every-extension-splits]]); so $M$ has none in $G$.
+source:
+  path: lessons/groups/extensions/02-split-extensions.md
+  first: 277
+  last: 285
+refutes: grp.extensions.false-complement-passes-down
+references:
+- grp.classification.order-up-to-7
+- grp.extensions.false-every-extension-splits

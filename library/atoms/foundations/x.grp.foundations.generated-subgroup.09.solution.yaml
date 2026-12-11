@@ -1,0 +1,29 @@
+id: x.grp.foundations.generated-subgroup.09.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  (a) $\langle X \rangle$ is a subgroup of $G$ that contains $Y$. By part 1 of [[grp.foundations.check-on-generators]], $\langle Y \rangle \le \langle X \rangle$. So $G = \langle Y \rangle \le \langle X \rangle \le G$, and $\langle X \rangle = G$.
+
+  (b) $ab$ lies in $\langle a, b \rangle$, so by part 1 of [[grp.foundations.check-on-generators]] $\langle a, ab \rangle \le \langle a, b \rangle$. Conversely $b = a^{-1}(ab)$ lies in $\langle a, ab \rangle$, so $\langle a, b \rangle \le \langle a, ab \rangle$. (Equivalently, apply (a) inside the group $\langle a, b \rangle$ with $X = \lbrace a, ab \rbrace$ and $Y = \lbrace a, b \rbrace$.)
+source:
+  path: lessons/groups/foundations/08-generated-subgroup.md
+  first: 704
+  last: 720
+solves: x.grp.foundations.generated-subgroup.09
+techniques:
+- atom: tech.check-on-generators
+  citation: '[[tech.check-on-generators]]: the property "lies in $\langle X \rangle$" defines a subgroup,
+    and it holds for each element of $Y$, so it holds on $\langle Y \rangle$.'
+references:
+- grp.foundations.check-on-generators
+- grp.free.nielsen-schreier
+- grp.permutations.generators-of-sn
+- tech.check-on-generators
+annotations:
+  technique_note:
+  - '[[tech.check-on-generators]]: the property "lies in $\langle X \rangle$" defines a subgroup, and
+    it holds for each element of $Y$, so it holds on $\langle Y \rangle$.'
+  related_uses:
+  - Exercise 3(c); [[grp.permutations.generators-of-sn]], where generating sets of $S_n$ are traded for
+    one another; Nielsen moves on generating sets of free groups ([[grp.free.nielsen-schreier]]).

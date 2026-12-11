@@ -1,0 +1,52 @@
+id: x.grp.abelian.divisible.05.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** (a) $r_0 = 1$ and $r_p = 1$ for every $p$: the group is isomorphic to $\mathbb{Q} \oplus \mathbb{Q}/\mathbb{Z}$. (b) $r_2 = 2$ and all other invariants are $0$: the group is isomorphic to $\mathbb{Z}(2^\infty)^2$. (c) $r_0 = 0$, $r_3 = 0$ and $r_p = 1$ for $p \ne 3$: the group is isomorphic to $\bigoplus_{p \ne 3} \mathbb{Z}(p^\infty)$.
+
+  Each group is a quotient of a divisible group, so it is divisible, and by part 3 of [[grp.abelian.divisible-structure]] it is enough to find the torsion subgroup $T$, the dimension of the quotient by it over $\mathbb{Q}$, and the number of elements killed by each prime $p$. In these examples the number killed by $p$ is finite and equals $p^{r_p}$.
+
+  (a) Let $N = \langle (1,1) \rangle$ and $G = \mathbb{Q}^2/N$. The class of $(x, y)$ is a torsion element exactly when $n(x, y) = k(1, 1)$ for some integers $n \ge 1$ and $k$, that is, when $x = y$. So $T = \Delta / N$, where $\Delta = \lbrace (t, t) : t \in \mathbb{Q} \rbrace$, and $t \mapsto (t,t)$ induces an isomorphism $\mathbb{Q}/\mathbb{Z} \cong T$. Hence $|G[p]| = |T[p]| = p$ and $r_p = 1$ for every prime $p$. The homomorphism $(x, y) \mapsto x - y$ from $\mathbb{Q}^2$ onto $\mathbb{Q}$ has kernel $\Delta$, so $G/T \cong \mathbb{Q}^2/\Delta \cong \mathbb{Q}$ and $r_0 = 1$.
+
+  (b) Let $P = \mathbb{Z}(2^\infty)$, $N = \langle (\overline{1/2}, \overline{1/2}) \rangle$, which has $2$ elements, and $G = P^2/N$. Every element of $G$ has order a power of $2$, so $T = G$, $r_0 = 0$ and $r_p = 0$ for odd $p$. The class of $(x, y)$ is killed by $2$ exactly when $(2x, 2y) \in N$. If $(2x, 2y) = (0, 0)$, then $x, y \in \lbrace 0, \overline{1/2} \rbrace$: four pairs. If $(2x, 2y) = (\overline{1/2}, \overline{1/2})$, then $x, y \in \lbrace \overline{1/4}, \overline{3/4} \rbrace$: four pairs. These $8$ pairs form $4$ cosets of $N$. So $|G[2]| = 4 = 2^2$ and $r_2 = 2$.
+
+  (c) Let $G = \mathbb{Q}/\mathbb{Z}[1/3]$. For every rational $x$ some positive multiple of $x$ is an integer, hence in $\mathbb{Z}[1/3]$; so $G$ is a torsion group and $r_0 = 0$. The class of $x$ is killed by $p$ exactly when $px \in \mathbb{Z}[1/3]$.
+
+  - $p = 3$: then $x = (a/3^k)/3 \in \mathbb{Z}[1/3]$, so the class is $0$. $G[3] = 0$ and $r_3 = 0$.
+  - $p \ne 3$: then $x = a/(p 3^k)$. Choose an integer $u$ with $3^k u \equiv 1 \pmod p$. Then $x - au/p = a(1 - 3^k u)/(p 3^k)$, and $p$ divides $1 - 3^k u$, so this lies in $\mathbb{Z}[1/3]$: the class of $x$ is a multiple of the class of $1/p$. That class is killed by $p$ and is not $0$, because $1/p \notin \mathbb{Z}[1/3]$. So $G[p]$ is cyclic of order $p$ and $r_p = 1$.
+
+  The quotient map $\mathbb{Q}/\mathbb{Z} \to \mathbb{Q}/\mathbb{Z}[1/3]$ has kernel $\mathbb{Z}(3^\infty)$, so (c) says that removing the summand $\mathbb{Z}(3^\infty)$ from $\bigoplus_p \mathbb{Z}(p^\infty)$ leaves the other summands.
+source:
+  path: lessons/groups/abelian/11-divisible.md
+  first: 787
+  last: 817
+solves: x.grp.abelian.divisible.05
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.distinguish-by-an-invariant]]: the group is identified by computing the invariants
+    $r_0$ and $r_p$; [[tech.study-the-nth-power-map]] for the elements killed by $p$; [[tech.identify-a-quotient-by-a-surjection]]
+    in (a).'
+- atom: tech.identify-a-quotient-by-a-surjection
+  citation: '[[tech.distinguish-by-an-invariant]]: the group is identified by computing the invariants
+    $r_0$ and $r_p$; [[tech.study-the-nth-power-map]] for the elements killed by $p$; [[tech.identify-a-quotient-by-a-surjection]]
+    in (a).'
+- atom: tech.study-the-nth-power-map
+  citation: '[[tech.distinguish-by-an-invariant]]: the group is identified by computing the invariants
+    $r_0$ and $r_p$; [[tech.study-the-nth-power-map]] for the elements killed by $p$; [[tech.identify-a-quotient-by-a-surjection]]
+    in (a).'
+references:
+- grp.abelian.divisible-structure
+- grp.abelian.eg-q-mod-z-into-prufer-groups
+- grp.abelian.size-of-killed-subgroup
+- tech.distinguish-by-an-invariant
+- tech.identify-a-quotient-by-a-surjection
+- tech.study-the-nth-power-map
+annotations:
+  technique_note:
+  - '[[tech.distinguish-by-an-invariant]]: the group is identified by computing the invariants $r_0$ and
+    $r_p$; [[tech.study-the-nth-power-map]] for the elements killed by $p$; [[tech.identify-a-quotient-by-a-surjection]]
+    in (a).'
+  related_uses:
+  - '[[grp.abelian.eg-q-mod-z-into-prufer-groups]]; the same reading of a quotient through the elements
+    killed by $p$ is [[grp.abelian.size-of-killed-subgroup]] for finite groups.'

@@ -1,0 +1,36 @@
+id: x.grp.free.von-dyck.14.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  *From $Q$ to $P$.* Try $a \mapsto \bar x$, $b \mapsto \bar y$. We must show that in $P$, $x^4 = e$, $x^2 = y^2$ and $y x y^{-1} = x^{-1}$. Multiply $x y x = y$ on the right by $y$: $x y x y = y^2$. Since $y x y = x$, the left side is $x (y x y) = x^2$. So $x^2 = y^2$. Next, $x y x = y$ gives $y x = x^{-1} y$, that is $y x y^{-1} = x^{-1}$. Finally $z = x^2 = y^2$ commutes with $y$, being a power of $y$, so $z = y z y^{-1} = (y x y^{-1})^2 = x^{-2} = z^{-1}$, hence $x^4 = z^2 = e$. By [[grp.free.von-dyck]] there is a homomorphism $\alpha \colon Q \to P$ with $\alpha(\bar a) = \bar x$, $\alpha(\bar b) = \bar y$.
+
+  *From $P$ to $Q$.* Try $x \mapsto \bar a$, $y \mapsto \bar b$. In $Q$, $b a b^{-1} = a^{-1}$, so $b a = a^{-1} b$. Then $a b a = a\, a^{-1} b = b$, and $b a b = a^{-1} b^2 = a^{-1} a^2 = a$, using $b^2 = a^2$. So the relators of $P$ hold, and there is a homomorphism $\beta \colon P \to Q$ with $\beta(\bar x) = \bar a$, $\beta(\bar y) = \bar b$.
+
+  *They undo each other.* $\beta \circ \alpha$ fixes $\bar a$ and $\bar b$, and $\alpha \circ \beta$ fixes $\bar x$ and $\bar y$, so both are identity maps ([[grp.foundations.check-on-generators]]), and $\alpha$ is an isomorphism.
+
+  *The order.* $Q \cong Q_8$ by [[grp.free.quaternion-presentation]], so $P$ has $8$ elements. In $Q_8$ the relations of $P$ read $ABA = B$ and $BAB = A$. $\blacksquare$
+source:
+  path: lessons/groups/free/08-von-dyck.md
+  first: 861
+  last: 880
+solves: x.grp.free.von-dyck.14
+techniques:
+- atom: tech.define-on-generators-and-check-relations
+  citation: '[[tech.define-on-generators-and-check-relations]].'
+references:
+- grp.foundations.check-on-generators
+- grp.free.dihedral-presentation
+- grp.free.homs-out-of-a-presentation
+- grp.free.quaternion-presentation
+- grp.free.tietze
+- grp.free.von-dyck
+- tech.define-on-generators-and-check-relations
+annotations:
+  technique_note:
+  - '[[tech.define-on-generators-and-check-relations]].'
+  related_uses:
+  - The same pattern of proof is Proof B of [[grp.free.dihedral-presentation]] and the proof of statement
+    3 of [[grp.free.homs-out-of-a-presentation]]; [[grp.free.tietze]] turns it into a method. The relations
+    $x y x = y$, $y x y = x$ say that each generator inverts the other under conjugation (as $y x y^{-1}
+    = x^{-1}$ and $x y x^{-1} = y^{-1}$).

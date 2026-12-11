@@ -1,0 +1,17 @@
+id: grp.solvable.false-hall-subgroup-has-complement.witness
+kind: witness
+cluster: solvable
+status: draft
+body: |-
+  $G = A_5$ and $H$ a Sylow $3$-subgroup, of order $3$ and index $20$. A complement would have order $20$. But $A_5$ has no subgroup of order $20$: such a subgroup would be maximal or lie in a maximal subgroup, and the maximal subgroups of $A_5$ have orders $12$, $10$ and $6$ ([[grp.solvable.eg-maximal-subgroups-of-a5]]), none of them $20$ or a multiple of $20$. A Sylow $2$-subgroup of $A_5$ (order $4$, index $15$) has no complement either, since $A_5$ has no subgroup of order $15$; a Sylow $5$-subgroup does, namely $A_4$. Granting Hall's theorem from lesson 8, $A_5$ is a smallest witness: every group of order less than $60$ is solvable ([[grp.solvable.order-below-60-solvable]]), where the statement is true, and $A_5$ is the only non-solvable group of order $60$ ([[grp.solvable.smallest-nonsolvable-group]]).
+
+  *Where the argument fails.* The existence proof uses the normality of $N$ twice: in the Frattini argument, which needs $G$ to permute the Sylow subgroups of $N$ by conjugation, and in passing to the quotient $G/Z$. A Sylow $3$-subgroup of the simple group $A_5$ is not normal, and $A_5$ has no non-trivial proper quotient.
+source:
+  path: lessons/groups/solvable/07-schur-zassenhaus.md
+  first: 523
+  last: 531
+refutes: grp.solvable.false-hall-subgroup-has-complement
+references:
+- grp.solvable.eg-maximal-subgroups-of-a5
+- grp.solvable.order-below-60-solvable
+- grp.solvable.smallest-nonsolvable-group

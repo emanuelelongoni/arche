@@ -1,0 +1,19 @@
+id: grp.order.order-preserving-map
+kind: definition
+cluster: order
+status: draft
+body: |-
+  **Definition (order-preserving and order-reversing maps, order embeddings).** Let $P$ and $Q$ be posets, both orders written $\le$, and let $f \colon P \to Q$ be a map.
+
+  - $f$ is *order-preserving* (or *monotone*) if $x \le y$ implies $f(x) \le f(y)$, for all $x, y \in P$.
+  - $f$ is *order-reversing* (or *antitone*) if $x \le y$ implies $f(y) \le f(x)$. Equivalently, $f$ is order-preserving as a map from $P$ to the dual $Q^{\mathrm{op}}$ ([[grp.order.poset]]).
+  - $f$ *reflects* the order if $f(x) \le f(y)$ implies $x \le y$.
+  - $f$ is an *order embedding* if it preserves and reflects the order: $x \le y \iff f(x) \le f(y)$.
+
+  The identity map of a poset is an order embedding. If $f \colon P \to Q$ and $g \colon Q \to R$ are order-preserving, so is $g \circ f$: $x \le y$ gives $f(x) \le f(y)$, which gives $g(f(x)) \le g(f(y))$. The composite of two order-reversing maps is order-preserving, by the same two steps with the inequality turned over twice, and the composite of an order-preserving and an order-reversing map, in either order, is order-reversing. The restriction of an order-preserving map to a subposet is order-preserving, and the inclusion of a subposet with the induced order is an order embedding, by the definition of the induced order.
+source:
+  path: lessons/groups/order/05-order-isomorphism.md
+  first: 178
+  last: 187
+references:
+- grp.order.poset

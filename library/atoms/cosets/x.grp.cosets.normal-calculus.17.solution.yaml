@@ -1,0 +1,31 @@
+id: x.grp.cosets.normal-calculus.17.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** (a) $X = \langle (i, c) \rangle$. (b) Exactly when $4$ does not divide $n$.
+
+  (a) $X = \lbrace (i^t, c^t) : 0 \le t < 4 \rbrace$, of order $4$. Conjugating by $(j, e)$ gives $(j i j^{-1}, c) = (-i, c)$. An element $(i^t, c^t)$ of $X$ equal to $(-i, c)$ would need $i^t = -i$, so $t \equiv 3 \pmod 4$, and $c^t = c$, so $t \equiv 1 \pmod 4$. No $t$ does both, so $(-i, c) \notin X$ and $X$ is not normal.
+
+  (b) If $4 \nmid n$, the cyclic group $C_n$ has no element of order divisible by $4$ (orders divide $n$), so $Q_8 \times C_n$ is Hamiltonian by Exercise 16. If $4 \mid n$, let $c'$ be an element of $C_n$ of order $4$; then $L = Q_8 \times \langle c' \rangle$ is a subgroup isomorphic to $Q_8 \times C_4$, and by (a) the subgroup $\langle (i, c') \rangle$ is not normal in $L$. By part 2 of [[grp.cosets.normality-is-relative]] it is not normal in $Q_8 \times C_n$ either.
+source:
+  path: lessons/groups/cosets/09-normal-calculus.md
+  first: 881
+  last: 899
+solves: x.grp.cosets.normal-calculus.17
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]].'
+references:
+- grp.cosets.dedekind-group
+- grp.cosets.normality-is-relative
+- grp.products.crt
+- tech.search-the-small-groups-first
+- x.grp.cosets.normal-calculus.20
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]].'
+  related_uses:
+  - The classification in [[grp.cosets.dedekind-group]] predicts (b), since $C_n$ is of the form $E \times
+    B$ exactly when $4 \nmid n$ ([[grp.products.crt]]). The passage from a subgroup to the whole group
+    in (b) is also used in [[x.grp.cosets.normal-calculus.20]].

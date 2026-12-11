@@ -1,0 +1,53 @@
+id: grp.sylow.sylow-descends-to-subgroup.proof-orbits-on-cosets
+kind: proof
+cluster: sylow
+status: draft
+body: |-
+  **Proof of the descent theorem: $H$ acting on the cosets of $P$.**
+
+  *Idea.* $H$ permutes the $m$ left cosets of $P$. Since $p \nmid m$, some orbit has size prime to $p$, and the stabiliser of a coset $gP$ in $H$ is $H \cap gPg^{-1}$, which is then forced to carry all of the power of $p$ in $|H|$.
+
+  Let $X$ be the set of left cosets of $P$ in $G$, so $|X| = [G : P] = m$ by Lagrange's theorem. The group $G$ acts on $X$ by $x \cdot gP = xgP$, and the stabiliser of $gP$ in $G$ is $gPg^{-1}$ ([[grp.actions.coset-action]]). Let only $H$ act. The stabiliser of $gP$ in $H$ is then $H \cap gPg^{-1}$.
+
+  The orbits of $H$ partition $X$ ([[grp.actions.orbits-partition]]) and $p \nmid |X|$, so some orbit $O$ of $H$ has $p \nmid |O|$. Choose $gP \in O$. By [[grp.actions.orbit-stabiliser-finite-count]],
+
+  $$|H| = |O| \cdot |H \cap gPg^{-1}| .$$
+
+  The subgroup $H \cap gPg^{-1}$ lies in $gPg^{-1}$, which has order $p^n$, so by Lagrange's theorem its order is a power of $p$, say $p^c$. Then $p^a b = |O| \cdot p^c$ with $p \nmid b$ and $p \nmid |O|$, and comparing the powers of $p$ on the two sides gives $c = a$. So $|H \cap gPg^{-1}| = p^a$.
+
+  If $H$ is a $p$-subgroup, then $b = 1$ and $|H \cap gPg^{-1}| = |H|$, so $H = H \cap gPg^{-1} \le gPg^{-1}$. $\blacksquare$
+source:
+  path: lessons/groups/sylow/02-existence.md
+  first: 284
+  last: 301
+cited_uses:
+- atom: grp.actions.coset-action
+  citation: '[[grp.actions.coset-action]], [[grp.actions.orbits-partition]], [[grp.actions.orbit-stabiliser]],
+    [[grp.cosets.lagrange]]. Not the existence theorem: a subgroup $P$ of order $p^n$ is a hypothesis.'
+- atom: grp.actions.orbit-stabiliser-finite-count
+  citation: '[[grp.actions.coset-action]], [[grp.actions.orbits-partition]], [[grp.actions.orbit-stabiliser-finite-count]],
+    [[grp.cosets.lagrange]]. Not the existence theorem: a subgroup $P$ of order $p^n$ is a hypothesis.'
+- atom: grp.actions.orbits-partition
+  citation: '[[grp.actions.coset-action]], [[grp.actions.orbits-partition]], [[grp.actions.orbit-stabiliser]],
+    [[grp.cosets.lagrange]]. Not the existence theorem: a subgroup $P$ of order $p^n$ is a hypothesis.'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.actions.coset-action]], [[grp.actions.orbits-partition]], [[grp.actions.orbit-stabiliser]],
+    [[grp.cosets.lagrange]]. Not the existence theorem: a subgroup $P$ of order $p^n$ is a hypothesis.'
+legacy_target: grp.sylow.sylow-descends-to-subgroup
+references:
+- grp.actions.coset-action
+- grp.actions.orbit-stabiliser-finite-count
+- grp.actions.orbits-partition
+- grp.cosets.lagrange
+annotations:
+  uses_note:
+  - '[[grp.actions.coset-action]], [[grp.actions.orbits-partition]], [[grp.actions.orbit-stabiliser-finite-count]],
+    [[grp.cosets.lagrange]]. Not the existence theorem: a subgroup $P$ of order $p^n$ is a hypothesis.'
+  packaging:
+  - Direct.
+relations:
+- relation: same-idea-as
+  target: grp.sylow.conjugacy.proof-fixed-coset
+  reason: Both let a subgroup act on the left cosets of a subgroup of order p^n and take a coset in an
+    orbit of size prime to p; for a p-subgroup that orbit is a single coset, and the descent becomes containment
+    in a conjugate.

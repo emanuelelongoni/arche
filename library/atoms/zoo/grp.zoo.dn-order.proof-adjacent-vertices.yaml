@@ -1,0 +1,38 @@
+id: grp.zoo.dn-order.proof-adjacent-vertices
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof A of the order theorem: follow adjacent vertices round the polygon.**
+
+  *Idea.* An isometry sends neighbours to neighbours. Once the images of vertex $0$ and vertex $1$ are known, the image of vertex $2$ is forced, then that of vertex $3$, and so on round the polygon. So there are at most $2n$ candidates, and each of them is realised by a rotation or a reflection.
+
+  *Distances.* The chord of the unit circle joining two points whose directions differ by the angle $\theta$ has length $2\,|\sin(\theta/2)|$. So the distance from $v_j$ to $v_k$ is $2\sin(\pi m/n)$, where $m \in \lbrace 0, \dots, n-1 \rbrace$ represents $j - k$. For $1 \le m \le n-1$ the number $\sin(\pi m / n)$ is at least $\sin(\pi/n)$, with equality only for $m = 1$ and $m = n - 1$. So two distinct vertices are adjacent if and only if their distance is $\delta = 2\sin(\pi/n)$, the least distance between distinct vertices.
+
+  *Step 1: a symmetry preserves adjacency.* Let $g$ be a symmetry. It maps $V_n$ onto $V_n$, so $\pi = \pi_g$ is a permutation of $\mathbb{Z}/n$. It preserves distance, so it sends two vertices at distance $\delta$ to two vertices at distance $\delta$. Hence $\pi(x + 1) - \pi(x) = \pm 1$ for every $x \in \mathbb{Z}/n$.
+
+  *Step 2: $\pi$ is $x \mapsto \varepsilon x + b$.* Put $b = \pi(0)$ and $\varepsilon = \pi(1) - \pi(0) \in \lbrace 1, -1 \rbrace$. We show $\pi(x) = \varepsilon x + b$ for $x = 0, 1, \dots, n-1$ by induction on $x$. It holds for $x = 0$ and $x = 1$. Suppose $1 \le x \le n - 2$ and it holds for $x - 1$ and $x$. By Step 1, $\pi(x+1)$ is $\pi(x) + \varepsilon$ or $\pi(x) - \varepsilon$. The second is $\varepsilon(x - 1) + b = \pi(x - 1)$, and $\pi(x + 1) \ne \pi(x - 1)$ because $\pi$ is injective and $x + 1 \ne x - 1$ in $\mathbb{Z}/n$ (as $n \ge 3$). So $\pi(x + 1) = \pi(x) + \varepsilon = \varepsilon(x + 1) + b$.
+
+  *Step 3: at most one symmetry for each pair $(b, \varepsilon)$.* If two symmetries $g, h$ have $\pi_g = \pi_h$ they agree at every vertex. There are $n \ge 3$ vertices, all on a circle, so three of them are not on a line, and $g = h$ by (F2).
+
+  *Step 4: every pair $(b, \varepsilon)$ occurs.* The maps $\rho$ and $\sigma$ are isometries (their matrices are orthogonal) and they map $V_n$ onto $V_n$, by $\rho(v_x) = v_{x+1}$ and $\sigma(v_x) = v_{-x}$; both formulas follow from the addition formulas for sine and cosine. So $\rho^b$ and $\rho^b\sigma$ are symmetries, with $\pi_{\rho^b}(x) = x + b$ and $\pi_{\rho^b \sigma}(x) = -x + b$.
+
+  *Count.* By Steps 2 to 4 the symmetries correspond one to one with the pairs $(b, \varepsilon)$, where $b = \pi_g(0)$ is the label of $g(v_0)$ and $b + \varepsilon$ is the label of $g(v_1)$. The pair is recovered from $\pi_g$, and $1 \ne -1$ in $\mathbb{Z}/n$, so different pairs give different maps. There are $n \cdot 2$ pairs. Writing $k$ for $b$ gives the statement. $\blacksquare$
+source:
+  path: lessons/groups/zoo/04-dihedral-groups.md
+  first: 266
+  last: 285
+cited_uses:
+- atom: grp.zoo.dn
+  citation: (F1), (F2) from [[grp.zoo.euclidean-plane]]; the definition [[grp.zoo.dn]].
+- atom: grp.zoo.euclidean-plane
+  citation: (F1), (F2) from [[grp.zoo.euclidean-plane]]; the definition [[grp.zoo.dn]].
+legacy_target: grp.zoo.dn-order
+references:
+- grp.zoo.dn
+- grp.zoo.euclidean-plane
+annotations:
+  uses_note:
+  - (F1), (F2) from [[grp.zoo.euclidean-plane]]; the definition [[grp.zoo.dn]].
+  packaging:
+  - Direct, with an induction on the label $x$ in Step 2.

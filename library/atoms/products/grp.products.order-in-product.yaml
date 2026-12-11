@@ -1,0 +1,21 @@
+id: grp.products.order-in-product
+kind: statement
+cluster: products
+status: draft
+body: |-
+  **Theorem (the order of an element of a product).** Let $g \in G$ and $h \in H$.
+
+  1. $(g, h)$ has finite order if and only if both $g$ and $h$ have finite order.
+  2. If $|g|$ and $|h|$ are finite, then $|(g, h)| = \operatorname{lcm}(|g|, |h|)$.
+  3. The same holds for finitely many factors: $(g_1, \dots, g_n)$ has finite order exactly when every $g_i$ does, and then its order is $\operatorname{lcm}(|g_1|, \dots, |g_n|)$.
+source:
+  path: lessons/groups/products/01-direct-product.md
+  first: 183
+  last: 189
+references: []
+relations:
+- relation: same-idea-as
+  target: grp.foundations.order-of-commuting-product
+  reason: The element (g, h) is the product of the commuting elements (g, e) and (e, h), whose cyclic
+    subgroups meet only in the identity; the equality case of that theorem gives lcm(|g|, |h|), which
+    is the theorem here.

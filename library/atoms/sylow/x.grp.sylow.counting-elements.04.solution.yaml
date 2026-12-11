@@ -1,0 +1,36 @@
+id: x.grp.sylow.counting-elements.04.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  (a) $56 = 2^3 \cdot 7$, so $n_7 \in \lbrace 1, 8 \rbrace$ and $n_2 \in \lbrace 1, 7 \rbrace$. If $n_7 = 1$ the subgroup of order $7$ is normal. If $n_7 = 8$, the eight subgroups of order $7$ hold $8 \times 6 = 48$ elements of order $7$ ([[grp.sylow.elements-of-order-p]]), which is $56 - 8$ elements whose order is not a power of $2$, so $n_2 = 1$ by [[grp.sylow.no-room-for-a-second-sylow]]. Either way $G$ has a normal subgroup of order $7$ or $8$, which is neither $\lbrace e \rbrace$ nor $G$.
+
+  (b) By (a), $V$ is normal. Let $x$ have order $7$ and $P = \langle x \rangle$. Since $n_7 = 8 = [G : P]$, $N_G(P) = P$ ([[grp.sylow.self-normalising-sylow]]). Because $V$ is normal, conjugation by $x$ maps $V$ to itself and permutes the $7$ elements of $V \setminus \lbrace e \rbrace$, so $P$ acts on this set. Each orbit has size dividing $|P| = 7$ ([[grp.actions.orbit-stabiliser-finite-count]]), so size $1$ or $7$. Suppose some $v \in V \setminus \lbrace e \rbrace$ were fixed: $x v x^{-1} = v$. Then $v$ commutes with $x$, so $v$ normalises $P = \langle x \rangle$, so $v \in N_G(P) = P$. But the order of $v$ is a power of $2$ other than $1$, and every element of $P$ other than $e$ has order $7$. This is a contradiction, so no orbit has size $1$, and the $7$ elements form one orbit. Conjugate elements have the same order, so all elements of $V \setminus \lbrace e \rbrace$ have the same order $d \in \lbrace 2, 4, 8 \rbrace$. If $d \ge 4$, take $v$ of order $d$: then $v^2 \ne e$ and $v^2$ has order $d/2 \ne d$, which is impossible. So $d = 2$. $\blacksquare$
+
+  The group of maps $x \mapsto ax + b$ of the field with $8$ elements is such a group ([[grp.sylow.eg-order-56-both-ways]]), with $V$ the translations.
+source:
+  path: lessons/groups/sylow/08-counting-elements.md
+  first: 537
+  last: 558
+solves: x.grp.sylow.counting-elements.04
+techniques:
+- atom: tech.count-elements-until-no-room
+  citation: '[[tech.count-elements-until-no-room]] in (a); [[tech.orbit-sizes-divide-the-order]] in (b).'
+- atom: tech.orbit-sizes-divide-the-order
+  citation: '[[tech.count-elements-until-no-room]] in (a); [[tech.orbit-sizes-divide-the-order]] in (b).'
+references:
+- grp.actions.orbit-stabiliser-finite-count
+- grp.sylow.eg-order-56-both-ways
+- grp.sylow.eg-table-below-60
+- grp.sylow.elements-of-order-p
+- grp.sylow.mersenne-order
+- grp.sylow.no-room-for-a-second-sylow
+- grp.sylow.self-normalising-sylow
+- tech.count-elements-until-no-room
+- tech.orbit-sizes-divide-the-order
+annotations:
+  technique_note:
+  - '[[tech.count-elements-until-no-room]] in (a); [[tech.orbit-sizes-divide-the-order]] in (b).'
+  related_uses:
+  - (a) is the case $k = 3$ of [[grp.sylow.mersenne-order]]. The argument of (b) works for every order
+    $2^k(2^k - 1)$ with $2^k - 1$ prime. Order $56$ is one of the stubborn orders of [[grp.sylow.eg-table-below-60]].

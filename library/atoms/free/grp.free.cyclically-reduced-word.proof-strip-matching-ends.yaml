@@ -1,0 +1,39 @@
+id: grp.free.cyclically-reduced-word.proof-strip-matching-ends
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof of the proposition on cyclically reduced words.**
+
+  *Idea.* A reduced word fails to be cyclically reduced only because of its two end letters; strip them while they match and what is left is the cyclic reduction. Uniqueness holds because a longer conjugating part would leave matching ends on the middle.
+
+  *Statement 1.* Let $w = y_1 \cdots y_n$ with $n \ge 1$. (i) implies (ii): the neighbouring letters of $ww$ are neighbours inside one copy of $w$, which is reduced, and the pair $y_n y_1$ at the junction, which is not an inverse pair by (i). (ii) implies (iii): the rotation $y_{j+1} \cdots y_n\, y_1 \cdots y_j$ is the block of letters $j+1$ to $j+n$ of $ww$, and a block of consecutive letters of a reduced word is reduced. (iii) implies (i): if $n = 1$, $w$ is cyclically reduced; if $n \ge 2$, the rotation $y_n\, y_1 \cdots y_{n-1}$ is reduced, so $y_n y_1$ is not an inverse pair.
+
+  Now assume (i). For $1 \le j \le n - 1$, the rotation $y_{j+1} \cdots y_n\, y_1 \cdots y_j$ is reduced by (iii); its last letter $y_j$ and first letter $y_{j+1}$ are neighbours in $w$, so $y_j \ne y_{j+1}^{-1}$ and the rotation is cyclically reduced; the rotation with $j = 0$ is $w$. The word $w^{-1} = y_n^{-1} \cdots y_1^{-1}$ is reduced (statement 1 of [[grp.free.reduced-words-form-a-group]]); its first letter is $y_n^{-1}$ and its last is $y_1^{-1}$, and $y_1^{-1}$ is the formal inverse of $y_n^{-1}$ only if $y_1 = y_n^{-1}$, which (i) excludes. Every junction in $w^m$ is $y_n y_1$, not an inverse pair, so $w^m$ is reduced; its first letter is $y_1$ and its last is $y_n$, so it is cyclically reduced. Applying this to the cyclically reduced word $w^{-1}$ gives the same for $(w^{-1})^m$.
+
+  *Statement 2, existence,* by induction on $\ell(w)$. If $w$ is cyclically reduced, take $u = \epsilon$, $c = w$. Otherwise $\ell(w) \ge 2$ and $w = y\, w'\, y^{-1}$ for a letter $y$. Here $w' \ne \epsilon$, since $y y^{-1}$ is not reduced, and $w'$ is reduced, being a block of $w$. By induction $w' = u' c\, u'^{-1}$ as words with $c$ cyclically reduced, and then $w = (y u')\, c\, (y u')^{-1}$ as words, using $(y u')^{-1} = u'^{-1} y^{-1}$ ([[grp.free.word-monoid]], statement 5).
+
+  *Uniqueness.* Let $w = u c u^{-1} = u' c' u'^{-1}$ as words, with $c, c'$ cyclically reduced, and suppose $\ell(u) < \ell(u')$. Both $u$ and $u'$ are prefixes of $w$, so $u' = u\, y\, s$ for a letter $y$ and a word $s$, and $u'^{-1} = s^{-1} y^{-1} u^{-1}$. Cancelling $u$ at the front and $u^{-1}$ at the back ([[grp.free.word-monoid]], statement 4) gives $c = y\, s\, c'\, s^{-1} y^{-1}$ as words. This word has length at least $2$, begins with $y$ and ends with $y^{-1}$, so it is not cyclically reduced, a contradiction. By symmetry $\ell(u) = \ell(u')$; then $u = u'$, both being the prefix of $w$ of that length, and $c = c'$ by cancellation. If $w \ne \epsilon$ then $c \ne \epsilon$, because $u u^{-1}$ is not reduced unless $u = \epsilon$. The concatenation $u c u^{-1}$ is the reduced word $w$, so it is the product $u c u^{-1}$ in $F$ (statement 2 of [[grp.free.reduced-words-form-a-group]]).
+
+  *Statement 3.* Let $w = u c u^{-1} \ne \epsilon$. The word $w$ ends with $u^{-1}$ and begins with $u = (u^{-1})^{-1}$, so $u^{-1}$ is one of the blocks among which [[grp.free.reduced-product-length]] chooses the longest. A longer one would be $y\, u^{-1}$, with $y$ the last letter of $c$, and would need $w$ to begin with $u\, y^{-1}$, that is, $c$ to begin with $y^{-1}$. If $\ell(c) \ge 2$ that contradicts $c$ being cyclically reduced; if $\ell(c) = 1$ then $c = y$, and $y \ne y^{-1}$. So the cancelled block is $u^{-1}$, and by that theorem $\rho(ww) = (u c)(c u^{-1}) = u\, c\, c\, u^{-1}$. $\blacksquare$
+source:
+  path: lessons/groups/free/05-cyclic-reduction.md
+  first: 208
+  last: 225
+cited_uses:
+- atom: grp.free.reduced-product-length
+  citation: '[[grp.free.word-monoid]], [[grp.free.reduced-words-form-a-group]], [[grp.free.reduced-product-length]].'
+- atom: grp.free.reduced-words-form-a-group
+  citation: '[[grp.free.word-monoid]], [[grp.free.reduced-words-form-a-group]], [[grp.free.reduced-product-length]].'
+- atom: grp.free.word-monoid
+  citation: '[[grp.free.word-monoid]], [[grp.free.reduced-words-form-a-group]], [[grp.free.reduced-product-length]].'
+legacy_target: grp.free.cyclically-reduced-word
+references:
+- grp.free.reduced-product-length
+- grp.free.reduced-words-form-a-group
+- grp.free.word-monoid
+annotations:
+  uses_note:
+  - '[[grp.free.word-monoid]], [[grp.free.reduced-words-form-a-group]], [[grp.free.reduced-product-length]].'
+  packaging:
+  - Direct; existence by induction on length; uniqueness by contradiction.

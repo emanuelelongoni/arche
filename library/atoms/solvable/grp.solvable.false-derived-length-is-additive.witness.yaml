@@ -1,0 +1,15 @@
+id: grp.solvable.false-derived-length-is-additive.witness
+kind: witness
+cluster: solvable
+status: draft
+body: |-
+  $G = C_4 = \langle c \rangle$ and $N = \langle c^2 \rangle$, of order $2$. Then $N$ and $G/N$ are non-trivial and abelian, so the sum is $1 + 1 = 2$, but $\operatorname{dl}(C_4) = 1$. It is a smallest witness: groups of order $2$ or $3$ have no normal subgroup other than $1$ and themselves, and for those choices of $N$ the formula holds; $V_4$ with any subgroup of order $2$ is the other witness of order $4$. A direct product $N \times Q$ with $N$ and $Q$ non-trivial solvable gives witnesses of arbitrarily large order and of every positive derived length, since its derived length is $\max(\operatorname{dl}(N), \operatorname{dl}(Q))$ by [[grp.solvable.products-of-solvable-groups]].
+
+  *Where the argument fails.* Proof A shows $G^{(m)} \le N$ for $m = \operatorname{dl}(G/N)$, an inclusion, not an equality. Here $G^{(1)} = 1$ already, strictly inside $N$, so the remaining steps inside $N$ are not needed. Proof B builds one series of that length, and (F2) only says the derived length is at most the length of any abelian series. What is true is $\max(\operatorname{dl}(N), \operatorname{dl}(G/N)) \le \operatorname{dl}(G) \le \operatorname{dl}(N) + \operatorname{dl}(G/N)$, and both ends occur.
+source:
+  path: lessons/groups/solvable/04-closure-properties.md
+  first: 356
+  last: 364
+refutes: grp.solvable.false-derived-length-is-additive
+references:
+- grp.solvable.products-of-solvable-groups

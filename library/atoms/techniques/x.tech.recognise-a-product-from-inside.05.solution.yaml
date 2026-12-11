@@ -1,0 +1,40 @@
+id: x.tech.recognise-a-product-from-inside.05.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* No subgroup of order $20$ is in sight, and recognising a product needs both factors to be there already. What is wanted is to *build* a subgroup of a new order: take a subgroup of order $5$ and look for something of order $4$ that normalises it.
+
+  **Answer.** $\langle (1\,2\,3\,4\,5),\ (2\,3\,5\,4) \rangle$, of order $20$.
+
+  Let $c = (1\,2\,3\,4\,5)$, $C = \langle c \rangle$ of order $5$, and $h = (2\,3\,5\,4)$, of order $4$. Conjugating a cycle relabels its entries ([[grp.permutations.conjugacy-is-cycle-type]]): $h c h^{-1} = (h(1)\ h(2)\ h(3)\ h(4)\ h(5)) = (1\,3\,5\,2\,4)$, and $c^2 = (1\,3\,5\,2\,4)$ as well. So $h c h^{-1} = c^2 \in C$, and $h$ normalises $C$; then $C \langle h \rangle = \langle h \rangle C$ is a subgroup ([[grp.cosets.product-is-subgroup]]). Its order is $5 \cdot 4 / |C \cap \langle h \rangle| = 20$, since $5$ and $4$ are coprime.
+
+  Afterwards the move identifies the group: inside $C \langle h \rangle$, $C$ is normal and $\langle h \rangle$ is a complement, so it is $C_5 \rtimes C_4$ with the generator of $C_4$ acting by $x \mapsto x^2$, the Frobenius group of order $20$ ([[grp.zoo.f20]]). Labelling the points $1, \dots, 5$ by the residues modulo $5$, $c$ is $x \mapsto x + 1$ and $h$ is $x \mapsto 2x - 1$.
+source:
+  path: lessons/techniques/recognise-a-product-from-inside.md
+  first: 377
+  last: 396
+solves: x.tech.recognise-a-product-from-inside.05
+techniques:
+- atom: tech.multiply-by-a-normal-subgroup
+  citation: '[[tech.multiply-by-a-normal-subgroup]] to produce the subgroup; [[tech.recognise-a-product-from-inside]]
+    only to name it.'
+- atom: tech.recognise-a-product-from-inside
+  citation: '[[tech.multiply-by-a-normal-subgroup]] to produce the subgroup; [[tech.recognise-a-product-from-inside]]
+    only to name it.'
+references:
+- grp.cosets.product-is-subgroup
+- grp.linear.affine-group-of-the-line
+- grp.permutations.conjugacy-is-cycle-type
+- grp.products.affine-group
+- grp.sylow.counting
+- grp.zoo.f20
+- tech.multiply-by-a-normal-subgroup
+- tech.recognise-a-product-from-inside
+annotations:
+  technique_note:
+  - '[[tech.multiply-by-a-normal-subgroup]] to produce the subgroup; [[tech.recognise-a-product-from-inside]]
+    only to name it.'
+  related_uses:
+  - '[[grp.sylow.counting]], by which $S_5$ has $6$ Sylow $5$-subgroups, so each has a normaliser of order
+    $120/6 = 20$, which is this subgroup; [[grp.products.affine-group]]; [[grp.linear.affine-group-of-the-line]].'

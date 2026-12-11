@@ -1,0 +1,41 @@
+id: x.grp.extensions.derivations-and-schur-zassenhaus.14.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** For $p = 2$: $2$ complements, $1$ class. For odd $p$: $p^2$ complements, in $p$ classes of $p$.
+
+  *The module.* $t^k (x, y) = (x + ky, y)$, by induction on $k$, so the action has order $p$. The norm is $N(x, y) = \sum_{k=0}^{p-1} (x + ky, y) = \big(px + \tbinom{p}{2} y,\ py\big) = \big(\tbinom{p}{2} y,\ 0\big)$ in $\mathbb{F}_p^2$, and $(1 - t)(x, y) = (x, y) - (x + y, y) = (-y, 0)$.
+
+  *(a) and (b).* By [[grp.extensions.h1-of-cyclic]] and [[grp.extensions.complements-and-h1]], the number of complements is $|\ker N|$ and the number of classes is $|\ker N| / |(1 - t)A|$. The image $(1 - t)A = \lbrace (c, 0) \rbrace$ always has $p$ elements. For $p$ odd, $p$ divides $\binom{p}{2} = p(p - 1)/2$, so $N = 0$, $\ker N = A$ has $p^2$ elements, and there are $p^2$ complements in $p$ classes. For $p = 2$, $\binom{2}{2} = 1$, so $N(x, y) = (y, 0)$, $\ker N = \lbrace (x, 0) \rbrace$ has $2$ elements, and there are $2$ complements in $1$ class. For $p = 3$: $9$ complements, $3$ classes.
+
+  *A check by counting elements.* Multiplying out, $(a, t)^p = (a + t \cdot a + \cdots + t^{p-1} \cdot a,\ t^p) = (N(a), e)$. For $p$ odd, $N = 0$; and every element $(a, t^k)$ with $k \not\equiv 0$ generates the same subgroup as some $(a', t)$ (a suitable power of it), so all $p^3 - p^2$ elements outside $A$ have order $p$. They lie in subgroups of order $p$ meeting $A$ only in $e$, $p - 1$ in each: $(p^3 - p^2)/(p - 1) = p^2$ complements, as found. For $p = 2$, $(a, t)^2 = (N(a), e)$ is the identity only for the two $a$ in $\ker N$, so exactly two elements outside $A$ have order $2$.
+
+  *(c).* The difference is whether $p$ divides $\binom{p}{2}$, that is, whether $p$ is odd. For $p = 2$, $G$ has order $8$ and is not abelian ($t$ moves $(0, 1)$). Of the two non-abelian groups of order $8$ ([[grp.classification.order-8]]), $Q_8$ has only one element of order $2$, while $G$ has at least three, the non-identity elements of $A$; so $G \cong D_4$, with $A$ a Klein four-subgroup, as in [[grp.extensions.false-conjugate-complements-need-coprime]]. For $p$ odd, $G$ is not abelian and every element other than $e$ has order $p$: it is the Heisenberg group of unitriangular $3 \times 3$ matrices over $\mathbb{F}_p$ ([[grp.zoo.heisenberg-p]], [[grp.pgroups.order-p-cubed]]).
+
+  A reader might go on to a Jordan block of any size $k \le p$ (size more than $p$ gives an action of order more than $p$). Writing $J = t - 1$, the polynomial identity $1 + x + \cdots + x^{p-1} = (x - 1)^{p-1}$ over $\mathbb{F}_p$ gives $N = J^{p-1}$, which is $0$ exactly when $k < p$. So for $k < p$ there are $p^k$ complements in $p$ classes, and at $k = p$, where $A$ is the regular module $\mathbb{F}_p[C_p]$, the complements form one class: $H^1 = 0$. The case $p = 2$ of this exercise is the case $k = p$.
+source:
+  path: lessons/groups/extensions/05-derivations-and-schur-zassenhaus.md
+  first: 773
+  last: 800
+solves: x.grp.extensions.derivations-and-schur-zassenhaus.14
+techniques:
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.tabulate-and-guess]]: compute $p = 2, 3$, guess that the answer depends on $\binom{p}{2}$
+    modulo $p$, then prove it.'
+references:
+- grp.classification.order-8
+- grp.extensions.complements-and-h1
+- grp.extensions.false-conjugate-complements-need-coprime
+- grp.extensions.h1-of-cyclic
+- grp.extensions.h2-of-cyclic
+- grp.pgroups.order-p-cubed
+- grp.zoo.heisenberg-p
+- tech.tabulate-and-guess
+annotations:
+  technique_note:
+  - '[[tech.tabulate-and-guess]]: compute $p = 2, 3$, guess that the answer depends on $\binom{p}{2}$
+    modulo $p$, then prove it.'
+  related_uses:
+  - '[[grp.pgroups.order-p-cubed]] sorts the groups of order $p^3$ by the same distinction between $p
+    = 2$ and odd $p$; [[grp.extensions.h2-of-cyclic]] computes the matching $H^2 = A^Q / N(A)$.'

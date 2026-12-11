@@ -1,0 +1,24 @@
+id: x.grp.linear.psl-simple.06
+kind: problem
+cluster: linear
+status: draft
+body: |-
+  Let $(n, F)$ be not exceptional, $S = SL_n(F)$, and let $N$ be a normal subgroup of $GL_n(F)$. The lines below, in the right order and with two of them removed, prove that $N$ is contained in $Z(GL_n(F))$ or contains $S$. Give the order, and say which two lines do not belong and why.
+
+  - (A) So $[g, h]$ lies in $N \cap S$, which is contained in $Z(S)$: it is a scalar matrix.
+  - (B) Since $N$ is normal in $GL_n(F)$, we have $N \cap S = N$.
+  - (C) By the theorem for $S$, either $N \cap S = S$ or $N \cap S \le Z(S)$.
+  - (D) In the second case, let $g \in N$ and $h \in S$. Then $[g, h] = g \cdot (hg^{-1}h^{-1})$ lies in $N$, and its determinant is $1$.
+  - (E) $N \cap S$ is a normal subgroup of $S$.
+  - (F) A matrix $g$ such that $[g, h]$ is scalar for every $h \in S$ is itself scalar. So $N \le Z(GL_n(F))$.
+  - (G) In the first case, $N \ge S$.
+  - (H) Since $[g, h]$ is a scalar matrix of determinant $1$, it is $I$; so $g$ commutes with $h$.
+source:
+  path: lessons/groups/linear/10-psl-simple.md
+  first: 751
+  last: 777
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

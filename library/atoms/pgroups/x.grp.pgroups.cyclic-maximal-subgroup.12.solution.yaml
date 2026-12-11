@@ -1,0 +1,44 @@
+id: x.grp.pgroups.cyclic-maximal-subgroup.12.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  Let $\lvert G \rvert = p^n$.
+
+  *$n \le 2$.* A group of order $1$ or $p$ is cyclic, and a group of order $p^2$ is $C_{p^2}$ or $C_p \times C_p$ ([[grp.pgroups.order-p-squared-classification]]).
+
+  *$n \ge 3$, $G$ abelian.* Suppose $G$ is not cyclic. An abelian $p$-group with only one subgroup of order $p$ is cyclic ([[grp.abelian.unique-subgroup-of-order-p-cyclic]]), so $G$ has two different subgroups $P_1, P_2$ of order $p$. They meet in $\lbrace e \rbrace$, and $P_1 P_2 \cong C_p \times C_p$ is a subgroup of order $p^2 < p^n$ that is not cyclic, against the hypothesis. So $G$ is cyclic.
+
+  *$n \ge 3$, $G$ not abelian.* A maximal subgroup of $G$ has index $p$ ([[grp.pgroups.maximal-subgroups]]) and is cyclic by hypothesis. So [[grp.pgroups.cyclic-maximal-subgroup]] applies, and $G$ is $M_{p^n}$, or a dihedral, generalised quaternion or semidihedral $2$-group.
+
+  - $M_{p^n}$ contains $\langle w, y \rangle \cong C_p \times C_p$ ([[grp.pgroups.modular-group-properties]]), of order $p^2 < p^n$.
+  - The dihedral group of order $2^n$ ($n \ge 3$) and the semidihedral group ($n \ge 4$) contain the involutions $z$ and $y$, which commute because $z$ is central; $\langle z, y \rangle \cong V_4$ has order $4 < 2^n$.
+  - $Q_{2^n}$ with $n \ge 4$ contains $\langle x^2, y \rangle$, of index $2$; it is not abelian, because $y$ inverts $x^2$ and $x^2$ has order $2^{n-2} \ge 4$, so $x^{-2} \ne x^2$. A group that is not abelian is not cyclic.
+
+  In each of these cases $G$ has a proper subgroup that is not cyclic. The only group left is $Q_8$.
+
+  *The three kinds have the property.* Every subgroup of a cyclic group is cyclic ([[grp.foundations.subgroups-of-cyclic]]). The proper subgroups of $C_p \times C_p$ have order $1$ or $p$. The proper subgroups of $Q_8$ have order $1$, $2$ or $4$, and one of order $4$ that is not cyclic would contain three involutions, while $Q_8$ has one ([[grp.pgroups.false-all-proper-subgroups-cyclic]]). $\blacksquare$
+source:
+  path: lessons/groups/pgroups/11-cyclic-maximal-subgroup.md
+  first: 879
+  last: 906
+solves: x.grp.pgroups.cyclic-maximal-subgroup.12
+techniques: []
+references:
+- grp.abelian.unique-subgroup-of-order-p-cyclic
+- grp.foundations.subgroups-of-cyclic
+- grp.pgroups.cyclic-maximal-subgroup
+- grp.pgroups.every-abelian-subgroup-cyclic
+- grp.pgroups.false-all-proper-subgroups-cyclic
+- grp.pgroups.maximal-subgroups
+- grp.pgroups.modular-group-properties
+- grp.pgroups.order-16-with-element-of-order-8
+- grp.pgroups.order-p-squared-classification
+- grp.pgroups.unique-subgroup-of-order-p
+annotations:
+  technique_note:
+  - None from the registry. The solution passes to a maximal subgroup, which the hypothesis makes cyclic,
+    quotes the classification, and inspects each group on its list.
+  related_uses:
+  - '[[grp.pgroups.unique-subgroup-of-order-p]], which finds the $p$-groups with one subgroup of order
+    $p$ by the same reduction; [[grp.pgroups.every-abelian-subgroup-cyclic]]; [[grp.pgroups.order-16-with-element-of-order-8]].'

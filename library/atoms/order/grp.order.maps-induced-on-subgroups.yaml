@@ -1,0 +1,44 @@
+id: grp.order.maps-induced-on-subgroups
+kind: statement
+cluster: order
+status: draft
+body: |-
+  **Theorem (maps induced on subgroup posets).** Let $f \colon G \to H$ be a homomorphism. The image of a subgroup of $G$ is a subgroup of $H$, and the preimage of a subgroup of $H$ is a subgroup of $G$ ([[grp.homs.kernel-image-subgroups]], [[grp.homs.preimage-of-subgroup]]), so there are maps
+
+  $$f_\ast \colon \operatorname{Sub}(G) \to \operatorname{Sub}(H),\ A \mapsto f(A), \qquad f^\ast \colon \operatorname{Sub}(H) \to \operatorname{Sub}(G),\ B \mapsto f^{-1}(B) .$$
+
+  1. For all $A \le G$ and $B \le H$: $f(A) \le B$ if and only if $A \le f^{-1}(B)$.
+  2. $f_\ast$ and $f^\ast$ are order-preserving, and $A \le f^{-1}(f(A))$ and $f(f^{-1}(B)) \le B$ for all $A$ and $B$.
+  3. If $f$ is an isomorphism of groups, then $f_\ast$ is an order isomorphism, with inverse $(f^{-1})_\ast = f^\ast$. So isomorphic groups have isomorphic subgroup posets.
+  4. For automorphisms $\alpha, \beta$ of $G$, $\alpha_\ast$ is an automorphism of $\operatorname{Sub}(G)$, $(\alpha \beta)_\ast = \alpha_\ast \beta_\ast$ and $(\mathrm{id}_G)_\ast$ is the identity; so $\alpha \mapsto \alpha_\ast$ is a homomorphism from $\operatorname{Aut}(G)$ to $\operatorname{Aut}(\operatorname{Sub}(G))$. In particular, for $g \in G$ the map $K \mapsto g K g^{-1}$ is an automorphism of $\operatorname{Sub}(G)$.
+
+  The converse of statement 3 is false ([[grp.order.false-subgroup-poset-determines-group]]), and an order isomorphism between subgroup posets need not keep orders of subgroups or normality ([[grp.order.false-lattice-isomorphism-keeps-normality]]). Images need not preserve intersections, nor preimages joins ([[grp.order.false-image-preserves-intersections]]).
+source:
+  path: lessons/groups/order/05-order-isomorphism.md
+  first: 252
+  last: 263
+references:
+- grp.homs.kernel-image-subgroups
+- grp.homs.preimage-of-subgroup
+- grp.order.false-image-preserves-intersections
+- grp.order.false-lattice-isomorphism-keeps-normality
+- grp.order.false-subgroup-poset-determines-group
+relations:
+- relation: uses
+  target: grp.order.image-and-preimage
+  reason: That a homomorphism induces order-preserving maps between subgroup lattices rests on f(A) ⊆
+    B exactly when A ⊆ f^{-1}(B), the equivalence used in Proof B of grp.order.image-and-preimage.
+- relation: specialises
+  target: grp.order.galois-connection
+  reason: Statement 1 says that image and preimage of subgroups under a homomorphism satisfy f(A) ≤ B
+    iff A ≤ f^{-1}(B), which is the order-preserving form of a Galois connection between the two subgroup
+    posets.
+- relation: illuminates
+  target: grp.homs.correspondence
+  reason: For the projection G -> G/N the two induced maps are mutually inverse on the subgroups containing
+    N, which is the correspondence theorem read as an order isomorphism from the interval [N, G] onto
+    the subgroup poset of G/N; Exercise 15(e) proves the half of this that concerns joins.
+- relation: specialises
+  target: grp.order.galois-connection
+  reason: Statement 1 of the former, f(A) <= B iff A <= f^{-1}(B), says that image and preimage of subgroups
+    are an order-preserving Galois connection.

@@ -1,0 +1,60 @@
+id: x.grp.linear.borel-and-bruhat.20.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  One line of development follows.
+
+  **(a)** Take $w' = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$, of determinant $1$. Let $g \in SL_2(F)$. If its lower left entry is $0$, then $g \in B_S$. Otherwise, by statement 3 of [[grp.linear.bruhat-gl2]], $g = u\,w\,b$ with $u \in U$, $b \in B$. Now $w = w'\,\mathrm{diag}(1, -1)$, so $g = u\,w'\,b_1$ with $b_1 = \mathrm{diag}(1, -1)\,b \in B$; and $\det b_1 = \det g/(\det u \det w') = 1$, so $b_1 \in B_S$. Also $u \in U \le B_S$. So $g \in B_Sw'B_S$. The two pieces are disjoint because $B_Sw'B_S \subseteq BwB$, which does not meet $B$.
+
+  **(b)** $B_S = \lbrace \begin{pmatrix} a & b \\ 0 & a^{-1} \end{pmatrix} \rbrace$ has order $q(q - 1)$. The expression $u\,w'\,b_1$ is unique, because $u\,w\,(\mathrm{diag}(1,-1)\,b_1)$ is; so $|B_Sw'B_S| = q \cdot q(q-1)$. The total is $q(q-1)(1 + q) = q(q^2 - 1) = |SL_2(\mathbb{F}_q)|$ ([[grp.linear.order-of-sl]]), and the index of $B_S$ is $q + 1$.
+
+  In $PGL_2(\mathbb{F}_q) = GL_2(\mathbb{F}_q)/Z$, with $\pi$ the quotient map: the scalar matrices lie in $B$, so $B$ and $BwB$ are unions of cosets of $Z$, and $PGL_2(\mathbb{F}_q)$ is the disjoint union of $\pi(B)$, of order $q(q-1)^2/(q-1) = q(q-1)$, and $\pi(B)\pi(w)\pi(B)$, of order $q^2(q-1)$. The index of $\pi(B)$ is again $q + 1$.
+
+  **(c)** In all three groups the subgroup in question is the stabiliser of the point $\langle e_1 \rangle$ of the projective line, each group acts transitively on the $q + 1$ points ([[grp.linear.psl2-two-transitive]] for $SL_2$), and the index of a point stabiliser in a transitive action is the number of points ([[grp.actions.orbit-stabiliser-index]]). The decomposition into two double cosets says, in each group, that the stabiliser of a point is transitive on the remaining $q$ points (Exercise 10).
+
+  **(d)** *Statement.* Let $SL_n(F) \le H \le GL_n(F)$ and $B_H = B \cap H$. For $w \in S_n$ let $n_w = P_w\,\mathrm{diag}(\det P_w, 1, \dots, 1)$, a monomial matrix of determinant $1$ (note $\det P_w = \pm 1$). Then $H$ is the disjoint union of the double cosets $B_H\,n_w\,B_H$, $w \in S_n$, and $B_H\,n_w\,B_H = H \cap BP_wB$. Every element of $B_Hn_wB_H$ is $u\,n_w\,b$ for exactly one $u \in U_w$ and one $b \in B_H$, so over $\mathbb{F}_q$ the sizes are $q^{\ell(w)}|B_H|$ and $[H : B_H] = \prod_{i=1}^n [i]_q$.
+
+  *Proof.* Let $g \in H \cap BP_wB$. By [[grp.linear.bruhat-normal-form]], $g = u\,P_w\,b$ with $u \in U_w$ and $b \in B$. Put $d = \mathrm{diag}(\det P_w, 1, \dots, 1)$, so $P_w = n_wd^{-1}$ and $g = u\,n_w\,(d^{-1}b)$. Here $u$ and $n_w$ have determinant $1$, so they lie in $SL_n(F) \le H$; hence $d^{-1}b = n_w^{-1}u^{-1}g \in H \cap B = B_H$. So $H \cap BP_wB \subseteq B_Hn_wB_H$. Conversely $B_Hn_wB_H \subseteq H$, and $B_Hn_wB_H \subseteq BP_wdB = BP_wB$. The sets $H \cap BP_wB$ are disjoint and cover $H$ by [[grp.linear.bruhat]]. Uniqueness of $u$ and $b$ follows from the uniqueness in the normal form, applied to $g = u\,P_w\,(d\,b)$. $\blacksquare$
+
+  *What else a reader might find.* The same works for the image of any such $H$ in $PGL_n(F)$, because the scalars in $H$ lie in $B_H$; in particular for $PSL_n(F)$. So $PSL_n(\mathbb{F}_q)$ has a subgroup of index $\prod [i]_q$, and for $n = 2$ of index $q + 1$. One might also notice that $w'$ has order $4$ in $SL_2(F)$ when the characteristic is not $2$: the representatives $n_w$ do not form a group isomorphic to $S_n$, although they do modulo the diagonal matrices.
+source:
+  path: lessons/groups/linear/08-borel-and-bruhat.md
+  first: 1320
+  last: 1355
+solves: x.grp.linear.borel-and-bruhat.20
+techniques:
+- atom: tech.act-on-lines
+  citation: '[[tech.look-at-the-smallest-case]]: $SL_2$ is worked out before the general statement is
+    guessed. [[tech.rewrite-to-a-normal-form]]: the normal form $u\,P_w\,b$ is adjusted by a diagonal
+    matrix to land in $H$. [[tech.act-on-lines]] in (c).'
+- atom: tech.look-at-the-smallest-case
+  citation: '[[tech.look-at-the-smallest-case]]: $SL_2$ is worked out before the general statement is
+    guessed. [[tech.rewrite-to-a-normal-form]]: the normal form $u\,P_w\,b$ is adjusted by a diagonal
+    matrix to land in $H$. [[tech.act-on-lines]] in (c).'
+- atom: tech.rewrite-to-a-normal-form
+  citation: '[[tech.look-at-the-smallest-case]]: $SL_2$ is worked out before the general statement is
+    guessed. [[tech.rewrite-to-a-normal-form]]: the normal form $u\,P_w\,b$ is adjusted by a diagonal
+    matrix to land in $H$. [[tech.act-on-lines]] in (c).'
+references:
+- grp.actions.orbit-stabiliser-index
+- grp.linear.bruhat
+- grp.linear.bruhat-gl2
+- grp.linear.bruhat-normal-form
+- grp.linear.order-of-sl
+- grp.linear.psl-inside-pgl
+- grp.linear.psl2-two-transitive
+- grp.linear.sl-two-transitive-on-points.proof-extend-to-a-basis-and-fix-the-determinant
+- grp.linear.stabilisers-on-the-line
+- tech.act-on-lines
+- tech.look-at-the-smallest-case
+- tech.rewrite-to-a-normal-form
+annotations:
+  technique_note:
+  - '[[tech.look-at-the-smallest-case]]: $SL_2$ is worked out before the general statement is guessed.
+    [[tech.rewrite-to-a-normal-form]]: the normal form $u\,P_w\,b$ is adjusted by a diagonal matrix to
+    land in $H$. [[tech.act-on-lines]] in (c).'
+  related_uses:
+  - '[[grp.linear.psl-inside-pgl]] for the passage between $SL$, $PSL$ and $PGL$; [[grp.linear.stabilisers-on-the-line]]
+    for the stabiliser of a point in $PGL_2$; the adjustment of a determinant by rescaling one basis vector
+    is the step of [[grp.linear.sl-two-transitive-on-points.proof-extend-to-a-basis-and-fix-the-determinant]].'

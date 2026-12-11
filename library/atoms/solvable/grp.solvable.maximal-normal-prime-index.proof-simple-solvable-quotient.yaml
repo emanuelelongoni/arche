@@ -1,0 +1,43 @@
+id: grp.solvable.maximal-normal-prime-index.proof-simple-solvable-quotient
+kind: proof
+cluster: solvable
+status: draft
+body: |-
+  **Proof of the theorem on maximal normal subgroups: the quotient is simple and solvable.**
+
+  *Idea.* $G/M$ is simple because $M$ is maximal normal, and solvable because $G$ is; a simple solvable group has prime order.
+
+  *Proof.* (1) $G/M$ is not trivial because $M \ne G$. By the correspondence theorem, the normal subgroups of $G/M$ are the groups $L/M$ with $L \trianglelefteq G$ and $M \le L$; by the maximality of $M$, $L$ is $M$ or $G$. So $G/M$ is simple. It is solvable as a quotient of $G$ ([[grp.solvable.closure-properties]]). By [[grp.solvable.solvable-simple-is-prime-order]], $G/M$ is cyclic of prime order $p$, and $[G:M] = |G/M| = p$.
+
+  (2) The proper normal subgroups of $G$ form a non-empty finite set, since $1 \ne G$ is one. Let $M$ be one of largest order. If $L \trianglelefteq G$ and $M \le L \ne G$, then $|L| \le |M|$, so $L = M$. So $M$ is a maximal normal subgroup, and by (1) its index is prime. $\blacksquare$
+
+
+  A second route to part 2: $G/G'$ is a non-trivial finite abelian group, since $G' \ne G$; it has a subgroup of prime index (take a quotient of prime order of a cyclic factor), and the preimage in $G$ is normal of the same index. That route needs the structure of finite abelian groups, or at least the existence of a subgroup of prime index in one; the proof above needs nothing beyond the earlier lessons of the cluster.
+source:
+  path: lessons/groups/solvable/06-minimal-normal-and-maximal-subgroups.md
+  first: 277
+  last: 290
+cited_uses:
+- atom: grp.homs.correspondence
+  citation: '[[grp.homs.correspondence]], [[grp.homs.simple-group]], [[grp.solvable.closure-properties]],
+    [[grp.solvable.solvable-simple-is-prime-order]].'
+- atom: grp.homs.simple-group
+  citation: '[[grp.homs.correspondence]], [[grp.homs.simple-group]], [[grp.solvable.closure-properties]],
+    [[grp.solvable.solvable-simple-is-prime-order]].'
+- atom: grp.solvable.closure-properties
+  citation: '[[grp.homs.correspondence]], [[grp.homs.simple-group]], [[grp.solvable.closure-properties]],
+    [[grp.solvable.solvable-simple-is-prime-order]].'
+- atom: grp.solvable.solvable-simple-is-prime-order
+  citation: '[[grp.homs.correspondence]], [[grp.homs.simple-group]], [[grp.solvable.closure-properties]],
+    [[grp.solvable.solvable-simple-is-prime-order]].'
+legacy_target: grp.solvable.maximal-normal-prime-index
+references:
+- grp.homs.correspondence
+- grp.homs.simple-group
+- grp.solvable.closure-properties
+- grp.solvable.solvable-simple-is-prime-order
+annotations:
+  uses_note:
+  - '[[grp.homs.correspondence]], [[grp.homs.simple-group]], [[grp.solvable.closure-properties]], [[grp.solvable.solvable-simple-is-prime-order]].'
+  packaging:
+  - Direct; (2) chooses an extremal object.

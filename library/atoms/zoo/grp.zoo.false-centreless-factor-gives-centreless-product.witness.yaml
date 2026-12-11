@@ -1,0 +1,15 @@
+id: grp.zoo.false-centreless-factor-gives-centreless-product.witness
+kind: witness
+cluster: zoo
+status: draft
+body: |-
+  In $G = S_3 \times C_2$, let $H = S_3 \times \lbrace e \rbrace$ and let $K = \lbrace (x, \bar\varepsilon(x)) : x \in S_3 \rbrace$, where $\bar\varepsilon(x)$ is $e$ for $x$ even and $c$ for $x$ odd. $K$ is the graph of a homomorphism $S_3 \to C_2$, so it is a subgroup, and $x \mapsto (x, \bar\varepsilon(x))$ is an isomorphism $S_3 \to K$. So $H$ and $K$ are both isomorphic to $S_3$ and have trivial centre. $H \cap K = A_3 \times \lbrace e \rbrace$ has order $3$, so $|HK| = 6 \cdot 6 / 3 = 12$ ([[grp.cosets.product-formula]]) and $HK = G$. Yet $Z(G) = \lbrace e \rbrace \times C_2$ has order $2$. Both $H$ and $K$ have index $2$, so they are even normal.
+
+  *Where the argument fails.* $H \cap K \ne 1$, so $G$ is not the direct product of $H$ and $K$, and an element of $G$ can be written as $hk$ in several ways. The central element $(e, c)$ is $(t, e)(t, c)$ for each transposition $t$, with $(t, e) \in H$ and $(t, c) \in K$; neither factor is central in its subgroup, so nothing forces $(e, c)$ to be trivial. If only one of the two subgroups is assumed centreless, even a direct product is a counterexample: $S_3 \times C_2$ has the centreless factor $S_3$, and its centre is $Z(S_3) \times Z(C_2) \cong C_2$.
+source:
+  path: lessons/groups/zoo/03-symmetric-group-s3.md
+  first: 458
+  last: 466
+refutes: grp.zoo.false-centreless-factor-gives-centreless-product
+references:
+- grp.cosets.product-formula

@@ -1,0 +1,25 @@
+id: grp.free.eg-largest-abelian-quotients
+kind: example
+cluster: free
+status: draft
+body: |-
+  **Example (largest abelian quotients of $D_n$ and $Q_8$).** By statement 3 of [[grp.free.homs-out-of-a-presentation]], the largest abelian quotient is presented by adding the commutators of the generators.
+
+  *$D_n$.* $A = \langle r, s \mid r^n, s^2, srsr, r s r^{-1} s^{-1} \rangle$. In $A$ the generators commute, so $srsr = s^2 r^2 = r^2$, and the relators give $r^2 = e$ as well as $r^n = e$. Let $g = \gcd(n, 2)$; then $r^g = e$, since $g = 2u + nv$ for integers $u, v$. With $rs = sr$, every word becomes $r^i s^j$ with $0 \le i < g$, $0 \le j < 2$: $2g$ normal forms. In $C_g \times C_2$, with $C_g = \langle x \rangle$ and $C_2 = \langle y \rangle$, the images $r \mapsto (x, e)$, $s \mapsto (e, y)$ satisfy the four relators ($x^n = e$ because $g$ divides $n$; $(x, y)^2 = (x^2, e) = e$ because $g$ divides $2$; and the two commute), generate, and give the $2g$ normal forms different values. By [[grp.free.presentation-recognition]], $A \cong C_g \times C_2$:
+
+  $$D_n / D_n' \cong C_2 \ \text{ for } n \text{ odd}, \qquad D_n / D_n' \cong C_2 \times C_2 \cong V_4 \ \text{ for } n \text{ even}.$$
+
+  This agrees with [[grp.zoo.dn-derived-subgroup-and-quotients]]. Read through statement 2, it says: a homomorphism from $D_n$ to an abelian group sends $r$ and $s$ to elements $h, k$ with $nh = 0$, $2k = 0$ and $2h + 2k = 0$ (additively), so $2h = 0$ as well.
+
+  *$Q_8$.* $A = \langle a, b \mid a^4, a^2 b^{-2}, b a b^{-1} a, a b a^{-1} b^{-1} \rangle$. With $ab = ba$, the relator $b a b^{-1} a$ becomes $a^2$, so $a^2 = e$, and then $b^2 = a^2 = e$. So the four words $a^i b^j$, $i, j \in \lbrace 0, 1 \rbrace$, are normal forms. In $V_4 = C_2 \times C_2$, with $C_2 = \langle y \rangle$, the images $a \mapsto (y, e)$, $b \mapsto (e, y)$ satisfy the relators and give four different values. So $Q_8 / Q_8' \cong V_4$. In exponent sums (statement 2), with $a, b$ sent to elements $h, k$ of an abelian group, the three relators of $Q_8$ give the equations $4h = 0$, $2h - 2k = 0$ and $2h = 0$.
+
+  $D_4$ and $Q_8$ have the same largest abelian quotient, so this invariant does not tell them apart; their elements of order $2$ do ([[grp.zoo.q8-versus-d4]]).
+source:
+  path: lessons/groups/free/08-von-dyck.md
+  first: 458
+  last: 470
+references:
+- grp.free.homs-out-of-a-presentation
+- grp.free.presentation-recognition
+- grp.zoo.dn-derived-subgroup-and-quotients
+- grp.zoo.q8-versus-d4

@@ -1,0 +1,27 @@
+id: x.grp.order.sets-families-multisets.09.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  (a) Suppose $f$ is injective and $f \circ u = f \circ v$. For each $w \in W$, $f(u(w)) = f(v(w))$, so $u(w) = v(w)$. Conversely suppose the cancellation holds and $f(x) = f(x')$. Let $W$ have one point $w$, and let $u(w) = x$, $v(w) = x'$. Then $f \circ u = f \circ v$, so $u = v$, that is $x = x'$.
+
+  (b) Suppose $f$ is surjective and $u \circ f = v \circ f$. Each $y \in Y$ is $f(x)$ for some $x$, so $u(y) = u(f(x)) = v(f(x)) = v(y)$. Conversely suppose $f$ is not surjective, and $y_0 \in Y$ is not a value. Let $Z = \lbrace 0, 1 \rbrace$, let $u$ be constant with value $0$, and let $v(y) = 1$ if $y = y_0$ and $0$ otherwise. Then $u(f(x)) = 0 = v(f(x))$ for every $x$, since $f(x) \ne y_0$, but $u(y_0) \ne v(y_0)$. So the cancellation fails. $\blacksquare$
+
+  The test objects are as small as possible: a one-point set in (a), a two-point set in (b).
+source:
+  path: lessons/groups/order/01-sets-families-multisets.md
+  first: 637
+  last: 657
+solves: x.grp.order.sets-families-multisets.09
+techniques: []
+references:
+- grp.order.one-sided-inverses
+annotations:
+  technique_note:
+  - None from the registry. Each direction applies the definition at one element; each converse is a test
+    with the smallest possible auxiliary set.
+  related_uses:
+  - 'If $f$ has a left inverse $g$, cancellation in (a) is immediate, $u = g \circ f \circ u = g \circ
+    f \circ v = v$, and dually in (b) with a right inverse: this is the route through [[grp.order.one-sided-inverses]].
+    For homomorphisms of groups the analogous cancellation properties also characterise injective and
+    surjective homomorphisms, but for surjectivity the test objects must be groups, and the proof is harder.'

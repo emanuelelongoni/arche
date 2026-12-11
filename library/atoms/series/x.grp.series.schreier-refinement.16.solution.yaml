@@ -1,0 +1,42 @@
+id: x.grp.series.schreier-refinement.16.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  (a) $\langle (1\,2\,3), (1\,2)(3\,4) \rangle = A_4$: a subgroup containing an element of order $3$ and one of order $2$ has order divisible by $6$, by Lagrange's theorem, and $A_4$ has no subgroup of order $6$ ([[grp.permutations.a4-no-subgroup-of-order-6]]), so the subgroup is $A_4$. Also $C_3 \wedge V_4 = 1$, $C_3 \vee V_4 = A_4$.
+
+  - $a_{0,j} = C_3 \vee b_j$: $A_4, A_4, A_4, C_3$ for $j = 0, 1, 2, 3$. $a_{1,j} = C_3 \wedge b_j$: $C_3, 1, 1, 1$. Refined $a$: $A_4, A_4, A_4, C_3, 1, 1, 1$, with $2$ strict steps.
+  - $b_{0,i} = V_4 \vee a_i$: $A_4, A_4, V_4$ for $i = 0, 1, 2$. $b_{1,i} = C_2 \vee (V_4 \wedge a_i)$: $V_4, C_2, C_2$. $b_{2,i} = C_2 \wedge a_i$: $C_2, 1, 1$. Refined $b$: $A_4, A_4, V_4, C_2, C_2, 1, 1$, with $3$ strict steps.
+
+  Both have length $6$, but the numbers of strict steps differ, so no matching of steps can pair strict with strict.
+
+  (b) The cell $(i,j) = (0,1)$: on the $a$ side the step $a_{0,1} = A_4 \ge a_{0,2} = A_4$ is not strict; on the $b$ side the matched step $b_{1,0} = V_4 \ge b_{1,1} = C_2$ is. In Proof B the cell needs $u \wedge w = d$ with $u = a_0 \wedge b_1 = V_4$, $w = a_{0,2} = A_4$ and $d = (a_1 \wedge b_1) \vee (a_0 \wedge b_2) = 1 \vee C_2 = C_2$. Here $u \wedge w = V_4 \ne C_2$. The instance of the modular law that the proof uses is $P = a_0 \wedge b_2 = C_2$, $Q = a_1 = C_3$, $R = u = V_4$, with $P \le R$:
+
+  $$P \vee (Q \wedge R) = C_2 \vee 1 = C_2, \qquad (P \vee Q) \wedge R = A_4 \wedge V_4 = V_4 .$$
+
+  So the lattice of subgroups of $A_4$ is not modular, and the reason is visible: the join $C_2 \vee C_3$ is $A_4$, much larger than the set $C_2 C_3$ of $6$ elements.
+
+  (c) For normal subgroups the join is the product, and Dedekind's law $P(Q \cap R) = PQ \cap R$ for $P \le R$ is exactly the modular law ([[grp.order.modular-lattice]]). With it, every cell has $u \wedge w = d$ and $u \vee w = a_{i,j}$, and matched steps are perspective to the same quotient, so strict exactly together. In fact any modular lattice has all its maximal chains between two elements of the same length ([[grp.order.modular-chain-lengths]]); the two chains of $A_4$ have lengths $2$ and $3$, which shows non-modularity before any computation.
+source:
+  path: lessons/groups/series/04-schreier-refinement.md
+  first: 845
+  last: 879
+solves: x.grp.series.schreier-refinement.16
+techniques:
+- atom: tech.drop-a-hypothesis
+  citation: '[[tech.drop-a-hypothesis]]: the proof is run without the modular law, and the step that needed
+    it is found.'
+references:
+- grp.order.false-subgroup-lattice-modular
+- grp.order.modular-chain-lengths
+- grp.order.modular-lattice
+- grp.permutations.a4-no-subgroup-of-order-6
+- grp.series.false-maximal-chains-of-subgroups-have-equal-length
+- tech.drop-a-hypothesis
+annotations:
+  technique_note:
+  - '[[tech.drop-a-hypothesis]]: the proof is run without the modular law, and the step that needed it
+    is found.'
+  related_uses:
+  - '[[grp.series.false-maximal-chains-of-subgroups-have-equal-length]]; [[grp.order.false-subgroup-lattice-modular]],
+    the smallest non-modular subgroup lattice, in $D_4$.'

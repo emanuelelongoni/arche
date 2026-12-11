@@ -1,0 +1,39 @@
+id: x.grp.pgroups.order-p-cubed.13.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** $p^2(p - 1)$; $p^3 (p - 1)^2$; $(p^3 - 1)(p^3 - p)(p^3 - p^2)$.
+
+  *$C_{p^3}$.* Its automorphisms are the maps $x \mapsto x^r$ with $r$ a unit modulo $p^3$ ([[grp.homs.aut-of-cyclic]]); there are $p^3 - p^2 = p^2(p - 1)$ units.
+
+  *$C_p^3$.* Its automorphisms are the invertible linear maps of $\mathbb{F}_p^3$ ([[grp.pgroups.elementary-abelian-automorphisms]]), so there are $\lvert GL_3(\mathbb{F}_p) \rvert = (p^3 - 1)(p^3 - p)(p^3 - p^2)$ ([[grp.linear.order-of-gl]]).
+
+  *$C_{p^2} \times C_p$.* Let $a = (1, 0)$, of order $p^2$, and $b = (0, 1)$, of order $p$; every element is $ia + jb$ for exactly one $i$ modulo $p^2$ and $j$ modulo $p$. An automorphism $\alpha$ is determined by $a' = \alpha(a)$ and $b' = \alpha(b)$. They must satisfy: $a'$ has order $p^2$; $b'$ has order $p$; and $b' \notin \langle a' \rangle$, since otherwise the image $\langle a', b' \rangle$ would be $\langle a' \rangle$, of order $p^2$. Conversely, given such $a', b'$, the map $ia + jb \mapsto ia' + jb'$ is well defined (because $p^2 a' = 0$ and $p b' = 0$), is a homomorphism (the group is abelian), and its image $\langle a' \rangle + \langle b' \rangle$ has $p^2 \cdot p$ elements because $\langle a' \rangle \cap \langle b' \rangle = 0$ (a subgroup of $\langle b' \rangle$, of prime order, that is not all of it). So it is an automorphism.
+
+  Count the pairs. $a'$: any of the $p^3 - p^2$ elements of order $p^2$. $b'$: an element with $pb' = 0$ outside $\langle a' \rangle$. The elements with $pb' = 0$ form $\Omega_1$, of order $p^2$ ([[grp.pgroups.omega-and-p-th-powers]]), and $\Omega_1 \cap \langle a' \rangle$ is the subgroup of order $p$ of $\langle a' \rangle$; so there are $p^2 - p$ choices. In all $(p^3 - p^2)(p^2 - p) = p^3 (p - 1)^2$. For $p = 2$ this is $8$, the order of $\operatorname{Aut}(C_4 \times C_2) \cong D_4$.
+source:
+  path: lessons/groups/pgroups/10-order-p-cubed.md
+  first: 799
+  last: 820
+solves: x.grp.pgroups.order-p-cubed.13
+techniques:
+- atom: tech.count-by-successive-choices
+  citation: '[[tech.pin-down-a-map-by-generator-images]]; [[tech.count-by-successive-choices]].'
+- atom: tech.pin-down-a-map-by-generator-images
+  citation: '[[tech.pin-down-a-map-by-generator-images]]; [[tech.count-by-successive-choices]].'
+references:
+- grp.homs.aut-of-cyclic
+- grp.linear.order-of-gl
+- grp.pgroups.aut-of-small-p-groups
+- grp.pgroups.elementary-abelian-automorphisms
+- grp.pgroups.omega-and-p-th-powers
+- grp.pgroups.order-of-aut-divides
+- tech.count-by-successive-choices
+- tech.pin-down-a-map-by-generator-images
+annotations:
+  technique_note:
+  - '[[tech.pin-down-a-map-by-generator-images]]; [[tech.count-by-successive-choices]].'
+  related_uses:
+  - '[[grp.pgroups.aut-of-small-p-groups]]; [[grp.pgroups.order-of-aut-divides]], whose bound these orders
+    meet or divide; Exercise 17, the same count for $H_p$.'

@@ -1,0 +1,23 @@
+id: grp.actions.eg-cube-and-its-coset-spaces
+kind: example
+cluster: actions
+status: draft
+body: |-
+  **Example (the rotations of a cube, and maps between its parts).** Let $G$ be the group of $24$ rotations of a cube. It acts transitively on the $6$ faces, the $8$ vertices, the $12$ edges, the $4$ long diagonals (each joining a vertex to the opposite vertex) and the $3$ axes through the centres of opposite faces. By the orbit–stabiliser theorem the point stabilisers have orders $24/6 = 4$, $24/8 = 3$, $24/12 = 2$, $24/4 = 6$ and $24/3 = 8$: the rotations about the axis through a face centre (cyclic of order $4$), about the diagonal through a vertex (order $3$), the half turn about the axis through the midpoints of an edge and the opposite edge, together with $e$ (order $2$), and so on. By [[grp.actions.transitive-is-coset-action]] the five actions are $G/F$, $G/V$, $G/E$, $G/D$, $G/A$ for these stabilisers $F, V, E, D, A$ of a chosen face, vertex, edge, diagonal and axis.
+
+  *Equivariant maps.* Place the cube with vertices $(\pm 1, \pm 1, \pm 1)$; rotations are linear maps. Sending a vertex $v$ to the diagonal $\lbrace v, -v \rbrace$ through it is equivariant, because a rotation $g$ carries $\lbrace v, -v \rbrace$ to $\lbrace gv, -gv \rbrace$; it is two-to-one, and $V \le D$ for the vertex $v$ and its diagonal, as part 2 of [[grp.actions.stabilisers-under-equivariant-maps]] requires. By [[grp.actions.maps-between-coset-spaces]] the equivariant maps from vertices to diagonals correspond to the diagonals fixed by $V$. A rotation of order $3$ about the diagonal through $v$ fixes that diagonal and permutes the other three in a $3$-cycle, so exactly one diagonal is fixed: "the diagonal through it" is the only rule that assigns a diagonal to each vertex compatibly with all rotations. In the same way, sending a face to its axis is equivariant and two-to-one.
+
+  There is no equivariant map from vertices to faces: it would need $V$, of order $3$, inside a conjugate of $F$, of order $4$, which Lagrange's theorem forbids. No rule picks one of the three faces at a vertex compatibly with the rotations. For the same reason there is none from faces to diagonals ($4$ does not divide $6$) or from vertices to edges.
+
+  *Automorphisms.* The map $v \mapsto -v$ on vertices is equivariant, since $g(-v) = -g(v)$ for a linear map, and it is not the identity. By [[grp.actions.automorphisms-of-a-coset-space]] the vertex action has $[N_G(V) : V]$ automorphisms. For a rotation $a$, the conjugate $aVa^{-1}$ is the stabiliser of the vertex $av$ ([[grp.actions.stabilisers-conjugate]]). The rotations fixing $v$ also fix $-v$, being linear, so $-v$ has the same stabiliser as $v$ (both have order $3$). A rotation of order $3$ about the diagonal through $v$ fixes only the two vertices on that diagonal, so a vertex on another diagonal has a different stabiliser. Hence $aVa^{-1} = V$ exactly when $av \in \lbrace v, -v \rbrace$, that is when $a$ lies in the stabiliser $D$ of the diagonal through $v$: $N_G(V) = D$, of order $6$. (Equivalently $V$ has $24/6 = 4$ conjugates, one for each diagonal, in agreement with [[grp.actions.number-of-conjugates]] of a later lesson.) So there are exactly $6/3 = 2$ automorphisms: the identity and $v \mapsto -v$. Finally, $G$ acting on the three axes gives a homomorphism to $S_3$; its kernel, the rotations fixing every axis, is the identity and the three half turns about the axes, of order $4$.
+source:
+  path: lessons/groups/actions/04-actions-on-cosets.md
+  first: 492
+  last: 500
+references:
+- grp.actions.automorphisms-of-a-coset-space
+- grp.actions.maps-between-coset-spaces
+- grp.actions.number-of-conjugates
+- grp.actions.stabilisers-conjugate
+- grp.actions.stabilisers-under-equivariant-maps
+- grp.actions.transitive-is-coset-action

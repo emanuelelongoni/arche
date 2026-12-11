@@ -1,0 +1,40 @@
+id: grp.zoo.a5
+kind: definition
+cluster: zoo
+status: draft
+body: |-
+  **Data sheet ($A_5$).** $A_5$ is the group of the $60$ even permutations of $\lbrace 1, 2, 3, 4, 5 \rbrace$, the kernel of the sign homomorphism $S_5 \to \lbrace 1, -1 \rbrace$; it is a normal subgroup of $S_5$ of index $2$ ([[grp.permutations.alternating-group]]). Its non-identity elements are the $15$ double transpositions, the $20$ three-cycles and the $24$ five-cycles. The facts below are proved in the units named.
+
+  | Invariant | Value | Where |
+  |---|---|---|
+  | Order | $60$ | above |
+  | Generators | $(1\,2\,3)$ and $(1\,2\,3\,4\,5)$; indeed any element of order $3$ with any element of order $5$ | [[grp.zoo.eg-a5-generated-by-orders-three-and-five]] |
+  | Classes | five, of sizes $1, 15, 20, 12, 12$; the $5$-cycles split into two classes | [[grp.zoo.a5-classes]] |
+  | Elements by order | order $1$: one; order $2$: fifteen; order $3$: twenty; order $5$: twenty-four | [[grp.zoo.a5-classes]] |
+  | Exponent | $30$; no element of order $4$, $6$, $10$, $15$ or $30$ | [[grp.zoo.a5-classes]] |
+  | Centre | trivial | [[grp.zoo.a5-classes]] |
+  | Normal subgroups | only $1$ and $A_5$: $A_5$ is simple | [[grp.zoo.a5-normal-subgroups]] |
+  | Derived subgroup | $A_5$ itself; the abelianisation is trivial | [[grp.zoo.a5-normal-subgroups]] |
+  | Subgroups | $59$, one conjugacy class for each of the orders $1, 2, 3, 4, 5, 6, 10, 12, 60$; none of order $15$, $20$ or $30$ | [[grp.zoo.a5-subgroups]], [[grp.zoo.a5-missing-subgroup-orders]] |
+  | Maximal subgroups | five $\cong A_4$ (the point stabilisers), six $\cong D_5$, ten $\cong S_3$ | [[grp.zoo.a5-subgroups]] |
+  | Sylow subgroups | five of order $4$, each $\cong V_4$; ten of order $3$; six of order $5$ | [[grp.zoo.a5-subgroups]] |
+  | Automorphisms | conjugation by $S_5$ gives them all: $\mathrm{Aut}(A_5) \cong S_5$, with $\mathrm{Inn}(A_5) \cong A_5$ of index $2$ | [[grp.zoo.a5-automorphisms]] |
+  | Other models | the rotations of a regular icosahedron, or of a regular dodecahedron; $\mathrm{PSL}_2(\mathbb{F}_5)$ | [[grp.zoo.a5-icosahedron]], [[grp.actions.dodecahedron-is-a5]], [[grp.linear.psl2-f5-is-a5]] |
+  | Place among simple groups | the smallest non-abelian simple group, and the only simple group of order $60$ up to isomorphism | [[grp.sylow.no-simple-below-60]], [[grp.sylow.simple-of-order-60]] |
+source:
+  path: lessons/groups/zoo/11-a5-and-s5.md
+  first: 163
+  last: 182
+references:
+- grp.actions.dodecahedron-is-a5
+- grp.linear.psl2-f5-is-a5
+- grp.permutations.alternating-group
+- grp.sylow.no-simple-below-60
+- grp.sylow.simple-of-order-60
+- grp.zoo.a5-automorphisms
+- grp.zoo.a5-classes
+- grp.zoo.a5-icosahedron
+- grp.zoo.a5-missing-subgroup-orders
+- grp.zoo.a5-normal-subgroups
+- grp.zoo.a5-subgroups
+- grp.zoo.eg-a5-generated-by-orders-three-and-five

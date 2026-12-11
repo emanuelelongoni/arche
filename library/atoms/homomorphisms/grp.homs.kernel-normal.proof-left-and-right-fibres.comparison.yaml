@@ -1,0 +1,26 @@
+id: grp.homs.kernel-normal.proof-left-and-right-fibres.comparison
+kind: comparison
+cluster: homomorphisms
+status: draft
+body: '**Comparing the two proofs.** They have different ideas, and both reach part 3, by opposite routes.
+  Proof A works one element at a time: it pushes a conjugate through $f$, using only that $f$ respects
+  products and inverses, and gets normality; then it finds each fibre as a left coset and uses normality
+  to make it a right coset as well. Proof B works with whole fibres: it finds each fibre as a left coset
+  and, separately, as a right coset, and reads normality off the equality of the two. What Proof B shows
+  and Proof A hides is the reason the left and right cosets of a kernel agree: each is the set of elements
+  with one value. Part 3 is what the first isomorphism theorem needs ([[grp.homs.first-isomorphism]]),
+  and its left-coset form is enough there: it says that $f(a)$ depends only on the coset $aK$ and that
+  different cosets have different values. Proof A generalises in another direction: the same computation
+  shows that the preimage of any normal subgroup is normal (Proof A of [[grp.homs.preimage-of-subgroup]]
+  below). Neither proof can be run for a map that does not respect products, and the set of elements sent
+  to $e$ by such a map need not be a subgroup at all.'
+source:
+  path: lessons/groups/homomorphisms/04-kernels-and-projections.md
+  first: 204
+  last: 220
+source_proof_group:
+- grp.homs.kernel-normal.proof-conjugate-lands-in-kernel
+- grp.homs.kernel-normal.proof-left-and-right-fibres
+references:
+- grp.homs.first-isomorphism
+- grp.homs.preimage-of-subgroup

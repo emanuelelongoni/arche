@@ -1,0 +1,29 @@
+id: x.grp.sylow.counting-elements.11.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  The elements of order $3$ in $A_4$ are the $3$-cycles: there are $4$ ways to choose the three points moved and $2$ cyclic orders on them, so $8$ of them.
+
+  Suppose $H \le A_4$ has order $6$. Then $[A_4 : H] = 2$, so $A_4 / H$ is a group of order $2$ ([[grp.cosets.index-two-normal]]) and $(gH)^2 = H$ for every $g$, that is, $g^2 \in H$ for every $g \in A_4$. If $x$ has order $3$ then $x = x^4 = (x^2)^2$, a square, so $x \in H$ ([[grp.cosets.index-two-contains-squares]]). So $H$ contains all $8$ elements of order $3$ as well as $e$, which is $9$ elements in a subgroup of order $6$. This is impossible. $\blacksquare$
+source:
+  path: lessons/groups/sylow/08-counting-elements.md
+  first: 700
+  last: 715
+solves: x.grp.sylow.counting-elements.11
+techniques:
+- atom: tech.count-elements-by-order
+  citation: '[[tech.count-elements-by-order]].'
+references:
+- grp.cosets.index-two-contains-squares
+- grp.cosets.index-two-normal
+- grp.permutations.a4-no-subgroup-of-order-6
+- grp.sylow.false-prime-power-in-place-of-prime
+- grp.sylow.order-12
+- tech.count-elements-by-order
+annotations:
+  technique_note:
+  - '[[tech.count-elements-by-order]].'
+  related_uses:
+  - '[[grp.permutations.a4-no-subgroup-of-order-6]]; the same count of elements of order $3$ drives [[grp.sylow.order-12]];
+    that $A_4$ is the smallest witness to the false converse of Lagrange''s theorem is used in [[grp.sylow.false-prime-power-in-place-of-prime]].'

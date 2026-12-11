@@ -1,0 +1,33 @@
+id: x.grp.foundations.order-of-power.14.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answer.** Step (2) is wrong. $(ab)^k$ is the product $abab \cdots ab$; rewriting it as $a^k b^k$ moves every $a$ past the $b$'s before it, which needs $ab = ba$ ([[grp.foundations.commuting-powers]]). The claim is false.
+
+  *Witness.* In $S_3$ (composition right to left) let $a = (1\,2)$, of order $2$, and $b = (1\,2\,3)$, of order $3$. Then $ab$ sends $1 \mapsto a(2) = 1$, $2 \mapsto a(3) = 3$, $3 \mapsto a(1) = 2$, so $ab = (2\,3)$, of order $2$, which is not a multiple of $6$. At step (2): $(ab)^2 = e$ but $a^2 b^2 = b^2 = (1\,3\,2) \ne e$.
+
+  The other steps are correct. (4): $z = a^k$ has order dividing $m$, and $z = (b^{-1})^k$, a power of $b^{-1}$, which has order $n$. (6): $k = mq$ and $n \mid mq$ give $n \mid q$ by (E). For commuting $a$ and $b$ the argument is correct, and with $(ab)^{mn} = a^{mn} b^{mn} = e$ it gives $|ab| = mn$ ([[grp.foundations.commuting-coprime-orders]]).
+
+  *Marking rule.* The answer must name step (2) and say that it needs $a$ and $b$ to commute.
+source:
+  path: lessons/groups/foundations/06-order-of-power.md
+  first: 778
+  last: 804
+solves: x.grp.foundations.order-of-power.14
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]], for the witness.'
+references:
+- grp.foundations.commuting-coprime-orders
+- grp.foundations.commuting-powers
+- grp.foundations.false-inverse-of-product-keeps-the-order
+- grp.foundations.false-order-of-product-divides-lcm
+- grp.zoo.counterexamples
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]], for the witness.'
+  related_uses:
+  - '[[grp.foundations.false-order-of-product-divides-lcm]]; [[grp.foundations.false-inverse-of-product-keeps-the-order]];
+    [[grp.zoo.counterexamples]].'

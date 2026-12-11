@@ -1,0 +1,21 @@
+id: x.grp.free.nielsen-schreier.11
+kind: problem
+cluster: free
+status: draft
+body: |-
+  The following argument claims to find a free basis of the subgroup $E$ of words of even length in $F(a, b)$. Exactly one step is wrong. Which, and why? Is the conclusion true?
+
+  1. The set $T = \lbrace \epsilon, a^3 \rbrace$ is a right transversal of $E$ containing $\epsilon$, because $a^3$ has odd length.
+  2. The representative of a word is $\epsilon$ if its length is even and $a^3$ if it is odd. So $\gamma(\epsilon, a) = a \cdot a^{-3} = a^{-2}$, $\gamma(\epsilon, b) = ba^{-3}$, $\gamma(a^3, a) = a^4$ and $\gamma(a^3, b) = a^3b$.
+  3. By Schreier's lemma these four elements generate $E$.
+  4. Since $T$ is a right transversal containing $\epsilon$, the theorem on the Schreier basis applies: the elements $\gamma(t, x)$ other than $e$ are a free basis of $E$.
+  5. None of the four elements is $e$. So $a^{-2}$, $ba^{-3}$, $a^4$, $a^3b$ are a free basis of $E$.
+source:
+  path: lessons/groups/free/13-nielsen-schreier.md
+  first: 869
+  last: 890
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

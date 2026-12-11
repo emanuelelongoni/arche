@@ -1,0 +1,28 @@
+id: x.grp.actions.transitive-and-regular.07.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** Step (5).
+
+  From (4), $G \cdot x \subseteq X$ gives only $|X| \ge |G \cdot x|$. Equality needs $G \cdot x = X$, that is, transitivity, which is not assumed. Steps (1) to (4) are correct.
+
+  *Witness that the claim is false.* Let $C_2 = \lbrace e, t \rbrace$ act on the set with elements $1, 2, 3, 4$ with $t = (1\,2)(3\,4)$. The element $t$ fixes no point, so the action is free, but $|X| = 4 \ne 2$.
+
+  *What is true.* By (1) to (3), every orbit of a free action of a finite group has exactly $|G|$ points. The orbits partition $X$, so $|X|$ is $|G|$ times the number of orbits, and $|G|$ divides $|X|$. The action is regular exactly when there is one orbit, that is, when $|X| = |G|$.
+source:
+  path: lessons/groups/actions/03-transitive-and-regular.md
+  first: 576
+  last: 601
+solves: x.grp.actions.transitive-and-regular.07
+techniques: []
+references:
+- grp.actions.false-orbit-size-divides-set
+- grp.cosets.lagrange
+annotations:
+  technique_note:
+  - None from the registry. Each step is tested against what it claims to follow from.
+  related_uses:
+  - The true statement, applied to a subgroup $H$ acting on $G$ by left multiplication, is Lagrange's
+    theorem ([[grp.cosets.lagrange]]); see Exercise 10. The same slip, an inclusion read as an equality,
+    is the flaw in [[grp.actions.false-orbit-size-divides-set]].

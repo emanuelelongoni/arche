@@ -1,0 +1,36 @@
+id: x.grp.products.direct-product.09.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  The map $\delta : G \to G \times G$, $g \mapsto (g, g)$, is the homomorphism given by the pair of identity maps ([[grp.products.product-universal-property]]). It is injective, since $(g, g) = (e, e)$ forces $g = e$, and its image is $\Delta$. The image of a homomorphism is a subgroup, and an injective homomorphism is an isomorphism onto its image. So $\Delta \le G \times G$ and $\Delta \cong G$.
+
+  If $G$ is abelian, so is $G \times G$ ([[grp.products.product-abelian-iff]]), and every subgroup of an abelian group is normal ([[grp.cosets.abelian-all-normal]]).
+
+  Conversely, suppose $\Delta$ is normal. For $x, g \in G$, conjugate $(g, g)$ by $(x, e)$:
+
+  $$(x, e)(g, g)(x, e)^{-1} = (x g x^{-1}, g) .$$
+
+  By normality this lies in $\Delta$, so its two entries are equal: $x g x^{-1} = g$. This holds for all $x$ and $g$, so $G$ is abelian. $\blacksquare$
+source:
+  path: lessons/groups/products/01-direct-product.md
+  first: 755
+  last: 776
+solves: x.grp.products.direct-product.09
+techniques:
+- atom: tech.map-into-a-product-by-components
+  citation: '[[tech.map-into-a-product-by-components]].'
+references:
+- grp.cosets.abelian-all-normal
+- grp.products.diagonal-subgroup
+- grp.products.false-normal-subgroups-are-products
+- grp.products.product-abelian-iff
+- grp.products.product-universal-property
+- tech.map-into-a-product-by-components
+annotations:
+  technique_note:
+  - '[[tech.map-into-a-product-by-components]].'
+  related_uses:
+  - The subgroups of $G \times G$ that contain $\Delta$ are studied in [[grp.products.diagonal-subgroup]].
+    For abelian $G$ with more than one element, $\Delta$ is a normal subgroup that is not a product of
+    subgroups of the factors, which is the witness of [[grp.products.false-normal-subgroups-are-products]].

@@ -1,0 +1,38 @@
+id: x.grp.pgroups.normalisers-grow.10.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** (a) $\langle y \rangle$: its chain is $\langle y \rangle < \langle y, x^4 \rangle < \langle y, x^2 \rangle < SD_{16}$, of orders $2, 4, 8, 16$. (b) A chain with four strict steps would need five subgroups of distinct orders, the first of which is trivial, and the normaliser of the trivial subgroup is the whole group.
+
+  (a) From $y x y^{-1} = x^3$ we get $y x^{-i} = x^{-3i} y$, so
+
+  $$x^i y x^{-i} = x^i x^{-3i} y = x^{-2i} y .$$
+
+  So $x^i$ normalises $\langle y \rangle$ when $x^{2i} = e$, that is $i \in \lbrace 0, 4 \rbrace$, and $x^i y$ normalises it exactly when $x^i$ does, since $y$ does. So $N(\langle y \rangle) = \lbrace e, x^4, y, x^4 y \rbrace = \langle y, x^4 \rangle$. Next, conjugation by $y$ keeps this subgroup, since $y x^4 y^{-1} = x^{12} = x^4$; and $x^i$ sends $y$ to $x^{-2i} y$ and $x^4 y$ to $x^{4 - 2i} y$ while fixing $x^4$, so it keeps the subgroup exactly when $x^{2i} \in \lbrace e, x^4 \rbrace$, that is when $i$ is even. So $N(\langle y, x^4 \rangle)$ contains $\langle x^2, y \rangle$, of order $8$, and not $x$; being a subgroup of order dividing $16$ that contains a subgroup of order $8$ and is not the whole group, it equals $\langle x^2, y \rangle$. That has index $2$, so its normaliser is $SD_{16}$.
+
+  (b) Let $H_0 < H_1 < \cdots$ be a normaliser chain in a group of order $16$, with each $H_{i+1} = N(H_i)$ strictly larger than $H_i$. Each strict step at least doubles the order. If $H_0 = \lbrace e \rbrace$, then $H_1 = N(\lbrace e \rbrace) = G$, one step. Otherwise $|H_0| \ge 2$ and the orders are at least $2, 4, 8, 16$, so there are at most three strict steps.
+
+  Among the fourteen groups of order $16$ ([[grp.pgroups.order-16-list]]), only $D_8$ and $SD_{16}$ have a chain with three strict steps; the script checks this. In $Q_{16}$, the generalised quaternion group, the only subgroup of order $2$ is central, so every chain starting at order $2$ stops after one step.
+source:
+  path: lessons/groups/pgroups/05-normalisers-grow.md
+  first: 685
+  last: 715
+solves: x.grp.pgroups.normalisers-grow.10
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]].'
+references:
+- grp.nilpotent.dihedral-nilpotent
+- grp.pgroups.cyclic-maximal-subgroup
+- grp.pgroups.dihedral-quaternion-semidihedral
+- grp.pgroups.order-16-list
+- grp.pgroups.two-groups-of-maximal-class-data
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]].'
+  related_uses:
+  - The semidihedral groups are among the groups with a cyclic subgroup of index $2$ ([[grp.pgroups.dihedral-quaternion-semidihedral]],
+    [[grp.pgroups.cyclic-maximal-subgroup]]). $D_8$, $SD_{16}$ and $Q_{16}$ are the groups of order $16$
+    of maximal class ([[grp.nilpotent.dihedral-nilpotent]], [[grp.pgroups.two-groups-of-maximal-class-data]]).

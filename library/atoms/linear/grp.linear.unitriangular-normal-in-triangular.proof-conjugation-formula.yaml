@@ -1,0 +1,43 @@
+id: grp.linear.unitriangular-normal-in-triangular.proof-conjugation-formula
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof A: conjugate directly.**
+
+  *Idea.* Compute the conjugate. For $n = 2$ the product can be multiplied out. For general $n$, a unitriangular matrix moves each vector of $V_j$ by a vector of $V_{j-1}$, and an element of $B_n(F)$ carries each $V_j$ and $V_{j-1}$ to itself, so conjugating does not disturb the property.
+
+  *The case $n = 2$ (statement 3).* Let $g = \begin{pmatrix} a & b \\ 0 & d \end{pmatrix}$ with $a, d \in F^\ast$, $b \in F$, and $u = \begin{pmatrix} 1 & x \\ 0 & 1 \end{pmatrix}$. Multiplying out,
+
+  $$g^{-1} = \begin{pmatrix} 1/a & -b/(ad) \\ 0 & 1/d \end{pmatrix}, \qquad gu = \begin{pmatrix} a & ax + b \\ 0 & d \end{pmatrix},$$
+
+  and
+
+  $$gug^{-1} = \begin{pmatrix} a & ax + b \\ 0 & d \end{pmatrix} \begin{pmatrix} 1/a & -b/(ad) \\ 0 & 1/d \end{pmatrix} = \begin{pmatrix} 1 & -\dfrac{b}{d} + \dfrac{ax + b}{d} \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} 1 & ax/d \\ 0 & 1 \end{pmatrix}.$$
+
+  The result lies in $U_2(F)$. So $U_2(F)$ is normal in $B_2(F)$, and the formula shows how: $x$ is multiplied by $a/d$, and $b$ cancels.
+
+  *General $n$ (normality in statement 1).* Let $g \in B_n(F)$, $u \in U_n(F)$ and $v \in V_j$. By the flag description of [[grp.linear.triangular-and-diagonal-groups]], $g^{-1}v \in V_j$, then $u(g^{-1}v) - g^{-1}v \in V_{j-1}$, and $g$ carries $V_{j-1}$ into itself. So
+
+  $$(gug^{-1})v - v = g\bigl(u(g^{-1}v) - g^{-1}v\bigr) \in gV_{j-1} = V_{j-1}.$$
+
+  That holds for every $j$ and every $v \in V_j$, so $gug^{-1} \in U_n(F)$. Hence $U_n(F) \trianglelefteq B_n(F)$. $\blacksquare$
+
+
+  This proof gives normality and the formula; it does not by itself identify the quotient or the complement.
+source:
+  path: lessons/groups/linear/01-gl-and-sl.md
+  first: 283
+  last: 308
+cited_uses:
+- atom: grp.linear.triangular-and-diagonal-groups
+  citation: '[[grp.linear.triangular-and-diagonal-groups]] (the flag description and that $B_n(F)$ is
+    a group).'
+legacy_target: grp.linear.unitriangular-normal-in-triangular
+references:
+- grp.linear.triangular-and-diagonal-groups
+annotations:
+  uses_note:
+  - '[[grp.linear.triangular-and-diagonal-groups]] (the flag description and that $B_n(F)$ is a group).'
+  packaging:
+  - 'Direct: compute the conjugate.'

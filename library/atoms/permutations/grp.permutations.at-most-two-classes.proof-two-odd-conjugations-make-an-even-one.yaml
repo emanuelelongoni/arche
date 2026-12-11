@@ -1,0 +1,28 @@
+id: grp.permutations.at-most-two-classes.proof-two-odd-conjugations-make-an-even-one
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  **Proof that a class of $S_n$ meets at most two classes of $A_n$.**
+
+  *Idea.* Elements in different $A_n$-classes of $K$ can only be joined by odd conjugators, and two odd conjugations in a row make an even one. So a third class has nowhere to go.
+
+  If $n = 1$ then $K = \lbrace e \rbrace$ is one class. Let $n \ge 2$ and suppose $y_1, y_2, y_3 \in K$ lie in three different $A_n$-classes. They are all conjugate in $S_n$, since $K$ is a class of $S_n$. Choose $g$ with $y_2 = g y_1 g^{-1}$ and $h$ with $y_3 = h y_2 h^{-1}$. Since $y_1$ and $y_2$ are in different $A_n$-classes, $g$ is not even, so $g$ is odd; likewise $h$ is odd. By part 2 of [[grp.permutations.conjugators-of-one-parity]], $y_3 = (hg) y_1 (hg)^{-1}$ with $hg$ even, so $y_1$ and $y_3$ lie in the same $A_n$-class. That contradicts the choice of $y_1$ and $y_3$. So $K$ meets at most two $A_n$-classes, and it is their union by [[grp.permutations.conjugate-by-even-or-odd]]. $\blacksquare$
+source:
+  path: lessons/groups/permutations/08-class-splitting.md
+  first: 221
+  last: 230
+cited_uses:
+- atom: grp.permutations.conjugate-by-even-or-odd
+  citation: '[[grp.permutations.conjugators-of-one-parity]], [[grp.permutations.conjugate-by-even-or-odd]].'
+- atom: grp.permutations.conjugators-of-one-parity
+  citation: '[[grp.permutations.conjugators-of-one-parity]], [[grp.permutations.conjugate-by-even-or-odd]].'
+legacy_target: grp.permutations.at-most-two-classes
+references:
+- grp.permutations.conjugate-by-even-or-odd
+- grp.permutations.conjugators-of-one-parity
+annotations:
+  uses_note:
+  - '[[grp.permutations.conjugators-of-one-parity]], [[grp.permutations.conjugate-by-even-or-odd]].'
+  packaging:
+  - Contradiction.

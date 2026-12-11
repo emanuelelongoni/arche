@@ -1,0 +1,35 @@
+id: grp.free.coset-graph.proof-compute-the-edges-at-a-coset
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof of the proposition on the coset graph.**
+
+  *Idea.* Write down the edges at a coset; the rest is the rule $Hg \mapsto Hgx$.
+
+  *Statement 1.* The edges labelled $x$ that start at $Hg$: there is one, by definition. The edges labelled $x$ that end at $Hg$ are the edges $Hg' \xrightarrow{x} Hg'x$ with $Hg'x = Hg$, that is, with $Hg' = Hgx^{-1}$: there is exactly one. So $\Gamma_H$ is folded and complete. The step from $Hg$ that reads $x$ goes to $Hgx$, and the step from $Hg$ that reads $x^{-1}$ goes backwards along the edge $Hgx^{-1} \xrightarrow{x} Hg$, to $Hgx^{-1}$. By induction on the length of $w$, $(Hg) \cdot w = Hgw$. In particular $H \cdot g = Hg$, so every vertex is joined to the base vertex and $\Gamma_H$ is connected.
+
+  *Statement 2.* A word $w$ is the label of a closed walk at $Hg$ exactly when $Hgw = Hg$, that is, when $g w g^{-1} \in H$, that is, when the value of $w$ lies in $g^{-1}Hg$.
+
+  *Statement 3.* The vertices are the right cosets, and there is one edge for each pair of a vertex and an element of $X$. $\blacksquare$
+source:
+  path: lessons/groups/free/14-schreier-index-formula.md
+  first: 342
+  last: 356
+cited_uses:
+- atom: grp.cosets.coset
+  citation: '[[grp.free.walks-in-folded-graphs]] (the notation $v \cdot w$); [[grp.cosets.coset]]; [[grp.cosets.index]].'
+- atom: grp.cosets.index
+  citation: '[[grp.free.walks-in-folded-graphs]] (the notation $v \cdot w$); [[grp.cosets.coset]]; [[grp.cosets.index]].'
+- atom: grp.free.walks-in-folded-graphs
+  citation: '[[grp.free.walks-in-folded-graphs]] (the notation $v \cdot w$); [[grp.cosets.coset]]; [[grp.cosets.index]].'
+legacy_target: grp.free.coset-graph
+references:
+- grp.cosets.coset
+- grp.cosets.index
+- grp.free.walks-in-folded-graphs
+annotations:
+  uses_note:
+  - '[[grp.free.walks-in-folded-graphs]] (the notation $v \cdot w$); [[grp.cosets.coset]]; [[grp.cosets.index]].'
+  packaging:
+  - Direct.

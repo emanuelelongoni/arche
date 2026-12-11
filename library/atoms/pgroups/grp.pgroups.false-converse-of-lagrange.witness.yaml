@@ -1,0 +1,16 @@
+id: grp.pgroups.false-converse-of-lagrange.witness
+kind: witness
+cluster: pgroups
+status: draft
+body: |-
+  $A_4$ has no subgroup of order $6$. Suppose $H$ were one. It has index $2$, so it is normal ([[grp.cosets.index-two-normal]]) and $A_4 / H$ has order $2$; hence $(gH)^2 = H$, that is $g^2 \in H$, for every $g \in A_4$. Every $3$-cycle $c$ is a square, namely $c = (c^2)^2$, because $c^4 = c$. So $H$ contains all eight $3$-cycles of $A_4$, which is impossible in a set of $6$ elements. This is [[grp.permutations.a4-no-subgroup-of-order-6]].
+
+  *Where the argument fails.* At the first step of Proof A: the centre of $A_4$ is trivial, so there is no central element of prime order to divide by. Nor is there any other normal subgroup of order $2$ or $3$ to use in its place: the only normal subgroups of $A_4$ have orders $1$, $4$ and $12$. The proof that a $p$-group has a non-trivial centre uses that every class size is a power of the one prime $p$, and $12$ has two prime factors.
+source:
+  path: lessons/groups/pgroups/04-subgroups-of-every-order.md
+  first: 319
+  last: 327
+refutes: grp.pgroups.false-converse-of-lagrange
+references:
+- grp.cosets.index-two-normal
+- grp.permutations.a4-no-subgroup-of-order-6

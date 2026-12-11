@@ -1,0 +1,22 @@
+id: grp.classification.order-27.proof-twist-for-exponent-nine.comparison
+kind: comparison
+cluster: classification
+status: draft
+body: '**Comparing the two proofs.** They agree except in one step, finding an element of order $3$ outside
+  the cyclic subgroup of order $9$. Proof A gets it from a structural fact, that $x \mapsto x^3$ is a
+  homomorphism whose kernel is too large to fit inside $\langle a \rangle$. Proof B gets it from a computation
+  with the twist. Both generalise to every odd prime $p$: the $p$-th power map is a homomorphism because
+  $p$ divides $p(p-1)/2$, and in Proof B the sum $t + t^2 + \cdots + t^p$ with $t = 1 + p$ is divisible
+  by $p$ but not by $p^2$. Both fail at $p = 2$, and they fail for the same reason: $2$ does not divide
+  $2 \cdot 1 / 2 = 1$, and the sum $t + t^2$ with $t = 3$ is $12$, divisible by $4$. That failure is where
+  $Q_8$ comes from ([[grp.classification.false-p-cubed-same-shape]]). Proof A shows more: the number of
+  elements of order dividing $3$, which separates the two groups at once.'
+source:
+  path: lessons/groups/classification/10-orders-16-to-31-and-counting.md
+  first: 272
+  last: 289
+source_proof_group:
+- grp.classification.order-27.proof-centre-and-cube-map
+- grp.classification.order-27.proof-twist-for-exponent-nine
+references:
+- grp.classification.false-p-cubed-same-shape

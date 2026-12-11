@@ -1,0 +1,28 @@
+id: grp.order.normal-subgroup-lattice
+kind: statement
+cluster: order
+status: draft
+body: |-
+  **Theorem (normal and invariant subgroups form complete sublattices).** Let $G$ be a group and $E$ a set of endomorphisms of $G$ (homomorphisms $G \to G$). Call a subgroup $H$ *$E$-invariant* if $\alpha(H) \subseteq H$ for every $\alpha \in E$. Call a subset $\mathcal{L} \subseteq \operatorname{Sub}(G)$ a *complete sublattice* if the infimum and the supremum in $\operatorname{Sub}(G)$ of every subset of $\mathcal{L}$, the empty subset included, lie in $\mathcal{L}$; it is then a complete lattice whose meets and joins are those of $\operatorname{Sub}(G)$.
+
+  1. The $E$-invariant subgroups of $G$ form a complete sublattice of $\operatorname{Sub}(G)$: intersections and joins of any family of $E$-invariant subgroups are $E$-invariant.
+  2. For $E$ the set of inner automorphisms $c_g \colon x \mapsto g x g^{-1}$ ([[grp.homs.inner-automorphism]]), the $E$-invariant subgroups are the normal subgroups ([[grp.cosets.normal-subgroup]]). So $\operatorname{NSub}(G)$ is a complete sublattice of $\operatorname{Sub}(G)$; it contains $\lbrace e \rbrace$ and $G$.
+  3. For normal subgroups $M$ and $N$, $M \vee N = MN = NM$, and $MN$ is normal. For a family of normal subgroups, the join is the set of finite products of elements of its members; for finitely many, $N_1 \vee \cdots \vee N_r = N_1 N_2 \cdots N_r$.
+  4. For $E = \operatorname{Aut}(G)$ the $E$-invariant subgroups are the characteristic subgroups ([[grp.homs.characteristic-subgroup]]), and for $E$ the set of all endomorphisms they are the fully invariant subgroups ([[grp.homs.fully-invariant-subgroup]]). Each family forms a complete sublattice of $\operatorname{Sub}(G)$.
+
+  A subgroup is characteristic when $\alpha(H) = H$ for every automorphism $\alpha$; this is the same as $\alpha(H) \subseteq H$ for every automorphism, since applying the inclusion to $\alpha^{-1}$ gives $\alpha^{-1}(H) \subseteq H$, that is $H \subseteq \alpha(H)$.
+source:
+  path: lessons/groups/order/11-subgroup-lattice.md
+  first: 212
+  last: 221
+references:
+- grp.cosets.normal-subgroup
+- grp.homs.characteristic-subgroup
+- grp.homs.fully-invariant-subgroup
+- grp.homs.inner-automorphism
+relations:
+- relation: illuminates
+  target: grp.actions.conjugation-on-subgroups
+  reason: G acts on Sub(G) by conjugation through automorphisms of the lattice; the normal subgroups are
+    the fixed points of this action, and Proof B shows that the fixed points of any set of lattice automorphisms
+    are closed under all meets and joins.

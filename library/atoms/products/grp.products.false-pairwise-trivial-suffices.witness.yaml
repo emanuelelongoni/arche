@@ -1,0 +1,16 @@
+id: grp.products.false-pairwise-trivial-suffices.witness
+kind: witness
+cluster: products
+status: draft
+body: |-
+  $V_4 = \lbrace e, a, b, ab \rbrace$ with $H_1 = \langle a \rangle$, $H_2 = \langle b \rangle$, $H_3 = \langle ab \rangle$. All are normal ($V_4$ is abelian), they generate $V_4$, and any two meet in $\lbrace e \rbrace$. But $H_1 \times H_2 \times H_3$ has $8$ elements and $V_4$ has $4$. The family is not independent: $H_3 \subseteq H_1 H_2$, and indeed $a \cdot b \cdot ab = e$ is a product of non-identity elements from distinct members, which [[grp.products.independent-products-nontrivial]] forbids in an independent family.
+
+  *Where the argument fails.* Independence asks each member to meet the join of all the others only in $e$, not each other member. It implies pairwise trivial intersections, but not conversely; the induction in [[grp.products.internal-product-of-many.proof-induction-on-factors]] needs $(H_1 H_2) \cap H_3 = \lbrace e \rbrace$, which fails here.
+source:
+  path: lessons/groups/products/02-internal-direct-product.md
+  first: 445
+  last: 453
+refutes: grp.products.false-pairwise-trivial-suffices
+references:
+- grp.products.independent-products-nontrivial
+- grp.products.internal-product-of-many.proof-induction-on-factors

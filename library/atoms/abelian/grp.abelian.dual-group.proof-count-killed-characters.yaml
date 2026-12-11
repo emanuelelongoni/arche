@@ -1,0 +1,41 @@
+id: grp.abelian.dual-group.proof-count-killed-characters
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **Proof B of the duality theorem: count the characters killed by $n$.**
+
+  *Idea.* Do not decompose anything. The characters with $\chi^n = 1$ are the characters trivial on $G^n$, so there are $[G : G^n] = |G[n]|$ of them; equal counts of solutions of $x^n = e$ for every $n$ decide isomorphism.
+
+  Let $n \ge 1$. By part 3 of [[grp.abelian.character]], $\widehat{G}[n] = (G^n)^\perp$. By part 2 of [[grp.abelian.character-extension]] applied to the subgroup $G^n$, $|(G^n)^\perp| = [G : G^n]$. By part 3 of [[grp.abelian.power-and-torsion-subgroups]], $[G : G^n] = |G[n]|$. So $|\widehat{G}[n]| = |G[n]|$ for every positive integer $n$.
+
+  $\widehat{G}$ is abelian (part 1 of [[grp.abelian.character]]) and finite (part 3 of [[grp.abelian.character-extension]]). By the implication from (c) to (a) in [[grp.abelian.isomorphism-criterion]], $\widehat{G} \cong G$. The count of elements of order $d$ and the remark on uniqueness follow as in Proof A. $\blacksquare$
+source:
+  path: lessons/groups/abelian/08-characters.md
+  first: 406
+  last: 419
+cited_uses:
+- atom: grp.abelian.character
+  citation: '[[grp.abelian.character]], [[grp.abelian.character-extension]], [[grp.abelian.power-and-torsion-subgroups]],
+    [[grp.abelian.isomorphism-criterion]].'
+- atom: grp.abelian.character-extension
+  citation: '[[grp.abelian.character]], [[grp.abelian.character-extension]], [[grp.abelian.power-and-torsion-subgroups]],
+    [[grp.abelian.isomorphism-criterion]].'
+- atom: grp.abelian.isomorphism-criterion
+  citation: '[[grp.abelian.character]], [[grp.abelian.character-extension]], [[grp.abelian.power-and-torsion-subgroups]],
+    [[grp.abelian.isomorphism-criterion]].'
+- atom: grp.abelian.power-and-torsion-subgroups
+  citation: '[[grp.abelian.character]], [[grp.abelian.character-extension]], [[grp.abelian.power-and-torsion-subgroups]],
+    [[grp.abelian.isomorphism-criterion]].'
+legacy_target: grp.abelian.dual-group
+references:
+- grp.abelian.character
+- grp.abelian.character-extension
+- grp.abelian.isomorphism-criterion
+- grp.abelian.power-and-torsion-subgroups
+annotations:
+  uses_note:
+  - '[[grp.abelian.character]], [[grp.abelian.character-extension]], [[grp.abelian.power-and-torsion-subgroups]],
+    [[grp.abelian.isomorphism-criterion]].'
+  packaging:
+  - 'Direct: compare invariants, then quote a criterion.'

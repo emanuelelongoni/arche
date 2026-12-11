@@ -1,0 +1,45 @@
+id: grp.abelian.roots-in-a-cyclic-subgroup-of-maximal-order.proof-divide-the-exponent
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **Proof of the lemma on roots.**
+
+  *Idea.* In the cyclic group $\langle u \rangle$ of order $p^n$, the elements killed by $p^{n-k}$ are exactly the $p^k$-th powers. An element $b^{p^k}$ that lands in $\langle u \rangle$ is killed by $p^{n-k}$, because $b^{p^n} = e$. Parts 2 and 3 correct a representative of a coset by such a root.
+
+  *Part 1.* Write $z = u^s$ with $s$ an integer. Then $u^{s p^{n-k}} = z^{p^{n-k}} = e$, so $p^n$ divides $s p^{n-k}$ ([[grp.foundations.order-of-element]]), and therefore $p^k$ divides $s$. Put $c = u^{s / p^k}$, an element of $\langle u \rangle$; then $c^{p^k} = u^s = z$.
+
+  For the consequence, let $b \in A$ with $b^{p^k} \in \langle u \rangle$. If $k \ge n$, then $b^{p^k} = e$ by $(\star)$, and $c = e$ will do. If $k \le n$, put $z = b^{p^k}$. Then $z \in \langle u \rangle$ and $z^{p^{n-k}} = b^{p^n} = e$ by $(\star)$, so the first sentence gives $c \in \langle u \rangle$ with $c^{p^k} = z = b^{p^k}$. This is the only place in the lemma where the largest order of $u$ is used.
+
+  *Part 2.* Let the coset $b \langle u \rangle$ have order $p^k$ in $A / \langle u \rangle$ ([[grp.cosets.quotient-group]]). Then $(b \langle u \rangle)^{p^k} = b^{p^k} \langle u \rangle$ is the identity coset $\langle u \rangle$, so $b^{p^k} \in \langle u \rangle$, and part 1 gives $c \in \langle u \rangle$ with $c^{p^k} = b^{p^k}$. Put $a = b c^{-1}$. It lies in the coset $b \langle u \rangle$ because $c^{-1} \in \langle u \rangle$. Because $A$ is abelian, $a^{p^k} = b^{p^k} (c^{p^k})^{-1} = e$, so $|a|$ divides $p^k$. Conversely, if $a^j = e$ then $(a \langle u \rangle)^j$ is the identity coset; since $a \langle u \rangle = b \langle u \rangle$ has order $p^k$, this gives that $p^k$ divides $j$. Taking $j = |a|$ shows that $p^k$ divides $|a|$. So $|a| = p^k$.
+
+  *Part 3.* Take $x \in A$ outside $\langle u \rangle$. The coset $x \langle u \rangle$ is not the identity of $A / \langle u \rangle$, and its order divides $|x|$, a power of $p$; so it is $p^j$ with $j \ge 1$. The coset of $y = x^{p^{j-1}}$ is $(x \langle u \rangle)^{p^{j-1}}$, which has order $p^j / p^{j-1} = p$ by [[grp.foundations.order-of-power]] applied in $A / \langle u \rangle$. By part 2 the coset $y \langle u \rangle$ contains an element $a$ of order $p$, and $a \notin \langle u \rangle$ because $a \langle u \rangle = y \langle u \rangle$ is not the identity coset. $\blacksquare$
+source:
+  path: lessons/groups/abelian/05-p-groups.md
+  first: 195
+  last: 210
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.foundations.order-of-element]], [[grp.foundations.order-of-power]], [[grp.cosets.quotient-group]],
+    and [[grp.cosets.lagrange]] through $(\star)$.'
+- atom: grp.cosets.quotient-group
+  citation: '[[grp.foundations.order-of-element]], [[grp.foundations.order-of-power]], [[grp.cosets.quotient-group]],
+    and [[grp.cosets.lagrange]] through $(\star)$.'
+- atom: grp.foundations.order-of-element
+  citation: '[[grp.foundations.order-of-element]], [[grp.foundations.order-of-power]], [[grp.cosets.quotient-group]],
+    and [[grp.cosets.lagrange]] through $(\star)$.'
+- atom: grp.foundations.order-of-power
+  citation: '[[grp.foundations.order-of-element]], [[grp.foundations.order-of-power]], [[grp.cosets.quotient-group]],
+    and [[grp.cosets.lagrange]] through $(\star)$.'
+legacy_target: grp.abelian.roots-in-a-cyclic-subgroup-of-maximal-order
+references:
+- grp.cosets.lagrange
+- grp.cosets.quotient-group
+- grp.foundations.order-of-element
+- grp.foundations.order-of-power
+annotations:
+  uses_note:
+  - '[[grp.foundations.order-of-element]], [[grp.foundations.order-of-power]], [[grp.cosets.quotient-group]],
+    and [[grp.cosets.lagrange]] through $(\star)$.'
+  packaging:
+  - Direct, part by part; each part uses the one before.

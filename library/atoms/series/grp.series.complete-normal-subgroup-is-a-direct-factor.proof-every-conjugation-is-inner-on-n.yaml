@@ -1,0 +1,39 @@
+id: grp.series.complete-normal-subgroup-is-a-direct-factor.proof-every-conjugation-is-inner-on-n
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof A of the theorem on complete normal subgroups: correct each element by an element of $N$.**
+
+  *Idea.* Conjugation by $g \in G$ is an automorphism of $N$, so it is conjugation by some $n \in N$. Then $n^{-1}g$ commutes with all of $N$, and $g = n \cdot n^{-1}g$.
+
+  Put $C = C_G(N)$. Since $N \trianglelefteq G$, the normaliser of $N$ is $G$, and $C$ is the kernel of the homomorphism $G \to \operatorname{Aut}(N)$ that sends $g$ to $\gamma_g : x \mapsto g x g^{-1}$ ([[grp.homs.n-over-c]]). So $C \trianglelefteq G$.
+
+  $N \cap C$ is the set of elements of $N$ that commute with every element of $N$, which is $Z(N) = 1$.
+
+  Let $g \in G$. The automorphism $\gamma_g$ of $N$ is inner by hypothesis: there is $n \in N$ with $g x g^{-1} = n x n^{-1}$ for all $x \in N$. Then $(n^{-1}g) x (n^{-1}g)^{-1} = x$ for all $x \in N$, so $n^{-1}g \in C$ and $g = n(n^{-1}g) \in NC$. So $G = NC$.
+
+  $N$ and $C$ are normal, $NC = G$ and $N \cap C = 1$: so $G = N \times C$.
+
+  *Uniqueness of the complement.* Let $G = N \times K$. Elements of $K$ commute with elements of $N$ ([[grp.products.internal-direct-product-equivalents]]), so $K \le C$. Since $G = KN$ and $K \le C$, [[grp.cosets.dedekind-intermediate]] gives $C = K(N \cap C) = K$. $\blacksquare$
+source:
+  path: lessons/groups/series/11-indecomposable-groups.md
+  first: 445
+  last: 462
+cited_uses:
+- atom: grp.cosets.dedekind-intermediate
+  citation: '[[grp.homs.n-over-c]]; [[grp.cosets.dedekind-intermediate]]; [[grp.products.internal-direct-product-equivalents]].'
+- atom: grp.homs.n-over-c
+  citation: '[[grp.homs.n-over-c]]; [[grp.cosets.dedekind-intermediate]]; [[grp.products.internal-direct-product-equivalents]].'
+- atom: grp.products.internal-direct-product-equivalents
+  citation: '[[grp.homs.n-over-c]]; [[grp.cosets.dedekind-intermediate]]; [[grp.products.internal-direct-product-equivalents]].'
+legacy_target: grp.series.complete-normal-subgroup-is-a-direct-factor
+references:
+- grp.cosets.dedekind-intermediate
+- grp.homs.n-over-c
+- grp.products.internal-direct-product-equivalents
+annotations:
+  uses_note:
+  - '[[grp.homs.n-over-c]]; [[grp.cosets.dedekind-intermediate]]; [[grp.products.internal-direct-product-equivalents]].'
+  packaging:
+  - Direct.

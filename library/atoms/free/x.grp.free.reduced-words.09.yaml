@@ -1,0 +1,24 @@
+id: x.grp.free.reduced-words.09
+kind: problem
+cluster: free
+status: draft
+body: |-
+  Here are lines of a proof that in a terminating, locally confluent rewriting system no element has two different irreducible forms. Put the lines that belong in order. Two lines do not belong.
+
+  - **A.** So $t_1 = t_2$, a contradiction; hence $N$ is empty.
+  - **B.** If every element of $N$ rewrote in one step to an element of $N$, then starting in $N$ and always stepping into $N$ would give an infinite chain of rewrites, which termination forbids. So some $w \in N$ has all its one-step rewrites outside $N$.
+  - **C.** Since $w$ rewrites in one step to $u_1$ and to $u_2$, and the system is locally confluent, $u_1 = u_2$.
+  - **D.** By local confluence there is an $s$ with $u_1 \to^\ast s$ and $u_2 \to^\ast s$, and by termination $s$ has an irreducible form $t$.
+  - **E.** Let $N$ be the set of elements with two different irreducible forms, and suppose $N$ is not empty.
+  - **F.** Now $u_1 \notin N$, and $u_1$ has the irreducible forms $t_1$ and $t$ (the second through $s$), so $t_1 = t$. In the same way $u_2 \notin N$ gives $t_2 = t$.
+  - **G.** For this $w$ take irreducible forms $t_1 \ne t_2$. An irreducible element has only itself as an irreducible form, so $w$ is not irreducible, and the chains to $t_1$ and $t_2$ have first steps $w \to u_1 \to^\ast t_1$ and $w \to u_2 \to^\ast t_2$.
+  - **H.** By induction on the length of $w$, the elements $u_1$ and $u_2$ have unique irreducible forms.
+source:
+  path: lessons/groups/free/03-reduced-words.md
+  first: 713
+  last: 737
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

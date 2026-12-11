@@ -1,0 +1,16 @@
+id: grp.homs.false-every-group-has-maximal-normal.witness
+kind: witness
+cluster: homomorphisms
+status: draft
+body: |-
+  $(\mathbb{Q}, +)$. Suppose $M$ were a maximal normal subgroup. Then $\mathbb{Q}/M$ is simple (part 1 of [[grp.homs.maximal-normal-subgroup]]) and abelian, so it is cyclic of some prime order $p$ ([[grp.homs.simple-abelian]]). Every element of a group of order $p$ satisfies $p \cdot y = 0$. But every $x \in \mathbb{Q}$ is $p \cdot \tfrac{x}{p}$, so $x + M = p \cdot \big(\tfrac{x}{p} + M\big) = 0 + M$. So $\mathbb{Q}/M$ is trivial, which contradicts $|\mathbb{Q}/M| = p$.
+
+  *Where the argument fails.* The proof of part 2 chooses, among the proper normal subgroups containing a given one, a member of largest order, and needs there to be finitely many. In $\mathbb{Q}$ orders cannot separate the candidates, since every non-trivial subgroup is countably infinite, and no proper subgroup is maximal under inclusion: the proper subgroups $\mathbb{Z} < \tfrac{1}{2}\mathbb{Z} < \tfrac{1}{6}\mathbb{Z} < \cdots < \tfrac{1}{n!}\mathbb{Z} < \cdots$ climb for ever, and their union is $\mathbb{Q}$, which is not proper, so Zorn's lemma does not apply either. $\mathbb{Q}$ is not finitely generated.
+source:
+  path: lessons/groups/homomorphisms/12-simple-groups.md
+  first: 488
+  last: 496
+refutes: grp.homs.false-every-group-has-maximal-normal
+references:
+- grp.homs.maximal-normal-subgroup
+- grp.homs.simple-abelian

@@ -1,0 +1,37 @@
+id: x.tech.distinguish-by-an-invariant.07.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* The argument makes the move correctly in steps 1 and 5. So the question is whether the two values were computed correctly, and the computation in a matrix group is the place to look.
+
+  **Answer.** Step 4 is wrong. The conclusion is true.
+
+  A matrix $g$ with $g - I$ nilpotent is *conjugate* to an upper unitriangular matrix, not necessarily equal to one. For instance $\begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix}$ is lower triangular, has determinant $1$, and has order $3$. In fact $SL_2(\mathbb{F}_3)$ has $8$ elements of order $3$: they are the matrices other than $I$ with characteristic polynomial $(t - 1)^2$, that is, with trace $2$ and determinant $1$. To count them, put $u = g-I$. A nonzero such $u$ has rank one and $\operatorname{im}(u)=\ker(u)$, a line in $\mathbb{F}_3^2$. For any of the four lines $L$, there are exactly two nonzero maps $\mathbb{F}_3^2/L \to L$. Each gives one $u$, and $I+u$ has determinant $1$ and order $3$. So the two counts agree and the argument, repaired, proves nothing.
+
+  The conclusion is still true, by a different invariant. The centre of $SL_2(\mathbb{F}_3)$ is $\lbrace I, -I \rbrace$, while the centre of $S_4$ is trivial (Exercise 3). Or: $S_4$ has $9$ involutions and $SL_2(\mathbb{F}_3)$ has $1$.
+source:
+  path: lessons/techniques/distinguish-by-an-invariant.md
+  first: 430
+  last: 455
+solves: x.tech.distinguish-by-an-invariant.07
+techniques:
+- atom: tech.classify-matrices-by-canonical-form
+  citation: '[[tech.distinguish-by-an-invariant]]; [[tech.classify-matrices-by-canonical-form]] to count
+    the elements of order $3$ correctly.'
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.distinguish-by-an-invariant]]; [[tech.classify-matrices-by-canonical-form]] to count
+    the elements of order $3$ correctly.'
+references:
+- grp.solvable.eg-sl2-f3-from-q8-and-c3
+- tech.classify-matrices-by-canonical-form
+- tech.distinguish-by-an-invariant
+- tech.distinguish-by-an-invariant.eg-three-groups-of-order-24
+- x.grp.zoo.symmetric-group-s4.13
+annotations:
+  technique_note:
+  - '[[tech.distinguish-by-an-invariant]]; [[tech.classify-matrices-by-canonical-form]] to count the elements
+    of order $3$ correctly.'
+  related_uses:
+  - '[[tech.distinguish-by-an-invariant.eg-three-groups-of-order-24]]; [[x.grp.zoo.symmetric-group-s4.13]],
+    the same comparison; [[grp.solvable.eg-sl2-f3-from-q8-and-c3]].'

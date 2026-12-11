@@ -1,0 +1,22 @@
+id: x.grp.pgroups.counting-subgroups.09
+kind: problem
+cluster: pgroups
+status: draft
+body: |-
+  The argument below claims a formula for the number $s_1(G)$ of subgroups of order $p$ of a group $G$ of order $p^n$ with $d = d(G) \ge 2$. Exactly one step is wrong. Which, and why? Test the formula on $D_4$.
+
+  > Let $\Phi = \Phi(G)$, $V = G/\Phi$, and let $P$ be the set of pairs $(H, M)$ with $|H| = p$, $M$ maximal and $H \le M$.
+  > (1) Counting by $M$, $|P| = \sum_M s_1(M)$.
+  > (2) For each $H$ of order $p$, the image $H\Phi/\Phi$ is a subgroup of $V$ of order $p$, since $H \cap \Phi = \lbrace e \rbrace$.
+  > (3) The maximal subgroups containing $H$ correspond to the subgroups of index $p$ of $V$ containing the line $H\Phi/\Phi$, and there are $(p^{d-1} - 1)/(p - 1)$ of these.
+  > (4) So, counting by $H$, $|P| = s_1(G) \cdot (p^{d-1} - 1)/(p - 1)$.
+  > (5) Hence $s_1(G) = \dfrac{p - 1}{p^{d-1} - 1} \sum_M s_1(M)$.
+source:
+  path: lessons/groups/pgroups/08-counting-subgroups.md
+  first: 576
+  last: 600
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

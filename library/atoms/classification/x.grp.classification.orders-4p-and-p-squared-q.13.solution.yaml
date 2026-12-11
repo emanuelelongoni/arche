@@ -1,0 +1,38 @@
+id: x.grp.classification.orders-4p-and-p-squared-q.13.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **Answer.** $p = 3, 5, 13, 17, 29, 37, 41$.
+
+  *$p = 2$.* A group of order $8$ is a $2$-group, and its centre is not $\lbrace e \rbrace$ ([[grp.pgroups.centre-nontrivial]]).
+
+  *$p = 3$.* $A_4$ has trivial centre: a $3$-cycle $c$ fixes one point $k$, and a double transposition $d$ moves $k$, so $d c d^{-1}$ fixes $d(k) \ne k$ and differs from $c$; and a double transposition is not central, since $(1\,2\,3)$ conjugates $(1\,2)(3\,4)$ to $(2\,3)(1\,4)$.
+
+  *$p \ge 5$.* By [[grp.classification.order-4p]] and the table of [[grp.classification.order-4p-distinct]], the only group of order $4p$ with trivial centre is $F_{4p}$, which exists exactly when $p \equiv 1 \pmod 4$. The primes below $50$ that are $1$ modulo $4$ are $5, 13, 17, 29, 37, 41$.
+
+  The answer is the primes $p \equiv 1 \pmod 4$ together with $p = 3$, whose exceptional group $A_4$ is again the one without centre.
+source:
+  path: lessons/groups/classification/08-orders-4p-and-p-squared-q.md
+  first: 831
+  last: 852
+solves: x.grp.classification.orders-4p-and-p-squared-q.13
+techniques:
+- atom: tech.eliminate-from-a-complete-list
+  citation: '[[tech.eliminate-from-a-complete-list]], [[tech.search-the-small-groups-first]].'
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.eliminate-from-a-complete-list]], [[tech.search-the-small-groups-first]].'
+references:
+- grp.classification.eg-table-up-to-15
+- grp.classification.false-4p-normal-sylow-p
+- grp.classification.order-4p
+- grp.classification.order-4p-distinct
+- grp.pgroups.centre-nontrivial
+- tech.eliminate-from-a-complete-list
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.eliminate-from-a-complete-list]], [[tech.search-the-small-groups-first]].'
+  related_uses:
+  - The same mixture of a general rule and the exception at $p = 3$ appears in [[grp.classification.false-4p-normal-sylow-p]];
+    trivial centres are compared across a table in [[grp.classification.eg-table-up-to-15]].

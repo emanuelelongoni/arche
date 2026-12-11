@@ -1,0 +1,49 @@
+id: grp.sylow.order-30.proof-index-two-subgroup
+kind: proof
+cluster: sylow
+status: draft
+body: |-
+  **Proof B of the theorem on order $30$: a subgroup of index $2$ from parity.**
+
+  *Idea.* In a group of order twice an odd number, left multiplication by an element of order $2$ is an odd permutation of the group's elements, so the sign gives a subgroup of index $2$. That subgroup has order $15$ and holds every subgroup of odd order. No elements are counted.
+
+  By Cauchy's theorem ([[grp.actions.cauchy]]) $G$ has an element $t$ of order $2$. For $g \in G$ let $\lambda_g$ be the permutation $x \mapsto gx$ of the $30$ elements of $G$; the map $g \mapsto \lambda_g$ is a homomorphism into the symmetric group on $G$ ([[grp.permutations.cayley]]). The permutation $\lambda_t$ fixes no element, since $tx = x$ forces $t = e$, and $\lambda_t \lambda_t = \lambda_{t^2}$ is the identity. So $\lambda_t$ is a product of $15$ disjoint transpositions $(x \; tx)$, and its sign is $(-1)^{15} = -1$ ([[grp.permutations.sign]]). So $g \mapsto \mathrm{sgn}(\lambda_g)$ is a homomorphism from $G$ onto $\lbrace 1, -1 \rbrace$, and its kernel $H$ is a normal subgroup of index $2$, of order $15$. As in Proof A, $H$ is cyclic by [[grp.sylow.order-pq]].
+
+  Let $S$ be any subgroup of $G$ of odd order. The image of $S$ in $G/H$, a group of order $2$, has order dividing both $|S|$ and $2$, so it is trivial, and $S \le H$. In particular every Sylow $3$-subgroup of $G$ is a subgroup of order $3$ of the cyclic group $H$, and there is only one such subgroup ([[grp.foundations.subgroups-of-cyclic]]). So $n_3 = 1$, and in the same way $n_5 = 1$, and $H = P_3 P_5$ since both lie in $H$ and generate a subgroup of order $15$. An element of odd order generates a subgroup of odd order, so it lies in $H$. $\blacksquare$
+source:
+  path: lessons/groups/sylow/08-counting-elements.md
+  first: 354
+  last: 367
+cited_uses:
+- atom: grp.actions.cauchy
+  citation: '[[grp.actions.cauchy]], [[grp.permutations.cayley]], [[grp.permutations.sign]], [[grp.sylow.order-pq]],
+    [[grp.foundations.subgroups-of-cyclic]], [[grp.sylow.normal-iff-unique]].'
+- atom: grp.foundations.subgroups-of-cyclic
+  citation: '[[grp.actions.cauchy]], [[grp.permutations.cayley]], [[grp.permutations.sign]], [[grp.sylow.order-pq]],
+    [[grp.foundations.subgroups-of-cyclic]], [[grp.sylow.normal-iff-unique]].'
+- atom: grp.permutations.cayley
+  citation: '[[grp.actions.cauchy]], [[grp.permutations.cayley]], [[grp.permutations.sign]], [[grp.sylow.order-pq]],
+    [[grp.foundations.subgroups-of-cyclic]], [[grp.sylow.normal-iff-unique]].'
+- atom: grp.permutations.sign
+  citation: '[[grp.actions.cauchy]], [[grp.permutations.cayley]], [[grp.permutations.sign]], [[grp.sylow.order-pq]],
+    [[grp.foundations.subgroups-of-cyclic]], [[grp.sylow.normal-iff-unique]].'
+- atom: grp.sylow.normal-iff-unique
+  citation: '[[grp.actions.cauchy]], [[grp.permutations.cayley]], [[grp.permutations.sign]], [[grp.sylow.order-pq]],
+    [[grp.foundations.subgroups-of-cyclic]], [[grp.sylow.normal-iff-unique]].'
+- atom: grp.sylow.order-pq
+  citation: '[[grp.actions.cauchy]], [[grp.permutations.cayley]], [[grp.permutations.sign]], [[grp.sylow.order-pq]],
+    [[grp.foundations.subgroups-of-cyclic]], [[grp.sylow.normal-iff-unique]].'
+legacy_target: grp.sylow.order-30
+references:
+- grp.actions.cauchy
+- grp.foundations.subgroups-of-cyclic
+- grp.permutations.cayley
+- grp.permutations.sign
+- grp.sylow.normal-iff-unique
+- grp.sylow.order-pq
+annotations:
+  uses_note:
+  - '[[grp.actions.cauchy]], [[grp.permutations.cayley]], [[grp.permutations.sign]], [[grp.sylow.order-pq]],
+    [[grp.foundations.subgroups-of-cyclic]], [[grp.sylow.normal-iff-unique]].'
+  packaging:
+  - Direct.

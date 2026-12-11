@@ -1,0 +1,37 @@
+id: x.grp.products.direct-product.10.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  (a) *Existence.* Put $\varphi(k) = (\alpha_1(k), \dots, \alpha_n(k))$. Then $\varphi(k k') = (\alpha_1(k)\alpha_1(k'), \dots, \alpha_n(k)\alpha_n(k')) = \varphi(k)\varphi(k')$, since each $\alpha_i$ is a homomorphism and tuples multiply entry by entry. And $p_i(\varphi(k)) = \alpha_i(k)$.
+
+  *Uniqueness.* If $\varphi' : K \to P$ satisfies $p_i \circ \varphi' = \alpha_i$ for every $i$, then the $i$-th entry of $\varphi'(k)$ is $\alpha_i(k)$ for every $i$, so $\varphi'(k) = \varphi(k)$.
+
+  (b) Let $q : (G \times H) \times K \to G \times H$ and $r : (G \times H) \times K \to K$ be the two projections, and $p_1, p_2$ the projections of $G \times H$. By (a) with $n = 3$, the homomorphisms $p_1 \circ q$, $p_2 \circ q$ and $r$ give a homomorphism
+
+  $$\theta : (G \times H) \times K \to G \times H \times K, \qquad \theta((g, h), k) = (g, h, k) .$$
+
+  In the other direction, write $\pi_1, \pi_2, \pi_3$ for the projections of $G \times H \times K$. By the two-factor property, $\pi_1$ and $\pi_2$ give a homomorphism $G \times H \times K \to G \times H$, $(g, h, k) \mapsto (g, h)$; together with $\pi_3$ this gives
+
+  $$\eta : G \times H \times K \to (G \times H) \times K, \qquad \eta(g, h, k) = ((g, h), k) .$$
+
+  Then $\eta(\theta((g, h), k)) = ((g, h), k)$ and $\theta(\eta(g, h, k)) = (g, h, k)$, so they are inverse isomorphisms. The same with $G \times (H \times K)$ gives part 2 of [[grp.products.product-commutative-associative]]. $\blacksquare$
+source:
+  path: lessons/groups/products/01-direct-product.md
+  first: 777
+  last: 803
+solves: x.grp.products.direct-product.10
+techniques:
+- atom: tech.map-into-a-product-by-components
+  citation: '[[tech.map-into-a-product-by-components]].'
+references:
+- grp.products.coproduct-of-abelian-groups
+- grp.products.product-commutative-associative
+- grp.products.product-universal-property-family
+- tech.map-into-a-product-by-components
+annotations:
+  technique_note:
+  - '[[tech.map-into-a-product-by-components]].'
+  related_uses:
+  - The version for a family of any size is [[grp.products.product-universal-property-family]]; the corresponding
+    statement for maps out of a direct sum of abelian groups is [[grp.products.coproduct-of-abelian-groups]].

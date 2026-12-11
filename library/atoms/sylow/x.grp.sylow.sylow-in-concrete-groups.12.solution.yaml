@@ -1,0 +1,27 @@
+id: x.grp.sylow.sylow-in-concrete-groups.12.solution
+kind: solution
+cluster: sylow
+status: draft
+body: By part 1 of [[grp.sylow.sylow-of-gl]], the unitriangular group $U$ is a Sylow $p$-subgroup of $GL_n(\mathbb{F}_q)$.
+  Every $p$-subgroup lies in a conjugate of any given Sylow $p$-subgroup ([[grp.sylow.containment]]),
+  so $Q \le gUg^{-1}$ for some $g$, that is, $g^{-1} Q g \le U$. Every matrix of $U$ fixes $e_1$, since
+  its first column is $e_1$. So for $x \in Q$, $g^{-1} x g \, e_1 = e_1$, that is, $x (g e_1) = g e_1$,
+  and $Q$ fixes the non-zero vector $g e_1$. $\blacksquare$
+source:
+  path: lessons/groups/sylow/05-sylow-in-concrete-groups.md
+  first: 688
+  last: 701
+solves: x.grp.sylow.sylow-in-concrete-groups.12
+techniques: []
+references:
+- grp.linear.p-subgroups-fix-a-vector
+- grp.sylow.containment
+- grp.sylow.sylow-of-gl
+- grp.sylow.sylow-of-gl.proof-flag-stabiliser
+annotations:
+  technique_note:
+  - None from the registry. The solution applies the containment theorem to the Sylow subgroup $U$ and
+    reads off a fixed vector.
+  related_uses:
+  - Step 1 of [[grp.sylow.sylow-of-gl.proof-flag-stabiliser]] proves the same thing the other way round,
+    from the fixed-point congruence and without any Sylow theorem; the statement is [[grp.linear.p-subgroups-fix-a-vector]].

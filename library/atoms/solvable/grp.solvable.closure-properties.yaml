@@ -1,0 +1,41 @@
+id: grp.solvable.closure-properties
+kind: statement
+cluster: solvable
+status: draft
+body: |-
+  **Theorem (subgroups, quotients and extensions).** Let $G$ be a group.
+
+  1. If $G$ is solvable and $H \le G$, then $H$ is solvable and $\operatorname{dl}(H) \le \operatorname{dl}(G)$.
+  2. If $G$ is solvable and $f : G \to K$ is a homomorphism to any group $K$, then the image $f(G)$ is solvable and $\operatorname{dl}(f(G)) \le \operatorname{dl}(G)$. In particular every quotient $G/N$ of a solvable group by a normal subgroup $N$ is solvable.
+  3. If $N \trianglelefteq G$ and both $N$ and $G/N$ are solvable, then $G$ is solvable and $\operatorname{dl}(G) \le \operatorname{dl}(N) + \operatorname{dl}(G/N)$.
+
+  So for $N \trianglelefteq G$: $G$ is solvable if and only if $N$ and $G/N$ are, and then $\max(\operatorname{dl}(N), \operatorname{dl}(G/N)) \le \operatorname{dl}(G) \le \operatorname{dl}(N) + \operatorname{dl}(G/N)$. No finiteness is assumed anywhere. Part 3 needs $N$ to be normal so that $G/N$ is a group; it is the only place where normality enters.
+source:
+  path: lessons/groups/solvable/04-closure-properties.md
+  first: 129
+  last: 137
+references: []
+relations:
+- relation: specialises
+  target: grp.series.series-with-factors-in-a-class
+  reason: A solvable group is one with a subnormal series with abelian factors; the class of abelian groups
+    is closed under subgroups and quotients, so the theorem gives closure of solvability under subgroups,
+    quotients and extensions.
+- relation: uses
+  target: grp.solvable.derived-series-functorial
+  reason: The first proof of the closure properties bounds the derived series of a subgroup by H^(i) <=
+    G^(i) and that of a quotient by f(G^(i)) = f(G)^(i), both proved here.
+- relation: uses
+  target: grp.solvable.derived-series
+  reason: Proof A shows that a subgroup's derived series lies term by term inside the group's, and that
+    a homomorphism carries the derived series onto the derived series of the image; the three parts and
+    the bounds on derived length follow.
+- relation: contrasts-with
+  target: grp.solvable.supersolvable-group
+  reason: Supersolvable groups are closed under subgroups and quotients but not under extensions; A_4
+    has the normal subgroup V_4 with quotient C_3, both supersolvable, and A_4 is not.
+- relation: contrasts-with
+  target: grp.nilpotent.nilpotent-group
+  reason: Nilpotent groups are closed under subgroups and quotients but not under extensions; S_3 has
+    the normal subgroup A_3 with quotient C_2, both abelian, and S_3 is not nilpotent because its centre
+    is trivial.

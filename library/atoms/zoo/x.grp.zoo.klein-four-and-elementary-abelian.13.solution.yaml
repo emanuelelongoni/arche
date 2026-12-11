@@ -1,0 +1,29 @@
+id: x.grp.zoo.klein-four-and-elementary-abelian.13.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** $\lbrace e, (1\,2), (3\,4), (1\,2)(3\,4) \rbrace$. There are $4$ in all: the normal subgroup $K$ of the three double transpositions and the identity, and three not normal, one for each way of splitting $1, 2, 3, 4$ into two pairs.
+
+  *The example.* The transpositions $(1\,2)$ and $(3\,4)$ are disjoint, so they commute, each has order $2$, and their product $(1\,2)(3\,4)$ has order $2$. So the set is a group of order $4$ in which every element squares to $e$, a copy of $V_4$ by [[grp.zoo.v4-characterisation]]. Conjugating by $(2\,3)$ relabels $2$ as $3$ and $3$ as $2$, sending $(1\,2)$ to $(1\,3)$, which is not in the set; so the subgroup is not normal.
+
+  *The count.* A copy of $V_4$ consists of $e$ and three commuting elements of order $2$. The elements of order $2$ in $S_4$ are the six transpositions and the three double transpositions. If the copy contains no transposition, it is $K$. If it contains a transposition $(i\,j)$, let $k, l$ be the other two points; its other two elements commute with $(i\,j)$ and have order $2$. A permutation commuting with $(i\,j)$ maps the set $\lbrace i, j \rbrace$ to itself, so it also maps $\lbrace k, l \rbrace$ to itself, and the elements of order $2$ of that kind are $(i\,j)$, $(k\,l)$ and $(i\,j)(k\,l)$. So the copy is $\lbrace e, (i\,j), (k\,l), (i\,j)(k\,l) \rbrace$, determined by the splitting of the four points into the pairs $\lbrace i, j \rbrace$ and $\lbrace k, l \rbrace$. There are three splittings. Together with $K$: four copies.
+source:
+  path: lessons/groups/zoo/02-klein-four-and-elementary-abelian.md
+  first: 772
+  last: 789
+solves: x.grp.zoo.klein-four-and-elementary-abelian.13
+techniques: []
+references:
+- grp.permutations.conjugacy-is-cycle-type
+- grp.sylow.sylow-of-sn
+- grp.zoo.s4
+- grp.zoo.v4-characterisation
+annotations:
+  technique_note:
+  - None from the registry. The count sorts the copies by whether they contain a transposition, and uses
+    that conjugation by a permutation relabels the points in cycles.
+  related_uses:
+  - 'Conjugation as relabelling is [[grp.permutations.conjugacy-is-cycle-type]]. Each of the three Sylow
+    $2$-subgroups of $S_4$, a copy of $D_4$, contains exactly two copies of $V_4$: $K$ and one of the
+    three non-normal copies ([[grp.zoo.s4]], [[grp.sylow.sylow-of-sn]]).'

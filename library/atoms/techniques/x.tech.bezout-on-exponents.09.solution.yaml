@@ -1,0 +1,41 @@
+id: x.tech.bezout-on-exponents.09.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* "Odd order" says that $2$ is coprime to $|A|$, a cue for the move: squaring is a bijection of $A$, and a product over all of $A$ can be reindexed by any bijection. It also says that no element other than $e$ is its own inverse, a cue for pairing each element with its inverse. Both work.
+
+  Let $P$ be the product of all the elements of $A$; since $A$ is abelian, the order of the factors does not matter.
+
+  *Proof by pairing.* If $x = x^{-1}$ then $x^2 = e$, so $|x|$ divides $2$ and divides the odd number $|A|$ ([[grp.cosets.lagrange]]), and $x = e$. So the elements other than $e$ fall into pairs $\lbrace x, x^{-1} \rbrace$ of two distinct elements, each with product $e$, and $P = e$.
+
+  *Proof by squaring.* Let $n = |A|$, odd, so $1 = 2 \cdot \frac{n+1}{2} - n$. For every $x$, $x = (x^2)^{(n+1)/2} (x^n)^{-1} = (x^2)^{(n+1)/2}$, so $x \mapsto x^2$ is injective, hence a bijection of the finite set $A$. Reindexing the product by this bijection and then using that $A$ is abelian,
+
+  $$P = \prod_{x \in A} x^2 = \Bigl( \prod_{x \in A} x \Bigr)^2 = P^2 ,$$
+
+  so $P = e$.
+source:
+  path: lessons/techniques/bezout-on-exponents.md
+  first: 413
+  last: 436
+solves: x.tech.bezout-on-exponents.09
+techniques:
+- atom: tech.bezout-on-exponents
+  citation: '[[tech.pair-off-with-an-involution]] in the first proof; [[tech.bezout-on-exponents]] in
+    the second.'
+- atom: tech.pair-off-with-an-involution
+  citation: '[[tech.pair-off-with-an-involution]] in the first proof; [[tech.bezout-on-exponents]] in
+    the second.'
+references:
+- grp.abelian.product-of-all-elements
+- grp.cosets.lagrange
+- grp.foundations.wilson-theorem
+- tech.bezout-on-exponents
+- tech.pair-off-with-an-involution
+annotations:
+  technique_note:
+  - '[[tech.pair-off-with-an-involution]] in the first proof; [[tech.bezout-on-exponents]] in the second.'
+  related_uses:
+  - '[[grp.abelian.product-of-all-elements]] treats every finite abelian group, where the answer is the
+    product of the elements of order $2$; [[grp.foundations.wilson-theorem]] is the case of the units
+    modulo a prime.'

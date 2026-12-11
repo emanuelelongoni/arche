@@ -1,0 +1,41 @@
+id: x.grp.foundations.cyclic-by-counting.09.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  Let $\langle a \rangle \ne \langle b \rangle$ be cyclic subgroups of order $d$. All $d$ elements of each satisfy $x^d = e$, as in part 1 of the proof of [[grp.foundations.at-most-phi-elements-of-order-d]]. So the number of solutions is at least the number of elements of $\langle a \rangle \cup \langle b \rangle$.
+
+  (a) Let $b'$ be a generator of $\langle b \rangle$. If $b'$ were in $\langle a \rangle$, then $\langle b \rangle = \langle b' \rangle \subseteq \langle a \rangle$, and two sets with $d$ elements each, one inside the other, are equal: $\langle b \rangle = \langle a \rangle$, which was excluded. So none of the $\varphi(d)$ generators of $\langle b \rangle$ ([[grp.foundations.generators-of-cyclic]]) lies in $\langle a \rangle$, and the union has at least $d + \varphi(d)$ elements.
+
+  (b) The intersection $D = \langle a \rangle \cap \langle b \rangle$ is a subgroup of $\langle a \rangle$ ([[grp.foundations.intersection-of-subgroups]]). By part 2 of [[grp.foundations.subgroups-of-cyclic]] its order $k$ divides $d$. If $k = d$ then $D = \langle a \rangle$, so $\langle a \rangle \subseteq \langle b \rangle$ and the two subgroups are equal, as in (a); so $k < d$. A proper divisor $k$ of $d$ satisfies $k \le d/p$: the integer $d/k$ is greater than $1$, so it has a prime factor, which is a prime dividing $d$ and hence at least $p$; so $d/k \ge p$. The union has $d + d - k \ge 2d - d/p$ elements.
+
+  *Comparison.* Among $1, \dots, d$ the $d/p$ multiples of $p$ are not coprime to $d$, so $\varphi(d) \le d - d/p$ and $d + \varphi(d) \le 2d - d/p$. $\blacksquare$
+
+  For $d$ prime both bounds are $2d - 1$. Part (a) strengthens the contrapositive of part 2 of the dichotomy, which gives more than $d$ solutions when there are two cyclic subgroups of order $d$.
+source:
+  path: lessons/groups/foundations/14-cyclic-by-counting.md
+  first: 671
+  last: 695
+solves: x.grp.foundations.cyclic-by-counting.09
+techniques:
+- atom: tech.count-elements-by-order
+  citation: '[[tech.count-elements-by-order]] in (a); (b) measures the overlap of two cyclic subgroups
+    by the order of their intersection and uses no technique from the registry.'
+references:
+- grp.foundations.at-most-phi-elements-of-order-d
+- grp.foundations.elements-of-order-d-multiple-of-phi.proof-partition-by-cyclic-subgroup
+- grp.foundations.generators-of-cyclic
+- grp.foundations.intersection-of-subgroups
+- grp.foundations.order-of-commuting-product
+- grp.foundations.subgroups-of-cyclic
+- grp.sylow.elements-of-order-p
+- tech.count-elements-by-order
+annotations:
+  technique_note:
+  - '[[tech.count-elements-by-order]] in (a); (b) measures the overlap of two cyclic subgroups by the
+    order of their intersection and uses no technique from the registry.'
+  related_uses:
+  - '[[grp.foundations.elements-of-order-d-multiple-of-phi.proof-partition-by-cyclic-subgroup]]; Proof
+    B of [[grp.foundations.order-of-commuting-product]], which also measures $\langle a \rangle \cap \langle
+    b \rangle$; [[grp.sylow.elements-of-order-p]], where subgroups of prime order, meeting only in $e$,
+    are counted in the same way.'

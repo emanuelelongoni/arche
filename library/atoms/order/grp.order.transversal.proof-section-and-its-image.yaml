@@ -1,0 +1,30 @@
+id: grp.order.transversal.proof-section-and-its-image
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof that the two formulations of a transversal agree.**
+
+  *Idea.* A transversal and a right inverse of the projection carry the same information: the element of $T$ in the class $C$ is $s(C)$.
+
+  *(i) gives (ii).* Let $T$ meet every class in exactly one element, and let $s(C)$ be the element of $T \cap C$. Then $s(C) \in C$, so $\pi(s(C)) = C$, and the image of $s$ is $T$ because every element of $T$ lies in some class $C$ and is then $s(C)$.
+
+  *(ii) gives (i).* Let $\pi \circ s = \mathrm{id}$ and $T = s(X/{\sim})$. For a class $C$, $s(C)$ lies in $C$ because $\pi(s(C)) = C$; so $T$ meets $C$. If $t \in T \cap C$ then $t = s(D)$ for some class $D$, and $D = \pi(s(D)) = \pi(t) = C$; so $t = s(C)$, and $T$ meets $C$ only once. The same computation shows that $s$ is determined by $T$, and that $\pi$ restricted to $T$ is a bijection onto $X/{\sim}$ with inverse $s$. $\blacksquare$
+source:
+  path: lessons/groups/order/03-well-defined-map.md
+  first: 325
+  last: 336
+cited_uses:
+- atom: grp.order.one-sided-inverses
+  citation: '[[grp.order.quotient-set]], [[grp.order.one-sided-inverses]].'
+- atom: grp.order.quotient-set
+  citation: '[[grp.order.quotient-set]], [[grp.order.one-sided-inverses]].'
+legacy_target: grp.order.transversal
+references:
+- grp.order.one-sided-inverses
+- grp.order.quotient-set
+annotations:
+  uses_note:
+  - '[[grp.order.quotient-set]], [[grp.order.one-sided-inverses]].'
+  packaging:
+  - 'Direct: two constructions, each checked.'

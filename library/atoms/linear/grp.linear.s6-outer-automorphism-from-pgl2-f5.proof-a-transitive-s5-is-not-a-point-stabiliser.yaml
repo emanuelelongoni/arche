@@ -1,0 +1,44 @@
+id: grp.linear.s6-outer-automorphism-from-pgl2-f5.proof-a-transitive-s5-is-not-a-point-stabiliser
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof A of the theorem on $S_6$: a transitive subgroup is not a point stabiliser.**
+
+  *Idea.* Let $S_6$ act on the six cosets of $H$ ([[tech.act-on-cosets]]). This turns $H$ into the stabiliser of a point. An inner automorphism cannot do that, because it carries transitive subgroups to transitive subgroups.
+
+  *Statement 1.* $H = PGL_2(\mathbb{F}_5)$ has order $120$, so index $720/120 = 6$; it is isomorphic to $S_5$ ([[grp.linear.psl2-f5-is-a5]]); and it is transitive on the six points ([[grp.linear.pgl2-sharply-three-transitive]]).
+
+  *Statement 2.* The action on cosets is a homomorphism $\theta : S_6 \to \mathrm{Sym}(X)$ whose kernel $K$ is a normal subgroup of $S_6$ contained in $H$ ([[grp.actions.coset-action]]). The normal subgroups of $S_6$ are the trivial one, $A_6$ and $S_6$ ([[grp.permutations.normal-subgroups-of-sn]]), and $|K| \le 120 < 360$. So $K$ is trivial, $\theta$ is injective, and as both groups have $720$ elements it is an isomorphism.
+
+  *Statement 3, first half.* An element $g$ fixes the coset $H$ exactly when $gH = H$, that is, when $g \in H$. So $\theta(H)$ is the stabiliser in $\mathrm{Sym}(X)$ of the point $H$ of $X$ (it is contained in that stabiliser, and both have $120$ elements). Number the cosets so that $H$ is number $1$; then $\alpha(H)$ is the stabiliser of $1$ in $S_6$. Suppose $\alpha$ were inner, $\alpha(g) = \sigma g \sigma^{-1}$. Then $\alpha(H) = \sigma H \sigma^{-1}$. But $\sigma H \sigma^{-1}$ is transitive on $\lbrace 1, \dots, 6 \rbrace$: given points $p, p'$, choose $h \in H$ with $h(\sigma^{-1}(p)) = \sigma^{-1}(p')$; then $\sigma h \sigma^{-1}$ sends $p$ to $p'$. A transitive group fixes no point. This contradicts $\alpha(H)$ being the stabiliser of $1$. $\blacksquare$
+source:
+  path: lessons/groups/linear/11-exceptional-isomorphisms.md
+  first: 579
+  last: 592
+cited_uses:
+- atom: grp.actions.coset-action
+  citation: '[[grp.linear.psl2-f5-is-a5]], [[grp.linear.pgl2-sharply-three-transitive]], [[grp.actions.coset-action]],
+    [[grp.permutations.normal-subgroups-of-sn]].'
+- atom: grp.linear.pgl2-sharply-three-transitive
+  citation: '[[grp.linear.psl2-f5-is-a5]], [[grp.linear.pgl2-sharply-three-transitive]], [[grp.actions.coset-action]],
+    [[grp.permutations.normal-subgroups-of-sn]].'
+- atom: grp.linear.psl2-f5-is-a5
+  citation: '[[grp.linear.psl2-f5-is-a5]], [[grp.linear.pgl2-sharply-three-transitive]], [[grp.actions.coset-action]],
+    [[grp.permutations.normal-subgroups-of-sn]].'
+- atom: grp.permutations.normal-subgroups-of-sn
+  citation: '[[grp.linear.psl2-f5-is-a5]], [[grp.linear.pgl2-sharply-three-transitive]], [[grp.actions.coset-action]],
+    [[grp.permutations.normal-subgroups-of-sn]].'
+legacy_target: grp.linear.s6-outer-automorphism-from-pgl2-f5
+references:
+- grp.actions.coset-action
+- grp.linear.pgl2-sharply-three-transitive
+- grp.linear.psl2-f5-is-a5
+- grp.permutations.normal-subgroups-of-sn
+- tech.act-on-cosets
+annotations:
+  uses_note:
+  - '[[grp.linear.psl2-f5-is-a5]], [[grp.linear.pgl2-sharply-three-transitive]], [[grp.actions.coset-action]],
+    [[grp.permutations.normal-subgroups-of-sn]].'
+  packaging:
+  - Statements 1 and 2 direct; the last step by contradiction.

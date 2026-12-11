@@ -1,0 +1,42 @@
+id: x.grp.linear.iwasawa.09.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  (a) Let $G$ act by left multiplication on the set $G/H$ of left cosets of $H$, which has $n$ points. The action is transitive, the stabiliser of the coset $H$ is $H$, and the kernel is the intersection of the conjugates of $H$, a normal subgroup of $G$ contained in $H$ ([[grp.actions.coset-action]], [[grp.cosets.core]]). Since $H \ne G$ and $G$ is simple, the kernel is trivial: the action is faithful. A maximal subgroup is by definition not $G$, so $n \ge 2$; the action is transitive on at least two points and its point stabiliser $H$ is maximal, so it is primitive by statement 4 of [[grp.linear.primitive-iff-maximal-stabiliser]].
+
+  (b) A faithful action on $n$ points is an injective homomorphism from $G$ to the group of permutations of those points, which has order $n!$. So $G$ is finite and $|G|$ divides $n!$ by Lagrange's theorem.
+
+  (c) $A_5$ is simple ([[grp.linear.a5-by-iwasawa]]) of order $60$, and $60$ does not divide $2! = 2$, $3! = 6$ or $4! = 24$.
+
+  Maximality of $H$ was used only for primitivity. For any subgroup $H \ne G$ of finite index $n$ in a simple group, (a) without the word "primitively", and (b), still hold.
+source:
+  path: lessons/groups/linear/09-iwasawa.md
+  first: 751
+  last: 775
+solves: x.grp.linear.iwasawa.09
+techniques:
+- atom: tech.act-on-cosets
+  citation: '[[tech.act-on-cosets]]; [[tech.list-the-possible-kernels]] (the kernel is a normal subgroup
+    of a simple group).'
+- atom: tech.list-the-possible-kernels
+  citation: '[[tech.act-on-cosets]]; [[tech.list-the-possible-kernels]] (the kernel is a normal subgroup
+    of a simple group).'
+references:
+- grp.actions.coset-action
+- grp.actions.n-factorial
+- grp.cosets.core
+- grp.linear.a5-by-iwasawa
+- grp.linear.primitive-iff-maximal-stabiliser
+- grp.linear.psl2-f9-is-a6
+- grp.permutations.an-has-no-subgroup-of-index-two
+- tech.act-on-cosets
+- tech.list-the-possible-kernels
+annotations:
+  technique_note:
+  - '[[tech.act-on-cosets]]; [[tech.list-the-possible-kernels]] (the kernel is a normal subgroup of a
+    simple group).'
+  related_uses:
+  - '[[grp.actions.n-factorial]] is statement (b) for arbitrary groups, with the core in place of the
+    trivial group; [[grp.permutations.an-has-no-subgroup-of-index-two]]; the embedding of $PSL_2(\mathbb{F}_9)$
+    in $A_6$ in [[grp.linear.psl2-f9-is-a6]] starts from a subgroup of index $6$ in the same way.'

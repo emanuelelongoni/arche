@@ -1,0 +1,43 @@
+id: x.grp.series.composition-factors-in-practice.14.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  Let $G$ have a composition series $G > N > 1$ with $N \cong A_5$ and $G/N \cong A_5$; so $|G| = 3600$. Let $C = C_G(N)$, the centraliser of $N$. It is normal in $G$: for $g \in G$, $g C g^{-1}$ centralises $g N g^{-1} = N$.
+
+  *$C$ meets $N$ only in the identity.* $C \cap N$ is the centre of $N$. The centre of a non-abelian simple group is a normal subgroup other than the whole group, so it is trivial.
+
+  *$C$ is all of a complement.* $CN/N$ is normal in the simple group $G/N$, so $CN = N$ or $CN = G$. Suppose $CN = N$, that is $C \le N$, so $C = C \cap N = 1$. Then conjugation $G \to \mathrm{Aut}(N)$ is injective ([[grp.homs.n-over-c]]) and $3600 \le |\mathrm{Aut}(A_5)|$. But $|\mathrm{Aut}(A_5)| \le 480$. The elements $u = (1\,2\,3\,4\,5)$ and $v = (1\,2\,3)$ generate $A_5$: the subgroup they generate contains elements of orders $5$ and $3$, so its order is divisible by $15$ and is $15$, $30$ or $60$; not $30$, since a subgroup of index $2$ is normal and $A_5$ is simple; not $15$, since a group of order $15$ is cyclic ([[grp.sylow.order-pq]]) and $A_5$ has no element of order $15$ (the orders of its elements are $1, 2, 3, 5$, by cycle type). An automorphism is fixed by the images of $u$ and $v$, which have orders $5$ and $3$; $A_5$ has $24$ elements of order $5$ and $20$ of order $3$, so there are at most $24 \cdot 20 = 480$ automorphisms. ([[grp.permutations.aut-of-an]] gives the exact order, $120$.) This contradiction shows $CN = G$.
+
+  *Conclusion.* $C \cong C/(C \cap N) \cong CN/N = G/N \cong A_5$. $C$ and $N$ are normal, they meet only in the identity, and $CN = G$, so $G$ is the internal direct product $C \times N \cong A_5 \times A_5$ ([[grp.products.internal-direct-product]]). $\blacksquare$
+
+  The argument uses of $A_5$ only that it is simple and non-abelian and that $|\mathrm{Aut}(A_5)| < |A_5|^2$. For the factors $C_p, C_p$ the centre is not trivial and there are two groups (Exercise 8).
+source:
+  path: lessons/groups/series/06-composition-factors-in-practice.md
+  first: 810
+  last: 831
+solves: x.grp.series.composition-factors-in-practice.14
+techniques:
+- atom: tech.act-on-normal-subgroup-by-automorphisms
+  citation: '[[tech.act-on-normal-subgroup-by-automorphisms]]; [[tech.pin-down-a-map-by-generator-images]]
+    to bound $|\mathrm{Aut}(A_5)|$.'
+- atom: tech.pin-down-a-map-by-generator-images
+  citation: '[[tech.act-on-normal-subgroup-by-automorphisms]]; [[tech.pin-down-a-map-by-generator-images]]
+    to bound $|\mathrm{Aut}(A_5)|$.'
+references:
+- grp.homs.n-over-c
+- grp.permutations.aut-of-an
+- grp.products.internal-direct-product
+- grp.series.groups-with-given-small-factors
+- grp.series.normal-subgroups-of-products-of-simple-groups
+- grp.sylow.order-pq
+- tech.act-on-normal-subgroup-by-automorphisms
+- tech.pin-down-a-map-by-generator-images
+annotations:
+  technique_note:
+  - '[[tech.act-on-normal-subgroup-by-automorphisms]]; [[tech.pin-down-a-map-by-generator-images]] to
+    bound $|\mathrm{Aut}(A_5)|$.'
+  related_uses:
+  - Proof B of [[grp.series.groups-with-given-small-factors]] and Exercise 8 bound the action on the bottom
+    term in the same way; [[grp.series.normal-subgroups-of-products-of-simple-groups]] describes all normal
+    subgroups of $A_5 \times A_5$, which has two composition series.

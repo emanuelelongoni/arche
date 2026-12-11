@@ -1,0 +1,15 @@
+id: grp.products.false-isometry-with-nontrivial-linear-part-has-fixed-point.witness
+kind: witness
+cluster: products
+status: draft
+body: |-
+  The glide reflection $g(x, y) = (x + 1, -y)$ of the plane. Its linear part is the reflection $\operatorname{diag}(1, -1)$, which is not the identity. A fixed point would have $x + 1 = x$, which is impossible.
+
+  *The step that fails.* A fixed point of $x \mapsto Ax + b$ is a solution of $(I - A)x = b$. On the line, and in a field, "$A \ne 1$" makes $1 - A$ invertible. For matrices, $A \ne I$ does not make $I - A$ invertible: here $I - A = \operatorname{diag}(0, 2)$, whose image is the second coordinate axis, and $b = (1, 0)$ is not in it. The true statement is: if $1$ is not an eigenvalue of $A$, then $x \mapsto Ax + b$ has exactly one fixed point. The glide reflection is worked out in [[grp.linear.eg-glide-reflection]].
+source:
+  path: lessons/groups/products/10-semidirect-families.md
+  first: 665
+  last: 673
+refutes: grp.products.false-isometry-with-nontrivial-linear-part-has-fixed-point
+references:
+- grp.linear.eg-glide-reflection

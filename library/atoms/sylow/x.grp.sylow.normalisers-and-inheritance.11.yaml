@@ -1,0 +1,21 @@
+id: x.grp.sylow.normalisers-and-inheritance.11
+kind: problem
+cluster: sylow
+status: draft
+body: |-
+  The following argument claims to show that for every subgroup $H$ of $G$ and every $P \in \operatorname{Syl}_p(G)$, the intersection $P \cap H$ is a Sylow $p$-subgroup of $H$. Here $|G| = p^n m$ with $p \nmid m$. Exactly one step is wrong. Which, and why?
+
+  > (1) $P \cap H$ is a subgroup of the $p$-group $P$, so it is a $p$-subgroup, and it lies in $H$.
+  > (2) The set $PH = \lbrace xy : x \in P, y \in H \rbrace$ has exactly $|P| \, |H| / |P \cap H|$ elements.
+  > (3) Hence $[H : P \cap H] = |H| / |P \cap H| = |PH| / |P|$.
+  > (4) By Lagrange's theorem, $|P|$ divides $|PH|$ and $|PH|$ divides $|G|$, so $|PH|/|P|$ divides $|G|/|P| = m$.
+  > (5) So $[H : P \cap H]$ is prime to $p$, and $P \cap H$ has the full power of $p$ in $|H|$; it is a Sylow $p$-subgroup of $H$.
+source:
+  path: lessons/groups/sylow/04-normalisers-and-inheritance.md
+  first: 779
+  last: 800
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

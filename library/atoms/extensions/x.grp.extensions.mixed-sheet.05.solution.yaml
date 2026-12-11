@@ -1,0 +1,44 @@
+id: x.grp.extensions.mixed-sheet.05.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** Step (2).
+
+  Step (2) is the second part of Schur's lemma ([[grp.extensions.schur-lemma]]), which says that an endomorphism of an *irreducible* finite-dimensional representation over an algebraically closed field is a scalar. Nothing says that $V$ is irreducible, and without that the conclusion fails.
+
+  *Witness.* Let $G = V_4$, realised as the four diagonal matrices with entries $\pm 1$ in $GL_2(\mathbb{C})$, acting on $V = \mathbb{C}^2$. This representation is faithful, $G$ is abelian, so $Z(G) = G$, and the element $\operatorname{diag}(1, -1)$ is not a scalar matrix. The centre $V_4$ is not cyclic: it has no element of order $4$.
+
+  *The other steps.* (1) is a correct computation, and "commutes with every $\rho(g)$" is the definition of a homomorphism of representations from $V$ to itself. (3), (4) and (5) are correct deductions from (2): for (5), a finite subgroup of the multiplicative group of a field is cyclic ([[grp.abelian.finite-subgroup-of-field-cyclic]]).
+
+  *What is true.* The claim itself is false for every finite group with a non-cyclic centre, since every finite group has a faithful representation, the regular one ([[grp.extensions.linear-representation]], item 8). With "faithful irreducible" in place of "faithful" the argument is correct, and it is the solution of [[x.grp.extensions.representations-and-maschke.11]].
+source:
+  path: lessons/groups/extensions/12-mixed-sheet.md
+  first: 309
+  last: 337
+solves: x.grp.extensions.mixed-sheet.05
+techniques:
+- atom: tech.commute-with-an-irreducible-action
+  citation: '[[tech.commute-with-an-irreducible-action]] is the move that step (2) makes without its hypothesis;
+    [[tech.search-the-small-groups-first]] finds the witness.'
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.commute-with-an-irreducible-action]] is the move that step (2) makes without its hypothesis;
+    [[tech.search-the-small-groups-first]] finds the witness.'
+references:
+- grp.abelian.finite-subgroup-of-field-cyclic
+- grp.extensions.false-schur-scalar-in-infinite-dimension
+- grp.extensions.false-schur-scalar-over-any-field
+- grp.extensions.linear-representation
+- grp.extensions.schur-lemma
+- tech.commute-with-an-irreducible-action
+- tech.search-the-small-groups-first
+- x.grp.extensions.representations-and-maschke.11
+- x.grp.extensions.representations-and-maschke.16
+annotations:
+  technique_note:
+  - '[[tech.commute-with-an-irreducible-action]] is the move that step (2) makes without its hypothesis;
+    [[tech.search-the-small-groups-first]] finds the witness.'
+  related_uses:
+  - '[[grp.extensions.false-schur-scalar-over-any-field]] and [[grp.extensions.false-schur-scalar-in-infinite-dimension]]
+    drop the other two hypotheses of the same statement; [[x.grp.extensions.representations-and-maschke.16]]
+    asks whether a cyclic centre is enough for a faithful irreducible representation.'

@@ -1,0 +1,33 @@
+id: x.grp.sylow.order-pq.17.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  $R$ contains $1$, and if $u \in R$ then every power of $u$ lies in $R$, since $(u^k)^p = (u^p)^k = 1$ for every integer $k$.
+
+  *$|R| \le p$.* The elements of $R$ are roots of the polynomial $X^p - 1$, of degree $p$, in the field $\mathbb{Z}/q$. So there are at most $p$ of them.
+
+  *$|R|$ is $1$ or $p$.* Suppose $R \ne \lbrace 1 \rbrace$ and let $u \in R$, $u \ne 1$. The order of $u$ divides $p$ and is not $1$, so it is $p$. Then $\langle u \rangle$ is a subset of $R$ with $p$ elements, and $|R| \le p$, so $R = \langle u \rangle$. This shows that $|R| = p$ and that $u$, an arbitrary element of $R$ other than $1$, generates $R$.
+
+  *$R \ne \lbrace 1 \rbrace$ exactly when $p$ divides $q - 1$.* An element of $R$ other than $1$ is the same thing as an element of order $p$ of $(\mathbb{Z}/q)^\times$. If there is one, $p$ divides $q - 1$ by Lagrange's theorem. If $p$ divides $q - 1$, there is one by Cauchy's theorem ([[grp.actions.cauchy]]) applied to the group $(\mathbb{Z}/q)^\times$ of order $q - 1$.
+source:
+  path: lessons/groups/sylow/06-order-pq.md
+  first: 989
+  last: 1008
+solves: x.grp.sylow.order-pq.17
+techniques: []
+references:
+- grp.abelian.finite-subgroup-of-field-cyclic
+- grp.actions.cauchy
+- grp.foundations.cyclic-by-counting
+- grp.sylow.false-same-group-for-composite-modulus
+annotations:
+  technique_note:
+  - None from the registry. The solution bounds the number of roots of the polynomial $X^p - 1$ by its
+    degree, a move the registry does not record, and gets a root other than $1$ from Cauchy's theorem,
+    applied directly.
+  related_uses:
+  - The same bound on the number of roots, applied to every divisor of $q - 1$ at once, proves that the
+    whole group $(\mathbb{Z}/q)^\times$ is cyclic ([[grp.abelian.finite-subgroup-of-field-cyclic]], through
+    [[grp.foundations.cyclic-by-counting]]); the proof of the lemma in this lesson took that as known.
+    The bound fails modulo a composite number, which is what goes wrong in [[grp.sylow.false-same-group-for-composite-modulus]].

@@ -1,0 +1,207 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.abelian.exponent",
+    "title": "The exponent of a group and elements of largest order",
+    "cluster": "grp.abelian",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.foundations.order-of-element",
+        "reason": "Every statement here turns on the fact that g^n = e exactly when the order of g divides n; the proof of the proposition on the exponent and largest order rests on it, and so do both proofs of the exponent theorem."
+      },
+      {
+        "id": "grp.foundations.order-of-power",
+        "reason": "Proof A of the exponent theorem and the proof of the lemma on an element of lcm order compute the orders of powers a^k of an element a as |a| / gcd(|a|, k)."
+      },
+      {
+        "id": "grp.foundations.commuting-coprime-orders",
+        "reason": "Proof A of the exponent theorem and the proof of the lemma on an element of lcm order multiply two commuting elements of coprime orders and need the order of the product to be the product of the orders. This is the only place commutativity enters."
+      },
+      {
+        "id": "grp.foundations.cyclic-by-counting",
+        "reason": "Proof B of the theorem on finite subgroups of the multiplicative group of a field is this criterion applied to the roots of X^d - 1."
+      },
+      {
+        "id": "grp.cosets.lagrange",
+        "reason": "Statement 3 of the proposition on the exponent (the exponent of a finite group divides its order) and the solutions of Exercises 5 and 9 use that the order of an element divides the order of the group."
+      },
+      {
+        "id": "grp.cosets.quotient-group",
+        "reason": "Exercise 11 compares the exponents of an abelian group, a subgroup and the quotient group."
+      },
+      {
+        "id": "grp.foundations.exponent-two-abelian",
+        "reason": "The solution of Exercise 5 uses that a group of order 4 with no element of order 4 has every square equal to e, hence is abelian."
+      },
+      {
+        "id": "grp.foundations.subgroups-of-cyclic",
+        "reason": "The solution of Exercise 13 counts the solutions of x^n = e in a cyclic group, which is the order of its unique subgroup of a given order."
+      },
+      {
+        "id": "grp.products.direct-product",
+        "reason": "The pair and Exercise 1 compute orders in C_m x C_n componentwise."
+      },
+      {
+        "id": "grp.products.crt",
+        "reason": "The solution of Exercise 15 chooses an integer with prescribed residues modulo several distinct primes, which is the Chinese remainder theorem in the form Z/(pq...) = Z/p x Z/q x ...."
+      },
+      {
+        "id": "grp.zoo.s3",
+        "reason": "S_3 is the opening case and the smallest witness to the false statement that every group of finite exponent has an element whose order is the exponent (outside this cluster's dependencies; cited as a witness only)."
+      },
+      {
+        "id": "grp.zoo.q8",
+        "reason": "Q_8 is the witness to two false statements, on finite subgroups of a division ring and on the product of all elements of a non-abelian group (cited as a witness only)."
+      },
+      {
+        "id": "grp.zoo.q-and-q-mod-z",
+        "reason": "Q/Z is the example of an abelian group whose elements all have finite order but which has no largest element order (cited as an example only)."
+      },
+      {
+        "id": "grp.zoo.units-mod-n",
+        "reason": "Exercises 2, 10, 12, 13 and 14 and the examples work in the unit groups (Z/n)* (cited for examples only)."
+      },
+      {
+        "id": "grp.zoo.infinite-dihedral",
+        "reason": "The solution of Exercise 6 is a pair of reflections generating the infinite dihedral group (cited as a witness only)."
+      },
+      {
+        "id": "grp.zoo.d4",
+        "reason": "Exercise 1 computes the exponent and the largest element order of D_4 (cited as an example only)."
+      },
+      {
+        "id": "grp.zoo.a4",
+        "reason": "Exercise 1 computes the exponent and the largest element order of A_4 (cited as an example only)."
+      },
+      {
+        "id": "grp.zoo.s4",
+        "reason": "Exercise 1 computes the exponent and the largest element order of S_4 (cited as an example only)."
+      }
+    ],
+    "techniques": [
+      "tech.choose-an-extremal-object",
+      "tech.argue-one-prime-at-a-time",
+      "tech.compute-order-as-lcm",
+      "tech.count-elements-by-order",
+      "tech.pair-off-with-an-involution",
+      "tech.drop-a-hypothesis",
+      "tech.search-the-small-groups-first",
+      "tech.test-against-infinite-groups",
+      "tech.tabulate-and-guess"
+    ],
+    "connections": [
+      {
+        "from": "grp.abelian.exponent",
+        "rel": "uses",
+        "to": "grp.foundations.commuting-coprime-orders",
+        "reason": "Proof A builds an element of larger order as a product of two commuting elements of coprime orders, and S_3 shows that the conclusion fails when the two elements do not commute."
+      },
+      {
+        "from": "grp.abelian.finite-subgroup-of-field-cyclic",
+        "rel": "uses",
+        "to": "grp.abelian.exponent",
+        "reason": "Proof A takes an element whose order is the exponent E and shows that the group has at most E elements because all of them are roots of X^E - 1."
+      },
+      {
+        "from": "grp.abelian.finite-subgroup-of-field-cyclic",
+        "rel": "uses",
+        "to": "grp.foundations.cyclic-by-counting",
+        "reason": "Proof B observes that x^d = 1 has at most d solutions in a field and applies the counting criterion for cyclic groups."
+      },
+      {
+        "from": "grp.abelian.exponent",
+        "rel": "generalises",
+        "to": "grp.abelian.element-of-lcm-order",
+        "reason": "Applied to the subgroup generated by two commuting elements a and b of finite order, which is abelian of exponent lcm(|a|, |b|), the exponent theorem gives an element of order lcm(|a|, |b|), the existence half of the lemma (the lemma also names the element); Proof B runs the other way, deriving the theorem from the lemma by induction."
+      },
+      {
+        "from": "grp.abelian.invariant-factors",
+        "rel": "uses",
+        "to": "grp.abelian.exponent",
+        "reason": "The direct proof of the invariant-factor form planned for the lesson on invariant factors starts from an element whose order is the exponent and splits off the cyclic subgroup it generates; conversely that form gives a third proof of the exponent theorem for finite G (the exponent is the largest invariant factor)."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/exponent.py"
+      ],
+      "attack": {
+        "date": "2026-12-04",
+        "objections": 16,
+        "open": 0,
+        "note": "Two rounds, both by an attacker on the session's own model. Round 1: 2 unclear, 4 nits, all fixed. Round 2: 4 unclear, 3 gaps, 3 nits, all fixed; re-examined the comparison paragraphs of both pairs of proofs, the third proof (now for finite G), Exercise 11's solution and Where else, Exercise 6's matrices and the letter for the exponent in Proof A on fields."
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 71,
+      "last": 77,
+      "text": "# The exponent of a group and elements of largest order\n\nThroughout, groups are written multiplicatively with identity $e$, and $|g|$ is the order of an element $g$. Two numbers measure how large the element orders of a group get: the least common multiple of all of them, and the largest of them. This lesson asks when they agree, and answers: always in an abelian group of finite exponent, often not otherwise.\n\n## Two cases first"
+    },
+    {
+      "first": 102,
+      "last": 103,
+      "text": "## Statements"
+    },
+    {
+      "first": 142,
+      "last": 143,
+      "text": "## Proofs"
+    },
+    {
+      "first": 236,
+      "last": 237,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 306,
+      "last": 307,
+      "text": "## Exercises"
+    },
+    {
+      "first": 652,
+      "last": 711,
+      "text": "## Techniques in this lesson\n\n**[[tech.choose-an-extremal-object]]: choose an element of largest order.** Used in Proof A of the exponent theorem ([[grp.abelian.exponent.proof-larger-element]]) and in Exercise 8, which puts that proof in order. The extremal element is shown to have the property wanted, since otherwise an element of larger order could be built. Where else: the splitting of a cyclic factor of largest order in finite abelian $p$-groups (the lesson on $p$-groups, and [[tech.split-off-an-element-of-maximal-order]]); the choice of a homomorphism with least image in the coordinate-free proof of the Smith normal form ([[grp.abelian.smith-normal-form]]).\n\n**[[tech.argue-one-prime-at-a-time]]: handle each prime separately and reassemble.** Used in the proof of the lemma [[grp.abelian.element-of-lcm-order]], where each prime is given to whichever of the two elements carries it to the higher power, inside the cyclic groups $\\langle a \\rangle$ and $\\langle b \\rangle$, and the pieces are multiplied back together. The registry records the move for the primary parts of a whole group; here it is made inside two cyclic subgroups. Exercise 15 tests an order one prime at a time without splitting the group, and is not tagged. Where else: [[grp.abelian.primary-decomposition]], where the move is made for the whole group; [[grp.abelian.finite-structure]].\n\n**[[tech.compute-order-as-lcm]]: the order of a product of commuting elements whose cyclic subgroups meet only in the identity.** Used in the pair (the product of $(g, e)$ and $(e, h^2)$ in $C_4 \\times C_6$), in Exercise 1(a) and in Exercise 7, where the faulty step becomes valid under the hypothesis of this move. Where else: [[grp.foundations.commuting-coprime-orders]], the case of coprime orders; [[grp.products.crt]].\n\n**[[tech.count-elements-by-order]]: sort the elements by order, or count the solutions of $x^d = e$.** Used in the table of the pair, in Exercise 12 (the generators are the $\\varphi(12)$ elements of order $12$) and in Exercise 13 (the solutions of $x^n = 1$ in a cyclic group). Where else: [[grp.foundations.cyclic-by-counting]], on which Proof B of the theorem on fields rests; the isomorphism test [[grp.abelian.finite-structure]].\n\n**[[tech.pair-off-with-an-involution]]: pair each element with its image under an involution.** Used in [[grp.abelian.product-of-all-elements.proof-pair-with-inverse]] (with $g \\mapsto g^{-1}$), in Exercise 10 (the same pairing in $(\\mathbb{Z}/p)^\\times$) and in Exercise 14 (with $k \\mapsto N - k$ on exponents). Where else: the sharp form of the product theorem in the mixed sheet of this cluster; the proof that a group of even order has an element of order $2$ ([[grp.actions.cauchy]] in its simplest case).\n\n**[[tech.drop-a-hypothesis]]: remove one hypothesis and look for a witness.** Used in the false statements: commutativity dropped from the exponent theorem ($S_3$) and from the product theorem ($Q_8$); the field replaced by a commutative ring ($\\mathbb{Z}/8$) and by a division ring ($Q_8$ in the quaternions); finiteness dropped from the theorem on fields ($\\mathbb{Q}^\\times$); finite exponent dropped from the exponent theorem ($\\mathbb{Q}/\\mathbb{Z}$, in the example). Where else: [[grp.abelian.converse-of-lagrange]], whose abelian hypothesis fails for $A_4$; [[grp.abelian.primary-decomposition]].\n\n**[[tech.search-the-small-groups-first]]: test the standard small groups in turn.** Used in Exercise 5, where every group of order at most $5$ is abelian and $S_3$ is the first witness. Where else: [[grp.zoo.counterexamples]]; the witnesses of [[grp.abelian.converse-of-lagrange]].\n\n**[[tech.test-against-infinite-groups]]: check a statement in $\\mathbb{Z}$, $\\mathbb{Q}$, $\\mathbb{Q}/\\mathbb{Z}$ or the infinite dihedral group.** Used in the example of $\\mathbb{Q}/\\mathbb{Z}$ and $C_3 \\times C_2^{\\mathbb{N}}$, in the false statement on $\\mathbb{Q}^\\times$, and in Exercise 6 (the infinite dihedral group). Where else: [[grp.abelian.torsion-subgroup]]; [[grp.abelian.divisible-group]].\n\n**[[tech.tabulate-and-guess]]: tabulate small cases and conjecture.** Used in Exercise 13. Where else: counting abelian groups of a given order in the lesson on invariant factors ([[grp.abelian.invariant-factors]]).\n\nExercises 2, 3, 4, 9, 11 and 15 use none of these techniques; each says so in its solution, with what it does instead.\n\n## Connections\n\n- **What the results use.** The proposition on the exponent uses only that $g^n = e$ exactly when $|g|$ divides $n$ ([[grp.foundations.order-of-element]]), and Lagrange's theorem for its statement on finite groups ([[grp.cosets.lagrange]]). Both proofs of the exponent theorem rest on the order of a product of commuting elements of coprime orders ([[grp.foundations.commuting-coprime-orders]]) and on the order of a power ([[grp.foundations.order-of-power]]); commutativity enters there and nowhere else. The theorem on fields uses the exponent theorem (Proof A) or the counting criterion for cyclic groups ([[grp.foundations.cyclic-by-counting]], Proof B), and in both cases the bound on the number of roots of a polynomial over a field, which is quoted from algebra.\n- **What uses them.** The second proof of the existence of invariant factors in the lesson on invariant factors ([[grp.abelian.invariant-factors]]) starts from an element whose order is the exponent and splits off the cyclic subgroup it generates. Exercise 10 (Wilson's theorem) applies the product theorem to $(\\mathbb{Z}/p)^\\times$, and Exercises 12 to 14 use that $(\\mathbb{Z}/p)^\\times$ is cyclic. The mixed sheet of this cluster proves the sharp form of the product theorem.\n- **What they generalise and specialise.** The exponent theorem, applied to the subgroup generated by two commuting elements of orders $m$ and $n$, gives an element of order $\\operatorname{lcm}(m, n)$, the existence half of the lemma on an element of lcm order; the lemma also names the element, and Proof B goes the other way. For finite $G$ the exponent theorem is also a corollary of the structure theorem in invariant-factor form, which is where its third proof lives. Exercise 9 specialises it to a criterion for being cyclic, of which Proof A of the theorem on fields is an instance.\n- **What they are easily confused with.** The order of $ab$ is not $\\operatorname{lcm}(|a|, |b|)$ even when $a$ and $b$ commute; the exponent theorem says only that some element has that order. The largest element order is not the exponent in non-abelian groups ($S_3$, $A_4$, $S_4$), although it can be ($D_4$, $Q_8$). Finite subgroups of the units of a commutative ring, of a division ring, and infinite subgroups of $F^\\times$ need not be cyclic. Each of these is a false statement above with a witness.\n- **No connection looked for outside group theory** beyond the number theory of the exercises (Wilson's theorem, primitive roots, the count of solutions of $x^n \\equiv 1 \\pmod p$).\n\n## Check record\n\n**Attack, round 1 (4 December 2026).** A second agent, given only the text, re-derived every proof and solution and recomputed the concrete claims by its own scripts. It ran on the session's own model, because a stronger model was unavailable. It found no step of any proof wrong and no circularity, and raised six objections, all fixed:\n\n1. grp.abelian.exponent.proof-assemble-from-lcm (the comparison paragraph); unclear. \"Proof B shows more\" was wrong: the exponent theorem applied to $\\langle a, b \\rangle$ already gives an element of order $\\operatorname{lcm}(|a|, |b|)$, as the Connections section says, and \"generate an element\" was the wrong verb. Answer: fixed: the paragraph now says that Proof B names the element $a^{m/m'} b^{n/n'}$ where Proof A only shows that one exists.\n2. x.grp.abelian.exponent.11 (Where else); unclear. The lemma on an element of lcm order contains no squeeze between a least common multiple and a product; the order of $ab$ has no lower bound. Answer: fixed: the sentence now states the squeeze that holds, $\\operatorname{lcm}(m, n) \\mid |\\langle a, b \\rangle| \\mid mn$, with its reason, and points to Exercise 4(b), (d) for $ab$; the script asserts it in five small abelian groups.\n3. x.grp.abelian.exponent.01; nit. Part (a) justified $|(g, h)| = 30$ by the trivial-intersection argument that is only proved later (Exercise 7). Answer: fixed: it now cites the componentwise computation of the pair.\n4. Opening paragraph (not a unit); nit. \"Always in an abelian group\" omitted finite exponent. Answer: fixed: \"always in an abelian group of finite exponent\".\n5. grp.abelian.pair-c4-x-c6-and-s3; nit. \"a power $n$\" should be \"a positive integer $n$\". Answer: fixed.\n6. grp.abelian.finite-subgroup-of-field-cyclic.proof-count-solutions (the comparison paragraph); nit. With $r$ invariant factors the count of solutions of $x^{d_1} = 1$ is $d_1^r$, not $d_1^2$. Answer: fixed: \"at least $d_1^2 > d_1$ (exactly $d_1^r$ ...)\".\n\n**Attack, round 2 (4 December 2026).** A second attack, again by an agent on the session's own model, examined closely the five units changed after round 1 and re-read the rest of the file. It recomputed by its own scripts the table of the pair, the orders in Exercise 1, the products in $S_3$, the squeeze of Exercise 11's Where else, the count $d_1^r$ and the matrices of Exercise 6, all in agreement with the text, and found no step of any proof wrong. It raised ten objections, all fixed:\n\n1. grp.abelian.exponent.proof-assemble-from-lcm (the comparison paragraph); unclear. The round-1 fix said twice that Proof B names the element, credited Proof B with what the lemma does (an explicit element for two commuting elements in any group), wrote \"Proof A applied to $\\langle a, b \\rangle$\" where either proof of the theorem serves, and appealed to \"the standard of this library\" without saying what it is. Answer: fixed: one sentence now says that at each step the lemma names the element $a^{m/m'} b^{n/n'}$ (with $m'$, $n'$ as in the lemma), for commuting elements in any group, while the exponent theorem applied to $\\langle a, b \\rangle$, by either proof, only gives existence; the appeal is replaced by \"one extremal and one constructive\".\n2. grp.abelian.exponent.proof-assemble-from-lcm (the comparison paragraph); gap (minor). \"Whose exponent is $\\operatorname{lcm}(m, n)$\" had no reason. Answer: fixed: the paragraph now proves it from statement 1 (every $a^i b^j$ has $\\operatorname{lcm}(m, n)$-th power $e$; $m$ and $n$ are element orders); the script asserts it in five small abelian groups.\n3. Connections, \"What they generalise and specialise\" (not a unit); unclear. It said that the exponent theorem gives the lemma, contradicting the corrected comparison. Answer: fixed: it gives the existence half of the lemma; the lemma also names the element. The front-matter reason of the `generalises` connection says the same.\n4. x.grp.abelian.exponent.11 (Where else); unclear. \"The same squeeze\" moved silently from exponents to orders. Answer: fixed: \"an analogous squeeze, for the order of a group rather than its exponent\", with the remark that the exponent of $\\langle a, b \\rangle$ is exactly $\\operatorname{lcm}(m, n)$.\n5. x.grp.abelian.exponent.11 (Where else); gap. The order $mn / |\\langle a \\rangle \\cap \\langle b \\rangle|$ was the product formula, unproved. Answer: fixed: the divisibility $|\\langle a, b \\rangle| \\mid mn$ is now proved directly: $\\langle a, b \\rangle / \\langle a \\rangle$ is generated by $b \\langle a \\rangle$, of order dividing $n$, and Lagrange's theorem gives $|\\langle a, b \\rangle| = m \\cdot |\\langle a, b \\rangle / \\langle a \\rangle|$.\n6. grp.abelian.finite-subgroup-of-field-cyclic.proof-count-solutions (the comparison paragraph); nit. \"Proof A shows a little more\" did not say more than what, and Exercise 9 states $\\exp(G) = |G|$, not $|G| \\le \\exp(G)$. Answer: fixed: \"Proof A proves more than the theorem\", with the reason (statement 3) that $|G| \\le \\exp(G)$ means $\\exp(G) = |G|$.\n7. x.grp.abelian.exponent.06 (the second witness); nit. The matrices were given without their group. Answer: fixed: they are in $SL_2(\\mathbb{Z})$, named and defined; the script now asserts both determinants are $1$.\n8. grp.abelian.exponent.proof-assemble-from-lcm (the comparison paragraph, the third proof); gap. The structure theorem gives the third proof only for finite $G$, while the theorem covers infinite groups of finite exponent; the same in Connections, in the front-matter connection to the lesson on invariant factors, and in the Where else of Exercise 15. Answer: fixed: all four places now say \"for finite $G$\", and the comparison says that the third proof as it stands does not cover $C_3 \\times C_2^{\\mathbb{N}}$.\n9. x.grp.abelian.exponent.11 (the solution); nit. The letter $h$ meant an element of $H$ in (a) and $\\exp(H)$ in (c). Answer: fixed: (c) writes $k = \\exp(H)$.\n10. grp.abelian.finite-subgroup-of-field-cyclic.proof-count-solutions (the comparison paragraph); nit. The letter $e$, fixed as the identity, was used for the exponent here and in Proof A on fields. Answer: fixed: the exponent is $E$ in the comparison paragraph, in grp.abelian.finite-subgroup-of-field-cyclic.proof-roots-against-exponent (Idea, proof and Packaging; notation only) and in the front-matter reason of the connection from the theorem on fields.\n\nEvery unit is marked `attacked`; those whose concrete claims the script asserts are also marked `script`.\n\n**Script.** `checks/exponent.py` asserts, by brute force in models of the groups ($C_{n_1} \\times \\dots \\times C_{n_k}$ as tuples of residues, permutations of $1, \\dots, n$ composed right to left, $Q_8$ by Hamilton's rules, $(\\mathbb{Z}/n)^\\times$ by residues), the concrete claims of the pair (the table of element orders of $C_4 \\times C_6$, the products named, the orders in $S_3$ and the products $ab = (1\\,3)$, $ba = (2\\,3)$); of the proposition on the exponent (for $C_4 \\times C_6$, $S_3$, $S_4$, $A_4$, $D_4$ and $Q_8$: the exponent is the least common multiple of the orders, the largest order divides it, it divides $\\operatorname{lcm}(1, \\dots, m)$ and the group order); of the lemma (the recipe for $m'$ and $n'$ for all $m, n < 40$, realised in $C_m \\times C_n$, and the instance $m = 12$, $n = 18$); of the exponent theorem (for every product of cyclic groups of order at most $64$) and the worked instance of Proof A; of the theorem on fields (for $(\\mathbb{Z}/p)^\\times$, $p < 200$); of the product theorem (for every product of cyclic groups of order at most $48$ and every $(\\mathbb{Z}/n)^\\times$ with $n < 80$); of the example on units modulo $11$; of every false statement's witness (including $(j - i)(j + i) = -2k$ in the quaternions and the two orders of the factors in $Q_8$, among all $8!$ orders of which exactly the two values $\\pm 1$ occur); and the answers of Exercises 1 to 7 and 9 to 15, with instances of the squeeze in the Where else of Exercise 11 (all pairs in five small abelian groups, where it also asserts that the exponent of $\\langle a, b \\rangle$ is $\\operatorname{lcm}(m, n)$), and the determinants $1$ of the matrices of Exercise 6. For Exercise 4(a), Exercise 13(c) and Exercise 15 it asserts instances only (all pairs in seven small abelian groups; all primes below $60$ and $n < 40$; every product of cyclic groups of order at most $48$ and two more), as it does for the example on infinite groups ($\\mathbb{Q}/\\mathbb{Z}$ for denominators up to $40$, and finite pieces $C_2^r \\times C_3$); those instances do not earn the mark `script`, which is why the example is not marked `script`. Wilson's theorem and its converse are asserted for $n < 200$ and $n < 60$.\n\n**Not checked by the script.** The proofs, the order of lines in Exercise 8, and every argument about infinite groups."
+    }
+  ],
+  "units": [
+    "grp.abelian.pair-c4-x-c6-and-s3",
+    "grp.abelian.exponent-of-a-group",
+    "grp.abelian.maximal-order-and-exponent",
+    "grp.abelian.element-of-lcm-order",
+    "grp.abelian.exponent",
+    "grp.abelian.finite-subgroup-of-field-cyclic",
+    "grp.abelian.product-of-all-elements",
+    "grp.abelian.maximal-order-and-exponent.proof-orders-divide",
+    "grp.abelian.element-of-lcm-order.proof-split-the-primes",
+    "grp.abelian.exponent.proof-larger-element",
+    "grp.abelian.exponent.proof-assemble-from-lcm",
+    "grp.abelian.finite-subgroup-of-field-cyclic.proof-roots-against-exponent",
+    "grp.abelian.finite-subgroup-of-field-cyclic.proof-count-solutions",
+    "grp.abelian.product-of-all-elements.proof-pair-with-inverse",
+    "grp.abelian.eg-units-mod-11",
+    "grp.abelian.eg-infinite-exponent-no-largest-order",
+    "grp.abelian.false-exponent-attained-without-commuting",
+    "grp.abelian.false-order-of-product-is-lcm",
+    "grp.abelian.false-finite-unit-group-of-ring-cyclic",
+    "grp.abelian.false-finite-subgroup-of-division-ring-cyclic",
+    "grp.abelian.false-subgroup-of-field-cyclic-infinite",
+    "grp.abelian.false-product-of-all-elements-nonabelian",
+    "x.grp.abelian.exponent.01",
+    "x.grp.abelian.exponent.02",
+    "x.grp.abelian.exponent.03",
+    "x.grp.abelian.exponent.04",
+    "x.grp.abelian.exponent.05",
+    "x.grp.abelian.exponent.06",
+    "x.grp.abelian.exponent.07",
+    "x.grp.abelian.exponent.08",
+    "x.grp.abelian.exponent.09",
+    "x.grp.abelian.exponent.10",
+    "x.grp.abelian.exponent.11",
+    "x.grp.abelian.exponent.12",
+    "x.grp.abelian.exponent.13",
+    "x.grp.abelian.exponent.14",
+    "x.grp.abelian.exponent.15"
+  ]
+}

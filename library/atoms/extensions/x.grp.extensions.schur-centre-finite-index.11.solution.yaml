@@ -1,0 +1,34 @@
+id: x.grp.extensions.schur-centre-finite-index.11.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** Exactly when $k \equiv 0$ or $1 \pmod 4$.
+
+  Every commutator of $H_2$ is $e$ or $z$, and both are central, so for $g, h \in H_2$ the commutator $[g, h]$ commutes with $g$ and $h$. By [[grp.solvable.power-of-product-with-central-commutator]], for every integer $k$,
+
+  $$(gh)^k = g^k h^k [h, g]^{k(k-1)/2} .$$
+
+  So $g \mapsto g^k$ is a homomorphism exactly when $[h, g]^{k(k-1)/2} = e$ for all $g, h$. Taking $g = x$, $h = y$ gives $[y, x] = z^{-1} = z$, of order $2$; so the condition is that $k(k-1)/2$ be even. Writing $k = 4q + r$ with $r \in \lbrace 0, 1, 2, 3 \rbrace$, $k(k-1)/2 \equiv r(r-1)/2 \pmod 2$ because $k(k-1)/2 - r(r-1)/2 = 2q(4q + 2r - 1)$; and $r(r-1)/2$ is $0, 0, 1, 3$. So the condition holds for $r = 0, 1$ and fails for $r = 2, 3$.
+
+  For $k = 4 = [H_2 : Z(H_2)]$ this agrees with the transfer: $g \mapsto g^4$ is the transfer to the centre, a homomorphism into $Z(H_2)$. Squaring is not a homomorphism: $x^2 y^2 = (2, 2, 0)$ but $(xy)^2 = (1, 1, 1)^2 = (2, 2, 1)$.
+source:
+  path: lessons/groups/extensions/07-schur-centre-finite-index.md
+  first: 550
+  last: 571
+solves: x.grp.extensions.schur-centre-finite-index.11
+techniques:
+- atom: tech.compute-with-central-commutators
+  citation: '[[tech.compute-with-central-commutators]].'
+references:
+- grp.extensions.false-power-map-with-abelian-subgroup
+- grp.solvable.power-of-product-with-central-commutator
+- tech.compute-with-central-commutators
+annotations:
+  technique_note:
+  - '[[tech.compute-with-central-commutators]].'
+  related_uses:
+  - 'In $H_m$ of Exercise 2, where $z$ has order $m$, the same computation shows that $g \mapsto g^k$
+    is a homomorphism exactly when $m$ divides $k(k-1)/2$; for $k = m^2 = [H_m : Z(H_m)]$ it always is,
+    as the transfer requires. [[grp.extensions.false-power-map-with-abelian-subgroup]] shows what goes
+    wrong when the subgroup is abelian but not central.'

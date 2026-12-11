@@ -1,0 +1,32 @@
+id: x.grp.actions.cauchy.16.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** $n = 9$, with the group $C_3 \times C_3$.
+
+  *Smaller orders.* Let $G$ have more than one subgroup of order $p$, $p$ odd. Then $p$ divides $|G|$ (Lagrange's theorem), so by statement 3 of [[grp.actions.solutions-of-x-to-the-p]] the number of subgroups of order $p$ is congruent to $1$ modulo $p$; being more than $1$, it is at least $p + 1$. By [[grp.actions.count-of-elements-of-order-p]], $G$ then has at least $(p - 1)(p + 1) = p^2 - 1$ elements of order $p$, and with $e$ at least $p^2 \ge 9$ elements.
+
+  *The example.* In $C_3 \times C_3$ every element $(x, y)$ satisfies $(x, y)^3 = (x^3, y^3) = e$, so all $8$ elements other than $e$ have order $3$, and they lie in $8 / 2 = 4$ subgroups of order $3$.
+
+  The cyclic group $C_9$, by contrast, has only one subgroup of order $3$.
+source:
+  path: lessons/groups/actions/09-cauchy.md
+  first: 815
+  last: 834
+solves: x.grp.actions.cauchy.16
+techniques:
+- atom: tech.count-elements-by-order
+  citation: '[[tech.count-elements-by-order]].'
+references:
+- grp.actions.count-of-elements-of-order-p
+- grp.actions.false-unique-subgroup-of-order-p
+- grp.actions.solutions-of-x-to-the-p
+- grp.zoo.elementary-abelian
+- tech.count-elements-by-order
+annotations:
+  technique_note:
+  - '[[tech.count-elements-by-order]].'
+  related_uses:
+  - '[[grp.actions.false-unique-subgroup-of-order-p]]; the subgroups of order $p$ of $C_p \times C_p$
+    are its $p + 1$ lines when it is seen as a plane over the field with $p$ elements ([[grp.zoo.elementary-abelian]]).'

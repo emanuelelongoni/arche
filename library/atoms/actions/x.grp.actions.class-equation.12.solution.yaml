@@ -1,0 +1,46 @@
+id: x.grp.actions.class-equation.12.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** (a) $3$, $4$ and $5$. (b) $60 = 1 + 15 + 20 + 12 + 12$. (c) As stated.
+
+  (a) First find the centralisers in $S_5$. By cycle type ([[grp.permutations.conjugacy-is-cycle-type]]), the class of $(1\,2\,3)$ in $S_5$ is the set of $3$-cycles, of which there are $\binom{5}{3} \times 2 = 20$; the class of $(1\,2)(3\,4)$ has $15$ elements (choose the fixed point in $5$ ways, then split the other four into two pairs in $3$ ways); the class of $(1\,2\,3\,4\,5)$ is the set of $5$-cycles, of which there are $4! = 24$. So the centralisers in $S_5$ have orders $120/20 = 6$, $120/15 = 8$ and $120/24 = 5$ ([[grp.actions.class-size-is-centraliser-index]]). For each $x \in A_5$, $C_{A_5}(x) = C_{S_5}(x) \cap A_5$, the even elements of $C_{S_5}(x)$.
+
+  - $x = (1\,2\,3)$. The six elements $(1\,2\,3)^i (4\,5)^j$, $0 \le i \le 2$, $0 \le j \le 1$, are distinct and commute with $x$ (the factors are powers of $x$ or disjoint from it), so they are the whole centraliser in $S_5$. The even ones are those with $j = 0$: $e, (1\,2\,3), (1\,3\,2)$. Order $3$.
+  - $x = (1\,2)(3\,4)$. The centraliser in $S_5$ has order $8$ and contains the odd permutation $(1\,2)$. The even elements of a subgroup containing an odd permutation form a subgroup of index $2$ in it (the kernel of the sign map restricted to it), so there are $4$ ([[grp.permutations.sign]]). The four even permutations $e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3)$ commute with $x$, because they form the abelian group $V_4$, which contains $x$; so they are the four. Order $4$.
+  - $x = (1\,2\,3\,4\,5)$. The centraliser in $S_5$ has order $5$ and contains the five powers of $x$, so it is $\langle x \rangle$; all of these are even. Order $5$.
+
+  (b) An $A_5$-class lies inside one $S_5$-class, since elements conjugate in $A_5$ are conjugate in $S_5$; so it consists of elements of one cycle type. The even cycle types in $S_5$ are: the identity ($1$ element), $3$-cycles ($20$), double transpositions ($15$) and $5$-cycles ($24$); and $1 + 20 + 15 + 24 = 60$. By (a) the $A_5$-class of $(1\,2\,3)$ has $60/3 = 20$ elements, so it is all the $3$-cycles; the class of $(1\,2)(3\,4)$ has $60/4 = 15$ elements, all the double transpositions. Every $5$-cycle $y$ has a centraliser in $S_5$ of order $5$, by the same count, so its $A_5$-class has $60/5 = 12$ elements; the $24$ five-cycles therefore fall into exactly two classes of $12$. So
+
+  $$60 = 1 + 15 + 20 + 12 + 12 .$$
+
+  (c) A normal subgroup $N$ is a union of classes containing $\lbrace e \rbrace$ ([[grp.actions.normal-subgroup-is-union-of-classes]]), and $|N|$ divides $60$. The possible orders are $1$ plus a sum of some of $12, 12, 15, 20$:
+
+  $$1,\ 13,\ 16,\ 21,\ 25,\ 28,\ 33,\ 36,\ 40,\ 45,\ 48,\ 60 .$$
+
+  The only divisors of $60$ in this list are $1$ and $60$. So $N$ is $\lbrace e \rbrace$ or $A_5$. $\blacksquare$
+source:
+  path: lessons/groups/actions/06-class-equation.md
+  first: 688
+  last: 719
+solves: x.grp.actions.class-equation.12
+techniques:
+- atom: tech.build-normal-subgroups-from-classes
+  citation: '[[tech.build-normal-subgroups-from-classes]].'
+references:
+- grp.actions.class-size-is-centraliser-index
+- grp.actions.normal-subgroup-is-union-of-classes
+- grp.permutations.a5-simple
+- grp.permutations.class-splitting-in-an
+- grp.permutations.conjugacy-is-cycle-type
+- grp.permutations.sign
+- tech.build-normal-subgroups-from-classes
+- x.grp.actions.orbit-stabiliser.13
+annotations:
+  technique_note:
+  - '[[tech.build-normal-subgroups-from-classes]].'
+  related_uses:
+  - This is [[grp.permutations.a5-simple]], by counting. The splitting of the $5$-cycles is the case $n
+    = 5$ of [[grp.permutations.class-splitting-in-an]]. The centraliser of $(1\,2)(3\,4)$ in $S_5$ was
+    found in [[x.grp.actions.orbit-stabiliser.13]].

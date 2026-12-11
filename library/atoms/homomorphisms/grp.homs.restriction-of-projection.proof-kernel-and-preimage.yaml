@@ -1,0 +1,49 @@
+id: grp.homs.restriction-of-projection.proof-kernel-and-preimage
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof of the proposition on the image of a subgroup: read off the kernel, then pull the image back.**
+
+  *Idea.* The map $h \mapsto hN$ is the projection with its domain cut down to $H$, so its kernel is the part of $N$ inside $H$. Pulling its image back to $G$ adds the whole kernel $N$ of the projection, which turns $H$ into $HN$.
+
+  1. For $h, h' \in H$, $\rho(hh') = hh'N = (hN)(h'N) = \rho(h)\rho(h')$ by the definition of the product in $G/N$, so $\rho$ is a homomorphism. Next, $\rho(h)$ is the identity $N$ of $G/N$ exactly when $hN = N$, that is when $h \in N$ ([[grp.cosets.coset-equality]]). Since $h$ ranges over $H$, $\ker \rho = H \cap N$.
+  2. The image $\rho(H)$ is the set $\pi(H)$. By part 1 of [[grp.homs.image-preimage-formulas]], applied to $\pi$, whose kernel is $N$ ([[grp.homs.canonical-projection]]), the preimage $\pi^{-1}(\pi(H))$ is $HN$, and also $NH$; so $HN = NH$. The set $\pi(H)$ is a subgroup of $G/N$, being the image of a subgroup under a homomorphism ([[grp.homs.kernel-image-subgroups]]). Its preimage is therefore a subgroup of $G$ that contains $\ker \pi = N$ ([[grp.homs.preimage-of-subgroup]]).
+  3. $N$ is normal in $G$ and $N \le HN \le G$, so $N \trianglelefteq HN$ ([[grp.cosets.normality-is-relative]]). The group $HN/N$ consists of the cosets $xN$ with $x \in HN$. Write $x = hn$ with $h \in H$ and $n \in N$; then $xN = h(nN) = hN = \rho(h)$. Conversely each $\rho(h) = hN$ is the coset of the element $h = he$ of $HN$. So $\rho(H)$ and $HN/N$ are the same set of cosets, multiplied by the same rule. $\blacksquare$
+source:
+  path: lessons/groups/homomorphisms/06-second-isomorphism.md
+  first: 184
+  last: 195
+cited_uses:
+- atom: grp.cosets.coset-equality
+  citation: '[[grp.cosets.coset-equality]], [[grp.homs.canonical-projection]], [[grp.homs.image-preimage-formulas]],
+    [[grp.homs.kernel-image-subgroups]], [[grp.homs.preimage-of-subgroup]], [[grp.cosets.normality-is-relative]].'
+- atom: grp.cosets.normality-is-relative
+  citation: '[[grp.cosets.coset-equality]], [[grp.homs.canonical-projection]], [[grp.homs.image-preimage-formulas]],
+    [[grp.homs.kernel-image-subgroups]], [[grp.homs.preimage-of-subgroup]], [[grp.cosets.normality-is-relative]].'
+- atom: grp.homs.canonical-projection
+  citation: '[[grp.cosets.coset-equality]], [[grp.homs.canonical-projection]], [[grp.homs.image-preimage-formulas]],
+    [[grp.homs.kernel-image-subgroups]], [[grp.homs.preimage-of-subgroup]], [[grp.cosets.normality-is-relative]].'
+- atom: grp.homs.image-preimage-formulas
+  citation: '[[grp.cosets.coset-equality]], [[grp.homs.canonical-projection]], [[grp.homs.image-preimage-formulas]],
+    [[grp.homs.kernel-image-subgroups]], [[grp.homs.preimage-of-subgroup]], [[grp.cosets.normality-is-relative]].'
+- atom: grp.homs.kernel-image-subgroups
+  citation: '[[grp.cosets.coset-equality]], [[grp.homs.canonical-projection]], [[grp.homs.image-preimage-formulas]],
+    [[grp.homs.kernel-image-subgroups]], [[grp.homs.preimage-of-subgroup]], [[grp.cosets.normality-is-relative]].'
+- atom: grp.homs.preimage-of-subgroup
+  citation: '[[grp.cosets.coset-equality]], [[grp.homs.canonical-projection]], [[grp.homs.image-preimage-formulas]],
+    [[grp.homs.kernel-image-subgroups]], [[grp.homs.preimage-of-subgroup]], [[grp.cosets.normality-is-relative]].'
+legacy_target: grp.homs.restriction-of-projection
+references:
+- grp.cosets.coset-equality
+- grp.cosets.normality-is-relative
+- grp.homs.canonical-projection
+- grp.homs.image-preimage-formulas
+- grp.homs.kernel-image-subgroups
+- grp.homs.preimage-of-subgroup
+annotations:
+  uses_note:
+  - '[[grp.cosets.coset-equality]], [[grp.homs.canonical-projection]], [[grp.homs.image-preimage-formulas]],
+    [[grp.homs.kernel-image-subgroups]], [[grp.homs.preimage-of-subgroup]], [[grp.cosets.normality-is-relative]].'
+  packaging:
+  - Direct.

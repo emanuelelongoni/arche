@@ -1,0 +1,41 @@
+id: x.grp.classification.simple-groups-up-to-200.04.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **Answer.** (a) False. (b) False. (c) True.
+
+  (a) $C_5$ is simple, since its order is prime, and its subgroup $\lbrace e \rbrace$ has index $5$. It is not isomorphic to $A_5$, which has $60$ elements.
+
+  (b) $A_5$ is simple of order $60$ and has no element of order $4$. An element of order $4$ in $S_5$ is a product of disjoint cycles whose lengths have least common multiple $4$ and add up to at most $5$, so it is a $4$-cycle (with one fixed point). A $4$-cycle is a product of three transpositions, so it is odd ([[grp.permutations.sign]]) and does not lie in $A_5$. The elements of $A_5$ have orders $1, 2, 3, 5$ only.
+
+  (c) Let $G$ be simple of order $168$. It is not abelian, since $168$ is not prime. If $H \le G$ had index $k$ with $2 \le k \le 6$, part 4 of [[grp.classification.simple-order-filters]] would make $168$ divide $k!/2$, which is $1, 3, 12, 60$ or $360$. None of these is a multiple of $168$: the first four are smaller, and $360 = 2 \cdot 168 + 24$. A proper subgroup of index $8$ does exist, the normaliser of a Sylow $7$-subgroup ([[grp.classification.eg-order-168-sylow-numbers]]).
+source:
+  path: lessons/groups/classification/11-simple-groups-up-to-200.md
+  first: 435
+  last: 458
+solves: x.grp.classification.simple-groups-up-to-200.04
+techniques:
+- atom: tech.compare-the-order-with-n-factorial
+  citation: '[[tech.search-the-small-groups-first]] (a); [[tech.compare-the-order-with-n-factorial]] (c).
+    Part (b) uses none from the registry: it reads off the cycle types of $A_5$.'
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]] (a); [[tech.compare-the-order-with-n-factorial]] (c).
+    Part (b) uses none from the registry: it reads off the cycle types of $A_5$.'
+references:
+- grp.classification.eg-order-144
+- grp.classification.eg-order-168-sylow-numbers
+- grp.classification.false-simple-order-not-prime-power
+- grp.classification.no-simple-of-order-180
+- grp.classification.simple-order-filters
+- grp.permutations.sign
+- tech.compare-the-order-with-n-factorial
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]] (a); [[tech.compare-the-order-with-n-factorial]] (c). Part
+    (b) uses none from the registry: it reads off the cycle types of $A_5$.'
+  related_uses:
+  - Testing a statement on the cyclic groups of prime order first also refutes [[grp.classification.false-simple-order-not-prime-power]];
+    comparing $|G|$ with $k!/2$ removes orders $144$ and $180$ in [[grp.classification.eg-order-144]]
+    and [[grp.classification.no-simple-of-order-180]].

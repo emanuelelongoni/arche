@@ -1,0 +1,15 @@
+id: grp.permutations.false-every-permutation-is-a-square.witness
+kind: witness
+cluster: permutations
+status: draft
+body: |-
+  $(1\,2)$ in $S_2$: the two elements of $S_2$ both square to $e$. In $S_4$ the squares are the identity, the eight $3$-cycles and the three products of two transpositions; the six transpositions and the six $4$-cycles are not squares.
+
+  *Where the argument fails.* An odd cycle can be halved inside itself because $2$ is invertible modulo an odd number. A cycle of even length $\ell$ cannot be: squaring never produces a single cycle of even length, only pairs of them, by [[grp.permutations.squares-in-sn]].
+source:
+  path: lessons/groups/permutations/02-order-and-cycle-type.md
+  first: 369
+  last: 377
+refutes: grp.permutations.false-every-permutation-is-a-square
+references:
+- grp.permutations.squares-in-sn

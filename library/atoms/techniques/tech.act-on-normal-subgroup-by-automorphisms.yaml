@@ -1,0 +1,58 @@
+id: tech.act-on-normal-subgroup-by-automorphisms
+kind: technique
+cluster: techniques
+status: draft
+body: Let G, or the normaliser of H, act on H by conjugation to get a homomorphism into Aut(H) whose kernel
+  is the centraliser of H; what is known about Aut(H) then limits how the rest of the group can act on
+  H.
+source:
+  path: lessons/techniques/registry.yaml
+details:
+  id: tech.act-on-normal-subgroup-by-automorphisms
+  name: Conjugation on a normal subgroup (the N/C habit)
+  move: Let G, or the normaliser of H, act on H by conjugation to get a homomorphism into Aut(H) whose
+    kernel is the centraliser of H; what is known about Aut(H) then limits how the rest of the group can
+    act on H.
+  cue: A normal subgroup whose automorphism group is small or known (cyclic, of prime order, elementary
+    abelian), and a question about what commutes with it.
+  instances:
+  - grp.homs.n-over-c
+  - grp.homs.inner-automorphisms
+  - grp.sylow.order-pq
+  - grp.extensions.burnside-normal-complement
+  - grp.nilpotent.fitting-self-centralising
+  - grp.extensions.all-sylow-cyclic
+  near:
+  - tech.act-by-conjugation-on-elements
+  - tech.take-a-self-centralising-normal-subgroup
+  - tech.use-the-smallest-prime-divisor
+  - tech.classify-actions-up-to-equivalence
+references: []
+relations:
+- relation: catalogue-instance
+  target: grp.extensions.all-sylow-cyclic
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.extensions.burnside-normal-complement
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.homs.inner-automorphisms
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.homs.n-over-c
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.sylow.order-pq
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: confusable-with
+  target: tech.act-by-conjugation-on-elements
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.classify-actions-up-to-equivalence
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.take-a-self-centralising-normal-subgroup
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.use-the-smallest-prime-divisor
+  reason: The technique catalogue identifies these moves as easily confused.

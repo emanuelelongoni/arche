@@ -1,0 +1,40 @@
+id: x.tech.compute-with-central-commutators.03.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* A centre of index $p^2$ makes $G/Z(G)$ abelian, so every commutator is central; then the commutator is multiplicative, and $G/Z(G)$ has two generators to multiply.
+
+  $G/Z(G)$ has order $p^2$, so it is abelian ([[grp.pgroups.order-p-squared]]) and $G' \le Z(G)$ ([[grp.solvable.abelian-quotient-criterion]]). It is not cyclic, because a cyclic $G/Z(G)$ makes $G$ abelian ([[grp.cosets.quotient-by-centre-cyclic]]), and then the index would be $1$. So $G/Z(G) \cong C_p \times C_p$ ([[grp.pgroups.order-p-squared-classification]]). Choose $x, y$ whose cosets generate it; every element of $G$ is $x^a y^b w$ with $w \in Z(G)$. Write $[g, h] = ghg^{-1}h^{-1}$ and $c = [x, y]$. Since every commutator is central, the product rules $[gh, u] = (g[h, u]g^{-1})[g, u]$ and $[g, hu] = [g, h](h[g, u]h^{-1})$ ([[grp.solvable.commutator-identities]]) lose their conjugations: the commutator is multiplicative in each variable, a central factor drops out, and $[x^a, y^l] = c^{al}$ ([[grp.solvable.central-commutator-powers]]). So
+
+  $$[x^a y^b w,\ x^k y^l w'] = [x^a, x^k]\,[x^a, y^l]\,[y^b, x^k]\,[y^b, y^l] = c^{al}\, c^{-bk} = c^{al - bk} ,$$
+
+  the central factors $w, w'$ having dropped out. So every commutator is a power of $c$, and $G' = \langle c \rangle$. Moreover $x^p \in Z(G)$, because $G/Z(G)$ has exponent $p$, so $c^p = [x^p, y] = e$. And $c \ne e$: otherwise every commutator would be $e$ and $G$ would be abelian. So $G'$ has order $p$.
+
+  $G$ need not be finite: $D_4 \times \mathbb{Z}$ has centre of index $4$ and derived subgroup of order $2$.
+source:
+  path: lessons/techniques/compute-with-central-commutators.md
+  first: 313
+  last: 334
+solves: x.tech.compute-with-central-commutators.03
+techniques:
+- atom: tech.compute-with-central-commutators
+  citation: '[[tech.compute-with-central-commutators]].'
+references:
+- grp.cosets.quotient-by-centre-cyclic
+- grp.extensions.commutators-depend-on-cosets
+- grp.extensions.derived-exponent-divides-index
+- grp.pgroups.non-abelian-order-p-cubed-shape
+- grp.pgroups.order-p-squared
+- grp.pgroups.order-p-squared-classification
+- grp.solvable.abelian-quotient-criterion
+- grp.solvable.central-commutator-powers
+- grp.solvable.commutator-identities
+- tech.compute-with-central-commutators
+annotations:
+  technique_note:
+  - '[[tech.compute-with-central-commutators]].'
+  related_uses:
+  - '[[grp.extensions.commutators-depend-on-cosets]]; [[grp.pgroups.non-abelian-order-p-cubed-shape]],
+    the case $\lvert G \rvert = p^3$; [[grp.extensions.derived-exponent-divides-index]], which bounds
+    the exponent of $G''$ for any finite index of the centre, with the transfer in place of the move.'

@@ -1,0 +1,37 @@
+id: grp.series.composition-factors-of-products.proof-product-of-two-series
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof A of the theorem on direct products: put one series on top of the other.**
+
+  *Idea.* A composition series of $G$ times $H$, followed by $1$ times a composition series of $H$, is a composition series of $G \times H$.
+
+  Suppose $G = G_0 > \cdots > G_n = 1$ and $H = H_0 > \cdots > H_k = 1$ are composition series. Consider
+
+  $$G \times H = G_0 \times H > G_1 \times H > \cdots > G_n \times H = 1 \times H_0 > 1 \times H_1 > \cdots > 1 \times H_k = 1 \times 1 .$$
+
+  $G_{i+1} \times H$ is normal in $G_i \times H$, since conjugating $(g, h)$ by $(x, y)$ conjugates each coordinate. The map $G_i \times H \to G_i / G_{i+1}$, $(g, h) \mapsto g G_{i+1}$, is a surjective homomorphism with kernel $G_{i+1} \times H$, so $(G_i \times H)/(G_{i+1} \times H) \cong G_i / G_{i+1}$ by the first isomorphism theorem. In the same way $(1 \times H_j)/(1 \times H_{j+1}) \cong H_j / H_{j+1}$. So this is a composition series of $G \times H$ whose factors are those of $G$ followed by those of $H$, which gives the formula.
+
+  Conversely, if $G \times H$ has a composition series, then its normal subgroup $G \times 1 \cong G$ and the quotient $(G \times H)/(G \times 1) \cong H$ have composition series by [[grp.series.length-additive]]. $\blacksquare$
+source:
+  path: lessons/groups/series/05-jordan-holder.md
+  first: 376
+  last: 391
+cited_uses:
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.products.direct-product]], [[grp.homs.first-isomorphism]], and for the converse [[grp.series.length-additive]].'
+- atom: grp.products.direct-product
+  citation: '[[grp.products.direct-product]], [[grp.homs.first-isomorphism]], and for the converse [[grp.series.length-additive]].'
+- atom: grp.series.length-additive
+  citation: '[[grp.products.direct-product]], [[grp.homs.first-isomorphism]], and for the converse [[grp.series.length-additive]].'
+legacy_target: grp.series.composition-factors-of-products
+references:
+- grp.homs.first-isomorphism
+- grp.products.direct-product
+- grp.series.length-additive
+annotations:
+  uses_note:
+  - '[[grp.products.direct-product]], [[grp.homs.first-isomorphism]], and for the converse [[grp.series.length-additive]].'
+  packaging:
+  - Direct.

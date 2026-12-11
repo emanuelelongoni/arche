@@ -1,0 +1,21 @@
+id: grp.nilpotent.derived-length-bound
+kind: statement
+cluster: nilpotent
+status: draft
+body: |-
+  **Theorem (the derived series falls at least as fast as the indices $2^k$).** For every group $G$ and every $k \ge 0$,
+
+  $$G^{(k)} \le \gamma_{2^k}(G) .$$
+
+  Consequently a nilpotent group of class $c \ge 1$ is solvable of derived length at most $\lfloor \log_2 c \rfloor + 1$: at most $1$ for $c = 1$, at most $2$ for $c = 2, 3$, at most $3$ for $4 \le c \le 7$, at most $4$ for $8 \le c \le 15$. In particular $G'' \le \gamma_4$, and a group of class at most $3$ has abelian derived subgroup. The bound is attained for every $c$ (Exercise 17) and is not always attained ([[grp.nilpotent.false-derived-length-equals-log-class]]).
+source:
+  path: lessons/groups/nilpotent/04-commutator-calculus.md
+  first: 215
+  last: 221
+references:
+- grp.nilpotent.false-derived-length-equals-log-class
+relations:
+- relation: generalises
+  target: grp.nilpotent.nilpotent-implies-solvable
+  reason: The inclusion of the k-th derived subgroup in the term of index 2^k of the lower central series
+    implies its inclusion in the term of index k + 1, because 2^k is at least k + 1.

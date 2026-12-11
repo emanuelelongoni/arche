@@ -1,0 +1,47 @@
+id: x.grp.homs.first-isomorphism.11.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  (a) Let $\pi_M : G \to G/M$ be the projection and put $F = \pi_M \circ \alpha : G \to G/M$, so $F(x) = \alpha(x)M$. It is a homomorphism, as a composite of two. It is surjective, because $\alpha$ and $\pi_M$ both are. Its kernel is
+
+  $$\ker F = \lbrace x \in G : \alpha(x) \in M \rbrace = \alpha^{-1}(M) = N,$$
+
+  where the last equality holds because $\alpha$ is a bijection with $\alpha(N) = M$: if $\alpha(x) \in M = \alpha(N)$ then $\alpha(x) = \alpha(n)$ for some $n \in N$, and $x = n$ by injectivity; conversely $\alpha(n) \in M$ for $n \in N$. By [[grp.homs.first-isomorphism]], $xN \mapsto \alpha(x)M$ is an isomorphism $G/N \to G/M$. $\blacksquare$
+
+  (b) *From (a).* Suppose an automorphism $\alpha$ had $\alpha(a^2, e) = (e, b)$. Then $\alpha$ would carry $N = \langle (a^2, e) \rangle = \lbrace (e,e), (a^2, e) \rbrace$ onto $M = \langle (e, b) \rangle = \lbrace (e, e), (e, b) \rbrace$, and (a) would give $G/N \cong G/M$. But $G/N \cong V_4$ and $G/M \cong C_4$ ([[grp.homs.false-iso-subgroups-iso-quotients]]), which are not isomorphic.
+
+  *Directly.* $(a^2, e) = (a, e)^2$ is a square in $G$. An automorphism sends squares to squares: $\alpha(x^2) = \alpha(x)^2$. But $(e, b)$ is not a square: $(a^i, b^j)^2 = (a^{2i}, e)$ has second coordinate $e$. So no automorphism sends $(a^2, e)$ to $(e, b)$.
+source:
+  path: lessons/groups/homomorphisms/05-first-isomorphism.md
+  first: 822
+  last: 846
+solves: x.grp.homs.first-isomorphism.11
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.identify-a-quotient-by-a-surjection]] in (a); [[tech.distinguish-by-an-invariant]]
+    in (b), where the invariant is the isomorphism type of the quotient in the first argument and being
+    a square in the second.'
+- atom: tech.identify-a-quotient-by-a-surjection
+  citation: '[[tech.identify-a-quotient-by-a-surjection]] in (a); [[tech.distinguish-by-an-invariant]]
+    in (b), where the invariant is the isomorphism type of the quotient in the first argument and being
+    a square in the second.'
+references:
+- grp.homs.characteristic-subgroup
+- grp.homs.false-iso-subgroups-iso-quotients
+- grp.homs.first-isomorphism
+- grp.products.semidirect-isomorphism-criterion
+- tech.distinguish-by-an-invariant
+- tech.identify-a-quotient-by-a-surjection
+annotations:
+  technique_note:
+  - '[[tech.identify-a-quotient-by-a-surjection]] in (a); [[tech.distinguish-by-an-invariant]] in (b),
+    where the invariant is the isomorphism type of the quotient in the first argument and being a square
+    in the second.'
+  related_uses:
+  - A subgroup that every automorphism carries to itself is a characteristic subgroup ([[grp.homs.characteristic-subgroup]]);
+    the direct argument in (b), that an automorphism sends squares to squares, shows that the subgroup
+    of squares of $C_4 \times C_2$, which is $\lbrace (e, e), (a^2, e) \rbrace$, is one. Part (a) is used
+    with inner automorphisms of a larger group in [[grp.products.semidirect-isomorphism-criterion]]. In
+    $V_4$ the automorphisms permute the three subgroups of order $2$ in all possible ways, in agreement
+    with all three quotients being isomorphic.

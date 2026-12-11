@@ -1,0 +1,35 @@
+id: x.grp.homs.first-isomorphism.10.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** The missing step: *the set $G/N$ has $[G : N] = \lvert H \rvert$ elements, so $g$ is a surjective map between two finite sets of the same size, and such a map is injective.*
+
+  The reason: if a surjection between finite sets of equal size sent two elements to the same place, its image would have fewer elements than its target. The last line of the proof is the final sentence of part 2 of [[grp.homs.quotient-universal-property]].
+source:
+  path: lessons/groups/homomorphisms/05-first-isomorphism.md
+  first: 798
+  last: 821
+solves: x.grp.homs.first-isomorphism.10
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.compare-sizes-to-force-equality]], after [[tech.factor-through-the-quotient]].'
+- atom: tech.factor-through-the-quotient
+  citation: '[[tech.compare-sizes-to-force-equality]], after [[tech.factor-through-the-quotient]].'
+references:
+- grp.free.presentation
+- grp.free.von-dyck
+- grp.homs.quotient-universal-property
+- grp.order.finite-injective-iff-surjective
+- tech.compare-sizes-to-force-equality
+- tech.factor-through-the-quotient
+annotations:
+  technique_note:
+  - '[[tech.compare-sizes-to-force-equality]], after [[tech.factor-through-the-quotient]].'
+  related_uses:
+  - 'This is how a group given by generators and relations is identified: the relations give a normal
+    subgroup inside the kernel of a surjection onto a known group, a normal form bounds the index, and
+    the count closes the gap ([[grp.free.von-dyck]], [[grp.free.presentation]]). The fact about finite
+    sets is [[grp.order.finite-injective-iff-surjective]]. For infinite groups the claim fails: with $G
+    = H = \mathbb{T}$, $f(z) = z^2$ and $N = \lbrace 1 \rbrace$, the index of $N$ and the order of $H$
+    are the same infinite cardinal and $N \ne \ker f = \lbrace 1, -1 \rbrace$.'

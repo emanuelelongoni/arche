@@ -1,0 +1,15 @@
+id: grp.permutations.false-power-of-a-cycle-is-a-cycle.witness
+kind: witness
+cluster: permutations
+status: draft
+body: |-
+  $(1\,2\,3\,4)^2 = (1\,3)(2\,4)$, a product of two disjoint transpositions.
+
+  *Where the argument fails.* Part 2 of [[grp.permutations.power-of-a-cycle]]: $c^m$ is a single cycle only when $\gcd(k, m) = 1$ (or the identity when $k$ divides $m$). For a prime length $k$ every exponent is coprime to $k$ or a multiple of it, which is why prime-length examples mislead.
+source:
+  path: lessons/groups/permutations/02-order-and-cycle-type.md
+  first: 360
+  last: 368
+refutes: grp.permutations.false-power-of-a-cycle-is-a-cycle
+references:
+- grp.permutations.power-of-a-cycle

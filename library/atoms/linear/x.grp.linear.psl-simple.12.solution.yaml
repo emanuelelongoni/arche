@@ -1,0 +1,47 @@
+id: x.grp.linear.psl-simple.12.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  (a) Write $G = GL_n(\mathbb{F}_q)$, $S = SL_n(\mathbb{F}_q)$, $Z_S = Z(S)$, $d = \gcd(n, q - 1)$. The chain $\lbrace I \rbrace \le Z_S < S \le G$ consists of normal subgroups of $G$, with
+
+  $$Z_S \cong C_d, \qquad S/Z_S = PSL_n(\mathbb{F}_q) \text{ simple}, \qquad G/S \cong \mathbb{F}_q^\ast \cong C_{q-1} .$$
+
+  A cyclic group of order $m$ has a composition series whose factors are the groups $C_p$, one for each prime factor $p$ of $m$ counted with multiplicity ([[grp.series.composition-series-of-cyclic-groups]]). Refining the chain inside $Z_S$ and between $S$ and $G$ accordingly gives a composition series of $G$, and by the Jordan–Hölder theorem ([[grp.series.jordan-holder]]) its factors are the composition factors of $G$:
+
+  - $PSL_n(\mathbb{F}_q)$, once;
+  - $C_p$ for each prime $p$ dividing $q - 1$, counted with its multiplicity in $q - 1$;
+  - $C_p$ for each prime $p$ dividing $\gcd(n, q - 1)$, counted with its multiplicity in $\gcd(n, q - 1)$.
+
+  (b) $GL_2(\mathbb{F}_5)$: $q - 1 = 4$, $d = 2$: factors $C_2, C_2$; $C_2$; $PSL_2(\mathbb{F}_5)$. Check: $2 \cdot 2 \cdot 2 \cdot 60 = 480$.
+
+  $GL_2(\mathbb{F}_9)$: $q - 1 = 8$, $d = 2$: factors $C_2, C_2, C_2$; $C_2$; $PSL_2(\mathbb{F}_9)$. Check: $16 \cdot 360 = 5760$.
+
+  $GL_3(\mathbb{F}_4)$: $q - 1 = 3$, $d = 3$: factors $C_3$; $C_3$; $PSL_3(\mathbb{F}_4)$. Check: $9 \cdot 20160 = 181440$.
+
+  $GL_3(\mathbb{F}_2)$: $q - 1 = 1$: the single factor $PSL_3(\mathbb{F}_2) = GL_3(\mathbb{F}_2)$, of order $168$.
+
+  (c) $PSL_2(\mathbb{F}_3)$ is not simple, so the middle step of the chain must itself be refined: by Exercise 11 the factors are $C_2, C_2, C_2, C_2, C_3$ (four of order $2$ and one of order $3$; $16 \cdot 3 = 48$). All are abelian, in agreement with $GL_2(\mathbb{F}_3)$ being solvable.
+source:
+  path: lessons/groups/linear/10-psl-simple.md
+  first: 911
+  last: 945
+solves: x.grp.linear.psl-simple.12
+techniques:
+- atom: tech.assemble-from-normal-subgroup-and-quotient
+  citation: '[[tech.assemble-from-normal-subgroup-and-quotient]]: the solution refines one chain of normal
+    subgroups and reads off its factors.'
+references:
+- grp.linear.eg-composition-factors-of-gl2-f7
+- grp.series.composition-factors-of-symmetric-groups
+- grp.series.composition-series-of-cyclic-groups
+- grp.series.composition-series-through-a-normal-subgroup
+- grp.series.jordan-holder
+- tech.assemble-from-normal-subgroup-and-quotient
+annotations:
+  technique_note:
+  - '[[tech.assemble-from-normal-subgroup-and-quotient]]: the solution refines one chain of normal subgroups
+    and reads off its factors.'
+  related_uses:
+  - '[[grp.linear.eg-composition-factors-of-gl2-f7]]; [[grp.series.composition-factors-of-symmetric-groups]]
+    does the same for $S_n$, with one factor $A_n$ and one $C_2$; [[grp.series.composition-series-through-a-normal-subgroup]].'

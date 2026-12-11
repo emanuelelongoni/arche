@@ -1,0 +1,44 @@
+id: x.grp.order.mixed-sheet.12.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.**
+
+  | $H$ | normal closure | core | normaliser | double centraliser |
+  |---|---|---|---|---|
+  | $\lbrace e \rbrace$ | $\lbrace e \rbrace$ | $\lbrace e \rbrace$ | $D_4$ | $Z$ |
+  | $Z$ | $Z$ | $Z$ | $D_4$ | $Z$ |
+  | $\langle s \rangle$, $\langle r^2 s \rangle$ | $K_1$ | $\lbrace e \rbrace$ | $K_1$ | $K_1$ |
+  | $\langle rs \rangle$, $\langle r^3 s \rangle$ | $K_2$ | $\lbrace e \rbrace$ | $K_2$ | $K_2$ |
+  | $\langle r \rangle$ | $\langle r \rangle$ | $\langle r \rangle$ | $D_4$ | $\langle r \rangle$ |
+  | $K_1$ | $K_1$ | $K_1$ | $D_4$ | $K_1$ |
+  | $K_2$ | $K_2$ | $K_2$ | $D_4$ | $K_2$ |
+  | $D_4$ | $D_4$ | $D_4$ | $D_4$ | $D_4$ |
+
+  The normal subgroups are $\lbrace e \rbrace$, $Z$, $\langle r \rangle$, $K_1$, $K_2$ and $D_4$; for these the normal closure and the core are the subgroup itself, and the normaliser is $D_4$. $\langle s \rangle$ is not normal, as $r s r^{-1} = r^2 s$; its normal closure contains $s$ and $r^2 s$, hence $r^2$, so it is $K_1$, which is normal; its two conjugates meet in $\lbrace e \rbrace$, so its core is trivial; its normaliser contains $K_1$ (abelian of order $4$) and is not $D_4$, so it is $K_1$. The other three reflections behave the same way, $rs$ and $r^3 s$ lying in $K_2$. For the centralisers: $C(\lbrace e \rbrace) = D_4$ and $C(D_4) = Z$; $C(Z) = D_4$; for $H$ abelian of order $4$, $C(H) = H$, since $H \le C(H)$ and $C(H) \ne D_4$; and $C(\langle s \rangle) = K_1$, so $C(C(\langle s \rangle)) = C(K_1) = K_1$.
+
+  *Properties.* The normal closure and the double centraliser are closure operators: each is order-preserving, contains $H$ and is idempotent ([[grp.order.eg-normal-closures]], [[grp.order.galois-closure]]). The core is an interior operator ([[grp.order.eg-core-as-interior]]). The normaliser contains $H$ but preserves neither order nor idempotence: $\lbrace e \rbrace \le \langle s \rangle$ while $N(\lbrace e \rbrace) = D_4 \not\le K_1 = N(\langle s \rangle)$, and $N(N(\langle s \rangle)) = N(K_1) = D_4 \ne K_1$. The script checks every entry and every property on all ten subgroups.
+source:
+  path: lessons/groups/order/13-mixed-sheet.md
+  first: 654
+  last: 682
+solves: x.grp.order.mixed-sheet.12
+techniques:
+- atom: tech.combine-all-conjugates
+  citation: '[[tech.combine-all-conjugates]]: normal closures and cores are computed from the conjugates
+    of each subgroup.'
+references:
+- grp.order.eg-core-as-interior
+- grp.order.eg-normal-closures
+- grp.order.false-double-centraliser
+- grp.order.false-normaliser-is-monotone
+- grp.order.galois-closure
+- tech.combine-all-conjugates
+- x.grp.order.closure-operator.05
+annotations:
+  technique_note:
+  - '[[tech.combine-all-conjugates]]: normal closures and cores are computed from the conjugates of each
+    subgroup.'
+  related_uses:
+  - '[[grp.order.false-normaliser-is-monotone]]; [[grp.order.false-double-centraliser]]; [[x.grp.order.closure-operator.05]].'

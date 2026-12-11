@@ -1,0 +1,18 @@
+id: grp.sylow.index-below-p
+kind: statement
+cluster: sylow
+status: draft
+body: |-
+  **Theorem (index smaller than the prime).** If $|G| = p^a m$ with $a \ge 1$ and $1 \le m < p$, then $G$ has exactly one Sylow $p$-subgroup, and it is normal. In particular every group of order $p^a$, $2p^a$, $3p^a$, ..., $(p-1)p^a$ has a normal Sylow $p$-subgroup.
+
+  The hypothesis $p \nmid m$ is automatic here, since $1 \le m < p$.
+source:
+  path: lessons/groups/sylow/07-forcing-a-normal-sylow.md
+  first: 127
+  last: 131
+references: []
+relations:
+- relation: specialises
+  target: grp.sylow.forced-means-normal
+  reason: If m < p then every divisor of m greater than 1 lies strictly between 1 and p and so is not
+    1 modulo p; the order is forced at p.

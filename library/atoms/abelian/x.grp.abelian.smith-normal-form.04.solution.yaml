@@ -1,0 +1,34 @@
+id: x.grp.abelian.smith-normal-form.04.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) True.
+
+  (a) The $1 \times 2$ matrix $(3 \ \ 5)$ has Smith normal form $(1 \ \ 0)$, since $\gcd(3, 5) = 1$ ([[grp.abelian.smith-normal-form-unique]]: $d_1 = \Delta_1 = 1$). By [[grp.abelian.quotient-from-the-diagonal]] the quotient is $C_1 \times \mathbb{Z} \cong \mathbb{Z}$, which is torsion-free. Directly: $(x, y) \mapsto 5x - 3y$ maps $\mathbb{Z}^2$ onto $\mathbb{Z}$, since it sends $(2, 3)$ to $1$, and its kernel is $\langle (3, 5) \rangle$, because $5x = 3y$ forces $3 \mid x$, say $x = 3t$, and then $y = 5t$.
+
+  (b) $(1, 0)$ and $(-1, 1)$ have infinite order, and their sum $(0, 1)$ has order $2$. The set is not closed under addition.
+
+  (c) $(2, 4, 6) = 2(1, 2, 3)$, and $(1, 2, 3)$ is part of a basis of $\mathbb{Z}^3$ (with $e_2, e_3$: the matrix with these rows has determinant $1$). So the quotient is $C_2 \times \mathbb{Z}^2$, whose torsion subgroup $C_2 \times \lbrace 0 \rbrace$ has two elements; in $\mathbb{Z}^3 / \langle (2, 4, 6) \rangle$ they are the classes of $0$ and of $(1, 2, 3)$.
+source:
+  path: lessons/groups/abelian/10-smith-normal-form.md
+  first: 752
+  last: 775
+solves: x.grp.abelian.smith-normal-form.04
+techniques:
+- atom: tech.diagonalise-the-relation-matrix
+  citation: '[[tech.diagonalise-the-relation-matrix]] in (a) and (c); in (b) none from the registry: a
+    witness found by adding a torsion element to an element of infinite order.'
+references:
+- grp.abelian.false-complement-of-torsion-unique
+- grp.abelian.quotient-from-the-diagonal
+- grp.abelian.smith-normal-form-unique
+- tech.diagonalise-the-relation-matrix
+annotations:
+  technique_note:
+  - '[[tech.diagonalise-the-relation-matrix]] in (a) and (c); in (b) none from the registry: a witness
+    found by adding a torsion element to an element of infinite order.'
+  related_uses:
+  - Part (b) is the reason the free part of a finitely generated abelian group is a complement chosen
+    up to isomorphism and not a subgroup defined from $G$ ([[grp.abelian.false-complement-of-torsion-unique]]);
+    part (a) is the case $\gcd = 1$ of Exercise 5(a).

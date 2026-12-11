@@ -1,0 +1,28 @@
+id: x.grp.solvable.mixed-sheet.18.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  **Answer.** Step 4: normality is not transitive. A subgroup normal in a normal subgroup need not be normal in the group.
+
+  *Witness.* $G = A_4$ and $N = V_4$. $V_4$ is supersolvable ($V_4 > \langle (1\,2)(3\,4) \rangle > 1$, with terms normal in the abelian group $V_4$ and factors of order $2$), and $A_4/V_4$ has order $3$, so it is cyclic. But $A_4$ is not supersolvable: its normal subgroups are $1$, $V_4$, $A_4$, none of the non-trivial ones cyclic ([[grp.solvable.eg-a4-not-supersolvable]]). At step 4, $M_1 = \langle (1\,2)(3\,4) \rangle$ is normal in $V_4$ but not in $A_4$: conjugation by $(1\,2\,3)$ sends $(1\,2)(3\,4)$ to $(2\,3)(1\,4)$.
+
+  *What is true.* The proof works when the terms $M_j$ can be chosen normal in $G$; for instance when $N$ is cyclic, since then $N \ge 1$ is already such a series. So $G$ is supersolvable when $N$ is cyclic and $G/N$ is supersolvable (Exercise 22).
+source:
+  path: lessons/groups/solvable/10-mixed-sheet.md
+  first: 676
+  last: 703
+solves: x.grp.solvable.mixed-sheet.18
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]] for the witness.'
+references:
+- grp.solvable.eg-a4-not-supersolvable
+- grp.solvable.false-cyclic-subnormal-series-is-supersolvable
+- grp.solvable.false-supersolvable-closed-under-extensions
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]] for the witness.'
+  related_uses:
+  - '[[grp.solvable.false-supersolvable-closed-under-extensions]]; [[grp.solvable.false-cyclic-subnormal-series-is-supersolvable]].'

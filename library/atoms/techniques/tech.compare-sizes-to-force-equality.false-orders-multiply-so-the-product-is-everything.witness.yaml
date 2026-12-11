@@ -1,0 +1,18 @@
+id: tech.compare-sizes-to-force-equality.false-orders-multiply-so-the-product-is-everything.witness
+kind: witness
+cluster: techniques
+status: draft
+body: |-
+  $G = \mathbb{Z}/4$ and $H = K = \lbrace 0, 2 \rbrace$. Then $|H| \cdot |K| = 4 = |G|$, but $H + K = \lbrace 0, 2 \rbrace$. This is as small as a witness can be: if $H \cap K = \lbrace e \rbrace$ the statement holds (see below), so $H \cap K$ has at least $2$ elements, and then $|H|, |K| \ge 2$ and $|G| = |H||K| \ge 4$. The four-group with $H = K$ of order $2$ is the other witness of order $4$.
+
+  *The step that breaks.* The count is of the wrong set. The map $H \times K \to HK$, $(h, k) \mapsto hk$, is onto, but it is one to one only when $H \cap K = \lbrace e \rbrace$: each product is hit exactly $|H \cap K|$ times ([[grp.cosets.product-fibres]]), so $|HK| = |H||K|/|H \cap K|$ ([[grp.cosets.product-formula]]). With $H \cap K = \lbrace e \rbrace$ added as a hypothesis the statement is true, and that is how it is used in [[tech.compare-sizes-to-force-equality.eg-order-pq-is-a-product]]. For the version with normal subgroups and "internal direct product" as conclusion, see [[grp.products.false-orders-multiply-without-coprime]].
+source:
+  path: lessons/techniques/compare-sizes-to-force-equality.md
+  first: 188
+  last: 196
+refutes: tech.compare-sizes-to-force-equality.false-orders-multiply-so-the-product-is-everything
+references:
+- grp.cosets.product-fibres
+- grp.cosets.product-formula
+- grp.products.false-orders-multiply-without-coprime
+- tech.compare-sizes-to-force-equality.eg-order-pq-is-a-product

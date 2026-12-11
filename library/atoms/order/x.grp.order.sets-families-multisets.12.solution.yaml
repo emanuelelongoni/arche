@@ -1,0 +1,29 @@
+id: x.grp.order.sets-families-multisets.12.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** $n = 5$. A pair is correct exactly when one permutation has cycle type $\lbrace\!\lbrace 2, 1, 1, 1 \rbrace\!\rbrace$ and the other $\lbrace\!\lbrace 2, 2, 1 \rbrace\!\rbrace$, for instance $(1\,2)$ and $(1\,2)(3\,4)$: these are the only two cycle types in $S_5$ with the same set of parts.
+
+  Two permutations of $S_n$ are conjugate exactly when they have the same cycle type, the multiset of their cycle lengths ([[grp.permutations.conjugacy-is-cycle-type]]). So the question asks for the least $n$ with two different partitions of $n$ that use the same set of parts.
+
+  *No $n \le 4$.* List the partitions with their sets of parts. $n = 1$: $1$ ($\lbrace 1 \rbrace$). $n = 2$: $2$; $1 + 1$. $n = 3$: $3$; $2 + 1$; $1 + 1 + 1$. $n = 4$: $4$; $3 + 1$; $2 + 2$; $2 + 1 + 1$; $1 + 1 + 1 + 1$, with sets $\lbrace 4 \rbrace$, $\lbrace 1, 3 \rbrace$, $\lbrace 2 \rbrace$, $\lbrace 1, 2 \rbrace$, $\lbrace 1 \rbrace$. In each case the sets are pairwise different.
+
+  *$n = 5$.* The seven partitions $5$; $4 + 1$; $3 + 2$; $3 + 1 + 1$; $2 + 2 + 1$; $2 + 1 + 1 + 1$; $1 + 1 + 1 + 1 + 1$ have the sets of parts $\lbrace 5 \rbrace$, $\lbrace 1, 4 \rbrace$, $\lbrace 2, 3 \rbrace$, $\lbrace 1, 3 \rbrace$, $\lbrace 1, 2 \rbrace$, $\lbrace 1, 2 \rbrace$, $\lbrace 1 \rbrace$. Only $2 + 2 + 1$ and $2 + 1 + 1 + 1$ share their set, $\lbrace 1, 2 \rbrace$. Any permutation of the one type and any of the other have the same set of cycle lengths and different cycle types, so they are not conjugate; $(1\,2)$ and $(1\,2)(3\,4)$ are one such pair.
+source:
+  path: lessons/groups/order/01-sets-families-multisets.md
+  first: 711
+  last: 730
+solves: x.grp.order.sets-families-multisets.12
+techniques: []
+references:
+- grp.order.false-set-of-cycle-lengths
+- grp.permutations.conjugacy-is-cycle-type
+- grp.permutations.false-isomorphic-subgroups-of-sn-are-conjugate
+annotations:
+  technique_note:
+  - None from the registry. The search is a direct listing of partitions, after the question has been
+    translated by the theorem on conjugacy in $S_n$.
+  related_uses:
+  - This is the witness of [[grp.order.false-set-of-cycle-lengths]]. The same pair generates two subgroups
+    of order $2$ that are isomorphic and not conjugate in $S_5$ ([[grp.permutations.false-isomorphic-subgroups-of-sn-are-conjugate]]).

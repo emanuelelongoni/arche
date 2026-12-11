@@ -1,0 +1,41 @@
+id: x.grp.pgroups.normal-meets-centre.04.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** There are $p + 4$ normal subgroups: $1$; the centre $Z = \lbrace (0, 0, c) \rbrace$, of order $p$; the $p + 1$ subgroups $K_\ell = \lbrace (a, b, c) : (a, b) \in \ell \rbrace$ of order $p^2$, one for each line $\ell$ through the origin in $\mathbb{F}_p^2$; and $H_p$. Every one except $1$ meets $Z$ in all of $Z$.
+
+  *The centre.* $(a, b, c)$ commutes with $(a', b', c')$ exactly when $a b' = a' b$; this holds for all $a', b'$ exactly when $a = b = 0$. So $Z$ has order $p$, and $H_p$ is not abelian.
+
+  *Order $p$.* A normal subgroup of order $p$ lies in $Z$ by [[grp.pgroups.normal-of-order-p-central]], and $|Z| = p$, so it equals $Z$.
+
+  *Order $p^2$.* A subgroup $K$ of order $p^2$ has index $p$, the smallest prime dividing $p^3$, so it is normal ([[grp.actions.smallest-prime-index]]). Being normal and non-trivial, it meets $Z$ in more than the identity ([[grp.pgroups.normal-meets-centre]]), and as $|Z| = p$ it contains $Z$. The map $(a, b, c) \mapsto (a, b)$ is a homomorphism onto $\mathbb{F}_p^2$, by the multiplication rule, with kernel $Z$; so $H_p / Z \cong C_p \times C_p$. By [[grp.homs.correspondence]], the subgroups of $H_p$ containing $Z$ correspond to the subgroups of $\mathbb{F}_p^2$, and those of order $p^2$ to the subgroups of order $p$ of $\mathbb{F}_p^2$. There are $p + 1$ of these, the lines through the origin ([[grp.pgroups.subgroups-of-order-p-squared-group]]). Their preimages are the $K_\ell$.
+
+  *Total.* $1 + 1 + (p + 1) + 1 = p + 4$. For $p = 2$ this is $6$, and indeed $H_2 \cong D_4$, whose six normal subgroups are listed in the pair; for $p = 3$ it is $7$.
+source:
+  path: lessons/groups/pgroups/03-normal-meets-centre.md
+  first: 493
+  last: 514
+solves: x.grp.pgroups.normal-meets-centre.04
+techniques:
+- atom: tech.lift-from-a-quotient
+  citation: '[[tech.use-the-smallest-prime-divisor]], [[tech.lift-from-a-quotient]].'
+- atom: tech.use-the-smallest-prime-divisor
+  citation: '[[tech.use-the-smallest-prime-divisor]], [[tech.lift-from-a-quotient]].'
+references:
+- grp.actions.smallest-prime-index
+- grp.homs.correspondence
+- grp.pgroups.counting-normal-subgroups
+- grp.pgroups.maximal-subgroups
+- grp.pgroups.normal-meets-centre
+- grp.pgroups.normal-of-order-p-central
+- grp.pgroups.subgroups-of-order-p-squared-group
+- tech.lift-from-a-quotient
+- tech.use-the-smallest-prime-divisor
+annotations:
+  technique_note:
+  - '[[tech.use-the-smallest-prime-divisor]], [[tech.lift-from-a-quotient]].'
+  related_uses:
+  - 'That every subgroup of index $p$ in a $p$-group is normal is part of [[grp.pgroups.maximal-subgroups]].
+    Counting the normal subgroups of a given order modulo $p$ is [[grp.pgroups.counting-normal-subgroups]]:
+    here $p + 1 \equiv 1 \pmod p$.'

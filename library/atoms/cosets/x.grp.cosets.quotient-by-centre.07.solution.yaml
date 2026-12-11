@@ -1,0 +1,25 @@
+id: x.grp.cosets.quotient-by-centre.07.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** Step (2).
+
+  $C_G(x) = G$ exactly when $x$ is central (part 2 of [[grp.cosets.centraliser-sandwich]]), and every group has at least one central element, $e$. So (2) is false for every $x \in Z(G)$. The claim itself is false: $D_4$ has $40$ commuting pairs out of $64$, more than half ([[grp.cosets.eg-commuting-fractions]]). Correcting (2) to "for $x \notin Z(G)$" gives the bound $|G|(|G| + |Z(G)|)/2$ and then $\frac58 |G|^2$ ([[grp.cosets.commuting-probability]]). $S_3$ has exactly $18$ commuting pairs out of $36$, so it meets the false bound with equality; that is why small examples can make the claim look right.
+source:
+  path: lessons/groups/cosets/13-quotient-by-centre.md
+  first: 560
+  last: 579
+solves: x.grp.cosets.quotient-by-centre.07
+techniques: []
+references:
+- grp.cosets.centraliser-sandwich
+- grp.cosets.commuting-probability
+- grp.cosets.commuting-probability.proof-bound-centralisers-and-centre
+- grp.cosets.eg-commuting-fractions
+annotations:
+  technique_note:
+  - None from the registry. The solution finds the elements to which step (2) does not apply.
+  related_uses:
+  - The corrected count is [[grp.cosets.commuting-probability.proof-bound-centralisers-and-centre]]; Exercise
+    19 refines it.

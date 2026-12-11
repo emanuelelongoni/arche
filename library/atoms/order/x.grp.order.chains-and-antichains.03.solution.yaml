@@ -1,0 +1,29 @@
+id: x.grp.order.chains-and-antichains.03.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  Every $x \in C$ satisfies $a \le x \le b$, since $a$ and $b$ are the least and greatest elements of $C$; every $y \in D$ satisfies $b \le y \le c$.
+
+  *A chain.* $C \cup D$ is non-empty. Take two of its elements. If both lie in $C$, or both in $D$, they are comparable because $C$ and $D$ are chains. If $x \in C$ and $y \in D$, then $x \le b \le y$, so $x \le y$ by transitivity.
+
+  *Least element $a$.* $a \in C \cup D$. For $x \in C$, $a \le x$. For $y \in D$, $a \le b \le y$. So $a$ lies below everything in $C \cup D$.
+
+  *Greatest element $c$.* In the same way, $c \in D$, $y \le c$ for $y \in D$, and $x \le b \le c$ for $x \in C$.
+
+  *The intersection.* $b$ lies in both. If $x \in C \cap D$, then $x \le b$ from $C$ and $b \le x$ from $D$, so $x = b$ by antisymmetry. $\blacksquare$
+source:
+  path: lessons/groups/order/06-chains-and-antichains.md
+  first: 521
+  last: 542
+solves: x.grp.order.chains-and-antichains.03
+techniques: []
+references:
+- grp.order.covering-and-hasse
+annotations:
+  technique_note:
+  - None from the registry. The proof splits the pairs of elements into cases and applies transitivity
+    through $b$.
+  related_uses:
+  - Proof B of [[grp.order.covering-and-hasse]] joins two chains of covers end to end in the same way;
+    Exercise 4 uses this exercise to build a maximal chain from two.

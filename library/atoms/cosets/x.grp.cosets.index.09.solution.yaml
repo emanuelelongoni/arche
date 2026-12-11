@@ -1,0 +1,30 @@
+id: x.grp.cosets.index.09.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** (b) The products are $e$, $r^2 s$, $r^4$, $rs$, $r^5$, $r^3 s$.
+
+  (a) $H$ consists of the elements $r^i$ and $r^i s$ with $i$ even, so its other left coset is the set of those with $i$ odd; $e \in H$ and $rs$ is in the other coset. The left cosets of $K$ in $H$ are $K = \lbrace e, s \rbrace$, $r^2 K = \lbrace r^2, r^2 s \rbrace$ and $r^4 K = \lbrace r^4, r^4 s \rbrace$, and $T$ has one element in each.
+
+  (b) From $s r s^{-1} = r^{-1}$ and $s = s^{-1}$ we get $s r^j = r^{-j} s$ for every $j$. So
+  $$rs \cdot r^2 s = r \cdot r^{-2} s s = r^{-1} = r^5, \qquad rs \cdot r^4 = r \cdot r^{-4} s = r^{-3} s = r^3 s ,$$
+  and the other four products are $e$, $r^2 s$, $r^4$ and $rs$. The left cosets of $K$ are $r^i K = \lbrace r^i, r^i s \rbrace$ for $0 \le i \le 5$, and the six products lie in $r^0 K, r^2 K, r^4 K, r^1 K, r^5 K, r^3 K$ respectively: one in each, as [[grp.cosets.transversal-product]] requires. The count $6 = 2 \times 3$ is the tower law for $K \le H \le D_6$.
+source:
+  path: lessons/groups/cosets/03-index.md
+  first: 535
+  last: 557
+solves: x.grp.cosets.index.09
+techniques: []
+references:
+- grp.cosets.transversal-product
+- grp.free.coset-enumeration
+- grp.free.dihedral-presentation
+- grp.zoo.dn
+annotations:
+  technique_note:
+  - None from the registry. The products are computed from the relation $s r^j = r^{-j} s$ and compared
+    with a list of cosets.
+  related_uses:
+  - The relation $s r^j = r^{-j} s$ is the normal form of the dihedral group ([[grp.zoo.dn]], [[grp.free.dihedral-presentation]]).
+    Computing with chosen coset representatives is also the first step of [[grp.free.coset-enumeration]].

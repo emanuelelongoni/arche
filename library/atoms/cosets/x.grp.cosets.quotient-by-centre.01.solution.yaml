@@ -1,0 +1,42 @@
+id: x.grp.cosets.quotient-by-centre.01.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.**
+
+  | Group | Order | Order of centre | Classes | Commuting pairs | Fraction |
+  |---|---|---|---|---|---|
+  | $A_4$ | 12 | 1 | 4 | 48 | 1/3 |
+  | $D_5$ | 10 | 1 | 4 | 40 | 2/5 |
+  | $S_4$ | 24 | 1 | 5 | 120 | 5/24 |
+
+  In each case the number of commuting pairs is the number of classes times the order of the group ([[grp.cosets.commuting-probability]]), so only the classes need counting.
+
+  *$A_4$.* The classes are $\lbrace e \rbrace$, the three products of two disjoint transpositions, and the eight 3-cycles split into two classes of four ([[grp.cosets.eg-classes-of-small-groups]]). Only $e$ has a class of size $1$, so the centre is trivial. Pairs: $4 \times 12 = 48$, out of $144$.
+
+  *$D_5$.* With $r$ a rotation of order $5$ and $s$ a reflection, the classes are $\lbrace e \rbrace$, $\lbrace r, r^4 \rbrace$, $\lbrace r^2, r^3 \rbrace$ and the five reflections ([[grp.cosets.eg-classes-of-dn]], $n$ odd). The centre is trivial. Pairs: $4 \times 10 = 40$, out of $100$.
+
+  *$S_4$.* One class for each cycle type: $e$, transpositions ($6$), products of two disjoint transpositions ($3$), 3-cycles ($8$), 4-cycles ($6$) ([[grp.permutations.conjugacy-is-cycle-type]]). The centre is trivial. Pairs: $5 \times 24 = 120$, out of $576$.
+
+  All three fractions are below $5/8$, as they must be.
+source:
+  path: lessons/groups/cosets/13-quotient-by-centre.md
+  first: 407
+  last: 436
+solves: x.grp.cosets.quotient-by-centre.01
+techniques: []
+references:
+- grp.cosets.commuting-probability
+- grp.cosets.eg-classes-of-dn
+- grp.cosets.eg-classes-of-small-groups
+- grp.cosets.eg-commuting-fractions
+- grp.permutations.conjugacy-is-cycle-type
+- x.grp.cosets.centre-and-centralisers.16
+annotations:
+  technique_note:
+  - None from the registry. The solution applies the formula $|P| = k|G|$ proved in [[grp.cosets.commuting-probability]]
+    and counts classes from known lists.
+  related_uses:
+  - '[[grp.cosets.eg-commuting-fractions]] for $S_3$, $D_4$ and $Q_8$; [[x.grp.cosets.centre-and-centralisers.16]]
+    for all $D_n$.'

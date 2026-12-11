@@ -1,0 +1,14 @@
+id: grp.homs.false-third-without-containment.witness
+kind: witness
+cluster: homomorphisms
+status: draft
+body: |-
+  The smallest: $G = N = C_2$ and $M$ trivial. Then $MN = G$, so the left side is trivial, while $G/M \cong C_2$. A less degenerate one: $G = C_6 = \langle a \rangle$, $N = \langle a^3 \rangle$ of order $2$, $M = \langle a^2 \rangle$ of order $3$. Then $MN = G$ and the left side is trivial, while $G/M$ has order $2$.
+
+  *Where the argument fails.* The map $aN \mapsto aM$ is not well defined: in $C_6$, $N = a^3 N$, but $M \ne a^3 M$ because $a^3 \notin M$. The universal property needs $N \subseteq \ker(G \to G/M) = M$. What is true, by the third theorem for the nested pair $N \le MN$: $(G/N)/(MN/N) \cong G/MN$. Exercise 8 is a proof of the false statement with the wrong step to be found.
+source:
+  path: lessons/groups/homomorphisms/07-correspondence.md
+  first: 483
+  last: 491
+refutes: grp.homs.false-third-without-containment
+references: []

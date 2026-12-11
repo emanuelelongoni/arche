@@ -1,0 +1,57 @@
+id: grp.series.refine-to-composition-series.proof-refine-against-a-composition-series
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof A of the theorem on refining to a composition series: against a composition series.**
+
+  *Idea.* Refine the given series and a composition series until they are equivalent. A composition series cannot be properly refined, so its refinement only repeats terms and has exactly $n$ non-trivial factors, all simple. The refinement of the given series then has the same non-trivial factors, and deleting its repetitions leaves a composition series.
+
+  *Part 1.* Let $\mathcal{C} : G = C_0 > C_1 > \cdots > C_n = 1$ be a composition series and $\mathcal{S} : G = S_0 > S_1 > \cdots > S_k = 1$ a subnormal series without repeated terms. If $G = 1$, both have length $0$ (a series of the trivial group without repetition has the single term $1$), and $\mathcal{S}$ is itself a composition series. Let $G \ne 1$, so $n, k \ge 1$. By [[grp.series.schreier-refinement]] there are subnormal refinements $\mathcal{C}^\ast$ of $\mathcal{C}$ and $\mathcal{S}^\ast$ of $\mathcal{S}$ that are equivalent, of a common length $\ell$.
+
+  *Every term of $\mathcal{C}^\ast$ is a term of $\mathcal{C}$.* A composition series has no repeated terms, and by [[grp.series.composition-iff-unrefinable]] it has no proper refinement that is a subnormal series. The series $\mathcal{C}^\ast$ is a subnormal refinement of $\mathcal{C}$, so it is not proper: every term of $\mathcal{C}^\ast$ is a term of $\mathcal{C}$.
+
+  *$\mathcal{C}^\ast$ has exactly $n$ non-trivial factors, the factors of $\mathcal{C}$.* Since $\mathcal{C}^\ast$ refines $\mathcal{C}$, there are positions $0 = j_0 < j_1 < \cdots < j_n = \ell$ with $C^\ast_{j_i} = C_i$ ([[grp.series.refinement]]); $C_i$ may stand at other positions too, but we use these. Fix $i < n$ and put $p = j_i$ and $q = j_{i+1}$. A term $C^\ast_r$ with $p \le r \le q$ satisfies $C_{i+1} \le C^\ast_r \le C_i$ and is a term $C_s$ of $\mathcal{C}$; since $\mathcal{C}$ decreases strictly, $s = i$ or $s = i + 1$. So positions $p, \dots, q$ hold $C_i$ some number of times and then $C_{i+1}$ some number of times; exactly one of the $q - p$ factors at positions $p, \dots, q - 1$ is $C_i / C_{i+1}$, which is simple, and the others are trivial. The ranges $j_i \le r < j_{i+1}$, for $0 \le i < n$, divide the factor positions $0, \dots, \ell - 1$ among themselves, each position in exactly one range. Over all $i$: $n$ simple factors and $\ell - n$ trivial ones.
+
+  *The refinement of $\mathcal{S}$.* By the equivalence, $\mathcal{S}^\ast$ also has $n$ factors isomorphic to simple groups, hence simple, and $\ell - n$ trivial factors. Let $\mathcal{S}^{\ast\ast}$ be the reduced series of $\mathcal{S}^\ast$ (delete repeated terms, as in Proof A of the refinement theorem). It is a subnormal series without repetition whose factors are the $n$ non-trivial factors of $\mathcal{S}^\ast$, all simple: a composition series of $G$. It refines $\mathcal{S}$, because $\mathcal{S}$ has no repeated terms and the reduced series keeps one copy of each term, in order. Since $\mathcal{S}$ is a subsequence of $\mathcal{S}^{\ast\ast}$, which has length $n$, we get $k \le n$.
+
+  *Part 2, subnormal subgroups.* Let $A$ be a subnormal subgroup of $G$. If $A = 1$, the series $1$ of length $0$ is a composition series of $A$. Otherwise there is a chain $A = A_d \trianglelefteq A_{d-1} \trianglelefteq \cdots \trianglelefteq A_0 = G$ ([[grp.series.subnormal-subgroup]]). Append the term $1$ and delete repeated terms: the result is a subnormal series of $G$ without repetition that has $A$ as a term. By part 1 it refines to a composition series $\mathcal{C}'$ of $G$, and $A$, being a term of the series refined, is a term of $\mathcal{C}'$, say $A = C'_p$. Then $A = C'_p > C'_{p+1} > \cdots > C'_n = 1$ is a subnormal series of $A$ whose factors are factors of $\mathcal{C}'$, so simple: a composition series of $A$.
+
+  *Part 2, quotients.* Let $N \trianglelefteq G$. If $N = G$, the trivial group $G/N$ has the composition series of length $0$. Otherwise $G > N \ge 1$, with the last term deleted if $N = 1$, is a subnormal series without repetition; refine it to a composition series $\mathcal{C}'$ of $G$ with $N = C'_p$. By part 2 of [[grp.series.splicing-series]], with $Q_i = C'_i / N$ for $i \le p$, the series $G/N = C'_0/N > C'_1/N > \cdots > C'_p/N = 1$ is a subnormal series of $G/N$, and by part 1 of the same theorem its factors are isomorphic to $C'_i / C'_{i+1}$ for $i < p$, so they are simple. It is a composition series of $G/N$. $\blacksquare$
+source:
+  path: lessons/groups/series/04-schreier-refinement.md
+  first: 339
+  last: 358
+cited_uses:
+- atom: grp.series.composition-iff-unrefinable
+  citation: '[[grp.series.schreier-refinement]], [[grp.series.composition-iff-unrefinable]], [[grp.series.composition-series]],
+    [[grp.series.subnormal-subgroup]], [[grp.series.splicing-series]], [[grp.series.refinement]].'
+- atom: grp.series.composition-series
+  citation: '[[grp.series.schreier-refinement]], [[grp.series.composition-iff-unrefinable]], [[grp.series.composition-series]],
+    [[grp.series.subnormal-subgroup]], [[grp.series.splicing-series]], [[grp.series.refinement]].'
+- atom: grp.series.refinement
+  citation: '[[grp.series.schreier-refinement]], [[grp.series.composition-iff-unrefinable]], [[grp.series.composition-series]],
+    [[grp.series.subnormal-subgroup]], [[grp.series.splicing-series]], [[grp.series.refinement]].'
+- atom: grp.series.schreier-refinement
+  citation: '[[grp.series.schreier-refinement]], [[grp.series.composition-iff-unrefinable]], [[grp.series.composition-series]],
+    [[grp.series.subnormal-subgroup]], [[grp.series.splicing-series]], [[grp.series.refinement]].'
+- atom: grp.series.splicing-series
+  citation: '[[grp.series.schreier-refinement]], [[grp.series.composition-iff-unrefinable]], [[grp.series.composition-series]],
+    [[grp.series.subnormal-subgroup]], [[grp.series.splicing-series]], [[grp.series.refinement]].'
+- atom: grp.series.subnormal-subgroup
+  citation: '[[grp.series.schreier-refinement]], [[grp.series.composition-iff-unrefinable]], [[grp.series.composition-series]],
+    [[grp.series.subnormal-subgroup]], [[grp.series.splicing-series]], [[grp.series.refinement]].'
+legacy_target: grp.series.refine-to-composition-series
+references:
+- grp.series.composition-iff-unrefinable
+- grp.series.composition-series
+- grp.series.refinement
+- grp.series.schreier-refinement
+- grp.series.splicing-series
+- grp.series.subnormal-subgroup
+annotations:
+  uses_note:
+  - '[[grp.series.schreier-refinement]], [[grp.series.composition-iff-unrefinable]], [[grp.series.composition-series]],
+    [[grp.series.subnormal-subgroup]], [[grp.series.splicing-series]], [[grp.series.refinement]].'
+  packaging:
+  - Direct.

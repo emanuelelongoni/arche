@@ -1,0 +1,36 @@
+id: x.grp.extensions.representations-and-maschke.14.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  Write $A$ additively. Since $pa = 0$ for all $a$, the group $A$ is a vector space over $\mathbb{F}_p$ with $(k \bmod p) \cdot a = ka$, and its subgroups are exactly its subspaces ([[grp.pgroups.elementary-abelian]]). It is finite, so it has finite dimension.
+
+  Each $g \in G$ acts by an automorphism of the group $A$, which is additive and therefore commutes with multiplication by integers: $g \cdot (ka) = k(g \cdot a)$. So $g$ acts by an invertible $\mathbb{F}_p$-linear map $\rho(g)$, and the action axioms say that $\rho : G \to GL(A)$ is a homomorphism. Thus $A$ is a finite-dimensional representation of $G$ over $\mathbb{F}_p$, and $B$ is an invariant subspace.
+
+  Since $p$ does not divide $|G|$, the order $|G|$ is invertible in $\mathbb{F}_p$. By [[grp.extensions.maschke]] there is an invariant subspace $C$ with $A = B \oplus C$. Then $C$ is a subgroup, $\rho(g)C \subseteq C$ for all $g$, and applying this to $g^{-1}$ gives $g \cdot C = C$. Finally $A = B \oplus C$ says $B + C = A$ and $B \cap C = 0$, and both subgroups are normal because $A$ is abelian; that is the definition of an internal direct product. $\blacksquare$
+
+  Without the group $G$ the statement is the existence of complements in an elementary abelian group ([[grp.pgroups.elementary-abelian-complements]]). Without the hypothesis on $|G|$ it is false: Exercise 3 and [[grp.extensions.false-maschke-in-any-characteristic]] are witnesses, read as groups acting on $C_3^3$ and on $C_2^2$.
+source:
+  path: lessons/groups/extensions/10-representations-and-maschke.md
+  first: 809
+  last: 828
+solves: x.grp.extensions.representations-and-maschke.14
+techniques:
+- atom: tech.do-linear-algebra-over-fp
+  citation: '[[tech.do-linear-algebra-over-fp]].'
+references:
+- grp.extensions.false-maschke-in-any-characteristic
+- grp.extensions.maschke
+- grp.extensions.schur-zassenhaus-abelian-kernel
+- grp.linear.aut-of-elementary-abelian
+- grp.pgroups.elementary-abelian
+- grp.pgroups.elementary-abelian-complements
+- tech.do-linear-algebra-over-fp
+annotations:
+  technique_note:
+  - '[[tech.do-linear-algebra-over-fp]].'
+  related_uses:
+  - 'Lesson 05 of this cluster studies a finite group acting on an abelian group of coprime order from
+    the side of complements in an extension: [[grp.extensions.schur-zassenhaus-abelian-kernel]] divides
+    by $|Q|$ in the kernel exactly as Maschke''s theorem divides by $|G|$ in $\mathbb{F}_p$ here. The
+    dictionary between automorphisms of $C_p^n$ and matrices is [[grp.linear.aut-of-elementary-abelian]].'

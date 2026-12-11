@@ -1,0 +1,32 @@
+id: x.tech.recognise-a-product-from-inside.11.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* Steps 1 to 4 are the three checks of the move, and each can be verified. Step 5 draws a conclusion from them, and the conclusion the move allows depends on whether the second subgroup is normal too.
+
+  **Answer.** Step 5.
+
+  Steps 1 to 4 give $A_4 = V \rtimes H$, a semidirect product. It is direct only if $H$ is also normal, and it is not: conjugating by $(1\,2)(3\,4)$ relabels the cycle, giving $(2\,1\,4) = (1\,4\,2)$, which is not in $H = \lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$. Indeed the conclusion is false: $V_4 \times C_3$ is abelian and $A_4$ is not, since $(1\,2)(3\,4)$ does not commute with $(1\,2\,3)$ by the same computation. Step 5 is the false statement [[grp.products.false-one-normal-suffices]].
+source:
+  path: lessons/techniques/recognise-a-product-from-inside.md
+  first: 511
+  last: 534
+solves: x.tech.recognise-a-product-from-inside.11
+techniques:
+- atom: tech.recognise-a-product-from-inside
+  citation: '[[tech.recognise-a-product-from-inside]]: the repair is its last clause, "direct exactly
+    when $H$ is normal as well".'
+references:
+- grp.classification.eg-a4-as-v4-by-c3
+- grp.linear.false-euclidean-group-is-a-direct-product
+- grp.products.false-one-normal-suffices
+- tech.recognise-a-product-from-inside
+- tech.recognise-a-product-from-inside.eg-hexagon
+annotations:
+  technique_note:
+  - '[[tech.recognise-a-product-from-inside]]: the repair is its last clause, "direct exactly when $H$
+    is normal as well".'
+  related_uses:
+  - '[[grp.classification.eg-a4-as-v4-by-c3]]; [[grp.linear.false-euclidean-group-is-a-direct-product]],
+    the same mistake for the isometries of the plane; [[tech.recognise-a-product-from-inside.eg-hexagon]].'

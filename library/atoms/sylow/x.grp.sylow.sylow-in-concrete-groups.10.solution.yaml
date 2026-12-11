@@ -1,0 +1,31 @@
+id: x.grp.sylow.sylow-in-concrete-groups.10.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) False.
+
+  An element of a $p$-group has order a power of $p$. Conversely, an element $x$ of order $p^c$ generates a $p$-subgroup, which lies in a Sylow $p$-subgroup ([[grp.sylow.first-facts]], part (a)). So an element lies in a Sylow subgroup exactly when its order is a prime power (with $e$ in all of them).
+
+  (a) The orders in $A_5$ are $1$, $2$, $3$ and $5$ (by cycle type: $e$, $(a\,b)(c\,d)$, $3$-cycles, $5$-cycles). All are prime powers.
+
+  (b) $(1\,2)(3\,4\,5)$ has order $6$ ([[grp.permutations.order-from-cycle-type]]).
+
+  (c) Let $u$ have rows $(1, 1)$ and $(0, 1)$, of order $3$. Then $-u$ has order $6$. Since $-I$ is central, $(-u)^m = (-1)^m u^m$. For even $m$ this is $u^m$, which is $I$ exactly when $3 \mid m$. For odd $m$ it is $-u^m$, which is $I$ only if $u^m = -I$; but $u^m$ is one of $I$, $u$, $u^2$, of orders $1$ and $3$, while $-I$ has order $2$. So $(-u)^m = I$ exactly when $m$ is even and divisible by $3$. The argument uses only that $u$ has order $3$, so $-g$ has order $6$ for every $g$ of order $3$.
+source:
+  path: lessons/groups/sylow/05-sylow-in-concrete-groups.md
+  first: 641
+  last: 666
+solves: x.grp.sylow.sylow-in-concrete-groups.10
+techniques: []
+references:
+- grp.permutations.order-from-cycle-type
+- grp.sylow.eg-a5
+- grp.sylow.elements-of-order-p
+- grp.sylow.first-facts
+annotations:
+  technique_note:
+  - None from the registry. Each part reads element orders.
+  related_uses:
+  - 'The element count in [[grp.sylow.eg-a5]] shows more for $A_5$: each element other than $e$ lies in
+    exactly one Sylow subgroup. Groups in which every element has prime power order are studied in [[grp.sylow.elements-of-order-p]].'

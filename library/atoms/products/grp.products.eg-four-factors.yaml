@@ -1,0 +1,13 @@
+id: grp.products.eg-four-factors
+kind: example
+cluster: products
+status: draft
+body: |-
+  **Example (four factors: one cyclic, one not).** $G = \mathbb{Z}/2 \times \mathbb{Z}/9 \times \mathbb{Z}/13 \times \mathbb{Z}/35$ has order $2 \cdot 9 \cdot 13 \cdot 35 = 8190$. The orders $2$, $9 = 3^2$, $13$ and $35 = 5 \cdot 7$ involve the disjoint sets of primes $\lbrace 2 \rbrace$, $\lbrace 3 \rbrace$, $\lbrace 13 \rbrace$, $\lbrace 5, 7 \rbrace$, so they are pairwise coprime, and by Theorem 4 $G$ is cyclic of order $8190$. A generator is $(1, 1, 1, 1)$, whose order is $\operatorname{lcm}(2, 9, 13, 35) = 8190$.
+
+  Change $13$ to $14$: $G' = \mathbb{Z}/2 \times \mathbb{Z}/9 \times \mathbb{Z}/14 \times \mathbb{Z}/35$ has order $8820$. Now $\gcd(2, 14) = 2$ (and $\gcd(14, 35) = 7$), so $G'$ is not cyclic. In terms of element orders: every element has order dividing $\operatorname{lcm}(2, 9, 14, 35) = 630$, far below $8820$. One shared prime is enough to break cyclicity, whatever the other factors do.
+source:
+  path: lessons/groups/products/03-crt.md
+  first: 465
+  last: 469
+references: []

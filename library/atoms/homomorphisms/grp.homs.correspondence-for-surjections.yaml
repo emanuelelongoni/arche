@@ -1,0 +1,18 @@
+id: grp.homs.correspondence-for-surjections
+kind: statement
+cluster: homomorphisms
+status: draft
+body: |-
+  **Theorem (the correspondence along a surjective homomorphism).** Let $f : G \to Q$ be a surjective homomorphism with kernel $N = \ker f$.
+
+  1. $A \mapsto f(A)$ and $B \mapsto f^{-1}(B)$ are mutually inverse bijections between $\operatorname{Sub}(G;N)$ and $\operatorname{Sub}(Q)$, and both preserve inclusion. So $A \mapsto f(A)$ is a lattice isomorphism, with inverse $B \mapsto f^{-1}(B)$.
+  2. Parts 2 to 5 of [[grp.homs.correspondence]] hold with $f(A)$ in place of $A/N$. Written out, for subgroups $N \le H \le K \le G$: $\ H$ is a proper subgroup of $K$ if and only if $f(H)$ is a proper subgroup of $f(K)$; $f$ carries intersections and joins of non-empty families in $\operatorname{Sub}(G;N)$ to intersections and joins; $[K : H] = [f(K) : f(H)]$; and $H \trianglelefteq K$ if and only if $f(H) \trianglelefteq f(K)$, in which case $K/H \cong f(K)/f(H)$ by $kH \mapsto f(k)f(H)$. In particular $|f(H)| = [H:N]$, which is $|H|/|N|$ when $H$ is finite; and $A \mapsto f(A)$ is a bijection from the normal subgroups of $G$ containing $N$ to the normal subgroups of $Q$.
+
+  Surjectivity is needed: without it the preimage map is not injective ([[grp.homs.false-correspondence-without-surjectivity]]).
+source:
+  path: lessons/groups/homomorphisms/07-correspondence.md
+  first: 228
+  last: 235
+references:
+- grp.homs.correspondence
+- grp.homs.false-correspondence-without-surjectivity

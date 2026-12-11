@@ -1,0 +1,19 @@
+id: grp.order.maximal-normal-subgroup-exists
+kind: statement
+cluster: order
+status: draft
+body: |-
+  **Theorem (maximal normal subgroups and simple quotients).** Let $G$ be a finitely generated group and $N$ a proper normal subgroup of $G$. Then $N$ lies in a maximal normal subgroup $M$ of $G$, and $G/M$ is simple. In particular every non-trivial finitely generated group has a simple quotient.
+
+  A group is *simple* if it is non-trivial and its only normal subgroups are the trivial subgroup and itself ([[grp.homs.simple-group]]). The hypothesis of finite generation cannot be dropped: $\mathbb{Q}$ has no maximal normal subgroup (Exercise 10(a)).
+source:
+  path: lessons/groups/order/07-zorn.md
+  first: 188
+  last: 192
+references:
+- grp.homs.simple-group
+relations:
+- relation: uses
+  target: grp.homs.correspondence
+  reason: The quotient by a maximal normal subgroup is simple because its normal subgroups correspond
+    to normal subgroups of the group lying between the maximal normal subgroup and the group.

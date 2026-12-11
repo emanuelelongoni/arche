@@ -1,0 +1,22 @@
+id: x.grp.foundations.order-of-power.15
+kind: problem
+cluster: foundations
+status: draft
+body: |-
+  The following argument claims: *if $ab = ba$, with $|a| = m$ and $|b| = n$ finite, then $|ab|$ is the least common multiple $L$ of $m$ and $n$.* Exactly one step is wrong. Which, and why? Is the claim true?
+
+  > (1) Since $ab = ba$, $(ab)^k = a^k b^k$ for every $k \ge 1$.
+  > (2) $(ab)^L = a^L b^L = e$, since $m$ and $n$ divide $L$. So $|ab|$ is finite and divides $L$.
+  > (3) Conversely, let $k \ge 1$ with $(ab)^k = e$. Then $a^k b^k = e$, so $a^k = b^{-k}$.
+  > (4) The element $a^k$ is a power of $a$, and $b^{-k}$ is a power of $b$. An element that is a power of $a$ and also a power of $b$ is $e$. So $a^k = e = b^{-k}$.
+  > (5) Hence $m \mid k$ and $n \mid k$, so $L \mid k$.
+  > (6) By (2) and (5), $|ab| = L$.
+source:
+  path: lessons/groups/foundations/06-order-of-power.md
+  first: 805
+  last: 831
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

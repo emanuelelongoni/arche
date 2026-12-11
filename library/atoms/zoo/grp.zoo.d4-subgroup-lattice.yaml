@@ -1,0 +1,36 @@
+id: grp.zoo.d4-subgroup-lattice
+kind: statement
+cluster: zoo
+status: draft
+body: |-
+  **Theorem (the ten subgroups of $D_4$).** Write $Z = \lbrace e, r^2 \rbrace$, $C = \langle r \rangle = \lbrace e, r, r^2, r^3 \rbrace$, $K_1 = \lbrace e, r^2, s, r^2 s \rbrace$ and $K_2 = \lbrace e, r^2, rs, r^3 s \rbrace$. The subgroups of $D_4$ are exactly these ten:
+
+  - order $1$: $\lbrace e \rbrace$;
+  - order $2$: $Z$ and the four reflection subgroups $\langle s \rangle$, $\langle r^2 s \rangle$, $\langle rs \rangle$, $\langle r^3 s \rangle$;
+  - order $4$: the cyclic group $C$ and the two Klein four-groups $K_1$, $K_2$;
+  - order $8$: $D_4$.
+
+  Six are normal: $\lbrace e \rbrace$, $Z$, $C$, $K_1$, $K_2$, $D_4$. The four reflection subgroups are not normal. Ordered by inclusion ([[grp.order.poset]]), each subgroup is covered by those drawn directly above it and joined to it:
+
+  ```
+                                 D4
+                 ________________|________________
+                |                |                |
+               K1                C               K2
+             / |  \              |             /  |  \
+            /  |   \             |            /   |   \
+        <s> <r2 s>  `--------- <r2> ---------'  <rs> <r3 s>
+            \  |                 |                |  /
+             `-+-----------------+----------------+-'
+                                 |
+                                {e}
+  ```
+
+  In words: $\lbrace e \rbrace$ is covered by the five subgroups of order $2$; $\langle s \rangle$ and $\langle r^2 s \rangle$ are covered by $K_1$ only; $\langle rs \rangle$ and $\langle r^3 s \rangle$ by $K_2$ only; $Z = \langle r^2 \rangle$ by all three of $K_1$, $C$, $K_2$; and the three subgroups of order $4$ are covered by $D_4$. That is $15$ covering pairs. The five subgroups that contain $Z$ ($Z$, $K_1$, $C$, $K_2$, $D_4$) correspond to the five subgroups of $D_4 / Z \cong V_4$ ([[grp.homs.correspondence]]).
+source:
+  path: lessons/groups/zoo/06-dihedral-group-of-order-8.md
+  first: 171
+  last: 196
+references:
+- grp.homs.correspondence
+- grp.order.poset

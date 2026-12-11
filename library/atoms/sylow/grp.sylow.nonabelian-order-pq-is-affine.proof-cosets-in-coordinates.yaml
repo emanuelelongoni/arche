@@ -1,0 +1,48 @@
+id: grp.sylow.nonabelian-order-pq-is-affine.proof-cosets-in-coordinates
+kind: proof
+cluster: sylow
+status: draft
+body: |-
+  **Proof that a non-abelian group of order $pq$ is a group of affine maps.**
+
+  *Idea.* Let $G$ act on the $q$ cosets of $P$ ([[tech.act-on-cosets]]). The powers of $a$ give coordinates on the cosets, and in these coordinates the generators act by $x \mapsto x + 1$ and $x \mapsto sx$.
+
+  By part 2 of [[grp.sylow.order-pq-structure]], every element of $G$ is $a^i b^j$, so every left coset of $P$ is $a^i b^j P = a^i P$. If $a^i P = a^{i'} P$, then $a^{i - i'} \in P \cap Q = \lbrace e \rbrace$, so $i \equiv i' \pmod q$. So $i \mapsto a^i P$ is a bijection from $\mathbb{Z}/q$ to the set of left cosets of $P$.
+
+  $G$ acts on these cosets by left multiplication ([[grp.actions.coset-action]]). In the coordinate $i$:
+
+  $$a \cdot a^i P = a^{i+1} P, \qquad b \cdot a^i P = (b a^i b^{-1})\, bP = a^{si} P,$$
+
+  using part 2 of [[grp.sylow.order-pq-relation]] and $bP = P$. So $a$ acts as $\alpha \colon x \mapsto x + 1$ and $b$ acts as $\beta_s \colon x \mapsto sx$.
+
+  Let $\lambda$ be the homomorphism from $G$ to the group of permutations of $\mathbb{Z}/q$ given by this action; $\lambda(a) = \alpha$ and $\lambda(b) = \beta_s$. Since $G$ is not abelian, $s$ has order $p$ modulo $q$ ([[grp.sylow.order-pq-relation]], part 4), so $p$ divides $q - 1$ and, by part 2 of [[grp.sylow.affine-group-of-order-pq]], $\alpha$ and $\beta_s$ generate $\mathrm{Aff}_p(q)$. Since $G = \langle a, b \rangle$, the image of $\lambda$ is $\langle \alpha, \beta_s \rangle = \mathrm{Aff}_p(q)$, which has $pq = |G|$ elements. A surjection between finite sets of the same size is a bijection, so $\lambda$ is injective, the action is faithful, and $\lambda$ is an isomorphism of $G$ onto $\mathrm{Aff}_p(q)$. $\blacksquare$
+source:
+  path: lessons/groups/sylow/06-order-pq.md
+  first: 365
+  last: 382
+cited_uses:
+- atom: grp.actions.coset-action
+  citation: '[[grp.sylow.order-pq-structure]], [[grp.sylow.order-pq-relation]], [[grp.sylow.affine-group-of-order-pq]],
+    [[grp.actions.coset-action]].'
+- atom: grp.sylow.affine-group-of-order-pq
+  citation: '[[grp.sylow.order-pq-structure]], [[grp.sylow.order-pq-relation]], [[grp.sylow.affine-group-of-order-pq]],
+    [[grp.actions.coset-action]].'
+- atom: grp.sylow.order-pq-relation
+  citation: '[[grp.sylow.order-pq-structure]], [[grp.sylow.order-pq-relation]], [[grp.sylow.affine-group-of-order-pq]],
+    [[grp.actions.coset-action]].'
+- atom: grp.sylow.order-pq-structure
+  citation: '[[grp.sylow.order-pq-structure]], [[grp.sylow.order-pq-relation]], [[grp.sylow.affine-group-of-order-pq]],
+    [[grp.actions.coset-action]].'
+legacy_target: grp.sylow.nonabelian-order-pq-is-affine
+references:
+- grp.actions.coset-action
+- grp.sylow.affine-group-of-order-pq
+- grp.sylow.order-pq-relation
+- grp.sylow.order-pq-structure
+- tech.act-on-cosets
+annotations:
+  uses_note:
+  - '[[grp.sylow.order-pq-structure]], [[grp.sylow.order-pq-relation]], [[grp.sylow.affine-group-of-order-pq]],
+    [[grp.actions.coset-action]].'
+  packaging:
+  - Direct.

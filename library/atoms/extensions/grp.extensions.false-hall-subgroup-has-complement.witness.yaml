@@ -1,0 +1,19 @@
+id: grp.extensions.false-hall-subgroup-has-complement.witness
+kind: witness
+cluster: extensions
+status: draft
+body: |-
+  $G = A_5$ and $H$ a Sylow $2$-subgroup, of order $4$ and index $15$, so a Hall subgroup. A complement $K$ would have $|H||K| / |H \cap K| = 60$ ([[grp.cosets.product-formula]]), so $|K| = 15$ and $[G : K] = 4$. The action of $A_5$ on the four left cosets of $K$ gives a homomorphism $A_5 \to S_4$ ([[grp.actions.n-factorial]]) whose kernel is a normal subgroup contained in $K$, hence proper. $A_5$ is simple ([[grp.permutations.an-simple]]), so the kernel is trivial and $A_5$ embeds in $S_4$, which is impossible since $60 > 24$. No smaller group will do: every group of order below $60$ is solvable ([[grp.solvable.order-below-60-solvable]]), and in a finite solvable group a Hall $\pi$-subgroup $H$ has a complement, namely a Hall $\pi'$-subgroup $K$ ([[grp.solvable.hall-existence]]), since $|H \cap K|$ divides the coprime numbers $|H|$ and $|K|$, and then $|HK| = |H||K| = |G|$.
+
+  *Where the argument fails.* Both proofs start from the quotient $G/A$ and the action of it on $A$ by conjugation. If $H$ is not normal, $G/H$ is not a group and there is no extension to work with.
+source:
+  path: lessons/groups/extensions/05-derivations-and-schur-zassenhaus.md
+  first: 457
+  last: 465
+refutes: grp.extensions.false-hall-subgroup-has-complement
+references:
+- grp.actions.n-factorial
+- grp.cosets.product-formula
+- grp.permutations.an-simple
+- grp.solvable.hall-existence
+- grp.solvable.order-below-60-solvable

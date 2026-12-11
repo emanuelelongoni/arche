@@ -1,0 +1,24 @@
+id: grp.actions.conjugation-on-subgroups
+kind: statement
+cluster: actions
+status: draft
+body: |-
+  **Theorem (conjugation of subgroups).** Let $\mathrm{Sub}(G)$ be the set of all subgroups of $G$.
+
+  1. For $a \in G$ and $H \in \mathrm{Sub}(G)$ the set $aHa^{-1}$ is a subgroup of $G$, and $h \mapsto aha^{-1}$ is an isomorphism from $H$ onto it. In particular $|aHa^{-1}| = |H|$.
+  2. The rule $a \cdot H = aHa^{-1}$ is an action of $G$ on $\mathrm{Sub}(G)$. It restricts to an action on the set of subgroups of any one order.
+  3. The orbit of $H$ is the set of its conjugates $aHa^{-1}$, called its *conjugacy class* of subgroups. The stabiliser of $H$ is the normaliser $N_G(H)$, and $H \le N_G(H)$.
+  4. For every $a \in G$, $N_G(aHa^{-1}) = a\, N_G(H)\, a^{-1}$.
+  5. $H$ is a fixed point of the action, that is $aHa^{-1} = H$ for all $a$, exactly when $H$ is normal in $G$.
+
+  Nothing is assumed about $G$ or $H$: both may be infinite.
+source:
+  path: lessons/groups/actions/07-subgroups-and-subsets.md
+  first: 145
+  last: 155
+references: []
+relations:
+- relation: uses
+  target: grp.actions.stabilisers-conjugate
+  reason: N_G(aHa^{-1}) = a N_G(H) a^{-1} is the statement G_{a.x} = a G_x a^{-1} for the point x = H
+    of the action on subgroups.

@@ -1,0 +1,37 @@
+id: grp.nilpotent.powers-land-in-subgroups-of-finite-index.proof-climb-the-subnormal-chain
+kind: proof
+cluster: nilpotent
+status: draft
+body: |-
+  **Proof of the theorem on powers: climb down the subnormal chain.**
+
+  *Idea.* At each normal step, raising to the index of the step moves an element down one step. The indices multiply to $n$.
+
+  Let $H = H_0 \trianglelefteq H_1 \trianglelefteq \cdots \trianglelefteq H_d = G$. Each index $n_i = [H_{i+1} : H_i]$ is finite and $n_0 n_1 \cdots n_{d-1} = n$, by [[grp.cosets.index-multiplicative]] applied along the chain. For $y \in H_{i+1}$, the coset $y H_i$ is an element of the group $H_{i+1}/H_i$ of order $n_i$, so its order divides $n_i$ by [[grp.cosets.lagrange]], and $y^{n_i} \in H_i$.
+
+  Let $x \in G = H_d$. Put $y_d = x$ and $y_i = y_{i+1}^{n_i}$ for $i = d-1, \dots, 0$. By the last paragraph and induction downwards, $y_i \in H_i$ for every $i$. And $y_0 = x^{n_{d-1} \cdots n_1 n_0} = x^n$. So $x^n \in H_0 = H$. For a nilpotent $G$, every subgroup is subnormal by [[grp.nilpotent.subgroups-subnormal]]. $\blacksquare$
+
+
+  There is only one idea here that the writer knows: everything goes through the subnormal chain. For finite nilpotent groups the decomposition into Sylow subgroups ([[grp.nilpotent.direct-product-of-sylows]]) gives another view, but the $p$-group case still has to be done, and it is done by the same chain.
+source:
+  path: lessons/groups/nilpotent/05-normaliser-condition.md
+  first: 378
+  last: 391
+cited_uses:
+- atom: grp.cosets.index-multiplicative
+  citation: '[[grp.nilpotent.subgroups-subnormal]], [[grp.cosets.index-multiplicative]], [[grp.cosets.lagrange]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.nilpotent.subgroups-subnormal]], [[grp.cosets.index-multiplicative]], [[grp.cosets.lagrange]].'
+- atom: grp.nilpotent.subgroups-subnormal
+  citation: '[[grp.nilpotent.subgroups-subnormal]], [[grp.cosets.index-multiplicative]], [[grp.cosets.lagrange]].'
+legacy_target: grp.nilpotent.powers-land-in-subgroups-of-finite-index
+references:
+- grp.cosets.index-multiplicative
+- grp.cosets.lagrange
+- grp.nilpotent.direct-product-of-sylows
+- grp.nilpotent.subgroups-subnormal
+annotations:
+  uses_note:
+  - '[[grp.nilpotent.subgroups-subnormal]], [[grp.cosets.index-multiplicative]], [[grp.cosets.lagrange]].'
+  packaging:
+  - Induction down the chain.

@@ -1,0 +1,14 @@
+id: grp.order.false-union-of-well-orders.witness
+kind: witness
+cluster: order
+status: draft
+body: |-
+  In $\mathbb{Z}$ with its usual order, let $A_n = \lbrace -n, -n+1, \dots, 0 \rbrace$ for $n \in \mathbb{N}$. Each $A_n$ is finite and totally ordered, hence well-ordered; $A_n \subseteq A_{n+1}$, and the orders agree, so the $A_n$ form a chain for the weakened order. The union is the set of non-positive integers in the usual order, which has no least element. Each step adds the new element $-n-1$ *below* everything already present, so $A_n$ is not an initial segment of $A_{n+1}$.
+
+  *Where the proof fails.* At the fourth point of the chain argument: the least element $m$ of $S \cap A_i$ is least in $S$ because no $t \notin A_i$ can lie below $m$, and that is exactly the initial-segment condition.
+source:
+  path: lessons/groups/order/08-zorn-equivalents.md
+  first: 541
+  last: 549
+refutes: grp.order.false-union-of-well-orders
+references: []

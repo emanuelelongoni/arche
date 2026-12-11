@@ -1,0 +1,28 @@
+id: grp.zoo.a5-classes.proof-split-the-classes-of-s5
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof B of parts 1 and 4: the splitting criterion.**
+
+  *Idea.* An $S_5$-class inside $A_5$ stays whole in $A_5$ exactly when some odd permutation commutes with its elements, and otherwise breaks into two halves.
+
+  By [[grp.permutations.splitting-by-centraliser]], for $c \in A_5$ the $S_5$-class of $c$ is a single $A_5$-class if some odd permutation commutes with $c$, and otherwise it is the union of two $A_5$-classes of equal size, exchanged by conjugation by any odd permutation. The transposition $(1\,2)$ is odd and commutes with $(1\,2)(3\,4)$; the transposition $(4\,5)$ is odd and commutes with $(1\,2\,3)$. The centraliser of $x$ in $S_5$ is $\langle x \rangle$ ([[grp.zoo.s5-classes]]), which has no odd element. So the $15$ double transpositions and the $20$ three-cycles are classes of $A_5$, and the $24$ five-cycles form two classes of $12$, one of which is obtained from the other by conjugating by $(1\,2)$. With $\lbrace e \rbrace$ these are all the classes, and only $\lbrace e \rbrace$ has one element. Which class contains $x^2$ is part 3, proved in Proof A. $\blacksquare$
+source:
+  path: lessons/groups/zoo/11-a5-and-s5.md
+  first: 335
+  last: 346
+cited_uses:
+- atom: grp.permutations.splitting-by-centraliser
+  citation: '[[grp.permutations.splitting-by-centraliser]], [[grp.zoo.s5-classes]].'
+- atom: grp.zoo.s5-classes
+  citation: '[[grp.permutations.splitting-by-centraliser]], [[grp.zoo.s5-classes]].'
+legacy_target: grp.zoo.a5-classes
+references:
+- grp.permutations.splitting-by-centraliser
+- grp.zoo.s5-classes
+annotations:
+  uses_note:
+  - '[[grp.permutations.splitting-by-centraliser]], [[grp.zoo.s5-classes]].'
+  packaging:
+  - 'Direct: three applications of a criterion.'

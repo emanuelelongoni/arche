@@ -1,0 +1,20 @@
+id: grp.foundations.eg-subspaces-of-r3
+kind: example
+cluster: foundations
+status: draft
+body: |-
+  **Example (the subspaces of a vector space).** Let $V$ be a vector space over a field. Its subspaces form a family of subsets of $V$ closed under intersections: $V$ is a subspace, and if $u, w$ lie in every member of a non-empty family of subspaces then so do $u + w$ and every scalar multiple $\lambda u$. By [[grp.foundations.intersection-closed-family-is-complete-lattice]] the subspaces form a complete lattice: the meet of a family is its intersection, and its join is the intersection of all subspaces containing the union. Seen from below, the join of subspaces $V_1, \dots, V_n$ is their sum $V_1 + \cdots + V_n$, the set of vectors $v_1 + \cdots + v_n$ with $v_i \in V_i$: it is a subspace containing each $V_i$, and every subspace containing each $V_i$ contains these sums.
+
+  Take $V = \mathbb{R}^3$. Its subspaces are $\lbrace 0 \rbrace$, the lines through $0$, the planes through $0$, and $\mathbb{R}^3$.
+
+  - *Two lines.* Let $L_1 \ne L_2$ be lines through $0$ and choose non-zero $u \in L_1$, $w \in L_2$. If $u + w$ were in $L_1$, then $w = (u + w) - u \in L_1$, so $L_2$, the set of multiples of $w$, would lie in $L_1$, and two lines one inside the other are equal. Likewise $u + w \notin L_2$. So $L_1 \cup L_2$ is not closed under addition and is not a subspace. The join $L_1 \vee L_2$ is the plane $L_1 + L_2$.
+  - *A plane and a line outside it.* Let $P$ be a plane through $0$ and $L$ a line through $0$ not contained in $P$. Then $L \cap P$ is a subspace of $L$ other than $L$, so it is $\lbrace 0 \rbrace$. Choose non-zero $w \in L$, so $w \notin P$, and $u \in P$ with $u \notin L$, possible since $P$ is not contained in the line $L$. If $u + w \in P$ then $w \in P$; if $u + w \in L$ then $u \in L$. Neither holds, so $P \cup L$ is not a subspace. The join $P \vee L$ is $\mathbb{R}^3$.
+
+  As for subgroups, the description "the intersection of all members containing the union" proves that joins exist, and the same sentence serves for every family closed under intersections; but it does not say which vectors the join contains. The description by sums does, and it is special to vector spaces; for subgroups the corresponding description is by finite products ([[grp.foundations.subgroups-form-a-complete-lattice]]). Over the field with two elements the plane $\mathbb{F}_2^2$ is the group $V_4$ under addition, and its subspaces are exactly its subgroups, so the diamond of the pair is a subspace lattice.
+source:
+  path: lessons/groups/foundations/09-subgroup-lattice.md
+  first: 483
+  last: 492
+references:
+- grp.foundations.intersection-closed-family-is-complete-lattice
+- grp.foundations.subgroups-form-a-complete-lattice

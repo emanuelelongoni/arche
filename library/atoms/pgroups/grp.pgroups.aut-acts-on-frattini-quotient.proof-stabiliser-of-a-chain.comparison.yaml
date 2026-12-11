@@ -1,0 +1,17 @@
+id: grp.pgroups.aut-acts-on-frattini-quotient.proof-stabiliser-of-a-chain.comparison
+kind: comparison
+cluster: pgroups
+status: draft
+body: |-
+  **Comparing the two proofs.** Proof A counts: it needs nothing about the inside of $\Phi$, only that lifts of a basis generate, and it gives the bound in one step. Proof B looks inside $\Phi$: it shows where the automorphisms in $K$ come from, layer by layer, as homomorphisms into central elementary abelian sections, and it shows why $K$ is a $p$-group without counting orbits (each layer contributes a subgroup of an elementary abelian $p$-group). Proof B is the one that generalises to statements about the structure of $K$, and Proof A the one that generalises to counting automorphisms of other groups from a generating set. A third proof that $K$ is a $p$-group, by finding fixed points of an element of prime order $q \ne p$ in every coset of $\Phi$, is Proof B of [[grp.nilpotent.action-on-frattini-quotient]]; it is given below as a proof of the theorem on automorphisms of order prime to $p$, and it does not give the bound.
+
+  *A warning about the plan of this proof.* One might hope to prove that $K$ is a $p$-group by refining $G \ge \Phi \ge 1$ to a chain with factors of order $p$ and saying that $K$ stabilises it. That presupposes what is to be proved: an automorphism in $K$ maps a characteristic term of such a chain to itself, but on a factor of order $p$ it could act as any of the $p - 1$ automorphisms of $C_p$, and ruling that out is the theorem. Proof B avoids this by choosing each layer central, of exponent $p$ and inside $\Phi$, so that the homomorphism $f_\beta$ itself forces $\beta$ to fix the layer.
+source:
+  path: lessons/groups/pgroups/14-automorphisms.md
+  first: 260
+  last: 306
+source_proof_group:
+- grp.pgroups.aut-acts-on-frattini-quotient.proof-free-action-on-generating-tuples
+- grp.pgroups.aut-acts-on-frattini-quotient.proof-stabiliser-of-a-chain
+references:
+- grp.nilpotent.action-on-frattini-quotient

@@ -1,0 +1,31 @@
+id: grp.extensions.h2-of-cyclic
+kind: statement
+cluster: extensions
+status: draft
+body: |-
+  **Theorem ($H^2$ of a finite cyclic group).** Let $Q = \langle t \rangle$ be cyclic of finite order $n$, and let $A$ be a $Q$-module. Put
+
+  $$A^Q = \lbrace a \in A : t \cdot a = a \rbrace, \qquad N(a) = a + t \cdot a + t^2 \cdot a + \cdots + t^{n-1} \cdot a .$$
+
+  $A^Q$ is the set of elements fixed by all of $Q$, a subgroup; $N \colon A \to A$ is a homomorphism, and $N(A) \le A^Q$.
+
+  1. Let $E = (G, \iota, \pi)$ be an extension of $A$ by $Q$ with the given action, and $u \in G$ with $\pi(u) = t$. Then $u^n = \iota(a_u)$ for an element $a_u \in A^Q$. Replacing $u$ by another lift $\iota(b)\, u$ replaces $a_u$ by $a_u + N(b)$. So the coset $a_u + N(A)$ depends only on $E$.
+  2. The map $Z^2(Q, A) \to A^Q / N(A)$, $f \mapsto \sum_{k=1}^{n-1} f(t^k, t) + N(A)$, is a surjective homomorphism with kernel $B^2(Q, A)$. So it induces an isomorphism
+
+     $$H^2(Q, A) \cong A^Q / N(A) .$$
+
+     It sends the class of an extension $E$ to the coset $a_u + N(A)$ of item 1.
+  3. For $a \in A^Q$ the *carry cocycle* $f_a(t^i, t^j) = a$ if $i + j \ge n$ and $0$ if $i + j < n$ (for $0 \le i, j \le n - 1$) is a normalised $2$-cocycle, it corresponds to $a + N(A)$, and $f_a + f_b = f_{a + b}$. Every class in $H^2(Q, A)$ is $[f_a]$ for some $a \in A^Q$, and $[f_a] = [f_b]$ if and only if $a - b \in N(A)$.
+
+  For an infinite cyclic group $Q$ every extension splits ([[grp.extensions.free-quotient-splits]]), so $H^2(Q, A) = 0$ for every $Q$-module $A$.
+source:
+  path: lessons/groups/extensions/03-factor-sets.md
+  first: 168
+  last: 184
+references:
+- grp.extensions.free-quotient-splits
+relations:
+- relation: illuminates
+  target: grp.pgroups.cyclic-maximal-subgroup
+  reason: Exercise 14 lists the groups of order 16 with a cyclic subgroup of index 2 as the classes in
+    H^2(C_2, C_8) under the four actions.

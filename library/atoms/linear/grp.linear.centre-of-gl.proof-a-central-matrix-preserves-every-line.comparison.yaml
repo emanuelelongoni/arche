@@ -1,0 +1,23 @@
+id: grp.linear.centre-of-gl.proof-a-central-matrix-preserves-every-line.comparison
+kind: comparison
+cluster: linear
+status: draft
+body: '**Comparing the two proofs.** They differ in idea. Proof A is a computation with $n(n-1)$ particular
+  matrices and needs only matrix multiplication and the determinant of a triangular matrix (to put each
+  $E_{ij}(1)$ in $SL_n(F)$ and to find $\det(aI) = a^n$), and, for statement 3, that $\mathbb{F}_q^\ast$
+  is cyclic. For statements 1 and 2 it works over any commutative ring $R$ in place of $F$, with "non-zero"
+  replaced by "a unit" and $F^\ast$ by the group $R^\ast$ of units (statement 3 has no analogue there).
+  It also shows that a small explicit set of elements already has only scalars in its centraliser. Proof
+  B uses no coordinates beyond the choice of $g$: it says that whatever commutes with $SL_n(F)$ must carry
+  each line to itself, and then applies the fact that a matrix fixing every line is scalar. That fact
+  is also what makes $PGL_n(F)$ act faithfully on points, so Proof B ties the centre to the geometry that
+  the later lessons use; it needs a field, since it argues with lines and dimension. The same two ideas
+  appear again in the two proofs that the projective groups have trivial centre.'
+source:
+  path: lessons/groups/linear/03-centres-and-projective-groups.md
+  first: 200
+  last: 213
+source_proof_group:
+- grp.linear.centre-of-gl.proof-commute-with-elementary-matrices
+- grp.linear.centre-of-gl.proof-a-central-matrix-preserves-every-line
+references: []

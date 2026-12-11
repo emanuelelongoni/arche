@@ -1,0 +1,25 @@
+id: x.grp.order.well-defined-map.04.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** $x'y$, in both blanks.
+
+  The first step multiplies the two sides of $x \sim x'$ on the right by the same element $y$, which gives $xy \sim x'y$. The second multiplies the two sides of $y \sim y'$ on the left by $x'$, which gives $x'y \sim x'y'$. The two relations share the middle term $x'y$, which is what transitivity needs. Going through $xy'$ instead also works, multiplying on the left by $x$ first and on the right by $y'$ second, but the steps as written fix the middle term as $x'y$.
+source:
+  path: lessons/groups/order/03-well-defined-map.md
+  first: 519
+  last: 536
+solves: x.grp.order.well-defined-map.04
+techniques: []
+references:
+- grp.order.well-defined-operation.proof-change-one-argument-at-a-time
+annotations:
+  technique_note:
+  - None from the registry. The step changes one factor of a product at a time and joins the two steps
+    by transitivity, a move proposed for the registry in the section on techniques below.
+  related_uses:
+  - The same middle term appears in [[grp.order.well-defined-operation.proof-change-one-argument-at-a-time]],
+    in the proof that congruence modulo $n$ respects addition, where $a + b \equiv a' + b'$ is reached
+    through $a' + b$, and in the proof that the product of two convergent sequences converges, where $x_n
+    y_n - xy$ is split through $x y_n$.

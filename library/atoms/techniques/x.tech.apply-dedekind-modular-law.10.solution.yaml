@@ -1,0 +1,28 @@
+id: x.tech.apply-dedekind-modular-law.10.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* A factorisation of $G$ and the subgroups above one factor: the shape of the cue. The move would give $L = H(\Phi(G) \cap L)$ for each such $L$, and for a maximal subgroup $L$ it would finish the proof, since then $\Phi(G) \cap L = \Phi(G)$ and $L = H \, \Phi(G) = G$. But it is not needed: once a maximal subgroup $M$ contains both $H$ and $\Phi(G)$, it contains their product, which is $G$. What decides the question is a property of $\Phi(G)$, that it lies in every maximal subgroup, and that calls for a maximal subgroup.
+
+  Suppose $H \le L$ with $L$ a proper subgroup. Since $G$ is finite, $L$ lies in a maximal subgroup $M$ of $G$ (among the finitely many proper subgroups containing $L$, take one not contained in any other). Then $H \le M$, and $\Phi(G) \le M$ by the definition of $\Phi(G)$. So $G = H \, \Phi(G) \subseteq M$, which is false. Hence no proper subgroup contains $H$; in particular $H$ itself is not proper. For instance $\Phi(Q_8) = \lbrace \pm 1 \rbrace$, $\Phi(D_4) = \langle r^2 \rangle$, and the Frattini subgroup of $C_8$ has order $4$.
+source:
+  path: lessons/techniques/apply-dedekind-modular-law.md
+  first: 428
+  last: 443
+solves: x.tech.apply-dedekind-modular-law.10
+techniques:
+- atom: tech.choose-an-extremal-object
+  citation: '[[tech.choose-an-extremal-object]]; the statement is the fact behind [[tech.discard-non-generators]].'
+- atom: tech.discard-non-generators
+  citation: '[[tech.choose-an-extremal-object]]; the statement is the fact behind [[tech.discard-non-generators]].'
+references:
+- grp.nilpotent.frattini-nilpotent
+- grp.nilpotent.frattini-supplement
+- tech.choose-an-extremal-object
+- tech.discard-non-generators
+annotations:
+  technique_note:
+  - '[[tech.choose-an-extremal-object]]; the statement is the fact behind [[tech.discard-non-generators]].'
+  related_uses:
+  - '[[grp.nilpotent.frattini-supplement]]; Problem 3 of this lesson, which uses this fact for $H$; [[grp.nilpotent.frattini-nilpotent]].'

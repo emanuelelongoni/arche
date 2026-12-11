@@ -1,0 +1,17 @@
+id: grp.extensions.false-divisible-kernel-kills-h1.witness
+kind: witness
+cluster: extensions
+status: draft
+body: |-
+  $Q = C_2 = \lbrace e, t \rbrace$ with the trivial action on $A = \mathbb{Q}/\mathbb{Z}$. Every element is twice an element: $q + \mathbb{Z} = 2(q/2 + \mathbb{Z})$. But $H^1 = \operatorname{Hom}(C_2, \mathbb{Q}/\mathbb{Z})$ (item 4 of [[grp.extensions.derivation]]) contains the homomorphism $d$ with $d(t) = 1/2 + \mathbb{Z}$, which is not $0$. Correspondingly, in $\mathbb{Q}/\mathbb{Z} \times C_2$ the subgroups $\lbrace (0, e), (0, t) \rbrace$ and $\lbrace (0, e), (1/2, t) \rbrace$ are complements of the first factor, and they are not conjugate because the group is abelian. (Existence survives: $H^2(C_2, \mathbb{Q}/\mathbb{Z}) \cong A / 2A = 0$ by [[grp.extensions.h2-of-cyclic]].)
+
+  *Where the argument fails.* At the last step of item 3 of [[grp.extensions.order-kills-cohomology]]. Here $a = d(e) + d(t) = 1/2$, and $a' = 1/4$ has $2a' = a$; but $d_{a'} = 0$ for the trivial action, and $2(d - d_{a'}) = 0$ does not give $d = d_{a'}$, because multiplication by $2$ kills $1/2$: it is onto but not one to one.
+source:
+  path: lessons/groups/extensions/05-derivations-and-schur-zassenhaus.md
+  first: 466
+  last: 474
+refutes: grp.extensions.false-divisible-kernel-kills-h1
+references:
+- grp.extensions.derivation
+- grp.extensions.h2-of-cyclic
+- grp.extensions.order-kills-cohomology

@@ -1,0 +1,48 @@
+id: grp.series.minimal-normal-subgroup.proof-intersect-conjugates-of-a-maximal-normal-subgroup
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof C of part 1 of the structure theorem: from the top, by intersecting conjugates of a maximal normal subgroup.**
+
+  *Idea.* Instead of multiplying small normal subgroups of $N$ until the product is $N$, intersect large ones until the intersection is $1$. A maximal normal subgroup $K$ of $N$ has simple quotient, the conjugates of $K$ under $G$ intersect in $1$, and a shortest list of conjugates with trivial intersection embeds $N$ onto the product of the quotients.
+
+  *Step 1.* $N$ is finite and not trivial, so it has a maximal normal subgroup $K$, and $N/K$ is simple ([[grp.homs.maximal-normal-subgroup]]). For $g \in G$, $c_g$ restricts to an automorphism of $N$; so $gKg^{-1}$ is again a maximal normal subgroup of $N$, and $xK \mapsto (g x g^{-1})(g K g^{-1})$ is an isomorphism $N/K \to N/gKg^{-1}$. Write $S = N/K$.
+
+  *Step 2.* Let $D$ be the intersection of all the conjugates $gKg^{-1}$, $g \in G$. Conjugation by an element of $G$ permutes these conjugates, so it maps $D$ onto $D$: $D \trianglelefteq G$. Also $D \le K \ne N$. By minimality of $N$, $D = 1$. There are finitely many conjugates, so some finite list of them has intersection $1$; choose a list $K_1, \dots, K_r$ of conjugates of $K$ with $K_1 \cap \cdots \cap K_r = 1$ and $r$ as small as possible. Put $D_0 = N$ and $D_j = K_1 \cap \cdots \cap K_j$, a normal subgroup of $N$.
+
+  *Step 3.* For $j = 1, \dots, r$: $D_{j-1} K_j = N$. For $j = 1$ this holds because $D_0 = N$. Let $j \ge 2$. If $D_{j-1} \le K_j$, then $D_j = D_{j-1}$, and the list with $K_j$ removed would have intersection $D_{j-1} \cap K_{j+1} \cap \cdots \cap K_r = D_j \cap K_{j+1} \cap \cdots \cap K_r = 1$, against the choice of $r$. So $D_{j-1} \not\le K_j$, and $D_{j-1} K_j$ is a normal subgroup of $N$ strictly containing the maximal normal subgroup $K_j$; hence it is $N$.
+
+  *Step 4.* For $j = 1, \dots, r$ the homomorphism
+
+  $$\psi_j : N \to N/K_1 \times \cdots \times N/K_j, \qquad x \mapsto (xK_1, \dots, xK_j)$$
+
+  is surjective. For $j = 1$ this is the quotient map. Let $j \ge 2$, assume $\psi_{j-1}$ is surjective, and let $(y_1 K_1, \dots, y_j K_j)$ be given. Choose $x \in N$ with $x K_i = y_i K_i$ for $i < j$. By Step 3, $x^{-1} y_j = d k$ with $d \in D_{j-1}$ and $k \in K_j$. Put $z = x d$, which also equals $y_j k^{-1}$. For $i < j$, $d \in D_{j-1} \le K_i$, so $z K_i = x K_i = y_i K_i$; and $z K_j = y_j k^{-1} K_j = y_j K_j$. So $\psi_j(z)$ is the given element.
+
+  *Step 5.* The kernel of $\psi_r$ is $K_1 \cap \cdots \cap K_r = 1$. So $\psi_r$ is an isomorphism from $N$ onto $N/K_1 \times \cdots \times N/K_r$ ([[grp.homs.first-isomorphism]]), and each $N/K_i$ is isomorphic to the simple group $S$ by Step 1. $\blacksquare$
+
+
+  *Comparing the three proofs.* Proofs A and B are one idea. B applies to $N$ a theorem whose proof is A's construction with the automorphisms of $N$ in place of the conjugations by $G$; what B adds is the observation that only "characteristically simple" was needed, so the same structure belongs to groups that are not given as subgroups of anything. A gives more than B: the factors are conjugates of one another in $G$. Proof C is a different idea, the same construction turned upside down ([[tech.dualise-the-statement]]): products of minimal normal subgroups become intersections of maximal normal subgroups, "meets the product only in $e$" becomes "together with the intersection generates $N$", and the internal direct product becomes an embedding into a product of quotients. C does not use the lemma on direct factors or the alternative "inside, or meeting only in $e$", and it shows $S$ as a quotient $N/K$, which is how the simple pieces of a group appear in a composition series ([[grp.series.composition-series]]); but it gives the factors only up to isomorphism. Both A and C need $N$ finite, A to find a minimal normal subgroup of $N$ and C to find a maximal one.
+source:
+  path: lessons/groups/series/08-minimal-normal-subgroups.md
+  first: 416
+  last: 439
+cited_uses:
+- atom: grp.cosets.normal-intersection-and-product
+  citation: '[[grp.homs.maximal-normal-subgroup]], [[grp.homs.first-isomorphism]], [[grp.cosets.normal-intersection-and-product]].'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.homs.maximal-normal-subgroup]], [[grp.homs.first-isomorphism]], [[grp.cosets.normal-intersection-and-product]].'
+- atom: grp.homs.maximal-normal-subgroup
+  citation: '[[grp.homs.maximal-normal-subgroup]], [[grp.homs.first-isomorphism]], [[grp.cosets.normal-intersection-and-product]].'
+legacy_target: grp.series.minimal-normal-subgroup
+references:
+- grp.cosets.normal-intersection-and-product
+- grp.homs.first-isomorphism
+- grp.homs.maximal-normal-subgroup
+- grp.series.composition-series
+- tech.dualise-the-statement
+annotations:
+  uses_note:
+  - '[[grp.homs.maximal-normal-subgroup]], [[grp.homs.first-isomorphism]], [[grp.cosets.normal-intersection-and-product]].'
+  packaging:
+  - Choice of an extremal object (a shortest list), with induction on $j$ in Step 4.

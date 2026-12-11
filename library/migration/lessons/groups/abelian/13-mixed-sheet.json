@@ -1,0 +1,304 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.abelian.mixed-sheet",
+    "title": "Mixed sheet: abelian groups",
+    "cluster": "grp.abelian",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.abelian.product-of-all-elements",
+        "reason": "Proof A of the sharp product theorem starts from it (the product of all elements is the product of the elements of order 2), and Exercises 10 and 17 use the sharp form built on it."
+      },
+      {
+        "id": "grp.abelian.p-group-product-of-cyclics",
+        "reason": "Proof B of the sharp product theorem and Exercise 18 use part 2, that a finite abelian group is an internal direct product of cyclic subgroups of prime power order."
+      },
+      {
+        "id": "grp.abelian.size-of-killed-subgroup",
+        "reason": "Proof B of the sharp product theorem and Exercises 2(e), 7, 11 and 18 use the formula for the order of G[n] in a product of cyclic groups."
+      },
+      {
+        "id": "grp.abelian.finite-structure",
+        "reason": "Exercises 4 and 16 read the number of cyclic factors of each size off the orders of the subgroups G[p^k] (part 2)."
+      },
+      {
+        "id": "grp.abelian.isomorphism-criterion",
+        "reason": "The pair tells two abelian groups of order 8 apart by the number of solutions of x^2 = e; the example and Exercise 16 do the same with x^2 = e and x^4 = e."
+      },
+      {
+        "id": "grp.abelian.number-of-abelian-groups",
+        "reason": "Exercise 1 counts the abelian groups of order n as a product of partition numbers."
+      },
+      {
+        "id": "grp.abelian.invariant-factors",
+        "reason": "Exercises 1, 6 and 21 use the invariant factor form."
+      },
+      {
+        "id": "grp.abelian.primary-decomposition",
+        "reason": "Exercises 4, 6, 17, 18 and 21 split a finite abelian group, and its subgroups, into primary components."
+      },
+      {
+        "id": "grp.abelian.coprime-splitting",
+        "reason": "The missing step of Exercise 8 is part 3, the orders of G[m] and G[n] for coprime m and n."
+      },
+      {
+        "id": "grp.abelian.cauchy-abelian",
+        "reason": "The second argument for the missing step of Exercise 8 uses Cauchy's theorem for abelian groups."
+      },
+      {
+        "id": "grp.abelian.intermediate-subgroups",
+        "reason": "The existence half of Exercise 2(c) is this theorem with the larger subgroup equal to G."
+      },
+      {
+        "id": "grp.abelian.unique-subgroup-of-order-p-cyclic",
+        "reason": "Exercises 2(c), 6 and 17 use that a finite abelian p-group with one subgroup of order p is cyclic."
+      },
+      {
+        "id": "grp.abelian.subgroups-and-quotients-match",
+        "reason": "Exercises 4 and 11 use parts 2 and 3, that a finite abelian group has as many subgroups of order d as of index d, and as many subgroups K with G/K isomorphic to A as subgroups isomorphic to A."
+      },
+      {
+        "id": "grp.abelian.power-and-torsion-subgroups",
+        "reason": "Exercise 11 uses that the squares of a finite abelian group form a subgroup of index |G[2]|."
+      },
+      {
+        "id": "grp.abelian.finite-subgroup-of-field-cyclic",
+        "reason": "The example and Exercises 16 and 21 use that the units modulo a prime form a cyclic group."
+      },
+      {
+        "id": "grp.abelian.eg-units-mod-16",
+        "reason": "Exercise 16 uses that the units modulo 16 form a group isomorphic to C_4 x C_2."
+      },
+      {
+        "id": "grp.abelian.subgroups-of-n-generated",
+        "reason": "Solution A of Exercise 14 uses that every subgroup of a finitely generated abelian group is finitely generated."
+      },
+      {
+        "id": "grp.abelian.torsion-subgroup",
+        "reason": "Exercises 2(d), 14 (Solution B) and 19 use that a finitely generated torsion-free abelian group is free and that homomorphisms map torsion elements to torsion elements."
+      },
+      {
+        "id": "grp.abelian.finitely-generated-structure",
+        "reason": "Exercises 9, 14 (Solution B), 19 and 20 write a finitely generated abelian group as a free part plus a finite torsion subgroup."
+      },
+      {
+        "id": "grp.abelian.rank-well-defined",
+        "reason": "Exercises 2(d), 14 (Solution B) and 19 compare ranks of free abelian groups."
+      },
+      {
+        "id": "grp.abelian.subgroups-of-free-abelian",
+        "reason": "Exercises 14 (Solution B) and 19 use that a subgroup of a free abelian group of rank n is free of rank at most n."
+      },
+      {
+        "id": "grp.abelian.surjection-onto-free-splits",
+        "reason": "Solution B of Exercise 14 splits a surjection of a free abelian group onto itself."
+      },
+      {
+        "id": "grp.abelian.index-is-determinant",
+        "reason": "Exercises 5, 7 and 12 read the index of a subgroup of Z^n off a determinant."
+      },
+      {
+        "id": "grp.abelian.smith-normal-form-unique",
+        "reason": "Exercises 7 and 12 use that the diagonal entries of the Smith normal form are quotients of gcds of minors."
+      },
+      {
+        "id": "grp.abelian.quotient-from-the-diagonal",
+        "reason": "Exercises 7 and 12 read the quotient of Z^n by a row subgroup off a diagonal form."
+      },
+      {
+        "id": "grp.abelian.prufer-group",
+        "reason": "Exercises 9, 13, 14, 15 and 20 use the Prufer groups as defined there."
+      },
+      {
+        "id": "grp.abelian.subgroups-of-prufer",
+        "reason": "Exercises 9, 14 and 20 use that every proper subgroup of a Prufer group is finite and cyclic, and that the group is divisible."
+      },
+      {
+        "id": "grp.abelian.torsion-primary-decomposition",
+        "reason": "Exercises 15 and 20 split a torsion group into its primary components."
+      },
+      {
+        "id": "grp.abelian.divisible-group",
+        "reason": "Exercises 13, 14 and 20 use divisible groups as defined there."
+      },
+      {
+        "id": "grp.cosets.lagrange",
+        "reason": "Used throughout for the order of a subgroup and for x^|G| = e, in particular in Exercises 3, 5 and 8."
+      },
+      {
+        "id": "grp.homs.first-isomorphism",
+        "reason": "Exercises 13 and 15 identify a quotient with the image of a homomorphism."
+      },
+      {
+        "id": "grp.homs.correspondence",
+        "reason": "Exercise 2(c) pulls a subgroup of G/H back to G."
+      },
+      {
+        "id": "grp.homs.aut-of-cyclic",
+        "reason": "The example and Exercises 16 and 18 use that the automorphism group of a cyclic group of order n is isomorphic to the group of units modulo n."
+      },
+      {
+        "id": "grp.products.crt",
+        "reason": "The example and Exercises 10, 16 and 21 split the units modulo mn, for coprime m and n, as the units modulo m times the units modulo n."
+      },
+      {
+        "id": "grp.abelian.converse-of-lagrange",
+        "reason": "Exercise 2(c) takes a subgroup of each order dividing the order of the quotient G/H."
+      },
+      {
+        "id": "grp.abelian.relation-matrix",
+        "reason": "Exercise 7 writes a group given by generators and relations as the quotient of Z^3 by the row subgroup of its relation matrix."
+      },
+      {
+        "id": "grp.abelian.eg-q-mod-z-into-prufer-groups",
+        "reason": "Exercise 15 uses the splitting of Q/Z into its Prufer subgroups."
+      },
+      {
+        "id": "x.grp.abelian.divisible.17",
+        "reason": "Step 2d of Exercise 20 quotes its conclusion, that an infinite abelian group all of whose proper subgroups are finite is a Prufer group."
+      },
+      {
+        "id": "x.grp.abelian.primary-decomposition.11",
+        "reason": "Exercises 6, 17 and 18 quote its conclusion, that a finite abelian group is cyclic exactly when each primary component is."
+      },
+      {
+        "id": "grp.products.internal-direct-product",
+        "reason": "The example and Exercises 6 and 21 recognise an internal direct product of two subgroups."
+      },
+      {
+        "id": "grp.foundations.subgroups-of-cyclic",
+        "reason": "Exercises 3, 6, 13 and 20 use that subgroups of cyclic groups are cyclic, with one subgroup for each divisor of the order."
+      },
+      {
+        "id": "grp.zoo.units-mod-n",
+        "reason": "The data sheet of the unit groups. Cited for comparison only; every unit group used here is identified in the text and by the script."
+      }
+    ],
+    "techniques": [
+      "tech.pair-off-with-an-involution",
+      "tech.distinguish-by-an-invariant",
+      "tech.argue-one-prime-at-a-time",
+      "tech.count-elements-by-order",
+      "tech.count-by-successive-choices",
+      "tech.diagonalise-the-relation-matrix",
+      "tech.pass-to-the-character-group",
+      "tech.lift-from-a-quotient",
+      "tech.test-against-infinite-groups",
+      "tech.pin-down-a-map-by-generator-images",
+      "tech.recognise-a-product-from-inside",
+      "tech.compare-sizes-to-force-equality",
+      "tech.search-the-small-groups-first",
+      "tech.work-in-a-quotient",
+      "tech.identify-a-quotient-by-a-surjection",
+      "tech.separate-existence-completeness-distinctness",
+      "tech.study-the-nth-power-map",
+      "tech.squeeze-by-coprime-divisibility",
+      "tech.compute-order-as-lcm"
+    ],
+    "connections": [
+      {
+        "from": "grp.abelian.product-of-all-elements-sharp",
+        "rel": "specialises",
+        "to": "grp.abelian.product-of-all-elements",
+        "reason": "The theorem of lesson 01 reduces the product of all elements to the product of the elements of order 2; the sharp form evaluates that product, as the one element of order 2 when there is exactly one and as e otherwise."
+      },
+      {
+        "from": "grp.abelian.product-of-all-elements-sharp",
+        "rel": "generalises",
+        "to": "x.grp.abelian.exponent.10",
+        "reason": "Wilson's theorem is the case of the units modulo a prime p, whose only element of order 2 is -1; Exercise 10 here settles the units modulo every n."
+      },
+      {
+        "from": "grp.abelian.product-of-all-elements-sharp",
+        "rel": "uses",
+        "to": "grp.abelian.size-of-killed-subgroup",
+        "reason": "Proof B counts the solutions of x^2 = e in a product of cyclic groups as 2 to the number of factors of even order."
+      },
+      {
+        "from": "grp.abelian.eg-units-mod-20-and-24",
+        "rel": "illuminates",
+        "to": "grp.abelian.false-finite-unit-group-of-ring-cyclic",
+        "reason": "Of the five moduli n whose unit group has order 8, none gives a cyclic group; four give C_4 x C_2 and one gives C_2 x C_2 x C_2."
+      },
+      {
+        "from": "grp.abelian.false-even-order-product-has-order-two",
+        "rel": "contrasts-with",
+        "to": "grp.abelian.product-of-all-elements-sharp",
+        "reason": "The false statement keeps only the hypothesis that some element of order 2 exists; the theorem needs that there is exactly one."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/mixed_sheet.py"
+      ],
+      "attack": {
+        "date": "2026-12-10",
+        "objections": 2,
+        "open": 0,
+        "note": "first mathematical attack with SageMath"
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 117,
+      "last": 125,
+      "text": "# Mixed sheet: abelian groups\n\nThis sheet closes the cluster. It has one theorem of its own, the sharp form of the theorem of lesson 01 on the product of all the elements of a finite abelian group; an example and two false statements; and then twenty-one exercises that draw on all twelve lessons of the cluster and on the clusters before it. The exercises are in no order that follows the route, and no statement says where its method comes from. Which lessons each one draws on is listed after the exercises, under Techniques and Connections.\n\n**Notation.** Finite groups are written multiplicatively, with identity $e$, unless an exercise says otherwise; $\\mathbb{Z}^n$, $\\mathbb{Q}$, $\\mathbb{Q}/\\mathbb{Z}$ and their subgroups and quotients are written additively, with identity $0$, and each exercise that uses them says so. For an abelian group $G$ and an integer $n \\ge 1$, $G[n] = \\lbrace x \\in G : x^n = e \\rbrace$ and $G^n = \\lbrace x^n : x \\in G \\rbrace$ (additively $nG$), both subgroups ([[grp.abelian.power-and-torsion-subgroups]]). $(\\mathbb{Z}/n)^\\times$ is the group of classes modulo $n$ prime to $n$, under multiplication; its order is written $\\varphi(n)$. For coprime $m$ and $n$, sending a class modulo $mn$ to its classes modulo $m$ and modulo $n$ is an isomorphism $(\\mathbb{Z}/mn)^\\times \\cong (\\mathbb{Z}/m)^\\times \\times (\\mathbb{Z}/n)^\\times$ ([[grp.products.crt]]); so $\\varphi(mn) = \\varphi(m)\\varphi(n)$, and $\\varphi(p^k) = p^{k-1}(p-1)$ for a prime $p$, since the classes not prime to $p^k$ are the $p^{k-1}$ multiples of $p$. $\\mathbb{Z}(p^\\infty)$ is the Prüfer group ([[grp.abelian.prufer-group]]), and $T(A)$ is the torsion subgroup of $A$ ([[grp.abelian.torsion-subgroup]]).\n\n## Two cases first"
+    },
+    {
+      "first": 144,
+      "last": 145,
+      "text": "## Statements"
+    },
+    {
+      "first": 157,
+      "last": 158,
+      "text": "## Proofs"
+    },
+    {
+      "first": 211,
+      "last": 212,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 244,
+      "last": 245,
+      "text": "## Exercises"
+    },
+    {
+      "first": 857,
+      "last": 925,
+      "text": "## Techniques in this lesson\n\n**[[tech.pair-off-with-an-involution]]: pair each element with its image under a map that is its own inverse.** Proof A of the sharp product theorem uses two such maps: $x \\mapsto x^{-1}$ on $G$, and $x \\mapsto sx$ on $G[2]$. Exercise 10 uses the result. Where else: [[grp.abelian.product-of-all-elements.proof-pair-with-inverse]]; [[x.grp.abelian.exponent.10]]; [[x.grp.abelian.exponent.14]].\n\n**[[tech.distinguish-by-an-invariant]] and [[tech.count-elements-by-order]]: tell groups apart by the number of solutions of $x^n = e$.** The pair and the example (four against eight solutions of $x^2 = 1$), Exercises 4, 16 and 21, and part (e) of Exercises 2 and 13. Exercise 19 uses an invariant that survives for infinite groups, whether every element killed by $2$ is a double. Where else: [[grp.abelian.isomorphism-criterion]]; [[grp.abelian.false-same-order-and-exponent-isomorphic]].\n\n**[[tech.argue-one-prime-at-a-time]]: split into primary components and reassemble.** Exercises 1, 4, 6 (Solution B), 15, 17, 20 (Step 2c) and 21; Exercise 16 does the same to the modulus $n$. Where else: [[grp.abelian.primary-decomposition]]; [[grp.abelian.torsion-primary-decomposition]].\n\n**[[tech.count-by-successive-choices]] and [[tech.pin-down-a-map-by-generator-images]]: a homomorphism is known from the images of generators; count the admissible images.** Exercise 2(a) (the commuting pairs of $S_3$) and Exercise 18(a) (the automorphisms of $C_{p^2} \\times C_p$); Exercise 1 multiplies the numbers of choices of a type for each prime. Where else: [[grp.abelian.dual-of-cyclic]]; [[grp.abelian.number-of-abelian-groups]].\n\n**[[tech.diagonalise-the-relation-matrix]]: reduce the matrix of relations to a diagonal.** Exercise 7 carries out the reduction; Exercise 12 reads the diagonal off the gcds of minors; Exercise 5 uses only the determinant. Where else: [[grp.abelian.smith-normal-form]]; [[grp.abelian.finitely-generated-structure.proof-diagonalise]].\n\n**[[tech.pass-to-the-character-group]]: exchange subgroups and quotients.** Exercise 11 counts quotients as subgroups, and Exercise 4 counts subgroups of index $2$ as subgroups of order $2$; both go through the matching theorem of lesson 08. Where else: [[grp.abelian.subgroups-and-quotients-match]]; [[grp.abelian.annihilator-correspondence]].\n\n**[[tech.lift-from-a-quotient]], [[tech.work-in-a-quotient]] and [[tech.identify-a-quotient-by-a-surjection]].** Exercise 2(c) pulls a subgroup back from $G/H$; Exercises 9 and 14 (Solution B) pass to a quotient to shrink the problem; Exercise 15 identifies $\\mathbb{Q}/\\mathbb{Z}[1/6]$ as the image of $\\mathbb{Q}/\\mathbb{Z}$. Where else: [[grp.abelian.converse-of-lagrange.proof-quotient-and-pull-back]]; [[grp.abelian.cauchy-abelian.proof-induct-through-a-quotient]].\n\n**[[tech.study-the-nth-power-map]] (proposed in this cluster): look at the kernel and the image of $x \\mapsto x^n$.** Exercise 2(d) ($G/2G$), Exercise 11 ($G^2$), Exercise 13 (b), (c), Exercise 19 (the invariant $G[2] \\le 2G$) and Exercise 20 (Step 2b, $pA$). Where else: [[grp.abelian.power-and-torsion-subgroups]]; [[grp.abelian.size-of-killed-subgroup]].\n\n**[[tech.compare-sizes-to-force-equality]] and [[tech.squeeze-by-coprime-divisibility]].** Exercises 3 and 8 prove an inclusion between sets of equal size; Exercise 13(a) and Solution B of Exercise 14 turn an injective or surjective map of a finite set to itself into a bijection; the argument from first principles in Exercise 8 squeezes the order of $G[h]$ between coprime numbers. Where else: [[grp.abelian.coprime-splitting.proof-count-kernel-and-image]]; [[grp.abelian.primary-decomposition-unique.proof-compare-sizes]].\n\n**[[tech.recognise-a-product-from-inside]].** The subgroup $P_1 P_2 \\cong C_p \\times C_p$ of Exercise 6, the decompositions of the example and of Exercise 21, and the criterion for an automorphism in Exercise 18. Where else: [[grp.products.internal-direct-product]]; [[grp.abelian.cyclic-of-maximal-order-is-direct-factor]].\n\n**[[tech.test-against-infinite-groups]] and [[tech.search-the-small-groups-first]].** Exercises 9, 13, 14, 19 and 20 test finite statements on $\\mathbb{Z}$, $\\mathbb{Q}$, $\\mathbb{Q}/\\mathbb{Z}$, the Prüfer groups and an infinite direct sum; the witnesses of Exercise 2 and of the false statements come from the smallest groups; Exercises 14(c), 19 and 20 ask what survives when finiteness or finite generation is given up. Where else: [[grp.abelian.false-quotient-is-a-subgroup-infinite]]; [[grp.abelian.false-torsion-free-is-free]].\n\n**[[tech.separate-existence-completeness-distinctness]] and [[tech.compute-order-as-lcm]].** Exercise 16 first proves that its list of moduli is complete; Exercise 21(c) finds an order as a least common multiple of the orders in the two factors. Where else: [[grp.abelian.finite-structure]]; [[grp.abelian.element-of-lcm-order]].\n\nExercise 5 uses none of these techniques, and neither do part (b) of Exercise 7 and Solution A of Exercise 14; each says so in its solution, with what it does in their place.\n\n## Connections\n\n- **What the theorem uses, and what it sharpens.** The sharp product theorem starts from the theorem of lesson 01 ([[grp.abelian.product-of-all-elements]]), which leaves the product of the elements of order $2$ unevaluated, and evaluates it. Proof B rests on the decomposition into cyclic groups ([[grp.abelian.p-group-product-of-cyclics]]) and on the count of $G[2]$ ([[grp.abelian.size-of-killed-subgroup]]). Wilson's theorem ([[x.grp.abelian.exponent.10]]) is the case of the units modulo a prime, and Exercise 10 here is the case of the units modulo any $n$.\n- **What it is easily confused with.** \"The product of all the elements of a group of even order has order $2$\" ([[grp.abelian.false-even-order-product-has-order-two]]) keeps existence of an element of order $2$ and loses uniqueness. For groups that are not abelian the product is not defined without an order of the factors ([[grp.abelian.false-product-of-all-elements-nonabelian]]).\n- **The example.** The unit groups of order $8$ are a small test of the isomorphism criterion ([[grp.abelian.isomorphism-criterion]]) and of the false statement that finite groups of units are cyclic ([[grp.abelian.false-finite-unit-group-of-ring-cyclic]]). Through [[grp.homs.aut-of-cyclic]] they are the automorphism groups of the cyclic groups of orders $15, 16, 20, 24, 30$; the data sheet is [[grp.zoo.units-mod-n]].\n- **The exercises draw on** lesson 01 (Exercises 5, 10, 17), lesson 02 (2, 14), lesson 03 (2, 8), lesson 04 (4, 8, 17, 21), lesson 05 (6, 18), lesson 06 (4, 16, 19), lesson 07 (1, 6, 21), lesson 08 (4, 11), lesson 09 (2, 12, 14, 19), lesson 10 (5, 7, 9, 12, 14, 19), lesson 11 (3, 9, 13, 14, 15, 20) and lesson 12 (13, 15, 19, 20); and on the clusters before this one for Lagrange's theorem, the first isomorphism theorem, the correspondence theorem, the Chinese remainder theorem, internal direct products and the automorphisms of cyclic groups.\n- **Items of the cluster's list that come back as variants.** The product of all elements in its sharp form (the theorem, Exercises 10 and 17); Wilson's theorem as a case of Exercise 10; counting the abelian groups of a given order (Exercise 1, with five groups in place of four); a subgroup of prescribed index above a given one (Exercise 2(c), with the question of whether it is unique) and a subgroup determined by its order (Exercise 8); the isomorphism test by counting elements (Exercises 4 and 16); and the difference between free abelian and free (Exercise 2(a), with a count of how many maps extend).\n- **Outside the cluster.** Exercise 8 is the abelian case of the statement that a normal Hall subgroup is the only subgroup of its order ([[grp.solvable.hall-existence]]). Solution A of Exercise 14 is the argument that a group with the ascending chain condition on normal subgroups is not isomorphic to a proper quotient of itself. No connection outside group theory was looked for beyond the number theory of Exercises 10 and 16.\n\n## Check record\n\n**Attack, 10 December 2026.** The mathematical review examined the 28 units, including both proofs of the product theorem and the arguments about infinite groups. [SageMath checks](../../audit/cas/sage/abelian-13.py) recompute finite subgroup and quotient counts, Smith forms, modular unit groups, and automorphism orders.\n\n- Exercise 5 now distinguishes a group needing one generator from a given generating pair containing a redundant element. The pair $2,3$ in $\\mathbb{Z}/6$ disproves the latter inference.\n- Exercise 14 now makes the point where the chain stabilises well-defined when the kernel union is trivial and the generating list is empty.\n\n**Script.** `checks/mixed_sheet.py` models finite abelian groups by brute force, as units modulo $n$ or as tuples of residues, finds all subgroups by joining cyclic subgroups, and reads the type of a group off the orders of the subgroups $G[p^k]$. It asserts:\n\n- the pair and the example: the units modulo $20$ and $24$, their squares, orders and types; the internal decompositions named; the classes modulo $(4, 5)$ and $(8, 3)$; the product of all elements; that $\\varphi(n) = 8$ exactly for $n = 15, 16, 20, 24, 30$ among $n < 200$, and the types of those five groups;\n- the two false statements: the products of all elements of $C_2 \\times C_2$, $C_4 \\times C_2$, $C_4$, $C_6$, $C_2 \\times C_6$; four against eight solutions of $x^2 = 1$;\n- Exercise 1 (the count of abelian groups for every $n \\le 100$, and the lists for $48$ and $80$); Exercise 2 (the $18$ commuting pairs of $S_3$, the witness in $C_4 \\times C_2$, part (c) in five groups, with uniqueness holding exactly when $G/H$ is cyclic, and for part (e) every subgroup of $(\\mathbb{Z}/6)^2$ and of $(\\mathbb{Z}/4)^2$ generated by two elements); Exercise 4 (the only abelian group of order $144$ with the given counts, all $90$ subgroups of $C_{12} \\times C_{12}$ and the three counts, the subgroup counts of $C_4 \\times C_4$ and $C_3 \\times C_3$); Exercise 5 (the seven subgroups of index $4$, the one containing $2\\mathbb{Z}^2$, the six with cyclic quotient, the witness); Exercise 7 (the determinant, each step of the reduction, the gcds of minors, the quotient computed directly as a group of $72$ classes with the element orders of $C_2 \\times C_6 \\times C_6$, the orders of $x$, $y$, $z$, $x - y$, and the two homomorphisms used); Exercise 11 (all four counts by listing subgroups and quotients, and the quotients by the other two subgroups of order $2$); Exercise 16 (the six moduli with $\\varphi(n) = 16$ among $n < 2000$ and the type of each group); Exercise 17 (by search through all abelian groups of order below $40$); Exercise 21 (every number and list in the answer).\n\n**Checked on instances only**, which does not earn the mark `script`:\n\n- the sharp product theorem and the coordinate formula of Proof B, on every abelian group of order at most $64$ and on the units modulo $n$ for $n \\le 300$;\n- Exercise 3 ($\\mathbb{Q}/\\mathbb{Z}[n]$ for $n \\le 24$, among denominators up to $3n$); Exercise 6 (every abelian group of order at most $60$); Exercise 8 (six groups); Exercise 10 (the value of $W_n$ and the count of solutions of $x^2 \\equiv 1$ for $3 \\le n \\le 600$); Exercise 12 ($-30 \\le t \\le 30$); Exercise 14 (surjective endomorphisms of four finite groups are injective); Exercise 15 (the five classes, among denominators up to $360$); Exercise 18 (the counts $8$ and $108$, the two automorphisms $\\alpha$, $\\beta$ for $p = 2, 3$, non-commuting automorphisms for five non-cyclic groups, commuting ones for five cyclic groups, and five automorphisms of order $2$ of $C_4 \\times C_2$); Exercise 19 (the invariant in $C_4^k$ and $C_2 \\times C_4^k$ for $k \\le 3$); Exercise 20 (one arithmetic fact).\n\n**Not checked by the script.** Both proofs of the theorem as proofs; every solution as a proof; the order of the lines in Exercise 3; the missing step of Exercise 8; everything about infinite groups in Exercises 9, 13, 14, 15, 19 and 20 beyond the instances above.\n\n**Prerequisites for the infinite-group arguments.** Exercises 9, 13, 14(c), 15 and 20 use [[grp.abelian.subgroups-of-prufer]], [[grp.abelian.torsion-primary-decomposition]], [[grp.abelian.eg-q-mod-z-into-prufer-groups]] and the solution of [[x.grp.abelian.divisible.17]] from lesson 11. The three units named are proved in lesson 11 without Zorn's lemma. The solution of [[x.grp.abelian.divisible.17]] cites [[grp.abelian.divisible-p-group-is-sum-of-prufer-groups]], which lesson 11 proves from [[grp.order.basis-exists]], that is from Zorn's lemma; so Step 2d of Exercise 20, and the remark after Exercise 9, depend on Zorn's lemma through that citation. No other argument in this sheet does.\n\n**Departures from the plan.**\n\n- A pair unit, [[grp.abelian.pair-units-mod-20-and-24]], carries the plan's opening cases; the owned example [[grp.abelian.eg-units-mod-20-and-24]] is a separate unit in the Examples section and also lists every unit group of order $8$.\n- Units added: the two proofs of the theorem, and the false statements [[grp.abelian.false-even-order-product-has-order-two]] and [[grp.abelian.false-unit-groups-of-equal-order-isomorphic]].\n- The plan says that the sharp form \"needs $G[2]$ from lesson 06\". Proof A needs only that $G[2]$ is a subgroup; Proof B uses the count of $G[2]$ from lesson 06.\n- Techniques: `tech.split-off-an-element-of-maximal-order` and `tech.ask-for-the-converse` from the plan's list are not used by any solution and are not listed; ten registry techniques outside the plan's list, and the technique `tech.study-the-nth-power-map` proposed in this cluster, are used.\n- `assumes`: `grp.foundations.cyclic-by-counting` from the plan's list is not used; many units of the cluster are added, since a mixed sheet cites them.\n- Item 21 returns as \"exactly five groups, $n \\le 100$\" and through Exercise 16; items 23 and 25 return as one part of a true-false exercise and as the fill-step Exercise 8, not as exercises of their own.\n- Twenty-one exercises; one at level 4 (Exercise 20)."
+    }
+  ],
+  "units": [
+    "grp.abelian.pair-units-mod-20-and-24",
+    "grp.abelian.product-of-all-elements-sharp",
+    "grp.abelian.product-of-all-elements-sharp.proof-translate-by-an-involution",
+    "grp.abelian.product-of-all-elements-sharp.proof-coordinates-in-cyclic-factors",
+    "grp.abelian.eg-units-mod-20-and-24",
+    "grp.abelian.false-even-order-product-has-order-two",
+    "grp.abelian.false-unit-groups-of-equal-order-isomorphic",
+    "x.grp.abelian.mixed-sheet.01",
+    "x.grp.abelian.mixed-sheet.02",
+    "x.grp.abelian.mixed-sheet.03",
+    "x.grp.abelian.mixed-sheet.04",
+    "x.grp.abelian.mixed-sheet.05",
+    "x.grp.abelian.mixed-sheet.06",
+    "x.grp.abelian.mixed-sheet.07",
+    "x.grp.abelian.mixed-sheet.08",
+    "x.grp.abelian.mixed-sheet.09",
+    "x.grp.abelian.mixed-sheet.10",
+    "x.grp.abelian.mixed-sheet.11",
+    "x.grp.abelian.mixed-sheet.12",
+    "x.grp.abelian.mixed-sheet.13",
+    "x.grp.abelian.mixed-sheet.14",
+    "x.grp.abelian.mixed-sheet.15",
+    "x.grp.abelian.mixed-sheet.16",
+    "x.grp.abelian.mixed-sheet.17",
+    "x.grp.abelian.mixed-sheet.18",
+    "x.grp.abelian.mixed-sheet.19",
+    "x.grp.abelian.mixed-sheet.20",
+    "x.grp.abelian.mixed-sheet.21"
+  ]
+}

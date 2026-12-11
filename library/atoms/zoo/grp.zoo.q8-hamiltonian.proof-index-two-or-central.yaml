@@ -1,0 +1,31 @@
+id: grp.zoo.q8-hamiltonian.proof-index-two-or-central
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof A that every subgroup of $Q_8$ is normal: index two or central.**
+
+  *Idea.* Go through the six subgroups of [[grp.zoo.q8-subgroup-lattice]]; each is normal for a reason that has nothing to do with $Q_8$ in particular.
+
+  $\lbrace I \rbrace$ and $Q_8$ are normal in any group. $\lbrace \pm I \rbrace$ lies in the centre, since $-I$ commutes with every matrix; a subgroup $H$ inside the centre is normal, because $g h g^{-1} = h g g^{-1} = h$ for $h \in H$ ([[grp.cosets.centre]]). Each of $\langle A \rangle, \langle B \rangle, \langle C \rangle$ has $4$ elements, so index $2$, and a subgroup of index $2$ is normal ([[grp.cosets.index-two-normal]]). Finally $AB = C \ne -C = BA$, so $Q_8$ is not abelian. $\blacksquare$
+source:
+  path: lessons/groups/zoo/07-quaternion-group.md
+  first: 269
+  last: 278
+cited_uses:
+- atom: grp.cosets.centre
+  citation: '[[grp.zoo.q8-subgroup-lattice]], [[grp.cosets.centre]], [[grp.cosets.index-two-normal]].'
+- atom: grp.cosets.index-two-normal
+  citation: '[[grp.zoo.q8-subgroup-lattice]], [[grp.cosets.centre]], [[grp.cosets.index-two-normal]].'
+- atom: grp.zoo.q8-subgroup-lattice
+  citation: '[[grp.zoo.q8-subgroup-lattice]], [[grp.cosets.centre]], [[grp.cosets.index-two-normal]].'
+legacy_target: grp.zoo.q8-hamiltonian
+references:
+- grp.cosets.centre
+- grp.cosets.index-two-normal
+- grp.zoo.q8-subgroup-lattice
+annotations:
+  uses_note:
+  - '[[grp.zoo.q8-subgroup-lattice]], [[grp.cosets.centre]], [[grp.cosets.index-two-normal]].'
+  packaging:
+  - 'Direct: a case check over the list of subgroups.'

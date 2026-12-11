@@ -1,0 +1,39 @@
+id: x.grp.abelian.divisible.16.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  We build a homomorphism $r : G \to D$ that is the identity on $D$; then $G = D \oplus \ker r$ exactly as in Proof B of [[grp.abelian.divisible-subgroup-is-summand]], whose last paragraph uses no choice.
+
+  *The construction.* Define subgroups $K_0 \le K_1 \le \cdots$ and homomorphisms $r_j : K_j \to D$ by recursion. Put $K_0 = D$ and $r_0$ the identity map. Given $K_j$ and $r_j$, put $K_{j+1} = K_j + \langle g_j \rangle$, and let $n_j \ge 0$ be the integer with $\lbrace m : m g_j \in K_j \rbrace = n_j \mathbb{Z}$. If $n_j = 0$ let $d_j = 0$. If $n_j \ge 1$, the set of $d \in D$ with $n_j d = r_j(n_j g_j)$ is not empty, because $D$ is divisible; let $d_j$ be its element that occurs first in the list $g_0, g_1, \dots$. In both cases $n_j d_j = r_j(n_j g_j)$, so by [[grp.abelian.extend-by-one-element]] there is exactly one homomorphism $r_{j+1} : K_{j+1} \to D$ with $r_{j+1}|_{K_j} = r_j$ and $r_{j+1}(g_j) = d_j$. Each step is determined by the previous one by a rule, so this is an ordinary definition by recursion on $j$.
+
+  *The union.* Every $g_j$ lies in $K_{j+1}$, so the union of the $K_j$ is $G$. For $y \in G$ put $r(y) = r_j(y)$ for any $j$ with $y \in K_j$; this does not depend on $j$, because $r_{j'}$ restricts to $r_j$ for $j \le j'$. It is a homomorphism: two elements $y, z$ lie in a common $K_j$, and $r(y + z) = r_j(y + z) = r_j(y) + r_j(z)$. And $r|_D = r_0$ is the identity.
+
+  *The complement.* Let $C = \ker r$. For $y \in G$, $y = r(y) + (y - r(y))$ with $r(y) \in D$ and $r(y - r(y)) = r(y) - r(r(y)) = 0$; and if $d \in D \cap C$ then $d = r(d) = 0$. So $G = D \oplus C$. $\blacksquare$
+source:
+  path: lessons/groups/abelian/11-divisible.md
+  first: 1062
+  last: 1081
+solves: x.grp.abelian.divisible.16
+techniques:
+- atom: tech.extend-a-homomorphism-one-element-at-a-time
+  citation: '[[tech.extend-a-homomorphism-one-element-at-a-time]], with an enumeration in place of Zorn''s
+    lemma; [[tech.split-with-a-section]].'
+- atom: tech.split-with-a-section
+  citation: '[[tech.extend-a-homomorphism-one-element-at-a-time]], with an enumeration in place of Zorn''s
+    lemma; [[tech.split-with-a-section]].'
+references:
+- grp.abelian.character-extension
+- grp.abelian.divisible-subgroup-is-summand
+- grp.abelian.extend-by-one-element
+- grp.order.maximal-subgroup-exists.proof-enumerate-a-countable-group
+- tech.extend-a-homomorphism-one-element-at-a-time
+- tech.split-with-a-section
+annotations:
+  technique_note:
+  - '[[tech.extend-a-homomorphism-one-element-at-a-time]], with an enumeration in place of Zorn''s lemma;
+    [[tech.split-with-a-section]].'
+  related_uses:
+  - '[[grp.order.maximal-subgroup-exists.proof-enumerate-a-countable-group]] replaces Zorn''s lemma by
+    an enumeration in the same way; for a finite group the same recursion, with finitely many steps, is
+    the proof of [[grp.abelian.character-extension]].'

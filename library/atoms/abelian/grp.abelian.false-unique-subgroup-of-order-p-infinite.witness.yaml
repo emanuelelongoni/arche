@@ -1,0 +1,15 @@
+id: grp.abelian.false-unique-subgroup-of-order-p-infinite.witness
+kind: witness
+cluster: abelian
+status: draft
+body: |-
+  The Prüfer group $P$: the set of complex numbers $z$ with $z^{p^k} = 1$ for some $k \ge 0$, under multiplication ([[grp.zoo.q-and-q-mod-z]]). Its elements are the numbers $e^{2\pi i a / p^k}$, each of order a power of $p$. A subgroup of order $p$ consists of solutions of $z^p = 1$, and there are exactly $p$ of these, the numbers $e^{2\pi i a / p}$ for $0 \le a < p$; they form a subgroup, so it is the only one of order $p$. But $P$ is infinite and every element has finite order, while an infinite cyclic group has a generator of infinite order; so $P$ is not cyclic.
+
+  *Where the argument fails.* $P$ has no element of largest order ($e^{2\pi i / p^k}$ has order $p^k$ for every $k$), so Proof A has no $u$ to start from. Proof B inducts on the order, and the count it rests on reads $|P[p]| = p$ with $P^p = P$, since every element is a $p$-th power: $e^{2\pi i a / p^k} = \big(e^{2\pi i a / p^{k+1}}\big)^p$. The image of the $p$-th power map has index $1$, not $p$, although its kernel has order $p$.
+source:
+  path: lessons/groups/abelian/05-p-groups.md
+  first: 475
+  last: 483
+refutes: grp.abelian.false-unique-subgroup-of-order-p-infinite
+references:
+- grp.zoo.q-and-q-mod-z

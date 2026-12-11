@@ -1,0 +1,50 @@
+id: grp.zoo.s3-times-c2.proof-centre-by-components-and-hexagon
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof of the theorem on $S_3 \times C_2$: components for the centre, a triangle inside a hexagon for the isomorphism.**
+
+  *Idea.* Products in $S_3 \times C_2$ are computed in each coordinate, so the centre is the product of the centres. For the isomorphism, find inside the hexagon group a normal subgroup isomorphic to $S_3$ and a central subgroup of order $2$ whose intersection is the identity alone.
+
+  *Part 1.* $(x, u)$ commutes with $(y, v)$ exactly when $xy = yx$ and $uv = vu$. The second always holds since $C_2$ is abelian. So $(x, u)$ is central in $G$ exactly when $x$ commutes with every $y \in S_3$, that is $x \in Z(S_3) = \lbrace e \rbrace$ ([[grp.zoo.s3-classes-and-centre]]). So $Z(G) = \lbrace e \rbrace \times C_2$.
+
+  *Part 2.* Let the regular hexagon have centre the origin and corners $w_0, w_1, \ldots, w_5$ anticlockwise, and let $D_6$ be its group of symmetries: six rotations about the origin and six reflections in lines through the origin, all linear maps ([[grp.zoo.dn]]). Let $\Delta = \lbrace w_0, w_2, w_4 \rbrace$, the corners of an equilateral triangle, and let $T$ be the set of symmetries of the hexagon that carry $\Delta$ to itself. $T$ is a subgroup (the stabiliser of the set $\Delta$). Restricting to $\Delta$ gives a homomorphism from $T$ to the symmetric group of $\Delta$, injective because a linear map fixing two linearly independent vectors $w_0, w_2$ is the identity. It is surjective: the rotations by a third and two thirds of a turn give the two $3$-cycles of $\Delta$, and the reflection in the line through $w_0$ and $w_3$ fixes $w_0$ and swaps $w_2$ with $w_4$, and likewise for the lines through $w_2$ and through $w_4$. So $T \cong S_3$ and $|T| = 6$, index $2$ in $D_6$, so $T \trianglelefteq D_6$ by [[grp.cosets.index-two-normal]].
+
+  Let $\eta$ be the half turn $x \mapsto -x$. It commutes with every linear map, so $Z = \lbrace \mathrm{id}, \eta \rbrace$ is a subgroup of the centre and is normal. $\eta(w_0) = w_3 \notin \Delta$, so $\eta \notin T$ and $T \cap Z = \lbrace \mathrm{id} \rbrace$. Then $|TZ| = |T| |Z| / |T \cap Z| = 12$ ([[grp.cosets.product-formula]]), so $TZ = D_6$. By [[grp.products.internal-direct-product]], $D_6$ is the internal direct product of $T$ and $Z$, so $D_6 \cong T \times Z \cong S_3 \times C_2$. $\blacksquare$
+
+
+  One proof only is given. A second route, through the presentation $\langle r, s \mid r^6 = s^2 = e,\ s r s^{-1} = r^{-1} \rangle$ of $D_6$, sends $r \mapsto (a, c)$ and $s \mapsto (b, e)$; it needs the presentation from the dihedral lesson ([[grp.zoo.dn]]), and Exercise 14 uses the same pair of elements.
+source:
+  path: lessons/groups/zoo/03-symmetric-group-s3.md
+  first: 395
+  last: 410
+cited_uses:
+- atom: grp.cosets.index-two-normal
+  citation: '[[grp.zoo.s3-classes-and-centre]], [[grp.zoo.dn]], [[grp.cosets.index-two-normal]], [[grp.cosets.product-formula]],
+    [[grp.products.internal-direct-product]].'
+- atom: grp.cosets.product-formula
+  citation: '[[grp.zoo.s3-classes-and-centre]], [[grp.zoo.dn]], [[grp.cosets.index-two-normal]], [[grp.cosets.product-formula]],
+    [[grp.products.internal-direct-product]].'
+- atom: grp.products.internal-direct-product
+  citation: '[[grp.zoo.s3-classes-and-centre]], [[grp.zoo.dn]], [[grp.cosets.index-two-normal]], [[grp.cosets.product-formula]],
+    [[grp.products.internal-direct-product]].'
+- atom: grp.zoo.dn
+  citation: '[[grp.zoo.s3-classes-and-centre]], [[grp.zoo.dn]], [[grp.cosets.index-two-normal]], [[grp.cosets.product-formula]],
+    [[grp.products.internal-direct-product]].'
+- atom: grp.zoo.s3-classes-and-centre
+  citation: '[[grp.zoo.s3-classes-and-centre]], [[grp.zoo.dn]], [[grp.cosets.index-two-normal]], [[grp.cosets.product-formula]],
+    [[grp.products.internal-direct-product]].'
+legacy_target: grp.zoo.s3-times-c2
+references:
+- grp.cosets.index-two-normal
+- grp.cosets.product-formula
+- grp.products.internal-direct-product
+- grp.zoo.dn
+- grp.zoo.s3-classes-and-centre
+annotations:
+  uses_note:
+  - '[[grp.zoo.s3-classes-and-centre]], [[grp.zoo.dn]], [[grp.cosets.index-two-normal]], [[grp.cosets.product-formula]],
+    [[grp.products.internal-direct-product]].'
+  packaging:
+  - Direct.

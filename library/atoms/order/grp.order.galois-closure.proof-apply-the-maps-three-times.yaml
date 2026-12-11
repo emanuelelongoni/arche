@@ -1,0 +1,42 @@
+id: grp.order.galois-closure.proof-apply-the-maps-three-times
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof A of statements 1 to 4 and the first half of 6: apply the maps three times.**
+
+  *Idea.* Putting $y = f(x)$ into the defining equivalence gives $x \le g(f(x))$. Applying the order-reversing $f$ to this, and comparing with the same inequality for the element $f(x)$ of $Q$, gives $f(g(f(x))) = f(x)$. Everything else follows.
+
+  *Statement 1.* For $x \in P$, put $y = f(x)$: since $f(x) \le f(x)$, the equivalence gives $x \le g(f(x))$. The definition is symmetric in the two posets (exchange $P$ with $Q$ and $f$ with $g$), so also $y \le f(g(y))$. Let $x \le x'$ in $P$. Then $x \le x' \le g(f(x'))$, and the equivalence with $y = f(x')$ turns $x \le g(f(x'))$ into $f(x') \le f(x)$. So $f$ reverses order, and by symmetry so does $g$.
+
+  *Statement 2.* By statement 1, $x \le g(f(x))$; applying $f$, which reverses order, gives $f(g(f(x))) \le f(x)$. By statement 1 for the element $f(x)$ of $Q$, $f(x) \le f(g(f(x)))$. By antisymmetry $f \circ g \circ f = f$. By symmetry $g \circ f \circ g = g$.
+
+  *Statement 3.* $c = g \circ f$ satisfies (C1) by statement 1, (C2) because it is the composite of two order-reversing maps, and (C3) because $g f g f = g (f g f) = g f$ by statement 2. The same for $f \circ g$.
+
+  *Statement 4.* If $g(f(x)) = x$ then $x = g(y)$ with $y = f(x)$. Conversely $g(f(g(y))) = g(y)$ by statement 2. So the closed elements of $P$ are the $g(y)$; likewise the closed elements of $Q$ are the $f(x)$. If $x$ is closed, $f(x)$ is closed in $Q$, and $g(f(x)) = x$; if $y$ is closed in $Q$, $g(y)$ is closed in $P$ and $f(g(y)) = y$. So $f$ and $g$ restrict to mutually inverse bijections between the closed elements. For closed $x, x'$: if $x \le x'$ then $f(x') \le f(x)$ by statement 1; if $f(x') \le f(x)$ then $g(f(x)) \le g(f(x'))$, that is, $x \le x'$.
+
+  *Statement 6, first half.* An adjunction between $P$ and $Q$ is a Galois connection between $P$ and $Q^{\mathrm{op}}$. Statements 2 to 4 for that connection give $fgf = f$, $gfg = g$, that $g \circ f$ is a closure operator on $P$, that $f \circ g$ is a closure operator on $Q^{\mathrm{op}}$, that is, an interior operator on $Q$, and that $f$ and $g$ are mutually inverse bijections between the closed elements of $g \circ f$ and those of $f \circ g$ in $Q^{\mathrm{op}}$, which are the elements fixed by $f \circ g$. For closed $x, x'$, statement 4 gives $x \le x'$ exactly when $f(x') \le f(x)$ in $Q^{\mathrm{op}}$, that is, when $f(x) \le f(x')$ in $Q$; so these restrictions are order isomorphisms. $\blacksquare$
+source:
+  path: lessons/groups/order/10-closure-operator.md
+  first: 368
+  last: 385
+cited_uses:
+- atom: grp.order.closure-operator
+  citation: '[[grp.order.galois-connection]], [[grp.order.closure-operator]], [[grp.order.poset]] (the
+    dual).'
+- atom: grp.order.galois-connection
+  citation: '[[grp.order.galois-connection]], [[grp.order.closure-operator]], [[grp.order.poset]] (the
+    dual).'
+- atom: grp.order.poset
+  citation: '[[grp.order.galois-connection]], [[grp.order.closure-operator]], [[grp.order.poset]] (the
+    dual).'
+legacy_target: grp.order.galois-closure
+references:
+- grp.order.closure-operator
+- grp.order.galois-connection
+- grp.order.poset
+annotations:
+  uses_note:
+  - '[[grp.order.galois-connection]], [[grp.order.closure-operator]], [[grp.order.poset]] (the dual).'
+  packaging:
+  - Direct; antisymmetry for statement 2.

@@ -1,0 +1,24 @@
+id: x.grp.free.cyclic-reduction.09
+kind: problem
+cluster: free
+status: draft
+body: |-
+  The following argument claims that two cyclically reduced words $c, d$ that are conjugate in $F$ are equal. The claim is false ([[grp.free.false-cyclically-reduced-conjugates-are-equal]]). Exactly one step is wrong. Which, and why?
+
+  > Assume $c, d \ne \epsilon$, and among all $g$ with $g c g^{-1} = d$ choose one of least length.
+  > (1) Suppose $g \ne e$, and let $y$ be the last letter of the reduced word $g$, so $g = g' y$ with $\ell(g') = \ell(g) - 1$.
+  > (2) If neither junction of the concatenation $g\, c\, g^{-1}$ were an inverse pair, it would be a reduced word beginning with a letter and ending with its inverse, so it could not be the cyclically reduced word $d$. Hence $y = \alpha^{-1}$ or $y = \omega$, where $\alpha$ and $\omega$ are the first and last letters of $c$.
+  > (3) If $y = \alpha^{-1}$, then $y c y^{-1}$ is the rotation $c'$ of $c$ that moves its first letter to the end; if $y = \omega$, then $y c y^{-1}$ is the rotation $c'$ that moves its last letter to the front.
+  > (4) Either way $g' c' g'^{-1} = g' y c y^{-1} g'^{-1} = d$.
+  > (5) Since $c'$ is a rotation of $c$, it is conjugate to $c$, so $c' = c$.
+  > (6) Then $g' c g'^{-1} = d$ with $\ell(g') < \ell(g)$, contradicting the choice of $g$. So $g = e$ and $c = d$.
+source:
+  path: lessons/groups/free/05-cyclic-reduction.md
+  first: 720
+  last: 743
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references:
+- grp.free.false-cyclically-reduced-conjugates-are-equal

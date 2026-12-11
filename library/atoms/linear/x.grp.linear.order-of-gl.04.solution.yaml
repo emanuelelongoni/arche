@@ -1,0 +1,27 @@
+id: x.grp.linear.order-of-gl.04.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **Missing step.** *The equation $ad - bc = 1$, with $a$ and $c$ fixed and not both zero, has exactly $q$ solutions $(b, d)$.* If $a \ne 0$, then for each of the $q$ values of $b$ there is exactly one $d$, namely $d = (1 + bc)/a$. If $a = 0$, then $c \ne 0$ and the equation reads $-bc = 1$, so $b = -1/c$ is forced and $d$ is any of the $q$ elements. Either way there are $q$ solutions.
+
+  The same fact in the language of linear algebra: $(b, d) \mapsto ad - bc$ is a non-zero linear map from $\mathbb{F}_q^2$ to $\mathbb{F}_q$, and the set where it equals $1$ is a translate of its kernel, a line with $q$ points. That is the case $n = 2$ of [[grp.linear.order-of-sl.proof-last-column-on-an-affine-hyperplane]].
+source:
+  path: lessons/groups/linear/02-order-of-gl.md
+  first: 516
+  last: 535
+solves: x.grp.linear.order-of-gl.04
+techniques:
+- atom: tech.count-by-successive-choices
+  citation: '[[tech.count-by-successive-choices]].'
+references:
+- grp.linear.count-independent-tuples
+- grp.linear.order-of-gl
+- grp.linear.order-of-sl.proof-last-column-on-an-affine-hyperplane
+- tech.count-by-successive-choices
+annotations:
+  technique_note:
+  - '[[tech.count-by-successive-choices]].'
+  related_uses:
+  - Proof A of [[grp.linear.order-of-gl]] makes the same column-by-column count; [[grp.linear.count-independent-tuples]]
+    counts each column in the same way.

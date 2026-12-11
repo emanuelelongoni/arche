@@ -1,0 +1,45 @@
+id: grp.extensions.derivation.proof-check-the-identities
+kind: proof
+cluster: extensions
+status: draft
+body: |-
+  **Proof of the proposition on derivations.**
+
+  *Idea.* Every claim is the derivation identity read at a particular pair of elements, together with the fact that each $x$ acts on $A$ by a homomorphism.
+
+  *Item 1.* The zero function is a derivation, since $0 = 0 + x \cdot 0$. If $d$ and $d'$ are derivations then, because $x$ acts additively,
+
+  $$(d - d')(xy) = d(x) - d'(x) + x \cdot d(y) - x \cdot d'(y) = (d - d')(x) + x \cdot (d - d')(y),$$
+
+  so $d - d'$ is a derivation, and the derivations form a subgroup. At $x = y = e$ the identity reads $d(e) = d(e) + e \cdot d(e) = 2 d(e)$, so $d(e) = 0$. At $(x^{-1}, x)$ it reads $0 = d(e) = d(x^{-1}) + x^{-1} \cdot d(x)$, so $d(x^{-1}) = -x^{-1} \cdot d(x)$. The coboundary of a normalised $1$-cochain $c$ is $(dc)(x, y) = c(x) + x \cdot c(y) - c(xy)$ ([[grp.extensions.two-cocycle]]), so $dc = 0$ says exactly that $c$ satisfies the derivation identity; and a derivation is normalised, as just shown. So $Z^1(Q, A)$ is the kernel of $d$ on $C^1(Q, A)$.
+
+  *Item 2.* For $a \in A$,
+
+  $$d_a(x) + x \cdot d_a(y) = a - x \cdot a + x \cdot a - x \cdot (y \cdot a) = a - (xy) \cdot a = d_a(xy),$$
+
+  using $x \cdot (y \cdot a) = (xy) \cdot a$. So $d_a$ is a derivation. Also $d_{a + b}(x) = a + b - x \cdot a - x \cdot b = d_a(x) + d_b(x)$, so $a \mapsto d_a$ is a homomorphism. Its kernel is the set of $a$ with $a - x \cdot a = 0$ for every $x$, which is $A^Q$. By the first isomorphism theorem ([[grp.homs.first-isomorphism]]), its image $B^1(Q, A)$ is isomorphic to $A / A^Q$.
+
+  *Item 3.* $B^1$ is a subgroup of the abelian group $Z^1$, so the quotient is defined. If $Q$ and $A$ are finite, then $Z^1$ is finite, and Lagrange's theorem ([[grp.cosets.lagrange]]) gives $|Z^1| = |H^1| \cdot |B^1| = |H^1| \cdot [A : A^Q]$.
+
+  *Item 4.* For the trivial action the identity reads $d(xy) = d(x) + d(y)$, which says $d$ is a homomorphism, and $d_a(x) = a - a = 0$. So $B^1 = 0$ and $H^1 = Z^1 = \operatorname{Hom}(Q, A)$. $\blacksquare$
+source:
+  path: lessons/groups/extensions/05-derivations-and-schur-zassenhaus.md
+  first: 220
+  last: 243
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.extensions.two-cocycle]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
+- atom: grp.extensions.two-cocycle
+  citation: '[[grp.extensions.two-cocycle]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.extensions.two-cocycle]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
+legacy_target: grp.extensions.derivation
+references:
+- grp.cosets.lagrange
+- grp.extensions.two-cocycle
+- grp.homs.first-isomorphism
+annotations:
+  uses_note:
+  - '[[grp.extensions.two-cocycle]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
+  packaging:
+  - Direct.

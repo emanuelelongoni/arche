@@ -1,0 +1,21 @@
+id: grp.actions.commuting-probability-bound
+kind: statement
+cluster: actions
+status: draft
+body: |-
+  **Theorem (a non-abelian group has at most $5/8$ as many classes as elements).** Let $G$ be a finite non-abelian group with $k$ conjugacy classes. Then
+
+  $$k \le \frac{|G| + |Z(G)|}{2} \le \frac{5}{8}\, |G| ,$$
+
+  and $k = \frac{5}{8}|G|$ if and only if $[G : Z(G)] = 4$. By [[grp.actions.commuting-pairs]], $k / |G|$ is the probability that two elements of $G$, chosen independently and uniformly, commute; so that probability is at most $5/8$ for a non-abelian group, with equality exactly when the centre has index $4$.
+source:
+  path: lessons/groups/actions/11-classes-and-subgroups.md
+  first: 207
+  last: 213
+references:
+- grp.actions.commuting-pairs
+relations:
+- relation: uses
+  target: grp.actions.commuting-pairs
+  reason: The bound on the number of classes becomes the bound 5/8 on the probability that two elements
+    commute through k = (number of commuting pairs) / |G|.

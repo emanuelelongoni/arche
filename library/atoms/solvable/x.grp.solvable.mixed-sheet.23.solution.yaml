@@ -1,0 +1,60 @@
+id: x.grp.solvable.mixed-sheet.23.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  **Answer.** $B_1(\mathbb{F}_q) = \mathbb{F}_q^\times$ is cyclic, so supersolvable, for every $q$. For $n \ge 2$, $B_n(\mathbb{F}_q)$ is supersolvable exactly when $q$ is a prime.
+
+  *Small cases.* In $B_2(\mathbb{F}_3)$, $B_2(\mathbb{F}_5)$, $B_3(\mathbb{F}_2)$, $B_3(\mathbb{F}_3)$ and $B_4(\mathbb{F}_2)$ the series built below has terms normal in the group and cyclic factors (the script checks each). $B_2(\mathbb{F}_4)$, of order $36$, is not supersolvable (the script searches every chain of its normal subgroups): its normal subgroups have orders $1, 3, 4, 12, 12, 12, 12, 36$, and no normal subgroup has order $2$. The difference between $\mathbb{F}_4$ and the prime fields suggests the conjecture.
+
+  *Prime $q = p$: a series.* Write $B = B_n(\mathbb{F}_p)$. For a set $S$ of positions $(a, b)$ with $a < b$, let $U_S$ be the set of unitriangular matrices whose entries above the diagonal vanish outside $S$. Call $S$ *closed* if, whenever $(a,b) \in S$, every position $(a', b')$ with $a' \le a$, $b' \ge b$ and $a' < b'$ is in $S$ (positions further up and to the right).
+
+  - *$U_S$ is a subgroup normal in $B$ when $S$ is closed.* Let $X$ be zero outside $S$ and $Y$ upper triangular. A non-zero term $X_{ab}Y_{bc}$ of $(XY)_{ac}$ needs $(a,b) \in S$ and $c \ge b$, so $(a,c)$ is $(a,b)$ or lies up and to the right of it, and is in $S$. A non-zero term $Y_{ab}X_{bc}$ of $(YX)_{ac}$ needs $a \le b$ and $(b,c) \in S$, so $(a,c) \in S$ likewise. So $XY$ and $YX$ are zero outside $S$. Hence $(I + X)(I + X') = I + X + X' + XX'$ and $(I + X)^{-1} = I - X + X^2 - \dots$ (a finite sum, as $X^n = 0$) lie in $U_S$ when $X, X'$ are zero outside $S$, and so does $g(I + X)g^{-1} = I + (gX)g^{-1}$ for $g \in B$.
+  - *Adding one position.* Order the positions by decreasing $b - a$, and within one diagonal arbitrarily, and let $S_r$ be the first $r$ positions. Each $S_r$ is closed, since every position up and to the right of $(a, b)$ lies on a higher diagonal or is $(a,b)$ itself. If $(a, b)$ is the $(r+1)$-st position, the map $I + X \mapsto X_{ab}$ from $U_{S_{r+1}}$ to the additive group $\mathbb{F}_p$ is a homomorphism, since in $(XX')_{ab} = \sum_c X_{ac}X'_{cb}$ each $(a,c)$ with $a < c < b$ lies on a lower diagonal, outside $S_{r+1}$. It is onto with kernel $U_{S_r}$, so $U_{S_{r+1}}/U_{S_r} \cong \mathbb{F}_p$, cyclic of order $p$.
+  - *The diagonal.* $U = U_{\text{all}}$ is the kernel of the homomorphism onto $(\mathbb{F}_p^\times)^n$ that reads the diagonal, so every subgroup containing $U$ is normal in $B$ (its image in the abelian quotient is normal, [[grp.homs.correspondence]]). Let $T_r U$ be the set of matrices in $B$ whose diagonal entries in places $r+1, \dots, n$ are $1$. Then $T_{r}U/T_{r-1}U \cong \mathbb{F}_p^\times$, which is cyclic ([[grp.abelian.finite-subgroup-of-field-cyclic]]).
+
+  So $B = T_nU \ge T_{n-1}U \ge \dots \ge T_0 U = U \ge \dots \ge U_{S_1} \ge U_{\emptyset} = 1$ is a series of subgroups normal in $B$ with cyclic factors, and $B$ is supersolvable.
+
+  *$q = p^k$ with $k \ge 2$, $n \ge 2$: not supersolvable.* First $n = 2$. Let $U = \lbrace x(z) \rbrace$ with $x(z) = \begin{pmatrix} 1 & z \\ 0 & 1 \end{pmatrix}$, an elementary abelian $p$-group of order $q$, normal in $B = B_2(\mathbb{F}_q)$. Suppose $B$ had a series $B = G_0 \ge \dots \ge G_m = 1$ of subgroups normal in $B$ with cyclic factors. The subgroups $G_i \cap U$ are normal in $B$, and their factors embed in the $G_i/G_{i+1}$, so they are cyclic; since every non-identity element of $U$ has order $p$, each factor has order $1$ or $p$. So the last non-trivial term $V$ of the chain $G_i \cap U$ has order exactly $p$, and it is normal in $B$. Let $W = \lbrace z : x(z) \in V \rbrace$, an additive subgroup of $\mathbb{F}_q$ of order $p$. For $t \in \mathbb{F}_q^\times$, $\mathrm{diag}(t,1)\,x(z)\,\mathrm{diag}(t,1)^{-1} = x(tz)$, so $tW = W$. Take $w \in W$ with $w \ne 0$; then $tw \in W$ for every $t \ne 0$, so $W$ contains every non-zero element of $\mathbb{F}_q$, and $|W| = q > p$: a contradiction. For $n \ge 2$, the matrices $\begin{pmatrix} g & 0 \\ 0 & I_{n-2} \end{pmatrix}$ with $g \in B_2(\mathbb{F}_q)$ form a subgroup of $B_n(\mathbb{F}_q)$ isomorphic to $B_2(\mathbb{F}_q)$, and a subgroup of a supersolvable group is supersolvable (Exercise 22); so $B_n(\mathbb{F}_q)$ is not supersolvable.
+
+  *What else a reader might find.* Over an infinite field $F$ the group $B_n(F)$, $n \ge 2$, is solvable ([[grp.solvable.triangular-matrices-solvable]]) and never supersolvable: a supersolvable group has a finite series with cyclic factors, so it and its subgroup $\lbrace I + zE_{12} : z \in F \rbrace \cong (F, +)$ would be finitely generated (a subgroup of a supersolvable group is supersolvable, Exercise 22), and the additive group of an infinite field is not (in characteristic $p$ a finitely generated abelian group of exponent $p$ is finite; in characteristic $0$ the additive group contains $\mathbb{Q}$, which would then be a subgroup of a supersolvable group, so supersolvable by Exercise 22 and finitely generated; but finitely many fractions can be written over one common denominator $d$, the subgroup they generate lies in $\frac{1}{d}\mathbb{Z}$, and $\frac{1}{2d}$ is not in it). The step that fails for $\mathbb{F}_4$ is the irreducibility of the action of the diagonal matrices on $U$, the theme of [[grp.solvable.minimal-normal-irreducible-action]].
+source:
+  path: lessons/groups/solvable/10-mixed-sheet.md
+  first: 812
+  last: 839
+solves: x.grp.solvable.mixed-sheet.23
+techniques:
+- atom: tech.ask-for-the-converse
+  citation: '[[tech.restrict-and-project-a-series]] for intersecting with $U$ and passing to the subgroup
+    $B_2$; [[tech.do-linear-algebra-over-fp]] for the action of $\mathbb{F}_q^\times$ on $U$; [[tech.ask-for-the-converse]]:
+    the theorem on triangular matrices gives solvability for every field, and the exercise asks when the
+    stronger property holds.'
+- atom: tech.do-linear-algebra-over-fp
+  citation: '[[tech.restrict-and-project-a-series]] for intersecting with $U$ and passing to the subgroup
+    $B_2$; [[tech.do-linear-algebra-over-fp]] for the action of $\mathbb{F}_q^\times$ on $U$; [[tech.ask-for-the-converse]]:
+    the theorem on triangular matrices gives solvability for every field, and the exercise asks when the
+    stronger property holds.'
+- atom: tech.restrict-and-project-a-series
+  citation: '[[tech.restrict-and-project-a-series]] for intersecting with $U$ and passing to the subgroup
+    $B_2$; [[tech.do-linear-algebra-over-fp]] for the action of $\mathbb{F}_q^\times$ on $U$; [[tech.ask-for-the-converse]]:
+    the theorem on triangular matrices gives solvability for every field, and the exercise asks when the
+    stronger property holds.'
+references:
+- grp.abelian.finite-subgroup-of-field-cyclic
+- grp.homs.correspondence
+- grp.solvable.eg-affine-group-f20
+- grp.solvable.eg-dihedral-groups-supersolvable
+- grp.solvable.minimal-normal-irreducible-action
+- grp.solvable.triangular-matrices-solvable
+- tech.ask-for-the-converse
+- tech.do-linear-algebra-over-fp
+- tech.restrict-and-project-a-series
+- x.grp.solvable.derived-series.15
+annotations:
+  technique_note:
+  - '[[tech.restrict-and-project-a-series]] for intersecting with $U$ and passing to the subgroup $B_2$;
+    [[tech.do-linear-algebra-over-fp]] for the action of $\mathbb{F}_q^\times$ on $U$; [[tech.ask-for-the-converse]]:
+    the theorem on triangular matrices gives solvability for every field, and the exercise asks when the
+    stronger property holds.'
+  related_uses:
+  - '[[x.grp.solvable.derived-series.15]]; [[grp.solvable.eg-affine-group-f20]]; [[grp.solvable.eg-dihedral-groups-supersolvable]].'

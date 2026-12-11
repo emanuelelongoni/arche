@@ -1,0 +1,37 @@
+id: grp.extensions.equivalence-is-isomorphism.proof-injective-and-equal-orders
+kind: proof
+cluster: extensions
+status: draft
+body: |-
+  **Proof B of the short five lemma, for finite groups only: injective between sets of the same size.**
+
+  *Idea.* Both middle groups have order $|N|\,|Q|$, so an injective map between them is bijective, and only injectivity needs an argument.
+
+  Assume $G$ and $G'$ are finite. The injectivity of $\theta$ is proved exactly as in Proof A. Since $\iota$ is injective, $|\iota(N)| = |N|$, and $G/\iota(N) \cong Q$ by [[grp.homs.first-isomorphism]], so Lagrange's theorem ([[grp.cosets.lagrange]]) gives
+
+  $$|G| = |\iota(N)|\, [G : \iota(N)] = |N|\, |Q| ,$$
+
+  and in the same way $|G'| = |N|\,|Q|$. An injective map from a finite set to a set of the same size is surjective, so $\theta$ is a bijection. The inverse is a morphism, and equivalence is an equivalence relation, by the last two paragraphs of Proof A. $\blacksquare$
+
+
+  This proof does not extend to infinite groups. Injective homomorphisms from a group to an isomorphic group need not be surjective ($x \mapsto 2x$ on $\mathbb{Z}$), so something must be said about the image, and that is the surjectivity chase of Proof A.
+source:
+  path: lessons/groups/extensions/01-extension-problem.md
+  first: 208
+  last: 225
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]], and the injectivity half of Proof
+    A.'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]], and the injectivity half of Proof
+    A.'
+references:
+- grp.cosets.lagrange
+- grp.homs.first-isomorphism
+annotations:
+  uses_note:
+  - '[[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]], and the injectivity half of Proof A.'
+  packaging:
+  - 'Direct: the count replaces the surjectivity chase.'
+proves: grp.extensions.equivalence-is-isomorphism-finite

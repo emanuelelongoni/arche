@@ -1,0 +1,36 @@
+id: x.grp.series.indecomposable-groups.11.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  (a) Let $A \le \mathbb{Q}$, $A \ne 0$, and let $H$, $K$ be subgroups of $A$ other than $0$. Pick $a/b \in H$ and $c/d \in K$ with $a, b, c, d$ non-zero integers. Then $ac = (bc)(a/b) \in H$ and $ac = (ad)(c/d) \in K$, and $ac \ne 0$. So $H \cap K \ne 0$. All subgroups of the abelian group $A$ are normal, so part 1 of [[grp.series.indecomposability-criteria]] gives that $A$ is indecomposable.
+
+  (b) Every element of $\mathbb{Q}/\mathbb{Z}$ has finite order: $b \cdot \overline{a/b} = \overline{a} = 0$. Let $A$ be the set of elements whose order is a power of $2$ and $B$ the set of elements of odd order. In an abelian group, if $mx = 0$ and $ny = 0$ then $mn(x + y) = 0$ and $m(-x) = 0$; so $A$ and $B$ are subgroups. $A \cap B = 0$, since an order that is both a power of $2$ and odd is $1$. Both are non-zero: $\overline{1/2} \in A$ and $\overline{1/3} \in B$.
+
+  $A + B = \mathbb{Q}/\mathbb{Z}$: let $x$ have order $n = 2^k m$ with $m$ odd. Since $2^k$ and $m$ are coprime there are integers $u, v$ with $u 2^k + v m = 1$. Then $x = (u 2^k) x + (v m) x$. The first term is killed by $m$, so its order is odd: it lies in $B$. The second is killed by $2^k$: it lies in $A$.
+
+  So $\mathbb{Q}/\mathbb{Z} = A \oplus B$ with both summands non-zero.
+source:
+  path: lessons/groups/series/11-indecomposable-groups.md
+  first: 935
+  last: 955
+solves: x.grp.series.indecomposable-groups.11
+techniques:
+- atom: tech.bezout-on-exponents
+  citation: '(a) None from the registry: it exhibits a common element and applies the first criterion.
+    (b) [[tech.bezout-on-exponents]]: write $1$ as a combination of the two coprime parts of the order
+    to split an element into two commuting parts.'
+references:
+- grp.abelian.q-not-sum-of-cyclics.proof-no-two-summands
+- grp.abelian.torsion-primary-decomposition
+- grp.products.cyclic-coprime-splitting
+- grp.series.indecomposability-criteria
+- tech.bezout-on-exponents
+annotations:
+  technique_note:
+  - '(a) None from the registry: it exhibits a common element and applies the first criterion. (b) [[tech.bezout-on-exponents]]:
+    write $1$ as a combination of the two coprime parts of the order to split an element into two commuting
+    parts.'
+  related_uses:
+  - '[[grp.abelian.torsion-primary-decomposition]], which carries (b) through for all primes at once;
+    [[grp.abelian.q-not-sum-of-cyclics.proof-no-two-summands]] for (a); [[grp.products.cyclic-coprime-splitting]].'

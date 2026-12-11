@@ -1,0 +1,62 @@
+id: x.grp.zoo.klein-four-and-elementary-abelian.16.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  (a) By [[grp.zoo.elementary-abelian-subgroup-count]] the number of subgroups of order $2^k$ is $\binom{n}{k}_2$. The table, row $n$ listing $k = 0, 1, \dots, n$:
+
+  | $n$ | subgroups of order $2^0, 2^1, \dots, 2^n$ | $s_n$ |
+  |---|---|---|
+  | $0$ | $1$ | $1$ |
+  | $1$ | $1, 1$ | $2$ |
+  | $2$ | $1, 3, 1$ | $5$ |
+  | $3$ | $1, 7, 7, 1$ | $16$ |
+  | $4$ | $1, 15, 35, 15, 1$ | $67$ |
+  | $5$ | $1, 31, 155, 155, 31, 1$ | $374$ |
+
+  For instance $\binom{4}{2}_2 = (15 \times 14)/(3 \times 2) = 35$ and $\binom{5}{2}_2 = (31 \times 30)/(3 \times 2) = 155$.
+
+  (b) Two patterns stand out. *Symmetry*: each row reads the same backwards, $\binom{n}{k}_p = \binom{n}{n-k}_p$. *A Pascal rule*: each entry is built from two in the row above, as in $35 = 7 + 4 \times 7$ and $155 = 35 + 8 \times 15$; the guess is $\binom{n}{k}_p = \binom{n-1}{k}_p + p^{n-k} \binom{n-1}{k-1}_p$ for $1 \le k \le n - 1$.
+
+  (c) *Symmetry, proved.* Write $[m]! = (p - 1)(p^2 - 1) \cdots (p^m - 1)$, with $[0]! = 1$. The second form of the count is
+
+  $$\binom{n}{k}_p = \frac{(p^n - 1) \cdots (p^{n-k+1} - 1)}{(p^k - 1) \cdots (p - 1)} = \frac{[n]!}{[k]!\,[n-k]!},$$
+
+  since the numerator is $[n]!$ with the factors of $[n-k]!$ removed. The last expression is unchanged when $k$ is replaced by $n - k$.
+
+  *The Pascal rule, proved.* Let $W$ be the subspace of $\mathbb{F}_p^n$ of vectors with last coordinate $0$, of dimension $n - 1$. A $k$-dimensional subspace $U$ either lies in $W$, and there are $\binom{n-1}{k}_p$ of those, or does not. If $U \not\subseteq W$, then $U + W$ is the whole space, so $U \cap W$ has dimension $k - 1$ (by $\dim(U + W) + \dim(U \cap W) = \dim U + \dim W$). Fix a $(k-1)$-dimensional $D \subseteq W$. Every vector $x \notin W$ lies in exactly one $k$-dimensional $U$ with $U \cap W = D$, namely $D + \langle x \rangle$: this has dimension $k$ because $x \notin D$, it is not contained in $W$, so its intersection with $W$ has dimension $k - 1$ and contains $D$, hence equals $D$; and any such $U$ containing $x$ contains $D + \langle x \rangle$, which has the same dimension, so equals it. So the $p^n - p^{n-1}$ vectors outside $W$ are shared out among these subspaces, and each $U$ receives $p^k - p^{k-1}$ of them (its vectors outside $U \cap W = D$). So each $D$ gives $(p^n - p^{n-1})/(p^k - p^{k-1}) = p^{n-k}$ subspaces, and summing over the $\binom{n-1}{k-1}_p$ choices of $D$ gives the rule.
+
+  *What else one might find.* The row sums $s_n$ ($1, 2, 5, 16, 67, 374$) satisfy a three-term recurrence, $s_{n+1} = 2 s_n + (2^n - 1) s_{n-1}$: $5 = 2 \times 2 + 1 \times 1$, $16 = 2 \times 5 + 3 \times 2$, $67 = 2 \times 16 + 7 \times 5$ and $374 = 2 \times 67 + 15 \times 16$. For a general prime the conjecture is $s_{n+1} = 2 s_n + (p^n - 1) s_{n-1}$ for $n \ge 1$, where $s_n$ now counts the subgroups of $C_p^n$. It follows from what is proved above, together with one more identity read off the factorial form: for $k \ge 1$,
+
+  $$\binom{n}{k}_p (p^k - 1) = \frac{[n]!}{[k-1]!\,[n-k]!} = (p^n - 1) \binom{n-1}{k-1}_p \qquad \text{(absorption)},$$
+
+  since $[k]! = [k-1]!\,(p^k - 1)$ and $[n]! = (p^n - 1)\,[n-1]!$. Now let $n \ge 1$ and put $\binom{n}{-1}_p = \binom{n}{n+1}_p = 0$.
+
+  1. The Pascal rule $\binom{n+1}{k}_p = \binom{n}{k}_p + p^{n+1-k} \binom{n}{k-1}_p$ holds for $1 \le k \le n$ by the proof above, and also for $k = 0$ and $k = n + 1$, where both sides are $1$.
+  2. Summing over $0 \le k \le n + 1$ and writing $j = k - 1$ gives $s_{n+1} = s_n + \sum_{j=0}^{n} p^{n-j} \binom{n}{j}_p$. Replacing $j$ by $n - j$ and using the symmetry, the sum is $\sum_{j=0}^{n} p^j \binom{n}{j}_p$.
+  3. That sum is $s_n + \sum_{j=1}^{n} (p^j - 1) \binom{n}{j}_p$ (the term $j = 0$ of the second sum would be $0$), and by absorption this is $s_n + (p^n - 1) \sum_{j=1}^{n} \binom{n-1}{j-1}_p = s_n + (p^n - 1) s_{n-1}$.
+  4. So $s_{n+1} = 2 s_n + (p^n - 1) s_{n-1}$. $\blacksquare$
+
+  Replace $p$ by a variable $q$: the expression for $\binom{n}{k}_p$ becomes a polynomial in $q$, and at $q = 1$ it is the ordinary binomial coefficient $\binom{n}{k}$, so the symmetry becomes that of Pascal's triangle; the symmetry also follows from the bijection $U \mapsto U^\perp$ for the dot product, which sends dimension $k$ to dimension $n - k$ even though $U$ and $U^\perp$ may meet.
+source:
+  path: lessons/groups/zoo/02-klein-four-and-elementary-abelian.md
+  first: 832
+  last: 883
+solves: x.grp.zoo.klein-four-and-elementary-abelian.16
+techniques:
+- atom: tech.partition-and-compare-sizes
+  citation: '[[tech.tabulate-and-guess]], [[tech.partition-and-compare-sizes]].'
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.tabulate-and-guess]], [[tech.partition-and-compare-sizes]].'
+references:
+- grp.pgroups.counting-subgroups
+- grp.zoo.elementary-abelian-subgroup-count
+- tech.act-on-lines
+- tech.partition-and-compare-sizes
+- tech.tabulate-and-guess
+annotations:
+  technique_note:
+  - '[[tech.tabulate-and-guess]], [[tech.partition-and-compare-sizes]].'
+  related_uses:
+  - Counting subgroups of $p$-groups in [[grp.pgroups.counting-subgroups]]; the action on subspaces in
+    [[tech.act-on-lines]]; Exercise 15 is the case $k = 1$ of the symmetry.

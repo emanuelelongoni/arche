@@ -1,0 +1,45 @@
+id: x.tech.do-linear-algebra-over-fp.17.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* In a finite $p$-group the subgroups of index $p$ are the maximal subgroups, and these are counted by the hyperplanes of an elementary abelian quotient; a count of $1$ should pin down the dimension. But a unique maximal subgroup also gives a generator directly: an element outside it lies in no maximal subgroup. Both routes work. The element-outside route (Route A below) is shorter and needs no vector space; the move (Route B) places the count $1$ in the sequence $1, 1 + p, 1 + p + p^2, \dots$ of possible counts, which is what Exercises 15 and 18 use.
+
+  In a finite $p$-group every maximal subgroup has index $p$ ([[grp.pgroups.maximal-subgroups]]), and every subgroup $M$ of index $p$ is maximal: a subgroup strictly between $M$ and $G$ would have an index in $G$ that divides $p$, by Lagrange's theorem, and lies strictly between $1$ and $p$. So $G$ has exactly one maximal subgroup, $M$ say.
+
+  *Route A, without a vector space.* Take $g \in G$ with $g \notin M$. If $\langle g \rangle \ne G$, then $\langle g \rangle$ lies in some maximal subgroup, since $G$ is finite and a proper subgroup lies in a maximal one (part 1 of [[grp.pgroups.maximal-subgroups]]); that maximal subgroup is $M$, but $g \notin M$. So $\langle g \rangle = G$, and $G$ is cyclic. This is [[grp.pgroups.cyclic-iff-one-maximal.proof-element-outside-the-unique-maximal-subgroup]].
+
+  *Route B, by the move.* By [[tech.do-linear-algebra-over-fp.eg-burnside-basis]], $G/\Phi(G)$ is a vector space over $\mathbb{F}_p$ of dimension $d = d(G)$, and $G$ has exactly $(p^d - 1)/(p - 1) = 1 + p + \cdots + p^{d-1}$ maximal subgroups. This number is $0$ for $d = 0$, $1$ for $d = 1$, and at least $1 + p$ for $d \ge 2$. So $d = 1$: one element generates $G$, and $G$ is cyclic.
+
+  Conversely, a cyclic group of order $p^n$ with $n \ge 1$ has exactly one subgroup of each order dividing $p^n$, so the hypothesis describes exactly the non-trivial cyclic $p$-groups. The hypothesis that $G$ is a $p$-group is needed: $S_3$ has exactly one subgroup of index $2$, namely $A_3$, and is not cyclic.
+source:
+  path: lessons/techniques/do-linear-algebra-over-fp.md
+  first: 600
+  last: 621
+solves: x.tech.do-linear-algebra-over-fp.17
+techniques:
+- atom: tech.discard-non-generators
+  citation: 'Route A: none from the registry; it uses only that a proper subgroup of a finite group lies
+    in a maximal subgroup. Route B: [[tech.do-linear-algebra-over-fp]], with [[tech.discard-non-generators]]
+    inside the cited instance.'
+- atom: tech.do-linear-algebra-over-fp
+  citation: 'Route A: none from the registry; it uses only that a proper subgroup of a finite group lies
+    in a maximal subgroup. Route B: [[tech.do-linear-algebra-over-fp]], with [[tech.discard-non-generators]]
+    inside the cited instance.'
+references:
+- grp.pgroups.cyclic-iff-one-maximal
+- grp.pgroups.cyclic-iff-one-maximal.proof-element-outside-the-unique-maximal-subgroup
+- grp.pgroups.maximal-subgroup-count
+- grp.pgroups.maximal-subgroups
+- tech.discard-non-generators
+- tech.do-linear-algebra-over-fp
+- tech.do-linear-algebra-over-fp.eg-burnside-basis
+- x.tech.do-linear-algebra-over-fp.15
+annotations:
+  technique_note:
+  - 'Route A: none from the registry; it uses only that a proper subgroup of a finite group lies in a
+    maximal subgroup. Route B: [[tech.do-linear-algebra-over-fp]], with [[tech.discard-non-generators]]
+    inside the cited instance.'
+  related_uses:
+  - '[[grp.pgroups.cyclic-iff-one-maximal]], which is this statement and gives both proofs; [[grp.pgroups.maximal-subgroup-count]];
+    [[x.tech.do-linear-algebra-over-fp.15]], where the same count gives $7$.'

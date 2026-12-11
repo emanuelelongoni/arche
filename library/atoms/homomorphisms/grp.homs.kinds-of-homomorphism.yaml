@@ -1,0 +1,20 @@
+id: grp.homs.kinds-of-homomorphism
+kind: definition
+cluster: homomorphisms
+status: draft
+body: |-
+  **Definition (kinds of homomorphism).** Let $f \colon G \to H$ be a homomorphism.
+
+  - $f$ is a *monomorphism*, or an *embedding*, if it is injective. Then $G$ is said to *embed in* $H$.
+  - $f$ is an *epimorphism* if it is surjective. Then $H$ is a *homomorphic image* of $G$.
+  - $f$ is an *isomorphism* if it is bijective. Then $G$ and $H$ are *isomorphic*, written $G \cong H$.
+  - $f$ is an *endomorphism* of $G$ if $H = G$.
+  - $f$ is an *automorphism* of $G$ if it is an isomorphism from $G$ to $G$. The set of all automorphisms of $G$ is written $\mathrm{Aut}(G)$; under composition it is a group ([[grp.homs.automorphism-group]]).
+
+  Three homomorphisms exist for all groups. The *identity map* $\mathrm{id}_G \colon G \to G$, $a \mapsto a$, is an automorphism. The *trivial homomorphism* $G \to H$, $a \mapsto e_H$, has kernel $G$; in additive notation it is called the *zero homomorphism*. For a subgroup $L \le G$, the *inclusion* $L \to G$, $a \mapsto a$, is a monomorphism.
+source:
+  path: lessons/groups/homomorphisms/01-homomorphisms.md
+  first: 132
+  last: 142
+references:
+- grp.homs.automorphism-group

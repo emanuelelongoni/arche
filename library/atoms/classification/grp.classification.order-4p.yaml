@@ -1,0 +1,31 @@
+id: grp.classification.order-4p
+kind: statement
+cluster: classification
+status: draft
+body: |-
+  **Theorem (groups of order $4p$).** Let $p \ge 5$ be a prime and $G$ a group of order $4p$.
+
+  1. $G$ has exactly one subgroup of order $p$, and it is normal.
+  2. $G$ is isomorphic to one of
+  $$C_{4p}, \qquad C_{2p} \times C_2, \qquad D_{2p}, \qquad \mathrm{Dic}_p, \qquad \text{and, only when } p \equiv 1 \pmod 4,\ F_{4p} .$$
+  3. These groups are pairwise non-isomorphic ([[grp.classification.order-4p-distinct]]). So there are exactly $5$ groups of order $4p$ when $p \equiv 1 \pmod 4$ and exactly $4$ when $p \equiv 3 \pmod 4$.
+
+  The hypothesis $p \ge 5$ is used once, in part 1. For $p = 3$ part 1 fails: the list of the five groups of order $12$ ([[grp.classification.order-12]]) is the list above for $p = 3$, without $F_{12}$, which does not exist as $3 \not\equiv 1 \pmod 4$, and with $A_4$ added ([[grp.classification.eg-order-12-as-4p]]).
+source:
+  path: lessons/groups/classification/08-orders-4p-and-p-squared-q.md
+  first: 208
+  last: 217
+references:
+- grp.classification.eg-order-12-as-4p
+- grp.classification.order-12
+- grp.classification.order-4p-distinct
+relations:
+- relation: specialises
+  target: grp.classification.order-p-squared-q-scheme
+  reason: Order 4p is order p^2 q with the squared prime 2; for p at least 5 only the run with the subgroup
+    of order p normal contributes non-abelian groups, because p divides neither |Aut(C_4)| = 2 nor |Aut(V_4)|
+    = 6.
+- relation: contrasts-with
+  target: grp.classification.order-12
+  reason: Order 12 is 4p with p = 3, the only prime with 4 = 1 mod p; there the subgroup of order p need
+    not be normal and A_4 appears, while the faithful group cannot exist because 3 = 3 mod 4.

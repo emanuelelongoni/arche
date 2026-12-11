@@ -1,0 +1,21 @@
+id: grp.zoo.cn-generators
+kind: statement
+cluster: zoo
+status: draft
+body: |-
+  **Theorem (orders and generators in $\mathbb{Z}/n$).** Let $n \ge 1$ and $k \in \mathbb{Z}/n$.
+
+  1. The order of $k$ is $n / \gcd(k, n)$.
+  2. $k$ generates $\mathbb{Z}/n$ if and only if $\gcd(k, n) = 1$. So $\mathbb{Z}/n$ has exactly $\varphi(n)$ generators.
+  3. For each positive divisor $d$ of $n$, $\mathbb{Z}/n$ has exactly $\varphi(d)$ elements of order $d$, and they are the generators of $H_d$. No element has an order that does not divide $n$.
+  4. Consequently $\sum_{d \mid n} \varphi(d) = n$.
+source:
+  path: lessons/groups/zoo/01-cyclic-groups-and-integers.md
+  first: 172
+  last: 179
+references: []
+relations:
+- relation: generalises
+  target: grp.foundations.totient-sum
+  reason: Part 4 of the generator theorem is the identity that the sum of phi(d) over the divisors d of
+    n is n, obtained by sorting the n elements of Z/n by their orders.

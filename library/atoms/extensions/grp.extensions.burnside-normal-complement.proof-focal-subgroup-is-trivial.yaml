@@ -1,0 +1,35 @@
+id: grp.extensions.burnside-normal-complement.proof-focal-subgroup-is-trivial
+kind: proof
+cluster: extensions
+status: draft
+body: |-
+  **Proof B of Burnside's theorem: the focal subgroup is trivial.**
+
+  *Idea.* The focal subgroup theorem holds for every Sylow subgroup and says that the transfer kills exactly the focal subgroup of $P$. The hypothesis is used once, to show that no two distinct elements of $P$ are conjugate in $G$, so that the focal subgroup is trivial.
+
+  $P$ is abelian (equivalence after the statement), so the transfer is a homomorphism $V \colon G \to P$.
+
+  *No fusion in $P$.* Let $x, y \in P$ with $y$ conjugate to $x$ in $G$. By the fusion lemma ([[grp.extensions.burnside-fusion]]), $y = u x u^{-1}$ with $u \in N_G(P)$, and $u$ commutes with $x$ because $P \le Z(N_G(P))$. So $y = x$, and every generator $x^{-1}y$ of $\mathrm{Foc}_G(P)$ is $e$. Hence $\mathrm{Foc}_G(P) = \lbrace e \rbrace$.
+
+  *The transfer.* By part 3 of the focal subgroup theorem ([[grp.extensions.focal-subgroup]]), the elements of $P$ killed by $V$ form $\mathrm{Foc}_G(P) = \lbrace e \rbrace$, so $V$ is injective on $P$; by part 4, $V(G) \cong P/\lbrace e \rbrace$, so $V(G) = P$. Part 2 adds that $V(x) = x^n$ for $x \in P$, since $x^n \mathrm{Foc}_G(P) = \lbrace x^n \rbrace$. The kernel $K$ of $V$ is normal of order $|G|/|P| = n$ by the first isomorphism theorem, and it is a normal $p$-complement. $\blacksquare$
+source:
+  path: lessons/groups/extensions/08-burnside-normal-complement.md
+  first: 286
+  last: 302
+cited_uses:
+- atom: grp.extensions.burnside-fusion
+  citation: '[[grp.extensions.focal-subgroup]], [[grp.extensions.burnside-fusion]], [[grp.homs.first-isomorphism]].'
+- atom: grp.extensions.focal-subgroup
+  citation: '[[grp.extensions.focal-subgroup]], [[grp.extensions.burnside-fusion]], [[grp.homs.first-isomorphism]].'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.extensions.focal-subgroup]], [[grp.extensions.burnside-fusion]], [[grp.homs.first-isomorphism]].'
+legacy_target: grp.extensions.burnside-normal-complement
+references:
+- grp.extensions.burnside-fusion
+- grp.extensions.focal-subgroup
+- grp.homs.first-isomorphism
+annotations:
+  uses_note:
+  - '[[grp.extensions.focal-subgroup]], [[grp.extensions.burnside-fusion]], [[grp.homs.first-isomorphism]].'
+  packaging:
+  - Direct, as a corollary of a general theorem.

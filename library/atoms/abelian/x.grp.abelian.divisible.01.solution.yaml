@@ -1,0 +1,30 @@
+id: x.grp.abelian.divisible.01.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** $y = \overline{5/27}$, $\overline{14/27}$ and $\overline{23/27}$.
+
+  If $6y = \overline{1/9}$ then $54y = 9 \cdot \overline{1/9} = 0$, and $P[54] = P[27] = L_3$ in $P = \mathbb{Z}(3^\infty)$, as in the proof of part 2 of [[grp.abelian.subgroups-of-prufer]]. So $y = \overline{a/27}$ for an integer $a$ with $0 \le a < 27$. Then $6y = \overline{6a/27} = \overline{2a/9}$, and this equals $\overline{1/9}$ exactly when $2a \equiv 1 \pmod 9$, that is, $a \equiv 5 \pmod 9$. So $a$ is $5$, $14$ or $23$.
+
+  *Check.* There are $3$ solutions, and $3$ is the largest power of $3$ dividing $6$, as part 2 of the theorem says. The three solutions differ by multiples of $\overline{9/27} = \overline{1/3}$, the generator of $P[6] = P[3]$.
+source:
+  path: lessons/groups/abelian/11-divisible.md
+  first: 690
+  last: 707
+solves: x.grp.abelian.divisible.01
+techniques:
+- atom: tech.study-the-nth-power-map
+  citation: '[[tech.study-the-nth-power-map]]: the solutions of $ny = x$ form a coset of the kernel $P[n]$
+    of multiplication by $n$.'
+references:
+- grp.abelian.power-and-torsion-subgroups
+- grp.abelian.roots-of-roots-of-unity
+- grp.abelian.subgroups-of-prufer
+- tech.study-the-nth-power-map
+annotations:
+  technique_note:
+  - '[[tech.study-the-nth-power-map]]: the solutions of $ny = x$ form a coset of the kernel $P[n]$ of
+    multiplication by $n$.'
+  related_uses:
+  - '[[grp.abelian.roots-of-roots-of-unity]] counts $n$-th roots of a root of unity in the same way; [[grp.abelian.power-and-torsion-subgroups]].'

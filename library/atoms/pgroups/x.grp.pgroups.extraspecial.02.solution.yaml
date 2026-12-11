@@ -1,0 +1,39 @@
+id: x.grp.pgroups.extraspecial.02.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  (a) $[r_i, s_i] = z$ and elements with different indices commute, so, in the order $\bar r_1, \bar s_1, \bar r_2, \bar s_2$,
+
+  $$\begin{pmatrix} 0 & 1 & 0 & 0 \\ 1 & 0 & 0 & 0 \\ 0 & 0 & 0 & 1 \\ 0 & 0 & 1 & 0 \end{pmatrix}, \qquad \det = 1 .$$
+
+  (Over $\mathbb{F}_2$, $-1 = 1$, so the matrix is symmetric with zero diagonal.) The determinant is the product of the determinants of the two blocks, each $-1 = 1$.
+
+  (b) Use bilinearity. Write $u_1 = \bar r_1$, $u_2 = \bar r_1 + \bar s_1$, $u_3 = \bar r_1 + \bar r_2$, $u_4 = \bar s_2$. Then $f(u_1, u_2) = f(\bar r_1, \bar s_1) = 1$; $f(u_1, u_3) = 0$; $f(u_1, u_4) = 0$; $f(u_2, u_3) = f(\bar r_1, \bar r_1) + f(\bar r_1, \bar r_2) + f(\bar s_1, \bar r_1) + f(\bar s_1, \bar r_2) = 0 + 0 + 1 + 0 = 1$; $f(u_2, u_4) = 0$; $f(u_3, u_4) = f(\bar r_2, \bar s_2) = 1$. So the Gram matrix is
+
+  $$\begin{pmatrix} 0 & 1 & 0 & 0 \\ 1 & 0 & 1 & 0 \\ 0 & 1 & 0 & 1 \\ 0 & 0 & 1 & 0 \end{pmatrix} .$$
+
+  Expanding along the first row, the determinant is $-\det\begin{pmatrix} 1 & 1 & 0 \\ 0 & 0 & 1 \\ 0 & 1 & 0 \end{pmatrix} = -(1 \cdot (0 - 1)) = 1$. A set of vectors whose Gram matrix is invertible is linearly independent (a linear relation among the vectors gives the same relation among the rows), so these four vectors form a basis of the $4$-dimensional space $V$. It is not a symplectic basis: $f(u_2, u_3) = 1$, while in a symplectic basis $e_1, f_1, e_2, f_2$ the second and third vectors pair to $0$.
+source:
+  path: lessons/groups/pgroups/13-extraspecial.md
+  first: 655
+  last: 682
+solves: x.grp.pgroups.extraspecial.02
+techniques:
+- atom: tech.compute-with-central-commutators
+  citation: '[[tech.compute-with-central-commutators]] (commutators of products are products of commutators);
+    [[tech.do-linear-algebra-over-fp]].'
+- atom: tech.do-linear-algebra-over-fp
+  citation: '[[tech.compute-with-central-commutators]] (commutators of products are products of commutators);
+    [[tech.do-linear-algebra-over-fp]].'
+references:
+- grp.pgroups.eg-commutator-pairing-in-d4-and-heisenberg
+- grp.pgroups.extraspecial-symplectic-form.proof-radical-of-the-commutator-pairing-is-the-centre
+- tech.compute-with-central-commutators
+- tech.do-linear-algebra-over-fp
+annotations:
+  technique_note:
+  - '[[tech.compute-with-central-commutators]] (commutators of products are products of commutators);
+    [[tech.do-linear-algebra-over-fp]].'
+  related_uses:
+  - '[[grp.pgroups.eg-commutator-pairing-in-d4-and-heisenberg]]; [[grp.pgroups.extraspecial-symplectic-form.proof-radical-of-the-commutator-pairing-is-the-centre]].'

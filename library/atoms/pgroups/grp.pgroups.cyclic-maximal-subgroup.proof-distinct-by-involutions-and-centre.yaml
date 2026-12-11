@@ -1,0 +1,29 @@
+id: grp.pgroups.cyclic-maximal-subgroup.proof-distinct-by-involutions-and-centre
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof that the groups on the list are different: count involutions.**
+
+  *Idea.* An isomorphism preserves the number of involutions and the order of the centre, and the families differ in both.
+
+  This proves the words "exactly one" in the theorem; for odd $p$ there is one group and nothing to prove. For $n = 3$, $D_4$ has $5$ involutions and $Q_8$ has $1$. For $n \ge 4$, by [[grp.pgroups.two-groups-of-maximal-class-data]] the numbers of involutions of $D_{2^{n-1}}$, $Q_{2^n}$, $SD_{2^n}$, $M_{2^n}$ are
+
+  $$2^{n-1} + 1 \ >\ 2^{n-2} + 1 \ \ge\ 5 \ >\ 3 \ >\ 1$$
+
+  in the order dihedral, semidihedral, modular, quaternion; they are four different numbers. An isomorphism carries involutions to involutions, so no two of the four groups are isomorphic. The centre gives a second reason for one of the six comparisons: $M_{2^n}$ has a centre of order $2^{n-2} \ge 4$, and the other three have a centre of order $2$. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/11-cyclic-maximal-subgroup.md
+  first: 478
+  last: 493
+cited_uses:
+- atom: grp.pgroups.two-groups-of-maximal-class-data
+  citation: '[[grp.pgroups.two-groups-of-maximal-class-data]].'
+legacy_target: grp.pgroups.cyclic-maximal-subgroup
+references:
+- grp.pgroups.two-groups-of-maximal-class-data
+annotations:
+  uses_note:
+  - '[[grp.pgroups.two-groups-of-maximal-class-data]].'
+  packaging:
+  - Direct.

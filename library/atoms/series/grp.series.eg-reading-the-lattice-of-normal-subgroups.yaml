@@ -1,0 +1,23 @@
+id: grp.series.eg-reading-the-lattice-of-normal-subgroups
+kind: example
+cluster: series
+status: draft
+body: |-
+  **Example (what the lattice of normal subgroups shows: $D_6$).** The normal subgroups of $D_6$ are
+
+  $$1, \quad \langle r^3 \rangle, \quad \langle r^2 \rangle, \quad \langle r \rangle, \quad \langle r^2, s \rangle, \quad \langle r^2, rs \rangle, \quad D_6,$$
+
+  of orders $1, 2, 3, 6, 6, 6, 12$ ([[grp.zoo.dn-normal-subgroups]]). The inclusions among them are: $\langle r^3 \rangle$ and $\langle r^2 \rangle$ lie in $\langle r \rangle$; $\langle r^2 \rangle$ lies in $\langle r^2, s \rangle$ and in $\langle r^2, rs \rangle$; $\langle r^3 \rangle$ lies in neither of these two, each of which has the three powers of $r^2$ and three reflections. Several invariants of this cluster can be read from this picture alone.
+
+  - *Chief series* are the chains from $D_6$ to $1$ that cannot be made longer. There are four: through $\langle r \rangle$ and $\langle r^2 \rangle$; through $\langle r \rangle$ and $\langle r^3 \rangle$; through $\langle r^2, s \rangle$ and $\langle r^2 \rangle$; through $\langle r^2, rs \rangle$ and $\langle r^2 \rangle$. So $\operatorname{cl}(D_6) = 3$.
+  - *Minimal normal subgroups* are the normal subgroups directly above $1$: $\langle r^3 \rangle$ and $\langle r^2 \rangle$. The socle is their product $\langle r \rangle$.
+  - *Direct decompositions* into two factors are the pairs of normal subgroups with intersection $1$ and product $D_6$. The orders must multiply to $12$, and there is no normal subgroup of order $4$, so one member is $\langle r^3 \rangle$ and the other has order $6$ and does not contain $r^3$: there are two, $\langle r^2, s \rangle \times \langle r^3 \rangle$ and $\langle r^2, rs \rangle \times \langle r^3 \rangle$. Both are Remak decompositions, as a group of order $2$ or one isomorphic to $S_3$ is indecomposable; so $r(D_6) = 2$.
+  - *The maximal normal subgroups* are the three of order $6$; their intersection is $\langle r^2 \rangle$ (Exercise 10 is about this subgroup).
+
+  What the picture does not show: which chief factors are central, and what the factors are as groups. For those one has to look inside the group.
+source:
+  path: lessons/groups/series/14-mixed-sheet.md
+  first: 371
+  last: 384
+references:
+- grp.zoo.dn-normal-subgroups

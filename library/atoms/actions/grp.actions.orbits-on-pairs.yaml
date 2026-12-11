@@ -1,0 +1,19 @@
+id: grp.actions.orbits-on-pairs
+kind: statement
+cluster: actions
+status: draft
+body: |-
+  **Theorem (orbits on pairs).** Let a finite group $G$ act on a finite set $X$, and let $G$ act on $X \times X$ by $g \cdot (x, y) = (g \cdot x, g \cdot y)$.
+
+  1. The number of orbits of $G$ on $X \times X$ is $\dfrac{1}{|G|} \displaystyle\sum_{g \in G} |\mathrm{Fix}(g)|^2$.
+  2. If $G$ is transitive on $X$ and $x \in X$, this number equals the number of orbits of the stabiliser $G_x$ on $X$.
+  3. If $G$ is transitive on $X$ and $|X| \ge 2$, this number is at least $2$, with equality exactly when $G$ is transitive on the ordered pairs of distinct points.
+
+  The rule $g \cdot (x, y) = (g \cdot x, g \cdot y)$ is an action: $e$ fixes every pair, and $(gh) \cdot (x, y) = ((gh) \cdot x, (gh) \cdot y) = g \cdot (h \cdot (x, y))$ by the axioms for the action on $X$.
+
+  So for a transitive action the number of points fixed by an element of $G$ has average $1$ and average square $r$, the number of orbits on pairs; its variance is $r - 1$.
+source:
+  path: lessons/groups/actions/10-orbit-counting.md
+  first: 148
+  last: 158
+references: []

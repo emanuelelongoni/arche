@@ -1,0 +1,33 @@
+id: x.grp.order.zorn.16.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  *Non-generator implies in every maximal subgroup.* Let $x$ be a non-generator and $M$ a maximal subgroup, and suppose $x \notin M$. Then $\langle M \cup \lbrace x \rbrace \rangle$ strictly contains $M$, so it is $G$. As $x$ is a non-generator, $\langle M \rangle = M = G$, against $M$ being proper.
+
+  *In every maximal subgroup implies non-generator.* Let $x$ lie in every maximal subgroup, and let $X$ be a subset with $\langle X \cup \lbrace x \rbrace \rangle = G$. Suppose $\langle X \rangle \ne G$. Then $x \notin \langle X \rangle$, since otherwise $\langle X \rangle$ would contain $X \cup \lbrace x \rbrace$ and be $G$. By [[grp.order.inductive-properties-of-subgroups]] (c), $\langle X \rangle$ lies in a subgroup $M$ maximal with respect to avoiding $x$. $M$ is a maximal subgroup: it is proper as $x \notin M$, and a subgroup strictly containing $M$ contains $x$ and $X$, hence $\langle X \cup \lbrace x \rbrace \rangle = G$. So $M$ is a maximal subgroup not containing $x$, a contradiction. So $\langle X \rangle = G$.
+
+  *Examples.* $\mathbb{Q}$ has no maximal subgroup ([[grp.order.eg-groups-without-maximal-subgroups]]), so every element lies in all of them, and every element is a non-generator: if $\mathbb{Q} = \langle X \cup \lbrace x \rbrace \rangle$ then already $\mathbb{Q} = \langle X \rangle$. The maximal subgroups of $\mathbb{Z}$ are the $p\mathbb{Z}$, whose intersection is $\lbrace 0 \rbrace$ (a non-zero integer has finitely many prime factors); so $0$ is the only non-generator. In $C_{12} = \langle a \rangle$ the maximal subgroups are $\langle a^2 \rangle$ and $\langle a^3 \rangle$ (Exercise 1), with intersection $\langle a^6 \rangle$; so the non-generators are $e$ and $a^6$. The script confirms this for $C_{12}$, and that the non-generators of $D_4$ are $e$ and $r^2$, by testing every subset.
+
+  The proof uses no finiteness, unlike the theorem on maximal subgroups: the hypothesis $\langle X \cup \lbrace x \rbrace \rangle = G$ supplies the single element to avoid.
+source:
+  path: lessons/groups/order/07-zorn.md
+  first: 912
+  last: 931
+solves: x.grp.order.zorn.16
+techniques:
+- atom: tech.take-a-maximal-object-by-zorn
+  citation: '[[tech.take-a-maximal-object-by-zorn]], applied to the subgroups containing $X$ and avoiding
+    $x$.'
+references:
+- grp.nilpotent.frattini-subgroup
+- grp.order.eg-groups-without-maximal-subgroups
+- grp.order.inductive-properties-of-subgroups
+- grp.order.maximal-subgroup-exists.proof-avoid-the-last-generator
+- tech.take-a-maximal-object-by-zorn
+annotations:
+  technique_note:
+  - '[[tech.take-a-maximal-object-by-zorn]], applied to the subgroups containing $X$ and avoiding $x$.'
+  related_uses:
+  - '[[grp.order.maximal-subgroup-exists.proof-avoid-the-last-generator]]; [[grp.nilpotent.frattini-subgroup]];
+    Exercise 8.'

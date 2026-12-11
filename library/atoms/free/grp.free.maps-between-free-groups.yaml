@@ -1,0 +1,22 @@
+id: grp.free.maps-between-free-groups
+kind: statement
+cluster: free
+status: draft
+body: |-
+  **Theorem (maps between free groups).** Let $X$ and $Y$ be sets.
+
+  1. There is a surjective homomorphism $F(X) \to F(Y)$ exactly when $\lvert X \rvert \ge \lvert Y \rvert$.
+  2. If $\alpha \colon X \to Y$ is injective, the homomorphism $\alpha_\ast \colon F(X) \to F(Y)$ extending it is injective and has a left inverse, a homomorphism $\gamma \colon F(Y) \to F(X)$ with $\gamma \circ \alpha_\ast = \mathrm{id}$. So $F(X)$ is isomorphic to the subgroup $R = \alpha_\ast(F(X))$ of $F(Y)$, and $R$ is a *retract* of $F(Y)$: the homomorphism $r = \alpha_\ast \circ \gamma \colon F(Y) \to R$ satisfies $r(g) = g$ for every $g \in R$.
+  3. In particular, for $m \le n$ the group $F_m$ is isomorphic to a subgroup of $F_n$ and is a quotient of $F_n$; for $m < n$ the group $F_n$ is not a quotient of $F_m$.
+
+  The converse of the subgroup part of statement 3 fails: $F_m$ can be isomorphic to a subgroup of $F_n$ with $m > n$, since $F_3$ is isomorphic to a subgroup of $F_2$ (Exercise 4(d)). The converse of the quotient part holds, by statement 1: if $F_m$ is a quotient of $F_n$, then $m \le n$. (The literal converse of statement 2 holds: if $\alpha(x) = \alpha(x')$ with $x \ne x'$, then $x x'^{-1}$ is a non-empty reduced word in the kernel of $\alpha_\ast$.)
+source:
+  path: lessons/groups/free/06-rank.md
+  first: 176
+  last: 184
+references: []
+relations:
+- relation: contrasts-with
+  target: grp.free.conjugates-free-of-infinite-rank
+  reason: A free group maps onto a free group of larger rank never, but contains free groups of larger
+    rank as subgroups; F(a, b) contains a subgroup free on infinitely many elements.

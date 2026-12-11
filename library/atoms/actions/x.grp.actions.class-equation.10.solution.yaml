@@ -1,0 +1,43 @@
+id: x.grp.actions.class-equation.10.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** Step (4).
+
+  The size of an orbit divides the order of the group that acts, here $|G|$, not the size of the set it acts on, here $|N|$ ([[grp.actions.orbit-stabiliser-finite-count]]; the confusion is [[grp.actions.false-orbit-size-divides-set]]). Steps (1), (2) and (3) are items 1 and 2 of [[grp.actions.normal-subgroup-is-union-of-classes]], and step (5) is correct arithmetic once (4) is granted.
+
+  *Witness.* $G = S_3$, $N = A_3$, $p = 3$. The class $\lbrace (1\,2\,3), (1\,3\,2) \rbrace$ lies in $N$ and has $2$ elements, and $2$ does not divide $3$. The equation of step (3) reads $3 = 1 + 2$.
+
+  *Repair.* Each orbit size divides $|G|$ and exceeds $1$, so it is at least the smallest prime dividing $|G|$. If $p$ is that prime, step (4) can be replaced by "each orbit with more than one element has at least $p$ elements", and the argument becomes Proof A of [[grp.actions.normal-of-smallest-prime-order-is-central]].
+source:
+  path: lessons/groups/actions/06-class-equation.md
+  first: 634
+  last: 660
+solves: x.grp.actions.class-equation.10
+techniques:
+- atom: tech.orbit-sizes-divide-the-order
+  citation: '[[tech.orbit-sizes-divide-the-order]], [[tech.use-the-smallest-prime-divisor]]. The answer
+    turns on what the orbit sizes divide, $|G|$ and not $|N|$; the repair writes $|N|$ as a sum of divisors
+    of $|G|$ and uses that each divisor greater than $1$ is at least the smallest prime factor of $|G|$.'
+- atom: tech.use-the-smallest-prime-divisor
+  citation: '[[tech.orbit-sizes-divide-the-order]], [[tech.use-the-smallest-prime-divisor]]. The answer
+    turns on what the orbit sizes divide, $|G|$ and not $|N|$; the repair writes $|N|$ as a sum of divisors
+    of $|G|$ and uses that each divisor greater than $1$ is at least the smallest prime factor of $|G|$.'
+references:
+- grp.actions.false-normal-of-prime-order-is-central
+- grp.actions.false-orbit-size-divides-set
+- grp.actions.normal-of-smallest-prime-order-is-central
+- grp.actions.normal-subgroup-is-union-of-classes
+- grp.actions.orbit-stabiliser-finite-count
+- tech.orbit-sizes-divide-the-order
+- tech.use-the-smallest-prime-divisor
+annotations:
+  technique_note:
+  - '[[tech.orbit-sizes-divide-the-order]], [[tech.use-the-smallest-prime-divisor]]. The answer turns
+    on what the orbit sizes divide, $|G|$ and not $|N|$; the repair writes $|N|$ as a sum of divisors
+    of $|G|$ and uses that each divisor greater than $1$ is at least the smallest prime factor of $|G|$.'
+  related_uses:
+  - The same slip, dividing by the size of the set instead of the order of the group, is [[grp.actions.false-orbit-size-divides-set]].
+    The witness is the one of [[grp.actions.false-normal-of-prime-order-is-central]], where the same failure
+    is located in both proofs of the true theorem.

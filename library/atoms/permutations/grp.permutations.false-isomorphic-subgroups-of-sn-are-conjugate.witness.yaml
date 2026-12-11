@@ -1,0 +1,15 @@
+id: grp.permutations.false-isomorphic-subgroups-of-sn-are-conjugate.witness
+kind: witness
+cluster: permutations
+status: draft
+body: |-
+  In $S_4$, $\langle (1\,2) \rangle$ and $\langle (1\,2)(3\,4) \rangle$ both have order $2$, so both are isomorphic to $C_2$. Conjugation preserves cycle type ([[grp.permutations.conjugacy-is-cycle-type]]), so no conjugate of $(1\,2)$ is $(1\,2)(3\,4)$, and the two subgroups are not conjugate.
+
+  *Where the argument fails.* An isomorphism between two subgroups is a bijection between their elements; nothing makes it come from a bijection of the points. Cayley's theorem gives one particular embedding, and other embeddings of the same group can look quite different (Exercise 19).
+source:
+  path: lessons/groups/permutations/07-cayley.md
+  first: 488
+  last: 496
+refutes: grp.permutations.false-isomorphic-subgroups-of-sn-are-conjugate
+references:
+- grp.permutations.conjugacy-is-cycle-type

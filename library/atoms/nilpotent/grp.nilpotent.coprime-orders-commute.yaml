@@ -1,0 +1,23 @@
+id: grp.nilpotent.coprime-orders-commute
+kind: statement
+cluster: nilpotent
+status: draft
+body: |-
+  **Theorem (elements of coprime orders).**
+
+  1. In a nilpotent group $G$, finite or infinite, any two elements of finite coprime orders commute.
+  2. A finite group in which any two elements of coprime orders commute is nilpotent.
+
+  So a finite group is nilpotent if and only if any two of its elements of coprime orders commute. Part 2 fails for infinite groups ([[grp.nilpotent.false-coprime-commuting-in-infinite-groups]]), and it fails if commuting is asked only for elements of two particular primes ([[grp.nilpotent.false-commuting-for-one-pair-of-primes]]).
+source:
+  path: lessons/groups/nilpotent/06-finite-characterisation.md
+  first: 182
+  last: 189
+references:
+- grp.nilpotent.false-commuting-for-one-pair-of-primes
+- grp.nilpotent.false-coprime-commuting-in-infinite-groups
+relations:
+- relation: contrasts-with
+  target: grp.foundations.false-coprime-orders-without-commuting
+  reason: In S_3 the elements (1 2) and (1 2 3), of coprime orders, do not commute and their product has
+    order 2, not 6; by the theorem, a finite group has such a pair exactly when it is not nilpotent.

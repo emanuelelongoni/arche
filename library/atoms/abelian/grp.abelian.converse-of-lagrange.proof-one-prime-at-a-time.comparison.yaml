@@ -1,0 +1,24 @@
+id: grp.abelian.converse-of-lagrange.proof-one-prime-at-a-time.comparison
+kind: comparison
+cluster: abelian
+status: draft
+body: |-
+  **Comparing the two proofs.** The ideas differ. Proof A builds a subgroup of order $d$ from the bottom up, one prime factor of $d$ at a time, each new factor sitting on a normal subgroup already found; unwound, it produces a chain $\lbrace e \rbrace = L_0 < L_1 < \cdots < L_r$ in which each $L_i$ has prime index in $L_{i+1}$ ([[grp.abelian.eg-chain-in-c4xc6]]). Proof B builds it side by side, one prime of $|G|$ at a time, and multiplies pieces from different primes that do not interact.
+
+  - *What each uses.* Proof A uses Cauchy's theorem, quotients and the correspondence theorem, and commutativity to make $N$ normal and to keep $G/N$ abelian, so that the induction hypothesis, which is about abelian groups, applies to it. Proof B uses the primary decomposition, which is proved later in the cluster, and the $p$-th power map; it forms no quotient group of its own (the first isomorphism theorem is used only to count).
+  - *What each shows that the other hides.* Proof A shows that the argument needs only a normal subgroup of prime order in each group met along the way. For groups of order $p^n$ a central subgroup of order $p$ will do, which is how [[grp.pgroups.subgroups-of-every-order]] is proved. Proof B shows that subgroups of order $d$ can be built from subgroups of the prime parts, and that the small subgroups of a $p$-part can be taken inside $P[p]$. That every subgroup of order $d$ arises in this way is Step 1 of the solution of Exercise 14(c), and it is how the subgroups of a given order are counted there.
+  - *Which generalises.* Proof A, to any finite group in which, at every stage of the induction, the group met has a normal subgroup of order $p$ for some prime $p$ dividing the order still wanted; groups of prime power order are the main example. Proof B, in part, to finite nilpotent groups, which are the direct products of their Sylow subgroups ([[grp.nilpotent.finite-characterisation]]): that characterisation takes the place of Step 1, and Step 3 carries over, since elements of different direct factors commute. Step 2 does not carry over as it stands. It uses commutativity to make $x \mapsto x^p$ a homomorphism (and so to make $P[p]$, $P^p$ and the preimages $L_j$ subgroups), and again to show that each $S_i$ is closed under multiplication. In a non-abelian group of prime power order the $p$-th power map need not be a homomorphism: in $Q_8$, $(ij)^2 = k^2 = -1$ while $i^2 j^2 = (-1)(-1) = 1$. It can be one by accident: the upper unitriangular $3 \times 3$ matrices over the field with three elements form a non-abelian group of order $27$ in which every element satisfies $x^3 = e$, so there $x \mapsto x^3$ is the trivial homomorphism. Either way Step 2 is replaced by [[grp.pgroups.subgroups-of-every-order]], which makes each Sylow subgroup CLT, and Step 3 then multiplies one subgroup from each Sylow subgroup. (For the generalisation of Proof A, the induction must likewise run over all groups of the class, not over abelian ones.)
+
+  A third proof uses the structure theorem ([[grp.abelian.finite-structure]]): write $G$ as $C_{n_1} \times \cdots \times C_{n_k}$, split $d$ as $d_1 \cdots d_k$ with each $d_i$ dividing $n_i$, and take the product of the subgroups of order $d_i$ of the factors. It is given in the lesson on invariant factors. A fourth, which forms no quotient group once Cauchy's theorem is known, is Exercise 12.
+source:
+  path: lessons/groups/abelian/03-converse-of-lagrange.md
+  first: 206
+  last: 241
+source_proof_group:
+- grp.abelian.converse-of-lagrange.proof-quotient-and-pull-back
+- grp.abelian.converse-of-lagrange.proof-one-prime-at-a-time
+references:
+- grp.abelian.eg-chain-in-c4xc6
+- grp.abelian.finite-structure
+- grp.nilpotent.finite-characterisation
+- grp.pgroups.subgroups-of-every-order

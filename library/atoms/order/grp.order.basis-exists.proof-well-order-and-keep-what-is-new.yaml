@@ -1,0 +1,52 @@
+id: grp.order.basis-exists.proof-well-order-and-keep-what-is-new
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof B (well-order and keep what is new).**
+
+  *Idea.* Well-order $S$ with the elements of $I$ first, and keep each vector that is not in the span of the vectors before it. The kept vectors are independent, because the last vector in a relation would be in the span of earlier ones; they span, because a least vector outside their span would be in the span of earlier vectors, all of which are inside it.
+
+  By the well-ordering theorem ([[grp.order.well-ordering-theorem]], proved in the next lesson from Zorn's lemma) there are well-orderings of $I$ and of $S \setminus I$. Order $S$ as their ordinal sum $I \oplus (S \setminus I)$ ([[grp.order.disjoint-and-ordinal-sum]]): within each part as given, and every element of $I$ before every element of $S \setminus I$. This is a total order. It is a well-ordering: if $T \subseteq S$ is non-empty and meets $I$, the least element of $T \cap I$ is least in $T$, since the elements of $T \setminus I$ come after it; otherwise $T \subseteq S \setminus I$ and its least element there is least in $T$. Write $<$ for this order and $S_{<s} = \lbrace t \in S : t < s \rbrace$. Let
+
+  $$B = \lbrace s \in S : s \notin \operatorname{span}(S_{<s}) \rbrace .$$
+
+  *$I \subseteq B$.* Let $s \in I$. Every element before $s$ lies in $I$, because elements of $S \setminus I$ come after all of $I$; so $S_{<s} \subseteq I \setminus \lbrace s \rbrace$. If $s$ were in $\operatorname{span}(S_{<s})$, then $s = c_1 v_1 + \cdots + c_n v_n$ with distinct $v_i \in I \setminus \lbrace s \rbrace$, a linear relation among distinct elements of $I$ in which $s$ has coefficient $1$; this contradicts the independence of $I$.
+
+  *$B$ is independent.* Suppose $c_1 b_1 + \cdots + c_n b_n = 0$ with distinct $b_i \in B$ and not every $c_i$ zero. Discard the terms with $c_i = 0$; at least one term remains. Among the remaining $b_i$ let $b_k$ be the greatest in the order: a finite non-empty total order has a maximal element ([[grp.order.finite-poset-has-maximal]]), which is greatest ([[grp.order.maximal-and-greatest]], statement 3). Then $b_k = -c_k^{-1} \sum_{i \ne k} c_i b_i$ with every $b_i$, $i \ne k$, before $b_k$; so $b_k \in \operatorname{span}(S_{<b_k})$, against $b_k \in B$.
+
+  *$B$ spans $V$.* It is enough to show $S \subseteq \operatorname{span}(B)$, since then $\operatorname{span}(B) \supseteq \operatorname{span}(S) = V$. Suppose not, and let $s$ be the least element of $S$ not in $\operatorname{span}(B)$. Then $s \notin B$, since $B \subseteq \operatorname{span}(B)$; so $s \in \operatorname{span}(S_{<s})$. Every $t < s$ lies in $\operatorname{span}(B)$ by the choice of $s$, so $\operatorname{span}(S_{<s}) \subseteq \operatorname{span}(B)$ and $s \in \operatorname{span}(B)$, a contradiction.
+
+  So $B$ is a basis with $I \subseteq B \subseteq S$.
+source:
+  path: lessons/groups/order/07-zorn.md
+  first: 341
+  last: 363
+cited_uses:
+- atom: grp.order.disjoint-and-ordinal-sum
+  citation: '[[grp.order.well-ordering-theorem]] (used and not proved here; proved in the next lesson),
+    [[grp.order.disjoint-and-ordinal-sum]], [[grp.order.finite-poset-has-maximal]], [[grp.order.maximal-and-greatest]].'
+- atom: grp.order.finite-poset-has-maximal
+  citation: '[[grp.order.well-ordering-theorem]] (used and not proved here; proved in the next lesson),
+    [[grp.order.disjoint-and-ordinal-sum]], [[grp.order.finite-poset-has-maximal]], [[grp.order.maximal-and-greatest]].'
+- atom: grp.order.maximal-and-greatest
+  citation: '[[grp.order.well-ordering-theorem]] (used and not proved here; proved in the next lesson),
+    [[grp.order.disjoint-and-ordinal-sum]], [[grp.order.finite-poset-has-maximal]], [[grp.order.maximal-and-greatest]].'
+- atom: grp.order.well-ordering-theorem
+  citation: '[[grp.order.well-ordering-theorem]] (used and not proved here; proved in the next lesson),
+    [[grp.order.disjoint-and-ordinal-sum]], [[grp.order.finite-poset-has-maximal]], [[grp.order.maximal-and-greatest]].'
+legacy_target: grp.order.basis-exists
+references:
+- grp.order.disjoint-and-ordinal-sum
+- grp.order.finite-poset-has-maximal
+- grp.order.maximal-and-greatest
+- grp.order.well-ordering-theorem
+- tech.take-a-minimal-counterexample
+annotations:
+  uses_note:
+  - '[[grp.order.well-ordering-theorem]] (used and not proved here; proved in the next lesson), [[grp.order.disjoint-and-ordinal-sum]],
+    [[grp.order.finite-poset-has-maximal]], [[grp.order.maximal-and-greatest]].'
+  packaging:
+  - Direct definition of $B$; independence by taking the greatest vector of a relation, spanning by a
+    least counterexample in the well-ordering ([[tech.take-a-minimal-counterexample]], along a well-ordering
+    in place of the order of a group).

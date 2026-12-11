@@ -1,0 +1,26 @@
+id: x.grp.order.closure-operator.09.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** Step 4.
+
+  The equality $c(U) = \bigcup_i c(C_i)$ is not available. Order-preservation gives only $\bigcup_i c(C_i) \subseteq c(U)$. The reverse holds when $c$ is algebraic, since then each $x \in c(U)$ lies in $c(F)$ for a finite $F \subseteq U$, and $F$ lies in one $C_i$ ([[grp.order.algebraic-closure-operator]]). It fails in general, and so does the claim: on $\mathbb{N}$, with the finite sets and $\mathbb{N}$ as the closed sets, the chain $\lbrace 0 \rbrace \subseteq \lbrace 0, 2 \rbrace \subseteq \cdots$ has union the even numbers, whose closure is $\mathbb{N}$, while $\bigcup_i c(C_i)$ is the even numbers ([[grp.order.false-every-closure-is-finitary]]). The other steps are correct: steps 2, 5 and 6 use (C1) and closedness as stated.
+source:
+  path: lessons/groups/order/10-closure-operator.md
+  first: 773
+  last: 797
+solves: x.grp.order.closure-operator.09
+techniques: []
+references:
+- grp.order.algebraic-closure-operator
+- grp.order.eg-topological-closure
+- grp.order.false-every-closure-is-finitary
+- grp.order.union-of-chain-of-subgroups.proof-two-elements-in-one-member
+annotations:
+  technique_note:
+  - None from the registry. The flaw is found by asking which property of $c$ the step uses, and noticing
+    that it is the definition of an algebraic closure operator.
+  related_uses:
+  - '[[grp.order.eg-topological-closure]]; [[grp.order.union-of-chain-of-subgroups.proof-two-elements-in-one-member]],
+    where the corresponding step is justified.'

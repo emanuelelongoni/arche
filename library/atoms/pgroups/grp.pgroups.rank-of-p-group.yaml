@@ -1,0 +1,19 @@
+id: grp.pgroups.rank-of-p-group
+kind: definition
+cluster: pgroups
+status: draft
+body: |-
+  **Definition (the rank $d(G)$).** Let $G$ be a finite $p$-group. By [[grp.pgroups.frattini-of-p-group]] the quotient $G/\Phi(G)$ is elementary abelian, so by [[grp.pgroups.elementary-abelian-classification]] its order is $p^d$ for a unique $d \ge 0$, its dimension over $\mathbb{F}_p$. This number is written $d(G)$:
+
+  $$[G : \Phi(G)] = p^{d(G)} .$$
+
+  It is called the *rank* of $G$, or its *minimal number of generators*: by [[grp.pgroups.burnside-basis]], $d(G)$ is the least number of elements that generate $G$. For an elementary abelian group $E$, $\Phi(E)$ is trivial (Exercise 9), so $d(E)$ is the rank of $E$ in the sense of [[grp.pgroups.elementary-abelian-classification]]. Other texts use "rank" of a $p$-group for other invariants, such as the largest rank of an elementary abelian subgroup, or the largest $d$ of a quotient of a subgroup; those cannot go up on passing to a subgroup. For a $p$-group, "rank" in this lesson means $d(G)$ and nothing else, and $d(H)$ can exceed $d(G)$ for a subgroup $H$ ([[grp.pgroups.false-rank-monotone]]).
+source:
+  path: lessons/groups/pgroups/07-frattini-and-burnside-basis.md
+  first: 180
+  last: 186
+references:
+- grp.pgroups.burnside-basis
+- grp.pgroups.elementary-abelian-classification
+- grp.pgroups.false-rank-monotone
+- grp.pgroups.frattini-of-p-group

@@ -14,6 +14,14 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pyyaml jsonschema pytest
+      - name: Generate Lean checks for atom declarations
+        run: python3 tools/validate_atoms.py --lean-checks > /tmp/atom-declarations.lean
+      - uses: actions/upload-artifact@v4
+        with:
+          name: atom-declarations
+          path: /tmp/atom-declarations.lean
+      - name: Validate group atoms
+        run: python3 tools/validate_atoms.py
       - name: Validate graph
         run: python3 tools/validate.py --report-md report.md
       - name: Anchor file is up to date
@@ -48,3 +56,9 @@ jobs:
         run: lake exe cache get
       - name: Every anchor exists in pinned Mathlib
         run: lake build
+      - uses: actions/download-artifact@v4
+        with:
+          name: atom-declarations
+          path: ${{ runner.temp }}/atom-declarations
+      - name: Check curated atom declarations by qualified name
+        run: lake env lean --stdin < "$RUNNER_TEMP/atom-declarations/atom-declarations.lean"

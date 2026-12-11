@@ -1,0 +1,29 @@
+id: x.grp.zoo.symmetric-group-s3.02.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** $|e| = 1$; $|(1\,2)| = |(1\,3)| = |(2\,3)| = 2$; $|(1\,2\,3)| = |(1\,3\,2)| = 3$. The largest order is $m = 3$, and $g^3 = e$ fails for every transposition: $(1\,2)^3 = (1\,2)^2 (1\,2) = (1\,2) \ne e$. The least $n$ is $6$.
+
+  *Orders.* A transposition is not $e$ and swaps two points back on applying it twice, so its order is $2$. The $3$-cycle $(1\,2\,3)$ has square $(1\,3\,2) \ne e$ and cube $e$, since each point goes round the cycle of length $3$ and returns; so its order is $3$, and the same holds for $(1\,3\,2)$.
+
+  *Least $n$.* $g^n = e$ exactly when $|g|$ divides $n$. So $n$ must be divisible by $2$ (because of the transpositions) and by $3$ (because of the $3$-cycles), hence by $6$; and $n = 6$ works.
+source:
+  path: lessons/groups/zoo/03-symmetric-group-s3.md
+  first: 500
+  last: 517
+solves: x.grp.zoo.symmetric-group-s3.02
+techniques: []
+references:
+- grp.zoo.d4
+- grp.zoo.false-exponent-is-an-element-order
+- grp.zoo.q8
+- grp.zoo.s3-exponent
+annotations:
+  technique_note:
+  - None from the registry. The orders are read off the cycles, and the least $n$ is the least common
+    multiple of the orders, by the definition of order.
+  related_uses:
+  - '[[grp.zoo.s3-exponent]] and the false statement [[grp.zoo.false-exponent-is-an-element-order]]; the
+    same computation in $Q_8$ and $D_4$ gives exponent $4$, which is an element order there ([[grp.zoo.q8]],
+    [[grp.zoo.d4]]).'

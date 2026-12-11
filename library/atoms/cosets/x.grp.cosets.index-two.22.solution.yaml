@@ -1,0 +1,31 @@
+id: x.grp.cosets.index-two.22.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** (a) $6\mathbb{Z}$, index $2$; $4\mathbb{Z}$, index $1$; $10\mathbb{Z}$, index $1$; $30\mathbb{Z}$, index $2$. (b) $2\mathbb{Z} \times \lbrace 0 \rbrace$, index $2$; $K$ itself, index $1$; $\lbrace (a, 2a) : a \text{ even} \rbrace$, index $2$.
+
+  (a) A multiple of $3$ is even exactly when it is a multiple of $6$, so $3\mathbb{Z} \cap 2\mathbb{Z} = 6\mathbb{Z}$, whose cosets in $3\mathbb{Z}$ are $6\mathbb{Z}$ and $3 + 6\mathbb{Z}$. The multiples of $4$ and of $10$ are even, so those subgroups lie in $H$. A multiple of $15$ is even exactly when it is a multiple of $30$, with cosets $30\mathbb{Z}$ and $15 + 30\mathbb{Z}$ in $15\mathbb{Z}$.
+
+  (b) $H$ is the kernel of $(a, b) \mapsto (-1)^{a+b}$, which is a homomorphism onto $\lbrace 1, -1 \rbrace$, so $[\mathbb{Z}^2 : H] = 2$. For $(a, 0)$, $a + 0$ is even exactly when $a$ is. For $(a, a)$, $a + a$ is always even. For $(a, 2a)$, $a + 2a = 3a$ is even exactly when $a$ is. In each case "inside" or "index $2$", as [[grp.cosets.index-two-meets-subgroup]] says, although all the groups here are infinite.
+source:
+  path: lessons/groups/cosets/10-index-two.md
+  first: 982
+  last: 1000
+solves: x.grp.cosets.index-two.22
+techniques:
+- atom: tech.test-against-infinite-groups
+  citation: '[[tech.test-against-infinite-groups]]: a theorem whose finite form counts elements is checked
+    in $\mathbb{Z}$ and $\mathbb{Z}^2$, where only the index form makes sense.'
+references:
+- grp.cosets.eg-cut-in-half-without-counting
+- grp.cosets.eg-lcm-and-gcd-in-z
+- grp.cosets.index-two-meets-subgroup
+- tech.test-against-infinite-groups
+annotations:
+  technique_note:
+  - '[[tech.test-against-infinite-groups]]: a theorem whose finite form counts elements is checked in
+    $\mathbb{Z}$ and $\mathbb{Z}^2$, where only the index form makes sense.'
+  related_uses:
+  - '[[grp.cosets.eg-cut-in-half-without-counting]]; [[grp.cosets.eg-lcm-and-gcd-in-z]] computes the same
+    intersections in general.'

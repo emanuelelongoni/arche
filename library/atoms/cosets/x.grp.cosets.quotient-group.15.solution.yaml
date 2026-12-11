@@ -1,0 +1,28 @@
+id: x.grp.cosets.quotient-group.15.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** (a) Cyclic of order $6$. (b) $V_4$.
+
+  (a) $H = \lbrace (2i, 3j) : i, j \in \mathbb{Z} \rbrace$. Two pairs lie in the same coset exactly when their difference lies in $H$, that is when their first coordinates differ by an even number and their second by a multiple of $3$. So each coset contains exactly one pair $(a, b)$ with $a \in \lbrace 0, 1 \rbrace$ and $b \in \lbrace 0, 1, 2 \rbrace$, and there are $6$ cosets. The coset of $(1, 1)$: $k(1,1) = (k, k) \in H$ exactly when $2$ and $3$ both divide $k$, that is when $6$ divides $k$. So it has order $6$ and generates the quotient.
+
+  (b) Likewise there are $4$ cosets, represented by $(a, b)$ with $a, b \in \lbrace 0, 1 \rbrace$, and $2(a, b) \in H'$ for every pair. So the quotient has order $4$ and no element of order $4$: $V_4$.
+source:
+  path: lessons/groups/cosets/11-quotient-group.md
+  first: 822
+  last: 839
+solves: x.grp.cosets.quotient-group.15
+techniques:
+- atom: tech.turn-coset-equality-into-membership
+  citation: '[[tech.turn-coset-equality-into-membership]].'
+references:
+- grp.abelian.smith-normal-form
+- grp.products.crt
+- tech.turn-coset-equality-into-membership
+annotations:
+  technique_note:
+  - '[[tech.turn-coset-equality-into-membership]].'
+  related_uses:
+  - Reading off a quotient of $\mathbb{Z} \times \mathbb{Z}$ from generators of the subgroup is done in
+    general by [[grp.abelian.smith-normal-form]]; the case of $(a)$ is [[grp.products.crt]] in disguise.

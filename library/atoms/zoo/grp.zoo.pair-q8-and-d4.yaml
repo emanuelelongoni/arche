@@ -1,0 +1,39 @@
+id: grp.zoo.pair-q8-and-d4
+kind: comparison
+cluster: zoo
+status: draft
+body: |-
+  **Two non-abelian groups of order 8, put through the same three tests.**
+
+  *Case 1: eight matrices.* Let
+
+  $$A = \begin{pmatrix} i & 0 \\ 0 & -i \end{pmatrix}, \qquad B = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}, \qquad C = \begin{pmatrix} 0 & i \\ i & 0 \end{pmatrix},$$
+
+  and consider the eight matrices $\pm I, \pm A, \pm B, \pm C$ under matrix multiplication. Multiplying out gives $A^2 = B^2 = C^2 = -I$ and $AB = C$ but $BA = -C$; the whole table is constructed below ([[grp.zoo.q8-multiplication]]).
+
+  - *Centre.* $-I$ commutes with every matrix. None of $\pm A, \pm B, \pm C$ commutes with everything, since $AB \ne BA$, $AC \ne CA$ and $BC \ne CB$. So the centre is $\lbrace I, -I \rbrace$.
+  - *Central quotient.* There are four cosets of the centre, $\lbrace \pm I \rbrace$, $\lbrace \pm A \rbrace$, $\lbrace \pm B \rbrace$, $\lbrace \pm C \rbrace$. Every matrix squares to $I$ or $-I$, so every coset squares to the identity coset: the quotient is a group of order $4$ in which every element squares to the identity.
+  - *Solutions of $X^2 = I$.* Only $I$ and $-I$. The other six square to $-I$.
+
+  *Case 2: the symmetries of a square.* Label the corners $1, 2, 3, 4$ anticlockwise; $r = (1\,2\,3\,4)$ and $s = (2\,4)$, and the eight symmetries are $e, r, r^2, r^3, s, rs, r^2 s, r^3 s$.
+
+  - *Centre.* $r^2$, the half turn, commutes with every symmetry; $r$ does not commute with $s$, and no reflection commutes with $r$. So the centre is $\lbrace e, r^2 \rbrace$.
+  - *Central quotient.* Four cosets, $\lbrace e, r^2 \rbrace$, $\lbrace r, r^3 \rbrace$, $\lbrace s, r^2 s \rbrace$, $\lbrace rs, r^3 s \rbrace$. Every symmetry squares to $e$ or $r^2$, so again the quotient has order $4$ and every element squares to the identity.
+  - *Solutions of $x^2 = e$.* Six: $e$, $r^2$ and the four reflections.
+
+  **Prompt.** The first two tests give the same answers for both groups. Does the third? What does that say about whether the two groups are isomorphic, and about how much the centre and the central quotient together determine a group?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  Both groups have order $8$, a centre of order $2$, and a central quotient of order $4$ in which every element squares to the identity, that is a Klein four-group ([[grp.zoo.v4]]). The third test separates them: an isomorphism carries solutions of $x^2 = e$ to solutions of $x^2 = e$, and there are $2$ in the first group and $6$ in the second. So the groups are not isomorphic, although each is built from a central subgroup of order $2$ with the same quotient. Knowing a normal subgroup and its quotient does not determine the group; the matrix group is the one in which the extension is "as twisted as possible", with only one element of order $2$. This is [[grp.zoo.q8-versus-d4]].
+
+  </details>
+source:
+  path: lessons/groups/zoo/07-quaternion-group.md
+  first: 90
+  last: 117
+references:
+- grp.zoo.q8-multiplication
+- grp.zoo.q8-versus-d4
+- grp.zoo.v4

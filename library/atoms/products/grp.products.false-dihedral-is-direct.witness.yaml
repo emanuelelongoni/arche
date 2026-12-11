@@ -1,0 +1,14 @@
+id: grp.products.false-dihedral-is-direct.witness
+kind: witness
+cluster: products
+status: draft
+body: |-
+  $D_3$. In it $s r = r^{-1} s$ and $r^{-1} \ne r$, so $s r \ne r s$: the group is not abelian, while $C_3 \times C_2$ is. The same computation works for every $n \ge 3$, since $r^{-1} = r$ only when $r^2 = e$. The statement does hold for $n = 1$ and $n = 2$, where inversion on $C_n$ is the identity.
+
+  *The step that fails.* The recognition of a direct product needs both subgroups to be normal. Here $\langle s \rangle$ is not: $r s r^{-1} = r^2 s$, which is neither $e$ nor $s$ when $n \ge 3$. Only the hypotheses for a semidirect product hold.
+source:
+  path: lessons/groups/products/10-semidirect-families.md
+  first: 611
+  last: 619
+refutes: grp.products.false-dihedral-is-direct
+references: []

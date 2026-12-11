@@ -1,0 +1,30 @@
+id: grp.homs.injective-iff-trivial-kernel.proof-kernel-test
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof A: compare two elements through their quotient.**
+
+  *Idea.* A collision $f(a) = f(b)$ with $a \ne b$ produces an element $a^{-1} b \ne e$ of the kernel, and an element $k \ne e$ of the kernel is a collision with $e$.
+
+  Suppose $f$ is injective and let $k \in \ker f$. Then $f(k) = e = f(e)$ by Part 1 of [[grp.homs.hom-preserves-structure]], so $k = e$ by injectivity. Hence $\ker f = \lbrace e \rbrace$.
+
+  Conversely suppose $\ker f = \lbrace e \rbrace$ and let $f(a) = f(b)$. By [[grp.homs.fibres-of-homomorphism]] (or directly: $f(a^{-1} b) = f(a)^{-1} f(b) = e$), $a^{-1} b \in \ker f$, so $a^{-1} b = e$, and multiplying on the left by $a$ gives $b = a$. Hence $f$ is injective. $\blacksquare$
+source:
+  path: lessons/groups/homomorphisms/01-homomorphisms.md
+  first: 236
+  last: 247
+cited_uses:
+- atom: grp.homs.fibres-of-homomorphism
+  citation: '[[grp.homs.hom-preserves-structure]], [[grp.homs.fibres-of-homomorphism]].'
+- atom: grp.homs.hom-preserves-structure
+  citation: '[[grp.homs.hom-preserves-structure]], [[grp.homs.fibres-of-homomorphism]].'
+legacy_target: grp.homs.injective-iff-trivial-kernel
+references:
+- grp.homs.fibres-of-homomorphism
+- grp.homs.hom-preserves-structure
+annotations:
+  uses_note:
+  - '[[grp.homs.hom-preserves-structure]], [[grp.homs.fibres-of-homomorphism]].'
+  packaging:
+  - Two directions, each direct.

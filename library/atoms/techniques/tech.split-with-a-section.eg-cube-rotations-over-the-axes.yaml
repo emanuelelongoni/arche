@@ -1,0 +1,25 @@
+id: tech.split-with-a-section.eg-cube-rotations-over-the-axes
+kind: example
+cluster: techniques
+status: draft
+body: |-
+  **The rotations of a cube, over the permutations of its axes.** *Serves* [[grp.linear.rotation-groups-of-the-solids]] and [[grp.products.hyperoctahedral]].
+
+  Let the cube have vertices $(\pm 1, \pm 1, \pm 1)$. Its rotation group $G$ consists of the $3 \times 3$ *signed permutation matrices* of determinant $1$: for $\sigma \in S_3$ let $P_\sigma$ be the matrix with $P_\sigma e_j = e_{\sigma(j)}$, where $e_1, e_2, e_3$ are the standard basis vectors, so that $P_\sigma P_\tau = P_{\sigma\tau}$ and $\det P_\sigma = \mathrm{sgn}(\sigma)$; then $G$ is the set of products $D P_\sigma$ with $D$ diagonal with entries $\pm 1$ and $\det D = \mathrm{sgn}(\sigma)$. There are $3! \cdot 4 = 24$ of them. Each rotation permutes the three coordinate axes, and $\pi(D P_\sigma) = \sigma$ is a surjective homomorphism $G \to S_3$. Its kernel $K$ is the four diagonal matrices of determinant $1$: the identity and the half turns about the three axes, a Klein four-group ([[grp.linear.false-cube-rotations-faithful-on-face-pairs]]).
+
+  *The first lifts fail.* The natural lift of $\sigma$ is $P_\sigma$, and $\sigma \mapsto P_\sigma$ is a homomorphism; but for odd $\sigma$, $\det P_\sigma = -1$, so $P_\sigma$ is a reflection and not in $G$.
+
+  *Corrected lifts.* Put $s(\sigma) = \mathrm{sgn}(\sigma) P_\sigma$. Its determinant is $\mathrm{sgn}(\sigma)^3 \det P_\sigma = \mathrm{sgn}(\sigma)^4 = 1$, so $s(\sigma) \in G$, and $\pi(s(\sigma)) = \sigma$. It is a homomorphism, because the scalar matrices $\pm I$ commute with everything: $s(\sigma) s(\tau) = \mathrm{sgn}(\sigma)\mathrm{sgn}(\tau) P_\sigma P_\tau = \mathrm{sgn}(\sigma\tau) P_{\sigma\tau}$. In the language of presentations: with $S_3 = \langle \rho, t \mid \rho^3, t^2, (t\rho)^2 \rangle$, $\rho = (1\,2\,3)$ and $t = (1\,2)$ ([[grp.free.dihedral-presentation]]), the lifts $P_\rho$ and $-P_t$ have orders $3$ and $2$, and $-P_t P_\rho = -P_{t\rho} = -P_{(2\,3)}$ is a half turn, of order $2$.
+
+  So $H = s(S_3)$ is a complement of $K$ and $G = K \rtimes H$. Every element of $H$ sends $(1, 1, 1)$ to $\pm(1, 1, 1)$, so $H$ is the group of rotations that carry the diagonal through $(1, 1, 1)$ to itself: three rotations about it (the even $\sigma$, for which $s(\sigma) = P_\sigma$ fixes $(1, 1, 1)$) and three half turns about axes through midpoints of opposite edges (the odd $\sigma$; for instance $-P_{(1\,2)}$ sends $(x, y, z)$ to $(-y, -x, -z)$ and fixes the line through $(1, -1, 0)$, the midpoint of the edge from $(1, -1, 1)$ to $(1, -1, -1)$). The rotations act faithfully on the four diagonals ([[grp.actions.cube-is-s4]]), and each half turn about a coordinate axis exchanges the diagonals in two pairs, so $K$ becomes the normal Klein four-group $V = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$ of $S_4$, and $H$ the stabiliser of one diagonal. So this is the splitting $S_4 = V \rtimes S_3$ with $S_3$ the stabiliser of one of four points, which [[tech.recognise-a-product-from-inside]] reaches from inside in its first problem. From inside the stabiliser was in view; here it was produced from the quotient, by correcting the obvious lift with a sign.
+source:
+  path: lessons/techniques/split-with-a-section.md
+  first: 136
+  last: 146
+references:
+- grp.actions.cube-is-s4
+- grp.free.dihedral-presentation
+- grp.linear.false-cube-rotations-faithful-on-face-pairs
+- grp.linear.rotation-groups-of-the-solids
+- grp.products.hyperoctahedral
+- tech.recognise-a-product-from-inside

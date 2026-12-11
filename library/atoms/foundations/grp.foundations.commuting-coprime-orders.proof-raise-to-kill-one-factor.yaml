@@ -1,0 +1,39 @@
+id: grp.foundations.commuting-coprime-orders.proof-raise-to-kill-one-factor
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof B of part 1: raise to the $n$-th power to remove $b$.**
+
+  *Idea.* Raising $(ab)^k = e$ to the power $n$ kills the factor $b$ and leaves $a^{kn} = e$. So $m$ divides $kn$, and, being coprime to $n$, divides $k$.
+
+  Let $k$ be an integer with $(ab)^k = e$. Then, by [[grp.foundations.laws-of-exponents]] and $(\ast)$,
+
+  $$e = \left( (ab)^k \right)^n = (ab)^{kn} = a^{kn}\, b^{kn} = a^{kn} \, (b^n)^k = a^{kn} .$$
+
+  By the criterion of [[grp.foundations.order-of-element]], $m$ divides $kn$. Since $\gcd(m, n) = 1$, Euclid's lemma gives that $m$ divides $k$. The hypotheses are symmetric in $a$ and $b$ (if $ab = ba$ then $ba = ab$, and $(ab)^k = e$ is the same as $(ba)^k = e$), so raising to the power $m$ instead gives $b^{km} = e$, and $n$ divides $k$. As $\gcd(m, n) = 1$, $mn$ divides $k$. Taking $k = |ab|$: $mn$ divides $|ab|$, and $|ab|$ divides $mn$, so $|ab| = mn$. $\blacksquare$
+source:
+  path: lessons/groups/foundations/13-coprime-orders.md
+  first: 240
+  last: 253
+cited_uses:
+- atom: grp.foundations.commuting-powers
+  citation: '[[grp.foundations.commuting-powers]], [[grp.foundations.laws-of-exponents]], [[grp.foundations.order-of-element]];
+    Euclid''s lemma and the fact that coprime divisors multiply.'
+- atom: grp.foundations.laws-of-exponents
+  citation: '[[grp.foundations.commuting-powers]], [[grp.foundations.laws-of-exponents]], [[grp.foundations.order-of-element]];
+    Euclid''s lemma and the fact that coprime divisors multiply.'
+- atom: grp.foundations.order-of-element
+  citation: '[[grp.foundations.commuting-powers]], [[grp.foundations.laws-of-exponents]], [[grp.foundations.order-of-element]];
+    Euclid''s lemma and the fact that coprime divisors multiply.'
+legacy_target: grp.foundations.commuting-coprime-orders
+references:
+- grp.foundations.commuting-powers
+- grp.foundations.laws-of-exponents
+- grp.foundations.order-of-element
+annotations:
+  uses_note:
+  - '[[grp.foundations.commuting-powers]], [[grp.foundations.laws-of-exponents]], [[grp.foundations.order-of-element]];
+    Euclid''s lemma and the fact that coprime divisors multiply.'
+  packaging:
+  - Direct.

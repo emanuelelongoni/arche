@@ -1,0 +1,19 @@
+id: grp.series.eg-projections-and-their-sum
+kind: example
+cluster: series
+status: draft
+body: |-
+  **Example (the two projections of a direct product).** Let $G = A \times B$ and let $\pi_A : ab \mapsto a$ and $\pi_B : ab \mapsto b$ be the projections ($a \in A$, $b \in B$). By part 1 of [[grp.series.direct-factors-and-idempotents]] they are normal endomorphisms with $\pi_A \circ \pi_A = \pi_A$ and $\pi_B \circ \pi_B = \pi_B$. Their images $A$ and $B$ commute elementwise, so the sum is defined, and
+
+  $$\pi_A + \pi_B = \mathrm{id}, \qquad \pi_A \circ \pi_B = \pi_B \circ \pi_A = 0 ,$$
+
+  since $(\pi_A + \pi_B)(ab) = ab$ and $\pi_A(b) = e$, $\pi_B(a) = e$.
+
+  Suppose $A \ne 1$ and $B \ne 1$. Then $\pi_A$ is not injective, since it kills $B$, and it is not nilpotent, since $\pi_A^m = \pi_A \ne 0$ for every $m \ge 1$. So $\pi_A$ is a normal endomorphism that is neither nilpotent nor an automorphism: this is the converse in [[grp.series.indecomposable-normal-endomorphisms]]. The Fitting decomposition of $G$ for $\pi_A$ is $A \times B$ itself, with $n = 1$. And $\pi_A + \pi_B = \mathrm{id}$ is a sum of two normal endomorphisms, neither an automorphism, that is an automorphism: the theorem on sums of nilpotents has no analogue for "not an automorphism" in a decomposable group. The script checks all of this for $S_3 \times C_2$.
+source:
+  path: lessons/groups/series/12-fitting-lemma.md
+  first: 512
+  last: 520
+references:
+- grp.series.direct-factors-and-idempotents
+- grp.series.indecomposable-normal-endomorphisms

@@ -1,0 +1,26 @@
+id: x.grp.homs.maps-from-cyclic.03.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** (4) $\varphi(a^i)\varphi(a^j) = b^i b^j = b^{i+j} = (b^m)^q b^r = b^r$, by the laws of exponents and because $b^m = e$.
+
+  Steps (3) and (4) together give step (5). The hypothesis $b^m = e$ is used only in step (4), exactly where it is needed to match the reduction $a^m = e$ used in step (3).
+
+  *Every homomorphism is one of these.* If $\psi \colon \langle a \rangle \to G$ is a homomorphism, put $b = \psi(a)$. Then $b^m = \psi(a^m) = \psi(e) = e$, and $\psi(a^i) = b^i$ for every $i$, so $\psi$ is the map built from $b$. Two different $b$ give maps that differ at $a$, so $b$ is unique.
+source:
+  path: lessons/groups/homomorphisms/03-maps-from-cyclic.md
+  first: 401
+  last: 426
+solves: x.grp.homs.maps-from-cyclic.03
+techniques: []
+references:
+- grp.foundations.integers-mod-n
+- grp.homs.homs-from-cyclic.proof-normal-form
+annotations:
+  technique_note:
+  - None from the registry. The missing step is the law of exponents applied in the target, mirroring
+    the step before it in the source.
+  related_uses:
+  - '[[grp.homs.homs-from-cyclic.proof-normal-form]]; the proof that addition modulo $m$ is well defined
+    ([[grp.foundations.integers-mod-n]]).'

@@ -1,0 +1,31 @@
+id: x.grp.pgroups.automorphisms.11.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** D, G, A, E, C. The lines B and F do not belong.
+
+  D sets up the action. G shows that an automorphism fixing one tuple is the identity ([[grp.homs.determined-on-generators]]); A restates this as a statement about stabilisers; E applies [[grp.actions.orbit-stabiliser-finite-count]]; C adds up the orbits.
+
+  Line B is false in general: in $D_4$ no automorphism sends the generating pair $(r, s)$ to $(s, r)$. If it were true the proof would give equality, which fails for $D_4$ ($8 \ne 24$). Line F is a non sequitur: lying outside $\Phi(G)$ does not make an element fixed by automorphisms, and the proof never needs it.
+source:
+  path: lessons/groups/pgroups/14-automorphisms.md
+  first: 894
+  last: 919
+solves: x.grp.pgroups.automorphisms.11
+techniques:
+- atom: tech.act-freely-and-divide
+  citation: '[[tech.act-freely-and-divide]].'
+references:
+- grp.actions.orbit-stabiliser-finite-count
+- grp.cosets.lagrange
+- grp.homs.determined-on-generators
+- grp.pgroups.order-of-aut-divides
+- tech.act-freely-and-divide
+annotations:
+  technique_note:
+  - '[[tech.act-freely-and-divide]].'
+  related_uses:
+  - 'This is Proof B of [[grp.pgroups.order-of-aut-divides]]. Lagrange''s theorem has the same shape:
+    a subgroup $H$ acts on $G$ by left multiplication with trivial stabilisers, so $\lvert H \rvert$ divides
+    $\lvert G \rvert$ ([[grp.cosets.lagrange]]).'

@@ -1,0 +1,24 @@
+id: x.grp.order.chains-and-antichains.09
+kind: problem
+cluster: order
+status: draft
+body: |-
+  The lines below, in some order, prove: *if every subgroup of a group $G$ is finitely generated, then every ascending sequence $H_1 \subseteq H_2 \subseteq \cdots$ of subgroups of $G$ is eventually constant.* Put the lines of the proof in order. Two lines do not belong.
+
+  - A. Let $H_1 \subseteq H_2 \subseteq \cdots$ be subgroups of $G$, and let $U$ be their union.
+  - B. $U$ is a subgroup of $G$, because the $H_i$ form a chain.
+  - C. By hypothesis $U = \langle u_1, \dots, u_k \rangle$ for some elements $u_1, \dots, u_k$.
+  - D. Each $u_j$ lies in some $H_{i_j}$; let $N$ be the largest of $i_1, \dots, i_k$.
+  - E. The sequence ascends, so every $u_j$ lies in $H_N$, and since $H_N$ is a subgroup, $U = \langle u_1, \dots, u_k \rangle \subseteq H_N$.
+  - F. For $i \ge N$, $H_N \subseteq H_i \subseteq U \subseteq H_N$, so $H_i = H_N$.
+  - X. Since $G$ is finitely generated, $G$ has only finitely many subgroups, so the sequence has finitely many distinct terms.
+  - Y. Each $H_i$ is finitely generated, so each $H_i$ is finite.
+source:
+  path: lessons/groups/order/06-chains-and-antichains.md
+  first: 673
+  last: 699
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

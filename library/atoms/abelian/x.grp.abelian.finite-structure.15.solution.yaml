@@ -1,0 +1,61 @@
+id: x.grp.abelian.finite-structure.15.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  (a) $4$, $4$, $12$, $6$. With $C_2 \times C_2$, which has $3$, these suggest the pattern below.
+
+  (b) *Conjecture.* $p^{2b}$ if $a > b$, and $p^{2a-1}(p+1)/2$ if $a = b$. The data fit: $2^2 = 4$ for $C_4 \times C_2$ and $C_8 \times C_2$, $2^3 \cdot 3 / 2 = 12$ for $C_4 \times C_4$, $3 \cdot 4 / 2 = 6$ for $C_3 \times C_3$, $2 \cdot 3 / 2 = 3$ for $C_2 \times C_2$.
+
+  *Proof.* Let $G = C_{p^a} \times C_{p^b}$. It is not cyclic, since every element has order dividing $p^a < p^{a+b}$; so in a decomposition $\lbrace X, Y \rbrace$ neither factor is trivial, for then the other would be $G$. Both factors are then cyclic of $p$-power order greater than $1$, so they form a primary cyclic decomposition, and by [[grp.abelian.finite-structure]] their orders are $p^a$ and $p^b$. Count ordered pairs $(X, Y)$ with $|X| = p^a$, $|Y| = p^b$ and $G = X \times Y$, choosing $X$ first and then $Y$.
+
+  *Choices of $X$.* The elements of order $p^a$ are those of $G$ outside $G[p^{a-1}]$; by [[grp.abelian.size-of-killed-subgroup]] there are $p^{a+b} - p^{a-1} p^{\min(a-1, b)}$ of them. A cyclic subgroup of order $p^a$ contains $p^{a-1}(p-1)$ of them, its generators. So the number of cyclic subgroups of order $p^a$ is $p^b$ if $a > b$, and $p^{a-1}(p+1)$ if $a = b$. Each is a direct factor, since $p^a$ is the largest order of an element of $G$ ([[grp.abelian.cyclic-of-maximal-order-is-direct-factor]]).
+
+  *Choices of $Y$, given $X$.* Fix one complement $Y_0$ of $X$, so that $G$ is the internal direct product of $X$ and $Y_0$, and $|Y_0| = |G| / |X| = p^b$. It is cyclic: $Y_0$ has a primary cyclic decomposition ([[grp.abelian.finite-structure]]), and together with $X$ its factors form one of $G$, whose orders must be $p^a$ and $p^b$; so $Y_0$ has exactly one factor, of order $p^b$, and $Y_0 = \langle y_0 \rangle$ for some $y_0$. For a homomorphism $f : Y_0 \to X$, the set $Y_f = \lbrace y f(y) : y \in Y_0 \rbrace$ is a subgroup, since $f$ is a homomorphism and $G$ is abelian; it meets $X$ only in $e$, since $y f(y) \in X$ forces $y \in X \cap Y_0$; and it has $|Y_0|$ elements, so $X Y_f = G$ by counting. Conversely, if $Y$ is a complement of $X$, write each $y \in Y$ as $x y_0'$ with $x \in X$, $y_0' \in Y_0$; the map $y \mapsto y_0'$ is an injective homomorphism $Y \to Y_0$ (its kernel is $Y \cap X$), hence a bijection, since $|Y| = |G|/|X| = |Y_0|$; inverting it and recording the $X$-component gives a homomorphism $f$ with $Y = Y_f$. Different $f$ give different $Y_f$, since $y f(y)$ determines $f(y)$. A homomorphism $Y_0 \to X$ is fixed by the image of $y_0$, which can be any $x$ with $x^{p^b} = e$, and $|X[p^b]| = p^{\min(a, b)} = p^b$. So $X$ has exactly $p^b$ complements, and each is cyclic, being isomorphic to $Y_0$.
+
+  *Total.* If $a > b$, there are $p^b \cdot p^b = p^{2b}$ ordered pairs, and each decomposition gives one, since $X$ is its factor of order $p^a$. If $a = b$, there are $p^{a-1}(p+1) \cdot p^a$ ordered pairs, and each decomposition gives two, as $X \ne Y$; so $p^{2a-1}(p+1)/2$. $\blacksquare$
+
+  (c) If every $G_p$ is cyclic, the decomposition is unique by the cyclic case of [[grp.abelian.primary-decomposition-unique]]. Suppose some $G_p$ is not cyclic. Then a primary cyclic decomposition of $G$ has at least two factors of $p$-power order: its factors of $p$-power order generate $G_p$ (as in the proof of uniqueness in [[grp.abelian.finite-structure]], by [[grp.abelian.primary-decomposition-unique]]), and with none of them $G_p$ would be trivial, with one cyclic. Let $X = \langle x \rangle$ and $Y = \langle y \rangle$ be two of them, with $|x| = p^a \ge |y| = p^b$. Put $y' = y x^{p^{a-b}}$. Then $(y')^{p^b} = y^{p^b} x^{p^a} = e$, while $(y')^{p^{b-1}} = y^{p^{b-1}} x^{p^{a-1}} \ne e$ because its $Y$-component is not $e$; so $|y'| = p^b$. An element $(y')^k = y^k x^{k p^{a-b}}$ lies in $X$ only if $y^k = e$, that is $p^b \mid k$, and then it is $e$. So $\langle y' \rangle$ meets $X$ only in $e$, and $X \langle y' \rangle = XY$ by counting. Replacing $Y$ by $\langle y' \rangle$ gives a second primary cyclic decomposition, different because $y' \notin Y$ (its $X$-component $x^{p^{a-b}}$ is not $e$, as $p^{a-b} < p^a$). $\blacksquare$
+
+  *What else a reader might find.* For more than two factors the count grows quickly: $C_2 \times C_2 \times C_2$ has $28$ decompositions into three subgroups of order $2$, which is the number of ordered bases of $\mathbb{F}_2^3$, namely $7 \cdot 6 \cdot 4 = 168$, divided by $3! = 6$. For an odd prime the division must also allow for the choice of generators: a subgroup of order $p$ has $p - 1$ generators, so a decomposition of $C_p^n$ into $n$ subgroups of order $p$ comes from $n! \, (p-1)^n$ ordered bases of $\mathbb{F}_p^n$, and the number of decompositions is $|GL_n(\mathbb{F}_p)| / (n! \, (p-1)^n)$, where $|GL_n(\mathbb{F}_p)| = (p^n - 1)(p^n - p) \cdots (p^n - p^{n-1})$ counts the ordered bases ([[grp.linear.order-of-gl]]). For $C_3 \times C_3$ that is $48 / (2 \cdot 4) = 6$, as in (a), and for $C_3^3$ it is $11232 / (6 \cdot 8) = 234$. When the factors have different orders a reader may look for a formula that combines this count with the count of complements in (b).
+source:
+  path: lessons/groups/abelian/06-finite-structure.md
+  first: 735
+  last: 765
+solves: x.grp.abelian.finite-structure.15
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.tabulate-and-guess]], [[tech.count-elements-by-order]], [[tech.count-by-successive-choices]],
+    [[tech.pin-down-a-map-by-generator-images]], [[tech.compare-sizes-to-force-equality]].'
+- atom: tech.count-by-successive-choices
+  citation: '[[tech.tabulate-and-guess]], [[tech.count-elements-by-order]], [[tech.count-by-successive-choices]],
+    [[tech.pin-down-a-map-by-generator-images]], [[tech.compare-sizes-to-force-equality]].'
+- atom: tech.count-elements-by-order
+  citation: '[[tech.tabulate-and-guess]], [[tech.count-elements-by-order]], [[tech.count-by-successive-choices]],
+    [[tech.pin-down-a-map-by-generator-images]], [[tech.compare-sizes-to-force-equality]].'
+- atom: tech.pin-down-a-map-by-generator-images
+  citation: '[[tech.tabulate-and-guess]], [[tech.count-elements-by-order]], [[tech.count-by-successive-choices]],
+    [[tech.pin-down-a-map-by-generator-images]], [[tech.compare-sizes-to-force-equality]].'
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.tabulate-and-guess]], [[tech.count-elements-by-order]], [[tech.count-by-successive-choices]],
+    [[tech.pin-down-a-map-by-generator-images]], [[tech.compare-sizes-to-force-equality]].'
+references:
+- grp.abelian.cyclic-of-maximal-order-is-direct-factor
+- grp.abelian.false-cyclic-decomposition-unique
+- grp.abelian.finite-structure
+- grp.abelian.primary-decomposition-unique
+- grp.abelian.size-of-killed-subgroup
+- grp.linear.order-of-gl
+- grp.products.complement
+- tech.compare-sizes-to-force-equality
+- tech.count-by-successive-choices
+- tech.count-elements-by-order
+- tech.pin-down-a-map-by-generator-images
+- tech.tabulate-and-guess
+annotations:
+  technique_note:
+  - '[[tech.tabulate-and-guess]], [[tech.count-elements-by-order]], [[tech.count-by-successive-choices]],
+    [[tech.pin-down-a-map-by-generator-images]], [[tech.compare-sizes-to-force-equality]].'
+  related_uses:
+  - Complements of a normal subgroup and how they are parametrised are the subject of [[grp.products.complement]];
+    the smallest case is [[grp.abelian.false-cyclic-decomposition-unique]].

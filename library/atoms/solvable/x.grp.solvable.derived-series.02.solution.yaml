@@ -1,0 +1,39 @@
+id: x.grp.solvable.derived-series.02.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) False. (d) True. (e) True.
+
+  (a) If $G$ is abelian then $G' = 1$, so $G'' = 1' = 1$.
+
+  (b) $S_3$ is metabelian ($S_3' = A_3$ is cyclic, so abelian) and not abelian.
+
+  (c) In a finite group the derived series is a descending chain of subgroups of a finite set, so two consecutive terms agree at some point, and from then on every term is the same, by the definition of the series. So the derived series of every finite group is constant from some term on, solvable or not. $A_5$ is a witness: it is simple ([[grp.permutations.a5-simple]]) and not abelian, so $A_5' = A_5$ by [[grp.solvable.solvable-simple-is-prime-order]], and its derived series is constant from the start without reaching $1$. The true statement is that a finite group is solvable if and only if the term at which its derived series becomes constant is $1$.
+
+  (d) By Part 0 of [[grp.solvable.derived-series-functorial]], $(G')'' = G^{(3)} = 1$.
+
+  (e) A cyclic group is abelian, so such a series is a normal series with abelian factors: formulation (b$'$) of [[grp.solvable.solvable-equivalent-definitions]]. Groups with such a series are the subject of [[grp.solvable.supersolvable-group]].
+source:
+  path: lessons/groups/solvable/03-derived-series.md
+  first: 420
+  last: 449
+solves: x.grp.solvable.derived-series.02
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]] for the witnesses $S_3$ and $A_5$.'
+references:
+- grp.permutations.a5-simple
+- grp.solvable.derived-series-functorial
+- grp.solvable.sn-not-solvable
+- grp.solvable.solvable-equivalent-definitions
+- grp.solvable.solvable-simple-is-prime-order
+- grp.solvable.supersolvable-group
+- lesson.grp.solvable.closure-properties
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]] for the witnesses $S_3$ and $A_5$.'
+  related_uses:
+  - That $A_5$ and every $A_n$ with $n \ge 5$ are perfect is the core of [[grp.solvable.sn-not-solvable]];
+    the part of the derived series where it becomes constant is studied in [[lesson.grp.solvable.closure-properties]].

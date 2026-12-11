@@ -1,0 +1,31 @@
+id: grp.products.aut-of-power
+kind: statement
+cluster: products
+status: draft
+body: |-
+  **Theorem (automorphisms of a direct power).** Let $G$ be a group, $n \ge 1$, and $G^n = G \times \dots \times G$ with $n$ factors. Write $G_i$ for the set of tuples whose entries other than the $i$-th are $e$, and $\iota_i : G \to G_i$ for the inclusion into the $i$-th place.
+
+  1. For $\alpha_1, \dots, \alpha_n \in \operatorname{Aut}(G)$ and $\sigma \in S_n$ the map
+
+  $$\Phi(\alpha; \sigma) : (g_1, \dots, g_n) \mapsto \big( \alpha_1(g_{\sigma^{-1}(1)}),\ \dots,\ \alpha_n(g_{\sigma^{-1}(n)}) \big)$$
+
+  is an automorphism of $G^n$ that carries $G_j$ onto $G_{\sigma(j)}$. These automorphisms form a subgroup of $\operatorname{Aut}(G^n)$, with $\Phi(\alpha; \sigma) \circ \Phi(\beta; \tau) = \Phi(\gamma; \sigma\tau)$ where $\gamma_i = \alpha_i \circ \beta_{\sigma^{-1}(i)}$. If $G$ is non-trivial, different data $(\alpha; \sigma)$ give different maps, and for finite non-trivial $G$ the subgroup has order $|\operatorname{Aut}(G)|^n \, n!$. (The multiplication rule is that of the wreath product of $\operatorname{Aut}(G)$ by $S_n$, defined in [[grp.products.wreath-product]]; no argument in this lesson uses it.)
+  2. If $G$ is a non-abelian simple group, every automorphism of $G^n$ is one of these.
+  3. More generally, every automorphism of $G^n$ is one of these if $G$ is finite, $Z(G) = 1$, and $G$ is not the internal direct product of two non-trivial normal subgroups. This part is deduced from [[grp.series.unique-decomposition-without-central-automorphisms]] of a later cluster.
+
+  The hypotheses of 2 and 3 cannot be dropped. For $G = C_2$ and $n = 2$ the subgroup of part 1 has order $1^2 \cdot 2! = 2$, while $\operatorname{Aut}(C_2 \times C_2)$ has order $6$ (Case 1 of the pair); $C_2$ is finite and indecomposable but abelian, with $Z(C_2) \ne 1$, so neither "non-abelian" in 2 nor "$Z(G) = 1$" in 3 can be dropped. Nor can indecomposability in 3. Take $G = S_3 \times S_3$, which is finite with trivial centre ([[grp.products.centre-of-product]]) but decomposable, and $n = 2$. By Exercise 8, $|\operatorname{Aut}(G)| = 72$, so the subgroup of part 1 has order $72^2 \cdot 2 = 10368$. But $G^2 \cong S_3^4$ by regrouping factors ([[grp.products.product-commutative-associative]], part 2), and part 3 applies to $S_3$, which is finite, centreless and not a product of two non-trivial normal subgroups (its normal subgroups are $1$, $A_3$ and $S_3$); so $|\operatorname{Aut}(G^2)| = 6^4 \cdot 4! = 31104$, using $|\operatorname{Aut}(S_3)| = 6$ ([[grp.homs.aut-of-s3]]), and part 1 misses most automorphisms of $G^2$.
+source:
+  path: lessons/groups/products/04-homs-and-automorphisms-of-products.md
+  first: 232
+  last: 244
+references:
+- grp.homs.aut-of-s3
+- grp.products.centre-of-product
+- grp.products.product-commutative-associative
+- grp.products.wreath-product
+- grp.series.unique-decomposition-without-central-automorphisms
+relations:
+- relation: uses
+  target: grp.series.unique-decomposition-without-central-automorphisms
+  reason: Part 3 of that theorem, on the automorphisms of a direct power of a centreless indecomposable
+    finite group, is deduced from the uniqueness of the factors as subgroups.

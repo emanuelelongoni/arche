@@ -1,0 +1,21 @@
+id: grp.foundations.false-join-is-product-set.witness
+kind: witness
+cluster: foundations
+status: draft
+body: |-
+  In $S_3$ let $H = \lbrace e, (1\,2) \rbrace$ and $K = \lbrace e, (1\,3) \rbrace$. Then
+
+  $$HK = \lbrace e,\ (1\,2),\ (1\,3),\ (1\,2)(1\,3) \rbrace = \lbrace e,\ (1\,2),\ (1\,3),\ (1\,3\,2) \rbrace ,$$
+
+  four elements. The join contains $(1\,3)(1\,2) = (1\,2\,3)$, which is not in $HK$; the join is all of $S_3$, since a subgroup of $S_3$ containing $(1\,2)$ and $(1\,3)$ contains $(1\,3\,2)$ and then six elements by the computation of the pair (with the points relabelled).
+
+  *Where the argument fails.* By [[grp.foundations.join-is-products-from-the-union]] the join consists of the alternating products $h_1 k_1 h_2 k_2 \cdots h_m k_m$; collapsing them to a single $hk$ needs to move each $k_j$ past each $h_{j+1}$, that is $KH \subseteq HK$. When $HK = KH$ the product set is a subgroup and equals the join ([[grp.cosets.product-is-subgroup]]). A witness of the same kind shows that the hypothesis of [[grp.foundations.generated-by-commuting]] cannot be dropped. Take $a = (1\,2)$ and $b = (2\,3)$, which do not commute, and $S = \lbrace a, b \rbrace$. Every power of $a$ is $e$ or $a$, and every power of $b$ is $e$ or $b$. So the products allowed by part 2 of that theorem, $s_1^{k_1} \cdots s_r^{k_r}$ with $r \le 2$ and $s_1, \dots, s_r$ distinct elements of $S$ in either order, form the five-element set $\lbrace e, a, b, ab, ba \rbrace$. It misses $aba = (1\,3)$, which lies in $\langle a, b \rangle = S_3$.
+source:
+  path: lessons/groups/foundations/08-generated-subgroup.md
+  first: 429
+  last: 441
+refutes: grp.foundations.false-join-is-product-set
+references:
+- grp.cosets.product-is-subgroup
+- grp.foundations.generated-by-commuting
+- grp.foundations.join-is-products-from-the-union

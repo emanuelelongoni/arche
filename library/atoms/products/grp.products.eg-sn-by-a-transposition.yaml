@@ -1,0 +1,18 @@
+id: grp.products.eg-sn-by-a-transposition
+kind: example
+cluster: products
+status: draft
+body: |-
+  **Example (the symmetric groups).** For $n \ge 2$, $A_n$ is normal in $S_n$, of index $2$ ([[grp.permutations.alternating-group]]), and $T = \langle (1\,2) \rangle$ has order $2$ and meets $A_n$ only in $e$, because $(1\,2)$ is odd. Since $|A_n| \cdot |T| = (n!/2) \cdot 2 = n!$, the finite criterion gives
+
+  $$S_n = A_n \rtimes \langle (1\,2) \rangle .$$
+
+  For $n = 2$ this is $S_2 = \lbrace e \rbrace \rtimes S_2$. For $n \ge 3$ both factors are proper and the decomposition is not direct: $(1\,3)(1\,2)(1\,3) = (2\,3) \notin T$, so $T$ is not normal, and conjugation by $(1\,2)$ moves $(1\,2\,3)$ to $(1\,3\,2)$, so the action is not trivial. By the recognition theorem $S_n \cong A_n \rtimes_\varphi T$ for the conjugation action $\varphi$; relabelling $T$ as $C_2$ ([[grp.products.semidirect-relabel-factors]], with $\alpha$ the identity of $A_n$), $S_n \cong A_n \rtimes C_2$ with the generator of $C_2$ acting on $A_n$ as conjugation by $(1\,2)$. Any transposition serves as well as $(1\,2)$; this family is taken further in [[grp.products.sn-as-semidirect]].
+source:
+  path: lessons/groups/products/08-internal-semidirect-product.md
+  first: 437
+  last: 443
+references:
+- grp.permutations.alternating-group
+- grp.products.semidirect-relabel-factors
+- grp.products.sn-as-semidirect

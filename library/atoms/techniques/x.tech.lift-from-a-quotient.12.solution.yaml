@@ -1,0 +1,40 @@
+id: x.tech.lift-from-a-quotient.12.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* Each part asks whether a property of $G$ follows from the same property of $N$ and of $G/N$. Nothing is to be found: there is no subgroup of a given order or index to lift. Such a property passes to $G$ when it can be measured by orders, and otherwise a small group is the first place to look for a witness.
+
+  **Answer.** (a) True. (b) False. (c) False.
+
+  (a) By Lagrange's theorem $\lvert G \rvert = \lvert N \rvert \cdot \lvert G/N \rvert$ ([[grp.cosets.lifting-from-quotient]]), a product of two powers of $p$, so $G$ is a $p$-group ([[grp.pgroups.p-group-iff-prime-power-order]]).
+
+  (b) $G = S_3$, $N = A_3$: $N$ is cyclic of order $3$, $G/N$ has order $2$, both are abelian, and $S_3$ is not.
+
+  (c) $G = V_4 = C_2 \times C_2$ and $N = C_2 \times \lbrace 0 \rbrace$: $N$ and $G/N$ have order $2$ and are cyclic, while $V_4$ has no element of order $4$. The witness $S_3$ of (b) serves here too.
+source:
+  path: lessons/techniques/lift-from-a-quotient.md
+  first: 464
+  last: 491
+solves: x.tech.lift-from-a-quotient.12
+techniques:
+- atom: tech.assemble-from-normal-subgroup-and-quotient
+  citation: '[[tech.assemble-from-normal-subgroup-and-quotient]] in (a); [[tech.search-the-small-groups-first]]
+    in (b) and (c).'
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.assemble-from-normal-subgroup-and-quotient]] in (a); [[tech.search-the-small-groups-first]]
+    in (b) and (c).'
+references:
+- grp.cosets.false-abelian-by-abelian
+- grp.cosets.lifting-from-quotient
+- grp.pgroups.p-group-iff-prime-power-order
+- grp.solvable.closure-properties
+- tech.assemble-from-normal-subgroup-and-quotient
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.assemble-from-normal-subgroup-and-quotient]] in (a); [[tech.search-the-small-groups-first]]
+    in (b) and (c).'
+  related_uses:
+  - '[[grp.solvable.closure-properties]], where solvability is assembled in the same way; [[grp.cosets.false-abelian-by-abelian]];
+    [[grp.cosets.lifting-from-quotient]].'

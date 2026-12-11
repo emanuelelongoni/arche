@@ -1,0 +1,37 @@
+id: x.grp.solvable.hall-theorems.14.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  Put $K = N_G(H)$. Always $K \le N_G(K)$; we show the reverse. Let $g \in N_G(K)$. Then $gHg^{-1} \le gKg^{-1} = K$.
+
+  $H$ is normal in $K$, by the definition of the normaliser, and $|H|$ is coprime to $[K:H]$, because $[K:H]$ divides $[G:H] = [G:K][K:H]$ and $|H|$ is coprime to $[G:H]$. Consider the image of $gHg^{-1}$ in $K/H$: by the product formula it has order $|gHg^{-1}H|/|H| = |gHg^{-1}|/|gHg^{-1} \cap H|$, a divisor of $|gHg^{-1}| = |H|$; and it is a subgroup of $K/H$, so its order divides $[K:H]$. These two numbers are coprime, so the image is trivial, $gHg^{-1} \le H$, and since the orders are equal, $gHg^{-1} = H$. So $g \in N_G(H) = K$.
+
+  The middle paragraph is the uniqueness of a normal Hall subgroup ([[grp.solvable.normal-hall-subgroup-unique]]) applied to $H$ in $K$. For $H$ a Sylow subgroup the statement is [[grp.sylow.normaliser-self-normalising]], and the proof there is the same.
+source:
+  path: lessons/groups/solvable/08-hall-theorems.md
+  first: 785
+  last: 802
+solves: x.grp.solvable.hall-theorems.14
+techniques:
+- atom: tech.carry-over-by-analogy
+  citation: '[[tech.squeeze-by-coprime-divisibility]]: the image of $gHg^{-1}$ in $K/H$ has order dividing
+    $|H|$ and $[K:H]$. [[tech.carry-over-by-analogy]]: the statement and the proof are those for Sylow
+    subgroups, with $p$ replaced by a set of primes.'
+- atom: tech.squeeze-by-coprime-divisibility
+  citation: '[[tech.squeeze-by-coprime-divisibility]]: the image of $gHg^{-1}$ in $K/H$ has order dividing
+    $|H|$ and $[K:H]$. [[tech.carry-over-by-analogy]]: the statement and the proof are those for Sylow
+    subgroups, with $p$ replaced by a set of primes.'
+references:
+- grp.solvable.normal-hall-subgroup-unique
+- grp.sylow.normaliser-self-normalising
+- tech.carry-over-by-analogy
+- tech.squeeze-by-coprime-divisibility
+- x.grp.solvable.hall-theorems.15
+annotations:
+  technique_note:
+  - '[[tech.squeeze-by-coprime-divisibility]]: the image of $gHg^{-1}$ in $K/H$ has order dividing $|H|$
+    and $[K:H]$. [[tech.carry-over-by-analogy]]: the statement and the proof are those for Sylow subgroups,
+    with $p$ replaced by a set of primes.'
+  related_uses:
+  - '[[grp.sylow.normaliser-self-normalising]]; [[grp.solvable.normal-hall-subgroup-unique]]; [[x.grp.solvable.hall-theorems.15]].'

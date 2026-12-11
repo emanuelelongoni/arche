@@ -1,0 +1,23 @@
+id: grp.solvable.triangular-matrices-solvable
+kind: statement
+cluster: solvable
+status: draft
+body: |-
+  **Theorem (triangular matrices).** Let $F$ be a field, $n \ge 1$, and $B_n(F)$ the set of invertible upper triangular $n \times n$ matrices over $F$. Then $B_n(F)$ is a subgroup of $GL_n(F)$, and it is solvable, of derived length at most $1 + \lceil \log_2 n \rceil$.
+
+  The bound is attained when $F$ has more than two elements ([[x.grp.solvable.derived-series.15]] computes the derived length exactly). Proof B gives the weaker bound $n$.
+source:
+  path: lessons/groups/solvable/10-mixed-sheet.md
+  first: 117
+  last: 121
+references:
+- x.grp.solvable.derived-series.15
+relations:
+- relation: specialises
+  target: grp.linear.triangular-group-solvable
+  reason: The planned theorem of grp.linear says that the triangular group is solvable and gives its derived
+    length exactly; the theorem here gives only an upper bound, the one Proof A reaches.
+- relation: uses
+  target: grp.solvable.closure-properties
+  reason: Proof B builds B_n(F) as an extension of an abelian group by B_(n-1)(F) x F^x and applies part
+    3 of the closure theorem.

@@ -1,0 +1,30 @@
+id: x.grp.cosets.normal-calculus.19.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  (a) $N \cap M$ is a normal subgroup of $G$ ([[grp.cosets.normal-intersection-and-product]], part 1) contained in $N$. By minimality of $N$ it is $\lbrace e \rbrace$ or $N$; in the second case $N \le M$.
+
+  (b) Let $N \ne N'$ be minimal normal. By (a) with $M = N'$, either $N \le N'$ or $N \cap N' = \lbrace e \rbrace$. If $N \le N'$, then $N$ is a normal subgroup of $G$ inside $N'$ other than $\lbrace e \rbrace$, so $N = N'$ by minimality of $N'$, which is excluded. So $N \cap N' = \lbrace e \rbrace$, and [[grp.cosets.disjoint-normals-commute]] gives $nn' = n'n$ for all $n \in N$ and $n' \in N'$. $\blacksquare$
+
+  In $D_6$ the minimal normal subgroups $\langle r^3 \rangle$ and $\langle r^2 \rangle$ meet only in the identity and commute; the script checks it.
+source:
+  path: lessons/groups/cosets/09-normal-calculus.md
+  first: 931
+  last: 951
+solves: x.grp.cosets.normal-calculus.19
+techniques:
+- atom: tech.trap-a-commutator-in-two-normal-subgroups
+  citation: '[[tech.trap-a-commutator-in-two-normal-subgroups]].'
+references:
+- grp.cosets.disjoint-normals-commute
+- grp.cosets.normal-intersection-and-product
+- grp.series.minimal-normal-subgroup
+- grp.series.minimal-normal-subgroups-commute
+- tech.trap-a-commutator-in-two-normal-subgroups
+annotations:
+  technique_note:
+  - '[[tech.trap-a-commutator-in-two-normal-subgroups]].'
+  related_uses:
+  - '[[grp.series.minimal-normal-subgroups-commute]]; the product of the minimal normal subgroups, the
+    socle, is built in [[grp.series.minimal-normal-subgroup]].'

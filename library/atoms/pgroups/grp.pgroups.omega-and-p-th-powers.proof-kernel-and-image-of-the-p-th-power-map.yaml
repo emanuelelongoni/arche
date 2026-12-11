@@ -1,0 +1,57 @@
+id: grp.pgroups.omega-and-p-th-powers.proof-kernel-and-image-of-the-p-th-power-map
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof: kernel and image of the $p$-th power map.**
+
+  *Idea.* In an abelian group $x \mapsto x^p$ is a homomorphism. Its kernel is $\Omega_1(A)$ and its image is $A^p$, and the first isomorphism theorem compares their orders.
+
+  Let $\varphi(x) = x^p$. Since $A$ is abelian, $(xy)^p = x^p y^p$, so $\varphi$ is a homomorphism from $A$ to $A$ ([[grp.homs.homomorphism]]); its kernel is $\Omega_1(A)$ and its image is $A^p$, so both are subgroups.
+
+  *Part 1.* Let $\alpha$ be an automorphism of $A$. Then $\alpha(x)^p = \alpha(x^p)$. So $x^p = e$ implies $\alpha(x)^p = e$, giving $\alpha(\Omega_1(A)) \subseteq \Omega_1(A)$; and $\alpha(x^p) = \alpha(x)^p \in A^p$, giving $\alpha(A^p) \subseteq A^p$. In each case the two sides have the same finite size, as $\alpha$ is one-to-one, so they are equal. Both subgroups are characteristic ([[grp.homs.characteristic-subgroup]]).
+
+  *Part 2.* $\Omega_1(A)$ is abelian and its elements satisfy $x^p = e$. The quotient $A/A^p$ ([[grp.cosets.quotient-group]]) is abelian, and $(x A^p)^p = x^p A^p = A^p$, its identity.
+
+  *Part 3.* By the first isomorphism theorem ([[grp.homs.first-isomorphism]]), $A/\Omega_1(A) \cong A^p$, so $|A^p| = |A| / |\Omega_1(A)|$, and $|A/A^p| = |A| / |A^p| = |\Omega_1(A)|$.
+
+  *Part 4.* In a direct product $x^p$ is computed coordinate by coordinate, so $\Omega_1(A)$ is the product of the groups $\Omega_1(C_{p^{a_i}})$. In a cyclic group $\langle g \rangle$ of order $p^a$ with $a \ge 1$, $(g^j)^p = e$ exactly when $p^a$ divides $jp$, that is, when $p^{a-1}$ divides $j$; there are $p$ such $j$ with $0 \le j < p^a$. So $|\Omega_1(A)| = p^d$.
+
+  *Part 5.* $A$ is elementary abelian exactly when $x^p = e$ for all $x$, which says $\Omega_1(A) = A$, and also says that every $p$-th power is $e$, that is, $A^p = \lbrace e \rbrace$. $\blacksquare$
+
+
+  The lesson gives one proof of this theorem; the idea, that the $p$-th power map is a homomorphism, is the only one used. It fails in non-abelian groups, where $(xy)^p$ need not be $x^p y^p$ ([[grp.pgroups.false-p-th-power-map-homomorphism]]).
+source:
+  path: lessons/groups/pgroups/06-elementary-abelian.md
+  first: 394
+  last: 415
+cited_uses:
+- atom: grp.cosets.quotient-group
+  citation: '[[grp.homs.homomorphism]], [[grp.homs.first-isomorphism]], [[grp.homs.characteristic-subgroup]],
+    [[grp.cosets.quotient-group]], [[grp.products.direct-product]].'
+- atom: grp.homs.characteristic-subgroup
+  citation: '[[grp.homs.homomorphism]], [[grp.homs.first-isomorphism]], [[grp.homs.characteristic-subgroup]],
+    [[grp.cosets.quotient-group]], [[grp.products.direct-product]].'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.homs.homomorphism]], [[grp.homs.first-isomorphism]], [[grp.homs.characteristic-subgroup]],
+    [[grp.cosets.quotient-group]], [[grp.products.direct-product]].'
+- atom: grp.homs.homomorphism
+  citation: '[[grp.homs.homomorphism]], [[grp.homs.first-isomorphism]], [[grp.homs.characteristic-subgroup]],
+    [[grp.cosets.quotient-group]], [[grp.products.direct-product]].'
+- atom: grp.products.direct-product
+  citation: '[[grp.homs.homomorphism]], [[grp.homs.first-isomorphism]], [[grp.homs.characteristic-subgroup]],
+    [[grp.cosets.quotient-group]], [[grp.products.direct-product]].'
+legacy_target: grp.pgroups.omega-and-p-th-powers
+references:
+- grp.cosets.quotient-group
+- grp.homs.characteristic-subgroup
+- grp.homs.first-isomorphism
+- grp.homs.homomorphism
+- grp.pgroups.false-p-th-power-map-homomorphism
+- grp.products.direct-product
+annotations:
+  uses_note:
+  - '[[grp.homs.homomorphism]], [[grp.homs.first-isomorphism]], [[grp.homs.characteristic-subgroup]],
+    [[grp.cosets.quotient-group]], [[grp.products.direct-product]].'
+  packaging:
+  - Direct.

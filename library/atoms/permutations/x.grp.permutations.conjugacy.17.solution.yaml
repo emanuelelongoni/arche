@@ -1,0 +1,59 @@
+id: x.grp.permutations.conjugacy.17.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  (a) Class sizes are $n!$ divided by the centraliser orders $\prod_i i^{m_i} m_i!$ ([[grp.permutations.centraliser-of-permutation]]).
+
+  | $n$ | largest class | its size | smallest class other than $\lbrace e \rbrace$ | its size |
+  |---|---|---|---|---|
+  | $3$ | $2, 1$ | $3$ | $3$ | $2$ |
+  | $4$ | $3, 1$ | $8$ | $2, 2$ | $3$ |
+  | $5$ | $4, 1$ | $30$ | $2, 1, 1, 1$ | $10$ |
+  | $6$ | $5, 1$ | $144$ | $2, 1^4$ and $2, 2, 2$ | $15$ each |
+  | $7$ | $6, 1$ | $840$ | $2, 1^5$ | $21$ |
+
+  The full lists, as cycle type: class size. For $n = 3$: $1^3$: $1$; $2, 1$: $3$; $3$: $2$. For $n = 4$ see [[grp.permutations.eg-conjugacy-classes-of-s4]], and for $n = 5$ Exercise 4 ([[x.grp.permutations.conjugacy.04]]). For $n = 6$, eleven classes:
+
+  $1^6$: $1$; $2, 1^4$: $15$; $2, 2, 1, 1$: $45$; $2, 2, 2$: $15$; $3, 1^3$: $40$; $3, 2, 1$: $120$; $3, 3$: $40$; $4, 1, 1$: $90$; $4, 2$: $90$; $5, 1$: $144$; $6$: $120$; total $720$.
+
+  For $n = 7$, fifteen classes:
+
+  $1^7$: $1$; $2, 1^5$: $21$; $2, 2, 1^3$: $105$; $2, 2, 2, 1$: $105$; $3, 1^4$: $70$; $3, 2, 1, 1$: $420$; $3, 2, 2$: $210$; $3, 3, 1$: $280$; $4, 1^3$: $210$; $4, 2, 1$: $630$; $4, 3$: $420$; $5, 1, 1$: $504$; $5, 2$: $504$; $6, 1$: $840$; $7$: $720$; total $5040$.
+
+  For instance the $6, 1$ class has $5040/6 = 840$ elements and the $4, 3$ class $5040/12 = 420$.
+
+  (b) *Conjecture: for $n \ge 3$ the $(n-1)$-cycles form the unique largest class of $S_n$, of size $n!/(n-1) = n\,(n-2)!$.* Equivalently, the centraliser order $z = \prod_i i^{m_i} m_i!$ is at least $n - 1$ for every type, with equality only for the type $n - 1, 1$.
+
+  *Proof.* Let $f = m_1$ be the number of fixed points, and let $P$ be the product of the cycle lengths that are at least $2$, with $s$ their sum, so $s + f = n$ and $z \ge f! \cdot P$. If there is no cycle of length at least $2$, $\sigma = e$ and $z = n! > n - 1$. Otherwise, $P \ge s$: for one length this is an equality, and for two or more lengths $a, b \ge 2$ we have $ab - a - b = (a-1)(b-1) - 1 \ge 0$, so multiplying lengths one at a time never gives less than adding them, with equality only for two lengths both equal to $2$.
+
+  - If $f = 0$: $z \ge P \ge s = n > n - 1$.
+  - If $f = 1$: $z \ge P \ge s = n - 1$. Equality needs a single cycle of length $n - 1$, or exactly two cycles of length $2$ with $n = 5$; in the second case $m_2 = 2$ and $z = 2^2 \cdot 2! = 8 > 4$. So equality holds only for type $n - 1, 1$.
+  - If $f \ge 2$: $z \ge f! \cdot s \ge f s$, and $fs - (f + s - 1) = (f - 1)(s - 1) > 0$ because $f \ge 2$ and $s \ge 2$. So $z > n - 1$.
+
+  So $z \ge n - 1$ with equality only for the $(n-1)$-cycles, which therefore form the unique largest class. $\blacksquare$
+
+  (c) The table suggests the conjecture that the transpositions form the unique smallest non-identity class for $n = 5$ and for every $n \ge 7$. At $n = 3$ the smallest is another type (the $3$-cycles), and so it is at $n = 4$ (the type $2, 2$); at $n = 6$ there is a tie with the type $2, 2, 2$, the coincidence noted in [[grp.permutations.eg-conjugacy-equal-class-sizes-in-s6]]. A computation of all class sizes for $n \le 12$ (in the script for this lesson) finds no further exception. A proof would show that every type other than $2, 1^{n-2}$ and $1^n$ has a centraliser of order less than $2 \cdot (n-2)!$. Among the competitors are the types $3, 1^{n-3}$, with centraliser $3\,(n-3)!$, and $2, 2, 1^{n-4}$, with centraliser $8\,(n-4)!$, and both are smaller once $n \ge 5$; the type $2, 2, 2, 1^{n-6}$, with centraliser $48\,(n-6)!$, ties at $n = 6$ and is smaller from $n = 7$. This solution does not give the general proof. A reader might also ask which class is largest in $A_n$, where classes can split.
+source:
+  path: lessons/groups/permutations/03-conjugacy.md
+  first: 877
+  last: 924
+solves: x.grp.permutations.conjugacy.17
+techniques:
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.tabulate-and-guess]].'
+references:
+- grp.permutations.centraliser-of-permutation
+- grp.permutations.eg-conjugacy-classes-of-s4
+- grp.permutations.eg-conjugacy-equal-class-sizes-in-s6
+- grp.permutations.involution-class-sizes
+- grp.permutations.normal-iff-union-of-classes
+- tech.tabulate-and-guess
+- x.grp.permutations.conjugacy.04
+annotations:
+  technique_note:
+  - '[[tech.tabulate-and-guess]].'
+  related_uses:
+  - 'The smallest classes matter for normal subgroups: a normal subgroup is a union of classes ([[grp.permutations.normal-iff-union-of-classes]]),
+    and the size of the transposition class is used in [[grp.permutations.involution-class-sizes]] to
+    show that automorphisms of $S_n$ for $n \ne 6$ send transpositions to transpositions.'

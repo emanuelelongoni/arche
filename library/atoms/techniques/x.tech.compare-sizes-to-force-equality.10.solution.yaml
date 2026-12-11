@@ -1,0 +1,30 @@
+id: x.tech.compare-sizes-to-force-equality.10.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* Finiteness is the only hypothesis to hand (finitely many integer matrices with bounded entries), and a positive power equal to the identity is wanted. That is pigeonhole on powers. The move also works: on the finite set $S = \lbrace A^k : k \ge 1 \rbrace$ the map $X \mapsto AX$ takes values in $S$ and is injective, since $A$ is invertible, so it is onto; then $A = A \cdot A^k$ for some $k \ge 1$, and $A^k = I$. Pigeonhole produces the exponent and its bound in one step. The move gives existence first, and the bound then needs a further remark: for the least such $k$ the powers $A, \dots, A^k$ are different elements of $S$, so $k \le |S|$.
+
+  There are at most $(2C + 1)^{n^2}$ integer matrices whose entries have absolute value at most $C$. So among $A, A^2, \dots, A^N$ with $N = (2C + 1)^{n^2} + 1$ two are equal: $A^i = A^j$ with $1 \le i < j \le N$. Since $\det A \ne 0$, $A$ is invertible as a real matrix, and multiplying by $A^{-i}$ gives $A^{j - i} = I$. Take $m = j - i$, which is at most $(2C+1)^{n^2}$.
+
+  Each of the three hypotheses is needed. The zero matrix has integer entries and bounded powers, and no power equal to $I$; there the cancellation fails. The matrix $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ has integer entries and determinant $1$, and its $k$-th power has top right entry $k$, so the powers are unbounded and none is $I$. The rotation $\begin{pmatrix} \cos 1 & -\sin 1 \\ \sin 1 & \cos 1 \end{pmatrix}$ has determinant $1$, and its powers are rotations, whose entries have absolute value at most $1$; but no power is $I$, since $A^m = I$ would need $m$ to be a multiple of $2\pi$, and $\pi$ is irrational. There the entries are not integers, so the bounded powers need not lie in a finite set.
+source:
+  path: lessons/techniques/compare-sizes-to-force-equality.md
+  first: 419
+  last: 436
+solves: x.tech.compare-sizes-to-force-equality.10
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.pigeonhole-on-powers]]; the alternative in the first paragraph is [[tech.compare-sizes-to-force-equality]].'
+- atom: tech.pigeonhole-on-powers
+  citation: '[[tech.pigeonhole-on-powers]]; the alternative in the first paragraph is [[tech.compare-sizes-to-force-equality]].'
+references:
+- grp.foundations.finite-group-is-torsion
+- grp.linear.finite-subgroups-of-gl2-z
+- tech.compare-sizes-to-force-equality
+- tech.pigeonhole-on-powers
+annotations:
+  technique_note:
+  - '[[tech.pigeonhole-on-powers]]; the alternative in the first paragraph is [[tech.compare-sizes-to-force-equality]].'
+  related_uses:
+  - '[[grp.foundations.finite-group-is-torsion]]; [[grp.linear.finite-subgroups-of-gl2-z]].'

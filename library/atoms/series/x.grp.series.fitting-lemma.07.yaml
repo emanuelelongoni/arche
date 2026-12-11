@@ -1,0 +1,21 @@
+id: x.grp.series.fitting-lemma.07
+kind: problem
+cluster: series
+status: draft
+body: |-
+  The following argument claims to prove: *for every endomorphism $f$ of a finite group $G$ there is $n \ge 1$ with $G = \operatorname{im} f^n \times \ker f^n$.* Exactly one step is wrong. Which, and why?
+
+  1. The kernels of $f, f^2, \dots$ increase and the images decrease. As $G$ is finite, there is $n \ge 1$ with $\ker f^n = \ker f^{2n}$ and $\operatorname{im} f^n = \operatorname{im} f^{2n}$. Put $H = \operatorname{im} f^n$ and $K = \ker f^n$.
+  2. If $z \in H \cap K$, write $z = f^n(x)$; then $f^{2n}(x) = e$, so $x \in \ker f^{2n} = K$ and $z = e$. So $H \cap K = 1$.
+  3. If $x \in G$, then $f^n(x) = f^{2n}(y)$ for some $y$, and $k = f^n(y)^{-1}x$ lies in $K$. So $x = f^n(y) k \in HK$, and $HK = G$.
+  4. $K$ is a normal subgroup of $G$, being a kernel. $H$ is a normal subgroup of $G$, being the image of the normal subgroup $G$ under the homomorphism $f^n$.
+  5. $H$ and $K$ are normal subgroups with $HK = G$ and $H \cap K = 1$. So $G = H \times K$.
+source:
+  path: lessons/groups/series/12-fitting-lemma.md
+  first: 791
+  last: 814
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

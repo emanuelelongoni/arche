@@ -1,0 +1,51 @@
+id: grp.products.count-semidirect-products.proof-orbits-onto-isomorphism-classes
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof of the counting theorem.**
+
+  *Idea.* The criterion says that the isomorphism class is constant on orbits; the converse says that different orbits give different classes; for cyclic $H$ an orbit is named by the conjugacy class of the image.
+
+  *Part 1.* If $\varphi$ and $\psi$ are in one orbit they are equivalent ([[grp.products.equivalent-actions]]), so $N \rtimes_\varphi H \cong N \rtimes_\psi H$ by part 1 of [[grp.products.semidirect-isomorphism-criterion]]. So the isomorphism class of $N \rtimes_\varphi H$ depends only on the orbit of $\varphi$, and the map is well defined. It is surjective because every group considered is $N \rtimes_\varphi H$ for some $\varphi$.
+
+  *Part 2.* Under the hypotheses, if $N \rtimes_\varphi H \cong N \rtimes_\psi H$ then $\varphi \sim \psi$ by parts 3 and 4 of [[grp.products.semidirect-isomorphism-converse]], so $\varphi$ and $\psi$ are in one orbit. So the map of part 1 is injective.
+
+  *Part 3.* Let $H = \langle x \rangle$ have order $m$. For each $\varphi$ the image $\varphi(H) = \langle \varphi_x \rangle$ is cyclic, and its order, the order of $\varphi_x$, divides $m$ because $\varphi_x^{\,m} = \varphi_{x^m} = \mathrm{id}$. By part 1 of [[grp.products.semidirect-cyclic-acting-group]] the conjugacy class of $\varphi(H)$ depends only on the orbit of $\varphi$, and by part 2 two homomorphisms with conjugate images are in one orbit. So the map from orbits to conjugacy classes is well defined and injective. It is surjective: if $C = \langle \gamma \rangle \le \operatorname{Aut}(N)$ has order dividing $m$, then $\gamma^m = \mathrm{id}$, and $x \mapsto \gamma$ defines a homomorphism $H \to \operatorname{Aut}(N)$ with image $C$ ([[grp.homs.homs-from-cyclic]]). $\blacksquare$
+source:
+  path: lessons/groups/products/12-semidirect-isomorphism-criterion.md
+  first: 428
+  last: 442
+cited_uses:
+- atom: grp.homs.homs-from-cyclic
+  citation: '[[grp.products.equivalent-actions]], [[grp.products.semidirect-isomorphism-criterion]], [[grp.products.semidirect-isomorphism-converse]],
+    [[grp.products.semidirect-cyclic-acting-group]], [[grp.homs.homs-from-cyclic]]; [[tech.classify-actions-up-to-equivalence]].'
+- atom: grp.products.equivalent-actions
+  citation: '[[grp.products.equivalent-actions]], [[grp.products.semidirect-isomorphism-criterion]], [[grp.products.semidirect-isomorphism-converse]],
+    [[grp.products.semidirect-cyclic-acting-group]], [[grp.homs.homs-from-cyclic]]; [[tech.classify-actions-up-to-equivalence]].'
+- atom: grp.products.semidirect-cyclic-acting-group
+  citation: '[[grp.products.equivalent-actions]], [[grp.products.semidirect-isomorphism-criterion]], [[grp.products.semidirect-isomorphism-converse]],
+    [[grp.products.semidirect-cyclic-acting-group]], [[grp.homs.homs-from-cyclic]]; [[tech.classify-actions-up-to-equivalence]].'
+- atom: grp.products.semidirect-isomorphism-converse
+  citation: '[[grp.products.equivalent-actions]], [[grp.products.semidirect-isomorphism-criterion]], [[grp.products.semidirect-isomorphism-converse]],
+    [[grp.products.semidirect-cyclic-acting-group]], [[grp.homs.homs-from-cyclic]]; [[tech.classify-actions-up-to-equivalence]].'
+- atom: grp.products.semidirect-isomorphism-criterion
+  citation: '[[grp.products.equivalent-actions]], [[grp.products.semidirect-isomorphism-criterion]], [[grp.products.semidirect-isomorphism-converse]],
+    [[grp.products.semidirect-cyclic-acting-group]], [[grp.homs.homs-from-cyclic]]; [[tech.classify-actions-up-to-equivalence]].'
+- atom: tech.classify-actions-up-to-equivalence
+  citation: '[[grp.products.equivalent-actions]], [[grp.products.semidirect-isomorphism-criterion]], [[grp.products.semidirect-isomorphism-converse]],
+    [[grp.products.semidirect-cyclic-acting-group]], [[grp.homs.homs-from-cyclic]]; [[tech.classify-actions-up-to-equivalence]].'
+legacy_target: grp.products.count-semidirect-products
+references:
+- grp.homs.homs-from-cyclic
+- grp.products.equivalent-actions
+- grp.products.semidirect-cyclic-acting-group
+- grp.products.semidirect-isomorphism-converse
+- grp.products.semidirect-isomorphism-criterion
+- tech.classify-actions-up-to-equivalence
+annotations:
+  uses_note:
+  - '[[grp.products.equivalent-actions]], [[grp.products.semidirect-isomorphism-criterion]], [[grp.products.semidirect-isomorphism-converse]],
+    [[grp.products.semidirect-cyclic-acting-group]], [[grp.homs.homs-from-cyclic]]; [[tech.classify-actions-up-to-equivalence]].'
+  packaging:
+  - Direct.

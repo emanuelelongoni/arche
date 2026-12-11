@@ -1,0 +1,50 @@
+id: tech.squeeze-by-coprime-divisibility
+kind: technique
+cluster: techniques
+status: draft
+body: Show that one number (the order of an intersection, of an image, of an element) divides two coprime
+  numbers, by applying Lagrange's theorem twice, and conclude that it is 1.
+source:
+  path: lessons/techniques/registry.yaml
+details:
+  id: tech.squeeze-by-coprime-divisibility
+  name: Squeeze by coprime divisibility
+  move: Show that one number (the order of an intersection, of an image, of an element) divides two coprime
+    numbers, by applying Lagrange's theorem twice, and conclude that it is 1.
+  cue: Two subgroups, or the source and the target of a homomorphism, whose orders are coprime.
+  instances:
+  - grp.products.crt
+  - grp.sylow.order-pq
+  - grp.foundations.commuting-coprime-orders
+  - grp.products.internal-direct-product
+  - grp.solvable.schur-zassenhaus
+  near:
+  - tech.bezout-on-exponents
+  - tech.compare-sizes-to-force-equality
+  - tech.bound-the-index-of-an-intersection
+references: []
+relations:
+- relation: catalogue-instance
+  target: grp.foundations.commuting-coprime-orders
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.products.crt
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.products.internal-direct-product
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.solvable.schur-zassenhaus
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.sylow.order-pq
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: confusable-with
+  target: tech.bezout-on-exponents
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.bound-the-index-of-an-intersection
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.compare-sizes-to-force-equality
+  reason: The technique catalogue identifies these moves as easily confused.

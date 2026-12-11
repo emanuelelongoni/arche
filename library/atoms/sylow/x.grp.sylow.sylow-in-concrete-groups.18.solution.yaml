@@ -1,0 +1,37 @@
+id: x.grp.sylow.sylow-in-concrete-groups.18.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  (a) $S_n$ acts transitively on the subsets of size $m$, and $Y$ is the stabiliser of one of them, so $[S_n : Y] = \binom{n}{m}$ ([[grp.actions.orbit-stabiliser-index]]). If $Y$ contains a Sylow $p$-subgroup $P$ of $S_n$, then $[S_n : Y]$ divides $[S_n : P]$, which is prime to $p$. Conversely, if $p \nmid [S_n : Y]$ then $|Y| = n!/[S_n:Y]$ has the same $p$-part as $n!$, so a Sylow $p$-subgroup of $Y$ has the full $p$-power order of $S_n$ and is a Sylow $p$-subgroup of $S_n$.
+
+  (b) By part 1 of [[grp.sylow.sylow-of-sn]],
+
+  $$v_p\binom{n}{m} = v_p(n!) - v_p(m!) - v_p(l!) = \frac{s_p(m) + s_p(l) - s_p(n)}{p - 1} .$$
+
+  Add $m$ and $l$ digit by digit, with carries $c_0 = 0, c_1, c_2, \dots \in \lbrace 0, 1 \rbrace$: at position $j$, $m_j + l_j + c_j = n_j + p\, c_{j+1}$, where $m_j, l_j, n_j$ are the digits. Summing over all positions, and using that the last carry out is $0$ because the sum is $n$,
+
+  $$s_p(m) + s_p(l) + \sum_j c_j = s_p(n) + p \sum_j c_{j+1} .$$
+
+  Both sums of carries equal the number $C$ of carries, since $c_0 = 0$. So $s_p(m) + s_p(l) - s_p(n) = (p - 1) C$, and $v_p \binom{n}{m} = C$.
+
+  (c) $6 = 110$ in base $2$. Adding $m$ and $6 - m$ in base $2$ without a carry means their digits $1$ fall in different positions and together make $110$: $m = 2$ ($010 + 100$) or $m = 4$. For $m = 1, 3, 5$ there is a carry; indeed $\binom{6}{1} = 6$, $\binom{6}{3} = 20$, $\binom{6}{5} = 6$ are even and $\binom{6}{2} = \binom{6}{4} = 15$ is odd. So $m = 2$ or $m = 4$, matching the blocks $4 + 2$ of a Sylow $2$-subgroup of $S_6$.
+source:
+  path: lessons/groups/sylow/05-sylow-in-concrete-groups.md
+  first: 818
+  last: 847
+solves: x.grp.sylow.sylow-in-concrete-groups.18
+techniques:
+- atom: tech.compute-order-by-orbit-and-stabiliser
+  citation: '[[tech.compute-order-by-orbit-and-stabiliser]].'
+references:
+- grp.actions.orbit-stabiliser-index
+- grp.sylow.binomial-congruence
+- grp.sylow.sylow-of-sn
+- tech.compute-order-by-orbit-and-stabiliser
+annotations:
+  technique_note:
+  - '[[tech.compute-order-by-orbit-and-stabiliser]].'
+  related_uses:
+  - Part (a) is the general fact that a subgroup contains a Sylow $p$-subgroup exactly when its index
+    is prime to $p$, used in Proof B of [[grp.sylow.sylow-of-sn]]; the congruence behind it is [[grp.sylow.binomial-congruence]].

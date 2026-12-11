@@ -1,0 +1,34 @@
+id: grp.free.false-far-commutation-is-automatic.witness
+kind: witness
+cluster: free
+status: draft
+body: |-
+  In the complex plane take the triangle with corners $0$, $1$ and $-\omega^2 = e^{\pi i/3}$, which is equilateral, and the three reflections in its sides:
+
+  $$\sigma_1(z) = \bar z, \qquad \sigma_2(z) = \omega \bar z, \qquad \sigma_3(z) = \omega^2 \bar z + 1 - \omega^2 .$$
+
+  ($\sigma_1$ fixes $0$ and $1$; $\sigma_2$ fixes $0$ and $-\omega^2$, as $\omega \cdot \overline{(-\omega^2)} = -\omega^2$; $\sigma_3$ fixes $1$ and $-\omega^2$, as $\omega^2 \cdot \overline{(-\omega^2)} = -1$.) A map $z \mapsto \alpha\bar z + \beta$ applied twice gives $z \mapsto \alpha\bar\alpha z + \alpha\bar\beta + \beta$; for the three maps this is $z$, so each $\sigma_i$ has square the identity. Composing, with $\bar\omega = \omega^2$:
+
+  $$\sigma_1\sigma_2(z) = \omega^2 z, \qquad \sigma_2\sigma_3(z) = \omega^2 z + \omega - \omega^2, \qquad \sigma_1\sigma_3(z) = \omega z + 1 - \omega .$$
+
+  The first two have order $3$ by (P1), so the five relators hold, and [[grp.free.von-dyck]] gives a homomorphism from the presented group $W$ to the bijections of the plane with $s_i \mapsto \sigma_i$. Its image contains
+
+  $$\sigma_1\sigma_2\sigma_3\sigma_2(z) = \omega^2\,(\omega z + 1 - \omega^2) = z + \omega^2 - \omega ,$$
+
+  a translation by $\omega^2 - \omega \ne 0$, of infinite order (P2); here $\sigma_3\sigma_2 = (\sigma_2\sigma_3)^{-1}$ is $z \mapsto \omega z + 1 - \omega^2$. So $W$ is infinite and is not $S_4$. For $n>4$, the presentation of $S_n$ with all far commutation relations removed also maps onto $W$: retain $s_1,s_2,s_3$ and send every later generator to $s_3$. The adjacent relations involving later generators then hold since $s_3^2=e$. Also $\sigma_1\sigma_3$ has order $3$, not $2$: the relation $(s_1s_3)^2 = e$ fails in the model, so it is not a consequence of the five relators.
+
+  *Where the tempting argument fails.* In $S_4$ the elements $(1\,2)$ and $(3\,4)$ commute because of what they are. In a presented group the generators are nothing but letters, and two letters commute only if the relators force it. Cases (iii) and (iv) of Proof A each use the commutation relation, and the count of the example on $S_4$ used it three times. [[x.grp.free.presentations-of-standard-groups.10]] finds the kernel of $W \to S_4$.
+
+  **Dropping hypotheses, in summary.** From the presentation of $S_n$: drop the squares and the group is infinite (first false statement); drop the far commutation and it is infinite for $n = 4$ (last false statement); drop one braid relator and the group is again too large ([[x.grp.free.presentations-of-standard-groups.05]], part (d)). From the dicyclic presentation: drop $a^n = b^2$, with $b^4$ in its place, and the order doubles (second false statement); the relator $a^{2n}$, by contrast, can be dropped at no cost ([[x.grp.free.presentations-of-standard-groups.13]]). From the Heisenberg presentation modulo $m$: $c^m$ can be dropped at no cost ([[x.grp.free.presentations-of-standard-groups.08]]), while dropping $a^m$ gives an infinite group: every remaining relator has exponent sum $0$ in $a$, so $a \mapsto 1$, $b \mapsto 0$, $c \mapsto 0$ defines a homomorphism onto $\mathbb{Z}$. From the product rule: drop the relations between $X$ and $Y$ and the group becomes the free product, which is infinite as soon as both factors are non-trivial ([[x.grp.free.presentations-of-standard-groups.05]], part (f), and [[grp.free.free-product-presentation]]). So a relator may be indispensable or redundant, and only a proof tells which.
+source:
+  path: lessons/groups/free/09-presentations-of-standard-groups.md
+  first: 775
+  last: 797
+refutes: grp.free.false-far-commutation-is-automatic
+references:
+- grp.free.free-product-presentation
+- grp.free.von-dyck
+- x.grp.free.presentations-of-standard-groups.05
+- x.grp.free.presentations-of-standard-groups.08
+- x.grp.free.presentations-of-standard-groups.10
+- x.grp.free.presentations-of-standard-groups.13

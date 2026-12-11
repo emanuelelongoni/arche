@@ -1,0 +1,75 @@
+id: grp.linear.iwasawa.proof-normal-subgroup-times-point-stabiliser
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof A of Iwasawa's criterion: $NA$ is normal, so it is everything.**
+
+  *Idea.* A normal subgroup $N$ outside $K$ is transitive, so $G = NG_x$. Both $N$ and $G_x$ normalise $NA$, so $NA$ is normal in $G$. A normal subgroup containing $A$ contains every conjugate of $A$, so $NA = G$, and then $G/N$ is a quotient of the abelian group $A$.
+
+  *Statement 1.* Let $N \trianglelefteq G$ and suppose $N \not\le K$.
+
+  *Step 1: $N$ is transitive.* The action is primitive and $N \not\le K$, so $N$ is transitive by statement 2 of [[grp.linear.normal-subgroups-of-primitive-groups]].
+
+  *Step 2: $G = NG_x$.* This is [[grp.linear.transitive-subgroup-factorisation]] for the transitive subgroup $N$ and the point $x$ of the hypotheses.
+
+  *Step 3: $NA$ is a normal subgroup of $G$.* It is a subgroup because $N$ is normal ([[grp.cosets.product-is-subgroup]]). Let $g \in G$ and write $g = ns$ with $n \in N$, $s \in G_x$, by step 2. First, $s(NA)s^{-1} = (sNs^{-1})(sAs^{-1}) = NA$: here $sNs^{-1} = N$ because $N \trianglelefteq G$, and $sAs^{-1} = A$ because $A \trianglelefteq G_x$ by hypothesis (i). Second, $n(NA)n^{-1} = NA$, because $n \in N \le NA$ and $NA$ is a subgroup. So $g(NA)g^{-1} = n\big(s(NA)s^{-1}\big)n^{-1} = NA$.
+
+  *Step 4: $G = NA$.* For every $g \in G$, $gAg^{-1} \le g(NA)g^{-1} = NA$ by step 3. So the subgroup $NA$ contains every conjugate of $A$, and by hypothesis (iii) these generate $G$. Hence $G = NA$.
+
+  *Step 5: $G' \le N$.* By the second isomorphism theorem ([[grp.homs.second-isomorphism]]), applied to the subgroup $A$ and the normal subgroup $N$,
+
+  $$G/N = NA/N \cong A/(A \cap N).$$
+
+  $A$ is abelian by hypothesis (ii), so $A/(A \cap N)$ is abelian, so $G/N$ is abelian, and therefore $G' \le N$ ([[grp.solvable.abelian-quotient-criterion]]).
+
+  *Statement 2.* Let $G$ be perfect. The group $G/K$ is not trivial: $G$ is transitive on a set with at least two points, so some element of $G$ moves a point and is not in $K$. Let $\overline{M}$ be a normal subgroup of $G/K$. By the correspondence theorem ([[grp.homs.correspondence]]), $\overline{M} = N/K$ for a normal subgroup $N$ of $G$ with $K \le N$. By statement 1, either $N \le K$, and then $N = K$ and $\overline{M}$ is the trivial subgroup; or $N \ge G' = G$, and then $\overline{M} = G/K$. So $G/K$ is simple. $\blacksquare$
+source:
+  path: lessons/groups/linear/09-iwasawa.md
+  first: 348
+  last: 374
+cited_uses:
+- atom: grp.cosets.product-is-subgroup
+  citation: '[[grp.linear.normal-subgroups-of-primitive-groups]], [[grp.linear.transitive-subgroup-factorisation]],
+    [[grp.cosets.product-is-subgroup]], [[grp.homs.second-isomorphism]], [[grp.solvable.abelian-quotient-criterion]],
+    [[grp.homs.correspondence]].'
+- atom: grp.homs.correspondence
+  citation: '[[grp.linear.normal-subgroups-of-primitive-groups]], [[grp.linear.transitive-subgroup-factorisation]],
+    [[grp.cosets.product-is-subgroup]], [[grp.homs.second-isomorphism]], [[grp.solvable.abelian-quotient-criterion]],
+    [[grp.homs.correspondence]].'
+- atom: grp.homs.second-isomorphism
+  citation: '[[grp.linear.normal-subgroups-of-primitive-groups]], [[grp.linear.transitive-subgroup-factorisation]],
+    [[grp.cosets.product-is-subgroup]], [[grp.homs.second-isomorphism]], [[grp.solvable.abelian-quotient-criterion]],
+    [[grp.homs.correspondence]].'
+- atom: grp.linear.normal-subgroups-of-primitive-groups
+  citation: '[[grp.linear.normal-subgroups-of-primitive-groups]], [[grp.linear.transitive-subgroup-factorisation]],
+    [[grp.cosets.product-is-subgroup]], [[grp.homs.second-isomorphism]], [[grp.solvable.abelian-quotient-criterion]],
+    [[grp.homs.correspondence]].'
+- atom: grp.linear.transitive-subgroup-factorisation
+  citation: '[[grp.linear.normal-subgroups-of-primitive-groups]], [[grp.linear.transitive-subgroup-factorisation]],
+    [[grp.cosets.product-is-subgroup]], [[grp.homs.second-isomorphism]], [[grp.solvable.abelian-quotient-criterion]],
+    [[grp.homs.correspondence]].'
+- atom: grp.solvable.abelian-quotient-criterion
+  citation: '[[grp.linear.normal-subgroups-of-primitive-groups]], [[grp.linear.transitive-subgroup-factorisation]],
+    [[grp.cosets.product-is-subgroup]], [[grp.homs.second-isomorphism]], [[grp.solvable.abelian-quotient-criterion]],
+    [[grp.homs.correspondence]].'
+legacy_target: grp.linear.iwasawa
+references:
+- grp.cosets.product-is-subgroup
+- grp.homs.correspondence
+- grp.homs.second-isomorphism
+- grp.linear.normal-subgroups-of-primitive-groups
+- grp.linear.transitive-subgroup-factorisation
+- grp.solvable.abelian-quotient-criterion
+- tech.catch-one-generator-and-conjugate
+- tech.multiply-by-a-normal-subgroup
+- tech.slide-across-the-diamond
+annotations:
+  uses_note:
+  - '[[grp.linear.normal-subgroups-of-primitive-groups]], [[grp.linear.transitive-subgroup-factorisation]],
+    [[grp.cosets.product-is-subgroup]], [[grp.homs.second-isomorphism]], [[grp.solvable.abelian-quotient-criterion]],
+    [[grp.homs.correspondence]].'
+  packaging:
+  - 'Direct. Techniques: [[tech.multiply-by-a-normal-subgroup]] (the subgroup $NA$), [[tech.slide-across-the-diamond]]
+    (step 5), [[tech.catch-one-generator-and-conjugate]] in the form "a normal subgroup containing $A$
+    contains all its conjugates" (step 4).'

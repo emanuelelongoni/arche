@@ -1,0 +1,22 @@
+id: grp.cosets.quotient-by-centre-cyclic
+kind: statement
+cluster: cosets
+status: draft
+body: |-
+  **Theorem (a cyclic quotient by the centre).** If $G/Z(G)$ is cyclic, then $G$ is abelian; so $Z(G) = G$ and $G/Z(G)$ is the trivial group. Equivalently: if $G$ is not abelian, then $G/Z(G)$ is not cyclic.
+
+  No finiteness is assumed. In particular $G/Z(G)$ is never infinite cyclic, and never cyclic of any order greater than $1$.
+source:
+  path: lessons/groups/cosets/13-quotient-by-centre.md
+  first: 148
+  last: 152
+references: []
+relations:
+- relation: uses
+  target: grp.cosets.centraliser-sandwich
+  reason: One proof that G/Z(G) cyclic forces G abelian notes that C_G(g) contains Z(G) and g, which together
+    generate G.
+- relation: uses
+  target: grp.cosets.centraliser-sandwich
+  reason: Proof B notes that C_G(g) contains Z(G) and g, which generate G when gZ(G) generates G/Z(G);
+    so g is central.

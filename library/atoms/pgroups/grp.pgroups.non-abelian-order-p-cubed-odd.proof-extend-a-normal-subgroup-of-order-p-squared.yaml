@@ -1,0 +1,112 @@
+id: grp.pgroups.non-abelian-order-p-cubed-odd.proof-extend-a-normal-subgroup-of-order-p-squared
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof B of the odd case: extend a normal subgroup of order $p^2$.**
+
+  *Idea.* Every maximal subgroup $N$ has order $p^2$, is abelian and is normal. Sort by whether some $N$ is cyclic. If one is, an outside element acts on it by $x \mapsto x^{1+kp}$; adjust it, first by a power and then by a factor from $N$, until it has order $p$ and acts by $x \mapsto x^{1+p}$. If none is, every element has order $p$, and the action of an outside element on $N \cong \mathbb{F}_p^2$ is a shear.
+
+  The maximal subgroups of $G$ have index $p$, so order $p^2$, and are normal ([[grp.pgroups.maximal-subgroups]]); being of order $p^2$ they are abelian ([[grp.pgroups.order-p-squared]]).
+
+  *Case 1: some maximal subgroup $N = \langle x \rangle$ is cyclic.* Choose $b \notin N$. As in Proof A, $b x b^{-1} = x^r$ with $r$ prime to $p$. Since $G/N$ has order $p$, $b^p \in N$, and $N$ is abelian, so conjugation by $b^p$ fixes $x$: $x = b^p x b^{-p} = x^{r^p}$, and $r^p \equiv 1 \pmod{p^2}$. As in Proof A, $r = 1 + kp$ with $1 \le k \le p - 1$ (if $k = 0$, $G = N\langle b \rangle$ would be abelian), and $b_1 = b^m$, with $mk \equiv 1 \pmod p$, satisfies $b_1 x b_1^{-1} = x^{1+p}$. Also $b_1 \notin N$, because $b_1 N = (bN)^m$ and $bN$ has order $p$ in $G/N$, which does not divide $m$.
+
+  Now $b_1$ need not have order $p$; we correct it. Put $r = 1 + p$ from here on. The element $b_1^p$ lies in $N$ and commutes with $b_1$, so $b_1^p = x^i$ with $x^{ir} = b_1 x^i b_1^{-1} = x^i$, that is $p^2 \mid ip$, so $p \mid i$: $b_1^p = x^{pj}$ for some $j$. For any integer $s$, using $b_1 x^t = x^{tr} b_1$ repeatedly, induction on $n$ gives
+
+  $$(x^s b_1)^n = x^{s(1 + r + r^2 + \cdots + r^{n-1})}\, b_1^n ,$$
+
+  since $(x^s b_1)^{n+1} = x^s b_1 \cdot x^{s(1 + \cdots + r^{n-1})} b_1^n = x^{s} x^{s r (1 + \cdots + r^{n-1})} b_1^{n+1}$. For $n = p$, reduce the sum modulo $p^2$: $r^i = (1 + p)^i \equiv 1 + ip$, so
+
+  $$\sum_{i=0}^{p-1} r^i \equiv p + p \cdot \frac{p(p-1)}{2} \equiv p \pmod{p^2} ,$$
+
+  where the last step uses that $p$ is odd, so that $(p-1)/2$ is a whole number and $p^2 (p-1)/2$ is a multiple of $p^2$. Hence $(x^s b_1)^p = x^{sp} x^{pj}$. Take $s = -j$ and $y = x^{-j} b_1$: then $y^p = e$, $y \notin N$ (since $b_1 \notin N$), so $y$ has order $p$, and $y x y^{-1} = x^{-j} (b_1 x b_1^{-1}) x^{j} = x^{1+p}$ because $N$ is abelian. By [[grp.pgroups.c-p-squared-by-c-p-recognition]], $G \cong C_{p^2} \rtimes C_p$.
+
+  *Case 2: no maximal subgroup is cyclic.* Then every maximal subgroup is abelian of order $p^2$ and not cyclic, so it is isomorphic to $C_p \times C_p$ ([[grp.pgroups.order-p-squared-classification]]). Every element $g$ lies in a maximal subgroup, because $\langle g \rangle \ne G$ ($G$ is not cyclic) and every proper subgroup lies in a maximal one ([[grp.pgroups.maximal-subgroups]]). So $g^p = e$ for every $g$.
+
+  Fix a maximal subgroup $N$ and $y \notin N$; $y$ has order $p$. Write $N$ additively and regard it as a plane over $\mathbb{F}_p$ ([[grp.pgroups.elementary-abelian]]). Conjugation by $y$ is an automorphism of $N$, hence an invertible linear map $A$, with $A^p = \mathrm{id}$ because $y^p = e$. Also $A \ne \mathrm{id}$, for otherwise $y$ would commute with $N$ and $G = N \langle y \rangle$ would be abelian. Put $T = A - \mathrm{id} \ne 0$. Since $A$ and $\mathrm{id}$ commute, the binomial theorem gives $T^p = A^p - \mathrm{id} = 0$, because the binomial coefficients $\binom{p}{i}$ with $0 < i < p$ are divisible by $p$ and $p$ times any linear map of $N$ is $0$. A non-zero linear map $T$ of a plane with $T^p = 0$ has $T^2 = 0$: its kernel is not $0$ (else $T$ would be invertible) and not $N$, so its image $T(N)$ is a line; $T(T(N)) \subseteq T(N)$, and equality would give $T^k(N) = T(N) \ne 0$ for all $k \ge 1$, so $T(T(N))$ is a proper subspace of a line, which is $0$. Choose $u$ with $w = T(u) \ne 0$. Then $T(w) = T^2(u) = 0$, and $u, w$ are linearly independent ($w$ is a non-zero vector in the kernel of $T$ and $u$ is not in it), so they form a basis of $N$, and
+
+  $$A(u) = u + w, \qquad A(w) = w .$$
+
+  Back in multiplicative notation: $y u y^{-1} = u w$ and $y w y^{-1} = w$. So $[y, u] = y u y^{-1} u^{-1} = u w u^{-1} = w$, which is not $e$, commutes with $y$, and commutes with $u$ because $N$ is abelian; and $y^p = u^p = w^p = e$. By [[grp.pgroups.heisenberg-recognition]] applied to the pair $y, u$, $G \cong H_p$.
+
+  The two cases are decided by whether $G$ has an element of order $p^2$ (such an element generates a cyclic subgroup of index $p$, which is maximal), that is, by the exponent; and the two groups have different exponents. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/10-order-p-cubed.md
+  first: 352
+  last: 387
+cited_uses:
+- atom: grp.cosets.fermat-euler
+  citation: '[[grp.pgroups.maximal-subgroups]], [[grp.pgroups.order-p-squared]], [[grp.pgroups.order-p-squared-classification]],
+    [[grp.homs.aut-of-cyclic]], [[grp.cosets.fermat-euler]], [[grp.pgroups.elementary-abelian]], [[grp.pgroups.c-p-squared-by-c-p-recognition]],
+    [[grp.pgroups.heisenberg-recognition]]. It does not use the lesson on class two ([[grp.pgroups.non-abelian-order-p-cubed-shape]],
+    [[grp.pgroups.p-th-power-map-class-two]]).'
+- atom: grp.homs.aut-of-cyclic
+  citation: '[[grp.pgroups.maximal-subgroups]], [[grp.pgroups.order-p-squared]], [[grp.pgroups.order-p-squared-classification]],
+    [[grp.homs.aut-of-cyclic]], [[grp.cosets.fermat-euler]], [[grp.pgroups.elementary-abelian]], [[grp.pgroups.c-p-squared-by-c-p-recognition]],
+    [[grp.pgroups.heisenberg-recognition]]. It does not use the lesson on class two ([[grp.pgroups.non-abelian-order-p-cubed-shape]],
+    [[grp.pgroups.p-th-power-map-class-two]]).'
+- atom: grp.pgroups.c-p-squared-by-c-p-recognition
+  citation: '[[grp.pgroups.maximal-subgroups]], [[grp.pgroups.order-p-squared]], [[grp.pgroups.order-p-squared-classification]],
+    [[grp.homs.aut-of-cyclic]], [[grp.cosets.fermat-euler]], [[grp.pgroups.elementary-abelian]], [[grp.pgroups.c-p-squared-by-c-p-recognition]],
+    [[grp.pgroups.heisenberg-recognition]]. It does not use the lesson on class two ([[grp.pgroups.non-abelian-order-p-cubed-shape]],
+    [[grp.pgroups.p-th-power-map-class-two]]).'
+- atom: grp.pgroups.elementary-abelian
+  citation: '[[grp.pgroups.maximal-subgroups]], [[grp.pgroups.order-p-squared]], [[grp.pgroups.order-p-squared-classification]],
+    [[grp.homs.aut-of-cyclic]], [[grp.cosets.fermat-euler]], [[grp.pgroups.elementary-abelian]], [[grp.pgroups.c-p-squared-by-c-p-recognition]],
+    [[grp.pgroups.heisenberg-recognition]]. It does not use the lesson on class two ([[grp.pgroups.non-abelian-order-p-cubed-shape]],
+    [[grp.pgroups.p-th-power-map-class-two]]).'
+- atom: grp.pgroups.heisenberg-recognition
+  citation: '[[grp.pgroups.maximal-subgroups]], [[grp.pgroups.order-p-squared]], [[grp.pgroups.order-p-squared-classification]],
+    [[grp.homs.aut-of-cyclic]], [[grp.cosets.fermat-euler]], [[grp.pgroups.elementary-abelian]], [[grp.pgroups.c-p-squared-by-c-p-recognition]],
+    [[grp.pgroups.heisenberg-recognition]]. It does not use the lesson on class two ([[grp.pgroups.non-abelian-order-p-cubed-shape]],
+    [[grp.pgroups.p-th-power-map-class-two]]).'
+- atom: grp.pgroups.maximal-subgroups
+  citation: '[[grp.pgroups.maximal-subgroups]], [[grp.pgroups.order-p-squared]], [[grp.pgroups.order-p-squared-classification]],
+    [[grp.homs.aut-of-cyclic]], [[grp.cosets.fermat-euler]], [[grp.pgroups.elementary-abelian]], [[grp.pgroups.c-p-squared-by-c-p-recognition]],
+    [[grp.pgroups.heisenberg-recognition]]. It does not use the lesson on class two ([[grp.pgroups.non-abelian-order-p-cubed-shape]],
+    [[grp.pgroups.p-th-power-map-class-two]]).'
+- atom: grp.pgroups.non-abelian-order-p-cubed-shape
+  citation: '[[grp.pgroups.maximal-subgroups]], [[grp.pgroups.order-p-squared]], [[grp.pgroups.order-p-squared-classification]],
+    [[grp.homs.aut-of-cyclic]], [[grp.cosets.fermat-euler]], [[grp.pgroups.elementary-abelian]], [[grp.pgroups.c-p-squared-by-c-p-recognition]],
+    [[grp.pgroups.heisenberg-recognition]]. It does not use the lesson on class two ([[grp.pgroups.non-abelian-order-p-cubed-shape]],
+    [[grp.pgroups.p-th-power-map-class-two]]).'
+- atom: grp.pgroups.order-p-squared
+  citation: '[[grp.pgroups.maximal-subgroups]], [[grp.pgroups.order-p-squared]], [[grp.pgroups.order-p-squared-classification]],
+    [[grp.homs.aut-of-cyclic]], [[grp.cosets.fermat-euler]], [[grp.pgroups.elementary-abelian]], [[grp.pgroups.c-p-squared-by-c-p-recognition]],
+    [[grp.pgroups.heisenberg-recognition]]. It does not use the lesson on class two ([[grp.pgroups.non-abelian-order-p-cubed-shape]],
+    [[grp.pgroups.p-th-power-map-class-two]]).'
+- atom: grp.pgroups.order-p-squared-classification
+  citation: '[[grp.pgroups.maximal-subgroups]], [[grp.pgroups.order-p-squared]], [[grp.pgroups.order-p-squared-classification]],
+    [[grp.homs.aut-of-cyclic]], [[grp.cosets.fermat-euler]], [[grp.pgroups.elementary-abelian]], [[grp.pgroups.c-p-squared-by-c-p-recognition]],
+    [[grp.pgroups.heisenberg-recognition]]. It does not use the lesson on class two ([[grp.pgroups.non-abelian-order-p-cubed-shape]],
+    [[grp.pgroups.p-th-power-map-class-two]]).'
+- atom: grp.pgroups.p-th-power-map-class-two
+  citation: '[[grp.pgroups.maximal-subgroups]], [[grp.pgroups.order-p-squared]], [[grp.pgroups.order-p-squared-classification]],
+    [[grp.homs.aut-of-cyclic]], [[grp.cosets.fermat-euler]], [[grp.pgroups.elementary-abelian]], [[grp.pgroups.c-p-squared-by-c-p-recognition]],
+    [[grp.pgroups.heisenberg-recognition]]. It does not use the lesson on class two ([[grp.pgroups.non-abelian-order-p-cubed-shape]],
+    [[grp.pgroups.p-th-power-map-class-two]]).'
+legacy_target: grp.pgroups.non-abelian-order-p-cubed-odd
+references:
+- grp.cosets.fermat-euler
+- grp.homs.aut-of-cyclic
+- grp.pgroups.c-p-squared-by-c-p-recognition
+- grp.pgroups.elementary-abelian
+- grp.pgroups.heisenberg-recognition
+- grp.pgroups.maximal-subgroups
+- grp.pgroups.non-abelian-order-p-cubed-shape
+- grp.pgroups.order-p-squared
+- grp.pgroups.order-p-squared-classification
+- grp.pgroups.p-th-power-map-class-two
+annotations:
+  uses_note:
+  - '[[grp.pgroups.maximal-subgroups]], [[grp.pgroups.order-p-squared]], [[grp.pgroups.order-p-squared-classification]],
+    [[grp.homs.aut-of-cyclic]], [[grp.cosets.fermat-euler]], [[grp.pgroups.elementary-abelian]], [[grp.pgroups.c-p-squared-by-c-p-recognition]],
+    [[grp.pgroups.heisenberg-recognition]]. It does not use the lesson on class two ([[grp.pgroups.non-abelian-order-p-cubed-shape]],
+    [[grp.pgroups.p-th-power-map-class-two]]).'
+  packaging:
+  - A case split on whether a maximal subgroup is cyclic; direct in each case.
+relations:
+- relation: same-idea-as
+  target: grp.pgroups.cyclic-maximal-subgroup.proof-action-on-the-cyclic-subgroup
+  reason: Both take a cyclic subgroup of index p, write the action of an outside element on it as x ->
+    x^r, cut r down by r^p = 1, and then adjust the outside element to make its p-th power small.

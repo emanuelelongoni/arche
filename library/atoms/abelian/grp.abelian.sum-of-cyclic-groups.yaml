@@ -1,0 +1,21 @@
+id: grp.abelian.sum-of-cyclic-groups
+kind: definition
+cluster: abelian
+status: draft
+body: |-
+  **Definition (direct sum of cyclic groups).** An abelian group $A$ is a *direct sum of cyclic groups* if it satisfies one, and then all, of the following.
+
+  - (i) $A$ is the internal direct sum of a family of cyclic subgroups.
+  - (ii) $A$ is isomorphic to the external direct sum $\bigoplus_{i \in I} A_i$ of a family of cyclic groups $A_i$.
+  - (iii) There is a subset $X$ of $A$, not containing $0$, that generates $A$ and has this property: whenever $x_1, \dots, x_k$ are distinct elements of $X$ and $n_1, \dots, n_k$ are integers with $n_1 x_1 + \cdots + n_k x_k = 0$, every term $n_j x_j$ is $0$.
+
+  A set $X$ as in (iii) will be called a *cyclic basis* of $A$ (a name used in this lesson only). Then $A = \bigoplus_{x \in X} \langle x \rangle$. If every element of $X$ has infinite order, the condition in (iii) says $n_j = 0$ for all $j$, so $X$ is a basis in the sense of [[grp.abelian.free-abelian-group]] and $A$ is free abelian.
+
+  The family may be empty ($A = 0$), finite or infinite, and the summands may be finite or infinite cyclic groups, in any mixture. Every finitely generated abelian group is a direct sum of cyclic groups ([[grp.abelian.finitely-generated-structure]]); so is every free abelian group. The subject of this lesson is that many abelian groups are not.
+source:
+  path: lessons/groups/abelian/12-not-sums-of-cyclics.md
+  first: 134
+  last: 144
+references:
+- grp.abelian.finitely-generated-structure
+- grp.abelian.free-abelian-group

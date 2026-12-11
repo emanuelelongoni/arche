@@ -1,0 +1,29 @@
+id: x.grp.foundations.subgroups-of-cyclic.01.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answer.** (a) $\langle g \rangle$ (order $18$), $\langle g^2 \rangle$ ($9$), $\langle g^3 \rangle$ ($6$), $\langle g^6 \rangle$ ($3$), $\langle g^9 \rangle$ ($2$), $\langle g^{18} \rangle = \lbrace e \rbrace$ ($1$). (b) $g^{12}$: $c = 6$, order $3$; $g^8$: $c = 2$, order $9$; $g^{15}$: $c = 3$, order $6$; $g^{-3}$: $c = 3$, order $6$. (c) Yes; no; yes.
+
+  (a) The positive divisors of $18$ are $1, 2, 3, 6, 9, 18$. By [[grp.foundations.subgroups-of-cyclic]] there is one subgroup of each of these orders, and the subgroup of order $d$ is $\langle g^{18/d} \rangle$; so $\langle g^c \rangle$ has order $18/c$.
+
+  (b) $\langle g^k \rangle = \langle g^{\gcd(18, k)} \rangle$. The gcds are $\gcd(18, 12) = 6$, $\gcd(18, 8) = 2$, $\gcd(18, 15) = 3$ and $\gcd(18, -3) = 3$, and the orders are $18/c$.
+
+  (c) By (b) and the same computation, $\langle g^{10} \rangle = \langle g^2 \rangle$ and $\langle g^4 \rangle = \langle g^2 \rangle$: equal, so yes. $\langle g^{15} \rangle$ has order $6$ and $\langle g^8 \rangle$ order $9$; $6 \nmid 9$, so no. $\langle g^{12} \rangle$ has order $3$ and $\langle g^{15} \rangle$ order $6$; $3 \mid 6$, so yes.
+source:
+  path: lessons/groups/foundations/11-subgroups-of-cyclic.md
+  first: 501
+  last: 524
+solves: x.grp.foundations.subgroups-of-cyclic.01
+techniques: []
+references:
+- grp.foundations.eg-subgroups-of-c24
+- grp.foundations.powers-of-a-power
+- grp.foundations.subgroup-lattice-of-cyclic
+- grp.foundations.subgroups-of-cyclic
+annotations:
+  technique_note:
+  - None from the registry. Each answer replaces an exponent by its gcd with $18$ and compares orders
+    by divisibility, reading off [[grp.foundations.subgroup-lattice-of-cyclic]].
+  related_uses:
+  - '[[grp.foundations.eg-subgroups-of-c24]]; the same reduction of exponents in [[grp.foundations.powers-of-a-power]].'

@@ -1,0 +1,36 @@
+id: x.grp.zoo.matrix-groups-over-small-fields.12.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  $168 = 2^3 \cdot 3 \cdot 7$. Let $n_7$ be the number of subgroups of order $7$. By [[grp.sylow.counting]], $n_7$ divides $24$ and $n_7 \equiv 1 \pmod 7$; the divisors of $24$ are $1, 2, 3, 4, 6, 8, 12, 24$, and of these only $1$ and $8$ are $1$ modulo $7$. If $n_7 = 1$ the subgroup of order $7$ is normal ([[grp.sylow.normal-iff-unique]]), and it is neither trivial nor all of $G$, contradicting simplicity. So $n_7 = 8$. Two distinct subgroups of order $7$ meet in a subgroup whose order divides $7$ and is less than $7$, so only in $e$; each holds six elements of order $7$, and every element of order $7$ generates one of them. So there are $8 \cdot 6 = 48$ elements of order $7$.
+
+  Let $n_3$ be the number of subgroups of order $3$, the Sylow $3$-subgroups. It divides $56$ and is $1$ modulo $3$: of the divisors $1, 2, 4, 7, 8, 14, 28, 56$ this leaves $1, 4, 7, 28$. $n_3 = 1$ is excluded as before. If $n_3 = 4$, $G$ acts by conjugation on its four Sylow $3$-subgroups, transitively ([[grp.sylow.conjugacy]]), so the homomorphism $G \to S_4$ is not trivial; its kernel is normal and not $G$, so it is trivial, and $G$ embeds in $S_4$, which has only $24$ elements ([[grp.actions.n-factorial]]). So $n_3 \in \lbrace 7, 28 \rbrace$. $\blacksquare$
+
+  For $PSL_2(\mathbb{F}_7)$ there are $56$ elements of order $3$ ([[grp.zoo.psl2-f7-classes-and-simplicity]]), two in each subgroup of order $3$, so $n_3 = 28$. The $48$ elements of order $7$ agree with the count above.
+source:
+  path: lessons/groups/zoo/13-matrix-groups-over-small-fields.md
+  first: 892
+  last: 909
+solves: x.grp.zoo.matrix-groups-over-small-fields.12
+techniques:
+- atom: tech.compare-the-order-with-n-factorial
+  citation: '[[tech.narrow-the-sylow-count]], [[tech.compare-the-order-with-n-factorial]].'
+- atom: tech.narrow-the-sylow-count
+  citation: '[[tech.narrow-the-sylow-count]], [[tech.compare-the-order-with-n-factorial]].'
+references:
+- grp.actions.n-factorial
+- grp.classification.simple-up-to-200
+- grp.sylow.conjugacy
+- grp.sylow.counting
+- grp.sylow.normal-iff-unique
+- grp.sylow.simple-of-order-60
+- grp.zoo.psl2-f7-classes-and-simplicity
+- tech.compare-the-order-with-n-factorial
+- tech.narrow-the-sylow-count
+annotations:
+  technique_note:
+  - '[[tech.narrow-the-sylow-count]], [[tech.compare-the-order-with-n-factorial]].'
+  related_uses:
+  - The same two moves prove that a simple group of order $60$ has six Sylow $5$-subgroups ([[grp.sylow.simple-of-order-60]])
+    and run through [[grp.classification.simple-up-to-200]], where $168$ is one of the orders that survive.

@@ -1,0 +1,25 @@
+id: x.grp.free.cyclic-reduction.08.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  **Answer.** The first junction, $z\, \omega^{-1}$, is an inverse pair only if $\omega^{-1} = z^{-1}$, that is $z = \omega$; the second, $\alpha^{-1} z^{-1}$, is an inverse pair only if $z^{-1} = \alpha$, that is $z = \alpha^{-1}$. Both are excluded, so neither junction is an inverse pair.
+
+  The line before the gap uses that the junctions of $u\, c\, u^{-1}$ are $z\, \alpha$ and $\omega\, z^{-1}$. The line after it uses statement 1 of [[grp.free.cyclically-reduced-word]] for $c^{-1}$ and statement 2 for uniqueness.
+source:
+  path: lessons/groups/free/05-cyclic-reduction.md
+  first: 700
+  last: 719
+solves: x.grp.free.cyclic-reduction.08
+techniques: []
+references:
+- grp.free.axis-of-a-cyclically-reduced-word.proof-nearest-point-of-the-axis
+- grp.free.cyclically-reduced-word
+- grp.free.free-groups-torsion-free
+annotations:
+  technique_note:
+  - None from the registry. The step checks the two junctions against the two facts already known about
+    $z$.
+  related_uses:
+  - Proof A of [[grp.free.free-groups-torsion-free]] reaches the same conclusion through the formal inverse
+    of a word; the same junction check is made in [[grp.free.axis-of-a-cyclically-reduced-word.proof-nearest-point-of-the-axis]].

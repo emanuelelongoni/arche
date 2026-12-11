@@ -1,0 +1,53 @@
+id: tech.pass-through-a-characteristic-subgroup
+kind: technique
+cluster: techniques
+status: draft
+body: 'Find inside a normal subgroup N a subgroup defined without choices (its centre, its derived subgroup,
+  its only Sylow p-subgroup): it is characteristic in N and therefore normal in the whole group, although
+  normality alone would not pass down.'
+source:
+  path: lessons/techniques/registry.yaml
+details:
+  id: tech.pass-through-a-characteristic-subgroup
+  name: Pass normality through a characteristic subgroup
+  move: 'Find inside a normal subgroup N a subgroup defined without choices (its centre, its derived subgroup,
+    its only Sylow p-subgroup): it is characteristic in N and therefore normal in the whole group, although
+    normality alone would not pass down.'
+  cue: A normal subgroup is in hand and a smaller normal subgroup is wanted.
+  instances:
+  - grp.homs.characteristic-subgroup
+  - grp.solvable.derived-series
+  - grp.solvable.minimal-normal-elementary-abelian
+  - grp.nilpotent.fitting-subgroup
+  - grp.sylow.order-pqr
+  - grp.series.minimal-normal-subgroup
+  near:
+  - tech.show-normal-by-uniqueness
+  - tech.combine-all-conjugates
+  - tech.take-a-minimal-normal-subgroup
+references: []
+relations:
+- relation: catalogue-instance
+  target: grp.homs.characteristic-subgroup
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.series.minimal-normal-subgroup
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.solvable.derived-series
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.solvable.minimal-normal-elementary-abelian
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.sylow.order-pqr
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: confusable-with
+  target: tech.combine-all-conjugates
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.show-normal-by-uniqueness
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.take-a-minimal-normal-subgroup
+  reason: The technique catalogue identifies these moves as easily confused.

@@ -1,0 +1,35 @@
+id: grp.free.free-action-implies-free.proof-fundamental-group-of-the-quotient-graph
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof B, in outline only: the fundamental group of the quotient graph.**
+
+  > **Stated, not proved.** This unit is an outline that quotes three facts from topology. None of them is proved in this library, and nothing else in the lesson depends on this unit.
+
+  *Idea.* Regard $\Gamma$ as a topological space, each edge a copy of an interval. A free action lets one form the quotient graph $\Gamma / G$, and the group can be read off from the loops in the quotient.
+
+  The quotient $\Gamma/G$ has the orbits of vertices as vertices and the orbits of edges as edges; it may have loops and several edges between two vertices. The three quoted facts are:
+
+  1. a tree is simply connected: every loop in it can be shrunk to a point;
+  2. if a group $G$ acts freely on a simply connected space in such a way that every point has a neighbourhood whose translates are disjoint (true for a free action on a tree in the sense of this lesson, where condition 2 is what makes it true at the midpoints of edges), then $G$ is isomorphic to the fundamental group of the quotient space;
+  3. the fundamental group of a connected graph is free, with one basis element for each edge outside a spanning tree of the graph.
+
+  Granting these, $G \cong \pi_1(\Gamma/G)$ is free. The link with Proof A: the image of $D$ in $\Gamma/G$ is a spanning tree of the quotient, and the edges of the quotient outside it are the orbits of the edges that join $D$ to a neighbouring translate, one orbit for each pair $\lbrace g, g^{-1} \rbrace \subseteq S$. This last sentence is also not proved here.
+source:
+  path: lessons/groups/free/13-nielsen-schreier.md
+  first: 318
+  last: 338
+cited_uses:
+- atom: grp.free.eg-fundamental-groups-stated-without-proof
+  citation: Covering spaces and the fundamental group, from outside the library; see [[grp.free.eg-fundamental-groups-stated-without-proof]]
+    for the statement about graphs.
+legacy_target: grp.free.free-action-implies-free
+references:
+- grp.free.eg-fundamental-groups-stated-without-proof
+annotations:
+  uses_note:
+  - Covering spaces and the fundamental group, from outside the library; see [[grp.free.eg-fundamental-groups-stated-without-proof]]
+    for the statement about graphs.
+  packaging:
+  - An outline.

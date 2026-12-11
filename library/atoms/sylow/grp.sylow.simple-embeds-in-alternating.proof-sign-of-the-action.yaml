@@ -1,0 +1,74 @@
+id: grp.sylow.simple-embeds-in-alternating.proof-sign-of-the-action
+kind: proof
+cluster: sylow
+status: draft
+body: |-
+  **Proof A that a simple group acts by even permutations: the kernel of the sign.**
+
+  *Idea.* The kernel of the action is normal and not all of $G$, so it is trivial. Composing with the sign gives a homomorphism onto a group of order at most $2$; its kernel is normal of index $1$ or $2$, and index $2$ would be a normal subgroup other than $\lbrace e \rbrace$ and $G$.
+
+  *Part 1.* Let $\varphi : G \to S_n$ be the action of $G$ on the $n$ left cosets of $H$ by left multiplication, the cosets being numbered $1, \dots, n$ ([[grp.actions.coset-action]]); this is the map of [[grp.actions.n-factorial]]. Its kernel $K$ is the core of $H$, a normal subgroup of $G$ ([[grp.homs.kernel-normal]]) contained in $H$. Since $n > 1$, $H \ne G$, so $K \ne G$; since $G$ is simple, $K = \lbrace e \rbrace$, and $\varphi$ is injective. By [[grp.homs.first-isomorphism]], $G$ is isomorphic to its image $\varphi(G) \le S_n$.
+
+  The sign $\mathrm{sgn} : S_n \to \lbrace 1, -1 \rbrace$ is a homomorphism ([[grp.permutations.sign]]), so $\varepsilon = \mathrm{sgn} \circ \varphi$ is a homomorphism from $G$ to a group of order $2$. Its kernel $L$ is normal in $G$, and $[G : L] = |\varepsilon(G)|$ is $1$ or $2$. Suppose $[G : L] = 2$. Then $L \ne G$. Also $L \ne \lbrace e \rbrace$: otherwise $|G| = 2$, and a group of order $2$ is abelian, while $G$ is not. So $L$ would be a normal subgroup other than $\lbrace e \rbrace$ and $G$, against simplicity. Hence $L = G$: every $\varphi(g)$ is even, $\varphi(G) \le A_n$, and by [[grp.cosets.lagrange]] $|G|$ divides $|A_n| = n!/2$ ([[grp.permutations.alternating-group]]).
+
+  *Part 2.* Let $\psi : G \to S_n$ be the action of $G$ by conjugation on the $n$ Sylow $p$-subgroups, numbered $1, \dots, n$ ([[grp.sylow.sylow-count-factorial]]). Its kernel is normal. It is not $G$: by [[grp.sylow.conjugacy]] the action is transitive, and since $n > 1$ some element moves some Sylow subgroup. The rest of the argument of Part 1 applies to $\psi$ word for word. $\blacksquare$
+source:
+  path: lessons/groups/sylow/09-no-simple-below-60.md
+  first: 197
+  last: 210
+cited_uses:
+- atom: grp.actions.coset-action
+  citation: '[[grp.actions.n-factorial]], [[grp.actions.coset-action]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]],
+    [[grp.permutations.sign]], [[grp.permutations.alternating-group]], [[grp.cosets.lagrange]], [[grp.sylow.sylow-count-factorial]],
+    [[grp.sylow.conjugacy]].'
+- atom: grp.actions.n-factorial
+  citation: '[[grp.actions.n-factorial]], [[grp.actions.coset-action]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]],
+    [[grp.permutations.sign]], [[grp.permutations.alternating-group]], [[grp.cosets.lagrange]], [[grp.sylow.sylow-count-factorial]],
+    [[grp.sylow.conjugacy]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.actions.n-factorial]], [[grp.actions.coset-action]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]],
+    [[grp.permutations.sign]], [[grp.permutations.alternating-group]], [[grp.cosets.lagrange]], [[grp.sylow.sylow-count-factorial]],
+    [[grp.sylow.conjugacy]].'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.actions.n-factorial]], [[grp.actions.coset-action]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]],
+    [[grp.permutations.sign]], [[grp.permutations.alternating-group]], [[grp.cosets.lagrange]], [[grp.sylow.sylow-count-factorial]],
+    [[grp.sylow.conjugacy]].'
+- atom: grp.homs.kernel-normal
+  citation: '[[grp.actions.n-factorial]], [[grp.actions.coset-action]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]],
+    [[grp.permutations.sign]], [[grp.permutations.alternating-group]], [[grp.cosets.lagrange]], [[grp.sylow.sylow-count-factorial]],
+    [[grp.sylow.conjugacy]].'
+- atom: grp.permutations.alternating-group
+  citation: '[[grp.actions.n-factorial]], [[grp.actions.coset-action]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]],
+    [[grp.permutations.sign]], [[grp.permutations.alternating-group]], [[grp.cosets.lagrange]], [[grp.sylow.sylow-count-factorial]],
+    [[grp.sylow.conjugacy]].'
+- atom: grp.permutations.sign
+  citation: '[[grp.actions.n-factorial]], [[grp.actions.coset-action]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]],
+    [[grp.permutations.sign]], [[grp.permutations.alternating-group]], [[grp.cosets.lagrange]], [[grp.sylow.sylow-count-factorial]],
+    [[grp.sylow.conjugacy]].'
+- atom: grp.sylow.conjugacy
+  citation: '[[grp.actions.n-factorial]], [[grp.actions.coset-action]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]],
+    [[grp.permutations.sign]], [[grp.permutations.alternating-group]], [[grp.cosets.lagrange]], [[grp.sylow.sylow-count-factorial]],
+    [[grp.sylow.conjugacy]].'
+- atom: grp.sylow.sylow-count-factorial
+  citation: '[[grp.actions.n-factorial]], [[grp.actions.coset-action]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]],
+    [[grp.permutations.sign]], [[grp.permutations.alternating-group]], [[grp.cosets.lagrange]], [[grp.sylow.sylow-count-factorial]],
+    [[grp.sylow.conjugacy]].'
+legacy_target: grp.sylow.simple-embeds-in-alternating
+references:
+- grp.actions.coset-action
+- grp.actions.n-factorial
+- grp.cosets.lagrange
+- grp.homs.first-isomorphism
+- grp.homs.kernel-normal
+- grp.permutations.alternating-group
+- grp.permutations.sign
+- grp.sylow.conjugacy
+- grp.sylow.sylow-count-factorial
+annotations:
+  uses_note:
+  - '[[grp.actions.n-factorial]], [[grp.actions.coset-action]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]],
+    [[grp.permutations.sign]], [[grp.permutations.alternating-group]], [[grp.cosets.lagrange]], [[grp.sylow.sylow-count-factorial]],
+    [[grp.sylow.conjugacy]].'
+  packaging:
+  - 'Direct, twice: each time a kernel is shown to be $\lbrace e \rbrace$ or $G$ by simplicity, and the
+    wrong one is excluded.'

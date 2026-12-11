@@ -1,0 +1,38 @@
+id: grp.actions.orbit-counting.proof-trace-of-the-averaging-operator.comparison
+kind: comparison
+cluster: actions
+status: draft
+body: '**Comparing the three proofs.** Proofs A and B rest on the same double count of the fixing pairs
+  and on [[grp.actions.orbit-stabiliser-finite-count]]. They differ only in when the orbits enter: A counts
+  first and sorts the points by orbit afterwards, B splits $X$ into orbits first and counts inside each.
+  By the standard of this library they are one idea in two packagings. B makes plain that the formula
+  is additive over orbits, so that everything rests on the transitive case, where it says that the average
+  number of fixed points is $1$; A gives the intermediate formulas of the lemma, which are useful on their
+  own (Exercise 4, and [[grp.actions.weighted-orbit-counting]]). Proof C is a different idea. It never
+  mentions a stabiliser: it uses that averaging over a finite group produces an invariant projection,
+  and that the trace of a projection is its rank. It needs division by $|G|$ in the field, so the projection
+  $P$ exists over any field whose characteristic does not divide $|G|$. Over a field of characteristic
+  $p$, a prime not dividing $|G|$, every step of Proof C still holds, but the trace is now an element
+  of the field, so the two computations of the trace give only the congruence $|G| N \equiv \sum_g |\mathrm{Fix}(g)|
+  \pmod p$. For one given action this can be enough. The congruence fixes $N$ modulo $p$, and $N$ is one
+  of $0, 1, \dots, |X|$, so when $p > |X|$ it determines $N$. When $p > |G| \cdot |X|$ it gives the theorem
+  itself for that action: both $|G| N$ and $\sum_g |\mathrm{Fix}(g)|$ are whole numbers from $0$ to $|G|
+  \cdot |X|$, so their difference is a multiple of $p$ smaller than $p$ in size, and is $0$. For example,
+  let $C_2$ swap two points and take $p = 5$: the congruence is $2N \equiv 2 + 0 \pmod 5$, so $N \equiv
+  1 \pmod 5$ and $N = 1$, as the theorem says. But no single $p$ serves every action: for the trivial
+  group acting on $p$ points both sides are $0$ modulo $p$, while $N = p$, and the trace cannot tell $N
+  = p$ from $N = 0$. Over $\mathbb{Q}$, or any field of characteristic $0$, the trace is the whole number
+  $N$ for every action. Proof C is the form that generalises: over a field of characteristic $0$, replacing
+  permutation matrices by any linear action of $G$ gives the dimension of the fixed subspace as the average
+  trace, which is where character theory starts.'
+source:
+  path: lessons/groups/actions/10-orbit-counting.md
+  first: 219
+  last: 246
+source_proof_group:
+- grp.actions.orbit-counting.proof-count-pairs-two-ways
+- grp.actions.orbit-counting.proof-reduce-to-one-orbit
+- grp.actions.orbit-counting.proof-trace-of-the-averaging-operator
+references:
+- grp.actions.orbit-stabiliser-finite-count
+- grp.actions.weighted-orbit-counting

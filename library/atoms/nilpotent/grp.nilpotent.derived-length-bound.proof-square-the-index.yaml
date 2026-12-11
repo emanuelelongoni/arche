@@ -1,0 +1,46 @@
+id: grp.nilpotent.derived-length-bound.proof-square-the-index
+kind: proof
+cluster: nilpotent
+status: draft
+body: |-
+  **Proof of the bound on the derived length.**
+
+  *Idea.* Each step of the derived series takes the commutator of a subgroup with itself, which doubles the index of the term of the lower central series that contains it.
+
+  *The inclusion.* Induct on $k$. For $k = 0$, $G^{(0)} = G = \gamma_1$. If $G^{(k)} \le \gamma_{2^k}$ then, by part 6 of [[grp.nilpotent.commutator-subgroup-basics]] and by [[grp.nilpotent.commutators-of-series-terms]] with $i = j = 2^k$,
+
+  $$G^{(k+1)} = [G^{(k)}, G^{(k)}] \le [\gamma_{2^k}, \gamma_{2^k}] \le \gamma_{2^k + 2^k} = \gamma_{2^{k+1}} .$$
+
+  *The bound.* Let $G$ be nilpotent of class $c \ge 1$, so $\gamma_{c+1} = 1$ ([[grp.nilpotent.nilpotent-group]]). Put $k = \lfloor \log_2 c \rfloor + 1$. Then $k > \log_2 c$, so $2^k > c$, and since both are integers $2^k \ge c + 1$. The lower central series is decreasing, so $G^{(k)} \le \gamma_{2^k} \le \gamma_{c+1} = 1$. So $G$ is solvable of derived length at most $k$. For $c \le 3$ this gives $k \le 2$, that is $G'' = 1$; and for any group $G'' = G^{(2)} \le \gamma_4$. $\blacksquare$
+source:
+  path: lessons/groups/nilpotent/04-commutator-calculus.md
+  first: 431
+  last: 444
+cited_uses:
+- atom: grp.nilpotent.commutator-subgroup-basics
+  citation: '[[grp.nilpotent.commutators-of-series-terms]], [[grp.nilpotent.commutator-subgroup-basics]],
+    [[grp.nilpotent.nilpotent-group]], [[grp.solvable.derived-series]].'
+- atom: grp.nilpotent.commutators-of-series-terms
+  citation: '[[grp.nilpotent.commutators-of-series-terms]], [[grp.nilpotent.commutator-subgroup-basics]],
+    [[grp.nilpotent.nilpotent-group]], [[grp.solvable.derived-series]].'
+- atom: grp.nilpotent.nilpotent-group
+  citation: '[[grp.nilpotent.commutators-of-series-terms]], [[grp.nilpotent.commutator-subgroup-basics]],
+    [[grp.nilpotent.nilpotent-group]], [[grp.solvable.derived-series]].'
+- atom: grp.solvable.derived-series
+  citation: '[[grp.nilpotent.commutators-of-series-terms]], [[grp.nilpotent.commutator-subgroup-basics]],
+    [[grp.nilpotent.nilpotent-group]], [[grp.solvable.derived-series]].'
+legacy_target: grp.nilpotent.derived-length-bound
+references:
+- grp.nilpotent.commutator-subgroup-basics
+- grp.nilpotent.commutators-of-series-terms
+- grp.nilpotent.nilpotent-group
+- grp.nilpotent.nilpotent-implies-solvable
+- grp.solvable.derived-series
+annotations:
+  uses_note:
+  - '[[grp.nilpotent.commutators-of-series-terms]], [[grp.nilpotent.commutator-subgroup-basics]], [[grp.nilpotent.nilpotent-group]],
+    [[grp.solvable.derived-series]].'
+  packaging:
+  - 'Induction on $k$, then arithmetic. No second proof is given: the weaker inclusion $G^{(k)} \le \gamma_{k+1}$
+    of [[grp.nilpotent.nilpotent-implies-solvable]] needs nothing from this lesson, and the present one
+    is exactly as strong as the theorem it quotes.'

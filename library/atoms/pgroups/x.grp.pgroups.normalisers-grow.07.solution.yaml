@@ -1,0 +1,30 @@
+id: x.grp.pgroups.normalisers-grow.07.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  (a) Let $x$ have order $p$ and $g \in G$. Since $\langle x \rangle$ is normal, $g x g^{-1} \in \langle x \rangle$, and conjugation by $g$ restricts to an automorphism $\alpha$ of $\langle x \rangle$: it is a homomorphism, and conjugation by $g^{-1}$ undoes it. If $|g| = p^a$, then $\alpha^{p^a}$ is conjugation by $g^{p^a} = e$, the identity map, so the order of $\alpha$ in $\mathrm{Aut}(\langle x \rangle)$ divides $p^a$. That automorphism group has order $p - 1$ ([[grp.homs.aut-of-cyclic]]), so by Lagrange's theorem the order of $\alpha$ also divides $p - 1$. The only common divisor of $p^a$ and $p - 1$ is $1$. So $\alpha$ is the identity, $g x g^{-1} = x$, and since $g$ was arbitrary, $x \in Z(G)$. $\blacksquare$
+
+  The same conclusion follows from [[grp.pgroups.normal-of-order-p-central]], applied to $\langle x \rangle$; the argument above is one of the proofs of that theorem.
+
+  (b) $C_8$, $C_4 \times C_2$, $C_2^3$ and $Q_8$. In an abelian group every subgroup is normal, and in $Q_8$ every subgroup is normal (Exercise 1). $D_4$ does not: $\langle s \rangle$ is not normal, and indeed $s$, of order $2$, is not central. The converse of (a) is also true, since a central subgroup is normal; so the hypothesis says exactly that every element of order $p$ is central.
+source:
+  path: lessons/groups/pgroups/05-normalisers-grow.md
+  first: 619
+  last: 639
+solves: x.grp.pgroups.normalisers-grow.07
+techniques:
+- atom: tech.act-on-normal-subgroup-by-automorphisms
+  citation: '[[tech.act-on-normal-subgroup-by-automorphisms]].'
+references:
+- grp.homs.aut-of-cyclic
+- grp.pgroups.normal-of-order-p-central
+- grp.pgroups.normal-of-order-p-central.proof-automorphisms-of-c-p
+- grp.sylow.order-pq
+- tech.act-on-normal-subgroup-by-automorphisms
+annotations:
+  technique_note:
+  - '[[tech.act-on-normal-subgroup-by-automorphisms]].'
+  related_uses:
+  - '[[grp.pgroups.normal-of-order-p-central.proof-automorphisms-of-c-p]] is this argument; [[grp.sylow.order-pq]]
+    uses the same comparison of $|g|$ with $|\mathrm{Aut}(C_q)| = q - 1$.'

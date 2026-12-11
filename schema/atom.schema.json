@@ -1,0 +1,353 @@
+{
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "cluster": {
+      "type": "string",
+      "minLength": 1
+    },
+    "body": {
+      "type": "string",
+      "minLength": 1
+    },
+    "proves": {
+      "type": "string",
+      "minLength": 1
+    },
+    "solves": {
+      "type": "string",
+      "minLength": 1
+    },
+    "about": {
+      "type": "string",
+      "minLength": 1
+    },
+    "object": {
+      "type": "string",
+      "minLength": 1
+    },
+    "refutes": {
+      "type": "string",
+      "minLength": 1
+    },
+    "legacy_target": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scope_review": {
+      "type": "string",
+      "minLength": 1
+    },
+    "kind": {
+      "enum": [
+        "definition",
+        "statement",
+        "proof",
+        "example",
+        "refuted-claim",
+        "problem",
+        "solution",
+        "comparison",
+        "technique",
+        "object",
+        "witness",
+        "representation",
+        "construction",
+        "explanation"
+      ]
+    },
+    "status": {
+      "const": "draft"
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "first": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "last": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false
+    },
+    "references": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "compares": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "source_proof_group": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "requires": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "atom": {
+            "type": "string",
+            "minLength": 1
+          },
+          "capability": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "atom",
+          "capability",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "cited_uses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "atom": {
+            "type": "string",
+            "minLength": 1
+          },
+          "citation": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "atom",
+          "citation"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "techniques": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "atom": {
+            "type": "string",
+            "minLength": 1
+          },
+          "citation": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "atom",
+          "citation"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "task": {
+      "type": "object"
+    },
+    "details": {
+      "type": "object"
+    },
+    "lean": {
+      "type": "object",
+      "properties": {
+        "declaration": {
+          "type": "string",
+          "minLength": 1
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "declaration",
+        "path",
+        "scope"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "output"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "output": {
+            "type": "string"
+          },
+          "technique": {
+            "type": "string"
+          },
+          "after": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "inputs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "relations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "relation": {
+            "enum": [
+              "catalogue-instance",
+              "confusable-with",
+              "contrasts-with",
+              "equivalent-to",
+              "example-of",
+              "generalises",
+              "illuminates",
+              "implies-in-context",
+              "non-example-of",
+              "same-idea-as",
+              "specialises",
+              "uses"
+            ]
+          },
+          "target": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "relation",
+          "target",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "id",
+    "cluster",
+    "kind",
+    "status",
+    "body",
+    "source",
+    "references"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "solution"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "solves"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "witness"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "refutes"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "proof"
+          }
+        }
+      },
+      "then": {
+        "oneOf": [
+          {
+            "required": [
+              "proves"
+            ]
+          },
+          {
+            "required": [
+              "legacy_target"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

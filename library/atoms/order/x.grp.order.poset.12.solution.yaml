@@ -1,0 +1,37 @@
+id: x.grp.order.poset.12.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  (a) Let $H$ be minimal and choose $h \in H$ with $h \ne e$. Then $\langle h \rangle$ is a non-trivial subgroup inside $H$, so $\langle h \rangle = H$ by minimality, and $H$ is cyclic. If $h$ had infinite order, $\langle h^2 \rangle$ would be non-trivial and would not contain $h$ (as $h = h^{2m}$ gives $h^{2m-1} = e$ with $2m - 1 \ne 0$), against minimality. So $h$ has finite order $n \ge 2$. If $n = ab$ with $1 < a < n$, then $h^a$ has order $n/a = b$ with $1 < b < n$ ([[grp.foundations.order-of-power]]), and $\langle h^a \rangle$ is a non-trivial subgroup of $H$ of order $b < n$, against minimality. So $n$ is prime.
+
+  (b) A subgroup of a group of prime order $p$ has order $1$ or $p$ by Lagrange's theorem ([[grp.cosets.lagrange]]), so it is trivial or everything. So nothing non-trivial lies strictly inside.
+
+  (c) The non-trivial subgroups of $\mathbb{Z}$ are the $n\mathbb{Z}$ with $n \ge 1$, and $2n\mathbb{Z}$ is a non-trivial subgroup strictly inside $n\mathbb{Z}$, since $n \notin 2n\mathbb{Z}$.
+
+  (d) The poset of non-trivial subgroups of a finite non-trivial group $G$ is finite and non-empty (it contains $G$), so it has a minimal element by consequence 1 of [[grp.order.finite-poset-has-maximal]], applied to the dual. By (a) it has prime order.
+
+  (e) $G$ is then the only non-trivial subgroup of $G$, so it is minimal, and (a) applies. $\blacksquare$
+source:
+  path: lessons/groups/order/04-poset.md
+  first: 785
+  last: 812
+solves: x.grp.order.poset.12
+techniques:
+- atom: tech.dualise-the-statement
+  citation: '[[tech.dualise-the-statement]].'
+references:
+- grp.actions.cauchy
+- grp.cosets.lagrange
+- grp.foundations.order-of-power
+- grp.order.false-unique-maximal-is-greatest
+- grp.order.finite-poset-has-maximal
+- grp.solvable.minimal-normal-elementary-abelian
+- tech.dualise-the-statement
+annotations:
+  technique_note:
+  - '[[tech.dualise-the-statement]].'
+  related_uses:
+  - 'Cauchy''s theorem ([[grp.actions.cauchy]]) strengthens (d): every prime dividing $|G|$ occurs. Minimal
+    normal subgroups of finite groups exist by the same argument and are studied in [[grp.solvable.minimal-normal-elementary-abelian]].
+    Part (e) is used in [[grp.order.false-unique-maximal-is-greatest]].'

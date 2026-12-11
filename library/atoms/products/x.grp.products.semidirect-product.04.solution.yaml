@@ -1,0 +1,26 @@
+id: x.grp.products.semidirect-product.04.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** Step 2 is wrong.
+
+  Powers are computed coordinate by coordinate in a direct product, not in a semidirect product. By the power formula [[grp.products.semidirect-inverse-and-powers]], $x^2 = (1 + \varphi_1(1),\ 0) = (1 - 1, 0) = (0, 0)$, so $x$ has order $2$. Steps 3 and 5 are correct reasoning, and step 4 follows from step 3; they inherit the error. In fact no element has order $6$: the group is $S_3$, whose elements have orders $1$, $2$ and $3$.
+source:
+  path: lessons/groups/products/07-semidirect-product.md
+  first: 649
+  last: 670
+solves: x.grp.products.semidirect-product.04
+techniques: []
+references:
+- grp.foundations.order-of-commuting-product
+- grp.products.false-semidirect-powers-coordinatewise
+- grp.products.semidirect-inverse-and-powers
+- tech.compute-order-as-lcm
+annotations:
+  technique_note:
+  - None from the registry. The wrong step is found by computing the power it claims to compute.
+  related_uses:
+  - The false statement [[grp.products.false-semidirect-powers-coordinatewise]]; for these coordinate
+    factors, commuting is sufficient for the least-common-multiple formula ([[tech.compute-order-as-lcm]],
+    [[grp.foundations.order-of-commuting-product]]).

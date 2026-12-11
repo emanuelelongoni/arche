@@ -1,0 +1,32 @@
+id: x.grp.products.infinite-products-and-direct-sums.07.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** (a) Any non-trivial $G$, with $K = \bigoplus_{n \in \mathbb{N}} G$. (b) The same $K$. (c) No.
+
+  (a) Define $\sigma : G \times K \to K$ by $\sigma(g, (k_1, k_2, k_3, \dots)) = (g, k_1, k_2, k_3, \dots)$, shifting every coordinate one place along and putting $g$ first. The output has support of size at most one more than that of $(k_n)$, so it lies in $K$. Multiplication is componentwise on both sides, so $\sigma$ is a homomorphism. It is a bijection, with inverse $(x_1, x_2, x_3, \dots) \mapsto (x_1, (x_2, x_3, \dots))$.
+
+  (b) Define $\tau : K \times K \to K$ by interleaving: $\tau((a_n), (b_n)) = (a_1, b_1, a_2, b_2, \dots)$. The support of the output is the union of two finite sets, put in the odd and even places, so it is finite. $\tau$ is a homomorphism, since each place of the output is a place of exactly one input, and a bijection, with inverse sending $(x_n)$ to the pair (odd places, even places).
+
+  The same two maps work for $\prod_{n \in \mathbb{N}} G$.
+
+  (c) If $K$ is finite and $G \times K \cong K$, then $|G| \cdot |K| = |K|$, so $|G| = 1$. Similarly $|K|^2 = |K|$ forces $|K| = 1$.
+source:
+  path: lessons/groups/products/06-infinite-products-and-direct-sums.md
+  first: 647
+  last: 668
+solves: x.grp.products.infinite-products-and-direct-sums.07
+techniques: []
+references:
+- grp.products.cancellation
+- grp.products.false-cancellation-for-infinite-groups
+- x.grp.products.homs-and-automorphisms-of-products.19
+annotations:
+  technique_note:
+  - None from the registry. The isomorphisms shift or interleave the coordinates, which works because
+    $\mathbb{N}$ is in bijection with itself plus one point and with two copies of itself.
+  related_uses:
+  - 'With $G = \mathbb{Z}$ this is the witness of [[grp.products.false-cancellation-for-infinite-groups]]:
+    $\mathbb{Z} \times K \cong K \cong 1 \times K$; with $G = C_2$ it is used in [[x.grp.products.homs-and-automorphisms-of-products.19]];
+    for finite groups cancellation holds ([[grp.products.cancellation]]).'

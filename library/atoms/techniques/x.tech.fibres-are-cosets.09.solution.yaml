@@ -1,0 +1,30 @@
+id: x.tech.fibres-are-cosets.09.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* The claim is an isomorphism with a quotient, and the groups are infinite, so nothing is to be counted. The quickest route is a surjective homomorphism out of $B$ whose kernel is $U$.
+
+  Define $\delta \colon B \to \mathbb{R}^\times \times \mathbb{R}^\times$ by sending the matrix with rows $(a, b)$ and $(0, d)$ to $(a, d)$; both entries are non-zero because the determinant $ad$ is. The product of the matrices with rows $(a, b), (0, d)$ and $(a', b'), (0, d')$ has rows $(aa', ab' + bd')$ and $(0, dd')$, so $\delta$ is a homomorphism. It is onto, since $(a, d)$ is the image of the diagonal matrix with entries $a$ and $d$. Its kernel is the set of matrices with $a = d = 1$, which is $U$. So $U$ is a normal subgroup, being a kernel, and by [[grp.homs.first-isomorphism]] $B/U$ is isomorphic to $\mathbb{R}^\times \times \mathbb{R}^\times$.
+
+  The move would add that each fibre of $\delta$, the set of matrices with given diagonal $(a, d)$ and any $b$, is a coset of $U$. That is true, but no question here asks about fibres.
+source:
+  path: lessons/techniques/fibres-are-cosets.md
+  first: 396
+  last: 413
+solves: x.tech.fibres-are-cosets.09
+techniques:
+- atom: tech.identify-a-quotient-by-a-surjection
+  citation: '[[tech.identify-a-quotient-by-a-surjection]]; [[tech.show-normal-as-a-kernel]].'
+- atom: tech.show-normal-as-a-kernel
+  citation: '[[tech.identify-a-quotient-by-a-surjection]]; [[tech.show-normal-as-a-kernel]].'
+references:
+- grp.homs.first-isomorphism
+- grp.linear.unitriangular-normal-in-triangular
+- tech.identify-a-quotient-by-a-surjection
+- tech.show-normal-as-a-kernel
+annotations:
+  technique_note:
+  - '[[tech.identify-a-quotient-by-a-surjection]]; [[tech.show-normal-as-a-kernel]].'
+  related_uses:
+  - '[[grp.linear.unitriangular-normal-in-triangular]]; [[grp.homs.first-isomorphism]].'

@@ -1,0 +1,50 @@
+id: grp.linear.pair-two-small-matrix-groups
+kind: comparison
+cluster: linear
+status: draft
+body: |-
+  **Two groups of matrices in which order matters.**
+
+  *Case 1: the invertible $2 \times 2$ matrices over $\mathbb{F}_2$.* Over the field with two elements there are $16$ matrices of size $2 \times 2$, and exactly six of them have non-zero determinant:
+
+  $$I = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix},\ u = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix},\ l = \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix},\ s = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix},\ r = \begin{pmatrix} 0 & 1 \\ 1 & 1 \end{pmatrix},\ r' = \begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix}.$$
+
+  Each has determinant $1$, because $1$ is the only non-zero element of $\mathbb{F}_2$. Multiply $u$ and $l$ in both orders, working modulo $2$:
+
+  $$ul = \begin{pmatrix} 1 + 1 & 1 \\ 1 & 1 \end{pmatrix} = \begin{pmatrix} 0 & 1 \\ 1 & 1 \end{pmatrix} = r, \qquad lu = \begin{pmatrix} 1 & 1 \\ 1 & 1 + 1 \end{pmatrix} = \begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix} = r'.$$
+
+  So $ul \ne lu$, although both products have determinant $1$.
+
+  *Case 2: the real matrices with rows $(a, b)$ and $(0, d)$, where $ad \ne 0$.* Take
+
+  $$A = \begin{pmatrix} 1 & 1 \\ 0 & 2 \end{pmatrix}, \qquad A' = \begin{pmatrix} 3 & 0 \\ 0 & 1 \end{pmatrix}.$$
+
+  Then
+
+  $$AA' = \begin{pmatrix} 3 & 1 \\ 0 & 2 \end{pmatrix}, \qquad A'A = \begin{pmatrix} 3 & 3 \\ 0 & 2 \end{pmatrix}, \qquad (A'A)^{-1} = \begin{pmatrix} \tfrac13 & -\tfrac12 \\ 0 & \tfrac12 \end{pmatrix}.$$
+
+  (Multiply out: $\begin{pmatrix} 3 & 3 \\ 0 & 2 \end{pmatrix} \begin{pmatrix} \tfrac13 & -\tfrac12 \\ 0 & \tfrac12 \end{pmatrix} = \begin{pmatrix} 1 & -\tfrac32 + \tfrac32 \\ 0 & 1 \end{pmatrix} = I$.)
+
+  The two products differ in the upper right entry only. Both have diagonal entries $3 = 1 \cdot 3$ and $2 = 2 \cdot 1$, the products of the diagonal entries of the factors, and both have determinant $6$.
+
+  **Prompt.** In each case two matrices fail to commute. Which quantities attached to a matrix take the same value on the two products? Why must they? Compute $ul\,(lu)^{-1}$ in Case 1 and $AA'\,(A'A)^{-1}$ in Case 2: what do these two matrices have in common with the identity?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  Many quantities agree on the two products, and for a reason that has nothing to do with the matrices: $YX = X^{-1}(XY)X$, so $YX$ is a conjugate of $XY$, and every quantity that conjugation does not change takes the same value on both. In Case 1, $r$ and $r'$ both have trace $1$ and order $3$; in Case 2 both products have trace $5$. Trace, order and characteristic polynomial are such quantities. But the trace does not turn products into products: over any field the $2 \times 2$ matrices $E_{12}(1)$ and $E_{21}(1)$ have trace $2$, the trace of $I$, while their product has trace $3$, so the matrices of trace $2$ do not form a subgroup. This lesson follows the quantities of a second kind, those that turn products into products in a commutative group, because the matrices on which such a quantity takes the value $1$ do form a subgroup.
+
+  The determinant is a quantity of both kinds, and so, in Case 2, are the two diagonal entries. Each of these quantities turns a product of matrices into a product of elements of a commutative group: $\det(XY) = \det X \det Y$ in $F^\ast$, and, for upper triangular matrices, the diagonal entries of $XY$ are the products of those of $X$ and $Y$, in $F^\ast \times F^\ast$. In a commutative group the order of the factors does not matter, so the quantity cannot tell $XY$ from $YX$.
+
+  Consequently the "error" $XY(YX)^{-1}$ looks like the identity to the quantity. In Case 1, $ul\,(lu)^{-1} = r r'^{-1} = r'$ (since $r^3 = I$ and $r' = r^2$), with determinant $1$. In Case 2,
+
+  $$AA'\,(A'A)^{-1} = \begin{pmatrix} 3 & 1 \\ 0 & 2 \end{pmatrix} \begin{pmatrix} \tfrac13 & -\tfrac12 \\ 0 & \tfrac12 \end{pmatrix} = \begin{pmatrix} 1 & -1 \\ 0 & 1 \end{pmatrix},$$
+
+  which has determinant $1$ and diagonal entries $1, 1$. The matrices on which such a quantity takes the value $1$ form a subgroup, and the lesson shows that it is normal: the matrices of determinant $1$ inside all invertible matrices, and the upper triangular matrices with $1$ on the diagonal inside the invertible upper triangular ones. In Case 1 the determinant sees nothing, since $\mathbb{F}_2^\ast$ has one element; there the first subgroup is the whole group.
+
+  </details>
+source:
+  path: lessons/groups/linear/01-gl-and-sl.md
+  first: 78
+  last: 119
+references: []

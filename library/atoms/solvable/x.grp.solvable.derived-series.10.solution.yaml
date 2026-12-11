@@ -1,0 +1,28 @@
+id: x.grp.solvable.derived-series.10.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  *Claim: $(G \times H)^{(i)} = G^{(i)} \times H^{(i)}$ for every $i \ge 0$.* First $i = 1$. Multiplication in $G \times H$ is by components, so
+
+  $$[(a, b), (c, d)] = ([a, c], [b, d]) .$$
+
+  Hence the commutators of $G \times H$ are exactly the pairs $(x, y)$ with $x$ a commutator of $G$ and $y$ a commutator of $H$. All of them lie in the subgroup $G' \times H'$, so $(G \times H)' \le G' \times H'$. Conversely, $e = [e, e]$ is a commutator of each factor, so $(x, e)$ and $(e, y)$ are commutators of $G \times H$ for every commutator $x$ of $G$ and $y$ of $H$. So $(G \times H)'$ contains $G' \times 1$ and $1 \times H'$, and their product $G' \times H'$. Now induct on $i$: if $(G \times H)^{(i)} = G^{(i)} \times H^{(i)}$, apply the case $i = 1$ to the groups $G^{(i)}$ and $H^{(i)}$.
+
+  *Conclusion.* $G^{(i)} \times H^{(i)}$ is trivial exactly when both $G^{(i)}$ and $H^{(i)}$ are. So $(G \times H)^{(n)} = 1$ for some $n$ exactly when $G^{(n)} = 1$ and $H^{(n)} = 1$ for some $n$, that is when $G$ and $H$ are both solvable; and the least such $n$ is the larger of the least $n$ for $G$ and the least $n$ for $H$, because the derived series of each stays at $1$ once it reaches it. $\blacksquare$
+source:
+  path: lessons/groups/solvable/03-derived-series.md
+  first: 599
+  last: 618
+solves: x.grp.solvable.derived-series.10
+techniques: []
+references:
+- grp.solvable.derived-subgroup-functorial
+- lesson.grp.solvable.closure-properties
+annotations:
+  technique_note:
+  - None from the registry. The solution computes commutators component by component and inducts on $i$.
+  related_uses:
+  - The case $i = 1$ is part of [[grp.solvable.derived-subgroup-functorial]]. That a product of two solvable
+    *normal subgroups* is solvable is harder and is in [[lesson.grp.solvable.closure-properties]]; there
+    too an infinite product of solvable groups of growing derived length is not solvable.

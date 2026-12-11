@@ -1,0 +1,34 @@
+id: grp.zoo.cn-generators.proof-order-of-a-power
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof B: the order of a power, and a direct count.**
+
+  *Idea.* In the multiplicative model, $k$ corresponds to $g^k$, whose order is $n/\gcd(n, k)$ by a general fact. Counting the $k$ with a given gcd is then arithmetic, with no appeal to subgroups.
+
+  Write the group as $C_n = \langle g \rangle$ with $g$ of order $n$; the isomorphism $k \mapsto g^k$ of [[grp.zoo.cn]] carries $k$ to $g^k$ and preserves orders. By [[grp.foundations.order-of-power]], $g^k$ has order $n / \gcd(n, k)$, which is part 1. Part 2 is part 1 with order $n$, that is $\gcd(k, n) = 1$, counted as in Proof A.
+
+  *Part 3, by counting.* Let $d$ divide $n$. By part 1, $k \in \lbrace 0, \dots, n - 1 \rbrace$ has order $d$ exactly when $\gcd(k, n) = n/d$. Such a $k$ is a multiple of $n/d$, say $k = j(n/d)$ with $0 \le j \le d - 1$. For these $k$,
+
+  $$\gcd\big(j (n/d),\ d (n/d)\big) = (n/d) \gcd(j, d),$$
+
+  since a common factor can be taken out of a gcd. So $\gcd(k, n) = n/d$ exactly when $\gcd(j, d) = 1$, and the number of such $j$ in $\lbrace 0, \dots, d - 1 \rbrace$ is $\varphi(d)$, as in Proof A, part 2. These elements lie in $H_d$ and generate it, since each has order $d = \lvert H_d \rvert$. Part 4 follows as in Proof A. $\blacksquare$
+source:
+  path: lessons/groups/zoo/01-cyclic-groups-and-integers.md
+  first: 335
+  last: 352
+cited_uses:
+- atom: grp.foundations.order-of-power
+  citation: '[[grp.zoo.cn]], [[grp.foundations.order-of-power]].'
+- atom: grp.zoo.cn
+  citation: '[[grp.zoo.cn]], [[grp.foundations.order-of-power]].'
+legacy_target: grp.zoo.cn-generators
+references:
+- grp.foundations.order-of-power
+- grp.zoo.cn
+annotations:
+  uses_note:
+  - '[[grp.zoo.cn]], [[grp.foundations.order-of-power]].'
+  packaging:
+  - Direct; a count.

@@ -1,0 +1,28 @@
+id: x.grp.extensions.extension-problem.02.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** $g\, \iota(m n m^{-1})\, g^{-1} = \iota\big(\kappa_g(m n m^{-1})\big) = \iota\big(\kappa_g(c_m(n))\big)$.
+
+  The first equality uses that $\iota$ is a homomorphism, so $\iota(m)\iota(n)\iota(m)^{-1} = \iota(mnm^{-1})$. The second is the definition of $\kappa_g$, applied to the element $m n m^{-1}$ of $N$. The third is the definition $c_m(n) = m n m^{-1}$. Since $\iota$ is injective, $\kappa_h(n) = \kappa_g(c_m(n))$ for all $n$.
+source:
+  path: lessons/groups/extensions/01-extension-problem.md
+  first: 436
+  last: 457
+solves: x.grp.extensions.extension-problem.02
+techniques:
+- atom: tech.check-well-definedness
+  citation: '[[tech.check-well-definedness]]: two lifts of one element of $Q$ give automorphisms that
+    agree up to $\operatorname{Inn}(N)$.'
+references:
+- grp.cosets.quotient-group
+- grp.extensions.transfer
+- tech.check-well-definedness
+annotations:
+  technique_note:
+  - '[[tech.check-well-definedness]]: two lifts of one element of $Q$ give automorphisms that agree up
+    to $\operatorname{Inn}(N)$.'
+  related_uses:
+  - The same check, with a coset representative in place of a lift, makes the quotient group well defined
+    in [[grp.cosets.quotient-group]], and makes the transfer independent of the transversal in [[grp.extensions.transfer]].

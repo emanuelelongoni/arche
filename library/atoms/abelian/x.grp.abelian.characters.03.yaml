@@ -1,0 +1,23 @@
+id: x.grp.abelian.characters.03
+kind: problem
+cluster: abelian
+status: draft
+body: |-
+  The lines below, put in the right order, prove that $\sum_{g \in G} \chi(g) = 0$ for a non-trivial character $\chi$ of a finite group $G$. Two lines do not belong. Give the order and name the lines that do not belong.
+
+  - **A.** Let $\chi$ be a non-trivial character of $G$ and put $S = \sum_{g \in G} \chi(g)$.
+  - **B.** Since $\chi$ is not trivial, there is $h \in G$ with $\chi(h) \ne 1$.
+  - **C.** For this $h$, the map $g \mapsto hg$ is a bijection from $G$ to $G$, with inverse $g \mapsto h^{-1} g$.
+  - **D.** So $S = \sum_{g \in G} \chi(hg) = \sum_{g \in G} \chi(h)\chi(g) = \chi(h) S$.
+  - **E.** Hence $(\chi(h) - 1) S = 0$, and as $\chi(h) \ne 1$, $S = 0$.
+  - **F.** Each $\chi(g)$ is a root of unity, so it has absolute value $1$, and hence $|S| = |G|$.
+  - **G.** Since $\chi(h)^{|G|} = 1$, in fact $\chi(h) = 1$.
+source:
+  path: lessons/groups/abelian/08-characters.md
+  first: 686
+  last: 709
+task:
+  level: 1
+  marking: rule
+  form: order-lines
+references: []

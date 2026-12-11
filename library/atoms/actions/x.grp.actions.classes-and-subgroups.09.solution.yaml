@@ -1,0 +1,23 @@
+id: x.grp.actions.classes-and-subgroups.09.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** Step (3) is wrong. From $c \le c_i$ and $c \le k$ nothing follows about how large $c_i$ can be: the inequality gives a lower bound on $c_i$, not an upper one. Witness: $S_3$ has $k = 3$ classes with centraliser orders $2, 3, 6$; the least is $2 \le 3$, but $c_1 = |S_3| = 6 > 3$, so the conclusion of step (4) fails.
+
+  Steps (1), (2) and (5) are correct. The repair is [[grp.actions.unit-fraction-equation-finite]]: fixing the least term and solving for the rest with one term fewer bounds the other denominators one at a time, though not by $k$.
+source:
+  path: lessons/groups/actions/11-classes-and-subgroups.md
+  first: 738
+  last: 760
+solves: x.grp.actions.classes-and-subgroups.09
+techniques: []
+references:
+- grp.actions.unit-fraction-equation-finite
+- x.grp.actions.orbit-stabiliser.16
+annotations:
+  technique_note:
+  - None from the registry. The flaw is located by testing the conclusion of step (4) on one group.
+  related_uses:
+  - Bounding the least denominator first is Proof A of [[grp.actions.unit-fraction-equation-finite]];
+    the same equation with three terms appears in [[x.grp.actions.orbit-stabiliser.16]].

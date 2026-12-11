@@ -1,0 +1,24 @@
+id: x.tech.count-two-ways.11
+kind: problem
+cluster: techniques
+status: draft
+body: |-
+  The following computation claims that there are $5$ ways to colour the four corners of a square black or white, when two colourings that differ by a symmetry of the square (a rotation or a reflection) count as the same. Exactly one step is wrong. Which one, and why?
+
+  1. The colourings up to symmetry are the orbits of $D_4$, of order $8$, on the $16$ colourings, and by [[grp.actions.orbit-counting]] their number is the average number of colourings fixed by an element of $D_4$.
+  2. The identity fixes all $16$ colourings.
+  3. Each of the two quarter turns fixes $2$ colourings: all four corners must have one colour.
+  4. The half turn fixes $4$: opposite corners must agree.
+  5. Each of the two reflections in a diagonal fixes $4$ colourings.
+  6. Each of the two reflections in a line through the midpoints of opposite sides swaps the corners in two pairs, and fixes $4$ colourings.
+  7. The total is $16 + 2 + 2 + 4 + 4 + 4 + 4 + 4 = 40$, and $40 / 8 = 5$.
+source:
+  path: lessons/techniques/count-two-ways.md
+  first: 455
+  last: 480
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references:
+- grp.actions.orbit-counting

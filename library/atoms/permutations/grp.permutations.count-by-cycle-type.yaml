@@ -1,0 +1,21 @@
+id: grp.permutations.count-by-cycle-type
+kind: statement
+cluster: permutations
+status: draft
+body: |-
+  **Theorem (the number of permutations of a given cycle type).** Let $m_1, \dots, m_n$ be non-negative integers with $\sum_i i\, m_i = n$. The number of permutations in $S_n$ with exactly $m_i$ cycles of length $i$ for each $i$, fixed points counted as cycles of length $1$, is
+
+  $$\frac{n!}{\prod_{i=1}^{n} i^{m_i}\, m_i!} .$$
+
+  In particular, for $2 \le k \le n$ the number of $k$-cycles in $S_n$ (type $1^{n-k} k^1$) is $\dfrac{n!}{k\,(n-k)!} = \dbinom{n}{k}(k-1)!$, and the number of $n$-cycles is $(n-1)!$.
+source:
+  path: lessons/groups/permutations/02-order-and-cycle-type.md
+  first: 113
+  last: 119
+references: []
+relations:
+- relation: illuminates
+  target: grp.permutations.centraliser-of-permutation
+  reason: The divisor prod i^(m_i) m_i! in Proof A counts the ways of rewriting one permutation in the
+    template; once the permutations of one cycle type are known to form one conjugacy class, orbit-stabiliser
+    identifies that divisor with the order of the centraliser.

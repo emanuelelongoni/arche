@@ -1,0 +1,34 @@
+id: x.grp.actions.orbit-stabiliser.02.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** (a) Orbit of size $6$; stabiliser of order $2$. (b) Orbit of size $3$; stabiliser of order $4$. (c) Orbit of size $2$; stabiliser of order $6$.
+
+  Place the vertices at angles $0^\circ, 60^\circ, \dots, 300^\circ$ on a circle. The symmetries are the six rotations by multiples of $60^\circ$, the three reflections in lines through two opposite vertices, and the three reflections in lines through the midpoints of two opposite sides.
+
+  (a) Rotations carry the vertex at $0^\circ$ to every vertex, so the orbit has size $6$ and the stabiliser has order $12/6 = 2$. It consists of the identity and the reflection in the line through the vertices at $0^\circ$ and $180^\circ$.
+
+  (b) Rotation by $60^\circ$ carries each long diagonal to the next, so the orbit has size $3$ and the stabiliser has order $12/3 = 4$. For the diagonal joining the vertices at $0^\circ$ and $180^\circ$ it consists of the identity, the half turn, the reflection in the line containing that diagonal, and the reflection in the perpendicular line through the centre (which passes through the midpoints of two opposite sides). Each of these four carries the diagonal to itself, and there are exactly four, so that is the whole stabiliser.
+
+  (c) Rotation by $60^\circ$ swaps the two triangles, so the orbit has size $2$ and the stabiliser has order $12/2 = 6$. For the triangle with corners at $0^\circ, 120^\circ, 240^\circ$ it consists of the rotations by $0^\circ, 120^\circ, 240^\circ$ and the three reflections in lines through opposite vertices, each of which passes through one corner of the triangle and swaps the other two.
+
+  In each part, the stabiliser was found by computing its order from the theorem first and then exhibiting that many symmetries that fix the object.
+source:
+  path: lessons/groups/actions/02-orbit-stabiliser.md
+  first: 338
+  last: 365
+solves: x.grp.actions.orbit-stabiliser.02
+techniques: []
+references:
+- grp.actions.orbit-stabiliser
+- grp.actions.transitive-is-coset-action
+- grp.zoo.dn
+annotations:
+  technique_note:
+  - None from the registry. The actions are given in the statement, and the order of each stabiliser is
+    taken from [[grp.actions.orbit-stabiliser]] before its elements are found.
+  related_uses:
+  - The stabilisers in (b) and (c) are subgroups of index $3$ and $2$; the action on their cosets is the
+    same as the action on the diagonals and on the triangles, by [[grp.actions.transitive-is-coset-action]].
+    The data sheet of the dihedral groups is [[grp.zoo.dn]].

@@ -1,0 +1,48 @@
+id: tech.act-on-normal-forms
+kind: technique
+cluster: techniques
+status: draft
+body: Prove that different normal forms represent different elements by letting each generator act on
+  the set of normal forms and checking that the element spelled by a normal form carries the empty form
+  to that same normal form.
+source:
+  path: lessons/techniques/registry.yaml
+details:
+  id: tech.act-on-normal-forms
+  name: Let the group act on its normal forms
+  move: Prove that different normal forms represent different elements by letting each generator act on
+    the set of normal forms and checking that the element spelled by a normal form carries the empty form
+    to that same normal form.
+  cue: A set of normal forms is known to cover the group, and uniqueness is still to be proved.
+  instances:
+  - grp.free.reduced-words
+  - grp.free.free-group
+  - grp.free.free-product
+  - grp.free.metacyclic-by-generators
+  near:
+  - tech.rewrite-to-a-normal-form
+  - tech.play-ping-pong
+  - tech.act-on-itself-by-translation
+references: []
+relations:
+- relation: catalogue-instance
+  target: grp.free.free-group
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.free.free-product
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.free.metacyclic-by-generators
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.free.reduced-words
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: confusable-with
+  target: tech.act-on-itself-by-translation
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.play-ping-pong
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.rewrite-to-a-normal-form
+  reason: The technique catalogue identifies these moves as easily confused.

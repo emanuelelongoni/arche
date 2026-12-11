@@ -1,0 +1,33 @@
+id: x.grp.nilpotent.central-series.13.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  (a) If $x \in Z_2$, every $[x, g]$ is central (element criterion), and the computation of Exercise 5 shows that $\varphi_x$ is a homomorphism. Conversely, suppose $\varphi_x$ is a homomorphism, and let $g, h \in G$; write $u = [x, g]$ and $v = [x, h]$. By (C4), $[x, gh] = v\, u^h$, and by hypothesis $[x, gh] = u v$. So $u^h = v^{-1} u v$, that is $h^{-1} u h = v^{-1} u v$, which rearranges to say that $u$ commutes with $h v^{-1}$. Now $h v^{-1} = h [h, x] = h h^{-1} x^{-1} h x = h^x$. So $u = [x, g]$ commutes with $h^x$ for every $h \in G$, and as $h$ runs over $G$ so does $h^x$. Hence $[x, g] \in Z(G)$ for every $g$, and $x \in Z_2$ by the element criterion.
+
+  (b) The image lies in $Z(G)$ by the element criterion. The image is abelian, so the kernel contains $G'$ ([[grp.solvable.derived-subgroup]]).
+
+  (c) Since $Z(G)$ is abelian, the pointwise product of two homomorphisms $G \to Z(G)$ is again one, and these form an abelian group $\mathrm{Hom}(G, Z(G))$. For $x, y \in Z_2$ and $g \in G$, (C4) gives $[xy, g] = [x, g]^y [y, g] = [x, g][y, g]$, since $[x, g]$ is central; so $x \mapsto \varphi_x$ is a homomorphism from $Z_2$ to $\mathrm{Hom}(G, Z(G))$. Its kernel is the set of $x$ with $[x, g] = e$ for all $g$, which is $Z_1$. So $Z_2/Z_1$ is isomorphic to its image. By (b), each $\varphi_x$ is constant on cosets of $G'$, so it is $\psi_x \circ \pi$ for a unique homomorphism $\psi_x : G/G' \to Z(G)$, where $\pi$ is the quotient map ([[grp.homs.quotient-universal-property]]). The map $\psi \mapsto \psi \circ \pi$ from $\mathrm{Hom}(G/G', Z(G))$ to $\mathrm{Hom}(G, Z(G))$ is an injective homomorphism, because $\pi$ is surjective. The image of $Z_2$ lies in its image, so $Z_2/Z_1$ is isomorphic to a subgroup of $\mathrm{Hom}(G/G', Z(G))$.
+
+  (d) If $G = G'$, then $G/G'$ is trivial, the only homomorphism from it is trivial, and $Z_2/Z_1$ is trivial: Grün's lemma. If $G/G'$ has order $u$ and $Z(G)$ order $v$ with $\gcd(u, v) = 1$, the image of a homomorphism $G/G' \to Z(G)$ has order dividing $u$ (first isomorphism theorem and Lagrange) and dividing $v$ (Lagrange), so it is trivial; again $Z_2 = Z_1$. For instance $SL_2(\mathbb{F}_3)$ has $G/G'$ of order $3$ and centre of order $2$, so its upper series stops at its centre. $\blacksquare$
+source:
+  path: lessons/groups/nilpotent/01-central-series.md
+  first: 740
+  last: 764
+solves: x.grp.nilpotent.central-series.13
+techniques:
+- atom: tech.commutator-map-is-a-homomorphism
+  citation: '[[tech.commutator-map-is-a-homomorphism]].'
+references:
+- grp.homs.quotient-universal-property
+- grp.nilpotent.grun-lemma.proof-commutator-map-is-a-homomorphism
+- grp.nilpotent.lower-factors-from-generators.proof-commutators-are-bilinear-modulo-the-next-term
+- grp.solvable.derived-subgroup
+- tech.commutator-map-is-a-homomorphism
+annotations:
+  technique_note:
+  - '[[tech.commutator-map-is-a-homomorphism]].'
+  related_uses:
+  - Part (a) is Proof A of Grün's lemma ([[grp.nilpotent.grun-lemma.proof-commutator-map-is-a-homomorphism]])
+    made into a criterion. The same homomorphism, for $x$ in the higher terms and taken modulo $\gamma_{i+2}$,
+    is the move of [[grp.nilpotent.lower-factors-from-generators.proof-commutators-are-bilinear-modulo-the-next-term]].

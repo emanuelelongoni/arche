@@ -1,0 +1,32 @@
+id: x.grp.free.free-products.01.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  **Answer.** (a) $[b, a, b, a, b]$. (b) $[a, b^2, a, b^2, a, b^2, a]$. (c) $[a, b, a, b^2]$. (d) $c = [a, b, a, b^2]$ with $y = [b]$.
+
+  (a) Concatenate and make steps: $[b, a, b^2, a, a, b^2, a, b] \to [b, a, b^2, e, b^2, a, b] \to [b, a, b^2, b^2, a, b] \to [b, a, b, a, b]$, since $b^2 b^2 = b^4 = b$. The last sequence is reduced. By statement 1 of [[grp.free.free-product-normal-form]] the order of the steps does not matter.
+
+  (b) $[a, b^2, a, b, b, a, b^2, a] \to [a, b^2, a, b^2, a, b^2, a]$, since $b \cdot b = b^2$; this is reduced.
+
+  (c) The inverse is the formal inverse: reverse the sequence and invert each letter. $a^{-1} = a$, $b^{-1} = b^2$ and $(b^2)^{-1} = b$, so $u^{-1} = [a, b, a, b^2]$. (Check: it is the sequence $c$ of part (d), and $u \cdot c = [b, a, b^2, a, a, b, a, b^2] \to^\ast [\,]$.)
+
+  (d) The ends of $w$ are both $b$, in the same factor. Conjugating by the first term: $b^{-1} \cdot w \cdot b = \rho([b^2, b, a, b, a, b, b]) = [a, b, a, b^2]$, of even length, so cyclically reduced ([[grp.free.cyclically-reduced-sequence]]). Hence $w = b \cdot [a, b, a, b^2] \cdot b^{-1}$. Other answers are possible: any conjugate of $c$ that is cyclically reduced will do, for instance $[b, a, b^2, a]$ with $y = [b, a]$.
+source:
+  path: lessons/groups/free/11-free-products.md
+  first: 587
+  last: 608
+solves: x.grp.free.free-products.01
+techniques: []
+references:
+- grp.free.cyclically-reduced-sequence
+- grp.free.eg-computing-in-f2
+- grp.free.free-product-normal-form
+- grp.free.torsion-in-free-products
+annotations:
+  technique_note:
+  - None from the registry. The solution applies the definitions of the product, the inverse and a cyclically
+    reduced sequence.
+  related_uses:
+  - The same computation with letters in place of terms is [[grp.free.eg-computing-in-f2]]; conjugating
+    by the first term until the ends differ is the proof of statement 1 of [[grp.free.torsion-in-free-products]].

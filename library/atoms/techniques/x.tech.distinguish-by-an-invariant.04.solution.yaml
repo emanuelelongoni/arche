@@ -1,0 +1,45 @@
+id: x.tech.distinguish-by-an-invariant.04.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* There is only one group here, and the question asks what it *is*. An invariant on its own can only say what $G$ is not. What turns invariants into an identification is a complete list of the groups of order $12$.
+
+  **Answer.** $G \cong D_6$.
+
+  By [[grp.classification.order-12]], $G$ is isomorphic to exactly one of $C_{12}$, $C_2 \times C_6$, $A_4$, $D_6$ and $\mathrm{Dic}_3$. Count the involutions of each.
+
+  - $C_{12}$: one, the element $6$.
+  - $C_2 \times C_6$: the solutions of $2x = 0$ are the $2 \times 2 = 4$ pairs with entries in $\lbrace 0, 1 \rbrace \times \lbrace 0, 3 \rbrace$, so three involutions.
+  - $A_4$: the three products of two disjoint transpositions.
+  - $D_6$: the half turn $r^3$ and the six reflections, seven in all.
+  - $\mathrm{Dic}_3 = \langle a, x \mid a^6,\ x^2 = a^3,\ x a x^{-1} = a^{-1} \rangle$ ([[grp.free.dicyclic-presentation]]): its elements are $a^k$ and $a^k x$. In $\langle a \rangle \cong C_6$ there is one involution, $a^3$. For the others, $(a^k x)^2 = a^k (x a^k x^{-1}) x^2 = a^k a^{-k} a^3 = a^3 \ne e$, so each $a^k x$ has order $4$. One involution.
+
+  Only $D_6$ has seven, so $G \cong D_6$.
+source:
+  path: lessons/techniques/distinguish-by-an-invariant.md
+  first: 356
+  last: 381
+solves: x.tech.distinguish-by-an-invariant.04
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.eliminate-from-a-complete-list]]: the list is what makes the count an identification.
+    Within it, each comparison is [[tech.distinguish-by-an-invariant]].'
+- atom: tech.eliminate-from-a-complete-list
+  citation: '[[tech.eliminate-from-a-complete-list]]: the list is what makes the count an identification.
+    Within it, each comparison is [[tech.distinguish-by-an-invariant]].'
+references:
+- grp.classification.eg-recognise-from-order-statistics
+- grp.classification.order-12
+- grp.classification.order-statistics-complete-up-to-15
+- grp.free.dicyclic-presentation
+- tech.distinguish-by-an-invariant
+- tech.eliminate-from-a-complete-list
+- x.grp.classification.order-8.01
+annotations:
+  technique_note:
+  - '[[tech.eliminate-from-a-complete-list]]: the list is what makes the count an identification. Within
+    it, each comparison is [[tech.distinguish-by-an-invariant]].'
+  related_uses:
+  - '[[grp.classification.eg-recognise-from-order-statistics]]; [[x.grp.classification.order-8.01]]; [[grp.classification.order-statistics-complete-up-to-15]],
+    which says that below order $16$ the full order statistics always identify the group.'

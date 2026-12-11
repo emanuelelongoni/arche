@@ -1,0 +1,16 @@
+id: grp.products.false-one-normal-suffices.witness
+kind: witness
+cluster: products
+status: draft
+body: |-
+  $G = S_3$, $H = A_3$ and $K = \langle (1\,2) \rangle$, exactly as in the second case of the pair. $S_3$ is not abelian and $C_3 \times C_2$ is, so they are not isomorphic. No smaller witness exists: in an abelian group every subgroup is normal and the recognition theorem applies, so a witness is non-abelian, and the smallest non-abelian group has order $6$.
+
+  *Where the argument fails.* In the proof [[grp.products.normal-trivial-intersection-commute.proof-commutator-in-both]], the bracketing $c = (h k h^{-1}) k^{-1}$ needs $h k h^{-1} \in K$, which is normality of $K$. With only $H$ normal, the commutator is known to lie in $H$ and nothing more, so $H$ and $K$ need not commute, and the multiplication map is a bijection but not a homomorphism. What does survive is that $G$ is a semidirect product of $H$ by $K$ ([[grp.products.internal-semidirect-product]]).
+source:
+  path: lessons/groups/products/02-internal-direct-product.md
+  first: 427
+  last: 435
+refutes: grp.products.false-one-normal-suffices
+references:
+- grp.products.internal-semidirect-product
+- grp.products.normal-trivial-intersection-commute.proof-commutator-in-both

@@ -1,0 +1,56 @@
+id: grp.series.minimal-normal-subgroup.proof-largest-direct-product-of-conjugates
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof A of the structure theorem: a largest direct product of conjugates.**
+
+  *Idea.* Take a minimal normal subgroup $S$ of $N$. Multiply together as many conjugates of $S$ as will form a direct product. If the product missed some conjugate of $S$, that conjugate would meet it only in $e$ and the product could be enlarged. So the product contains every conjugate of $S$, hence is normal in $G$, hence is $N$.
+
+  *Step 1: the subgroup $S$ and its conjugates.* $N$ is a non-trivial finite group, so it has a minimal normal subgroup $S$ ([[grp.series.minimal-normal-subgroup-exists]], part 1, applied to the group $N$). Note that $S$ is minimal among the normal subgroups *of $N$*; it need not be normal in $G$. For every $g \in G$ the conjugate $g S g^{-1}$ is a subgroup of $N$, and it is again a minimal normal subgroup of $N$ (part 2 of the same lemma).
+
+  *Step 2: a largest direct product.* Call a list $T_1, \dots, T_r$ of conjugates of $S$ in $G$ *independent* if $T_1 = S$ and $(T_1 \cdots T_{j-1}) \cap T_j = 1$ for $j = 2, \dots, r$. Each $T_j$ is normal in $N$, so $P = T_1 T_2 \cdots T_r$ is a normal subgroup of $N$ ([[grp.cosets.normal-intersection-and-product]]), and by criterion (iii) of [[grp.products.internal-product-of-many]], applied in the group $P$, it is the internal direct product $T_1 \times \cdots \times T_r$. So $|P| = |S|^r$, and $|S|^r \le |N|$ bounds $r$, since $|S| \ge 2$. The list consisting of $S$ alone is independent. Choose an independent list $T_1, \dots, T_r$ with $r$ as large as possible, and let $P$ be its product.
+
+  *Step 3: $P$ contains every conjugate of $S$.* Let $T = g S g^{-1}$ with $g \in G$. Inside the group $N$, $T$ is a minimal normal subgroup and $P$ is a normal subgroup. By part 1 of [[grp.series.minimal-normal-subgroups-commute]], applied in the group $N$, either $T \le P$ or $P \cap T = 1$. If $P \cap T = 1$, then $T_1, \dots, T_r, T$ is an independent list of length $r + 1$, against the choice of $r$. So $T \le P$.
+
+  *Step 4: $P = N$.* For $h \in G$, $h P h^{-1} = (h T_1 h^{-1}) \cdots (h T_r h^{-1})$, and each $h T_j h^{-1}$ is a conjugate of $S$ in $G$, so it lies in $P$ by Step 3. Hence $h P h^{-1} \le P$ for every $h \in G$; applying this to $h^{-1}$ gives $P \le h P h^{-1}$. So $P$ is normal in $G$. Also $1 \ne S \le P \le N$. By minimality of $N$ in $G$, $P = N$. Thus $N = T_1 \times \cdots \times T_r$, with $T_j = g_j S g_j^{-1}$ and $g_1 = e$.
+
+  *Step 5: $S$ is simple.* $S \ne 1$. Let $K$ be a normal subgroup of $S = T_1$. Now that $N$ is known to be the internal direct product of $T_1, \dots, T_r$, part 3 of [[grp.series.direct-factors-and-normality]] says that $K$ is normal in $N$. As $S$ is a minimal normal subgroup of $N$, $K = 1$ or $K = S$. So $S$ is simple. Each $T_j$ is isomorphic to $S$ by $x \mapsto g_j x g_j^{-1}$, so $N \cong S \times \cdots \times S$ with $k = r$ factors. This proves both parts. $\blacksquare$
+
+
+  Two points in this proof are easy to get wrong. In Step 3 the alternative "inside, or meeting only in $e$" is applied in the group $N$, where $T$ is minimal normal; $T$ is not a normal subgroup of $G$, so the theorem cannot be applied in $G$. And Step 5 comes after Step 4: before $N$ is known to be a direct product with $S$ as a factor, a normal subgroup of $S$ has no reason to be normal in $N$.
+source:
+  path: lessons/groups/series/08-minimal-normal-subgroups.md
+  first: 328
+  last: 347
+cited_uses:
+- atom: grp.cosets.normal-intersection-and-product
+  citation: '[[grp.series.minimal-normal-subgroup-exists]], [[grp.series.minimal-normal-subgroups-commute]],
+    [[grp.series.direct-factors-and-normality]], [[grp.products.internal-product-of-many]], [[grp.cosets.normal-intersection-and-product]].'
+- atom: grp.products.internal-product-of-many
+  citation: '[[grp.series.minimal-normal-subgroup-exists]], [[grp.series.minimal-normal-subgroups-commute]],
+    [[grp.series.direct-factors-and-normality]], [[grp.products.internal-product-of-many]], [[grp.cosets.normal-intersection-and-product]].'
+- atom: grp.series.direct-factors-and-normality
+  citation: '[[grp.series.minimal-normal-subgroup-exists]], [[grp.series.minimal-normal-subgroups-commute]],
+    [[grp.series.direct-factors-and-normality]], [[grp.products.internal-product-of-many]], [[grp.cosets.normal-intersection-and-product]].'
+- atom: grp.series.minimal-normal-subgroup-exists
+  citation: '[[grp.series.minimal-normal-subgroup-exists]], [[grp.series.minimal-normal-subgroups-commute]],
+    [[grp.series.direct-factors-and-normality]], [[grp.products.internal-product-of-many]], [[grp.cosets.normal-intersection-and-product]].'
+- atom: grp.series.minimal-normal-subgroups-commute
+  citation: '[[grp.series.minimal-normal-subgroup-exists]], [[grp.series.minimal-normal-subgroups-commute]],
+    [[grp.series.direct-factors-and-normality]], [[grp.products.internal-product-of-many]], [[grp.cosets.normal-intersection-and-product]].'
+legacy_target: grp.series.minimal-normal-subgroup
+references:
+- grp.cosets.normal-intersection-and-product
+- grp.products.internal-product-of-many
+- grp.series.direct-factors-and-normality
+- grp.series.minimal-normal-subgroup-exists
+- grp.series.minimal-normal-subgroups-commute
+- tech.maximal-direct-product-of-conjugates
+annotations:
+  uses_note:
+  - '[[grp.series.minimal-normal-subgroup-exists]], [[grp.series.minimal-normal-subgroups-commute]], [[grp.series.direct-factors-and-normality]],
+    [[grp.products.internal-product-of-many]], [[grp.cosets.normal-intersection-and-product]].'
+  packaging:
+  - Choice of an extremal object (a longest independent list), with a contradiction in Step 3. The move
+    is [[tech.maximal-direct-product-of-conjugates]].

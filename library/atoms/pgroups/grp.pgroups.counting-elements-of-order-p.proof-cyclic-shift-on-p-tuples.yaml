@@ -1,0 +1,40 @@
+id: grp.pgroups.counting-elements-of-order-p.proof-cyclic-shift-on-p-tuples
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof of the theorem on solutions of $x^p = e$: rotate the tuples with product $e$.**
+
+  *Idea.* A cyclic group of order $p$ rotates the $p$-tuples of elements of $G$ whose product is $e$. There are $|G|^{p-1}$ of them, a multiple of $p$, and the tuples fixed by rotation are the constant tuples $(x, \dots, x)$ with $x^p = e$.
+
+  Let $X$ be the set of $p$-tuples $(x_1, \dots, x_p)$ of elements of $G$ with $x_1 x_2 \cdots x_p = e$. For each choice of $x_1, \dots, x_{p-1}$ there is exactly one $x_p$ that completes a tuple of $X$, namely $(x_1 \cdots x_{p-1})^{-1}$. So $|X| = |G|^{p-1}$, and since $p$ divides $|G|$ and $p - 1 \ge 1$, $p$ divides $|X|$.
+
+  Let $\rho$ send $(x_1, x_2, \dots, x_p)$ to $(x_2, \dots, x_p, x_1)$. If $(x_1, \dots, x_p) \in X$ then
+
+  $$x_2 \cdots x_p x_1 = x_1^{-1} (x_1 x_2 \cdots x_p) x_1 = x_1^{-1} e\, x_1 = e ,$$
+
+  so $\rho$ maps $X$ to $X$. Rotating $p$ times returns every tuple to itself, so $\rho^p$ is the identity map of $X$. Let $C = \langle c \rangle$ be cyclic of order $p$ and let $c^i$ act on $X$ as $\rho^i$. This is well defined because $\rho^p$ is the identity, and it is an action: $c^0$ acts as the identity and $c^i c^j = c^{i+j}$ acts as $\rho^{i+j} = \rho^i \rho^j$.
+
+  A tuple is fixed by every element of $C$ exactly when it is fixed by the generator $c$, that is when $\rho(x_1, \dots, x_p) = (x_1, \dots, x_p)$. Comparing entries, this says $x_1 = x_2$, $x_2 = x_3$, ..., $x_{p-1} = x_p$: all entries are equal. A constant tuple $(x, \dots, x)$ lies in $X$ exactly when $x^p = e$. So $x \mapsto (x, \dots, x)$ is a bijection from the set of solutions of $x^p = e$ to the set of fixed points of $C$ on $X$.
+
+  $C$ has order $p$, so by the fixed-point congruence ([[grp.actions.fixed-point-congruence]]) the number of fixed points is congruent to $|X|$ modulo $p$, hence to $0$. This proves the first statement.
+
+  *The consequences.* The solutions of $x^p = e$ are $e$ and the elements of order $p$: an element $x \ne e$ with $x^p = e$ has order dividing $p$ and not $1$. So the number of elements of order $p$ is the number of solutions minus $1$, which is congruent to $-1$ modulo $p$. A subgroup of order $p$ is cyclic and each of its $p - 1$ elements other than $e$ has order $p$ ([[grp.cosets.lagrange]]). An element $x$ of order $p$ lies in exactly one subgroup of order $p$, namely $\langle x \rangle$: if $x \in K$ with $|K| = p$, then $\langle x \rangle \le K$ and both have order $p$. So, if $t$ is the number of subgroups of order $p$, the number of elements of order $p$ is $(p - 1) t$. Then $(p - 1) t \equiv -1 \pmod p$, and since $p - 1 \equiv -1$, this says $-t \equiv -1$, that is $t \equiv 1 \pmod p$. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/08-counting-subgroups.md
+  first: 171
+  last: 192
+cited_uses:
+- atom: grp.actions.fixed-point-congruence
+  citation: '[[grp.actions.fixed-point-congruence]], [[grp.cosets.lagrange]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.actions.fixed-point-congruence]], [[grp.cosets.lagrange]].'
+legacy_target: grp.pgroups.counting-elements-of-order-p
+references:
+- grp.actions.fixed-point-congruence
+- grp.cosets.lagrange
+annotations:
+  uses_note:
+  - '[[grp.actions.fixed-point-congruence]], [[grp.cosets.lagrange]].'
+  packaging:
+  - 'Direct: a count of fixed points of a group of order $p$.'

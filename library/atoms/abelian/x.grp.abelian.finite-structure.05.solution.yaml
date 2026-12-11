@@ -1,0 +1,33 @@
+id: x.grp.abelian.finite-structure.05.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** (a) $C_{16} \times C_4$. (b) $C_4 \times C_2 \times C_9$ and $C_4 \times C_2 \times C_3 \times C_3$.
+
+  (a) By [[grp.abelian.finite-structure]], $r_{2,1} = \log_2 4 = 2$, $r_{2,2} = \log_2 (16 / 4) = 2$ and $r_{2,3} = \log_2 (32 / 16) = 1$. So $G$ has two cyclic factors, both of order at least $4$, and exactly one of order at least $8$: orders $2^{e_1}$ and $2^2$ with $e_1 \ge 3$. They multiply to $64$, so $e_1 = 4$. Check: $|G[2]| = 2 \cdot 2$, $|G[4]| = 4 \cdot 4$, $|G[8]| = 8 \cdot 4$. By [[grp.abelian.isomorphism-criterion]] no other group fits.
+
+  (b) *Completeness.* $72 = 8 \cdot 9$. Three elements of order $2$ means $|G[2]| = 4$, so $G$ has $r_{2,1} = 2$ factors of $2$-power order, with orders multiplying to $8$: these are $4$ and $2$. The $3$-power factors multiply to $9$: either $9$, or $3, 3$. *Existence.* Both groups listed have $|G[2]| = 2 \cdot 2 = 4$, since the factors of odd order contribute $1$. *Distinctness.* Their elementary divisors differ, so by [[grp.abelian.isomorphism-criterion]] they are not isomorphic.
+source:
+  path: lessons/groups/abelian/06-finite-structure.md
+  first: 510
+  last: 528
+solves: x.grp.abelian.finite-structure.05
+techniques:
+- atom: tech.argue-one-prime-at-a-time
+  citation: '[[tech.separate-existence-completeness-distinctness]], [[tech.argue-one-prime-at-a-time]].'
+- atom: tech.separate-existence-completeness-distinctness
+  citation: '[[tech.separate-existence-completeness-distinctness]], [[tech.argue-one-prime-at-a-time]].'
+references:
+- grp.abelian.eg-order-72
+- grp.abelian.finite-structure
+- grp.abelian.isomorphism-criterion
+- grp.abelian.number-of-abelian-groups
+- tech.argue-one-prime-at-a-time
+- tech.separate-existence-completeness-distinctness
+annotations:
+  technique_note:
+  - '[[tech.separate-existence-completeness-distinctness]], [[tech.argue-one-prime-at-a-time]].'
+  related_uses:
+  - Counting all abelian groups of a given order is [[grp.abelian.number-of-abelian-groups]], and the
+    order $72$ is worked in [[grp.abelian.eg-order-72]].

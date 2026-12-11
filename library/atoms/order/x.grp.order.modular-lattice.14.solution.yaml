@@ -1,0 +1,35 @@
+id: x.grp.order.modular-lattice.14.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer to (a).** Distributive for $S_3$, $A_4$, $S_4$; not for $V_4$, $Q_8$, $D_4$.
+
+  (a) The normal subgroups of $S_3$, $A_4$ and $S_4$ form chains: $\lbrace e \rbrace < A_3 < S_3$, $\lbrace e \rbrace < V < A_4$, $\lbrace e \rbrace < V < A_4 < S_4$ ([[grp.order.eg-normal-subgroup-lattices]]), and chains are distributive. $\operatorname{NSub}(V_4)$, $\operatorname{NSub}(Q_8)$ and $\operatorname{NSub}(D_4)$ contain copies of $M_3$ ([[grp.order.eg-diamonds-among-normal-subgroups]]).
+
+  (b) By the correspondence theorem ([[grp.order.correspondence-lattice-isomorphism]]), $M \mapsto M/N$ is a lattice isomorphism from the interval $[N, G]$ of $\operatorname{Sub}(G)$ onto $\operatorname{Sub}(G/N)$, and $M$ is normal in $G$ exactly when $M/N$ is normal in $G/N$. Since $G/N$ is abelian, every subgroup of it is normal, so every subgroup in $[N, G]$ is normal in $G$: $[N, G]$ lies in $\operatorname{NSub}(G)$, and it is an interval there, hence a sublattice. It is isomorphic to $\operatorname{Sub}(C_p \times C_p)$, which contains three subgroups of order $p$ forming $M_3$ with the trivial subgroup and the whole group. So $\operatorname{NSub}(G)$ has a sublattice isomorphic to $M_3$ and is not distributive ([[grp.order.m3-n5-criterion]]). This explains $V_4$, $Q_8$ and $D_4$ in (a): each has a quotient $C_2 \times C_2$ (by $\lbrace e \rbrace$, by $Z$, by $Z$).
+source:
+  path: lessons/groups/order/12-modular-lattice.md
+  first: 1102
+  last: 1121
+solves: x.grp.order.modular-lattice.14
+techniques:
+- atom: tech.lift-from-a-quotient
+  citation: '[[tech.lift-from-a-quotient]]: the diamond is found in $G/N$ and lifted to the subgroups
+    containing $N$.'
+references:
+- grp.homs.correspondence
+- grp.order.correspondence-lattice-isomorphism
+- grp.order.eg-diamonds-among-normal-subgroups
+- grp.order.eg-normal-subgroup-lattices
+- grp.order.m3-n5-criterion
+- grp.order.ore-locally-cyclic.proof-ab-is-central-then-a-klein-quotient
+- grp.zoo.d4-quotient-by-centre
+- tech.lift-from-a-quotient
+annotations:
+  technique_note:
+  - '[[tech.lift-from-a-quotient]]: the diamond is found in $G/N$ and lifted to the subgroups containing
+    $N$.'
+  related_uses:
+  - Step 2 of [[grp.order.ore-locally-cyclic.proof-ab-is-central-then-a-klein-quotient]] makes the same
+    lift inside $\operatorname{Sub}(G)$; [[grp.zoo.d4-quotient-by-centre]]; [[grp.homs.correspondence]].

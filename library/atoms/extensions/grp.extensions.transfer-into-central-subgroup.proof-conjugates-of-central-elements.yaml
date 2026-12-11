@@ -1,0 +1,37 @@
+id: grp.extensions.transfer-into-central-subgroup.proof-conjugates-of-central-elements
+kind: proof
+cluster: extensions
+status: draft
+body: |-
+  **Proof of the theorem on central subgroups.**
+
+  *Idea.* A central element is moved by nothing: it fixes every coset and leaves itself behind each time; and conjugating a central element gives it back.
+
+  *Part 1.* Let $z \in Z(G) \cap H$. For each $i$, $z t_i = t_i z$ with $z \in H$, so $z(i) = i$ and the factor at $i$ is $h_i = z$. Hence $V(z) = z^n H'$.
+
+  *Part 2.* If $H \le Z(G)$ then $H$ is abelian, so every commutator of elements of $H$ is $e$ and $H' = \lbrace e \rbrace$; then $H/H'$ is $H$ itself. Let $g \in G$ and use [[grp.extensions.transfer-cycle-formula]]: $V(g)$ is the product of the elements $c_j = x_j^{-1} g^{n_j} x_j$, each of which lies in $H$ and so is central in $G$. A central element equals each of its conjugates, so $g^{n_j} = x_j c_j x_j^{-1} = c_j$. Hence
+
+  $$V(g) = g^{n_1} g^{n_2} \cdots g^{n_r} = g^{n_1 + \dots + n_r} = g^{n} .$$
+
+  Since $V$ is a homomorphism ([[grp.extensions.transfer]], part 3), so is $g \mapsto g^n$, and its values lie in $H$. $\blacksquare$
+source:
+  path: lessons/groups/extensions/06-transfer.md
+  first: 252
+  last: 267
+cited_uses:
+- atom: grp.extensions.transfer
+  citation: '[[grp.extensions.transfer]], [[grp.extensions.transfer-cycle-formula]], [[grp.solvable.commutator]].'
+- atom: grp.extensions.transfer-cycle-formula
+  citation: '[[grp.extensions.transfer]], [[grp.extensions.transfer-cycle-formula]], [[grp.solvable.commutator]].'
+- atom: grp.solvable.commutator
+  citation: '[[grp.extensions.transfer]], [[grp.extensions.transfer-cycle-formula]], [[grp.solvable.commutator]].'
+legacy_target: grp.extensions.transfer-into-central-subgroup
+references:
+- grp.extensions.transfer
+- grp.extensions.transfer-cycle-formula
+- grp.solvable.commutator
+annotations:
+  uses_note:
+  - '[[grp.extensions.transfer]], [[grp.extensions.transfer-cycle-formula]], [[grp.solvable.commutator]].'
+  packaging:
+  - Direct.

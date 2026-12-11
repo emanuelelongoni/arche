@@ -1,0 +1,50 @@
+id: grp.solvable.supersolvable-maximal-subgroups-prime-index.proof-supplement-by-a-term-of-the-series
+kind: proof
+cluster: solvable
+status: draft
+body: |-
+  **Proof B that maximal subgroups have prime index: find the first term of the series that $M$ swallows.**
+
+  *Idea.* Walk down a normal series with prime factors until the first term that lies in $M$. The term just above it is normal and not in $M$, so together with $M$ it generates $G$, and the index of $M$ is the order of the one factor that $M$ could not absorb.
+
+  Let $G = G_0 > G_1 > \dots > G_n = 1$ be a normal series whose factors have prime order ([[grp.solvable.supersolvable-chief-factors]]). $G_0 = G$ does not lie in $M$, and $G_n = 1$ does; let $i \ge 1$ be the least index with $G_i \le M$. Then $G_{i-1} \not\le M$.
+
+  $G_{i-1}$ is normal in $G$, so $MG_{i-1}$ is a subgroup of $G$ ([[grp.cosets.product-is-subgroup]]), and it contains $M$ properly because $G_{i-1} \not\le M$. As $M$ is maximal, $MG_{i-1} = G$. By the product formula ([[grp.cosets.product-formula]]),
+
+  $$[G : M] = \frac{|MG_{i-1}|}{|M|} = \frac{|G_{i-1}|}{|M \cap G_{i-1}|} .$$
+
+  Now $G_i \le M \cap G_{i-1}$, because $G_i \le M$ and $G_i \le G_{i-1}$; and $M \cap G_{i-1} \ne G_{i-1}$, because $G_{i-1} \not\le M$. The index $[G_{i-1} : G_i]$ is a prime $p$, so by Lagrange's theorem the only subgroups between $G_i$ and $G_{i-1}$ are these two, and $M \cap G_{i-1} = G_i$. Hence $[G:M] = |G_{i-1}|/|G_i| = p$. $\blacksquare$
+
+
+  *Comparing the two proofs.* Proof A is short because lesson 6 has done the work: it uses the core of $M$, the complement theorem behind [[grp.solvable.maximal-subgroup-prime-power-index]] and solvability. Proof B uses nothing but a normal series with prime factors and the product formula. It also shows where the index comes from: $[G:M]$ is the order of the factor $G_{i-1}/G_i$, and $M$ meets $G_{i-1}$ exactly in $G_i$. Proof B is the one that generalises, to infinite supersolvable groups, with a normal series whose factors are cyclic and possibly infinite. The walk gives $G = MG_{i-1}$ as before, and $J = M \cap G_{i-1}$ contains $G_i$. Every subgroup $X$ with $G_i \le X \le G_{i-1}$ is normal in $G$, since $X/G_i$ is the only subgroup of its index in the cyclic group $G_{i-1}/G_i$ and conjugation by elements of $G$ permutes those subgroups preserving the index. If $J < X \le G_{i-1}$, then $MX$ is a subgroup properly containing $M$ (else $X \le M \cap G_{i-1} = J$), so $MX = G$ and $G_{i-1} = MX \cap G_{i-1} = X(M \cap G_{i-1}) = X$ ([[grp.cosets.dedekind-law]]). So $J/G_i$ is a maximal subgroup of a cyclic group, of prime index, and $[G:M] = [G_{i-1} : J]$ because $G = MG_{i-1}$. So maximal subgroups of every supersolvable group have prime index.
+source:
+  path: lessons/groups/solvable/09-supersolvable-groups.md
+  first: 398
+  last: 415
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.solvable.supersolvable-chief-factors]], [[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.cosets.product-formula
+  citation: '[[grp.solvable.supersolvable-chief-factors]], [[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.cosets.product-is-subgroup
+  citation: '[[grp.solvable.supersolvable-chief-factors]], [[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.solvable.supersolvable-chief-factors
+  citation: '[[grp.solvable.supersolvable-chief-factors]], [[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]],
+    [[grp.cosets.lagrange]].'
+legacy_target: grp.solvable.supersolvable-maximal-subgroups-prime-index
+references:
+- grp.cosets.dedekind-law
+- grp.cosets.lagrange
+- grp.cosets.product-formula
+- grp.cosets.product-is-subgroup
+- grp.solvable.maximal-subgroup-prime-power-index
+- grp.solvable.supersolvable-chief-factors
+annotations:
+  uses_note:
+  - '[[grp.solvable.supersolvable-chief-factors]], [[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]],
+    [[grp.cosets.lagrange]].'
+  packaging:
+  - Direct, after choosing an extremal index.

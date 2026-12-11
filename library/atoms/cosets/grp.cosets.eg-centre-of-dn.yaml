@@ -1,0 +1,23 @@
+id: grp.cosets.eg-centre-of-dn
+kind: example
+cluster: cosets
+status: draft
+body: |-
+  **Example (the centre of $D_n$).** Let $n \ge 3$ and $D_n = \langle r, s \rangle$ with $r$ of order $n$, $s^2 = e$ and $s r^k = r^{-k} s$ ([[grp.zoo.dn]]). Every element is $r^k$ or $r^k s$ with $0 \le k < n$. By [[grp.cosets.centre-from-generators]], $Z(D_n) = C(r) \cap C(s)$.
+
+  - *Reflections are never central.* $(r^k s) r = r^{k-1} s$ and $r (r^k s) = r^{k+1} s$; these are equal only if $r^2 = e$, which fails for $n \ge 3$.
+  - *A rotation $r^k$ always commutes with $r$, and commutes with $s$ exactly when $n$ divides $2k$*, because $s r^k = r^{-k} s$ equals $r^k s$ exactly when $r^{2k} = e$.
+
+  For $0 \le k < n$, $n$ divides $2k$ only for $k = 0$, and also for $k = n/2$ when $n$ is even. So
+
+  $$Z(D_n) = \lbrace e \rbrace \ \text{for } n \text{ odd}, \qquad Z(D_n) = \lbrace e, r^{n/2} \rbrace \ \text{for } n \text{ even},$$
+
+  where $r^{n/2}$ is the half turn. This is [[grp.zoo.dn-centre]]. The script checks it for $3 \le n \le 12$; those are instances of a statement about every $n$, so the unit is not marked `script`.
+source:
+  path: lessons/groups/cosets/12-centre-and-centralisers.md
+  first: 382
+  last: 393
+references:
+- grp.cosets.centre-from-generators
+- grp.zoo.dn
+- grp.zoo.dn-centre

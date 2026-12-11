@@ -1,0 +1,109 @@
+id: grp.classification.order-18.proof-fixed-and-inverted-parts
+kind: proof
+cluster: classification
+status: draft
+body: |-
+  **Proof B: split $P$ into the part $b$ fixes and the part $b$ inverts.**
+
+  *Idea.* For an abelian group $P$ of odd order and an automorphism $\beta$ with $\beta^2 = \mathrm{id}$, $P$ is the direct product of the elements $\beta$ fixes and the elements $\beta$ inverts. The sizes of the two parts, which multiply to $9$, decide the group, for $C_9$ and for $C_3 \times C_3$ at once.
+
+  Let $P$, $b$ and $\beta$ be as in Proof A. Let $P_+ = \lbrace v \in P : \beta(v) = v \rbrace$ and $P_- = \lbrace v \in P : \beta(v) = v^{-1} \rbrace$; both are subgroups, since $P$ is abelian and $\beta$ is a homomorphism. For $v \in P$ put $f = v \beta(v)$ and $g = v \beta(v)^{-1}$. Then $\beta(f) = \beta(v) v = f$ and $\beta(g) = \beta(v) v^{-1} = g^{-1}$, using $\beta^2 = \mathrm{id}$ and that $P$ is abelian; so $f \in P_+$, $g \in P_-$, and $fg = v^2$. As $v^9 = e$, $v = v^{10} = (v^2)^5 = f^5 g^5 \in P_+ P_-$. So $P = P_+ P_-$. An element of $P_+ \cap P_-$ has $v = v^{-1}$, so $v^2 = e$ and, $P$ having odd order, $v = e$. Hence $P = P_+ \times P_-$ and $|P_+| \cdot |P_-| = 9$ ([[grp.cosets.product-formula]]).
+
+  - $|P_-| = 1$: $b$ fixes $P$, so it is central, and $G = P \times \langle b \rangle$ ([[grp.products.internal-direct-product]]), which is $C_9 \times C_2 \cong C_{18}$ or $C_3 \times C_3 \times C_2 \cong C_6 \times C_3$ ([[grp.products.crt]]).
+  - $|P_-| = 9$: $b$ inverts every element of $P$. If $P = C_9$, $G \cong D_9$ as in Proof A; if $P = C_3 \times C_3$, $G$ has the same normal subgroup, complement and action as $\mathrm{Dih}(C_3 \times C_3)$, so $G \cong \mathrm{Dih}(C_3 \times C_3)$ ([[grp.classification.split-data-determine-group]]).
+  - $|P_+| = |P_-| = 3$: then $P$ is not cyclic, since $C_9$ has only one subgroup of order $3$ and $P_+ \cap P_- = \lbrace e \rbrace$. With $P_+ = \langle u \rangle$ and $P_- = \langle w \rangle$, the last part of Proof A's case $M = \mathrm{diag}(1, -1)$ gives $G \cong C_3 \times S_3$.
+
+  That the five groups differ is shown as in Proof A. $\blacksquare$
+source:
+  path: lessons/groups/classification/08-orders-4p-and-p-squared-q.md
+  first: 419
+  last: 436
+cited_uses:
+- atom: grp.actions.cauchy
+  citation: 'Through the set-up taken from Proof A: [[grp.sylow.existence]], [[grp.cosets.index-two-normal]],
+    [[grp.actions.cauchy]], [[grp.classification.order-p-squared-q-scheme]], [[grp.pgroups.order-p-squared]]
+    (so that $P$ is $C_9$ or $C_3 \times C_3$). In the proof itself: [[grp.cosets.product-formula]], [[grp.products.internal-direct-product]],
+    [[grp.products.crt]], [[grp.classification.dihedral-from-inverting-involution]], [[grp.classification.split-data-determine-group]],
+    [[grp.zoo.s3]].'
+- atom: grp.classification.dihedral-from-inverting-involution
+  citation: 'Through the set-up taken from Proof A: [[grp.sylow.existence]], [[grp.cosets.index-two-normal]],
+    [[grp.actions.cauchy]], [[grp.classification.order-p-squared-q-scheme]], [[grp.pgroups.order-p-squared]]
+    (so that $P$ is $C_9$ or $C_3 \times C_3$). In the proof itself: [[grp.cosets.product-formula]], [[grp.products.internal-direct-product]],
+    [[grp.products.crt]], [[grp.classification.dihedral-from-inverting-involution]], [[grp.classification.split-data-determine-group]],
+    [[grp.zoo.s3]].'
+- atom: grp.classification.order-p-squared-q-scheme
+  citation: 'Through the set-up taken from Proof A: [[grp.sylow.existence]], [[grp.cosets.index-two-normal]],
+    [[grp.actions.cauchy]], [[grp.classification.order-p-squared-q-scheme]], [[grp.pgroups.order-p-squared]]
+    (so that $P$ is $C_9$ or $C_3 \times C_3$). In the proof itself: [[grp.cosets.product-formula]], [[grp.products.internal-direct-product]],
+    [[grp.products.crt]], [[grp.classification.dihedral-from-inverting-involution]], [[grp.classification.split-data-determine-group]],
+    [[grp.zoo.s3]].'
+- atom: grp.classification.split-data-determine-group
+  citation: 'Through the set-up taken from Proof A: [[grp.sylow.existence]], [[grp.cosets.index-two-normal]],
+    [[grp.actions.cauchy]], [[grp.classification.order-p-squared-q-scheme]], [[grp.pgroups.order-p-squared]]
+    (so that $P$ is $C_9$ or $C_3 \times C_3$). In the proof itself: [[grp.cosets.product-formula]], [[grp.products.internal-direct-product]],
+    [[grp.products.crt]], [[grp.classification.dihedral-from-inverting-involution]], [[grp.classification.split-data-determine-group]],
+    [[grp.zoo.s3]].'
+- atom: grp.cosets.index-two-normal
+  citation: 'Through the set-up taken from Proof A: [[grp.sylow.existence]], [[grp.cosets.index-two-normal]],
+    [[grp.actions.cauchy]], [[grp.classification.order-p-squared-q-scheme]], [[grp.pgroups.order-p-squared]]
+    (so that $P$ is $C_9$ or $C_3 \times C_3$). In the proof itself: [[grp.cosets.product-formula]], [[grp.products.internal-direct-product]],
+    [[grp.products.crt]], [[grp.classification.dihedral-from-inverting-involution]], [[grp.classification.split-data-determine-group]],
+    [[grp.zoo.s3]].'
+- atom: grp.cosets.product-formula
+  citation: 'Through the set-up taken from Proof A: [[grp.sylow.existence]], [[grp.cosets.index-two-normal]],
+    [[grp.actions.cauchy]], [[grp.classification.order-p-squared-q-scheme]], [[grp.pgroups.order-p-squared]]
+    (so that $P$ is $C_9$ or $C_3 \times C_3$). In the proof itself: [[grp.cosets.product-formula]], [[grp.products.internal-direct-product]],
+    [[grp.products.crt]], [[grp.classification.dihedral-from-inverting-involution]], [[grp.classification.split-data-determine-group]],
+    [[grp.zoo.s3]].'
+- atom: grp.pgroups.order-p-squared
+  citation: 'Through the set-up taken from Proof A: [[grp.sylow.existence]], [[grp.cosets.index-two-normal]],
+    [[grp.actions.cauchy]], [[grp.classification.order-p-squared-q-scheme]], [[grp.pgroups.order-p-squared]]
+    (so that $P$ is $C_9$ or $C_3 \times C_3$). In the proof itself: [[grp.cosets.product-formula]], [[grp.products.internal-direct-product]],
+    [[grp.products.crt]], [[grp.classification.dihedral-from-inverting-involution]], [[grp.classification.split-data-determine-group]],
+    [[grp.zoo.s3]].'
+- atom: grp.products.crt
+  citation: 'Through the set-up taken from Proof A: [[grp.sylow.existence]], [[grp.cosets.index-two-normal]],
+    [[grp.actions.cauchy]], [[grp.classification.order-p-squared-q-scheme]], [[grp.pgroups.order-p-squared]]
+    (so that $P$ is $C_9$ or $C_3 \times C_3$). In the proof itself: [[grp.cosets.product-formula]], [[grp.products.internal-direct-product]],
+    [[grp.products.crt]], [[grp.classification.dihedral-from-inverting-involution]], [[grp.classification.split-data-determine-group]],
+    [[grp.zoo.s3]].'
+- atom: grp.products.internal-direct-product
+  citation: 'Through the set-up taken from Proof A: [[grp.sylow.existence]], [[grp.cosets.index-two-normal]],
+    [[grp.actions.cauchy]], [[grp.classification.order-p-squared-q-scheme]], [[grp.pgroups.order-p-squared]]
+    (so that $P$ is $C_9$ or $C_3 \times C_3$). In the proof itself: [[grp.cosets.product-formula]], [[grp.products.internal-direct-product]],
+    [[grp.products.crt]], [[grp.classification.dihedral-from-inverting-involution]], [[grp.classification.split-data-determine-group]],
+    [[grp.zoo.s3]].'
+- atom: grp.sylow.existence
+  citation: 'Through the set-up taken from Proof A: [[grp.sylow.existence]], [[grp.cosets.index-two-normal]],
+    [[grp.actions.cauchy]], [[grp.classification.order-p-squared-q-scheme]], [[grp.pgroups.order-p-squared]]
+    (so that $P$ is $C_9$ or $C_3 \times C_3$). In the proof itself: [[grp.cosets.product-formula]], [[grp.products.internal-direct-product]],
+    [[grp.products.crt]], [[grp.classification.dihedral-from-inverting-involution]], [[grp.classification.split-data-determine-group]],
+    [[grp.zoo.s3]].'
+- atom: grp.zoo.s3
+  citation: 'Through the set-up taken from Proof A: [[grp.sylow.existence]], [[grp.cosets.index-two-normal]],
+    [[grp.actions.cauchy]], [[grp.classification.order-p-squared-q-scheme]], [[grp.pgroups.order-p-squared]]
+    (so that $P$ is $C_9$ or $C_3 \times C_3$). In the proof itself: [[grp.cosets.product-formula]], [[grp.products.internal-direct-product]],
+    [[grp.products.crt]], [[grp.classification.dihedral-from-inverting-involution]], [[grp.classification.split-data-determine-group]],
+    [[grp.zoo.s3]].'
+legacy_target: grp.classification.order-18
+references:
+- grp.actions.cauchy
+- grp.classification.dihedral-from-inverting-involution
+- grp.classification.order-p-squared-q-scheme
+- grp.classification.split-data-determine-group
+- grp.cosets.index-two-normal
+- grp.cosets.product-formula
+- grp.pgroups.order-p-squared
+- grp.products.crt
+- grp.products.internal-direct-product
+- grp.sylow.existence
+- grp.zoo.s3
+annotations:
+  uses_note:
+  - 'Through the set-up taken from Proof A: [[grp.sylow.existence]], [[grp.cosets.index-two-normal]],
+    [[grp.actions.cauchy]], [[grp.classification.order-p-squared-q-scheme]], [[grp.pgroups.order-p-squared]]
+    (so that $P$ is $C_9$ or $C_3 \times C_3$). In the proof itself: [[grp.cosets.product-formula]], [[grp.products.internal-direct-product]],
+    [[grp.products.crt]], [[grp.classification.dihedral-from-inverting-involution]], [[grp.classification.split-data-determine-group]],
+    [[grp.zoo.s3]].'
+  packaging:
+  - Direct, by cases on the sizes of the fixed and the inverted parts.

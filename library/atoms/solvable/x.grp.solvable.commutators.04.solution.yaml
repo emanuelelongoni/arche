@@ -1,0 +1,32 @@
+id: x.grp.solvable.commutators.04.solution
+kind: solution
+cluster: solvable
+status: draft
+body: Let $h \in H$ and $k \in K$. Bracket $[h,k] = hkh^{-1}k^{-1}$ in two ways. As $(hkh^{-1})\,k^{-1}$
+  it lies in $K$, because $K$ is normal, so $hkh^{-1} \in K$. As $h\,(kh^{-1}k^{-1})$ it lies in $H$,
+  because $H$ is normal, so $kh^{-1}k^{-1} \in H$. So $[h,k] \in H \cap K = \lbrace e \rbrace$, and by
+  [[grp.solvable.commutator-trivial-iff-commute]] $hk = kh$. $\blacksquare$
+source:
+  path: lessons/groups/solvable/01-commutators.md
+  first: 452
+  last: 465
+solves: x.grp.solvable.commutators.04
+techniques:
+- atom: tech.trap-a-commutator-in-two-normal-subgroups
+  citation: '[[tech.trap-a-commutator-in-two-normal-subgroups]].'
+references:
+- grp.products.internal-direct-product
+- grp.solvable.commutator-subgroup-criteria
+- grp.solvable.commutator-trivial-iff-commute
+- grp.solvable.normal-subgroup-without-commutators-central
+- lesson.grp.solvable.derived-subgroup
+- tech.trap-a-commutator-in-two-normal-subgroups
+annotations:
+  technique_note:
+  - '[[tech.trap-a-commutator-in-two-normal-subgroups]].'
+  related_uses:
+  - This is the step that makes $HK$ an internal direct product in [[grp.products.internal-direct-product]],
+    and it is part (e) of [[grp.solvable.commutator-subgroup-criteria]]. In [[lesson.grp.solvable.derived-subgroup]]
+    the same bracketing, applied to $[n,g]$ with $n$ in a normal subgroup $N$ and $g \in G$, shows that
+    $[n,g] \in N \cap G'$, and hence that a normal subgroup meeting the derived subgroup only in $e$ is
+    central, as in [[grp.solvable.normal-subgroup-without-commutators-central]].

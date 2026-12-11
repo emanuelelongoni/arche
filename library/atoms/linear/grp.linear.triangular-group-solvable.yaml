@@ -1,0 +1,23 @@
+id: grp.linear.triangular-group-solvable
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  **Theorem ($B_n(F)$ is solvable).** Let $n \ge 1$.
+
+  1. $U_n(F)^{(d)} = U_{n, 2^d}$ for every $d \ge 0$. So $U_n(F)$ is solvable, and its derived length is the least $d \ge 0$ with $2^d \ge n$.
+  2. $B_n(F)' \le U_n(F)$. So $B_n(F)$ is solvable, and its derived length is at most one more than that of $U_n(F)$.
+  3. If $F$ has more than two elements, then $B_n(F)' = U_n(F)$, and the derived length of $B_n(F)$ is exactly $1 + d$ for the least $d \ge 0$ with $2^d \ge n$.
+
+  Over $\mathbb{F}_2$ part 3 fails for every $n$. For $n \ge 2$, $B_n(\mathbb{F}_2)' \ne U_n(\mathbb{F}_2)$ ([[grp.linear.false-derived-subgroup-of-triangular-always-unitriangular]]). For $n = 1$ only the clause on the derived length fails: $B_1(\mathbb{F}_2) = \lbrace I \rbrace$ has derived length $0$, not $1 + 0$.
+source:
+  path: lessons/groups/linear/05-unitriangular-and-heisenberg.md
+  first: 235
+  last: 243
+references:
+- grp.linear.false-derived-subgroup-of-triangular-always-unitriangular
+relations:
+- relation: specialises
+  target: grp.solvable.solvable-group
+  reason: B_n(F) has the normal series 1 < U_n(F) < B_n(F) with U_n(F) nilpotent and B_n(F)/U_n(F) abelian,
+    and the derived series of U_n(F) is U_(n,1), U_(n,2), U_(n,4), ...

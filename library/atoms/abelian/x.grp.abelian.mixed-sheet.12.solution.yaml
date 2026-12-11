@@ -1,0 +1,37 @@
+id: x.grp.abelian.mixed-sheet.12.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** $\mathbb{Z}^2 / H_t \cong C_{\lvert 10 - t^2 \rvert}$. The two vectors form a basis exactly for $t = 3$ and $t = -3$.
+
+  Let $A = \begin{pmatrix} 2 & t \\ t & 5 \end{pmatrix}$, so that $H_t = R(A)$. Its determinant is $10 - t^2$, which is not $0$ because $10$ is not a square. So $\mathbb{Z}^2 / H_t$ is finite of order $N = \lvert 10 - t^2 \rvert$ ([[grp.abelian.index-is-determinant]]).
+
+  Let $d_1 \mid d_2$ be the diagonal entries of the Smith normal form of $A$. Then $d_1$ is the gcd of the entries of $A$, and $d_1 d_2 = \lvert \det A \rvert$ ([[grp.abelian.smith-normal-form-unique]], part 2). The entries include $2$ and $5$, so $d_1 = 1$ and $d_2 = N$. Hence $\mathbb{Z}^2 / H_t \cong C_1 \times C_N \cong C_N$ ([[grp.abelian.quotient-from-the-diagonal]]).
+
+  The vectors form a basis exactly when $H_t = \mathbb{Z}^2$, that is $N = 1$: $t^2 = 9$ or $t^2 = 11$, so $t = \pm 3$. For $t = 3$ the determinant is $10 - 9 = 1$.
+
+  *The principle.* For an $n \times n$ integer matrix with non-zero determinant, $\mathbb{Z}^n / R(A)$ is cyclic exactly when the gcd of the $(n-1) \times (n-1)$ minors is $1$: that gcd is $d_1 \cdots d_{n-1}$, and the quotient $C_{d_1} \times \cdots \times C_{d_n}$ with $d_1 \mid \cdots \mid d_n$ is cyclic exactly when $d_{n-1} = 1$. For $n = 2$ the minors in question are the entries.
+source:
+  path: lessons/groups/abelian/13-mixed-sheet.md
+  first: 545
+  last: 566
+solves: x.grp.abelian.mixed-sheet.12
+techniques:
+- atom: tech.diagonalise-the-relation-matrix
+  citation: '[[tech.diagonalise-the-relation-matrix]], with the diagonal read off the gcds of minors,
+    without carrying out the reduction.'
+references:
+- grp.abelian.bases-and-unimodular-matrices
+- grp.abelian.eg-diagonal-four-six
+- grp.abelian.index-is-determinant
+- grp.abelian.quotient-from-the-diagonal
+- grp.abelian.smith-normal-form-unique
+- tech.diagonalise-the-relation-matrix
+annotations:
+  technique_note:
+  - '[[tech.diagonalise-the-relation-matrix]], with the diagonal read off the gcds of minors, without
+    carrying out the reduction.'
+  related_uses:
+  - '[[grp.abelian.bases-and-unimodular-matrices]] is the case of determinant $\pm 1$; [[grp.abelian.eg-diagonal-four-six]]
+    is a quotient that is not cyclic.'

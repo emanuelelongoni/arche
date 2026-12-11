@@ -1,0 +1,32 @@
+id: x.grp.order.well-defined-map.10.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** A, E, C, D, G. Line B assumes the conclusion; line F is false.
+
+  A states the hypothesis. E rewrites it as memberships ([[grp.cosets.coset]]), and introduces $n$ and $m$, which C uses. C inserts $yy^{-1}$ to move $n$ past $y$; D refers to "this product", the product that C wrote down, so it must come directly after C, and it says why the new factor lies in $N$. G concludes, using the product of C and the membership of D, and that two left cosets sharing an element are equal. A must come first, E needs A, C needs $n$ and $m$ from E, D needs C, and G needs C and D; so the order is forced.
+
+  Line B uses the product of cosets as though it were already defined, which is what is being proved: it is circular. Line F is false in general: normality says $yN = Ny$ as sets, not that each element of $N$ commutes with $y$. In $S_3$ with $N = A_3$, $n = (1\,2\,3)$ and $y = (1\,2)$: $ny = (1\,3)$ and $yn = (2\,3)$.
+source:
+  path: lessons/groups/order/03-well-defined-map.md
+  first: 684
+  last: 709
+solves: x.grp.order.well-defined-map.10
+techniques:
+- atom: tech.check-well-definedness
+  citation: '[[tech.check-well-definedness]], [[tech.turn-coset-equality-into-membership]].'
+- atom: tech.turn-coset-equality-into-membership
+  citation: '[[tech.check-well-definedness]], [[tech.turn-coset-equality-into-membership]].'
+references:
+- grp.cosets.coset
+- grp.cosets.coset-multiplication-well-defined
+- grp.order.congruence-on-group
+- tech.check-well-definedness
+- tech.turn-coset-equality-into-membership
+annotations:
+  technique_note:
+  - '[[tech.check-well-definedness]], [[tech.turn-coset-equality-into-membership]].'
+  related_uses:
+  - The same computation, with the step "insert $yy^{-1}$", proves [[grp.cosets.coset-multiplication-well-defined]];
+    Proof B of [[grp.order.congruence-on-group]] reaches the same product with no representatives at all.

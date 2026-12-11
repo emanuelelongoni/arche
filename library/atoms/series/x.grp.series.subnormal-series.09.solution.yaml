@@ -1,0 +1,37 @@
+id: x.grp.series.subnormal-series.09.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Answer.** F, A, B, C, D, E, G. Lines X and Y do not belong.
+
+  F introduces $L$, which every other line uses. A starts the uniqueness argument with a subgroup $K$ of $L$; B continues with "its order", the order of $KH/H$ from A; C combines A and B; D draws the conclusion of C for every $K$. E uses D (that $H$ is characteristic) to move up one step, and G closes the induction with the chain E produces.
+
+  Line X is false in general: it claims that normality is transitive (Exercise 2). Line Y is false in general: $|H|$ need not be a prime power. This is Proof A of [[grp.series.subnormal-coprime-index-normal]].
+source:
+  path: lessons/groups/series/01-subnormal-series.md
+  first: 513
+  last: 540
+solves: x.grp.series.subnormal-series.09
+techniques:
+- atom: tech.pass-through-a-characteristic-subgroup
+  citation: '[[tech.squeeze-by-coprime-divisibility]], [[tech.show-normal-by-uniqueness]], [[tech.pass-through-a-characteristic-subgroup]].'
+- atom: tech.show-normal-by-uniqueness
+  citation: '[[tech.squeeze-by-coprime-divisibility]], [[tech.show-normal-by-uniqueness]], [[tech.pass-through-a-characteristic-subgroup]].'
+- atom: tech.squeeze-by-coprime-divisibility
+  citation: '[[tech.squeeze-by-coprime-divisibility]], [[tech.show-normal-by-uniqueness]], [[tech.pass-through-a-characteristic-subgroup]].'
+references:
+- grp.series.minimal-normal-subgroup
+- grp.series.subnormal-coprime-index-normal
+- grp.sylow.normal-iff-unique
+- grp.sylow.order-pqr
+- tech.pass-through-a-characteristic-subgroup
+- tech.show-normal-by-uniqueness
+- tech.squeeze-by-coprime-divisibility
+annotations:
+  technique_note:
+  - '[[tech.squeeze-by-coprime-divisibility]], [[tech.show-normal-by-uniqueness]], [[tech.pass-through-a-characteristic-subgroup]].'
+  related_uses:
+  - The squeeze of lines A to C also shows that a normal Sylow subgroup is the only one of its order ([[grp.sylow.normal-iff-unique]]);
+    passing normality through a characteristic subgroup is the key step of [[grp.sylow.order-pqr]] and
+    of [[grp.series.minimal-normal-subgroup]].

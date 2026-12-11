@@ -1,0 +1,44 @@
+id: x.grp.solvable.schur-zassenhaus.06.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  *The normaliser.* $H \le N_G(H)$ and $G = NH$, so Dedekind's law gives $N_G(H) = N_G(H) \cap NH = (N_G(H) \cap N) H = N_N(H)\, H$.
+
+  *$N_N(H) = C_N(H)$.* If $n \in N$ commutes with every element of $H$, it normalises $H$. Conversely let $n \in N_N(H)$ and $h \in H$. The commutator $[n,h] = n h n^{-1} \cdot h^{-1}$ lies in $H$, since $n h n^{-1} \in H$; and $[n,h] = n \cdot h n^{-1} h^{-1}$ lies in $N$, since $h n^{-1} h^{-1} \in N$ by normality. So $[n,h] \in N \cap H = 1$, and $n$ commutes with $h$.
+
+  So $N_G(H) = H\, C_N(H)$, and $H \cap C_N(H) \le H \cap N = 1$, so $|N_G(H)| = |H||C_N(H)|$ by the product formula.
+
+  *The count.* $G$ acts by conjugation on the set of complements (a conjugate of a complement is a complement), and by hypothesis there is one orbit. By the orbit–stabiliser theorem the number of complements is
+
+  $$[G : N_G(H)] = \frac{|N||H|}{|H||C_N(H)|} = [N : C_N(H)],$$
+
+  which divides $|N|$ by Lagrange's theorem. The hypothesis holds whenever $N$ is a normal Hall subgroup and $N$ or $G/N$ is solvable, by the conjugacy theorem.
+source:
+  path: lessons/groups/solvable/07-schur-zassenhaus.md
+  first: 642
+  last: 665
+solves: x.grp.solvable.schur-zassenhaus.06
+techniques:
+- atom: tech.act-by-conjugation-on-subgroups
+  citation: '[[tech.apply-dedekind-modular-law]], [[tech.trap-a-commutator-in-two-normal-subgroups]] (here
+    one of the two subgroups, $H$, is only normalised by $n$, which is all the argument needs), [[tech.act-by-conjugation-on-subgroups]].'
+- atom: tech.apply-dedekind-modular-law
+  citation: '[[tech.apply-dedekind-modular-law]], [[tech.trap-a-commutator-in-two-normal-subgroups]] (here
+    one of the two subgroups, $H$, is only normalised by $n$, which is all the argument needs), [[tech.act-by-conjugation-on-subgroups]].'
+- atom: tech.trap-a-commutator-in-two-normal-subgroups
+  citation: '[[tech.apply-dedekind-modular-law]], [[tech.trap-a-commutator-in-two-normal-subgroups]] (here
+    one of the two subgroups, $H$, is only normalised by $n$, which is all the argument needs), [[tech.act-by-conjugation-on-subgroups]].'
+references:
+- grp.products.internal-direct-product
+- grp.sylow.counting
+- tech.act-by-conjugation-on-subgroups
+- tech.apply-dedekind-modular-law
+- tech.trap-a-commutator-in-two-normal-subgroups
+annotations:
+  technique_note:
+  - '[[tech.apply-dedekind-modular-law]], [[tech.trap-a-commutator-in-two-normal-subgroups]] (here one
+    of the two subgroups, $H$, is only normalised by $n$, which is all the argument needs), [[tech.act-by-conjugation-on-subgroups]].'
+  related_uses:
+  - '[[grp.sylow.counting]], where the number of Sylow subgroups is the index of a normaliser; [[grp.products.internal-direct-product]],
+    where the same commutator shows that two normal subgroups meeting only in $e$ commute.'

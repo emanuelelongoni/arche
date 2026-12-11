@@ -1,0 +1,31 @@
+id: x.grp.extensions.transfer.03.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** $V(r) = r^2$, $V(s) = r^2$, $V(rs) = e$. The kernel is $\lbrace e, r^2, rs, r^3 s \rbrace = \lbrace e, (1\,3)(2\,4), (1\,2)(3\,4), (1\,4)(2\,3) \rbrace$.
+
+  $K = \lbrace e, (1\,3)(2\,4), (2\,4), (1\,3) \rbrace$ is a Klein four-group, abelian, so $K' = \lbrace e \rbrace$. It has index $2$; take the transversal $e, r$. Recall $s r s = r^{-1}$, so $r^{-1} s = s r$ and $r^{-1} s r = s r^2$.
+
+  *$V(r)$.* $r \cdot e = r \cdot e$, factor $e$; $r \cdot r = r^2 = e \cdot r^2$, factor $r^2$. So $V(r) = r^2$.
+
+  *$V(s)$.* $s \in K$ fixes both cosets, since $K$ is normal. $s \cdot e = e \cdot s$, factor $s$; $s \cdot r = r \cdot (r^{-1} s r) = r \cdot s r^2$, factor $s r^2$. So $V(s) = s \cdot s r^2 = r^2$.
+
+  *$V(rs)$.* $V(rs) = V(r)V(s) = r^4 = e$.
+
+  So $V$ maps onto $\lbrace e, r^2 \rbrace$ and its kernel has order $4$. It contains $r^2$ (since $V(r^2) = V(r)^2 = e$) and $rs$, hence $rs \cdot r^2 = r^3 s$, and so it is $\lbrace e, r^2, rs, r^3 s \rbrace$. In permutations, $rs = (1\,2)(3\,4)$ and $r^3 s = (1\,4)(2\,3)$.
+source:
+  path: lessons/groups/extensions/06-transfer.md
+  first: 361
+  last: 384
+solves: x.grp.extensions.transfer.03
+techniques: []
+references: []
+annotations:
+  technique_note:
+  - None from the registry. The transfer named in the statement is computed on generators from the definition
+    and extended by the homomorphism property.
+  related_uses:
+  - The restriction of a transfer to a normal subgroup is a product of conjugates (Exercise 11), which
+    is what the computation of $V(s)$ shows. A transfer into a subgroup of index $2$ is studied in Exercise
+    5.

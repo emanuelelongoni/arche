@@ -1,0 +1,31 @@
+id: x.grp.products.complements-and-splitting.18.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** Step 4.
+
+  The product $nh \cdot n'h'$ is not $nn' \cdot hh'$: moving $h$ past $n'$ changes $n'$ into $hn'h^{-1}$, so
+
+  $$nh \cdot n'h' = n\, (h n' h^{-1})\, hh', \qquad \rho(nh \cdot n'h') = n\, \varphi_h(n') .$$
+
+  This equals $nn'$ for all choices exactly when $\varphi_h$ is the identity for every $h \in H$. A witness: in $S_3$ with $N = A_3$, $H = \langle (2\,3) \rangle$ and $r = (1\,2\,3)$, $\rho(r (2\,3)) = r$, but $(r (2\,3))^2 = e$, so $\rho$ would send the product to $e \ne r^2 = \rho(r(2\,3))\,\rho(r(2\,3))$.
+
+  Steps 1, 2 and 3 are correct ([[grp.products.semidirect-unique-factorisation]]), and step 5 would be correct if step 4 were. The map $\rho$, built from the given complement $H$, is a homomorphism only when $H$ is normal, that is, when $N$ is a direct factor with direct complement $H$; it is then the retraction that [[grp.products.retraction-gives-direct-factor]] asks for. That $N$ is a direct factor is not enough: in $S_3 \times S_3$ with $N = S_3 \times 1$ and $H$ the diagonal subgroup, $N$ is a direct factor, but $H$ does not commute with $N$ and $\rho$ is not a homomorphism.
+source:
+  path: lessons/groups/products/09-complements-and-splitting.md
+  first: 913
+  last: 940
+solves: x.grp.products.complements-and-splitting.18
+techniques: []
+references:
+- grp.products.false-complemented-is-direct-factor
+- grp.products.internal-semidirect-product
+- grp.products.retraction-gives-direct-factor
+- grp.products.semidirect-unique-factorisation
+annotations:
+  technique_note:
+  - None from the registry. The flaw is found by multiplying two elements in the form $nh$ and comparing.
+  related_uses:
+  - The same flaw underlies [[grp.products.false-complemented-is-direct-factor]]; the correct multiplication
+    rule is the content of [[grp.products.internal-semidirect-product]].

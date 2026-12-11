@@ -1,0 +1,25 @@
+id: grp.solvable.p-groups-solvable.proof-chain-of-normal-subgroups-of-every-order.comparison
+kind: comparison
+cluster: solvable
+status: draft
+body: '**Comparing the two proofs.** Proof A uses the centre and the closure of solvable groups under
+  extensions; it is the template of this whole lesson (find a solvable normal subgroup, induct on the
+  quotient). Proof B does not need the closure theorem at all: it writes down an abelian series. But it
+  borrows a stronger fact about $p$-groups, whose usual proof is itself an induction through the centre,
+  so the two proofs are closer than they look: the work done by the centre is in Proof A in plain view
+  and in Proof B inside a citation. Each idea leads further. Repeating Proof A''s step (divide by the
+  centre) without stopping gives the upper central series, and that it reaches $G$ is the statement that
+  finite $p$-groups are nilpotent ([[grp.nilpotent.p-groups-nilpotent]]). Proof B''s chain can even be
+  chosen with every term normal in $G$ (take a subgroup $Z$ of order $p$ inside the centre, which is normal
+  in $G$, choose such a chain for $G/Z$ by induction, and lift it through the correspondence theorem),
+  which is the statement that finite $p$-groups are supersolvable ([[grp.solvable.supersolvable-group]]).'
+source:
+  path: lessons/groups/solvable/05-orders-and-symmetric-groups.md
+  first: 215
+  last: 226
+source_proof_group:
+- grp.solvable.p-groups-solvable.proof-induct-through-the-centre
+- grp.solvable.p-groups-solvable.proof-chain-of-normal-subgroups-of-every-order
+references:
+- grp.nilpotent.p-groups-nilpotent
+- grp.solvable.supersolvable-group

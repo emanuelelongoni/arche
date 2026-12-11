@@ -1,0 +1,22 @@
+id: grp.sylow.order-60-sylow-numbers
+kind: statement
+cluster: sylow
+status: draft
+body: |-
+  **Theorem (Sylow numbers of a simple group of order $60$).** Let $G$ be a simple group of order $60 = 2^2 \cdot 3 \cdot 5$. Then
+
+  1. $G$ has no subgroup of index $2$, $3$ or $4$;
+  2. $n_5 = 6$, $n_3 = 10$ and $n_2 = 5$;
+  3. the normaliser of a Sylow $5$-, $3$- or $2$-subgroup has order $10$, $6$ or $12$ respectively.
+
+  Simplicity is needed for each value in part 2: $C_{60}$ has $n_5 = n_3 = n_2 = 1$, and $D_{30}$ has $n_2 = 15$ (Exercise 4).
+source:
+  path: lessons/groups/sylow/10-order-60-and-168.md
+  first: 183
+  last: 191
+references: []
+relations:
+- relation: uses
+  target: grp.sylow.order-12
+  reason: Proof A rules out n_2 = 15 by finding a subgroup of order 12 with two Sylow 2-subgroups, which
+    the theorem on order 12 forces to have a normal subgroup of order 3.

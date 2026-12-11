@@ -1,0 +1,35 @@
+id: x.grp.homs.aut-of-cyclic.08.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** $n = 15, 16, 20, 24, 30$. $\operatorname{Aut}(C_n) \cong C_2 \times C_4$ for $n = 15, 16, 20, 30$, and $\operatorname{Aut}(C_{24}) \cong C_2 \times C_2 \times C_2$.
+
+  By [[grp.homs.aut-of-cyclic]] we need $\varphi(n) = 8$. Write $n = \prod p^{a_p}$; then $\varphi(n) = \prod p^{a_p - 1}(p - 1)$ over the primes dividing $n$ ([[grp.foundations.totient-multiplicative]]). Each factor $p^{a_p - 1}(p - 1)$ divides $8$, so $p - 1$ divides $8$, and $p \in \lbrace 2, 3, 5 \rbrace$ (since $p - 1 \in \lbrace 1, 2, 4, 8 \rbrace$ gives $p \in \lbrace 2, 3, 5, 9 \rbrace$, and $9$ is not prime). For $p = 3$ the factor is $2 \cdot 3^{a - 1}$, which divides $8$ only for $a = 1$; for $p = 5$ the factor is $4 \cdot 5^{a-1}$, so $a = 1$. So $n = 2^a 3^b 5^c$ with $b, c \in \lbrace 0, 1 \rbrace$, and $\varphi(2^a) \cdot 2^b \cdot 4^c = 8$:
+
+  - $b = c = 1$: $\varphi(2^a) = 1$, so $a \in \lbrace 0, 1 \rbrace$: $n = 15, 30$.
+  - $b = 0$, $c = 1$: $\varphi(2^a) = 2$, so $a = 2$: $n = 20$.
+  - $b = 1$, $c = 0$: $\varphi(2^a) = 4$, so $a = 3$: $n = 24$.
+  - $b = c = 0$: $\varphi(2^a) = 8$, so $a = 4$: $n = 16$.
+
+  By [[grp.homs.units-mod-n-decomposition]]: $(\mathbb{Z}/15)^\times \cong C_2 \times C_4$; $(\mathbb{Z}/30)^\times \cong (\mathbb{Z}/15)^\times$, as $(\mathbb{Z}/2)^\times$ is trivial; $(\mathbb{Z}/20)^\times \cong (\mathbb{Z}/4)^\times \times (\mathbb{Z}/5)^\times \cong C_2 \times C_4$; $(\mathbb{Z}/24)^\times \cong (\mathbb{Z}/8)^\times \times (\mathbb{Z}/3)^\times \cong C_2 \times C_2 \times C_2$; and $(\mathbb{Z}/16)^\times \cong C_2 \times C_4$ by [[grp.homs.units-mod-power-of-two]]. None of the five is cyclic.
+source:
+  path: lessons/groups/homomorphisms/10-aut-of-cyclic.md
+  first: 635
+  last: 657
+solves: x.grp.homs.aut-of-cyclic.08
+techniques: []
+references:
+- grp.classification.order-up-to-15
+- grp.foundations.totient-multiplicative
+- grp.homs.aut-of-cyclic
+- grp.homs.units-mod-n-decomposition
+- grp.homs.units-mod-power-of-two
+annotations:
+  technique_note:
+  - None from the registry. The solution bounds the primes through the formula for $\varphi$ and runs
+    through the cases.
+  related_uses:
+  - 'The same search, for $\varphi(n) = 6$, gives $n = 7, 9, 14, 18$, all with cyclic unit groups; the
+    fact that no $n$ has $\operatorname{Aut}(C_n) \cong C_8$ is Exercise 14. Searches of this kind settle
+    many questions about small groups: [[grp.classification.order-up-to-15]].'

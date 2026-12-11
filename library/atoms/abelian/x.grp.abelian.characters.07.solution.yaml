@@ -1,0 +1,32 @@
+id: x.grp.abelian.characters.07.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** Step (4).
+
+  Step (4) treats $x^{j - j'}$ as $e$, but the equation only shows that $x^{j - j'}$ lies in $H$. It can be an element of $H$ other than $e$, and then $n$ need not divide $j - j'$. The other steps are correct as written; step (2) is harmless in itself, but the choice it makes is what step (4) cannot justify.
+
+  *An instance.* $G = C_4 = \langle x \rangle$, $H = \langle x^2 \rangle$, $\psi(x^2) = -1$, $w = 1$. The element $x^2$ is $h x^0$ with $h = x^2$ and also $h' x^2$ with $h' = e$, and the formula gives $\psi(x^2) w^0 = -1$ and $\psi(e) w^2 = 1$.
+
+  *The repair.* Let $m$ be the least positive integer with $x^m \in H$, and choose $w$ with $w^m = \psi(x^m)$; then $j - j'$ is a multiple of $m$, and the computation in Proof A of [[grp.abelian.character-extension]] shows that $\chi$ is well defined. In the instance, $m = 2$ and $w = \pm i$, and the two extensions are the characters $\chi_1$ and $\chi_3$ of $C_4$.
+source:
+  path: lessons/groups/abelian/08-characters.md
+  first: 778
+  last: 805
+solves: x.grp.abelian.characters.07
+techniques:
+- atom: tech.extend-a-homomorphism-one-element-at-a-time
+  citation: '[[tech.extend-a-homomorphism-one-element-at-a-time]].'
+references:
+- grp.abelian.character-extension
+- grp.abelian.cyclic-of-maximal-order-is-direct-factor.proof-extend-the-identity
+- grp.abelian.homomorphisms-into-divisible-extend
+- tech.extend-a-homomorphism-one-element-at-a-time
+annotations:
+  technique_note:
+  - '[[tech.extend-a-homomorphism-one-element-at-a-time]].'
+  related_uses:
+  - The same condition, that the image of $x$ must agree with the image of the least power of $x$ already
+    in the domain, is the step of [[grp.abelian.cyclic-of-maximal-order-is-direct-factor.proof-extend-the-identity]]
+    and of [[grp.abelian.homomorphisms-into-divisible-extend]].

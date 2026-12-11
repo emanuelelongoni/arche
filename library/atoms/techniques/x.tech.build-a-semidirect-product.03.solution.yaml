@@ -1,0 +1,42 @@
+id: x.tech.build-a-semidirect-product.03.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* An existence question with a factorisation $75 = 3 \cdot 5^2$ in plain view. The move asks for $N$, $H$ and a non-trivial action. The obvious cyclic choices fail, and the question is whether some other choice of $N$ succeeds.
+
+  **Answer.** $(\mathbb{Z}/5)^2 \rtimes C_3$, with the generator acting by the matrix $A$ with rows $(0, -1)$ and $(1, -1)$ over $\mathbb{F}_5$.
+
+  *The cyclic choices fail.* $\operatorname{Aut}(\mathbb{Z}/25)$ has $\varphi(25) = 20$ elements, and $3 \nmid 20$, so every action of $C_3$ on $\mathbb{Z}/25$ is trivial. $\operatorname{Aut}(\mathbb{Z}/3)$ has $2$ elements, and $2$ does not divide $25$, so no group of order $25$ acts non-trivially on $\mathbb{Z}/3$.
+
+  *Change $N$.* $\operatorname{Aut}((\mathbb{Z}/5)^2) = GL_2(\mathbb{F}_5)$ has $(25 - 1)(25 - 5) = 480 = 3 \cdot 160$ elements ([[grp.linear.order-of-gl]]), so it has an element of order $3$. An explicit one: over $\mathbb{F}_5$,
+
+  $$A = \begin{pmatrix} 0 & -1 \\ 1 & -1 \end{pmatrix}, \qquad A^2 = \begin{pmatrix} -1 & 1 \\ -1 & 0 \end{pmatrix}, \qquad A^3 = A^2 A = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}.$$
+
+  (The matrix comes from the polynomial $x^2 + x + 1$, which divides $x^3 - 1$.) So $b \mapsto A$ defines a non-trivial homomorphism $C_3 \to GL_2(\mathbb{F}_5)$, and $(\mathbb{Z}/5)^2 \rtimes C_3$ is a non-abelian group of order $75$.
+source:
+  path: lessons/techniques/build-a-semidirect-product.md
+  first: 317
+  last: 340
+solves: x.tech.build-a-semidirect-product.03
+techniques:
+- atom: tech.build-a-semidirect-product
+  citation: '[[tech.build-a-semidirect-product]], with [[tech.do-linear-algebra-over-fp]] to treat $\operatorname{Aut}((\mathbb{Z}/5)^2)$
+    as a group of matrices.'
+- atom: tech.do-linear-algebra-over-fp
+  citation: '[[tech.build-a-semidirect-product]], with [[tech.do-linear-algebra-over-fp]] to treat $\operatorname{Aut}((\mathbb{Z}/5)^2)$
+    as a group of matrices.'
+references:
+- grp.classification.eg-order-45-and-75
+- grp.linear.order-of-gl
+- grp.products.holomorph-of-elementary-abelian
+- tech.build-a-semidirect-product
+- tech.build-a-semidirect-product.eg-order-p-cubed
+- tech.do-linear-algebra-over-fp
+annotations:
+  technique_note:
+  - '[[tech.build-a-semidirect-product]], with [[tech.do-linear-algebra-over-fp]] to treat $\operatorname{Aut}((\mathbb{Z}/5)^2)$
+    as a group of matrices.'
+  related_uses:
+  - '[[grp.classification.eg-order-45-and-75]]; [[tech.build-a-semidirect-product.eg-order-p-cubed]],
+    where the move also succeeds only on a non-cyclic $N$; [[grp.products.holomorph-of-elementary-abelian]].'

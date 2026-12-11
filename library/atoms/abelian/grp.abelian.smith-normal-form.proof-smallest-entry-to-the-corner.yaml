@@ -1,0 +1,48 @@
+id: grp.abelian.smith-normal-form.proof-smallest-entry-to-the-corner
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **Proof A of the Smith normal form: bring the smallest entry to the corner.**
+
+  *Idea.* Among all matrices that elementary operations can reach from $A$, take one with a non-zero entry of the least possible absolute value, and move that entry to the corner. Minimality forces it to divide every entry, since otherwise one more operation would leave a smaller remainder. Clear its row and column, and repeat on what is left.
+
+  Call two matrices of the same size *equivalent* if one is obtained from the other by a finite sequence of elementary operations. This is an equivalence relation, since each operation is undone by another. If $B$ is equivalent to $A$, then $B = PAQ$ with $P$ and $Q$ products of elementary matrices, by part 3 of [[grp.abelian.relation-matrix]]. We prove by induction on $m \ge 1$: *for every $n \ge 1$, every $m \times n$ integer matrix is equivalent to a matrix in Smith normal form.*
+
+  If $A = 0$ it is in Smith normal form, with $r = 0$. Suppose $A \ne 0$. Every matrix equivalent to $A$ is non-zero, because an operation applied to the zero matrix gives the zero matrix and operations can be undone. So the absolute values of the non-zero entries of all matrices equivalent to $A$ form a non-empty set of positive integers; let $\mu$ be its least element, and let $B$ be a matrix equivalent to $A$ that has an entry equal to $\pm \mu$. Exchanging two rows and two columns moves this entry to position $(1, 1)$, and multiplying row 1 by $-1$ if necessary makes it $\mu$. Call the result $B = (b_{ij})$ again; it is equivalent to $A$ and $b_{11} = \mu$.
+
+  *Step 1: $\mu$ divides every entry of row 1 and of column 1.* Let $j \ge 2$ and divide: $b_{1j} = q\mu + \rho$ with $0 \le \rho < \mu$. Subtracting $q$ times column 1 from column $j$ gives a matrix equivalent to $A$ whose $(1, j)$ entry is $\rho$. If $\rho$ were not $0$, it would be a non-zero entry of absolute value less than $\mu$, against the choice of $\mu$. So $\rho = 0$. The same argument with rows in place of columns shows that $\mu$ divides $b_{i1}$ for every $i \ge 2$.
+
+  *Step 2: clear row 1 and column 1.* Subtract $b_{1j}/\mu$ times column 1 from column $j$ for each $j \ge 2$, and $b_{i1}/\mu$ times row 1 from row $i$ for each $i \ge 2$. The result is equivalent to $A$ and has the block form
+
+  $$\begin{pmatrix} \mu & 0 \\ 0 & B' \end{pmatrix},$$
+
+  where $B'$ has $m - 1$ rows and $n - 1$ columns (and is empty if $m = 1$ or $n = 1$).
+
+  *Step 3: $\mu$ divides every entry of $B'$.* Let $c$ be the entry of this matrix in row $i$ and column $j$, with $i, j \ge 2$. Adding row $i$ to row 1 gives a matrix equivalent to $A$ with $\mu$ in position $(1, 1)$ and $c$ in position $(1, j)$. Step 1, applied to this matrix, shows that $\mu$ divides $c$.
+
+  *Step 4: induction.* If $m = 1$ or $n = 1$, the matrix of Step 2 is $(\mu, 0, \dots, 0)$ or its transpose, which is in Smith normal form. Otherwise $B'$ has $m - 1 \ge 1$ rows, and by the induction hypothesis a sequence of elementary operations turns $B'$ into a matrix $D'$ in Smith normal form, with diagonal entries $d_2 \mid \cdots \mid d_r$ say. An operation on the rows or the columns of $B'$ is an operation on rows or columns $2, 3, \dots$ of the whole matrix, and it leaves row 1 and column 1 as they are, since their entries outside the corner are $0$. So $A$ is equivalent to
+
+  $$D = \begin{pmatrix} \mu & 0 \\ 0 & D' \end{pmatrix}.$$
+
+  Every entry of $D'$ is an integer combination of entries of $B'$, since operations only exchange rows or columns, change their sign, or add integer multiples of one to another. So $\mu$ divides every entry of $D'$, in particular $d_2$ if $r \ge 2$. With $d_1 = \mu$, the matrix $D$ is in Smith normal form. $\blacksquare$
+
+  *Read as an algorithm.* The least value $\mu$ is found by running Steps 1 to 3 on any matrix with its smallest non-zero entry in the corner: whenever a non-zero remainder appears, in Step 1 directly or after the row addition of Step 3, it becomes the new corner, and the least absolute value of a non-zero entry strictly decreases. Since that value is a positive integer, this happens only finitely often. When it stops, the matrix has the block form of Step 2 with a corner $c > 0$ that divides every entry. Then $c = \mu$. Indeed, if an integer divides every entry of a matrix, it divides every entry after any elementary operation, since each new entry is an integer combination of old ones; operations can be undone, so $c$ divides every entry of every matrix equivalent to $A$. So every non-zero entry of such a matrix has absolute value at least $c$, which gives $\mu \ge c$; and $c$ is itself an entry of a matrix equivalent to $A$, which gives $\mu \le c$. This is the same proof packaged as an induction on the least absolute value of a non-zero entry.
+source:
+  path: lessons/groups/abelian/10-smith-normal-form.md
+  first: 246
+  last: 275
+cited_uses:
+- atom: grp.abelian.relation-matrix
+  citation: '[[grp.abelian.relation-matrix]] (parts 3 and 5), the division algorithm in $\mathbb{Z}$,
+    and the fact of linear algebra that $PAQ$ has the rank of $A$, for the last sentence of the theorem.'
+legacy_target: grp.abelian.smith-normal-form
+references:
+- grp.abelian.relation-matrix
+annotations:
+  uses_note:
+  - '[[grp.abelian.relation-matrix]] (parts 3 and 5), the division algorithm in $\mathbb{Z}$, and the
+    fact of linear algebra that $PAQ$ has the rank of $A$, for the last sentence of the theorem.'
+  packaging:
+  - Induction on the number of rows, with an extremal choice (the least non-zero entry over all equivalent
+    matrices) at each step.

@@ -1,0 +1,20 @@
+id: grp.extensions.transfer-cycle-formula
+kind: statement
+cluster: extensions
+status: draft
+body: |-
+  **Theorem (computing the transfer along cycles).** Let $H$ have finite index $n$ in $G$ and let $g \in G$. By part 1 of [[grp.extensions.transfer]], $g$ permutes the $n$ left cosets of $H$; let its cycles have lengths $n_1, \dots, n_r$, and for each cycle choose an element $x_j \in G$ whose coset $x_j H$ lies in that cycle. Then:
+
+  1. $n_1 + \dots + n_r = n$;
+  2. $x_j^{-1} g^{n_j} x_j \in H$ for each $j$;
+  3. $V(g) = \left( x_1^{-1} g^{n_1} x_1 \right) \cdots \left( x_r^{-1} g^{n_r} x_r \right) H'$.
+source:
+  path: lessons/groups/extensions/06-transfer.md
+  first: 139
+  last: 145
+references:
+- grp.extensions.transfer
+relations:
+- relation: uses
+  target: grp.actions.coset-action
+  reason: The formula takes one factor for each cycle of g on the left cosets of H.

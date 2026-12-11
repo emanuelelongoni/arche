@@ -1,0 +1,20 @@
+id: grp.actions.commuting-pairs
+kind: statement
+cluster: actions
+status: draft
+body: |-
+  **Theorem (commuting pairs and the number of classes).** Let $G$ be a finite group with $k$ conjugacy classes. Then the number of ordered pairs $(x, y) \in G \times G$ with $xy = yx$ is $k|G|$. Equivalently, $k$ is the average order of a centraliser:
+
+  $$k = \frac{1}{|G|} \sum_{x \in G} |C_G(x)| .$$
+
+  So the probability that two elements of $G$, chosen independently and uniformly, commute is $k / |G|$. How large that probability can be for a non-abelian group (at most $5/8$) is left to a later lesson of this cluster, on classes and subgroups.
+source:
+  path: lessons/groups/actions/10-orbit-counting.md
+  first: 166
+  last: 172
+references: []
+relations:
+- relation: specialises
+  target: grp.actions.orbit-counting
+  reason: For G acting on itself by conjugation the orbits are the conjugacy classes and Fix(g) is the
+    centraliser of g, so the lemma says that the number of classes is the average order of a centraliser.

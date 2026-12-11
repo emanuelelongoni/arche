@@ -1,0 +1,67 @@
+id: x.grp.sylow.order-pq.14.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  **Answer.** (a) $21$, $3$, $6$, $30$, $24$, $40$. (b), (c) $|G(m, n, t)| = n \cdot \gcd(m,\ t^n - 1)$. (d) Exactly when $t^n \equiv 1 \pmod m$.
+
+  *A line of development.* In each case of (a) the formula $b^j a b^{-j} = a^{t^j}$ with $j = n$ gives $a = a^{t^n}$, so $a^{t^n - 1} = e$ as well as $a^m = e$. So the order of $a$ divides $d = \gcd(m, t^n - 1)$, and one is led to guess that the group is "the group of order $nd$ with $a$ of order $d$":
+
+  | $(m, n, t)$ | $t^n - 1$ | $d = \gcd(m, t^n - 1)$ | $n d$ |
+  |---|---|---|---|
+  | $(7, 3, 2)$ | $7$ | $7$ | $21$ |
+  | $(7, 3, 3)$ | $26$ | $1$ | $3$ |
+  | $(9, 2, 4)$ | $15$ | $3$ | $6$ |
+  | $(15, 2, 4)$ | $15$ | $15$ | $30$ |
+  | $(12, 2, 5)$ | $24$ | $12$ | $24$ |
+  | $(10, 4, 3)$ | $80$ | $10$ | $40$ |
+
+  *Proof of the formula.* Write $G = G(m, n, t)$ and $d = \gcd(m, t^n - 1)$, with the convention $\gcd(m, 0) = m$.
+
+  *Step 1: $a^d = e$ in $G$.* As in Step 1 of Proof A of the theorem on the presented groups, $b a b^{-1} = a^t$ gives $b^j a b^{-j} = a^{t^j}$ for $j \ge 0$. With $j = n$ and $b^n = e$: $a^{t^n - 1} = e$. Write $d = um + v(t^n - 1)$ with integers $u, v$; then $a^d = (a^m)^u (a^{t^n - 1})^v = e$.
+
+  *Step 2: $|G| \le nd$.* Because $a^d = e$ and $b^n = e$, the element $a^i b^j$ depends only on $i$ modulo $d$ and $j$ modulo $n$. The set $S$ of these elements has at most $nd$ members, contains $e$, and satisfies $aS \subseteq S$ and $bS \subseteq S$, since $a \cdot a^i b^j = a^{i+1} b^j$ and $b \cdot a^i b^j = a^{ti} b^{j+1}$; it is also closed under multiplication by $a^{-1} = a^{d-1}$ and $b^{-1} = b^{n-1}$. So $S = G$.
+
+  *Step 3: $|G| \ge nd$.* Since $d$ divides $t^n - 1$, we have $t \cdot t^{n-1} \equiv 1 \pmod d$, so $t$ is invertible modulo $d$. On $X = \mathbb{Z}/d \times \mathbb{Z}/n$ define $A(i, j) = (i + 1, j)$ and $B(i, j) = (ti, j + 1)$; both are bijections. Then $A^m$ is the identity because $d$ divides $m$; $B^n(i, j) = (t^n i, j + n) = (i, j)$ because $t^n \equiv 1 \pmod d$; and $B A B^{-1}(i, j) = (i + t, j) = A^t(i, j)$. By von Dyck's theorem there is a homomorphism from $G$ to the group of permutations of $X$ with $a \mapsto A$ and $b \mapsto B$. The image of $a^i b^j$ sends $(0, 0)$ to $(i, j)$, so the $nd$ elements $a^i b^j$ with $0 \le i < d$, $0 \le j < n$ are distinct.
+
+  So $|G| = nd$.
+
+  (d) $n \cdot \gcd(m, t^n - 1) = nm$ exactly when $m$ divides $t^n - 1$.
+
+  *What else a reader might find.* For $m = q$ prime the order is $nq$ or $n$, according as $t^n \equiv 1 \pmod q$ or not; this is part 2 of [[grp.sylow.order-pq-presentation]] together with [[grp.sylow.false-presentation-with-any-t]]. The formula also covers $t = 0$, where $a = e$ and the order is $n = n \cdot \gcd(m, -1)$. If $m \mid t^n - 1$ and $k$ is coprime to $n$, the argument of Step 4 of Proof A shows $G(m, n, t^k) \cong G(m, n, t)$. Whether two values of $t$ that are not related in this way give isomorphic groups is a different and harder question; the two false statements on composite exponent and composite modulus show that the answer can be no.
+source:
+  path: lessons/groups/sylow/06-order-pq.md
+  first: 891
+  last: 936
+solves: x.grp.sylow.order-pq.14
+techniques:
+- atom: tech.act-on-normal-forms
+  citation: '[[tech.tabulate-and-guess]] in (a) and (b); [[tech.bezout-on-exponents]] in Step 1; [[tech.rewrite-to-a-normal-form]]
+    in Step 2; [[tech.act-on-normal-forms]] in Step 3.'
+- atom: tech.bezout-on-exponents
+  citation: '[[tech.tabulate-and-guess]] in (a) and (b); [[tech.bezout-on-exponents]] in Step 1; [[tech.rewrite-to-a-normal-form]]
+    in Step 2; [[tech.act-on-normal-forms]] in Step 3.'
+- atom: tech.rewrite-to-a-normal-form
+  citation: '[[tech.tabulate-and-guess]] in (a) and (b); [[tech.bezout-on-exponents]] in Step 1; [[tech.rewrite-to-a-normal-form]]
+    in Step 2; [[tech.act-on-normal-forms]] in Step 3.'
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.tabulate-and-guess]] in (a) and (b); [[tech.bezout-on-exponents]] in Step 1; [[tech.rewrite-to-a-normal-form]]
+    in Step 2; [[tech.act-on-normal-forms]] in Step 3.'
+references:
+- grp.free.free-product
+- grp.free.metacyclic-by-generators
+- grp.free.reduced-words
+- grp.sylow.false-presentation-with-any-t
+- grp.sylow.order-pq-presentation
+- tech.act-on-normal-forms
+- tech.bezout-on-exponents
+- tech.rewrite-to-a-normal-form
+- tech.tabulate-and-guess
+annotations:
+  technique_note:
+  - '[[tech.tabulate-and-guess]] in (a) and (b); [[tech.bezout-on-exponents]] in Step 1; [[tech.rewrite-to-a-normal-form]]
+    in Step 2; [[tech.act-on-normal-forms]] in Step 3.'
+  related_uses:
+  - Part (d) is the statement [[grp.free.metacyclic-by-generators]]. The pair "normal form for the upper
+    bound, action on the normal forms for the lower bound" is how the reduced words of a free group are
+    shown to be distinct ([[grp.free.reduced-words]]) and how a free product gets its normal form ([[grp.free.free-product]]).

@@ -1,0 +1,18 @@
+id: grp.abelian.false-order-exponent-and-rank-determine.witness
+kind: witness
+cluster: abelian
+status: draft
+body: |-
+  $G = C_2 \times C_8 \times C_8$ and $H = C_4 \times C_4 \times C_8$. Both have order $128$, exponent $8$ and three invariant factors, so both need exactly three generators ([[grp.abelian.generators-and-invariant-factors]]). They are not isomorphic: they are different divisor chains ([[grp.abelian.invariant-factors]], part 2), and a count shows it, $|G[4]| = 2 \cdot 4 \cdot 4 = 32$ against $|H[4]| = 4 \cdot 4 \cdot 4 = 64$ ([[grp.abelian.size-of-killed-subgroup]]). No smaller order has a witness (script-checked), so $128$ is the least.
+
+  *Where the argument fails.* With $r \ge 3$, the order and the exponent fix only the product $d_1 \cdots d_{r-1}$ and the last term, and the terms before the last can be redistributed: $2 \cdot 8 = 4 \cdot 4$. For a $2$-group the type is a partition, and the data are its sum, its largest part and its number of parts; the partitions $3 + 3 + 1$ and $3 + 2 + 2$ of $7$ agree in all three, and no smaller number has two such partitions. Compare [[grp.abelian.false-same-order-and-exponent-isomorphic]], with one datum fewer.
+source:
+  path: lessons/groups/abelian/07-invariant-factors.md
+  first: 444
+  last: 452
+refutes: grp.abelian.false-order-exponent-and-rank-determine
+references:
+- grp.abelian.false-same-order-and-exponent-isomorphic
+- grp.abelian.generators-and-invariant-factors
+- grp.abelian.invariant-factors
+- grp.abelian.size-of-killed-subgroup

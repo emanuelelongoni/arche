@@ -1,0 +1,16 @@
+id: grp.sylow.false-even-order-index-two.witness
+kind: witness
+cluster: sylow
+status: draft
+body: |-
+  $A_4$, of order $12$, has no subgroup of order $6$ ([[grp.permutations.a4-no-subgroup-of-order-6]]). It is the smallest witness: the even orders below $12$ are $2, 4, 8$, prime powers, where a subgroup of index $2$ exists ([[grp.pgroups.maximal-subgroups]]), and $6, 10$, which are twice an odd number.
+
+  *Where the argument fails.* Left multiplication by $t = (1\,2)(3\,4)$ swaps the twelve elements of $A_4$ in six pairs, an even permutation; in fact every element of $A_4$ acts on $A_4$ by an even permutation, so the sign gives nothing. The parity count needs the number $k$ of pairs to be odd.
+source:
+  path: lessons/groups/sylow/09-no-simple-below-60.md
+  first: 482
+  last: 490
+refutes: grp.sylow.false-even-order-index-two
+references:
+- grp.permutations.a4-no-subgroup-of-order-6
+- grp.pgroups.maximal-subgroups

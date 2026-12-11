@@ -1,0 +1,58 @@
+id: grp.products.semidirect-product-is-a-group.proof-realise-as-permutations
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof B: realise the pairs as permutations of $N$ with a label.**
+
+  *Idea.* Read the pair $(n, h)$ as the bijection $x \mapsto n\, \varphi_h(x)$ of $N$, labelled by $h$. Composing two such labelled bijections gives the labelled bijection of the twisted product, so the twisted product is composition of maps in disguise, and composition is associative.
+
+  For $(n, h) \in N \times H$ let $\rho_{n, h} : N \to N$ be the map $x \mapsto n\, \varphi_h(x)$. It is the composite of the bijection $\varphi_h$ with the left translation $x \mapsto nx$, which is a bijection with inverse $x \mapsto n^{-1}x$; so $\rho_{n, h}$ lies in $\operatorname{Sym}(N)$, the group of bijections of $N$ under composition ([[grp.foundations.symmetric-group-of-set]]). Let $P = \operatorname{Sym}(N) \times H$, the direct product, and define
+
+  $$R : N \times H \to P, \qquad R(n, h) = (\rho_{n, h},\ h) .$$
+
+  *$R$ is injective.* The pair $(n, h)$ can be read off from $R(n, h)$: $h$ is its second coordinate, and $n = n\, \varphi_h(e) = \rho_{n,h}(e)$, since $\varphi_h(e) = e$.
+
+  *$R$ turns the twisted product into the product of $P$.* For $x \in N$,
+
+  $$\rho_{n_1, h_1}\bigl(\rho_{n_2, h_2}(x)\bigr) = n_1\, \varphi_{h_1}\bigl(n_2\, \varphi_{h_2}(x)\bigr) = n_1\, \varphi_{h_1}(n_2)\, \varphi_{h_1 h_2}(x) = \rho_{\,n_1 \varphi_{h_1}(n_2),\ h_1 h_2}(x) ,$$
+
+  where the middle step uses that $\varphi_{h_1}$ is a homomorphism of $N$ and that $\varphi_{h_1} \circ \varphi_{h_2} = \varphi_{h_1 h_2}$. So $R(n_1, h_1)\, R(n_2, h_2) = R\bigl((n_1, h_1)(n_2, h_2)\bigr)$, the product on the right being the twisted one.
+
+  *The image $S$ of $R$ is a subgroup of $P$.* It contains $R(e, e) = (\mathrm{id}_N, e)$, the identity of $P$, and is closed under products by the last paragraph. It is closed under inverses: the inverse of $\rho_{n,h}$ is $x \mapsto \varphi_h^{-1}(n^{-1} x) = \varphi_{h^{-1}}(n^{-1})\, \varphi_{h^{-1}}(x)$, which is $\rho_{\varphi_{h^{-1}}(n^{-1}),\ h^{-1}}$, so $R(n, h)^{-1} = R\bigl(\varphi_{h^{-1}}(n^{-1}), h^{-1}\bigr)$.
+
+  *Transport.* So $R$ is a bijection from $N \times H$ onto the group $S$ that turns the twisted product into the product of $S$. Every group law carries back along it. For associativity, $R((xy)z) = R(x)R(y)R(z) = R(x(yz))$ and $R$ is injective. For the identity, $R((e,e)x) = R(x) = R(x(e,e))$. For inverses, $R\bigl((n,h)\, y\bigr) = R(e, e)$ for $y = (\varphi_{h^{-1}}(n^{-1}), h^{-1})$, and likewise $R(y\,(n, h)) = R(e,e)$. Hence $N \rtimes_\varphi H$ is a group and $R$ is an isomorphism from it onto $S$. The order is $|N \times H|$, as in Proof A. $\blacksquare$
+source:
+  path: lessons/groups/products/07-semidirect-product.md
+  first: 284
+  last: 309
+cited_uses:
+- atom: grp.foundations.symmetric-group-of-set
+  citation: '[[grp.products.semidirect-product]], [[grp.foundations.symmetric-group-of-set]], [[grp.products.direct-product]],
+    [[grp.foundations.transport-of-structure]].'
+- atom: grp.foundations.transport-of-structure
+  citation: '[[grp.products.semidirect-product]], [[grp.foundations.symmetric-group-of-set]], [[grp.products.direct-product]],
+    [[grp.foundations.transport-of-structure]].'
+- atom: grp.products.direct-product
+  citation: '[[grp.products.semidirect-product]], [[grp.foundations.symmetric-group-of-set]], [[grp.products.direct-product]],
+    [[grp.foundations.transport-of-structure]].'
+- atom: grp.products.semidirect-product
+  citation: '[[grp.products.semidirect-product]], [[grp.foundations.symmetric-group-of-set]], [[grp.products.direct-product]],
+    [[grp.foundations.transport-of-structure]].'
+legacy_target: grp.products.semidirect-product-is-a-group
+references:
+- grp.foundations.symmetric-group-of-set
+- grp.foundations.transport-of-structure
+- grp.products.direct-product
+- grp.products.semidirect-product
+annotations:
+  uses_note:
+  - '[[grp.products.semidirect-product]], [[grp.foundations.symmetric-group-of-set]], [[grp.products.direct-product]],
+    [[grp.foundations.transport-of-structure]].'
+  packaging:
+  - 'Direct: an injective map into a known group, with the structure carried back.'
+relations:
+- relation: illuminates
+  target: grp.products.holomorph-as-normaliser
+  reason: Proof B places N x| H inside Sym(N) x H through the maps x -> n phi_h(x); for H = Aut(N) these
+    maps form the normaliser of the left translations.

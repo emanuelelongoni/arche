@@ -1,0 +1,19 @@
+id: grp.linear.primitive-iff-maximal-stabiliser
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  **Theorem (blocks and the subgroups above a stabiliser).** Let $G$ act transitively on $X$, let $X$ have at least two points, and let $x \in X$.
+
+  1. If $H$ is a subgroup with $G_x \le H \le G$, then $H \cdot x$ is a block containing $x$.
+  2. If $B$ is a block containing $x$, then $G_B = \lbrace g \in G : gB = B \rbrace$ is a subgroup with $G_x \le G_B \le G$.
+  3. The maps $H \mapsto H \cdot x$ and $B \mapsto G_B$ are inverse to one another: $G_{H \cdot x} = H$ and $G_B \cdot x = B$. Under them $G_x$ corresponds to $\lbrace x \rbrace$ and $G$ to $X$.
+  4. The action is primitive if and only if $G_x$ is a maximal subgroup of $G$.
+
+  This is [[grp.permutations.primitive-iff-stabiliser-maximal]]; it is proved here because every later proof of this lesson uses statement 4. Transitivity is used in the second half of statement 3, to get $G_B \cdot x = B$, and in statement 4. The hypothesis that $X$ has at least two points is used only in statement 4, to know that $G_x \ne G$.
+source:
+  path: lessons/groups/linear/09-iwasawa.md
+  first: 207
+  last: 216
+references:
+- grp.permutations.primitive-iff-stabiliser-maximal

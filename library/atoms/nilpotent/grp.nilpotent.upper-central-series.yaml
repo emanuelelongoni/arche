@@ -1,0 +1,20 @@
+id: grp.nilpotent.upper-central-series
+kind: definition
+cluster: nilpotent
+status: draft
+body: |-
+  **Definition and proposition (the upper central series).** Put $Z_0(G) = 1$. When $Z_i(G)$ is a normal subgroup, let $Z_{i+1}(G)$ be the preimage of $Z(G/Z_i(G))$ under the quotient map $G \to G/Z_i(G)$, so that
+
+  $$Z_{i+1}(G)/Z_i(G) = Z\big(G/Z_i(G)\big) .$$
+
+  Write $Z_i$ for $Z_i(G)$. Then:
+
+  1. Each $Z_i$ is a normal subgroup of $G$, so the definition continues for every $i$; $Z_1 = Z(G)$; and $Z_i \le Z_{i+1}$.
+  2. (*Element criterion.*) $x \in Z_{i+1}$ if and only if $[x, g] \in Z_i$ for every $g \in G$. In particular $[Z_{i+1}, G] \le Z_i$.
+  3. (*Quotients by terms.*) $Z_i(G/Z_k) = Z_{i+k}/Z_k$ for all $i, k \ge 0$.
+  4. (*Stalling.*) If $Z_k = Z_{k+1}$ for some $k$, then $Z_i = Z_k$ for every $i \ge k$.
+source:
+  path: lessons/groups/nilpotent/01-central-series.md
+  first: 110
+  last: 121
+references: []

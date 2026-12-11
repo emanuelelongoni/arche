@@ -1,0 +1,37 @@
+id: x.grp.actions.actions.02.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** $66$ actions, of which $20$ are faithful.
+
+  Let $C_6 = \langle c \rangle$. An action is a homomorphism $C_6 \to S_5$, and such a homomorphism is fixed by the image $\pi$ of $c$, which can be any permutation with $\pi^6 = e$; the action is faithful exactly when $\pi$ has order $6$ (as in Exercise 1). The condition $\pi^6 = e$ holds exactly when the order of $\pi$ divides $6$, and the order of a permutation is the least common multiple of its cycle lengths ([[grp.permutations.order-from-cycle-type]]). So we count the permutations of five points whose cycle lengths have least common multiple $1$, $2$, $3$ or $6$:
+
+  | Cycle lengths other than $1$ | Order | How many |
+  |---|---|---|
+  | none | $1$ | $1$ |
+  | $2$ | $2$ | $\binom{5}{2} = 10$ |
+  | $2, 2$ | $2$ | $5 \times 3 = 15$ |
+  | $3$ | $3$ | $\binom{5}{3} \times 2 = 20$ |
+  | $3, 2$ | $6$ | $\binom{5}{3} \times 2 \times 1 = 20$ |
+
+  For two transpositions: choose the fixed point ($5$ ways), then split the other four into two pairs ($3$ ways). For a $3$-cycle: choose its three points and one of the $2$ cyclic orders. For a $3$-cycle times a disjoint transposition: the transposition is forced by the $3$-cycle. The remaining cycle types of $S_5$, with a $4$-cycle (order $4$) or a $5$-cycle (order $5$), are excluded. The total is $1 + 10 + 15 + 20 + 20 = 66$, and the elements of order exactly $6$ number $20$.
+source:
+  path: lessons/groups/actions/01-actions.md
+  first: 346
+  last: 371
+solves: x.grp.actions.actions.02
+techniques:
+- atom: tech.pin-down-a-map-by-generator-images
+  citation: '[[tech.pin-down-a-map-by-generator-images]].'
+references:
+- grp.homs.aut-of-cyclic
+- grp.permutations.order-from-cycle-type
+- tech.pin-down-a-map-by-generator-images
+annotations:
+  technique_note:
+  - '[[tech.pin-down-a-map-by-generator-images]].'
+  related_uses:
+  - Counting homomorphisms by counting the possible images of the generators is how [[grp.homs.aut-of-cyclic]]
+    is computed. Exercise 14 asks for the fewest points on which a cyclic group of any order acts faithfully;
+    here $5$ points suffice for $C_6$.

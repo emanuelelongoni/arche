@@ -1,0 +1,26 @@
+id: grp.linear.eg-generators-for-q-2-3-4
+kind: example
+cluster: linear
+status: draft
+body: |-
+  **Example (the isomorphisms for $q = 2, 3, 4$ on generators).** Reading Möbius maps as permutations of the points of the line:
+
+  | group | Möbius map | permutation of the points |
+  |---|---|---|
+  | $PGL_2(\mathbb{F}_2)$, points $\infty, 0, 1$ | $z \mapsto z + 1$ | $(0\ 1)$ |
+  | | $z \mapsto 1/z$ | $(\infty\ 0)$ |
+  | | $z \mapsto z/(z + 1)$ | $(\infty\ 1)$ |
+  | $PGL_2(\mathbb{F}_3)$, points $\infty, 0, 1, 2$ | $z \mapsto z + 1$ | $(0\ 1\ 2)$ |
+  | | $z \mapsto -z$ | $(1\ 2)$ |
+  | | $z \mapsto 1/z$ | $(\infty\ 0)$ |
+  | | $z \mapsto -1/z$ | $(\infty\ 0)(1\ 2)$ |
+  | $PGL_2(\mathbb{F}_4)$, points $\infty, 0, 1, w, w + 1$ | $z \mapsto z + 1$ | $(0\ 1)(w\ \ w{+}1)$ |
+  | | $z \mapsto wz$ | $(1\ \ w\ \ w{+}1)$ |
+  | | $z \mapsto 1/z$ | $(\infty\ 0)(w\ \ w{+}1)$ |
+
+  Over $\mathbb{F}_2$ the three maps are the images of $E_{12}(1)$, of the matrix with rows $(0, 1), (1, 0)$, and of $E_{21}(1)$; they are the three transpositions. Over $\mathbb{F}_3$, the maps $z + 1$ and $-1/z$ have determinant $1$ and are even permutations, while $-z$ and $1/z$ have determinant $-1$, not a square, and are odd: the determinant modulo squares is the sign. Over $\mathbb{F}_4$ all three are even, as they must be, and they generate the group of even permutations of the five points.
+source:
+  path: lessons/groups/linear/11-exceptional-isomorphisms.md
+  first: 663
+  last: 680
+references: []

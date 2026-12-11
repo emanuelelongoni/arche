@@ -1,0 +1,35 @@
+id: x.grp.sylow.existence.14.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  (a) Let $P$ have order $p^n$, $n \ge 1$. Choose $x \in P$ with $x \ne e$. By Lagrange's theorem the order of $x$ divides $p^n$, so it is $p^j$ with $j \ge 1$. Then $y = x^{p^{j-1}}$ satisfies $y^p = x^{p^j} = e$, and $y \ne e$ because $p^{j-1} < p^j$, the order of $x$. The order of $y$ divides $p$ and is not $1$, so it is $p$.
+
+  (b) *Wielandt's proof* ([[grp.sylow.existence.proof-wielandt-subsets]]) uses the binomial congruence, the lemma on stabilisers of subsets and the orbit–stabiliser theorem; none of these uses Cauchy's theorem. So (a) gives a new proof of [[grp.actions.cauchy]].
+
+  *The embedding proof* ([[grp.sylow.existence.proof-embed-in-gl]]) uses Cayley's theorem, the order of $GL_N(\mathbb{F}_p)$ and the descent theorem, whose proof counts orbits on cosets. None uses Cauchy's theorem, so again (a) gives a new proof.
+
+  *The inductive proof* ([[grp.sylow.existence.proof-class-equation-induction]]) uses Cauchy's theorem for abelian groups, in the centre. So (a) proves Cauchy's theorem for all finite groups from the abelian case. That is not circular, and the abelian case has proofs of its own ([[grp.abelian.cauchy-abelian]]), but it is not a proof from nothing.
+
+  *The proof through a maximal $p$-subgroup* ([[grp.sylow.existence.proof-maximal-subgroup-index]]) rests on the lemma on the normaliser of a Sylow subgroup, which takes an element of order $p$ from Cauchy's theorem in a quotient $N_G(S)/S$. So (a) would be circular there.
+source:
+  path: lessons/groups/sylow/02-existence.md
+  first: 741
+  last: 765
+solves: x.grp.sylow.existence.14
+techniques: []
+references:
+- grp.abelian.cauchy-abelian
+- grp.actions.cauchy
+- grp.sylow.existence.proof-class-equation-induction
+- grp.sylow.existence.proof-embed-in-gl
+- grp.sylow.existence.proof-maximal-subgroup-index
+- grp.sylow.existence.proof-wielandt-subsets
+- grp.sylow.prime-power-subgroups
+annotations:
+  technique_note:
+  - None from the registry. Part (a) takes a power of an element; part (b) reads the *Uses* lines of the
+    proofs.
+  related_uses:
+  - The case $k = 1$ of [[grp.sylow.prime-power-subgroups]] is (a); Cauchy's theorem is proved directly
+    by counting tuples in [[grp.actions.cauchy]].

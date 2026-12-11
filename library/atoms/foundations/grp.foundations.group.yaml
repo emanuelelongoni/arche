@@ -1,0 +1,49 @@
+id: grp.foundations.group
+kind: definition
+cluster: foundations
+status: draft
+body: |-
+  **Definition (group).** The definition has three standard formulations, and they define the same thing.
+
+  *(a) One operation and three laws.* A *group* is a set $G$ together with a binary operation on $G$, that is a map $G \times G \to G$, written $(a, b) \mapsto ab$, such that:
+
+  - (G1) *associativity:* $(ab)c = a(bc)$ for all $a, b, c \in G$;
+  - (G2) *identity:* there is an element $e \in G$ with $ea = a$ and $ae = a$ for every $a \in G$;
+  - (G3) *inverses:* for each $a \in G$ there is an element $b \in G$ with $ab = e$ and $ba = e$.
+
+  *(b) Three operations.* A *group* is a set $G$ with three operations: a binary operation $(a, b) \mapsto ab$, a nullary operation, which is the choice of one element $e$, and a unary operation $a \mapsto a^{-1}$ from $G$ to $G$, such that for all $a, b, c \in G$:
+
+  $$(ab)c = a(bc), \qquad ea = a = ae, \qquad a a^{-1} = e = a^{-1} a .$$
+
+  These three are called the *group operations*. Each law is now an equation that holds for all elements, with no "there exists".
+
+  *(c) A monoid.* A *group* is a monoid (`grp.foundations.monoid`) in which every element is invertible, that is, has a two-sided inverse.
+
+  The element $e$ is the *identity* (or *neutral element*) of $G$, and $a^{-1}$ is the *inverse* of $a$.
+
+  *Why the three agree.* Formulation (b) gives (a) by forgetting that $e$ and $a \mapsto a^{-1}$ were named. Formulation (a) is (c) word for word: (G1) and (G2) say that $G$ is a monoid, and (G3) says that every element is invertible. From (c) back to (b): a monoid has only one two-sided neutral element (`grp.foundations.neutral-element-unique`), and an element of a monoid has only one two-sided inverse (`grp.foundations.inverse-in-a-monoid-unique`). So the identity and the map $a \mapsto a^{-1}$ are determined by the binary operation alone; naming them adds no information and needs no choice.
+
+  *Remarks.*
+
+  - A group is not empty, because (G2) puts $e$ in it.
+  - Both sides are asked for in (G2) and (G3). If the operation is commutative one side gives the other, but in general it does not (Case 2 above). Lesson 3 shows which one-sided versions are enough (`grp.foundations.one-sided-axioms`) and that mixing the sides, a left identity with right inverses, is not enough (`grp.foundations.false-left-identity-with-right-inverses`).
+  - Formulation (b) is the one to use for substructures. A subset of $G$ that contains $e$ and is closed under the product and under $a \mapsto a^{-1}$ is again a group under the restricted operation, because the three laws hold for all elements of $G$ and so for those of the subset. This is the subgroup test, [[grp.foundations.subgroup]]. A subset closed under the binary operation alone need not be a group: the positive integers under addition are closed and contain no identity (`grp.foundations.false-closed-subset-keeps-the-neutral-element`).
+source:
+  path: lessons/groups/foundations/02-group-axioms.md
+  first: 88
+  last: 114
+references:
+- grp.foundations.subgroup
+requires:
+- atom: grp.foundations.monoid
+  capability: read
+  reason: The group definition uses associative multiplication and its identity.
+- atom: grp.foundations.invertible-element
+  capability: read
+  reason: Each element must have a two-sided inverse.
+relations:
+- relation: specialises
+  target: grp.foundations.monoid
+  reason: In its third formulation a group is a monoid in which every element is invertible, so every
+    statement proved here for monoids (one neutral element, generalised associativity, the laws of powers,
+    one inverse per element, inverse of a product) holds in every group.

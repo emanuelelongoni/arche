@@ -1,0 +1,44 @@
+id: x.grp.free.reduced-words.15.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  (a) The neighbours of $\epsilon$ are the $2n$ words of one letter. Let $r \ne \epsilon$ end with the letter $z$. Its neighbours are its one shorter neighbour, $r$ less its last letter ([[grp.free.tree-of-reduced-words]], statement 1), and the words $r\, y$ that are reduced, which are those with $y \ne z^{-1}$: $2n - 1$ of them, all different and all longer than $r$. So $r$ has $1 + (2n - 1) = 2n$ neighbours.
+
+  (b) $\lambda_y$ is the map $\sigma_y$ of Proof A of uniqueness: if $r$ begins with $y^{-1}$, then $y\, r \to$ ($r$ less its first letter), which is reduced; otherwise $y\, r$ is reduced. So it is a permutation of the reduced words with inverse $\lambda_{y^{-1}}$ ([[grp.free.reduced-words.proof-van-der-waerden-action]]).
+
+  Let $r$ and $r\, z$ be neighbours, $r\, z$ reduced. By Exercise 11, $\rho(y\, r\, z) = \rho(\rho(y\, r)\, z) = \rho(s\, z)$ with $s = \lambda_y(r)$. By statement 2 of [[grp.free.tree-of-reduced-words]], $\rho(s\, z) = s \cdot z$ is a neighbour of $s$. So $\lambda_y(r\, z)$ is a neighbour of $\lambda_y(r)$. The same holds for $\lambda_{y^{-1}}$, the inverse.
+
+  (c) $\lambda_y(r) = \rho(y\, r)$ has length $\ell(r) + 1$ or $\ell(r) - 1$ by [[grp.free.reduced-product-length]] (with $c$ empty or a single letter), so $\lambda_y(r) \ne r$. Suppose $\lambda_y$ carried the edge with ends $r, s$ to itself. It moves every vertex, so $\lambda_y(r) = s$ and $\lambda_y(s) = r$, and then $\rho(y\, y\, r) = \rho(y\, \rho(y\, r)) = \lambda_y(s) = r$, using Exercise 11 for the first equality. So $y\, y\, r \sim r$. Concatenating with $r^{-1}$ on the right (Exercise 11 again) gives $y\, y\, r\, r^{-1} \sim r\, r^{-1}$. Now $r\, r^{-1} \sim \epsilon$ (it reduces to $\epsilon$ from the middle outwards), so by Exercise 11 once more $y\, y\, r\, r^{-1} \sim y\, y\, \epsilon = y\, y$. Chaining by transitivity, $y\, y \sim y\, y\, r\, r^{-1} \sim r\, r^{-1} \sim \epsilon$, so $y\, y \sim \epsilon$. But $y\, y$ is reduced and not empty, so it is not freely equivalent to $\epsilon$ ([[grp.free.free-equivalence-by-reduced-form]]). This contradiction shows that no edge is carried to itself. $\blacksquare$
+source:
+  path: lessons/groups/free/03-reduced-words.md
+  first: 857
+  last: 880
+solves: x.grp.free.reduced-words.15
+techniques:
+- atom: tech.act-on-normal-forms
+  citation: '[[tech.act-on-normal-forms]]: the maps $\lambda_y$ are the action of the letters on the reduced
+    words, and the solution checks that this action respects the tree.'
+references:
+- grp.free.cayley-graph
+- grp.free.free-equivalence-by-reduced-form
+- grp.free.free-group-acts-freely-on-its-tree
+- grp.free.nielsen-schreier
+- grp.free.reduced-product-length
+- grp.free.reduced-words.proof-van-der-waerden-action
+- grp.free.tree-of-reduced-words
+- tech.act-on-normal-forms
+annotations:
+  technique_note:
+  - '[[tech.act-on-normal-forms]]: the maps $\lambda_y$ are the action of the letters on the reduced words,
+    and the solution checks that this action respects the tree.'
+  related_uses:
+  - 'This is the case of a single letter of the fact that, once the free group is available, it acts on
+    its tree by automorphisms, freely and without inverting an edge ([[grp.free.free-group-acts-freely-on-its-tree]]).
+    Only "by automorphisms" follows from the letters, by composing the maps $\lambda_y$; freeness and
+    the absence of inversions need (c) for every non-empty reduced word $w$ in place of $y$. The argument
+    of (c) carries over, with one change: in place of "$y\, y$ is reduced and not empty" it needs $\rho(w\,
+    w) \ne \epsilon$, which holds because a non-empty reduced word is not equal to its formal inverse
+    (it would have a letter equal to its own inverse in the middle, or an inverse pair there). The action
+    of the whole group on its tree is the starting point of [[grp.free.nielsen-schreier]]; the tree is
+    the Cayley graph of the free group, in the sense of [[grp.free.cayley-graph]].'

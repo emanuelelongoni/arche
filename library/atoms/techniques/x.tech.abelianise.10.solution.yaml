@@ -1,0 +1,41 @@
+id: x.tech.abelianise.10.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* The number of homomorphisms to an abelian group depends only on the abelianisation, so any two groups with isomorphic abelianisations will do. That is the easy half. The hunt is for two such groups that are not isomorphic, and the move is useless for proving that: some invariant that the abelianisation does not see is needed.
+
+  **Answer.** $D_4$ and $Q_8$, of order $8$; no smaller order works.
+
+  $D_4^{\mathrm{ab}}$ and $Q_8^{\mathrm{ab}}$ are both Klein four-groups ([[grp.solvable.eg-derived-subgroup-of-dihedral-groups]], [[grp.solvable.eg-derived-subgroup-of-q8]]). So by [[grp.solvable.abelianisation-universal-property]] both groups have as many homomorphisms to $A$ as $V_4$ has. They are not isomorphic: $D_4$ has five elements of order $2$ ($r^2$ and the four reflections), and $Q_8$ has one, $-1$.
+
+  *No smaller order.* The groups of order at most $7$ are the cyclic groups, $V_4$ and $S_3$ ([[grp.classification.order-up-to-7]]), so the only orders below $8$ with two groups are $4$ and $6$. $C_4$ has $2$ homomorphisms to $C_2$ and $V_4$ has $4$. $C_6$ has $3$ homomorphisms to $C_3$ and $S_3$ has $1$.
+source:
+  path: lessons/techniques/abelianise.md
+  first: 444
+  last: 463
+solves: x.tech.abelianise.10
+techniques:
+- atom: tech.abelianise
+  citation: '[[tech.distinguish-by-an-invariant]], with [[tech.abelianise]] for the half that says the
+    counts agree.'
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.distinguish-by-an-invariant]], with [[tech.abelianise]] for the half that says the
+    counts agree.'
+references:
+- grp.classification.order-8
+- grp.classification.order-up-to-7
+- grp.solvable.abelianisation-universal-property
+- grp.solvable.eg-derived-subgroup-of-dihedral-groups
+- grp.solvable.eg-derived-subgroup-of-q8
+- grp.zoo.q8
+- tech.abelianise
+- tech.abelianise.false-same-image-means-conjugate
+- tech.distinguish-by-an-invariant
+annotations:
+  technique_note:
+  - '[[tech.distinguish-by-an-invariant]], with [[tech.abelianise]] for the half that says the counts
+    agree.'
+  related_uses:
+  - '[[grp.classification.order-8]]; [[tech.abelianise.false-same-image-means-conjugate]], the same blindness
+    inside one group; [[grp.zoo.q8]].'

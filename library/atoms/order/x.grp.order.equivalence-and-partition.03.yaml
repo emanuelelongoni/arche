@@ -1,0 +1,21 @@
+id: x.grp.order.equivalence-and-partition.03
+kind: problem
+cluster: order
+status: draft
+body: |-
+  The argument below claims: if $\sim$ is an equivalence relation on a group $G$ and the class of $e$ is a subgroup $H$, then every class of $\sim$ lies inside a left coset of $H$. Exactly one step is wrong. Which one, and why? Then give a group and an equivalence relation on it for which the conclusion fails, and name a condition on $\sim$ under which the wrong step becomes correct.
+
+  > (1) Let $x, y \in G$ with $x \sim y$.
+  > (2) Multiplying both sides on the left by $x^{-1}$ gives $x^{-1} x \sim x^{-1} y$, that is $e \sim x^{-1} y$.
+  > (3) So $x^{-1} y$ lies in the class of $e$, which is $H$.
+  > (4) So $y \in xH$. Since $x$ and $y$ were arbitrary, every element related to $x$ lies in $xH$.
+  > (5) So the class $[x]$ lies inside the left coset $xH$, for every $x \in G$.
+source:
+  path: lessons/groups/order/02-equivalence-and-partition.md
+  first: 480
+  last: 505
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

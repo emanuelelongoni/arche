@@ -1,0 +1,24 @@
+id: tech.build-a-semidirect-product.eg-smallest-non-abelian-odd-order
+kind: example
+cluster: techniques
+status: draft
+body: |-
+  **The smallest non-abelian group of odd order.** *Serves* [[grp.zoo.c7-c3]] and [[grp.zoo.false-odd-order-groups-are-abelian]].
+
+  *Every group of odd order less than $21$ is abelian, and there is a non-abelian group of order $21$.*
+
+  The odd numbers below $21$ are $1$, the primes $3, 5, 7, 11, 13, 17, 19$, and $9$ and $15$. A group of prime order is cyclic ([[grp.cosets.lagrange]]), a group of order $9 = 3^2$ is abelian ([[grp.pgroups.order-p-squared]]), and a group of order $15 = 3 \cdot 5$ is cyclic because $3$ does not divide $5 - 1$ ([[grp.sylow.order-pq]]). That disposes of every odd order below $21$, by theorems about all groups of those orders.
+
+  At $21 = 3 \cdot 7$ the move applies, since $3$ divides $7 - 1$: with $2^3 = 8 \equiv 1 \pmod 7$, the product $\mathbb{Z}/7 \rtimes C_3$ with $b$ acting as $\mu_2$ is non-abelian of order $21$. The other order of factors, $\mathbb{Z}/3 \rtimes C_7$, gives only the direct product, since $\operatorname{Aut}(\mathbb{Z}/3)$ has order $2$.
+
+  The disguise is that the question is about odd orders and does not mention products. The search runs through the orders one at a time, and at each one asks the move's question: is there a factorisation $|N||H|$ with a prime dividing both $|H|$ and $|\operatorname{Aut}(N)|$? The answer is first "yes" at $21$; the "no" answers below $21$ had to be confirmed by theorems from inside, because the move cannot prove non-existence.
+source:
+  path: lessons/techniques/build-a-semidirect-product.md
+  first: 162
+  last: 172
+references:
+- grp.cosets.lagrange
+- grp.pgroups.order-p-squared
+- grp.sylow.order-pq
+- grp.zoo.c7-c3
+- grp.zoo.false-odd-order-groups-are-abelian

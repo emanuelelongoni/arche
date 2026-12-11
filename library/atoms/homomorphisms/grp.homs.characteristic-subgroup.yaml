@@ -1,0 +1,33 @@
+id: grp.homs.characteristic-subgroup
+kind: definition
+cluster: homomorphisms
+status: draft
+body: |-
+  **Definition (invariant and characteristic subgroups).** Let $H \le G$.
+
+  - For an automorphism $f$ of $G$, $H$ is *invariant under $f$* if $f(H) \subseteq H$.
+  - $H$ is *characteristic in $G$* if it is invariant under every automorphism of $G$: $f(H) \subseteq H$ for all $f \in \operatorname{Aut}(G)$.
+
+  Three formulations are equivalent ([[grp.homs.characteristic-equivalent-forms]]): (a) $f(H) \subseteq H$ for every automorphism $f$; (b) $f(H) = H$ for every automorphism $f$; (c) for every automorphism $f$ of $G$, the restriction of $f$ to $H$ is an automorphism of $H$. Any of the three may be used as the definition.
+
+  A subgroup is normal exactly when it is invariant under every conjugation $c_g$, which are the inner automorphisms. So characteristic subgroups are normal ([[grp.homs.characteristic-implies-normal]]); the converse fails ([[grp.homs.false-normal-is-characteristic]]). The property that makes the notion useful is that it passes normality downwards, which normality itself does not: a characteristic subgroup of a normal subgroup is normal ([[grp.homs.characteristic-in-normal]]). The habit of reaching for this is a technique, [[tech.pass-through-a-characteristic-subgroup]], with its own lesson, [[lesson.tech.pass-through-a-characteristic-subgroup]].
+source:
+  path: lessons/groups/homomorphisms/11-characteristic-subgroups.md
+  first: 188
+  last: 197
+references:
+- grp.homs.characteristic-equivalent-forms
+- grp.homs.characteristic-implies-normal
+- grp.homs.characteristic-in-normal
+- grp.homs.false-normal-is-characteristic
+- lesson.tech.pass-through-a-characteristic-subgroup
+- tech.pass-through-a-characteristic-subgroup
+relations:
+- relation: uses
+  target: grp.homs.conjugation-automorphism
+  reason: A characteristic subgroup is normal because each conjugation c_g is an automorphism, so g H
+    g^{-1} = c_g(H) = H.
+- relation: contrasts-with
+  target: grp.cosets.normal-subgroup
+  reason: Normal, characteristic and fully invariant are invariance under Inn(G), Aut(G) and all endomorphisms;
+    the false statements give the smallest groups (V_4, D_4) where the three differ.

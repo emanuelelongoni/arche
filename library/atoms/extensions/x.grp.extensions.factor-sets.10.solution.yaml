@@ -1,0 +1,34 @@
+id: x.grp.extensions.factor-sets.10.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** False. The class of $Q_8$ over its centre contains none.
+
+  Write the sign table of the opening pair additively, $+ \mapsto 0$ and $- \mapsto 1$; this gives a normalised cocycle $f$ for $Q = V_4$ (the cosets $\bar 1, \bar\imath, \bar\jmath, \bar k$) and $A = \lbrace 1, -1 \rbrace \cong \mathbb{Z}/2$, with $f(\bar\imath, \bar\jmath) = 0$ and $f(\bar\jmath, \bar\imath) = 1$.
+
+  *Coboundaries are symmetric here.* For the trivial action, $(dc)(x, y) = c(x) + c(y) - c(xy)$, and $xy = yx$ in $V_4$, so $(dc)(x, y) = (dc)(y, x)$. Hence the quantity $f(x, y) - f(y, x)$ is the same for all cocycles in one class. For the class of $f$ it is $1$ at $(\bar\imath, \bar\jmath)$, so no cocycle in the class is symmetric.
+
+  *A second reason.* If $g$ is symmetric, the action is trivial and $Q$ is abelian, then $G_g$ is abelian: $(a, x)(b, y) = (a + b + g(x, y), xy) = (b + a + g(y, x), yx) = (b, y)(a, x)$. Cohomologous cocycles give equivalent extensions ([[grp.extensions.factor-set]]), whose middle groups are isomorphic; $Q_8$ is not abelian.
+source:
+  path: lessons/groups/extensions/03-factor-sets.md
+  first: 641
+  last: 660
+solves: x.grp.extensions.factor-sets.10
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.distinguish-by-an-invariant]]: $f(x, y) - f(y, x)$ is unchanged within a class, and
+    abelianness of the middle group is unchanged by equivalence.'
+references:
+- grp.extensions.central-extensions-of-c2-by-v4
+- grp.extensions.commutator-pairing
+- grp.extensions.factor-set
+- tech.distinguish-by-an-invariant
+annotations:
+  technique_note:
+  - '[[tech.distinguish-by-an-invariant]]: $f(x, y) - f(y, x)$ is unchanged within a class, and abelianness
+    of the middle group is unchanged by equivalence.'
+  related_uses:
+  - The quantity $f(x, y) - f(y, x)$ is the commutator of two lifts, and for central extensions of an
+    abelian group it is a bilinear invariant of the class ([[grp.extensions.commutator-pairing]]); the
+    classes of $H^2(V_4, \mathbb{Z}/2)$ are sorted by it in [[grp.extensions.central-extensions-of-c2-by-v4]].

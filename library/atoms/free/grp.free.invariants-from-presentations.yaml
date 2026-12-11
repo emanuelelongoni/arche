@@ -1,0 +1,30 @@
+id: grp.free.invariants-from-presentations
+kind: statement
+cluster: free
+status: draft
+body: |-
+  **Theorem (invariants that can be read off a presentation).**
+
+  1. Let $\theta \colon G_1 \to G_2$ be an isomorphism of groups and $H$ any group. Then $f \mapsto f \circ \theta$ is a bijection from $\mathrm{Hom}(G_2, H)$ to $\mathrm{Hom}(G_1, H)$, and it matches the homomorphisms onto $H$ with one another. Also $\theta(G_1') = G_2'$, so $\theta$ induces an isomorphism $G_1/G_1' \cong G_2/G_2'$ of the largest abelian quotients.
+  2. Let $G = \langle X \mid R \rangle$ with $X$ and $R$ finite, and let $H$ be a finite group. Then $\lvert \mathrm{Hom}(G, H) \rvert$ is the number of maps $\varphi \colon X \to H$ with $r(\varphi) = e$ for every $r \in R$, and it is found by testing the $\lvert H \rvert^{\lvert X \rvert}$ maps one by one. The largest abelian quotient is $\langle X \mid R \cup C \rangle$, with $C$ the set of commutators $x y x^{-1} y^{-1}$ of generators.
+  3. Let $G = \langle x_1, \dots, x_k \mid R \rangle$, let $p$ be a prime, and let $E_p$ be the matrix over the field $\mathbb{F}_p$ of $p$ elements with one row $(\varepsilon_1(r), \dots, \varepsilon_k(r))$ modulo $p$ for each $r \in R$, where $\varepsilon_i(r)$ is the exponent sum of $x_i$ in $r$. Then
+
+  $$\lvert \mathrm{Hom}(G, C_p) \rvert = p^{\,k - \operatorname{rank}(E_p)} .$$
+
+  So if two presentations give different numbers of homomorphisms into some finite group, or non-isomorphic largest abelian quotients, they present non-isomorphic groups. The converse fails for any fixed finite list of test groups ([[grp.free.false-equal-counts-on-a-few-groups-imply-isomorphic]]); for finite groups the counts into all finite groups together do decide ([[x.grp.free.tietze.17]]).
+source:
+  path: lessons/groups/free/10-tietze.md
+  first: 212
+  last: 222
+references:
+- grp.free.false-equal-counts-on-a-few-groups-imply-isomorphic
+- x.grp.free.tietze.17
+relations:
+- relation: uses
+  target: grp.free.homs-out-of-a-presentation
+  reason: The number of homomorphisms into a finite group is the number of solutions of the relators,
+    and into C_p it is the number of solutions of a linear system over the field of p elements.
+- relation: same-idea-as
+  target: grp.free.rank
+  reason: Free groups of different finite ranks are told apart by counting homomorphisms to C_2; statement
+    3 here is the same count for any finite presentation, with the rank of the exponent-sum matrix subtracted.

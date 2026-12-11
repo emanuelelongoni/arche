@@ -1,0 +1,36 @@
+id: grp.actions.orbit-counting
+kind: statement
+cluster: actions
+status: draft
+body: |-
+  **Theorem (counting orbits; the Cauchy–Frobenius lemma, also called Burnside's lemma).** Let a finite group $G$ act on a finite set $X$, and let $N$ be the number of orbits. Then
+
+  $$N = \frac{1}{|G|} \sum_{g \in G} |\mathrm{Fix}(g)| .$$
+
+  In words: the number of orbits is the average, over the elements of $G$, of the number of points each one fixes.
+
+  Both hypotheses are needed for the formula to say anything. If $G$ is infinite there is no average to take. If $G$ is finite and $X$ infinite, the identity fixes infinitely many points and every orbit is finite, so there are infinitely many orbits: both sides are infinite.
+source:
+  path: lessons/groups/actions/10-orbit-counting.md
+  first: 125
+  last: 133
+references: []
+relations:
+- relation: uses
+  target: grp.actions.fixed-points
+  reason: The number of orbits is the average over the group of the sizes of the sets Fix(g) defined here.
+- relation: contrasts-with
+  target: grp.actions.fixed-point-congruence
+  reason: Both relate fixed points to orbits. The congruence counts the points fixed by the whole of a
+    p-group, modulo p; orbit counting counts the orbits of any finite group exactly, from the points fixed
+    by each element. Exercise 6(c) shows that the number of orbits of a p-group need not be congruent
+    to |X| modulo p.
+- relation: contrasts-with
+  target: grp.actions.false-equal-fixed-point-counts-isomorphic
+  reason: The numbers |Fix(g)| determine the number of orbits, by the lemma, but they do not determine
+    the action up to isomorphism.
+- relation: specialises
+  target: grp.extensions.fixed-space-dimension
+  reason: For a permutation representation the character counts fixed points and the fixed vectors are
+    the vectors constant on orbits, so the formula for the dimension of the fixed space reads - the number
+    of orbits is the average number of fixed points.

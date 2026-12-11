@@ -1,0 +1,29 @@
+id: x.grp.products.complements-and-splitting.17.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **The missing step.** *The element $d(h)\, \varphi_h(d(k)) \cdot hk$ lies in $H_d$ if and only if $d(hk) = d(h)\, \varphi_h(d(k))$.*
+
+  *Reason.* If $d(hk) = d(h)\varphi_h(d(k))$, the element equals $d(hk)\, hk$, which is in $H_d$. Conversely, suppose it lies in $H_d$, so that $d(h)\varphi_h(d(k)) \cdot hk = d(l)\, l$ for some $l \in H$. Both sides are written as an element of $N$ times an element of $H$, and since $N \cap H = \lbrace e \rbrace$, such a factorisation is unique ([[grp.products.semidirect-unique-factorisation]]): from $m h' = m' h''$ follows $m'^{-1} m = h'' h'^{-1} \in N \cap H$. Hence $l = hk$ and $d(l) = d(h)\varphi_h(d(k))$, that is $d(hk) = d(h)\varphi_h(d(k))$.
+
+  Without the step, step 3 would only follow in one direction: the product would visibly lie in $H_d$ when the identity holds, but nothing would rule out its being $d(l)\, l$ for some other $l$.
+source:
+  path: lessons/groups/products/09-complements-and-splitting.md
+  first: 891
+  last: 912
+solves: x.grp.products.complements-and-splitting.17
+techniques:
+- atom: tech.choose-a-section-and-measure-its-failure
+  citation: '[[tech.choose-a-section-and-measure-its-failure]].'
+references:
+- grp.products.complements-and-crossed-homomorphisms
+- grp.products.internal-semidirect-product
+- grp.products.semidirect-unique-factorisation
+- tech.choose-a-section-and-measure-its-failure
+annotations:
+  technique_note:
+  - '[[tech.choose-a-section-and-measure-its-failure]].'
+  related_uses:
+  - This is the computation in Proof A of [[grp.products.complements-and-crossed-homomorphisms]]; the
+    same use of unique factorisation identifies the multiplication of [[grp.products.internal-semidirect-product]].

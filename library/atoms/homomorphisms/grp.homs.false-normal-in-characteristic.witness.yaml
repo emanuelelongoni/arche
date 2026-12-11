@@ -1,0 +1,24 @@
+id: grp.homs.false-normal-in-characteristic.witness
+kind: witness
+cluster: homomorphisms
+status: draft
+body: |-
+  In $A_4$, $V$ is characteristic ([[grp.homs.eg-alternating-four]]), $H = \lbrace e, (1\,2)(3\,4) \rbrace$ is normal in the abelian group $V$, and conjugation by $(1\,2\,3)$ carries $H$ to $\lbrace e, (1\,4)(2\,3) \rbrace$.
+
+  No smaller group will do. A witness needs a subgroup $H$ that is not normal in $G$, inside a characteristic subgroup $K \ne G$ (if $K = G$, then $H$ is normal in $G$ by hypothesis). In an abelian group every subgroup is normal, and the non-abelian groups of order less than $12$ are $S_3$, $D_4$, $Q_8$ and $D_5$ ([[grp.classification.order-up-to-15]]). In $Q_8$ every subgroup is normal ([[grp.homs.eg-six-small-groups]]). In each of $S_3$, $D_4$ and $D_5$, with rotation subgroup $\langle r \rangle$ and a reflection $s$, every characteristic subgroup other than $G$ lies in $\langle r \rangle$. For $S_3$ and $D_4$ this is the table of [[grp.homs.eg-six-small-groups]] (in $S_3$, $\langle r \rangle = A_3$). In $D_5$ ([[grp.zoo.dn]]) a subgroup containing a reflection $r^k s$ and any other non-identity element contains a non-trivial rotation (the product of two different reflections is one), hence, $5$ being prime, all of $\langle r \rangle$, and so it is $D_5$; and $\langle r^k s \rangle$ is not normal, since $r (r^k s) r^{-1} = r^{k+2} s$. So $H \le K \le \langle r \rangle$. But $\langle r \rangle$ is cyclic, so $H$ is the only subgroup of $\langle r \rangle$ of its order ([[grp.foundations.subgroups-of-cyclic]]) and is characteristic in $\langle r \rangle$ by part 2 of [[grp.homs.centre-characteristic]]; and $\langle r \rangle$ has index $2$, so it is normal in $G$ ([[grp.cosets.index-two-normal]]). By [[grp.homs.characteristic-in-normal]], $H$ is normal in $G$, a contradiction. So $A_4$, of order $12$, is a smallest witness; the script confirms this by a search of the groups of order at most $12$.
+
+  *Where the argument fails.* For $H$ to be normal in $G$, $H$ has to be carried onto itself by the restrictions to $K$ of the conjugations of $G$. Which automorphisms of $K$ these restrictions are depends only on $G$ and $K$, not on whether $K$ is merely normal or characteristic, and they may include automorphisms of $K$ that are not inner (here conjugation by $(1\,2\,3)$ restricts to a non-identity automorphism of the abelian group $V$, whose only inner automorphism is the identity). So strengthening the outer link changes nothing that the conclusion needs. Only strengthening the inner link, to $H$ characteristic in $K$, controls these restrictions: that is [[grp.homs.characteristic-in-normal]].
+source:
+  path: lessons/groups/homomorphisms/11-characteristic-subgroups.md
+  first: 468
+  last: 478
+refutes: grp.homs.false-normal-in-characteristic
+references:
+- grp.classification.order-up-to-15
+- grp.cosets.index-two-normal
+- grp.foundations.subgroups-of-cyclic
+- grp.homs.centre-characteristic
+- grp.homs.characteristic-in-normal
+- grp.homs.eg-alternating-four
+- grp.homs.eg-six-small-groups
+- grp.zoo.dn

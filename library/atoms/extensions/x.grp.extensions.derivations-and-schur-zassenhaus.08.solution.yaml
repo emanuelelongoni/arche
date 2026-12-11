@@ -1,0 +1,30 @@
+id: x.grp.extensions.derivations-and-schur-zassenhaus.08.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Step 5.** There is no such $c'$: it would need $c'(t) \in A$ with $2\, c'(t) = 2$, but $A = \lbrace 0, 2 \rbrace$ has order $2$, so $2b = 0$ for both $b \in A$. Multiplication by $n = |Q| = 2$ is the zero map of $A$, not a bijection, because $\gcd(|A|, |Q|) = 2$. (And the conclusion is false: the only element of order $2$ in $C_4$ is $2$, which lies in $A$.)
+
+  The other steps are correct. Step 3: $s(t) + s(t) = 2 = f(t, t) + s(e)$. Step 4 is item 2 of [[grp.extensions.order-kills-cohomology]], and here both sides vanish: $2 f(t, t) = 4 = 0$ and $(dc)(t, t) = c(t) + c(t) - c(e) = 4 = 0$. Step 6 would follow from step 5 by item 2 of [[grp.extensions.factor-set]].
+source:
+  path: lessons/groups/extensions/05-derivations-and-schur-zassenhaus.md
+  first: 620
+  last: 642
+solves: x.grp.extensions.derivations-and-schur-zassenhaus.08
+techniques:
+- atom: tech.average-over-the-group
+  citation: None from the registry. Each step is tested against the statement it cites; the failing step
+    is the division that [[tech.average-over-the-group]] needs.
+references:
+- grp.extensions.factor-set
+- grp.extensions.false-complements-are-conjugate
+- grp.extensions.false-every-extension-splits
+- grp.extensions.order-kills-cohomology
+- tech.average-over-the-group
+annotations:
+  technique_note:
+  - None from the registry. Each step is tested against the statement it cites; the failing step is the
+    division that [[tech.average-over-the-group]] needs.
+  related_uses:
+  - '[[grp.extensions.false-every-extension-splits]] is this extension; [[grp.extensions.false-complements-are-conjugate]]
+    shows the same failure of the division in the conjugacy half.'

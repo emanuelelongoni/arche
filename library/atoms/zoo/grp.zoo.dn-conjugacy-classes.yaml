@@ -1,0 +1,23 @@
+id: grp.zoo.dn-conjugacy-classes
+kind: statement
+cluster: zoo
+status: draft
+body: |-
+  **Theorem (conjugacy classes and centralisers).** Let $n \ge 3$.
+
+  1. The class of a rotation $r^k$ is $\lbrace r^k, r^{-k} \rbrace$. It has one element if $n$ divides $2k$ and two otherwise. Its centraliser is $D_n$ in the first case and $\langle r \rangle$ in the second.
+  2. The class of a reflection $s r^k$ consists of reflections only. If $n$ is odd it is the set of all $n$ reflections, and $C_{D_n}(s r^k) = \lbrace e, s r^k \rbrace$. If $n$ is even it is the set of the $n/2$ reflections $s r^m$ with $m \equiv k \pmod 2$, and $C_{D_n}(s r^k) = \lbrace e, r^{n/2}, s r^k, s r^{k + n/2} \rbrace$. (For even $n$ the parity of an exponent is well defined modulo $n$.)
+  3. For odd $n$ there are $(n+3)/2$ classes and the class equation reads
+
+  $$2n = 1 + \underbrace{2 + \cdots + 2}_{(n-1)/2} + n .$$
+
+  For even $n$ there are $(n+6)/2$ classes and the class equation reads
+
+  $$2n = 1 + 1 + \underbrace{2 + \cdots + 2}_{n/2 - 1} + \frac{n}{2} + \frac{n}{2} .$$
+
+  For $n = 1, 2$ the group is abelian and every class has one element.
+source:
+  path: lessons/groups/zoo/05-dihedral-subgroups-and-centre.md
+  first: 134
+  last: 148
+references: []

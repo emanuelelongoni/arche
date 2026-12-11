@@ -1,0 +1,16 @@
+id: grp.zoo.false-simple-groups-have-prime-order.witness
+kind: witness
+cluster: zoo
+status: draft
+body: |-
+  $A_5$ is simple ([[grp.zoo.a5-normal-subgroups]]) and has order $60 = 2^2 \cdot 3 \cdot 5$.
+
+  *Where the argument fails.* The statement is true for abelian groups because in an abelian group every subgroup is normal, so a subgroup of each prime order dividing $|G|$ (Cauchy's theorem) is a normal subgroup. In a non-abelian group a subgroup need not be normal: $A_5$ has subgroups of orders $2, 3, 4, 5, 6, 10, 12$, and none is normal. By [[grp.sylow.no-simple-below-60]], $60$ is the least order of a non-abelian simple group.
+source:
+  path: lessons/groups/zoo/11-a5-and-s5.md
+  first: 536
+  last: 544
+refutes: grp.zoo.false-simple-groups-have-prime-order
+references:
+- grp.sylow.no-simple-below-60
+- grp.zoo.a5-normal-subgroups

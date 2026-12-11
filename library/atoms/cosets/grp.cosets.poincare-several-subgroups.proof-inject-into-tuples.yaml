@@ -1,0 +1,25 @@
+id: grp.cosets.poincare-several-subgroups.proof-inject-into-tuples
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof A of the theorem on several subgroups: tuples of cosets.**
+
+  *Idea.* Proof B of Poincaré's inequality, with $r$ subgroups in place of two.
+
+  Let $g, g' \in G$. By [[grp.cosets.coset-equality]], $gD = g'D$ if and only if $g^{-1} g' \in D$, that is, if and only if $g^{-1} g' \in H_i$ for every $i$, that is, if and only if $gH_i = g'H_i$ for every $i$. The forward direction says the map is well defined and the backward direction says it is injective. The set of tuples has $[G:H_1] \cdots [G:H_r]$ elements, a finite number, which gives the bound. An injective map into a finite set has a domain as large as the target exactly when it is onto. The tuple $(a_1 H_1, \dots, a_r H_r)$ is in the image if and only if some $g$ has $gH_i = a_i H_i$ for every $i$, that is, $g \in a_i H_i$ for every $i$. $\blacksquare$
+source:
+  path: lessons/groups/cosets/05-poincare.md
+  first: 287
+  last: 296
+cited_uses:
+- atom: grp.cosets.coset-equality
+  citation: '[[grp.cosets.coset-equality]].'
+legacy_target: grp.cosets.poincare-several-subgroups
+references:
+- grp.cosets.coset-equality
+annotations:
+  uses_note:
+  - '[[grp.cosets.coset-equality]].'
+  packaging:
+  - 'Direct: an explicit injection.'

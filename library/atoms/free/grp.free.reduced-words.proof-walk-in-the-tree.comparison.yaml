@@ -1,0 +1,26 @@
+id: grp.free.reduced-words.proof-walk-in-the-tree.comparison
+kind: comparison
+cluster: free
+status: draft
+body: |-
+  **Comparing the four proofs.** Three ideas are at work.
+
+  - *Proofs A and D* find an invariant of removal steps that can be read off a reduced word: the permutation $\sigma_w$ in Proof A, the end of the walk in Proof D. They are one idea: Proof D lets the letters act at the right-hand end instead of the left, and draws the action as moves in the tree. This idea needs a model to be built (the set of reduced words with letters acting on it), but once built the model does more: in the next lesson the same permutations show that the reduced words form a group, with associativity inherited from composition of maps ([[grp.free.reduced-words-form-a-group]]). The same move proves the normal form for free products ([[grp.free.free-product]]).
+  - *Proof B* uses no model. It looks only at what two different steps do to one word, and it is the confluence lemma in a special case. It generalises to every terminating rewriting system whose overlaps can be rejoined, such as the sorting system [[grp.free.eg-sorting-system]] and the monoid of Exercise 17, where no group and no action is in sight.
+  - *Proof C* shows more than uniqueness: a word freely equivalent to a reduced word reaches it without insertions. It is the only one of the four that handles insertions directly, and it is the argument to reach for when a chain of moves goes up and down in length and has to be straightened. Its cost is the bookkeeping of the marked letters.
+
+  Proofs A, B and D give the stronger statement of Proof C only together with [[grp.free.free-equivalence-by-reduced-form]].
+source:
+  path: lessons/groups/free/03-reduced-words.md
+  first: 307
+  last: 333
+source_proof_group:
+- grp.free.reduced-words.proof-van-der-waerden-action
+- grp.free.reduced-words.proof-diamond-lemma
+- grp.free.reduced-words.proof-cancel-the-last-insertion
+- grp.free.reduced-words.proof-walk-in-the-tree
+references:
+- grp.free.eg-sorting-system
+- grp.free.free-equivalence-by-reduced-form
+- grp.free.free-product
+- grp.free.reduced-words-form-a-group

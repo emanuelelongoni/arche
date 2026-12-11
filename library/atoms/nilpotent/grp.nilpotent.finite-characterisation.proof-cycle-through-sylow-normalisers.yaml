@@ -1,0 +1,167 @@
+id: grp.nilpotent.finite-characterisation.proof-cycle-through-sylow-normalisers
+kind: proof
+cluster: nilpotent
+status: draft
+body: |-
+  **Proof A of the seven characterisations: through the normaliser of a Sylow subgroup.**
+
+  *Idea.* Go round the cycle (a) $\Rightarrow$ (c) $\Rightarrow$ (b) $\Rightarrow$ (d) $\Rightarrow$ (e) $\Rightarrow$ (f) $\Rightarrow$ (a), and attach (g) by (f) $\Rightarrow$ (g) $\Rightarrow$ (e). The one step with content is (d) $\Rightarrow$ (e): a subgroup that contains the normaliser of a Sylow subgroup is its own normaliser, so it cannot be a normal maximal subgroup; hence the normaliser of a Sylow subgroup lies in no maximal subgroup, and must be all of $G$.
+
+  *Step 1: (a) $\Rightarrow$ (c).* This is [[grp.nilpotent.subgroups-subnormal]].
+
+  *Step 2: (c) $\Rightarrow$ (b).* Let $H$ be a proper subgroup. By (c) there is a chain $H = H_0 \trianglelefteq H_1 \trianglelefteq \cdots \trianglelefteq H_n = G$. Since $H_n = G \ne H$, there is a least index $j$ with $H_j \ne H$; then $H_{j-1} = H$, so $H \trianglelefteq H_j$, that is, $H_j \le N_G(H)$. So $H < H_j \le N_G(H)$.
+
+  *Step 3: (b) $\Rightarrow$ (d).* Let $M$ be a maximal subgroup. By (b), $M < N_G(M) \le G$, and since no subgroup lies strictly between $M$ and $G$, $N_G(M) = G$: $M$ is normal.
+
+  *Step 4: (d) $\Rightarrow$ (e).* First a lemma ([[grp.sylow.normaliser-self-normalising]]): *if $P$ is a Sylow $p$-subgroup of $G$ and $N_G(P) \le H \le G$, then $N_G(H) = H$.* Let $g \in N_G(H)$. Then $g P g^{-1} \le g H g^{-1} = H$. Both $P$ and $g P g^{-1}$ lie in $H$ and have order $|G|_p$, which is the largest power of $p$ dividing $|H|$ because $|H|$ divides $|G|$; so both are Sylow $p$-subgroups of $H$ ([[grp.sylow.first-facts]]). By the conjugacy of Sylow subgroups in $H$ ([[grp.sylow.conjugacy]]) there is $h \in H$ with $g P g^{-1} = h P h^{-1}$. Then $(h^{-1} g) P (h^{-1} g)^{-1} = P$, so $h^{-1} g \in N_G(P) \le H$, and $g = h (h^{-1} g) \in H$. So $N_G(H) \le H$, and $H \le N_G(H)$ always.
+
+  Now assume (d), let $P$ be a Sylow $p$-subgroup of $G$, and suppose $N_G(P) \ne G$. Among the proper subgroups of $G$ that contain $N_G(P)$ there is one, $M$, of largest order, since $G$ is finite; then $M$ is maximal, for a proper subgroup strictly containing $M$ would also contain $N_G(P)$ and be larger. By (d), $N_G(M) = G$. By the lemma, $N_G(M) = M$. So $M = G$, which contradicts $M \ne G$. Hence $N_G(P) = G$, that is, $P \trianglelefteq G$. Since $P$ was any Sylow subgroup, (e) holds; and by [[grp.sylow.normal-iff-unique]] each $P$ is then the only Sylow subgroup for its prime.
+
+  *Step 5: (e) $\Rightarrow$ (f).* Let $P_i$ be the Sylow $p_i$-subgroup. By [[grp.nilpotent.direct-product-of-sylows]], $G = P_1 \times \cdots \times P_k$ and the multiplication map is an isomorphism.
+
+  *Step 6: (f) $\Rightarrow$ (a).* Each $P_i$ is normal, being a factor of an internal direct product, so it is the only Sylow $p_i$-subgroup of $G$ ([[grp.sylow.normal-iff-unique]]). The multiplication map $P_1 \times \cdots \times P_k \to G$ is an isomorphism ([[grp.products.internal-product-of-many]]). Each $P_i$ is a finite $p_i$-group, hence nilpotent ([[grp.nilpotent.p-groups-nilpotent]]), and a finite direct product of nilpotent groups is nilpotent ([[grp.nilpotent.closure-properties]], part 3). A group isomorphic to a nilpotent group is nilpotent (part 2 of the same theorem, applied to the isomorphism). So $G$ is nilpotent.
+
+  *Step 7: (f) $\Rightarrow$ (g).* Write $G = P_1 \times \cdots \times P_k$ and every element as $x = x_1 \cdots x_k$ with $x_i \in P_i$. Since the multiplication map is an isomorphism, the order of $x$ is the order of the tuple $(x_1, \dots, x_k)$, which is the least common multiple of the $|x_i|$ ([[grp.products.order-in-product]], applied $k - 1$ times); in particular each $|x_i|$ divides $|x|$. Now let $x, y \in G$ with $|x|$ and $|y|$ coprime. For each $i$, $|x_i|$ and $|y_i|$ are powers of $p_i$ dividing $|x|$ and $|y|$ respectively, so at least one of them is $1$: $x_i = e$ or $y_i = e$. Every $x_i$ commutes with every $y_j$: for $i \ne j$ because $P_i$ and $P_j$ are normal and meet in $e$ ([[grp.products.normal-trivial-intersection-commute]]), and for $i = j$ because one of the two is $e$. A product of elements each commuting with each factor of another product commutes with that product, so $xy = yx$.
+
+  *Step 8: (g) $\Rightarrow$ (e).* For each $i$ choose a Sylow $p_i$-subgroup $P_i$ ([[grp.sylow.existence]]). For $i \ne j$, an element of $P_i$ has order a power of $p_i$ and an element of $P_j$ has order a power of $p_j$ (Lagrange), and these are coprime; by (g) they commute. Put $Q_i = P_1 \cdots P_i$. We show by induction that $Q_i$ is a subgroup of order $|P_1| \cdots |P_i|$ whose elements commute with every element of $P_{i+1}, \dots, P_k$. For $i = 1$ this was just shown. For the step, every element of $Q_i$ is a product of elements of $P_1, \dots, P_i$, each commuting with every element of $P_{i+1}$; so $Q_i$ and $P_{i+1}$ commute elementwise, and $Q_{i+1} = Q_i P_{i+1}$ is a subgroup ([[grp.products.commuting-subgroups-product]]). Its elements commute with every element of $P_{i+2}, \dots, P_k$ for the same reason. $|Q_i \cap P_{i+1}|$ divides $|Q_i|$, which is prime to $p_{i+1}$, and $|P_{i+1}|$, a power of $p_{i+1}$; so the intersection is $\lbrace e \rbrace$, and $|Q_{i+1}| = |Q_i| \, |P_{i+1}|$ by [[grp.cosets.product-formula]]. So $|Q_k| = |G|$ and $Q_k = G$.
+
+  Now fix $i$ and let $g \in G = Q_k$; write $g = x_1 \cdots x_k$ with $x_j \in P_j$. For $j \ne i$, $x_j$ commutes with every element of $P_i$, so $x_j P_i x_j^{-1} = P_i$; and $x_i P_i x_i^{-1} = P_i$ because $x_i \in P_i$. Conjugating by $x_k$, then by $x_{k-1}$, and so on, gives $g P_i g^{-1} = P_i$. So each $P_i$ is normal, and a normal Sylow subgroup is the only one for its prime ([[grp.sylow.normal-iff-unique]]). This is (e).
+
+  The cycle of Steps 1 to 6 shows that (a) to (f) are equivalent, and Steps 7 and 8 attach (g). The statement about the $P_i$ was shown in Steps 5 and 6. $\blacksquare$
+source:
+  path: lessons/groups/nilpotent/06-finite-characterisation.md
+  first: 242
+  last: 271
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.nilpotent.subgroups-subnormal]], [[grp.sylow.normaliser-self-normalising]] (proved
+    again in Step 4), [[grp.sylow.first-facts]], [[grp.sylow.conjugacy]], [[grp.sylow.normal-iff-unique]],
+    [[grp.nilpotent.direct-product-of-sylows]], [[grp.nilpotent.p-groups-nilpotent]], [[grp.nilpotent.closure-properties]],
+    [[grp.products.internal-product-of-many]], [[grp.products.order-in-product]], [[grp.products.normal-trivial-intersection-commute]],
+    [[grp.sylow.existence]], [[grp.products.commuting-subgroups-product]], [[grp.cosets.product-formula]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.cosets.product-formula
+  citation: '[[grp.nilpotent.subgroups-subnormal]], [[grp.sylow.normaliser-self-normalising]] (proved
+    again in Step 4), [[grp.sylow.first-facts]], [[grp.sylow.conjugacy]], [[grp.sylow.normal-iff-unique]],
+    [[grp.nilpotent.direct-product-of-sylows]], [[grp.nilpotent.p-groups-nilpotent]], [[grp.nilpotent.closure-properties]],
+    [[grp.products.internal-product-of-many]], [[grp.products.order-in-product]], [[grp.products.normal-trivial-intersection-commute]],
+    [[grp.sylow.existence]], [[grp.products.commuting-subgroups-product]], [[grp.cosets.product-formula]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.nilpotent.closure-properties
+  citation: '[[grp.nilpotent.subgroups-subnormal]], [[grp.sylow.normaliser-self-normalising]] (proved
+    again in Step 4), [[grp.sylow.first-facts]], [[grp.sylow.conjugacy]], [[grp.sylow.normal-iff-unique]],
+    [[grp.nilpotent.direct-product-of-sylows]], [[grp.nilpotent.p-groups-nilpotent]], [[grp.nilpotent.closure-properties]],
+    [[grp.products.internal-product-of-many]], [[grp.products.order-in-product]], [[grp.products.normal-trivial-intersection-commute]],
+    [[grp.sylow.existence]], [[grp.products.commuting-subgroups-product]], [[grp.cosets.product-formula]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.nilpotent.direct-product-of-sylows
+  citation: '[[grp.nilpotent.subgroups-subnormal]], [[grp.sylow.normaliser-self-normalising]] (proved
+    again in Step 4), [[grp.sylow.first-facts]], [[grp.sylow.conjugacy]], [[grp.sylow.normal-iff-unique]],
+    [[grp.nilpotent.direct-product-of-sylows]], [[grp.nilpotent.p-groups-nilpotent]], [[grp.nilpotent.closure-properties]],
+    [[grp.products.internal-product-of-many]], [[grp.products.order-in-product]], [[grp.products.normal-trivial-intersection-commute]],
+    [[grp.sylow.existence]], [[grp.products.commuting-subgroups-product]], [[grp.cosets.product-formula]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.nilpotent.p-groups-nilpotent
+  citation: '[[grp.nilpotent.subgroups-subnormal]], [[grp.sylow.normaliser-self-normalising]] (proved
+    again in Step 4), [[grp.sylow.first-facts]], [[grp.sylow.conjugacy]], [[grp.sylow.normal-iff-unique]],
+    [[grp.nilpotent.direct-product-of-sylows]], [[grp.nilpotent.p-groups-nilpotent]], [[grp.nilpotent.closure-properties]],
+    [[grp.products.internal-product-of-many]], [[grp.products.order-in-product]], [[grp.products.normal-trivial-intersection-commute]],
+    [[grp.sylow.existence]], [[grp.products.commuting-subgroups-product]], [[grp.cosets.product-formula]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.nilpotent.subgroups-subnormal
+  citation: '[[grp.nilpotent.subgroups-subnormal]], [[grp.sylow.normaliser-self-normalising]] (proved
+    again in Step 4), [[grp.sylow.first-facts]], [[grp.sylow.conjugacy]], [[grp.sylow.normal-iff-unique]],
+    [[grp.nilpotent.direct-product-of-sylows]], [[grp.nilpotent.p-groups-nilpotent]], [[grp.nilpotent.closure-properties]],
+    [[grp.products.internal-product-of-many]], [[grp.products.order-in-product]], [[grp.products.normal-trivial-intersection-commute]],
+    [[grp.sylow.existence]], [[grp.products.commuting-subgroups-product]], [[grp.cosets.product-formula]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.products.commuting-subgroups-product
+  citation: '[[grp.nilpotent.subgroups-subnormal]], [[grp.sylow.normaliser-self-normalising]] (proved
+    again in Step 4), [[grp.sylow.first-facts]], [[grp.sylow.conjugacy]], [[grp.sylow.normal-iff-unique]],
+    [[grp.nilpotent.direct-product-of-sylows]], [[grp.nilpotent.p-groups-nilpotent]], [[grp.nilpotent.closure-properties]],
+    [[grp.products.internal-product-of-many]], [[grp.products.order-in-product]], [[grp.products.normal-trivial-intersection-commute]],
+    [[grp.sylow.existence]], [[grp.products.commuting-subgroups-product]], [[grp.cosets.product-formula]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.products.internal-product-of-many
+  citation: '[[grp.nilpotent.subgroups-subnormal]], [[grp.sylow.normaliser-self-normalising]] (proved
+    again in Step 4), [[grp.sylow.first-facts]], [[grp.sylow.conjugacy]], [[grp.sylow.normal-iff-unique]],
+    [[grp.nilpotent.direct-product-of-sylows]], [[grp.nilpotent.p-groups-nilpotent]], [[grp.nilpotent.closure-properties]],
+    [[grp.products.internal-product-of-many]], [[grp.products.order-in-product]], [[grp.products.normal-trivial-intersection-commute]],
+    [[grp.sylow.existence]], [[grp.products.commuting-subgroups-product]], [[grp.cosets.product-formula]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.products.normal-trivial-intersection-commute
+  citation: '[[grp.nilpotent.subgroups-subnormal]], [[grp.sylow.normaliser-self-normalising]] (proved
+    again in Step 4), [[grp.sylow.first-facts]], [[grp.sylow.conjugacy]], [[grp.sylow.normal-iff-unique]],
+    [[grp.nilpotent.direct-product-of-sylows]], [[grp.nilpotent.p-groups-nilpotent]], [[grp.nilpotent.closure-properties]],
+    [[grp.products.internal-product-of-many]], [[grp.products.order-in-product]], [[grp.products.normal-trivial-intersection-commute]],
+    [[grp.sylow.existence]], [[grp.products.commuting-subgroups-product]], [[grp.cosets.product-formula]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.products.order-in-product
+  citation: '[[grp.nilpotent.subgroups-subnormal]], [[grp.sylow.normaliser-self-normalising]] (proved
+    again in Step 4), [[grp.sylow.first-facts]], [[grp.sylow.conjugacy]], [[grp.sylow.normal-iff-unique]],
+    [[grp.nilpotent.direct-product-of-sylows]], [[grp.nilpotent.p-groups-nilpotent]], [[grp.nilpotent.closure-properties]],
+    [[grp.products.internal-product-of-many]], [[grp.products.order-in-product]], [[grp.products.normal-trivial-intersection-commute]],
+    [[grp.sylow.existence]], [[grp.products.commuting-subgroups-product]], [[grp.cosets.product-formula]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.sylow.conjugacy
+  citation: '[[grp.nilpotent.subgroups-subnormal]], [[grp.sylow.normaliser-self-normalising]] (proved
+    again in Step 4), [[grp.sylow.first-facts]], [[grp.sylow.conjugacy]], [[grp.sylow.normal-iff-unique]],
+    [[grp.nilpotent.direct-product-of-sylows]], [[grp.nilpotent.p-groups-nilpotent]], [[grp.nilpotent.closure-properties]],
+    [[grp.products.internal-product-of-many]], [[grp.products.order-in-product]], [[grp.products.normal-trivial-intersection-commute]],
+    [[grp.sylow.existence]], [[grp.products.commuting-subgroups-product]], [[grp.cosets.product-formula]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.sylow.existence
+  citation: '[[grp.nilpotent.subgroups-subnormal]], [[grp.sylow.normaliser-self-normalising]] (proved
+    again in Step 4), [[grp.sylow.first-facts]], [[grp.sylow.conjugacy]], [[grp.sylow.normal-iff-unique]],
+    [[grp.nilpotent.direct-product-of-sylows]], [[grp.nilpotent.p-groups-nilpotent]], [[grp.nilpotent.closure-properties]],
+    [[grp.products.internal-product-of-many]], [[grp.products.order-in-product]], [[grp.products.normal-trivial-intersection-commute]],
+    [[grp.sylow.existence]], [[grp.products.commuting-subgroups-product]], [[grp.cosets.product-formula]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.sylow.first-facts
+  citation: '[[grp.nilpotent.subgroups-subnormal]], [[grp.sylow.normaliser-self-normalising]] (proved
+    again in Step 4), [[grp.sylow.first-facts]], [[grp.sylow.conjugacy]], [[grp.sylow.normal-iff-unique]],
+    [[grp.nilpotent.direct-product-of-sylows]], [[grp.nilpotent.p-groups-nilpotent]], [[grp.nilpotent.closure-properties]],
+    [[grp.products.internal-product-of-many]], [[grp.products.order-in-product]], [[grp.products.normal-trivial-intersection-commute]],
+    [[grp.sylow.existence]], [[grp.products.commuting-subgroups-product]], [[grp.cosets.product-formula]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.sylow.normal-iff-unique
+  citation: '[[grp.nilpotent.subgroups-subnormal]], [[grp.sylow.normaliser-self-normalising]] (proved
+    again in Step 4), [[grp.sylow.first-facts]], [[grp.sylow.conjugacy]], [[grp.sylow.normal-iff-unique]],
+    [[grp.nilpotent.direct-product-of-sylows]], [[grp.nilpotent.p-groups-nilpotent]], [[grp.nilpotent.closure-properties]],
+    [[grp.products.internal-product-of-many]], [[grp.products.order-in-product]], [[grp.products.normal-trivial-intersection-commute]],
+    [[grp.sylow.existence]], [[grp.products.commuting-subgroups-product]], [[grp.cosets.product-formula]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.sylow.normaliser-self-normalising
+  citation: '[[grp.nilpotent.subgroups-subnormal]], [[grp.sylow.normaliser-self-normalising]] (proved
+    again in Step 4), [[grp.sylow.first-facts]], [[grp.sylow.conjugacy]], [[grp.sylow.normal-iff-unique]],
+    [[grp.nilpotent.direct-product-of-sylows]], [[grp.nilpotent.p-groups-nilpotent]], [[grp.nilpotent.closure-properties]],
+    [[grp.products.internal-product-of-many]], [[grp.products.order-in-product]], [[grp.products.normal-trivial-intersection-commute]],
+    [[grp.sylow.existence]], [[grp.products.commuting-subgroups-product]], [[grp.cosets.product-formula]],
+    [[grp.cosets.lagrange]].'
+legacy_target: grp.nilpotent.finite-characterisation
+references:
+- grp.cosets.lagrange
+- grp.cosets.product-formula
+- grp.nilpotent.closure-properties
+- grp.nilpotent.direct-product-of-sylows
+- grp.nilpotent.p-groups-nilpotent
+- grp.nilpotent.subgroups-subnormal
+- grp.products.commuting-subgroups-product
+- grp.products.internal-product-of-many
+- grp.products.normal-trivial-intersection-commute
+- grp.products.order-in-product
+- grp.sylow.conjugacy
+- grp.sylow.existence
+- grp.sylow.first-facts
+- grp.sylow.normal-iff-unique
+- grp.sylow.normaliser-self-normalising
+annotations:
+  uses_note:
+  - '[[grp.nilpotent.subgroups-subnormal]], [[grp.sylow.normaliser-self-normalising]] (proved again in
+    Step 4), [[grp.sylow.first-facts]], [[grp.sylow.conjugacy]], [[grp.sylow.normal-iff-unique]], [[grp.nilpotent.direct-product-of-sylows]],
+    [[grp.nilpotent.p-groups-nilpotent]], [[grp.nilpotent.closure-properties]], [[grp.products.internal-product-of-many]],
+    [[grp.products.order-in-product]], [[grp.products.normal-trivial-intersection-commute]], [[grp.sylow.existence]],
+    [[grp.products.commuting-subgroups-product]], [[grp.cosets.product-formula]], [[grp.cosets.lagrange]].'
+  packaging:
+  - 'A cycle of implications. Step 4 is by contradiction, with an extremal choice: a largest proper subgroup
+    containing $N_G(P)$. Step 8 is an induction on the number of primes.'

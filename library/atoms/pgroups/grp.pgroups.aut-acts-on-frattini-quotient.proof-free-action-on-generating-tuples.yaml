@@ -1,0 +1,75 @@
+id: grp.pgroups.aut-acts-on-frattini-quotient.proof-free-action-on-generating-tuples
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof A of the theorem on the Frattini quotient: the kernel moves lifted bases freely.**
+
+  *Idea.* An automorphism is known once the images of $d$ generators are known. One in the kernel $K$ moves each generator inside its coset of $\Phi$, and every way of moving $d$ generators inside their cosets gives a generating tuple again. So $K$ permutes a set of $\lvert \Phi \rvert^d$ generating tuples and no element of $K$ but the identity fixes any of them.
+
+  *Part 1.* $\Phi$ is a characteristic subgroup of $G$ (part 4 of [[grp.pgroups.frattini-of-p-group]]), so $\alpha(\Phi) = \Phi$ for every $\alpha \in \operatorname{Aut}(G)$ ([[grp.homs.characteristic-subgroup]]). If $x\Phi = y\Phi$ then $x^{-1}y \in \Phi$, so $\alpha(x)^{-1}\alpha(y) = \alpha(x^{-1}y) \in \Phi$ and $\alpha(x)\Phi = \alpha(y)\Phi$: the rule $\bar\alpha(x\Phi) = \alpha(x)\Phi$ is well defined. It is a homomorphism from $V$ to $V$ because $\alpha$ is one: $\bar\alpha(x\Phi \cdot y\Phi) = \alpha(xy)\Phi = \alpha(x)\Phi \cdot \alpha(y)\Phi$. For two automorphisms, $\overline{\alpha\beta}(x\Phi) = \alpha(\beta(x))\Phi = \bar\alpha(\bar\beta(x\Phi))$, and the identity of $G$ induces the identity of $V$. So $\bar\alpha$ has the inverse $\overline{\alpha^{-1}}$, it is an automorphism of $V$, and $\rho$ is a homomorphism. The automorphisms of the elementary abelian group $V$ are its invertible linear maps (part 3 of [[grp.pgroups.elementary-abelian]]).
+
+  *Part 2, except the bound.* $K$ is the kernel of a homomorphism, hence a normal subgroup. By definition $\alpha \in K$ exactly when $\alpha(x)\Phi = x\Phi$ for all $x$, that is, $\alpha(x) \in x\Phi$. For an inner automorphism, $c_g(x) = g x g^{-1} = [g, x]\, x$, and $[g, x] \in G' \le \Phi$ by part 1 of [[grp.pgroups.frattini-of-p-group]]; so $c_g(x) \in \Phi x = x \Phi$, the two cosets being equal because $\Phi$ is normal. Hence $\operatorname{Inn}(G) \le K$.
+
+  *The bound.* If $d = 0$ then $G$ is trivial and so is $K$. Let $d \ge 1$, choose a basis of $V$ and elements $x_1, \dots, x_d$ of $G$ that map to it under $\pi$. Let
+
+  $$T = \lbrace (y_1, \dots, y_d) : y_k \in x_k\Phi \text{ for } k = 1, \dots, d \rbrace , \qquad \lvert T \rvert = \lvert \Phi \rvert^d = p^{(n-d)d} .$$
+
+  Every tuple in $T$ generates $G$: the images $\pi(y_k) = \pi(x_k)$ form a basis of $V$, so they span $V$, and by part 1 of [[grp.pgroups.burnside-basis]] the $y_k$ generate $G$.
+
+  $K$ acts on $T$: for $\alpha \in K$ and $(y_k) \in T$ we have $\alpha(y_k) \in y_k \Phi = x_k \Phi$, so $\alpha \cdot (y_1, \dots, y_d) = (\alpha(y_1), \dots, \alpha(y_d))$ lies in $T$; the identity fixes every tuple and $(\alpha\beta) \cdot t = \alpha \cdot (\beta \cdot t)$.
+
+  Stabilisers are trivial: if $\alpha \cdot (y_k) = (y_k)$ then $\alpha$ and the identity agree on the generating set $\lbrace y_1, \dots, y_d \rbrace$, so $\alpha$ is the identity ([[grp.homs.determined-on-generators]]).
+
+  By [[grp.actions.orbit-stabiliser-finite-count]] every orbit of $K$ on $T$ has exactly $\lvert K \rvert$ elements. The orbits partition $T$, so $\lvert K \rvert$ divides $\lvert T \rvert = p^{d(n-d)}$.
+
+  *Part 3.* By [[grp.homs.first-isomorphism]], $\operatorname{Aut}(G)/K$ is isomorphic to the image of $\rho$. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/14-automorphisms.md
+  first: 234
+  last: 259
+cited_uses:
+- atom: grp.actions.orbit-stabiliser-finite-count
+  citation: '[[grp.pgroups.frattini-of-p-group]], [[grp.pgroups.elementary-abelian]], [[grp.pgroups.burnside-basis]],
+    [[grp.homs.characteristic-subgroup]], [[grp.homs.determined-on-generators]], [[grp.actions.orbit-stabiliser-finite-count]],
+    [[grp.homs.first-isomorphism]].'
+- atom: grp.homs.characteristic-subgroup
+  citation: '[[grp.pgroups.frattini-of-p-group]], [[grp.pgroups.elementary-abelian]], [[grp.pgroups.burnside-basis]],
+    [[grp.homs.characteristic-subgroup]], [[grp.homs.determined-on-generators]], [[grp.actions.orbit-stabiliser]],
+    [[grp.homs.first-isomorphism]].'
+- atom: grp.homs.determined-on-generators
+  citation: '[[grp.pgroups.frattini-of-p-group]], [[grp.pgroups.elementary-abelian]], [[grp.pgroups.burnside-basis]],
+    [[grp.homs.characteristic-subgroup]], [[grp.homs.determined-on-generators]], [[grp.actions.orbit-stabiliser]],
+    [[grp.homs.first-isomorphism]].'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.pgroups.frattini-of-p-group]], [[grp.pgroups.elementary-abelian]], [[grp.pgroups.burnside-basis]],
+    [[grp.homs.characteristic-subgroup]], [[grp.homs.determined-on-generators]], [[grp.actions.orbit-stabiliser]],
+    [[grp.homs.first-isomorphism]].'
+- atom: grp.pgroups.burnside-basis
+  citation: '[[grp.pgroups.frattini-of-p-group]], [[grp.pgroups.elementary-abelian]], [[grp.pgroups.burnside-basis]],
+    [[grp.homs.characteristic-subgroup]], [[grp.homs.determined-on-generators]], [[grp.actions.orbit-stabiliser]],
+    [[grp.homs.first-isomorphism]].'
+- atom: grp.pgroups.elementary-abelian
+  citation: '[[grp.pgroups.frattini-of-p-group]], [[grp.pgroups.elementary-abelian]], [[grp.pgroups.burnside-basis]],
+    [[grp.homs.characteristic-subgroup]], [[grp.homs.determined-on-generators]], [[grp.actions.orbit-stabiliser]],
+    [[grp.homs.first-isomorphism]].'
+- atom: grp.pgroups.frattini-of-p-group
+  citation: '[[grp.pgroups.frattini-of-p-group]], [[grp.pgroups.elementary-abelian]], [[grp.pgroups.burnside-basis]],
+    [[grp.homs.characteristic-subgroup]], [[grp.homs.determined-on-generators]], [[grp.actions.orbit-stabiliser]],
+    [[grp.homs.first-isomorphism]].'
+legacy_target: grp.pgroups.aut-acts-on-frattini-quotient
+references:
+- grp.actions.orbit-stabiliser-finite-count
+- grp.homs.characteristic-subgroup
+- grp.homs.determined-on-generators
+- grp.homs.first-isomorphism
+- grp.pgroups.burnside-basis
+- grp.pgroups.elementary-abelian
+- grp.pgroups.frattini-of-p-group
+annotations:
+  uses_note:
+  - '[[grp.pgroups.frattini-of-p-group]], [[grp.pgroups.elementary-abelian]], [[grp.pgroups.burnside-basis]],
+    [[grp.homs.characteristic-subgroup]], [[grp.homs.determined-on-generators]], [[grp.actions.orbit-stabiliser-finite-count]],
+    [[grp.homs.first-isomorphism]].'
+  packaging:
+  - Direct; the divisibility is a count of a set that $K$ permutes with trivial stabilisers.

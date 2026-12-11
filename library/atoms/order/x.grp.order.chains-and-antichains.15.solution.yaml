@@ -1,0 +1,31 @@
+id: x.grp.order.chains-and-antichains.15.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  (a) Suppose $g \in G$ has infinite order. For $k \ge 0$ let $K_k = \langle g^{2^k} \rangle$. Since $g^{2^{k+1}} = (g^{2^k})^2 \in K_k$, $K_{k+1} \subseteq K_k$. The inclusion is strict: if $g^{2^k} \in K_{k+1}$, then $g^{2^k} = g^{2^{k+1} m}$ for some integer $m$, so $g^{2^k(2m - 1)} = e$; since $2m - 1$ is odd it is not $0$, so some non-zero power of $g$ is $e$, and $g$ has finite order ([[grp.foundations.order-of-element]]), a contradiction. So $K_0 \supsetneq K_1 \supsetneq \cdots$ is an infinite strictly descending sequence, against the DCC.
+
+  (b) Let $G$ be abelian with both conditions. By the ACC and Exercise 10(a), $G$ itself is finitely generated, say $G = \langle g_1, \dots, g_r \rangle$. By (a) each $g_i$ has finite order $n_i$. As $G$ is abelian, every element is a product of the generators and their inverses that can be rearranged as $g_1^{a_1} \cdots g_r^{a_r}$ with integers $a_i$, and since $g_i^{n_i} = e$ each $a_i$ can be taken in $\lbrace 0, \dots, n_i - 1 \rbrace$. So $|G| \le n_1 n_2 \cdots n_r$.
+
+  Without "abelian", the ACC and (a) still give a finitely generated group in which every element has finite order; the missing step is "a finitely generated group in which every element has finite order is finite". That step is false in general (this is the general Burnside problem), and so is the statement: Ol'shanskii constructed infinite groups, for large primes $p$, in which every proper non-trivial subgroup has order $p$. Their subgroups are $\lbrace e \rbrace$, subgroups of order $p$, which are pairwise incomparable, and the whole group; so their subgroup posets have height $2$, and both conditions hold. These are far beyond this lesson.
+source:
+  path: lessons/groups/order/06-chains-and-antichains.md
+  first: 811
+  last: 829
+solves: x.grp.order.chains-and-antichains.15
+techniques:
+- atom: tech.iterate-until-the-chain-stabilises
+  citation: '[[tech.iterate-until-the-chain-stabilises]] in (a): a descending chain of subgroups is built
+    from powers of $g$, and the DCC says it must stop.'
+references:
+- grp.foundations.order-of-element
+- grp.series.chain-conditions
+- grp.series.fitting-lemma
+- tech.iterate-until-the-chain-stabilises
+annotations:
+  technique_note:
+  - '[[tech.iterate-until-the-chain-stabilises]] in (a): a descending chain of subgroups is built from
+    powers of $g$, and the DCC says it must stop.'
+  related_uses:
+  - '[[grp.series.chain-conditions]]; [[grp.series.fitting-lemma]], where the chain of images of powers
+    of an endomorphism is made to stop; Exercise 10.'

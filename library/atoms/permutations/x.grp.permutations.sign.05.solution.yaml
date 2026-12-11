@@ -1,0 +1,27 @@
+id: x.grp.permutations.sign.05.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answer.** Step 2. The number of inversions is not additive.
+
+  *Witness.* Take $\sigma = \tau = (1\,2)$ in $S_2$. Each has one inversion, but $\sigma\tau = e$ has none: $0 \ne 1 + 1$. An inversion of $\sigma$ can be undone by $\tau$, and then it is counted in $\mathrm{inv}(\sigma) + \mathrm{inv}(\tau)$ but is not an inversion of the product.
+
+  *What is true.* $\mathrm{inv}(\sigma\tau) \equiv \mathrm{inv}(\sigma) + \mathrm{inv}(\tau) \pmod 2$, and that is all step 3 needs. But this congruence is the statement that $\varepsilon$ is a homomorphism, so it cannot be assumed; it is proved in Proofs C and D of [[grp.permutations.sign]]. Step 3 is correct as an inference from step 2.
+source:
+  path: lessons/groups/permutations/05-sign.md
+  first: 629
+  last: 650
+solves: x.grp.permutations.sign.05
+techniques: []
+references:
+- grp.permutations.sign
+- grp.permutations.sign.proof-count-cycles
+- grp.permutations.transposition-merges-or-splits
+annotations:
+  technique_note:
+  - None from the registry. The flaw is found by testing the claimed equation on the smallest case.
+  related_uses:
+  - The same error, a count that is additive only modulo $2$, would break [[grp.permutations.sign.proof-count-cycles]]
+    if the number of cycles were claimed to change by $+1$ at every step; [[grp.permutations.transposition-merges-or-splits]]
+    says it changes by $+1$ or $-1$.

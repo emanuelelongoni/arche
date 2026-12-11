@@ -1,0 +1,24 @@
+id: grp.nilpotent.normal-meets-centre
+kind: statement
+cluster: nilpotent
+status: draft
+body: |-
+  **Theorem (normal subgroups meet the centre).** Let $G$ be nilpotent and let $N$ be a normal subgroup of $G$ with $N \ne \lbrace e \rbrace$. Then $N \cap Z(G) \ne \lbrace e \rbrace$. In particular:
+
+  1. if $G \ne \lbrace e \rbrace$ then $Z(G) \ne \lbrace e \rbrace$ (take $N = G$);
+  2. a normal subgroup $N$ of prime order $p$ lies in $Z(G)$, because $N \cap Z(G)$ is a non-trivial subgroup of $N$, so its order is a divisor of $p$ other than $1$, and it is all of $N$.
+
+  $G$ may be infinite. Each hypothesis is needed: [[grp.nilpotent.false-every-subgroup-meets-centre]] drops normality, and in $S_3$ the normal subgroup $A_3$ misses the trivial centre. The converse is false: [[grp.nilpotent.false-normal-meets-centre-converse]].
+source:
+  path: lessons/groups/nilpotent/02-nilpotent-groups.md
+  first: 168
+  last: 175
+references:
+- grp.nilpotent.false-every-subgroup-meets-centre
+- grp.nilpotent.false-normal-meets-centre-converse
+relations:
+- relation: generalises
+  target: grp.pgroups.normal-meets-centre
+  reason: Finite p-groups are nilpotent (grp.nilpotent.p-groups-nilpotent), so the statement for p-groups
+    is the case of a nilpotent group of prime power order; the proof here uses a series, not the class
+    equation.

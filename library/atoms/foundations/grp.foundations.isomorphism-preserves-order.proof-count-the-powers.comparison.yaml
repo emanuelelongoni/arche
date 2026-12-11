@@ -1,0 +1,21 @@
+id: grp.foundations.isomorphism-preserves-order.proof-count-the-powers.comparison
+kind: comparison
+cluster: foundations
+status: draft
+body: '**Comparing the two proofs.** These are different ideas. Proof A compares *equations*: $x$ and
+  $f(x)$ have the same set of exponents. Proof B compares *sizes*: the sets of powers are in bijection.
+  Proof A shows more (the same exponents, not only the same least one), and it shows which half of the
+  hypothesis is used where: the step "$x^k = e$ implies $f(x)^k = e$" needs only that $f$ respects products,
+  so for any map respecting products $|f(x)|$ divides $|x|$ when $|x|$ is finite; injectivity is used
+  only for the converse step. That is the form that generalises to homomorphisms ([[grp.homs.homomorphism]]).
+  Proof B needs injectivity from the start and, for a map that is only product-respecting, gives only
+  $|f(x)| \le |x|$.'
+source:
+  path: lessons/groups/foundations/10-cyclic-groups.md
+  first: 238
+  last: 249
+source_proof_group:
+- grp.foundations.isomorphism-preserves-order.proof-transport-each-equation
+- grp.foundations.isomorphism-preserves-order.proof-count-the-powers
+references:
+- grp.homs.homomorphism

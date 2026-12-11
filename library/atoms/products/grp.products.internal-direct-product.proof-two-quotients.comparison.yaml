@@ -1,0 +1,23 @@
+id: grp.products.internal-direct-product.proof-two-quotients.comparison
+kind: comparison
+cluster: products
+status: draft
+body: '**Comparing the two proofs.** The ideas differ. Proof A needs elementwise commuting first, from
+  the lemma, and then everything is a calculation with the map $\mu$; its kernel computation, $\lbrace
+  (x, x^{-1}) : x \in H \cap K \rbrace$, works whenever $H$ and $K$ commute, and shows exactly what $H
+  \cap K$ costs. Proof B never mentions commuting: it maps $G$ to two quotients and uses only normality,
+  $HK = G$ and $H \cap K = \lbrace e \rbrace$. Since $\mu$ comes out an isomorphism of groups, Proof B
+  proves the lemma again as a corollary: $h$ and $k$ commute because $(h, e)$ and $(e, k)$ do. Proof B
+  generalises in a different direction from Proof A. Drop $H \cap K = \lbrace e \rbrace$ and it gives
+  $G/(H \cap K) \cong G/H \times G/K$ whenever $HK = G$ (Exercise 16). Drop $HK = G$ and it gives an embedding
+  of $G/(H \cap K)$ in $G/H \times G/K$, which is the Chinese remainder theorem''s argument ([[grp.products.crt]]).
+  Proof A generalises to $n$ factors directly (Proof B of the next theorem).'
+source:
+  path: lessons/groups/products/02-internal-direct-product.md
+  first: 278
+  last: 297
+source_proof_group:
+- grp.products.internal-direct-product.proof-multiplication-map
+- grp.products.internal-direct-product.proof-two-quotients
+references:
+- grp.products.crt

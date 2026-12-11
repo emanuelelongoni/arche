@@ -1,0 +1,42 @@
+id: x.grp.linear.projective-line.11.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  (a) $\operatorname{cr}(0, 1, 2, 3) = (3 - 1)(2 - 0)/((3 - 0)(2 - 1)) = 4/3 = 4 \cdot 5 = 6$, that is $\lambda = -1$. The six values are $-1$, $1/(-1) = -1$, $1 - (-1) = 2$, $1/2 = 4$, $(-2)/(-1) = 2$, $(-1)/(-2) = 4$: only three distinct, $\lbrace 6, 2, 4 \rbrace$.
+
+  (b) The six functions form a group (the copy of $S_3$ of the example) acting on $F \setminus \lbrace 0, 1 \rbrace$, and the values of $\lambda$ are its orbit. The orbit has fewer than six elements exactly when some non-identity function fixes $\lambda$, by [[grp.actions.orbit-stabiliser-finite-count]]. Solve each equation:
+
+  - $1/\lambda = \lambda$ gives $\lambda^2 = 1$, so $\lambda = -1$ (since $\lambda \ne 1$);
+  - $1 - \lambda = \lambda$ gives $2\lambda = 1$, so $\lambda = 1/2$ (impossible in characteristic $2$);
+  - $\lambda/(\lambda - 1) = \lambda$ gives $\lambda - 1 = 1$, so $\lambda = 2$;
+  - $1/(1 - \lambda) = \lambda$ and $(\lambda - 1)/\lambda = \lambda$ each give $\lambda^2 - \lambda + 1 = 0$.
+
+  *Characteristic neither $2$ nor $3$.* $\lbrace -1, 2, 1/2 \rbrace$ is one orbit of three distinct values ($-1 = 2$ would need $3 = 0$; $2 = 1/2$ would need $4 = 1$; $-1 = 1/2$ would need $-2 = 1$), and the roots of $\lambda^2 - \lambda + 1$, if they lie in $F$, are an orbit of two values (distinct since the discriminant $-3$ is not $0$; one is the inverse of the other). All other orbits have six elements.
+
+  *Characteristic $3$.* $-1 = 2 = 1/2$, and $\lambda^2 - \lambda + 1 = (\lambda + 1)^2$; so $\lambda = -1$ is the only special value and its orbit has one element.
+
+  *Characteristic $2$.* $-1 = 1$ and $2 = 0$ are excluded, and $1/2$ does not exist; the special values are the roots of $\lambda^2 + \lambda + 1$, which lie in $F$ exactly when $F$ contains a copy of $\mathbb{F}_4$, and they form an orbit of two values ($w$ and $w^2$).
+
+  In $\mathbb{F}_7$ every value is special: $\lbrace 2, 4, 6 \rbrace$ and the roots $\lbrace 3, 5 \rbrace$ of $\lambda^2 - \lambda + 1$ use up all five elements of $\mathbb{F}_7 \setminus \lbrace 0, 1 \rbrace$.
+
+  (c) Let $Q = (z_1, z_2, z_3, z_4)$ have cross-ratio $\lambda$. A reordering $\sigma$ with $f_\sigma(\lambda) = \lambda$ gives a quadruple with the same cross-ratio as $Q$, so by [[grp.linear.cross-ratio]] some Möbius map carries $Q$ to its reordering, that is, permutes the four points as $\sigma$ does. So the set-stabiliser of the four points in $PGL_2(F)$ is bigger than usual. It maps injectively to $S_4$ (a Möbius map fixing three of the points is the identity), and its image is the set of $\sigma$ with $f_\sigma(\lambda) = \lambda$. That set is the stabiliser of $\lambda$ when $S_4$ acts on $F \setminus \lbrace 0, 1 \rbrace$ by $\sigma \cdot \lambda = f_\sigma(\lambda)$ (an action, as $f_{\sigma\tau} = f_\sigma \circ f_\tau$), so by [[grp.actions.orbit-stabiliser-finite-count]] its order is $24$ divided by the number of values found in (b). So it has order $8$ for each $\lambda$ in $\lbrace -1, 2, 1/2 \rbrace$ in characteristic other than $2$ and $3$ (the four points then form a *harmonic* quadruple, in some order); $12$ for either root of $\lambda^2 - \lambda + 1$ in characteristic other than $3$; $24$ for $\lambda = -1$ in characteristic $3$; and $4$ (the Klein group) for every other $\lambda$. A reader may go on to identify these groups as $V_4$, $D_4$, $A_4$ and $S_4$, or to count the orbits of $PGL_2(\mathbb{F}_q)$ on four-element sets of points.
+source:
+  path: lessons/groups/linear/06-projective-line.md
+  first: 698
+  last: 732
+solves: x.grp.linear.projective-line.11
+techniques: []
+references:
+- grp.actions.orbit-stabiliser-finite-count
+- grp.linear.cross-ratio
+- grp.linear.stabilisers-on-the-line
+annotations:
+  technique_note:
+  - None from the registry. The solution solves the five equations $f(\lambda) = \lambda$ and reads off
+    orbits of a group of six functions.
+  related_uses:
+  - The values $-1$ and the roots of $\lambda^2 - \lambda + 1$ are where the $j$-invariant of an elliptic
+    curve takes its special values; the injectivity in (c) is [[grp.linear.stabilisers-on-the-line]];
+    in characteristic $3$ the case $24$ is $PGL_2(\mathbb{F}_3)$ acting on all of $P^1(\mathbb{F}_3)$,
+    the pair of this lesson.

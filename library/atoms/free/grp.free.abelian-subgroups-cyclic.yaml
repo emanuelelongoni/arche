@@ -1,0 +1,29 @@
+id: grp.free.abelian-subgroups-cyclic
+kind: statement
+cluster: free
+status: draft
+body: |-
+  **Theorem (abelian subgroups; two elements that do not commute).** Let $G$ be a free group.
+
+  1. Every abelian subgroup of $G$ is cyclic: it is trivial or infinite cyclic.
+  2. If $u, v \in G$ and $uv \ne vu$, then the subgroup $\langle u, v \rangle$ is free of rank $2$.
+
+  In statement 2 the elements $u, v$ are in fact a free basis of $\langle u, v \rangle$. That needs one more fact, that two elements which generate a free group of rank $2$ are a free basis of it ([[grp.free.hopfian]], in a later lesson); it is not proved or used in this lesson.
+source:
+  path: lessons/groups/free/13-nielsen-schreier.md
+  first: 222
+  last: 229
+references:
+- grp.free.hopfian
+relations:
+- relation: uses
+  target: grp.free.centralisers-cyclic
+  reason: An abelian subgroup A of a free group containing some g other than e lies in C_F(g), which is
+    infinite cyclic, so A is cyclic; this needs no theorem on subgroups.
+- relation: uses
+  target: grp.free.nielsen-schreier
+  reason: Proof A says that an abelian subgroup is free and abelian, so of rank at most 1.
+- relation: generalises
+  target: grp.free.commuting-elements
+  reason: Two commuting elements generate an abelian subgroup, which is cyclic, so both are powers of
+    one element; Proof B runs the implication the other way, through centralisers.

@@ -1,0 +1,22 @@
+id: x.grp.homs.kernels-and-projections.04
+kind: problem
+cluster: homomorphisms
+status: draft
+body: |-
+  Here is a proof that the kernel $K$ of a homomorphism $f : G \to H$ is normal. The reason for one equality is missing: it is a fact about $f$ that the proof uses without saying so. State that fact as an equation, prove it from the definition of a homomorphism, and then explain why the last sentence is enough for normality.
+
+  > Let $g \in G$ and $k \in K$. Then
+  > $f(g k g^{-1}) = f(g) f(k) f(g^{-1})$, since $f$ is a homomorphism;
+  > $\quad = f(g) f(g^{-1})$, since $f(k) = e$;
+  > $\quad = f(g) f(g)^{-1}$, since $\ ?$
+  > $\quad = e$, by the definition of an inverse.
+  > So $g k g^{-1} \in K$. Hence $g K g^{-1} \subseteq K$ for every $g \in G$, and $K$ is normal.
+source:
+  path: lessons/groups/homomorphisms/04-kernels-and-projections.md
+  first: 441
+  last: 467
+task:
+  level: 1
+  marking: rule
+  form: fill-step
+references: []

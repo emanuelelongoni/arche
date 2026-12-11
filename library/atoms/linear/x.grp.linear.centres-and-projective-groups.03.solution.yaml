@@ -1,0 +1,43 @@
+id: x.grp.linear.centres-and-projective-groups.03.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) True. (d) False. (e) True. (f) False.
+
+  By [[grp.linear.psl-inside-pgl]] the index of $\pi(SL_n(\mathbb{F}_q))$ in $PGL_n(\mathbb{F}_q)$ is $d = \gcd(n, q - 1)$, and by [[grp.linear.centre-of-gl]] the kernel of $SL_n(\mathbb{F}_q) \to PSL_n(\mathbb{F}_q)$, the centre, has order $d$.
+
+  (a) $\gcd(2, 7) = 1$: index $1$. Both groups have order $504$.
+  (b) $\gcd(3, 6) = 3$: the index is $3$, not $1$.
+  (c) $\gcd(3, 4) = 1$: the kernel is trivial and the quotient map is onto, so it is an isomorphism.
+  (d) $\gcd(4, 4) = 4$: the index is $4$.
+  (e) The restriction of $\pi$ to $SL_2(\mathbb{F}_4)$ has kernel $Z(SL_2(\mathbb{F}_4))$, of order $\gcd(2, 3) = 1$, so it is injective. Both groups have order $60$, so an injective map from one to the other is a bijection, and it is an isomorphism.
+  (f) $Z(SL_2(\mathbb{F}_5)) = \lbrace I, -I \rbrace$ has order $2$, while $Z(PGL_2(\mathbb{F}_5))$ is trivial by [[grp.linear.projective-groups-centreless]]. An isomorphism carries the centre onto the centre, so there is none.
+source:
+  path: lessons/groups/linear/03-centres-and-projective-groups.md
+  first: 434
+  last: 463
+solves: x.grp.linear.centres-and-projective-groups.03
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.compare-sizes-to-force-equality]] in (e); [[tech.distinguish-by-an-invariant]] in
+    (f).'
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.compare-sizes-to-force-equality]] in (e); [[tech.distinguish-by-an-invariant]] in
+    (f).'
+references:
+- grp.linear.centre-of-gl
+- grp.linear.false-gl-isomorphic-to-sl-times-units
+- grp.linear.false-sl-isomorphic-to-pgl
+- grp.linear.projective-groups-centreless
+- grp.linear.psl-inside-pgl
+- tech.compare-sizes-to-force-equality
+- tech.distinguish-by-an-invariant
+annotations:
+  technique_note:
+  - '[[tech.compare-sizes-to-force-equality]] in (e); [[tech.distinguish-by-an-invariant]] in (f).'
+  related_uses:
+  - Part (e) is the case $q = 4$ of the fact that $SL_2(\mathbb{F}_q) \cong PGL_2(\mathbb{F}_q)$ for every
+    even $q$, and (f) the case $q = 5$ of its failure for every odd $q$; both are part of Exercise 15.
+    The same comparison of centres is [[grp.linear.false-sl-isomorphic-to-pgl]] and, one lesson back,
+    [[grp.linear.false-gl-isomorphic-to-sl-times-units]].

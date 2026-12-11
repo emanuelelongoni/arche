@@ -1,0 +1,35 @@
+id: grp.series.composition-series-through-a-normal-subgroup.proof-splice-composition-series-of-the-factors
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof B of refining: splice in composition series of the factors.**
+
+  *Idea.* Each factor $G_i / G_{i+1}$ is itself a finite group, so it has a composition series. Pull that series back into the gap between $G_i$ and $G_{i+1}$, and do this for every $i$.
+
+  Let the series be $G = G_0 > G_1 > \cdots > G_n = 1$. Fix $i$. The factor $Q = G_i / G_{i+1}$ is a finite group, so by [[grp.series.composition-series-exists]] it has a composition series $Q = Q_0 > Q_1 > \cdots > Q_r = 1$. By [[grp.series.splicing-series]], applied to the group $G_i$ and its normal subgroup $G_{i+1}$, the preimages $K_j$ of the $Q_j$ under the quotient map $G_i \to Q$ form a chain
+
+  $$G_i = K_0 > K_1 > \cdots > K_r = G_{i+1}, \qquad K_{j+1} \trianglelefteq K_j , \qquad K_j / K_{j+1} \cong Q_j / Q_{j+1} ,$$
+
+  the isomorphism being the third isomorphism theorem [[grp.homs.third-isomorphism]] applied to $K_{j+1} / G_{i+1} \trianglelefteq K_j / G_{i+1}$. So every factor of this chain is simple. Put the chains for $i = 0, 1, \dots, n-1$ one after another. The result runs from $G$ to $1$, contains every $G_i$, has each term normal in the one before, and has every factor simple. It is a composition series refining the given series. The second sentence of the theorem follows from the first as in Proof A. $\blacksquare$
+source:
+  path: lessons/groups/series/03-composition-series.md
+  first: 301
+  last: 318
+cited_uses:
+- atom: grp.homs.third-isomorphism
+  citation: '[[grp.series.composition-series-exists]], [[grp.series.splicing-series]], [[grp.homs.third-isomorphism]].'
+- atom: grp.series.composition-series-exists
+  citation: '[[grp.series.composition-series-exists]], [[grp.series.splicing-series]], [[grp.homs.third-isomorphism]].'
+- atom: grp.series.splicing-series
+  citation: '[[grp.series.composition-series-exists]], [[grp.series.splicing-series]], [[grp.homs.third-isomorphism]].'
+legacy_target: grp.series.composition-series-through-a-normal-subgroup
+references:
+- grp.homs.third-isomorphism
+- grp.series.composition-series-exists
+- grp.series.splicing-series
+annotations:
+  uses_note:
+  - '[[grp.series.composition-series-exists]], [[grp.series.splicing-series]], [[grp.homs.third-isomorphism]].'
+  packaging:
+  - Direct, one factor at a time.

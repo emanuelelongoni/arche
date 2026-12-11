@@ -1,0 +1,18 @@
+id: grp.sylow.eg-order-75
+kind: example
+cluster: sylow
+status: draft
+body: |-
+  **Example (order $75$).** Let $|G| = 75 = 3 \cdot 5^2$. The Sylow $5$-subgroup $P$ has order $25$ and index $3$, and it is normal for two reasons.
+
+  - *Counting.* $n_5$ divides $3$ and is $1$ modulo $5$; since $3 \not\equiv 1 \pmod 5$, $n_5 = 1$. So $75$ is forced at $5$, and this is [[grp.sylow.order-p-times-q-power]] with $p = 3$, $q = 5$, $k = 2$.
+  - *Index.* $[G : P] = 3$ and $3$ is the smallest prime dividing $75$, so $P$ is normal by [[grp.actions.smallest-prime-index]].
+
+  The order is not forced at $3$: the index of a Sylow $3$-subgroup is $25$, and $25 \equiv 1 \pmod 3$, so $n_3 \in \lbrace 1, 25 \rbrace$. Both values happen. The cyclic group $C_{75}$ has $n_3 = 1$, and Exercise 6 builds a group of order $75$ with $n_3 = 25$.
+source:
+  path: lessons/groups/sylow/07-forcing-a-normal-sylow.md
+  first: 264
+  last: 271
+references:
+- grp.actions.smallest-prime-index
+- grp.sylow.order-p-times-q-power

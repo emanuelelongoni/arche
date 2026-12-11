@@ -1,0 +1,88 @@
+id: grp.classification.order-30.proof-by-counting
+kind: proof
+cluster: classification
+status: draft
+body: |-
+  **Proof A of the theorem on order 30: count the elements of orders 3 and 5.**
+
+  *Idea.* If neither a subgroup of order $3$ nor one of order $5$ were normal, there would be ten of the first and six of the second, holding $20 + 24 = 44$ elements of orders $3$ and $5$ in a group of $30$. So one is normal, and its product with the other is a subgroup of order $15$.
+
+  *A subgroup of order 15.* Let $n_3$ and $n_5$ be the numbers of subgroups of orders $3$ and $5$ of $G$. By [[grp.sylow.counting]], $n_3$ divides $10$ and is $1$ modulo $3$, so $n_3 \in \lbrace 1, 10 \rbrace$; $n_5$ divides $6$ and is $1$ modulo $5$, so $n_5 \in \lbrace 1, 6 \rbrace$. Two different subgroups of prime order $p$ meet in a subgroup of each, which is $\lbrace e \rbrace$ by [[grp.cosets.lagrange]], so each holds $p - 1$ elements of order $p$ that no other holds. If $n_3 = 10$ and $n_5 = 6$, $G$ would have $10 \cdot 2 = 20$ elements of order $3$ and $6 \cdot 4 = 24$ of order $5$, which is $44 > 30$ elements. So $n_3 = 1$ or $n_5 = 1$, and the corresponding subgroup is normal ([[grp.sylow.normal-iff-unique]]). Let $P$ and $Q$ be subgroups of orders $3$ and $5$ ([[grp.sylow.existence]]). One of them is normal, so $PQ$ is a subgroup; $P \cap Q = \lbrace e \rbrace$, so $|PQ| = 3 \cdot 5 = 15$ ([[grp.cosets.product-formula]]). It has index $2$, so it is normal ([[grp.cosets.index-two-normal]]), and a group of order $15$ is cyclic ([[grp.classification.eg-order-15]]).
+
+  *It is the only one.* A subgroup of index $2$ is normal with quotient of order $2$, so it contains the square of every element; an element $g$ of odd order $n$ is $g = (g^2)^{(n+1)/2}$, so it contains every element of odd order. $PQ$ consists of $15$ elements of odd order, so any subgroup of order $15$ contains $PQ$ and equals it.
+
+  *The four groups.* Let $a$ generate $PQ$. By [[grp.classification.twice-odd-with-cyclic-half]] with $m = 15$ and $k = 2$, $G$ has a twist $t$ with $t^2 \equiv 1 \pmod{15}$, there are four solutions, and $G$ is isomorphic to exactly one of four groups. The solutions are $t \equiv \pm 1 \pmod 3$ and $t \equiv \pm 1 \pmod 5$ combined ([[grp.products.crt]]), and the table gives the groups:
+
+  | $t$ | $m_1 = \gcd(t-1, 15)$ | $m_2 = \gcd(t+1, 15)$ | group | order of centre |
+  |---|---|---|---|---|
+  | $1$ | $15$ | $1$ | $C_{30}$ | $30$ |
+  | $14$ | $1$ | $15$ | $D_{15}$ | $1$ |
+  | $11$ | $5$ | $3$ | $C_5 \times D_3 = C_5 \times S_3$ | $5$ |
+  | $4$ | $3$ | $5$ | $C_3 \times D_5$ | $3$ |
+
+  Every involution $b$ lies outside $PQ$, so $b a b^{-1} = a^t$ with this $t$. $\blacksquare$
+source:
+  path: lessons/groups/classification/09-order-30.md
+  first: 252
+  last: 274
+cited_uses:
+- atom: grp.classification.eg-order-15
+  citation: '[[grp.sylow.counting]], [[grp.cosets.lagrange]], [[grp.sylow.normal-iff-unique]], [[grp.sylow.existence]],
+    [[grp.cosets.product-formula]], [[grp.cosets.index-two-normal]], [[grp.classification.eg-order-15]],
+    [[grp.classification.twice-odd-with-cyclic-half]], [[grp.products.crt]].'
+- atom: grp.classification.twice-odd-with-cyclic-half
+  citation: '[[grp.sylow.counting]], [[grp.cosets.lagrange]], [[grp.sylow.normal-iff-unique]], [[grp.sylow.existence]],
+    [[grp.cosets.product-formula]], [[grp.cosets.index-two-normal]], [[grp.classification.eg-order-15]],
+    [[grp.classification.twice-odd-with-cyclic-half]], [[grp.products.crt]].'
+- atom: grp.cosets.index-two-normal
+  citation: '[[grp.sylow.counting]], [[grp.cosets.lagrange]], [[grp.sylow.normal-iff-unique]], [[grp.sylow.existence]],
+    [[grp.cosets.product-formula]], [[grp.cosets.index-two-normal]], [[grp.classification.eg-order-15]],
+    [[grp.classification.twice-odd-with-cyclic-half]], [[grp.products.crt]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.sylow.counting]], [[grp.cosets.lagrange]], [[grp.sylow.normal-iff-unique]], [[grp.sylow.existence]],
+    [[grp.cosets.product-formula]], [[grp.cosets.index-two-normal]], [[grp.classification.eg-order-15]],
+    [[grp.classification.twice-odd-with-cyclic-half]], [[grp.products.crt]].'
+- atom: grp.cosets.product-formula
+  citation: '[[grp.sylow.counting]], [[grp.cosets.lagrange]], [[grp.sylow.normal-iff-unique]], [[grp.sylow.existence]],
+    [[grp.cosets.product-formula]], [[grp.cosets.index-two-normal]], [[grp.classification.eg-order-15]],
+    [[grp.classification.twice-odd-with-cyclic-half]], [[grp.products.crt]].'
+- atom: grp.products.crt
+  citation: '[[grp.sylow.counting]], [[grp.cosets.lagrange]], [[grp.sylow.normal-iff-unique]], [[grp.sylow.existence]],
+    [[grp.cosets.product-formula]], [[grp.cosets.index-two-normal]], [[grp.classification.eg-order-15]],
+    [[grp.classification.twice-odd-with-cyclic-half]], [[grp.products.crt]].'
+- atom: grp.sylow.counting
+  citation: '[[grp.sylow.counting]], [[grp.cosets.lagrange]], [[grp.sylow.normal-iff-unique]], [[grp.sylow.existence]],
+    [[grp.cosets.product-formula]], [[grp.cosets.index-two-normal]], [[grp.classification.eg-order-15]],
+    [[grp.classification.twice-odd-with-cyclic-half]], [[grp.products.crt]].'
+- atom: grp.sylow.existence
+  citation: '[[grp.sylow.counting]], [[grp.cosets.lagrange]], [[grp.sylow.normal-iff-unique]], [[grp.sylow.existence]],
+    [[grp.cosets.product-formula]], [[grp.cosets.index-two-normal]], [[grp.classification.eg-order-15]],
+    [[grp.classification.twice-odd-with-cyclic-half]], [[grp.products.crt]].'
+- atom: grp.sylow.normal-iff-unique
+  citation: '[[grp.sylow.counting]], [[grp.cosets.lagrange]], [[grp.sylow.normal-iff-unique]], [[grp.sylow.existence]],
+    [[grp.cosets.product-formula]], [[grp.cosets.index-two-normal]], [[grp.classification.eg-order-15]],
+    [[grp.classification.twice-odd-with-cyclic-half]], [[grp.products.crt]].'
+legacy_target: grp.classification.order-30
+references:
+- grp.classification.eg-order-15
+- grp.classification.twice-odd-with-cyclic-half
+- grp.cosets.index-two-normal
+- grp.cosets.lagrange
+- grp.cosets.product-formula
+- grp.products.crt
+- grp.sylow.counting
+- grp.sylow.existence
+- grp.sylow.normal-iff-unique
+annotations:
+  uses_note:
+  - '[[grp.sylow.counting]], [[grp.cosets.lagrange]], [[grp.sylow.normal-iff-unique]], [[grp.sylow.existence]],
+    [[grp.cosets.product-formula]], [[grp.cosets.index-two-normal]], [[grp.classification.eg-order-15]],
+    [[grp.classification.twice-odd-with-cyclic-half]], [[grp.products.crt]].'
+  packaging:
+  - Contradiction for the first step (too many elements), then direct.
+relations:
+- relation: same-idea-as
+  target: grp.sylow.order-pqr
+  reason: Counting the elements that the Sylow subgroups for two primes would hold if neither were normal
+    is how a group of order pqr is shown to have a normal Sylow subgroup; 30 = 2 x 3 x 5 is the smallest
+    case.

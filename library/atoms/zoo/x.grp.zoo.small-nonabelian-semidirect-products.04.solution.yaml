@@ -1,0 +1,28 @@
+id: x.grp.zoo.small-nonabelian-semidirect-products.04.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) False.
+
+  (a) $b a b^{-1} = a^2$.
+
+  (b) The class of $a$ is $\lbrace a, a^2, a^4 \rbrace$ ([[grp.zoo.c7-c3-data-sheet]]), and $a^{-1} = a^6$ is not in it.
+
+  (c) Conjugation keeps the multiplier: $\lambda(g x g^{-1}) = \lambda(g)\lambda(x)\lambda(g)^{-1} = \lambda(x)$, because $\lambda$ is a homomorphism to the abelian group $\mathbb{F}_7^\times$. As maps, $b$ is $x \mapsto 2x$ and $b^2$ is $x \mapsto 4x$, with multipliers $2 \ne 4$.
+source:
+  path: lessons/groups/zoo/12-small-nonabelian-semidirect-products.md
+  first: 580
+  last: 603
+solves: x.grp.zoo.small-nonabelian-semidirect-products.04
+techniques: []
+references:
+- grp.permutations.conjugacy-is-cycle-type
+- grp.zoo.c7-c3-data-sheet
+annotations:
+  technique_note:
+  - None from the registry. Parts (a) and (b) read the classes off the data sheet; part (c) uses that
+    the multiplier of a map is the same for all its conjugates.
+  related_uses:
+  - In any group of odd order no element other than $e$ is conjugate to its inverse; (b) and (c) are instances.
+    Contrast $S_n$, where every element is conjugate to its inverse ([[grp.permutations.conjugacy-is-cycle-type]]).

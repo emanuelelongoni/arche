@@ -1,0 +1,44 @@
+id: grp.series.chain-conditions
+kind: definition
+cluster: series
+status: draft
+body: |-
+  **Definition (Max and Min; on subgroups, on normal subgroups, on subnormal subgroups).** Let $G$ be a group. Order each of the following three sets by inclusion: the set of all subgroups of $G$; the set of normal subgroups of $G$; the set of subnormal subgroups of $G$ ([[grp.series.subnormal-subgroup]]).
+
+  - $G$ *satisfies Max* (the *maximal condition on subgroups*, or the *ascending chain condition on subgroups*) if every ascending sequence $H_1 \le H_2 \le H_3 \le \cdots$ of subgroups of $G$ is eventually constant: there is $n$ with $H_i = H_n$ for all $i \ge n$.
+  - $G$ *satisfies Min* (the *minimal condition on subgroups*, or the *descending chain condition on subgroups*) if every descending sequence $H_1 \ge H_2 \ge H_3 \ge \cdots$ of subgroups of $G$ is eventually constant.
+  - $G$ *satisfies Max-n*, respectively *Min-n*, if the same holds for sequences of normal subgroups of $G$.
+  - $G$ *satisfies Max-sn*, respectively *Min-sn*, if the same holds for sequences of subnormal subgroups of $G$.
+
+  Each of the six conditions has two more forms, equivalent to the one given. For Max:
+
+  - (a) there is no infinite strictly ascending sequence $H_1 < H_2 < H_3 < \cdots$ of subgroups of $G$;
+  - (b) every non-empty set $\mathcal{F}$ of subgroups of $G$ has a *maximal member*: some $M \in \mathcal{F}$ such that no member of $\mathcal{F}$ properly contains $M$.
+
+  For Min, read "descending" and "minimal member"; for the other four, read "normal subgroups" or "subnormal subgroups" for "subgroups". The equivalence of the sequence form with (a) is in [[grp.order.chain-conditions]], and the equivalence with (b) is [[grp.order.acc-iff-maximal-condition]], applied to the poset in question. Passing from the sequence form to (b) makes infinitely many successive choices; passing back makes none.
+
+  Four remarks.
+
+  1. A maximal member of $\mathcal{F}$ need not contain the other members of $\mathcal{F}$, and there may be several.
+  2. A normal subgroup is subnormal, and a subnormal subgroup is a subgroup. So a sequence of normal subgroups is a sequence of subnormal subgroups, and
+
+  $$\text{Max} \Rightarrow \text{Max-sn} \Rightarrow \text{Max-n}, \qquad \text{Min} \Rightarrow \text{Min-sn} \Rightarrow \text{Min-n}.$$
+
+     None of the four implications can be reversed (Exercise 16 and [[grp.series.eg-chain-conditions-in-the-finitary-alternating-group]]). In an abelian group every subgroup is normal, so the three versions of Max are one condition, and likewise for Min.
+  3. A finite group satisfies all six conditions: the terms of a strictly monotone sequence of subgroups are distinct, and a finite group has finitely many subgroups.
+  4. For a normal subgroup $N$ of $G$, "$N$ satisfies Max-n" is a statement about the group $N$: it concerns the normal subgroups of $N$. The normal subgroups of $G$ that lie in $N$ are among them, and there may be far fewer of these ([[grp.series.false-max-n-passes-to-normal-subgroups]]).
+source:
+  path: lessons/groups/series/10-chain-conditions.md
+  first: 174
+  last: 199
+references:
+- grp.order.acc-iff-maximal-condition
+- grp.order.chain-conditions
+- grp.series.eg-chain-conditions-in-the-finitary-alternating-group
+- grp.series.false-max-n-passes-to-normal-subgroups
+- grp.series.subnormal-subgroup
+relations:
+- relation: specialises
+  target: grp.order.chain-conditions
+  reason: Max, Min, Max-n, Min-n, Max-sn and Min-sn are the ascending and descending chain conditions
+    of a poset, applied to the subgroups, the normal subgroups and the subnormal subgroups of a group.

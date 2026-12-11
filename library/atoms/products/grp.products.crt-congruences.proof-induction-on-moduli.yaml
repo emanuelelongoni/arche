@@ -1,0 +1,27 @@
+id: grp.products.crt-congruences.proof-induction-on-moduli
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof A of Theorem 2: induction on the number of moduli.**
+
+  *Idea.* Solve the first $r - 1$ congruences together, which leaves one congruence modulo their product, and combine it with the last by Theorem 1.
+
+  We prove (b), which is equivalent to (a) as explained under the statement. Induct on $r$. For $r = 1$ the system is $x \equiv a_1 \pmod{m_1}$, and its solutions are the class of $a_1$.
+
+  Let $r \ge 2$ and suppose the statement holds for $r - 1$ moduli. Put $M' = m_1 \cdots m_{r-1}$. By the induction hypothesis there is an integer $x'$ such that the solutions of the first $r - 1$ congruences are exactly the integers $x \equiv x' \pmod{M'}$. So the full system is equivalent to the pair $x \equiv x' \pmod{M'}$, $x \equiv a_r \pmod{m_r}$. Now $m_r$ is coprime to each of $m_1, \dots, m_{r-1}$, hence to $M'$ by (E1). By Theorem 1 ((1) implies (2), with $M'$ and $m_r$), the pair has a solution, and its solutions form a single class modulo $M' m_r = M$. $\blacksquare$
+source:
+  path: lessons/groups/products/03-crt.md
+  first: 268
+  last: 279
+cited_uses:
+- atom: grp.products.crt
+  citation: '[[grp.products.crt]], (E1).'
+legacy_target: grp.products.crt-congruences
+references:
+- grp.products.crt
+annotations:
+  uses_note:
+  - '[[grp.products.crt]], (E1).'
+  packaging:
+  - Induction on $r$.

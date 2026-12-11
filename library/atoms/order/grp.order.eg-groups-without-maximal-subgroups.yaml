@@ -1,0 +1,20 @@
+id: grp.order.eg-groups-without-maximal-subgroups
+kind: example
+cluster: order
+status: draft
+body: |-
+  **Example (divisible groups: $\mathbb{Q}$, $\mathbb{Q}/\mathbb{Z}$, $P$, $\mathbb{R}$).** Each of these abelian groups is divisible, so none has a maximal subgroup, by statement 3 of [[grp.order.abelian-maximal-subgroup-criterion]].
+
+  - $\mathbb{Q}$ and $\mathbb{R}$: every $q$ is $n \cdot \tfrac{q}{n}$ for each positive integer $n$.
+  - $\mathbb{Q}/\mathbb{Z}$: $q + \mathbb{Z} = n(\tfrac{q}{n} + \mathbb{Z})$.
+  - The Prüfer $2$-group $P$. For $n = 2$: $\tfrac{a}{2^j} + \mathbb{Z} = 2(\tfrac{a}{2^{j+1}} + \mathbb{Z})$, and $\tfrac{a}{2^{j+1}} + \mathbb{Z} \in P$. For an odd $m$: multiplication by $m$ maps each finite subgroup $P_j$ into itself, and it is injective there, since an element $y \in P_j$ with $my = 0$ has order dividing both $m$ and $2^j$ ([[grp.cosets.lagrange]]), so $y = 0$. An injective map of a finite set into itself is onto, so every element of $P_j$ is $m$ times an element of $P_j$, and $mP = P$ because $P$ is the union of the $P_j$. Every positive $n$ is a power of $2$ times an odd number, so $nP = P$.
+
+  For $P$ this agrees with the pair. It also follows that none of these four groups is finitely generated, since a non-trivial finitely generated group has a maximal subgroup ([[grp.order.maximal-subgroup-exists]]).
+source:
+  path: lessons/groups/order/07-zorn.md
+  first: 394
+  last: 402
+references:
+- grp.cosets.lagrange
+- grp.order.abelian-maximal-subgroup-criterion
+- grp.order.maximal-subgroup-exists

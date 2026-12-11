@@ -1,0 +1,17 @@
+id: grp.order.eg-rotations-of-the-square
+kind: example
+cluster: order
+status: draft
+body: |-
+  **Example (orbits as classes).** Label the corners of a square $1, 2, 3, 4$ in order round it, and let the rotation group $C_4 = \lbrace e, r, r^2, r^3 \rbrace$ act, with $r = (1\,2\,3\,4)$ the quarter turn. Call two objects related when some rotation carries one to the other; this is an equivalence relation whose classes are the orbits ([[grp.actions.orbits-partition]]).
+
+  - *On the corners:* $r$ carries $1$ to $2$, $3$ and $4$ in turn, so there is one class, all four corners.
+  - *On the two diagonals* $d_1$ (joining $1$ and $3$) and $d_2$ (joining $2$ and $4$): $r$ carries $d_1$ to $d_2$, and $r^2$ carries each diagonal to itself. One class of two.
+  - *On the six pairs of corners:* the four sides form one class, since $r$ carries each side to the next; the two diagonals form another, since a rotation carries a diagonal to a diagonal. The sizes add up: $4 + 2 = 6$, as [[grp.order.counting-by-classes]] requires.
+source:
+  path: lessons/groups/order/02-equivalence-and-partition.md
+  first: 317
+  last: 323
+references:
+- grp.actions.orbits-partition
+- grp.order.counting-by-classes

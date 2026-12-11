@@ -1,0 +1,15 @@
+id: grp.extensions.false-transfer-restricts-to-projection.witness
+kind: witness
+cluster: extensions
+status: draft
+body: |-
+  $G = C_4 = \lbrace 0, 1, 2, 3 \rbrace$ under addition modulo $4$, $H = \lbrace 0, 2 \rbrace$, transversal $0, 1$. For $h = 2$: $2 + 0 = 0 + 2$ and $2 + 1 = 1 + 2$, so both factors are $2$ and $V(2) = 2 + 2 = 0$, while the quotient map sends $2$ to the non-trivial element of $H/H' = H$. The Klein group $V_4$ with $H$ of order $2$ behaves the same way. Order $4$ is the least: a group of order $1$, $2$ or $3$ has no subgroup other than $\lbrace e \rbrace$ and itself, and for those two the two maps agree (both trivial, or both the quotient map with $n = 1$).
+
+  *Where the argument fails.* The other factors are $h_i = t_{h(i)}^{-1} h t_i$, which are $e$ only if $h t_i = t_{h(i)}$. Here $H$ is central of index $2$, so $V(h) = h^2$ by [[grp.extensions.transfer-into-central-subgroup]]: each coset leaves $h$ behind.
+source:
+  path: lessons/groups/extensions/06-transfer.md
+  first: 299
+  last: 307
+refutes: grp.extensions.false-transfer-restricts-to-projection
+references:
+- grp.extensions.transfer-into-central-subgroup

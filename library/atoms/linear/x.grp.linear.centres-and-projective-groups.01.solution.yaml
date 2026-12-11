@@ -1,0 +1,39 @@
+id: x.grp.linear.centres-and-projective-groups.01.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **Answer.**
+
+  | $(n, q)$ | order of $GL_n$ | centre of $GL_n$ | centre of $SL_n$ | $PGL_n$ | $PSL_n$ |
+  |---|---|---|---|---|---|
+  | $(2, 2)$ | $6$ | $1$ | $1$ | $6$ | $6$ |
+  | $(2, 3)$ | $48$ | $2$ | $2$ | $24$ | $12$ |
+  | $(2, 4)$ | $180$ | $3$ | $1$ | $60$ | $60$ |
+  | $(2, 5)$ | $480$ | $4$ | $2$ | $120$ | $60$ |
+  | $(3, 2)$ | $168$ | $1$ | $1$ | $168$ | $168$ |
+  | $(3, 3)$ | $11232$ | $2$ | $1$ | $5616$ | $5616$ |
+  | $(3, 4)$ | $181440$ | $3$ | $3$ | $60480$ | $20160$ |
+
+  The centre of $GL_n(\mathbb{F}_q)$ has order $q - 1$ and that of $SL_n(\mathbb{F}_q)$ has order $d = \gcd(n, q - 1)$ ([[grp.linear.centre-of-gl]]). The order of $GL_n(\mathbb{F}_q)$ is $(q^n - 1)(q^n - q)\cdots(q^n - q^{n-1})$ ([[grp.linear.order-of-gl]]); for example $|GL_3(\mathbb{F}_4)| = 63 \cdot 60 \cdot 48 = 181440$. Then $|PGL_n| = |GL_n|/(q - 1)$ and $|PSL_n| = |PGL_n|/d$ ([[grp.linear.projective-groups]]). The only rows with $d > 1$ are $(2, 3)$, $(2, 5)$ and $(3, 4)$.
+source:
+  path: lessons/groups/linear/03-centres-and-projective-groups.md
+  first: 382
+  last: 417
+solves: x.grp.linear.centres-and-projective-groups.01
+techniques: []
+references:
+- grp.linear.centre-of-gl
+- grp.linear.eg-orders-of-small-projective-groups
+- grp.linear.exceptional-isomorphisms
+- grp.linear.order-of-gl
+- grp.linear.orders-of-simple-psl
+- grp.linear.projective-groups
+annotations:
+  technique_note:
+  - None from the registry. Each entry is read off a formula of this lesson or of [[grp.linear.order-of-gl]].
+  related_uses:
+  - The orders of the simple groups among these are listed in [[grp.linear.orders-of-simple-psl]]; the
+    equality $60 = 60$ (for $q = 4$ and $q = 5$ in this table), and the equality $168 = 168$ of $|PSL_3(\mathbb{F}_2)|$
+    in this table with $|PSL_2(\mathbb{F}_7)|$ in [[grp.linear.eg-orders-of-small-projective-groups]],
+    are explained in [[grp.linear.exceptional-isomorphisms]].

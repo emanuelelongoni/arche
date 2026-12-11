@@ -1,0 +1,51 @@
+id: grp.free.tree-of-reduced-words.proof-unique-shorter-neighbour
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof that the reduced words form a tree.**
+
+  *Idea.* Every reduced word is joined to $\epsilon$ through its prefixes, and every non-empty one has exactly one shorter neighbour. On a cycle, a vertex of greatest length would need two different shorter neighbours.
+
+  *Edges change the length by one.* An edge joins $r$ and $ry$, whose lengths differ by exactly $1$.
+
+  *Connected.* Let $r = y_1 \cdots y_n$ be reduced. Its prefixes $y_1 \cdots y_i$ are subwords of $r$, hence reduced, and each is joined to the next by the edge labelled $y_{i+1}$. So $\epsilon, y_1, y_1 y_2, \dots, r$ is a walk from $\epsilon$ to $r$. Any two vertices are joined by a walk through $\epsilon$.
+
+  *Distance from $\epsilon$.* The walk through the prefixes of $r$ has $\ell(r)$ steps. A walk from $\epsilon$ to $r$ with $k$ steps changes the length by $1$ at each step, so $\ell(r) \le k$. So the distance from $\epsilon$ to $r$ is $\ell(r)$.
+
+  *One shorter neighbour.* A neighbour $s$ of $r$ with $\ell(s) < \ell(r)$ satisfies $r = s\, y$ for a letter $y$, so $s$ is $r$ with its last letter deleted. That word is reduced (a prefix of $r$) and is joined to $r$. So a non-empty reduced word has exactly one shorter neighbour, and $\epsilon$ has none.
+
+  *No cycle.* Suppose $v_0, v_1, \dots, v_k = v_0$ were a cycle, $k \ge 3$. Indices are taken modulo $k$. Choose $m$ with $\ell(v_m)$ as large as possible. The vertices $v_{m-1}$ and $v_{m+1}$ are neighbours of $v_m$, of length at most $\ell(v_m)$; as lengths of neighbours differ by $1$, both have length $\ell(v_m) - 1$. So both are the unique shorter neighbour of $v_m$, and $v_{m-1} = v_{m+1}$. But $m - 1$ and $m + 1$ are different modulo $k$, because $k \ge 3$, and the vertices $v_0, \dots, v_{k-1}$ are distinct. This contradiction shows that $T$ has no cycle. This proves statement 1.
+
+  *Statement 2.* If $r = r' y^{-1}$, then $ry = r' y^{-1} y \to r'$, and $r'$ is reduced, so $\rho(ry) = r'$ by [[grp.free.reduced-words]]; the edge from $r'$ to $r = r' y^{-1}$ is labelled $y^{-1}$ and reads $y$ when traversed from $r$ to $r'$. Otherwise $r$ is empty or its last letter is not $y^{-1}$, so $ry$ is reduced: its only pair of neighbours not already in the reduced word $r$ is the last letter of $r$ followed by $y$. So $\rho(ry) = ry$, and the edge from $r$ to $ry$ is labelled $y$. (This is also [[grp.free.reduced-product-length]] with $v = y$.)
+
+  This edge is the only edge at $r$ that reads $y$ when traversed from $r$. The edges at $r$ are the edges to longer words $rz$, which read $z$, and, if $r \ne \epsilon$, the one edge to the shorter neighbour $s$ with $r = s\, z$ (statement 1), which reads $z^{-1}$. If $r$ ends with $y^{-1}$, then $ry$ is not reduced, so no edge to a longer word reads $y$, and the edge to the shorter neighbour reads $(y^{-1})^{-1} = y$. Otherwise the edge to the shorter neighbour (if any) reads the inverse of the last letter of $r$, which is not $y$, and among the edges to longer words only the one to $ry$ reads $y$.
+
+  *Statement 3.* By induction on $i$. The word $y_1 \cdots y_i = (y_1 \cdots y_{i-1})\, y_i$ reduces to $v_{i-1}\, y_i$, by the removal steps that reduce the prefix. So $\rho(y_1 \cdots y_i) = \rho(v_{i-1} y_i)$, because the reduced form of $v_{i-1} y_i$ is a reduced word below $y_1 \cdots y_i$ ([[grp.free.reduced-words]]). By statement 2 this is $v_{i-1} \cdot y_i$, a neighbour of $v_{i-1}$. So the $v_i$ form a walk, reading $y_1, \dots, y_n$ in turn, and it ends at $v_n = \rho(w)$. By statement 1 the distance from $\epsilon$ is the length, and each step changes the length by $1$, so the walk moves away from $\epsilon$ at every step exactly when $\ell(v_i) = i$ for all $i$, that is, when $\ell(\rho(w)) = n = \ell(w)$, which by [[grp.free.reduction-order]] (statement 2) happens exactly when $w = \rho(w)$ is reduced. $\blacksquare$
+source:
+  path: lessons/groups/free/03-reduced-words.md
+  first: 380
+  last: 403
+cited_uses:
+- atom: grp.free.cayley-graph
+  citation: '[[grp.free.reduced-words]], [[grp.free.reduction-order]], [[grp.free.cayley-graph]] for the
+    language of walks.'
+- atom: grp.free.reduced-words
+  citation: '[[grp.free.reduced-words]], [[grp.free.reduction-order]], [[grp.free.cayley-graph]] for the
+    language of walks.'
+- atom: grp.free.reduction-order
+  citation: '[[grp.free.reduced-words]], [[grp.free.reduction-order]], [[grp.free.cayley-graph]] for the
+    language of walks.'
+legacy_target: grp.free.tree-of-reduced-words
+references:
+- grp.free.cayley-graph
+- grp.free.reduced-product-length
+- grp.free.reduced-words
+- grp.free.reduction-order
+annotations:
+  uses_note:
+  - '[[grp.free.reduced-words]], [[grp.free.reduction-order]], [[grp.free.cayley-graph]] for the language
+    of walks.'
+  packaging:
+  - 'Statement 1: direct for connectedness; for the absence of cycles, a contradiction from a vertex of
+    greatest length. Statements 2 and 3: direct, the second by induction on $i$.'

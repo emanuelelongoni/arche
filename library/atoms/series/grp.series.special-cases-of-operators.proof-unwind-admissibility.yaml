@@ -1,0 +1,50 @@
+id: grp.series.special-cases-of-operators.proof-unwind-admissibility
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof of the standard choices of operators: unwind "mapped into itself".**
+
+  *Idea.* In each case, "every operator maps $H$ into $H$" is the definition of the named kind of subgroup, or follows from it in one line.
+
+  *1.* With $W$ empty the condition on $H$ is empty.
+
+  *2.* $H$ is a $W$-subgroup exactly when $g H g^{-1} \subseteq H$ for every $g \in G$, which is the definition of a normal subgroup ([[grp.cosets.normal-subgroup]]). So a $W$-series is a series whose terms are normal in $G$, that is a normal series. A $W$-composition series has no repeated terms, and its factor $G_i / G_{i+1}$ is $W$-simple exactly when, by part 6 of [[grp.series.operator-isomorphism-theorems]] in $G_i$, no normal $W$-subgroup $K$ of $G_i$ satisfies $G_{i+1} < K < G_i$. A $W$-subgroup here is a normal subgroup of $G$, and a normal subgroup of $G$ inside $G_i$ is normal in $G_i$; so the condition says that no normal subgroup of $G$ lies strictly between $G_{i+1}$ and $G_i$. For $N \trianglelefteq G$ with the conjugations restricted to $N$: a subgroup $H \le N$ is a $W$-subgroup exactly when $g H g^{-1} \subseteq H$ for all $g \in G$, that is when $H \trianglelefteq G$; and such an $H$ is normal in $N$ as well.
+
+  *3.* The automorphisms in $\operatorname{Inn}(G)$ are exactly the maps $c_g$ ([[grp.homs.inner-automorphisms]]), so the set of endomorphisms attached to $W$ is the same as in 2.
+
+  *4.* $H$ is characteristic when $\alpha(H) = H$ for every automorphism $\alpha$. That implies $\alpha(H) \subseteq H$; conversely, if $\alpha(H) \subseteq H$ for all $\alpha$, then also $\alpha^{-1}(H) \subseteq H$, so $H \subseteq \alpha(H)$, and $\alpha(H) = H$.
+
+  *5.* The first sentence is the definition. Enlarging the set of operators can only shrink the set of $W$-subgroups, and $\operatorname{Inn}(G) \subseteq \operatorname{Aut}(G) \subseteq \operatorname{End}(G)$.
+
+  *6.* Each $m \mapsto rm$ is an endomorphism of $(M, +)$, because $r(m + m') = rm + rm'$. A subgroup $N$ of $(M, +)$ with $rN \subseteq N$ for all $r$ is by definition a submodule; an additive map $f$ with $f(rm) = r f(m)$ is by definition $R$-linear; and the operators on $M/N$ given by part 2 of the isomorphism theorems, $r(m + N) = rm + N$, are the scalar multiplication of the quotient module. For a field $K$, submodules are subspaces and $K$-linear maps are linear maps. $\blacksquare$
+source:
+  path: lessons/groups/series/07-groups-with-operators.md
+  first: 330
+  last: 349
+cited_uses:
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.cosets.normal-subgroup]], [[grp.homs.inner-automorphisms]], [[grp.homs.characteristic-subgroup]],
+    [[grp.series.operator-isomorphism-theorems]].'
+- atom: grp.homs.characteristic-subgroup
+  citation: '[[grp.cosets.normal-subgroup]], [[grp.homs.inner-automorphisms]], [[grp.homs.characteristic-subgroup]],
+    [[grp.series.operator-isomorphism-theorems]].'
+- atom: grp.homs.inner-automorphisms
+  citation: '[[grp.cosets.normal-subgroup]], [[grp.homs.inner-automorphisms]], [[grp.homs.characteristic-subgroup]],
+    [[grp.series.operator-isomorphism-theorems]].'
+- atom: grp.series.operator-isomorphism-theorems
+  citation: '[[grp.cosets.normal-subgroup]], [[grp.homs.inner-automorphisms]], [[grp.homs.characteristic-subgroup]],
+    [[grp.series.operator-isomorphism-theorems]].'
+legacy_target: grp.series.special-cases-of-operators
+references:
+- grp.cosets.normal-subgroup
+- grp.homs.characteristic-subgroup
+- grp.homs.inner-automorphisms
+- grp.series.operator-isomorphism-theorems
+annotations:
+  uses_note:
+  - '[[grp.cosets.normal-subgroup]], [[grp.homs.inner-automorphisms]], [[grp.homs.characteristic-subgroup]],
+    [[grp.series.operator-isomorphism-theorems]].'
+  packaging:
+  - Direct, case by case. The theorem is a list of definitions seen through one lens; no second proof
+    is offered.

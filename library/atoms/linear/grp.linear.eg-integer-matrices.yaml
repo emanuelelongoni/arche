@@ -1,0 +1,18 @@
+id: grp.linear.eg-integer-matrices
+kind: example
+cluster: linear
+status: draft
+body: |-
+  **Example (integer matrices: the determinant must be a unit).** Over the integers, $GL_n(\mathbb{Z})$ is the set of integer matrices $A$ with an integer inverse: some integer matrix $B$ with $AB = BA = I$. It is a group by the proof for fields, word for word, since that proof used only associativity.
+
+  *$GL_n(\mathbb{Z})$ is the set of integer matrices with determinant $1$ or $-1$.* If $AB = I$ with $A, B$ integer matrices, then $\det A \det B = 1$ with both determinants integers, so $\det A = \pm 1$. Conversely the adjugate matrix $\mathrm{adj}(A)$, whose entries are signed minors of $A$ and so are integers, satisfies $A\,\mathrm{adj}(A) = \mathrm{adj}(A)\,A = (\det A) I$ (linear algebra); if $\det A = \pm 1$ then $\pm\mathrm{adj}(A)$ is an integer inverse.
+
+  *Non-zero determinant is the wrong test.* $\begin{pmatrix} 2 & 0 \\ 0 & 1 \end{pmatrix}$ has determinant $2 \ne 0$, but its inverse $\begin{pmatrix} 1/2 & 0 \\ 0 & 1 \end{pmatrix}$ is not an integer matrix. On the other hand $\begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}$ has determinant $1$ and integer inverse $\begin{pmatrix} 1 & -1 \\ -1 & 2 \end{pmatrix}$. Over a field every non-zero element is a unit, which is why the test there reads "$\det A \ne 0$".
+
+  *The theorem survives.* The determinant is a surjective homomorphism from $GL_n(\mathbb{Z})$ onto the group of units $\lbrace 1, -1 \rbrace$ (surjective because of $\mathrm{diag}(-1, 1, \dots, 1)$), with kernel $SL_n(\mathbb{Z})$. So $SL_n(\mathbb{Z})$ is normal of index $2$. More generally, let $R$ be a commutative ring and $R^\ast$ its group of units, and let $GL_n(R)$ be the set of $n \times n$ matrices over $R$ that have an inverse with entries in $R$. The same two arguments show that $A \in GL_n(R)$ exactly when $\det A \in R^\ast$. Then [[grp.linear.sl-normal-in-gl]] holds with $R^\ast$ in place of $F^\ast$, and with the condition $F \ne \mathbb{F}_2$ in statement 3 replaced by $R^\ast \ne \lbrace 1 \rbrace$: the proof of statement 3 takes a unit $d \ne 1$, and then the entry $1 - d$ is not $0$. The replacement is needed. In the ring $\mathbb{F}_2 \times \mathbb{F}_2$, with operations taken in each coordinate, the only unit is $(1, 1)$, since an element with a coordinate $0$ has no inverse; so $D = \lbrace I \rbrace$, which is normal, although the ring is not $\mathbb{F}_2$.
+source:
+  path: lessons/groups/linear/01-gl-and-sl.md
+  first: 350
+  last: 358
+references:
+- grp.linear.sl-normal-in-gl

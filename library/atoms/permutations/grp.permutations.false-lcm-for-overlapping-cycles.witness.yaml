@@ -1,0 +1,14 @@
+id: grp.permutations.false-lcm-for-overlapping-cycles.witness
+kind: witness
+cluster: permutations
+status: draft
+body: |-
+  $(1\,2)(2\,3)$: apply $(2\,3)$ first. Then $1 \mapsto 1 \mapsto 2$, $2 \mapsto 3 \mapsto 3$, $3 \mapsto 2 \mapsto 1$, so the product is $(1\,2\,3)$, of order $3$, while $\operatorname{lcm}(2, 2) = 2$. Likewise $(1\,2\,3)(3\,4\,5) = (1\,2\,3\,4\,5)$ has order $5$, not $3$.
+
+  *Where the argument fails.* Both proofs of the theorem use disjointness: Proof A to know that the factors commute and that each moves only its own points, Proof B to know that $\sigma$ agrees with one cycle on that cycle's support. For overlapping cycles neither holds; the product must first be rewritten in disjoint form, and its cycle lengths can be unrelated to those of the factors.
+source:
+  path: lessons/groups/permutations/02-order-and-cycle-type.md
+  first: 342
+  last: 350
+refutes: grp.permutations.false-lcm-for-overlapping-cycles
+references: []

@@ -1,0 +1,16 @@
+id: grp.free.false-no-fixed-vertex-implies-free.witness
+kind: witness
+cluster: free
+status: draft
+body: |-
+  The tree with two vertices $p, q$ and the one edge $\lbrace p, q \rbrace$, and the group $C_2 = \lbrace e, g \rbrace$ with $g$ exchanging $p$ and $q$. This is an action by automorphisms, and $g$ fixes no vertex. But $C_2$ is not free: a free group has no element of order $2$ ([[grp.free.free-groups-torsion-free]]).
+
+  *The exact step that fails.* Take $D = \lbrace p \rbrace$. The translates $D$ and $gD = \lbrace q \rbrace$ tile the tree, and $S = \lbrace g \rbrace$: statements 1 and the first part of 2 of [[grp.free.free-action-implies-free]] hold. What fails is $g^{-1} \ne g$: the proof derives it from condition 2, and here $g$ does map the edge to itself. With $A = \lbrace g \rbrace$ the reduced word $g\,g$ in the one symbol has value $e$. Exercise 18 shows how little is lost: such a group always has a free subgroup of index at most $2$.
+source:
+  path: lessons/groups/free/13-nielsen-schreier.md
+  first: 633
+  last: 641
+refutes: grp.free.false-no-fixed-vertex-implies-free
+references:
+- grp.free.free-action-implies-free
+- grp.free.free-groups-torsion-free

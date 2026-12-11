@@ -1,0 +1,55 @@
+id: x.grp.order.subgroup-lattice.06.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.**
+
+  | $G$ | coatoms | order of meet | atoms | order of join | minimal normal | order of join |
+  |---|---|---|---|---|---|---|
+  | $S_3$ | 4 | 1 | 4 | 6 | 1 | 3 |
+  | $D_4$ | 3 | 2 | 5 | 8 | 1 | 2 |
+  | $Q_8$ | 3 | 2 | 1 | 2 | 1 | 2 |
+  | $A_4$ | 5 | 1 | 7 | 12 | 1 | 4 |
+  | $S_4$ | 8 | 1 | 13 | 24 | 1 | 4 |
+  | $C_{12}$ | 2 | 2 | 2 | 6 | 2 | 6 |
+
+  Atoms of $\operatorname{Sub}(G)$ are the subgroups of prime order: a subgroup of prime order has no subgroup strictly between it and $\lbrace e \rbrace$ by Lagrange's theorem, and a non-trivial subgroup of composite or infinite order contains a smaller non-trivial cyclic subgroup.
+
+  $S_3$: the coatoms are $T_{12}, T_{13}, T_{23}$ and $A_3$, meeting in $\lbrace e \rbrace$; the same four are the atoms, and two of them already generate $S_3$; the only minimal normal subgroup is $A_3$ (the subgroups of order $2$ are not normal).
+
+  $D_4$: the coatoms are $\langle r \rangle$, $K_1$, $K_2$ (index $2$; no other subgroup of order $4$ exists and the subgroups of order $2$ lie in one of these), meeting in $Z = \langle r^2 \rangle$. The atoms are the five subgroups of order $2$; $\langle s \rangle \vee \langle rs \rangle$ contains $r = (rs)s$ and $s$, so is $D_4$. The only normal subgroup of order $2$ is $Z$, and every non-trivial normal subgroup contains it ([[grp.order.eg-normal-subgroup-lattices]]), so $Z$ is the only minimal normal subgroup.
+
+  $Q_8$: the coatoms are $\langle i \rangle, \langle j \rangle, \langle k \rangle$, meeting in $\lbrace \pm 1 \rbrace$. The only element of order $2$ is $-1$, so the only atom is $\lbrace \pm 1 \rbrace$, which is also the only minimal normal subgroup.
+
+  $A_4$: the coatoms are $V$ and the four subgroups of order $3$ (there is no subgroup of order $6$), meeting in $\lbrace e \rbrace$. The atoms are the three subgroups of order $2$ and the four of order $3$, and their join contains $V$ and a subgroup of order $3$, so it is $A_4$. The normal subgroups are $\lbrace e \rbrace < V < A_4$, so $V$ is the only minimal normal subgroup.
+
+  $S_4$: the coatoms are $A_4$, the three subgroups of order $8$ and the four subgroups of order $6$ ([[x.grp.order.chains-and-antichains.11]]). The subgroups of order $6$ are the stabilisers of the four points, and a permutation fixing every point is $e$, so already their meet is $\lbrace e \rbrace$. The atoms are the nine subgroups of order $2$ and four of order $3$; the transpositions alone generate $S_4$. The normal subgroups form the chain $\lbrace e \rbrace < V < A_4 < S_4$, so $V$ is the only minimal normal subgroup.
+
+  $C_{12}$, written additively as $\mathbb{Z}/12$: $\operatorname{Sub}(C_{12}) \cong D(12)$; the coatoms are the subgroups of orders $6$ and $4$, meeting in the subgroup of order $\gcd(6, 4) = 2$; the atoms have orders $2$ and $3$ and join to the subgroup of order $6$. Every subgroup is normal, so the minimal normal subgroups are the atoms.
+source:
+  path: lessons/groups/order/11-subgroup-lattice.md
+  first: 726
+  last: 762
+solves: x.grp.order.subgroup-lattice.06
+techniques:
+- atom: tech.read-the-hasse-diagram
+  citation: '[[tech.read-the-hasse-diagram]]: the coatoms and atoms are the elements covered by the top
+    and covering the bottom, read off the diagrams of [[grp.order.eg-subgroup-lattices-of-small-groups]]
+    and of the lists of subgroups.'
+references:
+- grp.nilpotent.frattini-subgroup
+- grp.order.eg-normal-subgroup-lattices
+- grp.order.eg-subgroup-lattices-of-small-groups
+- grp.series.socle
+- tech.read-the-hasse-diagram
+- x.grp.order.chains-and-antichains.11
+- x.grp.order.lattice.14
+annotations:
+  technique_note:
+  - '[[tech.read-the-hasse-diagram]]: the coatoms and atoms are the elements covered by the top and covering
+    the bottom, read off the diagrams of [[grp.order.eg-subgroup-lattices-of-small-groups]] and of the
+    lists of subgroups.'
+  related_uses:
+  - '[[x.grp.order.lattice.14]], atoms and coatoms of lattices; [[grp.nilpotent.frattini-subgroup]], the
+    meet of the coatoms; [[grp.series.socle]], the join of the minimal normal subgroups.'

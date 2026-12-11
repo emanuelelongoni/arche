@@ -1,0 +1,32 @@
+id: grp.abelian.pair-a-basis-of-z2-and-q
+kind: comparison
+cluster: abelian
+status: draft
+body: |-
+  **Two groups, one question: does every element have exactly one set of integer coordinates?**
+
+  *Case 1: two pairs of vectors in $\mathbb{Z}^2$.* Take $u = (2, 1)$ and $v = (1, 1)$. Given $(x, y) \in \mathbb{Z}^2$, the equation $a u + b v = (x, y)$ says $2a + b = x$ and $a + b = y$. Subtracting, $a = x - y$, and then $b = y - a = 2y - x$. These are integers for every $(x, y)$, and they are the only solution. So every vector of $\mathbb{Z}^2$ is an integer combination of $u$ and $v$ in exactly one way; for instance $(1, 0) = u - v$ and $(0, 1) = -u + 2v$. The determinant of the matrix with columns $u$ and $v$ is $2 \cdot 1 - 1 \cdot 1 = 1$.
+
+  Now take $u' = (2, 0)$ and $v' = (0, 1)$. The equation $a u' + b v' = (x, y)$ says $2a = x$ and $b = y$. It has at most one solution, so no vector has two expressions; in particular $a u' + b v' = (0, 0)$ only for $a = b = 0$. But it has an integer solution only when $x$ is even: $(1, 0)$ would need $a = \tfrac12$. The integer combinations of $u'$ and $v'$ are the vectors with even first coordinate, a subgroup of index $2$. The determinant of the matrix with columns $u'$ and $v'$ is $2$.
+
+  *Case 2: the rationals.* In the additive group $\mathbb{Q}$ take two distinct non-zero elements $x = a/b$ and $y = c/d$, with integers $a, c \ne 0$ and $b, d > 0$. Then
+
+  $$(bc)\, x - (ad)\, y = ac - ac = 0,$$
+
+  with both coefficients $bc$ and $ad$ non-zero. So $0$ has two expressions in terms of $x$ and $y$: this one and $0x + 0y$. For example $15 \cdot \tfrac23 - 8 \cdot \tfrac54 = 10 - 10 = 0$. One non-zero element alone fails in the other way: the integer multiples of $x = a/b$ do not include $x/2$, since $k \cdot \tfrac{a}{b} = \tfrac{a}{2b}$ forces $k = \tfrac12$. A set containing $0$ and something else fails in the first way, since $1 \cdot 0 = 0$ is a second expression of $0$: in the language of the definitions below, a set containing $0$ is never independent. The set $\lbrace 0 \rbrace$ and the empty set fail too, since their integer combinations are only $0$. So no set of rationals gives every rational exactly one set of integer coordinates.
+
+  **What do the two cases share?**
+
+  <details>
+  <summary>What they share</summary>
+
+  In both, a set of elements can fail in two opposite ways: by producing some element twice (a relation with integer coefficients that are not all zero), or by not producing some element at all. A set that avoids both is what this lesson calls a basis. In $\mathbb{Z}^2$, $u, v$ is one, and the determinant $1$ says so; $u', v'$ avoids the first failure and not the second, and the determinant $2$ measures the gap. In $\mathbb{Q}$, two elements already fail in the first way and one element fails in the second, so there is no basis at all.
+
+  Both cases also show what is different from vector spaces. Over a field, a set with no relations that cannot be enlarged without creating one already produces everything. Here it need not. Adding any vector $w = (w_1, w_2)$ to $u', v'$ creates the relation $2w - w_1 u' - 2w_2 v' = 0$, yet $u', v'$ does not produce $(1, 0)$. In $\mathbb{Q}$, adding anything to $\lbrace x \rbrace$ creates a relation, yet $x$ does not produce $x/2$. Over a field one would solve the relation for the new element by dividing by its coefficient; over $\mathbb{Z}$ that division is not available.
+
+  </details>
+source:
+  path: lessons/groups/abelian/09-free-abelian.md
+  first: 96
+  last: 119
+references: []

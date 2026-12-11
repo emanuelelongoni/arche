@@ -1,0 +1,35 @@
+id: grp.abelian.q-not-sum-of-cyclics.proof-an-element-divisible-by-everything
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **Proof B (in $\mathbb{Q}$ every element is divisible by every $n$; in a sum of cyclic groups only $0$ is).**
+
+  *Idea.* Being divisible by every $n$ is a property of an element that every isomorphism preserves. Compare how many elements have it.
+
+  Let $A$ be an abelian group with an element $a \ne 0$ that is divisible by every $n \ge 1$ in $A$. If $A$ were a direct sum of cyclic groups, part 2 of [[grp.abelian.properties-of-sums-of-cyclics]] would give an $n \ge 1$ with $a \notin nA$. So $A$ is not a direct sum of cyclic groups: this is part 3 of the theorem. If $A$ has a divisible subgroup $D \ne 0$, any $a \ne 0$ in $D$ is such an element, since $a \in nD \subseteq nA$ for every $n$.
+
+  The groups named: $\mathbb{Q}$ is divisible and not $0$, which gives part 1. $\mathbb{Q}/\mathbb{Z}$ and $\mathbb{Z}(p^\infty)$ are divisible ([[grp.abelian.divisible-closure]], [[grp.abelian.subgroups-of-prufer]]) and not $0$. $\mathbb{R}$ is divisible, since $x = n \cdot (x/n)$. In $\mathbb{Q} \oplus \mathbb{Z}$ the subgroup $\mathbb{Q} \oplus 0$ is divisible and not $0$. $\blacksquare$
+source:
+  path: lessons/groups/abelian/12-not-sums-of-cyclics.md
+  first: 291
+  last: 310
+cited_uses:
+- atom: grp.abelian.divisible-group
+  citation: '[[grp.abelian.properties-of-sums-of-cyclics]] (part 2), [[grp.abelian.divisible-group]].
+    Nothing about subgroups of $\mathbb{Q}$.'
+- atom: grp.abelian.properties-of-sums-of-cyclics
+  citation: '[[grp.abelian.properties-of-sums-of-cyclics]] (part 2), [[grp.abelian.divisible-group]].
+    Nothing about subgroups of $\mathbb{Q}$.'
+legacy_target: grp.abelian.q-not-sum-of-cyclics
+references:
+- grp.abelian.divisible-closure
+- grp.abelian.divisible-group
+- grp.abelian.properties-of-sums-of-cyclics
+- grp.abelian.subgroups-of-prufer
+annotations:
+  uses_note:
+  - '[[grp.abelian.properties-of-sums-of-cyclics]] (part 2), [[grp.abelian.divisible-group]]. Nothing
+    about subgroups of $\mathbb{Q}$.'
+  packaging:
+  - Contradiction.

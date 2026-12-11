@@ -1,0 +1,41 @@
+id: grp.foundations.roots-of-identity-among-powers.proof-reduce-to-a-divisor
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof B: replace $m$ by $\gcd(m, n)$, then solve for a divisor.**
+
+  *Idea.* Every power of $g$ already satisfies $x^n = e$. So, by Bézout, $x^m = e$ forces $x^{\gcd(m, n)} = e$: the exponent may be replaced by a divisor $d$ of $n$, where the equation is solved by plain division.
+
+  *Step 1: the exponent can be replaced by $d$.* Let $x = g^j$ be a power of $g$. Then $x^n = (g^n)^j = e$. By Bézout's identity $d = um + vn$ for some integers $u, v$. If $x^m = e$, then
+
+  $$x^d = (x^m)^u (x^n)^v = e .$$
+
+  Conversely, if $x^d = e$ then $x^m = (x^d)^{m/d} = e$, since $d$ divides $m$. So among the powers of $g$, the solutions of $x^m = e$ are those of $x^d = e$.
+
+  *Step 2: a divisor of $n$.* Let $h = g^{n/d}$. Then $h^d = g^n = e$, so every power of $h$ solves $x^d = e$. Conversely let $x = g^j$ with $x^d = e$. By the criterion of [[grp.foundations.order-of-element]], $n$ divides $jd$: $jd = qn$ for some integer $q$. Dividing by $d$, $j = q (n/d)$, so $x = (g^{n/d})^q = h^q$. Hence the solutions are exactly the powers of $h$. By [[grp.foundations.order-of-power]] in the divisor case, $|h| = n/(n/d) = d$, so by [[grp.foundations.distinct-powers]] there are exactly $d$ of them, $e, h, \dots, h^{d-1}$, which are the elements listed in the statement. $\blacksquare$
+source:
+  path: lessons/groups/foundations/06-order-of-power.md
+  first: 228
+  last: 245
+cited_uses:
+- atom: grp.foundations.distinct-powers
+  citation: '`grp.foundations.laws-of-exponents`, Bézout''s identity, [[grp.foundations.order-of-element]],
+    [[grp.foundations.order-of-power]], [[grp.foundations.distinct-powers]].'
+- atom: grp.foundations.order-of-element
+  citation: '`grp.foundations.laws-of-exponents`, Bézout''s identity, [[grp.foundations.order-of-element]],
+    [[grp.foundations.order-of-power]], [[grp.foundations.distinct-powers]].'
+- atom: grp.foundations.order-of-power
+  citation: '`grp.foundations.laws-of-exponents`, Bézout''s identity, [[grp.foundations.order-of-element]],
+    [[grp.foundations.order-of-power]], [[grp.foundations.distinct-powers]].'
+legacy_target: grp.foundations.roots-of-identity-among-powers
+references:
+- grp.foundations.distinct-powers
+- grp.foundations.order-of-element
+- grp.foundations.order-of-power
+annotations:
+  uses_note:
+  - '`grp.foundations.laws-of-exponents`, Bézout''s identity, [[grp.foundations.order-of-element]], [[grp.foundations.order-of-power]],
+    [[grp.foundations.distinct-powers]].'
+  packaging:
+  - 'Direct, in two steps: a reduction, then the special case.'

@@ -1,0 +1,20 @@
+id: grp.zoo.false-subgroups-of-every-order-means-nilpotent.witness
+kind: witness
+cluster: zoo
+status: draft
+body: |-
+  $S_4$ has subgroups of orders $1, 2, 3, 4, 6, 8, 12, 24$ ([[grp.zoo.s4-subgroups]]) and trivial centre ([[grp.zoo.s4-cycle-types]]). A non-trivial nilpotent group has non-trivial centre ([[grp.nilpotent.normal-meets-centre]], part 1), so $S_4$ is not nilpotent.
+
+  *Where the argument fails.* Having subgroups of all orders is a statement about sizes; nilpotence is about how subgroups sit (a finite nilpotent group is the product of its Sylow subgroups, each normal, [[grp.nilpotent.finite-characterisation]]). In $S_4$ the Sylow $2$-subgroups are not normal ([[grp.zoo.s4-sylow-subgroups]]). The property is not even inherited by subgroups: $A_4 \le S_4$ has no subgroup of order $6$, since every subgroup of order $6$ of $S_4$ is a point stabiliser $G_x$ ([[grp.zoo.s4-subgroups-of-order-6]]), which contains the three transpositions fixing $x$; transpositions are odd, so no $G_x$ lies in $A_4$.
+source:
+  path: lessons/groups/zoo/10-symmetric-group-s4.md
+  first: 482
+  last: 490
+refutes: grp.zoo.false-subgroups-of-every-order-means-nilpotent
+references:
+- grp.nilpotent.finite-characterisation
+- grp.nilpotent.normal-meets-centre
+- grp.zoo.s4-cycle-types
+- grp.zoo.s4-subgroups
+- grp.zoo.s4-subgroups-of-order-6
+- grp.zoo.s4-sylow-subgroups

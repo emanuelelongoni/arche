@@ -1,0 +1,43 @@
+id: tech.commutate-to-shrink-support
+kind: technique
+cluster: techniques
+status: draft
+body: 'Given an element x other than the identity in a normal subgroup N, form x g x^{-1} g^{-1} with
+  g chosen so that most of x cancels: the result still lies in N and moves fewer points, or is closer
+  to a transvection.'
+source:
+  path: lessons/techniques/registry.yaml
+details:
+  id: tech.commutate-to-shrink-support
+  name: Take a commutator to get a simpler element
+  move: 'Given an element x other than the identity in a normal subgroup N, form x g x^{-1} g^{-1} with
+    g chosen so that most of x cancels: the result still lies in N and moves fewer points, or is closer
+    to a transvection.'
+  cue: A normal subgroup is known to be non-trivial, and an element of a particular simple shape is needed
+    inside it.
+  instances:
+  - grp.permutations.an-simple
+  - grp.permutations.a5-simple
+  - grp.permutations.normal-subgroups-of-sn
+  - grp.linear.psl-simple
+  near:
+  - tech.catch-one-generator-and-conjugate
+  - tech.write-generators-as-commutators
+  - tech.build-normal-subgroups-from-classes
+references: []
+relations:
+- relation: catalogue-instance
+  target: grp.linear.psl-simple
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.permutations.a5-simple
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: confusable-with
+  target: tech.build-normal-subgroups-from-classes
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.catch-one-generator-and-conjugate
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.write-generators-as-commutators
+  reason: The technique catalogue identifies these moves as easily confused.

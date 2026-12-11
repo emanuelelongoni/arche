@@ -1,0 +1,56 @@
+id: tech.rule-out-a-complement-by-element-orders
+kind: technique
+cluster: techniques
+status: draft
+body: 'Show that a normal subgroup N has no complement by showing that the elements of the orders a complement
+  would need cannot form a subgroup that misses N: for instance, every element of order 2 already lies
+  in N.'
+source:
+  path: lessons/techniques/registry.yaml
+details:
+  id: tech.rule-out-a-complement-by-element-orders
+  name: Rule out a complement by element orders
+  move: 'Show that a normal subgroup N has no complement by showing that the elements of the orders a
+    complement would need cannot form a subgroup that misses N: for instance, every element of order 2
+    already lies in N.'
+  cue: An extension suspected of not splitting, such as C_4 over C_2 or Q_8 over its centre.
+  instances:
+  - grp.products.complement
+  - grp.zoo.q8
+  - grp.zoo.dic3
+  - grp.zoo.sl2-f3
+  - grp.extensions.central-extension
+  - grp.zoo.dicn
+  near:
+  - tech.split-with-a-section
+  - tech.distinguish-by-an-invariant
+  - tech.count-elements-by-order
+references: []
+relations:
+- relation: catalogue-instance
+  target: grp.extensions.central-extension
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.products.complement
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.zoo.dic3
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.zoo.dicn
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.zoo.q8
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.zoo.sl2-f3
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: confusable-with
+  target: tech.count-elements-by-order
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.distinguish-by-an-invariant
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.split-with-a-section
+  reason: The technique catalogue identifies these moves as easily confused.

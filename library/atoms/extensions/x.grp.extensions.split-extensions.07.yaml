@@ -1,0 +1,22 @@
+id: x.grp.extensions.split-extensions.07
+kind: problem
+cluster: extensions
+status: draft
+body: |-
+  The following argument claims that $Q_8$ splits over its centre $Z = \lbrace 1, -1 \rbrace$. Exactly one step is wrong. Which, and why?
+
+  > Let $\pi : Q_8 \to Q_8 / Z$ be the quotient map, and put $a = \pi(i)$, $b = \pi(j)$.
+  > (1) The square of every element of $Q_8$ lies in $Z$, so every element of $Q_8/Z$ has order at most $2$; the quotient has order $4$, so it is the Klein four-group $\lbrace e, a, b, ab \rbrace$, with $a^2 = b^2 = e$ and $ab = ba$.
+  > (2) Define $s : Q_8/Z \to Q_8$ by $s(e) = 1$, $s(a) = i$, $s(b) = j$ and $s(ab) = k$.
+  > (3) Then $\pi(s(y)) = y$ for each of the four elements $y$; for $ab$ this is $\pi(k) = \pi(ij) = \pi(i)\pi(j) = ab$.
+  > (4) A map out of $\lbrace e, a, b, ab \rbrace$ that sends $e$ to $1$ and is given on the generators $a$, $b$ and on their product $ab$ by the product of their images is a homomorphism, so $s$ is a homomorphism.
+  > (5) So $s$ is a homomorphic section, and the extension splits with complement $\lbrace 1, i, j, k \rbrace$.
+source:
+  path: lessons/groups/extensions/02-split-extensions.md
+  first: 460
+  last: 484
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

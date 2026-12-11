@@ -1,0 +1,295 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.foundations.exponents",
+    "title": "Powers, the laws of exponents and commuting elements",
+    "cluster": "grp.foundations",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.foundations.laws-of-exponents",
+        "reason": "Every proof computes with integer powers by a^m a^n = a^(m+n), (a^m)^n = a^(mn) and (a^n)^-1 = a^-n; the theorem on commuting powers takes (ab)^n = a^n b^n for commuting a, b from statement 4 there."
+      },
+      {
+        "id": "grp.foundations.cancellation",
+        "reason": "Cancelling a factor, by multiplying by its inverse on one side or on both, is used in the discussion of the pair, in the consequence of the shifted law (both proofs), in the proofs of the square law, of exponent two (Proof A), of three consecutive exponents and of the cube law, and in the solutions of Exercises 2(d), 9, 11 and 20(a), where 20(a) cancels on the right only."
+      },
+      {
+        "id": "grp.foundations.inverse-of-product",
+        "reason": "Proof B for groups of exponent two uses (ab)^-1 = b^-1 a^-1, and so do the discussion of the pair ((ab)^-1 = b^-1 a^-1 = ba), the regrouping proof of the shifted law for n of at most 0, the chain tu = (tu)^-1 = u^-1 t^-1 = ut in the false statement on involutions, the remark that the law at 6 in S_3 is the reversal rule in the false statement on one exponent law, and the solutions of Exercises 2(c), 10(a), 11, 16 and 19(b)."
+      },
+      {
+        "id": "grp.foundations.generalised-associativity",
+        "reason": "The regrouping proof of the shifted law reads the word abab...ab with its brackets moved."
+      },
+      {
+        "id": "grp.foundations.integer-powers",
+        "reason": "The definition of a^n for every integer n, used throughout; the example on multiples in Z/12 and Exercise 2 read it in additive notation, where a^n is the multiple na."
+      },
+      {
+        "id": "grp.foundations.powers-in-a-monoid",
+        "reason": "Exercise 3 and the solution of Exercise 19(a) use the powers with exponents of at least 0 in a monoid and their laws."
+      },
+      {
+        "id": "grp.foundations.eg-residues-under-addition",
+        "reason": "The example on multiples in Z/12 and Exercises 1(c) and 2(e) compute in the residues modulo 12 under addition."
+      },
+      {
+        "id": "grp.foundations.distinct-powers",
+        "reason": "The solution of Exercise 12 uses that an element of order k has exactly k distinct powers, so that the subgroup of its powers has k elements."
+      },
+      {
+        "id": "grp.foundations.even-order-has-involution",
+        "reason": "The remark after the solution of Exercise 12 uses that a group of even order has an involution."
+      },
+      {
+        "id": "grp.foundations.order-of-conjugate",
+        "reason": "Its first statement, (x g x^-1)^k = x g^k x^-1 for every integer k, is used by Proof B of the theorem on commuting powers, by the conjugation proof of the shifted law, by the example of the relation that forces b^31 = e and by Exercises 6, 7 and 14. Its third statement, that conjugate elements have the same order, is cited in the comparison after the proofs of the shifted law, to say that ab and ba have the same order."
+      },
+      {
+        "id": "grp.foundations.order-of-element",
+        "reason": "The cube law is stated with elements of order 3, its proof uses that g^3 = e forces the order of g to divide 3, the false statement on commuting powers uses a^k = e for a of order k, and Exercises 7, 12, 13, 14 and 17 use orders of elements."
+      },
+      {
+        "id": "grp.foundations.involution",
+        "reason": "The theorem on groups of exponent two is stated also as \"every element other than e is an involution\"."
+      },
+      {
+        "id": "grp.cosets.centre",
+        "reason": "The cube law concludes that every cube lies in the centre; Exercise 17 uses the centre of a group, and Exercise 20(b) shows that X^2 is not in the centre of the Heisenberg group over F_3."
+      },
+      {
+        "id": "grp.zoo.s3",
+        "reason": "The pair, the example on exponent laws in S_3, the five false statements on involutions, on commuting powers (its cheapest witness), on one exponent law, on two consecutive exponents and on the transitivity of commuting, and Exercises 4, 8, 10, 16 and 18 compute with the permutations of three points, composed right to left."
+      },
+      {
+        "id": "grp.zoo.units-mod-n",
+        "reason": "The pair computes in the units modulo 8 and Exercise 1 in the units modulo 7, under multiplication."
+      },
+      {
+        "id": "grp.zoo.s4",
+        "reason": "The second witness to the false statement that commuting is transitive, and Exercise 15."
+      },
+      {
+        "id": "grp.zoo.a4",
+        "reason": "The smaller witness to the weaker form, without the condition on elements of order 3, of the false statement that the cube law for one pair makes the pair commute, and Exercise 18."
+      },
+      {
+        "id": "grp.zoo.f20",
+        "reason": "The witness to the false statement that the cube law for one pair makes the pair commute in a group with no element of order 3 is the group of the maps x -> ux + t of the residues modulo 5, which has order 20."
+      },
+      {
+        "id": "grp.zoo.d4",
+        "reason": "The witness to the false statement that commuting powers make commuting elements, one witness to the false statement that one exponent law forces commutativity, the search reported in the false statement on the cube law for one pair, and Exercises 16 and 18."
+      },
+      {
+        "id": "grp.zoo.q8",
+        "reason": "Exercises 16 and 18, and the search reported in the false statement on the cube law for one pair, compute in the quaternion group."
+      },
+      {
+        "id": "grp.zoo.heisenberg-p",
+        "reason": "The witness to the false cube law, and to the false statement on two consecutive exponents, is the Heisenberg group over F_3, realised as the upper unitriangular 3 by 3 matrices. Exercise 16 takes its product with a cyclic group of order 2, Exercise 17 shows that it is the smallest witness to the false cube law, and Exercise 20(b) computes X^2 Y and Y X^2 in it."
+      },
+      {
+        "id": "grp.zoo.v4",
+        "reason": "The solution of Exercise 15 uses that e and the three products of two disjoint transpositions in S_4 commute with one another, a copy of the Klein four-group."
+      },
+      {
+        "id": "grp.zoo.c7-c3",
+        "reason": "Only a pointer. The solution of Exercise 14(d) names the group of order 21 it builds as a model of this group; nothing about it is used."
+      },
+      {
+        "id": "grp.foundations.order-divides-group-order",
+        "reason": "Only a pointer, to a unit of the next lesson. The solution of Exercise 12 gets that the order of an element divides the order of the group from Lagrange's theorem and the count of distinct powers, and names this unit as the same fact stated in the next lesson; nothing in it is used."
+      },
+      {
+        "id": "grp.foundations.powers-of-a-power",
+        "reason": "Only a pointer, to a unit of the next lesson. The false statement that commuting powers make commuting elements proves inline the one case it needs (if a has finite order k and m is coprime to k, then a is a power of a^m) and names this unit as the full account; nothing in it is used."
+      },
+      {
+        "id": "grp.zoo.cn",
+        "reason": "Exercise 4 uses the cyclic group of order 2, and Exercise 16 the cyclic group of order 3 (in the product with Q_8) and the cyclic group of order 2 (in the product with the Heisenberg group over F_3)."
+      },
+      {
+        "id": "grp.products.direct-product",
+        "reason": "The solution of Exercise 16 tests a conjecture on the direct product of Q_8 and a cyclic group of order 3, with componentwise multiplication, and then on the direct product of the Heisenberg group over F_3 and a cyclic group of order 2."
+      },
+      {
+        "id": "grp.cosets.centraliser",
+        "reason": "Exercise 5 shows that the elements commuting with a fixed element are closed under products and inverses, and names that set as the centraliser."
+      },
+      {
+        "id": "grp.cosets.lagrange",
+        "reason": "The witness to the false statement on the cube law for one pair has order 20, so it has no element of order 3. The solutions of Exercises 12, 13 and 17 use that the order of an element of a finite group divides the order of the group, and Exercise 17 also uses [G:K] = [G:H][H:K]."
+      },
+      {
+        "id": "grp.actions.cauchy",
+        "reason": "The solutions of Exercises 13 and 17 use that every prime dividing the order of a finite group is the order of some element."
+      },
+      {
+        "id": "grp.cosets.quotient-by-centre-cyclic",
+        "reason": "The solution of Exercise 17 uses that a group whose quotient by its centre is cyclic is abelian."
+      },
+      {
+        "id": "grp.pgroups.order-p-squared",
+        "reason": "The solution of Exercise 17 uses that a group of order 9 is abelian."
+      }
+    ],
+    "techniques": [
+      "tech.evaluate-a-product-two-ways",
+      "tech.transport-structure-along-an-isomorphism",
+      "tech.check-on-generators",
+      "tech.bezout-on-exponents",
+      "tech.compare-sizes-to-force-equality",
+      "tech.rewrite-to-a-normal-form",
+      "tech.realise-inside-a-concrete-group",
+      "tech.expand-one-plus-nilpotent-binomially",
+      "tech.drop-a-hypothesis",
+      "tech.ask-what-the-proof-used",
+      "tech.search-the-small-groups-first",
+      "tech.tabulate-and-guess",
+      "tech.fibres-are-cosets",
+      "tech.rule-out-cyclic-central-quotient"
+    ],
+    "connections": [
+      {
+        "from": "grp.foundations.square-law-abelian",
+        "rel": "specialises",
+        "to": "grp.foundations.shifted-power-law",
+        "reason": "For n = 2 the shifted law says that (ab)^2 = a^2 b^2 holds exactly when ba = ab, which is the square law for one pair."
+      },
+      {
+        "from": "grp.foundations.cube-law",
+        "rel": "uses",
+        "to": "grp.foundations.shifted-power-law",
+        "reason": "The case n = 3 of the shifted law turns the cube law into (ab)^2 = b^2 a^2 for all a, b, the first step of the proof."
+      },
+      {
+        "from": "grp.foundations.cube-law",
+        "rel": "same-idea-as",
+        "to": "grp.foundations.three-consecutive-powers",
+        "reason": "Both compare the law at exponents n and n + 1 to get a b^n = b^n a; the cube law first derives the law at exponent 4 from the law at exponent 3 instead of assuming it."
+      },
+      {
+        "from": "grp.foundations.exponent-two-abelian",
+        "rel": "specialises",
+        "to": "grp.foundations.square-law-abelian",
+        "reason": "If every square is e then both sides of (ab)^2 = a^2 b^2 are e for every pair, so the square law applies; this is Proof A."
+      },
+      {
+        "from": "grp.foundations.commuting-powers",
+        "rel": "uses",
+        "to": "grp.foundations.order-of-conjugate",
+        "reason": "Proof B reads ab = ba as a b a^-1 = b and applies (x g x^-1)^k = x g^k x^-1 with x = a and g = b."
+      },
+      {
+        "from": "grp.foundations.commuting-powers",
+        "rel": "illuminates",
+        "to": "grp.cosets.centraliser",
+        "reason": "Proof B shows that the elements commuting with a are the elements fixed by conjugation by a, a map that respects products and inverses; so they are closed under products and inverses (Exercise 5), which is why the centraliser is a subgroup."
+      },
+      {
+        "from": "grp.foundations.exponent-two-order",
+        "rel": "uses",
+        "to": "grp.foundations.exponent-two-abelian",
+        "reason": "The doubling argument for a finite group in which every square is e needs H together with aH to be a subgroup for a subgroup H and an element a outside it, which uses that the group is abelian."
+      },
+      {
+        "from": "grp.foundations.false-exponent-three-abelian",
+        "rel": "specialises",
+        "to": "grp.foundations.false-cube-law-abelian",
+        "reason": "A group in which every cube is e satisfies the cube law with both sides equal to e, so the claim that such groups are abelian is the false cube-law claim restricted to them; the Heisenberg group over F_3 refutes both."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/exponents.py"
+      ],
+      "attack": {
+        "date": "2026-12-05",
+        "objections": 14,
+        "open": 0,
+        "note": "two rounds: round 1 read the whole lesson, front matter included (6 objections); round 2 the 8 items changed in round 1, front matter included (8 objections)"
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 123,
+      "last": 131,
+      "text": "# Powers, the laws of exponents and commuting elements\n\nThroughout, $G$ is a group with identity $e$, written multiplicatively. For $a \\in G$ and every integer $n$ the power $a^n$ is defined in [[grp.foundations.integer-powers]], and the laws of exponents hold ([[grp.foundations.laws-of-exponents]], in [[lesson.grp.foundations.first-consequences]]): $a^m a^n = a^{m+n}$, $(a^m)^n = a^{mn}$ and $(a^n)^{-1} = a^{-n}$ for all integers $m, n$, and $(ab)^n = a^n b^n$ whenever $ab = ba$. These are used below without further comment. Permutations compose right to left: $(\\sigma\\tau)(i) = \\sigma(\\tau(i))$.\n\nThis lesson is about the last of those laws. It asks what $(ab)^n = a^n b^n$ needs, what survives of it when $a$ and $b$ do not commute, and when a law of this kind, holding for every pair of elements, forces the whole group to be abelian.\n\n## Two cases first"
+    },
+    {
+      "first": 154,
+      "last": 157,
+      "text": "## Statements\n\nThe definition of integer powers and the laws of exponents are units of the previous lesson: [[grp.foundations.integer-powers]] and [[grp.foundations.laws-of-exponents]]. The statement that conjugation carries powers to powers, $(x g x^{-1})^k = x g^k x^{-1}$ for every integer $k$, is statement 1 of [[grp.foundations.order-of-conjugate]] in [[lesson.grp.foundations.order-of-element]]. The units below are new."
+    },
+    {
+      "first": 198,
+      "last": 199,
+      "text": "## Proofs"
+    },
+    {
+      "first": 364,
+      "last": 365,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 477,
+      "last": 478,
+      "text": "## Exercises"
+    },
+    {
+      "first": 994,
+      "last": 1065,
+      "text": "## Techniques in this lesson\n\n**[[tech.evaluate-a-product-two-ways]]: compute one product in two ways and compare.** Used in the proof of [[grp.foundations.three-consecutive-powers]] and in statement 3 of the proof of [[grp.foundations.cube-law]], where $(ab)^{n+1}$ or $(ab)^4$ is computed once with one law and once with another; in Exercise 9, which puts the first of these in order; and in Exercise 20, with $(ba)^n$. Where else: [[grp.foundations.identity-and-inverse-unique.proof-evaluate-a-product-two-ways]]; [[grp.foundations.inverse-in-a-monoid-unique.proof-bracket-three-factors-two-ways]].\n\n**[[tech.transport-structure-along-an-isomorphism]]: carry a statement across conjugation.** Used in Proof B of [[grp.foundations.commuting-powers]], in Proof B of [[grp.foundations.shifted-power-law]], in the example [[grp.foundations.eg-relation-forces-b-to-the-31]], and in Exercises 6 and 7(a). Exercise 14(a) uses the same statement on conjugates once, but its move is the normal form, and it is not tagged. Where else: [[grp.foundations.order-of-conjugate.proof-conjugation-is-an-automorphism]]; [[grp.foundations.transport-of-structure.proof-pull-each-axiom-back]].\n\n**[[tech.check-on-generators]]: show the elements with the property form a subgroup.** Used in Exercise 5, where the elements commuting with $a$ are closed under products and inverses and so contain every power of $b$; the comparison after the proofs of [[grp.foundations.commuting-powers]] makes the same point. Where else: [[grp.cosets.centraliser]]; [[grp.foundations.generated-by-commuting]].\n\n**[[tech.bezout-on-exponents]]: write $1$ as a combination of exponents.** Used in Exercise 4(c), where two coprime exponents recover the element, in Exercise 13(a), where $n$ coprime to the order gives unique $n$-th roots, and in \"Where the argument fails\" of [[grp.foundations.false-commuting-powers-give-commuting]], where $a$ is recovered as a power of $a^m$. Where else: [[grp.foundations.order-of-power.proof-divisor-case-then-bezout]]; [[grp.foundations.units-mod-n-form-a-group.proof-bezout]].\n\n**[[tech.compare-sizes-to-force-equality]]: on a finite set, onto gives one-to-one.** Used in Exercise 12. Where else: [[grp.foundations.translations-are-bijections.proof-injective-and-count]]; [[grp.foundations.finite-cancellative-monoid.proof-injective-translation-is-onto]].\n\n**[[tech.rewrite-to-a-normal-form]]: push every $b$ to the right.** Used in Exercise 14. Where else: [[grp.foundations.eg-relation-forces-a-fifth-power]]; [[grp.zoo.c7-c3]].\n\n**[[tech.realise-inside-a-concrete-group]]: model relations by permutations or matrices.** Used in [[grp.foundations.eg-relation-forces-b-to-the-31]], in [[grp.foundations.false-cube-law-abelian]] (matrices over $\\mathbb{F}_3$), and in Exercises 7(b) and 14(d). Where else: [[grp.foundations.eg-bijections-of-a-set]]; [[grp.linear.heisenberg-group]].\n\n**[[tech.expand-one-plus-nilpotent-binomially]]: $(I + N)^3 = I$ in characteristic $3$.** Used in [[grp.foundations.false-cube-law-abelian]]. Where else: [[grp.linear.heisenberg-over-prime-fields]]; [[grp.linear.orders-of-unipotent-matrices]].\n\n**[[tech.drop-a-hypothesis]]: remove a hypothesis and look for a witness.** Used throughout the false neighbours: [[grp.foundations.false-involutions-commute]], [[grp.foundations.false-two-consecutive-powers]], [[grp.foundations.false-cube-law-abelian]], [[grp.foundations.false-cube-law-for-one-pair]]; and in Exercise 13(b). Where else: [[grp.foundations.false-cancellative-monoid-is-a-group]]; [[grp.foundations.false-one-sided-cancellation-suffices]].\n\n**[[tech.ask-what-the-proof-used]]: reread a proof for where its hypothesis is used.** Used in the comparison after the proofs of [[grp.foundations.exponent-two-abelian]], which finds that three elements suffice, and in Exercise 10(a). The remark after the proof of [[grp.foundations.three-consecutive-powers]], that only one pair is involved, is the same move. Where else: [[x.grp.foundations.first-consequences.13]]; [[x.grp.foundations.order-of-element.08]].\n\n**[[tech.search-the-small-groups-first]]: try $C_2$, $S_3$, $D_4$, $Q_8$, $A_4$ in turn.** Used in Exercises 4(a), 4(b), 10(b), 15 and 18. Where else: [[grp.foundations.false-order-divisible-by-four-gives-order-four]]; [[grp.foundations.false-squares-form-subgroup]].\n\n**[[tech.tabulate-and-guess]]: compute a few cases, conjecture, test.** Used in Exercise 16. Where else: [[x.grp.foundations.order-of-element.15]]; [[x.grp.foundations.group-axioms.15]].\n\n**[[tech.fibres-are-cosets]]: the elements with a given image form a coset.** Used in Exercise 17, for the map $x \\mapsto x^3$. Where else: [[grp.actions.transporter-is-coset]]; [[grp.homs.first-isomorphism]].\n\n**[[tech.rule-out-cyclic-central-quotient]]: the quotient by the centre is not cyclic.** Used in Exercise 17. Where else: [[grp.cosets.quotient-by-centre-cyclic]]; [[grp.pgroups.order-p-squared.proof-quotient-by-centre-cyclic]].\n\nExercises 1, 2, 3, 8, 11 and 19 use none of these techniques; each says so in its solution, with what it does instead.\n\n## Connections\n\n- **What the lesson uses.** The laws of exponents of [[grp.foundations.laws-of-exponents]], cancellation ([[grp.foundations.cancellation]]) and the reversal rule ([[grp.foundations.inverse-of-product]]), all from [[lesson.grp.foundations.first-consequences]]; and statement 1 of [[grp.foundations.order-of-conjugate]], that conjugation carries powers to powers, from [[lesson.grp.foundations.order-of-element]]. The blueprint planned that statement as a unit of this lesson, [[grp.foundations.conjugate-power]]; it is already proved there, and this lesson cites it instead of proving it again. Exercise 19 gives the form of it that needs no inverse.\n- **How the theorems hang together.** The shifted law [[grp.foundations.shifted-power-law]] is the engine: for $n = 2$ it is the square law [[grp.foundations.square-law-abelian]], and through that it gives Proof A of [[grp.foundations.exponent-two-abelian]]; for $n = 3$ it is the first step of the cube law [[grp.foundations.cube-law]]. The cube law and [[grp.foundations.three-consecutive-powers]] share their middle step: the laws at $n$ and $n + 1$ make every $n$-th power commute with everything.\n- **What uses them.** A finite group in which every square is $e$ has order a power of $2$ ([[grp.foundations.exponent-two-order]], in [[lesson.grp.foundations.mixed-sheet]]), and the proof needs commutativity from [[grp.foundations.exponent-two-abelian]]. The closure of the elements commuting with $a$ (Proof B of [[grp.foundations.commuting-powers]], Exercise 5) is the reason the centraliser [[grp.cosets.centraliser]] is a subgroup. The law $(ab)^n = a^n b^n$ for commuting elements is what makes the order of a product of commuting elements computable ([[lesson.grp.foundations.coprime-orders]]).\n- **What it is easily confused with.** The square law holds pair by pair, the cube law does not ([[grp.foundations.false-cube-law-for-one-pair]]). One exponent law, or two consecutive ones, do not force commutativity ([[grp.foundations.false-one-exponent-law-forces-abelian]], [[grp.foundations.false-two-consecutive-powers]]); three do. Commuting is not transitive ([[grp.foundations.false-commuting-is-transitive]]), and commuting powers do not make commuting elements ([[grp.foundations.false-commuting-powers-give-commuting]]).\n- **What generalises it.** The Heisenberg group, which refutes the cube law, is the first example of a group of class two, where the formula for $(ab)^n$ has a correction term in the commutator ([[grp.nilpotent.power-map-in-class-two]]). No connection outside group theory was looked for.\n\n## Check record\n\n**Independent mathematics review, 10 December 2026.** Re-derived the arguments and checked power laws and concrete witnesses in SageMath. Dropping the restriction on elements of order $3$ strengthens the assertion about a single pair by enlarging its scope.\n\n**State.** Written on 5 December 2026. Attacked twice, both times on 5 December 2026. The first attack: a second agent, given only the lesson file, read the whole lesson, front matter included; it re-derived all nine proofs, taking the proof of the cube law statement by statement (twelve arguments in all), and the solutions of all twenty exercises, recomputed the concrete claims with Python and sympy outside the repository (all agreed), confirmed by exhaustive search the claims about $S_3$, $D_4$, $Q_8$, $D_5$ and $A_4$ in the false statement on the cube law for one pair, found no false statement and no failing witness, and raised six objections, on framing, one wrong warrant and well-posedness, all resolved by a fix to the text. The second attack examined only the eight items changed in answer to the first: [[grp.foundations.false-cube-law-for-one-pair]], [[grp.foundations.cube-law]] (statement, remark and proof), [[grp.foundations.commuting-powers]] (statement and remark), [[grp.foundations.false-commuting-powers-give-commuting]], [[grp.foundations.eg-power-laws-in-s3]] (the table and the closing paragraph), Exercises 9 and 13, and the front matter (every reason in `assumes` and `connections`, checked against the body), together with the Check record and the `check` marks of those units. It re-derived each proof and solution there, recomputed the witnesses with Python outside the repository (the group of order $20$, the products in $A_4$ and $D_4$, the table for $S_3$ and $L(S_3)$ on $[-13, 13]$, and an exhaustive search of $S_3$, $D_4$, $Q_8$ and $D_5$), all of which agreed, found every statement examined true and both exercises well posed, and confirmed that the fixes for the first five objections of the first round resolve them. It did not read the script. It raised eight objections, on wording, counts and metadata, none on a mathematical statement or a witness; all eight were resolved by a fix to the text. In all, fourteen objections, none open, and no unit is disputed. Every unit is marked `attacked`; units whose concrete claims the script asserts are also marked `script`. Nothing here has been read by a mathematician. There will be no third attack. The units changed in answer to the second attack have therefore not been re-attacked: [[grp.foundations.commuting-powers]] (the remark on the converse), [[grp.foundations.cube-law]] (the remark after the statement), [[grp.foundations.false-commuting-powers-give-commuting]] (a new cheapest witness, $m = 0$, and an inline proof of the case $m$ coprime to the order in \"Where the argument fails\"), [[grp.foundations.eg-power-laws-in-s3]] (the closing paragraph), and the front matter (new and extended reasons in `assumes`); outside the units, the entry for [[tech.bezout-on-exponents]] in the Techniques section now names that inline proof.\n\n**What the script asserts.** `checks/exponents.py` asserts every concrete claim of the units marked `script`: the pair (the products in $S_3$ and in the units modulo $8$); the example on multiples in $\\mathbb{Z}/12$; the example of the relation forcing $b^{31} = e$ (the maps of the residues modulo $31$, the relation, the orders, and $a^j b a^{-j} = b^{2^j}$ for $j \\le 5$); the example on exponent laws in $S_3$ (the set of $n$ from $-18$ to $18$, the reduction modulo $6$ and the table); the witnesses of all seven false statements (for the false statement on commuting powers, both the cheapest witness with $m = 0$ and the witness in $D_4$), including the Heisenberg group over $\\mathbb{F}_3$ (its $27$ elements, that every cube is $I$, the products $XY$ and $YX$), the products in $A_4$ and $S_4$, and the group of order $20$ of the maps $x \\mapsto ux + t$ modulo $5$ (its element orders $1$, $2$, $4$, $5$, the products $ab$ and $ba$, the cubes $(ab)^3 = a^3b^3$ and $(ba)^3 \\ne b^3a^3$, that $a^3$ and $b^3$ do not commute, and that cubing is a bijection); and the answers to Exercises 1, 2, 4, 7(b), 8, 10(b), 14, 15, 18 and 20(b).\n\n**What it does not assert.** No general statement or proof is checked by the script. For some units it asserts instances only, which do not earn the mark `script`: the formula of Exercise 6 for $n$ from $-6$ to $11$; the sets $L(G)$ of Exercise 16 for $n$ from $-12$ to $12$, and the claims about $Q_8 \\times C_3$ and about the product of the Heisenberg group over $\\mathbb{F}_3$ with $C_2$; and the instance of Exercise 19(c). The minimality claim of Exercise 17 is not checked by machine at all; the script checks only that the Heisenberg group over $\\mathbb{F}_3$ is a witness of order $27$.\n\n**Objections from the first attack.**\n\n1. `grp.foundations.false-cube-law-for-one-pair`, gap. The unit was presented as the cube law with its hypothesis on all pairs dropped, but its witness $A_4$ also breaks the other hypothesis, having elements of order $3$; so it did not isolate one hypothesis, and as worded the statement was already refuted by the pair $X, Y$ of [[grp.foundations.false-cube-law-abelian]]. Fixed: the statement now keeps the condition that $G$ has no element of order $3$, with the group of order $20$ of the maps $x \\mapsto ux + t$ modulo $5$ ([[grp.zoo.f20]]) as witness, $a(x) = x + 1$, $b(x) = 3x$; the weaker statement and its witnesses $X, Y$ and $A_4$ are kept in a paragraph of their own; \"Where the argument fails\" now says that cubing is still injective there and that what fails is $a^3 b^3 = b^3 a^3$ and the law for the pair $b, a$; the paragraph introducing the false neighbours says which hypothesis of statement 4 each false statement drops or weakens. The script asserts the new witness.\n2. `grp.foundations.cube-law`, unclear. The remark \"for one pair it does not make the pair commute\" suggested that the hypothesis for all pairs does, which without the condition on elements of order $3$ it does not. Fixed: the remark now says that only statement 4 concludes commutativity, that it needs both hypotheses, and that the one-pair version fails even with no element of order $3$.\n3. `x.grp.foundations.exponents.09`, gap. The reason given for rejecting line H, that $a^n b^n ab$ does not end in $b^n$, is false for $n = 1$, where H is a valid step; and any factor can be removed by multiplying by $b^{-n}$, so the real fault is what that gives. Fixed: the statement now asks for an argument valid for every integer $n$ and says that each rejected line is wrong for some values of $n$; the solution says that H is valid only for $n = 1$ (where E, B, H make a proof), and that for other $n$ multiplying by $a^{-n}$ and $b^{-n}$ gives $b^n a b^{1-n} = ab$, with the cases $n = 0$ and $n = -1$; it also says that D holds for $n = \\pm 1$.\n4. `grp.foundations.false-commuting-powers-give-commuting`, unclear. The unit and the remark after [[grp.foundations.commuting-powers]] called the false statement \"the converse of statement 1\", but the literal converse of statement 1, for all $m$ and $n$, is true; and \"it holds when $m = 1$\" left out $m = -1$. Fixed in both places: the false statement is the converse for one fixed exponent $m$, with $n = 1$; the remark says the literal converse is true; the unit says it holds for $m = 1$ and $m = -1$, with the reason for $m = -1$.\n5. `x.grp.foundations.exponents.13`, nit. The preamble fixed $\\gcd(n, N) = 1$, which part (b) then contradicted. Fixed: the preamble takes any integer $n$, and the coprimality is now a hypothesis of part (a) and of its solution.\n6. Front matter (`lesson.grp.foundations.exponents`), nit. The reason for [[grp.foundations.inverse-of-product]] missed its uses in the pair and in Exercises 10(a) and 19(b), and [[grp.zoo.v4]] and [[grp.zoo.c7-c3]] were cited but not assumed. Fixed: the reason now lists those uses; [[grp.zoo.v4]] is assumed for Exercise 15, and [[grp.zoo.c7-c3]] is listed as a pointer only. [[grp.zoo.f20]] was added for the new witness of objection 1, and the reasons for [[grp.zoo.a4]] and [[grp.cosets.lagrange]] were updated to match.\n\n**Objections from the second attack.**\n\n1. Front matter (`lesson.grp.foundations.exponents`), error. The reason for [[grp.zoo.s3]] said that three false statements compute in $S_3$; four do (on involutions, on one exponent law, on two consecutive exponents, and on transitivity, whose cheapest witness is in $S_3$). Fixed: the reason now names them, together with a fifth, the false statement on commuting powers, whose new cheapest witness (the fix to objection 4) is also in $S_3$.\n2. Check record (`lesson.grp.foundations.exponents`), unclear. The State paragraph said that the first attack \"re-derived all twelve proofs\", but the lesson has nine proof units. The first attack's report counted the proof of the cube law as four arguments, one per statement, which gives twelve; it did not count the examples. Fixed: the paragraph now says nine proofs, with the proof of the cube law taken statement by statement, twelve arguments in all.\n3. `grp.foundations.cube-law`, unclear. The remark \"only statement 4 concludes that elements commute\" is false as worded, since statement 3 concludes that every cube commutes with every element. Fixed: it now says that only statement 4 concludes that $G$ is abelian.\n4. `grp.foundations.false-commuting-powers-give-commuting`, unclear. With $m = 0$ the statement is refuted by any pair that does not commute, since $a^0 = e$ commutes with everything, and the unit did not say so, unlike its sister units. Fixed: the Witness section now gives $m = 0$ (with $a = (1\\,2)$, $b = (1\\,3)$ in $S_3$) as the cheapest witness and the $D_4$ pair as the witness with $m = 2$; \"Where the argument fails\" covers both, and proves inline that $a$ is a power of $a^m$ when $m$ is coprime to the order of $a$. The script asserts the new witness.\n5. `grp.foundations.commuting-powers`, nit. \"The converse for one fixed exponent $m$ ... is false\" could be read as false for every $m$, though it holds for $m = \\pm 1$. Fixed: the remark now says it is true for $m = 1$ and $m = -1$ and false in general, for instance for $m = 0$ and $m = 2$.\n6. `grp.foundations.eg-power-laws-in-s3`, unclear. The closing paragraph said that each false neighbour drops or weakens one hypothesis, then described one of them as reversing statement 1 of the theorem on commuting powers. Fixed: it now says \"by dropping or weakening one hypothesis, or, in one case, by reversing an implication\".\n7. Front matter (`lesson.grp.foundations.exponents`), nit. Several units cited as warrants were not in `assumes`: [[grp.foundations.powers-of-a-power]], [[grp.foundations.even-order-has-involution]], [[grp.foundations.distinct-powers]], [[grp.foundations.order-divides-group-order]], [[grp.foundations.powers-in-a-monoid]], [[grp.foundations.integer-powers]] and [[grp.foundations.eg-residues-under-addition]]. Fixed: the five that come from earlier lessons are now assumed, each with its uses. The other two are units of the next lesson, so the route cannot take them as known; they are listed as pointers only, like [[grp.zoo.c7-c3]]. Exercise 12 already gets its warrant from Lagrange's theorem and [[grp.foundations.distinct-powers]], and the false statement on commuting powers now proves inline the one case of [[grp.foundations.powers-of-a-power]] it needs.\n8. Front matter (`lesson.grp.foundations.exponents`), nit. Several reasons in `assumes` read as complete lists but missed uses. Fixed: [[grp.foundations.inverse-of-product]] now also lists Exercise 2(c), the chain in the false statement on involutions and the remark in the false statement on one exponent law; [[grp.foundations.cancellation]] now lists the pair, both proofs of the shifted law, Proof A of exponent two and Exercises 2(d), 9, 11 and 20(a); [[grp.foundations.order-of-conjugate]] now names its statement 3, cited in the comparison after the proofs of the shifted law; [[grp.zoo.heisenberg-p]] now lists Exercises 16, 17 and 20(b); [[grp.zoo.cn]] and [[grp.products.direct-product]] now include the product of the Heisenberg group over $\\mathbb{F}_3$ with $C_2$ in Exercise 16. A search of the body for further uses also added Exercise 20(b) to the reason for [[grp.cosets.centre]], and the search reported in the false statement on the cube law for one pair to the reasons for [[grp.zoo.d4]] and [[grp.zoo.q8]].\n\n**Blueprint ids not written here.** The blueprint's [[grp.foundations.conjugate-power]] is statement 1 of [[grp.foundations.order-of-conjugate]], and its [[grp.foundations.false-power-of-product]] is [[grp.foundations.false-square-of-product]] together with [[grp.foundations.false-inverse-of-product-keeps-the-order]]; both are cited, not re-created. The blueprint's proof [[grp.foundations.laws-of-exponents.proof-induction-then-signs]] is not written: the written proof of the laws, in the previous lesson, already discusses the case split on signs and finds it to be the same idea."
+    }
+  ],
+  "units": [
+    "grp.foundations.pair-transpositions-and-units-mod-8",
+    "grp.foundations.commuting-powers",
+    "grp.foundations.shifted-power-law",
+    "grp.foundations.square-law-abelian",
+    "grp.foundations.exponent-two-abelian",
+    "grp.foundations.three-consecutive-powers",
+    "grp.foundations.cube-law",
+    "grp.foundations.commuting-powers.proof-move-one-factor-at-a-time",
+    "grp.foundations.commuting-powers.proof-conjugation-fixes-powers",
+    "grp.foundations.shifted-power-law.proof-regroup-the-word",
+    "grp.foundations.shifted-power-law.proof-conjugate-by-a",
+    "grp.foundations.square-law-abelian.proof-cancel-outer-factors",
+    "grp.foundations.exponent-two-abelian.proof-expand-the-square",
+    "grp.foundations.exponent-two-abelian.proof-inversion-is-the-identity-map",
+    "grp.foundations.three-consecutive-powers.proof-compare-consecutive-identities",
+    "grp.foundations.cube-law.proof-squares-anticommute-then-fourth-powers",
+    "grp.foundations.eg-multiples-in-z12",
+    "grp.foundations.eg-relation-forces-b-to-the-31",
+    "grp.foundations.eg-power-laws-in-s3",
+    "grp.foundations.false-involutions-commute",
+    "grp.foundations.false-commuting-powers-give-commuting",
+    "grp.foundations.false-one-exponent-law-forces-abelian",
+    "grp.foundations.false-two-consecutive-powers",
+    "grp.foundations.false-cube-law-abelian",
+    "grp.foundations.false-cube-law-for-one-pair",
+    "grp.foundations.false-commuting-is-transitive",
+    "x.grp.foundations.exponents.01",
+    "x.grp.foundations.exponents.02",
+    "x.grp.foundations.exponents.03",
+    "x.grp.foundations.exponents.04",
+    "x.grp.foundations.exponents.05",
+    "x.grp.foundations.exponents.06",
+    "x.grp.foundations.exponents.07",
+    "x.grp.foundations.exponents.08",
+    "x.grp.foundations.exponents.09",
+    "x.grp.foundations.exponents.10",
+    "x.grp.foundations.exponents.11",
+    "x.grp.foundations.exponents.12",
+    "x.grp.foundations.exponents.13",
+    "x.grp.foundations.exponents.14",
+    "x.grp.foundations.exponents.15",
+    "x.grp.foundations.exponents.16",
+    "x.grp.foundations.exponents.17",
+    "x.grp.foundations.exponents.18",
+    "x.grp.foundations.exponents.19",
+    "x.grp.foundations.exponents.20"
+  ]
+}

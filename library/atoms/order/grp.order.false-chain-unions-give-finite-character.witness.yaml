@@ -1,0 +1,15 @@
+id: grp.order.false-chain-unions-give-finite-character.witness
+kind: witness
+cluster: order
+status: draft
+body: |-
+  The subgroups of $C_2 = \lbrace e, a \rbrace$, as subsets: $\lbrace e \rbrace$ and $\lbrace e, a \rbrace$. A chain of them is one of $\lbrace \lbrace e \rbrace \rbrace$, $\lbrace \lbrace e, a \rbrace \rbrace$ and $\lbrace \lbrace e \rbrace, \lbrace e, a \rbrace \rbrace$, with unions $\lbrace e \rbrace$, $\lbrace e, a \rbrace$, $\lbrace e, a \rbrace$, all subgroups. But $\lbrace e, a \rbrace$ belongs and its finite subset $\lbrace a \rbrace$ does not, so the family is not closed under subsets.
+
+  *Where it fails.* Finite character forces closure under subsets; closure under unions of chains says nothing about subsets. Zorn's lemma for set families ([[grp.order.zorn-for-set-families]]) needs only closure under unions of chains, so the subgroups containing a given subgroup and avoiding a given element are a family to which it applies even though they are not of finite character.
+source:
+  path: lessons/groups/order/08-zorn-equivalents.md
+  first: 559
+  last: 567
+refutes: grp.order.false-chain-unions-give-finite-character
+references:
+- grp.order.zorn-for-set-families

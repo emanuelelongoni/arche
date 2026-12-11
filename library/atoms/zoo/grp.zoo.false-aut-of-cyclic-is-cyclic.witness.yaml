@@ -1,0 +1,17 @@
+id: grp.zoo.false-aut-of-cyclic-is-cyclic.witness
+kind: witness
+cluster: zoo
+status: draft
+body: |-
+  $\operatorname{Aut}(\mathbb{Z}/8) \cong U_8 = \lbrace 1, 3, 5, 7 \rbrace$ under multiplication modulo $8$. Each element squares to $1$: $9, 25, 49$ are all $1$ more than a multiple of $8$. A cyclic group of order $4$ has an element of order $4$, so $U_8$ is not cyclic; it is a Klein four-group ([[grp.zoo.v4]]). Concretely the automorphisms are $x \mapsto x$, $x \mapsto 3x$, $x \mapsto 5x$ and $x \mapsto 7x = -x$, and applying any of them twice gives the identity. The smallest witness is $n = 8$, by the table; $n = 12$ is the next.
+
+  *Where the argument fails.* The automorphism group of $\mathbb{Z}/n$ is the multiplicative group of units modulo $n$, a different structure from the additive group $\mathbb{Z}/n$, and the cyclicity of one says nothing about the other. Which $n$ give a cyclic $\operatorname{Aut}(\mathbb{Z}/n)$ is worked out in Exercise [[x.grp.zoo.cyclic-groups-and-integers.13]] and in [[grp.zoo.units-mod-n]].
+source:
+  path: lessons/groups/zoo/01-cyclic-groups-and-integers.md
+  first: 483
+  last: 491
+refutes: grp.zoo.false-aut-of-cyclic-is-cyclic
+references:
+- grp.zoo.units-mod-n
+- grp.zoo.v4
+- x.grp.zoo.cyclic-groups-and-integers.13

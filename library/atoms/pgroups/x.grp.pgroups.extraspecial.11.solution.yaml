@@ -1,0 +1,41 @@
+id: x.grp.pgroups.extraspecial.11.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  Write $z = c^2 = r^2$.
+
+  (a) Since $c$ is central, $(c^k g)^2 = c^{2k} g^2$. Count the pairs $(c^k, g)$, with $k$ modulo $4$ and $g \in D_4$, for which this is $e$. If $k$ is even, $c^{2k} = e$ and we need $g^2 = e$: $2 \cdot 6 = 12$ pairs. If $k$ is odd, $c^{2k} = z$ and we need $g^2 = z$: $2 \cdot 2 = 4$ pairs. Each element of $P$ comes from exactly two pairs, so $16/2 = 8$ elements have square $e$: the identity and $7$ elements of order $2$. Every element has $x^4 = c^{4k} g^4 = e$, so the other $8$ elements have order $4$.
+
+  (b) Put $t = cs$. Then $t^2 = c^2 s^2 = z = r^2$ and $t r t^{-1} = s r s^{-1} = r^{-1}$, because $c$ is central. Let $Q = \langle r, t \rangle$. Since $t$ normalises $\langle r \rangle$ and $t^2 \in \langle r \rangle$, $Q = \langle r \rangle \cup \langle r \rangle t$; and $t \notin \langle r \rangle$, since $t$ does not commute with $r$. So $|Q| = 8$ and $Q$ is not abelian. For each $a$, $(r^a t)^2 = r^a (t r^a t^{-1})\, t^2 = r^a r^{-a} z = z$, so the four elements $r^a t$ have order $4$, as do $r$ and $r^{-1}$. A non-abelian group of order $8$ with six elements of order $4$ is $Q_8$ ([[grp.pgroups.order-p-cubed]]).
+
+  The subgroup $\langle c \rangle Q$ contains $c$, $r$ and $s = c^{-1} t$, so it is $P$. $\langle c \rangle$ and $Q$ commute elementwise. Their intersection consists of central elements of $Q$, so it lies in $Z(Q) = \langle z \rangle$, and it contains $z = c^2$. By part 2 of [[grp.pgroups.central-product]], $P \cong \langle c \rangle \circ_\theta Q$ with the subgroups $\langle c^2 \rangle$ and $Z(Q)$ identified: this is $C_4 \circ Q_8$.
+
+  (c) Neither. $C_2 \times D_4$ has $2 \cdot 6 - 1 = 11$ elements of order $2$ and $C_2 \times Q_8$ has $2 \cdot 2 - 1 = 3$, while $P$ has $7$. (Also the centre of $P$ is cyclic of order $4$, and the centres of the other two are $C_2 \times C_2$.)
+source:
+  path: lessons/groups/pgroups/13-extraspecial.md
+  first: 895
+  last: 922
+solves: x.grp.pgroups.extraspecial.11
+techniques:
+- atom: tech.change-the-presentation
+  citation: '[[tech.count-elements-by-order]] for (a) and (c); [[tech.change-the-presentation]] for (b):
+    the generator $s$ is replaced by $cs$.'
+- atom: tech.count-elements-by-order
+  citation: '[[tech.count-elements-by-order]] for (a) and (c); [[tech.change-the-presentation]] for (b):
+    the generator $s$ is replaced by $cs$.'
+references:
+- grp.pgroups.central-product
+- grp.pgroups.cyclic-maximal-subgroup.proof-distinct-by-involutions-and-centre
+- grp.pgroups.false-central-products-of-different-factors-differ
+- grp.pgroups.order-p-cubed
+- grp.products.false-central-product-determines-factors
+- tech.change-the-presentation
+- tech.count-elements-by-order
+annotations:
+  technique_note:
+  - '[[tech.count-elements-by-order]] for (a) and (c); [[tech.change-the-presentation]] for (b): the generator
+    $s$ is replaced by $cs$.'
+  related_uses:
+  - '[[grp.pgroups.false-central-products-of-different-factors-differ]], where $s_1$ is replaced by $s_1
+    r_2$ in the same way; [[grp.products.false-central-product-determines-factors]]; [[grp.pgroups.cyclic-maximal-subgroup.proof-distinct-by-involutions-and-centre]].'

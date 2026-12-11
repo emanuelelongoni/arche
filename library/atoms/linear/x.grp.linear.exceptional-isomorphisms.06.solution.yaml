@@ -1,0 +1,34 @@
+id: x.grp.linear.exceptional-isomorphisms.06.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **Order: D, F, A, H, C, E.** Lines B and G do not belong.
+
+  - (B) is false: $G$ is simple and $H$ is a proper subgroup with more than one element, so $H$ is not normal. The six cosets are a set that $G$ permutes, not a group.
+  - (G) is false: $6! = 720 = 2 \cdot 360$. (The comparison of $|G|$ with $n!$ is the right thing to try when one wants to show a group is not simple; here it shows that there is exactly room.)
+
+  The order is forced: (F) and (A) speak of the kernel of the $\lambda$ defined in (D); (A) needs (F) to know the kernel is not $G$; (H) and (C) speak of $\lambda(G)$ as a group isomorphic to $G$, which is (A); (E) needs (C).
+source:
+  path: lessons/groups/linear/11-exceptional-isomorphisms.md
+  first: 892
+  last: 918
+solves: x.grp.linear.exceptional-isomorphisms.06
+techniques:
+- atom: tech.act-on-cosets
+  citation: '[[tech.act-on-cosets]], [[tech.list-the-possible-kernels]].'
+- atom: tech.list-the-possible-kernels
+  citation: '[[tech.act-on-cosets]], [[tech.list-the-possible-kernels]].'
+references:
+- grp.actions.simple-group-embeds-in-an
+- grp.linear.psl2-f9-is-a6.proof-icosahedral-subgroup-of-index-six
+- grp.sylow.simple-of-order-60
+- tech.act-on-cosets
+- tech.list-the-possible-kernels
+annotations:
+  technique_note:
+  - '[[tech.act-on-cosets]], [[tech.list-the-possible-kernels]].'
+  related_uses:
+  - This is the second half of [[grp.linear.psl2-f9-is-a6.proof-icosahedral-subgroup-of-index-six]], and
+    the general statement is [[grp.actions.simple-group-embeds-in-an]]; the same argument identifies a
+    simple group of order $60$ with $A_5$ once it has a subgroup of index $5$, as in [[grp.sylow.simple-of-order-60]].

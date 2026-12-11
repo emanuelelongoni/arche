@@ -1,0 +1,55 @@
+id: x.grp.permutations.cayley.20.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  Prove the stronger statement:
+
+  > $P(a)$: every finite group of order $2^a m$, $m$ odd, with an element of order $2^a$, has exactly one subgroup of order $m$, and that subgroup is normal.
+
+  The uniqueness is what lets the induction pass from a subgroup back to the whole group.
+
+  *Induction on $a$.* For $a = 0$ the only subgroup of order $m = |G|$ is $G$, which is normal.
+
+  Let $a \ge 1$, assume $P(a-1)$, and let $g \in G$ have order $2^a$. By [[grp.permutations.order-twice-odd]], $K = \lbrace x : \lambda(x) \text{ is even} \rbrace$ is a normal subgroup of index $2$, so $|K| = 2^{a-1} m$. Since $G/K$ has order $2$, $(gK)^2 = K$, so $g^2 \in K$; and $g^2$ has order $2^a / \gcd(2^a, 2) = 2^{a-1}$ ([[grp.foundations.order-of-power]]). So $K$ satisfies the hypothesis with $a - 1$, and by $P(a-1)$ it has exactly one subgroup $M$ of order $m$.
+
+  *$M$ is the only subgroup of $G$ of order $m$.* Let $L \le G$ with $|L| = m$. The image of $L$ under the quotient map $G \to G/K$ is a subgroup of $G/K$, of order dividing $|L| = m$ (first isomorphism theorem) and dividing $|G/K| = 2$ (Lagrange). As $m$ is odd, the image is trivial, so $L \le K$, and then $L = M$ by uniqueness in $K$.
+
+  *$M$ is normal in $G$.* For $x \in G$, $x M x^{-1}$ is a subgroup of $G$ of order $m$, so it equals $M$.
+
+  This proves $P(a)$, and with it the exercise. For $G = C_8$ the subgroup is trivial; for the dicyclic group of order $12$, which has an element of order $4$, it is the subgroup of order $3$ ([[grp.zoo.dic3]]). For $A_4$, of order $4 \cdot 3$ with no element of order $4$, there is no normal subgroup of order $3$: the hypothesis cannot be dropped.
+source:
+  path: lessons/groups/permutations/07-cayley.md
+  first: 921
+  last: 948
+solves: x.grp.permutations.cayley.20
+techniques:
+- atom: tech.show-normal-by-uniqueness
+  citation: '[[tech.strengthen-the-statement-to-induct]] (uniqueness is added to the statement); [[tech.squeeze-by-coprime-divisibility]]
+    (the image of $L$ in $G/K$ has order dividing $m$ and $2$); [[tech.show-normal-by-uniqueness]] (the
+    only subgroup of its order is normal).'
+- atom: tech.squeeze-by-coprime-divisibility
+  citation: '[[tech.strengthen-the-statement-to-induct]] (uniqueness is added to the statement); [[tech.squeeze-by-coprime-divisibility]]
+    (the image of $L$ in $G/K$ has order dividing $m$ and $2$); [[tech.show-normal-by-uniqueness]] (the
+    only subgroup of its order is normal).'
+- atom: tech.strengthen-the-statement-to-induct
+  citation: '[[tech.strengthen-the-statement-to-induct]] (uniqueness is added to the statement); [[tech.squeeze-by-coprime-divisibility]]
+    (the image of $L$ in $G/K$ has order dividing $m$ and $2$); [[tech.show-normal-by-uniqueness]] (the
+    only subgroup of its order is normal).'
+references:
+- grp.foundations.order-of-power
+- grp.permutations.order-twice-odd
+- grp.sylow.containment
+- grp.zoo.dic3
+- tech.show-normal-by-uniqueness
+- tech.squeeze-by-coprime-divisibility
+- tech.strengthen-the-statement-to-induct
+annotations:
+  technique_note:
+  - '[[tech.strengthen-the-statement-to-induct]] (uniqueness is added to the statement); [[tech.squeeze-by-coprime-divisibility]]
+    (the image of $L$ in $G/K$ has order dividing $m$ and $2$); [[tech.show-normal-by-uniqueness]] (the
+    only subgroup of its order is normal).'
+  related_uses:
+  - '[[grp.sylow.containment]], where the same uniqueness argument places $p$-subgroups; [[grp.permutations.order-twice-odd]],
+    the case $a = 1$; Burnside''s normal complement theorem, the general form for a Sylow subgroup in
+    the centre of its normaliser, which is beyond this cluster.'

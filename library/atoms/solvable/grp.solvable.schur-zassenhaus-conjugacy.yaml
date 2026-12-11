@@ -1,0 +1,24 @@
+id: grp.solvable.schur-zassenhaus-conjugacy
+kind: statement
+cluster: solvable
+status: draft
+body: |-
+  **Theorem (conjugacy of complements).** Let $N$ be a normal Hall subgroup of a finite group $G$, and suppose that
+
+  - (a) $N$ is solvable, or
+  - (b) $G/N$ is solvable.
+
+  Then any two complements of $N$ in $G$ are conjugate, by an element of $N$.
+
+  *What is proved, and what is not.* Both cases (a) and (b) are proved in full below; case (a) contains the abelian case. Since $|N|$ and $[G:N]$ are coprime, they are not both even, so one of $N$ and $G/N$ has odd order. By the odd order theorem of Feit and Thompson every group of odd order is solvable, so (a) or (b) always holds, and *all complements of a normal Hall subgroup are conjugate*. That unconditional form rests on [[grp.solvable.feit-thompson]], which this library states and does not prove; it is therefore not proved here. In any particular group where $N$ or $G/N$ is known to be solvable (for instance a $p$-group, an abelian group, or a group of order below $60$), the conclusion is proved.
+source:
+  path: lessons/groups/solvable/07-schur-zassenhaus.md
+  first: 193
+  last: 202
+references:
+- grp.solvable.feit-thompson
+relations:
+- relation: uses
+  target: grp.sylow.conjugacy
+  reason: Part (b) of the proof makes the Sylow q-subgroups M cap H and M cap K of a normal subgroup M
+    conjugate, and so moves one complement until it shares a normal subgroup with the other.

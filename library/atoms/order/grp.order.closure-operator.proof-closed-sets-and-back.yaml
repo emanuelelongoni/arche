@@ -1,0 +1,35 @@
+id: grp.order.closure-operator.proof-closed-sets-and-back
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof of the theorem on closure operators.**
+
+  *Idea.* Order-preservation makes the closed sets closed under intersection; the closure of $A$ is itself closed and contains $A$, and order-preservation puts it inside every closed set containing $A$. Each passage then undoes the other.
+
+  *Statement 1.* Let $\mathcal{G} \subseteq \mathcal{F}_c$ and $D = \bigcap \mathcal{G}$. For each $C \in \mathcal{G}$ we have $D \subseteq C$, so $c(D) \subseteq c(C) = C$ by (C2). Hence $c(D)$ lies in every member of $\mathcal{G}$, so $c(D) \subseteq D$; with $D \subseteq c(D)$ from (C1), $c(D) = D$. (For $\mathcal{G} = \varnothing$, $D = X$ and $c(X) \subseteq X$ holds because $c(X)$ is a subset of $X$.) So $\mathcal{F}_c$ is intersection-closed.
+
+  Now let $A \subseteq X$ and let $E$ be the intersection of the closed sets containing $A$. The set $c(A)$ is closed, by (C3), and contains $A$, by (C1); so it is one of the sets intersected, and $E \subseteq c(A)$. If $C$ is closed and $A \subseteq C$, then $c(A) \subseteq c(C) = C$ by (C2); so $c(A)$ lies in each set intersected, and $c(A) \subseteq E$. So $c(A) = E$.
+
+  *Statement 2.* By statement 3 of [[grp.order.intersection-structure]], $c_{\mathcal{F}}(A)$ is the least member of $\mathcal{F}$ containing $A$. (C1): it contains $A$. (C2): if $A \subseteq B$, then every member containing $B$ contains $A$, so the family intersected for $B$ is a subfamily of the one intersected for $A$, and the intersection of a subfamily is at least as large: $c_{\mathcal{F}}(A) \subseteq c_{\mathcal{F}}(B)$. Closed sets: if $C \in \mathcal{F}$, the least member containing $C$ is $C$ itself, so $c_{\mathcal{F}}(C) = C$; conversely, if $c_{\mathcal{F}}(A) = A$ then $A \in \mathcal{F}$, since $c_{\mathcal{F}}(A)$ is a member. (C3): $c_{\mathcal{F}}(A)$ is a member, so applying $c_{\mathcal{F}}$ to it changes nothing.
+
+  *Statement 3.* Starting from $\mathcal{F}$: the closed sets of $c_{\mathcal{F}}$ are the members of $\mathcal{F}$, by statement 2. Starting from $c$: $c_{\mathcal{F}_c}(A)$ is the intersection of the closed sets of $c$ containing $A$, which is $c(A)$ by statement 1.
+
+  *Statement 4.* By statement 1 of [[grp.order.intersection-structure]] the join of $\mathcal{G}$ in $\mathcal{F}_c$ is the least closed set containing $\bigcup \mathcal{G}$, which is $c(\bigcup \mathcal{G})$ by statement 1 above.
+
+  *Statement 5.* Replace $\subseteq$ by $\le$, intersections by infima and $X$ by the greatest element of $L$ in the arguments above; they use nothing else. The infimum of a set of elements of $M$ that all lie above $x$ again lies above $x$, which is the step "contains $A$". The statement on interior operators is the same statement for the dual lattice $L^{\mathrm{op}}$, which is complete with suprema and infima exchanged. $\blacksquare$
+source:
+  path: lessons/groups/order/10-closure-operator.md
+  first: 292
+  last: 311
+cited_uses:
+- atom: grp.order.intersection-structure
+  citation: '[[grp.order.intersection-structure]].'
+legacy_target: grp.order.closure-operator
+references:
+- grp.order.intersection-structure
+annotations:
+  uses_note:
+  - '[[grp.order.intersection-structure]].'
+  packaging:
+  - Direct; statement 3 by composing the two passages each way.

@@ -1,0 +1,48 @@
+id: x.grp.zoo.cyclic-groups-and-integers.13.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **(a)** By [[grp.zoo.cn-automorphisms]] the question is whether the unit group $U_n$ is cyclic. Testing, for each $n$, whether some unit has order $\varphi(n)$: $U_n$ is not cyclic for $n = 8, 12, 15, 16, 20$, and cyclic for the other fifteen values of $n$ up to $20$.
+
+  **(b)** The cyclic cases up to $20$ are $1, 2, 4$ and the numbers $p^k$ and $2p^k$ with $p$ an odd prime ($3, 5, 6, 7, 9, 10, 11, 13, 14, 17, 18, 19$). Conjecture: $\operatorname{Aut}(\mathbb{Z}/n)$ is cyclic exactly when $n$ is $1$, $2$, $4$, $p^k$ or $2p^k$, with $p$ an odd prime and $k \ge 1$. The next test, $n = 21 = 3 \cdot 7$, is not of that form, and $U_{21}$ is not cyclic, in agreement.
+
+  **(c)** A cyclic group has at most one element of order $2$ ([[grp.zoo.cn-generators]], part 3). So it is enough to find two different elements of order $2$ in $U_n$, that is two units $u \ne 1$ with $u^2 \equiv 1$ modulo $n$, other than each other. (An integer $u$ with $u^2 \equiv 1$ modulo $n$ is automatically prime to $n$, since a common divisor of $u$ and $n$ divides $u^2 - (u^2 - 1) = 1$.) One is always $n - 1$ when $n \ge 3$, since $(n - 1)^2 = n^2 - 2n + 1$.
+
+  *If $8$ divides $n$:* let $u = n/2 + 1$. Then $u^2 = n^2/4 + n + 1$, and $n^2/4 = n \cdot (n/4)$ is a multiple of $n$ since $4$ divides $n$; so $u^2 \equiv 1$. And $u \ne 1$, and $u \ne n - 1$ because $n/2 + 1 = n - 1$ would give $n = 4$.
+
+  *If $n = ab$ with $\gcd(a, b) = 1$ and $a, b \ge 3$:* by Bezout's identity ([[grp.zoo.z-subgroups]], part 3) there are integers $s, t$ with $sa + tb = 1$. Put $u = r_n(tb - sa)$. Then $u \equiv tb = 1 - sa \equiv 1$ modulo $a$, and $u \equiv -sa = tb - 1 \equiv -1$ modulo $b$, since $u$ and $tb - sa$ differ by a multiple of $n$, which is a multiple of both $a$ and $b$. Then $u^2 - 1$ is divisible by $a$ and by $b$. Write $u^2 - 1 = aj$; $b$ divides $aj$ and is prime to $a$, so $b$ divides $j$ (Euclid's lemma, as in the solution of Exercise [[x.grp.zoo.cyclic-groups-and-integers.08]]), and $n = ab$ divides $u^2 - 1$. And $u \ne 1$, since $1 \not\equiv -1$ modulo $b \ge 3$; $u \ne n - 1$, since $-1 \not\equiv 1$ modulo $a \ge 3$.
+
+  *These cases cover every $n$ outside the conjecture's list.* If $n$ has two different odd prime factors, take $a$ the largest power of one of them dividing $n$ and $b = n/a$, which has the other as a factor; both are at least $3$. If $n = 2^s p^k$ with $p$ odd, $k \ge 1$ and $s \ge 2$, take $a = 2^s \ge 4$ and $b = p^k \ge 3$. If $n = 2^s$ with $s \ge 3$, then $8$ divides $n$. Every other $n$ is $1$, $2$, $4$, $p^k$ or $2p^k$.
+
+  *The other half.* That $U_n$ is cyclic for $n = p^k$ and $2p^k$ is the existence of primitive roots, which is not proved here; for $n = p$ it follows from [[grp.abelian.finite-subgroup-of-field-cyclic]], and the full statement is in [[grp.zoo.units-mod-n]]. A reader might also notice that the number of solutions of $u^2 = 1$ in $U_n$ is a power of $2$, which is how the general structure of $U_n$ shows itself.
+source:
+  path: lessons/groups/zoo/01-cyclic-groups-and-integers.md
+  first: 782
+  last: 811
+solves: x.grp.zoo.cyclic-groups-and-integers.13
+techniques:
+- atom: tech.count-elements-by-order
+  citation: '[[tech.count-elements-by-order]]: cyclic groups have at most one element of order $2$. [[tech.search-the-small-groups-first]]:
+    part (a) tests $n$ in order before any conjecture.'
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.count-elements-by-order]]: cyclic groups have at most one element of order $2$. [[tech.search-the-small-groups-first]]:
+    part (a) tests $n$ in order before any conjecture.'
+references:
+- grp.abelian.finite-subgroup-of-field-cyclic
+- grp.foundations.cyclic-by-counting
+- grp.zoo.cn-automorphisms
+- grp.zoo.cn-generators
+- grp.zoo.false-aut-of-cyclic-is-cyclic
+- grp.zoo.units-mod-n
+- grp.zoo.z-subgroups
+- tech.count-elements-by-order
+- tech.search-the-small-groups-first
+- x.grp.zoo.cyclic-groups-and-integers.05
+- x.grp.zoo.cyclic-groups-and-integers.08
+annotations:
+  technique_note:
+  - '[[tech.count-elements-by-order]]: cyclic groups have at most one element of order $2$. [[tech.search-the-small-groups-first]]:
+    part (a) tests $n$ in order before any conjecture.'
+  related_uses:
+  - '[[x.grp.zoo.cyclic-groups-and-integers.05]]; [[grp.zoo.false-aut-of-cyclic-is-cyclic]]; [[grp.foundations.cyclic-by-counting]].'

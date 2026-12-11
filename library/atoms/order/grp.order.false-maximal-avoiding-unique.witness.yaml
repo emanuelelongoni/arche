@@ -1,0 +1,16 @@
+id: grp.order.false-maximal-avoiding-unique.witness
+kind: witness
+cluster: order
+status: draft
+body: |-
+  $V_4 = \lbrace e, a, b, ab \rbrace$ with $x = ab$. The subgroups not containing $ab$ are $\lbrace e \rbrace$, $\langle a \rangle$ and $\langle b \rangle$, and the only subgroup strictly containing $\langle a \rangle$ or $\langle b \rangle$ is $V_4$, which contains $ab$. So $\langle a \rangle$ and $\langle b \rangle$ are both maximal with respect to avoiding $ab$. No smaller group, and no other group of order $4$, has two such subgroups for any $x$. A group of order $1$, $2$ or $3$ is trivial or cyclic of prime order ([[grp.cosets.lagrange]]), and for $x \ne e$ the only subgroup avoiding $x$ is $\lbrace e \rbrace$. A group of order $4$ is $C_4$ or a copy of $V_4$ ([[grp.order.false-maximal-is-greatest]]); in $C_4 = \langle c \rangle$ the subgroups form the chain $\lbrace e \rbrace \subsetneq \langle c^2 \rangle \subsetneq C_4$, so for each $x \ne e$ the subgroups avoiding $x$ form a chain, which has one maximal member. In $\mathbb{Z}$, the subgroups maximal with respect to avoiding $1$ are the $p\mathbb{Z}$, infinitely many.
+
+  *Where the argument fails.* A uniqueness argument would take two such subgroups $M_1, M_2$ and look at $\langle M_1 \cup M_2 \rangle$; but that subgroup may contain $x$ even though neither $M_i$ does, as $\langle a \rangle$ and $\langle b \rangle$ generate $V_4 \ni ab$.
+source:
+  path: lessons/groups/order/07-zorn.md
+  first: 492
+  last: 500
+refutes: grp.order.false-maximal-avoiding-unique
+references:
+- grp.cosets.lagrange
+- grp.order.false-maximal-is-greatest

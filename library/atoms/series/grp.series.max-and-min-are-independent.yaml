@@ -1,0 +1,23 @@
+id: grp.series.max-and-min-are-independent
+kind: statement
+cluster: series
+status: draft
+body: |-
+  **Theorem (Max and Min are independent).**
+
+  1. $\mathbb{Z}$ satisfies Max and does not satisfy Min.
+  2. For every prime $p$, the Prüfer group $\mathbb{Z}(p^\infty)$ satisfies Min and does not satisfy Max.
+  3. In a group that satisfies Min, every element has finite order.
+
+  Part 3 has no converse: the direct sum of infinitely many copies of $C_2$ has all its non-identity elements of order $2$ and satisfies neither condition ([[grp.series.eg-which-groups-satisfy-max-and-min]]).
+source:
+  path: lessons/groups/series/10-chain-conditions.md
+  first: 223
+  last: 231
+references:
+- grp.series.eg-which-groups-satisfy-max-and-min
+relations:
+- relation: same-idea-as
+  target: grp.order.false-acc-implies-dcc
+  reason: Both use the subgroups of Z and of a Prüfer group as posets with exactly one of the two chain
+    conditions.

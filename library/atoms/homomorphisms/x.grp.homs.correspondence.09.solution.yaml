@@ -1,0 +1,35 @@
+id: x.grp.homs.correspondence.09.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** (a) $G = \mathbb{Z}$, $N = 4\mathbb{Z}$ (or $G = C_4$, $N$ trivial). (b) $G = D_4$, $N = \langle r^2 \rangle$ (or $G = V_4$, $N$ trivial). (c) The number is always $3$ or $5$.
+
+  By part 1 of [[grp.homs.correspondence]], the number of subgroups of $G$ containing $N$ equals the number of subgroups of $G/N$, a group of order $4$. A group $Q$ of order $4$ either has an element of order $4$, and is then cyclic, or, by Lagrange's theorem, has all its non-identity elements of order $2$.
+
+  - If $Q$ is cyclic of order $4$, it has exactly one subgroup of each order $1$, $2$, $4$ ([[grp.foundations.subgroups-of-cyclic]]): three subgroups.
+  - Otherwise $Q = \lbrace e, x, y, z \rbrace$ with $x^2 = y^2 = z^2 = e$. Its subgroups are $\lbrace e \rbrace$, the three subgroups $\lbrace e, x \rbrace$, $\lbrace e, y \rbrace$, $\lbrace e, z \rbrace$, and $Q$, since a subgroup has order $1$, $2$ or $4$ and one of order $2$ is $\lbrace e, t \rbrace$ for an element $t$ of order $2$: five subgroups.
+
+  So the number is $3$ or $5$, never $4$, which is (c). For (a), $\mathbb{Z}/4\mathbb{Z}$ is cyclic of order $4$; the subgroups of $\mathbb{Z}$ containing $4\mathbb{Z}$ are $\mathbb{Z}$, $2\mathbb{Z}$ and $4\mathbb{Z}$. For (b), $D_4/\langle r^2 \rangle$ has every non-identity element of order $2$; the five subgroups above $\langle r^2 \rangle$ are listed in Case 2 of the opening pair.
+source:
+  path: lessons/groups/homomorphisms/07-correspondence.md
+  first: 694
+  last: 714
+solves: x.grp.homs.correspondence.09
+techniques:
+- atom: tech.lift-from-a-quotient
+  citation: '[[tech.lift-from-a-quotient]]: the count is made in $G/N$ and carried back.'
+references:
+- grp.foundations.subgroups-of-cyclic
+- grp.homs.correspondence
+- grp.order.false-lattice-from-kernel-and-quotient
+- grp.zoo.cn
+- grp.zoo.v4
+- tech.lift-from-a-quotient
+annotations:
+  technique_note:
+  - '[[tech.lift-from-a-quotient]]: the count is made in $G/N$ and carried back.'
+  related_uses:
+  - The two groups of order $4$ are [[grp.zoo.cn]] for $n = 4$ and [[grp.zoo.v4]]; the subgroup lattice
+    of $G$ is not determined by those of $N$ and $G/N$ ([[grp.order.false-lattice-from-kernel-and-quotient]]),
+    but the part above $N$ is.

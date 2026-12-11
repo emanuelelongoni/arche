@@ -1,0 +1,60 @@
+id: grp.series.chief-jordan-holder.proof-refinement-of-normal-series
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof B of part 1: the refinement grid of two normal series.**
+
+  *Idea.* Refine each chief series by the other, as in Schreier's theorem. All subgroups in the grid are normal in $G$, so the refinements are normal series and the isomorphisms between matched factors commute with conjugation. A chief series cannot be properly refined, so each refinement is the series it came from, with repetitions.
+
+  *Step 1: perspective quotients of normal subgroups are $G$-isomorphic.* Let $A, B, C, D$ be normal subgroups of $G$ with $B \le A$, $D \le C \le A$, $A = BC$ and $D = B \cap C$; so $A/B$ and $C/D$ are perspective ([[grp.series.perspective-factors]]). The isomorphism between them is $\varphi : C/D \to A/B$, $cD \mapsto cB$ ([[grp.homs.second-isomorphism]]). For $g \in G$ and $c \in C$,
+
+  $$\varphi\big(g \cdot (cD)\big) = \varphi\big((g c g^{-1}) D\big) = (g c g^{-1}) B = g \cdot (cB) = g \cdot \varphi(cD) .$$
+
+  So $\varphi$ is a $G$-isomorphism.
+
+  *Step 2: the grid.* If $G = 1$ both series have length $0$. Otherwise $n, m \ge 1$. Write $\mathcal{G}$ and $\mathcal{H}$ for the two chief series and form the refinement grid of [[grp.series.butterfly-grid]]:
+
+  $$G_{i,j} = G_{i+1} (G_i \cap H_j) \quad (0 \le i < n,\ 0 \le j \le m), \qquad H_{j,i} = H_{j+1} (H_j \cap G_i) \quad (0 \le j < m,\ 0 \le i \le n) .$$
+
+  Each $G_{i,j}$ and $H_{j,i}$ is normal in $G$, being built from normal subgroups by intersections and products ([[grp.series.refinement-of-normal-series]]). By part 1 of the grid theorem, $G_i = G_{i,0} \ge G_{i,1} \ge \cdots \ge G_{i,m} = G_{i+1}$. By part 3, for $i < n$ and $j < m$ the quotients $G_{i,j}/G_{i,j+1}$ and $H_{j,i}/H_{j,i+1}$ are both perspective to $X_{i,j}/Y_{i,j}$, where $X_{i,j} = G_i \cap H_j$ and $Y_{i,j} = (G_{i+1} \cap H_j)(G_i \cap H_{j+1})$ are again normal in $G$. In each of the two perspectivities Step 1 gives a $G$-isomorphism, whichever of the two cases of the definition applies, since the inverse of a $G$-isomorphism is a $G$-isomorphism. Composing the two,
+
+  $$G_{i,j}/G_{i,j+1} \ \cong_G\ H_{j,i}/H_{j,i+1} \qquad (i < n,\ j < m). \qquad (\ast)$$
+
+  *Step 3: use that the series are chief.* Fix $i < n$. Each $G_{i,j}$ is a normal subgroup of $G$ with $G_{i+1} \le G_{i,j} \le G_i$, so by (ii) of [[grp.series.chief-iff-minimal-normal-factors]] it equals $G_i$ or $G_{i+1}$. The chain $G_{i,0} \ge \cdots \ge G_{i,m}$ starts at $G_i$ and ends at $G_{i+1} \ne G_i$, so there is exactly one index $j = \tau(i) < m$ with $G_{i,j} = G_i$ and $G_{i,j+1} = G_{i+1}$. For this $j$ the quotient $G_{i,j}/G_{i,j+1}$ is $G_i/G_{i+1}$, and for every other $j < m$ it is trivial. In the same way, for each $j < m$ there is exactly one $i = \rho(j) < n$ with $H_{j,i}/H_{j,i+1}$ non-trivial, and that quotient is $H_j/H_{j+1}$.
+
+  By $(\ast)$, $G_{i,j}/G_{i,j+1}$ is trivial exactly when $H_{j,i}/H_{j,i+1}$ is. The first is non-trivial exactly when $j = \tau(i)$, the second exactly when $i = \rho(j)$. So $j = \tau(i)$ if and only if $i = \rho(j)$: the maps $\tau$ and $\rho$ are inverse bijections between $\lbrace 0, \dots, n-1 \rbrace$ and $\lbrace 0, \dots, m-1 \rbrace$. Hence $n = m$, and $(\ast)$ with $j = \tau(i)$ reads $G_i/G_{i+1} \cong_G H_{\tau(i)}/H_{\tau(i)+1}$. $\blacksquare$
+source:
+  path: lessons/groups/series/09-chief-series.md
+  first: 341
+  last: 366
+cited_uses:
+- atom: grp.homs.second-isomorphism
+  citation: '[[grp.series.butterfly-grid]], [[grp.series.refinement-of-normal-series]], [[grp.series.perspective-factors]],
+    [[grp.homs.second-isomorphism]], [[grp.series.chief-iff-minimal-normal-factors]].'
+- atom: grp.series.butterfly-grid
+  citation: '[[grp.series.butterfly-grid]], [[grp.series.refinement-of-normal-series]], [[grp.series.perspective-factors]],
+    [[grp.homs.second-isomorphism]], [[grp.series.chief-iff-minimal-normal-factors]].'
+- atom: grp.series.chief-iff-minimal-normal-factors
+  citation: '[[grp.series.butterfly-grid]], [[grp.series.refinement-of-normal-series]], [[grp.series.perspective-factors]],
+    [[grp.homs.second-isomorphism]], [[grp.series.chief-iff-minimal-normal-factors]].'
+- atom: grp.series.perspective-factors
+  citation: '[[grp.series.butterfly-grid]], [[grp.series.refinement-of-normal-series]], [[grp.series.perspective-factors]],
+    [[grp.homs.second-isomorphism]], [[grp.series.chief-iff-minimal-normal-factors]].'
+- atom: grp.series.refinement-of-normal-series
+  citation: '[[grp.series.butterfly-grid]], [[grp.series.refinement-of-normal-series]], [[grp.series.perspective-factors]],
+    [[grp.homs.second-isomorphism]], [[grp.series.chief-iff-minimal-normal-factors]].'
+legacy_target: grp.series.chief-jordan-holder
+references:
+- grp.homs.second-isomorphism
+- grp.series.butterfly-grid
+- grp.series.chief-iff-minimal-normal-factors
+- grp.series.perspective-factors
+- grp.series.refinement-of-normal-series
+- tech.slide-across-the-diamond
+annotations:
+  uses_note:
+  - '[[grp.series.butterfly-grid]], [[grp.series.refinement-of-normal-series]], [[grp.series.perspective-factors]],
+    [[grp.homs.second-isomorphism]], [[grp.series.chief-iff-minimal-normal-factors]].'
+  packaging:
+  - Direct. Step 1 is [[tech.slide-across-the-diamond]] with the action of $G$ carried along.

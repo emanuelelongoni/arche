@@ -1,0 +1,23 @@
+id: x.grp.extensions.schur-centre-finite-index.10
+kind: problem
+cluster: extensions
+status: draft
+body: |-
+  The lines below, put in the right order, prove: *if $Z(G)$ has finite index in $G$, then for every subgroup $H$ of $G$, $Z(H)$ has finite index in $H$, and $H'$ is finite.* One line does not belong. Give the order and name the line that does not belong.
+
+  - (A) Let $H \le G$, put $Z = Z(G)$ and $D = H \cap Z$.
+  - (B) So the rule $hD \mapsto hZ$ from the left cosets of $D$ in $H$ to the left cosets of $Z$ in $G$ is well defined and injective, and $[H : D] \le [G : Z]$.
+  - (C) For $h, h' \in H$: $hD = h'D$ if and only if $h^{-1} h' \in D$, if and only if $h^{-1} h' \in Z$ (as $h^{-1} h' \in H$ in any case), if and only if $hZ = h'Z$.
+  - (D) Every element of $Z(H)$ commutes with every element of $G$, so $Z(H) = D$.
+  - (E) The subgroup $D$, whose index was just bounded, lies in $Z(H)$: each element of $D$ commutes with every element of $G$, in particular with every element of $H$.
+  - (F) Each left coset of $Z(H)$ in $H$ is a union of left cosets of $D$, so $[H : Z(H)] \le [H : D] \le [G : Z]$.
+  - (G) So $Z(H)$ has finite index in $H$, and $H'$ is finite by Schur's theorem.
+source:
+  path: lessons/groups/extensions/07-schur-centre-finite-index.md
+  first: 524
+  last: 549
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

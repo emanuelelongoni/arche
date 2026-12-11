@@ -1,0 +1,26 @@
+id: grp.zoo.sl2-trace-count.proof-count-off-diagonal-products
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof of the trace count.**
+
+  *Idea.* Choose the top-left entry first; the bottom-right entry is then forced by the trace, and the two off-diagonal entries must have a prescribed product.
+
+  A matrix with trace $s$ is $\begin{pmatrix} x & y \\ z & s - x \end{pmatrix}$, and its determinant is $1$ exactly when $yz = x(s - x) - 1 = -(x^2 - sx + 1)$. Fix $x$. If $x^2 - sx + 1 \ne 0$, the equation $yz = n$ with $n \ne 0$ has $p - 1$ solutions (any $y \ne 0$, then $z = n/y$). If $x^2 - sx + 1 = 0$, the equation $yz = 0$ has $2p - 1$ solutions ($y = 0$ or $z = 0$, counting $(0, 0)$ once). Summing over the $p$ values of $x$, with $\rho$ the number of roots of $x^2 - sx + 1$:
+
+  $$p(p - 1) + \rho \cdot p = p^2 - p + \rho p ,$$
+
+  which is $p^2 - p$, $p^2$ or $p^2 + p$ for $\rho = 0, 1, 2$. $\blacksquare$
+source:
+  path: lessons/groups/zoo/13-matrix-groups-over-small-fields.md
+  first: 303
+  last: 316
+cited_uses: []
+legacy_target: grp.zoo.sl2-trace-count
+references: []
+annotations:
+  uses_note:
+  - Nothing beyond the field axioms.
+  packaging:
+  - 'Direct: a count by successive choices.'

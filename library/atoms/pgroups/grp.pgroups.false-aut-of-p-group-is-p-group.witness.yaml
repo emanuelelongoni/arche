@@ -1,0 +1,15 @@
+id: grp.pgroups.false-aut-of-p-group-is-p-group.witness
+kind: witness
+cluster: pgroups
+status: draft
+body: |-
+  $C_3$ has two automorphisms, the identity and inversion, and $2$ is not a power of $3$; in general $\operatorname{Aut}(C_p)$ has order $p - 1$. For $p = 2$: $\operatorname{Aut}(V_4) \cong S_3$ has order $6$. Among non-abelian groups: $\operatorname{Aut}(Q_8) \cong S_4$ has order $24$ ([[grp.pgroups.aut-of-small-p-groups]]).
+
+  *Where the argument fails.* $K$ is a $p$-group, but $\operatorname{Aut}(G)/K$ is a subgroup of $GL_d(\mathbb{F}_p)$, whose order $p^{d(d-1)/2}\prod_{i=1}^d (p^i - 1)$ has a prime factor other than $p$ unless $d = 0$, or $d = 1$ and $p = 2$. What is true: $\operatorname{Aut}(G)$ is a $p$-group exactly when the image of $\rho$ is a $p$-group. This happens for $C_4$, $C_8$, $C_4 \times C_2$ and $D_4$. For odd $p$ it never happens for an abelian group other than the trivial one, because $x \mapsto x^{-1}$ is then an automorphism of order $2$. This lesson makes no claim about non-abelian $p$-groups with $p$ odd.
+source:
+  path: lessons/groups/pgroups/14-automorphisms.md
+  first: 560
+  last: 568
+refutes: grp.pgroups.false-aut-of-p-group-is-p-group
+references:
+- grp.pgroups.aut-of-small-p-groups

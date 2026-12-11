@@ -1,0 +1,25 @@
+id: grp.actions.normal-subgroup-is-union-of-classes
+kind: statement
+cluster: actions
+status: draft
+body: |-
+  **Theorem (normal subgroups are unions of classes).** Let $N$ be a subgroup of $G$. Then $N$ is normal in $G$ if and only if $N$ is a union of conjugacy classes of $G$. When $N$ is normal:
+
+  1. $G$ acts on the set $N$ by conjugation; its orbits are the conjugacy classes of $G$ that lie in $N$, and its fixed points are the elements of $N \cap Z(G)$;
+  2. if $G$ is finite, then, with $b_1, \dots, b_m$ one element from each conjugacy class of $G$ that lies in $N$ and has more than one element,
+
+  $$|N| = |N \cap Z(G)| + \sum_{j=1}^{m} [G : C_G(b_j)] ;$$
+
+  3. each term $[G : C_G(b_j)]$ divides $|G|$ and is greater than $1$, so it is at least $p$, where $p$ is the smallest prime dividing $|G|$.
+
+  The terms divide $|G|$, the order of the group that acts. They need not divide $|N|$, the size of the set acted on.
+source:
+  path: lessons/groups/actions/06-class-equation.md
+  first: 187
+  last: 198
+references: []
+relations:
+- relation: illuminates
+  target: grp.permutations.a5-simple
+  reason: Exercise 12 proves A_5 simple from its class sizes 1, 12, 12, 15, 20 alone, since no sum of
+    1 and some of the others divides 60 except 1 and 60.

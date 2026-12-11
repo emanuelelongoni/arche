@@ -1,0 +1,30 @@
+id: grp.nilpotent.central-modulo-n.proof-compare-cosets
+kind: proof
+cluster: nilpotent
+status: draft
+body: |-
+  **Proof of the lemma on central cosets.**
+
+  *Idea.* Two cosets $xgN$ and $gxN$ are equal exactly when the element that carries one to the other, which is $[x, g]$, lies in $N$.
+
+  (1) In $G/N$, $xN \cdot gN = xgN$ and $gN \cdot xN = gxN$. Two left cosets $aN$ and $bN$ are equal exactly when $b^{-1} a \in N$ ([[grp.cosets.coset]]). With $a = xg$ and $b = gx$ this element is $x^{-1} g^{-1} x g = [x, g]$. So $xN$ commutes with $gN$ exactly when $[x, g] \in N$, and $xN$ is central exactly when this holds for every $g$.
+
+  (2) By (1), every $hN$ with $h \in H$ is central exactly when $[h, g] \in N$ for all $h \in H$ and $g \in G$. Since $N$ is a subgroup, it contains all these commutators exactly when it contains the subgroup they generate, which is $[H, G]$. When $N \le H$, the cosets $hN$ with $h \in H$ are the elements of $H/N$. $\blacksquare$
+source:
+  path: lessons/groups/nilpotent/01-central-series.md
+  first: 168
+  last: 179
+cited_uses:
+- atom: grp.cosets.coset
+  citation: '[[grp.cosets.coset]], [[grp.cosets.quotient-group]].'
+- atom: grp.cosets.quotient-group
+  citation: '[[grp.cosets.coset]], [[grp.cosets.quotient-group]].'
+legacy_target: grp.nilpotent.central-modulo-n
+references:
+- grp.cosets.coset
+- grp.cosets.quotient-group
+annotations:
+  uses_note:
+  - '[[grp.cosets.coset]], [[grp.cosets.quotient-group]].'
+  packaging:
+  - Direct; a chain of equivalences.

@@ -1,0 +1,66 @@
+id: grp.classification.order-6.proof-coset-action
+kind: proof
+cluster: classification
+status: draft
+body: |-
+  **Proof B for order 6: let the group act on three cosets.**
+
+  *Idea.* A subgroup of order $2$ has three left cosets, and the group permutes them. That gives a homomorphism to $S_3$. If the group is not abelian the homomorphism is injective, and a group of order $6$ inside $S_3$ is all of $S_3$.
+
+  Let $|G| = 6$.
+
+  *Step 1: $G$ has an involution.* Pair each element with its inverse. The elements equal to their own inverse are $e$ and the involutions; the others fall into pairs $\lbrace g, g^{-1} \rbrace$ with $g \ne g^{-1}$. So the number of elements equal to their own inverse has the same parity as $|G| = 6$, which is even. It includes $e$, so it is at least $2$, and $G$ has an involution $s$.
+
+  *Step 2: if $G$ is abelian, $G \cong C_6$.* Some element has order $3$ or $6$. Otherwise every element other than $e$ would be an involution; taking an involution $u \ne s$ (there are five elements other than $e$), the set $\lbrace e, s, u, su \rbrace$ would be a subgroup of order $4$. Its four elements are distinct: $su = e$ would give $u = s^{-1} = s$, $su = s$ would give $u = e$, and $su = u$ would give $s = e$. It is closed under products because $G$ is abelian and every square is $e$. And $4$ does not divide $6$, contrary to Lagrange's theorem. If some element has order $6$, it generates $G$, and $G \cong C_6$ ([[grp.foundations.cyclic-classification]]). If $y$ has order $3$, then $s$ and $y$ commute and have coprime orders, so $sy$ has order $6$ ([[grp.foundations.commuting-coprime-orders]]), and again $G \cong C_6$.
+
+  *Step 3: if $G$ is not abelian, $G \cong S_3$.* Let $H = \lbrace e, s \rbrace$. It has three left cosets, and $G$ acts on them by $g \cdot xH = gxH$. This gives a homomorphism $\varphi$ from $G$ to the group of permutations of the three cosets, a copy of $S_3$, and the kernel $K$ of $\varphi$ is a normal subgroup of $G$ contained in $H$ ([[grp.actions.coset-action]]). So $K = \lbrace e \rbrace$ or $K = H$.
+
+  Suppose $K = H$. Then $H$ is normal, so for every $g$ the conjugate $g s g^{-1}$ lies in $H$; it is not $e$, so it is $s$. Thus $s$ commutes with every element. Take any $y \notin H$. The subgroup $\langle s, y \rangle$ has order dividing $6$; it contains $H$, so its order is even; it contains $y \notin H$, so its order is more than $2$. So its order is $6$, and $\langle s, y \rangle = G$. But $s$ and $y$ commute, so every product of $s$, $y$ and their inverses can be rearranged, and $G$ is abelian, a contradiction.
+
+  So $K = \lbrace e \rbrace$ and $\varphi$ is injective. Its image is a subgroup of the permutations of three cosets with $6$ elements, and that group has only $3! = 6$ elements, so $\varphi$ is also surjective. Hence $G \cong S_3$.
+
+  *Step 4: the relations.* Let $\psi$ be an isomorphism from $G$ to $S_3$ (for instance $\varphi$ followed by a numbering of the three cosets). An isomorphism preserves the order of each element. Let $a \in G$ have order $3$ and $b \notin \langle a \rangle$. Then $\psi(a)$ has order $3$, so it is a $3$-cycle, and $\psi(\langle a \rangle) = \langle \psi(a) \rangle$ is $A = \lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$. (This is the only subgroup of order $3$ in $S_3$: such a subgroup consists of $e$ and two elements of order $3$, and the two $3$-cycles are the only elements of order $3$.) As $\psi$ is a bijection and $b \notin \langle a \rangle$, the image $\psi(b)$ lies outside $A$, so it is a transposition. Every transposition $\tau$ satisfies $\tau^2 = e$. Let $\rho = (1\,2\,3)$ and $\sigma = (1\,2)$; the pair computes $\sigma \rho \sigma^{-1} = \rho^{-1}$. The three transpositions are $\sigma$, $\sigma\rho = (2\,3)$ and $\sigma\rho^2 = (1\,3)$, and for each $k$, since powers of $\rho$ commute with $\rho$,
+
+  $$(\sigma\rho^k) \rho (\sigma\rho^k)^{-1} = \sigma \rho^k \rho \rho^{-k} \sigma^{-1} = \sigma \rho \sigma^{-1} = \rho^{-1} .$$
+
+  So every transposition $\tau$ satisfies $\tau \rho \tau^{-1} = \rho^{-1}$; taking inverses of both sides gives $\tau \rho^{-1} \tau^{-1} = \rho$, so the same holds for $\rho^{-1} = (1\,3\,2)$. So $\psi(b)^2 = e$ and $\psi(b)\psi(a)\psi(b)^{-1} = \psi(a)^{-1}$, and as $\psi$ is an injective homomorphism, $b^2 = e$ and $b a b^{-1} = a^{-1}$; also $a^3 = e$.
+
+  *Existence and distinctness* are as in Proof A. $\blacksquare$
+source:
+  path: lessons/groups/classification/02-orders-up-to-7.md
+  first: 251
+  last: 284
+cited_uses:
+- atom: grp.actions.coset-action
+  citation: '[[grp.cosets.lagrange]], [[grp.foundations.cyclic-classification]], [[grp.foundations.commuting-coprime-orders]],
+    [[grp.actions.coset-action]], [[grp.zoo.s3]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.cosets.lagrange]], [[grp.foundations.cyclic-classification]], [[grp.foundations.commuting-coprime-orders]],
+    [[grp.actions.coset-action]], [[grp.zoo.s3]].'
+- atom: grp.foundations.commuting-coprime-orders
+  citation: '[[grp.cosets.lagrange]], [[grp.foundations.cyclic-classification]], [[grp.foundations.commuting-coprime-orders]],
+    [[grp.actions.coset-action]], [[grp.zoo.s3]].'
+- atom: grp.foundations.cyclic-classification
+  citation: '[[grp.cosets.lagrange]], [[grp.foundations.cyclic-classification]], [[grp.foundations.commuting-coprime-orders]],
+    [[grp.actions.coset-action]], [[grp.zoo.s3]].'
+- atom: grp.zoo.s3
+  citation: '[[grp.cosets.lagrange]], [[grp.foundations.cyclic-classification]], [[grp.foundations.commuting-coprime-orders]],
+    [[grp.actions.coset-action]], [[grp.zoo.s3]].'
+legacy_target: grp.classification.order-6
+references:
+- grp.actions.coset-action
+- grp.cosets.lagrange
+- grp.foundations.commuting-coprime-orders
+- grp.foundations.cyclic-classification
+- grp.zoo.s3
+annotations:
+  uses_note:
+  - '[[grp.cosets.lagrange]], [[grp.foundations.cyclic-classification]], [[grp.foundations.commuting-coprime-orders]],
+    [[grp.actions.coset-action]], [[grp.zoo.s3]].'
+  packaging:
+  - Direct, by cases on whether $G$ is abelian; the case $K = H$ is closed by contradiction.
+relations:
+- relation: uses
+  target: grp.actions.coset-action
+  reason: The proof turns the action on the three cosets of a subgroup of order 2 into a homomorphism
+    to S_3 whose kernel lies in that subgroup.

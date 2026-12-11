@@ -1,0 +1,48 @@
+id: x.tech.pass-through-a-characteristic-subgroup.14.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* A subgroup of order $m$ has index $4$, and the sign trick of Exercise 13 produces subgroups of index $2$. It can be used twice, once in $G$ and once in the subgroup of index $2$ that it produces; but the second time it gives a subgroup that is normal in that subgroup only. To lift it to $G$ it must be shown characteristic in the subgroup of index $2$, and here its order is coprime to its index.
+
+  *A normal subgroup $H$ of index $2$.* Let $g$ have order $4$, and let $\lambda \colon G \to \operatorname{Sym}(G)$ send $y$ to $x \mapsto y x$. The orbits of $\langle g \rangle$ on $G$ under $\lambda$ are the right cosets $\langle g \rangle x$, each with $4$ elements, and on each of them $\lambda(g)$ acts as the $4$-cycle $x \mapsto g x \mapsto g^2 x \mapsto g^3 x \mapsto x$. So $\lambda(g)$ is a product of $4m/4 = m$ disjoint $4$-cycles. A $4$-cycle is a product of $3$ transpositions and so is odd, and $m$ is odd, so $\lambda(g)$ is odd. As in Exercise 13, the kernel $H$ of the sign of $\lambda$ is a normal subgroup of $G$ of index $2$, of order $2m$.
+
+  *A subgroup $K$ of $H$ of index $2$.* $H$ has order $2m$ with $m$ odd, so by Exercise 13 it has a normal subgroup $K$ of index $2$, of order $m$.
+
+  *$K$ is characteristic in $H$.* The order $m$ of $K$ is coprime to its index $2$ in $H$. So $K$ is the set of elements of $H$ whose order divides $m$: if $x \in H$ has $x^m = e$, the coset $xK$ has order dividing both $m$ and $2$ in the group $H/K$ of order $2$, so $xK = K$ and $x \in K$; and every element of $K$ has order dividing $m$ ([[grp.homs.normal-hall-characteristic]]). An automorphism of $H$ preserves the orders of elements, so it maps $K$ onto $K$.
+
+  *$K$ is normal in $G$.* $K$ is characteristic in $H$ and $H$ is normal in $G$.
+
+  The last two steps can be replaced by a description of $K$ from $G$ directly: $K$ is the set of elements of $G$ of odd order. An element $y$ of odd order acts by $\lambda(y)$ as a product of cycles of odd length, which is even, so $y \in H$; then its order divides $2m$ and is odd, so it divides $m$, and $y \in K$. Conversely every element of $K$ has order dividing $m$, which is odd. A subset of $G$ described by the orders of elements is mapped to itself by every conjugation, so $K$ is normal in $G$, and even characteristic.
+source:
+  path: lessons/techniques/pass-through-a-characteristic-subgroup.md
+  first: 528
+  last: 551
+solves: x.tech.pass-through-a-characteristic-subgroup.14
+techniques:
+- atom: tech.act-on-itself-by-translation
+  citation: '[[tech.act-on-itself-by-translation]] twice, then [[tech.pass-through-a-characteristic-subgroup]],
+    with [[tech.squeeze-by-coprime-divisibility]] to show that $K$ is characteristic in $H$.'
+- atom: tech.pass-through-a-characteristic-subgroup
+  citation: '[[tech.act-on-itself-by-translation]] twice, then [[tech.pass-through-a-characteristic-subgroup]],
+    with [[tech.squeeze-by-coprime-divisibility]] to show that $K$ is characteristic in $H$.'
+- atom: tech.squeeze-by-coprime-divisibility
+  citation: '[[tech.act-on-itself-by-translation]] twice, then [[tech.pass-through-a-characteristic-subgroup]],
+    with [[tech.squeeze-by-coprime-divisibility]] to show that $K$ is characteristic in $H$.'
+references:
+- grp.extensions.burnside-normal-complement
+- grp.extensions.cyclic-sylow-smallest-prime
+- grp.homs.normal-hall-characteristic
+- grp.series.subnormal-coprime-index-normal
+- tech.act-on-itself-by-translation
+- tech.pass-through-a-characteristic-subgroup
+- tech.squeeze-by-coprime-divisibility
+annotations:
+  technique_note:
+  - '[[tech.act-on-itself-by-translation]] twice, then [[tech.pass-through-a-characteristic-subgroup]],
+    with [[tech.squeeze-by-coprime-divisibility]] to show that $K$ is characteristic in $H$.'
+  related_uses:
+  - '[[grp.homs.normal-hall-characteristic]]; [[grp.extensions.cyclic-sylow-smallest-prime]], which in
+    any finite group gives a normal complement to a cyclic Sylow subgroup for the smallest prime dividing
+    the order, as a corollary of [[grp.extensions.burnside-normal-complement]]; [[grp.series.subnormal-coprime-index-normal]],
+    where a normal subgroup of coprime order and index is passed up a whole series in the same way.'

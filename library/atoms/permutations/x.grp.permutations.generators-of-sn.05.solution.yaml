@@ -1,0 +1,32 @@
+id: x.grp.permutations.generators-of-sn.05.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  (a) A transposition swaps two points twice, so $s_i^2 = e$. If $|i - j| \ge 2$, the sets $\lbrace i, i+1 \rbrace$ and $\lbrace j, j+1 \rbrace$ are disjoint, and permutations with disjoint supports commute ([[grp.permutations.disjoint-permutations-commute]]). For the third relation, both sides are conjugates of a transposition, so they can be relabelled: $s_i s_{i+1} s_i = (s_i(i{+}1)\ \ s_i(i{+}2)) = (i\;\,i{+}2)$, and $s_{i+1} s_i s_{i+1} = (s_{i+1}(i)\ \ s_{i+1}(i{+}1)) = (i\;\,i{+}2)$. Finally $s_i s_{i+1} = (i\;\,i{+}1)(i{+}1\;\,i{+}2) = (i\;\,i{+}1\;\,i{+}2)$ by the second formula of [[grp.permutations.cycle-as-transpositions]], which has order $3$.
+
+  (b) *The product.* Induct on $j - i$. If $j = i + 1$, the product is the single factor $s_i = (i\,j)$. If $j \ge i + 2$, the transposition $s_i$ sends $i + 1$ to $i$ and fixes $j$, so $s_i\,(i{+}1\;\,j)\,s_i = (i\,j)$. By the induction hypothesis $(i{+}1\;\,j)$ is $s_{i+1} \cdots s_{j-1} \cdots s_{i+1}$ with $2(j - i - 1) - 1$ factors; adding $s_i$ at both ends gives the stated product, with $2(j - i) - 1$ factors.
+
+  *No fewer.* By [[grp.permutations.adjacent-length-is-inversions]] it suffices to count the inversions of $(i\,j)$. Its row has $j$ in position $i$, $i$ in position $j$, and $p$ in position $p$ for every other $p$. A pair of positions with one of them outside the range from $i$ to $j$ is not an inversion, since a position $p < i$ holds $p$, which is smaller than every entry in positions $p + 1$ to $n$ (those entries are $p + 1, \dots, n$ in some order), and a position $q > j$ holds $q$, which is larger than every entry in positions $1$ to $q - 1$ (those entries are $1, \dots, q - 1$ in some order). Inside the range, the pair $(i, j)$ is an inversion; so is $(i, p)$ for each of the $j - i - 1$ positions $p$ strictly between, since $j > p$; and so is $(p, j)$ for each of them, since $p > i$; pairs of two positions strictly between are in order. The total is $1 + 2(j - i - 1) = 2(j - i) - 1$.
+source:
+  path: lessons/groups/permutations/04-generators-of-sn.md
+  first: 537
+  last: 557
+solves: x.grp.permutations.generators-of-sn.05
+techniques:
+- atom: tech.conjugate-by-relabelling
+  citation: '[[tech.conjugate-by-relabelling]], in (a) and in the induction step of (b).'
+references:
+- grp.free.symmetric-group-presentation
+- grp.permutations.adjacent-length-is-inversions
+- grp.permutations.cycle-as-transpositions
+- grp.permutations.disjoint-permutations-commute
+- grp.permutations.sign.proof-count-inversions
+- tech.conjugate-by-relabelling
+annotations:
+  technique_note:
+  - '[[tech.conjugate-by-relabelling]], in (a) and in the induction step of (b).'
+  related_uses:
+  - The three relations of (a) are the relations of the presentation of $S_n$ by adjacent transpositions
+    ([[grp.free.symmetric-group-presentation]]); the inversion count of (b) is the same count that defines
+    the sign in [[grp.permutations.sign.proof-count-inversions]].

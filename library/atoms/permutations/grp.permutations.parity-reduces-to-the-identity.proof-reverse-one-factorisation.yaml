@@ -1,0 +1,43 @@
+id: grp.permutations.parity-reduces-to-the-identity.proof-reverse-one-factorisation
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  **Proof that the three forms are equivalent.**
+
+  *Idea.* Two factorisations of the same permutation, one of them read backwards, make a factorisation of the identity whose length is the sum of their lengths.
+
+  *Part 1 implies part 2.* Let $\sigma = \tau_1 \cdots \tau_m = \tau'_1 \cdots \tau'_{m'}$ with all factors transpositions. The inverse of a product is the product of the inverses in the reverse order, and each transposition is its own inverse, so $\sigma^{-1} = \tau'_{m'} \cdots \tau'_1$. Hence
+
+  $$e = \sigma^{-1}\sigma = \tau'_{m'} \cdots \tau'_2\, \tau'_1\, \tau_1 \tau_2 \cdots \tau_m ,$$
+
+  a product of $m + m'$ transpositions. By part 1, $m + m'$ is even, so $m \equiv m' \pmod 2$.
+
+  *Part 2 implies part 1.* The identity is the empty product, a product of $0$ transpositions, and part 2 allows $m' = 0$. So by part 2 every factorisation of $e$ into transpositions has an even number of factors.
+
+  *Part 2 gives the sign, a homomorphism; so part 3 holds.* For $n = 1$ the group $S_1$ has one element, $\operatorname{sgn}(e) = 1$, the map is a homomorphism, and there are no transpositions; nothing more is claimed. Let $n \ge 2$. Every $\sigma \in S_n$ is a product of transpositions ([[grp.permutations.cycle-as-transpositions]]), and by part 2 all its factorisations have lengths of one parity, so $\operatorname{sgn}(\sigma) = (-1)^m$ for any factorisation of length $m$; this is [[grp.permutations.even-and-odd]]. If $\sigma = \tau_1 \cdots \tau_m$ and $\pi = \tau'_1 \cdots \tau'_k$, then writing the two factorisations one after the other gives $\sigma\pi = \tau_1 \cdots \tau_m \tau'_1 \cdots \tau'_k$, so
+
+  $$\operatorname{sgn}(\sigma\pi) = (-1)^{m+k} = (-1)^m (-1)^k = \operatorname{sgn}(\sigma)\operatorname{sgn}(\pi) .$$
+
+  A transposition $\tau$ is a product of one transposition, itself, so $\operatorname{sgn}(\tau) = -1$. The map is onto because $\operatorname{sgn}(e) = 1$ and $\operatorname{sgn}((1\,2)) = -1$. So $\operatorname{sgn}$ is a homomorphism as in part 3, onto for $n \ge 2$.
+
+  *Part 3 implies part 2, and the homomorphism is the sign.* Let $\varepsilon$ be a homomorphism as in part 3 and $\sigma = \tau_1 \cdots \tau_m = \tau'_1 \cdots \tau'_{m'}$. Then $\varepsilon(\sigma) = \varepsilon(\tau_1) \cdots \varepsilon(\tau_m) = (-1)^m$, and in the same way $\varepsilon(\sigma) = (-1)^{m'}$. So $(-1)^m = (-1)^{m'}$, that is $m \equiv m' \pmod 2$. Then $\varepsilon(\sigma) = (-1)^m = \operatorname{sgn}(\sigma)$ for every $\sigma$ that is a product of transpositions, which for $n \ge 2$ is every $\sigma$ and for $n = 1$ is $\sigma = e$ as the empty product; so $\varepsilon = \operatorname{sgn}$. $\blacksquare$
+source:
+  path: lessons/groups/permutations/05-sign.md
+  first: 183
+  last: 206
+cited_uses:
+- atom: grp.homs.homomorphism
+  citation: '[[grp.permutations.cycle-as-transpositions]], [[grp.homs.homomorphism]].'
+- atom: grp.permutations.cycle-as-transpositions
+  citation: '[[grp.permutations.cycle-as-transpositions]], [[grp.homs.homomorphism]].'
+legacy_target: grp.permutations.parity-reduces-to-the-identity
+references:
+- grp.homs.homomorphism
+- grp.permutations.cycle-as-transpositions
+- grp.permutations.even-and-odd
+annotations:
+  uses_note:
+  - '[[grp.permutations.cycle-as-transpositions]], [[grp.homs.homomorphism]].'
+  packaging:
+  - Direct, implication by implication.

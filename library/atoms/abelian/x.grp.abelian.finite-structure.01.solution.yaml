@@ -1,0 +1,40 @@
+id: x.grp.abelian.finite-structure.01.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** Two classes: (a), (b), (e); and (c), (d), (f).
+
+  Split each cyclic factor into factors of prime power order, using $C_{mn} \cong C_m \times C_n$ for coprime $m$ and $n$ ([[grp.products.crt]]):
+
+  - (a) $C_2 \times C_3 \times C_2 \times C_5$: elementary divisors $2, 2, 3, 5$.
+  - (b) $C_2 \times C_2 \times C_3 \times C_5$: $2, 2, 3, 5$.
+  - (c) $C_4 \times C_3 \times C_5$: $4, 3, 5$.
+  - (d) $C_4 \times C_3 \times C_5$: $4, 3, 5$.
+  - (e) $C_2 \times C_2 \times C_3 \times C_5$: $2, 2, 3, 5$.
+  - (f) $C_4 \times C_3 \times C_5$: $4, 3, 5$.
+
+  By [[grp.abelian.isomorphism-criterion]], groups with the same list are isomorphic and groups with different lists are not. One count separates the classes: the first class has $3$ elements of order $2$ and the second has $1$.
+source:
+  path: lessons/groups/abelian/06-finite-structure.md
+  first: 429
+  last: 453
+solves: x.grp.abelian.finite-structure.01
+techniques:
+- atom: tech.argue-one-prime-at-a-time
+  citation: '[[tech.argue-one-prime-at-a-time]], [[tech.distinguish-by-an-invariant]].'
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.argue-one-prime-at-a-time]], [[tech.distinguish-by-an-invariant]].'
+references:
+- grp.abelian.eg-cyclic-primary-parts
+- grp.abelian.invariant-factors
+- grp.abelian.isomorphism-criterion
+- grp.products.crt
+- tech.argue-one-prime-at-a-time
+- tech.distinguish-by-an-invariant
+annotations:
+  technique_note:
+  - '[[tech.argue-one-prime-at-a-time]], [[tech.distinguish-by-an-invariant]].'
+  related_uses:
+  - The same splitting is [[grp.abelian.eg-cyclic-primary-parts]]; the reverse step, collecting prime
+    powers into as few cyclic factors as possible, is [[grp.abelian.invariant-factors]].

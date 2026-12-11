@@ -1,0 +1,49 @@
+id: x.grp.free.ping-pong.07.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  A line through the origin is $\ell(x, y) = \lbrace c\,(x, y) : c \in \mathbb{R} \rbrace$ for a vector $(x, y) \ne (0, 0)$, and the conditions $|x| < |y|$, $|x| > |y|$ depend only on the line, since both sides scale by $|c|$. Let
+
+  $$A' = \lbrace \ell(x, y) : |x| < |y| \rbrace, \qquad B' = \lbrace \ell(x, y) : |x| > |y| \rbrace .$$
+
+  They are disjoint and non-empty.
+
+  (a) $S^2 = -I$ maps every line to itself, so $\sigma^2 = \mathrm{id}$. Hence the generator of $C_2$ may be sent to $\sigma$; any element may be the image of $1 \in \mathbb{Z}$; and the two homomorphisms induce $f$ ([[grp.free.free-product-normal-form]], statement 3).
+
+  (b) Let $H = \langle \tau \rangle$ and $K = \langle \sigma \rangle = \lbrace \mathrm{id}, \sigma \rbrace$. $S(x, y) = (-y, x)$ exchanges the two conditions, so $\sigma \cdot B' \subseteq A'$; in particular $\sigma \ne \mathrm{id}$. For $n \ne 0$, $\tau^n$ is given by $\begin{pmatrix} 1 & n\lambda \\ 0 & 1 \end{pmatrix}$, and for $|x| < |y|$
+
+  $$|x + n\lambda y| \ge |n|\lambda |y| - |x| \ge 2|y| - |x| > |y|,$$
+
+  using $\lambda \ge 2$. So $\tau^n \cdot A' \subseteq B'$ for every $n \ne 0$. In particular $\tau^n \ne \mathrm{id}$ for $n \ne 0$, so $H$ is infinite, and every non-identity element of $H$ is some $\tau^n$ with $n \ne 0$. The hypotheses of statement 1 of [[grp.free.ping-pong-for-free-products]] hold, with the sets named so that $H$ throws $A'$ into $B'$ and $K$ throws $B'$ into $A'$, and $H$ has at least three elements. So no product of non-identity elements taken alternately from $H$ and $K$ is the identity. A non-empty reduced sequence of $C_2 \ast \mathbb{Z}$ has terms the generator of $C_2$ and non-zero integers $n$, alternately, and $f$ sends it to the corresponding product of $\sigma$ and powers $\tau^n \ne \mathrm{id}$. So the kernel of $f$ is trivial.
+
+  (c) For $\lambda = 1$ the matrix of $\tau$ is $T$, and $ST = \begin{pmatrix} 0 & -1 \\ 1 & 1 \end{pmatrix} = U$ with $U^3 = -I$. So $(\sigma\tau)^3$ is given by $-I$ and is the identity of $\Omega$. But in $C_2 \ast \mathbb{Z}$ the reduced sequence with terms the generator of $C_2$ and $1 \in \mathbb{Z}$ is cyclically reduced of length $2$, so it has infinite order ([[grp.free.torsion-in-free-products]], statement 2). Its cube is a non-identity element of the kernel of $f$.
+source:
+  path: lessons/groups/free/12-ping-pong.md
+  first: 896
+  last: 925
+solves: x.grp.free.ping-pong.07
+techniques:
+- atom: tech.let-the-group-act
+  citation: '[[tech.play-ping-pong]]; [[tech.let-the-group-act]] for the passage from vectors to lines,
+    which is what turns the element $S$ of order $4$ into a permutation of order $2$.'
+- atom: tech.play-ping-pong
+  citation: '[[tech.play-ping-pong]]; [[tech.let-the-group-act]] for the passage from vectors to lines,
+    which is what turns the element $S$ of order $4$ into a permutation of order $2$.'
+references:
+- grp.free.free-product-normal-form
+- grp.free.ping-pong-for-free-products
+- grp.free.psl2z-is-free-product
+- grp.free.sanov-subgroup
+- grp.free.torsion-in-free-products
+- grp.linear.projective-line-action
+- tech.let-the-group-act
+- tech.play-ping-pong
+annotations:
+  technique_note:
+  - '[[tech.play-ping-pong]]; [[tech.let-the-group-act]] for the passage from vectors to lines, which
+    is what turns the element $S$ of order $4$ into a permutation of order $2$.'
+  related_uses:
+  - For $\lambda=1$, replacing the shear $T$ by the product $ST=U$ gives the generating pair of orders
+    $2$ and $3$ in [[grp.free.psl2z-is-free-product]]; the action on lines is [[grp.linear.projective-line-action]];
+    the inequality is the one of [[grp.free.sanov-subgroup]].

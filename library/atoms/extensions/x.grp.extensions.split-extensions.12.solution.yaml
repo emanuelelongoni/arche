@@ -1,0 +1,43 @@
+id: x.grp.extensions.split-extensions.12.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  (a) The centre of $D_n$ is trivial for $n$ odd and $\lbrace e, r^{n/2} \rbrace$ for $n$ even ([[grp.zoo.dn]]). A trivial subgroup has the complement $D_n$. The table, for the even $n$:
+
+  | $n$ | 4 | 6 | 8 | 10 | 12 |
+  |---|---|---|---|---|---|
+  | complement of $Z$ | no | yes | no | yes | no |
+
+  and "yes" for every odd $n$.
+
+  (b) *Rule.* For odd $n$ always; for even $n$, exactly when $n \equiv 2 \pmod 4$, and then there are exactly two complements, $\langle r^2, s \rangle$ and $\langle r^2, rs \rangle$.
+
+  *Proof.* Let $n$ be even. A complement $K$ of $Z$ has order $2n/2 = n$, so index $2$. A subgroup of index $2$ is normal, and the quotient has order $2$, so for every $g \in D_n$ the coset $g^2 K = (gK)^2$ is the identity coset: $K$ contains every square, in particular $r^2$. So $K$ contains $R_2 = \langle r^2 \rangle$, of order $n/2$, hence of index $4$ in $D_n$, with cosets $R_2$, $r R_2$, $s R_2$, $rs R_2$. Being of order $n$, $K$ is $R_2$ together with exactly one other of these cosets, giving three candidates: $\langle r \rangle = R_2 \cup r R_2$, $R_2 \cup s R_2$ and $R_2 \cup rs R_2$. The last two are subgroups: products of two elements of $s R_2$ are $r^{2i} s\, r^{2j} s = r^{2i - 2j} \in R_2$, and similarly for $rs R_2$ and for mixed products. The rotations in each of the last two are exactly the even powers of $r$.
+
+  Now $r^{n/2} \in \langle r \rangle$ always, so $\langle r \rangle$ is never a complement. And $r^{n/2}$ is an even power of $r$ exactly when $n/2$ is even (the powers $r^k$, $0 \le k < n$, are distinct, and $n$ is even, so "even power" is well defined). So if $n \equiv 0 \pmod 4$ all three candidates contain $Z$, and there is no complement. If $n \equiv 2 \pmod 4$, then $Z$ meets $R_2 \cup s R_2$ and $R_2 \cup rs R_2$ only in $e$; each has order $n$, so by the product formula it is a complement. $\blacksquare$
+
+  (c) When $n \equiv 2 \pmod 4$, the complement $K = \langle r^2, s \rangle$ has index $2$, so it is normal, and by [[grp.extensions.retraction-gives-direct-product]] $D_n \cong Z \times K$. Here $r^2$ has order $n/2$ and $s r^2 s^{-1} = r^{-2}$, so $K \cong D_{n/2}$. So $D_n \cong C_2 \times D_{n/2}$ when $n/2$ is odd: $D_6 \cong C_2 \times S_3$, $D_{10} \cong C_2 \times D_5$. When $n$ is odd, $Z = \lbrace e \rbrace$ and its only complement is $D_n$ itself, which is normal, so the description is $D_n = \lbrace e \rbrace \times D_n$, with nothing gained.
+
+  *What else a reader might find.* A complement of a central subgroup is always normal, since it is normalised by itself and centralised by the central subgroup, which together give $G$; so a split central extension is direct ([[grp.extensions.split-central-is-direct]]). Comparing with Exercise 9: the centre of $D_n$ behaves like the subgroup of order $2$ in $C_n$, complemented exactly when $2$ and $n/2$ are coprime.
+source:
+  path: lessons/groups/extensions/02-split-extensions.md
+  first: 570
+  last: 603
+solves: x.grp.extensions.split-extensions.12
+techniques:
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.tabulate-and-guess]].'
+references:
+- grp.extensions.retraction-gives-direct-product
+- grp.extensions.split-central-is-direct
+- grp.zoo.dn
+- grp.zoo.s4
+- tech.tabulate-and-guess
+annotations:
+  technique_note:
+  - '[[tech.tabulate-and-guess]].'
+  related_uses:
+  - The same table-then-proof route is taken for the subgroups of $C_n$ in Exercise 9. Showing that a
+    subgroup of index $2$ contains every square is the first step in finding the subgroups of index $2$
+    of [[grp.zoo.dn]] and of [[grp.zoo.s4]], and it is used for $S_4$ in Exercise 6 of this lesson.

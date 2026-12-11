@@ -1,0 +1,37 @@
+id: grp.linear.aut-of-elementary-abelian.proof-additive-maps-are-linear-over-the-prime-field
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof A of $\mathrm{Aut}(C_p^n) \cong GL_n(\mathbb{F}_p)$: additive maps are linear over the prime field.**
+
+  *Idea.* Multiplying a vector by an element of $\mathbb{F}_p$ is adding it to itself a whole number of times, and an additive map commutes with that.
+
+  Write $V = \mathbb{F}_p^n$ for the group. An automorphism of $V$ is a bijection $\varphi : V \to V$ with $\varphi(x + y) = \varphi(x) + \varphi(y)$ for all $x, y$.
+
+  *$\varphi$ is linear.* For a whole number $m \ge 0$, $\varphi(mx) = m\varphi(x)$, where $mx$ means $x$ added to itself $m$ times: for $m = 0$ both sides are $0$, since $\varphi(0) = \varphi(0 + 0) = \varphi(0) + \varphi(0)$ forces $\varphi(0) = 0$; and $\varphi((m+1)x) = \varphi(mx) + \varphi(x) = m\varphi(x) + \varphi(x)$. Every $c \in \mathbb{F}_p$ is the class of some $m \in \lbrace 0, 1, \dots, p - 1 \rbrace$, and $cx = mx$ in $V$, because scalar multiplication on $\mathbb{F}_p^n$ is entrywise multiplication modulo $p$. So $\varphi(cx) = c\varphi(x)$, and $\varphi$ is an $\mathbb{F}_p$-linear bijection.
+
+  *The matrix.* A linear map $\varphi$ of $\mathbb{F}_p^n$ is $x \mapsto A_\varphi x$ for exactly one matrix $A_\varphi$, the matrix with columns $\varphi(e_1), \dots, \varphi(e_n)$; it is invertible because $\varphi$ is bijective. Conversely, for $A \in GL_n(\mathbb{F}_p)$ the map $x \mapsto Ax$ is additive (matrix multiplication distributes over addition) and bijective (with inverse $x \mapsto A^{-1}x$), so it is an automorphism.
+
+  *The isomorphism.* So $\varphi \mapsto A_\varphi$ is a bijection from $\mathrm{Aut}(V)$ to $GL_n(\mathbb{F}_p)$. The composite $\varphi \circ \psi$ sends $x$ to $A_\varphi (A_\psi x) = (A_\varphi A_\psi) x$, so $A_{\varphi \circ \psi} = A_\varphi A_\psi$: the bijection is an isomorphism ([[grp.homs.automorphism-group]]). The order follows from [[grp.linear.order-of-gl]] with $q = p$. $\blacksquare$
+source:
+  path: lessons/groups/linear/02-order-of-gl.md
+  first: 311
+  last: 326
+cited_uses:
+- atom: grp.homs.automorphism-group
+  citation: '[[grp.homs.automorphism-group]], [[grp.linear.order-of-gl]], and that linear maps of $\mathbb{F}_p^n$
+    are given by matrices.'
+- atom: grp.linear.order-of-gl
+  citation: '[[grp.homs.automorphism-group]], [[grp.linear.order-of-gl]], and that linear maps of $\mathbb{F}_p^n$
+    are given by matrices.'
+legacy_target: grp.linear.aut-of-elementary-abelian
+references:
+- grp.homs.automorphism-group
+- grp.linear.order-of-gl
+annotations:
+  uses_note:
+  - '[[grp.homs.automorphism-group]], [[grp.linear.order-of-gl]], and that linear maps of $\mathbb{F}_p^n$
+    are given by matrices.'
+  packaging:
+  - Direct.

@@ -1,0 +1,19 @@
+id: grp.linear.permutation-matrices-and-inversions
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  **Lemma (permutation matrices and inversions).** Let $n \ge 1$ and $w, v \in S_n$.
+
+  1. $P_w P_v = P_{wv}$, $P_e = I$ and $P_w^{-1} = P_{w^{-1}}$. So $w \mapsto P_w$ is an injective homomorphism $S_n \to GL_n(F)$; its image, the group of permutation matrices, is written $W$.
+  2. For every $n \times n$ matrix $A$ and all $a, b$: the entry of $P_w A P_w^{-1}$ in row $w(a)$, column $w(b)$ is the entry of $A$ in row $a$, column $b$. In particular $P_w E_{ab}(c) P_w^{-1} = E_{w(a)\,w(b)}(c)$, and $P_w\,\mathrm{diag}(t_1, \dots, t_n)\,P_w^{-1} = \mathrm{diag}(t_{w^{-1}(1)}, \dots, t_{w^{-1}(n)})$.
+  3. $\ell(w^{-1}) = \ell(w)$.
+  4. For $1 \le i \le n - 1$: if $w^{-1}(i) < w^{-1}(i+1)$ then $\ell(s_i w) = \ell(w) + 1$, and if $w^{-1}(i) > w^{-1}(i+1)$ then $\ell(s_i w) = \ell(w) - 1$.
+  5. If $w \ne e$, there is an $i$ with $w^{-1}(i) > w^{-1}(i+1)$.
+
+  In words, for 4: in the list $w(1), w(2), \dots, w(n)$, the permutation $s_i w$ is obtained by exchanging the values $i$ and $i + 1$, and this adds an inversion if $i$ stood to the left of $i + 1$ and removes one otherwise.
+source:
+  path: lessons/groups/linear/08-borel-and-bruhat.md
+  first: 170
+  last: 180
+references: []

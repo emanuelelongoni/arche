@@ -1,0 +1,35 @@
+id: x.grp.abelian.p-groups.14.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  Let $m = |u|$. In a finite abelian group every element order divides the largest one ([[grp.abelian.exponent]]), so $g^m = e$ for all $g \in G$.
+
+  Let $p_1, \dots, p_r$ be the primes dividing $|G|$. By [[grp.abelian.primary-decomposition]], $G = G_{p_1} \times \cdots \times G_{p_r}$, and $u = u_1 \cdots u_r$ with $u_i \in G_{p_i}$. The $u_i$ commute and have orders that are powers of distinct primes, so $m = |u| = |u_1| \cdots |u_r|$ ([[grp.foundations.commuting-coprime-orders]], applied $r - 1$ times). Hence $|u_i|$ is the full power of $p_i$ in $m$.
+
+  *$u_i$ has the largest order in $G_{p_i}$.* An element $g$ of $G_{p_i}$ has order dividing $m$ and equal to a power of $p_i$, so dividing the power of $p_i$ in $m$, which is $|u_i|$.
+
+  So by [[grp.abelian.cyclic-of-maximal-order-is-direct-factor]], $G_{p_i} = \langle u_i \rangle \times X_i$ for each $i$. Then $G$ is the internal direct product of the $2r$ subgroups $\langle u_1 \rangle, \dots, \langle u_r \rangle, X_1, \dots, X_r$: each element of $G$ is uniquely a product of one element from each $G_{p_i}$, and each of those is uniquely a product of one element of $\langle u_i \rangle$ and one of $X_i$.
+
+  Let $U = \langle u_1 \rangle \cdots \langle u_r \rangle$ and $X = X_1 \cdots X_r$. Grouping the $2r$ factors, every element of $G$ is $zx$ with $z \in U$ and $x \in X$, and $U \cap X = \lbrace e \rbrace$, because an element of both would have two expressions in the $2r$ subgroups, one with all $X$-factors $e$ and one with all $\langle u_i \rangle$-factors $e$. So $G = U \times X$. Finally $U = \langle u \rangle$: $u \in U$, so $\langle u \rangle \subseteq U$, and $|U| = |u_1| \cdots |u_r| = m = |\langle u \rangle|$, because $U$ is the internal direct product of the $\langle u_i \rangle$. So $G = \langle u \rangle \times X$. $\blacksquare$
+source:
+  path: lessons/groups/abelian/05-p-groups.md
+  first: 796
+  last: 817
+solves: x.grp.abelian.p-groups.14
+techniques:
+- atom: tech.argue-one-prime-at-a-time
+  citation: '[[tech.argue-one-prime-at-a-time]].'
+references:
+- grp.abelian.cyclic-of-maximal-order-is-direct-factor
+- grp.abelian.exponent
+- grp.abelian.invariant-factors
+- grp.abelian.primary-decomposition
+- grp.foundations.commuting-coprime-orders
+- tech.argue-one-prime-at-a-time
+annotations:
+  technique_note:
+  - '[[tech.argue-one-prime-at-a-time]].'
+  related_uses:
+  - 'Splitting off an element whose order is the exponent and repeating gives the invariant factors directly:
+    [[grp.abelian.invariant-factors]]. The reduction to one prime at a time is [[grp.abelian.primary-decomposition]].'

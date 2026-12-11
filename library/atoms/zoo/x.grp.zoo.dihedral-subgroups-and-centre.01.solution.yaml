@@ -1,0 +1,29 @@
+id: x.grp.zoo.dihedral-subgroups-and-centre.01.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** Order $1$: $1$. Order $2$: $13$, namely the twelve reflections $s r^k$ and the half turn $r^6$. Order $3$: $2$ ($r^4, r^8$). Order $4$: $2$ ($r^3, r^9$). Order $6$: $2$ ($r^2, r^{10}$). Order $12$: $4$ ($r, r^5, r^7, r^{11}$). No other orders. Total $1 + 13 + 2 + 2 + 2 + 4 = 24$.
+
+  Every reflection $s r^k$ satisfies $(s r^k)^2 = r^{k - k} = e$ by the multiplication rule, and is not $e$, so it has order $2$. The rotation $r^k$ has order $12/\gcd(k, 12)$. The divisors of $12$ are $1, 2, 3, 4, 6, 12$, and the number of rotations of order $m$ is $\varphi(m)$: $1, 1, 2, 2, 2, 4$. So order $2$ collects $12 + 1 = 13$ elements.
+source:
+  path: lessons/groups/zoo/05-dihedral-subgroups-and-centre.md
+  first: 459
+  last: 474
+solves: x.grp.zoo.dihedral-subgroups-and-centre.01
+techniques:
+- atom: tech.count-elements-by-order
+  citation: '[[tech.count-elements-by-order]]: the rotations are sorted by order using that a cyclic group
+    of order $12$ has $\varphi(m)$ elements of each order $m \mid 12$.'
+references:
+- grp.foundations.totient-sum
+- grp.zoo.dn-involutions
+- grp.zoo.q8
+- tech.count-elements-by-order
+annotations:
+  technique_note:
+  - '[[tech.count-elements-by-order]]: the rotations are sorted by order using that a cyclic group of
+    order $12$ has $\varphi(m)$ elements of each order $m \mid 12$.'
+  related_uses:
+  - '[[grp.zoo.dn-involutions]]; telling $D_4$ from $Q_8$ by the number of elements of order $2$ ([[grp.zoo.q8]]);
+    [[grp.foundations.totient-sum]], which is the count $\sum_{m \mid n} \varphi(m) = n$ of the rotations.'

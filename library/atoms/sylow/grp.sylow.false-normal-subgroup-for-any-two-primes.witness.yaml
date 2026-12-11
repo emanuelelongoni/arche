@@ -1,0 +1,14 @@
+id: grp.sylow.false-normal-subgroup-for-any-two-primes.witness
+kind: witness
+cluster: sylow
+status: draft
+body: |-
+  $D_{15}$, of order $30$. Its normal subgroups have orders $1, 3, 5, 15, 30$: it has subgroups of orders $6$ and $10$ (copies of $D_3$ and $D_5$), but none of them is normal. $S_3 \times C_5$ has a normal subgroup of order $6$ and none of order $10$; $D_5 \times C_3$ has a normal subgroup of order $10$ and none of order $6$.
+
+  *Where the argument fails.* The ordering of the primes is used twice. In Step 4 of Proof A, $QR$ is normal because its index $p$ is the smallest prime; a subgroup of order $6$ in a group of order $30$ has index $5$, and of order $10$ index $3$. And in the quotient argument, a quotient of order $st$ is guaranteed a normal Sylow subgroup only for the larger of $s, t$, and the preimage of that subgroup has order the larger prime times the order of the normal subgroup we started from. In $D_{15}$ the quotient by the subgroup of order $5$ has order $6$ and is $S_3$, whose subgroups of order $2$ are not normal; so no normal subgroup of order $10$ comes out. Exercise 6 states which hypotheses give which normal subgroups by this argument.
+source:
+  path: lessons/groups/sylow/08-counting-elements.md
+  first: 439
+  last: 447
+refutes: grp.sylow.false-normal-subgroup-for-any-two-primes
+references: []

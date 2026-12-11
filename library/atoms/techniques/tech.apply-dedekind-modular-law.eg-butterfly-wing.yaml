@@ -1,0 +1,27 @@
+id: tech.apply-dedekind-modular-law.eg-butterfly-wing
+kind: example
+cluster: techniques
+status: draft
+body: |-
+  **One wing of the butterfly.** *Serves* [[grp.homs.butterfly]].
+
+  Let $A$ and $B$ be subgroups of $G$, with $A^\ast$ normal in $A$ and $B^\ast$ normal in $B$. The butterfly lemma compares $A^\ast(A \cap B) / A^\ast(A \cap B^\ast)$ with $B^\ast(A \cap B)/B^\ast(A^\ast \cap B)$. Its proof applies the second isomorphism theorem to the subgroup $A \cap B$ and the subgroup $W = A^\ast(A \cap B^\ast)$, which is normal in $A^\ast(A \cap B)$ ([[grp.homs.butterfly-normality]]); their product is $A^\ast(A \cap B)$, since $A \cap B^\ast \subseteq A \cap B$. So the first quotient is isomorphic to $(A \cap B)/\big((A \cap B) \cap W\big)$, and everything turns on one intersection.
+
+  *$(A \cap B) \cap W = (A^\ast \cap B)(A \cap B^\ast)$.* The group $W$ is the product of its subgroups $A^\ast$ and $A \cap B^\ast$; it is a subgroup because $A^\ast$ is normal in $A$ and $A \cap B^\ast \le A$ ([[grp.cosets.subgroup-times-normal]]). Its subgroup $W \cap (A \cap B)$ contains the second factor $A \cap B^\ast$, since $B^\ast \le B$. The move inside $W$, with the second factor, gives
+
+  $$W \cap (A \cap B) = \big(A^\ast \cap W \cap A \cap B\big)(A \cap B^\ast) = (A^\ast \cap B)(A \cap B^\ast),$$
+
+  because $A^\ast \subseteq W$ and $A^\ast \subseteq A$. The same computation with the letters exchanged gives the other wing, with $B^\ast(B \cap A^\ast)$ in place of $W$, and its intersection with $A \cap B$ comes out as $(A \cap B^\ast)(A^\ast \cap B)$, the same two factors in the other order. It is the same set. The set $D = (A^\ast \cap B)(A \cap B^\ast)$ equals the intersection $(A \cap B) \cap W$ of two subgroups, so it is a subgroup, and a subgroup is equal to the set of the inverses of its elements; and for subgroups $X$ and $Y$ the inverses of the elements of $XY$ form the set $YX$, since $(xy)^{-1} = y^{-1}x^{-1}$. So $D = D^{-1} = (A \cap B^\ast)(A^\ast \cap B)$, and both quotients are isomorphic to $(A \cap B)/D$.
+
+  For example, in $\mathbb{Z}$, written additively, take $A = 2\mathbb{Z}$, $A^\ast = 8\mathbb{Z}$, $B = 3\mathbb{Z}$, $B^\ast = 12\mathbb{Z}$. Then $A \cap B = 6\mathbb{Z}$, $A \cap B^\ast = 12\mathbb{Z}$, $A^\ast \cap B = 24\mathbb{Z}$, so $D = 12\mathbb{Z}$; and $W = 8\mathbb{Z} + 12\mathbb{Z} = 4\mathbb{Z}$, whose intersection with $6\mathbb{Z}$ is $12\mathbb{Z} = D$. The three quotients $2\mathbb{Z}/4\mathbb{Z}$, $6\mathbb{Z}/12\mathbb{Z}$ and $6\mathbb{Z}/12\mathbb{Z}$ all have order $2$. Note that $D \ne A^\ast \cap B^\ast = 24\mathbb{Z}$ ([[grp.homs.false-butterfly-denominator]]). In $S_4$, with $A = S_4$, $A^\ast = A_4$, $B = \langle (1\,2\,3\,4), (1\,3) \rangle$ and $B^\ast = V_4$ (the double transpositions with $e$), the same computation gives $D = V_4$.
+
+  The disguise: the group that is factorised is $W$, not $G$; the subgroup is an intersection $W \cap (A \cap B)$; and the factor it contains is the second factor of $W$, not the normal one.
+source:
+  path: lessons/techniques/apply-dedekind-modular-law.md
+  first: 163
+  last: 177
+references:
+- grp.cosets.subgroup-times-normal
+- grp.homs.butterfly
+- grp.homs.butterfly-normality
+- grp.homs.false-butterfly-denominator

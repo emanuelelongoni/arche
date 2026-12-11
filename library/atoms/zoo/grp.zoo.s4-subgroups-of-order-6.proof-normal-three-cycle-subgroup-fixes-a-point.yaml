@@ -1,0 +1,38 @@
+id: grp.zoo.s4-subgroups-of-order-6.proof-normal-three-cycle-subgroup-fixes-a-point
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof A of the theorem on subgroups of order $6$: the normal subgroup of order $3$ fixes a point.**
+
+  *Idea.* A subgroup $H$ of order $6$ contains a $3$-cycle $c$, and $\langle c \rangle$ has index $2$ in $H$, so $H$ normalises it. Conjugating $c$ moves its fixed point; since $H$ maps $\langle c \rangle$ to itself, $H$ must fix that point.
+
+  Let $H \le S_4$ with $|H| = 6$. By Cauchy's theorem ([[grp.actions.cauchy]]) $H$ has an element $c$ of order $3$; by [[grp.zoo.s4-cycle-types]] it is a $3$-cycle, so it fixes exactly one point $x$. The subgroup $N = \langle c \rangle = \lbrace e, c, c^{-1} \rbrace$ has index $2$ in $H$, so it is normal in $H$ ([[grp.cosets.index-two-normal]]). Let $h \in H$. Then $h c h^{-1} \in N$, and it is not $e$, so it is $c$ or $c^{-1}$; both fix exactly the point $x$. On the other hand $h c h^{-1}$ fixes $h(x)$, because $h c h^{-1}(h(x)) = h(c(x)) = h(x)$. So $h(x) = x$. Hence $H \le G_x$.
+
+  The stabiliser $G_x$ consists of the permutations of the three points other than $x$, extended by $x \mapsto x$; restricting to those three points is an isomorphism $G_x \to S_3$, and $|G_x| = 6$. Since $H \le G_x$ and both have six elements, $H = G_x$. Conversely each $G_x$ is a subgroup of order $6$, and different points give different stabilisers ($G_x$ contains a transposition moving $y$ for each $y \ne x$). So there are exactly four.
+
+  The four are conjugate: for any $\tau$ with $\tau(x) = y$, $\tau G_x \tau^{-1} = G_y$ ([[grp.actions.stabilisers-conjugate]]). None is cyclic, because $S_4$ has no element of order $6$ ([[grp.zoo.s4-cycle-types]]). $\blacksquare$
+source:
+  path: lessons/groups/zoo/10-symmetric-group-s4.md
+  first: 282
+  last: 295
+cited_uses:
+- atom: grp.actions.cauchy
+  citation: '[[grp.actions.cauchy]], [[grp.cosets.index-two-normal]], [[grp.zoo.s4-cycle-types]], [[grp.actions.stabilisers-conjugate]].'
+- atom: grp.actions.stabilisers-conjugate
+  citation: '[[grp.actions.cauchy]], [[grp.cosets.index-two-normal]], [[grp.zoo.s4-cycle-types]], [[grp.actions.stabilisers-conjugate]].'
+- atom: grp.cosets.index-two-normal
+  citation: '[[grp.actions.cauchy]], [[grp.cosets.index-two-normal]], [[grp.zoo.s4-cycle-types]], [[grp.actions.stabilisers-conjugate]].'
+- atom: grp.zoo.s4-cycle-types
+  citation: '[[grp.actions.cauchy]], [[grp.cosets.index-two-normal]], [[grp.zoo.s4-cycle-types]], [[grp.actions.stabilisers-conjugate]].'
+legacy_target: grp.zoo.s4-subgroups-of-order-6
+references:
+- grp.actions.cauchy
+- grp.actions.stabilisers-conjugate
+- grp.cosets.index-two-normal
+- grp.zoo.s4-cycle-types
+annotations:
+  uses_note:
+  - '[[grp.actions.cauchy]], [[grp.cosets.index-two-normal]], [[grp.zoo.s4-cycle-types]], [[grp.actions.stabilisers-conjugate]].'
+  packaging:
+  - Direct.

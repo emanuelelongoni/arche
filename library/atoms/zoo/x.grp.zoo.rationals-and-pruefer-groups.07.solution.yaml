@@ -1,0 +1,26 @@
+id: x.grp.zoo.rationals-and-pruefer-groups.07.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  Since $1/d_k = (d_{k+1}/d_k) \cdot 1/d_{k+1}$ with $d_{k+1}/d_k$ an integer, $\langle 1/d_k \rangle \le \langle 1/d_{k+1} \rangle$. If $1/d_{k+1} = j/d_k$ for an integer $j$, then $d_k = j d_{k+1}$, so $d_{k+1}$ divides $d_k$; as $d_k$ also divides $d_{k+1}$ and both are positive, they are equal, against the hypothesis. So the inclusion is proper. Given a rational $a/b$ with $b \ge 1$, choose $k$ with $b \mid d_k$; then $a/b = a(d_k/b) \cdot 1/d_k \in \langle 1/d_k \rangle$.
+
+  Another sequence: $d_k = (p_1 p_2 \cdots p_k)^k$, where $p_1 < p_2 < \cdots$ are the primes. Each $d_k$ divides $d_{k+1}$ and is smaller. A positive integer $n$ divides $d_k$ as soon as $k$ is at least the largest exponent in $n$ and $p_k$ is at least the largest prime factor of $n$.
+
+  The sequence $\operatorname{lcm}(1, \dots, k)$ has the two divisibility properties but repeats: $\operatorname{lcm}(1, \dots, 5) = 60 = \operatorname{lcm}(1, \dots, 6)$. Deleting the repetitions gives a valid sequence.
+source:
+  path: lessons/groups/zoo/14-rationals-and-pruefer-groups.md
+  first: 664
+  last: 681
+solves: x.grp.zoo.rationals-and-pruefer-groups.07
+techniques: []
+references:
+- grp.zoo.pruefer-group-subgroups
+- grp.zoo.q-ascending-union
+annotations:
+  technique_note:
+  - None from the registry. The solution checks the definition of a generated subgroup three times.
+  related_uses:
+  - '[[grp.zoo.q-ascending-union]] is the case $d_k = k!$; with $d_k = p^k$ the same argument, without
+    the hypothesis that every integer divides some $d_k$, gives the chain with union $\mathbb{Z}[1/p]$
+    behind [[grp.zoo.pruefer-group-subgroups]].'

@@ -1,0 +1,41 @@
+id: x.grp.extensions.derivations-and-schur-zassenhaus.10.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  Let $Q = G/A$ and $\pi$ the quotient map. $K$ is a complement, so $\sigma = (\pi|_K)^{-1}$ is a homomorphic section with $\sigma(Q) = K$ ([[grp.extensions.split-iff-complement]]); in the notation of [[grp.extensions.complements-and-h1]], $K = K_0$.
+
+  (a) For $a \in A$, item 3 of that theorem gives $a K a^{-1} = K_{d_a}$, and by item 2 this equals $K_0$ exactly when $d_a = 0$, that is, when $x \cdot a = a$ for every $x \in Q$. Since $x \cdot a = \sigma(x)\, a\, \sigma(x)^{-1}$ and $\sigma(x)$ runs over $K$, this says that $a$ commutes with every element of $K$. So $A \cap N_G(K) = C_A(K)$. Now let $g \in G$ and write $g = a k$ with $a \in A$, $k \in K$ (as $G = AK$). Since $k$ normalises $K$, $g K g^{-1} = a K a^{-1}$, so $g \in N_G(K)$ if and only if $a \in N_G(K)$, that is, $a \in C_A(K)$. Hence $N_G(K) = C_A(K)\, K$.
+
+  (b) Let $G$ act on its subgroups by conjugation. The orbit of $K$ is the set of its conjugates, and its stabiliser is $N_G(K)$, so by [[grp.actions.orbit-stabiliser-finite-count]] the number of conjugates is $|G| / |N_G(K)|$. Since $C_A(K) \cap K \le A \cap K = \lbrace e \rbrace$, the product formula ([[grp.cosets.product-formula]]) gives $|N_G(K)| = |C_A(K)|\, |K|$, while $|G| = |A|\, |K|$. So the number is $|A| / |C_A(K)| = [A : C_A(K)]$.
+
+  (c) By [[grp.extensions.schur-zassenhaus-abelian-kernel]], every complement of $A$ is conjugate to $K$, so the complements are the conjugates of $K$, and (b) counts them. $\blacksquare$
+
+  In the terms of the lesson, $C_A(K) = A^Q$, and (b) is item 5 of [[grp.extensions.complements-and-h1]] with $|B^1| = [A : A^Q]$ from [[grp.extensions.derivation]]; the exercise reaches it by counting an orbit instead.
+source:
+  path: lessons/groups/extensions/05-derivations-and-schur-zassenhaus.md
+  first: 670
+  last: 695
+solves: x.grp.extensions.derivations-and-schur-zassenhaus.10
+techniques:
+- atom: tech.let-the-group-act
+  citation: '[[tech.let-the-group-act]]: $G$ acts on its subgroups by conjugation, and the number of conjugates
+    is the index of a stabiliser.'
+references:
+- grp.actions.orbit-stabiliser-finite-count
+- grp.cosets.product-formula
+- grp.extensions.complements-and-h1
+- grp.extensions.derivation
+- grp.extensions.schur-zassenhaus-abelian-kernel
+- grp.extensions.split-iff-complement
+- grp.sylow.counting
+- tech.let-the-group-act
+- x.grp.actions.orbit-stabiliser.09
+annotations:
+  technique_note:
+  - '[[tech.let-the-group-act]]: $G$ acts on its subgroups by conjugation, and the number of conjugates
+    is the index of a stabiliser.'
+  related_uses:
+  - 'The number of conjugates of a subgroup is the index of its normaliser in [[x.grp.actions.orbit-stabiliser.09]],
+    and the number of Sylow $p$-subgroups is $[G : N_G(P)]$ in [[grp.sylow.counting]]. Exercise 5 applies
+    (c) to the groups of order $12$.'

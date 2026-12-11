@@ -1,0 +1,50 @@
+id: tech.show-normal-by-uniqueness
+kind: technique
+cluster: techniques
+status: draft
+body: Prove that a subgroup is normal, indeed characteristic, by showing that it is the only subgroup
+  with a property that conjugation and automorphisms preserve, such as its order.
+source:
+  path: lessons/techniques/registry.yaml
+details:
+  id: tech.show-normal-by-uniqueness
+  name: Show a subgroup is normal by uniqueness
+  move: Prove that a subgroup is normal, indeed characteristic, by showing that it is the only subgroup
+    with a property that conjugation and automorphisms preserve, such as its order.
+  cue: A count of the subgroups of a given order comes out as one.
+  instances:
+  - grp.sylow.normal-iff-unique
+  - grp.homs.characteristic-subgroup
+  - grp.foundations.subgroups-of-cyclic
+  - grp.sylow.order-pq
+  - grp.classification.order-2p
+  near:
+  - tech.pass-through-a-characteristic-subgroup
+  - tech.show-normal-as-a-kernel
+  - tech.narrow-the-sylow-count
+references: []
+relations:
+- relation: catalogue-instance
+  target: grp.classification.order-2p
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.foundations.subgroups-of-cyclic
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.homs.characteristic-subgroup
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.sylow.normal-iff-unique
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.sylow.order-pq
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: confusable-with
+  target: tech.narrow-the-sylow-count
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.pass-through-a-characteristic-subgroup
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.show-normal-as-a-kernel
+  reason: The technique catalogue identifies these moves as easily confused.

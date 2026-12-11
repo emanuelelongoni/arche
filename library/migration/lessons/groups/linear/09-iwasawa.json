@@ -1,0 +1,360 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.linear.iwasawa",
+    "title": "Iwasawa's criterion for simplicity",
+    "cluster": "grp.linear",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.actions.action",
+        "reason": "Every statement is about a left action of a group on a set; the two axioms are used in each proof."
+      },
+      {
+        "id": "grp.actions.kernel-of-action",
+        "reason": "The kernel K of the action appears in the statement of the criterion; that K is the intersection of the stabilisers is used in Proof B of the theorem on normal subgroups."
+      },
+      {
+        "id": "grp.actions.stabilisers-conjugate",
+        "reason": "Proof B of the theorem on normal subgroups and the proof for A_5 use that the stabiliser of g.x is the conjugate by g of the stabiliser of x."
+      },
+      {
+        "id": "grp.actions.orbits-partition",
+        "reason": "Proof A of the theorem on normal subgroups uses that two orbits of a subgroup are equal or disjoint."
+      },
+      {
+        "id": "grp.actions.transitive-subgroup-factorisation",
+        "reason": "The factorisation G = N G_x is that theorem; it is restated here under the plan's id with one short proof, and its second proof is left to that unit."
+      },
+      {
+        "id": "grp.permutations.primitive-group",
+        "reason": "The criterion is about primitive actions; blocks and primitivity are restated at the top, and the two facts about them that the proofs need are proved here."
+      },
+      {
+        "id": "grp.permutations.k-transitive",
+        "reason": "The theorem that 2-transitive actions are primitive, the two cases and the proof for A_5 use the definition of a 2-transitive action, restated at the top."
+      },
+      {
+        "id": "grp.foundations.maximal-subgroup",
+        "reason": "Primitivity is used in the form 'a point stabiliser is a maximal subgroup'; the definition is restated at the top."
+      },
+      {
+        "id": "grp.cosets.product-is-subgroup",
+        "reason": "N G_x and NA are subgroups because N is normal; used in Proof B of the theorem on normal subgroups and in both proofs of the criterion."
+      },
+      {
+        "id": "grp.cosets.normal-closure",
+        "reason": "The hypothesis that the conjugates of A generate G says that the normal closure of A is G; the examples compute normal closures."
+      },
+      {
+        "id": "grp.homs.second-isomorphism",
+        "reason": "Proof A of the criterion identifies NA/N with A/(A ∩ N)."
+      },
+      {
+        "id": "grp.homs.correspondence",
+        "reason": "The last step of the criterion passes from normal subgroups of G/K to normal subgroups of G containing K."
+      },
+      {
+        "id": "grp.homs.simple-group",
+        "reason": "The conclusion of the criterion is that G/K is simple; the definition is restated at the top."
+      },
+      {
+        "id": "grp.solvable.commutator",
+        "reason": "The convention [x, y] = x y x^(-1) y^(-1) is restated at the top; the proof for A_5 computes one commutator."
+      },
+      {
+        "id": "grp.solvable.derived-subgroup",
+        "reason": "The criterion is stated with the derived subgroup G'; restated at the top."
+      },
+      {
+        "id": "grp.solvable.abelian-quotient-criterion",
+        "reason": "Both proofs of the criterion end with 'G/N is abelian, so G' lies in N'."
+      },
+      {
+        "id": "grp.solvable.perfect-group",
+        "reason": "The hypothesis G = G' of the criterion; restated at the top."
+      },
+      {
+        "id": "grp.solvable.solvable-group",
+        "reason": "The version of the criterion with a solvable subgroup A uses the definition by the derived series, restated in its proof."
+      },
+      {
+        "id": "grp.solvable.closure-properties",
+        "reason": "The proof of the solvable version uses that a quotient of a solvable group is solvable."
+      },
+      {
+        "id": "grp.solvable.an-perfect",
+        "reason": "Exercise 15 uses the identity (a b c) = [(a b d), (a c e)] to see that A_n is perfect for n at least 5."
+      },
+      {
+        "id": "grp.permutations.an-generated-by-3-cycles",
+        "reason": "The proof for A_5 shows that the double transpositions generate A_5 by writing each 3-cycle as a product of two of them; Exercises 15 and 16 use the same fact for A_n."
+      },
+      {
+        "id": "grp.permutations.conjugation-relabels",
+        "reason": "The conjugates of V_4 in A_5, of a 3-cycle and of a transposition are found by relabelling the points."
+      },
+      {
+        "id": "grp.zoo.a5",
+        "reason": "The first of the two cases and the theorem on A_5 work in A_5 with its elements sorted by cycle type."
+      },
+      {
+        "id": "grp.zoo.a4",
+        "reason": "The stabiliser of a point in A_5 is A_4, whose normal four-group is the subgroup A of the criterion."
+      },
+      {
+        "id": "grp.zoo.s4",
+        "reason": "Two examples and two false statements run the criterion on S_4 acting on four points and on three points."
+      },
+      {
+        "id": "grp.zoo.f20",
+        "reason": "The example on the Frobenius group of order 20 uses its description as the maps x -> cx + k of F_5."
+      },
+      {
+        "id": "grp.zoo.sl2-f3-quaternion-subgroup",
+        "reason": "The example on SL_2(F_3) quotes that its derived subgroup is the quaternion subgroup of order 8."
+      },
+      {
+        "id": "grp.linear.stabilisers-on-the-line",
+        "reason": "The second of the two cases and the example on SL_2(F_3) use that the stabiliser of the point infinity of the projective line is the image of the upper triangular matrices."
+      },
+      {
+        "id": "grp.linear.psl2-two-transitive",
+        "reason": "The second of the two cases and the example on SL_2(F_3) use that SL_2(F) is 2-transitive on the projective line with kernel the scalar matrices of determinant 1."
+      },
+      {
+        "id": "grp.linear.point-stabiliser-structure",
+        "reason": "The second of the two cases uses statement 5, that the conjugates of the group of matrices E_12(b) are the groups of transvections with a given direction, one for each point."
+      },
+      {
+        "id": "grp.linear.flag-action",
+        "reason": "The example on flags uses that GL_n(F) is transitive on complete flags with stabiliser B."
+      },
+      {
+        "id": "grp.linear.parabolic-subgroups",
+        "reason": "The example on flags uses that exactly 2^(n-1) subgroups contain B and that the maximal ones are the stabilisers of single subspaces."
+      },
+      {
+        "id": "grp.linear.transvections-generate",
+        "reason": "The second of the two cases, the example on SL_2(F_3) and the false statement on non-zero vectors use that the transvections generate SL_2(F)."
+      },
+      {
+        "id": "grp.linear.sl-perfect",
+        "reason": "The false statements on SL_2(F_5) and on the two affine groups use that SL_2(F_5), SL_2(F_4) and SL_3(F_2) are perfect."
+      },
+      {
+        "id": "grp.solvable.p-groups-solvable",
+        "reason": "Exercise 19 uses that a finite group of prime-power order is solvable."
+      },
+      {
+        "id": "grp.solvable.orders-pq-p2q-pqr-solvable",
+        "reason": "Exercise 19(b) uses that a group whose order is a product of two different primes is solvable."
+      },
+      {
+        "id": "grp.products.internal-semidirect-product",
+        "reason": "Exercise 8 recognises G as the semidirect product of a regular normal subgroup by a point stabiliser."
+      },
+      {
+        "id": "grp.actions.coset-action",
+        "reason": "Exercises 3 and 9 use the action of a group on the cosets of a subgroup and its kernel, the core."
+      },
+      {
+        "id": "grp.actions.abelian-faithful-transitive-is-regular",
+        "reason": "Exercises 10 and 11 use that a faithful transitive action of an abelian group is regular."
+      },
+      {
+        "id": "grp.actions.cauchy",
+        "reason": "Exercises 11 and 12 use that a finite group whose order is divisible by a prime p has an element of order p."
+      },
+      {
+        "id": "grp.homs.characteristic-subgroup",
+        "reason": "Exercises 11 and 12 use that a characteristic subgroup of a normal subgroup is normal in the whole group."
+      },
+      {
+        "id": "grp.pgroups.centre-nontrivial",
+        "reason": "Exercise 12 uses that a non-trivial finite p-group has a non-trivial centre."
+      },
+      {
+        "id": "grp.solvable.minimal-normal-elementary-abelian",
+        "reason": "Exercise 11(d) uses that a minimal normal subgroup of a finite solvable group is elementary abelian."
+      }
+    ],
+    "techniques": [
+      "tech.iwasawa-criterion",
+      "tech.use-orbits-of-a-normal-subgroup-as-blocks",
+      "tech.supplement-a-maximal-subgroup",
+      "tech.frattini-argument",
+      "tech.multiply-by-a-normal-subgroup",
+      "tech.slide-across-the-diamond",
+      "tech.work-in-a-quotient",
+      "tech.catch-one-generator-and-conjugate",
+      "tech.reach-a-known-generating-set",
+      "tech.write-generators-as-commutators",
+      "tech.combine-all-conjugates",
+      "tech.drop-a-hypothesis",
+      "tech.ask-what-the-proof-used",
+      "tech.blocks-are-unions-of-suborbits",
+      "tech.pass-through-a-characteristic-subgroup",
+      "tech.act-on-cosets",
+      "tech.search-the-small-groups-first",
+      "tech.act-on-normal-subgroup-by-automorphisms",
+      "tech.take-a-minimal-normal-subgroup",
+      "tech.abelianise",
+      "tech.recognise-a-product-from-inside",
+      "tech.list-the-possible-kernels"
+    ],
+    "connections": [
+      {
+        "from": "grp.linear.psl-simple",
+        "rel": "uses",
+        "to": "grp.linear.iwasawa",
+        "reason": "The simplicity of PSL_n(F) is the criterion applied to SL_n(F) acting on the points of projective space, with A the group of transvections with a fixed direction."
+      },
+      {
+        "from": "grp.linear.normal-subgroups-of-primitive-groups",
+        "rel": "equivalent-to",
+        "to": "grp.permutations.normal-subgroup-of-primitive-group",
+        "reason": "Statement 2 here and that unit both say that a normal subgroup of a primitive group fixes every point or is transitive; Proof A here has the idea that unit's blueprint plans."
+      },
+      {
+        "from": "grp.linear.primitive-iff-maximal-stabiliser",
+        "rel": "equivalent-to",
+        "to": "grp.permutations.primitive-iff-stabiliser-maximal",
+        "reason": "Both state the correspondence between blocks containing x and subgroups containing G_x; it is proved here because the owning lesson is not yet written."
+      },
+      {
+        "from": "grp.linear.transitive-subgroup-factorisation",
+        "rel": "specialises",
+        "to": "grp.actions.transitive-subgroup-factorisation",
+        "reason": "The statement here is statement 1 of that theorem, in the direction and for the single point that the criterion uses."
+      },
+      {
+        "from": "grp.linear.transitive-subgroup-factorisation",
+        "rel": "same-idea-as",
+        "to": "grp.sylow.frattini-argument",
+        "reason": "Both correct an arbitrary element of G by an element of a transitive subgroup so that it fixes a chosen point; there the points are the Sylow subgroups of a normal subgroup."
+      },
+      {
+        "from": "grp.linear.a5-by-iwasawa",
+        "rel": "equivalent-to",
+        "to": "grp.permutations.a5-simple",
+        "reason": "Both state that A_5 is simple. The proof here checks the four hypotheses of the criterion; the proofs there count conjugacy classes or catch a 3-cycle."
+      },
+      {
+        "from": "grp.linear.iwasawa",
+        "rel": "uses",
+        "to": "grp.homs.second-isomorphism",
+        "reason": "Proof A turns G = NA into G/N isomorphic to A/(A ∩ N), which is abelian because A is."
+      },
+      {
+        "from": "grp.linear.iwasawa-with-solvable-subgroup",
+        "rel": "generalises",
+        "to": "grp.linear.iwasawa",
+        "reason": "With G perfect, an abelian A is a solvable A, and the solvable version gives the same conclusion that G/K is simple."
+      },
+      {
+        "from": "grp.linear.false-perfect-two-transitive-is-simple",
+        "rel": "contrasts-with",
+        "to": "grp.linear.iwasawa",
+        "reason": "The two affine groups are perfect, faithful and 2-transitive, and are not simple; so the subgroup A of the criterion cannot be left out."
+      },
+      {
+        "from": "x.grp.linear.iwasawa.16",
+        "rel": "illuminates",
+        "to": "grp.permutations.normal-subgroups-of-sn",
+        "reason": "Part (d) finds the normal subgroups of S_n for n at least 5 from the action on 2-element subsets, without using that A_n is simple."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/iwasawa.py"
+      ],
+      "attack": {
+        "date": "2026-12-10",
+        "objections": 4,
+        "open": 0,
+        "note": "Mathematical review and independent SageMath checks of the finite actions."
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 139,
+      "last": 157,
+      "text": "# Iwasawa's criterion for simplicity\n\nThroughout, $G$ is a group with identity $e$, acting on the left on a set $X$ ([[grp.actions.action]]). The notation and the words used below are these.\n\n- $G_x = \\lbrace g \\in G : g \\cdot x = x \\rbrace$ is the *stabiliser* of $x \\in X$, and $K = \\bigcap_{x \\in X} G_x$, the set of elements fixing every point, is the *kernel* of the action ([[grp.actions.kernel-of-action]]). $K$ is a normal subgroup of $G$. The action is *faithful* if $K = \\lbrace e \\rbrace$. For $g \\in G$, $G_{g \\cdot x} = g\\,G_x\\,g^{-1}$ ([[grp.actions.stabilisers-conjugate]]).\n- For a subgroup $H \\le G$ and $x \\in X$, $H \\cdot x = \\lbrace h \\cdot x : h \\in H \\rbrace$ is the orbit of $x$ under $H$. $H$ is *transitive* on $X$ if $H \\cdot x = X$ for one (equivalently every) $x$.\n- The action of $G$ is *$2$-transitive* if $X$ has at least two points and for all $x \\ne y$ and $x' \\ne y'$ in $X$ some $g \\in G$ has $g \\cdot x = x'$ and $g \\cdot y = y'$ ([[grp.permutations.k-transitive]]).\n- For a transitive action, a *block* is a non-empty subset $B \\subseteq X$ such that for every $g \\in G$ either $gB = B$ or $gB \\cap B = \\emptyset$, where $gB = \\lbrace g \\cdot b : b \\in B \\rbrace$ ([[grp.permutations.block]]). The one-point subsets and $X$ are blocks.\n- The action is *primitive* if it is transitive, $X$ has at least two points, and the only blocks are the one-point subsets and $X$ ([[grp.permutations.primitive-group]]). The condition that $X$ has at least two points is part of the definition in this lesson; it keeps the trivial group acting on one point out of every statement.\n- A subgroup $M$ of $G$ is *maximal* if $M \\ne G$ and the only subgroups $H$ with $M \\le H \\le G$ are $M$ and $G$ ([[grp.foundations.maximal-subgroup]]).\n- $[x, y] = x y x^{-1} y^{-1}$ is the *commutator* of $x, y \\in G$ ([[grp.solvable.commutator]]). The *derived subgroup* $G'$ is the subgroup generated by all commutators; it is normal, and for $N \\trianglelefteq G$ the quotient $G/N$ is abelian exactly when $G' \\le N$ ([[grp.solvable.derived-subgroup]], [[grp.solvable.abelian-quotient-criterion]]). $G$ is *perfect* if $G = G'$ ([[grp.solvable.perfect-group]]).\n- A group is *simple* if it is not the trivial group and its only normal subgroups are the trivial subgroup and itself ([[grp.homs.simple-group]]).\n- For a subgroup $A \\le G$, *the conjugates of $A$ generate $G$* means that $G$ is the subgroup generated by the union of the subgroups $gAg^{-1}$, $g \\in G$. That subgroup is always normal in $G$; it is the normal closure of $A$ ([[grp.cosets.normal-closure]]).\n\nMatrices follow the conventions of the cluster: vectors are columns, $E_{12}(b) = \\begin{pmatrix} 1 & b \\\\ 0 & 1 \\end{pmatrix}$, and on the projective line $P^1(F) = F \\cup \\lbrace \\infty \\rbrace$ the point $\\infty$ is $\\langle e_1 \\rangle$ and $z \\in F$ is $\\langle (z, 1) \\rangle$, so that the matrix with rows $(a, b)$ and $(c, d)$ acts by $z \\mapsto (az + b)/(cz + d)$.\n\n## Two cases first"
+    },
+    {
+      "first": 203,
+      "last": 206,
+      "text": "## Statements\n\nIn this section $G$ acts on $X$ with kernel $K$, as at the top."
+    },
+    {
+      "first": 265,
+      "last": 266,
+      "text": "## Proofs"
+    },
+    {
+      "first": 440,
+      "last": 441,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 554,
+      "last": 557,
+      "text": "## Exercises\n\nIn the exercises, \"the criterion\" is [[grp.linear.iwasawa]], and (i), (ii), (iii) are its three hypotheses on $A$."
+    },
+    {
+      "first": 1069,
+      "last": 1135,
+      "text": "## Techniques in this lesson\n\n**[[tech.iwasawa-criterion]]: to find the normal subgroups of a group, or to prove it simple, look for a primitive action and an abelian normal subgroup of a point stabiliser whose conjugates generate the group.** Proposed in `proposals.yaml`. Used in the proof of [[grp.linear.a5-by-iwasawa]], in the examples on $S_4$, $F_{20}$ and $SL_2(\\mathbb{F}_3)$, and in Exercises 1, 10, 13, 15, 16 and 19. Where else: [[grp.linear.psl-simple]], where $A$ is the group of transvections with a fixed direction; [[grp.linear.exceptional-cases-solvable]] for the two cases in which only perfectness fails.\n\n**[[tech.use-orbits-of-a-normal-subgroup-as-blocks]]: the orbits of a normal subgroup are permuted by the group, so they are blocks.** Used in Proof A of [[grp.linear.normal-subgroups-of-primitive-groups]], in the failing step of [[grp.linear.false-iwasawa-without-primitive]], and in Exercise 14. Where else: [[grp.actions.normal-subgroup-orbits-equal-size]]; [[grp.permutations.normal-subgroup-of-primitive-group]]; [[grp.permutations.a5-simple]].\n\n**[[tech.supplement-a-maximal-subgroup]]: a normal subgroup not inside a maximal subgroup $M$ gives $G = MN$.** Used in Proof B of [[grp.linear.normal-subgroups-of-primitive-groups]], in the proof of statement 3 of [[grp.linear.iwasawa-with-solvable-subgroup]], and in Exercises 10 and 18. Where else: [[grp.nilpotent.frattini-nilpotent]]; [[grp.permutations.primitive-group]].\n\n**[[tech.frattini-argument]]: a transitive subgroup $H$ gives $G = HG_x$, by correcting an element of $G$ with an element of $H$.** Used in the proof of [[grp.linear.transitive-subgroup-factorisation]], in step 2 of both proofs of the criterion, and in Exercise 8. Where else: [[grp.sylow.frattini-argument]]; [[grp.actions.transitive-subgroup-factorisation]].\n\n**[[tech.multiply-by-a-normal-subgroup]] and [[tech.slide-across-the-diamond]]: form $NA$, and read $NA/N$ as $A/(A \\cap N)$.** Used in steps 3 to 5 of Proof A of the criterion, in the proof of the solvable version, and in Exercise 6. Where else: [[grp.homs.second-isomorphism]]; [[grp.solvable.closure-properties]].\n\n**[[tech.work-in-a-quotient]]: pass to $G/N$, where the conjugates of $A$ become one subgroup.** Used in Proof B of the criterion. Where else: [[grp.solvable.abelian-quotient-criterion]]; [[grp.homs.correspondence]].\n\n**[[tech.catch-one-generator-and-conjugate]] and [[tech.combine-all-conjugates]]: a normal subgroup containing $A$ contains all conjugates of $A$, and the subgroup generated by all conjugates is normal.** Used in step 4 of Proof A, in checking hypothesis (iii) in every example, and in Exercises 2 and 10. Where else: [[grp.permutations.normal-subgroup-containing-a-3-cycle]]; [[grp.cosets.normal-closure]].\n\n**[[tech.reach-a-known-generating-set]] and [[tech.write-generators-as-commutators]]: show that a set generates by producing known generators from it; show that a group is perfect by writing generators as commutators.** Used in statements 3 and 4 of the proof for $A_5$ and in Exercises 15 and 16. Where else: [[grp.solvable.an-perfect]]; [[grp.linear.sl-perfect]]; [[grp.linear.transvections-generate]].\n\n**[[tech.drop-a-hypothesis]] and [[tech.ask-what-the-proof-used]]: remove one hypothesis and look for a witness; reread the proof for where each hypothesis enters.** Used in the seven false statements, in the solvable version of the criterion, and in Exercises 6 and 14. Where else: [[grp.actions.abelian-faithful-transitive-is-regular]]; [[grp.permutations.a5-simple]].\n\n**[[tech.blocks-are-unions-of-suborbits]]: a block containing $x$ is a union of orbits of $G_x$, and it looks the same from each of its points.** Proposed in `proposals.yaml`. Used in Exercises 15 and 16. Where else: [[x.grp.linear.projective-space.14]]; [[grp.permutations.two-transitive-is-primitive]], which is the case of a single orbit besides $\\lbrace x \\rbrace$.\n\n**[[tech.pass-through-a-characteristic-subgroup]]: a subgroup of $N$ defined without choices is normal in $G$.** Used in Exercises 11 and 12. Where else: [[grp.homs.characteristic-subgroup]]; [[grp.solvable.minimal-normal-elementary-abelian]].\n\n**[[tech.act-on-cosets]]: every transitive action is an action on cosets, with kernel the core.** Used in Exercises 3 and 9. Where else: [[grp.actions.coset-action]]; [[grp.actions.n-factorial]].\n\n**[[tech.search-the-small-groups-first]]: test on $S_3$, $S_4$, the dihedral groups.** Used for the witnesses of [[grp.linear.false-iwasawa-without-perfect]], [[grp.linear.false-iwasawa-with-any-abelian-subgroup]] and [[grp.linear.false-solvable-version-without-perfect]], and in Exercise 14. Where else: [[grp.zoo.counterexamples]].\n\n**[[tech.abelianise]], [[tech.list-the-possible-kernels]], [[tech.recognise-a-product-from-inside]], [[tech.take-a-minimal-normal-subgroup]], [[tech.act-on-normal-subgroup-by-automorphisms]]: five moves from other clusters, each used once.** A homomorphism onto an abelian group bounds $G'$ (Exercise 13, and the examples on $F_{20}$ and $D_5$); the kernel of an action of a simple group is trivial (Exercise 9); a normal subgroup with a complement is a semidirect product (Exercise 8); a least non-trivial normal subgroup of a finite solvable group is abelian (Exercise 11(d)); a stabiliser acts on a regular normal subgroup by conjugation as it acts on the points (Exercise 12). Where else: [[grp.solvable.abelianisation]]; [[grp.actions.n-factorial]]; [[grp.products.internal-semidirect-product]]; [[grp.solvable.minimal-normal-elementary-abelian]]; [[grp.actions.regular-is-the-group-itself]].\n\n## Connections\n\n- **What the results use.** The criterion rests on three facts about actions: a primitive action has maximal point stabilisers ([[grp.permutations.primitive-iff-stabiliser-maximal]], proved here as [[grp.linear.primitive-iff-maximal-stabiliser]]); a normal subgroup of a primitive group fixes every point or is transitive ([[grp.permutations.normal-subgroup-of-primitive-group]]); and a transitive subgroup together with a point stabiliser fills the group ([[grp.actions.transitive-subgroup-factorisation]]). After that it is the second isomorphism theorem ([[grp.homs.second-isomorphism]]) and the fact that $G/N$ is abelian exactly when $N \\ge G'$ ([[grp.solvable.abelian-quotient-criterion]]).\n- **What uses them.** [[grp.linear.psl-simple]] applies the criterion to $SL_n(F)$ on the points of projective space. The four hypotheses are supplied by earlier lessons of this cluster: the action is $2$-transitive with kernel the scalar matrices ([[grp.linear.sl-two-transitive-on-points]]), the stabiliser of a point has the abelian normal subgroup of transvections with that direction ([[grp.linear.point-stabiliser-structure]]), the transvections generate ([[grp.linear.transvections-generate]]), and $SL_n(F)$ is perfect outside two small cases ([[grp.linear.sl-perfect]]). This lesson does not carry out that application; Case 2 of the opening pair and the example on $SL_2(\\mathbb{F}_3)$ show its shape.\n- **What they are equivalent to or duplicate.** [[grp.linear.normal-subgroups-of-primitive-groups]] is the same statement as [[grp.permutations.normal-subgroup-of-primitive-group]] together with [[grp.permutations.two-transitive-is-primitive]], and [[grp.linear.transitive-subgroup-factorisation]] is half of [[grp.actions.transitive-subgroup-factorisation]]. [[grp.linear.a5-by-iwasawa]] is a third proof of [[grp.permutations.a5-simple]]. Exercises 15 and 16 give [[grp.permutations.an-simple]] and [[grp.permutations.normal-subgroups-of-sn]] by the criterion.\n- **Same idea elsewhere.** The factorisation $G = NG_x$ is the Frattini argument ([[grp.sylow.frattini-argument]]) with points in place of Sylow subgroups.\n- **Easily confused with.** \"Perfect and $2$-transitive implies simple\" is false ([[grp.linear.false-perfect-two-transitive-is-simple]]). The criterion is a statement about an action together with a subgroup $A$: one group can satisfy it in one action and not in another ([[grp.linear.eg-s4-on-four-points]] against [[grp.linear.eg-s4-on-three-points]]). It is sufficient, not necessary (Exercise 17).\n- **Looked for and not found.** A proof of the criterion by an idea different from \"$NA$ is normal\": Proofs A and B and Exercise 6 are three packagings of one idea.\n\n## Check record\n\nWritten on 9 December 2026. Mathematically verified on 10 December 2026. Four objections were resolved concerning the least degree in Exercise 4, minimal normal subgroups, the direction of the parity correction, and the role of faithfulness. SageMath independently checks normal closures, normal subgroups and the affine examples in `../../audit/cas/sage/iwasawa.py`.\n\n**What the script asserts.** `checks/iwasawa.py` (plain Python, no libraries) builds each group as a set of permutations and asserts the concrete claims of the units marked `check=script`:\n\n- the pair: orders, kernels, stabilisers, the subgroup $A$, the number of its conjugates, the size of their union and what they generate, the derived subgroups and the orders of all normal subgroups, for $A_5$ on $5$ points and $SL_2(\\mathbb{F}_5)$ on $6$;\n- [[grp.linear.a5-by-iwasawa]]: the commutator $[(1\\,2\\,3), (1\\,2\\,4)]$, the identity $(a\\,b)(d\\,e)\\cdot(b\\,c)(d\\,e) = (a\\,b\\,c)$ for all choices of five points, the class of $15$ elements, and each hypothesis of the criterion;\n- the five examples and the seven false statements: every order, every normal closure and derived subgroup named, primitivity or its failure, the block named, and the list of orders of normal subgroups; the groups of order $960$, $1344$ and $3600$ are built in full;\n- Exercises 1 to 4, 7, 8, 10, 13 to 17 and 19 (and instances of the statements of Exercises 11 and 12): the answers, the witnesses, the table of Exercise 15(c), the orbit sizes $1, 4, 12, 18$ for $A_7$ on $35$ subsets, primitivity of $S_n$ on $k$-subsets for all $n \\le 7$, and the hypotheses and conclusion of the criterion for $S_5$, $S_6$, $A_5$, $A_6$ on $2$-subsets and $A_7$ on $3$-subsets.\n\nFor the four general theorems the script also tests the statement on a batch of seventeen small transitive groups, and tests the conclusion of the criterion in each instance where it checks the hypotheses. It does so on the normal closure of one element from each conjugacy class; this is enough, because every normal subgroup $N \\not\\le K$ contains such a closure that is not in $K$, and a subgroup containing one that contains $G'$ contains $G'$. The general theorems were verified by reading their proofs.\n\n**Departures from the plan.**\n\n- Added the theorem [[grp.linear.primitive-iff-maximal-stabiliser]] with a proof. It duplicates the planned [[grp.permutations.primitive-iff-stabiliser-maximal]], whose lesson is not written; Proof B of the plan needs it.\n- \"Primitive\" here includes \"at least two points\". With one point the statement \"$G/K$ is simple\" would be false.\n- The plan's gist of the theorem on normal subgroups speaks of a normal subgroup whose action on $X$ is trivial; the statement says \"$N \\le K$\", which is the same thing.\n- [[grp.linear.transitive-subgroup-factorisation]] is already written as [[grp.actions.transitive-subgroup-factorisation]]. The plan's id is kept, with one direction of the statement and one proof.\n- Added a second proof of the criterion, in the quotient, and said that it is the same idea as the planned one.\n- The solvable version has two statements the plan does not: what remains true without $G = G'$ (statement 1), and the case $A = G_x$ (statement 3).\n- Added a proof that a $2$-transitive action is primitive by way of the stabiliser, different from the one in lesson 07.\n- Added two false statements: [[grp.linear.false-iwasawa-with-any-abelian-subgroup]] and [[grp.linear.false-solvable-version-without-perfect]]. Added the examples on $S_4$ acting on three points, on $SL_2(\\mathbb{F}_3)$ and on flags.\n- The plan's non-example \"$SL_2(\\mathbb{F}_5)$ on non-zero vectors\" is given once, as the false statement [[grp.linear.false-iwasawa-without-primitive]], not also as an example.\n- The plan's pair has $SL_2(\\mathbb{F}_5)$ on the projective line. The pair shows its data, computed by the script, and does not prove that $PSL_2(\\mathbb{F}_5)$ is simple: the cluster's route gives that to lesson 10.\n- Exercise themes of the plan not taken as stated: \"the affine group of $\\mathbb{F}_3$\" is replaced by the affine group of $\\mathbb{F}_7$ (Exercise 13), and $S_4$ is treated in an example, on three points, because on four points the hypotheses fail. \"$A_n$ on $3$-element subsets for $n = 5$\" is replaced by $A_5$ and $A_6$ on $2$-element subsets (Exercise 16(e)); $n \\ge 7$ is Exercise 15.\n- Four of the plan's five technique ids are not in the registry (`tech.normal-subgroup-times-stabiliser`, `tech.orbits-of-a-normal-subgroup-are-blocks`, `tech.generate-by-conjugates`, `tech.identify-by-a-faithful-action`). Registry ids are used in their place; `tech.iwasawa-criterion` (named in the plan's entry for `psl-simple`) and `tech.blocks-are-unions-of-suborbits` are proposed."
+    }
+  ],
+  "units": [
+    "grp.linear.pair-a5-on-five-points-and-sl2-f5-on-six",
+    "grp.linear.primitive-iff-maximal-stabiliser",
+    "grp.linear.normal-subgroups-of-primitive-groups",
+    "grp.linear.transitive-subgroup-factorisation",
+    "grp.linear.iwasawa",
+    "grp.linear.iwasawa-with-solvable-subgroup",
+    "grp.linear.a5-by-iwasawa",
+    "grp.linear.primitive-iff-maximal-stabiliser.proof-blocks-are-orbits-of-overgroups",
+    "grp.linear.normal-subgroups-of-primitive-groups.proof-orbits-of-a-normal-subgroup-are-blocks",
+    "grp.linear.normal-subgroups-of-primitive-groups.proof-stabiliser-is-maximal",
+    "grp.linear.normal-subgroups-of-primitive-groups.proof-two-transitive-through-the-stabiliser",
+    "grp.linear.transitive-subgroup-factorisation.proof-correct-by-a-stabiliser-element",
+    "grp.linear.iwasawa.proof-normal-subgroup-times-point-stabiliser",
+    "grp.linear.iwasawa.proof-pass-to-the-quotient",
+    "grp.linear.iwasawa-with-solvable-subgroup.proof-perfect-and-solvable-is-trivial",
+    "grp.linear.a5-by-iwasawa.proof-check-the-hypotheses",
+    "grp.linear.eg-s4-on-four-points",
+    "grp.linear.eg-s4-on-three-points",
+    "grp.linear.eg-frobenius-group-of-order-20",
+    "grp.linear.eg-sl2-f3-on-four-points",
+    "grp.linear.eg-flags-are-not-primitive",
+    "grp.linear.false-iwasawa-without-perfect",
+    "grp.linear.false-iwasawa-without-primitive",
+    "grp.linear.false-iwasawa-without-generation",
+    "grp.linear.false-iwasawa-with-any-normal-subgroup",
+    "grp.linear.false-iwasawa-with-any-abelian-subgroup",
+    "grp.linear.false-solvable-version-without-perfect",
+    "grp.linear.false-perfect-two-transitive-is-simple",
+    "x.grp.linear.iwasawa.01",
+    "x.grp.linear.iwasawa.02",
+    "x.grp.linear.iwasawa.03",
+    "x.grp.linear.iwasawa.04",
+    "x.grp.linear.iwasawa.05",
+    "x.grp.linear.iwasawa.06",
+    "x.grp.linear.iwasawa.07",
+    "x.grp.linear.iwasawa.08",
+    "x.grp.linear.iwasawa.09",
+    "x.grp.linear.iwasawa.10",
+    "x.grp.linear.iwasawa.11",
+    "x.grp.linear.iwasawa.12",
+    "x.grp.linear.iwasawa.13",
+    "x.grp.linear.iwasawa.14",
+    "x.grp.linear.iwasawa.15",
+    "x.grp.linear.iwasawa.16",
+    "x.grp.linear.iwasawa.17",
+    "x.grp.linear.iwasawa.18",
+    "x.grp.linear.iwasawa.19"
+  ]
+}

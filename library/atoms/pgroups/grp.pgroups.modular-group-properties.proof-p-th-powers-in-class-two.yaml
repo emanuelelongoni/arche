@@ -1,0 +1,49 @@
+id: grp.pgroups.modular-group-properties.proof-p-th-powers-in-class-two
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof A of the properties of the modular group: commutators are central.**
+
+  *Idea.* The commutator $[y, x] = w$ is central of order $p$, so the formula for $(uv)^p$ in a group with central commutators applies, and its correction term $w^{ab \cdot p(p-1)/2}$ disappears when $p$ is odd.
+
+  *Part 1.* The data is $r = 1 + p^{n-2}$, $s = 0$, and $r \not\equiv 1 \pmod{p^{n-1}}$. By part 6 of [[grp.pgroups.cyclic-index-p-normal-form]], $[y, x] = x^{r-1} = w$, $M' = \langle w \rangle$, and $Z(M)$ consists of the $x^a$ with $a\,p^{n-2} \equiv 0 \pmod{p^{n-1}}$, that is with $p \mid a$: $Z(M) = \langle x^p \rangle$, of order $p^{n-2}$ and index $p^2$. Since $n \ge 3$, $w = (x^p)^{p^{n-3}} \in Z(M)$.
+
+  *Part 2.* Since $M' \le Z(M)$, the identities of [[grp.pgroups.class-two-identities]] hold in $M$. Its parts 2 and 3 give $[y^b, x^a] = [y, x]^{ab} = w^{ab}$, and part 4, with $x^a$ and $y^b$ as the two elements and exponent $p$, gives
+
+  $$(x^a y^b)^p = x^{ap}\, y^{bp}\, [y^b, x^a]^{p(p-1)/2} = x^{ap}\; w^{ab\,p(p-1)/2},$$
+
+  because $y^p = e$. If $p$ is odd, $p(p-1)/2$ is a multiple of $p$ and $w^p = e$, so $(x^a y^b)^p = x^{ap}$. If $p = 2$, $p(p-1)/2 = 1$, and $(x^a y^b)^2 = x^{2a} w^{ab} = x^{2a + ab\,2^{n-2}}$.
+
+  *Part 3.* Let $g = x^a y^b$ with $0 \le a < N$ and $0 \le b < p$. If $p$ is odd, $g^p = e$ exactly when $x^{ap} = e$, that is when $p^{n-2}$ divides $a$, that is when $x^a \in \langle w \rangle$. If $p = 2$, $g^2 = x^{2a(1 + b\,2^{n-3})}$; the factor $1 + b\,2^{n-3}$ is odd because $n \ge 4$, so $g^2 = e$ exactly when $x^{2a} = e$, again exactly when $x^a \in \langle w \rangle$. So the solutions of $g^p = e$ are the $p^2$ elements $w^i y^b$. Since $w$ is central, $\langle w \rangle \langle y \rangle$ is an abelian subgroup; $\langle w \rangle \cap \langle y \rangle = \lbrace e \rbrace$ because $\langle y \rangle$ meets $\langle x \rangle$ only in $e$; so it is the direct product of two groups of order $p$ ([[grp.products.internal-direct-product]]), and its elements are exactly the $w^i y^b$.
+
+  *Part 4.* In a finite $p$-group an element $g \ne e$ has order $p \cdot \lvert g^p \rvert$ ([[grp.foundations.order-of-power]]). For $g = x^a y^b \in M$, part 2 gives $\lvert g^p \rvert = \lvert x^{ap} \rvert$: for odd $p$ directly, and for $p = 2$ because $1 + b\,2^{n-3}$ is odd. In the abelian group $\langle x \rangle \times \langle y \rangle$, $(x^a, y^b)^p = (x^{ap}, e)$ also has order $\lvert x^{ap} \rvert$. And $x^a y^b = e$ exactly when $(x^a, y^b)$ is the identity, by the uniqueness of the normal form. So the bijection preserves orders. In $C_{p^{n-1}} \times C_p$ the elements of order dividing $p^k$, for $1 \le k \le n - 1$, are the pairs whose first entry has order dividing $p^k$: there are $p^k \cdot p$ of them. Subtracting, there are $p^2 - 1$ elements of order $p$ and $p^{k+1} - p^k$ of order $p^k$ for $2 \le k \le n - 1$. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/11-cyclic-maximal-subgroup.md
+  first: 386
+  last: 405
+cited_uses:
+- atom: grp.foundations.order-of-power
+  citation: '[[grp.pgroups.cyclic-index-p-normal-form]] (part 6), [[grp.pgroups.class-two-identities]],
+    [[grp.products.internal-direct-product]], [[grp.foundations.order-of-power]].'
+- atom: grp.pgroups.class-two-identities
+  citation: '[[grp.pgroups.cyclic-index-p-normal-form]] (part 6), [[grp.pgroups.class-two-identities]],
+    [[grp.products.internal-direct-product]], [[grp.foundations.order-of-power]].'
+- atom: grp.pgroups.cyclic-index-p-normal-form
+  citation: '[[grp.pgroups.cyclic-index-p-normal-form]] (part 6), [[grp.pgroups.class-two-identities]],
+    [[grp.products.internal-direct-product]], [[grp.foundations.order-of-power]].'
+- atom: grp.products.internal-direct-product
+  citation: '[[grp.pgroups.cyclic-index-p-normal-form]] (part 6), [[grp.pgroups.class-two-identities]],
+    [[grp.products.internal-direct-product]], [[grp.foundations.order-of-power]].'
+legacy_target: grp.pgroups.modular-group-properties
+references:
+- grp.foundations.order-of-power
+- grp.pgroups.class-two-identities
+- grp.pgroups.cyclic-index-p-normal-form
+- grp.products.internal-direct-product
+annotations:
+  uses_note:
+  - '[[grp.pgroups.cyclic-index-p-normal-form]] (part 6), [[grp.pgroups.class-two-identities]], [[grp.products.internal-direct-product]],
+    [[grp.foundations.order-of-power]].'
+  packaging:
+  - Direct.

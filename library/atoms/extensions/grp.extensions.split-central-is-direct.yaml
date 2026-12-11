@@ -1,0 +1,25 @@
+id: grp.extensions.split-central-is-direct
+kind: statement
+cluster: extensions
+status: draft
+body: |-
+  **Theorem (a split central extension is a direct product).** Let $E = (G, \iota, \pi)$ be a central extension of $A$ by $Q$. The following are equivalent.
+
+  - (a) $E$ splits.
+  - (b) $E$ is equivalent to the direct-product extension $1 \to A \to A \times Q \to Q \to 1$, with $a \mapsto (a, e)$ and $(a, x) \mapsto x$.
+  - (c) The class of $E$ in $H^2(Q, A)$ is $0$.
+
+  Moreover, every complement $K$ of $\iota(A)$ in $G$ is normal, and $G$ is the internal direct product of $\iota(A)$ and $K$.
+
+  Centrality is needed: $S_3$ over $A_3$ splits and $S_3$ is not $A_3 \times C_2$ ([[grp.extensions.false-split-means-direct]]).
+source:
+  path: lessons/groups/extensions/04-central-extensions.md
+  first: 139
+  last: 149
+references:
+- grp.extensions.false-split-means-direct
+relations:
+- relation: uses
+  target: grp.extensions.retraction-gives-direct-product
+  reason: Proof A shows that a complement of a central kernel is normal and then applies the step from
+    a normal complement to the direct-product extension.

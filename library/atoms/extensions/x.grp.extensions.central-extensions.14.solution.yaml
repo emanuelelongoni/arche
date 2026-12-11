@@ -1,0 +1,29 @@
+id: x.grp.extensions.central-extensions.14.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  (a) By item 5 of [[grp.extensions.commutator-pairing]], $\Phi([f]) = f - f^\tau$ is a well-defined homomorphism, so its kernel is a subgroup. By item 6, the class of $E$ lies in the kernel exactly when $c_E = 0$, that is, when the middle group is abelian.
+
+  (b) By [[grp.extensions.central-extensions-of-c2-by-v4]], four of the eight classes have abelian middle group (those with $\gamma = 0$), so the kernel has $4$ elements and the image has $8/4 = 2$. An alternating bilinear map $\mathbb{F}_2^2 \times \mathbb{F}_2^2 \to \mathbb{F}_2$ is fixed by its value at $(e_1, e_2)$, so $\operatorname{Alt}(V_4, C_2)$ has $2$ elements and $\Phi$ is onto.
+
+  (c) Write $x \in Q$ as $x_1 e_1 + x_2 e_2$, with $x_1$ an integer modulo $n$ and $x_2$ an integer modulo $m$. Let $\omega \in \operatorname{Alt}(Q, A)$ and $w = \omega(e_1, e_2)$. Bilinearity gives $n w = \omega(n e_1, e_2) = \omega(0, e_2) = 0$ and likewise $m w = 0$. So $b(x, y) = x_1 y_2\, w$ is well defined: changing $x_1$ by a multiple of $n$ or $y_2$ by a multiple of $m$ changes it by a multiple of $nw$ or of $mw$, which is $0$. It is bilinear, so it is a normalised $2$-cocycle for the trivial action (both sides of the cocycle identity equal $b(x, y) + b(x, z) + b(y, z)$). By bilinearity and alternation, $\omega(x, y) = x_1 y_2\, \omega(e_1, e_2) + x_2 y_1\, \omega(e_2, e_1) = (x_1 y_2 - x_2 y_1)\, w$, and $b(x, y) - b(y, x) = (x_1 y_2 - y_1 x_2)\, w$ is the same. So $\Phi([b]) = \omega$.
+source:
+  path: lessons/groups/extensions/04-central-extensions.md
+  first: 716
+  last: 737
+solves: x.grp.extensions.central-extensions.14
+techniques:
+- atom: tech.choose-a-section-and-measure-its-failure
+  citation: '[[tech.choose-a-section-and-measure-its-failure]].'
+references:
+- grp.extensions.central-extensions-of-c2-by-v4
+- grp.extensions.commutator-pairing
+- tech.choose-a-section-and-measure-its-failure
+annotations:
+  technique_note:
+  - '[[tech.choose-a-section-and-measure-its-failure]].'
+  related_uses:
+  - For $Q = C_p \times C_p$ and $A = C_p$, the cocycle $b$ of (c) gives the group of Exercise 3, and
+    the kernel of $\Phi$ there is sorted by $p$-th powers in Exercise 15. The construction of a cocycle
+    from a bilinear map is also the surjectivity step of Proof A of [[grp.extensions.central-extensions-of-c2-by-v4]].

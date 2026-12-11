@@ -1,0 +1,19 @@
+id: tech.pass-through-a-characteristic-subgroup.false-normal-in-the-middle-will-do.witness
+kind: witness
+cluster: techniques
+status: draft
+body: |-
+  In $D_4$, the subgroup $N = \lbrace e, r^2, s, r^2 s \rbrace$ has index $2$, so it is normal; it is abelian, so $K = \lbrace e, s \rbrace$ is normal in $N$. But $r s r^{-1} = r \cdot r s = r^2 s$, because $s r^{-1} = r s$; so $K$ is not normal in $D_4$ ([[grp.zoo.d4-normality-not-transitive]]). This is the smallest witness. A witness has to be non-abelian, and the only non-abelian group of order less than $8$ is $S_3$ ([[grp.classification.order-up-to-7]]), whose normal subgroups are $\lbrace e \rbrace$, $A_3$ and $S_3$, and the only subgroups of $A_3$ are $\lbrace e \rbrace$ and $A_3$.
+
+  Strengthening the outer link does not help. In $A_4$, the subgroup $V_4$ is characteristic (worked instance above, inside $A_4$), and $\langle (1\,2)(3\,4) \rangle$ is normal in the abelian group $V_4$; it is not normal in $A_4$ (Problem 1). So "normal in characteristic is normal" is false as well ([[grp.homs.false-normal-in-characteristic]]). For this weaker claim $A_4$, of order $12$, is the smallest witness. In $D_4$ the two subgroups $\lbrace e, r^2, s, r^2 s \rbrace$ and $\lbrace e, r^2, rs, r^3 s \rbrace$ are exchanged by the automorphism with $r \mapsto r$, $s \mapsto rs$, so neither is characteristic; the remaining characteristic subgroups of $D_4$ are $\lbrace e \rbrace$, $Z(D_4) = \langle r^2 \rangle$, $\langle r \rangle$ and $D_4$ itself. The first three are cyclic and normal, so every subgroup of each is normal in $D_4$ by Problem 1; and with $D_4$ itself as the middle group, $K$ is normal in $D_4$ by hypothesis. So $D_4$ has no witness. The other non-abelian groups of order at most $11$, namely $S_3$, $Q_8$ and $D_5$, have no witness even to the first claim.
+
+  *The step that breaks.* For $g \in G$, $c_g$ restricts to an automorphism of $N$, and normality of $K$ in $N$ controls only the automorphisms $c_n$ with $n \in N$. In $D_4$, conjugation by $r$ restricts to the automorphism of $N$ that fixes $e, r^2$ and exchanges $s$ and $r^2 s$; it is not a conjugation of $N$, since $N$ is abelian and all its conjugations are the identity. It is the inner link, $K$ in $N$, that must be strong.
+source:
+  path: lessons/techniques/pass-through-a-characteristic-subgroup.md
+  first: 194
+  last: 206
+refutes: tech.pass-through-a-characteristic-subgroup.false-normal-in-the-middle-will-do
+references:
+- grp.classification.order-up-to-7
+- grp.homs.false-normal-in-characteristic
+- grp.zoo.d4-normality-not-transitive

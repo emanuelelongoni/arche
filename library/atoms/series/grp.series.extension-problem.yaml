@@ -1,0 +1,26 @@
+id: grp.series.extension-problem
+kind: definition
+cluster: series
+status: draft
+body: |-
+  **Definition (Hölder's programme and the extension problem).** By [[grp.series.jordan-holder]] every finite group $G$ has a well-defined list of composition factors, and a composition series $G = G_0 > \cdots > G_n = 1$ builds $G$ in $n$ steps: $G_{n-1}$ is simple, and each $G_{i}$ is a group with a normal subgroup $G_{i+1}$, already built, and a simple quotient $G_i / G_{i+1}$. *Hölder's programme* for classifying finite groups has two parts:
+
+  1. find all finite simple groups;
+  2. for given groups $N$ and $Q$, find all groups $G$ with a normal subgroup isomorphic to $N$ and quotient $G/N$ isomorphic to $Q$.
+
+  Part 2 is the *extension problem*; such a $G$ is an extension of $N$ by $Q$, made precise in [[grp.extensions.extension]] and studied in [[grp.extensions.extension-problem]]. Applied once at each step of a composition series, it asks for all groups with a given list of composition factors, stacked in a given order.
+
+  The factors alone forget how each step is glued. $C_6$ and $S_3$ both have a normal subgroup $C_3$ with quotient $C_2$; in $C_6$ that $C_3$ is central and in $S_3$ it is not, and the list $C_2, C_3$ cannot say which.
+source:
+  path: lessons/groups/series/06-composition-factors-in-practice.md
+  first: 245
+  last: 254
+references:
+- grp.extensions.extension
+- grp.extensions.extension-problem
+- grp.series.jordan-holder
+relations:
+- relation: illuminates
+  target: grp.extensions.extension
+  reason: Jordan-Hölder reduces the classification of finite groups to the simple groups and to the question
+    of which groups have a given normal subgroup and quotient.

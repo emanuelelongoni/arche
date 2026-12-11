@@ -1,0 +1,37 @@
+id: grp.products.factors-in-product.proof-cosets-are-rows
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof B of parts 2 and 4: the cosets of $G \times 1$ are the rows.**
+
+  *Idea.* Picture $G \times H$ as a grid with one row for each $h \in H$. The left cosets and the right cosets of $G \times 1$ are both the rows, and multiplying two rows multiplies their labels.
+
+  For $(x, y) \in G \times H$,
+
+  $$(x, y)(G \times 1) = \lbrace (x g, y) : g \in G \rbrace = G \times \lbrace y \rbrace ,$$
+
+  because $x g$ runs through all of $G$ as $g$ does ($g = x^{-1} g'$ gives $x g = g'$). In the same way $(G \times 1)(x, y) = \lbrace (g x, y) : g \in G \rbrace = G \times \lbrace y \rbrace$. So every left coset of $G \times 1$ equals the right coset of the same element, and $G \times 1$ is normal ([[grp.cosets.normal-subgroup]]).
+
+  The rows $G \times \lbrace y \rbrace$ for different $y$ are different, and every coset is one of them, so $G \times \lbrace y \rbrace \mapsto y$ is a bijection from the quotient group to $H$. In the quotient group ([[grp.cosets.quotient-group]]), $(x, y)(G \times 1) \cdot (x', y')(G \times 1) = (x x', y y')(G \times 1)$, that is, the row labelled $y$ times the row labelled $y'$ is the row labelled $y y'$. So the bijection is a homomorphism, and $(G \times H)/(G \times 1) \cong H$. The columns $\lbrace x \rbrace \times H$ do the same for $1 \times H$. $\blacksquare$
+source:
+  path: lessons/groups/products/01-direct-product.md
+  first: 346
+  last: 363
+cited_uses:
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.products.direct-product]], [[grp.cosets.normal-subgroup]], [[grp.cosets.quotient-group]].'
+- atom: grp.cosets.quotient-group
+  citation: '[[grp.products.direct-product]], [[grp.cosets.normal-subgroup]], [[grp.cosets.quotient-group]].'
+- atom: grp.products.direct-product
+  citation: '[[grp.products.direct-product]], [[grp.cosets.normal-subgroup]], [[grp.cosets.quotient-group]].'
+legacy_target: grp.products.factors-in-product
+references:
+- grp.cosets.normal-subgroup
+- grp.cosets.quotient-group
+- grp.products.direct-product
+annotations:
+  uses_note:
+  - '[[grp.products.direct-product]], [[grp.cosets.normal-subgroup]], [[grp.cosets.quotient-group]].'
+  packaging:
+  - 'Direct: the cosets are computed and an explicit isomorphism written down.'

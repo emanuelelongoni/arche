@@ -1,0 +1,30 @@
+id: x.grp.homs.aut-of-cyclic.09.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False; the smallest witness is $n = 8$.
+
+  (a) By [[grp.homs.cyclic-unit-groups]], $n$ is $1$, $2$, $4$, $p^e$ or $2p^e$ with $p$ an odd prime. The divisors of $1$, $2$, $4$ are among $1, 2, 4$; those of $p^e$ are the $p^f$ with $0 \le f \le e$; those of $2p^e$ are the $p^f$ and the $2p^f$. All of these are in the list, so $(\mathbb{Z}/d)^\times$ is cyclic. There is also a reason that does not use the list: reduction $(\mathbb{Z}/n)^\times \to (\mathbb{Z}/d)^\times$ is a surjective homomorphism, and the image of a cyclic group is cyclic. It is onto because, given $u$ coprime to $d$, let $P$ be the product of the primes that divide $n$ but not $d$; then $\gcd(d, P) = 1$, and [[grp.homs.units-mod-n-decomposition]] gives a unit $x$ modulo $dP$ with $x \equiv u \pmod d$ and $x \equiv 1 \pmod P$; every prime dividing $n$ divides $dP$, so $x$ is coprime to $n$.
+
+  (b) $n = 8$: the divisors $1$, $2$, $4$ give cyclic unit groups, but $(\mathbb{Z}/8)^\times \cong V_4$ is not cyclic. No $n < 8$ is a witness, since $(\mathbb{Z}/n)^\times$ is cyclic for every $n \le 7$ by the table [[grp.homs.eg-units-table]]. Other witnesses: $12$ (divisors $1, 2, 3, 4, 6$) and $15$ (divisors $1, 3, 5$).
+source:
+  path: lessons/groups/homomorphisms/10-aut-of-cyclic.md
+  first: 658
+  last: 678
+solves: x.grp.homs.aut-of-cyclic.09
+techniques: []
+references:
+- grp.homs.cyclic-unit-groups
+- grp.homs.eg-units-table
+- grp.homs.units-mod-n-decomposition
+- grp.zoo.false-all-proper-subgroups-cyclic-means-cyclic
+annotations:
+  technique_note:
+  - None from the registry. Part (a) reads the list of the criterion; part (b) is settled by the first
+    non-cyclic case of the table.
+  related_uses:
+  - The second argument for part (a), that a homomorphic image of a cyclic group is cyclic, is the first
+    step of Proof B of [[grp.homs.cyclic-unit-groups]]; part (b) asks whether a property of all proper
+    pieces passes to the whole, as [[grp.zoo.false-all-proper-subgroups-cyclic-means-cyclic]] does for
+    subgroups.

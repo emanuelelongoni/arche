@@ -1,0 +1,25 @@
+id: x.grp.linear.iwasawa.04.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **False.**
+
+  $A_4$ acts $2$-transitively on $\lbrace 1, 2, 3, 4 \rbrace$: given $a \ne b$ and $c \ne d$, take $\sigma \in S_4$ with $\sigma(a) = c$, $\sigma(b) = d$, and if $\sigma$ is odd multiply it on the right by the transposition of the two points other than $a, b$. So the action is primitive (statement 3 of [[grp.linear.normal-subgroups-of-primitive-groups]]). The four-group $V_4$ is normal in $A_4$ and transitive: its elements send $1$ to $1, 2, 3, 4$. But $\lbrace 1, 2 \rbrace$ is a block for $V_4$: the four elements of $V_4$ send it to $\lbrace 1, 2 \rbrace$, $\lbrace 1, 2 \rbrace$, $\lbrace 3, 4 \rbrace$, $\lbrace 3, 4 \rbrace$.
+source:
+  path: lessons/groups/linear/09-iwasawa.md
+  first: 627
+  last: 641
+solves: x.grp.linear.iwasawa.04
+techniques: []
+references:
+- grp.linear.normal-subgroups-of-primitive-groups
+- grp.permutations.false-normal-subgroup-of-primitive-is-primitive
+annotations:
+  technique_note:
+  - None from the registry. Degree four is the least possible for this failure, since a transitive action
+    of degree two or three is primitive.
+  related_uses:
+  - The same witness is planned as [[grp.permutations.false-normal-subgroup-of-primitive-is-primitive]].
+    Statement 2 of [[grp.linear.normal-subgroups-of-primitive-groups]] gives transitivity of $N$ and no
+    more.

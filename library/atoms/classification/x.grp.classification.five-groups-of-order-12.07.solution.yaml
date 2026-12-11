@@ -1,0 +1,29 @@
+id: x.grp.classification.five-groups-of-order-12.07.solution
+kind: solution
+cluster: classification
+status: draft
+body: 'Step 6 is wrong. In $\mathrm{Dic}_3$, $b^2 = a^3$, so the product $(a^i b)(a^k b) = a^{i-k} b^2$
+  is $a^{i-k+3}$, and $f$ sends it to $r^{i-k+3}$; but $f(a^i b) f(a^k b) = r^i s r^k s = r^{i-k}$. These
+  differ, because $r^3 \ne e$. Step 6 evaluates $f$ on $a^{i-k} b^2$ by writing $s^2$ for $b^2$, but $f$
+  is defined only on products $a^m b^j$ with $j \in \lbrace 0, 1 \rbrace$, and $a^{i-k} b^2$ must first
+  be rewritten as $a^{i-k+3}$; the step treats $b^2$ as if it behaved like $s^2 = e$, which is exactly
+  the difference between the two groups ([[grp.classification.pair-d6-and-dic3]]). Steps 1 to 5 are true:
+  step 3 defines $f$ for every integer exponent of $a$, so step 5 needs no reduction of exponents, and
+  step 7 would follow if step 6 were right.'
+source:
+  path: lessons/groups/classification/05-five-groups-of-order-12.md
+  first: 576
+  last: 596
+solves: x.grp.classification.five-groups-of-order-12.07
+techniques: []
+references:
+- grp.classification.false-inverted-cyclic-is-dihedral
+- grp.classification.nonabelian-order-8
+- grp.classification.pair-d6-and-dic3
+annotations:
+  technique_note:
+  - None from the registry. The solution reduces the product to normal form with the relation $b^2 = a^3$
+    and compares.
+  related_uses:
+  - The same missing fact makes [[grp.classification.false-inverted-cyclic-is-dihedral]] tempting; at
+    order $8$ it separates $D_4$ from $Q_8$ in [[grp.classification.nonabelian-order-8]].

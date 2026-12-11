@@ -1,0 +1,39 @@
+id: x.grp.extensions.characters.08.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  (a) Let $\rho$ on $V$ afford $\chi$, and put $d = \chi(e)$. For $z \in Z$ the map $\rho(z)$ commutes with $\rho(g)$ for every $g \in G$, because $z$ commutes with $g$. So $\rho(z)$ is a homomorphism of representations from $V$ to itself, and since $V$ is irreducible, $\rho(z) = \mu(z)\,\mathrm{id}$ for a scalar $\mu(z)$ by part 2 of [[grp.extensions.schur-lemma]]. Then $|\chi(z)| = d$ by part 3 of [[grp.extensions.character-values]].
+
+  By [[grp.extensions.character-orthogonality]], $\langle \chi, \chi \rangle = 1$, that is, $\sum_{g \in G}|\chi(g)|^2 = |G|$. Split the sum:
+
+  $$|G| = \sum_{z \in Z}|\chi(z)|^2 + \sum_{g \notin Z}|\chi(g)|^2 = |Z|\,d^2 + \sum_{g \notin Z}|\chi(g)|^2 \ \ge\ |Z|\,d^2 .$$
+
+  So $d^2 \le |G|/|Z| = [G : Z]$. The terms of the second sum are non-negative, so equality holds exactly when each of them is $0$.
+
+  (b) *Equality.* In $D_4$ the centre is $\lbrace e, r^2 \rbrace$, so $[G : Z] = 4 = 2^2$, and the character of degree $2$ has the values $2, -2$ on the centre and $0$ elsewhere (Exercise 2). The same holds for $Q_8$.
+
+  *Strict for every character.* $S_3$ has trivial centre, so $[G : Z] = 6$, and its irreducible characters have degrees $1, 1, 2$ with squares $1, 1, 4$, all less than $6$. (In any non-abelian group the inequality is strict for the characters of degree $1$, since $[G : Z] > 1$; in $S_3$ it is strict for the character of degree $2$ as well, and accordingly that character is not zero at the $3$-cycles.)
+source:
+  path: lessons/groups/extensions/11-characters.md
+  first: 936
+  last: 962
+solves: x.grp.extensions.characters.08
+techniques:
+- atom: tech.commute-with-an-irreducible-action
+  citation: '[[tech.commute-with-an-irreducible-action]].'
+references:
+- grp.extensions.character-orthogonality
+- grp.extensions.character-values
+- grp.extensions.schur-lemma
+- tech.commute-with-an-irreducible-action
+- x.grp.extensions.representations-and-maschke.11
+- x.grp.extensions.representations-and-maschke.13
+annotations:
+  technique_note:
+  - '[[tech.commute-with-an-irreducible-action]].'
+  related_uses:
+  - Step 5 of Exercise 5, where equality holds and gives the degree; [[x.grp.extensions.representations-and-maschke.11]],
+    where the scalars $\mu(z)$ show that the centre is cyclic when $\rho$ is faithful; [[x.grp.extensions.representations-and-maschke.13]],
+    which bounds the degree by the index of any abelian subgroup, a bound of a different kind (for $S_3$
+    it gives $2$, where this one gives $\sqrt{6}$).

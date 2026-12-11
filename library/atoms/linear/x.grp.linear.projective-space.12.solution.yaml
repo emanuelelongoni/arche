@@ -1,0 +1,27 @@
+id: x.grp.linear.projective-space.12.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **Answer.** D, F, B, H, A, I, E. Lines C and G do not belong.
+
+  D introduces $\rho$, $a$, $b$, $c$. F needs only that $a$ and $b$ are fixed. B needs $b + c$ to be fixed, which is F. H needs all seven points fixed, from D, F and B. A uses H for the collineation $\tau^{-1}\sigma$. I needs A: only because a collineation is determined by the image of $(e_1, e_2, e_3)$ does the number of possible images bound the number of collineations. E compares the bound of I with the $168$ matrices.
+
+  Line C assumes that $\rho$ is linear, which is what the whole argument is proving. Line G is a true statement that leads nowhere: $210 > 168$, so it does not show that the matrices are all the collineations.
+source:
+  path: lessons/groups/linear/07-projective-space.md
+  first: 816
+  last: 843
+solves: x.grp.linear.projective-space.12
+techniques: []
+references:
+- grp.linear.fano-plane
+- grp.linear.isometry-determined-by-three-points
+- grp.linear.projective-frames
+annotations:
+  technique_note:
+  - None from the registry. The order is read off from which line uses what an earlier line established.
+  related_uses:
+  - This is Proof B of [[grp.linear.fano-plane]]. The step in A, "two maps that agree on a rigid configuration
+    are equal because their quotient fixes it", is the uniqueness half of [[grp.linear.projective-frames]]
+    and of [[grp.linear.isometry-determined-by-three-points]].

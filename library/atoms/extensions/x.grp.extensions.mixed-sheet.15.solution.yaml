@@ -1,0 +1,44 @@
+id: x.grp.extensions.mixed-sheet.15.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  Call an integer *admissible* if it is cube-free and not divisible by $12$. Every positive divisor of an admissible integer is admissible: a cube of a prime, or $12$, that divides the divisor divides the integer.
+
+  Suppose the statement fails, and let $G$ be a group of admissible order that is not solvable, with $|G|$ as small as possible.
+
+  *$G$ is simple.* Suppose $N$ is a normal subgroup with $\lbrace e \rbrace \ne N \ne G$. The orders $|N|$ and $|G/N|$ divide $|G|$, so they are admissible, and they are smaller than $|G|$. By the choice of $G$, both $N$ and $G/N$ are solvable. Then $G$ is solvable ([[grp.solvable.closure-properties]]), a contradiction. So $G$ has no such $N$. Also $G \ne \lbrace e \rbrace$, since the trivial group is solvable.
+
+  *$G$ is not abelian*, since abelian groups are solvable.
+
+  *The contradiction.* $G$ is a non-abelian finite simple group. By [[grp.extensions.simple-group-order-restriction]], $|G|$ is divisible by $12$ or by the cube of its smallest prime divisor. Neither is possible for an admissible integer. $\blacksquare$
+
+  *Remarks.* The order $60$ of $A_5$ is cube-free and divisible by $12$, so the second condition cannot be dropped. The statement covers every order $p^2 q$ with $p$, $q$ distinct primes except $12$, and every order $p^2 q^2$ except $36$. Groups of orders $12$ and $36$ are solvable too, but not by this argument.
+source:
+  path: lessons/groups/extensions/12-mixed-sheet.md
+  first: 587
+  last: 610
+solves: x.grp.extensions.mixed-sheet.15
+techniques:
+- atom: tech.assemble-from-normal-subgroup-and-quotient
+  citation: '[[tech.take-a-minimal-counterexample]]: the class of admissible orders is closed under taking
+    divisors, so a least counterexample is simple. [[tech.assemble-from-normal-subgroup-and-quotient]].'
+- atom: tech.take-a-minimal-counterexample
+  citation: '[[tech.take-a-minimal-counterexample]]: the class of admissible orders is closed under taking
+    divisors, so a least counterexample is simple. [[tech.assemble-from-normal-subgroup-and-quotient]].'
+references:
+- grp.extensions.simple-group-order-restriction
+- grp.extensions.z-group-is-solvable
+- grp.solvable.closure-properties
+- grp.solvable.feit-thompson
+- tech.assemble-from-normal-subgroup-and-quotient
+- tech.take-a-minimal-counterexample
+- x.grp.extensions.burnside-normal-complement.05
+annotations:
+  technique_note:
+  - '[[tech.take-a-minimal-counterexample]]: the class of admissible orders is closed under taking divisors,
+    so a least counterexample is simple. [[tech.assemble-from-normal-subgroup-and-quotient]].'
+  related_uses:
+  - '[[grp.extensions.z-group-is-solvable]], proved by the same descent for square-free orders and beyond;
+    [[grp.solvable.feit-thompson]], which gives solvability for every odd order and is not used here;
+    [[x.grp.extensions.burnside-normal-complement.05]].'

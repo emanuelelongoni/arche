@@ -1,0 +1,24 @@
+id: tech.abelianise.eg-rank-of-a-free-group
+kind: example
+cluster: techniques
+status: draft
+body: |-
+  **Free groups of different finite ranks are not isomorphic.** *Serves* [[grp.free.rank]].
+
+  *Claim.* Let $F_n$ be the free group on $n$ letters, $n$ finite. If $F_m \cong F_n$ then $m = n$.
+
+  $F_0$ is trivial and every other $F_n$ is not, so the case of interest is $m, n \ge 1$. Then both groups are countably infinite ([[grp.free.cardinality-of-free-group]]), so counting elements decides nothing, and the two groups are hard to compare directly. Push to the abelian group $C_2$. By the universal property of the free group ([[grp.free.free-group]]), a homomorphism $F_n \to C_2$ is the same as an arbitrary map from the $n$ basis letters to $C_2$; there are $2^n$ of them ([[grp.free.homs-from-a-free-group]]). An isomorphism $F_m \to F_n$ composed with the homomorphisms $F_n \to C_2$ gives a bijection between the homomorphisms out of the two groups. So $2^m = 2^n$, and $m = n$.
+
+  Said with the abelianisation: $F_n^{\mathrm{ab}} \cong \mathbb{Z}^n$, and $\mathbb{Z}^n / 2\mathbb{Z}^n$ has $2^n$ elements; an isomorphism of groups induces an isomorphism of these quotients. The same count shows that $F_n$ needs $n$ generators ([[grp.free.free-group-needs-rank-generators]]).
+
+  The count stops at infinite rank. Let $F_X$ be the free group on a set $X$. For infinite sets $X$ and $Y$, the equation $2^{\lvert X \rvert} = 2^{\lvert Y \rvert}$ between cardinals does not by itself give $\lvert X \rvert = \lvert Y \rvert$. The abelianisation still decides. Written additively, $F_X^{\mathrm{ab}}$ is the free abelian group on $X$, since a homomorphism from either to an abelian group is an arbitrary map on $X$; so $F_X^{\mathrm{ab}} / 2F_X^{\mathrm{ab}}$ is a direct sum of $\lvert X \rvert$ copies of $C_2$, a vector space over $\mathbb{F}_2$ with a basis indexed by $X$. Its elements are the finite sums of distinct basis vectors, one for each finite subset of $X$, and an infinite set has as many finite subsets as elements, so for infinite $X$ the quotient has cardinality $\lvert X \rvert$. An isomorphism $F_X \cong F_Y$ induces an isomorphism of these quotients, so $\lvert X \rvert = \lvert Y \rvert$. Another way: compare the cardinalities of the groups themselves, which equal those of their bases ([[grp.free.cardinality-of-free-group]]).
+source:
+  path: lessons/techniques/abelianise.md
+  first: 146
+  last: 156
+references:
+- grp.free.cardinality-of-free-group
+- grp.free.free-group
+- grp.free.free-group-needs-rank-generators
+- grp.free.homs-from-a-free-group
+- grp.free.rank

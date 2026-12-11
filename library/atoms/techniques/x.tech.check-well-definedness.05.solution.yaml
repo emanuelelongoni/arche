@@ -1,0 +1,32 @@
+id: x.tech.check-well-definedness.05.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* After the transpositions of Problem 3 one might frame this as "the parity of the number of reflections in a product equal to $r$ is well defined" and compare factorisations. But nothing is defined from a factorisation here: the claim is that something cannot be done in an odd number of steps, and a property of each element, whether it is a rotation or a reflection, changes at every step and settles it.
+
+  **Answer.** False.
+
+  The element $rs$ is a reflection and $rs \cdot s = r$, so $r$ is a product of reflections, for instance of two; the question is whether an odd number can also do.
+
+  The six rotations form the subgroup $\langle r \rangle$ of index $2$, which is normal ([[grp.cosets.index-two-normal]]); so $\varepsilon \colon D_6 \to \lbrace 1, -1 \rbrace$, sending rotations to $1$ and reflections to $-1$, is a homomorphism: it is the projection onto $D_6/\langle r \rangle$, a group of order $2$. A product of $k$ reflections is sent to $(-1)^k$. If it equals $r$, then $(-1)^k = \varepsilon(r) = 1$, so $k$ is even. So $r$ is not a product of an odd number of reflections.
+source:
+  path: lessons/techniques/check-well-definedness.md
+  first: 344
+  last: 363
+solves: x.tech.check-well-definedness.05
+techniques:
+- atom: tech.track-a-parity-invariant
+  citation: '[[tech.track-a-parity-invariant]]: every reflection flips the value of $\varepsilon$.'
+references:
+- grp.cosets.index-two-normal
+- grp.permutations.sign
+- grp.zoo.dn
+- grp.zoo.euclidean-plane
+- tech.track-a-parity-invariant
+annotations:
+  technique_note:
+  - '[[tech.track-a-parity-invariant]]: every reflection flips the value of $\varepsilon$.'
+  related_uses:
+  - '[[grp.zoo.dn]]; [[grp.zoo.euclidean-plane]], where the same parity separates the isometries that
+    keep orientation from those that reverse it; [[grp.permutations.sign]].'

@@ -1,0 +1,30 @@
+id: x.grp.foundations.subgroups-of-cyclic.05.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answer.** 2, 6, 8, 4, 1, 5. Lines 3 and 7 do not belong.
+
+  Line 2 introduces $H$ and $h$, so it comes first. Line 6 uses $h$ and ends with $H \subseteq S_d$, which line 8 starts from. Line 4 refers to "this count, at least $d$", the bound reached in line 8. Line 1 combines the lower bound of 8 with the upper bound of 4. Line 5 draws the conclusion about every subgroup of order $d$, using $H = S_d$ from line 1.
+
+  Line 3 does not belong because it is redundant: line 4 forces $\gcd(d, n) = d$, which is already $d \mid n$, and no other line uses $d \mid n$. Its claim is true, and needs less than Lagrange's theorem: by line 2, $h$ has order $d$, and the order of an element of a finite group divides the order of the group ([[grp.foundations.order-divides-group-order]]). Line 7 plays no part either: the proof shows $H = S_d$ by counting, and never needs to know in advance that $S_d$ is a subgroup. Its conclusion is true for a finite cyclic group, but closure under products is not enough by itself; it makes $S_d$ a subgroup together with $e \in S_d$ and the finiteness of $G$ ([[grp.foundations.finite-subgroup-test]]).
+source:
+  path: lessons/groups/foundations/11-subgroups-of-cyclic.md
+  first: 598
+  last: 624
+solves: x.grp.foundations.subgroups-of-cyclic.05
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.compare-sizes-to-force-equality]].'
+references:
+- grp.foundations.cyclic-by-counting
+- grp.foundations.finite-subgroup-test
+- grp.foundations.order-divides-group-order
+- grp.foundations.subgroups-of-cyclic.proof-uniqueness-by-solutions
+- tech.compare-sizes-to-force-equality
+annotations:
+  technique_note:
+  - '[[tech.compare-sizes-to-force-equality]].'
+  related_uses:
+  - '[[grp.foundations.subgroups-of-cyclic.proof-uniqueness-by-solutions]], of which this is the core;
+    [[grp.foundations.cyclic-by-counting]], where the same count runs the other way; [[grp.foundations.finite-subgroup-test]].'

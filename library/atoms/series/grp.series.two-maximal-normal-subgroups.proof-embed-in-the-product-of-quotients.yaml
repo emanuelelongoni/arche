@@ -1,0 +1,43 @@
+id: grp.series.two-maximal-normal-subgroups.proof-embed-in-the-product-of-quotients
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof B of the diamond lemma: map into the product of the two simple quotients.**
+
+  *Idea.* $G/D$ embeds in $G/M \times G/N$, a product of two simple groups. The image is a subgroup that maps onto each factor; since $M \ne N$ it is not the graph of an isomorphism, and that forces it to be everything. The other statements are then read off the product.
+
+  Write $P = G/M$ and $Q = G/N$, both simple, and let $\varphi : G \to P \times Q$, $g \mapsto (gM, gN)$. It is a homomorphism with kernel $D$, so $G/D \cong \varphi(G)$ by the first isomorphism theorem. Let $\pi_P$ and $\pi_Q$ be the two projections; $\pi_P \circ \varphi$ is the quotient map $G \to P$, so $\varphi(G)$ maps onto $P$, and likewise onto $Q$.
+
+  Let $K = \varphi(G) \cap (1 \times Q)$, the elements of the image with first coordinate trivial. It is the image under $\varphi$ of $M$, since $\varphi(g)$ has first coordinate trivial exactly when $g \in M$; so $K = \lbrace (1, mN) : m \in M \rbrace$. As $M$ is normal in $G$, its image $MN/N$ is a normal subgroup of the simple group $Q$, so it is $1$ or $Q$. If it were $1$, then $M \le N$, and $M = N$ because $M$ is a maximal normal subgroup and $N \ne G$; this is excluded. So $K = 1 \times Q$, and $\varphi(G)$ contains $1 \times Q$. It also contains, for each $p \in P$, an element $(p, q)$, hence $(p, q)(1, q^{-1}) = (p, 1)$. So $\varphi(G) = P \times Q$, which is statement 4.
+
+  Now read off the rest. The kernel of $G \to P$ is $M$, and its image in $G/D \cong P \times Q$ is the kernel of the projection to $P$, namely $1 \times Q$. So $M/D \cong 1 \times Q \cong Q = G/N$, and symmetrically $N/D \cong G/M$: statement 2. Both are simple, so $D$ is a maximal normal subgroup of $M$ and of $N$ ([[grp.homs.maximal-normal-subgroup]]): statement 3. Finally $MN/D$ contains $M/D$ and $N/D$, that is $1 \times Q$ and $P \times 1$ inside $P \times Q$, so $MN/D$ is all of $G/D$ and $MN = G$ by the correspondence of subgroups containing $D$ ([[grp.homs.correspondence]]): statement 1. $\blacksquare$
+source:
+  path: lessons/groups/series/05-jordan-holder.md
+  first: 252
+  last: 267
+cited_uses:
+- atom: grp.homs.correspondence
+  citation: '[[grp.homs.first-isomorphism]], [[grp.homs.maximal-normal-subgroup]], [[grp.homs.correspondence]],
+    [[grp.products.direct-product]].'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.homs.first-isomorphism]], [[grp.homs.maximal-normal-subgroup]], [[grp.homs.correspondence]],
+    [[grp.products.direct-product]].'
+- atom: grp.homs.maximal-normal-subgroup
+  citation: '[[grp.homs.first-isomorphism]], [[grp.homs.maximal-normal-subgroup]], [[grp.homs.correspondence]],
+    [[grp.products.direct-product]].'
+- atom: grp.products.direct-product
+  citation: '[[grp.homs.first-isomorphism]], [[grp.homs.maximal-normal-subgroup]], [[grp.homs.correspondence]],
+    [[grp.products.direct-product]].'
+legacy_target: grp.series.two-maximal-normal-subgroups
+references:
+- grp.homs.correspondence
+- grp.homs.first-isomorphism
+- grp.homs.maximal-normal-subgroup
+- grp.products.direct-product
+annotations:
+  uses_note:
+  - '[[grp.homs.first-isomorphism]], [[grp.homs.maximal-normal-subgroup]], [[grp.homs.correspondence]],
+    [[grp.products.direct-product]].'
+  packaging:
+  - Direct; the key step is a dichotomy forced by simplicity.

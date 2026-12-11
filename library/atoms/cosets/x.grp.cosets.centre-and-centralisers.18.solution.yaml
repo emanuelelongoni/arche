@@ -1,0 +1,37 @@
+id: x.grp.cosets.centre-and-centralisers.18.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  The conjugacy classes partition $G$ ([[grp.cosets.conjugate]]). The size of each class is $[G : C_G(x)]$, a divisor of $p^n$ ([[grp.cosets.class-size-is-index]]), so it is a power of $p$: $1$ or a multiple of $p$. A class has size $1$ exactly when its element is central ([[grp.cosets.class-of-central-element]]). So, adding the sizes,
+
+  $$p^n = |Z(G)| + (\text{a sum of multiples of } p).$$
+
+  Hence $p$ divides $|Z(G)|$. Since $e \in Z(G)$, $|Z(G)| \ge 1$, and a positive multiple of $p$ is at least $p$. So $Z(G)$ has at least $p$ elements. $\blacksquare$
+
+  The script checks this for $D_4$, $Q_8$, the group of Exercise 3 over the fields with $2$ and $3$ elements, and $D_4 \times C_2$; these are instances.
+source:
+  path: lessons/groups/cosets/12-centre-and-centralisers.md
+  first: 893
+  last: 912
+solves: x.grp.cosets.centre-and-centralisers.18
+techniques:
+- atom: tech.act-by-conjugation-on-elements
+  citation: '[[tech.act-by-conjugation-on-elements]], [[tech.orbit-sizes-divide-the-order]].'
+- atom: tech.orbit-sizes-divide-the-order
+  citation: '[[tech.act-by-conjugation-on-elements]], [[tech.orbit-sizes-divide-the-order]].'
+references:
+- grp.actions.class-equation
+- grp.actions.fixed-point-congruence
+- grp.cosets.class-of-central-element
+- grp.cosets.class-size-is-index
+- grp.cosets.conjugate
+- grp.pgroups.centre-nontrivial
+- tech.act-by-conjugation-on-elements
+- tech.orbit-sizes-divide-the-order
+annotations:
+  technique_note:
+  - '[[tech.act-by-conjugation-on-elements]], [[tech.orbit-sizes-divide-the-order]].'
+  related_uses:
+  - This is [[grp.pgroups.centre-nontrivial]], and the sum written above is the class equation [[grp.actions.class-equation]].
+    The same count with any action of a $p$-group gives [[grp.actions.fixed-point-congruence]].

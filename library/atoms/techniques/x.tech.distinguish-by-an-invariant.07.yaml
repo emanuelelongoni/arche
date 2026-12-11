@@ -1,0 +1,21 @@
+id: x.tech.distinguish-by-an-invariant.07
+kind: problem
+cluster: techniques
+status: draft
+body: |-
+  The following argument claims to show that $S_4$ and $SL_2(\mathbb{F}_3)$ are not isomorphic. Exactly one step is wrong. Which one, and why? Is the conclusion true?
+
+  1. An isomorphism preserves the order of each element, so isomorphic groups have equally many elements of order $3$.
+  2. In $S_4$ the elements of order $3$ are the $3$-cycles. A $3$-cycle is fixed by choosing the point it fixes ($4$ ways) and one of the two cyclic orders of the other three, so there are $8$.
+  3. In $SL_2(\mathbb{F}_3)$, if $g^3 = I$ then $(g - I)^3 = g^3 - 3g^2 + 3g - I = g^3 - I = 0$, because $3 = 0$ in $\mathbb{F}_3$.
+  4. So $g - I$ is nilpotent and $g$ is upper unitriangular. Apart from $I$, the upper unitriangular matrices are $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ and $\begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix}$, so $SL_2(\mathbb{F}_3)$ has $2$ elements of order $3$.
+  5. Since $8 \ne 2$, the groups are not isomorphic.
+source:
+  path: lessons/techniques/distinguish-by-an-invariant.md
+  first: 430
+  last: 455
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

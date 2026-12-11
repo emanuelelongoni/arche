@@ -1,0 +1,40 @@
+id: grp.foundations.subgroups-of-z.proof-least-positive-element
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof A of the theorem on the subgroups of $\mathbb{Z}$: divide by the least positive member.**
+
+  *Idea.* A non-zero subgroup $H$ of $\mathbb{Z}$ has a least positive element $n$. Divide any member $m$ by $n$: the remainder $m - qn$ is again a member, non-negative and smaller than $n$, so it is $0$.
+
+  *Statement 1.* $0 = n \cdot 0 \in n\mathbb{Z}$, and for $nk, nl \in n\mathbb{Z}$, the difference $nk - nl = n(k - l)$ lies in $n\mathbb{Z}$. In additive notation the one-step test asks for $a - b \in H$, so $n\mathbb{Z} \le \mathbb{Z}$ by statement 4 of [[grp.foundations.subgroup-tests]]. Also $nk = (-n)(-k)$, so $n\mathbb{Z} \subseteq (-n)\mathbb{Z}$, and with $-n$ in place of $n$ the reverse inclusion holds; so $n\mathbb{Z} = (-n)\mathbb{Z}$.
+
+  *Statement 2, existence.* Let $H \le \mathbb{Z}$. If $H = \lbrace 0 \rbrace$, then $H = 0\mathbb{Z}$. Otherwise $H$ has an element $m \ne 0$, and $-m \in H$ as well, so $H$ has a positive element. Let $n$ be the least positive element of $H$.
+
+  - $n\mathbb{Z} \subseteq H$. By induction on $k \ge 0$, $nk \in H$: $n \cdot 0 = 0 \in H$, and $n(k+1) = nk + n$ is a sum of two members. For $k < 0$, $nk = -(n(-k))$ is the negative of a member. So every multiple of $n$ lies in $H$.
+  - $H \subseteq n\mathbb{Z}$. Let $m \in H$. Division with remainder gives integers $q$ and $r$ with $m = qn + r$ and $0 \le r < n$. Now $qn \in H$ by the previous point, so $r = m - qn \in H$. If $r$ were positive it would be a positive element of $H$ smaller than $n$, against the choice of $n$. So $r = 0$ and $m = qn \in n\mathbb{Z}$.
+
+  *Statement 2, uniqueness.* For $n \ge 1$, the positive elements of $n\mathbb{Z}$ are $n, 2n, 3n, \dots$, so the least of them is $n$; and $0\mathbb{Z} = \lbrace 0 \rbrace$ has no positive element. So $n \ge 0$ can be read off from $n\mathbb{Z}$: it is $0$ if the subgroup is $\lbrace 0 \rbrace$, and its least positive element otherwise. Two values of $n \ge 0$ with the same $n\mathbb{Z}$ are therefore equal. $\blacksquare$
+source:
+  path: lessons/groups/foundations/07-subgroups.md
+  first: 351
+  last: 367
+cited_uses:
+- atom: grp.foundations.subgroup-tests
+  citation: '[[grp.foundations.subgroup-tests]]; division with remainder in $\mathbb{Z}$.'
+legacy_target: grp.foundations.subgroups-of-z
+references:
+- grp.foundations.subgroup-tests
+- tech.take-least-exponent-and-divide
+annotations:
+  uses_note:
+  - '[[grp.foundations.subgroup-tests]]; division with remainder in $\mathbb{Z}$.'
+  packaging:
+  - Direct, with a least element ([[tech.take-least-exponent-and-divide]]); the step $r = 0$ is by contradiction
+    with minimality.
+relations:
+- relation: same-idea-as
+  target: grp.foundations.order-of-element.proof-divide-by-the-least-exponent
+  reason: The exponents k with g^k = e form a subgroup of Z, and the proof that |g| divides each of them
+    divides by the least positive one, exactly as Proof A divides each member of H by its least positive
+    member.

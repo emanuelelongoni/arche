@@ -1,0 +1,47 @@
+id: grp.foundations.powers-in-a-monoid.proof-induction-on-the-exponent
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof A of the laws of powers: induction on the exponent.**
+
+  *Idea.* Fix $m$ and add one factor at a time, using the recursive definition $a^{n+1} = a^n a$ and one use of associativity per step.
+
+  *Law 1,* by induction on $n$ with $m$ fixed. For $n = 0$: $a^m a^0 = a^m e = a^m = a^{m+0}$. Suppose $a^{m+n} = a^m a^n$. Then
+
+  $$a^{m+n+1} = a^{m+n} a = (a^m a^n) a = a^m (a^n a) = a^m a^{n+1},$$
+
+  using the definition, the induction hypothesis, the associative law and the definition again. Since $m + n = n + m$, it follows that $a^m a^n = a^{m+n} = a^{n+m} = a^n a^m$.
+
+  *Law 2,* by induction on $n$ with $m$ fixed. For $n = 0$: $(a^m)^0 = e = a^0 = a^{m \cdot 0}$. Suppose $(a^m)^n = a^{mn}$. Then $(a^m)^{n+1} = (a^m)^n a^m = a^{mn} a^m = a^{mn + m} = a^{m(n+1)}$, by the definition, the induction hypothesis and law 1.
+
+  *Law 3.* Suppose $ab = ba$. First, $b a^n = a^n b$ for every $n \ge 0$, by induction on $n$. For $n = 0$: $b a^0 = be = b = eb = a^0 b$. Suppose $b a^n = a^n b$. Then
+
+  $$b a^{n+1} = b (a^n a) = (b a^n) a = (a^n b) a = a^n (b a) = a^n (a b) = (a^n a) b = a^{n+1} b,$$
+
+  by the definition, associativity, the induction hypothesis, associativity, the hypothesis $ba = ab$, associativity and the definition. Now prove $(ab)^n = a^n b^n$ by induction on $n$. For $n = 0$ both sides are $e$, since $ee = e$. Suppose $(ab)^n = a^n b^n$. Then, writing products of several factors without brackets by [[grp.foundations.generalised-associativity]],
+
+  $$(ab)^{n+1} = (ab)(ab)^n = a\, b\, a^n b^n = a (b a^n) b^n = a (a^n b) b^n = a^{n+1} b^{n+1} .$$
+
+  The first step is law 1 for the element $ab$, with exponents $1$ and $n$, since $(ab)^1 = ab$; the second is the induction hypothesis; the third only places brackets; the fourth uses $b a^n = a^n b$; and the last uses law 1 twice, $a a^n = a^{1+n}$ and $b b^n = b^{1+n}$. $\blacksquare$
+source:
+  path: lessons/groups/foundations/01-binary-operations.md
+  first: 233
+  last: 258
+cited_uses:
+- atom: grp.foundations.generalised-associativity
+  citation: '[[grp.foundations.monoid]], [[grp.foundations.generalised-associativity]] (only to drop brackets
+    in the last display).'
+- atom: grp.foundations.monoid
+  citation: '[[grp.foundations.monoid]], [[grp.foundations.generalised-associativity]] (only to drop brackets
+    in the last display).'
+legacy_target: grp.foundations.powers-in-a-monoid
+references:
+- grp.foundations.generalised-associativity
+- grp.foundations.monoid
+annotations:
+  uses_note:
+  - '[[grp.foundations.monoid]], [[grp.foundations.generalised-associativity]] (only to drop brackets
+    in the last display).'
+  packaging:
+  - Induction on the exponent, with a lemma ($b a^n = a^n b$) proved by its own induction for law 3.

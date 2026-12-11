@@ -1,0 +1,51 @@
+id: grp.extensions.group-from-cocycle.proof-expand-both-bracketings
+kind: proof
+cluster: extensions
+status: draft
+body: |-
+  **Proof that a cocycle builds a group.**
+
+  *Idea.* The same computation as in item 1 of the factor-set theorem, read backwards: expand both bracketings of a product of three pairs, and the difference between them is exactly the two sides of the cocycle identity.
+
+  *Item 1.* For $(a, x), (b, y), (c, z) \in A \times Q$:
+
+  $$\begin{aligned} \big((a, x)(b, y)\big)(c, z) &= \big(a + x \cdot b + f(x, y),\ xy\big)(c, z) = \big(a + x \cdot b + f(x, y) + xy \cdot c + f(xy, z),\ xyz\big), \\ (a, x)\big((b, y)(c, z)\big) &= (a, x)\big(b + y \cdot c + f(y, z),\ yz\big) = \big(a + x \cdot b + xy \cdot c + x \cdot f(y, z) + f(x, yz),\ xyz\big), \end{aligned}$$
+
+  where the second line uses that $x$ acts additively and $x \cdot (y \cdot c) = (xy) \cdot c$. The two agree exactly when $f(x, y) + f(xy, z) = x \cdot f(y, z) + f(x, yz)$. So the identity for all $x, y, z$ gives associativity, and conversely associativity at $a = b = c = 0$ gives the identity.
+
+  *Item 2.* Associativity is item 1. $(0, e)(b, y) = (e \cdot b + f(e, y), y) = (b, y)$ and $(a, x)(0, e) = (a + x \cdot 0 + f(x, e), x) = (a, x)$, by the normalisation. For the inverse, put $w = \big({-x^{-1}} \cdot a - f(x^{-1}, x),\ x^{-1}\big)$. Then
+
+  $$w\, (a, x) = \big({-x^{-1}} \cdot a - f(x^{-1}, x) + x^{-1} \cdot a + f(x^{-1}, x),\ e\big) = (0, e),$$
+
+  $$(a, x)\, w = \big(a - a - x \cdot f(x^{-1}, x) + f(x, x^{-1}),\ e\big) .$$
+
+  The cocycle identity at $(x, x^{-1}, x)$ reads $x \cdot f(x^{-1}, x) + f(x, e) = f(x, x^{-1}) + f(e, x)$, that is $x \cdot f(x^{-1}, x) = f(x, x^{-1})$; so $(a, x)\, w = (0, e)$ as well.
+
+  *Item 3.* $\iota(a)\iota(b) = (a + e \cdot b + f(e, e), e) = \iota(a + b)$, so $\iota$ is a homomorphism, and it is injective. $\pi$ is a homomorphism because second coordinates multiply as in $Q$, and it is surjective. $\ker \pi = A \times \lbrace e \rbrace = \iota(A)$. So $G_f$ is an extension of $A$ by $Q$. Next, $\iota(a)(0, x) = (a + f(e, x), x) = (a, x)$, so every element is $\iota(a)\, s(x)$ with $s(x) = (0, x)$. The section $s$ satisfies $\pi(s(x)) = x$ and $s(e) = (0, e)$, the identity. Its factor set: $s(x)s(y) = (f(x, y), xy) = \iota(f(x, y))\, s(xy)$, so $f_s = f$. Finally the action: $s(x)\, \iota(a) = (x \cdot a + f(x, e), x) = (x \cdot a, x) = \iota(x \cdot a)\, s(x)$, so conjugation by the lift $s(x)$ of $x$ sends $\iota(a)$ to $\iota(x \cdot a)$, and the action of the extension is the given one.
+
+  For $f = 0$ the product $(a, x)(b, y) = (a + x \cdot b, xy)$ is that of [[grp.products.semidirect-product]] for the homomorphism $Q \to \operatorname{Aut}(A)$ sending $x$ to $a \mapsto x \cdot a$. $\blacksquare$
+source:
+  path: lessons/groups/extensions/03-factor-sets.md
+  first: 253
+  last: 278
+cited_uses:
+- atom: grp.extensions.extension
+  citation: '[[grp.extensions.two-cocycle]] (the cocycle identity), [[grp.extensions.extension]], [[grp.products.semidirect-product]]
+    for the last remark.'
+- atom: grp.extensions.two-cocycle
+  citation: '[[grp.extensions.two-cocycle]] (the cocycle identity), [[grp.extensions.extension]], [[grp.products.semidirect-product]]
+    for the last remark.'
+- atom: grp.products.semidirect-product
+  citation: '[[grp.extensions.two-cocycle]] (the cocycle identity), [[grp.extensions.extension]], [[grp.products.semidirect-product]]
+    for the last remark.'
+legacy_target: grp.extensions.group-from-cocycle
+references:
+- grp.extensions.extension
+- grp.extensions.two-cocycle
+- grp.products.semidirect-product
+annotations:
+  uses_note:
+  - '[[grp.extensions.two-cocycle]] (the cocycle identity), [[grp.extensions.extension]], [[grp.products.semidirect-product]]
+    for the last remark.'
+  packaging:
+  - 'Direct: verification of axioms.'

@@ -1,0 +1,43 @@
+id: x.grp.solvable.derived-subgroup.04.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  **Answer.** (a) $2$. (b) $4$. (c) $3$. (d) $12$.
+
+  By [[grp.solvable.abelianisation-universal-property]], the homomorphisms $G \to C_m$ correspond one to one with the homomorphisms $G^{\mathrm{ab}} \to C_m$. There are $\gcd(k, m)$ homomorphisms $C_k \to C_m$ and $\gcd(2, m)^2$ from a Klein four-group to $C_m$ ([[grp.solvable.eg-counting-homomorphisms-to-abelian-groups]]).
+
+  (a) $S_4^{\mathrm{ab}} \cong C_2$, so $\gcd(2, 6) = 2$. The two are the trivial map and the sign followed by the embedding of $\lbrace \pm 1 \rbrace$ in $C_6$.
+
+  (b) $6$ is even, so $D_6^{\mathrm{ab}}$ is a Klein four-group, and there are $\gcd(2, 4)^2 = 4$.
+
+  (c) $A_4^{\mathrm{ab}} \cong C_3$, so $\gcd(3, 6) = 3$.
+
+  (d) By [[grp.solvable.derived-subgroup-functorial]], statement 4, $(Q_8 \times C_3)' = Q_8' \times \lbrace e \rbrace$, so the abelianisation is $(Q_8 \times C_3) / (Q_8' \times \lbrace e \rbrace)$, which is isomorphic to $Q_8^{\mathrm{ab}} \times C_3$: the map $(x, y) \mapsto (xQ_8', y)$ is a surjective homomorphism $Q_8 \times C_3 \to Q_8^{\mathrm{ab}} \times C_3$ (it is the quotient map in the first entry and the identity in the second), its kernel is $Q_8' \times \lbrace e \rbrace$, and [[grp.homs.first-isomorphism]] gives the isomorphism $(x, y)(Q_8' \times \lbrace e \rbrace) \mapsto (xQ_8', y)$. A homomorphism from a direct product $X \times Y$ to an abelian group is given by any pair of homomorphisms from $X$ and from $Y$, combined by $(x, y) \mapsto f_1(x) f_2(y)$; this is a homomorphism because the target is abelian, and every homomorphism arises once, from its restrictions to the two factors. So the count is $\gcd(2,6)^2 \cdot \gcd(3, 6) = 4 \cdot 3 = 12$.
+source:
+  path: lessons/groups/solvable/02-derived-subgroup.md
+  first: 446
+  last: 474
+solves: x.grp.solvable.derived-subgroup.04
+techniques:
+- atom: tech.abelianise
+  citation: '[[tech.abelianise]], [[tech.factor-through-the-quotient]].'
+- atom: tech.factor-through-the-quotient
+  citation: '[[tech.abelianise]], [[tech.factor-through-the-quotient]].'
+references:
+- grp.abelian.dual-group
+- grp.homs.first-isomorphism
+- grp.permutations.a4-no-subgroup-of-order-6
+- grp.solvable.abelianisation-universal-property
+- grp.solvable.derived-subgroup-functorial
+- grp.solvable.eg-counting-homomorphisms-to-abelian-groups
+- tech.abelianise
+- tech.factor-through-the-quotient
+annotations:
+  technique_note:
+  - '[[tech.abelianise]], [[tech.factor-through-the-quotient]].'
+  related_uses:
+  - 'The homomorphisms from a finite group to the non-zero complex numbers under multiplication, its one-dimensional
+    characters, are counted the same way: there are $|G^{\mathrm{ab}}|$ of them, by [[grp.abelian.dual-group]].
+    Finding no homomorphism onto $C_2$ gives one proof of [[grp.permutations.a4-no-subgroup-of-order-6]]:
+    a subgroup of index $2$ would be the kernel of one.'

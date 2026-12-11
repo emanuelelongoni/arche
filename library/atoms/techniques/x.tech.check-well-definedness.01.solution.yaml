@@ -1,0 +1,37 @@
+id: x.tech.check-well-definedness.01.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* The rule names each coset by an element, so before any group axiom the question is whether the product changes when the names change. Once it does not, the axioms come from those of $D_4$.
+
+  **Answer.** (a) True. (b) False.
+
+  (a) The element $r^2$ commutes with $r$, and with $s$ because $s r^2 s = (s r s)^2 = r^{-2} = r^2$; so it commutes with every element of $D_4$. Let $a' = ah$ and $b' = bk$ with $h, k \in H$. Since $h$ commutes with $b$, $a'b' = a h b k = ab\, hk$, and $hk \in H$. So $a'b'H = abH$, and the rule is a well-defined product on cosets. It is associative because $(ab)c = a(bc)$ in $D_4$, the coset $H = eH$ is an identity, and $a^{-1}H$ is an inverse of $aH$; so the cosets form a group of order $4$.
+
+  (b) The coset $rH = \lbrace r, rs \rbrace$ has the two names $r$ and $rs$. Multiply each on the right by $b = r$: $r \cdot r = r^2$, and $rs \cdot r = r (s r) = r\, r^{-1} s = s$, using $s r = r^{-1} s$. The coset $r^2 H = \lbrace r^2, r^2 s \rbrace$ is not $sH = H$. So one pair of cosets has two different products: the rule is not even an operation on the cosets, let alone a group law.
+source:
+  path: lessons/techniques/check-well-definedness.md
+  first: 248
+  last: 269
+solves: x.tech.check-well-definedness.01
+techniques:
+- atom: tech.check-well-definedness
+  citation: '[[tech.check-well-definedness]], with [[tech.turn-coset-equality-into-membership]] to write
+    the second names as $ah$ and $bk$.'
+- atom: tech.turn-coset-equality-into-membership
+  citation: '[[tech.check-well-definedness]], with [[tech.turn-coset-equality-into-membership]] to write
+    the second names as $ah$ and $bk$.'
+references:
+- grp.cosets.coset-multiplication-well-defined
+- grp.cosets.false-quotient-by-any-subgroup
+- tech.check-well-definedness
+- tech.check-well-definedness.eg-coset-product
+- tech.turn-coset-equality-into-membership
+annotations:
+  technique_note:
+  - '[[tech.check-well-definedness]], with [[tech.turn-coset-equality-into-membership]] to write the second
+    names as $ah$ and $bk$.'
+  related_uses:
+  - '[[grp.cosets.coset-multiplication-well-defined]]; [[grp.cosets.false-quotient-by-any-subgroup]] gives
+    the same failure in $S_3$; [[tech.check-well-definedness.eg-coset-product]].'

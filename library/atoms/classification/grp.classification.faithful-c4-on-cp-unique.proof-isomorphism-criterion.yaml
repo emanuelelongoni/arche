@@ -1,0 +1,39 @@
+id: grp.classification.faithful-c4-on-cp-unique.proof-isomorphism-criterion
+kind: proof
+cluster: classification
+status: draft
+body: |-
+  **Proof B: the two actions differ by an automorphism of $C_4$.**
+
+  *Idea.* The two homomorphisms from $C_4$ to $\mathrm{Aut}(C_p)$ differ by the automorphism $b \mapsto b^{-1}$ of $C_4$, and the isomorphism criterion turns that into an isomorphism of the semidirect products.
+
+  By part 1 of [[grp.classification.order-p-squared-q-scheme]] (in the form that needs only a normal subgroup and a complement, [[grp.products.internal-semidirect-product]]), $G \cong C_p \rtimes_\varphi C_4$ where $\varphi(b)$ is $a^k \mapsto a^{ki}$, and $G' \cong C_p \rtimes_\psi C_4$ where $\psi(b)$ is $a^k \mapsto a^{-ki}$. Let $\beta$ be the automorphism $b^j \mapsto b^{-j}$ of $C_4$ and $\alpha$ the identity of $C_p$. Then $\psi(\beta(b)) = \psi(b)^{-1}$ multiplies exponents by $(-i)^{-1} = (-i)^3 = -i^3 = i$, since $i^2 \equiv -1$; so $\psi(\beta(b)) = \varphi(b)$. Both sides of $(\ast)$ are homomorphisms of $h$ that agree on the generator $b$, so they agree on $C_4$. By [[grp.products.semidirect-isomorphism-criterion]], $C_p \rtimes_\varphi C_4 \cong C_p \rtimes_\psi C_4$, so $G \cong G'$. For the last claim: $C_p \rtimes_\varphi C_4$, with $\varphi(b)$ the map $a^k \mapsto a^{ki}$, is by definition the group $F_{4p}$ of [[grp.classification.f4p]], so $G \cong F_{4p}$, and $G' \cong G \cong F_{4p}$. $\blacksquare$
+source:
+  path: lessons/groups/classification/08-orders-4p-and-p-squared-q.md
+  first: 286
+  last: 297
+cited_uses:
+- atom: grp.classification.f4p
+  citation: '[[grp.classification.order-p-squared-q-scheme]] (part 1), [[grp.products.internal-semidirect-product]],
+    [[grp.products.semidirect-isomorphism-criterion]], [[grp.classification.f4p]].'
+- atom: grp.classification.order-p-squared-q-scheme
+  citation: '[[grp.classification.order-p-squared-q-scheme]] (part 1), [[grp.products.internal-semidirect-product]],
+    [[grp.products.semidirect-isomorphism-criterion]], [[grp.classification.f4p]].'
+- atom: grp.products.internal-semidirect-product
+  citation: '[[grp.classification.order-p-squared-q-scheme]] (part 1), [[grp.products.internal-semidirect-product]],
+    [[grp.products.semidirect-isomorphism-criterion]], [[grp.classification.f4p]].'
+- atom: grp.products.semidirect-isomorphism-criterion
+  citation: '[[grp.classification.order-p-squared-q-scheme]] (part 1), [[grp.products.internal-semidirect-product]],
+    [[grp.products.semidirect-isomorphism-criterion]], [[grp.classification.f4p]].'
+legacy_target: grp.classification.faithful-c4-on-cp-unique
+references:
+- grp.classification.f4p
+- grp.classification.order-p-squared-q-scheme
+- grp.products.internal-semidirect-product
+- grp.products.semidirect-isomorphism-criterion
+annotations:
+  uses_note:
+  - '[[grp.classification.order-p-squared-q-scheme]] (part 1), [[grp.products.internal-semidirect-product]],
+    [[grp.products.semidirect-isomorphism-criterion]], [[grp.classification.f4p]].'
+  packaging:
+  - Direct.

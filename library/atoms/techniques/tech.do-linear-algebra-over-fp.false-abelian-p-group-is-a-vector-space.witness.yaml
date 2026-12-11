@@ -1,0 +1,15 @@
+id: tech.do-linear-algebra-over-fp.false-abelian-p-group-is-a-vector-space.witness
+kind: witness
+cluster: techniques
+status: draft
+body: |-
+  $C_4 = \lbrace 0, 1, 2, 3 \rbrace$ has one subgroup of order $2$, $\lbrace 0, 2 \rbrace$; the formula gives $3$. It is the smallest witness: an abelian group of order $p$ is $C_p$, where the formula gives $1$ correctly, and $C_2 \times C_2$ has the $3$ subgroups the formula predicts. More: $C_4 \times C_2$ has $3$ subgroups of order $2$, not $7$, and every $C_{p^2}$ has $1$ subgroup of order $p$, not $p + 1$.
+
+  *The step that breaks.* Multiplication by residues modulo $p$ is not defined on $C_4$: the integers $1$ and $3$ are congruent modulo $2$, but $1 \cdot 1 = 1$ and $3 \cdot 1 = 3$ in $C_4$. In the count, the step "every non-identity element lies in a subgroup of order $p$" fails: the elements $1$ and $3$ of $C_4$ have order $4$. What survives is the move applied to the right group. The subgroups of order $p$ of an abelian $p$-group $A$ lie in $\Omega = \lbrace x \in A : px = 0 \rbrace$, which is elementary abelian ([[grp.pgroups.omega-and-p-th-powers]]); if $|\Omega| = p^r$ there are $(p^r - 1)/(p - 1)$ of them. For $C_4 \times C_2$, $\Omega = \lbrace (0,0), (2,0), (0,1), (2,1) \rbrace$ and $r = 2$, giving $3$.
+source:
+  path: lessons/techniques/do-linear-algebra-over-fp.md
+  first: 189
+  last: 199
+refutes: tech.do-linear-algebra-over-fp.false-abelian-p-group-is-a-vector-space
+references:
+- grp.pgroups.omega-and-p-th-powers

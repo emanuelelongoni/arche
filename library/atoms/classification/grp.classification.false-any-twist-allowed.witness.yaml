@@ -1,0 +1,15 @@
+id: grp.classification.false-any-twist-allowed.witness
+kind: witness
+cluster: classification
+status: draft
+body: |-
+  $t = 3$. In any group with such $a$ and $b$, part 1 of [[grp.classification.twist-congruence]] gives $a = b^3 a b^{-3} = a^{27}$, and $27 \equiv 6 \pmod 7$, so $a = a^6$, that is $a^5 = e$. With $a^7 = e$ this gives $a = a^{21 - 20} = (a^7)^3 (a^5)^{-4} = e$, contradicting $|a| = 7$. The group defined by these relations is $C_3$ (Exercise 7).
+
+  *Where the argument fails.* The relations are tied together by the twist congruence, part 2 of [[grp.classification.twist-congruence]]: $t^3 \equiv 1 \pmod 7$ is necessary, and $3^3 \equiv 6$.
+source:
+  path: lessons/groups/classification/04-orders-2p-pq-and-p-squared.md
+  first: 379
+  last: 387
+refutes: grp.classification.false-any-twist-allowed
+references:
+- grp.classification.twist-congruence

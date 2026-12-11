@@ -1,0 +1,31 @@
+id: grp.cosets.centraliser
+kind: definition
+cluster: cosets
+status: draft
+body: |-
+  **Definition and proposition (centralisers).** For $x \in G$, the *centraliser* of $x$ in $G$ is the set of elements commuting with $x$:
+
+  $$C_G(x) = \lbrace g \in G : gx = xg \rbrace .$$
+
+  For a subset $S$ of $G$, the *centraliser* of $S$ is the set of elements commuting with every element of $S$:
+
+  $$C_G(S) = \lbrace g \in G : gs = sg \text{ for all } s \in S \rbrace = \bigcap_{s \in S} C_G(s) ,$$
+
+  with $C_G(\varnothing) = G$, since the condition is then empty. An element of $C_G(S)$ is said to *centralise* $S$. Then:
+
+  1. $C_G(x)$ and $C_G(S)$ are subgroups of $G$, and $x \in C_G(x)$.
+  2. $C_G(S) = C_G(\langle S \rangle)$: an element commuting with each element of $S$ commutes with every element of the subgroup that $S$ generates. In particular, if $H = \langle S \rangle$ then $C_G(H) = \bigcap_{s \in S} C_G(s)$: to centralise a subgroup it is enough to centralise a generating set.
+  3. If $S \subseteq T$ then $C_G(T) \subseteq C_G(S)$.
+  4. For a subgroup $H$ of $G$ and $x \in H$, the centraliser of $x$ in $H$ is $C_H(x) = C_G(x) \cap H$.
+
+  Equivalently, $g \in C_G(x)$ exactly when $g x g^{-1} = x$ (multiply $gx = xg$ on the right by $g^{-1}$, or $g x g^{-1} = x$ on the right by $g$).
+source:
+  path: lessons/groups/cosets/12-centre-and-centralisers.md
+  first: 144
+  last: 161
+references: []
+relations:
+- relation: specialises
+  target: grp.actions.stabiliser
+  reason: C_G(x) is the stabiliser of x under conjugation, and C_G(S) the intersection of the stabilisers
+    of the points of S; Proof B that C_G(x) is a subgroup is the stabiliser proof in this case.

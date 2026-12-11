@@ -1,0 +1,58 @@
+id: grp.classification.order-4p-by-twist.proof-exhibit-a-pair
+kind: proof
+cluster: classification
+status: draft
+body: |-
+  **Proof of the lemma on naming by the twist: exhibit a pair in each named group.**
+
+  *Idea.* By the theorem that the twist determines the group, it is enough to find, inside each of $C_{4p}$, $\mathrm{Dic}_p$ and $F_{4p}$, one pair of elements with the same orders, the same shape and the right twist.
+
+  First, $G$, $a$ and $b$ satisfy the hypotheses of [[grp.classification.twist-determines-the-group]] with $m = p$ and $n = 4$: $|G| = 4p = mn$, $\langle a \rangle$ is normal, and $\langle a \rangle \cap \langle b \rangle = \lbrace e \rbrace$, because an element of the intersection has order dividing both $p$ and $4$ ([[grp.cosets.lagrange]]). By the product formula ([[grp.cosets.product-formula]]) the set $\langle a \rangle \langle b \rangle$ then has $4p$ elements, so it is $G$; part 1 of that theorem writes each element as $a^k b^j$ in one way. Part 3 of the same theorem says that two groups of order $4p$, each with such a pair, are isomorphic when their twists agree modulo $p$. So it suffices to find in each named group an element $a_0$ of order $p$ with $\langle a_0 \rangle$ normal and an element $b_0$ of order $4$ with $\langle a_0 \rangle \cap \langle b_0 \rangle = \lbrace e \rbrace$, whose twist is the one named. In each case below the two subgroups meet only in $e$, because their orders $p$ and $4$ are coprime ([[grp.cosets.lagrange]]).
+
+  - *Twist $1$: $C_{4p} = \langle g \rangle$.* The element $a_0 = g^4$ has order $4p / 4 = p$ and $b_0 = g^p$ has order $4p / p = 4$. The group is abelian, so $\langle a_0 \rangle$ is normal and the twist is $1$.
+  - *Twist $-1$: $\mathrm{Dic}_p$.* Take $a_0 = x^2$, of order $p$ since $x$ has order $2p$, and $b_0 = y$, of order $4$ since $y^2 = x^p \ne e$ and $y^4 = x^{2p} = e$ ([[grp.zoo.dicn]]). From $y x y^{-1} = x^{-1}$, $y x^2 y^{-1} = x^{-2}$, so the twist is $-1$. The subgroup $\langle x^2 \rangle$ is normalised by $x$ and by $y$, which generate the group, so it is normal.
+  - *Twist $i$ of order $4$: $F_{4p}$, for $p \equiv 1 \pmod 4$.* The elements $a$ and $b$ of [[grp.classification.f4p]] have orders $p$ and $4$, $\langle a \rangle$ is the normal factor of the semidirect product, and the twist is $i$.
+
+  So $t \equiv 1$ gives $C_{4p}$, $t \equiv -1$ gives $\mathrm{Dic}_p$ and $t \equiv i$ gives $F_{4p}$. The group $(\mathbb{Z}/p)^\times$ is cyclic ([[grp.abelian.finite-subgroup-of-field-cyclic]]), so its elements of order $4$ are $i$ and $i^3 = -i$ only; if $t \equiv -i$, then $G \cong F_{4p}$ by [[grp.classification.faithful-c4-on-cp-unique]]. $\blacksquare$
+source:
+  path: lessons/groups/classification/08-orders-4p-and-p-squared-q.md
+  first: 298
+  last: 313
+cited_uses:
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  citation: '[[grp.classification.twist-determines-the-group]], [[grp.cosets.lagrange]], [[grp.cosets.product-formula]],
+    [[grp.zoo.dicn]], [[grp.classification.f4p]], [[grp.abelian.finite-subgroup-of-field-cyclic]], [[grp.classification.faithful-c4-on-cp-unique]].'
+- atom: grp.classification.f4p
+  citation: '[[grp.classification.twist-determines-the-group]], [[grp.cosets.lagrange]], [[grp.cosets.product-formula]],
+    [[grp.zoo.dicn]], [[grp.classification.f4p]], [[grp.abelian.finite-subgroup-of-field-cyclic]], [[grp.classification.faithful-c4-on-cp-unique]].'
+- atom: grp.classification.faithful-c4-on-cp-unique
+  citation: '[[grp.classification.twist-determines-the-group]], [[grp.cosets.lagrange]], [[grp.cosets.product-formula]],
+    [[grp.zoo.dicn]], [[grp.classification.f4p]], [[grp.abelian.finite-subgroup-of-field-cyclic]], [[grp.classification.faithful-c4-on-cp-unique]].'
+- atom: grp.classification.twist-determines-the-group
+  citation: '[[grp.classification.twist-determines-the-group]], [[grp.cosets.lagrange]], [[grp.cosets.product-formula]],
+    [[grp.zoo.dicn]], [[grp.classification.f4p]], [[grp.abelian.finite-subgroup-of-field-cyclic]], [[grp.classification.faithful-c4-on-cp-unique]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.classification.twist-determines-the-group]], [[grp.cosets.lagrange]], [[grp.cosets.product-formula]],
+    [[grp.zoo.dicn]], [[grp.classification.f4p]], [[grp.abelian.finite-subgroup-of-field-cyclic]], [[grp.classification.faithful-c4-on-cp-unique]].'
+- atom: grp.cosets.product-formula
+  citation: '[[grp.classification.twist-determines-the-group]], [[grp.cosets.lagrange]], [[grp.cosets.product-formula]],
+    [[grp.zoo.dicn]], [[grp.classification.f4p]], [[grp.abelian.finite-subgroup-of-field-cyclic]], [[grp.classification.faithful-c4-on-cp-unique]].'
+- atom: grp.zoo.dicn
+  citation: '[[grp.classification.twist-determines-the-group]], [[grp.cosets.lagrange]], [[grp.cosets.product-formula]],
+    [[grp.zoo.dicn]], [[grp.classification.f4p]], [[grp.abelian.finite-subgroup-of-field-cyclic]], [[grp.classification.faithful-c4-on-cp-unique]].'
+legacy_target: grp.classification.order-4p-by-twist
+references:
+- grp.abelian.finite-subgroup-of-field-cyclic
+- grp.classification.f4p
+- grp.classification.faithful-c4-on-cp-unique
+- grp.classification.twist-determines-the-group
+- grp.cosets.lagrange
+- grp.cosets.product-formula
+- grp.zoo.dicn
+annotations:
+  uses_note:
+  - '[[grp.classification.twist-determines-the-group]], [[grp.cosets.lagrange]], [[grp.cosets.product-formula]],
+    [[grp.zoo.dicn]], [[grp.classification.f4p]], [[grp.abelian.finite-subgroup-of-field-cyclic]], [[grp.classification.faithful-c4-on-cp-unique]].'
+  packaging:
+  - 'Direct: three constructions, then one cited theorem. The lemma has one proof here; it is a check
+    of three cases, and no second idea offers itself.'

@@ -1,0 +1,41 @@
+id: grp.products.internal-direct-product-equivalents.proof-cycle-of-implications
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof of the three descriptions.**
+
+  *Idea.* Go round the cycle (a) ⇒ (b) ⇒ (c) ⇒ (a). The step back to (a) recovers normality from commuting: conjugating by $hk$ moves an element of $H$ only by $h$.
+
+  *(a) ⇒ (b).* $H$ and $K$ commute elementwise by [[grp.products.normal-trivial-intersection-commute]]. Every element of $G = HK$ is some product $hk$, and in one way only by [[grp.products.unique-representation-iff-trivial-intersection]], since $H \cap K = \lbrace e \rbrace$.
+
+  *(b) ⇒ (c).* The map $\mu$ is a homomorphism because $H$ and $K$ commute, by the computation in Proof A of [[grp.products.internal-direct-product]]: $\mu(h, k)\mu(h', k') = hkh'k' = hh'kk' = \mu(hh', kk')$. "Every element is $hk$" says that $\mu$ is surjective, and "in exactly one way" says it is injective.
+
+  *(c) ⇒ (a).* $\mu$ is surjective, so $HK = G$. If $x \in H \cap K$ then $\mu(x, e) = x = \mu(e, x)$, so $(x, e) = (e, x)$ by injectivity, and $x = e$. For normality of $H$: let $g \in G$ and $h_0 \in H$; write $g = hk$. Since $\mu$ is a homomorphism and $(e, k)(h_0, e) = (h_0, e)(e, k)$ in $H \times K$, we get $k h_0 = h_0 k$. So $g h_0 g^{-1} = h k h_0 k^{-1} h^{-1} = h h_0 h^{-1}$, which lies in $H$. The same argument with the roles exchanged shows that $K$ is normal. $\blacksquare$
+
+  The step (c) ⇒ (a) used only that $H$ and $K$ commute elementwise and that $G = HK$ to get normality, and only unique representation to get $H \cap K = \lbrace e \rbrace$. So: if $G = HK$, the subgroups $H$ and $K$ commute elementwise, and $HK$ has unique representation, then $H$ and $K$ are normal and meet only in $e$.
+source:
+  path: lessons/groups/products/02-internal-direct-product.md
+  first: 298
+  last: 313
+cited_uses:
+- atom: grp.products.internal-direct-product
+  citation: '[[grp.products.normal-trivial-intersection-commute]], [[grp.products.unique-representation-iff-trivial-intersection]],
+    [[grp.products.internal-direct-product]].'
+- atom: grp.products.normal-trivial-intersection-commute
+  citation: '[[grp.products.normal-trivial-intersection-commute]], [[grp.products.unique-representation-iff-trivial-intersection]],
+    [[grp.products.internal-direct-product]].'
+- atom: grp.products.unique-representation-iff-trivial-intersection
+  citation: '[[grp.products.normal-trivial-intersection-commute]], [[grp.products.unique-representation-iff-trivial-intersection]],
+    [[grp.products.internal-direct-product]].'
+legacy_target: grp.products.internal-direct-product-equivalents
+references:
+- grp.products.internal-direct-product
+- grp.products.normal-trivial-intersection-commute
+- grp.products.unique-representation-iff-trivial-intersection
+annotations:
+  uses_note:
+  - '[[grp.products.normal-trivial-intersection-commute]], [[grp.products.unique-representation-iff-trivial-intersection]],
+    [[grp.products.internal-direct-product]].'
+  packaging:
+  - A cycle of three direct implications.

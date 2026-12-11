@@ -1,0 +1,24 @@
+id: x.grp.abelian.generators.07
+kind: problem
+cluster: abelian
+status: draft
+body: |-
+  Let $G = \langle g \rangle$ be cyclic and $H \le G$. Put the lines below in order to prove that $H$ is cyclic. Two lines do not belong; name them.
+
+  - **A.** If $H = \lbrace e \rbrace$ then $H = \langle e \rangle$. Otherwise $H$ contains some $g^k$ with $k \ne 0$.
+  - **B.** Then $g^r = g^m (g^d)^{-q}$ is a product of elements of $H$, so $g^r \in H$.
+  - **C.** Hence $h = (g^d)^q$ for every $h \in H$, and $H = \langle g^d \rangle$.
+  - **D.** Since $H$ is closed under inverses it also contains $g^{-k}$, and one of $k, -k$ is positive; let $d$ be the least positive integer with $g^d \in H$.
+  - **E.** Since $G$ is abelian, $H$ is normal in $G$, so $g^r H = H$.
+  - **F.** If $r$ were positive it would be a positive integer less than $d$ with $g^r \in H$, against the choice of $d$; so $r = 0$.
+  - **G.** Let $h \in H$; as $G = \langle g \rangle$, $h = g^m$ for some integer $m$. Divide $m$ by $d$: $m = qd + r$ with $0 \le r < d$.
+  - **H.** The order of $H$ divides the order of $g$, so $d$ divides the order of $g$.
+source:
+  path: lessons/groups/abelian/02-generators.md
+  first: 462
+  last: 486
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

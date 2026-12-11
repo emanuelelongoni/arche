@@ -1,0 +1,39 @@
+id: grp.solvable.p-groups-supersolvable.proof-induct-through-the-centre
+kind: proof
+cluster: solvable
+status: draft
+body: |-
+  **Proof A that $p$-groups are supersolvable: a central subgroup of order $p$, then induction.**
+
+  *Idea.* A central subgroup is normal in the whole group, so it can sit at the bottom of a normal series; the centre of a non-trivial $p$-group is non-trivial, so a central subgroup of order $p$ exists, and the rest is the quotient.
+
+  Induction on $n$. If $n = 0$, $G = 1$ and the series $G = G_0 = 1$ has no factors. Let $n \ge 1$. The centre $Z(G)$ is not trivial ([[grp.pgroups.centre-nontrivial]]); choose $z \in Z(G)$ with $z \ne e$. Its order is $p^m$ for some $m \ge 1$, by Lagrange's theorem, so $w = z^{p^{m-1}}$ has order $p$. The subgroup $Z = \langle w \rangle$ lies in the centre, so $gZg^{-1} = Z$ for every $g$, and $Z$ is normal of order $p$. The group $G/Z$ has order $p^{n-1}$, so by induction it has a normal series $G/Z = X_0/Z > X_1/Z > \dots > X_{n-1}/Z = Z/Z$ with every factor of order $p$, where the $X_i$ are normal in $G$ ([[grp.homs.correspondence]]) and $|X_i/X_{i+1}| = |X_i/Z| / |X_{i+1}/Z| = p$. Then $G = X_0 > \dots > X_{n-1} = Z > 1$ is a normal series of $G$ with every factor of order $p$. $\blacksquare$
+source:
+  path: lessons/groups/solvable/09-supersolvable-groups.md
+  first: 310
+  last: 319
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.cosets.lagrange]], [[grp.homs.correspondence]];
+    the lifting is part 4 of [[grp.solvable.supersolvable-closure]] made explicit.'
+- atom: grp.homs.correspondence
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.cosets.lagrange]], [[grp.homs.correspondence]];
+    the lifting is part 4 of [[grp.solvable.supersolvable-closure]] made explicit.'
+- atom: grp.pgroups.centre-nontrivial
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.cosets.lagrange]], [[grp.homs.correspondence]];
+    the lifting is part 4 of [[grp.solvable.supersolvable-closure]] made explicit.'
+- atom: grp.solvable.supersolvable-closure
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.cosets.lagrange]], [[grp.homs.correspondence]];
+    the lifting is part 4 of [[grp.solvable.supersolvable-closure]] made explicit.'
+legacy_target: grp.solvable.p-groups-supersolvable
+references:
+- grp.cosets.lagrange
+- grp.homs.correspondence
+- grp.pgroups.centre-nontrivial
+- grp.solvable.supersolvable-closure
+annotations:
+  uses_note:
+  - '[[grp.pgroups.centre-nontrivial]], [[grp.cosets.lagrange]], [[grp.homs.correspondence]]; the lifting
+    is part 4 of [[grp.solvable.supersolvable-closure]] made explicit.'
+  packaging:
+  - Induction on $n$.

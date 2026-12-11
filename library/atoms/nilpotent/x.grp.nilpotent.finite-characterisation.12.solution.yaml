@@ -1,0 +1,42 @@
+id: x.grp.nilpotent.finite-characterisation.12.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  (a) The order of $H \cap K$ divides $|H|$ and $|K|$, which are coprime, so $H \cap K = \lbrace e \rbrace$. $HK$ is a normal subgroup, as a product of normal subgroups. $H$ and $K$ are normal in $HK$, meet in $e$ and multiply to $HK$, so $HK$ is their internal direct product and the multiplication map $H \times K \to HK$ is an isomorphism ([[grp.products.internal-direct-product]]). A direct product of two nilpotent groups is nilpotent ([[grp.nilpotent.closure-properties]], part 3), so $HK$ is nilpotent.
+
+  (b) Let $\varphi : G \to G/N \times G/M$, $\varphi(g) = (gN, gM)$. It is a homomorphism, since each coordinate is, and its kernel is the set of $g$ with $g \in N$ and $g \in M$, that is $N \cap M$. By the first isomorphism theorem, $G/(N \cap M)$ is isomorphic to the image of $\varphi$, a subgroup of $G/N \times G/M$. The product is nilpotent (part 3 of the closure theorem), and so is every subgroup of it (part 1). $\blacksquare$
+
+  The coprimality in (a) is not needed for the conclusion that $HK$ is nilpotent ([[grp.nilpotent.fitting-theorem]]), only for $HK \cong H \times K$.
+source:
+  path: lessons/groups/nilpotent/06-finite-characterisation.md
+  first: 721
+  last: 740
+solves: x.grp.nilpotent.finite-characterisation.12
+techniques:
+- atom: tech.map-into-a-product-by-components
+  citation: '[[tech.squeeze-by-coprime-divisibility]], [[tech.recognise-a-product-from-inside]] in (a);
+    [[tech.map-into-a-product-by-components]] in (b).'
+- atom: tech.recognise-a-product-from-inside
+  citation: '[[tech.squeeze-by-coprime-divisibility]], [[tech.recognise-a-product-from-inside]] in (a);
+    [[tech.map-into-a-product-by-components]] in (b).'
+- atom: tech.squeeze-by-coprime-divisibility
+  citation: '[[tech.squeeze-by-coprime-divisibility]], [[tech.recognise-a-product-from-inside]] in (a);
+    [[tech.map-into-a-product-by-components]] in (b).'
+references:
+- grp.nilpotent.closure-properties
+- grp.nilpotent.direct-product-of-sylows
+- grp.nilpotent.fitting-theorem
+- grp.products.internal-direct-product
+- grp.solvable.closure-properties
+- tech.map-into-a-product-by-components
+- tech.recognise-a-product-from-inside
+- tech.squeeze-by-coprime-divisibility
+annotations:
+  technique_note:
+  - '[[tech.squeeze-by-coprime-divisibility]], [[tech.recognise-a-product-from-inside]] in (a); [[tech.map-into-a-product-by-components]]
+    in (b).'
+  related_uses:
+  - Part (a) for Sylow subgroups is [[grp.nilpotent.direct-product-of-sylows]]. Part (b) shows that a
+    finite group has a smallest normal subgroup with nilpotent quotient, the intersection of all of them;
+    the same map into a product is used for solvable quotients in [[grp.solvable.closure-properties]].

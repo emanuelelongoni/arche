@@ -1,0 +1,40 @@
+id: x.grp.nilpotent.stability-groups.13.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  Induct on $n$. For $n = 1$, $GL_1(\mathbb{F}_p)$ has order $p - 1$, prime to $p$, so $P$ is trivial and any basis works.
+
+  Let $n \ge 2$ and $V = \mathbb{F}_p^n$. The group $P$ acts on $V$, a set of $p^n$ elements. By the fixed-point congruence ([[grp.actions.fixed-point-congruence]]) the number of vectors fixed by every element of $P$ is congruent to $p^n$, hence to $0$, modulo $p$. The zero vector is fixed, so at least $p$ vectors are fixed, and there is a non-zero $v_1$ with $g v_1 = v_1$ for all $g \in P$.
+
+  Let $L = \langle v_1 \rangle$ and $W = V/L$, of dimension $n - 1$. Every $g \in P$ maps $L$ onto itself, so it induces an invertible linear map $\bar g$ of $W$, and $g \mapsto \bar g$ is a homomorphism. Its image $\bar P$ is a $p$-group, being the image of one. By the induction hypothesis there are $w_2, \dots, w_n \in W$ forming a basis in which every $\bar g$ is upper unitriangular: $\bar g w_j - w_j \in \langle w_2, \dots, w_{j-1} \rangle$. Choose $v_j \in V$ with $v_j + L = w_j$. Then $v_1, \dots, v_n$ is a basis of $V$, and for $g \in P$ and $j \ge 2$, $g v_j - v_j \in \langle v_2, \dots, v_{j-1} \rangle + L = \langle v_1, \dots, v_{j-1} \rangle$, while $g v_1 = v_1$. So every $g$ is upper unitriangular in this basis.
+
+  So $P$ is conjugate to a subgroup of $U_n(\mathbb{F}_p)$, which has order $p^{n(n-1)/2}$, and by Lagrange's theorem $|P| \le p^{n(n-1)/2}$. Equivalently $P$ lies in the stability group of the complete flag $V > \langle v_1, \dots, v_{n-1} \rangle > \dots > \langle v_1 \rangle > 0$, of $n$ steps, and by [[grp.nilpotent.stability-group-nilpotent]] that stability group, call it $S$, is nilpotent of class at most $n - 1$: $\gamma_n(S) = 1$. A subgroup of $S$ has class at most $n - 1$ as well, since $\gamma_n(P) \le \gamma_n(S) = 1$ by induction on $j$ from $\gamma_{j+1}(P) = [\gamma_j(P), P] \le [\gamma_j(S), S]$. So $P$ is nilpotent of class at most $n - 1$. $\blacksquare$
+source:
+  path: lessons/groups/nilpotent/08-stability-groups.md
+  first: 808
+  last: 827
+solves: x.grp.nilpotent.stability-groups.13
+techniques:
+- atom: tech.count-fixed-points-mod-p
+  citation: '[[tech.count-fixed-points-mod-p]], [[tech.work-in-a-quotient]], [[tech.stabilise-a-flag]].'
+- atom: tech.stabilise-a-flag
+  citation: '[[tech.count-fixed-points-mod-p]], [[tech.work-in-a-quotient]], [[tech.stabilise-a-flag]].'
+- atom: tech.work-in-a-quotient
+  citation: '[[tech.count-fixed-points-mod-p]], [[tech.work-in-a-quotient]], [[tech.stabilise-a-flag]].'
+references:
+- grp.actions.fixed-point-congruence
+- grp.nilpotent.stability-group-nilpotent
+- grp.pgroups.centre-nontrivial
+- grp.sylow.containment
+- grp.sylow.sylow-of-gl
+- tech.count-fixed-points-mod-p
+- tech.stabilise-a-flag
+- tech.work-in-a-quotient
+annotations:
+  technique_note:
+  - '[[tech.count-fixed-points-mod-p]], [[tech.work-in-a-quotient]], [[tech.stabilise-a-flag]].'
+  related_uses:
+  - With $|U_n(\mathbb{F}_p)|$ the full $p$-part of $|GL_n(\mathbb{F}_p)|$, this proves again that the
+    unitriangular group is a Sylow subgroup and that every $p$-subgroup lies in a conjugate of it ([[grp.sylow.sylow-of-gl]],
+    [[grp.sylow.containment]]). A fixed vector found by counting modulo $p$ is also the start of [[grp.pgroups.centre-nontrivial]].

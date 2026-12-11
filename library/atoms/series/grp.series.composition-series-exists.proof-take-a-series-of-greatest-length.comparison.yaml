@@ -1,0 +1,23 @@
+id: grp.series.composition-series-exists.proof-take-a-series-of-greatest-length.comparison
+kind: comparison
+cluster: series
+status: draft
+body: |-
+  **Comparing the two proofs.** They rest on different ideas. Proof A is a recursion from the top: it builds the series one simple quotient at a time, and all it needs from finiteness is that maximal normal subgroups exist and that the orders fall. Proof B constructs nothing: it shows that a longest series must be a composition series, and it uses finiteness only through the bound $n \le \log_2 |G|$.
+
+  What each shows that the other hides: Proof B shows that what matters is a bound on the lengths of series. It proves, word for word, that any group, finite or not, in which the subnormal series without repeated terms have bounded length has a composition series (Exercise 6(c)). Proof A shows how a composition series is found in practice, and how every composition series arises: its second term is always a maximal normal subgroup. That is the start of the count of composition series in [[grp.series.counting-composition-series]]. In $\mathbb{Z}$ both fail, and at different places: $\mathbb{Z}$ has maximal normal subgroups $p\mathbb{Z}$, so Proof A can start, but the descent $\mathbb{Z} > 2\mathbb{Z} > 4\mathbb{Z} > \cdots$ never reaches $0$; and Proof B's bound fails, since $\mathbb{Z}$ has series without repeated terms of every length.
+
+  Which generalises: Proof B generalises word for word only where the lengths of series without repeated terms are known in advance to be bounded (Exercise 6(c)). The proof for groups with chain conditions ([[grp.series.chain-conditions]]) is Proof A. Let $G$ have the ascending and the descending chain condition on subnormal subgroups. A normal subgroup of a term $M$ of the descent is subnormal in $M$, and $M$ is subnormal in $G$, so it is subnormal in $G$, subnormality being transitive ([[grp.series.subnormal-closure-properties]]). So the normal subgroups of every such $M$ satisfy the ascending chain condition, and, as in the remark after the proof of [[grp.series.maximal-normal-subgroup]], every non-trivial $M$ has a maximal normal subgroup: the descent can always take a further step. The terms $G > M_1 > M_2 > \cdots$ of the descent are subnormal in $G$ and strictly decreasing, so by the descending chain condition there are only finitely many of them, and the descent stops, which it can do only at $1$. Both conditions are needed. The Prüfer group $\mathbb{Z}(p^\infty)$ has the descending chain condition on all its subgroups, since its subgroups are its finite cyclic layers and itself ([[grp.zoo.pruefer-group-subgroups]]), so after one strict step down a chain lies in a finite group; but it has no maximal proper subgroup (same unit), and, being abelian, so no maximal normal subgroup, and Proof A cannot start. Being infinite and abelian, it has no composition series.
+source:
+  path: lessons/groups/series/03-composition-series.md
+  first: 267
+  last: 286
+source_proof_group:
+- grp.series.composition-series-exists.proof-descend-through-maximal-normal-subgroups
+- grp.series.composition-series-exists.proof-take-a-series-of-greatest-length
+references:
+- grp.series.chain-conditions
+- grp.series.counting-composition-series
+- grp.series.maximal-normal-subgroup
+- grp.series.subnormal-closure-properties
+- grp.zoo.pruefer-group-subgroups

@@ -1,0 +1,34 @@
+id: x.grp.free.free-products.04.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  *$G \ast H \cong H \ast G$.* The definition of a free product of the family consisting of $G$ and $H$ does not mention an order of the two groups: $(H \ast G, \iota_G, \iota_H)$, with $\iota_G$ and $\iota_H$ the canonical maps of $H \ast G$, is a group with a homomorphism from $G$ and one from $H$ through which every pair $(f_G, f_H)$ factors uniquely. So it is a free product of $G$ and $H$, as $G \ast H$ is. By [[grp.free.free-product-unique]] there is exactly one isomorphism $G \ast H \to H \ast G$ compatible with the canonical maps. On reduced sequences it is the identity: the two groups have the same reduced sequences, since the order of the index set plays no part in the definition.
+
+  *$(G \ast H) \ast K \cong G \ast (H \ast K)$.* We show that $Q = (G \ast H) \ast K$, with suitable maps, is a free product of the family $G, H, K$. Let $\iota_G, \iota_H$ be the canonical maps of $G \ast H$ and $\kappa_1 \colon G \ast H \to Q$, $\kappa_2 \colon K \to Q$ those of $Q$. Put $j_G = \kappa_1 \circ \iota_G$, $j_H = \kappa_1 \circ \iota_H$, $j_K = \kappa_2$.
+
+  Existence. Let $f_G, f_H, f_K$ be homomorphisms into a group $L$. The pair $f_G, f_H$ induces $f_{GH} \colon G \ast H \to L$ with $f_{GH} \circ \iota_G = f_G$ and $f_{GH} \circ \iota_H = f_H$. The pair $f_{GH}, f_K$ induces $f \colon Q \to L$ with $f \circ \kappa_1 = f_{GH}$ and $f \circ \kappa_2 = f_K$. Then $f \circ j_G = f \circ \kappa_1 \circ \iota_G = f_{GH} \circ \iota_G = f_G$, likewise $f \circ j_H = f_H$, and $f \circ j_K = f_K$.
+
+  Uniqueness. Let $f' \colon Q \to L$ also satisfy $f' \circ j_G = f_G$, $f' \circ j_H = f_H$, $f' \circ j_K = f_K$. The homomorphism $f' \circ \kappa_1 \colon G \ast H \to L$ satisfies $(f' \circ \kappa_1) \circ \iota_G = f_G$ and $(f' \circ \kappa_1) \circ \iota_H = f_H$, so $f' \circ \kappa_1 = f_{GH}$ by the uniqueness for $G \ast H$. Together with $f' \circ \kappa_2 = f_K$ this gives $f' = f$ by the uniqueness for $Q$.
+
+  So $(Q, j_G, j_H, j_K)$ is a free product of the three groups. The same argument, with the brackets on the other side, shows that $G \ast (H \ast K)$ is one too. By [[grp.free.free-product-unique]] the two are isomorphic by an isomorphism compatible with the maps from $G$, $H$ and $K$; and both are isomorphic in this way to the group of reduced sequences of the family of three.
+source:
+  path: lessons/groups/free/11-free-products.md
+  first: 659
+  last: 680
+solves: x.grp.free.free-products.04
+techniques:
+- atom: tech.universal-property-uniqueness
+  citation: '[[tech.universal-property-uniqueness]].'
+references:
+- grp.free.free-group-unique
+- grp.free.free-product-unique
+- grp.products.product-universal-property
+- tech.universal-property-uniqueness
+annotations:
+  technique_note:
+  - '[[tech.universal-property-uniqueness]].'
+  related_uses:
+  - The same argument shows that a free group is determined by its basis ([[grp.free.free-group-unique]])
+    and that the direct product is determined by its projections ([[grp.products.product-universal-property]]).
+    Exercise 12 uses it to compare a free product with a free group.

@@ -1,0 +1,23 @@
+id: x.grp.sylow.counting-elements.07
+kind: problem
+cluster: sylow
+status: draft
+body: |-
+  Let $p < q$ be primes and $|G| = p^2 q$. The lines below, put in the right order, prove that $G$ has a normal Sylow $q$-subgroup or a normal Sylow $p$-subgroup. Two lines do not belong. Give the order of the lines that belong.
+
+  - **A.** Two different subgroups of order $q$ meet only in $e$, so these subgroups contain $p^2 (q - 1)$ elements of order $q$.
+  - **B.** That leaves $p^2 q - p^2 (q - 1) = p^2$ elements of $G$ whose order is not $q$.
+  - **C.** The number $n_q$ divides $p^2$ and is $1$ modulo $q$, so it is $1$, $p$ or $p^2$; and $p$ is not $1$ modulo $q$, because $2 \le p < q$.
+  - **D.** The Sylow $p$-subgroups have order $p^2$, so two different ones meet only in $e$, and together they contain $n_p (p^2 - 1)$ elements other than $e$.
+  - **E.** A Sylow $p$-subgroup has $p^2$ elements, none of order $q$, so it consists of exactly these $p^2$ elements; hence there is only one Sylow $p$-subgroup, and it is normal.
+  - **F.** If $n_q = 1$ the Sylow $q$-subgroup is normal and the proof is finished; otherwise $n_q = p^2$.
+  - **G.** The Sylow $q$-subgroup has index $p^2$, the smallest prime power dividing $\lvert G \rvert$, so it is normal.
+source:
+  path: lessons/groups/sylow/08-counting-elements.md
+  first: 607
+  last: 632
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

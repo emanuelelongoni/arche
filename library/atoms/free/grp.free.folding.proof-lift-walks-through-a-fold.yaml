@@ -1,0 +1,33 @@
+id: grp.free.folding.proof-lift-walks-through-a-fold
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof B of statement 2 of the theorem on folding: lift walks through a fold.**
+
+  *Idea.* Do not use the coset graph. Show directly that the wedge has subgroup $H$, and that a closed walk in the folded graph can be lifted to the graph before the fold at the cost of inserting detours that read $x^{-1}x$ or $xx^{-1}$.
+
+  *The wedge has subgroup $H$.* Each $h_i$ is the label of a closed walk at $v_0$, so $H \subseteq L(W, v_0)$. Let $Z$ be a closed walk at $v_0$ in $W$. Deleting backtracks does not change the value of its label, so let $Z$ be reduced. Cut $Z$ at each visit to $v_0$ into pieces, each a reduced walk of positive length from $v_0$ to $v_0$ that does not pass through $v_0$ in between. A piece leaves $v_0$ along the first or the last edge of the $i$-th closed walk, for some $i$. If $\ell(h_i) = 1$ that edge is a loop at $v_0$ and the piece is that one step, which reads $h_i$ or $h_i^{-1}$. If $\ell(h_i) \ge 2$, let $q_1, \dots, q_{\ell - 1}$ be the new vertices of the $i$-th closed walk in order, and $q_0 = q_\ell = v_0$. Exactly two steps go from $q_j$ ($0 < j < \ell$): one to $q_{j-1}$ and one to $q_{j+1}$. A reduced walk that arrives at $q_j$ from $q_{j-1}$ cannot return by the inverse step, so it goes on to $q_{j+1}$, and likewise in the other direction. So a piece that starts towards $q_1$ runs through $q_1, q_2, \dots$ to $v_0$ and reads $h_i$, and a piece that starts towards $q_{\ell-1}$ reads $h_i^{-1}$. Hence the value of the label of $Z$ is a product of elements $h_i^{\pm 1}$, and $L(W, v_0) \subseteq H$.
+
+  *A fold keeps the subgroup.* Let $\Delta'$ be obtained from $\Delta$ by folding $e'$ onto $e$, where $e$ and $e'$ have the label $x$ and the same start $u$, and ends $v = \omega(e)$, $v' = \omega(e')$; let $\pi \colon \Delta \to \Delta'$ be the morphism. Since $\pi$ carries closed walks at the base to closed walks at the base with the same label, $L(\Delta) \subseteq L(\Delta')$.
+
+  Conversely let $Z'$ be a closed walk at the base in $\Delta'$, with steps $s_1', \dots, s_r'$. The edges of $\Delta'$ are the edges of $\Delta$ other than $e'$, so each $s_i'$ is also a step $s_i$ of $\Delta$, from a vertex $a_i$ to a vertex $b_i$, reading the same letter. In $\Delta$ these steps need not follow one another, but $\pi(b_i) = \pi(a_{i+1})$, and $\pi(a_1) = \pi(v_0) = \pi(b_r)$. Two different vertices of $\Delta$ have the same image only if they are $v$ and $v'$. Let $D$ be the walk from $v$ to $v'$ made of the steps $(e, -1)$ and $(e', 1)$; its label is $x^{-1}x$, and so is the label of its inverse, which goes from $v'$ to $v$. Now form a walk in $\Delta$: start at $v_0$; whenever the vertex reached is not the start of the next step, insert $D$ or its inverse; after $s_r$ insert it once more if $b_r \ne v_0$. The result is a closed walk at $v_0$ in $\Delta$ whose label is that of $Z'$ with some pairs $x^{-1}x$ inserted. It has the same value. So $L(\Delta') \subseteq L(\Delta)$.
+
+  If $v = v'$ nothing is inserted. If $e$ and $e'$ have a common end and starts $u, u'$, the same argument applies with the detour $(e, 1), (e', -1)$ from $u$ to $u'$, which reads $x\,x^{-1}$.
+
+  By induction on the number of folds, every graph met has the subgroup $H$. $\blacksquare$
+source:
+  path: lessons/groups/free/14-schreier-index-formula.md
+  first: 593
+  last: 613
+cited_uses:
+- atom: grp.free.labelled-graph
+  citation: '[[grp.free.labelled-graph]] (deleting a backtrack keeps the value).'
+legacy_target: grp.free.folding
+references:
+- grp.free.labelled-graph
+annotations:
+  uses_note:
+  - '[[grp.free.labelled-graph]] (deleting a backtrack keeps the value).'
+  packaging:
+  - Direct; induction on the number of folds.

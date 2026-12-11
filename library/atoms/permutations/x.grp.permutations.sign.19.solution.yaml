@@ -1,0 +1,38 @@
+id: x.grp.permutations.sign.19.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  (a) $\sigma \cdot \Delta = \operatorname{sgn}(\sigma)\Delta$ (Proof D), and the action preserves products, so $\sigma \cdot \Delta^2 = \operatorname{sgn}(\sigma)^2\Delta^2 = \Delta^2$. And $\sigma \cdot \Delta = \Delta$ exactly when $\operatorname{sgn}(\sigma) = 1$, because $\Delta \ne 0$ and $\Delta \ne -\Delta$.
+
+  (b) $g = x_1^2 x_2 + x_2^2 x_3 + x_3^2 x_1$. The even permutations of $S_3$ are $e$, $(1\,2\,3)$ and $(1\,3\,2) = (1\,2\,3)^2$, and $(1\,2\,3)$ puts $x_2, x_3, x_1$ for $x_1, x_2, x_3$, which sends $g$ to $x_2^2 x_3 + x_3^2 x_1 + x_1^2 x_2 = g$; so all three fix $g$. But $(1\,2) \cdot g = x_2^2 x_1 + x_1^2 x_3 + x_3^2 x_2 \ne g$, and $g$ is not a multiple of $\Delta$, since $(1\,2)$ sends $\Delta$ to $-\Delta$ and $g$ to a polynomial other than $-g$. In fact $g = \tfrac12\big(e_1 e_2 - 3e_3 - \Delta\big)$, where $e_1 = x_1 + x_2 + x_3$, $e_2 = x_1x_2 + x_1x_3 + x_2x_3$ and $e_3 = x_1x_2x_3$ are symmetric.
+
+  (c) *Conjecture.* A polynomial $f$ is fixed by every even permutation exactly when $f = S + \Delta T$ with $S$ and $T$ symmetric.
+
+  *Proof.* If $f = S + \Delta T$, then $\sigma \cdot f = S + \operatorname{sgn}(\sigma)\Delta T$, which is $f$ for even $\sigma$. Conversely, let $f$ be fixed by every even permutation. For $n = 1$ every polynomial is symmetric and $\Delta = 1$; let $n \ge 2$ and $t = (1\,2)$. Put
+
+  $$S = \tfrac12 (f + t \cdot f), \qquad R = \tfrac12 (f - t \cdot f), \qquad f = S + R .$$
+
+  For even $\sigma$: $\sigma \cdot f = f$, and $\sigma \cdot (t \cdot f) = (\sigma t) \cdot f = t \cdot \big((t\sigma t) \cdot f\big) = t \cdot f$, since $t\sigma t$ is even and $t^{-1} = t$. For odd $\sigma$: $\sigma t$ and $t\sigma$ are even, so $\sigma \cdot f = t \cdot ((t\sigma) \cdot f) = t \cdot f$ and $\sigma \cdot (t \cdot f) = (\sigma t) \cdot f = f$. Hence $\sigma \cdot S = S$ for every $\sigma$, and $\sigma \cdot R = \operatorname{sgn}(\sigma) R$.
+
+  Now fix $i < j$. Let $\bar R$ be the polynomial obtained from $R$ by putting $x_i$ for $x_j$. The transposition $(i\,j)$ sends $R$ to $-R$; putting $x_i$ for $x_j$ in $(i\,j) \cdot R$, both of the places that $(i\,j)$ exchanged now hold $x_i$, so the result is $\bar R$; doing the same to $-R$ gives $-\bar R$. So $\bar R = -\bar R$ and $\bar R = 0$. Regard $R$ as a polynomial in $x_j$ with coefficients polynomials in the other variables: it vanishes at $x_j = x_i$, so it is divisible by $x_j - x_i$, which is monic of degree one in $x_j$. The $n(n-1)/2$ polynomials $x_j - x_i$ are irreducible, and no two are rational multiples of each other; polynomials over $\mathbb{Q}$ have unique factorisation, so their product $\Delta$ divides $R$: $R = \Delta T$. Finally, for every $\sigma$, $\operatorname{sgn}(\sigma)\Delta T = \sigma \cdot R = (\sigma \cdot \Delta)(\sigma \cdot T) = \operatorname{sgn}(\sigma)\Delta\,(\sigma \cdot T)$, and cancelling $\operatorname{sgn}(\sigma)\Delta \ne 0$ gives $\sigma \cdot T = T$. So $T$ is symmetric and $f = S + \Delta T$. $\blacksquare$
+
+  *What else a reader might find.* The decomposition is unique: if $S + \Delta T = 0$ with $S, T$ symmetric, applying $t$ gives $S - \Delta T = 0$, so $S = 0$ and $T = 0$. $\Delta^2$, being symmetric, is a polynomial in $e_1, e_2, e_3$; for $n = 3$ it is $e_1^2 e_2^2 - 4e_2^3 - 4e_1^3 e_3 + 18e_1e_2e_3 - 27e_3^2$, the discriminant of a cubic. The halving needs $2$ to be invertible: over a field in which $1 + 1 = 0$, $\Delta = -\Delta$ and part (a) fails.
+source:
+  path: lessons/groups/permutations/05-sign.md
+  first: 984
+  last: 1015
+solves: x.grp.permutations.sign.19
+techniques:
+- atom: tech.average-over-the-group
+  citation: '[[tech.average-over-the-group]].'
+references:
+- grp.permutations.sign.proof-act-on-the-difference-product
+- tech.average-over-the-group
+annotations:
+  technique_note:
+  - '[[tech.average-over-the-group]].'
+  related_uses:
+  - The averaging $S = \tfrac12(f + t \cdot f)$ over the two cosets of the even permutations is the same
+    move as the averaging that produces an invariant inner product or a projection in representation theory;
+    [[grp.permutations.sign.proof-act-on-the-difference-product]] is the action used.

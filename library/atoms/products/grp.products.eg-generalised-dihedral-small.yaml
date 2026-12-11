@@ -1,0 +1,20 @@
+id: grp.products.eg-generalised-dihedral-small
+kind: example
+cluster: products
+status: draft
+body: |-
+  **Example (small generalised dihedral groups).** Apply [[grp.products.generalised-dihedral]] to five abelian groups $A$.
+
+  - $A = C_2$: every element has square $e$, so $\operatorname{Dih}(C_2) = C_2 \times C_2$, a Klein four-group. This is $D_2$.
+  - $A = V_4$: again every square is $e$, so $\operatorname{Dih}(V_4) = V_4 \times C_2$, an abelian group of order $8$ in which every element other than $e$ has order $2$.
+  - $A = C_3$: $\operatorname{Dih}(C_3) \cong D_3 \cong S_3$, with trivial centre, since $A[2]$ is trivial.
+  - $A = C_4$: $\operatorname{Dih}(C_4) \cong D_4$, with centre $A[2]$ of order $2$.
+  - $A = C_4 \times C_2$: a group of order $16$. Its centre is $A[2]$, the four elements of $C_4 \times C_2$ of order at most $2$. It is not a new group: sending $\bigl((x, y), h\bigr)$ to $\bigl((x, h), y\bigr)$ is an isomorphism $\operatorname{Dih}(C_4 \times C_2) \to \operatorname{Dih}(C_4) \times C_2 \cong D_4 \times C_2$. The reason is that inversion does nothing to the factor $C_2$, so that factor is central and splits off.
+
+  The last item is an instance of a general rule: if $B$ has $b^2 = e$ for all $b$, then $\operatorname{Dih}(A \times B) \cong \operatorname{Dih}(A) \times B$, by the same map.
+source:
+  path: lessons/groups/products/10-semidirect-families.md
+  first: 579
+  last: 589
+references:
+- grp.products.generalised-dihedral

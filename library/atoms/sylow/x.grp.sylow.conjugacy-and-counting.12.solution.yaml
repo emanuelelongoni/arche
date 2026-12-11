@@ -1,0 +1,37 @@
+id: x.grp.sylow.conjugacy-and-counting.12.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  *Every Sylow $p$-subgroup $P$ of $G$ lies in $N$.* Since $N$ is normal, $PN$ is a subgroup of $G$ containing $N$, and $PN/N \cong P/(P \cap N)$ by the second isomorphism theorem ([[grp.homs.second-isomorphism]]). So $|PN/N|$ divides $|P|$ and is a power of $p$. Also $PN/N$ is a subgroup of $G/N$, so $|PN/N|$ divides $[G : N]$, which is prime to $p$. A power of $p$ dividing a number prime to $p$ is $1$. So $PN = N$, that is, $P \le N$.
+
+  *$\operatorname{Syl}_p(G) \subseteq \operatorname{Syl}_p(N)$.* A Sylow $p$-subgroup $P$ of $G$ is a $p$-subgroup of $N$ by the first part, and a $p$-subgroup of $N$ containing it is a $p$-subgroup of $G$ containing it, so equals it.
+
+  *$\operatorname{Syl}_p(N) \subseteq \operatorname{Syl}_p(G)$.* Let $Q$ be a Sylow $p$-subgroup of $N$. By (F1), $Q \le P$ for some Sylow $p$-subgroup $P$ of $G$. By the first part $P \le N$, so $P$ is a $p$-subgroup of $N$ containing $Q$, and $P = Q$. $\blacksquare$
+
+  *A second solution, by orders and conjugacy.* $|N| = |G|/[G:N]$ is divisible by $p^n$, the full power of $p$ in $|G|$. Let $Q$ be a Sylow $p$-subgroup of $N$; one exists by (F1) applied in $N$. It has order $p^n$ ([[grp.sylow.maximal-has-full-order]] in $N$) and is a Sylow $p$-subgroup of $G$ by (F3). Any Sylow $p$-subgroup of $G$ is $gQg^{-1}$ for some $g$ ([[grp.sylow.conjugacy]]), and $gQg^{-1} \le gNg^{-1} = N$. Such a subgroup $gQg^{-1}$ has order $p^n$, the full power of $p$ in $|N|$, so it is a Sylow $p$-subgroup of $N$ by (F3) applied in $N$. So every Sylow $p$-subgroup of $G$ lies in $N$ and is one of $N$, and every Sylow $p$-subgroup of $N$ is one of $G$: $\operatorname{Syl}_p(N) = \operatorname{Syl}_p(G)$.
+source:
+  path: lessons/groups/sylow/03-conjugacy-and-counting.md
+  first: 887
+  last: 906
+solves: x.grp.sylow.conjugacy-and-counting.12
+techniques:
+- atom: tech.slide-across-the-diamond
+  citation: '[[tech.slide-across-the-diamond]], [[tech.squeeze-by-coprime-divisibility]].'
+- atom: tech.squeeze-by-coprime-divisibility
+  citation: '[[tech.slide-across-the-diamond]], [[tech.squeeze-by-coprime-divisibility]].'
+references:
+- grp.homs.second-isomorphism
+- grp.sylow.conjugacy
+- grp.sylow.frattini-argument
+- grp.sylow.maximal-has-full-order
+- grp.sylow.normaliser-p-elements
+- tech.slide-across-the-diamond
+- tech.squeeze-by-coprime-divisibility
+annotations:
+  technique_note:
+  - '[[tech.slide-across-the-diamond]], [[tech.squeeze-by-coprime-divisibility]].'
+  related_uses:
+  - The same squeeze is Proof B of [[grp.sylow.normaliser-p-elements]], where the normal subgroup is $S$
+    and the group is $N_G(S)$. With $p = 2$ and $N$ of odd index it says that all elements of order a
+    power of $2$ lie in $N$. Sylow subgroups of normal subgroups in general are behind [[grp.sylow.frattini-argument]].

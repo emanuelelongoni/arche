@@ -1,0 +1,57 @@
+id: grp.foundations.subgroup-lattice-of-cyclic.proof-pull-back-to-the-integers
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof B of the theorem on the lattice: carry the lattice of $\mathbb{Z}$ across.**
+
+  *Idea.* Send each subgroup $H$ to its set of exponents $E_H$. This is an order isomorphism from $\operatorname{Sub}(G)$ onto the subgroups of $\mathbb{Z}$ that contain $n\mathbb{Z}$, and those are already known: the $c\mathbb{Z}$ with $c \mid n$.
+
+  For $H \le G$ let $E_H = \lbrace k : g^k \in H \rbrace$, a subgroup of $\mathbb{Z}$ (Proof B of [[grp.foundations.subgroups-of-cyclic]]). It contains $n\mathbb{Z}$, since $g^{nt} = e \in H$.
+
+  *The matching.* For a subgroup $E$ of $\mathbb{Z}$ containing $n\mathbb{Z}$, put $H_E = \lbrace g^k : k \in E \rbrace$. It is a subgroup of $G$: it contains $g^0 = e$, and $g^k (g^l)^{-1} = g^{k - l}$ with $k - l \in E$ ([[grp.foundations.subgroup-tests]]). Then $H_{E_H} = H$, because every element of $H$ is $g^k$ for some $k$, and that $k$ lies in $E_H$. And $E_{H_E} = E$: if $k \in E$ then $g^k \in H_E$, so $E \subseteq E_{H_E}$; if $g^k \in H_E$, then $g^k = g^l$ for some $l \in E$, so $n \mid k - l$ ([[grp.foundations.distinct-powers]]), and $k \in l + n\mathbb{Z} \subseteq E$. So $H \mapsto E_H$ is a bijection, with inverse $E \mapsto H_E$. Both maps preserve inclusion, by their definitions. So $H \mapsto E_H$ is an order isomorphism from $(\operatorname{Sub}(G), \subseteq)$ onto the subgroups of $\mathbb{Z}$ containing $n\mathbb{Z}$, ordered by inclusion.
+
+  *The subgroups of $\mathbb{Z}$ containing $n\mathbb{Z}$.* By [[grp.foundations.subgroups-of-z]] each is $c\mathbb{Z}$ for exactly one $c \ge 0$, and $n\mathbb{Z} \subseteq c\mathbb{Z}$ exactly when $c \mid n$ (part 1 of [[grp.foundations.lattice-of-z]]); since $n \ne 0$, this excludes $c = 0$. So they are the $c\mathbb{Z}$ with $c \in D(n)$, and $c\mathbb{Z} \subseteq c'\mathbb{Z}$ exactly when $c' \mid c$. Moreover $H_{c\mathbb{Z}} = \lbrace g^{ct} \rbrace = \langle g^c \rangle$.
+
+  *Part 1.* $E_{\langle g^a \rangle}$ consists of the $k$ with $g^k = g^{at}$ for some $t$, that is, with $k - at \in n\mathbb{Z}$ for some $t$ ([[grp.foundations.distinct-powers]]); so it is $a\mathbb{Z} + n\mathbb{Z} = \gcd(n, a)\,\mathbb{Z}$ (part 3 of [[grp.foundations.lattice-of-z]]). Hence $\langle g^a \rangle \subseteq \langle g^b \rangle$ iff $\gcd(n, a)\mathbb{Z} \subseteq \gcd(n, b)\mathbb{Z}$ iff $\gcd(n, b) \mid \gcd(n, a)$.
+
+  *Part 3, indexing by exponent.* $c \mapsto c\mathbb{Z} \mapsto H_{c\mathbb{Z}} = \langle g^c \rangle$ is a composite of order isomorphisms, the first from $D(n)$ onto the subgroups containing $n\mathbb{Z}$ under reverse inclusion (part 5 of [[grp.foundations.lattice-of-z]], restricted), the second the matching above. Part 2 and the indexing by order then follow from $|\langle g^c \rangle| = n/c$ as in Proof A.
+
+  *Part 4.* $E_{A \cap B} = E_A \cap E_B$, since $g^k$ lies in $A \cap B$ exactly when it lies in both. For $c, c' \in D(n)$ this gives $\langle g^c \rangle \cap \langle g^{c'} \rangle = H_{c\mathbb{Z} \cap c'\mathbb{Z}} = \langle g^{\operatorname{lcm}(c, c')} \rangle$ (part 2 of [[grp.foundations.lattice-of-z]]). The join $c\mathbb{Z} \vee c'\mathbb{Z} = \gcd(c, c')\mathbb{Z}$ in $\operatorname{Sub}(\mathbb{Z})$ contains $n\mathbb{Z}$, so it is also the join among the subgroups containing $n\mathbb{Z}$; the matching is an order isomorphism, so it carries this join to the join in $\operatorname{Sub}(G)$ ([[grp.foundations.order-isomorphism-preserves-bounds]]): $\langle g^c \rangle \vee \langle g^{c'} \rangle = \langle g^{\gcd(c, c')} \rangle$. The formulas for orders follow, since $|\langle g^c \rangle| = n/c$ and the indexings correspond. $\blacksquare$
+source:
+  path: lessons/groups/foundations/11-subgroups-of-cyclic.md
+  first: 272
+  last: 293
+cited_uses:
+- atom: grp.foundations.distinct-powers
+  citation: Proof B of [[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.subgroup-tests]], [[grp.foundations.distinct-powers]],
+    [[grp.foundations.subgroups-of-z]], [[grp.foundations.lattice-of-z]], [[grp.foundations.order-isomorphism-preserves-bounds]].
+- atom: grp.foundations.lattice-of-z
+  citation: Proof B of [[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.subgroup-tests]], [[grp.foundations.distinct-powers]],
+    [[grp.foundations.subgroups-of-z]], [[grp.foundations.lattice-of-z]], [[grp.foundations.order-isomorphism-preserves-bounds]].
+- atom: grp.foundations.order-isomorphism-preserves-bounds
+  citation: Proof B of [[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.subgroup-tests]], [[grp.foundations.distinct-powers]],
+    [[grp.foundations.subgroups-of-z]], [[grp.foundations.lattice-of-z]], [[grp.foundations.order-isomorphism-preserves-bounds]].
+- atom: grp.foundations.subgroup-tests
+  citation: Proof B of [[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.subgroup-tests]], [[grp.foundations.distinct-powers]],
+    [[grp.foundations.subgroups-of-z]], [[grp.foundations.lattice-of-z]], [[grp.foundations.order-isomorphism-preserves-bounds]].
+- atom: grp.foundations.subgroups-of-cyclic
+  citation: Proof B of [[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.subgroup-tests]], [[grp.foundations.distinct-powers]],
+    [[grp.foundations.subgroups-of-z]], [[grp.foundations.lattice-of-z]], [[grp.foundations.order-isomorphism-preserves-bounds]].
+- atom: grp.foundations.subgroups-of-z
+  citation: Proof B of [[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.subgroup-tests]], [[grp.foundations.distinct-powers]],
+    [[grp.foundations.subgroups-of-z]], [[grp.foundations.lattice-of-z]], [[grp.foundations.order-isomorphism-preserves-bounds]].
+legacy_target: grp.foundations.subgroup-lattice-of-cyclic
+references:
+- grp.foundations.distinct-powers
+- grp.foundations.lattice-of-z
+- grp.foundations.order-isomorphism-preserves-bounds
+- grp.foundations.subgroup-tests
+- grp.foundations.subgroups-of-cyclic
+- grp.foundations.subgroups-of-z
+annotations:
+  uses_note:
+  - Proof B of [[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.subgroup-tests]], [[grp.foundations.distinct-powers]],
+    [[grp.foundations.subgroups-of-z]], [[grp.foundations.lattice-of-z]], [[grp.foundations.order-isomorphism-preserves-bounds]].
+  packaging:
+  - 'Direct: an order isomorphism onto a lattice already known.'

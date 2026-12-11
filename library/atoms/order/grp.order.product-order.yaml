@@ -1,0 +1,19 @@
+id: grp.order.product-order
+kind: definition
+cluster: order
+status: draft
+body: |-
+  **Definition (product order).** Let $(P_i)_{i \in I}$ be a family of posets ([[grp.order.family]]). On the Cartesian product $\prod_{i \in I} P_i$ ([[grp.order.cartesian-product]]) put
+
+  $$x \le y \iff x_i \le y_i \text{ for every } i \in I .$$
+
+  This is a partial order, checked one coordinate at a time. It is reflexive because each $x_i \le x_i$. It is antisymmetric because $x \le y$ and $y \le x$ give $x_i = y_i$ for every $i$, and two families with the same value at every index are equal. It is transitive because $x_i \le y_i$ and $y_i \le z_i$ give $x_i \le z_i$ for every $i$. Each projection $\pi_j \colon \prod_i P_i \to P_j$ is order-preserving.
+
+  For $I = [n]$ the rule reads $(x_1, \dots, x_n) \le (y_1, \dots, y_n)$ iff $x_i \le y_i$ for each $i$. Two cases recur: $\lbrace 0, 1 \rbrace^n$, with $0 < 1$ in each factor; and products of finite chains $\lbrace 0, 1, \dots, a_1 \rbrace \times \dots \times \lbrace 0, 1, \dots, a_k \rbrace$ with the usual order in each factor. The product order is not total once two factors each have two distinct comparable elements: in $\lbrace 0, 1 \rbrace^2$ the elements $(1, 0)$ and $(0, 1)$ are incomparable. It is not the lexicographic order, which compares first coordinates first and is total when every factor is.
+source:
+  path: lessons/groups/order/05-order-isomorphism.md
+  first: 204
+  last: 212
+references:
+- grp.order.cartesian-product
+- grp.order.family

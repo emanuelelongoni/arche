@@ -1,0 +1,29 @@
+id: x.grp.permutations.generators-of-sn.07.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answers.** $3$ for $n = 3$; $16$ for $n = 4$.
+
+  By [[grp.permutations.transposition-graph]], a set of transpositions generates exactly when its graph on the $n$ points is connected.
+
+  For $n = 3$ there are $3$ transpositions, and $3$ ways to choose $2$ of them. Any two share a point, so the graph is a path through all three points; all $3$ sets generate.
+
+  For $n = 4$ there are $6$ transpositions and $\binom{6}{3} = 20$ sets of $3$. Count the ones whose graph is disconnected. If the graph is disconnected, its components split the $4$ points into at least two parts, and every edge lies inside one part. Parts of sizes $2, 2$ allow at most $2$ edges, parts of sizes $2, 1, 1$ at most $1$, and parts of sizes $1, 1, 1, 1$ none; only sizes $3, 1$ allow $3$ edges, and then the three edges are all three pairs from the part of size $3$, a triangle. There are $4$ such sets, one for each choice of the isolated point. So $20 - 4 = 16$ sets generate.
+source:
+  path: lessons/groups/permutations/04-generators-of-sn.md
+  first: 591
+  last: 610
+solves: x.grp.permutations.generators-of-sn.07
+techniques: []
+references:
+- grp.permutations.transposition-graph
+- x.grp.permutations.generators-of-sn.20
+annotations:
+  technique_note:
+  - None from the registry. The count subtracts the bad cases from all cases, after the graph criterion
+    has turned the group question into a question about graphs.
+  related_uses:
+  - The numbers $3$ and $16$ are $n^{n-2}$, the number of trees on $n$ labelled points; for $n = 5$ the
+    count is $125$. The same numbers return in Exercise 20, where trees count the shortest factorisations
+    of an $n$-cycle ([[x.grp.permutations.generators-of-sn.20]]).

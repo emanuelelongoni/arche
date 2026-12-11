@@ -1,0 +1,328 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.zoo.a5-and-s5",
+    "title": "The groups A_5 and S_5",
+    "cluster": "grp.zoo",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.permutations.cycle-decomposition",
+        "reason": "Proof A of the theorem on the classes of S_5 sorts the permutations of five points by the lengths of their disjoint cycles."
+      },
+      {
+        "id": "grp.permutations.order-from-cycle-type",
+        "reason": "The theorems on classes read the order of each element off its cycle type as a least common multiple; so do Exercises 3 and 15."
+      },
+      {
+        "id": "grp.permutations.conjugacy-is-cycle-type",
+        "reason": "Proof A of the theorem on the classes of S_5 identifies the classes with the seven cycle types; both proofs on the classes of A_5 start from the classes of S_5."
+      },
+      {
+        "id": "grp.permutations.conjugation-relabels",
+        "reason": "Every centraliser in the lesson is found with the rule that conjugating a cycle by s applies s to its entries; so are the conjugators between 5-cycles and the computations in Proof B on the normal subgroups of A_5."
+      },
+      {
+        "id": "grp.permutations.sign",
+        "reason": "A_5 is the kernel of the sign on S_5; the proof on the normal subgroups of S_5 restricts the sign to a normal subgroup."
+      },
+      {
+        "id": "grp.permutations.alternating-group",
+        "reason": "The data sheets use that A_5 is a normal subgroup of S_5 of index 2 and order 60."
+      },
+      {
+        "id": "grp.permutations.sign-of-a-cycle",
+        "reason": "The theorem on the classes of S_5 sorts the cycle types into even and odd ones, using that a cycle of length k has sign (-1)^(k-1)."
+      },
+      {
+        "id": "grp.permutations.splitting-by-centraliser",
+        "reason": "Proof B on the classes of A_5 decides which classes of S_5 split in A_5 by looking for an odd permutation in a centraliser."
+      },
+      {
+        "id": "grp.permutations.an-generated-by-3-cycles",
+        "reason": "Proof B on the normal subgroups of A_5 ends by catching all 3-cycles, which generate A_5; Exercise 10 ends the same way; the solution of Exercise 16 uses it to show that the image of A_5 in S_6 consists of even permutations."
+      },
+      {
+        "id": "grp.permutations.generators-of-sn",
+        "reason": "The data sheet of S_5 quotes that (1 2) and (1 2 3 4 5) generate S_5."
+      },
+      {
+        "id": "grp.permutations.aut-of-sn",
+        "reason": "The data sheet of S_5 quotes that every automorphism of S_5 is inner."
+      },
+      {
+        "id": "grp.actions.orbit-stabiliser",
+        "reason": "Class sizes are computed as indices of centralisers (Proof B on S_5, Proof A on A_5); the order of the rotation group of the icosahedron is computed from the vertices; orbit sizes divide the group order in the proof on subgroups of order 12."
+      },
+      {
+        "id": "grp.actions.stabilisers-conjugate",
+        "reason": "The proof on the automorphisms of A_5 uses that conjugating the stabiliser of i by s gives the stabiliser of s(i)."
+      },
+      {
+        "id": "grp.actions.n-factorial",
+        "reason": "Proof A on the missing orders sends A_5 to S_4, S_3 or S_2 by its action on the cosets of a supposed subgroup, with kernel inside that subgroup; Exercises 11 and 12 do the same."
+      },
+      {
+        "id": "grp.actions.class-equation",
+        "reason": "The theorems on classes state the class equations 60 = 1 + 15 + 20 + 12 + 12 and 120 = 1 + 10 + 15 + 20 + 20 + 30 + 24."
+      },
+      {
+        "id": "grp.actions.cauchy",
+        "reason": "The proof of the list of subgroups of A_5 finds an element of order 3 in a subgroup of order 6 and one of order 5 in a subgroup of order 10."
+      },
+      {
+        "id": "grp.cosets.lagrange",
+        "reason": "The order of a normal subgroup divides the order of the group (the pair, Proof A on the normal subgroups of A_5); the list of subgroups runs over the divisors of 60."
+      },
+      {
+        "id": "grp.cosets.index-two-normal",
+        "reason": "Part 1 of the proof on S_5 uses that a subgroup of index 2 is normal, so that it is A_5; in the list of subgroups, the subgroup of order 3 (or 5) of a subgroup of order 6 (or 10) is normal in it; the solution of Exercise 14 uses that H ∩ A_5, of index 2 in H, is normal in H."
+      },
+      {
+        "id": "grp.cosets.normal-union-of-classes",
+        "reason": "The pair and Proof A on the normal subgroups of A_5 use that a normal subgroup is a union of conjugacy classes."
+      },
+      {
+        "id": "grp.cosets.normaliser",
+        "reason": "The list of subgroups identifies the subgroups of orders 6 and 10 as normalisers, and the subgroups of order 20 of S_5 likewise."
+      },
+      {
+        "id": "grp.cosets.centraliser",
+        "reason": "The theorems on classes give the centraliser of each class representative."
+      },
+      {
+        "id": "grp.zoo.index-two-subgroup-contains-squares",
+        "reason": "Proof B on the missing orders uses that a subgroup of index 2 contains every square; the solution of Exercise 5 recalls the fact under Where else, to read part (b) as saying that the squares in S_5 are exactly the elements of A_5."
+      },
+      {
+        "id": "grp.sylow.counting",
+        "reason": "Proof B on the missing orders and the proof on the subgroups of order 20 of S_5 use that the number of subgroups of order 5 in a group of order 20 divides 4 and is 1 modulo 5."
+      },
+      {
+        "id": "grp.sylow.order-pq",
+        "reason": "Proof B on the missing orders uses that a group of order 15 is cyclic."
+      },
+      {
+        "id": "grp.homs.injective-iff-trivial-kernel",
+        "reason": "The proof on the normal subgroups of S_5 restricts the sign to a normal subgroup N meeting A_5 trivially, and concludes that N has at most two elements."
+      },
+      {
+        "id": "grp.homs.simple-group",
+        "reason": "The theorem on the normal subgroups of A_5 says that A_5 is simple in the sense defined there."
+      },
+      {
+        "id": "grp.homs.conjugation-automorphism",
+        "reason": "The theorem on the automorphisms of A_5 is about the automorphisms of A_5 given by conjugation by elements of S_5."
+      },
+      {
+        "id": "grp.solvable.derived-subgroup",
+        "reason": "The derived subgroups of A_5 and S_5 are found using that the derived subgroup is a normal subgroup, contained in every normal subgroup with abelian quotient."
+      },
+      {
+        "id": "grp.solvable.solvable-group",
+        "reason": "The example on series and the false statement on proper subgroups use the definition of a solvable group."
+      },
+      {
+        "id": "grp.sylow.no-simple-below-60",
+        "reason": "The data sheet of A_5 quotes that no non-abelian simple group has order below 60."
+      },
+      {
+        "id": "grp.sylow.simple-of-order-60",
+        "reason": "The data sheet of A_5 quotes that every simple group of order 60 is isomorphic to A_5."
+      },
+      {
+        "id": "grp.linear.psl2-f5-is-a5",
+        "reason": "The data sheet of A_5 quotes the model PSL_2(F_5); the solution of Exercise 16 mentions the same model acting on six points."
+      },
+      {
+        "id": "grp.zoo.a4",
+        "reason": "The pair starts from the class sizes of A_4; the subgroups of order 12 of A_5 are copies of A_4."
+      },
+      {
+        "id": "grp.zoo.a4-normal-subgroups",
+        "reason": "The pair uses that V is normal in A_4."
+      },
+      {
+        "id": "grp.permutations.a4-no-subgroup-of-order-6",
+        "reason": "The proof of the list of subgroups shows a subgroup of order 6 of A_5 is maximal, using that A_4 has no subgroup of order 6."
+      },
+      {
+        "id": "grp.zoo.dn",
+        "reason": "The subgroups of order 10 of A_5 are identified with D_5, the symmetry group of a regular pentagon."
+      },
+      {
+        "id": "grp.zoo.s3",
+        "reason": "The subgroups of order 6 of A_5 are identified with S_3."
+      },
+      {
+        "id": "grp.zoo.v4",
+        "reason": "The subgroups of order 4 of A_5 are Klein four-groups."
+      },
+      {
+        "id": "grp.foundations.exponent-two-abelian",
+        "reason": "The proof of the list of subgroups uses that a group in which every element squares to the identity is abelian, for a subgroup of order 4."
+      }
+    ],
+    "techniques": [
+      "tech.count-by-successive-choices",
+      "tech.act-by-conjugation-on-elements",
+      "tech.conjugate-by-relabelling",
+      "tech.build-normal-subgroups-from-classes",
+      "tech.commutate-to-shrink-support",
+      "tech.catch-one-generator-and-conjugate",
+      "tech.reach-a-known-generating-set",
+      "tech.act-on-cosets",
+      "tech.compare-the-order-with-n-factorial",
+      "tech.narrow-the-sylow-count",
+      "tech.count-elements-by-order",
+      "tech.orbit-sizes-divide-the-order",
+      "tech.compute-order-by-orbit-and-stabiliser",
+      "tech.build-a-set-to-act-on",
+      "tech.identify-by-a-faithful-action-and-order",
+      "tech.act-by-conjugation-on-subgroups",
+      "tech.list-the-possible-kernels",
+      "tech.transport-structure-along-an-isomorphism"
+    ],
+    "connections": [
+      {
+        "from": "grp.zoo.a5-normal-subgroups",
+        "rel": "equivalent-to",
+        "to": "grp.permutations.a5-simple",
+        "reason": "Both say that the only normal subgroups of A_5 are 1 and A_5. This lesson proves it twice, from class sizes and by catching a 3-cycle; the permutations cluster owns the statement and its general form for n at least 5."
+      },
+      {
+        "from": "grp.zoo.a5-normal-subgroups",
+        "rel": "contrasts-with",
+        "to": "grp.zoo.a4-normal-subgroups",
+        "reason": "The same test on class sizes (a union of classes containing the identity, of size dividing the order) leaves the candidate 1 + 3 = 4 in A_4, which is the normal subgroup V, and leaves no candidate between 1 and 60 in A_5."
+      },
+      {
+        "from": "grp.zoo.a5-classes",
+        "rel": "specialises",
+        "to": "grp.permutations.class-splitting-in-an",
+        "reason": "The parts of the cycle type 5 are odd and pairwise distinct, and its class splits into two classes of 12; the type 3+1+1 repeats the part 1 and the type 2+2+1 has an even part, and their classes do not split."
+      },
+      {
+        "from": "grp.zoo.a5-missing-subgroup-orders",
+        "rel": "same-idea-as",
+        "to": "grp.permutations.a4-no-subgroup-of-order-6",
+        "reason": "In Proof B, a subgroup of order 30 would have index 2 and so contain every square, hence all 45 elements of odd order, the identity included; a subgroup of order 6 of A_4 would contain all 8 squares of order 3 in the same way."
+      },
+      {
+        "from": "grp.zoo.a5-icosahedron",
+        "rel": "specialises",
+        "to": "grp.linear.finite-subgroups-of-so3",
+        "reason": "The rotation group of the icosahedron is the icosahedral group of order 60 in the list of finite rotation groups of space."
+      },
+      {
+        "from": "grp.zoo.a5-icosahedron",
+        "rel": "same-idea-as",
+        "to": "grp.actions.dodecahedron-is-a5",
+        "reason": "The dodecahedron with corners at the 20 face centres of the icosahedron has the same rotations. The first of the two proofs planned there acts on the same five inscribed cubes as the proof here, but identifies the image by the cycle types of the rotations, which put all twenty 3-cycles in it, instead of by its order; the second goes through the classes and simplicity."
+      },
+      {
+        "from": "grp.zoo.a5-automorphisms",
+        "rel": "same-idea-as",
+        "to": "grp.zoo.a4-automorphisms",
+        "reason": "In both, an automorphism permutes the point stabilisers (of order 12 in A_5, of order 3 in A_4), which gives a permutation of the points, and conjugation by that permutation agrees with the automorphism."
+      },
+      {
+        "from": "grp.zoo.s5-normal-subgroups-and-subgroups",
+        "rel": "specialises",
+        "to": "grp.permutations.normal-subgroups-of-sn",
+        "reason": "It is the case n = 5 of the theorem that the normal subgroups of S_n for n at least 5 are 1, A_n and S_n, proved here by intersecting with A_5."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/a5_s5.py"
+      ],
+      "attack": {
+        "date": "2026-12-05",
+        "objections": 22,
+        "open": 0,
+        "note": "two rounds: round 1 read the whole lesson (2 error, 3 gap, 5 unclear, 5 nit; objection 14, called nit/gap, counted as gap); round 2 the units changed in round 1 (2 unclear, 5 nit); all fixed"
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 123,
+      "last": 129,
+      "text": "# The groups $A_5$ and $S_5$\n\nThroughout, permutations act on the points $1, 2, 3, 4, 5$ and compose right to left: $(\\sigma\\tau)(i) = \\sigma(\\tau(i))$. A *double transposition* is a product of two disjoint transpositions, such as $(1\\,2)(3\\,4)$. For a permutation group $G$ on the five points and a point $i$, $G_i$ is the stabiliser of $i$ in $G$. $D_n$ is the dihedral group of order $2n$.\n\n## Two cases first"
+    },
+    {
+      "first": 161,
+      "last": 162,
+      "text": "## Statements"
+    },
+    {
+      "first": 277,
+      "last": 278,
+      "text": "## Proofs"
+    },
+    {
+      "first": 525,
+      "last": 526,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 581,
+      "last": 582,
+      "text": "## Exercises"
+    },
+    {
+      "first": 914,
+      "last": 995,
+      "text": "## Techniques in this lesson\n\n**[[tech.build-normal-subgroups-from-classes]]: a normal subgroup is a union of classes, with total size dividing the order.** Used in the pair and in Proof A of [[grp.zoo.a5-normal-subgroups]]. Where else: [[grp.zoo.s4-normal-series]], [[grp.zoo.a4-normal-subgroups]], [[grp.zoo.psl2-f7-classes-and-simplicity]]. It fails as a sufficient condition in $S_5$ (Exercise 7).\n\n**[[tech.commutate-to-shrink-support]] and [[tech.catch-one-generator-and-conjugate]]: from any element of a normal subgroup to a $3$-cycle, then to all of them.** Used in Proof B of [[grp.zoo.a5-normal-subgroups]], where $g c g^{-1} c^{-1}$ (or $c \\cdot g c g^{-1}$) is a $3$-cycle for a well-chosen $3$-cycle $g$, and normality then catches the whole class of $3$-cycles. Where else: [[grp.permutations.an-simple]] and [[grp.permutations.normal-subgroup-containing-a-3-cycle]]; [[grp.linear.psl-simple]], where transvections play the part of the $3$-cycles.\n\n**[[tech.reach-a-known-generating-set]]: build a known generating set from the given one.** Used in Exercise 10, where products of two double transpositions give every $3$-cycle. Where else: [[grp.permutations.smaller-generating-sets-of-an]]; [[grp.permutations.an-generated-by-3-cycles]].\n\n**[[tech.act-on-cosets]] and [[tech.compare-the-order-with-n-factorial]]: a subgroup of small index gives a map to a small symmetric group, which cannot be injective.** Used in Proof A of [[grp.zoo.a5-missing-subgroup-orders]] (both) and in Exercises 11 and 12 (the second). Where else: [[grp.actions.n-factorial]]; [[grp.sylow.simple-of-order-60]], where a group of order $60$ with a subgroup of index $5$ is mapped to $S_5$.\n\n**[[tech.list-the-possible-kernels]]: the kernel of a homomorphism is one of the few normal subgroups.** Used in Exercises 11, 12, 13 and 16. Where else: [[grp.homs.homs-from-simple]]; [[x.grp.zoo.symmetric-group-s4.12]]; [[grp.zoo.s3]].\n\n**[[tech.narrow-the-sylow-count]]: the number of subgroups of order $5$ in a group of order $20$ divides $4$ and is $1$ modulo $5$.** Used in Proof B of [[grp.zoo.a5-missing-subgroup-orders]] and in part 3 of [[grp.zoo.s5-normal-subgroups-and-subgroups]]. Where else: [[grp.sylow.counting]]; [[grp.sylow.no-simple-below-60]].\n\n**[[tech.act-by-conjugation-on-subgroups]]: a subgroup has $[G : N_G(H)]$ conjugates.** Used to find the normalisers of the subgroups of orders $3$ and $5$ (Proof B of [[grp.zoo.a5-missing-subgroup-orders]], the proof of [[grp.zoo.a5-subgroups]], part 3 of [[grp.zoo.s5-normal-subgroups-and-subgroups]]), in the proof of [[grp.zoo.a5-automorphisms]] (an automorphism permutes the point stabilisers, which conjugation by $s$ moves as $s$ moves the points), and in Exercises 14 and 16. Where else: [[grp.sylow.counting]]; [[grp.zoo.a4-automorphisms]].\n\n**[[tech.act-by-conjugation-on-elements]] and [[tech.conjugate-by-relabelling]]: classes are orbits, centralisers are stabilisers, and a conjugate of a cycle is the relabelled cycle.** Used in both proofs of [[grp.zoo.s5-classes]], in Proof A of [[grp.zoo.a5-classes]], in Proof B of [[grp.zoo.a5-normal-subgroups]], and in Exercises 1 and 4 (the second). Where else: [[grp.zoo.s4-cycle-types]]; [[grp.zoo.a4-elements-and-classes]]; [[grp.actions.class-equation]].\n\n**[[tech.count-by-successive-choices]] and [[tech.count-elements-by-order]]: count the elements of each cycle type, then of each order.** Used in Proof A of [[grp.zoo.s5-classes]], in the proof of [[grp.zoo.a5-subgroups]] (subgroups of prime order counted from elements), and in Exercise 2 (the second). Where else: [[grp.zoo.s4-cycle-types]]; [[grp.permutations.count-by-cycle-type]].\n\n**[[tech.orbit-sizes-divide-the-order]]: the orbit sizes of a subgroup of order $12$ on five points.** Used in the proof of [[grp.zoo.a5-subgroups]] for order $12$; Exercise 9 asks for the step of that proof which does not use it. Where else: Proof B of [[grp.zoo.s4-subgroups-of-order-6]]; [[grp.actions.fixed-point-congruence]].\n\n**[[tech.compute-order-by-orbit-and-stabiliser]], [[tech.build-a-set-to-act-on]] and [[tech.identify-by-a-faithful-action-and-order]]: count a rotation group, find five objects it permutes, and name it by the order of the image.** Used in the proof of [[grp.zoo.a5-icosahedron]]. Where else: [[grp.zoo.s4-cube]] (four diagonals); [[grp.zoo.a4-tetrahedron]] (four vertices); [[grp.actions.dodecahedron-is-a5]].\n\n**[[tech.transport-structure-along-an-isomorphism]]: read a property off the other side of an isomorphism.** Used in Exercise 15 and in [[grp.zoo.eg-icosahedron-classes-by-angle]] in words. Where else: [[grp.zoo.s4-cube]]; [[grp.zoo.a4-tetrahedron]].\n\nExercises 3, 5, 6, 7, 8 and 9 use none of these techniques. Each says so in its solution, with what it uses in their place.\n\n## Connections\n\n- **What the lesson uses.** The classes of $S_5$ come from cycle types ([[grp.permutations.conjugacy-is-cycle-type]]) and the classes of $A_5$ from centralisers in $S_5$ ([[grp.permutations.splitting-by-centraliser]]). Simplicity is proved from these. It is then used in Proof A of the missing orders, in the normal subgroups and the derived subgroup of $S_5$, in the example on series and the false statements on simple groups, derived subgroups and solvability, and in Exercises 7 (to show the conclusion false), 8, 11, 12 (order $40$), 13 and 16. The rest is proved without it: Proof B of the missing orders, the list of subgroups of $A_5$, the automorphisms (which need only the subgroups of order $12$), the subgroups of order $20$ of $S_5$, and the icosahedron, whose Step 8 counts the kernel directly and whose Step 9 needs only that $A_5$ has no subgroup of order $30$, which Proof B of the missing orders gives.\n- **What it specialises.** The theorem on the classes of $A_5$ is a case of [[grp.permutations.class-splitting-in-an]]; the simplicity of $A_5$ is [[grp.permutations.a5-simple]], the first case of [[grp.permutations.an-simple]]; the normal subgroups of $S_5$ are the case $n = 5$ of [[grp.permutations.normal-subgroups-of-sn]]; the icosahedral group is one of the finite rotation groups of space ([[grp.linear.finite-subgroups-of-so3]]).\n- **What it is the same idea as.** The automorphisms of $A_5$ are found as those of $A_4$ were ([[grp.zoo.a4-automorphisms]]): by following the point stabilisers. Proof B of the missing order $30$ is the argument that $A_4$ has no subgroup of order $6$ ([[grp.permutations.a4-no-subgroup-of-order-6]]). The proof of the icosahedron theorem acts on the same five cubes as the first of the two proofs planned for the dodecahedron ([[grp.actions.dodecahedron-is-a5]]), whose rotations are the same; that proof identifies the image by the $3$-cycles in it, this one by its order. The second proof planned there goes through the classes and simplicity, as the remark after the proof here says.\n- **What it contrasts with.** The same class-size test leaves the normal subgroup $V$ in $A_4$ ([[grp.zoo.a4-normal-subgroups]]) and nothing in $A_5$; it leaves a false candidate in $S_5$ (Exercise 7). $S_4$ is solvable ([[grp.zoo.eg-s4-series]]) and $S_5$ is not ([[grp.zoo.eg-s5-series]]).\n- **What uses it.** $A_5$ is the smallest non-abelian simple group ([[grp.sylow.no-simple-below-60]]) and the only simple group of order $60$ ([[grp.sylow.simple-of-order-60]]); among the simple groups $\\mathrm{PSL}_n(F)$ of [[grp.linear.psl-simple]] it is the smallest, in the form $\\mathrm{PSL}_2(\\mathbb{F}_5)$ ([[grp.linear.psl2-f5-is-a5]]). The group of order $168$ ([[grp.zoo.psl2-f7]]) is proved simple by the same class-size test.\n\n## Check record\n\n### Round 1 (5 December 2026)\n\n**Attack.** One attacker, given only the lesson file, read every unit, so every unit is marked `attacked`. By hand the attacker recomputed the subset sums of class sizes of $A_4$ and $A_5$ in the pair, and the variant with one class of $24$; the cycle-type counts, orders, signs and centraliser orders of $S_5$ and both class equations; the centralisers in $A_5$ and the parity argument on a coset in Proof A on the classes of $A_5$; the two computations of Proof B on simplicity; both proofs of the missing orders; the proof of the list of subgroups (all orders, conjugacy, maximality); the proof on automorphisms; all three parts of the proof on $S_5$; every step on the icosahedron (squared distances, the cyclic order of the $w_k$, the count of faces, the bounds on stabilisers, the census, the edge axes perpendicular to the $z$-axis, $T = \\langle C, D_1 \\rangle$, Steps 8 and 9); the orientation argument in the example on angles; the witnesses of all five false statements; and the solutions of all sixteen exercises, including the multiples in Exercise 2 and the counts $121$ and $16$ in Exercise 13. By script the attacker checked that every conjugator from $x$ to $x^2$ is odd; $\\tau$ and $\\tau'$; the products of permutations printed; Exercise 4; the element-order counts of $S_5$ and the answers $26$, $21$, $56$, $66$ of Exercise 2; all subgroups of $S_5$ ($156$ in $19$ conjugacy classes, with the counts by order as printed) and of $A_5$ ($59$ in $9$ classes); and the matrix $R$ exactly (orthogonal, determinant $1$, trace $\\varphi$, fixing $v_0$, cycling the $w_k$, $R^5 = I$, the image of $(0, 0, 1)$, the face centre). The attacker did not recompute claims quoted from other units by id, or the facts of geometry (G1) to (G3). No exercise answer was found wrong. Fifteen objections were raised; all are fixed.\n\n1. **grp.zoo.a5-classes.proof-split-the-classes-of-s5** (the comparison after it), `error`. It said that the $A_5$-class of $c$ has index $[C_{S_5}(c) : C_{A_5}(c)]$ in the $S_5$-class, $2$ exactly when an odd permutation commutes with $c$. That is backwards: the ratio of the class sizes is $2 / [C_{S_5}(c) : C_{A_5}(c)]$; for $(1\\,2\\,3)$ an odd permutation commutes and the class does not split. *Fixed:* the paragraph now derives the ratio from the two class sizes, says that the index is $1$ or $2$ because $C_{A_5}(c)$ is the kernel of the sign on $C_{S_5}(c)$, and concludes that the class splits exactly when no odd permutation commutes with $c$, with $(1\\,2\\,3)$ as the instance. The script asserts the ratio for every element of $A_5$.\n2. **grp.zoo.s5-classes.proof-classes-from-centralisers** (the comparison after it), `error`. It said that Proof B produces the centralisers; they are computed in Proof A, and Proof B takes them from there. *Fixed:* \"The centralisers come from Proof A, which Proof B and the proofs on $A_5$ use.\"\n3. **grp.zoo.a5-classes.proof-split-the-classes-of-s5** (the comparison) and the front-matter connection to [[grp.permutations.class-splitting-in-an]], `unclear`. \"Has distinct odd parts\" could be read as \"its odd parts are distinct\", which $2 + 2 + 1$ satisfies. *Fixed:* both now say that all the parts, fixed points included, are odd and pairwise distinct.\n4. **grp.zoo.a5-subgroups.proof-sort-by-order**, orders $6$ and $10$, `gap`. The counts $10$ and $6$ need each subgroup of order $6$ (or $10$) to contain only one subgroup of order $3$ (or $5$), which was not shown. *Fixed:* two different subgroups of order $3$ (or $5$) would give $9 > 6$ (or $25 > 10$) different products, so $K \\mapsto N_{A_5}(K)$ is a bijection; and the description now shows that the elements $c^k t$ of $\\langle c, t \\rangle$, and the five reflections of $D_5$, are involutions. The script asserts that each subgroup of order $6$ (or $10$) has exactly one subgroup of order $3$ (or $5$), that the normalisers of different subgroups of order $3$ (or $5$) are different, and that each $c^k t$ squares to $e$.\n5. **grp.zoo.a5-subgroups.proof-sort-by-order**, maximal subgroups, `nit`. \"Since $24$ and $36$ do not divide $60$ and there is none of order $30$\": $30$ is not a multiple of $12$, so it was irrelevant. *Fixed:* \"the only such multiple other than $12$ is $60$\". The script asserts the multiples of $12$ dividing $60$.\n6. **grp.zoo.a5-subgroups** (row for order $6$), `unclear`. \"For each $3$-cycle\" suggested $20$ subgroups against the $10$ in the row, and the point $e$ clashed with the identity. *Fixed:* the row now runs over the sets $\\lbrace a, b, p \\rbrace$ of three points with $q, r$ the other two, as in the proof, and says that the two $3$-cycles on a set generate the same subgroup. The script asserts the description for every set of three points.\n7. **x.grp.zoo.a5-and-s5.10**, `unclear`. The solution used a point called $e$, which is the name of the identity. *Fixed:* the point is now $f$.\n8. **grp.zoo.a5-icosahedron.proof-act-on-five-inscribed-cubes**, Step 6, last paragraph, `gap`. \"So each triple is the set of face axes of an inscribed cube\" needed every triple to be some $g(\\mathcal{T}_1)$, which was only proved in Step 7. *Fixed:* the paragraph now says that $g(\\mathcal{T}_1)$ is a triple, that every triple contains an edge axis $g(z\\text{-axis})$ by Step 4, and that the only triple containing it is $g(\\mathcal{T}_1)$. The script asserts that every triple is $g(\\mathcal{T}_1)$ for an element $g$ carrying the $z$-axis into it.\n9. **grp.zoo.s5-classes.proof-count-by-cycle-type**, *Counts*, `unclear`. \"Fixed by\" was used for \"determined by\", which misleads in a lesson about stabilisers. *Fixed:* \"determined by\", five times.\n10. **grp.zoo.a5-normal-subgroups.proof-reach-a-three-cycle**, `nit`. Three cycle types were listed and only two treated; \"in every case\" silently covered the $3$-cycles. *Fixed:* \"If $c$ is a $3$-cycle there is nothing to do.\"\n11. Front-matter connection from [[grp.zoo.a5-missing-subgroup-orders]] to [[grp.permutations.a4-no-subgroup-of-order-6]], `nit`. It said $44$ elements of odd order; the proof counts $45$, the identity included. *Fixed:* \"all 45 elements of odd order, the identity included\". The script already asserts $45$.\n12. Connections section, \"What the lesson uses\", `unclear`. It said that everything else in the lesson leans on simplicity, naming the icosahedron and the automorphisms; neither proof uses it (Step 8 counts the kernel directly, Step 9 needs only the missing order $30$, which Proof B gives without simplicity, and the automorphisms need only the subgroups of order $12$). *Fixed:* the sentence now lists where simplicity is used (Proof A of the missing orders, the normal and derived subgroups of $S_5$, the example on series and three false statements, Exercises 7, 8, 11, 12, 13 and 16), each checked against its proof, and lists what is proved without it.\n13. **grp.zoo.a5-automorphisms.proof-act-on-the-point-stabilisers**, closing remark, `nit`. It called the map from $\\mathrm{Aut}(A_5)$ to $S_6$ \"Exercise 16\", which is about $S_5$ acting by conjugation. *Fixed:* the remark says that through $\\mathrm{Aut}(A_5) \\cong S_5$ it is the action of Exercise 16, and why the subgroups of order $5$ of $A_5$ and of $S_5$ are the same six. The script asserts that they are, and that the two actions agree.\n14. **x.grp.zoo.a5-and-s5.16**, `gap` (the attacker called it a nit or a gap; it is counted as a gap). \"The image of $A_5$ lies in $A_6$\" had no reason. *Fixed:* $A_5$ is generated by $3$-cycles, whose images have order $3$ and so are products of one or two disjoint $3$-cycles, which are even; transitivity of the image is now also given a reason. The script asserts the cycle types of the images of all $3$-cycles.\n15. **grp.zoo.a5-classes.proof-centraliser-orders**, *Idea*, `nit`. It used $x$ for an arbitrary element, though $x$ is fixed as $(1\\,2\\,3\\,4\\,5)$. *Fixed:* the idea now speaks of an element $c$ of $A_5$.\n\nUnits changed in round 1, for round 2: grp.zoo.a5-subgroups, grp.zoo.s5-classes.proof-count-by-cycle-type, grp.zoo.s5-classes.proof-classes-from-centralisers (comparison), grp.zoo.a5-classes.proof-centraliser-orders, grp.zoo.a5-classes.proof-split-the-classes-of-s5 (comparison), grp.zoo.a5-normal-subgroups.proof-reach-a-three-cycle, grp.zoo.a5-subgroups.proof-sort-by-order, grp.zoo.a5-icosahedron.proof-act-on-five-inscribed-cubes, grp.zoo.a5-automorphisms.proof-act-on-the-point-stabilisers (closing remark), x.grp.zoo.a5-and-s5.10, x.grp.zoo.a5-and-s5.16, the front matter and the Connections section.\n\nEvery unit is marked `script` as well, except Exercise 8, whose order of lines is a judgement.\n\n**Script.** `checks/a5_s5.py` (plain Python, no sympy; about 25 seconds) builds $S_5$ and $A_5$ as tuples with the lesson's right-to-left product, finds every subgroup of each by closure, and asserts: the pair (the class sizes of $A_4$ and $A_5$, every sum of class sizes containing $1$, which of them divide the order, and that $V$ is a normal subgroup); both data sheets (generators, element-order counts, exponents, centres, the $59$ subgroups of $A_5$ in $9$ conjugacy classes, the $156$ subgroups of $S_5$ in $19$ classes with the counts by order, the normal subgroups, the derived subgroups, the maximal subgroups of both groups with their orders and, for $S_5$, their description, and the numbers of subgroups of orders $3$, $4$, $5$ and $8$); the seven cycle types of $S_5$ with counts, orders, signs and centralisers as printed; the five classes of $A_5$, the three centralisers, the conjugators $(2\\,3\\,5\\,4)$ and $(2\\,5)(3\\,4)$ and that every conjugator from $x$ to $x^2$ is odd; that no union of classes of $A_5$ other than $\\lbrace e \\rbrace$ and $A_5$ has size dividing $60$, also with the $5$-cycles taken as one class; the two computations of Proof B for every double transposition and every $5$-cycle; the facts used in both proofs of the missing orders; the list of subgroups of $A_5$ with each description (the four-groups, the three involutions inverting $(1\\,2\\,3)$, the normalisers of orders $6$ and $10$, the point stabilisers, the count $(S_2 \\times S_3) \\cap A_5$ of order $6$, maximality); the icosahedron, computed exactly in $\\mathbb{Q}(\\sqrt 5)$ (the twelve points, neighbours, the $30$ edges and $20$ faces, the matrices $R$, $C$, $D_1$, $D_2$, $D_3$ and the images printed, the closure of order $60$, that every rotation carrying the twelve points to themselves is in it, the stabilisers of a vertex, a face and an edge, the census by order and axis, the squared distances in Step 2, the $15$ edge axes and the two perpendicular to the $z$-axis, the five triples, the face centres $\\tfrac13\\varphi^2(\\pm 1, \\pm 1, \\pm 1)$, the five cubes of eight face centres, the stabiliser $T$ of $\\mathcal{T}_1$, that $\\rho$ is a homomorphism onto $A_5$ with trivial kernel, the cycle type of the image of each rotation, and the classes of the rotation group with $R$, $R^4$ in one and $R^2$ in another); the automorphisms (by brute force: exactly $120$ assignments of images to $(1\\,2\\,3)$ and $(1\\,2\\,3\\,4\\,5)$ extend to automorphisms, each is conjugation by exactly one element of $S_5$, the identity $s H_i s^{-1} = H_{s(i)}$, and that conjugation by $(1\\,2)$ is not inner); the normal subgroups and derived subgroup of $S_5$, the six subgroups of order $20$ as normalisers, transitive, with the generators and the affine description; the examples; the witnesses of all five false statements, including the commutator for $(1\\,2\\,3)$ and the derived subgroups of $S_3$, $A_4$, $S_4$; and the concrete claims in the solutions of all sixteen exercises (homomorphisms counted by brute force over images of generators, and the action of $S_5$ on its six subgroups of order $5$ computed in full). Added in round 1: for every $c \\in A_5$, that $[C_{S_5}(c) : C_{A_5}(c)]$ is $1$ or $2$, that the $S_5$-class is $2 / [C_{S_5}(c) : C_{A_5}(c)]$ times the $A_5$-class, and that it splits exactly when no odd permutation commutes with $c$; that each subgroup of order $6$ (or $10$) of $A_5$ contains exactly one subgroup of order $3$ (or $5$), that their normalisers are different, and that the elements $c^k t$ and $x^k (2\\,5)(3\\,4)$ are involutions; the multiples of $12$ dividing $60$; the row for order $6$ for every set of three points; that every triple of edge axes is $g(\\mathcal{T}_1)$ for each $g$ carrying the $z$-axis into it; that the images in $S_6$ of the $3$-cycles are products of two disjoint $3$-cycles, hence even; and that $A_5$ and $S_5$ have the same six subgroups of order $5$.\n\n**Not asserted by the script.** The facts of geometry (G1) to (G3) used for the icosahedron; that the twelve points form a regular icosahedron, beyond the distances, edges and faces that the script counts; the claims quoted from other units with their ids, among them that $A_5$ is the smallest non-abelian simple group and the only simple group of order $60$ ([[grp.sylow.no-simple-below-60]], [[grp.sylow.simple-of-order-60]]), that $A_5 \\cong \\mathrm{PSL}_2(\\mathbb{F}_5)$, and that every automorphism of $S_5$ is inner; and the order of the lines in Exercise 8, which is a judgement about the proof; Exercise 8 is therefore marked `attacked` and not `script`, although the two products in its line A are asserted. The rows of the data sheet of $S_5$ giving all $156$ subgroups, the maximal subgroups and the Sylow $2$-subgroups are counts by the script and are not proved in the lesson; they are labelled so in the table.\n\n### Round 2 (5 December 2026)\n\n**Attack.** A fresh attacker, given only the lesson, examined every unit changed in round 1 and confirmed all fifteen round-1 objections resolved, one with a leftover (objection 1 below). By hand the attacker re-derived every proof and solution in scope: the class counts of $S_5$ and both proofs; Proofs A and B on the classes of $A_5$, including the parity step on a coset, $\\tau$, $\\tau'$ and the ratio $2 / [C_{S_5}(c) : C_{A_5}(c)]$; both commutator computations of Proof B on simplicity; the list of subgroups (order $4$, the bijections for orders $6$ and $10$, order $12$ by orbit sizes, the total $59$, one class for each order, maximality); every step on the icosahedron, including the new argument in Step 6; the proof on automorphisms; Exercises 10 and 16; and every reason in `assumes` and every connection. By script the attacker checked the cycle-type counts, element orders, centraliser orders and generators of $S_5$; the centralisers in $A_5$ and their signs, $\\tau$, $\\tau'$, the ratio of class sizes and the splitting criterion for every $c \\in A_5$; the computations on simplicity for every double transposition and every labelling of the $5$-cycle; Exercise 10 for all $120$ labellings; the subgroups of $A_5$ ($59$ by order in $9$ classes, the maximal ones, and that the subgroups of order $12$ fix a point); the icosahedron exactly in $\\mathbb{Q}(\\sqrt 5)$ (distances, the $w_k$, $R$, $C$, $T$, the face centre) and numerically ($|\\langle R, C, D_1 \\rangle| = 60$ and the census, edges, faces, stabilisers, cube corners, the $15$ edge axes, the five triples, $\\rho$ faithful onto the $60$ even permutations, the stabiliser of $\\mathcal{T}_1$ of order $12$); and Exercise 16 (faithful, transitive, $N_{S_5}(P)$ of order $20$, images even, fixed points). The check attributes and the round-1 tally were found to agree with the record. No error and no gap was found. Seven objections were raised; all are fixed.\n\n1. **grp.zoo.s5-classes.proof-classes-from-centralisers** (the comparison after it, and its *Packaging*), `unclear`. A leftover of round-1 objection 2: the comparison still said \"Proof B computes centralisers\", while its last sentence said the centralisers come from Proof A, and the *Packaging* \"six stabiliser computations\" gave the same impression. *Fixed:* \"Proof B takes the centraliser orders from Proof A and lets the arithmetic prove…\"; the last sentence now says only that the proofs on $A_5$ use the same centralisers; *Packaging:* \"six applications of orbit–stabiliser and a count that leaves no room\".\n2. **grp.zoo.a5-icosahedron.proof-act-on-five-inscribed-cubes** (closing remark), the Connections section (\"What it is the same idea as\") and the front-matter connection to [[grp.actions.dodecahedron-is-a5]], `unclear`. The Connections section said the proof here \"is the proof planned for the dodecahedron\", while the closing remark said a second proof, through classes and simplicity, is the one planned there. *Fixed,* after reading the blueprint of the actions cluster, which plans two proofs of [[grp.actions.dodecahedron-is-a5]]: one acts on the five inscribed cubes and identifies the image by the permutation each kind of rotation makes (the action is faithful and its image contains all twenty $3$-cycles, which generate $A_5$); the other sorts the rotations by angle into sets of sizes $1, 15, 20, 12, 12$, proves simplicity by the class-size test, and deduces faithfulness and an image in $A_5$. All three places now say this: the first planned proof uses the same five cubes as the proof here but identifies the image by its $3$-cycles, not by its order; the second goes through classes and simplicity. (The actions cluster's own plan lists the same two proofs for an optional, unwritten lesson, under the id `grp.actions.dodecahedron-rotations`; this lesson keeps the blueprint id.)\n3. Front matter, [[grp.cosets.index-two-normal]], `nit`. The reason said \"a subgroup of order 30 of $A_5$ would be normal\", which no unit argues (Proof A acts on cosets, Proof B uses squares), and omitted part 1 of the proof on $S_5$ and Exercise 14. *Fixed:* the reason now names part 1 of the proof on $S_5$ (a subgroup of index $2$ is normal), the subgroups of order $3$ and $5$ inside those of order $6$ and $10$, and Exercise 14 ($H \\cap A_5$ is normal in $H$).\n4. Front matter, [[grp.zoo.index-two-subgroup-contains-squares]] and [[grp.permutations.an-generated-by-3-cycles]], `nit`. The first reason said Exercise 5 uses the fact, but its solution only recalls it under **Where else**; the second omitted Exercise 16, which cites it. *Fixed:* the first reason now says the solution of Exercise 5 recalls the fact under Where else; the second adds Exercise 16, where it shows that the image of $A_5$ in $S_6$ is even.\n5. **grp.zoo.a5-classes.proof-split-the-classes-of-s5** (the comparison), `nit`. \"A class splits when all the parts … are odd and pairwise distinct\" should be \"exactly when\", since the next sentence uses the converse. *Fixed.* The script now asserts the criterion on the cycle type, in both directions, for every element of $A_5$.\n6. **grp.zoo.a5-icosahedron.proof-act-on-five-inscribed-cubes**, Step 2, `nit`. The squared distances \"$4\\varphi^2$, $4 + 4\\varphi^2$ … or $2\\varphi^2 + 2\\varphi + 2 = 4\\varphi + 4$\" read as three values, though $4\\varphi^2 = 4\\varphi + 4$. *Fixed:* Step 2 now says the squared distance is $4\\varphi + 4$ or $4 + 4\\varphi^2$, and gives it point by point: $4\\varphi^2 = 4\\varphi + 4$ for $(0, 1, -\\varphi)$, $2\\varphi^2 + 2\\varphi + 2 = 4\\varphi + 4$ for $(\\pm 1, -\\varphi, 0)$ and $(\\pm\\varphi, 0, -1)$, and $4 + 4\\varphi^2$ for $-v_0$. The surrounding text (Step 4, and Step 6, where $4\\varphi^2$ and $4 + 4\\varphi^2$ are two different values) was checked and needed no change. The script asserts $4\\varphi^2 = 4\\varphi + 4$ and each of these distances.\n7. **grp.zoo.a5-subgroups.proof-sort-by-order**, maximal subgroups, `nit`. \"The others are not maximal\" went through orders $2, 3, 4, 5$ and skipped the trivial subgroup. *Fixed:* \"and $\\lbrace e \\rbrace$ lies in any of them\". The script asserts each containment and that the maximal subgroups are exactly those of orders $12$, $10$ and $6$.\n\n**Found sound in round 2.** Apart from the objections above, every unit changed in round 1: grp.zoo.a5-subgroups, grp.zoo.s5-classes.proof-count-by-cycle-type, grp.zoo.a5-classes.proof-centraliser-orders, grp.zoo.a5-normal-subgroups.proof-reach-a-three-cycle, grp.zoo.a5-subgroups.proof-sort-by-order, grp.zoo.a5-icosahedron.proof-act-on-five-inscribed-cubes, grp.zoo.a5-automorphisms.proof-act-on-the-point-stabilisers, x.grp.zoo.a5-and-s5.10, x.grp.zoo.a5-and-s5.16, and the comparisons after the proofs on the classes of $S_5$ and $A_5$.\n\n**Script, added in round 2.** `checks/a5_s5.py` now also asserts: for every $c \\in A_5$, that its $S_5$-class splits in $A_5$ exactly when the parts of its cycle type, fixed points included, are odd and pairwise distinct, that is, exactly for the type $5$; that $4\\varphi^2 = 4\\varphi + 4$, that neither $4\\varphi + 4$ nor $4 + 4\\varphi^2$ is $4$, and that of the six points of $\\mathcal{V}$ other than $v_0$ and its neighbours, five are at squared distance $4\\varphi + 4$ and only $-v_0$ at $4 + 4\\varphi^2$, with the sums printed in Step 2; and that each subgroup of order $2$, $3$, $4$, $5$ and $\\lbrace e \\rbrace$ lies in a larger proper subgroup as stated, the maximal subgroups being exactly those of orders $12$, $10$ and $6$. The description of the two proofs planned for [[grp.actions.dodecahedron-is-a5]] reports the blueprint and is not asserted."
+    }
+  ],
+  "units": [
+    "grp.zoo.pair-class-sums-in-a4-and-a5",
+    "grp.zoo.a5",
+    "grp.zoo.s5",
+    "grp.zoo.s5-classes",
+    "grp.zoo.a5-classes",
+    "grp.zoo.a5-normal-subgroups",
+    "grp.zoo.a5-missing-subgroup-orders",
+    "grp.zoo.a5-subgroups",
+    "grp.zoo.a5-icosahedron",
+    "grp.zoo.a5-automorphisms",
+    "grp.zoo.s5-normal-subgroups-and-subgroups",
+    "grp.zoo.s5-classes.proof-count-by-cycle-type",
+    "grp.zoo.s5-classes.proof-classes-from-centralisers",
+    "grp.zoo.a5-classes.proof-centraliser-orders",
+    "grp.zoo.a5-classes.proof-split-the-classes-of-s5",
+    "grp.zoo.a5-normal-subgroups.proof-class-sizes-and-lagrange",
+    "grp.zoo.a5-normal-subgroups.proof-reach-a-three-cycle",
+    "grp.zoo.a5-missing-subgroup-orders.proof-act-on-the-cosets",
+    "grp.zoo.a5-missing-subgroup-orders.proof-element-orders-and-normalisers",
+    "grp.zoo.a5-subgroups.proof-sort-by-order",
+    "grp.zoo.a5-icosahedron.proof-act-on-five-inscribed-cubes",
+    "grp.zoo.a5-automorphisms.proof-act-on-the-point-stabilisers",
+    "grp.zoo.s5-normal-subgroups-and-subgroups.proof-intersect-with-a5",
+    "grp.zoo.eg-a5-generated-by-orders-three-and-five",
+    "grp.zoo.eg-s5-series",
+    "grp.zoo.eg-icosahedron-classes-by-angle",
+    "grp.zoo.false-simple-groups-have-prime-order",
+    "grp.zoo.false-derived-subgroup-is-always-proper",
+    "grp.zoo.false-five-cycles-form-one-class-in-a5",
+    "grp.zoo.false-all-proper-subgroups-solvable-means-solvable",
+    "grp.zoo.false-automorphisms-fix-each-class",
+    "x.grp.zoo.a5-and-s5.01",
+    "x.grp.zoo.a5-and-s5.02",
+    "x.grp.zoo.a5-and-s5.03",
+    "x.grp.zoo.a5-and-s5.04",
+    "x.grp.zoo.a5-and-s5.05",
+    "x.grp.zoo.a5-and-s5.06",
+    "x.grp.zoo.a5-and-s5.07",
+    "x.grp.zoo.a5-and-s5.08",
+    "x.grp.zoo.a5-and-s5.09",
+    "x.grp.zoo.a5-and-s5.10",
+    "x.grp.zoo.a5-and-s5.11",
+    "x.grp.zoo.a5-and-s5.12",
+    "x.grp.zoo.a5-and-s5.13",
+    "x.grp.zoo.a5-and-s5.14",
+    "x.grp.zoo.a5-and-s5.15",
+    "x.grp.zoo.a5-and-s5.16"
+  ]
+}

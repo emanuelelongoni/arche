@@ -1,0 +1,24 @@
+id: grp.nilpotent.abelian-normal-self-centralising
+kind: statement
+cluster: nilpotent
+status: draft
+body: |-
+  **Theorem (maximal abelian normal subgroups).** Let $G$ be nilpotent and let $A$ be maximal among the abelian normal subgroups of $G$: $A$ is abelian and normal, and no abelian normal subgroup of $G$ contains $A$ strictly.
+
+  1. $C_G(A) = A$.
+  2. The map sending $g \in G$ to the automorphism $y \mapsto g y g^{-1}$ of $A$ is a homomorphism $G \to \mathrm{Aut}(A)$ with kernel $C_G(A) = A$, so $G/A$ is isomorphic to a subgroup of $\mathrm{Aut}(A)$.
+  3. If $G$ is finite of order $p^n$ and $|A| = p^a$, then $n \le a(a+1)/2$.
+
+  Such an $A$ exists in every finite group, since $1$ is abelian and normal and there are finitely many subgroups. In an infinite group one exists by Zorn's lemma: the union of a chain of abelian normal subgroups is abelian and normal. Part 3 uses only part 1 and a chain of normal subgroups through $A$ with factors of order $p$; the proof says exactly what is used. Without nilpotency part 1 fails: [[grp.nilpotent.false-maximal-abelian-normal-self-centralising-in-any-group]]. Maximality among *all* abelian subgroups is a different condition: such a subgroup is its own centraliser, but it need not be normal ([[grp.nilpotent.false-maximal-abelian-subgroup-normal]]).
+source:
+  path: lessons/groups/nilpotent/05-normaliser-condition.md
+  first: 188
+  last: 196
+references:
+- grp.nilpotent.false-maximal-abelian-normal-self-centralising-in-any-group
+- grp.nilpotent.false-maximal-abelian-subgroup-normal
+relations:
+- relation: generalises
+  target: grp.pgroups.maximal-normal-abelian-self-centralising
+  reason: The proof for p-groups uses only that a non-trivial normal subgroup of a quotient meets its
+    centre, which holds in every nilpotent group.

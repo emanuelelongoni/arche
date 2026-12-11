@@ -1,0 +1,50 @@
+id: tech.apply-dedekind-modular-law
+kind: technique
+cluster: techniques
+status: draft
+body: 'Given G = HK and a subgroup L that contains H, intersect the factorisation with L to get L = H(K
+  cap L): a factorisation of the group passes to every subgroup that contains one of the factors.'
+source:
+  path: lessons/techniques/registry.yaml
+details:
+  id: tech.apply-dedekind-modular-law
+  name: Dedekind's law on a factorisation
+  move: 'Given G = HK and a subgroup L that contains H, intersect the factorisation with L to get L =
+    H(K cap L): a factorisation of the group passes to every subgroup that contains one of the factors.'
+  cue: A factorisation G = HK is known and the question concerns a subgroup lying between H and G.
+  instances:
+  - grp.cosets.dedekind-law
+  - grp.products.complement
+  - grp.solvable.schur-zassenhaus
+  - grp.homs.butterfly
+  - grp.order.modular-lattice
+  near:
+  - tech.multiply-by-a-normal-subgroup
+  - tech.slide-across-the-diamond
+  - tech.frattini-argument
+references: []
+relations:
+- relation: catalogue-instance
+  target: grp.cosets.dedekind-law
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.homs.butterfly
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.order.modular-lattice
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.products.complement
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.solvable.schur-zassenhaus
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: confusable-with
+  target: tech.frattini-argument
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.multiply-by-a-normal-subgroup
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.slide-across-the-diamond
+  reason: The technique catalogue identifies these moves as easily confused.

@@ -1,0 +1,16 @@
+id: grp.foundations.false-order-of-product-divides-lcm.witness
+kind: witness
+cluster: foundations
+status: draft
+body: |-
+  In $S_3$ ([[grp.zoo.s3]]), with composition right to left, $a = (1\,2)$ and $b = (2\,3)$ have order $2$, and $ab$ sends $1 \mapsto a(b(1)) = a(1) = 2$, $2 \mapsto a(3) = 3$, $3 \mapsto a(2) = 1$, so $ab = (1\,2\,3)$, of order $3$. The least common multiple is $2$, and $3$ does not divide $2$.
+
+  *Where the argument fails.* With $L$ the least common multiple, the tempting argument says $(ab)^L = a^L b^L = e$. The first equality regroups $abab \cdots ab$ as $aa \cdots a \, bb \cdots b$, which needs $ab = ba$ ([[grp.foundations.commuting-powers]]). Here $(ab)^2 = (1\,3\,2) \ne e = a^2 b^2$.
+source:
+  path: lessons/groups/foundations/06-order-of-power.md
+  first: 373
+  last: 381
+refutes: grp.foundations.false-order-of-product-divides-lcm
+references:
+- grp.foundations.commuting-powers
+- grp.zoo.s3

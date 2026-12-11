@@ -1,0 +1,24 @@
+id: grp.foundations.eg-closure-inside-the-reals
+kind: example
+cluster: foundations
+status: draft
+body: |-
+  **Example (closed subsets of the real numbers).** Consider $\mathbb{R}$ with addition, negation $x \mapsto -x$, multiplication and the constants $0$ and $1$.
+
+  | Subset of $\mathbb{R}$ | closed under $+$ | under negation | under $\cdot$ | contains $0$ | contains $1$ |
+  |---|---|---|---|---|---|
+  | the rationals $\mathbb{Q}$ | yes | yes | yes | yes | yes |
+  | the negative rationals | yes | no | no | no | no |
+  | the even integers | yes | yes | yes | yes | no |
+
+  *The rationals.* Sums, negatives and products of fractions are fractions.
+
+  *The negative rationals.* A sum of two negative numbers is negative. The negative of a negative number is positive. A product of two negative numbers is positive: $(-\tfrac12)(-\tfrac13) = \tfrac16$. So this set is closed under addition only.
+
+  *The even integers.* $2x + 2y = 2(x + y)$, $-(2x) = 2(-x)$ and $(2x)(2y) = 2(2xy)$, and $0 = 2 \cdot 0$; but $1$ is odd. So the even integers with $+$, negation and $0$ form a closed subset of $(\mathbb{R}, +, -, 0)$, and they inherit every law of it that is an equation ([[grp.foundations.closed-subset]]). Under multiplication they are a closed subset of the monoid $(\mathbb{R}, \cdot)$ without its neutral element, and they have no neutral element of their own: $e \cdot 2 = 2$ forces $e = 1$.
+source:
+  path: lessons/groups/foundations/01-binary-operations.md
+  first: 377
+  last: 391
+references:
+- grp.foundations.closed-subset

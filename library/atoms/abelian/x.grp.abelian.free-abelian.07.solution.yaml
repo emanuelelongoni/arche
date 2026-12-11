@@ -1,0 +1,29 @@
+id: x.grp.abelian.free-abelian.07.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** Step (5): the coefficients $c_i / c$ need not be integers.
+
+  Steps (2) to (4) are correct: (2) is Step 1 of [[grp.abelian.rank-well-defined.proof-dependence-over-q]], which is stated for lists, so it holds also when $x$ is one of the $v_i$ (the list then has a repeat, and $x - v_i = 0$ is a relation); (3) restates (2), and (4) follows from the independence of the list $v_1, \dots, v_n$. Step (6) follows from (5). Step (5) divides by $c$, which gives rational coefficients; they are integers only if $c$ divides every $c_i$. Witness: $v_1 = (2, 0)$, $v_2 = (0, 1)$ and $x = (1, 0)$, with the relation $2x - v_1 + 0 v_2 = 0$; here $c = 2$ and $x = \tfrac12 v_1$. The claim itself is false ([[grp.abelian.false-independent-set-extends-to-basis]]).
+
+  What the argument does prove is that $cx$ lies in $\langle v_1, \dots, v_n \rangle$ for some $c \ne 0$: every element of $\mathbb{Z}^n / \langle v_1, \dots, v_n \rangle$ has finite order. Exercise 10 turns this into the statement that the quotient is finite.
+source:
+  path: lessons/groups/abelian/09-free-abelian.md
+  first: 573
+  last: 597
+solves: x.grp.abelian.free-abelian.07
+techniques: []
+references:
+- grp.abelian.false-generating-set-contains-a-basis
+- grp.abelian.false-independent-set-extends-to-basis
+- grp.abelian.rank-well-defined.proof-dependence-over-q
+- grp.abelian.torsion-subgroup
+annotations:
+  technique_note:
+  - None from the registry. Each step is tested for whether it stays inside the integers.
+  related_uses:
+  - The same division is the step of the vector-space argument that fails in [[grp.abelian.false-independent-set-extends-to-basis]]
+    and [[grp.abelian.false-generating-set-contains-a-basis]]; the same correct conclusion, that a multiple
+    lies in the subgroup, is used in the proof that a finitely generated torsion-free group is free in
+    [[grp.abelian.torsion-subgroup]].

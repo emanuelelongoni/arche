@@ -1,0 +1,39 @@
+id: grp.products.retraction-gives-direct-factor.proof-map-into-the-product
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof B of (b) implies (a): map $G$ into $N \times G/N$.**
+
+  *Idea.* A retraction and the quotient map are two homomorphisms out of $G$; together they give a homomorphism into the product, and it is an isomorphism.
+
+  Let $r$ be a retraction and define $\theta : G \to N \times G/N$ by $\theta(g) = (r(g), gN)$. Both coordinates are homomorphisms, the second because $N$ is normal, so $\theta$ is a homomorphism. If $\theta(g)$ is the identity then $g \in N$ and $g = r(g) = e$; so $\theta$ is injective. Given $(n, xN)$, put $g = n\, r(x)^{-1} x$. Then $r(g) = n\, r(x)^{-1} r(x) = n$, and $gN = xN$ because $g = (n\, r(x)^{-1})\, x \in Nx = xN$. So $\theta$ is surjective, hence an isomorphism. In $N \times G/N$ the subgroups $N \times \lbrace N \rbrace$ and $\lbrace e \rbrace \times G/N$ are normal, meet only in the identity and together give the whole product ([[grp.products.factors-in-product]]). Their preimages under $\theta$ are $N$ (since $\theta(n) = (n, N)$, and $\theta(g) \in N \times \lbrace N \rbrace$ forces $g \in N$) and $\ker r$. An isomorphism carries these three properties back, so $G$ is the internal direct product of $N$ and $\ker r$. $\blacksquare$
+source:
+  path: lessons/groups/products/09-complements-and-splitting.md
+  first: 349
+  last: 360
+cited_uses:
+- atom: grp.cosets.quotient-group
+  citation: '[[grp.products.complement]], [[grp.products.direct-factor]], [[grp.products.factors-in-product]],
+    [[grp.cosets.quotient-group]].'
+- atom: grp.products.complement
+  citation: '[[grp.products.complement]], [[grp.products.direct-factor]], [[grp.products.factors-in-product]],
+    [[grp.cosets.quotient-group]].'
+- atom: grp.products.direct-factor
+  citation: '[[grp.products.complement]], [[grp.products.direct-factor]], [[grp.products.factors-in-product]],
+    [[grp.cosets.quotient-group]].'
+- atom: grp.products.factors-in-product
+  citation: '[[grp.products.complement]], [[grp.products.direct-factor]], [[grp.products.factors-in-product]],
+    [[grp.cosets.quotient-group]].'
+legacy_target: grp.products.retraction-gives-direct-factor
+references:
+- grp.cosets.quotient-group
+- grp.products.complement
+- grp.products.direct-factor
+- grp.products.factors-in-product
+annotations:
+  uses_note:
+  - '[[grp.products.complement]], [[grp.products.direct-factor]], [[grp.products.factors-in-product]],
+    [[grp.cosets.quotient-group]].'
+  packaging:
+  - 'Direct: an explicit isomorphism.'

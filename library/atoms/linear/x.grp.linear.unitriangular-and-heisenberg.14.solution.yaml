@@ -1,0 +1,32 @@
+id: x.grp.linear.unitriangular-and-heisenberg.14.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  (a) $V^O$ is the intersection of the kernels of the linear maps $g - I$ for $g \in O$, so it is a subspace. By part 1 of [[grp.linear.p-subgroups-fix-a-vector]], applied to the finite group $O$ of order a power of $p$ in characteristic $p$, it contains a non-zero vector. Let $g \in G$. Carry the definition of $V^O$ across conjugation by $g$: if $v$ is fixed by every element of $O$, then $gv$ is fixed by every element of $gOg^{-1}$, since $(gog^{-1})(gv) = g(ov) = gv$. So $g V^O \subseteq V^{gOg^{-1}}$. Since $O$ is normal in $G$, $gOg^{-1} = O$, so $gV^O \subseteq V^O$.
+
+  (b) If $O$ is a normal subgroup of $G$ of order a power of $p$, then $V^O$ is a non-zero subspace carried to itself by $G$, so by hypothesis $V^O = \mathbb{F}_q^n$: every element of $O$ fixes every vector, and $O = \lbrace I \rbrace$. So $|O| = p^0$.
+
+  (c) $V^O = \langle e_1 \rangle$. Every element of $U_n(\mathbb{F}_q)$ has first column $e_1$, so it fixes $e_1$. Conversely, if $v$ is fixed by every $E_{i,i+1}(1)$, then $E_{i,i+1}(1) v - v = v_{i+1}\, e_i = 0$, so $v_{i+1} = 0$ for $1 \le i \le n - 1$, and $v \in \langle e_1 \rangle$. Consistently with (a), $B_n(\mathbb{F}_q)$ carries $\langle e_1 \rangle$ to itself, and so for $n \ge 2$ does not satisfy the hypothesis of (b).
+source:
+  path: lessons/groups/linear/05-unitriangular-and-heisenberg.md
+  first: 945
+  last: 966
+solves: x.grp.linear.unitriangular-and-heisenberg.14
+techniques:
+- atom: tech.transport-structure-along-an-isomorphism
+  citation: '[[tech.transport-structure-along-an-isomorphism]].'
+references:
+- grp.actions.stabilisers-conjugate
+- grp.linear.p-subgroups-fix-a-vector
+- grp.linear.psl-simple
+- tech.transport-structure-along-an-isomorphism
+- x.grp.linear.gl-and-sl.16
+annotations:
+  technique_note:
+  - '[[tech.transport-structure-along-an-isomorphism]].'
+  related_uses:
+  - The same move (a subspace or subgroup defined from a normal subgroup is carried to itself by the whole
+    group) is in [[x.grp.linear.gl-and-sl.16]] and in [[grp.actions.stabilisers-conjugate]]. Part (b)
+    applied to $GL_n(\mathbb{F}_q)$, which carries no proper non-zero subspace to itself, shows that its
+    only normal $p$-subgroup is trivial, a first step towards [[grp.linear.psl-simple]].

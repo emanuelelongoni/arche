@@ -1,0 +1,57 @@
+id: grp.linear.primitive-iff-maximal-stabiliser.proof-blocks-are-orbits-of-overgroups
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof of the theorem on blocks and the subgroups above a stabiliser.**
+
+  *Idea.* A subgroup containing $G_x$ sweeps $x$ out to a block, and a block is remembered by the subgroup of elements that keep it in place. Check that each construction lands where it should and that the two undo one another.
+
+  *Statement 1.* Let $G_x \le H \le G$ and $B = H \cdot x$. Then $x = e \cdot x \in B$. Let $g \in G$ with $gB \cap B \ne \emptyset$, say $g \cdot (h \cdot x) = h' \cdot x$ with $h, h' \in H$. Then $h'^{-1} g h$ fixes $x$, so it lies in $G_x \le H$, and therefore $g \in h' H h^{-1} = H$. For $g \in H$ we have $gB = (gH) \cdot x = H \cdot x = B$. So $gB \cap B \ne \emptyset$ forces $gB = B$, and $B$ is a block.
+
+  *Statement 2.* Let $B$ be a block with $x \in B$. $G_B$ contains $e$; if $gB = B$ and $hB = B$ then $(gh)B = g(hB) = B$ and $g^{-1}B = g^{-1}(gB) = B$. So $G_B$ is a subgroup. If $g \in G_x$ then $x = g \cdot x \in gB \cap B$, so $gB = B$ because $B$ is a block. So $G_x \le G_B$.
+
+  *Statement 3.* First, $G_{H \cdot x} = H$. If $g \in H$ then $g(H \cdot x) = H \cdot x$, as in statement 1. If $g(H \cdot x) = H \cdot x$ then $g \cdot x = h \cdot x$ for some $h \in H$, so $h^{-1}g \in G_x \le H$ and $g \in H$.
+
+  Second, $G_B \cdot x = B$. If $g \in G_B$ then $g \cdot x \in gB = B$. Conversely let $y \in B$. By transitivity $y = g \cdot x$ for some $g \in G$. Then $y \in gB \cap B$, so $gB = B$ and $g \in G_B$; hence $y \in G_B \cdot x$.
+
+  Finally $G_x \cdot x = \lbrace x \rbrace$ and $G \cdot x = X$ by transitivity.
+
+  *Statement 4.* Since $G$ is transitive and $X$ has at least two points, some element of $G$ moves $x$, so $G_x \ne G$.
+
+  Suppose the action is primitive and $G_x \le H \le G$. By statement 1, $H \cdot x$ is a block, so it is $\lbrace x \rbrace$ or $X$. If $H \cdot x = \lbrace x \rbrace$ then $H \le G_x$, so $H = G_x$. If $H \cdot x = X = G \cdot x$ then $H = G_{H \cdot x} = G_{G \cdot x} = G$ by statement 3. So $G_x$ is maximal.
+
+  Suppose $G_x$ is maximal, and let $B$ be any block. Choose $b \in B$ and, by transitivity, $g \in G$ with $g \cdot b = x$. The set $gB$ is a block: if $h(gB) \cap gB \ne \emptyset$ then $(g^{-1}hg)B \cap B \ne \emptyset$, so $(g^{-1}hg)B = B$ and $h(gB) = gB$. It contains $x$. By statement 2, $G_{gB}$ is a subgroup containing $G_x$, so it is $G_x$ or $G$, and by statement 3, $gB = G_{gB} \cdot x$ is $\lbrace x \rbrace$ or $X$. So $B = g^{-1}(gB)$ is a one-point set or $X$. The action is transitive on at least two points by hypothesis, so it is primitive. $\blacksquare$
+source:
+  path: lessons/groups/linear/09-iwasawa.md
+  first: 267
+  last: 291
+cited_uses:
+- atom: grp.actions.action
+  citation: '[[grp.actions.action]], [[grp.actions.stabiliser]], [[grp.permutations.block]], [[grp.permutations.primitive-group]],
+    [[grp.foundations.maximal-subgroup]].'
+- atom: grp.actions.stabiliser
+  citation: '[[grp.actions.action]], [[grp.actions.stabiliser]], [[grp.permutations.block]], [[grp.permutations.primitive-group]],
+    [[grp.foundations.maximal-subgroup]].'
+- atom: grp.foundations.maximal-subgroup
+  citation: '[[grp.actions.action]], [[grp.actions.stabiliser]], [[grp.permutations.block]], [[grp.permutations.primitive-group]],
+    [[grp.foundations.maximal-subgroup]].'
+- atom: grp.permutations.block
+  citation: '[[grp.actions.action]], [[grp.actions.stabiliser]], [[grp.permutations.block]], [[grp.permutations.primitive-group]],
+    [[grp.foundations.maximal-subgroup]].'
+- atom: grp.permutations.primitive-group
+  citation: '[[grp.actions.action]], [[grp.actions.stabiliser]], [[grp.permutations.block]], [[grp.permutations.primitive-group]],
+    [[grp.foundations.maximal-subgroup]].'
+legacy_target: grp.linear.primitive-iff-maximal-stabiliser
+references:
+- grp.actions.action
+- grp.actions.stabiliser
+- grp.foundations.maximal-subgroup
+- grp.permutations.block
+- grp.permutations.primitive-group
+annotations:
+  uses_note:
+  - '[[grp.actions.action]], [[grp.actions.stabiliser]], [[grp.permutations.block]], [[grp.permutations.primitive-group]],
+    [[grp.foundations.maximal-subgroup]].'
+  packaging:
+  - Direct; statement 4 is two implications, each direct.

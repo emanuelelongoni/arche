@@ -1,0 +1,33 @@
+id: grp.sylow.normal-sylow-of-normal-subgroup.proof-frattini
+kind: proof
+cluster: sylow
+status: draft
+body: |-
+  **Proof B of the theorem on a normal Sylow subgroup of a normal subgroup (the Frattini argument).**
+
+  *Idea.* The Frattini argument writes $G$ as $N$ times the normaliser of $P$; here $N$ itself normalises $P$.
+
+  *Proof.* By the Frattini argument ([[grp.sylow.frattini-argument]] (a)), $G = N \, N_G(P)$. Since $P$ is normal in $N$, every element of $N$ normalises $P$, so $N \le N_G(P)$. Hence $G = N \, N_G(P) \subseteq N_G(P) \, N_G(P) = N_G(P)$, so $N_G(P) = G$ and $P$ is normal in $G$.
+
+
+
+  *Comparing the two proofs.* Proof A shows more: $P$ is fixed by every automorphism of $N$, not only by those that come from conjugation in $G$. So $P$ is normal in every group containing $N$ as a normal subgroup, and characteristic in every group in which $N$ is characteristic. Proof B uses the conjugacy theorem in $N$, through the Frattini argument, where Proof A uses only that an automorphism maps a Sylow subgroup to a Sylow subgroup; Proof A needs the uniqueness from [[grp.sylow.normal-iff-unique]], which itself rests on maximality and normality. Both prove the same thing; Proof B is the shorter once the Frattini argument is in hand, and it shows the theorem as the extreme case of the Frattini argument, in which $N_G(P)$ already contains $N$.
+source:
+  path: lessons/groups/sylow/04-normalisers-and-inheritance.md
+  first: 441
+  last: 453
+cited_uses:
+- atom: grp.cosets.normaliser
+  citation: '[[grp.sylow.frattini-argument]], [[grp.cosets.normaliser]].'
+- atom: grp.sylow.frattini-argument
+  citation: '[[grp.sylow.frattini-argument]], [[grp.cosets.normaliser]].'
+legacy_target: grp.sylow.normal-sylow-of-normal-subgroup
+references:
+- grp.cosets.normaliser
+- grp.sylow.frattini-argument
+- grp.sylow.normal-iff-unique
+annotations:
+  uses_note:
+  - '[[grp.sylow.frattini-argument]], [[grp.cosets.normaliser]].'
+  packaging:
+  - Direct.

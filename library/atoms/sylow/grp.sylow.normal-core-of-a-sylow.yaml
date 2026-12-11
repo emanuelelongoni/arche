@@ -1,0 +1,20 @@
+id: grp.sylow.normal-core-of-a-sylow
+kind: statement
+cluster: sylow
+status: draft
+body: |-
+  **Theorem (the core of a Sylow subgroup).** Let $|G| = p^a m$ with $p \nmid m$, let $S \in \mathrm{Syl}_p(G)$, and let $p^e$ be the largest power of $p$ dividing $m!$. Let $K = \bigcap_{g \in G} g S g^{-1}$ be the core of $S$. Then $K$ is a normal $p$-subgroup of $G$ and
+
+  $$|K| \ge p^{a - e}.$$
+
+  In particular, if $p^a \nmid m!$ then $G$ has a normal $p$-subgroup other than $\lbrace e \rbrace$; if moreover $m > 1$, then $G$ is not simple.
+source:
+  path: lessons/groups/sylow/07-forcing-a-normal-sylow.md
+  first: 135
+  last: 141
+references: []
+relations:
+- relation: uses
+  target: grp.actions.n-factorial
+  reason: Its proof applies the factorial bound to a Sylow p-subgroup of index m and reads off the power
+    of p.

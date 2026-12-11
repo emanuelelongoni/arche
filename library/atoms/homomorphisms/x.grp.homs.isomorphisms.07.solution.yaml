@@ -1,0 +1,47 @@
+id: x.grp.homs.isomorphisms.07.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** Six: $r$ may go to either $3$-cycle and $s$ to any of the three transpositions, and each of the $2 \times 3$ choices gives an isomorphism.
+
+  *At most six.* An isomorphism preserves orders ([[grp.homs.isomorphism-invariants]]), so it sends $r$, of order $3$, to $(1\,2\,3)$ or $(1\,3\,2)$, and $s$, of order $2$, to one of $(1\,2)$, $(1\,3)$, $(2\,3)$. A homomorphism is determined by the images of $r$ and $s$, because every element of $D_3$ is $s^i r^k$ and must go to $\varphi(s)^i \varphi(r)^k$. So there are at most $2 \times 3 = 6$.
+
+  *All six occur.* Let $\rho$ be a $3$-cycle and $\tau$ a transposition; $\tau$ fixes one point $c$ and swaps the other two, $x$ and $y$. Every $3$-cycle in $S_3$ moves all three points, so $\rho$ can be written $(c\,x\,y)$ or $(c\,y\,x)$; say $\rho = (c\,x\,y)$, the other case being the same with $x$ and $y$ exchanged. Conjugating renames the points of a cycle ([[grp.permutations.conjugacy-is-cycle-type]]): $\tau\rho\tau^{-1} = (\tau(c)\,\tau(x)\,\tau(y)) = (c\,y\,x) = \rho^{-1}$. Then $\tau^2 = e$, $\rho^3 = e$ and $\tau\rho\tau^{-1} = \rho^{-1}$, which are the three equations used in [[grp.homs.d3-is-s3.proof-normal-form-and-relation]]; the same argument shows that $s^i r^k \mapsto \tau^i \rho^k$ is a homomorphism. Its image is a subgroup of $S_3$ ([[grp.homs.inverse-of-isomorphism]], part 2, whose proof that the image is a subgroup does not use injectivity); it contains the three elements of $\langle \rho \rangle$ and also $\tau \notin \langle \rho \rangle$, so it has more than $3$ elements, and its order divides $6$ ([[grp.cosets.lagrange]]), so it has $6$ elements and is all of $S_3$. A surjective map between two sets of $6$ elements is a bijection. So each of the six choices gives an isomorphism.
+
+  The six are, writing $(\varphi(r), \varphi(s))$: $((1\,2\,3), (2\,3))$, $((1\,2\,3), (1\,3))$, $((1\,2\,3), (1\,2))$, $((1\,3\,2), (2\,3))$, $((1\,3\,2), (1\,3))$, $((1\,3\,2), (1\,2))$. The first is the corner map of [[grp.homs.d3-is-s3]].
+source:
+  path: lessons/groups/homomorphisms/02-isomorphisms.md
+  first: 590
+  last: 609
+solves: x.grp.homs.isomorphisms.07
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.pin-down-a-map-by-generator-images]], [[tech.define-on-generators-and-check-relations]],
+    [[tech.compare-sizes-to-force-equality]].'
+- atom: tech.define-on-generators-and-check-relations
+  citation: '[[tech.pin-down-a-map-by-generator-images]], [[tech.define-on-generators-and-check-relations]],
+    [[tech.compare-sizes-to-force-equality]].'
+- atom: tech.pin-down-a-map-by-generator-images
+  citation: '[[tech.pin-down-a-map-by-generator-images]], [[tech.define-on-generators-and-check-relations]],
+    [[tech.compare-sizes-to-force-equality]].'
+references:
+- grp.cosets.lagrange
+- grp.free.von-dyck
+- grp.homs.automorphism-group
+- grp.homs.d3-is-s3
+- grp.homs.d3-is-s3.proof-normal-form-and-relation
+- grp.homs.inverse-of-isomorphism
+- grp.homs.isomorphism-invariants
+- grp.permutations.aut-of-sn
+- grp.permutations.conjugacy-is-cycle-type
+- tech.compare-sizes-to-force-equality
+- tech.define-on-generators-and-check-relations
+- tech.pin-down-a-map-by-generator-images
+annotations:
+  technique_note:
+  - '[[tech.pin-down-a-map-by-generator-images]], [[tech.define-on-generators-and-check-relations]], [[tech.compare-sizes-to-force-equality]].'
+  related_uses:
+  - Composing one fixed isomorphism with each automorphism of $S_3$ gives the six; so this count is the
+    order of the automorphism group of $S_3$, studied in [[grp.homs.automorphism-group]] and [[grp.permutations.aut-of-sn]].
+    Counting homomorphisms by the images of generators is the subject of [[grp.free.von-dyck]].

@@ -1,0 +1,21 @@
+id: grp.actions.self-inverse-classes
+kind: statement
+cluster: actions
+status: draft
+body: |-
+  **Theorem (classes closed under inverses).** Call a conjugacy class $K$ *self-inverse* if $K^{-1} = K$, where $K^{-1} = \lbrace z^{-1} : z \in K \rbrace$. Since $K^{-1}$ is the class of $x^{-1}$ for any $x \in K$ ([[grp.actions.inverse-of-class-is-class]]), and two classes are equal or disjoint, $K$ is self-inverse exactly when some (equivalently every) $x \in K$ is conjugate to $x^{-1}$. Let $G$ be finite.
+
+  1. If $|G|$ is odd, the only self-inverse class is $\lbrace e \rbrace$: no element other than $e$ is conjugate to its inverse.
+  2. If $|G|$ is even, some self-inverse class other than $\lbrace e \rbrace$ exists; the class of any element of order $2$ is one.
+
+  Statement 1 holds, by Proof B below, in every group, finite or not, in which every element has finite odd order.
+source:
+  path: lessons/groups/actions/11-classes-and-subgroups.md
+  first: 181
+  last: 188
+references:
+- grp.actions.inverse-of-class-is-class
+relations:
+- relation: uses
+  target: grp.actions.inverse-of-class-is-class
+  reason: Proof A pairs each element of a self-inverse class with its inverse, inside the class.

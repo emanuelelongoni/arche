@@ -1,0 +1,19 @@
+id: grp.series.eg-infinite-direct-sum-has-no-remak-decomposition
+kind: example
+cluster: series
+status: draft
+body: |-
+  **Non-example (no Remak decomposition without a chain condition).** Let $E$ be the direct sum of countably many copies of $C_2$: the sequences $(x_1, x_2, \dots)$ with entries in $\lbrace 0, 1 \rbrace$, all but finitely many of them $0$, added coordinate by coordinate modulo $2$.
+
+  *An indecomposable subgroup of $E$ has order $2$.* Let $V \le E$ with $|V| > 2$, and pick $x \in V$, $x \ne 0$. Some coordinate of $x$ is $1$, say the $i$-th. The map $V \to C_2$, $v \mapsto v_i$, is a surjective homomorphism; let $W$ be its kernel. Then $x \notin W$, $W$ has index $2$ in $V$, so $V = \langle x \rangle + W$ and $\langle x \rangle \cap W = 0$; and $W \ne 0$ because $|V| > 2$. So $V = \langle x \rangle \oplus W$ is decomposable.
+
+  *$E$ has no Remak decomposition.* If $E = E_1 \times \cdots \times E_r$ with all $E_i$ indecomposable, each $E_i$ has order $2$ by the last paragraph, so $|E| = 2^r$. But $E$ is infinite.
+
+  So $E$ is not a direct product of finitely many indecomposable groups. In agreement with [[grp.series.direct-decomposition-exists]], $E$ satisfies neither Max-n nor Min-n ([[grp.series.eg-which-groups-satisfy-max-and-min]]). $E$ is a direct sum of infinitely many indecomposable groups; decompositions with infinitely many factors are outside this lesson.
+source:
+  path: lessons/groups/series/11-indecomposable-groups.md
+  first: 602
+  last: 610
+references:
+- grp.series.direct-decomposition-exists
+- grp.series.eg-which-groups-satisfy-max-and-min

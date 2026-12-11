@@ -1,0 +1,18 @@
+id: grp.nilpotent.p-groups-nilpotent.proof-embed-in-unitriangular-matrices.comparison
+kind: comparison
+cluster: nilpotent
+status: draft
+body: |-
+  **Comparing the three proofs.** Proofs A and B are **one idea in two packagings**: every non-trivial quotient of a finite $p$-group has a non-trivial centre. A packages it as an induction on the order through $G/Z(G)$; B as an iteration along the upper series. B shows more, namely that the upper series strictly increases and $\lvert Z_i \rvert \ge p^i$, and the class bound and the theorem on maximal class are built on that. A generalises most easily: the same induction shows that a finite group is nilpotent as soon as every non-trivial quotient of it has a non-trivial centre.
+
+  Proof C is a different idea. It never mentions the centre of $G$; instead it places $G$ inside one standard nilpotent group, and every finite $p$-group appears that way. It pays twice. Its class bound, $p^n - 1$, is far weaker than the bound $n$ of A and B and the bound $n - 1$ proved next. And it leans on the Sylow theorems; the containment theorem is proved by letting a $p$-group act on cosets and counting fixed points modulo $p$ ([[grp.actions.fixed-point-congruence]]), the same count that proves the centre non-trivial. So underneath, all three rest on counting fixed points modulo $p$. Exercise 16 makes that visible by removing the Sylow theorems from Proof C.
+source:
+  path: lessons/groups/nilpotent/03-p-groups-nilpotent.md
+  first: 240
+  last: 257
+source_proof_group:
+- grp.nilpotent.p-groups-nilpotent.proof-induct-on-order-through-the-centre
+- grp.nilpotent.p-groups-nilpotent.proof-upper-series-cannot-stall
+- grp.nilpotent.p-groups-nilpotent.proof-embed-in-unitriangular-matrices
+references:
+- grp.actions.fixed-point-congruence

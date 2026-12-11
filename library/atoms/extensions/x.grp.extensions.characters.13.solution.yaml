@@ -1,0 +1,47 @@
+id: x.grp.extensions.characters.13.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** (a) $D_5$. (b) None. (c) $A_4$. (d) None. (e) None.
+
+  Two facts are used throughout: the squares of the degrees add up to $|G|$ ([[grp.extensions.permutation-character]], part 4), and the number of degrees equal to $1$ is $[G : G']$ ([[grp.extensions.linear-characters]]).
+
+  (a) The order must be $1 + 1 + 4 + 4 = 10$. Take the dihedral group $D_5$ of order $10$. Its derived subgroup is the group of rotations, of index $2$ ([[grp.solvable.eg-derived-subgroup-of-dihedral-groups]]), so it has exactly two linear characters. The other irreducible characters have degree at least $2$ and squares adding up to $8$; a single square cannot be $8$, and three or more squares of integers at least $2$ exceed $8$, so there are two of them, each of degree $2$.
+
+  (b) The order would be $1 + 1 + 1 + 4 = 7$. A group of order $7$ is cyclic ([[grp.cosets.prime-order-cyclic]]), hence abelian, and all its irreducible characters have degree $1$ ([[grp.extensions.irreducibles-of-abelian-groups]]). So there is none.
+
+  (c) The order must be $12$, and $A_4$ has these degrees by Exercise 3.
+
+  (d) The order would be $6 + 4 = 10$, and the six characters of degree $1$ would give $[G : G'] = 6$. But the index of a subgroup divides the order of the group ([[grp.cosets.lagrange]]), and $6$ does not divide $10$. So there is none.
+
+  (e) The order would be $1 + 4 + 9 = 14$, with a single character of degree $1$, so $G' = G$. But a group $G$ of order $14$ has an element of order $7$ ([[grp.actions.cauchy]]), which generates a subgroup $N$ of index $2$; $N$ is normal ([[grp.cosets.index-two-normal]]) and $G/N$ has order $2$, so it is abelian, and $G' \le N \ne G$ ([[grp.solvable.derived-subgroup]]). So there is none.
+source:
+  path: lessons/groups/extensions/11-characters.md
+  first: 1077
+  last: 1104
+solves: x.grp.extensions.characters.13
+techniques:
+- atom: tech.abelianise
+  citation: '[[tech.abelianise]], [[tech.complete-the-table-from-the-regular-character]].'
+- atom: tech.complete-the-table-from-the-regular-character
+  citation: '[[tech.abelianise]], [[tech.complete-the-table-from-the-regular-character]].'
+references:
+- grp.actions.cauchy
+- grp.cosets.index-two-normal
+- grp.cosets.lagrange
+- grp.cosets.prime-order-cyclic
+- grp.extensions.irreducibles-of-abelian-groups
+- grp.extensions.linear-characters
+- grp.extensions.permutation-character
+- grp.solvable.derived-subgroup
+- grp.solvable.eg-derived-subgroup-of-dihedral-groups
+- grp.solvable.perfect-group
+- tech.abelianise
+- tech.complete-the-table-from-the-regular-character
+annotations:
+  technique_note:
+  - '[[tech.abelianise]], [[tech.complete-the-table-from-the-regular-character]].'
+  related_uses:
+  - Exercises 2 and 3 find degrees in the same way; Exercise 16 does it for every dihedral group; [[grp.solvable.perfect-group]]
+    is the condition $G' = G$ that list (e) would need.

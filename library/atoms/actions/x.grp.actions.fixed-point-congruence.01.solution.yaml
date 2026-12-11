@@ -1,0 +1,29 @@
+id: x.grp.actions.fixed-point-congruence.01.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  Write $f = |\operatorname{Fix}_G(X)|$. The orbits partition $X$ ([[grp.actions.orbits-partition]]), so $|X| - f$ is the sum of the sizes of the orbits with more than one point. Each such size is $[G : G_x]$ for a point $x$ of the orbit ([[grp.actions.orbit-stabiliser-index]]); it divides $p^n$ and exceeds $1$, so it is $p^t$ with $t \ge 1$ and is a multiple of $p$. Hence $p$ divides $|X| - f$.
+
+  If $p$ divides $|X|$, then $p$ divides $|X| - (|X| - f) = f$. If $p$ divides $f$, then $p$ divides $(|X| - f) + f = |X|$. $\blacksquare$
+source:
+  path: lessons/groups/actions/08-fixed-point-congruence.md
+  first: 351
+  last: 366
+solves: x.grp.actions.fixed-point-congruence.01
+techniques:
+- atom: tech.count-fixed-points-mod-p
+  citation: '[[tech.count-fixed-points-mod-p]].'
+references:
+- grp.actions.cauchy
+- grp.actions.orbit-stabiliser-index
+- grp.actions.orbits-partition
+- grp.pgroups.normal-meets-centre.proof-fixed-points-of-conjugation
+- tech.count-fixed-points-mod-p
+annotations:
+  technique_note:
+  - '[[tech.count-fixed-points-mod-p]].'
+  related_uses:
+  - '[[grp.pgroups.normal-meets-centre.proof-fixed-points-of-conjugation]], where $p$ divides $|X|$ and
+    so divides the number of central elements of $N$; the lesson on Cauchy''s theorem, where $p$ divides
+    the number of tuples and so the number of fixed tuples ([[grp.actions.cauchy]]).'

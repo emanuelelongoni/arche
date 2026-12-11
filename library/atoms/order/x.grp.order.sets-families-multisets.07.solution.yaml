@@ -1,0 +1,35 @@
+id: x.grp.order.sets-families-multisets.07.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** (a) $\lbrace\!\lbrace a, a, a \rbrace\!\rbrace$, $\lbrace\!\lbrace a, a, b \rbrace\!\rbrace$, $\lbrace\!\lbrace a, b, b \rbrace\!\rbrace$, $\lbrace\!\lbrace b, b, b \rbrace\!\rbrace$. (b) $15$. (c) $\lbrace\!\lbrace 1,1,1,1,1 \rbrace\!\rbrace$: $1$; $\lbrace\!\lbrace 2,1,1,1 \rbrace\!\rbrace$: $10$; $\lbrace\!\lbrace 2,2,1 \rbrace\!\rbrace$: $15$; $\lbrace\!\lbrace 3,1,1 \rbrace\!\rbrace$: $20$; $\lbrace\!\lbrace 3,2 \rbrace\!\rbrace$: $20$; $\lbrace\!\lbrace 4,1 \rbrace\!\rbrace$: $30$; $\lbrace\!\lbrace 5 \rbrace\!\rbrace$: $24$.
+
+  (a) A multiset of size $3$ on $\lbrace a, b \rbrace$ is fixed by the multiplicity of $a$, which is $3$, $2$, $1$ or $0$. That gives four, as $\binom{3 + 2 - 1}{3} = 4$ predicts.
+
+  (b) $\binom{4 + 3 - 1}{4} = \binom{6}{4} = 15$, by [[grp.order.multiset-as-orbit]].
+
+  (c) The cycle types are the partitions of $5$, seven in all. The counts: a transposition is fixed by its two points, $\binom{5}{2} = 10$. A product of two disjoint transpositions: choose the fixed point ($5$ ways) and split the other four into two pairs ($3$ ways), $15$. A $3$-cycle: choose its three points ($10$ ways) and one of the $2$ cyclic orders, $20$; a $3$-cycle times a disjoint transposition is fixed by its $3$-cycle, $20$. A $4$-cycle: choose the fixed point ($5$) and one of the $3! = 6$ cyclic orders of the other four, $30$. A $5$-cycle: $4! = 24$ cyclic orders. These agree with $n!$ divided by $\prod_i i^{m_i} m_i!$ ([[grp.permutations.count-by-cycle-type]]), and they add up to $120$.
+source:
+  path: lessons/groups/order/01-sets-families-multisets.md
+  first: 593
+  last: 614
+solves: x.grp.order.sets-families-multisets.07
+techniques:
+- atom: tech.count-by-successive-choices
+  citation: '[[tech.count-by-successive-choices]], for the counts in (c).'
+references:
+- grp.actions.class-equation
+- grp.order.multiset-as-orbit
+- grp.order.multiset-as-orbit.proof-sort-to-a-canonical-form
+- grp.permutations.conjugacy-is-cycle-type
+- grp.permutations.count-by-cycle-type
+- tech.count-by-successive-choices
+annotations:
+  technique_note:
+  - '[[tech.count-by-successive-choices]], for the counts in (c).'
+  related_uses:
+  - The class sizes in (c) are the conjugacy classes of $S_5$ ([[grp.permutations.conjugacy-is-cycle-type]]),
+    and adding them as here is the class equation of $S_5$ ([[grp.actions.class-equation]]). Each multiset
+    in (a), written with all its $a$'s before all its $b$'s, is in the sorted form of [[grp.order.multiset-as-orbit.proof-sort-to-a-canonical-form]]
+    for the order $a < b$.

@@ -1,0 +1,39 @@
+id: grp.free.triangle-presentation-symmetry.proof-mutually-inverse-homomorphisms
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof that the order of the exponents does not matter: two homomorphisms that undo each other.**
+
+  *Idea.* The presentation $T(l, m, n)$ singles out $a$, $b$ and $ab$, but with $c = (ab)^{-1}$ it says $a^l = b^m = c^n = e$ and $abc = e$, which treats the three elements alike up to the order of the product. Von Dyck's theorem turns each relabelling into a homomorphism, and the relabellings undo each other.
+
+  *Statement 1.* In $T(m, n, l) = \langle a', b' \mid a'^m, b'^n, (a'b')^l \rangle$ put $\alpha = (a'b')^{-1}$ and $\beta = a'$. Then $\alpha^l = ((a'b')^l)^{-1} = e$; $\beta^m = a'^m = e$; and $\alpha\beta = b'^{-1}a'^{-1}a' = b'^{-1}$, so $(\alpha\beta)^n = (b'^n)^{-1} = e$. The relators of $T(l, m, n)$ hold for $\alpha, \beta$, so by [[grp.free.von-dyck]] there is a homomorphism $f \colon T(l, m, n) \to T(m, n, l)$ with $f(a) = (a'b')^{-1}$, $f(b) = a'$.
+
+  In $T(l, m, n)$ put $\gamma = b$ and $\delta = b^{-1}a^{-1} = (ab)^{-1}$. Then $\gamma^m = e$; $\delta^n = ((ab)^n)^{-1} = e$; and $\gamma\delta = a^{-1}$, so $(\gamma\delta)^l = (a^l)^{-1} = e$. So there is a homomorphism $g \colon T(m, n, l) \to T(l, m, n)$ with $g(a') = b$, $g(b') = b^{-1}a^{-1}$.
+
+  The composites fix the generators: $g(f(a)) = g(a'b')^{-1} = (b\, b^{-1}a^{-1})^{-1} = a$ and $g(f(b)) = g(a') = b$; and $f(g(a')) = f(b) = a'$, $f(g(b')) = f(b)^{-1} f(a)^{-1} = a'^{-1}(a'b') = b'$. A homomorphism that fixes a generating set is the identity ([[grp.foundations.check-on-generators]]). So $g \circ f$ and $f \circ g$ are identity maps and $f$ is an isomorphism.
+
+  *Statement 2.* In $T(m, l, n) = \langle a', b' \mid a'^m, b'^l, (a'b')^n \rangle$ put $\alpha = b'^{-1}$ and $\beta = a'^{-1}$. Then $\alpha^l = e$, $\beta^m = e$ and $\alpha\beta = (a'b')^{-1}$, so $(\alpha\beta)^n = e$. So there is a homomorphism $h \colon T(l, m, n) \to T(m, l, n)$ with $h(a) = b'^{-1}$, $h(b) = a'^{-1}$. The same computation with the roles exchanged gives $h' \colon T(m, l, n) \to T(l, m, n)$ with $h'(a') = b^{-1}$, $h'(b') = a^{-1}$. Then $h'(h(a)) = h'(b')^{-1} = a$ and $h'(h(b)) = h'(a')^{-1} = b$, and in the same way $h \circ h'$ fixes $a'$ and $b'$. So $h$ is an isomorphism.
+
+  *All rearrangements.* Statement 1 moves the exponents $(l, m, n)$ to $(m, n, l)$, a cyclic shift, and statement 2 exchanges the first two. A cyclic shift of three places and an exchange of two of them generate all six rearrangements of three places ([[grp.zoo.s3]]), so composing these isomorphisms carries $T(l, m, n)$ to $T$ of any rearrangement. $\blacksquare$
+source:
+  path: lessons/groups/free/09-presentations-of-standard-groups.md
+  first: 487
+  last: 504
+cited_uses:
+- atom: grp.foundations.check-on-generators
+  citation: '[[grp.free.von-dyck]], [[grp.foundations.check-on-generators]], [[grp.zoo.s3]].'
+- atom: grp.free.von-dyck
+  citation: '[[grp.free.von-dyck]], [[grp.foundations.check-on-generators]], [[grp.zoo.s3]].'
+- atom: grp.zoo.s3
+  citation: '[[grp.free.von-dyck]], [[grp.foundations.check-on-generators]], [[grp.zoo.s3]].'
+legacy_target: grp.free.triangle-presentation-symmetry
+references:
+- grp.foundations.check-on-generators
+- grp.free.von-dyck
+- grp.zoo.s3
+annotations:
+  uses_note:
+  - '[[grp.free.von-dyck]], [[grp.foundations.check-on-generators]], [[grp.zoo.s3]].'
+  packaging:
+  - 'Direct: mutually inverse homomorphisms, with no count of either group. The groups may be infinite.'

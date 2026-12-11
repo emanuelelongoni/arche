@@ -1,0 +1,33 @@
+id: x.grp.order.zorn-equivalents.17.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  (a) Let $Q = \lbrace x \in P : a \le x \text{ and } x \le f(x) \rbrace$, with the induced order. It contains $a$.
+
+  - *$f$ maps $Q$ to $Q$.* If $x \in Q$ then $a \le x \le f(x)$, and applying the order-preserving $f$ to $x \le f(x)$ gives $f(x) \le f(f(x))$. So $f(x) \in Q$.
+  - *Every chain of $Q$ has a supremum in $Q$.* Let $C \subseteq Q$ be a chain and $s$ its supremum in $P$. For $c \in C$: $c \le s$, so $f(c) \le f(s)$, and $c \le f(c)$; hence $c \le f(s)$. So $f(s)$ is an upper bound of $C$, and $s \le f(s)$. Also $a \le c \le s$ for any $c \in C$. So $s \in Q$. Every upper bound of $C$ in $Q$ is one in $P$, so $s$ lies below it: $s$ is the supremum of $C$ in $Q$.
+  - *$f$ is inflationary on $Q$*, by the definition of $Q$.
+
+  By [[grp.order.bourbaki-witt]] applied to $Q$, the restriction of $f$ and the element $a$, there is $m \in Q$ with $f(m) = m$; and $a \le m$.
+
+  (b) If $\bot$ is the least element of $P$, then $\bot \le f(\bot)$, and (a) applies with $a = \bot$. In the witness of the false statement there is no least element, and no $a$ with $a \le f(a)$: for the swap, $p \not\le q$ and $q \not\le p$.
+source:
+  path: lessons/groups/order/08-zorn-equivalents.md
+  first: 981
+  last: 1005
+solves: x.grp.order.zorn-equivalents.17
+techniques: []
+references:
+- grp.order.bourbaki-witt
+- grp.order.hausdorff-maximality
+- grp.order.knaster-tarski
+annotations:
+  technique_note:
+  - None from the registry. The solution restricts to the part of $P$ where $f$ is inflationary and applies
+    the fixed-point theorem there; that move, *fixed point of an inflationary map*, is not yet in the
+    registry (see Techniques in this lesson).
+  related_uses:
+  - Proof A of [[grp.order.hausdorff-maximality]], where the fixed-point theorem is applied to a map built
+    for the purpose; Exercise 19; [[grp.order.knaster-tarski]], fixed points of order-preserving maps
+    of complete lattices.

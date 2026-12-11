@@ -1,0 +1,23 @@
+id: x.grp.solvable.hall-theorems.12
+kind: problem
+cluster: solvable
+status: draft
+body: |-
+  Find the wrong step in this proof.
+
+  *Claim.* A finite group with a $p$-complement for every prime $p$ is solvable.
+
+  *Proof.* Let $G$ be a counterexample of least order.
+
+  1. $p$-complements pass to normal subgroups and to quotients, so a non-trivial proper normal subgroup $N$ would make $N$ and $G/N$ solvable, and $G$ with them. Hence $G$ is a non-abelian simple group.
+  2. A group of order $p^aq^b$ with $p \ne q$ primes and $a, b \ge 1$ has a normal Sylow subgroup, so it is not a non-abelian simple group. Hence $|G|$ has at least three prime divisors.
+  3. Let $p_1, \dots, p_r$ be these primes and $H_i$ a $p_i$-complement. $H_1$ inherits $p$-complements, so it is solvable; a minimal normal subgroup $N$ of $H_1$ is a $p_i$-group with $i \ne 1$; for a third index $j$, $N \le H_j$ and $G = H_jH_1$, so every conjugate of $N$ lies in $H_j$, and they generate a proper non-trivial normal subgroup of $G$, a contradiction. $\blacksquare$
+source:
+  path: lessons/groups/solvable/08-hall-theorems.md
+  first: 739
+  last: 762
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

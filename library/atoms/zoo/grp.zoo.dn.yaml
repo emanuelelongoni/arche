@@ -1,0 +1,37 @@
+id: grp.zoo.dn
+kind: definition
+cluster: zoo
+status: draft
+body: |-
+  **Definition (symmetry, the regular $n$-gon, the dihedral group $D_n$).**
+
+  *Symmetries.* Let $P$ be a non-empty subset of the plane. A *symmetry* of $P$ is an isometry $g$ of the plane that maps $P$ onto itself: $g(P) = P$. The symmetries of $P$ form a group under composition, the *symmetry group* $\mathrm{Sym}(P)$: the identity map is a symmetry; if $g(P) = P$ and $h(P) = P$ then $(gh)(P) = g(h(P)) = P$; and if $g(P) = P$ then, $g$ being a bijection by (F1), $g^{-1}(P) = P$. Composition of maps is associative.
+
+  *The regular $n$-gon.* Let $n \ge 3$. For $k$ an integer put
+
+  $$v_k = \left( \sin\frac{2\pi k}{n},\ \cos\frac{2\pi k}{n} \right).$$
+
+  The point $v_k$ depends only on $k$ modulo $n$, so the index is read in $\mathbb{Z}/n$. The $n$ points $v_0, \dots, v_{n-1}$ lie on the unit circle with centre $0$, equally spaced, with $v_0 = (0, 1)$ on the positive vertical axis and $v_1, v_2, \dots$ following clockwise. Write $V_n$ for this set of $n$ *vertices*. The *regular $n$-gon* $P_n$ is the convex polygon with these vertices. Two vertices $v_j, v_k$ are *adjacent* when $j - k = \pm 1$ in $\mathbb{Z}/n$.
+
+  *The polygon and its vertex set have the same symmetries.* An isometry $g$ preserves the relation "$z$ lies on the segment from $p$ to $q$", because that relation says that the distance from $p$ to $z$ plus the distance from $z$ to $q$ equals the distance from $p$ to $q$. The vertices of a convex polygon are exactly its points that lie on no segment joining two other points of the polygon (a fact of convex geometry, taken as known). So a symmetry of $P_n$ maps $V_n$ onto $V_n$. Conversely, by (F1) an isometry is an affine map, so if it maps $V_n$ onto $V_n$ it maps the convex hull $P_n$ of $V_n$ onto itself. Hence $\mathrm{Sym}(P_n) = \mathrm{Sym}(V_n)$, and from here on a symmetry of the $n$-gon is an isometry that permutes the vertices.
+
+  *The dihedral group.* For $n \ge 3$ the *dihedral group* $D_n$ is $\mathrm{Sym}(P_n)$. It acts on $V_n$ by $g \cdot v = g(v)$, and this action is *faithful* (only the identity fixes every vertex) by (F2), since three points of a circle are never on one line. Sending a symmetry to the permutation it induces on the $n$ vertices is therefore an injective homomorphism from $D_n$ into the group of permutations of $V_n$, and in this way $D_n$ is regarded as a subgroup of $S_n$. Two symmetries have names throughout the lesson:
+
+  - $\rho$, the rotation about $0$ through $2\pi/n$ clockwise, with $\rho(v_k) = v_{k+1}$;
+  - $\sigma$, the reflection in the vertical axis, $(a, b) \mapsto (-a, b)$, with $\sigma(v_k) = v_{-k}$.
+
+  In matrices, acting on column vectors, with $c = \cos(2\pi/n)$ and $s = \sin(2\pi/n)$,
+
+  $$\rho = R = \begin{pmatrix} c & s \\ -s & c \end{pmatrix}, \qquad \sigma = S = \begin{pmatrix} -1 & 0 \\ 0 & 1 \end{pmatrix}.$$
+
+  *The cases $n = 1$ and $n = 2$ are conventions.* There is no polygon with one or two vertices, and the definition above is not used for them. By convention $D_1$ is the cyclic group of order $2$ and $D_2$ is the Klein four-group $V_4$ ([[grp.zoo.v4]]). The convention is chosen so that the theorems below that describe $D_n$ by generators hold for every $n \ge 1$. One model serves all $n \ge 1$: with $R$ and $S$ the matrices above,
+
+  $$M_n = \lbrace R^k : 0 \le k < n \rbrace \cup \lbrace S R^k : 0 \le k < n \rbrace .$$
+
+  For $n \ge 3$ the normal form theorem shows $M_n = D_n$. For $n = 1$, $R$ is the identity matrix $I$ and $M_1 = \lbrace I, S \rbrace$, of order $2$. For $n = 2$, $R = -I$ and $M_2 = \lbrace I, -I, S, -S \rbrace$, of order $4$ with every element of square $I$: a Klein four-group. So for $n = 1, 2$ we take $D_n = M_n$, and $\rho = R$, $\sigma = S$ are its *standard generators*; for $n = 1$ this means $\rho = e$.
+source:
+  path: lessons/groups/zoo/04-dihedral-groups.md
+  first: 144
+  last: 171
+references:
+- grp.zoo.v4

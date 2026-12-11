@@ -1,0 +1,32 @@
+id: x.grp.permutations.order-and-cycle-type.15.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  By [[grp.foundations.order-of-element]], $g^N = e$ exactly when $|g|$ divides $N$. So $g^N = e$ for every $g$ exactly when $N$ is a common multiple of all the element orders, and the exponent is the lcm of the element orders.
+
+  *Every element order divides $\operatorname{lcm}(1, \dots, n)$.* By [[grp.permutations.order-from-cycle-type]], the order of $\sigma \in S_n$ is the lcm of its cycle lengths, each of which is between $1$ and $n$ and so divides $\operatorname{lcm}(1, \dots, n)$.
+
+  *$\operatorname{lcm}(1, \dots, n)$ divides the exponent.* For each $k$ from $2$ to $n$, the $k$-cycle $(1\,2\,\dots\,k)$ has order $k$, so $k$ divides the exponent; and $1$ divides it. So their lcm divides it.
+
+  Hence the exponent is $\operatorname{lcm}(1, \dots, n)$. $\blacksquare$
+
+  The exponent of $S_4$ is $\operatorname{lcm}(1, 2, 3, 4) = 12$, and of $S_7$ it is $\operatorname{lcm}(1, \dots, 7) = 420$. No element of $S_4$ has order $12$: the largest order is $4$ ([[grp.permutations.landau-function]]).
+source:
+  path: lessons/groups/permutations/02-order-and-cycle-type.md
+  first: 751
+  last: 772
+solves: x.grp.permutations.order-and-cycle-type.15
+techniques: []
+references:
+- grp.abelian.exponent
+- grp.foundations.order-of-element
+- grp.permutations.landau-function
+- grp.permutations.order-from-cycle-type
+annotations:
+  technique_note:
+  - None from the registry. The solution bounds the exponent from both sides using cycles of each length.
+  related_uses:
+  - In a finite abelian group some element has order equal to the exponent ([[grp.abelian.exponent]]);
+    $S_4$ shows that this can fail for non-abelian groups. The gap between the exponent and the largest
+    order is the gap between $\operatorname{lcm}(1, \dots, n)$ and [[grp.permutations.landau-function]].

@@ -1,0 +1,53 @@
+id: x.grp.pgroups.automorphisms.15.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  (a) Since $N$ is normal, each $g \in X$ gives an automorphism $\gamma_g \colon h \mapsto g h g^{-1}$ of $N$, and $g \mapsto \gamma_g$ is a homomorphism $X \to \operatorname{Aut}(N)$ whose kernel is the centraliser $C_X(N)$ ([[grp.homs.n-over-c]]). By hypothesis $C_X(N) \le Z(N)$, and $Z(N) \le C_X(N)$ always; so the kernel is $Z(N)$, of order $2$. By [[grp.homs.first-isomorphism]], $X/Z(N)$ is isomorphic to a subgroup of $\operatorname{Aut}(N) \cong \operatorname{Aut}(Q_8) \cong S_4$ ([[grp.pgroups.aut-of-small-p-groups]]). So $\lvert X \rvert / 2$ divides $24$ and $\lvert X \rvert$ divides $48$.
+
+  (b) *The products.* Over $\mathbb{F}_3$: $a^2 = -I$; $b^2 = \begin{pmatrix} 2 & 0 \\ 0 & 2 \end{pmatrix} = -I$; $ab = \begin{pmatrix} -1 & 1 \\ 1 & 1 \end{pmatrix}$ and $ba = \begin{pmatrix} 1 & -1 \\ -1 & -1 \end{pmatrix} = -ab$. Hence $(ab)^2 = a(ba)b = -a^2 b^2 = -I$.
+
+  *$N$ is a subgroup isomorphic to $Q_8$.* From $a^2 = b^2 = -I$ and $ba = -ab$, the product of any two of the eight matrices $\pm I, \pm a, \pm b, \pm ab$ is again one of them (for instance $a \cdot ab = -b$, $ab \cdot a = -a\,ab = b$, $b \cdot ab = -ab\,b = a$), and the eight are distinct, since $I$, $a$, $b$, $ab$ have different first rows up to sign: $(1, 0)$, $(0, -1)$, $(1, 1)$, $(-1, 1)$. A finite non-empty subset of a group that is closed under products is a subgroup. $N$ has order $8$, is not abelian, and has the six elements $\pm a, \pm b, \pm ab$ of order $4$ (each squares to $-I$), hence only one element of order $2$; by [[grp.pgroups.order-p-cubed]], $N \cong Q_8$.
+
+  *$N$ is normal.* The six matrices $\pm a, \pm b, \pm ab$ have trace $0$ and determinant $1$ (for $b$: $-1 - 1 = -2 = 1$; for $ab$: $-1 - 1 = 1$). Count the matrices $\begin{pmatrix} x & y \\ w & -x \end{pmatrix}$ over $\mathbb{F}_3$ with $-x^2 - yw = 1$: for $x = 0$, $yw = -1$ has $2$ solutions; for $x = \pm 1$, $yw = -2 = 1$ has $2$ solutions each: $6$ matrices. So $N \setminus \lbrace \pm I \rbrace$ is the set of all matrices of trace $0$ and determinant $1$. Conjugation preserves trace and determinant and fixes $\pm I$, so it maps $N$ to itself.
+
+  *The centraliser.* Suppose $xI + ya + zb + w\,ab = 0$ with $x, y, z, w \in \mathbb{F}_3$. The four entries give $x + z - w = 0$, $-y + z + w = 0$, $y + z + w = 0$, $x - z + w = 0$. The first and last add to $2x = 0$, so $x = 0$ and $z = w$; the middle two subtract to $2y = 0$, so $y = 0$ and $z + w = 0$; hence $2z = 0$ and $z = w = 0$. So $I, a, b, ab$ are linearly independent, and they span the $4$-dimensional space of all $2 \times 2$ matrices. A matrix that commutes with $a$ and $b$ commutes with $ab$ and with every linear combination, hence with every matrix; commuting with $\begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$ and $\begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix}$ forces it to be a scalar matrix. The invertible scalar matrices over $\mathbb{F}_3$ are $\pm I$, which are $Z(N)$.
+
+  *Conclusion.* $\lvert GL_2(\mathbb{F}_3) \rvert = (9 - 1)(9 - 3) = 48$ ([[grp.linear.order-of-gl]]). As in (a), conjugation gives an injective homomorphism from $GL_2(\mathbb{F}_3)/\lbrace \pm I \rbrace$, of order $24$, into $\operatorname{Aut}(N)$. This alone shows that $N \cong Q_8$ has at least $24$ automorphisms. With the upper bound $24 = 2^{2 \cdot 1} \lvert GL_2(\mathbb{F}_2) \rvert$ of [[grp.pgroups.order-of-aut-divides]], the homomorphism is an isomorphism onto $\operatorname{Aut}(Q_8)$. The quotient is $S_4$ independently of the automorphism count: let $GL_2(\mathbb{F}_3)$ act on the four lines of $\mathbb{F}_3^2$. A matrix fixing every line is diagonal in the standard basis, and preserving the line spanned by the sum of the two basis vectors forces the two diagonal entries to agree. The kernel is therefore $\lbrace \pm I \rbrace$, and the induced faithful action of the order-$24$ quotient identifies it with $S_4$.
+
+  This gives a second proof that $\lvert \operatorname{Aut}(Q_8) \rvert = 24$, in the manner of Proof A for $D_4$: the automorphisms are realised as conjugations in a larger group, here of order $48$, and the larger group modulo the centraliser is the automorphism group.
+source:
+  path: lessons/groups/pgroups/14-automorphisms.md
+  first: 996
+  last: 1027
+solves: x.grp.pgroups.automorphisms.15
+techniques:
+- atom: tech.act-on-normal-subgroup-by-automorphisms
+  citation: '[[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.realise-inside-a-concrete-group]],
+    [[tech.compare-sizes-to-force-equality]].'
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.realise-inside-a-concrete-group]],
+    [[tech.compare-sizes-to-force-equality]].'
+- atom: tech.realise-inside-a-concrete-group
+  citation: '[[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.realise-inside-a-concrete-group]],
+    [[tech.compare-sizes-to-force-equality]].'
+references:
+- grp.homs.eg-n-over-c-in-d4
+- grp.homs.first-isomorphism
+- grp.homs.n-over-c
+- grp.linear.exceptional-isomorphisms
+- grp.linear.order-of-gl
+- grp.pgroups.aut-of-small-p-groups
+- grp.pgroups.eg-aut-of-d4-inside-d8
+- grp.pgroups.order-of-aut-divides
+- grp.pgroups.order-p-cubed
+- tech.act-on-normal-subgroup-by-automorphisms
+- tech.compare-sizes-to-force-equality
+- tech.realise-inside-a-concrete-group
+annotations:
+  technique_note:
+  - '[[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.realise-inside-a-concrete-group]], [[tech.compare-sizes-to-force-equality]].'
+  related_uses:
+  - '[[grp.homs.eg-n-over-c-in-d4]] applies the same homomorphism inside $D_4$. The isomorphism $PGL_2(\mathbb{F}_3)
+    \cong S_4$ is among [[grp.linear.exceptional-isomorphisms]], where it is found from the action on
+    the four lines of $\mathbb{F}_3^2$. $D_4$ inside $D_8$ is [[grp.pgroups.eg-aut-of-d4-inside-d8]].'

@@ -1,0 +1,20 @@
+id: grp.extensions.false-commutators-fill-the-derived-subgroup.witness
+kind: witness
+cluster: extensions
+status: draft
+body: |-
+  Let $W$ be the vector space over $\mathbb{F}_2$ with basis $e_{ij}$, one for each pair $1 \le i < j \le 4$ (so $\dim W = 6$), and let $G_4$ be the set of pairs $(v, w)$ with $v \in \mathbb{F}_2^4$, $w \in W$ and the product
+
+  $$(v, w)(v', w') = \Big(v + v',\ w + w' + \sum_{i < j} v_i v'_j \, e_{ij}\Big) .$$
+
+  As in the previous witness the added term is additive in each argument, so this is a group of order $2^4 \cdot 2^6 = 1024$, and $[(v, w), (v', w')] = \big(0, \sum_{i<j} (v_i v'_j + v_j v'_i)\, e_{ij}\big)$. The commutator of $(e_i, 0)$ and $(e_j, 0)$ is $(0, e_{ij})$, so $G_4' = \lbrace 0 \rbrace \times W$ has order $64$. An element $(v, w)$ is central exactly when $v = 0$ (taking $v' = e_k$ for two different $k$ forces every $v_i = 0$), so $Z(G_4) = \lbrace 0 \rbrace \times W$ and $n = 16$.
+
+  The element $(0, e_{12} + e_{34})$ of $G_4'$ is not a commutator. Record $w \in W$ as the symmetric $4 \times 4$ matrix $M_w$ over $\mathbb{F}_2$ with zero diagonal and entries $w_{ij}$ in places $(i, j)$ and $(j, i)$. For a commutator, $M_w = v^{\mathsf T} v' + v'^{\mathsf T} v$ (with $v, v'$ as row vectors), a sum of two matrices of rank at most $1$, so of rank at most $2$. But $M_{e_{12} + e_{34}}$ is a permutation matrix, of rank $4$. In all, $G_4$ has $36$ commutators among the $64$ elements of $G_4'$.
+
+  *Where the argument fails.* Closure under inverses and conjugation does not give closure under products: $(0, e_{12} + e_{34}) = [(e_1, 0), (e_2, 0)] \, [(e_3, 0), (e_4, 0)]$ is a product of two commutators and not one. What Schur's theorem gives is a bound on the number of commutators needed, $n^3$ by Proof B, not the bound $1$.
+source:
+  path: lessons/groups/extensions/07-schur-centre-finite-index.md
+  first: 327
+  last: 341
+refutes: grp.extensions.false-commutators-fill-the-derived-subgroup
+references: []

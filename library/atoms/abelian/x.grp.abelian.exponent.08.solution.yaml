@@ -1,0 +1,28 @@
+id: x.grp.abelian.exponent.08.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** B, E, A, D, F, C. Line G does not belong.
+
+  B sets up the contradiction and introduces $a$, $b$, $m$ and $n$. E needs $n \nmid m$ from B and introduces $p$, $i$, $j$, $u$, $v$. A needs those numbers; D needs the orders found in A; F compares the order found in D with $m$; C draws the conclusion from the contradiction. Line G is false: the order of $ab$ need not be $\operatorname{lcm}(m, n)$ even for commuting $a$ and $b$ ([[grp.abelian.false-order-of-product-is-lcm]]). The proof avoids it by cutting $a$ and $b$ down to powers of coprime orders first.
+source:
+  path: lessons/groups/abelian/01-exponent.md
+  first: 468
+  last: 491
+solves: x.grp.abelian.exponent.08
+techniques:
+- atom: tech.choose-an-extremal-object
+  citation: '[[tech.choose-an-extremal-object]].'
+references:
+- grp.abelian.exponent.proof-larger-element
+- grp.abelian.false-order-of-product-is-lcm
+- tech.choose-an-extremal-object
+- tech.split-off-an-element-of-maximal-order
+annotations:
+  technique_note:
+  - '[[tech.choose-an-extremal-object]].'
+  related_uses:
+  - This is [[grp.abelian.exponent.proof-larger-element]]. The same extremal choice (an element of largest
+    order) starts the splitting of a cyclic direct factor in the lesson on finite abelian $p$-groups,
+    and it is the move of [[tech.split-off-an-element-of-maximal-order]].

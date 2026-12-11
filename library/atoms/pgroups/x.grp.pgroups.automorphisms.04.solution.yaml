@@ -1,0 +1,37 @@
+id: x.grp.pgroups.automorphisms.04.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  (a) The subgroups of $D_4$ are ([[grp.zoo.d4]]): $\lbrace e \rbrace$; five of order $2$, namely $\langle r^2 \rangle$ and $\langle r^j s \rangle$ for $j = 0, 1, 2, 3$; three of order $4$, namely $\langle r \rangle$, $P = \lbrace e, r^2, s, r^2 s \rbrace$ and $Q = \lbrace e, r^2, rs, r^3 s \rbrace$; and $D_4$.
+
+  *Characteristic.* $\lbrace e \rbrace$ and $D_4$ are. An automorphism permutes the elements of order $4$, which are $r$ and $r^3$, so it maps $\langle r \rangle$ onto itself, and it fixes $r^2$, the only element of order $2$ in $\langle r \rangle$; so $\langle r^2 \rangle$ is mapped onto itself.
+
+  *Not characteristic.* The automorphism $f_{1,1}$ ($r \mapsto r$, $s \mapsto rs$) sends $r^j s$ to $r^{j+1} s$. So it maps $\langle r^j s \rangle$ to $\langle r^{j+1} s \rangle \ne \langle r^j s \rangle$, and it maps $P$ to $\lbrace e, r^2, rs, r^3 s \rbrace = Q$.
+
+  (b) The subgroups of $Q_8$ are $\lbrace 1 \rbrace$, $\lbrace \pm 1 \rbrace$, $\langle i \rangle$, $\langle j \rangle$, $\langle k \rangle$ and $Q_8$ ([[grp.zoo.q8]]). The subgroup $\lbrace \pm 1 \rbrace$ is characteristic because $-1$ is the only element of order $2$. The automorphism $\kappa \colon i \mapsto j \mapsto k \mapsto i$ maps $\langle i \rangle$ to $\langle j \rangle$, $\langle j \rangle$ to $\langle k \rangle$ and $\langle k \rangle$ to $\langle i \rangle$, so none of the three is characteristic.
+
+  (c) A subgroup $H$ with $\Phi \le H$ is the preimage of the subspace $H/\Phi$ of $V = G/\Phi$, and $\alpha(H) = H$ exactly when $\bar\alpha(H/\Phi) = H/\Phi$. In both groups $V$ has the three lines spanned by $A$, $B$, $C$ of [[grp.pgroups.pair-aut-d4-and-aut-q8]], with preimages the three subgroups of order $4$. For $D_4$ the image of $\operatorname{Aut}(D_4)$ in $GL_2(\mathbb{F}_2)$ has order $2$: it fixes $A$ and exchanges $B$ and $C$. The invariant subspaces are $0$, the line of $A$ and $V$, with preimages $\langle r^2 \rangle$, $\langle r \rangle$ and $D_4$. For $Q_8$ the image is all of $GL_2(\mathbb{F}_2)$, no line is invariant, and the invariant subspaces $0$ and $V$ have preimages $\lbrace \pm 1 \rbrace$ and $Q_8$. This recovers every characteristic subgroup that contains $\Phi$; the trivial subgroup is the only one that does not.
+source:
+  path: lessons/groups/pgroups/14-automorphisms.md
+  first: 710
+  last: 735
+solves: x.grp.pgroups.automorphisms.04
+techniques:
+- atom: tech.do-linear-algebra-over-fp
+  citation: '[[tech.do-linear-algebra-over-fp]] in part (c). Parts (a) and (b) test each subgroup against
+    the definition, with the automorphisms found in the lesson.'
+references:
+- grp.homs.eg-dihedral-and-quaternion
+- grp.pgroups.pair-aut-d4-and-aut-q8
+- grp.zoo.d4
+- grp.zoo.q8
+- tech.do-linear-algebra-over-fp
+annotations:
+  technique_note:
+  - '[[tech.do-linear-algebra-over-fp]] in part (c). Parts (a) and (b) test each subgroup against the
+    definition, with the automorphisms found in the lesson.'
+  related_uses:
+  - '[[grp.homs.eg-dihedral-and-quaternion]] treats characteristic subgroups of dihedral and quaternion
+    groups. The same correspondence between invariant subspaces of $G/\Phi(G)$ and characteristic subgroups
+    above $\Phi(G)$ is used in Exercise 16.'

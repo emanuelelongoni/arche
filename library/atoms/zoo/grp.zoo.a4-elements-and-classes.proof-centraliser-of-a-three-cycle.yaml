@@ -1,0 +1,44 @@
+id: grp.zoo.a4-elements-and-classes.proof-centraliser-of-a-three-cycle
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof A of the theorem on classes: centralisers from $S_4$.**
+
+  *Idea.* In $S_4$ all eight 3-cycles are conjugate, so a 3-cycle has only three elements commuting with it; that makes its class in $A_4$ have $12 / 3 = 4$ elements, too few to hold all eight.
+
+  *Part 1.* The cycle types of even permutations of four points are found in Case 1: the identity, double transpositions (three of them) and 3-cycles (eight). A double transposition squares to $e$ and is not $e$, so it has order 2; a 3-cycle has order 3. That is $1 + 3 + 8 = 12$ elements.
+
+  *The class of a 3-cycle.* Let $t$ be a 3-cycle. In $S_4$ the conjugates of $t$ are exactly the eight 3-cycles, since conjugacy in $S_4$ is decided by cycle type ([[grp.permutations.conjugacy-is-cycle-type]]). The size of a class is the index of the centraliser ([[grp.actions.class-equation]]), so $|C_{S_4}(t)| = 24 / 8 = 3$. The subgroup $\langle t \rangle$ has order 3 and commutes with $t$, so $C_{S_4}(t) = \langle t \rangle$. All of $\langle t \rangle$ is even, so $C_{A_4}(t) = C_{S_4}(t) \cap A_4 = \langle t \rangle$, and the class of $t$ in $A_4$ has $12 / 3 = 4$ elements. A conjugate of a 3-cycle is a 3-cycle, so the eight 3-cycles split into classes of size 4: exactly two classes.
+
+  *Which two.* By relabelling ([[tech.conjugate-by-relabelling]]), $g (p\,q\,r) g^{-1} = (g(p)\ g(q)\ g(r))$. With $x = (1\,2\,3)$:
+
+  $$a x a^{-1} = (2\,1\,4) = (1\,4\,2), \qquad b x b^{-1} = (3\,4\,1) = (1\,3\,4), \qquad c x c^{-1} = (4\,3\,2) = (2\,4\,3).$$
+
+  These and $x$ are four distinct elements of the class of $x$, which has four elements, so the class of $x$ is $K$. Conjugation respects inverses, $g t^{-1} g^{-1} = (g t g^{-1})^{-1}$, so the class of $x^{-1}$ is the set $K'$ of inverses of elements of $K$. The classes $K$ and $K'$ are different: the only element of $K$ fixing the point 4 is $x$, and $x^{-1} \ne x$ also fixes 4, so $x^{-1} \notin K$. Two different classes are disjoint, so $K \cup K'$ has eight elements, all eight 3-cycles. In $K$ the fixed points of $(1\,2\,3), (1\,4\,2), (1\,3\,4), (2\,4\,3)$ are $4, 3, 2, 1$, so $K$ holds exactly one 3-cycle fixing each point. A 3-cycle $t$ and its inverse $t^{-1}$ fix the same point, and $K'$ consists of the inverses of the elements of $K$, so the fixed points of the elements of $K'$ are also $4, 3, 2, 1$, and $K'$ too holds exactly one 3-cycle fixing each point.
+
+  *The class of $a$.* By relabelling, $x a x^{-1} = (2\,3)(1\,4) = c$ and $x c x^{-1} = (2\,4)(3\,1) = b$. A conjugate of a double transposition is a double transposition, so the class of $a$ is $\lbrace a, b, c \rbrace$, of size 3. Its centraliser then has order $12 / 3 = 4$; it contains $V$, because $V$ is abelian ([[grp.zoo.v4]]), so $C_{A_4}(a) = V$.
+
+  *Centre.* An element $z$ is central exactly when its class is $\lbrace z \rbrace$. The only class of size 1 is $\lbrace e \rbrace$, so $Z(A_4)$ is trivial. The class sizes give $12 = 1 + 3 + 4 + 4$. $\blacksquare$
+source:
+  path: lessons/groups/zoo/09-alternating-group-a4.md
+  first: 232
+  last: 253
+cited_uses:
+- atom: grp.actions.class-equation
+  citation: '[[grp.permutations.conjugacy-is-cycle-type]], [[grp.actions.class-equation]], [[grp.zoo.v4]].'
+- atom: grp.permutations.conjugacy-is-cycle-type
+  citation: '[[grp.permutations.conjugacy-is-cycle-type]], [[grp.actions.class-equation]], [[grp.zoo.v4]].'
+- atom: grp.zoo.v4
+  citation: '[[grp.permutations.conjugacy-is-cycle-type]], [[grp.actions.class-equation]], [[grp.zoo.v4]].'
+legacy_target: grp.zoo.a4-elements-and-classes
+references:
+- grp.actions.class-equation
+- grp.permutations.conjugacy-is-cycle-type
+- grp.zoo.v4
+- tech.conjugate-by-relabelling
+annotations:
+  uses_note:
+  - '[[grp.permutations.conjugacy-is-cycle-type]], [[grp.actions.class-equation]], [[grp.zoo.v4]].'
+  packaging:
+  - Direct.

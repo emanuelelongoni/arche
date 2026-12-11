@@ -1,0 +1,43 @@
+id: x.grp.zoo.symmetric-group-s3.15.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  Write $G = S_3 \times C_2$, $R = (a, c)$ and $S = (b, e)$.
+
+  *Generators.* $R$ has order $6$: $R^k = (a^k, c^k)$ is $(e, e)$ exactly when $3 \mid k$ and $2 \mid k$. So $\langle R \rangle$ has index $2$, and $S \notin \langle R \rangle$, since the elements of $\langle R \rangle$ with second coordinate $e$ are $R^0, R^2, R^4 = (e,e), (a^2, e), (a, e)$. So $G = \langle R \rangle \cup S\langle R \rangle$, and every element is $R^k$ or $S R^k$.
+
+  *Upper bound.* An automorphism $\alpha$ is determined by $\alpha(R)$ and $\alpha(S)$. $\alpha(R)$ has order $6$. An element $(x, u)$ has order the least common multiple of $|x|$ and $|u|$, so the elements of order $6$ are $(a, c)$ and $(a^2, c)$: $2$ choices. $\alpha(S)$ has order $2$, and it is not in $\langle \alpha(R) \rangle = \alpha(\langle R \rangle)$ because $S \notin \langle R \rangle$ and $\alpha$ is injective; and $\langle \alpha(R) \rangle = \langle R \rangle$ (both elements of order $6$ generate the same cyclic subgroup, as $(a^2, c) = R^5$). The elements of order $2$ are $(t, e)$ and $(t, c)$ for the three transpositions $t$, and $(e, c)$; of these only $(e, c) = R^3$ lies in $\langle R \rangle$. So there are $6$ choices for $\alpha(S)$, and at most $2 \times 6 = 12$ automorphisms.
+
+  *Inner automorphisms.* $\mathrm{Inn}(G) \cong G / Z(G)$ ([[grp.homs.inner-automorphisms]]), and $|Z(G)| = 2$ by [[grp.zoo.s3-times-c2]], so there are $12 / 2 = 6$ inner automorphisms.
+
+  *Lower bound.* The automorphism $\varphi$ of Exercise 14 is not inner. $\mathrm{Inn}(G)$ is a subgroup of $\mathrm{Aut}(G)$ of order $6$, so $|\mathrm{Aut}(G)|$ is a multiple of $6$ by Lagrange's theorem; it is more than $6$ because $\varphi \notin \mathrm{Inn}(G)$, and at most $12$. So $|\mathrm{Aut}(G)| = 12$. $\blacksquare$
+
+  *Remark.* By [[grp.zoo.s3-times-c2]], this says $|\mathrm{Aut}(D_6)| = 12$. So each of the $12$ choices of $(\alpha(R), \alpha(S))$ does give an automorphism; the script also checks this by brute force.
+source:
+  path: lessons/groups/zoo/03-symmetric-group-s3.md
+  first: 800
+  last: 823
+solves: x.grp.zoo.symmetric-group-s3.15
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.pin-down-a-map-by-generator-images]] for the upper bound; [[tech.compare-sizes-to-force-equality]]
+    in the form "a multiple of $6$, more than $6$, at most $12$".'
+- atom: tech.pin-down-a-map-by-generator-images
+  citation: '[[tech.pin-down-a-map-by-generator-images]] for the upper bound; [[tech.compare-sizes-to-force-equality]]
+    in the form "a multiple of $6$, more than $6$, at most $12$".'
+references:
+- grp.homs.inner-automorphisms
+- grp.zoo.d4
+- grp.zoo.dn
+- grp.zoo.s3-automorphisms
+- grp.zoo.s3-times-c2
+- tech.compare-sizes-to-force-equality
+- tech.pin-down-a-map-by-generator-images
+annotations:
+  technique_note:
+  - '[[tech.pin-down-a-map-by-generator-images]] for the upper bound; [[tech.compare-sizes-to-force-equality]]
+    in the form "a multiple of $6$, more than $6$, at most $12$".'
+  related_uses:
+  - '[[grp.zoo.s3-automorphisms]], where the same bound is met by inner automorphisms alone; the automorphism
+    group of $D_n$ in [[grp.zoo.dn]], of order $n\varphi(n)$ for $n \ge 3$; [[grp.zoo.d4]].'

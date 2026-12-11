@@ -1,0 +1,34 @@
+id: x.grp.order.poset.10.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** (a) $3$ and $19$. (b) $5$ and $16$.
+
+  *Three elements, up to isomorphism.* Sort by the longest strict chain. If it has three elements, the poset is a chain. If it has one element, the poset is an antichain. If it has two, say $x < y$, the third element $z$ is comparable to at most one of $x, y$: in each of the ways it could be comparable to both, $z < x$, $x < z < y$ or $y < z$, a chain of three forms. If $z < x$ then $z < y$ by transitivity, and if $y < z$ then $x < z$; so the possibilities are that $z$ is comparable to neither (a pair and a single point), that $z < y$ only (two elements below one, the shape $\Lambda$), or that $x < z$ only (one element below two, the shape $V$). That is five: the antichain, the pair and point, the chain, $V$ and $\Lambda$. They are pairwise non-isomorphic, since they differ in the number of comparable pairs ($0, 1, 3, 2, 2$) or, for $V$ and $\Lambda$, in having a least element.
+
+  *Labelled.* On two elements $\lbrace 1, 2 \rbrace$: the antichain, $1 < 2$ and $2 < 1$, three orders. On three elements, count the labellings of each shape: the antichain $1$; the pair and point $3 \times 2 = 6$ (choose the single point, then the order of the pair); the chain $3! = 6$; $V$ is fixed by choosing its bottom, $3$; $\Lambda$ by choosing its top, $3$. In all $1 + 6 + 6 + 3 + 3 = 19$.
+
+  *Four elements, up to isomorphism.* Sort by the connected pieces of the diagram. Four pieces: the antichain ($1$). Three pieces: a two-element chain and two points ($1$). Two pieces: a connected three-element poset (chain, $V$ or $\Lambda$) and a point, or two two-element chains ($4$). One piece, sorted by the longest chain:
+
+  - four elements in a chain: the chain ($1$);
+  - longest chain of three, $x < y < z$, and a fourth element $w$ comparable to something but forming no chain of four. Then $w$ is above $x$ only; or below $z$ only; or above $x$ and below $z$ (the diamond); or above $y$ and so above $x$; or below $y$ and so below $z$ ($5$);
+  - longest chain of two: every element is minimal or maximal, and the diagram is a connected bipartite graph between the minimal and the maximal elements: one below three, three below one, or two below two with three lines (the zigzag $N$) or four (the bowtie) ($4$).
+
+  So $1 + 1 + 4 + 1 + 5 + 4 = 16$. The shapes listed are pairwise non-isomorphic, because an isomorphism preserves the number of pieces, the number of elements in a longest chain, the numbers of minimal and of maximal elements, and the number of comparable pairs $x < y$, and no two shapes agree in all five. Shapes in different lines above differ in pieces or longest chain. With two pieces, the chain and a point has a chain of three; $V$ and a point has $2$ minimal and $3$ maximal elements, $\Lambda$ and a point $3$ and $2$, two two-element chains $2$ and $2$. With one piece and longest chain three, the triples (minimal, maximal, comparable pairs) are: $w$ above $x$ only $(1, 2, 4)$; below $z$ only $(2, 1, 4)$; the diamond $(1, 1, 5)$; above $y$ $(1, 2, 5)$; below $y$ $(2, 1, 5)$. With longest chain two: one below three $(1, 3, 3)$; three below one $(3, 1, 3)$; the zigzag $N$ $(2, 2, 3)$; the bowtie $(2, 2, 4)$.
+source:
+  path: lessons/groups/order/04-poset.md
+  first: 742
+  last: 768
+solves: x.grp.order.poset.10
+techniques: []
+references:
+- grp.order.isomorphism-invariants
+annotations:
+  technique_note:
+  - None from the registry. The count sorts posets by a feature that an isomorphism preserves and counts
+    each sort.
+  related_uses:
+  - The labelled counts go on $1, 1, 3, 19, 219, 4231$ and the counts up to isomorphism $1, 1, 2, 5, 16,
+    63$; no formula is known for either. [[grp.order.isomorphism-invariants]] lists the features an isomorphism
+    preserves, which are what the count sorts by.

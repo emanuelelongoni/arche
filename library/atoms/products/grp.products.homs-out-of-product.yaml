@@ -1,0 +1,26 @@
+id: grp.products.homs-out-of-product
+kind: statement
+cluster: products
+status: draft
+body: |-
+  **Theorem (maps out of a product).** Let $G$, $H$ and $K$ be groups.
+
+  1. If $\varphi : G \times H \to K$ is a homomorphism, then $\alpha = \varphi \circ \iota_1 : G \to K$ and $\beta = \varphi \circ \iota_2 : H \to K$ are homomorphisms whose images commute elementwise, that is, $\alpha(g) \beta(h) = \beta(h) \alpha(g)$ for all $g \in G$ and $h \in H$, and $\varphi(g, h) = \alpha(g) \beta(h)$.
+  2. Conversely, if $\alpha : G \to K$ and $\beta : H \to K$ are homomorphisms whose images commute elementwise, then $\varphi(g, h) = \alpha(g) \beta(h)$ defines a homomorphism $G \times H \to K$, and it is the only homomorphism with $\varphi \circ \iota_1 = \alpha$ and $\varphi \circ \iota_2 = \beta$.
+
+  So $\varphi \mapsto (\varphi \circ \iota_1, \varphi \circ \iota_2)$ is a bijection from $\operatorname{Hom}(G \times H, K)$ onto the set of pairs $(\alpha, \beta)$ in $\operatorname{Hom}(G, K) \times \operatorname{Hom}(H, K)$ with elementwise commuting images. When $K$ is abelian every pair qualifies, and $\operatorname{Hom}(G \times H, K)$ is in bijection with $\operatorname{Hom}(G, K) \times \operatorname{Hom}(H, K)$.
+
+  Maps *into* a product correspond to all pairs of maps ([[grp.products.product-universal-property]]); maps *out of* a product need the condition on images, and [[grp.products.false-homs-out-are-pairs]] shows that it cannot be dropped.
+source:
+  path: lessons/groups/products/04-homs-and-automorphisms-of-products.md
+  first: 180
+  last: 189
+references:
+- grp.products.false-homs-out-are-pairs
+- grp.products.product-universal-property
+relations:
+- relation: contrasts-with
+  target: grp.products.product-universal-property
+  reason: Every pair of homomorphisms K -> G and K -> H gives a homomorphism into G x H, but a pair G
+    -> K and H -> K gives a homomorphism out of G x H only when the two images commute elementwise; the
+    false statement on maps out of a product is the witness.

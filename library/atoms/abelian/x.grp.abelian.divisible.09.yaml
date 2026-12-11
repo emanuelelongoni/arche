@@ -1,0 +1,24 @@
+id: x.grp.abelian.divisible.09
+kind: problem
+cluster: abelian
+status: draft
+body: |-
+  Let $K$ be a subgroup of an abelian group $G$, $x \in G$, and $g : K \to W$ a homomorphism to an abelian group $W$. Let $n \ge 1$ be such that the integers $t$ with $tx \in K$ are exactly the multiples of $n$, and let $d \in W$ satisfy $nd = g(nx)$. The lines below, put in the right order, prove that the rule $k + mx \mapsto g(k) + md$ (for $k \in K$, $m \in \mathbb{Z}$) gives the same value for any two ways of writing one element of $K + \langle x \rangle$. Two lines do not belong to the proof. Give the order and name the two lines.
+
+  - **A.** Then $(m - m')x = k' - k$, and the right-hand side lies in $K$.
+  - **B.** Rearranging gives $g(k) + md = g(k') + m'd$.
+  - **C.** Since $W$ is divisible, there is $d' \in W$ with $(m - m')d' = g(k') - g(k)$.
+  - **D.** Suppose $k + mx = k' + m'x$ with $k, k' \in K$ and integers $m, m'$.
+  - **E.** By the choice of $d$, $t\,g(nx) = tnd = (m - m')d$.
+  - **F.** So $m - m'$ is a multiple of $n$; write $m - m' = tn$.
+  - **G.** Since $x \notin K$, this forces $m = m'$ and $k = k'$.
+  - **H.** Since $m-m' = tn$, we have $k' - k = t(nx)$, and applying the homomorphism $g$ gives $g(k') - g(k) = t\,g(nx)$.
+source:
+  path: lessons/groups/abelian/11-divisible.md
+  first: 894
+  last: 920
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

@@ -1,0 +1,22 @@
+id: grp.cosets.lagrange.proof-free-action.comparison
+kind: comparison
+cluster: cosets
+status: draft
+body: '**Comparing the two proofs.** By the standard of this library they are one idea in two packagings:
+  cut the group into blocks of size $|H|$. They differ in where the equal size of the blocks comes from.
+  Proof A gets it from the bijection $h \mapsto gh$ between $H$ and a coset. Proof B gets it from the
+  fact that the action of $H$ by left multiplication is free (no element but $e$ fixes a point), and the
+  orbit–stabiliser count hides the same bijection inside it. Proof B generalises in a direction that Proof
+  A hides: whenever a finite group acts freely on a finite set, the order of the group divides the size
+  of the set. Proof A generalises in another: it uses finiteness only to count, and without finiteness
+  it still gives a bijection from $G$ to the product of a set of coset representatives with $H$ ([[grp.cosets.transversal]]).
+  No proof of Lagrange''s theorem by a different idea is known to the writer of this lesson.'
+source:
+  path: lessons/groups/cosets/02-lagrange.md
+  first: 172
+  last: 183
+source_proof_group:
+- grp.cosets.lagrange.proof-cosets-equal-size
+- grp.cosets.lagrange.proof-free-action
+references:
+- grp.cosets.transversal

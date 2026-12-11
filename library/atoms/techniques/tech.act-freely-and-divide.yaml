@@ -1,0 +1,59 @@
+id: tech.act-freely-and-divide
+kind: technique
+cluster: techniques
+status: draft
+body: To prove that the order of a finite group A divides a number N, let A permute a set of N elements
+  so that only the identity fixes a point; every orbit then has |A| elements, so |A| divides N, and N/|A|
+  is the number of orbits.
+source:
+  path: lessons/groups/pgroups/proposals.yaml
+details:
+  id: tech.act-freely-and-divide
+  name: Act with trivial stabilisers and divide
+  move: To prove that the order of a finite group A divides a number N, let A permute a set of N elements
+    so that only the identity fixes a point; every orbit then has |A| elements, so |A| divides N, and
+    N/|A| is the number of orbits.
+  instances:
+  - grp.pgroups.aut-acts-on-frattini-quotient.proof-free-action-on-generating-tuples
+  - grp.pgroups.order-of-aut-divides.proof-free-action-on-all-generating-tuples
+  - x.grp.pgroups.automorphisms.02
+  - x.grp.pgroups.automorphisms.11
+  - grp.nilpotent.action-on-frattini-quotient.proof-count-lifts-of-a-basis
+  near:
+  - tech.partition-and-compare-sizes
+  - tech.orbit-sizes-divide-the-order
+  - tech.compute-order-by-orbit-and-stabiliser
+  - tech.pin-down-a-map-by-generator-images
+  from: lesson.grp.pgroups.automorphisms
+  note: Lagrange's theorem (a subgroup acting on the group by translation) and the count of ordered bases
+    for |GL_n| are the same move; the registry's tech.partition-and-compare-sizes is close but does not
+    name the free action.
+references: []
+relations:
+- relation: catalogue-instance
+  target: grp.nilpotent.action-on-frattini-quotient.proof-count-lifts-of-a-basis
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.pgroups.aut-acts-on-frattini-quotient.proof-free-action-on-generating-tuples
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.pgroups.order-of-aut-divides.proof-free-action-on-all-generating-tuples
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: x.grp.pgroups.automorphisms.02
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: x.grp.pgroups.automorphisms.11
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: confusable-with
+  target: tech.compute-order-by-orbit-and-stabiliser
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.orbit-sizes-divide-the-order
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.partition-and-compare-sizes
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.pin-down-a-map-by-generator-images
+  reason: The technique catalogue identifies these moves as easily confused.

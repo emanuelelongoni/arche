@@ -1,0 +1,47 @@
+id: grp.solvable.supersolvable-subgroups-of-every-order.proof-normal-subgroup-of-prime-order-and-schur-zassenhaus
+kind: proof
+cluster: solvable
+status: draft
+body: |-
+  **Proof A of the theorem on subgroups of every order: peel off a normal subgroup of prime order.**
+
+  *Idea.* Take a normal subgroup $N$ of prime order $p$ and find a subgroup in $G/N$. If $p$ divides $d$, lift a subgroup of order $d/p$. If not, lift a subgroup of order $d$, getting a subgroup of order $dp$ that contains $N$ with coprime index, and take a complement of $N$ in it.
+
+  Induction on $|G|$. If $|G| = 1$, the only divisor is $1$. Let $|G| > 1$ and $d$ a positive divisor of $|G|$. Let $N$ be a minimal normal subgroup of $G$; it has prime order $p$ ([[grp.solvable.supersolvable-chief-factors]]). The quotient $G/N$ is supersolvable ([[grp.solvable.supersolvable-closure]]) and smaller than $G$.
+
+  *If $p$ divides $d$.* Then $d/p$ divides $|G|/p = |G/N|$, so by induction $G/N$ has a subgroup of order $d/p$, which is $H/N$ for a subgroup $H$ of $G$ containing $N$ ([[grp.homs.correspondence]]); $|H| = (d/p) \cdot p = d$.
+
+  *If $p$ does not divide $d$.* Then $d$ divides $|G|$ and is coprime to $p$, so $d$ divides $|G|/p = |G/N|$. By induction $G/N$ has a subgroup of order $d$, which is $K/N$ with $N \le K \le G$ and $|K| = dp$. $N$ is normal in $K$, abelian (it has prime order), and $\gcd(|N|, [K:N]) = \gcd(p, d) = 1$. By the abelian case of the Schur–Zassenhaus theorem ([[grp.solvable.schur-zassenhaus-abelian-case]]) $N$ has a complement $H$ in $K$: $NH = K$ and $N \cap H = 1$. By the product formula $|H| = |K|/|N| = d$. $\blacksquare$
+source:
+  path: lessons/groups/solvable/09-supersolvable-groups.md
+  first: 416
+  last: 429
+cited_uses:
+- atom: grp.cosets.product-formula
+  citation: '[[grp.solvable.supersolvable-chief-factors]], [[grp.solvable.supersolvable-closure]], [[grp.homs.correspondence]],
+    [[grp.solvable.schur-zassenhaus-abelian-case]], [[grp.cosets.product-formula]].'
+- atom: grp.homs.correspondence
+  citation: '[[grp.solvable.supersolvable-chief-factors]], [[grp.solvable.supersolvable-closure]], [[grp.homs.correspondence]],
+    [[grp.solvable.schur-zassenhaus-abelian-case]], [[grp.cosets.product-formula]].'
+- atom: grp.solvable.schur-zassenhaus-abelian-case
+  citation: '[[grp.solvable.supersolvable-chief-factors]], [[grp.solvable.supersolvable-closure]], [[grp.homs.correspondence]],
+    [[grp.solvable.schur-zassenhaus-abelian-case]], [[grp.cosets.product-formula]].'
+- atom: grp.solvable.supersolvable-chief-factors
+  citation: '[[grp.solvable.supersolvable-chief-factors]], [[grp.solvable.supersolvable-closure]], [[grp.homs.correspondence]],
+    [[grp.solvable.schur-zassenhaus-abelian-case]], [[grp.cosets.product-formula]].'
+- atom: grp.solvable.supersolvable-closure
+  citation: '[[grp.solvable.supersolvable-chief-factors]], [[grp.solvable.supersolvable-closure]], [[grp.homs.correspondence]],
+    [[grp.solvable.schur-zassenhaus-abelian-case]], [[grp.cosets.product-formula]].'
+legacy_target: grp.solvable.supersolvable-subgroups-of-every-order
+references:
+- grp.cosets.product-formula
+- grp.homs.correspondence
+- grp.solvable.schur-zassenhaus-abelian-case
+- grp.solvable.supersolvable-chief-factors
+- grp.solvable.supersolvable-closure
+annotations:
+  uses_note:
+  - '[[grp.solvable.supersolvable-chief-factors]], [[grp.solvable.supersolvable-closure]], [[grp.homs.correspondence]],
+    [[grp.solvable.schur-zassenhaus-abelian-case]], [[grp.cosets.product-formula]].'
+  packaging:
+  - Induction on $|G|$, in two cases.

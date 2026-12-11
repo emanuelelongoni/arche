@@ -1,0 +1,21 @@
+id: grp.homs.units-mod-power-of-two
+kind: statement
+cluster: homomorphisms
+status: draft
+body: |-
+  **Theorem (units modulo a power of $2$).**
+
+  1. $(\mathbb{Z}/2)^\times$ is trivial, and $(\mathbb{Z}/4)^\times = \lbrace 1, 3 \rbrace$ is cyclic of order $2$.
+  2. Let $e \ge 3$. Every unit modulo $2^e$ is $\pm 5^i$ for exactly one sign and exactly one $i$ with $0 \le i < 2^{e-2}$. So $(\mathbb{Z}/2^e)^\times$ is the internal direct product of $\langle -1 \rangle$, of order $2$, and $\langle 5 \rangle$, of order $2^{e-2}$, and $(\mathbb{Z}/2^e)^\times \cong C_2 \times C_{2^{e-2}}$.
+  3. Let $e \ge 3$. Every unit $u$ modulo $2^e$ satisfies $u^{2^{e-2}} \equiv 1 \pmod{2^e}$. The solutions of $x^2 \equiv 1 \pmod{2^e}$ are exactly the four classes $1$, $-1$, $2^{e-1} + 1$ and $2^{e-1} - 1$. And $(\mathbb{Z}/2^e)^\times$ is not cyclic.
+source:
+  path: lessons/groups/homomorphisms/10-aut-of-cyclic.md
+  first: 178
+  last: 184
+references: []
+relations:
+- relation: contrasts-with
+  target: grp.homs.units-mod-odd-prime-power
+  reason: For odd p the units modulo p^e are cyclic for every e; for p = 2 they stop being cyclic at e
+    = 3, because the binomial estimate behind the order of 1 + p loses a factor of 2 (the false statement
+    on 1 + 2).

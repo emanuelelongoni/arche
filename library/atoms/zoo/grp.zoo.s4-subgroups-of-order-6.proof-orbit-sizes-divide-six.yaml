@@ -1,0 +1,42 @@
+id: grp.zoo.s4-subgroups-of-order-6.proof-orbit-sizes-divide-six
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof B: the orbits of $H$ on the four points.**
+
+  *Idea.* Let $H$ act on $\lbrace 1, 2, 3, 4 \rbrace$. Orbit sizes divide $6$, so no orbit has size $4$; a $3$-cycle in $H$ makes an orbit of size $3$, and the leftover point is fixed by all of $H$.
+
+  Let $H \le S_4$ with $|H| = 6$, acting on $\lbrace 1, 2, 3, 4 \rbrace$ by restricting the natural action. By [[grp.actions.orbit-stabiliser-index]] each orbit has size $[H : H_y]$, which divides $6$; an orbit has at most $4$ points, so its size is $1$, $2$ or $3$. By Cauchy's theorem ([[grp.actions.cauchy]]) $H$ contains an element of order $3$, which is a $3$-cycle $(a\,b\,c)$ by [[grp.zoo.s4-cycle-types]], and it carries $a$ to $b$ and $b$ to $c$, so $a, b, c$ lie in one orbit. That orbit has at least $3$ points and at most $3$, so it is $\lbrace a, b, c \rbrace$. The orbits partition the four points, so the fourth point $x$ forms an orbit by itself: $h(x) = x$ for every $h \in H$. So $H \le G_x$, and $H = G_x$ since both have six elements.
+
+  The rest is the second and third paragraphs of Proof A, repeated here. Conversely each $G_x$ is a subgroup of order $6$, isomorphic to $S_3$ by restricting its permutations to the three points other than $x$, and different points give different stabilisers, since $G_x$ contains a transposition moving $y$ for each $y \ne x$; so there are exactly four. They are conjugate, since $\tau G_x \tau^{-1} = G_{\tau(x)}$ for every $\tau \in S_4$ ([[grp.actions.stabilisers-conjugate]]), and none is cyclic, since $S_4$ has no element of order $6$ ([[grp.zoo.s4-cycle-types]]). $\blacksquare$
+source:
+  path: lessons/groups/zoo/10-symmetric-group-s4.md
+  first: 296
+  last: 309
+cited_uses:
+- atom: grp.actions.cauchy
+  citation: '[[grp.actions.orbit-stabiliser]], [[grp.actions.cauchy]], [[grp.zoo.s4-cycle-types]] (an
+    element of order $3$ is a $3$-cycle; no element has order $6$), [[grp.actions.stabilisers-conjugate]].'
+- atom: grp.actions.orbit-stabiliser-index
+  citation: '[[grp.actions.orbit-stabiliser-index]], [[grp.actions.cauchy]], [[grp.zoo.s4-cycle-types]]
+    (an element of order $3$ is a $3$-cycle; no element has order $6$), [[grp.actions.stabilisers-conjugate]].'
+- atom: grp.actions.stabilisers-conjugate
+  citation: '[[grp.actions.orbit-stabiliser]], [[grp.actions.cauchy]], [[grp.zoo.s4-cycle-types]] (an
+    element of order $3$ is a $3$-cycle; no element has order $6$), [[grp.actions.stabilisers-conjugate]].'
+- atom: grp.zoo.s4-cycle-types
+  citation: '[[grp.actions.orbit-stabiliser]], [[grp.actions.cauchy]], [[grp.zoo.s4-cycle-types]] (an
+    element of order $3$ is a $3$-cycle; no element has order $6$), [[grp.actions.stabilisers-conjugate]].'
+legacy_target: grp.zoo.s4-subgroups-of-order-6
+references:
+- grp.actions.cauchy
+- grp.actions.orbit-stabiliser-index
+- grp.actions.stabilisers-conjugate
+- grp.zoo.s4-cycle-types
+annotations:
+  uses_note:
+  - '[[grp.actions.orbit-stabiliser-index]], [[grp.actions.cauchy]], [[grp.zoo.s4-cycle-types]] (an element
+    of order $3$ is a $3$-cycle; no element has order $6$), [[grp.actions.stabilisers-conjugate]].'
+  packaging:
+  - 'Direct: the $3$-cycle gives an orbit of size $3$, divisibility rules out an orbit of size $4$, and
+    the point left over is fixed.'

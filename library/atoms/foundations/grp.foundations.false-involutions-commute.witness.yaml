@@ -1,0 +1,15 @@
+id: grp.foundations.false-involutions-commute.witness
+kind: witness
+cluster: foundations
+status: draft
+body: |-
+  In $S_3$, $t = (1\,2)$ and $u = (1\,3)$ are involutions, and $tu = (1\,3\,2)$ while $ut = (1\,2\,3)$.
+
+  *Where the argument fails.* Both proofs of [[grp.foundations.exponent-two-abelian]] use the hypothesis for the product $ab$ as well as for $a$ and $b$. Proof B needs $ab = (ab)^{-1}$. Here $tu$ has order $3$, so $(tu)^{-1} = (1\,2\,3) \ne tu$, and the chain $tu = (tu)^{-1} = u^{-1}t^{-1} = ut$ breaks at its first equality.
+source:
+  path: lessons/groups/foundations/05-exponents.md
+  first: 402
+  last: 410
+refutes: grp.foundations.false-involutions-commute
+references:
+- grp.foundations.exponent-two-abelian

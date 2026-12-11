@@ -1,0 +1,24 @@
+id: x.grp.abelian.converse-of-lagrange.09.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** Since $b^k = e$, we have $(bN)^k = b^k N = eN = N$, so the order $p$ of $bN$ divides $k$.
+
+  The last step uses that $x^k = e$ exactly when $|x|$ divides $k$ ([[grp.foundations.order-of-element]]), applied to the element $x = bN$ of the group $G/N$, whose identity is $N$. The sentence after the gap then follows from [[grp.foundations.order-of-power]]: $b^{k/p}$ has order $k / \gcd(k, k/p) = p$.
+source:
+  path: lessons/groups/abelian/03-converse-of-lagrange.md
+  first: 508
+  last: 525
+solves: x.grp.abelian.converse-of-lagrange.09
+techniques: []
+references:
+- grp.abelian.cauchy-abelian.proof-induct-through-a-quotient
+- grp.foundations.order-of-element
+- grp.foundations.order-of-power
+annotations:
+  technique_note:
+  - None from the registry. The step applies the criterion for $x^k = e$ in the quotient group.
+  related_uses:
+  - The same step appears in [[grp.abelian.cauchy-abelian.proof-induct-through-a-quotient]], and the false
+    version of it is the flaw of Exercise 7.

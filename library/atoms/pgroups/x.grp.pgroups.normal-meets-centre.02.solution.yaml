@@ -1,0 +1,32 @@
+id: x.grp.pgroups.normal-meets-centre.02.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** (a) False. (b) True. (c) True. (d) False.
+
+  (a) Let $G = V_4 = C_2 \times C_2$ and $N = C_2 \times 1$. $G$ is abelian, so $Z(G) = G$, and $N$ is normal of order $2$; it does not contain $Z(G)$, which has order $4$.
+
+  (b) A group of order $p^2$ is abelian ([[grp.pgroups.order-p-squared]]); normality is not needed.
+
+  (c) If $H \le Z(G)$, then $g h g^{-1} = h$ for all $g \in G$ and $h \in H$, so $g H g^{-1} = H$.
+
+  (d) In $D_4$, the subgroup $N = \langle r \rangle$ is normal of order $4$, and $N \cap Z(D_4) = \langle r^2 \rangle$ has order $2$.
+source:
+  path: lessons/groups/pgroups/03-normal-meets-centre.md
+  first: 443
+  last: 469
+solves: x.grp.pgroups.normal-meets-centre.02
+techniques: []
+references:
+- grp.pgroups.false-normal-of-order-p-squared-central
+- grp.pgroups.minimal-normal-order-p
+- grp.pgroups.order-p-squared
+annotations:
+  technique_note:
+  - None from the registry. Parts (a) and (d) are settled by witnesses among the smallest $p$-groups,
+    and (b) and (c) by a cited theorem and the definition of the centre.
+  related_uses:
+  - Part (a) fails even for the trivial subgroup when $Z(G) \ne 1$, which is why the statement excludes
+    it. Part (d) is [[grp.pgroups.false-normal-of-order-p-squared-central]] read another way; part (c)
+    is the first step of the proof of [[grp.pgroups.minimal-normal-order-p]].

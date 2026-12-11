@@ -1,0 +1,35 @@
+id: x.grp.actions.actions.03.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** The kernels are (a) $\lbrace e \rbrace$, (b) $\lbrace e \rbrace$, (c) the centre $Z(G)$.
+
+  (a) $e \cdot x = ex = x$ and $(gh) \cdot x = ghx = g \cdot (hx) = g \cdot (h \cdot x)$, by associativity. If $g$ is in the kernel then $g = ge = g \cdot e = e$. So the kernel is $\lbrace e \rbrace$.
+
+  (b) $e \cdot x = x e^{-1} = x$, and $(gh) \cdot x = x (gh)^{-1} = x h^{-1} g^{-1} = (x h^{-1}) g^{-1} = g \cdot (h \cdot x)$, using $(gh)^{-1} = h^{-1} g^{-1}$. If $g$ is in the kernel then $g^{-1} = e g^{-1} = g \cdot e = e$, so $g = e$.
+
+  (c) $e \cdot x = x$, and $(gh) \cdot x = g h x h^{-1} g^{-1} = g (h x h^{-1}) g^{-1} = g \cdot (h \cdot x)$, using $(gh)^{-1} = h^{-1} g^{-1}$ again. The element $g$ is in the kernel when $g x g^{-1} = x$, that is $gx = xg$, for every $x \in G$. That is the definition of the centre ([[grp.cosets.centre]]), so the kernel is $Z(G)$.
+
+  So (a) and (b) are faithful for every group, and (c) is faithful exactly when $Z(G) = \lbrace e \rbrace$, as for $S_3$; for an abelian group (c) is the trivial action.
+source:
+  path: lessons/groups/actions/01-actions.md
+  first: 372
+  last: 397
+solves: x.grp.actions.actions.03
+techniques: []
+references:
+- grp.actions.class-equation
+- grp.actions.quotient-acts-faithfully
+- grp.cosets.centre
+- grp.homs.inner-automorphisms
+- grp.permutations.cayley
+annotations:
+  technique_note:
+  - None from the registry. The actions are given, and each kernel is read off from the definition.
+  related_uses:
+  - 'Rule (a) being faithful is Cayley''s theorem ([[grp.permutations.cayley]]): every group embeds in
+    the symmetric group on its own elements. Rule (c) is the action whose orbits are the conjugacy classes,
+    the subject of [[grp.actions.class-equation]]; by [[grp.actions.quotient-acts-faithfully]] it shows
+    that $G/Z(G)$ embeds in $\mathrm{Sym}(G)$, and in fact $G/Z(G)$ is the group of inner automorphisms
+    ([[grp.homs.inner-automorphisms]]).'

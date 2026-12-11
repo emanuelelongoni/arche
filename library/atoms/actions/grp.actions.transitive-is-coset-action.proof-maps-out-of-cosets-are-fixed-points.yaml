@@ -1,0 +1,40 @@
+id: grp.actions.transitive-is-coset-action.proof-maps-out-of-cosets-are-fixed-points
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof B: build the map from a fixed point, then compare stabilisers.**
+
+  *Idea.* The point $x$ is fixed by $G_x$, so it defines an equivariant map out of $G/G_x$; an equivariant map out of a transitive action that does not enlarge stabilisers is injective.
+
+  Let $L = G_x$. Every element of $L$ fixes $x$, so $x \in X^L$, and by part 1 of [[grp.actions.maps-between-coset-spaces]] the rule $\varphi(gL) = g \cdot x$ is a well-defined equivariant map $G/L \to X$. By part 3 of [[grp.actions.stabilisers-under-equivariant-maps]], $\varphi$ maps the orbit of the point $L$, which is all of $G/L$ ([[grp.actions.coset-action]], part 3), onto the orbit of $\varphi(L) = x$. For injectivity, compare stabilisers: the stabiliser of the point $gL$ of $G/L$ is $gLg^{-1}$ ([[grp.actions.coset-action]], part 4), and the stabiliser of $\varphi(gL) = g \cdot x$ is $gG_xg^{-1} = gLg^{-1}$ ([[grp.actions.stabilisers-conjugate]]); they are equal. Now suppose $\varphi(p) = \varphi(q)$ for points $p, q$ of $G/L$. As $G/L$ is transitive, $q = k \cdot p$ for some $k$, and then $\varphi(p) = \varphi(k \cdot p) = k \cdot \varphi(p)$, so $k$ lies in the stabiliser of $\varphi(p)$, which equals the stabiliser of $p$. So $q = k \cdot p = p$. $\blacksquare$
+source:
+  path: lessons/groups/actions/04-actions-on-cosets.md
+  first: 342
+  last: 353
+cited_uses:
+- atom: grp.actions.coset-action
+  citation: '[[grp.actions.maps-between-coset-spaces]], [[grp.actions.stabilisers-under-equivariant-maps]],
+    [[grp.actions.coset-action]], [[grp.actions.stabilisers-conjugate]].'
+- atom: grp.actions.maps-between-coset-spaces
+  citation: '[[grp.actions.maps-between-coset-spaces]], [[grp.actions.stabilisers-under-equivariant-maps]],
+    [[grp.actions.coset-action]], [[grp.actions.stabilisers-conjugate]].'
+- atom: grp.actions.stabilisers-conjugate
+  citation: '[[grp.actions.maps-between-coset-spaces]], [[grp.actions.stabilisers-under-equivariant-maps]],
+    [[grp.actions.coset-action]], [[grp.actions.stabilisers-conjugate]].'
+- atom: grp.actions.stabilisers-under-equivariant-maps
+  citation: '[[grp.actions.maps-between-coset-spaces]], [[grp.actions.stabilisers-under-equivariant-maps]],
+    [[grp.actions.coset-action]], [[grp.actions.stabilisers-conjugate]].'
+legacy_target: grp.actions.transitive-is-coset-action
+references:
+- grp.actions.coset-action
+- grp.actions.maps-between-coset-spaces
+- grp.actions.stabilisers-conjugate
+- grp.actions.stabilisers-under-equivariant-maps
+annotations:
+  uses_note:
+  - '[[grp.actions.maps-between-coset-spaces]], [[grp.actions.stabilisers-under-equivariant-maps]], [[grp.actions.coset-action]],
+    [[grp.actions.stabilisers-conjugate]].'
+  packaging:
+  - Direct; injectivity by the general fact that an equivariant map out of a transitive action with $G_p
+    = G_{\varphi(p)}$ for every $p$ is injective (Exercise 6(b)).

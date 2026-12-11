@@ -1,0 +1,21 @@
+id: x.tech.check-well-definedness.06
+kind: problem
+cluster: techniques
+status: draft
+body: |-
+  The following argument claims that there is a homomorphism $f$ from $D_3$ onto $\lbrace 1, -1 \rbrace$ with $f(r) = -1$. Exactly one step is wrong. Which one, and why?
+
+  1. Every element of $D_3$ is a product of copies of $r$ and $s$ (no inverses are needed, since $r^{-1} = r^2$ and $s^{-1} = s$).
+  2. For $g \in D_3$, write $g$ as such a word and put $f(g) = (-1)^m$, where $m$ is the number of letters $r$ in the word.
+  3. This does not depend on the word chosen. Two words for the same element are related by the rules $s s = e$, which removes no letter $r$, and $s r s r = e$, which removes two; so $m$ changes by an even number.
+  4. Joining two words adds their numbers of letters $r$, so $f(gh) = f(g) f(h)$.
+  5. $f(r) = -1$, so $f$ is onto.
+source:
+  path: lessons/techniques/check-well-definedness.md
+  first: 364
+  last: 389
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

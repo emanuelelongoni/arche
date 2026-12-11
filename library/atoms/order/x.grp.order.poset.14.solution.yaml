@@ -1,0 +1,34 @@
+id: x.grp.order.poset.14.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** (a) The shape $V$, three elements with one below the other two, or its dual $\Lambda$; either is accepted. (b) By $d \mapsto n/d$ and by complement. (c) $C_{12}$, $V_4$ and $S_3$ are self-dual; $D_4$, $Q_8$ and $A_4$ are not.
+
+  (a) The empty poset is its own dual. The posets with one or two elements are a point, a two-element antichain and a two-element chain; the dual of each has the same comparable pairs reversed, which gives a poset of the same shape. Among the five three-element posets of Exercise 10, the dual of the antichain, of the pair and point and of the chain is again of the same shape, while the dual of $V$ is $\Lambda$. $V$ has a least element and $\Lambda$ does not, and an isomorphism carries a least element to a least element, so $V$ is not isomorphic to $\Lambda$, its dual.
+
+  (b) The map $d \mapsto n/d$ is a bijection from the divisors of $n$ to themselves, equal to its own inverse, and $d \mid d'$ if and only if $(n/d') \mid (n/d)$, because $d' = dk$ is the same as $n/d = (n/d') k$. So it is an isomorphism from the poset to its dual. For subsets of $X$, the map $A \mapsto X \setminus A$ is its own inverse, and $A \subseteq B$ if and only if $X \setminus B \subseteq X \setminus A$.
+
+  (c) $C_{12}$: its subgroup poset has the shape of the divisors of $12$ ([[grp.foundations.subgroups-of-cyclic]], [[grp.order.eg-hasse-diagrams]]), self-dual by (b). $V_4$ and $S_3$: a least element, a greatest element and three or four elements between, pairwise incomparable; swapping the least and the greatest element and fixing the others is an isomorphism to the dual. $D_4$: an isomorphism to the dual would send elements covering the least element to elements covered by the greatest element. $D_4$ has five subgroups covering $\lbrace e \rbrace$ and three covered by $D_4$ (Exercise 3), so there is none. $Q_8$: one subgroup covers $\lbrace 1 \rbrace$ and three are covered by $Q_8$. $A_4$: seven subgroups cover $\lbrace e \rbrace$ (three of order $2$ and four of order $3$) and five are covered by $A_4$ ($V$ and the four of order $3$).
+source:
+  path: lessons/groups/order/04-poset.md
+  first: 835
+  last: 858
+solves: x.grp.order.poset.14
+techniques:
+- atom: tech.dualise-the-statement
+  citation: '[[tech.dualise-the-statement]].'
+references:
+- grp.abelian.dual-group
+- grp.foundations.subgroups-of-cyclic
+- grp.order.eg-hasse-diagrams
+- grp.order.isomorphism-invariants
+- tech.dualise-the-statement
+annotations:
+  technique_note:
+  - '[[tech.dualise-the-statement]].'
+  related_uses:
+  - The subgroup poset of every finite abelian group is self-dual, because sending a subgroup to the set
+    of characters that are trivial on it reverses inclusion, and the group of characters is isomorphic
+    to the group ([[grp.abelian.dual-group]]); $D_4$ shows the hypothesis abelian cannot be dropped. Order
+    isomorphisms and the features they preserve are the subject of [[grp.order.isomorphism-invariants]].

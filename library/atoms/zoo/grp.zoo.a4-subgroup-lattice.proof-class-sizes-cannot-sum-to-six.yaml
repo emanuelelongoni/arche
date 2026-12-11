@@ -1,0 +1,41 @@
+id: grp.zoo.a4-subgroup-lattice.proof-class-sizes-cannot-sum-to-six
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof B of the subgroup theorem: a subgroup of order 6 would be a union of classes.**
+
+  *Idea.* A subgroup of index 2 is normal, so it is a union of conjugacy classes; the class sizes $1, 3, 4, 4$ cannot be chosen to add up to 6.
+
+  The orders 1, 2, 3, 4 and 12 are handled as in Proof A, by counting elements of each order; that part uses no idea beyond the element count. Once the case of order 6 is settled below, the containments are read off as in Proof A, whose step on containments uses only Lagrange's theorem, the list of subgroups of the other orders and the absence of a subgroup of order 6.
+
+  *Order 6.* Suppose $H \le A_4$ with $|H| = 6$. It has index 2, so it is normal ([[grp.cosets.index-two-normal]]). A normal subgroup contains, with each element, all its conjugates, so it is a union of conjugacy classes ([[grp.cosets.normal-subgroup]]), and it contains the class $\lbrace e \rbrace$. By [[grp.zoo.a4-elements-and-classes]] the other classes have sizes $3, 4, 4$. The possible orders of a union of classes containing $\lbrace e \rbrace$ are $1$ plus the sum of some of $3, 4, 4$:
+
+  $$1,\quad 1 + 3 = 4,\quad 1 + 4 = 5,\quad 1 + 3 + 4 = 8,\quad 1 + 4 + 4 = 9,\quad 1 + 3 + 4 + 4 = 12 .$$
+
+  Six is not among them. No such $H$ exists. $\blacksquare$
+source:
+  path: lessons/groups/zoo/09-alternating-group-a4.md
+  first: 306
+  last: 323
+cited_uses:
+- atom: grp.cosets.index-two-normal
+  citation: '[[grp.cosets.index-two-normal]], [[grp.cosets.normal-subgroup]], [[grp.zoo.a4-elements-and-classes]],
+    and the counting part of Proof A.'
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.cosets.index-two-normal]], [[grp.cosets.normal-subgroup]], [[grp.zoo.a4-elements-and-classes]],
+    and the counting part of Proof A.'
+- atom: grp.zoo.a4-elements-and-classes
+  citation: '[[grp.cosets.index-two-normal]], [[grp.cosets.normal-subgroup]], [[grp.zoo.a4-elements-and-classes]],
+    and the counting part of Proof A.'
+legacy_target: grp.zoo.a4-subgroup-lattice
+references:
+- grp.cosets.index-two-normal
+- grp.cosets.normal-subgroup
+- grp.zoo.a4-elements-and-classes
+annotations:
+  uses_note:
+  - '[[grp.cosets.index-two-normal]], [[grp.cosets.normal-subgroup]], [[grp.zoo.a4-elements-and-classes]],
+    and the counting part of Proof A.'
+  packaging:
+  - Contradiction.

@@ -1,0 +1,46 @@
+id: x.grp.solvable.closure-properties.04.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  **Answer.** No such group exists: under these hypotheses $\operatorname{dl}(G) = 2$.
+
+  The closure theorem gives only $\operatorname{dl}(G) \le \operatorname{dl}(N) + \operatorname{dl}(S_3) = 1 + 2 = 3$, so the cyclicity of $N$ has to be used.
+
+  *$G'$ centralises $N$.* Conjugation gives a homomorphism $G \to \operatorname{Aut}(N)$, $g \mapsto (x \mapsto gxg^{-1})$, with kernel the centraliser $C_G(N)$ ([[grp.homs.n-over-c]]). The automorphism group of a cyclic group is abelian, being isomorphic to the unit group of $\mathbb{Z}/n$ or to $\lbrace \pm 1 \rbrace$ ([[grp.homs.aut-of-cyclic]]). So $G/C_G(N)$ is abelian, and $G' \le C_G(N)$ by (F1).
+
+  *$G'$ is abelian.* Let $\pi : G \to G/N$. By fact (ii) of Proof A of [[grp.solvable.closure-properties]], $\pi(G') = (G/N)' \cong S_3' = A_3$, which is cyclic of order $3$. By the second isomorphism theorem, $G'/(G' \cap N) \cong G'N/N = \pi(G')$, cyclic. By the previous step every element of $G'$ commutes with every element of $N$, so $G' \cap N \le Z(G')$. Then $G'/Z(G')$ is a quotient of the cyclic group $G'/(G' \cap N)$, so it is cyclic, and a group whose quotient by its centre is cyclic is abelian ([[grp.cosets.quotient-by-centre-cyclic]]). So $G'' = 1$.
+
+  *$G$ is not abelian*, as its quotient $S_3$ is not. So $\operatorname{dl}(G) = 2$.
+
+  "Cyclic" cannot be weakened to "abelian": $S_4$ has the abelian normal subgroup $V_4$, which is not cyclic, with $S_4/V_4 \cong S_3$, and $\operatorname{dl}(S_4) = 3$ ([[grp.solvable.eg-s4-from-v4-and-s3]]). The step that fails is "$\operatorname{Aut}(N)$ is abelian": $\operatorname{Aut}(V_4)$ permutes the three non-identity elements in all six ways and is isomorphic to $S_3$, and the centraliser of $V_4$ in $S_4$ is $V_4$ itself, so $S_4/C_{S_4}(V_4) \cong S_3$ is not abelian and $S_4' = A_4$ does not centralise $V_4$.
+
+  When $N$ is not abelian the bound $\operatorname{dl}(N) + \operatorname{dl}(S_3)$ can be attained: $GL_2(\mathbb{F}_3)$ has the normal subgroup $Q_8$ of [[grp.solvable.eg-sl2-f3-from-q8-and-c3]] with quotient of order $6$ isomorphic to $S_3$, and its derived length is $4 = \operatorname{dl}(Q_8) + \operatorname{dl}(S_3)$. ($Q_8$ is the only Sylow $2$-subgroup of $SL_2(\mathbb{F}_3)$, so it is characteristic in $SL_2(\mathbb{F}_3)$, which is normal in $GL_2(\mathbb{F}_3)$ as the kernel of the determinant; hence $Q_8$ is normal in $GL_2(\mathbb{F}_3)$.) An example with $N$ cyclic and $\operatorname{dl}(G) = 2$ is $S_3$ itself with $N = 1$, or $S_3 \times C_2$ with $N = 1 \times C_2$.
+source:
+  path: lessons/groups/solvable/04-closure-properties.md
+  first: 472
+  last: 497
+solves: x.grp.solvable.closure-properties.04
+techniques:
+- atom: tech.slide-across-the-diamond
+  citation: '[[tech.work-in-a-quotient]], [[tech.slide-across-the-diamond]].'
+- atom: tech.work-in-a-quotient
+  citation: '[[tech.work-in-a-quotient]], [[tech.slide-across-the-diamond]].'
+references:
+- grp.cosets.quotient-by-centre-cyclic
+- grp.homs.aut-of-cyclic
+- grp.homs.n-over-c
+- grp.nilpotent.fitting-self-centralising
+- grp.pgroups.order-p-squared
+- grp.solvable.closure-properties
+- grp.solvable.eg-s4-from-v4-and-s3
+- grp.solvable.eg-sl2-f3-from-q8-and-c3
+- tech.slide-across-the-diamond
+- tech.work-in-a-quotient
+annotations:
+  technique_note:
+  - '[[tech.work-in-a-quotient]], [[tech.slide-across-the-diamond]].'
+  related_uses:
+  - The homomorphism to $\operatorname{Aut}(N)$ with kernel $C_G(N)$ is the starting point of [[grp.nilpotent.fitting-self-centralising]];
+    the step "quotient by a central subgroup is cyclic, so abelian" is the one of [[grp.cosets.quotient-by-centre-cyclic]],
+    used also in [[grp.pgroups.order-p-squared]].

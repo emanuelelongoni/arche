@@ -1,0 +1,39 @@
+id: x.grp.free.tietze.07.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  Write $a = xyx$ and $b = xy$, elements of $B$.
+
+  *$z = b^3$.* $z = a^2 = (xyx)(xyx) = (xyx)(yxy) = (xy)^3 = b^3$, using the relation once.
+
+  *$z$ is central.* $z$ is a power of $a$, so it commutes with $a$; it is a power of $b$, so it commutes with $b$. And $a$, $b$ generate $B$, because $x = b^{-1}a$ and $y = a^{-1}b^2$ ([[grp.free.pair-braid-relation-and-cyclic-group-of-order-six]], Case 1). The elements commuting with $z$ form a subgroup, which contains $a$ and $b$, hence is all of $B$.
+
+  *Infinite order.* The homomorphism $p \colon B \to \mathbb{Z}$ with $p(\bar x) = p(\bar y) = 1$ ([[grp.free.trefoil-two-presentations]], statement 2) sends $z \mapsto 6$, so $p(z^k) = 6k \ne 0$ for $k \ne 0$, and $z^k \ne e$. $\blacksquare$
+source:
+  path: lessons/groups/free/10-tietze.md
+  first: 766
+  last: 785
+solves: x.grp.free.tietze.07
+techniques:
+- atom: tech.change-the-presentation
+  citation: '[[tech.change-the-presentation]] (the generators $a$, $b$ make the centrality visible); [[tech.detect-in-a-concrete-model]]
+    for the order.'
+- atom: tech.detect-in-a-concrete-model
+  citation: '[[tech.change-the-presentation]] (the generators $a$, $b$ make the centrality visible); [[tech.detect-in-a-concrete-model]]
+    for the order.'
+references:
+- grp.free.dicyclic-presentation
+- grp.free.eg-q8-from-a-template
+- grp.free.pair-braid-relation-and-cyclic-group-of-order-six
+- grp.free.trefoil-two-presentations
+- tech.change-the-presentation
+- tech.detect-in-a-concrete-model
+annotations:
+  technique_note:
+  - '[[tech.change-the-presentation]] (the generators $a$, $b$ make the centrality visible); [[tech.detect-in-a-concrete-model]]
+    for the order.'
+  related_uses:
+  - In $T = \langle a, b \mid a^2 = b^3 \rangle$ the statement is immediate, which is the point of having
+    two presentations. The centre of $Q_8$ arises in the same way, from $a^2 = b^2$ ([[grp.free.eg-q8-from-a-template]]);
+    [[grp.free.dicyclic-presentation]] has the central element $a^n = b^2$.

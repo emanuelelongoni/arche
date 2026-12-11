@@ -1,0 +1,34 @@
+id: x.grp.linear.projective-line.07.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **Answer.** (a) $z \mapsto -1/z$. (b) $z \mapsto 1/(1 - z)$. (c) $z \mapsto 1/(1 - z)$ has none; no element of order $3$ has a fixed point.
+
+  In (a), (b) and the first half of (c) any element with the stated properties is a correct answer: for instance $z \mapsto 3/z$ in (a), and $z \mapsto -1/(z + 1)$ in (b). An answer is checked by its order (in (b) and (c)) and by the fixed-point test of [[grp.linear.fixed-points-of-mobius-maps]]: for $g \ne 1$ with $2 \ne 0$ in $F$, no fixed point exactly when $\Delta = t^2 - 4\delta$ is not a square. The second half of (c), that none exists, has one answer.
+
+  (a) $z \mapsto -1/z$ swaps $0$ and $\infty$, and $z \in \mathbb{F}_7^\ast$ is fixed exactly when $z^2 = -1 = 6$; the squares in $\mathbb{F}_7$ are $0, 1, 2, 4$, so there is no fixed point.
+
+  (b) Let $A$ have rows $(0, 1), (-1, 1)$, so $g : z \mapsto 1/(1 - z)$. $\chi_A(x) = x^2 - x + 1$, so $A^2 = A - I$ (Cayley–Hamilton) and $A^3 = A^2 - A = -I$. So $g^3 = 1$, and $g \ne 1$ since $g(0) = 1$: $g$ has order $3$. Its fixed points solve $z^2 - z + 1 = 0$, with discriminant $-3 < 0$, and $g(\infty) = 0$; so none.
+
+  (c) The same matrix over $\mathbb{F}_5$: again $A^3 = -I$ and $g(0) = 1$, so $g$ has order $3$; the discriminant $-3 = 2$ is not a square in $\mathbb{F}_5$ (squares $1, 4$), so no fixed point. Indeed $g = (\infty\ 0\ 1)(2\ 4\ 3)$.
+
+  No element of order $3$ fixes a point. Suppose $g$ has order $3$ and fixes $x$. Choose $h$ with $h \cdot x = \infty$; then $hgh^{-1}$ has order $3$ and fixes $\infty$ ([[grp.actions.stabilisers-conjugate]]), so it is $z \mapsto az + b$ ([[grp.linear.stabilisers-on-the-line]]). If $a = 1$ it is a translation, and $z \mapsto z + b$ with $b \ne 0$ has order $5$ in characteristic $5$. If $a \ne 1$ it also fixes $b/(1 - a)$, and conjugating by $z \mapsto z - b/(1 - a)$ turns it into $z \mapsto az$, whose order is the order of $a$ in $\mathbb{F}_5^\ast$, a divisor of $4$. Neither is $3$.
+source:
+  path: lessons/groups/linear/06-projective-line.md
+  first: 593
+  last: 620
+solves: x.grp.linear.projective-line.07
+techniques: []
+references:
+- grp.actions.stabilisers-conjugate
+- grp.linear.fixed-points-of-mobius-maps
+- grp.linear.stabilisers-on-the-line
+annotations:
+  technique_note:
+  - None from the registry. The witnesses are tested with [[grp.linear.fixed-points-of-mobius-maps]],
+    and the non-existence moves a fixed point to $\infty$ and reads off the stabiliser.
+  related_uses:
+  - 'Exercise 8 shows the pattern behind (c): elements with two fixed points have order dividing $q -
+    1$, those with one have order $p$, those with none have order dividing $q + 1$; Exercise 17 proves
+    the last.'

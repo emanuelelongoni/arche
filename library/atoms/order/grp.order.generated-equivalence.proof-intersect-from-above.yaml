@@ -1,0 +1,27 @@
+id: grp.order.generated-equivalence.proof-intersect-from-above
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof A of statements 1 to 3: intersect from above.**
+
+  *Idea.* The equivalence relations containing $R$ include the full relation $X \times X$, so there is at least one, and their intersection is the smallest.
+
+  *Statement 1.* Let $\mathcal{F}$ be a non-empty family of equivalence relations on $X$ and $E$ their intersection: $x \mathrel{E} y$ when $x \mathrel{T} y$ for every $T \in \mathcal{F}$. *Reflexive:* every $T$ contains $(x, x)$, so $E$ does. *Symmetric:* if $x \mathrel{E} y$ then $x \mathrel{T} y$, hence $y \mathrel{T} x$, for every $T$; so $y \mathrel{E} x$. *Transitive:* if $x \mathrel{E} y$ and $y \mathrel{E} z$ then for every $T$ both $x \mathrel{T} y$ and $y \mathrel{T} z$, hence $x \mathrel{T} z$; so $x \mathrel{E} z$.
+
+  *Statements 2 and 3.* Let $\mathcal{F}$ be the family of all equivalence relations on $X$ that contain $R$. It is not empty, because $X \times X$ is reflexive, symmetric and transitive and contains $R$. By statement 1 its intersection $E$ is an equivalence relation. Every member of $\mathcal{F}$ contains $R$, so $E$ contains $R$; and $E$ is contained in each member of $\mathcal{F}$ by the definition of an intersection. So $E$ is a smallest equivalence relation containing $R$. There is only one smallest: two of them would each contain the other. So $\langle R \rangle = E$. $\blacksquare$
+source:
+  path: lessons/groups/order/02-equivalence-and-partition.md
+  first: 244
+  last: 255
+cited_uses:
+- atom: grp.order.equivalence-relation
+  citation: '[[grp.order.equivalence-relation]].'
+legacy_target: grp.order.generated-equivalence
+references:
+- grp.order.equivalence-relation
+annotations:
+  uses_note:
+  - '[[grp.order.equivalence-relation]].'
+  packaging:
+  - Direct.

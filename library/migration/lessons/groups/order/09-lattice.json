@@ -1,0 +1,275 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.order.lattice",
+    "title": "Lattices, as orders and as algebras, and complete lattices",
+    "cluster": "grp.order",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.order.poset",
+        "reason": "A lattice is defined as a poset; the proofs of the dual halves of each statement pass to the dual order, and the induced order on a subset is used for sublattices and for the fixed points of a map."
+      },
+      {
+        "id": "grp.order.supremum",
+        "reason": "Every definition here is made from upper and lower bounds, suprema and infima, and the notation S <= T and S <= u; the proofs use that a subset has at most one supremum and one infimum."
+      },
+      {
+        "id": "grp.order.extremal-elements",
+        "reason": "The theorem on complete lattices and Exercise 3 identify the supremum of the empty set and the infimum of the whole poset with least and greatest elements."
+      },
+      {
+        "id": "grp.order.maximal-and-greatest",
+        "reason": "The proof of statement 3 on complete lattices and the solution of Exercise 3 use that a poset has at most one least and at most one greatest element."
+      },
+      {
+        "id": "grp.order.false-supremum-independent-of-ambient",
+        "reason": "Its last paragraph (a supremum taken in P that lies in a subposet Q is also the supremum in Q) is used in the proof of statement 1 on sublattices, in Proof A of the fixed-point theorem and in Exercise 2."
+      },
+      {
+        "id": "grp.order.false-bounded-pairs-have-suprema",
+        "reason": "The examples on finite divisor sets and on N with two elements on top compare their failures with its four-element poset, and the solution of Exercise 16(a) uses that in this poset two elements have two minimal upper bounds and no supremum."
+      },
+      {
+        "id": "grp.order.eg-two-divisor-sets",
+        "reason": "The solution of Exercise 3 quotes that 4 and 9 are both maximal in {1, 2, 3, 4, 9} under divisibility, so that this poset has no greatest element."
+      },
+      {
+        "id": "grp.order.chain-conditions",
+        "reason": "Case 1 of Proof B of the fixed-point theorem extends to infinite lattices with the ascending chain condition (for the least fixed point) and with the descending chain condition (for the greatest); the remark closing Proof B shows that under the ascending chain condition every order-preserving map preserves suprema of increasing sequences, and the second example after Proof B is a chain with the ascending chain condition."
+      },
+      {
+        "id": "grp.order.order-preserving-map",
+        "reason": "The fixed-point theorem is about order-preserving maps, and statement 2 on homomorphisms says that a meet-preserving map is one."
+      },
+      {
+        "id": "grp.order.order-isomorphism",
+        "reason": "The proof of statement 4 on homomorphisms uses criterion (c), that an order-preserving bijection with an order-preserving inverse is an order isomorphism."
+      },
+      {
+        "id": "grp.order.isomorphism-invariants",
+        "reason": "The proof of statement 4 on homomorphisms uses that an order isomorphism carries infima to infima and suprema to suprema."
+      },
+      {
+        "id": "grp.order.eg-number-orders",
+        "reason": "The examples on divisibility and Exercises 2 and 3 use that divisibility is a partial order on N with least element 1 and greatest element 0, and that in it the infimum and supremum of any two numbers, 0 included, are their gcd and lcm in the divisibility order."
+      },
+      {
+        "id": "grp.order.disjoint-and-ordinal-sum",
+        "reason": "The example of N with two elements on top is an ordinal sum, and the solution of Exercise 2 describes (N, |) as one."
+      },
+      {
+        "id": "grp.order.maps-induced-on-subgroups",
+        "reason": "The solution of Exercise 11 uses that the image and preimage maps of a homomorphism are order-preserving maps between subgroup posets."
+      },
+      {
+        "id": "grp.order.subgroups-of-cyclic-as-divisors",
+        "reason": "The solutions of Exercises 11 and 16 identify the subgroups of a cyclic group of order n with the divisors of n."
+      },
+      {
+        "id": "grp.order.eg-maximal-subgroups-of-z",
+        "reason": "The solution of Exercise 14(b) quotes that the maximal subgroups of Z are the pZ."
+      },
+      {
+        "id": "grp.foundations.subgroup",
+        "reason": "Most examples order the subgroups of a group by inclusion and use that an intersection of subgroups is a subgroup."
+      },
+      {
+        "id": "grp.foundations.generated-subgroup",
+        "reason": "The pair, the example on (N, |), Exercises 1, 6 and 15 and the false statements on subgroups compute joins of subgroups as generated subgroups, the smallest subgroups containing a set."
+      },
+      {
+        "id": "grp.foundations.subgroups-of-cyclic",
+        "reason": "The example that (N, |) is a complete lattice and the solution of Exercise 14(b) use that every subgroup of Z is dZ for exactly one d in N."
+      },
+      {
+        "id": "grp.foundations.order-of-power",
+        "reason": "The solution of Exercise 14(a) uses that a cyclic group of order n has an element of order p for each prime p dividing n."
+      },
+      {
+        "id": "grp.cosets.lagrange",
+        "reason": "The pair and the solutions of Exercises 6(b) and 14(a) use that the order of a subgroup of a finite group divides the order of the group."
+      },
+      {
+        "id": "grp.cosets.product-formula",
+        "reason": "The false statement on complements and the solution of Exercise 15 count HK as |H||K|/|H cap K|."
+      },
+      {
+        "id": "grp.products.complement",
+        "reason": "The false statement on complements and the solution of Exercise 15 compare complements in Sub(G) with complements in the sense of groups, subgroups K with H cap K = {e} and HK = G."
+      },
+      {
+        "id": "grp.solvable.derived-subgroup",
+        "reason": "Exercise 12 is about the map sending a subgroup to its derived subgroup, and its solution uses that the derived subgroup of H lies in H."
+      },
+      {
+        "id": "grp.zoo.s3",
+        "reason": "The pair, the example on abelian subgroups, the false statement on complements and Exercises 3, 6 and 15 use the list of the six subgroups of S_3."
+      },
+      {
+        "id": "grp.zoo.v4",
+        "reason": "The false statement on sublattices and Exercises 6, 8, 15 and 16 use the five subgroups of V_4."
+      },
+      {
+        "id": "grp.zoo.d4",
+        "reason": "Exercises 1 and 6 use the list of the ten subgroups of D_4."
+      },
+      {
+        "id": "grp.zoo.s4",
+        "reason": "The solution of Exercise 12 uses the derived series of S_4."
+      },
+      {
+        "id": "grp.zoo.a5",
+        "reason": "The solution of Exercise 12 uses that A_5 is simple and the list of its proper subgroups."
+      },
+      {
+        "id": "grp.zoo.infinite-dihedral",
+        "reason": "The false statement on finite subgroups uses two reflections of the integers that generate the infinite dihedral group."
+      }
+    ],
+    "techniques": [
+      "tech.define-the-smallest-such-object",
+      "tech.dualise-the-statement",
+      "tech.double-inclusion",
+      "tech.iterate-until-the-chain-stabilises",
+      "tech.drop-a-hypothesis",
+      "tech.read-the-hasse-diagram",
+      "tech.choose-an-extremal-object",
+      "tech.tabulate-and-guess"
+    ],
+    "connections": [
+      {
+        "from": "grp.order.complete-lattice.proof-join-is-the-meet-of-the-upper-bounds",
+        "rel": "same-idea-as",
+        "to": "grp.foundations.generated-subgroup",
+        "reason": "The subgroup generated by a set S is the intersection of all subgroups containing S, that is the infimum in Sub(G) of the set of upper bounds of S; this is the construction of the proof, carried out in Sub(G)."
+      },
+      {
+        "from": "grp.order.intersection-structure",
+        "rel": "uses",
+        "to": "grp.order.complete-lattice",
+        "reason": "A family of subsets closed under intersections of subfamilies, and containing the whole set, has every infimum (the intersection, and the whole set for the empty subfamily), so statement 1 gives every supremum."
+      },
+      {
+        "from": "grp.order.subgroup-lattice",
+        "rel": "uses",
+        "to": "grp.order.complete-lattice",
+        "reason": "An intersection of subgroups is a subgroup, so every set of subgroups has an infimum in Sub(G) (G itself for the empty set), and statement 1 makes Sub(G) complete with the join of a family equal to the subgroup its union generates."
+      },
+      {
+        "from": "grp.order.modular-lattice",
+        "rel": "uses",
+        "to": "grp.order.lattice-inequalities",
+        "reason": "One inequality of the modular law, x join (y meet z) <= (x join y) meet z for x <= z, holds in every lattice by statement 3, so to prove a lattice modular only the reverse inequality has to be shown."
+      },
+      {
+        "from": "grp.order.knaster-tarski",
+        "rel": "contrasts-with",
+        "to": "grp.order.bourbaki-witt",
+        "reason": "Both give fixed points of maps on posets. The fixed-point theorem here asks for an order-preserving map on a complete lattice and gives a least and a greatest fixed point; the other asks for a map with x <= f(x) on a poset whose chains have suprema and gives only that a fixed point exists. Proof B here, iterating from the bottom, is the idea of the second."
+      },
+      {
+        "from": "grp.order.sublattice-and-homomorphism",
+        "rel": "same-idea-as",
+        "to": "grp.foundations.subgroup",
+        "reason": "A sublattice is a subset closed under the two operations, as a subgroup is a subset closed under product, inverse and identity, and a lattice homomorphism is a map preserving the operations; the example on signatures sets lattices and groups side by side as algebras."
+      },
+      {
+        "from": "grp.order.false-sublattice-is-subposet-lattice",
+        "rel": "illuminates",
+        "to": "grp.order.false-supremum-independent-of-ambient",
+        "reason": "The same two subgroups of V_4 witness both; here the point is that Sub(V_4) is a lattice in the order induced from the subsets of V_4 without being closed under their union."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/lattice.py"
+      ],
+      "attack": {
+        "date": "2026-12-05",
+        "objections": 21,
+        "open": 0,
+        "note": "three rounds: round 1 read the whole lesson and raised 6 (2 unclear, 4 nits); round 2 read the 5 units changed in round 1, the front matter and the Connections section, and raised 8 (1 error, 1 gap, 3 unclear, 3 nits); round 3 read the 3 units changed in round 2, the front matter and the Connections section, and raised 7 (1 unclear, 6 nits); all 21 accepted and fixed; the round-3 changes are wording only and have not been attacked again"
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 101,
+      "last": 109,
+      "text": "# Lattices, as orders and as algebras, and complete lattices\n\nIn the subgroups of a group, any two subgroups $H$ and $K$ have a largest subgroup inside both, $H \\cap K$, and a smallest subgroup containing both, $\\langle H \\cup K \\rangle$. Posets with this property are called lattices. They can be described by their order or by their two operations, and each description gives the other back. This lesson sets out both descriptions, the maps and substructures that go with them, the lattices in which every set of elements, not only every pair, has a supremum and an infimum, and the fixed-point theorem for such lattices.\n\nThroughout, $\\mathbb{N} = \\lbrace 0, 1, 2, \\dots \\rbrace$ and $a \\mid b$ means $b = ak$ for some integer $k$. For $n \\ge 1$, $D(n)$ is the set of positive divisors of $n$ ordered by divisibility. For a group $G$, $\\operatorname{Sub}(G)$ is the set of subgroups of $G$ ordered by inclusion, and for a set $X$, $\\mathcal{P}(X)$ is the set of subsets of $X$ ordered by inclusion. As in [[grp.order.supremum]], $x \\wedge y$ and $x \\vee y$ are the infimum and supremum of $\\lbrace x, y \\rbrace$, and for a subset $S$ the infimum and supremum are written $\\bigwedge S$ and $\\bigvee S$.\n\n## Two cases first"
+    },
+    {
+      "first": 140,
+      "last": 141,
+      "text": "## Statements"
+    },
+    {
+      "first": 216,
+      "last": 217,
+      "text": "## Proofs"
+    },
+    {
+      "first": 352,
+      "last": 353,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 530,
+      "last": 531,
+      "text": "## Exercises"
+    },
+    {
+      "first": 934,
+      "last": 1004,
+      "text": "## Techniques in this lesson\n\n**[[tech.define-the-smallest-such-object]]: define the object as the smallest one of its kind, and get its existence from closure under infima.** Used in [[grp.order.complete-lattice.proof-join-is-the-meet-of-the-upper-bounds]] (the supremum as the infimum of the upper bounds), in [[grp.order.knaster-tarski.proof-meet-of-the-pre-fixed-points]] (the least fixed point as the infimum of the pre-fixed points), and in Exercises 7 and 9. Where else: [[grp.foundations.generated-subgroup]]; [[grp.cosets.normal-closure]]; [[grp.order.intersection-structure]].\n\n**[[tech.dualise-the-statement]]: exchange $\\le$ with $\\ge$ and meet with join.** Used throughout the proofs for the second half of each statement: the join laws in [[grp.order.lattice.proof-order-to-operations-and-back]], the second distributive inequality, statement 2 of [[grp.order.complete-lattice]], the greatest fixed point in Proof A of [[grp.order.knaster-tarski]], and in Exercise 3. Where else: [[grp.order.extremal-elements]]; [[grp.order.isomorphism-invariants]].\n\n**[[tech.double-inclusion]]: show two elements equal by showing each below the other.** Used in Proof A of [[grp.order.knaster-tarski]] ($f(m) \\le m$ and $m \\le f(m)$), in Exercise 1 (the join equals $K_1$) and in Exercise 9. Where else: [[grp.order.supremum.proof-two-least-upper-bounds-agree]].\n\n**[[tech.iterate-until-the-chain-stabilises]]: apply the map repeatedly and stop where the chain stops.** Used in [[grp.order.knaster-tarski.proof-iterate-from-the-bottom]], in Exercise 11 and in Exercise 12 (the derived series). Where else: [[grp.order.acc-iff-maximal-condition]]; [[grp.series.fitting-lemma]]; Proof B of [[grp.order.bourbaki-witt]].\n\n**[[tech.drop-a-hypothesis]]: remove one hypothesis and look for a witness.** Used in [[grp.order.false-fixed-point-without-hypotheses]] (completeness; order-preservation), [[grp.order.false-nonempty-infima-suffice]] (the empty subset), [[grp.order.false-meets-suffice]] (the greatest element) and [[grp.order.false-bounded-lattice-is-complete]] (finiteness). Where else: [[grp.order.false-unique-maximal-is-greatest]].\n\n**[[tech.read-the-hasse-diagram]]: read bounds off the upward paths of a diagram.** Used in Exercises 4 and 16. Where else: [[grp.order.eg-hasse-diagrams]].\n\n**[[tech.choose-an-extremal-object]].** Used in Exercise 14(a), where an atom, being minimal among non-trivial subgroups, equals each non-trivial subgroup it contains. Where else: [[grp.order.finite-poset-has-maximal]].\n\n**[[tech.tabulate-and-guess]].** Used in Exercise 16, where the counts of small lattices suggest a rule that the next case breaks. Where else: [[x.grp.order.poset.10]].\n\nExercises 2, 5, 6, 8, 10, 13 and 15 use none of these; each says so in its solution, with what it does instead.\n\nThree moves of this lesson have no entry in the registry or in this cluster's proposals. *Test against the bound*: to show that a join lies below something, show that each joinand does; to show that something lies below a meet, show that it lies below each term. It is the whole of [[grp.order.lattice-inequalities.proof-test-against-the-bound]], and it is used in [[grp.order.finite-lattice-is-complete.proof-induct-on-the-number-of-elements-joined]] and in Exercise 10(f). *The join as the meet of the upper bounds* is the instance of [[tech.define-the-smallest-such-object]] used in [[grp.order.complete-lattice]]; it may not need an entry of its own. *Produce the object as a least fixed point*: recast the object wanted as a fixed point of an order-preserving map on a complete lattice and let [[grp.order.knaster-tarski]] produce it, as in Exercise 13.\n\n## Connections\n\n- **What the lesson uses.** Suprema, infima and bounds ([[grp.order.supremum]]), the dual order ([[grp.order.poset]]), and what order isomorphisms carry across ([[grp.order.isomorphism-invariants]]). The group examples use subgroups, generated subgroups and Lagrange's theorem.\n- **The two descriptions.** [[grp.order.lattice]] makes a lattice an algebra like a group, with two operations and equational laws; [[grp.order.eg-signatures]] places it among the other algebraic structures. Sublattices and lattice homomorphisms are then defined as for groups ([[grp.order.sublattice-and-homomorphism]]), and statement 4 says that a bijection is a lattice isomorphism exactly when it is an order isomorphism, that is, when it and its inverse are both order-preserving. An order-preserving map, even a bijective one, need not be a lattice homomorphism ([[grp.order.false-monotone-is-homomorphism]]).\n- **What uses it.** The subgroup lattice ([[grp.order.subgroup-lattice]]) is complete because intersections of subgroups are subgroups ($G$ for the empty family), by statement 1 of [[grp.order.complete-lattice]]; the same theorem makes a complete lattice of every family of subsets of a set $X$ that is closed under intersections of arbitrary subfamilies, the empty subfamily included, whose intersection is taken to be $X$, so that $X$ belongs to the family ([[grp.order.intersection-structure]]). The whole set cannot be left out: $\\lbrace \\varnothing, \\lbrace 1 \\rbrace, \\lbrace 2 \\rbrace \\rbrace$ in $\\mathcal{P}(\\lbrace 1, 2 \\rbrace)$ is closed under intersections of non-empty subfamilies, and $\\lbrace 1 \\rbrace$ and $\\lbrace 2 \\rbrace$ have no upper bound in it. Such a family is the family of closed sets of a closure operator ([[grp.order.closure-operator]]). The modular and distributive laws ([[grp.order.modular-lattice]], [[grp.order.distributive-lattice]]) ask for equality in the inequalities of [[grp.order.lattice-inequalities]].\n- **The same idea elsewhere.** The proof of statement 1 of [[grp.order.complete-lattice]] ([[grp.order.complete-lattice.proof-join-is-the-meet-of-the-upper-bounds]]) is how the subgroup generated by a set is defined: the intersection of the subgroups containing it ([[grp.foundations.generated-subgroup]]).\n- **Easily confused.** A lattice inside a lattice is not always a sublattice ([[grp.order.false-sublattice-is-subposet-lattice]]): $\\operatorname{Sub}(G)$ is a lattice inside $\\mathcal{P}(G)$ but need not be a sublattice, because its join need not be the union: for $V_4$ the join of two subgroups of order $2$ is not their union. (The union of two subgroups $H, K$ is a subgroup only when one contains the other: if $h \\in H \\setminus K$ and $k \\in K \\setminus H$, then $hk \\notin H$, since otherwise $k = h^{-1}(hk) \\in H$, and $hk \\notin K$, since otherwise $h = (hk)k^{-1} \\in K$; so $hk \\notin H \\cup K$. When one contains the other, the union is the larger of the two, which is their join. Hence $\\operatorname{Sub}(G)$ is a sublattice of $\\mathcal{P}(G)$ exactly when its subgroups form a chain, as for $C_{p^n}$.) A complement in $\\operatorname{Sub}(G)$ is not always a complement in the sense of groups ([[grp.order.false-lattice-complement-is-group-complement]]). The fixed points of an order-preserving map of a complete lattice form a complete lattice, but they need not form a sublattice ([[grp.order.false-fixed-points-form-sublattice]]); for the identity map they do.\n- **Contrast.** [[grp.order.knaster-tarski]] and [[grp.order.bourbaki-witt]] both produce fixed points: the first for order-preserving maps on complete lattices, by Proof A from above (the pre-fixed points); the second for maps with $x \\le f(x)$ on posets whose chains have suprema, from below, as in Proof B here.\n\n## Check record\n\n**Attack, round 1.** On 5 December 2026 one attacker, given only this file, read the whole lesson, so every unit has been examined and every unit is marked `attacked`. It found no false claim, wrong step, wrong witness or wrong answer. It re-derived every proof and the witness of every false statement, among them the group $A = \\langle x \\mapsto x + 1, x \\mapsto 2x \\rangle$ and $H \\cap K \\cong \\mathbb{Z}[\\tfrac12]$ in [[grp.order.false-finitely-generated-subgroups-lattice]], and all the exercises; and it confirmed by its own scripts the counts $1, 1, 1, 2, 5$ and $15$ of small lattices, the $30$ subgroups of $S_4$ and $59$ of $A_5$ with their perfect subgroups, Exercises 1, 6(c) and 11, and that the smallest ambient lattice in [[grp.order.false-sublattice-is-subposet-lattice]] has five elements. It raised 6 objections: 2 unclear and 4 nits. The writer re-derived each before acting on it and accepted all 6. None is open and no unit is disputed.\n\n1. **[[grp.order.knaster-tarski.proof-iterate-from-the-bottom]]**, Case 1 (unclear). The sentence \"The same argument works when $L$ is infinite but has the ascending chain condition\" came straight after the sentence on the greatest fixed point, found by descending from $1$, so it read as covering both; but the ascending chain condition gives only the least fixed point, and the descent needs the descending chain condition. Witness: the complete chain $\\lbrace -\\infty \\rbrace \\cup \\lbrace \\dots, -2, -1, 0 \\rbrace$ has the ascending chain condition, $f(n) = n - 1$ with $f(-\\infty) = -\\infty$ is order-preserving, the iterates $f^n(0) = -n$ from the top never become constant, and the greatest fixed point is $-\\infty$. Checked and confirmed: every increasing sequence in that chain is bounded by $0$ and eventually constant, and $-\\infty$ is the only fixed point. *Fixed:* Case 1 now says that for infinite $L$ the ascending chain condition makes the climb from $0$ eventually constant and gives the least fixed point, and dually the descending chain condition gives the greatest; it gives this witness to show that the ascending condition alone does not give the greatest. [[grp.order.chain-conditions]] is added to the proof's *Uses* and to `assumes`.\n2. **[[x.grp.order.lattice.07]]**, solution (unclear). \"The proof needs no case for $U = \\varnothing$: then $s = \\bigwedge \\varnothing$ … and lines A to F still apply\" treated an impossible case as possible; were $U$ empty, line D, $s \\in U$, would be false. Checked and confirmed: $U$ is never empty, since $\\bigwedge \\varnothing$ exists by hypothesis, is the greatest element of $P$, and is an upper bound of every $S$. *Fixed:* the solution now says that no separate case is needed because $U$ is never empty, with that reason.\n3. **[[grp.order.eg-divisibility-complete]]** (nit). \"If $S$ contains $0$, or is infinite, the only common multiple is $0$\" was followed by an argument covering only infinite $S$. Checked and confirmed. *Fixed:* the unit now says that $0$ is a common multiple of every set, that if $0 \\in S$ a common multiple $u$ satisfies $0 \\mid u$, so $u = 0$, and then gives the argument for infinite $S$.\n4. **[[x.grp.order.lattice.10]]**, part (f) (nit). The solution said \"This includes the cases $S = \\varnothing$ or $T = \\varnothing$\" and then treated only $S = \\varnothing$. Checked and confirmed. *Fixed:* it now names the least and greatest elements $0$ and $1$ and treats both cases: $S \\le \\varnothing$ always holds, and so does $\\bigvee S \\le \\bigwedge \\varnothing = 1$.\n5. **Front matter**, `assumes` (nit). The reason for [[grp.cosets.lagrange]] cited the solution of Exercise 12 and the false statement on finite subgroups, neither of which uses Lagrange's theorem, and omitted Exercise 6(b), which does; the reason for [[grp.zoo.v4]] omitted Exercise 8; that for [[grp.zoo.s3]] omitted Exercise 3 and [[grp.order.false-lattice-complement-is-group-complement]]. Four ids were cited as justification without being in `assumes`: [[grp.order.eg-two-divisor-sets]] (Exercise 3), [[grp.order.chain-conditions]] (Proof B), [[grp.products.complement]] and [[grp.order.join-of-subgroups]]. Checked and confirmed, and Exercise 16(c) also uses $\\operatorname{Sub}(V_4)$. *Fixed:* the three reasons are corrected (the one for [[grp.zoo.v4]] now names Exercises 6, 8, 15 and 16). [[grp.order.eg-two-divisor-sets]] (lesson 04, which says exactly that $\\lbrace 1, 2, 3, 4, 9 \\rbrace$ has two maximal elements and no greatest), [[grp.order.chain-conditions]] (lesson 06) and [[grp.products.complement]] (another cluster; the order cluster comes after it) are added to `assumes` with reasons. [[grp.order.join-of-subgroups]] belongs to a later lesson of this cluster, so it cannot be assumed: [[grp.order.false-lattice-complement-is-group-complement]] now proves inline what it used, that $HK$ is the join when $HK = KH$ and that $HK = KH$ when one of the two is normal, lists the elements of $T_{12}T_{13}$ and $T_{13}T_{12}$ that differ, and cites the later lesson only as a pointer. Its citation under \"Where else\" in Exercise 1 is a pointer and stays.\n6. **Connections**, \"The same idea elsewhere\" (nit). It spoke of \"Proof A of [[grp.order.complete-lattice]]\", which has a single proof. Checked and confirmed. *Fixed:* \"The proof of statement 1 of [[grp.order.complete-lattice]]\", with the proof's id.\n\n**Units whose text changed after round 1.** For the unclear points (objections 1 and 2): [[grp.order.knaster-tarski.proof-iterate-from-the-bottom]] and [[x.grp.order.lattice.07]]. For the nits (objections 3 to 6): [[grp.order.eg-divisibility-complete]], [[x.grp.order.lattice.10]] and [[grp.order.false-lattice-complement-is-group-complement]]; also the front matter (`assumes`, `checks`), the Connections section and this record. The script gained assertions of the products in [[grp.order.false-lattice-complement-is-group-complement]]. Round 2 examined these changes.\n\n**Attack, round 2.** On 5 December 2026 a second attacker read the five units changed after round 1 ([[grp.order.knaster-tarski.proof-iterate-from-the-bottom]], [[x.grp.order.lattice.07]], [[grp.order.eg-divisibility-complete]], [[x.grp.order.lattice.10]], [[grp.order.false-lattice-complement-is-group-complement]]), the front matter (`assumes` and `connections`) and the Connections section. It confirmed that objections 1 to 6 are resolved, and found nothing wrong in Exercises 7 and 10. It raised 8 objections: 1 error, 1 gap, 3 unclear and 3 nits. The writer re-derived each before acting on it and accepted all 8. None is open and no unit is disputed.\n\n7. **[[grp.order.false-lattice-complement-is-group-complement]]** (gap). \"$HK = KH$ holds when $K$ is normal, since $hk = (hkh^{-1})h$\" proves only $HK \\subseteq KH$. Checked and confirmed. *Fixed:* the unit now also gives $kh = h(h^{-1}kh) \\in HK$, so both inclusions are shown.\n8. **Connections**, \"Easily confused\" (error). \"$\\operatorname{Sub}(G)$ is a lattice inside $\\mathcal{P}(G)$ but not a sublattice, because its join is not the union\" is false whenever the subgroups of $G$ form a chain, as for $C_{p^n}$, since the union of two nested subgroups is the larger one; and \"the fixed points of a map form a complete lattice, not a sublattice\" is false for the identity map, whose fixed points are the whole lattice. Checked and confirmed: the union of two subgroups is a subgroup exactly when one contains the other, so $\\operatorname{Sub}(G)$ is a sublattice of $\\mathcal{P}(G)$ exactly when it is a chain. *Fixed:* \"need not be a sublattice\", with $V_4$ as the instance and the chain case named; and \"need not form a sublattice\", with the identity map named as a case where they do.\n9. **Connections**, \"The two descriptions\" (unclear). \"For bijections the algebraic and the order notions of isomorphism agree. For maps that are not bijective they do not\" cited [[grp.order.false-monotone-is-homomorphism]], whose map $g$ is bijective and order-preserving and not a homomorphism; what agrees is lattice isomorphism with order isomorphism, which asks for the inverse to be order-preserving too. Checked and confirmed. *Fixed:* the item now says that a bijection is a lattice isomorphism exactly when it is an order isomorphism, that is, when it and its inverse are order-preserving, and that an order-preserving map, even a bijective one, need not be a lattice homomorphism.\n10. **Connections**, \"What uses it\" (unclear). \"Every intersection-closed family is a complete lattice\" omitted that the family must contain the whole set, the intersection of the empty subfamily. Witness: $\\lbrace \\varnothing, \\lbrace 1 \\rbrace, \\lbrace 2 \\rbrace \\rbrace$ in $\\mathcal{P}(\\lbrace 1, 2 \\rbrace)$ is closed under intersections of non-empty subfamilies, and $\\lbrace 1 \\rbrace$, $\\lbrace 2 \\rbrace$ have no upper bound in it. Checked and confirmed; the front-matter reason for this connection already had the condition. *Fixed:* the item now asks for closure under intersections of arbitrary subfamilies, the empty one included, so that the whole set belongs to the family, and gives the witness. The script asserts the witness.\n11. **[[grp.order.knaster-tarski.proof-iterate-from-the-bottom]]**, title (unclear). \"Proof B of statements 1 and 2, for a finite lattice, or a map that preserves suprema of increasing sequences\" overclaimed: preserving suprema of increasing sequences gives statement 1 only, and statement 2 needs infima of decreasing sequences; and the title left out the chain conditions of Case 1. The attacker's support was the round-1 witness, $f(n) = n - 1$ on $\\lbrace -\\infty \\rbrace \\cup \\lbrace \\dots, -1, 0 \\rbrace$, which preserves suprema of increasing sequences while the descent from the top never stops. Re-derived: the objection to the title stands, but that witness shows less than claimed, since there $f$ also preserves infima of decreasing sequences and the infimum $-\\infty$ of the descent is the greatest fixed point. A witness for the claim is the example after the proof with its order reversed: the chain $\\bot' < \\bot < \\cdots < -1 < 0$ with $f(n) = n - 1$, $f(\\bot) = f(\\bot') = \\bot'$ has the ascending chain condition, so $f$ preserves suprema of increasing sequences, but the descent from $0$ has infimum $\\bot$, which is not fixed. *Fixed:* the title now reads \"Proof B of statement 1 (and dually of statement 2), for a finite lattice, a lattice with the ascending chain condition, or a map that preserves suprema of increasing sequences (dually: the descending chain condition, or a map that preserves infima of decreasing sequences)\"; the id is unchanged. The proof now ends by showing that under the ascending chain condition every order-preserving map preserves suprema of increasing sequences, so that this part of Case 1 is a special case of Case 2; the reversed example is added after the proof; and Case 1 now says that the ascending chain condition does not make the descent stop, and that in its witness the infimum of the descent is still the greatest fixed point.\n12. **[[grp.order.knaster-tarski.proof-iterate-from-the-bottom]]**, the round-1 witness (nit). The proof fixes $0$ as the least element and $c_n = f^n(0)$, while the witness wrote \"$f^n(0) = -n$ from the top\", where $0$ is the top. Checked and confirmed. *Fixed:* \"the iterates of $f$ from the top element, the integers $0, -1, -2, \\dots$\".\n13. **[[grp.order.eg-divisibility-complete]]** (nit). \"So the supremum of the set of primes is $0$, and $\\bigvee \\varnothing = 1$\": the second does not follow from what precedes it; the claim that a finite set of positive integers has the least common multiple as supremum was asserted, not derived; and \"$s \\le u$\" meant the usual order in a unit where $\\le$ means divisibility. Checked and confirmed. *Fixed:* the paragraph is now three cases. $\\bigvee \\varnothing = 1$ is derived from $U(\\varnothing) = \\mathbb{N}$ and $\\langle \\mathbb{N} \\rangle = \\mathbb{Z} = 1\\mathbb{Z}$; for a non-empty finite set of positive integers the supremum is the iterated join of statement 1 of [[grp.order.finite-lattice-is-complete]], each join of two positive integers being their least common multiple by [[grp.order.eg-number-orders]]; and the argument for infinite sets says \"in the usual order of numbers\". The script's instances gain $\\bigvee \\varnothing = 1$, $\\bigwedge \\varnothing = 0$ and the supremum of a three-element set.\n14. **Front matter**, `assumes` (nit). (a) The reason for [[grp.order.eg-number-orders]] omitted Exercise 3 and spoke of two positive integers, though [[grp.order.eg-divisibility-complete]] quotes it for any two numbers; (b) the reason for [[grp.foundations.subgroups-of-cyclic]] omitted Exercise 14(b); (c) [[grp.order.false-bounded-pairs-have-suprema]] is cited in [[grp.order.eg-finite-divisor-sets]], [[grp.order.eg-two-tops-over-n]], Exercise 4 and, as a reason, Exercise 16(a), but was not in `assumes`. Checked and confirmed; [[grp.order.eg-number-orders]] does treat any two numbers, $0$ included. *Fixed:* reasons (a) and (b) are amended, and [[grp.order.false-bounded-pairs-have-suprema]] (lesson 04) is added to `assumes` with its reason.\n\n**Units whose text changed after round 2.** [[grp.order.knaster-tarski.proof-iterate-from-the-bottom]] (objections 11 and 12), [[grp.order.eg-divisibility-complete]] (objection 13) and [[grp.order.false-lattice-complement-is-group-complement]] (objection 7); also the front matter (`assumes`, `checks`), the Connections section (objections 8, 9 and 10) and this record. The script gained the witness of objection 10 and the new instances of objection 13. Round 3 examined these changes.\n\n**Attack, round 3.** On 5 December 2026 a third attacker read the three units changed after round 2 ([[grp.order.knaster-tarski.proof-iterate-from-the-bottom]], with its title, its cases, its closing remark, the two examples after it and the paragraph comparing the proofs; [[grp.order.eg-divisibility-complete]]; [[grp.order.false-lattice-complement-is-group-complement]]), the front matter (`assumes` and `connections`) and the Connections section. It found no error and no gap. It confirmed the new witness, the chain $\\bot' < \\bot < \\cdots < -1 < 0$ with $f(n) = n - 1$ and $f(\\bot) = f(\\bot') = \\bot'$, in every respect; the three cases of [[grp.order.eg-divisibility-complete]]; the statement on complements; the claims of the Connections section; and that objections 7 to 14 are resolved. It raised 7 objections: 1 unclear and 6 nits. The writer re-derived each before acting on it and accepted all 7. None is open and no unit is disputed.\n\n15. **[[grp.order.knaster-tarski.proof-iterate-from-the-bottom]]**, the reversed example (nit). It said the chain has the ascending chain condition because \"an increasing sequence that reaches the integers is bounded by $0$\", but boundedness is not the reason: $0 < 1 < 2 < \\cdots$ is bounded in the other example and never constant. Checked and confirmed. *Fixed:* once a term is an integer $a_k$, the later terms lie among the finitely many integers from $a_k$ to $0$, and before that they lie in $\\lbrace \\bot', \\bot \\rbrace$; so an increasing sequence takes finitely many values and is eventually constant.\n16. **[[grp.order.knaster-tarski.proof-iterate-from-the-bottom]]**, the first example after the proof and the comparison paragraph (unclear). \"Without one of the two cases the climb can stop short\" read as if dropping either hypothesis were enough; in the example none holds, and the climb never stops, since $c_n = n$; what fails is that its supremum $\\omega$ is not fixed. \"The sequence $f^n(0)$ can stop below the least fixed point\" had the same slip. Checked and confirmed. *Fixed:* \"When none of these hypotheses holds, the supremum of the climb need not be a fixed point\"; the example now says that no hypothesis of Proof B holds there ($L$ is infinite, $0 < 1 < 2 < \\cdots$ shows that it lacks the ascending chain condition, and $f$ does not preserve the supremum of that sequence); and the comparison paragraph says \"the supremum of the $f^n(0)$ can lie strictly below the least fixed point and fail to be fixed\".\n17. **[[grp.order.knaster-tarski.proof-iterate-from-the-bottom]]**, references to the examples (nit). Case 1 spoke of \"the example after the proof, turned upside down\", though that chain is now written out as the second example; and the comparison paragraph said \"the example above\" though two examples follow the proof. Checked and confirmed. *Fixed:* \"the second example after the proof (the chain $\\bot' < \\bot < \\cdots < 0$)\" and \"the first example above\".\n18. **Front matter**, the reason for [[grp.order.chain-conditions]] in `assumes` (nit). It named only Case 1 of Proof B, though the ascending chain condition is also used in the remark closing Proof B and in the second example after it. Checked and confirmed. *Fixed:* the reason names both.\n19. **Connections**, \"What uses it\" (nit). \"$\\operatorname{Sub}(G)$ is complete because intersections of subgroups are subgroups\" left out the empty family, which statement 1 of [[grp.order.complete-lattice]] also needs. Checked and confirmed. *Fixed:* \"($G$ for the empty family)\".\n20. **Connections**, \"Easily confused\" (nit). \"The union of two subgroups is a subgroup only when one contains the other\" was stated without proof or citation. Checked and confirmed. *Fixed:* the proof is given inline: if $h \\in H \\setminus K$ and $k \\in K \\setminus H$, then $hk \\in H$ would give $k = h^{-1}(hk) \\in H$ and $hk \\in K$ would give $h = (hk)k^{-1} \\in K$, so $hk \\notin H \\cup K$; and for the converse, the union of two nested subgroups is the larger one, their join.\n21. **Connections**, \"Contrast\" (nit). It said that the fixed-point theorem works \"from above\" and that of Bourbaki and Witt \"from below\", but Proof B of statement 1 iterates from below. Checked and confirmed. *Fixed:* the first by Proof A from above (the pre-fixed points); the second from below, as in Proof B here.\n\n**Units whose text changed after round 3.** [[grp.order.knaster-tarski.proof-iterate-from-the-bottom]] (objections 15, 16 and 17); also the front matter (`assumes`, `checks`), the Connections section (objections 19, 20 and 21) and this record. The changes are wording only: no claim was added except the inline proof of objection 20 and the sentence of objection 16 that no hypothesis of Proof B holds in the first example. The script is unchanged. These changes have not been attacked again. Nothing here has been read by a mathematician.\n\n**Script.** `checks/lattice.py` asserts, by brute force, the concrete claims of the units marked `script`: the pair (the infima and suprema in $D(12)$ and in $\\operatorname{Sub}(S_3)$, that they are $\\gcd$, $\\operatorname{lcm}$, intersection and generated subgroup, that the order is recovered from either operation, and that $T_{12} \\cup T_{13}$ is not a subgroup); the examples on subsets (the bounds of $\\varnothing, \\lbrace 1, 2 \\rbrace, \\lbrace 2, 3 \\rbrace$ in $\\mathcal{P}(\\lbrace 1, 2, 3, 4 \\rbrace)$, the completeness, distributive law and complements in $\\mathcal{P}(\\lbrace 1, 2, 3 \\rbrace)$), on finite divisor sets (each claim about $P_1$ to $P_4$) and on abelian subgroups of $S_3$; the witnesses to the false statements on sublattices (including that no lattice with at most four elements has a subset that is a lattice and not a sublattice, and that one with five has), on monotone maps (both maps), on fixed points, on pairwise meets and on complements (including the elements of $T_{12}T_{13}$ and $T_{13}T_{12}$); and the answers to Exercises 1, 3, 4 (including that no poset with at most six elements is a witness), 5, 6, 11, 12 (the $30$ subgroups of $S_4$ and $59$ of $A_5$, and their derived subgroups), 15 and 16 (the counts $1, 1, 1, 2, 5$ and $15$, the five lattices with five elements, and which are divisor or subgroup lattices). As checks of the theorems on small cases, not of concrete claims, it also confirms statement 1 of [[grp.order.lattice]] on every lattice with at most five elements, statements 2 and 3 for every pair of operations on a set with at most three elements, and the three statements of [[grp.order.knaster-tarski]] and Proof B for every order-preserving map of every lattice with at most five elements. It asserts instances only, which do not earn the mark `script`, of the infima and suprema in $(\\mathbb{N}, \\mid)$ and of Exercise 14(a) for four groups."
+    }
+  ],
+  "units": [
+    "grp.order.pair-gcd-lcm-and-subgroups-of-s3",
+    "grp.order.lattice",
+    "grp.order.lattice-inequalities",
+    "grp.order.sublattice-and-homomorphism",
+    "grp.order.complete-lattice",
+    "grp.order.finite-lattice-is-complete",
+    "grp.order.knaster-tarski",
+    "grp.order.lattice.proof-order-to-operations-and-back",
+    "grp.order.lattice-inequalities.proof-test-against-the-bound",
+    "grp.order.sublattice-and-homomorphism.proof-order-is-encoded-by-meet",
+    "grp.order.complete-lattice.proof-join-is-the-meet-of-the-upper-bounds",
+    "grp.order.finite-lattice-is-complete.proof-induct-on-the-number-of-elements-joined",
+    "grp.order.knaster-tarski.proof-meet-of-the-pre-fixed-points",
+    "grp.order.knaster-tarski.proof-iterate-from-the-bottom",
+    "grp.order.eg-power-set-lattice",
+    "grp.order.eg-divisibility-complete",
+    "grp.order.eg-finite-divisor-sets",
+    "grp.order.eg-empty-join",
+    "grp.order.eg-two-tops-over-n",
+    "grp.order.eg-abelian-subgroups-of-s3",
+    "grp.order.eg-signatures",
+    "grp.order.false-sublattice-is-subposet-lattice",
+    "grp.order.false-monotone-is-homomorphism",
+    "grp.order.false-bounded-lattice-is-complete",
+    "grp.order.false-nonempty-infima-suffice",
+    "grp.order.false-meets-suffice",
+    "grp.order.false-fixed-points-form-sublattice",
+    "grp.order.false-fixed-point-without-hypotheses",
+    "grp.order.false-finitely-generated-subgroups-lattice",
+    "grp.order.false-lattice-complement-is-group-complement",
+    "x.grp.order.lattice.01",
+    "x.grp.order.lattice.02",
+    "x.grp.order.lattice.03",
+    "x.grp.order.lattice.04",
+    "x.grp.order.lattice.05",
+    "x.grp.order.lattice.06",
+    "x.grp.order.lattice.07",
+    "x.grp.order.lattice.08",
+    "x.grp.order.lattice.09",
+    "x.grp.order.lattice.10",
+    "x.grp.order.lattice.11",
+    "x.grp.order.lattice.12",
+    "x.grp.order.lattice.13",
+    "x.grp.order.lattice.14",
+    "x.grp.order.lattice.15",
+    "x.grp.order.lattice.16"
+  ]
+}

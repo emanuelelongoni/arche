@@ -1,0 +1,38 @@
+id: grp.products.affine-group
+kind: definition
+cluster: products
+status: draft
+body: |-
+  **Definition and proposition (affine groups).** Let $F$ be a field.
+
+  *The affine group of the line.* $\operatorname{Aff}(F)$ is the set of maps $f_{a,b} : F \to F$, $x \mapsto ax + b$, with $a \in F^\times$ and $b \in F$. The pair $(a, b)$ is determined by the map, since $b = f_{a,b}(0)$ and $a = f_{a,b}(1) - b$; $a$ is the *multiplier* of $f_{a,b}$. Since
+
+  $$f_{a,b} \circ f_{c,d} = f_{ac,\ ad + b}, \qquad f_{1,0} = \mathrm{id}, \qquad f_{a,b}^{-1} = f_{a^{-1},\ -a^{-1} b},$$
+
+  $\operatorname{Aff}(F)$ is a group under composition. The same rule is the product of the matrices
+
+  $$\begin{pmatrix} a & b \\ 0 & 1 \end{pmatrix} \begin{pmatrix} c & d \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} ac & ad + b \\ 0 & 1 \end{pmatrix},$$
+
+  so $f_{a,b} \mapsto \begin{pmatrix} a & b \\ 0 & 1 \end{pmatrix}$ is an isomorphism from $\operatorname{Aff}(F)$ onto a subgroup of $GL_2(F)$.
+
+  *Its two subgroups.* The multiplier map $f_{a,b} \mapsto a$ is a surjective homomorphism $\operatorname{Aff}(F) \to F^\times$, by the composition rule. Its kernel is the group $T = \lbrace t_b : b \in F \rbrace$ of translations, which is therefore normal, and $b \mapsto t_b$ is an isomorphism $(F, +) \to T$. The maps fixing $0$ are the multiplications $M = \lbrace f_{a,0} : a \in F^\times \rbrace$, and $a \mapsto f_{a,0}$ is an isomorphism $F^\times \to M$. Since $f_{a,b} = t_b \circ f_{a,0}$ and $T \cap M = \lbrace \mathrm{id} \rbrace$,
+
+  $$\operatorname{Aff}(F) = T \rtimes M, \qquad f_{a,0} \circ t_b \circ f_{a,0}^{-1} = t_{ab} .$$
+
+  So $\operatorname{Aff}(F) \cong F \rtimes F^\times$, with $F^\times$ acting on $(F, +)$ by multiplication; under this isomorphism $f_{a,b}$ corresponds to the pair $(b, a)$, the translation part first. If $F = \mathbb{F}_q$ then $|\operatorname{Aff}(F)| = q(q - 1)$. More generally, for all $f_{c,d}$ and $f_{a,b}$,
+
+  $$f_{c,d} \circ f_{a,b} \circ f_{c,d}^{-1} = f_{a,\ cb + d(1 - a)} . \qquad (\dagger)$$
+
+  *In dimension $n$.* For $n \ge 1$, $AGL_n(F)$ is the group of maps $x \mapsto Ax + b$ of $F^n$ with $A \in GL_n(F)$ and $b \in F^n$. In the same way, $(Ax + b) \circ (Cx + d) = ACx + (Ad + b)$, the translations form a normal subgroup isomorphic to $(F^n, +)$, the maps fixing $0$ form a subgroup isomorphic to $GL_n(F)$, and $AGL_n(F) \cong F^n \rtimes GL_n(F)$ with $GL_n(F)$ acting on $F^n$ by $b \mapsto Ab$. So $\operatorname{Aff}(F) = AGL_1(F)$. The same groups appear in the cluster on linear groups as [[grp.linear.affine-group]].
+source:
+  path: lessons/groups/products/10-semidirect-families.md
+  first: 264
+  last: 286
+references:
+- grp.linear.affine-group
+relations:
+- relation: same-idea-as
+  target: grp.products.euclidean-group
+  reason: In both, the translations are the kernel of the map to the linear part, the stabiliser of the
+    origin is a complement, and it acts on the translations as on the space; E(n) is the subgroup of AGL_n(R)
+    with orthogonal linear part.

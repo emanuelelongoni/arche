@@ -1,0 +1,20 @@
+id: grp.order.eg-order-reversing-bijections
+kind: example
+cluster: order
+status: draft
+body: '**Example (order-reversing bijections).** On $D(n)$ the map $d \mapsto n/d$ is a bijection equal
+  to its own inverse, and $d \mid d''$ iff $(n/d'') \mid (n/d)$, because $d'' = dk$ is the same as $n/d
+  = (n/d'')k$. So it is an anti-automorphism of $D(n)$: it exchanges $1$ and $n$, and for $n = 12$ it
+  sends the two elements $4, 6$ covered by $12$ to the two elements $3, 2$ covering $1$. On $\mathcal{P}(X)$
+  the complement $A \mapsto X \setminus A$ is its own inverse and $A \subseteq B$ iff $X \setminus B \subseteq
+  X \setminus A$; it exchanges unions and intersections, which are the suprema and infima of $\mathcal{P}(X)$,
+  as the version of [[grp.order.isomorphism-invariants]] for anti-isomorphisms says it must. A poset with
+  an anti-automorphism is *self-dual*; Exercise 14 of [[lesson.grp.order.poset]] settles which small subgroup
+  posets are.'
+source:
+  path: lessons/groups/order/05-order-isomorphism.md
+  first: 407
+  last: 409
+references:
+- grp.order.isomorphism-invariants
+- lesson.grp.order.poset

@@ -1,0 +1,47 @@
+id: grp.actions.complement-of-index-two-is-one-class.proof-count-distinct-conjugates
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof A of the theorem on the complement of an index-2 subgroup: count the conjugates by $H$.**
+
+  *Idea.* An element $a$ outside $H$ commutes with no element of $H$ other than $e$. So its $|H|$ conjugates by elements of $H$ are all different, and they fill the $|H|$ places outside $H$.
+
+  *Part 1.* $H$ is normal because it has index $2$ ([[grp.cosets.index-two-normal]]). If $a \notin H$ and $g a g^{-1} \in H$ for some $g$, then $a = g^{-1} (g a g^{-1}) g \in H$ because $H$ is normal, which is false. So every conjugate of $a$ lies in $G \setminus H$.
+
+  *Part 2, (i) implies (ii).* Let $G$ be finite, assume (i), and fix $a \in G \setminus H$.
+
+  Step 1: $C_G(a) \cap H = \lbrace e \rbrace$. If $h \in H$, $h \ne e$, commutes with $a$, then $a \in C_G(h) \subseteq H$ by (i), which is false.
+
+  Step 2: the elements $h a h^{-1}$ with $h \in H$ are pairwise distinct. If $h a h^{-1} = h' a h'^{-1}$ with $h, h' \in H$, then $h'^{-1} h$ commutes with $a$ and lies in $H$, so $h'^{-1}h = e$ by Step 1, and $h = h'$.
+
+  Step 3: by Part 1 these $|H|$ elements lie in $G \setminus H$, which has $|G| - |H| = |H|$ elements. So they are all of $G \setminus H$, and $G \setminus H \subseteq \mathrm{cl}_G(a) \subseteq G \setminus H$. Hence $G \setminus H = \mathrm{cl}_G(a)$ is one class.
+
+  *Part 2, (ii) implies (i), and Part 3.* Assume (ii). For every $a \in G \setminus H$ the class of $a$ is $G \setminus H$, of size $|G|/2$, so $|C_G(a)| = 2$ by [[grp.actions.class-size-is-centraliser-index]]. Since $e$ and $a$ lie in $C_G(a)$ and $a \ne e$, we get $C_G(a) = \lbrace e, a \rbrace$. Then $a^2 \in C_G(a)$, and $a^2 = a$ would give $a = e$, so $a^2 = e$: this is Part 3. Now let $h \in H$, $h \ne e$, and suppose some $g \in G \setminus H$ commutes with $h$. Then $h \in C_G(g) = \lbrace e, g \rbrace$, so $h = g \notin H$ or $h = e$; both are false. So $C_G(h) \subseteq H$, which is (i). $\blacksquare$
+source:
+  path: lessons/groups/actions/11-classes-and-subgroups.md
+  first: 278
+  last: 297
+cited_uses:
+- atom: grp.actions.class-size-is-centraliser-index
+  citation: '[[grp.cosets.index-two-normal]], [[grp.actions.class-size-is-centraliser-index]], [[grp.cosets.lagrange]].'
+- atom: grp.cosets.index-two-normal
+  citation: '[[grp.cosets.index-two-normal]], [[grp.actions.class-size-is-centraliser-index]], [[grp.cosets.lagrange]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.cosets.index-two-normal]], [[grp.actions.class-size-is-centraliser-index]], [[grp.cosets.lagrange]].'
+legacy_target: grp.actions.complement-of-index-two-is-one-class
+references:
+- grp.actions.class-size-is-centraliser-index
+- grp.cosets.index-two-normal
+- grp.cosets.lagrange
+- tech.act-by-conjugation-on-elements
+- tech.compare-sizes-to-force-equality
+- tech.restrict-the-action-to-a-subgroup
+annotations:
+  uses_note:
+  - '[[grp.cosets.index-two-normal]], [[grp.actions.class-size-is-centraliser-index]], [[grp.cosets.lagrange]].'
+  packaging:
+  - 'Direct. Step 2 lets only $H$ act by conjugation on $a$: the stabiliser of $a$ in $H$ is $C_G(a) \cap
+    H = \lbrace e \rbrace$, so the orbit of $a$ under $H$ has $|H|$ elements ([[tech.act-by-conjugation-on-elements]],
+    [[tech.restrict-the-action-to-a-subgroup]]). Step 3 is an inclusion between finite sets of equal size
+    ([[tech.compare-sizes-to-force-equality]]).'

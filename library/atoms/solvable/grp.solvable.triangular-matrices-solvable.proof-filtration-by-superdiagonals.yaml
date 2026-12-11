@@ -1,0 +1,42 @@
+id: grp.solvable.triangular-matrices-solvable.proof-filtration-by-superdiagonals
+kind: proof
+cluster: solvable
+status: draft
+body: |-
+  **Proof A: the filtration by superdiagonals.**
+
+  *Idea.* Reading off the diagonal is a homomorphism onto an abelian group, so the derived subgroup is unitriangular; in a unitriangular group, each commutator pushes the non-zero entries above the diagonal twice as far from it.
+
+  *Notation.* For $m \ge 0$ let $N(m)$ be the set of $n \times n$ matrices $X$ over $F$ with $X_{ab} = 0$ whenever $b - a < m$; so $N(0)$ is the set of upper triangular matrices, $N(1)$ the strictly upper triangular ones, and $N(m) = 0$ for $m \ge n$. For $m \ge 1$ let $U(m) = \lbrace I + X : X \in N(m) \rbrace$.
+
+  *Step 1: $N(r)N(s) \subseteq N(r+s)$.* For $X \in N(r)$ and $Y \in N(s)$, $(XY)_{ac} = \sum_b X_{ab} Y_{bc}$, and a term is non-zero only if $b - a \ge r$ and $c - b \ge s$, which forces $c - a \ge r + s$. In particular, for $X \in N(1)$, $X^n \in N(n) = 0$.
+
+  *Step 2: $B_n(F)$ is a group, and $B_n(F)' \le U(1)$.* By Step 1 with $r = s = 0$, a product of upper triangular matrices is upper triangular, and its $(a,a)$ entry is $\sum_b X_{ab}Y_{ba} = X_{aa}Y_{aa}$, since $X_{ab} = 0$ for $b < a$ and $Y_{ba} = 0$ for $b > a$. An invertible upper triangular $g$ has non-zero diagonal entries (its determinant is their product), so $g = D(I + X)$ with $D$ the diagonal part of $g$ and $X = D^{-1}g - I \in N(1)$. Then $(I + X)^{-1} = I - X + X^2 - \dots + (-1)^{n-1}X^{n-1}$, by Step 1, and $g^{-1} = (I+X)^{-1}D^{-1}$ is upper triangular. So $B_n(F)$ is a subgroup of $GL_n(F)$, and $\delta(g) = (g_{11}, \dots, g_{nn})$ is a homomorphism from $B_n(F)$ onto the abelian group $(F^\times)^n$, with kernel $U(1)$. Hence $B_n(F)' \le U(1)$ ([[grp.solvable.abelian-quotient-criterion]]).
+
+  *Step 3: $U(m)$ is a subgroup, and $U(m)' \le U(2m)$.* For $X, Y \in N(m)$, $(I + X)(I + Y) = I + (X + Y + XY)$ with $XY \in N(2m) \subseteq N(m)$, and $(I + X)^{-1} = I - X + X^2 - \dots$ lies in $U(m)$. So $U(m)$ is a subgroup. The map $\theta(I + X) = X + N(2m)$, from $U(m)$ to the additive group $N(m)/N(2m)$, is a homomorphism, since $X + Y + XY \equiv X + Y$ modulo $N(2m)$. Its image is abelian and its kernel is $U(2m)$, so $U(m)' \le U(2m)$.
+
+  *Step 4.* By induction on $k \ge 0$, $B_n(F)^{(k+1)} \le U(2^k)$: for $k = 0$ this is Step 2, and if it holds for $k$, then $B_n(F)^{(k+2)} = (B_n(F)^{(k+1)})' \le U(2^k)' \le U(2^{k+1})$, using that $H \le K$ implies $H' \le K'$ (the commutators of $H$ are among those of $K$; [[grp.solvable.derived-subgroup-functorial]]) and Step 3. Take $k = \lceil \log_2 n \rceil$; then $2^k \ge n$, so $U(2^k) = 1$ and $B_n(F)^{(1+k)} = 1$. $\blacksquare$
+source:
+  path: lessons/groups/solvable/10-mixed-sheet.md
+  first: 148
+  last: 166
+cited_uses:
+- atom: grp.solvable.abelian-quotient-criterion
+  citation: '[[grp.solvable.abelian-quotient-criterion]], [[grp.solvable.derived-subgroup-functorial]],
+    [[grp.solvable.solvable-group]].'
+- atom: grp.solvable.derived-subgroup-functorial
+  citation: '[[grp.solvable.abelian-quotient-criterion]], [[grp.solvable.derived-subgroup-functorial]],
+    [[grp.solvable.solvable-group]].'
+- atom: grp.solvable.solvable-group
+  citation: '[[grp.solvable.abelian-quotient-criterion]], [[grp.solvable.derived-subgroup-functorial]],
+    [[grp.solvable.solvable-group]].'
+legacy_target: grp.solvable.triangular-matrices-solvable
+references:
+- grp.solvable.abelian-quotient-criterion
+- grp.solvable.derived-subgroup-functorial
+- grp.solvable.solvable-group
+annotations:
+  uses_note:
+  - '[[grp.solvable.abelian-quotient-criterion]], [[grp.solvable.derived-subgroup-functorial]], [[grp.solvable.solvable-group]].'
+  packaging:
+  - Direct; Step 4 is an induction on the number of derived subgroups taken.

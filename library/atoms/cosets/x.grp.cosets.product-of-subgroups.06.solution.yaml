@@ -1,0 +1,30 @@
+id: x.grp.cosets.product-of-subgroups.06.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) True.
+
+  (a) The subgroup $HK$ is finite, since it has $|H||K| / |H \cap K|$ elements by [[grp.cosets.product-formula]], and it contains $hk$. The order of an element of a finite group divides the order of the group ([[grp.cosets.order-of-element-divides]]), so the order of $hk$ divides $|HK|$. And $|HK| \cdot |H \cap K| = |H| \cdot |K|$, so $|HK|$ divides $|H| \cdot |K|$.
+
+  (b) In $S_3$, $(1\,2)$ and $(1\,3)$ have order $2$ and $(1\,2)(1\,3) = (1\,3\,2)$ has order $3$, which does not divide $4$.
+
+  (c) The subgroups $\langle h \rangle$ and $\langle k \rangle$ are finite, because each is contained in the finite set $\langle h \rangle \langle k \rangle$. Apply (a) with $H = \langle h \rangle$ and $K = \langle k \rangle$, using $|\langle h \rangle| = |h|$ and $|\langle k \rangle| = |k|$.
+source:
+  path: lessons/groups/cosets/04-product-of-subgroups.md
+  first: 513
+  last: 536
+solves: x.grp.cosets.product-of-subgroups.06
+techniques: []
+references:
+- grp.cosets.false-order-of-product-divides
+- grp.cosets.order-of-element-divides
+- grp.cosets.product-formula
+- grp.foundations.commuting-coprime-orders
+annotations:
+  technique_note:
+  - None from the registry. Part (a) combines the product formula with the fact that element orders divide
+    the group order; (b) is settled by the first witness in $S_3$.
+  related_uses:
+  - For commuting elements of coprime orders the order of the product is exactly $|h| \cdot |k|$ ([[grp.foundations.commuting-coprime-orders]]).
+    The witness in (b) is [[grp.cosets.false-order-of-product-divides]].

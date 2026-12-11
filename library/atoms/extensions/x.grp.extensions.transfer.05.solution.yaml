@@ -1,0 +1,28 @@
+id: x.grp.extensions.transfer.05.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** False. It holds for $g \notin H$ and can fail for $g \in H$.
+
+  *For $g \notin H$.* Take the transversal $e, g$. Then $g \cdot e = g \cdot e$ leaves $e$ behind. Next, $g^2 \in H$: otherwise $g^2 H = gH$, which gives $g \in H$. So $g \cdot g = g^2 = e \cdot g^2$ leaves $g^2$ behind, and $V(g) = g^2 H'$.
+
+  *For $g \in H$.* With transversal $e, t$, where $t \notin H$: $H$ has index $2$, so it is normal, and $g$ fixes both cosets. The factors are $g$ and $t^{-1} g t$, so $V(g) = g\, t^{-1} g t\, H'$, which need not be $g^2 H'$.
+
+  *Witness.* $G = S_3$, $H = A_3$, $H' = \lbrace e \rbrace$, $t = (1\,2)$, $g = (1\,2\,3)$. Then $t^{-1} g t = (1\,3\,2)$ and $V(g) = (1\,2\,3)(1\,3\,2) = e$, while $g^2 = (1\,3\,2) \ne e$.
+source:
+  path: lessons/groups/extensions/06-transfer.md
+  first: 401
+  last: 420
+solves: x.grp.extensions.transfer.05
+techniques: []
+references:
+- grp.extensions.false-power-map-with-abelian-subgroup
+- grp.extensions.transfer-cycle-formula
+annotations:
+  technique_note:
+  - None from the registry. The value of the transfer named in the statement is computed from the definition,
+    with a transversal chosen to contain $g$.
+  related_uses:
+  - 'The cycle formula in general, [[grp.extensions.transfer-cycle-formula]]: here $g \notin H$ swaps
+    the two cosets and $g \in H$ fixes both. The witness is also the witness of [[grp.extensions.false-power-map-with-abelian-subgroup]].'

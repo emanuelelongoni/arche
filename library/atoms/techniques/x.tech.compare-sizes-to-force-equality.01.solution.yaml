@@ -1,0 +1,40 @@
+id: x.tech.compare-sizes-to-force-equality.01.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* Each part asks for an equality of two sets of which one contains the other, so the move is the first thing to try. In (a) the second size has to be found: conjugation does not change the number of elements. What decides is whether the sets being counted are finite: in (b) the groups may be infinite but the sets of cosets are finite.
+
+  **Answer.** (a) True. (b) True. (c) False.
+
+  (a) The map $H \to gHg^{-1}$, $h \mapsto ghg^{-1}$, is onto by the definition of $gHg^{-1}$, and injective, because $ghg^{-1} = gh'g^{-1}$ gives $h = h'$ by cancellation ([[grp.foundations.cancellation]]). So $gHg^{-1}$ is finite with $|H|$ elements. It is contained in $H$ and has as many elements, so it equals $H$. Finiteness of $H$ is needed: in the group of maps $x \mapsto ux + c$ of $\mathbb{Q}$ with $u \ne 0$, let $t(x) = x + 1$, $g(x) = 2x$ and $H = \langle t \rangle$; then $g t g^{-1}(x) = x + 2$, so $gHg^{-1} = \langle t^2 \rangle$, which is contained in $H$ and does not contain $t$.
+
+  (b) Let $G/H$ and $G/K$ be the sets of left cosets, both finite with the same number of elements. Since $H \subseteq K$, the rule $gH \mapsto gK$ is well defined: if $gH = g'H$ then $g^{-1} g' \in H \subseteq K$, so $gK = g'K$. It is surjective, since $gK$ is the image of $gH$. A surjection between finite sets of the same size is injective. Now let $k \in K$. Then $kK = eK$, so by injectivity $kH = eH$, that is, $k \in H$. So $K \subseteq H$, and $H = K$. (The tower law $[G : H] = [G : K]\,[K : H]$ of [[grp.cosets.index-multiplicative]] gives $[K : H] = 1$ just as fast.)
+
+  (c) $G = \mathbb{Z}$, $H = 2\mathbb{Z}$, $K = \mathbb{Z}$. The map $x \mapsto 2x$ is a bijection from $K$ to $H$, and $H \ne K$ because $1 \notin H$.
+source:
+  path: lessons/techniques/compare-sizes-to-force-equality.md
+  first: 218
+  last: 243
+solves: x.tech.compare-sizes-to-force-equality.01
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.compare-sizes-to-force-equality]] in (a) and (b); [[tech.test-against-infinite-groups]]
+    in (c).'
+- atom: tech.test-against-infinite-groups
+  citation: '[[tech.compare-sizes-to-force-equality]] in (a) and (b); [[tech.test-against-infinite-groups]]
+    in (c).'
+references:
+- grp.cosets.false-proper-subgroup-is-smaller
+- grp.cosets.index-multiplicative
+- grp.foundations.cancellation
+- tech.compare-sizes-to-force-equality
+- tech.compare-sizes-to-force-equality.eg-order-pq-is-a-product
+- tech.test-against-infinite-groups
+annotations:
+  technique_note:
+  - '[[tech.compare-sizes-to-force-equality]] in (a) and (b); [[tech.test-against-infinite-groups]] in
+    (c).'
+  related_uses:
+  - '[[grp.cosets.false-proper-subgroup-is-smaller]] is part (c) again; the inclusion-and-count step of
+    (a) closes [[tech.compare-sizes-to-force-equality.eg-order-pq-is-a-product]].'

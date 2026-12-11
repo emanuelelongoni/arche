@@ -1,0 +1,25 @@
+id: grp.order.height-and-levels
+kind: statement
+cluster: order
+status: draft
+body: |-
+  **Theorem (levels of a finite poset).** Let $P$ be a finite non-empty poset of height $h$. For $x \in P$ let $h(x)$ be the greatest length of a chain whose greatest element is $x$; it exists, since $\lbrace x \rbrace$ is such a chain and $P$ is finite. For $0 \le k \le h$ let $L_k = \lbrace x \in P : h(x) = k \rbrace$. Then:
+
+  1. If $x < y$ then $h(x) < h(y)$.
+  2. Each $L_k$ is an antichain (in particular non-empty), and $P = L_0 \cup L_1 \cup \cdots \cup L_h$, a union of $h + 1$ disjoint antichains.
+  3. $P$ is not a union of fewer than $h + 1$ antichains.
+
+  Consequently, if every chain of $P$ has at most $r$ elements and every antichain at most $s$ elements, then $P$ has at most $rs$ elements. Put the other way: a finite poset with more than $rs$ elements has a chain with more than $r$ elements or an antichain with more than $s$.
+
+  The sets $L_k$ are the *levels* of $P$. The bound $rs$ cannot be improved: $s$ chains of $r$ elements each, side by side as a disjoint sum, have $rs$ elements, no chain of more than $r$ and no antichain of more than $s$ (Exercise 13).
+source:
+  path: lessons/groups/order/06-chains-and-antichains.md
+  first: 198
+  last: 208
+references: []
+relations:
+- relation: contrasts-with
+  target: grp.order.false-maximal-antichain-meets-chains
+  reason: The theorem covers a finite poset by antichains so that a longest chain meets each of them once,
+    but a maximal antichain need not meet every maximal chain; the four-element witness has a maximal
+    antichain made of elements of different heights.

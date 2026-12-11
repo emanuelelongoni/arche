@@ -1,0 +1,36 @@
+id: x.grp.homs.first-isomorphism.06.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** (a) $S_3$, $C_2$, the trivial group. (b) $D_4$, $V_4$, $C_2$, the trivial group. (c) $Q_8$, $V_4$, $C_2$, the trivial group.
+
+  By consequence 3 of [[grp.homs.first-isomorphism]], the homomorphic images of $G$ are, up to isomorphism, the quotients $G/N$ for $N$ normal in $G$. So the task is to list the normal subgroups and name each quotient.
+
+  (a) The normal subgroups of $S_3$ are $\lbrace e \rbrace$, $A_3$ and $S_3$. The quotients are $S_3$, a group of order $2$, and the trivial group.
+
+  (b) With $r$ a rotation of order $4$ and $s$ a reflection, the normal subgroups of $D_4$ are $\lbrace e \rbrace$; the centre $\langle r^2 \rangle$; the three subgroups of order $4$, namely $\langle r \rangle$, $\langle r^2, s \rangle$ and $\langle r^2, rs \rangle$; and $D_4$. The quotient by the centre has order $4$, and every element of $D_4$ has its square in $\lbrace e, r^2 \rbrace$ (rotations square to $e$ or $r^2$, reflections to $e$), so every square in the quotient is the identity and the quotient is $V_4$. The quotients by the subgroups of order $4$ have order $2$.
+
+  (c) The normal subgroups of $Q_8$ are $\lbrace 1 \rbrace$; the centre $\lbrace 1, -1 \rbrace$; $\langle i \rangle$, $\langle j \rangle$, $\langle k \rangle$ of order $4$; and $Q_8$. The quotient by the centre is $V_4$, since $i^2 = j^2 = k^2 = -1$ lies in the centre. The quotient by the trivial subgroup is $Q_8$, those by the three subgroups of order $4$ have order $2$, and the quotient by $Q_8$ is trivial.
+
+  The groups $D_4$ and $Q_8$ are not isomorphic ($D_4$ has five elements of order $2$ and $Q_8$ has one), yet apart from the groups themselves they have the same homomorphic images.
+source:
+  path: lessons/groups/homomorphisms/05-first-isomorphism.md
+  first: 688
+  last: 715
+solves: x.grp.homs.first-isomorphism.06
+techniques:
+- atom: tech.list-the-possible-kernels
+  citation: '[[tech.list-the-possible-kernels]].'
+references:
+- grp.homs.first-isomorphism
+- grp.homs.simple-group
+- grp.permutations.homomorphic-images-of-sn
+- tech.list-the-possible-kernels
+annotations:
+  technique_note:
+  - '[[tech.list-the-possible-kernels]].'
+  related_uses:
+  - For $S_n$ with $n \ge 5$ the list has only three entries, by [[grp.permutations.homomorphic-images-of-sn]].
+    A nontrivial finite group whose only homomorphic images up to isomorphism are itself and the trivial
+    group is simple ([[grp.homs.simple-group]]).

@@ -1,0 +1,17 @@
+id: grp.series.eg-cancellation-identifies-a-complement
+kind: example
+cluster: series
+status: draft
+body: |-
+  **Example (the eight Remak decompositions of $D_4 \times C_2$).** Let $G = D_4 \times \langle t \rangle$ with $D_4 = \langle r, s \rangle$ ([[grp.zoo.d4]]) and $t^2 = e$. Its centre is $\lbrace e, r^2, t, r^2 t \rbrace$ and its derived subgroup is $\langle r^2 \rangle$.
+
+  By the Krull–Remak–Schmidt theorem every Remak decomposition of $G$ is $G = N \times C$ with $N \cong D_4$ and $C \cong C_2$. In such a decomposition $C = \langle c \rangle$ with $c$ central of order $2$, and $N$ has index $2$ and does not contain $c$. Conversely, let $c$ be a central element of order $2$ and $N$ a subgroup of index $2$ with $c \notin N$. Then $N$ and $\langle c \rangle$ are normal, meet only in $e$, and their product has $16$ elements; so $G = N \times \langle c \rangle$. Is this a Remak decomposition, that is, is $N$ indecomposable? Yes, and cancellation shows it without looking at $N$: $N \times C_2 \cong G \cong D_4 \times C_2$, so $N \cong D_4$ by [[grp.series.cancellation-and-roots]].
+
+  Now count. A subgroup of index $2$ is the kernel of a homomorphism onto $C_2$, which kills the derived subgroup; so every subgroup of index $2$ contains $r^2$, and $c$ is $t$ or $r^2 t$. A homomorphism $\varphi : G \to C_2$ is determined by the values at $r$, $s$, $t$, which may be chosen freely, and $\varphi(r^2 t) = \varphi(t)$. For either choice of $c$, the condition $c \notin \ker \varphi$ is that $\varphi(t)$ is not the identity, which leaves $4$ homomorphisms. The condition is the same for both choices of $c$, so there are four subgroups $N$, each of which can be used with $\langle t \rangle$ and with $\langle r^2 t \rangle$. So $G$ has $4 \cdot 2 = 8$ Remak decompositions.
+source:
+  path: lessons/groups/series/13-krull-remak-schmidt.md
+  first: 622
+  last: 628
+references:
+- grp.series.cancellation-and-roots
+- grp.zoo.d4

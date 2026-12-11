@@ -1,0 +1,35 @@
+id: x.grp.permutations.cayley.05.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answer.** $C_6$: $\lbrace e, a^2, a^4 \rbrace$. $S_3$: $\lbrace e, (1\,2\,3), (1\,3\,2) \rbrace = A_3$. $D_5$ and $D_7$: the rotations $\langle r \rangle$.
+
+  In each group $n = 2m$ with $m$ odd. By [[grp.permutations.cycle-type-of-a-translation]], $\lambda(g)$ is odd exactly when $|g|$ is even and $n/|g|$ is odd. Exactly one of $|g|$ and $n/|g|$ is even because their product is divisible by $2$ but not by $4$. Thus $\lambda(g)$ is odd exactly when $|g|$ is even.
+
+  - $C_6$: $a, a^3, a^5$ have orders $6, 2, 6$, which are even; $a^2, a^4$ have order $3$ (Exercise 1).
+  - $S_3$: the transpositions have order $2$ and the $3$-cycles order $3$.
+  - $D_n$ with $n$ odd: the rotations $r^k$ have orders dividing $n$, which are odd; the $n$ reflections $r^k s$ have order $2$. So $K$ is the set of rotations, of order $n$.
+
+  In each case $K$ has index $2$, as [[grp.permutations.order-twice-odd]] promises.
+source:
+  path: lessons/groups/permutations/07-cayley.md
+  first: 591
+  last: 612
+solves: x.grp.permutations.cayley.05
+techniques:
+- atom: tech.act-on-itself-by-translation
+  citation: '[[tech.act-on-itself-by-translation]].'
+references:
+- grp.classification.order-2p
+- grp.permutations.cycle-type-of-a-translation
+- grp.permutations.eg-cayley-small-groups
+- grp.permutations.order-twice-odd
+- grp.zoo.dn
+- tech.act-on-itself-by-translation
+annotations:
+  technique_note:
+  - '[[tech.act-on-itself-by-translation]].'
+  related_uses:
+  - '[[grp.permutations.eg-cayley-small-groups]] for $S_3$; [[grp.classification.order-2p]], where every
+    group of order $2p$ for an odd prime $p$ is shown to be cyclic or dihedral; [[grp.zoo.dn]].'

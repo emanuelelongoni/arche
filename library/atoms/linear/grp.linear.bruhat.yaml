@@ -1,0 +1,40 @@
+id: grp.linear.bruhat
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  **Theorem (the Bruhat decomposition of $GL_n(F)$).** Let $n \ge 1$.
+
+  1. $GL_n(F)$ is the disjoint union of the double cosets $BP_wB$, one for each $w \in S_n$:
+
+  $$GL_n(F) = \bigsqcup_{w \in S_n} B P_w B.$$
+
+  So every invertible matrix is $b\,P_w\,b'$ with $b, b' \in B$, the permutation $w$ is determined by the matrix, and $B$ has exactly $n!$ double cosets in $GL_n(F)$, whatever the field.
+
+  2. *Reading off $w$.* For $g \in GL_n(F)$, $1 \le i \le n$ and $0 \le j \le n$, let $r_g(i, j)$ be the rank of the block of $g$ formed by rows $i, i+1, \dots, n$ and columns $1, \dots, j$ (so $r_g(i, 0) = 0$). If $g \in BP_wB$ then $r_g(i, j)$ is the number of $k \le j$ with $w(k) \ge i$, and for $1 \le j \le n$
+
+  $$w(j) = \max \lbrace i : r_g(i, j) > r_g(i, j - 1) \rbrace.$$
+
+  Two matrices lie in the same double coset if and only if they have the same numbers $r(i, j)$.
+
+  3. *In terms of flags.* If $g \in BP_wB$ then $\dim(V_i \cap gV_j)$ is the number of $k \le j$ with $w(k) \le i$, for all $0 \le i, j \le n$. For any two complete flags $\mathcal{V}', \mathcal{W}'$ there are a basis $v_1, \dots, v_n$ of $F^n$ and exactly one $\sigma \in S_n$ with
+
+  $$V'_i = \langle v_1, \dots, v_i \rangle \quad \text{and} \quad W'_j = \langle v_{\sigma(1)}, \dots, v_{\sigma(j)} \rangle \qquad \text{for all } i, j,$$
+
+  and the orbits of $GL_n(F)$ on ordered pairs of complete flags are in bijection with $S_n$ by $(\mathcal{V}', \mathcal{W}') \mapsto \sigma$.
+
+  The double coset $BP_wB$ is called the *cell* of $w$ and written $C(w)$. So $C(e) = B$; the cell $C(w_0)$ of the longest permutation is called the *big cell*.
+source:
+  path: lessons/groups/linear/08-borel-and-bruhat.md
+  first: 226
+  last: 248
+references: []
+relations:
+- relation: uses
+  target: grp.linear.triangular-and-diagonal-groups
+  reason: The Bruhat decomposition writes GL_n(F) as a disjoint union of double cosets of B_n(F), the
+    group defined here.
+- relation: generalises
+  target: grp.linear.bruhat-gl2
+  reason: For n = 2 the two permutations give the two double cosets B and B w B, and the normal form u
+    P_w b becomes the unique factorisation u w b.

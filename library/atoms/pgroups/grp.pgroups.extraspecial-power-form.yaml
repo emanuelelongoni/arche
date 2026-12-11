@@ -1,0 +1,22 @@
+id: grp.pgroups.extraspecial-power-form
+kind: statement
+cluster: pgroups
+status: draft
+body: |-
+  **Theorem (the $p$-th power map on $G/Z$).** Let $G$ be an extraspecial group of order $p^{1+2n}$, $z$ a generator of $Z = Z(G)$, $V = G/Z$ and $f$ the commutator form for $z$. There is a well-defined map $q : V \to \mathbb{F}_p$ with
+
+  $$x^p = z^{q(\bar x)} \qquad\text{for all } x \in G .$$
+
+  1. If $p$ is odd, $q$ is linear: $q(u + v) = q(u) + q(v)$.
+  2. If $p = 2$, then $q(u + v) = q(u) + q(v) + f(u, v)$ for all $u, v \in V$. In particular $q(u + v) = q(u) + q(v)$ whenever $f(u, v) = 0$.
+  3. The number of $x \in G$ with $x^p = e$ is $p$ times the number of $v \in V$ with $q(v) = 0$.
+  4. Let $x_1, y_1, \dots, x_n, y_n$ be a symplectic family for $z$ with data $(\varepsilon_i, \delta_i)$.
+     - If $p$ is odd: when every $\varepsilon_i$ and $\delta_i$ is $0$, $q = 0$, $G$ has exponent $p$ and all $p^{1+2n}$ elements satisfy $x^p = e$. Otherwise $q \ne 0$, $G$ has exponent $p^2$, and exactly $p^{2n}$ elements satisfy $x^p = e$; they form a subgroup of index $p$.
+     - If $p = 2$: put $s = \sum_i \varepsilon_i \delta_i$. The number of $v \in V$ with $q(v) = 0$ is $\tfrac12 \bigl(4^n + (-1)^s\, 2^n\bigr)$, the number of $x \in G$ with $x^2 = e$ is $4^n + (-1)^s\, 2^n$, and the number of elements of order $2$ is $4^n + (-1)^s\, 2^n - 1$.
+
+  For $p = 2$ the map $q$ is not linear, and the elements with $x^2 = e$ need not form a subgroup: in $D_4$ there are six of them, whereas in $Q_8$ they form the centre.
+source:
+  path: lessons/groups/pgroups/13-extraspecial.md
+  first: 236
+  last: 249
+references: []

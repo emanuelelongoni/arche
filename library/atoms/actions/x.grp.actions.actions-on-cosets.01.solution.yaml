@@ -1,0 +1,32 @@
+id: x.grp.actions.actions-on-cosets.01.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** $Q_8/\lbrace 1 \rbrace$ has $8$ points, $Q_8/\langle -1 \rangle$ has $4$, each $Q_8/\langle i \rangle$, $Q_8/\langle j \rangle$, $Q_8/\langle k \rangle$ has $2$, and $Q_8/Q_8$ has $1$. In every case the kernel is $L$ itself. Only the action on $Q_8/\lbrace 1 \rbrace$, which is $Q_8$ acting on itself by left multiplication, is faithful. There are six transitive actions up to isomorphism.
+
+  *Every subgroup is normal.* $\langle -1 \rangle = \lbrace \pm 1 \rbrace$ is normal because $-1$ commutes with every element. Each of $\langle i \rangle = \lbrace \pm 1, \pm i \rbrace$, $\langle j \rangle$, $\langle k \rangle$ has index $2$, and a subgroup of index $2$ is normal ([[grp.cosets.index-two-normal]]). The trivial subgroup and $Q_8$ are normal in any group.
+
+  *Kernels.* By part 5 of [[grp.actions.coset-action]] the kernel of the action on $Q_8/L$ is the core of $L$, which is $L$ when $L$ is normal. So the action is faithful only for $L = \lbrace 1 \rbrace$. The number of points is $[Q_8 : L] = 8/|L|$.
+
+  *Count.* Each subgroup, being normal, is alone in its conjugacy class, so there are six classes and, by [[grp.actions.coset-actions-isomorphic-iff-conjugate]], six transitive actions up to isomorphism. In the action on the four cosets of $\langle -1 \rangle$ the image is $Q_8/\langle -1 \rangle$, a group of order $4$ in which every element squares to the identity, since $x^2 \in \lbrace \pm 1 \rbrace$ for every $x \in Q_8$; it is the Klein four-group acting regularly.
+source:
+  path: lessons/groups/actions/04-actions-on-cosets.md
+  first: 589
+  last: 608
+solves: x.grp.actions.actions-on-cosets.01
+techniques: []
+references:
+- grp.actions.abelian-faithful-transitive-is-regular
+- grp.actions.coset-action
+- grp.actions.coset-actions-isomorphic-iff-conjugate
+- grp.cosets.index-two-normal
+- x.grp.actions.subgroups-and-subsets.11
+annotations:
+  technique_note:
+  - None from the registry. The solution reads the kernel off part 5 of the theorem once it has shown
+    that every subgroup is normal.
+  related_uses:
+  - That every subgroup of $Q_8$ is normal is [[x.grp.actions.subgroups-and-subsets.11]]. An abelian group
+    has the same property, and there [[grp.actions.abelian-faithful-transitive-is-regular]] gives the
+    conclusion directly; $Q_8$ is the smallest non-abelian group that behaves the same way (Exercise 9(c)).

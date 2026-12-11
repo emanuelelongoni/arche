@@ -1,0 +1,36 @@
+id: x.tech.ask-for-the-converse.06.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* In an abelian group $(xy)^n = x^n y^n$ for every $n$, so the statement is the converse of that theorem for $n = 3$. For $n = 2$ the converse is true: $(xy)^2 = x^2 y^2$ reads $xyxy = xxyy$, and cancelling $x$ on the left and $y$ on the right gives $yx = xy$. Test whether $n = 3$ behaves like $n = 2$.
+
+  **Answer.** False.
+
+  *Search.* $S_3$ does not satisfy the hypothesis: with $x = (1\,2)$ and $y = (1\,3)$, $xy = (1\,3\,2)$, so $(xy)^3 = e$, while $x^3 y^3 = xy \ne e$. The hypothesis holds for a trivial reason when every cube is $e$, since then both sides are $e$. So look for a non-abelian group of exponent $3$.
+
+  *Witness.* The group $H$ of upper unitriangular $3 \times 3$ matrices over $\mathbb{F}_3$ ([[grp.zoo.heisenberg-p]]), of order $27$. Each element is $I + N$ with $N$ strictly upper triangular, so $N^3 = 0$; as $I$ and $N$ commute, $(I + N)^3 = I + 3N + 3N^2 + N^3 = I$ over $\mathbb{F}_3$. So $x^3 = e$ for every $x$, and $(xy)^3 = e = x^3 y^3$. But $H$ is not abelian: with $E_{ij}$ the matrix units, $(I + E_{12})(I + E_{23}) = I + E_{12} + E_{23} + E_{13}$, while $(I + E_{23})(I + E_{12}) = I + E_{12} + E_{23}$.
+
+  *An extra hypothesis.* **If $(xy)^n = x^n y^n$ holds for three consecutive integers $n$, $n + 1$, $n + 2$ and all $x, y$, then $G$ is abelian.** From the identities for $n$ and $n + 1$: $(xy)^{n+1} = x (yx)^n y$ and $x^{n+1} y^{n+1} = x (x^n y^n) y$, so cancelling gives $(yx)^n = x^n y^n = (xy)^n$. In the same way, the identities for $n + 1$ and $n + 2$ give $(yx)^{n+1} = (xy)^{n+1}$. Dividing the second equation by the first, $yx = xy$. Two consecutive integers are not enough: in $H$ the identity holds for $n = 3$ and $n = 4$ (since $x^4 = x$), and it fails for $n = 5$, because $(xy)^5 = (xy)^2$ and $x^5 y^5 = x^2 y^2$, and the identity for $n = 2$ would force $H$ to be abelian.
+source:
+  path: lessons/techniques/ask-for-the-converse.md
+  first: 337
+  last: 358
+solves: x.tech.ask-for-the-converse.06
+techniques:
+- atom: tech.ask-for-the-converse
+  citation: '[[tech.ask-for-the-converse]]: the converse fails, a witness is found, and an extra hypothesis
+    repairs it.'
+references:
+- grp.abelian.false-power-map-homomorphism-nonabelian
+- grp.foundations.exponent-two-abelian
+- grp.pgroups.order-p-cubed
+- grp.zoo.heisenberg-p
+- tech.ask-for-the-converse
+annotations:
+  technique_note:
+  - '[[tech.ask-for-the-converse]]: the converse fails, a witness is found, and an extra hypothesis repairs
+    it.'
+  related_uses:
+  - '[[grp.foundations.exponent-two-abelian]], the case where every square is $e$; [[grp.abelian.false-power-map-homomorphism-nonabelian]];
+    [[grp.pgroups.order-p-cubed]], where $H$ appears in the classification.'

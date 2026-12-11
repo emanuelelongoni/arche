@@ -1,0 +1,22 @@
+id: grp.linear.projective-frames.proof-count-the-frames-over-a-finite-field.comparison
+kind: comparison
+cluster: linear
+status: draft
+body: '**Comparing the two proofs.** The ideas differ. Proof A constructs the matrix and works over every
+  field; it shows where the number $n + 1$ comes from ($n$ points leave $n$ independent scalars free and
+  one more point ties them to one). Proof B constructs nothing: it finds the stabiliser of one frame,
+  counts, and lets the count give transitivity. It needs a finite field, and it shows what Proof A hides,
+  that the order of $PGL_n(\mathbb{F}_q)$ can be read as a count of configurations of points: for $P^2(\mathbb{F}_2)$,
+  $7 \cdot 6 \cdot 4 \cdot 1 = 168$. The first paragraph of Proof B (the stabiliser of the standard frame)
+  is valid over any field and is the uniqueness half of Proof A in coordinates. Proof A generalises to
+  infinite fields; Proof B generalises to any situation where a stabiliser and a count are available,
+  as in [[grp.linear.order-of-gl.proof-orbit-stabiliser-on-non-zero-vectors]] read backwards.'
+source:
+  path: lessons/groups/linear/07-projective-space.md
+  first: 321
+  last: 340
+source_proof_group:
+- grp.linear.projective-frames.proof-rescale-the-basis-vectors
+- grp.linear.projective-frames.proof-count-the-frames-over-a-finite-field
+references:
+- grp.linear.order-of-gl.proof-orbit-stabiliser-on-non-zero-vectors

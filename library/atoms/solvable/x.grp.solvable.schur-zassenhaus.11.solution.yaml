@@ -1,0 +1,30 @@
+id: x.grp.solvable.schur-zassenhaus.11.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  **Answer.** Step 4.
+
+  An element of a finite abelian group $N$ need not have an $m$-th root, and need not have only one: the map $n \mapsto n^m$ is a bijection of $N$ exactly when $\gcd(m, |N|) = 1$. (If a prime $p$ divides both, an element of order $p$, which exists by Cauchy's theorem, is sent to $e$, so the map is not one-to-one, hence not onto.) The true theorem, [[grp.solvable.schur-zassenhaus-abelian-case]], has exactly this hypothesis.
+
+  The claim is false: in $C_4$ (written additively) with $N = \lbrace 0, 2 \rbrace$, $m = 2$, choose $s(N) = 0$ and $s(1 + N) = 1$. Then $f(1+N, 1+N) = 1 + 1 - 0 = 2$ and all other values are $0$, so $d(N) = 0$ and $d(1+N) = 2$. A "square root" $u$ with $2u = 2$ would be needed in $N$, but $2u = 0$ for both $u \in N$. Indeed $N$ has no complement ([[grp.solvable.false-normal-subgroup-has-complement]]). Steps 1–3 hold for every abelian normal subgroup; steps 5 and 6 follow correctly from step 4.
+source:
+  path: lessons/groups/solvable/07-schur-zassenhaus.md
+  first: 750
+  last: 776
+solves: x.grp.solvable.schur-zassenhaus.11
+techniques:
+- atom: tech.drop-a-hypothesis
+  citation: '[[tech.drop-a-hypothesis]]: running Proof A without coprimality shows the one line that needs
+    it.'
+references:
+- grp.solvable.false-complements-conjugate-without-coprimality
+- grp.solvable.false-normal-subgroup-has-complement
+- grp.solvable.schur-zassenhaus-abelian-case
+- tech.drop-a-hypothesis
+annotations:
+  technique_note:
+  - '[[tech.drop-a-hypothesis]]: running Proof A without coprimality shows the one line that needs it.'
+  related_uses:
+  - '[[grp.solvable.false-normal-subgroup-has-complement]]; [[grp.solvable.false-complements-conjugate-without-coprimality]],
+    where the same root fails in Step 8.'

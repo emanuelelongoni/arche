@@ -1,0 +1,16 @@
+id: grp.series.eg-equivalent-series
+kind: example
+cluster: series
+status: draft
+body: |-
+  **Example (equivalent and non-equivalent series).**
+
+  - In $C_6 = \langle x \rangle$ the series $C_6 > \langle x^2 \rangle > 1$ and $C_6 > \langle x^3 \rangle > 1$ have factors $C_2, C_3$ and $C_3, C_2$. They are equivalent, by the bijection that swaps the two places.
+  - In $V_4 = \lbrace e, a, b, ab \rbrace$ the series $V_4 > \langle a \rangle > 1$ and $V_4 > \langle b \rangle > 1$ are equivalent (both have factors $C_2, C_2$), yet no series refines both: a refinement of both would be a chain containing $\langle a \rangle$ and $\langle b \rangle$, and neither of these contains the other.
+  - In $D_4$ the normal series $D_4 > \langle r \rangle > 1$ and $D_4 > \langle r^2, s \rangle > 1$ are not equivalent: the factors are $C_2, C_4$ and $C_2, V_4$, and $C_4 \not\cong V_4$ because $C_4$ has an element of order $4$. Inserting the centre $\langle r^2 \rangle$ into each gives $D_4 > \langle r \rangle > \langle r^2 \rangle > 1$ and $D_4 > \langle r^2, s \rangle > \langle r^2 \rangle > 1$, each with three factors of order $2$. These refinements are equivalent. That two subnormal series always have equivalent refinements is [[grp.series.schreier-refinement]].
+source:
+  path: lessons/groups/series/01-subnormal-series.md
+  first: 272
+  last: 278
+references:
+- grp.series.schreier-refinement

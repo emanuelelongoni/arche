@@ -1,0 +1,17 @@
+id: grp.extensions.false-schur-scalar-over-any-field.witness
+kind: witness
+cluster: extensions
+status: draft
+body: |-
+  Let $C_3 = \langle c \rangle$ act on $\mathbb{R}^2$ by $c \mapsto M$, the matrix of order $3$ of [[grp.extensions.eg-invariant-inner-product-for-an-element-of-order-three]]; in a suitable basis this is the rotation of the plane by a third of a turn. The characteristic polynomial of $M$ is $x^2 + x + 1$, with discriminant $-3 < 0$, so $M$ has no real eigenvalue and no line of $\mathbb{R}^2$ is invariant: the representation is irreducible over $\mathbb{R}$. The map $T = M$ commutes with $M$ and $M^2$, so it is a homomorphism of the representation to itself, and it is not a scalar matrix. The group $C_3$ is the least possible: over $\mathbb{R}$ an irreducible representation of a group of order $1$ or $2$ has dimension $1$, where every linear map is a scalar. (For $C_2 = \lbrace e, t \rbrace$ and $v \ne 0$, $v = \tfrac{1}{2}(v + \rho(t)v) + \tfrac{1}{2}(v - \rho(t)v)$, and each non-zero term spans an invariant line.)
+
+  *Where the argument fails.* In the proof of part 2, at the eigenvalue: $T$ has none in $\mathbb{R}$. Part 1 still holds: $T$ is an isomorphism. The homomorphisms of this representation to itself are the matrices $aI + bM$ with $a, b \in \mathbb{R}$, a copy of the field $\mathbb{C}$.
+
+  *The same witness refutes two neighbours.* "Every irreducible representation of a finite abelian group has dimension $1$, over any field": here is one of dimension $2$ over $\mathbb{R}$. And "a representation irreducible over $F$ stays irreducible over a larger field": over $\mathbb{C}$ the vectors $(1, -\omega)$ and $(1, -\omega^2)$, with $\omega = e^{2\pi i/3}$, are eigenvectors of $M$ for the eigenvalues $\omega$ and $\omega^2$, and span two invariant lines.
+source:
+  path: lessons/groups/extensions/10-representations-and-maschke.md
+  first: 452
+  last: 462
+refutes: grp.extensions.false-schur-scalar-over-any-field
+references:
+- grp.extensions.eg-invariant-inner-product-for-an-element-of-order-three

@@ -1,0 +1,24 @@
+id: grp.nilpotent.central-quotient-criterion.proof-push-the-lower-series-into-n.comparison
+kind: comparison
+cluster: nilpotent
+status: draft
+body: '**Comparing the two proofs.** Proof A builds a central series and works for any central series
+  of $G/N$; it is the move [[tech.lift-from-a-quotient]]. It also shows what is really needed of $N$:
+  not that $N$ be central, but that $N$ have a chain $\lbrace e \rbrace = N_0 \le \dots \le N_a = N$ with
+  $[N_{k+1}, G] \le N_k$. Put that chain below the $M_j$ and the same argument goes through. That is the
+  correct replacement for the false statement [[grp.nilpotent.false-extension-closed]]. Proof B uses one
+  canonical series and is shorter, and it shows exactly where the extra step goes: $\gamma_{c+1}(G)$ lands
+  in $N$. It generalises in a different direction. If $N \le Z_i(G)$ instead of $N \le Z(G)$, then $\gamma_{c+1}(G)
+  \le Z_i(G)$, and since $[Z_k(G), G] \le Z_{k-1}(G)$ for each $k \ge 1$, $i$ further commutators give
+  $\gamma_{c+1+i}(G) \le Z_0(G) = \lbrace e \rbrace$. Exercise 3 reaches the same conclusion by another
+  road.'
+source:
+  path: lessons/groups/nilpotent/02-nilpotent-groups.md
+  first: 252
+  last: 269
+source_proof_group:
+- grp.nilpotent.central-quotient-criterion.proof-pull-back-a-central-series
+- grp.nilpotent.central-quotient-criterion.proof-push-the-lower-series-into-n
+references:
+- grp.nilpotent.false-extension-closed
+- tech.lift-from-a-quotient

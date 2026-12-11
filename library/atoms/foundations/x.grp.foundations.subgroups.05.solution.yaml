@@ -1,0 +1,33 @@
+id: x.grp.foundations.subgroups.05.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answer.** (a) $d = 6$, $l = 36$.
+
+  (b) *The sum.* $m\mathbb{Z} + n\mathbb{Z}$ contains $0 = 0 + 0$, and the difference of two of its elements is $(mk + nl) - (mk' + nl') = m(k - k') + n(l - l')$, again an element. So it is a subgroup, and by [[grp.foundations.subgroups-of-z]] it equals $d\mathbb{Z}$, where $d$ is its least positive element (it contains $m > 0$). Since $m = m \cdot 1 + n \cdot 0$ and $n$ are in $d\mathbb{Z}$, $d$ divides both $m$ and $n$. And every common divisor $c$ of $m$ and $n$ divides every $mk + nl$, in particular $d$, so $c \le d$. So $d$ is the greatest common divisor.
+
+  *The intersection.* $m\mathbb{Z} \cap n\mathbb{Z}$ is a subgroup by [[grp.foundations.intersection-of-subgroups]], so it equals $l\mathbb{Z}$ with $l \ge 0$. It contains $mn > 0$, so $l$ is its least positive element: the least positive integer divisible by both $m$ and $n$, which is $\operatorname{lcm}(m, n)$.
+
+  For (a): $\gcd(12, 18) = 6$ and $\operatorname{lcm}(12, 18) = 36$. $\blacksquare$
+source:
+  path: lessons/groups/foundations/07-subgroups.md
+  first: 677
+  last: 699
+solves: x.grp.foundations.subgroups.05
+techniques: []
+references:
+- grp.foundations.intersection-of-subgroups
+- grp.foundations.join-of-subgroups
+- grp.foundations.powers-of-a-power.proof-bezout
+- grp.foundations.subgroups-of-z
+- grp.foundations.units-mod-n-form-a-group.proof-bezout
+annotations:
+  technique_note:
+  - None from the registry. The solution makes two sets into subgroups and reads off their generators
+    from [[grp.foundations.subgroups-of-z]], whose proof is where the least-element move happens.
+  related_uses:
+  - 'The equality $m\mathbb{Z} + n\mathbb{Z} = \gcd(m, n)\mathbb{Z}$ contains Bézout''s identity: $\gcd(m,
+    n) = mk + nl$ for some integers $k, l$; it is the step used in [[grp.foundations.units-mod-n-form-a-group.proof-bezout]]
+    and in [[grp.foundations.powers-of-a-power.proof-bezout]]. The sum $m\mathbb{Z} + n\mathbb{Z}$ is
+    the join of the two subgroups, [[grp.foundations.join-of-subgroups]].'

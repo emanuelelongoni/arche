@@ -1,0 +1,17 @@
+id: grp.extensions.schur-zassenhaus-abelian-kernel.proof-act-on-classes-of-transversals.comparison
+kind: comparison
+cluster: extensions
+status: draft
+body: |-
+  **Comparing the two proofs.** They are one computation in two packagings, so by the standard of this library one idea. Fix a normalised section $s$ with transversal $R = s(Q)$. For $x \in Q$, the translate $s(x) R$ consists of the elements $s(x) s(y) = \iota(f(x, y))\, s(xy)$, so in additive notation $\delta(R, s(x)R) = \sum_y f(x, y) = c(x)$: Proof B's difference of a transversal and its translate is Proof A's cochain $c$. Every transversal is $\lbrace \iota(b(x))\, s(x) : x \in Q \rbrace$ for some function $b : Q \to A$, and its difference from $R$ is $\sum_x b(x)$, so a class in $\Omega$ is "a section up to the sum of its corrections". The cocycle identity, summed, is hidden in Proof B as the rule $\delta(gR, gS) = g\, \delta(R, S)\, g^{-1}$, and the division by $n$ appears in both at the line marked.
+
+  What each shows that the other hides. Proof A writes the complement and the conjugating element down, and splits the work into two general statements, $n H^2 = 0$ and $n H^1 = 0$, each of which holds for any finite $Q$ and any module, and which are reused for Maschke's theorem ([[grp.extensions.maschke]]) and in the cohomology of finite groups generally. Proof B needs no cocycles at all, only a set to act on, so it can be given before cohomology (as the cluster on solvable groups plans); it gets existence and conjugacy from one regular action, and it generalises at once to Gaschütz's theorem (Exercise 15), where the set of transversals is cut down to those built from a complement in an intermediate subgroup. Neither proof of existence or conjugacy uses that $A$ is finite beyond the bijectivity of $a \mapsto a^n$: both go through for an infinite abelian $A$ with $Q$ finite and that map bijective. Both use that $A$ is abelian at the same point: the sum $\sum_z f(x, z)$, or the product $\prod_X s_X r_X^{-1}$, of elements of a non-abelian kernel would depend on the order of the factors, and conjugation by lifts would not even be an action.
+source:
+  path: lessons/groups/extensions/05-derivations-and-schur-zassenhaus.md
+  first: 342
+  last: 383
+source_proof_group:
+- grp.extensions.schur-zassenhaus-abelian-kernel.proof-average-the-factor-set
+- grp.extensions.schur-zassenhaus-abelian-kernel.proof-act-on-classes-of-transversals
+references:
+- grp.extensions.maschke

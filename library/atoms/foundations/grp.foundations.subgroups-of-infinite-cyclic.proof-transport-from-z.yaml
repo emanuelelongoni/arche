@@ -1,0 +1,54 @@
+id: grp.foundations.subgroups-of-infinite-cyclic.proof-transport-from-z
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof B of the theorem on the infinite cyclic group: it is the lattice of $\mathbb{Z}$, renamed.**
+
+  *Idea.* The exponent map $\varepsilon(k) = g^k$ is an isomorphism from $\mathbb{Z}$ onto $G$. An isomorphism matches subgroups with subgroups and keeps inclusion, so everything known about the subgroups of $\mathbb{Z}$ holds for $G$, with $m\mathbb{Z}$ renamed $\langle g^m \rangle$.
+
+  By part 1 of [[grp.foundations.cyclic-classification]], $\varepsilon : \mathbb{Z} \to G$, $\varepsilon(k) = g^k$, is an isomorphism.
+
+  *Subgroups correspond.* If $K \le \mathbb{Z}$, then $\varepsilon(K)$ is a subgroup of $G$: it contains $\varepsilon(0) = e$, and $\varepsilon(a)\varepsilon(b)^{-1} = \varepsilon(a - b)$ with $a - b \in K$ ([[grp.foundations.subgroup-tests]]). If $H \le G$, then $\varepsilon^{-1}(H) = \lbrace k : g^k \in H \rbrace$ is a subgroup of $\mathbb{Z}$, as in Proof B of [[grp.foundations.subgroups-of-cyclic]]. Since $\varepsilon$ is onto, $\varepsilon(\varepsilon^{-1}(H)) = H$; since it is one-to-one, $\varepsilon^{-1}(\varepsilon(K)) = K$. Images and preimages under a bijection preserve inclusion. So $K \mapsto \varepsilon(K)$ is an order isomorphism from $(\operatorname{Sub}(\mathbb{Z}), \subseteq)$ onto $(\operatorname{Sub}(G), \subseteq)$. It sends $m\mathbb{Z}$ to $\lbrace g^{mt} : t \in \mathbb{Z} \rbrace = \langle g^m \rangle$.
+
+  *Transport.* By [[grp.foundations.subgroups-of-z]] the subgroups of $\mathbb{Z}$ are the $m\mathbb{Z}$, $m \ge 0$, each listed once; their images are the $\langle g^m \rangle$, each listed once. That is part 1, except the last sentence. For $j, k \ge 0$, $j\mathbb{Z} \subseteq k\mathbb{Z}$ iff $k \mid j$ (part 1 of [[grp.foundations.lattice-of-z]]), which is part 2 for non-negative exponents; a negative exponent may be replaced by its absolute value on both sides, since $\langle x^{-1} \rangle = \langle x \rangle$ ([[grp.foundations.powers-of-a-power]], part 4) and $k \mid j$ iff $\lvert k \rvert$ divides $\lvert j \rvert$. Part 5 of [[grp.foundations.lattice-of-z]], composed with the order isomorphism $\varepsilon$, is part 4. The image of an intersection under a bijection is the intersection of the images, and an order isomorphism carries joins to joins, so parts 2 and 3 of [[grp.foundations.lattice-of-z]] become part 3.
+
+  *The non-trivial subgroups.* For $m \ge 1$, the map $t \mapsto mt$ is a bijection from $\mathbb{Z}$ onto $m\mathbb{Z}$ that respects addition, so $m\mathbb{Z} \cong \mathbb{Z}$; restricting $\varepsilon$ gives $m\mathbb{Z} \cong \langle g^m \rangle$. So $\langle g^m \rangle \cong \mathbb{Z} \cong G$. $\blacksquare$
+source:
+  path: lessons/groups/foundations/11-subgroups-of-cyclic.md
+  first: 310
+  last: 327
+cited_uses:
+- atom: grp.foundations.cyclic-classification
+  citation: '[[grp.foundations.cyclic-classification]], [[grp.foundations.subgroup-tests]], [[grp.foundations.subgroups-of-z]],
+    [[grp.foundations.lattice-of-z]], [[grp.foundations.powers-of-a-power]], [[grp.foundations.order-isomorphism-preserves-bounds]].'
+- atom: grp.foundations.lattice-of-z
+  citation: '[[grp.foundations.cyclic-classification]], [[grp.foundations.subgroup-tests]], [[grp.foundations.subgroups-of-z]],
+    [[grp.foundations.lattice-of-z]], [[grp.foundations.powers-of-a-power]], [[grp.foundations.order-isomorphism-preserves-bounds]].'
+- atom: grp.foundations.order-isomorphism-preserves-bounds
+  citation: '[[grp.foundations.cyclic-classification]], [[grp.foundations.subgroup-tests]], [[grp.foundations.subgroups-of-z]],
+    [[grp.foundations.lattice-of-z]], [[grp.foundations.powers-of-a-power]], [[grp.foundations.order-isomorphism-preserves-bounds]].'
+- atom: grp.foundations.powers-of-a-power
+  citation: '[[grp.foundations.cyclic-classification]], [[grp.foundations.subgroup-tests]], [[grp.foundations.subgroups-of-z]],
+    [[grp.foundations.lattice-of-z]], [[grp.foundations.powers-of-a-power]], [[grp.foundations.order-isomorphism-preserves-bounds]].'
+- atom: grp.foundations.subgroup-tests
+  citation: '[[grp.foundations.cyclic-classification]], [[grp.foundations.subgroup-tests]], [[grp.foundations.subgroups-of-z]],
+    [[grp.foundations.lattice-of-z]], [[grp.foundations.powers-of-a-power]], [[grp.foundations.order-isomorphism-preserves-bounds]].'
+- atom: grp.foundations.subgroups-of-z
+  citation: '[[grp.foundations.cyclic-classification]], [[grp.foundations.subgroup-tests]], [[grp.foundations.subgroups-of-z]],
+    [[grp.foundations.lattice-of-z]], [[grp.foundations.powers-of-a-power]], [[grp.foundations.order-isomorphism-preserves-bounds]].'
+legacy_target: grp.foundations.subgroups-of-infinite-cyclic
+references:
+- grp.foundations.cyclic-classification
+- grp.foundations.lattice-of-z
+- grp.foundations.order-isomorphism-preserves-bounds
+- grp.foundations.powers-of-a-power
+- grp.foundations.subgroup-tests
+- grp.foundations.subgroups-of-cyclic
+- grp.foundations.subgroups-of-z
+annotations:
+  uses_note:
+  - '[[grp.foundations.cyclic-classification]], [[grp.foundations.subgroup-tests]], [[grp.foundations.subgroups-of-z]],
+    [[grp.foundations.lattice-of-z]], [[grp.foundations.powers-of-a-power]], [[grp.foundations.order-isomorphism-preserves-bounds]].'
+  packaging:
+  - 'Direct: transport of structure along an isomorphism.'

@@ -1,0 +1,29 @@
+id: grp.pgroups.subgroups-subnormal
+kind: statement
+cluster: pgroups
+status: draft
+body: |-
+  **Theorem (a chain from any subgroup up to $G$).** Let $G$ have order $p^n$ and let $H$ be a subgroup of order $p^k$. There are subgroups
+
+  $$H = H_0 < H_1 < \cdots < H_{n-k} = G$$
+
+  with $|H_i| = p^{k+i}$ and $H_i$ normal in $H_{i+1}$ for every $i < n - k$. In particular, if $k < n$, then $H$ is a normal subgroup of index $p$ of some subgroup of order $p^{k+1}$, and every subgroup of $G$ is subnormal ([[grp.series.subnormal-subgroup]]).
+
+  "Normal in the next term" cannot be strengthened to "normal in $G$": a subgroup of order $p^k$ need not lie in any normal subgroup of $G$ of order $p^{k+1}$ ([[x.grp.pgroups.subgroups-of-every-order.11]]).
+source:
+  path: lessons/groups/pgroups/05-normalisers-grow.md
+  first: 198
+  last: 206
+references:
+- grp.series.subnormal-subgroup
+- x.grp.pgroups.subgroups-of-every-order.11
+relations:
+- relation: specialises
+  target: grp.nilpotent.subgroups-subnormal
+  reason: Every subgroup of a nilpotent group is subnormal; for a finite p-group the chain can be taken
+    with every step of index p.
+- relation: contrasts-with
+  target: grp.pgroups.subgroups-of-every-order
+  reason: That theorem gives normal subgroups of G of every order; this one puts a given subgroup at the
+    bottom of a chain in which each term is normal only in the next, and Exercise 11 of the lesson on
+    subgroups of every order shows that normal in G cannot be asked for.

@@ -1,0 +1,35 @@
+id: x.grp.extensions.all-sylow-cyclic.16.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  By [[grp.extensions.all-sylow-cyclic]], $G = A \langle b \rangle$ with $A = G' = \langle a \rangle$ cyclic of order $m$, $\langle b \rangle$ of order $n$, $\gcd(m, n) = 1$ and $A \cap \langle b \rangle = \lbrace e \rbrace$. Every subgroup of $A$ is the only one of its order in $A$ and so normal in $G$. Let $H \le G$ have order $d$, and put $d_1 = \gcd(d, m)$ and $d_2 = d/d_1$, which divides $n$. We show that $H$ is conjugate to $H_d = \langle a^{m/d_1} \rangle \langle b^{n/d_2} \rangle$, a subgroup of order $d$ by Exercise 10(a); then any two subgroups of order $d$ are conjugate to $H_d$ and so to each other.
+
+  *The part of $H$ in $A$.* $H \cap A$ is normal in $H$, and $H/(H \cap A) \cong HA/A$ by the second isomorphism theorem, a subgroup of $G/A$, of order dividing $n$. Also $|H \cap A|$ divides $m$. Since $|H| = |H \cap A| \cdot |HA/A|$ and $\gcd(m, n) = 1$, $|H \cap A| = \gcd(d, m) = d_1$ and $|HA/A| = d_2$. So $H \cap A = \langle a^{m/d_1} \rangle$, the subgroup of $A$ of order $d_1$.
+
+  *A complement inside $H$.* $H \cap A$ is an abelian normal subgroup of $H$ whose order $d_1$ is prime to its index $d_2$. By [[grp.extensions.schur-zassenhaus-abelian-kernel]] it has a complement $K$ in $H$: $|K| = d_2$ and $H = (H \cap A) K$.
+
+  *Moving $K$ onto $\langle b^{n/d_2} \rangle$.* Let $B_2 = \langle b^{n/d_2} \rangle$, of order $d_2$. The subgroups $AK$ and $AB_2$ both contain $A$, and their images in the cyclic group $G/A$ have order $d_2$ ($K$ and $B_2$ meet $A$ only in $e$, their orders being prime to $m$). A cyclic group has only one subgroup of order $d_2$, so $AK/A = AB_2/A$ and, by the correspondence of subgroups, $AK = AB_2 =: L$. In $L$, $A$ is an abelian normal subgroup of order $m$ prime to its index $d_2$, and $K$ and $B_2$ are subgroups of order $d_2$, so both are complements of $A$ in $L$ (part 3 of [[grp.extensions.schur-zassenhaus-abelian-kernel]]). By part 2 of that theorem, which gives conjugacy by an element of the kernel, here $A$, we get $K = x B_2 x^{-1}$ for some $x \in A$.
+
+  *Conclusion.* $H = (H \cap A) K = \langle a^{m/d_1} \rangle \, x B_2 x^{-1} = x \left( \langle a^{m/d_1} \rangle B_2 \right) x^{-1} = x H_d x^{-1}$, using that $\langle a^{m/d_1} \rangle$ is normal, so equal to its conjugate by $x$. $\blacksquare$
+source:
+  path: lessons/groups/extensions/09-all-sylow-cyclic.md
+  first: 771
+  last: 792
+solves: x.grp.extensions.all-sylow-cyclic.16
+techniques:
+- atom: tech.lift-from-a-quotient
+  citation: '[[tech.lift-from-a-quotient]].'
+references:
+- grp.extensions.all-sylow-cyclic
+- grp.extensions.schur-zassenhaus-abelian-kernel
+- grp.solvable.hall-existence
+- tech.lift-from-a-quotient
+annotations:
+  technique_note:
+  - '[[tech.lift-from-a-quotient]].'
+  related_uses:
+  - 'The same pattern (fix the part in a normal Hall subgroup, then conjugate the complements) is used
+    to prove that the Hall subgroups of a solvable group are conjugate ([[grp.solvable.hall-existence]]).
+    In a supersolvable group that is not a Z-group, subgroups of the same order need not be conjugate:
+    in $C_2 \times C_2$ the three subgroups of order $2$ are not.'

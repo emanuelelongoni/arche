@@ -1,0 +1,32 @@
+id: x.grp.permutations.cycles.09.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answer.** B, D, E, F, C, G, A. Lines H and I do not belong.
+
+  B is the base case and D opens the other case with "Otherwise". E names the points that D produced, and records the two facts about $A$ that C and G use: $\sigma$ maps $A$ onto $A$, and $A \subseteq \operatorname{supp}(\sigma)$. F computes $\rho$ on $A$; C computes it off $A$ and combines the two ("with the line before"), so F comes before C. G uses the equation for $\operatorname{supp}(\rho)$ from C to apply the induction hypothesis, and A puts $c$ back.
+
+  Line H is false in general: for $\sigma = (1\,2)(3\,4)$ and $a = 1$, $A = \lbrace 1, 2 \rbrace$. Line I is false too: $\rho$ fixes all of $A$, not only $a$, and the proof needs the whole of $A$ removed from the support for the factors to be disjoint from $c$.
+source:
+  path: lessons/groups/permutations/01-cycles.md
+  first: 681
+  last: 708
+solves: x.grp.permutations.cycles.09
+techniques:
+- atom: tech.strengthen-the-statement-to-induct
+  citation: '[[tech.strengthen-the-statement-to-induct]]: the condition that the supports lie in $\operatorname{supp}(\sigma)$
+    is carried through the induction so that line A can conclude disjointness.'
+references:
+- grp.permutations.cycle-decomposition
+- grp.permutations.generators-of-sn
+- tech.strengthen-the-statement-to-induct
+annotations:
+  technique_note:
+  - '[[tech.strengthen-the-statement-to-induct]]: the condition that the supports lie in $\operatorname{supp}(\sigma)$
+    is carried through the induction so that line A can conclude disjointness.'
+  related_uses:
+  - This is the existence half of Proof B of [[grp.permutations.cycle-decomposition]], which carries a
+    stronger condition (each support is an orbit of $\sigma$) so as to prove uniqueness as well. Removing
+    one piece and inducting on the size of what is left also drives [[grp.permutations.generators-of-sn]],
+    where a permutation is reduced to the identity one transposition at a time.

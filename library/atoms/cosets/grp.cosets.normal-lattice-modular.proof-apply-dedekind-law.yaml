@@ -1,0 +1,32 @@
+id: grp.cosets.normal-lattice-modular.proof-apply-dedekind-law
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof that the normal subgroups form a modular lattice.**
+
+  *Idea.* Dedekind's law is an identity of sets for any three subgroups with $N \le L$; for normal subgroups both sides are joins and meets in the lattice of normal subgroups.
+
+  By Dedekind's law ([[grp.cosets.dedekind-law]]), for subgroups $N \le L$ and any subgroup $M$,
+
+  $$N(M \cap L) = NM \cap L$$
+
+  as sets. Now let $N$, $M$, $L$ be normal. By part 1 of [[grp.cosets.normal-intersection-and-product]], $M \cap L$ is normal and is the meet $M \wedge L$ in the lattice of normal subgroups. By part 2, $N(M \cap L)$ and $NM$ are normal and are the joins $N \vee (M \wedge L)$ and $N \vee M$. So $NM \cap L$ is the meet $(N \vee M) \wedge L$, and the displayed identity reads $N \vee (M \wedge L) = (N \vee M) \wedge L$. $\blacksquare$
+source:
+  path: lessons/groups/cosets/09-normal-calculus.md
+  first: 346
+  last: 359
+cited_uses:
+- atom: grp.cosets.dedekind-law
+  citation: '[[grp.cosets.dedekind-law]], [[grp.cosets.normal-intersection-and-product]].'
+- atom: grp.cosets.normal-intersection-and-product
+  citation: '[[grp.cosets.dedekind-law]], [[grp.cosets.normal-intersection-and-product]].'
+legacy_target: grp.cosets.normal-lattice-modular
+references:
+- grp.cosets.dedekind-law
+- grp.cosets.normal-intersection-and-product
+annotations:
+  uses_note:
+  - '[[grp.cosets.dedekind-law]], [[grp.cosets.normal-intersection-and-product]].'
+  packaging:
+  - 'Direct: a special case read in lattice terms.'

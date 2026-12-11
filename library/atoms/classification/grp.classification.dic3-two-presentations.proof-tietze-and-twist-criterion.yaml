@@ -1,0 +1,47 @@
+id: grp.classification.dic3-two-presentations.proof-tietze-and-twist-criterion
+kind: proof
+cluster: classification
+status: draft
+body: |-
+  **Proof B: Tietze moves, and the criterion for the twist family.**
+
+  *Idea.* Rewrite one presentation into the other by adding a generator and deleting one. For the order, recognise $G_2$ as a member of the family $x^m = y^n = e$, $y x y^{-1} = x^t$, whose order is known to be $mn$ when $t^n \equiv 1 \pmod m$; then compute in its normal form.
+
+  *Part 1.* Start from the presentation of $G_2$. Add a generator $a$ with the defining relation $a = x^2 y^2$; this does not change the group ([[grp.free.tietze]]). Since conjugation by $y$ is a homomorphism, $y^2 x y^{-2} = y x^2 y^{-1} = (y x y^{-1})^2 = x^4 = x$, so $y^2$ commutes with $x$, and in this group $a^2 = x^4 y^4 = x$; add the relation $x = a^2$, which follows from the others. Now delete the generator $x$, replacing it by $a^2$ in every relation. The relations become
+
+  $$a^6 = e, \qquad y^4 = e, \qquad y a^2 y^{-1} = a^4, \qquad a = a^4 y^2 .$$
+
+  The last says $y^2 = a^{-3} = a^3$, using $a^6 = e$. So $G_2 \cong \langle a, y \mid a^6 = e,\ y^4 = e,\ y a^2 y^{-1} = a^4,\ y^2 = a^3 \rangle$. These relations are equivalent to those of $G_1$ (with $y$ for $b$). From the relations of $G_1$: $y^4 = a^6 = e$ and $y a^2 y^{-1} = a^{-2} = a^4$. Conversely, from the four relations above: $y$ commutes with $y^2 = a^3$, so
+
+  $$y a y^{-1} = y\,a^3 a^{-2}\,y^{-1} = a^3 \cdot y a^{-2} y^{-1} = a^3 a^{-4} = a^{-1} = a^5 .$$
+
+  So the two presentations define isomorphic groups, by the substitutions of the statement.
+
+  *Part 2.* In $G_2$ the relation $y x y^{-1} = x^2$ has twist $t = 2$ with $m = 3$ and $n = 4$, and $2^4 = 16 \equiv 1 \pmod 3$. By the criterion [[grp.free.metacyclic-by-generators]], $G_2$ has order exactly $12$, with $x$ of order $3$, $y$ of order $4$, and the twelve products $x^i y^j$ ($0 \le i < 3$, $0 \le j < 4$) all different. By Part 1, $G_1$ also has order $12$, and its twelve elements are the images $\varphi(x^i y^j) = a^{2i} b^j$. Write $j = 2q + j'$ with $q, j' \in \lbrace 0, 1 \rbrace$; since $b^2 = a^3$, $a^{2i} b^j = a^{2i + 3q} b^{j'}$. As $i$ runs over $0, 1, 2$ and $q$ over $0, 1$, the exponent $2i + 3q$ takes the values $0, 2, 4, 3, 5, 7$, which are $0, 2, 4, 3, 5, 1$ modulo $6$: each residue once. So the twelve elements of $G_1$ are the products $a^k b^{j'}$ with $0 \le k < 6$ and $j' \in \lbrace 0, 1 \rbrace$, each once, and these products are different. In particular $a^0, \dots, a^5$ are different, so $a$ has order $6$; and $b^2 = a^3 \ne e$ while $b^4 = a^6 = e$, so $b$ has order $4$.
+
+  *Part 3.* In $G_2$, by [[grp.classification.twist-determines-the-group]], part 2,
+
+  $$(x^i y^j)(x^k y^l) = x^{\,i + 2^j k}\, y^{\,j + l} .$$
+
+  So $y x = x^2 y \ne x y$, and $G_2$ is not abelian. Squaring, $(x^i y^j)^2 = x^{\,i (1 + 2^j)} y^{2j}$. This is $e$ only if $2j \equiv 0 \pmod 4$, that is $j \in \lbrace 0, 2 \rbrace$. For $j = 0$ it needs $2i \equiv 0 \pmod 3$, so $i = 0$ and the element is $e$. For $j = 2$, $1 + 2^2 = 5 \equiv 2 \pmod 3$, so again $i = 0$, and the element is $y^2$. So $y^2$ is the only involution. For the centre: $x \cdot x^i y^j = x^{1+i} y^j$ and $x^i y^j \cdot x = x^{i + 2^j} y^j$, which agree exactly when $2^j \equiv 1 \pmod 3$, that is $j$ even; and $y \cdot x^i y^j = x^{2i} y^{j+1}$ and $x^i y^j \cdot y = x^i y^{j+1}$, which agree exactly when $i = 0$. So the centre is $\lbrace e, y^2 \rbrace$. Under $\varphi$, $y^2 \mapsto b^2 = a^3$. $\blacksquare$
+source:
+  path: lessons/groups/classification/05-five-groups-of-order-12.md
+  first: 260
+  last: 287
+cited_uses:
+- atom: grp.classification.twist-determines-the-group
+  citation: '[[grp.free.tietze]], [[grp.free.metacyclic-by-generators]], [[grp.classification.twist-determines-the-group]].'
+- atom: grp.free.metacyclic-by-generators
+  citation: '[[grp.free.tietze]], [[grp.free.metacyclic-by-generators]], [[grp.classification.twist-determines-the-group]].'
+- atom: grp.free.tietze
+  citation: '[[grp.free.tietze]], [[grp.free.metacyclic-by-generators]], [[grp.classification.twist-determines-the-group]].'
+legacy_target: grp.classification.dic3-two-presentations
+references:
+- grp.classification.twist-determines-the-group
+- grp.free.metacyclic-by-generators
+- grp.free.tietze
+annotations:
+  uses_note:
+  - '[[grp.free.tietze]], [[grp.free.metacyclic-by-generators]], [[grp.classification.twist-determines-the-group]].'
+  packaging:
+  - Direct; a chain of equivalent presentations, then a computation in a normal form.

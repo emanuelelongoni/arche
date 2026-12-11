@@ -1,0 +1,27 @@
+id: grp.free.cardinality-of-free-group.proof-count-words-by-length
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof of the theorem on the size of a free group.**
+
+  *Idea.* $F(X)$ is a union, over the lengths $k = 0, 1, 2, \dots$, of the reduced words of length $k$, and a word of length $k$ is a $k$-tuple of letters.
+
+  $F(\varnothing)$ has only the empty word, since there are no letters. Let $X$ be finite with $n \ge 1$ elements. There are $2n$ letters, so at most $(2n)^k$ words of length $k$; $F(X)$ is the union over $k \ge 0$ of these finite sets, so it is countable. It is infinite, because for a symbol $x$ the words $x, x^2, x^3, \dots$ are reduced and pairwise different.
+
+  Let $X$ be infinite and let $L = X \times \lbrace 1, -1 \rbrace$ be the set of letters, the pair $(x, 1)$ standing for $x$ and $(x, -1)$ for $x^{-1}$. By the facts from set theory in the conventions, $\lvert L \rvert = \lvert X \rvert$, and by induction on $k$, using $\lvert X \times X \rvert = \lvert X \rvert$, the set $L^k$ of words of length $k$ has cardinality $\lvert X \rvert$ for every $k \ge 1$. $F(X)$ is contained in the union of the countably many sets $L^k$, $k \ge 0$, so $\lvert F(X) \rvert \le \lvert X \rvert$. The one-letter words give an injection $X \to F(X)$, so $\lvert X \rvert \le \lvert F(X) \rvert$. Hence $\lvert F(X) \rvert = \lvert X \rvert$. $\blacksquare$
+source:
+  path: lessons/groups/free/06-rank.md
+  first: 213
+  last: 224
+cited_uses:
+- atom: grp.free.free-group
+  citation: '[[grp.free.free-group]] and the facts from set theory in the conventions.'
+legacy_target: grp.free.cardinality-of-free-group
+references:
+- grp.free.free-group
+annotations:
+  uses_note:
+  - '[[grp.free.free-group]] and the facts from set theory in the conventions.'
+  packaging:
+  - Direct; two inequalities between cardinals.

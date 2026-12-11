@@ -1,0 +1,26 @@
+id: x.grp.abelian.divisible.08.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **The missing step.** Let $m \ge 1$. Since $x \in U$, $x$ is divisible by $nm$: there is $z \in A$ with $nmz = x$. Then $n(y - mz) = ny - x = 0$, and $A$ is torsion-free, so $y - mz = 0$, that is, $y = mz \in mA$.
+
+  The step uses torsion-freeness to know that the element $y$ chosen in step (2) is the only one with $ny = x$, so that it must coincide with $mz$. It follows that for a torsion-free group $U$ is the divisible part: $U \subseteq dA$ because $U$ is divisible, and $dA = n(dA) \subseteq nA$ for every $n$, so $dA \subseteq U$ ([[grp.abelian.divisible-and-reduced-parts]]).
+
+  Without torsion-freeness the step fails, and so does the statement: Exercise 19 gives a group in which a non-zero element is divisible by every $n$ although the only divisible subgroup is $0$.
+source:
+  path: lessons/groups/abelian/11-divisible.md
+  first: 871
+  last: 893
+solves: x.grp.abelian.divisible.08
+techniques: []
+references:
+- grp.abelian.divisible-and-reduced-parts
+- grp.abelian.torsion-free-divisible-is-rational-vector-space
+- grp.zoo.q-subgroup-classification
+annotations:
+  technique_note:
+  - None from the registry. The step is one cancellation, justified by the hypothesis that $A$ is torsion-free.
+  related_uses:
+  - The same cancellation makes $\tfrac{a}{b}x$ well defined in [[grp.abelian.torsion-free-divisible-is-rational-vector-space]];
+    the subgroups of $\mathbb{Q}$ are told apart by which elements are divisible by which primes in [[grp.zoo.q-subgroup-classification]].

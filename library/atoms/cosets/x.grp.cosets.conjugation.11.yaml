@@ -1,0 +1,22 @@
+id: x.grp.cosets.conjugation.11
+kind: problem
+cluster: cosets
+status: draft
+body: |-
+  Let $H \le G$, $g \in G$ and $K = g H g^{-1}$. Put the lines in order to prove that $[G : K] = [G : H]$, with no finiteness assumption. One line does not belong. Give the order and name the line that does not belong.
+
+  - **A.** Besides being one-to-one, this map is onto the set of left cosets of $K$: a coset $bK$ is the image of the coset $(g^{-1} b g) H$, since $g (g^{-1} b g) H g^{-1} = b\, g H g^{-1} = bK$.
+  - **B.** For every $a \in G$, $\Phi(aH) = (g a g^{-1})(g H g^{-1}) = (g a g^{-1}) K$, a left coset of $K$; so $\Phi$ gives a map from the set of left cosets of $H$ to the set of left cosets of $K$.
+  - **C.** Since $K = H$, the two sets of cosets are the same set.
+  - **D.** For each subset $X$ of $G$ put $\Phi(X) = g X g^{-1}$.
+  - **E.** This map from the left cosets of $H$ to the left cosets of $K$ is one-to-one, because $g X g^{-1} = g Y g^{-1}$ gives $X = Y$ on conjugating both sides by $g^{-1}$.
+  - **F.** So $\Phi$ is a bijection from the left cosets of $H$ to the left cosets of $K$, and the two indices are equal.
+source:
+  path: lessons/groups/cosets/07-conjugation.md
+  first: 731
+  last: 753
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

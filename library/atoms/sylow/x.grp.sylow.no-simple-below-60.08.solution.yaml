@@ -1,0 +1,36 @@
+id: x.grp.sylow.no-simple-below-60.08.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  $132 = 2^2 \cdot 3 \cdot 11$. Suppose $G$ is simple of order $132$; then no Sylow subgroup is normal, so $n_p > 1$ for $p = 2, 3, 11$.
+
+  $n_{11}$ divides $12$ and is $1$ modulo $11$; among $1, 2, 3, 4, 6, 12$ only $1$ and $12$ qualify, so $n_{11} = 12$. $n_3$ divides $44$ and is $1$ modulo $3$; the divisors $1, 2, 4, 11, 22, 44$ are $1, 2, 1, 2, 1, 2$ modulo $3$, so $n_3 \in \lbrace 4, 22 \rbrace$. If $n_3 = 4$, the action on the four Sylow $3$-subgroups has a kernel other than $\lbrace e \rbrace$ and $G$, because $132 \nmid 4! = 24$ ([[grp.sylow.sylow-count-factorial]]). So $n_3 = 22$.
+
+  The primes $11$ and $3$ divide $132$ once, so by [[grp.sylow.elements-of-order-p]] $G$ has $12 \cdot 10 = 120$ elements of order $11$ and $22 \cdot 2 = 44$ elements of order $3$. That is $164$ elements other than $e$ in a group with $131$ of them, a contradiction. $\blacksquare$
+source:
+  path: lessons/groups/sylow/09-no-simple-below-60.md
+  first: 656
+  last: 673
+solves: x.grp.sylow.no-simple-below-60.08
+techniques:
+- atom: tech.compare-the-order-with-n-factorial
+  citation: '[[tech.narrow-the-sylow-count]], [[tech.compare-the-order-with-n-factorial]], [[tech.count-elements-until-no-room]].'
+- atom: tech.count-elements-until-no-room
+  citation: '[[tech.narrow-the-sylow-count]], [[tech.compare-the-order-with-n-factorial]], [[tech.count-elements-until-no-room]].'
+- atom: tech.narrow-the-sylow-count
+  citation: '[[tech.narrow-the-sylow-count]], [[tech.compare-the-order-with-n-factorial]], [[tech.count-elements-until-no-room]].'
+references:
+- grp.sylow.eg-orders-324-3393-4095
+- grp.sylow.elements-of-order-p
+- grp.sylow.order-pqr
+- grp.sylow.sylow-count-factorial
+- tech.compare-the-order-with-n-factorial
+- tech.count-elements-until-no-room
+- tech.narrow-the-sylow-count
+annotations:
+  technique_note:
+  - '[[tech.narrow-the-sylow-count]], [[tech.compare-the-order-with-n-factorial]], [[tech.count-elements-until-no-room]].'
+  related_uses:
+  - Counting alone settles [[grp.sylow.order-pqr]] and the order $3393$ in [[grp.sylow.eg-orders-324-3393-4095]];
+    a factorial first and a count after is also the shape of Exercise 11.

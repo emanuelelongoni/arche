@@ -1,0 +1,21 @@
+id: grp.free.mobius-action-on-irrationals
+kind: statement
+cluster: free
+status: draft
+body: |-
+  **Lemma (integer matrices act on the irrational numbers).** Let $\Omega = \mathbb{R} \setminus \mathbb{Q}$ be the set of irrational real numbers. For $M = \begin{pmatrix} p & q \\ r & s \end{pmatrix} \in SL_2(\mathbb{Z})$ and $z \in \Omega$ put
+
+  $$M \ast z = \frac{pz + q}{rz + s} .$$
+
+  1. The denominator $rz + s$ is not $0$, and $M \ast z$ is again irrational.
+  2. $I \ast z = z$ and $(MN) \ast z = M \ast (N \ast z)$ for all $M, N \in SL_2(\mathbb{Z})$. So $\ast$ is an action of $SL_2(\mathbb{Z})$ on $\Omega$.
+  3. $(-M) \ast z = M \ast z$. So, writing $\overline{M} = \lbrace M, -M \rbrace$ for the image of $M$ in the quotient group $PSL_2(\mathbb{Z}) = SL_2(\mathbb{Z}) / \lbrace I, -I \rbrace$, the rule $\overline{M} \cdot z = M \ast z$ is an action of $PSL_2(\mathbb{Z})$ on $\Omega$.
+  4. $S \ast z = -\dfrac{1}{z}$, $\quad U \ast z = -\dfrac{1}{z + 1}$, $\quad U^2 \ast z = -1 - \dfrac{1}{z}$, $\quad T \ast z = z + 1$.
+
+  Here $\lbrace I, -I \rbrace$ is a normal subgroup of $SL_2(\mathbb{Z})$ because $-I$ commutes with every matrix; the quotient is the group $PSL_2(\mathbb{Z})$ of [[grp.linear.projective-groups]], taken over the integers.
+source:
+  path: lessons/groups/free/12-ping-pong.md
+  first: 210
+  last: 221
+references:
+- grp.linear.projective-groups

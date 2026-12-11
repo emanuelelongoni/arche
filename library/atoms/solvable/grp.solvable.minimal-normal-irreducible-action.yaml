@@ -1,0 +1,23 @@
+id: grp.solvable.minimal-normal-irreducible-action
+kind: statement
+cluster: solvable
+status: draft
+body: |-
+  **Theorem (the action on a minimal normal subgroup).** Let $G$ be a group and $N \trianglelefteq G$ a finite elementary abelian $p$-group, regarded as a vector space over $\mathbb{F}_p$. For $g \in G$ let $c_g : N \to N$ be $x \mapsto gxg^{-1}$.
+
+  1. Each $c_g$ is an invertible $\mathbb{F}_p$-linear map of $N$, and $g \mapsto c_g$ is a homomorphism $G \to GL(N)$ with kernel the centraliser $C_G(N)$. Since $N$ is abelian, $N \le C_G(N)$; so $G/N$ acts on $N$, and $G/C_G(N)$ is isomorphic to a subgroup of $GL(N) \cong GL_d(\mathbb{F}_p)$, where $p^d = |N|$.
+  2. A subgroup of $N$ is normal in $G$ if and only if it is a subspace carried into itself by every $c_g$ (a $G$-invariant subspace).
+  3. Hence $N$ is a minimal normal subgroup of $G$ if and only if $N \ne 1$ and the only $G$-invariant subspaces of $N$ are $0$ and $N$; that is, $G$ acts *irreducibly* on $N$.
+
+  By [[grp.solvable.minimal-normal-elementary-abelian]], this applies to every minimal normal subgroup of a finite solvable group.
+source:
+  path: lessons/groups/solvable/06-minimal-normal-and-maximal-subgroups.md
+  first: 145
+  last: 153
+references:
+- grp.solvable.minimal-normal-elementary-abelian
+relations:
+- relation: uses
+  target: grp.homs.n-over-c
+  reason: The conjugation action of G on N has kernel C_G(N), so G/C_G(N) is a group of invertible linear
+    maps of N.

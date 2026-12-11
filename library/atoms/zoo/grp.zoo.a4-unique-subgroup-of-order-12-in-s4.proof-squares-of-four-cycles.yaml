@@ -1,0 +1,30 @@
+id: grp.zoo.a4-unique-subgroup-of-order-12-in-s4.proof-squares-of-four-cycles
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof that $A_4$ is the only subgroup of order 12 in $S_4$.**
+
+  *Idea.* A subgroup of index 2 contains every square, and the squares in $S_4$ already include every element of $A_4$.
+
+  Let $H \le S_4$ with $|H| = 12$, so $[S_4 : H] = 2$ and $H$ contains every square ([[grp.zoo.index-two-subgroup-contains-squares]]). Each 3-cycle $t$ is the square of $t^2$. Each double transposition is the square of a 4-cycle:
+
+  $$(1\,2\,3\,4)^2 = (1\,3)(2\,4), \qquad (1\,2\,4\,3)^2 = (1\,4)(2\,3), \qquad (1\,3\,2\,4)^2 = (1\,2)(3\,4).$$
+
+  And $e = e^2$. So $H$ contains all twelve elements of $A_4$, and since $|H| = 12$, $H = A_4$. $\blacksquare$
+source:
+  path: lessons/groups/zoo/09-alternating-group-a4.md
+  first: 369
+  last: 382
+cited_uses:
+- atom: grp.zoo.index-two-subgroup-contains-squares
+  citation: '[[grp.zoo.index-two-subgroup-contains-squares]].'
+legacy_target: grp.zoo.a4-unique-subgroup-of-order-12-in-s4
+references:
+- grp.zoo.index-two-subgroup-contains-squares
+- tech.compare-sizes-to-force-equality
+annotations:
+  uses_note:
+  - '[[grp.zoo.index-two-subgroup-contains-squares]].'
+  packaging:
+  - Direct; an inclusion and a count ([[tech.compare-sizes-to-force-equality]]).

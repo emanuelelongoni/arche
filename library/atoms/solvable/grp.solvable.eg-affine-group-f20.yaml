@@ -1,0 +1,19 @@
+id: grp.solvable.eg-affine-group-f20
+kind: example
+cluster: solvable
+status: draft
+body: |-
+  **Example (the affine group of $\mathbb{F}_5$ is metabelian).** Let $G$ be the group of $20$ maps $x \mapsto ax + b$ of $\mathbb{F}_5$ with $a \ne 0$, as in the pair above; it is the group [[grp.zoo.f20]]. Write $t_b$ for $x \mapsto x + b$ and $m_a$ for $x \mapsto ax$. The translations form the kernel $T \cong C_5$ of the homomorphism $\delta$ onto $\mathbb{F}_5^\times \cong C_4$, so $G$ is solvable with $\operatorname{dl}(G) \le 1 + 1 = 2$ by part 3 of [[grp.solvable.closure-properties]].
+
+  The derived subgroup is exactly $T$. On one side, $G/T \cong C_4$ is abelian, so $G' \le T$ by (F1). On the other, apply $m_a t_b m_a^{-1} t_b^{-1}$ to $x$, the rightmost map first: $x \mapsto x - b \mapsto a^{-1}(x - b) \mapsto a^{-1}(x - b) + b \mapsto x - b + ab$. So
+
+  $$[m_a, t_b] = t_{(a-1)b},$$
+
+  and with $a = 2$, $b = 1$ this is $t_1$, which generates $T$. So $G' = T$, $G'' = T' = 1$, and $\operatorname{dl}(G) = 2$: the bound is attained, and $G$ is metabelian without being abelian.
+source:
+  path: lessons/groups/solvable/04-closure-properties.md
+  first: 325
+  last: 333
+references:
+- grp.solvable.closure-properties
+- grp.zoo.f20

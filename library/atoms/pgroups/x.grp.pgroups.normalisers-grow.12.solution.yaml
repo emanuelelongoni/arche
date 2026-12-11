@@ -1,0 +1,41 @@
+id: x.grp.pgroups.normalisers-grow.12.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  (a) The conjugates of $H$ are permuted by $G$ acting by conjugation, and the stabiliser of $H$ is $N_G(H)$; so there are $[G : N_G(H)]$ of them ([[grp.actions.number-of-conjugates]]). Since $H \le N_G(H)$, $[G : H] = [G : N_G(H)] [N_G(H) : H]$, so there are at most $[G : H]$ conjugates. Each has $|H|$ elements, one of which is $e$. So the union has at most
+
+  $$1 + [G : H] (|H| - 1) = 1 + |G| - [G : H]$$
+
+  elements, and $[G : H] \ge 2$ because $H \ne G$, so this is less than $|G|$.
+
+  (b) By [[grp.pgroups.homomorphism-onto-c-p]], $H$ lies in a normal subgroup $M$ of index $p$. For every $g$, $g H g^{-1} \subseteq g M g^{-1} = M$. So the union of the conjugates lies in $M$, which has $|G|/p$ elements and is not $G$. $\blacksquare$
+
+  For $D_4$ and $H = \langle s \rangle$: the conjugates are $\langle s \rangle$ and $\langle r^2 s \rangle$, with union $\lbrace e, s, r^2 s \rbrace$ of $3$ elements; (a) allows $8 - 4 + 1 = 5$ and (b) allows $4$.
+source:
+  path: lessons/groups/pgroups/05-normalisers-grow.md
+  first: 743
+  last: 767
+solves: x.grp.pgroups.normalisers-grow.12
+techniques:
+- atom: tech.act-by-conjugation-on-subgroups
+  citation: '[[tech.act-by-conjugation-on-subgroups]] for (a); [[tech.choose-an-extremal-object]] for
+    (b), through a maximal subgroup above $H$.'
+- atom: tech.choose-an-extremal-object
+  citation: '[[tech.act-by-conjugation-on-subgroups]] for (a); [[tech.choose-an-extremal-object]] for
+    (b), through a maximal subgroup above $H$.'
+references:
+- grp.actions.false-no-group-is-a-union-of-conjugates
+- grp.actions.number-of-conjugates
+- grp.actions.union-of-conjugates
+- grp.pgroups.homomorphism-onto-c-p
+- tech.act-by-conjugation-on-subgroups
+- tech.choose-an-extremal-object
+- x.grp.actions.orbit-stabiliser.09
+annotations:
+  technique_note:
+  - '[[tech.act-by-conjugation-on-subgroups]] for (a); [[tech.choose-an-extremal-object]] for (b), through
+    a maximal subgroup above $H$.'
+  related_uses:
+  - Part (a) is [[grp.actions.union-of-conjugates]], also [[x.grp.actions.orbit-stabiliser.09]]. For infinite
+    groups the statement fails ([[grp.actions.false-no-group-is-a-union-of-conjugates]]).

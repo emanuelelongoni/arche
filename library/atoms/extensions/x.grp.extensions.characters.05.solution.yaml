@@ -1,0 +1,62 @@
+id: x.grp.extensions.characters.05.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** $p^2$ of degree $1$ and $p - 1$ of degree $p$, and no others.
+
+  *Step 1: the centre and the derived subgroup.* The centre $Z = Z(G)$ is not trivial ([[grp.pgroups.centre-nontrivial]]) and is not $G$. If $|Z| = p^2$, then $G/Z$ has order $p$ and is cyclic, so $G$ is abelian by [[grp.cosets.quotient-by-centre-cyclic]], which is false. So $|Z| = p$, and $G/Z$ has order $p^2$ and is abelian ([[grp.pgroups.order-p-squared]]). The derived subgroup $G'$ is contained in every normal subgroup with abelian quotient ([[grp.solvable.derived-subgroup]]), so $G' \le Z$; and $G' \ne 1$ because $G$ is not abelian. As $|Z| = p$ is prime, $G' = Z$.
+
+  *Step 2: degree 1.* There are $[G : G'] = p^2$ linear characters ([[grp.extensions.linear-characters]]).
+
+  *Step 3: the centre acts by scalars.* Let $\chi$ be an irreducible character of degree $d > 1$, afforded by $\rho$ on $V$. For $z \in Z$ the map $\rho(z)$ commutes with every $\rho(g)$, so it is a homomorphism of representations $V \to V$, hence a scalar $\mu(z)\,\mathrm{id}$ by part 2 of [[grp.extensions.schur-lemma]]. Here $\mu : Z \to \mathbb{C}^\times$ is a homomorphism. Suppose $\mu$ were trivial. Then $\rho(gz) = \rho(g)$ for $z \in Z$, so $\bar\rho(gZ) = \rho(g)$ is a well-defined representation of $G/Z$ on $V$ with the same operators as $\rho$, hence irreducible; but $G/Z$ is abelian, so $\dim V = 1$ ([[grp.extensions.irreducibles-of-abelian-groups]]), against $d > 1$. So $\mu$ is not trivial. Since $Z$ has prime order, each $z \ne e$ in $Z$ generates $Z$, so $\mu(z) \ne 1$ for every $z \in Z$ with $z \ne e$.
+
+  *Step 4: $\chi$ vanishes outside the centre.* Let $g \notin Z$. Then some $h \in G$ has $hgh^{-1} \ne g$. The element $z = hgh^{-1}g^{-1}$ is a commutator, so $z \in G' = Z$, and $z \ne e$. From $hgh^{-1} = zg$ and the fact that $\chi$ is a class function,
+
+  $$\chi(g) = \chi(hgh^{-1}) = \chi(zg) = \operatorname{tr}\big(\rho(z)\rho(g)\big) = \mu(z)\chi(g) .$$
+
+  As $\mu(z) \ne 1$, this forces $\chi(g) = 0$.
+
+  *Step 5: the degree.* For $z \in Z$, $\chi(z) = d\mu(z)$ and $|\mu(z)| = 1$, so $|\chi(z)|^2 = d^2$. By orthogonality and Step 4,
+
+  $$1 = \langle \chi, \chi \rangle = \frac{1}{p^3}\sum_{z \in Z} |\chi(z)|^2 = \frac{p\,d^2}{p^3},$$
+
+  so $d^2 = p^2$ and $d = p$.
+
+  *Step 6: the count.* The squares of the degrees add up to $p^3$ ([[grp.extensions.permutation-character]], part 4). If there are $m$ irreducible characters of degree greater than $1$, each of degree $p$, then $p^2 + mp^2 = p^3$, so $m = p - 1$.
+
+  *Checks.* For $p = 2$ this is the table of $D_4$ and $Q_8$ in Exercise 2: four linear characters and one of degree $2$. For $g \notin Z$, the centraliser $C_G(g)$ contains $Z$ and $g$, so its order exceeds $p$. It is proper, hence has order $p^2$. The total $p^2 + p - 1$ is the number of conjugacy classes of $G$ (the $p$ central elements, and $(p^3 - p)/p$ classes of size $p$), as fact 1 of [[grp.extensions.character-table-facts]] says; the solution did not use that fact, nor fact 4.
+source:
+  path: lessons/groups/extensions/11-characters.md
+  first: 858
+  last: 893
+solves: x.grp.extensions.characters.05
+techniques:
+- atom: tech.abelianise
+  citation: '[[tech.abelianise]], [[tech.commute-with-an-irreducible-action]], [[tech.complete-the-table-from-the-regular-character]].'
+- atom: tech.commute-with-an-irreducible-action
+  citation: '[[tech.abelianise]], [[tech.commute-with-an-irreducible-action]], [[tech.complete-the-table-from-the-regular-character]].'
+- atom: tech.complete-the-table-from-the-regular-character
+  citation: '[[tech.abelianise]], [[tech.commute-with-an-irreducible-action]], [[tech.complete-the-table-from-the-regular-character]].'
+references:
+- grp.cosets.quotient-by-centre-cyclic
+- grp.extensions.character-table-facts
+- grp.extensions.irreducibles-of-abelian-groups
+- grp.extensions.linear-characters
+- grp.extensions.permutation-character
+- grp.extensions.schur-lemma
+- grp.pgroups.centre-nontrivial
+- grp.pgroups.extraspecial-group
+- grp.pgroups.order-p-squared
+- grp.solvable.derived-subgroup
+- tech.abelianise
+- tech.commute-with-an-irreducible-action
+- tech.complete-the-table-from-the-regular-character
+- x.grp.extensions.representations-and-maschke.11
+annotations:
+  technique_note:
+  - '[[tech.abelianise]], [[tech.commute-with-an-irreducible-action]], [[tech.complete-the-table-from-the-regular-character]].'
+  related_uses:
+  - Exercise 8 is Step 5 for any group; [[x.grp.extensions.representations-and-maschke.11]] uses Step
+    3 to show that a group with a faithful irreducible representation has cyclic centre; [[grp.pgroups.extraspecial-group]]
+    is the class of $p$-groups for which Steps 1 to 5 go through unchanged.

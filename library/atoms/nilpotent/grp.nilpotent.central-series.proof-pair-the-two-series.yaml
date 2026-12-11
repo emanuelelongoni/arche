@@ -1,0 +1,43 @@
+id: grp.nilpotent.central-series.proof-pair-the-two-series
+kind: proof
+cluster: nilpotent
+status: draft
+body: |-
+  **Proof B of statement 2: pair the terms of equal index.**
+
+  *Idea.* Since $\gamma_c$ commutes with $Z_c$, the condition $Z_c = G$ makes $\gamma_{c+1} = [\gamma_c, G] = [\gamma_c, Z_c]$ trivial at once. The converse goes down one step at a time through $G/Z(G)$.
+
+  *If $Z_c = G$ then $\gamma_{c+1} = 1$.* If $c = 0$ then $G = Z_0 = 1$ and $\gamma_1 = 1$. If $c \ge 1$, then $\gamma_{c+1} = [\gamma_c, G] = [\gamma_c, Z_c] = 1$ by [[grp.nilpotent.lower-centralises-upper]].
+
+  *If $\gamma_{c+1} = 1$ then $Z_c = G$.* Induct on $c$, proving for each $c$ the statement "for every group $G$, $\gamma_{c+1}(G) = 1$ implies $Z_c(G) = G$". For $c = 0$, $\gamma_1(G) = G = 1$ and $Z_0(G) = 1 = G$. Let $c \ge 1$ and suppose the statement for $c - 1$. If $\gamma_{c+1}(G) = [\gamma_c(G), G] = 1$, every element of $\gamma_c(G)$ commutes with every element of $G$, so $\gamma_c(G) \le Z(G)$. Put $\bar G = G/Z(G)$. By part 3 of [[grp.nilpotent.series-terms-characteristic]], $\gamma_c(\bar G) = \gamma_c(G) Z(G)/Z(G)$, which is trivial. The statement for $c - 1$, applied to $\bar G$, gives $Z_{c-1}(\bar G) = \bar G$. By part 3 of [[grp.nilpotent.upper-central-series]] with $k = 1$, $Z_{c-1}(\bar G) = Z_c(G)/Z(G)$. So $Z_c(G)/Z(G) = G/Z(G)$, and $Z_c(G) = G$ by the correspondence ([[grp.homs.correspondence]]). $\blacksquare$
+
+  Statement 2 gives the equality of the two least values of $c$ in statement 3. Proof B does not reach statement 1, nor the claim that no central series is shorter than $c$; for those it has nothing to offer in place of Proof A.
+source:
+  path: lessons/groups/nilpotent/01-central-series.md
+  first: 258
+  last: 273
+cited_uses:
+- atom: grp.homs.correspondence
+  citation: '[[grp.nilpotent.lower-centralises-upper]], [[grp.nilpotent.series-terms-characteristic]],
+    [[grp.nilpotent.upper-central-series]], [[grp.homs.correspondence]].'
+- atom: grp.nilpotent.lower-centralises-upper
+  citation: '[[grp.nilpotent.lower-centralises-upper]], [[grp.nilpotent.series-terms-characteristic]],
+    [[grp.nilpotent.upper-central-series]], [[grp.homs.correspondence]].'
+- atom: grp.nilpotent.series-terms-characteristic
+  citation: '[[grp.nilpotent.lower-centralises-upper]], [[grp.nilpotent.series-terms-characteristic]],
+    [[grp.nilpotent.upper-central-series]], [[grp.homs.correspondence]].'
+- atom: grp.nilpotent.upper-central-series
+  citation: '[[grp.nilpotent.lower-centralises-upper]], [[grp.nilpotent.series-terms-characteristic]],
+    [[grp.nilpotent.upper-central-series]], [[grp.homs.correspondence]].'
+legacy_target: grp.nilpotent.central-series
+references:
+- grp.homs.correspondence
+- grp.nilpotent.lower-centralises-upper
+- grp.nilpotent.series-terms-characteristic
+- grp.nilpotent.upper-central-series
+annotations:
+  uses_note:
+  - '[[grp.nilpotent.lower-centralises-upper]], [[grp.nilpotent.series-terms-characteristic]], [[grp.nilpotent.upper-central-series]],
+    [[grp.homs.correspondence]].'
+  packaging:
+  - Direct for one direction; induction on $c$, through the quotient by the centre, for the other.

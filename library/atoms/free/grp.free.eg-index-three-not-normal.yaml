@@ -1,0 +1,24 @@
+id: grp.free.eg-index-three-not-normal
+kind: example
+cluster: free
+status: draft
+body: |-
+  **Example (one coset graph, three subgroups).** Take the graph of the fifth row of the pair: vertices $1, 2, 3$ and edges
+
+  $$1 \xrightarrow{a} 1, \quad 2 \xrightarrow{a} 3, \quad 3 \xrightarrow{a} 2, \qquad 1 \xrightarrow{b} 2, \quad 2 \xrightarrow{b} 1, \quad 3 \xrightarrow{b} 3 .$$
+
+  It is connected, folded and complete, so with base vertex $1$ it is the coset graph of a subgroup $H$ of index $3$ ([[grp.free.folded-graph-embeds]]). The edges $1 \xrightarrow{b} 2$ and $2 \xrightarrow{a} 3$ are a spanning tree, with tree labels $t_1 = \epsilon$, $t_2 = b$, $t_3 = ba$. The other four edges give the free basis of [[grp.free.basis-from-spanning-tree]]:
+
+  | edge | $1 \xrightarrow{a} 1$ | $2 \xrightarrow{b} 1$ | $3 \xrightarrow{a} 2$ | $3 \xrightarrow{b} 3$ |
+  |---|---|---|---|---|
+  | $g_e$ | $a$ | $b \cdot b$ | $ba \cdot a \cdot b^{-1}$ | $ba \cdot b \cdot (ba)^{-1}$ |
+
+  So $H$ is free on $a$, $b^2$, $ba^2b^{-1}$, $bab\,a^{-1}b^{-1}$, of rank $4 = 6 - 3 + 1$. Membership is read off the graph: $a \in H$ because of the loop at $1$; and $bab^{-1} \notin H$, because reading it from $1$ leads to $2$, then $3$, then backwards along $3 \xrightarrow{b} 3$ to $3 \ne 1$. So $H$ is not normal. By statement 4 of [[grp.free.walks-in-folded-graphs]] the same graph with base vertex $2$ has the subgroup $b^{-1}Hb$, and with base vertex $3$ the subgroup $(ba)^{-1}H(ba)$. The three based graphs are not isomorphic (only vertex $1$ has a loop labelled $a$, only vertex $3$ a loop labelled $b$), so these are three different subgroups: the conjugates of $H$. Changing the base vertex of a coset graph is conjugating the subgroup.
+source:
+  path: lessons/groups/free/14-schreier-index-formula.md
+  first: 710
+  last: 722
+references:
+- grp.free.basis-from-spanning-tree
+- grp.free.folded-graph-embeds
+- grp.free.walks-in-folded-graphs

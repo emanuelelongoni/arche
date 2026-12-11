@@ -1,0 +1,25 @@
+id: grp.pgroups.abelian-order-p-cubed.proof-partitions-of-three
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Second proof of the abelian case: quote the structure theorem.**
+
+  *Idea.* A finite abelian $p$-group is a product of cyclic groups whose orders are determined; for order $p^3$ the exponents form a partition of $3$.
+
+  By the structure theorem ([[grp.abelian.finite-structure]]), an abelian group of order $p^3$ is isomorphic to $C_{p^{a_1}} \times \cdots \times C_{p^{a_k}}$ with $a_1 \ge \cdots \ge a_k \ge 1$, and the list $(a_1, \ldots, a_k)$ is determined by the group. Since the order is $p^{a_1 + \cdots + a_k} = p^3$, the list is a partition of $3$: $(3)$, $(2, 1)$ or $(1, 1, 1)$. These give $C_{p^3}$, $C_{p^2} \times C_p$ and $C_p^3$, and the uniqueness part of the theorem says that the three are pairwise non-isomorphic. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/10-order-p-cubed.md
+  first: 260
+  last: 271
+cited_uses:
+- atom: grp.abelian.finite-structure
+  citation: '[[grp.abelian.finite-structure]].'
+legacy_target: grp.pgroups.abelian-order-p-cubed
+references:
+- grp.abelian.finite-structure
+annotations:
+  uses_note:
+  - '[[grp.abelian.finite-structure]].'
+  packaging:
+  - Direct.

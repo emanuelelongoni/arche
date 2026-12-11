@@ -1,0 +1,21 @@
+id: tech.pass-through-a-characteristic-subgroup.eg-normaliser-of-a-sylow-normaliser
+kind: example
+cluster: techniques
+status: draft
+body: |-
+  **The normaliser of the normaliser of a Sylow subgroup.** *Serves* [[grp.sylow.normaliser-self-normalising]].
+
+  Let $P$ be a Sylow $p$-subgroup of a finite group $G$ and $M = N_G(P)$. *Then $N_G(M) = M$.*
+
+  $P$ is normal in $M$, so it is the only Sylow $p$-subgroup of $M$ ([[grp.sylow.normal-iff-unique]]); being the only subgroup of $M$ of its order, it is characteristic in $M$. Now make the move inside the group $N_G(M)$, in which $M$ is normal: $P$ is characteristic in $M$, so $P$ is normal in $N_G(M)$. That says $N_G(M) \le N_G(P) = M$. The other inclusion holds for any subgroup.
+
+  For example, in $S_4$ with $P = \langle (1\,2\,3) \rangle$, $M = N_{S_4}(P)$ is the copy of $S_3$ on $\lbrace 1, 2, 3 \rbrace$, and $N_{S_4}(M) = M$.
+
+  The disguise: nothing in sight is normal in $G$, and $P$ is not normal in $G$. The move is made in the group $N_G(M)$, which has to be chosen as the ambient group; this is the form "$N_G(H) \le N_G(K)$ when $K$ is characteristic in $H$" of the move.
+source:
+  path: lessons/techniques/pass-through-a-characteristic-subgroup.md
+  first: 181
+  last: 191
+references:
+- grp.sylow.normal-iff-unique
+- grp.sylow.normaliser-self-normalising

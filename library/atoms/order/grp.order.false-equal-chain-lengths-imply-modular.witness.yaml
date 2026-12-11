@@ -1,0 +1,15 @@
+id: grp.order.false-equal-chain-lengths-imply-modular.witness
+kind: witness
+cluster: order
+status: draft
+body: |-
+  $\operatorname{Sub}(D_4)$. If $K \lessdot H$ in it, then $K$ is a maximal subgroup of the $2$-group $H$, so $[H : K] = 2$ ([[grp.pgroups.maximal-subgroups]]); so every maximal chain from $\lbrace e \rbrace$ to $D_4$ passes through orders $1, 2, 4, 8$ and has length $3$. Yet $\operatorname{Sub}(D_4)$ contains the pentagon $\lbrace e \rbrace, \langle s \rangle, K_1, \langle rs \rangle, D_4$.
+
+  *Where the argument fails.* In the pentagon sublattice the side through $\langle rs \rangle$ is short, but in $\operatorname{Sub}(D_4)$ it is not a maximal chain: $\langle rs \rangle < K_2 < D_4$. Equal lengths in the whole lattice say nothing about its sublattices, while modularity is inherited by every sublattice.
+source:
+  path: lessons/groups/order/12-modular-lattice.md
+  first: 724
+  last: 732
+refutes: grp.order.false-equal-chain-lengths-imply-modular
+references:
+- grp.pgroups.maximal-subgroups

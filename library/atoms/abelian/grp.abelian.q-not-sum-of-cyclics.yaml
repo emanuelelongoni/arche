@@ -1,0 +1,26 @@
+id: grp.abelian.q-not-sum-of-cyclics
+kind: statement
+cluster: abelian
+status: draft
+body: |-
+  **Theorem ($\mathbb{Q}$ is not a direct sum of cyclic groups).**
+
+  1. $\mathbb{Q}$ is not a direct sum of cyclic groups.
+  2. More generally, a subgroup of $\mathbb{Q}$ that is not cyclic is not a direct sum of cyclic groups. For instance $\mathbb{Z}[1/m]$ is not, for every $m \ge 2$.
+  3. More generally in another direction, an abelian group that has an element other than $0$ divisible by every $n \ge 1$ is not a direct sum of cyclic groups. In particular no group with a divisible subgroup other than $0$ is: not $\mathbb{Q}/\mathbb{Z}$, not $\mathbb{Z}(p^\infty)$, not $\mathbb{R}$, not $\mathbb{Q} \oplus \mathbb{Z}$.
+
+  Two proofs of part 1 are given. Proof A also proves part 2 and Proof B also proves part 3. Neither proves the other's extension: $\mathbb{Z}[1/2]$ has no element other than $0$ divisible by $3^k$ for every $k$, and $\mathbb{Q}/\mathbb{Z}$ is the direct sum of two subgroups other than $0$.
+source:
+  path: lessons/groups/abelian/12-not-sums-of-cyclics.md
+  first: 170
+  last: 178
+references: []
+relations:
+- relation: uses
+  target: grp.abelian.divisible-group
+  reason: Proof B of lesson 12 shows that no non-zero element of a direct sum of cyclic groups is divisible
+    by every n, while every element of Q is.
+- relation: contrasts-with
+  target: grp.abelian.finitely-generated-structure
+  reason: Every finitely generated abelian group is a direct sum of cyclic groups; Q is not, although
+    each of its finitely generated subgroups is cyclic.

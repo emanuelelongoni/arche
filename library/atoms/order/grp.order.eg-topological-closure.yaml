@@ -1,0 +1,20 @@
+id: grp.order.eg-topological-closure
+kind: example
+cluster: order
+status: draft
+body: '**Non-example (topological closure on $\mathbb{R}$ is not algebraic).** For $A \subseteq \mathbb{R}$
+  let $\operatorname{cl}(A)$ be the set of $x \in \mathbb{R}$ such that every open interval containing
+  $x$ meets $A$. It is a closure operator. (C1): an interval containing $a \in A$ meets $A$. (C2): an
+  interval meeting $A$ meets every superset of $A$. (C3): let $x \in \operatorname{cl}(\operatorname{cl}(A))$
+  and let $I$ be an open interval containing $x$; then $I$ contains some $y \in \operatorname{cl}(A)$,
+  and $I$ is an open interval containing $y$, so it meets $A$; so $x \in \operatorname{cl}(A)$. Every
+  finite set $F$ is closed: a point outside $F$ has an open interval around it that misses the finitely
+  many points of $F$. So $\bigcup \lbrace \operatorname{cl}(F) : F \subseteq A \text{ finite} \rbrace
+  = A$ for every $A$. But $\operatorname{cl}((0, 1))$ contains $0$, since every open interval containing
+  $0$ contains small positive numbers; so $\operatorname{cl}$ is not algebraic. Accordingly, the closed
+  sets $[1/n, 1]$, $n \ge 1$, form a chain whose union $(0, 1]$ is not closed.'
+source:
+  path: lessons/groups/order/10-closure-operator.md
+  first: 488
+  last: 490
+references: []

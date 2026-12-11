@@ -1,0 +1,17 @@
+id: grp.classification.dih-cp-cp
+kind: definition
+cluster: classification
+status: draft
+body: |-
+  **Definition (the group $\mathrm{Dih}(C_p \times C_p)$).** Let $p$ be an odd prime, let $V = C_p \times C_p$, written additively, and let $C_2 = \langle b \rangle$. Inversion $v \mapsto -v$ is an automorphism of $V$, because $V$ is abelian, and its square is the identity, so $b^j \mapsto (v \mapsto (-1)^j v)$ is a homomorphism from $C_2$ to $\mathrm{Aut}(V)$. The group
+
+  $$\mathrm{Dih}(C_p \times C_p) = (C_p \times C_p) \rtimes C_2$$
+
+  is the semidirect product it defines ([[grp.products.semidirect-product]]). Its $2p^2$ elements are the pairs $(v, b^j)$ with $v \in V$ and $j \in \lbrace 0, 1 \rbrace$, multiplied by $(v, b^j)(w, b^k) = (v + (-1)^j w, b^{j + k})$, so $(0, b)$ is an involution that inverts every element of $V$: $(0, b)(w, e)(0, b)^{-1} = (-w, e)$. As $(v, e)(0, b) = (v, b)$, the pair $(v, b)$ is also written $v b$, with $v$ standing for $(v, e)$ and $b$ for $(0, b)$. For $p = 3$ the group has order $18$. The same construction with $C_n$, $n \ge 3$, in place of $C_p \times C_p$ gives a group of order $2n$ in which the involution $(0, b)$ inverts the element $(1, e)$ of order $n$, so it is the dihedral group $D_n$ ([[grp.classification.dihedral-from-inverting-involution]]).
+source:
+  path: lessons/groups/classification/08-orders-4p-and-p-squared-q.md
+  first: 182
+  last: 188
+references:
+- grp.classification.dihedral-from-inverting-involution
+- grp.products.semidirect-product

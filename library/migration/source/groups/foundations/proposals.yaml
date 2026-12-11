@@ -1,0 +1,118 @@
+# Proposals from the grp.foundations cluster to the orchestrating session.
+techniques:
+- id: tech.expand-and-cancel
+  name: Expand a product and cancel
+  move: Write a group law as an equation between two words, expand both sides and cancel equal factors
+    from the outside in until a commutation relation or a smaller law is left.
+  instances:
+  - grp.foundations.square-law-abelian
+  - grp.foundations.shifted-power-law
+  - grp.foundations.three-consecutive-powers
+  - grp.foundations.cube-law
+  near:
+  - tech.evaluate-a-product-two-ways
+  note: The blueprint of grp.foundations names this technique; it is in neither the registry nor any proposals
+    file. Lesson 05 does not tag it until it is registered.
+- id: tech.squeeze-a-sum
+  name: Squeeze a sum term by term
+  move: When two finite sums have the same total and each term of the first is at most the corresponding
+    term of the second, conclude that the sums agree term by term; so a bound on every class of a partition,
+    with the right total, is an equality for every class.
+  instances:
+  - grp.foundations.cyclic-by-order-counts.proof-compare-termwise-with-the-totient-sum
+  - grp.foundations.cyclic-by-counting.proof-squeeze-against-the-totient-sum
+  - grp.foundations.cyclic-iff-unique-subgroups.proof-count-elements-by-cyclic-subgroup
+  - x.grp.foundations.cyclic-by-counting.05
+  near:
+  - tech.count-elements-by-order
+  - tech.compare-sizes-to-force-equality
+  - tech.count-elements-until-no-room
+  note: The blueprint of grp.foundations names this technique for lesson cyclic-by-counting; it is not
+    in the registry. All the instances share one lemma (grp.foundations.cyclic-by-order-counts), so the
+    move has been confirmed in one independent place only; it does not yet earn a unit by the rule of
+    three.
+- id: tech.polynomial-root-bound
+  name: Bound a group by the degree of an equation
+  move: In a field, or modulo a prime, a polynomial of degree d has at most d roots; so a set of elements
+    that all satisfy x^d = 1 has at most d elements, and a finite group of such elements is squeezed
+    between that bound and the order of one of its elements.
+  instances:
+  - grp.foundations.primitive-root-mod-p.proof-root-bound-then-count
+  - grp.foundations.primitive-root-mod-p.proof-element-of-maximal-order
+  - grp.abelian.finite-subgroup-of-field-cyclic.proof-roots-against-exponent
+  - grp.abelian.finite-subgroup-of-field-cyclic.proof-count-solutions
+  - x.grp.foundations.cyclic-by-counting.14
+  - x.grp.sylow.order-pq.17
+  near:
+  - tech.count-elements-by-order
+  - tech.compare-sizes-to-force-equality
+  note: The blueprint of grp.foundations names this technique for lesson cyclic-by-counting; it is not
+    in the registry. A solution in lessons/groups/sylow/06-order-pq.md makes the move and records that
+    the registry does not have it. It fails without commutativity (the quaternions) and with zero divisors
+    (the residues mod 8); see x.grp.foundations.cyclic-by-counting.06 and .15.
+- id: tech.exponent-map
+  name: Work with exponents of a generator
+  move: In a cyclic group, write every element as a power of one generator, so that k -> g^k turns
+    the integers (mod n) into the group; equations between elements become linear congruences between
+    exponents, and the structure of the group is read off from the integers.
+  instances:
+  - grp.foundations.cyclic-classification.proof-exponent-map
+  - grp.foundations.elements-of-order-d-in-cyclic.proof-solve-for-the-exponent
+  - x.grp.foundations.cyclic-by-counting.08
+  - x.grp.foundations.cyclic-by-counting.10
+  - x.grp.foundations.cyclic-by-counting.11
+  - x.grp.foundations.cyclic-by-counting.12
+  near:
+  - tech.pin-down-a-map-by-generator-images
+  - tech.transport-structure-along-an-isomorphism
+  note: The blueprint of grp.foundations names this technique for lesson cyclic-groups (see the note
+    below); lesson 14 is the first to tag it, for discrete logarithms mod p.
+cross_cluster_proofs: []
+cross_links: []
+disputed: []
+requests:
+- what: The blueprint lessons/blueprint/grp.foundations.yaml now exists, so references to its ids resolve.
+    Lessons 1 to 4 of this cluster were written before it, from plan.yaml, and write some forward references
+    in backticks; they can become bracketed references.
+- what: 'Widen the move of tech.act-on-itself-by-translation so that it also covers monoids: left multiplication
+    turns each element of a monoid into a map of the monoid to itself, the product into composition, and
+    the element is recovered as the value at the neutral element; only in a group are these maps permutations
+    and the action free.
+
+    '
+  from: lesson.grp.foundations.binary-operations
+  used_in:
+  - grp.foundations.generalised-associativity.proof-compose-left-translations
+- what: 'Several blueprint ids of grp.foundations are covered by first-run units under other ids, and
+    are not written under the blueprint id. Other clusters citing them should cite the written ids: binary-operation
+    -> grp.foundations.operation; semigroup-monoid -> grp.foundations.semigroup, grp.foundations.monoid;
+    identity-unique -> grp.foundations.neutral-element-unique; inverse-in-monoid-unique -> grp.foundations.inverse-in-a-monoid-unique;
+    inverse-unique -> grp.foundations.identity-and-inverse-unique; latin-square, equations-solvable ->
+    grp.foundations.cayley-table, grp.foundations.translations-are-bijections; even-order-involution ->
+    grp.foundations.even-order-has-involution; units-of-monoid -> grp.foundations.units-of-a-monoid; units-mod-n
+    -> grp.foundations.units-mod-n-form-a-group; integers-mod-n -> grp.foundations.eg-residues-under-addition;
+    symmetric-group-of-set -> grp.foundations.eg-bijections-of-a-set; general-linear-group -> grp.foundations.eg-invertible-matrices;
+    left-axioms-suffice -> grp.foundations.one-sided-axioms; division-axioms -> grp.foundations.division-characterisation;
+    finite-cancellative-semigroup -> grp.foundations.finite-cancellative-monoid; finite-group-finite-orders
+    -> grp.foundations.finite-group-is-torsion; order-invariants -> grp.foundations.order-of-conjugate;
+    false-infinite-group-infinite-order -> grp.foundations.false-torsion-group-is-finite (its contrapositive);
+    conjugate-power -> grp.foundations.order-of-conjugate (statement 1); false-power-of-product -> grp.foundations.false-square-of-product
+    and grp.foundations.false-inverse-of-product-keeps-the-order. Either the blueprint could record these
+    as aliases, or the gate could accept an alias list.'
+notes:
+- The blueprint names tech.replace-exponent-by-gcd for lesson order-of-power; it is not in the registry,
+  so lesson 06 does not tag it. Proof B of grp.foundations.roots-of-identity-among-powers makes that move;
+  if it is registered, lessons 04, 06 and 12 can tag it.
+- The blueprint names tech.pick-outside-and-multiply and tech.sit-inside-a-known-group for lesson subgroups;
+  neither is in the registry, so lesson 07 does not tag them. The first is the move of grp.foundations.union-of-two-subgroups.proof-pick-one-from-each-difference;
+  the second is the habit of proving a set is a group by showing it is a subgroup of a group already known.
+- The blueprint names tech.draw-the-lattice for lesson subgroup-lattice (and tech.pick-outside-and-multiply
+  again); neither is in the registry, so lesson 09 does not tag them.
+- The blueprint names tech.exponent-map for lesson cyclic-groups; it is not in the registry, so lesson
+  10 does not tag it. Its move (send k to g^k and read off the structure of <g> from the integers) is
+  the proof grp.foundations.cyclic-classification.proof-exponent-map.
+- Lesson 15 (the mixed sheet) defines grp.foundations.product-of-all-elements, which states the same
+  theorem as grp.abelian.product-of-all-elements-sharp (lessons/groups/abelian/13-mixed-sheet.md) and
+  shares the idea of its Proof A; the two units cite each other's cluster only from the foundations side.
+  Its Exercise 25 (the product of the units mod n) overlaps Exercise 10 of the abelian mixed sheet. The
+  orchestrating session may want a cross-link, or one of the two statements to become a citation.

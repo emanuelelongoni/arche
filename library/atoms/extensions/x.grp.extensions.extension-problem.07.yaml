@@ -1,0 +1,25 @@
+id: x.grp.extensions.extension-problem.07
+kind: problem
+cluster: extensions
+status: draft
+body: |-
+  Let $\theta \colon G \to G'$ be a homomorphism with $\theta \circ \iota = \iota'$ and $\pi' \circ \theta = \pi$, where $(G, \iota, \pi)$ and $(G', \iota', \pi')$ are extensions of $N$ by $Q$; the groups may be infinite. The lines below, put in order, prove that $\theta$ is injective and then that it is surjective. Two lines do not belong. Give the order and name the two lines.
+
+  - **A.** Then $\iota'(n) = \theta(\iota(n)) = \theta(g) = e$; as $\iota'$ is injective, $n = e$, so $g = e$ and $\theta$ is injective.
+  - **B.** So $\theta(g)^{-1} g'$ lies in $\ker \pi' = \iota'(N)$; write $\theta(g)^{-1} g' = \iota'(m)$ with $m \in N$.
+  - **C.** Let $g \in G$ with $\theta(g) = e$. Then $\pi(g) = \pi'(\theta(g)) = e$.
+  - **D.** Since $G$ is abelian, $g\, \iota(m) = \iota(m)\, g$.
+  - **E.** Now let $g' \in G'$, and choose $g \in G$ with $\pi(g) = \pi'(g')$, which exists because $\pi$ is surjective.
+  - **F.** Then $g' = \theta(g)\, \iota'(m) = \theta(g)\, \theta(\iota(m)) = \theta(g\, \iota(m))$, so $\theta$ is surjective.
+  - **G.** So $g$ lies in $\ker \pi = \iota(N)$; write $g = \iota(n)$ with $n \in N$.
+  - **H.** Since $|G| = |N|\,|Q| = |G'|$ and $\theta$ is injective, $\theta$ is surjective.
+  - **I.** Then $\pi'(\theta(g)^{-1} g') = \pi(g)^{-1} \pi'(g') = e$.
+source:
+  path: lessons/groups/extensions/01-extension-problem.md
+  first: 548
+  last: 575
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

@@ -1,0 +1,61 @@
+id: grp.actions.necklace-count.proof-count-colourings-by-period
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof B of the necklace count: sort the colourings by period.**
+
+  *Idea.* A colouring that repeats with period $p$, and no shorter period, lies in an orbit of exactly $p$ colourings. Count the colourings of each period, divide, and add up; the totient sum turns the result into the formula. This proof does not use the orbit-counting lemma.
+
+  Let $f$ be a colouring of the beads. Its stabiliser $H$ in $C_n$ is a subgroup of the cyclic group $C_n$, so by [[grp.foundations.subgroups-of-cyclic]] $H = \langle r^p \rangle$ for exactly one positive divisor $p$ of $n$, and $|H| = n/p$, since $r$ has order $n$ and so $r^p$ has order $n / \gcd(n, p) = n/p$ by [[grp.foundations.order-of-power]]. Call $p$ the *period* of $f$. By the same theorem, for divisors $p$ and $m$ of $n$, $\langle r^m \rangle \le \langle r^p \rangle$ exactly when $p$ divides $m$. So $f$ is fixed by $r^m$ exactly when its period divides $m$. By [[grp.actions.orbit-stabiliser-finite-count]] the orbit of $f$ has $n / |H| = p$ colourings. Every colouring in that orbit has the same period: by [[grp.actions.stabilisers-conjugate]] the stabiliser of $r^j \cdot f$ is $r^j H r^{-j}$, which is $H$ because $C_n$ is abelian.
+
+  For a divisor $p$ of $n$, let $A(p)$ be the number of colourings of period $p$. Fix a divisor $m$ of $n$. A colouring fixed by $r^m$ satisfies $f(i + m) = f(i)$ for all $i$, so it is determined by the colours of beads $0, \dots, m-1$, and any choice of those colours extends to exactly one such colouring, because $m$ divides $n$. So $k^m$ colourings are fixed by $r^m$, and by the previous paragraph they are the colourings whose period divides $m$:
+
+  $$k^m = \sum_{p \mid m} A(p) \qquad \text{for every divisor } m \text{ of } n. \qquad (\ast)$$
+
+  The orbits partition the colourings ([[grp.actions.orbits-partition]]). Since the period is constant along each orbit, the colourings of period $p$ are a union of whole orbits, each of size $p$, and so they form $A(p)/p$ orbits. So
+
+  $$N(n, k) = \sum_{p \mid n} \frac{A(p)}{p} .$$
+
+  It remains to show that this equals the formula. Substitute $(\ast)$ with $m = n/d$ into the formula, then exchange the two sums. A pair $(d, p)$ with $d \mid n$ and $p \mid n/d$ is the same as a pair with $p \mid n$ and $d \mid n/p$, since both say that $dp$ divides $n$. So
+
+  $$\frac{1}{n} \sum_{d \mid n} \varphi(d)\, k^{n/d} = \frac{1}{n} \sum_{d \mid n} \varphi(d) \sum_{p \mid n/d} A(p) = \frac{1}{n} \sum_{p \mid n} A(p) \sum_{d \mid n/p} \varphi(d) = \frac{1}{n} \sum_{p \mid n} A(p)\, \frac{n}{p} = \sum_{p \mid n} \frac{A(p)}{p},$$
+
+  where the third equality is [[grp.foundations.totient-sum]] for the number $n/p$. $\blacksquare$
+source:
+  path: lessons/groups/actions/12-colourings.md
+  first: 208
+  last: 233
+cited_uses:
+- atom: grp.actions.orbit-stabiliser-finite-count
+  citation: '[[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.order-of-power]], [[grp.actions.orbit-stabiliser-finite-count]],
+    [[grp.actions.stabilisers-conjugate]], [[grp.actions.orbits-partition]], [[grp.foundations.totient-sum]].'
+- atom: grp.actions.orbits-partition
+  citation: '[[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.order-of-power]], [[grp.actions.orbit-stabiliser]],
+    [[grp.actions.stabilisers-conjugate]], [[grp.actions.orbits-partition]], [[grp.foundations.totient-sum]].'
+- atom: grp.actions.stabilisers-conjugate
+  citation: '[[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.order-of-power]], [[grp.actions.orbit-stabiliser]],
+    [[grp.actions.stabilisers-conjugate]], [[grp.actions.orbits-partition]], [[grp.foundations.totient-sum]].'
+- atom: grp.foundations.order-of-power
+  citation: '[[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.order-of-power]], [[grp.actions.orbit-stabiliser]],
+    [[grp.actions.stabilisers-conjugate]], [[grp.actions.orbits-partition]], [[grp.foundations.totient-sum]].'
+- atom: grp.foundations.subgroups-of-cyclic
+  citation: '[[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.order-of-power]], [[grp.actions.orbit-stabiliser]],
+    [[grp.actions.stabilisers-conjugate]], [[grp.actions.orbits-partition]], [[grp.foundations.totient-sum]].'
+- atom: grp.foundations.totient-sum
+  citation: '[[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.order-of-power]], [[grp.actions.orbit-stabiliser]],
+    [[grp.actions.stabilisers-conjugate]], [[grp.actions.orbits-partition]], [[grp.foundations.totient-sum]].'
+legacy_target: grp.actions.necklace-count
+references:
+- grp.actions.orbit-stabiliser-finite-count
+- grp.actions.orbits-partition
+- grp.actions.stabilisers-conjugate
+- grp.foundations.order-of-power
+- grp.foundations.subgroups-of-cyclic
+- grp.foundations.totient-sum
+annotations:
+  uses_note:
+  - '[[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.order-of-power]], [[grp.actions.orbit-stabiliser-finite-count]],
+    [[grp.actions.stabilisers-conjugate]], [[grp.actions.orbits-partition]], [[grp.foundations.totient-sum]].'
+  packaging:
+  - 'Direct: sort the orbits by size, then exchange the order of a double sum.'

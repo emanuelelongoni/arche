@@ -1,0 +1,32 @@
+id: x.grp.homs.correspondence.06.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** B, A, C, D, E. Lines F and G do not belong.
+
+  B is the fact that the cosets partition $G$, and A follows from it ("hence"). C and D both use the criterion of A. D needs $K$ to be non-empty, which C provides. E speaks of "the subgroup $K$", which D establishes. So the order is forced.
+
+  Line F is false: a coset $xH$ with $x \notin H$ does not contain $e$, so it is not a subgroup, and a union of subgroups need not be a subgroup anyway. Line G is false: in $\mathbb{Z}$ the union $4\mathbb{Z} \cup (1 + 4\mathbb{Z})$ contains $4\mathbb{Z}$ and is not a subgroup ([[grp.homs.false-union-of-cosets-is-subgroup]]). What makes $K$ a subgroup is that the cosets it is made of form a subgroup of $G/H$, which is used in D.
+source:
+  path: lessons/groups/homomorphisms/07-correspondence.md
+  first: 617
+  last: 642
+solves: x.grp.homs.correspondence.06
+techniques:
+- atom: tech.lift-from-a-quotient
+  citation: '[[tech.lift-from-a-quotient]]: the subgroup $K$ is the full preimage in $G$ of a subgroup
+    of the quotient.'
+references:
+- grp.homs.correspondence
+- grp.homs.false-union-of-cosets-is-subgroup
+- lesson.grp.homs.kernels-and-projections
+- tech.lift-from-a-quotient
+annotations:
+  technique_note:
+  - '[[tech.lift-from-a-quotient]]: the subgroup $K$ is the full preimage in $G$ of a subgroup of the
+    quotient.'
+  related_uses:
+  - Proof B of [[grp.homs.correspondence]], Step 2, is this argument with the two-step subgroup test.
+    [[lesson.grp.homs.kernels-and-projections]], Exercise 13, obtains the same subgroup as a preimage
+    under the projection.

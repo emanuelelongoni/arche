@@ -1,0 +1,22 @@
+id: grp.cosets.product-formula.proof-count-cosets-of-k-in-hk.comparison
+kind: comparison
+cluster: cosets
+status: draft
+body: '**Comparing the two proofs.** Proof A sorts the pairs $(h, k)$ by their product; Proof B sorts
+  the elements of $H$ by the coset of $K$ they name. They are different ideas. Proof A gives only the
+  count, and only for finite $H$ and $K$; its single tool is the lemma on when two products agree, and
+  it never mentions a coset. Proof B needs the facts about cosets, but it proves more: part 1 holds in
+  every group, finite or not, and it shows how $HK$ is built from cosets of $K$. The same argument with
+  right cosets shows that $HK$ is also the union of $[K : H \cap K]$ right cosets $Hk$ of $H$. Proof B
+  generalises in a second direction too: the map $h(H \cap K) \mapsto hK$ is injective into the set of
+  all left cosets of $K$, which gives $[H : H \cap K] \le [G : K]$ ([[grp.cosets.index-of-intersection]]).
+  Proof A is the orbit–stabiliser count for an action of $H \times K$, as the Connections section explains.'
+source:
+  path: lessons/groups/cosets/04-product-of-subgroups.md
+  first: 188
+  last: 207
+source_proof_group:
+- grp.cosets.product-formula.proof-fibres-of-multiplication
+- grp.cosets.product-formula.proof-count-cosets-of-k-in-hk
+references:
+- grp.cosets.index-of-intersection

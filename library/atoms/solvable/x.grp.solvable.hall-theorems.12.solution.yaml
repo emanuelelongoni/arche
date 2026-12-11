@@ -1,0 +1,34 @@
+id: x.grp.solvable.hall-theorems.12.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  **Answer.** Step 2. The lemma it quotes is false: $S_4$ has order $2^3 \cdot 3$, and it has three Sylow $2$-subgroups and four Sylow $3$-subgroups, so neither is normal ([[grp.sylow.normal-iff-unique]]).
+
+  The conclusion of step 2, that no non-abelian simple group has order $p^aq^b$, is true, but it is Burnside's theorem ([[grp.solvable.burnside-paqb]]), whose proof is far deeper. A group of order $p^aq^b$ need not have a normal Sylow subgroup; what is true is that it is solvable, so it has *some* non-trivial normal subgroup of prime power order (its smallest non-trivial normal subgroup). Steps 1 and 3 are correct, as in [[grp.solvable.hall-converse.proof-minimal-counterexample-from-burnside]].
+source:
+  path: lessons/groups/solvable/08-hall-theorems.md
+  first: 739
+  last: 762
+solves: x.grp.solvable.hall-theorems.12
+techniques:
+- atom: tech.narrow-the-sylow-count
+  citation: '[[tech.search-the-small-groups-first]]: $S_3$ and $A_4$ satisfy the false lemma, and $S_4$
+    is the next group to try; [[tech.narrow-the-sylow-count]] gives its Sylow numbers.'
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]]: $S_3$ and $A_4$ satisfy the false lemma, and $S_4$
+    is the next group to try; [[tech.narrow-the-sylow-count]] gives its Sylow numbers.'
+references:
+- grp.solvable.burnside-paqb
+- grp.solvable.hall-converse.proof-minimal-counterexample-from-burnside
+- grp.sylow.false-not-simple-means-normal-sylow
+- grp.sylow.normal-iff-unique
+- tech.narrow-the-sylow-count
+- tech.search-the-small-groups-first
+- x.grp.solvable.hall-theorems.13
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]]: $S_3$ and $A_4$ satisfy the false lemma, and $S_4$ is the
+    next group to try; [[tech.narrow-the-sylow-count]] gives its Sylow numbers.'
+  related_uses:
+  - '[[grp.sylow.false-not-simple-means-normal-sylow]]; [[x.grp.solvable.hall-theorems.13]].'

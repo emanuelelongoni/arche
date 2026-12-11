@@ -1,0 +1,80 @@
+id: grp.nilpotent.stability-group-nilpotent.proof-three-subgroups-in-the-holomorph
+kind: proof
+cluster: nilpotent
+status: draft
+body: |-
+  **Proof A of the nilpotence theorem: commutators in one group holding $G$ and its automorphisms.**
+
+  *Idea.* In the semidirect product of $G$ by $A = \mathrm{St}(\mathcal{G})$, the element $g^{-1} a^{-1}(g)$ is the commutator $[g, a]$, so the hypothesis reads $[G_i, A] \le G_{i+1}$. The three subgroups lemma then pushes $G_i$ down $j$ steps under $\gamma_j(A)$, and $\gamma_n(A)$ fixes everything.
+
+  Write $A = \mathrm{St}(\mathcal{G})$, a group by [[grp.nilpotent.stability-group]], and let $\Gamma = G \rtimes A$ be the semidirect product for the action of $A$ on $G$ ([[grp.products.semidirect-product]]). In $\Gamma$, $G$ is a normal subgroup, $A$ is a subgroup, $\Gamma = GA$, and conjugation by $\alpha \in A$ acts on $G$ as $\alpha$: $\alpha g \alpha^{-1} = \alpha(g)$. So for $g \in G$ and $\alpha \in A$,
+
+  $$[g, \alpha] = g^{-1} \cdot \alpha^{-1} g \alpha = g^{-1} \alpha^{-1}(g) .$$
+
+  *Each $G_i$ is normal in $\Gamma$.* It is normal in $G$ by hypothesis, and $\alpha G_i \alpha^{-1} = \alpha(G_i) = G_i$ for $\alpha \in A$ by part 1 of [[grp.nilpotent.stability-group]]. Every element of $\Gamma$ is $g\alpha$ with $g \in G$, $\alpha \in A$, and $(g\alpha) G_i (g\alpha)^{-1} = g \alpha(G_i) g^{-1} = G_i$.
+
+  *The hypothesis as commutators.* For $g \in G_i$ and $\alpha \in A$, $\alpha^{-1}$ lies in $A$, so $[g, \alpha] = g^{-1}\alpha^{-1}(g) \in G_{i+1}$. These elements generate $[G_i, A]$, so
+
+  $$[G_i, A] \le G_{i+1} \qquad \text{for all } i \ge 0,$$
+
+  with $G_m = 1$ for $m \ge n$, which is normal in $\Gamma$ too.
+
+  *Claim: $[G_i, \gamma_j(A)] \le G_{i+j}$ for all $i \ge 0$ and $j \ge 1$.* Induct on $j$, for all $i$ at once. For $j = 1$ this is the inclusion just shown. Suppose the claim holds for $j$, and fix $i$. Apply [[grp.nilpotent.three-subgroups-lemma]] in $\Gamma$, with the normal subgroup $G_{i+j+1}$, to the subgroups $A$, $G_i$, $\gamma_j(A)$ in that order. Its two hypotheses hold: by parts 1 and 6 of [[grp.nilpotent.commutator-subgroup-basics]] and the induction hypothesis for the index $i+1$,
+
+  $$[A, G_i, \gamma_j(A)] = [[G_i, A], \gamma_j(A)] \le [G_{i+1}, \gamma_j(A)] \le G_{i+j+1},$$
+
+  and by the induction hypothesis for $i$ and the case $j = 1$,
+
+  $$[G_i, \gamma_j(A), A] \le [G_{i+j}, A] \le G_{i+j+1} .$$
+
+  The lemma gives $[\gamma_j(A), A, G_i] \le G_{i+j+1}$. Since $[\gamma_j(A), A] = \gamma_{j+1}(A)$, part 1 of [[grp.nilpotent.commutator-subgroup-basics]] turns this into $[G_i, \gamma_{j+1}(A)] \le G_{i+j+1}$, the claim for $j + 1$.
+
+  *Conclusion.* With $i = 0$ and $j = n$: $[G, \gamma_n(A)] \le G_n = 1$. So each $\delta \in \gamma_n(A)$ commutes in $\Gamma$ with every $g \in G$, that is $\delta(g) = \delta g \delta^{-1} = g$, and $\delta$ is the identity automorphism. Hence $\gamma_n(A) = 1$, and $A$ is nilpotent of class at most $n - 1$ ([[grp.nilpotent.nilpotent-group]]). $\blacksquare$
+
+
+  This is the argument of [[x.grp.nilpotent.commutator-calculus.18]], with the step that $A$ maps each $G_i$ onto itself proved here. When $A$ is replaced by the whole of $\mathrm{Aut}(G)$, the group $\Gamma$ is the holomorph of $G$ ([[grp.products.holomorph]]).
+source:
+  path: lessons/groups/nilpotent/08-stability-groups.md
+  first: 216
+  last: 249
+cited_uses:
+- atom: grp.nilpotent.commutator-subgroup-basics
+  citation: '[[grp.nilpotent.stability-group]], [[grp.products.semidirect-product]], [[grp.nilpotent.commutator-subgroup-basics]],
+    [[grp.nilpotent.three-subgroups-lemma]], [[grp.nilpotent.lower-central-series]], [[grp.nilpotent.nilpotent-group]].'
+- atom: grp.nilpotent.lower-central-series
+  citation: '[[grp.nilpotent.stability-group]], [[grp.products.semidirect-product]], [[grp.nilpotent.commutator-subgroup-basics]],
+    [[grp.nilpotent.three-subgroups-lemma]], [[grp.nilpotent.lower-central-series]], [[grp.nilpotent.nilpotent-group]].'
+- atom: grp.nilpotent.nilpotent-group
+  citation: '[[grp.nilpotent.stability-group]], [[grp.products.semidirect-product]], [[grp.nilpotent.commutator-subgroup-basics]],
+    [[grp.nilpotent.three-subgroups-lemma]], [[grp.nilpotent.lower-central-series]], [[grp.nilpotent.nilpotent-group]].'
+- atom: grp.nilpotent.stability-group
+  citation: '[[grp.nilpotent.stability-group]], [[grp.products.semidirect-product]], [[grp.nilpotent.commutator-subgroup-basics]],
+    [[grp.nilpotent.three-subgroups-lemma]], [[grp.nilpotent.lower-central-series]], [[grp.nilpotent.nilpotent-group]].'
+- atom: grp.nilpotent.three-subgroups-lemma
+  citation: '[[grp.nilpotent.stability-group]], [[grp.products.semidirect-product]], [[grp.nilpotent.commutator-subgroup-basics]],
+    [[grp.nilpotent.three-subgroups-lemma]], [[grp.nilpotent.lower-central-series]], [[grp.nilpotent.nilpotent-group]].'
+- atom: grp.products.semidirect-product
+  citation: '[[grp.nilpotent.stability-group]], [[grp.products.semidirect-product]], [[grp.nilpotent.commutator-subgroup-basics]],
+    [[grp.nilpotent.three-subgroups-lemma]], [[grp.nilpotent.lower-central-series]], [[grp.nilpotent.nilpotent-group]].'
+legacy_target: grp.nilpotent.stability-group-nilpotent
+references:
+- grp.nilpotent.commutator-subgroup-basics
+- grp.nilpotent.lower-central-series
+- grp.nilpotent.nilpotent-group
+- grp.nilpotent.stability-group
+- grp.nilpotent.three-subgroups-lemma
+- grp.products.holomorph
+- grp.products.semidirect-product
+- x.grp.nilpotent.commutator-calculus.18
+annotations:
+  uses_note:
+  - '[[grp.nilpotent.stability-group]], [[grp.products.semidirect-product]], [[grp.nilpotent.commutator-subgroup-basics]],
+    [[grp.nilpotent.three-subgroups-lemma]], [[grp.nilpotent.lower-central-series]], [[grp.nilpotent.nilpotent-group]].'
+  packaging:
+  - Induction on $j$, for all $i$ at once.
+relations:
+- relation: same-idea-as
+  target: grp.nilpotent.commutators-of-series-terms
+  reason: Both prove an inclusion [G_i, gamma_j] <= G_{i+j} by induction on j, with one application of
+    the three subgroups lemma per step; here the chain of G and the lower central series of the automorphism
+    group take the places of two copies of the lower central series.

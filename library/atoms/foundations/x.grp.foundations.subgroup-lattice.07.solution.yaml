@@ -1,0 +1,36 @@
+id: x.grp.foundations.subgroup-lattice.07.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  Let $h \in H$ with $h \ne e$. The subgroup $\langle h \rangle$ lies in $H$, because $H$ is a subgroup containing $h$ and $\langle h \rangle$ is the smallest such ([[grp.foundations.generated-subgroup]]), and $\langle h \rangle \ne \lbrace e \rbrace$. Since $H$ is minimal, $\langle h \rangle = H$.
+
+  *$h$ has finite order.* If $h$ had infinite order, then $h^2 \ne e$, so $\langle h^2 \rangle \ne \lbrace e \rbrace$; and $h \notin \langle h^2 \rangle$, since $h = h^{2k}$ would give $1 = 2k$ because the powers of $h$ are pairwise different ([[grp.foundations.distinct-powers]]). So $\lbrace e \rbrace \subsetneq \langle h^2 \rangle \subsetneq H$, contradicting minimality.
+
+  *The order is prime.* Let $n = \lvert h \rvert \ge 2$; then $H = \langle h \rangle$ has exactly $n$ elements ([[grp.foundations.distinct-powers]]). Suppose $n = ab$ with $1 < a < n$. Then $h^a \ne e$, and the order of $h^a$ is $n / \gcd(n, a) = n/a < n$ ([[grp.foundations.order-of-power]]). So $\langle h^a \rangle$ has $n/a$ elements, with $1 < n/a < n$, and $\lbrace e \rbrace \subsetneq \langle h^a \rangle \subsetneq H$, contradicting minimality. So $n$ has no divisor strictly between $1$ and $n$: it is prime.
+
+  Conversely every subgroup of prime order $p$ is minimal: each of its non-identity elements has order dividing $p$ ([[grp.foundations.order-divides-group-order]]), so of order $p$, and generates it.
+
+  *Consequence.* Let $G$ be finite and non-trivial. Among the subgroups of $G$ other than $\lbrace e \rbrace$, of which $G$ is one, choose one of least order, $H$. Nothing lies strictly between $\lbrace e \rbrace$ and $H$, since that would be a non-trivial subgroup of smaller order. So $H$ is minimal, of prime order $p$, and any non-identity element of $H$ has order $p$. $\blacksquare$
+source:
+  path: lessons/groups/foundations/09-subgroup-lattice.md
+  first: 741
+  last: 762
+solves: x.grp.foundations.subgroup-lattice.07
+techniques: []
+references:
+- grp.actions.cauchy
+- grp.foundations.distinct-powers
+- grp.foundations.eg-maximal-and-minimal-subgroups-of-z
+- grp.foundations.generated-subgroup
+- grp.foundations.no-proper-subgroups
+- grp.foundations.order-divides-group-order
+- grp.foundations.order-of-power
+annotations:
+  technique_note:
+  - None from the registry. The proof produces an intermediate subgroup from a proper power of an element,
+    and the last part takes a subgroup of least order.
+  related_uses:
+  - The consequence is far weaker than [[grp.actions.cauchy]], which gives an element of order $p$ for
+    *every* prime $p$ dividing $\lvert G \rvert$. Groups with no subgroups but the two extremes are [[grp.foundations.no-proper-subgroups]];
+    $\mathbb{Z}$ has no minimal subgroups at all ([[grp.foundations.eg-maximal-and-minimal-subgroups-of-z]]).

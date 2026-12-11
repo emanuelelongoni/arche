@@ -1,0 +1,21 @@
+id: x.grp.pgroups.automorphisms.07
+kind: problem
+cluster: pgroups
+status: draft
+body: |-
+  The following argument claims that $C_4 \times C_2$ has $24$ automorphisms. Exactly one step is wrong. Which, and why? What is the correct number?
+
+  1. Let $G = C_4 \times C_2$, with $x = (1, 0)$ and $y = (0, 1)$. Then $\Phi(G) = \lbrace 0, 2x \rbrace$, so $G/\Phi(G)$ is a vector space of dimension $2$ over $\mathbb{F}_2$ and $d(G) = 2$.
+  2. A pair $(u, v)$ of elements of $G$ generates $G$ exactly when the cosets $u + \Phi(G)$, $v + \Phi(G)$ form a basis of $G/\Phi(G)$. There are $6$ ordered bases, and each coset has $2$ elements, so $G$ has $6 \cdot 2 \cdot 2 = 24$ generating pairs.
+  3. An automorphism $\alpha$ sends the generating pair $(x, y)$ to the generating pair $(\alpha(x), \alpha(y))$, and two automorphisms that send $(x, y)$ to the same pair are equal.
+  4. Conversely, for every generating pair $(u, v)$ there is an automorphism $\alpha$ with $\alpha(x) = u$ and $\alpha(y) = v$, because $u$ and $v$ generate $G$.
+  5. So $\alpha \mapsto (\alpha(x), \alpha(y))$ is a bijection from $\operatorname{Aut}(G)$ to the set of generating pairs, and $\lvert \operatorname{Aut}(G) \rvert = 24$.
+source:
+  path: lessons/groups/pgroups/14-automorphisms.md
+  first: 792
+  last: 817
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

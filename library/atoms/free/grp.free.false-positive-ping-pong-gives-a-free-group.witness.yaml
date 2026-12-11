@@ -1,0 +1,23 @@
+id: grp.free.false-positive-ping-pong-gives-a-free-group.witness
+kind: witness
+cluster: free
+status: draft
+body: |-
+  Let $G$ be the group of maps $x \mapsto cx + d$ of $\mathbb{Q}$ with $c, d \in \mathbb{Q}$, $c \ne 0$, acting on $\Omega = \mathbb{Q}$, and let
+
+  $$a(x) = 2x, \qquad b(x) = 2x + 1, \qquad Y = \mathbb{Z} .$$
+
+  Then $a \cdot Y$ is the set of even integers and $b \cdot Y$ the set of odd integers. But $b a^{-1}$ is $x \mapsto 2 \cdot \tfrac{x}{2} + 1 = x + 1$; call it $t$. And $a\, t\, a^{-1}$ is $x \mapsto 2(\tfrac x2 + 1) = x + 2$, which is $t^2$. So $a\, t\, a^{-1} t^{-2} = e$. Written in $a$ and $b$, with $t^{-1} = a b^{-1}$:
+
+  $$a \cdot b a^{-1} \cdot a^{-1} \cdot a b^{-1} \cdot a b^{-1} = a\, b\, a^{-1} b^{-1} a\, b^{-1},$$
+
+  a non-empty reduced word of six letters with value the identity map. So $a, b$ are not a free basis. The group they generate is the group of [[grp.free.false-torsion-free-two-generator-is-free]].
+
+  *The step that fails.* The ping-pong lemma needs the inclusions for negative powers too. Here $a^{-1} \cdot Y = \tfrac12 \mathbb{Z}$ is not inside $Y$: the inverses throw points out of the table. Note also that the statement as it stands could not be repaired by taking $Y = \Omega$: for a group element, $a \cdot \Omega = \Omega$, so $a \cdot \Omega$ and $b \cdot \Omega$ are never disjoint. (The maps $x \mapsto 2x$, $x \mapsto 2x + 1$ are not permutations of $\mathbb{Z}$; that is why the group must act on the larger set $\mathbb{Q}$.)
+source:
+  path: lessons/groups/free/12-ping-pong.md
+  first: 713
+  last: 729
+refutes: grp.free.false-positive-ping-pong-gives-a-free-group
+references:
+- grp.free.false-torsion-free-two-generator-is-free

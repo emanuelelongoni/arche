@@ -1,0 +1,50 @@
+id: grp.actions.simple-group-embeds-in-an.proof-intersect-with-the-even-permutations
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof that a simple group with a subgroup of index $n$ lies in $A_n$.**
+
+  *Idea.* A homomorphism out of a simple group is injective or sends everything to the identity. Apply this twice: to the action on the cosets, and to the action followed by the sign.
+
+  *The action is injective.* Let $N = \operatorname{core}_G(H)$. By part 1 of [[grp.actions.n-factorial]], $N$ is normal in $G$ and $N \le H$; since $n > 1$, $H \ne G$ and so $N \ne G$. As $G$ is simple, $N = \lbrace e \rbrace$ ([[grp.homs.simple-group]]). By the proof of part 2 there is a homomorphism $\psi \colon G \to S_n$ with kernel $N$ (the homomorphism $\varphi$ followed by the isomorphism from $\mathrm{Sym}(G/H)$ to $S_n$). So $\psi$ is injective, and $G$ is isomorphic to the subgroup $\psi(G)$ of $S_n$. In particular $G$ is finite.
+
+  *The image consists of even permutations.* Let $\mathrm{sgn} \colon S_n \to \lbrace 1, -1 \rbrace$ be the sign homomorphism ([[grp.permutations.sign]]), and put $\varepsilon = \mathrm{sgn} \circ \psi$, a homomorphism from $G$ to the group with elements $1$ and $-1$ under multiplication. Its kernel is a normal subgroup of $G$, so it is $\lbrace e \rbrace$ or $G$. If it were $\lbrace e \rbrace$, then $\varepsilon$ would be injective and $G$ would have at most two elements, against the hypothesis. So the kernel of $\varepsilon$ is $G$: every $\psi(g)$ has sign $1$. The permutations of sign $1$ form $A_n$ ([[grp.permutations.alternating-group]]), so $\psi(G) \le A_n$.
+
+  Since $n > 1$, $|A_n| = n!/2$, and by Lagrange's theorem $|G| = |\psi(G)|$ divides $n!/2$. $\blacksquare$
+source:
+  path: lessons/groups/actions/05-n-factorial.md
+  first: 260
+  last: 273
+cited_uses:
+- atom: grp.actions.n-factorial
+  citation: '[[grp.actions.n-factorial]], [[grp.homs.simple-group]], [[grp.permutations.sign]], [[grp.permutations.alternating-group]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.actions.n-factorial]], [[grp.homs.simple-group]], [[grp.permutations.sign]], [[grp.permutations.alternating-group]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.homs.simple-group
+  citation: '[[grp.actions.n-factorial]], [[grp.homs.simple-group]], [[grp.permutations.sign]], [[grp.permutations.alternating-group]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.permutations.alternating-group
+  citation: '[[grp.actions.n-factorial]], [[grp.homs.simple-group]], [[grp.permutations.sign]], [[grp.permutations.alternating-group]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.permutations.sign
+  citation: '[[grp.actions.n-factorial]], [[grp.homs.simple-group]], [[grp.permutations.sign]], [[grp.permutations.alternating-group]],
+    [[grp.cosets.lagrange]].'
+legacy_target: grp.actions.simple-group-embeds-in-an
+references:
+- grp.actions.n-factorial
+- grp.cosets.lagrange
+- grp.homs.simple-group
+- grp.permutations.alternating-group
+- grp.permutations.sign
+- tech.list-the-possible-kernels
+annotations:
+  uses_note:
+  - '[[grp.actions.n-factorial]], [[grp.homs.simple-group]], [[grp.permutations.sign]], [[grp.permutations.alternating-group]],
+    [[grp.cosets.lagrange]].'
+  packaging:
+  - 'Direct. The technique is [[tech.list-the-possible-kernels]], used twice. The slug of this proof describes
+    the second use in other words: $\psi(G) \cap A_n$ is a normal subgroup of $\psi(G)$ of index $1$ or
+    $2$, and index $2$ is impossible in a simple group with more than two elements.'

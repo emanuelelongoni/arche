@@ -1,0 +1,28 @@
+id: x.grp.solvable.supersolvable-groups.10.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  **Answer.** *The map $H_i \to G_i/G_{i+1}$, $x \mapsto xG_{i+1}$, is a homomorphism with kernel $H_i \cap G_{i+1} = H \cap G_{i+1} = H_{i+1}$; so by the first isomorphism theorem $H_i/H_{i+1}$ is isomorphic to a subgroup of $G_i/G_{i+1}$.*
+
+  The map is the restriction to $H_i$ of the quotient map $G_i \to G_i/G_{i+1}$, so it is a homomorphism. An element $x \in H_i$ is in its kernel exactly when $x \in G_{i+1}$, so the kernel is $H \cap G_i \cap G_{i+1} = H \cap G_{i+1}$, using $G_{i+1} \le G_i$. The image is a subgroup of $G_i/G_{i+1}$, isomorphic to $H_i/H_{i+1}$ by [[grp.homs.first-isomorphism]].
+source:
+  path: lessons/groups/solvable/09-supersolvable-groups.md
+  first: 743
+  last: 760
+solves: x.grp.solvable.supersolvable-groups.10
+techniques:
+- atom: tech.restrict-and-project-a-series
+  citation: '[[tech.restrict-and-project-a-series]].'
+references:
+- grp.homs.first-isomorphism
+- grp.solvable.closure-properties
+- grp.solvable.supersolvable-chief-factors
+- tech.restrict-and-project-a-series
+annotations:
+  technique_note:
+  - '[[tech.restrict-and-project-a-series]].'
+  related_uses:
+  - The same restriction proves part 1 of [[grp.solvable.closure-properties]] for solvable groups, where
+    only $H_{i+1} \trianglelefteq H_i$ is needed. Proof A of [[grp.solvable.supersolvable-chief-factors]]
+    restricts to a normal subgroup $H$ and then projects modulo $K$, both halves of the move at once.

@@ -1,0 +1,49 @@
+id: grp.zoo.a4-generators-and-presentation.proof-normal-four-subgroup-bounds-the-order
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof of the theorem on generators and the presentation.**
+
+  *Idea.* Part 1 is the lattice read backwards: any subgroup whose order is divisible by 6 is everything. For part 2, the three relations force $Y$ and its conjugates by $X$ to make a normal subgroup of order at most 4, so the presented group has at most $4 \cdot 3 = 12$ elements; it maps onto $A_4$, of order 12.
+
+  *Part 1.* A subgroup $H$ containing a 3-cycle and a double transposition has order divisible by 3 and by 2 (Lagrange), so $|H|$ is 6 or 12; there is no subgroup of order 6 ([[grp.zoo.a4-subgroup-lattice]]), so $H = A_4$. Two 3-cycles $s, t$ with $t \notin \lbrace s, s^{-1} \rbrace$ lie in different subgroups of order 3 (each subgroup of order 3 holds a 3-cycle and its inverse only), so $\langle s, t \rangle$ properly contains $\langle s \rangle$ and has order divisible by 3 and larger than 3: again $6$ or $12$, so $12$. The eight 3-cycles include two such, so they generate $A_4$. Finally $V$ is a subgroup, so any set of its elements generates a subgroup of $V$.
+
+  *Part 2, the relations hold in $A_4$.* Applying $y$ first and then $x$: $1 \mapsto 2 \mapsto 3$, $3 \mapsto 4 \mapsto 4$, $4 \mapsto 3 \mapsto 1$ and $2 \mapsto 1 \mapsto 2$; so $xy = (1\,3\,4)$, of order 3. Also $x^3 = e$ and $y^2 = e$. By part 1, $x$ and $y$ generate $A_4$. By von Dyck's theorem ([[grp.free.von-dyck]]; the move is [[tech.define-on-generators-and-check-relations]]) the rule $X \mapsto x$, $Y \mapsto y$ extends to a homomorphism $\pi : G \to A_4$, which is surjective because its image contains generators.
+
+  *Part 2, $|G| \le 12$.* In $G$ put $v = X Y X^{-1}$ and $w = X^{-1} Y X$. From $(XY)^3 = e$, that is $X\, (YXY)\, XY = e$, we get $YXY = X^{-1} Y^{-1} X^{-1} = X^{-1} Y X^{-1}$, using $Y^{-1} = Y$. Multiplying on the right by $X^{-1}$ and using $X^{-2} = X$ (from $X^3 = e$):
+
+  $$Y v = Y X Y X^{-1} = X^{-1} Y X^{-2} = X^{-1} Y X = w .$$
+
+  Now $Y$, $v$ and $w$ are conjugates of $Y$, so each squares to $e$. Then $vY = v^{-1} Y^{-1} = (Yv)^{-1} = w^{-1} = w$. So $Y$ and $v$ commute and their product is $w$; the set $W = \lbrace e, Y, v, w \rbrace$ is closed under multiplication (a product of two of $Y, v, w$ is the third, by $Yv = vY = w$ and the squares), so it is a subgroup with at most 4 elements. Conjugation by $X$ sends $Y \mapsto v$, $v \mapsto X^2 Y X^{-2} = X^{-1} Y X = w$, and $w \mapsto Y$, so $X W X^{-1} = W$. As $Y \in W$ also normalises $W$, and $X, Y$ generate $G$, $W$ is normal in $G$. Then $W \langle X \rangle$ is a subgroup containing $X$ and $Y$, so it is $G$, and $|G| \le |W| \cdot |\langle X \rangle| \le 4 \cdot 3 = 12$.
+
+  *Conclusion.* $\pi$ is a surjection from a group of at most 12 elements onto a group of 12 elements, so it is a bijection, and $G \cong A_4$. Under $\pi$, $W$ maps onto $V$: $\pi(v) = x y x^{-1} = c$ and $\pi(w) = x^{-1} y x = b$. $\blacksquare$
+
+
+  No second proof is offered. Exercise 7 hunts for other generating pairs, and the false statement on dropping a relation shows which step uses $(XY)^3 = e$.
+source:
+  path: lessons/groups/zoo/09-alternating-group-a4.md
+  first: 419
+  last: 440
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.zoo.a4-subgroup-lattice]], [[grp.cosets.lagrange]], [[grp.free.von-dyck]], [[grp.free.presentation]].'
+- atom: grp.free.presentation
+  citation: '[[grp.zoo.a4-subgroup-lattice]], [[grp.cosets.lagrange]], [[grp.free.von-dyck]], [[grp.free.presentation]].'
+- atom: grp.free.von-dyck
+  citation: '[[grp.zoo.a4-subgroup-lattice]], [[grp.cosets.lagrange]], [[grp.free.von-dyck]], [[grp.free.presentation]].'
+- atom: grp.zoo.a4-subgroup-lattice
+  citation: '[[grp.zoo.a4-subgroup-lattice]], [[grp.cosets.lagrange]], [[grp.free.von-dyck]], [[grp.free.presentation]].'
+legacy_target: grp.zoo.a4-generators-and-presentation
+references:
+- grp.cosets.lagrange
+- grp.free.presentation
+- grp.free.von-dyck
+- grp.zoo.a4-subgroup-lattice
+- tech.compare-sizes-to-force-equality
+- tech.define-on-generators-and-check-relations
+annotations:
+  uses_note:
+  - '[[grp.zoo.a4-subgroup-lattice]], [[grp.cosets.lagrange]], [[grp.free.von-dyck]], [[grp.free.presentation]].'
+  packaging:
+  - Direct; an upper bound on one side and a surjection on the other ([[tech.compare-sizes-to-force-equality]]).

@@ -1,0 +1,28 @@
+id: x.grp.order.zorn.05.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  Let $x \in P$ and $Q = \lbrace y \in P : x \le y \rbrace$, with the induced order. $Q$ is non-empty, since $x \in Q$ by reflexivity. Let $C$ be a chain in $Q$. It is a chain in $P$, so it has an upper bound $u \in P$. Take any $c \in C$ ($C$ is non-empty); then $x \le c \le u$, so $u \in Q$ by transitivity, and $u$ is an upper bound of $C$ in $Q$. By Zorn's lemma ([[grp.order.zorn]]), $Q$ has a maximal element $m$, and $x \le m$.
+
+  $m$ is maximal in $P$: if $y \in P$ with $m < y$, then $x \le m \le y$, so $y \in Q$, and $m < y$ contradicts the maximality of $m$ in $Q$.
+
+  The hypothesis "$P$ non-empty" of Zorn's lemma is not needed here, since $x$ is given. The step that uses a non-empty chain is the choice of $c$: an upper bound of the empty chain need not lie above $x$.
+source:
+  path: lessons/groups/order/07-zorn.md
+  first: 652
+  last: 669
+solves: x.grp.order.zorn.05
+techniques: []
+references:
+- grp.order.finite-poset-has-maximal
+- grp.order.zorn
+- grp.order.zorn-for-set-families
+- grp.order.zorn-for-set-families.proof-union-is-the-upper-bound
+annotations:
+  technique_note:
+  - None from the registry. The solution restricts Zorn's lemma to the elements above $x$, as the proof
+    of [[grp.order.zorn-for-set-families]] does.
+  related_uses:
+  - '[[grp.order.zorn-for-set-families.proof-union-is-the-upper-bound]]; [[grp.order.finite-poset-has-maximal]],
+    the finite form; Exercise 14(a).'

@@ -1,0 +1,41 @@
+id: x.grp.nilpotent.normaliser-condition.02.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  **Answer.**
+
+  | Subgroups | How many | Orders of the tower | Defect |
+  |---|---|---|---|
+  | $D_8$ | $1$ | $16$ | $0$ |
+  | $\langle r \rangle$, $\langle r^2, s \rangle$, $\langle r^2, rs \rangle$ | $3$ | $8, 16$ | $1$ |
+  | $\langle r^2 \rangle$, $\langle r^4 \rangle$, $1$ | $3$ | $4, 16$; $2, 16$; $1, 16$ | $1$ |
+  | $\langle r^4, r^i s \rangle$, $0 \le i \le 3$ | $4$ | $4, 8, 16$ | $2$ |
+  | $\langle r^i s \rangle$, $0 \le i \le 7$ | $8$ | $2, 4, 8, 16$ | $3$ |
+
+  The largest defect is $3$, the class of $D_8$ ([[grp.nilpotent.dihedral-nilpotent]]); and for every subgroup the defect equals the number of steps its tower takes.
+
+  *The subgroups.* A subgroup inside $\langle r \rangle$ is one of $\langle r \rangle, \langle r^2 \rangle, \langle r^4 \rangle, 1$. A subgroup $K$ containing a reflection $r^i s$ meets $\langle r \rangle$ in some $\langle r^d \rangle$ with $d \in \lbrace 1, 2, 4, 8 \rbrace$, and its reflections are then the $r^{i + dm} s$, so $K = \langle r^d, r^i s \rangle$ with $i$ taken modulo $d$: $1 + 2 + 4 + 8 = 15$ subgroups. With the four inside $\langle r \rangle$ that makes $19$.
+
+  *Normalisers.* The subgroups inside $\langle r \rangle$ are normal, since $s$ inverts $r$; so are the three of order $8$, of index $2$. For $K = \langle r^d, r^i s \rangle$ with $d \in \lbrace 4, 8 \rbrace$, the rotations $\langle r^d \rangle$ are normalised by everything, so $g$ normalises $K$ exactly when $(r^i s)^g$ is one of the reflections $r^{i + dm} s$ of $K$. A computation like $(\ast)$ gives $(r^i s)^{r^j} = r^{i - 2j} s$ and $(r^i s)^{r^j s} = r^{2j - i} s$. So $r^j$ normalises $K$ when $d$ divides $2j$, and $r^j s$ does when $d$ divides $2(j - i)$. For $d = 8$ this gives $N(K) = \langle r^4, r^i s \rangle$ of order $4$; for $d = 4$ it gives $N(K) = \langle r^2, r^i s \rangle$ of order $8$, which is normal. That gives the towers in the table.
+
+  *Defects.* Subgroups that are normal and proper have defect $1$. For $\langle r^i s \rangle$ the normal closure series is $D_8 > \langle r^2, r^i s \rangle > \langle r^4, r^i s \rangle > \langle r^i s \rangle$: the conjugates of $r^i s$ in a group $\langle r^{d}, r^i s \rangle$ with $d \in \lbrace 1, 2 \rbrace$ are the $r^{i + 2dm} s$, which generate $\langle r^{2d}, r^i s \rangle$, and $\langle r^4, r^i s \rangle$ is abelian. By [[grp.series.normal-closure-series]] the defect is exactly $3$. For $\langle r^4, r^i s \rangle$ the closure series is $D_8 > \langle r^2, r^i s \rangle > \langle r^4, r^i s \rangle$, so the defect is $2$.
+source:
+  path: lessons/groups/nilpotent/05-normaliser-condition.md
+  first: 530
+  last: 559
+solves: x.grp.nilpotent.normaliser-condition.02
+techniques: []
+references:
+- grp.nilpotent.dihedral-nilpotent
+- grp.nilpotent.eg-normaliser-towers-in-d4
+- grp.series.eg-subnormal-subgroups-of-d4
+- grp.series.normal-closure-series
+annotations:
+  technique_note:
+  - None from the registry. Each normaliser and each normal closure is computed from the formulas for
+    conjugating a reflection.
+  related_uses:
+  - The same computation in $D_4$ is [[grp.nilpotent.eg-normaliser-towers-in-d4]] and [[grp.series.eg-subnormal-subgroups-of-d4]];
+    the reflections of $D_{2^k}$ in general are Exercise 14. In Exercise 16 the defect and the number
+    of steps of the tower come apart.

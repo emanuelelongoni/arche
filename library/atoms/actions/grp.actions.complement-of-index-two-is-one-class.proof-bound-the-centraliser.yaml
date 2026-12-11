@@ -1,0 +1,32 @@
+id: grp.actions.complement-of-index-two-is-one-class.proof-bound-the-centraliser
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof B that (i) implies (ii): bound the centraliser of an outside element.**
+
+  *Idea.* The centraliser of $a$ meets $H$ only in $e$, so it cannot be bigger than the index of $H$, which is $2$. Then the class of $a$ is at least half the group.
+
+  Let $G$ be finite, assume (i), fix $a \notin H$ and put $C = C_G(a)$. Step 1 of Proof A gives $C \cap H = \lbrace e \rbrace$. The product formula ([[grp.cosets.product-formula]]) gives $|CH| = |C|\,|H|/|C \cap H| = |C|\,|H|$, and $CH \subseteq G$, so $|C|\,|H| \le |G| = 2|H|$ and $|C| \le 2$. Hence $|\mathrm{cl}_G(a)| = |G|/|C| \ge |G|/2 = |G \setminus H|$. By Part 1, $\mathrm{cl}_G(a) \subseteq G \setminus H$; a subset at least as large as the finite set containing it is that set. So $\mathrm{cl}_G(a) = G \setminus H$. $\blacksquare$
+source:
+  path: lessons/groups/actions/11-classes-and-subgroups.md
+  first: 298
+  last: 309
+cited_uses:
+- atom: grp.actions.class-size-is-centraliser-index
+  citation: '[[grp.cosets.product-formula]], [[grp.actions.class-size-is-centraliser-index]], and Step
+    1 and Part 1 of Proof A.'
+- atom: grp.cosets.product-formula
+  citation: '[[grp.cosets.product-formula]], [[grp.actions.class-size-is-centraliser-index]], and Step
+    1 and Part 1 of Proof A.'
+legacy_target: grp.actions.complement-of-index-two-is-one-class
+references:
+- grp.actions.class-size-is-centraliser-index
+- grp.cosets.product-formula
+- tech.compare-sizes-to-force-equality
+annotations:
+  uses_note:
+  - '[[grp.cosets.product-formula]], [[grp.actions.class-size-is-centraliser-index]], and Step 1 and Part
+    1 of Proof A.'
+  packaging:
+  - Direct; the end is an inclusion between finite sets, the smaller at least as large as the larger ([[tech.compare-sizes-to-force-equality]]).

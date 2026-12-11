@@ -1,0 +1,20 @@
+id: grp.products.eg-polynomials-and-power-series
+kind: example
+cluster: products
+status: draft
+body: '**Example (polynomials and power series).** Under addition, the polynomial ring $\mathbb{Z}[x]$
+  is the direct sum of countably many copies of $\mathbb{Z}$, and the ring of formal power series $\mathbb{Z}[[x]]$
+  is the direct product. Index the copies by $\lbrace 0, 1, 2, \dots \rbrace$. A power series $\sum_{n
+  \ge 0} c_n x^n$ is exactly its sequence of coefficients $(c_0, c_1, c_2, \dots)$, every sequence occurs,
+  and power series are added coefficient by coefficient; so $c \mapsto \sum c_n x^n$ is an isomorphism
+  from $\prod_{n \ge 0} \mathbb{Z}$ onto $(\mathbb{Z}[[x]], +)$. It carries the sequences of finite support
+  onto the polynomials. By [[grp.products.cardinality-of-products]], $\mathbb{Z}[x]$ is countable and
+  $\mathbb{Z}[[x]]$ is not. The multiplication of the two rings is not componentwise ($x \cdot x = x^2$,
+  while componentwise the product of $(0, 1, 0, \dots)$ with itself is $(0, 1, 0, \dots)$); only the additive
+  groups are the sum and the product.'
+source:
+  path: lessons/groups/products/06-infinite-products-and-direct-sums.md
+  first: 429
+  last: 431
+references:
+- grp.products.cardinality-of-products

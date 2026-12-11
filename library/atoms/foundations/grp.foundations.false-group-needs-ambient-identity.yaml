@@ -1,0 +1,19 @@
+id: grp.foundations.false-group-needs-ambient-identity
+kind: refuted-claim
+cluster: foundations
+status: draft
+body: |-
+  **False: "a subset of a monoid that is a group under the restricted operation contains the identity of the monoid".** In particular, false: "a set of residues modulo $n$ that is a group under multiplication modulo $n$ contains $1$".
+
+  *Why it is tempting.* Inside a group it is true ([[grp.foundations.subgroup-identity]]), and the residues modulo $n$ under multiplication form a monoid with identity $1$ that looks much like a group.
+source:
+  path: lessons/groups/foundations/07-subgroups.md
+  first: 485
+  last: 499
+references:
+- grp.foundations.subgroup-identity
+relations:
+- relation: contrasts-with
+  target: grp.foundations.subgroup-identity
+  reason: Inside a group, a subset that is a group under the restricted product has the identity of the
+    group; inside a monoid it need not, because the proof cancels in the ambient structure.

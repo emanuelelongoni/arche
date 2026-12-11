@@ -1,0 +1,36 @@
+id: x.grp.abelian.divisible.02.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** $\overline{17/90} = \overline{1/2} + \overline{8/9} + \overline{4/5}$.
+
+  The order of $x = \overline{17/90}$ is $90 = 2 \cdot 9 \cdot 5$. Following the proof of [[grp.abelian.torsion-primary-decomposition]], put $q_1 = 45$, $q_2 = 10$, $q_3 = 18$. Then $1 = 1 \cdot 45 - 8 \cdot 10 + 2 \cdot 18$, and the components are
+
+  $$45x = \overline{765/90} = \overline{1/2} , \qquad -80x = \overline{-1360/90} = \overline{8/9} , \qquad 36x = \overline{612/90} = \overline{4/5} ,$$
+
+  since $765 = 8 \cdot 90 + 45$, $-1360 = -16 \cdot 90 + 80$ and $612 = 6 \cdot 90 + 72$.
+
+  *Check.* $\tfrac12 + \tfrac89 + \tfrac45 = \tfrac{45 + 80 + 72}{90} = \tfrac{197}{90} = 2 + \tfrac{17}{90}$. The components are unique, so any other method (for instance solving $17 \equiv 45a + 10b + 18c \pmod{90}$ one prime power at a time) gives the same three fractions.
+source:
+  path: lessons/groups/abelian/11-divisible.md
+  first: 708
+  last: 729
+solves: x.grp.abelian.divisible.02
+techniques:
+- atom: tech.argue-one-prime-at-a-time
+  citation: '[[tech.bezout-on-exponents]], [[tech.argue-one-prime-at-a-time]].'
+- atom: tech.bezout-on-exponents
+  citation: '[[tech.bezout-on-exponents]], [[tech.argue-one-prime-at-a-time]].'
+references:
+- grp.abelian.primary-decomposition.proof-bezout-idempotents
+- grp.abelian.torsion-primary-decomposition
+- grp.products.crt
+- tech.argue-one-prime-at-a-time
+- tech.bezout-on-exponents
+annotations:
+  technique_note:
+  - '[[tech.bezout-on-exponents]], [[tech.argue-one-prime-at-a-time]].'
+  related_uses:
+  - '[[grp.abelian.primary-decomposition.proof-bezout-idempotents]]; [[grp.products.crt]], which is this
+    computation in a cyclic group.'

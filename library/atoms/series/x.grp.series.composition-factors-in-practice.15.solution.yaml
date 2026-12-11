@@ -1,0 +1,24 @@
+id: x.grp.series.composition-factors-in-practice.15.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Answer.** (a) $315$. (b) $186$. (c) $108$. (d) $4$.
+
+  (a) and (b) by part 2 of [[grp.series.counting-composition-series]]: $1 \cdot 3 \cdot 7 \cdot 15 = 315$ and $1 \cdot 6 \cdot 31 = 186$. (d) is $3 + 1 = 4$. (c) $C_{10} \times C_{10} \cong (C_2 \times C_2) \times (C_5 \times C_5)$, by $C_{10} \cong C_2 \times C_5$ ([[grp.products.crt]]); the two parts have coprime orders $4$ and $25$, lengths $2$ and $2$, and $3$ and $6$ composition series, so part 3 gives $\binom{4}{2} \cdot 3 \cdot 6 = 108$.
+source:
+  path: lessons/groups/series/06-composition-factors-in-practice.md
+  first: 832
+  last: 847
+solves: x.grp.series.composition-factors-in-practice.15
+techniques: []
+references:
+- grp.products.crt
+- grp.series.counting-composition-series
+- x.grp.series.composition-series.11
+annotations:
+  technique_note:
+  - None from the registry. Each part evaluates the formulas of the counting theorem.
+  related_uses:
+  - '[[x.grp.series.composition-series.11]] counts $C_p \times C_p$ and $C_{p^a q^b}$; Exercise 4 counts
+    a non-elementary abelian group, where the formulas do not apply directly.'

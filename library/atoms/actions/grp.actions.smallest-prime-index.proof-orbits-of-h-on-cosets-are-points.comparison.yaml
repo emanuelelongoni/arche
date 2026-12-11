@@ -1,0 +1,26 @@
+id: grp.actions.smallest-prime-index.proof-orbits-of-h-on-cosets-are-points.comparison
+kind: comparison
+cluster: actions
+status: draft
+body: |-
+  **Comparing the two proofs.** Both start from the action on the cosets of $H$, and both end with the same piece of arithmetic: a number greater than $1$ that divides $|G|$ is at least $p$. They differ in what that number is. In Proof A it is the order of a group of permutations, $[H : N]$, and the bound on it comes from the order of a symmetric group. In Proof B it is the size of an orbit, and the bound on it comes from counting the cosets that are left. So Proof A needs the homomorphism to $S_p$, the first isomorphism theorem and Lagrange's theorem in $S_p$; Proof B needs only that the orbits partition the cosets, the orbit–stabiliser theorem and Lagrange's theorem for $H \le G$, with no homomorphism and no symmetric group.
+
+  What each shows that the other hides. Proof A passes through a statement that is true without any hypothesis on primes: for any finite subgroup $H$ of finite index $n$, $[H : N]$ divides $\gcd(|H|, (n-1)!)$. That statement still gives information when the squeeze does not reach $1$ (Exercises 7 and 8), and it is the form used in the second proof of [[grp.actions.small-primes-missing-from-h]] and in [[grp.actions.eg-normal-by-core-arithmetic]]. The other theorems of this lesson use part 2 instead, the image in $S_n$ or the divisibility of $[G : N]$ by $n!$, and in three of them, [[grp.actions.index-three]], [[grp.actions.core-nontrivial-criterion]] and [[grp.actions.power-lands-in-subgroup]], $H$ may be infinite, where $|H|$ has no meaning. Proof B shows what normality means for the action: $H$ is normal exactly when $H$ fixes every coset of $H$. For a finite subgroup $H$, the cosets fixed by $H$ are the cosets $aH$ with $a$ in the normaliser of $H$, since $a^{-1}Ha \subseteq H$ forces $a^{-1}Ha = H$ when $H$ is finite. Counting those fixed cosets is how the lesson on the fixed-point congruence ([[grp.actions.fixed-point-congruence]]) shows that normalisers grow in a group of prime power order.
+
+  Which generalises. Each proof yields, with only $p$ replaced by $n$ and $|G|$ by $|H|$, the statement that a finite subgroup $H$ of index $n$ is normal as soon as no prime smaller than $n$ divides $|H|$; that is [[grp.actions.small-primes-missing-from-h]], proved below in both ways. In that statement $G$ is finite too, of order $n\,|H|$; what is gained is that $n$ may be composite. For a prime $n$ nothing is gained, since the hypothesis on $|H|$ then makes $n$ the smallest prime dividing $|G| = n\,|H|$. Part 3 of [[grp.actions.n-factorial]], on which Proof A rests, holds for infinite $G$ as well, but the squeeze that follows it needs $|H|$ to be finite. Proof B is the first instance of a method that returns in the proofs of the Sylow theorems, where a subgroup other than $H$ is made to act on the cosets of $H$ ([[grp.sylow.conjugacy]]). If part 3 is taken from its second proof, the two proofs meet: there $H$ acts on the $p - 1$ cosets other than itself; Proof A looks at the group of permutations this gives, and Proof B at its orbits. So they share their set-up and differ in what they measure, the order of the image or the sizes of the orbits; that difference is why Proof B needs no symmetric group, and it is the reason for counting them as two ideas.
+source:
+  path: lessons/groups/actions/05-n-factorial.md
+  first: 240
+  last: 259
+source_proof_group:
+- grp.actions.smallest-prime-index.proof-index-of-core-divides-p-minus-one-factorial
+- grp.actions.smallest-prime-index.proof-orbits-of-h-on-cosets-are-points
+references:
+- grp.actions.core-nontrivial-criterion
+- grp.actions.eg-normal-by-core-arithmetic
+- grp.actions.fixed-point-congruence
+- grp.actions.index-three
+- grp.actions.n-factorial
+- grp.actions.power-lands-in-subgroup
+- grp.actions.small-primes-missing-from-h
+- grp.sylow.conjugacy

@@ -1,0 +1,32 @@
+id: grp.order.well-defined-operation.proof-product-relation
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof B that (a) and (b) are equivalent: an operation is a map on a quotient of $X \times X$.**
+
+  *Idea.* A binary operation on $X/{\sim}$ is a map out of the set of pairs of classes, and the pairs of classes are the classes of a relation on $X \times X$. So the theorem on maps on classes, applied once to $X \times X$, gives the equivalence of (a) and (b).
+
+  On $X \times X$ let $(x, y) \approx (x', y')$ when $x \sim x'$ and $y \sim y'$. Each of the three properties of an equivalence relation holds in each entry, so $\approx$ is an equivalence relation. Let $p : X \times X \to (X/{\sim}) \times (X/{\sim})$ be $p(x, y) = ([x], [y])$.
+
+  *$p$ induces a bijection $\theta : (X \times X)/{\approx} \to (X/{\sim}) \times (X/{\sim})$.* By [[grp.order.classes-equal-or-disjoint]], $p(x, y) = p(x', y')$ exactly when $x \sim x'$ and $y \sim y'$, that is when $(x, y) \approx (x', y')$; so $\approx$ is exactly the kernel of $p$. The map $p$ is surjective, because every class has a representative. By [[grp.order.well-defined-map]], statements 1 to 3, $p$ induces a map $\theta$ with $\theta([(x, y)]) = ([x], [y])$, which is injective and surjective.
+
+  *The equivalence.* Let $h : X \times X \to X/{\sim}$ be $h(x, y) = [xy]$. An operation as in (a) is a map $\mu : (X/{\sim}) \times (X/{\sim}) \to X/{\sim}$ with $\mu([x], [y]) = [xy]$ for all $x, y$, that is with $\mu \circ \theta \circ \pi_{\approx} = h$, where $\pi_\approx$ is the projection of $X \times X$. Since $\theta$ is a bijection, $\mu \mapsto \mu \circ \theta$ is a bijection from such maps $\mu$ to maps $\nu : (X \times X)/{\approx} \to X/{\sim}$ with $\nu \circ \pi_\approx = h$. By [[grp.order.well-defined-map]], such a $\nu$ exists, and is then unique, if and only if $h$ is constant on the classes of $\approx$: $x \sim x'$ and $y \sim y'$ imply $[xy] = [x'y']$. That is condition (b). $\blacksquare$
+source:
+  path: lessons/groups/order/03-well-defined-map.md
+  first: 247
+  last: 262
+cited_uses:
+- atom: grp.order.classes-equal-or-disjoint
+  citation: '[[grp.order.well-defined-map]], [[grp.order.classes-equal-or-disjoint]].'
+- atom: grp.order.well-defined-map
+  citation: '[[grp.order.well-defined-map]], [[grp.order.classes-equal-or-disjoint]].'
+legacy_target: grp.order.well-defined-operation
+references:
+- grp.order.classes-equal-or-disjoint
+- grp.order.well-defined-map
+annotations:
+  uses_note:
+  - '[[grp.order.well-defined-map]], [[grp.order.classes-equal-or-disjoint]].'
+  packaging:
+  - 'Direct: a reduction to the theorem on maps on classes.'

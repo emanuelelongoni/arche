@@ -1,0 +1,25 @@
+id: grp.order.maximal-with-respect-to
+kind: definition
+cluster: order
+status: draft
+body: |-
+  **Definition (maximal with respect to a property; closed under unions of chains).** Let $G$ be a group.
+
+  - If $\Phi$ is a property that a subgroup of $G$ may or may not have, a subgroup $H$ is *maximal with respect to $\Phi$* if $H$ has $\Phi$ and no subgroup $K$ with $H \subsetneq K$ has $\Phi$. That is, $H$ is a maximal element ([[grp.order.extremal-elements]]) of the set of subgroups with $\Phi$, ordered by inclusion.
+  - A *maximal subgroup* of $G$ is a subgroup maximal with respect to being proper: $M \ne G$, and no subgroup lies strictly between $M$ and $G$ ([[grp.foundations.maximal-subgroup]]).
+  - A *maximal normal subgroup* of $G$ is a subgroup maximal with respect to being proper and normal: $N \trianglelefteq G$, $N \ne G$, and there is no normal subgroup $K$ with $N \subsetneq K \subsetneq G$.
+  - For $x \in G$, a subgroup is *maximal with respect to avoiding $x$* if it does not contain $x$ and every subgroup strictly containing it contains $x$.
+
+  Let $S$ be a set and $\mathcal{F}$ a family of subsets of $S$, ordered by inclusion. $\mathcal{F}$ is *closed under unions of chains* if $\bigcup \mathcal{C} \in \mathcal{F}$ for every chain $\mathcal{C}$ in $\mathcal{F}$. A property $\Phi$ of subgroups of $G$ *passes to unions of chains* if the subgroups with $\Phi$ form such a family: the union of every chain of subgroups with $\Phi$ has $\Phi$ (it is a subgroup in any case, by [[grp.order.union-of-chain-of-subgroups]]).
+
+  Two warnings. A maximal normal subgroup need not be a maximal subgroup ([[grp.order.false-maximal-normal-is-maximal]]): the condition compares it only with normal subgroups. And a subgroup maximal with respect to $\Phi$ need not be the only one, nor contain every subgroup with $\Phi$ ([[grp.order.false-maximal-avoiding-unique]]).
+source:
+  path: lessons/groups/order/07-zorn.md
+  first: 154
+  last: 165
+references:
+- grp.foundations.maximal-subgroup
+- grp.order.extremal-elements
+- grp.order.false-maximal-avoiding-unique
+- grp.order.false-maximal-normal-is-maximal
+- grp.order.union-of-chain-of-subgroups

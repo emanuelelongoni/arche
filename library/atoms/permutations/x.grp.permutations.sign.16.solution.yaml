@@ -1,0 +1,31 @@
+id: x.grp.permutations.sign.16.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answer.** (a) $2$. (b) $4$. (c) $2$. (d) $2$ if $m$ is even, $1$ if $m$ is odd.
+
+  (a), (b), (d). These groups are abelian, so by [[grp.permutations.sign-is-unique]] the homomorphisms from $S_n$ correspond to the elements $a$ with $a^2$ equal to the identity. Write the groups additively. In $C_{12}$ these are $0$ and $6$. In $C_2 \times C_2$ every element satisfies $a + a = 0$, so all four. In $C_m$ the solutions of $2a \equiv 0 \pmod m$ are $0$, and $m/2$ when $m$ is even.
+
+  (c) $Q_8$ is not abelian, so the uniqueness theorem does not apply directly. Let $\varphi : S_n \to Q_8$ be a homomorphism. For a transposition $\tau$, $\varphi(\tau)^2 = \varphi(\tau^2) = 1$, and the only elements of $Q_8$ with square $1$ are $1$ and $-1$. Both commute with every element of $Q_8$. Every transposition is $\pi\,(1\,2)\,\pi^{-1}$ for some $\pi$ ([[grp.permutations.conjugacy-is-cycle-type]]), so $\varphi(\tau) = \varphi(\pi)\varphi((1\,2))\varphi(\pi)^{-1} = \varphi((1\,2))$, the last step because $\varphi((1\,2))$ is $\pm 1$ and commutes with $\varphi(\pi)$. So $\varphi$ takes one value $z \in \lbrace 1, -1 \rbrace$ on all transpositions, and since they generate $S_n$ ([[grp.permutations.generators-of-sn]]), $\varphi$ is determined by $z$. Both values occur: $z = 1$ gives the trivial homomorphism, and $z = -1$ gives $\sigma \mapsto \operatorname{sgn}(\sigma)$, read as an element of the subgroup $\lbrace 1, -1 \rbrace$ of $Q_8$. So there are exactly $2$.
+source:
+  path: lessons/groups/permutations/05-sign.md
+  first: 911
+  last: 930
+solves: x.grp.permutations.sign.16
+techniques:
+- atom: tech.pin-down-a-map-by-generator-images
+  citation: '[[tech.pin-down-a-map-by-generator-images]].'
+references:
+- grp.homs.eg-homomorphisms-out-of-s3
+- grp.permutations.conjugacy-is-cycle-type
+- grp.permutations.generators-of-sn
+- grp.permutations.sign-is-unique
+- tech.pin-down-a-map-by-generator-images
+annotations:
+  technique_note:
+  - '[[tech.pin-down-a-map-by-generator-images]].'
+  related_uses:
+  - The same count, done for every abelian target, is the proof of [[grp.permutations.sign-is-unique]];
+    the homomorphisms out of $S_3$ to every small group are listed in [[grp.homs.eg-homomorphisms-out-of-s3]];
+    Exercise 17 uses the count with target $\lbrace 1, -1 \rbrace$.

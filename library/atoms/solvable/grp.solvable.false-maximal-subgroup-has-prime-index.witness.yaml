@@ -1,0 +1,18 @@
+id: grp.solvable.false-maximal-subgroup-has-prime-index.witness
+kind: witness
+cluster: solvable
+status: draft
+body: |-
+  $S_3 = \lbrace g \in S_4 : g(4) = 4 \rbrace$ in $S_4$, of index $4$ ([[grp.solvable.eg-maximal-subgroups-of-s4]]). A smaller one is $\langle (1\,2\,3) \rangle$ in $A_4$, also of index $4$: a subgroup strictly between it and $A_4$ would have order $6$, and $A_4$ has none ([[grp.permutations.a4-no-subgroup-of-order-6]]). The maximal subgroups of $A_4$ are $V_4$, of index $3$, and the four subgroups of order $3$, of index $4$. $A_4$ is a smallest witness: the index of a maximal subgroup $M$ of a solvable group is the order of a minimal normal subgroup of $G/K$, $K$ the core of $M$ ([[grp.solvable.maximal-subgroup-prime-power-index]]), so a non-prime index forces a minimal normal subgroup of non-prime order in $G/K$, and by the smallest-witness argument of [[grp.solvable.false-minimal-normal-subgroup-is-cyclic]], applied to the solvable group $G/K$, $|G| \ge |G/K| \ge 12$.
+
+  *Where the argument fails.* The proofs give $[G:M] = |N|$ for an elementary abelian $N$ of order $p^d$, and nothing forces $d = 1$. Here $N = V_4$ (in $A_4$ and in $S_4$) has $d = 2$.
+source:
+  path: lessons/groups/solvable/06-minimal-normal-and-maximal-subgroups.md
+  first: 397
+  last: 405
+refutes: grp.solvable.false-maximal-subgroup-has-prime-index
+references:
+- grp.permutations.a4-no-subgroup-of-order-6
+- grp.solvable.eg-maximal-subgroups-of-s4
+- grp.solvable.false-minimal-normal-subgroup-is-cyclic
+- grp.solvable.maximal-subgroup-prime-power-index

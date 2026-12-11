@@ -1,0 +1,47 @@
+id: x.grp.linear.projective-space.18.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **Answer.** (a) $|D| = 8$ and $D \cong D_4$, the dihedral group of order $8$. (b) One point and one line. (c) $21$.
+
+  (a) A matrix fixes $\langle e_1 \rangle$ and $\langle e_1, e_2 \rangle$ exactly when it is upper triangular; over $\mathbb{F}_2$ the diagonal entries of an invertible triangular matrix are $1$. So $D = U_3(\mathbb{F}_2)$, with $2^3 = 8$ elements, the Heisenberg group over $\mathbb{F}_2$, which is isomorphic to $D_4$ ([[grp.linear.eg-heisenberg-over-f2-is-d4]]).
+
+  (b) A point fixed by $D$ is a vector $v$ with $gv = v$ for all $g \in D$. From $E_{12}(1)v = v$ we get $v_2 = 0$, and from $E_{23}(1)v = v$ we get $v_3 = 0$; so $v = 100$, and $100$ is fixed by $D$. For lines use statement 1 of [[grp.linear.points-and-hyperplanes]]: $g$ fixes $\ker f$ exactly when $g^{-T}$ fixes $f^T$. The matrices $g^{-T}$, $g \in D$, are the lower triangular ones; a vector fixed by $E_{21}(1)$ and $E_{32}(1)$ has $v_1 = 0$ and $v_2 = 0$, so it is $001$. So the only line fixed by $D$ is the kernel of the form $x_3$, which is $\lbrace 100, 010, 110 \rbrace$.
+
+  (c) $|G| = 168 = 8 \cdot 21$, so $D$ is a Sylow $2$-subgroup. Call a pair (point, line through it) a *flag*; there are $7 \cdot 3 = 21$ flags. $G$ is transitive on flags: for a flag $(y, m)$ choose a basis $v_1, v_2, v_3$ with $y = \langle v_1 \rangle$ and $m = \langle v_1, v_2 \rangle$; the matrix with these columns carries the flag of $D$ to $(y, m)$. So the stabilisers of the flags are the conjugates of $D$ ([[grp.actions.stabilisers-conjugate]]), and by [[grp.sylow.conjugacy]] they are all the Sylow $2$-subgroups. By (b), applied to each conjugate, a flag stabiliser fixes only the point and the line of its own flag, so different flags have different stabilisers. Hence there are exactly $21$ Sylow $2$-subgroups. (This agrees with [[grp.sylow.counting]]: $21$ is odd and divides $21$.)
+source:
+  path: lessons/groups/linear/07-projective-space.md
+  first: 968
+  last: 991
+solves: x.grp.linear.projective-space.18
+techniques:
+- atom: tech.duality-by-transpose
+  citation: '[[tech.stabilise-a-flag]]; [[tech.interpret-the-fixed-points]] (a fixed flag of a subgroup
+    means the subgroup lies in that flag''s stabiliser); [[tech.duality-by-transpose]] in (b).'
+- atom: tech.interpret-the-fixed-points
+  citation: '[[tech.stabilise-a-flag]]; [[tech.interpret-the-fixed-points]] (a fixed flag of a subgroup
+    means the subgroup lies in that flag''s stabiliser); [[tech.duality-by-transpose]] in (b).'
+- atom: tech.stabilise-a-flag
+  citation: '[[tech.stabilise-a-flag]]; [[tech.interpret-the-fixed-points]] (a fixed flag of a subgroup
+    means the subgroup lies in that flag''s stabiliser); [[tech.duality-by-transpose]] in (b).'
+references:
+- grp.actions.stabilisers-conjugate
+- grp.linear.eg-heisenberg-over-f2-is-d4
+- grp.linear.flag-action
+- grp.linear.p-subgroups-fix-a-vector
+- grp.linear.points-and-hyperplanes
+- grp.sylow.conjugacy
+- grp.sylow.counting
+- grp.sylow.sylow-of-gl
+- tech.duality-by-transpose
+- tech.interpret-the-fixed-points
+- tech.stabilise-a-flag
+annotations:
+  technique_note:
+  - '[[tech.stabilise-a-flag]]; [[tech.interpret-the-fixed-points]] (a fixed flag of a subgroup means
+    the subgroup lies in that flag''s stabiliser); [[tech.duality-by-transpose]] in (b).'
+  related_uses:
+  - For every $q$ the unitriangular group is a Sylow $p$-subgroup of $GL_n(\mathbb{F}_q)$ and the Sylow
+    $p$-subgroups correspond to the complete flags ([[grp.sylow.sylow-of-gl]], [[grp.linear.flag-action]]);
+    that a $p$-subgroup fixes a point at all is [[grp.linear.p-subgroups-fix-a-vector]].

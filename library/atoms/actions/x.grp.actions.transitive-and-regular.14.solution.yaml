@@ -1,0 +1,34 @@
+id: x.grp.actions.transitive-and-regular.14.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  (a) Let $H$ be a subgroup with an element $h \ne 1$. If $h = -1$ we are done. Otherwise $h$ is one of $\pm i, \pm j, \pm k$, and $h^2 = (\pm 1)^2 \cdot i^2$ (or $j^2$, $k^2$) $= -1$, using that $-1$ commutes with everything. So $-1 = h^2 \in H$.
+
+  (b) $Q_8$ is not abelian because $ij = k \ne -k = ji$. Let $Q_8$ act faithfully and transitively on $X$, and let $x \in X$. Suppose $G_x \ne \lbrace 1 \rbrace$. By (a), $-1 \in G_x$. For any $y \in X$, transitivity gives $g$ with $y = g \cdot x$, and $G_y = g G_x g^{-1}$ by [[grp.actions.stabilisers-conjugate]], which contains $g (-1) g^{-1} = -1$. So $-1$ fixes every point, against faithfulness. Hence $G_x = \lbrace 1 \rbrace$, and the action is regular by [[grp.actions.regular-criteria]] (part 2, (b) implies (a)).
+
+  (c) Let $Q_8$ act faithfully on $X$. If every stabiliser were different from $\lbrace 1 \rbrace$, each would contain $-1$ by (a), and $-1$ would fix every point, against faithfulness. So some point $x$ has $G_x = \lbrace 1 \rbrace$, and by [[grp.actions.orbit-stabiliser-finite-count]] its orbit has $8$ points. Hence $|X| \ge 8$. $\blacksquare$
+
+  So although $Q_8$ is isomorphic to a subgroup of $S_8$ (by its action on itself), it is not isomorphic to a subgroup of $S_n$ for any $n < 8$.
+source:
+  path: lessons/groups/actions/03-transitive-and-regular.md
+  first: 750
+  last: 773
+solves: x.grp.actions.transitive-and-regular.14
+techniques: []
+references:
+- grp.actions.abelian-faithful-transitive-is-regular
+- grp.actions.n-factorial
+- grp.actions.orbit-stabiliser-finite-count
+- grp.actions.regular-criteria
+- grp.actions.stabilisers-conjugate
+- grp.cosets.dedekind-group
+- grp.zoo.q8
+annotations:
+  technique_note:
+  - None from the registry. The solution finds one element that lies in every non-trivial subgroup, so
+    in every non-trivial stabiliser, and that element is in the kernel.
+  related_uses:
+  - In $Q_8$ every subgroup is normal ([[grp.zoo.q8]], [[grp.cosets.dedekind-group]]), so Proof A of [[grp.actions.abelian-faithful-transitive-is-regular]]
+    gives (b) directly. A faithful action on $n$ points is an embedding into $S_n$, which is the use made
+    of actions in [[grp.actions.n-factorial]].

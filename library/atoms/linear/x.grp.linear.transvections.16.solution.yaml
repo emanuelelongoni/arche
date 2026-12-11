@@ -1,0 +1,26 @@
+id: x.grp.linear.transvections.16.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **Marking.** Many answers to (a) are correct; a rule checks the determinant and the reduction. The argument in (b) is read by a person.
+
+  (a) The pair wrote $\mathrm{diag}(2, 3) = E_{21}(4) E_{12}(3) E_{21}(2) E_{12}(1)$ over $\mathbb{F}_5 = \mathbb{Z}/5$. The same product over $\mathbb{Z}$ is: $E_{21}(2) E_{12}(1)$ with rows $(1, 1)$, $(2, 3)$; then $E_{12}(3)$ gives $(7, 10)$, $(2, 3)$; then $E_{21}(4)$ gives $(7, 10)$, $(30, 43)$. Its determinant is $301 - 300 = 1$, and modulo $5$ it is $\mathrm{diag}(2, 3)$. A smaller answer is the matrix with rows $(2, 5)$ and $(5, 13)$, of determinant $26 - 25 = 1$.
+
+  (b) If $A$ and $A^{-1}$ have integer entries, then $\det A \cdot \det A^{-1} = 1$ with both factors integers, so $\det A = \pm 1$. The reduction of $A$ then has determinant $\pm 1$ modulo $5$. But $\mathrm{diag}(2, 1) \in GL_2(\mathbb{Z}/5)$ has determinant $2$, which is neither $1$ nor $-1 = 4$.
+source:
+  path: lessons/groups/linear/04-transvections.md
+  first: 799
+  last: 818
+solves: x.grp.linear.transvections.16
+techniques: []
+references:
+- grp.linear.eg-integer-matrices
+- grp.linear.false-order-formula-over-z-mod-m
+- grp.linear.sl2-over-the-integers
+annotations:
+  technique_note:
+  - None from the registry. Part (a) lifts a known factorisation, which is the proof of [[grp.linear.sl2-over-the-integers]]
+    in one instance; part (b) compares determinants.
+  related_uses:
+  - '[[grp.linear.sl2-over-the-integers]]; [[grp.linear.eg-integer-matrices]]; [[grp.linear.false-order-formula-over-z-mod-m]].'

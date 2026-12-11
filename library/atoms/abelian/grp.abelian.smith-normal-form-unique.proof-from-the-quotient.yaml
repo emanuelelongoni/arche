@@ -1,0 +1,34 @@
+id: grp.abelian.smith-normal-form-unique.proof-from-the-quotient
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **Proof B that $A$ has exactly one Smith normal form: the matrix determines the group, and the group determines the matrix.**
+
+  *Idea.* A Smith normal form of $A$ describes the group $\mathbb{Z}^n / R(A)$, which does not depend on the choice of $P$ and $Q$. The invariants of that group are unique, and they determine the diagonal.
+
+  This proves only the last claim of part 2, that $A$ has exactly one Smith normal form. It does not give part 1 or the formula $\Delta_k(A) = d_1 \cdots d_k$; those come from Proof A.
+
+  Let $D = PAQ$ and $D' = P'AQ'$ be Smith normal forms of $A$, with diagonal entries $d_1 \mid \cdots \mid d_r$ and $d'_1 \mid \cdots \mid d'_{r'}$. By part 2 of [[grp.abelian.quotient-from-the-diagonal]],
+
+  $$C_{d_1} \times \cdots \times C_{d_r} \times \mathbb{Z}^{n-r} \;\cong\; \mathbb{Z}^n / R(A) \;\cong\; C_{d'_1} \times \cdots \times C_{d'_{r'}} \times \mathbb{Z}^{n-r'} .$$
+
+  Remove the trivial factors $C_1$. The remaining entries greater than $1$ form divisor chains, so by [[grp.abelian.finitely-generated-invariants-unique]] $n - r = n - r'$, and the entries of $D$ greater than $1$ are those of $D'$, with the same multiplicities. So $r = r'$, and the number of entries equal to $1$ is the same in both; in a divisor chain of positive integers these come first. Hence $D = D'$. $\blacksquare$
+source:
+  path: lessons/groups/abelian/10-smith-normal-form.md
+  first: 372
+  last: 389
+cited_uses:
+- atom: grp.abelian.finitely-generated-invariants-unique
+  citation: '[[grp.abelian.quotient-from-the-diagonal]], [[grp.abelian.finitely-generated-invariants-unique]].'
+- atom: grp.abelian.quotient-from-the-diagonal
+  citation: '[[grp.abelian.quotient-from-the-diagonal]], [[grp.abelian.finitely-generated-invariants-unique]].'
+legacy_target: grp.abelian.smith-normal-form-unique
+references:
+- grp.abelian.finitely-generated-invariants-unique
+- grp.abelian.quotient-from-the-diagonal
+annotations:
+  uses_note:
+  - '[[grp.abelian.quotient-from-the-diagonal]], [[grp.abelian.finitely-generated-invariants-unique]].'
+  packaging:
+  - Direct, through the group $\mathbb{Z}^n / R(A)$.

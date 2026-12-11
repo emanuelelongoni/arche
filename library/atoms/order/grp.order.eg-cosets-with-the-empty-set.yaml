@@ -1,0 +1,20 @@
+id: grp.order.eg-cosets-with-the-empty-set
+kind: example
+cluster: order
+status: draft
+body: |-
+  **Example (cosets, with the empty set).** Let $\mathcal{F}$ be the family of all left cosets $gH$ of all subgroups $H \le G$, together with $\varnothing$. (Every left coset is also a right coset, of a conjugate subgroup: $gH = (gHg^{-1})g$. So the left and right versions give the same family.)
+
+  *It is intersection-closed.* $G = eG$ is in $\mathcal{F}$. Let $\mathcal{G}$ be a non-empty subfamily. If its intersection is empty, it is in $\mathcal{F}$. Otherwise take $x$ in the intersection; every member is then a non-empty coset $g_i H_i$ containing $x$, and a left coset of $H_i$ containing $x$ equals $x H_i$ ([[grp.cosets.coset-equality]]). Left multiplication by $x$ is a bijection of $G$, so it carries intersections to intersections: $\bigcap_i x H_i = x \bigcap_i H_i$, a coset of the subgroup $\bigcap_i H_i$.
+
+  *The closure.* Let $A$ be non-empty and $g \in A$. The least member containing $A$ is a non-empty coset containing $g$, so it has the form $gH$. And $A \subseteq gH$ exactly when $g^{-1}A \subseteq H$, where $g^{-1}A = \lbrace g^{-1}a : a \in A \rbrace$, exactly when $\langle g^{-1}A \rangle \le H$. So the least member containing $A$ is
+
+  $$g \langle g^{-1}A \rangle , \qquad \text{for any } g \in A ,$$
+
+  and the closure of $\varnothing$ is $\varnothing$. In $\mathbb{Z}$, the least coset containing $\lbrace 3, 7, 15 \rbrace$ is $3 + \langle 4, 12 \rangle = 3 + 4\mathbb{Z}$. The script checks the formula for every subset of $S_3$ and of $D_4$.
+source:
+  path: lessons/groups/order/10-closure-operator.md
+  first: 437
+  last: 447
+references:
+- grp.cosets.coset-equality

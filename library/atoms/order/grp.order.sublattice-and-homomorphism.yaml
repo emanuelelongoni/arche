@@ -1,0 +1,29 @@
+id: grp.order.sublattice-and-homomorphism
+kind: statement
+cluster: order
+status: draft
+body: |-
+  **Definition and theorem (sublattices and lattice homomorphisms).** Let $L$ and $M$ be lattices.
+
+  - A *sublattice* of $L$ is a subset $K \subseteq L$ such that $x \wedge y \in K$ and $x \vee y \in K$ whenever $x, y \in K$, the meet and join being those of $L$.
+  - A *lattice homomorphism* is a map $f \colon L \to M$ with $f(x \wedge y) = f(x) \wedge f(y)$ and $f(x \vee y) = f(x) \vee f(y)$ for all $x, y \in L$. A *lattice isomorphism* is a bijective lattice homomorphism.
+
+  1. A sublattice $K$ of $L$, with the order induced from $L$, is a lattice, and its meet and join are those of $L$ applied to elements of $K$.
+  2. A map $f \colon L \to M$ that preserves meets is order-preserving. So is a map that preserves joins.
+  3. The inverse of a lattice isomorphism is a lattice homomorphism.
+  4. A bijection $f \colon L \to M$ is a lattice isomorphism if and only if it is an order isomorphism.
+
+  A subset of $L$ that is a lattice in the induced order need not be a sublattice ([[grp.order.false-sublattice-is-subposet-lattice]]), and an order-preserving map between lattices, even a bijective one, need not be a lattice homomorphism ([[grp.order.false-monotone-is-homomorphism]]).
+source:
+  path: lessons/groups/order/09-lattice.md
+  first: 170
+  last: 182
+references:
+- grp.order.false-monotone-is-homomorphism
+- grp.order.false-sublattice-is-subposet-lattice
+relations:
+- relation: same-idea-as
+  target: grp.foundations.subgroup
+  reason: A sublattice is a subset closed under the two operations, as a subgroup is a subset closed under
+    product, inverse and identity, and a lattice homomorphism is a map preserving the operations; the
+    example on signatures sets lattices and groups side by side as algebras.

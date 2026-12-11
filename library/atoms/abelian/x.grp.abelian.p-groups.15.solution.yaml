@@ -1,0 +1,42 @@
+id: x.grp.abelian.p-groups.15.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  (a) By induction on $j$. For $j = 0$, $5 = 1 + 2^2 \cdot 1$. If $5^{2^j} = 1 + 2^{j+2} t$ with $t$ odd, then
+
+  $$5^{2^{j+1}} = \big(1 + 2^{j+2} t\big)^2 = 1 + 2^{j+3} t + 2^{2j+4} t^2 = 1 + 2^{j+3}\big(t + 2^{j+1} t^2\big),$$
+
+  and $t + 2^{j+1} t^2$ is odd because $t$ is odd and $2^{j+1} t^2$ is even.
+
+  (b) By (a) with $j = k - 2$, $5^{2^{k-2}} = 1 + 2^k t_{k-2} \equiv 1 \pmod{2^k}$, so the order of $5$ divides $2^{k-2}$. With $j = k - 3$, $5^{2^{k-3}} = 1 + 2^{k-1} t_{k-3}$ with $t_{k-3}$ odd, which is not $1$ modulo $2^k$; so the order does not divide $2^{k-3}$. Hence it is $2^{k-2}$.
+
+  (c) Every power of $5$ is $1$ modulo $4$, and $-1$ is $3$ modulo $4$, so $-1 \notin \langle 5 \rangle$. As $(-1)^2 = 1$, $\langle -1 \rangle$ has order $2$ and meets $\langle 5 \rangle$ only in $1$. So $\langle 5 \rangle \langle -1 \rangle$ has $2^{k-2} \cdot 2 = 2^{k-1} = |A|$ elements, and $A = \langle 5 \rangle \times \langle -1 \rangle$ by [[grp.products.internal-direct-product]].
+
+  (d) The classes $-1$, $2^{k-1} - 1$ and $2^{k-1} + 1$ are different from each other and from $1$ when $k \ge 3$, and each squares to $1$: $(2^{k-1} \pm 1)^2 = 2^{2k-2} \pm 2^k + 1 \equiv 1$, since $2k - 2 \ge k$. A cyclic group has at most one element of order $2$, since it has at most one subgroup of order $2$ ([[grp.foundations.subgroups-of-cyclic]]); so $A$ is not cyclic, and no element has order $2^{k-1}$. As every order divides $2^{k-1}$, the largest is at most $2^{k-2}$, and $5$ attains it. So $5$ is an element of largest order and $\langle -1 \rangle$ is one of the complements the splitting theorem promises.
+source:
+  path: lessons/groups/abelian/05-p-groups.md
+  first: 818
+  last: 846
+solves: x.grp.abelian.p-groups.15
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.recognise-a-product-from-inside]], in (c); [[tech.distinguish-by-an-invariant]], in
+    (d), where the number of elements of order $2$ tells $A$ apart from a cyclic group.'
+- atom: tech.recognise-a-product-from-inside
+  citation: '[[tech.recognise-a-product-from-inside]], in (c); [[tech.distinguish-by-an-invariant]], in
+    (d), where the number of elements of order $2$ tells $A$ apart from a cyclic group.'
+references:
+- grp.abelian.false-finite-unit-group-of-ring-cyclic
+- grp.foundations.subgroups-of-cyclic
+- grp.products.internal-direct-product
+- grp.zoo.units-mod-n
+- tech.distinguish-by-an-invariant
+- tech.recognise-a-product-from-inside
+annotations:
+  technique_note:
+  - '[[tech.recognise-a-product-from-inside]], in (c); [[tech.distinguish-by-an-invariant]], in (d), where
+    the number of elements of order $2$ tells $A$ apart from a cyclic group.'
+  related_uses:
+  - Exercise 17 does odd primes, where the answer is different; [[grp.abelian.false-finite-unit-group-of-ring-cyclic]]
+    uses the case $k = 3$; the family is on the data sheet [[grp.zoo.units-mod-n]].

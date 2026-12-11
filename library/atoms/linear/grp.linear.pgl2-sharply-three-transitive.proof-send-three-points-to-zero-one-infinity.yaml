@@ -1,0 +1,36 @@
+id: grp.linear.pgl2-sharply-three-transitive.proof-send-three-points-to-zero-one-infinity
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof A of sharp $3$-transitivity: move every triple to $(\infty, 0, 1)$.**
+
+  *Idea.* Write down a map carrying a given triple to the standard triple $(\infty, 0, 1)$, and check that only the identity fixes the standard triple. Every question about two triples then passes through the standard one.
+
+  *Only the identity fixes $\infty$, $0$ and $1$.* Let $g$ have rows $(a, b), (c, d)$ and fix the three points. Since $g \cdot \infty = \infty$, $c = 0$ (if $c \ne 0$ then $g \cdot \infty = a/c \in F$). Then $ad \ne 0$, as $\det g = ad$, and $g \cdot 0 = b/d$; since $g \cdot 0 = 0$, $b = 0$. Now $g \cdot 1 = a/d$, and $g \cdot 1 = 1$ gives $a = d$. So the matrix is $aI$, and $\pi(g)$ is the identity.
+
+  *Every triple can be moved to $(\infty, 0, 1)$.* Let $(z_1, z_2, z_3)$ be distinct points. First move $z_1$ to $\infty$: if $z_1 = \infty$ do nothing; otherwise apply $r : z \mapsto 1/(z - z_1)$, the matrix with rows $(0, 1)$ and $(1, -z_1)$, of determinant $-1$, which sends $z_1$ to $\infty$. The images $z_2' = r \cdot z_2$ and $z_3' = r \cdot z_3$ are distinct, because $r$ is injective, and both lie in $F$, because only $z_1$ goes to $\infty$. Then apply $s : z \mapsto (z - z_2')/(z_3' - z_2')$, the matrix with rows $(1, -z_2')$ and $(0, z_3' - z_2')$, of determinant $z_3' - z_2' \ne 0$. It fixes $\infty$ and sends $z_2'$ to $0$ and $z_3'$ to $1$. So $n_T = s r$ (or $s$ alone, if $z_1 = \infty$) sends $T = (z_1, z_2, z_3)$ to $(\infty, 0, 1)$.
+
+  *Existence and uniqueness for two triples.* Let $T$ and $T'$ be ordered triples of distinct points. Then $g = n_{T'}^{-1} n_T$ sends $T$ to $(\infty, 0, 1)$ and then to $T'$. If $g'$ also sends $T$ to $T'$, then $n_{T'} g' n_T^{-1}$ fixes $\infty$, $0$ and $1$, so it is the identity, and $g' = n_{T'}^{-1} n_T = g$.
+
+  *The formula.* For $z_1, z_2, z_3 \in F$, the map in statement 2 has matrix with rows $(z_3 - z_1,\ -z_2(z_3 - z_1))$ and $(z_3 - z_2,\ -z_1(z_3 - z_2))$, whose determinant is $(z_3 - z_1)(z_3 - z_2)(z_2 - z_1) \ne 0$. Its denominator vanishes at $z_1$, its numerator at $z_2$, and numerator and denominator agree at $z_3$; so it sends $(z_1, z_2, z_3)$ to $(\infty, 0, 1)$, and by uniqueness it is the element. When $z_1 = \infty$ the map $z \mapsto (z - z_2)/(z_3 - z_2)$ fixes $\infty$ and sends $z_2, z_3$ to $0, 1$. When $z_2 = \infty$ the map $z \mapsto (z_3 - z_1)/(z - z_1)$ sends $z_1, \infty, z_3$ to $\infty, 0, 1$; when $z_3 = \infty$ the map $z \mapsto (z - z_2)/(z - z_1)$ sends $z_1, z_2, \infty$ to $\infty, 0, 1$. Each is the general formula with the two factors containing $\infty$ deleted.
+
+  *The order.* Over $\mathbb{F}_q$, $PGL_2(\mathbb{F}_q)$ acts on the set of ordered triples of distinct points, which has $(q + 1)q(q - 1)$ elements, transitively and with trivial stabilisers, by statement 1. By [[grp.actions.orbit-stabiliser-finite-count]] its order is $(q + 1) q (q - 1) \cdot 1$. $\blacksquare$
+source:
+  path: lessons/groups/linear/06-projective-line.md
+  first: 203
+  last: 220
+cited_uses:
+- atom: grp.actions.orbit-stabiliser-finite-count
+  citation: '[[grp.linear.projective-line-action]], [[grp.actions.orbit-stabiliser-finite-count]].'
+- atom: grp.linear.projective-line-action
+  citation: '[[grp.linear.projective-line-action]], [[grp.actions.orbit-stabiliser]].'
+legacy_target: grp.linear.pgl2-sharply-three-transitive
+references:
+- grp.actions.orbit-stabiliser-finite-count
+- grp.linear.projective-line-action
+annotations:
+  uses_note:
+  - '[[grp.linear.projective-line-action]], [[grp.actions.orbit-stabiliser-finite-count]].'
+  packaging:
+  - 'Direct: an explicit normalising map, and uniqueness by comparing two candidates through it.'

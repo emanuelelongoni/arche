@@ -1,0 +1,25 @@
+id: tech.check-well-definedness.eg-projective-line
+kind: example
+cluster: techniques
+status: draft
+body: |-
+  **The projective group acts on lines.** *Serves* [[grp.linear.projective-groups]] and [[grp.linear.exceptional-isomorphisms]].
+
+  Let $F$ be a field and let $P$ be the set of lines through the origin in $F^2$. Write $\langle v \rangle$ for the line spanned by a non-zero vector $v$; then $\langle v \rangle = \langle v' \rangle$ exactly when $v' = \mu v$ with $\mu \ne 0$. Let $Z$ be the group of non-zero scalar matrices $\lambda I$, which is the centre of $GL_2(F)$ ([[grp.linear.centre-of-gl]]), and write $[A]$ for the coset $AZ$ in $PGL_2(F) = GL_2(F)/Z$. The rule
+
+  $$[A] \cdot \langle v \rangle = \langle A v \rangle$$
+
+  makes two choices at once: a matrix in the coset $[A]$ and a vector spanning the line. Change both: $A' = \lambda A$ and $v' = \mu v$. Then $A' v' = \lambda\mu\, Av$, and $\lambda\mu \ne 0$, so $\langle A'v' \rangle = \langle Av \rangle$. (Also $Av \ne 0$, because $A$ is invertible, so $\langle Av \rangle$ is a line.) The output is itself a class, and equality is checked as classes.
+
+  It is an action: $[I] \cdot \langle v \rangle = \langle v \rangle$, and $[A] \cdot ([B] \cdot \langle v \rangle) = \langle ABv \rangle = [AB] \cdot \langle v \rangle$, where $[A][B] = [AB]$ is the product in the quotient group. It is faithful. Suppose $A$ sends every line to itself. Then $A e_1 = \alpha e_1$, $A e_2 = \beta e_2$ and $A(e_1 + e_2) = \gamma (e_1 + e_2)$ for some scalars, where $e_1, e_2$ are the standard basis vectors. The last gives $\alpha e_1 + \beta e_2 = \gamma e_1 + \gamma e_2$, so $\alpha = \beta = \gamma$, and $A = \alpha I$ is scalar, so $[A]$ is the identity of $PGL_2(F)$.
+
+  Over the field $F_3$ with three elements: $F_3^2$ has $8$ non-zero vectors and each line contains $2$ of them, so $P$ has $4$ elements. $GL_2(F_3)$ has $(9 - 1)(9 - 3) = 48$ elements ([[grp.linear.order-of-gl]]) and $Z$ has $2$, so $PGL_2(F_3)$ has $24$. A faithful action on $4$ points is an injective homomorphism into $S_4$, which also has $24$ elements, so $PGL_2(F_3) \cong S_4$.
+source:
+  path: lessons/techniques/check-well-definedness.md
+  first: 152
+  last: 164
+references:
+- grp.linear.centre-of-gl
+- grp.linear.exceptional-isomorphisms
+- grp.linear.order-of-gl
+- grp.linear.projective-groups

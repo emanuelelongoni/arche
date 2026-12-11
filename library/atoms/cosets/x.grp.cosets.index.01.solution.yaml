@@ -1,0 +1,33 @@
+id: x.grp.cosets.index.01.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** (a) $6$. (b) $5$. (c) Infinite. (d) $4$. (e) $16$.
+
+  (a) $(1\,2\,3\,4)$ has order $4$, so the subgroup it generates has $4$ elements, and $[S_4 : \langle (1\,2\,3\,4) \rangle] = 24/4 = 6$ by [[grp.cosets.index]].
+
+  (b) The cosets of $10\mathbb{Z}$ in $2\mathbb{Z}$ are $r + 10\mathbb{Z}$ for the even residues $r = 0, 2, 4, 6, 8$: every even integer leaves one of these remainders on division by $10$. So the index is $5$. Equivalently, $10 = [\mathbb{Z} : 10\mathbb{Z}] = [\mathbb{Z} : 2\mathbb{Z}]\,[2\mathbb{Z} : 10\mathbb{Z}] = 2\,[2\mathbb{Z} : 10\mathbb{Z}]$ by the tower law.
+
+  (c) The cosets are the sets $\lbrace q, -q \rbrace$, one for each positive rational $q$, and there are infinitely many. (Statement 3 of the tower law gives the same: if the index were a finite $m$, then $|\mathbb{Q}^\times| = 2m$ would be finite.)
+
+  (d) By [[grp.cosets.eg-familiar-indices]] the index is the number of non-zero elements of $\mathbb{F}_5$, which is $4$.
+
+  (e) $U$ has $3$ elements, one for each $b$. $GL_2(\mathbb{F}_3)$ has $48$ elements: the first column is any of the $9 - 1 = 8$ non-zero vectors and the second any of the $9 - 3 = 6$ vectors off the line through the first. So the index is $48 / 3 = 16$.
+source:
+  path: lessons/groups/cosets/03-index.md
+  first: 334
+  last: 363
+solves: x.grp.cosets.index.01
+techniques: []
+references:
+- grp.cosets.eg-familiar-indices
+- grp.cosets.index
+- grp.linear.order-of-gl
+- grp.sylow.sylow-of-gl
+annotations:
+  technique_note:
+  - None from the registry. Each part reads off the cosets or divides two orders.
+  related_uses:
+  - The order of $GL_n(\mathbb{F}_p)$ is [[grp.linear.order-of-gl]]; the subgroup $U$ in (e) is a Sylow
+    $3$-subgroup of $GL_2(\mathbb{F}_3)$, since $48 = 16 \times 3$ ([[grp.sylow.sylow-of-gl]]).

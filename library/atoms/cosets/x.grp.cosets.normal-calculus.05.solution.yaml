@@ -1,0 +1,27 @@
+id: x.grp.cosets.normal-calculus.05.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** Step (5).
+
+  Step (4) speaks of classes *of $N$*: the class of $k$ in $N$ is $\lbrace y k y^{-1} : y \in N \rbrace$. In step (5), $x$ is conjugate to $k$ by $g$, which is an element of $G$ and need not lie in $N$. That $x$ itself lies in $N$ does not help: an element of $N$ that is conjugate to $k$ in $G$ need not be conjugate to $k$ in $N$. In $D_4$ with $N = \lbrace e, r^2, s, r^2 s \rbrace$ and $k = s$: the class of $s$ in the abelian group $N$ is $\lbrace s \rbrace$, while $x = r s r^{-1} = r^2 s$ lies in $N$ and is conjugate to $s$ in $D_4$.
+
+  Steps (1) and (6) frame the argument; (2) is condition 2 for $N$; (3) is true ([[grp.cosets.conjugation-preserves-structure]]) and unused; (4) is condition 5 of [[grp.cosets.normal-subgroup]] ("a union of conjugacy classes") applied in the group $N$.
+source:
+  path: lessons/groups/cosets/09-normal-calculus.md
+  first: 620
+  last: 644
+solves: x.grp.cosets.normal-calculus.05
+techniques: []
+references:
+- grp.cosets.conjugation-preserves-structure
+- grp.cosets.false-conjugate-in-subgroup
+- grp.cosets.false-normality-transitive
+- grp.cosets.normal-subgroup
+annotations:
+  technique_note:
+  - None from the registry. The solution separates "conjugate in $G$" from "conjugate in $N$", the distinction
+    that [[grp.cosets.false-conjugate-in-subgroup]] makes for elements.
+  related_uses:
+  - '[[grp.cosets.false-normality-transitive]], whose "Where the argument fails" is the same gap; [[grp.cosets.false-conjugate-in-subgroup]].'

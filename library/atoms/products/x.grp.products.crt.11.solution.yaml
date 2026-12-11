@@ -1,0 +1,28 @@
+id: x.grp.products.crt.11.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** A, B, C, D, E, F. Lines X and Y do not belong.
+
+  Line A proves the "only if" direction. Lines B and C build a solution from Bezout's identity $um + vn = g$ ([[grp.foundations.lattice-of-z]]); C uses $um = g - vn$. Line D reduces "being a solution" to two divisibilities, using that $x \equiv a$ and $x_0 \equiv a$ modulo $m$ give $m \mid x - x_0$, and conversely. Line E rewrites D with $m\mathbb{Z} \cap n\mathbb{Z} = l\mathbb{Z}$ ([[grp.foundations.lattice-of-z]]) and so must follow it; F restates E as a residue class. The order is forced: A is the first part; B opens with "Conversely" and C uses the $t, u, v$ of B; D, E and F form the last part, each line using the one before.
+
+  Line X is false unless $\gcd(m, n) = 1$: $m\mathbb{Z} \cap n\mathbb{Z}$ is $l\mathbb{Z}$, and for $m = 2$, $n = 4$ it contains $4$, which is not in $8\mathbb{Z}$ (Exercise 10). Line Y assumes a hypothesis the claim does not make; in the coprime case it is the start of Proof C of [[grp.products.crt]].
+source:
+  path: lessons/groups/products/03-crt.md
+  first: 758
+  last: 784
+solves: x.grp.products.crt.11
+techniques: []
+references:
+- grp.foundations.lattice-of-z
+- grp.products.crt
+- grp.products.crt-general-gcd
+- grp.products.eg-non-coprime-system
+annotations:
+  technique_note:
+  - None from the registry. The existence half writes a solution from Bezout coefficients; the uniqueness
+    half is a statement about common multiples.
+  related_uses:
+  - '[[grp.products.crt-general-gcd]], which says the same thing as "the image of $\mathbb{Z}$ is the
+    set of pairs congruent modulo $g$"; [[grp.products.eg-non-coprime-system]]; Exercise 1(b) and (c).'

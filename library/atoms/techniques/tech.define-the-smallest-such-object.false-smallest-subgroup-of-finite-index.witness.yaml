@@ -1,0 +1,16 @@
+id: tech.define-the-smallest-such-object.false-smallest-subgroup-of-finite-index.witness
+kind: witness
+cluster: techniques
+status: draft
+body: |-
+  $G = \mathbb{Z}$. Its subgroups of finite index are the $m\mathbb{Z}$ with $m \ge 1$. Each $m\mathbb{Z}$ contains $2m\mathbb{Z}$, also of finite index, and $m$ lies in $m\mathbb{Z}$ but not in $2m\mathbb{Z}$; so no member lies in all the others. The intersection of all members is $\lbrace 0 \rbrace$, since a non-zero integer $z$ does not lie in $(|z| + 1)\mathbb{Z}$, and $\lbrace 0 \rbrace$ has infinite index. Every witness is infinite, since in a finite group $\lbrace e \rbrace$ is the answer; $\mathbb{Z}$ is the first infinite group to try ([[tech.test-against-infinite-groups]]).
+
+  *The step that breaks.* The family is closed under finite intersections only. The move needs the intersection of *all* members to be a member, and in an infinite group there may be infinitely many members ([[grp.order.false-finite-index-intersections]]). In a finite group, closure under intersections of two members is enough, because there are finitely many members.
+source:
+  path: lessons/techniques/define-the-smallest-such-object.md
+  first: 204
+  last: 214
+refutes: tech.define-the-smallest-such-object.false-smallest-subgroup-of-finite-index
+references:
+- grp.order.false-finite-index-intersections
+- tech.test-against-infinite-groups

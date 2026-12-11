@@ -1,0 +1,38 @@
+id: x.grp.actions.classes-and-subgroups.13.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  (a) The hypothesis is condition (i) of [[grp.actions.complement-of-index-two-is-one-class]], so (ii) holds by Part 2, and by Part 3 every $a \notin H$ has $C_G(a) = \lbrace e, a \rbrace$ and order $2$. Let $h \in H$. Then $ah \notin H$ (otherwise $a = (ah)h^{-1} \in H$), so $ah$ has order $2$ as well: $ahah = e$. Since $a^{-1} = a$, this reads $a h a^{-1} = h^{-1}$.
+
+  (b) Fix $a \notin H$. Conjugation by $a$ is an automorphism of $H$ ($H$ is normal, by index $2$), and by (a) it is the map $h \mapsto h^{-1}$. So inversion respects products on $H$: $(hk)^{-1} = h^{-1} k^{-1}$, that is $k^{-1} h^{-1} = h^{-1} k^{-1}$, for all $h, k \in H$. Since inversion is a bijection, every two elements of $H$ commute: $H$ is abelian. If $|H|$ were even, Cauchy's theorem ([[grp.actions.cauchy]]) would give $h \in H$ of order $2$; then $a h a^{-1} = h^{-1} = h$, so $a \in C_G(h) \subseteq H$, which is false. So $|H|$ is odd.
+
+  (c) Inversion is an automorphism of $A$ because $A$ is abelian, and applying it twice gives the identity, so sending $t$ to inversion defines a homomorphism from $\langle t \rangle$ to $\mathrm{Aut}(A)$, and the semidirect product exists ([[grp.products.semidirect-product]]); $A$ has index $2$. If $A = \lbrace e \rbrace$, then $G \setminus A = \lbrace t \rbrace$ is one class, since $t$ is central; so let $A \ne \lbrace e \rbrace$. Its elements are $b$ and $bt$ with $b \in A$, and $t b t^{-1} = b^{-1}$. Let $h \in A$, $h \ne e$. Elements of $A$ commute with $h$. For $b \in A$, $(bt) h (bt)^{-1} = b (t h t^{-1}) b^{-1} = b h^{-1} b^{-1} = h^{-1}$. If $h^{-1} = h$ then $h^2 = e$, so the order of $h$ divides $2$ and the odd number $|A|$, hence $h = e$, which is excluded. So no element outside $A$ commutes with $h$: $C_G(h) = A$. By Part 2 of [[grp.actions.complement-of-index-two-is-one-class]], $G \setminus A$ is one class. $\blacksquare$
+
+  *The two directions together.* Under the hypothesis of (a) and (b), fix $a \notin H$. Since $H$ has index $2$ and $a \notin H$, $G = H \cup Ha$ with the two cosets disjoint, so every element of $G$ is $h a^{\epsilon}$ for exactly one $h \in H$ and one $\epsilon \in \lbrace 0, 1 \rbrace$. By (a), $a^2 = e$ and $a h' a^{-1} = h'^{-1}$, so $a^{\epsilon} h' = h'^{(-1)^{\epsilon}} a^{\epsilon}$ and
+
+  $$(h a^{\epsilon})(h' a^{\delta}) = h\, h'^{(-1)^{\epsilon}}\, a^{\epsilon + \delta} ,$$
+
+  with $a^{\epsilon + \delta}$ read using $a^2 = e$. In $H \rtimes \langle t \rangle$, with $t$ acting by inversion, the product of $(h, t^{\epsilon})$ and $(h', t^{\delta})$ is $(h\, h'^{(-1)^{\epsilon}},\ t^{\epsilon + \delta})$ by the same rule. So $(h, t^{\epsilon}) \mapsto h a^{\epsilon}$ is a bijective homomorphism $H \rtimes \langle t \rangle \to G$, and $G$ is the group of (c) with $A = H$, which (b) shows is abelian of odd order. So the groups of the theorem are exactly these "generalised dihedral" groups of an abelian group of odd order; $D_n$ with $n$ odd is the case $A = C_n$.
+source:
+  path: lessons/groups/actions/11-classes-and-subgroups.md
+  first: 812
+  last: 839
+solves: x.grp.actions.classes-and-subgroups.13
+techniques:
+- atom: tech.build-a-semidirect-product
+  citation: '[[tech.build-a-semidirect-product]] for the converse (c).'
+references:
+- grp.actions.cauchy
+- grp.actions.complement-of-index-two-is-one-class
+- grp.foundations.exponent-two-abelian
+- grp.products.semidirect-product
+- grp.zoo.dn
+- tech.build-a-semidirect-product
+annotations:
+  technique_note:
+  - '[[tech.build-a-semidirect-product]] for the converse (c).'
+  related_uses:
+  - An inversion map that respects products forces commutativity, as in [[grp.foundations.exponent-two-abelian]],
+    where inversion is the identity. For $A$ cyclic the groups of (c) are the dihedral groups $D_n$ with
+    $n$ odd ([[grp.zoo.dn]]).

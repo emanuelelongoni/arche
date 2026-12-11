@@ -1,0 +1,27 @@
+id: x.grp.sylow.sylow-in-concrete-groups.19.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  **Answer.** (a) False. (b) True. (c) True.
+
+  (a) By part 2 of [[grp.sylow.sylow-of-gl]], $N(U) = B$, and $|B| = (p - 1)^n |U|$, so $B = U$ exactly when $p = 2$. Witness: $GL_2(\mathbb{F}_3)$, where $B$ has order $12$ and $U$ order $3$; the diagonal matrix $\mathrm{diag}(1, -1)$ normalises $U$ and is not in it.
+
+  (b) The number is $\prod_{i=1}^{n} (1 + p + \dots + p^{i-1})$, and each factor is $1$ modulo $p$. (This is $n_p \equiv 1$ for $GL_n(\mathbb{F}_p)$, seen directly.)
+
+  (c) The Sylow $p$-subgroups have order $p^{n(n-1)/2} = p$ for $n = 2$; two different ones meet in a subgroup of order dividing $p$ and less than $p$, so in $I$.
+source:
+  path: lessons/groups/sylow/05-sylow-in-concrete-groups.md
+  first: 848
+  last: 871
+solves: x.grp.sylow.sylow-in-concrete-groups.19
+techniques: []
+references:
+- grp.sylow.sylow-intersection-normaliser
+- grp.sylow.sylow-of-gl
+annotations:
+  technique_note:
+  - None from the registry. Each part is read off the theorem on $GL_n$.
+  related_uses:
+  - The same comparison of $n_p$ with the index is Exercise 17 for symmetric groups; in $GL_3(\mathbb{F}_p)$
+    different Sylow $p$-subgroups can share more than $I$, which is the situation studied in [[grp.sylow.sylow-intersection-normaliser]].

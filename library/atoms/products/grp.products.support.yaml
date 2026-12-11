@@ -1,0 +1,22 @@
+id: grp.products.support
+kind: definition
+cluster: products
+status: draft
+body: |-
+  **Definition (support).** The *support* of $f \in \prod_{i \in I} G_i$ is the set of places where it is not the identity:
+
+  $$\operatorname{supp} f = \lbrace i \in I : f(i) \neq e \rbrace .$$
+
+  $f$ has *finite support* if $\operatorname{supp} f$ is a finite set. Four facts are used throughout, each with its reason:
+
+  - the identity family has empty support;
+  - $\operatorname{supp}(fg) \subseteq \operatorname{supp} f \cup \operatorname{supp} g$, because if $f(i) = g(i) = e$ then $(fg)(i) = e$;
+  - $\operatorname{supp}(f^{-1}) = \operatorname{supp} f$, because $f(i)^{-1} = e$ exactly when $f(i) = e$;
+  - $\operatorname{supp}(h f h^{-1}) = \operatorname{supp} f$ for every $h$ in the product, because $h(i) f(i) h(i)^{-1} = e$ exactly when $f(i) = e$.
+
+  The support needs a distinguished element in each coordinate set. A bare family of sets $X_i$ has none, so "finite support" means nothing for a cartesian product of sets; it is the identity elements of the $G_i$ that make the next definition possible.
+source:
+  path: lessons/groups/products/06-infinite-products-and-direct-sums.md
+  first: 144
+  last: 157
+references: []

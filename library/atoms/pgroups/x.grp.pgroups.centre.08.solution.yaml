@@ -1,0 +1,40 @@
+id: x.grp.pgroups.centre.08.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  (a) $P$ acts on the set $V$, which has $p^d$ elements. By the fixed-point congruence the set $F$ of vectors fixed by all of $P$ has $|F| \equiv p^d \equiv 0 \pmod p$. The zero vector is in $F$, since linear maps fix $0$, so $|F| \ge 1$ and hence $|F| \ge p \ge 2$. So $F$ contains a non-zero vector.
+
+  (b) By induction on $d$. Fix $v_1 \ne 0$ in $F$, by (a). If $d = 1$, then $v_1$ is a basis and every element of $P$ fixes it, so its matrix is $(1)$.
+
+  Let $d \ge 2$, and let $L$ be the line spanned by $v_1$. Each $g \in P$ maps $L$ to itself, so it induces a linear map $\bar g$ of $W = V / L$ by $\bar g (v + L) = g v + L$, well defined because $g L = L$; and $g \mapsto \bar g$ is a homomorphism from $P$ to the invertible linear maps of $W$. Its image $\bar P$ is a $p$-group, as the image of a $p$-group under a homomorphism, and it is finite. By the induction hypothesis $W$, of dimension $d - 1$, has a basis $w_2, \dots, w_d$ such that for each $g$ and each $j$,
+
+  $$\bar g\, w_j - w_j \in \operatorname{span}(w_2, \dots, w_{j-1}) .$$
+
+  Choose $v_j \in V$ with $v_j + L = w_j$. Then $v_1, \dots, v_d$ is a basis of $V$, and for $j \ge 2$, $g v_j - v_j$ lies in $\operatorname{span}(v_2, \dots, v_{j-1}) + L = \operatorname{span}(v_1, \dots, v_{j-1})$, while $g v_1 = v_1$. So the matrix of $g$ in this basis has $1$ in each diagonal place and $0$ below the diagonal.
+
+  For the deduction, let $P \le GL_d(\mathbb{F}_p)$ be a $p$-subgroup, acting on column vectors. Let $T$ be the invertible matrix whose columns are the basis $v_1, \dots, v_d$ just found. For $g \in P$, the matrix of $g$ in this basis is $T^{-1} g T$, which is upper unitriangular. So $T^{-1} P T$ lies in the group of upper unitriangular matrices. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/01-centre.md
+  first: 520
+  last: 546
+solves: x.grp.pgroups.centre.08
+techniques:
+- atom: tech.count-fixed-points-mod-p
+  citation: '[[tech.count-fixed-points-mod-p]], [[tech.stabilise-a-flag]].'
+- atom: tech.stabilise-a-flag
+  citation: '[[tech.count-fixed-points-mod-p]], [[tech.stabilise-a-flag]].'
+references:
+- grp.sylow.containment
+- grp.sylow.sylow-of-gl
+- tech.count-fixed-points-mod-p
+- tech.stabilise-a-flag
+- x.grp.pgroups.centre.09
+annotations:
+  technique_note:
+  - '[[tech.count-fixed-points-mod-p]], [[tech.stabilise-a-flag]].'
+  related_uses:
+  - The group of upper unitriangular matrices has order $p^{d(d-1)/2}$, the largest power of $p$ dividing
+    $|GL_d(\mathbb{F}_p)|$, so it is a Sylow $p$-subgroup, and (b) says every $p$-subgroup lies in a conjugate
+    of it ([[grp.sylow.sylow-of-gl]], [[grp.sylow.containment]]). A finite $p$-group acting on a finite
+    $p$-group by automorphisms is [[x.grp.pgroups.centre.09]].

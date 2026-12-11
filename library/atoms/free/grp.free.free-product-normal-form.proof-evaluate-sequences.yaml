@@ -1,0 +1,48 @@
+id: grp.free.free-product-normal-form.proof-evaluate-sequences
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof of statements 3, 4 and 5 of the normal form theorem: evaluate the sequences.**
+
+  *Idea.* Send a sequence to the product of the images of its letters. Neither kind of step changes that product, because each $f_i$ is a homomorphism; so evaluating respects the product of reduced sequences. Statements 4 and 5 then follow from the uniqueness of free products.
+
+  This proof uses statements 1 and 2, by either proof.
+
+  *Statement 3.* Let $f_i \colon G_i \to K$ be homomorphisms. For any sequence $w = [(i_1, g_1), \dots, (i_n, g_n)]$ put $\mathrm{val}(w) = f_{i_1}(g_1) \cdots f_{i_n}(g_n)$, and $\mathrm{val}([\,]) = e$. Then $\mathrm{val}(uv) = \mathrm{val}(u)\, \mathrm{val}(v)$. A step (D) deletes a letter $(i, e)$, whose value is $f_i(e) = e$; a step (M) replaces letters of values $f_i(g), f_i(h)$ by one of value $f_i(gh) = f_i(g) f_i(h)$. So steps do not change the value, and $\mathrm{val}(w) = \mathrm{val}(\rho(w))$ for every sequence $w$. Let $f$ be $\mathrm{val}$ restricted to reduced sequences; this is the formula of statement 3. For reduced $u$, $v$,
+
+  $$f(u \cdot v) = \mathrm{val}(\rho(uv)) = \mathrm{val}(uv) = \mathrm{val}(u)\, \mathrm{val}(v) = f(u)\, f(v),$$
+
+  so $f$ is a homomorphism. For $g \in G_i$, $f(\iota_i(g)) = \mathrm{val}(\rho([(i, g)])) = \mathrm{val}([(i, g)]) = f_i(g)$. If $f'$ is another homomorphism with $f' \circ \iota_i = f_i$ for all $i$, then $f$ and $f'$ agree on every $\iota_i(G_i)$; these sets generate the group by statement 2, so $f = f'$ ([[grp.foundations.check-on-generators]]).
+
+  *Statement 4.* Write $W = \ast_i\, G_i$. By statement 3 and [[grp.free.free-product-unique]], there is an isomorphism $\theta \colon W \to P$ with $\theta \circ \iota_i = j_i$ for all $i$. So $j_i$ is injective, being the composite of the injective maps $\iota_i$ and $\theta$. For a reduced sequence $r = [(i_1, g_1), \dots, (i_k, g_k)]$, statement 2 gives $\theta(r) = \theta(\iota_{i_1}(g_1)) \cdots \theta(\iota_{i_k}(g_k)) = j_{i_1}(g_1) \cdots j_{i_k}(g_k)$. Since $\theta$ is a bijection from the set of reduced sequences to $P$, every element of $P$ is such a product for exactly one reduced sequence.
+
+  *Statement 5.* Suppose $f \colon W \to K$ is bijective, hence an isomorphism. Given homomorphisms $h_i \colon G_i \to L$ into a group $L$, let $h \colon W \to L$ be induced by them. Then $h \circ f^{-1} \colon K \to L$ satisfies $(h \circ f^{-1}) \circ f_i = h \circ f^{-1} \circ f \circ \iota_i = h \circ \iota_i = h_i$. If $k \colon K \to L$ also has $k \circ f_i = h_i$ for all $i$, then $(k \circ f) \circ \iota_i = h_i$, so $k \circ f = h$ by the uniqueness in statement 3, and $k = h \circ f^{-1}$. So $(K, (f_i))$ is a free product. Conversely, if $(K, (f_i))$ is a free product, then by [[grp.free.free-product-unique]] the only homomorphism $\theta \colon W \to K$ with $\theta \circ \iota_i = f_i$ is an isomorphism; $f$ is such a homomorphism, so $f = \theta$ is bijective.
+
+  It remains to say when $f$ is bijective. Its image is a subgroup of $K$ containing every $f_i(G_i)$, and every value of $f$ is a product of elements of these sets; so the image is the subgroup they generate, and $f$ is onto exactly when (a) holds. A homomorphism is injective exactly when its kernel is trivial ([[grp.homs.injective-iff-trivial-kernel]]), and the kernel of $f$ is trivial exactly when no reduced sequence other than $[\,]$ has value $e$, which is (b). $\blacksquare$
+source:
+  path: lessons/groups/free/11-free-products.md
+  first: 307
+  last: 328
+cited_uses:
+- atom: grp.foundations.check-on-generators
+  citation: Statements 1 and 2; [[grp.free.free-product-unique]], [[grp.foundations.check-on-generators]],
+    [[grp.homs.injective-iff-trivial-kernel]].
+- atom: grp.free.free-product-unique
+  citation: Statements 1 and 2; [[grp.free.free-product-unique]], [[grp.foundations.check-on-generators]],
+    [[grp.homs.injective-iff-trivial-kernel]].
+- atom: grp.homs.injective-iff-trivial-kernel
+  citation: Statements 1 and 2; [[grp.free.free-product-unique]], [[grp.foundations.check-on-generators]],
+    [[grp.homs.injective-iff-trivial-kernel]].
+legacy_target: grp.free.free-product-normal-form
+references:
+- grp.foundations.check-on-generators
+- grp.free.free-product-unique
+- grp.free.universal-property.proof-evaluate-words
+- grp.homs.injective-iff-trivial-kernel
+annotations:
+  uses_note:
+  - Statements 1 and 2; [[grp.free.free-product-unique]], [[grp.foundations.check-on-generators]], [[grp.homs.injective-iff-trivial-kernel]].
+  packaging:
+  - 'Direct: an explicit formula, uniqueness on generators, then transport along the isomorphism of [[grp.free.free-product-unique]].
+    It follows [[grp.free.universal-property.proof-evaluate-words]] step for step.'

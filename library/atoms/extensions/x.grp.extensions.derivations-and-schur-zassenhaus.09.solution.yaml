@@ -1,0 +1,29 @@
+id: x.grp.extensions.derivations-and-schur-zassenhaus.09.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** C, D, A, B, E, F. Lines X and Y do not belong.
+
+  C introduces $a$ and $k$; D uses $k$; A combines C and D: $g K_d g^{-1} = \iota(a)\, k K_d k^{-1}\, \iota(a)^{-1} = \iota(a) K_d \iota(a)^{-1}$. B computes the conjugate found in A, element by element, using $\sigma(y)\, \iota(-a) = \iota(-y \cdot a)\, \sigma(y)$. E compares B with the definition of $K_{d'}$, and F restates E.
+
+  X is false in general: $\iota(a)$ commutes with $\iota(A)$, but conjugating $\sigma(y)$ by it gives $\iota(a - y \cdot a)\, \sigma(y)$, which differs from $\sigma(y)$ unless $y$ fixes $a$. In $S_3$ with $A = A_3$, the rotation $r$ does not commute with the reflection $s$. Y would follow from X and is false: in $S_3$ the three complements are conjugate and distinct.
+source:
+  path: lessons/groups/extensions/05-derivations-and-schur-zassenhaus.md
+  first: 643
+  last: 669
+solves: x.grp.extensions.derivations-and-schur-zassenhaus.09
+techniques: []
+references:
+- grp.extensions.central-coprime-is-direct
+- grp.extensions.complements-and-h1
+- grp.sylow.frattini-argument
+- x.grp.extensions.derivations-and-schur-zassenhaus.10
+annotations:
+  technique_note:
+  - None from the registry. The lines are the proof of item 4 of [[grp.extensions.complements-and-h1]],
+    (a) ⇒ (c), and ordering them follows which line introduces what.
+  related_uses:
+  - Reducing conjugation by any element to conjugation by a kernel element, because the rest of the element
+    lies in the subgroup being conjugated, is used again in Proof A of [[grp.extensions.central-coprime-is-direct]],
+    in Exercise 10(a) ([[x.grp.extensions.derivations-and-schur-zassenhaus.10]]) and in [[grp.sylow.frattini-argument]].

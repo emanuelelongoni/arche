@@ -1,0 +1,39 @@
+id: x.grp.free.free-group.14.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  (a) Let $G$ be free on $X$ with map $i$, and $\pi \colon H \to G$ onto. For each $x \in X$ choose $h_x \in H$ with $\pi(h_x) = i(x)$. Let $s \colon G \to H$ be the homomorphism with $s(i(x)) = h_x$, given by the universal property. Then $\pi \circ s$ and $\mathrm{id}_G$ are homomorphisms $G \to G$ that agree on $i(X)$, so they are equal by the uniqueness half (or because $i(X)$ generates $G$, [[grp.free.free-group-unique]]).
+
+  (b) Reduction modulo $2$ is a surjective homomorphism $\pi \colon \mathbb{Z} \to C_2 = \lbrace 0, 1 \rbrace$. A homomorphism $s \colon C_2 \to \mathbb{Z}$ sends $1$ to an element $k$ with $2k = s(1 + 1) = s(0) = 0$, so $k = 0$, and then $\pi(s(1)) = 0 \ne 1$.
+
+  (c) Let $F = F(G)$ be the free group on the underlying set of $G$, and $\pi \colon F \to G$ the homomorphism sending each symbol $g$ to the element $g$. It is onto, since its image contains every element of $G$. By the lifting property there is $s \colon G \to F$ with $\pi \circ s = \mathrm{id}_G$. Then $s$ is injective (if $s(g) = s(g')$ then $g = \pi(s(g)) = \pi(s(g')) = g'$), so $s$ is an isomorphism from $G$ onto the subgroup $s(G)$ of $F$.
+
+  (d) By (a), free groups have the lifting property. Conversely, if $G$ has it, then $G \cong s(G)$ by (c), and $s(G)$ is a subgroup of a free group, so it is free on some set $Y \subseteq s(G)$ ([[grp.free.nielsen-schreier]]). An isomorphism carries a free basis to a free basis (compose with it to transfer maps and homomorphisms), so $G$ is free on $s^{-1}(Y)$. $\blacksquare$
+
+  More generally, a group $G$ with an element $g \ne e$ of finite order never has the lifting property: a section $s$ of the surjection $F(G) \to G$ of (c) would be injective, so $s(g)$ would be an element of finite order other than $e$ in a free group, and a free group has none ([[grp.free.free-groups-torsion-free]], proved in the next lesson; this remark is the only place in the lesson that depends on it).
+source:
+  path: lessons/groups/free/04-free-group.md
+  first: 776
+  last: 801
+solves: x.grp.free.free-group.14
+techniques:
+- atom: tech.check-on-generators
+  citation: '[[tech.extend-from-a-free-basis]] in (a) and (c); [[tech.check-on-generators]] in (a).'
+- atom: tech.extend-from-a-free-basis
+  citation: '[[tech.extend-from-a-free-basis]] in (a) and (c); [[tech.check-on-generators]] in (a).'
+references:
+- grp.abelian.surjection-onto-free-splits
+- grp.extensions.free-quotient-splits
+- grp.free.every-group-a-quotient
+- grp.free.free-group-unique
+- grp.free.free-groups-torsion-free
+- grp.free.nielsen-schreier
+- tech.check-on-generators
+- tech.extend-from-a-free-basis
+annotations:
+  technique_note:
+  - '[[tech.extend-from-a-free-basis]] in (a) and (c); [[tech.check-on-generators]] in (a).'
+  related_uses:
+  - '[[grp.extensions.free-quotient-splits]], the same argument for extensions with free quotient; [[grp.abelian.surjection-onto-free-splits]],
+    its abelian form; [[grp.free.every-group-a-quotient]], the surjection of (c).'

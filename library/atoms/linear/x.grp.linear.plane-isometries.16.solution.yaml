@@ -1,0 +1,52 @@
+id: x.grp.linear.plane-isometries.16.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  *An affine map respects averages.* Every isometry is $f(x) = Ax + a$ ([[grp.linear.euclidean-group-decomposition]]). For points $y_1, \dots, y_m$,
+
+  $$f\Bigl(\frac{1}{m}\sum_k y_k\Bigr) = A\Bigl(\frac{1}{m}\sum_k y_k\Bigr) + a = \frac{1}{m}\sum_k (A y_k + a) = \frac{1}{m}\sum_k f(y_k) ,$$
+
+  because the coefficients $1/m$ add up to $1$.
+
+  (b) Let $G$ be a finite subgroup of $E_2$ and let $c = \frac{1}{|G|}\sum_{g \in G} g(0)$. For $h \in G$, by the averaging rule,
+
+  $$h(c) = \frac{1}{|G|}\sum_{g \in G} h(g(0)) = \frac{1}{|G|}\sum_{g' \in G} g'(0) = c ,$$
+
+  since $g \mapsto hg$ is a bijection of $G$ onto itself. So $c$ is fixed by every element of $G$. Then every element of $t_{-c}\, G\, t_c$ fixes $0$, so $t_{-c}\, G\, t_c \le O_2$, and $G$ is conjugate to a subgroup of $O_2$, isomorphic to it by $g \mapsto t_{-c}\, g\, t_c$.
+
+  (a) An element $f$ of finite order $n$ generates a finite subgroup, of order $n$, so by (b) it fixes a point $c$ and $t_{-c}\, f\, t_c$ is an element $s$ of $O_2$ of the same order. If $s = \mathrm{Rot}(\theta)$, then $\mathrm{Rot}(n\theta) = I$, so $\theta = 2\pi k/n$ for an integer $k$; if $s$ is a reflection, $n \le 2$. So every element of finite order is the identity, a rotation about a point through a rational multiple of $2\pi$, or a reflection in a line. Conversely each of these has finite order: the rotation $t_c\, \mathrm{Rot}(2\pi k/n)\, t_{-c}$ has $n$-th power $t_c\, \mathrm{Rot}(2\pi k)\, t_{-c}$, the identity, and a reflection has order $2$. Every other element of $E_2$ has infinite order, by what was just shown. These are the rotations about a point through an angle that is not a rational multiple of $2\pi$ (for $\mathrm{Rot}(n\theta) = I$ with $n \ge 1$ would make $\theta = 2\pi k/n$) and, by Exercise 14, the elements with no fixed point: the non-zero translations and the glide reflections. For the last two this can also be seen directly. A non-zero translation $t_b$ has $t_b^n = t_{nb}$, which is not the identity for $n \ge 1$ since $nb \ne 0$. A glide reflection $g$ has square $t_{2w}$ with $w \ne 0$ ([[grp.linear.eg-glide-reflection]]); if $g^n$ were the identity then so would be $(g^2)^n = t_{2nw}$, which it is not. (Only the even powers of a glide reflection are translations; the odd ones have linear part a reflection.)
+
+  (c) No. The half turns about $0$ and about $e_1$ both have order $2$, and their composite is $t_{2e_1}$ (Exercise 12(c)), which has infinite order. So the subgroup they generate is infinite. Its elements, taken together, fix no point, because it contains $t_{2e_1}$, which fixes none. So here, unlike for finite subgroups, there is no common fixed point. This does not follow from (b), and being infinite does not by itself prevent a common fixed point: $SO_2$ is infinite and fixes $0$.
+
+  *What else a reader might find.* By (b), a finite group of isometries of the plane is isomorphic to a finite subgroup of $O_2$; those are the cyclic groups of rotations and the dihedral groups, which is [[grp.linear.finite-subgroups-of-o2]]. The averaging works for any finite group of affine maps of $\mathbb{R}^n$, and for compact groups with an integral in place of the sum.
+source:
+  path: lessons/groups/linear/13-plane-isometries.md
+  first: 801
+  last: 832
+solves: x.grp.linear.plane-isometries.16
+techniques:
+- atom: tech.average-over-the-group
+  citation: '[[tech.average-over-the-group]], [[tech.interpret-the-fixed-points]], [[tech.transport-structure-along-an-isomorphism]].'
+- atom: tech.interpret-the-fixed-points
+  citation: '[[tech.average-over-the-group]], [[tech.interpret-the-fixed-points]], [[tech.transport-structure-along-an-isomorphism]].'
+- atom: tech.transport-structure-along-an-isomorphism
+  citation: '[[tech.average-over-the-group]], [[tech.interpret-the-fixed-points]], [[tech.transport-structure-along-an-isomorphism]].'
+references:
+- grp.extensions.maschke
+- grp.linear.eg-glide-reflection
+- grp.linear.euclidean-group-decomposition
+- grp.linear.finite-subgroups-of-o2
+- grp.linear.finite-subgroups-of-so3
+- tech.average-over-the-group
+- tech.interpret-the-fixed-points
+- tech.transport-structure-along-an-isomorphism
+annotations:
+  technique_note:
+  - '[[tech.average-over-the-group]], [[tech.interpret-the-fixed-points]], [[tech.transport-structure-along-an-isomorphism]].'
+  related_uses:
+  - The same average shows that a finite group of isometries of $\mathbb{R}^3$ fixes a point, so it is
+    conjugate into $O_3$ and its rotations into $SO_3$, where [[grp.linear.finite-subgroups-of-so3]] lists
+    them; averaging over a finite group gives an invariant complement in [[grp.extensions.maschke]]; Exercise
+    14(d) is the same equivalence, between having a fixed point and being conjugate into $O_2$, for a
+    single element.

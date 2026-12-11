@@ -1,0 +1,38 @@
+id: x.grp.nilpotent.commutator-calculus.17.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  **Answer.** (a) The group $U_n$ of $n \times n$ upper unitriangular matrices over $\mathbb{F}_2$ (or over any finite field), with $n = c + 1$. (b) The dihedral group $D_{2^c}$ of order $2^{c+1}$.
+
+  *What is accepted.* Many families work (for (b), for instance, $D_{2^c} \times C_2$ as well). A marker accepts any family, one group for each $c$, with an argument that each group has class $c$ and the stated derived length; that argument has to be read, so the exercise is marked by a reader.
+
+  (a) By [[grp.nilpotent.unitriangular-nilpotent]], $U_n$ has class $n - 1 = c$. By [[grp.nilpotent.derived-length-bound]] its derived length is at most $\lfloor \log_2 c \rfloor + 1$. For the other direction we show by induction on $k$ that $U_n^{(k)}$ contains $1 + e_{i,\,i+2^k}$ for every $i$ with $i + 2^k \le n$. For $k = 0$ these are the matrices $1 + e_{i,\,i+1}$, which lie in $U_n$. If the claim holds for $k$ and $i + 2^{k+1} \le n$, then $1 + e_{i,\,i+2^k}$ and $1 + e_{i+2^k,\,i+2^{k+1}}$ lie in $U_n^{(k)}$, and their commutator, which lies in $U_n^{(k+1)}$, is $1 + e_{i,\,i+2^{k+1}}$ by the formula $[1 + e_{ij}, 1 + e_{jl}] = 1 + e_{il}$ for $i < j < l$. So $U_n^{(k)} \ne 1$ whenever $1 + 2^k \le n$, that is whenever $2^k \le c$, that is whenever $k \le \lfloor \log_2 c \rfloor$. So the derived length is at least $\lfloor \log_2 c \rfloor + 1$. For $c = 4$ this is the group of the pair.
+
+  (b) By Exercise 12(a), $D_{2^c}$ has class $c$. Its derived subgroup $\langle r^2 \rangle$ is cyclic, hence abelian, and it is not trivial because $c \ge 2$. So the derived length is $2$.
+
+  For $c \le 3$ the two answers agree in derived length, as they must: the bound is $2$ and a non-abelian group has derived length at least $2$. They first differ at $c = 4$, where $U_5$ has order $2^{10}$ and derived length $3$ and $D_{16}$ has order $32$ and derived length $2$.
+source:
+  path: lessons/groups/nilpotent/04-commutator-calculus.md
+  first: 1069
+  last: 1092
+solves: x.grp.nilpotent.commutator-calculus.17
+techniques:
+- atom: tech.filter-by-superdiagonals
+  citation: '[[tech.filter-by-superdiagonals]] in (a).'
+references:
+- grp.nilpotent.derived-length-bound
+- grp.nilpotent.false-class-equals-derived-length
+- grp.nilpotent.false-derived-length-equals-log-class
+- grp.nilpotent.false-series-commutator-equality
+- grp.nilpotent.unitriangular-nilpotent
+- tech.filter-by-superdiagonals
+annotations:
+  technique_note:
+  - '[[tech.filter-by-superdiagonals]] in (a).'
+  related_uses:
+  - 'In $U_n$ one has $[\gamma_i, \gamma_j] = \gamma_{i+j}$ for all $i, j$, the opposite extreme from
+    [[grp.nilpotent.false-series-commutator-equality]]: each matrix $1 + t e_{ab}$ with $b - a \ge i +
+    j$ is the commutator of $1 + t e_{a,\,a+i}$ and $1 + e_{a+i,\,b}$, and such matrices generate $\gamma_{i+j}$
+    (a fact about unitriangular matrices that this lesson does not prove). The family in (b) is the family
+    of [[grp.nilpotent.false-class-equals-derived-length]] and of [[grp.nilpotent.false-derived-length-equals-log-class]].'

@@ -1,0 +1,34 @@
+id: grp.extensions.commutators-depend-on-cosets.proof-cancel-central-factors
+kind: proof
+cluster: extensions
+status: draft
+body: |-
+  **Proof that a commutator depends only on the two cosets.**
+
+  *Idea.* Changing $a$ and $b$ by central factors puts each factor next to its own inverse.
+
+  Write $a' = a w$ and $b' = b v$ with $w, v \in Z(G)$; this is possible because $a Z(G) = a' Z(G)$ means $a^{-1} a' \in Z(G)$, and likewise for $b$. Then
+
+  $$[a', b'] = (a w)(b v)(a w)^{-1}(b v)^{-1} = a w b v w^{-1} a^{-1} v^{-1} b^{-1} .$$
+
+  Since $w$ and $v$ commute with every element, move $w^{-1}$ next to $w$ and $v^{-1}$ next to $v$; both pairs cancel and leave $a b a^{-1} b^{-1} = [a, b]$.
+
+  So the rule $(a Z(G), b Z(G)) \mapsto [a, b]$ is a well-defined map from pairs of cosets onto the set of commutators. If there are $n$ cosets there are $n^2$ pairs, so at most $n^2$ commutators. If $a \in Z(G)$ then $[a, b] = a b a^{-1} b^{-1} = b b^{-1} = e$, and likewise if $b \in Z(G)$; so all the $2n - 1$ pairs in which one coset is $Z(G)$ give $e$, and at most $(n-1)^2 + 1$ values remain. $\blacksquare$
+source:
+  path: lessons/groups/extensions/07-schur-centre-finite-index.md
+  first: 160
+  last: 175
+cited_uses:
+- atom: grp.cosets.centre
+  citation: '[[grp.cosets.centre]], [[grp.solvable.commutator]].'
+- atom: grp.solvable.commutator
+  citation: '[[grp.cosets.centre]], [[grp.solvable.commutator]].'
+legacy_target: grp.extensions.commutators-depend-on-cosets
+references:
+- grp.cosets.centre
+- grp.solvable.commutator
+annotations:
+  uses_note:
+  - '[[grp.cosets.centre]], [[grp.solvable.commutator]].'
+  packaging:
+  - Direct.

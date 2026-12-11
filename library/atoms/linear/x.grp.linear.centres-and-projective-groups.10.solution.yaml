@@ -1,0 +1,35 @@
+id: x.grp.linear.centres-and-projective-groups.10.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **Answer.** (a) The non-zero scalar matrices. (b) $B_2(\mathbb{F}_2) = \lbrace I, E_{12}(1) \rbrace$ is its own centre; the centre of $B_3(\mathbb{F}_2)$ is $\lbrace I, E_{13}(1) \rbrace$.
+
+  (a) Scalars commute with everything. Let $z = (z_{ij})$ be central in $B_n(F)$. It commutes with every element of $T_n(F) \subseteq B_n(F)$, so, as in Exercise 7, $z_{ij}(d_j - d_i) = 0$ for every invertible diagonal matrix $\mathrm{diag}(d_1, \dots, d_n)$; choosing $d_i = t \ne 0, 1$ and all other entries $1$ shows $z_{ij} = 0$ for $i \ne j$. So $z$ is diagonal. It also commutes with $E_{ij}(1)$ for every $i < j$, which is upper triangular, so as in the proof of [[grp.linear.centraliser-of-elementary-matrices]] the entries in position $(i, j)$ of $z e_{ij}$ and $e_{ij} z$ agree: $z_{ii} = z_{jj}$. So $z$ is scalar.
+
+  (b) Over $\mathbb{F}_2$ every diagonal entry of an invertible triangular matrix is $1$, so $B_n(\mathbb{F}_2) = U_n(\mathbb{F}_2)$. For $n = 2$ this has the two elements $I$ and $E_{12}(1)$, and a group of order $2$ is abelian. For $n = 3$, write $(a, b, c)$ for the matrix with rows $(1, a, c)$, $(0, 1, b)$, $(0, 0, 1)$. Multiplying out,
+
+  $$(a, b, c)(a', b', c') = (a + a',\ b + b',\ c + c' + ab').$$
+
+  So $(a, b, c)$ commutes with $(a', b', c')$ exactly when $ab' = a'b$. For this to hold for all $a', b'$, take $(a', b') = (1, 0)$, which gives $b = 0$, and $(a', b') = (0, 1)$, which gives $a = 0$. Conversely $(0, 0, c)$ commutes with everything. The centre is $\lbrace (0, 0, 0), (0, 0, 1) \rbrace = \lbrace I, E_{13}(1) \rbrace$.
+
+  The step of (a) that fails over $\mathbb{F}_2$ is the choice of $t \ne 0, 1$: $T_n(\mathbb{F}_2)$ is trivial and imposes no condition.
+source:
+  path: lessons/groups/linear/03-centres-and-projective-groups.md
+  first: 601
+  last: 625
+solves: x.grp.linear.centres-and-projective-groups.10
+techniques: []
+references:
+- grp.linear.centraliser-of-elementary-matrices
+- grp.linear.false-heisenberg-over-f2-is-q8
+- grp.linear.heisenberg-group
+- grp.linear.unitriangular-group
+annotations:
+  technique_note:
+  - None from the registry. Both centres are computed entry by entry, using elements of the group that
+    are easy to multiply by.
+  related_uses:
+  - The centre of $U_n(F)$ is the set of matrices $I + a\, e_{1n}$, as part of [[grp.linear.unitriangular-group]];
+    for $n = 3$ this is the centre of the Heisenberg group [[grp.linear.heisenberg-group]]. Which group
+    of order $8$ the group $B_3(\mathbb{F}_2)$ is, is settled in [[grp.linear.false-heisenberg-over-f2-is-q8]].

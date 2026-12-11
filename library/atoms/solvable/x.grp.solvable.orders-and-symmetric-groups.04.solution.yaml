@@ -1,0 +1,30 @@
+id: x.grp.solvable.orders-and-symmetric-groups.04.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  **Answer.** One choice: $x = (1\,2\,3)$, $y = (1\,2\,4)$; and $u = (1\,2\,3)$, $v = (1\,5)(2\,4)$. All four are even. Other choices exist; a different correct pair is marked correct.
+
+  *First commutator.* $x^{-1} = (1\,3\,2)$ and $y^{-1} = (1\,4\,2)$. Apply $y^{-1}$, then $x^{-1}$, then $y$, then $x$:
+  $1 \to 4 \to 4 \to 1 \to 2$; $2 \to 1 \to 3 \to 3 \to 1$; $3 \to 3 \to 2 \to 4 \to 4$; $4 \to 2 \to 1 \to 2 \to 3$; and $5$ is fixed. So $[x,y]$ sends $1 \mapsto 2$, $2 \mapsto 1$, $3 \mapsto 4$, $4 \mapsto 3$: it is $(1\,2)(3\,4)$. Both $x$ and $y$ fix $5$, so this commutator lives in $A_4$, as it must, since $A_4' = V_4$ contains $(1\,2)(3\,4)$.
+
+  *Second commutator.* $u^{-1} = (1\,3\,2)$ and $v^{-1} = v$. Apply $v$, then $u^{-1}$, then $v$, then $u$:
+  $1 \to 5 \to 5 \to 1 \to 2$; $2 \to 4 \to 4 \to 2 \to 3$; $3 \to 3 \to 2 \to 4 \to 4$; $4 \to 2 \to 1 \to 5 \to 5$; $5 \to 1 \to 3 \to 3 \to 1$. So $[u,v] = (1\,2\,3\,4\,5)$.
+
+  A computer search shows more: every element of $A_5$ is a commutator of two elements of $A_5$. That is stronger than $A_5' = A_5$, which only says every element is a product of commutators.
+source:
+  path: lessons/groups/solvable/05-orders-and-symmetric-groups.md
+  first: 529
+  last: 550
+solves: x.grp.solvable.orders-and-symmetric-groups.04
+techniques: []
+references:
+- grp.solvable.an-perfect
+- grp.solvable.false-derived-subgroup-is-set-of-commutators
+annotations:
+  technique_note:
+  - None from the registry. Each answer is verified by applying the definition of a commutator point by
+    point.
+  related_uses:
+  - The identity for $3$-cycles in [[grp.solvable.an-perfect]]; [[grp.solvable.false-derived-subgroup-is-set-of-commutators]],
+    where products of commutators are needed.

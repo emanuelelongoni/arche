@@ -1,0 +1,15 @@
+id: grp.series.false-characteristically-simple-is-a-product-of-simple-groups.witness
+kind: witness
+cluster: series
+status: draft
+body: |-
+  The additive group $\mathbb{Q}$. For a rational $q \ne 0$ the map $x \mapsto qx$ is an automorphism of $(\mathbb{Q}, +)$, with inverse $x \mapsto q^{-1} x$. Let $C$ be a characteristic subgroup with a non-zero element $u$, and let $w$ be any non-zero rational. The automorphism $x \mapsto (w/u) x$ sends $u$ to $w$, so $w \in C$. Hence $C = \mathbb{Q}$: $\mathbb{Q}$ is characteristically simple. But $\mathbb{Q}$ has no simple subgroup at all: a subgroup of $\mathbb{Q}$ is abelian, a simple abelian group is cyclic of prime order ([[grp.homs.simple-abelian]]), and $\mathbb{Q}$ has no element of prime order, since $px = 0$ forces $x = 0$. A group that is a direct product of simple groups, with any number of factors, contains each factor as a subgroup; so $\mathbb{Q}$ is not such a product.
+
+  *Where the argument fails.* The proof of (i) $\Rightarrow$ (ii) begins by choosing a minimal normal subgroup of $G$. $\mathbb{Q}$ has none: if $H$ is a non-trivial subgroup and $h_0 \in H$ is not zero, then the subgroup $\lbrace 2 n h_0 : n \in \mathbb{Z} \rbrace$ is non-trivial, lies in $H$, and does not contain $h_0$, because $2n h_0 = h_0$ would give $2n = 1$. Every subgroup of the abelian group $\mathbb{Q}$ is normal, so $H$ is not minimal normal.
+source:
+  path: lessons/groups/series/08-minimal-normal-subgroups.md
+  first: 549
+  last: 557
+refutes: grp.series.false-characteristically-simple-is-a-product-of-simple-groups
+references:
+- grp.homs.simple-abelian

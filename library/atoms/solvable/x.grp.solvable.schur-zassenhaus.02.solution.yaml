@@ -1,0 +1,29 @@
+id: x.grp.solvable.schur-zassenhaus.02.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  **False.** In $C_4$ the subgroup $N = \lbrace 0, 2 \rbrace$ is the only subgroup of order $2$ (a cyclic group has one subgroup of each order dividing its order), but $|N| = 2$ and $[C_4 : N] = 2$ are not coprime. In $Q_8$ the centre $\lbrace \pm 1 \rbrace$ is another witness: it is the only subgroup of order $2$, because $-1$ is the only element of order $2$.
+
+  The true statement goes the other way: a normal Hall subgroup is the only subgroup of its order ([[grp.solvable.normal-hall-subgroup-unique]]).
+source:
+  path: lessons/groups/solvable/07-schur-zassenhaus.md
+  first: 559
+  last: 574
+solves: x.grp.solvable.schur-zassenhaus.02
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]]: the first cyclic group that is not of prime order
+    already settles it.'
+references:
+- grp.solvable.false-normal-subgroup-has-complement
+- grp.solvable.normal-hall-subgroup-unique
+- grp.zoo.false-unique-subgroup-of-order-p-means-cyclic
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]]: the first cyclic group that is not of prime order already
+    settles it.'
+  related_uses:
+  - '[[grp.solvable.false-normal-subgroup-has-complement]], with the same two groups; [[grp.zoo.false-unique-subgroup-of-order-p-means-cyclic]],
+    where $Q_8$ plays the same role.'

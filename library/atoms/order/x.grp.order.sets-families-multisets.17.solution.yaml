@@ -1,0 +1,32 @@
+id: x.grp.order.sets-families-multisets.17.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  (a) Send $A$ to its indicator map $\chi_A \colon X \to \lbrace 0, 1 \rbrace$, with $\chi_A(x) = 1$ iff $x \in A$. A subset is determined by its indicator, and every map $X \to \lbrace 0, 1 \rbrace$ is the indicator of the set of points where it takes the value $1$. So $\mathcal{P}(X)$ is in bijection with $\lbrace 0, 1 \rbrace^X$, which has $2^n$ elements: each of the $n$ points is in or out.
+
+  (b) A point lies in $A \mathbin{\triangle} B$ iff it lies in exactly one of $A$ and $B$, so $\chi_{A \triangle B} = \chi_A + \chi_B$ with addition modulo $2$, computed at each point. The maps $X \to \mathbb{Z}/2$ under pointwise addition form an abelian group, with identity the zero map and each element its own inverse, because $\mathbb{Z}/2$ is such a group and the axioms are checked one point at a time. The bijection $A \mapsto \chi_A$ carries $\triangle$ to this addition, so $\mathcal{P}(X)$ is an abelian group under $\triangle$ with identity $\varnothing$, and $A \mathbin{\triangle} A = \varnothing$.
+
+  (c) Let $\varphi \colon X \to \mathcal{P}(X)$ and put $D = \lbrace x \in X : x \notin \varphi(x) \rbrace$. If $D = \varphi(d)$ for some $d \in X$, then $d \in D$ iff $d \notin \varphi(d) = D$, a contradiction. So $D$ is not a value of $\varphi$. $\blacksquare$
+
+  Part (c) holds for every set, finite or not; for finite $X$ it also follows from $2^n > n$.
+source:
+  path: lessons/groups/order/01-sets-families-multisets.md
+  first: 831
+  last: 854
+solves: x.grp.order.sets-families-multisets.17
+techniques:
+- atom: tech.count-by-successive-choices
+  citation: '[[tech.count-by-successive-choices]], in (a).'
+references:
+- grp.order.every-set-a-group
+- grp.order.image-and-preimage.proof-indicators-and-adjunction
+- grp.zoo.elementary-abelian
+- tech.count-by-successive-choices
+annotations:
+  technique_note:
+  - '[[tech.count-by-successive-choices]], in (a).'
+  related_uses:
+  - The group in (b) is the elementary abelian $2$-group of rank $n$ when $|X| = n$ ([[grp.zoo.elementary-abelian]]),
+    and its subgroup of finite subsets is the group used in [[grp.order.every-set-a-group]]. The indicator
+    maps of (a) are the device of [[grp.order.image-and-preimage.proof-indicators-and-adjunction]].

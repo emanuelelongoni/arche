@@ -1,0 +1,37 @@
+id: grp.cosets.coset-multiplication-well-defined.proof-change-representatives
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof A of the theorem on well-definedness: change the representatives.**
+
+  *Idea.* Changing $a$ and $b$ to $an$ and $bn'$ changes $ab$ to $an\,bn'$, and normality lets $n$ move past $b$. Conversely, the two representatives $e$ and $h$ of the coset $H$ must give the same answer when multiplied by $b$, and that says $b^{-1} h b \in H$.
+
+  *If $H$ is normal, the rule is well defined.* Let $aH = a'H$ and $bH = b'H$. By [[grp.cosets.coset-equality]], $a' = an$ and $b' = bn'$ for some $n, n' \in H$. By [[grp.cosets.move-past-normal]], $nb = b n''$ with $n'' = b^{-1} n b \in H$. So
+
+  $$a'b' = a\,n\,b\,n' = a\,b\,n''\,n' ,$$
+
+  and $n'' n' \in H$ because $H$ is a subgroup. Hence $a'b' \in abH$, and $a'b'H = abH$ by [[grp.cosets.coset-equality]].
+
+  *If the rule is well defined, $H$ is normal.* Let $h \in H$ and $b \in G$. Then $eH = H = hH$, because $h \in H$; and $bH = bH$. Well-definedness applied to $a = e$, $a' = h$ and $b = b'$ gives $ebH = hbH$, that is $bH = hbH$. By [[grp.cosets.coset-equality]], $b^{-1} h b \in H$. As $h \in H$ and $b \in G$ were arbitrary, $b^{-1} H b \subseteq H$ for every $b \in G$; writing $g = b^{-1}$, which runs over all of $G$ as $b$ does, $g H g^{-1} \subseteq H$ for every $g$. That is condition 2 of [[grp.cosets.normal-subgroup]], so $H \trianglelefteq G$. Only the special case named in the statement was used. $\blacksquare$
+source:
+  path: lessons/groups/cosets/11-quotient-group.md
+  first: 242
+  last: 257
+cited_uses:
+- atom: grp.cosets.coset-equality
+  citation: '[[grp.cosets.coset-equality]], [[grp.cosets.move-past-normal]], [[grp.cosets.normal-subgroup]].'
+- atom: grp.cosets.move-past-normal
+  citation: '[[grp.cosets.coset-equality]], [[grp.cosets.move-past-normal]], [[grp.cosets.normal-subgroup]].'
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.cosets.coset-equality]], [[grp.cosets.move-past-normal]], [[grp.cosets.normal-subgroup]].'
+legacy_target: grp.cosets.coset-multiplication-well-defined
+references:
+- grp.cosets.coset-equality
+- grp.cosets.move-past-normal
+- grp.cosets.normal-subgroup
+annotations:
+  uses_note:
+  - '[[grp.cosets.coset-equality]], [[grp.cosets.move-past-normal]], [[grp.cosets.normal-subgroup]].'
+  packaging:
+  - Two directions, each direct; the second specialises the representatives.

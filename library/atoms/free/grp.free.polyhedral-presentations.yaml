@@ -1,0 +1,42 @@
+id: grp.free.polyhedral-presentations
+kind: statement
+cluster: free
+status: draft
+body: |-
+  **Theorem (the polyhedral presentations).** For $n \ge 2$ let $P_n = T(2, 3, n) = \langle a, b \mid a^2,\ b^3,\ (ab)^n \rangle$.
+
+  1. $P_2 \cong S_3$, by $a \mapsto (1\,2)$, $b \mapsto (1\,2\,3)$. Order $6$.
+  2. $P_3 \cong A_4$, by $a \mapsto (1\,2)(3\,4)$, $b \mapsto (1\,2\,3)$. Order $12$.
+  3. $P_4 \cong S_4$, by $a \mapsto (1\,2)$, $b \mapsto (2\,3\,4)$. Order $24$.
+  4. $P_5 \cong A_5$, by $a \mapsto (1\,2)(3\,4)$, $b \mapsto (1\,3\,5)$. Order $60$.
+  5. $P_6$ is infinite.
+
+  The groups in 2, 3 and 4 are the groups of rotations of a regular tetrahedron, of a cube and of a regular icosahedron ([[grp.zoo.a4-tetrahedron]], [[grp.zoo.s4-cube]], [[grp.zoo.a5-icosahedron]]), which is where the name comes from.
+
+  *Stated without proof.* For integers $l, m, n \ge 2$, the [triangle group finiteness criterion](https://www.numdam.org/item/RSMUP_1993__89__103_0.pdf#page=2) says that $T(l, m, n)$ is finite if and only if $1/l + 1/m + 1/n > 1$. What this lesson does prove of it:
+
+  - "If" in full. The triples with $1/l + 1/m + 1/n > 1$ are, up to order, $(2, 2, n)$, $(2, 3, 3)$, $(2, 3, 4)$ and $(2, 3, 5)$. The group $T(2, 2, n)$ is $D_n$, of order $2n$ ([[grp.free.dihedral-presentation]], statement 2); the other three are statements 2, 3 and 4; and the order of the exponents does not matter ([[grp.free.triangle-presentation-symmetry]]).
+  - "Only if" for the three triples with $1/l + 1/m + 1/n = 1$: $(2, 3, 6)$ is statement 5, $(3, 3, 3)$ is [[grp.free.false-triangle-presentations-are-finite]], and $(2, 4, 4)$ is part (e) of [[x.grp.free.presentations-of-standard-groups.05]]. It follows for every triple $(l', m', n')$ whose entries are multiples of the entries of one of these, in the same positions, because $T(l', m', n')$ then maps onto the smaller group by [[grp.free.von-dyck]].
+  - Not proved here: that $T(l, m, n)$ is infinite for the remaining triples, such as $(2, 3, 7)$. That needs a model in the hyperbolic plane or another idea.
+source:
+  path: lessons/groups/free/09-presentations-of-standard-groups.md
+  first: 251
+  last: 267
+references:
+- grp.free.dihedral-presentation
+- grp.free.false-triangle-presentations-are-finite
+- grp.free.triangle-presentation-symmetry
+- grp.free.von-dyck
+- grp.zoo.a4-tetrahedron
+- grp.zoo.a5-icosahedron
+- grp.zoo.s4-cube
+- x.grp.free.presentations-of-standard-groups.05
+relations:
+- relation: equivalent-to
+  target: grp.zoo.a4-generators-and-presentation
+  reason: Statement 2 here and part 2 there are the same presentation of A_4, proved here by counting
+    cosets and there by a normal four-group.
+- relation: illuminates
+  target: grp.zoo.a5-icosahedron
+  reason: The presentation says that the rotation group of the icosahedron is the largest group generated
+    by a half turn and a third of a turn whose product has order 5.

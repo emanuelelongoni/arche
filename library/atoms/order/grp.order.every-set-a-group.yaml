@@ -1,0 +1,23 @@
+id: grp.order.every-set-a-group
+kind: statement
+cluster: order
+status: draft
+body: |-
+  **Theorem (every set carries a group structure).**
+
+  1. Assume the axiom of choice. Then every non-empty set $X$ carries a group structure: there is an operation on $X$ that makes $X$ a group.
+  2. In ZF, conversely: if every non-empty set carries a group structure, then the axiom of choice holds.
+
+  The empty set carries none, since a group has an identity element. For finite and countable sets statement 1 needs no choice ([[grp.order.eg-group-structures-by-transport]], Exercise 2).
+source:
+  path: lessons/groups/order/08-zorn-equivalents.md
+  first: 175
+  last: 182
+references:
+- grp.order.eg-group-structures-by-transport
+relations:
+- relation: uses
+  target: grp.order.well-ordering-theorem
+  reason: Statement 1 uses the well-ordering theorem, through Exercise 15(b), to find a countably infinite
+    subset of an infinite set; statement 2 proves the conclusion of that theorem, that every set can be
+    well-ordered, and then reaches the axiom of choice by the step W ⇒ AC of the round of implications.

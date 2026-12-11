@@ -1,0 +1,35 @@
+id: grp.linear.infinite-simple-linear-groups.proof-the-centre-is-finite
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof of the theorem on infinite fields: the centre is finite and the group is not.**
+
+  *Idea.* An infinite field is never exceptional, so the main theorem applies; what is left is to see that the quotient is infinite and to decide when the centre is trivial.
+
+  *Statement 1.* $F$ is infinite, so $(n, F)$ is not exceptional and $PSL_n(F)$ is simple by [[grp.linear.psl-simple]]. $SL_n(F)$ is infinite: the matrices $E_{12}(c)$, $c \in F$, are distinct. $Z(SL_n(F)) = \lbrace aI : a^n = 1 \rbrace$ is finite, with at most $n$ elements, because the polynomial $x^n - 1$ has at most $n$ roots in $F$. An infinite group has infinitely many cosets of a finite subgroup, so $PSL_n(F)$ is infinite.
+
+  *Statement 2.* If $1$ is the only $n$-th root of $1$ in $F$, then $Z(SL_n(F))$ is trivial and $SL_n(F)$ is isomorphic to $PSL_n(F)$, which is simple. Otherwise $Z(SL_n(F))$ is a normal subgroup that is neither trivial nor all of $SL_n(F)$ (it does not contain $E_{12}(1)$).
+
+  *Statement 3.* The first sentence is statement 1. In $\mathbb{R}$ and in $\mathbb{Q}$ the solutions of $a^n = 1$ are $a = 1$, and also $a = -1$ when $n$ is even. In $\mathbb{C}$ there are $n$ solutions, and $n \ge 2$. Apply statement 2. $\blacksquare$
+source:
+  path: lessons/groups/linear/10-psl-simple.md
+  first: 476
+  last: 490
+cited_uses:
+- atom: grp.linear.centre-of-gl
+  citation: '[[grp.linear.psl-simple]], [[grp.linear.centre-of-gl]]; that a polynomial of degree $n$ over
+    a field has at most $n$ roots.'
+- atom: grp.linear.psl-simple
+  citation: '[[grp.linear.psl-simple]], [[grp.linear.centre-of-gl]]; that a polynomial of degree $n$ over
+    a field has at most $n$ roots.'
+legacy_target: grp.linear.infinite-simple-linear-groups
+references:
+- grp.linear.centre-of-gl
+- grp.linear.psl-simple
+annotations:
+  uses_note:
+  - '[[grp.linear.psl-simple]], [[grp.linear.centre-of-gl]]; that a polynomial of degree $n$ over a field
+    has at most $n$ roots.'
+  packaging:
+  - Direct.

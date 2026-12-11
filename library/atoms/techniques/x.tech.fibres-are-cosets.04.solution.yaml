@@ -1,0 +1,30 @@
+id: x.tech.fibres-are-cosets.04.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* The trace is a map out of the group, but it is not a homomorphism to anything: the trace of a product is not determined by the traces of the factors. The identity $I$ has trace $2$ and $I \cdot I = I$ has trace $2$; but the matrices $A$ with rows $(1, 1), (0, 1)$ and $B$ with rows $(1, 0), (1, 1)$ also both have trace $2$, while $AB$, with rows $(2, 1), (1, 1)$, has trace $0$. And no action of the group is in sight whose orbit map the trace is. So there is no reason for its fibres to have the same size, and they have to be counted.
+
+  **Answer.** False: $18$ matrices have trace $0$, and $15$ each have trace $1$ and trace $2$.
+
+  A matrix of trace $0$ over $\mathbb{F}_3$ has rows $(a, b)$ and $(c, -a)$; there are $27$ of them, and the determinant is $-a^2 - bc$. Count the singular ones, those with $a^2 + bc = 0$, by first choosing $a$. If $a = 0$, then $bc = 0$: $b = 0$ with $c$ free, or $c = 0$ with $b$ free, which is $3 + 3 - 1 = 5$ pairs. If $a = \pm 1$, then $bc = -1 = 2$, and $(b, c)$ is $(1, 2)$ or $(2, 1)$: $2$ pairs for each of the two values of $a$. So $5 + 4 = 9$ are singular and $27 - 9 = 18$ are invertible.
+
+  The other $48 - 18 = 30$ invertible matrices have trace $1$ or $2$. The map $A \mapsto -A$ sends $GL_2(\mathbb{F}_3)$ into itself, because $\det(-A) = (-1)^2 \det A$, and it is its own inverse, so it is a bijection of $GL_2(\mathbb{F}_3)$ to itself. It sends trace $1$ to trace $-1 = 2$ and back. So $15$ have trace $1$ and $15$ have trace $2$.
+
+  The unequal counts confirm, after the fact, that the trace is neither a homomorphism nor an orbit map of any action of $GL_2(\mathbb{F}_3)$: by the move, the non-empty fibres of either would all have the same size.
+source:
+  path: lessons/techniques/fibres-are-cosets.md
+  first: 292
+  last: 313
+solves: x.tech.fibres-are-cosets.04
+techniques: []
+references:
+- grp.linear.conjugacy-classes-of-gl2
+- grp.linear.order-of-gl
+annotations:
+  technique_note:
+  - None from the registry. The solution counts the singular matrices of trace $0$ by splitting into cases
+    by the value of $a$ and adding, and matches trace $1$ with trace $2$ by the bijection $A \mapsto -A$.
+  related_uses:
+  - '[[grp.linear.order-of-gl]]; [[grp.linear.conjugacy-classes-of-gl2]], where the trace and determinant
+    sort the matrices into classes of different sizes.'

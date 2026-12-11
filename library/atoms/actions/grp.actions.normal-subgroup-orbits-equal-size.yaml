@@ -1,0 +1,19 @@
+id: grp.actions.normal-subgroup-orbits-equal-size
+kind: statement
+cluster: actions
+status: draft
+body: |-
+  **Theorem (the orbits of a normal subgroup).** Let $G$ act transitively on $X$, let $N \trianglelefteq G$, and let $N$ act on $X$ by the same rule. Then:
+
+  1. For $g \in G$ and $x \in X$, $g \cdot (N \cdot x) = N \cdot (g \cdot x)$. So each $g \in G$ carries orbits of $N$ to orbits of $N$, and this is an action of $G$ on the set of orbits of $N$; it is transitive.
+  2. Any two orbits of $N$ have the same size; there is a bijection between them.
+  3. That common size is $[N : N_x]$ for every $x \in X$, where $N_x = N \cap G_x$ is the stabiliser of $x$ in $N$. If $X$ is finite, the common size divides $|X|$; if $N$ is finite, it divides $|N|$.
+
+  Normality is needed: [[grp.actions.false-subgroup-orbits-equal-size]]. Equal sizes do not mean a single orbit: [[grp.actions.false-normal-subgroup-of-transitive-is-transitive]].
+source:
+  path: lessons/groups/actions/03-transitive-and-regular.md
+  first: 173
+  last: 181
+references:
+- grp.actions.false-normal-subgroup-of-transitive-is-transitive
+- grp.actions.false-subgroup-orbits-equal-size

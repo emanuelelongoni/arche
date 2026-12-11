@@ -1,0 +1,19 @@
+id: tech.bezout-on-exponents.eg-a-power-with-the-same-powers
+kind: example
+cluster: techniques
+status: draft
+body: |-
+  **A power with the same powers.** *Serves* [[grp.foundations.powers-of-a-power]] and [[grp.foundations.order-of-power]].
+
+  Let $|g| = n$ and $\gcd(k, n) = 1$, with $ak + bn = 1$. Then $g = (g^k)^a$, so $g$ is a power of $g^k$; and $g^k$ is a power of $g$. So the two elements generate the same cyclic subgroup, and $|g^k| = |g|$, since the order of an element is the number of its distinct powers ([[grp.foundations.order-of-cyclic-group]]).
+
+  *Numbers.* With $|g| = 12$ and $k = 5$: $5 \cdot 5 = 25 = 2 \cdot 12 + 1$, so $g = (g^5)^5$. When the gcd is not $1$ the same move still compares powers. With $k = 8$: $\gcd(12, 8) = 4 = 12 - 8$, so $g^4 = g^{12} g^{-8} = (g^8)^{-1}$ is a power of $g^8$, and $g^8 = (g^4)^2$ is a power of $g^4$. So $g^8$ has the same powers as $g^4$, and $|g^8| = |g^4| = 3$. This is Step 3 of [[grp.foundations.order-of-power.proof-divisor-case-then-bezout]].
+source:
+  path: lessons/techniques/bezout-on-exponents.md
+  first: 130
+  last: 136
+references:
+- grp.foundations.order-of-cyclic-group
+- grp.foundations.order-of-power
+- grp.foundations.order-of-power.proof-divisor-case-then-bezout
+- grp.foundations.powers-of-a-power

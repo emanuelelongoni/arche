@@ -1,0 +1,28 @@
+id: x.grp.actions.orbit-stabiliser.11.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** C, F, G, A, B, E. Line D does not belong.
+
+  C comes first: it introduces $g$ and $h$, and it is the criterion for two left cosets to be equal ([[grp.cosets.coset]]). Each of F, G and A starts from the condition that the line before it reaches, so they can follow only in that order: F starts from $h^{-1} g \in H$, where C ends; G starts from $(h^{-1} g) \cdot x = x$, where F ends; A starts from $h^{-1} \cdot (g \cdot x) = x$, where G ends. B joins the chain from $gH = hH$ to $g \cdot x = h \cdot x$, and E reads the two conclusions off B. Line D is not needed, and it is not true in general: a stabiliser need not be normal (the stabiliser of $1$ in $S_3$ acting on three points is not).
+source:
+  path: lessons/groups/actions/02-orbit-stabiliser.md
+  first: 543
+  last: 566
+solves: x.grp.actions.orbit-stabiliser.11
+techniques:
+- atom: tech.fibres-are-cosets
+  citation: '[[tech.fibres-are-cosets]].'
+references:
+- grp.cosets.coset
+- grp.homs.first-isomorphism
+- tech.fibres-are-cosets
+annotations:
+  technique_note:
+  - '[[tech.fibres-are-cosets]].'
+  related_uses:
+  - The same chain, with a kernel in place of a stabiliser, shows that the map induced on a quotient group
+    is well defined and injective in [[grp.homs.first-isomorphism]]. There the image is a group and the
+    kernel is normal, so the bijection is an isomorphism of groups. Here the orbit is only a set, and
+    the stabiliser need not be normal, so the theorem gives a bijection of sets that respects the action.

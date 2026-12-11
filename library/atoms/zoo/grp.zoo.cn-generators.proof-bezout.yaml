@@ -1,0 +1,46 @@
+id: grp.zoo.cn-generators.proof-bezout
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof A of the generator theorem: Bezout's identity.**
+
+  *Idea.* $k$ and $g = \gcd(k, n)$ generate the same subgroup of $\mathbb{Z}/n$, because $g$ is an integer combination of $k$ and $n$, and $n$ is $0$ in $\mathbb{Z}/n$. The order of $k$ can then be read off the lattice.
+
+  *Part 1.* If $k = 0$, then $k$ has order $1 = n/n = n/\gcd(0, n)$. Let $1 \le k \le n - 1$, and let $g = \gcd(k, n)$, a positive divisor of $n$ with $g \le k \le n - 1$, so that $g$ is an element of $\mathbb{Z}/n$. Since $g$ divides $k$, the element $k$ is the multiple $(k/g)g$ in $\mathbb{Z}/n$ (its remainder is $k$ itself), so $\langle k \rangle \subseteq \langle g \rangle$. By Bezout's identity ([[grp.zoo.z-subgroups]], part 3) there are integers $a, b$ with $ak + bn = g$. The multiple $ak$ in $\mathbb{Z}/n$ is $r_n(ak) = r_n(g - bn) = r_n(g) = g$, using [[grp.zoo.zn-is-a-group]], part 2, Step 1 of [[grp.zoo.zn-is-a-group.proof-reduce-from-the-integers]], and $0 \le g \le n - 1$. So $g \in \langle k \rangle$ and $\langle g \rangle \subseteq \langle k \rangle$. Hence $\langle k \rangle = \langle g \rangle = H_{n/g}$, which has order $n/g$ by [[grp.zoo.cn-subgroup-lattice]]. The order of $k$ is the order of $\langle k \rangle$ ([[grp.foundations.order-of-element]]), namely $n/g$.
+
+  *Part 2.* $k$ generates $\mathbb{Z}/n$ exactly when its order is $n$, that is when $\gcd(k, n) = 1$. The elements of $\mathbb{Z}/n$ are $0, \dots, n - 1$, and the $k$ in this range with $\gcd(k, n) = 1$ are counted by $\varphi(n)$: replacing $k = 0$ by $k = n$ does not change $\gcd(k, n)$, so the count is the same over $1, \dots, n$.
+
+  *Part 3.* An element $x$ of order $d$ generates a subgroup of order $d$; by [[grp.zoo.cn-subgroup-lattice]] that subgroup is $H_d$, and $d$ divides $n$. So the elements of order $d$ are exactly the generators of $H_d$. The map $j \mapsto j(n/d)$ from $\mathbb{Z}/d$ to $H_d$ is a bijection, by part 1 of [[grp.zoo.cn-subgroup-lattice]]. It is a homomorphism: for $j, j' \in \mathbb{Z}/d$ the integers $r_d(j + j')(n/d)$ and $(j + j')(n/d)$ differ by a multiple of $d \cdot (n/d) = n$, so they give the same element of $\mathbb{Z}/n$. So it is an isomorphism. An isomorphism carries generators to generators, so by part 2 for $\mathbb{Z}/d$ there are exactly $\varphi(d)$ of them.
+
+  *Part 4.* Every element has an order dividing $n$, by part 1. Sorting the $n$ elements by their orders and counting each class by part 3 gives $n = \sum_{d \mid n} \varphi(d)$. $\blacksquare$
+source:
+  path: lessons/groups/zoo/01-cyclic-groups-and-integers.md
+  first: 319
+  last: 334
+cited_uses:
+- atom: grp.foundations.order-of-element
+  citation: '[[grp.zoo.z-subgroups]] (Bezout''s identity), [[grp.zoo.zn-is-a-group]], [[grp.zoo.cn-subgroup-lattice]],
+    [[grp.foundations.order-of-element]].'
+- atom: grp.zoo.cn-subgroup-lattice
+  citation: '[[grp.zoo.z-subgroups]] (Bezout''s identity), [[grp.zoo.zn-is-a-group]], [[grp.zoo.cn-subgroup-lattice]],
+    [[grp.foundations.order-of-element]].'
+- atom: grp.zoo.z-subgroups
+  citation: '[[grp.zoo.z-subgroups]] (Bezout''s identity), [[grp.zoo.zn-is-a-group]], [[grp.zoo.cn-subgroup-lattice]],
+    [[grp.foundations.order-of-element]].'
+- atom: grp.zoo.zn-is-a-group
+  citation: '[[grp.zoo.z-subgroups]] (Bezout''s identity), [[grp.zoo.zn-is-a-group]], [[grp.zoo.cn-subgroup-lattice]],
+    [[grp.foundations.order-of-element]].'
+legacy_target: grp.zoo.cn-generators
+references:
+- grp.foundations.order-of-element
+- grp.zoo.cn-subgroup-lattice
+- grp.zoo.z-subgroups
+- grp.zoo.zn-is-a-group
+- grp.zoo.zn-is-a-group.proof-reduce-from-the-integers
+annotations:
+  uses_note:
+  - '[[grp.zoo.z-subgroups]] (Bezout''s identity), [[grp.zoo.zn-is-a-group]], [[grp.zoo.cn-subgroup-lattice]],
+    [[grp.foundations.order-of-element]].'
+  packaging:
+  - Direct.

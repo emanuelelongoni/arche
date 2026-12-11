@@ -1,0 +1,22 @@
+id: grp.solvable.eg-sylow-system-of-d15
+kind: example
+cluster: solvable
+status: draft
+body: |-
+  **Example: a Sylow system of $D_{15}$.**
+
+  With $r$, $s$ as in the pair ($r$ of order $15$, $s$ a reflection), take
+
+  $$S_2 = \langle s \rangle, \qquad S_3 = \langle r^5 \rangle, \qquad S_5 = \langle r^3 \rangle,$$
+
+  of orders $2$, $3$ and $5$. The subgroups $S_3$ and $S_5$ are normal (every subgroup of $R = \langle r \rangle$ is normal in $D_{15}$, because $sr^ks^{-1} = r^{-k}$), so each permutes with every subgroup, and the family is a Sylow system. Its products are the Hall subgroups:
+
+  $$S_2S_3 = \langle r^5, s \rangle \ (\text{order } 6), \qquad S_2S_5 = \langle r^3, s \rangle \ (\text{order } 10), \qquad S_3S_5 = \langle r \rangle \ (\text{order } 15).$$
+
+  The corresponding complement family is $H_2 = S_3S_5$, $H_3 = S_2S_5$, $H_5 = S_2S_3$, and intersecting returns the system: $H_3 \cap H_5 = S_2$, $H_2 \cap H_5 = S_3$, $H_2 \cap H_3 = S_5$. Since $S_3$ and $S_5$ are the only subgroups of their orders, a Sylow system of $D_{15}$ is determined by its Sylow $2$-subgroup, one of the fifteen $\langle r^k s \rangle$; so $D_{15}$ has $15$ Sylow systems. They are conjugate, as [[grp.solvable.sylow-systems-exist]] (c) requires: the Sylow $2$-subgroups are conjugate, and conjugating a system carries $S_3$ and $S_5$ to themselves. The stabiliser of the system above is $N(S_2) \cap N(S_3) \cap N(S_5) = N(\langle s \rangle) = \lbrace e, s \rbrace$, of index $15$.
+source:
+  path: lessons/groups/solvable/08-hall-theorems.md
+  first: 384
+  last: 396
+references:
+- grp.solvable.sylow-systems-exist

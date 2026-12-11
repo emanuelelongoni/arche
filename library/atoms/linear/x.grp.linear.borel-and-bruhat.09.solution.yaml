@@ -1,0 +1,29 @@
+id: x.grp.linear.borel-and-bruhat.09.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **The missing step.** $\ell(w) = \ell(w') + k$.
+
+  *Proof.* An inversion of $w$ is a pair of positions $i < j$ with $w(i) > w(j)$. Sort the inversions by whether the value $n$ is involved. If neither $w(i)$ nor $w(j)$ is $n$, the two values also occur in the list of $w'$, in the same order, so these inversions correspond exactly to the inversions of $w'$: there are $\ell(w')$ of them. If one of the values is $n$, it must be $w(i)$, the left one, because $n$ is larger than every other value; and then every position $j$ to the right of $n$ gives an inversion. There are $k$ such positions. $\blacksquare$
+source:
+  path: lessons/groups/linear/08-borel-and-bruhat.md
+  first: 1021
+  last: 1046
+solves: x.grp.linear.borel-and-bruhat.09
+techniques:
+- atom: tech.count-by-successive-choices
+  citation: '[[tech.count-by-successive-choices]]: the permutation is built by inserting the values one
+    at a time, and the contribution of each insertion to the length is independent of the earlier ones.'
+references:
+- grp.linear.bruhat-cell-size
+- grp.permutations.inversions
+- tech.count-by-successive-choices
+annotations:
+  technique_note:
+  - '[[tech.count-by-successive-choices]]: the permutation is built by inserting the values one at a time,
+    and the contribution of each insertion to the length is independent of the earlier ones.'
+  related_uses:
+  - '[[grp.linear.bruhat-cell-size]] proves the same identity by counting flags; the definition of inversions
+    is [[grp.permutations.inversions]]; the same insertion argument gives $|S_n| = n!$ on putting $x =
+    1$.'

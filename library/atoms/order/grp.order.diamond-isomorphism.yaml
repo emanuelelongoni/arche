@@ -1,0 +1,21 @@
+id: grp.order.diamond-isomorphism
+kind: statement
+cluster: order
+status: draft
+body: |-
+  **Theorem (the diamond isomorphism).**
+
+  1. Let $L$ be modular and $a, b \in L$. The maps
+
+  $$\varphi \colon [a \wedge b, a] \to [b, a \vee b],\ x \mapsto x \vee b, \qquad \psi \colon [b, a \vee b] \to [a \wedge b, a],\ y \mapsto y \wedge a$$
+
+  are mutually inverse lattice isomorphisms. In particular $a$ covers $a \wedge b$ if and only if $a \vee b$ covers $b$.
+
+  2. Let $G$ be a group, $H \le G$ and $N \trianglelefteq G$. Then $K \mapsto KN$ and $M \mapsto M \cap H$ are mutually inverse lattice isomorphisms between the intervals $[H \cap N, H]$ and $[N, HN]$ of $\operatorname{Sub}(G)$. For $H \cap N \le K \le K' \le H$ the index is kept: $[K' : K] = [K'N : KN]$.
+
+  Statement 2 holds although $\operatorname{Sub}(G)$ need not be modular. Without modularity statement 1 fails: in $N_5$ the intervals $[c \wedge b, c] = \lbrace 0, a, c \rbrace$ and $[b, c \vee b] = \lbrace b, 1 \rbrace$ do not even have the same size (Exercise 9). The name comes from the Hasse diagram of $a \wedge b$, $a$, $b$, $a \vee b$, a diamond: the theorem matches the interval along its lower side from $a \wedge b$ to $a$ with the interval along the opposite upper side from $b$ to $a \vee b$.
+source:
+  path: lessons/groups/order/12-modular-lattice.md
+  first: 242
+  last: 254
+references: []

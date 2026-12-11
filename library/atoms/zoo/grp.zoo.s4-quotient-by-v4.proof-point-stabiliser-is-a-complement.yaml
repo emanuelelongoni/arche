@@ -1,0 +1,36 @@
+id: grp.zoo.s4-quotient-by-v4.proof-point-stabiliser-is-a-complement
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof B of part 2, and of $S_4 / V \cong S_3$ in part 1: a point stabiliser is a complement.**
+
+  *Idea.* The non-identity elements of $V$ move every point, so $V$ meets $G_4$ only in $e$; the product of their orders is $24$. Then $G_4$ maps isomorphically onto $S_4 / V$, with no action and no list of normal subgroups needed.
+
+  $V$ is a subgroup (data sheet, [[grp.zoo.s4]]) and a union of conjugacy classes, $\lbrace e \rbrace$ and the double transpositions ([[grp.zoo.s4-cycle-types]]), so it is normal. Each of $v_1, v_2, v_3$ is a product of two disjoint transpositions covering all four points, so it fixes no point; hence $G_x \cap V = \lbrace e \rbrace$ for every point $x$. By [[grp.cosets.product-formula]], $|G_x V| = |G_x| |V| / |G_x \cap V| = 6 \cdot 4 / 1 = 24$, so $G_x V = S_4$. With $V$ normal this is part 2: $S_4$ is the internal semidirect product of $V$ by $G_x$ ([[grp.products.internal-semidirect-product]]).
+
+  Let $\psi : G_x \to S_4 / V$, $\psi(\sigma) = \sigma V$; it is the inclusion followed by the quotient map, so a homomorphism. Its kernel is $G_x \cap V = 1$, so it is injective. Both groups have $6$ elements ($|S_4 / V| = 24/4$), so it is a bijection. Hence $S_4 / V \cong G_x \cong S_3$. $\blacksquare$
+source:
+  path: lessons/groups/zoo/10-symmetric-group-s4.md
+  first: 350
+  last: 363
+cited_uses:
+- atom: grp.cosets.product-formula
+  citation: '[[grp.zoo.s4]], [[grp.zoo.s4-cycle-types]], [[grp.cosets.product-formula]], [[grp.products.internal-semidirect-product]].'
+- atom: grp.products.internal-semidirect-product
+  citation: '[[grp.zoo.s4]], [[grp.zoo.s4-cycle-types]], [[grp.cosets.product-formula]], [[grp.products.internal-semidirect-product]].'
+- atom: grp.zoo.s4
+  citation: '[[grp.zoo.s4]], [[grp.zoo.s4-cycle-types]], [[grp.cosets.product-formula]], [[grp.products.internal-semidirect-product]].'
+- atom: grp.zoo.s4-cycle-types
+  citation: '[[grp.zoo.s4]], [[grp.zoo.s4-cycle-types]], [[grp.cosets.product-formula]], [[grp.products.internal-semidirect-product]].'
+legacy_target: grp.zoo.s4-quotient-by-v4
+references:
+- grp.cosets.product-formula
+- grp.products.internal-semidirect-product
+- grp.zoo.s4
+- grp.zoo.s4-cycle-types
+annotations:
+  uses_note:
+  - '[[grp.zoo.s4]], [[grp.zoo.s4-cycle-types]], [[grp.cosets.product-formula]], [[grp.products.internal-semidirect-product]].'
+  packaging:
+  - 'Direct: an injective homomorphism and a count.'

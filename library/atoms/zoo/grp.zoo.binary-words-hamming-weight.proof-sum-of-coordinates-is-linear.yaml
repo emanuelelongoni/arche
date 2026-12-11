@@ -1,0 +1,28 @@
+id: grp.zoo.binary-words-hamming-weight.proof-sum-of-coordinates-is-linear
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof B of part 4: parity is the sum of the coordinates.**
+
+  *Idea.* Over $\mathbb{F}_2$ the parity of the weight is the sum of the letters, and summing coordinates is a linear map.
+
+  By part 1 of Proof A, identify $B_n$ with $\mathbb{F}_2^n$, the letter $u_i$ becoming the $i$-th coordinate; $\oplus$ becomes coordinatewise addition modulo $2$, because $0 + 0 = 0$, $0 + 1 = 1 + 0 = 1$ and $1 + 1 = 0$ modulo $2$ agree with the definition of $\oplus$. The weight of $u$ is the number of coordinates equal to $1$, so $\operatorname{wt}(u) \bmod 2 = u_1 + \cdots + u_n$ computed in $\mathbb{F}_2$. The map $u \mapsto u_1 + \cdots + u_n$ is linear, so additive: $\pi(u \oplus v) = \sum_i (u_i + v_i) = \pi(u) + \pi(v)$. Surjectivity and the index follow as in Proof A. $\blacksquare$
+source:
+  path: lessons/groups/zoo/02-klein-four-and-elementary-abelian.md
+  first: 413
+  last: 424
+cited_uses:
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.zoo.elementary-abelian]], [[grp.homs.first-isomorphism]].'
+- atom: grp.zoo.elementary-abelian
+  citation: '[[grp.zoo.elementary-abelian]], [[grp.homs.first-isomorphism]].'
+legacy_target: grp.zoo.binary-words-hamming-weight
+references:
+- grp.homs.first-isomorphism
+- grp.zoo.elementary-abelian
+annotations:
+  uses_note:
+  - '[[grp.zoo.elementary-abelian]], [[grp.homs.first-isomorphism]].'
+  packaging:
+  - Direct.

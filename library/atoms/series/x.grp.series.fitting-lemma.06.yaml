@@ -1,0 +1,25 @@
+id: x.grp.series.fitting-lemma.06
+kind: problem
+cluster: series
+status: draft
+body: |-
+  The lines below, in some order, prove: *if $G$ satisfies Min-n and $f$ is a normal endomorphism of $G$, then there is $n$ with $G = (\operatorname{im} f^n)(\ker f^n)$.* Put the lines of the proof in order. Two lines do not belong.
+
+  - **A.** Put $k = f^n(y)^{-1} x$. Then $f^n(k) = f^{2n}(y)^{-1} f^n(x) = e$.
+  - **B.** By Min-n there is $n$ with $I_n = I_{n+1}$.
+  - **C.** Let $x \in G$. Then $f^n(x) \in I_n = I_{2n}$, so $f^n(x) = f^{2n}(y)$ for some $y \in G$.
+  - **D.** For $k \ge 0$ let $I_k = \operatorname{im} f^k$. Each $f^k$ is a normal endomorphism, so each $I_k$ is a normal subgroup of $G$.
+  - **E.** So $x = f^n(y)\, k$ with $f^n(y) \in \operatorname{im} f^n$ and $k \in \ker f^n$.
+  - **F.** Since $f(I_m) = I_{m+1}$ for every $m$, it follows that $I_m = I_n$ for all $m \ge n$; in particular $I_{2n} = I_n$.
+  - **G.** Moreover $I_{k+1} = f^k(f(G)) \le f^k(G) = I_k$, so the $I_k$ form a descending sequence of normal subgroups.
+  - **X.** Since $\ker f^n = \ker f^{2n}$, it follows that $f^n(x) = e$.
+  - **Y.** Since $I_n$ is a normal subgroup, $f^n$ is injective on $I_n$.
+source:
+  path: lessons/groups/series/12-fitting-lemma.md
+  first: 765
+  last: 790
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

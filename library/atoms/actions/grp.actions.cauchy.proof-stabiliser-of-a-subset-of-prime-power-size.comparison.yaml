@@ -1,0 +1,21 @@
+id: grp.actions.cauchy.proof-stabiliser-of-a-subset-of-prime-power-size.comparison
+kind: comparison
+cluster: actions
+status: draft
+body: |-
+  **Comparing the proofs of Cauchy's theorem.** The three proofs rest on three different ideas.
+
+  - *Proof A* builds a set for a group of order $p$ to act on. It uses only the fixed-point congruence, for the smallest possible $p$-group, and no induction and no abelian case. It proves more than it states: the number of solutions of $x^p = e$ is a multiple of $p$, which gives the count of elements and of subgroups of order $p$ modulo $p$. It is the only one of the three that gives a count.
+  - *Proof B* lets $G$ act on itself by conjugation and inducts on $|G|$. It needs the abelian case as a separate result, and it gives no count. Its pattern, "a proper centraliser, or else the centre", is the pattern of the class-equation proofs about $p$-groups ([[grp.pgroups.centre-nontrivial]]) and of one standard proof of [[grp.sylow.existence]]. Exercise 21 shows that its second case occurs only when $G$ is abelian.
+  - *Proof C* lets $G$ act on its subsets of size $p^k$. It finds more than an element of order $p$: the stabiliser $K$ is a subgroup of order $p^k$, the full power of $p$ in $|G|$, which is the existence half of Sylow's theorem ([[grp.sylow.existence]]). It is the proof that generalises in that direction, and it gives no count.
+source:
+  path: lessons/groups/actions/09-cauchy.md
+  first: 242
+  last: 265
+source_proof_group:
+- grp.actions.cauchy.proof-rotate-tuples-with-product-e
+- grp.actions.cauchy.proof-induction-with-the-class-equation
+- grp.actions.cauchy.proof-stabiliser-of-a-subset-of-prime-power-size
+references:
+- grp.pgroups.centre-nontrivial
+- grp.sylow.existence

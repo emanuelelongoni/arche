@@ -1,0 +1,18 @@
+id: grp.permutations.eg-cayley-quaternion
+kind: example
+cluster: permutations
+status: draft
+body: |-
+  **Example (the quaternion group in $S_8$).** Let $Q_8 = \lbrace \pm 1, \pm i, \pm j, \pm k \rbrace$ with $i^2 = j^2 = k^2 = -1$, $ij = k = -ji$, $jk = i = -kj$, $ki = j = -ik$, and $-1$ central. Label $1, i, j, k, -1, -i, -j, -k$ as $1, \dots, 8$. Left multiplication by $i$ sends $1 \mapsto i \mapsto -1 \mapsto -i \mapsto 1$ and $j \mapsto k \mapsto -j \mapsto -k \mapsto j$ (for instance $i \cdot k = -j$ and $i \cdot (-k) = j$). So
+
+  $$\lambda(i) = (1\,2\,5\,6)(3\,4\,7\,8), \qquad \lambda(j) = (1\,3\,5\,7)(2\,8\,6\,4),$$
+
+  $$\lambda(k) = (1\,4\,5\,8)(2\,3\,6\,7), \qquad \lambda(-1) = (1\,5)(2\,6)(3\,7)(4\,8).$$
+
+  One checks $\lambda(i)\lambda(j) = \lambda(k)$ and $\lambda(i)^2 = \lambda(-1)$, as the homomorphism property requires. Every $\lambda(g)$ is even: elements of order $4$ give two $4$-cycles and $-1$ gives four transpositions. So $Q_8$ is isomorphic to a subgroup of $A_8$. It is not isomorphic to a subgroup of any smaller symmetric group ([[grp.permutations.eg-cayley-minimal-degrees]]).
+source:
+  path: lessons/groups/permutations/07-cayley.md
+  first: 390
+  last: 398
+references:
+- grp.permutations.eg-cayley-minimal-degrees

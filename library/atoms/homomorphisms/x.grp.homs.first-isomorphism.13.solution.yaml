@@ -1,0 +1,36 @@
+id: x.grp.homs.first-isomorphism.13.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  (a) Define $\Delta : G \to (G/M) \times (G/N)$ by $\Delta(a) = (aM, aN)$. It is a homomorphism, because each component is a projection and the product of pairs is componentwise. $\Delta(a)$ is the identity $(M, N)$ exactly when $a \in M$ and $a \in N$, so $\ker \Delta = M \cap N$. In particular $M \cap N$ is normal. By [[grp.homs.first-isomorphism]], $G/(M \cap N) \cong \operatorname{im} \Delta$, a subgroup of $(G/M) \times (G/N)$.
+
+  (b) It remains to show that $\Delta$ is surjective when $MN = G$. Let $(aM, bN)$ be any element of the target. Since $a^{-1}b \in G = MN$, write $a^{-1} b = mn$ with $m \in M$ and $n \in N$, and put $x = am$. Then $xM = amM = aM$. Also $x = am = b n^{-1}$, so $xN = b n^{-1} N = bN$. Hence $\Delta(x) = (aM, bN)$. So $\operatorname{im} \Delta$ is the whole product, and (a) gives the isomorphism.
+
+  (c) Take $G = \mathbb{Z}$, $M = m\mathbb{Z}$, $N = n\mathbb{Z}$. An integer lies in $M \cap N$ exactly when both $m$ and $n$ divide it, which for coprime $m, n$ means that $mn$ divides it; so $M \cap N = mn\mathbb{Z}$. Since $m$ and $n$ are coprime there are integers $u, v$ with $um + vn = 1$, so every integer $x = xum + xvn$ lies in $M + N$: that is the hypothesis $MN = G$ in additive notation. By (b), $\mathbb{Z}/mn\mathbb{Z} \cong \mathbb{Z}/m\mathbb{Z} \times \mathbb{Z}/n\mathbb{Z}$, by $x + mn\mathbb{Z} \mapsto (x + m\mathbb{Z}, x + n\mathbb{Z})$. $\blacksquare$
+source:
+  path: lessons/groups/homomorphisms/05-first-isomorphism.md
+  first: 866
+  last: 887
+solves: x.grp.homs.first-isomorphism.13
+techniques:
+- atom: tech.identify-a-quotient-by-a-surjection
+  citation: '[[tech.map-into-a-product-by-components]], [[tech.identify-a-quotient-by-a-surjection]].'
+- atom: tech.map-into-a-product-by-components
+  citation: '[[tech.map-into-a-product-by-components]], [[tech.identify-a-quotient-by-a-surjection]].'
+references:
+- grp.cosets.index-of-intersection
+- grp.homs.first-isomorphism
+- grp.products.crt
+- grp.products.subdirect-product
+- tech.identify-a-quotient-by-a-surjection
+- tech.map-into-a-product-by-components
+annotations:
+  technique_note:
+  - '[[tech.map-into-a-product-by-components]], [[tech.identify-a-quotient-by-a-surjection]].'
+  related_uses:
+  - 'Part (c) is [[grp.products.crt]]; Exercise 2(b) shows the image when the moduli are not coprime.
+    Part (a) for subgroups of finite index, with cosets in place of quotient groups, gives the bound $[G
+    : M \cap N] \le [G:M][G:N]$ of [[grp.cosets.index-of-intersection]]. A subgroup of a product that
+    projects onto both factors, as $\operatorname{im}\Delta$ does, is a subdirect product ([[grp.products.subdirect-product]]).
+    For finite $G$ the converse of (b) holds too, by counting.'

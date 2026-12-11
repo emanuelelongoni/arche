@@ -1,0 +1,34 @@
+id: x.grp.abelian.finite-structure.14.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** $C_8 \times C_8 \times C_2$ and $C_8 \times C_4 \times C_4$; the smallest order is $128$.
+
+  *The example.* Both have order $128$ and exponent $8$, and both have $|G[2]| = 2 \cdot 2 \cdot 2 = 8$, so $7$ elements of order $2$, and none of odd prime order. They are not isomorphic: $|G[4]|$ is $4 \cdot 4 \cdot 2 = 32$ for the first and $4 \cdot 4 \cdot 4 = 64$ for the second.
+
+  *Translating the three invariants.* Let $G$ have elementary divisors $q_1, \dots, q_s$. For a prime $p$ with $p$-type $(\lambda_1, \dots, \lambda_m)$ and $p^n$ the largest power of $p$ dividing $|G|$: the number $n$ is $\lambda_1 + \cdots + \lambda_m$; the largest power of $p$ dividing the exponent is $p^{\lambda_1}$, because the exponent is the least common multiple of the $q_i$ (an element $z_1 \cdots z_s$ of the decomposition has order the least common multiple of the orders of its components); and the number of elements of order $p$ is $|G[p]| - 1 = p^m - 1$. So the three invariants give, for each prime, the sum, the largest part and the number of parts of the $p$-type.
+
+  *Why $128$ is least.* Let $G \not\cong H$ share the three invariants. By [[grp.abelian.isomorphism-criterion]] some prime $p$ has different $p$-types $\lambda \ne \mu$ in $G$ and $H$, with the same sum $n$, the same largest part $a$ and the same number of parts $m$. Remove the largest part from each: what is left are two different partitions of $n - a$ into $m - 1$ parts, all at most $a$. If all parts of both were $1$ or $2$, each would have exactly $(n - a) - (m - 1)$ parts equal to $2$ and the rest equal to $1$, and they would be equal. So one has a part of at least $3$, and $a \ge 3$. Two different partitions of $n - a$ into the same number of parts cannot have $n - a \le 3$ (the partitions of $0, 1, 2, 3$ into a given number of parts are unique), so $n - a \ge 4$. So $n \ge 7$ and $|G| \ge p^7 \ge 2^7 = 128$. The example attains it.
+source:
+  path: lessons/groups/abelian/06-finite-structure.md
+  first: 715
+  last: 734
+solves: x.grp.abelian.finite-structure.14
+techniques:
+- atom: tech.argue-one-prime-at-a-time
+  citation: '[[tech.argue-one-prime-at-a-time]], [[tech.distinguish-by-an-invariant]].'
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.argue-one-prime-at-a-time]], [[tech.distinguish-by-an-invariant]].'
+references:
+- grp.abelian.false-same-order-and-exponent-isomorphic
+- grp.abelian.isomorphism-criterion
+- grp.abelian.number-of-abelian-groups
+- tech.argue-one-prime-at-a-time
+- tech.distinguish-by-an-invariant
+annotations:
+  technique_note:
+  - '[[tech.argue-one-prime-at-a-time]], [[tech.distinguish-by-an-invariant]].'
+  related_uses:
+  - With the order and the exponent alone the least order is $16$ ([[grp.abelian.false-same-order-and-exponent-isomorphic]]);
+    the partitions that index the $p$-types are counted in [[grp.abelian.number-of-abelian-groups]].

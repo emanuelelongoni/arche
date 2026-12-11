@@ -1,0 +1,20 @@
+id: grp.permutations.centraliser-distinct-cycle-lengths
+kind: statement
+cluster: permutations
+status: draft
+body: |-
+  **Corollary (cycles of pairwise distinct lengths).** Let $\alpha \in S_n$ have disjoint cycle decomposition $\alpha = \gamma_1 \gamma_2 \cdots \gamma_m$, where every point lies in exactly one $\gamma_j$ (fixed points are cycles of length $1$) and the lengths $k_1, \dots, k_m$ are pairwise distinct. Then:
+
+  1. $C_{S_n}(\alpha) = \lbrace \gamma_1^{e_1} \gamma_2^{e_2} \cdots \gamma_m^{e_m} : e_j \in \mathbb{Z} \rbrace$, an abelian group of order $k_1 k_2 \cdots k_m$.
+  2. $\alpha$ has exactly $n! / (k_1 k_2 \cdots k_m)$ conjugates in $S_n$.
+  3. If moreover every $k_j$ is odd, every element of $C_{S_n}(\alpha)$ is an even permutation, so $C_{S_n}(\alpha) \le A_n$, where $A_n$ is the set of even permutations in $S_n$.
+
+  Part 3 uses the sign of a permutation and the words even and odd, which come later in this cluster ([[lesson.grp.permutations.sign]]), and is listed among the lesson's assumptions for that reason. For $n \ge 2$ it is the case of [[grp.permutations.class-splitting-in-an]] in which a class of $S_n$ splits in $A_n$; for $n = 1$ the type $1$ has distinct odd parts, but $A_1 = S_1$ and nothing splits. The hypothesis that the lengths are distinct, fixed points included, cannot be dropped in part 2: see [[grp.permutations.false-conjugacy-class-size-ignores-repeats]].
+source:
+  path: lessons/groups/permutations/03-conjugacy.md
+  first: 155
+  last: 163
+references:
+- grp.permutations.class-splitting-in-an
+- grp.permutations.false-conjugacy-class-size-ignores-repeats
+- lesson.grp.permutations.sign

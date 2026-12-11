@@ -1,0 +1,15 @@
+id: grp.order.eg-fixed-points-and-stabilisers
+kind: example
+cluster: order
+status: draft
+body: |-
+  **Example (fixed points and pointwise stabilisers).** Let $G$ act on a set $Y$ and let $g \mathrel{R} y$ mean $g \cdot y = y$. For $A \subseteq G$, $\rho(A) = \operatorname{Fix}(A)$ is the set of points fixed by every element of $A$; for $B \subseteq Y$, $\lambda(B) = G_B$ is the *pointwise stabiliser* of $B$, the set of elements fixing every point of $B$, which is the intersection of the stabilisers $G_y$, $y \in B$, and so a subgroup. The closed subsets of $G$ are the pointwise stabilisers, and the closed subsets of $Y$ are the sets of the form $\operatorname{Fix}(A)$.
+
+  - $S_3$ on $\lbrace 1, 2, 3 \rbrace$. The closed subgroups are $G_\varnothing = S_3$, $G_{\lbrace 1 \rbrace} = \langle (2\,3) \rangle$, $G_{\lbrace 2 \rbrace} = \langle (1\,3) \rangle$, $G_{\lbrace 3 \rbrace} = \langle (1\,2) \rangle$ and $G_{\lbrace 1, 2 \rbrace} = \lbrace e \rbrace$. The subgroup $A_3$ is not closed: its non-identity elements fix no point, so $\operatorname{Fix}(A_3) = \varnothing$, and $G_\varnothing = S_3$. The closed subsets of $\lbrace 1, 2, 3 \rbrace$ are $\varnothing$, the three singletons and the whole set, matching the five closed subgroups as in statement 4 of [[grp.order.galois-closure]].
+  - $D_4$ on the corners $\lbrace 1, 2, 3, 4 \rbrace$. The stabiliser of corner $1$ is $\langle s \rangle = \lbrace e, (2\,4) \rbrace$, which also fixes corner $3$; the stabiliser of corner $2$ is $\langle r^2 s \rangle = \lbrace e, (1\,3) \rbrace$. The closed subgroups are $D_4$, $\langle s \rangle$, $\langle r^2 s \rangle$ and $\lbrace e \rbrace$, and the closed sets of corners are $\varnothing$, $\lbrace 1, 3 \rbrace$, $\lbrace 2, 4 \rbrace$ and all four. The closure of $\lbrace 1 \rbrace$ is $\operatorname{Fix}(G_{\lbrace 1 \rbrace}) = \lbrace 1, 3 \rbrace$: any symmetry fixing one corner fixes the opposite one.
+source:
+  path: lessons/groups/order/10-closure-operator.md
+  first: 473
+  last: 478
+references:
+- grp.order.galois-closure

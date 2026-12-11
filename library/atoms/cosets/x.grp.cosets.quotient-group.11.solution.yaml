@@ -1,0 +1,30 @@
+id: x.grp.cosets.quotient-group.11.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  (a) $|G| = |N| \cdot |G/N|$ by part 1 of [[grp.cosets.lifting-from-quotient]], and a product of powers of $p$ is a power of $p$.
+
+  (b) Let $g \in G$ and let $k = |gN|$, a power of $p$. A $p$-torsion group is periodic, so $G$ is periodic by part 3 of [[grp.cosets.lifting-from-quotient]], and $g$ has finite order. By the precise form of that part, $g^k \in N$ and $|g| = k \cdot |g^k|$. As $|g^k|$ is a power of $p$ because $N$ is $p$-torsion, so is $|g|$. $\blacksquare$
+
+  (c) Take $G = \mathbb{Z}/p^2$, written additively, and $N = \langle p \rangle = \lbrace 0, p, 2p, \dots, (p-1)p \rbrace$, of order $p$. Then $G/N$ has order $p^2/p = p$. In a group of prime order $p$ the order of each element divides $p$ ([[grp.cosets.order-of-element-divides]]), so every element other than the identity has order $p$; this holds in $N$ and in $G/N$. But $1 \in G$ has order $p^2$, since $k \cdot 1 = k$ is $0$ in $\mathbb{Z}/p^2$ only when $p^2$ divides $k$. For instance, with $p = 2$: $G = \mathbb{Z}/4$ and $N = \lbrace 0, 2 \rbrace$; the non-identity element $2$ of $N$ has order $2$, and so does the non-identity element $1 + N = \lbrace 1, 3 \rbrace$ of the quotient, since $1 + 1 = 2 \in N$; but $1$ has order $4$.
+source:
+  path: lessons/groups/cosets/11-quotient-group.md
+  first: 742
+  last: 763
+solves: x.grp.cosets.quotient-group.11
+techniques:
+- atom: tech.assemble-from-normal-subgroup-and-quotient
+  citation: '[[tech.assemble-from-normal-subgroup-and-quotient]].'
+references:
+- grp.cosets.lifting-from-quotient
+- grp.cosets.order-of-element-divides
+- grp.free.fg-quotients-and-extensions
+- grp.solvable.closure-properties
+- tech.assemble-from-normal-subgroup-and-quotient
+annotations:
+  technique_note:
+  - '[[tech.assemble-from-normal-subgroup-and-quotient]].'
+  related_uses:
+  - The same assembly shows that an extension of a solvable group by a solvable group is solvable ([[grp.solvable.closure-properties]])
+    and that an extension of finitely generated groups is finitely generated ([[grp.free.fg-quotients-and-extensions]]).

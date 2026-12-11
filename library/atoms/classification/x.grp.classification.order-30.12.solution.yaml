@@ -1,0 +1,49 @@
+id: x.grp.classification.order-30.12.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **Answer.**
+
+  | Group | Subgroups of order $6$ | Normal? | Subgroups of order $10$ | Normal? |
+  |---|---|---|---|---|
+  | $C_{30}$ | $1$ | yes | $1$ | yes |
+  | $D_{15}$ | $5$ | no | $3$ | no |
+  | $C_5 \times S_3$ | $1$ | yes | $3$ | no |
+  | $C_3 \times D_5$ | $5$ | no | $1$ | yes |
+
+  *Shape of the subgroups.* Let $P$ and $Q$ be the subgroups of orders $3$ and $5$; each is the only subgroup of its order and is normal (Exercise 4). A subgroup $L$ of order $6$ contains a subgroup of order $3$, which is $P$, and an involution $b$ ([[grp.actions.cauchy]]); $P \langle b \rangle$ is a subgroup since $P$ is normal, of order $6$ by [[grp.cosets.product-formula]], so $L = P \langle b \rangle$. Conversely $P\langle b \rangle$ has order $6$ for every involution $b$. The involutions in $P \langle b \rangle = P \cup Pb$ are the elements $cb$ ($c \in P$) with $(cb)^2 = c (b c b^{-1}) = e$. The only automorphisms of $P \cong C_3$ are the identity and inversion, so $b$ either inverts $P$ or centralises it. If $b$ inverts $P$ all three are involutions; if $b$ centralises $P$ only $b$ is, since then $cb$ has order $6$ for $c \ne e$. Each involution $b$ lies in exactly one subgroup of order $6$, since one containing $b$ contains $P\langle b \rangle$ and so equals it. Hence
+
+  $$\#\lbrace \text{subgroups of order } 6 \rbrace = \frac{\#\text{involutions}}{3 \text{ or } 1} .$$
+
+  The same holds for order $10$ with $Q$, and $5$ or $1$.
+
+  *The counts.* With $t$ the twist, $b$ inverts $P$ when $t \equiv -1 \pmod 3$ and $Q$ when $t \equiv -1 \pmod 5$. From the table in [[grp.classification.eg-four-groups-of-order-30]]: $C_{30}$, $1$ involution fixing both: $1$ and $1$. $D_{15}$, $15$ inverting both: $5$ and $3$. $C_5 \times S_3$ ($t = 11$), $3$ involutions inverting $P$ and fixing $Q$: $1$ and $3$. $C_3 \times D_5$ ($t = 4$), $5$ involutions fixing $P$ and inverting $Q$: $5$ and $1$.
+
+  *Normality.* A subgroup that is the only one of its order is normal. If there are several, they are all conjugate: the subgroups of order $2$ are the Sylow $2$-subgroups, so any two involutions $b, b'$ are conjugate, $b' = g b g^{-1}$ ([[grp.sylow.conjugacy]]), and then $g (P\langle b \rangle) g^{-1} = P \langle b' \rangle$. So none of several is normal.
+source:
+  path: lessons/groups/classification/09-order-30.md
+  first: 661
+  last: 691
+solves: x.grp.classification.order-30.12
+techniques:
+- atom: tech.act-by-conjugation-on-subgroups
+  citation: '[[tech.multiply-by-a-normal-subgroup]], [[tech.act-by-conjugation-on-subgroups]].'
+- atom: tech.multiply-by-a-normal-subgroup
+  citation: '[[tech.multiply-by-a-normal-subgroup]], [[tech.act-by-conjugation-on-subgroups]].'
+references:
+- grp.actions.cauchy
+- grp.classification.eg-four-groups-of-order-30
+- grp.classification.order-12-normal-sylow
+- grp.cosets.product-formula
+- grp.sylow.conjugacy
+- grp.zoo.dn
+- tech.act-by-conjugation-on-subgroups
+- tech.multiply-by-a-normal-subgroup
+annotations:
+  technique_note:
+  - '[[tech.multiply-by-a-normal-subgroup]], [[tech.act-by-conjugation-on-subgroups]].'
+  related_uses:
+  - The subgroups of $D_n$ are listed in [[grp.zoo.dn]]; a count of subgroups of one order through the
+    elements they contain is also how [[grp.classification.order-12-normal-sylow]] finds the subgroup
+    $V$.

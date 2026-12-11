@@ -1,0 +1,25 @@
+id: grp.abelian.annihilator-correspondence
+kind: statement
+cluster: abelian
+status: draft
+body: |-
+  **Theorem (the annihilator correspondence).** Let $G$ be a finite abelian group.
+
+  1. For $H \le G$, $H^\perp$ is a subgroup of $\widehat{G}$; for $X \le \widehat{G}$, $X_\perp$ is a subgroup of $G$.
+  2. For $H \le G$: $H^\perp \cong \widehat{G/H}$ and $\widehat{G}/H^\perp \cong \widehat{H}$. In particular $|H^\perp| = [G : H]$.
+  3. $(H^\perp)_\perp = H$ for every $H \le G$, and $(X_\perp)^\perp = X$ for every $X \le \widehat{G}$. So $H \mapsto H^\perp$ is a bijection from the set of subgroups of $G$ to the set of subgroups of $\widehat{G}$, with inverse $X \mapsto X_\perp$.
+  4. For $H, K \le G$: $H \le K$ if and only if $K^\perp \le H^\perp$.
+
+  So the bijection turns the subgroups of $G$ upside down: $\lbrace e \rbrace^\perp = \widehat{G}$, $G^\perp = \lbrace 1 \rbrace$, and a subgroup of order $d$ goes to a subgroup of index $d$. The subgroups $K$ with $H \le K \le G$ go to the subgroups of $H^\perp \cong \widehat{G/H}$, which matches the correspondence theorem for $G/H$ ([[grp.homs.correspondence]]) with inclusions reversed. Exercise 11 adds that the bijection exchanges products and intersections.
+source:
+  path: lessons/groups/abelian/08-characters.md
+  first: 259
+  last: 268
+references:
+- grp.homs.correspondence
+relations:
+- relation: illuminates
+  target: grp.homs.correspondence
+  reason: Under H -> its annihilator, the subgroups between H and G go to the subgroups of the annihilator
+    of H, which is the dual of G/H; so the subgroups of G/H are matched with the subgroups of its dual,
+    inclusions reversed.

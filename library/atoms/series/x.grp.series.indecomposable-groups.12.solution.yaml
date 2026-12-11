@@ -1,0 +1,43 @@
+id: x.grp.series.indecomposable-groups.12.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  (a) Suppose $G = H \times K$ with $H \ne 1$ and $K \ne 1$. Carrying part 4 of [[grp.products.centre-of-product]] to $G$ by the multiplication map, $G' = H' \times K'$, and then by [[grp.products.quotient-of-internal-product]]
+
+  $$G/G' \cong H/H' \times K/K' .$$
+
+  $H$ and $K$ are subgroups of a solvable group, so they are solvable ([[grp.solvable.closure-properties]], part 1). A solvable group $X \ne 1$ has $X' \ne X$: if $X' = X$ then every term of the derived series of $X$ is $X$, and none is trivial ([[grp.solvable.derived-series]]). So $H/H'$ and $K/K'$ are both non-trivial, and $G/G'$ is isomorphic to a direct product of two non-trivial groups. By form (b) of the definition, $G/G'$ is decomposable. But a cyclic group of prime power order is not ([[grp.series.indecomposable-cyclic-groups]]); and $G/G'$ is not trivial, $G$ being solvable and non-trivial. Contradiction.
+
+  (b) All three are solvable: $S_4 > A_4 > V > 1$, $A_4 > V > 1$ and $C_7 \rtimes C_3 > C_7 > 1$ are series of normal subgroups with abelian factors. Their abelianisations: $S_4' = A_4$, of index $2$ ([[grp.solvable.eg-derived-subgroup-of-symmetric-groups]]); $A_4' = V$, of index $3$ ([[grp.zoo.a4-derived-subgroup-and-quotient]]); and for $G = C_7 \rtimes C_3$, the quotient by the normal subgroup $C_7$ is abelian, so $G' \le C_7$, and $G' \ne 1$ because $G$ is not abelian, so $G' = C_7$, of index $3$. The quotients have orders $2$, $3$, $3$: cyclic of prime order.
+
+  (c) $G = A_5 \times C_2$. Here $A_5' = A_5$ ([[grp.solvable.perfect-group]]), so $G' = A_5 \times 1$ and $G/G' \cong C_2$, cyclic of prime order; and $G$ is decomposable. The step that fails is "$H/H'$ is non-trivial".
+source:
+  path: lessons/groups/series/11-indecomposable-groups.md
+  first: 956
+  last: 981
+solves: x.grp.series.indecomposable-groups.12
+techniques:
+- atom: tech.abelianise
+  citation: '[[tech.abelianise]]; [[tech.read-invariants-of-a-product-factorwise]] (proposed).'
+- atom: tech.read-invariants-of-a-product-factorwise
+  citation: '[[tech.abelianise]]; [[tech.read-invariants-of-a-product-factorwise]] (proposed).'
+references:
+- grp.products.centre-of-product
+- grp.products.quotient-of-internal-product
+- grp.series.decomposition-of-dihedral-groups
+- grp.series.indecomposable-cyclic-groups
+- grp.solvable.abelianisation
+- grp.solvable.closure-properties
+- grp.solvable.derived-series
+- grp.solvable.eg-derived-subgroup-of-symmetric-groups
+- grp.solvable.perfect-group
+- grp.zoo.a4-derived-subgroup-and-quotient
+- tech.abelianise
+- tech.read-invariants-of-a-product-factorwise
+annotations:
+  technique_note:
+  - '[[tech.abelianise]]; [[tech.read-invariants-of-a-product-factorwise]] (proposed).'
+  related_uses:
+  - Proof B of [[grp.series.decomposition-of-dihedral-groups]], where the abelianisation of $D_n$ for
+    odd $n$ has order $2$; Exercise 5, with the centre in place of the abelianisation; [[grp.solvable.abelianisation]].

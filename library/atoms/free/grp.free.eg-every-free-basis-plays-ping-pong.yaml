@@ -1,0 +1,20 @@
+id: grp.free.eg-every-free-basis-plays-ping-pong
+kind: example
+cluster: free
+status: draft
+body: |-
+  **Example (every free basis plays ping-pong somewhere).** The lemma has a converse. Let $a, b$ be a free basis of a group $F$; we may take $F = F(a, b)$. Let $F$ act on the set $\Omega$ of its reduced words by left multiplication, and let
+
+  $$A = \lbrace \text{reduced words that begin with } a \text{ or } a^{-1} \rbrace, \qquad B = \lbrace \text{reduced words that begin with } b \text{ or } b^{-1} \rbrace .$$
+
+  They are disjoint and non-empty. If $r \in B$ and $n \ne 0$, then the word $a^n r$ is reduced, because the block $a^n$ meets a letter $b^{\pm 1}$; so $a^n \cdot r = a^n r \in A$. Likewise $b^n \cdot A \subseteq B$. So the hypotheses of statement 1 of [[grp.free.ping-pong]] hold. The empty word lies outside $A \cup B$ and $a^n \cdot \epsilon = a^n \in A$, so statement 3 applies as well. And with $D(y)$ the set of reduced words that begin with the letter $y$, for each of the four letters $y \in \lbrace a, a^{-1}, b, b^{-1} \rbrace$: a reduced word $r$ that does not begin with $y^{-1}$ gives a reduced word $y r$ beginning with $y$, which is the hypothesis of [[grp.free.ping-pong-on-generators]] with $X_a^{+} = D(a)$, $X_a^{-} = D(a^{-1})$ and the point $\epsilon$.
+
+  So the hypotheses of the lemma are not only sufficient: two elements are a free basis of the group they generate if and only if that group has an action with two such sets. The lemma does not say how to find the action, and in practice that is the whole difficulty. In the tree of reduced words ([[grp.free.paths-in-the-tree]]) the sets $D(y)$ are the four branches at the vertex $\epsilon$.
+source:
+  path: lessons/groups/free/12-ping-pong.md
+  first: 679
+  last: 687
+references:
+- grp.free.paths-in-the-tree
+- grp.free.ping-pong
+- grp.free.ping-pong-on-generators

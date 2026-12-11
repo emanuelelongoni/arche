@@ -1,0 +1,19 @@
+id: grp.foundations.eg-maximal-and-minimal-subgroups-of-z
+kind: example
+cluster: foundations
+status: draft
+body: |-
+  **Example (maximal and minimal subgroups of $\mathbb{Z}$).** By [[grp.foundations.lattice-of-z]], for $n \ge 1$ the subgroups containing $n\mathbb{Z}$ are the $k\mathbb{Z}$ with $k \ge 1$ dividing $n$.
+
+  - *Maximal subgroups.* $n\mathbb{Z}$ with $n \ge 1$ is maximal exactly when $n \ne 1$ and the only positive divisors of $n$ are $1$ and $n$, that is, when $n$ is prime. The subgroup $\lbrace 0 \rbrace = 0\mathbb{Z}$ is not maximal, since $\lbrace 0 \rbrace \subsetneq 2\mathbb{Z} \subsetneq \mathbb{Z}$. So the maximal subgroups of $\mathbb{Z}$ are the $p\mathbb{Z}$ with $p$ prime, and there are infinitely many.
+  - *Covers.* More generally, for $m, n \ge 1$, $m\mathbb{Z}$ covers $n\mathbb{Z}$ exactly when $m$ divides $n$ and $n/m$ is a prime: the subgroups between them are the $k\mathbb{Z}$ with $m \mid k \mid n$, and $k = m$ and $k = n$ are the only such $k$ exactly when $n/m$ has no divisor other than $1$ and itself.
+  - *No minimal subgroups.* If $n \ge 1$ then $\lbrace 0 \rbrace \subsetneq 2n\mathbb{Z} \subsetneq n\mathbb{Z}$, since $n \notin 2n\mathbb{Z}$. So no non-trivial subgroup of $\mathbb{Z}$ covers $\lbrace 0 \rbrace$, and $\mathbb{Z}$ has no minimal subgroup. Every chain of subgroups climbing from $\lbrace 0 \rbrace$ has to make its first step to some $n\mathbb{Z}$, and there is always room below.
+
+  So $\mathbb{Z}$ has many maximal and no minimal subgroups, and $\mathbb{Q}$ has no maximal subgroups ([[grp.foundations.q-no-maximal-subgroup]]); a finite non-trivial group has both (Exercises 7 and 8).
+source:
+  path: lessons/groups/foundations/09-subgroup-lattice.md
+  first: 474
+  last: 482
+references:
+- grp.foundations.lattice-of-z
+- grp.foundations.q-no-maximal-subgroup

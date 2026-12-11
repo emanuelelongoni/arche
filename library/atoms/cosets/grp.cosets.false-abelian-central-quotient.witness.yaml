@@ -1,0 +1,16 @@
+id: grp.cosets.false-abelian-central-quotient.witness
+kind: witness
+cluster: cosets
+status: draft
+body: |-
+  $D_4$ and $Q_8$: in each, $G/Z(G)$ is a four-group, which is abelian, and the group is not. No group of order less than $8$ is a witness, and this needs no list of small groups. If $G$ is non-abelian and $G/Z(G)$ is abelian, then $Z(G) \ne \lbrace e \rbrace$, since otherwise $G$ would be isomorphic to $G/Z(G)$ by $g \mapsto g Z(G)$ and so abelian; and $[G : Z(G)] \ge 4$ by part 2 of [[grp.cosets.central-quotient-not-prime]]. So $|G| = [G : Z(G)]\,|Z(G)| \ge 4 \cdot 2 = 8$.
+
+  *Where the argument fails.* Proof A of the main theorem wrote every element as $g^i z$ with one and the same $g$. A four-group needs two generating cosets, $xZ$ and $yZ$, and nothing makes $x$ and $y$ commute. All that an abelian quotient gives is $[x, y] \in Z(G)$ (part 2 of [[grp.cosets.quotient-inherits]]): in $D_4$, $[r, s] = r s r^{-1} s^{-1} = r^2$, central but not $e$; in $Q_8$, $[i, j] = -1$.
+source:
+  path: lessons/groups/cosets/13-quotient-by-centre.md
+  first: 369
+  last: 377
+refutes: grp.cosets.false-abelian-central-quotient
+references:
+- grp.cosets.central-quotient-not-prime
+- grp.cosets.quotient-inherits

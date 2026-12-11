@@ -1,0 +1,32 @@
+id: grp.products.subdirect-is-fibre-product.proof-compose-with-the-isomorphism
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof that every subdirect product is a fibre product.**
+
+  *Idea.* Goursat's lemma already says that $L$ is the set of pairs whose cosets are matched by $\theta_L$; composing with $\theta_L$ moves both cosets into the one group $H/B_0$.
+
+  Since $L$ is subdirect, its projections are $A = G$ and $B = H$, so by [[grp.products.goursat]] $A_0 \trianglelefteq G$, $B_0 \trianglelefteq H$ and $\theta_L : G/A_0 \to H/B_0$ is an isomorphism. The maps $\alpha = \theta_L \circ \pi_1$ and $\beta = \pi_2$ are surjective homomorphisms from $G$ and from $H$ onto $H/B_0$. For $(g, h) \in G \times H$,
+
+  $$\alpha(g) = \beta(h) \iff \theta_L(gA_0) = hB_0 \iff (g, h) \in L ,$$
+
+  the second step by part 1 of [[grp.products.goursat]]. So $L = G \times_{H/B_0} H$, and $\theta_L$ is an isomorphism $G/A_0 \to H/B_0$. If $L \ne G \times H$ then $A_0 \ne G$ (otherwise $\theta_L$ would map the trivial group onto $H/B_0$, forcing $B_0 = H$ and $L = G \times H$ by part 1), so $G/A_0 \cong H/B_0$ is a non-trivial quotient of both. The last sentence of the corollary combines this with part 1 of [[grp.products.fibre-product]]. $\blacksquare$
+source:
+  path: lessons/groups/products/05-goursat.md
+  first: 302
+  last: 315
+cited_uses:
+- atom: grp.products.fibre-product
+  citation: '[[grp.products.goursat]], [[grp.products.fibre-product]].'
+- atom: grp.products.goursat
+  citation: '[[grp.products.goursat]], [[grp.products.fibre-product]].'
+legacy_target: grp.products.subdirect-is-fibre-product
+references:
+- grp.products.fibre-product
+- grp.products.goursat
+annotations:
+  uses_note:
+  - '[[grp.products.goursat]], [[grp.products.fibre-product]].'
+  packaging:
+  - Direct.

@@ -1,0 +1,29 @@
+id: tech.complement-is-a-coset
+kind: technique
+cluster: techniques
+status: draft
+body: If [G:H] = 2 and a lies outside H, then aH = Ha = G minus H; so left and right cosets agree and
+  every question about cosets becomes a question about one set and its complement.
+source:
+  path: lessons/groups/cosets/proposals.yaml
+details:
+  id: tech.complement-is-a-coset
+  name: The complement is a coset
+  move: If [G:H] = 2 and a lies outside H, then aH = Ha = G minus H; so left and right cosets agree and
+    every question about cosets becomes a question about one set and its complement.
+  instances:
+  - grp.cosets.index-two-normal.proof-complement-is-the-other-coset
+  - grp.cosets.index-two-parity
+  near:
+  - tech.turn-coset-equality-into-membership
+references: []
+relations:
+- relation: catalogue-instance
+  target: grp.cosets.index-two-normal.proof-complement-is-the-other-coset
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.cosets.index-two-parity
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: confusable-with
+  target: tech.turn-coset-equality-into-membership
+  reason: The technique catalogue identifies these moves as easily confused.

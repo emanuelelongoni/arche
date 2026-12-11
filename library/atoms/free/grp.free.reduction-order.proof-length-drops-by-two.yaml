@@ -1,0 +1,34 @@
+id: grp.free.reduction-order.proof-length-drops-by-two
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof that reduction is a partial order.**
+
+  *Idea.* Every removal step shortens a word by exactly two letters, so the length counts the steps.
+
+  *2 first.* A removal step $p\, y\, y^{-1} q \to pq$ lowers the length by exactly $2$, by statement 1 of [[grp.free.word-monoid]]. So along a removal sequence of length $n$ from $u$ to $v$, $\ell(v) = \ell(u) - 2n$, that is, $n = (\ell(u) - \ell(v))/2$, whatever the sequence. In particular $\ell(v) \le \ell(u)$, and $\ell(v) = \ell(u)$ forces $n = 0$ and so $v = u$.
+
+  *1.* Reflexive: the sequence of length $0$ gives $u \le u$. Transitive: if $v \le u$ and $w \le v$, a removal sequence from $u$ to $v$ followed by one from $v$ to $w$ is a removal sequence from $u$ to $w$, so $w \le u$. Antisymmetric: if $v \le u$ and $u \le v$, then $\ell(v) \le \ell(u) \le \ell(v)$ by statement 2, so $\ell(u) = \ell(v)$, and statement 2 gives $u = v$.
+
+  *3.* If $w$ is reduced, no removal step applies to $w$, so the only removal sequence starting at $w$ is the one of length $0$, and $v \le w$ forces $v = w$. If $w$ is not reduced, it contains an inverse pair; deleting it gives $v \le w$ with $\ell(v) = \ell(w) - 2$, so $v \ne w$ and $w$ is not minimal.
+
+  *4.* Start from $w$, or from the end of a given removal sequence from $w$. While the current word is not reduced, delete any inverse pair in it. Each deletion lowers the length by $2$ and lengths are not negative, so after at most $\ell(w)/2$ deletions in all the current word is reduced, and it is a reduction of $w$ by transitivity. $\blacksquare$
+source:
+  path: lessons/groups/free/03-reduced-words.md
+  first: 209
+  last: 224
+cited_uses:
+- atom: grp.free.elementary-reduction
+  citation: '[[grp.free.word-monoid]], [[grp.free.elementary-reduction]].'
+- atom: grp.free.word-monoid
+  citation: '[[grp.free.word-monoid]], [[grp.free.elementary-reduction]].'
+legacy_target: grp.free.reduction-order
+references:
+- grp.free.elementary-reduction
+- grp.free.word-monoid
+annotations:
+  uses_note:
+  - '[[grp.free.word-monoid]], [[grp.free.elementary-reduction]].'
+  packaging:
+  - Direct; statement 4 is a procedure that stops because a whole number decreases.

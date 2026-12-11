@@ -1,0 +1,47 @@
+id: x.grp.series.fitting-lemma.05.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Answer.** $16$, $2$, $8$ and $8$.
+
+  *$V_4$.* It is abelian, so all its endomorphisms are normal. An endomorphism is determined by the images of two generators $a, b$, and any choice of two images extends, since all non-identity elements have order $2$ and commute. So there are $4 \cdot 4 = 16$.
+
+  For the other three groups we use that each is finite and indecomposable, so that every normal endomorphism is nilpotent or an automorphism ([[grp.series.indecomposable-normal-endomorphisms]]). They are indecomposable by part 2 of [[grp.series.indecomposability-criteria]]: in $S_3$ every normal subgroup other than $1$ contains $A_3$, and in $D_4$ and $Q_8$ every normal subgroup other than $1$ contains the central element of order $2$.
+
+  *$S_3$.* Let $f$ be a normal automorphism. By Exercise 4, $g^{-1}f(g) \in Z(S_3) = 1$ for all $g$, so $f = \mathrm{id}$. Let $f$ be a nilpotent normal endomorphism. Its image is a normal subgroup of $S_3$ (part 2 of [[grp.series.normal-endomorphism-properties]]), so it is $1$, $A_3$ or $S_3$. Its kernel is a normal subgroup other than $1$, so it contains $A_3$, and $|\operatorname{im} f| = |S_3| / |\ker f| \le 2$. So $\operatorname{im} f = 1$ and $f = 0$. The normal endomorphisms are $0$ and $\mathrm{id}$.
+
+  *$D_4$.* The centre is $Z = \langle r^2 \rangle$, of order $2$. A homomorphism $z : D_4 \to Z$ is trivial or has a kernel of index $2$. The subgroups of index $2$ are $\langle r \rangle$, $\langle r^2, s \rangle$ and $\langle r^2, sr \rangle$, and each is the kernel of exactly one homomorphism onto the group $Z$ of order $2$. So there are four homomorphisms $z$. Each kills $r^2$, because $z(r^2) = z(r)^2 = e$.
+
+  Normal automorphisms. By Exercise 4 a normal automorphism is $\mathrm{id} + z$ for one of the four $z$. Conversely each $\mathrm{id} + z$ is a normal endomorphism ([[grp.series.eg-central-homomorphism-added-to-the-identity]]), and it is injective: if $x\, z(x) = e$ then $x = z(x)^{-1} \in Z = \lbrace e, r^2 \rbrace$; since $z$ kills $r^2$, this gives $z(x) = e$, so $x = e$. So there are exactly four normal automorphisms. They are different maps, since $z$ can be recovered as $x \mapsto x^{-1}(\mathrm{id} + z)(x)$.
+
+  Nilpotent normal endomorphisms. Let $f$ be one. Its kernel is a normal subgroup other than $1$, so it contains $r^2$. Every square in $D_4$ lies in $\langle r^2 \rangle$: $(r^k)^2 = (r^2)^k$ and $(s r^k)^2 = e$. So $f(x)^2 = f(x^2) = e$ for every $x$: every element of $\operatorname{im} f$ has order at most $2$. Also $\operatorname{im} f \cong D_4 / \ker f$ has order at most $4$, and $\operatorname{im} f$ is a normal subgroup. If $|\operatorname{im} f| = 4$, then $\operatorname{im} f$ is a normal subgroup of order $4$ without elements of order $4$, so it is $A = \langle r^2, s' \rangle$ for a reflection $s'$ (it is not $\langle r \rangle$). The centraliser of $A$ is $A$: it contains the abelian group $A$, which has index $2$, so it is $A$ or $D_4$; and it is not $D_4$, because $s' \in A$ is not central. By part 3 of the theorem on properties $r^{-1} f(r) \in C_G(A) = A$, and $f(r) \in A$, so $r^{-1} \in A$ and $r \in A$, which is false. So $|\operatorname{im} f| \le 2$. A normal subgroup of order at most $2$ lies in the centre (the conjugates of its non-identity element are that element). So $f$ is one of the four homomorphisms $z : D_4 \to Z$. Conversely each of these is a normal endomorphism, and it is nilpotent: $z(z(x)) = e$ because $z$ kills $Z$.
+
+  Total: $4 + 4 = 8$, namely $z$ and $\mathrm{id} + z$ for the four $z$.
+
+  *$Q_8$.* The same argument, with $Z = \lbrace 1, -1 \rbrace$. There are three subgroups of index $2$, namely $\langle i \rangle, \langle j \rangle, \langle k \rangle$, so four homomorphisms $z : Q_8 \to Z$, and each kills $-1 = i^2$. This gives four normal automorphisms $\mathrm{id} + z$ as before. For a nilpotent normal $f$: its kernel contains $-1$, and every square in $Q_8$ is $1$ or $-1$, so $f(x)^2 = f(x^2) = 1$ for all $x$. The only element of order $2$ in $Q_8$ is $-1$. So $\operatorname{im} f \le Z$, and $f$ is one of the four $z$. Total $8$.
+source:
+  path: lessons/groups/series/12-fitting-lemma.md
+  first: 735
+  last: 764
+solves: x.grp.series.fitting-lemma.05
+techniques:
+- atom: tech.list-the-possible-kernels
+  citation: '[[tech.list-the-possible-kernels]]: the kernel and the image of a normal endomorphism are
+    normal subgroups, and these groups have few.'
+references:
+- grp.series.eg-central-homomorphism-added-to-the-identity
+- grp.series.eg-normal-endomorphisms-of-small-groups
+- grp.series.indecomposability-criteria
+- grp.series.indecomposable-normal-endomorphisms
+- grp.series.normal-endomorphism-properties
+- grp.series.unique-decomposition-without-central-automorphisms
+- grp.zoo.dn-normal-subgroups
+- tech.list-the-possible-kernels
+annotations:
+  technique_note:
+  - '[[tech.list-the-possible-kernels]]: the kernel and the image of a normal endomorphism are normal
+    subgroups, and these groups have few.'
+  related_uses:
+  - '[[grp.series.eg-normal-endomorphisms-of-small-groups]]; [[grp.zoo.dn-normal-subgroups]]; [[grp.series.unique-decomposition-without-central-automorphisms]],
+    where the homomorphisms from $G$ to $Z(G)$ are counted for the same reason.'

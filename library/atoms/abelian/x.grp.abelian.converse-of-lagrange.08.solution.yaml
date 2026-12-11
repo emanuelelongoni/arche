@@ -1,0 +1,36 @@
+id: x.grp.abelian.converse-of-lagrange.08.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** C, F, H, E, A, D. Lines B and G do not belong.
+
+  Each line uses something introduced by the one before: F needs the prime $p$ of C; H needs the subgroup $N$ of F; E needs the group $G/N$ and its order from H, and applies the induction hypothesis to it; A needs $Q$ from E; D needs $L$ from A. So the order is forced. F is Cauchy's theorem, H uses that subgroups of abelian groups are normal, A is the correspondence theorem ([[grp.homs.correspondence]]), and D is Lagrange's theorem for $N \le L$.
+
+  Line B is false: $V_4$ has three subgroups of order $2$ ([[grp.abelian.false-subgroup-of-given-order-unique]]), and the proof needs no uniqueness. Line G is false in general (in $C_4$ with $N$ of order $2$ and $d = 2$, the group $G/N$ has order $2$ while $d/p = 1$) and is not needed.
+source:
+  path: lessons/groups/abelian/03-converse-of-lagrange.md
+  first: 481
+  last: 507
+solves: x.grp.abelian.converse-of-lagrange.08
+techniques:
+- atom: tech.induct-on-the-order
+  citation: '[[tech.induct-on-the-order]], [[tech.work-in-a-quotient]], [[tech.lift-from-a-quotient]].'
+- atom: tech.lift-from-a-quotient
+  citation: '[[tech.induct-on-the-order]], [[tech.work-in-a-quotient]], [[tech.lift-from-a-quotient]].'
+- atom: tech.work-in-a-quotient
+  citation: '[[tech.induct-on-the-order]], [[tech.work-in-a-quotient]], [[tech.lift-from-a-quotient]].'
+references:
+- grp.abelian.false-subgroup-of-given-order-unique
+- grp.abelian.intermediate-subgroups
+- grp.homs.correspondence
+- grp.pgroups.subgroups-of-every-order
+- tech.induct-on-the-order
+- tech.lift-from-a-quotient
+- tech.work-in-a-quotient
+annotations:
+  technique_note:
+  - '[[tech.induct-on-the-order]], [[tech.work-in-a-quotient]], [[tech.lift-from-a-quotient]].'
+  related_uses:
+  - The same lines, with "central" in place of "abelian" in H, prove [[grp.pgroups.subgroups-of-every-order]];
+    the lift in A and D is also the proof of [[grp.abelian.intermediate-subgroups]].

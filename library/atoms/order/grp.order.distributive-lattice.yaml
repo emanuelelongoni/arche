@@ -1,0 +1,32 @@
+id: grp.order.distributive-lattice
+kind: statement
+cluster: order
+status: draft
+body: |-
+  **Definition and theorem (distributive lattices and Boolean algebras).** A lattice $L$ is *distributive* if
+
+  $$x \wedge (y \vee z) = (x \wedge y) \vee (x \wedge z) \qquad \text{for all } x, y, z \in L . \tag{D}$$
+
+  1. (D) holds for all $x, y, z$ if and only if its dual holds for all $x, y, z$:
+
+  $$x \vee (y \wedge z) = (x \vee y) \wedge (x \vee z) . \tag{D$'$}$$
+
+  So $L$ is distributive if and only if $L^{\mathrm{op}}$ is.
+
+  2. Every distributive lattice is modular.
+  3. Every totally ordered set is a distributive lattice. So are $\mathcal{P}(X)$ for every set $X$, $(\mathbb{N}, \mid)$ and $D(n)$ for every $n \ge 1$. Every sublattice of a distributive lattice is distributive.
+  4. Let $L$ have a least element $0$ and a greatest element $1$. A *complement* of $x \in L$ is an element $y$ with $x \wedge y = 0$ and $x \vee y = 1$. If $L$ is distributive, each element has at most one complement. A *Boolean algebra* is a distributive lattice with $0$ and $1$ in which every element has a complement, as in [[grp.order.eg-power-set-lattice]]; the complement $x'$ of $x$ is then a function of $x$, and
+
+  $$x'' = x, \qquad (x \wedge y)' = x' \vee y', \qquad (x \vee y)' = x' \wedge y', \qquad 0' = 1, \quad 1' = 0 .$$
+
+     $\mathcal{P}(X)$, with $\cap$, $\cup$, $A \mapsto X \setminus A$, $\varnothing$ and $X$, is a Boolean algebra.
+
+  The converse of statement 2 fails: the diamond $M_3$ is modular and not distributive ([[grp.order.eg-pentagon-and-diamond]]), and $\operatorname{Sub}(V_4)$ is a copy of it ([[grp.order.false-abelian-subgroup-lattice-distributive]]).
+source:
+  path: lessons/groups/order/12-modular-lattice.md
+  first: 266
+  last: 286
+references:
+- grp.order.eg-pentagon-and-diamond
+- grp.order.eg-power-set-lattice
+- grp.order.false-abelian-subgroup-lattice-distributive

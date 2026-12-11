@@ -1,0 +1,14 @@
+id: tech.fibres-are-cosets.false-squaring-has-equal-fibres.witness
+kind: witness
+cluster: techniques
+status: draft
+body: |-
+  $G = S_3$. The identity and the three transpositions square to $e$; $(1\,2\,3)^2 = (1\,3\,2)$ and $(1\,3\,2)^2 = (1\,2\,3)$. So the value $e$ is taken $4$ times and the values $(1\,3\,2)$ and $(1\,2\,3)$ once each. No smaller witness exists: every group of order less than $6$ is abelian, and then squaring is a homomorphism.
+
+  *The step that breaks.* The move needs $x^2 = y^2$ to say something about $x^{-1}y$. In an abelian group $x^2 = y^2$ gives $(x^{-1}y)^2 = e$. Here $x = (1\,2)$ and $y = (1\,3)$ have $x^2 = y^2 = e$, but $x^{-1}y = (1\,2)(1\,3) = (1\,3\,2)$ has order $3$. The set of elements that square to $e$, which has $4$ elements, is not a subgroup of $S_3$ at all.
+source:
+  path: lessons/techniques/fibres-are-cosets.md
+  first: 191
+  last: 201
+refutes: tech.fibres-are-cosets.false-squaring-has-equal-fibres
+references: []

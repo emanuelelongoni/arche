@@ -1,0 +1,16 @@
+id: grp.linear.elementary-matrix-relations
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  **Theorem (relations among elementary transvections).** Let $n \ge 2$, let $i, j, k, l$ be indices with $i \ne j$ and $k \ne l$, and let $a, b \in F$.
+
+  1. $E_{ij}(a) E_{ij}(b) = E_{ij}(a + b)$. In particular $E_{ij}(a)^{-1} = E_{ij}(-a)$ and $E_{ij}(a)^m = E_{ij}(ma)$ for every integer $m$.
+  2. If $i, j, k$ are distinct, $[E_{ij}(a), E_{jk}(b)] = E_{ik}(ab)$.
+  3. If $j \ne k$ and $i \ne l$, then $E_{ij}(a)$ and $E_{kl}(b)$ commute.
+  4. For an invertible diagonal matrix $D = \mathrm{diag}(d_1, \dots, d_n)$, $D E_{ij}(a) D^{-1} = E_{ij}(d_i d_j^{-1} a)$, and so $[D, E_{ij}(a)] = E_{ij}\big((d_i d_j^{-1} - 1)a\big)$.
+source:
+  path: lessons/groups/linear/04-transvections.md
+  first: 151
+  last: 158
+references: []

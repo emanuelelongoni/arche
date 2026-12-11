@@ -1,0 +1,16 @@
+id: grp.homs.false-third-without-normal-bottom.witness
+kind: witness
+cluster: homomorphisms
+status: draft
+body: |-
+  $D_4$ with $N = \langle s \rangle$ and $M = \lbrace e, r^2, s, r^2 s \rbrace$. Here $M$ has index $2$ in $D_4$, so it is normal, and $N$ has index $2$ in $M$, so it is normal in $M$. But the product of cosets is not defined: $rN = \lbrace r, rs \rbrace$, so $r$ and $rs$ name the same coset; yet $r \cdot r = r^2 \in r^2 N$, while $(rs) \cdot r = s \in N$, and $r^2 N = \lbrace r^2, r^2 s \rbrace \ne N$. No group of order less than $8$ is a witness ([[grp.cosets.false-normality-transitive]]).
+
+  *Where the argument fails.* $N$ is not normal in $G$: $r s r^{-1} = r^2 s \notin N$. Every proof of the third theorem starts from the group $G/N$, and normality of $N$ in $G$ is exactly what makes the product of cosets well defined ([[grp.cosets.false-quotient-by-any-subgroup]]).
+source:
+  path: lessons/groups/homomorphisms/07-correspondence.md
+  first: 501
+  last: 509
+refutes: grp.homs.false-third-without-normal-bottom
+references:
+- grp.cosets.false-normality-transitive
+- grp.cosets.false-quotient-by-any-subgroup

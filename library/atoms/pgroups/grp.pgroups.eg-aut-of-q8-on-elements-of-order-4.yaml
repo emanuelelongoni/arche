@@ -1,0 +1,20 @@
+id: grp.pgroups.eg-aut-of-q8-on-elements-of-order-4
+kind: example
+cluster: pgroups
+status: draft
+body: |-
+  **Example ($\operatorname{Aut}(Q_8)$ on the six elements of order $4$).** By Step 1 of the proof of part 5 of [[grp.pgroups.aut-of-small-p-groups]], for every element $a$ of order $4$ there is an automorphism with $i \mapsto a$. So $\operatorname{Aut}(Q_8)$ acts transitively on the six elements $\pm i, \pm j, \pm k$, and by [[grp.actions.orbit-stabiliser-finite-count]] the stabiliser of $i$ has $24/6 = 4$ elements. They are the automorphisms with $i \mapsto i$ and $j \mapsto j, k, -j, -k$. The one with $j \mapsto k$ sends $k = ij$ to $ik = -j$; call it $\psi$. Then $\psi \colon j \mapsto k \mapsto -j \mapsto -k \mapsto j$ has order $4$, and the stabiliser of $i$ is $\langle \psi \rangle$, cyclic of order $4$. Its square $\psi^2 \colon i \mapsto i,\ j \mapsto -j,\ k \mapsto -k$ is the inner automorphism $c_i$.
+
+  Write an automorphism as $f(u_m) = \varepsilon_m u_{\pi(m)}$, where $(u_1, u_2, u_3) = (i, j, k)$, $\pi$ is a permutation of $\lbrace 1, 2, 3 \rbrace$ and each $\varepsilon_m$ is $\pm 1$. The products $ij = k$, $jk = i$, $ki = j$ and $ji = -k$, $kj = -i$, $ik = -j$ say that $u_{\pi(1)} u_{\pi(2)} = \operatorname{sgn}(\pi)\, u_{\pi(3)}$, so the condition $f(k) = f(i)f(j)$ reads
+
+  $$\varepsilon_1 \varepsilon_2 \varepsilon_3 = \operatorname{sgn}(\pi) .$$
+
+  There are $6$ permutations and, for each, $4$ sign patterns with the required product: $24$ in all, as it must be. With $\pm i, \pm j, \pm k$ drawn as the face centres of a cube, these $24$ signed permutations are the $24$ rotations of the cube ([[grp.actions.eg-cube-rotations]]): $\psi$ is a quarter turn about the axis through $\pm i$, $\kappa \colon i \mapsto j \mapsto k \mapsto i$ is a third of a turn about a long diagonal, and the four pairs of frames of Step 3 are the four long diagonals. The identification of $\operatorname{Aut}(Q_8)$ with $S_4$ is the identification of the rotation group of the cube with $S_4$ by its action on the diagonals.
+source:
+  path: lessons/groups/pgroups/14-automorphisms.md
+  first: 526
+  last: 534
+references:
+- grp.actions.eg-cube-rotations
+- grp.actions.orbit-stabiliser-finite-count
+- grp.pgroups.aut-of-small-p-groups

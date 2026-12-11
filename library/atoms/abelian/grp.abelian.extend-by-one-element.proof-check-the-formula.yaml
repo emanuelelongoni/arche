@@ -1,0 +1,35 @@
+id: grp.abelian.extend-by-one-element.proof-check-the-formula
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **Proof of the lemma on extending by one element.**
+
+  *Idea.* An element of $K + \langle x \rangle$ can be written $k + mx$ in several ways, and two ways differ by a multiple of $nx$. The formula $g(k) + md$ gives the same value for all of them exactly when it does so for $nx$ written as $nx + 0x$ and as $0 + nx$.
+
+  The set $I = \lbrace m \in \mathbb{Z} : mx \in K \rbrace$ contains $0$ and is closed under subtraction, because $K$ is a subgroup; so it is a subgroup of $\mathbb{Z}$, and $I = n\mathbb{Z}$ for exactly one $n \ge 0$ ([[grp.foundations.subgroups-of-cyclic]]).
+
+  *Necessity, and uniqueness.* Suppose $g'$ is a homomorphism on $K + \langle x \rangle$ extending $g$ with $g'(x) = d$. Since $nx \in K$, $g(nx) = g'(nx) = n g'(x) = nd$. And $g'(k + mx) = g'(k) + m g'(x) = g(k) + md$, so $g'$ is given by the formula and there is at most one such $g'$.
+
+  *Sufficiency.* Suppose $nd = g(nx)$. Define $g'(k + mx) = g(k) + md$. *Well defined:* suppose $k + mx = k' + m'x$ with $k, k' \in K$ and $m, m' \in \mathbb{Z}$. Then $(m - m')x = k' - k \in K$, so $m - m' \in I$, say $m - m' = tn$. Then $k' - k = t(nx)$, so
+
+  $$g(k') - g(k) = t\, g(nx) = t n d = (m - m') d ,$$
+
+  which rearranges to $g(k) + md = g(k') + m'd$. *A homomorphism:* $(k + mx) + (l + rx) = (k + l) + (m + r)x$ is sent to $g(k + l) + (m + r)d = (g(k) + md) + (g(l) + rd)$. *Extends $g$, with $g'(x) = d$:* take $m = 0$, and then $k = 0$, $m = 1$. $\blacksquare$
+source:
+  path: lessons/groups/abelian/11-divisible.md
+  first: 357
+  last: 374
+cited_uses:
+- atom: grp.foundations.subgroups-of-cyclic
+  citation: '[[grp.foundations.subgroups-of-cyclic]]. Not Zorn''s lemma, nor any form of choice.'
+legacy_target: grp.abelian.extend-by-one-element
+references:
+- grp.foundations.subgroups-of-cyclic
+- tech.check-well-definedness
+- tech.extend-a-homomorphism-one-element-at-a-time
+annotations:
+  uses_note:
+  - '[[grp.foundations.subgroups-of-cyclic]]. Not Zorn''s lemma, nor any form of choice.'
+  packaging:
+  - Direct; the technique is [[tech.check-well-definedness]], and the lemma is the single step of [[tech.extend-a-homomorphism-one-element-at-a-time]].

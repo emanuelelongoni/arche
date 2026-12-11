@@ -1,0 +1,19 @@
+id: grp.free.walks-in-a-tree
+kind: statement
+cluster: free
+status: draft
+body: |-
+  **Lemma (walks in a tree).** Let $\Gamma$ be a tree.
+
+  1. A walk $v_0, v_1, \dots, v_n$ of length $n \ge 1$ that does not backtrack is not closed: $v_n \ne v_0$.
+  2. For any two vertices $u, v$ there is exactly one walk from $u$ to $v$ that does not backtrack. It is called the *geodesic* from $u$ to $v$; its length is the *distance* $d(u, v)$, the least length of a walk from $u$ to $v$.
+  3. A subtree $D$ contains every vertex of the geodesic between any two of its vertices.
+  4. If $D$ and $D'$ are subtrees with no common vertex, at most one edge of $\Gamma$ has one end in $D$ and the other in $D'$.
+
+  For the tree of reduced words statements 1 and 2 are in [[grp.free.paths-in-the-tree]]; here all four are proved for every tree, from the definition alone.
+source:
+  path: lessons/groups/free/13-nielsen-schreier.md
+  first: 163
+  last: 172
+references:
+- grp.free.paths-in-the-tree

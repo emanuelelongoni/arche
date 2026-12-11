@@ -1,0 +1,37 @@
+id: x.grp.linear.order-of-gl.15.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **Answer.** $(q^2 - 1)\,|GL_2(\mathbb{F}_q)| = q(q - 1)^3 (q + 1)^2$ pairs, which is the fraction $\dfrac{1}{q(q - 1)}$ of all pairs.
+
+  Let $G$ be a finite group with $k$ conjugacy classes. The pairs $(x, y)$ with $xy = yx$ number $\sum_{x \in G} |C_G(x)|$: for each $x$, the $y$ that commute with it form the centraliser $C_G(x)$. Group the $x$ by conjugacy class. The class of $x$ is its orbit under conjugation and $C_G(x)$ is its stabiliser, so by [[grp.actions.orbit-stabiliser-finite-count]] the class has $|G| / |C_G(x)|$ elements; every element of the class has a centraliser of the same order, since centralisers of conjugate elements are conjugate. So each class contributes $|G|$ to the sum, and the number of commuting pairs is $k|G|$. (Read the other way, this is the orbit-counting formula for conjugation: the number of classes is the average of $|C_G(x)|$.)
+
+  For $G = GL_2(\mathbb{F}_q)$, $k = q^2 - 1$ and $|G| = (q^2 - 1)(q^2 - q) = q(q - 1)^2(q + 1)$, so the number of pairs is $q(q - 1)^3(q + 1)^2$. The fraction is $k|G| / |G|^2 = (q^2 - 1)/(q(q - 1)^2(q + 1)) = 1/(q(q - 1))$.
+
+  *Check for $q = 2$.* The formula gives $2 \cdot 1 \cdot 9 = 18$. In $GL_2(\mathbb{F}_2) \cong S_3$ ([[grp.linear.eg-gl2-f2-is-s3]]), the identity commutes with all $6$ elements, each of the $3$ transpositions with $2$ (itself and $e$), and each of the $2$ three-cycles with $3$ (the subgroup of order $3$): $6 + 3 \cdot 2 + 2 \cdot 3 = 18$. For $q = 3$ the formula gives $8 \cdot 48 = 384$ pairs, a sixth of all $48^2$.
+source:
+  path: lessons/groups/linear/02-order-of-gl.md
+  first: 792
+  last: 811
+solves: x.grp.linear.order-of-gl.15
+techniques:
+- atom: tech.count-orbits-by-averaging
+  citation: '[[tech.count-two-ways]], [[tech.count-orbits-by-averaging]].'
+- atom: tech.count-two-ways
+  citation: '[[tech.count-two-ways]], [[tech.count-orbits-by-averaging]].'
+references:
+- grp.actions.commuting-pairs
+- grp.actions.orbit-stabiliser-finite-count
+- grp.cosets.commuting-probability
+- grp.linear.conjugacy-classes-of-gl2
+- grp.linear.eg-gl2-f2-is-s3
+- tech.count-orbits-by-averaging
+- tech.count-two-ways
+annotations:
+  technique_note:
+  - '[[tech.count-two-ways]], [[tech.count-orbits-by-averaging]].'
+  related_uses:
+  - The identity "commuting pairs = classes × order" is [[grp.actions.commuting-pairs]]; the bound of
+    $5/8$ on the fraction for non-abelian groups is [[grp.cosets.commuting-probability]]. The $q^2 - 1$
+    classes of $GL_2(\mathbb{F}_q)$ are found in [[grp.linear.conjugacy-classes-of-gl2]].

@@ -1,0 +1,47 @@
+id: grp.classification.order-statistics-complete-up-to-15.proof-compare-rows
+kind: proof
+cluster: classification
+status: draft
+body: |-
+  **Proof A of the theorem: compare the rows of the table.**
+
+  *Idea.* Compute the order statistics of all $28$ groups once, and for each order with more than one group, point to an entry where the rows differ.
+
+  The order statistics of every group of the list are computed, with reasons, in [[grp.classification.eg-table-up-to-15]]. Only the orders $4, 6, 8, 9, 10, 12, 14$ have more than one group. For each, here is a count that differs.
+
+  - *Order 4.* $C_4$ has elements of order $4$; $V_4$ has none.
+  - *Order 6.* $C_6$ has elements of order $6$; $S_3$ has none.
+  - *Order 8.* The numbers of elements of order $2$ are $1, 3, 7, 5, 1$ for $C_8, C_4 \times C_2, C_2^3, D_4, Q_8$. This separates every pair except $C_8$ and $Q_8$, and $C_8$ has elements of order $8$ while $Q_8$ has none.
+  - *Order 9.* $C_9$ has elements of order $9$; $C_3 \times C_3$ has none.
+  - *Order 10.* $C_{10}$ has elements of order $10$; $D_5$ has none.
+  - *Order 12.* The numbers of elements of order $2$ are $1, 3, 3, 7, 1$ for $C_{12}, C_6 \times C_2, A_4, D_6, \mathrm{Dic}_3$. The pair $C_{12}$, $\mathrm{Dic}_3$ is separated by elements of order $12$ ($4$ against $0$), and the pair $C_6 \times C_2$, $A_4$ by elements of order $6$ ($6$ against $0$).
+  - *Order 14.* $C_{14}$ has elements of order $14$; $D_7$ has none.
+
+  That proves part 1. For part 2, let $G$ and $H$ have order $n \le 15$ and the same order statistics. By [[grp.classification.order-up-to-15]], $G \cong G'$ and $H \cong H'$ for groups $G'$ and $H'$ of the list, both of order $n$. Isomorphic groups have the same order statistics, so $G'$ and $H'$ have the same order statistics, and by part 1 they are the same group of the list. Hence $G \cong H$. $\blacksquare$
+
+  Read the comparisons again: every one uses only two numbers from a row, the number of elements of order $2$ and the largest order of an element. So those two numbers alone already separate the groups of each order up to $15$.
+source:
+  path: lessons/groups/classification/07-list-up-to-15.md
+  first: 225
+  last: 246
+cited_uses:
+- atom: grp.classification.eg-table-up-to-15
+  citation: '[[grp.classification.eg-table-up-to-15]], [[grp.classification.order-up-to-15]] (completeness,
+    for part 2), [[grp.classification.standard-invariants]].'
+- atom: grp.classification.order-up-to-15
+  citation: '[[grp.classification.eg-table-up-to-15]], [[grp.classification.order-up-to-15]] (completeness,
+    for part 2), [[grp.classification.standard-invariants]].'
+- atom: grp.classification.standard-invariants
+  citation: '[[grp.classification.eg-table-up-to-15]], [[grp.classification.order-up-to-15]] (completeness,
+    for part 2), [[grp.classification.standard-invariants]].'
+legacy_target: grp.classification.order-statistics-complete-up-to-15
+references:
+- grp.classification.eg-table-up-to-15
+- grp.classification.order-up-to-15
+- grp.classification.standard-invariants
+annotations:
+  uses_note:
+  - '[[grp.classification.eg-table-up-to-15]], [[grp.classification.order-up-to-15]] (completeness, for
+    part 2), [[grp.classification.standard-invariants]].'
+  packaging:
+  - 'Direct: a finite check, order by order.'

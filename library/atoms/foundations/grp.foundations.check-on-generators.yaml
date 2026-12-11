@@ -1,0 +1,18 @@
+id: grp.foundations.check-on-generators
+kind: statement
+cluster: foundations
+status: draft
+body: |-
+  **Theorem (checking on generators).** Let $S \subseteq G$.
+
+  1. If $H \le G$ and $S \subseteq H$, then $\langle S \rangle \le H$. In particular, if $S \subseteq T \subseteq G$ then $\langle S \rangle \le \langle T \rangle$, and $\langle \langle S \rangle \rangle = \langle S \rangle$.
+  2. If $x \in G$ commutes with every element of $S$, then $x$ commutes with every element of $\langle S \rangle$.
+  3. If every element of $S$ commutes with every element of a subset $T$, then every element of $\langle S \rangle$ commutes with every element of $\langle T \rangle$. In particular, if $G = \langle S \rangle$ and $x$ commutes with every element of $S$, then $x$ commutes with every element of $G$.
+
+  Part 2 is the first instance of a pattern: a property that holds for every element of $S$, and whose holders form a subgroup, holds for every element of $\langle S \rangle$. The hypothesis "whose holders form a subgroup" cannot be dropped ([[grp.foundations.false-property-of-generators-passes-to-generated-subgroup]]).
+source:
+  path: lessons/groups/foundations/08-generated-subgroup.md
+  first: 151
+  last: 159
+references:
+- grp.foundations.false-property-of-generators-passes-to-generated-subgroup

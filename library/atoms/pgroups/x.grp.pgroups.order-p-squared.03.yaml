@@ -1,0 +1,22 @@
+id: x.grp.pgroups.order-p-squared.03
+kind: problem
+cluster: pgroups
+status: draft
+body: |-
+  Here is a proof that if $Z = Z(G)$ and $G/Z$ is cyclic then $G$ is abelian, with one step missing. Supply step (3).
+
+  (1) Choose $g \in G$ with $G/Z = \langle gZ \rangle$, and let $a, b \in G$.
+  (2) The cosets $aZ$ and $bZ$ are powers of $gZ$: say $aZ = (gZ)^i$ and $bZ = (gZ)^j$ for integers $i, j$.
+  (3) ...
+  (4) Then $ab = g^i z g^j w = g^i g^j z w = g^{i+j} zw$, because $z$ commutes with $g^j$.
+  (5) In the same way $ba = g^j w g^i z = g^{j+i} w z = g^{i+j} zw$, because $w$ commutes with $g^i$ and $z$ commutes with $w$.
+  (6) So $ab = ba$, and $G$ is abelian.
+source:
+  path: lessons/groups/pgroups/02-order-p-squared.md
+  first: 391
+  last: 413
+task:
+  level: 1
+  marking: rule
+  form: fill-step
+references: []

@@ -1,0 +1,18 @@
+id: grp.pgroups.automorphism-of-order-p
+kind: statement
+cluster: pgroups
+status: draft
+body: |-
+  **Theorem (an automorphism of order $p$).** Let $G$ be a finite $p$-group of order at least $p^2$.
+
+  1. $G$ has an automorphism of order $p$. So $p$ divides $\lvert \operatorname{Aut}(G) \rvert$.
+  2. If $G$ is not abelian, then $\operatorname{Inn}(G)$ has order at least $p^2$ and lies in the kernel $K$ of [[grp.pgroups.aut-acts-on-frattini-quotient]]: every inner automorphism induces the identity on $G/\Phi(G)$. So $p^2$ divides $\lvert K \rvert$ and $\lvert \operatorname{Aut}(G) \rvert$.
+
+  The bound on the order of $G$ is needed: $\operatorname{Aut}(C_p)$ has order $p - 1$ ([[grp.homs.aut-of-cyclic]]) and the trivial group has only the identity automorphism. In part 2, "not abelian" is needed for the conclusion about $\operatorname{Inn}(G)$, which is trivial when $G$ is abelian; that $p^2$ divides $\lvert \operatorname{Aut}(G) \rvert$ holds for every $p$-group of order at least $p^3$, abelian or not, and fails for both groups of order $p^2$ (Exercise 10).
+source:
+  path: lessons/groups/pgroups/14-automorphisms.md
+  first: 206
+  last: 213
+references:
+- grp.homs.aut-of-cyclic
+- grp.pgroups.aut-acts-on-frattini-quotient

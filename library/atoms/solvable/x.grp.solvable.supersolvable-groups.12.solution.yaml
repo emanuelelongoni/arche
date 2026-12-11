@@ -1,0 +1,44 @@
+id: x.grp.solvable.supersolvable-groups.12.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  (a) Supersolvable. The translations $t \mapsto t + b$ form the kernel $T$ of the homomorphism $(t \mapsto at + b) \mapsto a$ onto $\mathbb{F}_p^{\times}$; so $T$ is normal, cyclic of order $p$, and the quotient is isomorphic to $\mathbb{F}_p^{\times}$, which is cyclic ([[grp.abelian.finite-subgroup-of-field-cyclic]]). $\mathrm{AGL}_1(\mathbb{F}_p) > T > 1$ is a normal series with cyclic factors. The group of order $21$ in the pair is a subgroup of $\mathrm{AGL}_1(\mathbb{F}_7)$, and the affine group of order $42$ of lesson 6 ([[grp.solvable.eg-maximal-subgroups-of-affine-group-of-order-42]]) is $\mathrm{AGL}_1(\mathbb{F}_7)$ itself.
+
+  (b) Not supersolvable; the group is $A_4$ acting on the four elements of $\mathbb{F}_4$. The $12$ maps permute the four points. A translation by $b \ne 0$ moves every point and has order $2$ (since $b + b = 0$), so it is a product of two disjoint transpositions; a map $t \mapsto \omega t$ fixes $0$ and permutes $1 \mapsto \omega \mapsto \omega^2 \mapsto 1$ in a $3$-cycle; and every element is a product of such maps. All of these are even permutations, so the group, of order $12$, is the alternating group of the four points, which is not supersolvable ([[grp.solvable.eg-a4-not-supersolvable]]).
+
+  (c) *Conjecture: $\mathrm{AGL}_1(F)$ is supersolvable if and only if $q$ is a prime.* The script computes $q = 2, 3, 5, 7, 11, 13$ (supersolvable) and $q = 4, 8, 9$ (not).
+
+  *Proof.* If $q$ is prime, this is (a). Let $q = p^n$ with $n \ge 2$, and let $T$ be the group of translations, a normal subgroup of order $q$ as in (a). Conjugating the translation $\tau_w : t \mapsto t + w$ by $\mu_a : t \mapsto at$ gives $\mu_a \tau_w \mu_a^{-1} : t \mapsto a(a^{-1}t + w) = t + aw$, that is $\tau_{aw}$. Let $N$ be a normal subgroup of $\mathrm{AGL}_1(F)$ with $1 < N \le T$, and let $\tau_w \in N$ with $w \ne 0$. For every non-zero $c \in F$, taking $a = cw^{-1}$ shows $\tau_c \in N$; so $N = T$. Hence $T$ is a minimal normal subgroup, of order $p^n$, not a prime, and $\mathrm{AGL}_1(F)$ is not supersolvable ([[grp.solvable.supersolvable-chief-factors]]). It is solvable, with abelian $T$ and abelian quotient $F^{\times}$.
+
+  *What else a reader might find.* A second proof, through maximal subgroups. Let $S$ be the stabiliser of $0$, the maps $t \mapsto at$; it has index $q$. If $H$ is a subgroup with $S < H$, then $H \cap T$ is normalised by $H$, which contains $S$, and by the abelian group $T$; so it is normal in $G = TS$, and the computation above shows it is $1$ or $T$. Since $S \le H$, the Dedekind law ([[grp.cosets.dedekind-law]]) gives $H = TS \cap H = S(T \cap H)$, so $H = S$ or $H = G$. So $S$ is maximal of index $q$, which for $q = p^n$ with $n \ge 2$ is not a prime ([[grp.solvable.supersolvable-maximal-subgroups-prime-index]]). One may also look at the subgroups $T \rtimes A$ with $A$ a subgroup of $F^{\times}$: by the same computation the normal subgroups of $T \rtimes A$ inside $T$ are the $\mathbb{F}_p$-subspaces of $F$ mapped to themselves by multiplication by $A$, so $T \rtimes A$ is supersolvable exactly when there is a chain of such subspaces with steps of dimension $1$; for $A = \mathbb{F}_p^{\times}$, acting by scalars, every subspace qualifies.
+source:
+  path: lessons/groups/solvable/09-supersolvable-groups.md
+  first: 787
+  last: 808
+solves: x.grp.solvable.supersolvable-groups.12
+techniques:
+- atom: tech.realise-inside-a-concrete-group
+  citation: '[[tech.tabulate-and-guess]], [[tech.realise-inside-a-concrete-group]].'
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.tabulate-and-guess]], [[tech.realise-inside-a-concrete-group]].'
+references:
+- grp.abelian.finite-subgroup-of-field-cyclic
+- grp.cosets.dedekind-law
+- grp.solvable.eg-a4-not-supersolvable
+- grp.solvable.eg-maximal-subgroups-of-affine-group-of-order-42
+- grp.solvable.eg-minimal-normal-subgroups-of-s4-and-a4
+- grp.solvable.minimal-normal-irreducible-action
+- grp.solvable.pair-v4-in-s4-and-c7-in-affine-group
+- grp.solvable.supersolvable-chief-factors
+- grp.solvable.supersolvable-maximal-subgroups-prime-index
+- tech.realise-inside-a-concrete-group
+- tech.tabulate-and-guess
+annotations:
+  technique_note:
+  - '[[tech.tabulate-and-guess]], [[tech.realise-inside-a-concrete-group]].'
+  related_uses:
+  - Minimal normal subgroups found by a transitive action on non-zero vectors appear in [[grp.solvable.minimal-normal-irreducible-action]]
+    and in Exercise 16. The case $q = 4$ gives $V_4$ inside $A_4$ ([[grp.solvable.eg-minimal-normal-subgroups-of-s4-and-a4]]),
+    and the pair of lesson 6 ([[grp.solvable.pair-v4-in-s4-and-c7-in-affine-group]]) sets $V_4$ in $S_4$
+    beside the translations of an affine group of prime degree.

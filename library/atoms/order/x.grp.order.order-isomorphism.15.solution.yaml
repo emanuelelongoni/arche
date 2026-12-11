@@ -1,0 +1,40 @@
+id: x.grp.order.order-isomorphism.15.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** (a) True. (b) True. (c) False. (d) False. (e) True.
+
+  (a) $f(A) \le f(A \vee A')$ and $f(A') \le f(A \vee A')$ because $f_\ast$ is order-preserving ([[grp.order.maps-induced-on-subgroups]]), so $f(A) \vee f(A') \le f(A \vee A')$. Conversely, put $C = f(A) \vee f(A')$. Then $f(A) \le C$ gives $A \le f^{-1}(C)$ by statement 1 of [[grp.order.maps-induced-on-subgroups]], and likewise $A' \le f^{-1}(C)$; so $A \vee A' \le f^{-1}(C)$, as $f^{-1}(C)$ is a subgroup containing both; and statement 1 again gives $f(A \vee A') \le C$.
+
+  (b) $x \in f^{-1}(B \cap B')$ iff $f(x) \in B$ and $f(x) \in B'$ iff $x \in f^{-1}(B) \cap f^{-1}(B')$. This is statement 1 of [[grp.order.image-and-preimage]].
+
+  (c) and (d): the witnesses of [[grp.order.false-image-preserves-intersections]], the projection $V_4 \to V_4/\langle ab \rangle$ and the inclusion $\langle ab \rangle \to V_4$.
+
+  (e) Let $f$ be surjective, $K = \ker f$ and $D = f^{-1}(B) \vee f^{-1}(B')$. Since $f^\ast$ is order-preserving, $D \le f^{-1}(B \vee B')$. For the reverse, first, $D$ contains $K$ (as $f^{-1}(B)$ does), so $f^{-1}(f(D)) = D$: if $f(x) = f(y)$ with $y \in D$ then $y^{-1} x \in K \le D$, so $x \in D$. Second, $f(f^{-1}(B)) = B$ because $f$ is surjective, so $B \le f(D)$, and likewise $B' \le f(D)$; hence $B \vee B' \le f(D)$. Applying the order-preserving $f^\ast$, $f^{-1}(B \vee B') \le f^{-1}(f(D)) = D$.
+source:
+  path: lessons/groups/order/05-order-isomorphism.md
+  first: 859
+  last: 882
+solves: x.grp.order.order-isomorphism.15
+techniques:
+- atom: tech.chase-one-element
+  citation: '[[tech.double-inclusion]] in (a) and (e); [[tech.chase-one-element]] in (b).'
+- atom: tech.double-inclusion
+  citation: '[[tech.double-inclusion]] in (a) and (e); [[tech.chase-one-element]] in (b).'
+references:
+- grp.order.correspondence-lattice-isomorphism
+- grp.order.false-image-preserves-intersections
+- grp.order.galois-closure
+- grp.order.image-and-preimage
+- grp.order.maps-induced-on-subgroups
+- tech.chase-one-element
+- tech.double-inclusion
+annotations:
+  technique_note:
+  - '[[tech.double-inclusion]] in (a) and (e); [[tech.chase-one-element]] in (b).'
+  related_uses:
+  - That the left half of such a pair preserves suprema and the right half infima is a general fact about
+    Galois connections ([[grp.order.galois-closure]]). The correspondence theorem is (e) together with
+    its counterpart for intersections, which holds by (b) ([[grp.order.correspondence-lattice-isomorphism]]).
+    The set-theoretic version, with unions in place of joins, is [[grp.order.image-and-preimage]].

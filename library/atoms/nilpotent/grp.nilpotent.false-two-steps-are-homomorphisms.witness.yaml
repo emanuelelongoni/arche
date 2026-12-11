@@ -1,0 +1,14 @@
+id: grp.nilpotent.false-two-steps-are-homomorphisms.witness
+kind: witness
+cluster: nilpotent
+status: draft
+body: |-
+  $G = S_3$ and $N = A_3$. The three inner automorphisms $c_v$ with $v \in A_3$ fix $A_3$ elementwise and move each $g$ within $g A_3$, and there are no others (the script checks this), so the stability group has order $3$. But $\mathrm{Hom}(S_3/A_3, A_3) = \mathrm{Hom}(C_2, C_3)$ is trivial.
+
+  *Where the argument fails.* The displacement satisfies $d(xy) = d(x) \cdot (x \cdot d(y))$, which is the rule for a homomorphism only when $x \cdot d(y) = d(y)$, that is when $G$ centralises $Z(N)$. Here $S_3/A_3$ acts on $A_3$ by inversion. Let $t$ be the non-trivial coset and $d$ the map with $d(A_3) = e$ and $d(t) = v$, for some $v \in A_3$. The only condition that is not automatic is the one at $t^2 = A_3$, namely $d(t^2) = d(t)\,\bigl(t \cdot d(t)\bigr) = v v^{-1} = e = d(A_3)$, and it holds for every $v$; so the three crossed homomorphisms are these three maps.
+source:
+  path: lessons/groups/nilpotent/08-stability-groups.md
+  first: 477
+  last: 485
+refutes: grp.nilpotent.false-two-steps-are-homomorphisms
+references: []

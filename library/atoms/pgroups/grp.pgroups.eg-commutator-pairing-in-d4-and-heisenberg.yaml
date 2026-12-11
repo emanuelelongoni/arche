@@ -1,0 +1,21 @@
+id: grp.pgroups.eg-commutator-pairing-in-d4-and-heisenberg
+kind: example
+cluster: pgroups
+status: draft
+body: |-
+  **Example (the pairing is a determinant).** *In $D_4$.* The quotient $V = D_4/Z$ is $V_4$, a plane over $\mathbb{F}_2$ with basis $u = rZ$, $v = sZ$; identify $Z = \lbrace e, r^2 \rbrace$ with $\mathbb{F}_2$ by $r^2 \mapsto 1$. Since $\beta(u, v) = [r, s] = r^2$, the multiplicativity and the alternating property give, for $a, b, c, d \in \lbrace 0, 1 \rbrace$,
+
+  $$[r^a s^b, r^c s^d] = [r, s]^{ad}\,[s, r]^{bc} = r^{2(ad - bc)} ,$$
+
+  so $f(au + bv, cu + dv) = ad - bc$, the determinant of the matrix with rows $(a, b)$ and $(c, d)$, read in $\mathbb{F}_2$.
+
+  *In $H_p$.* $H_p/Z \cong \mathbb{F}_p^2$ by $(a, b, c)Z \mapsto (a, b)$, and $[(a, b, c), (a', b', c')] = (0, 0, ab' - a'b)$. With $Z \cong \mathbb{F}_p$ by $(0, 0, w) \mapsto w$, the pairing is
+
+  $$f\big((a, b), (a', b')\big) = a b' - a' b = \det \begin{pmatrix} a & b \\ a' & b' \end{pmatrix} .$$
+
+  Both pairings are the same form; Exercise 7 shows that every non-abelian group of order $p^3$ has this pairing, in suitable coordinates.
+source:
+  path: lessons/groups/pgroups/09-class-two-and-order-p-cubed.md
+  first: 359
+  last: 371
+references: []

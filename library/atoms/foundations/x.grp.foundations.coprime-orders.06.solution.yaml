@@ -1,0 +1,33 @@
+id: x.grp.foundations.coprime-orders.06.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answer.** Step (4): $(ab)^N = a^N b^N$ needs $ab = ba$ ([[grp.foundations.commuting-powers]]). The conclusion fails in the group of bijections of the real line, where $s(x) = -x$ and $r(x) = 1 - x$ have order $2$ and $sr(x) = x - 1$ has infinite order ([[grp.foundations.false-torsion-elements-form-subgroup]]): there $(sr)^4 \ne e = s^4 r^4$. The argument is valid for abelian groups, and more generally whenever any two elements of finite order commute.
+
+  The other steps are correct in every group: (1) and (2) are the first two properties in [[grp.foundations.mixed-group]], (3) is [[grp.foundations.laws-of-exponents]], (5) follows from (4), and (6) is the subgroup test ([[grp.foundations.subgroup-tests]]) once (1), (2) and (5) are known.
+source:
+  path: lessons/groups/foundations/13-coprime-orders.md
+  first: 720
+  last: 742
+solves: x.grp.foundations.coprime-orders.06
+techniques:
+- atom: tech.test-against-infinite-groups
+  citation: '[[tech.test-against-infinite-groups]]: in a finite group every element is a torsion element
+    and the claim cannot fail, so a witness has to be infinite.'
+references:
+- grp.foundations.commuting-powers
+- grp.foundations.false-product-of-finite-orders-finite
+- grp.foundations.false-torsion-elements-form-subgroup
+- grp.foundations.laws-of-exponents
+- grp.foundations.mixed-group
+- grp.foundations.subgroup-tests
+- grp.zoo.infinite-dihedral
+- tech.test-against-infinite-groups
+annotations:
+  technique_note:
+  - '[[tech.test-against-infinite-groups]]: in a finite group every element is a torsion element and the
+    claim cannot fail, so a witness has to be infinite.'
+  related_uses:
+  - '[[grp.foundations.false-product-of-finite-orders-finite]]; [[grp.zoo.infinite-dihedral]]; Exercise
+    11, where the argument is carried out for abelian groups.'

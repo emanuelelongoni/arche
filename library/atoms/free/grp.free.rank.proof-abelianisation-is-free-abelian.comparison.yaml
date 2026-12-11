@@ -1,0 +1,29 @@
+id: grp.free.rank.proof-abelianisation-is-free-abelian.comparison
+kind: comparison
+cluster: free
+status: draft
+body: '**Comparing the three proofs.** For finite rank, Proofs A and B are one idea seen from two sides.
+  A homomorphism $F(X) \to C_2$ kills every square, so it is the same thing as a linear map $V_X \to \mathbb{F}_2$;
+  Proof A counts these linear maps, $2^{\lvert X \rvert}$ of them, and Proof B computes the dimension
+  $\lvert X \rvert$ of $V_X$, which for finite rank is the same as counting its $2^{\lvert X \rvert}$
+  vectors; a finite space and its dual have equally many elements. They part company for infinite rank.
+  Proof A cannot finish there by counting homomorphisms, because it would need $2^{\kappa} = 2^{\lambda}$
+  to force $\kappa = \lambda$ for infinite cardinals, and the usual axioms of set theory do not decide
+  that; so it borrows the size of the group from [[grp.free.cardinality-of-free-group]]. Proof B handles
+  all ranks at once, but it rests on the invariance of dimension for vector spaces of any dimension, which
+  for infinite dimension uses the axiom of choice. Proof B also shows more: the rank is the dimension
+  of a vector space built from the group alone, which is the form used again in Exercise 15 and in [[grp.pgroups.burnside-basis]].
+  Proof C replaces $\mathbb{F}_2$ by $\mathbb{Z}$ and so needs the rank theorem for free abelian groups;
+  that theorem is itself usually proved by reducing modulo $2$, so Proof C is Proof B with an extra step,
+  and is the one to remember if the free abelian case is already known.'
+source:
+  path: lessons/groups/free/06-rank.md
+  first: 260
+  last: 273
+source_proof_group:
+- grp.free.rank.proof-count-homs-to-c2
+- grp.free.rank.proof-quotient-by-squares-is-a-vector-space
+- grp.free.rank.proof-abelianisation-is-free-abelian
+references:
+- grp.free.cardinality-of-free-group
+- grp.pgroups.burnside-basis

@@ -1,0 +1,37 @@
+id: x.grp.permutations.conjugacy.15.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) False. (d) False.
+
+  A normal subgroup contains, with each element, all its conjugates, so it is a union of conjugacy classes ([[grp.cosets.normal-subgroup]]); and in $S_4$ the classes are the cycle types ([[grp.permutations.conjugacy-is-cycle-type]]).
+
+  (a) $V$ is a subgroup: the product of two different non-identity elements is the third (for instance $(1\,2)(3\,4) \cdot (1\,3)(2\,4) = (1\,4)(2\,3)$), and each element is its own inverse. It is $\lbrace e \rbrace$ together with the whole class of type $2, 2$, so every conjugate of an element of $V$ lies in $V$, and $V$ is normal.
+
+  (b) Relabelling by $(2\,3)$ gives $(2\,3)(1\,2)(3\,4)(2\,3)^{-1} = (1\,3)(2\,4)$, which is not in the subset.
+
+  (c) Relabelling by $(1\,2)$ gives $(1\,2)(1\,2\,3\,4)(1\,2)^{-1} = (2\,1\,3\,4) = (1\,3\,4\,2)$, which is not one of the powers $e$, $(1\,2\,3\,4)$, $(1\,3)(2\,4)$, $(1\,4\,3\,2)$.
+
+  (d) The set has $9$ elements, and $9$ does not divide $24$, so by Lagrange's theorem ([[grp.cosets.lagrange]]) it is not a subgroup at all, although it is a union of classes.
+source:
+  path: lessons/groups/permutations/03-conjugacy.md
+  first: 824
+  last: 852
+solves: x.grp.permutations.conjugacy.15
+techniques:
+- atom: tech.build-normal-subgroups-from-classes
+  citation: '[[tech.build-normal-subgroups-from-classes]].'
+references:
+- grp.cosets.lagrange
+- grp.cosets.normal-subgroup
+- grp.permutations.a5-simple
+- grp.permutations.conjugacy-is-cycle-type
+- grp.permutations.normal-subgroups-of-s4
+- tech.build-normal-subgroups-from-classes
+annotations:
+  technique_note:
+  - '[[tech.build-normal-subgroups-from-classes]].'
+  related_uses:
+  - Running through all sums of class sizes that include $1$ and divide $24$ finds every normal subgroup
+    of $S_4$ ([[grp.permutations.normal-subgroups-of-s4]]); the same method proves [[grp.permutations.a5-simple]].

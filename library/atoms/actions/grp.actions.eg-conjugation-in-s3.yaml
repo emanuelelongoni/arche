@@ -1,0 +1,16 @@
+id: grp.actions.eg-conjugation-in-s3
+kind: example
+cluster: actions
+status: draft
+body: |-
+  **Example (the classes of $S_3$, counted without finding them).** Let $S_3$ act on itself by conjugation. The element $x$ fixes the elements of its centraliser. The identity commutes with all $6$ elements. To find which elements commute with a transposition $t = (a\,b)$, note that $g$ commutes with $t$ exactly when $g t g^{-1} = t$, and that $g t g^{-1}$ swaps $g(a)$ and $g(b)$ and fixes the third point (it sends $g(a)$ to $g(t(a)) = g(b)$, and so on). So $g$ commutes with $(a\,b)$ exactly when $g$ carries the set $\lbrace a, b \rbrace$ to itself, that is, when $g$ fixes the third point. In $S_3$ the elements fixing a given point are $e$ and one transposition. So a transposition $t$ commutes with $e$ and $t$ only; for example $(1\,2)(1\,3) = (1\,3\,2)$ while $(1\,3)(1\,2) = (1\,2\,3)$. A $3$-cycle fixes no point, so it commutes with no transposition (for example $(1\,2\,3)(1\,2) = (1\,3)$ while $(1\,2)(1\,2\,3) = (2\,3)$); it commutes with the three elements $e$, $(1\,2\,3)$, $(1\,3\,2)$ of $A_3$, which are its powers. So the centralisers have orders $6$, $2$ and $3$, found without listing the classes, and
+
+  $$k = \frac{1}{6} \big( 6 + 3 \cdot 2 + 2 \cdot 3 \big) = 3 ,$$
+
+  the classes being $\lbrace e \rbrace$, the transpositions and the $3$-cycles; and $S_3$ has $3 \cdot 6 = 18$ commuting pairs ([[grp.actions.commuting-pairs]]).
+source:
+  path: lessons/groups/actions/10-orbit-counting.md
+  first: 371
+  last: 377
+references:
+- grp.actions.commuting-pairs

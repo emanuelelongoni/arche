@@ -1,0 +1,28 @@
+id: grp.cosets.centraliser.proof-fixed-points-of-conjugation
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof B that $C_G(x)$ is a subgroup: the elements whose conjugation fixes $x$.**
+
+  *Idea.* Write $c_g(y) = g y g^{-1}$. Then $C_G(x)$ is the set of $g$ with $c_g(x) = x$, and $g \mapsto c_g$ turns products into composites, so the set of $g$ whose map fixes $x$ is closed under products and inverses.
+
+  By the remark after the definition, $g \in C_G(x)$ exactly when $c_g(x) = x$. The map $c_e$ is the identity map, so $e \in C_G(x)$. If $c_g(x) = x$ and $c_h(x) = x$, then $c_{gh}(x) = c_g(c_h(x)) = c_g(x) = x$, by part 6 of [[grp.cosets.conjugation-preserves-structure]] ($c_g \circ c_h = c_{gh}$). If $c_g(x) = x$, apply $c_{g^{-1}}$ to both sides: $x = c_{g^{-1} g}(x) = c_{g^{-1}}(c_g(x)) = c_{g^{-1}}(x)$. So $C_G(x)$ is a subgroup. $\blacksquare$
+source:
+  path: lessons/groups/cosets/12-centre-and-centralisers.md
+  first: 229
+  last: 240
+cited_uses:
+- atom: grp.cosets.conjugation-preserves-structure
+  citation: '[[grp.cosets.conjugation-preserves-structure]], [[grp.foundations.subgroup]].'
+- atom: grp.foundations.subgroup
+  citation: '[[grp.cosets.conjugation-preserves-structure]], [[grp.foundations.subgroup]].'
+references:
+- grp.cosets.conjugation-preserves-structure
+- grp.foundations.subgroup
+annotations:
+  uses_note:
+  - '[[grp.cosets.conjugation-preserves-structure]], [[grp.foundations.subgroup]].'
+  packaging:
+  - Direct.
+proves: grp.cosets.centraliser-is-subgroup

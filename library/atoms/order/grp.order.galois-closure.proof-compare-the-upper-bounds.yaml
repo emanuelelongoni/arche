@@ -1,0 +1,34 @@
+id: grp.order.galois-closure.proof-compare-the-upper-bounds
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof B of statement 5 and the second half of 6: compare the bounds.**
+
+  *Idea.* In the order-preserving form, $f(\bigvee S) \le y$ holds exactly when $\bigvee S \le g(y)$, exactly when each $s \le g(y)$, exactly when each $f(s) \le y$. So $f(\bigvee S)$ and the set of the $f(s)$ have the same upper bounds, and $f(\bigvee S)$ is the least of them.
+
+  *Statement 6, second half.* Let $f(x) \le y \iff x \le g(y)$, let $S \subseteq P$ have a supremum $s^\ast = \bigvee S$, and let $y \in Q$. An element lies above $s^\ast$ exactly when it is an upper bound of $S$ (an upper bound lies above the least one, and anything above $s^\ast$ lies above each element of $S$) ([[grp.order.supremum]]). So
+
+  $$f(s^\ast) \le y \iff s^\ast \le g(y) \iff s \le g(y) \text{ for all } s \in S \iff f(s) \le y \text{ for all } s \in S .$$
+
+  Taking $y = f(s^\ast)$, the left side holds, so $f(s^\ast)$ is an upper bound of $f(S) = \lbrace f(s) : s \in S \rbrace$; and if $y$ is any upper bound of $f(S)$, the right side holds, so $f(s^\ast) \le y$. So $f(s^\ast)$ is the supremum of $f(S)$ in $Q$. The statement for $g$ is the same argument in the dual posets: $g$ is the lower adjoint of $f$ for the orders of $Q^{\mathrm{op}}$ and $P^{\mathrm{op}}$, since $g(y) \ge x \iff y \ge f(x)$; so $g$ carries suprema in $Q^{\mathrm{op}}$ to suprema in $P^{\mathrm{op}}$, that is, infima to infima.
+
+  *Statement 5.* A Galois connection between $P$ and $Q$ is an adjunction between $P$ and $Q^{\mathrm{op}}$, so by the above $f$ carries a supremum in $P$ to a supremum in $Q^{\mathrm{op}}$, an infimum in $Q$. For $g$, exchange the roles of $P$ and $Q$. For a relation, the supremum of a family of subsets is its union and the infimum its intersection. $\blacksquare$
+source:
+  path: lessons/groups/order/10-closure-operator.md
+  first: 386
+  last: 403
+cited_uses:
+- atom: grp.order.poset
+  citation: '[[grp.order.supremum]], [[grp.order.poset]].'
+- atom: grp.order.supremum
+  citation: '[[grp.order.supremum]], [[grp.order.poset]].'
+legacy_target: grp.order.galois-closure
+references:
+- grp.order.poset
+- grp.order.supremum
+annotations:
+  uses_note:
+  - '[[grp.order.supremum]], [[grp.order.poset]].'
+  packaging:
+  - Direct, by a chain of equivalences.

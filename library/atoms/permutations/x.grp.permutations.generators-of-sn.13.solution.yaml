@@ -1,0 +1,29 @@
+id: x.grp.permutations.generators-of-sn.13.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  By part (v) of [[grp.permutations.generators-of-sn]] with $k = 2$, every $\sigma \in S_n$ lies in $\langle (1\,2), \delta \rangle$, so it is a product of factors each equal to $(1\,2)$, $(1\,2)^{-1}$, $\delta$ or $\delta^{-1}$ ([[grp.foundations.generated-subgroup]]). Since $(1\,2)^{-1} = (1\,2)$, this proves the first claim.
+
+  $\delta$ is an $(n-1)$-cycle, so it has order $n - 1$, and $\delta^{n-1} = e$ gives $\delta^{-1} = \delta^{n-2}$. Replacing each factor $\delta^{-1}$ by $n - 2$ factors $\delta$ gives a product of factors $(1\,2)$ and $\delta$ only. Explicitly, $(1\,k) = \delta^{k-2}(1\,2)\delta^{-(k-2)} = \delta^{k-2}\,(1\,2)\,\delta^{n-k+1}$ for $2 \le k \le n$, and every permutation is a product of these.
+source:
+  path: lessons/groups/permutations/04-generators-of-sn.md
+  first: 740
+  last: 755
+solves: x.grp.permutations.generators-of-sn.13
+techniques:
+- atom: tech.reach-a-known-generating-set
+  citation: '[[tech.reach-a-known-generating-set]].'
+references:
+- grp.foundations.generated-subgroup
+- grp.free.presentation
+- grp.permutations.generators-of-sn
+- tech.pigeonhole-on-powers
+- tech.reach-a-known-generating-set
+annotations:
+  technique_note:
+  - '[[tech.reach-a-known-generating-set]].'
+  related_uses:
+  - 'The second step, that in a finite group inverses of generators are not needed, is [[tech.pigeonhole-on-powers]]
+    in disguise: some positive power of $\delta$ is $e$. It is used when a finite group given by generators
+    is treated as the set of positive words, as in [[grp.free.presentation]].'

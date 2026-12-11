@@ -1,0 +1,30 @@
+id: x.grp.series.composition-series.12.solution
+kind: solution
+cluster: series
+status: draft
+body: 'Let $G = G_0 > G_1 > \cdots > G_m = 1$ be a composition series; one exists since $G$ is finite.
+  Each factor $F = G_i / G_{i+1}$ is simple, and its order $[G_i : G_{i+1}]$ divides $|G_i|$, which divides
+  $p^n$ by Lagrange''s theorem; so $F$ is a non-trivial group of order a power of $p$. Its centre $Z(F)$
+  is not trivial ([[grp.pgroups.centre-nontrivial]]), and the centre is a normal subgroup, so $Z(F) =
+  F$ because $F$ is simple. So $F$ is abelian and simple, hence of order $p$ ([[grp.homs.simple-abelian]]).
+  By the order formula [[grp.series.order-from-factors]], $p^n = |G| = p^m$, so $m = n$. $\blacksquare$'
+source:
+  path: lessons/groups/series/03-composition-series.md
+  first: 724
+  last: 737
+solves: x.grp.series.composition-series.12
+techniques: []
+references:
+- grp.homs.simple-abelian
+- grp.pgroups.centre-nontrivial
+- grp.pgroups.subgroups-of-every-order
+- grp.series.abelian-composition-series
+- grp.series.order-from-factors
+annotations:
+  technique_note:
+  - None from the registry. The solution identifies the simple groups that can occur as factors and counts
+    them with the order formula.
+  related_uses:
+  - The same argument with "abelian" in place of "of prime power order" is [[grp.series.abelian-composition-series]];
+    that a group of order $p^n$ has a normal series with all factors of order $p$, a stronger statement,
+    is [[grp.pgroups.subgroups-of-every-order]].

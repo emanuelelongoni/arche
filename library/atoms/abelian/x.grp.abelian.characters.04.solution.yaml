@@ -1,0 +1,39 @@
+id: x.grp.abelian.characters.04.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** (a) $(\mathbb{Z}/9)^\times = \langle 2 \rangle$, of order $6$; its characters are given by $\chi(2) = \zeta_6^j$, $j = 0, \dots, 5$. The real-valued ones are the trivial character and the character $\varepsilon$ with $\varepsilon(2^k) = (-1)^k$, which is $1$ at $1, 4, 7$ and $-1$ at $2, 5, 8$. (b) The table is below.
+
+  (a) The units modulo $9$ are $1, 2, 4, 5, 7, 8$. The powers of $2$ modulo $9$ are $2, 4, 8, 7, 5, 1$, so $2$ has order $6$ and generates the group. A character is fixed by $\chi(2)$, which can be any sixth root of unity ([[grp.abelian.dual-of-cyclic]]). It is real-valued exactly when $\chi(2) = \pm 1$, as in Exercise 1. With $\chi(2) = -1$: $\varepsilon(2^k) = (-1)^k$, so $\varepsilon = 1$ at $2^0 = 1$, $2^2 = 4$, $2^4 = 7$ and $\varepsilon = -1$ at $2^1 = 2$, $2^3 = 8$, $2^5 = 5$. The elements where $\varepsilon$ is $1$ are exactly the squares modulo $9$.
+
+  (b) The units modulo $12$ are $1, 5, 7, 11$, and $5^2 = 25$, $7^2 = 49$, $11^2 = 121$ are all $1$ modulo $12$. Also $5 \cdot 7 = 35 \equiv 11$. So the group is $\langle 5 \rangle \times \langle 7 \rangle$, a copy of $V_4$, and a character is fixed by $\chi(5), \chi(7) \in \lbrace 1, -1 \rbrace$, with $\chi(11) = \chi(5)\chi(7)$:
+
+  | | $1$ | $5$ | $7$ | $11$ |
+  |---|---|---|---|---|
+  | $\chi_0$ | $1$ | $1$ | $1$ | $1$ |
+  | $\chi_{5}$ | $1$ | $-1$ | $1$ | $-1$ |
+  | $\chi_{7}$ | $1$ | $1$ | $-1$ | $-1$ |
+  | $\chi_{5,7}$ | $1$ | $-1$ | $-1$ | $1$ |
+
+  (The row $\chi_5$ is $-1$ at $5$ and $1$ at $7$, and so on.) Each row is read off a residue: $\chi_5(a)$ is $1$ when $a \equiv 1 \pmod 3$ and $-1$ when $a \equiv 2 \pmod 3$; $\chi_7(a)$ is $1$ when $a \equiv 1 \pmod 4$ and $-1$ when $a \equiv 3 \pmod 4$. That is the splitting of the units modulo $12$ into units modulo $3$ and modulo $4$ ([[grp.products.crt]]), seen through characters.
+source:
+  path: lessons/groups/abelian/08-characters.md
+  first: 710
+  last: 737
+solves: x.grp.abelian.characters.04
+techniques:
+- atom: tech.pin-down-a-map-by-generator-images
+  citation: '[[tech.pin-down-a-map-by-generator-images]].'
+references:
+- grp.abelian.dual-of-cyclic
+- grp.products.crt
+- grp.zoo.units-mod-n
+- tech.pin-down-a-map-by-generator-images
+annotations:
+  technique_note:
+  - '[[tech.pin-down-a-map-by-generator-images]].'
+  related_uses:
+  - Characters of unit groups modulo $n$ are Dirichlet characters, the tool of number theory for primes
+    in residue classes; the structure of these groups is in [[grp.zoo.units-mod-n]]. Exercise 14 uses
+    the real-valued character of (a) for another modulus to decide whether a residue is a square.

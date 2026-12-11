@@ -1,0 +1,55 @@
+id: grp.extensions.complements-and-h1.proof-correct-a-homomorphic-section
+kind: proof
+cluster: extensions
+status: draft
+body: |-
+  **Proof of the theorem on complements.**
+
+  *Idea.* Every other section is the fixed homomorphic section $\sigma$ moved by a function $c$ into the kernel. Moving a product $\sigma(x)\sigma(y)$ past a kernel element picks up the action, and the result is a homomorphism exactly when $c$ obeys the derivation identity. Conjugating by a kernel element $a$ moves $c$ by $a - x \cdot a$.
+
+  *Item 1.* Each $\sigma_c$ is a section, since $\pi(\iota(c(x))\, \sigma(x)) = \pi(\sigma(x)) = x$, as $\pi \circ \iota$ is trivial. Conversely, let $s$ be a section. For each $x$, both $s(x)$ and $\sigma(x)$ lie over $x$, so $s(x)\, \sigma(x)^{-1} \in \ker \pi = \iota(A)$, and since $\iota$ is injective there is exactly one $c(x) \in A$ with $s(x)\, \sigma(x)^{-1} = \iota(c(x))$, that is, $s = \sigma_c$. Now for $x, y \in Q$,
+
+  $$\sigma_c(x)\, \sigma_c(y) = \iota(c(x))\, \sigma(x)\, \iota(c(y))\, \sigma(y) = \iota(c(x))\, \iota(x \cdot c(y))\, \sigma(x)\, \sigma(y) = \iota\big(c(x) + x \cdot c(y)\big)\, \sigma(xy),$$
+
+  by $(\dagger)$, then because $\iota$ and $\sigma$ are homomorphisms. And $\sigma_c(xy) = \iota(c(xy))\, \sigma(xy)$. Cancelling $\sigma(xy)$ on the right and using that $\iota$ is injective, $\sigma_c(x)\sigma_c(y) = \sigma_c(xy)$ if and only if $c(xy) = c(x) + x \cdot c(y)$. So $\sigma_c$ is a homomorphism for all pairs exactly when $c$ is a derivation.
+
+  *Item 2.* By [[grp.extensions.split-iff-complement]], $s \mapsto s(Q)$ is a bijection from the homomorphic sections of $E$ onto the complements of $\iota(A)$. By item 1, $d \mapsto \sigma_d$ is a bijection from $Z^1(Q, A)$ onto the homomorphic sections (it is onto by item 1, and one to one by the uniqueness of $c$). The composite sends $d$ to $\sigma_d(Q) = K_d$.
+
+  *Item 3.* For $x \in Q$, using $(\dagger)$ and that $\iota$ is a homomorphism,
+
+  $$\iota(a)\, \iota(d(x))\, \sigma(x)\, \iota(a)^{-1} = \iota\big(a + d(x)\big)\, \sigma(x)\, \iota(-a) = \iota\big(a + d(x)\big)\, \iota(-x \cdot a)\, \sigma(x) = \iota\big(d(x) + d_a(x)\big)\, \sigma(x) .$$
+
+  As $x$ runs over $Q$ the left side runs over $\iota(a) K_d \iota(a)^{-1}$ and the right side over $K_{d + d_a}$; and $d + d_a$ is a derivation because $Z^1$ is a group containing $d_a$ (proposition on derivations, items 1 and 2).
+
+  *Item 4.* (b) ⇒ (a): take $g = \iota(a)$. (a) ⇒ (b): $K_d$ is a complement, so $G = \iota(A) K_d$ and $g = \iota(a)\, k$ with $a \in A$ and $k \in K_d$. Since $K_d$ is a subgroup containing $k$, $k K_d k^{-1} = K_d$, and so $g K_d g^{-1} = \iota(a)\, K_d\, \iota(a)^{-1}$. (b) ⇔ (c): by item 3, (b) says $K_{d'} = K_{d + d_a}$ for some $a \in A$; by the uniqueness in item 2 this says $d' = d + d_a$ for some $a$, that is, $d' - d \in B^1(Q, A)$.
+
+  *Item 5.* By item 2 every complement is $K_d$ for exactly one $d$, and by item 4 the relation "conjugate in $G$" on complements corresponds to the relation "$d' - d \in B^1$" on derivations. So the classes of complements correspond bijectively to the cosets of $B^1$ in $Z^1$, which are the elements of $H^1$. The class of $K_d$ is $\lbrace K_{d + b} : b \in B^1 \rbrace$, and these are distinct for distinct $b$ by item 2. $\blacksquare$
+source:
+  path: lessons/groups/extensions/05-derivations-and-schur-zassenhaus.md
+  first: 244
+  last: 269
+cited_uses:
+- atom: grp.extensions.derivation
+  citation: '[[grp.extensions.outer-action]] (for $(\dagger)$), [[grp.extensions.split-iff-complement]],
+    [[grp.extensions.derivation]], [[grp.products.complement]].'
+- atom: grp.extensions.outer-action
+  citation: '[[grp.extensions.outer-action]] (for $(\dagger)$), [[grp.extensions.split-iff-complement]],
+    [[grp.extensions.derivation]], [[grp.products.complement]].'
+- atom: grp.extensions.split-iff-complement
+  citation: '[[grp.extensions.outer-action]] (for $(\dagger)$), [[grp.extensions.split-iff-complement]],
+    [[grp.extensions.derivation]], [[grp.products.complement]].'
+- atom: grp.products.complement
+  citation: '[[grp.extensions.outer-action]] (for $(\dagger)$), [[grp.extensions.split-iff-complement]],
+    [[grp.extensions.derivation]], [[grp.products.complement]].'
+legacy_target: grp.extensions.complements-and-h1
+references:
+- grp.extensions.derivation
+- grp.extensions.outer-action
+- grp.extensions.split-iff-complement
+- grp.products.complement
+annotations:
+  uses_note:
+  - '[[grp.extensions.outer-action]] (for $(\dagger)$), [[grp.extensions.split-iff-complement]], [[grp.extensions.derivation]],
+    [[grp.products.complement]].'
+  packaging:
+  - Direct; item 4 is a cycle of implications.

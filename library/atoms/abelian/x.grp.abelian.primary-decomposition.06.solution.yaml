@@ -1,0 +1,41 @@
+id: x.grp.abelian.primary-decomposition.06.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** Step 5. Steps 1 to 4 are correct in every group, but the criterion for an internal direct product applies to two normal subgroups, and $G[m]$ and $G[n]$ need not be subgroups at all.
+
+  *Witness.* $G = S_3$, $m = 2$, $n = 3$; every element of $S_3$ has order $1$, $2$ or $3$, so $g^6 = e$ for all $g$. With $u = -1$, $v = 1$, steps 2 and 3 write each $g$ as $g^{-2} \cdot g^{3}$ with $g^{-2} \in G[3]$ and $g^{3} \in G[2]$. But $G[2] = \lbrace e, (1\,2), (1\,3), (2\,3) \rbrace$ is not a subgroup ([[grp.abelian.false-power-map-homomorphism-nonabelian]]). The expression is not unique either: of the $4 \cdot 3 = 12$ products $ab$ with $a \in G[2]$, $b \in G[3]$, each $3$-cycle and the identity arise once and each transposition arises three times. And $S_3$ is not isomorphic to a product of a group of order $2$ with a group of order $3$, which would be abelian.
+
+  The step from "trivial intersection" to "unique expression" uses closure: from $bc = b'c'$ one wants $b'^{-1} b = c' c^{-1}$ to lie in both sets, which needs both to be subgroups. The theorem [[grp.abelian.coprime-splitting]] is the correct statement, for abelian groups.
+source:
+  path: lessons/groups/abelian/04-primary-decomposition.md
+  first: 516
+  last: 541
+solves: x.grp.abelian.primary-decomposition.06
+techniques:
+- atom: tech.drop-a-hypothesis
+  citation: '[[tech.drop-a-hypothesis]], [[tech.search-the-small-groups-first]].'
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.drop-a-hypothesis]], [[tech.search-the-small-groups-first]].'
+references:
+- grp.abelian.coprime-splitting
+- grp.abelian.false-power-map-homomorphism-nonabelian
+- grp.abelian.false-primary-parts-nonabelian
+- grp.nilpotent.finite-characterisation
+- tech.drop-a-hypothesis
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.drop-a-hypothesis]], [[tech.search-the-small-groups-first]].'
+  related_uses:
+  - The statement becomes true for a finite group in which each set $G_p$ of elements of $p$-power order
+    is a subgroup, by Exercise 15 and one more step. Exercise 15 makes $G$ the internal direct product
+    of the $G_p$, with elements of different $G_p$ commuting. Write $g = \prod_p g_p$ with $g_p \in G_p$;
+    then $g^m = \prod_p g_p^m$ with $g_p^m \in G_p$, so by uniqueness $g^m = e$ exactly when every $g_p^m
+    = e$. For $p$ dividing $m$ this always holds, since the order of $g_p$ is a power of $p$ dividing
+    $mn$ and $p \nmid n$; for $p$ not dividing $m$ it holds only when $g_p = e$. So $G[m]$ is the product
+    of the $G_p$ with $p \mid m$, and likewise $G[n]$ is the product of the $G_p$ with $p \mid n$ (every
+    $G_p$ with $p \nmid mn$ is trivial). These are normal subgroups meeting only in $e$ whose product
+    is $G$, so $G \cong G[m] \times G[n]$. Such groups are the finite nilpotent groups ([[grp.nilpotent.finite-characterisation]]).
+    The same failure of closure is the false statement [[grp.abelian.false-primary-parts-nonabelian]].

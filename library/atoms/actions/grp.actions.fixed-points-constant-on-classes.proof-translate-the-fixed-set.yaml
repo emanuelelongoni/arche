@@ -1,0 +1,49 @@
+id: grp.actions.fixed-points-constant-on-classes.proof-translate-the-fixed-set
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof that conjugate elements fix equally many points.**
+
+  *Idea.* A point $y$ is fixed by $h g h^{-1}$ exactly when $h^{-1} \cdot y$ is fixed by $g$: undo $h$, apply $g$, redo $h$.
+
+  For $y \in X$,
+
+  $$y \in \mathrm{Fix}(hgh^{-1}) \iff h \cdot (g \cdot (h^{-1} \cdot y)) = y \iff g \cdot (h^{-1} \cdot y) = h^{-1} \cdot y \iff h^{-1} \cdot y \in \mathrm{Fix}(g) \iff y \in h \cdot \mathrm{Fix}(g) .$$
+
+  The first equivalence is the second axiom of an action, used twice. The second acts by $h^{-1}$ on both sides in one direction and by $h$ in the other. The last holds because $y = h \cdot x$ with $x = h^{-1} \cdot y$.
+
+  The map $x \mapsto h \cdot x$ is a bijection of $X$, with inverse $y \mapsto h^{-1} \cdot y$, so it carries $\mathrm{Fix}(g)$ bijectively onto $\mathrm{Fix}(hgh^{-1})$. If $X$ is finite the two sets have the same size. If $G$ is finite too, the conjugacy classes partition $G$ ([[grp.actions.conjugacy-class]]), so the sum in [[grp.actions.orbit-counting]] may be taken class by class; in the class $C_i$ every term equals $|\mathrm{Fix}(g_i)|$, and there are $|C_i|$ terms. $\blacksquare$
+source:
+  path: lessons/groups/actions/10-orbit-counting.md
+  first: 247
+  last: 262
+cited_uses:
+- atom: grp.actions.action
+  citation: '[[grp.actions.action]], [[grp.actions.conjugacy-class]], [[grp.actions.orbit-counting]].
+    The same computation is Exercise 15 of [[lesson.grp.actions.actions]] ([[x.grp.actions.actions.15]]).'
+- atom: grp.actions.conjugacy-class
+  citation: '[[grp.actions.action]], [[grp.actions.conjugacy-class]], [[grp.actions.orbit-counting]].
+    The same computation is Exercise 15 of [[lesson.grp.actions.actions]] ([[x.grp.actions.actions.15]]).'
+- atom: grp.actions.orbit-counting
+  citation: '[[grp.actions.action]], [[grp.actions.conjugacy-class]], [[grp.actions.orbit-counting]].
+    The same computation is Exercise 15 of [[lesson.grp.actions.actions]] ([[x.grp.actions.actions.15]]).'
+- atom: lesson.grp.actions.actions
+  citation: '[[grp.actions.action]], [[grp.actions.conjugacy-class]], [[grp.actions.orbit-counting]].
+    The same computation is Exercise 15 of [[lesson.grp.actions.actions]] ([[x.grp.actions.actions.15]]).'
+- atom: x.grp.actions.actions.15
+  citation: '[[grp.actions.action]], [[grp.actions.conjugacy-class]], [[grp.actions.orbit-counting]].
+    The same computation is Exercise 15 of [[lesson.grp.actions.actions]] ([[x.grp.actions.actions.15]]).'
+legacy_target: grp.actions.fixed-points-constant-on-classes
+references:
+- grp.actions.action
+- grp.actions.conjugacy-class
+- grp.actions.orbit-counting
+- lesson.grp.actions.actions
+- x.grp.actions.actions.15
+annotations:
+  uses_note:
+  - '[[grp.actions.action]], [[grp.actions.conjugacy-class]], [[grp.actions.orbit-counting]]. The same
+    computation is Exercise 15 of [[lesson.grp.actions.actions]] ([[x.grp.actions.actions.15]]).'
+  packaging:
+  - Direct; a chain of equivalences.

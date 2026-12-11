@@ -1,0 +1,28 @@
+id: grp.pgroups.normal-of-order-p-central.proof-intersection-is-everything
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof A of the corollary: the intersection is everything.**
+
+  *Idea.* $N \cap Z(G)$ is a non-trivial subgroup of a group of prime order.
+
+  By [[grp.pgroups.normal-meets-centre]], $N \cap Z(G) \ne 1$. It is a subgroup of $N$, and $|N| = p$ is prime, so by Lagrange's theorem its order is $1$ or $p$; it is not $1$, so $N \cap Z(G) = N$, that is $N \le Z(G)$. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/03-normal-meets-centre.md
+  first: 221
+  last: 230
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.pgroups.normal-meets-centre]], [[grp.cosets.lagrange]].'
+- atom: grp.pgroups.normal-meets-centre
+  citation: '[[grp.pgroups.normal-meets-centre]], [[grp.cosets.lagrange]].'
+legacy_target: grp.pgroups.normal-of-order-p-central
+references:
+- grp.cosets.lagrange
+- grp.pgroups.normal-meets-centre
+annotations:
+  uses_note:
+  - '[[grp.pgroups.normal-meets-centre]], [[grp.cosets.lagrange]].'
+  packaging:
+  - Direct.

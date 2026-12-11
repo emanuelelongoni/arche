@@ -1,0 +1,33 @@
+id: grp.homs.n-over-c
+kind: statement
+cluster: homomorphisms
+status: draft
+body: |-
+  **Theorem (N/C).** Let $H \le G$. For $g$ in the normaliser $N_G(H)$, conjugation by $g$ maps $H$ onto $H$; write $\gamma_g \colon H \to H$, $h \mapsto g h g^{-1}$. Then $\gamma \colon N_G(H) \to \operatorname{Aut}(H)$, $g \mapsto \gamma_g$, is a homomorphism with kernel the centraliser $C_G(H)$. Consequently $C_G(H)$ is normal in $N_G(H)$, and
+
+  $$N_G(H) / C_G(H) \ \text{ is isomorphic to a subgroup of } \operatorname{Aut}(H) .$$
+
+  If $H$ is normal in $G$, then $N_G(H) = G$ and $G / C_G(H)$ is isomorphic to a subgroup of $\operatorname{Aut}(H)$. For $H = G$ this reads $G/Z(G) \cong \operatorname{Inn}(G)$, part of [[grp.homs.inner-automorphisms]]. The image need not be all of $\operatorname{Aut}(H)$ ([[grp.homs.false-n-over-c-is-aut]]).
+source:
+  path: lessons/groups/homomorphisms/11-characteristic-subgroups.md
+  first: 242
+  last: 248
+references:
+- grp.homs.false-n-over-c-is-aut
+- grp.homs.inner-automorphisms
+relations:
+- relation: uses
+  target: grp.actions.conjugation-on-subgroups
+  reason: The homomorphism from N_G(H) to Aut(H) is conjugation restricted to H, and it is defined on
+    exactly N_G(H) because N_G(H) is the stabiliser of H in the action on subgroups.
+- relation: generalises
+  target: grp.homs.inner-automorphisms
+  reason: Taking H = G in the N/C theorem gives N_G(G) = G and C_G(G) = Z(G), and the image of conjugation
+    is Inn(G); so the N/C theorem for H = G is the isomorphism G/Z(G) -> Inn(G).
+- relation: generalises
+  target: grp.homs.inner-automorphisms
+  reason: For H = G the N/C theorem reads G/Z(G) isomorphic to a subgroup of Aut(G), namely Inn(G).
+- relation: uses
+  target: grp.homs.first-isomorphism
+  reason: The theorem is the first isomorphism theorem for g -> (conjugation by g restricted to H), whose
+    kernel is C_G(H).

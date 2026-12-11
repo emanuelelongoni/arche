@@ -1,0 +1,31 @@
+id: grp.pgroups.extraspecial-symplectic-form
+kind: statement
+cluster: pgroups
+status: draft
+body: |-
+  **Theorem (the commutator form; the order is $p^{1+2n}$).** Let $G$ be an extraspecial $p$-group, $Z = Z(G)$, $z$ a generator of $Z$, and $V = G/Z$. Write $\bar x = xZ$, and write $V$ additively, so that $\overline{xy} = \bar x + \bar y$ and $\overline{x^k} = k \bar x$.
+
+  1. $V$ is a vector space over $\mathbb{F}_p$, and there is a well-defined map $f : V \times V \to \mathbb{F}_p$ with
+     $$[x, y] = z^{f(\bar x, \bar y)} \qquad \text{for all } x, y \in G .$$
+     It is *bilinear* (linear in each variable), *alternating* ($f(v, v) = 0$ for all $v$, and hence $f(u, v) = -f(v, u)$), and *non-degenerate* (if $f(u, v) = 0$ for every $v \in V$, then $u = 0$).
+  2. $\dim V$ is even and positive: $\dim V = 2n$ with $n \ge 1$. So $|G| = p^{1+2n}$.
+  3. $V$ has a basis $e_1, f_1, \dots, e_n, f_n$ with $f(e_i, f_i) = 1$ for every $i$ and $f$ equal to $0$ on every other pair of basis vectors, in either order, apart from $f(f_i, e_i) = -1$. Such a basis is called a *symplectic basis*.
+
+  Replacing $z$ by another generator $z^k$ of $Z$ replaces $f$ by $k^{-1} f$. Two elements $x, y$ commute exactly when $f(\bar x, \bar y) = 0$; for a subset $W \subseteq V$ we write $W^\perp = \lbrace v \in V : f(v, w) = 0 \text{ for all } w \in W \rbrace$.
+
+  Where the three parts of the definition enter: $G' \le Z(G)$ makes the commutator multiplicative in each variable; $\Phi(G) \le Z(G)$ makes $V$ a vector space; $|G'| = p$ makes the values of the form lie in $\mathbb{F}_p$; and non-degeneracy says that only the elements of $Z(G)$ commute with everything. The evenness of the dimension uses that $f$ is alternating, not just that $f(u, v) = -f(v, u)$: for $p = 2$ the two are different (Exercise 16).
+source:
+  path: lessons/groups/pgroups/13-extraspecial.md
+  first: 192
+  last: 204
+references: []
+relations:
+- relation: uses
+  target: grp.pgroups.class-two-commutator-pairing
+  reason: The alternating form on G/Z(G) of an extraspecial group is the commutator pairing; Exercise
+    16 proves its dimension is even.
+- relation: specialises
+  target: grp.pgroups.class-two-commutator-pairing
+  reason: The commutator pairing G/Z x G/Z -> G' exists whenever G' lies in Z(G); for an extraspecial
+    group both G/Z and G' are vector spaces over F_p, G' of dimension one, and the pairing becomes an
+    alternating bilinear form with trivial radical.

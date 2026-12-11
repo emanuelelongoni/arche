@@ -1,0 +1,44 @@
+id: x.grp.nilpotent.p-groups-nilpotent.05.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  For a non-trivial group $G$, the upper series of $G/Z(G)$ is $Z_{i+1}/Z(G)$, from its definition; so the class of $G$ is one more than the class of $G/Z(G)$.
+
+  (a) $G/Z(G)$ has order $p^2$, so it is abelian ([[grp.pgroups.order-p-squared]]) and non-trivial: its class is $1$, and the class of $G$ is $2$.
+
+  (b) $G/Z(G)$ has order $p^3$, so by [[grp.nilpotent.class-bound-for-p-groups]] it has class $1$ or $2$, and $G$ has class $2$ or $3$.
+
+  *Class 3.* $D_8$, of order $16$, has centre $\langle r^4 \rangle$ of order $2$, index $8$, and class $3$ ([[grp.nilpotent.pair-d8-and-c2-x-d4]]).
+
+  *Class 2.* Let $G$ be the set of pairs $(x, z)$ with $x, z \in \mathbb{F}_2^3$, with product
+
+  $$(x, z)(x', z') = \big(x + x',\; z + z' + \beta(x, x')\big), \qquad \beta(x, x') = (x_1 x'_2,\; x_1 x'_3,\; x_2 x'_3).$$
+
+  Since $\beta$ is bilinear, $\beta(x, x') + \beta(x + x', x'') = \beta(x, x' + x'') + \beta(x', x'')$ (both sides equal $\beta(x, x') + \beta(x, x'') + \beta(x', x'')$), which is exactly associativity; $(0, 0)$ is the identity and $(x, z)^{-1} = (x, z + \beta(x, x))$. So $G$ is a group of order $64$. Elements $(0, w)$ commute with everything, and $(y, z)(0, w) = (y, z + w)$. Comparing $gh$ and $hg$ for $g = (x, z)$, $h = (x', z')$ gives $gh = hg \cdot (0, \beta(x, x') - \beta(x', x))$, so
+
+  $$[g, h] = (hg)^{-1}(gh) = \big(0,\; (x_1 x'_2 - x'_1 x_2,\; x_1 x'_3 - x'_1 x_3,\; x_2 x'_3 - x'_2 x_3)\big).$$
+
+  If $x \neq 0$ this is non-zero for a suitable basis vector $x'$ (take $x' = e_2$ if $x_1 \neq 0$, and $x' = e_1$ otherwise). So $Z(G) = \lbrace (0, z) \rbrace$, of order $8$ and index $8$, and $G' \le Z(G)$ with $G$ non-abelian: class $2$.
+source:
+  path: lessons/groups/nilpotent/03-p-groups-nilpotent.md
+  first: 609
+  last: 638
+solves: x.grp.nilpotent.p-groups-nilpotent.05
+techniques:
+- atom: tech.pass-to-quotient-by-centre
+  citation: '[[tech.pass-to-quotient-by-centre]]: the class of $G$ is read from the class of $G/Z(G)$.'
+references:
+- grp.nilpotent.class-bound-for-p-groups
+- grp.nilpotent.dihedral-nilpotent.proof-peel-off-the-centre
+- grp.nilpotent.p-groups-nilpotent.proof-induct-on-order-through-the-centre
+- grp.nilpotent.pair-d8-and-c2-x-d4
+- grp.pgroups.central-quotient-of-order-p-squared
+- grp.pgroups.order-p-squared
+- tech.pass-to-quotient-by-centre
+annotations:
+  technique_note:
+  - '[[tech.pass-to-quotient-by-centre]]: the class of $G$ is read from the class of $G/Z(G)$.'
+  related_uses:
+  - '[[grp.nilpotent.p-groups-nilpotent.proof-induct-on-order-through-the-centre]]; [[grp.nilpotent.dihedral-nilpotent.proof-peel-off-the-centre]];
+    [[grp.pgroups.central-quotient-of-order-p-squared]].'

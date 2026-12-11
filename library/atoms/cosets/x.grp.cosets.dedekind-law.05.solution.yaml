@@ -1,0 +1,31 @@
+id: x.grp.cosets.dedekind-law.05.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** B, E, A, C, D. Lines F and G do not belong.
+
+  B states the equation that the rest rewrites, and every other line refers to it, so it comes first. A starts "Hence" from the hypothesis recalled in E, so E comes just before A. C begins "Also" and completes the inclusion begun in A. D ends the proof: it needs the left side, and the conclusion of C that the right side is $H$.
+
+  Line F is wrong: $HKK = HK$, not $H$, because $KK = K$; product sets cannot be cancelled. Line G is wrong at its first equality. It replaces $L$ by $LK$, but $L \subseteq LK$ is in general strict. Since $LK = HK$, that step already asserts $HK \cap L = HK$, that is $HK \subseteq L$, and with D it would give $L = HK$, false whenever $HK$ is larger than $L$. The second equality, $HK \cap LK = (H \cap L)K$, is the mirror image of the false distributive law ([[grp.cosets.false-distributive-law-for-products]]) and is not valid in general, although here both sides equal $HK$: $LK = HK$, and $H \cap L = H$ because $H \le L$.
+source:
+  path: lessons/groups/cosets/06-dedekind-law.md
+  first: 431
+  last: 456
+solves: x.grp.cosets.dedekind-law.05
+techniques:
+- atom: tech.apply-dedekind-modular-law
+  citation: '[[tech.apply-dedekind-modular-law]]: the factorisation $LK = HK$ is intersected with $L$,
+    which contains $H$.'
+references:
+- grp.cosets.dedekind-cancellation
+- grp.cosets.dedekind-intermediate
+- grp.cosets.false-distributive-law-for-products
+- tech.apply-dedekind-modular-law
+annotations:
+  technique_note:
+  - '[[tech.apply-dedekind-modular-law]]: the factorisation $LK = HK$ is intersected with $L$, which contains
+    $H$.'
+  related_uses:
+  - This is Proof A of [[grp.cosets.dedekind-cancellation]]; the same move gives [[grp.cosets.dedekind-intermediate]]
+    and Exercise 9.

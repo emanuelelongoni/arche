@@ -1,0 +1,48 @@
+id: x.grp.solvable.mixed-sheet.17.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) True. (d) True. (e) True.
+
+  (a) *First proof.* The order is a product of three primes, and groups of order $pqr$ are solvable ([[grp.solvable.orders-pq-p2q-pqr-solvable]]). *Second proof.* $n_5$ divides $21$ and is $1$ modulo $5$, so $n_5 \in \lbrace 1, 21 \rbrace$; $n_7$ divides $15$ and is $1$ modulo $7$, so $n_7 \in \lbrace 1, 15 \rbrace$. If both were greater than $1$, distinct subgroups of prime order meeting only in $e$ would give $21 \cdot 4 = 84$ elements of order $5$ and $15 \cdot 6 = 90$ of order $7$, more than $105$. So a Sylow $5$- or $7$-subgroup $P$ is normal ([[grp.sylow.normal-iff-unique]]); it is cyclic, and $G/P$ has order $21$ or $15$, less than $60$, so solvable. Hence $G$ is solvable.
+
+  (b) $A_5$ has order $60 = 2^2 \cdot 3 \cdot 5$ and is not solvable ([[grp.solvable.false-three-primes-always-solvable]]). With all three exponents equal to $1$ the statement is true, as in (a); $A_5$ has the factor $2^2$.
+
+  (c) $n_{11} \in \lbrace 1, 12 \rbrace$ and $n_3 \in \lbrace 1, 4, 22 \rbrace$. Suppose $n_{11} = 12$: the Sylow $11$-subgroups give $12 \cdot 10 = 120$ elements of order $11$, leaving $12$ elements. If also $n_3 \ge 4$, they give at least $8$ elements of order $3$, leaving at most $4$ elements, among them a whole Sylow $2$-subgroup of order $4$; so there is exactly one Sylow $2$-subgroup. In every case some Sylow subgroup $P$ is normal: $P_{11}$, $P_3$ or $P_2$. Then $P$ is solvable (of prime or prime-square order) and $G/P$ has order $12$, $44$ or $33$, less than $60$; so $G$ is solvable.
+
+  (d) $n_5$ divides $8$ and is $1$ modulo $5$; of $1, 2, 4, 8$ only $1$ qualifies. So the Sylow $5$-subgroup $P$, of order $25$, is normal and abelian ([[grp.pgroups.order-p-squared]]); $G/P$ has order $8$, so is solvable. Burnside's theorem gives the same conclusion with less work, but it is stated without proof.
+
+  (e) $210 = 2 \cdot 105$ with $105$ odd, so, as in Exercise 14, a group of order $210$ has a normal subgroup of order $105$, solvable by (a), with quotient of order $2$.
+source:
+  path: lessons/groups/solvable/10-mixed-sheet.md
+  first: 646
+  last: 675
+solves: x.grp.solvable.mixed-sheet.17
+techniques:
+- atom: tech.act-on-itself-by-translation
+  citation: '[[tech.narrow-the-sylow-count]]; [[tech.count-elements-until-no-room]] in (a) and (c); [[tech.act-on-itself-by-translation]]
+    in (e).'
+- atom: tech.count-elements-until-no-room
+  citation: '[[tech.narrow-the-sylow-count]]; [[tech.count-elements-until-no-room]] in (a) and (c); [[tech.act-on-itself-by-translation]]
+    in (e).'
+- atom: tech.narrow-the-sylow-count
+  citation: '[[tech.narrow-the-sylow-count]]; [[tech.count-elements-until-no-room]] in (a) and (c); [[tech.act-on-itself-by-translation]]
+    in (e).'
+references:
+- grp.pgroups.order-p-squared
+- grp.solvable.eg-orders-below-60-by-shape
+- grp.solvable.false-three-primes-always-solvable
+- grp.solvable.orders-pq-p2q-pqr-solvable
+- grp.sylow.normal-iff-unique
+- grp.sylow.order-pqr
+- tech.act-on-itself-by-translation
+- tech.count-elements-until-no-room
+- tech.narrow-the-sylow-count
+- x.grp.solvable.mixed-sheet.14
+annotations:
+  technique_note:
+  - '[[tech.narrow-the-sylow-count]]; [[tech.count-elements-until-no-room]] in (a) and (c); [[tech.act-on-itself-by-translation]]
+    in (e).'
+  related_uses:
+  - '[[grp.solvable.eg-orders-below-60-by-shape]]; [[grp.sylow.order-pqr]]; [[x.grp.solvable.mixed-sheet.14]].'

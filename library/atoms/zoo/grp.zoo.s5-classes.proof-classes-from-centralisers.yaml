@@ -1,0 +1,32 @@
+id: grp.zoo.s5-classes.proof-classes-from-centralisers
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof B of part 2 and of the counts: classes from centralisers.**
+
+  *Idea.* Let $S_5$ act on itself by conjugation. The class of $c$ is the orbit of $c$ and has $120 / |C_{S_5}(c)|$ elements. The six classes of the six non-identity examples, with $\lbrace e \rbrace$, already account for all $120$ elements.
+
+  The centraliser orders $12, 8, 6, 6, 4, 5$ of the six non-identity examples were found in Proof A from the relabelling rule alone; that step uses neither the counts nor the theorem that cycle type determines the class. The stabiliser of $c$ under conjugation is $C_{S_5}(c)$, so by [[grp.actions.orbit-stabiliser-finite-count]] the classes of the six examples have
+
+  $$\frac{120}{12} = 10, \quad \frac{120}{8} = 15, \quad \frac{120}{6} = 20, \quad \frac{120}{6} = 20, \quad \frac{120}{4} = 30, \quad \frac{120}{5} = 24$$
+
+  elements. Conjugation preserves cycle type, so each class lies inside the cycle type of its example; the seven types are different, so these six classes and $\lbrace e \rbrace$ are pairwise disjoint. Their sizes add up to $1 + 10 + 15 + 20 + 20 + 30 + 24 = 120 = |S_5|$, so they make up all of $S_5$. Hence each cycle type is a single class, and the numbers of elements of the types are $1, 10, 15, 20, 20, 30, 24$. $\blacksquare$
+source:
+  path: lessons/groups/zoo/11-a5-and-s5.md
+  first: 299
+  last: 314
+cited_uses:
+- atom: grp.actions.orbit-stabiliser-finite-count
+  citation: '[[grp.actions.orbit-stabiliser-finite-count]]; the centralisers found in Proof A by [[grp.permutations.conjugation-relabels]].'
+- atom: grp.permutations.conjugation-relabels
+  citation: '[[grp.actions.orbit-stabiliser]]; the centralisers found in Proof A by [[grp.permutations.conjugation-relabels]].'
+legacy_target: grp.zoo.s5-classes
+references:
+- grp.actions.orbit-stabiliser-finite-count
+- grp.permutations.conjugation-relabels
+annotations:
+  uses_note:
+  - '[[grp.actions.orbit-stabiliser-finite-count]]; the centralisers found in Proof A by [[grp.permutations.conjugation-relabels]].'
+  packaging:
+  - 'Direct: six applications of orbit–stabiliser and a count that leaves no room.'

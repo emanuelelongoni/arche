@@ -1,0 +1,35 @@
+id: x.grp.solvable.derived-series.04.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  **Answer.** $G > T > 1$, where $T$ is the group of the seven translations $x \mapsto x + b$; orders $21, 7, 1$; derived length $2$.
+
+  Write $f_{a,b}(x) = ax + b$. Then $f_{a,b} \circ f_{c,d} = f_{ac,\, ad + b}$, so $f_{a,b} \mapsto a$ is a homomorphism from $G$ onto the multiplicative group $\lbrace 1, 2, 4 \rbrace$, which is abelian, with kernel $T$. Hence $G' \le T$. Let $g = f_{2,0}$ and $t = f_{1,1}$. Then $g^{-1} = f_{4,0}$ (as $2 \cdot 4 = 8 = 1$ in $\mathbb{F}_7$), and following $x$ through $t^{-1}$, $g^{-1}$, $t$, $g$ in turn:
+
+  $$x \mapsto x - 1 \mapsto 4x - 4 \mapsto 4x - 3 \mapsto 8x - 6 = x + 1 .$$
+
+  So $[g, t] = t$, and $T = \langle t \rangle \le G'$. Hence $G' = T$. $T$ is abelian (it is isomorphic to the additive group of $\mathbb{F}_7$), so $G'' = 1$, and $G$ is not abelian, so the derived length is $2$.
+source:
+  path: lessons/groups/solvable/03-derived-series.md
+  first: 468
+  last: 487
+solves: x.grp.solvable.derived-series.04
+techniques:
+- atom: tech.translate-into-commutator-language
+  citation: '[[tech.translate-into-commutator-language]]: a homomorphism onto an abelian group with kernel
+    $T$ gives $G'' \le T$.'
+references:
+- grp.solvable.eg-triangular-matrices-2x2
+- grp.zoo.c7-c3
+- lesson.grp.solvable.closure-properties
+- tech.translate-into-commutator-language
+annotations:
+  technique_note:
+  - '[[tech.translate-into-commutator-language]]: a homomorphism onto an abelian group with kernel $T$
+    gives $G'' \le T$.'
+  related_uses:
+  - This is the non-abelian group of order $21$ ([[grp.zoo.c7-c3]]). The affine groups of $\mathbb{F}_5$
+    and $\mathbb{F}_7$, of orders $20$ and $42$, come back in [[lesson.grp.solvable.closure-properties]]
+    and `lesson.grp.solvable.minimal-normal-and-maximal-subgroups`. The same computation is [[grp.solvable.eg-triangular-matrices-2x2]]
+    in another model.

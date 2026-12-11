@@ -1,0 +1,26 @@
+id: grp.products.centraliser-of-regular-representation.proof-centraliser-of-transitive-is-semiregular.comparison
+kind: comparison
+cluster: products
+status: draft
+body: '**Comparing the two proofs.** Both rest on the same fact, that commuting with a transitive group
+  leaves a permutation only one free value, so they are close relatives. Proof A uses it as a formula:
+  it computes $\sigma(g)$ outright and never mentions transitivity. Proof B isolates the lemma, which
+  is true for every transitive group $T$, and then needs to know in advance a supply of commuting permutations,
+  here $R$. The lemma is what generalises: the centraliser in $\mathrm{Sym}(X)$ of any transitive group
+  acts freely on $X$, so evaluation at a base point gives an injection into $X$. If $X$ is finite, equality
+  of orders holds exactly when every value at the base point occurs. For a regular group this gives part
+  2 of [[grp.products.normaliser-of-regular-subgroup]]; for the action of a group on the cosets of a subgroup
+  $H$ the commuting permutations are the equivariant bijections of the cluster on actions ([[grp.actions.equivariant-map]]),
+  and they form a group isomorphic to $N_G(H)/H$. Indeed, if an equivariant bijection sends $H$ to $kH$,
+  the two points have the same stabiliser, so $kHk^{-1}=H$. Conversely $kH\mapsto (xH\mapsto xk^{-1}H)$
+  gives the isomorphism.'
+source:
+  path: lessons/groups/products/11-holomorph.md
+  first: 423
+  last: 441
+source_proof_group:
+- grp.products.centraliser-of-regular-representation.proof-determined-by-image-of-identity
+- grp.products.centraliser-of-regular-representation.proof-centraliser-of-transitive-is-semiregular
+references:
+- grp.actions.equivariant-map
+- grp.products.normaliser-of-regular-subgroup

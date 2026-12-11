@@ -1,0 +1,49 @@
+id: x.grp.linear.gl-and-sl.14.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  (a) $A^T$ is invertible with inverse $(A^{-1})^T$, because $A^T(A^{-1})^T = (A^{-1}A)^T = I^T = I$ and likewise in the other order. So $\theta(A) = (A^{-1})^T \in GL_n(F)$. Transposition and inversion each reverse products, so together they keep the order:
+
+  $$\theta(AB) = ((AB)^T)^{-1} = (B^TA^T)^{-1} = (A^T)^{-1}(B^T)^{-1} = \theta(A)\theta(B).$$
+
+  $\theta(\theta(A)) = (((A^T)^{-1})^T)^{-1} = ((A^{-1})^{TT})^{-1} = (A^{-1})^{-1} = A$, so $\theta$ is its own inverse and in particular a bijection. Hence $\theta$ is an automorphism. Since $\det A^T = \det A$, $\det \theta(A) = (\det A)^{-1}$, which is $1$ exactly when $\det A = 1$; so $\theta$ maps $SL_n(F)$ into itself, and, being its own inverse, onto itself. If $A$ is upper triangular, so is $A^{-1}$ ([[grp.linear.triangular-and-diagonal-groups]]), and its transpose is lower triangular; so $\theta(B_n(F)) \subseteq B_n^-(F)$, and the same argument with upper and lower exchanged, together with $\theta \circ \theta = \mathrm{id}$, gives equality.
+
+  (b) An inner automorphism $A \mapsto XAX^{-1}$ preserves the determinant, since $\det(XAX^{-1}) = \det A$ ([[grp.linear.sl-normal-in-gl]]). The equation $d^2 = 1$ has at most two solutions in the field $F$, namely $\pm 1$. If $F$ has more than three elements then $F^\ast$ has more than two, so there is $d \in F^\ast$ with $d^2 \ne 1$, that is $d^{-1} \ne d$. For $A = \mathrm{diag}(d, 1, \dots, 1)$, $\det \theta(A) = d^{-1} \ne d = \det A$. So $\theta$ changes the determinant of $A$ and is not inner ([[grp.homs.inner-automorphisms]]).
+
+  The hypothesis is needed for this argument. The conclusion holds in some of the cases the hypothesis leaves out and fails in others. An inner automorphism also keeps the trace, since $\mathrm{tr}(XAX^{-1}) = \mathrm{tr}\, A$ (linear algebra), while $\mathrm{tr}\, \theta(A) = \mathrm{tr}\, (A^{-1})^T = \mathrm{tr}\, A^{-1}$. Over $\mathbb{F}_3$ with $n = 2$, every determinant is $\pm 1$ and $d^{-1} = d$, so the determinant cannot separate $\theta$ from an inner automorphism; but $A = \begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix}$ has inverse $\begin{pmatrix} 0 & 1 \\ 1 & 2 \end{pmatrix}$ (multiply out modulo $3$), and $\mathrm{tr}\, A = 1 \ne 2 = \mathrm{tr}\, A^{-1}$, so $\theta$ is not inner on $GL_2(\mathbb{F}_3)$. Over $\mathbb{F}_2$ with $n = 3$, every determinant is $1$; the matrix $A$ with rows $(0, 0, 1)$, $(1, 0, 1)$, $(0, 1, 0)$ sends $e_1 \mapsto e_2$, $e_2 \mapsto e_3$, $e_3 \mapsto e_1 + e_2$, so $A^{-1}$ sends $e_2 \mapsto e_1$, $e_3 \mapsto e_2$, $e_1 \mapsto e_1 + e_3$, and has rows $(1, 1, 0)$, $(0, 0, 1)$, $(1, 0, 0)$. Then $\mathrm{tr}\, A = 0 \ne 1 = \mathrm{tr}\, A^{-1}$, so $\theta$ is not inner on $GL_3(\mathbb{F}_2)$ either. But on $GL_1(\mathbb{F}_2)$ and $GL_1(\mathbb{F}_3)$ every element $a$ has $a^2 = 1$, so $\theta(a) = a^{-1} = a$ and $\theta$ is the identity, which is inner; and on $GL_2(\mathbb{F}_2) = SL_2(\mathbb{F}_2)$, $\theta$ is conjugation by $J$, by (c). In those three cases $\theta$ is inner.
+
+  (c) Let $A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$ with $ad - bc = 1$. Then $A^{-1} = \begin{pmatrix} d & -b \\ -c & a \end{pmatrix}$, so $\theta(A) = (A^{-1})^T = \begin{pmatrix} d & -c \\ -b & a \end{pmatrix}$. On the other side $J^{-1} = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$ and
+
+  $$JAJ^{-1} = \begin{pmatrix} c & d \\ -a & -b \end{pmatrix} \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix} = \begin{pmatrix} d & -c \\ -b & a \end{pmatrix} = \theta(A). \qquad \blacksquare$$
+
+  So on $SL_2(F)$ the automorphism $\theta$ is inner, by the element $J$, which itself lies in $SL_2(F)$: there the determinant obstruction of (b) disappears.
+source:
+  path: lessons/groups/linear/01-gl-and-sl.md
+  first: 736
+  last: 767
+solves: x.grp.linear.gl-and-sl.14
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: None from the registry. Part (b) separates two automorphisms by a quantity that every inner
+    automorphism preserves; the registry records that move for groups ([[tech.distinguish-by-an-invariant]])
+    but not for automorphisms, so it is not tagged.
+references:
+- grp.homs.inner-automorphisms
+- grp.linear.sl-normal-in-gl
+- grp.linear.triangular-and-diagonal-groups
+- tech.distinguish-by-an-invariant
+annotations:
+  technique_note:
+  - None from the registry. Part (b) separates two automorphisms by a quantity that every inner automorphism
+    preserves; the registry records that move for groups ([[tech.distinguish-by-an-invariant]]) but not
+    for automorphisms, so it is not tagged.
+  related_uses:
+  - That inner automorphisms form a normal subgroup of the automorphism group is [[grp.homs.inner-automorphisms]].
+    The map $\theta$ exchanges the stabiliser of a line with the stabiliser of a hyperplane, which is
+    why it appears in the study of the action on points in `grp.linear.stabiliser-of-a-point`. For $n
+    = 2$, where lines and hyperplanes coincide, the computation of $JAJ^{-1}$ in (c) did not use $\det
+    A = 1$, and with $A^{-1} = (\det A)^{-1} \begin{pmatrix} d & -b \\ -c & a \end{pmatrix}$ it gives
+    $\theta(A) = (\det A)^{-1} JAJ^{-1}$ on all of $GL_2(F)$. So $\theta(H) = JHJ^{-1}$ for every subgroup
+    $H$ that contains the scalar matrices, such as the stabiliser of a line $\langle v \rangle$, which
+    $\theta$ therefore carries to the stabiliser of $\langle Jv \rangle$.

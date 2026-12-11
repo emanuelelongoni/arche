@@ -1,0 +1,61 @@
+id: grp.cosets.normality-on-generators.proof-conjugators-form-a-subgroup
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof A of the test on generators: the elements normalising $N$ form a subgroup.**
+
+  *Idea.* The elements $g$ with $g N g^{-1} = N$ form a subgroup of $G$. A subgroup that contains $T$ contains $\langle T \rangle = G$. So it is enough to show that each $t \in T$ normalises $N$, and for that it is enough to look at the generators of $N$, because conjugation by $t$ carries $\langle S \rangle$ to $\langle t S t^{-1} \rangle$.
+
+  *Part 1.* If $N \trianglelefteq G$, every $t s t^{-1}$ and $t^{-1} s t$ lies in $N$ by condition 2 of [[grp.cosets.normal-subgroup]]. Conversely, suppose the conditions hold. Let
+
+  $$M = \lbrace g \in G : g N g^{-1} = N \rbrace .$$
+
+  $M$ is a subgroup of $G$. It contains $e$. If $g, h \in M$ then $(gh) N (gh)^{-1} = g (h N h^{-1}) g^{-1} = g N g^{-1} = N$, by part 7 of [[grp.cosets.conjugation-preserves-structure]]; so $gh \in M$. If $g \in M$, conjugate both sides of $g N g^{-1} = N$ by $g^{-1}$: the left side becomes $(g^{-1} g) N (g^{-1} g)^{-1} = N$ and the right side $g^{-1} N g$, so $g^{-1} N g = N$, which says $g^{-1} \in M$.
+
+  Now let $t \in T$. By [[grp.cosets.conjugation-respects-meets-and-joins]], $t N t^{-1} = t \langle S \rangle t^{-1} = \langle t S t^{-1} \rangle$. By hypothesis $t S t^{-1} \subseteq N$, and $N$ is a subgroup, so $\langle t S t^{-1} \rangle \subseteq N$: that is, $t N t^{-1} \subseteq N$. In the same way, from $t^{-1} S t \subseteq N$, we get $t^{-1} N t \subseteq N$, and conjugating this by $t$ gives $N \subseteq t N t^{-1}$. So $t N t^{-1} = N$ and $t \in M$. Thus $T \subseteq M$; since $M$ is a subgroup, $G = \langle T \rangle \subseteq M$, and $N$ satisfies condition 1.
+
+  *Part 2.* Assume only $t S t^{-1} \subseteq N$ for all $t \in T$. As above, $t N t^{-1} \subseteq N$ for each $t \in T$. Each of the three hypotheses leads from here to normality: when $N$ is finite or of finite index, by showing $t N t^{-1} = N$, so that $t \in M$ and the last step of part 1 applies; when each $t^{-1}$ is a product of elements of $T$, by a variant of that step. The cases are taken in the order of the statement.
+
+  - Suppose each $t^{-1}$ with $t \in T$ is a product of elements of $T$. Let $M' = \lbrace g \in G : g N g^{-1} \subseteq N \rbrace$. It contains $e$ and is closed under products by the computation for $M$ with $\subseteq$ in place of $=$. It contains $T$, so it contains every product of elements of $T$, and so every $t^{-1}$ with $t \in T$. The two instances in the statement are of this kind. If $t$ has finite order $k$, then $t^{-1} = t^{k-1}$, a product of copies of $t$, when $k \ge 2$, and $t^{-1} = t$ when $k = 1$. If $T$ is closed under inverses, $t^{-1}$ is itself an element of $T$. Every element of $G = \langle T \rangle$ is a product of elements of $T$ and their inverses ([[grp.foundations.generated-subgroup]]), so lies in $M'$. Hence $g N g^{-1} \subseteq N$ for all $g \in G$, which is condition 2.
+  - If $N$ is finite, $t N t^{-1}$ has $|N|$ elements ([[grp.cosets.conjugate-subgroup]]), and a subset of the finite set $N$ with $|N|$ elements is $N$.
+  - If $[G:N]$ is finite, then $[G : t N t^{-1}] = [G:N]$ ([[grp.cosets.conjugate-subgroup]], part 3), and the tower law for $t N t^{-1} \le N \le G$ gives $[G:N] = [G:N]\,[N : t N t^{-1}]$ ([[grp.cosets.index-multiplicative]]). Since $[G : t N t^{-1}]$ is finite, part 1 of the tower law also makes $[N : t N t^{-1}]$ finite. Dividing by the finite non-zero number $[G:N]$ gives $[N : t N t^{-1}] = 1$, so $t N t^{-1} = N$.
+
+  *Part 3.* The conditions mention only the elements $s \in S$. That suffices because conjugation by $t$ carries the whole subgroup $\langle S \rangle$, inverses of generators included, to $\langle t S t^{-1} \rangle$. $\blacksquare$
+source:
+  path: lessons/groups/cosets/08-normal-subgroups.md
+  first: 270
+  last: 293
+cited_uses:
+- atom: grp.cosets.conjugate-subgroup
+  citation: '[[grp.cosets.normal-subgroup]], [[grp.cosets.conjugation-preserves-structure]], [[grp.cosets.conjugation-respects-meets-and-joins]],
+    [[grp.cosets.conjugate-subgroup]], [[grp.cosets.index-multiplicative]], [[grp.foundations.generated-subgroup]].'
+- atom: grp.cosets.conjugation-preserves-structure
+  citation: '[[grp.cosets.normal-subgroup]], [[grp.cosets.conjugation-preserves-structure]], [[grp.cosets.conjugation-respects-meets-and-joins]],
+    [[grp.cosets.conjugate-subgroup]], [[grp.cosets.index-multiplicative]], [[grp.foundations.generated-subgroup]].'
+- atom: grp.cosets.conjugation-respects-meets-and-joins
+  citation: '[[grp.cosets.normal-subgroup]], [[grp.cosets.conjugation-preserves-structure]], [[grp.cosets.conjugation-respects-meets-and-joins]],
+    [[grp.cosets.conjugate-subgroup]], [[grp.cosets.index-multiplicative]], [[grp.foundations.generated-subgroup]].'
+- atom: grp.cosets.index-multiplicative
+  citation: '[[grp.cosets.normal-subgroup]], [[grp.cosets.conjugation-preserves-structure]], [[grp.cosets.conjugation-respects-meets-and-joins]],
+    [[grp.cosets.conjugate-subgroup]], [[grp.cosets.index-multiplicative]], [[grp.foundations.generated-subgroup]].'
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.cosets.normal-subgroup]], [[grp.cosets.conjugation-preserves-structure]], [[grp.cosets.conjugation-respects-meets-and-joins]],
+    [[grp.cosets.conjugate-subgroup]], [[grp.cosets.index-multiplicative]], [[grp.foundations.generated-subgroup]].'
+- atom: grp.foundations.generated-subgroup
+  citation: '[[grp.cosets.normal-subgroup]], [[grp.cosets.conjugation-preserves-structure]], [[grp.cosets.conjugation-respects-meets-and-joins]],
+    [[grp.cosets.conjugate-subgroup]], [[grp.cosets.index-multiplicative]], [[grp.foundations.generated-subgroup]].'
+legacy_target: grp.cosets.normality-on-generators
+references:
+- grp.cosets.conjugate-subgroup
+- grp.cosets.conjugation-preserves-structure
+- grp.cosets.conjugation-respects-meets-and-joins
+- grp.cosets.index-multiplicative
+- grp.cosets.normal-subgroup
+- grp.foundations.generated-subgroup
+annotations:
+  uses_note:
+  - '[[grp.cosets.normal-subgroup]], [[grp.cosets.conjugation-preserves-structure]], [[grp.cosets.conjugation-respects-meets-and-joins]],
+    [[grp.cosets.conjugate-subgroup]], [[grp.cosets.index-multiplicative]], [[grp.foundations.generated-subgroup]].'
+  packaging:
+  - 'Direct: find a subgroup containing the generators.'

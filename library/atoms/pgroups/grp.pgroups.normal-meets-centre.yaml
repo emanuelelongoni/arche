@@ -1,0 +1,25 @@
+id: grp.pgroups.normal-meets-centre
+kind: statement
+cluster: pgroups
+status: draft
+body: |-
+  **Theorem (normal subgroups meet the centre).** Let $G$ be a finite $p$-group and let $N$ be a normal subgroup of $G$ with $N \ne 1$. Then $N \cap Z(G) \ne 1$. More precisely, $p$ divides $|N \cap Z(G)|$.
+
+  All three hypotheses are used: that $N$ is normal (so that it is a union of conjugacy classes), that $G$ is a $p$-group (so that every non-central class has size divisible by the one prime $p$), and that $G$ is finite. Dropping any one of them makes the statement false; see the false statements below.
+source:
+  path: lessons/groups/pgroups/03-normal-meets-centre.md
+  first: 145
+  last: 149
+references: []
+relations:
+- relation: uses
+  target: grp.actions.fixed-point-congruence
+  reason: The proof given here lets G act on a normal subgroup N by conjugation; the fixed points are
+    N ∩ Z(G), whose size is then a multiple of p and at least 1.
+- relation: generalises
+  target: grp.pgroups.centre-nontrivial
+  reason: Taking N = G in "a non-trivial normal subgroup N of a finite p-group G meets Z(G) non-trivially"
+    gives Z(G) non-trivial; Exercise 9(c) proves the general statement by the same congruence.
+- relation: generalises
+  target: grp.pgroups.centre-nontrivial
+  reason: Taking N = G in the theorem gives that a non-trivial finite p-group has non-trivial centre.

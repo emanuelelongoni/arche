@@ -1,0 +1,21 @@
+id: grp.nilpotent.false-minimal-generating-sets-same-size
+kind: refuted-claim
+cluster: nilpotent
+status: draft
+body: |-
+  **False: "all minimal generating sets of a finite group have the same size."**
+
+  *Why it is tempting.* For a finite $p$-group it is true, and the common size is the dimension of $G/\Phi(G)$ ([[grp.pgroups.burnside-basis]]). The theorem on generators modulo $\Phi(G)$ carries over so much of the basis theorem that this part seems to come along. The statement is refuted in [[grp.pgroups.false-minimal-generating-sets-same-size]] with the witness $\mathbb{Z}/6 = \langle 1 \rangle = \langle 2, 3 \rangle$; this unit says what is true in its place.
+source:
+  path: lessons/groups/nilpotent/09-frattini-subgroup.md
+  first: 514
+  last: 524
+references:
+- grp.pgroups.burnside-basis
+- grp.pgroups.false-minimal-generating-sets-same-size
+relations:
+- relation: same-idea-as
+  target: grp.pgroups.false-minimal-generating-sets-same-size
+  reason: Both refute the same statement with a cyclic group of order divisible by two primes; the unit
+    here adds that the sizes of the minimal generating sets of G and of its Frattini quotient are the
+    same.

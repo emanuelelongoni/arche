@@ -1,0 +1,91 @@
+id: grp.homs.correspondence-for-surjections.proof-transport-from-the-quotient
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof B of the correspondence for surjections: through the first isomorphism theorem.**
+
+  *Idea.* A surjection with kernel $N$ is the projection onto $G/N$ followed by an isomorphism, and an isomorphism matches subgroups with subgroups.
+
+  *Part 1.* Write $N = \ker f$. By the first isomorphism theorem ([[grp.homs.first-isomorphism]]), $\bar f : G/N \to Q$, $\bar f(aN) = f(a)$, is an isomorphism, onto $Q$ because $f$ is surjective, and $f = \bar f \circ \pi$ where $\pi : G \to G/N$ is the projection. An isomorphism carries subgroups to subgroups, and so does its inverse, which is a homomorphism ([[grp.homs.inverse-of-isomorphism]]). So $\mathcal{B} \mapsto \bar f(\mathcal{B})$ is a bijection from $\operatorname{Sub}(G/N)$ to $\operatorname{Sub}(Q)$ with inverse $B \mapsto \bar f^{-1}(B)$, and both preserve inclusion: a lattice isomorphism ([[grp.order.maps-induced-on-subgroups]]). By parts 1 and 2 of [[grp.homs.correspondence]], proved by Proof B without the present theorem, $A \mapsto \pi(A)$ is a lattice isomorphism from $\operatorname{Sub}(G;N)$ to $\operatorname{Sub}(G/N)$ with inverse $\pi^{-1}$. The composite $A \mapsto \bar f(\pi(A)) = f(A)$ is therefore a lattice isomorphism, and its inverse is $B \mapsto \pi^{-1}(\bar f^{-1}(B)) = (\bar f \circ \pi)^{-1}(B) = f^{-1}(B)$.
+
+  *Part 2.* Let $N \le H \le K \le G$, so that $f(H) = \bar f(H/N)$ and $f(K) = \bar f(K/N)$. The clauses on proper subgroups and on meets and joins hold for any lattice isomorphism: the first because it is an injective map that preserves and reflects inclusion, the second by [[grp.homs.order-iso-preserves-bounds]]. For the other clauses, restrict $\bar f$ to $K/N$: this gives an isomorphism $\beta : K/N \to f(K)$, $\beta(kN) = f(k)$, with $\beta(H/N) = f(H)$. An isomorphism matches the left cosets of a subgroup with the left cosets of its image, by $x(H/N) \mapsto \beta(x)f(H)$ (well defined and injective because $x^{-1}x' \in H/N \iff \beta(x)^{-1}\beta(x') \in f(H)$, with $\beta$ bijective; onto because $\beta$ is). So $[f(K) : f(H)] = [K/N : H/N] = [K:H]$, the last by part 4 of [[grp.homs.correspondence]]. Normality passes both ways along $\beta$ and $\beta^{-1}$, both surjective homomorphisms ([[grp.homs.image-of-normal-subgroup]], part 3): $H/N \trianglelefteq K/N \iff f(H) \trianglelefteq f(K)$; combined with part 5 of the correspondence theorem, $H \trianglelefteq K \iff f(H) \trianglelefteq f(K)$. In that case the composite of $\beta$ with the projection $f(K) \to f(K)/f(H)$ is a surjective homomorphism $K/N \to f(K)/f(H)$ ([[grp.homs.composite-of-homomorphisms]]) whose kernel is $\beta^{-1}(f(H)) = H/N$, so $(K/N)/(H/N) \cong f(K)/f(H)$ by the first isomorphism theorem; and $K/H \cong (K/N)/(H/N)$ by part 5 of the correspondence theorem. Following $kH \mapsto (kN)(H/N) \mapsto f(k)f(H)$, the composite isomorphism is $kH \mapsto f(k)f(H)$. Parts 4 and 5 of the correspondence theorem are used here as proved by Proof B, which does not use the present theorem. The two special cases at the end of part 2 follow from the index and normality clauses just proved, word for word as in Proof A. $\blacksquare$
+
+
+  The two proofs of this theorem run in opposite directions. Proof A proves it first and obtains the quotient case by specialising; Proof B proves the quotient case first (by hand) and transports it along an isomorphism. Proof B shows that nothing about surjections is new once quotients are understood; Proof A shows that nothing about cosets is needed beyond the formulas for images and preimages.
+source:
+  path: lessons/groups/homomorphisms/07-correspondence.md
+  first: 372
+  last: 385
+cited_uses:
+- atom: grp.cosets.coset-equality
+  citation: '[[grp.homs.first-isomorphism]], [[grp.homs.canonical-projection]], [[grp.homs.inverse-of-isomorphism]],
+    [[grp.order.maps-induced-on-subgroups]], [[grp.homs.order-iso-preserves-bounds]], [[grp.cosets.coset-equality]],
+    [[grp.homs.image-of-normal-subgroup]], [[grp.homs.composite-of-homomorphisms]], [[grp.cosets.lagrange]]
+    (for the finite special case), [[grp.homs.correspondence]] (Proof B only).'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.homs.first-isomorphism]], [[grp.homs.canonical-projection]], [[grp.homs.inverse-of-isomorphism]],
+    [[grp.order.maps-induced-on-subgroups]], [[grp.homs.order-iso-preserves-bounds]], [[grp.cosets.coset-equality]],
+    [[grp.homs.image-of-normal-subgroup]], [[grp.homs.composite-of-homomorphisms]], [[grp.cosets.lagrange]]
+    (for the finite special case), [[grp.homs.correspondence]] (Proof B only).'
+- atom: grp.homs.canonical-projection
+  citation: '[[grp.homs.first-isomorphism]], [[grp.homs.canonical-projection]], [[grp.homs.inverse-of-isomorphism]],
+    [[grp.order.maps-induced-on-subgroups]], [[grp.homs.order-iso-preserves-bounds]], [[grp.cosets.coset-equality]],
+    [[grp.homs.image-of-normal-subgroup]], [[grp.homs.composite-of-homomorphisms]], [[grp.cosets.lagrange]]
+    (for the finite special case), [[grp.homs.correspondence]] (Proof B only).'
+- atom: grp.homs.composite-of-homomorphisms
+  citation: '[[grp.homs.first-isomorphism]], [[grp.homs.canonical-projection]], [[grp.homs.inverse-of-isomorphism]],
+    [[grp.order.maps-induced-on-subgroups]], [[grp.homs.order-iso-preserves-bounds]], [[grp.cosets.coset-equality]],
+    [[grp.homs.image-of-normal-subgroup]], [[grp.homs.composite-of-homomorphisms]], [[grp.cosets.lagrange]]
+    (for the finite special case), [[grp.homs.correspondence]] (Proof B only).'
+- atom: grp.homs.correspondence
+  citation: '[[grp.homs.first-isomorphism]], [[grp.homs.canonical-projection]], [[grp.homs.inverse-of-isomorphism]],
+    [[grp.order.maps-induced-on-subgroups]], [[grp.homs.order-iso-preserves-bounds]], [[grp.cosets.coset-equality]],
+    [[grp.homs.image-of-normal-subgroup]], [[grp.homs.composite-of-homomorphisms]], [[grp.cosets.lagrange]]
+    (for the finite special case), [[grp.homs.correspondence]] (Proof B only).'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.homs.first-isomorphism]], [[grp.homs.canonical-projection]], [[grp.homs.inverse-of-isomorphism]],
+    [[grp.order.maps-induced-on-subgroups]], [[grp.homs.order-iso-preserves-bounds]], [[grp.cosets.coset-equality]],
+    [[grp.homs.image-of-normal-subgroup]], [[grp.homs.composite-of-homomorphisms]], [[grp.cosets.lagrange]]
+    (for the finite special case), [[grp.homs.correspondence]] (Proof B only).'
+- atom: grp.homs.image-of-normal-subgroup
+  citation: '[[grp.homs.first-isomorphism]], [[grp.homs.canonical-projection]], [[grp.homs.inverse-of-isomorphism]],
+    [[grp.order.maps-induced-on-subgroups]], [[grp.homs.order-iso-preserves-bounds]], [[grp.cosets.coset-equality]],
+    [[grp.homs.image-of-normal-subgroup]], [[grp.homs.composite-of-homomorphisms]], [[grp.cosets.lagrange]]
+    (for the finite special case), [[grp.homs.correspondence]] (Proof B only).'
+- atom: grp.homs.inverse-of-isomorphism
+  citation: '[[grp.homs.first-isomorphism]], [[grp.homs.canonical-projection]], [[grp.homs.inverse-of-isomorphism]],
+    [[grp.order.maps-induced-on-subgroups]], [[grp.homs.order-iso-preserves-bounds]], [[grp.cosets.coset-equality]],
+    [[grp.homs.image-of-normal-subgroup]], [[grp.homs.composite-of-homomorphisms]], [[grp.cosets.lagrange]]
+    (for the finite special case), [[grp.homs.correspondence]] (Proof B only).'
+- atom: grp.homs.order-iso-preserves-bounds
+  citation: '[[grp.homs.first-isomorphism]], [[grp.homs.canonical-projection]], [[grp.homs.inverse-of-isomorphism]],
+    [[grp.order.maps-induced-on-subgroups]], [[grp.homs.order-iso-preserves-bounds]], [[grp.cosets.coset-equality]],
+    [[grp.homs.image-of-normal-subgroup]], [[grp.homs.composite-of-homomorphisms]], [[grp.cosets.lagrange]]
+    (for the finite special case), [[grp.homs.correspondence]] (Proof B only).'
+- atom: grp.order.maps-induced-on-subgroups
+  citation: '[[grp.homs.first-isomorphism]], [[grp.homs.canonical-projection]], [[grp.homs.inverse-of-isomorphism]],
+    [[grp.order.maps-induced-on-subgroups]], [[grp.homs.order-iso-preserves-bounds]], [[grp.cosets.coset-equality]],
+    [[grp.homs.image-of-normal-subgroup]], [[grp.homs.composite-of-homomorphisms]], [[grp.cosets.lagrange]]
+    (for the finite special case), [[grp.homs.correspondence]] (Proof B only).'
+legacy_target: grp.homs.correspondence-for-surjections
+references:
+- grp.cosets.coset-equality
+- grp.cosets.lagrange
+- grp.homs.canonical-projection
+- grp.homs.composite-of-homomorphisms
+- grp.homs.correspondence
+- grp.homs.first-isomorphism
+- grp.homs.image-of-normal-subgroup
+- grp.homs.inverse-of-isomorphism
+- grp.homs.order-iso-preserves-bounds
+- grp.order.maps-induced-on-subgroups
+annotations:
+  uses_note:
+  - '[[grp.homs.first-isomorphism]], [[grp.homs.canonical-projection]], [[grp.homs.inverse-of-isomorphism]],
+    [[grp.order.maps-induced-on-subgroups]], [[grp.homs.order-iso-preserves-bounds]], [[grp.cosets.coset-equality]],
+    [[grp.homs.image-of-normal-subgroup]], [[grp.homs.composite-of-homomorphisms]], [[grp.cosets.lagrange]]
+    (for the finite special case), [[grp.homs.correspondence]] (Proof B only).'
+  packaging:
+  - 'Direct: a composite of two order isomorphisms, then each clause carried across the isomorphism $\bar
+    f$.'

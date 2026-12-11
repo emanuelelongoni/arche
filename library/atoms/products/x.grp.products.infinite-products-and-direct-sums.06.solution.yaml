@@ -1,0 +1,31 @@
+id: x.grp.products.infinite-products-and-direct-sums.06.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** C, F, E, A, D, H. Lines B and G do not belong.
+
+  C sets up the contradiction. F needs the $f_t$ named in C. E uses the set $F$ from F. A draws its conclusion from E. D starts from the conclusion of A, that the whole direct sum lies in $S_F$. H contradicts the first sentence of D. Each line needs the one before it, so the order is forced.
+
+  Line B is false as a step: the $G_i$ are not assumed countable, and even when they are, a countable group may fail to be finitely generated, so B would prove nothing. Line G is false: the direct sum of countably many countable groups is countable ([[grp.products.cardinality-of-products]], part 2), and the diagonal argument applies to the product, not to the sum.
+source:
+  path: lessons/groups/products/06-infinite-products-and-direct-sums.md
+  first: 620
+  last: 646
+solves: x.grp.products.infinite-products-and-direct-sums.06
+techniques:
+- atom: tech.check-on-generators
+  citation: '[[tech.check-on-generators]]: the elements supported in $F$ form a subgroup containing the
+    generators, so it contains everything they generate.'
+references:
+- grp.free.false-countable-implies-fg
+- grp.products.cardinality-of-products
+- tech.check-on-generators
+annotations:
+  technique_note:
+  - '[[tech.check-on-generators]]: the elements supported in $F$ form a subgroup containing the generators,
+    so it contains everything they generate.'
+  related_uses:
+  - '[[grp.free.false-countable-implies-fg]], whose witness is the case $G_i = C_2$, $I = \mathbb{N}$;
+    the same argument shows that $(\mathbb{Q}, +)$ is not finitely generated, with "denominator dividing
+    $N$" in place of "support inside $F$"; Exercise 15 uses subgroups $S_J$ of the same kind.'

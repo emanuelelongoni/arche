@@ -1,0 +1,29 @@
+id: grp.actions.eg-s4-and-a4-class-by-class
+kind: example
+cluster: actions
+status: draft
+body: |-
+  **Example ($S_4$ and $A_4$ on four points, class by class).** A permutation fixes exactly the points that do not appear in its cycles ([[grp.permutations.cycle-decomposition]]), and the classes of $S_4$ are its cycle types ([[grp.permutations.conjugacy-is-cycle-type]]).
+
+  | Cycle type | Example | Elements in $S_4$ | In $A_4$ | Points fixed | Square |
+  |---|---|---|---|---|---|
+  | identity | $e$ | $1$ | $1$ | $4$ | $16$ |
+  | one transposition | $(1\,2)$ | $6$ | $0$ | $2$ | $4$ |
+  | two transpositions | $(1\,2)(3\,4)$ | $3$ | $3$ | $0$ | $0$ |
+  | $3$-cycle | $(1\,2\,3)$ | $8$ | $8$ | $1$ | $1$ |
+  | $4$-cycle | $(1\,2\,3\,4)$ | $6$ | $0$ | $0$ | $0$ |
+
+  For $S_4$: $\sum f(g) = 1 \cdot 4 + 6 \cdot 2 + 3 \cdot 0 + 8 \cdot 1 + 6 \cdot 0 = 24$, so there is $24 / 24 = 1$ orbit, as there must be. $\sum f(g)^2 = 16 + 24 + 0 + 8 + 0 = 48$, so there are $48 / 24 = 2$ orbits on ordered pairs of points: the pairs $(i, i)$ and the pairs $(i, j)$ with $i \ne j$. The elements fixing no point are the $3 + 6 = 9$ elements with two transpositions or a $4$-cycle.
+
+  For $A_4$, which has the even cycle types only: $\sum f(g) = 4 + 0 + 8 = 12$, one orbit; $\sum f(g)^2 = 16 + 8 = 24$, so $2$ orbits on pairs; and $3$ of the $12$ elements, the products of two transpositions, fix no point. In both groups the elements fixing no point exist, as [[grp.actions.derangement-exists]] requires.
+
+  For $S_4$ each row of the table is one conjugacy class. For $A_4$ the rows are cycle types, not classes: the eight $3$-cycles form two classes of $A_4$, of four elements each, and every one of them fixes one point ([[grp.actions.eg-class-equation-of-a4]]). Since the sums only need the number of points fixed by each element, the rows by cycle type are enough.
+source:
+  path: lessons/groups/actions/10-orbit-counting.md
+  first: 347
+  last: 363
+references:
+- grp.actions.derangement-exists
+- grp.actions.eg-class-equation-of-a4
+- grp.permutations.conjugacy-is-cycle-type
+- grp.permutations.cycle-decomposition

@@ -1,0 +1,18 @@
+id: grp.nilpotent.eg-s3-a4-s4-three-ways
+kind: example
+cluster: nilpotent
+status: draft
+body: |-
+  **Example ($S_3$, $A_4$ and $S_4$: solvable and not nilpotent, seen three ways).** All three are solvable: their derived series are $S_3 > A_3 > \lbrace e \rbrace$, $A_4 > V_4 > \lbrace e \rbrace$ and $S_4 > A_4 > V_4 > \lbrace e \rbrace$, where $V_4 = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$.
+
+  1. *The centre.* Each has trivial centre. A non-trivial nilpotent group has non-trivial centre by [[grp.nilpotent.normal-meets-centre]], so none is nilpotent.
+  2. *The lower series stalls.* In $S_3$, $\gamma_2 = \gamma_3 = A_3$ ([[grp.nilpotent.pair-q8-and-s3]]). In $A_4$, $\gamma_2 = V_4$: the quotient $A_4/V_4$ has order $3$, so is abelian, and $[(1\,2\,3), (1\,2)(3\,4)] = (1\,4)(2\,3)$ is not trivial. Then $\gamma_3 = [V_4, A_4]$ contains $[(1\,2)(3\,4), (1\,2\,3)] = (1\,4)(2\,3)$; it is normal in $A_4$ and lies in $V_4$, and conjugation by $(1\,2\,3)$ permutes the three involutions of $V_4$ in a $3$-cycle, so a normal subgroup containing one of them contains all three: $\gamma_3 = V_4$. In $S_4$, $\gamma_2 = A_4$ and $\gamma_3 = [A_4, S_4] = A_4$. In each case the lower series stops at a non-trivial term.
+  3. *A Sylow subgroup that is not normal.* $S_3$ has three subgroups of order $2$; $A_4$ has four subgroups of order $3$; $S_4$ has three subgroups of order $8$ and four of order $3$. A finite nilpotent group has exactly one Sylow $p$-subgroup for each prime $p$, by [[grp.nilpotent.finite-characterisation]], which is proved in a later lesson; this third view is a preview, not an argument used here.
+source:
+  path: lessons/groups/nilpotent/02-nilpotent-groups.md
+  first: 382
+  last: 388
+references:
+- grp.nilpotent.finite-characterisation
+- grp.nilpotent.normal-meets-centre
+- grp.nilpotent.pair-q8-and-s3

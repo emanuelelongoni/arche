@@ -1,0 +1,15 @@
+id: grp.extensions.false-complements-are-conjugate.witness
+kind: witness
+cluster: extensions
+status: draft
+body: |-
+  $V_4 = \lbrace e, a, b, ab \rbrace$ with $A = \langle a \rangle$. The complements of $A$ are $\langle b \rangle$ and $\langle ab \rangle$. The group is abelian, so conjugation fixes every subgroup, and the two complements are not conjugate. In the terms of this lesson, the action is trivial, so $H^1(C_2, C_2) = \operatorname{Hom}(C_2, C_2)$ has order $2$ ([[grp.extensions.derivation]], item 4). No smaller group will do: a group of order $1$, $2$ or $3$ has only the subgroups $\lbrace e \rbrace$ and itself, each with exactly one complement.
+
+  *Where the argument fails.* Coprimality: $|A| = 2$ and $[V_4 : A] = 2$. Multiplication by $n = 2$ is the zero map on $A$, so the division in Proof A cannot be made, and in Proof B the map $a \mapsto a^2$ is not one to one, so $A$ does not act freely on the classes of transversals.
+source:
+  path: lessons/groups/extensions/05-derivations-and-schur-zassenhaus.md
+  first: 430
+  last: 438
+refutes: grp.extensions.false-complements-are-conjugate
+references:
+- grp.extensions.derivation

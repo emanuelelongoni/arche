@@ -1,0 +1,35 @@
+id: x.grp.pgroups.centre.15.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** Both are true.
+
+  (a) Let $Z = Z(G)$, an abelian group of order divisible by $p$ ([[grp.pgroups.centre-nontrivial]]), and let $\Omega = \lbrace z \in Z : z^p = e \rbrace$. Because $Z$ is abelian, $(zw)^p = z^p w^p$, so $\Omega$ is closed under products; it contains $e$ and inverses, so it is a subgroup. Each of its elements has order $1$ or $p$, so it is a $p$-group, and its order is $p^r$ for some $r$ by [[grp.pgroups.p-group-iff-prime-power-order]]. By Cauchy's theorem applied to $Z$, there is an element of order $p$ in $Z$, so $r \ge 1$. The central elements of order $p$ are the elements of $\Omega$ other than $e$, and there are $p^r - 1 \equiv -1 \pmod p$ of them.
+
+  (b) Let $X$ be the set of $p$-tuples $(x_1, \dots, x_p)$ of elements of $G$ with $x_1 x_2 \cdots x_p = e$. The first $p - 1$ entries may be chosen freely and then $x_p$ is determined, so $|X| = |G|^{p-1}$, which is divisible by $p$. The group $C_p$ acts on $X$ by moving the first entry to the end: if $x_1 x_2 \cdots x_p = e$ then $x_2 \cdots x_p x_1 = x_1^{-1} (x_1 x_2 \cdots x_p) x_1 = e$. The fixed points are the constant tuples $(x, \dots, x)$ with $x^p = e$. By the fixed-point congruence, the number of $x \in G$ with $x^p = e$ is congruent to $|X| \equiv 0$ modulo $p$. Removing $x = e$, the number of elements of order $p$ is congruent to $-1$.
+
+  Part (a) is not a case of (b): (a) counts only the central elements of order $p$.
+source:
+  path: lessons/groups/pgroups/01-centre.md
+  first: 681
+  last: 703
+solves: x.grp.pgroups.centre.15
+techniques:
+- atom: tech.build-a-set-to-act-on
+  citation: '[[tech.build-a-set-to-act-on]], [[tech.count-fixed-points-mod-p]].'
+- atom: tech.count-fixed-points-mod-p
+  citation: '[[tech.build-a-set-to-act-on]], [[tech.count-fixed-points-mod-p]].'
+references:
+- grp.actions.cauchy
+- grp.pgroups.centre-nontrivial
+- grp.pgroups.counting-elements-of-order-p
+- grp.pgroups.p-group-iff-prime-power-order
+- tech.build-a-set-to-act-on
+- tech.count-fixed-points-mod-p
+annotations:
+  technique_note:
+  - '[[tech.build-a-set-to-act-on]], [[tech.count-fixed-points-mod-p]].'
+  related_uses:
+  - The set of tuples in (b) is the one used to prove [[grp.actions.cauchy]]. For $p$-groups the count
+    of all subgroups of order $p$, which is (b) divided by $p - 1$, is in [[grp.pgroups.counting-elements-of-order-p]].

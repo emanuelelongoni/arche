@@ -1,0 +1,35 @@
+id: grp.homs.preimage-of-subgroup.proof-kernel-of-composite
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof B of part 2: the preimage is a kernel.**
+
+  *Idea.* A normal subgroup $L$ of $H$ is the kernel of the projection $H \to H/L$. Follow $f$ by that projection: the elements of $G$ killed by the composite are those whose image lies in $L$.
+
+  Let $L \trianglelefteq H$ and let $\pi_L : H \to H/L$ be the projection, a homomorphism with kernel $L$ by [[grp.homs.canonical-projection]]. The composite $\pi_L \circ f : G \to H/L$ is a homomorphism, since $\pi_L(f(xy)) = \pi_L(f(x) f(y)) = \pi_L(f(x))\, \pi_L(f(y))$. Its kernel is
+
+  $$\lbrace x \in G : f(x) L = L \rbrace = \lbrace x \in G : f(x) \in L \rbrace = f^{-1}(L),$$
+
+  the first equality by the definition of the kernel and the second because $hL = L$ if and only if $h \in L$ ([[grp.cosets.coset-equality]]). A kernel is normal by [[grp.homs.kernel-normal]], so $f^{-1}(L) \trianglelefteq G$. $\blacksquare$
+source:
+  path: lessons/groups/homomorphisms/04-kernels-and-projections.md
+  first: 252
+  last: 267
+cited_uses:
+- atom: grp.cosets.coset-equality
+  citation: '[[grp.homs.canonical-projection]], [[grp.homs.kernel-normal]], [[grp.cosets.coset-equality]].'
+- atom: grp.homs.canonical-projection
+  citation: '[[grp.homs.canonical-projection]], [[grp.homs.kernel-normal]], [[grp.cosets.coset-equality]].'
+- atom: grp.homs.kernel-normal
+  citation: '[[grp.homs.canonical-projection]], [[grp.homs.kernel-normal]], [[grp.cosets.coset-equality]].'
+legacy_target: grp.homs.preimage-of-subgroup
+references:
+- grp.cosets.coset-equality
+- grp.homs.canonical-projection
+- grp.homs.kernel-normal
+annotations:
+  uses_note:
+  - '[[grp.homs.canonical-projection]], [[grp.homs.kernel-normal]], [[grp.cosets.coset-equality]].'
+  packaging:
+  - 'Direct: the subgroup is exhibited as a kernel.'

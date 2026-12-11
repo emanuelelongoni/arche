@@ -1,0 +1,100 @@
+id: grp.pgroups.non-abelian-order-p-cubed-odd.proof-kernel-of-the-p-th-power-map
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof A of the odd case: the kernel of the $p$-th power map.**
+
+  *Idea.* The kernel $K$ of $g \mapsto g^p$ is a subgroup of order $p^3$ or $p^2$. If it is everything, two non-commuting elements and their commutator satisfy the hypotheses of the recognition theorem for $H_p$. If it has order $p^2$, it supplies an element of order $p$ outside a cyclic subgroup of order $p^2$, and replacing that element by a power makes it act by $x \mapsto x^{1+p}$.
+
+  By [[grp.pgroups.omega-of-order-p-cubed]], $K = \lbrace g : g^p = e \rbrace$ is a subgroup, and either $\lvert K \rvert = p^3$ and $G$ has exponent $p$, or $\lvert K \rvert = p^2$ and $G$ has exponent $p^2$.
+
+  *Exponent $p$.* Choose $x, y \in G$ with $xy \ne yx$, and put $z = [x, y] \ne e$. The quotient $G/Z(G)$ has order $p^2$ ([[grp.pgroups.centraliser-sandwich]]), so it is abelian ([[grp.pgroups.order-p-squared]]); hence $xZ \cdot yZ = yZ \cdot xZ$, that is $z \in Z(G)$ (this is part of [[grp.pgroups.non-abelian-order-p-cubed-shape]]). So $z$ commutes with $x$ and $y$, and $x^p = y^p = z^p = e$ because the exponent is $p$. By [[grp.pgroups.heisenberg-recognition]], $G \cong H_p$.
+
+  *Exponent $p^2$.* Choose $x$ of order $p^2$ and put $N = \langle x \rangle$. It has index $p$, so it is a maximal subgroup and normal ([[grp.pgroups.maximal-subgroups]]). The elements $g$ of the cyclic group $N$ with $g^p = e$ are the $p$ elements of $\langle x^p \rangle$ ([[grp.foundations.order-of-power]]), so $K \cap N$ has $p$ elements and $K \setminus N$ has $p^2 - p > 0$. Choose $y_0 \in K \setminus N$; it is not $e$, so it has order $p$.
+
+  Conjugation by $y_0$ maps $N$ to itself and preserves orders, so $y_0 x y_0^{-1}$ is a generator of $N$: $y_0 x y_0^{-1} = x^r$ with $r$ prime to $p$ ([[grp.homs.aut-of-cyclic]]). Applying this $p$ times, $x = y_0^p x y_0^{-p} = x^{r^p}$, so $r^p \equiv 1 \pmod{p^2}$. Fermat's theorem ([[grp.cosets.fermat-euler]]) gives $r^p \equiv r \pmod p$, so $r \equiv 1 \pmod p$: $r = 1 + kp$ with $0 \le k < p$. If $k = 0$ then $y_0$ commutes with $x$; then $N \langle y_0 \rangle$, a subgroup since $N$ is normal, strictly contains the maximal subgroup $N$, so it is $G$, and $G$ would be abelian. So $1 \le k \le p - 1$.
+
+  Choose $m$ with $1 \le m \le p - 1$ and $mk \equiv 1 \pmod p$, and put $y = y_0^m$. It has order $p$, since $p \nmid m$. By the binomial theorem $(1 + kp)^m \equiv 1 + mkp \pmod{p^2}$, so
+
+  $$y x y^{-1} = x^{(1 + kp)^m} = x^{1 + mkp} = x^{1 + p} .$$
+
+  By [[grp.pgroups.c-p-squared-by-c-p-recognition]], $G \cong C_{p^2} \rtimes C_p$.
+
+  *Exactly one.* $H_p$ has exponent $p$ and $C_{p^2} \rtimes C_p$ has exponent $p^2$, since $(1, 0)$ has order $p^2$; isomorphic groups have the same exponent. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/10-order-p-cubed.md
+  first: 328
+  last: 351
+cited_uses:
+- atom: grp.cosets.fermat-euler
+  citation: '[[grp.pgroups.omega-of-order-p-cubed]] (and through it [[grp.pgroups.p-th-power-map-class-two]],
+    the one place where $p$ odd is used), [[grp.pgroups.centraliser-sandwich]], [[grp.pgroups.order-p-squared]],
+    [[grp.pgroups.heisenberg-recognition]], [[grp.pgroups.maximal-subgroups]], [[grp.foundations.order-of-power]],
+    [[grp.homs.aut-of-cyclic]], [[grp.cosets.fermat-euler]], [[grp.pgroups.c-p-squared-by-c-p-recognition]].'
+- atom: grp.foundations.order-of-power
+  citation: '[[grp.pgroups.omega-of-order-p-cubed]] (and through it [[grp.pgroups.p-th-power-map-class-two]],
+    the one place where $p$ odd is used), [[grp.pgroups.centraliser-sandwich]], [[grp.pgroups.order-p-squared]],
+    [[grp.pgroups.heisenberg-recognition]], [[grp.pgroups.maximal-subgroups]], [[grp.foundations.order-of-power]],
+    [[grp.homs.aut-of-cyclic]], [[grp.cosets.fermat-euler]], [[grp.pgroups.c-p-squared-by-c-p-recognition]].'
+- atom: grp.homs.aut-of-cyclic
+  citation: '[[grp.pgroups.omega-of-order-p-cubed]] (and through it [[grp.pgroups.p-th-power-map-class-two]],
+    the one place where $p$ odd is used), [[grp.pgroups.centraliser-sandwich]], [[grp.pgroups.order-p-squared]],
+    [[grp.pgroups.heisenberg-recognition]], [[grp.pgroups.maximal-subgroups]], [[grp.foundations.order-of-power]],
+    [[grp.homs.aut-of-cyclic]], [[grp.cosets.fermat-euler]], [[grp.pgroups.c-p-squared-by-c-p-recognition]].'
+- atom: grp.pgroups.c-p-squared-by-c-p-recognition
+  citation: '[[grp.pgroups.omega-of-order-p-cubed]] (and through it [[grp.pgroups.p-th-power-map-class-two]],
+    the one place where $p$ odd is used), [[grp.pgroups.centraliser-sandwich]], [[grp.pgroups.order-p-squared]],
+    [[grp.pgroups.heisenberg-recognition]], [[grp.pgroups.maximal-subgroups]], [[grp.foundations.order-of-power]],
+    [[grp.homs.aut-of-cyclic]], [[grp.cosets.fermat-euler]], [[grp.pgroups.c-p-squared-by-c-p-recognition]].'
+- atom: grp.pgroups.centraliser-sandwich
+  citation: '[[grp.pgroups.omega-of-order-p-cubed]] (and through it [[grp.pgroups.p-th-power-map-class-two]],
+    the one place where $p$ odd is used), [[grp.pgroups.centraliser-sandwich]], [[grp.pgroups.order-p-squared]],
+    [[grp.pgroups.heisenberg-recognition]], [[grp.pgroups.maximal-subgroups]], [[grp.foundations.order-of-power]],
+    [[grp.homs.aut-of-cyclic]], [[grp.cosets.fermat-euler]], [[grp.pgroups.c-p-squared-by-c-p-recognition]].'
+- atom: grp.pgroups.heisenberg-recognition
+  citation: '[[grp.pgroups.omega-of-order-p-cubed]] (and through it [[grp.pgroups.p-th-power-map-class-two]],
+    the one place where $p$ odd is used), [[grp.pgroups.centraliser-sandwich]], [[grp.pgroups.order-p-squared]],
+    [[grp.pgroups.heisenberg-recognition]], [[grp.pgroups.maximal-subgroups]], [[grp.foundations.order-of-power]],
+    [[grp.homs.aut-of-cyclic]], [[grp.cosets.fermat-euler]], [[grp.pgroups.c-p-squared-by-c-p-recognition]].'
+- atom: grp.pgroups.maximal-subgroups
+  citation: '[[grp.pgroups.omega-of-order-p-cubed]] (and through it [[grp.pgroups.p-th-power-map-class-two]],
+    the one place where $p$ odd is used), [[grp.pgroups.centraliser-sandwich]], [[grp.pgroups.order-p-squared]],
+    [[grp.pgroups.heisenberg-recognition]], [[grp.pgroups.maximal-subgroups]], [[grp.foundations.order-of-power]],
+    [[grp.homs.aut-of-cyclic]], [[grp.cosets.fermat-euler]], [[grp.pgroups.c-p-squared-by-c-p-recognition]].'
+- atom: grp.pgroups.omega-of-order-p-cubed
+  citation: '[[grp.pgroups.omega-of-order-p-cubed]] (and through it [[grp.pgroups.p-th-power-map-class-two]],
+    the one place where $p$ odd is used), [[grp.pgroups.centraliser-sandwich]], [[grp.pgroups.order-p-squared]],
+    [[grp.pgroups.heisenberg-recognition]], [[grp.pgroups.maximal-subgroups]], [[grp.foundations.order-of-power]],
+    [[grp.homs.aut-of-cyclic]], [[grp.cosets.fermat-euler]], [[grp.pgroups.c-p-squared-by-c-p-recognition]].'
+- atom: grp.pgroups.order-p-squared
+  citation: '[[grp.pgroups.omega-of-order-p-cubed]] (and through it [[grp.pgroups.p-th-power-map-class-two]],
+    the one place where $p$ odd is used), [[grp.pgroups.centraliser-sandwich]], [[grp.pgroups.order-p-squared]],
+    [[grp.pgroups.heisenberg-recognition]], [[grp.pgroups.maximal-subgroups]], [[grp.foundations.order-of-power]],
+    [[grp.homs.aut-of-cyclic]], [[grp.cosets.fermat-euler]], [[grp.pgroups.c-p-squared-by-c-p-recognition]].'
+- atom: grp.pgroups.p-th-power-map-class-two
+  citation: '[[grp.pgroups.omega-of-order-p-cubed]] (and through it [[grp.pgroups.p-th-power-map-class-two]],
+    the one place where $p$ odd is used), [[grp.pgroups.centraliser-sandwich]], [[grp.pgroups.order-p-squared]],
+    [[grp.pgroups.heisenberg-recognition]], [[grp.pgroups.maximal-subgroups]], [[grp.foundations.order-of-power]],
+    [[grp.homs.aut-of-cyclic]], [[grp.cosets.fermat-euler]], [[grp.pgroups.c-p-squared-by-c-p-recognition]].'
+legacy_target: grp.pgroups.non-abelian-order-p-cubed-odd
+references:
+- grp.cosets.fermat-euler
+- grp.foundations.order-of-power
+- grp.homs.aut-of-cyclic
+- grp.pgroups.c-p-squared-by-c-p-recognition
+- grp.pgroups.centraliser-sandwich
+- grp.pgroups.heisenberg-recognition
+- grp.pgroups.maximal-subgroups
+- grp.pgroups.non-abelian-order-p-cubed-shape
+- grp.pgroups.omega-of-order-p-cubed
+- grp.pgroups.order-p-squared
+- grp.pgroups.p-th-power-map-class-two
+annotations:
+  uses_note:
+  - '[[grp.pgroups.omega-of-order-p-cubed]] (and through it [[grp.pgroups.p-th-power-map-class-two]],
+    the one place where $p$ odd is used), [[grp.pgroups.centraliser-sandwich]], [[grp.pgroups.order-p-squared]],
+    [[grp.pgroups.heisenberg-recognition]], [[grp.pgroups.maximal-subgroups]], [[grp.foundations.order-of-power]],
+    [[grp.homs.aut-of-cyclic]], [[grp.cosets.fermat-euler]], [[grp.pgroups.c-p-squared-by-c-p-recognition]].'
+  packaging:
+  - A case split on the exponent; direct in each case.

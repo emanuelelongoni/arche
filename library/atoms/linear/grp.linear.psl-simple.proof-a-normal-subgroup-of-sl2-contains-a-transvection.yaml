@@ -1,0 +1,102 @@
+id: grp.linear.psl-simple.proof-a-normal-subgroup-of-sl2-contains-a-transvection
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof B of statement 3 for $n = 2$: a normal subgroup that is not central contains a transvection.**
+
+  *Idea.* Start from one matrix $g$ of a normal subgroup $N$ that is not scalar. Conjugating and taking commutators keeps us inside $N$; choose the conjugations so that each commutator is simpler than the last ([[tech.commutate-to-shrink-support]]): first an upper triangular matrix, then a matrix $E_{12}(z)$. Once $N$ contains all the $E_{12}(z)$ it contains all elementary transvections, hence everything ([[tech.catch-one-generator-and-conjugate]]).
+
+  Let $F$ have at least four elements, $S = SL_2(F)$ and $Z = Z(S) = \lbrace I, -I \rbrace$ (which is $\lbrace I \rbrace$ in characteristic $2$). We show:
+
+  $(\dagger)$ *if $N \trianglelefteq S$ and $N \not\le Z$, then $N = S$.*
+
+  Statement 3 follows from $(\dagger)$: by [[grp.homs.correspondence]] the normal subgroups of $S/Z$ are the groups $N/Z$ with $N \trianglelefteq S$, $N \ge Z$; by $(\dagger)$ such an $N$ is $Z$ or $S$; and $S \ne Z$ because $E_{12}(1) \notin Z$. So $S/Z$ is not trivial and has only the two normal subgroups $Z/Z$ and $S/Z$.
+
+  To prove $(\dagger)$, let $N \trianglelefteq S$ and $g \in N \setminus Z$. The scalar matrices in $S$ are exactly the elements of $Z$, so $g$ is not scalar. Write $t$ for the trace of $g$.
+
+  *Step 1: a conjugate of $g$ with first column $(0, \ast)$.* Since $g$ is not scalar, it does not fix every point of $P^1(F)$ ([[grp.linear.kernel-on-lines]]): there is $v \ne 0$ with $gv \notin \langle v \rangle$. Then $v, gv$ are linearly independent, so the matrix with columns $v$ and $gv$ has a non-zero determinant $\delta$. Put $c = \delta^{-1}$ and let $h$ be the matrix with columns $v$ and $c\,gv$. Then $\det h = c\delta = 1$, so $h \in S$, and $g_1 = h^{-1}gh \in N$. Since $he_1 = v$ and $he_2 = c\,gv$,
+
+  $$g_1 e_1 = h^{-1} g v = h^{-1}\big(c^{-1}\, h e_2\big) = c^{-1} e_2 .$$
+
+  So the first column of $g_1$ is $(0, c^{-1})$. Its trace is $t$, because conjugate matrices have equal traces, and its determinant is $1$, which forces the upper right entry to be $-c$:
+
+  $$g_1 = \begin{pmatrix} 0 & -c \\ c^{-1} & t \end{pmatrix} \in N, \qquad g_1^{-1} = \begin{pmatrix} t & c \\ -c^{-1} & 0 \end{pmatrix}.$$
+
+  It matters that $h$ has determinant $1$: $N$ is normal in $S$, and nothing is assumed about conjugation by other elements of $GL_2(F)$.
+
+  *Step 2: an upper triangular element of $N$.* Let $a \in F^\ast$ and $d = \mathrm{diag}(a, a^{-1}) \in S$. Conjugating by $d$ multiplies the upper right entry by $a^2$ and the lower left entry by $a^{-2}$, so
+
+  $$d g_1 d^{-1} = \begin{pmatrix} 0 & -c a^2 \\ c^{-1} a^{-2} & t \end{pmatrix} \in N, \qquad u_a := g_1^{-1} \cdot d g_1 d^{-1} = \begin{pmatrix} a^{-2} & tc\,(1 - a^2) \\ 0 & a^2 \end{pmatrix} \in N .$$
+
+  (The four entries of the product: $t \cdot 0 + c \cdot c^{-1}a^{-2} = a^{-2}$; $\ t \cdot (-ca^2) + c \cdot t = tc(1 - a^2)$; $\ -c^{-1} \cdot 0 + 0 = 0$; $\ -c^{-1} \cdot (-ca^2) + 0 = a^2$.)
+
+  *Step 3: matrices $E_{12}(z)$ in $N$.* For $y \in F$, the conjugate of $E_{12}(y)$ by an upper triangular matrix with diagonal entries $\alpha, \delta$ is $E_{12}(\alpha y/\delta)$ ([[grp.linear.unitriangular-normal-in-triangular]]). With $\alpha = a^{-2}$, $\delta = a^2$:
+
+  $$[u_a, E_{12}(y)] = u_a E_{12}(y) u_a^{-1} \cdot E_{12}(-y) = E_{12}(a^{-4}y)\,E_{12}(-y) = E_{12}\big((a^{-4} - 1)\,y\big),$$
+
+  and this commutator lies in $N$ because $u_a \in N$.
+
+  *Case I: some $a \in F^\ast$ has $a^4 \ne 1$.* Fix such an $a$. Then $a^{-4} - 1 \ne 0$, and as $y$ runs through $F$ so does $(a^{-4} - 1)y$. Hence $E_{12}(z) \in N$ for every $z \in F$.
+
+  *When does Case I apply?* The polynomial $x^4 - 1$ has at most four roots in $F$. If $F$ has at least six elements, $F^\ast$ has at least five, and one of them is not a root. If $F$ has four elements, $F^\ast$ is a group of order $3$, so $a^3 = 1$ and $a^4 = a$ for every $a \in F^\ast$; any $a \ne 1$ will do. If $F$ has five elements, $F^\ast$ has order $4$ and $a^4 = 1$ for every $a$: Case I does not apply. (With two or three elements it does not apply either; those fields are excluded.) So the only field left is the one with five elements.
+
+  *Case II: $F$ has five elements.* A field with five elements has characteristic $5$ and is equal to its prime subfield, the integers modulo $5$; so $F = \mathbb{F}_5$. Take $a = 2$, so $a^2 = 4 = -1$ and $1 - a^2 = 2$. Then
+
+  $$u_2 = \begin{pmatrix} -1 & 2tc \\ 0 & -1 \end{pmatrix} \in N, \qquad u_2^{\,2} = \begin{pmatrix} 1 & -4tc \\ 0 & 1 \end{pmatrix} = E_{12}(tc) \in N,$$
+
+  since $-4 = 1$ in $\mathbb{F}_5$.
+
+  If $t \ne 0$, then $tc \ne 0$, and the powers $E_{12}(tc)^m = E_{12}(m\,tc)$, $m = 0, 1, 2, 3, 4$, are all the matrices $E_{12}(z)$, $z \in \mathbb{F}_5$. So $E_{12}(z) \in N$ for every $z$.
+
+  If $t = 0$, the matrix $u_2^2$ is the identity and tells us nothing, so we first replace $g$ by an element of $N$ whose trace is not $0$. With $t = 0$, $g_1^{-1}$ has rows $(0, c)$, $(-c^{-1}, 0)$, and
+
+  $$g_1 E_{12}(c)\, g_1^{-1} = I + c\,(g_1 e_1)(e_2^{T} g_1^{-1}) = I + c \begin{pmatrix} 0 \\ c^{-1} \end{pmatrix} \begin{pmatrix} -c^{-1} & 0 \end{pmatrix} = E_{21}(-c^{-1}) .$$
+
+  So
+
+  $$m := [g_1, E_{12}(c)] = E_{21}(-c^{-1})\,E_{12}(-c) = \begin{pmatrix} 1 & -c \\ -c^{-1} & 2 \end{pmatrix} \in N .$$
+
+  It is not scalar, since $-c \ne 0$, and its trace is $3 \ne 0$. Apply Step 1, Step 2 and the case $t \ne 0$ to $m$ in place of $g$. Again $E_{12}(z) \in N$ for every $z$.
+
+  *Step 4: from the $E_{12}(z)$ to everything.* In every case $N$ contains $E_{12}(z)$ for all $z \in F$. Let $w = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix} \in S$. Then $w e_1 = e_2$ and the second row of $w^{-1}$ is $(-1, 0)$, so $wE_{12}(z)w^{-1} = I + z\,(we_1)(e_2^{T}w^{-1}) = E_{21}(-z)$, which lies in $N$ by normality. So $N$ contains every elementary transvection of $SL_2(F)$, and these generate $SL_2(F)$ by statement 1 of [[grp.linear.transvections-generate]]. Hence $N = S$. $\blacksquare$
+
+
+
+  *Where the proof stops for two or three elements.* Then $a^2 = 1$ for every $a \in F^\ast$, so $u_a = I$ for every $a$: Step 2 produces nothing. The detour of Case II needs an element $a$ with $a^2 = -1 \ne 1$, and there is none.
+source:
+  path: lessons/groups/linear/10-psl-simple.md
+  first: 321
+  last: 385
+cited_uses:
+- atom: grp.homs.correspondence
+  citation: '[[grp.linear.kernel-on-lines]], [[grp.linear.unitriangular-normal-in-triangular]], [[grp.linear.transvections-generate]],
+    [[grp.homs.correspondence]]; that conjugate matrices have equal traces and determinants; that a polynomial
+    of degree $4$ over a field has at most four roots.'
+- atom: grp.linear.kernel-on-lines
+  citation: '[[grp.linear.kernel-on-lines]], [[grp.linear.unitriangular-normal-in-triangular]], [[grp.linear.transvections-generate]],
+    [[grp.homs.correspondence]]; that conjugate matrices have equal traces and determinants; that a polynomial
+    of degree $4$ over a field has at most four roots.'
+- atom: grp.linear.transvections-generate
+  citation: '[[grp.linear.kernel-on-lines]], [[grp.linear.unitriangular-normal-in-triangular]], [[grp.linear.transvections-generate]],
+    [[grp.homs.correspondence]]; that conjugate matrices have equal traces and determinants; that a polynomial
+    of degree $4$ over a field has at most four roots.'
+- atom: grp.linear.unitriangular-normal-in-triangular
+  citation: '[[grp.linear.kernel-on-lines]], [[grp.linear.unitriangular-normal-in-triangular]], [[grp.linear.transvections-generate]],
+    [[grp.homs.correspondence]]; that conjugate matrices have equal traces and determinants; that a polynomial
+    of degree $4$ over a field has at most four roots.'
+legacy_target: grp.linear.psl-simple
+references:
+- grp.homs.correspondence
+- grp.linear.kernel-on-lines
+- grp.linear.transvections-generate
+- grp.linear.unitriangular-normal-in-triangular
+- tech.catch-one-generator-and-conjugate
+- tech.commutate-to-shrink-support
+annotations:
+  uses_note:
+  - '[[grp.linear.kernel-on-lines]], [[grp.linear.unitriangular-normal-in-triangular]], [[grp.linear.transvections-generate]],
+    [[grp.homs.correspondence]]; that conjugate matrices have equal traces and determinants; that a polynomial
+    of degree $4$ over a field has at most four roots.'
+  packaging:
+  - Direct, in two cases; the case of $\mathbb{F}_5$ has a sub-case that reduces to the other.

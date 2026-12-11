@@ -1,0 +1,34 @@
+id: x.grp.homs.butterfly.07.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** In $S_4$, let $A = A_0$ be the six permutations fixing $2$, and $B = B_0$ the six permutations fixing $4$.
+
+  The hypotheses hold, since every group is normal in itself. $A \cap B$ consists of the permutations fixing $2$ and $4$, namely $e$ and $(1\,3)$. Here $A_0 \cap B = A \cap B_0 = A \cap B$, so $K = \lbrace e, (1\,3) \rbrace$. Conjugating $(1\,3)$ by $(1\,4) \in A$ gives $(4\,3)$, by replacing each entry by its image, and $(3\,4) \notin K$; so $K$ is not normal in $A$. Conjugating by $(1\,2) \in B$ gives $(2\,3) \notin K$; so $K$ is not normal in $B$.
+
+  There is no witness in $S_3$ or in $D_4$, where $K$ is always normal in $A$ or in $B$; the check script also confirms this by trying every configuration in those groups. If $A = B$, then $K \trianglelefteq C = A$ by part 2 of [[grp.homs.butterfly-normality]]. If $A \ne B$, one of them is a proper subgroup, of order at most $3$ in $S_3$ and at most $4$ in $D_4$, since its order is a proper divisor of $6$ or of $8$ ([[grp.cosets.lagrange]]). That one is abelian: a group of order $1$ is trivial, and a group of order $2$ or $3$ is cyclic ([[grp.cosets.prime-order-cyclic]]); in a group of order $4$ every element has order $1$, $2$ or $4$ ([[grp.cosets.order-of-element-divides]]), so either some element has order $4$ and the group is cyclic, or $x^2 = e$ for every $x$ and the group is abelian ([[grp.foundations.exponent-two-abelian]]). Every subgroup of an abelian group is normal in it, and $K \le C$ lies in both $A$ and $B$; so $K$ is normal in whichever of $A$, $B$ is abelian.
+source:
+  path: lessons/groups/homomorphisms/08-butterfly.md
+  first: 579
+  last: 596
+solves: x.grp.homs.butterfly.07
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]]. After $S_3$ and $D_4$ give nothing, the next standard
+    group, $S_4$, has two copies of $S_3$ meeting in a subgroup of order $2$, which is what is needed.'
+references:
+- grp.cosets.false-normality-transitive
+- grp.cosets.lagrange
+- grp.cosets.order-of-element-divides
+- grp.cosets.prime-order-cyclic
+- grp.foundations.exponent-two-abelian
+- grp.homs.butterfly-normality
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]]. After $S_3$ and $D_4$ give nothing, the next standard group,
+    $S_4$, has two copies of $S_3$ meeting in a subgroup of order $2$, which is what is needed.'
+  related_uses:
+  - That $K$ is always normal in $C$ but no more is part 2 of [[grp.homs.butterfly-normality]]; the same
+    phenomenon, normality only relative to an intermediate subgroup, is [[grp.cosets.false-normality-transitive]].

@@ -1,0 +1,15 @@
+id: grp.permutations.false-splits-iff-all-cycles-odd.witness
+kind: witness
+cluster: permutations
+status: draft
+body: |-
+  The identity of any $A_n$ with $n \ge 2$: all its cycles have length $1$, and its class $\lbrace e \rbrace$ does not split. A witness that is not the identity: $x = (1\,2\,3)$ in $A_5$. Its cycles, with the fixed points, have lengths $3, 1, 1$, all odd. Its class is all $20$ three-cycles and is one class of $A_5$ ([[grp.permutations.classes-of-a5]]). Another witness without fixed points: $(1\,2\,3)(4\,5\,6)$ in $A_6$.
+
+  *Where the argument fails.* Two cycles of the same odd length, where two fixed points count as two cycles of length $1$, are swapped by an odd permutation commuting with $x$: for $(1\,2\,3)$ in $A_5$, the transposition $(4\,5)$ of its two fixed points; for $(1\,2\,3)(4\,5\,6)$ in $A_6$, the product $(1\,4)(2\,5)(3\,6)$. The fixed points must be counted as parts.
+source:
+  path: lessons/groups/permutations/08-class-splitting.md
+  first: 413
+  last: 421
+refutes: grp.permutations.false-splits-iff-all-cycles-odd
+references:
+- grp.permutations.classes-of-a5

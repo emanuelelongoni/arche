@@ -1,0 +1,25 @@
+id: grp.abelian.double-dual.proof-separate-and-count
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **Proof A of the double dual: separation of points, then a count.**
+
+  *Idea.* $\mathrm{ev}$ is a homomorphism with no choices in it; it is injective because characters separate points, and the two groups have the same size.
+
+  $\mathrm{ev}_g$ is a character of $\widehat{G}$: $\mathrm{ev}_g(\chi\psi) = \chi(g)\psi(g) = \mathrm{ev}_g(\chi)\mathrm{ev}_g(\psi)$. The map $\mathrm{ev}$ is a homomorphism: $\mathrm{ev}_{gh}(\chi) = \chi(gh) = \chi(g)\chi(h) = (\mathrm{ev}_g \mathrm{ev}_h)(\chi)$. If $\mathrm{ev}_g$ is trivial, then $\chi(g) = 1$ for every $\chi$, so $g = e$ by part 4 of [[grp.abelian.character-extension]]; so $\mathrm{ev}$ is injective. By part 3 of that theorem, applied to $G$ and then to the finite abelian group $\widehat{G}$, $|\widehat{\widehat{G}}| = |\widehat{G}| = |G|$. An injective map between finite sets of the same size is a bijection. $\blacksquare$
+source:
+  path: lessons/groups/abelian/08-characters.md
+  first: 452
+  last: 461
+cited_uses:
+- atom: grp.abelian.character-extension
+  citation: '[[grp.abelian.character-extension]] (parts 3 and 4).'
+legacy_target: grp.abelian.double-dual
+references:
+- grp.abelian.character-extension
+annotations:
+  uses_note:
+  - '[[grp.abelian.character-extension]] (parts 3 and 4).'
+  packaging:
+  - Direct.

@@ -1,0 +1,16 @@
+id: tech.build-a-semidirect-product.false-every-extension-splits.witness
+kind: witness
+cluster: techniques
+status: draft
+body: |-
+  $G = C_4$, $N$ its subgroup of order $2$, $G/N$ of order $2$. $\operatorname{Aut}(C_2)$ is trivial, so every $C_2 \rtimes C_2$ is $C_2 \times C_2$, which has no element of order $4$. This is the smallest witness, since a group of order $2$ or $3$ has no normal subgroup other than itself and $\lbrace e \rbrace$, and for those the claim holds. A non-abelian witness: $Q_8$ with $N = \langle i \rangle$ of order $4$. The two products $\mathbb{Z}/4 \rtimes C_2$ (with $b$ acting as $\mu_1$ or $\mu_3$) have $3$ and $5$ involutions, while $Q_8$ has one.
+
+  *The step that breaks.* $N \rtimes H$ contains a copy $\hat H$ of $H$ meeting $\hat N$ trivially. In $C_4$ the only element of order $2$ lies in $N$, and in $Q_8$ every element outside $\langle i \rangle$ has order $4$, so its square lies in $\langle i \rangle$; no subgroup of order $2$ misses $N$. The move produces split extensions only ([[grp.extensions.false-every-extension-splits]], [[grp.products.false-quotient-lifts-to-subgroup]]). For "find a group with normal $N$ and quotient $H$" it is enough; for "find all of them", or "find one with a single involution", it is not.
+source:
+  path: lessons/techniques/build-a-semidirect-product.md
+  first: 246
+  last: 256
+refutes: tech.build-a-semidirect-product.false-every-extension-splits
+references:
+- grp.extensions.false-every-extension-splits
+- grp.products.false-quotient-lifts-to-subgroup

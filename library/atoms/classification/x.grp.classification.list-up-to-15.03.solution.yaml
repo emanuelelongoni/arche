@@ -1,0 +1,28 @@
+id: x.grp.classification.list-up-to-15.03.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **Answer.** $Q_8$.
+
+  From the table, $a^2 = c$, $b^2 = c$, $c^2 = e$, $ab = d$ and $ba = f$. Since $c \ne e$, the element $a$ has $a^2 \ne e$ and $a^4 = c^2 = e$, so $a$ has order $4$; likewise $b$. Since $d \ne f$, $ab \ne ba$, so $G$ is not abelian. The non-abelian groups of order $8$ are $D_4$ and $Q_8$ ([[grp.classification.order-8]]). The elements of order $4$ in $D_4$ are $r$ and $r^3$, which commute, being powers of $r$. In $G$ the two elements $a$ and $b$ of order $4$ do not commute. So $G$ is not $D_4$, and $G \cong Q_8$. The fragment is consistent with $Q_8$: with $a, b$ as in the notation above, $a^2 = b^2$ has order $2$ and $ab \ne ba$.
+source:
+  path: lessons/groups/classification/07-list-up-to-15.md
+  first: 450
+  last: 473
+solves: x.grp.classification.list-up-to-15.03
+techniques:
+- atom: tech.eliminate-from-a-complete-list
+  citation: '[[tech.eliminate-from-a-complete-list]]: the table gives two invariants (not abelian; two
+    non-commuting elements of order $4$), and they leave one of the five groups.'
+references:
+- grp.classification.false-involutions-complete-on-order-8
+- grp.classification.order-8
+- tech.eliminate-from-a-complete-list
+annotations:
+  technique_note:
+  - '[[tech.eliminate-from-a-complete-list]]: the table gives two invariants (not abelian; two non-commuting
+    elements of order $4$), and they leave one of the five groups.'
+  related_uses:
+  - Exercise 1; [[grp.classification.false-involutions-complete-on-order-8]], where one invariant was
+    not enough at order $8$.

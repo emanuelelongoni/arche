@@ -1,0 +1,23 @@
+id: x.grp.zoo.rationals-and-pruefer-groups.13.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Step (3).** The reduced denominator $d''$ of $n/l$ divides $l$: with $g = \gcd(n, l)$, the fraction $(n/g)/(l/g)$ is the reduced form, so $d'' = l/g$.
+
+  The step is needed because $n/l$ need not be reduced: $1/6 + 1/10 = 8/30$, with reduced form $4/15$. Without it, step (4) would bound the exponents of $l$, not those of the actual denominator.
+source:
+  path: lessons/groups/zoo/14-rationals-and-pruefer-groups.md
+  first: 782
+  last: 802
+solves: x.grp.zoo.rationals-and-pruefer-groups.13
+techniques: []
+references:
+- grp.foundations.subgroup
+- grp.zoo.q-subgroup-classification
+annotations:
+  technique_note:
+  - None from the registry. The solution applies the subgroup test ([[grp.foundations.subgroup]]).
+  related_uses:
+  - $R$ is $S_{1,M}$, and this is Part 2 of [[grp.zoo.q-subgroup-classification]] for $z = 1$ and finite
+    exponents, written with reduced denominators; with every $m_p = 1$ it is Exercise 3(a).

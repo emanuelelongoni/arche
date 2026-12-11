@@ -1,0 +1,13 @@
+id: grp.free.false-positive-ping-pong-gives-a-free-group
+kind: refuted-claim
+cluster: free
+status: draft
+body: |-
+  **False statement.** "Let a group act on a set $\Omega$, let $a, b$ be elements and $Y$ a non-empty subset of $\Omega$ such that $a \cdot Y$ and $b \cdot Y$ are disjoint subsets of $Y$. Then $a$ and $b$ are a free basis of the group they generate."
+
+  *Why it is tempting.* It is a ping-pong picture with one table: each player sends everything into its own half. And part of the conclusion is true. Two different *positive* words (words in the letters $a$ and $b$ with no inverses) always have different values. Proof: suppose two different positive words have the same value. Cancelling their common prefix, which is legitimate in a group, gives positive words $w_1, w_2$ with equal values such that either they begin with different letters, or one of them is empty and the other is not. Every positive word maps $Y$ into $Y$, and a non-empty one that begins with $a$ maps $Y$ into $a \cdot Y$ (with $b$: into $b \cdot Y$). In the first case the two values map $Y$ into the disjoint sets $a \cdot Y$ and $b \cdot Y$, and $Y$ is not empty, so the values differ. In the second case the empty word maps $Y$ onto $Y$ and the other maps $Y$ into, say, $a \cdot Y$; equal values would give $Y \subseteq a \cdot Y$ and then $b \cdot Y \subseteq Y \subseteq a \cdot Y$, contradicting that $b \cdot Y$ is non-empty and disjoint from $a \cdot Y$. So $a$ and $b$ generate a free monoid.
+source:
+  path: lessons/groups/free/12-ping-pong.md
+  first: 713
+  last: 729
+references: []

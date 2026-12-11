@@ -1,0 +1,28 @@
+id: x.grp.extensions.burnside-normal-complement.07.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** Step 5.
+
+  $u$ lies in $N_{A_4}(V_4) = A_4$, not in $P$, and "$P$ is abelian" says only that elements *of $P$* commute with one another. Here $u$ can be $(1\,2\,3)$, which does not commute with $(1\,2)(3\,4)$. What step 5 needs is $P \le Z(N_G(P))$, the hypothesis of Burnside's theorem, which fails for $A_4$ at $p = 2$.
+
+  The other steps are correct: step 4 is the fusion lemma, which needs only that $P$ is an abelian Sylow subgroup, and step 6 would follow from step 5.
+
+  *What the transfer really is.* $P$ is normal, so each $x \in P$ fixes every coset $tP$ ($x t P = t (t^{-1} x t) P = tP$), and with the transversal $e$, $(1\,2\,3)$, $(1\,3\,2)$ the three factors for $x \ne e$ are the three involutions of $V_4$, whose product is $e$. So $V$ is trivial on $P$; in fact $V$ is trivial on all of $A_4$, since $\mathrm{Foc}_{A_4}(V_4) = V_4$.
+source:
+  path: lessons/groups/extensions/08-burnside-normal-complement.md
+  first: 581
+  last: 608
+solves: x.grp.extensions.burnside-normal-complement.07
+techniques: []
+references:
+- grp.extensions.false-fusion-in-the-centraliser
+- grp.extensions.false-power-map-with-abelian-subgroup
+annotations:
+  technique_note:
+  - None from the registry. The flaw is found by checking which group the conjugating element lives in.
+  related_uses:
+  - '[[grp.extensions.false-fusion-in-the-centraliser]] is the same confusion stated as a false theorem;
+    [[grp.extensions.false-power-map-with-abelian-subgroup]] is the same confusion for a subgroup that
+    is abelian but not central.'

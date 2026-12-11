@@ -1,0 +1,15 @@
+id: grp.linear.false-pgl2-four-transitive.witness
+kind: witness
+cluster: linear
+status: draft
+body: |-
+  $PGL_2(\mathbb{F}_4)$ has order $60$, and $P^1(\mathbb{F}_4)$ has $5 \cdot 4 \cdot 3 \cdot 2 = 120$ ordered quadruples of distinct points. Concretely, $(\infty, 0, 1, w)$ and $(\infty, 0, 1, w^2)$ have cross-ratios $w$ and $w^2$, so no element carries one to the other. $\mathbb{F}_4$ is the smallest witness: over $\mathbb{F}_2$ there are only three points, and $PGL_2(\mathbb{F}_3)$, being $S_4$ on four points, is $4$-transitive.
+
+  *Where the argument fails.* Once three points are at $\infty, 0, 1$, the only element fixing them is the identity, so nothing is left to move the fourth: the cross-ratio is an invariant ([[grp.linear.cross-ratio]]).
+source:
+  path: lessons/groups/linear/06-projective-line.md
+  first: 424
+  last: 432
+refutes: grp.linear.false-pgl2-four-transitive
+references:
+- grp.linear.cross-ratio

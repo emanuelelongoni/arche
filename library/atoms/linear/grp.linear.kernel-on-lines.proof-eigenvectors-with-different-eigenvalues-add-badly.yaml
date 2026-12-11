@@ -1,0 +1,44 @@
+id: grp.linear.kernel-on-lines.proof-eigenvectors-with-different-eigenvalues-add-badly
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof that only scalar matrices fix every line.**
+
+  *Idea.* If $g$ fixes every line, every non-zero vector is an eigenvector of $g$. If two independent vectors $u$ and $v$ had different eigenvalues, then $u + v$ could not be an eigenvector.
+
+  *The action.* For $g \in GL_n(F)$ and $v \ne 0$, $gv \ne 0$ because $g$ is injective, and $\langle g(cv) \rangle = \langle c\,gv \rangle = \langle gv \rangle$ for $c \in F^\ast$; so $\langle gv \rangle$ depends only on the point $\langle v \rangle$, not on the vector chosen to span it. Also $I \cdot \langle v \rangle = \langle v \rangle$ and $(gh) \cdot \langle v \rangle = \langle ghv \rangle = g \cdot (h \cdot \langle v \rangle)$. So the rule is an action ([[grp.actions.action]]).
+
+  *Scalars fix every point.* $aI \cdot \langle v \rangle = \langle av \rangle = \langle v \rangle$ for $a \ne 0$.
+
+  *A matrix fixing every point is scalar.* Let $g$ fix every point. For each $v \ne 0$, $gv \in \langle v \rangle$, so $gv = \lambda_v v$ for some $\lambda_v \in F$. If $n = 1$ then $g$ is a $1 \times 1$ matrix, hence scalar. Let $n \ge 2$ and let $u, v$ be linearly independent. Then $u + v \ne 0$, and
+
+  $$\lambda_{u+v}(u + v) = g(u + v) = gu + gv = \lambda_u u + \lambda_v v ,$$
+
+  so $(\lambda_{u+v} - \lambda_u)u + (\lambda_{u+v} - \lambda_v)v = 0$, and by linear independence $\lambda_u = \lambda_{u+v} = \lambda_v$. If instead $v = cu$ with $c \ne 0$, then $gv = c\,gu = c\lambda_u u = \lambda_u v$, so again $\lambda_v = \lambda_u$. So all the $\lambda_v$ equal one value $\lambda$, and $g e_k = \lambda e_k$ for every $k$, that is, $g = \lambda I$.
+
+  *The kernel and the faithful action.* The kernel of the action is therefore the group of non-zero scalar matrices, which is $Z(GL_n(F))$ by [[grp.linear.centre-of-gl]]. An action of a group with kernel $K$ gives an action of the quotient by $K$, by $gK \cdot x = g \cdot x$, well defined because the elements of $K$ fix every point, and faithful because $gK$ fixes every point only when $g \in K$ ([[grp.actions.kernel-of-action]]). With $K = Z$ this is the faithful action of $PGL_n(F)$. $\blacksquare$
+source:
+  path: lessons/groups/linear/03-centres-and-projective-groups.md
+  first: 214
+  last: 233
+cited_uses:
+- atom: grp.actions.action
+  citation: '[[grp.actions.action]], [[grp.actions.kernel-of-action]], and for the last paragraph only
+    [[grp.linear.centre-of-gl]].'
+- atom: grp.actions.kernel-of-action
+  citation: '[[grp.actions.action]], [[grp.actions.kernel-of-action]], and for the last paragraph only
+    [[grp.linear.centre-of-gl]].'
+- atom: grp.linear.centre-of-gl
+  citation: '[[grp.actions.action]], [[grp.actions.kernel-of-action]], and for the last paragraph only
+    [[grp.linear.centre-of-gl]].'
+legacy_target: grp.linear.kernel-on-lines
+references:
+- grp.actions.action
+- grp.actions.kernel-of-action
+- grp.linear.centre-of-gl
+annotations:
+  uses_note:
+  - '[[grp.actions.action]], [[grp.actions.kernel-of-action]], and for the last paragraph only [[grp.linear.centre-of-gl]].'
+  packaging:
+  - Direct.

@@ -1,0 +1,23 @@
+id: grp.series.composition-iff-unrefinable
+kind: statement
+cluster: series
+status: draft
+body: |-
+  **Theorem (composition series are the series that cannot be refined).** Let $G$ be any group, finite or not, and let
+
+  $$G = G_0 > G_1 > \cdots > G_n = 1$$
+
+  be a subnormal series of $G$ without repeated terms. Then it is a composition series if and only if it has no proper refinement that is a subnormal series.
+
+  The hypothesis "without repeated terms" is used, and cannot be dropped ([[grp.series.false-unrefinable-series-is-a-composition-series]]).
+source:
+  path: lessons/groups/series/03-composition-series.md
+  first: 179
+  last: 187
+references:
+- grp.series.false-unrefinable-series-is-a-composition-series
+relations:
+- relation: uses
+  target: grp.homs.correspondence
+  reason: The subgroups that can be inserted between G_(i+1) and G_i are the preimages of the normal subgroups
+    of G_i/G_(i+1), by the correspondence theorem.

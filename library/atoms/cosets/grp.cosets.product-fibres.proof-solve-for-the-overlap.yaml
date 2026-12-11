@@ -1,0 +1,29 @@
+id: grp.cosets.product-fibres.proof-solve-for-the-overlap
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof of the lemma.**
+
+  *Idea.* From $hk = h'k'$, the element $h^{-1} h' = k k'^{-1}$ is written once with letters from $H$ and once with letters from $K$, so it lies in both.
+
+  Suppose $hk = h'k'$, and let $x = h^{-1} h'$. Then $x \in H$, because $h$ and $h'$ do. Multiplying $hk = h'k'$ on the left by $h^{-1}$ and on the right by $k'^{-1}$ gives $k k'^{-1} = h^{-1} h' = x$, so $x \in K$ as well. Hence $x \in H \cap K$. By the definition of $x$, $h' = hx$. And $k' = h'^{-1} h k = (hx)^{-1} h k = x^{-1} h^{-1} h k = x^{-1} k$.
+
+  Conversely, if $h' = hx$ and $k' = x^{-1} k$ with $x \in H \cap K$, then $h' \in H$ and $k' \in K$ (since $x \in H$ and $x^{-1} \in K$), and $h'k' = h x x^{-1} k = hk$.
+
+  For the count, fix $g = hk$ in $HK$. By what was just shown, the pairs $(h', k') \in H \times K$ with $h'k' = g$ are exactly the pairs $(hx, x^{-1} k)$ with $x \in H \cap K$. Distinct $x$ give distinct pairs, because $hx = hx'$ forces $x = x'$. So $g$ has exactly $|H \cap K|$ such expressions. $\blacksquare$
+source:
+  path: lessons/groups/cosets/04-product-of-subgroups.md
+  first: 160
+  last: 173
+cited_uses:
+- atom: grp.foundations.intersection-of-subgroups
+  citation: '[[grp.foundations.intersection-of-subgroups]].'
+legacy_target: grp.cosets.product-fibres
+references:
+- grp.foundations.intersection-of-subgroups
+annotations:
+  uses_note:
+  - '[[grp.foundations.intersection-of-subgroups]].'
+  packaging:
+  - Direct; two inclusions, then a bijection with $H \cap K$.

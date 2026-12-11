@@ -1,0 +1,27 @@
+id: x.grp.series.fitting-lemma.06.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Answer.** D, G, B, F, C, A, E. Lines X and Y do not belong.
+
+  D and G produce a descending sequence of normal subgroups; B applies Min-n to it; F extends the equality from one step to all later steps; C, A, E then split an arbitrary $x$. Line X uses that the kernels have stopped, which Min-n does not give and the statement does not need. Line Y is false: normality of a subgroup says nothing about injectivity, and in $\mathbb{Z}(p^\infty)$ with $f(x) = px$ the image $I_n$ is the whole group and $f^n$ is not injective on it.
+source:
+  path: lessons/groups/series/12-fitting-lemma.md
+  first: 765
+  last: 790
+solves: x.grp.series.fitting-lemma.06
+techniques:
+- atom: tech.iterate-until-the-chain-stabilises
+  citation: '[[tech.iterate-until-the-chain-stabilises]].'
+references:
+- grp.series.direct-decomposition-exists
+- grp.series.endomorphism-chains-stabilise
+- grp.series.endomorphisms-under-chain-conditions.proof-kernels-of-powers-increase
+- tech.iterate-until-the-chain-stabilises
+annotations:
+  technique_note:
+  - '[[tech.iterate-until-the-chain-stabilises]].'
+  related_uses:
+  - Part 4 (a) of [[grp.series.endomorphism-chains-stabilise]]; part 2 of [[grp.series.endomorphisms-under-chain-conditions.proof-kernels-of-powers-increase]];
+    [[grp.series.direct-decomposition-exists]].

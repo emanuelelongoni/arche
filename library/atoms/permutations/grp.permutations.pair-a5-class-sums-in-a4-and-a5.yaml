@@ -1,0 +1,44 @@
+id: grp.permutations.pair-a5-class-sums-in-a4-and-a5
+kind: comparison
+cluster: permutations
+status: draft
+body: |-
+  **Fitting classes together into a normal subgroup, in $A_4$ and in $A_5$.**
+
+  A normal subgroup contains, with each of its elements, every conjugate of that element. So it is made of whole conjugacy classes, one of which is the class $\lbrace e \rbrace$, and its order divides the order of the group ([[grp.permutations.normal-iff-union-of-classes]]).
+
+  *Case 1: $A_4$.* The $12$ elements of $A_4$ form four classes ([[grp.permutations.eg-class-splitting-a4]]): the identity alone; the three double transpositions; and two classes of four $3$-cycles each. The sizes are $1, 3, 4, 4$. A union of classes that contains the identity has one of the sizes
+
+  $$1, \qquad 1 + 3 = 4, \qquad 1 + 4 = 5, \qquad 1 + 3 + 4 = 8, \qquad 1 + 4 + 4 = 9, \qquad 1 + 3 + 4 + 4 = 12 .$$
+
+  Of these, $1$, $4$ and $12$ divide $12$. The total $4$ belongs to the set
+
+  $$V = \lbrace e,\ (1\,2)(3\,4),\ (1\,3)(2\,4),\ (1\,4)(2\,3) \rbrace ,$$
+
+  and $V$ is closed under products, because the product of two different double transpositions on four points is the third ([[grp.permutations.klein-four-in-s4]]). So the classes of sizes $1$ and $3$ fit together into a normal subgroup of order $4$.
+
+  *Case 2: $A_5$.* The $60$ elements of $A_5$ form five classes ([[grp.permutations.classes-of-a5]]): the identity; the $15$ double transpositions; the $20$ three-cycles; and two classes of $12$ five-cycles each. The sizes are $1, 15, 20, 12, 12$.
+
+  **Prompt.** For $A_5$, write down every total that can be made by adding to $1$ some of the numbers $15, 20, 12, 12$. Which of the totals divide $60$? What does the answer say about the normal subgroups of $A_5$, and how does it differ from what happened in $A_4$?
+
+  <details>
+  <summary>What the two cases share, and where they part</summary>
+
+  The totals are
+
+  $$1,\ 13,\ 16,\ 21,\ 25,\ 28,\ 33,\ 36,\ 40,\ 45,\ 48,\ 60 ,$$
+
+  and the divisors of $60$ are $1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30, 60$. Only $1$ and $60$ are in both lists.
+
+  In both groups the method is the same: a normal subgroup is a union of classes containing $\lbrace e \rbrace$ whose size divides the order of the group, so the list of class sizes gives a short list of candidates. In $A_4$ the list of candidates is $1, 4, 12$, and the middle candidate is a subgroup. In $A_5$ the list is $1, 60$: there is no room for a normal subgroup strictly between $\lbrace e \rbrace$ and $A_5$. The arithmetic gives candidates only. That a candidate is a subgroup has to be checked separately, as it was for $V$; when there is no candidate, there is nothing to check.
+
+  </details>
+source:
+  path: lessons/groups/permutations/10-a5-simple.md
+  first: 128
+  last: 159
+references:
+- grp.permutations.classes-of-a5
+- grp.permutations.eg-class-splitting-a4
+- grp.permutations.klein-four-in-s4
+- grp.permutations.normal-iff-union-of-classes

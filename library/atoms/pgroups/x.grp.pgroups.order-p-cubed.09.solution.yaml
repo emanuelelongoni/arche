@@ -1,0 +1,30 @@
+id: x.grp.pgroups.order-p-cubed.09.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** A, B, C, D, E, F, G. Line H does not belong: an element of order $p^2$ in $N$ is $x^r$ with $r$ prime to $p$, and there are $p^2 - p$ such $r$; only for $p = 2$ is that $\lbrace x, x^{-1} \rbrace$. Line I does not belong: it is false, since $y_0$ lies outside $N$ and has order $p$.
+
+  The order is forced. B mentions $x$, introduced in A, and uses $x \notin K$, which needs $x$ of order $p^2$. C uses $N$ from A and $K$ from B. D, E and F each work with the element introduced in the line before (first $y_0$, then $r$, then $k$). G needs the relation of F.
+source:
+  path: lessons/groups/pgroups/10-order-p-cubed.md
+  first: 713
+  last: 738
+solves: x.grp.pgroups.order-p-cubed.09
+techniques:
+- atom: tech.take-an-outside-element-and-find-its-relations
+  citation: '[[tech.take-an-outside-element-and-find-its-relations]]: lines C to F pick $y_0$ outside
+    the cyclic normal subgroup, write its action as $x \mapsto x^r$, and cut $r$ down by arithmetic.'
+references:
+- grp.pgroups.cyclic-maximal-subgroup
+- grp.pgroups.non-abelian-order-p-cubed-odd
+- grp.pgroups.order-p-cubed.proof-case-p-equals-2-by-an-element-of-order-4
+- tech.take-an-outside-element-and-find-its-relations
+annotations:
+  technique_note:
+  - '[[tech.take-an-outside-element-and-find-its-relations]]: lines C to F pick $y_0$ outside the cyclic
+    normal subgroup, write its action as $x \mapsto x^r$, and cut $r$ down by arithmetic.'
+  related_uses:
+  - Proof A of [[grp.pgroups.non-abelian-order-p-cubed-odd]], which these lines are; the proof at $p =
+    2$, [[grp.pgroups.order-p-cubed.proof-case-p-equals-2-by-an-element-of-order-4]], where line H is
+    the right step; [[grp.pgroups.cyclic-maximal-subgroup]].

@@ -1,0 +1,17 @@
+id: grp.free.false-relations-hold-implies-isomorphism.witness
+kind: witness
+cluster: free
+status: draft
+body: |-
+  $\langle a \mid a^4 \rangle \cong C_4$, and $H = C_2 = \langle y \rangle$ with $a \mapsto y$. The relator holds ($y^4 = e$) and $y$ generates $C_2$, but $C_4 \not\cong C_2$.
+
+  *Where the argument fails.* Von Dyck's theorem gives a homomorphism *onto* $H$, so $\langle X \mid R \rangle$ is at least as large as $H$; injectivity needs the other inequality, which the recognition theorem [[grp.free.presentation-recognition]] takes from normal forms. Each hypothesis of that theorem is needed. Without the bound, as here. Without generation: $\langle a \mid a^3 \rangle$ has $3 \le 6 = \lvert S_3 \rvert$ elements and $a \mapsto (1\,2\,3)$ satisfies the relator, but the map is not onto $S_3$. Without the relators: there is no homomorphism at all ([[grp.free.false-any-map-on-generators-extends]]). The same mistake with templates is [[grp.free.false-same-relations-same-group]].
+source:
+  path: lessons/groups/free/08-von-dyck.md
+  first: 480
+  last: 488
+refutes: grp.free.false-relations-hold-implies-isomorphism
+references:
+- grp.free.false-any-map-on-generators-extends
+- grp.free.false-same-relations-same-group
+- grp.free.presentation-recognition

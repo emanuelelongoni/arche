@@ -1,0 +1,36 @@
+id: x.grp.foundations.exponents.06.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answer.**
+
+  $$B^n = \begin{pmatrix} 2 - 2^n & 2^n - 1 \\ 2 - 2^{n+1} & 2^{n+1} - 1 \end{pmatrix}, \qquad B^{10} = \begin{pmatrix} -1022 & 1023 \\ -2046 & 2047 \end{pmatrix}, \qquad B^{-1} = \begin{pmatrix} 3/2 & -1/2 \\ 1 & 0 \end{pmatrix}.$$
+
+  $P$ has determinant $1 \cdot 2 - 1 \cdot 1 = 1$, so $P^{-1} = \begin{pmatrix} 2 & -1 \\ -1 & 1 \end{pmatrix}$. Then $PD = \begin{pmatrix} 1 & 2 \\ 1 & 4 \end{pmatrix}$ and $(PD)P^{-1} = \begin{pmatrix} 2 - 2 & -1 + 2 \\ 2 - 4 & -1 + 4 \end{pmatrix} = B$.
+
+  By statement 1 of [[grp.foundations.order-of-conjugate]] with $x = P$ and $g = D$, $B^n = (P D P^{-1})^n = P D^n P^{-1}$ for every integer $n$. Diagonal matrices multiply entry by entry, and $D^{-1}$ has diagonal entries $1$ and $1/2$, so $D^n$ has diagonal entries $1$ and $2^n$ for every integer $n$. Hence
+
+  $$B^n = \begin{pmatrix} 1 & 2^n \\ 1 & 2^{n+1} \end{pmatrix} \begin{pmatrix} 2 & -1 \\ -1 & 1 \end{pmatrix} = \begin{pmatrix} 2 - 2^n & 2^n - 1 \\ 2 - 2^{n+1} & 2^{n+1} - 1 \end{pmatrix}.$$
+
+  For $n = 1$ this gives $B$, as it must. $n = 10$ gives the matrix above, with $2^{10} = 1024$ and $2^{11} = 2048$; $n = -1$ gives entries $2 - \tfrac12$, $\tfrac12 - 1$, $2 - 1$, $1 - 1$. As a check, $B B^{-1}$ has first row $(0 \cdot \tfrac32 + 1 \cdot 1,\ 0 \cdot (-\tfrac12) + 1 \cdot 0) = (1, 0)$ and second row $(-2 \cdot \tfrac32 + 3 \cdot 1,\ -2 \cdot (-\tfrac12) + 3 \cdot 0) = (0, 1)$.
+source:
+  path: lessons/groups/foundations/05-exponents.md
+  first: 603
+  last: 630
+solves: x.grp.foundations.exponents.06
+techniques:
+- atom: tech.transport-structure-along-an-isomorphism
+  citation: '[[tech.transport-structure-along-an-isomorphism]]: conjugation by $P$ carries the powers
+    of $D$, which are easy, to the powers of $B$.'
+references:
+- grp.foundations.eg-relation-forces-b-to-the-31
+- grp.foundations.order-of-conjugate
+- grp.foundations.order-of-conjugate.proof-conjugation-is-an-automorphism
+- tech.transport-structure-along-an-isomorphism
+annotations:
+  technique_note:
+  - '[[tech.transport-structure-along-an-isomorphism]]: conjugation by $P$ carries the powers of $D$,
+    which are easy, to the powers of $B$.'
+  related_uses:
+  - '[[grp.foundations.order-of-conjugate.proof-conjugation-is-an-automorphism]]; [[grp.foundations.eg-relation-forces-b-to-the-31]].'

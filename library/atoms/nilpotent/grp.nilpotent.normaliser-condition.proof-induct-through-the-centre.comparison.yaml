@@ -1,0 +1,18 @@
+id: grp.nilpotent.normaliser-condition.proof-induct-through-the-centre.comparison
+kind: comparison
+cluster: nilpotent
+status: draft
+body: |-
+  **Comparing the three proofs.** They are one idea in three packagings, and by the standard of this library they count as one. The idea: take any central series $1 = G_0 \le G_1 \le \cdots \le G_n = G$, so that $[G_{k+1}, G] \le G_k$ for each $k$, and the largest $k$ with $G_k \le H$; then $G_{k+1}$ normalises $H$ and is not inside it. Proof A uses the upper series and Proof B the lower series. Proof C is Proof A unrolled into an induction: its first case looks at $Z_1$, and its second case passes to $G/Z_1$, whose centre is $Z_2/Z_1$, and so on up. What A and B show beyond the theorem is that the normaliser of $H$ contains a *normal subgroup of $G$* that is not inside $H$ ($Z_{i+1}$, or $\gamma_{i-1}$); that is what Exercise 5 and the theorem on subnormality build on. Proof C hides the series but shows the shape of many later arguments, in which a statement about a nilpotent group is reduced to $G/Z(G)$.
+
+  For finite $p$-groups there is a proof with a genuinely different idea, which uses no series and no centre: a proper subgroup $H$ acts on its left cosets, the number of fixed cosets is divisible by $p$, and every fixed coset lies in $N_G(H)$ ([[grp.pgroups.normalisers-grow.proof-fixed-cosets]]; Exercise 4(b) carries it out). It gives more, the congruence $[N_G(H) : H] \equiv [G : H] \equiv 0 \pmod p$, and it works for a $p$-subgroup $H$ of any finite group whose index is divisible by $p$; but it needs finiteness and a single prime. The writer knows no proof for infinite nilpotent groups that avoids central series.
+source:
+  path: lessons/groups/nilpotent/05-normaliser-condition.md
+  first: 232
+  last: 249
+source_proof_group:
+- grp.nilpotent.normaliser-condition.proof-first-upper-term-outside-h
+- grp.nilpotent.normaliser-condition.proof-last-lower-term-outside-h
+- grp.nilpotent.normaliser-condition.proof-induct-through-the-centre
+references:
+- grp.pgroups.normalisers-grow.proof-fixed-cosets

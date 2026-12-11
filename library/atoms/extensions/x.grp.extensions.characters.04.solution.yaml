@@ -1,0 +1,43 @@
+id: x.grp.extensions.characters.04.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** (a) $4, 2, 0, 1, 0$ on $e$, $(1\,2)$, $(1\,2)(3\,4)$, $(1\,2\,3)$, $(1\,2\,3\,4)$. (b) $1$ and $2$. (c) The number of orbits of $S_4$ on the points, and on the ordered pairs of points.
+
+  (a) $\pi(g)$ is the number of fixed points of $g$ ([[grp.extensions.permutation-character]], part 1).
+
+  (b) The classes have $1, 6, 3, 8, 6$ elements ([[grp.zoo.s4-cycle-types]]). So
+
+  $$\langle \pi, 1_G \rangle = \tfrac{1}{24}(4 + 6 \cdot 2 + 0 + 8 \cdot 1 + 0) = 1, \qquad \langle \pi, \pi \rangle = \tfrac{1}{24}(16 + 6 \cdot 4 + 0 + 8 \cdot 1 + 0) = 2 .$$
+
+  (c) The first is the average number of fixed points, which is the number of orbits on the four points ([[grp.actions.orbit-counting]]): there is one orbit. For the second, let $S_4$ act on the $16$ ordered pairs by $g \cdot (x, y) = (g(x), g(y))$. A pair is fixed by $g$ exactly when both entries are, so $g$ fixes $\pi(g)^2$ pairs, and $\langle \pi, \pi \rangle = \tfrac{1}{24}\sum_g \pi(g)^2$ is the number of orbits on ordered pairs, again by [[grp.actions.orbit-counting]]. There are two: the four pairs $(x, x)$, and the twelve pairs with $x \ne y$, any one of which can be carried to any other by a permutation.
+
+  In terms of characters: $\langle \pi, \pi \rangle = 2$ says that $\pi$ is the sum of two different irreducible characters ([[grp.extensions.character-determines-representation]], part 1), and $\langle \pi, 1_G \rangle = 1$ says that one of them is $1_G$. So $\pi - 1_G$ is irreducible; it is the character $\chi_3$ of [[grp.extensions.eg-table-of-s4]].
+source:
+  path: lessons/groups/extensions/11-characters.md
+  first: 830
+  last: 857
+solves: x.grp.extensions.characters.04
+techniques:
+- atom: tech.count-orbits-by-averaging
+  citation: '[[tech.count-orbits-by-averaging]], [[tech.take-inner-products-with-the-irreducible-characters]].'
+- atom: tech.take-inner-products-with-the-irreducible-characters
+  citation: '[[tech.count-orbits-by-averaging]], [[tech.take-inner-products-with-the-irreducible-characters]].'
+references:
+- grp.actions.orbit-counting
+- grp.extensions.character-determines-representation
+- grp.extensions.eg-decomposing-by-inner-products
+- grp.extensions.eg-table-of-s4
+- grp.extensions.permutation-character
+- grp.permutations.k-transitive
+- grp.zoo.s4-cycle-types
+- tech.count-orbits-by-averaging
+- tech.take-inner-products-with-the-irreducible-characters
+annotations:
+  technique_note:
+  - '[[tech.count-orbits-by-averaging]], [[tech.take-inner-products-with-the-irreducible-characters]].'
+  related_uses:
+  - Exercise 17 proves the general statement behind (c); [[grp.extensions.eg-decomposing-by-inner-products]]
+    does the same for $S_3$; [[grp.permutations.k-transitive]] is the property of the action that makes
+    the second number $2$.

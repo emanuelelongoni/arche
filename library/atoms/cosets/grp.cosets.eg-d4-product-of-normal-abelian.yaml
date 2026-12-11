@@ -1,0 +1,15 @@
+id: grp.cosets.eg-d4-product-of-normal-abelian
+kind: example
+cluster: cosets
+status: draft
+body: |-
+  **Example ($D_4$ is a product of two normal abelian subgroups without being abelian).** Let $R = \langle r \rangle$ and $V = \lbrace e, r^2, s, r^2 s \rbrace$. Both are normal in $D_4$ ([[x.grp.cosets.normal-subgroups.02]]) and abelian: $R$ is cyclic, and in $V$ every element is its own inverse and $r^2$ is central. They meet in $\lbrace e, r^2 \rbrace$, so $|RV| = 4 \cdot 4 / 2 = 8$ and $RV = D_4$. But $rs = (1\,2)(3\,4)$ and $sr = r^{-1} s = r^3 s = (1\,4)(2\,3)$, so $D_4$ is not abelian.
+
+  What went wrong with "abelian times abelian, and they commute with each other"? They do not commute with each other: $R \cap V \ne \lbrace e \rbrace$, so [[grp.cosets.disjoint-normals-commute]] does not apply, and indeed $r s \ne s r$. If two abelian normal subgroups $N$ and $M$ with $N \cap M = \lbrace e \rbrace$ have $NM = G$, then $G$ is abelian: $(nm)(n'm') = (nn')(mm') = (n'n)(m'm) = (n'm')(nm)$, using that $m$ commutes with $n'$ and $m'$ with $n$ (Exercise 13).
+source:
+  path: lessons/groups/cosets/09-normal-calculus.md
+  first: 438
+  last: 442
+references:
+- grp.cosets.disjoint-normals-commute
+- x.grp.cosets.normal-subgroups.02

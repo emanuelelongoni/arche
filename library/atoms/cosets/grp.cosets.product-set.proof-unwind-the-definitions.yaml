@@ -1,0 +1,30 @@
+id: grp.cosets.product-set.proof-unwind-the-definitions
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof of the rules for products of subsets.**
+
+  *Idea.* Each rule is the corresponding rule for elements, applied to every choice of elements at once.
+
+  1. An element of $(ST)U$ is $(st)u$ with $s \in S$, $t \in T$, $u \in U$, and an element of $S(TU)$ is $s(tu)$. These are equal by associativity in $G$, so both sets are $\lbrace stu : s \in S,\ t \in T,\ u \in U \rbrace$.
+  2. The inverse of $st$ is $t^{-1} s^{-1}$, because $(st)(t^{-1} s^{-1}) = e$. As $s$ runs over $S$ and $t$ over $T$, the element $t^{-1} s^{-1}$ runs over $T^{-1} S^{-1}$. So $(ST)^{-1} = T^{-1} S^{-1}$.
+  3. $HH \subseteq H$ because $H$ is closed under products, and $H = He \subseteq HH$ because $e \in H$. $H^{-1} \subseteq H$ because $H$ is closed under inverses, and every $h \in H$ is $(h^{-1})^{-1}$ with $h^{-1} \in H$, so $H \subseteq H^{-1}$. $\blacksquare$
+source:
+  path: lessons/groups/cosets/04-product-of-subgroups.md
+  first: 148
+  last: 159
+cited_uses:
+- atom: grp.foundations.group
+  citation: '[[grp.foundations.group]], [[grp.foundations.subgroup]].'
+- atom: grp.foundations.subgroup
+  citation: '[[grp.foundations.group]], [[grp.foundations.subgroup]].'
+legacy_target: grp.cosets.product-set
+references:
+- grp.foundations.group
+- grp.foundations.subgroup
+annotations:
+  uses_note:
+  - '[[grp.foundations.group]], [[grp.foundations.subgroup]].'
+  packaging:
+  - Direct.

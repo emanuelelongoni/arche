@@ -1,0 +1,21 @@
+id: x.grp.series.composition-series.05
+kind: problem
+cluster: series
+status: draft
+body: |-
+  The following argument claims to produce a composition series of any finite group. Exactly one step is wrong. Which, and why?
+
+  1. Let $G$ be a finite group. If $G = 1$, the series $G$ is a composition series, and we stop.
+  2. Otherwise, among the subgroups of $G$ different from $G$, choose one, $M_1$, that is contained in no other subgroup different from $G$ (a maximal subgroup). One exists, because $G$ is finite and $1 \ne G$.
+  3. $M_1$ is normal in $G$, because no subgroup lies strictly between $M_1$ and $G$.
+  4. $G / M_1$ is simple: by the correspondence theorem its normal subgroups are $K / M_1$ for normal subgroups $K$ with $M_1 \le K \le G$, and such $K$ is $M_1$ or $G$.
+  5. Repeat inside $M_1$, and so on. The orders fall, so after finitely many steps we reach $1$, and $G > M_1 > M_2 > \cdots > 1$ is a composition series.
+source:
+  path: lessons/groups/series/03-composition-series.md
+  first: 559
+  last: 582
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

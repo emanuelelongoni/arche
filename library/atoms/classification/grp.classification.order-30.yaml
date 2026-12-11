@@ -1,0 +1,35 @@
+id: grp.classification.order-30
+kind: statement
+cluster: classification
+status: draft
+body: |-
+  **Theorem (the groups of order 30).** Every group $G$ of order $30$ has exactly one subgroup of order $15$; it is cyclic and normal. $G$ is isomorphic to exactly one of
+
+  $$C_{30}, \qquad D_{15}, \qquad C_5 \times S_3, \qquad C_3 \times D_5 .$$
+
+  If $a$ generates the subgroup of order $15$ and $b$ is any involution of $G$, then $b a b^{-1} = a^t$ with $t = 1, 14, 11, 4$ in the four cases, in that order. The centres have orders $30, 1, 5, 3$.
+
+  A classification makes three claims: the listed groups exist, every group of the order is isomorphic to one of them, and no two of them are isomorphic. Here the first and the third come from the theorem on a cyclic half with $m = 15$, and the second needs one new fact, that a group of order $30$ has a cyclic subgroup of order $15$. The proofs below obtain that fact in two ways.
+source:
+  path: lessons/groups/classification/09-order-30.md
+  first: 188
+  last: 196
+references: []
+relations:
+- relation: specialises
+  target: grp.classification.twice-odd-with-cyclic-half
+  reason: Order 30 is the case m = 15; the subgroup of order 15 is cyclic, and the four solutions of t^2
+    = 1 modulo 15 give the four groups.
+- relation: uses
+  target: grp.classification.twice-odd-index-two
+  reason: Proof B on order 30 takes the subgroup of order 15, and its uniqueness, from it; Proof A finds
+    both by Sylow counting and by squares, and uses the theorem only through part 1 of the theorem on
+    a cyclic half.
+- relation: contrasts-with
+  target: grp.classification.order-18
+  reason: Both orders are twice an odd number, but a group of order 9 need not be cyclic, so at order
+    18 the theorem on a cyclic half lists only two of the five groups.
+- relation: uses
+  target: grp.sylow.order-30
+  reason: The classification of the groups of order 30 starts from the normal cyclic subgroup of order
+    15 and lists the actions of an element of order 2 on it.

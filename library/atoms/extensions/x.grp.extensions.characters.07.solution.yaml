@@ -1,0 +1,34 @@
+id: x.grp.extensions.characters.07.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** True.
+
+  Let $V$ be a representation with character $\chi$. Only the term $g = e$ of the sum is non-zero, so
+
+  $$\langle \chi, 1_G \rangle = \frac{1}{|G|}\sum_{g \in G}\chi(g) = \frac{\chi(e)}{|G|} .$$
+
+  By [[grp.extensions.fixed-space-dimension]] this number is $\dim V^G$, an integer. So $|G|$ divides $\chi(e)$.
+
+  More is true. With $m = \chi(e)/|G|$ we have $\chi = m\chi_{\mathrm{reg}}$, since both sides vanish off $e$ and agree at $e$. So by part 2 of [[grp.extensions.character-determines-representation]] $V$ is isomorphic to the direct sum of $m$ copies of the regular representation.
+source:
+  path: lessons/groups/extensions/11-characters.md
+  first: 914
+  last: 935
+solves: x.grp.extensions.characters.07
+techniques:
+- atom: tech.take-inner-products-with-the-irreducible-characters
+  citation: '[[tech.take-inner-products-with-the-irreducible-characters]].'
+references:
+- grp.extensions.character-determines-representation
+- grp.extensions.fixed-space-dimension
+- grp.extensions.permutation-character
+- tech.take-inner-products-with-the-irreducible-characters
+annotations:
+  technique_note:
+  - '[[tech.take-inner-products-with-the-irreducible-characters]].'
+  related_uses:
+  - Part 4 of [[grp.extensions.permutation-character]], where the same one-term sum gives the multiplicities
+    in the regular representation; Exercise 1, where a class function fails to be a character because
+    an inner product is not an integer.

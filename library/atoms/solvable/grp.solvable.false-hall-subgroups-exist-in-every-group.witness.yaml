@@ -1,0 +1,17 @@
+id: grp.solvable.false-hall-subgroups-exist-in-every-group.witness
+kind: witness
+cluster: solvable
+status: draft
+body: |-
+  $A_5$, with $\pi = \lbrace 3, 5 \rbrace$ (order $15$) and with $\pi = \lbrace 2, 5 \rbrace$ (order $20$): [[grp.solvable.eg-hall-subgroups-of-a5]]. It is a witness of least order: a group of order below $60$ is solvable, and a non-solvable group of order $60$ is isomorphic to $A_5$ ([[grp.solvable.smallest-nonsolvable-group]]).
+
+  *Where the argument fails.* Both proofs of Hall's theorem begin with a minimal normal subgroup of prime power order. The only minimal normal subgroup of the simple group $A_5$ is $A_5$ itself, of order $60$, and the case split on "the prime of $M$" has nothing to split. The failure is forced, not accidental: by Hall's converse ([[grp.solvable.hall-converse]]), a non-solvable group lacks a $p$-complement for some prime $p$; for $A_5$ it lacks two, for $p = 2$ and $p = 3$.
+source:
+  path: lessons/groups/solvable/08-hall-theorems.md
+  first: 397
+  last: 405
+refutes: grp.solvable.false-hall-subgroups-exist-in-every-group
+references:
+- grp.solvable.eg-hall-subgroups-of-a5
+- grp.solvable.hall-converse
+- grp.solvable.smallest-nonsolvable-group

@@ -1,0 +1,22 @@
+id: grp.foundations.false-inverses-agree-without-associativity.witness
+kind: witness
+cluster: foundations
+status: draft
+body: |-
+  On the set with elements $e, u, v$ let $e$ be neutral, and let every product of two elements from $u, v$ be $e$:
+
+  | $\ast$ | $e$ | $u$ | $v$ |
+  |---|---|---|---|
+  | $e$ | $e$ | $u$ | $v$ |
+  | $u$ | $u$ | $e$ | $e$ |
+  | $v$ | $v$ | $e$ | $e$ |
+
+  Then $u \ast u = e$ and $u \ast v = v \ast u = e$: both $u$ and $v$ are two-sided inverses of $u$.
+
+  *Where the argument fails.* The proof computes $v = v \ast e = v \ast (u \ast u)$ and then moves the bracket. Here $v \ast (u \ast u) = v \ast e = v$, while $(v \ast u) \ast u = e \ast u = u$. The step that moves the bracket is the associative law, and it fails at the triple $v, u, u$.
+source:
+  path: lessons/groups/foundations/01-binary-operations.md
+  first: 440
+  last: 456
+refutes: grp.foundations.false-inverses-agree-without-associativity
+references: []

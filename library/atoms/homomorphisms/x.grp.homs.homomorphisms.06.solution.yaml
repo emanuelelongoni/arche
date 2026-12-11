@@ -1,0 +1,31 @@
+id: x.grp.homs.homomorphisms.06.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False.
+
+  (a) Write $1$ for the identity of $M$. Then $f(1) = f(1 \cdot 1) = f(1) f(1)$ in $H$. Multiplying on the left by $f(1)^{-1}$, which exists in $H$, gives $e = f(1)$. The proof of Part 1 of [[grp.homs.hom-preserves-structure]] used inverses only in the target, so it goes through unchanged.
+
+  (b) Let $G = \lbrace e \rbrace$ be the trivial group and $N$ the monoid $\lbrace 0, 1 \rbrace$ under multiplication, and let $f(e) = 0$. Then $f(ee) = 0 = 0 \cdot 0 = f(e) f(e)$, but $f(e) = 0$ is not the identity $1$ of $N$. A witness with a non-trivial group: $\mathbb{Z}/2 \to $ (real $2 \times 2$ matrices under multiplication), sending $0$ to $\begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}$ and $1$ to $\begin{pmatrix} -1 & 0 \\ 0 & 0 \end{pmatrix}$. It preserves products, and the image of $0$ is not the identity matrix, although it acts as an identity on the two image matrices.
+
+  What survives in (b): $u = f(e)$ satisfies $u = u^2$, and the image of $f$ is a group with identity $u$. When $u \ne 1_N$, as in both witnesses, the image does not contain the identity $1_N$ of $N$: if $1_N = f(a)$, then $u = u \cdot 1_N = f(e) f(a) = f(ea) = f(a) = 1_N$. When $u = 1_N$ the image is a group inside $N$ with the identity of $N$.
+source:
+  path: lessons/groups/homomorphisms/01-homomorphisms.md
+  first: 504
+  last: 526
+solves: x.grp.homs.homomorphisms.06
+techniques:
+- atom: tech.drop-a-hypothesis
+  citation: '[[tech.drop-a-hypothesis]].'
+references:
+- grp.foundations.false-group-needs-ambient-identity
+- grp.homs.false-monoid-map-preserves-identity
+- grp.homs.hom-preserves-structure
+- tech.drop-a-hypothesis
+annotations:
+  technique_note:
+  - '[[tech.drop-a-hypothesis]].'
+  related_uses:
+  - A group inside a monoid whose identity is not that of the monoid is [[grp.foundations.false-group-needs-ambient-identity]].
+    The monoid version of the theorem is [[grp.homs.false-monoid-map-preserves-identity]].

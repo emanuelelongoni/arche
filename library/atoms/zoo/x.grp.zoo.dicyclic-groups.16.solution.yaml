@@ -1,0 +1,49 @@
+id: x.grp.zoo.dicyclic-groups.16.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  Write $A = \langle a \rangle$.
+
+  (a) *$H_{d,i}$ is dicyclic of order $4n/d$.* Let $d$ divide $n$. The element $x = a^d$ has order $2n/d = 2 \cdot \tfrac nd$, the element $y = a^ib$ has order $4$, and $yxy^{-1} = x^{-1}$. Let $T$ be the set of the elements $a^{dk}$ and $a^{dk+i}b$ for $0 \le k < 2n/d$; these are $4n/d$ different elements by part 2 of [[grp.zoo.dicn-uniqueness]]. By part 3 of that theorem $T$ is closed under multiplication: $a^{dk} \cdot a^{dl+i}b = a^{d(k+l)+i}b$, $a^{dk+i}b \cdot a^{dl} = a^{d(k-l)+i}b$, and $a^{dk+i}b \cdot a^{dl+i}b = a^{d(k-l)+n}$, where $n$ is a multiple of $d$. So $T$ is a subgroup; it contains $x$ and $y$ and consists of products of their powers, so $T = H_{d,i}$. It has order $4 \cdot \tfrac nd$ and satisfies the definition with standard pair $(x, y)$.
+
+  *They are different.* From the description of $T$: $H_{d,i} \cap A = \langle a^d \rangle$, which has order $2n/d$ and so determines $d$; and the elements of $H_{d,i}$ outside $A$ are the $a^mb$ with $m \equiv i$ modulo $d$, which determines $i$ among $0, \dots, d - 1$.
+
+  *There are no others.* Let $H$ be a subgroup not contained in $A$ and pick $a^jb \in H$. The subgroup $H \cap A$ of the cyclic group $A$ of order $2n$ is $\langle a^d \rangle$ for a unique positive divisor $d$ of $2n$ ([[grp.foundations.subgroups-of-cyclic]]). It contains $(a^jb)^2 = a^n$, so $d$ divides $n$. The product of two elements outside the index-$2$ subgroup $A$ lies in $A$, so every element of $H$ outside $A$ is $(a^jb)h$ with $h \in H \cap A$; hence $H = \langle a^d \rangle \cup \langle a^d \rangle a^jb$. Let $i$ be the remainder of $j$ modulo $d$. Then $a^ib = a^{i-j}\,a^jb \in H$ since $d$ divides $i - j$, so $H_{d,i} \subseteq H$, and both have $2 \cdot 2n/d$ elements. So $H = H_{d,i}$.
+
+  (b) The subgroups inside $A$ are the $\tau(2n)$ subgroups of a cyclic group of order $2n$, all cyclic. The others number $\sum_{d \mid n} d = \sigma(n)$ and are dicyclic by (a); the ones with $d = n$ are dicyclic of order $4$, that is, cyclic of order $4$.
+
+  (c) Every subgroup of $A$ is normal in $G$: $a$ centralises it and $b$ inverts its elements. For $H_{d,i}$: conjugation by $a$ sends $a^ib$ to $a^{i+2}b$, which lies in $H_{d,i}$ exactly when $d$ divides $2$. So $d = 1$, giving $G$ itself, or $d = 2$, which requires $n$ even and gives $H_{2,0} = \langle a^2, b \rangle$ and $H_{2,1} = \langle a^2, ab \rangle$. These two are normal because they have index $2$. So $G$ has $\tau(2n) + 1$ normal subgroups if $n$ is odd and $\tau(2n) + 3$ if $n$ is even.
+
+  Checks against known cases: $\mathrm{Dic}_3$ has $\tau(6) + \sigma(3) = 4 + 4 = 8$ subgroups, $5$ of them normal, as in [[grp.zoo.dic3-data-sheet]]; $Q_8$ has $\tau(4) + \sigma(2) = 3 + 3 = 6$, all normal; $Q_{16}$ has $\tau(8) + \sigma(4) = 4 + 7 = 11$, of which $7$ are normal.
+source:
+  path: lessons/groups/zoo/08-dicyclic-groups.md
+  first: 816
+  last: 845
+solves: x.grp.zoo.dicyclic-groups.16
+techniques:
+- atom: tech.rewrite-to-a-normal-form
+  citation: '[[tech.rewrite-to-a-normal-form]] for the description of $H_{d,i}$. The organising step,
+    intersecting an arbitrary subgroup with the cyclic subgroup of index $2$ and then looking at one element
+    outside, is the move of [[tech.take-an-outside-element-and-find-its-relations]] applied to a subgroup.'
+- atom: tech.take-an-outside-element-and-find-its-relations
+  citation: '[[tech.rewrite-to-a-normal-form]] for the description of $H_{d,i}$. The organising step,
+    intersecting an arbitrary subgroup with the cyclic subgroup of index $2$ and then looking at one element
+    outside, is the move of [[tech.take-an-outside-element-and-find-its-relations]] applied to a subgroup.'
+references:
+- grp.foundations.subgroups-of-cyclic
+- grp.pgroups.unique-subgroup-of-order-p
+- grp.zoo.dic3-data-sheet
+- grp.zoo.dicn-uniqueness
+- grp.zoo.dn
+- tech.rewrite-to-a-normal-form
+- tech.take-an-outside-element-and-find-its-relations
+annotations:
+  technique_note:
+  - '[[tech.rewrite-to-a-normal-form]] for the description of $H_{d,i}$. The organising step, intersecting
+    an arbitrary subgroup with the cyclic subgroup of index $2$ and then looking at one element outside,
+    is the move of [[tech.take-an-outside-element-and-find-its-relations]] applied to a subgroup.'
+  related_uses:
+  - The subgroups of a dihedral group are found by the same two steps, and $D_m$ has $\tau(m) + \sigma(m)$
+    of them ([[grp.zoo.dn]]). Part (b) for $n$ a power of $2$ is the reason the generalised quaternion
+    groups are the exceptions in [[grp.pgroups.unique-subgroup-of-order-p]].

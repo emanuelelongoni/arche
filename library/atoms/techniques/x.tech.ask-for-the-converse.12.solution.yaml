@@ -1,0 +1,37 @@
+id: x.tech.ask-for-the-converse.12.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* The conclusion is false (Problem 1: $Q_8$), so some step fails, and the witness locates it. The repair, a hypothesis under which the argument goes through, is the third outcome of the move.
+
+  **Answer.** Step 5. Two different cyclic subgroups can meet in more than the identity: in $Q_8$, $\langle i \rangle \cap \langle j \rangle = \lbrace \pm 1 \rbrace$. With $x = i$ and $y = j$, steps 1 to 4 are correct and give $c = i j i^{-1} j^{-1} = k \cdot (-i)(-j) = k \cdot k = -1$, which lies in that intersection and is not $1$.
+
+  *What the argument proves.* Steps 1 to 4 and 6 show: if every subgroup is normal, then $x$ and $y$ commute whenever $\langle x \rangle \cap \langle y \rangle = \lbrace e \rbrace$. If $\langle x \rangle \cap \langle y \rangle = \langle x \rangle$ then $x$ is a power of $y$ and they commute anyway. So the argument proves the converse under an extra hypothesis that makes these the only cases: **if every subgroup of $G$ is normal and every element other than $e$ has prime order, then $G$ is abelian.** For then $\langle x \rangle \cap \langle y \rangle$ is a subgroup of $\langle x \rangle$, of prime order, so it is $\lbrace e \rbrace$ or $\langle x \rangle$. $Q_8$ violates the extra hypothesis, as it must: its elements $\pm i$, $\pm j$, $\pm k$ have order $4$.
+
+  *Marking.* The step and its reason can be marked by a rule. The last question asks for a statement and its proof, which needs a reader, so the exercise as a whole is marked as judged.
+source:
+  path: lessons/techniques/ask-for-the-converse.md
+  first: 477
+  last: 503
+solves: x.tech.ask-for-the-converse.12
+techniques:
+- atom: tech.ask-for-the-converse
+  citation: '[[tech.trap-a-commutator-in-two-normal-subgroups]], which is steps 1 to 4; [[tech.ask-for-the-converse]]
+    for the repair.'
+- atom: tech.trap-a-commutator-in-two-normal-subgroups
+  citation: '[[tech.trap-a-commutator-in-two-normal-subgroups]], which is steps 1 to 4; [[tech.ask-for-the-converse]]
+    for the repair.'
+references:
+- grp.cosets.dedekind-group
+- grp.products.internal-direct-product
+- grp.zoo.false-all-subgroups-normal-implies-abelian
+- tech.ask-for-the-converse
+- tech.trap-a-commutator-in-two-normal-subgroups
+annotations:
+  technique_note:
+  - '[[tech.trap-a-commutator-in-two-normal-subgroups]], which is steps 1 to 4; [[tech.ask-for-the-converse]]
+    for the repair.'
+  related_uses:
+  - '[[grp.products.internal-direct-product]], where the intersection is trivial by hypothesis and the
+    argument is sound; [[grp.zoo.false-all-subgroups-normal-implies-abelian]]; [[grp.cosets.dedekind-group]].'

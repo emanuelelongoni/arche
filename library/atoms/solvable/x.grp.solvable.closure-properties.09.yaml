@@ -1,0 +1,22 @@
+id: x.grp.solvable.closure-properties.09
+kind: problem
+cluster: solvable
+status: draft
+body: |-
+  The lines below, put in the right order, prove: if $N \trianglelefteq G$ with $\operatorname{dl}(N) = k$ and $\operatorname{dl}(G/N) = m$, then $G^{(m+k)} = 1$. One line does not belong. Give the order, and name the line that does not belong.
+
+  - **A.** So $\pi$ sends $G^{(m)}$ to the identity, and $G^{(m)}$ lies in the kernel of $\pi$, which is $N$.
+  - **B.** Since $G^{(m)} \le N$, the derived series of the subgroup $G^{(m)}$ lies term by term inside that of $N$, so $(G^{(m)})^{(k)} \le N^{(k)} = 1$.
+  - **C.** Let $\pi : G \to G/N$ be the quotient map. A homomorphism carries the derived series onto the derived series of its image, so $\pi(G^{(m)}) = (G/N)^{(m)}$.
+  - **D.** That subgroup, $(G^{(m)})^{(k)}$, is $G^{(m+k)}$, because each term of the derived series is the derived subgroup of the one before; so $G^{(m+k)} = 1$.
+  - **E.** Since $G/N$ is abelian, $G' \le N$.
+  - **F.** That subgroup, $(G/N)^{(m)}$, is the trivial subgroup of $G/N$ by the choice of $m$, so $\pi(G^{(m)})$ is trivial.
+source:
+  path: lessons/groups/solvable/04-closure-properties.md
+  first: 579
+  last: 603
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

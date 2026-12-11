@@ -1,0 +1,16 @@
+id: grp.series.eg-unrefinable-chains-in-s4
+kind: example
+cluster: series
+status: draft
+body: |-
+  **Example (unrefinable chains of subgroups of $S_4$).** Drop "subnormal" and look at chains of subgroups from $S_4$ down to $1$ that cannot be refined by any subgroup, normal or not. Two of them are
+
+  $$S_4 > S_3 > C_3 > 1 \qquad\text{and}\qquad S_4 > A_4 > V_4 > \langle (1\,2)(3\,4) \rangle > 1,$$
+
+  where $S_3$ is the stabiliser of the point $4$ and $C_3 = \langle (1\,2\,3) \rangle$. They have lengths $3$ and $4$. The script lists every unrefinable chain of subgroups of $S_4$: they have length $3$, with indices $2, 3, 4$ in some order, or length $4$, with indices $2, 2, 2, 3$ in some order. So neither the length nor the list of indices is the same for all of them. The refinement theorem is silent here because a chain such as $S_4 > S_3 > C_3 > 1$ is not a subnormal series ($S_3$ is not normal in $S_4$); [[grp.series.false-maximal-chains-of-subgroups-have-equal-length]] shows, in $A_4$, where the argument breaks without normality.
+source:
+  path: lessons/groups/series/04-schreier-refinement.md
+  first: 405
+  last: 411
+references:
+- grp.series.false-maximal-chains-of-subgroups-have-equal-length

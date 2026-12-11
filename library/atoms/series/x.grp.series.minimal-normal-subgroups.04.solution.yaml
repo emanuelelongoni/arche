@@ -1,0 +1,57 @@
+id: x.grp.series.minimal-normal-subgroups.04.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  By part 1 of [[grp.series.minimal-normal-subgroups-commute]], $M \cap L = 1$.
+
+  *The isomorphism.* By the second isomorphism theorem ([[grp.homs.second-isomorphism]]), $m (M \cap L) \mapsto mL$ is an isomorphism $M/(M \cap L) \to ML/L$. As $M \cap L = 1$, this says that $m \mapsto mL$ is an isomorphism from $M$ onto $ML/L$.
+
+  *Normal and not trivial.* $ML$ is a normal subgroup of $G$ containing $L$, so $ML/L$ is normal in $G/L$; it is not trivial, because $M \not\le L$.
+
+  *Minimal.* Let $X$ be a normal subgroup of $G/L$ with $X \le ML/L$. By the correspondence theorem ([[grp.homs.correspondence]]), $X = K/L$ for a normal subgroup $K$ of $G$ with $L \le K \le ML$. The subgroup $K \cap M$ is normal in $G$ and lies in $M$, so it is $M$ or $1$.
+
+  If $K \cap M = M$, then $M \le K$, and with $L \le K$ this gives $ML \le K$; so $K = ML$ and $X = ML/L$.
+
+  If $K \cap M = 1$, let $x \in K$. As $K \le ML$, $x = ml$ with $m \in M$, $l \in L$. Then $m = x l^{-1}$ lies in $K$, because $l \in L \le K$; so $m \in K \cap M = 1$ and $x = l \in L$. Hence $K = L$ and $X$ is trivial.
+
+  So the only normal subgroups of $G/L$ inside $ML/L$ are the trivial one and $ML/L$.
+
+  The isomorphism $m \mapsto mL$ also commutes with conjugation: $g m g^{-1} \mapsto (gL)(mL)(gL)^{-1}$. So $M$ and $ML/L$ are isomorphic as groups on which $G$ acts.
+source:
+  path: lessons/groups/series/08-minimal-normal-subgroups.md
+  first: 674
+  last: 701
+solves: x.grp.series.minimal-normal-subgroups.04
+techniques:
+- atom: tech.apply-dedekind-modular-law
+  citation: '[[tech.slide-across-the-diamond]] (from $M/(M \cap L)$ to $ML/L$); [[tech.apply-dedekind-modular-law]]
+    in the last case, which is the identity $K = K \cap ML = (K \cap M) L$ for $L \le K$, proved here
+    by hand; [[tech.lift-from-a-quotient]] for the normal subgroups of $G/L$.'
+- atom: tech.lift-from-a-quotient
+  citation: '[[tech.slide-across-the-diamond]] (from $M/(M \cap L)$ to $ML/L$); [[tech.apply-dedekind-modular-law]]
+    in the last case, which is the identity $K = K \cap ML = (K \cap M) L$ for $L \le K$, proved here
+    by hand; [[tech.lift-from-a-quotient]] for the normal subgroups of $G/L$.'
+- atom: tech.slide-across-the-diamond
+  citation: '[[tech.slide-across-the-diamond]] (from $M/(M \cap L)$ to $ML/L$); [[tech.apply-dedekind-modular-law]]
+    in the last case, which is the identity $K = K \cap ML = (K \cap M) L$ for $L \le K$, proved here
+    by hand; [[tech.lift-from-a-quotient]] for the normal subgroups of $G/L$.'
+references:
+- grp.cosets.dedekind-law
+- grp.homs.correspondence
+- grp.homs.second-isomorphism
+- grp.series.chief-jordan-holder
+- grp.series.minimal-normal-subgroups-commute
+- grp.series.two-maximal-normal-subgroups
+- tech.apply-dedekind-modular-law
+- tech.lift-from-a-quotient
+- tech.slide-across-the-diamond
+annotations:
+  technique_note:
+  - '[[tech.slide-across-the-diamond]] (from $M/(M \cap L)$ to $ML/L$); [[tech.apply-dedekind-modular-law]]
+    in the last case, which is the identity $K = K \cap ML = (K \cap M) L$ for $L \le K$, proved here
+    by hand; [[tech.lift-from-a-quotient]] for the normal subgroups of $G/L$.'
+  related_uses:
+  - '[[grp.cosets.dedekind-law]]; the third proof of [[grp.series.chief-jordan-holder]], where two chief
+    series with different bottom terms $M$ and $L$ are compared through $ML$; [[grp.series.two-maximal-normal-subgroups]]
+    is the same diamond at the top of the group.'

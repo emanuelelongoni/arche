@@ -1,0 +1,22 @@
+id: grp.linear.psl-inside-pgl
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  **Theorem ($PSL_n$ inside $PGL_n$).** Let $n \ge 1$, $Z = Z(GL_n(F))$, and $\pi$ the quotient map onto $PGL_n(F)$. Write $(F^\ast)^n = \lbrace a^n : a \in F^\ast \rbrace$, a subgroup of $F^\ast$.
+
+  1. The restriction of $\pi$ to $SL_n(F)$ is a homomorphism with kernel $Z(SL_n(F))$. So its image $\pi(SL_n(F)) = SL_n(F)Z/Z$ is isomorphic to $PSL_n(F)$, by $s\,Z(SL_n(F)) \mapsto sZ$, and through this isomorphism $PSL_n(F)$ is identified with the subgroup $\pi(SL_n(F))$ of $PGL_n(F)$. The identification is an equality of sets exactly when $Z(SL_n(F)) = Z$, that is, when $a^n = 1$ for every $a \in F^\ast$; over $\mathbb{F}_q$ this happens exactly when $q - 1$ divides $n$ (for instance over $\mathbb{F}_2$ for every $n$, and for $PSL_2(\mathbb{F}_3)$). Otherwise $PSL_n(F)$ is not a subset of $PGL_n(F)$: its elements are cosets of $Z(SL_n(F))$, which is then a proper subgroup of $Z$, and none of them is a coset of $Z$.
+  2. $\pi(SL_n(F))$ is a normal subgroup of $PGL_n(F)$, and $PGL_n(F)/\pi(SL_n(F)) \cong F^\ast/(F^\ast)^n$.
+  3. Hence $\pi(SL_n(F)) = PGL_n(F)$ exactly when every element of $F^\ast$ is an $n$-th power.
+  4. Over $\mathbb{F}_q$, the index of $\pi(SL_n(\mathbb{F}_q))$ in $PGL_n(\mathbb{F}_q)$ is $\gcd(n, q - 1)$.
+source:
+  path: lessons/groups/linear/03-centres-and-projective-groups.md
+  first: 152
+  last: 159
+references: []
+relations:
+- relation: same-idea-as
+  target: grp.linear.sl-normal-in-gl
+  reason: 'Both identify a quotient through the determinant: GL_n(F)/SL_n(F) ≅ F^* there, and PGL_n(F)
+    modulo the image of SL_n(F) is F^*/(F^*)^n here, the n-th powers being the determinants det(aI) =
+    a^n of the scalars that were divided out.'

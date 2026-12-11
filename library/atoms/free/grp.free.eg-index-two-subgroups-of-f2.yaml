@@ -1,0 +1,17 @@
+id: grp.free.eg-index-two-subgroups-of-f2
+kind: example
+cluster: free
+status: draft
+body: |-
+  **Example (the subgroups of index $2$ in $F(a, b)$).** A subgroup of index $2$ is normal ([[grp.cosets.index-two-normal]]) with quotient of order $2$, hence $C_2$. The epimorphisms $F(a, b) \to C_2 = \lbrace 0, 1 \rbrace$ are given by the three pairs $(1, 0)$, $(0, 1)$, $(1, 1)$ of images of $a$ and $b$, and $\mathrm{Aut}(C_2)$ is trivial, so by [[grp.free.normal-subgroups-by-quotient]] there are exactly three subgroups of index $2$, the kernels
+
+  $$K_{(1,0)} = \lbrace w : \sigma_a(w) \text{ even} \rbrace, \quad K_{(0,1)} = \lbrace w : \sigma_b(w) \text{ even} \rbrace, \quad K_{(1,1)} = \lbrace w : \sigma_a(w) + \sigma_b(w) \text{ even} \rbrace .$$
+
+  The last is the set of reduced words of even length, since each letter changes $\sigma_a + \sigma_b$ by $\pm 1$. They are different: $a$ lies only in $K_{(0,1)}$, $b$ only in $K_{(1,0)}$ and $ab$ only in $K_{(1,1)}$. Exercise 6 counts the subgroups of index $2$ in $F_n$.
+source:
+  path: lessons/groups/free/06-rank.md
+  first: 347
+  last: 353
+references:
+- grp.cosets.index-two-normal
+- grp.free.normal-subgroups-by-quotient

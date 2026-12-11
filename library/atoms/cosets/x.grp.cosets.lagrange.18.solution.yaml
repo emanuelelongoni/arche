@@ -1,0 +1,58 @@
+id: x.grp.cosets.lagrange.18.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  *One line of development.*
+
+  *$n = 1$ or $n$ prime ($2, 3, 5, 7, 11, 13$).* The divisors are $1$ and $n$; the trivial subgroup and $G$ serve. Converse orders.
+
+  *$n = p^2$ ($4, 9$).* The divisors are $1, p, p^2$. A subgroup of order $p$ exists by the argument of [[x.grp.cosets.lagrange.03]]. Converse orders.
+
+  *$n = 8$.* Divisors $1, 2, 4, 8$. Order $2$: take $g \ne e$, of order $2$, $4$ or $8$, and a suitable power $g^{|g|/2}$ has order $2$. Order $4$: if some $g$ has order $8$, then $g^2$ has order $4$; if some $g$ has order $4$, $\langle g \rangle$ has order $4$. Otherwise every element squares to $e$, so $G$ is abelian ([[grp.foundations.exponent-two-abelian]]), and for $a \ne e$ and $b \notin \lbrace e, a \rbrace$ the set $\lbrace e, a, b, ab \rbrace$ is a subgroup of order $4$, as in [[x.grp.cosets.lagrange.15]]. A converse order.
+
+  *$n = 2p$ with $p$ an odd prime ($6, 10, 14$).* Divisors $1, 2, p, 2p$. Order $2$: a group of even order has an element of order $2$ ([[grp.foundations.even-order-involution]]). Order $p$: [[x.grp.cosets.lagrange.15]] gives an element of order $p$. Converse orders.
+
+  *$n = 12$.* Not a converse order: $A_4$ has no subgroup of order $6$ ([[grp.cosets.false-converse-of-lagrange]]).
+
+  *$n = 15$.* A converse order: [[x.grp.foundations.mixed-sheet.24]] proves that every group of order $15$ is cyclic. The order counts in this lesson alone do not rule out a non-cyclic group. If such a $G$ existed, the $14$ elements other than $e$ would have order $3$ or $5$. By [[x.grp.cosets.lagrange.11]], the number with order $3$ is a multiple of $2$ and the number with order $5$ a multiple of $4$; the splits of $14$ allowed are $2 + 12$, $6 + 8$, $10 + 4$ and $14 + 0$. The last would leave no subgroup of order $5$, and counting alone does not rule it out. Cauchy's theorem ([[grp.actions.cauchy]]) also rules out the last split, since it gives elements of order $3$ and $5$.
+
+  *(b) Rule and conjecture.* Every $n \le 15$ except $12$ is a converse order, and the general arguments here cover $1$, the primes, the squares of primes, $8$, and twice an odd prime. Conjecture: every power of a prime is a converse order, and so is $2p$ for every odd prime $p$. The second part is proved above for all odd $p$. The first is true and is [[grp.pgroups.subgroups-of-every-order]]. The smallest order that is not a converse order is $12$.
+
+  *What else a reader might find.* Every product of two distinct primes $pq$ is a converse order, by Cauchy's theorem. All abelian groups satisfy the converse ([[grp.abelian.converse-of-lagrange]]), so a witness must be non-abelian, as $A_4$ is. Exhibiting one group of order $n$ with subgroups of every order dividing $n$ shows nothing about $n$: whether $n$ is a converse order depends on all the groups of order $n$. For instance the cyclic group of order $24$ and $S_4$ have subgroups of every order dividing $24$, yet $24$ is not a converse order. The group $SL(2, 3)$ of $2 \times 2$ matrices with entries in $\mathbb{Z}/3$ and determinant $1$ has order $24$ and no subgroup of order $12$. Its elements are the identity, one element $-I$ of order $2$, eight of order $3$, six of order $4$ and eight of order $6$, and the square of each element of order $4$ is $-I$. A subgroup $H$ of order $12$ would have two cosets, $H$ and the complement $G \setminus H$, and would contain the square of every element $g$: if $g \notin H$ and $g^2 \notin H$, then $g H = g^2 H$, which puts $g \in H$ ([[grp.cosets.coset-equality]]). So $H$ would contain $-I$, every $x$ of order $3$ (as $x = x^4 = (x^2)^2$), and so every product $(-I)x = -x$, which has order $6$: $1 + 1 + 8 + 8 = 18$ elements, more than $12$. These counts were found by computer. Whether any multiple of $12$ is a converse order is not settled here.
+source:
+  path: lessons/groups/cosets/02-lagrange.md
+  first: 705
+  last: 737
+solves: x.grp.cosets.lagrange.18
+techniques:
+- atom: tech.ask-for-the-converse
+  citation: '[[tech.ask-for-the-converse]], [[tech.tabulate-and-guess]], [[tech.split-cases-by-largest-element-order]].'
+- atom: tech.split-cases-by-largest-element-order
+  citation: '[[tech.ask-for-the-converse]], [[tech.tabulate-and-guess]], [[tech.split-cases-by-largest-element-order]].'
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.ask-for-the-converse]], [[tech.tabulate-and-guess]], [[tech.split-cases-by-largest-element-order]].'
+references:
+- grp.abelian.converse-of-lagrange
+- grp.actions.cauchy
+- grp.classification.order-2p
+- grp.classification.order-up-to-15
+- grp.cosets.coset-equality
+- grp.cosets.false-converse-of-lagrange
+- grp.foundations.even-order-involution
+- grp.foundations.exponent-two-abelian
+- grp.pgroups.subgroups-of-every-order
+- grp.zoo.counterexamples
+- tech.ask-for-the-converse
+- tech.split-cases-by-largest-element-order
+- tech.tabulate-and-guess
+- x.grp.cosets.lagrange.03
+- x.grp.cosets.lagrange.11
+- x.grp.cosets.lagrange.15
+- x.grp.foundations.mixed-sheet.24
+annotations:
+  technique_note:
+  - '[[tech.ask-for-the-converse]], [[tech.tabulate-and-guess]], [[tech.split-cases-by-largest-element-order]].'
+  related_uses:
+  - The search through small orders is that of [[grp.zoo.counterexamples]]. The order $2p$ is classified
+    in [[grp.classification.order-2p]], and the orders up to $15$ in [[grp.classification.order-up-to-15]].

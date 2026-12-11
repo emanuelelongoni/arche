@@ -1,0 +1,40 @@
+id: x.grp.linear.centres-and-projective-groups.13.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **Answer.** (a) $F = \mathbb{Q}$, $n = 3$. (b) $F = \mathbb{C}$, $n = 2$. (c) See below.
+
+  **Marking.** Many answers to (a) and (b) are correct (a second answer to (a) is given below), and the rule checks properties, not agreement with the answers above: a proposed $(F, n)$ earns the mark in (a) if $1$ is the only $n$-th root of $1$ in $F$ and some element of $F^\ast$ is not an $n$-th power, and in (b) if every element of $F^\ast$ is an $n$-th power and $F$ has an $n$-th root of $1$ other than $1$. The argument in (c) is read by a person.
+
+  Let $\rho : F^\ast \to F^\ast$ be the homomorphism $a \mapsto a^n$. By [[grp.linear.centre-of-gl]], $Z(SL_n(F))$ is isomorphic to the kernel of $\rho$, and by [[grp.linear.psl-inside-pgl]], $\pi(SL_n(F)) = PGL_n(F)$ exactly when $\rho$ is onto. So (a) asks for $\rho$ injective but not onto, and (b) for $\rho$ onto but not injective.
+
+  (a) In $\mathbb{Q}$, $a^3 = 1$ forces $a = 1$, since $x \mapsto x^3$ is strictly increasing on the reals. But $2$ is not the cube of a rational: if $(r/s)^3 = 2$ with $r/s$ in lowest terms, then $r^3 = 2s^3$, so $r$ is even, $r = 2r'$, and $s^3 = 4r'^3$ makes $s$ even, a contradiction. So $\pi(\mathrm{diag}(2, 1, 1)) \notin \pi(SL_3(\mathbb{Q}))$. Another answer: $F = \mathbb{F}_2(t)$, the field of rational functions over $\mathbb{F}_2$, with $n = 2$: there $-1 = 1$, so $a^2 = 1$ means $(a - 1)^2 = 0$ and $a = 1$, while $t$ is not a square, since $(f/g)^2 = t$ with polynomials $f, g$ would give $f^2 = t g^2$, a polynomial of even degree equal to one of odd degree.
+
+  (b) In $\mathbb{C}$, $-I \in Z(SL_2(\mathbb{C}))$, and every complex number is a square.
+
+  (c) If $F$ is finite, $\rho$ maps the finite set $F^\ast$ to itself, so it is injective if and only if it is surjective. Hence $Z(SL_n(F))$ is trivial exactly when $\pi(SL_n(F)) = PGL_n(F)$. Over $\mathbb{F}_q$ both conditions say $\gcd(n, q - 1) = 1$.
+source:
+  path: lessons/groups/linear/03-centres-and-projective-groups.md
+  first: 675
+  last: 700
+solves: x.grp.linear.centres-and-projective-groups.13
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.compare-sizes-to-force-equality]] in (c).'
+references:
+- grp.linear.centre-of-gl
+- grp.linear.eg-real-and-complex-projective-groups
+- grp.linear.false-centre-of-sl-has-order-n
+- grp.linear.false-psl-equals-pgl
+- grp.linear.psl-inside-pgl
+- tech.bezout-on-exponents
+- tech.compare-sizes-to-force-equality
+annotations:
+  technique_note:
+  - '[[tech.compare-sizes-to-force-equality]] in (c).'
+  related_uses:
+  - The power map $x \mapsto x^k$ on a finite group is a bijection when $k$ is coprime to the order, and
+    there [[tech.bezout-on-exponents]] gives its inverse map directly, without the count. The finite case
+    is [[grp.linear.false-psl-equals-pgl]] together with [[grp.linear.false-centre-of-sl-has-order-n]],
+    and the real and complex cases are [[grp.linear.eg-real-and-complex-projective-groups]].

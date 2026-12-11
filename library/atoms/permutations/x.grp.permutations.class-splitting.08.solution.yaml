@@ -1,0 +1,31 @@
+id: x.grp.permutations.class-splitting.08.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answer.** $n = 7$, with $x = (1\,2\,3\,4\,5\,6\,7)$.
+
+  By [[grp.permutations.conjugate-to-inverse-in-an]], an element of $A_n$ fails to be conjugate to its inverse exactly when its cycle type has odd, pairwise distinct parts and an odd number of them are $\equiv 3 \pmod 4$.
+
+  *$n = 5$.* The only type with distinct odd parts is $5$, and $5 \equiv 1$: none.
+  *$n = 6$.* The only one is $5, 1$, and $5 \equiv 1$ and $1 \equiv 1 \pmod 4$: none.
+  *$n = 7$.* The only one is $7$, and $7 \equiv 3$: one part. So every $7$-cycle works.
+
+  Directly for $x = (1\,2\,3\,4\,5\,6\,7)$: the permutation reversing the cycle fixes $1$ and swaps $2 \leftrightarrow 7$, $3 \leftrightarrow 6$, $4 \leftrightarrow 5$, so it is $(2\,7)(3\,6)(4\,5)$, odd, and it carries $x$ to $(1\,7\,6\,5\,4\,3\,2) = x^{-1}$. The centraliser of $x$ in $S_7$ is $\langle x \rangle$, all even, so every permutation carrying $x$ to $x^{-1}$ is odd.
+source:
+  path: lessons/groups/permutations/08-class-splitting.md
+  first: 621
+  last: 642
+solves: x.grp.permutations.class-splitting.08
+techniques: []
+references:
+- grp.permutations.conjugate-to-inverse-in-an
+- grp.permutations.eg-class-splitting-a4
+annotations:
+  technique_note:
+  - None from the registry. The criterion of the theorem on inverses is applied to the few types with
+    distinct odd parts, and one conjugator is written down.
+  related_uses:
+  - An element conjugate to its inverse is one on which every character of the group takes a real value;
+    that belongs to representation theory and is not in this library. For $A_4$ the answer is already
+    yes, with the $3$-cycles ([[grp.permutations.eg-class-splitting-a4]]).

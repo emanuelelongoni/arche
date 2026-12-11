@@ -1,0 +1,34 @@
+id: grp.abelian.pair-dividing-in-q-and-among-two-power-roots
+kind: comparison
+cluster: abelian
+status: draft
+body: |-
+  **Two groups in which every element can be divided by every positive integer.**
+
+  *Case 1: the rationals under addition.* Take $x \in \mathbb{Q}$ and an integer $n \ge 1$. The equation $ny = x$ has the solution $y = x/n$ in $\mathbb{Q}$, and no other: if $ny = ny'$ then $n(y - y') = 0$, and a product of non-zero rationals is not zero. For instance $6y = \tfrac14$ only for $y = \tfrac1{24}$.
+
+  *Case 2: the complex numbers $z$ with $z^{2^k} = 1$ for some $k \ge 0$, under multiplication.* These are the numbers $e^{2\pi i a/2^k}$ with $a$ an integer; a product of two of them is another, and so is an inverse, so they form a group $\mu_{2^\infty}$. It is written multiplicatively, so "$n$ times $y$" becomes $y^n$. Take $x = i = e^{2\pi i/4}$.
+
+  - *Square roots.* $y^2 = i$ for $y = e^{2\pi i/8}$ and for $y = e^{2\pi i \cdot 5/8} = -e^{2\pi i/8}$. Both lie in $\mu_{2^\infty}$, and a complex number other than $0$ has only two square roots. So $i$ has exactly two square roots in the group.
+  - *Cube roots.* The three complex cube roots of $i$ are $e^{2\pi i/12}$, $e^{2\pi i \cdot 5/12}$ and $e^{2\pi i \cdot 9/12} = -i$. Only the last lies in $\mu_{2^\infty}$: the other two have order $12$, which is not a power of $2$. So $i$ has exactly one cube root in the group, namely $-i$; indeed $(-i)^3 = i$.
+  - *Sixth roots.* The elements $y$ of the group with $y^6 = i$ are the two square roots of $-i$, which are $e^{2\pi i \cdot 3/8}$ and $e^{2\pi i \cdot 7/8}$.
+
+  For contrast: in $\mathbb{Z}$ the equation $2y = 1$ has no solution, and in the cyclic group $\mu_8$ of eighth roots of unity the element $e^{2\pi i/8}$ has no square root, since a square root would have order $16$.
+
+  **Prompt.** In both groups every equation "$n$ times $y$ equals $x$" has a solution. In Case 1 it has exactly one. In Case 2, how many solutions did the three equations have, and how does that number depend on $n$? What property of the group in Case 1 is missing in Case 2?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  In both groups the map "multiply by $n$" (in Case 2, "raise to the power $n$") is surjective for every $n \ge 1$. That is the property this lesson studies; a group that has it is called divisible. $\mathbb{Z}$ and $\mu_8$ do not have it.
+
+  The number of solutions is the size of the kernel of that map, because two solutions of one equation differ by an element of the kernel. In $\mathbb{Q}$ the kernel is $0$: no non-zero element has finite order. In $\mu_{2^\infty}$ every element has finite order, and the kernel of $y \mapsto y^n$ is the set of $n$-th roots of unity of $2$-power order: $\lbrace 1, -1 \rbrace$ for $n = 2$ and $n = 6$, and $\lbrace 1 \rbrace$ for $n = 3$. In general it has $2^v$ elements, where $2^v$ is the largest power of $2$ dividing $n$.
+
+  The two groups are the two kinds of building block of the lesson: $\mathbb{Q}$, which is divisible and torsion-free, and the groups of $p$-power roots of unity, which are divisible and $p$-primary. The structure theorem at the end says that every divisible group is a direct sum of copies of these.
+
+  </details>
+source:
+  path: lessons/groups/abelian/11-divisible.md
+  first: 116
+  last: 141
+references: []

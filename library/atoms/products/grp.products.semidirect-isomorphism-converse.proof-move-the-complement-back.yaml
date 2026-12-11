@@ -1,0 +1,70 @@
+id: grp.products.semidirect-isomorphism-converse.proof-move-the-complement-back
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof of the converse: move the complement back.**
+
+  *Idea.* An isomorphism that respects both factors is a pair $(\alpha, \beta)$, by part 2 of the criterion. For coprime orders $\widehat{N}$ is respected for free, because it is the set of elements whose order divides $|N|$. The image of $\widehat{H}$ is some complement; if it is conjugate to $\widehat{H}$, follow the isomorphism by that conjugation and both factors are respected.
+
+  *Part 1.* Let $g \in G'$ with $g\, \theta(\widehat{H})\, g^{-1} = \widehat{H}$, and let $\theta'(u) = g\, \theta(u)\, g^{-1}$. This is the composite of $\theta$ with an inner automorphism of $G'$, so it is an isomorphism $G \to G'$. Since $\widehat{N}$ is normal in $G'$ (part 1 of [[grp.products.semidirect-structure]]), $\theta'(\widehat{N}) = g \widehat{N} g^{-1} = \widehat{N}$. And $\theta'(\widehat{H}) = \widehat{H}$ by the choice of $g$. By part 2 of [[grp.products.semidirect-isomorphism-criterion]], $\theta'(n, h) = (\alpha(n), \beta(h))$ for automorphisms $\alpha$, $\beta$ satisfying $(\mathrm{E})$. So $\varphi \sim \psi$.
+
+  *Part 2.* Let $u = (n, h) \in G$ with $u^{|N|} = e$. The projection $\pi : G \to H$, $(n, h) \mapsto h$, is a homomorphism (part 4 of [[grp.products.semidirect-structure]]), so $h^{|N|} = \pi(u)^{|N|} = e$. Also $h^{|H|} = e$ ([[grp.cosets.lagrange]]). As $\gcd(|N|, |H|) = 1$ there are integers $a, b$ with $a|N| + b|H| = 1$, and then $h = (h^{|N|})^a (h^{|H|})^b = e$. So $u \in \widehat{N}$. Conversely every element of $\widehat{N}$, a group of order $|N|$, satisfies $u^{|N|} = e$. So $\widehat{N}$ is the set of solutions of $u^{|N|} = e$ in $G$; the same argument applies in $G'$. An isomorphism $\theta : G \to G'$ maps the solutions of $u^{|N|} = e$ in $G$ bijectively onto those in $G'$, since $\theta(u)^{|N|} = \theta(u^{|N|})$ and $\theta$ is injective. So $\theta(\widehat{N}) = \widehat{N}$.
+
+  *Part 3.* If $\varphi \sim \psi$ the products are isomorphic by part 1 of [[grp.products.semidirect-isomorphism-criterion]]; this half needs no hypothesis. For the other half let $\theta : G \to G'$ be an isomorphism. By part 2, $\theta(\widehat{N}) = \widehat{N}$. The subgroup $\theta(\widehat{H})$ is a complement of $\widehat{N}$ in $G'$: $\theta(\widehat{H}) \cap \widehat{N} = \theta(\widehat{H} \cap \widehat{N}) = \lbrace e \rbrace$ and $\widehat{N}\, \theta(\widehat{H}) = \theta(\widehat{N} \widehat{H}) = \theta(G) = G'$, using that $\theta$ is a bijective homomorphism and that $\widehat{H}$ is a complement of $\widehat{N}$ in $G$ (part 3 of [[grp.products.semidirect-structure]]). By hypothesis all complements of $\widehat{N}$ in $G'$ are conjugate, and $\widehat{H}$ is one of them; so $\theta(\widehat{H})$ is conjugate to $\widehat{H}$. Part 1 gives $\varphi \sim \psi$.
+
+  *Part 4.* Let $|H| = p^k$ with $p$ prime. If $k = 0$, the only complement of $\widehat{N} = G'$ is the trivial subgroup. Let $k \ge 1$; then $p$ does not divide $|N|$, by coprimality. A complement $C$ of $\widehat{N}$ in $G'$ is isomorphic to $G'/\widehat{N} \cong H$ ([[grp.products.complements-are-isomorphic]]), so $|C| = p^k$, while $|G'| = |N|\, p^k$ with $p$ not dividing $|N|$. So the complements are Sylow $p$-subgroups of $G'$, and any two Sylow $p$-subgroups are conjugate ([[grp.sylow.conjugacy]]). $\blacksquare$
+
+
+
+  *Only one proof is given.* The statement has one natural idea, and the two things it needs (a copy of $N$ that every isomorphism respects, and conjugate complements) are needed separately. Part 1 is stated without coprimality so that it can be used when the two are obtained in another way. The argument of [[grp.products.false-conjugate-images-infinite-cyclic]] is a variant: there $\widehat{N}$ is the set of elements of finite order, and the image of the generator of $\widehat{H}$ is followed directly.
+source:
+  path: lessons/groups/products/12-semidirect-isomorphism-criterion.md
+  first: 409
+  last: 427
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.products.semidirect-isomorphism-criterion]] (both parts), [[grp.products.semidirect-structure]],
+    [[grp.products.complement]], [[grp.products.complements-are-isomorphic]], [[grp.cosets.lagrange]],
+    [[grp.sylow.conjugacy]]; [[tech.show-normal-by-uniqueness]] for part 2.'
+- atom: grp.products.complement
+  citation: '[[grp.products.semidirect-isomorphism-criterion]] (both parts), [[grp.products.semidirect-structure]],
+    [[grp.products.complement]], [[grp.products.complements-are-isomorphic]], [[grp.cosets.lagrange]],
+    [[grp.sylow.conjugacy]]; [[tech.show-normal-by-uniqueness]] for part 2.'
+- atom: grp.products.complements-are-isomorphic
+  citation: '[[grp.products.semidirect-isomorphism-criterion]] (both parts), [[grp.products.semidirect-structure]],
+    [[grp.products.complement]], [[grp.products.complements-are-isomorphic]], [[grp.cosets.lagrange]],
+    [[grp.sylow.conjugacy]]; [[tech.show-normal-by-uniqueness]] for part 2.'
+- atom: grp.products.semidirect-isomorphism-criterion
+  citation: '[[grp.products.semidirect-isomorphism-criterion]] (both parts), [[grp.products.semidirect-structure]],
+    [[grp.products.complement]], [[grp.products.complements-are-isomorphic]], [[grp.cosets.lagrange]],
+    [[grp.sylow.conjugacy]]; [[tech.show-normal-by-uniqueness]] for part 2.'
+- atom: grp.products.semidirect-structure
+  citation: '[[grp.products.semidirect-isomorphism-criterion]] (both parts), [[grp.products.semidirect-structure]],
+    [[grp.products.complement]], [[grp.products.complements-are-isomorphic]], [[grp.cosets.lagrange]],
+    [[grp.sylow.conjugacy]]; [[tech.show-normal-by-uniqueness]] for part 2.'
+- atom: grp.sylow.conjugacy
+  citation: '[[grp.products.semidirect-isomorphism-criterion]] (both parts), [[grp.products.semidirect-structure]],
+    [[grp.products.complement]], [[grp.products.complements-are-isomorphic]], [[grp.cosets.lagrange]],
+    [[grp.sylow.conjugacy]]; [[tech.show-normal-by-uniqueness]] for part 2.'
+- atom: tech.show-normal-by-uniqueness
+  citation: '[[grp.products.semidirect-isomorphism-criterion]] (both parts), [[grp.products.semidirect-structure]],
+    [[grp.products.complement]], [[grp.products.complements-are-isomorphic]], [[grp.cosets.lagrange]],
+    [[grp.sylow.conjugacy]]; [[tech.show-normal-by-uniqueness]] for part 2.'
+legacy_target: grp.products.semidirect-isomorphism-converse
+references:
+- grp.cosets.lagrange
+- grp.products.complement
+- grp.products.complements-are-isomorphic
+- grp.products.false-conjugate-images-infinite-cyclic
+- grp.products.semidirect-isomorphism-criterion
+- grp.products.semidirect-structure
+- grp.sylow.conjugacy
+- tech.show-normal-by-uniqueness
+annotations:
+  uses_note:
+  - '[[grp.products.semidirect-isomorphism-criterion]] (both parts), [[grp.products.semidirect-structure]],
+    [[grp.products.complement]], [[grp.products.complements-are-isomorphic]], [[grp.cosets.lagrange]],
+    [[grp.sylow.conjugacy]]; [[tech.show-normal-by-uniqueness]] for part 2.'
+  packaging:
+  - Direct.

@@ -1,0 +1,19 @@
+id: grp.pgroups.false-extraspecial-of-order-p-fourth
+kind: refuted-claim
+cluster: pgroups
+status: draft
+body: |-
+  **False statement.** "There is an extraspecial group of order $p^4$."
+
+  *Why it is tempting.* There are groups of order $p^4$ with centre of order $p$ ($D_8$ for $p = 2$), and groups of order $p^4$ with derived subgroup of order $p$ ($C_2 \times D_4$); one expects some group to have both. Extraspecial groups of order $p^3$ and $p^5$ exist.
+
+  *Witness that it is false.* No group can be the witness: by [[grp.pgroups.extraspecial-symplectic-form]] the order of an extraspecial group is $p^{1+2n}$, an odd power of $p$. For $p = 2$ this can be seen on the list. There are nine non-abelian groups of order $16$ ([[grp.pgroups.order-16-list]]): $D_8$, the semidihedral group $SD_{16}$, $Q_{16}$, the modular group $M_{16}$, $C_2 \times D_4$, $C_2 \times Q_8$, $C_4 \circ D_4$, $C_4 \rtimes C_4$ and $(C_4 \times C_2) \rtimes C_2$. The script builds nine pairwise non-isomorphic non-abelian groups of order $16$ of these shapes and finds that in each the centre or the derived subgroup has order $4$: for $D_8$, $SD_{16}$, $Q_{16}$ the derived subgroup, and for the other six the centre.
+
+  *The step that fails.* "Centre of order $p$" and "derived subgroup of order $p$" pull in opposite directions at order $p^4$. If both held, then $G' = Z(G)$ (a normal subgroup of order $p$ is central), $G$ would be extraspecial (Exercise 4), and $G/Z$ would be a space of dimension $3$ with a non-degenerate alternating form; but such a form needs even dimension.
+source:
+  path: lessons/groups/pgroups/13-extraspecial.md
+  first: 619
+  last: 627
+references:
+- grp.pgroups.extraspecial-symplectic-form
+- grp.pgroups.order-16-list

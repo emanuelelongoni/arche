@@ -1,0 +1,262 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.permutations.conjugacy",
+    "title": "Conjugacy in S_n: relabelling, cycle type and centralisers",
+    "cluster": "grp.permutations",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.cosets.conjugate",
+        "reason": "Conjugate elements and conjugacy classes are defined there, with the fact that conjugacy is an equivalence relation; every statement of this lesson is about them."
+      },
+      {
+        "id": "grp.cosets.conjugation-preserves-structure",
+        "reason": "The proof of the relabelling formula passes from one cycle to a product of cycles using that conjugation by a fixed element respects products; Exercises 12(b), 19 and 20 use the same fact, and 12(b) also that conjugate elements have the same order."
+      },
+      {
+        "id": "grp.cosets.centraliser",
+        "reason": "The centraliser C_G(x) and the fact that it is a subgroup are used in the theorems on centralisers and in the coset description of all conjugators."
+      },
+      {
+        "id": "grp.cosets.centre",
+        "reason": "The theorem on the centre of S_n is about Z(S_n), defined as the set of elements commuting with every element."
+      },
+      {
+        "id": "grp.cosets.class-of-central-element",
+        "reason": "Proof B that Z(S_n) is trivial, and Exercise 6(b), use that an element is central exactly when its conjugacy class has one element."
+      },
+      {
+        "id": "grp.cosets.class-size-is-index",
+        "reason": "Proof B of the centraliser formula, the counting proof for an n-cycle, part 2 of the corollary on distinct cycle lengths, Proof B on the centre and the solutions of Exercises 4 and 13 use that the class of x has [G : C_G(x)] elements."
+      },
+      {
+        "id": "grp.cosets.index",
+        "reason": "Class sizes are indices of centralisers."
+      },
+      {
+        "id": "grp.cosets.lagrange",
+        "reason": "Turns an index [S_n : C] into n!/|C| in the counting proofs (Proof B of the centraliser formula, Proof B for a long cycle, part 2 of the corollary on distinct cycle lengths, Proof B on the centre) and in Exercise 20, and rules out subsets of the wrong size in Exercise 15."
+      },
+      {
+        "id": "grp.permutations.cycle",
+        "reason": "Cycles, supports and fixed points are the objects that conjugation relabels."
+      },
+      {
+        "id": "grp.permutations.cycle-decomposition",
+        "reason": "Part 3 of the relabelling proof, the proof of the conjugacy criterion, Proof A of the centraliser formula and the proof on coprime powers use that the disjoint cycle decomposition is unique up to the order of the factors."
+      },
+      {
+        "id": "grp.permutations.disjoint-permutations-commute",
+        "reason": "The proof on coprime powers raises a product of disjoint cycles to a power factor by factor; Proof A of the centraliser formula (the subgroup R), the corollary on distinct cycle lengths, step 4 of Exercise 7 and the solutions of Exercises 11, 18 and 21 use that permutations with disjoint supports commute."
+      },
+      {
+        "id": "grp.permutations.cycle-type",
+        "reason": "The conjugacy criterion is stated in terms of cycle type, with fixed points counted as parts of size 1."
+      },
+      {
+        "id": "grp.permutations.count-by-cycle-type",
+        "reason": "Proof B of the centraliser formula, the counting proof for an n-cycle and the solutions of Exercises 20(b) and 22 use the number n! / prod i^(m_i) m_i! of permutations of a given type."
+      },
+      {
+        "id": "grp.permutations.power-of-a-cycle",
+        "reason": "The proof that sigma is conjugate to its coprime powers uses that the k-th power of an l-cycle is one l-cycle when gcd(k, l) = 1; the counting proof for an n-cycle and Exercise 20 use that a k-cycle has order k; Exercise 12(c) uses the general case, that the square of a cycle of even length 2l is two cycles of length l."
+      },
+      {
+        "id": "grp.permutations.order-from-cycle-type",
+        "reason": "The proof on coprime powers uses that every cycle length divides the order; Exercise 16 compares the order, the lcm of the cycle lengths, with the order of the centraliser; Exercise 4 reads the orders off the cycle types; Exercise 21 uses that a product of disjoint transpositions has order 2."
+      },
+      {
+        "id": "grp.permutations.sign",
+        "reason": "Forward reference: the sign is lesson 05 of this cluster, after this one. Part 3 of the corollary on distinct cycle lengths and its proof use that the sign is a homomorphism. Exercise 7 does not need this entry: its preamble states the parity facts it uses."
+      },
+      {
+        "id": "grp.permutations.even-and-odd",
+        "reason": "Forward reference, as for the sign: part 3 of the corollary on distinct cycle lengths speaks of even permutations and of A_n, the set of them."
+      },
+      {
+        "id": "grp.permutations.sign-of-a-cycle",
+        "reason": "Forward reference, as for the sign: the proof of part 3 of the corollary on distinct cycle lengths uses that a cycle of odd length is even."
+      },
+      {
+        "id": "grp.foundations.order-of-power",
+        "reason": "Exercise 12(b) uses that sigma^k has order m / gcd(k, m) when sigma has order m."
+      },
+      {
+        "id": "grp.foundations.generators-of-cyclic",
+        "reason": "Exercise 19 uses that the generators of a cyclic group of order m are the powers with exponent coprime to m; Exercise 20 also uses that there are phi(k) of them."
+      },
+      {
+        "id": "grp.foundations.units-mod-n",
+        "reason": "Exercise 20 states the order of the normaliser with Euler's phi, the number of residues modulo k coprime to k, defined there."
+      },
+      {
+        "id": "grp.cosets.normal-subgroup",
+        "reason": "Exercise 15 uses that a normal subgroup contains every conjugate of each of its elements, so it is a union of conjugacy classes."
+      },
+      {
+        "id": "grp.cosets.normaliser",
+        "reason": "Exercises 14 and 20 are about the normaliser N_G(H) of a subgroup, defined there."
+      },
+      {
+        "id": "grp.cosets.conjugates-of-subgroup-count",
+        "reason": "Exercise 14 uses that a subgroup H of G has [G : N_G(H)] conjugates, to find the order of the normaliser from the number of conjugates; Exercise 20 uses it in the other direction."
+      }
+    ],
+    "techniques": [
+      "tech.conjugate-by-relabelling",
+      "tech.fibres-are-cosets",
+      "tech.count-by-successive-choices",
+      "tech.compare-sizes-to-force-equality",
+      "tech.count-two-ways",
+      "tech.build-normal-subgroups-from-classes",
+      "tech.act-by-conjugation-on-subgroups",
+      "tech.transport-structure-along-an-isomorphism",
+      "tech.realise-inside-a-concrete-group",
+      "tech.tabulate-and-guess"
+    ],
+    "connections": [
+      {
+        "from": "grp.permutations.conjugacy-is-cycle-type",
+        "rel": "uses",
+        "to": "grp.permutations.conjugation-relabels",
+        "reason": "One direction of the criterion is the relabelling formula; the other builds the conjugator and checks it with the same formula."
+      },
+      {
+        "from": "grp.permutations.conjugation-relabels",
+        "rel": "same-idea-as",
+        "to": "grp.permutations.sym-depends-only-on-cardinality",
+        "reason": "Conjugating by sigma is the isomorphism Sym(X) -> Sym(X), rho -> sigma rho sigma^-1, induced by the bijection sigma of X onto itself, so it renames the points and keeps the shape."
+      },
+      {
+        "from": "grp.permutations.centraliser-of-permutation",
+        "rel": "equivalent-to",
+        "to": "grp.permutations.count-by-cycle-type",
+        "reason": "Given the conjugacy criterion and |class| times |centraliser| = n!, each formula gives the other; Proof A of the centraliser formula does not use the count, so it proves the count again."
+      },
+      {
+        "from": "grp.permutations.class-splitting-in-an",
+        "rel": "uses",
+        "to": "grp.permutations.centraliser-of-permutation",
+        "reason": "For n >= 2, a class of S_n inside A_n splits exactly when the centraliser in S_n contains no odd permutation, which is read off from the generators R and W of the centraliser."
+      },
+      {
+        "from": "grp.permutations.conjugacy-is-cycle-type",
+        "rel": "contrasts-with",
+        "to": "grp.permutations.class-splitting-in-an",
+        "reason": "In S_n the cycle type decides conjugacy; in A_n it does not, since the conjugator built by aligning cycles may be odd."
+      },
+      {
+        "from": "grp.permutations.aut-of-sn",
+        "rel": "uses",
+        "to": "grp.permutations.centre-of-sn",
+        "reason": "For n >= 3 the centre is trivial, so conjugation gives an injective map from S_n to its group of inner automorphisms."
+      },
+      {
+        "from": "grp.permutations.centraliser-of-n-cycle",
+        "rel": "specialises",
+        "to": "grp.permutations.centraliser-of-permutation",
+        "reason": "For an n-cycle, or an (n-1)-cycle with n >= 3, the formula gives n or n - 1, the order of the cyclic subgroup generated."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/conjugacy.py"
+      ],
+      "attack": {
+        "date": "2026-12-05",
+        "objections": 25,
+        "open": 0,
+        "note": "two rounds: round 1 read the whole lesson (12 objections: 1 error, 3 gap, 3 unclear, 5 nit); round 2 examined 23 units (those changed or added after round 1 and the error and gap units), the assumes reasons and the Connections section (13 objections: 2 error, 4 unclear, 7 nit); all fixed; nothing disputed"
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 89,
+      "last": 95,
+      "text": "# Conjugacy in $S_n$: relabelling, cycle type and centralisers\n\nThroughout, permutations compose right to left: $(\\sigma\\tau)(i) = \\sigma(\\tau(i))$. The conjugate of $\\tau$ by $\\sigma$ is $\\sigma\\tau\\sigma^{-1}$, and two elements are conjugate in a group $G$ when one is a conjugate of the other by an element of $G$ ([[grp.cosets.conjugate]]). The cycle type of a permutation counts its fixed points as cycles of length $1$ ([[grp.permutations.cycle-type]]).\n\n## Two cases first"
+    },
+    {
+      "first": 126,
+      "last": 127,
+      "text": "## Statements"
+    },
+    {
+      "first": 178,
+      "last": 179,
+      "text": "## Proofs"
+    },
+    {
+      "first": 362,
+      "last": 363,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 468,
+      "last": 469,
+      "text": "## Exercises"
+    },
+    {
+      "first": 1060,
+      "last": 1135,
+      "text": "## Techniques in this lesson\n\n**[[tech.conjugate-by-relabelling]]: compute a conjugate by renaming the entries; conjugate one permutation into another by aligning cycles.** This is the move of the lesson. Used in the pair, in the proofs of [[grp.permutations.conjugacy-is-cycle-type]] and of the centraliser formula (Proof A), in the example of all conjugators, and in Exercises 1, 2, 3, 6, 8, 10, 11 and 14. Where else: [[grp.permutations.generators-of-sn]], [[grp.permutations.an-simple]], [[grp.permutations.class-splitting-in-an]], [[grp.permutations.aut-of-sn]].\n\n**[[tech.fibres-are-cosets]]: the elements with a given effect form a coset.** The conjugators from $\\tau$ to $\\rho$ form a left coset of $C_{S_n}(\\tau)$ (part 3 of the conjugacy criterion); this gives Proof B of the centraliser formula, and is used in Exercises 3, 6(d) and 20. Where else: [[grp.actions.transporter-is-coset]], [[grp.homs.first-isomorphism]], [[grp.permutations.splitting-by-centraliser]].\n\n**[[tech.count-by-successive-choices]]: build the object a piece at a time and multiply the options.** Proof A of the centraliser formula chooses first how the cycles are shuffled and then how far each is rotated. Where else: [[grp.permutations.order-of-sn.proof-choose-images-one-at-a-time]], [[grp.permutations.count-by-cycle-type.proof-choose-the-cycles-in-turn]], [[grp.linear.order-of-gl]].\n\n**[[tech.compare-sizes-to-force-equality]]: prove an inclusion, and let the count do the rest.** Proof B of the long-cycle theorem ($\\langle\\alpha\\rangle \\le C_{S_n}(\\alpha)$, both of order $n$) and Exercise 16. Where else: [[grp.permutations.s4-modulo-v4]], [[grp.cosets.product-formula]].\n\n**[[tech.count-two-ways]]: count one set in two ways.** Proof B of the centraliser formula counts the class of $\\tau$ by its cycle type and as an index; Exercise 13 counts commuting pairs by their first entry and by class. Where else: [[grp.actions.orbit-counting]], [[grp.cosets.commuting-probability]].\n\n**[[tech.build-normal-subgroups-from-classes]]: a normal subgroup is a union of classes whose total size divides the order.** Exercise 15. Where else: [[grp.permutations.normal-subgroups-of-s4]], [[grp.permutations.a5-simple]].\n\n**[[tech.act-by-conjugation-on-subgroups]]: the number of conjugates of a subgroup is the index of its normaliser.** Exercises 14 and 20. Where else: [[grp.sylow.counting]], [[grp.permutations.classes-of-a5]].\n\n**[[tech.transport-structure-along-an-isomorphism]]: conjugation carries a statement across.** Exercise 19, where conjugation carries a generator of one cyclic subgroup to a generator of its conjugate. Where else: [[grp.permutations.sym-depends-only-on-cardinality]], [[grp.cosets.centraliser-of-conjugate]].\n\n**[[tech.realise-inside-a-concrete-group]]: model a cycle as $x \\mapsto x + 1$ modulo $k$.** Exercise 18, where the model shows each cycle to be a product of two reflections, and Exercise 20, where it shows the normaliser of a $k$-cycle to act as the affine maps modulo $k$. Where else: [[grp.permutations.power-of-a-cycle]], [[grp.zoo.f20]].\n\n**[[tech.tabulate-and-guess]]: tabulate small cases and conjecture.** Exercise 17. Where else: [[grp.permutations.involution-recurrence]], [[grp.permutations.landau-function]].\n\nExercises 4, 5, 7, 9, 12, 21 and 22 use none of these techniques; each says so in its solution, with what it does instead.\n\n## Connections\n\n- **What this lesson uses.** Conjugates, conjugacy classes, centralisers and the centre from [[grp.cosets.conjugate]], [[grp.cosets.centraliser]] and [[grp.cosets.centre]]; the fact that a class has $[G : C_G(x)]$ elements ([[grp.cosets.class-size-is-index]]); and from the earlier lessons of this cluster the disjoint cycle decomposition ([[grp.permutations.cycle-decomposition]]), the cycle type and the count of permutations of each type ([[grp.permutations.count-by-cycle-type]]), and the powers of a cycle ([[grp.permutations.power-of-a-cycle]]); Lagrange's theorem ([[grp.cosets.lagrange]]) in the counting proofs; and, for Exercises 12, 14, 15, 19 and 20, normalisers and the number of conjugates of a subgroup ([[grp.cosets.normaliser]], [[grp.cosets.conjugates-of-subgroup-count]]), normal subgroups ([[grp.cosets.normal-subgroup]]), the order of a power ([[grp.foundations.order-of-power]]), the generators of a cyclic group ([[grp.foundations.generators-of-cyclic]]) and Euler's $\\varphi$ ([[grp.foundations.units-mod-n]]). The sign, from the later [[lesson.grp.permutations.sign]], is used by part 3 of [[grp.permutations.centraliser-distinct-cycle-lengths]] and its proof, which the front matter lists among the assumptions, and by Exercise 7, whose preamble states the parity facts it needs (every permutation is even or odd and not both, a transposition is odd, a $3$-cycle is even, and how parities multiply). No other statement, proof or solution of the lesson uses it; [[lesson.grp.permutations.sign]] in turn does not use part 3 of the corollary.\n- **What it is the same idea as.** The relabelling formula is the special case $X = Y$ of [[grp.permutations.sym-depends-only-on-cardinality]]: a bijection of the underlying set renames the points and so carries each permutation to one of the same shape. The conjugacy criterion has the same form as the classification of square matrices up to similarity by a canonical form ([[tech.classify-matrices-by-canonical-form]]): an invariant that is preserved by conjugation and, conversely, decides it.\n- **Equivalent pairs.** The centraliser formula and the count by cycle type each follow from the other, given the criterion and $|\\text{class}| \\cdot |C| = n!$. Proof A of the centraliser formula is independent of the count, so it proves the count again.\n- **What uses it.** The conjugacy classes of $A_n$ ([[grp.permutations.class-splitting-in-an]], which needs the structure $R W$ of the centraliser and part 3 of the corollary on distinct lengths), the normal subgroups of $S_4$ and the simplicity of $A_5$ (through [[grp.permutations.normal-iff-union-of-classes]]), the generation of $S_n$ by conjugating one transposition ([[grp.permutations.generators-of-sn]]), and the automorphisms of $S_n$ ([[grp.permutations.aut-of-sn]], which needs the trivial centre to see $S_n$ inside its own automorphism group, and the class sizes to see that transpositions go to transpositions).\n- **What it contrasts with.** In $S_n$ the cycle type decides conjugacy; in a subgroup it does not ([[grp.permutations.false-same-type-conjugate-in-a-subgroup]]), and in $A_n$, for $n \\ge 2$, it fails exactly for the types with distinct odd parts. Equal order or equal class size does not decide conjugacy either ([[grp.permutations.false-same-order-conjugate]], [[grp.permutations.eg-conjugacy-equal-class-sizes-in-s6]]).\n- No connection outside group theory was looked for, beyond the remark on matrices.\n\n## Check record\n\n**Written.** By one agent on 4 December 2026, from the blueprint entry for this lesson. Exercises 20, 21 and 22 were added on 5 December 2026, after the first attack, to cover the normaliser of the subgroup generated by a $k$-cycle for general $k \\le n$, the factorisation into two elements of order exactly $2$ with its condition $n \\ge 4$, and three counts of conjugates.\n\n**Script.** `checks/conjugacy.py` composes right to left, and checks that convention at the start against a product worked by hand. It asserts every concrete claim of the units marked `script`: the pair (the two tables and both conjugates); the six examples (the classes of $S_4$, the six conjugators and their alignments, the three centralisers with their $R$ and $W$, the centraliser of $(1\\,2\\,3)(4\\,5\\,6\\,7)$ and the powers $s^4$, $s^9$, the two classes of size $15$ in $S_6$); the witnesses of the seven false statements; and the answers to Exercises 1 to 7, 12 to 17 and 20 to 22, including the ten conjugators of Exercise 3, the table of Exercise 4, the conjugacy claims inside $D$, $V$ and $A_4$ of Exercise 6, the commuting proportions of Exercise 13 by direct count, the two normalisers of Exercise 14, the smallest $n$ of Exercise 16 together with the criterion for $n \\le 7$, the table and the competing centraliser orders of Exercise 17, the orders $40$ and the count $126$ of Exercise 20(b), the witnesses of Exercise 21(b) and (c), and the three counts of Exercise 22 (the two in $S_8$ also by brute force over $S_8$).\n\nIt also checks, for small $n$ only, instances of general statements, which do not earn the mark `script`: the relabelling formula and the conjugacy criterion for every pair of elements of $S_n$ with $n \\le 6$; the number of classes, the centraliser formula and the centre for $n \\le 6$; the factorisation $C = R W$ for every element of $S_6$; the corollary on distinct lengths, with its part 3, for $n \\le 7$; the long-cycle theorem for $n \\le 7$; the inequality of Proof B on the centre for $n \\le 7$, with the strict bound for $3 \\le n \\le 7$ and the equality for $(1\\,2)$ in $S_2$; coprime powers for $n \\le 6$; the three cases of Exercise 10 on every element of $S_n$ for $3 \\le n \\le 6$; the case $(1\\,2\\,3\\,4)$ in $S_6$ of Exercise 11; the table of Exercise 17 for $3 \\le n \\le 12$; the two involutions of Exercise 18 for every element of $S_n$ with $n \\le 6$; Exercise 19 for $n \\le 5$; the formula and the description of the normaliser in Exercise 20(a) for every $1 \\le k \\le n \\le 6$; and the construction of Exercise 21(a), with both factors of order exactly $2$, on every element of $S_n$ for $4 \\le n \\le 7$. After round 2 it also asserts: that $A_3$ is abelian and its two $3$-cycles are not conjugate in it, while $A_4$ is not abelian (Exercise 6, Where else); the lower bound $n!/\\prod_i (i m_i)!$ on class sizes for $n \\le 8$, its value $\\binom{n}{2}$ for a transposition, and that $S_1$ and $S_2$ are abelian (Proof B on the centre and its comparison); $A_1 = S_1$ (the remark after the corollary); for $2 \\le n \\le 6$, that an even $\\sigma$ with $C_{S_n}(\\sigma) = \\langle\\sigma\\rangle$ commutes with no odd permutation and its class splits into two classes of $A_n$ (Exercise 16, Where else); the full lists of class sizes for $n = 3, 6, 7$ against a count over the whole group (Exercise 17(a)); and, for Exercise 18's Where else, the equivalence of the two descriptions of a strongly real element on every element of $S_n$ with $n \\le 5$, and that every element of the dihedral group $\\langle (1\\,2\\,\\dots\\,n), i \\mapsto n + 1 - i \\rangle$ is a product of two elements of order at most $2$ for $3 \\le n \\le 7$. The theorems, the proofs and Exercises 8 to 11, 18 and 19 are not marked `script`.\n\n**Attack, round 1 (2026-12-05).** A second agent, given only the text, read the whole lesson, re-derived the proofs and solutions, and recomputed every concrete claim with its own script, composing right to left; it found every computation correct, including the flawed step of Exercise 7 and the order of the lines of Exercise 8. It raised the twelve objections below: 1 *error*, 3 *gap*, 3 *unclear*, 5 *nit*. Every unit was examined. Units unchanged, or changed only as the objections asked, are marked `attacked`. Proof A of the centraliser formula ([[grp.permutations.centraliser-of-permutation.proof-count-the-self-alignments]]) was marked `none`: the fix of objection 2 added a step of new reasoning (on the fixed points of $\\sigma\\tau\\sigma^{-1}$) that round 1 did not see. Exercises 20, 21 and 22, added after round 1, were marked `script` and had not been attacked. (Round 2 then examined all four; see below.) The front matter, the Techniques section and the Connections section are not units; objections on them were fixed in place.\n\n1. *error*, the paragraph comparing the proofs on the centre (in [[grp.permutations.centre-of-sn.proof-classes-of-size-one]]). \"The centraliser of any $\\sigma \\ne e$ has order strictly less than $n!$\" is false for $n = 2$, where the centraliser of $(1\\,2)$ is $S_2$. Fixed: the sentence now says \"for $n \\ge 3$\" and names the exception; the script asserts both.\n2. *gap*, [[grp.permutations.centraliser-of-permutation.proof-count-the-self-alignments]] and part 2 of [[grp.permutations.centraliser-of-permutation]]. As permutations all $1$-cycles are $e$, so \"equal cycles are rotations\" and \"distinct cycles have disjoint supports\" fail for $k = 1$, and the proof did not determine $\\pi$ on the fixed points. Fixed: part 2 of the theorem and the proof now say that a $1$-cycle $(a)$ is a written symbol recording the fixed point $a$, one per fixed point, with entry set $\\lbrace a \\rbrace$, and that uniqueness is that of the written decomposition with this convention, as in [[grp.permutations.cycle-decomposition]]; the proof adds that the fixed points of $\\sigma\\tau\\sigma^{-1}$ are the images under $\\sigma$ of those of $\\tau$, so the relabelled written cycles are exactly the written cycles of $\\sigma\\tau\\sigma^{-1}$.\n3. *gap*, [[x.grp.permutations.conjugacy.07]] and the Connections bullet \"What this lesson uses\". Step 6 and the witness need \"a transposition is odd\" and \"a $3$-cycle is even\", which the preamble did not state, and the Connections bullet said that only part 3 of the corollary uses the sign. Fixed: the preamble now states both facts with the rules for multiplying parities; the solution cites [[grp.permutations.sign]] and [[grp.permutations.sign-of-a-cycle]] only as the place where they are proved; the Connections bullet names both users of the sign. Part 3 of [[grp.permutations.centraliser-distinct-cycle-lengths]] is not an exercise, so [[grp.permutations.sign]], [[grp.permutations.even-and-odd]] and [[grp.permutations.sign-of-a-cycle]] are now in `assumes`, each marked as a forward reference with its reason; its proof no longer cites [[grp.permutations.cycle-as-transpositions]] (lesson 04) or [[grp.permutations.alternating-group]] (lesson 06), and $A_n$ is defined in the statement as the set of even permutations. The sign lesson cites [[grp.permutations.conjugation-relabels]] and [[grp.permutations.conjugacy-is-cycle-type.proof-align-and-read-off]] but not part 3 of the corollary, so there is no loop.\n4. *gap*, Exercises 12, 14, 15 and 19 ([[x.grp.permutations.conjugacy.12]], [[x.grp.permutations.conjugacy.14]], [[x.grp.permutations.conjugacy.15]], [[x.grp.permutations.conjugacy.19]]). They used results neither assumed nor proved here, and the reason given for [[grp.permutations.order-from-cycle-type]] said that Exercise 12 compares the order with the centraliser, which it does not. Fixed: `assumes` now lists [[grp.foundations.order-of-power]] (Exercise 12(b)), [[grp.cosets.normaliser]] and [[grp.cosets.conjugates-of-subgroup-count]] (Exercise 14, and the new Exercise 20), [[grp.cosets.normal-subgroup]] (Exercise 15) and [[grp.foundations.generators-of-cyclic]] (Exercise 19, and Exercise 20), and also [[grp.foundations.units-mod-n]] for Euler's $\\varphi$ in Exercise 20; each id was checked to be in the blueprint. The reason for [[grp.permutations.order-from-cycle-type]] now names Exercises 4, 16 and 21 and what each uses.\n5. *nit*, the `Uses` lists of four proofs. Fixed: [[grp.cosets.lagrange]] added to [[grp.permutations.centraliser-distinct-cycle-lengths.proof-no-cycles-to-shuffle]] (its part 3 no longer cites [[grp.permutations.alternating-group]]: see objection 3); [[grp.permutations.cycle-decomposition]] added to [[grp.permutations.conjugacy-is-cycle-type.proof-align-and-read-off]] and to [[grp.permutations.conjugate-to-coprime-powers.proof-same-cycle-type]]; for \"an $n$-cycle has order $n$\" in [[grp.permutations.centraliser-of-n-cycle.proof-count-the-n-cycles]], [[grp.permutations.power-of-a-cycle]] is added, whose part 1 states exactly that (it is already assumed).\n6. *unclear*, the remark after [[grp.permutations.conjugate-to-coprime-powers.proof-same-cycle-type]] and [[x.grp.permutations.conjugacy.18]]. The remark said Exercise 18 shows the conjugator \"can be chosen of order at most $2$\", though the reversal $a_i \\mapsto a_{k+1-i}$ already has that order; Exercise 18 called its $s$ \"the explicit conjugator described after the proof\", which it is not. Fixed: the remark says the reversal is its own inverse and that Exercise 18 finds another conjugator of the same kind; Exercise 18 says $s$ is a reversal of the same kind but a different reflection of each cycle, with the instance $(1\\,4)(2\\,3)$ against $(2\\,4)$ for $(1\\,2\\,3\\,4)$, which the script asserts.\n7. *unclear*, the exercises marked `marking=rule` that ask for more than a fixed rule can mark: Exercises 5, 7, 12 and 16. Fixed for Exercises 5 and 16: each statement now says what is marked (the four orders; the number $n$ and the element), and that the description or the criterion is in the solution. Answered for Exercises 7 and 12: section 5 of the format defines `find-flaw` as rule-marked on the step and the reason, and `true-false` as rule-marked on the verdict with the reason in the solution, which is what these two ask. The new Exercises 20 and 21 say what is marked in the same way.\n8. *unclear*, [[x.grp.permutations.conjugacy.16]]. \"The number $1$ is coprime to every number, so at most one fixed point is allowed\" did not follow, since $\\gcd(1, 1) = 1$. Fixed: distinctness of the lengths allows at most one fixed point, and coprimality puts no restriction on it.\n9. *unclear*, [[x.grp.permutations.conjugacy.17]], part (c). The exceptions $n = 3, 4, 6$ lay outside the stated range $n \\ge 7$, and $n = 5$ was left out. Fixed: \"for $n = 5$ and for every $n \\ge 7$\", with $n = 3$ and $n = 4$ (another type is smallest) and $n = 6$ (a tie) stated apart. The nit that parts (a) and (b) named the technique [[tech.tabulate-and-guess]] is also fixed: they now ask for the class sizes and for the largest class, without the words \"tabulate\" and \"conjecture\".\n10. *nit*, [[grp.permutations.centraliser-of-n-cycle.proof-follow-one-point-round-the-cycle]], part 1. \"Since $\\alpha$ moves every point\" was the wrong reason, and false for $n = 1$. Fixed: \"since $a_1, \\dots, a_n$ are all the points\".\n11. *nit*, [[x.grp.permutations.conjugacy.06]], \"Where else\". It said that part (e) shows the class of $V$ does not split and that this is why $V$ is normal in $A_4$. Fixed: $V$ is normal in $S_4$ (Exercise 15(a)), hence in $A_4$, and part (e) is one instance of its class not splitting.\n12. *nit*, three smaller points. (a) The solution of Exercise 7 said \"this was computed\" without saying where; fixed: it names Exercise 6(d). (b) The Techniques section listed Proof A of the centre under [[tech.conjugate-by-relabelling]], but that proof evaluates at one point and relabels nothing; fixed: removed from the list. (c) The comparison after Proof B of the centraliser formula said Proof A extends to \"any set with finitely many cycles\"; fixed: to any set all of whose cycles are finite, the count needing finitely many cycles as well.\n\n**Attack, round 2 (2026-12-05).** A second agent, given only the text, examined the units changed or added after round 1 and the units of the round-1 error and gap objections: [[grp.permutations.centraliser-of-permutation]]; Proof A ([[grp.permutations.centraliser-of-permutation.proof-count-the-self-alignments]]) and Proof B ([[grp.permutations.centraliser-of-permutation.proof-divide-by-the-class-size]], with the comparison); [[grp.permutations.centraliser-distinct-cycle-lengths]] and its proof [[grp.permutations.centraliser-distinct-cycle-lengths.proof-no-cycles-to-shuffle]]; both proofs of the long-cycle theorem, with the comparison; Proof B on the centre ([[grp.permutations.centre-of-sn.proof-classes-of-size-one]], with the comparison); [[grp.permutations.conjugacy-is-cycle-type.proof-align-and-read-off]]; [[grp.permutations.conjugate-to-coprime-powers.proof-same-cycle-type]], with the remark after it; Exercises 5, 6, 7, 12, 14, 15, 16, 17, 18, 19, 20, 21 and 22; the front matter `assumes` reasons; and the Connections section. Its own script, composing right to left, recomputed the answers of Exercises 5, 6, 12(d), 16, 17, 20, 21 and 22 and the conjugator of Exercise 14(b), and the criteria of Exercises 12(c) and 16 for small $n$; it re-derived both proofs of the centraliser formula, the corollary, both long-cycle proofs, Proof B on the centre, the conjugacy criterion and coprime powers, and found no hole in them. It raised the thirteen objections below, numbered 13 to 25 (the attacker's number in brackets): 2 *error*, 4 *unclear*, 7 *nit*. Each was re-derived before it was accepted; all are fixed and none is open. Every unit examined in round 1 or round 2 is now marked `attacked` (with `script` where the script asserts its concrete claims); every change below is a direct fix of an objection on that unit, so no mark was lowered. No unit is disputed.\n\n13. (1) *error*, [[x.grp.permutations.conjugacy.06]], Where else. \"Part (d) is the smallest instance of a class of $S_n$ that splits in $A_n$\" is false: in $A_3$, which is abelian, the two $3$-cycles are already not conjugate. **Fixed:** part (d) is the smallest instance with $A_n$ non-abelian, and the smallest of all is in $A_3$, with a pointer to [[grp.permutations.false-same-type-conjugate-in-an]], whose planned witness is that pair. The script asserts both.\n14. (2) *unclear*, [[grp.permutations.centre-of-sn.proof-classes-of-size-one]], the comparison. The \"more\" claimed for Proof B (for $n \\ge 3$ the centraliser of $\\sigma \\ne e$ has order less than $n!$) was the theorem restated. **Fixed:** the gain is now the quantitative bound the proof gives, $|C_{S_n}(\\sigma)| \\le \\prod_i (i m_i)!$, so the class of $\\sigma$ has at least $n!/\\prod_i (i m_i)!$ elements, which for a transposition is $\\binom{n}{2}$, the exact size. The attacker's longer suggestion, that equality holds for every type with at most one $i$-cycle for each $i \\ge 3$, was not used: it is false (for a $3$-cycle in $S_3$ the bound is $1$ and the class has $2$ elements); the script asserts, for $n \\le 8$, that equality holds only for $e$ and the transpositions, and the text claims only the transposition case.\n15. (3) *nit*, [[grp.permutations.centre-of-sn.proof-classes-of-size-one]]. The proof never concluded the clause $Z(S_n) = S_n$ for $n \\le 2$. **Fixed:** a closing sentence draws it from the equality case.\n16. (4) *unclear*, [[grp.permutations.centraliser-of-permutation.proof-divide-by-the-class-size]], the comparison. \"Finitely many cycles as well\" brought the reader back to a finite set, and for infinitely many cycles the factorisation $R W$ fails with $R$ the subgroup generated by the cycles, which holds only products of finitely many rotations. **Fixed:** only the description $(\\ast)$ is said to generalise; $R W$ needs $R$ to be all products of rotations, and the count needs a finite set. This supersedes the wording of round-1 objection 12(c).\n17. (5) *nit*, [[grp.permutations.centraliser-of-permutation.proof-count-the-self-alignments]]. The Uses line omitted [[grp.cosets.centraliser]], and uniqueness of $u w$ was asserted without showing that an arbitrary $u' w_{\\pi'}$ is the element given by $(\\ast)$ with $\\pi = \\pi'$. **Fixed:** [[grp.cosets.centraliser]] is in Uses, and the proof now computes $u' w_{\\pi'}(a_{j,t}) = a_{\\pi'(j),\\, t + f_{\\pi'(j)}}$ and reads off uniqueness. The factorisation is checked for every element of $S_6$.\n18. (6) *error*, [[x.grp.permutations.conjugacy.18]], Where else. \"Every element is a product of two involutions\", with involution of order exactly $2$ as Exercise 21 defines it, fails in $S_2$ and $S_3$, so \"the symmetric groups are the first examples\" was false. **Fixed:** \"two elements of order at most $2$, equivalently conjugate to its inverse by such an element\"; \"the first examples\" is replaced by \"the symmetric groups are examples, and so are the dihedral groups\". The script asserts the equivalence on every element of $S_n$, $n \\le 5$, and the property for the dihedral groups of degree $3$ to $7$.\n19. (7) *unclear*, [[x.grp.permutations.conjugacy.17]], part (a). It asked for the class sizes but the solution gave only the extremes. **Fixed:** the solution gives the full lists for $n = 3$, $6$ and $7$ ($11$ and $15$ classes for the last two) and points to the example of $S_4$ and Exercise 4 for $n = 4, 5$; the script checks the lists against a count over the whole group.\n20. (8) *nit*, [[x.grp.permutations.conjugacy.17]], part (c). \"The nearest competitors\" is wrong for some $n$: at $n = 8$ the type $2, 2, 2, 2$ has centraliser $384 > 360$, and at $n = 6$ the type $3, 3$ ties $3, 1^3$. **Fixed:** \"Among the competitors are\"; the inequalities stated for the two types were correct and stay.\n21. (9) *nit*, [[x.grp.permutations.conjugacy.07]]. Step 2 and the witness use that every permutation is even or odd and not both, which the preamble did not state (what remained of round-1 objection 3). **Fixed:** the preamble states it; the solution says step 2 uses it and the witness says \"odd, hence not even\"; the Connections bullet repeats the preamble's list.\n22. (10) *unclear*, [[x.grp.permutations.conjugacy.16]], Where else. \"Elements whose centraliser is as small as possible decide class splitting\" misdescribed splitting, which depends on whether $C_{S_n}(\\sigma) \\le A_n$. **Fixed:** \"For $n \\ge 2$, when $C_{S_n}(\\sigma) = \\langle\\sigma\\rangle$ and $\\sigma$ is even, the centraliser lies in $A_n$, so its class splits\", citing the planned [[grp.permutations.splitting-by-centraliser]]. The clause $n \\ge 2$ is added because for $n = 1$ there is no odd permutation and nothing splits. The script asserts the statement for $2 \\le n \\le 6$.\n23. (11) *nit*, the remark after [[grp.permutations.centraliser-distinct-cycle-lengths]] and the Connections bullet \"What it contrasts with\". The type $1$ of $S_1$ has distinct odd parts, but $A_1 = S_1$. **Fixed:** both say \"for $n \\ge 2$\", the remark names the case $n = 1$, and the same clause is added to the reason of the front-matter connection to [[grp.permutations.class-splitting-in-an]], which had the same gap.\n24. (12) *nit*, the front matter `assumes` reasons. The reason for [[grp.permutations.count-by-cycle-type]] named Proof B on the centre, which does not use the count, and left out Exercises 20(b) and 22; several reasons omitted users. **Fixed:** that reason now names Proof B of the centraliser formula, the counting proof for an $n$-cycle and Exercises 20(b) and 22; the reasons for [[grp.cosets.conjugation-preserves-structure]], [[grp.cosets.class-size-is-index]], [[grp.cosets.lagrange]], [[grp.permutations.power-of-a-cycle]], [[grp.cosets.class-of-central-element]], [[grp.permutations.disjoint-permutations-commute]] and [[grp.permutations.cycle-decomposition]] now list the users the attacker found. Lesson 02 was read for [[grp.permutations.power-of-a-cycle]]: its part 2 states the general case ($c^m$ is $\\gcd(k, m)$ cycles of length $k/\\gcd(k, m)$), which is what Exercise 12(c) uses, and the reason now says so.\n25. (13) *nit*, Connections, \"What this lesson uses\". It did not mention the entries added to `assumes` after round 1. **Fixed:** it now names Lagrange's theorem for the counting proofs and, for Exercises 12, 14, 15, 19 and 20, the normaliser, the number of conjugates of a subgroup, normal subgroups, the order of a power, the generators of a cyclic group and Euler's $\\varphi$.\n\n**Round-1 objections judged in round 2.** Round 2 judged all four round-1 error and gap objections resolved (1, 2, 3, 4), with two residues: of objection 1, that the corrected sentence claimed nothing beyond the theorem (objection 14 above), and of objection 3, the even/odd dichotomy in Exercise 7 (objection 21 above). Both are fixed. No round-1 objection is open.\n\n**Circularity of Proof B and of the `equivalent-to` connection.** The attacker could not check from this file whether the proofs of [[grp.permutations.count-by-cycle-type]] use the centraliser formula. They were read in lesson 02: [[grp.permutations.count-by-cycle-type.proof-fill-a-template-and-divide]] uses [[grp.permutations.cycle-decomposition]] and [[grp.permutations.order-of-sn]], and [[grp.permutations.count-by-cycle-type.proof-choose-the-cycles-in-turn]] uses [[grp.permutations.cycle-decomposition]]; neither uses the centraliser or the conjugacy criterion. The centraliser appears there only in the paragraph comparing the two proofs, as a remark pointing forward. So Proof B of the centraliser formula is not circular, and the `equivalent-to` connection, which says that each formula gives the other, stands; no change was needed."
+    }
+  ],
+  "units": [
+    "grp.permutations.pair-conjugacy-relabel-two-ways",
+    "grp.permutations.conjugation-relabels",
+    "grp.permutations.conjugacy-is-cycle-type",
+    "grp.permutations.number-of-classes-of-sn",
+    "grp.permutations.centraliser-of-permutation",
+    "grp.permutations.centraliser-distinct-cycle-lengths",
+    "grp.permutations.centraliser-of-n-cycle",
+    "grp.permutations.centre-of-sn",
+    "grp.permutations.conjugate-to-coprime-powers",
+    "grp.permutations.conjugation-relabels.proof-chase-one-point",
+    "grp.permutations.conjugacy-is-cycle-type.proof-align-and-read-off",
+    "grp.permutations.number-of-classes-of-sn.proof-classes-match-partitions",
+    "grp.permutations.centraliser-of-permutation.proof-count-the-self-alignments",
+    "grp.permutations.centraliser-of-permutation.proof-divide-by-the-class-size",
+    "grp.permutations.centraliser-distinct-cycle-lengths.proof-no-cycles-to-shuffle",
+    "grp.permutations.centraliser-of-n-cycle.proof-follow-one-point-round-the-cycle",
+    "grp.permutations.centraliser-of-n-cycle.proof-count-the-n-cycles",
+    "grp.permutations.centre-of-sn.proof-conjugate-by-a-transposition",
+    "grp.permutations.centre-of-sn.proof-classes-of-size-one",
+    "grp.permutations.conjugate-to-coprime-powers.proof-same-cycle-type",
+    "grp.permutations.eg-conjugacy-classes-of-s4",
+    "grp.permutations.eg-conjugacy-all-conjugators",
+    "grp.permutations.eg-conjugacy-centraliser-of-double-transposition",
+    "grp.permutations.eg-conjugacy-centraliser-of-two-3-cycles",
+    "grp.permutations.eg-conjugacy-centraliser-3-4-in-s7",
+    "grp.permutations.eg-conjugacy-equal-class-sizes-in-s6",
+    "grp.permutations.false-conjugation-by-the-inverse",
+    "grp.permutations.false-same-order-conjugate",
+    "grp.permutations.false-same-type-conjugate-in-a-subgroup",
+    "grp.permutations.false-centraliser-of-a-cycle-is-cyclic",
+    "grp.permutations.false-conjugator-is-unique",
+    "grp.permutations.false-centre-trivial-for-all-n",
+    "grp.permutations.false-conjugacy-class-size-ignores-repeats",
+    "x.grp.permutations.conjugacy.01",
+    "x.grp.permutations.conjugacy.02",
+    "x.grp.permutations.conjugacy.03",
+    "x.grp.permutations.conjugacy.04",
+    "x.grp.permutations.conjugacy.05",
+    "x.grp.permutations.conjugacy.06",
+    "x.grp.permutations.conjugacy.07",
+    "x.grp.permutations.conjugacy.08",
+    "x.grp.permutations.conjugacy.09",
+    "x.grp.permutations.conjugacy.10",
+    "x.grp.permutations.conjugacy.11",
+    "x.grp.permutations.conjugacy.12",
+    "x.grp.permutations.conjugacy.13",
+    "x.grp.permutations.conjugacy.14",
+    "x.grp.permutations.conjugacy.15",
+    "x.grp.permutations.conjugacy.16",
+    "x.grp.permutations.conjugacy.17",
+    "x.grp.permutations.conjugacy.18",
+    "x.grp.permutations.conjugacy.19",
+    "x.grp.permutations.conjugacy.20",
+    "x.grp.permutations.conjugacy.21",
+    "x.grp.permutations.conjugacy.22"
+  ]
+}

@@ -1,0 +1,36 @@
+id: x.grp.linear.order-of-gl.03.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **Answer.** (a) True. (b) True. (c) True. (d) False.
+
+  (a) The determinant of an invertible matrix is a non-zero element of $\mathbb{F}_2$, and the only one is $1$.
+
+  (b) By [[grp.linear.sl-normal-in-gl]] the index is $|F^\ast|$, so $|F^\ast| = 2$ and $|F| = 3$.
+
+  (c) Let $Z$ be the scalar matrices, $Z \cong \mathbb{F}_4^\ast$, of order $3$. A scalar $cI$ lies in $SL_2$ when $c^2 = 1$; then $c$ has order dividing both $2$ and $3$, so $c = 1$, and $SL_2(\mathbb{F}_4) \cap Z$ is trivial. Both subgroups are normal ($Z$ because scalars commute with everything). By the product formula $|SL_2(\mathbb{F}_4)\,Z| = 60 \cdot 3 / 1 = 180 = |GL_2(\mathbb{F}_4)|$, so the product is the whole group, and it is an internal direct product. This is the case $\gcd(2, 3) = 1$ of [[grp.linear.false-gl-is-sl-times-scalars]].
+
+  (d) In $\mathbb{F}_4$ the element $w$ has $w^3 = w \cdot w^2 = w(w + 1) = w^2 + w = 1$, using $w^2 = w + 1$ and $1 + 1 = 0$. So $\det(wI) = w^3 = 1$, and $wI \ne I$ lies in $SL_3(\mathbb{F}_4) \cap Z$. The intersection is not trivial.
+source:
+  path: lessons/groups/linear/02-order-of-gl.md
+  first: 489
+  last: 515
+solves: x.grp.linear.order-of-gl.03
+techniques:
+- atom: tech.recognise-a-product-from-inside
+  citation: '[[tech.recognise-a-product-from-inside]].'
+references:
+- grp.linear.centre-of-gl
+- grp.linear.false-gl-is-sl-times-scalars
+- grp.linear.projective-groups
+- grp.linear.sl-normal-in-gl
+- tech.recognise-a-product-from-inside
+- x.grp.linear.gl-and-sl.07
+annotations:
+  technique_note:
+  - '[[tech.recognise-a-product-from-inside]].'
+  related_uses:
+  - The same test, both normal, trivial intersection, product the whole group, settles [[x.grp.linear.gl-and-sl.07]].
+    The intersection $SL_n \cap Z$ is the centre of $SL_n$, the subject of [[grp.linear.centre-of-gl]],
+    and it is what is divided out to form $PSL_n$ ([[grp.linear.projective-groups]]).

@@ -1,0 +1,40 @@
+id: x.grp.homs.butterfly.17.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** (a) $A = S_4$, $A_0 = V_4$, $B$ the copy of $S_3$ fixing $4$, $B_0 = \lbrace e \rbrace$. (b) No, there is none.
+
+  (a) Here $C = B$, $A_0 \cap B = \lbrace e \rbrace$, $A \cap B_0 = \lbrace e \rbrace$, $K = \lbrace e \rbrace$, $L = V_4 B = S_4$ (it has $24$ elements), $L_0 = V_4$, $R = B$ and $R_0 = \lbrace e \rbrace$. The wings are $S_4/V_4$ and $S_3$, both isomorphic to $S_3$, which is non-abelian.
+
+  (b) Suppose a configuration with $A \ne B$, $A_0 \ne \lbrace e \rbrace$, $B_0 \ne \lbrace e \rbrace$ has non-abelian wings; by [[grp.homs.butterfly]] the body $C/K$ is non-abelian. A group of order at most $5$ is abelian. Order $1$ is trivial, and a group of prime order is cyclic ([[grp.cosets.prime-order-cyclic]]). In a group of order $4$ every element has order $1$, $2$ or $4$ ([[grp.cosets.order-of-element-divides]]); if some element has order $4$ the group is cyclic, and otherwise $x^2 = e$ for every $x$, so the group is abelian ([[grp.foundations.exponent-two-abelian]]). So $|C/K| \ge 6$ and $|C| \ge 6$.
+
+  *Which $C$ and $K$.* The subgroups of $S_4$ of order at least $6$ are the four copies of $S_3$, the three dihedral subgroups of order $8$, $A_4$ and $S_4$ ([[grp.zoo.s4]]). A dihedral group of order $8$ divided by a subgroup other than $\lbrace e \rbrace$ has order at most $4$, hence is abelian, as just shown; the same holds for $S_3$ divided by $A_3$, and $A_4$ has only $V_4$ and $A_4$ as normal subgroups other than $\lbrace e \rbrace$, with abelian quotients. So $K = \lbrace e \rbrace$, unless $C = S_4$ and $K = V_4$. In the second case $C = S_4$ forces $A = B = S_4$, which is excluded. So $K = \lbrace e \rbrace$, that is $A_0 \cap B = \lbrace e \rbrace$ and $A \cap B_0 = \lbrace e \rbrace$.
+
+  *Which $A$ and $B$.* Since $A \ne B$ and $C = A \cap B$, at least one of $A$, $B$ properly contains $C$; by the symmetry of the configuration, say $C < A$. A subgroup of $S_4$ properly containing $C$ has order at least $2|C| \ge 12$; the only subgroup of order $12$ is $A_4$, which contains no copy of $S_3$ and no dihedral subgroup of order $8$. So either $C = A_4$ and $A = S_4$, or $C$ is $S_3$ or dihedral of order $8$ and $A = S_4$. In all cases $A = S_4$, so $A_0$ is a normal subgroup of $S_4$ other than $\lbrace e \rbrace$, which contains $V_4$ ([[grp.permutations.normal-subgroups-of-s4]]).
+  - If $C = A_4$ or $C$ is dihedral of order $8$, then $C \supseteq V_4$, so $A_0 \cap B \supseteq A_0 \cap C \supseteq V_4$, contradicting $A_0 \cap B = \lbrace e \rbrace$.
+  - If $C$ is a copy of $S_3$, then $B \supseteq C$ and $B \ne A = S_4$, so $B = C$ (the only subgroups of $S_4$ containing a copy of $S_3$ are that copy and $S_4$). Then $B_0$ is a normal subgroup of $S_3$ other than $\lbrace e \rbrace$, and $A \cap B_0 = B_0 \ne \lbrace e \rbrace$, contradicting $K = \lbrace e \rbrace$.
+
+  Every case leads to a contradiction, so no such configuration exists. The check script confirms this by trying every configuration in $S_4$. $\blacksquare$
+source:
+  path: lessons/groups/homomorphisms/08-butterfly.md
+  first: 848
+  last: 874
+solves: x.grp.homs.butterfly.17
+techniques: []
+references:
+- grp.cosets.order-of-element-divides
+- grp.cosets.prime-order-cyclic
+- grp.foundations.exponent-two-abelian
+- grp.homs.butterfly
+- grp.permutations.a4-no-subgroup-of-order-6
+- grp.permutations.normal-subgroups-of-s4
+- grp.zoo.a4
+- grp.zoo.s4
+annotations:
+  technique_note:
+  - None from the registry. Part (b) runs through the list of subgroups and normal subgroups of $S_4$,
+    using the lemma only to move the question from the wings to the body.
+  related_uses:
+  - Lists of subgroups and normal subgroups of the small groups are in [[grp.zoo.s4]] and [[grp.zoo.a4]];
+    using such a list to settle a question in one group is the method of [[grp.permutations.a4-no-subgroup-of-order-6]].

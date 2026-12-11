@@ -1,0 +1,31 @@
+id: x.grp.products.homs-and-automorphisms-of-products.03.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** Two: the identity and $\psi(s, t) = (s + 2t, t)$. The second carries $1 \times C_2$ onto $\lbrace (0, 0), (2, 1) \rbrace$.
+
+  Write the group additively with $a = (1, 0)$ and $b = (0, 1)$, which generate it. An automorphism $\varphi$ fixing $C_4 \times 1$ pointwise has $\varphi(a) = a$, and is then fixed by $\varphi(b)$ ([[grp.homs.determined-on-generators]]). $\varphi(b)$ has order $2$, like $b$; the elements of order $2$ are $(2, 0)$, $(0, 1)$ and $(2, 1)$. It cannot be $(2, 0) = \varphi(2a)$, because $\varphi$ is injective and $b \ne 2a$. So $\varphi(b)$ is $(0, 1)$, which gives the identity, or $(2, 1)$, which gives $\psi$.
+
+  $\psi$ is an automorphism. It is the central automorphism of [[grp.products.central-automorphisms-of-product]] for the homomorphism $f : C_2 \to C_4 = Z(C_4)$ with $f(1) = 2$: $\psi(s, t) = (s + f(t), t)$. It sends $(0, 1)$ to $(2, 1)$, so it carries $1 \times C_2$ onto $\lbrace (0, 0), (2, 1) \rbrace$.
+source:
+  path: lessons/groups/products/04-homs-and-automorphisms-of-products.md
+  first: 616
+  last: 633
+solves: x.grp.products.homs-and-automorphisms-of-products.03
+techniques:
+- atom: tech.pin-down-a-map-by-generator-images
+  citation: '[[tech.pin-down-a-map-by-generator-images]]: the automorphism was fixed by the image of $b$,
+    and the candidates were the elements of order $2$.'
+references:
+- grp.homs.aut-of-cyclic
+- grp.homs.determined-on-generators
+- grp.products.central-automorphisms-of-product
+- grp.products.semidirect-isomorphism-criterion
+- tech.pin-down-a-map-by-generator-images
+annotations:
+  technique_note:
+  - '[[tech.pin-down-a-map-by-generator-images]]: the automorphism was fixed by the image of $b$, and
+    the candidates were the elements of order $2$.'
+  related_uses:
+  - '[[grp.homs.aut-of-cyclic]]; Exercise 4 of this lesson; [[grp.products.semidirect-isomorphism-criterion]].'

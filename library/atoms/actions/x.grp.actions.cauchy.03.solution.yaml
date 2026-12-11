@@ -1,0 +1,33 @@
+id: x.grp.actions.cauchy.03.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** B, D, C, F, A, E. Lines G and H do not belong.
+
+  B introduces $X$ and its size. D needs $X$, and introduces the action. C describes the fixed points of "this action", so it follows D. F speaks of "these fixed tuples", so it follows C. A combines F with the size of $X$ from B. E needs the conclusion of A.
+
+  Line G is false: if $|g|$ is prime to $p$, no power of $g$ has order $p$ (take $g$ a $3$-cycle in $S_3$ and $p = 2$). It is also the claim to be proved, in disguise. Line H assumes that $G$ is abelian, which is not a hypothesis, and the proof does not need it: line D, through the computation of Exercise 2, shows that rotation keeps the product $e$ in any group.
+source:
+  path: lessons/groups/actions/09-cauchy.md
+  first: 515
+  last: 541
+solves: x.grp.actions.cauchy.03
+techniques:
+- atom: tech.build-a-set-to-act-on
+  citation: '[[tech.build-a-set-to-act-on]], [[tech.count-fixed-points-mod-p]].'
+- atom: tech.count-fixed-points-mod-p
+  citation: '[[tech.build-a-set-to-act-on]], [[tech.count-fixed-points-mod-p]].'
+references:
+- grp.actions.cauchy.proof-rotate-tuples-with-product-e
+- grp.actions.lucas-congruence
+- tech.build-a-set-to-act-on
+- tech.count-fixed-points-mod-p
+- x.grp.actions.fixed-point-congruence.12
+annotations:
+  technique_note:
+  - '[[tech.build-a-set-to-act-on]], [[tech.count-fixed-points-mod-p]].'
+  related_uses:
+  - '[[grp.actions.cauchy.proof-rotate-tuples-with-product-e]] is the proof put in order here; the same
+    pair of moves proves [[grp.actions.lucas-congruence]] and the congruence $(p-1)! \equiv -1 \pmod p$
+    in [[x.grp.actions.fixed-point-congruence.12]].'

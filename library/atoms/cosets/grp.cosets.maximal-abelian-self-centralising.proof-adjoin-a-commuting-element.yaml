@@ -1,0 +1,38 @@
+id: grp.cosets.maximal-abelian-self-centralising.proof-adjoin-a-commuting-element
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof of the proposition on maximal abelian subgroups.**
+
+  *Idea.* If $y$ centralises an abelian subgroup $A$ and lies outside it, then $A$ together with $y$ generates a larger abelian subgroup.
+
+  *Part 1.* $A \subseteq C_G(A)$ says that every element of $A$ commutes with every element of $A$, which is what $A$ abelian means.
+
+  *Part 2.* Suppose $C_G(A) = A$. Then $A \subseteq C_G(A)$, so $A$ is abelian by part 1. Let $B$ be an abelian subgroup with $A \subseteq B$. Each $b \in B$ commutes with every element of $B$, in particular with every element of $A$, so $B \subseteq C_G(A) = A$. Hence $B = A$, and $A$ is maximal abelian.
+
+  Conversely, a maximal abelian subgroup is abelian by definition, so it is enough to show that an abelian $A$ with $C_G(A) \ne A$ is not maximal abelian. Let $A$ be abelian with $C_G(A) \ne A$. By part 1, $A \subseteq C_G(A)$, so there is $y \in C_G(A)$ with $y \notin A$. Let $T = A \cup \lbrace y \rbrace$ and $B = \langle T \rangle$. Any two elements of $T$ commute: two elements of $A$ because $A$ is abelian, $y$ with an element of $A$ because $y \in C_G(A)$, and $y$ with itself. So $T \subseteq C_G(T)$. By part 2 of [[grp.cosets.centraliser]], $C_G(T) = C_G(B)$, so $T \subseteq C_G(B)$, and since $C_G(B)$ is a subgroup it contains $\langle T \rangle = B$. So $B \subseteq C_G(B)$, and $B$ is abelian by part 1. It contains $A$ and also $y \notin A$. So $A$ is not maximal abelian.
+
+  *Part 3.* If $A$ is maximal abelian then $Z(G) \subseteq C_G(A)$, since central elements commute with everything, and $C_G(A) = A$ by part 2. $\blacksquare$
+
+
+  In a finite group every abelian subgroup lies in a maximal one, since a chain of strictly larger abelian subgroups cannot go on for ever; for example $\lbrace e \rbrace$ lies in one, and every element $x$ lies in one, as $\langle x \rangle$ is abelian. In an infinite group the same is true by Zorn's lemma, which this lesson does not use.
+source:
+  path: lessons/groups/cosets/12-centre-and-centralisers.md
+  first: 353
+  last: 370
+cited_uses:
+- atom: grp.cosets.centraliser
+  citation: '[[grp.cosets.centraliser]], [[grp.foundations.generated-subgroup]].'
+- atom: grp.foundations.generated-subgroup
+  citation: '[[grp.cosets.centraliser]], [[grp.foundations.generated-subgroup]].'
+legacy_target: grp.cosets.maximal-abelian-self-centralising
+references:
+- grp.cosets.centraliser
+- grp.foundations.generated-subgroup
+annotations:
+  uses_note:
+  - '[[grp.cosets.centraliser]], [[grp.foundations.generated-subgroup]].'
+  packaging:
+  - 'Part 2: the backward direction directly, with part 1 giving that $A$ is abelian; the forward direction
+    by contrapositive (an element of $C_G(A)$ outside an abelian $A$ yields a larger abelian subgroup).'

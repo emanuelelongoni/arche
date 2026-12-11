@@ -1,0 +1,28 @@
+id: x.grp.sylow.counting-elements.07.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  **Answer.** C, F, A, B, E. Lines D and G do not belong.
+
+  C lists the possible values of $n_q$; F uses that list to split into two cases; A counts the elements of order $q$ in the second case, which needs F's value $n_q = p^2$; B subtracts, using A's count; E places a Sylow $p$-subgroup among the elements B leaves. Each line uses the one before it, so the order is forced.
+
+  Line D is false: subgroups of order $p^2$ can share a subgroup of order $p$ (the false statement on overlapping Sylow subgroups, above). Line G is false: no theorem makes a subgroup normal because its index is a prime power, and in $A_4$, of order $2^2 \cdot 3$, the subgroups of order $3$ have index $4$ and are not normal.
+source:
+  path: lessons/groups/sylow/08-counting-elements.md
+  first: 607
+  last: 632
+solves: x.grp.sylow.counting-elements.07
+techniques:
+- atom: tech.count-elements-until-no-room
+  citation: '[[tech.count-elements-until-no-room]].'
+references:
+- grp.actions.smallest-prime-index
+- grp.sylow.order-p2q
+- tech.count-elements-until-no-room
+annotations:
+  technique_note:
+  - '[[tech.count-elements-until-no-room]].'
+  related_uses:
+  - This is Proof A of [[grp.sylow.order-p2q]]. Line G misquotes [[grp.actions.smallest-prime-index]],
+    which needs the index to be the smallest prime itself.

@@ -1,0 +1,22 @@
+id: grp.order.convex-sets
+kind: statement
+cluster: order
+status: draft
+body: |-
+  **Theorem (convex sets in the plane).** A subset $K$ of $\mathbb{R}^2$ is *convex* if for all $p, q \in K$ and every real $t$ with $0 \le t \le 1$, the point $(1 - t)p + tq$ lies in $K$: with two points it contains the segment between them.
+
+  1. The intersection of every family of convex subsets of $\mathbb{R}^2$ is convex (the empty family giving $\mathbb{R}^2$). So the convex sets form an intersection-closed family, and every $A \subseteq \mathbb{R}^2$ has a least convex superset, its *convex hull* $\operatorname{conv}(A)$.
+  2. The union of two convex sets need not be convex. The two coordinate axes $L_1 = \lbrace (x, 0) : x \in \mathbb{R} \rbrace$ and $L_2 = \lbrace (0, y) : y \in \mathbb{R} \rbrace$ are convex, and $L_1 \cup L_2$ is not: it contains $(1, 0)$ and $(0, 1)$ but not their midpoint $(\tfrac12, \tfrac12)$.
+  3. $\operatorname{conv}(A)$ is the set of *convex combinations* $t_1 p_1 + \cdots + t_n p_n$ with $n \ge 1$, $p_i \in A$, $t_i \ge 0$ and $t_1 + \cdots + t_n = 1$ (and $\operatorname{conv}(\varnothing) = \varnothing$). The convex sets are the closed sets of the finitary rules $(\lbrace p, q \rbrace, (1 - t)p + tq)$, so $\operatorname{conv}$ is an algebraic closure operator.
+
+  Nothing here uses the dimension: the same holds in $\mathbb{R}^n$.
+source:
+  path: lessons/groups/order/10-closure-operator.md
+  first: 262
+  last: 270
+references: []
+relations:
+- relation: same-idea-as
+  target: grp.foundations.generated-subgroup
+  reason: The convex hull, like the generated subgroup, is the intersection of all closed sets containing
+    the given set and also everything reached from it by finitely many applications of the defining operation.

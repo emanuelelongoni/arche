@@ -1,0 +1,25 @@
+id: x.tech.ask-for-the-converse.13.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* This is the converse of "if $P$ is the only Sylow $p$-subgroup, it is normal", but it needs no testing: the conjugacy theorem gives it in one line.
+
+  **Answer.** A, B, C, D. Line E does not belong: the two conditions allow other values (in $S_4$ there are $3$ Sylow $2$-subgroups, and $3 \equiv 1 \pmod 2$ divides $[S_4 : P] = 3$). Line F does not belong: two subgroups of the same order need not be equal.
+source:
+  path: lessons/techniques/ask-for-the-converse.md
+  first: 504
+  last: 526
+solves: x.tech.ask-for-the-converse.13
+techniques: []
+references:
+- grp.sylow.conjugacy
+- grp.sylow.normal-iff-unique
+- tech.show-normal-by-uniqueness
+annotations:
+  technique_note:
+  - None from the registry. The proof applies the conjugacy of Sylow subgroups ([[grp.sylow.conjugacy]])
+    and the definition of a normal subgroup.
+  related_uses:
+  - '[[grp.sylow.normal-iff-unique]], which states both directions; [[tech.show-normal-by-uniqueness]]
+    is the move of the other direction.'

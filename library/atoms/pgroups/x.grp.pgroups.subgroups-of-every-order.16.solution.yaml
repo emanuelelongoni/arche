@@ -1,0 +1,36 @@
+id: x.grp.pgroups.subgroups-of-every-order.16.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** (a) $Z(G) = \lbrace (e, e), (t, e), (e, r^2), (t, r^2) \rbrace$. (b) $3$. (c) $7$. (d) $\lbrace e \rbrace \times D_4$.
+
+  (a) An element $(a, x)$ commutes with every $(b, y)$ exactly when $x$ commutes with every $y \in D_4$, so $Z(G) = C_2 \times Z(D_4) = C_2 \times \langle r^2 \rangle$.
+
+  (b) By the correspondence theorem, the normal subgroups of order $8$ containing $Z(G)$ correspond to the normal subgroups of order $2$ of $G/Z(G)$, of order $4$. For every $(a, x) \in G$, $(a, x)^2 = (e, x^2)$ with $x^2 \in \lbrace e, r^2 \rbrace$, so every element of $G/Z(G)$ squares to the identity. A group of order $4$ in which every element squares to the identity is abelian ([[grp.foundations.exponent-two-abelian]]), with three elements of order $2$, so it has three subgroups of order $2$, all normal.
+
+  (c) A subgroup of order $8$ has index $2$, so it is normal, and every square of $G$ lies in it: if $|G/H| = 2$ then $(gH)^2 = H$. The squares of $G$ are $(e, e)$ and $(e, r^2)$, which form a central subgroup $\Phi$. So the subgroups of order $8$ are the preimages of the subgroups of order $4$ of $G/\Phi$, which has order $8$. In $G/\Phi$ every element squares to the identity, so it is abelian ([[grp.foundations.exponent-two-abelian]]) and elementary abelian, a vector space of dimension $3$ over $\mathbb{F}_2$, and its subgroups of order $4$ are its planes. A plane is $\lbrace 0, u, v, u + v \rbrace$ for two distinct non-zero vectors $u, v$; there are $7 \cdot 6$ ordered choices of $(u, v)$ and each plane arises from $3 \cdot 2 = 6$ of them. So there are $7$.
+
+  (d) $\lbrace e \rbrace \times D_4$ is the kernel of the projection $G \to C_2$, so it is normal of order $8$, and it does not contain $(t, e)$. Four of the seven are like this.
+source:
+  path: lessons/groups/pgroups/04-subgroups-of-every-order.md
+  first: 703
+  last: 729
+solves: x.grp.pgroups.subgroups-of-every-order.16
+techniques:
+- atom: tech.do-linear-algebra-over-fp
+  citation: '[[tech.lift-from-a-quotient]], [[tech.do-linear-algebra-over-fp]].'
+- atom: tech.lift-from-a-quotient
+  citation: '[[tech.lift-from-a-quotient]], [[tech.do-linear-algebra-over-fp]].'
+references:
+- grp.foundations.exponent-two-abelian
+- grp.pgroups.eg-proof-b-in-c2-x-d4
+- grp.pgroups.maximal-subgroup-count
+- tech.do-linear-algebra-over-fp
+- tech.lift-from-a-quotient
+annotations:
+  technique_note:
+  - '[[tech.lift-from-a-quotient]], [[tech.do-linear-algebra-over-fp]].'
+  related_uses:
+  - 'Proof B finds only the three of (b): see [[grp.pgroups.eg-proof-b-in-c2-x-d4]]. The subgroup $\Phi$
+    is the Frattini subgroup of $G$, and the count in (c) is the case $p = 2$, $d = 3$ of [[grp.pgroups.maximal-subgroup-count]].'

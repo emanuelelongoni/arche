@@ -1,0 +1,38 @@
+id: grp.foundations.check-on-generators.proof-minimality
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof A of checking on generators: minimality, and the elements commuting with $x$ form a subgroup.**
+
+  *Idea.* Part 1 is the minimality in part 1 of [[grp.foundations.generated-subgroup]]. For part 2, the elements commuting with $x$ form a subgroup, and it contains $S$.
+
+  *Part 1.* $\langle S \rangle$ is the intersection of all subgroups containing $S$, and $H$ is one of them, so $\langle S \rangle \subseteq H$; both are subgroups, so $\langle S \rangle \le H$. If $S \subseteq T$, then $S \subseteq T \subseteq \langle T \rangle$, and $\langle T \rangle$ is a subgroup, so $\langle S \rangle \le \langle T \rangle$. Finally $\langle S \rangle$ is a subgroup containing the set $\langle S \rangle$, so $\langle \langle S \rangle \rangle \le \langle S \rangle$; and $\langle S \rangle \subseteq \langle \langle S \rangle \rangle$ because a set lies in the subgroup it generates.
+
+  *Part 2.* Let $C = \lbrace g \in G : gx = xg \rbrace$. It is a subgroup of $G$:
+
+  - $e \in C$, since $ex = x = xe$.
+  - If $g, h \in C$ then $(gh)x = g(hx) = g(xh) = (gx)h = (xg)h = x(gh)$, using associativity, $hx = xh$ and $gx = xg$. So $gh \in C$.
+  - If $g \in C$, multiply both sides of $gx = xg$ by $g^{-1}$ on the left and on the right: $g^{-1}(gx)g^{-1} = g^{-1}(xg)g^{-1}$, which simplifies to $x g^{-1} = g^{-1} x$. So $g^{-1} \in C$.
+
+  By hypothesis $S \subseteq C$. By part 1, $\langle S \rangle \le C$: every element of $\langle S \rangle$ commutes with $x$.
+
+  *Part 3.* Let $t \in T$. Every element of $S$ commutes with $t$, so by part 2 every element of $\langle S \rangle$ commutes with $t$. Now fix $y \in \langle S \rangle$. We have just shown that $y$ commutes with every $t \in T$; by part 2, applied to $y$ and the set $T$, $y$ commutes with every element of $\langle T \rangle$. The last sentence is the case $T = \lbrace x \rbrace$ with $\langle S \rangle = G$. $\blacksquare$
+source:
+  path: lessons/groups/foundations/08-generated-subgroup.md
+  first: 236
+  last: 255
+cited_uses:
+- atom: grp.foundations.generated-subgroup
+  citation: '[[grp.foundations.generated-subgroup]] (part 1), [[grp.foundations.subgroup-tests]].'
+- atom: grp.foundations.subgroup-tests
+  citation: '[[grp.foundations.generated-subgroup]] (part 1), [[grp.foundations.subgroup-tests]].'
+legacy_target: grp.foundations.check-on-generators
+references:
+- grp.foundations.generated-subgroup
+- grp.foundations.subgroup-tests
+annotations:
+  uses_note:
+  - '[[grp.foundations.generated-subgroup]] (part 1), [[grp.foundations.subgroup-tests]].'
+  packaging:
+  - Direct.

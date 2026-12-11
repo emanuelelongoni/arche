@@ -1,0 +1,14 @@
+id: tech.check-well-definedness.false-canonical-representatives.witness
+kind: witness
+cluster: techniques
+status: draft
+body: |-
+  $f \colon \mathbb{Z}/2 \to \mathbb{Z}/3$, $f([x]_2) = [x_0]_3$, where $x_0 \in \lbrace 0, 1 \rbrace$ is the least non-negative representative of $[x]_2$. The rule $x \mapsto x$ is additive on $\mathbb{Z}$, but $f([1]_2 + [1]_2) = f([0]_2) = [0]_3$ while $f([1]_2) + f([1]_2) = [2]_3$. The source has the least possible order, and the target cannot be smaller: into $\mathbb{Z}/2$ the same recipe gives the identity map, which is a homomorphism.
+
+  *The step that breaks.* The canonical name of a sum is not the sum of the canonical names: $[1]_2 + [1]_2$ is named $0$, not $1 + 1 = 2$. To prove $f([x] + [y]) = f([x]) + f([y])$ one must compare the outputs at the two names $(x + y)_0$ and $x_0 + y_0$ of one class, which is exactly the check the canonical choice was meant to avoid. Here it fails, because $0$ and $2$ name the same class modulo $2$ but not modulo $3$.
+source:
+  path: lessons/techniques/check-well-definedness.md
+  first: 223
+  last: 233
+refutes: tech.check-well-definedness.false-canonical-representatives
+references: []

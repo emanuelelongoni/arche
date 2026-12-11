@@ -1,0 +1,29 @@
+id: x.grp.order.poset.06.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** Step (3). A non-empty poset need not have a maximal element, and $U$ need not have one.
+
+  In $P = \mathbb{Z} \cup \lbrace \omega \rbrace$ of [[grp.order.false-unique-maximal-is-greatest]], with $x = 0$, the set $U$ is $\lbrace 0, 1, 2, \dots \rbrace$, which has no maximal element. Every other step is correct: (2) uses reflexivity, (4) uses transitivity and is a true lemma (a maximal element of the up-set ${\uparrow} x$ is maximal in $P$), and (5) to (7) follow. If $P$ is finite then $U$ is finite and step (3) is justified by [[grp.order.finite-poset-has-maximal]], and the proof becomes a third proof of consequence 2.
+source:
+  path: lessons/groups/order/04-poset.md
+  first: 640
+  last: 666
+solves: x.grp.order.poset.06
+techniques:
+- atom: tech.drop-a-hypothesis
+  citation: '[[tech.drop-a-hypothesis]].'
+references:
+- grp.order.acc-iff-maximal-condition
+- grp.order.false-unique-maximal-is-greatest
+- grp.order.finite-poset-has-maximal
+- grp.order.zorn
+- tech.drop-a-hypothesis
+annotations:
+  technique_note:
+  - '[[tech.drop-a-hypothesis]].'
+  related_uses:
+  - The same missing step is supplied by Zorn's lemma in [[grp.order.zorn]] and by the ascending chain
+    condition in [[grp.order.acc-iff-maximal-condition]]; the group witness $\mathbb{Q} \times C_2$ shows
+    it can fail among subgroups.

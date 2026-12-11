@@ -1,0 +1,22 @@
+id: grp.series.eg-central-homomorphism-added-to-the-identity
+kind: example
+cluster: series
+status: draft
+body: |-
+  **Example (a homomorphism to the centre, and the identity plus it).** Let $z : G \to Z(G)$ be a homomorphism. Regarded as an endomorphism of $G$, it is normal: $z(g x g^{-1}) = z(g) z(x) z(g)^{-1} = z(x)$ because $Z(G)$ is abelian, and $g\, z(x)\, g^{-1} = z(x)$ because $z(x)$ is central.
+
+  The image of $z$ is central, so it commutes with the image of $\mathrm{id}$, and the sum $\mathrm{id} + z$ is defined: it is the map
+
+  $$x \mapsto x\, z(x) .$$
+
+  By part 2 of [[grp.series.sum-of-endomorphisms]] it is a normal endomorphism. Its kernel is $\lbrace x : z(x) = x^{-1} \rbrace$, which lies in $Z(G)$. It need not be injective: for $G = C_2$ and $z = \mathrm{id}$ it is $x \mapsto x^2$, which is $0$. In $D_4$, let $z$ be the homomorphism with kernel $\langle r \rangle$ and $z(s) = r^2$. Then $\mathrm{id} + z$ fixes $r$ and sends $s \mapsto s r^2$; it is a normal automorphism, and it is not the identity.
+
+  Conversely every normal automorphism has the form $\mathrm{id} + z$ (Exercise 4). The automorphisms of this form are the *central automorphisms* of [[grp.series.central-automorphism]], and they are what relates two direct decompositions of the same group in [[grp.series.remak-decompositions-and-central-automorphisms]].
+source:
+  path: lessons/groups/series/12-fitting-lemma.md
+  first: 501
+  last: 511
+references:
+- grp.series.central-automorphism
+- grp.series.remak-decompositions-and-central-automorphisms
+- grp.series.sum-of-endomorphisms

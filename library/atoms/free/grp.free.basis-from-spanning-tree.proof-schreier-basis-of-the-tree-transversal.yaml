@@ -1,0 +1,43 @@
+id: grp.free.basis-from-spanning-tree.proof-schreier-basis-of-the-tree-transversal
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof B of the theorem on a free basis from a spanning tree, for complete graphs: it is the Schreier basis.**
+
+  *Idea.* A complete folded graph is a coset graph, a spanning tree of it is a Schreier transversal, and the elements $g_e$ are the Schreier generators. The theorem of the previous lesson then applies.
+
+  Let $\Delta$ be complete. By statement 2 of [[grp.free.folded-graph-embeds]] it is isomorphic, as a based graph, to $\Gamma_H$, and an isomorphism carries spanning trees to spanning trees and keeps labels; so let $\Delta = \Gamma_H$. By statement 4 of [[grp.free.spanning-tree]], $T = T_Y$ is a Schreier transversal of $H$ and $t_v$ is the representative of the coset $v$. Let $e$ be the edge labelled $x$ that starts at the vertex $u$, and put $t = t_u$. It ends at $u \cdot x = Htx$, whose representative is $\overline{tx}$. So
+
+  $$g_e = t\, x\, \overline{tx}^{\,-1} = \gamma(t, x)$$
+
+  in the notation of [[grp.free.schreier-basis]]. The pairs $(t, x) \in T \times X$ correspond in this way to the edges of $\Gamma_H$. By statement 1 of that theorem $\gamma(t, x) = e$ exactly when $tx \in T$.
+
+  *Claim: $tx \in T$ if and only if $e \in Y$.* If $e \in Y$, statement 2 of [[grp.free.spanning-tree]] says that $t_{\omega(e)}$ is the word $tx$, or $t$ is the word $t_{\omega(e)}x^{-1}$; in both cases the element $tx$ is $t_{\omega(e)} \in T$. Conversely let $tx \in T$. If the word $t$ does not end with $x^{-1}$, the word $tx$ is reduced and is a member of $T$, so it is a tree label, and its tree walk ends with the step that reads $x$ from $u$, which is $(e, 1)$: so $e \in Y$. If $t = t'x^{-1}$ as words, the tree walk to $u$ ends with a step that reads $x^{-1}$ and goes to $u$; that step goes backwards along the edge labelled $x$ that starts at $u$, which is $e$: so $e \in Y$.
+
+  Hence the elements $g_e$ with $e \notin Y$ are exactly the Schreier generators $\gamma(t, x) \ne e$ with $t \in T$, $x \in X$. By statements 3 and 4 of [[grp.free.schreier-basis]] they are pairwise different and are a free basis of $H$; statement 2 there says that each is reduced as written. Statement 4 of the present theorem follows as in Proof A. $\blacksquare$
+source:
+  path: lessons/groups/free/14-schreier-index-formula.md
+  first: 453
+  last: 473
+cited_uses:
+- atom: grp.free.folded-graph-embeds
+  citation: '[[grp.free.schreier-basis]]; [[grp.free.spanning-tree]], statements 2 and 4; [[grp.free.folded-graph-embeds]],
+    statement 2.'
+- atom: grp.free.schreier-basis
+  citation: '[[grp.free.schreier-basis]]; [[grp.free.spanning-tree]], statements 2 and 4; [[grp.free.folded-graph-embeds]],
+    statement 2.'
+- atom: grp.free.spanning-tree
+  citation: '[[grp.free.schreier-basis]]; [[grp.free.spanning-tree]], statements 2 and 4; [[grp.free.folded-graph-embeds]],
+    statement 2.'
+legacy_target: grp.free.basis-from-spanning-tree
+references:
+- grp.free.folded-graph-embeds
+- grp.free.schreier-basis
+- grp.free.spanning-tree
+annotations:
+  uses_note:
+  - '[[grp.free.schreier-basis]]; [[grp.free.spanning-tree]], statements 2 and 4; [[grp.free.folded-graph-embeds]],
+    statement 2.'
+  packaging:
+  - 'Direct: a translation of the data of one theorem into the data of another.'

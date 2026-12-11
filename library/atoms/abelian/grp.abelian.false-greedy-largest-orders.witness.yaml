@@ -1,0 +1,14 @@
+id: grp.abelian.false-greedy-largest-orders.witness
+kind: witness
+cluster: abelian
+status: draft
+body: |-
+  $A = C_4 \times C_2 = \langle x \rangle \times \langle y \rangle$ with $u = x$. Outside $\langle x \rangle$ the largest order is $4$, attained by $xy$ and $x^3 y$. But $\langle x \rangle \cap \langle xy \rangle = \lbrace e, x^2 \rbrace$.
+
+  *Where the argument fails.* What Proof A needs from the next element is not that its order is large in $A$, but that its order equals the order of its coset in $A / \langle u \rangle$. The coset of $xy$ is $y \langle x \rangle$, of order $2$, while $xy$ has order $4$. The right choices are the elements of order $2$ in that coset, $y$ and $x^2 y$, which part 2 of the lemma supplies.
+source:
+  path: lessons/groups/abelian/05-p-groups.md
+  first: 435
+  last: 443
+refutes: grp.abelian.false-greedy-largest-orders
+references: []

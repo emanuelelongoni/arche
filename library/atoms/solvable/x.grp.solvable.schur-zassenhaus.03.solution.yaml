@@ -1,0 +1,24 @@
+id: x.grp.solvable.schur-zassenhaus.03.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  Let $q : G \to G/N$ be the quotient map and $q_H$ its restriction to $H$, a homomorphism. Its kernel is $H \cap N = 1$, so it is one-to-one. Its image is $\lbrace hN : h \in H \rbrace = HN/N$, and $HN = NH = G$ because $N$ is normal (so $hN = Nh$) and $NH = G$; so $q_H$ is onto $G/N$. Hence $H \cong G/N$. (This is the second isomorphism theorem, $HN/N \cong H/(H \cap N)$, with $HN = G$ and $H \cap N = 1$.)
+
+  If $H$ and $K$ are complements, both are isomorphic to $G/N$, hence to each other. Isomorphic does not mean conjugate: in $V_4 = \lbrace e, a, b, ab \rbrace$ with $N = \langle a \rangle$, the complements $\langle b \rangle$ and $\langle ab \rangle$ are both cyclic of order $2$, and they are not conjugate since $V_4$ is abelian ([[grp.solvable.false-complements-conjugate-without-coprimality]]).
+source:
+  path: lessons/groups/solvable/07-schur-zassenhaus.md
+  first: 575
+  last: 590
+solves: x.grp.solvable.schur-zassenhaus.03
+techniques: []
+references:
+- grp.products.complements-are-isomorphic
+- grp.solvable.false-complements-conjugate-without-coprimality
+- grp.solvable.schur-zassenhaus
+annotations:
+  technique_note:
+  - None from the registry. The solution restricts the quotient map to $H$ and reads off its kernel and
+    image.
+  related_uses:
+  - '[[grp.products.complements-are-isomorphic]]; the last sentence of [[grp.solvable.schur-zassenhaus]].'

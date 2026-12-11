@@ -1,0 +1,333 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.pgroups.cyclic-maximal-subgroup",
+    "title": "p-groups with a cyclic subgroup of index p",
+    "cluster": "grp.pgroups",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.pgroups.maximal-subgroups",
+        "reason": "Part 1 of the normal-form theorem uses that a subgroup of index p of a finite p-group is normal with quotient of order p; Exercises 6 and 12 and the example of order 16 use that maximal subgroups are the subgroups of index p."
+      },
+      {
+        "id": "grp.homs.aut-of-cyclic",
+        "reason": "Part 4 of the normal-form theorem uses that a -> ra is an automorphism of Z/N when r is prime to N; the false statement on dihedral or quaternion groups counts the automorphisms of order 2 of a cyclic 2-group."
+      },
+      {
+        "id": "grp.products.semidirect-product",
+        "reason": "Part 4 of the normal-form theorem builds the group with given data as a quotient of the external semidirect product Z/N x| Z/pN; the non-example C_4 x| C_4 is an external semidirect product."
+      },
+      {
+        "id": "grp.products.internal-semidirect-product",
+        "reason": "The definition of the modular group recognises it as the semidirect product of <x> and <y>."
+      },
+      {
+        "id": "grp.products.internal-direct-product",
+        "reason": "Proof A of the theorem on units writes the units modulo 2^m as <-1> x <5>; part 3 of the theorem on the modular group and Exercises 3, 4 and 14 recognise direct products of two subgroups."
+      },
+      {
+        "id": "grp.foundations.order-of-power",
+        "reason": "The proofs of the normal-form theorem (part 6), of the theorem on units, of the data of the four families and of the properties of the modular group compute the order of a power of an element, and use that an element g other than e of a p-group has order p times the order of g^p."
+      },
+      {
+        "id": "grp.foundations.subgroups-of-cyclic",
+        "reason": "The proof of the theorem on units uses that a cyclic group has one subgroup of order p, made of the solutions of r^p = 1; the data of the four families and Proof B of the classification use that a cyclic group has one subgroup of each order."
+      },
+      {
+        "id": "grp.foundations.commuting-coprime-orders",
+        "reason": "Proof A of the theorem on units multiplies an element of order p - 1 by one of order p^(m-1) to get a generator."
+      },
+      {
+        "id": "grp.abelian.finite-subgroup-of-field-cyclic",
+        "reason": "Proof A of the theorem on units takes a generator of the group of non-zero residues modulo p."
+      },
+      {
+        "id": "grp.zoo.units-mod-n",
+        "reason": "The theorem on units is about the group of units of Z/p^m."
+      },
+      {
+        "id": "grp.pgroups.order-p-squared",
+        "reason": "Proofs A and B of the classification use that groups of order p and p^2 are abelian, to get n at least 3."
+      },
+      {
+        "id": "grp.pgroups.order-p-squared-classification",
+        "reason": "Exercises 6 and 12 use that a group of order p^2 is cyclic or C_p x C_p."
+      },
+      {
+        "id": "grp.pgroups.subgroups-of-order-p-squared-group",
+        "reason": "Exercise 6 uses that C_p x C_p has p + 1 subgroups of order p."
+      },
+      {
+        "id": "grp.pgroups.class-two-identities",
+        "reason": "Proof A of the properties of the modular group uses the formula for (uv)^m and the multiplicativity of the commutator when commutators are central."
+      },
+      {
+        "id": "grp.pgroups.p-th-power-map-class-two",
+        "reason": "Proof B of the classification uses that for odd p the p-th power map is a homomorphism into the centre when the derived subgroup is central of exponent p."
+      },
+      {
+        "id": "grp.pgroups.order-p-cubed-models",
+        "reason": "The definition of the modular group and the example of order 27 identify M_(p^3) with the group C_(p^2) x| C_p of that lesson."
+      },
+      {
+        "id": "grp.pgroups.order-p-cubed",
+        "reason": "The false statement on four families at order 8 uses that D_4 and Q_8 are the only non-abelian groups of order 8."
+      },
+      {
+        "id": "grp.pgroups.central-quotient-of-order-p-squared",
+        "reason": "The example of order 81 and Exercise 17 use that every class outside a centre of index p^2 has p elements."
+      },
+      {
+        "id": "grp.pgroups.class-number-congruence",
+        "reason": "Exercise 17 compares the class number of the modular group with the largest possible one."
+      },
+      {
+        "id": "grp.pgroups.counting-subgroups",
+        "reason": "Exercise 16 compares its counts with the congruence modulo p for the number of subgroups of each order."
+      },
+      {
+        "id": "grp.pgroups.cyclic-iff-one-maximal",
+        "reason": "Exercise 4 uses that a p-group with cyclic G/G' is cyclic."
+      },
+      {
+        "id": "grp.homs.first-isomorphism",
+        "reason": "Proof B of the classification computes the order of the kernel of the p-th power map from the order of its image; Exercise 21 composes surjective homomorphisms."
+      },
+      {
+        "id": "grp.homs.correspondence",
+        "reason": "The example of order 16 and Exercises 3 and 6 find the subgroups of index p as preimages of subgroups of a quotient."
+      },
+      {
+        "id": "grp.cosets.product-formula",
+        "reason": "Exercises 5, 6, 7 and 16 compute the order of an intersection or of a product of two subgroups."
+      },
+      {
+        "id": "grp.cosets.index-two-normal",
+        "reason": "Exercise 3 uses that a subgroup of index 2 is normal."
+      },
+      {
+        "id": "grp.cosets.quotient-by-centre-cyclic",
+        "reason": "Exercise 6 uses that the quotient of a non-abelian group by its centre is not cyclic."
+      },
+      {
+        "id": "grp.cosets.fermat-euler",
+        "reason": "Exercise 19 uses Fermat's theorem to get r = 1 modulo p from r^p = 1."
+      },
+      {
+        "id": "grp.cosets.lagrange",
+        "reason": "Exercise 1 uses that a group of order 8 has no element of order 3."
+      },
+      {
+        "id": "grp.solvable.commutator",
+        "reason": "Commutators are [x, y] = x y x^-1 y^-1 throughout; part 6 of the normal-form theorem computes [y, x]."
+      },
+      {
+        "id": "grp.solvable.derived-subgroup",
+        "reason": "Part 6 of the normal-form theorem, the data of the four families and Exercise 4 find derived subgroups, using that G' is the smallest normal subgroup with abelian quotient."
+      },
+      {
+        "id": "grp.zoo.dn",
+        "reason": "The pair and the definition identify the group with data (-1, 0) with the symmetries of a regular polygon."
+      },
+      {
+        "id": "grp.zoo.q8",
+        "reason": "The definition identifies the generalised quaternion group of order 8 with Q_8."
+      },
+      {
+        "id": "grp.zoo.dicn",
+        "reason": "The definition notes that the generalised quaternion groups are the dicyclic groups of 2-power order."
+      },
+      {
+        "id": "grp.abelian.unique-subgroup-of-order-p-cyclic",
+        "reason": "Exercise 12 uses that an abelian p-group with one subgroup of order p is cyclic."
+      },
+      {
+        "id": "grp.actions.cauchy",
+        "reason": "Exercise 21 uses that a non-trivial 2-group contains an involution."
+      },
+      {
+        "id": "grp.linear.order-of-gl",
+        "reason": "Exercise 13 uses the order of GL_2(F_3)."
+      },
+      {
+        "id": "grp.sylow.conjugacy",
+        "reason": "Exercise 13 uses that all Sylow 2-subgroups are conjugate, hence isomorphic."
+      }
+    ],
+    "techniques": [
+      "tech.take-an-outside-element-and-find-its-relations",
+      "tech.act-on-normal-subgroup-by-automorphisms",
+      "tech.change-the-presentation",
+      "tech.rewrite-to-a-normal-form",
+      "tech.build-a-semidirect-product",
+      "tech.expand-one-plus-nilpotent-binomially",
+      "tech.compute-with-central-commutators",
+      "tech.separate-existence-completeness-distinctness",
+      "tech.distinguish-by-an-invariant",
+      "tech.count-elements-by-order",
+      "tech.lift-from-a-quotient",
+      "tech.work-in-a-quotient",
+      "tech.abelianise",
+      "tech.rule-out-a-complement-by-element-orders",
+      "tech.recognise-a-product-from-inside",
+      "tech.realise-inside-a-concrete-group",
+      "tech.reach-a-known-generating-set",
+      "tech.act-by-conjugation-on-elements",
+      "tech.class-equation",
+      "tech.pin-down-a-map-by-generator-images",
+      "tech.count-by-successive-choices",
+      "tech.tabulate-and-guess",
+      "tech.partition-and-compare-sizes",
+      "tech.search-the-small-groups-first"
+    ],
+    "connections": [
+      {
+        "from": "grp.pgroups.cyclic-maximal-subgroup",
+        "rel": "generalises",
+        "to": "grp.classification.nonabelian-order-8",
+        "reason": "Every non-abelian group of order 8 has an element of order 4, so the case p = 2, n = 3 of the theorem is the statement that the non-abelian groups of order 8 are D_4 and Q_8."
+      },
+      {
+        "from": "grp.pgroups.cyclic-maximal-subgroup",
+        "rel": "uses",
+        "to": "grp.pgroups.units-mod-prime-power",
+        "reason": "The action of an outside element on the cyclic subgroup is a solution of r^p = 1 modulo p^(n-1), and the theorem on units lists the solutions."
+      },
+      {
+        "from": "grp.pgroups.cyclic-maximal-subgroup.proof-action-on-the-cyclic-subgroup",
+        "rel": "same-idea-as",
+        "to": "grp.pgroups.non-abelian-order-p-cubed-odd.proof-extend-a-normal-subgroup-of-order-p-squared",
+        "reason": "Both write the action of an outside element on a cyclic subgroup of index p as x -> x^r, cut r down by r^p = 1, and then correct the outside element to make its p-th power trivial."
+      },
+      {
+        "from": "grp.pgroups.cyclic-maximal-subgroup.proof-kernel-of-the-p-th-power-map",
+        "rel": "same-idea-as",
+        "to": "grp.pgroups.non-abelian-order-p-cubed-odd.proof-kernel-of-the-p-th-power-map",
+        "reason": "Both find an element of order p outside the cyclic subgroup by counting the kernel of the p-th power map, which is a homomorphism for odd p."
+      },
+      {
+        "from": "grp.pgroups.unique-subgroup-of-order-p",
+        "rel": "uses",
+        "to": "grp.pgroups.cyclic-maximal-subgroup",
+        "reason": "The p-groups with one subgroup of order p are found by reducing to groups with a cyclic subgroup of index p and reading the number of subgroups of order p off this classification."
+      },
+      {
+        "from": "grp.pgroups.order-16-with-element-of-order-8",
+        "rel": "specialises",
+        "to": "grp.pgroups.cyclic-maximal-subgroup",
+        "reason": "An element of order 8 in a group of order 16 generates a subgroup of index 2, so the non-abelian groups of order 16 with such an element are the case n = 4 of the theorem."
+      },
+      {
+        "from": "grp.pgroups.false-modular-distinguished-by-order-statistics",
+        "rel": "same-idea-as",
+        "to": "grp.pgroups.false-order-statistics-determine-p-cubed",
+        "reason": "In both, a group with central commutators of order p has the same number of elements of each order as an abelian group, because the commutator drops out of the p-th power."
+      },
+      {
+        "from": "grp.pgroups.false-index-two-cyclic-outside-2-groups",
+        "rel": "same-idea-as",
+        "to": "grp.classification.false-index-two-cyclic-means-dihedral",
+        "reason": "Both refute \"a cyclic subgroup of index 2 makes a non-abelian group dihedral\" by an action x -> x^r with r^2 = 1 other than inversion."
+      },
+      {
+        "from": "grp.pgroups.cyclic-index-p-normal-form",
+        "rel": "specialises",
+        "to": "grp.extensions.h2-of-cyclic",
+        "reason": "A group with a cyclic normal subgroup A and cyclic quotient of order p is an extension with cyclic quotient; the data (r, s) with s fixed by the action, taken up to the change s -> s + c sigma, is the description of such extensions given there."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/cyclic_maximal_subgroup.py"
+      ],
+      "attack": {
+        "date": "2026-12-10",
+        "objections": 5,
+        "open": 0,
+        "note": "first mathematical attack with SageMath"
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 123,
+      "last": 131,
+      "text": "# p-groups with a cyclic subgroup of index p\n\nThroughout, $p$ is a prime, $n \\ge 2$ is an integer and $N = p^{n-1}$, so that a group of order $p^n$ with a cyclic subgroup of index $p$ has a cyclic subgroup of order $N$. Groups are written multiplicatively with identity $e$. Commutators are $[x, y] = x y x^{-1} y^{-1}$ ([[grp.solvable.commutator]]). $Z(G)$ is the centre and $G'$ the derived subgroup ([[grp.solvable.derived-subgroup]]). An *involution* is an element of order $2$. Congruences between exponents of an element $x$ of order $N$ are read modulo $N$: $x^a = x^b$ exactly when $a \\equiv b \\pmod N$.\n\nNames. $D_m$ is the dihedral group of order $2m$, so the dihedral group of order $2^n$ is $D_{2^{n-1}}$. The other three families of this lesson are named by their **order**: $Q_{2^n}$, $SD_{2^n}$ and $M_{p^n}$ have order $2^n$, $2^n$ and $p^n$.\n\n## Two cases first"
+    },
+    {
+      "first": 170,
+      "last": 171,
+      "text": "## Statements"
+    },
+    {
+      "first": 270,
+      "last": 271,
+      "text": "## Proofs"
+    },
+    {
+      "first": 494,
+      "last": 495,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 595,
+      "last": 598,
+      "text": "## Exercises\n\nIn the exercises, \"the four groups of order $2^n$\" are $D_{2^{n-1}}$, $Q_{2^n}$, $SD_{2^n}$ and $M_{2^n}$ with $n \\ge 4$, each with its pair $(x, y)$ as in the definitions, and $z = x^{2^{n-2}}$."
+    },
+    {
+      "first": 1153,
+      "last": 1224,
+      "text": "## Techniques in this lesson\n\n**[[tech.take-an-outside-element-and-find-its-relations]]: with $\\langle x \\rangle$ normal of small index, pick $y$ outside it and pin down its action and its power.** This is the frame of the whole lesson: part 1 of the normal-form theorem, Proofs A and B of the classification, and Exercises 3, 5(b), 9, 11 and 13. Where else: [[grp.pgroups.non-abelian-order-p-cubed-odd.proof-extend-a-normal-subgroup-of-order-p-squared]]; [[grp.classification.order-2p]]; [[grp.sylow.order-pq]].\n\n**[[tech.act-on-normal-subgroup-by-automorphisms]]: what is known about $\\operatorname{Aut}(H)$ limits how the rest of the group can act on $H$.** Used in Proof A of the classification: the action of $y_0$ on $\\langle x \\rangle$ is an element of order $p$ of the group of units modulo $p^{n-1}$, and the theorem on units lists those. Where else: [[grp.homs.n-over-c]]; [[grp.pgroups.normal-of-order-p-central]]; [[grp.pgroups.unique-subgroup-of-order-p]].\n\n**[[tech.change-the-presentation]]: replace a generator by another one so that a relation becomes simpler.** Used twice in Proof A ($y_0 \\mapsto y_0^j$ to normalise the action, then $y_1 \\mapsto x^{-t} y_1$ to normalise the $p$-th power), once in Proof B, and in Exercises 9 and 14; Exercise 8 is a failed attempt at it. Where else: [[grp.pgroups.non-abelian-order-p-cubed-odd.proof-kernel-of-the-p-th-power-map]]; [[grp.sylow.order-pq]]; [[grp.zoo.dn]].\n\n**[[tech.rewrite-to-a-normal-form]]: push every element into the shape $x^a y^b$ and compute there.** Used in parts 2, 3 and 5 of the normal-form theorem, in the proof of the data of the four families and in Exercise 2. Where else: [[grp.pgroups.heisenberg-recognition]]; [[grp.pgroups.c-p-squared-by-c-p-recognition]]; [[grp.free.heisenberg-presentation]].\n\n**[[tech.build-a-semidirect-product]]: get a group with a wanted action from a homomorphism into an automorphism group.** Used in part 4 of the normal-form theorem, followed by a quotient by a central subgroup to force $y^p = x^s$, and in the definitions of $M_{p^n}$ and $SD_{2^n}$. Where else: [[grp.pgroups.order-p-cubed-models]]; [[grp.products.semidirect-product]]; [[grp.classification.order-2p]].\n\n**[[tech.expand-one-plus-nilpotent-binomially]]: expand $(1 + pt)^k$ and discard the terms divisible by a high power of $p$.** Used in Proof A of the theorem on units, in the definition of $M_{p^n}$, in Step 1 of Proof A of the classification, in Proof B of the properties of the modular group, and in Exercises 18 and 19. Where else: [[grp.pgroups.order-p-cubed-models]]; [[grp.linear.false-unitriangular-has-exponent-p]]; [[grp.pgroups.pair-unitriangular-over-f3-and-f2]].\n\n**[[tech.compute-with-central-commutators]]: when commutators are central, $(uv)^m = u^m v^m [v, u]^{m(m-1)/2}$.** Used in Proof A of the properties of the modular group and, through the $p$-th power map, in Proof B of the classification. Where else: [[grp.pgroups.class-two-identities]]; [[grp.pgroups.p-th-power-map-class-two]]; [[grp.pgroups.extraspecial-classification]].\n\n**[[tech.separate-existence-completeness-distinctness]]: a classification is three claims.** Existence is part 4 of the normal-form theorem, completeness is Proof A (or B), distinctness is the count of involutions. Where else: [[grp.pgroups.order-p-cubed]]; [[grp.pgroups.order-p-squared-classification]]; [[grp.classification.order-8]].\n\n**[[tech.distinguish-by-an-invariant]]: compute something every isomorphism preserves.** Used in the proof of distinctness (involutions, order of the centre) and in Exercise 4 (the order of $G/G'$); the false statement on order statistics shows an invariant that does not separate. Where else: [[grp.pgroups.order-p-cubed.proof-distinct-by-exponent-and-commutativity]]; [[grp.pgroups.order-p-squared-classification.proof-distinct-by-elements-of-order-p]].\n\n**[[tech.count-elements-by-order]]: sort the elements by order.** Used in the pair, in the data of the four families, in part 4 of the theorem on the modular group and in Exercises 5(c), 6, 7 and 16. Where else: [[grp.pgroups.order-p-cubed-invariants]]; [[grp.pgroups.order-16-invariants]].\n\n**[[tech.lift-from-a-quotient]] and [[tech.work-in-a-quotient]].** The maximal subgroups are found in $G/\\langle x^2 \\rangle$ or $M/Z(M)$ and pulled back (the example of order $16$, Exercises 3 and 6); the difference between the dihedral, quaternion and semidihedral groups disappears in $G/Z(G)$ (the pair, Exercises 11 and 21(c)). Where else: [[grp.pgroups.maximal-subgroup-count]]; [[grp.pgroups.subgroups-of-every-order]]; [[grp.homs.correspondence]].\n\n**[[tech.abelianise]].** Used in Exercise 4. Where else: [[grp.pgroups.cyclic-iff-one-maximal]]; [[grp.solvable.derived-subgroup]].\n\n**[[tech.rule-out-a-complement-by-element-orders]].** Used in [[grp.pgroups.false-cyclic-index-p-always-splits]] and Exercises 7 and 21(a): the only involution of $Q_{2^n}$ lies in every non-trivial subgroup. Where else: [[grp.pgroups.false-q8-is-split]]; [[grp.products.complement]].\n\n**[[tech.recognise-a-product-from-inside]].** Used in part 3 of the theorem on the modular group and in Exercise 14. Where else: [[grp.products.internal-direct-product]]; [[grp.pgroups.order-p-squared.proof-two-normal-subgroups-of-order-p]].\n\n**[[tech.realise-inside-a-concrete-group]].** The generalised quaternion groups are realised by complex matrices (the pair and the definition). Where else: [[grp.zoo.q8]]; [[grp.zoo.gl2-f3]].\n\n**[[tech.reach-a-known-generating-set]].** Used in Exercise 15. Where else: [[grp.zoo.dn]]; [[grp.pgroups.burnside-basis]].\n\n**[[tech.act-by-conjugation-on-elements]] and [[tech.class-equation]].** Used in Exercise 17. Where else: [[grp.pgroups.class-number-congruence]]; [[grp.pgroups.centre-nontrivial.proof-class-equation]].\n\n**[[tech.pin-down-a-map-by-generator-images]] and [[tech.count-by-successive-choices]].** Used in Exercise 20. Where else: [[grp.pgroups.aut-of-small-p-groups]]; [[grp.homs.aut-of-cyclic]].\n\n**[[tech.tabulate-and-guess]] and [[tech.partition-and-compare-sizes]].** Used in Exercise 16. Where else: [[grp.pgroups.order-16-invariants]]; [[grp.pgroups.counting-subgroups]].\n\n**[[tech.search-the-small-groups-first]].** Used in Exercise 10. Where else: [[grp.pgroups.false-q8-is-split]]; [[grp.pgroups.false-all-proper-subgroups-cyclic]] is one more statement whose smallest witness is $Q_8$.\n\nExercises 1, 12 and parts of 5, 10, 15 and 21 use none of these techniques; each says so in its solution.\n\n## Connections\n\n- **What the lesson uses.** The classification rests on three things. First, that a subgroup of index $p$ of a $p$-group is normal ([[grp.pgroups.maximal-subgroups]]). Secondly, that the automorphisms of a cyclic group are the maps $x \\mapsto x^r$ with $r$ a unit ([[grp.homs.aut-of-cyclic]]); in the language of [[grp.homs.n-over-c]], $G/C_G(A)$ embeds in $\\operatorname{Aut}(A)$, and for a non-abelian $G$ with $A$ cyclic of index $p$ this is the statement that an outside element gives an element of order $p$ of the group of units. Thirdly, the arithmetic of [[grp.pgroups.units-mod-prime-power]], which uses that the units of a finite field form a cyclic group ([[grp.abelian.finite-subgroup-of-field-cyclic]]). Proof B for odd $p$ also uses the lesson on class two ([[grp.pgroups.class-two-identities]], [[grp.pgroups.p-th-power-map-class-two]]).\n- **What it generalises.** At $n = 3$ the theorem gives the non-abelian groups of order $p^3$ that have an element of order $p^2$: $C_{p^2} \\rtimes C_p$ for odd $p$ ([[grp.pgroups.non-abelian-order-p-cubed-odd]]) and $D_4$, $Q_8$ for $p = 2$ ([[grp.classification.nonabelian-order-8]], where every non-abelian group of order $8$ has an element of order $4$). Proof A is Proof B of the odd case of order $p^3$ carried to every $n$, and Proof B here is Proof A there.\n- **What uses it.** The $p$-groups with exactly one subgroup of order $p$ are found by reducing to this theorem ([[grp.pgroups.unique-subgroup-of-order-p]]); so are the groups of order $16$ with an element of order $8$ ([[grp.pgroups.order-16-with-element-of-order-8]], [[grp.pgroups.order-16-list]]). The dihedral, quaternion and semidihedral groups are $2$-groups of maximal class; their lower central series are computed in [[grp.nilpotent.dihedral-nilpotent]]. Extensions with a cyclic quotient in general are the subject of [[grp.extensions.h2-of-cyclic]]; the pair $(r, s)$ with its two congruences is the case at hand, and the freedom to replace $y$ by $x^c y$ is the equivalence studied there.\n- **What it is easily confused with.** A cyclic subgroup of index $2$ does not make a group dihedral or quaternion ([[grp.pgroups.false-dihedral-or-quaternion-only]]), and outside $2$-groups the list of possible actions is longer still ([[grp.pgroups.false-index-two-cyclic-outside-2-groups]], [[grp.classification.false-index-two-cyclic-means-dihedral]]). The four families are four groups only from order $16$ on ([[grp.pgroups.false-four-families-at-order-8]]). The modular group has the same numbers of elements of each order as an abelian group ([[grp.pgroups.false-modular-distinguished-by-order-statistics]]), as happens already at order $p^3$ ([[grp.pgroups.false-order-statistics-determine-p-cubed]]). The unit group modulo $2^m$ is not cyclic ([[grp.pgroups.false-units-mod-2-power-cyclic]]), which is the arithmetic reason for all the differences between $p = 2$ and odd $p$ in this lesson, together with $\\sigma = 0$ for $r = -1$.\n- Outside group theory, part 1 of the theorem on units is the first step in describing the units of the $p$-adic integers. No other connection outside group theory was looked for.\n\n## Check record\n\n**Attack, 10 December 2026.** The mathematical review re-derived the group construction, the classification, the power formulas, and the exercise solutions. [SageMath checks](../../audit/cas/sage/pgroups-11.py) enumerate the finite families independently, check nilpotency and automorphism orders, and recompute the unit congruences and the matrix example.\n\n**Script.** `checks/cyclic_maximal_subgroup.py` is plain Python and runs in about fifteen seconds. It builds every group of the lesson from the product rule of the normal-form theorem, $(a, b) = x^a y^b$, and compares this model with independent ones through explicit isomorphisms: the dihedral groups as permutations of the vertices of a polygon, the generalised quaternion groups as $2 \\times 2$ matrices over $\\mathbb{F}_{97}$ (which contains roots of unity of order $2^{n-1}$ for $n \\le 6$; the complex matrices of the text are not used), and the Sylow $2$-subgroups of $GL_2(\\mathbb{F}_3)$ and $SL_2(\\mathbb{F}_3)$ as matrices. A line of its output starting `ok` names a unit whose concrete claims were asserted; a line starting `instances` names a general statement that was only tested on the cases listed.\n\nUnits marked `script`, and what is asserted:\n\n- the pair: both sets of relations, the squares of all outside elements, the element orders, the centres and the central quotients of $D_8$ and $Q_{16}$;\n- the theorem on units: the two congruences of part 1 for $p = 3, 5, 7$ with $j \\le 4$ and for $5^{2^j}$ with $j \\le 6$; cyclicity, the order of $1 + p$ and the list of elements of order $p$ for $p = 3, 5, 7$ and $m \\le 5$; the decomposition $\\langle -1 \\rangle \\times \\langle 5 \\rangle$ and the three involutions for $3 \\le m \\le 9$. The general statement is not asserted;\n- the two definitions: orders, the relations, and for $Q_{2^n}$ and $D_{2^{n-1}}$ the isomorphism between the model and the matrices or permutations, for $n \\le 6$ and $(p, n) = (3,3), (3,4), (3,5), (5,3)$;\n- the classification: that each listed group is non-abelian of the right order with $x$ of the right order, and that the involution counts differ, for $(p, n) = (2, 3), \\dots, (2, 6), (3, 3), (3, 4), (5, 3)$. As instances only: every admissible $(r, s)$ with $r \\ne 1$ at orders $8, 16, 32, 27, 81, 125$ gives a group that matches exactly one row; and the steps of Proof A were followed for each outside element of each listed group at those orders. For other orders the theorem rests on the proofs;\n- the data of the four families for $n = 4, 5, 6$ (and $D_4$, $Q_8$), and the properties of the modular group for $(p, n) = (3,3), (3,4), (3,5), (5,3), (2,4), (2,5), (2,6)$;\n- the three examples and the seven false statements: the element orders, counts, centres, derived subgroups, class numbers and named subgroups stated in them;\n- Exercises 1 to 8, 10 to 13 and 15 to 21: the stated answers, in the cases named in the script's output (for general $n$, the values $n = 4, 5, 6$ or $n = 4, 5$; for Exercise 20 the count of automorphisms was made for $n = 4$ in two independent ways and for $n = 5$ as the number of pairs with the same data).\n\nUnits without a `script` mark: all nine proofs (the script prints a line for Proof B of the theorem on units, whose four square roots of $1$ it asserts for $3 \\le m \\le 9$, and `instances` lines for four other proofs, but a proof is an argument and none is marked `script`); the normal-form theorem (tested as instances: the product rule is associative for all admissible data at orders $8$ to $125$, the power formula, the formulas for the centre and the derived subgroup, the change of data under $y \\mapsto x^c y$ and $y \\mapsto y^j$, and the construction of part 4 at orders $8$, $16$, $27$); Exercise 9 (an ordering of lines, with nothing to compute) and Exercise 14 (tested as instances at orders $8$ to $125$).\n\n**What a checker should look at first.** The lesson is marked hard in the plan. The places where an error would do most damage are: part 4 of the normal-form theorem (the central quotient of the semidirect product); the inequalities on exponents in part 1 of the theorem on units and in Exercise 19; cases (ii) and (iii) of Proof A at $p = 2$, with the sums $\\sigma = 2(1 + 2^{n-3})$ and $\\sigma = 2^{n-2}$; the use of $n \\ge 4$ for the modular group at $p = 2$; and the counts of Exercises 16(c), 17 and 20, which are proved for all $n$ but scripted only for small $n$."
+    }
+  ],
+  "units": [
+    "grp.pgroups.pair-d8-and-q16",
+    "grp.pgroups.units-mod-prime-power",
+    "grp.pgroups.cyclic-index-p-normal-form",
+    "grp.pgroups.modular-group",
+    "grp.pgroups.dihedral-quaternion-semidihedral",
+    "grp.pgroups.cyclic-maximal-subgroup",
+    "grp.pgroups.two-groups-of-maximal-class-data",
+    "grp.pgroups.modular-group-properties",
+    "grp.pgroups.cyclic-index-p-normal-form.proof-cosets-and-a-central-quotient",
+    "grp.pgroups.units-mod-prime-power.proof-binomial-expansion-of-1-plus-p",
+    "grp.pgroups.units-mod-prime-power.proof-solve-x-squared-equals-one",
+    "grp.pgroups.two-groups-of-maximal-class-data.proof-square-the-outside-elements",
+    "grp.pgroups.modular-group-properties.proof-p-th-powers-in-class-two",
+    "grp.pgroups.modular-group-properties.proof-sum-a-geometric-series",
+    "grp.pgroups.cyclic-maximal-subgroup.proof-action-on-the-cyclic-subgroup",
+    "grp.pgroups.cyclic-maximal-subgroup.proof-kernel-of-the-p-th-power-map",
+    "grp.pgroups.cyclic-maximal-subgroup.proof-distinct-by-involutions-and-centre",
+    "grp.pgroups.eg-four-groups-of-order-16-with-element-of-order-8",
+    "grp.pgroups.eg-modular-groups-of-order-27-and-81",
+    "grp.pgroups.eg-c4-by-c4-no-element-of-order-8",
+    "grp.pgroups.false-units-mod-2-power-cyclic",
+    "grp.pgroups.false-dihedral-or-quaternion-only",
+    "grp.pgroups.false-four-families-at-order-8",
+    "grp.pgroups.false-modular-distinguished-by-order-statistics",
+    "grp.pgroups.false-all-proper-subgroups-cyclic",
+    "grp.pgroups.false-cyclic-index-p-always-splits",
+    "grp.pgroups.false-index-two-cyclic-outside-2-groups",
+    "x.grp.pgroups.cyclic-maximal-subgroup.01",
+    "x.grp.pgroups.cyclic-maximal-subgroup.02",
+    "x.grp.pgroups.cyclic-maximal-subgroup.03",
+    "x.grp.pgroups.cyclic-maximal-subgroup.04",
+    "x.grp.pgroups.cyclic-maximal-subgroup.05",
+    "x.grp.pgroups.cyclic-maximal-subgroup.06",
+    "x.grp.pgroups.cyclic-maximal-subgroup.07",
+    "x.grp.pgroups.cyclic-maximal-subgroup.08",
+    "x.grp.pgroups.cyclic-maximal-subgroup.09",
+    "x.grp.pgroups.cyclic-maximal-subgroup.10",
+    "x.grp.pgroups.cyclic-maximal-subgroup.11",
+    "x.grp.pgroups.cyclic-maximal-subgroup.12",
+    "x.grp.pgroups.cyclic-maximal-subgroup.13",
+    "x.grp.pgroups.cyclic-maximal-subgroup.14",
+    "x.grp.pgroups.cyclic-maximal-subgroup.15",
+    "x.grp.pgroups.cyclic-maximal-subgroup.16",
+    "x.grp.pgroups.cyclic-maximal-subgroup.17",
+    "x.grp.pgroups.cyclic-maximal-subgroup.18",
+    "x.grp.pgroups.cyclic-maximal-subgroup.19",
+    "x.grp.pgroups.cyclic-maximal-subgroup.20",
+    "x.grp.pgroups.cyclic-maximal-subgroup.21"
+  ]
+}

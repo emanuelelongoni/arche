@@ -1,0 +1,49 @@
+id: grp.abelian.torsion-free-divisible-is-rational-vector-space.proof-unique-division
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **Proof that a torsion-free divisible group is a rational vector space.**
+
+  *Idea.* Divisibility says that division by $n$ is possible, and torsion-freeness that it has one answer. A unique answer lets $\tfrac{a}{b} x$ be defined, and every vector space axiom is checked by multiplying through by the denominators and cancelling them.
+
+  *Part 1.* A solution exists because $E$ is divisible. If $ny = ny' = x$ then $n(y - y') = 0$, so $y - y'$ has finite order, and $y = y'$ because $E$ is torsion-free. In particular an equation $nu = nv$ with $n \ge 1$ gives $u = v$; call this *cancelling $n$*.
+
+  *Part 2, well defined.* Let $a/b = a'/b'$ with $b, b' \ge 1$, so $ab' = a'b$. Let $by = ax$ and $b'y' = a'x$. Then $bb'y = ab'x = a'bx = bb'y'$, and cancelling $bb'$ gives $y = y'$.
+
+  *Part 2, the axioms.* Let $r = a/b$ and $s = c/d$ with $b, d \ge 1$, and $x, x' \in E$. Put $y = rx$, $y' = rx'$, $z = sx$, so that $by = ax$, $by' = ax'$, $dz = cx$.
+
+  - $r(x + x') = rx + rx'$: indeed $b(y + y') = a(x + x')$, so $y + y'$ is the element $r(x + x')$.
+  - $(r + s)x = rx + sx$: $r + s = (ad + bc)/(bd)$, and $bd(y + z) = d(by) + b(dz) = adx + bcx = (ad + bc)x$.
+  - $(rs)x = r(sx)$: $rs = ac/(bd)$. Let $w = rz$, so $bw = az$. Then $bd\,w = d(az) = a(dz) = acx$, so $w = (rs)x$.
+  - $1x = x$: $1 = 1/1$, and $1 \cdot x = 1 \cdot x$. More generally an integer $m = m/1$ acts as $x \mapsto mx$, the multiple in the group.
+
+  *Part 2, uniqueness of the structure.* In any vector space structure over $\mathbb{Q}$ on $E$ with the same addition, $b \cdot (\tfrac{a}{b} x)$, the sum of $b$ copies of $\tfrac{a}{b}x$, equals $(b \cdot \tfrac{a}{b})x = ax$. So $\tfrac{a}{b}x$ is the unique $y$ with $by = ax$.
+
+  *Part 3.* Let $f : E \to E'$ be a homomorphism of torsion-free divisible groups, $r = a/b$ and $y = rx$. Then $b f(y) = f(by) = f(ax) = a f(x)$, so $f(y) = r f(x)$. If $U \le E$ is a divisible subgroup, $x \in U$ and $r = a/b$, there is $u \in U$ with $bu = ax$, and by part 1 $u = rx$; so $U$ is closed under scalars and is a subspace. A subspace $U$ is divisible, since $x = n(\tfrac1n x)$ and $\tfrac1n x \in U$.
+
+  *Part 4.* $B$ spans $E$ and is linearly independent, so every element of $E$ is a finite sum $\sum r_b b$ with rational $r_b$, in exactly one way. That is the statement that $E$ is the internal direct sum of the subgroups $\mathbb{Q}b$. The map $r \mapsto rb$ from $\mathbb{Q}$ to $\mathbb{Q}b$ is a surjective homomorphism by the axioms, and injective: if $rb = 0$ with $r \ne 0$ then $b = r^{-1}(rb) = 0$, but a basis does not contain $0$. $\blacksquare$
+source:
+  path: lessons/groups/abelian/11-divisible.md
+  first: 495
+  last: 519
+cited_uses:
+- atom: grp.abelian.torsion-subgroup
+  citation: The definitions; [[grp.abelian.torsion-subgroup]] for "torsion-free". Parts 1 to 3 use neither
+    Zorn's lemma nor any choice. Part 4 assumes a basis is given; that one exists is [[grp.order.basis-exists]],
+    which is proved by Zorn's lemma.
+- atom: grp.order.basis-exists
+  citation: The definitions; [[grp.abelian.torsion-subgroup]] for "torsion-free". Parts 1 to 3 use neither
+    Zorn's lemma nor any choice. Part 4 assumes a basis is given; that one exists is [[grp.order.basis-exists]],
+    which is proved by Zorn's lemma.
+legacy_target: grp.abelian.torsion-free-divisible-is-rational-vector-space
+references:
+- grp.abelian.torsion-subgroup
+- grp.order.basis-exists
+annotations:
+  uses_note:
+  - The definitions; [[grp.abelian.torsion-subgroup]] for "torsion-free". Parts 1 to 3 use neither Zorn's
+    lemma nor any choice. Part 4 assumes a basis is given; that one exists is [[grp.order.basis-exists]],
+    which is proved by Zorn's lemma.
+  packaging:
+  - Direct.

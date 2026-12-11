@@ -1,0 +1,39 @@
+id: grp.free.free-groups-torsion-free.proof-finite-order-fixes-a-point-of-a-tree
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof B that free groups are torsion-free: a finite group acting on a tree fixes a vertex or an edge.**
+
+  *Idea.* The elements of a finite subgroup $H$ permute the finite set $H$ of vertices of $T$, so they preserve the set of vertices from which that set looks smallest; that set is one vertex or one edge. But left multiplication by an element other than $e$ fixes no vertex and turns no edge round.
+
+  This proves that $g^n \ne e$ for $n \ne 0$; the length formula is Proof A's. Let $g \in F$ have finite order, and let $H = \langle g \rangle$, a finite subgroup of $F$. Let $F$ act on the vertices of $T$ by left multiplication (statement 1 of [[grp.free.paths-in-the-tree]]); every $h \in F$ preserves distances.
+
+  *Step 1: some vertex is fixed by every element of $H$, or some edge is carried to itself by every element of $H$.* The set $O = \lbrace he : h \in H \rbrace = H$ of vertices is finite, and $hO = O$ for $h \in H$. For a vertex $x$ let $E(x) = \max_{o \in O} \operatorname{dist}(x, o)$. For $h \in H$, $E(hx) = \max_{o \in O} \operatorname{dist}(x, h^{-1} o) = E(x)$, since $h^{-1} O = O$. Let $m$ be the least value of $E$ (a least value exists, as the values are non-negative integers) and $M$ the set of vertices where $E = m$; then $hM = M$ for every $h \in H$.
+
+  We show that any two different vertices of $M$ are joined by an edge. Suppose $x, x' \in M$ with $\operatorname{dist}(x, x') = L \ge 2$, let $x = v_0, v_1, \dots, v_L = x'$ be the walk between them that does not backtrack, and let $z = v_1$. Take $o \in O$ and let $P$ be the walk from $x$ to $o$ that does not backtrack.
+
+  - If $P$ has at least one step and its second vertex is $z$, the rest of $P$ is a walk from $z$ to $o$ that does not backtrack, so $\operatorname{dist}(z, o) = \operatorname{dist}(x, o) - 1 \le m - 1$.
+  - Otherwise, follow the walk $v_L, v_{L-1}, \dots, v_1, v_0$ and then $P$. It does not backtrack: not inside either part; not at $v_1$, since $v_2 \ne v_0$; and not at $v_0 = x$, since it arrives from $z$ and $P$ does not leave towards $z$. By statement 3 of [[grp.free.paths-in-the-tree]], $\operatorname{dist}(x', o) = L + \operatorname{dist}(x, o)$. So $\operatorname{dist}(z, o) \le 1 + \operatorname{dist}(x, o) = 1 + \operatorname{dist}(x', o) - L \le m + 1 - L \le m - 1$.
+
+  So $E(z) \le m - 1$, contradicting the choice of $m$. Hence the vertices of $M$ are pairwise joined by edges. Three such vertices $x_1, x_2, x_3$ are impossible: the walk $x_1, x_2, x_3$ would not backtrack, so $\operatorname{dist}(x_1, x_3) = 2$, not $1$. So $M$ is one vertex, fixed by every element of $H$, or the two ends of one edge, which every element of $H$ carries to itself.
+
+  *Step 2: $g = e$.* If $g x = x$ for a vertex $x$, then $g = e$ by cancelling $x$ in $F$. If $g$ carries an edge to itself without fixing its ends, the edge joins some $x$ and $xy$, $y$ a letter, with $gx = xy$ and $g\, xy = x$. The first gives $g = x y x^{-1}$, and then $g\, xy = x\, y\, y$; as $yy$ is reduced, $\operatorname{dist}(x, xyy) = 2$, so $g\, xy \ne x$. This is impossible. By Step 1 applied to $H$, either $g$ fixes a vertex or $g$ carries an edge to itself, fixing both its ends or swapping them; in every possible case $g = e$. $\blacksquare$
+source:
+  path: lessons/groups/free/05-cyclic-reduction.md
+  first: 402
+  last: 424
+cited_uses:
+- atom: grp.actions.action
+  citation: '[[grp.free.paths-in-the-tree]], [[grp.actions.action]].'
+- atom: grp.free.paths-in-the-tree
+  citation: '[[grp.free.paths-in-the-tree]], [[grp.actions.action]].'
+legacy_target: grp.free.free-groups-torsion-free
+references:
+- grp.actions.action
+- grp.free.paths-in-the-tree
+annotations:
+  uses_note:
+  - '[[grp.free.paths-in-the-tree]], [[grp.actions.action]].'
+  packaging:
+  - Contradiction, from an extremal choice (the vertices of least eccentricity).

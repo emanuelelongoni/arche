@@ -1,0 +1,30 @@
+id: x.grp.cosets.index.06.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** (a) $G = \mathbb{Z} \times \mathbb{Z}$ under addition and $H = \mathbb{Z} \times \lbrace 0 \rbrace$. (Another: $\mathbb{Z}$ inside $\mathbb{Q}$, by [[grp.cosets.eg-infinite-index]].)
+
+  (a) $H$ is infinite. The coset $(a, b) + H$ is the set $\mathbb{Z} \times \lbrace b \rbrace$, the horizontal line at height $b$, so different $b$ give different cosets, and there is one coset for each integer $b$: the index is infinite.
+
+  (b) The subgroups of $\mathbb{Z}$ are the sets $n\mathbb{Z}$ with $n \ge 0$ ([[grp.foundations.subgroups-of-z]]). For $n = 0$ the subgroup $\lbrace 0 \rbrace$ is finite; for $n \ge 1$ the index is $n$, finite. So every subgroup of $\mathbb{Z}$ is finite or of finite index.
+source:
+  path: lessons/groups/cosets/03-index.md
+  first: 472
+  last: 489
+solves: x.grp.cosets.index.06
+techniques: []
+references:
+- grp.cosets.eg-infinite-index
+- grp.foundations.q-not-finitely-generated
+- grp.foundations.subgroups-of-z
+- grp.zoo.infinite-dihedral
+annotations:
+  technique_note:
+  - None from the registry. Part (a) reads the cosets off as lines; part (b) runs through a known list
+    of subgroups.
+  related_uses:
+  - Groups in which every subgroup is finite or of finite index include every finite group and $\mathbb{Z}$;
+    the infinite dihedral group is another ([[grp.zoo.infinite-dihedral]]). The subgroup $\mathbb{Z}$
+    of $\mathbb{Q}$ in the second answer is also an example of a finitely generated subgroup of infinite
+    index in a group that is not finitely generated ([[grp.foundations.q-not-finitely-generated]]).

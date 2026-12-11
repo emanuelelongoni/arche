@@ -1,0 +1,27 @@
+id: x.grp.zoo.klein-four-and-elementary-abelian.06.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** Step (3) is wrong. There are $7$ subgroups of order $4$.
+
+  Step (3) is false: the subspace $\lbrace 0, e_1 + e_2, e_2 + e_3, e_1 + e_3 \rbrace$ has dimension $2$ (it is closed under addition, since the sum of any two of its non-zero vectors is the third) and contains none of $e_1, e_2, e_3$. Only the three subspaces spanned by two standard vectors have such a basis. Steps (1), (2) and (4) are true: (1) is [[grp.zoo.elementary-abelian-subgroups-are-subspaces]].
+
+  The correct count is $\binom{3}{2}_2 = (2^3 - 1)(2^3 - 2)/((2^2 - 1)(2^2 - 2)) = 42/6 = 7$, by [[grp.zoo.elementary-abelian-subgroup-count]]; see [[grp.zoo.eg-subgroups-of-c2-cubed]].
+source:
+  path: lessons/groups/zoo/02-klein-four-and-elementary-abelian.md
+  first: 621
+  last: 647
+solves: x.grp.zoo.klein-four-and-elementary-abelian.06
+techniques: []
+references:
+- grp.zoo.eg-subgroups-of-c2-cubed
+- grp.zoo.elementary-abelian-subgroup-count
+- grp.zoo.elementary-abelian-subgroups-are-subspaces
+annotations:
+  technique_note:
+  - None from the registry. The flaw is found by exhibiting one subspace with no basis of standard vectors.
+  related_uses:
+  - The correct count is Proof B of [[grp.zoo.elementary-abelian-subgroup-count]]. The same mistake, keeping
+    only the subspaces spanned by standard basis vectors, would give $n$ subgroups of index $2$ in $C_2^n$
+    instead of $2^n - 1$ (Exercise 15).

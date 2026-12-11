@@ -1,0 +1,18 @@
+id: grp.foundations.poset
+kind: definition
+cluster: foundations
+status: draft
+body: |-
+  **Definition (partially ordered sets, bounds, maximal and greatest elements).** A *partial order* on a set $P$ is a relation $\le$ on $P$ that is reflexive ($a \le a$), antisymmetric ($a \le b$ and $b \le a$ give $a = b$) and transitive ($a \le b$ and $b \le c$ give $a \le c$). The pair $(P, \le)$ is a *partially ordered set*, or *poset*. Write $a < b$ when $a \le b$ and $a \ne b$.
+
+  - *Examples.* Any family of subsets of a set, ordered by inclusion $\subseteq$; in particular $\operatorname{Sub}(G)$. The non-negative integers ordered by divisibility, $a \preceq b$ when $a$ divides $b$; antisymmetry holds because $a \mid b$ and $b \mid a$ with $a, b \ge 0$ force $a = b$. The integers under the usual order.
+  - *Comparable elements and chains.* $a$ and $b$ are *comparable* if $a \le b$ or $b \le a$. A *chain* is a subset of $P$ any two of whose elements are comparable.
+  - *Bounds.* Let $S \subseteq P$. An *upper bound* of $S$ is an element $u \in P$ with $s \le u$ for every $s \in S$; a *lower bound* is an element $l$ with $l \le s$ for every $s \in S$. Every element of $P$ is both an upper and a lower bound of the empty set.
+  - *Greatest and maximal.* A *greatest element* of $S$ is an element of $S$ that is an upper bound of $S$; by antisymmetry $S$ has at most one. A *maximal element* of $S$ is an element $m \in S$ such that no $s \in S$ has $m < s$. *Least* and *minimal* elements are defined in the same way with the order reversed. A greatest element is maximal, but a maximal element need not be greatest: in the poset of subgroups of $S_3$ other than $S_3$ itself, each of the four non-trivial ones is maximal and none contains the others ([[grp.foundations.eg-subgroups-of-small-groups]]).
+  - *The opposite order.* Setting $a \le^{\mathrm{op}} b$ when $b \le a$ gives another partial order on $P$. Upper bounds for $\le^{\mathrm{op}}$ are lower bounds for $\le$, and greatest elements are least elements.
+source:
+  path: lessons/groups/foundations/09-subgroup-lattice.md
+  first: 156
+  last: 164
+references:
+- grp.foundations.eg-subgroups-of-small-groups

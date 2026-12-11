@@ -1,0 +1,27 @@
+id: grp.pgroups.eg-subgroups-of-q8-and-q16
+kind: example
+cluster: pgroups
+status: draft
+body: |-
+  **Example (all subgroups of $Q_8$ and $Q_{16}$).** In $Q_8$, with $x$ of order $4$ and $z = x^2$, the subgroups are
+
+  $$\lbrace e \rbrace, \qquad \lbrace e, z \rbrace, \qquad \langle x \rangle,\ \langle y \rangle,\ \langle xy \rangle, \qquad Q_8 :$$
+
+  six subgroups, and the five proper ones are cyclic. Here $\langle y \rangle = \lbrace e, y, z, zy \rbrace$ contains both $y$ and $x^2 y$, and $\langle xy \rangle$ contains $xy$ and $x^3 y$.
+
+  In $Q_{16}$, with $x$ of order $8$ and $z = x^4$, the theorem on the generalised quaternion groups (with $n = 4$) gives eleven subgroups.
+
+  | order | subgroups | number |
+  |---|---|---|
+  | $1$ | $\lbrace e \rbrace$ | $1$ |
+  | $2$ | $\lbrace e, z \rbrace$ | $1$ |
+  | $4$ | $\langle x^2 \rangle$; $\langle y \rangle$, $\langle xy \rangle$, $\langle x^2 y \rangle$, $\langle x^3 y \rangle$ | $5$ |
+  | $8$ | $\langle x \rangle \cong C_8$; $\langle x^2, y \rangle \cong Q_8$, $\langle x^2, xy \rangle \cong Q_8$ | $3$ |
+  | $16$ | $Q_{16}$ | $1$ |
+
+  Each subgroup of order $4$ is cyclic; for instance $\langle y \rangle = \lbrace e, y, x^4, x^4 y \rbrace$. The numbers $5 = 2^{4-2} + 1$ and $3 = 2^{4-3} + 1$ are those of part 4 of the theorem, and $11 = 2^3 + 4 - 1$. The elements have orders $1, 2, 4, 8$ in numbers $1, 1, 10, 4$: two elements of order $4$ in $\langle x \rangle$ and the eight outside elements. Seven of the eleven subgroups are normal; the four that are not are the $\langle x^c y \rangle$, since conjugation by $x$ carries $\langle x^c y \rangle$ to $\langle x^{c+2} y \rangle$. Every count in the table is odd.
+source:
+  path: lessons/groups/pgroups/12-unique-subgroup-of-order-p.md
+  first: 400
+  last: 418
+references: []

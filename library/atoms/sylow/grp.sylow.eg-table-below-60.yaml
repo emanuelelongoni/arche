@@ -1,0 +1,74 @@
+id: grp.sylow.eg-table-below-60
+kind: example
+cluster: sylow
+status: draft
+body: |-
+  **Example (every order below $60$, with its argument).** The column *Proof A* gives the argument of Proof A of the main theorem: "prime" for a prime order; "$p$-group" for step (a); "forced at $p$" for step (b), naming the largest prime at which the order is forced; the value of $n_p$ excluded by a factorial for steps (c) and (d); and "counting" for steps (e) and (f). The column *Proof B* gives the first family of Proof B to which the order belongs, in the order $p$-group, $pq$, $p^2 q$, $pqr$, twice odd, $m < p$, and otherwise the argument used for it there.
+
+  | $n$ | factorised | Proof A | Proof B |
+  |---|---|---|---|
+  | $2$ | $2$ | prime: cyclic | prime |
+  | $3$ | $3$ | prime: cyclic | prime |
+  | $4$ | $2^2$ | $p$-group: centre | $p$-group |
+  | $5$ | $5$ | prime: cyclic | prime |
+  | $6$ | $2 \cdot 3$ | forced at $3$ | $pq$ |
+  | $7$ | $7$ | prime: cyclic | prime |
+  | $8$ | $2^3$ | $p$-group: centre | $p$-group |
+  | $9$ | $3^2$ | $p$-group: centre | $p$-group |
+  | $10$ | $2 \cdot 5$ | forced at $5$ | $pq$ |
+  | $11$ | $11$ | prime: cyclic | prime |
+  | $12$ | $2^2 \cdot 3$ | $n_2 = 3$ fails: $12 \nmid 3!$ | $p^2 q$ |
+  | $13$ | $13$ | prime: cyclic | prime |
+  | $14$ | $2 \cdot 7$ | forced at $7$ | $pq$ |
+  | $15$ | $3 \cdot 5$ | forced at $5$ | $pq$ |
+  | $16$ | $2^4$ | $p$-group: centre | $p$-group |
+  | $17$ | $17$ | prime: cyclic | prime |
+  | $18$ | $2 \cdot 3^2$ | forced at $3$ | $p^2 q$ |
+  | $19$ | $19$ | prime: cyclic | prime |
+  | $20$ | $2^2 \cdot 5$ | forced at $5$ | $p^2 q$ |
+  | $21$ | $3 \cdot 7$ | forced at $7$ | $pq$ |
+  | $22$ | $2 \cdot 11$ | forced at $11$ | $pq$ |
+  | $23$ | $23$ | prime: cyclic | prime |
+  | $24$ | $2^3 \cdot 3$ | $n_2 = 3$ fails: $24 \nmid 3!$ | intersection, $p = 2$ |
+  | $25$ | $5^2$ | $p$-group: centre | $p$-group |
+  | $26$ | $2 \cdot 13$ | forced at $13$ | $pq$ |
+  | $27$ | $3^3$ | $p$-group: centre | $p$-group |
+  | $28$ | $2^2 \cdot 7$ | forced at $7$ | $p^2 q$ |
+  | $29$ | $29$ | prime: cyclic | prime |
+  | $30$ | $2 \cdot 3 \cdot 5$ | counting: order $30$ | $pqr$ |
+  | $31$ | $31$ | prime: cyclic | prime |
+  | $32$ | $2^5$ | $p$-group: centre | $p$-group |
+  | $33$ | $3 \cdot 11$ | forced at $11$ | $pq$ |
+  | $34$ | $2 \cdot 17$ | forced at $17$ | $pq$ |
+  | $35$ | $5 \cdot 7$ | forced at $7$ | $pq$ |
+  | $36$ | $2^2 \cdot 3^2$ | $n_3 = 4$ fails: $36 \nmid 4!$ | intersection, $p = 3$ |
+  | $37$ | $37$ | prime: cyclic | prime |
+  | $38$ | $2 \cdot 19$ | forced at $19$ | $pq$ |
+  | $39$ | $3 \cdot 13$ | forced at $13$ | $pq$ |
+  | $40$ | $2^3 \cdot 5$ | forced at $5$ | forced at $5$ |
+  | $41$ | $41$ | prime: cyclic | prime |
+  | $42$ | $2 \cdot 3 \cdot 7$ | forced at $7$ | $pqr$ |
+  | $43$ | $43$ | prime: cyclic | prime |
+  | $44$ | $2^2 \cdot 11$ | forced at $11$ | $p^2 q$ |
+  | $45$ | $3^2 \cdot 5$ | forced at $5$ | $p^2 q$ |
+  | $46$ | $2 \cdot 23$ | forced at $23$ | $pq$ |
+  | $47$ | $47$ | prime: cyclic | prime |
+  | $48$ | $2^4 \cdot 3$ | $n_2 = 3$ fails: $48 \nmid 3!$ | intersection, $p = 2$ |
+  | $49$ | $7^2$ | $p$-group: centre | $p$-group |
+  | $50$ | $2 \cdot 5^2$ | forced at $5$ | $p^2 q$ |
+  | $51$ | $3 \cdot 17$ | forced at $17$ | $pq$ |
+  | $52$ | $2^2 \cdot 13$ | forced at $13$ | $p^2 q$ |
+  | $53$ | $53$ | prime: cyclic | prime |
+  | $54$ | $2 \cdot 3^3$ | forced at $3$ | twice odd |
+  | $55$ | $5 \cdot 11$ | forced at $11$ | $pq$ |
+  | $56$ | $2^3 \cdot 7$ | counting: order $56$ | counting |
+  | $57$ | $3 \cdot 19$ | forced at $19$ | $pq$ |
+  | $58$ | $2 \cdot 29$ | forced at $29$ | $pq$ |
+  | $59$ | $59$ | prime: cyclic | prime |
+
+  The stubborn orders are the six forced at no prime: $12, 24, 30, 36, 48, 56$. Four of them fall to a factorial; $30$ and $56$ need something beyond the factorial tests: a count of elements (or, at $30$, the parity of a translation). The check script computes this table and asserts that every row printed here is the row it computes. For each row it asserts the arithmetic on which the argument named rests: for "forced at $p$", that $1$ is the only allowed value of $n_p$; for a factorial, the allowed values and the failure of divisibility; for "intersection", the allowed values $\lbrace 1, k \rbrace$ and $k \not\equiv 1 \pmod{p^2}$; for "counting" at $30$ and $56$, the allowed values and the element counts; for a $p$-group or a family, the shape of the order. That each argument then excludes the order is not asserted; it rests on the theorems cited in Proofs A and B.
+source:
+  path: lessons/groups/sylow/09-no-simple-below-60.md
+  first: 370
+  last: 435
+references: []

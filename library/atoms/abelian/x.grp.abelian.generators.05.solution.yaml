@@ -1,0 +1,31 @@
+id: x.grp.abelian.generators.05.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** $H = \langle (-2, 1, 0), (-3, 0, 1) \rangle$.
+
+  Both vectors satisfy the equation: $-2 + 2 = 0$ and $-3 + 3 = 0$. Let $(x, y, z) \in H$. Subtracting $z(-3, 0, 1)$ gives $(x + 3z, y, 0)$, still in $H$, so $(x + 3z) + 2y = 0$ and $(x + 3z, y, 0) = y\,(-2, 1, 0)$. Hence $(x, y, z) = y\,(-2, 1, 0) + z\,(-3, 0, 1)$.
+
+  *Not cyclic.* Suppose $H = \langle v \rangle$. Then $(-2, 1, 0) = kv$ for an integer $k \ne 0$, so $v$ has last coordinate $0$; and then every multiple of $v$ has last coordinate $0$, but $(-3, 0, 1) \in H$ does not. So $d(H) = 2$, although $H$ lies in $\mathbb{Z}^3$, which needs three generators.
+source:
+  path: lessons/groups/abelian/02-generators.md
+  first: 421
+  last: 438
+solves: x.grp.abelian.generators.05
+techniques:
+- atom: tech.project-onto-a-factor
+  citation: '[[tech.project-onto-a-factor]]: the projection onto the last coordinate maps $H$ onto $\mathbb{Z}$,
+    and its kernel inside $H$ is a subgroup of $\mathbb{Z}^2 \times \lbrace 0 \rbrace$.'
+references:
+- grp.abelian.smith-normal-form
+- grp.abelian.subgroups-of-n-generated.proof-lift-to-z-n
+- tech.project-onto-a-factor
+annotations:
+  technique_note:
+  - '[[tech.project-onto-a-factor]]: the projection onto the last coordinate maps $H$ onto $\mathbb{Z}$,
+    and its kernel inside $H$ is a subgroup of $\mathbb{Z}^2 \times \lbrace 0 \rbrace$.'
+  related_uses:
+  - The solutions of a system of linear equations over $\mathbb{Z}$ form a subgroup of $\mathbb{Z}^n$,
+    and describing it by generators is a main use of [[grp.abelian.smith-normal-form]]. The same projection
+    is the induction step of [[grp.abelian.subgroups-of-n-generated.proof-lift-to-z-n]].

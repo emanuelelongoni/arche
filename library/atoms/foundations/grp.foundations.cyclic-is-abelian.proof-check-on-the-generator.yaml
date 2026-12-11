@@ -1,0 +1,25 @@
+id: grp.foundations.cyclic-is-abelian.proof-check-on-the-generator
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof B that cyclic groups are abelian: check on the generator.**
+
+  *Idea.* Commuting with an element is a property whose holders form a subgroup, so it passes from a generating set to the whole group. Here the generating set is $\lbrace g \rbrace$, and $g$ commutes with itself.
+
+  Let $G = \langle g \rangle$ and $S = T = \lbrace g \rbrace$. Every element of $S$ commutes with every element of $T$, since $gg = gg$. By part 3 of [[grp.foundations.check-on-generators]], every element of $\langle S \rangle = G$ commutes with every element of $\langle T \rangle = G$. $\blacksquare$
+source:
+  path: lessons/groups/foundations/10-cyclic-groups.md
+  first: 278
+  last: 289
+cited_uses:
+- atom: grp.foundations.check-on-generators
+  citation: '[[grp.foundations.check-on-generators]].'
+legacy_target: grp.foundations.cyclic-is-abelian
+references:
+- grp.foundations.check-on-generators
+annotations:
+  uses_note:
+  - '[[grp.foundations.check-on-generators]].'
+  packaging:
+  - Direct.

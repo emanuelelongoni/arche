@@ -1,0 +1,17 @@
+id: grp.solvable.false-nonsolvable-contains-a5.witness
+kind: witness
+cluster: solvable
+status: draft
+body: |-
+  The group $GL_3(\mathbb{F}_2)$ of invertible $3 \times 3$ matrices over the field with two elements. Its order is $(2^3 - 1)(2^3 - 2)(2^3 - 4) = 7 \cdot 6 \cdot 4 = 168 = 2^3 \cdot 3 \cdot 7$ (choose the rows one at a time, each outside the span of the earlier ones). It is simple: its conjugacy classes have sizes $1, 21, 24, 24, 42, 56$, and the normal closure of every element other than $e$ is the whole group (the script checks this directly; [[grp.zoo.psl2-f7-classes-and-simplicity]] proves it for the isomorphic group $PSL_2(\mathbb{F}_7)$, [[grp.zoo.psl2-f7-fano-model]]). In particular it is perfect and not trivial, so it is not solvable (Exercise 2). Since $5$ does not divide $168$, by Lagrange's theorem it has no subgroup of order $60$, so none isomorphic to $A_5$.
+
+  *Where the argument fails.* "Smallest" refers to order, not to containment. What every non-solvable finite group does have is a non-abelian simple *section* $H/K$ ([[grp.solvable.nonsolvable-section-criterion]]), and that section may be a group other than $A_5$, and need not be a subgroup.
+source:
+  path: lessons/groups/solvable/05-orders-and-symmetric-groups.md
+  first: 423
+  last: 431
+refutes: grp.solvable.false-nonsolvable-contains-a5
+references:
+- grp.solvable.nonsolvable-section-criterion
+- grp.zoo.psl2-f7-classes-and-simplicity
+- grp.zoo.psl2-f7-fano-model

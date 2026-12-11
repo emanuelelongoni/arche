@@ -1,0 +1,33 @@
+id: grp.order.conjugates-form-antichain.proof-same-size-or-same-index
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof A of the theorem on a conjugate inside a subgroup: compare sizes.**
+
+  *Idea.* Conjugation is a bijection of $G$ that carries $H$ onto $gHg^{-1}$ and the cosets of $H$ onto the cosets of $gHg^{-1}$, so the two subgroups have the same order and the same index. A subgroup of $H$ with the same finite order, or the same finite index, is $H$.
+
+  Write $K = gHg^{-1}$ and $c(x) = gxg^{-1}$. The map $c : G \to G$ is a bijection, with inverse $x \mapsto g^{-1}xg$, and it is a homomorphism, since $c(x)c(y) = gxg^{-1}gyg^{-1} = c(xy)$. It maps $H$ onto $K$.
+
+  *Case (a), $H$ finite.* Since $c$ is injective, $|K| = |H|$. Now $K \subseteq H$ and $H$ is finite with as many elements as $K$, so $K = H$.
+
+  *Case (b), $[G : H]$ finite.* For $x \in G$, $c(xH) = gxHg^{-1} = (gxg^{-1})(gHg^{-1}) = c(x)K$. So $c$ maps each left coset of $H$ onto a left coset of $K$; distinct cosets are disjoint and $c$ is injective, so distinct cosets go to distinct cosets; and every coset $yK$ is $c(xH)$ for $x = c^{-1}(y)$. So $[G : K] = [G : H]$, finite. Since $K \le H \le G$, [[grp.cosets.index-multiplicative]] gives $[G:K] = [G:H][H:K]$, so $[H : K] = 1$ and $K = H$.
+
+  *The consequence.* Let $H$ be finite or of finite index, and suppose $xHx^{-1} \subseteq yHy^{-1}$ for some $x, y \in G$. Conjugating both sides by $y^{-1}$, which preserves inclusion, gives $(y^{-1}x)H(y^{-1}x)^{-1} \subseteq H$. By case (a) or (b) with $g = y^{-1}x$ this is an equality, and conjugating back by $y$ gives $xHx^{-1} = yHy^{-1}$. So two conjugates of $H$ that are comparable are equal. $\blacksquare$
+source:
+  path: lessons/groups/order/06-chains-and-antichains.md
+  first: 285
+  last: 300
+cited_uses:
+- atom: grp.cosets.index-multiplicative
+  citation: '[[grp.cosets.index-multiplicative]].'
+legacy_target: grp.order.conjugates-form-antichain
+references:
+- grp.cosets.index-multiplicative
+- tech.compare-sizes-to-force-equality
+annotations:
+  uses_note:
+  - '[[grp.cosets.index-multiplicative]].'
+  packaging:
+  - 'Direct, in two cases. The move is [[tech.compare-sizes-to-force-equality]]: prove only an inclusion,
+    and let a count give the rest.'

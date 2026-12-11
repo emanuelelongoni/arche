@@ -1,0 +1,34 @@
+id: grp.zoo.v4-characterisation.proof-fill-the-table
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof A of the characterisation: the table is forced.**
+
+  *Idea.* Once every non-identity element has order $2$, the cancellation laws leave exactly one possible value for each product.
+
+  Let $G$ be a group of order $4$ with no element of order $4$, and write its elements as $e, x, y, z$. By Lagrange's theorem ([[grp.cosets.lagrange]]) the order of each element divides $4$, so it is $1$, $2$ or $4$. Only $e$ has order $1$, and no element has order $4$ by hypothesis, so $x^2 = y^2 = z^2 = e$.
+
+  Now find $xy$. It is not $e$, because $xy = e$ would give $y = x^{-1} = x$. It is not $x$, because $xy = x$ would give $y = e$ on cancelling $x$ on the left. It is not $y$, because $xy = y$ would give $x = e$ on cancelling $y$ on the right. So $xy = z$. The same three exclusions give $yx = z$, $xz = zx = y$ and $yz = zy = x$. Together with the squares and the products with $e$, this fixes the whole table of $G$.
+
+  The bijection $e \mapsto e$, $x \mapsto a$, $y \mapsto b$, $z \mapsto ab$ carries this table to the table of $V_4$ in [[grp.zoo.v4]], entry by entry: both say that each element squares to the identity and that the product of two different non-identity elements is the third. A bijection that preserves every product is an isomorphism, so $G \cong V_4$.
+
+  For the consequence: a group of order $4$ either has an element $g$ of order $4$, and then $G = \langle g \rangle \cong C_4$, or it has none, and then $G \cong V_4$. The groups $C_4$ and $V_4$ are not isomorphic, because an isomorphism preserves the order of each element and $C_4$ has an element of order $4$ while $V_4$ has none ([[grp.zoo.v4]], item 2). $\blacksquare$
+source:
+  path: lessons/groups/zoo/02-klein-four-and-elementary-abelian.md
+  first: 223
+  last: 238
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.cosets.lagrange]], [[grp.zoo.v4]].'
+- atom: grp.zoo.v4
+  citation: '[[grp.cosets.lagrange]], [[grp.zoo.v4]].'
+legacy_target: grp.zoo.v4-characterisation
+references:
+- grp.cosets.lagrange
+- grp.zoo.v4
+annotations:
+  uses_note:
+  - '[[grp.cosets.lagrange]], [[grp.zoo.v4]].'
+  packaging:
+  - Direct; an exhaustion of the possible values of each product.

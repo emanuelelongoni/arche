@@ -1,0 +1,30 @@
+id: grp.pgroups.p-group-iff-prime-power-order.proof-lagrange-and-cauchy
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof A of the criterion: Lagrange one way, Cauchy the other.**
+
+  *Idea.* An element's order divides the group's order; and a prime dividing the group's order is the order of some element.
+
+  *If $|G| = p^n$.* Let $g \in G$. The order of $g$ is the order of the subgroup $\langle g \rangle$, which divides $|G| = p^n$ by Lagrange's theorem ([[grp.cosets.lagrange]]). The positive divisors of $p^n$ are $1, p, \dots, p^n$, by unique factorisation. So $|g|$ is a power of $p$.
+
+  *If every element has order a power of $p$.* Suppose $|G|$ is not a power of $p$. Then some prime $q \ne p$ divides $|G|$, because $|G| \ge 1$ and a positive integer whose only prime factor is $p$ is a power of $p$. By Cauchy's theorem ([[grp.actions.cauchy]]) $G$ has an element of order $q$. The number $q$ is not a power of $p$, since $q \ne 1$ and the only prime factor of $q$ is $q$. This contradicts the hypothesis. So $|G|$ is a power of $p$. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/01-centre.md
+  first: 152
+  last: 163
+cited_uses:
+- atom: grp.actions.cauchy
+  citation: '[[grp.cosets.lagrange]], [[grp.actions.cauchy]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.cosets.lagrange]], [[grp.actions.cauchy]].'
+legacy_target: grp.pgroups.p-group-iff-prime-power-order
+references:
+- grp.actions.cauchy
+- grp.cosets.lagrange
+annotations:
+  uses_note:
+  - '[[grp.cosets.lagrange]], [[grp.actions.cauchy]].'
+  packaging:
+  - Direct for the first direction; contradiction for the second.

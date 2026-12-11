@@ -1,0 +1,37 @@
+id: grp.cosets.centraliser.proof-subgroup-test
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof A of the proposition on centralisers: the subgroup test.**
+
+  *Idea.* If $a$ and $b$ commute with $x$, so do $ab$ and $a^{-1}$. And "$g$ commutes with $s$" is symmetric in $g$ and $s$, so an element $g$ centralises $S$ exactly when $S$ lies in the subgroup $C_G(g)$, which then contains $\langle S \rangle$.
+
+  *Part 1.* Fix $x$. The identity commutes with $x$. If $a, b \in C_G(x)$ then $(ab)x = a(bx) = a(xb) = (ax)b = (xa)b = x(ab)$, using associativity and the hypotheses on $b$ and then on $a$; so $ab \in C_G(x)$. If $a \in C_G(x)$, multiply both sides of $ax = xa$ on the left and on the right by $a^{-1}$: $a^{-1}(ax)a^{-1} = a^{-1}(xa)a^{-1}$, that is $x a^{-1} = a^{-1} x$; so $a^{-1} \in C_G(x)$. By the subgroup test ([[grp.foundations.subgroup]]), $C_G(x)$ is a subgroup, and $x \in C_G(x)$ because $xx = xx$. For a non-empty $S$, $C_G(S)$ is the intersection of the subgroups $C_G(s)$, $s \in S$, so it is a subgroup ([[grp.foundations.intersection-of-subgroups]]); for $S$ empty it is $G$.
+
+  *Part 2.* Since $S \subseteq \langle S \rangle$, every element commuting with all of $\langle S \rangle$ commutes with all of $S$, so $C_G(\langle S \rangle) \subseteq C_G(S)$. Conversely let $g \in C_G(S)$. For each $s \in S$, $gs = sg$, which says $s \in C_G(g)$. So $S \subseteq C_G(g)$. By part 1, $C_G(g)$ is a subgroup, and $\langle S \rangle$ is the smallest subgroup containing $S$ ([[grp.foundations.generated-subgroup]]), so $\langle S \rangle \subseteq C_G(g)$. That says $g$ commutes with every element of $\langle S \rangle$: $g \in C_G(\langle S \rangle)$. Taking $H = \langle S \rangle$ gives the formula for $C_G(H)$: it equals $C_G(S)$, which is $\bigcap_{s \in S} C_G(s)$ by definition.
+
+  *Part 3.* An element commuting with every element of $T$ commutes with every element of the smaller set $S$.
+
+  *Part 4.* An element $h$ of $H$ lies in $C_H(x)$ exactly when $hx = xh$, that is when $h \in C_G(x)$. $\blacksquare$
+source:
+  path: lessons/groups/cosets/12-centre-and-centralisers.md
+  first: 213
+  last: 228
+cited_uses:
+- atom: grp.foundations.generated-subgroup
+  citation: '[[grp.foundations.subgroup]], [[grp.foundations.intersection-of-subgroups]], [[grp.foundations.generated-subgroup]].'
+- atom: grp.foundations.intersection-of-subgroups
+  citation: '[[grp.foundations.subgroup]], [[grp.foundations.intersection-of-subgroups]], [[grp.foundations.generated-subgroup]].'
+- atom: grp.foundations.subgroup
+  citation: '[[grp.foundations.subgroup]], [[grp.foundations.intersection-of-subgroups]], [[grp.foundations.generated-subgroup]].'
+references:
+- grp.foundations.generated-subgroup
+- grp.foundations.intersection-of-subgroups
+- grp.foundations.subgroup
+annotations:
+  uses_note:
+  - '[[grp.foundations.subgroup]], [[grp.foundations.intersection-of-subgroups]], [[grp.foundations.generated-subgroup]].'
+  packaging:
+  - Direct.
+proves: grp.cosets.centraliser-is-subgroup

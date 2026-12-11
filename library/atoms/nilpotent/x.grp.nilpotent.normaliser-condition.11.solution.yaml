@@ -1,0 +1,32 @@
+id: x.grp.nilpotent.normaliser-condition.11.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  (a) $G$ is finite and $H \ne G$, so among the proper subgroups of $G$ that contain $H$ there is one, $M$, of largest order. No subgroup lies strictly between $M$ and $G$, since it would be a proper subgroup containing $H$ of larger order. So $M$ is maximal, and by [[grp.nilpotent.maximal-subgroups-normal]] it is normal of prime index.
+
+  (b) Write $A$ additively. Every $a \in A$ is $2b$ for some $b \in A$, namely $b = a/2$ taken modulo $\mathbb{Z}$. Suppose $K$ were a subgroup of prime index $q$. Then $A/K$ is cyclic of order $q$, and every element of $A/K$ is twice another one. If $q = 2$, twice every element of $A/K$ is zero, so $A/K = 0$, which is false. If $q$ is odd, the element $\tfrac12 + \mathbb{Z}$ of order $2$ maps to an element whose order divides both $2$ and $q$, so to $0$; likewise every element of $A$, whose order is a power of $2$, maps to $0$; so $A/K = 0$, which is false. So $A$ has no subgroup of prime index, and its proper subgroup $0$ lies in no normal subgroup of prime index. $A$ is abelian, so nilpotent. $\blacksquare$
+
+  The step of (a) that fails in (b) is the first: $A$ has no maximal subgroup at all, since every proper subgroup is one of the finite subgroups $A_k$, and $A_k < A_{k+1}$.
+source:
+  path: lessons/groups/nilpotent/05-normaliser-condition.md
+  first: 744
+  last: 762
+solves: x.grp.nilpotent.normaliser-condition.11
+techniques:
+- atom: tech.choose-an-extremal-object
+  citation: '[[tech.choose-an-extremal-object]], [[tech.test-against-infinite-groups]].'
+- atom: tech.test-against-infinite-groups
+  citation: '[[tech.choose-an-extremal-object]], [[tech.test-against-infinite-groups]].'
+references:
+- grp.nilpotent.false-frattini-supplement-infinite
+- grp.nilpotent.maximal-subgroups-normal
+- grp.pgroups.homomorphism-onto-c-p
+- tech.choose-an-extremal-object
+- tech.test-against-infinite-groups
+annotations:
+  technique_note:
+  - '[[tech.choose-an-extremal-object]], [[tech.test-against-infinite-groups]].'
+  related_uses:
+  - For finite $p$-groups the statement is [[grp.pgroups.homomorphism-onto-c-p]]. Groups without maximal
+    subgroups are where [[grp.nilpotent.false-frattini-supplement-infinite]] comes from.

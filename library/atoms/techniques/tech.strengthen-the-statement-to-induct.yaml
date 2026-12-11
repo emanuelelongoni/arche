@@ -1,0 +1,43 @@
+id: tech.strengthen-the-statement-to-induct
+kind: technique
+cluster: techniques
+status: draft
+body: Prove a stronger statement than the one asked for, chosen so that the induction hypothesis is strong
+  enough to carry the step.
+source:
+  path: lessons/techniques/registry.yaml
+details:
+  id: tech.strengthen-the-statement-to-induct
+  name: Strengthen the statement so that the induction goes through
+  move: Prove a stronger statement than the one asked for, chosen so that the induction hypothesis is
+    strong enough to carry the step.
+  cue: An induction whose hypothesis gives an object in a quotient or a subgroup without the extra property
+    (normal, containing a given subgroup, of bounded rank) needed to bring it back.
+  instances:
+  - grp.pgroups.subgroups-of-every-order
+  - grp.sylow.containment
+  - grp.abelian.subgroups-of-free-abelian
+  - grp.solvable.hall-existence
+  near:
+  - tech.induct-on-the-order
+  - tech.ask-what-the-proof-used
+references: []
+relations:
+- relation: catalogue-instance
+  target: grp.abelian.subgroups-of-free-abelian
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.pgroups.subgroups-of-every-order
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.solvable.hall-existence
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.sylow.containment
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: confusable-with
+  target: tech.ask-what-the-proof-used
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.induct-on-the-order
+  reason: The technique catalogue identifies these moves as easily confused.

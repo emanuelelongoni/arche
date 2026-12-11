@@ -1,0 +1,35 @@
+id: x.tech.fibres-are-cosets.08.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* Part (a) asks only for the order of a group of symmetries, and a transitive action on the vertices and the stabiliser of a vertex are given, so quoting the orbit–stabiliser theorem is enough. Part (b) asks which elements carry one point to another, a fibre of the orbit map $g \mapsto g \cdot v$; the order of the group does not answer it by itself, and the move does.
+
+  **Answer.** (a) $60$. (b) $5$, for every pair $v$, $w$.
+
+  **(a)** The group $R$ of these rotations acts on the $12$ vertices, transitively, so the orbit of a vertex $v$ has $12$ elements. The stabiliser $R_v$ has $5$ elements. By [[grp.actions.orbit-stabiliser-finite-count]], $|R| = 12 \times 5 = 60$.
+
+  **(b)** Since the action is transitive, some rotation $h$ carries $v$ to $w$. A rotation $g$ carries $v$ to $w$ exactly when $g \cdot v = h \cdot v$, that is, $h^{-1} g \cdot v = v$, that is, $h^{-1} g \in R_v$. So the rotations carrying $v$ to $w$ form the left coset $h R_v$, which has $|R_v| = 5$ elements. (When $w = v$ the coset is $R_v$ itself.) The count does not follow from (a) alone: (a) says only that the $60$ rotations are shared among the $12$ possible images of $v$; the move says they are shared equally.
+source:
+  path: lessons/techniques/fibres-are-cosets.md
+  first: 372
+  last: 395
+solves: x.tech.fibres-are-cosets.08
+techniques:
+- atom: tech.compute-order-by-orbit-and-stabiliser
+  citation: (a) [[tech.compute-order-by-orbit-and-stabiliser]]; (b) [[tech.fibres-are-cosets]].
+- atom: tech.fibres-are-cosets
+  citation: (a) [[tech.compute-order-by-orbit-and-stabiliser]]; (b) [[tech.fibres-are-cosets]].
+references:
+- grp.actions.orbit-stabiliser-finite-count
+- grp.actions.rotation-group-orders
+- grp.actions.transporter-is-coset
+- grp.linear.rotation-groups-of-the-solids
+- tech.compute-order-by-orbit-and-stabiliser
+- tech.fibres-are-cosets
+annotations:
+  technique_note:
+  - (a) [[tech.compute-order-by-orbit-and-stabiliser]]; (b) [[tech.fibres-are-cosets]].
+  related_uses:
+  - For (a), [[grp.actions.rotation-group-orders]] and [[grp.linear.rotation-groups-of-the-solids]]; for
+    (b), [[grp.actions.transporter-is-coset]].

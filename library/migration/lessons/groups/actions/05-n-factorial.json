@@ -1,0 +1,246 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.actions.n-factorial",
+    "title": "The n! theorem and subgroups of smallest prime index",
+    "cluster": "grp.actions",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.actions.coset-action",
+        "reason": "Every proof starts from the action of G on the left cosets of H by left multiplication, and uses that it is an action, that it is transitive, that the stabiliser of aH is aHa^{-1} and that its kernel is the core of H."
+      },
+      {
+        "id": "grp.actions.action",
+        "reason": "The proof of the n! theorem uses the second form of an action, a homomorphism from G to the symmetric group of the set acted on, and takes its kernel and image."
+      },
+      {
+        "id": "grp.actions.orbit-stabiliser",
+        "reason": "Proof B of the theorem on smallest prime index uses that the size of an orbit of the finite group H divides the order of H."
+      },
+      {
+        "id": "grp.actions.stabilisers-conjugate",
+        "reason": "The example on the bounds uses that the conjugates of the stabiliser of a point in S_n are the stabilisers of the other points, to find a core."
+      },
+      {
+        "id": "grp.actions.orbit",
+        "reason": "Proof B of the theorem on smallest prime index uses that the orbits of H partition the set of cosets."
+      },
+      {
+        "id": "grp.cosets.core",
+        "reason": "The theorems are stated with the core of H, the intersection of the conjugates of H; the worked example on S_4 uses that it is the largest normal subgroup of G inside H."
+      },
+      {
+        "id": "grp.cosets.index-multiplicative",
+        "reason": "The proof of the n! theorem writes the index of the core in G as n times its index in H."
+      },
+      {
+        "id": "grp.cosets.lagrange",
+        "reason": "The proof of the n! theorem uses that the order of a subgroup of S_n divides n!, and both proofs of the theorem on smallest prime index use that the order of H divides the order of G."
+      },
+      {
+        "id": "grp.cosets.normal-subgroup",
+        "reason": "Proof B of the theorem on smallest prime index ends by checking the definition of a normal subgroup."
+      },
+      {
+        "id": "grp.homs.first-isomorphism",
+        "reason": "The proof of the n! theorem identifies the quotient of G by the core with the image of G in the symmetric group."
+      },
+      {
+        "id": "grp.homs.kernel-normal",
+        "reason": "The proof of the n! theorem obtains that the core is normal from its being a kernel."
+      },
+      {
+        "id": "grp.homs.simple-group",
+        "reason": "The theorem on simple groups is stated for a simple group, and its proof uses that a normal subgroup of a simple group is trivial or the whole group."
+      },
+      {
+        "id": "grp.permutations.sign",
+        "reason": "The proof of the theorem on simple groups follows the action by the sign homomorphism."
+      },
+      {
+        "id": "grp.permutations.alternating-group",
+        "reason": "The theorem on simple groups places the group inside A_n, and uses that A_n has order n!/2."
+      },
+      {
+        "id": "grp.zoo.a4",
+        "reason": "Case 1 of the opening pair computes in A_4 and uses that V_4 is normal in it."
+      },
+      {
+        "id": "grp.zoo.dn",
+        "reason": "Case 2 of the opening pair computes in D_6 with the relations of a dihedral group."
+      }
+    ],
+    "techniques": [
+      "tech.act-on-cosets",
+      "tech.compare-the-order-with-n-factorial",
+      "tech.use-the-smallest-prime-divisor",
+      "tech.squeeze-by-coprime-divisibility",
+      "tech.show-normal-as-a-kernel",
+      "tech.combine-all-conjugates",
+      "tech.list-the-possible-kernels",
+      "tech.restrict-the-action-to-a-subgroup",
+      "tech.compare-sizes-to-force-equality",
+      "tech.realise-inside-a-concrete-group",
+      "tech.search-the-small-groups-first",
+      "tech.work-in-a-quotient",
+      "tech.lift-from-a-quotient",
+      "tech.act-on-itself-by-translation",
+      "tech.pair-off-with-an-involution",
+      "tech.pin-down-a-map-by-generator-images",
+      "tech.test-against-infinite-groups"
+    ],
+    "connections": [
+      {
+        "from": "grp.actions.n-factorial",
+        "rel": "uses",
+        "to": "grp.actions.coset-action",
+        "reason": "The theorem is the first isomorphism theorem applied to the homomorphism from G to the symmetric group of the set of cosets of H, whose kernel is the core of H, followed by Lagrange's theorem in S_n."
+      },
+      {
+        "from": "grp.actions.n-factorial",
+        "rel": "generalises",
+        "to": "grp.permutations.cayley",
+        "reason": "For H the trivial subgroup the set of cosets is G itself and the core is trivial, so part 1 says that G is isomorphic to a subgroup of the symmetric group of the set G."
+      },
+      {
+        "from": "grp.cosets.index-two-normal",
+        "rel": "specialises",
+        "to": "grp.actions.n-factorial",
+        "reason": "For n = 2 part 3 says that the index of the core in H divides 1! = 1, so H equals its core and is normal; this holds for infinite groups too."
+      },
+      {
+        "from": "grp.actions.smallest-prime-index",
+        "rel": "generalises",
+        "to": "grp.cosets.index-two-normal",
+        "reason": "For a finite group of even order the smallest prime dividing the order is 2, and the theorem then says that a subgroup of index 2 is normal."
+      },
+      {
+        "from": "grp.actions.smallest-prime-index",
+        "rel": "uses",
+        "to": "grp.actions.n-factorial",
+        "reason": "Proof A takes the divisibility of (p-1)! by the index of the core in H from part 3 of the n! theorem. Proof B does not use the n! theorem."
+      },
+      {
+        "from": "grp.actions.n-factorial",
+        "rel": "illuminates",
+        "to": "grp.cosets.poincare",
+        "reason": "A subgroup of index n has at most n conjugates, so Poincaré's theorem bounds the index of the core by n^n; part 2 improves the bound to n! and adds that the index divides n!."
+      },
+      {
+        "from": "grp.actions.small-primes-missing-from-h",
+        "rel": "generalises",
+        "to": "grp.actions.smallest-prime-index",
+        "reason": "When the index is the smallest prime p dividing the order of the finite group G, every prime dividing |H| is at least p, so the hypothesis on |H| holds; G is finite in both theorems."
+      },
+      {
+        "from": "grp.actions.index-three",
+        "rel": "uses",
+        "to": "grp.actions.n-factorial",
+        "reason": "Its proof takes the image of G in S_3 from part 2, of order 3 or 6, and pulls back the even permutations."
+      },
+      {
+        "from": "grp.pgroups.maximal-subgroups",
+        "rel": "uses",
+        "to": "grp.actions.smallest-prime-index",
+        "reason": "In a group of order a power of p the only prime dividing the order is p, so a subgroup of index p is normal; this is Exercise 4, and it is half of the statement about maximal subgroups of a p-group."
+      },
+      {
+        "from": "grp.sylow.no-simple-below-60",
+        "rel": "uses",
+        "to": "grp.actions.n-factorial",
+        "reason": "A group with a proper subgroup of index n whose order does not divide n! has a normal subgroup other than the identity and itself; with a Sylow subgroup of small index this rules out many orders."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/n_factorial.py"
+      ],
+      "attack": {
+        "date": "2026-12-05",
+        "objections": 15,
+        "open": 0,
+        "note": "two rounds: round 1 read the whole lesson (2 errors, 2 unclear, 6 nits); round 2, a fresh attacker, examined the 7 changed or erroneous units and the Check record (2 unclear, 3 nits); all 15 accepted and fixed; the round-2 changes to 4 units (grp.actions.small-primes-missing-from-h, grp.actions.smallest-prime-index.proof-orbits-of-h-on-cosets-are-points, grp.actions.index-three.proof-transitive-subgroups-of-s3, grp.actions.core-nontrivial-criterion.proof-an-embedding-would-force-divisibility) and to the Techniques section are not re-examined"
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 85,
+      "last": 95,
+      "text": "# The n! theorem and subgroups of smallest prime index\n\nThroughout, $G$ is a group with identity $e$ and $H$ is a subgroup of $G$. The set of left cosets of $H$ in $G$ is written $G/H$; it is a set, and a group only when $H$ is normal. The group $G$ acts on $G/H$ by left multiplication, $g \\cdot aH = gaH$ ([[grp.actions.coset-action]]). The *core* of $H$ in $G$ is the intersection of all the conjugates of $H$,\n\n$$\\operatorname{core}_G(H) = \\bigcap_{g \\in G} gHg^{-1},$$\n\nand it is the largest normal subgroup of $G$ contained in $H$ ([[grp.cosets.core]]). For a set $X$, $\\mathrm{Sym}(X)$ is the group of all bijections from $X$ to $X$ under composition, and $S_n$ is $\\mathrm{Sym}(X)$ for the set $X$ with elements $1, \\dots, n$.\n\n## Two cases first"
+    },
+    {
+      "first": 131,
+      "last": 132,
+      "text": "## Statements"
+    },
+    {
+      "first": 178,
+      "last": 179,
+      "text": "## Proofs"
+    },
+    {
+      "first": 320,
+      "last": 321,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 427,
+      "last": 428,
+      "text": "## Exercises"
+    },
+    {
+      "first": 877,
+      "last": 967,
+      "text": "## Techniques in this lesson\n\n**[[tech.act-on-cosets]]: let $G$ act on the cosets of a subgroup of index $n$, which gives a homomorphism to $S_n$ whose kernel is the core.** It is the whole of the proof of [[grp.actions.n-factorial]], and it reappears in the proof of [[grp.actions.index-three]] and in Exercises 3(c), 4, 5, 7, 8, 11(a), 14, 15, 17 and 18. Where else: [[grp.actions.coset-action]], where the action is set up; [[grp.sylow.conjugacy]], where a Sylow subgroup acts on the cosets of another; [[grp.actions.transitive-is-coset-action]].\n\n**[[tech.compare-the-order-with-n-factorial]]: if $H$ is a proper subgroup of index $n$ and $|G|$ does not divide $n!$, the kernel of the action on $n$ cosets is a proper normal subgroup other than $\\lbrace e \\rbrace$.** It is [[grp.actions.core-nontrivial-criterion]] made into a habit, used in [[grp.actions.eg-s4-on-cosets-of-d4]] and in Exercises 5, 7, 8 and 12. Where else: [[grp.sylow.no-simple-below-60]]; [[grp.sylow.simple-of-order-60]]; [[grp.classification.simple-up-to-200]].\n\n**[[tech.use-the-smallest-prime-divisor]]: no prime factor of $|G|$ is smaller than $p$.** It is the arithmetic of both proofs of [[grp.actions.smallest-prime-index]], and of Exercises 3(a), 4 and 9. Where else: [[grp.actions.class-equation]], where a normal subgroup of order the smallest prime is shown to be central; [[grp.sylow.order-pq]].\n\n**[[tech.squeeze-by-coprime-divisibility]]: a number dividing two coprime numbers is $1$.** In Proof A, $[H : N]$ divides $(p-1)!$ and divides $|G|$; in [[grp.actions.eg-normal-by-core-arithmetic]] and the second proof of [[grp.actions.small-primes-missing-from-h]] it divides $(n-1)!$ and $|H|$. Where else: [[grp.cosets.lagrange]], applied to an intersection of subgroups of coprime orders; [[grp.sylow.order-pq]].\n\n**[[tech.show-normal-as-a-kernel]]: prove a subgroup normal by finding a homomorphism with that kernel.** The core is normal because it is the kernel of the action (part 1 of [[grp.actions.n-factorial]]); the subgroup of smallest prime index is normal because it equals the core (Proof A); the subgroup of index $2$ in [[grp.actions.index-three]] is the kernel of a sign; and in Exercises 3(c), 4 and 13(c). Where else: [[grp.homs.kernel-normal]]; [[grp.permutations.alternating-group]], the kernel of the sign.\n\n**[[tech.combine-all-conjugates]]: intersect all the conjugates to get a normal subgroup.** The core is this intersection, and part 1 of [[grp.actions.n-factorial]] identifies it with a kernel; Exercise 18(b) intersects a family closed under conjugation. Exercises 1, 7 and 10 compute particular cores from the definition; that is a computation and not the move, so they are not tagged with it. Where else: [[grp.cosets.core]]; [[grp.cosets.normal-closure]].\n\n**[[tech.list-the-possible-kernels]]: a homomorphism out of a simple group is injective or trivial.** Used twice in the proof of [[grp.actions.simple-group-embeds-in-an]], and in Exercises 5, 12, 14 and 17. Where else: [[grp.permutations.an-simple]]; [[grp.sylow.simple-of-order-60]].\n\n**[[tech.restrict-the-action-to-a-subgroup]]: let only $H$ act.** Used in Proof B of [[grp.actions.smallest-prime-index]] (the orbits of $H$ on the cosets of $H$) and in the second proof of part 3 of [[grp.actions.n-factorial]]. Where else: the lesson on actions on cosets, where the orbits of one subgroup on the cosets of another are found ([[grp.actions.coset-action]]); [[grp.sylow.conjugacy]].\n\n**[[tech.compare-sizes-to-force-equality]]: an inclusion between finite sets of the same size is an equality.** Exercises 4, 6, 9 and 17(a). Where else: [[grp.cosets.product-formula]]; [[grp.sylow.normal-iff-unique]].\n\n**[[tech.realise-inside-a-concrete-group]].** The witnesses of Exercise 3(b) (maps $x \\mapsto ax + b$ modulo $7$), of Exercise 16 (maps of the grid) and of [[grp.actions.false-index-three-is-normal-in-an-infinite-group]] (maps of the integers). Where else: [[grp.zoo.c7-c3]]; [[grp.zoo.infinite-dihedral]].\n\n**[[tech.search-the-small-groups-first]].** Exercise 10, where each possible image order is found in one of $C_4$, $D_4$, $A_4$, $S_4$. Where else: [[grp.zoo.counterexamples]].\n\n**[[tech.work-in-a-quotient]].** Exercise 11(b), where $nx \\in H$ becomes $n(x + H) = H$ in $\\mathbb{Q}/H$, and Exercise 15(a), where $x^2 \\in K$ is read off in $G/K$. Where else: [[grp.cosets.quotient-group]]; [[grp.cosets.quotient-by-centre-cyclic]].\n\n**[[tech.lift-from-a-quotient]].** The proof of [[grp.actions.index-three]], where the subgroup $A_3$ of the image $S_3$ is pulled back, as the kernel of $\\mathrm{sgn} \\circ \\psi$, to a subgroup of $G$ of index $2$. Where else: [[grp.homs.correspondence]].\n\n**[[tech.act-on-itself-by-translation]].** Exercise 13(b): $G$ acting on itself by left multiplication, the action on the cosets of the trivial subgroup. Where else: [[grp.permutations.cayley]].\n\n**[[tech.pair-off-with-an-involution]].** Exercise 13(a): pairing each element with its inverse gives an element of order $2$ in a group of even order. Where else: [[grp.actions.cauchy]].\n\n**[[tech.pin-down-a-map-by-generator-images]].** Exercise 18(a): at most $(n!)^d$ homomorphisms from a group with $d$ generators to $S_n$. Where else: [[grp.homs.aut-of-cyclic]]; [[grp.free.von-dyck]].\n\n**[[tech.test-against-infinite-groups]].** [[grp.actions.false-index-three-is-normal-in-an-infinite-group]], Exercises 11 and 16: the theorem on smallest prime index needs an order, and the infinite dihedral group and the group of Exercise 16 show what fails without one. Where else: [[grp.zoo.q-and-q-mod-z]].\n\nExercises 1, 2 and 8 (for finding the flaw) use none of these techniques; each says so in its solution and says what it does in their place.\n\n## Connections\n\n- **What the theorems use.** The $n!$ theorem is the action of $G$ on the cosets of $H$ ([[grp.actions.coset-action]]), read as a homomorphism to a symmetric group, followed by the first isomorphism theorem ([[grp.homs.first-isomorphism]]) and Lagrange's theorem in $S_n$ ([[grp.cosets.lagrange]]). The theorem on smallest prime index uses the $n!$ theorem in Proof A; Proof B uses only that orbits partition a set, the orbit–stabiliser theorem ([[grp.actions.orbit-stabiliser]]) and Lagrange's theorem for $H \\le G$. The theorem on simple groups adds the sign homomorphism ([[grp.permutations.sign]]).\n- **What it generalises.** For $H = \\lbrace e \\rbrace$ the $n!$ theorem is Cayley's theorem ([[grp.permutations.cayley]]): $G$ is isomorphic to a group of permutations of the set $G$. For $n = 2$ part 3 gives that a subgroup of index $2$ is normal ([[grp.cosets.index-two-normal]]), in any group; and the theorem on smallest prime index extends this to $p$ for finite groups, with $p$ the smallest prime dividing the order.\n- **What sharpens what.** Poincaré's theorem ([[grp.cosets.poincare]]) bounds the index of the core by $n^n$, since there are at most $n$ conjugates of $H$; the $n!$ theorem gives that the index divides $n!$, and adds that it is a multiple of $n$.\n- **What uses it.** A subgroup of index $p$ in a group of order a power of $p$ is normal (Exercise 4), half of [[grp.pgroups.maximal-subgroups]]. The criterion [[grp.actions.core-nontrivial-criterion]], applied to a Sylow subgroup of small index, rules out simple groups of many orders ([[grp.sylow.no-simple-below-60]], [[grp.classification.simple-up-to-200]]).\n- **What it is easily confused with.** A subgroup of prime index need not be normal, unless the prime is the smallest dividing the order ([[grp.actions.false-prime-index-is-normal]]). A subgroup whose *order* is the smallest prime need not be normal; if it is normal, it is central, which is a theorem of the lesson on the class equation ([[grp.actions.class-equation]]). The theorem on smallest prime index does not produce a subgroup ([[grp.actions.false-smallest-prime-index-exists]]), and it needs $G$ finite or a substitute for finiteness ([[grp.actions.false-index-three-is-normal-in-an-infinite-group]], Exercises 15 and 16).\n- **Two by-products.** A subgroup of index $3$ that is not normal forces a normal subgroup of index $2$ ([[grp.actions.index-three]]), which is what replaces finiteness in Exercise 15. Every $g$ has $g^{n!}$ in the core ([[grp.actions.power-lands-in-subgroup]]); for a normal subgroup $H$ Lagrange's theorem in $G/H$ gives the smaller exponent $n$.\n- No connection was looked for outside group theory.\n\n## Check record\n\n**Round 1.** On 5 December 2026 one attacker, given only this file, read every unit, re-derived the proofs and solutions, and recomputed the concrete claims with its own scripts: the table of the opening pair, $A_4$ on the cosets of $V_4$, the copy of $D_4$ in $S_4$, the answers to Exercise 1, the witnesses of Exercise 10, and the signs of left translations in the groups of order $12$. It raised 10 objections: 2 errors, 2 unclear, 6 nits. Both errors were real, one in a remark under a statement and one in the answer to an exercise; no proof was found wrong. All 10 were accepted and fixed. None is open and no unit is disputed.\n\n**The objections of round 1, and what was done about each.**\n\n1. [[grp.actions.small-primes-missing-from-h]], error. The remark \"$G$ need not be finite\" was false: $H$ finite and $[G:H] = n$ finite make $G$ the union of $n$ finite cosets, so $|G| = n\\,|H|$. The sentence \"Proof A works from an intermediate statement that holds for infinite $G$ as well\", after Proof B of [[grp.actions.smallest-prime-index]], invited the same misreading. Fixed: the remark now says that $G$ is finite, of order $n\\,|H|$, and that what the theorem gains is that $n$ need not be the smallest prime dividing $|G|$, or a prime. The sentence after Proof B now says that part 3 of [[grp.actions.n-factorial]] holds for infinite $G$ but the squeeze after it needs $|H|$ finite, and that $G$ is finite in the generalisation. The statement itself, its two proofs and the units that cite it (Exercise 6 and the front matter) needed no change; the reason of the front-matter connection to [[grp.actions.smallest-prime-index]] was reworded to say that $G$ is finite in both theorems.\n2. [[x.grp.actions.n-factorial.13]], part (d), error. The answer \"Nothing\" was false for some groups of order $12$. Rechecked: for $g$ of order $k$, $\\lambda_g$ has $|G|/k$ cycles of length $k$ and sign $(-1)^{(k-1)|G|/k}$; for $|G| = 12$ this is $-1$ exactly when $4$ divides $k$. So in $C_{12}$ and in the dicyclic group $C_3 \\rtimes C_4$ the argument does give a normal subgroup of index $2$. Fixed: the solution of (d) now derives the sign of $\\lambda_g$, states that $\\lambda_g$ is odd exactly when the order of $g$ is divisible by $4$, and treats the two cases: an element of order divisible by $4$ ($C_{12}$, $C_3 \\rtimes C_4$) gives a normal subgroup of index $2$; otherwise ($A_4$, $D_6$, $C_2 \\times C_6$) the argument gives nothing, though $D_6$ has such a subgroup and $A_4$ has none. The question is unchanged. The script now asserts the sign formula for every element of the five groups of order $12$, which elements give odd translations, the kernel of index $2$ in $C_{12}$ and $C_3 \\rtimes C_4$, the subgroup of rotations in $D_6$ and the absence of a subgroup of order $6$ in $A_4$; the unit is now marked `script`.\n3. [[grp.actions.smallest-prime-index.proof-orbits-of-h-on-cosets-are-points]], paragraph \"Which generalises\", unclear. \"The two proofs meet in the second proof of part 3\" is true only if Proof A takes part 3 from that second proof; from the first proof, part 3 comes by dividing by $n$ with no action of $H$. Fixed: \"If part 3 is taken from its second proof, the two proofs meet\".\n4. The same paragraph, nit. \"Each proof yields, with no change\" was not so: the generalisation uses $|H|$ and $n$ where the proofs use $|G|$ and $p$. Fixed: \"with only $p$ replaced by $n$ and $|G|$ by $|H|$\".\n5. The same unit, paragraph \"Comparing the two proofs\", nit. \"Proof B needs only the orbit–stabiliser theorem\" left out Lagrange's theorem and the partition into orbits, both in Proof B's own *Uses*. Fixed there and in the matching sentence of Connections.\n6. The same unit, paragraph \"What each shows\", nit. The statement \"$[H:N]$ divides $\\gcd(|H|, (p-1)!)$\" was written with $p$ but cited for Exercise 7, where the index is $4$. Fixed: it is now stated for any finite subgroup $H$ of finite index $n$, with $(n-1)!$.\n7. [[grp.actions.core-nontrivial-criterion]], nit. The bullet \"$|G| > n!$\" is a special case of \"$|G|$ does not divide $n!$\". Fixed: merged into the first bullet as \"for instance\", with the reason; the paragraph of its proof that treats the cases was changed to match.\n8. [[grp.actions.false-index-three-is-normal-in-an-infinite-group]], nit. The core and the isomorphism $G/N \\cong S_3$ were stated without derivation. The attacker found them correct. Fixed: the unit now finds the core from the condition $\\varepsilon j + k \\equiv j$ modulo $3$ for $j = 0, 1, 2$, shows that the cosets of $N$ correspond to the six pairs ($\\varepsilon$, $k$ modulo $3$), and concludes $G/N \\cong S_3$ by part 2 of [[grp.actions.n-factorial]], in agreement with [[grp.actions.index-three]]. The script asserts the formula for $g^{-1}g'$ and the description of the cosets of $N$ on its window of elements.\n9. Section \"Techniques in this lesson\", with [[x.grp.actions.n-factorial.01]] and [[grp.actions.index-three.proof-transitive-subgroups-of-s3]], nit. The entry for [[tech.combine-all-conjugates]] credited Exercises 1, 7 and 10, whose solutions do not tag it; the entry for [[tech.lift-from-a-quotient]] credited the proof on index three, whose *Packaging* did not list it. Each was tested against the move recorded in the registry. Exercises 1, 7 and 10 compute particular cores from the definition and do not turn a subgroup into a normal one, so the section no longer credits them and says why. The proof on index three does pull the subgroup $A_3$ of $G/N \\cong S_3$ back to $G$, so its *Packaging* now lists [[tech.lift-from-a-quotient]].\n10. This record, unclear. It said the script asserts \"every stated answer, witness and computation\" of Exercises 1, 3, 7, 8, 10, 14 and 16, but some answers are universal claims that no script over finitely many groups can assert. Fixed: the paragraph below now separates what the script asserts from what rests on the written proofs.\n\n**Changed after round 1.** The text of seven units changed: [[grp.actions.core-nontrivial-criterion]], [[grp.actions.core-nontrivial-criterion.proof-an-embedding-would-force-divisibility]], [[grp.actions.small-primes-missing-from-h]], [[grp.actions.smallest-prime-index.proof-orbits-of-h-on-cosets-are-points]] (the three paragraphs after it), [[grp.actions.index-three.proof-transitive-subgroups-of-s3]], [[grp.actions.false-index-three-is-normal-in-an-infinite-group]] and [[x.grp.actions.n-factorial.13]]; so did the front matter and the sections \"Techniques in this lesson\" and \"Connections\".\n\n**Round 2.** Later on 5 December 2026 a fresh attacker, not the one of round 1, was given this file and asked to examine the seven units changed in round 1 (which include the two with round-1 errors) and this Check record. It re-derived each proof in that scope and recomputed with its own script the signs of left translations in all five groups of order $12$ and, on a window of the infinite dihedral group, the formula for $g^{-1}g'$, the conjugate $aba^{-1}$ and the core. It found every round-1 fix present in the text and the recorded counts in agreement with the list, and no proof in its scope wrong. It raised 5 objections: 0 errors, 2 unclear, 3 nits. All 5 were checked against the text, found correct, and fixed. None is open and no unit is disputed. It had no objection to [[grp.actions.core-nontrivial-criterion]], [[grp.actions.false-index-three-is-normal-in-an-infinite-group]] or [[x.grp.actions.n-factorial.13]].\n\n**The objections of round 2, and what was done about each.**\n\n1. [[grp.actions.small-primes-missing-from-h]], the remark under the statement, and the same phrase in the paragraph \"Which generalises\" after [[grp.actions.smallest-prime-index.proof-orbits-of-h-on-cosets-are-points]], unclear. The words \"$n$ need not be the smallest prime dividing $|G|$, or a prime at all\" suggested a case that cannot occur, a prime $n$ that is not the smallest prime dividing $|G|$: if $n = p$ is prime and every prime dividing $|H|$ is at least $p$, then the primes dividing $|G| = p\\,|H|$ are all at least $p$. So for a prime $n$ the theorem is exactly [[grp.actions.smallest-prime-index]], and the gain is only for composite $n$. Fixed: the remark now proves this and names the composite instance $n = 4$, $|H| = 35$; \"Which generalises\" now says that what is gained is that $n$ may be composite, and that nothing is gained for a prime $n$. Exercise 6 already said this correctly and is unchanged.\n2. [[grp.actions.smallest-prime-index.proof-orbits-of-h-on-cosets-are-points]], paragraph \"What each shows that the other hides\", unclear. \"$[H:N]$ divides $\\gcd(|H|, (n-1)!)$ ... is the form used for the other theorems of this lesson\" was false for most of them: the theorems on index three, on simple groups, on a power landing in the subgroup and on when the core cannot be trivial use part 2, and in three of them (index three, when the core cannot be trivial, a power landing in the subgroup) $H$ may be infinite. Fixed: the sentence now names the two places that use the gcd form, the second proof of [[grp.actions.small-primes-missing-from-h]] and [[grp.actions.eg-normal-by-core-arithmetic]], and says that the others use part 2.\n3. [[grp.actions.index-three.proof-transitive-subgroups-of-s3]], nit. The homomorphism $\\psi$ to $S_3$ was attributed to part 2 of [[grp.actions.n-factorial]], whose statement gives only an isomorphism of $G/N$ with a subgroup of $S_n$; $\\psi$ is built in its proof. And \"its kernel is a normal subgroup\" used [[grp.homs.kernel-normal]], which was missing from *Uses*. Fixed: \"By the proof of part 2\", a citation of [[grp.homs.kernel-normal]] at that sentence, and both added to *Uses*.\n4. [[grp.actions.core-nontrivial-criterion.proof-an-embedding-would-force-divisibility]], the paragraph on the two cases, nit. \"A finite group of order greater than $n!$ is a case of the second\" counted from the order of the preceding sentence, while the statement lists the cases the other way round, so that its second case is \"$G$ is infinite\". Fixed: the sentence now names the case, \"a finite group whose order does not divide $n!$\".\n5. Section \"Techniques in this lesson\", the entry [[tech.compare-the-order-with-n-factorial]], nit. Its restatement of [[grp.actions.core-nontrivial-criterion]] left out that $H$ is proper; [[grp.actions.eg-bounds-and-hypotheses]] shows the hypothesis is needed ($G = H = C_5$). Fixed: the entry now begins \"if $H$ is a proper subgroup of index $n$\".\n\n**Changed after round 2, and not re-examined.** The text of four units changed: [[grp.actions.small-primes-missing-from-h]] (the remark), [[grp.actions.smallest-prime-index.proof-orbits-of-h-on-cosets-are-points]] (the paragraphs \"What each shows\" and \"Which generalises\"), [[grp.actions.index-three.proof-transitive-subgroups-of-s3]] and [[grp.actions.core-nontrivial-criterion.proof-an-embedding-would-force-divisibility]]; so did the section \"Techniques in this lesson\" and the front matter. No attacker has read these changes. No concrete claim changed, so the script is unchanged. Every unit was examined by the first attacker and is marked `attacked`; the seven units in the scope of round 2 were examined a second time.\n\n**Script.** `checks/n_factorial.py` builds every group it uses as a group of permutations and asserts the concrete claims of the units marked `script`:\n\n- [[grp.actions.pair-twelve-elements-on-three-cosets]]: the three cosets of $V_4$ in $A_4$ and of $K$ in $D_6$, the permutation each element produces, the six-row table, the conjugates of $K$ and the two cores.\n- [[grp.actions.eg-s4-on-cosets-of-d4]]: the eight elements of the copy of $D_4$, the conjugate that shows it is not normal, its core $V_4$ and the image of order $6$.\n- [[grp.actions.eg-normal-by-core-arithmetic]]: the arithmetic for orders $140$ and $6$, and the subgroup of order $35$ of $D_{70}$, which is normal.\n- [[grp.actions.eg-bounds-and-hypotheses]]: the cases $C_5$, $C_2$ and $S_3$; the family $S_n$ with the stabiliser of a point is asserted for $n = 3, 4, 5$ only.\n- The seven false statements: each witness. For the infinite dihedral group the group law, the cosets of $H$, the conjugate $aba^{-1}$, the core and the image $S_3$ are asserted on the elements $x \\mapsto \\pm x + k$ with $-9 \\le k \\le 9$.\n- [[x.grp.actions.n-factorial.13]], part (d): the sign of $\\lambda_g$ for every element of $C_{12}$, $C_3 \\rtimes C_4$, $C_2 \\times C_6$, $D_6$ and $A_4$, the subgroups of index $2$ it gives, the rotations of $D_6$, and that $A_4$ has no subgroup of order $6$. Parts (a) to (c) are proofs; the script asserts them for six groups of order $2m$ with $m$ odd.\n- Exercises 1, 3, 7, 8, 10, 14 and 16: every witness and every finite computation, and, for Exercise 1, every answer. The universal parts of the answers rest on the written proofs and not on the script: 3(a) and 3(c) (about every group of order $21$ and every infinite group), that $9$ and $27$ are the only values in Exercise 7, the list of possible values in 10(a), \"what the correct steps prove\" in Exercise 8, and the completeness of the lists in Exercise 14, of which the script checks the reduction to subgroups of $A_n$ and the subgroups found there. For Exercise 16 the group law (including associativity), the absence of elements of finite order up to the twelfth power, the cosets, the conjugate $f_{2,1}$, the core and the relation $w u w^{-1} = u^{-1}$ are asserted on the elements with $-4 \\le k \\le 4$ and $-3 \\le m \\le 3$.\n\nIt also asserts instances, which do not earn the mark `script`: the statements of [[grp.actions.n-factorial]] and [[grp.actions.smallest-prime-index]] (and the second proof of part 3) for every subgroup of twelve groups of order at most $120$; the order-lines proof of Exercise 9 for orders $6$, $10$ and $21$; Exercise 12 for $A_5$, $S_5$ and $n = 4$; Exercise 15 for $A_5$ and, in part (a), for the groups of the library; [[grp.actions.index-three]], [[grp.actions.power-lands-in-subgroup]] and [[grp.actions.small-primes-missing-from-h]] for every subgroup of the library; Exercise 17 for $n = 3, 4, 5$, and the count of $120$ for $n = 6$; Exercise 18 for small elementary abelian groups, $D_4$ and $S_3$."
+    }
+  ],
+  "units": [
+    "grp.actions.pair-twelve-elements-on-three-cosets",
+    "grp.actions.n-factorial",
+    "grp.actions.core-nontrivial-criterion",
+    "grp.actions.smallest-prime-index",
+    "grp.actions.simple-group-embeds-in-an",
+    "grp.actions.small-primes-missing-from-h",
+    "grp.actions.index-three",
+    "grp.actions.power-lands-in-subgroup",
+    "grp.actions.n-factorial.proof-act-on-cosets",
+    "grp.actions.n-factorial.proof-stabiliser-acts-on-the-other-cosets",
+    "grp.actions.core-nontrivial-criterion.proof-an-embedding-would-force-divisibility",
+    "grp.actions.smallest-prime-index.proof-index-of-core-divides-p-minus-one-factorial",
+    "grp.actions.smallest-prime-index.proof-orbits-of-h-on-cosets-are-points",
+    "grp.actions.simple-group-embeds-in-an.proof-intersect-with-the-even-permutations",
+    "grp.actions.small-primes-missing-from-h.proof-orbits-of-h-on-its-cosets-again",
+    "grp.actions.small-primes-missing-from-h.proof-squeeze-the-index-of-the-core",
+    "grp.actions.index-three.proof-transitive-subgroups-of-s3",
+    "grp.actions.power-lands-in-subgroup.proof-pigeonhole-on-cosets",
+    "grp.actions.eg-s4-on-cosets-of-d4",
+    "grp.actions.eg-normal-by-core-arithmetic",
+    "grp.actions.eg-bounds-and-hypotheses",
+    "grp.actions.false-prime-index-is-normal",
+    "grp.actions.false-smallest-prime-index-exists",
+    "grp.actions.false-non-normal-index-n-gives-all-of-sn",
+    "grp.actions.false-index-three-is-normal-in-an-infinite-group",
+    "grp.actions.false-largest-prime-index-is-normal",
+    "grp.actions.false-normal-only-if-smallest-prime",
+    "grp.actions.false-index-of-core-is-n-factorial",
+    "x.grp.actions.n-factorial.01",
+    "x.grp.actions.n-factorial.02",
+    "x.grp.actions.n-factorial.03",
+    "x.grp.actions.n-factorial.04",
+    "x.grp.actions.n-factorial.05",
+    "x.grp.actions.n-factorial.06",
+    "x.grp.actions.n-factorial.07",
+    "x.grp.actions.n-factorial.08",
+    "x.grp.actions.n-factorial.09",
+    "x.grp.actions.n-factorial.10",
+    "x.grp.actions.n-factorial.11",
+    "x.grp.actions.n-factorial.12",
+    "x.grp.actions.n-factorial.13",
+    "x.grp.actions.n-factorial.14",
+    "x.grp.actions.n-factorial.15",
+    "x.grp.actions.n-factorial.16",
+    "x.grp.actions.n-factorial.17",
+    "x.grp.actions.n-factorial.18"
+  ]
+}

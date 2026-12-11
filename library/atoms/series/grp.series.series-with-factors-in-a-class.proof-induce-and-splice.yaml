@@ -1,0 +1,40 @@
+id: grp.series.series-with-factors-in-a-class.proof-induce-and-splice
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof of the theorem on poly-$\mathcal{X}$ groups: induce, or splice.**
+
+  *Idea.* For subgroups and quotients, take the induced series: its factors are subgroups or quotients of the old factors. For extensions, splice: the factors of the spliced series are exactly the factors of the two given series.
+
+  *1.* Let $G$ have a subnormal series $(G_i)$ with every factor in $\mathcal{X}$, and let $H \le G$. By [[grp.series.series-on-subgroups-and-quotients]], part 1, the series $(H \cap G_i)$ of $H$ is subnormal and each of its factors is isomorphic to a subgroup of $G_i / G_{i+1}$. A subgroup of a member of $\mathcal{X}$ is a member, because $\mathcal{X}$ is closed under subgroups, and a group isomorphic to a member is a member, because $\mathcal{X}$ is a class. So every factor of $(H \cap G_i)$ lies in $\mathcal{X}$.
+
+  *2.* The same, with part 2 of that theorem: each factor of the series $(G_i N / N)$ of $G/N$ is isomorphic to a quotient of $G_i / G_{i+1}$ by a normal subgroup, and $\mathcal{X}$ is closed under quotients and isomorphism.
+
+  *3.* Choose subnormal series of $G/N$ and of $N$ with all factors in $\mathcal{X}$, and splice them ([[grp.series.splicing-series]], part 1). Each factor of the spliced series is isomorphic to a factor of one of the two given series, so it lies in $\mathcal{X}$, because $\mathcal{X}$ is closed under isomorphism. Nothing else about $\mathcal{X}$ was used. So $G$ is poly-$\mathcal{X}$, and the poly-$\mathcal{X}$ groups are closed under extensions; they contain the trivial group and are closed under isomorphism (carry the series across the isomorphism), so they form a class.
+
+  *4.* If $G$ is poly-$\mathcal{X}$ then so are its subgroup $N$, by 1, and its quotient $G/N$, by 2. The converse is 3. $\blacksquare$
+
+
+  The closure hypotheses enter at exactly one place each: closure under subgroups in part 1, closure under quotients in part 2, and none in part 3. The false statements below remove each in turn.
+source:
+  path: lessons/groups/series/02-series-and-refinements.md
+  first: 313
+  last: 330
+cited_uses:
+- atom: grp.series.poly-x
+  citation: '[[grp.series.series-on-subgroups-and-quotients]], [[grp.series.splicing-series]], [[grp.series.poly-x]].'
+- atom: grp.series.series-on-subgroups-and-quotients
+  citation: '[[grp.series.series-on-subgroups-and-quotients]], [[grp.series.splicing-series]], [[grp.series.poly-x]].'
+- atom: grp.series.splicing-series
+  citation: '[[grp.series.series-on-subgroups-and-quotients]], [[grp.series.splicing-series]], [[grp.series.poly-x]].'
+legacy_target: grp.series.series-with-factors-in-a-class
+references:
+- grp.series.poly-x
+- grp.series.series-on-subgroups-and-quotients
+- grp.series.splicing-series
+annotations:
+  uses_note:
+  - '[[grp.series.series-on-subgroups-and-quotients]], [[grp.series.splicing-series]], [[grp.series.poly-x]].'
+  packaging:
+  - Direct.

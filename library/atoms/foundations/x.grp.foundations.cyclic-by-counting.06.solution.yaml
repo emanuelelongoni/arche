@@ -1,0 +1,32 @@
+id: x.grp.foundations.cyclic-by-counting.06.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answer.** Step (3). From "$8$ divides a product" it does not follow that $8$ divides a factor: for $x = 3$ the product is $2 \cdot 4$, and for $x = 5$ it is $4 \cdot 6$. In fact $1, 3, 5, 7$ are all solutions. The rule "if $m$ divides a product of two integers, then $m$ divides one of them" is valid exactly when $m$ is prime.
+
+  Steps (1) and (2) are correct, and (4) follows from (3). Step (3) applies Euclid's lemma, which is a statement about primes, to the modulus $8$.
+
+  *For which $m$.* If $m$ is prime, the rule is Euclid's lemma. If $m > 1$ is not prime, write $m = uv$ with $1 < u \le v < m$: then $m$ divides the product $u \cdot v$ and neither factor. So the rule is valid exactly for prime $m$.
+
+  *The modulus $9$.* The rule fails for $9$, since $9$ divides $3 \cdot 3$. But the two particular factors $x - 1$ and $x + 1$ differ by $2$, so $3$ cannot divide both. If $9$ divides $(x - 1)(x + 1)$, then $3$ divides one of the factors and not the other, so the two factors of $3$ in the product both come from the same factor, and $9$ divides it. So $x \equiv \pm 1 \pmod 9$: two solutions, as found in Exercise 1. So a step can be valid for the particular factors at hand although the rule behind it is not valid in general. Mod $8$ this rescue is not available, because $2$ divides both $x - 1$ and $x + 1$ whenever $x$ is odd.
+source:
+  path: lessons/groups/foundations/14-cyclic-by-counting.md
+  first: 595
+  last: 619
+solves: x.grp.foundations.cyclic-by-counting.06
+techniques:
+- atom: tech.polynomial-root-bound
+  citation: '[[tech.polynomial-root-bound]], here by its failure: the step that is wrong is the one step
+    of the bound that uses a prime modulus.'
+references:
+- grp.abelian.false-finite-unit-group-of-ring-cyclic
+- grp.foundations.false-units-mod-n-cyclic
+- tech.polynomial-root-bound
+annotations:
+  technique_note:
+  - '[[tech.polynomial-root-bound]], here by its failure: the step that is wrong is the one step of the
+    bound that uses a prime modulus.'
+  related_uses:
+  - '[[grp.foundations.false-units-mod-n-cyclic]]; [[grp.abelian.false-finite-unit-group-of-ring-cyclic]];
+    Exercise 18, where the argument for $9$ is made for every odd prime power.'

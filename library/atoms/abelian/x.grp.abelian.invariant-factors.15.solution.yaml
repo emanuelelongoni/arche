@@ -1,0 +1,31 @@
+id: x.grp.abelian.invariant-factors.15.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  *Claim: $P(a) \le 2^{a-1}$ for $a \ge 1$, with equality exactly when $a \le 2$.* A *composition* of $a$ is a way of writing $a$ as an ordered sum of positive integers. Writing $a$ as a row of $a$ ones, a composition is a choice of which of the $a - 1$ gaps between them to cut, so there are $2^{a-1}$ compositions. Sorting the terms of a composition in decreasing order gives a partition, and every partition arises, from itself. So $P(a) \le 2^{a-1}$. For $a = 1$ and $a = 2$ the two sides are $1 = 1$ and $2 = 2$. For $a \ge 3$, the compositions $1 + 2 + 1 + \cdots + 1$ and $2 + 1 + 1 + \cdots + 1$ (with $a - 3$ further ones) are different and give the same partition, so the inequality is strict.
+
+  *The bound.* By [[grp.abelian.number-of-abelian-groups]],
+
+  $$N(n) = \prod_{i=1}^{k} P(a_i) \le \prod_{i=1}^{k} 2^{a_i - 1} = 2^{\Omega(n) - \omega(n)} .$$
+
+  All factors are positive, so equality holds exactly when $P(a_i) = 2^{a_i - 1}$ for every $i$, that is, when every $a_i \le 2$. $\blacksquare$
+
+  For instance $N(72) = 6 < 2^{5 - 2} = 8$, while $N(36) = 4 = 2^{4 - 2}$.
+source:
+  path: lessons/groups/abelian/07-invariant-factors.md
+  first: 773
+  last: 798
+solves: x.grp.abelian.invariant-factors.15
+techniques:
+- atom: tech.count-by-successive-choices
+  citation: '[[tech.count-by-successive-choices]].'
+references:
+- grp.abelian.number-of-abelian-groups
+- tech.count-by-successive-choices
+annotations:
+  technique_note:
+  - '[[tech.count-by-successive-choices]].'
+  related_uses:
+  - Counting compositions by cuts is the same choice-by-choice count as the number of subsets of a set;
+    the reduction to one factor per prime is that of [[grp.abelian.number-of-abelian-groups]].

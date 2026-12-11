@@ -1,0 +1,22 @@
+id: grp.nilpotent.class-two-identities
+kind: statement
+cluster: nilpotent
+status: draft
+body: |-
+  **Theorem (the identities of class two).** Let $G$ have class at most $2$. For all $x, y, z \in G$ and every integer $n$:
+
+  1. $[xy, z] = [x, z][y, z]$ and $[x, yz] = [x, y][x, z]$;
+  2. $[x^n, y] = [x, y]^n = [x, y^n]$;
+  3. $(xy)^n = x^n y^n [y, x]^{n(n-1)/2}$.
+
+  The number $n(n-1)/2$ is an integer for every integer $n$, since one of $n$ and $n - 1$ is even; for negative $n$ it is positive (for $n = -1$ it is $1$).
+source:
+  path: lessons/groups/nilpotent/07-class-two.md
+  first: 140
+  last: 148
+references: []
+relations:
+- relation: equivalent-to
+  target: grp.pgroups.class-two-identities
+  reason: The two units state the same identities under the same hypothesis that every commutator is central;
+    the blueprint plans the statement in both clusters, and one should cite the other.

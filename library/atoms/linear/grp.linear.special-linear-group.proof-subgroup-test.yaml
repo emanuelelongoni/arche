@@ -1,0 +1,25 @@
+id: grp.linear.special-linear-group.proof-subgroup-test
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof that $SL_n(F)$ is a subgroup.**
+
+  *Idea.* The determinant is multiplicative, so "determinant $1$" is kept by products and inverses.
+
+  $\det I = 1$, so $I \in SL_n(F)$. If $\det A = \det B = 1$ then $\det(AB) = \det A \det B = 1$. If $\det A = 1$ then $1 = \det I = \det(A A^{-1}) = \det A \det A^{-1} = \det A^{-1}$. By the subgroup test ([[grp.foundations.subgroup]]), $SL_n(F) \le GL_n(F)$. $\blacksquare$
+source:
+  path: lessons/groups/linear/01-gl-and-sl.md
+  first: 216
+  last: 225
+cited_uses:
+- atom: grp.foundations.subgroup
+  citation: '[[grp.foundations.subgroup]]; the multiplicativity of the determinant.'
+references:
+- grp.foundations.subgroup
+annotations:
+  uses_note:
+  - '[[grp.foundations.subgroup]]; the multiplicativity of the determinant.'
+  packaging:
+  - 'Direct. The theorem below gives a second packaging: a kernel is always a subgroup.'
+proves: grp.linear.special-linear-group-subgroup

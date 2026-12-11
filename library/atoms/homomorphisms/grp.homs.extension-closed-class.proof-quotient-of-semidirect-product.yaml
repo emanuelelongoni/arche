@@ -1,0 +1,49 @@
+id: grp.homs.extension-closed-class.proof-quotient-of-semidirect-product
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof B: $HN$ as a quotient of an extension of $N$ by $H$.**
+
+  *Idea.* First build a group that is an extension of $N$ by all of $H$, the semidirect product with $H$ acting on $N$ by conjugation, and then map it onto $HN$.
+
+  Let $H$ act on $N$ by conjugation, $h \cdot n = h n h^{-1}$; this lands in $N$ because $N$ is normal, and each map $n \mapsto h n h^{-1}$ is an automorphism of $N$ ([[grp.homs.conjugation-automorphism]], applied in $G$ and restricted to $N$). Let $P = N \rtimes H$ be the semidirect product ([[grp.products.semidirect-product]]): the set of pairs $(n, h)$ with $n \in N$, $h \in H$ and product
+
+  $$(n, h)(n', h') = (n \, h n' h^{-1},\ h h') .$$
+
+  The map $(n, h) \mapsto h$ is a surjective homomorphism $P \to H$ with kernel $\hat N = \lbrace (n, e) : n \in N \rbrace$, and $n \mapsto (n, e)$ is an isomorphism $N \to \hat N$. So $\hat N \trianglelefteq P$, $\hat N \in \mathfrak{X}$ by (i), and $P/\hat N \cong H$ by the first isomorphism theorem, so $P/\hat N \in \mathfrak{X}$ by (i). By (iii), $P \in \mathfrak{X}$.
+
+  Define $\mu : P \to G$ by $\mu(n, h) = nh$. It is a homomorphism:
+
+  $$\mu\big((n, h)(n', h')\big) = n \, h n' h^{-1} \, h h' = n h \, n' h' = \mu(n, h)\, \mu(n', h') .$$
+
+  Its image is $NH$, which equals $HN$ by part 1 of [[grp.homs.second-isomorphism]]. By the first isomorphism theorem ([[grp.homs.first-isomorphism]]), $HN \cong P / \ker \mu$, which lies in $\mathfrak{X}$ by (ii) and (i). $\blacksquare$
+source:
+  path: lessons/groups/homomorphisms/12-simple-groups.md
+  first: 387
+  last: 408
+cited_uses:
+- atom: grp.homs.conjugation-automorphism
+  citation: '[[grp.products.semidirect-product]], [[grp.homs.conjugation-automorphism]], [[grp.homs.first-isomorphism]],
+    [[grp.homs.second-isomorphism]] (part 1 only).'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.products.semidirect-product]], [[grp.homs.conjugation-automorphism]], [[grp.homs.first-isomorphism]],
+    [[grp.homs.second-isomorphism]] (part 1 only).'
+- atom: grp.homs.second-isomorphism
+  citation: '[[grp.products.semidirect-product]], [[grp.homs.conjugation-automorphism]], [[grp.homs.first-isomorphism]],
+    [[grp.homs.second-isomorphism]] (part 1 only).'
+- atom: grp.products.semidirect-product
+  citation: '[[grp.products.semidirect-product]], [[grp.homs.conjugation-automorphism]], [[grp.homs.first-isomorphism]],
+    [[grp.homs.second-isomorphism]] (part 1 only).'
+legacy_target: grp.homs.extension-closed-class
+references:
+- grp.homs.conjugation-automorphism
+- grp.homs.first-isomorphism
+- grp.homs.second-isomorphism
+- grp.products.semidirect-product
+annotations:
+  uses_note:
+  - '[[grp.products.semidirect-product]], [[grp.homs.conjugation-automorphism]], [[grp.homs.first-isomorphism]],
+    [[grp.homs.second-isomorphism]] (part 1 only).'
+  packaging:
+  - 'Direct: a construction, then a surjection.'

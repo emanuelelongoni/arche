@@ -1,0 +1,23 @@
+id: grp.classification.order-statistics-complete-up-to-15
+kind: statement
+cluster: classification
+status: draft
+body: |-
+  **Theorem (the order statistics separate the groups of order at most 15).**
+
+  1. Any two different groups of the list in [[grp.classification.order-up-to-15]] that have the same order have different order statistics.
+  2. Consequently, two groups of order at most $15$ with the same order statistics are isomorphic.
+
+  Part 1 is a statement about $28$ named groups, and it is what the distinctness half of the full list rests on. Part 2 follows from part 1 together with the completeness half of the list. The bound $15$ is sharp: at order $16$ the groups $C_4 \times C_4$ and $C_2 \times Q_8$ have the same order statistics and are not isomorphic ([[grp.classification.false-order-statistics-complete]]).
+source:
+  path: lessons/groups/classification/07-list-up-to-15.md
+  first: 176
+  last: 183
+references:
+- grp.classification.false-order-statistics-complete
+- grp.classification.order-up-to-15
+relations:
+- relation: contrasts-with
+  target: grp.classification.false-order-statistics-complete
+  reason: The order statistics are complete on groups of each order up to 15; the false statement has
+    its witness at order 16, so the theorem is sharp.

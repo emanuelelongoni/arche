@@ -1,0 +1,36 @@
+id: x.grp.cosets.quotient-by-centre.17.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  (a) Let $z \in Z(G)$. For every $g \in G$, $(zN)(gN) = zgN = gzN = (gN)(zN)$, so $zN$ is central in $G/N$. If $Z(G/N)$ is trivial, $zN = N$, that is $z \in N$. For the second claim, an element of $N$ that commutes with every element of $G$ commutes in particular with every element of $N$.
+
+  (b) By (a), $Z(G) = Z(G) \cap N \subseteq Z(N) = \lbrace e \rbrace$.
+
+  (c) Let $G = C_2 \times S_3$, where $C_2 = \lbrace 0, 1 \rbrace$ under addition mod $2$. Its centre is $C_2 \times \lbrace e \rbrace$, since $Z(S_3)$ is trivial ([[grp.products.centre-of-product]]). *Only $G/N$ centreless.* $N_1 = C_2 \times \lbrace e \rbrace$ is normal and $G/N_1$ is isomorphic to $S_3$ by $(a, \sigma) N_1 \mapsto \sigma$, which has trivial centre; but $Z(N_1) = N_1$ is not trivial, and neither is $Z(G)$. *Only $N$ centreless.* $N_2 = \lbrace 0 \rbrace \times S_3$ is normal with trivial centre, but $G/N_2$ has order $2$, so it is its own centre; and $Z(G)$ is not trivial.
+
+  (d) $G = S_3$ and $N = A_3$: $Z(S_3)$ is trivial, but $A_3$ is abelian of order $3$ and $S_3/A_3$ has order $2$, so both have non-trivial centres.
+
+  A positive instance: $G = S_3 \times S_3$ with $N = S_3 \times \lbrace e \rbrace$; both $N$ and $G/N$ are copies of $S_3$, and $Z(G)$ is trivial.
+source:
+  path: lessons/groups/cosets/13-quotient-by-centre.md
+  first: 779
+  last: 805
+solves: x.grp.cosets.quotient-by-centre.17
+techniques:
+- atom: tech.assemble-from-normal-subgroup-and-quotient
+  citation: '[[tech.work-in-a-quotient]], [[tech.assemble-from-normal-subgroup-and-quotient]].'
+- atom: tech.work-in-a-quotient
+  citation: '[[tech.work-in-a-quotient]], [[tech.assemble-from-normal-subgroup-and-quotient]].'
+references:
+- grp.cosets.false-abelian-by-abelian
+- grp.cosets.lifting-from-quotient
+- grp.products.centre-of-product
+- tech.assemble-from-normal-subgroup-and-quotient
+- tech.work-in-a-quotient
+annotations:
+  technique_note:
+  - '[[tech.work-in-a-quotient]], [[tech.assemble-from-normal-subgroup-and-quotient]].'
+  related_uses:
+  - The same assembly gives [[grp.cosets.lifting-from-quotient]] for finiteness and periodicity; [[grp.cosets.false-abelian-by-abelian]]
+    is a property that does not assemble.

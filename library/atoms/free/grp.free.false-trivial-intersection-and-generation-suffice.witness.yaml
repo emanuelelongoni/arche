@@ -1,0 +1,15 @@
+id: grp.free.false-trivial-intersection-and-generation-suffice.witness
+kind: witness
+cluster: free
+status: draft
+body: |-
+  $K = S_3$, $A = \langle (1\,2) \rangle$, $B = \langle (1\,2\,3) \rangle$: they generate $S_3$ and meet in $\lbrace e \rbrace$. But $A \ast B \cong C_2 \ast C_3$ is infinite and $S_3$ is not.
+
+  *Where the argument fails.* Statement 5 of [[grp.free.free-product-normal-form]] asks that *every* non-empty reduced sequence have a value other than $e$. Trivial intersection and injectivity are that condition for sequences of length $1$ and for the sequences $[x, y]$ of length $2$ (since $xy = e$ would put $x = y^{-1}$ in both subgroups). The sequence $[a, b, a, b]$ of length $4$ has value $\big((1\,2)(1\,2\,3)\big)^2 = (2\,3)^2 = e$.
+source:
+  path: lessons/groups/free/11-free-products.md
+  first: 565
+  last: 573
+refutes: grp.free.false-trivial-intersection-and-generation-suffice
+references:
+- grp.free.free-product-normal-form

@@ -1,0 +1,30 @@
+id: x.tech.choose-an-extremal-object.06.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* An existence statement about a point invites looking at an orbit of least size and trying to show that it is a single point. But nothing turns a larger orbit into a smaller one, so there is no improvement step. The sizes of the orbits are what is known, and a count finishes the problem.
+
+  By the orbit–stabiliser theorem ([[grp.actions.orbit-stabiliser-index]]) each orbit has $[G : G_x]$ elements, a divisor of $p^k$, so a power of $p$. A point is fixed by all of $G$ exactly when its orbit has one element. If no orbit had one element, every orbit size would be divisible by $p$, and $X$, the disjoint union of the orbits, would have a number of elements divisible by $p$. It does not; so some orbit is a single fixed point.
+source:
+  path: lessons/techniques/choose-an-extremal-object.md
+  first: 338
+  last: 353
+solves: x.tech.choose-an-extremal-object.06
+techniques:
+- atom: tech.count-fixed-points-mod-p
+  citation: '[[tech.orbit-sizes-divide-the-order]]; [[tech.count-fixed-points-mod-p]].'
+- atom: tech.orbit-sizes-divide-the-order
+  citation: '[[tech.orbit-sizes-divide-the-order]]; [[tech.count-fixed-points-mod-p]].'
+references:
+- grp.actions.fixed-point-congruence
+- grp.actions.orbit-stabiliser-index
+- grp.sylow.containment.proof-fixed-coset
+- tech.count-fixed-points-mod-p
+- tech.orbit-sizes-divide-the-order
+annotations:
+  technique_note:
+  - '[[tech.orbit-sizes-divide-the-order]]; [[tech.count-fixed-points-mod-p]].'
+  related_uses:
+  - '[[grp.actions.fixed-point-congruence]]; [[grp.sylow.containment.proof-fixed-coset]], where the set
+    is the cosets of a Sylow subgroup.'

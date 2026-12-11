@@ -1,0 +1,35 @@
+id: x.grp.cosets.normal-calculus.14.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.**
+
+  | Group | minimal normal | maximal normal |
+  |---|---|---|
+  | $D_4$ | $\langle r^2 \rangle$ | $\langle r \rangle$, $\lbrace e, r^2, s, r^2 s \rbrace$, $\lbrace e, r^2, rs, r^3 s \rbrace$ |
+  | $Q_8$ | $\lbrace \pm 1 \rbrace$ | $\langle i \rangle$, $\langle j \rangle$, $\langle k \rangle$ |
+  | $A_4$ | $V_4$ | $V_4$ |
+  | $S_4$ | $V_4$ | $A_4$ |
+  | $D_6$ | $\langle r^3 \rangle$, $\langle r^2 \rangle$ | $\langle r \rangle$, $\langle r^2, s \rangle$, $\langle r^2, rs \rangle$ |
+
+  Read each off the lattice of normal subgroups. $D_4$ and $Q_8$: the lattices of [[grp.cosets.eg-normal-subgroup-lattices]]; every non-trivial normal subgroup contains $r^2$, respectively $-1$, and the three subgroups of order $4$ lie only in the whole group. $A_4$: the normal subgroups are $\lbrace e \rbrace < V_4 < A_4$ ([[x.grp.cosets.normal-subgroups.07]]), so $V_4$ is both. $S_4$: the chain $\lbrace e \rbrace < V_4 < A_4 < S_4$. $D_6$: the lattice of [[x.grp.cosets.normal-calculus.03]]; $\langle r^3 \rangle$ and $\langle r^2 \rangle$ have prime order, so contain no non-trivial proper subgroup at all; each of the three subgroups of order $6$ lies only in $D_6$, and every other proper normal subgroup lies in one of them.
+source:
+  path: lessons/groups/cosets/09-normal-calculus.md
+  first: 814
+  last: 837
+solves: x.grp.cosets.normal-calculus.14
+techniques: []
+references:
+- grp.cosets.eg-normal-subgroup-lattices
+- grp.homs.simple-group
+- grp.series.minimal-normal-subgroup
+- x.grp.cosets.normal-calculus.03
+- x.grp.cosets.normal-subgroups.07
+annotations:
+  technique_note:
+  - None from the registry. The solution reads extreme elements off a finite lattice already found.
+  related_uses:
+  - Minimal normal subgroups are studied in [[grp.series.minimal-normal-subgroup]]; maximal normal subgroups
+    are those with simple quotient, [[grp.homs.simple-group]]. In $D_6$ the two minimal normal subgroups
+    commute elementwise, as Exercise 19 predicts.

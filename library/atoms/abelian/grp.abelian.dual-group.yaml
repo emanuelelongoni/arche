@@ -1,0 +1,28 @@
+id: grp.abelian.dual-group
+kind: statement
+cluster: abelian
+status: draft
+body: |-
+  **Theorem (a finite abelian group is isomorphic to its dual).** Let $G$ be a finite abelian group. Then $\widehat{G} \cong G$. More precisely, for every positive integer $n$,
+
+  $$\widehat{G}[n] = (G^n)^\perp \qquad \text{and} \qquad |\widehat{G}[n]| = |G[n]| ,$$
+
+  so for every $d$ the groups $G$ and $\widehat{G}$ have the same number of elements of order $d$.
+
+  *What is not determined.* The isomorphism is not unique. If $\varphi : G \to \widehat{G}$ is one, the isomorphisms are exactly the maps $\varphi \circ \alpha$ with $\alpha$ an automorphism of $G$, so there are as many as $G$ has automorphisms. For $C_4$ there are two, and choosing one amounts to choosing $i$ or $-i$ in $\mathbb{C}$ ([[grp.abelian.eg-characters-of-c4]]). For $C_5$ no isomorphism to the dual is compatible with every automorphism (Exercise 17), so nothing in $G$ can single one out. Finiteness is needed: [[grp.abelian.false-dual-isomorphic-infinite]].
+source:
+  path: lessons/groups/abelian/08-characters.md
+  first: 232
+  last: 240
+references:
+- grp.abelian.eg-characters-of-c4
+- grp.abelian.false-dual-isomorphic-infinite
+relations:
+- relation: uses
+  target: grp.abelian.p-group-product-of-cyclics
+  reason: Proof A writes G as an internal direct product of cyclic subgroups and computes the dual factor
+    by factor.
+- relation: uses
+  target: grp.abelian.isomorphism-criterion
+  reason: Proof B shows |dual(G)[n]| = |G[n]| for every n and concludes by the criterion that equal counts
+    of solutions of x^n = e give isomorphic finite abelian groups.

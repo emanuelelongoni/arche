@@ -1,0 +1,33 @@
+id: x.grp.homs.isomorphisms.09.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** (a) True. (b), (c), (d) False.
+
+  (a) $x \mapsto e^x$ is a homomorphism, since $e^{x + y} = e^x e^y$, and it is a bijection from $\mathbb{R}$ onto $\mathbb{R}_{>0}$ with inverse the natural logarithm.
+
+  (b) In $\mathbb{R}^{\times}$ the element $-1$ has order $2$. In $(\mathbb{R}, +)$ no element has order $2$: $x + x = 0$ forces $x = 0$. Part 2 of [[grp.homs.isomorphism-invariants]] rules out an isomorphism.
+
+  (c) Every element of $\mathbb{Q}$ is a double: $x = x/2 + x/2$. If $f \colon \mathbb{Q} \to \mathbb{Q}_{>0}$ were an isomorphism, every element $f(x) = f(x/2)^2$ of $\mathbb{Q}_{>0}$ would be the square of a positive rational. But $2$ is not: if $(p/q)^2 = 2$ with $p, q$ positive integers and the fraction in lowest terms, then $p^2 = 2q^2$ makes $p$ even, then $q$ even, a contradiction. This is part 6 of [[grp.homs.isomorphism-invariants]], written additively on one side.
+
+  (d) In $\mathbb{C}^{\times}$ the element $i$ has order $4$. In $\mathbb{R}^{\times}$, $x^4 = 1$ forces $x^2 = 1$ (as $x^2 > 0$ and $(x^2)^2 = 1$), so no element has order $4$.
+source:
+  path: lessons/groups/homomorphisms/02-isomorphisms.md
+  first: 639
+  last: 665
+solves: x.grp.homs.isomorphisms.09
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.distinguish-by-an-invariant]].'
+references:
+- grp.abelian.divisible-group
+- grp.abelian.torsion-subgroup
+- grp.homs.isomorphism-invariants
+- tech.distinguish-by-an-invariant
+annotations:
+  technique_note:
+  - '[[tech.distinguish-by-an-invariant]].'
+  related_uses:
+  - Part (c) uses "being a double", which is the property of a divisible group, [[grp.abelian.divisible-group]].
+    The torsion in (b) and (d) is the subgroup of [[grp.abelian.torsion-subgroup]].

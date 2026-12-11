@@ -1,0 +1,27 @@
+id: grp.free.free-product-presentation
+kind: statement
+cluster: free
+status: draft
+body: |-
+  **Theorem (a presentation of a free product).** Let $(X_i)_{i \in I}$ be pairwise disjoint sets, let $R_i$ be a set of words in $X_i$ for each $i$, and put $G_i = \langle X_i \mid R_i \rangle$. Let
+
+  $$P = \Big\langle \bigcup_{i} X_i \ \Big|\ \bigcup_{i} R_i \Big\rangle .$$
+
+  For $x \in X_i$ write $\tilde x$ for its value in $G_i$ and $\bar x$ for its value in $P$. For each $i$ there is exactly one homomorphism $j_i \colon G_i \to P$ with $j_i(\tilde x) = \bar x$ for all $x \in X_i$, and $(P, (j_i))$ is a free product of the family $(G_i)$. For two groups: $\langle X \mid R \rangle \ast \langle Y \mid S \rangle \cong \langle X \cup Y \mid R \cup S \rangle$ when $X$ and $Y$ are disjoint, by an isomorphism matching the generators.
+
+  Consequences:
+
+  - (a) $F(X) \ast F(Y) \cong F(X \cup Y)$ for disjoint sets $X$, $Y$; so $F_m \ast F_n \cong F_{m+n}$. For any set $X$, the free group $F(X)$ is a free product of the family of infinite cyclic groups $\langle x \rangle$, $x \in X$. In particular a free group of rank $n$ is a free product of $n$ infinite cyclic groups, and $\mathbb{Z} \ast \mathbb{Z} \cong F_2$.
+  - (b) $C_m \ast C_n \cong \langle a, b \mid a^m, b^n \rangle$ for $m, n \ge 1$, and $C_m \ast \mathbb{Z} \cong \langle a, b \mid a^m \rangle$.
+  - (c) Every family of groups has a free product, by a proof that uses no normal form: each group has a presentation ([[grp.free.every-group-a-quotient]]), and the sets of generators can be chosen pairwise disjoint.
+source:
+  path: lessons/groups/free/11-free-products.md
+  first: 163
+  last: 175
+references:
+- grp.free.every-group-a-quotient
+relations:
+- relation: generalises
+  target: grp.free.free-group
+  reason: With no relators the theorem says F(X) * F(Y) is free on the disjoint union of X and Y, so a
+    free group on X is the free product of infinite cyclic groups, one for each element of X.

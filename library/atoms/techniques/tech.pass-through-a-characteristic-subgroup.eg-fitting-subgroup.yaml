@@ -1,0 +1,24 @@
+id: tech.pass-through-a-characteristic-subgroup.eg-fitting-subgroup
+kind: example
+cluster: techniques
+status: draft
+body: |-
+  **The Fitting subgroup.** *Serves* [[grp.nilpotent.fitting-subgroup]] and [[grp.nilpotent.fitting-as-product-of-p-cores]].
+
+  Let $G$ be finite. For each prime $p$ the product of two normal $p$-subgroups $P_1, P_2$ of $G$ is a normal subgroup of order $|P_1||P_2|/|P_1 \cap P_2|$ ([[grp.cosets.product-formula]]), again a power of $p$; so $G$ has a largest normal $p$-subgroup $O_p(G)$. Put $F = F(G) = \prod_p O_p(G)$, over the primes dividing $|G|$. *Then $F$ is a nilpotent normal subgroup of $G$ that contains every nilpotent normal subgroup of $G$.*
+
+  $F$ is normal, as a product of normal subgroups. For different primes $p \ne q$ the subgroups $O_p(G)$ and $O_q(G)$ meet only in $e$, their orders being coprime, and both are normal, so for $x \in O_p(G)$ and $y \in O_q(G)$ the element $x y x^{-1} y^{-1}$ lies in both and is $e$. Fix $p$ and let $M_p$ be the product of the $O_q(G)$ with $q \ne p$. It is a normal subgroup, and its order divides the product of their orders: adding one normal factor $B$ to a product $A$ gives order $|A||B|/|A \cap B|$ by [[grp.cosets.product-formula]], which divides $|A||B|$; induct on the number of factors. So $|M_p|$ is prime to $p$, and $O_p(G)$ meets $M_p$ only in $e$, since the order of the intersection divides both $|O_p(G)|$ and $|M_p|$. So $F$ is the internal direct product of the $O_p(G)$, a direct product of groups of prime power order, and it is nilpotent ([[grp.nilpotent.p-groups-nilpotent]], [[grp.nilpotent.finite-characterisation]]).
+
+  Now let $N$ be any nilpotent normal subgroup of $G$. Because $N$ is nilpotent, for each prime $p$ it has exactly one Sylow $p$-subgroup $N_p$, and $N$ is the product of these ([[grp.nilpotent.finite-characterisation]]). The subgroup $N_p$ is the only subgroup of $N$ of its order, so it is characteristic in $N$, and therefore normal in $G$. Being a normal $p$-subgroup of $G$, it lies in $O_p(G)$. So $N = \prod_p N_p \le F$.
+
+  The disguise: the subgroup passed through is "the Sylow $p$-subgroup of $N$", which in a general group is a choice. It is free of choices here only because $N$ is nilpotent, and that is where the hypothesis on $N$ is spent. For example $F(S_4) = V_4$ and $F(GL_2(\mathbb{F}_3)) = Q$, the subgroup of the previous instance.
+source:
+  path: lessons/techniques/pass-through-a-characteristic-subgroup.md
+  first: 155
+  last: 165
+references:
+- grp.cosets.product-formula
+- grp.nilpotent.finite-characterisation
+- grp.nilpotent.fitting-as-product-of-p-cores
+- grp.nilpotent.fitting-subgroup
+- grp.nilpotent.p-groups-nilpotent

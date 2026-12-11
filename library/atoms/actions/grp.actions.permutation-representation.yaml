@@ -1,0 +1,20 @@
+id: grp.actions.permutation-representation
+kind: definition
+cluster: actions
+status: draft
+body: |-
+  **Definition (permutation representation, kernel, faithful).** Let $G$ act on $X$. The homomorphism
+
+  $$\rho \colon G \to \mathrm{Sym}(X), \qquad \rho(g)(x) = g \cdot x,$$
+
+  is the *permutation representation* of the action. Its kernel,
+
+  $$K = \lbrace g \in G : g \cdot x = x \text{ for every } x \in X \rbrace ,$$
+
+  is the *kernel of the action*. The action is *faithful* if $\rho$ is injective; since a homomorphism is injective exactly when its kernel is $\lbrace e \rbrace$ ([[grp.homs.homomorphism]]), the action is faithful exactly when the only element of $G$ fixing every point of $X$ is $e$. Two elements $g, h$ act in the same way, $\rho(g) = \rho(h)$, exactly when $h^{-1} g \in K$. The action with $g \cdot x = x$ for all $g$ and $x$ is the *trivial action*; its kernel is $G$.
+source:
+  path: lessons/groups/actions/01-actions.md
+  first: 123
+  last: 133
+references:
+- grp.homs.homomorphism

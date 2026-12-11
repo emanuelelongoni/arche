@@ -1,0 +1,21 @@
+id: grp.nilpotent.eg-s4-maximal-subgroup-of-index-four
+kind: example
+cluster: nilpotent
+status: draft
+body: |-
+  **Non-example (a maximal subgroup of index 4).** In $S_4$ the stabiliser of the point $4$ is a copy of $S_3$, of order $6$ and index $4$. Call it $T$.
+
+  - *The only subgroup of order $12$ is $A_4$.* A subgroup $K$ of order $12$ has index $2$, so it is normal and $S_4/K$ has order $2$; hence $g^2 \in K$ for every $g \in S_4$. Each $3$-cycle $t$ is the square of $t^{-1}$, so $K$ contains all eight $3$-cycles. The subgroup they generate has at least $9$ elements (the eight and $e$), lies in $A_4$ (a $3$-cycle is even) and has order dividing $12$ (Lagrange's theorem), so it is $A_4$. Hence the $3$-cycles generate $A_4$, and $A_4 \le K$ with $|K| = |A_4|$, so $K = A_4$.
+  - *$T$ is maximal.* A subgroup strictly containing $T$ has order $12$ or $24$, and the only subgroup of order $12$ is $A_4$, which does not contain the transposition $(1\,2)$.
+  - *$T$ is not normal.* Conjugation by $(3\,4)$ sends the stabiliser of $4$ to the stabiliser of $3$, which is a different subgroup: it contains $(1\,4)$, and $T$ does not.
+  - *$T$ is its own normaliser.* $N_{S_4}(T)$ lies between $T$ and $S_4$ and is not $S_4$, because $T$ is not normal; so it is $T$, by maximality.
+  - *Its index $4$ is not prime.*
+  - *$T$ does not contain $S_4'$.* Indeed $S_4' = A_4$: every commutator is an even permutation, so $S_4' \le A_4$; and $S_4'$ is normal and contains $[(1\,2), (1\,3)] = (1\,2\,3)$, hence every conjugate of it, that is all eight $3$-cycles, which generate $A_4$ (first point). $A_4$ has order $12 > 6$.
+
+  $S_4$ is not nilpotent. So all three conclusions of [[grp.nilpotent.maximal-subgroups-normal]] fail once nilpotency is dropped. (In $S_3$ the maximal subgroup $\langle (1\,2) \rangle$ has prime index $3$ and is still not normal: prime index alone does not give normality.)
+source:
+  path: lessons/groups/nilpotent/05-normaliser-condition.md
+  first: 415
+  last: 426
+references:
+- grp.nilpotent.maximal-subgroups-normal

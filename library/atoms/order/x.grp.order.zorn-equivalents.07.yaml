@@ -1,0 +1,25 @@
+id: x.grp.order.zorn-equivalents.07
+kind: problem
+cluster: order
+status: draft
+body: |-
+  Let $P$ be a poset in which every chain has a supremum, $f \colon P \to P$ a map with $x \le f(x)$ for every $x$, and $a \in P$. The lines below, in the right order, prove that $f$ has a fixed point above $a$, taking as known the *comparison lemma*: a tower that is contained in every tower is a chain. Two lines do not belong. Give the order and name the two lines.
+
+  - **A.** Being a non-empty chain (it contains $a$), $M$ has a supremum $m$ in $P$, and $m \in M$ by the third closure property of $M$.
+  - **B.** Call $T \subseteq P$ a tower if $a \in T$, $f(T) \subseteq T$, and $T$ contains the supremum of every chain of $P$ contained in $T$.
+  - **C.** Since $f$ is order-preserving, $f(m)$ is an upper bound of $f(M)$.
+  - **D.** Since $M$ is a tower contained in every tower, the comparison lemma shows that $M$ is a chain.
+  - **E.** The set $\lbrace x \in P : a \le x \rbrace$ is a tower, so towers exist; let $M$ be the intersection of all towers.
+  - **F.** By the second closure property, $f(m) \in M$, so $f(m) \le m$ because $m$ is an upper bound of $M$.
+  - **G.** Each of the three conditions passes to intersections, so $M$ is itself a tower, contained in every tower.
+  - **H.** Since $P$ is finite, the sequence $a, f(a), f(f(a)), \dots$ is eventually constant.
+  - **I.** With $m \le f(m)$, which holds because $f$ is inflationary, this gives $f(m) = m$; and $a \le m$ because $a \in M$.
+source:
+  path: lessons/groups/order/08-zorn-equivalents.md
+  first: 743
+  last: 768
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

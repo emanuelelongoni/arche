@@ -1,0 +1,18 @@
+id: grp.abelian.type-of-p-group-unique.proof-induct-through-pth-powers.comparison
+kind: comparison
+cluster: abelian
+status: draft
+body: |-
+  **Comparing the two proofs.** Proof A reads the whole list of orders off the sizes of the kernels $P[p], P[p^2], P[p^3], \dots$ at once, by one computation in each factor. Proof B computes only the kernel $P[p]$, which counts the factors, and the image $P^p$, whose list of exponents is $e_1 - 1, \dots, e_m - 1$ with the zeros dropped (each order of a factor of $P$ divided by $p$, and the resulting $1$s dropped); the fact that the $p$-th power map carries $P[p^k]$ onto $P^p[p^{k-1}]$ with kernel $P[p]$ then moves the formula down one level, and the list is peeled one layer at a time. They read different things off the decomposition (Proof A the sizes of the kernels of all the maps $x \mapsto x^{p^k}$; Proof B only the kernel and the image of the one map $x \mapsto x^p$, iterated), so they count as two ideas. Unrolled, Proof B gives a second formula: the number of factors of order at least $p^k$ is $\log_p |P^{p^{k-1}} \cap P[p]|$, since $P^{p^{k-1}}$ has one non-trivial cyclic factor for each $e_i \ge k$, and its elements of order dividing $p$ are $P^{p^{k-1}} \cap P[p]$. Proof B carries over to the theorem on subgroups and quotients (Proof B there), and Proof A to the isomorphism criterion.
+
+  Each of the groups $P[p^k] / P[p^{k-1}]$ and $P^{p^{k-1}} / P^{p^k}$ has exponent dividing $p$ (the $p$-th power of an element of $P[p^k]$ lies in $P[p^{k-1}]$, and that of an element of $P^{p^{k-1}}$ lies in $P^{p^k}$), so it is a vector space over the field with $p$ elements ([[grp.pgroups.elementary-abelian]]). Proof A says that the first has dimension $\#\lbrace i : e_i \ge k \rbrace$, and so does the second, since $|P^{p^{k-1}}| / |P^{p^k}| = |P[p^k]| / |P[p^{k-1}]|$ by $|P^n| = |P| / |P[n]|$ ([[grp.abelian.power-and-torsion-subgroups]]). That is Proof A with "$\log_p$ of the order" read as "dimension": the same idea, in the language of linear algebra. This cluster does not depend on the cluster on $p$-groups, so the default proofs compare orders.
+source:
+  path: lessons/groups/abelian/06-finite-structure.md
+  first: 221
+  last: 250
+source_proof_group:
+- grp.abelian.type-of-p-group-unique.proof-count-killed-elements
+- grp.abelian.type-of-p-group-unique.proof-induct-through-pth-powers
+references:
+- grp.abelian.power-and-torsion-subgroups
+- grp.pgroups.elementary-abelian

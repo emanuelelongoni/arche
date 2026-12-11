@@ -1,0 +1,31 @@
+id: x.grp.foundations.generators-and-totient.01.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answer.** $12$, $96$, $40$, $48$, $720$, $512$.
+
+  Factorise each number and apply part 3 of [[grp.foundations.totient-multiplicative]], $\varphi(n) = \prod p^{k-1}(p - 1)$ over the prime powers $p^k$ exactly dividing $n$.
+
+  - $36 = 2^2 \cdot 3^2$: $\varphi(36) = 2 \cdot 1 \cdot 3 \cdot 2 = 12$.
+  - $97$ is prime: it is not divisible by $2, 3, 5$ or $7$, and $11^2 = 121 > 97$, so it has no prime factor at most its square root. So $\varphi(97) = 96$.
+  - $100 = 2^2 \cdot 5^2$: $\varphi(100) = 2 \cdot 1 \cdot 5 \cdot 4 = 40$.
+  - $210 = 2 \cdot 3 \cdot 5 \cdot 7$: $\varphi(210) = 1 \cdot 2 \cdot 4 \cdot 6 = 48$.
+  - $1001 = 7 \cdot 11 \cdot 13$: $\varphi(1001) = 6 \cdot 10 \cdot 12 = 720$.
+  - $1024 = 2^{10}$: $\varphi(1024) = 2^9 \cdot 1 = 512$.
+source:
+  path: lessons/groups/foundations/12-generators-and-totient.md
+  first: 439
+  last: 461
+solves: x.grp.foundations.generators-and-totient.01
+techniques: []
+references:
+- grp.foundations.eg-totient-values
+- grp.foundations.totient-multiplicative
+- x.grp.foundations.group-axioms.11
+annotations:
+  technique_note:
+  - None from the registry. The solution factorises and applies the product formula.
+  related_uses:
+  - '[[grp.foundations.eg-totient-values]]; [[x.grp.foundations.group-axioms.11]], where $\varphi(2250)$
+    is found by inclusion and exclusion instead.'

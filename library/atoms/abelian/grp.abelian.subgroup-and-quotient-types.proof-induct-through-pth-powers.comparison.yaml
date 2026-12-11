@@ -1,0 +1,31 @@
+id: grp.abelian.subgroup-and-quotient-types.proof-induct-through-pth-powers.comparison
+kind: comparison
+cluster: abelian
+status: draft
+body: '**Comparing the two proofs.** Proof A works at every level $k$ at once and shows the duality plainly:
+  subgroups are controlled by the kernels $G[p^k]$, through an injective map, and quotients by the images
+  $G^{p^k}$, through a surjective map. Proof B needs only the first level, where the same two maps appear
+  with $k = 1$, and gets the higher levels by passing to $p$-th powers; it is the induction of Proof B
+  of uniqueness, carried from one group to a group and its subgroups and quotients. A third route handles
+  subgroups alone. The remark after the proofs of uniqueness gives $r_{p,k}(X) = \log_p |X^{p^{k-1}} \cap
+  X[p]|$ for a $p$-group, and it holds for every finite abelian group $X$: if $X$ is the internal direct
+  product of cyclic subgroups $Z_i$ of prime power orders $n_i$, then by [[grp.abelian.size-of-killed-subgroup]]
+  $X^{p^{k-1}}$ is the internal direct product of the cyclic subgroups $Z_i^{p^{k-1}}$, of orders $n_i
+  / \gcd(p^{k-1}, n_i)$, and the same theorem with $n = p$ shows that its elements of order dividing $p$,
+  which form $X^{p^{k-1}} \cap X[p]$, number $p$ to the power of the number of those orders divisible
+  by $p$, that is of the $i$ with $p^k$ dividing $n_i$. Then $H^{p^{k-1}} \cap H[p] \le G^{p^{k-1}} \cap
+  G[p]$ gives the bound for $H$ in one line; the one-line comparison does not carry over to quotients,
+  because an element of order $p$ in $G/H$ need not be the image of an element of order $p$ in $G$ (in
+  $C_4 = \langle x \rangle$ modulo $\langle x^2 \rangle$, the coset $x\langle x^2 \rangle = \lbrace x,
+  x^3 \rbrace$ has order $2$ while both its elements have order $4$). The character group of [[grp.abelian.dual-group]]
+  exchanges subgroups and quotients, and gives the bound for quotients from the bound for subgroups.'
+source:
+  path: lessons/groups/abelian/06-finite-structure.md
+  first: 311
+  last: 337
+source_proof_group:
+- grp.abelian.subgroup-and-quotient-types.proof-kernels-and-images-of-powers
+- grp.abelian.subgroup-and-quotient-types.proof-induct-through-pth-powers
+references:
+- grp.abelian.dual-group
+- grp.abelian.size-of-killed-subgroup

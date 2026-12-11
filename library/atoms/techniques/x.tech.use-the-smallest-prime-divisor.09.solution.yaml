@@ -1,0 +1,31 @@
+id: x.tech.use-the-smallest-prime-divisor.09.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* "Odd order" says that the smallest prime is at least $3$, but there is no subgroup of index $p$ and no normal subgroup of order $p$ in sight; the question is about one element and one conjugating element. What odd order gives here is that every element is a power of its own square.
+
+  Let $g x g^{-1} = x^{-1}$. Then
+
+  $$g^2 x g^{-2} = g x^{-1} g^{-1} = (g x g^{-1})^{-1} = x,$$
+
+  so $g^2$ commutes with $x$. The order of $g$ is odd, say $2k + 1$, so $g = g^{2k+2} = (g^2)^{k+1}$, a power of $g^2$; hence $g$ commutes with $x$ too. Then $x^{-1} = g x g^{-1} = x$, so $x^2 = e$. The order of $x$ divides $2$ and divides the odd number $|G|$, so it is $1$.
+source:
+  path: lessons/techniques/use-the-smallest-prime-divisor.md
+  first: 399
+  last: 418
+solves: x.tech.use-the-smallest-prime-divisor.09
+techniques:
+- atom: tech.bezout-on-exponents
+  citation: '[[tech.bezout-on-exponents]]: since $\gcd(2, |g|) = 1$, $g$ is a power of $g^2$.'
+references:
+- grp.actions.inverse-of-class-is-class
+- tech.bezout-on-exponents
+- tech.pair-off-with-an-involution
+annotations:
+  technique_note:
+  - '[[tech.bezout-on-exponents]]: since $\gcd(2, |g|) = 1$, $g$ is a power of $g^2$.'
+  related_uses:
+  - '[[grp.actions.inverse-of-class-is-class]], by which the inverses of the elements of a class form
+    a class, so that in a group of odd order the classes other than $\lbrace e \rbrace$ come in pairs;
+    [[tech.pair-off-with-an-involution]], which turns that pairing into a count.'

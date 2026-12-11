@@ -1,0 +1,42 @@
+id: grp.homs.butterfly-configuration
+kind: definition
+cluster: homomorphisms
+status: draft
+body: |-
+  **Definition (a butterfly configuration).** A *butterfly configuration* in a group $G$ consists of two subgroups $A, B \le G$ together with subgroups $A_0 \trianglelefteq A$ and $B_0 \trianglelefteq B$. Nothing is assumed about how $A$ and $B$ sit in $G$: neither need be normal in $G$, and $A_0$ need not be normal in $G$. From these four subgroups form the following subsets of $G$:
+
+  | Name | Subset | Part of the picture |
+  |---|---|---|
+  | $C$ | $A \cap B$ | top of the body |
+  | $K$ | $(A_0 \cap B)(A \cap B_0)$ | bottom of the body |
+  | $L$ | $A_0 (A \cap B)$ | top of the left wing |
+  | $L_0$ | $A_0 (A \cap B_0)$ | bottom of the left wing |
+  | $R$ | $B_0 (A \cap B)$ | top of the right wing |
+  | $R_0$ | $B_0 (A_0 \cap B)$ | bottom of the right wing |
+
+  The quotients $L/L_0$ and $R/R_0$ are the *wings*, and $C/K$ is the *body* (once these are shown to be groups). Exchanging the roles of $(A, A_0)$ and $(B, B_0)$ gives the *mirror* configuration. It has the same $C$; its bottom of the body is $(B_0 \cap A)(B \cap A_0) = (A \cap B_0)(A_0 \cap B)$, the two factors of $K$ in the other order; its left wing is $R/R_0$ and its right wing is $L/L_0$.
+
+  The picture, with each subgroup joined to the subgroups just below it that it contains:
+
+  ```
+            A                                        B
+            |                                        |
+       L = A0 C                                 R = B0 C
+            |     \                           /      |
+            |        \                     /         |
+            |           C = A ∩ B                    |
+            |                |                       |
+     L0 = A0 (A ∩ B0)        |          R0 = B0 (A0 ∩ B)
+            |     \          |          /            |
+            |        \       |       /               |
+            A0        K = (A0 ∩ B)(A ∩ B0)           B0
+              \           /         \               /
+                 A0 ∩ B                A ∩ B0
+  ```
+
+  The three vertical edges $L$ over $L_0$, $C$ over $K$ and $R$ over $R_0$ are the two wings and the body. The lemma says that they carry isomorphic quotients.
+source:
+  path: lessons/groups/homomorphisms/08-butterfly.md
+  first: 156
+  last: 189
+references: []

@@ -1,0 +1,30 @@
+id: x.grp.homs.aut-of-cyclic.11.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** A, B, C, D, E, F. Lines X and Y do not belong.
+
+  Each line uses the one before: B needs the exponents of A, C refers to the factors in B, D is built from C, E transports D and F concludes from E. Line X is true but does not help: $4$ divides $\varphi(n)$ for cyclic groups too, for instance $\varphi(5) = 4$. Line Y is false: a cyclic group of even order has exactly one element of order $2$ ([[grp.foundations.subgroups-of-cyclic]]).
+source:
+  path: lessons/groups/homomorphisms/10-aut-of-cyclic.md
+  first: 701
+  last: 725
+solves: x.grp.homs.aut-of-cyclic.11
+techniques:
+- atom: tech.count-elements-by-order
+  citation: '[[tech.count-elements-by-order]], [[tech.distinguish-by-an-invariant]].'
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.count-elements-by-order]], [[tech.distinguish-by-an-invariant]].'
+references:
+- grp.foundations.subgroups-of-cyclic
+- grp.homs.cyclic-unit-groups
+- grp.homs.eg-telling-groups-apart
+- tech.count-elements-by-order
+- tech.distinguish-by-an-invariant
+annotations:
+  technique_note:
+  - '[[tech.count-elements-by-order]], [[tech.distinguish-by-an-invariant]].'
+  related_uses:
+  - The same count of elements of order $2$ separates $C_4$ from $V_4$ and $C_8$ from $C_2 \times C_4$
+    ([[grp.homs.eg-telling-groups-apart]]); it is case (ii) of Proof A of [[grp.homs.cyclic-unit-groups]].

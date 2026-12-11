@@ -1,0 +1,36 @@
+id: x.grp.extensions.characters.18.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** $|G| = 8$; the groups are $D_4$ and $Q_8$.
+
+  Let $G$ act on itself by conjugation. The points fixed by $g$ are the $h$ with $ghg^{-1} = h$, that is, the elements of the centraliser $C_G(g)$. The orbits are the conjugacy classes. So by [[grp.actions.orbit-counting]] the number $k$ of classes satisfies
+
+  $$k\,|G| = \sum_{g \in G}|C_G(g)| ,$$
+
+  and the right side is the number of ordered pairs $(g, h)$ with $gh = hg$. So $k|G| = 40$.
+
+  By fact 1 of [[grp.extensions.character-table-facts]] (proved in Exercise 14), $k$ is the number of irreducible characters, so $k = 5$ and $|G| = 8$.
+
+  An abelian group of order $8$ has $8$ classes, so $G$ is not abelian; the non-abelian groups of order $8$ are $D_4$ and $Q_8$ ([[grp.classification.order-8]]), and each has $5$ classes (Exercise 2). Each therefore has $5 \cdot 8 = 40$ commuting pairs and five irreducible characters.
+source:
+  path: lessons/groups/extensions/11-characters.md
+  first: 1277
+  last: 1300
+solves: x.grp.extensions.characters.18
+techniques:
+- atom: tech.count-orbits-by-averaging
+  citation: '[[tech.count-orbits-by-averaging]].'
+references:
+- grp.actions.orbit-counting
+- grp.classification.order-8
+- grp.extensions.character-table-facts
+- tech.count-orbits-by-averaging
+annotations:
+  technique_note:
+  - '[[tech.count-orbits-by-averaging]].'
+  related_uses:
+  - '[[grp.actions.orbit-counting]]; Exercise 6, where the number of classes is again read as the number
+    of irreducible characters; Exercise 15, whose formula with $g = h$, summed over $g$, counts the same
+    pairs as $\sum_g\sum_i |\chi_i(g)|^2 = \sum_i |G| = r|G|$.'

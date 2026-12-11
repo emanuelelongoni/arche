@@ -1,0 +1,20 @@
+id: grp.actions.colouring-action
+kind: definition
+cluster: actions
+status: draft
+body: |-
+  **Definition (colourings, and the cycles of an element).** A *colouring* of $X$ with colours from $K$ is a function $f \colon X \to K$; there are $k^{|X|}$ of them. The group $G$ acts on the set of colourings by
+
+  $$(g \cdot f)(x) = f(g^{-1} \cdot x) \qquad (g \in G,\ x \in X):$$
+
+  the colouring $g \cdot f$ gives the point $g \cdot x$ the colour that $f$ gave $x$. This is the action induced on functions ([[grp.actions.induced-actions]]); the inverse makes the second law hold ([[x.grp.actions.actions.12]]). Two colourings are *the same up to symmetry* when they lie in one orbit.
+
+  For $g \in G$, the *cycles* of $g$ on $X$ are the orbits of the cyclic subgroup $\langle g \rangle$ on $X$: the cycle through $x$ is $\lbrace g^t \cdot x : t \in \mathbb{Z} \rbrace$. They are the cycles of the permutation $x \mapsto g \cdot x$ written as a product of disjoint cycles ([[grp.permutations.cycle-decomposition]]), with each fixed point a cycle of length $1$. Write $c(g)$ for the number of cycles of $g$ on $X$, and $c_i(g)$ for the number of them of length $i$; so $c(g) = \sum_i c_i(g)$ and $\sum_i i\, c_i(g) = |X|$.
+source:
+  path: lessons/groups/actions/12-colourings.md
+  first: 114
+  last: 122
+references:
+- grp.actions.induced-actions
+- grp.permutations.cycle-decomposition
+- x.grp.actions.actions.12

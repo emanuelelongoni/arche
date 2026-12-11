@@ -1,0 +1,47 @@
+id: grp.products.internal-product-of-many.proof-induction-on-factors
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof A of the theorem on $n$ factors: induction on the number of factors.**
+
+  *Idea.* $M = H_1 \cdots H_{n-1}$ is a normal subgroup which, by induction, is the internal product of the first $n - 1$ factors; then apply the two-factor theorem to $M$ and $H_n$.
+
+  Throughout, a product of normal subgroups is a normal subgroup ([[grp.cosets.normal-intersection-and-product]]); so every partial product $H_1 \cdots H_k$ is a normal subgroup of $G$, and it is the join of $H_1, \dots, H_k$, since a subgroup containing all of them contains all their products.
+
+  *(i) ⇒ (iii).* The $H_i$ generate $G$, so their join $H_1 \cdots H_n$ is $G$. For $k \ge 2$, $H_1 \cdots H_{k-1} \subseteq \widehat{H}_k$, so $(H_1 \cdots H_{k-1}) \cap H_k \subseteq \widehat{H}_k \cap H_k = \lbrace e \rbrace$.
+
+  *(iii) ⇒ (ii), by induction on $n$.* For $n = 1$, (iii) says $G = H_1$ and $\mu$ is the identity map. Let $n \ge 2$ and suppose the implication holds for $n - 1$ normal subgroups of any group. Put $M = H_1 \cdots H_{n-1}$, a normal subgroup of $G$. Inside $M$ the subgroups $H_1, \dots, H_{n-1}$ are normal (normal in $G$, so in $M$), their product is $M$, and they satisfy the intersection condition of (iii) for $k \le n - 1$. By the induction hypothesis, $\mu' : H_1 \times \dots \times H_{n-1} \to M$, $(h_1, \dots, h_{n-1}) \mapsto h_1 \cdots h_{n-1}$, is an isomorphism. Next, $M$ and $H_n$ are normal in $G$, $M H_n = G$, and $M \cap H_n = \lbrace e \rbrace$ by (iii) with $k = n$. By [[grp.products.internal-direct-product]], $\nu : M \times H_n \to G$, $(x, h) \mapsto xh$, is an isomorphism. Identify $H_1 \times \dots \times H_n$ with $(H_1 \times \dots \times H_{n-1}) \times H_n$ ([[grp.products.product-commutative-associative]]). Then $\mu(h_1, \dots, h_n) = \nu(\mu'(h_1, \dots, h_{n-1}), h_n)$, so $\mu$ is the composite of the isomorphism $\mu' \times \mathrm{id}$ and the isomorphism $\nu$, and is an isomorphism.
+
+  *(ii) ⇒ (i).* $\mu$ is surjective, so every element of $G$ is a product $h_1 \cdots h_n$ and the $H_i$ generate $G$. Fix $i$. Let $P_i$ be the set of tuples in $H_1 \times \dots \times H_n$ whose $i$-th entry is $e$, a subgroup. Its image $\mu(P_i)$ is a subgroup of $G$, it contains every $H_j$ with $j \ne i$, and it consists of products of elements of those $H_j$; so $\mu(P_i) = \widehat{H}_i$. Let $x \in H_i \cap \widehat{H}_i$. Then $x = \mu(t)$ for the tuple $t$ with $x$ in place $i$ and $e$ elsewhere, and $x = \mu(p)$ for some $p \in P_i$. By injectivity $t = p$, so the $i$-th entry of $t$ is $e$, that is $x = e$. So the family is independent.
+
+  *Part 2.* The coordinate subgroups $N_i$ are normal: $N_i$ is the kernel of the homomorphism that replaces the $i$-th entry by $e$ and keeps the others ([[grp.products.factors-in-product]] for two factors; the same map works for $n$). The multiplication map $N_1 \times \dots \times N_n \to G_1 \times \dots \times G_n$ sends the tuple whose $i$-th member has entry $g_i$ in place $i$ to $(g_1, \dots, g_n)$: it is a bijection, and a homomorphism because multiplication in both groups is entry by entry. By (ii) ⇒ (i), the external product is the internal direct product of the $N_i$. $\blacksquare$
+source:
+  path: lessons/groups/products/02-internal-direct-product.md
+  first: 324
+  last: 341
+cited_uses:
+- atom: grp.cosets.normal-intersection-and-product
+  citation: '[[grp.products.internal-direct-product]], [[grp.cosets.normal-intersection-and-product]],
+    [[grp.products.product-commutative-associative]], [[grp.products.factors-in-product]].'
+- atom: grp.products.factors-in-product
+  citation: '[[grp.products.internal-direct-product]], [[grp.cosets.normal-intersection-and-product]],
+    [[grp.products.product-commutative-associative]], [[grp.products.factors-in-product]].'
+- atom: grp.products.internal-direct-product
+  citation: '[[grp.products.internal-direct-product]], [[grp.cosets.normal-intersection-and-product]],
+    [[grp.products.product-commutative-associative]], [[grp.products.factors-in-product]].'
+- atom: grp.products.product-commutative-associative
+  citation: '[[grp.products.internal-direct-product]], [[grp.cosets.normal-intersection-and-product]],
+    [[grp.products.product-commutative-associative]], [[grp.products.factors-in-product]].'
+legacy_target: grp.products.internal-product-of-many
+references:
+- grp.cosets.normal-intersection-and-product
+- grp.products.factors-in-product
+- grp.products.internal-direct-product
+- grp.products.product-commutative-associative
+annotations:
+  uses_note:
+  - '[[grp.products.internal-direct-product]], [[grp.cosets.normal-intersection-and-product]], [[grp.products.product-commutative-associative]],
+    [[grp.products.factors-in-product]].'
+  packaging:
+  - A cycle of implications; the middle one by induction on the number $n$ of factors.

@@ -1,0 +1,36 @@
+id: grp.linear.pair-four-points-and-five-points
+kind: comparison
+cluster: linear
+status: draft
+body: |-
+  **Two small groups permuting the lines of a plane.**
+
+  A matrix $g \in GL_2(F)$ carries each line through $0$ in $F^2$ to a line through $0$. Every line is spanned by $(z, 1)$ for exactly one $z \in F$, or else is the line spanned by $(1, 0)$; call that last line $\infty$. With these names the matrix with rows $(a, b)$ and $(c, d)$ sends the line $z$ to the line $(az + b)/(cz + d)$, read as $\infty$ when $cz + d = 0$.
+
+  *Case 1: $\mathbb{F}_3$, four lines.* The lines of $\mathbb{F}_3^2$ are $0, 1, 2, \infty$. The group $PGL_2(\mathbb{F}_3)$ has $(9 - 1)(9 - 3)/2 = 24$ elements, and it acts on the four lines faithfully: only scalar matrices fix every line ([[grp.linear.kernel-on-lines]]). Three of its elements:
+
+  | map | $0$ | $1$ | $2$ | $\infty$ | permutation |
+  |---|---|---|---|---|---|
+  | $z \mapsto z + 1$ | $1$ | $2$ | $0$ | $\infty$ | $(0\,1\,2)$ |
+  | $z \mapsto 2z$ | $0$ | $2$ | $1$ | $\infty$ | $(1\,2)$ |
+  | $z \mapsto 1 - z$ | $1$ | $0$ | $2$ | $\infty$ | $(0\,1)$ |
+
+  Twenty-four elements acting faithfully give twenty-four different permutations of four points, so every permutation of $0, 1, 2, \infty$ comes from exactly one element of $PGL_2(\mathbb{F}_3)$.
+
+  *Case 2: $\mathbb{F}_4$, five lines.* Write $\mathbb{F}_4 = \lbrace 0, 1, w, w^2 \rbrace$ with $w^2 = w + 1$. The lines are $0, 1, w, w^2, \infty$. The group $PGL_2(\mathbb{F}_4)$ has $(16 - 1)(16 - 4)/3 = 60$ elements, and again acts faithfully, so it gives $60$ of the $120$ permutations of five points. Which are missing? Try to swap $0$ and $1$ and fix the other three points. A matrix fixing $\infty$ sends $(1, 0)$ to a multiple of itself, so $c = 0$, and the map is $z \mapsto (a/d) z + b/d$. Sending $0$ to $1$ forces $b/d = 1$, and then sending $1$ to $0$ forces $a/d + 1 = 0$, so $a/d = 1$ (in $\mathbb{F}_4$, $-1 = 1$). The only candidate is $z \mapsto z + 1$, and it sends $w$ to $w + 1 = w^2$. So the transposition of $0$ and $1$ does not occur.
+
+  **Prompt.** In each case, count the ordered triples of distinct points and compare the count with the order of the group. In Case 2, the candidate was forced as soon as three points were told where to go. What does that suggest about the elements that fix three given points, and why does Case 1 contain every permutation while Case 2 cannot?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  There are $4 \cdot 3 \cdot 2 = 24$ ordered triples of distinct points in Case 1 and $5 \cdot 4 \cdot 3 = 60$ in Case 2: each time exactly the order of the group. That is what happens when exactly one element of the group carries any ordered triple of distinct points to any other, and it is the theorem of this lesson ([[grp.linear.pgl2-sharply-three-transitive]]): the only element fixing three given points is the identity. In Case 2 the search for a transposition was a search for an element moving $0, 1, \infty$ to $1, 0, \infty$, and there is exactly one such element; it is not a transposition. In Case 1 the images of three of the four points also determine the image of the fourth, because only one point is left; so prescribing a triple is the same as prescribing a whole permutation, and all $24$ occur. In Case 2 two points are left after three are placed, and the group decides where they go.
+
+  </details>
+source:
+  path: lessons/groups/linear/06-projective-line.md
+  first: 102
+  last: 127
+references:
+- grp.linear.kernel-on-lines
+- grp.linear.pgl2-sharply-three-transitive

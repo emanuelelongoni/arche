@@ -1,0 +1,14 @@
+id: grp.linear.false-all-matrices-form-a-group.witness
+kind: witness
+cluster: linear
+status: draft
+body: |-
+  The zero matrix has no inverse, since $0 \cdot B = 0 \ne I$ for every $B$. For $n = 2$, the non-zero matrix $e_{11} = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}$ has determinant $0$, so no inverse; and the non-zero matrix $e_{12} = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$ has $e_{12}e_{12} = 0$, so the non-zero matrices are not even closed under multiplication. For larger $n$ use the same matrices in the top left corner, with zeros elsewhere.
+
+  *Where the argument fails.* At inverses, and for the repaired statement at closure as well. The step "non-zero, hence invertible" holds in a field, which is the case $n = 1$, and fails for $n \ge 2$, where a non-zero matrix can have rank less than $n$. The correct repair keeps the matrices of non-zero determinant, which is $GL_n(F)$.
+source:
+  path: lessons/groups/linear/01-gl-and-sl.md
+  first: 362
+  last: 370
+refutes: grp.linear.false-all-matrices-form-a-group
+references: []

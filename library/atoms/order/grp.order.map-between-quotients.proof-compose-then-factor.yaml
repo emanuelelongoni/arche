@@ -1,0 +1,48 @@
+id: grp.order.map-between-quotients.proof-compose-then-factor
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof of the theorem on maps between quotients: compose, then factor.**
+
+  *Idea.* A map $X/{\sim} \to Y/{\approx}$ with $[x] \mapsto [f(x)]$ is a map induced by the composite $\pi_Y \circ f : X \to Y/{\approx}$, so the theorem on maps on classes applies to that composite.
+
+  Let $\pi_Y : Y \to Y/{\approx}$ be the projection and $F = \pi_Y \circ f$, so $F(x) = [f(x)]$. A map $\tilde f$ with $\tilde f([x]) = [f(x)]$ for all $x$ is a map with $\tilde f \circ \pi_X = F$. By [[grp.order.well-defined-map]] it exists, and is then unique, if and only if $F$ is constant on the classes of $\sim$: $x \sim x'$ implies $[f(x)] = [f(x')]$, that is $f(x) \approx f(x')$ ([[grp.order.classes-equal-or-disjoint]]).
+
+  *For groups.* Take $\sim$ to be "same left coset of $N$" on $G$ and $\approx$ "same left coset of $M$" on $K$. Two elements of one left coset of $N$ are $g$ and $gn$ with $n \in N$, and $f(gn) = f(g) f(n)$. Now $f(g)f(n)M = f(g)M$ if and only if $f(n) \in M$, by [[grp.cosets.coset]]. If $f(N) \subseteq M$ this holds for every $g$ and $n$, so the condition of the first part holds. Conversely, if the rule is well defined, take $g = e$: the elements $e$ and $n$ lie in the coset $N$, so $f(e)M = f(n)M$, that is $M = f(n)M$, and $f(n) \in M$ for every $n \in N$.
+
+  If $N$ and $M$ are normal, then $\tilde f(gN \cdot g'N) = \tilde f(gg'N) = f(gg')M = f(g)f(g')M = f(g)M \cdot f(g')M = \tilde f(gN)\,\tilde f(g'N)$, using the products of [[grp.cosets.quotient-group]] and that $f$ is a homomorphism. $\blacksquare$
+source:
+  path: lessons/groups/order/03-well-defined-map.md
+  first: 311
+  last: 324
+cited_uses:
+- atom: grp.cosets.coset
+  citation: '[[grp.order.well-defined-map]], [[grp.order.classes-equal-or-disjoint]], [[grp.cosets.coset]],
+    [[grp.cosets.quotient-group]], [[grp.homs.homomorphism]].'
+- atom: grp.cosets.quotient-group
+  citation: '[[grp.order.well-defined-map]], [[grp.order.classes-equal-or-disjoint]], [[grp.cosets.coset]],
+    [[grp.cosets.quotient-group]], [[grp.homs.homomorphism]].'
+- atom: grp.homs.homomorphism
+  citation: '[[grp.order.well-defined-map]], [[grp.order.classes-equal-or-disjoint]], [[grp.cosets.coset]],
+    [[grp.cosets.quotient-group]], [[grp.homs.homomorphism]].'
+- atom: grp.order.classes-equal-or-disjoint
+  citation: '[[grp.order.well-defined-map]], [[grp.order.classes-equal-or-disjoint]], [[grp.cosets.coset]],
+    [[grp.cosets.quotient-group]], [[grp.homs.homomorphism]].'
+- atom: grp.order.well-defined-map
+  citation: '[[grp.order.well-defined-map]], [[grp.order.classes-equal-or-disjoint]], [[grp.cosets.coset]],
+    [[grp.cosets.quotient-group]], [[grp.homs.homomorphism]].'
+legacy_target: grp.order.map-between-quotients
+references:
+- grp.cosets.coset
+- grp.cosets.quotient-group
+- grp.homs.homomorphism
+- grp.order.classes-equal-or-disjoint
+- grp.order.well-defined-map
+annotations:
+  uses_note:
+  - '[[grp.order.well-defined-map]], [[grp.order.classes-equal-or-disjoint]], [[grp.cosets.coset]], [[grp.cosets.quotient-group]],
+    [[grp.homs.homomorphism]].'
+  packaging:
+  - 'Direct: a reduction to the theorem on maps on classes. No proof by a different idea is offered: every
+    proof known to the writer checks the same condition on representatives.'

@@ -1,0 +1,31 @@
+id: x.tech.bezout-on-exponents.14.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* On $P$ the homomorphism is the $r$-th power map, and $r$ is coprime to $|P|$, which kills every element of $P$: the move shows that the power map is injective on $P$, and the rest is counting.
+
+  **Answer.** D, A, G, B, C, F. Lines E and H do not belong.
+
+  D supplies $u$ and $v$, which A uses. A gives injectivity on $P$, which G records and B uses to get $V(G) = P$. C needs the image to be $P$, from B. F needs $K \cap P = \lbrace e \rbrace$ from G and $|K| = r$ from C. Line E is not a reason: $V$ is a homomorphism by hypothesis, and that $P$ is abelian does not make it one. Line H is false in general; in $S_3$ with $p = 2$ and $r = 3$, a transposition has order $2$.
+source:
+  path: lessons/techniques/bezout-on-exponents.md
+  first: 530
+  last: 556
+solves: x.tech.bezout-on-exponents.14
+techniques:
+- atom: tech.bezout-on-exponents
+  citation: '[[tech.bezout-on-exponents]], [[tech.compare-sizes-to-force-equality]].'
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.bezout-on-exponents]], [[tech.compare-sizes-to-force-equality]].'
+references:
+- grp.extensions.burnside-normal-complement
+- grp.extensions.central-coprime-is-direct
+- tech.bezout-on-exponents
+- tech.compare-sizes-to-force-equality
+annotations:
+  technique_note:
+  - '[[tech.bezout-on-exponents]], [[tech.compare-sizes-to-force-equality]].'
+  related_uses:
+  - '[[grp.extensions.burnside-normal-complement]] supplies the homomorphism $V$, the transfer; the worked
+    instance on a power map that is a transfer runs the same lines for a central subgroup ([[grp.extensions.central-coprime-is-direct]]).'

@@ -1,0 +1,14 @@
+id: grp.series.false-every-central-endomorphism-is-an-automorphism.witness
+kind: witness
+cluster: series
+status: draft
+body: |-
+  $G = C_2$ and $z = \mathrm{id}$: then $x\, z(x) = x^2 = e$ for both elements. Order $2$ is least, since the trivial group has only one map. A witness that is injective and still not an automorphism needs an infinite group: on $\mathbb{Z}$, with $z = \mathrm{id}$, the map is $x \mapsto 2x$.
+
+  *Where the tempting argument fails.* The proposed inverse is $x \mapsto x\, z(x)^{-1}$. Composing gives $x \mapsto x\, z(x)^{-1} z(x)\, z(z(x))^{-1} = x\, z(z(x))^{-1}$, which is $x$ only if $z \circ z$ is trivial. That holds when $z$ kills the centre, for example when $Z(G)$ lies in the derived subgroup, and it fails in the witness, where $z \circ z = \mathrm{id}$.
+source:
+  path: lessons/groups/series/13-krull-remak-schmidt.md
+  first: 665
+  last: 673
+refutes: grp.series.false-every-central-endomorphism-is-an-automorphism
+references: []

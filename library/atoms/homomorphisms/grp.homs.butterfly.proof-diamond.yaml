@@ -1,0 +1,41 @@
+id: grp.homs.butterfly.proof-diamond
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof A of the butterfly lemma: the diamond, once for each wing.**
+
+  *Idea.* Inside the group $L$, the subgroup $C$ and the normal subgroup $L_0$ form a diamond; the lemma says that its top is $L$ and its bottom is $K$, so the second isomorphism theorem gives $L/L_0 \cong C/K$. The mirror configuration gives the right wing.
+
+  Work in the group $L$. By [[grp.homs.butterfly-normality]], part 3, $L_0$ is a normal subgroup of $L$ and $C$ is a subgroup of $L$. The second isomorphism theorem ([[grp.homs.second-isomorphism]]), applied in the group $L$ to the subgroup $H = C$ and the normal subgroup $N = L_0$, says that $\varphi : C/(C \cap L_0) \to CL_0/L_0$, $\varphi\big(x(C \cap L_0)\big) = xL_0$, is a well-defined isomorphism. By [[grp.homs.butterfly-body-meets-wings]], $CL_0 = L$ and $C \cap L_0 = K$. So $xK \mapsto xL_0$ is an isomorphism $C/K \to L/L_0$, which is statement 1. For $a \in A_0$ and $x \in C$, the coset $axL_0$ equals $xL_0$, because $ax = x(x^{-1}ax)$ and $x^{-1}ax \in A_0 \subseteq L_0$ (as $x \in A$ and $A_0 \trianglelefteq A$); and $\varphi$ sends $xK$ to it. So the inverse sends $axL_0$ to $xK$.
+
+  The mirror configuration has the same $C$ and the same $K$, and its left wing is $R/R_0$. Applied to it, the argument just given shows that $xK \mapsto xR_0$ is an isomorphism $C/K \to R/R_0$, which is statement 2. Composing the inverse of the first isomorphism with the second gives an isomorphism $L/L_0 \to R/R_0$, by [[grp.homs.isomorphism-equivalence]]; it sends $xL_0$ to $xK$ and then to $xR_0$, which is statement 3. $\blacksquare$
+source:
+  path: lessons/groups/homomorphisms/08-butterfly.md
+  first: 305
+  last: 316
+cited_uses:
+- atom: grp.homs.butterfly-body-meets-wings
+  citation: '[[grp.homs.butterfly-normality]], [[grp.homs.butterfly-body-meets-wings]], [[grp.homs.second-isomorphism]],
+    [[grp.homs.isomorphism-equivalence]].'
+- atom: grp.homs.butterfly-normality
+  citation: '[[grp.homs.butterfly-normality]], [[grp.homs.butterfly-body-meets-wings]], [[grp.homs.second-isomorphism]],
+    [[grp.homs.isomorphism-equivalence]].'
+- atom: grp.homs.isomorphism-equivalence
+  citation: '[[grp.homs.butterfly-normality]], [[grp.homs.butterfly-body-meets-wings]], [[grp.homs.second-isomorphism]],
+    [[grp.homs.isomorphism-equivalence]].'
+- atom: grp.homs.second-isomorphism
+  citation: '[[grp.homs.butterfly-normality]], [[grp.homs.butterfly-body-meets-wings]], [[grp.homs.second-isomorphism]],
+    [[grp.homs.isomorphism-equivalence]].'
+legacy_target: grp.homs.butterfly
+references:
+- grp.homs.butterfly-body-meets-wings
+- grp.homs.butterfly-normality
+- grp.homs.isomorphism-equivalence
+- grp.homs.second-isomorphism
+annotations:
+  uses_note:
+  - '[[grp.homs.butterfly-normality]], [[grp.homs.butterfly-body-meets-wings]], [[grp.homs.second-isomorphism]],
+    [[grp.homs.isomorphism-equivalence]].'
+  packaging:
+  - 'Direct: one theorem applied twice, the second time by symmetry.'

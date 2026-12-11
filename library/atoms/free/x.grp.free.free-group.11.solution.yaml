@@ -1,0 +1,30 @@
+id: x.grp.free.free-group.11.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  (a) For $x \in X$ the reduced words $x^n$, $n \ge 0$, are all different.
+
+  (b) By induction on $n$. For $n = 1$ there is nothing to prove. If the reduced word for $w^{n-1}$ is $w \cdots w$ ($n - 1$ copies), then $w^n = w^{n-1} w$, and the junction is the last letter of $w$ followed by the first letter of $w$, which is not an inverse pair; by statement 2 of [[grp.free.reduced-words-form-a-group]] the product is the concatenation of $n$ copies. Its length is $n \ell(w) \ge 1$, so $w^n \ne e$ for $n \ge 1$, and $w^{-n} = (w^n)^{-1} \ne e$. So $w$ has infinite order.
+
+  (c) By induction, $(a b a^{-1})^n = a b^n a^{-1}$: for $n = 1$ this is the definition, and $a b^{n-1} a^{-1} \cdot a b a^{-1}$ loses the inverse pair $a^{-1} a$ at the junction and then has $b^{n-1}$ followed by $b$, so it is $a b^n a^{-1}$, which is reduced. This is a non-empty word for every $n \ge 1$, so $(a b a^{-1})^n \ne e$; negative powers are the inverses. So $a b a^{-1}$ has infinite order. $\blacksquare$
+
+  Every non-empty reduced word is $u\, c\, u^{-1}$ as a reduced concatenation with $c$ satisfying the hypothesis of (b) ([[grp.free.cyclically-reduced-word]]), and $(u c u^{-1})^n = u c^n u^{-1}$ as in (c). That is how the next lesson proves that no element of a free group other than $e$ has finite order ([[grp.free.free-groups-torsion-free]]).
+source:
+  path: lessons/groups/free/04-free-group.md
+  first: 705
+  last: 727
+solves: x.grp.free.free-group.11
+techniques: []
+references:
+- grp.free.cyclically-reduced-word
+- grp.free.false-length-of-a-power
+- grp.free.free-groups-torsion-free
+- grp.free.free-groups-torsion-free.proof-powers-of-a-cyclically-reduced-word
+- grp.free.reduced-words-form-a-group
+annotations:
+  technique_note:
+  - None from the registry; an induction on the exponent, with the rule for when a product of reduced
+    words is their concatenation.
+  related_uses:
+  - '[[grp.free.free-groups-torsion-free.proof-powers-of-a-cyclically-reduced-word]]; [[grp.free.false-length-of-a-power]].'

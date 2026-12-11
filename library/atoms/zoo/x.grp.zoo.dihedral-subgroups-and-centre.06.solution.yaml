@@ -1,0 +1,27 @@
+id: x.grp.zoo.dihedral-subgroups-and-centre.06.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** $n = 2$ and $n = 4$.
+
+  By [[grp.zoo.dn-subgroups]] every subgroup is a cyclic $R_d$ or an $H_{d,k} \cong D_{n/d}$. A $R_d$ is cyclic, and $V_4$ is not. An $H_{d,k}$ has order $2n/d$, which is $4$ only for $d = n/2$, so $n$ must be even; then $H_{n/2,k} \cong D_2 = V_4$. By [[grp.zoo.dn-normal-subgroups]] such a subgroup is normal only if $d \le 2$, that is $n/2 \le 2$, so $n = 2$ or $n = 4$. Both work: for $n = 2$, $D_2 = V_4$ is normal in itself; for $n = 4$, $H_{2,0} = \lbrace e, r^2, s, s r^2 \rbrace$ is normal of index $2$.
+source:
+  path: lessons/groups/zoo/05-dihedral-subgroups-and-centre.md
+  first: 545
+  last: 560
+solves: x.grp.zoo.dihedral-subgroups-and-centre.06
+techniques: []
+references:
+- grp.permutations.normal-subgroups-of-sn
+- grp.zoo.a4
+- grp.zoo.dn-normal-subgroups
+- grp.zoo.dn-subgroups
+- grp.zoo.false-normal-subgroups-of-dn-lie-in-the-rotations
+annotations:
+  technique_note:
+  - None from the registry. The candidates are read off the list of subgroups and tested against the list
+    of normal subgroups.
+  related_uses:
+  - The normal Klein four-group of $A_4$ ([[grp.zoo.a4]]); [[grp.zoo.false-normal-subgroups-of-dn-lie-in-the-rotations]];
+    the normal subgroups of $S_4$ ([[grp.permutations.normal-subgroups-of-sn]]).

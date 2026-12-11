@@ -1,0 +1,31 @@
+id: x.grp.products.semidirect-product.14.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  Since $N$ is abelian, so is $\widehat{N} \cong N$, so $\widehat{N} \subseteq C_G(\widehat{N})$. Conversely, let $(n, h)$ commute with every $(m, e)$. As in the proof of [[grp.products.semidirect-centre]], $(n, h)(m, e) = (n \varphi_h(m), h)$ and $(m, e)(n, h) = (mn, h)$, so $\varphi_h(m) = n^{-1} m n = m$ for every $m$, the last step because $N$ is abelian. So $\varphi_h = \mathrm{id}_N = \varphi_e$, and since $\varphi$ is injective, $h = e$. Hence $(n, h) \in \widehat{N}$, and $C_G(\widehat{N}) = \widehat{N}$.
+
+  *$N$ abelian is needed.* Take $N = S_3$ and $H$ trivial. Then $G = S_3$ and $\varphi$ is injective, but $C_G(\widehat{N}) = Z(S_3)$ is trivial, not $\widehat{N}$.
+
+  *$\varphi$ injective is needed.* Take $N = C_3$, $H = C_2$ and the trivial action, which is not injective. Then $G = C_3 \times C_2$ is abelian, so $C_G(\widehat{N}) = G \ne \widehat{N}$. $\blacksquare$
+source:
+  path: lessons/groups/products/07-semidirect-product.md
+  first: 905
+  last: 922
+solves: x.grp.products.semidirect-product.14
+techniques:
+- atom: tech.drop-a-hypothesis
+  citation: '[[tech.drop-a-hypothesis]], for the examples.'
+references:
+- grp.homs.n-over-c
+- grp.products.semidirect-centre
+- tech.drop-a-hypothesis
+- tech.take-a-self-centralising-normal-subgroup
+annotations:
+  technique_note:
+  - '[[tech.drop-a-hypothesis]], for the examples.'
+  related_uses:
+  - In any group, $G / C_G(M)$ embeds in $\operatorname{Aut}(M)$ for a normal subgroup $M$ ([[grp.homs.n-over-c]]);
+    here $G / \widehat{N} \cong H \cong \varphi(H)$, so the embedding is $\varphi$ itself. A normal subgroup
+    equal to its own centraliser is how [[tech.take-a-self-centralising-normal-subgroup]] bounds the size
+    of a group.

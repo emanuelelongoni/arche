@@ -1,0 +1,32 @@
+id: x.tech.apply-dedekind-modular-law.05.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* One subgroup is asked for, not all of them, and to give one it is enough to build it. $N \cap H = \lbrace e \rbrace$ and $5 \cdot 6 = 30$, so $G = NH$, and the subgroup wanted lies above the factor $N$, which looks like the cue; the move would say what every such subgroup must be, $N(H \cap L)$, which is the way to a list of all of them, but it produces none.
+
+  **Answer.** $NQ$, where $Q$ is the subgroup of order $3$ of $H$.
+
+  $H$ has order $6$, so it has an element of order $3$ ([[grp.actions.cauchy]]); let $Q$ be the subgroup it generates. Since $N$ is normal, $NQ$ is a subgroup ([[grp.cosets.subgroup-times-normal]]), and $N \cap Q = \lbrace e \rbrace$ because the orders $5$ and $3$ are coprime; so $\lvert NQ \rvert = 15$, and $NQ$ contains $N$.
+
+  The move does have something to add afterwards: every subgroup $L$ of order $15$ containing $N$ is $N(H \cap L)$ with $\lvert H \cap L \rvert = 3$. A group of order $6$ has only one subgroup of order $3$ (the number of them divides $2$ and is $1$ modulo $3$), so $NQ$ is the only subgroup of order $15$ containing $N$.
+source:
+  path: lessons/techniques/apply-dedekind-modular-law.md
+  first: 323
+  last: 342
+solves: x.tech.apply-dedekind-modular-law.05
+techniques:
+- atom: tech.multiply-by-a-normal-subgroup
+  citation: '[[tech.multiply-by-a-normal-subgroup]].'
+references:
+- grp.actions.cauchy
+- grp.classification.order-30
+- grp.cosets.subgroup-times-normal
+- grp.sylow.order-30
+- grp.sylow.order-pqr
+- tech.multiply-by-a-normal-subgroup
+annotations:
+  technique_note:
+  - '[[tech.multiply-by-a-normal-subgroup]].'
+  related_uses:
+  - '[[grp.sylow.order-30]]; [[grp.classification.order-30]]; [[grp.sylow.order-pqr]].'

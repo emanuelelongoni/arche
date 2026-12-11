@@ -1,0 +1,21 @@
+id: grp.foundations.eg-subgroups-of-numbers-and-matrices
+kind: example
+cluster: foundations
+status: draft
+body: |-
+  **Example (subgroups among numbers and matrices).** In each line the smaller set is a subgroup of the larger, by the test named.
+
+  - *The two extremes.* In every group $G$: $\lbrace e \rbrace \le G$ and $G \le G$. Statement 2 of [[grp.foundations.subgroup-tests]] holds for both at once.
+  - *Under addition.* $n\mathbb{Z} \le \mathbb{Z} \le \mathbb{Q} \le \mathbb{R} \le \mathbb{C}$. For the last three inclusions, the sum and the negative of integers, of rationals, of reals are again integers, rationals, reals, and $0$ belongs to each.
+  - *Positive reals.* $\mathbb{R}_{>0} = \lbrace x \in \mathbb{R} : x > 0 \rbrace \le \mathbb{R}^{\ast}$, the non-zero reals under multiplication: if $x, y > 0$ then $x y^{-1} = x / y > 0$, and $1 > 0$. The negative reals are not a subgroup: $(-1)(-1) = 1$ is not negative, so they are not closed, and they do not contain $1$.
+  - *Signs and roots of unity.* $\lbrace 1, -1 \rbrace \le \mathbb{Q}^{\ast} \le \mathbb{R}^{\ast} \le \mathbb{C}^{\ast}$. In $\mathbb{C}^{\ast}$ the unit circle $\lbrace z : |z| = 1 \rbrace$ is a subgroup, since $|z w^{-1}| = |z| / |w| = 1$; inside it, for each $n \ge 1$, the $n$-th roots of unity $\mu_n = \lbrace z : z^n = 1 \rbrace$ form a subgroup, since $(z w^{-1})^n = z^n (w^n)^{-1} = 1$, using that $\mathbb{C}^{\ast}$ is commutative ([[grp.zoo.circle]]).
+  - *Matrices.* $GL_n(\mathbb{R}) \le GL_n(\mathbb{C})$ ([[grp.foundations.eg-invertible-matrices]]): a real matrix $B$ with $\det B \ne 0$ has inverse $(\det B)^{-1} \operatorname{adj} B$, whose entries are real, so for real invertible $A$ and $B$ the product $A B^{-1}$ is real and invertible. The *special linear group* $SL_n(\mathbb{R}) = \lbrace A : \det A = 1 \rbrace$ is a subgroup of $GL_n(\mathbb{R})$, because $\det(A B^{-1}) = \det A / \det B = 1$. The matrices of determinant $2$ are not: $\det(AB) = 4$ for two of them, and the identity matrix has determinant $1$.
+  - *Non-examples in $\mathbb{Z}$.* The odd integers: $1 + 1 = 2$ is even, and $0$ is not odd. The natural numbers $0, 1, 2, \dots$: closed under addition, with $0$, but $-1$ is missing.
+source:
+  path: lessons/groups/foundations/07-subgroups.md
+  first: 406
+  last: 415
+references:
+- grp.foundations.eg-invertible-matrices
+- grp.foundations.subgroup-tests
+- grp.zoo.circle

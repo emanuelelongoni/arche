@@ -1,0 +1,26 @@
+id: x.grp.homs.homomorphisms.03.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** The missing expression is $f(a)\, f(b^{-1})$.
+
+  The equality before it, $f(b)^{-1} = f(b^{-1})$, is Part 2 of [[grp.homs.hom-preserves-structure]]: a homomorphism sends inverses to inverses. The equality after it, $f(a) f(b^{-1}) = f(a b^{-1})$, is the product rule read from right to left. The conclusion uses the one-step subgroup test: a non-empty subset closed under $(x, y) \mapsto x y^{-1}$ is a subgroup ([[grp.foundations.subgroup]]).
+source:
+  path: lessons/groups/homomorphisms/01-homomorphisms.md
+  first: 436
+  last: 455
+solves: x.grp.homs.homomorphisms.03
+techniques: []
+references:
+- grp.foundations.subgroup
+- grp.homs.hom-preserves-structure
+- grp.homs.kernel-image-subgroups.proof-subgroup-test
+annotations:
+  technique_note:
+  - None from the registry. The step combines the two defining properties of a homomorphism that the proof
+    needs.
+  related_uses:
+  - The same two steps prove that $\ker f$ is a subgroup ([[grp.homs.kernel-image-subgroups.proof-subgroup-test]]),
+    and, read backwards, that the set of elements sent into a subgroup of $H$ is a subgroup of $G$ (the
+    lesson on kernels and normal subgroups of this cluster).

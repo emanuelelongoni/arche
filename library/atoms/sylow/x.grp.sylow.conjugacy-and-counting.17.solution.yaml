@@ -1,0 +1,40 @@
+id: x.grp.sylow.conjugacy-and-counting.17.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  **Answer.** (a) $n_2 = 9$: the subgroups $S_{a,b} = \lbrace e, a, b, ab \rbrace$, with $a$ a transposition of two of the points $1, 2, 3$ and $b$ a transposition of two of the points $4, 5, 6$. (b) $1, 2, 2, 4$. (c) Yes, $9 \equiv 1 \pmod 4$; no, the theorem does not predict it, because its hypothesis fails for $j = 2$.
+
+  (a) $36 = 2^2 \cdot 9$, so the Sylow $2$-subgroups are the subgroups of order $4$. For $a$ and $b$ as in the answer, $a$ and $b$ are disjoint, so they commute, and $S_{a,b}$ is a subgroup of order $4$. There are $3 \cdot 3 = 9$ choices, giving nine different subgroups, since $S_{a,b}$ contains exactly one transposition of each kind. By [[grp.sylow.counting]], $n_2$ divides $9$, so $n_2 \le 9$. Hence $n_2 = 9$ and these are all. $S = S_{(1\,2),(4\,5)}$.
+
+  (b) By part 1 of [[grp.sylow.counting-mod-higher-power]] the orbit of $R = S_{a,b}$ has $[S : S \cap R]$ elements. The elements of $S_{a,b}$ are $e$, $a$ (moving only points among $1, 2, 3$), $b$ (moving only points among $4, 5, 6$) and $ab$ (moving points of both kinds). So $S \cap S_{a,b}$ consists of $e$, of $a$ if $a = (1\,2)$, of $b$ if $b = (4\,5)$, and of $ab$ if both hold.
+
+  - $a = (1\,2)$ and $b = (4\,5)$: $R = S$, an orbit of size $1$.
+  - $a = (1\,2)$ and $b \ne (4\,5)$: two subgroups, each with $|S \cap R| = 2$ and so in an orbit of size $2$. Conjugation by an element of $S$ fixes $(1\,2)$, so the orbit of each stays among these two; they form one orbit of size $2$.
+  - $a \ne (1\,2)$ and $b = (4\,5)$: likewise one orbit of size $2$.
+  - $a \ne (1\,2)$ and $b \ne (4\,5)$: four subgroups, each with $S \cap R = \lbrace e \rbrace$ and so in an orbit of size $4$; they form one orbit.
+
+  So $9 = 1 + 2 + 2 + 4$.
+
+  (c) $9 = 2 \cdot 4 + 1$. The hypothesis of part 2 of the theorem with $j = 2$ would need $[S : S \cap R] \ge 4$ for all $R \ne S$, and four of the eight have index $2$. The congruence holds because the two orbits of size $2$ add up to a multiple of $4$.
+source:
+  path: lessons/groups/sylow/03-conjugacy-and-counting.md
+  first: 1019
+  last: 1049
+solves: x.grp.sylow.conjugacy-and-counting.17
+techniques:
+- atom: tech.restrict-the-action-to-a-subgroup
+  citation: '[[tech.restrict-the-action-to-a-subgroup]].'
+references:
+- grp.sylow.counting
+- grp.sylow.counting-mod-higher-power
+- grp.sylow.eg-order-twenty
+- grp.sylow.false-converse-of-higher-power-congruence
+- tech.restrict-the-action-to-a-subgroup
+annotations:
+  technique_note:
+  - '[[tech.restrict-the-action-to-a-subgroup]].'
+  related_uses:
+  - '[[grp.sylow.eg-order-twenty]] has the same effect in $D_{10}$ with $5 = 1 + 2 + 2$; both are witnesses
+    for [[grp.sylow.false-converse-of-higher-power-congruence]]. The description of the Sylow subgroups
+    of a direct product as products of Sylow subgroups is proved in Exercise 18.'

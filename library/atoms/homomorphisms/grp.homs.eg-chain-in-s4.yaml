@@ -1,0 +1,21 @@
+id: grp.homs.eg-chain-in-s4
+kind: example
+cluster: homomorphisms
+status: draft
+body: |-
+  **Example (the chain $V_4 < A_4 < S_4$).** In $S_4$ the subgroups
+
+  $$V_4 = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace \ <\ A_4 \ <\ S_4$$
+
+  are both normal: $A_4$ is the kernel of the sign homomorphism, and $V_4$ is the union of $\lbrace e \rbrace$ and the conjugacy class of $(1\,2)(3\,4)$, since conjugation preserves cycle type and the three products of two disjoint transpositions are all the elements of that type. So $V_4 \le A_4$ is a nested pair of normal subgroups of $S_4$, of orders $4$ and $12$.
+
+  *The third theorem.* $A_4/V_4$ is normal in $S_4/V_4$, and $(S_4/V_4)/(A_4/V_4) \cong S_4/A_4$, a group of order $2$. The orders agree with part 3: $[S_4 : A_4] = 2$ and $[S_4/V_4 : A_4/V_4] = 6/3 = 2$.
+
+  *The correspondence for normal subgroups.* The quotient $S_4/V_4$ has order $6$ and is a copy of $S_3$ ([[grp.homs.eg-s4-modulo-v4]]). The normal subgroups of $S_4$ that contain $V_4$ are $V_4$, $A_4$ and $S_4$, and by part 5 of [[grp.homs.correspondence]] they match the normal subgroups of $S_4/V_4$: the trivial subgroup, the subgroup $A_4/V_4$ of order $3$ (in the copy of $S_3$, the rotations $A_3$), and the whole. Since $S_3$ has exactly three normal subgroups, $S_4$ has no other normal subgroup containing $V_4$, and this follows without listing the subgroups of $S_4$. The non-normal subgroups of $S_4$ above $V_4$ are found in Exercise 5.
+source:
+  path: lessons/groups/homomorphisms/07-correspondence.md
+  first: 425
+  last: 435
+references:
+- grp.homs.correspondence
+- grp.homs.eg-s4-modulo-v4

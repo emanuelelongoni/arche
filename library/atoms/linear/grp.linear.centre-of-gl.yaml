@@ -1,0 +1,27 @@
+id: grp.linear.centre-of-gl
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  **Theorem (the centres of $GL_n$ and $SL_n$).** Let $n \ge 1$.
+
+  1. $Z(GL_n(F)) = \lbrace aI : a \in F^\ast \rbrace$, the group of non-zero scalar matrices. The map $aI \mapsto a$ is an isomorphism from it to $F^\ast$.
+  2. $Z(SL_n(F)) = \lbrace aI : a \in F,\ a^n = 1 \rbrace = Z(GL_n(F)) \cap SL_n(F)$.
+  3. Over $\mathbb{F}_q$, $Z(SL_n(\mathbb{F}_q))$ is cyclic of order $\gcd(n, q - 1)$.
+
+  For $n = 1$ there is nothing to prove: $GL_1(F) = F^\ast$ is abelian and every $1 \times 1$ matrix is scalar, and $SL_1(F) = \lbrace 1 \rbrace$.
+source:
+  path: lessons/groups/linear/03-centres-and-projective-groups.md
+  first: 125
+  last: 133
+references: []
+relations:
+- relation: generalises
+  target: grp.linear.gl-non-abelian
+  reason: The centre of GL_n(F) is the group of scalar matrices; for n at least 2 the matrix E_12(1) is
+    not scalar, so the centre is not the whole group and GL_n(F) is not abelian. The computation of the
+    two products of E_12(1) and E_21(1) is the first case of the computation that finds the centre.
+- relation: uses
+  target: grp.linear.centraliser-of-elementary-matrices
+  reason: Proof A finds the centre of GL_n(F) and of SL_n(F) as the scalar matrices in each, because every
+    E_ij(1) lies in SL_n(F) and a matrix commuting with all of them is scalar.

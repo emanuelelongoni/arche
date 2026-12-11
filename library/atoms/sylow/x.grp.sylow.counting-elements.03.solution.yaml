@@ -1,0 +1,32 @@
+id: x.grp.sylow.counting-elements.03.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  **Answer.** Order $1$: $1$. Order $2$: $15$. Order $3$: $2$. Order $5$: $4$. Order $15$: $8$. Orders $6$, $10$ and $30$: none.
+
+  By [[grp.sylow.order-30]], $n_3 = n_5 = 1$, so by [[grp.sylow.elements-of-order-p]] there are exactly $2$ elements of order $3$ and $4$ of order $5$. The subgroup $H = P_3 P_5$ is cyclic of order $15$, so it contains exactly $\varphi(15) = 8$ elements of order $15$ ([[grp.foundations.elements-of-order-d-in-cyclic]]). An element of order $15$ has odd order, so it lies in $H$, a subgroup of index $2$ ([[grp.cosets.index-two-contains-squares]]); so $G$ has exactly $8$ elements of order $15$. Adding up: $1 + 15 + 2 + 4 + 8 = 30$. Every element is accounted for, so no element has order $6$, $10$ or $30$.
+
+  The group is $D_{15}$, whose rotations are the $15$ elements of $H$ and whose $15$ reflections have order $2$; but the count did not need to know that.
+source:
+  path: lessons/groups/sylow/08-counting-elements.md
+  first: 519
+  last: 536
+solves: x.grp.sylow.counting-elements.03
+techniques:
+- atom: tech.count-elements-by-order
+  citation: '[[tech.count-elements-by-order]].'
+references:
+- grp.cosets.index-two-contains-squares
+- grp.foundations.elements-of-order-d-in-cyclic
+- grp.foundations.totient-sum
+- grp.sylow.elements-of-order-p
+- grp.sylow.no-room-for-a-second-sylow
+- grp.sylow.order-30
+- tech.count-elements-by-order
+annotations:
+  technique_note:
+  - '[[tech.count-elements-by-order]].'
+  related_uses:
+  - The last step, where the elements already counted fill the group, is the move of [[grp.sylow.no-room-for-a-second-sylow]].
+    Counting by order in a cyclic group is [[grp.foundations.totient-sum]].

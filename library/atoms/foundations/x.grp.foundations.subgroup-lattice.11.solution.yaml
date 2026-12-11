@@ -1,0 +1,40 @@
+id: x.grp.foundations.subgroup-lattice.11.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answers.** (a) $\lbrace 0 \rbrace$. (b) $\langle 6 \rangle = \lbrace 0, 6 \rbrace$. (c) $\langle r^2 \rangle = \lbrace e, r^2 \rbrace$. (d) $\lbrace 1, -1 \rbrace$. (e) $\mathbb{Q}$.
+
+  (a) The maximal subgroups are the $p\mathbb{Z}$, $p$ prime ([[grp.foundations.eg-maximal-and-minimal-subgroups-of-z]]). A non-zero integer $n$ is not divisible by any prime $p > \lvert n \rvert$, so it lies outside $p\mathbb{Z}$ for such $p$. So the intersection is $\lbrace 0 \rbrace$.
+
+  (b) The maximal subgroups are $\langle 2 \rangle$ and $\langle 3 \rangle$ (Exercise 1), and $\langle 2 \rangle \cap \langle 3 \rangle = \langle 6 \rangle$.
+
+  (c) The maximal subgroups are $\langle r \rangle$, $V_1$ and $V_2$ (Exercise 3); each contains $r^2$, and $\langle r \rangle \cap V_1 = \lbrace e, r^2 \rbrace$ already.
+
+  (d) The subgroups of $Q_8$ are listed in [[grp.foundations.eg-diagrams-of-z8-and-q8]]; the maximal ones are $\langle i \rangle$, $\langle j \rangle$, $\langle k \rangle$, and any two of them meet in $\lbrace 1, -1 \rbrace$.
+
+  (e) $\mathbb{Q}$ has no maximal subgroups ([[grp.foundations.q-no-maximal-subgroup]]). The intersection of the empty family of subgroups is the whole group ([[grp.foundations.closed-under-intersections]]), so the answer is $\mathbb{Q}$.
+
+  In (b), (c) and (d) the intersection is a subgroup whose elements can be dropped from any generating set; compare the non-generators found in [[x.grp.foundations.generated-subgroup.14]].
+source:
+  path: lessons/groups/foundations/09-subgroup-lattice.md
+  first: 828
+  last: 853
+solves: x.grp.foundations.subgroup-lattice.11
+techniques: []
+references:
+- grp.foundations.closed-under-intersections
+- grp.foundations.eg-diagrams-of-z8-and-q8
+- grp.foundations.eg-maximal-and-minimal-subgroups-of-z
+- grp.foundations.intersection-closed-family-is-complete-lattice
+- grp.foundations.q-no-maximal-subgroup
+- grp.nilpotent.frattini-subgroup
+- x.grp.foundations.generated-subgroup.14
+annotations:
+  technique_note:
+  - None from the registry. The maximal subgroups are read off diagrams found earlier, and (e) uses the
+    convention for an empty intersection.
+  related_uses:
+  - The intersection of the maximal subgroups is the Frattini subgroup, [[grp.nilpotent.frattini-subgroup]],
+    where it is shown to be the set of non-generators; for (e) the same convention is [[grp.foundations.intersection-closed-family-is-complete-lattice]]
+    for the empty subfamily.

@@ -1,0 +1,34 @@
+id: x.grp.series.minimal-normal-subgroups.08.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  (a) $C_G(N)$ is a normal subgroup of $G$: it is the kernel of the homomorphism $G \to \operatorname{Aut}(N)$, $g \mapsto c_g$ restricted to $N$ ([[grp.homs.n-over-c]], with $N_G(N) = G$). Suppose $C_G(N) \ne 1$. By part 1 of [[grp.series.minimal-normal-subgroup-exists]] it contains a minimal normal subgroup of $G$, and $N$ is the only one; so $N \le C_G(N)$. That says every element of $N$ commutes with every element of $N$, so $N$ is abelian, against the hypothesis. Hence $C_G(N) = 1$.
+
+  (b) The homomorphism $g \mapsto c_g$ restricted to $N$ has kernel $C_G(N) = 1$, so it is an isomorphism from $G$ onto a subgroup of $\operatorname{Aut}(N)$. The images of the elements of $N$ are the conjugations of $N$ by its own elements, which are the inner automorphisms of $N$. And $Z(G) \le C_G(N) = 1$.
+
+  (c) $G = S_4$ has the single minimal normal subgroup $V_4$, and $C_{S_4}(V_4) = V_4 \ne 1$ (Exercise 2(b)). Here $S_4$ is not isomorphic to a subgroup of $\operatorname{Aut}(V_4)$, a group of order $6$.
+
+  Examples of (b): $S_5$ inside $\operatorname{Aut}(A_5)$, and the group $W$ of the pair inside $\operatorname{Aut}(A_5 \times A_5)$.
+source:
+  path: lessons/groups/series/08-minimal-normal-subgroups.md
+  first: 780
+  last: 799
+solves: x.grp.series.minimal-normal-subgroups.08
+techniques:
+- atom: tech.act-on-normal-subgroup-by-automorphisms
+  citation: '[[tech.act-on-normal-subgroup-by-automorphisms]]. The kernel is shown to be trivial by finding
+    a minimal normal subgroup inside it, a direct use of the existence lemma.'
+references:
+- grp.homs.n-over-c
+- grp.pgroups.maximal-normal-abelian-self-centralising
+- grp.series.minimal-normal-subgroup-exists
+- grp.zoo.a5-automorphisms
+- tech.act-on-normal-subgroup-by-automorphisms
+annotations:
+  technique_note:
+  - '[[tech.act-on-normal-subgroup-by-automorphisms]]. The kernel is shown to be trivial by finding a
+    minimal normal subgroup inside it, a direct use of the existence lemma.'
+  related_uses:
+  - '[[grp.zoo.a5-automorphisms]]; [[grp.homs.n-over-c]]; [[grp.pgroups.maximal-normal-abelian-self-centralising]]
+    is the same use of a centraliser with the opposite outcome, $C_G(A) = A$.'

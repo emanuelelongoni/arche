@@ -1,0 +1,35 @@
+id: grp.solvable.normal-subgroup-without-commutators-central.proof-the-commutator-lies-in-n
+kind: proof
+cluster: solvable
+status: draft
+body: |-
+  **Proof that a normal subgroup without commutators is central.**
+
+  *Idea.* $[n,g]$ is $n$ times a conjugate of $n^{-1}$, so it lies in $N$; if the only commutator in $N$ is $e$, then $[n,g] = e$.
+
+  1. Let $n \in N$ and $g \in G$. Then $[n,g] = n\,(g n^{-1} g^{-1})$. The element $g n^{-1} g^{-1}$ lies in $N$ because $N$ is normal and $n^{-1} \in N$. So $[n,g]$ is a product of two elements of $N$, and lies in $N$.
+
+  2. Suppose $e$ is the only commutator of $G$ that lies in $N$. For $n \in N$ and $g \in G$, the element $[n,g]$ is a commutator of $G$ and lies in $N$ by part 1, so $[n,g] = e$. By [[grp.solvable.commutator-trivial-iff-commute]], $ng = gn$. This holds for every $g \in G$, so $n \in Z(G)$, and $N \le Z(G)$. $\blacksquare$
+source:
+  path: lessons/groups/solvable/01-commutators.md
+  first: 236
+  last: 247
+cited_uses:
+- atom: grp.cosets.centre
+  citation: '[[grp.cosets.normal-subgroup]], [[grp.solvable.commutator-trivial-iff-commute]], [[grp.cosets.centre]].'
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.cosets.normal-subgroup]], [[grp.solvable.commutator-trivial-iff-commute]], [[grp.cosets.centre]].'
+- atom: grp.solvable.commutator-trivial-iff-commute
+  citation: '[[grp.cosets.normal-subgroup]], [[grp.solvable.commutator-trivial-iff-commute]], [[grp.cosets.centre]].'
+legacy_target: grp.solvable.normal-subgroup-without-commutators-central
+references:
+- grp.cosets.centre
+- grp.cosets.normal-subgroup
+- grp.solvable.commutator-subgroup-criteria
+- grp.solvable.commutator-trivial-iff-commute
+annotations:
+  uses_note:
+  - '[[grp.cosets.normal-subgroup]], [[grp.solvable.commutator-trivial-iff-commute]], [[grp.cosets.centre]].'
+  packaging:
+  - Direct. Part 1 is also part (e) of [[grp.solvable.commutator-subgroup-criteria]] with $H = N$ and
+    $K = G$, read on one generator.

@@ -1,0 +1,27 @@
+id: x.grp.actions.transitive-and-regular.02.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** The missing expression is $(gh) \cdot x$.
+
+  The equality $g \cdot (h \cdot x) = (gh) \cdot x$ is the second axiom of an action. The point $(gh) \cdot x$ lies in $O$ because $gh \in G$ and $O$ is the set of all points $k \cdot x$ with $k \in G$.
+
+  For the reverse inclusion, apply what was proved to $g^{-1}$: for $y \in O$ the point $g^{-1} \cdot y$ lies in $O$. Then $y = e \cdot y = (g g^{-1}) \cdot y = g \cdot (g^{-1} \cdot y)$, which lies in $g \cdot O$.
+source:
+  path: lessons/groups/actions/03-transitive-and-regular.md
+  first: 443
+  last: 464
+solves: x.grp.actions.transitive-and-regular.02
+techniques: []
+references:
+- grp.actions.decomposition-into-transitive-actions
+- grp.cosets.normal-subgroup
+annotations:
+  technique_note:
+  - None from the registry. The step is the second axiom of an action, applied to $g$ and $h$.
+  related_uses:
+  - This is statement 1 of [[grp.actions.decomposition-into-transitive-actions]]. Using the inverse to
+    turn an inclusion into an equality is the same step as in the proof that conjugation preserves a normal
+    subgroup ([[grp.cosets.normal-subgroup]]), where $g N g^{-1} \subseteq N$ for all $g$ already gives
+    equality.

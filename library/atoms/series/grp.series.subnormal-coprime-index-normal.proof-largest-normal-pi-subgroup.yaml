@@ -1,0 +1,37 @@
+id: grp.series.subnormal-coprime-index-normal.proof-largest-normal-pi-subgroup
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof B of the coprime-index theorem: climb inside the largest normal $\pi$-subgroup.**
+
+  *Idea.* Let $\pi$ be the set of primes dividing $|H|$. Every finite group has a largest normal subgroup whose order involves only primes in $\pi$, and it is characteristic. A subnormal subgroup of that kind climbs into it one step at a time. At the top, orders force it to be all of it.
+
+  Call a finite group a *$\pi$-group* if every prime dividing its order lies in $\pi$.
+
+  *Step 1: a largest normal $\pi$-subgroup.* Let $X$ be a finite group. If $M$ and $N$ are normal $\pi$-subgroups of $X$, then $MN$ is a subgroup, normal in $X$, and $|MN| = |M||N|/|M \cap N|$ ([[grp.cosets.product-formula]]) divides $|M||N|$, so $MN$ is a $\pi$-group. Hence the product $O_\pi(X)$ of all normal $\pi$-subgroups of $X$ (finitely many) is a normal $\pi$-subgroup containing every normal $\pi$-subgroup. An automorphism of $X$ carries normal $\pi$-subgroups to normal $\pi$-subgroups, so it carries $O_\pi(X)$ into itself, hence onto itself: $O_\pi(X)$ is characteristic in $X$.
+
+  *Step 2: a subnormal $\pi$-subgroup lies in $O_\pi$.* Let $H$ be a subnormal $\pi$-subgroup of a finite group $X$, of defect $d$; we show $H \le O_\pi(X)$ by strong induction on $d$, assuming the claim for every subnormal $\pi$-subgroup of defect less than $d$ in any finite group. If $d = 0$ then $H = X$ is a normal $\pi$-subgroup of itself. If $d \ge 1$, take a chain $H = H_d \trianglelefteq \cdots \trianglelefteq H_1 \trianglelefteq H_0 = X$. In $H_1$ the subgroup $H$ has defect at most $d - 1$, so $H \le O_\pi(H_1)$ by induction. Now $O_\pi(H_1)$ is characteristic in $H_1$ and $H_1 \trianglelefteq X$, so $O_\pi(H_1) \trianglelefteq X$ ([[grp.homs.characteristic-subgroup]]). It is a normal $\pi$-subgroup of $X$, so it lies in $O_\pi(X)$. Hence $H \le O_\pi(X)$.
+
+  *Step 3: orders.* Return to $G$ and $H$ as in the theorem, with $\pi$ the primes dividing $|H|$, and let $O = O_\pi(G)$. By step 2, $H \le O$. The order of $O$ divides $|G| = |H| \cdot [G:H]$ by Lagrange's theorem. Every prime dividing $|O|$ lies in $\pi$, and no prime in $\pi$ divides $[G:H]$, so $|O|$ is coprime to $[G:H]$ and therefore divides $|H|$. With $H \le O$ this gives $O = H$. So $H = O_\pi(G)$, which is characteristic, and so normal, in $G$. $\blacksquare$
+source:
+  path: lessons/groups/series/01-subnormal-series.md
+  first: 243
+  last: 260
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.cosets.product-formula]], [[grp.cosets.lagrange]], [[grp.homs.characteristic-subgroup]].'
+- atom: grp.cosets.product-formula
+  citation: '[[grp.cosets.product-formula]], [[grp.cosets.lagrange]], [[grp.homs.characteristic-subgroup]].'
+- atom: grp.homs.characteristic-subgroup
+  citation: '[[grp.cosets.product-formula]], [[grp.cosets.lagrange]], [[grp.homs.characteristic-subgroup]].'
+legacy_target: grp.series.subnormal-coprime-index-normal
+references:
+- grp.cosets.lagrange
+- grp.cosets.product-formula
+- grp.homs.characteristic-subgroup
+annotations:
+  uses_note:
+  - '[[grp.cosets.product-formula]], [[grp.cosets.lagrange]], [[grp.homs.characteristic-subgroup]].'
+  packaging:
+  - Induction on the defect for step 2, then a direct comparison of orders.

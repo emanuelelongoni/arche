@@ -1,0 +1,29 @@
+id: x.grp.foundations.subgroups-of-cyclic.09.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answer.** (a) $12$, $7$, $2$, $9$. (b) $16$, $12$, $24$.
+
+  By [[grp.foundations.subgroups-of-cyclic]] the number of subgroups of $C_n$ is the number $\tau(n)$ of positive divisors of $n$. If $n = p_1^{a_1} \cdots p_r^{a_r}$ with different primes $p_i$, then by unique factorisation the positive divisors are the $p_1^{b_1} \cdots p_r^{b_r}$ with $0 \le b_i \le a_i$, each obtained once, so $\tau(n) = (a_1 + 1) \cdots (a_r + 1)$.
+
+  (a) $60 = 2^2 \cdot 3 \cdot 5$: $3 \cdot 2 \cdot 2 = 12$. $64 = 2^6$: $7$. $97$ is prime: $2$. $100 = 2^2 \cdot 5^2$: $3 \cdot 3 = 9$.
+
+  (b) *Five.* $5$ is prime, so $\tau(n) = 5$ needs a single prime with exponent $4$; the least is $2^4 = 16$. *Six.* $6 = 6$ or $2 \cdot 3$, so $n = p^5$ (least $32$) or $n = p^2 q$ with $p \ne q$ (least $2^2 \cdot 3 = 12$); so $12$. *Eight.* $8 = 8$, $4 \cdot 2$ or $2 \cdot 2 \cdot 2$, so $n = p^7$ (least $128$), $p^3 q$ (least $2^3 \cdot 3 = 24$) or $pqr$ (least $2 \cdot 3 \cdot 5 = 30$); so $24$. In each case the least is found by giving the largest exponent to the smallest prime.
+source:
+  path: lessons/groups/foundations/11-subgroups-of-cyclic.md
+  first: 709
+  last: 729
+solves: x.grp.foundations.subgroups-of-cyclic.09
+techniques: []
+references:
+- grp.foundations.eg-subgroups-of-c30-and-prime-powers
+- grp.foundations.subgroups-of-cyclic
+- lesson.grp.foundations.subgroups
+annotations:
+  technique_note:
+  - None from the registry. The count of subgroups is turned into a count of divisors and computed from
+    the factorisation.
+  related_uses:
+  - '[[grp.foundations.eg-subgroups-of-c30-and-prime-powers]]; an exercise of [[lesson.grp.foundations.subgroups]]
+    tabulates these counts and guesses the rule.'

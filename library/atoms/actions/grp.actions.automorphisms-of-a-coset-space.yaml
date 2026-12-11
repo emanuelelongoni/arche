@@ -1,0 +1,22 @@
+id: grp.actions.automorphisms-of-a-coset-space
+kind: statement
+cluster: actions
+status: draft
+body: |-
+  **Theorem (the automorphisms of a coset space).** Let $H \le G$ and $N = N_G(H)$, the normaliser of $H$. For $n \in N$ the rule $\alpha_n(gH) = gn^{-1}H$ is a well-defined automorphism of the action on $G/H$, and $n \mapsto \alpha_n$ is a surjective homomorphism $N \to \mathrm{Aut}_G(G/H)$ with kernel $H$. So
+
+  $$\mathrm{Aut}_G(G/H) \cong N_G(H)/H ,$$
+
+  and if $[N_G(H) : H]$ is finite there are exactly $[N_G(H):H]$ automorphisms. The inverse in $n^{-1}$ is needed: $gH \mapsto gnH$ is also an automorphism, but $n \mapsto (gH \mapsto gnH)$ reverses products.
+source:
+  path: lessons/groups/actions/04-actions-on-cosets.md
+  first: 216
+  last: 222
+references: []
+relations:
+- relation: same-idea-as
+  target: grp.actions.cosets-fixed-by-a-subgroup
+  reason: An automorphism of G/H is determined by the coset bH to which it sends H, and that coset must
+    be fixed by H; when H is finite (or of finite index) the cosets fixed by H are exactly the cosets
+    of H inside N_G(H), so both results count [N_G(H):H]. For infinite H of infinite index a coset fixed
+    by H can lie outside N_G(H), and the automorphism theorem gets b in N_G(H) from injectivity instead.

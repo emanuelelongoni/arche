@@ -1,0 +1,34 @@
+id: x.grp.order.equivalence-and-partition.17.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** Order $4$: $G = C_4 = \langle a \rangle$ with the classes $\lbrace e, a \rbrace$ and $\lbrace a^2, a^3 \rbrace$.
+
+  *Reduction.* If the classes are the left cosets of a subgroup $H$, then $H = eH$ is the class of $e$; the same holds for right cosets. So a partition of $G$ is a left or right coset partition only if the block containing $e$ is a subgroup. Conversely, if the block containing $e$ is a subgroup $H$ and every block has $|H|$ elements, the partition still need not be the coset partition, but in the cases below it is.
+
+  *The example.* In $C_4$, the block containing $e$ is $\lbrace e, a \rbrace$, and $a \cdot a = a^2$ is not in it, so it is not a subgroup. The two classes have two elements each. The pairing $\lbrace e, a^3 \rbrace$, $\lbrace a, a^2 \rbrace$ works in the same way; the third pairing, $\lbrace e, a^2 \rbrace$, $\lbrace a, a^3 \rbrace$, is the coset partition of $\langle a^2 \rangle$.
+
+  *No smaller group.* Every class has the same size $k$, so $k$ divides $|G|$ ([[grp.order.counting-by-classes]]). If $|G|$ is $1$, $2$ or $3$, then $k = 1$ or $k = |G|$: all classes are single elements, the cosets of $\lbrace e \rbrace$, or there is one class, the coset $G$ of $G$.
+
+  *The other group of order 4.* A group of order $4$ is $C_4$ or $V_4$ ([[grp.classification.order-up-to-7]]). In $V_4 = \lbrace e, a, b, c \rbrace$, the partitions into equal blocks have $k = 1$, $2$ or $4$; for $k = 1$ and $k = 4$ argue as before. For $k = 2$, the block of $e$ is $\lbrace e, x \rbrace$ with $x \ne e$, which is a subgroup because $x^2 = e$ in $V_4$. Its left cosets are $\lbrace e, x \rbrace$ and its complement, and these are exactly the two blocks. So $V_4$ has no such relation, and $C_4$ is the only group of order $4$ that does.
+source:
+  path: lessons/groups/order/02-equivalence-and-partition.md
+  first: 830
+  last: 851
+solves: x.grp.order.equivalence-and-partition.17
+techniques: []
+references:
+- grp.classification.order-up-to-7
+- grp.cosets.lagrange
+- grp.order.congruence-on-group
+- grp.order.counting-by-classes
+annotations:
+  technique_note:
+  - None from the registry. The search is cut down by noting that a coset partition determines its subgroup
+    as the block of $e$, and then the few partitions of groups of order at most $4$ are examined.
+  related_uses:
+  - The relations on a group whose classes are the left cosets of a subgroup are exactly those compatible
+    with left multiplication ([[grp.order.congruence-on-group]]); this exercise shows that equal class
+    sizes do not force that. Lagrange's theorem ([[grp.cosets.lagrange]]) is the statement that coset
+    partitions have equal blocks.

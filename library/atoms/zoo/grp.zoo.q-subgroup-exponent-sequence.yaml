@@ -1,0 +1,20 @@
+id: grp.zoo.q-subgroup-exponent-sequence
+kind: definition
+cluster: zoo
+status: draft
+body: |-
+  **Definition (the exponent sequence of a subgroup; admissible sequences; the sets $S_{z,M}$).** An *exponent sequence* $M = (m_p)$ assigns to each prime $p$ a value $m_p \in \lbrace 0, 1, 2, \dots \rbrace \cup \lbrace \infty \rbrace$. (Listing the primes in increasing order $p_1 < p_2 < \cdots$ makes $M$ a sequence $(m_1, m_2, \dots)$ in the usual sense.) Write $D_M$ for the set of positive integers $d$ with $v_p(d) \le m_p$ for every prime $p$.
+
+  - For a subgroup $S \ne \lbrace 0 \rbrace$ of $\mathbb{Q}$, its *maximal prime exponent sequence* $M_S$ has $m_p$ equal to the largest $k$ with $p^k \in D_S$, and $m_p = \infty$ if $p^k \in D_S$ for every $k$. (Since $D_S$ contains $1$ and is closed under divisors, by Part 4 of [[grp.zoo.q-subgroup-invariants]], the $k$ with $p^k \in D_S$ are either $0, 1, \dots, m_p$ for some finite $m_p$ or all $k \ge 0$; so exactly one of the two cases holds.)
+  - $M$ is *admissible for* a positive integer $z$ if $m_p = 0$ for every prime $p$ dividing $z$.
+  - For a positive integer $z$ and any exponent sequence $M$,
+
+  $$S_{z,M} = \lbrace za/d : a \in \mathbb{Z},\ d \in D_M \rbrace .$$
+
+  For example, $\mathbb{Z}[1/p] = S_{1,M}$ with $m_p = \infty$ and $m_q = 0$ for primes $q \ne p$; $\mathbb{Q} = S_{1,M}$ with every $m_p = \infty$; and $\langle 2/3 \rangle = S_{2,M}$ with $m_3 = 1$ and all other $m_p = 0$. The sequence with $m_2 = 1$ and all other $m_p = 0$ is not admissible for $z = 2$.
+source:
+  path: lessons/groups/zoo/14-rationals-and-pruefer-groups.md
+  first: 130
+  last: 140
+references:
+- grp.zoo.q-subgroup-invariants

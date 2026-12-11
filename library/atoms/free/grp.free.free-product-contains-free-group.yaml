@@ -1,0 +1,23 @@
+id: grp.free.free-product-contains-free-group
+kind: statement
+cluster: free
+status: draft
+body: |-
+  **Theorem (a free subgroup of rank 2 in a free product).** Let $G$ and $H$ be groups, let $g_1, g_2$ be two different non-identity elements of $G$, and let $h$ be a non-identity element of $H$. In $G \ast H$ put
+
+  $$u = g_1 h g_1^{-1} h^{-1}, \qquad v = g_2 h g_2^{-1} h^{-1} .$$
+
+  Then $u \ne v$, and $u, v$ are a free basis of the subgroup $\langle u, v \rangle$ of $G \ast H$. More exactly: the value in $G \ast H$ of a reduced word of $n \ge 1$ letters in $u$ and $v$ is a reduced sequence that contains at least $n$ terms from $H$.
+
+  So if $G$ has at least three elements and $H$ at least two, then $G \ast H$ has a subgroup that is free of rank $2$. The exception is real: $C_2 \ast C_2$ has none ([[grp.free.false-every-free-product-contains-a-free-group-of-rank-2]]).
+source:
+  path: lessons/groups/free/12-ping-pong.md
+  first: 235
+  last: 243
+references:
+- grp.free.false-every-free-product-contains-a-free-group-of-rank-2
+relations:
+- relation: uses
+  target: grp.free.free-product-normal-form
+  reason: The proof writes down a reduced sequence for every product of the two commutators and uses that
+    the reduced form is unique.

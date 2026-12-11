@@ -1,0 +1,49 @@
+id: grp.nilpotent.central-quotient-criterion.proof-pull-back-a-central-series
+kind: proof
+cluster: nilpotent
+status: draft
+body: |-
+  **Proof A of the criterion: pull a central series back.**
+
+  *Idea.* The preimages in $G$ of a central series of $G/N$ form a chain from $N$ to $G$ whose steps are central. Since $N$ is central, one more step from $\lbrace e \rbrace$ to $N$ completes a central series of $G$.
+
+  *Part 1.* Let $\pi \colon G \to G/N$ be the quotient map and let $\bar G_0 \le \bar G_1 \le \dots \le \bar G_c = G/N$ be a central series of $G/N$ of length $c$, so $\bar G_0$ is trivial. Put $M_j = \pi^{-1}(\bar G_j)$. By [[grp.homs.correspondence]] these are subgroups of $G$ containing $N$, with $M_0 = N$, $M_c = G$ and $M_j \le M_{j+1}$. Consider the chain
+
+  $$\lbrace e \rbrace \le N = M_0 \le M_1 \le \dots \le M_c = G ,$$
+
+  of length $c + 1$. The first step is central: $[N, G] = \lbrace e \rbrace$ because $N \le Z(G)$. For $j < c$, let $x \in M_{j+1}$ and $g \in G$. Then $\pi([x, g]) = [\pi(x), \pi(g)]$ lies in $[\bar G_{j+1}, G/N] \le \bar G_j$, so $[x, g] \in \pi^{-1}(\bar G_j) = M_j$. Hence $[M_{j+1}, G] \le M_j$. The chain is a central series of length $c + 1$, and $G$ is nilpotent of class at most $c + 1$. (If $N$ is trivial the first two terms coincide; a central series may repeat a term, and the bound still holds.)
+
+  *Part 2.* If $G$ is nilpotent, so is $G/Z(G)$, by [[grp.nilpotent.closure-properties]]. If $G/Z(G)$ is nilpotent, part 1 with $N = Z(G)$ shows that $G$ is. Now let $G$ have class $c \ge 1$ and let $d$ be the class of $G/Z(G)$. Part 1 gives $c \le d + 1$, so $d \ge c - 1$. On the other side, $[\gamma_c(G), G] = \gamma_{c+1}(G) = \lbrace e \rbrace$, so every element of $\gamma_c(G)$ is central: $\gamma_c(G) \le Z(G)$. By [[grp.nilpotent.series-terms-characteristic]], $\gamma_c(G/Z(G)) = \gamma_c(G) Z(G)/Z(G)$, which is trivial, so $d \le c - 1$. Hence $d = c - 1$. $\blacksquare$
+source:
+  path: lessons/groups/nilpotent/02-nilpotent-groups.md
+  first: 236
+  last: 251
+cited_uses:
+- atom: grp.homs.correspondence
+  citation: '[[grp.homs.correspondence]], [[grp.nilpotent.central-series-definition]], [[grp.nilpotent.closure-properties]],
+    [[grp.nilpotent.series-terms-characteristic]], [[grp.nilpotent.nilpotent-group]].'
+- atom: grp.nilpotent.central-series-definition
+  citation: '[[grp.homs.correspondence]], [[grp.nilpotent.central-series-definition]], [[grp.nilpotent.closure-properties]],
+    [[grp.nilpotent.series-terms-characteristic]], [[grp.nilpotent.nilpotent-group]].'
+- atom: grp.nilpotent.closure-properties
+  citation: '[[grp.homs.correspondence]], [[grp.nilpotent.central-series-definition]], [[grp.nilpotent.closure-properties]],
+    [[grp.nilpotent.series-terms-characteristic]], [[grp.nilpotent.nilpotent-group]].'
+- atom: grp.nilpotent.nilpotent-group
+  citation: '[[grp.homs.correspondence]], [[grp.nilpotent.central-series-definition]], [[grp.nilpotent.closure-properties]],
+    [[grp.nilpotent.series-terms-characteristic]], [[grp.nilpotent.nilpotent-group]].'
+- atom: grp.nilpotent.series-terms-characteristic
+  citation: '[[grp.homs.correspondence]], [[grp.nilpotent.central-series-definition]], [[grp.nilpotent.closure-properties]],
+    [[grp.nilpotent.series-terms-characteristic]], [[grp.nilpotent.nilpotent-group]].'
+legacy_target: grp.nilpotent.central-quotient-criterion
+references:
+- grp.homs.correspondence
+- grp.nilpotent.central-series-definition
+- grp.nilpotent.closure-properties
+- grp.nilpotent.nilpotent-group
+- grp.nilpotent.series-terms-characteristic
+annotations:
+  uses_note:
+  - '[[grp.homs.correspondence]], [[grp.nilpotent.central-series-definition]], [[grp.nilpotent.closure-properties]],
+    [[grp.nilpotent.series-terms-characteristic]], [[grp.nilpotent.nilpotent-group]].'
+  packaging:
+  - 'Direct: an explicit central series.'

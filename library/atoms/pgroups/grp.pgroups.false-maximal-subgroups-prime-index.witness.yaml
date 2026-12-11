@@ -1,0 +1,16 @@
+id: grp.pgroups.false-maximal-subgroups-prime-index.witness
+kind: witness
+cluster: pgroups
+status: draft
+body: |-
+  A subgroup $C = \langle (1\,2\,3) \rangle$ of order $3$ in $A_4$ is maximal of index $4$: a subgroup strictly containing it has order $6$ or $12$, and $A_4$ has no subgroup of order $6$ ([[grp.pgroups.false-converse-of-lagrange]]). No group of order less than $12$ is a witness: the script checks all nineteen groups of those orders. The example $S_3$ in $S_4$ above is a second witness.
+
+  *Where the argument fails.* In Proof A of [[grp.pgroups.maximal-subgroups]], $M$ is normal, so the subgroups between $M$ and $G$ are those of $G/M$, and a non-trivial $p$-group with only two subgroups has order $p$. In $A_4$ the subgroup $C$ is not normal, there is no quotient $A_4/C$, and the index is not controlled.
+source:
+  path: lessons/groups/pgroups/05-normalisers-grow.md
+  first: 409
+  last: 417
+refutes: grp.pgroups.false-maximal-subgroups-prime-index
+references:
+- grp.pgroups.false-converse-of-lagrange
+- grp.pgroups.maximal-subgroups

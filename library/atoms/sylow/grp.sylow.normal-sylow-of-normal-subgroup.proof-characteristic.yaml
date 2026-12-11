@@ -1,0 +1,31 @@
+id: grp.sylow.normal-sylow-of-normal-subgroup.proof-characteristic
+kind: proof
+cluster: sylow
+status: draft
+body: |-
+  **Proof A of the theorem on a normal Sylow subgroup of a normal subgroup (it is characteristic).**
+
+  *Idea.* $P$ is the only Sylow $p$-subgroup of $N$, so every automorphism of $N$ fixes it; conjugation by an element of $G$ is an automorphism of $N$.
+
+  *Proof.* Because $P$ is a normal Sylow $p$-subgroup of $N$, it is the only Sylow $p$-subgroup of $N$ ([[grp.sylow.normal-iff-unique]], applied to the group $N$). Let $\varphi$ be any automorphism of $N$. By [[grp.sylow.first-facts]] (b) in $N$, $\varphi(P)$ is a Sylow $p$-subgroup of $N$, so $\varphi(P) = P$. Hence $P$ is characteristic in $N$. For $g \in G$, conjugation by $g$ restricts to an automorphism $c_g$ of $N$, since $N$ is normal; so $gPg^{-1} = c_g(P) = P$. Thus $P$ is normal in $G$. This is the general fact that a characteristic subgroup of a normal subgroup is normal ([[grp.homs.characteristic-subgroup]]).
+source:
+  path: lessons/groups/sylow/04-normalisers-and-inheritance.md
+  first: 430
+  last: 440
+cited_uses:
+- atom: grp.homs.characteristic-subgroup
+  citation: '[[grp.sylow.normal-iff-unique]], [[grp.sylow.first-facts]] (b), [[grp.homs.characteristic-subgroup]].'
+- atom: grp.sylow.first-facts
+  citation: '[[grp.sylow.normal-iff-unique]], [[grp.sylow.first-facts]] (b), [[grp.homs.characteristic-subgroup]].'
+- atom: grp.sylow.normal-iff-unique
+  citation: '[[grp.sylow.normal-iff-unique]], [[grp.sylow.first-facts]] (b), [[grp.homs.characteristic-subgroup]].'
+legacy_target: grp.sylow.normal-sylow-of-normal-subgroup
+references:
+- grp.homs.characteristic-subgroup
+- grp.sylow.first-facts
+- grp.sylow.normal-iff-unique
+annotations:
+  uses_note:
+  - '[[grp.sylow.normal-iff-unique]], [[grp.sylow.first-facts]] (b), [[grp.homs.characteristic-subgroup]].'
+  packaging:
+  - Direct.

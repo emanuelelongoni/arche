@@ -1,0 +1,37 @@
+id: grp.order.correspondence-lattice-isomorphism.proof-check-preimages-directly
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof B of statement 2: check the preimages directly.**
+
+  *Idea.* Work with $\pi^{-1}$. A preimage of an intersection is the intersection of preimages for any map. For joins, take the join $J$ of the preimages, push it forward with $\pi$, which preserves joins, and pull it back: nothing is gained or lost, because $J$ contains the kernel.
+
+  Let $(B_i)_{i \in I}$ be a family of subgroups of $G/N$.
+
+  Meets. If $I$ is non-empty, $\pi^{-1}(\bigcap_i B_i) = \bigcap_i \pi^{-1}(B_i)$, since $x$ lies in the left side iff $\pi(x)$ lies in every $B_i$ ([[grp.order.image-and-preimage]]). If $I$ is empty, the meet in $\operatorname{Sub}(G/N)$ is $G/N$, and $\pi^{-1}(G/N) = G$, the meet of the empty family in $[N, G]$.
+
+  Joins. If $I$ is empty, $\pi^{-1}$ of the trivial subgroup $\lbrace N \rbrace$ is $N$, the join of the empty family in $[N, G]$. Let $I$ be non-empty and $J = \bigvee_i \pi^{-1}(B_i)$, a subgroup containing $N$. First, $\pi(J) = \bigvee_i B_i$. Indeed, $\pi(\langle S \rangle) = \langle \pi(S) \rangle$ for any subset $S$, since $\pi$ maps products of elements of $S$ and their inverses onto products of elements of $\pi(S)$ and their inverses; with $S = \bigcup_i \pi^{-1}(B_i)$ and $\pi(S) = \bigcup_i \pi(\pi^{-1}(B_i)) = \bigcup_i B_i$, as $\pi$ is onto, this gives the claim. Second, $\pi^{-1}(\pi(J)) = JN = J$: $x$ lies in the left side iff $\pi(x) = \pi(j)$ for some $j \in J$, iff $x \in jN$ for some $j \in J$; and $JN = J$ because $N \le J$. So $\pi^{-1}(\bigvee_i B_i) = J$.
+
+  So $\pi^{-1}$ preserves all meets and joins. It is a bijection from $\operatorname{Sub}(G/N)$ onto $[N, G]$ with inverse $H \mapsto \pi(H)$: $\pi(\pi^{-1}(B)) = B$ because $\pi$ is onto, and $\pi^{-1}(\pi(H)) = HN = H$ for $H \supseteq N$. The inverse of a bijection that preserves all meets and joins preserves them too: apply the bijection to both sides of the identity to be proved. $\blacksquare$
+source:
+  path: lessons/groups/order/11-subgroup-lattice.md
+  first: 370
+  last: 387
+cited_uses:
+- atom: grp.foundations.generated-subgroup
+  citation: '[[grp.order.image-and-preimage]], [[grp.foundations.generated-subgroup]], [[grp.order.maps-induced-on-subgroups]].'
+- atom: grp.order.image-and-preimage
+  citation: '[[grp.order.image-and-preimage]], [[grp.foundations.generated-subgroup]], [[grp.order.maps-induced-on-subgroups]].'
+- atom: grp.order.maps-induced-on-subgroups
+  citation: '[[grp.order.image-and-preimage]], [[grp.foundations.generated-subgroup]], [[grp.order.maps-induced-on-subgroups]].'
+legacy_target: grp.order.correspondence-lattice-isomorphism
+references:
+- grp.foundations.generated-subgroup
+- grp.order.image-and-preimage
+- grp.order.maps-induced-on-subgroups
+annotations:
+  uses_note:
+  - '[[grp.order.image-and-preimage]], [[grp.foundations.generated-subgroup]], [[grp.order.maps-induced-on-subgroups]].'
+  packaging:
+  - Direct; each identity by two inclusions.

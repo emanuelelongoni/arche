@@ -1,0 +1,33 @@
+id: grp.abelian.all-abelian-groups-of-order-n-cyclic.proof-multiply-elements-of-prime-order
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **Proof B: build a generator, and a witness for the converse.**
+
+  *Idea.* If $n$ is squarefree, an element of order $p$ for each prime $p$ dividing $n$ multiplies to a generator. If $p^2 \mid n$, the group $C_p \times C_{n/p}$ has every element order dividing $n/p$.
+
+  *Squarefree implies cyclic.* Let $n = p_1 \cdots p_k$ with the $p_i$ distinct primes, and let $G$ be abelian of order $n$. If $k = 0$, $G$ is trivial and cyclic. Otherwise, by Cauchy's theorem for abelian groups ([[grp.abelian.cauchy-abelian]]), $G$ has an element $g_i$ of order $p_i$ for each $i$. The $g_i$ commute and their orders are pairwise coprime, so $g = g_1 g_2 \cdots g_k$ has order $p_1 p_2 \cdots p_k = n$: apply [[grp.foundations.commuting-coprime-orders]] to $g_1 \cdots g_{i}$, of order $p_1 \cdots p_i$, and $g_{i+1}$, for $i = 1, \dots, k-1$. So $\langle g \rangle$ has $n$ elements and equals $G$.
+
+  *Not squarefree implies a non-cyclic group.* Suppose $p^2 \mid n$ for a prime $p$. The product $C_p \times C_{n/p}$ is abelian of order $n$. Since $p \mid n/p$, every element $(x, y)$ satisfies $(x, y)^{n/p} = (x^{n/p}, y^{n/p}) = (e, e)$: the order of $x$ divides $p$, which divides $n/p$, and the order of $y$ divides $n/p$. So no element has order $n$, and the group is not cyclic. $\blacksquare$
+source:
+  path: lessons/groups/abelian/07-invariant-factors.md
+  first: 273
+  last: 286
+cited_uses:
+- atom: grp.abelian.cauchy-abelian
+  citation: '[[grp.abelian.cauchy-abelian]], [[grp.foundations.commuting-coprime-orders]], [[grp.products.direct-product]].'
+- atom: grp.foundations.commuting-coprime-orders
+  citation: '[[grp.abelian.cauchy-abelian]], [[grp.foundations.commuting-coprime-orders]], [[grp.products.direct-product]].'
+- atom: grp.products.direct-product
+  citation: '[[grp.abelian.cauchy-abelian]], [[grp.foundations.commuting-coprime-orders]], [[grp.products.direct-product]].'
+legacy_target: grp.abelian.all-abelian-groups-of-order-n-cyclic
+references:
+- grp.abelian.cauchy-abelian
+- grp.foundations.commuting-coprime-orders
+- grp.products.direct-product
+annotations:
+  uses_note:
+  - '[[grp.abelian.cauchy-abelian]], [[grp.foundations.commuting-coprime-orders]], [[grp.products.direct-product]].'
+  packaging:
+  - The forward direction by construction; the converse by contrapositive, with an explicit witness.

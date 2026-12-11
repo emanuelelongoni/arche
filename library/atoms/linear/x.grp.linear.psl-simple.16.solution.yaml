@@ -1,0 +1,34 @@
+id: x.grp.linear.psl-simple.16.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  (a) Reducing each entry modulo $p$ is a ring homomorphism $\mathbb{Z} \to \mathbb{F}_p$, so it carries products of matrices to products and determinants to determinants: it gives a homomorphism $\rho_p : SL_2(\mathbb{Z}) \to SL_2(\mathbb{F}_p)$. Its kernel is $\Gamma(p)$, which is therefore a normal subgroup. $\rho_p$ is surjective (statement 2 of [[grp.linear.sl2-over-the-integers]]), so by [[grp.homs.first-isomorphism]] the index of $\Gamma(p)$ is $|SL_2(\mathbb{F}_p)| = p(p^2 - 1)$.
+
+  (b) If $A$ lies in every $\Gamma(p)$, each entry of $A - I$ is divisible by every prime, hence is $0$. So $A = I$.
+
+  (c) The index $p(p^2 - 1)$ increases with $p$, so the subgroups $\Gamma(p)$ are pairwise different, and so are the subgroups $\Gamma(p)\lbrace I, -I \rbrace$ for odd $p$: since $-1 \not\equiv 1$ modulo an odd prime, $-I \notin \Gamma(p)$, and $\Gamma(p)\lbrace I, -I \rbrace$ has index $p(p^2 - 1)/2$ in $SL_2(\mathbb{Z})$, again increasing with $p$. These are normal subgroups of $SL_2(\mathbb{Z})$ containing $\lbrace I, -I \rbrace$, and by [[grp.homs.correspondence]] their images are infinitely many different normal subgroups of $PSL_2(\mathbb{Z})$.
+
+  For the last statement let $A \ne I$ in $SL_2(\mathbb{Z})$. By (b) there is a prime $p$ with $A \notin \Gamma(p)$, and then $\rho_p(A) \ne I$ in the finite group $SL_2(\mathbb{F}_p)$, which is a quotient of $SL_2(\mathbb{Z})$ by (a).
+
+  So $SL_2(\mathbb{Z})$ is as far from simple as an infinite group can be in this respect, although over the field $\mathbb{Q}$ the corresponding group is simple modulo its centre.
+source:
+  path: lessons/groups/linear/10-psl-simple.md
+  first: 1021
+  last: 1047
+solves: x.grp.linear.psl-simple.16
+techniques:
+- atom: tech.show-normal-as-a-kernel
+  citation: '[[tech.show-normal-as-a-kernel]].'
+references:
+- grp.homs.correspondence
+- grp.homs.first-isomorphism
+- grp.linear.false-psl2-z-simple
+- grp.linear.sl2-over-the-integers
+- tech.show-normal-as-a-kernel
+annotations:
+  technique_note:
+  - '[[tech.show-normal-as-a-kernel]].'
+  related_uses:
+  - '[[grp.linear.false-psl2-z-simple]] uses $p = 2$; [[grp.linear.sl2-over-the-integers]] supplies the
+    surjectivity.'

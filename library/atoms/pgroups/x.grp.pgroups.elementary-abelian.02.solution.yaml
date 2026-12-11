@@ -1,0 +1,46 @@
+id: x.grp.pgroups.elementary-abelian.02.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** (a) $(p^2 - 1)(p^2 - p) = p(p - 1)^2 (p + 1)$: $6$, $48$, $480$. (b) $168$. (d) The centre consists of the $p - 1$ scalar matrices $cI$, $c \ne 0$; for $p = 2$ it is trivial.
+
+  (a) A $2 \times 2$ matrix is invertible exactly when its columns form a basis. The first column is any of the $p^2 - 1$ non-zero vectors, the second any of the $p^2 - p$ vectors off the line spanned by the first. For $p = 2, 3, 5$: $3 \cdot 2 = 6$, $8 \cdot 6 = 48$, $24 \cdot 20 = 480$.
+
+  (b) Columns in turn: $8 - 1 = 7$, then $8 - 2 = 6$ off a line, then $8 - 4 = 4$ off a plane: $168$.
+
+  (c) $GL_2(\mathbb{F}_2)$ permutes the three non-zero vectors of $\mathbb{F}_2^2$, which over $\mathbb{F}_2$ are the same as the three lines. A matrix fixing all three fixes $e_1$ and $e_2$, so it is $I$: the action is faithful and gives an injective homomorphism to $S_3$. Both groups have order $6$, so it is an isomorphism.
+
+  (d) By [[grp.pgroups.elementary-abelian-automorphisms]], $\operatorname{Aut}(C_p^n) \cong GL_n(\mathbb{F}_p)$. Write $E_{ij}$ for the matrix with a single $1$ in row $i$, column $j$, and $X_{ij} = I + E_{ij}$ for $i \ne j$, which is invertible. In the top left $2 \times 2$ corner, $X_{12} X_{21}$ has rows $(2, 1), (1, 1)$ and $X_{21} X_{12}$ has rows $(1, 1), (1, 2)$; these differ in every prime characteristic (the top left entries are $2$ and $1$), so the group is not abelian. Now let $z$ commute with every $X_{ij}$; then $z E_{ij} = E_{ij} z$. The matrix $z E_{ij}$ has column $j$ equal to column $i$ of $z$ and zeros elsewhere; $E_{ij} z$ has row $i$ equal to row $j$ of $z$ and zeros elsewhere. Comparing column $j$: $z_{ki} = 0$ for $k \ne i$, and $z_{ii} = z_{jj}$. As $i \ne j$ range over all pairs, $z$ is diagonal with equal diagonal entries, $z = cI$ with $c \ne 0$; and scalar matrices commute with everything. This agrees with [[grp.linear.centre-of-gl]]. So $Z(\operatorname{Aut}(C_p^n))$ has order $p - 1$, and is trivial when $p = 2$.
+source:
+  path: lessons/groups/pgroups/06-elementary-abelian.md
+  first: 594
+  last: 615
+solves: x.grp.pgroups.elementary-abelian.02
+techniques:
+- atom: tech.act-on-lines
+  citation: '[[tech.count-by-successive-choices]] in (a) and (b); [[tech.act-on-lines]] and [[tech.identify-by-a-faithful-action-and-order]]
+    in (c).'
+- atom: tech.count-by-successive-choices
+  citation: '[[tech.count-by-successive-choices]] in (a) and (b); [[tech.act-on-lines]] and [[tech.identify-by-a-faithful-action-and-order]]
+    in (c).'
+- atom: tech.identify-by-a-faithful-action-and-order
+  citation: '[[tech.count-by-successive-choices]] in (a) and (b); [[tech.act-on-lines]] and [[tech.identify-by-a-faithful-action-and-order]]
+    in (c).'
+references:
+- grp.linear.centre-of-gl
+- grp.linear.exceptional-isomorphisms
+- grp.linear.order-of-gl
+- grp.pgroups.elementary-abelian-automorphisms
+- grp.zoo.v4-automorphisms
+- tech.act-on-lines
+- tech.count-by-successive-choices
+- tech.identify-by-a-faithful-action-and-order
+annotations:
+  technique_note:
+  - '[[tech.count-by-successive-choices]] in (a) and (b); [[tech.act-on-lines]] and [[tech.identify-by-a-faithful-action-and-order]]
+    in (c).'
+  related_uses:
+  - The order of $GL_n$ over any finite field is [[grp.linear.order-of-gl]]; the action on lines gives
+    the exceptional isomorphisms of small linear groups ([[grp.linear.exceptional-isomorphisms]]); the
+    automorphisms of $V_4$ as permutations are [[grp.zoo.v4-automorphisms]].

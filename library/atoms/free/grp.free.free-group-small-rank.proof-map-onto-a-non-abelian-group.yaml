@@ -1,0 +1,48 @@
+id: grp.free.free-group-small-rank.proof-map-onto-a-non-abelian-group
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof B of statements 2 and 4 (non-abelian part): map to a group where the answer is visible.**
+
+  *Idea.* The universal property gives homomorphisms out of a free group for nothing. A homomorphism onto $\mathbb{Z}$ shows that $x$ has infinite order; a homomorphism to $S_3$ in which the images of two symbols do not commute shows that the symbols do not commute.
+
+  *Statement 2.* By statement 1 of [[grp.free.free-group-unique]], $x$ generates $F(x)$, so $F(x)$ is cyclic. Let $f \colon F(x) \to \mathbb{Z}$ be the homomorphism with $f(x) = 1$. Here $x^n$ means the $n$-th power of $x$ in the group. Then $f(x^n) = n$, so the powers $x^n$ are all different, $F(x)$ is infinite, and by [[grp.foundations.cyclic-classification]] $n \mapsto x^n$ is an isomorphism $\mathbb{Z} \to F(x)$. This proves statement 2 for the group as an abstract group, and so for any group free on one symbol. That in $F(x)$ the power $x^n$ is the word of $n$ letters $x$, and $x^{-n}$ the word of $n$ letters $x^{-1}$, is a fact about words, statement 3 of [[grp.free.reduced-words-form-a-group]]; Proof B neither proves nor needs it.
+
+  *Statement 4, $F(X)$ is not abelian.* Let $x \ne y$ in $X$, and let $f \colon F(X) \to S_3$ be the homomorphism with $f(x) = (1\,2)$, $f(y) = (1\,2\,3)$ and $f(z) = e$ for every other symbol $z$. Then
+
+  $$f(xy) = (1\,2)(1\,2\,3) = (2\,3), \qquad f(yx) = (1\,2\,3)(1\,2) = (1\,3),$$
+
+  so $xy \ne yx$ in $F(X)$. $\blacksquare$
+
+  This proof does not give statement 3 or the triviality of the centre: those say something about *every* element, and one homomorphism to a finite group detects only finitely many classes of elements.
+source:
+  path: lessons/groups/free/04-free-group.md
+  first: 342
+  last: 361
+cited_uses:
+- atom: grp.foundations.cyclic-classification
+  citation: '[[grp.free.universal-property]], [[grp.free.free-group-unique]], [[grp.foundations.cyclic-classification]],
+    [[grp.zoo.s3]].'
+- atom: grp.free.free-group-unique
+  citation: '[[grp.free.universal-property]], [[grp.free.free-group-unique]], [[grp.foundations.cyclic-classification]],
+    [[grp.zoo.s3]].'
+- atom: grp.free.universal-property
+  citation: '[[grp.free.universal-property]], [[grp.free.free-group-unique]], [[grp.foundations.cyclic-classification]],
+    [[grp.zoo.s3]].'
+- atom: grp.zoo.s3
+  citation: '[[grp.free.universal-property]], [[grp.free.free-group-unique]], [[grp.foundations.cyclic-classification]],
+    [[grp.zoo.s3]].'
+legacy_target: grp.free.free-group-small-rank
+references:
+- grp.foundations.cyclic-classification
+- grp.free.free-group-unique
+- grp.free.reduced-words-form-a-group
+- grp.free.universal-property
+- grp.zoo.s3
+annotations:
+  uses_note:
+  - '[[grp.free.universal-property]], [[grp.free.free-group-unique]], [[grp.foundations.cyclic-classification]],
+    [[grp.zoo.s3]].'
+  packaging:
+  - 'Direct: compute in an image.'

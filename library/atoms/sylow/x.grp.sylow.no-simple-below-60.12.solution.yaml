@@ -1,0 +1,31 @@
+id: x.grp.sylow.no-simple-below-60.12.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  The allowed values: $n_3$ divides $35$ and is $1$ modulo $3$, so $n_3 \in \lbrace 1, 7 \rbrace$ ($5$ and $35$ are $2$ modulo $3$); $n_5$ divides $63$ and is $1$ modulo $5$, so $n_5 \in \lbrace 1, 21 \rbrace$; $n_7$ divides $45$ and is $1$ modulo $7$, so $n_7 \in \lbrace 1, 15 \rbrace$.
+
+  Suppose $n_3 = 7$, and let $P$ be a Sylow $3$-subgroup. Then $|N_G(P)| = 315/7 = 45 = 3^2 \cdot 5$. In a group of order $45$ the number of Sylow $5$-subgroups divides $9$ and is $1$ modulo $5$, so it is $1$. So $N_G(P)$ has a unique Sylow $5$-subgroup $Q$, of order $5$, the full power of $5$ in $315$. By [[grp.sylow.normaliser-inside-normaliser]], $n_5(G)$ divides $n_3(G) = 7$. Since $21 \nmid 7$, $n_5(G) = 1$. So either $n_3 = 1$ or $n_5 = 1$. $\blacksquare$
+
+  *The other tests.* If no Sylow subgroup were normal, there would be $15 \cdot 6 = 90$ elements of order $7$ and $21 \cdot 4 = 84$ of order $5$, $174$ in all, leaving $141$ elements, more than enough for Sylow $3$-subgroups of order $9$: no contradiction. The factorial tests pass: $315$ divides $7!/2 = 2520$, $15!/2$ and $21!/2$, and the prime-power test is silent at each prime ($9 \mid 34!$, $5 \mid 62!$, $7 \mid 44!$).
+source:
+  path: lessons/groups/sylow/09-no-simple-below-60.md
+  first: 740
+  last: 757
+solves: x.grp.sylow.no-simple-below-60.12
+techniques:
+- atom: tech.narrow-the-sylow-count
+  citation: '[[tech.narrow-the-sylow-count]]. The decisive move, putting one Sylow normaliser inside another,
+    is not yet in the registry; see the techniques section of this lesson.'
+references:
+- grp.sylow.eg-orders-324-3393-4095
+- grp.sylow.false-every-allowed-count-occurs
+- grp.sylow.normaliser-inside-normaliser
+- tech.narrow-the-sylow-count
+annotations:
+  technique_note:
+  - '[[tech.narrow-the-sylow-count]]. The decisive move, putting one Sylow normaliser inside another,
+    is not yet in the registry; see the techniques section of this lesson.'
+  related_uses:
+  - The same move settles order $4095$ in [[grp.sylow.eg-orders-324-3393-4095]], and it is step (6) of
+    Exercise 7; in disguise it is in [[grp.sylow.false-every-allowed-count-occurs]].

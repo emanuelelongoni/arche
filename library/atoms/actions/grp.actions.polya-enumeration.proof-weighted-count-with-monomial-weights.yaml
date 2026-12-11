@@ -1,0 +1,44 @@
+id: grp.actions.polya-enumeration.proof-weighted-count-with-monomial-weights
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof of the Pólya enumeration theorem.**
+
+  *Idea.* Weight each colouring by its monomial and use the weighted form of orbit counting. The colourings fixed by $g$ choose one colour per cycle, so the sum of their weights is a product with one factor per cycle.
+
+  *The weight is constant on orbits.* For $g \in G$, the colouring $g \cdot f$ takes at $g \cdot x$ the value $f(x)$; as $x$ runs over $X$ so does $g \cdot x$, so $g \cdot f$ uses each colour as often as $f$ does, and $w(g \cdot f) = w(f)$.
+
+  Apply [[grp.actions.weighted-orbit-counting]] to the action of $G$ on the colourings, with $w$ taking values in the additive group of polynomials in $y_1, \dots, y_k$ with rational coefficients. It gives
+
+  $$|G| \sum_{\text{orbits } O} w(O) = \sum_{g \in G}\ \sum_{f \,:\, g \cdot f = f} w(f) .$$
+
+  Fix $g$, with cycles $Y_1, \dots, Y_c$ on $X$. By part 1 of [[grp.actions.colouring-count]], the colourings fixed by $g$ are those constant on each cycle; such a colouring gives colour $j_t$ to every point of $Y_t$, for a free choice of $j_1, \dots, j_c$, and its weight is $\prod_{t=1}^{c} y_{j_t}^{|Y_t|}$. Summing over the $k^c$ choices, the sum factors, one factor for each cycle:
+
+  $$\sum_{f \,:\, g \cdot f = f} w(f) = \prod_{t=1}^{c} \big( y_1^{|Y_t|} + \cdots + y_k^{|Y_t|} \big) = \prod_{t=1}^{c} p_{|Y_t|} = \prod_{i} p_i^{c_i(g)} ,$$
+
+  since $g$ has $c_i(g)$ cycles of length $i$. This is the monomial of $g$ in the cycle index with each $a_i$ replaced by $p_i$. Divide by $|G|$, which is allowed with rational coefficients, and add up over $g$. $\blacksquare$
+
+
+  A second route applies the unweighted lemma separately to each set of colourings with a fixed number of points of each colour (each such set is carried to itself by $G$) and collects the answers into one polynomial. It uses the same factorisation over cycles and the same averaging, so it is the same idea in another packaging; the weighted form only does the collecting in advance.
+source:
+  path: lessons/groups/actions/12-colourings.md
+  first: 311
+  last: 332
+cited_uses:
+- atom: grp.actions.colouring-count
+  citation: '[[grp.actions.weighted-orbit-counting]], [[grp.actions.colouring-count]], [[grp.actions.cycle-index]].'
+- atom: grp.actions.cycle-index
+  citation: '[[grp.actions.weighted-orbit-counting]], [[grp.actions.colouring-count]], [[grp.actions.cycle-index]].'
+- atom: grp.actions.weighted-orbit-counting
+  citation: '[[grp.actions.weighted-orbit-counting]], [[grp.actions.colouring-count]], [[grp.actions.cycle-index]].'
+legacy_target: grp.actions.polya-enumeration
+references:
+- grp.actions.colouring-count
+- grp.actions.cycle-index
+- grp.actions.weighted-orbit-counting
+annotations:
+  uses_note:
+  - '[[grp.actions.weighted-orbit-counting]], [[grp.actions.colouring-count]], [[grp.actions.cycle-index]].'
+  packaging:
+  - Direct.

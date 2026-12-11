@@ -1,0 +1,52 @@
+id: grp.products.pair-klein-and-six
+kind: comparison
+cluster: products
+status: draft
+body: |-
+  **Two groups of pairs, one cyclic and one not.**
+
+  *Case 1: pairs from two groups of order 2.* Let the first group have elements $e, a$ with $a^2 = e$, and the second elements $e, b$ with $b^2 = e$. Form the four pairs $(e, e)$, $(a, e)$, $(e, b)$, $(a, b)$ and multiply two pairs by multiplying first entries with first entries and second entries with second entries. The table, with the row element on the left, is:
+
+  | times | $(e,e)$ | $(a,e)$ | $(e,b)$ | $(a,b)$ |
+  |---|---|---|---|---|
+  | $(e,e)$ | $(e,e)$ | $(a,e)$ | $(e,b)$ | $(a,b)$ |
+  | $(a,e)$ | $(a,e)$ | $(e,e)$ | $(a,b)$ | $(e,b)$ |
+  | $(e,b)$ | $(e,b)$ | $(a,b)$ | $(e,e)$ | $(a,e)$ |
+  | $(a,b)$ | $(a,b)$ | $(e,b)$ | $(a,e)$ | $(e,e)$ |
+
+  The pair $(e, e)$ has order $1$. Each of the other three pairs squares to $(e, e)$, so each has order $2$. In particular no pair has order $4$, so no single pair generates all four.
+
+  *Case 2: pairs from a group of order 2 and a group of order 3.* Take $\mathbb{Z}/2$ and $\mathbb{Z}/3$, both written additively, and form the six pairs $(i, j)$ with $i \in \mathbb{Z}/2$ and $j \in \mathbb{Z}/3$. Add pairs entry by entry: the first entries modulo $2$, the second modulo $3$. For example $(1, 2) + (1, 2) = (0, 1)$, because $1 + 1 = 0$ modulo $2$ and $2 + 2 = 1$ modulo $3$; and $(1, 0) + (0, 2) = (1, 2)$. The table is:
+
+  | plus | $(0,0)$ | $(0,1)$ | $(0,2)$ | $(1,0)$ | $(1,1)$ | $(1,2)$ |
+  |---|---|---|---|---|---|---|
+  | $(0,0)$ | $(0,0)$ | $(0,1)$ | $(0,2)$ | $(1,0)$ | $(1,1)$ | $(1,2)$ |
+  | $(0,1)$ | $(0,1)$ | $(0,2)$ | $(0,0)$ | $(1,1)$ | $(1,2)$ | $(1,0)$ |
+  | $(0,2)$ | $(0,2)$ | $(0,0)$ | $(0,1)$ | $(1,2)$ | $(1,0)$ | $(1,1)$ |
+  | $(1,0)$ | $(1,0)$ | $(1,1)$ | $(1,2)$ | $(0,0)$ | $(0,1)$ | $(0,2)$ |
+  | $(1,1)$ | $(1,1)$ | $(1,2)$ | $(1,0)$ | $(0,1)$ | $(0,2)$ | $(0,0)$ |
+  | $(1,2)$ | $(1,2)$ | $(1,0)$ | $(1,1)$ | $(0,2)$ | $(0,0)$ | $(0,1)$ |
+
+  The multiples of $(1, 1)$ are
+
+  $$1(1,1) = (1,1),\quad 2(1,1) = (0,2),\quad 3(1,1) = (1,0),\quad 4(1,1) = (0,1),\quad 5(1,1) = (1,2),\quad 6(1,1) = (0,0).$$
+
+  So $(1, 1)$ has order $6$ and its multiples are all six pairs: this group is cyclic. The orders of the six elements are: $(0,0)$ order $1$; $(1,0)$ order $2$; $(0,1)$ and $(0,2)$ order $3$; $(1,1)$ and $(1,2)$ order $6$.
+
+  **Prompt.** In each case, take a pair whose two entries both generate their groups: $(a, b)$ in Case 1 and $(1, 1)$ in Case 2. Write down the orders of the two entries and the order of the pair. What rule gives the order of the pair from the orders of its entries? Why does the rule make one group cyclic and not the other?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  In both cases a power (or multiple) of a pair is computed entry by entry, so the pair returns to the identity exactly when both entries do at the same time. The first entry returns to the identity at every multiple of its order, the second at every multiple of its order, so the pair returns first at the least common multiple of the two orders.
+
+  In Case 1 the entries have orders $2$ and $2$, and the pair has order $\operatorname{lcm}(2, 2) = 2$, less than the $4$ elements of the group. In Case 2 the entries have orders $2$ and $3$, and the pair has order $\operatorname{lcm}(2, 3) = 6$, which is all of the group. A group of pairs built from two cyclic groups is cyclic when this least common multiple reaches the product of the two orders, that is, when the two orders have no common factor. The general statements are [[grp.products.order-in-product]] here and [[grp.products.crt]] in a later lesson.
+
+  </details>
+source:
+  path: lessons/groups/products/01-direct-product.md
+  first: 114
+  last: 155
+references:
+- grp.products.crt
+- grp.products.order-in-product

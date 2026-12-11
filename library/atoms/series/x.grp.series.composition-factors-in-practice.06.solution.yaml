@@ -1,0 +1,33 @@
+id: x.grp.series.composition-factors-in-practice.06.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Answer.** (a) $C_{12}$ and $A_4$, of order $12$, each with three composition series. (b) $D_9$, of order $18$.
+
+  (a) Groups with the same factors have the same order ([[grp.series.order-from-factors]]), so compare the groups of each order ([[grp.classification.order-up-to-15]]). Orders $1, 2, 3, 5, 7, 11$ have one group each. Order $4$: $C_4$ has $1$, $V_4$ has $3$. Order $6$: $C_6$ has $2$, $S_3$ has $1$. Order $8$: $1, 5, 21, 7, 3$ (Exercise 3), all different. Order $9$: $C_9$ has $1$, $C_3 \times C_3$ has $4$ (part 2 of [[grp.series.counting-composition-series]]). Order $10$: $C_{10}$ has $2$, and $D_5$ has $1$, since its only maximal normal subgroup is its rotation subgroup (Exercise 12). Order $12$: $3, 9, 3, 4, 2$ (Exercise 3), and $C_{12}$ and $A_4$ share the number $3$. They are not isomorphic, one being abelian. They also differ in what the series look like: the three series of $C_{12}$ put $C_3$ at each of the three places, and all three series of $A_4$ put it on top.
+
+  (b) A group of order less than $60$ has all its composition factors of prime order, so its length is the number of prime factors of its order with multiplicity. Length $3$ and order less than $18$ leave orders $8$ and $12$. Their non-abelian groups are $D_4$, $Q_8$, $A_4$, $D_6$ and $\mathrm{Dic}_3$, with $7, 3, 3, 4, 2$ composition series (Exercise 3). So the order is at least $18$. In $D_9 = \langle r, s \rangle$ every quotient by a maximal normal subgroup $M$ has prime order, so it is abelian and $M$ contains the commutator $r s r^{-1} s^{-1} = r^2$; as $9$ is odd, $\langle r^2 \rangle = \langle r \rangle$, which has index $2$. So $\langle r \rangle \cong C_9$ is the only maximal normal subgroup, and $C_9$ has one composition series. $D_9 > \langle r \rangle > \langle r^3 \rangle > 1$ is the only composition series of $D_9$. The other non-abelian groups of order $18$, $C_3 \times S_3$ and the group $(C_3 \times C_3) \rtimes C_2$ in which the involution inverts every element ([[grp.classification.order-18]]), have $5$ and $4$; another example is the group $C_5 \rtimes C_4$ of order $20$, in which a generator of $C_4$ acts on $C_5$ by an automorphism of order $4$.
+source:
+  path: lessons/groups/series/06-composition-factors-in-practice.md
+  first: 611
+  last: 629
+solves: x.grp.series.composition-factors-in-practice.06
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]].'
+references:
+- grp.classification.order-18
+- grp.classification.order-up-to-15
+- grp.series.counting-composition-series
+- grp.series.false-unique-composition-series-implies-cyclic
+- grp.series.order-from-factors
+- grp.series.pair-s4-and-sl2-f3
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]].'
+  related_uses:
+  - '[[grp.series.pair-s4-and-sl2-f3]] is a pair of the kind asked for in (a), of order $24$; (b) is the
+    non-abelian side of [[grp.series.false-unique-composition-series-implies-cyclic]], one step longer
+    than $S_3$.'

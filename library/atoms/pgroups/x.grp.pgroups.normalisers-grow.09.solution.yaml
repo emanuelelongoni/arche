@@ -1,0 +1,36 @@
+id: x.grp.pgroups.normalisers-grow.09.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  (a) The trivial subgroup is not $G$, so it lies in a maximal subgroup $M$: take a subgroup $M \ne G$ of largest order. By [[grp.pgroups.maximal-subgroups]], $M$ is normal of index $p$.
+
+  (b) Let $M$ be maximal. Then $M$ is normal and $G/M$ has order $p$, so it is cyclic and abelian. For $x, y \in G$ the image of $x^{-1} y^{-1} x y$ in $G/M$ is a commutator in an abelian group, hence the identity; so every commutator lies in $M$, and so does the subgroup $G'$ they generate. Since $M \ne G$, also $G' \ne G$. (Equivalently: $G'$ lies in every normal subgroup with abelian quotient, [[grp.solvable.derived-subgroup]].)
+
+  (c) The derived series is $G = G^{(0)} \ge G^{(1)} \ge \cdots$ with $G^{(i+1)} = (G^{(i)})'$. Each $G^{(i)}$ is a subgroup of $G$, so a finite $p$-group, and by (b), applied to $G^{(i)}$, the inclusion $G^{(i+1)} \le G^{(i)}$ is strict whenever $G^{(i)} \ne \lbrace e \rbrace$. The orders decrease strictly until the trivial subgroup is reached, which happens after at most $n$ steps if $|G| = p^n$. So $G$ is solvable ([[grp.solvable.solvable-group]]). $\blacksquare$
+source:
+  path: lessons/groups/pgroups/05-normalisers-grow.md
+  first: 663
+  last: 684
+solves: x.grp.pgroups.normalisers-grow.09
+techniques:
+- atom: tech.abelianise
+  citation: '[[tech.choose-an-extremal-object]] for (a); [[tech.abelianise]] for (b).'
+- atom: tech.choose-an-extremal-object
+  citation: '[[tech.choose-an-extremal-object]] for (a); [[tech.abelianise]] for (b).'
+references:
+- grp.nilpotent.nilpotent-implies-solvable
+- grp.nilpotent.p-groups-nilpotent
+- grp.pgroups.frattini-of-p-group
+- grp.pgroups.maximal-subgroups
+- grp.solvable.derived-subgroup
+- grp.solvable.solvable-group
+- tech.abelianise
+- tech.choose-an-extremal-object
+annotations:
+  technique_note:
+  - '[[tech.choose-an-extremal-object]] for (a); [[tech.abelianise]] for (b).'
+  related_uses:
+  - The subgroup $G' G^p$ is the intersection of all maximal subgroups of $G$, the Frattini subgroup ([[grp.pgroups.frattini-of-p-group]]).
+    That a finite $p$-group is solvable also follows from its being nilpotent ([[grp.nilpotent.p-groups-nilpotent]],
+    [[grp.nilpotent.nilpotent-implies-solvable]]).

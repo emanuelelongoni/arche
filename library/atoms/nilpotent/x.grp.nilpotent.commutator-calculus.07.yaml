@@ -1,0 +1,22 @@
+id: x.grp.nilpotent.commutator-calculus.07
+kind: problem
+cluster: nilpotent
+status: draft
+body: |-
+  The following argument claims to prove the three subgroups lemma with $N = 1$: if $[H, K, L] = 1$ and $[K, L, H] = 1$ then $[L, H, K] = 1$. The claim is true, but exactly one step of the argument is wrong. Which step is it, and what is wrong with it?
+
+  > (1) Let $h \in H$, $k \in K$, $l \in L$. Since $[h, k^{-1}] \in [H, K]$ and $[H, K, L] = 1$, we have $[h, k^{-1}, l] = e$.
+  > (2) Likewise $[k, l^{-1}, h] = e$, since $[k, l^{-1}] \in [K, L]$ and $[K, L, H] = 1$.
+  > (3) By the Hall–Witt identity, $[l, h^{-1}, k]^h = e$, hence $[l, h^{-1}, k] = e$.
+  > (4) Every element of $[L, H]$ has the form $[l, h^{-1}]$ for some $l \in L$ and $h \in H$.
+  > (5) So, by (3) and (4), $[c, k] = e$ for every $c \in [L, H]$ and every $k \in K$.
+  > (6) The elements $[c, k]$ with $c \in [L, H]$, $k \in K$ generate $[L, H, K]$. Hence $[L, H, K] = 1$.
+source:
+  path: lessons/groups/nilpotent/04-commutator-calculus.md
+  first: 761
+  last: 789
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

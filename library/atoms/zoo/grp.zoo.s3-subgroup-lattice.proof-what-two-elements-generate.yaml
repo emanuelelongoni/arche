@@ -1,0 +1,34 @@
+id: grp.zoo.s3-subgroup-lattice.proof-what-two-elements-generate
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof B of the subgroup theorem: what two elements generate, and unions of classes.**
+
+  *Idea.* Any two different non-identity elements of $S_3$ that do not lie in $A_3$, that is, any two different transpositions, together generate all of $S_3$, and so does any transposition with any $3$-cycle. A proper subgroup is therefore very small. Normality is read off the class sizes.
+
+  *Two lemmas on generation.* (i) Two different transpositions share exactly one point, so they are $(i\,j)$ and $(i\,k)$ with $\lbrace i, j, k \rbrace = \lbrace 1, 2, 3 \rbrace$, and their product $(i\,j)(i\,k)$ sends $i \mapsto k \mapsto k$, $k \mapsto i \mapsto j$, $j \mapsto j \mapsto i$; so it is the $3$-cycle $(i\,k\,j)$. (ii) A subgroup containing an element of order $2$ and an element of order $3$ has order divisible by $2$ and by $3$ (Lagrange's theorem, [[grp.cosets.lagrange]], applied to the cyclic subgroups they generate), hence by $6$, so it is $S_3$.
+
+  Let $L$ be a proper subgroup of $S_3$. If $L$ contains two different transpositions, it contains a $3$-cycle by (i), and then $L = S_3$ by (ii); excluded. If $L$ contains a transposition and a $3$-cycle, $L = S_3$ by (ii); excluded. So the non-identity elements of $L$ are either all $3$-cycles or a single transposition $t$. In the first case, if $L$ contains a $3$-cycle it contains its square, which is the other $3$-cycle, so $L$ is $1$ or $A_3$. In the second case $L = \lbrace e, t \rbrace$. Each of these sets is a subgroup, as Proof A observed.
+
+  *Normality.* A normal subgroup is a union of conjugacy classes that contains $\lbrace e \rbrace$. By [[grp.zoo.s3-classes-and-centre]] the classes have sizes $1$, $3$ (transpositions) and $2$ ($3$-cycles). The unions containing $\lbrace e \rbrace$ have sizes $1$, $1 + 2 = 3$, $1 + 3 = 4$ and $6$; the one of size $4$ is not a subgroup since $4$ does not divide $6$. The other three are $1$, $A_3$ and $S_3$, all subgroups, and a subgroup that is a union of classes is normal. A subgroup of order $2$ is not a union of classes, since the class of its transposition has three elements. $\blacksquare$
+source:
+  path: lessons/groups/zoo/03-symmetric-group-s3.md
+  first: 271
+  last: 286
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.cosets.lagrange]], [[grp.zoo.s3-classes-and-centre]] (whose Proof A does not use this
+    theorem).'
+- atom: grp.zoo.s3-classes-and-centre
+  citation: '[[grp.cosets.lagrange]], [[grp.zoo.s3-classes-and-centre]] (whose Proof A does not use this
+    theorem).'
+legacy_target: grp.zoo.s3-subgroup-lattice
+references:
+- grp.cosets.lagrange
+- grp.zoo.s3-classes-and-centre
+annotations:
+  uses_note:
+  - '[[grp.cosets.lagrange]], [[grp.zoo.s3-classes-and-centre]] (whose Proof A does not use this theorem).'
+  packaging:
+  - 'Direct: case analysis on which kinds of element a proper subgroup holds.'

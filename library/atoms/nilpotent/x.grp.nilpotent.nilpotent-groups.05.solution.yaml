@@ -1,0 +1,32 @@
+id: x.grp.nilpotent.nilpotent-groups.05.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  (a) Let $M$ be minimal normal. $Z(G)$ is normal, so $M \cap Z(G)$ is a normal subgroup of $G$ inside $M$, and it is not trivial by [[grp.nilpotent.normal-meets-centre]]. By minimality $M \cap Z(G) = M$, so $M \le Z(G)$. Every subgroup of $M$ is then central, hence normal in $G$, so by minimality $M$ has no subgroups other than $\lbrace e \rbrace$ and $M$. Take $x \in M$ with $x \ne e$; then $\langle x \rangle = M$. If $x$ had infinite order, $\langle x^2 \rangle$ would be a subgroup strictly between $\lbrace e \rbrace$ and $M$. So $x$ has finite order $n \ge 2$, and if $n = ab$ with $1 < a < n$ then $\langle x^a \rangle$ has order $b$ and lies strictly between. So $n$ is prime ([[grp.foundations.no-proper-subgroups]]).
+
+  (b) The kernel $K$ of $f$ is a normal subgroup of $G$. Since $f$ is injective on $Z(G)$, the only element of $Z(G)$ that $f$ sends to $e$ is $e$, so $K \cap Z(G) = \lbrace e \rbrace$. By [[grp.nilpotent.normal-meets-centre]], $K = \lbrace e \rbrace$, so $f$ is injective.
+
+  (c) $\mathbb{Z}$, which is abelian. Its non-trivial subgroups are the $n\mathbb{Z}$ with $n \ge 1$, all normal, and $n\mathbb{Z}$ contains $2n\mathbb{Z}$, which is non-trivial and different from it. So no non-trivial normal subgroup is minimal. Part (a) needs a minimal normal subgroup to exist. That is guaranteed when $G$ is finite and non-trivial (a non-trivial normal subgroup of least order is minimal), but not in general.
+
+  (d) $G = S_3$ and $f$ the sign homomorphism onto $\lbrace \pm 1 \rbrace$. $Z(S_3)$ is trivial, so $f$ is injective on it, but the kernel is $A_3$.
+source:
+  path: lessons/groups/nilpotent/02-nilpotent-groups.md
+  first: 572
+  last: 596
+solves: x.grp.nilpotent.nilpotent-groups.05
+techniques: []
+references:
+- grp.foundations.no-proper-subgroups
+- grp.nilpotent.normal-meets-centre
+- grp.pgroups.minimal-normal-order-p
+- grp.pgroups.normal-of-order-p-central
+annotations:
+  technique_note:
+  - 'None from the registry. Each part applies [[grp.nilpotent.normal-meets-centre]] to a normal subgroup
+    the statement supplies: a minimal normal subgroup, a kernel.'
+  related_uses:
+  - 'For $p$-groups, (a) is [[grp.pgroups.minimal-normal-order-p]] and the prime-order case is [[grp.pgroups.normal-of-order-p-central]].
+    Part (b) lets one test whether a homomorphism out of a nilpotent group is injective by looking at
+    the centre alone, which is often small: for a group of order $16$ with centre of order $2$ it is enough
+    to check one element.'

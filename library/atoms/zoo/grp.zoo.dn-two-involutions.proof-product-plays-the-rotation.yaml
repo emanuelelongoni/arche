@@ -1,0 +1,38 @@
+id: grp.zoo.dn-two-involutions.proof-product-plays-the-rotation
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof of the theorem on two involutions.**
+
+  *Idea.* Let the product $xy$ play the rotation and $x$ the reflection. Conjugating $xy$ by $x$ gives $yx$, which is the inverse of $xy$. The order of the group then comes for free, because $x$ cannot be a power of $xy$.
+
+  Put $r = xy$ and $s = x$. Then $y = x \cdot xy = sr$, so $r$ and $s$ generate $G$. We have $r^n = e$ since $r$ has order $n$, $s^2 = e$, and
+
+  $$s r s = x \cdot xy \cdot x = yx = y^{-1}x^{-1} = (xy)^{-1} = r^{-1},$$
+
+  using $x^2 = y^2 = e$. So $G$, $r$, $s$ satisfy the hypotheses of [[grp.zoo.dn-presentation-rotation-reflection]].
+
+  *$s \notin \langle r \rangle$.* Suppose $x \in \langle r \rangle$. Then $x$ commutes with $r$, so $r = x r x = r^{-1}$ by the display, hence $r^2 = e$ and $\langle r \rangle = \lbrace e, r \rbrace$. So $x = e$ or $x = r = xy$; the second gives $y = e$. Both contradict that $x$ and $y$ have order $2$.
+
+  So condition (iii) of part 3 of that theorem holds: $r$ has order $n$ and $s \notin \langle r \rangle$. Hence $|G| = 2n$ and the homomorphism $\varphi \colon D_n \to G$ with $\varphi(\rho) = xy$, $\varphi(\sigma) = x$ is an isomorphism; it sends $\sigma\rho$ to $x \cdot xy = y$. It is the only homomorphism with $\sigma \mapsto x$, $\sigma\rho \mapsto y$ because $\sigma$ and $\sigma\rho$ generate $D_n$: $\rho = \sigma \cdot \sigma\rho$.
+
+  *Converse.* In $D_n$, $\sigma$ has order $2$, $\sigma\rho$ has order $2$ (for $n = 1$ it equals $\sigma$), their product is $\sigma\sigma\rho = \rho$ of order $n$, and they generate $D_n$ as just shown. If $x = y$ then $xy = e$ and $n = 1$; if $n = 1$ then $xy = e$ and $y = x^{-1} = x$. $\blacksquare$
+source:
+  path: lessons/groups/zoo/04-dihedral-groups.md
+  first: 390
+  last: 409
+cited_uses:
+- atom: grp.zoo.dn-normal-form
+  citation: '[[grp.zoo.dn-presentation-rotation-reflection]], [[grp.zoo.dn-normal-form]].'
+- atom: grp.zoo.dn-presentation-rotation-reflection
+  citation: '[[grp.zoo.dn-presentation-rotation-reflection]], [[grp.zoo.dn-normal-form]].'
+legacy_target: grp.zoo.dn-two-involutions
+references:
+- grp.zoo.dn-normal-form
+- grp.zoo.dn-presentation-rotation-reflection
+annotations:
+  uses_note:
+  - '[[grp.zoo.dn-presentation-rotation-reflection]], [[grp.zoo.dn-normal-form]].'
+  packaging:
+  - Direct, with one step by contradiction.

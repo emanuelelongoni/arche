@@ -1,0 +1,21 @@
+id: grp.order.counting-by-classes
+kind: statement
+cluster: order
+status: draft
+body: |-
+  **Proposition (counting by classes).** Let $X$ be a finite set and $\sim$ an equivalence relation on $X$ with distinct classes $C_1, \dots, C_m$. Then
+
+  $$|X| = |C_1| + |C_2| + \dots + |C_m| .$$
+
+  If every class has the same number $k \ge 1$ of elements, then $m = |X| / k$; in particular $k$ divides $|X|$.
+source:
+  path: lessons/groups/order/02-equivalence-and-partition.md
+  first: 164
+  last: 170
+references: []
+relations:
+- relation: illuminates
+  target: grp.foundations.totient-sum
+  reason: On a cyclic group of order n the classes of 'generate the same cyclic subgroup' are the sets
+    of generators of the subgroups, one class of phi(d) elements for each divisor d, so counting by classes
+    gives the sum of phi(d) over d dividing n equal to n.

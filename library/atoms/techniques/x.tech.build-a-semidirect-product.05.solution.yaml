@@ -1,0 +1,38 @@
+id: x.tech.build-a-semidirect-product.05.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* The argument is an instance of the move, so test the step the move depends on: is the proposed action a homomorphism? For a cyclic $H = C_3$ that is one check, whether $f(b)^3$ is the identity.
+
+  **Answer.** Step 4.
+
+  $f(b)^3 = \mu_2^3 = \mu_8 = \mu_3$, which is not the identity, while $b^3 = e$. Equivalently, $f(b) f(b^2) = \mu_2 \mu_4 = \mu_8 = \mu_3$ but $f(b \cdot b^2) = f(e) = \mu_1$. So $f$ is not a homomorphism, and the "product" of step 5 is not a group: it is not associative. With the formula $(x, h)(y, k) = (x + f(h)(y), hk)$,
+
+  $$\big((0, b)(0, b^2)\big)(1, e) = (0, e)(1, e) = (1, e), \qquad (0, b)\big((0, b^2)(1, e)\big) = (0, b)(4, b^2) = (8, e) = (3, e).$$
+
+  No repair is possible inside the move: $\mu_t^3 = \mu_{t^3}$ is the identity only for $t = 1$, since $\operatorname{Aut}(\mathbb{Z}/5)$ has order $4$, prime to $3$.
+source:
+  path: lessons/techniques/build-a-semidirect-product.md
+  first: 359
+  last: 386
+solves: x.tech.build-a-semidirect-product.05
+techniques:
+- atom: tech.build-a-semidirect-product
+  citation: '[[tech.define-on-generators-and-check-relations]], the check that step 4 skipped, inside
+    [[tech.build-a-semidirect-product]].'
+- atom: tech.define-on-generators-and-check-relations
+  citation: '[[tech.define-on-generators-and-check-relations]], the check that step 4 skipped, inside
+    [[tech.build-a-semidirect-product]].'
+references:
+- grp.products.false-nonabelian-pq-always-exists
+- grp.sylow.false-presentation-with-any-t
+- tech.build-a-semidirect-product
+- tech.build-a-semidirect-product.false-nontrivial-automorphisms-give-a-nonabelian-product
+- tech.define-on-generators-and-check-relations
+annotations:
+  technique_note:
+  - '[[tech.define-on-generators-and-check-relations]], the check that step 4 skipped, inside [[tech.build-a-semidirect-product]].'
+  related_uses:
+  - '[[grp.products.false-nonabelian-pq-always-exists]]; [[grp.sylow.false-presentation-with-any-t]];
+    [[tech.build-a-semidirect-product.false-nontrivial-automorphisms-give-a-nonabelian-product]].'

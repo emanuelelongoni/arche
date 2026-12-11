@@ -1,0 +1,13 @@
+id: grp.permutations.eg-generators-not-unique
+kind: example
+cluster: permutations
+status: draft
+body: |-
+  **Factorisations are not unique, and their factors do not commute.**
+
+  For distinct points $a, b, c$, conjugating $(a\,b)$ by $(b\,c)$ relabels $b$ as $c$: $(b\,c)(a\,b)(b\,c) = (a\,c)$. So the transposition $(a\,c)$ is also a product of three transpositions, none of them equal to it; for instance $(1\,3) = (2\,3)(1\,2)(2\,3)$. Inserting $\tau\tau = e$ for any transposition $\tau$ lengthens any factorisation by two, so every permutation of $S_n$, $n \ge 2$, has infinitely many factorisations into transpositions. The order of the factors matters: $(1\,2)(1\,3) = (1\,3\,2)$ but $(1\,3)(1\,2) = (1\,2\,3)$. Two transpositions commute exactly when they are equal or disjoint, so the factors of a factorisation cannot in general be rearranged.
+source:
+  path: lessons/groups/permutations/04-generators-of-sn.md
+  first: 377
+  last: 381
+references: []

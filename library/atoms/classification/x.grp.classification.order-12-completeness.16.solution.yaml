@@ -1,0 +1,40 @@
+id: x.grp.classification.order-12-completeness.16.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **False.**
+
+  Let $G$ have order $12$ and a normal subgroup $Q = \langle b \rangle$ of order $4$. Let $a \in G$ have order $3$ ([[grp.actions.cauchy]]). Since $Q$ is normal, $\kappa(q) = a q a^{-1}$ is an automorphism of $Q$, and $\kappa^3$ is conjugation by $a^3 = e$, so the order of $\kappa$ divides $3$. An automorphism of $Q$ sends $b$ to $b$ or $b^3$ and is determined by that, so $\mathrm{Aut}(Q)$ has order $2$ ([[grp.homs.aut-of-cyclic]]), and the order of $\kappa$ divides $2$. So $\kappa$ has order $1$: $a$ commutes with $b$.
+
+  Then $a$ and $b$ commute and have the coprime orders $3$ and $4$, so $ab$ has order $12$ ([[grp.foundations.commuting-coprime-orders]]). So $G$ is cyclic, and in particular abelian.
+
+  This agrees with the table: the groups with a cyclic Sylow $2$-subgroup are $C_{12}$ and $\mathrm{Dic}_3$, and in $\mathrm{Dic}_3$ there are three Sylow $2$-subgroups (Exercise 1), so none is normal.
+source:
+  path: lessons/groups/classification/06-order-12-completeness.md
+  first: 1039
+  last: 1058
+solves: x.grp.classification.order-12-completeness.16
+techniques:
+- atom: tech.act-on-normal-subgroup-by-automorphisms
+  citation: '[[tech.act-on-normal-subgroup-by-automorphisms]], then [[tech.squeeze-by-coprime-divisibility]]:
+    the order of $\kappa$ divides both $3$ and $2$.'
+- atom: tech.squeeze-by-coprime-divisibility
+  citation: '[[tech.act-on-normal-subgroup-by-automorphisms]], then [[tech.squeeze-by-coprime-divisibility]]:
+    the order of $\kappa$ divides both $3$ and $2$.'
+references:
+- grp.actions.cauchy
+- grp.foundations.commuting-coprime-orders
+- grp.homs.aut-of-cyclic
+- grp.sylow.order-pq
+- tech.act-on-normal-subgroup-by-automorphisms
+- tech.squeeze-by-coprime-divisibility
+annotations:
+  technique_note:
+  - '[[tech.act-on-normal-subgroup-by-automorphisms]], then [[tech.squeeze-by-coprime-divisibility]]:
+    the order of $\kappa$ divides both $3$ and $2$.'
+  related_uses:
+  - The same squeeze shows that in a group of order $pq$ with $q$ not dividing $p - 1$ every element of
+    the Sylow $q$-subgroup fixes every element of the normal Sylow $p$-subgroup under conjugation, so
+    the group is cyclic ([[grp.sylow.order-pq]]). It is also the reason why $C_4$ contributes only one
+    group in Exercise 13.

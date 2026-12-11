@@ -1,0 +1,28 @@
+id: x.grp.zoo.cyclic-groups-and-integers.02.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** Always $0$; and also $n/2$ when $n$ is even. No others.
+
+  An element $k \in \lbrace 0, \dots, n - 1 \rbrace$ is its own inverse when $k + k = 0$ in $\mathbb{Z}/n$, that is $r_n(2k) = 0$, that is $n$ divides $2k$. Since $0 \le 2k \le 2n - 2 < 2n$, the only multiples of $n$ that $2k$ can be are $0$ and $n$. So $k = 0$, or $2k = n$, which needs $n$ even and gives $k = n/2$.
+
+  This agrees with the formula for inverses in [[grp.zoo.zn-is-a-group]]: $0$ is its own inverse, and for $k \ne 0$ the inverse $n - k$ equals $k$ exactly when $2k = n$. It also agrees with [[grp.zoo.cn-generators]]: the elements other than $0$ that are their own inverses are the elements of order $2$, and there are $\varphi(2) = 1$ of them when $2$ divides $n$ and none otherwise.
+source:
+  path: lessons/groups/zoo/01-cyclic-groups-and-integers.md
+  first: 539
+  last: 556
+solves: x.grp.zoo.cyclic-groups-and-integers.02
+techniques: []
+references:
+- grp.actions.cauchy
+- grp.zoo.cn-generators
+- grp.zoo.false-aut-of-cyclic-is-cyclic
+- grp.zoo.zn-is-a-group
+annotations:
+  technique_note:
+  - None from the registry. The solution writes the condition $k + k = 0$ as a divisibility and bounds
+    $2k$.
+  related_uses:
+  - The number of elements of order $2$ distinguishes groups of the same order, as in [[grp.zoo.false-aut-of-cyclic-is-cyclic]];
+    a group of even order always has an element of order $2$, by [[grp.actions.cauchy]].

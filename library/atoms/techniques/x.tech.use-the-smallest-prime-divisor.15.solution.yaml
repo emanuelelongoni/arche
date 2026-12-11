@@ -1,0 +1,27 @@
+id: x.tech.use-the-smallest-prime-divisor.15.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* Step 3 needs a normal subgroup $Q$ of order $5$. Its index is $9$, not a prime, so the smallest prime offers nothing; and the subgroup of index $5$ is $P$, already handled, and $5$ is not the smallest prime of $45$ anyway. The count of Sylow $5$-subgroups is what is left.
+
+  **The missing step.** $n_5$ divides $9$ and is $1 \bmod 5$. The divisors of $9$ are $1$, $3$, $9$, which are $1$, $3$, $4$ modulo $5$; so $n_5 = 1$, and the Sylow $5$-subgroup $Q$ is normal.
+source:
+  path: lessons/techniques/use-the-smallest-prime-divisor.md
+  first: 534
+  last: 554
+solves: x.tech.use-the-smallest-prime-divisor.15
+techniques:
+- atom: tech.narrow-the-sylow-count
+  citation: '[[tech.narrow-the-sylow-count]].'
+references:
+- grp.pgroups.order-p-squared
+- grp.products.internal-direct-product
+- grp.sylow.forced-means-normal
+- tech.narrow-the-sylow-count
+annotations:
+  technique_note:
+  - '[[tech.narrow-the-sylow-count]].'
+  related_uses:
+  - '[[grp.sylow.forced-means-normal]]; [[grp.pgroups.order-p-squared]] for step 4; [[grp.products.internal-direct-product]]
+    for step 3.'

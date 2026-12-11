@@ -1,0 +1,14 @@
+id: grp.zoo.false-doubling-always-shrinks.witness
+kind: witness
+cluster: zoo
+status: draft
+body: |-
+  $S = \mathbb{Z}[1/2]$: every $a/2^k$ is $2 \cdot a/2^{k+1}$, so $2S = S$. Also $S = \mathbb{Q}$.
+
+  *Where the argument fails.* The argument "the least positive integer $z$ of $S$ is not in $2S$, since $z/2$ would be a smaller positive integer of $S$" breaks when $z$ is odd: then $z/2$ is not an integer, and it may lie in $S$. Exercise 8 examines this argument. For this witness $3S \ne S$, and in general some prime works unless $S = \mathbb{Q}$ (Exercise 16).
+source:
+  path: lessons/groups/zoo/14-rationals-and-pruefer-groups.md
+  first: 527
+  last: 535
+refutes: grp.zoo.false-doubling-always-shrinks
+references: []

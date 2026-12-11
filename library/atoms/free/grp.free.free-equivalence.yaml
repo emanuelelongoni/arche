@@ -1,0 +1,23 @@
+id: grp.free.free-equivalence
+kind: definition
+cluster: free
+status: draft
+body: |-
+  **Definition and proposition (insertion steps and free equivalence).** An *insertion step* replaces $pq$ by $p\, y\, y^{-1} q$, for words $p, q$ and a letter $y$: it is a removal step read backwards. Two words $u, v \in W(X)$ are *freely equivalent*, written $u \sim v$, if there is a finite list of words $u = w_0, w_1, \dots, w_n = v$ in which each $w_i$ comes from $w_{i-1}$ by a removal step or an insertion step.
+
+  Free equivalence is an equivalence relation on $W(X)$. It is reflexive, by the list with $n = 0$. It is symmetric: read the list backwards, and every removal step becomes an insertion step and every insertion step a removal step. It is transitive: a list from $u$ to $v$ followed by a list from $v$ to $w$ is a list from $u$ to $w$. So the classes of $\sim$ partition $W(X)$. If $v \le u$ then $u \sim v$, since a removal sequence is such a list.
+
+  In the language of [[grp.free.normal-form-set]], with the set of symbols $X$ and no relations, the moves are exactly the removal and insertion steps, and $u \sim v$ says that the relation $u = v$ is derived from no relations at all.
+source:
+  path: lessons/groups/free/03-reduced-words.md
+  first: 131
+  last: 137
+references:
+- grp.free.normal-form-set
+relations:
+- relation: specialises
+  target: grp.free.normal-form-set
+  reason: For an empty set of relations the only moves of that definition are insertions and deletions
+    of a factor x x^-1 or x^-1 x, so "u can be turned into v by moves" is free equivalence; reduced words
+    are then a set of normal forms in that sense, and the theorem on reduced forms adds that each word
+    reaches only one of them.

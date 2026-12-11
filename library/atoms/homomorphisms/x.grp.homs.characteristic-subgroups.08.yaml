@@ -1,0 +1,22 @@
+id: x.grp.homs.characteristic-subgroups.08
+kind: problem
+cluster: homomorphisms
+status: draft
+body: |-
+  Put in order the lines of a proof of: *if $N$ is a cyclic normal subgroup of a group $G$, then every element of the form $x y x^{-1} y^{-1}$ with $x, y \in G$ commutes with every element of $N$.* Two of the lines do not belong.
+
+  A. Let $\varphi \colon G \to \operatorname{Aut}(N)$ send $g$ to the automorphism $n \mapsto g n g^{-1}$ of $N$; it is a homomorphism with kernel $C_G(N)$.
+  B. Since $N$ is cyclic, the group $\operatorname{Aut}(N)$ of line A is abelian, so $\varphi(x)$ and $\varphi(y)$ commute for all $x, y \in G$.
+  C. Since $N$ is cyclic, it is abelian, and so $N \subseteq Z(G)$.
+  D. Hence, for $x, y \in G$, $\varphi(x y x^{-1} y^{-1}) = \varphi(x) \varphi(y) \varphi(x)^{-1} \varphi(y)^{-1}$, which by line B is the identity of $\operatorname{Aut}(N)$.
+  E. Since $\varphi$ is onto $\operatorname{Aut}(N)$, every automorphism of $N$ is a conjugation.
+  F. So $x y x^{-1} y^{-1}$ lies in the kernel of $\varphi$, which is $C_G(N)$: it commutes with every element of $N$.
+source:
+  path: lessons/groups/homomorphisms/11-characteristic-subgroups.md
+  first: 703
+  last: 727
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

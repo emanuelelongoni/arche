@@ -1,0 +1,34 @@
+id: x.grp.foundations.generated-subgroup.13.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  For a real number $u$ write $\operatorname{frac}(u) = u - \lfloor u \rfloor$ for its fractional part; two numbers that differ by an integer have the same fractional part. For $x, y \in T$ we have $0 \le x + y < 2$, so $x \oplus y = \operatorname{frac}(x + y)$. By induction on the number of terms, a $\oplus$-sum of several elements of $T$ is the fractional part of their ordinary sum: if $v$ is the $\oplus$-sum of the first terms and $v = \operatorname{frac}(u)$ with $u$ their ordinary sum, then $v \oplus y = \operatorname{frac}(v + y) = \operatorname{frac}(u + y)$, since $v + y$ and $u + y$ differ by an integer. So for $m \ge 0$ the $m$-th multiple of $x$ in $T$ is $\operatorname{frac}(mx)$. The inverse of $x$ in $T$ is $\operatorname{frac}(-x)$ (that is $1 - x$ if $x \ne 0$, and $0$ if $x = 0$), since $x \oplus \operatorname{frac}(-x) = \operatorname{frac}(x - x) = 0$. So for $m < 0$ the $m$-th multiple of $x$ is the $\lvert m \rvert$-th multiple of $\operatorname{frac}(-x)$, which is $\operatorname{frac}(\lvert m \rvert \operatorname{frac}(-x)) = \operatorname{frac}(-\lvert m \rvert x) = \operatorname{frac}(mx)$, as $\lvert m \rvert \operatorname{frac}(-x)$ and $-\lvert m \rvert x$ differ by an integer. So for every integer $m$ the $m$-th multiple of $x$ is the fractional part of $mx$. For $x = a/N$ the fractional part of $ma/N$ is $\rho/N$, where $\rho$ is the remainder of $ma$ on division by $N$, the integer with $0 \le \rho < N$ that differs from $ma$ by a multiple of $N$; this holds for negative $ma$ too. All remainders below are taken in this sense.
+
+  (a) $T$ is abelian, so by [[grp.foundations.generated-by-commuting]] the elements of $\langle x_1, \dots, x_r \rangle$ are the sums of multiples $k_1 x_1 \oplus \dots \oplus k_r x_r$, which are the fractional parts of $(k_1 a_1 + \dots + k_r a_r)/N$, that is $\rho/N$ with $\rho$ the remainder of $k_1 a_1 + \dots + k_r a_r$ modulo $N$. Adding a multiple of $N$ to an integer does not change its remainder, so these remainders are the remainders of the integers in $\langle a_1, \dots, a_r, N \rangle = d\mathbb{Z}$ ([[grp.foundations.eg-generated-subgroups-of-z]]; $N \ne 0$). Since $d$ divides $N$, the remainders modulo $N$ of the multiples of $d$ are $0, d, 2d, \dots, N - d$. So
+
+  $$\langle x_1, \dots, x_r \rangle = \lbrace 0, \tfrac{d}{N}, \tfrac{2d}{N}, \dots, \tfrac{N - d}{N} \rbrace ,$$
+
+  which has $N/d$ elements. If $d < N$ it is the set of multiples of $d/N \in T$, that is $\langle d/N \rangle$. If $d = N$ (every $a_i$ is $0$, or $r = 0$) it is $\lbrace 0 \rbrace = \langle 0 \rangle$.
+
+  (b) By (a) every finitely generated subgroup of $T$ is finite. But $T$ is infinite: $1/2, 1/3, 1/4, \dots$ are different elements of $T$. So $T$ is not finitely generated. Every element $a/N$ of $T$ has finite order, since $N$ copies of it add up to the fractional part of $a$, which is $0$.
+source:
+  path: lessons/groups/foundations/08-generated-subgroup.md
+  first: 779
+  last: 803
+solves: x.grp.foundations.generated-subgroup.13
+techniques: []
+references:
+- grp.foundations.eg-generated-subgroups-of-z
+- grp.foundations.false-torsion-group-is-finite
+- grp.foundations.generated-by-commuting
+- grp.foundations.q-not-finitely-generated
+- grp.foundations.q-not-finitely-generated.proof-common-denominator
+- grp.zoo.q-and-q-mod-z
+annotations:
+  technique_note:
+  - None from the registry. A common denominator places finitely many elements inside one finite cyclic
+    subgroup, as in the proof of [[grp.foundations.q-not-finitely-generated]].
+  related_uses:
+  - '[[grp.foundations.q-not-finitely-generated.proof-common-denominator]]; [[grp.foundations.false-torsion-group-is-finite]];
+    [[grp.zoo.q-and-q-mod-z]], whose finite subgroups are exactly these.'

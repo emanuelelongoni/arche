@@ -1,0 +1,23 @@
+id: x.grp.cosets.cosets.09
+kind: problem
+cluster: cosets
+status: draft
+body: |-
+  The following argument claims that for every subgroup $H$ of every group $G$, the rule $aH \mapsto Ha$ is a well-defined map from left cosets to right cosets. Exactly one step is wrong. Which, and why?
+
+  > Suppose $aH = bH$.
+  > (1) By the criterion for equal left cosets, $a^{-1} b \in H$.
+  > (2) A subgroup contains the inverse of each of its elements, so $(a^{-1} b)^{-1} \in H$.
+  > (3) The inverse of a product is the product of the inverses, so $(a^{-1} b)^{-1} = a b^{-1}$.
+  > (4) Hence $a b^{-1} \in H$.
+  > (5) By the criterion for equal right cosets, $Ha = Hb$.
+  > So the right coset assigned to a left coset does not depend on the representative chosen.
+source:
+  path: lessons/groups/cosets/01-cosets.md
+  first: 665
+  last: 690
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

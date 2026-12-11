@@ -1,0 +1,24 @@
+id: x.grp.sylow.order-pq.09
+kind: problem
+cluster: sylow
+status: draft
+body: |-
+  Let $G$ be a non-abelian group of order $pq$ with $p < q$ primes, let $a$ generate its normal subgroup $Q$ of order $q$, and let $b \in G$ have order $p$, so that $G = \langle a, b \rangle$. The lines below, put in the right order, prove that $b a b^{-1} = a^s$ for an integer $s$ of order $p$ modulo $q$. Two lines do not belong to the proof. Give the order and name the two lines that do not belong.
+
+  - **A.** Taking $j = p$ in that formula and using $b^p = e$ gives $a = a^{s^p}$.
+  - **B.** Since $Q$ is normal, $b a b^{-1}$ lies in $Q = \langle a \rangle$, so $b a b^{-1} = a^s$ for some integer $s$.
+  - **C.** Since $\langle b \rangle$ is normal, $a b a^{-1}$ lies in $\langle b \rangle$, so $a b a^{-1} = b^r$ for some integer $r$.
+  - **D.** So the order of $s$ modulo $q$ divides the prime $p$. It is not $1$, because $s \equiv 1 \pmod q$ would give $ba = ab$ and make $G = \langle a, b \rangle$ abelian. Hence it is $p$.
+  - **E.** Applying the rule of the previous line $j$ times gives $b^j a b^{-j} = a^{s^j}$ for every $j \ge 1$.
+  - **F.** Since $a$ has order $q$, the equation $a = a^{s^p}$ says that $s^p \equiv 1 \pmod q$.
+  - **G.** Conjugation by $b$ is a homomorphism, so with this $s$ we have $b a^i b^{-1} = (b a b^{-1})^i = a^{si}$ for every integer $i$.
+  - **H.** By Fermat's little theorem $s^{q-1} \equiv 1 \pmod q$, so $p = q - 1$.
+source:
+  path: lessons/groups/sylow/06-order-pq.md
+  first: 771
+  last: 797
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

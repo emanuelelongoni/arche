@@ -1,0 +1,40 @@
+id: x.grp.free.finitely-generated-groups.06.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  **Answer.** (b) The four elements with $s = c$ are all $e$. With $s = \tau$: $t = e$ gives $(1\,2)$, $t = c$ gives $(2\,3)$, $t = c^2$ gives $(1\,3\,2)$, and $t = c^3$ gives $(1\,2\,3)$. These four are the distinct elements other than $e$.
+
+  (a) For $g, k \in S_4$, $k \in Hg$ means $kg^{-1}$ fixes $4$, that is, $k^{-1}(4) = g^{-1}(4)$. So the right coset of $g$ is determined by $g^{-1}(4)$, and there are four right cosets, one for each value. For $j = 0, 1, 2, 3$ we have $c^{-j}(4) = 4, 3, 2, 1$, all different, so $T$ meets each right coset exactly once. In particular $\overline{g} = c^j$ for the $j$ with $4 - j = g^{-1}(4)$.
+
+  (b) *With $s = c$.* For $j \le 2$, $c^j c = c^{j+1} \in T$, so the element is $c^{j+1} (c^{j+1})^{-1} = e$. For $j = 3$, $c^3 c = e \in T$, and the element is again $e$.
+
+  *With $s = \tau$.* Here $(c^j \tau)^{-1}(4) = \tau(c^{-j}(4)) = \tau(4 - j)$.
+
+  - $j = 0$: $\tau(4) = 4$, so $\overline{\tau} = e$ and the element is $\tau = (1\,2)$.
+  - $j = 1$: $\tau(3) = 3$, so $\overline{c\tau} = c$ and the element is $c \tau c^{-1} = (c(1)\ c(2)) = (2\,3)$.
+  - $j = 2$: $\tau(2) = 1$, so $\overline{c^2\tau} = c^3$ and the element is $c^2 \tau c^{-3} = c^2 \tau c$. Following the points: $1 \mapsto 2 \mapsto 1 \mapsto 3$, $2 \mapsto 3 \mapsto 3 \mapsto 1$, $3 \mapsto 4 \mapsto 4 \mapsto 2$, and $4 \mapsto 1 \mapsto 2 \mapsto 4$. So it is $(1\,3\,2)$.
+  - $j = 3$: $\tau(1) = 2$, so $\overline{c^3\tau} = c^2$ and the element is $c^3 \tau c^{-2} = c^3 \tau c^2$: $1 \mapsto 3 \mapsto 3 \mapsto 2$, $2 \mapsto 4 \mapsto 4 \mapsto 3$, $3 \mapsto 1 \mapsto 2 \mapsto 1$, $4 \mapsto 2 \mapsto 1 \mapsto 4$. So it is $(1\,2\,3)$.
+
+  (c) $H$ is the group of all permutations of $\lbrace 1, 2, 3 \rbrace$, of order $6$, and $(1\,2)$ and $(2\,3)$ already generate it ([[grp.permutations.generators-of-sn]]). So the four elements generate $H$, as [[grp.free.schreier-lemma]] promises. Of the $kn = 4 \cdot 2 = 8$ elements, four are $e$: three because $e, c, c^2, c^3$ are read along the path $H \to Hc \to Hc^2 \to Hc^3$ of edges labelled $c$ (Exercise 13), and the fourth because $c^4 = e$.
+source:
+  path: lessons/groups/free/02-finitely-generated-groups.md
+  first: 627
+  last: 657
+solves: x.grp.free.finitely-generated-groups.06
+techniques:
+- atom: tech.rewrite-along-a-transversal
+  citation: '[[tech.rewrite-along-a-transversal]].'
+references:
+- grp.extensions.transfer
+- grp.free.schreier-basis
+- grp.free.schreier-lemma
+- grp.permutations.generators-of-sn
+- tech.rewrite-along-a-transversal
+annotations:
+  technique_note:
+  - '[[tech.rewrite-along-a-transversal]].'
+  related_uses:
+  - The same computation, for a subgroup of a free group and a transversal closed under taking prefixes,
+    produces a free basis ([[grp.free.schreier-basis]]); a transversal and the products $t s \overline{ts}^{\,-1}$
+    also define the transfer ([[grp.extensions.transfer]]).

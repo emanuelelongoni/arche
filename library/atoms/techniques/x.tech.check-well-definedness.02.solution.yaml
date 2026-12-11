@@ -1,0 +1,34 @@
+id: x.tech.check-well-definedness.02.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* Each rule is written in a real number $x$ that names a class; two names differ by an integer $k$. Replace $x$ by $x + k$ and compare.
+
+  **Answer.** (a) A map and a homomorphism. (b) Not a map. (c) Not a map. (d) A map and a homomorphism.
+
+  (a) $2(x + k) = 2x + 2k$ and $2k \in \mathbb{Z}$. It is a homomorphism because $2(x + y) = 2x + 2y$.
+
+  (b) $(x + k)^2 - x^2 = 2kx + k^2$, which need not be an integer. With $x = \tfrac13$ and $k = 1$: $\tfrac{16}{9} - \tfrac{1}{9} = \tfrac{5}{3}$, not an integer, so the names $\tfrac13$ and $\tfrac43$ of one class give different classes.
+
+  (c) The names $0$ and $1$ of the class $\mathbb{Z}$ give $\cos 0 = 1$ and $\cos \pi = -1$.
+
+  (d) Cosine and sine have period $2\pi$, so $2\pi(x + k)$ and $2\pi x$ give the same value. By the addition formulas for cosine and sine the value at $x + y$ is the product of the values at $x$ and at $y$, so the map is a homomorphism from $(\mathbb{R}/\mathbb{Z}, +)$ to the non-zero complex numbers.
+source:
+  path: lessons/techniques/check-well-definedness.md
+  first: 270
+  last: 295
+solves: x.tech.check-well-definedness.02
+techniques:
+- atom: tech.check-well-definedness
+  citation: '[[tech.check-well-definedness]].'
+references:
+- grp.homs.eg-circle-as-quotient
+- grp.order.eg-roots-of-unity
+- grp.zoo.circle
+- tech.check-well-definedness
+annotations:
+  technique_note:
+  - '[[tech.check-well-definedness]].'
+  related_uses:
+  - '[[grp.zoo.circle]]; [[grp.homs.eg-circle-as-quotient]] reaches (d) by factoring instead; [[grp.order.eg-roots-of-unity]].'

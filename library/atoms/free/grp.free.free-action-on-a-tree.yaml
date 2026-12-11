@@ -1,0 +1,22 @@
+id: grp.free.free-action-on-a-tree
+kind: definition
+cluster: free
+status: draft
+body: |-
+  **Definition (graphs, trees, free actions on trees).** A *graph* $\Gamma$ is a non-empty set $V$ of *vertices* together with a set of *edges*, each edge being a set $\lbrace u, v \rbrace$ of two different vertices; $u$ and $v$ are then *adjacent*. (So there are no loops and no repeated edges.) A *walk* of length $n \ge 0$ is a sequence of vertices $v_0, v_1, \dots, v_n$ in which $v_{i-1}$ and $v_i$ are adjacent for $1 \le i \le n$. It *backtracks* at $v_i$, where $0 < i < n$, if $v_{i+1} = v_{i-1}$; it is *closed* if $v_n = v_0$. The graph is *connected* if any two vertices are joined by a walk. A *cycle* is a closed walk $v_0, \dots, v_k = v_0$ with $k \ge 3$ and $v_0, \dots, v_{k-1}$ different. A *tree* is a connected graph with no cycle; this is the definition used for the tree of reduced words in [[grp.free.tree-of-reduced-words]]. A *subtree* of a tree is a non-empty set $D$ of vertices any two of which are joined by a walk all of whose vertices lie in $D$.
+
+  An *automorphism* of $\Gamma$ is a bijection $\varphi \colon V \to V$ such that $\lbrace u, v \rbrace$ is an edge exactly when $\lbrace \varphi(u), \varphi(v) \rbrace$ is. A group $G$ *acts on $\Gamma$* if it acts on $V$ ([[grp.actions.action]]) and each $v \mapsto g \cdot v$ is an automorphism; then $g$ carries the edge $\lbrace u, v \rbrace$ to the edge $\lbrace g \cdot u, g \cdot v \rbrace$, walks to walks, and subtrees to subtrees. The action is *free* if for every $g \ne e$ in $G$:
+
+  1. $g$ fixes no vertex: $g \cdot v \ne v$ for every vertex $v$; and
+  2. $g$ maps no edge to itself: there is no edge $\lbrace u, v \rbrace$ with $g \cdot u = v$ and $g \cdot v = u$.
+
+  Condition 1 says that every vertex has trivial stabiliser ([[grp.actions.stabiliser]]). Given condition 1, an edge can be mapped to itself only by exchanging its ends, which is why condition 2 is written in that way. Condition 2 does not follow from condition 1 ([[grp.free.false-no-fixed-vertex-implies-free]]).
+source:
+  path: lessons/groups/free/13-nielsen-schreier.md
+  first: 153
+  last: 162
+references:
+- grp.actions.action
+- grp.actions.stabiliser
+- grp.free.false-no-fixed-vertex-implies-free
+- grp.free.tree-of-reduced-words

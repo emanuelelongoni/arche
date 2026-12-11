@@ -1,0 +1,41 @@
+id: x.grp.permutations.conjugacy.16.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answer.** $n = 5$, with $\sigma = (1\,2\,3)(4\,5)$. Criterion: $C_{S_n}(\sigma) = \langle\sigma\rangle$ exactly when the cycle lengths of $\sigma$, fixed points included as $1$'s, are pairwise distinct and pairwise coprime. (Because the lengths are distinct, at most one fixed point is allowed; the coprimality condition puts no restriction on it, since $1$ is coprime to every number.)
+
+  *The criterion.* Let $\sigma$ have $m_i$ cycles of length $i$. Since $\langle\sigma\rangle \le C_{S_n}(\sigma)$ and both are finite, they are equal exactly when their orders are equal. By [[grp.permutations.centraliser-of-permutation]] and [[grp.permutations.order-from-cycle-type]],
+
+  $$|C_{S_n}(\sigma)| = \prod_i i^{m_i} m_i! \ \ge\ \prod_{i : m_i > 0} i \ \ge\ \operatorname{lcm}\lbrace i : m_i > 0 \rbrace = |\sigma| .$$
+
+  The first inequality drops the factors $i^{m_i - 1} m_i!$, each at least $1$, so it is an equality exactly when each of them is $1$: for $i \ge 2$ the factor $i^{m_i - 1}$ is $1$ only when $m_i = 1$, and for $i = 1$ the factor $m_1!$ is $1$ only when $m_1 \le 1$. So it is an equality exactly when every $m_i \le 1$. The second is an equality exactly when the distinct lengths are pairwise coprime: the least common multiple of numbers equals their product only when no prime divides two of them. So $C_{S_n}(\sigma) = \langle\sigma\rangle$ exactly when the lengths are distinct and pairwise coprime.
+
+  *The smallest $n$.* Partitions of $n$ into distinct, pairwise coprime parts, other than $n$ and $n - 1, 1$, are needed. For $n \le 4$ there are none: the partitions with distinct parts are $1$; $2$; $3$ and $2, 1$; $4$ and $3, 1$, each of the excluded shapes. For $n = 5$ the partition $3, 2$ qualifies. So $\sigma = (1\,2\,3)(4\,5)$, of order $6$, has a centraliser of order $3 \cdot 2 = 6$, which is $\langle\sigma\rangle$.
+
+  Further examples from the criterion: $(1\,2\,3)(4\,5\,6\,7)$ in $S_7$ and in $S_8$; $(1\,2\,3)(4\,5)$ in $S_6$; but not $(1\,2\,3)(4\,5\,6\,7\,8\,9)$, since $3$ and $6$ are not coprime.
+source:
+  path: lessons/groups/permutations/03-conjugacy.md
+  first: 853
+  last: 876
+solves: x.grp.permutations.conjugacy.16
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.compare-sizes-to-force-equality]].'
+references:
+- grp.permutations.centraliser-of-n-cycle
+- grp.permutations.centraliser-of-permutation
+- grp.permutations.class-splitting-in-an
+- grp.permutations.order-from-cycle-type
+- grp.permutations.s4-modulo-v4
+- grp.permutations.splitting-by-centraliser
+- tech.compare-sizes-to-force-equality
+annotations:
+  technique_note:
+  - '[[tech.compare-sizes-to-force-equality]].'
+  related_uses:
+  - An inclusion of finite groups turned into equality by comparing orders is how Proof B of [[grp.permutations.centraliser-of-n-cycle]]
+    works, and how [[grp.permutations.s4-modulo-v4]] identifies a quotient. For $n \ge 2$, when $C_{S_n}(\sigma)
+    = \langle\sigma\rangle$ and $\sigma$ is even, the centraliser lies in $A_n$, so no odd permutation
+    commutes with $\sigma$ and its class splits in $A_n$ ([[grp.permutations.splitting-by-centraliser]],
+    [[grp.permutations.class-splitting-in-an]]).

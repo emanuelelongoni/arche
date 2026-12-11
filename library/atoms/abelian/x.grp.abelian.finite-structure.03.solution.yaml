@@ -1,0 +1,24 @@
+id: x.grp.abelian.finite-structure.03.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** The number of $i$ with $e_i \ge k$.
+
+  Look at one term. If $e_i \ge k$, then $\min(k, e_i) = k$ and $\min(k - 1, e_i) = k - 1$, so the term is $1$. If $e_i \le k - 1$, then both minima equal $e_i$, so the term is $0$. The sum therefore counts the $i$ with $e_i \ge k$. The first equality is [[grp.abelian.size-of-killed-subgroup]], which gives $|P[p^j]| = p^{\sum_i \min(j, e_i)}$.
+source:
+  path: lessons/groups/abelian/06-finite-structure.md
+  first: 472
+  last: 489
+solves: x.grp.abelian.finite-structure.03
+techniques: []
+references:
+- grp.abelian.pair-counting-solutions
+- grp.abelian.size-of-killed-subgroup
+- grp.abelian.subgroup-and-quotient-types.proof-kernels-and-images-of-powers
+annotations:
+  technique_note:
+  - None from the registry. The step is arithmetic with minima, term by term.
+  related_uses:
+  - The same computation is the answer to the prompt of [[grp.abelian.pair-counting-solutions]], and Step
+    1 of [[grp.abelian.subgroup-and-quotient-types.proof-kernels-and-images-of-powers]] rests on it.

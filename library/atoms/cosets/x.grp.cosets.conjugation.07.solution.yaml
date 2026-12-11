@@ -1,0 +1,29 @@
+id: x.grp.cosets.conjugation.07.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** In $S_3$: $a = (1\,2)$, $b = (1\,3)$, $c = (1\,2\,3)$. Then $abc = e$ and $acb = (1\,2\,3)$.
+
+  *Cyclic rotations are conjugate.* $a^{-1}(abc)a = bca$ and $c(abc)c^{-1} = cab$, so both are conjugates of $abc$. (With two letters this says that $ab$ and $ba$ are conjugate: $ba = a^{-1}(ab)a$.)
+
+  *Search.* In an abelian group $abc = acb$, so the witness must be non-abelian; $S_3$ is the smallest non-abelian group. The class of $e$ is $\lbrace e \rbrace$, so it suffices to make $abc = e$ and $acb \ne e$. Take $c = (ab)^{-1}$; then $abc = e$, and $acb = a b^{-1} a^{-1} b$, which is $e$ exactly when $a$ and $b^{-1}$ commute. So any two non-commuting $a, b$ will do. With $a = (1\,2)$, $b = (1\,3)$: $c = (ab)^{-1} = b^{-1} a^{-1} = (1\,3)(1\,2) = (1\,2\,3)$. Then $abc = (1\,2)(1\,3)(1\,2\,3) = e$, and $acb = (1\,2)(1\,2\,3)(1\,3) = (1\,2\,3)$, computed right to left: $1 \mapsto 3 \mapsto 1 \mapsto 2$, $2 \mapsto 2 \mapsto 3 \mapsto 3$, $3 \mapsto 1 \mapsto 2 \mapsto 1$.
+source:
+  path: lessons/groups/cosets/07-conjugation.md
+  first: 648
+  last: 665
+solves: x.grp.cosets.conjugation.07
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]].'
+references:
+- grp.cosets.eg-similar-matrices
+- grp.foundations.order-invariants
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]].'
+  related_uses:
+  - That $ab$ and $ba$ are conjugate gives them the same order, which is [[grp.foundations.order-invariants]].
+    In matrix groups it says that $AB$ and $BA$ have the same characteristic polynomial when $A$ is invertible
+    ([[grp.cosets.eg-similar-matrices]]).

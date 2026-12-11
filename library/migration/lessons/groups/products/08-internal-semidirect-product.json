@@ -1,0 +1,337 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.products.internal-semidirect-product",
+    "title": "Recognising a semidirect product inside a group",
+    "cluster": "grp.products",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.products.semidirect-product",
+        "reason": "The main theorem identifies G with the external product N ⋊_φ H for the conjugation action φ, and several examples and exercises name groups of the form C_n ⋊_t C_m."
+      },
+      {
+        "id": "grp.products.semidirect-product-is-a-group",
+        "reason": "Proof A of the main theorem uses that N ⋊_φ H is a group, so that a bijective homomorphism onto G is an isomorphism."
+      },
+      {
+        "id": "grp.products.semidirect-structure",
+        "reason": "Part 3 of the main theorem (the converse) carries the five parts of the structure theorem across an isomorphism."
+      },
+      {
+        "id": "grp.products.semidirect-universal-property",
+        "reason": "Proof B of the main theorem obtains the multiplication map from the universal property of N ⋊_φ H."
+      },
+      {
+        "id": "grp.products.direct-factor",
+        "reason": "The definition compares the internal semidirect product with the internal direct product, and Exercises 3, 8 and 9 ask when a decomposition is direct."
+      },
+      {
+        "id": "grp.products.internal-direct-product",
+        "reason": "The Connections section and the front-matter connection identify the case in which the complement is also normal with the internal direct product; the solution of Exercise 4 passes by it from the internal direct product of N and <x> to C_q x C_p."
+      },
+      {
+        "id": "grp.products.unique-representation-iff-trivial-intersection",
+        "reason": "Proofs A and B of the unique factorisation theorem and Proof B of the finite criterion use that the product set NH has unique representation exactly when N cap H is trivial."
+      },
+      {
+        "id": "grp.products.normal-trivial-intersection-commute",
+        "reason": "The solution of Exercise 9 uses that two normal subgroups meeting only in e commute elementwise."
+      },
+      {
+        "id": "grp.cosets.normal-subgroup",
+        "reason": "Every statement assumes that N is normal; the proofs use gNg^-1 = N, and that left and right cosets of N agree."
+      },
+      {
+        "id": "grp.cosets.quotient-group",
+        "reason": "The unique factorisation theorem identifies H with G/N, and the theorem on intermediate subgroups works in G/M."
+      },
+      {
+        "id": "grp.cosets.lagrange",
+        "reason": "The finite criterion uses that the order of N cap H divides |N| and |H|; several solutions use orders of subgroups and elements."
+      },
+      {
+        "id": "grp.cosets.product-formula",
+        "reason": "Proof A of the finite criterion uses |NH| = |N||H| / |N cap H|; the false statement on trivial intersection counts the product set <i><j> in Q_8 by it; the solution of Exercise 20(a) gets Q<x> = SL_2(F_3) from it before normality of Q is known."
+      },
+      {
+        "id": "grp.cosets.dedekind-law",
+        "reason": "The proof of the theorem on intermediate subgroups and the solution of Exercise 15(c) intersect the factorisation G = NH with a subgroup."
+      },
+      {
+        "id": "grp.cosets.index-two-normal",
+        "reason": "The example of D_4, the false statement on trivial intersection, the solutions of Exercises 5 and 8, and step 1 of Exercise 14 find normal subgroups of index 2 by it."
+      },
+      {
+        "id": "grp.homs.conjugation-automorphism",
+        "reason": "Part 1 of the main theorem uses that conjugation by h is an automorphism and that h maps to it homomorphically."
+      },
+      {
+        "id": "grp.homs.kernel-normal",
+        "reason": "The proof of the retraction criterion shows that the kernel of an idempotent endomorphism is normal."
+      },
+      {
+        "id": "grp.homs.first-isomorphism",
+        "reason": "Proof B of the unique factorisation theorem identifies G/N with H through the projection."
+      },
+      {
+        "id": "grp.homs.second-isomorphism",
+        "reason": "Proof A of the unique factorisation theorem reads H/(H cap N) ≅ HN/N; the theorem on intermediate subgroups uses that NL is a subgroup and that HM/M ≅ H/(H cap M); the proof of the theorem on iterated products uses part 1, that NA is a subgroup when N is normal."
+      },
+      {
+        "id": "grp.homs.aut-of-cyclic",
+        "reason": "The solution of Exercise 4 uses that Aut(C_q) has order q - 1."
+      },
+      {
+        "id": "grp.homs.aut-of-v4",
+        "reason": "The example of S_4 uses that Aut(V_4) has six elements."
+      },
+      {
+        "id": "grp.permutations.alternating-group",
+        "reason": "The pair, the example of S_n and the S_4 exercises use that A_n is a normal subgroup of index 2 consisting of the even permutations."
+      },
+      {
+        "id": "grp.permutations.conjugacy-is-cycle-type",
+        "reason": "The example of S_4 (and of A_4 inside it), the false statement on exact factorisations ((1 2)(1 2 3 4)(1 2)) and the solution of Exercise 18(c) conjugate a permutation by relabelling the entries of its cycles."
+      },
+      {
+        "id": "grp.actions.cauchy",
+        "reason": "The solutions of Exercises 9(c) and 20(b) use that a finite group whose order is divisible by a prime p has an element of order p."
+      },
+      {
+        "id": "grp.sylow.existence",
+        "reason": "The solution of Exercise 19 takes a Sylow 2-subgroup and a Sylow 3-subgroup of a group of order 12, and the solution of Exercise 7(d) a Sylow subgroup whose order is the index of N."
+      },
+      {
+        "id": "grp.sylow.conjugacy",
+        "reason": "The solution of Exercise 10(d) uses that the Sylow 2-subgroups of a finite group are conjugate, and the solution of Exercise 19(b) that a Sylow subgroup is normal exactly when it is the only one of its order."
+      },
+      {
+        "id": "grp.sylow.order-12",
+        "reason": "The solution of Exercise 19 quotes that a group of order 12 has a normal Sylow 2-subgroup or a normal Sylow 3-subgroup."
+      },
+      {
+        "id": "grp.linear.sl-normal-in-gl",
+        "reason": "The example of GL_n and Exercise 9 use that SL_n(F) is the kernel of the determinant."
+      },
+      {
+        "id": "grp.linear.centraliser-of-elementary-matrices",
+        "reason": "The solution of Exercise 9(b) uses that a matrix commuting with every elementary matrix is scalar."
+      },
+      {
+        "id": "grp.linear.unitriangular-normal-in-triangular",
+        "reason": "The example of triangular matrices and Exercise 10 use the upper triangular group B_n(F), its unitriangular subgroup and its diagonal subgroup."
+      },
+      {
+        "id": "grp.linear.affine-group",
+        "reason": "The example of affine maps is the case n = 1 of the affine group."
+      },
+      {
+        "id": "grp.linear.odd-orthogonal-groups-split",
+        "reason": "The example of O(n) quotes from this unit, which computes the centre of O(n) as well as proving the splitting, only that the centre of O(n) is {I, -I}; from that fact the example rederives the splitting for odd n."
+      },
+      {
+        "id": "grp.linear.euclidean-group-decomposition",
+        "reason": "The solution of Exercise 11 compares its decomposition f = t_a s with the one proved there."
+      },
+      {
+        "id": "grp.zoo.dn",
+        "reason": "The example of D_4 and Exercises 5, 6, 8 and 15 use the rotations and reflections of the dihedral groups and the rule s r s^-1 = r^-1."
+      },
+      {
+        "id": "grp.zoo.dn-centre",
+        "reason": "The solution of Exercise 8(c) uses that the centre of D_m for even m >= 4 is {e, r^(m/2)}."
+      },
+      {
+        "id": "grp.zoo.q8-subgroup-lattice",
+        "reason": "The non-examples, the false statements on Q_8 and Exercises 5, 14 and 17 use the six subgroups of Q_8, all non-trivial ones containing -1."
+      },
+      {
+        "id": "grp.zoo.s4-subgroups-of-order-6",
+        "reason": "The solution of Exercise 5 uses that the subgroups of order 6 of S_4 are the four point stabilisers."
+      },
+      {
+        "id": "grp.zoo.a4-normal-subgroups",
+        "reason": "The solution of Exercise 5 uses that the normal subgroups of A_4 are {e}, V_4 and A_4."
+      },
+      {
+        "id": "grp.zoo.s4",
+        "reason": "The example of S_4, the false statement on exact factorisations and the solution of Exercise 5 use the normal subgroups 1, V_4, A_4, S_4 of S_4."
+      },
+      {
+        "id": "grp.zoo.sl2-f3",
+        "reason": "Exercise 20 works in SL_2(F_3), of order 24."
+      },
+      {
+        "id": "grp.zoo.dic3",
+        "reason": "Exercise 19 names the dicyclic group of order 12 and describes it as C_3 by C_4 with a generator of C_4 inverting C_3."
+      },
+      {
+        "id": "grp.zoo.smallest-nonabelian-group",
+        "reason": "The false statement on non-simple groups uses that S_3 is the only non-abelian group of order less than 8, to show Q_8 is a smallest non-abelian witness."
+      },
+      {
+        "id": "grp.products.crt",
+        "reason": "The solution of Exercise 4 uses that C_q x C_p is cyclic for distinct primes p and q."
+      },
+      {
+        "id": "grp.products.centre-of-product",
+        "reason": "The closing remark of Exercise 8 uses that the centre of D_n x C_2 is Z(D_n) x C_2."
+      }
+    ],
+    "techniques": [
+      "tech.recognise-a-product-from-inside",
+      "tech.rewrite-to-a-normal-form",
+      "tech.compare-sizes-to-force-equality",
+      "tech.apply-dedekind-modular-law",
+      "tech.slide-across-the-diamond",
+      "tech.identify-a-quotient-by-a-surjection",
+      "tech.trap-a-commutator-in-two-normal-subgroups",
+      "tech.rule-out-a-complement-by-element-orders",
+      "tech.conjugate-by-relabelling",
+      "tech.transport-structure-along-an-isomorphism",
+      "tech.drop-a-hypothesis"
+    ],
+    "connections": [
+      {
+        "from": "grp.products.internal-direct-product",
+        "rel": "specialises",
+        "to": "grp.products.internal-semidirect-product",
+        "reason": "An internal semidirect product N ⋊ H in which the complement H is also normal is the internal direct product of N and H, and then the conjugation action is trivial (Exercise 3)."
+      },
+      {
+        "from": "grp.products.internal-semidirect-product",
+        "rel": "uses",
+        "to": "grp.products.semidirect-structure",
+        "reason": "The converse half of the theorem carries the structure theorem for N ⋊_φ H across an isomorphism onto G."
+      },
+      {
+        "from": "grp.products.semidirect-intermediate-subgroups",
+        "rel": "equivalent-to",
+        "to": "grp.products.complements-in-intermediate-and-quotient",
+        "reason": "Both say that a complement H of N gives the complement K cap H of N in any K containing N, and the complement HM/M of N/M in G/M; one is phrased with semidirect products, the other with complements."
+      },
+      {
+        "from": "grp.products.semidirect-by-retraction",
+        "rel": "contrasts-with",
+        "to": "grp.products.retraction-gives-direct-factor",
+        "reason": "An idempotent endomorphism whose image is the complement H and whose kernel is N gives only G = N ⋊ H; a homomorphism onto N that is the identity on N gives a normal complement, so a direct product."
+      },
+      {
+        "from": "grp.products.false-trivial-intersection-not-needed",
+        "rel": "contrasts-with",
+        "to": "grp.products.false-normal-and-product-suffice",
+        "reason": "Both drop the hypothesis of trivial intersection, one from the semidirect and one from the direct recognition theorem, with the same witness (Q_8 = <i><j>), and they fail differently. Here the multiplication map from N x|_phi H is still a surjective homomorphism and only injectivity is lost, so G is a quotient of N x|_phi H; there the map from H x K is not even a homomorphism, because two normal subgroups that meet in more than the identity need not commute."
+      },
+      {
+        "from": "grp.products.semidirect-finite-criterion",
+        "rel": "same-idea-as",
+        "to": "grp.products.coprime-normal-subgroups",
+        "reason": "Both reach NH = G from |N||H| = |G| and a trivial intersection, by the product formula."
+      },
+      {
+        "from": "grp.products.eg-s4-over-klein",
+        "rel": "illuminates",
+        "to": "grp.products.holomorph",
+        "reason": "The point stabiliser S_3 acts on V_4 through an isomorphism onto Aut(V_4), so S_4 is isomorphic to V_4 ⋊ Aut(V_4), the holomorph of V_4."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/internal_semidirect_product.py"
+      ],
+      "attack": {
+        "date": "2026-12-05",
+        "objections": 27,
+        "open": 0,
+        "note": "two rounds: round 1 read the whole lesson; round 2 the 24 changed units, the units with an error or gap in round 1, and the assumes list"
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 127,
+      "last": 133,
+      "text": "# Recognising a semidirect product inside a group\n\nThroughout, $G$ is a group with identity $e$. For a group $N$ and a homomorphism $\\varphi : H \\to \\operatorname{Aut}(N)$, the external semidirect product $N \\rtimes_\\varphi H$ is the set of pairs $(n, h)$ with the product $(n_1, h_1)(n_2, h_2) = (n_1\\, \\varphi_{h_1}(n_2),\\ h_1 h_2)$, where $\\varphi_h$ is the automorphism $\\varphi(h)$ ([[grp.products.semidirect-product]]). Inside it, $\\widehat{N} = \\lbrace (n, e) \\rbrace$ is normal and $\\widehat{H} = \\lbrace (e, h) \\rbrace$ is a subgroup ([[grp.products.semidirect-structure]]). For integers $n, m, t$ with $t$ a unit modulo $n$ and $t^m \\equiv 1 \\pmod n$, $C_n \\rtimes_t C_m$ is $\\mathbb{Z}/n \\rtimes \\mathbb{Z}/m$ with $(x, j)(y, k) = (x + t^j y,\\ j + k)$. Permutations compose right to left. This lesson asks the reverse question: given a group, how do we see that it is a semidirect product?\n\n## Two cases first"
+    },
+    {
+      "first": 170,
+      "last": 171,
+      "text": "## Statements"
+    },
+    {
+      "first": 259,
+      "last": 260,
+      "text": "## Proofs"
+    },
+    {
+      "first": 435,
+      "last": 436,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 548,
+      "last": 549,
+      "text": "## Exercises"
+    },
+    {
+      "first": 1079,
+      "last": 1155,
+      "text": "## Techniques in this lesson\n\n**[[tech.recognise-a-product-from-inside]]: find a normal subgroup and a subgroup that meets it only in the identity and fills out the group.** It is the main theorem of the lesson. Used in the examples of $S_n$, $S_4$, $A_4$, $D_4$, the linear groups and the affine group, and in Exercises 4, 5, 8, 10, 11, 19 and 20. Where else: [[grp.products.internal-direct-product]], when both factors are normal; [[grp.sylow.order-pq]]; [[grp.zoo.dicn-small-and-odd-cases]].\n\n**[[tech.compare-sizes-to-force-equality]]: prove one inclusion, or injectivity, and let the count give the rest.** Used in both proofs of the finite criterion, and through that criterion in every finite example. Where else: [[grp.cosets.product-formula]]; [[grp.products.coprime-normal-subgroups]].\n\n**[[tech.apply-dedekind-modular-law]]: intersect a factorisation with a subgroup containing one factor.** Used in the proof of [[grp.products.semidirect-intermediate-subgroups]] (three times) and in Exercises 12 and 15(c). Where else: [[grp.cosets.dedekind-law]]; [[grp.products.complements-in-intermediate-and-quotient]].\n\n**[[tech.slide-across-the-diamond]]: pass between $H/(H \\cap N)$ and $HN/N$.** Used in Proof A of unique factorisation and in part 2 of the theorem on intermediate subgroups. Where else: [[grp.homs.second-isomorphism]]; [[grp.products.quotient-of-internal-product]].\n\n**[[tech.identify-a-quotient-by-a-surjection]]: build a surjection and read the quotient off its kernel.** Used in Proof B of unique factorisation and in Exercise 9(b). Where else: [[grp.products.semidirect-structure]]; [[grp.products.direct-factor-quotient]].\n\n**[[tech.rewrite-to-a-normal-form]]: push every element into the shape $nh$ and multiply in that shape.** Used in the pair, in Exercises 1 and 18, and to record a complement in Exercise 21. Where else: [[grp.zoo.dn-normal-form]]; [[grp.products.metacyclic-construction]].\n\n**[[tech.trap-a-commutator-in-two-normal-subgroups]]: a commutator of elements of two normal subgroups lies in their intersection.** Used in Exercise 3 and, through the lemma, Exercise 9. Where else: [[grp.products.normal-trivial-intersection-commute]].\n\n**[[tech.rule-out-a-complement-by-element-orders]]: show that the elements a complement would need all lie in the normal subgroup.** Used in Exercises 5, 7(a)–(b), 14 and 20(b). Where else: [[grp.products.false-quotient-lifts-to-subgroup]]; [[grp.zoo.sl2-f3-no-subgroup-of-order-12]].\n\n**[[tech.conjugate-by-relabelling]]** in the example of $S_4$ and Exercise 18(c). **[[tech.drop-a-hypothesis]]**: the false statements on trivial intersection and on exact factorisations drop one hypothesis each of the recognition theorem; dropping $NH = G$ only replaces $G$ by the subgroup $NH$, by the same theorem. **[[tech.transport-structure-along-an-isomorphism]]** in part 3 of the recognition theorem, in the theorem on relabelling the factors ([[grp.products.semidirect-relabel-factors]]), which every example and exercise that names a semidirect product of abstract groups uses, and in Exercise 6(a).\n\nExercises 2, 13, 16 and 17 use none of these techniques, and the main move of Exercise 21 (multiply an identity over the whole group, then take an $m$-th root) is not in the registry; each says so in its solution, with what it uses instead.\n\n## Connections\n\n- **What the lesson uses.** The external semidirect product and its structure theorem ([[grp.products.semidirect-product]], [[grp.products.semidirect-structure]]), the unique representation lemma of the internal direct product ([[grp.products.unique-representation-iff-trivial-intersection]]), and from earlier clusters the product formula, Dedekind's law and the first and second isomorphism theorems ([[grp.cosets.product-formula]], [[grp.cosets.dedekind-law]], [[grp.homs.first-isomorphism]], [[grp.homs.second-isomorphism]]).\n- **What it specialises to.** When the complement is normal too, the internal semidirect product is the internal direct product ([[grp.products.internal-direct-product]]); Exercise 3 gives four equivalent forms of that condition, matching [[grp.products.semidirect-direct-iff-trivial-action]] for external products.\n- **What it is the same as.** The recognition theorem and the structure theorem of the external product are two directions of one equivalence: a group is a semidirect product, up to isomorphism, exactly when it has a normal subgroup with a complement. The theorem on intermediate subgroups and quotients is the same fact as [[grp.products.complements-in-intermediate-and-quotient]], stated with complements. The finite criterion is the semidirect form of [[grp.products.coprime-normal-subgroups]], by the same count.\n- **What it contrasts with.** The retraction criterion uses an idempotent endomorphism onto the complement and gives a semidirect product; a homomorphism onto the normal factor that is the identity on it gives a direct factor ([[grp.products.retraction-gives-direct-factor]]). Dropping the trivial intersection breaks the semidirect and the direct recognition theorems differently, with the same witness $Q_8 = \\langle i \\rangle \\langle j \\rangle$: the map from $N \\rtimes_\\varphi H$ stays a surjective homomorphism and only stops being injective, while the map from the direct product is not even a homomorphism, because normal subgroups that meet in more than the identity need not commute ([[grp.products.false-normal-and-product-suffice]]).\n- **What uses it.** Complements and split extensions ([[grp.products.complement]]); the families built as semidirect products ([[grp.products.dihedral-as-semidirect]], [[grp.products.sn-as-semidirect]], [[grp.products.affine-group]], [[grp.products.euclidean-group]]); the classifications of the groups of order $pq$ and of order $12$ ([[grp.sylow.order-pq]], [[grp.classification.order-12]]), each of which finds a normal Sylow subgroup and a complement and then quotes this theorem. The lemma that a group of order $12$ has a normal Sylow $2$-subgroup or a normal Sylow $3$-subgroup ([[grp.sylow.order-12]]) is not among them: its proof, by the action on the Sylow $3$-subgroups, does not use this lesson, and this lesson assumes it in Exercise 19(c). The Schur–Zassenhaus theorem ([[grp.solvable.schur-zassenhaus]]) also uses this lesson, so Exercise 7(d) cites it only as a later result. The example of $S_4$ shows $S_4 \\cong V_4 \\rtimes \\operatorname{Aut}(V_4)$, the holomorph of $V_4$ ([[grp.products.holomorph]]).\n- **What it is easily confused with.** A factorisation $G = HK$ with $H \\cap K = \\lbrace e \\rbrace$ and neither factor normal ([[grp.products.false-exact-factorisation-is-semidirect]]); a normal subgroup without a complement ([[grp.products.false-quotient-lifts-to-subgroup]]); and the idea that the group determines its normal factor ([[grp.products.eg-d4-two-ways]]). No connection was looked for outside group theory, apart from the remark in Exercise 16 on idempotent linear maps.\n\n## Check record\n\n**Attack, round 1.** An attacker read the whole lesson, recomputed its concrete claims with an independent brute-force script, and raised $20$ objections. All units present in round 1 are marked `attacked`. The theorem [[grp.products.semidirect-relabel-factors]] and its proof were added in answer to objection 5; they were examined in round 2 and are now marked `attacked`.\n\n1. `x.grp.products.internal-semidirect-product.16`, error. The answer E, C, B, D, A, F was not the only correct order: the statement already named $N$ and $H$, so E could move later (C, B, E, D, A, F and C, B, D, E, A, F were also valid). Fixed: the statement no longer names $N$ and $H$; line E introduces them, so it must come first; D now ends \"It remains to show that $NH = G$\" and A begins \"For this\", so A follows D directly; F continues A's element $g$. Exactly one order survives, and the solution derives it from these links.\n2. `x.grp.products.internal-semidirect-product.06` (Where else), error. \"Exercise 21 proves it when $N$ is abelian\" was false, as part (c) itself shows. Fixed: \"when $N$ is abelian of order coprime to its index\", with a note that (c) shows coprimality cannot simply be dropped.\n3. `x.grp.products.internal-semidirect-product.09` (b), gap. The forward direction showed only $K \\subseteq Z$ and never concluded $A = F^\\ast$. Fixed: added that $a \\mapsto a^n$ is a bijection of $F^\\ast$ mapping $A$ onto $F^\\ast$, so $A = F^\\ast$ and $K$ is the group of non-zero scalar matrices.\n4. `x.grp.products.internal-semidirect-product.20` (a), gap. Normality of $Q$ rested on a fact granted only in (b); the closure argument omitted that the eight matrices are distinct and that $-I$ is central. Fixed: (a) now lists the further products $jk = i$, $ki = j$, $kj = -i$, $ik = -j$, notes distinctness and centrality of $-I$, obtains $Q\\langle x \\rangle = SL_2(\\mathbb{F}_3)$ by the product formula without normality, and proves normality by conjugating by $x$ and by $Q$. The unused permission was removed from (b). The script asserts the new products, the distinctness and the action on $-i, -j, -k$.\n5. `x.grp.products.internal-semidirect-product.04`, and the same move in `grp.products.eg-sn-by-a-transposition`, `grp.products.eg-s4-over-klein`, `grp.products.eg-d4-two-ways` and Exercise 8(a), gap. Passing from $N \\rtimes_\\varphi H$ to $C_q \\rtimes_\\varphi C_p$ (and similar) needed a lemma stated nowhere. Fixed: added the theorem [[grp.products.semidirect-relabel-factors]] (isomorphisms $\\alpha$, $\\beta$ of the factors induce $N \\rtimes_\\varphi H \\cong N_0 \\rtimes_\\psi H_0$ with $\\psi_{\\beta(h)} = \\alpha \\varphi_h \\alpha^{-1}$) with a proof, and cited it, naming $\\alpha$ and $\\beta$, in those units and also in `grp.products.eg-gl-by-diagonal`, `grp.products.eg-affine-maps`, Exercise 11 and Exercise 20. In Exercise 4 the transported action is now called $\\psi$. The script checks one instance, $D_4 \\cong C_4 \\rtimes_{-1} C_2$ by $r^k s^j \\mapsto (k, j)$.\n6. Front matter `assumes`, gap. Units cited in proofs or solutions were missing. Fixed: added [[grp.zoo.smallest-nonabelian-group]], [[grp.products.crt]], [[grp.products.centre-of-product]] and [[grp.zoo.dic3]] with reasons. [[grp.products.complement]] belongs to a later lesson; the definition now says so (\"studied for their own sake in a later lesson; here the word only names $H$\") instead of citing it as the source of the term.\n7. Front matter `assumes` reasons, nit. Fixed: the reasons for the product formula (Exercise 14 removed; the false statement on trivial intersection named), Sylow conjugacy (Exercise 19(b) added), index two (now the example of $D_4$, the false statement on trivial intersection, Exercises 5, 8 and 14), conjugacy by relabelling (Exercise 18(c) and the false statement on exact factorisations added) and unique representation (Proof B of unique factorisation added). The reason for Sylow existence now also names Exercise 7(d).\n8. `grp.products.eg-orthogonal-by-a-reflection`, unclear. The citation of [[grp.linear.odd-orthogonal-groups-split]] for the centre of $O(n)$ looked mis-targeted or circular. Answered: the blueprint gives that unit as computing the centre of $O(n)$ as well as proving the splitting for odd $n$; the example takes only the centre from it and derives the splitting, which is not circular. The `assumes` reason now says this.\n9. `x.grp.products.internal-semidirect-product.07` (d), unclear. \"Two cases are within reach\" was not so: the first case ended by saying the needed subgroup is the content of the theorem; and \"Exercise 4 is the case $|G| = pq$\" was too broad. Fixed: the solution now says that, by the finite criterion and Lagrange's theorem, a complement exists exactly when $G$ has a subgroup of order $[G:N]$, and gives the case that is within reach: $[G:N]$ a prime power, where a Sylow subgroup has that order. This covers $|G| = pq$ in both orders, Exercise 4 being the case $|N| = q > p$. The attacker's suggested fix (Sylow's theorem supplies the subgroup when $N$ is a Sylow subgroup) was not used: then the subgroup needed has order coprime to $p$ and is not a Sylow subgroup in general.\n10. `grp.products.eg-no-decomposition`, unclear. \"A semidirect product in one way\" could be read as \"exactly one way\"; $SL_2(\\mathbb{F}_3)$ has four decompositions. Fixed: \"a semidirect product over one of its normal subgroups (its quaternion subgroup) but has another normal subgroup, its centre, with no complement\". The script asserts both halves.\n11. `grp.products.false-quotient-lifts-to-subgroup`, nit. \"The two most natural extra hypotheses\", while Exercise 7 tests four. Fixed.\n12. `grp.products.semidirect-intermediate-subgroups`, nit. \"The complement of $N/M$\" suggested uniqueness. Fixed: \"this complement $HM/M$ … $N/M$ may have other complements (Exercise 6)\".\n13. `x.grp.products.internal-semidirect-product.19`, nit. \"A reader may also find that the five groups are pairwise non-isomorphic\". Fixed: the non-isomorphism is now argued from invariants in the table (abelian or not, normality of each Sylow subgroup, type of the Sylow $2$-subgroups), and the script asserts that these invariants separate the five groups.\n14. `x.grp.products.internal-semidirect-product.20` (closing remark), nit. $SL_2(\\mathbb{F}_3)/Z \\cong A_4$ was asserted without reason. Fixed: proved from part 2 of the theorem on intermediate subgroups and the relabelling theorem, by matching $Q/Z$ with $V$ and $xZ$ with $c$. The script asserts that $q x^m \\mapsto \\alpha(qZ) c^m$ is a surjective homomorphism onto $A_4$ with kernel $Z$.\n15. `x.grp.products.internal-semidirect-product.05`, nit. The solution did not say why the reflection subgroups of $D_4$ are not normal. Fixed: $r s r^{-1} = r^2 s$ and $r(rs)r^{-1} = r^3 s$, asserted by the script with the list of normal subgroups.\n16. `x.grp.products.internal-semidirect-product.06`, nit. Marked `marking=rule` though part (a) is a proof. Fixed: the marking is now `judged`; parts (b) and (c) still have definite answers.\n17. `x.grp.products.internal-semidirect-product.11`, nit. The solution used $O = O(2)$, which the givens did not supply. Fixed: added to the givens that a linear isometry of $\\mathbb{R}^2$ is orthogonal, so $O = O(2)$.\n18. *Uses* lines, nit. Proof B of the recognition theorem, Proof B of unique factorisation and Proof B of the finite criterion omitted units they rely on. Fixed: added [[grp.cosets.normal-subgroup]], [[grp.homs.conjugation-automorphism]] and [[grp.products.semidirect-product-is-a-group]] to the first, [[grp.cosets.normal-subgroup]] to the second and [[grp.cosets.lagrange]] to the third.\n19. The marks `script` on Exercises 15, 19 and 20, unclear. These exercises contain general arguments (15(a), (c), (d); 19(b); 20(b), (c)) that no script checks. Answered: by section 8 of the format, `script` means every *concrete* claim in the unit is asserted, and these general arguments contain no concrete claim beyond those asserted (the witness in 15(b), the table of 19(a), the matrices, orders, action and normal subgroups of 20). The marks stay; the paragraph below now says exactly what the mark covers in these three units.\n20. Front matter `connections`, false-trivial-intersection-not-needed and false-normal-and-product-suffice, nit. The relation was `contrasts-with` while the reason said both fail \"for the same reason\". Fixed, and the old reason was also wrong in substance: in the direct case the map $H \\times K \\to G$ is not even a homomorphism, since normal subgroups that meet in more than the identity need not commute, while in the semidirect case the map from $N \\rtimes_\\varphi H$ stays a surjective homomorphism. The reason and the Connections section now state this contrast.\n\n**Attack, round 2.** A second attacker examined the $24$ units changed in round 1 (among them the units whose round-1 objection was an error or a gap, and the new theorem [[grp.products.semidirect-relabel-factors]] with its proof), the front matter, the Techniques and Connections sections and this record. It recomputed by brute force the products in $D_4$, the complement counts of Exercise 5, the matrix products and the action of $x$ in Exercise 20, the Sylow data of the five groups of order $12$, and Exercise 8(b), (c) for $D_{2n}$ with $n = 2, \\dots, 7$; all agreed with the lesson. It found the round-1 fixes present and correct and raised $7$ objections. All are resolved; no unit is disputed.\n\n1. Front matter `assumes` ([[grp.sylow.order-12]]) and the Connections section, unclear. The lesson assumed [[grp.sylow.order-12]] while Connections listed it among the units that use this lesson. Fixed: the blueprint gives [[grp.sylow.order-12]] as the lemma that a group of order $12$ has a normal Sylow $2$- or $3$-subgroup, proved by the action on the four Sylow $3$-subgroups, which does not use this lesson; so it stays in `assumes`. Connections now names the classification [[grp.classification.order-12]] as the user, beside [[grp.sylow.order-pq]], and says why [[grp.sylow.order-12]] is not one.\n2. Front matter `assumes` ([[grp.solvable.schur-zassenhaus]]), unclear. The lesson's own text placed the Schur–Zassenhaus theorem after it. Verified: the plan of the solvable cluster lists [[grp.products.internal-semidirect-product]] among the prerequisites of the Schur–Zassenhaus lesson, so assuming it here made a cycle. Fixed: removed from `assumes`; Exercise 7(d) now answers \"True, by a theorem proved in a later lesson\" and says that the theorem is not assumed here and that its proof uses this lesson; the part within reach (index a prime power) is still proved in the solution. Connections says the same.\n3. Front matter `assumes` reasons, nit. Fixed: the product formula now names Exercise 20(a); [[grp.products.internal-direct-product]] now names the Connections section, the front-matter connection and the solution of Exercise 4 (which passes from an internal to an external direct product), not Exercise 3; [[grp.zoo.s4]] now names Exercise 5, whose solution now cites it for the normal subgroups of $S_4$; the second isomorphism theorem now names its part 1 in the proof of the theorem on iterated products.\n4. `x.grp.products.internal-semidirect-product.08` (b), gap. To show $\\rho\\sigma \\notin E$ the solution ruled out only the reflections of $E$. Fixed: it now also rules out the rotations, since $\\rho\\sigma = \\rho^l$ would make $\\sigma = \\rho^{l-1}$ a rotation.\n5. `x.grp.products.internal-semidirect-product.06`, nit. The form `compute` did not fit part (a), a proof. Fixed: the form is now `prove` (marking `judged`, as since round 1); parts (b) and (c) keep their definite answers.\n6. Check record, nit. The paragraph on what `script` covers omitted Exercise 6(a), a general argument no script checks. Fixed: the paragraph below now says that in Exercise 6 the mark covers the answers to (b) and (c), and that 6(a) is checked by the attack only.\n7. `grp.products.eg-affine-maps`, nit. The example used an idempotent endomorphism without naming the theorem it applies. Fixed: it now cites the retraction criterion [[grp.products.semidirect-by-retraction]].\n\n**Script.** `checks/internal_semidirect_product.py` builds each finite group by closure from generators (permutations composed right to left, matrices over $\\mathbb{F}_3$ and $\\mathbb{F}_5$, and $C_n \\rtimes_t C_m$ by its rule), finds all subgroups, normal subgroups and complements by brute force, and asserts the concrete claims of the units marked `script`:\n\n- the pair (the factorisations in $S_3$ and $C_6$, the rule $c^{i + (-1)^j k} t^{j+l}$ on all $36$ products, the sample product);\n- the examples on $S_4$ and $A_4$ (the decompositions, $\\varphi_\\sigma(y_j) = y_{\\sigma(j)}$ for all six $\\sigma$, the action of $c$, faithfulness), on $D_4$ (both decompositions, the products of $r$ and $s$, the action of $s$ on $V$) and the non-examples $C_4$, $C_9$, $Q_8$;\n- the witnesses of the false statements on lifting quotients, trivial intersection, subgroups of a semidirect product and exact factorisations (including the normal subgroups of $S_4$);\n- the answers to Exercises 1, 5, 6, 10, 12, 13, 14, 15(b), 17, 18, 19 and 20, including the counts of complements and of their conjugacy classes, the five idempotent endomorphisms of $S_3$, and the action of $x$ on $Q_8$.\n\nIn Exercises 15, 19 and 20 the mark `script` covers the concrete claims only: the witness of 15(b); the table of 19(a), the invariants that separate the five groups, and the kernels of the actions in 19(c); and in 20 the products of $\\pm i, \\pm j, \\pm k$, the order and action of $x$, the normal subgroups, the absence of a complement of $Z$ and the isomorphism $SL_2(\\mathbb{F}_3)/Z \\cong A_4$. The general arguments 15(a), (c), (d), 19(b) and 20(b), (c) are checked by the attack only. The same holds for Exercise 6: its mark `script` covers the answers to (b) and (c), and the general argument 6(a) is checked by the attack only. The script also asserts the new concrete claims added in round 1 (objections 4, 5, 10, 13, 14 and 15).\n\nIt also checks instances only, which do not earn the mark `script`: the decomposition of $S_n$ for $n = 2, \\dots, 5$; for the false statement on non-simple groups, the concrete claims about $C_4$, $Q_8$, $S_3$ and $D_4$ (the unit also argues about all cyclic groups of prime-power order and about minimality, which no script checks); for Exercise 7, the witnesses $C_4$ and $Q_8$; and for the example of $GL_n$ and Exercise 9, the decomposition of $GL_2(\\mathbb{F}_3)$, that its only normal subgroup of order $2$ is $\\lbrace \\pm I \\rbrace \\subseteq SL_2(\\mathbb{F}_3)$, and that the centraliser of $SL_2(\\mathbb{F}_5)$ in $GL_2(\\mathbb{F}_5)$ is the scalars. The general statements, proofs and the solutions of Exercises 2, 3, 4, 8, 9, 11, 16 and 21 are not checked by any script."
+    }
+  ],
+  "units": [
+    "grp.products.pair-s3-and-c6-conjugation",
+    "grp.products.semidirect-decomposition",
+    "grp.products.internal-semidirect-product",
+    "grp.products.semidirect-relabel-factors",
+    "grp.products.semidirect-unique-factorisation",
+    "grp.products.semidirect-finite-criterion",
+    "grp.products.semidirect-by-retraction",
+    "grp.products.semidirect-intermediate-subgroups",
+    "grp.products.semidirect-iterated",
+    "grp.products.internal-semidirect-product.proof-move-h-past-n",
+    "grp.products.internal-semidirect-product.proof-by-universal-property",
+    "grp.products.semidirect-relabel-factors.proof-carry-the-twisted-rule",
+    "grp.products.semidirect-unique-factorisation.proof-second-isomorphism",
+    "grp.products.semidirect-unique-factorisation.proof-project-onto-h",
+    "grp.products.semidirect-finite-criterion.proof-count-the-product-set",
+    "grp.products.semidirect-finite-criterion.proof-injective-multiplication-map",
+    "grp.products.semidirect-by-retraction.proof-kernel-and-image",
+    "grp.products.semidirect-intermediate-subgroups.proof-dedekind-law",
+    "grp.products.semidirect-iterated.proof-check-the-three-conditions",
+    "grp.products.eg-sn-by-a-transposition",
+    "grp.products.eg-s4-over-klein",
+    "grp.products.eg-d4-two-ways",
+    "grp.products.eg-gl-by-diagonal",
+    "grp.products.eg-triangular-by-diagonal",
+    "grp.products.eg-affine-maps",
+    "grp.products.eg-orthogonal-by-a-reflection",
+    "grp.products.eg-no-decomposition",
+    "grp.products.false-quotient-lifts-to-subgroup",
+    "grp.products.false-trivial-intersection-not-needed",
+    "grp.products.false-nonsimple-groups-split",
+    "grp.products.false-subgroups-of-semidirect-split",
+    "grp.products.false-exact-factorisation-is-semidirect",
+    "x.grp.products.internal-semidirect-product.01",
+    "x.grp.products.internal-semidirect-product.02",
+    "x.grp.products.internal-semidirect-product.03",
+    "x.grp.products.internal-semidirect-product.04",
+    "x.grp.products.internal-semidirect-product.05",
+    "x.grp.products.internal-semidirect-product.06",
+    "x.grp.products.internal-semidirect-product.07",
+    "x.grp.products.internal-semidirect-product.08",
+    "x.grp.products.internal-semidirect-product.09",
+    "x.grp.products.internal-semidirect-product.10",
+    "x.grp.products.internal-semidirect-product.11",
+    "x.grp.products.internal-semidirect-product.12",
+    "x.grp.products.internal-semidirect-product.13",
+    "x.grp.products.internal-semidirect-product.14",
+    "x.grp.products.internal-semidirect-product.15",
+    "x.grp.products.internal-semidirect-product.16",
+    "x.grp.products.internal-semidirect-product.17",
+    "x.grp.products.internal-semidirect-product.18",
+    "x.grp.products.internal-semidirect-product.19",
+    "x.grp.products.internal-semidirect-product.20",
+    "x.grp.products.internal-semidirect-product.21"
+  ]
+}

@@ -1,0 +1,59 @@
+id: x.grp.sylow.normalisers-and-inheritance.19.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  (a) From [[grp.sylow.eg-inheritance-in-s4]], Exercise 1, and Exercise 8, as triples $(n_p(N), n_p(G/N), n_p(G))$:
+
+  | $G$, $N$ | $p = 2$ | $p = 3$ |
+  |---|---|---|
+  | $S_4$, $A_4$ | $(1, 1, 3)$ | $(4, 1, 4)$ |
+  | $S_4$, $V_4$ | $(1, 3, 3)$ | $(1, 1, 4)$ |
+  | $D_6$, centre | $(1, 3, 3)$ | $(1, 1, 1)$ |
+  | $S_3$, $A_3$ | $(1, 1, 3)$ | $(1, 1, 1)$ |
+
+  (b) Not always: for $S_4$ and $V_4$ with $p = 3$, $1 \cdot 1 \ne 4$. In every row the product $n_p(N) \, n_p(G/N)$ divides $n_p(G)$. Conjecture: $n_p(N) \, n_p(G/N)$ divides $n_p(G)$. The script checks it for every normal subgroup of fourteen groups of order at most $60$.
+
+  (c) Let $P \in \operatorname{Syl}_p(G)$ and $Q = P \cap N \in \operatorname{Syl}_p(N)$. By the counting theorem and Exercise 15,
+
+  $$n_p(G) = [G : N_G(P)] = [G : N \, N_G(P)] \, [N \, N_G(P) : N_G(P)] = n_p(G/N) \, [N \, N_G(P) : N_G(P)] .$$
+
+  By the product formula, $[N \, N_G(P) : N_G(P)] = |N| / |N \cap N_G(P)| = [N : N_N(P)]$. An element of $N$ that normalises $P$ normalises $P \cap N = Q$, so $N_N(P) \le N_N(Q)$, and
+
+  $$[N : N_N(P)] = [N : N_N(Q)] \, [N_N(Q) : N_N(P)] = n_p(N) \, [N_N(Q) : N_N(P)] ,$$
+
+  by the counting theorem in $N$. Altogether
+
+  $$n_p(G) = n_p(G/N) \cdot n_p(N) \cdot [N_N(P \cap N) : N_N(P)] ,$$
+
+  so $n_p(N) \, n_p(G/N)$ divides $n_p(G)$.
+
+  (d) Equality holds exactly when $N_N(P \cap N) = N_N(P)$: every element of $N$ that normalises $P \cap N$ normalises $P$. In $S_4$ with $N = V_4$ and $p = 3$, $P \cap N$ is trivial, so $N_N(P \cap N) = V_4$, while $N_N(P) = V_4 \cap N_{S_4}(P)$ is trivial, since $N_{S_4}(P)$ is the copy of $S_3$ fixing a point and meets $V_4$ only in $e$; the extra factor is $4$. Equality holds when $P \le N$, because then $P \cap N = P$. It also holds when $N \le P$, for instance when $N$ is a $p$-group ([[grp.sylow.p-core]]): then $P \cap N = N$, so $N_N(P \cap N) = N$, and $N \le P \le N_G(P)$ gives $N_N(P) = N$ as well. A reader may also find that $n_p(N)$ and $n_p(G/N)$ separately divide $n_p(G)$, which is parts (c) of the two theorems, or look for the analogous statement for an arbitrary subgroup $H$ and find that it fails ([[grp.sylow.false-sylow-count-divides]]).
+source:
+  path: lessons/groups/sylow/04-normalisers-and-inheritance.md
+  first: 953
+  last: 999
+solves: x.grp.sylow.normalisers-and-inheritance.19
+techniques:
+- atom: tech.follow-a-sylow-into-subgroup-or-quotient
+  citation: '[[tech.tabulate-and-guess]], [[tech.frattini-argument]], [[tech.follow-a-sylow-into-subgroup-or-quotient]].'
+- atom: tech.frattini-argument
+  citation: '[[tech.tabulate-and-guess]], [[tech.frattini-argument]], [[tech.follow-a-sylow-into-subgroup-or-quotient]].'
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.tabulate-and-guess]], [[tech.frattini-argument]], [[tech.follow-a-sylow-into-subgroup-or-quotient]].'
+references:
+- grp.sylow.counting-mod-higher-power
+- grp.sylow.eg-inheritance-in-s4
+- grp.sylow.false-sylow-count-divides
+- grp.sylow.p-core
+- grp.sylow.sylow-of-normal-subgroup
+- grp.sylow.sylow-of-quotient
+- tech.follow-a-sylow-into-subgroup-or-quotient
+- tech.frattini-argument
+- tech.tabulate-and-guess
+annotations:
+  technique_note:
+  - '[[tech.tabulate-and-guess]], [[tech.frattini-argument]], [[tech.follow-a-sylow-into-subgroup-or-quotient]].'
+  related_uses:
+  - The two separate divisibilities are [[grp.sylow.sylow-of-normal-subgroup]] (c) and [[grp.sylow.sylow-of-quotient]]
+    (c); a table and a conjecture are also how [[grp.sylow.counting-mod-higher-power]] is reached.

@@ -1,0 +1,15 @@
+id: grp.foundations.false-lattice-determines-group.witness
+kind: witness
+cluster: foundations
+status: draft
+body: |-
+  The groups $C_2$ and $C_3$ (the residues modulo $2$ and modulo $3$ under addition): each has exactly two subgroups, $\lbrace 0 \rbrace$ and itself, so both lattices are a chain of two elements, and the groups have different orders. A witness in which neither lattice is a chain: $S_3$ and $C_3 \times C_3$, the pairs of residues modulo $3$ under addition in each coordinate. The subgroups of $S_3$ are $\lbrace e \rbrace$, the three subgroups of order $2$, the subgroup of order $3$, and $S_3$ ([[grp.foundations.eg-subgroups-of-small-groups]]): a bottom, four subgroups none containing another, and a top. In $C_3 \times C_3$ every non-zero element $v$ has order $3$, since $3v = 0$, so $\langle v \rangle = \lbrace 0, v, 2v \rbrace$; the eight non-zero elements fall into four such subgroups, two non-zero elements to each, and a subgroup containing two non-zero elements from different ones of these contains everything (Exercise 12 with $p = 3$). So its lattice is also a bottom, four in the middle, and a top. Any bijection matching bottoms, tops and the four middle subgroups is an order isomorphism. The groups have orders $6$ and $9$.
+
+  *Where the argument fails.* The lattice records which subgroups contain which, and nothing about how many elements a subgroup has or how elements multiply. The argument of the pair used the lattice together with the sizes of the subgroups.
+source:
+  path: lessons/groups/foundations/09-subgroup-lattice.md
+  first: 493
+  last: 501
+refutes: grp.foundations.false-lattice-determines-group
+references:
+- grp.foundations.eg-subgroups-of-small-groups

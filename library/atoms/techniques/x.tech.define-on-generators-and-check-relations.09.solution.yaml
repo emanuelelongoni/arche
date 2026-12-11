@@ -1,0 +1,45 @@
+id: x.tech.define-on-generators-and-check-relations.09.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* A homomorphism out of $Q_8$ into a concrete group is wanted, and $Q_8$ has a presentation with three relators: choose two matrices and check three equations. The relators also say what to look for: $A^2 = B^2$ of order $2$ suggests $A^2 = B^2 = -I$, and then $B A B^{-1} = A^{-1} = -A$ says that $A$ and $B$ anticommute. Injectivity is a separate matter and will need a fact about $Q_8$.
+
+  **Answer.** One choice (there are others) is
+
+  $$A = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}, \qquad B = \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}.$$
+
+  Both have determinant $1$ in $\mathbb{F}_3$: $\det A = 0 - (-1) = 1$ and $\det B = -1 - 1 = -2 = 1$.
+
+  *The relators of $Q_8 = \langle a, b \mid a^4,\ a^2 = b^2,\ b a b^{-1} = a^{-1} \rangle$ at $a \mapsto A$, $b \mapsto B$.*
+
+  $$A^2 = \begin{pmatrix} -1 & 0 \\ 0 & -1 \end{pmatrix} = -I, \qquad B^2 = \begin{pmatrix} 2 & 0 \\ 0 & 2 \end{pmatrix} = -I \quad (2 = -1 \text{ in } \mathbb{F}_3).$$
+
+  So $A^4 = (-I)^2 = I$ and $A^2 = B^2$. Since $A \cdot (-A) = -A^2 = I$, we have $A^{-1} = -A$, and
+
+  $$BA = \begin{pmatrix} 1 & -1 \\ -1 & -1 \end{pmatrix}, \qquad A^{-1} B = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix} \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix} = \begin{pmatrix} 1 & -1 \\ -1 & -1 \end{pmatrix}.$$
+
+  So $BA = A^{-1} B$, that is, $B A B^{-1} = A^{-1}$. All three relations hold, and by [[grp.free.von-dyck]] there is a homomorphism $\varphi \colon Q_8 \to SL_2(\mathbb{F}_3)$ with $\varphi(i) = A$ and $\varphi(j) = B$.
+
+  *Injectivity.* Every element of $Q_8$ other than $\pm 1$ has square $-1$. So every subgroup of $Q_8$ other than $\lbrace 1 \rbrace$ contains $-1$: it contains some $g \ne 1$, and either $g = -1$ or $g^2 = -1$. The kernel of $\varphi$ is a subgroup, and it does not contain $-1$, because $\varphi(-1) = \varphi(i)^2 = A^2 = -I \ne I$. So the kernel is $\lbrace 1 \rbrace$ and $\varphi$ is injective.
+source:
+  path: lessons/techniques/define-on-generators-and-check-relations.md
+  first: 431
+  last: 462
+solves: x.tech.define-on-generators-and-check-relations.09
+techniques:
+- atom: tech.define-on-generators-and-check-relations
+  citation: '[[tech.define-on-generators-and-check-relations]].'
+references:
+- grp.free.quaternion-presentation
+- grp.free.von-dyck
+- grp.zoo.q8
+- grp.zoo.sl2-f3
+- tech.define-on-generators-and-check-relations
+annotations:
+  technique_note:
+  - '[[tech.define-on-generators-and-check-relations]].'
+  related_uses:
+  - '[[grp.zoo.sl2-f3]], where the image of this homomorphism is the subgroup of order $8$ of the group
+    $SL_2(\mathbb{F}_3)$ of order $24$; [[grp.free.quaternion-presentation]], which uses complex matrices
+    in the same way; [[grp.zoo.q8]].'

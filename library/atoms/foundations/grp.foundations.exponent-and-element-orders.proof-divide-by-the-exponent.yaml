@@ -1,0 +1,44 @@
+id: grp.foundations.exponent-and-element-orders.proof-divide-by-the-exponent
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof of the theorem on the exponent and the orders.**
+
+  *Idea.* The integers $k$ with $x^k = e$ for all $x$ are closed under subtraction of multiples of one another, so division with remainder by the least positive one leaves remainder $0$. The rest compares two numbers that each divide the other.
+
+  *Part 1.* Let $n = \exp(G)$. If $k = nt$ then $x^k = (x^n)^t = e$ for all $x$. Conversely let $x^k = e$ for all $x \in G$, and divide: $k = qn + r$ with $0 \le r < n$. Then $x^r = x^k (x^n)^{-q} = e$ for all $x \in G$. If $r$ were positive it would be a positive integer smaller than $n$ with $x^r = e$ for all $x$, against the choice of $n$. So $r = 0$ and $n$ divides $k$. For the last sentence: $x^n = e$ says that $x$ has finite order and that $|x|$ divides $n$ ([[grp.foundations.order-of-element]]).
+
+  *Part 2.* If $G$ has finite exponent $n$, then by part 1 every element has finite order, and every order is one of the finitely many divisors of $n$. Conversely, suppose every element has finite order and the set of orders is finite, and let $\ell$ be the least common multiple of the orders. For each $x$, $|x|$ divides $\ell$, so $x^\ell = e$. So $G$ has finite exponent $n$, and by part 1, $n$ divides $\ell$. On the other hand every order $|x|$ divides $n$, by part 1, so $n$ is a common multiple of all the orders and $\ell$ divides $n$. Hence $n = \ell$. This also proves the formula when $G$ is known to have finite exponent, since then the set of orders is finite.
+
+  *Part 3.* Let $G$ be finite. Every element has finite order, at most $|G|$ ([[grp.foundations.finite-group-is-torsion]]), so only finitely many orders occur, and part 2 applies. By [[grp.foundations.order-divides-group-order]], every order divides $|G|$, so $|G|$ is a common multiple of the orders and their least common multiple $\exp(G)$ divides $|G|$.
+
+  *Part 4.* Let $n = \exp(G)$ and $H \le G$. Every $x \in H$ is an element of $G$, so $x^n = e$. So $H$ has finite exponent, and by part 1 applied to the group $H$ and the integer $k = n$, $\exp(H)$ divides $n$. $\blacksquare$
+source:
+  path: lessons/groups/foundations/13-coprime-orders.md
+  first: 415
+  last: 430
+cited_uses:
+- atom: grp.foundations.finite-group-is-torsion
+  citation: '[[grp.foundations.order-of-element]], [[grp.foundations.finite-group-is-torsion]], [[grp.foundations.order-divides-group-order]];
+    the fact that a common multiple is a multiple of the least common multiple.'
+- atom: grp.foundations.order-divides-group-order
+  citation: '[[grp.foundations.order-of-element]], [[grp.foundations.finite-group-is-torsion]], [[grp.foundations.order-divides-group-order]];
+    the fact that a common multiple is a multiple of the least common multiple.'
+- atom: grp.foundations.order-of-element
+  citation: '[[grp.foundations.order-of-element]], [[grp.foundations.finite-group-is-torsion]], [[grp.foundations.order-divides-group-order]];
+    the fact that a common multiple is a multiple of the least common multiple.'
+legacy_target: grp.foundations.exponent-and-element-orders
+references:
+- grp.foundations.finite-group-is-torsion
+- grp.foundations.order-divides-group-order
+- grp.foundations.order-of-element
+- tech.take-least-exponent-and-divide
+annotations:
+  uses_note:
+  - '[[grp.foundations.order-of-element]], [[grp.foundations.finite-group-is-torsion]], [[grp.foundations.order-divides-group-order]];
+    the fact that a common multiple is a multiple of the least common multiple.'
+  packaging:
+  - 'Direct. Part 1 is [[tech.take-least-exponent-and-divide]], the same argument that proves the criterion
+    for the order of one element. Only one proof is given: proving part 2 first and reading part 1 off
+    the properties of the least common multiple would be the same idea in a different order.'

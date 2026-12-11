@@ -1,0 +1,17 @@
+id: grp.foundations.eg-powers-of-a-sixth-root-of-unity
+kind: example
+cluster: foundations
+status: draft
+body: |-
+  **Example (the powers of a root of unity).** Let $\omega = \cos(2\pi/6) + i \sin(2\pi/6)$, a complex number with $\omega^6 = 1$ and $\omega^k \ne 1$ for $1 \le k \le 5$; so $|\omega| = 6$ in $\mathbb{C}^{\ast}$. By [[grp.foundations.powers-form-a-subgroup]], $\langle \omega \rangle = \lbrace 1, \omega, \omega^2, \omega^3, \omega^4, \omega^5 \rbrace$, six elements, although the listing $\omega^k$, $k \in \mathbb{Z}$, names each of them infinitely often: $\omega^{k} = \omega^{k+6}$. Its subgroups of powers are
+
+  $$\langle \omega^2 \rangle = \langle \omega^4 \rangle = \lbrace 1, \omega^2, \omega^4 \rbrace, \qquad \langle \omega^3 \rangle = \lbrace 1, -1 \rbrace, \qquad \langle \omega^5 \rangle = \langle \omega \rangle, \qquad \langle \omega^0 \rangle = \lbrace 1 \rbrace ,$$
+
+  with $\omega^3 = -1$. So $\langle \omega^2 \rangle$ is a proper subgroup of $\langle \omega \rangle$, while for $\eta = \omega^2$, of order $3$, $\langle \eta^2 \rangle = \langle \omega^4 \rangle = \langle \eta \rangle$: squaring loses nothing when the order is odd, as [[grp.foundations.powers-of-a-power]] predicts. In $\mathbb{Q}^{\ast}$, by contrast, $\langle 2 \rangle = \lbrace 2^k : k \in \mathbb{Z} \rbrace = \lbrace \dots, \tfrac14, \tfrac12, 1, 2, 4, \dots \rbrace$ is infinite, and $\langle 4 \rangle$ is a proper subgroup of it, as $2 \notin \langle 4 \rangle$.
+source:
+  path: lessons/groups/foundations/07-subgroups.md
+  first: 427
+  last: 433
+references:
+- grp.foundations.powers-form-a-subgroup
+- grp.foundations.powers-of-a-power

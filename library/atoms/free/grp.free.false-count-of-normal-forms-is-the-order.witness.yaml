@@ -1,0 +1,17 @@
+id: grp.free.false-count-of-normal-forms-is-the-order.witness
+kind: witness
+cluster: free
+status: draft
+body: |-
+  Case 2 of the pair: $a^3 = b^3 = e$ and $ba = a^2 b$. The nine words $a^i b^j$ with $0 \le i, j \le 2$ are normal forms, but $a = b^3 a b^{-3} = a^{2^3} = a^8$, so $a^7 = e$; with $a^3 = e$ and $\gcd(7, 3) = 1$ this forces $a = e$. The group specified is $C_3$.
+
+  *Where the argument fails.* [[grp.free.normal-forms-bound-order]] gives only an upper bound. Different normal forms can have equal values in every group satisfying the relations, and the lower bound needs a model, as in [[grp.free.model-gives-lower-bound]]. For recipes of this shape the test is $t^n \equiv 1 \pmod m$ ([[grp.free.metacyclic-by-generators]]); here $2^3 = 8 \not\equiv 1 \pmod 3$.
+source:
+  path: lessons/groups/free/01-words-and-relations.md
+  first: 510
+  last: 518
+refutes: grp.free.false-count-of-normal-forms-is-the-order
+references:
+- grp.free.metacyclic-by-generators
+- grp.free.model-gives-lower-bound
+- grp.free.normal-forms-bound-order

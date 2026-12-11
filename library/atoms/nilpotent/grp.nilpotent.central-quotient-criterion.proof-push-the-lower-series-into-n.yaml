@@ -1,0 +1,37 @@
+id: grp.nilpotent.central-quotient-criterion.proof-push-the-lower-series-into-n
+kind: proof
+cluster: nilpotent
+status: draft
+body: |-
+  **Proof B of the criterion: the lower series falls into $N$.**
+
+  *Idea.* If $G/N$ has class $c$, the term $\gamma_{c+1}(G)$ is invisible modulo $N$, so it lies in $N$, which is central; one more commutator kills it.
+
+  *Part 1.* By [[grp.nilpotent.series-terms-characteristic]], $\gamma_{c+1}(G) N / N = \gamma_{c+1}(G/N)$, which is trivial because $G/N$ has class $c$. So $\gamma_{c+1}(G) \le N \le Z(G)$. Then
+
+  $$\gamma_{c+2}(G) = [\gamma_{c+1}(G), G] \le [Z(G), G] = \lbrace e \rbrace ,$$
+
+  and $G$ has class at most $c + 1$.
+
+  *Part 2.* As in Proof A: one direction is [[grp.nilpotent.closure-properties]]; the other is part 1 with $N = Z(G)$; and for $G$ of class $c \ge 1$, part 1 gives that the class of $G/Z(G)$ is at least $c - 1$, while $\gamma_c(G) \le Z(G)$ gives $\gamma_c(G/Z(G)) = \gamma_c(G) Z(G)/Z(G)$ trivial, so it is at most $c - 1$. $\blacksquare$
+source:
+  path: lessons/groups/nilpotent/02-nilpotent-groups.md
+  first: 252
+  last: 269
+cited_uses:
+- atom: grp.nilpotent.closure-properties
+  citation: '[[grp.nilpotent.series-terms-characteristic]], [[grp.nilpotent.closure-properties]], [[grp.nilpotent.nilpotent-group]].'
+- atom: grp.nilpotent.nilpotent-group
+  citation: '[[grp.nilpotent.series-terms-characteristic]], [[grp.nilpotent.closure-properties]], [[grp.nilpotent.nilpotent-group]].'
+- atom: grp.nilpotent.series-terms-characteristic
+  citation: '[[grp.nilpotent.series-terms-characteristic]], [[grp.nilpotent.closure-properties]], [[grp.nilpotent.nilpotent-group]].'
+legacy_target: grp.nilpotent.central-quotient-criterion
+references:
+- grp.nilpotent.closure-properties
+- grp.nilpotent.nilpotent-group
+- grp.nilpotent.series-terms-characteristic
+annotations:
+  uses_note:
+  - '[[grp.nilpotent.series-terms-characteristic]], [[grp.nilpotent.closure-properties]], [[grp.nilpotent.nilpotent-group]].'
+  packaging:
+  - Direct.

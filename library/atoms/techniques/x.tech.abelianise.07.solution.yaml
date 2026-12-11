@@ -1,0 +1,27 @@
+id: x.tech.abelianise.07.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* "Infinite" is a lower bound for a presented group. There are three generators and only two relators, so the abelianisation is likely to have a factor $\mathbb{Z}$; find it.
+
+  The exponent-sum vectors, in the order $(a, b, c)$, are $(0, 0, 1)$ for the first relator and $(1, 0, 0)$ for the second. So a homomorphism to an abelian group $A$, written additively, is a triple $(x, y, z)$ with $z = 0$ and $x = 0$; $y$ is free. Take $A = \mathbb{Z}$, $a \mapsto 0$, $b \mapsto 1$, $c \mapsto 0$: the first relator goes to $0 + 1 - 0 - 1 + 0 = 0$, the second to $1 + 0 - 1 - 0 + 0 = 0$. By [[grp.free.von-dyck]] this defines a homomorphism $G \to \mathbb{Z}$, onto because $b \mapsto 1$. So $G$ is infinite, and $b$ has infinite order. In fact $G^{\mathrm{ab}} \cong \mathbb{Z}$.
+source:
+  path: lessons/techniques/abelianise.md
+  first: 390
+  last: 405
+solves: x.tech.abelianise.07
+techniques:
+- atom: tech.abelianise
+  citation: '[[tech.abelianise]].'
+references:
+- grp.free.positive-deficiency-infinite
+- grp.free.von-dyck
+- tech.abelianise
+- tech.abelianise.eg-trefoil-group-is-infinite
+annotations:
+  technique_note:
+  - '[[tech.abelianise]].'
+  related_uses:
+  - '[[grp.free.positive-deficiency-infinite]], the general statement for fewer relators than generators;
+    [[tech.abelianise.eg-trefoil-group-is-infinite]]; Exercise 12, where the same attempt fails.'

@@ -1,0 +1,39 @@
+id: grp.permutations.centraliser-of-permutation.proof-divide-by-the-class-size
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  **Proof B of part 1: divide the order of the group by the size of the class.**
+
+  *Idea.* The conjugates of $\tau$ correspond to the left cosets of its centraliser, and the conjugates of $\tau$ are known: they are all the permutations of its cycle type, which have already been counted.
+
+  By [[grp.cosets.class-size-is-index]] (the coset description in part 3 of [[grp.permutations.conjugacy-is-cycle-type]] is the same fact), the class of $\tau$ has $[S_n : C_{S_n}(\tau)]$ elements, which is $n! / |C_{S_n}(\tau)|$ by Lagrange's theorem ([[grp.cosets.lagrange]]). By [[grp.permutations.conjugacy-is-cycle-type]] the class of $\tau$ is the set of all permutations with the cycle type of $\tau$, and by [[grp.permutations.count-by-cycle-type]] there are $n! / \prod_i i^{m_i} m_i!$ of them. Equating the two expressions for the size of the class gives $|C_{S_n}(\tau)| = \prod_i i^{m_i} m_i!$. $\blacksquare$
+source:
+  path: lessons/groups/permutations/03-conjugacy.md
+  first: 264
+  last: 275
+cited_uses:
+- atom: grp.cosets.class-size-is-index
+  citation: '[[grp.cosets.class-size-is-index]], [[grp.cosets.lagrange]], [[grp.permutations.conjugacy-is-cycle-type]],
+    [[grp.permutations.count-by-cycle-type]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.cosets.class-size-is-index]], [[grp.cosets.lagrange]], [[grp.permutations.conjugacy-is-cycle-type]],
+    [[grp.permutations.count-by-cycle-type]].'
+- atom: grp.permutations.conjugacy-is-cycle-type
+  citation: '[[grp.cosets.class-size-is-index]], [[grp.cosets.lagrange]], [[grp.permutations.conjugacy-is-cycle-type]],
+    [[grp.permutations.count-by-cycle-type]].'
+- atom: grp.permutations.count-by-cycle-type
+  citation: '[[grp.cosets.class-size-is-index]], [[grp.cosets.lagrange]], [[grp.permutations.conjugacy-is-cycle-type]],
+    [[grp.permutations.count-by-cycle-type]].'
+legacy_target: grp.permutations.centraliser-of-permutation
+references:
+- grp.cosets.class-size-is-index
+- grp.cosets.lagrange
+- grp.permutations.conjugacy-is-cycle-type
+- grp.permutations.count-by-cycle-type
+annotations:
+  uses_note:
+  - '[[grp.cosets.class-size-is-index]], [[grp.cosets.lagrange]], [[grp.permutations.conjugacy-is-cycle-type]],
+    [[grp.permutations.count-by-cycle-type]].'
+  packaging:
+  - 'Direct: count one set in two ways.'

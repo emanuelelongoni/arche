@@ -1,0 +1,43 @@
+id: x.grp.abelian.characters.16.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  *Products in either place.* Let $A, B, C$ be abelian groups. Restriction to the two factors gives a bijection $\mathrm{Hom}(A \times B, C) \to \mathrm{Hom}(A, C) \times \mathrm{Hom}(B, C)$, with inverse $(\alpha, \beta) \mapsto ((a, b) \mapsto \alpha(a)\beta(b))$; the proof of [[grp.abelian.dual-of-product]] goes through word for word with $C$ in place of $\mathbb{C}^\times$, since it used only that the target is abelian. And taking components gives a bijection $\mathrm{Hom}(A, B \times C) \to \mathrm{Hom}(A, B) \times \mathrm{Hom}(A, C)$: a map into a product is a homomorphism exactly when both its components are. So $|\mathrm{Hom}|$ is multiplicative over finite direct products in each place.
+
+  *Cyclic groups.* A homomorphism $C_m \to C_n$ is fixed by the image $y$ of a generator, which must satisfy $y^m = e$, and every such $y$ works (as in the proof of [[grp.abelian.dual-of-cyclic]]). So $|\mathrm{Hom}(C_m, C_n)| = |C_n[m]| = \gcd(m, n)$ by [[grp.abelian.size-of-killed-subgroup]] with one factor. This is symmetric in $m$ and $n$.
+
+  *In general.* By [[grp.abelian.p-group-product-of-cyclics]], $G \cong C_{m_1} \times \cdots \times C_{m_r}$ and $H \cong C_{n_1} \times \cdots \times C_{n_s}$, and isomorphic groups have the same number of homomorphisms to and from a given group (compose with the isomorphism). So
+
+  $$|\mathrm{Hom}(G, H)| = \prod_{k=1}^{r} \prod_{l=1}^{s} \gcd(m_k, n_l) = |\mathrm{Hom}(H, G)| . \qquad \blacksquare$$
+
+  *Without commutativity.* $|\mathrm{Hom}(C_2, S_3)| = 4$: the generator can go to $e$ or to any of the three transpositions. $|\mathrm{Hom}(S_3, C_2)| = 2$: the argument of [[grp.abelian.false-dual-has-order-of-group-nonabelian]] applies with $C_2$ in place of $\mathbb{C}^\times$.
+
+  With $H = \mu_N$ for $N$ a multiple of the exponent of $G$, $\mathrm{Hom}(G, H) = \widehat{G}$, and the equality reads $|\widehat{G}| = |\mathrm{Hom}(C_N, G)| = |G[N]| = |G|$, a third count of the dual.
+source:
+  path: lessons/groups/abelian/08-characters.md
+  first: 993
+  last: 1016
+solves: x.grp.abelian.characters.16
+techniques:
+- atom: tech.map-into-a-product-by-components
+  citation: '[[tech.map-into-a-product-by-components]], [[tech.pin-down-a-map-by-generator-images]].'
+- atom: tech.pin-down-a-map-by-generator-images
+  citation: '[[tech.map-into-a-product-by-components]], [[tech.pin-down-a-map-by-generator-images]].'
+references:
+- grp.abelian.dual-of-cyclic
+- grp.abelian.dual-of-product
+- grp.abelian.false-dual-has-order-of-group-nonabelian
+- grp.abelian.p-group-product-of-cyclics
+- grp.abelian.size-of-killed-subgroup
+- grp.homs.aut-of-cyclic
+- grp.products.crt
+- grp.products.goursat
+- tech.map-into-a-product-by-components
+- tech.pin-down-a-map-by-generator-images
+annotations:
+  technique_note:
+  - '[[tech.map-into-a-product-by-components]], [[tech.pin-down-a-map-by-generator-images]].'
+  related_uses:
+  - Splitting a homomorphism into or out of a product is used in [[grp.products.crt]] and [[grp.products.goursat]];
+    counting homomorphisms out of a cyclic group by the possible images of a generator is [[grp.homs.aut-of-cyclic]].

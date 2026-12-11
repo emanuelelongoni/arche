@@ -1,0 +1,25 @@
+id: grp.pgroups.subgroups-of-every-order.proof-through-the-whole-centre.comparison
+kind: comparison
+cluster: pgroups
+status: draft
+body: |-
+  **Comparing the two proofs.** Both pull back from a quotient by a central subgroup, so by the standard of this library they share their main idea; they differ in which central subgroup they divide by, and that changes what they need and what they show.
+
+  - Proof A divides by the smallest possible central subgroup, of order $p$. It needs nothing about abelian groups, uses plain induction (the exponent drops by one), and is the template for many later proofs in this cluster ([[tech.induct-through-the-centre]]).
+  - Proof B divides by the largest central subgroup. It needs strong induction, because the exponent drops by $c$, and it needs the abelian lemma; that lemma is proved by Proof A's step with $A$ in place of $G$, so Proof B does not avoid Proof A's idea, it moves it into the abelian case. In exchange it says where the normal subgroups can be found: inside $Z(G)$ for small orders, above $Z(G)$ for large ones. The example [[grp.pgroups.eg-proof-b-in-c2-x-d4]] shows that this does not find all of them.
+  - The proof of [[grp.pgroups.central-chain]] below is Proof A unrolled: instead of dividing by a central subgroup at the bottom and inducting, it climbs from the bottom, at each stage taking a central subgroup of order $p$ in the current quotient. It gives a nested chain, which neither Proof A nor Proof B promises.
+
+  A proof with a genuinely different idea is [[grp.pgroups.subgroups-of-every-order.proof-conjugation-fixes-a-subgroup]], in [[lesson.grp.pgroups.counting-subgroups]]: the subgroups of order $p^k$ are $1$ modulo $p$ in number, conjugation permutes them in orbits whose sizes are powers of $p$, and so some orbit has one element, a normal subgroup. It does not use the centre at all, but it rests on a counting theorem much harder than this one.
+source:
+  path: lessons/groups/pgroups/04-subgroups-of-every-order.md
+  first: 188
+  last: 211
+source_proof_group:
+- grp.pgroups.subgroups-of-every-order.proof-quotient-by-central-element
+- grp.pgroups.subgroups-of-every-order.proof-through-the-whole-centre
+references:
+- grp.pgroups.central-chain
+- grp.pgroups.eg-proof-b-in-c2-x-d4
+- grp.pgroups.subgroups-of-every-order.proof-conjugation-fixes-a-subgroup
+- lesson.grp.pgroups.counting-subgroups
+- tech.induct-through-the-centre

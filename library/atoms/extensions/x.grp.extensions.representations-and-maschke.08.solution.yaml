@@ -1,0 +1,42 @@
+id: x.grp.extensions.representations-and-maschke.08.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** Step (5), at "Since $|G| \ne 0$, the restriction of $\sigma$ to $W$ is invertible".
+
+  The equation $\sigma(w) = |G|\,w$ is correct. But $|G|\,w$ means $w + \dots + w$ with $|G|$ terms, which is $(|G| \cdot 1_F)\,w$, and the element $|G| \cdot 1_F$ of $F$ is $0$ when the characteristic of $F$ divides $|G|$, although the integer $|G|$ is not $0$. In that case $\sigma$ kills $W$: the restriction of $\sigma$ to $W$ is the zero map, which is not invertible when $W \ne 0$. Steps (1) to (4) are correct over every field, and step (6) follows correctly from (5).
+
+  *A case where the conclusion fails.* Let $C_2$ swap the coordinates of $\mathbb{F}_2^2$, $W$ the line through $(1, 1)$, and $\pi_0(x, y) = (y, y)$, which maps into $W$ and fixes $(1, 1)$. The conjugate of $\pi_0$ by the swap is $(x, y) \mapsto (x, x)$. So
+
+  $$\sigma(x, y) = (y, y) + (x, x) = (x + y, x + y), \qquad \ker\sigma = \lbrace (0, 0), (1, 1) \rbrace = W .$$
+
+  The kernel is $W$ itself, not a complement of it; and $W$ has none ([[grp.extensions.false-maschke-in-any-characteristic]]).
+
+  When $|G|$ is invertible in $F$ the argument is correct as it stands, and $U = \ker\sigma$ is the complement of Proof A, since $\sigma = |G|\,\pi$ has the same kernel as $\pi$.
+source:
+  path: lessons/groups/extensions/10-representations-and-maschke.md
+  first: 662
+  last: 692
+solves: x.grp.extensions.representations-and-maschke.08
+techniques:
+- atom: tech.average-over-the-group
+  citation: None from the registry. Each step is tested over a field of characteristic dividing $|G|$.
+    The argument examined is an instance of [[tech.average-over-the-group]], and the flaw is the condition
+    in that move that the number of terms be invertible.
+references:
+- grp.extensions.false-divisible-kernel-kills-h1
+- grp.extensions.false-every-extension-splits
+- grp.extensions.false-maschke-in-any-characteristic
+- grp.extensions.order-kills-cohomology
+- tech.average-over-the-group
+annotations:
+  technique_note:
+  - None from the registry. Each step is tested over a field of characteristic dividing $|G|$. The argument
+    examined is an instance of [[tech.average-over-the-group]], and the flaw is the condition in that
+    move that the number of terms be invertible.
+  related_uses:
+  - The remark after [[grp.extensions.order-kills-cohomology]] on what fails when multiplication by $|Q|$
+    is not a bijection, and [[grp.extensions.false-divisible-kernel-kills-h1]], where it is onto but not
+    one to one. Without coprimality in the Schur–Zassenhaus theorem a complement can fail to exist, as
+    for the subgroup of order $2$ in $C_4$ ([[grp.extensions.false-every-extension-splits]]).

@@ -1,0 +1,15 @@
+id: grp.actions.false-orbits-on-pairs-is-a-square.witness
+kind: witness
+cluster: actions
+status: draft
+body: |-
+  $S_2$ acting on two points has $1$ orbit on points and $2$ on pairs: the pairs $(1, 1), (2, 2)$ and the pairs $(1, 2), (2, 1)$.
+
+  *Where the argument fails.* By [[grp.actions.orbits-on-pairs]] the number of orbits on pairs is the average of $f(g)^2$, and the average of the squares is not the square of the average $N$. The difference is the variance of $f$, which is never negative, so there are at least $N^2$ orbits on pairs, with equality only when $f$ is constant. Since $f(e) = |X|$, that means every element fixes every point: the action is trivial.
+source:
+  path: lessons/groups/actions/10-orbit-counting.md
+  first: 433
+  last: 441
+refutes: grp.actions.false-orbits-on-pairs-is-a-square
+references:
+- grp.actions.orbits-on-pairs

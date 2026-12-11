@@ -1,0 +1,34 @@
+id: grp.pgroups.counting-subgroups
+kind: statement
+cluster: pgroups
+status: draft
+body: |-
+  **Theorem (subgroups of a $p$-group, counted modulo $p$).** Let $G$ be a group of order $p^n$. For every $k$ with $0 \le k \le n$,
+
+  $$s_k(G) \equiv 1 \pmod p .$$
+
+  In particular $s_k(G) \ge 1$: $G$ has a subgroup of every order dividing $|G|$. That $|G|$ is a power of $p$ is used in both proofs: in Proof A to make the maximal subgroups those of index $p$ and to read them in the vector space $G/\Phi(G)$, in Proof B to make every orbit of conjugation other than a fixed point have size divisible by $p$ and, through the theorem on normal subgroups, to give $G$ a non-trivial centre that every non-trivial normal subgroup meets. Neither use can be dropped from its proof, although for $S_3$ the conclusion survives. In $S_3$, of order $6$, the maximal subgroups are the subgroup of order $3$, of index $2$, and the three subgroups of order $2$, of index $3$, so they are not the subgroups of one index and $S_3/\Phi(S_3) = S_3$ is not a vector space: the count of maximal subgroups on which Proof A rests has no analogue. Conjugation moves the three subgroups of order $2$ in one orbit of size $3$, not divisible by $2$, and none of them is normal: the step of Proof B from all subgroups of order $2$ to the normal ones fails ([[grp.pgroups.eg-orders-that-are-not-prime-powers]]). Still $S_3$ has $3$ subgroups of order $2$, an odd number, as the theorem on solutions of $x^p = e$ below predicts for every finite group; what fails is the proofs, not that conclusion.
+source:
+  path: lessons/groups/pgroups/08-counting-subgroups.md
+  first: 140
+  last: 146
+references:
+- grp.pgroups.eg-orders-that-are-not-prime-powers
+relations:
+- relation: generalises
+  target: grp.pgroups.elementary-abelian-subgroup-count
+  reason: For G = C_p^n the subgroups of order p^k are the k-dimensional subspaces of F_p^n, so the theorem
+    gives the congruence of the Gaussian binomial coefficient to 1 modulo p.
+- relation: uses
+  target: grp.pgroups.maximal-subgroup-count
+  reason: Proof A counts pairs (H, M) by M and needs the number of maximal subgroups, (p^d - 1)/(p - 1),
+    modulo p.
+- relation: uses
+  target: grp.actions.fixed-point-congruence
+  reason: Proof B lets G act by conjugation on its subgroups of order p^k; the fixed points are the normal
+    ones, so the two counts agree modulo p.
+- relation: same-idea-as
+  target: grp.sylow.counting
+  reason: In both, a p-group acts by conjugation on a set of subgroups and the count is read modulo p
+    through the fixed points; for Sylow subgroups the acting group is one Sylow subgroup and it fixes
+    only itself.

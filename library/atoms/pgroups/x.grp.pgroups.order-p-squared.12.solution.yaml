@@ -1,0 +1,35 @@
+id: x.grp.pgroups.order-p-squared.12.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  Let $Z = Z(G)$. It is not trivial ([[grp.pgroups.centre-nontrivial]]) and not $G$, since $G$ is not abelian, so by Lagrange's theorem $\lvert Z \rvert$ is $p$ or $p^2$.
+
+  If $\lvert Z \rvert = p^2$ then $G/Z$ has order $p$, so it is cyclic, and $G$ is abelian by [[grp.cosets.quotient-by-centre-cyclic]], a contradiction. So $\lvert Z \rvert = p$, and $G/Z$ has order $p^2$.
+
+  $G/Z$ is not cyclic, by the same lemma. By [[grp.pgroups.order-p-squared-classification]] a group of order $p^2$ that is not cyclic is isomorphic to $C_p \times C_p$.
+
+  (The first part also follows from [[grp.pgroups.centraliser-sandwich]].)
+source:
+  path: lessons/groups/pgroups/02-order-p-squared.md
+  first: 622
+  last: 641
+solves: x.grp.pgroups.order-p-squared.12
+techniques:
+- atom: tech.rule-out-cyclic-central-quotient
+  citation: '[[tech.rule-out-cyclic-central-quotient]].'
+references:
+- grp.cosets.quotient-by-centre-cyclic
+- grp.pgroups.central-quotient-of-order-p-squared
+- grp.pgroups.centraliser-sandwich
+- grp.pgroups.centre-nontrivial
+- grp.pgroups.non-abelian-order-p-cubed-shape
+- grp.pgroups.order-p-cubed
+- grp.pgroups.order-p-squared-classification
+- tech.rule-out-cyclic-central-quotient
+annotations:
+  technique_note:
+  - '[[tech.rule-out-cyclic-central-quotient]].'
+  related_uses:
+  - '[[grp.pgroups.non-abelian-order-p-cubed-shape]] and [[grp.pgroups.order-p-cubed]], which start here;
+    [[grp.pgroups.central-quotient-of-order-p-squared]].'

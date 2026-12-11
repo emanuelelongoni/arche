@@ -1,0 +1,27 @@
+id: tech.abelianise.eg-psl-inside-pgl
+kind: example
+cluster: techniques
+status: draft
+body: |-
+  **The projective special linear group inside the projective general linear group.** *Serves* [[grp.linear.psl-inside-pgl]] and [[grp.linear.projective-groups]].
+
+  Let $F$ be a field, $Z$ the group of non-zero scalar matrices $cI$ in $GL_2(F)$, $PGL_2(F) = GL_2(F)/Z$, and let $PSL_2(F)$ be the image of $SL_2(F)$ in $PGL_2(F)$, that is, the set of cosets $gZ$ with $g \in SL_2(F)$. *Then $PSL_2(F)$ is a normal subgroup of $PGL_2(F)$ with quotient isomorphic to $F^{\ast}/(F^{\ast})^2$, where $(F^{\ast})^2$ is the subgroup of non-zero squares.*
+
+  The question is how far $PSL_2(F)$ is from $PGL_2(F)$; abelian groups do not appear in it. Let $\delta \colon GL_2(F) \to F^{\ast}/(F^{\ast})^2$ send $g$ to the class of $\det g$. It is a homomorphism to an abelian group, and it is onto because $\det \begin{pmatrix} c & 0 \\ 0 & 1 \end{pmatrix} = c$. A scalar matrix $cI$ has $\det(cI) = c^2$, so $Z$ lies in the kernel of $\delta$, and $\delta$ passes to a homomorphism $\bar\delta$ from $PGL_2(F)$ onto $F^{\ast}/(F^{\ast})^2$ ([[grp.homs.quotient-universal-property]]). Its kernel is $PSL_2(F)$: if $\det g = c^2$ then $c^{-1} g \in SL_2(F)$ and $gZ = (c^{-1}g)Z$; conversely, if $gZ = hZ$ with $h \in SL_2(F)$ then $g = ch$ for a scalar $c$ and $\det g = c^2$. By [[grp.homs.first-isomorphism]] the claim follows.
+
+  Now read off the cases from the abelian group $F^{\ast}/(F^{\ast})^2$.
+
+  - $F = \mathbb{F}_q$ with $q$ odd: $\mathbb{F}_q^{\ast}$ is cyclic of even order $q - 1$ ([[grp.abelian.finite-subgroup-of-field-cyclic]]); squaring has kernel $\lbrace \pm 1 \rbrace$, so the squares have index $2$. So $PSL_2(\mathbb{F}_q)$ has index $2$ in $PGL_2(\mathbb{F}_q)$, and $gZ$ lies in it exactly when $\det g$ is a square. For $q = 3$ the orders are $12$ and $24$ ([[grp.linear.false-psl-equals-pgl]]).
+  - $F = \mathbb{F}_q$ with $q$ even: $\mathbb{F}_q^{\ast}$ has odd order, squaring is injective and hence onto, and $PSL_2(\mathbb{F}_q) = PGL_2(\mathbb{F}_q)$.
+  - $F = \mathbb{R}$: the quotient has order $2$, the classes of $1$ and $-1$. $F = \mathbb{C}$: every number is a square and the two groups are equal. $F = \mathbb{Q}$: the classes of $-1$ and of the primes are independent of one another, by unique factorisation (a product of $-1$ and distinct primes, with at least one factor, is negative or has some prime to an odd power, so it is not a square), and the index is infinite.
+source:
+  path: lessons/techniques/abelianise.md
+  first: 164
+  last: 176
+references:
+- grp.abelian.finite-subgroup-of-field-cyclic
+- grp.homs.first-isomorphism
+- grp.homs.quotient-universal-property
+- grp.linear.false-psl-equals-pgl
+- grp.linear.projective-groups
+- grp.linear.psl-inside-pgl

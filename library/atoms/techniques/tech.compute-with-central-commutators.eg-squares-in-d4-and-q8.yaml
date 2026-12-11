@@ -1,0 +1,34 @@
+id: tech.compute-with-central-commutators.eg-squares-in-d4-and-q8
+kind: example
+cluster: techniques
+status: draft
+body: |-
+  **Counting involutions in $D_4$ and $Q_8$ from two squares.** *Serves* [[grp.zoo.q8-versus-d4]], [[grp.pgroups.order-p-cubed-invariants]] and [[grp.extensions.false-pairing-determines-class]].
+
+  *Claim.* Let $G$ be a non-abelian group of order $8$, let $Z(G) = \lbrace e, z \rbrace$ and $V = G/Z(G)$. Then $q(xZ(G)) = x^2$ is a well-defined map $V \to Z(G)$ with
+
+  $$q(uv) = q(u)\, q(v)\, \beta(v, u) \qquad (u, v \in V),$$
+
+  where $\beta(xZ(G), yZ(G)) = [x, y] = xyx^{-1}y^{-1}$ is the commutator pairing of [[tech.compute-with-central-commutators.eg-commutator-pairing]], well defined and multiplicative in each variable because commutators are central. So the squares of all eight elements are known from the squares of two elements whose cosets generate $V$, and $G$ has either five involutions or one.
+
+  The question is a count of elements of each order and mentions no commutator. The move enters because a non-abelian group of order $8$ has $\lvert Z(G) \rvert = 2$, $V \cong C_2 \times C_2$ and $G' = Z(G)$ ([[grp.pgroups.non-abelian-order-p-cubed-shape]]), so commutators are central.
+
+  *The move.* Every square lies in $Z(G)$, since $V$ has exponent $2$. If $w \in Z(G)$ then $(xw)^2 = x^2 w^2 = x^2$, because $w$ is central and $w^2 = e$; so $q$ is well defined. The collection formula $(xy)^n = x^n y^n [y, x]^{n(n-1)/2}$ for a central commutator ([[grp.solvable.power-of-product-with-central-commutator]]), with $n = 2$, is $(xy)^2 = x^2 y^2 [y, x]$, which is the displayed formula. Let $u, v$ generate $V$. Then $\beta(u, v) = z$: if it were $e$, multiplicativity in each variable together with $\beta(u, u) = \beta(v, v) = e$ would make $\beta$ trivial on all of $V \times V$, and $G$ abelian. Hence also $\beta(v, u) = z^{-1} = z$. So the three non-trivial cosets $u$, $v$, $uv$ have squares $q(u)$, $q(v)$ and $q(u) q(v) z$.
+
+  *Counting.* Each non-trivial coset holds two elements, and both have order $2$ if $q = e$ on it and order $4$ if $q = z$. The coset $Z(G)$ holds $e$ and the involution $z$. Run through the four choices of $(q(u), q(v))$: $(e, e)$ gives squares $e, e, z$ on the three non-trivial cosets; $(e, z)$ and $(z, e)$ give $e, z, e$ and $z, e, e$; and $(z, z)$ gives $z, z, z$. So either two non-trivial cosets consist of involutions, giving $1 + 4 = 5$ involutions and $2$ elements of order $4$, or none does, giving $1$ involution and $6$ elements of order $4$.
+
+  - $D_4 = \langle r, s \rangle$, with $r$ a rotation of order $4$ and $s$ a reflection: $u = rZ$, $v = sZ$, $q(u) = r^2 = z$, $q(v) = s^2 = e$, so $q(uv) = z \cdot e \cdot z = e$: $rs$ and $r^3 s$ are involutions, as are $s$, $r^2 s$ and $r^2$. Five involutions.
+  - $Q_8 = \lbrace \pm 1, \pm i, \pm j, \pm k \rbrace$: $u = iZ$, $v = jZ$, $q(u) = q(v) = -1$, so $q(uv) = (-1)(-1)(-1) = -1$: all six elements outside $\lbrace \pm 1 \rbrace$ have order $4$. One involution.
+
+  The pairings of $D_4$ and $Q_8$ are the same, and the squaring maps $q$ tell the groups apart. This is the content of [[grp.extensions.false-pairing-determines-class]]: the commutators of lifts do not determine a central extension, the squares of lifts do more.
+source:
+  path: lessons/techniques/compute-with-central-commutators.md
+  first: 186
+  last: 205
+references:
+- grp.extensions.false-pairing-determines-class
+- grp.pgroups.non-abelian-order-p-cubed-shape
+- grp.pgroups.order-p-cubed-invariants
+- grp.solvable.power-of-product-with-central-commutator
+- grp.zoo.q8-versus-d4
+- tech.compute-with-central-commutators.eg-commutator-pairing

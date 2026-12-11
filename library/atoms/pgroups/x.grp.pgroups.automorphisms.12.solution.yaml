@@ -1,0 +1,33 @@
+id: x.grp.pgroups.automorphisms.12.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  (a) *Step 2:* $\lambda(\sigma(g)) = \lambda(g)$ for every $g \in G$. Indeed $\lambda(\sigma(g)) = \lambda(g z^{\lambda(g)}) = \lambda(g) + \lambda(g)\lambda(z) = \lambda(g)$, since $\lambda$ is a homomorphism and $\lambda(z) = 0$.
+
+  *Step 3 from step 2.* For $k = 1$ the claim is the definition. If $\sigma^k(g) = g z^{k\lambda(g)}$, then applying step 2 $k$ times gives $\lambda(\sigma^k(g)) = \lambda(g)$, so
+
+  $$\sigma^{k+1}(g) = \sigma\bigl(\sigma^k(g)\bigr) = \sigma^k(g)\, z^{\lambda(\sigma^k(g))} = g z^{k\lambda(g)} z^{\lambda(g)} = g z^{(k+1)\lambda(g)} .$$
+
+  Without step 2 the exponent added at the $(k+1)$-th application would be $\lambda(\sigma^k(g))$, which need not be $\lambda(g)$.
+
+  (b) Let $G = \mathbb{Z}/2 \times \mathbb{Z}/2$, written additively, $z = (1, 0)$ and $\lambda(a, b) = a$, so that $\lambda(z) = 1$. Then $\sigma(a, b) = (a, b) + a(1, 0) = (2a, b) = (0, b)$. This map is not a bijection, so no power of it is the identity. (For odd $p$, take $G = \mathbb{Z}/p$, $z = 1$, $\lambda$ the identity: then $\sigma(a) = 2a$, and $\sigma^p(a) = 2^p a = 2a$ by Fermat's little theorem, which is not $a$ for $a \ne 0$.)
+source:
+  path: lessons/groups/pgroups/14-automorphisms.md
+  first: 920
+  last: 949
+solves: x.grp.pgroups.automorphisms.12
+techniques:
+- atom: tech.shear-by-a-central-homomorphism
+  citation: '[[tech.shear-by-a-central-homomorphism]].'
+references:
+- grp.nilpotent.stability-group-coprime
+- grp.pgroups.central-shear-automorphisms
+- tech.shear-by-a-central-homomorphism
+annotations:
+  technique_note:
+  - '[[tech.shear-by-a-central-homomorphism]].'
+  related_uses:
+  - This is part 1 of [[grp.pgroups.central-shear-automorphisms]]. In [[grp.nilpotent.stability-group-coprime]]
+    the same computation, $a^k(g) = g z^k$ for a displacement $z$ fixed by $a$, shows that the order of
+    a stabilising automorphism divides the order of the displacement.

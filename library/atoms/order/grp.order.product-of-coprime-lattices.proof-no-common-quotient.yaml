@@ -1,0 +1,29 @@
+id: grp.order.product-of-coprime-lattices.proof-no-common-quotient
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof B of statement 1: the two factors have no common quotient.**
+
+  *Idea.* Goursat's lemma describes every subgroup of $G \times H$ by an isomorphism between a quotient of a subgroup of $G$ and a quotient of a subgroup of $H$. Coprime orders leave room only for the trivial quotient, and then the subgroup is a product.
+
+  By Goursat's lemma ([[grp.products.goursat]]), a subgroup $L$ of $G \times H$ determines subgroups $A_0 \trianglelefteq A_1 \le G$ and $B_0 \trianglelefteq B_1 \le H$, namely $A_1 = \pi_G(L)$, $A_0 = \lbrace g : (g, e) \in L \rbrace$, $B_1 = \pi_H(L)$ and $B_0 = \lbrace h : (e, h) \in L \rbrace$, and an isomorphism $\theta \colon A_1/A_0 \to B_1/B_0$, such that $L = \lbrace (a, b) \in A_1 \times B_1 : \theta(a A_0) = b B_0 \rbrace$. The order $|A_1/A_0| = |A_1|/|A_0|$ divides $|A_1|$, which divides $|G|$, by Lagrange's theorem; likewise $|B_1/B_0|$ divides $|H|$. The two quotients are isomorphic, so they have the same order, which divides both $|G|$ and $|H|$ and is therefore $1$. So $A_0 = A_1$, $B_0 = B_1$, $\theta$ is the map between trivial groups, the condition $\theta(aA_0) = bB_0$ always holds, and $L = A_1 \times B_1$. $\blacksquare$
+source:
+  path: lessons/groups/order/11-subgroup-lattice.md
+  first: 440
+  last: 451
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.products.goursat]], [[grp.cosets.lagrange]].'
+- atom: grp.products.goursat
+  citation: '[[grp.products.goursat]], [[grp.cosets.lagrange]].'
+legacy_target: grp.order.product-of-coprime-lattices
+references:
+- grp.cosets.lagrange
+- grp.products.goursat
+- tech.squeeze-by-coprime-divisibility
+annotations:
+  uses_note:
+  - '[[grp.products.goursat]], [[grp.cosets.lagrange]].'
+  packaging:
+  - Direct; the common order is squeezed to $1$ ([[tech.squeeze-by-coprime-divisibility]]).

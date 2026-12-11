@@ -1,0 +1,34 @@
+id: x.grp.classification.order-30.09.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **Answer.** C, F, A, H, B, E. Lines D and G do not belong.
+
+  C introduces $g$ and $\lambda_g$, which F needs. F produces "these $4$-cycles", which A refers to. H combines A with the count $m$ from F. B needs "the line before" to be the statement that $\lambda_g$ is odd, which is H's conclusion. E concludes from B. Each line refers only to lines placed before it, and these references force the order.
+
+  D is false: $\lambda_g^2 = \lambda_{g^2}$ is not the identity, since $g^2 \ne e$. G has a true conclusion, since a Sylow $2$-subgroup of a group of order $4m$ with $m$ odd has order $4$, but a bad reason: that $4$ divides $|G|$ does not make a subgroup of order $4$ a Sylow $2$-subgroup (in a group of order $8$ it would not be); what does is that $8$ does not divide $4m$. And the proof does not use the line at all.
+
+  The hypothesis "an element of order $4$" is needed: in $A_4$ there is none, every $\lambda_x$ is even, and there is no subgroup of index $2$. It is not a necessary condition, though: $D_6$ has no element of order $4$ and every $\lambda_x$ is even there, yet the rotations form a subgroup of index $2$.
+source:
+  path: lessons/groups/classification/09-order-30.md
+  first: 587
+  last: 615
+solves: x.grp.classification.order-30.09
+techniques:
+- atom: tech.act-on-itself-by-translation
+  citation: '[[tech.act-on-itself-by-translation]], [[tech.track-a-parity-invariant]].'
+- atom: tech.track-a-parity-invariant
+  citation: '[[tech.act-on-itself-by-translation]], [[tech.track-a-parity-invariant]].'
+references:
+- grp.classification.twice-odd-index-two
+- tech.act-on-itself-by-translation
+- tech.track-a-parity-invariant
+- x.grp.actions.n-factorial.13
+annotations:
+  technique_note:
+  - '[[tech.act-on-itself-by-translation]], [[tech.track-a-parity-invariant]].'
+  related_uses:
+  - The case of an involution is the proof of [[grp.classification.twice-odd-index-two]] and [[x.grp.actions.n-factorial.13]];
+    the general form, with an element of order $2^j$ generating a Sylow $2$-subgroup, is the remark after
+    that proof.

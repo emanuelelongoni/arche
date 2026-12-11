@@ -1,0 +1,51 @@
+id: tech.restrict-the-action-to-a-subgroup
+kind: technique
+cluster: techniques
+status: draft
+body: 'Take an action of G and let only a subgroup H act: each orbit of G breaks into orbits of H (on
+  the cosets of K these are the double cosets HgK), and the stabiliser of x in H is H cap G_x.'
+source:
+  path: lessons/techniques/registry.yaml
+details:
+  id: tech.restrict-the-action-to-a-subgroup
+  name: Restrict the action to a subgroup
+  move: 'Take an action of G and let only a subgroup H act: each orbit of G breaks into orbits of H (on
+    the cosets of K these are the double cosets HgK), and the stabiliser of x in H is H cap G_x.'
+  cue: An action of the whole group is understood and the question concerns a subgroup, often a p-subgroup
+    or a subgroup of index 2.
+  instances:
+  - grp.sylow.conjugacy
+  - grp.sylow.counting
+  - grp.sylow.containment
+  - grp.permutations.class-splitting-in-an
+  - grp.linear.bruhat
+  near:
+  - tech.count-fixed-points-mod-p
+  - tech.interpret-the-fixed-points
+  - tech.frattini-argument
+references: []
+relations:
+- relation: catalogue-instance
+  target: grp.linear.bruhat
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.permutations.class-splitting-in-an
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.sylow.conjugacy
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.sylow.containment
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.sylow.counting
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: confusable-with
+  target: tech.count-fixed-points-mod-p
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.frattini-argument
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.interpret-the-fixed-points
+  reason: The technique catalogue identifies these moves as easily confused.

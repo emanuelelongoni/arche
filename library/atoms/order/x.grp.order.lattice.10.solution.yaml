@@ -1,0 +1,41 @@
+id: x.grp.order.lattice.10.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) False. (d) True. (e) True. (f) True. (g) True.
+
+  (a) In a chain any two elements are comparable. If $x \le y$, then $x$ is a lower bound of $\lbrace x, y \rbrace$ and every lower bound lies below $x$, so $x$ is the infimum; dually $y$ is the supremum. So $x \wedge y = \min(x, y)$ and $x \vee y = \max(x, y)$.
+
+  (b) $(\mathbb{Z}, \le)$ is a chain, so a lattice by (a), and has no least element.
+
+  (c) The positive integers form a sublattice of $(\mathbb{N}, \mid)$, which is complete, and they are not complete ([[x.grp.order.lattice.02]]).
+
+  (d) Let $u = f(x)$ and $v = f(y)$ be in the image. Then $u \wedge v = f(x) \wedge f(y) = f(x \wedge y)$, which is in the image, and the same for joins.
+
+  (e) Let $Q$ be a subset of a chain and $x, y \in Q$. By (a), $x \wedge y$ and $x \vee y$ are $x$ and $y$ in some order, so they lie in $Q$.
+
+  (f) Suppose $S \le T$. Each $t \in T$ is then an upper bound of $S$, so $\bigvee S \le t$. So $\bigvee S \le T$, that is, $\bigvee S$ is a lower bound of $T$, and so $\bigvee S \le \bigwedge T$. Conversely, if $\bigvee S \le \bigwedge T$, then for $s \in S$ and $t \in T$, $s \le \bigvee S \le \bigwedge T \le t$. This includes the cases $S = \varnothing$ or $T = \varnothing$. Write $0$ and $1$ for the least and greatest elements of the complete lattice ([[grp.order.complete-lattice]], statement 3). If $S = \varnothing$, then $\varnothing \le T$ always holds, and so does $\bigvee \varnothing = 0 \le \bigwedge T$. If $T = \varnothing$, then $S \le \varnothing$ always holds, and so does $\bigvee S \le \bigwedge \varnothing = 1$.
+
+  (g) If $x, y \in S \cap T$, then $x \in S$ and $y \in T$ give $x \le y$, and $y \in S$ and $x \in T$ give $y \le x$. So $x = y$ by antisymmetry.
+source:
+  path: lessons/groups/order/09-lattice.md
+  first: 756
+  last: 785
+solves: x.grp.order.lattice.10
+techniques: []
+references:
+- grp.order.complete-lattice
+- grp.order.lattice-inequalities.proof-test-against-the-bound
+- grp.order.sublattice-and-homomorphism
+- x.grp.order.lattice.02
+annotations:
+  technique_note:
+  - 'None from the registry. Part (f) makes the move of testing against a bound: to show $\bigvee S \le
+    \bigwedge T$, show that $\bigvee S$ lies below each element of $T$, and that because each element
+    of $T$ lies above each element of $S$. This move is not yet in the registry (see Techniques in this
+    lesson).'
+  related_uses:
+  - '[[grp.order.lattice-inequalities.proof-test-against-the-bound]] makes the same move; part (d) is
+    the analogue for lattices of the fact that the image of a group homomorphism is a subgroup, and [[grp.order.sublattice-and-homomorphism]]
+    treats the other properties of homomorphisms.'

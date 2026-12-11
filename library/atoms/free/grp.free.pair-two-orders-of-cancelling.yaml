@@ -1,0 +1,42 @@
+id: grp.free.pair-two-orders-of-cancelling
+kind: comparison
+cluster: free
+status: draft
+body: |-
+  **Two procedures that shorten words, each run in two orders.**
+
+  *Case 1: deleting inverse pairs.* Take the word $a\, b\, b^{-1} a^{-1} a\, b$ and delete, one at a time, two neighbouring letters of the form $y\, y^{-1}$, where $y$ is a letter. The word has two such places: $b\, b^{-1}$ (letters 2 and 3) and $a^{-1} a$ (letters 4 and 5).
+
+  - Delete $b\, b^{-1}$ first. This leaves $a\, a^{-1} a\, b$, which again has two such places, $a\, a^{-1}$ and $a^{-1} a$, sharing the letter $a^{-1}$. Deleting either leaves $a\, b$.
+  - Delete $a^{-1} a$ first. This leaves $a\, b\, b^{-1} b$, with two places $b\, b^{-1}$ and $b^{-1} b$ sharing the letter $b^{-1}$. Deleting either leaves $a\, b$.
+
+  There are four ways to proceed, and all four end at $a\, b$, where no deletion is possible.
+
+  *Case 2: two rules on words in $a$ and $b$.* Here words are made of the letters $a$ and $b$ only, with no inverses, and there are two rules: a factor $a\, b$ may be replaced by $a$, and a factor $b\, a$ may be replaced by $b$. Apply them to $a\, b\, a$.
+
+  - Replace the first two letters $a\, b$ by $a$. This leaves $a\, a$, which contains neither $a\, b$ nor $b\, a$: the procedure stops at $a\, a$.
+  - Replace the last two letters $b\, a$ by $b$. This leaves $a\, b$; replacing it by $a$ leaves $a$, and the procedure stops at $a$.
+
+  The same word ends at $a\, a$ or at $a$, depending on the first choice.
+
+  **Prompt.** Each procedure shortens the word at every step, so each must stop. Why does the end result depend on the choices in Case 2 and not in Case 1? Look at a word on which two different steps are possible, and ask whether the two results can be brought back to a common word.
+
+  <details>
+  <summary>What the two cases share, and where they differ</summary>
+
+  Both procedures stop, because each step shortens the word. They differ in what happens when two steps are possible on one word.
+
+  In Case 1 the two results can always be brought together again. If the two places share no letter, either deletion can still be made after the other, and both orders give the word with all four letters gone. If they share a letter, the word reads $\dots y\, y^{-1} y \dots$ there, and both deletions leave $\dots y \dots$: the two results are already equal. This happened twice above, at $a\, a^{-1} a$ and at $b\, b^{-1} b$.
+
+  In Case 2 the two rules overlap on $a\, b\, a$, and the two results $a\, a$ and $a\, b$ cannot be brought together: $a\, a$ admits no step, and $a\, b$ leads only to $a$.
+
+  The confluence lemma ([[grp.free.confluence-lemma]]) says that these two properties together, that every run stops and that any two one-step results can be rejoined, force one end result for every word. Case 2 shows that stopping alone is not enough, and the false statement [[grp.free.false-local-confluence-suffices]] shows that rejoining alone is not enough either.
+
+  </details>
+source:
+  path: lessons/groups/free/03-reduced-words.md
+  first: 68
+  last: 99
+references:
+- grp.free.confluence-lemma
+- grp.free.false-local-confluence-suffices

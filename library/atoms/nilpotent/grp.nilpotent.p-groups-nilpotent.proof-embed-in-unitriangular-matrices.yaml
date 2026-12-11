@@ -1,0 +1,57 @@
+id: grp.nilpotent.p-groups-nilpotent.proof-embed-in-unitriangular-matrices
+kind: proof
+cluster: nilpotent
+status: draft
+body: |-
+  **Proof C that finite $p$-groups are nilpotent, with class at most $p^n - 1$: embed the group in unitriangular matrices over $\mathbb{F}_p$.**
+
+  *What it proves.* Only that $G$ is nilpotent, with class at most $p^n - 1$. The bound $n$ on the class is proved by Proofs A and B, and the strict increase of the upper series by Proof B alone.
+
+  *Idea.* Let $G$ permute a basis of a vector space over $\mathbb{F}_p$ by left multiplication. This makes $G$ a $p$-subgroup of $GL_N(\mathbb{F}_p)$, which can be conjugated into the Sylow subgroup of unitriangular matrices; that group is nilpotent, and so is every subgroup of it.
+
+  Let $G$ have order $N = p^n$. Let $V$ be the vector space over $\mathbb{F}_p$ with a basis $(e_h)_{h \in G}$ indexed by the elements of $G$, so $\dim V = N$. For $g \in G$ let $P_g$ be the linear map with $P_g e_h = e_{gh}$. It permutes the basis, so it is invertible, and $P_g P_{g'} e_h = P_g e_{g'h} = e_{gg'h} = P_{gg'} e_h$, so $g \mapsto P_g$ is a homomorphism $G \to GL(V)$. It is injective, because $P_g e_e = e_g$, which equals $e_e$ only when $g = e$. This is Cayley's embedding of $G$ in the permutations of its elements ([[grp.permutations.cayley]]), followed by the passage from a permutation to its permutation matrix. Ordering $G$ identifies $GL(V)$ with $GL_N(\mathbb{F}_p)$, and the image $P(G)$ is a subgroup of order $p^n$.
+
+  The group $U_N(\mathbb{F}_p)$ of upper unitriangular matrices is a Sylow $p$-subgroup of $GL_N(\mathbb{F}_p)$ ([[grp.sylow.sylow-of-gl]]). The $p$-subgroup $P(G)$ lies in some Sylow $p$-subgroup $S$ ([[grp.sylow.containment]]), and $S = h\, U_N(\mathbb{F}_p)\, h^{-1}$ for some $h \in GL_N(\mathbb{F}_p)$ ([[grp.sylow.conjugacy]]). So $h^{-1} P(G) h \le U_N(\mathbb{F}_p)$, and $G \cong h^{-1} P(G) h$. By [[grp.nilpotent.unitriangular-nilpotent]] with $R = \mathbb{F}_p$, the group $U_N(\mathbb{F}_p)$ is nilpotent of class $N - 1$. A subgroup of a nilpotent group is nilpotent of no larger class ([[grp.nilpotent.closure-properties]]). So $G$ is nilpotent of class at most $p^n - 1$. Finiteness is used to make $V$ finite-dimensional. $\blacksquare$
+source:
+  path: lessons/groups/nilpotent/03-p-groups-nilpotent.md
+  first: 240
+  last: 257
+cited_uses:
+- atom: grp.nilpotent.closure-properties
+  citation: '[[grp.permutations.cayley]], [[grp.sylow.sylow-of-gl]], [[grp.sylow.containment]], [[grp.sylow.conjugacy]],
+    [[grp.nilpotent.unitriangular-nilpotent]], [[grp.nilpotent.closure-properties]].'
+- atom: grp.nilpotent.unitriangular-nilpotent
+  citation: '[[grp.permutations.cayley]], [[grp.sylow.sylow-of-gl]], [[grp.sylow.containment]], [[grp.sylow.conjugacy]],
+    [[grp.nilpotent.unitriangular-nilpotent]], [[grp.nilpotent.closure-properties]].'
+- atom: grp.permutations.cayley
+  citation: '[[grp.permutations.cayley]], [[grp.sylow.sylow-of-gl]], [[grp.sylow.containment]], [[grp.sylow.conjugacy]],
+    [[grp.nilpotent.unitriangular-nilpotent]], [[grp.nilpotent.closure-properties]].'
+- atom: grp.sylow.conjugacy
+  citation: '[[grp.permutations.cayley]], [[grp.sylow.sylow-of-gl]], [[grp.sylow.containment]], [[grp.sylow.conjugacy]],
+    [[grp.nilpotent.unitriangular-nilpotent]], [[grp.nilpotent.closure-properties]].'
+- atom: grp.sylow.containment
+  citation: '[[grp.permutations.cayley]], [[grp.sylow.sylow-of-gl]], [[grp.sylow.containment]], [[grp.sylow.conjugacy]],
+    [[grp.nilpotent.unitriangular-nilpotent]], [[grp.nilpotent.closure-properties]].'
+- atom: grp.sylow.sylow-of-gl
+  citation: '[[grp.permutations.cayley]], [[grp.sylow.sylow-of-gl]], [[grp.sylow.containment]], [[grp.sylow.conjugacy]],
+    [[grp.nilpotent.unitriangular-nilpotent]], [[grp.nilpotent.closure-properties]].'
+legacy_target: grp.nilpotent.p-groups-nilpotent
+references:
+- grp.nilpotent.closure-properties
+- grp.nilpotent.unitriangular-nilpotent
+- grp.permutations.cayley
+- grp.sylow.conjugacy
+- grp.sylow.containment
+- grp.sylow.sylow-of-gl
+- tech.realise-inside-a-concrete-group
+annotations:
+  uses_note:
+  - '[[grp.permutations.cayley]], [[grp.sylow.sylow-of-gl]], [[grp.sylow.containment]], [[grp.sylow.conjugacy]],
+    [[grp.nilpotent.unitriangular-nilpotent]], [[grp.nilpotent.closure-properties]].'
+  packaging:
+  - 'Direct: an embedding into a group already known to be nilpotent. Technique: [[tech.realise-inside-a-concrete-group]].'
+relations:
+- relation: uses
+  target: grp.nilpotent.unitriangular-nilpotent
+  reason: Proof C embeds G in the group of unitriangular matrices of size |G| over F_p and borrows its
+    nilpotency.

@@ -1,0 +1,74 @@
+id: x.tech.use-the-smallest-prime-divisor.04.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* An element of order $4$ in a group of order $12$ generates a Sylow $2$-subgroup, so the Sylow $2$-subgroups are cyclic, for the smallest prime $2$. A normal subgroup of order $3$ is exactly a normal $2$-complement. Counting Sylow subgroups is also on offer: $n_3 \in \lbrace 1, 4 \rbrace$, and the case $n_3 = 4$ leaves so little room that it collapses. That route, the third below, needs neither Burnside's theorem nor the sign of a permutation, and is at least as easy here; the move is what explains why a cyclic Sylow $2$-subgroup is the hypothesis that matters, and it works for every order.
+
+  **Answer.** None exists.
+
+  Let $P$ be a Sylow $2$-subgroup, cyclic of order $4$. Then $N_G(P)/C_G(P)$ embeds in $\operatorname{Aut}(P)$, which has order $2$, and has odd order, because $P \le C_G(P)$ and $[N_G(P) : P]$ divides $3$. So $N_G(P) = C_G(P)$, and by [[grp.extensions.burnside-normal-complement]] $G$ has a normal subgroup $K$ of order $3$.
+
+  *Without Burnside's theorem.* Let $g$ have order $4$ and let $G$ act on itself by left multiplication. The permutation $\lambda(g)$ has no fixed point and its cycles all have length $4$, so it is a product of three $4$-cycles, an odd permutation. The kernel $E$ of the sign of $\lambda$ has index $2$ ([[grp.permutations.order-twice-odd]]), so order $6$. $E$ has a subgroup $K$ of order $3$ ([[grp.actions.cauchy]]) of index $2$ in $E$, normal in $E$ ([[grp.cosets.index-two-normal]]), and the only subgroup of order $3$ in $E$ ([[grp.sylow.normal-iff-unique]]). So every conjugate of $K$ by an element of $G$, which lies in the normal subgroup $E$ and has order $3$, is $K$: $K \trianglelefteq G$.
+
+  *By counting.* $n_3$ divides $4$ and is $1 \bmod 3$, so $n_3 \in \lbrace 1, 4 \rbrace$. Suppose $n_3 = 4$. Distinct subgroups of order $3$ meet only in $e$, so $G$ has $4 \cdot 2 = 8$ elements of order $3$, and $4$ elements of other orders. A Sylow $2$-subgroup has $4$ elements, none of order $3$, so it consists of exactly those four; hence there is only one, $P$, it is normal, and it contains $g$, so $P = \langle g \rangle \cong C_4$. A subgroup $Q$ of order $3$ acts on $P$ by conjugation through $\operatorname{Aut}(P)$, of order $2$, and $\gcd(3, 2) = 1$, so every element of $Q$ acts on $P$ as the identity, and $P$ and $Q$ commute elementwise. Since $P \cap Q = \lbrace e \rbrace$, $PQ$ has $12$ elements, so $G = PQ$, which is abelian. Then every subgroup of $G$ is normal and $n_3 = 1$, against $n_3 = 4$. So $n_3 = 1$, and the subgroup of order $3$ is normal.
+
+  The hypothesis of an element of order $4$ cannot be dropped: $A_4$ has Sylow $2$-subgroup $V_4$ and no normal subgroup of order $3$. The other groups of order $12$, $C_6 \times C_2$ and $D_6$, have Sylow subgroup $V_4$ and a normal subgroup of order $3$ all the same.
+source:
+  path: lessons/techniques/use-the-smallest-prime-divisor.md
+  first: 283
+  last: 306
+solves: x.tech.use-the-smallest-prime-divisor.04
+techniques:
+- atom: tech.act-on-itself-by-translation
+  citation: '[[tech.use-the-smallest-prime-divisor]] in the first proof; in the second [[tech.act-on-itself-by-translation]],
+    [[tech.track-a-parity-invariant]] and [[tech.pass-through-a-characteristic-subgroup]]; in the third
+    [[tech.narrow-the-sylow-count]], [[tech.count-elements-until-no-room]] and [[tech.act-on-normal-subgroup-by-automorphisms]].'
+- atom: tech.act-on-normal-subgroup-by-automorphisms
+  citation: '[[tech.use-the-smallest-prime-divisor]] in the first proof; in the second [[tech.act-on-itself-by-translation]],
+    [[tech.track-a-parity-invariant]] and [[tech.pass-through-a-characteristic-subgroup]]; in the third
+    [[tech.narrow-the-sylow-count]], [[tech.count-elements-until-no-room]] and [[tech.act-on-normal-subgroup-by-automorphisms]].'
+- atom: tech.count-elements-until-no-room
+  citation: '[[tech.use-the-smallest-prime-divisor]] in the first proof; in the second [[tech.act-on-itself-by-translation]],
+    [[tech.track-a-parity-invariant]] and [[tech.pass-through-a-characteristic-subgroup]]; in the third
+    [[tech.narrow-the-sylow-count]], [[tech.count-elements-until-no-room]] and [[tech.act-on-normal-subgroup-by-automorphisms]].'
+- atom: tech.narrow-the-sylow-count
+  citation: '[[tech.use-the-smallest-prime-divisor]] in the first proof; in the second [[tech.act-on-itself-by-translation]],
+    [[tech.track-a-parity-invariant]] and [[tech.pass-through-a-characteristic-subgroup]]; in the third
+    [[tech.narrow-the-sylow-count]], [[tech.count-elements-until-no-room]] and [[tech.act-on-normal-subgroup-by-automorphisms]].'
+- atom: tech.pass-through-a-characteristic-subgroup
+  citation: '[[tech.use-the-smallest-prime-divisor]] in the first proof; in the second [[tech.act-on-itself-by-translation]],
+    [[tech.track-a-parity-invariant]] and [[tech.pass-through-a-characteristic-subgroup]]; in the third
+    [[tech.narrow-the-sylow-count]], [[tech.count-elements-until-no-room]] and [[tech.act-on-normal-subgroup-by-automorphisms]].'
+- atom: tech.track-a-parity-invariant
+  citation: '[[tech.use-the-smallest-prime-divisor]] in the first proof; in the second [[tech.act-on-itself-by-translation]],
+    [[tech.track-a-parity-invariant]] and [[tech.pass-through-a-characteristic-subgroup]]; in the third
+    [[tech.narrow-the-sylow-count]], [[tech.count-elements-until-no-room]] and [[tech.act-on-normal-subgroup-by-automorphisms]].'
+- atom: tech.use-the-smallest-prime-divisor
+  citation: '[[tech.use-the-smallest-prime-divisor]] in the first proof; in the second [[tech.act-on-itself-by-translation]],
+    [[tech.track-a-parity-invariant]] and [[tech.pass-through-a-characteristic-subgroup]]; in the third
+    [[tech.narrow-the-sylow-count]], [[tech.count-elements-until-no-room]] and [[tech.act-on-normal-subgroup-by-automorphisms]].'
+references:
+- grp.actions.cauchy
+- grp.classification.order-12
+- grp.cosets.index-two-normal
+- grp.extensions.burnside-normal-complement
+- grp.extensions.false-smallest-prime-abelian-sylow
+- grp.permutations.order-twice-odd
+- grp.sylow.normal-iff-unique
+- grp.zoo.dic3
+- tech.act-on-itself-by-translation
+- tech.act-on-normal-subgroup-by-automorphisms
+- tech.count-elements-until-no-room
+- tech.narrow-the-sylow-count
+- tech.pass-through-a-characteristic-subgroup
+- tech.track-a-parity-invariant
+- tech.use-the-smallest-prime-divisor
+annotations:
+  technique_note:
+  - '[[tech.use-the-smallest-prime-divisor]] in the first proof; in the second [[tech.act-on-itself-by-translation]],
+    [[tech.track-a-parity-invariant]] and [[tech.pass-through-a-characteristic-subgroup]]; in the third
+    [[tech.narrow-the-sylow-count]], [[tech.count-elements-until-no-room]] and [[tech.act-on-normal-subgroup-by-automorphisms]].'
+  related_uses:
+  - '[[grp.classification.order-12]]; [[grp.zoo.dic3]], the non-abelian group in question; [[grp.extensions.false-smallest-prime-abelian-sylow]]
+    for $A_4$.'

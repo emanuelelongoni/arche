@@ -1,0 +1,37 @@
+id: x.grp.sylow.order-pq.04.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) True. (d) True. (e) True.
+
+  (a) $85 = 5 \cdot 17$ and $5$ does not divide $16$, so every group of order $85$ is cyclic by part 1 of [[grp.sylow.order-pq]].
+
+  (b) The cyclic group $C_{pq}$ has order $pq$ and is abelian, whatever $p$ and $q$ are. The smallest instance is $C_6$. This is [[grp.sylow.false-divisibility-forces-non-abelian]].
+
+  (c) Each subgroup of order $2$ contains exactly one element of order $2$, and each element of order $2$ generates a subgroup of order $2$. So the number of elements of order $2$ is $n_2$, which is $1$ or $q$ by part 3 of [[grp.sylow.order-pq-structure]]. If it is more than $1$, it is $q$.
+
+  (d) $39 = 3 \cdot 13$ and $3$ divides $12$. By part 2 of [[grp.sylow.order-pq]] there is one non-abelian group of order $39$ up to isomorphism.
+
+  (e) A normal subgroup of order $3$ is a normal Sylow $3$-subgroup, so $n_3 = 1$ ([[grp.sylow.normal-iff-unique]]), and then the group is cyclic by part 3 of [[grp.sylow.order-pq-structure]].
+source:
+  path: lessons/groups/sylow/06-order-pq.md
+  first: 642
+  last: 671
+solves: x.grp.sylow.order-pq.04
+techniques: []
+references:
+- grp.nilpotent.finite-characterisation
+- grp.sylow.eg-order-2q-dihedral
+- grp.sylow.false-divisibility-forces-non-abelian
+- grp.sylow.normal-iff-unique
+- grp.sylow.order-pq
+- grp.sylow.order-pq-structure
+- grp.zoo.dn
+annotations:
+  technique_note:
+  - None from the registry. Each part applies one statement of this lesson directly.
+  related_uses:
+  - Part (c) is the count of reflections in a dihedral group ([[grp.zoo.dn]], [[grp.sylow.eg-order-2q-dihedral]]).
+    Part (e) is an instance of the general fact that a group all of whose Sylow subgroups are normal is
+    their direct product, which belongs to [[grp.nilpotent.finite-characterisation]].

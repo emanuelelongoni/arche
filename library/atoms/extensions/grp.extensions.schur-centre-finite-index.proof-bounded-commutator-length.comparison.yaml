@@ -1,0 +1,19 @@
+id: grp.extensions.schur-centre-finite-index.proof-bounded-commutator-length.comparison
+kind: comparison
+cluster: extensions
+status: draft
+body: |-
+  **Comparing the two proofs.** They have different ideas, and each shows something the other hides.
+
+  - Proof A uses the transfer (through the exponent theorem), Schreier's lemma and the counting of a finitely generated abelian group of bounded exponent. It shows the shape of $G'$: a central subgroup $D$ of exponent dividing $n$, with $G'/D$ embedded in $G/Z(G)$. The step that uses the hypothesis most is the exponent theorem, which needs $Z(G)$, not merely some abelian subgroup, to have finite index: the transfer is a power map only into a central subgroup.
+  - Proof B's argument for clauses 1 to 3 uses no transfer and no Schreier's lemma: only that there are finitely many commutators and that $c^n$ is central for each commutator $c$. It shows that $G'$ has *bounded commutator length*: each element is a product of at most $n^3$ commutators, a fact Proof A does not give. It does not give the exponent of $G'$: clause 4 is cited from the exponent theorem, and so rests on the transfer in both proofs.
+
+  Both bounds on $|G'|$ are far from the truth in small cases, and neither proof decides how large $|G'|$ can be compared with $n$; Exercise 16 shows it can be much larger than $n$. Proof B is the one to reread for the question of which hypotheses are really used for finiteness, since its argument for clauses 1 to 3 uses exactly two.
+source:
+  path: lessons/groups/extensions/07-schur-centre-finite-index.md
+  first: 230
+  last: 256
+source_proof_group:
+- grp.extensions.schur-centre-finite-index.proof-transfer-and-finite-generation
+- grp.extensions.schur-centre-finite-index.proof-bounded-commutator-length
+references: []

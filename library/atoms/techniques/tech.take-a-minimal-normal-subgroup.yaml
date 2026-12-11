@@ -1,0 +1,64 @@
+id: tech.take-a-minimal-normal-subgroup
+kind: technique
+cluster: techniques
+status: draft
+body: Choose a minimal normal subgroup M (in a finite solvable group it is elementary abelian), apply
+  induction to G/M, and deal with M separately.
+source:
+  path: lessons/techniques/registry.yaml
+details:
+  id: tech.take-a-minimal-normal-subgroup
+  name: Take a minimal normal subgroup
+  move: Choose a minimal normal subgroup M (in a finite solvable group it is elementary abelian), apply
+    induction to G/M, and deal with M separately.
+  cue: A finite solvable group, or a finite group with no central subgroup to hand, and a statement to
+    be proved by induction.
+  instances:
+  - grp.solvable.hall-existence
+  - grp.solvable.schur-zassenhaus
+  - grp.solvable.minimal-normal-elementary-abelian
+  - grp.nilpotent.fitting-self-centralising
+  - grp.series.chief-series
+  - grp.series.minimal-normal-subgroup
+  near:
+  - tech.induct-through-the-centre
+  - tech.take-a-maximal-normal-subgroup
+  - tech.induct-on-the-order
+  - tech.take-a-minimal-counterexample
+  - tech.pass-through-a-characteristic-subgroup
+  - tech.induct-along-a-series
+references: []
+relations:
+- relation: catalogue-instance
+  target: grp.series.chief-series
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.series.minimal-normal-subgroup
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.solvable.hall-existence
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.solvable.minimal-normal-elementary-abelian
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.solvable.schur-zassenhaus
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: confusable-with
+  target: tech.induct-along-a-series
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.induct-on-the-order
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.induct-through-the-centre
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.pass-through-a-characteristic-subgroup
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.take-a-maximal-normal-subgroup
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.take-a-minimal-counterexample
+  reason: The technique catalogue identifies these moves as easily confused.

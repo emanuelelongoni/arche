@@ -1,0 +1,38 @@
+id: grp.actions.right-cosets-need-the-inverse.proof-check-the-axioms-and-a-failing-case
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof A of the theorem on right cosets: check each claim with the criterion for right cosets.**
+
+  *Idea.* $Ha = Hb$ means $ab^{-1} \in H$; multiplying both elements on the right by the same element leaves $ab^{-1}$ alone, while multiplying on the left conjugates it.
+
+  *Part 1.* Suppose $Ha = Hb$, so $ab^{-1} \in H$ ([[grp.cosets.coset]]). Then $(ag^{-1})(bg^{-1})^{-1} = ag^{-1}gb^{-1} = ab^{-1} \in H$, so $Hag^{-1} = Hbg^{-1}$: the rule is well defined. The axioms: $e \cdot Ha = Hae^{-1} = Ha$, and $g \cdot (k \cdot Ha) = g \cdot Hak^{-1} = Hak^{-1}g^{-1} = Ha(gk)^{-1} = (gk) \cdot Ha$. Transitive: $Ha = a^{-1} \cdot H$ for every right coset. Stabiliser: $g \cdot Ha = Ha$ means $Hag^{-1} = Ha$, that is $ag^{-1}a^{-1} \in H$, that is $g^{-1} \in a^{-1}Ha$, that is $g \in a^{-1}Ha$. The kernel is the intersection of the stabilisers, $\bigcap_a a^{-1}Ha$; as $a$ runs over $G$ so does $a^{-1}$, so this is $\operatorname{core}_G(H)$.
+
+  *Part 2.* If $aH = bH$ then $b^{-1}a \in H$, so its inverse $a^{-1}b = a^{-1}(b^{-1})^{-1}$ lies in $H$, which says $Ha^{-1} = Hb^{-1}$. So $\iota$ is well defined; reading the same steps backwards shows it is injective. It is surjective, since $Hc = \iota(c^{-1}H)$. And $\iota(g \cdot aH) = \iota(gaH) = H(ga)^{-1} = Ha^{-1}g^{-1} = g \cdot Ha^{-1} = g \cdot \iota(aH)$.
+
+  *Part 3.* If $H$ is normal and $Ha = Hb$, then $(ga)(gb)^{-1} = g(ab^{-1})g^{-1} \in H$, so $Hga = Hgb$. Conversely suppose the rule is well defined for every $g$. For $h \in H$ we have $Hh = He$, so $Hgh = Hg$ for every $g$, which says $(gh)g^{-1} = ghg^{-1} \in H$. So $gHg^{-1} \subseteq H$ for every $g \in G$, and $H$ is normal ([[grp.cosets.normal-subgroup]]). When $H$ is normal, $Ha = aH$ for every $a$, so $Hga = gaH = g \cdot aH$. $\blacksquare$
+source:
+  path: lessons/groups/actions/04-actions-on-cosets.md
+  first: 288
+  last: 301
+cited_uses:
+- atom: grp.actions.action
+  citation: '[[grp.cosets.coset]], [[grp.cosets.normal-subgroup]], [[grp.actions.action]], [[grp.actions.kernel-is-intersection-of-stabilisers]].'
+- atom: grp.actions.kernel-is-intersection-of-stabilisers
+  citation: '[[grp.cosets.coset]], [[grp.cosets.normal-subgroup]], [[grp.actions.action]], [[grp.actions.kernel-is-intersection-of-stabilisers]].'
+- atom: grp.cosets.coset
+  citation: '[[grp.cosets.coset]], [[grp.cosets.normal-subgroup]], [[grp.actions.action]], [[grp.actions.kernel-is-intersection-of-stabilisers]].'
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.cosets.coset]], [[grp.cosets.normal-subgroup]], [[grp.actions.action]], [[grp.actions.kernel-is-intersection-of-stabilisers]].'
+legacy_target: grp.actions.right-cosets-need-the-inverse
+references:
+- grp.actions.action
+- grp.actions.kernel-is-intersection-of-stabilisers
+- grp.cosets.coset
+- grp.cosets.normal-subgroup
+annotations:
+  uses_note:
+  - '[[grp.cosets.coset]], [[grp.cosets.normal-subgroup]], [[grp.actions.action]], [[grp.actions.kernel-is-intersection-of-stabilisers]].'
+  packaging:
+  - Direct; part 3 is two implications, the second by specialising to $a = h$, $b = e$.

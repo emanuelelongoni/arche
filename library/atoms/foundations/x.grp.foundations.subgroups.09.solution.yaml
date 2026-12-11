@@ -1,0 +1,32 @@
+id: x.grp.foundations.subgroups.09.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answer.** E, C, H, G, A, D. Lines B and F do not belong.
+
+  E defines the map and checks that it lands in $H$; C makes it injective; H uses finiteness to make it onto; G uses that $a$ is a value to put $e$ in $H$; A then uses that $e$ is a value, which needs $e \in H$ from G, to put $a^{-1}$ in $H$; D concludes by the two-step test.
+
+  Line B is not justified at this point. That the order of an element divides the size of a set is a fact about groups ([[grp.foundations.order-divides-group-order]]) or about subgroups and their cosets ([[grp.cosets.lagrange]]), and $H$ is not yet known to be a group. Line F assumes what is to be proved.
+source:
+  path: lessons/groups/foundations/07-subgroups.md
+  first: 779
+  last: 805
+solves: x.grp.foundations.subgroups.09
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.compare-sizes-to-force-equality]]: line H gets surjectivity from injectivity on a
+    finite set.'
+references:
+- grp.cosets.lagrange
+- grp.foundations.finite-cancellative-monoid
+- grp.foundations.finite-subgroup-test.proof-inverse-is-a-power
+- grp.foundations.order-divides-group-order
+- grp.foundations.translations-are-bijections
+- tech.compare-sizes-to-force-equality
+annotations:
+  technique_note:
+  - '[[tech.compare-sizes-to-force-equality]]: line H gets surjectivity from injectivity on a finite set.'
+  related_uses:
+  - The same line ends Proof B of [[grp.foundations.translations-are-bijections]] and Proof A of [[grp.foundations.finite-cancellative-monoid]];
+    the other proof of this theorem is [[grp.foundations.finite-subgroup-test.proof-inverse-is-a-power]].

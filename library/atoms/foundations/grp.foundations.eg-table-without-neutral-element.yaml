@@ -1,0 +1,21 @@
+id: grp.foundations.eg-table-without-neutral-element
+kind: example
+cluster: foundations
+status: draft
+body: |-
+  **Example (a table with no neutral element).** On the set with three elements named $1$, $a$, $b$, define $\ast$ by its table, the entry in row $x$ and column $y$ being $x \ast y$:
+
+  | $\ast$ | $1$ | $a$ | $b$ |
+  |---|---|---|---|
+  | $1$ | $1$ | $b$ | $a$ |
+  | $a$ | $b$ | $a$ | $1$ |
+  | $b$ | $a$ | $1$ | $b$ |
+
+  Every cell holds an element of the set, so this is a binary operation. No row repeats the column labels $1, a, b$ in order, so no element is left neutral; no column repeats the row labels, so no element is right neutral. The element called $1$ is not neutral: $1 \ast a = b$. A name is not a property.
+
+  The table has other properties that might suggest a group: it is symmetric about the diagonal, so $\ast$ is commutative; each row and each column contains every element exactly once; and $x \ast x = x$ for every $x$. It is not associative: $(1 \ast 1) \ast a = 1 \ast a = b$, while $1 \ast (1 \ast a) = 1 \ast b = a$. So not every table is the table of a group. The tables of groups are studied in lesson 3 (`grp.foundations.cayley-table`).
+source:
+  path: lessons/groups/foundations/01-binary-operations.md
+  first: 364
+  last: 376
+references: []

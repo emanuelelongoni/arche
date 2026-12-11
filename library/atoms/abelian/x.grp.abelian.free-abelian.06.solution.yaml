@@ -1,0 +1,33 @@
+id: x.grp.abelian.free-abelian.06.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) True. (d) False.
+
+  (a) A subgroup of $\mathbb{Z}^2$ is free abelian of rank $0$, $1$ or $2$ ([[grp.abelian.subgroups-of-free-abelian]]), and a free abelian group of rank $r$ is isomorphic to $\mathbb{Z}^r$ ([[grp.abelian.rank-of-free-abelian]]).
+
+  (b) Such a subgroup would be free of rank at most $2$ by the subgroup theorem, and free of rank $3$ because it is isomorphic to $\mathbb{Z}^3$; the rank is well defined ([[grp.abelian.rank-well-defined]]), so this is impossible.
+
+  (c) Both are isomorphic to $\mathbb{Z}^2$.
+
+  (d) $\mathbb{Z}^2$ itself has index $1$ and $2\mathbb{Z}^2 = \lbrace (x, y) : x, y \text{ even} \rbrace$ has index $4$; both have rank $2$. The index distinguishes how a subgroup sits in $\mathbb{Z}^2$, which the isomorphism type does not record.
+source:
+  path: lessons/groups/abelian/09-free-abelian.md
+  first: 546
+  last: 572
+solves: x.grp.abelian.free-abelian.06
+techniques: []
+references:
+- grp.abelian.false-full-rank-subgroup-is-whole
+- grp.abelian.index-is-determinant
+- grp.abelian.rank-of-free-abelian
+- grp.abelian.rank-well-defined
+- grp.abelian.subgroups-of-free-abelian
+annotations:
+  technique_note:
+  - None from the registry. Parts (a) to (c) apply the subgroup theorem or the rank theorem directly,
+    and part (d) computes two indices.
+  related_uses:
+  - Part (d) is [[grp.abelian.false-full-rank-subgroup-is-whole]]; the index of a subgroup of rank $2$
+    is the absolute value of a determinant ([[grp.abelian.index-is-determinant]]), here $1$ and $4$.

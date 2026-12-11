@@ -1,0 +1,36 @@
+id: x.tech.build-a-semidirect-product.10.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* The wording invites the move: $N = S_3$, $H = C_2$, and $S_3$ has non-trivial automorphisms. But every automorphism of $S_3$ is inner, and an action by inner automorphisms gives a direct product ([[grp.products.inner-action-gives-direct-product]]); and a non-split $G$ would not come from the move anyway. So the move cannot settle the question, and the natural thing is to study an arbitrary $G$ through the action of $G$ on $N$ by conjugation.
+
+  **Answer.** False.
+
+  Let $G$ be such a group; it has $12$ elements. Conjugation gives a homomorphism $\gamma \colon G \to \operatorname{Aut}(N)$, $\gamma(g)(n) = g n g^{-1}$, with kernel the centraliser $C_G(N)$. Restricted to $N$, $\gamma$ is injective, because its kernel there is $Z(N) = Z(S_3) = \lbrace e \rbrace$. So $\gamma(G)$ has at least $6$ elements. $\operatorname{Aut}(S_3)$ has exactly $6$ elements ([[x.tech.define-on-generators-and-check-relations.08]]), so $\gamma$ is onto and $K = C_G(N)$ has $12/6 = 2$ elements. Now $K$ is normal (a kernel), $N$ is normal, $K \cap N = Z(N) = \lbrace e \rbrace$, and $|NK| = 6 \cdot 2 = 12$ ([[grp.cosets.product-formula]]), so $NK = G$. By [[grp.products.internal-direct-product]], $G \cong N \times K \cong S_3 \times C_2$.
+source:
+  path: lessons/techniques/build-a-semidirect-product.md
+  first: 482
+  last: 499
+solves: x.tech.build-a-semidirect-product.10
+techniques:
+- atom: tech.act-on-normal-subgroup-by-automorphisms
+  citation: '[[tech.act-on-normal-subgroup-by-automorphisms]], then [[tech.recognise-a-product-from-inside]].'
+- atom: tech.recognise-a-product-from-inside
+  citation: '[[tech.act-on-normal-subgroup-by-automorphisms]], then [[tech.recognise-a-product-from-inside]].'
+references:
+- grp.classification.eg-s3-times-c2-is-d6
+- grp.cosets.product-formula
+- grp.homs.n-over-c
+- grp.products.holomorph-of-complete-group
+- grp.products.inner-action-gives-direct-product
+- grp.products.internal-direct-product
+- tech.act-on-normal-subgroup-by-automorphisms
+- tech.recognise-a-product-from-inside
+- x.tech.define-on-generators-and-check-relations.08
+annotations:
+  technique_note:
+  - '[[tech.act-on-normal-subgroup-by-automorphisms]], then [[tech.recognise-a-product-from-inside]].'
+  related_uses:
+  - '[[grp.homs.n-over-c]]; [[grp.products.holomorph-of-complete-group]], for groups whose automorphisms
+    are all inner and whose centre is trivial; [[grp.classification.eg-s3-times-c2-is-d6]].'

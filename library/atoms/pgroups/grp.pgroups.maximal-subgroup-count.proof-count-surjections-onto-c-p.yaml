@@ -1,0 +1,49 @@
+id: grp.pgroups.maximal-subgroup-count.proof-count-surjections-onto-c-p
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof B of the count: count the maps onto $C_p$.**
+
+  *Idea.* Maximal subgroups are the kernels of maps onto $C_p$. Those maps are the non-zero linear forms on $V$, of which there are $p^d - 1$, and each kernel arises from exactly $p - 1$ of them.
+
+  Write $C_p$ additively as $\mathbb{F}_p$. Let $f : G \to \mathbb{F}_p$ be a homomorphism. Its image is a subgroup of $\mathbb{F}_p$, and $G/\ker f$ is isomorphic to it, so $G/\ker f$ is elementary abelian and $\Phi(G) \le \ker f$ by part 3 of [[grp.pgroups.frattini-of-p-group]]. So $f$ factors through $V$: $f = \bar f \circ \pi$ for a unique homomorphism $\bar f : V \to \mathbb{F}_p$ ([[grp.homs.quotient-universal-property]]), and $\bar f$ is linear by part 3 of [[grp.pgroups.elementary-abelian]]. Conversely every linear map $V \to \mathbb{F}_p$ composed with $\pi$ is a homomorphism $G \to \mathbb{F}_p$. So the homomorphisms $G \to \mathbb{F}_p$ correspond one to one to the linear maps $V \to \mathbb{F}_p$. A linear map is fixed by its values on a basis of $V$, which can be chosen freely, so there are $p^d$ of them. A homomorphism to $\mathbb{F}_p$ is surjective exactly when it is not zero, since the only subgroups of $\mathbb{F}_p$ are $\lbrace 0 \rbrace$ and $\mathbb{F}_p$. So there are $p^d - 1$ surjections $G \to \mathbb{F}_p$.
+
+  By [[grp.pgroups.homomorphism-onto-c-p]], the maximal subgroups of $G$ are exactly the kernels of these surjections. Sort the surjections by kernel. Fix a maximal subgroup $M$ and one surjection $f$ with kernel $M$. For each automorphism $\alpha$ of $\mathbb{F}_p$, $\alpha \circ f$ is a surjection with kernel $M$, and different $\alpha$ give different maps because $f$ is onto. Conversely let $f'$ be a surjection with kernel $M$. By [[grp.homs.first-isomorphism]], $f$ and $f'$ induce isomorphisms $\tilde f, \tilde f' : G/M \to \mathbb{F}_p$, and $\alpha = \tilde f' \circ \tilde f^{-1}$ is an automorphism of $\mathbb{F}_p$ with $f' = \alpha \circ f$. So exactly $|\mathrm{Aut}(C_p)| = p - 1$ surjections have kernel $M$ ([[grp.homs.aut-of-cyclic]]). The $p^d - 1$ surjections fall into classes of $p - 1$, one class for each maximal subgroup, so there are $(p^d - 1)/(p - 1)$ maximal subgroups. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/07-frattini-and-burnside-basis.md
+  first: 304
+  last: 317
+cited_uses:
+- atom: grp.homs.aut-of-cyclic
+  citation: '[[grp.pgroups.frattini-of-p-group]], [[grp.pgroups.elementary-abelian]], [[grp.homs.quotient-universal-property]],
+    [[grp.pgroups.homomorphism-onto-c-p]], [[grp.homs.first-isomorphism]], [[grp.homs.aut-of-cyclic]].'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.pgroups.frattini-of-p-group]], [[grp.pgroups.elementary-abelian]], [[grp.homs.quotient-universal-property]],
+    [[grp.pgroups.homomorphism-onto-c-p]], [[grp.homs.first-isomorphism]], [[grp.homs.aut-of-cyclic]].'
+- atom: grp.homs.quotient-universal-property
+  citation: '[[grp.pgroups.frattini-of-p-group]], [[grp.pgroups.elementary-abelian]], [[grp.homs.quotient-universal-property]],
+    [[grp.pgroups.homomorphism-onto-c-p]], [[grp.homs.first-isomorphism]], [[grp.homs.aut-of-cyclic]].'
+- atom: grp.pgroups.elementary-abelian
+  citation: '[[grp.pgroups.frattini-of-p-group]], [[grp.pgroups.elementary-abelian]], [[grp.homs.quotient-universal-property]],
+    [[grp.pgroups.homomorphism-onto-c-p]], [[grp.homs.first-isomorphism]], [[grp.homs.aut-of-cyclic]].'
+- atom: grp.pgroups.frattini-of-p-group
+  citation: '[[grp.pgroups.frattini-of-p-group]], [[grp.pgroups.elementary-abelian]], [[grp.homs.quotient-universal-property]],
+    [[grp.pgroups.homomorphism-onto-c-p]], [[grp.homs.first-isomorphism]], [[grp.homs.aut-of-cyclic]].'
+- atom: grp.pgroups.homomorphism-onto-c-p
+  citation: '[[grp.pgroups.frattini-of-p-group]], [[grp.pgroups.elementary-abelian]], [[grp.homs.quotient-universal-property]],
+    [[grp.pgroups.homomorphism-onto-c-p]], [[grp.homs.first-isomorphism]], [[grp.homs.aut-of-cyclic]].'
+legacy_target: grp.pgroups.maximal-subgroup-count
+references:
+- grp.homs.aut-of-cyclic
+- grp.homs.first-isomorphism
+- grp.homs.quotient-universal-property
+- grp.pgroups.elementary-abelian
+- grp.pgroups.frattini-of-p-group
+- grp.pgroups.homomorphism-onto-c-p
+annotations:
+  uses_note:
+  - '[[grp.pgroups.frattini-of-p-group]], [[grp.pgroups.elementary-abelian]], [[grp.homs.quotient-universal-property]],
+    [[grp.pgroups.homomorphism-onto-c-p]], [[grp.homs.first-isomorphism]], [[grp.homs.aut-of-cyclic]].'
+  packaging:
+  - 'Direct: a finite set (the surjections) split into classes of equal size.'

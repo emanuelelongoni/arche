@@ -1,0 +1,24 @@
+id: grp.actions.p-subgroup-normaliser-congruence
+kind: statement
+cluster: actions
+status: draft
+body: |-
+  **Proposition (the normaliser of a $p$-subgroup).** Let $G$ be a finite group and $H \le G$ a subgroup of order $p^m$, $m \ge 0$. Then
+
+  $$[N_G(H) : H] \equiv [G : H] \pmod p .$$
+
+  In particular, if $p$ divides $[G : H]$, then $p$ divides $[N_G(H) : H]$, and $N_G(H)$ is strictly larger than $H$.
+source:
+  path: lessons/groups/actions/08-fixed-point-congruence.md
+  first: 153
+  last: 159
+references: []
+relations:
+- relation: uses
+  target: grp.actions.fixed-point-congruence
+  reason: Its proof lets the p-subgroup H act on the left cosets of H and counts the fixed cosets, which
+    are the cosets of H inside N_G(H).
+- relation: generalises
+  target: grp.pgroups.normalisers-grow
+  reason: Proof B of the theorem is that congruence for a proper subgroup H of a group of order p^n, where
+    p divides [G:H]; the congruence holds for a p-subgroup of any finite group.

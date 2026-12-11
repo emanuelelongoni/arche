@@ -1,0 +1,34 @@
+id: grp.series.pair-v4-alone-and-v4-in-a4
+kind: comparison
+cluster: series
+status: draft
+body: |-
+  **One group, two answers.**
+
+  *Case 1: $V_4$ on its own.* $V_4$ has five subgroups: $1$, $\langle a \rangle$, $\langle b \rangle$, $\langle c \rangle$ and $V_4$. It is abelian, so all of them are normal. It has three composition series,
+
+  $$V_4 > \langle a \rangle > 1, \qquad V_4 > \langle b \rangle > 1, \qquad V_4 > \langle c \rangle > 1,$$
+
+  each of length $2$ with factors $C_2, C_2$.
+
+  *Case 2: $V_4$ inside $A_4$, admitting only the subgroups that $A_4$ respects.* Now allow only those subgroups $H$ of $V_4$ that every conjugation $c_g$ with $g \in A_4$ carries into $H$. Take $t = (1\,2\,3)$. Conjugating by $t$ renames each point $i$ as $t(i)$, so
+
+  $$t a t^{-1} = (2\,3)(1\,4) = c, \qquad t c t^{-1} = (2\,4)(3\,1) = b, \qquad t b t^{-1} = (2\,1)(3\,4) = a .$$
+
+  So $c_t$ moves $\langle a \rangle$ to $\langle c \rangle$, $\langle c \rangle$ to $\langle b \rangle$ and $\langle b \rangle$ to $\langle a \rangle$: none of the three subgroups of order $2$ is admitted. Only $1$ and $V_4$ remain, and the only chain of admitted subgroups from $V_4$ down to $1$ that cannot be made longer is $V_4 > 1$, of length $1$.
+
+  **Prompt.** The group is the same in both cases. What changed between them, and why did the longest chain get shorter? If one wanted a Jordan–Hölder theorem for Case 2, what would the "factor" $V_4 / 1$ have to remember besides being a group of order $4$?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  What changed is the set of subgroups allowed. In Case 2 a subgroup is allowed only if a given set of endomorphisms of $V_4$ (the conjugations by elements of $A_4$, restricted to $V_4$) maps it into itself. With fewer subgroups allowed, $V_4$ has no allowed proper non-trivial normal subgroup, so it behaves as a simple group would, and the chain stops after one step. Case 1 is the same construction with no endomorphisms imposed.
+
+  A Jordan–Hölder theorem for Case 2 would compare factors not just as groups but as groups on which $A_4$ acts: two factors should count as the same only if some isomorphism between them carries the action of each $g$ on one to its action on the other. The rest of this lesson makes both ideas precise. A group together with a set of endomorphisms is a *group with operators*; the allowed subgroups are its *W-subgroups*; and the proofs of the refinement theorem and of the Jordan–Hölder theorem never use a subgroup that is not built from allowed ones, so they hold in this setting too. The chain $A_4 > V_4 > 1$ is a chief series of $A_4$, and Case 2 is the reason it cannot be refined.
+
+  </details>
+source:
+  path: lessons/groups/series/07-groups-with-operators.md
+  first: 120
+  last: 145
+references: []

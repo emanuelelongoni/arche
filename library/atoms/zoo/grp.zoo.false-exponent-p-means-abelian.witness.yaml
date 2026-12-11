@@ -1,0 +1,16 @@
+id: grp.zoo.false-exponent-p-means-abelian.witness
+kind: witness
+cluster: zoo
+status: draft
+body: |-
+  $H_3$: by [[grp.zoo.heisenberg-p-exponent]] all $26$ non-identity elements have order $3$, but $U(1, 0, 0) U(0, 1, 0) = U(1, 1, 1) \ne U(1, 1, 0) = U(0, 1, 0) U(1, 0, 0)$. The same holds for $H_p$ for every odd prime $p$. The same false statement, with the same witness checked another way, is [[grp.zoo.false-exponent-p-implies-abelian]].
+
+  *Where the argument fails.* For $p = 2$ the argument uses that each element is its own inverse, which is false for odd $p$. The power rule of Proof B for [[grp.zoo.heisenberg-p-exponent]] shows what happens instead: in a group whose commutators are central, $(xy)^p = x^p y^p [y, x]^{\binom{p}{2}}$. For $p = 2$ the exponent $\binom{2}{2} = 1$, so exponent $2$ forces $[y, x] = e$. For odd $p$ the exponent $\binom{p}{2}$ is a multiple of $p$, so $[y, x]^{\binom{p}{2}} = e$ whatever $[y, x]$ is, and exponent $p$ puts no condition on the commutator.
+source:
+  path: lessons/groups/zoo/12-small-nonabelian-semidirect-products.md
+  first: 476
+  last: 484
+refutes: grp.zoo.false-exponent-p-means-abelian
+references:
+- grp.zoo.false-exponent-p-implies-abelian
+- grp.zoo.heisenberg-p-exponent

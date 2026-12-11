@@ -1,0 +1,74 @@
+id: grp.series.composition-series-iff-chain-conditions.proof-descend-by-maximal-normal-subgroups
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof A of the theorem on composition and chief series: descend by maximal normal subgroups; bound chains by the length.**
+
+  *Idea.* The ascending condition supplies, below each term, a largest possible next term; the descending condition stops the descent, and it can only stop at $1$. Conversely, a chain of subnormal (or normal) subgroups can be completed to a series without repeated terms, and the length of such a series is bounded by the composition (or chief) length.
+
+  *Part 1, from the chain conditions to a composition series.* Let $G$ satisfy Max-sn and Min-sn.
+
+  First, every subnormal subgroup $S \ne 1$ of $G$ has a maximal normal subgroup. Let $\mathcal{F}$ be the set of normal subgroups of $S$ other than $S$. It is not empty, since $1 \in \mathcal{F}$. Its members are normal in $S$ and $S$ is subnormal in $G$, so they are subnormal in $G$ (part 1 of [[grp.series.subnormal-closure-properties]]). By Max-sn in the form (b), $\mathcal{F}$ has a maximal member $M$. A normal subgroup $K$ of $S$ with $M < K < S$ would be a member of $\mathcal{F}$ properly containing $M$; so there is none, and $M$ is a maximal normal subgroup of $S$. By part 1 of [[grp.homs.maximal-normal-subgroup]], $S/M$ is simple.
+
+  Now put $G_0 = G$. If $G_i$ has been chosen, is subnormal in $G$ and is not $1$, choose a maximal normal subgroup $G_{i+1}$ of $G_i$; it is subnormal in $G$, again by transitivity, and $G_{i+1} < G_i$. If no $G_i$ were equal to $1$, then $G_0 > G_1 > G_2 > \cdots$ would be an infinite strictly descending sequence of subnormal subgroups of $G$, against Min-sn. So $G_n = 1$ for some $n$, and
+
+  $$G = G_0 > G_1 > \cdots > G_n = 1$$
+
+  is a subnormal series all of whose factors $G_i/G_{i+1}$ are simple: a composition series.
+
+  *Part 1, from a composition series to the bound, and so to the chain conditions.* Let $G$ have a composition series, and let $l$ be its composition length ([[grp.series.composition-factors]]). Let $H_0 < H_1 < \cdots < H_m$ be subnormal subgroups of $G$. For each $i < m$, $H_i$ is subnormal in $G$ and $H_i \le H_{i+1}$, so $H_i$ is subnormal in $H_{i+1}$ (part 2 of [[grp.series.subnormal-closure-properties]]): there is a finite chain of subgroups from $H_{i+1}$ down to $H_i$, each normal in the one before. There is also such a chain from $G$ down to $H_m$, because $H_m$ is subnormal in $G$, and $1 \trianglelefteq H_0$. Joining these chains end to end gives a subnormal series of $G$ among whose terms are $H_0, \dots, H_m$. Delete every term equal to the term before it. What is left is a subnormal series of $G$ without repeated terms (if $A \trianglelefteq B$ and the next term equals $A$, nothing is lost by deleting it), and it still has the $m + 1$ distinct terms $H_0, \dots, H_m$, so its length is at least $m$. By part 1 of [[grp.series.refine-to-composition-series]], its length is at most $l$. So $m \le l$.
+
+  An infinite strictly ascending or strictly descending sequence of subnormal subgroups would contain a chain of $l + 2$ subnormal subgroups, that is, one with $m = l + 1$. So there is none, and $G$ satisfies Max-sn and Min-sn.
+
+  *Part 2, from the chain conditions to a chief series.* Let $G$ satisfy Max-n and Min-n. Put $N_0 = G$. If $N_i$ has been chosen, is normal in $G$ and is not $1$, let $\mathcal{F}_i$ be the set of normal subgroups of $G$ that are properly contained in $N_i$. It contains $1$, so by Max-n it has a maximal member $N_{i+1}$. Then no normal subgroup $X$ of $G$ satisfies $N_{i+1} < X < N_i$, since such an $X$ would be a member of $\mathcal{F}_i$ properly containing $N_{i+1}$. The sequence $N_0 > N_1 > \cdots$ is a strictly descending sequence of normal subgroups of $G$, so by Min-n it is finite: $N_n = 1$ for some $n$. Then $G = N_0 > N_1 > \cdots > N_n = 1$ is a normal series without repeated terms with no normal subgroup of $G$ strictly between two consecutive terms, which is a chief series by part 2 of [[grp.series.chief-iff-minimal-normal-factors]].
+
+  Here the maximal member is taken among normal subgroups of $G$, not among normal subgroups of $N_i$: a maximal normal subgroup of the group $N_i$ need not be normal in $G$.
+
+  *Part 2, from a chief series to the bound.* Let $G$ have a chief series, of length $n$, and let $K_0 < K_1 < \cdots < K_m$ be normal subgroups of $G$. Then $G \ge K_m > \cdots > K_0 \ge 1$ is a normal series of $G$; delete $G$ if $K_m = G$ and $1$ if $K_0 = 1$. The result is a normal series without repeated terms of length at least $m$, and by part 2 of [[grp.series.chief-jordan-holder]] its length is at most $n$. So $m \le n$, and as before there is no infinite strictly monotone sequence of normal subgroups. $\blacksquare$
+
+
+  *The same proof from the bottom.* Both series can also be built upwards, with the two conditions exchanged ([[tech.dualise-the-statement]]). For a chief series: put $M_0 = 1$; while $M_i \ne G$, Min-n gives a normal subgroup $M_{i+1}$ of $G$ minimal among those properly containing $M_i$; the ascent stops by Max-n, and can only stop at $G$. For a composition series: while $M_i \ne G$, Min-sn gives a subnormal subgroup $M_{i+1}$ of $G$ minimal among those properly containing $M_i$. Then $M_i$ is subnormal in $M_{i+1}$ (part 2 of [[grp.series.subnormal-closure-properties]]), so there is a chain $M_i = X_0 \trianglelefteq X_1 \trianglelefteq \cdots \trianglelefteq X_d = M_{i+1}$; taking $j$ largest with $X_j \ne M_{i+1}$, the subgroup $X_j$ is normal in $M_{i+1}$, hence subnormal in $G$, and $M_i \le X_j < M_{i+1}$, so $X_j = M_i$ by minimality. So $M_i \trianglelefteq M_{i+1}$; and a normal subgroup $Y$ of $M_{i+1}$ with $M_i < Y < M_{i+1}$ would be subnormal in $G$, against minimality, so $M_{i+1}/M_i$ is simple. The ascent stops by Max-sn. This is one idea with the descent, not a second proof.
+source:
+  path: lessons/groups/series/10-chain-conditions.md
+  first: 310
+  last: 339
+cited_uses:
+- atom: grp.homs.maximal-normal-subgroup
+  citation: '[[grp.series.subnormal-closure-properties]], [[grp.homs.maximal-normal-subgroup]], [[grp.series.refine-to-composition-series]],
+    [[grp.series.chief-iff-minimal-normal-factors]], [[grp.series.chief-jordan-holder]], [[grp.series.chain-conditions]].'
+- atom: grp.series.chain-conditions
+  citation: '[[grp.series.subnormal-closure-properties]], [[grp.homs.maximal-normal-subgroup]], [[grp.series.refine-to-composition-series]],
+    [[grp.series.chief-iff-minimal-normal-factors]], [[grp.series.chief-jordan-holder]], [[grp.series.chain-conditions]].'
+- atom: grp.series.chief-iff-minimal-normal-factors
+  citation: '[[grp.series.subnormal-closure-properties]], [[grp.homs.maximal-normal-subgroup]], [[grp.series.refine-to-composition-series]],
+    [[grp.series.chief-iff-minimal-normal-factors]], [[grp.series.chief-jordan-holder]], [[grp.series.chain-conditions]].'
+- atom: grp.series.chief-jordan-holder
+  citation: '[[grp.series.subnormal-closure-properties]], [[grp.homs.maximal-normal-subgroup]], [[grp.series.refine-to-composition-series]],
+    [[grp.series.chief-iff-minimal-normal-factors]], [[grp.series.chief-jordan-holder]], [[grp.series.chain-conditions]].'
+- atom: grp.series.refine-to-composition-series
+  citation: '[[grp.series.subnormal-closure-properties]], [[grp.homs.maximal-normal-subgroup]], [[grp.series.refine-to-composition-series]],
+    [[grp.series.chief-iff-minimal-normal-factors]], [[grp.series.chief-jordan-holder]], [[grp.series.chain-conditions]].'
+- atom: grp.series.subnormal-closure-properties
+  citation: '[[grp.series.subnormal-closure-properties]], [[grp.homs.maximal-normal-subgroup]], [[grp.series.refine-to-composition-series]],
+    [[grp.series.chief-iff-minimal-normal-factors]], [[grp.series.chief-jordan-holder]], [[grp.series.chain-conditions]].'
+legacy_target: grp.series.composition-series-iff-chain-conditions
+references:
+- grp.homs.maximal-normal-subgroup
+- grp.series.chain-conditions
+- grp.series.chief-iff-minimal-normal-factors
+- grp.series.chief-jordan-holder
+- grp.series.composition-factors
+- grp.series.refine-to-composition-series
+- grp.series.subnormal-closure-properties
+- tech.dualise-the-statement
+- tech.iterate-until-the-chain-stabilises
+- tech.take-a-maximal-normal-subgroup
+annotations:
+  uses_note:
+  - '[[grp.series.subnormal-closure-properties]], [[grp.homs.maximal-normal-subgroup]], [[grp.series.refine-to-composition-series]],
+    [[grp.series.chief-iff-minimal-normal-factors]], [[grp.series.chief-jordan-holder]], [[grp.series.chain-conditions]].'
+  packaging:
+  - The series are built by a descent with one choice at each step, stopped by the descending condition
+    ([[tech.iterate-until-the-chain-stabilises]], [[tech.take-a-maximal-normal-subgroup]]). The bounds
+    are direct.

@@ -1,0 +1,27 @@
+id: x.grp.series.schreier-refinement.09.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Answer.** Step (5): nothing says $H_{i+1} \le K_{n-1}$.
+
+  Steps (1) to (4) hold for any two subnormal series, and (6) and (7) follow correctly once (5) is granted. But (5) asserts an inclusion between a term of one series and a term of the other, and the two series are unrelated. In $\mathbb{Z}/6$ with $\mathcal{H} : \mathbb{Z}/6 > \langle 3 \rangle > 0$ and $\mathcal{K} : \mathbb{Z}/6 > \langle 2 \rangle > 0$, the step $i = 0$ would insert $H_0 \cap K_1 = \langle 2 \rangle = \lbrace 0, 2, 4 \rbrace$ between $\mathbb{Z}/6$ and $\langle 3 \rangle = \lbrace 0, 3 \rbrace$, and $\langle 2 \rangle$ does not contain $\langle 3 \rangle$: the "refinement" is not a descending chain.
+
+  The repair is to multiply by $H_{i+1}$ before inserting: $H_{i,j} = H_{i+1}(H_i \cap K_j)$ contains $H_{i+1}$ by construction, and is still a subgroup because $H_i \cap K_j$ normalises $H_{i+1}$ ([[grp.series.butterfly-grid]]).
+source:
+  path: lessons/groups/series/04-schreier-refinement.md
+  first: 672
+  last: 697
+solves: x.grp.series.schreier-refinement.09
+techniques: []
+references:
+- grp.series.butterfly-grid
+- grp.series.series-on-subgroups-and-quotients
+annotations:
+  technique_note:
+  - None from the registry. Each step is checked against the hypotheses, and the one that uses an unproved
+    inclusion is found.
+  related_uses:
+  - 'The intersections $H_i \cap K_j$ alone are right for a different purpose: they are the series induced
+    by $\mathcal{K}$ on the subgroup $H_i$ ([[grp.series.series-on-subgroups-and-quotients]]), a series
+    of $H_i$ rather than of the factor $H_i / H_{i+1}$.'

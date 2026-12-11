@@ -1,0 +1,32 @@
+id: x.grp.series.mixed-sheet.15.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Answer.** Step 3 is wrong. A witness: $G = D_4$ and $N = \langle r^2, s \rangle$.
+
+  A minimal normal subgroup of $G$ must first be normal in $G$, and Step 2 gives only normality in $N$. Being simple is about the normal subgroups of $S_i$ itself and says nothing about how $G$ conjugates $S_i$. In $D_4$, $N = \langle r^2 \rangle \times \langle s \rangle$ is a normal Klein four-group, a product of two simple groups, but $\langle s \rangle$ is not normal in $D_4$, and $\operatorname{Soc}(D_4) = \langle r^2 \rangle$ does not contain $N$.
+
+  What is true:
+
+  - $N \cap \operatorname{Soc}(G) \ne 1$ when $N \ne 1$ (part 3 of [[grp.series.socle]]).
+  - If the $S_i$ are not abelian, the claim holds. Conjugation by $g \in G$ is an automorphism of $N$, so it permutes $S_1, \dots, S_k$ (part 4 of [[grp.series.normal-subgroups-of-products-of-simple-groups]]). Let $M$ be the product of the $S_i$ in one orbit. It is normal in $G$. A normal subgroup of $G$ inside $M$ is normal in $N$, so it is a product of some of the $S_i$ (part 1 of the same theorem), and the set of those is closed under the permutations; so it is $1$ or $M$. Thus $M$ is a minimal normal subgroup of $G$, and $N$ is the product of such subgroups.
+source:
+  path: lessons/groups/series/14-mixed-sheet.md
+  first: 824
+  last: 849
+solves: x.grp.series.mixed-sheet.15
+techniques: []
+references:
+- grp.series.chief-factor-structure
+- grp.series.false-direct-factor-of-a-normal-subgroup-is-a-direct-factor
+- grp.series.normal-subgroups-of-products-of-simple-groups
+- grp.series.socle
+- x.grp.series.minimal-normal-subgroups.11
+annotations:
+  technique_note:
+  - 'None from the registry. The check is the same as in Exercise 9: in which group is the subgroup normal?'
+  related_uses:
+  - '[[grp.series.false-direct-factor-of-a-normal-subgroup-is-a-direct-factor]] has the same witness;
+    [[x.grp.series.minimal-normal-subgroups.11]] is a flawed proof in the opposite direction, that a minimal
+    normal subgroup is simple; [[grp.series.chief-factor-structure]] uses the orbit argument.'

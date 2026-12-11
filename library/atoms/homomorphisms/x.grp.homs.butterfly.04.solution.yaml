@@ -1,0 +1,25 @@
+id: x.grp.homs.butterfly.04.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** $C = \langle 2 \rangle$, $K = \langle 6 \rangle$, $L = \langle 1 \rangle = Z_{36}$, $L_0 = \langle 3 \rangle$, $R = \langle 2 \rangle$, $R_0 = \langle 6 \rangle$. The three quotients have order $3$, and the class of $2$ generates each.
+
+  The subgroups of $Z_{36}$ correspond to the subgroups of $\mathbb{Z}$ containing $36\mathbb{Z}$, which are $d\mathbb{Z}$ for the divisors $d$ of $36$; $d\mathbb{Z}$ corresponds to $\langle d \rangle$, of order $36/d$, and intersections and sums correspond to intersections and sums ([[grp.homs.correspondence]]). So for divisors $d, d'$ of $36$, $\langle d \rangle \cap \langle d' \rangle = \langle \operatorname{lcm}(d, d') \rangle$ and $\langle d \rangle + \langle d' \rangle = \langle \gcd(d, d') \rangle$. Every subgroup is normal, because $Z_{36}$ is abelian.
+
+  $C = \langle \operatorname{lcm}(1, 2) \rangle = \langle 2 \rangle$; $A_0 \cap B = \langle \operatorname{lcm}(9, 2) \rangle = \langle 18 \rangle$; $A \cap B_0 = \langle 12 \rangle$; $K = \langle \gcd(18, 12) \rangle = \langle 6 \rangle$; $L = \langle \gcd(9, 2) \rangle = \langle 1 \rangle$; $L_0 = \langle \gcd(9, 12) \rangle = \langle 3 \rangle$; $R = \langle \gcd(12, 2) \rangle = \langle 2 \rangle$; $R_0 = \langle \gcd(12, 18) \rangle = \langle 6 \rangle$. The orders are $|L/L_0| = 36/12 = 3$, $|C/K| = 18/6 = 3$ and $|R/R_0| = 3$. The class of $2$ lies in $C$, and it lies neither in $\langle 3 \rangle$ nor in $\langle 6 \rangle$, so its coset is not the identity in any of the three quotients, each of which has prime order $3$; so it generates each.
+source:
+  path: lessons/groups/homomorphisms/08-butterfly.md
+  first: 513
+  last: 530
+solves: x.grp.homs.butterfly.04
+techniques: []
+references:
+- grp.foundations.subgroup-lattice-of-cyclic
+- grp.homs.correspondence
+annotations:
+  technique_note:
+  - None from the registry. The subgroups are read off through the correspondence with subgroups of $\mathbb{Z}$.
+  related_uses:
+  - The correspondence theorem used to list the subgroups is [[grp.homs.correspondence]]; the same lattice
+    of divisors appears in [[grp.foundations.subgroup-lattice-of-cyclic]].

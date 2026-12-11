@@ -1,0 +1,21 @@
+id: grp.products.eg-d4-from-two-normal-factors
+kind: example
+cluster: products
+status: draft
+body: '**Example (the same group from different $N$).** The criterion and the counting theorem compare
+  actions on one fixed pair $(N, H)$. They say nothing about a group that splits in two ways with different
+  normal factors. The group $D_4$ is $C_4 \rtimes_{-1} C_2$ (rotations by a reflection) and also $V_4
+  \rtimes C_2$, with $C_2$ swapping two generators of $V_4$ ([[grp.products.eg-d4-two-ways]]). Concretely,
+  in $V_4 \rtimes C_2$ with $V_4 = \mathbb{F}_2^2$ and the swap of coordinates, the element $r = ((1,
+  0), 1)$ has $r^2 = ((1, 0) + (0, 1), 0) = ((1, 1), 0)$, so $r$ has order $4$, and $s = ((0, 0), 1)$
+  satisfies $s r s^{-1} = ((0, 1), 1) = r^{-1}$; sending the generator of $C_4$ to $r$ and that of $C_2$
+  to $s$ is an isomorphism $C_4 \rtimes_{-1} C_2 \to V_4 \rtimes C_2$, as the script confirms. So a list
+  of groups of a given order made by running over several pairs $(N, H)$ must be checked for repeats between
+  different pairs; within one pair, distinct orbits rule out isomorphism under the hypotheses of part
+  2 of the counting theorem.'
+source:
+  path: lessons/groups/products/12-semidirect-isomorphism-criterion.md
+  first: 474
+  last: 476
+references:
+- grp.products.eg-d4-two-ways

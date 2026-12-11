@@ -1,0 +1,53 @@
+id: x.grp.products.goursat.03.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  (a) Let $s : S_3 \to C_2$ send even permutations to $e$ and odd ones to $a$. It is a homomorphism, the sign written multiplicatively ([[grp.permutations.sign]]), so its graph $\Gamma = \lbrace (\sigma, s(\sigma)) : \sigma \in S_3 \rbrace$ is a subgroup of order $6$. Both generators lie in $\Gamma$, since $(1\,2)$ is odd and $(1\,2\,3)$ is even, so $K \le \Gamma$. And $K$ contains elements of orders $3$ and $2$, so $6$ divides $|K|$ by Lagrange's theorem. Hence $K = \Gamma$:
+
+  $$K = \lbrace (e, e),\ ((1\,2\,3), e),\ ((1\,3\,2), e),\ ((1\,2), a),\ ((1\,3), a),\ ((2\,3), a) \rbrace .$$
+
+  (b) $H \cap K$ is the set of $(\sigma, e)$ with $\sigma$ even, which is $A_3 \times \lbrace e \rbrace$, of order $3$. By the product formula ([[grp.cosets.product-formula]]), $|HK| = |H|\,|K| / |H \cap K| = 36/3 = 12 = |G|$. So the subset $HK$ of $G$ is all of $G$.
+
+  (c) $p_1$ restricted to $H$ and to $K$ is a bijective homomorphism onto $S_3$, so $H \cong S_3 \cong K$. An isomorphism carries the centre onto the centre, and $Z(S_3) = 1$ ([[grp.zoo.s3]]).
+
+  (d) By [[grp.products.centre-of-product]], $Z(G) = Z(S_3) \times Z(C_2) = 1 \times C_2 = \lbrace (e, e), (e, a) \rbrace$, which is not trivial.
+
+  (e) The fact applies to $G$ only if $G$ is the internal direct product of $H$ and $K$, which needs $H \cap K = 1$ as well as $G = HK$ and both normal ([[grp.products.internal-direct-product]]). Here $H$ and $K$ are normal (each has index $2$) and $G = HK$, but $H \cap K = A_3 \times \lbrace e \rbrace$. So $G$ is a product of two centreless subgroups in the sense of sets, $G = HK$, without being their direct product, and the centre of $G$ is not trivial.
+
+  (f) No. In Goursat's terms, $H$ is the product $S_3 \times 1$ and $K$ is the graph of the sign map, with quintuple $(S_3, A_3, C_2, 1, \theta)$. A subgroup $L$ of order $6$ has $|A| \cdot |B_0| = 6$ by part 4 of [[grp.products.goursat]], with $A \le S_3$ and $B_0 \le C_2$. If $B_0 = C_2$ then $|A| = 3$, $A = A_3$, the quotient $A/A_0 \cong B/B_0$ is trivial, and $L = A_3 \times C_2$, the abelian group of Exercise 2. If $B_0 = 1$ then $A = S_3$, and $S_3/A_0 \cong B$ has order at most $2$: either $A_0 = S_3$, $B = 1$ and $L = H$, or $A_0 = A_3$, $B = C_2$ and $L = K$. So there are three subgroups of order $6$, and $H$ and $K$ are the two with trivial centre.
+source:
+  path: lessons/groups/products/05-goursat.md
+  first: 542
+  last: 574
+solves: x.grp.products.goursat.03
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.compare-sizes-to-force-equality]]: in (a) $K \le \Gamma$ and $|K| \ge 6 = |\Gamma|$,
+    and in (b) $HK \subseteq G$ with $|HK| = |G|$. [[tech.project-onto-a-factor]]: in (f), the subgroups
+    of order $6$ are sorted by their projections and axis parts.'
+- atom: tech.project-onto-a-factor
+  citation: '[[tech.compare-sizes-to-force-equality]]: in (a) $K \le \Gamma$ and $|K| \ge 6 = |\Gamma|$,
+    and in (b) $HK \subseteq G$ with $|HK| = |G|$. [[tech.project-onto-a-factor]]: in (f), the subgroups
+    of order $6$ are sorted by their projections and axis parts.'
+references:
+- grp.cosets.product-formula
+- grp.permutations.sign
+- grp.products.centre-of-product
+- grp.products.coprime-normal-subgroups
+- grp.products.eg-s3-times-c2-is-d6
+- grp.products.false-normal-and-product-suffice
+- grp.products.goursat
+- grp.products.internal-direct-product
+- grp.zoo.s3
+- tech.compare-sizes-to-force-equality
+- tech.project-onto-a-factor
+annotations:
+  technique_note:
+  - '[[tech.compare-sizes-to-force-equality]]: in (a) $K \le \Gamma$ and $|K| \ge 6 = |\Gamma|$, and in
+    (b) $HK \subseteq G$ with $|HK| = |G|$. [[tech.project-onto-a-factor]]: in (f), the subgroups of order
+    $6$ are sorted by their projections and axis parts.'
+  related_uses:
+  - '[[grp.products.false-normal-and-product-suffice]], where two normal subgroups with $HK = G$ also
+    fail to give a direct product; [[grp.products.coprime-normal-subgroups]]; [[grp.products.eg-s3-times-c2-is-d6]],
+    which identifies $G$ with the symmetry group of a hexagon.'

@@ -1,0 +1,29 @@
+id: grp.free.cyclically-reduced-word
+kind: definition
+cluster: free
+status: draft
+body: |-
+  **Definition and proposition (cyclically reduced words, rotations, cyclic reduction).** Let $w = y_1 y_2 \cdots y_n$ be a reduced word.
+
+  - $w$ is *cyclically reduced* if $w = \epsilon$ or its last letter is not the formal inverse of its first: $y_n \ne y_1^{-1}$. A word of length $1$ is cyclically reduced, since no letter is its own formal inverse.
+  - For $n \ge 1$ and an integer $k$, the *rotation* of $w$ by $k$ is $\mathrm{rot}_k(w) = y_{j+1} \cdots y_n\, y_1 \cdots y_j$, where $j \in \lbrace 0, \dots, n-1 \rbrace$ and $j \equiv k \pmod n$. Put $\mathrm{rot}_k(\epsilon) = \epsilon$. So the rotations of $w$ are the words $qp$ for which $w = pq$ as words.
+
+  Then:
+
+  1. For $w \ne \epsilon$ the following are equivalent: (i) $w$ is cyclically reduced; (ii) the word $ww$ is reduced; (iii) every rotation of $w$ is reduced. When they hold, every rotation of $w$ is cyclically reduced, $w^{-1}$ is cyclically reduced, and for every $m \ge 1$ the words $w^m$ and $(w^{-1})^m$ are reduced and cyclically reduced.
+  2. Every reduced word $w$ can be written as $w = u\, c\, u^{-1}$ as words, with $c$ cyclically reduced, and in only one way. If $w \ne \epsilon$ then $c \ne \epsilon$. The word $c$ is the *cyclic reduction* of $w$ and $u$ its *conjugating part*. In $F$ the equality says $w = u c u^{-1}$, so every element of $F$ is conjugate ([[grp.cosets.conjugate]]) to its cyclic reduction. The cyclic reduction of an arbitrary word is that of its reduced form.
+  3. If $w \ne \epsilon$, the block cancelled at the junction of $w$ with itself, in the sense of [[grp.free.reduced-product-length]], is $u^{-1}$; so $\rho(ww) = u\, c\, c\, u^{-1}$, and $\ell(u)$ is the number of inverse pairs deleted in reducing $ww$.
+
+  The cyclic reduction is found by deleting the first and the last letter, again and again, for as long as the last letter is the formal inverse of the first.
+source:
+  path: lessons/groups/free/05-cyclic-reduction.md
+  first: 125
+  last: 138
+references:
+- grp.cosets.conjugate
+- grp.free.reduced-product-length
+relations:
+- relation: uses
+  target: grp.free.reduced-product-length
+  reason: Writing a reduced word as u c u^-1 with c cyclically reduced, and computing the length of its
+    powers, is the cancellation at the junction applied to w times w.

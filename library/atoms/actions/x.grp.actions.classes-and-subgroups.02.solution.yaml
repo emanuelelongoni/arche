@@ -1,0 +1,29 @@
+id: x.grp.actions.classes-and-subgroups.02.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** (a) False. (b) True.
+
+  The probability is $k(G)/|G|$ by [[grp.actions.commuting-pairs]].
+
+  (a) For an abelian group it is $1$. For a non-abelian group it is at most $5/8 < 3/4$ by [[grp.actions.commuting-probability-bound]]. So $3/4$ never occurs.
+
+  (b) Take $G = D_4 \times C_2$. An element $(a, b)$ is central exactly when $a$ is central in $D_4$ and $b$ is central in $C_2$, because $(a,b)(a',b') = (a',b')(a,b)$ holds for all $(a', b')$ exactly when $aa' = a'a$ for all $a'$ and $bb' = b'b$ for all $b'$. So $Z(G) = \lbrace e, r^2 \rbrace \times C_2$ has $4$ elements and index $4$. By the equality case of [[grp.actions.commuting-probability-bound]], $k(G) = \frac{5}{8} \cdot 16 = 10$, and the probability is $5/8$.
+source:
+  path: lessons/groups/actions/11-classes-and-subgroups.md
+  first: 582
+  last: 604
+solves: x.grp.actions.classes-and-subgroups.02
+techniques: []
+references:
+- grp.actions.commuting-pairs
+- grp.actions.commuting-probability-bound
+- grp.actions.eg-commuting-probability-examples
+annotations:
+  technique_note:
+  - None from the registry. The bound and its equality case are applied directly.
+  related_uses:
+  - 'The values $5/8$ for $D_4$ and $Q_8$, and $1/2$ for $S_3$, are in [[grp.actions.eg-commuting-probability-examples]].
+    Any $G \times A$ with $[G : Z(G)] = 4$ and $A$ abelian also attains $5/8$, by the same computation
+    of the centre.'

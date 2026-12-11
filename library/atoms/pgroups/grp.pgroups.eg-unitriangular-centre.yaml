@@ -1,0 +1,19 @@
+id: grp.pgroups.eg-unitriangular-centre
+kind: example
+cluster: pgroups
+status: draft
+body: |-
+  **Example (the centre of the unitriangular group).** Let $n \ge 2$ and let $U$ be the group of $n \times n$ upper triangular matrices over $\mathbb{F}_p$ with $1$ on the diagonal. It has order $p^{n(n-1)/2}$, one free entry above the diagonal in each of $n(n-1)/2$ places. Let $E_{ij}$ be the matrix with $1$ in place $(i, j)$ and $0$ elsewhere. Then
+
+  $$Z(U) = \lbrace I + a E_{1n} : a \in \mathbb{F}_p \rbrace ,$$
+
+  of order $p$, whatever $n$ is.
+
+  *Why.* Write a central element as $I + M$ with $M$ strictly upper triangular. It commutes with $I + E_{i,i+1}$ for each $i$ from $1$ to $n - 1$, so $M E_{i,i+1} = E_{i,i+1} M$. The matrix $M E_{i,i+1}$ has column $i + 1$ equal to column $i$ of $M$ and every other column $0$; the matrix $E_{i,i+1} M$ has row $i$ equal to row $i + 1$ of $M$ and every other row $0$. Compare the entries in column $i + 1$ outside row $i$: on the left they are the entries $M_{a i}$ with $a \ne i$, on the right $0$. So column $i$ of $M$ is $0$ (its entry in row $i$ is on the diagonal, hence already $0$). This holds for $i = 1, \dots, n - 1$, so only the last column of $M$ can be non-zero. Comparing the entries in row $i$ outside column $i + 1$ in the same way shows that row $i + 1$ of $M$ is $0$, for $i = 1, \dots, n - 1$; so only the first row of $M$ can be non-zero. Hence $M = a E_{1n}$. Conversely, for every $u \in U$, the product $E_{1n} u$ has first row equal to the last row of $u$, which is $(0, \dots, 0, 1)$, so $E_{1n} u = E_{1n}$; and $u E_{1n}$ has last column equal to the first column of $u$, which is $(1, 0, \dots, 0)$, so $u E_{1n} = E_{1n}$. So $I + a E_{1n}$ commutes with every $u$.
+
+  For $n = 3$ this is the centre of $H_p$ found above. The group $U$ has order $p^{n(n-1)/2}$ and centre of order $p$ whatever $n$ is, so the theorem's lower bound $|Z| \ge p$ is attained in groups of every order $p^{n(n-1)/2}$.
+source:
+  path: lessons/groups/pgroups/01-centre.md
+  first: 296
+  last: 306
+references: []

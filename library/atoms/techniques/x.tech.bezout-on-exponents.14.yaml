@@ -1,0 +1,24 @@
+id: x.tech.bezout-on-exponents.14
+kind: problem
+cluster: techniques
+status: draft
+body: |-
+  Let $P$ be an abelian Sylow $p$-subgroup of a finite group $G$, let $r = [G : P]$, and suppose a homomorphism $V \colon G \to P$ is given with $V(x) = x^r$ for every $x \in P$. Let $K = \ker V$. The claim is that $K$ is a normal subgroup with $K \cap P = \lbrace e \rbrace$ and $KP = G$. Put the lines below in order to prove it. Two lines do not belong.
+
+  - (A) If $x \in P$ and $V(x) = e$, then $x^r = e$, and $x = (x^r)^u (x^{|P|})^v = e$.
+  - (B) An injective map from the finite set $P$ to itself is onto, so $V(G) = P$.
+  - (C) By the first isomorphism theorem, $|K| = |G| / |P| = r$.
+  - (D) Since $p \nmid r$ and $|P|$ is a power of $p$, $\gcd(r, |P|) = 1$; choose integers $u$, $v$ with $ur + v|P| = 1$.
+  - (E) Since $P$ is abelian, $V(gh) = V(g) V(h)$ for all $g, h \in G$.
+  - (F) $K$ is normal, being a kernel, so $KP$ is a subgroup, of order $|K||P| / |K \cap P| = r|P| = |G|$; hence $KP = G$.
+  - (G) So $V$ is injective on $P$, and $K \cap P = \lbrace e \rbrace$.
+  - (H) Every element of $G$ has order dividing $r$.
+source:
+  path: lessons/techniques/bezout-on-exponents.md
+  first: 530
+  last: 556
+task:
+  level: 3
+  marking: rule
+  form: order-lines
+references: []

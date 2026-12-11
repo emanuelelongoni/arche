@@ -1,0 +1,27 @@
+id: grp.classification.eg-a4-as-v4-by-c3
+kind: example
+cluster: classification
+status: draft
+body: |-
+  **Example ($A_4$ as $V_4$ with $C_3$ acting on it).** In $A_4$ put $V = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$ and $H = \langle (1\,2\,3) \rangle$. Then $V$ is normal, $V \cap H = \lbrace e \rbrace$ and $VH$ has $12$ elements, so every even permutation of four points is $vh$ in exactly one way, with $v \in V$ and $h \in H$. For instance
+
+  $$(1\,2\,4) = (1\,4)(2\,3) \cdot (1\,3\,2) :$$
+
+  applying $(1\,3\,2)$ first and then $(1\,4)(2\,3)$ sends $1 \mapsto 3 \mapsto 2$, $2 \mapsto 1 \mapsto 4$, $4 \mapsto 4 \mapsto 1$ and $3 \mapsto 2 \mapsto 3$. The generator $(1\,2\,3)$ of $H$ acts on $V$ by turning its three elements of order $2$ in a circle, as the opening pair showed.
+
+  This is the scheme of Proof A with the two primes exchanged: the normal subgroup has order $4$ and the complement has order $3$. For each of the five groups, here is which way round the scheme can be run.
+
+  | Group | Subgroup of order $3$ normal? | Subgroup of order $4$ normal? |
+  |---|---|---|
+  | $C_{12}$ | yes | yes |
+  | $C_6 \times C_2$ | yes | yes |
+  | $A_4$ | no | yes |
+  | $D_6$ | yes | no |
+  | $\mathrm{Dic}_3$ | yes | no |
+
+  $A_4$ is the only one of the five in which the subgroup of order $3$ is not normal, so it is the only one that Proof A cannot reach from a normal subgroup of order $3$. In $D_6$ and $\mathrm{Dic}_3$ only the subgroup of order $3$ is normal. In the two abelian groups both are, and the group is a direct product. Exercise 13 builds the groups of order $12$ in which a subgroup of order $4$ is normal.
+source:
+  path: lessons/groups/classification/06-order-12-completeness.md
+  first: 495
+  last: 513
+references: []

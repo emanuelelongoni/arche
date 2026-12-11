@@ -1,0 +1,43 @@
+id: x.grp.homs.isomorphisms.16.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  (a) All three have $1$ element of order $1$, $3$ of order $2$ and $12$ of order $4$.
+
+  *$G_1$.* $(x, y)$ has order dividing $2$ exactly when $x, y \in \lbrace 0, 2 \rbrace$: four elements, three of them of order $2$. Every element has order dividing $4$, so the other $12$ have order $4$.
+
+  *$G_2$.* $(q, y)$ with $q \in Q_8$, $y \in C_2$ has order the least common multiple of the orders of $q$ and $y$. It has order dividing $2$ exactly when $q = \pm 1$: four elements, three of order $2$; the other twelve, with $q \in \lbrace \pm i, \pm j, \pm k \rbrace$, have order $4$.
+
+  *$G_3$.* Squaring, $(i, j)^2 = (i + (-1)^j i,\ 2j)$. If $j$ is even this is $(2i, 0)$, and if $j$ is odd it is $(0, 2)$. So $(i, j)^2 = (0, 0)$ exactly for $(0, 0), (2, 0), (0, 2), (2, 2)$, and three of these have order $2$. Every square is $(0,0)$, $(2, 0)$ or $(0, 2)$, each of which squares to $(0, 0)$; so every element has order dividing $4$, and the remaining $12$ have order $4$.
+
+  (b) None. $G_1$ is abelian; $G_2$ is not, as $Q_8$ is not; and $G_3$ is not, as $(1, 0)(0, 1) = (1, 1)$ while $(0, 1)(1, 0) = (-1, 1) = (3, 1)$. So $G_1$ is isomorphic to neither. To separate $G_2$ from $G_3$ look at the set of squares (part 6 of [[grp.homs.isomorphism-invariants]]). In $G_2$ the squares are $(q^2, y^2)$ with $q^2 \in \lbrace 1, -1 \rbrace$ and $y^2 = e$: two elements. In $G_3$ the squares, found in (a), are $(0, 0)$, $(2, 0)$ and $(0, 2)$: three elements. So $G_2 \not\cong G_3$. The order of the centre does not help here: both centres have $4$ elements.
+
+  (c) Each pair from the three is a witness to [[grp.homs.false-same-order-profile-isomorphic]], with $16$ elements against $27$ for the witness given there. *What else a reader might find.* No witness has fewer than $16$ elements. Granting the lists of groups of each order up to $15$ ([[grp.classification.order-up-to-15]]), this can be checked order by order: the only orders with more than one group are $4, 6, 8, 9, 10, 12, 14$, and in each the groups have different counts. For order $8$ this is Exercise 1; for order $12$ the five groups $C_{12}$, $C_6 \times C_2$, $A_4$, $D_6$ and the dicyclic group have $1, 3, 3, 7, 1$ elements of order $2$, and the two pairs with equal counts are separated by an element of order $12$ in $C_{12}$ and of order $6$ in $C_6 \times C_2$. The group $G_3$ is a semidirect product $C_4 \rtimes C_4$ ([[grp.products.semidirect-product]]), which is where its multiplication rule comes from.
+source:
+  path: lessons/groups/homomorphisms/02-isomorphisms.md
+  first: 805
+  last: 836
+solves: x.grp.homs.isomorphisms.16
+techniques:
+- atom: tech.count-elements-by-order
+  citation: '[[tech.count-elements-by-order]], [[tech.distinguish-by-an-invariant]], [[tech.search-the-small-groups-first]].'
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.count-elements-by-order]], [[tech.distinguish-by-an-invariant]], [[tech.search-the-small-groups-first]].'
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.count-elements-by-order]], [[tech.distinguish-by-an-invariant]], [[tech.search-the-small-groups-first]].'
+references:
+- grp.classification.order-up-to-15
+- grp.homs.false-same-order-profile-isomorphic
+- grp.homs.isomorphism-invariants
+- grp.pgroups.order-p-cubed
+- grp.products.semidirect-product
+- tech.count-elements-by-order
+- tech.distinguish-by-an-invariant
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.count-elements-by-order]], [[tech.distinguish-by-an-invariant]], [[tech.search-the-small-groups-first]].'
+  related_uses:
+  - The groups of order $16$ are a standard source of such pairs; groups of order $p^3$ give the witness
+    of order $27$ ([[grp.pgroups.order-p-cubed]]).

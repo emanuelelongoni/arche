@@ -1,0 +1,29 @@
+id: x.grp.solvable.minimal-normal-and-maximal-subgroups.01.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  **Answer.** $D_4$: only its centre $\langle r^2 \rangle$, of order $2$. $Q_8$: only $\lbrace \pm 1 \rbrace$, of order $2$. $C_6 = \lbrace 0, 1, \dots, 5 \rbrace$ under addition modulo $6$: $\lbrace 0, 3 \rbrace$ ($p = 2$) and $\lbrace 0, 2, 4 \rbrace$ ($p = 3$). $D_6 = \langle r, s : r^6 = s^2 = e,\ srs^{-1} = r^{-1} \rangle$: $\langle r^3 \rangle$ ($p = 2$) and $\langle r^2 \rangle$ ($p = 3$). Each is a space of dimension $1$.
+
+  *$D_4$ and $Q_8$.* Both are $2$-groups. A non-trivial normal subgroup $N$ of a finite $p$-group meets the centre in a non-trivial subgroup ([[grp.pgroups.normal-meets-centre]]). The centres are $\langle r^2 \rangle$ and $\lbrace \pm 1 \rbrace$, of order $2$. So $N \cap Z$ is a non-trivial subgroup of the group $Z$ of order $2$, so $N \cap Z = Z$ and $Z \le N$. A minimal normal subgroup $N$ contains the normal subgroup $Z \ne 1$, so $N = Z$.
+
+  *$C_6$.* In an abelian group every subgroup is normal, so the minimal normal subgroups are the subgroups with no subgroups other than $1$ and themselves, namely those of prime order: one of order $2$ and one of order $3$.
+
+  *$D_6$.* By [[grp.solvable.minimal-normal-elementary-abelian]] a minimal normal subgroup has order $2$, $3$ or $4$. The rotation $r^k$ has order $6/\gcd(k,6)$ and the reflections $r^k s$ have order $2$. *Order $3$:* the elements of order $3$ are $r^2$ and $r^4$, and $\langle r^2 \rangle$ is normal because $s r^2 s^{-1} = r^{-2} = r^4$ and $r$ commutes with it. *Order $2$:* a normal subgroup $\lbrace e, z \rbrace$ has $gzg^{-1} = z$ for all $g$, so $z$ is central; the centre of $D_6$ is $\lbrace e, r^3 \rbrace$ ($r^3 = r^{-3}$ commutes with $s$, and no other non-identity element commutes with both $r$ and $s$). *Order $4$:* such an $N$ would be a Klein four-group. If $r^3 \in N$, then $\lbrace e, r^3 \rbrace$ is a smaller non-trivial normal subgroup and $N$ is not minimal. Otherwise its three involutions are reflections; being normal, $N$ contains with a reflection its whole conjugacy class, $\lbrace s, r^2 s, r^4 s \rbrace$ or $\lbrace rs, r^3 s, r^5 s \rbrace$; but the product of two reflections, $r^i s\, r^j s = r^{i-j}$, is a non-identity rotation, not in $N$. So there is no minimal normal subgroup of order $4$.
+source:
+  path: lessons/groups/solvable/06-minimal-normal-and-maximal-subgroups.md
+  first: 461
+  last: 480
+solves: x.grp.solvable.minimal-normal-and-maximal-subgroups.01
+techniques: []
+references:
+- grp.pgroups.normal-meets-centre
+- grp.solvable.eg-minimal-normal-subgroups-of-s4-and-a4
+- grp.solvable.minimal-normal-elementary-abelian
+annotations:
+  technique_note:
+  - None from the registry. The solution reads minimal normal subgroups off the centre of a $p$-group
+    and the conjugacy classes of $D_6$.
+  related_uses:
+  - '[[grp.solvable.eg-minimal-normal-subgroups-of-s4-and-a4]]; [[grp.pgroups.normal-meets-centre]]; Exercise
+    17 shows that in every finite $p$-group the minimal normal subgroups are central of order $p$.'

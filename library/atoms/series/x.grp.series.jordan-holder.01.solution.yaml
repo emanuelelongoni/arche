@@ -1,0 +1,38 @@
+id: x.grp.series.jordan-holder.01.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Answer.** (a) $C_2, C_2, C_2$; $l = 3$. (b) $C_3, C_2, C_2, C_2$; $l = 4$. (c) $C_2, C_2, C_3, C_3$; $l = 4$. (d) $C_2, C_3, C_5$; $l = 3$.
+
+  (a) $Q_8 > \langle i \rangle > \langle -1 \rangle > 1$ has each term of index $2$ in the one before, so normal in it ([[grp.cosets.index-two-normal]]), and each factor has order $2$, so is $C_2$. This is a composition series of length $3$.
+
+  (b) $A_4$ has the factors $C_3, C_2, C_2$ ([[grp.series.eg-s3-a4-s4]]) and $C_2$ has the factor $C_2$. By [[grp.series.composition-factors-of-products]] the factors of $A_4 \times C_2$ are all four.
+
+  (c) $S_3$ has the factors $C_2, C_3$, so $S_3 \times S_3$ has $C_2, C_3, C_2, C_3$, by the same theorem.
+
+  (d) The rotations form a normal subgroup $\langle r \rangle \cong C_{15}$ of index $2$. By [[grp.series.length-additive]], the factors are those of $C_{15}$, namely $C_3, C_5$, and those of $D_{15} / \langle r \rangle \cong C_2$.
+source:
+  path: lessons/groups/series/05-jordan-holder.md
+  first: 516
+  last: 537
+solves: x.grp.series.jordan-holder.01
+techniques:
+- atom: tech.assemble-from-normal-subgroup-and-quotient
+  citation: '[[tech.assemble-from-normal-subgroup-and-quotient]] in (b), (c) and (d): the factors of the
+    group are those of a normal subgroup and of its quotient.'
+references:
+- grp.cosets.index-two-normal
+- grp.series.composition-factors-of-products
+- grp.series.eg-composition-factors-of-standard-groups
+- grp.series.eg-s3-a4-s4
+- grp.series.length-additive
+- grp.solvable.closure-properties
+- tech.assemble-from-normal-subgroup-and-quotient
+annotations:
+  technique_note:
+  - '[[tech.assemble-from-normal-subgroup-and-quotient]] in (b), (c) and (d): the factors of the group
+    are those of a normal subgroup and of its quotient.'
+  related_uses:
+  - '[[grp.series.eg-composition-factors-of-standard-groups]] for $D_n$ in general; [[tech.assemble-from-normal-subgroup-and-quotient]]
+    is used for solvability in [[grp.solvable.closure-properties]].'

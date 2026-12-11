@@ -1,0 +1,16 @@
+id: grp.linear.false-euclidean-group-is-a-direct-product.witness
+kind: witness
+cluster: linear
+status: draft
+body: |-
+  $\mathrm{Rot}(\pi)\, t_{e_1} = t_{-e_1}\, \mathrm{Rot}(\pi)$, by the conjugation formula, while $t_{e_1}\, \mathrm{Rot}(\pi)$ sends $0$ to $e_1$ and the left side sends $0$ to $-e_1$. So $\mathrm{Rot}(\pi)$ and $t_{e_1}$ do not commute, whereas in a direct product the two factors commute elementwise.
+
+  *Where the argument fails.* The bijection is not a homomorphism: the product $(t_a s)(t_b r)$ is $t_{a + s(b)}\, sr$, not $t_{a + b}\, sr$. By [[grp.products.internal-direct-product]], an internal product of two subgroups meeting in the identity is direct exactly when both are normal. $\mathrm{Trans}_2$ is normal; $O_2$ is not (Exercise 5). The product is semidirect, as [[grp.linear.translations-normal-in-euclidean-group]] says.
+source:
+  path: lessons/groups/linear/13-plane-isometries.md
+  first: 432
+  last: 440
+refutes: grp.linear.false-euclidean-group-is-a-direct-product
+references:
+- grp.linear.translations-normal-in-euclidean-group
+- grp.products.internal-direct-product

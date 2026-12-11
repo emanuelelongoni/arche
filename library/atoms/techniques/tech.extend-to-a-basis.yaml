@@ -1,0 +1,47 @@
+id: tech.extend-to-a-basis
+kind: technique
+cluster: techniques
+status: draft
+body: Turn points or subspaces in general position into the first vectors of a basis, complete the basis,
+  and take the one matrix carrying one basis to another; rescale a basis vector that the configuration
+  does not see to correct the determinant.
+source:
+  path: lessons/groups/linear/proposals.yaml
+details:
+  id: tech.extend-to-a-basis
+  name: Extend to a basis and map basis to basis
+  move: Turn points or subspaces in general position into the first vectors of a basis, complete the basis,
+    and take the one matrix carrying one basis to another; rescale a basis vector that the configuration
+    does not see to correct the determinant.
+  instances:
+  - grp.linear.sl-two-transitive-on-points.proof-extend-to-a-basis-and-fix-the-determinant
+  - grp.linear.collinear-triples.proof-reduce-to-a-line-or-a-frame-of-a-plane
+  - grp.linear.projective-frames.proof-rescale-the-basis-vectors
+  - x.grp.linear.projective-space.14
+  - grp.linear.pgl2-sharply-three-transitive.proof-rescale-a-basis-to-hit-the-third-line
+  near:
+  - tech.act-on-lines
+  - tech.stabilise-a-flag
+references: []
+relations:
+- relation: catalogue-instance
+  target: grp.linear.collinear-triples.proof-reduce-to-a-line-or-a-frame-of-a-plane
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.linear.pgl2-sharply-three-transitive.proof-rescale-a-basis-to-hit-the-third-line
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.linear.projective-frames.proof-rescale-the-basis-vectors
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.linear.sl-two-transitive-on-points.proof-extend-to-a-basis-and-fix-the-determinant
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: x.grp.linear.projective-space.14
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: confusable-with
+  target: tech.act-on-lines
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.stabilise-a-flag
+  reason: The technique catalogue identifies these moves as easily confused.

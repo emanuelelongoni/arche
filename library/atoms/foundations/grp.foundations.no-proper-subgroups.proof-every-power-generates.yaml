@@ -1,0 +1,35 @@
+id: grp.foundations.no-proper-subgroups.proof-every-power-generates
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof B of the theorem on two subgroups: every non-identity power is a generator, so every exponent is coprime to the order.**
+
+  *Idea.* Under (a) every non-identity element generates $G$. Applied to the powers $g^k$ of one generator, this says that every $k$ between $1$ and $n - 1$ is coprime to $n$, which is what it means for $n$ to be prime. No list of subgroups is needed.
+
+  *(a) implies (c).* As in Proof A, any $g \ne e$ generates $G$. Suppose $g$ has infinite order. Then $g^2 \ne e$, so $g^2$ also generates $G$, and $g = (g^2)^t = g^{2t}$ for some integer $t$; the powers of $g$ are pairwise different ([[grp.foundations.distinct-powers]]), so $1 = 2t$, which no integer $t$ satisfies. So $g$ has finite order $n \ge 2$, and $e, g, \dots, g^{n-1}$ are different ([[grp.foundations.distinct-powers]]). For each $k$ with $1 \le k \le n - 1$, $g^k \ne e$, so $g^k$ generates $G$, which has $n$ elements; so $|g^k| = n$ ([[grp.foundations.order-of-cyclic-group]]), and by [[grp.foundations.order-of-power]] this means $\gcd(n, k) = 1$. If $n$ had a divisor $a$ with $1 < a < n$, then $\gcd(n, a) = a \ne 1$. So $n$ is prime.
+
+  *(c) implies (a).* Let $G = \langle g \rangle$ with $|g| = p$ prime, and let $H$ be a subgroup other than $\lbrace e \rbrace$. It contains some element other than $e$, which is $g^k$ for some $k$ with $1 \le k \le p - 1$ ([[grp.foundations.distinct-powers]]), and $\gcd(p, k) = 1$ because $p$ is prime and $k < p$. So $|g^k| = p$ ([[grp.foundations.order-of-power]]), and $\langle g^k \rangle$ has $p$ elements ([[grp.foundations.order-of-cyclic-group]]). Then $\langle g^k \rangle \subseteq H \subseteq G$ with the outer two of size $p$, so $H = G$. And $G \ne \lbrace e \rbrace$ since $p \ge 2$.
+
+  *(a) and (b) are equivalent.* Under (a), $\lbrace e \rbrace$ and $G$ are two different subgroups and there are no others, which is (b). Under (b), the two subgroups $\lbrace e \rbrace$ and $G$ must be different and there is no third, which is (a). $\blacksquare$
+source:
+  path: lessons/groups/foundations/11-subgroups-of-cyclic.md
+  first: 342
+  last: 357
+cited_uses:
+- atom: grp.foundations.distinct-powers
+  citation: '[[grp.foundations.distinct-powers]], [[grp.foundations.order-of-cyclic-group]], [[grp.foundations.order-of-power]].'
+- atom: grp.foundations.order-of-cyclic-group
+  citation: '[[grp.foundations.distinct-powers]], [[grp.foundations.order-of-cyclic-group]], [[grp.foundations.order-of-power]].'
+- atom: grp.foundations.order-of-power
+  citation: '[[grp.foundations.distinct-powers]], [[grp.foundations.order-of-cyclic-group]], [[grp.foundations.order-of-power]].'
+legacy_target: grp.foundations.no-proper-subgroups
+references:
+- grp.foundations.distinct-powers
+- grp.foundations.order-of-cyclic-group
+- grp.foundations.order-of-power
+annotations:
+  uses_note:
+  - '[[grp.foundations.distinct-powers]], [[grp.foundations.order-of-cyclic-group]], [[grp.foundations.order-of-power]].'
+  packaging:
+  - Direct in each direction; the infinite case by contradiction.

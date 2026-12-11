@@ -1,0 +1,51 @@
+id: grp.series.jordan-holder
+kind: statement
+cluster: series
+status: draft
+body: |-
+  **Theorem (Jordan–Hölder).** Let $G$ be a group that has a composition series, finite or not. Any two composition series
+
+  $$G = G_0 > G_1 > \cdots > G_n = 1 \qquad \text{and} \qquad G = H_0 > H_1 > \cdots > H_m = 1$$
+
+  of $G$ are equivalent: $n = m$, and there is a bijection $\sigma$ of $\lbrace 0, 1, \dots, n-1 \rbrace$ with $G_i / G_{i+1} \cong H_{\sigma(i)} / H_{\sigma(i)+1}$ for every $i$.
+
+  *How the factors are counted.* A composition series has no repeated terms, so its length is its number of factors and every factor is non-trivial. The bijection $\sigma$ matches factors one to one, so a simple group that occurs $k$ times among the factors of one series occurs exactly $k$ times among the factors of the other. Conversely, if for every simple group $S$ the two series have the same number of factors isomorphic to $S$, a bijection $\sigma$ exists: match the factors isomorphic to $S$ in any way, for each $S$. So the theorem says that the list of factors, up to isomorphism and order and with multiplicity, depends only on $G$.
+
+  The theorem says nothing about a group without a composition series ([[grp.series.eg-integers-no-composition-series]]), nor about series that are not composition series ([[grp.series.false-same-length-series-are-equivalent]], [[grp.series.false-unrefinable-series-are-equivalent]]).
+source:
+  path: lessons/groups/series/05-jordan-holder.md
+  first: 183
+  last: 193
+references:
+- grp.series.eg-integers-no-composition-series
+- grp.series.false-same-length-series-are-equivalent
+- grp.series.false-unrefinable-series-are-equivalent
+relations:
+- relation: uses
+  target: grp.homs.two-maximal-normal
+  reason: The induction step of the usual proof compares two composition series whose second terms M and
+    N are different maximal normal subgroups, and continues both through M cap N, which is maximal normal
+    in M and in N with quotients G/N and G/M.
+- relation: same-idea-as
+  target: grp.order.modular-chain-lengths
+  reason: Proof A compares two maximal chains whose steps just above the bottom, x_1 and y_1, differ through
+    x_1 ∨ y_1, which covers both by the diamond isomorphism; the classical proof of the Jordan–Hölder
+    theorem does the same from the top, comparing two composition series whose terms just below G, M and
+    N, differ through M ∩ N, with the second isomorphism theorem in the place of the diamond isomorphism.
+- relation: uses
+  target: grp.series.composition-iff-unrefinable
+  reason: The proof of Jordan-Holder from the Schreier refinement theorem needs that a composition series
+    has no proper subnormal refinement, so that refining it only repeats terms.
+- relation: uses
+  target: grp.series.schreier-refinement
+  reason: Two composition series have equivalent refinements, and those refinements only repeat terms,
+    so the series are equivalent.
+- relation: uses
+  target: grp.series.schreier-refinement
+  reason: Proof A takes equivalent refinements of two composition series and notes that a composition
+    series can gain only repeated terms.
+- relation: same-idea-as
+  target: grp.free.reduced-words
+  reason: Proof B joins two different first steps of composition series through M ∩ N and inducts on length;
+    uniqueness of the reduced form of a word is proved by the same diamond argument with induction on
+    length.

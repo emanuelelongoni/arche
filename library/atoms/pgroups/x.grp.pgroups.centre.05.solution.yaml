@@ -1,0 +1,30 @@
+id: x.grp.pgroups.centre.05.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  (a) *If $G$ is a $p$-group.* $N$ is a subgroup, so its elements have $p$-power order. For $gN \in G/N$, if $|g| = p^k$ then $(gN)^{p^k} = g^{p^k} N = N$, so the order of $gN$ divides $p^k$. *Conversely.* Let $g \in G$. The coset $gN$ has order $p^k$ for some $k$, so $g^{p^k} N = N$ and $g^{p^k} \in N$. Since $N$ is a $p$-group, $g^{p^k}$ has order $p^j$ for some $j$, and then $g^{p^{k+j}} = e$, so $|g|$ divides $p^{k+j}$. Nothing here used finiteness.
+
+  (b) If $G$ is finite, $|G| = |N| \cdot |G/N|$ by Lagrange's theorem. By [[grp.pgroups.p-group-iff-prime-power-order]], each of the three groups is a $p$-group exactly when its order is a power of $p$; and $|G|$ is a power of $p$ if and only if both factors are, by unique factorisation.
+
+  (c) No: the prime must be the same. In $C_6$ the subgroup $N$ of order $3$ is normal, $|N| = 3$ and $|C_6 / N| = 2$, but $C_6$ has an element of order $6$.
+source:
+  path: lessons/groups/pgroups/01-centre.md
+  first: 460
+  last: 481
+solves: x.grp.pgroups.centre.05
+techniques:
+- atom: tech.assemble-from-normal-subgroup-and-quotient
+  citation: '[[tech.assemble-from-normal-subgroup-and-quotient]].'
+references:
+- grp.pgroups.p-group-iff-prime-power-order
+- grp.pgroups.subgroups-of-every-order
+- grp.solvable.closure-properties
+- tech.assemble-from-normal-subgroup-and-quotient
+annotations:
+  technique_note:
+  - '[[tech.assemble-from-normal-subgroup-and-quotient]].'
+  related_uses:
+  - The same passage from $N$ and $G/N$ to $G$ is how solvability is shown to be closed under extensions
+    ([[grp.solvable.closure-properties]]), and it is the step of every induction through a central subgroup
+    in this cluster ([[grp.pgroups.subgroups-of-every-order]]).

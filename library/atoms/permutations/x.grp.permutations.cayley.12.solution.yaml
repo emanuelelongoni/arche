@@ -1,0 +1,33 @@
+id: x.grp.permutations.cayley.12.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  For $x \in G$, put $y = \alpha^{-1}(x)$. Then $\alpha\,\lambda(g)\,\alpha^{-1}(x) = \alpha(g y) = \alpha(g)\alpha(y) = \alpha(g) x = \lambda(\alpha(g))(x)$, using that $\alpha$ is a homomorphism. So conjugation by $\alpha$ sends $\lambda(G)$ into $\lambda(G)$, and since $\alpha$ is onto, $\alpha\,\lambda(G)\,\alpha^{-1} = \lambda(\alpha(G)) = \lambda(G)$. Thus $\alpha$ normalises $\lambda(G)$. A subgroup normalises itself, so $\lambda(G)$ is in the normaliser. Each $\rho(h)$ commutes with every $\lambda(g)$ ([[grp.permutations.regular-representations-centralise]]), so it normalises $\lambda(G)$ too.
+
+  For $G = S_3$: the automorphisms of $G$ include the six inner automorphisms $x \mapsto s x s^{-1}$, which are distinct because $Z(S_3)$ is trivial ([[grp.homs.inner-automorphisms]], [[grp.permutations.centre-of-sn]]). Call this group of six permutations $I$. Every element of $I$ fixes $e$, while $\lambda(g)$ fixes $e$ only for $g = e$; so $\lambda(G) \cap I$ is trivial. The normaliser contains the set $\lambda(G) I$, which has $|\lambda(G)| \cdot |I| / |\lambda(G) \cap I| = 36$ elements ([[grp.cosets.product-formula]]). The script finds by search that the normaliser of $\lambda(S_3)$ in $S_6$ has exactly $36$ elements.
+source:
+  path: lessons/groups/permutations/07-cayley.md
+  first: 738
+  last: 753
+solves: x.grp.permutations.cayley.12
+techniques:
+- atom: tech.realise-inside-a-concrete-group
+  citation: '[[tech.realise-inside-a-concrete-group]]: the automorphisms of $G$ are placed inside the
+    same symmetric group as $\lambda(G)$ and compared there.'
+references:
+- grp.cosets.product-formula
+- grp.homs.automorphism-group
+- grp.homs.inner-automorphisms
+- grp.permutations.centre-of-sn
+- grp.permutations.regular-representations-centralise
+- grp.products.holomorph
+- grp.products.holomorph-as-normaliser
+- tech.realise-inside-a-concrete-group
+annotations:
+  technique_note:
+  - '[[tech.realise-inside-a-concrete-group]]: the automorphisms of $G$ are placed inside the same symmetric
+    group as $\lambda(G)$ and compared there.'
+  related_uses:
+  - '[[grp.products.holomorph-as-normaliser]], which shows that $\lambda(G)$ and the automorphisms generate
+    the whole normaliser; [[grp.homs.automorphism-group]]; [[grp.products.holomorph]].'

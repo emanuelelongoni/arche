@@ -1,0 +1,27 @@
+id: x.grp.zoo.symmetric-group-s3.11.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** Four orbits: $\lbrace 1 \rbrace$, $\lbrace A_3 \rbrace$, $\lbrace S_3 \rbrace$, and the three subgroups of order $2$ together. The stabiliser of $1$, of $A_3$ and of $S_3$ is $S_3$; the stabiliser of $\langle (i\,j) \rangle$ is $\langle (i\,j) \rangle$ itself.
+
+  The stabiliser of $L$ is its normaliser $N_{S_3}(L)$. The normal subgroups $1$, $A_3$, $S_3$ ([[grp.zoo.s3-subgroup-lattice]]) are fixed by every $g$, so each is an orbit on its own. Conjugation keeps the order of a subgroup, so the three subgroups of order $2$ are permuted among themselves, and by [[grp.zoo.s3-subgroup-lattice]] any two of them are conjugate: they form one orbit of size $3$. By the orbit–stabiliser theorem the stabiliser of $\langle (1\,2) \rangle$ has order $6/3 = 2$, and it contains $\langle (1\,2) \rangle$ (a subgroup normalises itself), so it equals $\langle (1\,2) \rangle$. The same holds for the other two.
+source:
+  path: lessons/groups/zoo/03-symmetric-group-s3.md
+  first: 712
+  last: 727
+solves: x.grp.zoo.symmetric-group-s3.11
+techniques:
+- atom: tech.act-by-conjugation-on-subgroups
+  citation: '[[tech.act-by-conjugation-on-subgroups]]: the number of conjugates of $L$ is the index of
+    its normaliser.'
+references:
+- grp.sylow.conjugacy
+- grp.zoo.s3-subgroup-lattice
+- tech.act-by-conjugation-on-subgroups
+annotations:
+  technique_note:
+  - '[[tech.act-by-conjugation-on-subgroups]]: the number of conjugates of $L$ is the index of its normaliser.'
+  related_uses:
+  - The count of Sylow subgroups as the index of a normaliser ([[grp.sylow.conjugacy]]); the subgroups
+    of order $2$ here are exactly the Sylow $2$-subgroups of $S_3$, and $3$ is their number.

@@ -1,0 +1,49 @@
+id: x.grp.free.ping-pong.17.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  Both matrices are orthogonal of determinant $1$ ($\tfrac{9}{25} + \tfrac{16}{25} = 1$), and their inverses are their transposes. For $\epsilon = \pm 1$ let $N(\alpha'^{\epsilon})$ and $N(\beta'^{\epsilon})$ be $5$ times the matrices:
+
+  $$N(\alpha'^\epsilon) = \begin{pmatrix} 3 & -4\epsilon & 0 \\ 4\epsilon & 3 & 0 \\ 0 & 0 & 5 \end{pmatrix}, \qquad N(\beta'^\epsilon) = \begin{pmatrix} 5 & 0 & 0 \\ 0 & 3 & -4\epsilon \\ 0 & 4\epsilon & 3 \end{pmatrix} .$$
+
+  If a word $\gamma_1 \cdots \gamma_k$ of length $k \ge 1$ in the four letters has value $I$, then $N(\gamma_1) \cdots N(\gamma_k) = 5^k I$, with all entries divisible by $5$. We show that for a reduced word the product has an entry not divisible by $5$.
+
+  Modulo $5$ we have $-4 \equiv 1$ and $4 \equiv -1$, so
+
+  $$N(\alpha'^\epsilon) \equiv \begin{pmatrix} 3 & \epsilon & 0 \\ -\epsilon & 3 & 0 \\ 0 & 0 & 0 \end{pmatrix}, \qquad N(\beta'^\epsilon) \equiv \begin{pmatrix} 0 & 0 & 0 \\ 0 & 3 & \epsilon \\ 0 & -\epsilon & 3 \end{pmatrix} \pmod 5 .$$
+
+  Each is a column times a row. Put
+
+  $$c(\alpha'^\epsilon) = \begin{pmatrix} 3 \\ -\epsilon \\ 0 \end{pmatrix},\quad r(\alpha'^\epsilon) = (1,\ 2\epsilon,\ 0), \qquad c(\beta'^\epsilon) = \begin{pmatrix} 0 \\ 3 \\ -\epsilon \end{pmatrix},\quad r(\beta'^\epsilon) = (0,\ 1,\ 2\epsilon) .$$
+
+  Then $c(\alpha'^\epsilon)\, r(\alpha'^\epsilon)$ has rows $(3, 6\epsilon, 0) \equiv (3, \epsilon, 0)$ and $(-\epsilon, -2, 0) \equiv (-\epsilon, 3, 0)$ and $(0, 0, 0)$, which is $N(\alpha'^\epsilon)$ modulo $5$; the same computation in the last two coordinates gives $N(\beta'^\epsilon) \equiv c(\beta'^\epsilon)\, r(\beta'^\epsilon)$. The numbers $r(\gamma)\, c(\gamma')$ are:
+
+  $$r(\alpha'^\epsilon) c(\alpha'^{\epsilon'}) = 3 - 2\epsilon\epsilon', \qquad r(\beta'^\epsilon) c(\beta'^{\epsilon'}) = 3 - 2\epsilon\epsilon', \qquad r(\alpha'^\epsilon) c(\beta'^{\epsilon'}) = 6\epsilon \equiv \epsilon, \qquad r(\beta'^\epsilon) c(\alpha'^{\epsilon'}) = -\epsilon' .$$
+
+  The first two are $1$ when $\epsilon' = \epsilon$ and $5 \equiv 0$ when $\epsilon' = -\epsilon$; the last two are $\pm 1$. So $r(\gamma)\, c(\gamma')$ is divisible by $5$ exactly when $\gamma' = \gamma^{-1}$.
+
+  For a reduced word, with $c_i = c(\gamma_i)$ and $r_i = r(\gamma_i)$,
+
+  $$N(\gamma_1) \cdots N(\gamma_k) \equiv (c_1 r_1)(c_2 r_2) \cdots (c_k r_k) = \Big( \prod_{i=1}^{k-1} r_i c_{i+1} \Big)\, c_1 r_k \pmod 5 .$$
+
+  No factor $r_i c_{i+1}$ is divisible by $5$, because $\gamma_{i+1} \ne \gamma_i^{-1}$, and $5$ is prime. The matrix $c_1 r_k$ has the entry $3 \cdot 1 = 3$ (each column $c(\gamma)$ has a coordinate $3$ and each row $r(\gamma)$ a coordinate $1$). So some entry of the product is not divisible by $5$, the product is not $5^k I$, and the word does not have value $I$. By [[grp.free.basis-criterion]], $\alpha'$ and $\beta'$ are a free basis.
+source:
+  path: lessons/groups/free/12-ping-pong.md
+  first: 1147
+  last: 1188
+solves: x.grp.free.ping-pong.17
+techniques:
+- atom: tech.reduce-mod-p
+  citation: '[[tech.reduce-mod-p]].'
+references:
+- grp.free.basis-criterion
+- grp.free.free-subgroup-of-so3.proof-reduce-mod-3
+- tech.reduce-mod-p
+annotations:
+  technique_note:
+  - '[[tech.reduce-mod-p]].'
+  related_uses:
+  - '[[grp.free.free-subgroup-of-so3.proof-reduce-mod-3]] is the same proof for the angle $\arccos \tfrac13$;
+    there the matrices modulo $3$ are symmetric and the row is the transpose of the column, and a factor
+    $\sqrt2$ has to be removed first. Reduction modulo $2$ and modulo $4$ organises Exercise 15.'

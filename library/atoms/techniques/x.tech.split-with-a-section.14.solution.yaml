@@ -1,0 +1,42 @@
+id: x.tech.split-with-a-section.14.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* $GL_2(\mathbb{F}_2)$ has six elements and a two-generator presentation, so lifting two generators and checking three relations decides the question. The difficulty is that the first lifts to come to mind have infinite order, and lifts of finite order have to be found.
+
+  **Answer.** $\langle A, B \rangle$ with $A = \begin{pmatrix} 0 & -1 \\ 1 & -1 \end{pmatrix}$ and $B = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$, a subgroup of order $6$.
+
+  *A presentation of the quotient.* In $GL_2(\mathbb{F}_2)$ let $\bar A = \begin{pmatrix} 0 & 1 \\ 1 & 1 \end{pmatrix}$ and $\bar B = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$. Then $\bar A^3 = I$, $\bar B^2 = I$ and $(\bar B \bar A)^2 = I$, and $\bar A, \bar B$ generate the whole group of order $6$, since their orders are $3$ and $2$. The group $\langle \rho, \tau \mid \rho^3, \tau^2, (\tau\rho)^2 \rangle$ has order $6$ ([[grp.free.dihedral-presentation]]) and maps onto $GL_2(\mathbb{F}_2)$ by $\rho \mapsto \bar A$, $\tau \mapsto \bar B$ ([[grp.free.von-dyck]]), so this is a presentation of $GL_2(\mathbb{F}_2)$.
+
+  *The first lifts fail.* The matrix $\begin{pmatrix} 0 & 1 \\ 1 & 1 \end{pmatrix}$ itself lies in $GL_2(\mathbb{Z})$ and reduces to $\bar A$, but its cube is $\begin{pmatrix} 1 & 2 \\ 2 & 3 \end{pmatrix} \ne I$. Likewise $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ reduces to an element of order $2$, but its square is $\begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix} \ne I$.
+
+  *Lifts that satisfy the relations.* $A$ reduces to $\bar A$ (as $-1 \equiv 1$) and $B$ to $\bar B$. Multiplying out,
+
+  $$A^2 = \begin{pmatrix} -1 & 1 \\ -1 & 0 \end{pmatrix}, \quad A^3 = I, \quad B^2 = I, \quad BA = \begin{pmatrix} 1 & -1 \\ 0 & -1 \end{pmatrix}, \quad (BA)^2 = I .$$
+
+  So $\rho \mapsto A$, $\tau \mapsto B$ defines a homomorphism from the presentation into $GL_2(\mathbb{Z})$, and composing with the inverse of the isomorphism above gives $s \colon GL_2(\mathbb{F}_2) \to GL_2(\mathbb{Z})$ with $s(\bar A) = A$ and $s(\bar B) = B$. Then $\pi \circ s$ fixes the generators, so it is the identity: $s$ is a homomorphic section. Its image $\langle A, B \rangle = \lbrace I, A, A^2, B, AB, A^2 B \rbrace$ maps isomorphically onto $GL_2(\mathbb{F}_2)$, and $GL_2(\mathbb{Z}) = \ker \pi \rtimes \langle A, B \rangle$.
+source:
+  path: lessons/techniques/split-with-a-section.md
+  first: 501
+  last: 526
+solves: x.tech.split-with-a-section.14
+techniques:
+- atom: tech.define-on-generators-and-check-relations
+  citation: '[[tech.split-with-a-section]], with the relations of [[tech.define-on-generators-and-check-relations]].'
+- atom: tech.split-with-a-section
+  citation: '[[tech.split-with-a-section]], with the relations of [[tech.define-on-generators-and-check-relations]].'
+references:
+- grp.free.dihedral-presentation
+- grp.free.von-dyck
+- grp.linear.finite-subgroups-of-gl2-z
+- tech.define-on-generators-and-check-relations
+- tech.split-with-a-section
+- tech.split-with-a-section.eg-cube-rotations-over-the-axes
+annotations:
+  technique_note:
+  - '[[tech.split-with-a-section]], with the relations of [[tech.define-on-generators-and-check-relations]].'
+  related_uses:
+  - Exercise 7, where the same question for $SL_2(\mathbb{Z})$ has the other answer; [[grp.linear.finite-subgroups-of-gl2-z]],
+    whose list contains this dihedral group of order $6$; [[tech.split-with-a-section.eg-cube-rotations-over-the-axes]],
+    where the first lifts also had to be corrected.

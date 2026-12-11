@@ -1,0 +1,34 @@
+id: x.grp.free.rank.06.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  **Answer.** (a) $2^n - 1$. (b) $(p^n - 1)/(p - 1) = 1 + p + \dots + p^{n-1}$. (c) $13$, of which $4$ are normal.
+
+  (a) A subgroup of index $2$ is normal ([[grp.cosets.index-two-normal]]) and its quotient has order $2$, so is $C_2$. An $n$-tuple of elements of $C_2$ generates $C_2$ unless all entries are $0$, so $\lvert \mathrm{Epi}(F_n, C_2) \rvert = 2^n - 1$; $\mathrm{Aut}(C_2)$ is trivial. By [[grp.free.normal-subgroups-by-quotient]] there are $2^n - 1$.
+
+  (b) A group of order $p$ is $C_p$. Every element of $C_p$ other than $0$ generates it, so an $n$-tuple generates unless all entries are $0$: $p^n - 1$ epimorphisms. $\lvert \mathrm{Aut}(C_p) \rvert = p - 1$ ([[grp.zoo.cn-automorphisms]]). So there are $(p^n - 1)/(p - 1)$.
+
+  (c) By [[grp.free.finitely-many-subgroups-of-index-n]] the number of subgroups of index $3$ is the number of homomorphisms $F_2 \to S_3$ whose image acts transitively on $\lbrace 1, 2, 3 \rbrace$, divided by $2! = 2$. A subgroup of $S_3$ of order at most $2$ has an orbit of size at most $2$, so the transitive subgroups are $A_3$ and $S_3$. Pairs generating $S_3$: $18$. Pairs generating $A_3$: the $9$ pairs inside $A_3$ except $(e, e)$, so $8$. That gives $26/2 = 13$ subgroups of index $3$. A normal one has quotient of order $3$, so by (b) with $n = 2$ and $p = 3$ there are $4$ normal ones, and the other $9$ are not normal.
+source:
+  path: lessons/groups/free/06-rank.md
+  first: 540
+  last: 563
+solves: x.grp.free.rank.06
+techniques: []
+references:
+- grp.cosets.index-two-normal
+- grp.free.eg-index-two-subgroups-of-f2
+- grp.free.finitely-many-subgroups-of-index-n
+- grp.free.normal-subgroups-by-quotient
+- grp.free.schreier-index-formula
+- grp.zoo.cn-automorphisms
+annotations:
+  technique_note:
+  - None from the registry. Each part applies [[grp.free.normal-subgroups-by-quotient]] or [[grp.free.finitely-many-subgroups-of-index-n]]
+    to a count of generating tuples.
+  related_uses:
+  - The three subgroups of index $2$ in $F_2$ are listed in [[grp.free.eg-index-two-subgroups-of-f2]].
+    Each subgroup of index $2$ in $F_n$ is free of rank $2(n - 1) + 1 = 2n - 1$ ([[grp.free.schreier-index-formula]]).
+    The number $(p^n - 1)/(p - 1)$ is also the number of lines in $\mathbb{F}_p^n$, since a normal subgroup
+    of index $p$ is the kernel of a non-zero linear map $\mathbb{F}_p^n \to \mathbb{F}_p$ up to a scalar.

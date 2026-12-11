@@ -1,0 +1,43 @@
+id: grp.abelian.torsion-generators-finite.proof-normal-forms
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **Proof A of the theorem on generators of finite order: normal forms, and the surjection behind them.**
+
+  *Idea.* Every element is a product of powers of the generators, and each exponent only matters modulo the order of its generator. So there are at most $m_1 \cdots m_n$ possible shapes, and the surjection $\mu$ of [[grp.abelian.product-of-cyclics-covers]] shows that the count of shapes is a multiple of $|G|$.
+
+  *Normal forms.* Let $g \in G$. By part 1 of [[grp.abelian.product-of-cyclics-covers]], $g = g_1^{k_1} \cdots g_n^{k_n}$ for some integers $k_i$. Divide each $k_i$ by $m_i$: $k_i = q_i m_i + r_i$ with $0 \le r_i < m_i$. Since $g_i^{m_i} = e$, we get $g_i^{k_i} = (g_i^{m_i})^{q_i} g_i^{r_i} = g_i^{r_i}$, so $g = g_1^{r_1} \cdots g_n^{r_n}$ with $0 \le r_i < m_i$. There are $m_1 \cdots m_n$ choices of the tuple $(r_1, \dots, r_n)$, and every element of $G$ is the value of at least one, so $G$ is finite with $|G| \le m_1 \cdots m_n$.
+
+  *Divisibility.* The cyclic group $\langle g_i \rangle$ has exactly $m_i$ elements, $e, g_i, \dots, g_i^{m_i - 1}$ ([[grp.foundations.order-of-element]]), so the direct product $P = \langle g_1 \rangle \times \cdots \times \langle g_n \rangle$ has $m_1 \cdots m_n$ elements. The homomorphism $\mu : P \to G$ is onto $\langle g_1, \dots, g_n \rangle = G$ by part 2 of [[grp.abelian.product-of-cyclics-covers]]. By the first isomorphism theorem ([[grp.homs.first-isomorphism]]), $G \cong P / \ker \mu$, and by Lagrange's theorem ([[grp.cosets.lagrange]]) $|P| = |\ker \mu| \cdot |P / \ker \mu|$. So $m_1 \cdots m_n = |\ker \mu| \cdot |G|$, and $|G|$ divides $m_1 \cdots m_n$. $\blacksquare$
+
+  The count of normal forms and the surjection are one idea: the normal form with exponents $r_1, \dots, r_n$ is $\mu(g_1^{r_1}, \dots, g_n^{r_n})$, and the tuples $(g_1^{r_1}, \dots, g_n^{r_n})$ with $0 \le r_i < m_i$ list the elements of $P$ once each. The kernel of $\mu$ measures exactly how far normal forms are from unique: each element of $G$ has $|\ker \mu|$ normal forms.
+source:
+  path: lessons/groups/abelian/02-generators.md
+  first: 153
+  last: 166
+cited_uses:
+- atom: grp.abelian.product-of-cyclics-covers
+  citation: '[[grp.abelian.product-of-cyclics-covers]], [[grp.foundations.order-of-element]], [[grp.homs.first-isomorphism]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.abelian.product-of-cyclics-covers]], [[grp.foundations.order-of-element]], [[grp.homs.first-isomorphism]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.foundations.order-of-element
+  citation: '[[grp.abelian.product-of-cyclics-covers]], [[grp.foundations.order-of-element]], [[grp.homs.first-isomorphism]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.abelian.product-of-cyclics-covers]], [[grp.foundations.order-of-element]], [[grp.homs.first-isomorphism]],
+    [[grp.cosets.lagrange]].'
+legacy_target: grp.abelian.torsion-generators-finite
+references:
+- grp.abelian.product-of-cyclics-covers
+- grp.cosets.lagrange
+- grp.foundations.order-of-element
+- grp.homs.first-isomorphism
+annotations:
+  uses_note:
+  - '[[grp.abelian.product-of-cyclics-covers]], [[grp.foundations.order-of-element]], [[grp.homs.first-isomorphism]],
+    [[grp.cosets.lagrange]].'
+  packaging:
+  - Direct.

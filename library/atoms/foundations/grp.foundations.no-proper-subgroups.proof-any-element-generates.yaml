@@ -1,0 +1,32 @@
+id: grp.foundations.no-proper-subgroups.proof-any-element-generates
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof A of the theorem on two subgroups: every non-identity element generates, then use the list of subgroups.**
+
+  *Idea.* If the only subgroups are $\lbrace e \rbrace$ and $G$, any non-identity element generates $G$, so $G$ is cyclic. A cyclic group has one subgroup for each divisor of its order (or infinitely many, if infinite), so the order must be a number with only two divisors.
+
+  *(a) implies (c).* Let $G \ne \lbrace e \rbrace$ have only the subgroups $\lbrace e \rbrace$ and $G$. Choose $g \ne e$. Then $\langle g \rangle$ is a subgroup other than $\lbrace e \rbrace$, so $\langle g \rangle = G$, and $G$ is cyclic. If $g$ had infinite order, $G$ would have infinitely many subgroups $\langle g^m \rangle$, $m \ge 0$ ([[grp.foundations.subgroups-of-infinite-cyclic]]), for instance $\langle g^2 \rangle$, which is neither $\lbrace e \rbrace$ nor $G$. So $g$ has finite order $n \ge 2$, and by [[grp.foundations.subgroups-of-cyclic]] $G$ has exactly one subgroup for each positive divisor of $n$. There are only two subgroups, so $n$ has only the two positive divisors $1$ and $n$: $n$ is prime.
+
+  *(c) implies (b).* If $G$ is cyclic of prime order $p$, its subgroups correspond to the positive divisors of $p$, which are $1$ and $p$ ([[grp.foundations.subgroups-of-cyclic]]). So $G$ has exactly two subgroups.
+
+  *(b) implies (a).* Every group has the subgroups $\lbrace e \rbrace$ and $G$. If there are exactly two, these must be different, so $G \ne \lbrace e \rbrace$, and there is no third. $\blacksquare$
+source:
+  path: lessons/groups/foundations/11-subgroups-of-cyclic.md
+  first: 328
+  last: 341
+cited_uses:
+- atom: grp.foundations.subgroups-of-cyclic
+  citation: '[[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.subgroups-of-infinite-cyclic]].'
+- atom: grp.foundations.subgroups-of-infinite-cyclic
+  citation: '[[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.subgroups-of-infinite-cyclic]].'
+legacy_target: grp.foundations.no-proper-subgroups
+references:
+- grp.foundations.subgroups-of-cyclic
+- grp.foundations.subgroups-of-infinite-cyclic
+annotations:
+  uses_note:
+  - '[[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.subgroups-of-infinite-cyclic]].'
+  packaging:
+  - A cycle of three implications, each direct.

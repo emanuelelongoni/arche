@@ -1,0 +1,41 @@
+id: x.grp.foundations.order-of-element.16.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  *An involution.* $|G|$ is even, so $G$ has an involution $t$, by [[grp.foundations.even-order-has-involution]].
+
+  *$G$ as permutations of itself.* For $g \in G$ let $\lambda_g \colon G \to G$ be $\lambda_g(x) = gx$. Each $\lambda_g$ is a permutation of the set $G$, and $\lambda_{gh} = \lambda_g \circ \lambda_h$, since $(gh)x = g(hx)$ ([[grp.permutations.cayley]]). Number the elements of $G$ from $1$ to $2m$, so that each $\lambda_g$ becomes an element of $S_{2m}$.
+
+  *$\lambda_t$ is odd.* $\lambda_t(\lambda_t(x)) = t^2 x = x$, and $\lambda_t(x) = tx \ne x$ because $t \ne e$. So, as in Proof B of [[grp.foundations.even-order-has-involution]], $G$ splits into the $m$ disjoint pairs $\lbrace x, tx \rbrace$, and $\lambda_t$ swaps the two elements of each pair. So $\lambda_t$ is a product of $m$ disjoint transpositions. The sign is a homomorphism from $S_{2m}$ to the group with elements $1$ and $-1$ under multiplication, and a transposition has sign $-1$ ([[grp.permutations.sign]]); so $\lambda_t$ has sign $(-1)^m = -1$, because $m$ is odd.
+
+  *The subgroup.* Let $\varepsilon(g)$ be the sign of $\lambda_g$. Then $\varepsilon(gh) = \varepsilon(g) \varepsilon(h)$, as the composite of two maps that respect products. Let $K = \lbrace g \in G : \varepsilon(g) = 1 \rbrace$. It contains $e$ (since $\lambda_e$ is the identity permutation), it is closed under products, and it is closed under inverses because $\varepsilon(g^{-1}) \varepsilon(g) = \varepsilon(e) = 1$. So $K$ is a subgroup of $G$. For every $g \in G$, either $\varepsilon(g) = 1$ and $g \in K$, or $\varepsilon(g) = -1$, and then $\varepsilon(tg) = (-1)(-1) = 1$, so $tg \in K$ and $g = t(tg) \in tK$. So $G = K \cup tK$. These two sets are disjoint, since $\varepsilon$ is $1$ on $K$ and $-1$ on $tK$, and $x \mapsto tx$ is a bijection from $K$ to $tK$. So $|K| = |tK| = m$. $\blacksquare$
+
+  For $m = 3$ this gives the subgroup of rotations in $S_3$; for the symmetries of a regular $m$-gon with $m$ odd, the rotations. The hypothesis that $m$ is odd is needed. The alternating group $A_4$ has order $12 = 2 \cdot 6$ and no subgroup of order $6$ ([[grp.permutations.a4-no-subgroup-of-order-6]]); there each $\lambda_t$ is a product of six transpositions, which is even, and the argument gives nothing.
+source:
+  path: lessons/groups/foundations/04-order-of-element.md
+  first: 766
+  last: 787
+solves: x.grp.foundations.order-of-element.16
+techniques:
+- atom: tech.act-on-itself-by-translation
+  citation: '[[tech.act-on-itself-by-translation]], [[tech.pair-off-with-an-involution]].'
+- atom: tech.pair-off-with-an-involution
+  citation: '[[tech.act-on-itself-by-translation]], [[tech.pair-off-with-an-involution]].'
+references:
+- grp.cosets.index-two-normal
+- grp.extensions.burnside-normal-complement
+- grp.foundations.even-order-has-involution
+- grp.permutations.a4-no-subgroup-of-order-6
+- grp.permutations.cayley
+- grp.permutations.sign
+- tech.act-on-itself-by-translation
+- tech.pair-off-with-an-involution
+annotations:
+  technique_note:
+  - '[[tech.act-on-itself-by-translation]], [[tech.pair-off-with-an-involution]].'
+  related_uses:
+  - The subgroup $K$ has index $2$, so it is normal ([[grp.cosets.index-two-normal]]). A refinement of
+    the same argument shows that a finite group whose Sylow $2$-subgroups are cyclic has a normal subgroup
+    of odd order with a $2$-group as quotient, a case of [[grp.extensions.burnside-normal-complement]].
+    Letting the group act on itself to get permutations is the proof of [[grp.permutations.cayley]].

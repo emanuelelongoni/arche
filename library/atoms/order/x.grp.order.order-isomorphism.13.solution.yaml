@@ -1,0 +1,43 @@
+id: x.grp.order.order-isomorphism.13.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  (a) Let $C$ be a finite chain and $f$ an automorphism. By statement 5 of [[grp.order.isomorphism-invariants]], $f({\downarrow} x) = {\downarrow} f(x)$, and $f$ is injective, so $|{\downarrow} f(x)| = |{\downarrow} x|$. In a chain, $x < y$ implies ${\downarrow} x \subsetneq {\downarrow} y$, as $y$ lies in the second and not the first; any two distinct elements are comparable, so distinct elements have principal down-sets of different sizes. Hence $f(x) = x$ for every $x$.
+
+  (b) *Each $\sigma_\ast$ is an automorphism.* $\sigma_\ast$ has two-sided inverse $(\sigma^{-1})_\ast$, and $A \subseteq B \iff \sigma(A) \subseteq \sigma(B)$: forwards by applying $\sigma$ to each element, backwards by applying $\sigma^{-1}$.
+
+  *A homomorphism.* $(\sigma \tau)_\ast(A) = \sigma(\tau(A)) = \sigma_\ast(\tau_\ast(A))$.
+
+  *Injective.* If $\sigma_\ast$ is the identity then $\lbrace \sigma(x) \rbrace = \lbrace x \rbrace$ for every $x$, so $\sigma$ is the identity.
+
+  *Surjective.* Let $f \in \operatorname{Aut}(\mathcal{P}(X))$. The least element $\varnothing$ goes to itself, and the elements covering it, the singletons, go to singletons (statements 2 and 3 of [[grp.order.isomorphism-invariants]]). So $f(\lbrace x \rbrace) = \lbrace \sigma(x) \rbrace$ defines a map $\sigma \colon X \to X$, injective because $f$ is, and so a permutation of the finite set $X$. Every $A \subseteq X$ is the supremum in $\mathcal{P}(X)$ of the singletons it contains, the supremum of a family of subsets being its union (and the supremum of the empty family the least element, $\varnothing$). By statement 1 of [[grp.order.isomorphism-invariants]], $f$ carries suprema to suprema, so
+
+  $$f(A) = \sup \lbrace f(\lbrace x \rbrace) : x \in A \rbrace = \bigcup_{x \in A} \lbrace \sigma(x) \rbrace = \sigma(A) .$$
+
+  So $f = \sigma_\ast$. $\blacksquare$
+
+  (c) $D(30) \cong \mathcal{P}(\lbrace 2, 3, 5 \rbrace)$ ([[grp.order.eg-subsets-as-squarefree-divisors]]), and isomorphic posets have isomorphic automorphism groups (conjugate by the isomorphism), so $D(30)$ has $3! = 6$ automorphisms. $D(12)$ has only the identity: the reveal of the pair shows that an automorphism must fix $1$ and $12$ (least and greatest), then $2$, the only element other than $1$ covered by two elements, then $3$, the other atom, and then $4$ and $6$, the only elements covered by $12$, told apart by whether they lie above $3$.
+source:
+  path: lessons/groups/order/05-order-isomorphism.md
+  first: 809
+  last: 836
+solves: x.grp.order.order-isomorphism.13
+techniques:
+- atom: tech.transport-structure-along-an-isomorphism
+  citation: '[[tech.transport-structure-along-an-isomorphism]].'
+references:
+- grp.homs.determined-on-generators
+- grp.order.chains-and-antichains
+- grp.order.eg-subsets-as-squarefree-divisors
+- grp.order.isomorphism-invariants
+- tech.pin-down-a-map-by-generator-images
+- tech.transport-structure-along-an-isomorphism
+annotations:
+  technique_note:
+  - '[[tech.transport-structure-along-an-isomorphism]].'
+  related_uses:
+  - 'Determining an automorphism by what it does to the atoms, and extending by suprema, is the order-theoretic
+    form of determining a homomorphism by the images of generators ([[tech.pin-down-a-map-by-generator-images]],
+    [[grp.homs.determined-on-generators]]). Part (a) extends to well-ordered sets, introduced in [[grp.order.chains-and-antichains]]:
+    they too have no automorphism but the identity, by a similar argument with the least element moved.'

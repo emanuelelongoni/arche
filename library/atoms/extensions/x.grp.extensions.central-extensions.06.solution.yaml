@@ -1,0 +1,38 @@
+id: x.grp.extensions.central-extensions.06.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) True.
+
+  (a) Let $G = SL_2(\mathbb{F}_3)$, the $2 \times 2$ matrices over $\mathbb{F}_3$ of determinant $1$. The determinant maps $GL_2(\mathbb{F}_3)$, of order $(9 - 1)(9 - 3) = 48$ ([[grp.linear.order-of-gl]]), onto $\mathbb{F}_3^\times$ of order $2$, so $|G| = 24$. Let $G$ act on the four lines (one-dimensional subspaces) of $\mathbb{F}_3^2$. A matrix that fixes every line has $e_1$, $e_2$ and $e_1 + e_2$ as eigenvectors, so it is scalar, $\lambda I$, and $\lambda^2 = \det = 1$ gives $\lambda = \pm 1$. So the action gives a homomorphism $G \to S_4$ with kernel $\lbrace \pm I \rbrace$ and image of order $12$. A subgroup of order $12$ of $S_4$ has index $2$, so it contains the square of every element of $S_4$, and every $3$-cycle $\sigma$ is the square of $\sigma^2$; the $3$-cycles generate $A_4$, so the image is $A_4$. The kernel $\lbrace \pm I \rbrace$ is central. So $G$ is a central extension of $C_2$ by $A_4$. If $g \in G$ has $g^2 = I$, its minimal polynomial divides $x^2 - 1 = (x - 1)(x + 1)$, which has distinct roots in $\mathbb{F}_3$, so $g$ is diagonalisable with eigenvalues in $\lbrace 1, -1 \rbrace$; $\det g = 1$ forces the two to be equal, so $g = \pm I$. So $-I$ is the only element of order $2$. A complement would be isomorphic to $A_4$, which has three elements of order $2$. So the extension does not split.
+
+  (b) By [[grp.extensions.central-extensions-of-cyclic]] the classes correspond to $C_5 / 6C_5$, and $6C_5 = C_5$ because $6 \equiv 1$ modulo $5$. So every such extension splits, with middle group $C_5 \times C_6 \cong C_{30}$ ([[grp.products.crt]]).
+
+  (c) Take $H$ of Exercise 3 with $p = 3$, a central extension of $\mathbb{F}_3$ by $\mathbb{F}_3^2$ with pairing $ab' - a'b \ne 0$, so $H$ is non-abelian. By induction on $k$, $M(a, b, c)^k = M(ka, kb, kc + \tfrac{k(k-1)}{2} ab)$, using the product rule of Exercise 3; for $k = 3$ this is $M(0, 0, 3ab) = I$. So $H$ has exponent $3$. If the extension split, $H$ would be $C_3 \times (C_3 \times C_3)$ by [[grp.extensions.split-central-is-direct]], which is abelian. So it does not split.
+source:
+  path: lessons/groups/extensions/04-central-extensions.md
+  first: 555
+  last: 578
+solves: x.grp.extensions.central-extensions.06
+techniques:
+- atom: tech.act-on-lines
+  citation: '[[tech.act-on-lines]], [[tech.rule-out-a-complement-by-element-orders]].'
+- atom: tech.rule-out-a-complement-by-element-orders
+  citation: '[[tech.act-on-lines]], [[tech.rule-out-a-complement-by-element-orders]].'
+references:
+- grp.extensions.central-extensions-of-cyclic
+- grp.extensions.split-central-is-direct
+- grp.linear.finite-subgroups-of-su2
+- grp.linear.order-of-gl
+- grp.linear.projective-groups
+- grp.products.crt
+- tech.act-on-lines
+- tech.rule-out-a-complement-by-element-orders
+annotations:
+  technique_note:
+  - '[[tech.act-on-lines]], [[tech.rule-out-a-complement-by-element-orders]].'
+  related_uses:
+  - $SL_2(\mathbb{F}_3)$ over $A_4$ is the finite piece of $SU(2)$ over $SO(3)$ ([[grp.linear.finite-subgroups-of-su2]]);
+    the same count of involutions rules out a complement of $\lbrace \pm 1 \rbrace$ in $Q_8$ (the pair
+    of this lesson). Acting on lines to find a quotient by the scalars is the route to [[grp.linear.projective-groups]].

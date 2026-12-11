@@ -1,0 +1,31 @@
+id: x.tech.split-with-a-section.08.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* The product of two such matrices is $h(x, y, z)\, h(x', y', z') = h(x + x', y + y', z + z' + x y')$, so $h \mapsto x$ is a homomorphism onto $\mathbb{Z}$, a free group. A quotient $\mathbb{Z}$ splits by lifting $1$, whatever the kernel is. (Over the centre $\lbrace h(0, 0, z) \rbrace$, with quotient $\mathbb{Z}^2$, the same group does not split: [[grp.extensions.false-free-abelian-quotient-splits]]. Choosing the right quotient is the decision.)
+
+  *The kernel.* $\varphi(h(x, y, z)) = x$ is a homomorphism onto $\mathbb{Z}$ by the product formula. Its kernel $M = \lbrace h(0, y, z) \rbrace$ has $h(0, y, z)\, h(0, y', z') = h(0, y + y', z + z')$, so $h(0, y, z) \mapsto (y, z)$ is an isomorphism $M \cong \mathbb{Z}^2$.
+
+  *The section.* Let $X = h(1, 0, 0)$. Since $\mathbb{Z}$ is free on $1$, $k \mapsto X^k$ is a homomorphism with $\varphi(X^k) = k$, a homomorphic section. So $H = M \rtimes \langle X \rangle$ and $\langle X \rangle \cong \mathbb{Z}$.
+
+  *The action.* $X^{-1} = h(-1, 0, 0)$, and $X\, h(0, y, z)\, X^{-1} = h(1, y, z + y)\, h(-1, 0, 0) = h(0, y, z + y)$. So the generator acts on $\mathbb{Z}^2$ by $(y, z) \mapsto (y, y + z)$, the matrix $\begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix}$ acting on column vectors $(y, z)$, and $H \cong \mathbb{Z}^2 \rtimes \mathbb{Z}$ with $1$ acting by that matrix. The action is not trivial, so the product is not direct.
+source:
+  path: lessons/techniques/split-with-a-section.md
+  first: 369
+  last: 388
+solves: x.tech.split-with-a-section.08
+techniques:
+- atom: tech.split-with-a-section
+  citation: '[[tech.split-with-a-section]].'
+references:
+- grp.extensions.false-free-abelian-quotient-splits
+- grp.linear.heisenberg-over-the-integers
+- grp.products.infinite-cyclic-quotient-splits
+- tech.split-with-a-section
+annotations:
+  technique_note:
+  - '[[tech.split-with-a-section]].'
+  related_uses:
+  - '[[grp.linear.heisenberg-over-the-integers]]; Problem 1, the same move for another group with a map
+    onto $\mathbb{Z}$; [[grp.products.infinite-cyclic-quotient-splits]].'

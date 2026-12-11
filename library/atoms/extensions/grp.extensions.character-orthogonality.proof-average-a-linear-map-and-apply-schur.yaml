@@ -1,0 +1,76 @@
+id: grp.extensions.character-orthogonality.proof-average-a-linear-map-and-apply-schur
+kind: proof
+cluster: extensions
+status: draft
+body: |-
+  **Proof A of orthogonality: average a linear map and apply Schur's lemma.**
+
+  *Idea.* Any linear map $T : V \to W$ becomes a homomorphism of representations once it is averaged over the group. Schur's lemma says what the average is: zero if $V \not\cong W$, a known scalar if $W = V$. Writing this out for the maps $T$ with a single non-zero matrix entry gives relations between the matrix entries of the two representations, and the relation between the characters is the sum of some of them.
+
+  Let $(V, \rho)$ and $(W, \sigma)$ be irreducible, of dimensions $m$ and $n$.
+
+  *Step 1: the average.* For a linear map $T : V \to W$ put
+
+  $$T^\natural = \frac{1}{|G|}\sum_{g \in G} \sigma(g)\,T\,\rho(g)^{-1} .$$
+
+  For $h \in G$, $\sigma(h)T^\natural\rho(h)^{-1} = \tfrac{1}{|G|}\sum_g \sigma(hg)\,T\,\rho(hg)^{-1} = T^\natural$, since $hg$ runs through $G$ as $g$ does. So $\sigma(h)T^\natural = T^\natural\rho(h)$: the map $T^\natural$ is a homomorphism of representations.
+
+  *Step 2: what Schur's lemma gives.* If $V \not\cong W$, then $T^\natural$ is not an isomorphism, so $T^\natural = 0$ by part 1 of [[grp.extensions.schur-lemma]]. If $W = V$ and $\sigma = \rho$, then $T^\natural = \lambda\,\mathrm{id}$ for some $\lambda \in \mathbb{C}$ by part 2 of that lemma; taking traces, and using that each $\rho(g)T\rho(g)^{-1}$ has the trace of $T$ by (T2),
+
+  $$\lambda m = \operatorname{tr}T^\natural = \frac{1}{|G|}\sum_g \operatorname{tr}\big(\rho(g)T\rho(g)^{-1}\big) = \operatorname{tr}T, \qquad \text{so} \qquad T^\natural = \frac{\operatorname{tr}T}{m}\,\mathrm{id} .$$
+
+  Here $m \ne 0$ because an irreducible representation is not the zero space.
+
+  *Step 3: matrix entries.* Choose bases of $V$ and $W$, and write $a_{kl}(g)$ for the entries of the matrix of $\rho(g)$ and $b_{ij}(g)$ for those of $\sigma(g)$. Fix $j \le n$ and $k \le m$ and let $T$ be the map whose matrix has $1$ in row $j$, column $k$, and $0$ elsewhere. The entry of $\sigma(g)T\rho(g^{-1})$ in row $i$, column $l$ is $b_{ij}(g)\,a_{kl}(g^{-1})$. So Step 2 says, for all $i, j, k, l$:
+
+  $$\frac{1}{|G|}\sum_{g \in G} b_{ij}(g)\,a_{kl}(g^{-1}) = 0 \quad \text{if } V \not\cong W; \qquad \frac{1}{|G|}\sum_{g \in G} a_{ij}(g)\,a_{kl}(g^{-1}) = \begin{cases} 1/m & i = l \text{ and } j = k, \\ 0 & \text{otherwise}, \end{cases} \quad \text{if } W = V,\ \sigma = \rho .$$
+
+  (In the second case $\operatorname{tr}T$ is $1$ if $j = k$ and $0$ if not, and the entry of the identity matrix in row $i$, column $l$ is $1$ if $i = l$ and $0$ if not.)
+
+  *Step 4: sum the diagonal entries.* Put $j = i$ and $l = k$ and add over all $i$ and $k$. On the left this gives $\tfrac{1}{|G|}\sum_g \chi_W(g)\chi_V(g^{-1})$, which is $\langle \chi_W, \chi_V \rangle$ because $\chi_V(g^{-1}) = \overline{\chi_V(g)}$ ([[grp.extensions.character-values]], part 2). On the right it gives $0$ in the first case. In the second case the term for $(i, k)$ is $1/m$ when $i = k$ and $0$ otherwise, so the total is $m \cdot \tfrac{1}{m} = 1$.
+
+  *Step 5: the case $V \cong W$ with $W \ne V$.* Then $\chi_W = \chi_V$ by property 3 of [[grp.extensions.character]], so $\langle \chi_W, \chi_V \rangle = \langle \chi_V, \chi_V \rangle = 1$ by the second case. $\blacksquare$
+source:
+  path: lessons/groups/extensions/11-characters.md
+  first: 450
+  last: 481
+cited_uses:
+- atom: grp.extensions.character
+  citation: '[[grp.extensions.schur-lemma]] (both parts), [[grp.extensions.character-values]] (part 2),
+    [[grp.extensions.character]]; facts (T1) and (T2). Techniques: [[tech.average-over-the-group]], [[tech.commute-with-an-irreducible-action]],
+    [[tech.take-the-trace]].'
+- atom: grp.extensions.character-values
+  citation: '[[grp.extensions.schur-lemma]] (both parts), [[grp.extensions.character-values]] (part 2),
+    [[grp.extensions.character]]; facts (T1) and (T2). Techniques: [[tech.average-over-the-group]], [[tech.commute-with-an-irreducible-action]],
+    [[tech.take-the-trace]].'
+- atom: grp.extensions.schur-lemma
+  citation: '[[grp.extensions.schur-lemma]] (both parts), [[grp.extensions.character-values]] (part 2),
+    [[grp.extensions.character]]; facts (T1) and (T2). Techniques: [[tech.average-over-the-group]], [[tech.commute-with-an-irreducible-action]],
+    [[tech.take-the-trace]].'
+- atom: tech.average-over-the-group
+  citation: '[[grp.extensions.schur-lemma]] (both parts), [[grp.extensions.character-values]] (part 2),
+    [[grp.extensions.character]]; facts (T1) and (T2). Techniques: [[tech.average-over-the-group]], [[tech.commute-with-an-irreducible-action]],
+    [[tech.take-the-trace]].'
+- atom: tech.commute-with-an-irreducible-action
+  citation: '[[grp.extensions.schur-lemma]] (both parts), [[grp.extensions.character-values]] (part 2),
+    [[grp.extensions.character]]; facts (T1) and (T2). Techniques: [[tech.average-over-the-group]], [[tech.commute-with-an-irreducible-action]],
+    [[tech.take-the-trace]].'
+- atom: tech.take-the-trace
+  citation: '[[grp.extensions.schur-lemma]] (both parts), [[grp.extensions.character-values]] (part 2),
+    [[grp.extensions.character]]; facts (T1) and (T2). Techniques: [[tech.average-over-the-group]], [[tech.commute-with-an-irreducible-action]],
+    [[tech.take-the-trace]].'
+legacy_target: grp.extensions.character-orthogonality
+references:
+- grp.extensions.character
+- grp.extensions.character-values
+- grp.extensions.schur-lemma
+- tech.average-over-the-group
+- tech.commute-with-an-irreducible-action
+- tech.take-the-trace
+annotations:
+  uses_note:
+  - '[[grp.extensions.schur-lemma]] (both parts), [[grp.extensions.character-values]] (part 2), [[grp.extensions.character]];
+    facts (T1) and (T2). Techniques: [[tech.average-over-the-group]], [[tech.commute-with-an-irreducible-action]],
+    [[tech.take-the-trace]].'
+  packaging:
+  - Direct, in two cases.

@@ -1,0 +1,53 @@
+id: grp.classification.eg-table-16-to-31
+kind: example
+cluster: classification
+status: draft
+body: |-
+  **Example (the groups of orders 16 to 31).**
+
+  | $n$ | $\operatorname{gnu}(n)$ | The groups | The list is complete by |
+  |---|---|---|---|
+  | $16$ | $14$ | see [[grp.classification.eg-order-16-families]] | the search of the script; not proved here |
+  | $17$ | $1$ | $C_{17}$ | prime order |
+  | $18$ | $5$ | $C_{18}$, $C_6 \times C_3$, $D_9$, $S_3 \times C_3$, $\mathrm{Dih}(C_3 \times C_3)$ | [[grp.classification.order-18]] |
+  | $19$ | $1$ | $C_{19}$ | prime order |
+  | $20$ | $5$ | $C_{20}$, $C_{10} \times C_2$, $D_{10}$, $\mathrm{Dic}_5$, $F_{20}$ | [[grp.classification.order-4p]] |
+  | $21$ | $2$ | $C_{21}$, $C_7 \rtimes C_3$ | [[grp.classification.eg-order-21]] |
+  | $22$ | $2$ | $C_{22}$, $D_{11}$ | [[grp.classification.order-2p]] |
+  | $23$ | $1$ | $C_{23}$ | prime order |
+  | $24$ | $15$ | see [[grp.classification.eg-order-24-families]] | the search of the script; not proved here |
+  | $25$ | $2$ | $C_{25}$, $C_5 \times C_5$ | [[grp.classification.eg-orders-22-25-26]] |
+  | $26$ | $2$ | $C_{26}$, $D_{13}$ | [[grp.classification.order-2p]] |
+  | $27$ | $5$ | $C_{27}$, $C_9 \times C_3$, $C_3^3$, $H_3$, $C_9 \rtimes C_3$ | [[grp.classification.order-27]] |
+  | $28$ | $4$ | $C_{28}$, $C_{14} \times C_2$, $D_{14}$, $\mathrm{Dic}_7$ | [[grp.classification.order-4p]] |
+  | $29$ | $1$ | $C_{29}$ | prime order |
+  | $30$ | $4$ | $C_{30}$, $D_{15}$, $C_5 \times S_3$, $C_3 \times D_5$ | [[grp.classification.order-30]] |
+  | $31$ | $1$ | $C_{31}$ | prime order |
+
+  $\mathrm{Dih}(C_3 \times C_3)$ is the group of [[grp.classification.dih-cp-cp]], $F_{20}$ that of [[grp.classification.f4p]], $C_7 \rtimes C_3$ the non-abelian group of order $21$ with twist $2$, and $H_3$ and $C_9 \rtimes C_3$ are as in [[grp.classification.order-27]].
+
+  *What the script checks.* It builds every group named in the table, and the fourteen and fifteen of the two examples that follow, as multiplication tables, and checks the group axioms. Within each order it finds the named groups pairwise non-isomorphic, and finds each class of its own search isomorphic to exactly one named group. So at each order from $16$ to $31$ the named list and the search agree, and the column $\operatorname{gnu}(n)$ is the number of classes the search finds. The column on the right says where a written proof of completeness is; for $16$ and $24$ there is none in this library, and the count rests on the search alone (see the proof of [[grp.classification.orders-16-to-31]]).
+
+  The numbers already show the pattern of the rest of this lesson: $1$ at every prime, small numbers at products of two primes, and the two large values at $16 = 2^4$ and $24 = 2^3 \cdot 3$.
+source:
+  path: lessons/groups/classification/10-orders-16-to-31-and-counting.md
+  first: 370
+  last: 397
+references:
+- grp.classification.dih-cp-cp
+- grp.classification.eg-order-16-families
+- grp.classification.eg-order-21
+- grp.classification.eg-order-24-families
+- grp.classification.eg-orders-22-25-26
+- grp.classification.f4p
+- grp.classification.order-18
+- grp.classification.order-27
+- grp.classification.order-2p
+- grp.classification.order-30
+- grp.classification.order-4p
+- grp.classification.orders-16-to-31
+relations:
+- relation: uses
+  target: grp.sylow.no-simple-below-60
+  reason: The counts at orders 16 and 24 come from a search over groups with a normal subgroup of prime
+    index, and the search misses nothing because no group of order below 60 has a non-abelian simple quotient.

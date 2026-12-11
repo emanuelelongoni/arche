@@ -1,0 +1,21 @@
+id: grp.nilpotent.p-nilpotent-for-all-p
+kind: statement
+cluster: nilpotent
+status: draft
+body: |-
+  **Theorem (the $p'$-elements, one prime at a time).** Let $G$ be a finite group. For a prime $p$ let $G_p$ be the set of $p$-elements of $G$ and $G_{p'}$ the set of $p'$-elements. The following are equivalent.
+
+  - (i) $G$ is nilpotent.
+  - (ii) For every prime $p$, the set $G_{p'}$ is a subgroup of $G$.
+  - (iii) For every prime $p$, the set $G_p$ is a subgroup of $G$.
+
+  When they hold, for every prime $p$ the subgroup $G_p$ is the only Sylow $p$-subgroup of $G$, $G_{p'}$ is the product of the other Sylow subgroups, and $G = G_p \times G_{p'}$.
+
+  For one prime the condition says less: in $S_3$ the $2'$-elements form the subgroup $\langle (1\,2\,3) \rangle$, and $S_3$ is not nilpotent ([[grp.nilpotent.false-one-normal-sylow]]). Example [[grp.nilpotent.eg-p-elements-in-a4-and-s4]] tests the conditions prime by prime.
+source:
+  path: lessons/groups/nilpotent/06-finite-characterisation.md
+  first: 209
+  last: 219
+references:
+- grp.nilpotent.eg-p-elements-in-a4-and-s4
+- grp.nilpotent.false-one-normal-sylow

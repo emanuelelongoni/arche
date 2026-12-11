@@ -1,0 +1,31 @@
+id: x.grp.cosets.conjugation.08.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answers.** (a) Five classes: $\lbrace \lbrace e \rbrace \rbrace$; the three subgroups of order $2$; $\lbrace V \rbrace$; the four subgroups of order $3$; $\lbrace A_4 \rbrace$. (b) Two classes: $\langle (1\,2) \rangle$ with $\langle (3\,4) \rangle$; and $\langle (1\,2)(3\,4) \rangle$ with $\langle (1\,3)(2\,4) \rangle$.
+
+  (a) Conjugate subgroups have the same order ([[grp.cosets.conjugate-subgroup]]), so only subgroups of equal order can share a class. $\lbrace e \rbrace$ and $A_4$ are their own only conjugates. $V$ consists of $e$ and the three products of two disjoint transpositions, and conjugating such a product by any permutation gives another such product (relabel the entries), so $\sigma V \sigma^{-1} = V$. For order $2$: conjugating by $(1\,2\,3) \in A_4$ sends $(1\,2)(3\,4)$ to $(2\,3)(1\,4)$, and conjugating by $(1\,3\,2)$ sends it to $(3\,1)(2\,4)$; so the three subgroups of order $2$ are conjugate. For order $3$: $\langle (1\,2\,3) \rangle = \lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$ is the set of elements of $A_4$ that fix $4$, and conjugating by $\sigma$ sends it to $\langle (\sigma(1)\ \sigma(2)\ \sigma(3)) \rangle$, a subgroup fixing $\sigma(4)$. The elements $(1\,2)(3\,4)$, $(1\,3)(2\,4)$, $(1\,4)(2\,3)$ of $A_4$ send $4$ to $3$, $2$, $1$, so all four subgroups of order $3$ are conjugate to $\langle (1\,2\,3) \rangle$.
+
+  (b) Conjugate subgroups have generators of the same cycle type, since conjugating relabels the entries; a transposition is never sent to a double transposition, so the two kinds are in different classes. Conjugating by $(1\,3)(2\,4)$ sends $(1\,2)$ to $(3\,4)$. Conjugating by $(2\,3)$ sends $(1\,2)(3\,4)$ to $(1\,3)(2\,4)$.
+source:
+  path: lessons/groups/cosets/07-conjugation.md
+  first: 666
+  last: 684
+solves: x.grp.cosets.conjugation.08
+techniques:
+- atom: tech.conjugate-by-relabelling
+  citation: '[[tech.conjugate-by-relabelling]].'
+references:
+- grp.cosets.conjugate-subgroup
+- grp.cosets.normal-subgroup
+- grp.sylow.conjugacy
+- grp.zoo.a4
+- tech.conjugate-by-relabelling
+annotations:
+  technique_note:
+  - '[[tech.conjugate-by-relabelling]].'
+  related_uses:
+  - The subgroups of order $3$ of $A_4$ are its Sylow $3$-subgroups, and their being conjugate is an instance
+    of [[grp.sylow.conjugacy]]. $V$ being its own only conjugate is the first example of a normal subgroup
+    ([[grp.cosets.normal-subgroup]]); see also [[grp.zoo.a4]].

@@ -1,0 +1,15 @@
+id: grp.series.false-cancellation-in-all-groups.witness
+kind: witness
+cluster: series
+status: draft
+body: |-
+  Let $G$ be the direct sum of countably many copies of $\mathbb{Z}$: the sequences $(k_1, k_2, \dots)$ of integers with only finitely many non-zero entries. Then $(m, (k_1, k_2, \dots)) \mapsto (m, k_1, k_2, \dots)$ is an isomorphism $\mathbb{Z} \times G \to G$. So $G \times \mathbb{Z} \cong G \cong G \times 1$, while $\mathbb{Z} \not\cong 1$. The same witness is worked out in [[grp.products.false-cancellation-for-infinite-groups]].
+
+  *Where the tempting argument fails.* Proof A of cancellation uses the numbers $m_T$, which are defined only for groups with both chain conditions, and $G$ satisfies neither: the subgroups of sequences vanishing in the first $m$ places decrease strictly, and the subgroups of sequences vanishing beyond the first $m$ places increase strictly. No such numbers can exist for $G$: additivity would give $m_{\mathbb{Z}}(G) + 1 = m_{\mathbb{Z}}(G)$. Proof B needs finite groups. Both chain conditions fail in this witness at once; the lesson gives no witness in which only one of them fails.
+source:
+  path: lessons/groups/series/13-krull-remak-schmidt.md
+  first: 674
+  last: 682
+refutes: grp.series.false-cancellation-in-all-groups
+references:
+- grp.products.false-cancellation-for-infinite-groups

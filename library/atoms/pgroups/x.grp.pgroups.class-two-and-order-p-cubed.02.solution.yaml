@@ -1,0 +1,31 @@
+id: x.grp.pgroups.class-two-and-order-p-cubed.02.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** (4) $y^m x = [y^m, x]\, x\, y^m = [y, x]^m\, x\, y^m = c^m x y^m$.
+
+  The first equality is $ab = [a, b]\, ba$ with $a = y^m$ and $b = x$, which holds in every group ([[grp.solvable.commutator-identities]]). The second is the power rule $[y^m, x] = [y, x]^m$, part 3 of [[grp.pgroups.class-two-identities]].
+
+  Centrality is used three times: in (3), to move $c^{m(m-1)/2}$ past $x y$; in (4), through the power rule, whose proof uses that commutators are central; and in (5), to move $c^m$ past $x y^m y$ to the end. In (5) also $m + m(m-1)/2 = m(m+1)/2$.
+source:
+  path: lessons/groups/pgroups/09-class-two-and-order-p-cubed.md
+  first: 461
+  last: 484
+solves: x.grp.pgroups.class-two-and-order-p-cubed.02
+techniques:
+- atom: tech.compute-with-central-commutators
+  citation: '[[tech.compute-with-central-commutators]].'
+references:
+- grp.pgroups.class-two-identities
+- grp.solvable.commutator-identities
+- grp.solvable.false-power-of-product-without-centrality
+- grp.solvable.power-of-product-with-central-commutator
+- tech.compute-with-central-commutators
+annotations:
+  technique_note:
+  - '[[tech.compute-with-central-commutators]].'
+  related_uses:
+  - This is Proof A of [[grp.pgroups.class-two-identities]]; the same step with a single condition, $c$
+    commuting with $x$ and $y$, is [[grp.solvable.power-of-product-with-central-commutator]], and without
+    it the formula fails ([[grp.solvable.false-power-of-product-without-centrality]]).

@@ -1,0 +1,38 @@
+id: x.grp.classification.list-up-to-15.10.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **Answer.** (a) $S_3$. (b) Order $8$: $D_4$ and $Q_8$. (c) $Q_8$. (d) None exists.
+
+  (a) Every group of order at most $5$ is abelian (the list). $S_3$, of order $6$, is not abelian and its centre is trivial.
+
+  (b) Below $8$ the only non-abelian group is $S_3$, whose centre is trivial. At order $8$ both non-abelian groups qualify: $Z(D_4) = \lbrace e, r^2 \rbrace$ and $Z(Q_8) = \lbrace e, a^2 \rbrace$.
+
+  (c) The non-cyclic groups of order less than $8$ are $V_4$ and $S_3$. $V_4 = \langle (1, 0) \rangle \cdot \langle (0, 1) \rangle$ with both factors normal, and $S_3 = \langle r \rangle \cdot \langle s \rangle$ with $\langle r \rangle$ of index $2$, hence normal, and $\langle r \rangle \cap \langle s \rangle = \lbrace e \rbrace$. So no group of order less than $8$ qualifies. In $Q_8$, every subgroup other than $\lbrace e \rbrace$ contains $a^2$: it contains an element of order $2$ or $4$, the only element of order $2$ is $a^2$, and every element of order $4$ squares to $a^2$. So any two non-trivial subgroups meet in at least $\lbrace e, a^2 \rbrace$, and no such pair exists. It is the only answer of order $8$: $C_4 \times C_2$ and $C_2^3$ are direct products of two non-trivial subgroups, and $D_4 = \langle r \rangle \cdot \langle s \rangle$ with $\langle r \rangle$ of index $2$ and $\langle r \rangle \cap \langle s \rangle = \lbrace e \rbrace$.
+
+  (d) If $G$ has an element of order $6$ then $6$ divides $|G|$, so $|G| = 6$ or $12$. The groups of these orders with an element of order $6$ are $C_6$, $C_{12}$, $C_6 \times C_2$, $D_6$ and $\mathrm{Dic}_3$ (the table). The first three are abelian, and $D_6$ and $\mathrm{Dic}_3$ have centre of order $2$. None has trivial centre.
+source:
+  path: lessons/groups/classification/07-list-up-to-15.md
+  first: 608
+  last: 634
+solves: x.grp.classification.list-up-to-15.10
+techniques:
+- atom: tech.eliminate-from-a-complete-list
+  citation: '[[tech.search-the-small-groups-first]] in (a), (b) and (c); [[tech.eliminate-from-a-complete-list]]
+    in (d).'
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]] in (a), (b) and (c); [[tech.eliminate-from-a-complete-list]]
+    in (d).'
+references:
+- grp.classification.false-proper-subgroups-cyclic
+- grp.products.internal-semidirect-product
+- grp.zoo.counterexamples
+- tech.eliminate-from-a-complete-list
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]] in (a), (b) and (c); [[tech.eliminate-from-a-complete-list]]
+    in (d).'
+  related_uses:
+  - '[[grp.zoo.counterexamples]]; [[grp.products.internal-semidirect-product]]; [[grp.classification.false-proper-subgroups-cyclic]].'

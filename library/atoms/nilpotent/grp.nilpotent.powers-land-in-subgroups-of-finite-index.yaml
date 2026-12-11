@@ -1,0 +1,19 @@
+id: grp.nilpotent.powers-land-in-subgroups-of-finite-index
+kind: statement
+cluster: nilpotent
+status: draft
+body: |-
+  **Theorem (powers land in subgroups of finite index).** Let $H$ be a subnormal subgroup of a group $G$ with finite index $[G : H] = n$. Then $x^n \in H$ for every $x \in G$. In particular this holds for every subgroup of finite index $n$ in a nilpotent group.
+
+  Subnormality cannot be dropped: [[grp.nilpotent.false-powers-without-subnormality]].
+source:
+  path: lessons/groups/nilpotent/05-normaliser-condition.md
+  first: 197
+  last: 201
+references:
+- grp.nilpotent.false-powers-without-subnormality
+relations:
+- relation: uses
+  target: grp.nilpotent.subgroups-subnormal
+  reason: The proof raises an element to the index of each step of a subnormal chain from H to G, which
+    exists by the theorem on subnormality.

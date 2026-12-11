@@ -1,0 +1,37 @@
+id: grp.foundations.order-isomorphism-preserves-bounds.proof-pull-back-an-upper-bound
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof that order isomorphisms carry joins and meets.**
+
+  *Idea.* An order isomorphism carries upper bounds of $S$ to upper bounds of $f(S)$, and every upper bound of $f(S)$ comes from one of $S$. So the least ones correspond.
+
+  Suppose $S$ has a join $s$ in $P$. For each $x \in S$ we have $x \le s$, so $f(x) \le f(s)$: thus $f(s)$ is an upper bound of $f(S)$. Let $u \in Q$ be any upper bound of $f(S)$. Since $f$ is onto, $u = f(t)$ for some $t \in P$. For each $x \in S$, $f(x) \le f(t)$, and because $f$ is an order isomorphism this gives $x \le t$. So $t$ is an upper bound of $S$, hence $s \le t$, hence $f(s) \le f(t) = u$. So $f(s)$ is the least upper bound of $f(S)$.
+
+  Conversely, suppose $f(S)$ has a join in $Q$. The inverse map $f^{-1} : Q \to P$ is again an order isomorphism, and $f^{-1}(f(S)) = S$; by the paragraph above applied to $f^{-1}$, $S$ has the join $f^{-1}\big(\bigvee f(S)\big)$, and applying $f$ gives $f(\bigvee S) = \bigvee f(S)$.
+
+  For meets, apply what has been proved to the opposite orders on $P$ and $Q$: $f$ is still an order isomorphism between them, and joins for the opposite orders are meets ([[grp.foundations.meet-and-join]], remark 3).
+
+  For the consequences: $Q = f(P)$ is not empty when $P$ is not. Every subset of $Q$ is $f(S)$ for $S = f^{-1}$ of it, so if every two-element subset (or every subset) of $P$ has a join and a meet, the same holds in $Q$. Taking $S = \lbrace a, b \rbrace$ gives $f(a \vee b) = f(a) \vee f(b)$ and $f(a \wedge b) = f(a) \wedge f(b)$. $\blacksquare$
+source:
+  path: lessons/groups/foundations/09-subgroup-lattice.md
+  first: 289
+  last: 304
+cited_uses:
+- atom: grp.foundations.lattice
+  citation: '[[grp.foundations.order-isomorphism]], [[grp.foundations.meet-and-join]], [[grp.foundations.lattice]].'
+- atom: grp.foundations.meet-and-join
+  citation: '[[grp.foundations.order-isomorphism]], [[grp.foundations.meet-and-join]], [[grp.foundations.lattice]].'
+- atom: grp.foundations.order-isomorphism
+  citation: '[[grp.foundations.order-isomorphism]], [[grp.foundations.meet-and-join]], [[grp.foundations.lattice]].'
+legacy_target: grp.foundations.order-isomorphism-preserves-bounds
+references:
+- grp.foundations.lattice
+- grp.foundations.meet-and-join
+- grp.foundations.order-isomorphism
+annotations:
+  uses_note:
+  - '[[grp.foundations.order-isomorphism]], [[grp.foundations.meet-and-join]], [[grp.foundations.lattice]].'
+  packaging:
+  - Direct; the statement for meets is the dual of the statement for joins.

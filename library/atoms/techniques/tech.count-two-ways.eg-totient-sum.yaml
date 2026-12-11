@@ -1,0 +1,21 @@
+id: tech.count-two-ways.eg-totient-sum
+kind: example
+cluster: techniques
+status: draft
+body: |-
+  **Euler's function summed over the divisors.** *Serves* [[grp.foundations.totient-sum]].
+
+  *For every $n \ge 1$, $\sum_{d \mid n} \varphi(d) = n$.* The statement is about integers, and there is no set in sight. The set to count is a cyclic group $C_n = \langle g \rangle$ of order $n$: once directly, giving $n$, and once sorted by the order of each element.
+
+  The order of every element divides $n$ ([[grp.cosets.order-of-element-divides]]). For each divisor $d$ of $n$, $C_n$ has exactly one subgroup of order $d$, and it is cyclic ([[grp.foundations.subgroups-of-cyclic]]). An element of order $d$ generates a subgroup of order $d$, so the elements of order $d$ are the generators of that one subgroup. A cyclic group $\langle c \rangle$ of order $d$ has $\varphi(d)$ generators, because $c^k$ has order $d / \gcd(d, k)$ ([[grp.foundations.order-of-power]]), which is $d$ exactly when $\gcd(d, k) = 1$. So $C_n$ has $\varphi(d)$ elements of order $d$ for each $d$ dividing $n$, and counting $C_n$ by orders gives $n = \sum_{d \mid n} \varphi(d)$.
+
+  For $n = 12$: $\varphi(1) + \varphi(2) + \varphi(3) + \varphi(4) + \varphi(6) + \varphi(12) = 1 + 1 + 2 + 2 + 2 + 4 = 12$.
+source:
+  path: lessons/techniques/count-two-ways.md
+  first: 147
+  last: 155
+references:
+- grp.cosets.order-of-element-divides
+- grp.foundations.order-of-power
+- grp.foundations.subgroups-of-cyclic
+- grp.foundations.totient-sum

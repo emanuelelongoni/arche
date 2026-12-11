@@ -1,0 +1,15 @@
+id: grp.order.false-fixed-points-form-sublattice.witness
+kind: witness
+cluster: order
+status: draft
+body: |-
+  Let $L = \lbrace 0, a, b, c, 1 \rbrace$ with $0 < a < c < 1$, $0 < b < c$, and $a$, $b$ incomparable. It is a finite lattice, so complete. Let $f$ fix $0$, $a$, $b$ and $1$, and send $c$ to $1$. It is order-preserving: the only pairs to check are those involving $c$, and $a \le c$, $b \le c$, $0 \le c$, $c \le 1$ go to $a \le 1$, $b \le 1$, $0 \le 1$, $1 \le 1$. The fixed points are $0, a, b, 1$. In $L$, $a \vee b = c$, which is not fixed; in $\mathrm{Fix}(f)$ the join of $a$ and $b$ is $1$.
+
+  *Where the argument fails.* In Proof A of [[grp.order.knaster-tarski]], the supremum of a set $S$ of fixed points is found as the least fixed point above $s = \bigvee S$. Nothing makes $s$ itself fixed: only $s \le f(s)$ is known, and here $c < f(c) = 1$.
+source:
+  path: lessons/groups/order/09-lattice.md
+  first: 488
+  last: 496
+refutes: grp.order.false-fixed-points-form-sublattice
+references:
+- grp.order.knaster-tarski

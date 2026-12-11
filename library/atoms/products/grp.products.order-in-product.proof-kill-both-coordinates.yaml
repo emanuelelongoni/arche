@@ -1,0 +1,43 @@
+id: grp.products.order-in-product.proof-kill-both-coordinates
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof A of the theorem on orders: a power is the identity when both entries are.**
+
+  *Idea.* Powers of a pair are computed entry by entry, so $(g, h)^k$ is the identity exactly when $k$ kills $g$ and kills $h$; the least such $k \ge 1$ is the least common multiple of the two orders.
+
+  First, $(g, h)^k = (g^k, h^k)$ for every integer $k$. For $k \ge 0$ this follows by induction on $k$: it holds for $k = 0$, where both sides are $(e, e)$, and if it holds for $k$ then $(g, h)^{k+1} = (g^k, h^k)(g, h) = (g^{k+1}, h^{k+1})$ by the definition of the multiplication. For $k < 0$, $(g, h)^k$ is the inverse of $(g, h)^{-k} = (g^{-k}, h^{-k})$, and the inverse of a pair is the pair of inverses, which is $(g^k, h^k)$. So, for every integer $k$,
+
+  $$(g, h)^k = (e, e) \iff g^k = e \text{ and } h^k = e . \qquad (\ast)$$
+
+  *Part 1.* If $g$ has infinite order then $g^k \ne e$ for every $k \ge 1$, so by $(\ast)$ no positive power of $(g, h)$ is $(e, e)$ and $(g, h)$ has infinite order. The same holds if $h$ has infinite order. If both orders are finite, say $|g| = m$ and $|h| = n$, then $g^{mn} = (g^m)^n = e$ and $h^{mn} = e$, so $(g, h)^{mn} = (e, e)$ by $(\ast)$ and $(g, h)$ has finite order.
+
+  *Part 2.* Let $|g| = m$ and $|h| = n$ be finite, and let $k \ge 1$. By [[grp.foundations.order-of-element]], $g^k = e$ exactly when $m$ divides $k$, and $h^k = e$ exactly when $n$ divides $k$. So by $(\ast)$, $(g, h)^k = (e, e)$ exactly when $k$ is a common multiple of $m$ and $n$. The order of $(g, h)$ is the least such $k \ge 1$, which is $\operatorname{lcm}(m, n)$ by definition.
+
+  *Part 3.* The same argument with $n$ entries: $(g_1, \dots, g_n)^k = (g_1^k, \dots, g_n^k)$, which is the identity exactly when $k$ is a multiple of every $|g_i|$. $\blacksquare$
+source:
+  path: lessons/groups/products/01-direct-product.md
+  first: 256
+  last: 273
+cited_uses:
+- atom: grp.foundations.laws-of-exponents
+  citation: '[[grp.products.direct-product]], [[grp.foundations.order-of-element]], [[grp.foundations.laws-of-exponents]]
+    (for $g^{mn} = (g^m)^n$ and for negative powers).'
+- atom: grp.foundations.order-of-element
+  citation: '[[grp.products.direct-product]], [[grp.foundations.order-of-element]], [[grp.foundations.laws-of-exponents]]
+    (for $g^{mn} = (g^m)^n$ and for negative powers).'
+- atom: grp.products.direct-product
+  citation: '[[grp.products.direct-product]], [[grp.foundations.order-of-element]], [[grp.foundations.laws-of-exponents]]
+    (for $g^{mn} = (g^m)^n$ and for negative powers).'
+legacy_target: grp.products.order-in-product
+references:
+- grp.foundations.laws-of-exponents
+- grp.foundations.order-of-element
+- grp.products.direct-product
+annotations:
+  uses_note:
+  - '[[grp.products.direct-product]], [[grp.foundations.order-of-element]], [[grp.foundations.laws-of-exponents]]
+    (for $g^{mn} = (g^m)^n$ and for negative powers).'
+  packaging:
+  - Direct, with an induction on $k$ for the formula for powers.

@@ -1,0 +1,49 @@
+id: grp.foundations.cyclic-classification.proof-exponents-of-e-form-a-subgroup
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof B of the classification: the exponents of $e$ form a subgroup of the integers.**
+
+  *Idea.* The integers $k$ with $g^k = e$ form a subgroup $m\mathbb{Z}$ of $\mathbb{Z}$, and two exponents give the same power exactly when they differ by an element of it. Both cases of the theorem are then one case, $m = 0$ or $m \ge 1$.
+
+  Let $E = \lbrace k \in \mathbb{Z} : g^k = e \rbrace$. It is a subgroup of $(\mathbb{Z}, +)$: $0 \in E$, and if $j, k \in E$ then $g^{j - k} = g^j (g^k)^{-1} = e$ by [[grp.foundations.laws-of-exponents]], so $j - k \in E$.
+
+  *$E = m\mathbb{Z}$ for a unique $m \ge 0$.* If $E = \lbrace 0 \rbrace$, take $m = 0$. Otherwise $E$ contains a positive integer (with $k$ it contains $-k$), and we take $m$ to be the least positive element of $E$. For $k \in E$, divide: $k = qm + r$ with $0 \le r < m$. Then $r = k - qm \in E$, because $E$ is closed under sums and negatives; by the choice of $m$, $r$ is not a positive element of $E$ smaller than $m$, so $r = 0$ and $m \mid k$. So $E = m\mathbb{Z}$. This is the argument of [[grp.foundations.subgroups-of-z]]. By the definition of order ([[grp.foundations.order-of-element]]), $m = 0$ exactly when $g$ has infinite order, and otherwise $m = |g|$, the least positive exponent of $g$.
+
+  *Equal values.* For integers $j, k$: $g^j = g^k$ if and only if $g^{j - k} = e$ (multiply on the right by $g^{-k}$, or by $g^k$ for the converse), if and only if $j - k \in m\mathbb{Z}$.
+
+  *Conclusion.* The exponent map $\varepsilon(k) = g^k$ respects the operations ($g^{j+k} = g^j g^k$) and is onto $G$ ([[grp.foundations.generated-subgroup]], part 4). If $m = 0$, "equal values" says that $\varepsilon$ is injective, which is part 1. If $m = n \ge 1$, it says that $g^j = g^k$ exactly when $[j] = [k]$ in $\mathbb{Z}/n$: the direction "if" makes $\varepsilon_n([k]) = g^k$ well defined, and "only if" makes it injective. It respects the operations because $\varepsilon$ does, which is part 2. Part 3 follows from parts 1 and 2 as in Proof A. $\blacksquare$
+source:
+  path: lessons/groups/foundations/10-cyclic-groups.md
+  first: 348
+  last: 365
+cited_uses:
+- atom: grp.foundations.eg-residues-under-addition
+  citation: '[[grp.foundations.laws-of-exponents]], [[grp.foundations.order-of-element]], [[grp.foundations.subgroups-of-z]],
+    [[grp.foundations.generated-subgroup]], [[grp.foundations.eg-residues-under-addition]].'
+- atom: grp.foundations.generated-subgroup
+  citation: '[[grp.foundations.laws-of-exponents]], [[grp.foundations.order-of-element]], [[grp.foundations.subgroups-of-z]],
+    [[grp.foundations.generated-subgroup]], [[grp.foundations.eg-residues-under-addition]].'
+- atom: grp.foundations.laws-of-exponents
+  citation: '[[grp.foundations.laws-of-exponents]], [[grp.foundations.order-of-element]], [[grp.foundations.subgroups-of-z]],
+    [[grp.foundations.generated-subgroup]], [[grp.foundations.eg-residues-under-addition]].'
+- atom: grp.foundations.order-of-element
+  citation: '[[grp.foundations.laws-of-exponents]], [[grp.foundations.order-of-element]], [[grp.foundations.subgroups-of-z]],
+    [[grp.foundations.generated-subgroup]], [[grp.foundations.eg-residues-under-addition]].'
+- atom: grp.foundations.subgroups-of-z
+  citation: '[[grp.foundations.laws-of-exponents]], [[grp.foundations.order-of-element]], [[grp.foundations.subgroups-of-z]],
+    [[grp.foundations.generated-subgroup]], [[grp.foundations.eg-residues-under-addition]].'
+legacy_target: grp.foundations.cyclic-classification
+references:
+- grp.foundations.eg-residues-under-addition
+- grp.foundations.generated-subgroup
+- grp.foundations.laws-of-exponents
+- grp.foundations.order-of-element
+- grp.foundations.subgroups-of-z
+annotations:
+  uses_note:
+  - '[[grp.foundations.laws-of-exponents]], [[grp.foundations.order-of-element]], [[grp.foundations.subgroups-of-z]],
+    [[grp.foundations.generated-subgroup]], [[grp.foundations.eg-residues-under-addition]].'
+  packaging:
+  - Direct; the description of $E$ takes the least positive element and divides by it.

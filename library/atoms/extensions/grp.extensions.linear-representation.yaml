@@ -1,0 +1,31 @@
+id: grp.extensions.linear-representation
+kind: definition
+cluster: extensions
+status: draft
+body: |-
+  **Definition (linear representation, and the words that go with it).** A *linear representation* of $G$ on a vector space $V$ over $F$ is a homomorphism of groups
+
+  $$\rho : G \to GL(V) .$$
+
+  So $\rho(e) = \mathrm{id}$ and $\rho(gh) = \rho(g)\rho(h)$ for all $g, h \in G$. Equivalently, it is an action of $G$ on the set $V$ ([[grp.actions.action]]) in which every element acts by a linear map: the action is $g \cdot v = \rho(g)v$. The *dimension* of the representation is $\dim V$. After a choice of basis of a space of finite dimension $n$, a representation is a homomorphism $G \to GL_n(F)$. We say "the representation $V$" when $\rho$ is understood, and "a representation over $F$" to name the field. The representation is *faithful* if $\rho$ is injective.
+
+  Let $(V, \rho)$ and $(V', \rho')$ be representations of $G$ over $F$.
+
+  1. *Invariant subspace.* A subspace $W \le V$ is *invariant* if $\rho(g)w \in W$ for all $g \in G$ and $w \in W$. Then each $\rho(g)$ restricts to a linear map $W \to W$, invertible because $\rho(g^{-1})$ restricts to its inverse, and $g \mapsto \rho(g)|_W$ is a representation of $G$ on $W$, a *subrepresentation* of $V$. The subspaces $0$ and $V$ are always invariant.
+  2. *Homomorphism.* A *homomorphism of representations* from $V$ to $V'$ is a linear map $T : V \to V'$ with $T\rho(g) = \rho'(g)T$ for every $g \in G$. An *isomorphism* is a bijective homomorphism; $V$ and $V'$ are *isomorphic*, written $V \cong V'$, if one exists. (The inverse of an isomorphism is again a homomorphism of representations, by [[grp.extensions.kernel-and-image-invariant]].)
+  3. *Irreducible.* $V$ is *irreducible* if $V \ne 0$ and the only invariant subspaces of $V$ are $0$ and $V$. It is *reducible* if $V \ne 0$ and $V$ is not irreducible. The zero space is neither.
+  4. *Direct sum.* The *direct sum* $V \oplus V'$ carries the representation $g \cdot (v, v') = (\rho(g)v, \rho'(g)v')$. Inside one representation $V$: if $U_1, \dots, U_k$ are invariant subspaces and $V = U_1 \oplus \dots \oplus U_k$ as vector spaces, we say $V$ is the direct sum of the subrepresentations $U_i$. An *invariant complement* of an invariant subspace $W$ is an invariant subspace $U$ with $V = W \oplus U$. The representation $V$ is *completely reducible* if it is a direct sum of irreducible subrepresentations; the zero space counts, as the sum of none.
+  5. *Fixed vectors.* $V^G = \lbrace v \in V : \rho(g)v = v \text{ for all } g \in G \rbrace$ is an invariant subspace, the space of *fixed vectors*.
+  6. *The trivial representation.* $V = F$ with $\rho(g) = \mathrm{id}$ for every $g$. More generally the *trivial action* of $G$ on a space is the one with $\rho(g) = \mathrm{id}$ for all $g$.
+  7. *Permutation representations.* Let $G$ act on a finite set $X$, and let $F^X$ be the space with a basis $(e_x)_{x \in X}$. Put $\rho(g)e_x = e_{g \cdot x}$ and extend linearly. Then $\rho(g)\rho(h)e_x = e_{g \cdot (h \cdot x)} = e_{(gh) \cdot x} = \rho(gh)e_x$ and $\rho(e) = \mathrm{id}$, so each $\rho(g)$ is invertible with inverse $\rho(g^{-1})$ and $\rho$ is a representation. On coordinates, $\rho(g)\big(\sum_x a_x e_x\big) = \sum_x a_x e_{g \cdot x} = \sum_x a_{g^{-1} \cdot x}\, e_x$: the coefficient that stood at $x$ now stands at $g \cdot x$.
+  8. *The regular representation.* For a finite group $G$, the *regular representation* is the permutation representation of $G$ acting on itself by left multiplication. Its space is written $F[G]$; it has the basis $(e_g)_{g \in G}$, dimension $|G|$, and $\rho(h)e_g = e_{hg}$. It is faithful: $\rho(h)e_e = e_h$, so $\rho(h) = \rho(h')$ forces $h = h'$. This is Cayley's theorem ([[grp.permutations.cayley]]) read on the basis vectors.
+
+  A one-dimensional representation is irreducible, because a space of dimension $1$ has no subspaces other than $0$ and itself.
+source:
+  path: lessons/groups/extensions/10-representations-and-maschke.md
+  first: 122
+  last: 141
+references:
+- grp.actions.action
+- grp.extensions.kernel-and-image-invariant
+- grp.permutations.cayley

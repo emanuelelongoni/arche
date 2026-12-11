@@ -1,0 +1,26 @@
+id: grp.classification.eg-orders-66-and-70
+kind: example
+cluster: classification
+status: draft
+body: |-
+  **Example (orders 66 and 70: four groups each).** The proof for order $30$ runs unchanged for $66 = 2 \cdot 3 \cdot 11$ and $70 = 2 \cdot 5 \cdot 7$, and the Sylow count is even easier.
+
+  *Order 66.* The number of subgroups of order $11$ divides $6$ and is $1$ modulo $11$, so it is $1$. So a subgroup $Q$ of order $11$ is normal, and with a subgroup $P$ of order $3$ it gives a subgroup $PQ$ of order $33$. The step that needs care is that $PQ$ is cyclic: in a group of order $33$ the subgroup of order $11$ is normal and an element of order $3$ has a twist $t$ with $t^3 \equiv 1 \pmod{11}$, and since $3$ does not divide $10 = 11 - 1$ the only solution is $t \equiv 1$, so the group is cyclic ([[grp.sylow.order-pq]]). The solutions of $t^2 \equiv 1 \pmod{33}$ are $1, 10, 23, 32$, and the groups are
+
+  $$C_{66}\ (t = 1), \qquad C_3 \times D_{11}\ (t = 10), \qquad C_{11} \times S_3\ (t = 23), \qquad D_{33}\ (t = 32),$$
+
+  with centres of orders $66, 3, 11, 1$ and with $1, 11, 3, 33$ involutions. For instance $10 \equiv 1 \pmod 3$ and $10 \equiv -1 \pmod{11}$, so an involution with twist $10$ fixes the part of order $3$ and inverts the part of order $11$.
+
+  *Order 70.* The number of subgroups of order $7$ divides $10$ and is $1$ modulo $7$, so it is $1$; the number of order $5$ divides $14$ and is $1$ modulo $5$, so it is also $1$. Their product is a subgroup of order $35$, cyclic because $5$ does not divide $6 = 7 - 1$. The solutions of $t^2 \equiv 1 \pmod{35}$ are $1, 6, 29, 34$, and the groups are
+
+  $$C_{70}\ (t = 1), \qquad C_5 \times D_7\ (t = 6), \qquad C_7 \times D_5\ (t = 29), \qquad D_{35}\ (t = 34),$$
+
+  with centres of orders $70, 5, 7, 1$ and with $1, 7, 5, 35$ involutions.
+
+  If $3$ divided $11 - 1$, or $5$ divided $7 - 1$, the subgroup of index $2$ could be a non-abelian group, and the theorem on a cyclic half would not cover every group of the order. That is what happens at order $42$, next.
+source:
+  path: lessons/groups/classification/09-order-30.md
+  first: 308
+  last: 324
+references:
+- grp.sylow.order-pq

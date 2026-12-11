@@ -1,0 +1,26 @@
+id: x.grp.linear.unitriangular-and-heisenberg.08.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **Answer.** Step (4).
+
+  A strictly upper triangular $n \times n$ matrix is nilpotent with $N^n = 0$, but $N^p$ need not vanish when $p < n$. For $p = 2$ and $n = 3$, $N = e_{12} + e_{23}$ has $N^2 = e_{13} \ne 0$, so by step (3) $g^2 = I + e_{13} \ne I$, and $g = I + N$ is a witness: it has order $4$, since $g^4 = I + N^4 = I$ by step (3) applied to $g^2$. Steps (2) and (3) are correct ([[grp.linear.orders-of-unipotent-matrices]]), and step (5) follows from (4). The argument does prove the statement when $n \le p$, because then $N^p$ is a product of at least $n$ factors from $\mathcal{N}_1$ and lies in $\mathcal{N}_n = 0$.
+source:
+  path: lessons/groups/linear/05-unitriangular-and-heisenberg.md
+  first: 783
+  last: 804
+solves: x.grp.linear.unitriangular-and-heisenberg.08
+techniques: []
+references:
+- grp.linear.false-unitriangular-has-exponent-p
+- grp.linear.orders-of-unipotent-matrices
+- x.grp.linear.gl-and-sl.15
+annotations:
+  technique_note:
+  - None from the registry. The flawed step is found by testing the smallest case where $n > p$. The binomial
+    expansion is made in steps (2) and (3) of the argument, which are correct; the solution makes no expansion
+    of its own, and takes $g^2 = I + N^2$ in the witness from step (3).
+  related_uses:
+  - The same confusion between "nilpotent" and "nilpotent of a given index" is behind [[grp.linear.false-unitriangular-has-exponent-p]];
+    the correct exponent is in [[x.grp.linear.gl-and-sl.15]].

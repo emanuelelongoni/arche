@@ -1,0 +1,19 @@
+id: grp.abelian.cauchy-abelian
+kind: statement
+cluster: abelian
+status: draft
+body: |-
+  **Theorem (Cauchy's theorem for abelian groups).** Let $G$ be a finite abelian group and $p$ a prime dividing $|G|$. Then $G$ has an element of order $p$, and so a subgroup of order $p$.
+
+  The theorem holds without the hypothesis that $G$ is abelian ([[grp.actions.cauchy]]), but that proof uses group actions, which this cluster does not assume. Both proofs below use commutativity.
+source:
+  path: lessons/groups/abelian/03-converse-of-lagrange.md
+  first: 137
+  last: 141
+references:
+- grp.actions.cauchy
+relations:
+- relation: specialises
+  target: grp.actions.cauchy
+  reason: It is Cauchy's theorem for abelian groups. It is proved here without group actions, because
+    grp.actions is not a dependency of this cluster.

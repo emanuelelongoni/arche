@@ -1,0 +1,42 @@
+id: x.grp.zoo.alternating-group-a4.15.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  The subgroups of order 3 are the Sylow 3-subgroups. Their number $n_3$ divides 4 and is 1 modulo 3 ([[grp.sylow.counting]]), so it is 1 or 4, and by hypothesis $n_3 = 4$. Let $\Sigma$ be the set of the four subgroups of order 3, and let $G$ act on $\Sigma$ by conjugation, $g \cdot P = g P g^{-1}$; this gives a homomorphism $\theta : G \to \mathrm{Sym}(\Sigma) \cong S_4$.
+
+  The Sylow 3-subgroups are all conjugate ([[grp.sylow.conjugacy]]), so the action is transitive, and by orbit–stabiliser the stabiliser of $P$, which is $N_G(P)$, has index 4, so order 3. It contains $P$, so $N_G(P) = P$. The kernel of $\theta$ is the set of elements normalising every member of $\Sigma$, that is the intersection of the four normalisers, which are the four subgroups of order 3 themselves. Two distinct subgroups of order 3 meet only in $e$, so the kernel is trivial and $\theta$ is injective.
+
+  So $\theta(G)$ is a subgroup of $S_4$ of order 12. By [[grp.zoo.a4-unique-subgroup-of-order-12-in-s4]] it is $A_4$, and $\theta$ is an isomorphism from $G$ onto $A_4$. $\blacksquare$
+
+  Conversely $A_4$ has four subgroups of order 3, so the condition characterises $A_4$ among groups of order 12.
+source:
+  path: lessons/groups/zoo/09-alternating-group-a4.md
+  first: 834
+  last: 853
+solves: x.grp.zoo.alternating-group-a4.15
+techniques:
+- atom: tech.act-by-conjugation-on-subgroups
+  citation: '[[tech.act-by-conjugation-on-subgroups]]: $G$ acts on its Sylow 3-subgroups, with the normaliser
+    as stabiliser. [[tech.identify-by-a-faithful-action-and-order]]: the action is faithful, so $G$ embeds
+    in $S_4$, and its order names the image.'
+- atom: tech.identify-by-a-faithful-action-and-order
+  citation: '[[tech.act-by-conjugation-on-subgroups]]: $G$ acts on its Sylow 3-subgroups, with the normaliser
+    as stabiliser. [[tech.identify-by-a-faithful-action-and-order]]: the action is faithful, so $G$ embeds
+    in $S_4$, and its order names the image.'
+references:
+- grp.sylow.conjugacy
+- grp.sylow.counting
+- grp.sylow.simple-of-order-60
+- grp.zoo.a4-unique-subgroup-of-order-12-in-s4
+- grp.zoo.s4
+- tech.act-by-conjugation-on-subgroups
+- tech.identify-by-a-faithful-action-and-order
+annotations:
+  technique_note:
+  - '[[tech.act-by-conjugation-on-subgroups]]: $G$ acts on its Sylow 3-subgroups, with the normaliser
+    as stabiliser. [[tech.identify-by-a-faithful-action-and-order]]: the action is faithful, so $G$ embeds
+    in $S_4$, and its order names the image.'
+  related_uses:
+  - The same argument identifies a simple group of order 60 with $A_5$ ([[grp.sylow.simple-of-order-60]])
+    and the rotation group of a cube with $S_4$ ([[grp.zoo.s4]]).

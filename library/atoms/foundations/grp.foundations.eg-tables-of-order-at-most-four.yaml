@@ -1,0 +1,25 @@
+id: grp.foundations.eg-tables-of-order-at-most-four
+kind: example
+cluster: foundations
+status: draft
+body: |-
+  **Example (every Latin square with an identity of order at most four is a group table).** Fill in every table on $n \le 4$ symbols whose first row and column copy the labels (so that the first symbol $e$ is an identity) and in which each row and each column lists every symbol once. Then check which are group tables.
+
+  *$n = 1$ and $n = 2$.* On one symbol there is one table, the trivial group. On $e, a$ the entry $aa$ cannot be $a$, which already stands in column $a$ (in row $e$), so $aa = e$: the table of the residues modulo $2$.
+
+  *$n = 3$, symbols $e, a, b$.* Row $a$ already has $a$ (in column $e$) and column $a$ already has $a$ (in row $e$), so $aa \in \lbrace e, b \rbrace$. If $aa = e$, then the last entry of row $a$ is $ab = b$, but $b$ already stands in column $b$ (row $e$). So $aa = b$, then $ab = e$, and the columns force $ba = e$ and $bb = a$. There is exactly one table, and renaming $e, a, b$ as $0, 1, 2$ turns it into the table of the residues modulo $3$.
+
+  *$n = 4$, symbols $e, a, b, c$.* As before, $aa \ne a$, so $aa \in \lbrace e, b, c \rbrace$.
+
+  - $aa = e$. Row $a$ needs $b, c$ in columns $b, c$; column $b$ already has $b$, so $ab = c$ and $ac = b$. Column $a$ needs $b, c$ in rows $b, c$; row $b$ already has $b$, so $ba = c$ and $ca = b$. The four entries left in rows $b, c$ and columns $b, c$ must use $e$ and $a$, which gives two tables: either $bb = cc = e$, $bc = cb = a$, or $bb = cc = a$, $bc = cb = e$.
+  - $aa = b$. Row $a$ needs $e, c$ in columns $b, c$; column $c$ already has $c$, so $ac = e$ and $ab = c$. Column $a$ needs $c, e$ in rows $b, c$; row $c$ already has $c$, so $ca = e$ and $ba = c$. Row $b$ needs $e, a$ in columns $b, c$; column $c$ already holds $e$ (in row $a$), so $bc = a$ and $bb = e$. Row $c$ then needs $a, b$ in columns $b, c$; column $b$ already holds $b$ and $c$, so $cb = a$ and $cc = b$. One table.
+  - $aa = c$. Exchanging the names $b$ and $c$ turns this case into the previous one, so it gives one table.
+
+  So there are four tables. Each is a group table after renaming. The first table with $aa = e$ is the table of the rectangle in [[grp.foundations.pair-residues-mod-4-and-rectangle]], with $a, b, c$ named $r, h, v$. The second is the table of the residues modulo $4$ with $e, b, a, c$ named $0, 1, 2, 3$ (here $b$ plays the part of $1$: $bb = a$, $bbb = ab = c$, $bbbb = cb = e$). The table with $aa = b$ is the residues modulo $4$ with $e, a, b, c$ named $0, 1, 2, 3$, and the table with $aa = c$ is the same with $e, a, c, b$ named $0, 1, 2, 3$. A renaming carries products to products, so it carries associativity across: a table that becomes a group table after renaming is itself associative (this is `grp.foundations.transport-of-structure` of the previous lesson). So for $n \le 4$ the row-and-column rule with an identity does produce only group tables. For $n = 5$ it does not: [[grp.foundations.false-latin-square-is-a-group-table]].
+source:
+  path: lessons/groups/foundations/03-first-consequences.md
+  first: 455
+  last: 469
+references:
+- grp.foundations.false-latin-square-is-a-group-table
+- grp.foundations.pair-residues-mod-4-and-rectangle

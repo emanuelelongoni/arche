@@ -1,0 +1,31 @@
+id: grp.abelian.divisible-structure
+kind: statement
+cluster: abelian
+status: draft
+body: |-
+  **Theorem (the structure of divisible groups).** Let $D$ be a divisible abelian group and $T = T(D)$ its torsion subgroup.
+
+  1. $T$ is divisible, $D = T \oplus E$ for a subgroup $E \cong D/T$ that is torsion-free and divisible, and $T$ is the internal direct sum of its primary components $D_p$, each of which is divisible.
+  2. $D$ is the internal direct sum of a family of subgroups each isomorphic to $\mathbb{Q}$ or to $\mathbb{Z}(p^\infty)$ for some prime $p$. So there are sets $I_0$ and $I_p$, one for each prime $p$, with
+
+  $$D \cong \mathbb{Q}^{(I_0)} \oplus \bigoplus_{p} \mathbb{Z}(p^\infty)^{(I_p)} .$$
+
+  3. In any such decomposition, the summands isomorphic to $\mathbb{Q}$ correspond to a basis of the $\mathbb{Q}$-vector space $D/T$, and the summands isomorphic to $\mathbb{Z}(p^\infty)$ to a basis of the $\mathbb{F}_p$-vector space $D[p]$. So if the number of summands of one kind is finite in one decomposition, it is the same finite number $r_0(D) = \dim_{\mathbb{Q}} D/T$, or $r_p(D) = \dim_{\mathbb{F}_p} D[p]$, in every decomposition. If $r_p(D)$ is finite, then $|D[p]| = p^{r_p(D)}$. If $r_p(D)$ is infinite, then $|D[p]| = r_p(D)$ because each vector has finite support in its basis.
+  4. Conversely, every group of the form in part 2 is divisible.
+
+  *Stated, not proved: infinite numbers of summands.* Any two bases of a vector space have the same cardinality, also when they are infinite. With that fact, which this library does not prove, part 3 holds for infinite numbers of summands too: the cardinals $r_0(D)$ and $r_p(D)$ are determined by $D$, and two divisible groups are isomorphic if and only if they have the same $r_0$ and the same $r_p$ for every prime $p$. For finite invariants the "if and only if" is proved below; no unit of this lesson rests on the infinite case, except the last claim of [[grp.abelian.eg-circle-and-nonzero-complex-numbers]], which says so.
+source:
+  path: lessons/groups/abelian/11-divisible.md
+  first: 260
+  last: 272
+references:
+- grp.abelian.eg-circle-and-nonzero-complex-numbers
+relations:
+- relation: uses
+  target: grp.order.basis-exists
+  reason: The summands isomorphic to Q come from a basis of D/T(D) over Q, and the Prüfer summands from
+    a basis of D[p] over the field with p elements.
+- relation: uses
+  target: grp.zoo.q-and-q-mod-z
+  reason: That theorem writes every divisible abelian group as a direct sum of copies of Q and of Prüfer
+    groups, the groups described here.

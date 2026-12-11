@@ -1,0 +1,41 @@
+id: x.grp.order.order-isomorphism.10.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** (subgroups, atoms, coatoms): $C_8$: $(4, 1, 1)$. $C_4 \times C_2$: $(8, 3, 3)$. $C_2^3$: $(16, 7, 7)$. $D_4$: $(10, 5, 3)$. $Q_8$: $(6, 1, 3)$.
+
+  In a group of order $8$, a subgroup covers $\lbrace e \rbrace$ iff it has order $2$ (a subgroup of order $4$ or $8$ contains an element of order $2$, hence a subgroup of order $2$, by Lagrange's theorem and [[grp.foundations.order-of-power]]), and is covered by $G$ iff it has order $4$ (a subgroup of order $2$ lies in a subgroup of order $4$ in each of these groups, as the lists show).
+
+  - $C_8 = \langle a \rangle$: $\lbrace e \rbrace, \langle a^4 \rangle, \langle a^2 \rangle, C_8$ ([[grp.order.subgroups-of-cyclic-as-divisors]]).
+  - $C_4 \times C_2 = \langle a \rangle \times \langle b \rangle$: order $2$: $\langle a^2 \rangle, \langle b \rangle, \langle a^2 b \rangle$, the three elements of order $2$; order $4$: $\langle a \rangle$, $\langle ab \rangle$ (the four elements of order $4$ give two cyclic subgroups) and $\lbrace e, a^2, b, a^2 b \rbrace$ (the only one with no element of order $4$); with $\lbrace e \rbrace$ and the group, $8$.
+  - $C_2^3$, a vector space over the field with two elements: $7$ subgroups of order $2$ (one per non-zero vector) and $7$ of order $4$ (each consists of $0$ and three non-zero vectors $u, v, u + v$; each such subgroup arises from $3$ of the $\binom{7}{2} = 21$ pairs $u, v$, giving $7$); with the two others, $16$.
+  - $D_4$: order $2$: $\langle r^2 \rangle$ and the four reflections; order $4$: $\langle r \rangle$, $\lbrace e, r^2, s, r^2 s \rbrace$, $\lbrace e, r^2, rs, r^3 s \rbrace$; $10$ in all ([[grp.zoo.d4]]).
+  - $Q_8$: order $2$: $\lbrace \pm 1 \rbrace$, as $-1$ is the only element of order $2$; order $4$: $\langle i \rangle$, $\langle j \rangle$, $\langle k \rangle$; $6$ in all ([[grp.zoo.q8]]).
+
+  The numbers of subgroups, $4, 8, 16, 10, 6$, are already all different, so no two of the posets are isomorphic (statement 6 of [[grp.order.isomorphism-invariants]]). By statement 3 of [[grp.order.maps-induced-on-subgroups]], isomorphic groups have isomorphic subgroup posets, so no two of the groups are isomorphic. In particular $D_4 \not\cong Q_8$ and $C_4 \times C_2 \not\cong C_2^3$. The atoms and coatoms tell apart $D_4$ and $Q_8$ even without counting all subgroups.
+source:
+  path: lessons/groups/order/05-order-isomorphism.md
+  first: 726
+  last: 749
+solves: x.grp.order.order-isomorphism.10
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.distinguish-by-an-invariant]].'
+references:
+- grp.classification.order-8
+- grp.foundations.order-of-power
+- grp.order.isomorphism-invariants
+- grp.order.maps-induced-on-subgroups
+- grp.order.subgroups-of-cyclic-as-divisors
+- grp.zoo.d4
+- grp.zoo.q8
+- lesson.grp.order.poset
+- tech.distinguish-by-an-invariant
+annotations:
+  technique_note:
+  - '[[tech.distinguish-by-an-invariant]].'
+  related_uses:
+  - The same five groups are told apart by counting elements of each order in [[grp.classification.order-8]].
+    The atoms and coatoms of $D_4$ and $Q_8$ show that neither subgroup poset is self-dual (Exercise 14
+    of [[lesson.grp.order.poset]]).

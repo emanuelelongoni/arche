@@ -1,0 +1,29 @@
+id: x.grp.extensions.extension-problem.04.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** Three self-equivalences, $x \mapsto x$, $x \mapsto 4x$ and $x \mapsto 7x$. Three homomorphisms, $n \mapsto 0$, $n \mapsto n$ and $n \mapsto 2n$.
+
+  A self-equivalence is a homomorphism $\theta \colon \mathbb{Z}/9 \to \mathbb{Z}/9$; it is fixed by $u = \theta(1)$, as $\theta(x) = ux$. It is bijective by [[grp.extensions.equivalence-is-isomorphism]], but the conditions decide $u$ anyway. $\theta \iota = \iota$ says $3un \equiv 3n \pmod 9$ for all $n$, that is $u \equiv 1 \pmod 3$. $\pi \theta = \pi$ says $ux \equiv x \pmod 3$ for all $x$, again $u \equiv 1 \pmod 3$. So $u \in \lbrace 1, 4, 7 \rbrace$. A homomorphism from $\mathbb{Z}/3$ is fixed by the image of $1$, which may be any element of $\mathbb{Z}/3$, because every element has order dividing $3$.
+
+  The two counts agree. That is no accident: for an abelian kernel the self-equivalences correspond to the functions $d \colon Q \to N$ with $d(xy) = d(x) + x \cdot d(y)$, which for a trivial action are the homomorphisms (Exercise 15). Here $\theta(x) = x + 3k x$ with $k \in \lbrace 0, 1, 2 \rbrace$, that is $x \mapsto x + \iota(k \cdot \pi(x))$.
+source:
+  path: lessons/groups/extensions/01-extension-problem.md
+  first: 490
+  last: 507
+solves: x.grp.extensions.extension-problem.04
+techniques:
+- atom: tech.pin-down-a-map-by-generator-images
+  citation: '[[tech.pin-down-a-map-by-generator-images]].'
+references:
+- grp.extensions.complements-and-h1
+- grp.extensions.equivalence-is-isomorphism
+- grp.homs.aut-of-cyclic
+- tech.pin-down-a-map-by-generator-images
+annotations:
+  technique_note:
+  - '[[tech.pin-down-a-map-by-generator-images]].'
+  related_uses:
+  - '[[grp.homs.aut-of-cyclic]]; [[grp.extensions.complements-and-h1]], where the same functions count
+    complements.'

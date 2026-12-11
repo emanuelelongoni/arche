@@ -1,0 +1,33 @@
+id: grp.actions.power-lands-in-subgroup.proof-pigeonhole-on-cosets
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof that a power lands in the subgroup.**
+
+  *Idea.* Among the $n + 1$ cosets $H, gH, \dots, g^nH$ two coincide. For the second claim, the image of $g$ in $G/N$ has order dividing $n!$.
+
+  The $n + 1$ cosets $g^iH$ with $0 \le i \le n$ lie among the $n$ left cosets of $H$, so two of them are equal: $g^iH = g^jH$ with $0 \le i < j \le n$. Then $g^{-i}g^j = g^{j-i} \in H$, and $k = j - i$ satisfies $1 \le k \le n$.
+
+  Let $N$ be the core of $H$. By part 2 of [[grp.actions.n-factorial]] the group $G/N$ has order $[G : N]$ dividing $n!$. By Lagrange's theorem ([[grp.cosets.lagrange]]) the order of the element $gN$ divides $|G/N|$, hence divides $n!$, so $(gN)^{n!} = g^{n!}N = N$, that is, $g^{n!} \in N$. $\blacksquare$
+
+
+  The first part does not need the core and gives a smaller exponent, but one that depends on $g$; the second gives one exponent, $n!$, that works for every $g$ at once, because it passes through a normal subgroup.
+source:
+  path: lessons/groups/actions/05-n-factorial.md
+  first: 306
+  last: 319
+cited_uses:
+- atom: grp.actions.n-factorial
+  citation: '[[grp.actions.n-factorial]], [[grp.cosets.lagrange]] (in $G/N$).'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.actions.n-factorial]], [[grp.cosets.lagrange]] (in $G/N$).'
+legacy_target: grp.actions.power-lands-in-subgroup
+references:
+- grp.actions.n-factorial
+- grp.cosets.lagrange
+annotations:
+  uses_note:
+  - '[[grp.actions.n-factorial]], [[grp.cosets.lagrange]] (in $G/N$).'
+  packaging:
+  - Direct; the first part is a pigeonhole argument.

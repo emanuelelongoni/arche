@@ -1,0 +1,41 @@
+id: grp.order.pair-c12-and-two-subsets
+kind: comparison
+cluster: order
+status: draft
+body: |-
+  **Two matchings that keep the order.**
+
+  *Case 1: the subgroups of $C_{12}$ and the divisors of $12$.* Let $C_{12} = \langle a \rangle$. It has exactly one subgroup of each order $d$ dividing $12$, namely $\langle a^{12/d} \rangle$ ([[grp.foundations.subgroups-of-cyclic]]):
+
+  $$\lbrace e \rbrace,\quad \langle a^6 \rangle,\quad \langle a^4 \rangle,\quad \langle a^3 \rangle,\quad \langle a^2 \rangle,\quad C_{12},$$
+
+  of orders $1, 2, 3, 4, 6, 12$. The covers among them (one subgroup inside another with none strictly between) are
+
+  $$\lbrace e \rbrace \subset \langle a^6 \rangle,\ \ \lbrace e \rbrace \subset \langle a^4 \rangle,\ \ \langle a^6 \rangle \subset \langle a^3 \rangle,\ \ \langle a^6 \rangle \subset \langle a^2 \rangle,\ \ \langle a^4 \rangle \subset \langle a^2 \rangle,\ \ \langle a^3 \rangle \subset C_{12},\ \ \langle a^2 \rangle \subset C_{12} .$$
+
+  The covers in $D(12)$ are $1 \mid 2$, $1 \mid 3$, $2 \mid 4$, $2 \mid 6$, $3 \mid 6$, $4 \mid 12$, $6 \mid 12$. Sending each subgroup to its order carries the first list onto the second, cover for cover.
+
+  *Case 2: the subsets of $\lbrace a, b \rbrace$ and the divisors of $15$.* Match
+
+  $$\varnothing \mapsto 1, \qquad \lbrace a \rbrace \mapsto 3, \qquad \lbrace b \rbrace \mapsto 5, \qquad \lbrace a, b \rbrace \mapsto 15 .$$
+
+  Inclusion among the four subsets: $\varnothing$ lies in all four, $\lbrace a \rbrace$ and $\lbrace b \rbrace$ lie in $\lbrace a, b \rbrace$, and $\lbrace a \rbrace$, $\lbrace b \rbrace$ are incomparable. Divisibility among $1, 3, 5, 15$: $1$ divides all four, $3$ and $5$ divide $15$, and $3 \nmid 5$, $5 \nmid 3$. So for all sixteen pairs $(A, B)$ of subsets, $A \subseteq B$ exactly when the number matched with $A$ divides the number matched with $B$.
+
+  **Prompt.** In each case the matching is a bijection. What does it do to the order, and in which direction? Is there a second bijection with the same property? What could go wrong if one asked only that $x \le y$ imply that the image of $x$ lies below the image of $y$?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  In both cases the bijection carries the order both ways: $x \le y$ holds exactly when the images satisfy the same relation. So the Hasse diagram of one poset, with its labels replaced, is the Hasse diagram of the other: a square standing on a corner in Case 2, and in Case 1 two such squares sharing an edge ($1, 2, 3, 6$ and $2, 4, 6, 12$). Such a bijection is an *order isomorphism*.
+
+  The second question has different answers. In Case 2, $\lbrace a \rbrace \mapsto 5$, $\lbrace b \rbrace \mapsto 3$ also works, and these two are the only ones: the empty set must go to $1$, the only element below everything, and $\lbrace a, b \rbrace$ to $15$, the only element above everything. In Case 1 there is only one. Any bijection that carries the order both ways also carries covers to covers, and the least and greatest elements to the least and greatest. So it sends $1$ to $\lbrace e \rbrace$ and $12$ to $C_{12}$. Apart from $1$, the element $2$ is the only element of $D(12)$ covered by two elements ($4$ and $6$), and apart from $\lbrace e \rbrace$ the subgroup of order $2$ is the only subgroup covered by two subgroups; so $2$ goes to $\langle a^6 \rangle$. Then $3$, the remaining element covering $1$, goes to $\langle a^4 \rangle$, and $4$ and $6$, told apart by whether they lie above $3$, are forced too. So the number of such bijections from a poset to itself measures its symmetry: $1$ for $D(12)$, $2$ for $\mathcal{P}(\lbrace a, b \rbrace)$.
+
+  One direction is not enough. The bijection $\varnothing \mapsto 1$, $\lbrace a \rbrace \mapsto 2$, $\lbrace b \rbrace \mapsto 4$, $\lbrace a, b \rbrace \mapsto 8$ onto $D(8)$ satisfies "$A \subseteq B$ implies that the image of $A$ divides the image of $B$", but $2 \mid 4$ while $\lbrace a \rbrace \not\subseteq \lbrace b \rbrace$. A square and a chain of four are different shapes, and a map that is required to carry the order in one direction only can join them.
+
+  </details>
+source:
+  path: lessons/groups/order/05-order-isomorphism.md
+  first: 144
+  last: 175
+references:
+- grp.foundations.subgroups-of-cyclic

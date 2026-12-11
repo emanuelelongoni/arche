@@ -1,0 +1,37 @@
+id: x.grp.solvable.mixed-sheet.04.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  **Answer.** $SL_2(\mathbb{F}_3)$: one, $\lbrace \pm I \rbrace$, of order $2$. $C_3 \times S_3$: two, $C_3 \times 1$ and $1 \times A_3$, both of order $3$. $C_2 \times A_4$: two, $C_2 \times 1$ of order $2$ and $1 \times V_4$ of order $4$.
+
+  All three groups are solvable, so every minimal normal subgroup is an elementary abelian $p$-group ([[grp.solvable.minimal-normal-elementary-abelian]]), and every non-trivial normal subgroup contains one.
+
+  *$SL_2(\mathbb{F}_3)$.* Its normal subgroups are $1$, $\lbrace \pm I \rbrace$, $Q$ and the whole group ([[grp.solvable.eg-solvable-not-supersolvable-of-order-24]]); they form a chain, and the smallest non-trivial one is $\lbrace \pm I \rbrace$.
+
+  *$C_3 \times S_3$.* Write $C_3 = \langle c \rangle$ and $a = (1\,2\,3)$. A normal subgroup of order $2$ would be central, since conjugation fixes its only non-identity element; but the centre is $C_3 \times Z(S_3) = C_3 \times 1$, which has no element of order $2$. So a minimal normal subgroup is a $3$-group, and it lies in $P = C_3 \times A_3$, the normal Sylow $3$-subgroup, which contains every $3$-element. $P$ is not minimal, since it contains $C_3 \times 1$, which is normal. So the minimal normal subgroups have order $3$. $P$ has four subgroups of order $3$: $\langle (c, e) \rangle$, $\langle (e, a) \rangle$, $\langle (c, a) \rangle$, $\langle (c, a^2) \rangle$. The first two are normal ($c$ is central; $A_3$ is normal in $S_3$). Conjugation by $(e, (1\,2))$ fixes $c$ and sends $a$ to $a^{-1}$, so it sends $(c, a)$ to $(c, a^2)$, and the last two are not normal.
+
+  *$C_2 \times A_4$.* Write $C_2 = \lbrace 0, 1 \rbrace$ additively. The elements of order $3$ are the $(0, g)$ with $g$ a $3$-cycle, and the conjugacy class of $(0, g)$ is $\lbrace 0 \rbrace$ times the class of $g$ in $A_4$, which has $4$ elements ([[grp.zoo.a4]]). A normal subgroup of order $3$ would contain the whole class of its generator, so there is none. The elements of $2$-power order are the $(z, v)$ with $v \in V_4$; they form a normal subgroup $O = C_2 \times V_4$, elementary abelian of order $8$, and every normal $2$-subgroup lies in $O$. Order $2$: the centre is $C_2 \times Z(A_4) = C_2 \times 1$, so $C_2 \times 1$ is the only normal subgroup of order $2$. Order $4$: a normal subgroup $W$ of order $4$ that does not contain $C_2 \times 1$ meets $1 \times V_4$ in a subgroup of order at least $2$, because $O/(1 \times V_4)$ has order $2$. If $W = 1 \times V_4$, it is normal. Otherwise $W \cap (1 \times V_4) = \lbrace (0, e), (0, v) \rbrace$ for one double transposition $v$, and this intersection would be normal in $G$; but conjugation by a $3$-cycle moves $v$. So $1 \times V_4$ is the only one. $O$ itself contains $C_2 \times 1$, so it is not minimal.
+
+  In the language of [[grp.solvable.minimal-normal-irreducible-action]], $O$ is a $3$-dimensional vector space over $\mathbb{F}_2$ on which $A_4$ acts, and its minimal normal subgroups are the irreducible invariant subspaces: a trivial line and the $2$-dimensional space $V_4$, on which an element of order $3$ has no fixed non-zero vector.
+source:
+  path: lessons/groups/solvable/10-mixed-sheet.md
+  first: 316
+  last: 339
+solves: x.grp.solvable.mixed-sheet.04
+techniques:
+- atom: tech.do-linear-algebra-over-fp
+  citation: '[[tech.do-linear-algebra-over-fp]] for $C_2 \times A_4$.'
+references:
+- grp.solvable.eg-minimal-normal-subgroups-of-s4-and-a4
+- grp.solvable.eg-solvable-not-supersolvable-of-order-24
+- grp.solvable.minimal-normal-elementary-abelian
+- grp.solvable.minimal-normal-irreducible-action
+- grp.solvable.pair-v4-in-s4-and-c7-in-affine-group
+- grp.zoo.a4
+- tech.do-linear-algebra-over-fp
+annotations:
+  technique_note:
+  - '[[tech.do-linear-algebra-over-fp]] for $C_2 \times A_4$.'
+  related_uses:
+  - '[[grp.solvable.eg-minimal-normal-subgroups-of-s4-and-a4]]; [[grp.solvable.pair-v4-in-s4-and-c7-in-affine-group]].'

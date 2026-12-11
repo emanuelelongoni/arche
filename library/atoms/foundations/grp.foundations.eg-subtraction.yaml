@@ -1,0 +1,24 @@
+id: grp.foundations.eg-subtraction
+kind: example
+cluster: foundations
+status: draft
+body: '**Example (subtraction).** Subtraction $(a, b) \mapsto a - b$ is a binary operation on $\mathbb{Z}$
+  (it is not one on $\mathbb{N}$, since $1 - 2 \notin \mathbb{N}$). It is not associative: $(1 - 1) -
+  1 = -1$ and $1 - (1 - 1) = 1$. It is not commutative: $1 - 2 \ne 2 - 1$. The element $0$ is right neutral,
+  since $a - 0 = a$, and it is not left neutral, since $0 - 1 = -1$. There is no left neutral element
+  at all: $l - a = a$ for every $a$ would give $l = 0$ (at $a = 0$) and then $-1 = 1$ (at $a = 1$).'
+source:
+  path: lessons/groups/foundations/01-binary-operations.md
+  first: 348
+  last: 350
+references: []
+relations:
+- relation: example-of
+  target: grp.foundations.operation
+  reason: Subtracting two integers always gives an integer.
+- relation: non-example-of
+  target: grp.foundations.associativity
+  reason: (1 − 1) − 1 = −1, whereas 1 − (1 − 1) = 1.
+- relation: non-example-of
+  target: grp.foundations.commutative-operation
+  reason: 1 − 2 and 2 − 1 are distinct.

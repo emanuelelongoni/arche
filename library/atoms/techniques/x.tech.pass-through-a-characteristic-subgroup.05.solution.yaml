@@ -1,0 +1,35 @@
+id: x.tech.pass-through-a-characteristic-subgroup.05.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* $P$ itself is not normal: $S_4$ has $3$ Sylow $2$-subgroups. "The largest normal subgroup of $G$ inside a given subgroup" is the core of that subgroup, the intersection of all its conjugates. A normal subgroup of $S_4$ inside $P$ can also be produced by the move of this lesson ($V_4$ is characteristic in the normal subgroup $A_4$), but that alone does not show it is the largest.
+
+  **Answer.** $V_4$.
+
+  The Sylow $2$-subgroups of $S_4$ have order $8$ and are the conjugates of $P$ ([[grp.sylow.conjugacy]]). Their number divides $3$, and it is greater than $1$, since $c_{(1\,2)}$ carries the Sylow $2$-subgroup $\langle (1\,2\,3\,4), (1\,3) \rangle$ to a different one, $\langle (1\,3\,4\,2), (2\,3) \rangle$, which contains the transposition $(2\,3)$ that the first does not. So there are $3$, and the largest normal subgroup of $S_4$ inside $P$ is their intersection $C$ ([[grp.cosets.core]]). $V_4$ is a normal $2$-subgroup of $S_4$, so it lies in every Sylow $2$-subgroup ([[grp.sylow.p-core]]), and $V_4 \le C$. Two different subgroups of order $8$ meet in a subgroup of order at most $4$, so $|C| \le 4$. Hence $C = V_4$.
+
+  *A route without conjugates of $P$.* Let $K \le P$ be normal in $S_4$, so $|K|$ divides $8$. A normal subgroup contains the whole conjugacy class of each of its elements, and in $S_4$ conjugacy classes are cycle types. If $K$ contained a transposition it would contain all $6$, which generate $S_4$; if it contained a $4$-cycle it would contain all $6$ of them and their squares, the $3$ elements of $V_4$ other than $e$, so at least $10$ elements. Both are impossible, so $K$ has no odd permutation and $K \le P \cap A_4$. Now $P \not\le A_4$, since $8$ does not divide $12$, so $|P \cap A_4|$ is a proper divisor of $8$; and $|P A_4| = 8 \cdot 12 / |P \cap A_4|$ is at most $24$ ([[grp.cosets.product-formula]]), so $|P \cap A_4| = 4$. By the first worked instance $V_4$ is the only subgroup of $A_4$ of order $4$, so $P \cap A_4 = V_4$ and $K \le V_4$. Here the conjugates are the shorter route.
+source:
+  path: lessons/techniques/pass-through-a-characteristic-subgroup.md
+  first: 329
+  last: 348
+solves: x.tech.pass-through-a-characteristic-subgroup.05
+techniques:
+- atom: tech.combine-all-conjugates
+  citation: '[[tech.combine-all-conjugates]]; the second route uses none from the registry, only conjugacy
+    classes and orders.'
+references:
+- grp.actions.coset-action
+- grp.cosets.core
+- grp.cosets.product-formula
+- grp.sylow.conjugacy
+- grp.sylow.p-core
+- tech.combine-all-conjugates
+annotations:
+  technique_note:
+  - '[[tech.combine-all-conjugates]]; the second route uses none from the registry, only conjugacy classes
+    and orders.'
+  related_uses:
+  - '[[grp.cosets.core]]; [[grp.actions.coset-action]], where the core is the kernel of the action on
+    cosets; [[grp.sylow.p-core]], where this intersection is $O_2(S_4)$.'

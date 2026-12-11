@@ -1,0 +1,46 @@
+id: x.grp.products.semidirect-isomorphism-criterion.13.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  There are such examples. Take $N = S_4$ and $H = \lbrace e, c \rbrace$ of order $2$, with
+
+  $$\varphi_c = \text{conjugation by } \sigma = (1\,2), \qquad \psi_c = \text{conjugation by } \rho = (1\,2)(3\,4) .$$
+
+  *Both are injective homomorphisms.* $\sigma^2 = \rho^2 = e$, so $c \mapsto \sigma$ and $c \mapsto \rho$ are homomorphisms $H \to S_4$, and composing with $n \mapsto c_n$ gives $\varphi$ and $\psi$. Neither $\sigma$ nor $\rho$ is central, so $\varphi_c$ and $\psi_c$ are not the identity.
+
+  *Both products are $S_4 \times C_2$.* By part 1 of [[grp.products.inner-action-gives-direct-product]], applied with $t(c) = \sigma$ and with $t(c) = \rho$.
+
+  *They are not equivalent.* $\operatorname{Aut}(H)$ is trivial, so $\varphi \sim \psi$ would mean $c_\rho = \alpha\, c_\sigma\, \alpha^{-1}$ for some $\alpha \in \operatorname{Aut}(S_4)$. For any automorphism $\alpha$ and any $n$, $\alpha\, c_n\, \alpha^{-1} = c_{\alpha(n)}$, since $\alpha(n\, \alpha^{-1}(m)\, n^{-1}) = \alpha(n)\, m\, \alpha(n)^{-1}$. So $c_\rho = c_{\alpha(\sigma)}$, and as $Z(S_4)$ is trivial, $\rho = \alpha(\sigma)$. But an automorphism carries the centraliser of $\sigma$ onto the centraliser of $\alpha(\sigma)$, and these have different orders: the centraliser of $(1\,2)$ in $S_4$ is $\lbrace e, (1\,2), (3\,4), (1\,2)(3\,4) \rbrace$, of order $4$, while that of $(1\,2)(3\,4)$ has order $8$ (the class of $(1\,2)$ has $6$ elements and that of $(1\,2)(3\,4)$ has $3$, and the centraliser has order $24$ divided by the size of the class).
+
+  Other answers: any $N$ with trivial centre that has two involutions not related by an automorphism, for instance $N = S_3 \times S_3$ with $(\tau, e)$ and $(\tau, \tau)$.
+source:
+  path: lessons/groups/products/12-semidirect-isomorphism-criterion.md
+  first: 865
+  last: 888
+solves: x.grp.products.semidirect-isomorphism-criterion.13
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.shear-the-complement]]; [[tech.distinguish-by-an-invariant]] for the two involutions;
+    [[tech.search-the-small-groups-first]].'
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.shear-the-complement]]; [[tech.distinguish-by-an-invariant]] for the two involutions;
+    [[tech.search-the-small-groups-first]].'
+- atom: tech.shear-the-complement
+  citation: '[[tech.shear-the-complement]]; [[tech.distinguish-by-an-invariant]] for the two involutions;
+    [[tech.search-the-small-groups-first]].'
+references:
+- grp.homs.automorphisms-permute-classes
+- grp.products.false-isomorphic-forces-equivalent-actions
+- grp.products.inner-action-gives-direct-product
+- grp.zoo.s4-cycle-types
+- tech.distinguish-by-an-invariant
+- tech.search-the-small-groups-first
+- tech.shear-the-complement
+annotations:
+  technique_note:
+  - '[[tech.shear-the-complement]]; [[tech.distinguish-by-an-invariant]] for the two involutions; [[tech.search-the-small-groups-first]].'
+  related_uses:
+  - The witness of [[grp.products.false-isomorphic-forces-equivalent-actions]] has one of its two actions
+    trivial; class sizes in $S_4$ are in [[grp.zoo.s4-cycle-types]]; centraliser orders as invariants
+    under automorphisms are [[grp.homs.automorphisms-permute-classes]].

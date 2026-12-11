@@ -1,0 +1,15 @@
+id: grp.order.false-class-of-identity-is-subgroup.witness
+kind: witness
+cluster: order
+status: draft
+body: |-
+  $C_3 = \lbrace e, a, a^2 \rbrace$ with the partition into blocks $\lbrace e, a \rbrace$ and $\lbrace a^2 \rbrace$. The class of $e$ is $\lbrace e, a \rbrace$, which is not closed under products: $a \cdot a = a^2$. No smaller group will do: a group of order $1$ has one partition, and on a group of order $2$ the class of $e$ is $\lbrace e \rbrace$ or the whole group, both subgroups.
+
+  *Where the argument fails.* An equivalence relation on a group is a relation on its underlying set, and nothing ties it to the multiplication. The class of $e$ is a subgroup when the relation is compatible with multiplication on one side, $x \sim y \Rightarrow gx \sim gy$; then it is $\sim_H$ for $H$ the class of $e$. With compatibility on both sides the class of $e$ is a normal subgroup ([[grp.order.congruence-on-group]]).
+source:
+  path: lessons/groups/order/02-equivalence-and-partition.md
+  first: 397
+  last: 405
+refutes: grp.order.false-class-of-identity-is-subgroup
+references:
+- grp.order.congruence-on-group

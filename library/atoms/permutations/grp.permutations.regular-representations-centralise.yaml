@@ -1,0 +1,23 @@
+id: grp.permutations.regular-representations-centralise
+kind: statement
+cluster: permutations
+status: draft
+body: |-
+  **Theorem (left and right translations centralise each other).** For every group $G$:
+
+  1. $\lambda(g)\rho(h) = \rho(h)\lambda(g)$ for all $g, h \in G$;
+  2. the centraliser of $\lambda(G)$ in $\mathrm{Sym}(G)$ is $\rho(G)$;
+  3. the centraliser of $\rho(G)$ in $\mathrm{Sym}(G)$ is $\lambda(G)$.
+
+  Moreover, the inversion map $\iota(x) = x^{-1}$ is a permutation of $G$ with $\iota\,\lambda(g)\,\iota^{-1} = \rho(g)$ for every $g$, so $\lambda(G)$ and $\rho(G)$ are conjugate subgroups of $\mathrm{Sym}(G)$.
+source:
+  path: lessons/groups/permutations/07-cayley.md
+  first: 137
+  last: 145
+references: []
+relations:
+- relation: illuminates
+  target: grp.products.holomorph-as-normaliser
+  reason: The right translations, which centralise the left ones, and the automorphisms of G both normalise
+    lambda(G) in Sym(G) (Exercise 12); the holomorph theorem says that together with lambda(G) they give
+    the whole normaliser.

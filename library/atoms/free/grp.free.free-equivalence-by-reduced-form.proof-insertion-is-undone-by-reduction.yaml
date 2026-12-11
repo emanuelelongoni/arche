@@ -1,0 +1,37 @@
+id: grp.free.free-equivalence-by-reduced-form.proof-insertion-is-undone-by-reduction
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof that the reduced form decides free equivalence.**
+
+  *Idea.* A removal does not change the reduced form, since the reduced form of the shorter word lies below the longer one too; an insertion is a removal read backwards. So the reduced form is constant on each class.
+
+  *One step.* Let $v$ come from $u$ by a removal step, so $v \le u$. Then $\rho(v) \le v \le u$, so $\rho(v)$ is a reduced word below $u$, and by [[grp.free.reduced-words]] it is $\rho(u)$. If instead $v$ comes from $u$ by an insertion step, then $u$ comes from $v$ by a removal step, and again $\rho(u) = \rho(v)$.
+
+  *2.* If $u \sim v$, apply the one-step fact along a list of steps from $u$ to $v$: $\rho(u) = \rho(v)$. Conversely, if $\rho(u) = \rho(v)$, then $u \sim \rho(u)$ and $\rho(v) \sim v$, because a word is freely equivalent to every reduction of it ([[grp.free.free-equivalence]]); so $u \sim v$ by transitivity.
+
+  *1.* If $w \sim \mu$ with $\mu$ reduced, then $\rho(w) = \rho(\mu) = \mu$ by statement 2 and [[grp.free.reduced-words]], so $\mu = \rho(w) \le w$.
+
+  *3.* Let $E$ be a class and $w \in E$. Then $\rho(w) \sim w$, so $\rho(w) \in E$, and it is reduced. If $\mu \in E$ is reduced, then $\mu \sim w$, so $\mu \le w$ by statement 1, and $\mu = \rho(w)$ by [[grp.free.reduced-words]]. So $\mu_E = \rho(w)$ is the only reduced word in $E$, and it does not depend on the choice of $w$. Statement 1 gives $\mu_E \le w$ for every $w \in E$. By [[grp.free.reduction-order]] (statement 2), $\ell(\mu_E) \le \ell(w)$, with equality only if $w = \mu_E$; so $\mu_E$ is the unique shortest word of $E$. Finally, deleting inverse pairs from $w$ in any order until none is left ends, by [[grp.free.reduction-order]] (statement 4), at a reduced word below $w$, which is $\rho(w) = \mu_E$. $\blacksquare$
+source:
+  path: lessons/groups/free/03-reduced-words.md
+  first: 348
+  last: 363
+cited_uses:
+- atom: grp.free.free-equivalence
+  citation: '[[grp.free.reduced-words]], [[grp.free.free-equivalence]], [[grp.free.reduction-order]].'
+- atom: grp.free.reduced-words
+  citation: '[[grp.free.reduced-words]], [[grp.free.free-equivalence]], [[grp.free.reduction-order]].'
+- atom: grp.free.reduction-order
+  citation: '[[grp.free.reduced-words]], [[grp.free.free-equivalence]], [[grp.free.reduction-order]].'
+legacy_target: grp.free.free-equivalence-by-reduced-form
+references:
+- grp.free.free-equivalence
+- grp.free.reduced-words
+- grp.free.reduction-order
+annotations:
+  uses_note:
+  - '[[grp.free.reduced-words]], [[grp.free.free-equivalence]], [[grp.free.reduction-order]].'
+  packaging:
+  - 'Direct: the reduced form is an invariant of each step, so of each class.'

@@ -1,0 +1,32 @@
+id: x.tech.compare-sizes-to-force-equality.15.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* The product has the shape of a telescoping product if $g$ is written as $a^{-1}\alpha(a)$. The hypothesis that $\alpha$ fixes only $e$ makes $a \mapsto a^{-1}\alpha(a)$ injective, and finiteness then makes every $g$ of that form.
+
+  *Every element is $a^{-1}\alpha(a)$.* If $a^{-1}\alpha(a) = b^{-1}\alpha(b)$, then $b a^{-1} = \alpha(b)\alpha(a)^{-1} = \alpha(b a^{-1})$, so $b a^{-1} = e$. The map $a \mapsto a^{-1}\alpha(a)$ is injective from the finite set $G$ to itself, hence surjective.
+
+  *The telescoping.* Let $g = a^{-1}\alpha(a)$. Since $\alpha^i$ is a homomorphism, $\alpha^i(g) = \alpha^i(a)^{-1}\alpha^{i+1}(a)$. So
+
+  $$g\,\alpha(g) \cdots \alpha^{n-1}(g) = a^{-1}\alpha(a)\cdot\alpha(a)^{-1}\alpha^2(a) \cdots \alpha^{n-1}(a)^{-1}\alpha^n(a) = a^{-1}\alpha^n(a) = a^{-1} a = e.$$
+
+  For $n = 2$ the identity says $g\,\alpha(g) = e$, so $\alpha(g) = g^{-1}$: this is the second statement of [[tech.compare-sizes-to-force-equality.eg-fixed-point-free-automorphism]]. For $G = \mathbb{Z}/7$ and $\alpha(x) = 2x$, with $n = 3$, it reads $x + 2x + 4x = 7x = 0$.
+source:
+  path: lessons/techniques/compare-sizes-to-force-equality.md
+  first: 545
+  last: 568
+solves: x.tech.compare-sizes-to-force-equality.15
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.compare-sizes-to-force-equality]].'
+references:
+- grp.homs.eg-fixed-point-free
+- grp.homs.fixed-point-free-automorphism
+- tech.compare-sizes-to-force-equality
+- tech.compare-sizes-to-force-equality.eg-fixed-point-free-automorphism
+annotations:
+  technique_note:
+  - '[[tech.compare-sizes-to-force-equality]].'
+  related_uses:
+  - '[[grp.homs.fixed-point-free-automorphism]]; [[grp.homs.eg-fixed-point-free]].'

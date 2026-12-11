@@ -1,0 +1,35 @@
+id: x.grp.permutations.cayley.19.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answer.** (a) False. (b) True.
+
+  (a) Conjugation in $S_6$ preserves cycle type ([[grp.permutations.conjugacy-is-cycle-type]]), so a conjugate of $T$ contains elements of cycle type $2\,1^4$, the conjugates of $(1\,2)$. The elements of order $2$ in $\lambda(S_3)$ have cycle type $2^3$ ([[grp.permutations.cycle-type-of-a-translation]]), and its other elements have types $1^6$ and $3^2$. So no conjugate of $T$ equals $\lambda(S_3)$, although the two are isomorphic. Equivalently, every element of $uTu^{-1}$ fixes the same three points $u(4),u(5),u(6)$, whereas each non-identity left translation fixes no point.
+
+  (b) The inversion map $\iota$, read through the labelling, is a permutation of $\lbrace 1, \dots, 6 \rbrace$, and $\iota\,\lambda(g)\,\iota^{-1} = \rho(g)$ for every $g$ ([[grp.permutations.regular-representations-centralise]]). So $\iota\,\lambda(S_3)\,\iota^{-1} = \rho(S_3)$. With the labelling of the example, $\iota$ swaps the labels of $(1\,2\,3)$ and $(1\,3\,2)$ and fixes the others, so $\iota = (2\,3)$.
+source:
+  path: lessons/groups/permutations/07-cayley.md
+  first: 900
+  last: 920
+solves: x.grp.permutations.cayley.19
+techniques:
+- atom: tech.transport-structure-along-an-isomorphism
+  citation: '[[tech.transport-structure-along-an-isomorphism]] in (b): the inversion map carries one image
+    to the other.'
+references:
+- grp.permutations.aut-of-sn
+- grp.permutations.conjugacy-is-cycle-type
+- grp.permutations.cycle-type-of-a-translation
+- grp.permutations.false-isomorphic-subgroups-of-sn-are-conjugate
+- grp.permutations.regular-representations-centralise
+- lesson.grp.permutations.transitive-groups
+- tech.transport-structure-along-an-isomorphism
+annotations:
+  technique_note:
+  - '[[tech.transport-structure-along-an-isomorphism]] in (b): the inversion map carries one image to
+    the other.'
+  related_uses:
+  - '[[grp.permutations.false-isomorphic-subgroups-of-sn-are-conjugate]]; [[lesson.grp.permutations.transitive-groups]],
+    where transitivity separates the two kinds of copy; [[grp.permutations.aut-of-sn]], where an automorphism
+    of $S_6$ that is not inner exchanges two kinds of subgroup isomorphic to $S_5$.'

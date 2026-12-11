@@ -1,0 +1,26 @@
+id: grp.homs.first-isomorphism.proof-transport-from-the-image.comparison
+kind: comparison
+cluster: homomorphisms
+status: draft
+body: |-
+  **Comparing the three proofs.** All three pass through the equivalence $f(a) = f(b) \iff aK = bK$, so none of them is independent of the others at that point. They differ in what they take as given and in what they leave for the reader to see.
+
+  - Proof A takes the group $G/K$ as given and checks one explicit map. Its merit is that it shows where each property comes from: well defined and injective are the two directions of $(\ast)$, and the homomorphism property is the homomorphism property of $f$. Every statement of the form "this rule on cosets is an isomorphism" can be proved in this way, and the well-definedness check is the step most often forgotten ([[grp.homs.false-any-rule-on-cosets]]).
+  - Proof B separates the two directions. The half of $(\ast)$ that gives a well-defined homomorphism needs only $N \subseteq K$ and is stated once and for all in the universal property; the other half, injectivity, is where $N = K$ enters. The gain is reuse: the induced map on $G/N$ for $N$ smaller than the kernel is what proves the third isomorphism theorem ([[grp.homs.third-isomorphism]]) and gives maps between quotients (Exercise 8). This proof carries over word for word to rings, vector spaces and modules, where the quotient has the same universal property.
+  - Proof C takes the group $\operatorname{im} f$ as given and does not need to know in advance that cosets of $K$ can be multiplied. It explains why kernels are the subgroups one can divide by: the cosets of a kernel inherit their multiplication from the image. It is the argument that generalises to maps that are not homomorphisms between groups, where the "cosets" are just the fibres ([[grp.order.canonical-factorisation]]), and it is the same argument as the orbit–stabiliser theorem ([[grp.actions.orbit-stabiliser-bijection]]), where the fibres of $a \mapsto a \cdot x$ are the cosets of a stabiliser.
+
+  In practice the theorem is used in the direction of Proof B: to prove that a quotient $G/N$ is isomorphic to a known group, one does not define anything on cosets; one writes down a homomorphism on $G$, and the theorem does the rest ([[grp.homs.eg-define-on-the-group-not-the-cosets]]).
+source:
+  path: lessons/groups/homomorphisms/05-first-isomorphism.md
+  first: 285
+  last: 308
+source_proof_group:
+- grp.homs.first-isomorphism.proof-check-the-induced-map
+- grp.homs.first-isomorphism.proof-universal-property
+- grp.homs.first-isomorphism.proof-transport-from-the-image
+references:
+- grp.actions.orbit-stabiliser-bijection
+- grp.homs.eg-define-on-the-group-not-the-cosets
+- grp.homs.false-any-rule-on-cosets
+- grp.homs.third-isomorphism
+- grp.order.canonical-factorisation

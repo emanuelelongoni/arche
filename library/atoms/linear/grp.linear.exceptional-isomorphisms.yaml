@@ -1,0 +1,39 @@
+id: grp.linear.exceptional-isomorphisms
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  **Theorem (the coincidences).** The following groups are isomorphic.
+
+  | | linear group | order | is isomorphic to | proved in |
+  |---|---|---|---|---|
+  | 1 | $GL_2(\mathbb{F}_2) = SL_2(\mathbb{F}_2) = PGL_2(\mathbb{F}_2) = PSL_2(\mathbb{F}_2)$ | $6$ | $S_3$ | [[grp.linear.small-projective-groups-by-the-line]] |
+  | 2 | $PGL_2(\mathbb{F}_3)$ | $24$ | $S_4$ | the same |
+  | 3 | $PSL_2(\mathbb{F}_3)$ | $12$ | $A_4$ | the same |
+  | 4 | $PGL_2(\mathbb{F}_4) = PSL_2(\mathbb{F}_4) \cong SL_2(\mathbb{F}_4)$ | $60$ | $A_5$ | the same |
+  | 5 | $PSL_2(\mathbb{F}_5)$ | $60$ | $A_5$ | [[grp.linear.psl2-f5-is-a5]] |
+  | 6 | $PGL_2(\mathbb{F}_5)$ | $120$ | $S_5$ | the same |
+  | 7 | $PSL_2(\mathbb{F}_7)$ | $168$ | $GL_3(\mathbb{F}_2) = PSL_3(\mathbb{F}_2)$ | [[grp.linear.psl2-f7-is-gl3-f2]] |
+  | 8 | $PSL_2(\mathbb{F}_9)$ | $360$ | $A_6$ | [[grp.linear.psl2-f9-is-a6]] |
+  | 9 | $PSL_4(\mathbb{F}_2) = GL_4(\mathbb{F}_2)$ | $20160$ | $A_8$ | **not proved in this lesson** |
+
+  In particular $PSL_2(\mathbb{F}_4) \cong PSL_2(\mathbb{F}_5)$, by rows 4 and 5. In row 1 both linear groups have trivial centre. In row 4, every nonzero scalar in $\mathbb F_4$ is a square, so $PGL_2(\mathbb F_4)=PSL_2(\mathbb F_4)$, and $SL_2(\mathbb F_4)$ has trivial centre.
+
+  Row 9 is a classical theorem. It is stated here so that the list is complete, and it is not used anywhere in the lesson; no proof of it is given in this library so far.
+
+  In the other direction: $PSL_3(\mathbb{F}_4)$ also has order $20160$, and it is isomorphic neither to $A_8$ nor, given row 9, to $PSL_4(\mathbb{F}_2)$ ([[grp.linear.same-order-not-isomorphic]]).
+source:
+  path: lessons/groups/linear/11-exceptional-isomorphisms.md
+  first: 203
+  last: 223
+references:
+- grp.linear.psl2-f5-is-a5
+- grp.linear.psl2-f7-is-gl3-f2
+- grp.linear.psl2-f9-is-a6
+- grp.linear.same-order-not-isomorphic
+- grp.linear.small-projective-groups-by-the-line
+relations:
+- relation: uses
+  target: grp.linear.psl-simple
+  reason: The identifications of PSL_2(F_5), PSL_2(F_7) and PSL_2(F_9) with other groups start from their
+    simplicity and their orders.

@@ -1,0 +1,34 @@
+id: x.grp.classification.order-12-completeness.03.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **True.**
+
+  Let $N$ be the normal subgroup of order $3$ and $P$ the normal subgroup of order $4$. Their intersection has order dividing $3$ and $4$, so it is trivial, and $NP$ has $12$ elements ([[grp.cosets.product-formula]]), so $NP = G$. Two normal subgroups with trivial intersection and product $G$ make $G$ their internal direct product: $G \cong N \times P$ ([[grp.products.internal-direct-product]]). $N$ is cyclic, so abelian. $P$ has order $2^2$, and a group whose order is the square of a prime is abelian ([[grp.pgroups.order-p-squared]]). A direct product of abelian groups is abelian.
+
+  This agrees with the table of the theorem: the groups with $n_3 = 1$ and $n_2 = 1$ are $C_{12}$ and $C_6 \times C_2$.
+source:
+  path: lessons/groups/classification/06-order-12-completeness.md
+  first: 647
+  last: 664
+solves: x.grp.classification.order-12-completeness.03
+techniques:
+- atom: tech.recognise-a-product-from-inside
+  citation: '[[tech.recognise-a-product-from-inside]]: two normal subgroups with trivial intersection
+    whose product is the group.'
+references:
+- grp.cosets.product-formula
+- grp.nilpotent.finite-characterisation
+- grp.pgroups.order-p-squared
+- grp.products.internal-direct-product
+- grp.sylow.order-pq
+- tech.recognise-a-product-from-inside
+annotations:
+  technique_note:
+  - '[[tech.recognise-a-product-from-inside]]: two normal subgroups with trivial intersection whose product
+    is the group.'
+  related_uses:
+  - A group of order $15$ is cyclic for the same reason ([[grp.sylow.order-pq]]). In general a finite
+    group all of whose Sylow subgroups are normal is the direct product of them ([[grp.nilpotent.finite-characterisation]]);
+    it is abelian exactly when each Sylow subgroup is.

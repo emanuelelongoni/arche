@@ -1,0 +1,52 @@
+id: grp.solvable.nonsolvable-section-criterion.proof-simple-sections
+kind: proof
+cluster: solvable
+status: draft
+body: |-
+  **Proof of the criterion.**
+
+  *Idea.* Solvability passes to subgroups and then to quotients, so it passes to every section; and a simple solvable group is abelian, because its derived subgroup is a normal subgroup that cannot be the whole group.
+
+  *A simple solvable group is abelian.* Let $S$ be simple and solvable. The subgroup $S'$ is normal in $S$, because a conjugate of a commutator is a commutator. If $S' = S$ then $S^{(i)} = S \ne 1$ for every $i$, and $S$ would not be solvable. So $S' \ne S$, and as $S$ is simple ([[grp.homs.simple-group]]), $S' = 1$: $S$ is abelian.
+
+  *(a).* Suppose $G$ were solvable. Then $H$ is solvable by part 1 of [[grp.solvable.closure-properties]], and $H/K$ is solvable by part 2. Being simple, $H/K$ would be abelian, which contradicts the hypothesis.
+
+  *(b).* Let $G = G_0 > G_1 > \dots > G_n = 1$ be a composition series of the finite group $G$: each factor $G_i/G_{i+1}$ is simple ([[grp.series.composition-series]]).
+
+  If $G$ is solvable, each factor is a section of $G$, so by (a) it is not non-abelian: it is abelian and simple. An abelian simple group $A$ is cyclic of prime order: for any $a \ne e$ in $A$ the subgroup $\langle a \rangle$ is normal (as $A$ is abelian) and not trivial, so it is $A$. If $A$ were infinite, $\langle a^2 \rangle$ would be a proper non-trivial normal subgroup. So $A$ is cyclic of some finite order $m \ne 1$, and it has a subgroup of each order dividing $m$ ([[grp.foundations.subgroups-of-cyclic]]), all normal; so $m$ has no divisors other than $1$ and $m$, that is, $m$ is prime.
+
+  Conversely, if every factor has prime order then every factor is cyclic, hence abelian, and the composition series is an abelian series. By Jordan–Hölder ([[grp.series.jordan-holder]]) the factors of any other composition series are the same up to order, which gives "equivalently of every". $\blacksquare$
+
+
+  A second route to the forward direction of (b) uses no closure theorem: refine an abelian series to a composition series by the Schreier refinement theorem ([[grp.series.schreier-refinement]]); each factor of the refinement is a section of an abelian factor, hence abelian. It rests on the same observation, that sections of abelian groups are abelian.
+source:
+  path: lessons/groups/solvable/04-closure-properties.md
+  first: 292
+  last: 311
+cited_uses:
+- atom: grp.homs.simple-group
+  citation: '[[grp.solvable.closure-properties]], [[grp.homs.simple-group]], [[grp.series.composition-series]],
+    [[grp.series.jordan-holder]].'
+- atom: grp.series.composition-series
+  citation: '[[grp.solvable.closure-properties]], [[grp.homs.simple-group]], [[grp.series.composition-series]],
+    [[grp.series.jordan-holder]].'
+- atom: grp.series.jordan-holder
+  citation: '[[grp.solvable.closure-properties]], [[grp.homs.simple-group]], [[grp.series.composition-series]],
+    [[grp.series.jordan-holder]].'
+- atom: grp.solvable.closure-properties
+  citation: '[[grp.solvable.closure-properties]], [[grp.homs.simple-group]], [[grp.series.composition-series]],
+    [[grp.series.jordan-holder]].'
+legacy_target: grp.solvable.nonsolvable-section-criterion
+references:
+- grp.foundations.subgroups-of-cyclic
+- grp.homs.simple-group
+- grp.series.composition-series
+- grp.series.jordan-holder
+- grp.series.schreier-refinement
+- grp.solvable.closure-properties
+annotations:
+  uses_note:
+  - '[[grp.solvable.closure-properties]], [[grp.homs.simple-group]], [[grp.series.composition-series]],
+    [[grp.series.jordan-holder]].'
+  packaging:
+  - (a) by contradiction; (b) both directions direct.

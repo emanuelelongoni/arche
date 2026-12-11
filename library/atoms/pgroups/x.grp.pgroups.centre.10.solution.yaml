@@ -1,0 +1,29 @@
+id: x.grp.pgroups.centre.10.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** Step (4).
+
+  A divisor of $|G|$ greater than $1$ need not be divisible by a given prime factor $p$ of $|G|$: it is divisible by some prime factor of $|G|$, which may differ from class to class. In $S_3$ the non-central classes have sizes $2$ and $3$; with $p = 2$ the class of size $3$ is not divisible by $p$, and with $p = 3$ the class of size $2$ is not. Steps (1), (2), (3), (5) and (6) are correct as written: (5) follows from (4) and (2), and (6) from (5). The conclusion is false: $S_3$ has trivial centre.
+
+  When $|G|$ is a power of $p$, every divisor of $|G|$ greater than $1$ is divisible by $p$, step (4) becomes true, and the argument is Proof A of [[grp.pgroups.centre-nontrivial]].
+source:
+  path: lessons/groups/pgroups/01-centre.md
+  first: 569
+  last: 594
+solves: x.grp.pgroups.centre.10
+techniques:
+- atom: tech.class-equation
+  citation: '[[tech.class-equation]].'
+references:
+- grp.pgroups.centre-nontrivial
+- grp.pgroups.false-prime-power-class-sizes
+- grp.pgroups.normal-meets-centre
+- tech.class-equation
+annotations:
+  technique_note:
+  - '[[tech.class-equation]].'
+  related_uses:
+  - '[[grp.pgroups.false-prime-power-class-sizes]] is the same slip in a weaker form. The correct use
+    of a prime that divides every non-central class size appears in [[grp.pgroups.normal-meets-centre]].'

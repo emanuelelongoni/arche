@@ -1,0 +1,31 @@
+id: x.grp.permutations.a5-simple.06.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answer.** Step (4). The product is $(a\,c)(b\,d)$, a double transposition, and not a $3$-cycle.
+
+  Compute $(a\,b)(c\,d)(b\,c)(a\,d)$ from the right: $a \mapsto d \mapsto c$; $c \mapsto b \mapsto a$; $b \mapsto c \mapsto d$; $d \mapsto a \mapsto b$. So the product is $(a\,c)(b\,d)$. It could not have been a $3$-cycle: $x$ and $g x g^{-1}$ both lie in $V = \lbrace e, (a\,b)(c\,d), (a\,c)(b\,d), (a\,d)(b\,c) \rbrace$, which is a subgroup, so their product lies in $V$.
+
+  Every other step is correct. Steps (1), (2) and (3) are true as stated. Step (5) is a correct deduction from the existence of a $3$-cycle in $N$: the classes of $3$-cycles in $A_4$ are two sets of four, and the inverse of an element of one lies in the other ([[grp.permutations.eg-class-splitting-a4]]). Step (6) is [[grp.permutations.an-generated-by-3-cycles]]. So the argument does prove that a normal subgroup of $A_4$ containing a $3$-cycle is $A_4$. What it cannot do is produce a $3$-cycle from a double transposition, and the claim itself is false: $V$ is a normal subgroup of $A_4$.
+
+  In $A_5$ the corresponding step takes $g = (a\,b\,f)$ with $f$ a fifth point, and then $x \cdot g x g^{-1} = (a\,b\,f)$.
+source:
+  path: lessons/groups/permutations/10-a5-simple.md
+  first: 637
+  last: 664
+solves: x.grp.permutations.a5-simple.06
+techniques: []
+references:
+- grp.permutations.a4-not-simple
+- grp.permutations.an-generated-by-3-cycles
+- grp.permutations.eg-a5-where-the-proofs-stop-for-a4
+- grp.permutations.eg-class-splitting-a4
+- grp.permutations.false-a4-is-simple
+annotations:
+  technique_note:
+  - None from the registry. Each step is recomputed or checked against the statement it cites.
+  related_uses:
+  - The point at which four points are too few is the subject of [[grp.permutations.eg-a5-where-the-proofs-stop-for-a4]]
+    and of [[grp.permutations.false-a4-is-simple]]. A proof of simplicity that never uses $n \ge 5$ must
+    contain a wrong step, since $A_4$ is not simple ([[grp.permutations.a4-not-simple]]).

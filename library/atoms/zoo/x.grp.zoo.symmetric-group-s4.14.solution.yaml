@@ -1,0 +1,30 @@
+id: x.grp.zoo.symmetric-group-s4.14.solution
+kind: solution
+cluster: zoo
+status: draft
+body: 'Let $H \le S_4$ with $[S_4 : H] = 2$. Then $H$ is normal ([[grp.cosets.index-two-normal]]) and
+  $S_4 / H$ has order $2$, so for every $g \in S_4$, $(gH)^2 = H$, that is, $g^2 \in H$. Every $3$-cycle
+  is a square: $c = c^4 = (c^2)^2$ since $c^3 = e$. So $H$ contains all eight $3$-cycles. The $3$-cycles
+  generate $A_4$ ([[grp.permutations.an-generated-by-3-cycles]]), so $A_4 \le H$. Both have order $12$,
+  so $H = A_4$. And $A_4$ does have index $2$, as the kernel of the sign. $\blacksquare$'
+source:
+  path: lessons/groups/zoo/10-symmetric-group-s4.md
+  first: 764
+  last: 777
+solves: x.grp.zoo.symmetric-group-s4.14
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.compare-sizes-to-force-equality]]: an inclusion between subgroups of order $12$.'
+references:
+- grp.cosets.index-two-normal
+- grp.permutations.an-generated-by-3-cycles
+- grp.permutations.normal-subgroups-of-sn
+- grp.zoo.a4
+- grp.zoo.sl2-f3
+- tech.compare-sizes-to-force-equality
+annotations:
+  technique_note:
+  - '[[tech.compare-sizes-to-force-equality]]: an inclusion between subgroups of order $12$.'
+  related_uses:
+  - '[[grp.zoo.a4]], where the same squares argument shows $A_4$ has no subgroup of index $2$; [[grp.permutations.normal-subgroups-of-sn]];
+    [[grp.zoo.sl2-f3]].'

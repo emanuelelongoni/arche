@@ -1,0 +1,32 @@
+id: x.tech.check-well-definedness.14.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* The factor set is built from a choice of representatives, which is the cue for the move; but (b) already hints that the values change with the choice. The aim is then not to prove independence but to see what changes and what does not.
+
+  **Answer.** (a) $-1$, $1$, $-1$. (b) $-1$, $-1$, $1$. (c) No.
+
+  (a) $f(\bar\imath, \bar\imath) = i \cdot i \cdot 1^{-1} = -1$. Since $\bar\imath\bar\jmath = \bar k$, $f(\bar\imath, \bar\jmath) = i j k^{-1} = k k^{-1} = 1$. Since $\bar\jmath\bar\imath = \bar k$ as well, $f(\bar\jmath, \bar\imath) = j i k^{-1} = (-k) k^{-1} = -1$.
+
+  (b) $f'(\bar\imath, \bar\imath) = (-i)(-i) = i^2 = -1$; $f'(\bar\imath, \bar\jmath) = (-i) j k^{-1} = -1$; $f'(\bar\jmath, \bar\imath) = j(-i)k^{-1} = -(ji)k^{-1} = 1$. So the factor set depends on the section: two of the three values changed sign.
+
+  (c) $f(\bar\imath, \bar\imath) = s(\bar\imath)^2$, and both possible values $\pm i$ square to $-1$. So this value is the same for every section. If $Q_8$ had a subgroup $K$ meeting $A$ only in $1$ and mapping onto $Q$, taking $s(x)$ to be the element of $K$ in $x$ would give a section that is a homomorphism, with $f(x, y) = 1$ everywhere. So no such $K$ exists: $Q_8$ is not a semidirect product of $A$ by $Q$. Directly: every element of $Q_8$ outside $A$ has order $4$, so a subgroup of order $4$ containing no element of $A$ other than $1$ cannot exist.
+source:
+  path: lessons/techniques/check-well-definedness.md
+  first: 556
+  last: 583
+solves: x.tech.check-well-definedness.14
+techniques:
+- atom: tech.choose-a-section-and-measure-its-failure
+  citation: '[[tech.choose-a-section-and-measure-its-failure]].'
+references:
+- grp.extensions.central-extension
+- grp.extensions.factor-set
+- grp.zoo.q8
+- tech.choose-a-section-and-measure-its-failure
+annotations:
+  technique_note:
+  - '[[tech.choose-a-section-and-measure-its-failure]].'
+  related_uses:
+  - '[[grp.extensions.factor-set]]; [[grp.extensions.central-extension]]; [[grp.zoo.q8]].'

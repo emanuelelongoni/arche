@@ -1,0 +1,37 @@
+id: grp.foundations.order-of-conjugate.proof-conjugate-the-powers
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof A: conjugate the powers.**
+
+  *Idea.* In $(xgx^{-1})(xgx^{-1}) \cdots (xgx^{-1})$ every inner $x^{-1}x$ cancels, leaving $x g^k x^{-1}$; and $x g^k x^{-1} = e$ exactly when $g^k = e$.
+
+  *Part 1.* For $k = 0$ both sides are $e$. If the formula holds for some $k \ge 0$, then
+
+  $$(x g x^{-1})^{k+1} = (x g x^{-1})^k (x g x^{-1}) = x g^k x^{-1} x g x^{-1} = x g^{k+1} x^{-1} ,$$
+
+  so by induction it holds for all $k \ge 0$. For $k < 0$, using the case $-k > 0$ and the rule that the inverse of a product is the product of the inverses in reverse order (`grp.foundations.inverse-of-product`),
+
+  $$(x g x^{-1})^k = \big( (x g x^{-1})^{-k} \big)^{-1} = (x g^{-k} x^{-1})^{-1} = x \, (g^{-k})^{-1} \, x^{-1} = x g^k x^{-1} .$$
+
+  *Part 2.* Let $k \ge 1$. If $x g^k x^{-1} = e$, multiplying on the left by $x^{-1}$ and on the right by $x$ gives $g^k = e$; conversely $g^k = e$ gives $x g^k x^{-1} = x x^{-1} = e$. With part 1, $(x g x^{-1})^k = e$ if and only if $g^k = e$. So $g$ and $xgx^{-1}$ have the same positive exponents, hence the same order (both infinite if there are none). Likewise $(g^{-1})^k = (g^k)^{-1}$, which is $e$ exactly when $g^k$ is, so $g^{-1}$ and $g$ have the same positive exponents.
+
+  *Part 3.* For $a, b \in G$, $ba = a^{-1} (ab) a$, which is $xgx^{-1}$ with $g = ab$ and $x = a^{-1}$. By part 2, $|ba| = |ab|$. $\blacksquare$
+source:
+  path: lessons/groups/foundations/04-order-of-element.md
+  first: 236
+  last: 255
+cited_uses:
+- atom: grp.foundations.order-of-element
+  citation: '[[grp.foundations.order-of-element]] (the definition only), `grp.foundations.laws-of-exponents`,
+    `grp.foundations.inverse-of-product`.'
+legacy_target: grp.foundations.order-of-conjugate
+references:
+- grp.foundations.order-of-element
+annotations:
+  uses_note:
+  - '[[grp.foundations.order-of-element]] (the definition only), `grp.foundations.laws-of-exponents`,
+    `grp.foundations.inverse-of-product`.'
+  packaging:
+  - Direct; part 1 by induction on $k \ge 0$, then the negative case.

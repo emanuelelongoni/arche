@@ -1,0 +1,55 @@
+id: grp.homs.third-isomorphism.proof-induced-map
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof A of the third isomorphism theorem: the map $aN \mapsto aM$.**
+
+  *Idea.* The projection $G \to G/M$ kills $N$, so it factors through $G/N$; the induced map is onto, and its kernel is $M/N$.
+
+  *Parts 1 and 2.* Let $\pi_M : G \to G/M$, $\pi_M(a) = aM$, be the projection: a surjective homomorphism with kernel $M$ ([[grp.homs.canonical-projection]]). Since $N \subseteq M = \ker \pi_M$, the universal property of the quotient ([[grp.homs.quotient-universal-property]], part 1) gives a map $\varphi : G/N \to G/M$ with $\varphi(aN) = aM$; by part 2 of the same theorem $\varphi$ is the only such map, it is a homomorphism, its image is $\operatorname{im} \pi_M = G/M$, and its kernel is $(\ker \pi_M)/N = M/N$. A kernel is a normal subgroup ([[grp.homs.kernel-normal]]), so $M/N \trianglelefteq G/N$, which is part 1. The first isomorphism theorem ([[grp.homs.first-isomorphism]]) applied to the surjective homomorphism $\varphi$ gives the isomorphism $(G/N)/(M/N) \to G/M$, $(aN)(M/N) \mapsto \varphi(aN) = aM$. Its inverse sends $aM$ to $(aN)(M/N)$, because these two cosets correspond under it.
+
+  *Part 3.* Isomorphic groups have the same cardinality, and the order of a quotient group is the index ([[grp.cosets.quotient-group]]): $[G/N : M/N] = |(G/N)/(M/N)| = |G/M| = [G:M]$. If $G$ is finite, Lagrange's theorem ([[grp.cosets.lagrange]]) gives $|G/M| = |G|/|M|$, $|G/N| = |G|/|N|$ and $|M/N| = |M|/|N|$.
+
+  *Part 4.* Since $N \trianglelefteq G$ and $N \le L$, also $N \trianglelefteq L$ ([[grp.cosets.normality-is-relative]]). So $N \le K$ is a nested pair of normal subgroups of the group $L$, and parts 1 to 3, applied with $L$ in place of $G$ and $K$ in place of $M$, give the relative form. Here $L/N$ and $K/N$ are the quotient groups of $L$ and of $K$ by $N$, which are the subgroups $\pi(L)$ and $\pi(K)$ of $G/N$. $\blacksquare$
+source:
+  path: lessons/groups/homomorphisms/07-correspondence.md
+  first: 386
+  last: 399
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.homs.canonical-projection]], [[grp.homs.quotient-universal-property]], [[grp.homs.kernel-normal]],
+    [[grp.homs.first-isomorphism]], [[grp.cosets.quotient-group]], [[grp.cosets.lagrange]], [[grp.cosets.normality-is-relative]].'
+- atom: grp.cosets.normality-is-relative
+  citation: '[[grp.homs.canonical-projection]], [[grp.homs.quotient-universal-property]], [[grp.homs.kernel-normal]],
+    [[grp.homs.first-isomorphism]], [[grp.cosets.quotient-group]], [[grp.cosets.lagrange]], [[grp.cosets.normality-is-relative]].'
+- atom: grp.cosets.quotient-group
+  citation: '[[grp.homs.canonical-projection]], [[grp.homs.quotient-universal-property]], [[grp.homs.kernel-normal]],
+    [[grp.homs.first-isomorphism]], [[grp.cosets.quotient-group]], [[grp.cosets.lagrange]], [[grp.cosets.normality-is-relative]].'
+- atom: grp.homs.canonical-projection
+  citation: '[[grp.homs.canonical-projection]], [[grp.homs.quotient-universal-property]], [[grp.homs.kernel-normal]],
+    [[grp.homs.first-isomorphism]], [[grp.cosets.quotient-group]], [[grp.cosets.lagrange]], [[grp.cosets.normality-is-relative]].'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.homs.canonical-projection]], [[grp.homs.quotient-universal-property]], [[grp.homs.kernel-normal]],
+    [[grp.homs.first-isomorphism]], [[grp.cosets.quotient-group]], [[grp.cosets.lagrange]], [[grp.cosets.normality-is-relative]].'
+- atom: grp.homs.kernel-normal
+  citation: '[[grp.homs.canonical-projection]], [[grp.homs.quotient-universal-property]], [[grp.homs.kernel-normal]],
+    [[grp.homs.first-isomorphism]], [[grp.cosets.quotient-group]], [[grp.cosets.lagrange]], [[grp.cosets.normality-is-relative]].'
+- atom: grp.homs.quotient-universal-property
+  citation: '[[grp.homs.canonical-projection]], [[grp.homs.quotient-universal-property]], [[grp.homs.kernel-normal]],
+    [[grp.homs.first-isomorphism]], [[grp.cosets.quotient-group]], [[grp.cosets.lagrange]], [[grp.cosets.normality-is-relative]].'
+legacy_target: grp.homs.third-isomorphism
+references:
+- grp.cosets.lagrange
+- grp.cosets.normality-is-relative
+- grp.cosets.quotient-group
+- grp.homs.canonical-projection
+- grp.homs.first-isomorphism
+- grp.homs.kernel-normal
+- grp.homs.quotient-universal-property
+annotations:
+  uses_note:
+  - '[[grp.homs.canonical-projection]], [[grp.homs.quotient-universal-property]], [[grp.homs.kernel-normal]],
+    [[grp.homs.first-isomorphism]], [[grp.cosets.quotient-group]], [[grp.cosets.lagrange]], [[grp.cosets.normality-is-relative]].'
+  packaging:
+  - 'Direct: a map out of a quotient, then the first isomorphism theorem.'

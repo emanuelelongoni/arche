@@ -1,0 +1,29 @@
+id: x.grp.linear.unitriangular-and-heisenberg.06.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **Answer.** $q^2 + q - 1$ classes: $q$ of size $1$ and $q^2 - 1$ of size $q$.
+
+  Let $x = (a, b, c)$ and $g = (a', b', c')$. Since $[g, x] = g x g^{-1} x^{-1}$, the conjugate $g x g^{-1}$ is $[g, x]\, x = (0, 0, a'b - ab')(a, b, c) = (a, b, c + a'b - ab')$, by [[grp.linear.heisenberg-group]]. If $(a, b) = (0, 0)$ the class of $x$ is $\lbrace x \rbrace$: these are the $q$ central elements. If $(a, b) \ne (0, 0)$, the value $d = a'b - ab'$ runs over all of $\mathbb{F}_q$ as $g$ varies (if $b \ne 0$ take $b' = 0$ and $a' = d/b$; if $a \ne 0$ take $a' = 0$ and $b' = -d/a$), so the class of $x$ is $\lbrace (a, b, c + d) : d \in \mathbb{F}_q \rbrace$, of size $q$. The $q^3 - q$ non-central elements fall into $(q^3 - q)/q = q^2 - 1$ classes. In total $q + q^2 - 1$. As a check, $q \cdot 1 + (q^2 - 1)\, q = q^3$.
+source:
+  path: lessons/groups/linear/05-unitriangular-and-heisenberg.md
+  first: 737
+  last: 752
+solves: x.grp.linear.unitriangular-and-heisenberg.06
+techniques:
+- atom: tech.act-by-conjugation-on-elements
+  citation: '[[tech.act-by-conjugation-on-elements]].'
+references:
+- grp.actions.class-equation
+- grp.linear.conjugacy-classes-of-gl2
+- grp.linear.heisenberg-group
+- grp.zoo.d4
+- tech.act-by-conjugation-on-elements
+annotations:
+  technique_note:
+  - '[[tech.act-by-conjugation-on-elements]].'
+  related_uses:
+  - The classes of a group are counted the same way in [[grp.actions.class-equation]]; for $q = 2$ this
+    gives the $5$ classes of $D_4$ ([[grp.zoo.d4]]). The conjugacy classes of $GL_2(\mathbb{F}_q)$ are
+    counted in [[grp.linear.conjugacy-classes-of-gl2]].

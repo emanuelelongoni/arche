@@ -1,0 +1,31 @@
+id: x.grp.free.free-group.04.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  (a) True. The elements $x^2$ and $y$ are the reduced words $xx$ and $y$, which are different words. Without words: the homomorphism $F(x, y) \to \mathbb{Z}$ with $x \mapsto 1$ and $y \mapsto 0$ sends $x^2$ to $2$ and $y$ to $0$. (In a group that is not free, elements $g$ and $h$ with $g^2 = h$ are common; the point is that the symbols of a free group satisfy no such equation.)
+
+  (b) True. $x y x^{-1}$ is a reduced word of length $3$ and $y$ one of length $1$. Without words: in $S_3$ with $x \mapsto (1\,2)$ and $y \mapsto (1\,2\,3)$, the image of $x y x^{-1}$ is $(1\,3\,2) \ne (1\,2\,3)$.
+
+  (c) False. $x^2 y^2 = xxyy$ and $y^2 x^2 = yyxx$ are reduced, by statement 2 of [[grp.free.reduced-words-form-a-group]], and different.
+source:
+  path: lessons/groups/free/04-free-group.md
+  first: 558
+  last: 574
+solves: x.grp.free.free-group.04
+techniques:
+- atom: tech.detect-in-a-concrete-model
+  citation: '[[tech.detect-in-a-concrete-model]], in the second argument for (a) and (b): map to a concrete
+    group in which the two images can be computed and differ. The first arguments compare reduced words
+    instead.'
+references:
+- grp.free.free-group-small-rank.proof-map-onto-a-non-abelian-group
+- grp.free.model-gives-lower-bound
+- grp.free.reduced-words-form-a-group
+- tech.detect-in-a-concrete-model
+annotations:
+  technique_note:
+  - '[[tech.detect-in-a-concrete-model]], in the second argument for (a) and (b): map to a concrete group
+    in which the two images can be computed and differ. The first arguments compare reduced words instead.'
+  related_uses:
+  - '[[grp.free.free-group-small-rank.proof-map-onto-a-non-abelian-group]]; [[grp.free.model-gives-lower-bound]].'

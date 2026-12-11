@@ -1,0 +1,34 @@
+id: grp.permutations.sign
+kind: statement
+cluster: permutations
+status: draft
+body: |-
+  **Theorem (the parity theorem, and the sign homomorphism).** Let $n \ge 1$.
+
+  1. The identity of $S_n$ is not a product of an odd number of transpositions.
+  2. If $\sigma = \tau_1 \tau_2 \cdots \tau_m = \tau'_1 \tau'_2 \cdots \tau'_{m'}$ with $m, m' \ge 0$ and every $\tau_j$ and $\tau'_j$ a transposition, the empty product being $e$, then $m \equiv m' \pmod 2$. So the parity of the number of factors does not depend on the factorisation, and no permutation is both even and odd.
+  3. There is a homomorphism $\varepsilon : S_n \to \lbrace 1, -1 \rbrace$ with $\varepsilon(\tau) = -1$ for every transposition $\tau$.
+
+  Moreover the homomorphism of part 3 is unique: it is the sign $\operatorname{sgn}$ of [[grp.permutations.even-and-odd]], which is therefore a homomorphism with $\operatorname{sgn}(\tau) = -1$ for every transposition $\tau$, and which is onto $\lbrace 1, -1 \rbrace$ for $n \ge 2$.
+
+  The sign exists only once part 2 is known, so part 3 does not mention it. The lemma [[grp.permutations.parity-reduces-to-the-identity]] shows that for each $n$ the three parts follow from any one of them, and that they give the sentence after them. Proof A below proves part 1; Proofs B and C prove part 2; Proof D produces a homomorphism as in part 3 directly.
+source:
+  path: lessons/groups/permutations/05-sign.md
+  first: 140
+  last: 150
+references:
+- grp.permutations.even-and-odd
+- grp.permutations.parity-reduces-to-the-identity
+relations:
+- relation: uses
+  target: grp.permutations.transposition-merges-or-splits
+  reason: The proof of the sign by counting cycles uses that multiplying by a transposition changes the
+    number of cycles by exactly one.
+- relation: uses
+  target: grp.permutations.adjacent-length-is-inversions
+  reason: The proof of the sign by inversions uses the lemma proved here that an adjacent transposition
+    changes the number of inversions by exactly one.
+- relation: illuminates
+  target: grp.permutations.subgroup-half-even
+  reason: Restricting sgn to a subgroup H gives a homomorphism onto {1, -1} or onto {1}; Exercise 12 proves
+    the theorem this way and by a bijection.

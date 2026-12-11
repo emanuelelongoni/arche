@@ -1,0 +1,14 @@
+id: grp.classification.false-larger-prime-normal.witness
+kind: witness
+cluster: classification
+status: draft
+body: |-
+  $A_4$, of order $2^2 \cdot 3$: the larger prime is $3$, and $A_4$ has four subgroups of order $3$, none normal.
+
+  *Where the argument fails.* When $q > p$, the number $n_q$ divides $p^2$ and is $1$ modulo $q$, so it is $1$, $p$ or $p^2$. The value $p$ is excluded, as $1 < p < q$. But $p^2 \equiv 1 \pmod q$ means $q \mid (p - 1)(p + 1)$, so $q \mid p + 1$ (as $q > p - 1 \ge 1$), and with $q > p$ that forces $q = p + 1$, so $p = 2$ and $q = 3$. Order $12$ is the only exception, and $A_4$ is the only group that realises it.
+source:
+  path: lessons/groups/classification/08-orders-4p-and-p-squared-q.md
+  first: 513
+  last: 521
+refutes: grp.classification.false-larger-prime-normal
+references: []

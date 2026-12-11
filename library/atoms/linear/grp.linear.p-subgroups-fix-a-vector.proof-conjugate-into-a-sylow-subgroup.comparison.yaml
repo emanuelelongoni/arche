@@ -1,0 +1,22 @@
+id: grp.linear.p-subgroups-fix-a-vector.proof-conjugate-into-a-sylow-subgroup.comparison
+kind: comparison
+cluster: linear
+status: draft
+body: '**Comparing the two proofs.** Proof B is shorter, but it proves the theorem only over finite fields:
+  it needs a finite group $GL_n(F)$ in which to take Sylow subgroups, and it borrows the order of $GL_n(\mathbb{F}_q)$
+  and all of the Sylow theorems. Proof A works over every field of characteristic $p$, finite or not,
+  for instance the field of rational functions $\mathbb{F}_p(t)$. It needs only the fixed-point congruence,
+  and it builds the fixed vector and the flag by hand. Both rest on counting modulo $p$ in the end, since
+  the Sylow theorems are proved by such counts, but Proof A makes the count on the vectors, where it is
+  visible. Proof A also shows that finiteness of $F$ plays no role, while the finiteness of $P$ is used
+  to make $W$ finite. The conclusion survives even for some infinite groups: $U_n(F)$ itself, for an infinite
+  $F$ of characteristic $p$, is an infinite group of unipotent matrices and fixes $e_1$; that every group
+  of unipotent matrices fixes a non-zero vector is a theorem of Kolchin, which needs a different argument.'
+source:
+  path: lessons/groups/linear/05-unitriangular-and-heisenberg.md
+  first: 467
+  last: 478
+source_proof_group:
+- grp.linear.p-subgroups-fix-a-vector.proof-fixed-point-congruence-on-a-finite-invariant-subspace
+- grp.linear.p-subgroups-fix-a-vector.proof-conjugate-into-a-sylow-subgroup
+references: []

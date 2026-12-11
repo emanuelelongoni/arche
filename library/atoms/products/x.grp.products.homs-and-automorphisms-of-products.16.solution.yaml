@@ -1,0 +1,31 @@
+id: x.grp.products.homs-and-automorphisms-of-products.16.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** Four subgroups; kernel $\lbrace I, -I \rbrace$; image all of $S_4$. So $GL_2(\mathbb{F}_3) / \lbrace \pm I \rbrace \cong S_4$.
+
+  The number of subgroups of order $3$ is $(9 - 1)/(3 - 1) = 4$ (Exercise 9); they are the lines through $0$ in $\mathbb{F}_3^2$, spanned by $(1, 0)$, $(0, 1)$, $(1, 1)$, $(1, 2)$. An automorphism carries a subgroup of order $3$ to a subgroup of order $3$, and composing automorphisms composes their effects, so this is a homomorphism $\rho : GL_2(\mathbb{F}_3) \to S_4$.
+
+  *Kernel.* $M$ is in the kernel when it carries each line to itself, that is, when every non-zero vector is sent to a multiple of itself. Then $M e_1 = \lambda e_1$, $M e_2 = \mu e_2$ and $M(e_1 + e_2) = \nu (e_1 + e_2)$ for some non-zero $\lambda, \mu, \nu$. The last gives $\lambda e_1 + \mu e_2 = \nu e_1 + \nu e_2$, so $\lambda = \nu = \mu$, and $M = \lambda I$ with $\lambda \in \lbrace 1, 2 \rbrace$. Both scalar matrices do fix every line. So the kernel is $\lbrace I, 2I \rbrace = \lbrace I, -I \rbrace$.
+
+  *Image.* By [[grp.homs.first-isomorphism]] the image has order $48 / 2 = 24 = |S_4|$, so it is all of $S_4$.
+source:
+  path: lessons/groups/products/04-homs-and-automorphisms-of-products.md
+  first: 882
+  last: 901
+solves: x.grp.products.homs-and-automorphisms-of-products.16
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.compare-sizes-to-force-equality]]: the image was shown to be all of $S_4$ by its order
+    alone.'
+references:
+- grp.homs.first-isomorphism
+- grp.linear.exceptional-isomorphisms
+- grp.linear.projective-groups
+- tech.compare-sizes-to-force-equality
+annotations:
+  technique_note:
+  - '[[tech.compare-sizes-to-force-equality]]: the image was shown to be all of $S_4$ by its order alone.'
+  related_uses:
+  - '[[grp.linear.projective-groups]]; [[grp.linear.exceptional-isomorphisms]]; Exercise 1 of this lesson.'

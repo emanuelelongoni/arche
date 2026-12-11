@@ -1,0 +1,36 @@
+id: x.grp.homs.characteristic-subgroups.05.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** Step 2: *$f(L)$ has index $n$, because $gL \mapsto f(g) f(L)$ is a bijection from the left cosets of $L$ to the left cosets of $f(L)$.*
+
+  The reason it is a bijection: for $g, g' \in G$,
+
+  $$gL = g'L \iff g^{-1} g' \in L \iff f(g^{-1} g') \in f(L) \iff f(g)^{-1} f(g') \in f(L) \iff f(g) f(L) = f(g') f(L) .$$
+
+  The second equivalence uses that $f$ is injective in the direction from right to left ($f(x) = f(l)$ with $l \in L$ forces $x = l$); the third that $f$ is a homomorphism. Read from left to right the chain says the map is well defined, and from right to left that it is injective. It is onto because every coset of $f(L)$ is $y f(L)$ with $y = f(g)$ for some $g$, as $f$ is onto. So $[G : f(L)] = [G : L] = n$.
+
+  Step 4 is the argument of Exercise 2(d) for any non-empty family: an element of every $f(L)$ is $f(x)$ for one $x$, which lies in every $L$ by injectivity. When $\mathcal{L}$ is empty both sides are $G$ by the convention, the left side because $f$ is onto.
+source:
+  path: lessons/groups/homomorphisms/11-characteristic-subgroups.md
+  first: 632
+  last: 660
+solves: x.grp.homs.characteristic-subgroups.05
+techniques:
+- atom: tech.combine-all-conjugates
+  citation: '[[tech.combine-all-conjugates]]: $M$ is the intersection of a family of subgroups that every
+    automorphism permutes, which is the move the registry records with automorphisms in place of conjugations.'
+references:
+- grp.actions.smallest-prime-index
+- grp.cosets.core
+- grp.nilpotent.frattini-subgroup
+- tech.combine-all-conjugates
+annotations:
+  technique_note:
+  - '[[tech.combine-all-conjugates]]: $M$ is the intersection of a family of subgroups that every automorphism
+    permutes, which is the move the registry records with automorphisms in place of conjugations.'
+  related_uses:
+  - The core of a subgroup, the intersection of its conjugates ([[grp.cosets.core]]); the Frattini subgroup,
+    the intersection of all maximal subgroups, which is characteristic by the same argument ([[grp.nilpotent.frattini-subgroup]]);
+    [[grp.actions.smallest-prime-index]], where a subgroup of small index has a normal core.

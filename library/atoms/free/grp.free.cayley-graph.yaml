@@ -1,0 +1,14 @@
+id: grp.free.cayley-graph
+kind: definition
+cluster: free
+status: draft
+body: |-
+  **Definition and proposition (Cayley graph; word length).** Let $S$ be a subset of a group $G$. The *Cayley graph* of $G$ for $S$ has the elements of $G$ as vertices and, for each $g \in G$ and $s \in S$, an edge labelled $s$ from $g$ to $gs$. A *walk* is a sequence of vertices $v_0, v_1, \dots, v_r$ in which each $v_i$ is joined to $v_{i-1}$ by an edge, traversed forwards ($v_i = v_{i-1} s$) or backwards ($v_{i-1} = v_i s$); its length is $r$. The graph is *connected* if any two vertices are joined by a walk, and the *distance* between two vertices is the least length of a walk joining them. If $\langle S \rangle = G$, the *word length* $\ell_S(g)$ of $g$ is the least $r$ such that $g = s_1^{\varepsilon_1} \cdots s_r^{\varepsilon_r}$ with $s_i \in S$ and $\varepsilon_i = \pm 1$.
+
+  1. The Cayley graph is connected if and only if $S$ generates $G$.
+  2. If $S$ generates $G$, the distance from $g$ to $h$ is $\ell_S(g^{-1} h)$; in particular the distance from $e$ to $g$ is $\ell_S(g)$.
+source:
+  path: lessons/groups/free/02-finitely-generated-groups.md
+  first: 183
+  last: 188
+references: []

@@ -1,0 +1,14 @@
+id: tech.count-two-ways.false-sylows-share-no-elements.witness
+kind: witness
+cluster: techniques
+status: draft
+body: |-
+  $G = D_6$, of order $12$, and $p = 2$. The Sylow $2$-subgroups have order $4$; they are the three subgroups $\lbrace e, r^3, r^j s, r^{j+3} s \rbrace$ for $j = 0, 1, 2$, and each contains $3$ elements of order $2$. The claim gives $3 \times 3 = 9$. But $D_6$ has $7$ elements of order $2$: the half turn $r^3$ and the six reflections. No group of smaller order is a witness: the claim holds when $p$ divides $|G|$ only once and when $G$ is a $p$-group, and $12$ is the smallest order that is neither.
+
+  *The step that breaks.* The count sorted by elements. The pairs $(A, P)$ with $A$ of order $2$ in a Sylow $2$-subgroup $P$ number $3 \times 3 = 9$ when sorted by $P$, but sorted by $A$ they are not one per element: $r^3$ lies in all three Sylow $2$-subgroups and each reflection in one, giving $3 + 6 \times 1 = 9$. Equating $9$ with the number of elements assumed that each element lies in exactly one $P$, which used that $P$ has prime order.
+source:
+  path: lessons/techniques/count-two-ways.md
+  first: 199
+  last: 209
+refutes: tech.count-two-ways.false-sylows-share-no-elements
+references: []

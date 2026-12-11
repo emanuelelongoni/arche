@@ -1,0 +1,31 @@
+id: x.tech.bezout-on-exponents.02.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* $12 = 4 \cdot 3$ with coprime factors, which might suggest splitting. But nothing is to be split or inverted: an order is wanted, and the order of a permutation comes from its disjoint cycles, which commute.
+
+  **Answer.** $(1\,2\,3\,4)(5\,6\,7)$ has order $12$. There is none in $S_6$.
+
+  The order of a permutation is the least common multiple of the lengths of its disjoint cycles ([[grp.permutations.order-from-cycle-type]]), so $(1\,2\,3\,4)(5\,6\,7)$ has order $\operatorname{lcm}(4, 3) = 12$.
+
+  In $S_6$ the cycle lengths of a permutation add up to $6$. For the lcm to be $12$, some length must be divisible by $4$, hence equal to $4$ (lengths are at most $6$), and some length must be divisible by $3$, hence equal to $3$ or $6$; it cannot be the $4$-cycle. That needs at least $4 + 3 = 7$ points. So no permutation in $S_6$ has order $12$.
+source:
+  path: lessons/techniques/bezout-on-exponents.md
+  first: 273
+  last: 292
+solves: x.tech.bezout-on-exponents.02
+techniques:
+- atom: tech.compute-order-as-lcm
+  citation: '[[tech.compute-order-as-lcm]].'
+references:
+- grp.permutations.eg-order-landau-table
+- grp.permutations.order-from-cycle-type
+- grp.products.order-in-product
+- tech.compute-order-as-lcm
+annotations:
+  technique_note:
+  - '[[tech.compute-order-as-lcm]].'
+  related_uses:
+  - '[[grp.permutations.eg-order-landau-table]] lists the largest orders in small symmetric groups; [[grp.products.order-in-product]]
+    is the same computation for pairs.'

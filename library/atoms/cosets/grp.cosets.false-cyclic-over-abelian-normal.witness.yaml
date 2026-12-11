@@ -1,0 +1,16 @@
+id: grp.cosets.false-cyclic-over-abelian-normal.witness
+kind: witness
+cluster: cosets
+status: draft
+body: |-
+  $G = S_3$ and $N = A_3 = \lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$. $N$ is cyclic, hence abelian; it is normal, being of index $2$; and $S_3/A_3$ has order $2$, so it is cyclic. But $(1\,2)(1\,2\,3) = (2\,3)$ while $(1\,2\,3)(1\,2) = (1\,3)$. No smaller witness exists, since every group of order less than $6$ is abelian ([[grp.classification.order-up-to-7]]).
+
+  *Where the argument fails.* In $g^i n\, g^j m = g^{i+j} n m$ the element $n$ is moved past $g^j$, which needs $n$ to commute with $g$, not only with the other elements of $N$. Here $n = (1\,2\,3)$ and $g = (1\,2)$ do not commute. An abelian normal subgroup need not be central ([[grp.cosets.false-normal-abelian-is-central]]).
+source:
+  path: lessons/groups/cosets/13-quotient-by-centre.md
+  first: 378
+  last: 386
+refutes: grp.cosets.false-cyclic-over-abelian-normal
+references:
+- grp.classification.order-up-to-7
+- grp.cosets.false-normal-abelian-is-central

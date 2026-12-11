@@ -1,0 +1,30 @@
+id: x.grp.foundations.order-of-element.02.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answer.** (a) False. (b) True. (c) True. (d) False.
+
+  (a) The residue $6$ modulo $12$ under addition satisfies $12 \cdot 6 \equiv 0$ and has order $2$.
+
+  (b) $g$ has a positive exponent, so $|g|$ is finite, and by the criterion of [[grp.foundations.order-of-element]] it divides $12$ and $18$, hence divides their greatest common divisor $6$. So $6$ is a multiple of $|g|$, and $g^6 = e$.
+
+  (c) $|g|$ divides $8$, so it is $1, 2, 4$ or $8$. Each of $1, 2, 4$ divides $4$, and then $g^4 = e$, which is excluded. So $|g| = 8$.
+
+  (d) $|g|$ divides $12$ and does not divide $6$, so it is $4$ or $12$. The value $4$ occurs: the residue $3$ modulo $12$ under addition has $6 \cdot 3 = 18 \equiv 6 \not\equiv 0$ and $12 \cdot 3 \equiv 0$, and its order is $4$.
+source:
+  path: lessons/groups/foundations/04-order-of-element.md
+  first: 430
+  last: 456
+solves: x.grp.foundations.order-of-element.02
+techniques: []
+references:
+- grp.foundations.false-kth-power-trivial-means-order-k
+- grp.foundations.order-of-element
+annotations:
+  technique_note:
+  - None from the registry. Each part applies the divisibility criterion and lists the divisors.
+  related_uses:
+  - 'Part (c) is the case $p = 2$ of the test in [[grp.foundations.false-kth-power-trivial-means-order-k]]:
+    to show $|g| = k$, check $g^k = e$ and $g^{k/p} \ne e$ for each prime $p$ dividing $k$. The same test
+    finds the orders in Exercise 3 and Exercise 15.'

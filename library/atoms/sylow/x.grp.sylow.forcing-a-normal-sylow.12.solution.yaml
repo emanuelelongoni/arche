@@ -1,0 +1,40 @@
+id: x.grp.sylow.forcing-a-normal-sylow.12.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  $48 = 2^4 \cdot 3$, so a Sylow $2$-subgroup has order $16$ and $n_2$ divides $3$ and is odd: $n_2 \in \lbrace 1, 3 \rbrace$. If $n_2 = 1$, the Sylow $2$-subgroup is a normal subgroup of order $16$.
+
+  Suppose $n_2 = 3$, with Sylow $2$-subgroups $P_1, P_2, P_3$. Conjugation permutes them, giving a homomorphism $\psi : G \to S_3$ with kernel $K = N_G(P_1) \cap N_G(P_2) \cap N_G(P_3)$, a normal subgroup ([[grp.sylow.sylow-count-factorial]]). Since $[G : N_G(P_i)] = n_2 = 3$ ([[grp.sylow.counting]]), $|N_G(P_i)| = 16 = |P_i|$, so $N_G(P_i) = P_i$, and $K = P_1 \cap P_2 \cap P_3$.
+
+  - *Upper bound.* $K \le P_1 \cap P_2$, a proper subgroup of $P_1$ because $P_1 \ne P_2$ have the same order. So $|K|$ is a proper divisor of $16$: $|K| \le 8$.
+  - *Lower bound.* The action on the three Sylow subgroups is transitive ([[grp.sylow.conjugacy]]), so the image $\psi(G) \cong G/K$ is a subgroup of $S_3$ with an orbit of size $3$; its order is divisible by $3$, so it is $3$ or $6$, and $|K| = 48/|G/K|$ is $16$ or $8$.
+
+  Together, $|K| = 8$ and $|G/K| = 6$, so $\psi$ maps $G$ onto $S_3$ and $G/K \cong S_3$. This also shows the first statement in this case. For example, $S_4 \times C_2$ and $GL_2(\mathbb{F}_3)$ both have order $48$ and $n_2 = 3$, and in both the three Sylow $2$-subgroups meet in a subgroup of order $8$.
+source:
+  path: lessons/groups/sylow/07-forcing-a-normal-sylow.md
+  first: 575
+  last: 595
+solves: x.grp.sylow.forcing-a-normal-sylow.12
+techniques:
+- atom: tech.act-by-conjugation-on-subgroups
+  citation: '[[tech.narrow-the-sylow-count]], [[tech.act-by-conjugation-on-subgroups]], [[tech.show-normal-as-a-kernel]].'
+- atom: tech.narrow-the-sylow-count
+  citation: '[[tech.narrow-the-sylow-count]], [[tech.act-by-conjugation-on-subgroups]], [[tech.show-normal-as-a-kernel]].'
+- atom: tech.show-normal-as-a-kernel
+  citation: '[[tech.narrow-the-sylow-count]], [[tech.act-by-conjugation-on-subgroups]], [[tech.show-normal-as-a-kernel]].'
+references:
+- grp.sylow.conjugacy
+- grp.sylow.counting
+- grp.sylow.p-core
+- grp.sylow.simple-of-order-60
+- grp.sylow.sylow-count-factorial
+- tech.act-by-conjugation-on-subgroups
+- tech.narrow-the-sylow-count
+- tech.show-normal-as-a-kernel
+annotations:
+  technique_note:
+  - '[[tech.narrow-the-sylow-count]], [[tech.act-by-conjugation-on-subgroups]], [[tech.show-normal-as-a-kernel]].'
+  related_uses:
+  - The lesson on counting elements, where a group of order $12$ acts on its four Sylow $3$-subgroups;
+    [[grp.sylow.simple-of-order-60]]; [[grp.sylow.p-core]], since here $K$ is the $2$-core of $G$.

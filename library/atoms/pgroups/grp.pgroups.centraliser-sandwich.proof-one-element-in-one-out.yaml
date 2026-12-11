@@ -1,0 +1,51 @@
+id: grp.pgroups.centraliser-sandwich.proof-one-element-in-one-out
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof of the centraliser proposition.**
+
+  *Idea.* The element $x$ itself is in $C_G(x)$ but not in $Z(G)$; an element that fails to commute with $x$ is in $G$ but not in $C_G(x)$.
+
+  Every element of $Z(G)$ commutes with every element of $G$, in particular with $x$, so $Z(G) \subseteq C_G(x)$. The element $x$ commutes with itself, so $x \in C_G(x)$, and $x \notin Z(G)$ by hypothesis; so the first inclusion is strict. Since $x \notin Z(G)$, some $g \in G$ satisfies $gx \ne xg$; this $g$ is not in $C_G(x)$, so the second inclusion is strict.
+
+  Now let $G$ be finite. $Z(G)$ and $C_G(x)$ are subgroups of $G$ ([[grp.cosets.centre]], [[grp.cosets.centraliser]]), and $Z(G)$ is a subgroup of $C_G(x)$ because it is a subgroup of $G$ contained in $C_G(x)$. By Lagrange's theorem ([[grp.cosets.lagrange]]) applied to $Z(G) \le C_G(x)$ and to $C_G(x) \le G$, each order divides the next, and the divisors are proper because the inclusions are strict. In particular $\lvert C_G(x) \rvert = [C_G(x) : Z(G)] \cdot \lvert Z(G) \rvert$ with $[C_G(x) : Z(G)] \ge 2$.
+
+  Let $G$ be non-abelian of order $p^3$. The divisors of $p^3$ are $1, p, p^2, p^3$. The centre is not trivial ([[grp.pgroups.centre-nontrivial]]), so $\lvert Z(G) \rvert \ge p$. Since $G$ is not abelian some $x$ lies outside $Z(G)$, and for each such $x$ the orders satisfy
+
+  $$p \le \lvert Z(G) \rvert < \lvert C_G(x) \rvert < p^3 ,$$
+
+  all three being powers of $p$. So $\lvert C_G(x) \rvert$ is a power of $p$ larger than $\lvert Z(G) \rvert \ge p$ and smaller than $p^3$, which leaves only $\lvert C_G(x) \rvert = p^2$; and then $\lvert Z(G) \rvert$ is a power of $p$ that is at least $p$ and smaller than $p^2$, so $\lvert Z(G) \rvert = p$. The conjugacy class of $x$ has $[G : C_G(x)] = p^3 / p^2 = p$ elements ([[grp.actions.class-equation]]). $\blacksquare$
+source:
+  path: lessons/groups/pgroups/02-order-p-squared.md
+  first: 150
+  last: 167
+cited_uses:
+- atom: grp.actions.class-equation
+  citation: '[[grp.cosets.centre]], [[grp.cosets.centraliser]], [[grp.cosets.lagrange]]; for groups of
+    order $p^3$ also [[grp.pgroups.centre-nontrivial]] and [[grp.actions.class-equation]].'
+- atom: grp.cosets.centraliser
+  citation: '[[grp.cosets.centre]], [[grp.cosets.centraliser]], [[grp.cosets.lagrange]]; for groups of
+    order $p^3$ also [[grp.pgroups.centre-nontrivial]] and [[grp.actions.class-equation]].'
+- atom: grp.cosets.centre
+  citation: '[[grp.cosets.centre]], [[grp.cosets.centraliser]], [[grp.cosets.lagrange]]; for groups of
+    order $p^3$ also [[grp.pgroups.centre-nontrivial]] and [[grp.actions.class-equation]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.cosets.centre]], [[grp.cosets.centraliser]], [[grp.cosets.lagrange]]; for groups of
+    order $p^3$ also [[grp.pgroups.centre-nontrivial]] and [[grp.actions.class-equation]].'
+- atom: grp.pgroups.centre-nontrivial
+  citation: '[[grp.cosets.centre]], [[grp.cosets.centraliser]], [[grp.cosets.lagrange]]; for groups of
+    order $p^3$ also [[grp.pgroups.centre-nontrivial]] and [[grp.actions.class-equation]].'
+legacy_target: grp.pgroups.centraliser-sandwich
+references:
+- grp.actions.class-equation
+- grp.cosets.centraliser
+- grp.cosets.centre
+- grp.cosets.lagrange
+- grp.pgroups.centre-nontrivial
+annotations:
+  uses_note:
+  - '[[grp.cosets.centre]], [[grp.cosets.centraliser]], [[grp.cosets.lagrange]]; for groups of order $p^3$
+    also [[grp.pgroups.centre-nontrivial]] and [[grp.actions.class-equation]].'
+  packaging:
+  - Direct.

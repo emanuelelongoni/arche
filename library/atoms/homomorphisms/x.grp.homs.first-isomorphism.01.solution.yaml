@@ -1,0 +1,39 @@
+id: x.grp.homs.first-isomorphism.01.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  (a) The determinant is a map $\det : GL_n(\mathbb{R}) \to \mathbb{R}^{\times}$, since a matrix is invertible exactly when its determinant is not zero, and it is a homomorphism because $\det(AB) = \det(A)\det(B)$. Its kernel is the set of matrices of determinant $1$, which is $SL_n(\mathbb{R})$. A kernel is a normal subgroup ([[grp.homs.kernel-normal]]), so $SL_n(\mathbb{R}) \trianglelefteq GL_n(\mathbb{R})$. The determinant is surjective: for $t \ne 0$ the diagonal matrix with entries $t, 1, \dots, 1$ is invertible and has determinant $t$. By [[grp.homs.first-isomorphism]], $A\, SL_n(\mathbb{R}) \mapsto \det A$ is an isomorphism from $GL_n(\mathbb{R})/SL_n(\mathbb{R})$ to $\mathbb{R}^{\times}$.
+
+  (b) **Answer.** $p(p^2 - 1)$; for $p = 3$ this is $24$.
+
+  The same argument works over $\mathbb{F}_p$: $\det : GL_2(\mathbb{F}_p) \to \mathbb{F}_p^{\times}$ is a homomorphism onto the group of the $p - 1$ non-zero elements of $\mathbb{F}_p$, with kernel $SL_2(\mathbb{F}_p)$. By [[grp.homs.order-of-image]], $\lvert GL_2(\mathbb{F}_p) \rvert = \lvert SL_2(\mathbb{F}_p) \rvert \cdot (p - 1)$, so
+
+  $$\lvert SL_2(\mathbb{F}_p) \rvert = \frac{(p^2 - 1)(p^2 - p)}{p - 1} = p(p^2 - 1) .$$
+
+  For $p = 3$: $3 \cdot 8 = 24$.
+source:
+  path: lessons/groups/homomorphisms/05-first-isomorphism.md
+  first: 538
+  last: 562
+solves: x.grp.homs.first-isomorphism.01
+techniques:
+- atom: tech.identify-a-quotient-by-a-surjection
+  citation: '[[tech.identify-a-quotient-by-a-surjection]], [[tech.show-normal-as-a-kernel]].'
+- atom: tech.show-normal-as-a-kernel
+  citation: '[[tech.identify-a-quotient-by-a-surjection]], [[tech.show-normal-as-a-kernel]].'
+references:
+- grp.homs.first-isomorphism
+- grp.homs.kernel-normal
+- grp.homs.order-of-image
+- grp.linear.order-of-sl
+- grp.permutations.alternating-group
+- tech.identify-a-quotient-by-a-surjection
+- tech.show-normal-as-a-kernel
+annotations:
+  technique_note:
+  - '[[tech.identify-a-quotient-by-a-surjection]], [[tech.show-normal-as-a-kernel]].'
+  related_uses:
+  - The order of $SL_n(\mathbb{F}_q)$ is found in the same way in [[grp.linear.order-of-sl]]. Normality
+    could also be checked by computing $\det(BAB^{-1}) = \det A$; seeing the subgroup as a kernel makes
+    that computation unnecessary, as it does for $A_n$ in $S_n$ ([[grp.permutations.alternating-group]]).

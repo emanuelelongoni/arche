@@ -1,0 +1,27 @@
+id: x.grp.zoo.dihedral-group-of-order-8.06.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** Step (3).
+
+  The order of a coset $gN$ in $G/N$ is the least $k \ge 1$ with $g^k \in N$, not the order of $g$. Here $r^2 \in Z(D_4)$, so $(rZ)^2 = r^2 Z = Z$ and $rZ$ has order $2$. In general the order of $gN$ divides the order of $g$ (because $g^{|g|} = e \in N$) and may be smaller. Steps (1), (2), (4) are correct. The conclusion is false: $D_4 / Z(D_4) \cong V_4$ ([[grp.zoo.d4-quotient-by-centre]]), and it could not be cyclic, because a group whose central quotient is cyclic is abelian ([[grp.cosets.quotient-by-centre-cyclic]]).
+source:
+  path: lessons/groups/zoo/06-dihedral-group-of-order-8.md
+  first: 604
+  last: 625
+solves: x.grp.zoo.dihedral-group-of-order-8.06
+techniques: []
+references:
+- grp.cosets.quotient-by-centre-cyclic
+- grp.cosets.quotient-group
+- grp.homs.homomorphism
+- grp.zoo.d4-quotient-by-centre
+annotations:
+  technique_note:
+  - None from the registry. Each step is tested against the definition of the order of an element in a
+    quotient.
+  related_uses:
+  - The same slip turns up in any computation in a quotient group ([[grp.cosets.quotient-group]]); the
+    correct statement, that the order of $gN$ divides the order of $g$, is the case of a homomorphism
+    $G \to G/N$ of the fact that orders can only drop under homomorphisms ([[grp.homs.homomorphism]]).

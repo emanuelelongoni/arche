@@ -1,0 +1,29 @@
+id: x.grp.order.lattice.15.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** (a) $T_{13}$, $T_{23}$ and $A_3$; only for $A_3$ is $T_{12} K = S_3$. (b) $\langle b \rangle$ and $\langle ab \rangle$; for both, $\langle a \rangle K = V_4$.
+
+  (a) Three subgroups are not complements: $\lbrace e \rbrace$, whose join with $T_{12}$ is $T_{12} \ne S_3$, and $T_{12}$ and $S_3$, whose meet with $T_{12}$ is $T_{12} \ne \lbrace e \rbrace$. Each of $T_{13}$, $T_{23}$, $A_3$ meets $T_{12}$ in $\lbrace e \rbrace$ and generates $S_3$ with it, by the pair. So the complements are these three. By the product formula ([[grp.cosets.product-formula]]), $|T_{12} K| = |T_{12}| |K| / |T_{12} \cap K|$, which is $2 \cdot 2 / 1 = 4$ for $K = T_{13}, T_{23}$ and $2 \cdot 3 / 1 = 6$ for $K = A_3$. So only $A_3$ gives every element of $S_3$.
+
+  (b) The subgroups of $V_4$ other than $\lbrace e \rbrace$, $\langle a \rangle$ and $V_4$ are $\langle b \rangle$ and $\langle ab \rangle$; each meets $\langle a \rangle$ in $\lbrace e \rbrace$ and generates $V_4$ with it. The other three are not complements, as in (a). For both complements, $|\langle a \rangle K| = 2 \cdot 2 / 1 = 4 = |V_4|$.
+
+  In $V_4$ every subgroup is normal, so $\langle a \rangle K$ is a subgroup and is the join; in $S_3$, $T_{12} T_{13}$ is not a subgroup. A lattice complement is a complement in the sense of groups ([[grp.products.complement]]) only when the product is the whole group, as it is when one of the two is normal.
+source:
+  path: lessons/groups/order/09-lattice.md
+  first: 883
+  last: 905
+solves: x.grp.order.lattice.15
+techniques: []
+references:
+- grp.cosets.product-formula
+- grp.order.false-complemented-means-squarefree-cyclic
+- grp.order.false-lattice-complement-is-group-complement
+- grp.products.complement
+annotations:
+  technique_note:
+  - None from the registry. The solution lists the subgroups, tests the two conditions, and counts products
+    with the product formula.
+  related_uses:
+  - '[[grp.order.false-lattice-complement-is-group-complement]]; [[grp.order.false-complemented-means-squarefree-cyclic]].'

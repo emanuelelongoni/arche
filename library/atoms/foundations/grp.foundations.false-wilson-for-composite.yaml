@@ -1,0 +1,18 @@
+id: grp.foundations.false-wilson-for-composite
+kind: refuted-claim
+cluster: foundations
+status: draft
+body: |-
+  **False: "for every integer $n \ge 2$, $(n - 1)! \equiv -1 \pmod n$."**
+
+  *Why it is tempting.* It is Wilson's theorem with "prime" left out, and Proof A seems not to care: pair each residue with its inverse and look at what is left.
+source:
+  path: lessons/groups/foundations/15-mixed-sheet.md
+  first: 328
+  last: 336
+references: []
+relations:
+- relation: contrasts-with
+  target: grp.foundations.wilson-theorem
+  reason: For a composite n the residues 1, ..., n - 1 are not all units, and (n - 1)! is 0 mod n except
+    for n = 4.

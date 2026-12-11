@@ -1,0 +1,43 @@
+id: grp.foundations.pair-residues-mod-4-and-rectangle
+kind: comparison
+cluster: foundations
+status: draft
+body: |-
+  **Two tables of order four.**
+
+  *Case 1: the residues modulo $4$ under addition.* The group has elements $0, 1, 2, 3$, written additively, with $x + y$ the remainder of the ordinary sum on division by $4$. Its table, with the entry in row $x$ and column $y$ equal to $x + y$:
+
+  | $+$ | $0$ | $1$ | $2$ | $3$ |
+  |---|---|---|---|---|
+  | $0$ | $0$ | $1$ | $2$ | $3$ |
+  | $1$ | $1$ | $2$ | $3$ | $0$ |
+  | $2$ | $2$ | $3$ | $0$ | $1$ |
+  | $3$ | $3$ | $0$ | $1$ | $2$ |
+
+  *Case 2: the symmetries of a rectangle that is not a square.* Label the corners $1$ (top right), $2$ (top left), $3$ (bottom left), $4$ (bottom right). The rectangle has four symmetries: the identity $e$, the half turn $r = (1\,3)(2\,4)$, the reflection in the horizontal axis $h = (1\,4)(2\,3)$, and the reflection in the vertical axis $v = (1\,2)(3\,4)$. Composing them as permutations (for instance $hv$: $1 \mapsto 2 \mapsto 3$, $3 \mapsto 4 \mapsto 1$, $2 \mapsto 1 \mapsto 4$, $4 \mapsto 3 \mapsto 2$, so $hv = (1\,3)(2\,4) = r$) gives the table, with the entry in row $x$ and column $y$ equal to $xy$:
+
+  | $\circ$ | $e$ | $r$ | $h$ | $v$ |
+  |---|---|---|---|---|
+  | $e$ | $e$ | $r$ | $h$ | $v$ |
+  | $r$ | $r$ | $e$ | $v$ | $h$ |
+  | $h$ | $h$ | $v$ | $e$ | $r$ |
+  | $v$ | $v$ | $h$ | $r$ | $e$ |
+
+  **Prompt.** Look along each row and down each column of both tables. What do you see, and why must it happen in any group? Then: is the second table the first one with the symbols renamed?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  In both tables every row and every column lists each of the four elements exactly once. The row of $x$ lists $xy$ as $y$ runs through the group. Two entries of that row can agree only if $xy = xy'$, and multiplying on the left by the inverse of $x$ gives $y = y'$; and every element $z$ appears, in the column of $y = x^{-1}z$. So the row is a rearrangement of the group. The same holds for columns with multiplication on the right. This is [[grp.foundations.translations-are-bijections]], and it is the reason behind [[grp.foundations.cayley-table]].
+
+  The two tables are not the same up to renaming. A renaming that turned one table into the other would send the identity to the identity (the identity is the one element whose row copies the header row), and it would send elements whose square is the identity to elements whose square is the identity. In the first table exactly two elements satisfy $x + x = 0$, namely $0$ and $2$; in the second all four satisfy $xx = e$. So the row-and-column pattern alone does not determine the group. Later in the lesson it turns out that it does not even guarantee a group ([[grp.foundations.false-latin-square-is-a-group-table]]).
+
+  </details>
+source:
+  path: lessons/groups/foundations/03-first-consequences.md
+  first: 64
+  last: 95
+references:
+- grp.foundations.cayley-table
+- grp.foundations.false-latin-square-is-a-group-table
+- grp.foundations.translations-are-bijections

@@ -1,0 +1,21 @@
+id: grp.free.eg-z2-finite-index-rank-two
+kind: example
+cluster: free
+status: draft
+body: '**Non-example ($\mathbb{Z} \times \mathbb{Z}$: the rank does not grow).** Every subgroup of finite
+  index $k$ in $\mathbb{Z} \times \mathbb{Z}$ needs exactly two generators, whatever $k$ is. It needs
+  at most two because a subgroup of a free abelian group of rank $2$ is free abelian of rank at most $2$
+  ([[grp.abelian.subgroups-of-free-abelian]]). It is not cyclic: it contains $(k, 0)$ and $(0, k)$ (the
+  quotient has order $k$, so $k$ times any element lies in the subgroup), and these are not multiples
+  of one pair. The index formula would predict $k + 1$ generators. There are also far fewer subgroups:
+  $\mathbb{Z} \times \mathbb{Z}$ has $1, 3, 4, 7, 6$ subgroups of index $1, \dots, 5$ (Exercise 15) against
+  $1, 3, 13, 71, 461$ for $F_2$. The coset graph of a subgroup of index $k$ in $\mathbb{Z} \times \mathbb{Z}$,
+  for the generators $(1,0)$ and $(0,1)$, still has $k$ vertices and $2k$ edges, and Schreier''s lemma
+  gives an upper bound of $k + 1$ generators ([[grp.free.schreier-lemma]]). What is lost is their independence.'
+source:
+  path: lessons/groups/free/14-schreier-index-formula.md
+  first: 777
+  last: 779
+references:
+- grp.abelian.subgroups-of-free-abelian
+- grp.free.schreier-lemma

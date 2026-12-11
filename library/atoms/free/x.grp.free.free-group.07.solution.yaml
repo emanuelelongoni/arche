@@ -1,0 +1,34 @@
+id: x.grp.free.free-group.07.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  Take $G = S_3 \times \mathbb{Z}$, with $\mathbb{Z}$ written additively, $g = ((1\,2), 1)$ and $h = ((1\,2\,3), 1)$.
+
+  *Infinite order.* The second coordinate of $g^n$ and of $h^n$ is $n$, which is $0$ only for $n = 0$.
+
+  *Non-abelian.* $G$ contains $S_3 \times \lbrace 0 \rbrace$, a copy of $S_3$.
+
+  *They generate.* Let $H = \langle g, h \rangle$. It contains $g^{-1} h = ((1\,2)(1\,2\,3), 0) = ((2\,3), 0)$ and $h g^{-1} = ((1\,2\,3)(1\,2), 0) = ((1\,3), 0)$. So $H \cap (S_3 \times \lbrace 0 \rbrace)$, a subgroup of this copy of $S_3$, holds the two different transpositions $((2\,3), 0)$ and $((1\,3), 0)$. It is therefore all of $S_3 \times \lbrace 0 \rbrace$, because each proper subgroup of $S_3$ ([[grp.zoo.s3-subgroup-lattice]]: the trivial one, three of order $2$, each holding one transposition, and the one of order $3$, holding none) contains at most one transposition. So $H \supseteq S_3 \times \lbrace 0 \rbrace$. Then $H$ contains $((1\,2), 0)^{-1} g = (e, 1)$, and every element $(\sigma, n) = (\sigma, 0)(e, 1)^n$ of $G$.
+
+  *Not free on them.* $g^2 = (e, 2)$ commutes with every element of $G$. So, with symbols $s$, $t$ for $g$, $h$, the word $s^2 t s^{-2} t^{-1}$ is reduced and non-empty and has value $e$. By the basis criterion [[grp.free.basis-criterion]], $G$ is not free on $\lbrace g, h \rbrace$.
+
+  Without "non-abelian", $\mathbb{Z} \times \mathbb{Z}$ with $(1, 0)$ and $(0, 1)$ would do ([[grp.free.false-z-squared-is-free]]).
+source:
+  path: lessons/groups/free/04-free-group.md
+  first: 612
+  last: 634
+solves: x.grp.free.free-group.07
+techniques: []
+references:
+- grp.free.basis-criterion
+- grp.free.false-free-times-z-is-free
+- grp.free.false-torsion-free-two-generator-is-free
+- grp.free.false-z-squared-is-free
+- grp.zoo.s3-subgroup-lattice
+annotations:
+  technique_note:
+  - None from the registry. The solution applies the basis criterion to a group built so that a power
+    of a generator is central, which supplies a relation.
+  related_uses:
+  - '[[grp.free.false-z-squared-is-free]]; [[grp.free.false-torsion-free-two-generator-is-free]]; [[grp.free.false-free-times-z-is-free]].'

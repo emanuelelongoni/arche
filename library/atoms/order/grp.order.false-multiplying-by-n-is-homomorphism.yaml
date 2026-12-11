@@ -1,0 +1,14 @@
+id: grp.order.false-multiplying-by-n-is-homomorphism
+kind: refuted-claim
+cluster: order
+status: draft
+body: |-
+  **False: "for a normal subgroup $N$, the map $H \mapsto HN$ is a lattice homomorphism from $\operatorname{Sub}(G)$ onto $[N, G]$."**
+
+  *Why it is tempting.* $HN$ is a subgroup containing $N$ for every $H$ ([[grp.order.join-of-subgroups]], statement 4), so the map lands in $[N, G]$; it is order-preserving and onto, since it fixes every subgroup containing $N$. And it preserves joins: $(H \vee K)N$ and $HN \vee KN$ are both the smallest subgroup containing $H$, $K$ and $N$.
+source:
+  path: lessons/groups/order/11-subgroup-lattice.md
+  first: 545
+  last: 553
+references:
+- grp.order.join-of-subgroups

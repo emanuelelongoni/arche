@@ -1,0 +1,29 @@
+id: x.grp.extensions.all-sylow-cyclic.02.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** $255$: yes. $1001$: yes. $21$: no. $175$: no.
+
+  By [[grp.extensions.cyclic-numbers]] the question is whether $\gcd(N, \varphi(N)) = 1$.
+
+  - $255 = 3 \cdot 5 \cdot 17$, $\varphi(255) = 2 \cdot 4 \cdot 16 = 128 = 2^7$, and $\gcd(255, 128) = 1$.
+  - $1001 = 7 \cdot 11 \cdot 13$, $\varphi(1001) = 6 \cdot 10 \cdot 12 = 720 = 2^4 \cdot 3^2 \cdot 5$, and $\gcd(1001, 720) = 1$.
+  - $21 = 3 \cdot 7$, $\varphi(21) = 2 \cdot 6 = 12$, and $\gcd(21, 12) = 3$. A non-cyclic group of order $21$ is $C_7 \rtimes C_3 = G(7, 3, 2)$.
+  - $175 = 5^2 \cdot 7$, $\varphi(175) = 5 \cdot 4 \cdot 6 = 120$, and $\gcd(175, 120) = 5$. A non-cyclic group of order $175$ is $C_5 \times C_5 \times C_7$.
+source:
+  path: lessons/groups/extensions/09-all-sylow-cyclic.md
+  first: 455
+  last: 475
+solves: x.grp.extensions.all-sylow-cyclic.02
+techniques: []
+references:
+- grp.classification.cyclic-orders
+- grp.extensions.cyclic-numbers
+- grp.sylow.order-pq
+annotations:
+  technique_note:
+  - None from the registry. Each part applies [[grp.extensions.cyclic-numbers]] and computes $\varphi$
+    from the factorisation.
+  related_uses:
+  - The same criterion is [[grp.classification.cyclic-orders]]; the case of two primes is [[grp.sylow.order-pq]].

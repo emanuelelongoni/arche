@@ -1,0 +1,55 @@
+id: x.grp.series.mixed-sheet.18.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Answer.** The normal subgroups are $1 < Z < Q < SL_2(\mathbb{F}_3) < G$, of orders $1, 2, 8, 24, 48$. There is one chief series, with factors $C_2, C_3, V_4, C_2$ from the top, of which the first and the last are central. The socle is $Z = \lbrace \pm I \rbrace$; $r(G) = 1$; $c(G) = 3$; $l(G) = 5$; $\operatorname{cl}(G) = \operatorname{ch}(G) = 4$.
+
+  *Normal subgroups.* A normal subgroup $N$ is a union of classes, contains $I$, and has order dividing $48$. Let $S = SL_2(\mathbb{F}_3)$, the union of the classes of determinant $1$, of sizes $1, 1, 8, 8, 6$.
+
+  - $N \le S$. The possible orders are sums of $1$ and some of $1, 8, 8, 6$ that divide $48$: $1$, $2 = 1 + 1$, $8 = 1 + 1 + 6$, $16 = 1 + 1 + 6 + 8$ and $24$. Order $16$ does not occur: such an $N$ would contain $-I$ and one class of size $8$; if it contains an element $u$ of order $3$ it contains $-u$, of order $6$, which lies in the other class of size $8$; and if it contains an element of order $6$ it contains its square, of order $3$. So $N$ is $1$, $Z = \lbrace \pm I \rbrace$, $Q$ (the union of $\pm I$ and the class of elements of order $4$) or $S$. Each of these is a subgroup: $Z$ is the centre, $S$ the kernel of the determinant, and $Q$ is the quaternion subgroup of $S$ ([[grp.zoo.sl2-f3-data-sheet]]).
+  - $N \not\le S$. Then the determinant maps $N$ onto $\lbrace \pm 1 \rbrace$, so $|N| = 2\,|N \cap S|$, and $N \cap S$ is a normal subgroup of $G$ inside $S$, of order $1, 2, 8$ or $24$. So $N$ contains $1$, $2$, $8$ or $24$ elements of determinant $-1$, forming a union of classes of sizes $12, 6, 6$. Only $24 = 12 + 6 + 6$ is possible, and $N = G$.
+
+  *Chief series.* The normal subgroups form a chain, so $G > S > Q > Z > 1$ is the only chief series, with factors of orders $2, 3, 4, 2$. The factor $Q/Z$ is $V_4$ ([[grp.series.eg-three-groups-of-order-24]]). So $l(G) = 1 + 1 + 2 + 1 = 5$, the composition factors being $C_2$ four times and $C_3$.
+
+  *Central factors.* $G/S$ is central, as the quotient has order $2$; $Z$ is the centre. For the other two, use the homomorphism $\pi$ from $G$ onto $S_4$ with kernel $Z$, which maps $S$ onto $A_4$ and $Q$ onto $V_4$ ([[grp.zoo.gl2-f3-acts-on-four-lines]]). It identifies $S/Q$ and $Q/Z$, with the action of $G$, with the chief factors $A_4/V_4$ and $V_4$ of $S_4$, and these are not central (the pair).
+
+  *Socle and decompositions.* Every normal subgroup other than $1$ contains $Z$. So $Z$ is the only minimal normal subgroup, the socle is $Z$, and $G$ is indecomposable (part 2 of [[grp.series.indecomposability-criteria]]): $r(G) = 1$.
+
+  *Composition series.* Each of $G$ and $S$ has one maximal normal subgroup, so $c(G) = c(S) = c(Q) = c(Q_8) = 3$.
+
+  *Characteristic series.* Each normal subgroup is the only normal subgroup of its order, so it is characteristic. The chief series consists of characteristic subgroups, and $\operatorname{ch}(G) = \operatorname{cl}(G) = 4$ (part 4 of [[grp.series.characteristic-series]]).
+
+  So $r = 1 < \operatorname{ch} = \operatorname{cl} = 4 < l = 5 < \log_2 48$.
+source:
+  path: lessons/groups/series/14-mixed-sheet.md
+  first: 918
+  last: 948
+solves: x.grp.series.mixed-sheet.18
+techniques:
+- atom: tech.build-normal-subgroups-from-classes
+  citation: '[[tech.build-normal-subgroups-from-classes]]. [[tech.distinguish-by-an-invariant]] is used
+    in reverse: the invariants of $S_4$ are carried over through $\pi$.'
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.build-normal-subgroups-from-classes]]. [[tech.distinguish-by-an-invariant]] is used
+    in reverse: the invariants of $S_4$ are carried over through $\pi$.'
+references:
+- grp.series.characteristic-series
+- grp.series.eg-three-groups-of-order-24
+- grp.series.indecomposability-criteria
+- grp.solvable.eg-solvable-not-supersolvable-of-order-24
+- grp.zoo.gl2-f3-acts-on-four-lines
+- grp.zoo.gl2-f3-data-sheet
+- grp.zoo.gl2-f3-not-a-direct-product
+- grp.zoo.sl2-f3-data-sheet
+- tech.build-normal-subgroups-from-classes
+- tech.distinguish-by-an-invariant
+- x.grp.series.jordan-holder.04
+annotations:
+  technique_note:
+  - '[[tech.build-normal-subgroups-from-classes]]. [[tech.distinguish-by-an-invariant]] is used in reverse:
+    the invariants of $S_4$ are carried over through $\pi$.'
+  related_uses:
+  - '[[grp.zoo.gl2-f3-data-sheet]] has the classes; [[x.grp.series.jordan-holder.04]] finds the composition
+    factors of this group; [[grp.zoo.gl2-f3-not-a-direct-product]] proves the indecomposability in another
+    way; [[grp.solvable.eg-solvable-not-supersolvable-of-order-24]] uses the subgroup $S$.'

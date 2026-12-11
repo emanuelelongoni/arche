@@ -1,0 +1,21 @@
+id: grp.cosets.left-right-bijection
+kind: statement
+cluster: cosets
+status: draft
+body: |-
+  **Proposition (left and right cosets correspond under inversion).** Let $H \le G$. For every $g \in G$,
+
+  $$(gH)^{-1} = H g^{-1} .$$
+
+  So the rule $C \mapsto C^{-1}$ is a bijection from $G/H$ to $H\backslash G$, sending $gH$ to $Hg^{-1}$. In particular $H$ has as many left cosets as right cosets, as cardinals, whether or not $G$ is finite.
+source:
+  path: lessons/groups/cosets/01-cosets.md
+  first: 146
+  last: 152
+references: []
+relations:
+- relation: contrasts-with
+  target: grp.cosets.false-gh-to-hg-well-defined
+  reason: Inversion carries gH onto H g^{-1} for every subgroup, whereas the rule gH -> Hg is a map exactly
+    when Hg does not depend on which representative g of gH is used; for H = {e,(1 2)} in S_3 it does
+    depend on it.

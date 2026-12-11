@@ -1,0 +1,42 @@
+id: grp.homs.pair-determinant-and-winding
+kind: comparison
+cluster: homomorphisms
+status: draft
+body: |-
+  **Two homomorphisms, each looked at through the cosets of its kernel.**
+
+  *Case 1: the determinant.* Let $GL_2(\mathbb{R})$ be the group of invertible $2 \times 2$ real matrices. The determinant is a homomorphism $\det : GL_2(\mathbb{R}) \to \mathbb{R}^{\times}$, because $\det(AB) = \det(A)\det(B)$. Its kernel is $SL_2(\mathbb{R})$, the matrices of determinant $1$. Take
+
+  $$X = \begin{pmatrix} 3 & 0 \\ 0 & 1 \end{pmatrix}, \qquad X' = \begin{pmatrix} 1 & 1 \\ 1 & 4 \end{pmatrix}, \qquad Y = \begin{pmatrix} 0 & 2 \\ 1 & 0 \end{pmatrix},$$
+
+  with determinants $3$, $3$ and $-2$. The matrix $X^{-1}X'$ has determinant $3^{-1} \cdot 3 = 1$, so $X' = X \cdot (X^{-1}X')$ lies in the coset $X\,SL_2(\mathbb{R})$. In general $A^{-1}B$ has determinant $1$ exactly when $\det A = \det B$, so
+
+  > two matrices lie in the same coset of $SL_2(\mathbb{R})$ exactly when they have the same determinant.
+
+  The coset $X\,SL_2(\mathbb{R})$ is therefore the set of all matrices of determinant $3$, and there is one coset for each non-zero real number $t$: the set of matrices of determinant $t$. Now multiply. Both $XY$ and $X'Y$ have determinant $-6$: whichever matrix of determinant $3$ is multiplied by whichever matrix of determinant $-2$, the product lands in the coset of determinant $-6$.
+
+  *Case 2: winding the line round the circle.* Let $w : \mathbb{R} \to \mathbb{C}^{\times}$ be $w(t) = e^{2\pi i t} = \cos 2\pi t + i \sin 2\pi t$, where $\mathbb{R}$ is a group under addition. It is a homomorphism, because $e^{2\pi i (s + t)} = e^{2\pi i s}\, e^{2\pi i t}$. Its kernel is $\mathbb{Z}$, because $e^{2\pi i t} = 1$ exactly when $t$ is an integer. For instance $w(\tfrac14) = i$ and $w(\tfrac14 + 3) = i$ as well. In general $w(s) = w(t)$ exactly when $w(t - s) = 1$, that is when $t - s$ is an integer, so
+
+  > two real numbers lie in the same coset of $\mathbb{Z}$ exactly when $w$ sends them to the same point.
+
+  The coset $\tfrac14 + \mathbb{Z}$ is the set of all real numbers sent to $i$. There is one coset for each point that $w$ reaches, and the points reached are the complex numbers of modulus $1$, not all of $\mathbb{C}^{\times}$. Now add: $\tfrac14 + \mathbb{Z}$ is sent to $i$ and $\tfrac12 + \mathbb{Z}$ to $-1$; their sum $\tfrac34 + \mathbb{Z}$ is sent to $-i = i \cdot (-1)$.
+
+  **Prompt.** In each case there is a group, a homomorphism out of it, the kernel, and the cosets of the kernel. What does a coset correspond to on the other side of the homomorphism? What does multiplying two cosets (adding, in Case 2) correspond to? In which of the two cases is every element of the target group reached, and what replaces the target group in the other case?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  In both cases a coset of the kernel is the set of all elements with one given value, so the cosets of the kernel correspond one to one with the values taken: non-zero real numbers in Case 1, points of the unit circle in Case 2. Under this correspondence the product of two cosets goes to the product of the two values. So the quotient group is a copy of the group of values:
+
+  $$GL_2(\mathbb{R})/SL_2(\mathbb{R}) \cong \mathbb{R}^{\times}, \qquad \mathbb{R}/\mathbb{Z} \cong \mathbb{T} .$$
+
+  In Case 1 every element of the target is a value, since the diagonal matrix with entries $t, 1$ has determinant $t$. In Case 2 the values form the circle group $\mathbb{T}$, a proper subgroup of the target $\mathbb{C}^{\times}$. The quotient by the kernel is a copy of the image, whether or not the image is the whole target.
+
+  Nothing in either argument used matrices or exponentials beyond the rule $f(ab) = f(a)f(b)$. The first isomorphism theorem says that the same holds for every homomorphism.
+
+  </details>
+source:
+  path: lessons/groups/homomorphisms/05-first-isomorphism.md
+  first: 129
+  last: 162
+references: []

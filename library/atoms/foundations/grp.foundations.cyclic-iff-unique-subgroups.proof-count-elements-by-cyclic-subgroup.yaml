@@ -1,0 +1,47 @@
+id: grp.foundations.cyclic-iff-unique-subgroups.proof-count-elements-by-cyclic-subgroup
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof of the criterion by unique subgroups: elements of order $d$ are shared out among cyclic subgroups of order $d$.**
+
+  *Idea.* Each cyclic subgroup of order $d$ holds $\varphi(d)$ elements of order $d$, and each element of order $d$ lies in exactly one of them. At most one such subgroup means at most $\varphi(d)$ such elements, and the squeeze does the rest.
+
+  *1 implies 2, and the last sentence of the theorem.* Let $G$ be cyclic of order $n$. By part 2 of [[grp.foundations.subgroups-of-cyclic]], the order of every subgroup of $G$ divides $n$, and for each positive divisor $d$ of $n$ there is exactly one subgroup of order $d$. So there is at most one subgroup of each order $d \ge 1$: exactly one if $d$ divides $n$ and none otherwise.
+
+  *2 implies 3.* A cyclic subgroup of order $d$ is a subgroup of order $d$.
+
+  *3 implies 1.* Let $d$ be a positive divisor of $n$ and let $c_d$ be the number of cyclic subgroups of $G$ of order $d$. By [[grp.foundations.elements-of-order-d-multiple-of-phi]], $N_d(G) = \varphi(d) \cdot c_d$. By 3, $c_d \le 1$, so $N_d(G) \le \varphi(d)$. This holds for every divisor $d$ of $n$, so $G$ is cyclic by [[grp.foundations.cyclic-by-order-counts]]. $\blacksquare$
+
+
+  **One idea, two routes.** The implication from 3 to 1 can also be routed through the counting criterion: if there is at most one cyclic subgroup of each order, then $x^d = e$ has at most $d$ solutions for every $d$ (Exercise 7), and [[grp.foundations.cyclic-by-counting]] applies. That is the same idea, counting elements of each order in blocks of $\varphi(k)$, used once more; it is not a second proof. What it adds is that the two criteria imply one another directly, without passing through "cyclic": part 3 of [[grp.foundations.at-most-phi-elements-of-order-d]] is one direction and Exercise 7 the other.
+source:
+  path: lessons/groups/foundations/14-cyclic-by-counting.md
+  first: 276
+  last: 291
+cited_uses:
+- atom: grp.foundations.cyclic-by-order-counts
+  citation: '[[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.elements-of-order-d-multiple-of-phi]],
+    [[grp.foundations.cyclic-by-order-counts]].'
+- atom: grp.foundations.elements-of-order-d-multiple-of-phi
+  citation: '[[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.elements-of-order-d-multiple-of-phi]],
+    [[grp.foundations.cyclic-by-order-counts]].'
+- atom: grp.foundations.subgroups-of-cyclic
+  citation: '[[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.elements-of-order-d-multiple-of-phi]],
+    [[grp.foundations.cyclic-by-order-counts]].'
+legacy_target: grp.foundations.cyclic-iff-unique-subgroups
+references:
+- grp.foundations.at-most-phi-elements-of-order-d
+- grp.foundations.cyclic-by-counting
+- grp.foundations.cyclic-by-order-counts
+- grp.foundations.elements-of-order-d-multiple-of-phi
+- grp.foundations.subgroups-of-cyclic
+- tech.count-elements-by-order
+- tech.squeeze-a-sum
+annotations:
+  uses_note:
+  - '[[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.elements-of-order-d-multiple-of-phi]],
+    [[grp.foundations.cyclic-by-order-counts]].'
+  packaging:
+  - Direct, as a cycle of implications. The technique is [[tech.count-elements-by-order]], followed by
+    [[tech.squeeze-a-sum]] inside the lemma.

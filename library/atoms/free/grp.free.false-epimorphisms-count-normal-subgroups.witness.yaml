@@ -1,0 +1,15 @@
+id: grp.free.false-epimorphisms-count-normal-subgroups.witness
+kind: witness
+cluster: free
+status: draft
+body: |-
+  $n = 2$ and $Q = C_3 = \lbrace 0, 1, 2 \rbrace$. There are $9 - 1 = 8$ epimorphisms (every pair of images except $(0, 0)$ generates), but only $4$ normal subgroups with quotient $C_3$. The epimorphisms $a \mapsto 1, b \mapsto 0$ and $a \mapsto 2, b \mapsto 0$ are different and have the same kernel, the set of $w$ with $\sigma_a(w)$ divisible by $3$.
+
+  *Where it fails.* Two epimorphisms that differ by an automorphism of $Q$ have the same kernel; the correct count divides by $\lvert \mathrm{Aut}(Q) \rvert$ ([[grp.free.normal-subgroups-by-quotient]]), which is $2$ here and $1$ for $C_2$.
+source:
+  path: lessons/groups/free/06-rank.md
+  first: 405
+  last: 413
+refutes: grp.free.false-epimorphisms-count-normal-subgroups
+references:
+- grp.free.normal-subgroups-by-quotient

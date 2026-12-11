@@ -1,0 +1,15 @@
+id: grp.homs.false-correspondence-without-surjectivity.witness
+kind: witness
+cluster: homomorphisms
+status: draft
+body: |-
+  The smallest: the inclusion of the trivial group in $C_2$. Both subgroups of $C_2$ have the trivial preimage. Less degenerate: the inclusion of $\langle r \rangle$ in $D_4$; the subgroups $\langle r \rangle$ and $D_4$ of $D_4$ have the same preimage $\langle r \rangle$.
+
+  *Where the argument fails.* $f(f^{-1}(B)) = B \cap \operatorname{im} f$ ([[grp.homs.image-preimage-formulas]], part 2), which is $B$ only when $B \subseteq \operatorname{im} f$. What is true: preimage and image are inverse bijections between $\operatorname{Sub}(\operatorname{im} f)$ and $\operatorname{Sub}(G;\ker f)$, by the theorem applied to $f$ with its codomain cut down to $\operatorname{im} f$; and $f^{-1}(B) = f^{-1}(B \cap \operatorname{im} f)$.
+source:
+  path: lessons/groups/homomorphisms/07-correspondence.md
+  first: 510
+  last: 518
+refutes: grp.homs.false-correspondence-without-surjectivity
+references:
+- grp.homs.image-preimage-formulas

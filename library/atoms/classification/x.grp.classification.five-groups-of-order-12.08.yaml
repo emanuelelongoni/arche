@@ -1,0 +1,24 @@
+id: x.grp.classification.five-groups-of-order-12.08
+kind: problem
+cluster: classification
+status: draft
+body: |-
+  Let $G = \langle a, b \mid a^6 = e,\ b^2 = a^3,\ b a b^{-1} = a^{-1} \rangle$. The lines below, in the right order, prove that every element of $G$ is $a^i b^j$ with $0 \le i < 6$ and $j \in \lbrace 0, 1 \rbrace$. Put them in order. Two lines do not belong.
+
+  - P. Using the rule just found, move every $b$ in the product to the right of every $a$. The number of copies of $b$ does not change, and the product becomes $a^i b^j$ with $i$ an integer and $j \ge 0$.
+  - Q. Squaring $b^2 = a^3$ gives $b^4 = a^6 = e$, so $b^{-1} = b^3$; and $a^{-1} = a^5$, since $a^6 = e$.
+  - R. Since $a$ and $b$ commute, $a^i b^j \cdot a^k b^l = a^{i+k} b^{j+l}$.
+  - S. Finally reduce $i$ modulo $6$, using $a^6 = e$. So every element is $a^i b^j$ with $0 \le i < 6$ and $j \in \lbrace 0, 1 \rbrace$.
+  - T. Hence every element of $G$, being a product of generators and their inverses, is a product of copies of $a$ and $b$ alone.
+  - U. In that expression write $j = 2q + j'$ with $j' \in \lbrace 0, 1 \rbrace$. Since $b^2 = a^3$, $b^j = a^{3q} b^{j'}$, and so $a^i b^j = a^{i + 3q} b^{j'}$.
+  - V. To bring such a product to a standard shape, rewrite the third relation: multiplying $b a b^{-1} = a^{-1}$ on the right by $b$ gives $b a = a^{-1} b$, and induction on $k$ gives $b a^k = a^{-k} b$ for all $k \ge 0$.
+  - W. The twelve products are different, because their images in $D_6$ are different.
+source:
+  path: lessons/groups/classification/05-five-groups-of-order-12.md
+  first: 597
+  last: 622
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

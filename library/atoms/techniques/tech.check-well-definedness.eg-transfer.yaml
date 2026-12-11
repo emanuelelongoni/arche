@@ -1,0 +1,33 @@
+id: tech.check-well-definedness.eg-transfer
+kind: example
+cluster: techniques
+status: draft
+body: |-
+  **The transfer does not depend on the transversal.** *Serves* [[grp.extensions.transfer]].
+
+  Let $H$ be a subgroup of index $n$ in $G$, let $H'$ be its derived subgroup, so that $H/H'$ is abelian ([[grp.solvable.derived-subgroup]]), and let $t_1, \dots, t_n$ be a left transversal of $H$. An element $g$ permutes the left cosets of $H$ ([[grp.actions.coset-action]]); write $g(i)$ for the index with $g t_i H = t_{g(i)} H$, and $h_i$ for the element of $H$ with
+
+  $$g t_i = t_{g(i)}\, h_i .$$
+
+  The transfer is $V(g) = h_1 h_2 \cdots h_n H'$, an element of $H/H'$. Because $H/H'$ is abelian, the order in which the $t_i$ are listed does not matter. The transversal is a choice.
+
+  Take a second transversal and list it as $s_1, \dots, s_n$ with $s_i \in t_i H$, say $s_i = t_i k_i$ with $k_i \in H$. Then
+
+  $$g s_i = g t_i k_i = t_{g(i)}\, h_i k_i = s_{g(i)}\; k_{g(i)}^{-1} h_i k_i ,$$
+
+  and $s_{g(i)}$ is the element of the second transversal in the coset containing $g s_i$, so the second transversal leaves behind $h'_i = k_{g(i)}^{-1} h_i k_i$. Each $h'_i$ may differ from $h_i$. But in the abelian group $H/H'$,
+
+  $$h'_1 \cdots h'_n H' = \Bigl(\prod_i k_{g(i)}\Bigr)^{-1} \Bigl(\prod_i h_i\Bigr) \Bigl(\prod_i k_i\Bigr) H' = h_1 \cdots h_n H',$$
+
+  because $i \mapsto g(i)$ is a permutation of $1, \dots, n$, so the products of the $k_{g(i)}$ and of the $k_i$ have the same factors. Only the product, and only modulo $H'$, is independent of the choice; without passing to $H/H'$ the claim is false ([[grp.extensions.false-transfer-without-abelianising]]).
+
+  *A computation.* In $S_3$ with $H = \lbrace e, (1\,2) \rbrace$ (abelian, so $H' = \lbrace e \rbrace$) and the transversal $e, (1\,3), (2\,3)$, the element $g = (1\,2)$ gives $g e = e \cdot (1\,2)$, $g (1\,3) = (1\,3\,2) = (2\,3)(1\,2)$ and $g (2\,3) = (1\,2\,3) = (1\,3)(1\,2)$, so $h_1 = h_2 = h_3 = (1\,2)$ and $V((1\,2)) = (1\,2)$. For each of the $8$ left transversals of $H$ and each $g \in S_3$, $V(g)$ is $(1\,2)$ when $g$ is odd and $e$ when $g$ is even: the transfer is the sign, read through $H \cong \lbrace 1, -1 \rbrace$.
+source:
+  path: lessons/techniques/check-well-definedness.md
+  first: 176
+  last: 196
+references:
+- grp.actions.coset-action
+- grp.extensions.false-transfer-without-abelianising
+- grp.extensions.transfer
+- grp.solvable.derived-subgroup

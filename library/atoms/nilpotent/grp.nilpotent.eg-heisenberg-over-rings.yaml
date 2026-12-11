@@ -1,0 +1,24 @@
+id: grp.nilpotent.eg-heisenberg-over-rings
+kind: example
+cluster: nilpotent
+status: draft
+body: |-
+  **Example (Heisenberg groups over $\mathbb{Z}$, $\mathbb{F}_p$ and $\mathbb{Z}/n$).** Let $R$ be a commutative ring with $1 \ne 0$ and $G = H(R)$. By [[grp.nilpotent.generalised-heisenberg]] with $U = V = W = R$, $[(a, b, c), (a', b', c')] = (0, 0, ab' - a'b)$. An element $(a, b, c)$ is central exactly when $ab' = a'b$ for all $a', b'$; taking $(a', b') = (0, 1)$ and $(1, 0)$ gives $a = b = 0$. So $Z(G) = \lbrace (0, 0, c) \rbrace$, and $G' = Z(G)$, because $(0, 0, c) = [(1, 0, 0), (0, c, 0)]$. Thus $G$ has class exactly $2$, and $G/Z(G) \cong R \times R$ as additive groups, with pairing $((a, b), (a', b')) \mapsto ab' - a'b$, the determinant.
+
+  *Powers.* Write $(a, b, c) = xyz$ with $x = (a, 0, 0)$, $y = (0, b, 0)$ and $z = (0, 0, c - ab)$ central. Then $x^n = (na, 0, 0)$, $y^n = (0, nb, 0)$, $x^n y^n = (na, nb, n^2 ab)$, $[y, x] = (0, 0, -ab)$ and $z^n = (0, 0, n(c - ab))$. Since $z$ is central, $(xyz)^n = (xy)^n z^n$, and identity 3 of [[grp.nilpotent.class-two-identities]] gives $(xy)^n = x^n y^n [y, x]^{n(n-1)/2}$; so, for every integer $n$,
+
+  $$(a, b, c)^n = \bigl(na,\ nb,\ n^2 ab - \tfrac{n(n-1)}{2} ab + n(c - ab)\bigr) = \bigl(na,\ nb,\ nc + \tfrac{n(n-1)}{2} ab\bigr) .$$
+
+  - *$R = \mathbb{Z}$.* $G$ is torsion-free: $(a, b, c)^n = e = (0, 0, 0)$ with $n \ne 0$ forces $a = b = 0$ and then $c = 0$. Here $G' \cong \mathbb{Z}$ and $G/Z \cong \mathbb{Z}^2$; neither has finite exponent, in line with part 5 of [[grp.nilpotent.class-two-commutator-pairing]].
+  - *$R = \mathbb{F}_p$, $p$ odd.* $p$ divides $p(p-1)/2$, so $(a, b, c)^p = e$: $H(\mathbb{F}_p)$ has order $p^3$ and exponent $p$.
+  - *$R = \mathbb{F}_2$.* $(1, 1, 0)^2 = (0, 0, 1)$, so $(1, 1, 0)$ has order $4$; the group has order $8$ and five elements of order $2$ (those $(a, b, c) \ne e$ with $ab = 0$), so it is $D_4$ and not $Q_8$.
+  - *$R = \mathbb{Z}/n$.* $G$ has order $n^3$, $G' \cong \mathbb{Z}/n$ is cyclic, and $G/Z \cong \mathbb{Z}/n \times \mathbb{Z}/n$: an instance of [[grp.nilpotent.centre-index-square]] with $B = \mathbb{Z}/n$.
+source:
+  path: lessons/groups/nilpotent/07-class-two.md
+  first: 367
+  last: 378
+references:
+- grp.nilpotent.centre-index-square
+- grp.nilpotent.class-two-commutator-pairing
+- grp.nilpotent.class-two-identities
+- grp.nilpotent.generalised-heisenberg

@@ -1,0 +1,34 @@
+id: x.grp.order.chains-and-antichains.12.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** $\Omega(n)$; $2$; $3$; $3$; $4$; $4$. In each case this is $\Omega$ of the order of the group.
+
+  By [[grp.order.chain-length-bound]], no chain is longer than $\Omega(|G|)$, and $\Omega(6) = 2$, $\Omega(8) = 3$, $\Omega(12) = 3$, $\Omega(24) = 4$, $\Omega(60) = 4$. It remains to exhibit a chain of that length.
+
+  - $C_n = \langle a \rangle$: write $n = p_1 p_2 \cdots p_k$ with $k = \Omega(n)$. The subgroups of orders $1, p_1, p_1 p_2, \dots, n$ exist and each lies in the next, since each order divides the next ([[grp.foundations.subgroups-of-cyclic]]).
+  - $S_3$: $\lbrace e \rbrace < \langle (1\,2) \rangle < S_3$.
+  - $D_4$: $\lbrace e \rbrace < \langle r^2 \rangle < \langle r \rangle < D_4$.
+  - $A_4$: $\lbrace e \rbrace < \langle (1\,2)(3\,4) \rangle < V_4 < A_4$.
+  - $S_4$: [[grp.order.eg-longest-chain-in-s4]].
+  - $A_5$: $\lbrace e \rbrace < \langle (1\,2)(3\,4) \rangle < V < A < A_5$, where $A$ is the copy of $A_4$ fixing the point $5$ and $V$ its Klein four-group; the indices are $2, 2, 3, 5$.
+
+  So all six attain the bound. The part of the theorem on prime powers supplies the chain only for $C_n$ with $n$ a prime power and for $D_4$; for the others it was found by hand.
+source:
+  path: lessons/groups/order/06-chains-and-antichains.md
+  first: 746
+  last: 770
+solves: x.grp.order.chains-and-antichains.12
+techniques: []
+references:
+- grp.foundations.subgroups-of-cyclic
+- grp.order.chain-length-bound
+- grp.order.eg-longest-chain-in-s4
+- grp.series.composition-series
+annotations:
+  technique_note:
+  - None from the registry. The solution applies the bound and exhibits one chain in each group.
+  related_uses:
+  - Exercise 13 on levels; [[grp.series.composition-series]], whose refinement through steps of prime
+    index is how a solvable group attains the bound.

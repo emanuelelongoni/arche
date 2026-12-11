@@ -1,0 +1,48 @@
+id: grp.zoo.a4-automorphisms.proof-conjugation-by-s4
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof A of the automorphism theorem: an injection, and a bound from generator images.**
+
+  *Idea.* Conjugation by $S_4$ gives 24 different automorphisms of $A_4$; an automorphism is fixed by where it sends $x$ and $y$, and there are only $8 \cdot 3 = 24$ possible places.
+
+  *$\gamma$ is an injective homomorphism.* $\gamma_{gh}(k) = gh k h^{-1} g^{-1} = \gamma_g(\gamma_h(k))$, so $g \mapsto \gamma_g$ is a homomorphism $S_4 \to \mathrm{Aut}(A_4)$. Its kernel is the set of $g \in S_4$ commuting with every element of $A_4$. Such a $g$ commutes with $(1\,2\,3)$ and with $(1\,2\,4)$. In Proof A of [[grp.zoo.a4-elements-and-classes]] the centraliser in $S_4$ of a 3-cycle $t$ was found to be $\langle t \rangle$. So $g \in \langle (1\,2\,3) \rangle \cap \langle (1\,2\,4) \rangle$, and these two subgroups of order 3 are different, so they meet only in $e$. The kernel is trivial.
+
+  *At most 24 automorphisms.* By [[grp.zoo.a4-generators-and-presentation]], $x$ and $y$ generate $A_4$, so an automorphism $\varphi$ is determined by $\varphi(x)$ and $\varphi(y)$ ([[tech.pin-down-a-map-by-generator-images]]). An automorphism preserves orders, so $\varphi(x)$ is one of the eight elements of order 3 and $\varphi(y)$ one of the three of order 2. That allows at most $24$ automorphisms.
+
+  *Part 1.* An injective map from a set of 24 elements into a set of at most 24 elements is a bijection, so $\gamma$ is an isomorphism and $|\mathrm{Aut}(A_4)| = 24$.
+
+  *Part 2.* The inner automorphisms are the $\gamma_g$ with $g \in A_4$, which is the image of $A_4$ under $\gamma$: twelve of them, forming a copy of $A_4$, as [[grp.homs.inner-automorphisms]] predicts ($A_4 / Z(A_4) = A_4$). Its index in $\mathrm{Aut}(A_4) \cong S_4$ is 2, and a group of order 2 is $C_2$.
+
+  *Part 3.* By relabelling, $\gamma_{(1\,2)}(1\,2\,3) = (2\,1\,3) = (1\,3\,2)$. So $\gamma_{(1\,2)}$ maps $K$ into $K'$, and being a bijection of the 3-cycles that maps classes to classes (an automorphism maps conjugates to conjugates), it exchanges $K$ and $K'$. An inner automorphism maps each element into its own class, so $\gamma_{(1\,2)}$ is not inner. Every odd $g$ is $(1\,2) h$ with $h$ even, and $\gamma_g = \gamma_{(1\,2)} \gamma_h$ exchanges $K$ and $K'$ too. $\blacksquare$
+source:
+  path: lessons/groups/zoo/09-alternating-group-a4.md
+  first: 441
+  last: 458
+cited_uses:
+- atom: grp.homs.automorphism-group
+  citation: '[[grp.zoo.a4-elements-and-classes]], [[grp.zoo.a4-generators-and-presentation]], [[grp.homs.automorphism-group]],
+    [[grp.homs.inner-automorphisms]].'
+- atom: grp.homs.inner-automorphisms
+  citation: '[[grp.zoo.a4-elements-and-classes]], [[grp.zoo.a4-generators-and-presentation]], [[grp.homs.automorphism-group]],
+    [[grp.homs.inner-automorphisms]].'
+- atom: grp.zoo.a4-elements-and-classes
+  citation: '[[grp.zoo.a4-elements-and-classes]], [[grp.zoo.a4-generators-and-presentation]], [[grp.homs.automorphism-group]],
+    [[grp.homs.inner-automorphisms]].'
+- atom: grp.zoo.a4-generators-and-presentation
+  citation: '[[grp.zoo.a4-elements-and-classes]], [[grp.zoo.a4-generators-and-presentation]], [[grp.homs.automorphism-group]],
+    [[grp.homs.inner-automorphisms]].'
+legacy_target: grp.zoo.a4-automorphisms
+references:
+- grp.homs.automorphism-group
+- grp.homs.inner-automorphisms
+- grp.zoo.a4-elements-and-classes
+- grp.zoo.a4-generators-and-presentation
+- tech.pin-down-a-map-by-generator-images
+annotations:
+  uses_note:
+  - '[[grp.zoo.a4-elements-and-classes]], [[grp.zoo.a4-generators-and-presentation]], [[grp.homs.automorphism-group]],
+    [[grp.homs.inner-automorphisms]].'
+  packaging:
+  - Direct; an injection and an upper bound.

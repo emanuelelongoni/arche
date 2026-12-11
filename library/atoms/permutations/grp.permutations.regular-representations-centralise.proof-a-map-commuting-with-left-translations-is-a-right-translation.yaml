@@ -1,0 +1,34 @@
+id: grp.permutations.regular-representations-centralise.proof-a-map-commuting-with-left-translations-is-a-right-translation
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  **Proof A that the translations centralise each other: a map commuting with left translations is a right translation.**
+
+  *Idea.* A map $f$ that commutes with every left translation is fixed by its value at $e$: $f(x) = f(xe) = x f(e)$.
+
+  *Part 1.* For $g, h, x \in G$, $\lambda(g)\rho(h)(x) = g(xh^{-1}) = (gx)h^{-1} = \rho(h)\lambda(g)(x)$, by associativity.
+
+  *Part 2.* By part 1, $\rho(G)$ lies in the centraliser of $\lambda(G)$. Conversely let $f \in \mathrm{Sym}(G)$ commute with $\lambda(g)$ for every $g$, so $f(gx) = g f(x)$ for all $g, x \in G$. Put $c = f(e)$. Taking $x = e$ gives $f(g) = g f(e) = gc$ for every $g$. So $f$ is right multiplication by $c$, which is $\rho(c^{-1})$, an element of $\rho(G)$.
+
+  *Part 3.* By part 1, $\lambda(G)$ lies in the centraliser of $\rho(G)$. Conversely let $f$ commute with every $\rho(h)$, so $f(xh^{-1}) = f(x)h^{-1}$ for all $x, h$. Put $c = f(e)$ and take $x = e$: $f(h^{-1}) = c\,h^{-1}$ for every $h$, and as $h$ runs through $G$ so does $h^{-1}$. So $f(y) = cy$ for all $y$, and $f = \lambda(c) \in \lambda(G)$.
+
+  *Inversion.* $\iota$ is its own inverse, since $(x^{-1})^{-1} = x$, so it is a permutation of $G$. For $g, x \in G$: $\iota\,\lambda(g)\,\iota^{-1}(x) = \iota(g x^{-1}) = (gx^{-1})^{-1} = x g^{-1} = \rho(g)(x)$.
+source:
+  path: lessons/groups/permutations/07-cayley.md
+  first: 236
+  last: 252
+cited_uses:
+- atom: grp.foundations.group
+  citation: '[[grp.foundations.group]], [[grp.permutations.regular-representation]].'
+- atom: grp.permutations.regular-representation
+  citation: '[[grp.foundations.group]], [[grp.permutations.regular-representation]].'
+legacy_target: grp.permutations.regular-representations-centralise
+references:
+- grp.foundations.group
+- grp.permutations.regular-representation
+annotations:
+  uses_note:
+  - '[[grp.foundations.group]], [[grp.permutations.regular-representation]].'
+  packaging:
+  - Direct; part 3 repeats the computation of part 2 on the other side.

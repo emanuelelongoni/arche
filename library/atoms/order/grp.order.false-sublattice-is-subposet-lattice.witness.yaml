@@ -1,0 +1,18 @@
+id: grp.order.false-sublattice-is-subposet-lattice.witness
+kind: witness
+cluster: order
+status: draft
+body: |-
+  $\operatorname{Sub}(V_4)$ inside $\mathcal{P}(V_4)$, where $V_4 = \lbrace e, a, b, ab \rbrace$ ([[grp.zoo.v4]]). With the induced order, inclusion, $\operatorname{Sub}(V_4)$ is a lattice: its five subgroups are $\lbrace e \rbrace$, $\langle a \rangle$, $\langle b \rangle$, $\langle ab \rangle$ and $V_4$, any two of the three middle ones meet in $\lbrace e \rbrace$ and generate $V_4$, and comparable pairs have the smaller as meet and the larger as join. But the join of $\langle a \rangle$ and $\langle b \rangle$ in $\mathcal{P}(V_4)$ is their union $\lbrace e, a, b \rbrace$, which is not a subgroup. So $\operatorname{Sub}(V_4)$ is not a sublattice of $\mathcal{P}(V_4)$. The same happens with numbers: $P_1 = \lbrace 1, 2, 3, 4, 12 \rbrace$ is a lattice and not a sublattice of $D(12)$ ([[grp.order.eg-finite-divisor-sets]]).
+
+  The smallest ambient lattice with such a subset has five elements. Let $Q \subseteq L$ be a lattice in the induced order, and let $x, y \in Q$ have join $j$ in $L$ and join $j_Q$ in $Q$ with $j \ne j_Q$. Then $x$ and $y$ are incomparable, since otherwise both joins are the larger of the two; $j_Q$ is an upper bound in $L$, so $j < j_Q$; and $j \notin Q$, since an element of $Q$ that is the least upper bound in $L$ is also the least in $Q$. The meet $m_Q$ of $x$ and $y$ in $Q$ lies strictly below both. So $m_Q, x, y, j_Q$ are four distinct elements of $Q$ and $j$ is a fifth element of $L$. A difference between meets is handled in the dual. The lattice $0 < a, b < c < 1$, with $a$ and $b$ incomparable, and its subset $\lbrace 0, a, b, 1 \rbrace$, has exactly five.
+
+  *Where the argument fails.* The meet of $x$ and $y$ in $Q$ is greatest among the lower bounds that lie in $Q$. A lower bound in $L$ that lies outside $Q$ is not a candidate, so the meet in $Q$ can be strictly smaller than the meet in $L$; dually the join in $Q$ can be strictly larger. For groups the corresponding step does hold, because the product of two elements of a subset closed under the product is in the subset by assumption.
+source:
+  path: lessons/groups/order/09-lattice.md
+  first: 439
+  last: 449
+refutes: grp.order.false-sublattice-is-subposet-lattice
+references:
+- grp.order.eg-finite-divisor-sets
+- grp.zoo.v4

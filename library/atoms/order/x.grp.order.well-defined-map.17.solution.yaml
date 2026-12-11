@@ -1,0 +1,42 @@
+id: x.grp.order.well-defined-map.17.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  (a) Yes, for every $k$. By [[grp.order.congruence-on-group]], "same coset of $N$" is a congruence. From $x \sim x'$ one gets $x^2 \sim x'^2$ by compatibility, and $x^k \sim x'^k$ for every $k \ge 1$ by induction on $k$; also $x^{-1} \sim x'^{-1}$, because the inverse of the class $[x]$ in the group $G/N$ is $[x^{-1}]$; and $x^0 = e = x'^0$. In the group $G/N$ the map is just $gN \mapsto (gN)^k$.
+
+  (b) Exactly when $k \equiv 0$ or $1 \pmod 6$. Every element of $S_3$ has order $1$, $2$ or $3$, so $g^6 = e$ for every $g$ and $g^k$ depends only on $k$ modulo $6$. For $k \equiv 0$ the rule is constant, with value $H$; for $k \equiv 1$ it is the identity. For the other residues, use the two names $(1\,3)$ and $(1\,2\,3)$ of one coset:
+
+  | $k$ modulo $6$ | $(1\,3)^k$ | $(1\,2\,3)^k$ | the cosets |
+  |---|---|---|---|
+  | $2$ | $e$ | $(1\,3\,2)$ | $H$ and $(2\,3)H$ |
+  | $3$ | $(1\,3)$ | $e$ | $(1\,3)H$ and $H$ |
+  | $4$ | $e$ | $(1\,2\,3)$ | $H$ and $(1\,3)H$ |
+  | $5$ | $(1\,3)$ | $(1\,3\,2)$ | $(1\,3)H$ and $(2\,3)H$ |
+
+  In each row the two cosets differ.
+
+  (c) *A first guess:* the rule is well defined exactly when $k \equiv 0$ or $1$ modulo the exponent of $G$, the least $n \ge 1$ with $g^n = e$ for all $g$. The "if" half is true for every finite group, for the reason given in (b). The "only if" half is false. In $S_3 \times C_5$ the exponent is $30$, and $k = 6$ works: $(g, c)^6 = (g^6, 6c) = (e, c)$, and $((g, c)(h, 0))^6 = ((gh)^6, 6c) = (e, c)$ for $h \in H$. In fact $(g, c)^k (H \times \lbrace 0 \rbrace) = (g^k H) \times \lbrace kc \rbrace$, so the question there depends only on the first coordinate, and the answer for $S_3 \times C_5$ is again $k \equiv 0$ or $1 \pmod 6$. *A better rule:* $gH \mapsto g^k H$ is well defined exactly when $(gh)^k \in g^k H$ for all $g \in G$ and $h \in H$; this is only a restatement, and no simpler general criterion is offered here. A reader may find more by testing $D_4$ with $H = \lbrace e, s \rbrace$.
+
+  (d) The map $gN \mapsto g^k N$ is a homomorphism exactly when $x \mapsto x^k$ is a homomorphism of the group $Q = G/N$, that is when $(xy)^k = x^k y^k$ for all $x, y \in Q$. If $Q$ is abelian this holds for every $k$. For $k = -1$ it says $y^{-1}x^{-1} = x^{-1}y^{-1}$, and for $k = 2$ it says $xyxy = xxyy$, that is $yx = xy$ after cancelling; so for $k = -1$ and $k = 2$ it holds exactly when $Q$ is abelian. For $Q = S_3$ (take $G = S_3$, $N = \lbrace e \rbrace$) it holds exactly for $k \equiv 0$ or $1 \pmod 6$: for $k \equiv 3$, the product $(1\,2)(1\,3)$ is a $3$-cycle and its cube is $e$, while $(1\,2)^3(1\,3)^3 = (1\,2)(1\,3) \ne e$; for $k \equiv 4$, the fourth power of that $3$-cycle is the $3$-cycle itself, while $(1\,2)^4 (1\,3)^4 = e$; and $k \equiv 5$ and $k \equiv 2$ are $k = -1$ and $k = 2$ modulo $6$.
+source:
+  path: lessons/groups/order/03-well-defined-map.md
+  first: 861
+  last: 894
+solves: x.grp.order.well-defined-map.17
+techniques:
+- atom: tech.check-well-definedness
+  citation: '[[tech.check-well-definedness]].'
+references:
+- grp.abelian.primary-decomposition
+- grp.foundations.exponent-two-abelian
+- grp.order.congruence-on-group
+- tech.check-well-definedness
+annotations:
+  technique_note:
+  - '[[tech.check-well-definedness]].'
+  related_uses:
+  - In an abelian group every power map is a homomorphism, and its kernel and image are the subgroups
+    used in [[grp.abelian.primary-decomposition]]. That inversion is a homomorphism exactly when the group
+    is abelian gives [[grp.foundations.exponent-two-abelian]] at once, since there inversion is the identity
+    map.

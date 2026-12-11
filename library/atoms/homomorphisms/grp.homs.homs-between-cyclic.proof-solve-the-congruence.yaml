@@ -1,0 +1,49 @@
+id: grp.homs.homs-between-cyclic.proof-solve-the-congruence
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof A of the theorem on cyclic groups to cyclic groups: solve $n \mid tm$.**
+
+  *Idea.* By the corollary the homomorphisms correspond to the solutions of $x^m = e$ in $C_n$; every element of $C_n$ is $c^t$, and $(c^t)^m = e$ is a divisibility condition on $t$.
+
+  *Part 1.* By [[grp.homs.counting-homs-from-cyclic]] the homomorphisms $C_m \to C_n$ correspond to the $x \in C_n$ with $x^m = e$. Write $x = c^t$ with $0 \le t < n$ ([[grp.foundations.distinct-powers]]). Then $x^m = c^{tm} = e$ if and only if $n$ divides $tm$ ([[grp.foundations.order-of-element]]). Write $m = d m'$ and $n = d n'$, where $d = \gcd(m, n)$ and $\gcd(m', n') = 1$. Then $n \mid tm$ means $d n' \mid t d m'$, that is $n' \mid t m'$, and since $n'$ and $m'$ are coprime this holds exactly when $n' \mid t$ (Euclid's lemma). The multiples of $n' = n/d$ in the range $0 \le t < n = d n'$ are $t = j n'$ with $0 \le j < d$. There are $d$ of them.
+
+  *Part 2.* Since $C_n$ is abelian, $(xy)^k = x^k y^k$ for all $x, y$ ([[grp.foundations.commuting-powers]]), so $p_k$ is a homomorphism, and it sends $c$ to $c^k$. Every endomorphism $\varphi$ of $C_n$ sends $c$ to some $c^k$ with $0 \le k < n$, and then $\varphi = p_k$ by [[grp.homs.determined-on-generators]]. The maps $p_0, \dots, p_{n-1}$ are distinct, since they send $c$ to the distinct elements $c^0, \dots, c^{n-1}$. Finally $p_k(p_l(x)) = (x^l)^k = x^{lk}$ by the laws of exponents, so $p_k \circ p_l = p_{kl}$; and $x^{kl}$ depends only on $kl$ modulo $n$, since $x^n = e$ for every $x \in C_n$. $\blacksquare$
+source:
+  path: lessons/groups/homomorphisms/03-maps-from-cyclic.md
+  first: 246
+  last: 257
+cited_uses:
+- atom: grp.foundations.commuting-powers
+  citation: '[[grp.homs.counting-homs-from-cyclic]], [[grp.homs.determined-on-generators]], [[grp.foundations.distinct-powers]],
+    [[grp.foundations.order-of-element]], [[grp.foundations.commuting-powers]], [[grp.foundations.laws-of-exponents]].'
+- atom: grp.foundations.distinct-powers
+  citation: '[[grp.homs.counting-homs-from-cyclic]], [[grp.homs.determined-on-generators]], [[grp.foundations.distinct-powers]],
+    [[grp.foundations.order-of-element]], [[grp.foundations.commuting-powers]], [[grp.foundations.laws-of-exponents]].'
+- atom: grp.foundations.laws-of-exponents
+  citation: '[[grp.homs.counting-homs-from-cyclic]], [[grp.homs.determined-on-generators]], [[grp.foundations.distinct-powers]],
+    [[grp.foundations.order-of-element]], [[grp.foundations.commuting-powers]], [[grp.foundations.laws-of-exponents]].'
+- atom: grp.foundations.order-of-element
+  citation: '[[grp.homs.counting-homs-from-cyclic]], [[grp.homs.determined-on-generators]], [[grp.foundations.distinct-powers]],
+    [[grp.foundations.order-of-element]], [[grp.foundations.commuting-powers]], [[grp.foundations.laws-of-exponents]].'
+- atom: grp.homs.counting-homs-from-cyclic
+  citation: '[[grp.homs.counting-homs-from-cyclic]], [[grp.homs.determined-on-generators]], [[grp.foundations.distinct-powers]],
+    [[grp.foundations.order-of-element]], [[grp.foundations.commuting-powers]], [[grp.foundations.laws-of-exponents]].'
+- atom: grp.homs.determined-on-generators
+  citation: '[[grp.homs.counting-homs-from-cyclic]], [[grp.homs.determined-on-generators]], [[grp.foundations.distinct-powers]],
+    [[grp.foundations.order-of-element]], [[grp.foundations.commuting-powers]], [[grp.foundations.laws-of-exponents]].'
+legacy_target: grp.homs.homs-between-cyclic
+references:
+- grp.foundations.commuting-powers
+- grp.foundations.distinct-powers
+- grp.foundations.laws-of-exponents
+- grp.foundations.order-of-element
+- grp.homs.counting-homs-from-cyclic
+- grp.homs.determined-on-generators
+annotations:
+  uses_note:
+  - '[[grp.homs.counting-homs-from-cyclic]], [[grp.homs.determined-on-generators]], [[grp.foundations.distinct-powers]],
+    [[grp.foundations.order-of-element]], [[grp.foundations.commuting-powers]], [[grp.foundations.laws-of-exponents]].'
+  packaging:
+  - Direct.

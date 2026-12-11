@@ -1,0 +1,18 @@
+id: grp.foundations.powers-in-a-monoid
+kind: statement
+cluster: foundations
+status: draft
+body: |-
+  **Theorem (powers in a monoid).** Let $M$ be a monoid with neutral element $e$. For $a \in M$ define $a^0 = e$ and $a^{n+1} = a^n a$ for $n \ge 0$; so $a^1 = a$, and for $n \ge 1$ the power $a^n$ is the product of $n$ factors equal to $a$. For all $a, b \in M$ and all integers $m, n \ge 0$:
+
+  1. $a^{m+n} = a^m a^n$; in particular $a^m a^n = a^n a^m$;
+  2. $(a^m)^n = a^{mn}$;
+  3. if $ab = ba$, then $(ab)^n = a^n b^n$.
+
+  In additive notation $a^n$ is written $na$ and called a *multiple*: $0a = 0$, $(n+1)a = na + a$, and the three laws read $(m + n)a = ma + na$, $n(ma) = (nm)a$ and, for commuting $a$ and $b$ (always, by the convention on additive notation), $n(a + b) = na + nb$. In a semigroup with no neutral element the same definitions and laws hold for exponents $m, n \ge 1$, starting from $a^1 = a$. Law 3 needs its hypothesis: see [[grp.foundations.false-powers-of-a-product-split]].
+source:
+  path: lessons/groups/foundations/01-binary-operations.md
+  first: 144
+  last: 152
+references:
+- grp.foundations.false-powers-of-a-product-split

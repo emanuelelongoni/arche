@@ -1,0 +1,21 @@
+id: grp.linear.eg-composition-factors-of-gl2-f7
+kind: example
+cluster: linear
+status: draft
+body: |-
+  **Example (the composition factors of $GL_2(\mathbb{F}_7)$).** Write $G = GL_2(\mathbb{F}_7)$, $S = SL_2(\mathbb{F}_7)$, and $H = \lbrace g \in G : \det g \in \lbrace 1, 2, 4 \rbrace \rbrace$, the matrices whose determinant is a square. Then
+
+  $$\lbrace I \rbrace \ <\ \lbrace I, -I \rbrace \ <\ S \ <\ H \ <\ G, \qquad \text{of orders } 1,\ 2,\ 336,\ 1008,\ 2016,$$
+
+  is a chain of normal subgroups of $G$. Its factors are $C_2$; $S/\lbrace \pm I \rbrace = PSL_2(\mathbb{F}_7)$, simple of order $168$; $H/S \cong \lbrace 1, 2, 4 \rbrace \cong C_3$; and $G/H \cong \mathbb{F}_7^\ast/\lbrace 1, 2, 4 \rbrace \cong C_2$. All four are simple, so this is a composition series ([[grp.series.composition-series]]), and by the Jordan–Hölder theorem ([[grp.series.jordan-holder]]) the composition factors of $GL_2(\mathbb{F}_7)$ are
+
+  $$C_2,\quad C_2,\quad C_3,\quad PSL_2(\mathbb{F}_7), \qquad 2 \cdot 2 \cdot 3 \cdot 168 = 2016 .$$
+
+  A second composition series runs through the centre $Z$, of order $6$: $\lbrace I \rbrace < \lbrace I, -I \rbrace < Z < ZS < G$. Here $ZS = H$, because scalars have square determinants and $|ZS| = 6 \cdot 336/2 = 1008$, and $ZS/Z \cong S/(S \cap Z) = PSL_2(\mathbb{F}_7)$. Its factors, in order, are $C_2, C_3, PSL_2(\mathbb{F}_7), C_2$: the same four groups in another order. The general rule is Exercise 12.
+source:
+  path: lessons/groups/linear/10-psl-simple.md
+  first: 558
+  last: 568
+references:
+- grp.series.composition-series
+- grp.series.jordan-holder

@@ -1,0 +1,47 @@
+id: grp.extensions.retraction-gives-direct-product.proof-kernel-of-the-retraction
+kind: proof
+cluster: extensions
+status: draft
+body: |-
+  **Proof A: the kernel of the retraction is the complement.**
+
+  *Idea.* The kernel of a retraction is a normal subgroup that meets $i(N)$ only in $e$ and, with it, fills $G$; conversely a normal complement commutes with $i(N)$, so projecting onto $i(N)$ is a homomorphism.
+
+  Write $\bar N = i(N)$.
+
+  *(a) implies (c).* Let $r$ be a retraction and $K = \ker r$, a normal subgroup. If $i(n) \in K$ then $n = r(i(n)) = e$; so $\bar N \cap K = \lbrace e \rbrace$. For $g \in G$ put $n = r(g)$. Then $r(i(n)^{-1} g) = r(i(n))^{-1} r(g) = n^{-1} n = e$, so $i(n)^{-1} g \in K$ and $g = i(n) \cdot i(n)^{-1} g \in \bar N K$. So $K$ is a normal complement.
+
+  *(c) implies (a).* Let $K$ be a normal complement. Since $\bar N$ and $K$ are normal with $\bar N \cap K = \lbrace e \rbrace$, every element of $\bar N$ commutes with every element of $K$ ([[grp.products.normal-trivial-intersection-commute]]): for $a \in \bar N$, $k \in K$ the commutator $a k a^{-1} k^{-1}$ is $a \cdot (k a^{-1} k^{-1})$, in $\bar N$, and $(a k a^{-1}) \cdot k^{-1}$, in $K$, so it is $e$. Every $g \in G$ is $g = ak$ with $a \in \bar N$, $k \in K$, and in only one way: $ak = a'k'$ gives $a'^{-1} a = k' k^{-1} \in \bar N \cap K = \lbrace e \rbrace$. Define $r(ak) = i^{-1}(a)$. Then $r(ak \cdot a'k') = r(a a' \cdot k k') = i^{-1}(a a') = r(ak)\, r(a'k')$, using $k a' = a' k$. So $r$ is a homomorphism, and $r(i(n)) = n$. Its kernel is $K$.
+
+  *The bijection.* A retraction $r$ is determined by its kernel $K$: since $G = \bar N K$, every element is $i(n) k$ with $k \in K$, and $r(i(n) k) = n$. And the retraction built from $K$ in the step (c) to (a) has kernel $K$. So $r \mapsto \ker r$ is a bijection.
+
+  *The extension splits.* A normal complement is in particular a complement, so when (c) holds the extension splits by [[grp.extensions.split-iff-complement]].
+
+  *(c) implies (b).* Let $K$ be a normal complement. By [[grp.extensions.split-iff-complement]], with $t = (\pi|_K)^{-1}$ the extension is equivalent to the standard extension of $\varphi(x)(n) = i^{-1}(t(x)\, i(n)\, t(x)^{-1})$. Since $t(x) \in K$ commutes with every element of $\bar N$, $\varphi(x)$ is the identity for every $x$. So $N \rtimes_\varphi Q$ is $N \times Q$, and the extension is equivalent to the direct-product extension.
+
+  *(b) implies (a).* Let $\theta : G \to N \times Q$ be an equivalence and let $\mathrm{pr}_1 : N \times Q \to N$ be the first projection, a homomorphism. Then $r = \mathrm{pr}_1 \circ \theta$ is a homomorphism with $r(i(n)) = \mathrm{pr}_1(n, e) = n$. $\blacksquare$
+source:
+  path: lessons/groups/extensions/02-split-extensions.md
+  first: 185
+  last: 206
+cited_uses:
+- atom: grp.extensions.split-iff-complement
+  citation: '[[grp.extensions.split-iff-complement]], [[grp.products.normal-trivial-intersection-commute]],
+    [[grp.products.direct-product]].'
+- atom: grp.products.direct-product
+  citation: '[[grp.extensions.split-iff-complement]], [[grp.products.normal-trivial-intersection-commute]],
+    [[grp.products.direct-product]].'
+- atom: grp.products.normal-trivial-intersection-commute
+  citation: '[[grp.extensions.split-iff-complement]], [[grp.products.normal-trivial-intersection-commute]],
+    [[grp.products.direct-product]].'
+legacy_target: grp.extensions.retraction-gives-direct-product
+references:
+- grp.extensions.split-iff-complement
+- grp.products.direct-product
+- grp.products.normal-trivial-intersection-commute
+annotations:
+  uses_note:
+  - '[[grp.extensions.split-iff-complement]], [[grp.products.normal-trivial-intersection-commute]], [[grp.products.direct-product]].'
+  packaging:
+  - Direct; (a) and (c) are shown equivalent, with the bijection between retractions and normal complements,
+    then (c) gives (b) and (b) gives (a).

@@ -1,0 +1,29 @@
+id: grp.linear.order-of-gl.proof-orbit-stabiliser-on-non-zero-vectors.comparison
+kind: comparison
+cluster: linear
+status: draft
+body: '**Comparing the two proofs.** Proof A counts a set that the group is in bijection with; it uses
+  no group theory beyond the definition, and it counts more than the group: the same lemma counts independent
+  $k$-tuples, which is what the count of subspaces needs. Proof B uses the action and gives structure
+  that Proof A hides: the stabiliser of $e_1$ is the set of matrices displayed above, of order $q^{n-1}
+  |GL_{n-1}(\mathbb{F}_q)|$ (the stabiliser of any other non-zero vector $v$ is its conjugate $h G_{e_1}
+  h^{-1}$, for any $h$ with $h e_1 = v$). The map sending a matrix of $G_{e_1}$ to its block $A$ is a
+  homomorphism (block multiplication gives $\begin{pmatrix} 1 & b \\ 0 & A \end{pmatrix} \begin{pmatrix}
+  1 & b'' \\ 0 & A'' \end{pmatrix} = \begin{pmatrix} 1 & b'' + bA'' \\ 0 & AA'' \end{pmatrix}$), with
+  kernel the $q^{n-1}$ matrices with $A = I$, which multiply by adding their rows $b$. So the stabiliser
+  has a normal subgroup isomorphic to $(\mathbb{F}_q^{n-1}, +)$, the kernel, with quotient isomorphic
+  to $GL_{n-1}(\mathbb{F}_q)$ (the map is onto, since $b = 0$ is allowed), and the recursion of Proof
+  B is a statement about subgroups, not only about numbers. The two proofs are close relatives, since
+  Proof B''s first factor $q^n - 1$ is Proof A''s choice of first column; but Proof A builds each matrix
+  and Proof B divides the group into cosets of a stabiliser, so they are counted here as two ideas. Proof
+  B is the one that generalises to groups given as symmetries of something, where no "list of columns"
+  is available: the order of the rotation group of a cube is found the same way in [[grp.actions.eg-cube-rotations]].'
+source:
+  path: lessons/groups/linear/02-order-of-gl.md
+  first: 215
+  last: 240
+source_proof_group:
+- grp.linear.order-of-gl.proof-count-ordered-bases
+- grp.linear.order-of-gl.proof-orbit-stabiliser-on-non-zero-vectors
+references:
+- grp.actions.eg-cube-rotations

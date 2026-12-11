@@ -1,0 +1,35 @@
+id: grp.permutations.a4-no-subgroup-of-order-6.proof-neither-group-of-order-6-fits
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  **Proof D: neither group of order $6$ fits inside $A_4$.**
+
+  *Idea.* A group of order $6$ is $C_6$ or $S_3$. $A_4$ has no element of order $6$, and its elements of order $2$ commute with each other, while those of $S_3$ do not.
+
+  Suppose $H \le A_4$ and $|H| = 6$. By [[grp.classification.order-up-to-7]], $H$ is cyclic of order $6$ or isomorphic to $S_3$.
+
+  The elements of $A_4$ are $e$, the three products $d_1, d_2, d_3$ of two disjoint transpositions, of order $2$, and the eight $3$-cycles, of order $3$ ([[grp.permutations.order-from-cycle-type]]). None has order $6$, so $H$ is not cyclic.
+
+  In $S_3$ the transpositions $(1\,2)$ and $(1\,3)$ have order $2$ and do not commute: $(1\,2)(1\,3) = (1\,3\,2)$ while $(1\,3)(1\,2) = (1\,2\,3)$. An isomorphism carries elements of order $2$ to elements of order $2$ and commuting pairs to commuting pairs, so if $H \cong S_3$ then $H$ contains two elements of order $2$ that do not commute. But the elements of order $2$ in $A_4$ are $d_1, d_2, d_3$, and any two of them commute, since $V$ is abelian ([[grp.permutations.klein-four-in-s4]]). So $H \not\cong S_3$ either. $\blacksquare$
+source:
+  path: lessons/groups/permutations/09-s4-and-a4.md
+  first: 397
+  last: 412
+cited_uses:
+- atom: grp.classification.order-up-to-7
+  citation: '[[grp.classification.order-up-to-7]], [[grp.permutations.order-from-cycle-type]], [[grp.permutations.klein-four-in-s4]].'
+- atom: grp.permutations.klein-four-in-s4
+  citation: '[[grp.classification.order-up-to-7]], [[grp.permutations.order-from-cycle-type]], [[grp.permutations.klein-four-in-s4]].'
+- atom: grp.permutations.order-from-cycle-type
+  citation: '[[grp.classification.order-up-to-7]], [[grp.permutations.order-from-cycle-type]], [[grp.permutations.klein-four-in-s4]].'
+legacy_target: grp.permutations.a4-no-subgroup-of-order-6
+references:
+- grp.classification.order-up-to-7
+- grp.permutations.klein-four-in-s4
+- grp.permutations.order-from-cycle-type
+annotations:
+  uses_note:
+  - '[[grp.classification.order-up-to-7]], [[grp.permutations.order-from-cycle-type]], [[grp.permutations.klein-four-in-s4]].'
+  packaging:
+  - Contradiction, by cases on the isomorphism type of $H$.

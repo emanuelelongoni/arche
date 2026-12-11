@@ -1,0 +1,37 @@
+id: x.grp.order.equivalence-and-partition.12.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  Two facts about relations are used. First, composition is associative: $x \mathrel{((R;S);T)} w$ and $x \mathrel{(R;(S;T))} w$ both say that there are $y$, $z$ with $x \mathrel{R} y$, $y \mathrel{S} z$, $z \mathrel{T} w$. Second, $(R;S)^{-1} = S^{-1};R^{-1}$: $z \mathrel{(R;S)} x$ means $z \mathrel{R} y$ and $y \mathrel{S} x$ for some $y$, that is $x \mathrel{S^{-1}} y$ and $y \mathrel{R^{-1}} z$. Also, for an equivalence relation $E$ we have $E^{-1} = E$ by symmetry and $E;E = E$: transitivity gives $E;E \subseteq E$, and $x \mathrel{E} y$ together with $y \mathrel{E} y$ gives $E \subseteq E;E$.
+
+  (a) Write $C = {\sim};{\approx}$. *If $C$ is an equivalence relation,* it is symmetric, so $C = C^{-1} = {\approx}^{-1};{\sim}^{-1} = {\approx};{\sim}$. *Conversely, suppose $C = {\approx};{\sim}$.* Reflexive: $x \sim x$ and $x \approx x$ give $x \mathrel{C} x$. Symmetric: $C^{-1} = {\approx};{\sim} = C$. Transitive:
+
+  $$C;C = {\sim};({\approx};{\sim});{\approx} = {\sim};({\sim};{\approx});{\approx} = ({\sim};{\sim});({\approx};{\approx}) = {\sim};{\approx} = C .$$
+
+  *Smallest.* $C$ contains $\sim$ (take $y = z$, using $z \approx z$) and $\approx$ (take $y = x$). Any equivalence relation $T$ containing both contains $C$: from $x \sim y$ and $y \approx z$ we get $x \mathrel{T} y$ and $y \mathrel{T} z$, so $x \mathrel{T} z$.
+
+  (b) If $x \sim_H y$ and $y \sim_K z$, then $x^{-1} z = (x^{-1} y)(y^{-1} z) \in HK$. Conversely, if $x^{-1} z = hk$ with $h \in H$ and $k \in K$, put $y = xh$; then $x^{-1} y = h \in H$ and $y^{-1} z = h^{-1} x^{-1} z = k \in K$.
+
+  (c) By (b), ${\sim_H};{\sim_K} = {\sim_{HK}}$ and ${\sim_K};{\sim_H} = {\sim_{KH}}$. By [[grp.order.equivalence-from-subset]], applied to the subset $HK$, the relation $\sim_{HK}$ is an equivalence relation exactly when $HK$ is a subgroup. By (a) this happens exactly when $\sim_{HK} = \sim_{KH}$. The class of $e$ under $\sim_S$ is $S$, so $\sim_{HK} = \sim_{KH}$ exactly when $HK = KH$. $\blacksquare$
+source:
+  path: lessons/groups/order/02-equivalence-and-partition.md
+  first: 714
+  last: 741
+solves: x.grp.order.equivalence-and-partition.12
+techniques:
+- atom: tech.turn-coset-equality-into-membership
+  citation: '[[tech.turn-coset-equality-into-membership]].'
+references:
+- grp.cosets.modular-identity-for-permuting-subgroups
+- grp.cosets.permutable-subgroups
+- grp.cosets.product-is-subgroup
+- grp.order.equivalence-from-subset
+- tech.turn-coset-equality-into-membership
+annotations:
+  technique_note:
+  - '[[tech.turn-coset-equality-into-membership]].'
+  related_uses:
+  - Part (c) is [[grp.cosets.product-is-subgroup]], and (a) shows that $HK$ is then the join of $H$ and
+    $K$ in the subgroup lattice. Commuting equivalence relations (also called permuting) reappear in [[grp.cosets.permutable-subgroups]]
+    and in the modular law [[grp.cosets.modular-identity-for-permuting-subgroups]].

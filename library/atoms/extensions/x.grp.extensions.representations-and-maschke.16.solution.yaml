@@ -1,0 +1,39 @@
+id: x.grp.extensions.representations-and-maschke.16.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** False.
+
+  *Witness.* Let $G$ be the group of the $18$ maps $x \mapsto \varepsilon x + b$ of $\mathbb{F}_3^2$ to itself, with $\varepsilon = \pm 1$ and $b \in \mathbb{F}_3^2$, under composition. (The composite of $x \mapsto \varepsilon x + b$ after $x \mapsto \varepsilon' x + b'$ is $x \mapsto \varepsilon\varepsilon' x + (\varepsilon b' + b)$, and the inverse of $x \mapsto \varepsilon x + b$ is $x \mapsto \varepsilon x - \varepsilon b$, so this is a group.) Let $A$ be the subgroup of the nine translations $\tau_b : x \mapsto x + b$, and $t : x \mapsto -x$. Then $A \cong C_3 \times C_3$ is abelian and not cyclic, $t^2 = e$, $t\tau_bt^{-1} = \tau_{-b} = \tau_b^{-1}$, and $G = A \cup tA$.
+
+  *The centre of $G$ is trivial, so it is cyclic.* A translation $\tau_b$ with $b \ne 0$ does not commute with $t$, since $t\tau_bt^{-1} = \tau_{-b}$ and $-b \ne b$ in $\mathbb{F}_3^2$. An element $t\tau_b$ does not commute with $\tau_c$ for $c \ne 0$: $\tau_c(t\tau_b)$ is $x \mapsto -x - b + c$ and $(t\tau_b)\tau_c$ is $x \mapsto -x - c - b$, and $c \ne -c$.
+
+  *No irreducible representation is faithful.* Let $(V, \rho)$ be an irreducible representation of $G$ over $\mathbb{C}$; it is non-zero and finite-dimensional. The maps $\rho(a)$, $a \in A$, commute, so by [[grp.extensions.commuting-maps-common-eigenvector]] there are $v \ne 0$ and a homomorphism $\lambda : A \to \mathbb{C}^\times$ with $\rho(a)v = \lambda(a)v$ for all $a \in A$. The image of $\lambda$ is a finite subgroup of $\mathbb{C}^\times$, so it is cyclic ([[grp.abelian.finite-subgroup-of-field-cyclic]]); $A$ is not cyclic; so $\lambda$ is not injective, and there is $a_0 \ne e$ in $A$ with $\lambda(a_0) = 1$.
+
+  Let $U$ be the span of $v$ and $\rho(t)v$. For $a \in A$, $\rho(a)\rho(t)v = \rho(t)\rho(t^{-1}at)v = \rho(t)\rho(a^{-1})v = \lambda(a)^{-1}\rho(t)v$. And $\rho(t)\rho(t)v = \rho(t^2)v = v$. So $U$ is carried to itself by $\rho(A)$ and by $\rho(t)$, hence by all of $G = A \cup tA$. As $U \ne 0$ and $V$ is irreducible, $U = V$. Now $\rho(a_0)v = v$ and $\rho(a_0)\rho(t)v = \lambda(a_0)^{-1}\rho(t)v = \rho(t)v$. So $\rho(a_0)$ fixes a spanning set of $V$, and $\rho(a_0) = \mathrm{id}$ with $a_0 \ne e$: $\rho$ is not faithful.
+
+  No claim is made that $18$ is the least order of a witness.
+source:
+  path: lessons/groups/extensions/10-representations-and-maschke.md
+  first: 857
+  last: 880
+solves: x.grp.extensions.representations-and-maschke.16
+techniques:
+- atom: tech.eigenspaces-of-commuting-maps-are-invariant
+  citation: '[[tech.restrict-the-action-to-a-subgroup]], [[tech.eigenspaces-of-commuting-maps-are-invariant]].'
+- atom: tech.restrict-the-action-to-a-subgroup
+  citation: '[[tech.restrict-the-action-to-a-subgroup]], [[tech.eigenspaces-of-commuting-maps-are-invariant]].'
+references:
+- grp.abelian.finite-subgroup-of-field-cyclic
+- grp.extensions.commuting-maps-common-eigenvector
+- grp.zoo.dn
+- tech.eigenspaces-of-commuting-maps-are-invariant
+- tech.restrict-the-action-to-a-subgroup
+annotations:
+  technique_note:
+  - '[[tech.restrict-the-action-to-a-subgroup]], [[tech.eigenspaces-of-commuting-maps-are-invariant]].'
+  related_uses:
+  - 'Exercise 13, of which the spanning argument is the case $[G : A] = 2$; Exercise 11, whose converse
+    this refutes. The group $G$ is a generalised dihedral group: an abelian group extended by an element
+    that inverts it, as $D_n$ is $C_n$ extended by a reflection ([[grp.zoo.dn]]).'

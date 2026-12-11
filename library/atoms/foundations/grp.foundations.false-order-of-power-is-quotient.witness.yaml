@@ -1,0 +1,15 @@
+id: grp.foundations.false-order-of-power-is-quotient.witness
+kind: witness
+cluster: foundations
+status: draft
+body: |-
+  The residue $1$ modulo $4$ under addition has order $4$, and its multiple $2$ has order $2$, since $2 + 2 \equiv 0$. This is the smallest witness: for $n = 1$ there is no such $k$, and for $n = 2, 3$, which are prime, the statement holds.
+
+  *Where the argument fails.* The tempting argument: if $(g^k)^m = e$ then $n \mid km$; since $0 < k < n$, $n$ does not divide $k$, so $n$ divides $m$. The last step is (E) with $\gcd(n, k) = 1$, and that hypothesis is missing. "$n \mid km$ and $n \nmid k$ imply $n \mid m$" holds for all integers $k$ and $m$ exactly when $n = 1$ or $n$ is prime (for $n = 1$ it holds because $1 \nmid k$ never happens). By [[grp.foundations.order-of-power]] the statement holds for a given $n$ exactly when every $k$ with $0 < k < n$ is coprime to $n$, that is, when $n = 1$ or $n$ is prime.
+source:
+  path: lessons/groups/foundations/06-order-of-power.md
+  first: 344
+  last: 354
+refutes: grp.foundations.false-order-of-power-is-quotient
+references:
+- grp.foundations.order-of-power

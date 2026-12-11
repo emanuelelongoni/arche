@@ -1,0 +1,24 @@
+id: grp.sylow.order-pqr
+kind: statement
+cluster: sylow
+status: draft
+body: |-
+  **Theorem (order $pqr$).** Let $p < q < r$ be primes and $|G| = pqr$. Then:
+
+  1. $n_r = 1$: the subgroup $R$ of order $r$ is normal in $G$;
+  2. for every Sylow $q$-subgroup $Q$ of $G$, the product $QR$ is a normal subgroup of $G$ of order $qr$.
+
+  In particular some Sylow subgroup of $G$ is normal and $G$ is not simple. The Sylow $p$- and $q$-subgroups need not be normal ([[grp.sylow.false-every-sylow-of-pqr-normal]]), and normal subgroups of order $pq$ or $pr$ need not exist ([[grp.sylow.false-normal-subgroup-for-any-two-primes]]). Exercise 16 shows that $G$ has only one subgroup of order $qr$.
+source:
+  path: lessons/groups/sylow/08-counting-elements.md
+  first: 194
+  last: 201
+references:
+- grp.sylow.false-every-sylow-of-pqr-normal
+- grp.sylow.false-normal-subgroup-for-any-two-primes
+relations:
+- relation: uses
+  target: grp.sylow.order-pq
+  reason: Proof A passes to a quotient of order tr and to a subgroup of order sr, with s, t < r, and in
+    each uses the arithmetic of the order pq theorem, that the Sylow subgroup for the larger prime is
+    unique.

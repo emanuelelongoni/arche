@@ -1,0 +1,33 @@
+id: grp.series.jordan-holder.proof-induction-on-the-order
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof C of the Jordan–Hölder theorem, for finite groups: the same diamond, by induction on the order.**
+
+  *Idea.* As in Proof B, but induct on $|G|$. Then $M$ and $N$ are smaller than $G$ whatever their series look like, and $D$ has a composition series because it is finite.
+
+  Let $G$ be finite, and suppose the theorem holds for all groups of order less than $|G|$. If $G = 1$ its only composition series is $1$. Otherwise let $S$ and $T$ be composition series with second terms $M$ and $N$, maximal normal subgroups of $G$, both of order less than $|G|$. If $M = N$, the parts of $S$ and $T$ below $M$ are composition series of $M$, equivalent by the hypothesis on $M$; add the common top factor. If $M \ne N$, let $D = M \cap N$; it is finite, so it has a composition series $D > D_1 > \cdots > 1$ ([[grp.series.composition-series-exists]]). Form $S'$ and $T'$ as in Proof B. By the hypothesis on $M$, the part of $S$ below $M$ is equivalent to $M > D > D_1 > \cdots > 1$, so $S$ is equivalent to $S'$; by the hypothesis on $N$, $T$ is equivalent to $T'$; and $S'$, $T'$ are equivalent by the diamond lemma [[grp.series.two-maximal-normal-subgroups]], swapping the top two factors. $\blacksquare$
+source:
+  path: lessons/groups/series/05-jordan-holder.md
+  first: 316
+  last: 325
+cited_uses:
+- atom: grp.homs.maximal-normal-subgroup
+  citation: '[[grp.series.two-maximal-normal-subgroups]], [[grp.series.composition-series-exists]], [[grp.homs.maximal-normal-subgroup]].'
+- atom: grp.series.composition-series-exists
+  citation: '[[grp.series.two-maximal-normal-subgroups]], [[grp.series.composition-series-exists]], [[grp.homs.maximal-normal-subgroup]].'
+- atom: grp.series.two-maximal-normal-subgroups
+  citation: '[[grp.series.two-maximal-normal-subgroups]], [[grp.series.composition-series-exists]], [[grp.homs.maximal-normal-subgroup]].'
+references:
+- grp.homs.maximal-normal-subgroup
+- grp.series.composition-series-exists
+- grp.series.two-maximal-normal-subgroups
+annotations:
+  uses_note:
+  - '[[grp.series.two-maximal-normal-subgroups]], [[grp.series.composition-series-exists]], [[grp.homs.maximal-normal-subgroup]].'
+  packaging:
+  - 'Strong induction on $|G|$. This is the idea of Proof B in another packaging, not a second idea: the
+    induction on the order removes the bookkeeping of lengths, and the price is that it proves the theorem
+    only for finite groups.'
+proves: grp.series.jordan-holder-finite

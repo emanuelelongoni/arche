@@ -1,0 +1,34 @@
+id: grp.solvable.abelian-normal-subgroup-inside-normal.proof-last-term-of-the-derived-series-of-n
+kind: proof
+cluster: solvable
+status: draft
+body: |-
+  **Proof A: the last non-trivial term of the derived series of $N$.**
+
+  *Idea.* The last non-trivial term of the derived series of $N$ is abelian, and, being defined from $N$ alone, it is characteristic in $N$, hence normal in $G$.
+
+  $N$ is solvable, being a subgroup of the solvable group $G$ (part 1 of [[grp.solvable.closure-properties]]). Let $d = \operatorname{dl}(N)$. Since $N \ne 1$ and only the trivial group has derived length $0$, $d \ge 1$. Put $A = N^{(d-1)}$. Then $A \ne 1$, because $d$ is the least index with $N^{(d)} = 1$; $A \le N$; and $A' = N^{(d)} = 1$, so $A$ is abelian. Every automorphism of $N$ maps each term of the derived series of $N$ onto itself ([[grp.solvable.derived-series-functorial]]), so $A$ is characteristic in $N$. For $g \in G$, the map $x \mapsto gxg^{-1}$ restricts to an automorphism of $N$, because $N$ is normal in $G$; so $gAg^{-1} = A$, and $A$ is normal in $G$ ([[grp.homs.characteristic-subgroup]]). $\blacksquare$
+source:
+  path: lessons/groups/solvable/10-mixed-sheet.md
+  first: 124
+  last: 134
+cited_uses:
+- atom: grp.homs.characteristic-subgroup
+  citation: '[[grp.solvable.closure-properties]] (part 1), [[grp.solvable.derived-series-functorial]],
+    [[grp.homs.characteristic-subgroup]].'
+- atom: grp.solvable.closure-properties
+  citation: '[[grp.solvable.closure-properties]] (part 1), [[grp.solvable.derived-series-functorial]],
+    [[grp.homs.characteristic-subgroup]].'
+- atom: grp.solvable.derived-series-functorial
+  citation: '[[grp.solvable.closure-properties]] (part 1), [[grp.solvable.derived-series-functorial]],
+    [[grp.homs.characteristic-subgroup]].'
+legacy_target: grp.solvable.abelian-normal-subgroup-inside-normal
+references:
+- grp.homs.characteristic-subgroup
+- grp.solvable.closure-properties
+- grp.solvable.derived-series-functorial
+annotations:
+  uses_note:
+  - '[[grp.solvable.closure-properties]] (part 1), [[grp.solvable.derived-series-functorial]], [[grp.homs.characteristic-subgroup]].'
+  packaging:
+  - 'Direct, with an extremal choice: the last non-trivial term of a descending series.'

@@ -1,0 +1,46 @@
+id: grp.homs.aut-of-cyclic.proof-generators-to-generators
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof B: an automorphism is the same as a choice of generator.**
+
+  *Idea.* Fix the generator $a$. An automorphism sends $a$ to a generator and is determined by it, and every generator is reached. So automorphisms correspond to generators, that is, to exponents $k$ coprime to $n$, and composing them multiplies exponents.
+
+  Let $\mathrm{Gen}$ be the set of generators of $C_n$. For $f \in \operatorname{Aut}(C_n)$, the element $f(a)$ generates: every element of $C_n$ is $f(a^k) = f(a)^k$ for some $k$ ([[grp.homs.hom-preserves-structure]]), because $f$ is surjective and every element of $C_n$ is a power of $a$. So $\varepsilon(f) = f(a)$ defines a map $\varepsilon \colon \operatorname{Aut}(C_n) \to \mathrm{Gen}$.
+
+  *$\varepsilon$ is injective*, because two homomorphisms that agree on a generator are equal ([[grp.homs.determined-on-generators]]).
+
+  *$\varepsilon$ is surjective.* Let $b \in \mathrm{Gen}$. Then $b^n = e$, so by [[grp.homs.homs-from-cyclic]] there is a homomorphism $f \colon C_n \to C_n$ with $f(a) = b$. Its image contains $\langle b \rangle = C_n$, so $f$ is surjective, and a surjective map from a finite set to itself is a bijection. So $f \in \operatorname{Aut}(C_n)$ and $\varepsilon(f) = b$.
+
+  The generators of $C_n$ are the $a^k$ with $\gcd(k, n) = 1$ ([[grp.foundations.generators-of-cyclic]]). So the automorphisms are the maps $f$ with $f(a) = a^k$, $\gcd(k, n) = 1$; such an $f$ agrees with $p_k$ on $a$, so $f = p_k$, and $p_k = p_l$ exactly when $a^k = a^l$, that is $k \equiv l \pmod n$. This gives parts 1 and 2. For part 3, define $\Psi \colon \operatorname{Aut}(C_n) \to (\mathbb{Z}/n)^\times$ by $\Psi(f) = [k]$ where $f(a) = a^k$; the class $[k]$ is determined by $f$ because $a$ has order $n$. If $f(a) = a^k$ and $g(a) = a^l$ then $(f \circ g)(a) = f(a^l) = f(a)^l = a^{kl}$, so $\Psi(f \circ g) = \Psi(f)\Psi(g)$. $\Psi$ is a bijection, because $\varepsilon$ is one and $k \mapsto a^k$ is a bijection from the classes coprime to $n$ onto $\mathrm{Gen}$; its inverse is $\Phi$. For part 4 the same argument applies to an infinite cyclic group $\langle a \rangle$, whose generators are exactly $a$ and $a^{-1}$: if $\langle a^k \rangle = \langle a \rangle$ then $a = a^{km}$ for some $m$, so $km = 1$. The existence of $f$ with $f(a) = b$ for each generator $b$ comes from part 1 of [[grp.homs.homs-from-cyclic]], and its surjectivity from $\langle b \rangle = \langle a \rangle$; it is injective because its kernel is trivial: $f(a^m) = b^m = e$ forces $m = 0$, as $b = a^{\pm 1}$ has infinite order. $\blacksquare$
+source:
+  path: lessons/groups/homomorphisms/10-aut-of-cyclic.md
+  first: 210
+  last: 227
+cited_uses:
+- atom: grp.foundations.generators-of-cyclic
+  citation: '[[grp.homs.determined-on-generators]], [[grp.homs.homs-from-cyclic]], [[grp.homs.hom-preserves-structure]],
+    [[grp.foundations.generators-of-cyclic]].'
+- atom: grp.homs.determined-on-generators
+  citation: '[[grp.homs.determined-on-generators]], [[grp.homs.homs-from-cyclic]], [[grp.homs.hom-preserves-structure]],
+    [[grp.foundations.generators-of-cyclic]].'
+- atom: grp.homs.hom-preserves-structure
+  citation: '[[grp.homs.determined-on-generators]], [[grp.homs.homs-from-cyclic]], [[grp.homs.hom-preserves-structure]],
+    [[grp.foundations.generators-of-cyclic]].'
+- atom: grp.homs.homs-from-cyclic
+  citation: '[[grp.homs.determined-on-generators]], [[grp.homs.homs-from-cyclic]], [[grp.homs.hom-preserves-structure]],
+    [[grp.foundations.generators-of-cyclic]].'
+legacy_target: grp.homs.aut-of-cyclic
+references:
+- grp.foundations.generators-of-cyclic
+- grp.homs.determined-on-generators
+- grp.homs.hom-preserves-structure
+- grp.homs.homs-from-cyclic
+annotations:
+  uses_note:
+  - '[[grp.homs.determined-on-generators]], [[grp.homs.homs-from-cyclic]], [[grp.homs.hom-preserves-structure]],
+    [[grp.foundations.generators-of-cyclic]].'
+  packaging:
+  - 'Direct: an explicit bijection with the set of generators, then a check that it turns composition
+    into multiplication.'

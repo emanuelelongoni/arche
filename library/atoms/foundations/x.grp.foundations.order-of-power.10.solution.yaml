@@ -1,0 +1,33 @@
+id: x.grp.foundations.order-of-power.10.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  *A preliminary.* If $xb = bx$, then $x^m b = b x^m$ for every integer $m$. For $m \ge 0$ by induction: $x^{m+1} b = x^m (x b) = x^m b x = b x^m x = b x^{m+1}$. Multiplying $xb = bx$ on both sides by $x^{-1}$ gives $b x^{-1} = x^{-1} b$, and the case $m < 0$ follows by applying the first case to $x^{-1}$.
+
+  (a) Since $a^5 = e$, $a = a^6 = (a^3)^2$, a power of $a^3$. By the preliminary with $x = a^3$, $b$ commutes with $(a^3)^2 = a$.
+
+  (b) *Statement.* If $|a| = n$ is finite, $\gcd(n, k) = 1$ and $a^k b = b a^k$, then $ab = ba$. *Proof.* By part 3 of [[grp.foundations.powers-of-a-power]], $a$ is a power of $a^k$: explicitly, $1 = un + vk$ gives $a = (a^n)^u (a^k)^v = (a^k)^v$. By the preliminary with $x = a^k$, $b$ commutes with $(a^k)^v = a$. $\blacksquare$
+
+  (c) In the symmetries of a square ([[grp.zoo.d4]]), as permutations of the corners $1, 2, 3, 4$ (composition right to left), let $a = (1\,2\,3\,4)$, a quarter turn of order $4$, and $b = (2\,4)$, a reflection. Then $a^2 = (1\,3)(2\,4)$, and $a^2 b = (1\,3) = b a^2$. But $ab = (1\,2)(3\,4)$ and $ba = (1\,4)(2\,3)$. Here $\gcd(4, 2) = 2$, and $a$ is not a power of $a^2$.
+source:
+  path: lessons/groups/foundations/06-order-of-power.md
+  first: 685
+  last: 706
+solves: x.grp.foundations.order-of-power.10
+techniques:
+- atom: tech.bezout-on-exponents
+  citation: '[[tech.bezout-on-exponents]].'
+references:
+- grp.foundations.commuting-coprime-orders
+- grp.foundations.powers-of-a-power
+- grp.products.crt
+- grp.zoo.d4
+- lesson.grp.foundations.exponents
+- tech.bezout-on-exponents
+annotations:
+  technique_note:
+  - '[[tech.bezout-on-exponents]].'
+  related_uses:
+  - '[[grp.foundations.commuting-coprime-orders]]; [[grp.products.crt]]; unique $k$-th roots for $k$ coprime
+    to $|G|$, in [[lesson.grp.foundations.exponents]].'

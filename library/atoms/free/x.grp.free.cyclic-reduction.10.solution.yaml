@@ -1,0 +1,25 @@
+id: x.grp.free.cyclic-reduction.10.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  **Answer.** D, B, F, H, A, E. Lines C and G do not belong.
+
+  D disposes of $u = e$, which B needs ($c$ non-empty). B introduces $a$ and $c$, which F uses; F introduces $v'$, which H uses; H introduces $d$ and shows $v' = d$, which A uses; A gives $c = d$ and E concludes. Line C makes an unjustified step: $(u v^{-1})^n = u^n v^{-n}$ holds when $u$ and $v$ commute, which no other line establishes. The identity is not a law of groups: for $n = 2$, $(u v^{-1})^2 = u v^{-1} u v^{-1}$, and in $F(a, b)$ with $u = a$, $v = b$ this is $a b^{-1} a b^{-1}$, not $a^2 b^{-2}$ (this pair does not satisfy $u^2 = v^2$, so it shows only that). Under the hypothesis $u^n = v^n$ the equation of C is in fact true in $F$, since $u$ and $v$ then commute by Exercise 12(a); but that rests on [[grp.free.centralisers-cyclic]], a result from which the statement follows at once, so at this point of the argument C is unjustified rather than false. It is the argument that works in abelian groups and fails in [[grp.free.false-roots-unique-in-torsion-free-groups]]. Line G is wrong: a rotation of $d$ need not be $d$, and the argument has the stronger information that $c^n$ and $d^n$ are equal as words.
+source:
+  path: lessons/groups/free/05-cyclic-reduction.md
+  first: 744
+  last: 768
+solves: x.grp.free.cyclic-reduction.10
+techniques: []
+references:
+- grp.free.centralisers-cyclic
+- grp.free.false-roots-unique-in-torsion-free-groups
+- grp.free.roots-in-free-groups
+- grp.free.roots-in-free-groups.proof-compare-periodic-words
+annotations:
+  technique_note:
+  - None from the registry. The proof conjugates $u$ to its cyclic reduction and compares words, as in
+    [[grp.free.roots-in-free-groups.proof-compare-periodic-words]].
+  related_uses:
+  - '[[grp.free.roots-in-free-groups]], statement 4, proved there through statement 3 instead; [[grp.free.false-roots-unique-in-torsion-free-groups]].'

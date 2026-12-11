@@ -1,0 +1,26 @@
+id: x.grp.products.internal-direct-product.04.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** (2) $c = (h k h^{-1}) \cdot k^{-1}$, and $h k h^{-1} \in K$ because $K$ is normal and $k \in K$; so $c$ is a product of two elements of $K$, and $c \in K$.
+
+  Step (3) needs $c$ in both subgroups. Step (1) gave $H$; the missing step brackets the same four letters the other way to get $K$. The last clause of (3) multiplies $c = e$ on the right by $kh$.
+source:
+  path: lessons/groups/products/02-internal-direct-product.md
+  first: 568
+  last: 588
+solves: x.grp.products.internal-direct-product.04
+techniques:
+- atom: tech.trap-a-commutator-in-two-normal-subgroups
+  citation: '[[tech.trap-a-commutator-in-two-normal-subgroups]].'
+references:
+- grp.nilpotent.coprime-orders-commute
+- grp.solvable.commutator
+- tech.trap-a-commutator-in-two-normal-subgroups
+annotations:
+  technique_note:
+  - '[[tech.trap-a-commutator-in-two-normal-subgroups]].'
+  related_uses:
+  - The same bracketing proves $[H, K] \le H \cap K$ for any normal $H$ and $K$ ([[grp.solvable.commutator]]),
+    and in [[grp.nilpotent.coprime-orders-commute]] it shows that normal subgroups of coprime orders commute.

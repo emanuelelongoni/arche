@@ -1,0 +1,50 @@
+id: tech.show-normal-as-a-kernel
+kind: technique
+cluster: techniques
+status: draft
+body: Prove that a subgroup is normal by exhibiting a homomorphism of which it is the kernel.
+source:
+  path: lessons/techniques/registry.yaml
+details:
+  id: tech.show-normal-as-a-kernel
+  name: Show a subgroup is normal as a kernel
+  move: Prove that a subgroup is normal by exhibiting a homomorphism of which it is the kernel.
+  cue: The subgroup is described by a condition (even, of determinant one, fixing every point) that reads
+    as 'is sent to the identity'.
+  instances:
+  - grp.homs.kernel-normal
+  - grp.permutations.alternating-group
+  - grp.linear.projective-groups
+  - grp.cosets.core
+  - grp.homs.inner-automorphisms
+  near:
+  - tech.abelianise
+  - tech.identify-a-quotient-by-a-surjection
+  - tech.show-normal-by-uniqueness
+  - tech.list-the-possible-kernels
+references: []
+relations:
+- relation: catalogue-instance
+  target: grp.homs.inner-automorphisms
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.homs.kernel-normal
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.linear.projective-groups
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.permutations.alternating-group
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: confusable-with
+  target: tech.abelianise
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.identify-a-quotient-by-a-surjection
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.list-the-possible-kernels
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.show-normal-by-uniqueness
+  reason: The technique catalogue identifies these moves as easily confused.

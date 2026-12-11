@@ -1,0 +1,31 @@
+id: grp.series.krull-remak-schmidt-for-finite-abelian-groups.proof-specialise-the-general-theorem
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof A of the theorem on products of cyclic groups: apply the general theorem.**
+
+  *Idea.* A cyclic group of prime power order is indecomposable, so each side is a Remak decomposition of the same finite group, and the general theorem matches the factors.
+
+  If $a = b$ and the second list is a rearrangement of the first, the two products are isomorphic by reordering the factors. Conversely let $\varphi$ be an isomorphism from the first product $P$ to the second product $P'$. If $a = 0$ then $P = 1$, so $P' = 1$, and $b = 0$ because every $q'_k > 1$; likewise if $b = 0$. Let $a, b \ge 1$. The coordinate subgroups of $P'$ are normal and $P'$ is their internal direct product ([[grp.products.internal-product-of-many]], part 2); each is cyclic of order $q'_k$, a prime power greater than $1$, and so indecomposable ([[grp.series.indecomposable-cyclic-groups]], part 1). So they form a Remak decomposition of $P'$. In the same way the coordinate subgroups of $P$ form a Remak decomposition of $P$, and their images under $\varphi$ form a second Remak decomposition of $P'$, with members cyclic of orders $q_1, \dots, q_a$. The group $P'$ is finite, so [[grp.series.krull-remak-schmidt]] applies: $a = b$, and the members of the two decompositions are isomorphic in pairs after renumbering. Isomorphic groups have the same order, so the list of the $q'_k$ is a rearrangement of the list of the $q_i$. $\blacksquare$
+source:
+  path: lessons/groups/series/13-krull-remak-schmidt.md
+  first: 506
+  last: 515
+cited_uses:
+- atom: grp.products.internal-product-of-many
+  citation: '[[grp.series.krull-remak-schmidt]], [[grp.series.indecomposable-cyclic-groups]], [[grp.products.internal-product-of-many]].'
+- atom: grp.series.indecomposable-cyclic-groups
+  citation: '[[grp.series.krull-remak-schmidt]], [[grp.series.indecomposable-cyclic-groups]], [[grp.products.internal-product-of-many]].'
+- atom: grp.series.krull-remak-schmidt
+  citation: '[[grp.series.krull-remak-schmidt]], [[grp.series.indecomposable-cyclic-groups]], [[grp.products.internal-product-of-many]].'
+legacy_target: grp.series.krull-remak-schmidt-for-finite-abelian-groups
+references:
+- grp.products.internal-product-of-many
+- grp.series.indecomposable-cyclic-groups
+- grp.series.krull-remak-schmidt
+annotations:
+  uses_note:
+  - '[[grp.series.krull-remak-schmidt]], [[grp.series.indecomposable-cyclic-groups]], [[grp.products.internal-product-of-many]].'
+  packaging:
+  - Direct.

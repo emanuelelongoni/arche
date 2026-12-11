@@ -1,0 +1,32 @@
+id: grp.free.cayley-graph.proof-walks-spell-words
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof of the proposition on Cayley graphs.**
+
+  *Idea.* A walk in the Cayley graph reads a word, and it ends at its starting point times the value of the word.
+
+  Read a walk $v_0, \dots, v_r$ as a word $w_1 \cdots w_r$: the step from $v_{i-1}$ to $v_i$ along an edge labelled $s$ gives $w_i = s$ if the edge is traversed forwards ($v_i = v_{i-1} s$) and $w_i = s^{-1}$ if backwards ($v_{i-1} = v_i s$, so $v_i = v_{i-1} s^{-1}$). In both cases $v_i = v_{i-1} w_i$, so by induction on $i$, $v_r = v_0 w_1 \cdots w_r$. Conversely, for any vertex $v_0$ and any word $w_1 \cdots w_r$ in $S$, the vertices $v_i = v_0 w_1 \cdots w_i$ form a walk reading that word.
+
+  *Statement 1.* The vertices joined to $e$ by a walk are the values of the words in $S$, which form $\langle S \rangle$. If $\langle S \rangle = G$, any two vertices $g, h$ are joined: walk from $g$ back to $e$ (a walk from $e$ to $g$, reversed) and then from $e$ to $h$. If the graph is connected, every element is joined to $e$, so lies in $\langle S \rangle$.
+
+  *Statement 2.* The walks from $g$ to $h$ read exactly the words with $g w_1 \cdots w_r = h$, that is, with value $g^{-1} h$, and a walk has the same length as the word it reads. So the least length of a walk from $g$ to $h$ is the least length of a word with value $g^{-1}h$, which is $\ell_S(g^{-1}h)$. $\blacksquare$
+source:
+  path: lessons/groups/free/02-finitely-generated-groups.md
+  first: 374
+  last: 387
+cited_uses:
+- atom: grp.foundations.generated-subgroup
+  citation: '[[grp.foundations.generated-subgroup]], [[grp.free.word]].'
+- atom: grp.free.word
+  citation: '[[grp.foundations.generated-subgroup]], [[grp.free.word]].'
+legacy_target: grp.free.cayley-graph
+references:
+- grp.foundations.generated-subgroup
+- grp.free.word
+annotations:
+  uses_note:
+  - '[[grp.foundations.generated-subgroup]], [[grp.free.word]].'
+  packaging:
+  - Direct; induction on the length of a walk.

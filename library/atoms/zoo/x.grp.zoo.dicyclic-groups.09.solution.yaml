@@ -1,0 +1,48 @@
+id: x.grp.zoo.dicyclic-groups.09.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  (a) The element $b$ commutes with $b^2 = a^n$. So $a^n = b\,a^n\,b^{-1} = (bab^{-1})^n = a^{-n}$, and $a^{2n} = e$.
+
+  (b) Let $T$ be the set of elements $a^ib^j$ with $0 \le i < 2n$ and $j \in \lbrace 0, 1 \rbrace$; it has at most $4n$ elements and contains $e$. We show that $T$ is closed under left multiplication by $a$, $a^{-1}$, $b$ and $b^{-1}$. For $a$: $a \cdot a^ib^j = a^{i+1}b^j$, and the exponent may be reduced modulo $2n$ by (a). For $a^{-1} = a^{2n-1}$: apply the previous case $2n - 1$ times. For $b$: from $bab^{-1} = a^{-1}$ we get $ba^i = a^{-i}b$, so $b \cdot a^i = a^{-i}b \in T$ and $b \cdot a^ib = a^{-i}b^2 = a^{-i+n} \in T$. For $b^{-1}$: $b^{-1} = b^{-2}b = a^{-n}b$, a product of elements already treated. Every element of $\langle a, b \rangle$ is a product of factors $a^{\pm 1}$ and $b^{\pm 1}$; multiplying them one at a time onto $e$ from the left never leaves $T$. So $\langle a, b \rangle \subseteq T$.
+
+  (c) If $\langle a, b \rangle$ has $4n$ elements, then by (b) it equals $T$ and the $4n$ expressions $a^ib^j$ are different elements. In particular $e, a, \dots, a^{2n-1}$ are different, so $|a| \ge 2n$, and $|a| = 2n$ by (a). Then $b^2 = a^n$ has order $2$, so $|b| = 4$.
+
+  (d) Let $P$ be the group given by the presentation ([[grp.free.presentation]]). Its generators satisfy the two relations, so $|P| \le 4n$ by (b). The matrices $A$ and $B$ of [[grp.zoo.dicn-matrix-model]] satisfy $A^n = B^2$ and $BAB^{-1} = A^{-1}$, so by [[grp.free.von-dyck]] there is a homomorphism from $P$ onto $\langle A, B \rangle$ sending $a$ to $A$ and $b$ to $B$. Since $\langle A, B \rangle$ has $4n$ elements, $|P| \ge 4n$.
+
+  Parts (a) to (c) show that the second formulation in [[grp.zoo.dicn]] implies the first.
+source:
+  path: lessons/groups/zoo/08-dicyclic-groups.md
+  first: 653
+  last: 679
+solves: x.grp.zoo.dicyclic-groups.09
+techniques:
+- atom: tech.define-on-generators-and-check-relations
+  citation: '[[tech.rewrite-to-a-normal-form]] for the upper bound in (b); [[tech.define-on-generators-and-check-relations]]
+    and [[tech.detect-in-a-concrete-model]] for the lower bound in (d).'
+- atom: tech.detect-in-a-concrete-model
+  citation: '[[tech.rewrite-to-a-normal-form]] for the upper bound in (b); [[tech.define-on-generators-and-check-relations]]
+    and [[tech.detect-in-a-concrete-model]] for the lower bound in (d).'
+- atom: tech.rewrite-to-a-normal-form
+  citation: '[[tech.rewrite-to-a-normal-form]] for the upper bound in (b); [[tech.define-on-generators-and-check-relations]]
+    and [[tech.detect-in-a-concrete-model]] for the lower bound in (d).'
+references:
+- grp.free.metacyclic-by-generators
+- grp.free.presentation
+- grp.free.reduced-words
+- grp.free.von-dyck
+- grp.zoo.dicn
+- grp.zoo.dicn-matrix-model
+- grp.zoo.dn
+- tech.define-on-generators-and-check-relations
+- tech.detect-in-a-concrete-model
+- tech.rewrite-to-a-normal-form
+annotations:
+  technique_note:
+  - '[[tech.rewrite-to-a-normal-form]] for the upper bound in (b); [[tech.define-on-generators-and-check-relations]]
+    and [[tech.detect-in-a-concrete-model]] for the lower bound in (d).'
+  related_uses:
+  - The same two-sided count gives the order of a dihedral group from its presentation ([[grp.zoo.dn]])
+    and of the groups in [[grp.free.metacyclic-by-generators]]; in [[grp.free.reduced-words]] the lower
+    bound is obtained by an action instead of a matrix model.

@@ -1,0 +1,20 @@
+id: x.grp.zoo.rationals-and-pruefer-groups.13
+kind: problem
+cluster: zoo
+status: draft
+body: |-
+  Let $M = (m_p)$ be a sequence of non-negative integers, one for each prime, and let $R$ be the set of rationals whose reduced denominator $d$ satisfies $v_p(d) \le m_p$ for every prime $p$. Supply the missing step (3) in this proof that $R$ is a subgroup of $\mathbb{Q}$.
+
+  > (1) $0 = 0/1 \in R$, and if $a/d \in R$ is reduced then $-a/d$ is reduced with the same denominator, so $-a/d \in R$.
+  > (2) Let $a/d$ and $a'/d'$ in $R$ be reduced and $l = \operatorname{lcm}(d, d')$. Then $a/d + a'/d' = n/l$ with $n = a \cdot l/d + a' \cdot l/d'$ an integer.
+  > (3) …
+  > (4) Hence $v_p(d'') \le v_p(l) = \max(v_p(d), v_p(d')) \le m_p$ for every $p$, where $d''$ is the reduced denominator of the sum; so the sum lies in $R$.
+source:
+  path: lessons/groups/zoo/14-rationals-and-pruefer-groups.md
+  first: 782
+  last: 802
+task:
+  level: 1
+  marking: rule
+  form: fill-step
+references: []

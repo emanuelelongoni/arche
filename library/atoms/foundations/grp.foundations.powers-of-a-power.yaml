@@ -1,0 +1,20 @@
+id: grp.foundations.powers-of-a-power
+kind: statement
+cluster: foundations
+status: draft
+body: |-
+  **Theorem (the powers of a power).** Let $g \in G$ have finite order $n$, let $k$ be an integer and let $d = \gcd(n, k)$.
+
+  1. $\langle g^k \rangle = \langle g^d \rangle$, and this set has exactly $n/d$ elements.
+  2. For integers $j$ and $k$ the following are equivalent: $\langle g^j \rangle = \langle g^k \rangle$; $\gcd(n, j) = \gcd(n, k)$; $|g^j| = |g^k|$. So two powers of $g$ have the same set of powers exactly when they have the same order.
+  3. The following are equivalent: (a) $\gcd(n, k) = 1$; (b) $|g^k| = n$; (c) $g$ is a power of $g^k$; (d) $\langle g^k \rangle = \langle g \rangle$.
+  4. For every $x \in G$, of finite or infinite order, $\langle x^{-1} \rangle = \langle x \rangle$.
+
+  Part 3 says exactly which powers of $g$ can take the place of $g$: the $g^k$ with $k$ coprime to $n$. The lesson [[lesson.grp.foundations.generators-and-totient]] counts them. Part 4 needs no hypothesis on the order; the analogue of part 3 for infinite order is [[grp.foundations.order-of-power-infinite]].
+source:
+  path: lessons/groups/foundations/06-order-of-power.md
+  first: 140
+  last: 149
+references:
+- grp.foundations.order-of-power-infinite
+- lesson.grp.foundations.generators-and-totient

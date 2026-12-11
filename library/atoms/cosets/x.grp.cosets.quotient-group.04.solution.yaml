@@ -1,0 +1,34 @@
+id: x.grp.cosets.quotient-group.04.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) False. (d) True.
+
+  (a) $(aN)(bN) = abN = baN = (bN)(aN)$. This is part 2 of [[grp.cosets.quotient-inherits]].
+
+  (b) $S_3$ with $N = A_3$: see [[grp.cosets.false-abelian-by-abelian]].
+
+  (c) $G = V_4 = \mathbb{Z}/2 \times \mathbb{Z}/2$ and $N = \lbrace (0,0), (1,0) \rbrace$. Then $N$ is cyclic of order $2$, $G/N$ has order $2$ and is cyclic, but every element of $V_4$ has order at most $2$, so $V_4$ is not cyclic.
+
+  (d) Part 1 of [[grp.cosets.lifting-from-quotient]]: $|G| = |N| \cdot |G/N|$.
+source:
+  path: lessons/groups/cosets/11-quotient-group.md
+  first: 574
+  last: 600
+solves: x.grp.cosets.quotient-group.04
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]].'
+references:
+- grp.cosets.false-abelian-by-abelian
+- grp.cosets.false-quotient-is-a-subgroup
+- grp.cosets.false-same-pieces-same-group
+- grp.cosets.lifting-from-quotient
+- grp.cosets.quotient-inherits
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]].'
+  related_uses:
+  - The same search finds the witnesses of [[grp.cosets.false-same-pieces-same-group]] and [[grp.cosets.false-quotient-is-a-subgroup]].

@@ -1,0 +1,24 @@
+id: tech.bezout-on-exponents.eg-splitting-an-abelian-group
+kind: example
+cluster: techniques
+status: draft
+body: |-
+  **Splitting an abelian group.** *Serves* [[grp.abelian.coprime-splitting]], and through it [[grp.abelian.primary-decomposition]].
+
+  Let $A$ be abelian with $x^{mn} = e$ for every $x \in A$, where $\gcd(m, n) = 1$, and write $um + vn = 1$. For each $x$,
+
+  $$x = x^{vn} \cdot x^{um}, \qquad (x^{vn})^m = (x^{mn})^v = e, \qquad (x^{um})^n = (x^{mn})^u = e .$$
+
+  So $A = A[m] \, A[n]$. If $x$ lies in both, then $x^{vn} = (x^n)^v = e$ and $x^{um} = (x^m)^u = e$, so $x = e$. Both are subgroups because $A$ is abelian, and both are normal, so $A$ is their internal direct product ([[grp.products.internal-direct-product]]). The move is applied to every element at once, with the same exponents; that is what makes the two components into homomorphisms $A \to A[m]$ and $A \to A[n]$. Repeating it over the primes dividing $|A|$ gives the primary decomposition ([[grp.abelian.primary-decomposition.proof-bezout-idempotents]]).
+
+  *Numbers.* $A = (\mathbb{Z}/21)^\times$ has order $12 = 4 \cdot 3$, and $1 = 4 - 3$, so $u = 1$, $v = -1$, and the components of $x$ are $x^{-3} \in A[4]$ and $x^{4} \in A[3]$. For $x = 2$: $2^4 = 16$, and $2^{-3} = 8^{-1} = 8$ because $8 \cdot 8 = 64 \equiv 1$; indeed $8 \cdot 16 = 128 \equiv 2 \pmod{21}$. Here $A[4] = \lbrace 1, 8, 13, 20 \rbrace$ and $A[3] = \lbrace 1, 4, 16 \rbrace$ ([[grp.abelian.eg-units-mod-21]]).
+source:
+  path: lessons/techniques/bezout-on-exponents.md
+  first: 161
+  last: 171
+references:
+- grp.abelian.coprime-splitting
+- grp.abelian.eg-units-mod-21
+- grp.abelian.primary-decomposition
+- grp.abelian.primary-decomposition.proof-bezout-idempotents
+- grp.products.internal-direct-product

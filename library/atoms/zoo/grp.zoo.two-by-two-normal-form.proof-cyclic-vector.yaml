@@ -1,0 +1,28 @@
+id: grp.zoo.two-by-two-normal-form.proof-cyclic-vector
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof of the lemma on non-scalar $2 \times 2$ matrices.**
+
+  *Idea.* A non-scalar matrix moves some vector off its own line; that vector and its image form a basis in which the matrix is written with its trace and determinant alone, and anything commuting with the matrix is fixed by where it sends that one vector.
+
+  *Part 1.* If every non-zero vector were an eigenvector of $g$, then $g e_1 = \lambda_1 e_1$, $g e_2 = \lambda_2 e_2$ and $g(e_1 + e_2) = \lambda_3 (e_1 + e_2)$; the last equals $\lambda_1 e_1 + \lambda_2 e_2$, so $\lambda_1 = \lambda_3 = \lambda_2$ and $g$ would be scalar. So some $v \ne 0$ is not an eigenvector: $gv$ is not a multiple of $v$, and $v, gv$ is a basis. By the Cayley–Hamilton theorem $g(gv) = g^2 v = s\, gv - \delta v$. So in the basis $v, gv$ the first basis vector goes to the second, and the second goes to $-\delta$ times the first plus $s$ times the second: that is the matrix $\begin{pmatrix} 0 & -\delta \\ 1 & s \end{pmatrix}$. If $g'$ is another non-scalar matrix with trace $s$ and determinant $\delta$, and $v'$ is chosen for it in the same way, let $P$ be the invertible matrix with $Pv = v'$ and $P(gv) = g'v'$. Then $P g P^{-1}$ and $g'$ agree on the basis $v', g'v'$ (both send $v' \mapsto g'v'$ and $g'v' \mapsto s\, g'v' - \delta v'$), so $P g P^{-1} = g'$.
+
+  *Part 2.* Each $\alpha I + \beta g$ commutes with $g$. Conversely let $k$ commute with $g$, and write $kv = \alpha v + \beta\, gv$, which is possible because $v, gv$ is a basis. Then $k(gv) = g(kv) = \alpha\, gv + \beta\, g^2 v$, so $k$ and $\alpha I + \beta g$ agree on $v$ and on $gv$, hence are equal. If $\alpha I + \beta g = \alpha' I + \beta' g$ then applying both to $v$ gives $\alpha = \alpha'$ and $\beta = \beta'$, because $v, gv$ are independent.
+
+  *Part 3.* For $\beta = 0$ the determinant is $\alpha^2$. For $\beta \ne 0$, $\det(\alpha I + \beta g) = \beta^2 \det(g + \gamma I)$ with $\gamma = \alpha / \beta$, and $\det(g + \gamma I) = \gamma^2 + s\gamma + \delta$: expand $\det \begin{pmatrix} g_{11} + \gamma & g_{12} \\ g_{21} & g_{22} + \gamma \end{pmatrix}$. Multiplying by $\beta^2$ gives $\alpha^2 + s\alpha\beta + \delta\beta^2$.
+
+  The final sentence of the lemma follows: an element of $GL_2(\mathbb{F}_p)$ commuting with $g$ is $\alpha I + \beta g$ with non-zero determinant, and it lies in $SL_2(\mathbb{F}_p)$ when the determinant is $1$. $\blacksquare$
+source:
+  path: lessons/groups/zoo/13-matrix-groups-over-small-fields.md
+  first: 287
+  last: 302
+cited_uses: []
+legacy_target: grp.zoo.two-by-two-normal-form
+references: []
+annotations:
+  uses_note:
+  - The Cayley–Hamilton theorem for $2 \times 2$ matrices.
+  packaging:
+  - Direct.

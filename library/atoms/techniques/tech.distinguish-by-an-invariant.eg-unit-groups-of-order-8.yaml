@@ -1,0 +1,30 @@
+id: tech.distinguish-by-an-invariant.eg-unit-groups-of-order-8
+kind: example
+cluster: techniques
+status: draft
+body: |-
+  **Five unit groups of order $8$.** *Serves* [[grp.zoo.units-mod-n]] and [[grp.abelian.finite-structure]].
+
+  For $n = 15, 16, 20, 24, 30$ the units modulo $n$, the residues coprime to $n$ under multiplication, form an abelian group $(\mathbb{Z}/n)^\times$ of order $8$. *Exactly one of the five is not isomorphic to the others: $(\mathbb{Z}/24)^\times$. The other four are isomorphic to $C_4 \times C_2$.*
+
+  The five groups look alike, and their definitions give no hint. Count the solutions of $x^2 = 1$ in each:
+
+  | $n$ | solutions of $x^2 \equiv 1 \pmod n$ among the units |
+  |---|---|
+  | $15$ | $1, 4, 11, 14$ |
+  | $16$ | $1, 7, 9, 15$ |
+  | $20$ | $1, 9, 11, 19$ |
+  | $24$ | $1, 5, 7, 11, 13, 17, 19, 23$ |
+  | $30$ | $1, 11, 19, 29$ |
+
+  For $n = 24$ every unit is a solution: $5^2 = 25$, $7^2 = 49$, $11^2 = 121$, $13^2 = 169$, $17^2 = 289$, $19^2 = 361$ and $23^2 = 529$ are each $1$ more than a multiple of $24$. The number of solutions of $x^2 = e$ is an invariant (it is $1$ plus the number of involutions), so $(\mathbb{Z}/24)^\times$ is isomorphic to none of the other four.
+
+  For the other four the move proves nothing: their counts agree. To go further, use a complete invariant. By [[grp.abelian.finite-structure]] an abelian group of order $8$ is isomorphic to exactly one of $C_8$, $C_4 \times C_2$ and $C_2 \times C_2 \times C_2$, and these have $2$, $4$ and $8$ solutions of $x^2 = e$. So on abelian groups of order $8$ the number of solutions of $x^2 = e$ is complete, and the four groups with $4$ solutions are all isomorphic to $C_4 \times C_2$. The second half is not the move of this lesson; it is identification from a complete list, [[tech.eliminate-from-a-complete-list]].
+source:
+  path: lessons/techniques/distinguish-by-an-invariant.md
+  first: 148
+  last: 166
+references:
+- grp.abelian.finite-structure
+- grp.zoo.units-mod-n
+- tech.eliminate-from-a-complete-list

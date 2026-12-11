@@ -1,0 +1,61 @@
+id: x.grp.pgroups.unique-subgroup-of-order-p.13.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** (a) Only $-I$. (b) It is cyclic or generalised quaternion. (c) $Q_8$, $Q_8$, $Q_{16}$. (d) For every odd $p$ a Sylow $2$-subgroup of $SL_2(\mathbb{F}_p)$ is generalised quaternion, of order the largest power of $2$ dividing $p^2 - 1$.
+
+  (a) Let $g \in S$ with $g^2 = I$. Every vector is $v = \tfrac12 (v + gv) + \tfrac12 (v - gv)$, where $2$ is invertible because $p$ is odd; $g$ fixes the first summand and negates the second. So $\mathbb{F}_p^2$ is the sum of the eigenspaces of $g$ for $1$ and $-1$, and in a basis of eigenvectors $g$ is diagonal with entries $\pm 1$. Its determinant is $1$, so the entries are $1, 1$ or $-1, -1$: $g = I$ or $g = -I$. And $-I$ has determinant $1$ and order $2$, since $-1 \ne 1$ in $\mathbb{F}_p$.
+
+  (b) The order $p(p-1)(p+1)$ is even, so a Sylow $2$-subgroup $T$ is not trivial; its only involution is $-I$ (as in Exercise 4). By the main theorem $T$ is cyclic or generalised quaternion.
+
+  (c) and (d). The orders are $24$, $120$, $336$, with $2$-parts $8$, $8$, $16$. To decide between the two cases it is enough to exhibit a non-abelian $2$-subgroup, and this can be done for all odd $p$ at once. Choose $\alpha, \beta \in \mathbb{F}_p$ with $\alpha^2 + \beta^2 = -1$. They exist: the squares $\alpha^2$ take $(p+1)/2$ values, and so do the numbers $-1 - \beta^2$; two subsets of $\mathbb{F}_p$ with $(p+1)/2$ elements each have a common element. Put
+
+  $$a = \begin{pmatrix} \alpha & \beta \\ \beta & -\alpha \end{pmatrix}, \qquad b = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix} .$$
+
+  Then $\det a = -\alpha^2 - \beta^2 = 1$, $\det b = 1$, and multiplying out,
+
+  $$a^2 = (\alpha^2 + \beta^2)\, I = -I, \qquad b^2 = -I, \qquad ab = \begin{pmatrix} \beta & -\alpha \\ -\alpha & -\beta \end{pmatrix} = -\,ba .$$
+
+  So $a$ and $b$ have order $4$, and $b a b^{-1} = -a = a^{-1} \ne a$. The subgroup $\langle a, b \rangle$ consists of the eight matrices $\pm I, \pm a, \pm b, \pm ab$; $(a, b)$ is a pair of it with data $(-1, 2)$, so it is $Q_8$. It lies in some Sylow $2$-subgroup $T$ ([[grp.sylow.containment]]). So $T$ is not abelian, hence not cyclic, and by (b) it is generalised quaternion. Its order is the $2$-part of $p(p^2 - 1)$, that is of $p^2 - 1$; as $p$ is odd, $p^2 \equiv 1 \pmod 8$, so this order is at least $8$, as it must be.
+
+  For $p = 3$: $p^2 - 1 = 8$, $T \cong Q_8$ (with $\alpha = \beta = 1$). For $p = 5$: $24$, $T \cong Q_8$ (with $\alpha = 2$, $\beta = 0$). For $p = 7$: $48$, $T \cong Q_{16}$ (with $\alpha = 2$, $\beta = 3$).
+
+  *What else a reader might find.* A different route to (d) bounds the order of an element of $2$-power order of $S$ by the larger of the $2$-parts of $p - 1$ and $p + 1$, through its eigenvalues in the field with $p^2$ elements; since one of these $2$-parts is exactly $2$, no element has order equal to the $2$-part of $p^2 - 1$, and $T$ is not cyclic. One may also notice that for $p = 3$ the subgroup $Q_8$ is normal in $S$, and ask for which $p$ the group $S$ has a normal Sylow $2$-subgroup. The same statements hold over every finite field of odd order.
+source:
+  path: lessons/groups/pgroups/12-unique-subgroup-of-order-p.md
+  first: 776
+  last: 812
+solves: x.grp.pgroups.unique-subgroup-of-order-p.13
+techniques:
+- atom: tech.classify-matrices-by-canonical-form
+  citation: '[[tech.classify-matrices-by-canonical-form]] in (a): an involution is diagonalised and its
+    determinant read off. [[tech.tabulate-and-guess]] in (c) and (d): three cases, a pattern, then a proof.
+    [[tech.realise-inside-a-concrete-group]] in reverse: an explicit $Q_8$ is found inside the matrix
+    group.'
+- atom: tech.realise-inside-a-concrete-group
+  citation: '[[tech.classify-matrices-by-canonical-form]] in (a): an involution is diagonalised and its
+    determinant read off. [[tech.tabulate-and-guess]] in (c) and (d): three cases, a pattern, then a proof.
+    [[tech.realise-inside-a-concrete-group]] in reverse: an explicit $Q_8$ is found inside the matrix
+    group.'
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.classify-matrices-by-canonical-form]] in (a): an involution is diagonalised and its
+    determinant read off. [[tech.tabulate-and-guess]] in (c) and (d): three cases, a pattern, then a proof.
+    [[tech.realise-inside-a-concrete-group]] in reverse: an explicit $Q_8$ is found inside the matrix
+    group.'
+references:
+- grp.sylow.containment
+- grp.zoo.sl2-f3
+- tech.classify-matrices-by-canonical-form
+- tech.realise-inside-a-concrete-group
+- tech.tabulate-and-guess
+- x.grp.pgroups.cyclic-maximal-subgroup.13
+annotations:
+  technique_note:
+  - '[[tech.classify-matrices-by-canonical-form]] in (a): an involution is diagonalised and its determinant
+    read off. [[tech.tabulate-and-guess]] in (c) and (d): three cases, a pattern, then a proof. [[tech.realise-inside-a-concrete-group]]
+    in reverse: an explicit $Q_8$ is found inside the matrix group.'
+  related_uses:
+  - '[[x.grp.pgroups.cyclic-maximal-subgroup.13]], which identifies the Sylow $2$-subgroups of $GL_2(\mathbb{F}_3)$
+    and $SL_2(\mathbb{F}_3)$; [[grp.zoo.sl2-f3]]; Exercise 12, since $S$ acts on $\mathbb{F}_p^2$ but
+    an element of order $p$ fixes a non-zero vector, so that exercise does not apply to $S$ itself.'

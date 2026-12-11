@@ -1,0 +1,45 @@
+id: grp.series.length-additive.proof-composition-series-through-n
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof A of additivity: a composition series through $N$.**
+
+  *Idea.* Refine $G > N > 1$ to a composition series; the part above $N$ is a composition series of $G/N$ and the part below is one of $N$.
+
+  If $N = 1$ then $G/N \cong G$ and $N$ has the composition series $1$ with no factors; if $N = G$ then $G/N$ is trivial; in both cases the statement is immediate. Otherwise $G > N > 1$ is a subnormal series without repeated terms, so it refines to a composition series ([[grp.series.refine-to-composition-series]])
+
+  $$G = G_0 > G_1 > \cdots > G_k = N > G_{k+1} > \cdots > G_n = 1 .$$
+
+  The part $N = G_k > \cdots > G_n = 1$ is a composition series of $N$, with the factors $G_i / G_{i+1}$ for $i \ge k$. By the splicing theorem ([[grp.series.splicing-series]], part 2), $G/N = G_0/N > G_1/N > \cdots > G_k/N = 1$ is a subnormal series of $G/N$, and by the third isomorphism theorem ([[grp.homs.third-isomorphism]]) its factors $(G_i/N)/(G_{i+1}/N) \cong G_i/G_{i+1}$, for $i < k$, are simple; so it is a composition series of $G/N$. Hence the factors of the composition series of $G$ are those of a composition series of $G/N$ followed by those of a composition series of $N$, and counting the factors isomorphic to $S$ gives $m_S(G) = m_S(G/N) + m_S(N)$. By [[grp.series.jordan-holder]] each of the three numbers is the same for every composition series of its group, so this is a statement about $G$, $N$ and $G/N$, not about the series chosen.
+
+  For a subnormal subgroup $H$, take a chain $H = K_d \trianglelefteq K_{d-1} \trianglelefteq \cdots \trianglelefteq K_0 = G$. By induction on $j$, each $K_j$ has a composition series and $m_S(K_j) \le m_S(G)$: the case $j = 0$ is trivial, and if it holds for $K_j$ then, as $K_{j+1} \trianglelefteq K_j$, the first part gives that $K_{j+1}$ has a composition series and $m_S(K_{j+1}) = m_S(K_j) - m_S(K_j / K_{j+1}) \le m_S(K_j)$. $\blacksquare$
+source:
+  path: lessons/groups/series/05-jordan-holder.md
+  first: 348
+  last: 363
+cited_uses:
+- atom: grp.homs.third-isomorphism
+  citation: '[[grp.series.refine-to-composition-series]], [[grp.series.splicing-series]], [[grp.homs.third-isomorphism]],
+    [[grp.series.jordan-holder]].'
+- atom: grp.series.jordan-holder
+  citation: '[[grp.series.refine-to-composition-series]], [[grp.series.splicing-series]], [[grp.homs.third-isomorphism]],
+    [[grp.series.jordan-holder]].'
+- atom: grp.series.refine-to-composition-series
+  citation: '[[grp.series.refine-to-composition-series]], [[grp.series.splicing-series]], [[grp.homs.third-isomorphism]],
+    [[grp.series.jordan-holder]].'
+- atom: grp.series.splicing-series
+  citation: '[[grp.series.refine-to-composition-series]], [[grp.series.splicing-series]], [[grp.homs.third-isomorphism]],
+    [[grp.series.jordan-holder]].'
+legacy_target: grp.series.length-additive
+references:
+- grp.homs.third-isomorphism
+- grp.series.jordan-holder
+- grp.series.refine-to-composition-series
+- grp.series.splicing-series
+annotations:
+  uses_note:
+  - '[[grp.series.refine-to-composition-series]], [[grp.series.splicing-series]], [[grp.homs.third-isomorphism]],
+    [[grp.series.jordan-holder]].'
+  packaging:
+  - Direct, then induction on the length of a chain for the subnormal case.

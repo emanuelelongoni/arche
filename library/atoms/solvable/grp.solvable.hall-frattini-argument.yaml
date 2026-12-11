@@ -1,0 +1,19 @@
+id: grp.solvable.hall-frattini-argument
+kind: statement
+cluster: solvable
+status: draft
+body: |-
+  **Theorem (the Frattini argument for Hall subgroups).** Let $G$ be a finite group, $N$ a solvable normal subgroup of $G$, $\pi$ a set of primes and $H$ a Hall $\pi$-subgroup of $N$. Then $G = N\, N_G(H)$.
+
+  Only $N$ need be solvable, not $G$. Solvability of $N$ is used only to know that the Hall $\pi$-subgroups of $N$ are conjugate in $N$; without it the conclusion can fail ([[grp.solvable.false-hall-frattini-without-solvability]]).
+source:
+  path: lessons/groups/solvable/08-hall-theorems.md
+  first: 155
+  last: 159
+references:
+- grp.solvable.false-hall-frattini-without-solvability
+relations:
+- relation: generalises
+  target: grp.sylow.frattini-argument
+  reason: The proof uses only that the Hall pi-subgroups of N are conjugate in N; for pi = {p} this holds
+    in every finite N, which gives the Frattini argument for Sylow subgroups.

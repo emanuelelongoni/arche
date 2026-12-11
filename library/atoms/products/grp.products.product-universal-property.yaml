@@ -1,0 +1,24 @@
+id: grp.products.product-universal-property
+kind: statement
+cluster: products
+status: draft
+body: |-
+  **Theorem (universal property of the direct product).**
+
+  (a) *Maps into a product are pairs of maps.* For every group $K$ and every pair of homomorphisms $\alpha : K \to G$ and $\beta : K \to H$ there is exactly one homomorphism $\varphi : K \to G \times H$ with $p_1 \circ \varphi = \alpha$ and $p_2 \circ \varphi = \beta$, namely $\varphi(k) = (\alpha(k), \beta(k))$. Equivalently, $\varphi \mapsto (p_1 \circ \varphi,\ p_2 \circ \varphi)$ is a bijection from the set of homomorphisms $K \to G \times H$ to the set of pairs of homomorphisms $K \to G$, $K \to H$.
+
+  (b) *The property determines the product.* Let $P$ be a group with homomorphisms $q_1 : P \to G$ and $q_2 : P \to H$ that have the property of (a): for every group $K$ and all homomorphisms $\alpha : K \to G$, $\beta : K \to H$ there is exactly one homomorphism $\psi : K \to P$ with $q_1 \circ \psi = \alpha$ and $q_2 \circ \psi = \beta$. Then $\theta : P \to G \times H$, $\theta(x) = (q_1(x), q_2(x))$, is an isomorphism, and it is the only homomorphism $P \to G \times H$ with $p_1 \circ \theta = q_1$ and $p_2 \circ \theta = q_2$. So $G \times H$, together with its projections, is determined by the property up to exactly one isomorphism compatible with the projections.
+
+  The version of part (a) with $n$ factors, and its proof, is part (a) of [[x.grp.products.direct-product.10]]. Part (b) and its proof carry over to $n$ factors with $n$ maps $q_1, \dots, q_n$ in place of two: every step of the proof of (b) is an application of existence or uniqueness, either in (a) or in the assumed property of $P$, and with $n$ factors the $n$-factor version of (a) and the $n$-factor property of $P$ supply each of them.
+source:
+  path: lessons/groups/products/01-direct-product.md
+  first: 190
+  last: 198
+references:
+- x.grp.products.direct-product.10
+relations:
+- relation: contrasts-with
+  target: grp.products.homs-out-of-product
+  reason: A homomorphism into G x H is the same as an arbitrary pair of homomorphisms into G and into
+    H; a homomorphism out of G x H is a pair of homomorphisms out of G and out of H only when their images
+    commute elementwise.

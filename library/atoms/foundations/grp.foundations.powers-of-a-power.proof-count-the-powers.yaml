@@ -1,0 +1,28 @@
+id: grp.foundations.powers-of-a-power.proof-count-the-powers
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof B of part 1: one inclusion and a count.**
+
+  *Idea.* $\langle g^k \rangle \subseteq \langle g^d \rangle$ is the easy inclusion. Both sets are finite and have the same number of elements, because $g^k$ and $g^d$ have the same order; so the inclusion is an equality.
+
+  *Proof.* As in Proof A, $g^k = (g^d)^{k/d}$, so $\langle g^k \rangle \subseteq \langle g^d \rangle$. By [[grp.foundations.distinct-powers]] the two sets have $|g^k|$ and $|g^d|$ elements. By [[grp.foundations.order-of-power]], $|g^k| = n/\gcd(n, k) = n/d$, and $|g^d| = n/\gcd(n, d) = n/d$, since $d$ divides $n$. A subset of a finite set with as many elements as the set is the whole set. So $\langle g^k \rangle = \langle g^d \rangle$, with $n/d$ elements. Parts 2, 3 and 4 then follow as in Proof A, which used only part 1, the formula for the order and counting. $\blacksquare$
+source:
+  path: lessons/groups/foundations/06-order-of-power.md
+  first: 200
+  last: 211
+cited_uses:
+- atom: grp.foundations.distinct-powers
+  citation: '`grp.foundations.laws-of-exponents`, [[grp.foundations.distinct-powers]], [[grp.foundations.order-of-power]].'
+- atom: grp.foundations.order-of-power
+  citation: '`grp.foundations.laws-of-exponents`, [[grp.foundations.distinct-powers]], [[grp.foundations.order-of-power]].'
+legacy_target: grp.foundations.powers-of-a-power
+references:
+- grp.foundations.distinct-powers
+- grp.foundations.order-of-power
+annotations:
+  uses_note:
+  - '`grp.foundations.laws-of-exponents`, [[grp.foundations.distinct-powers]], [[grp.foundations.order-of-power]].'
+  packaging:
+  - 'Direct: an inclusion between finite sets of equal size.'

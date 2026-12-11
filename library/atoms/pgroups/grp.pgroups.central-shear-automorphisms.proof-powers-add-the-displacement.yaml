@@ -1,0 +1,56 @@
+id: grp.pgroups.central-shear-automorphisms.proof-powers-add-the-displacement
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof of the theorem on shears.**
+
+  *Idea.* Because $z$ is central, multiplying by $z^{\lambda(g)}$ respects products; because $\lambda(z) = 0$, applying the shear again adds the same displacement again.
+
+  Write $\sigma = \sigma_\lambda$. The expression $z^{\lambda(g)}$ makes sense for $\lambda(g) \in \mathbb{Z}/p$ because $z^p = e$.
+
+  *Part 1.* For $g, h \in G$, since $\lambda(gh) = \lambda(g) + \lambda(h)$ and $z$ is central,
+
+  $$\sigma(gh) = gh\, z^{\lambda(g) + \lambda(h)} = g z^{\lambda(g)} \cdot h z^{\lambda(h)} = \sigma(g)\sigma(h) .$$
+
+  So $\sigma$ is a homomorphism. Next, $\lambda(\sigma(g)) = \lambda(g) + \lambda(g)\lambda(z) = \lambda(g)$, because $\lambda(z) = 0$. So applying $\sigma$ does not change $\lambda$, and by induction on $k$: $\sigma^{k+1}(g) = \sigma(\sigma^k(g)) = \sigma^k(g)\, z^{\lambda(\sigma^k(g))} = g z^{k\lambda(g)} z^{\lambda(g)}$. Hence $\sigma^k(g) = g z^{k\lambda(g)}$, and $\sigma^p(g) = g (z^p)^{\lambda(g)} = g$. A map with $\sigma^p = \mathrm{id}$ is a bijection, with inverse $\sigma^{p-1}$; so $\sigma$ is an automorphism, and its order divides $p$. It is the identity exactly when $z^{\lambda(g)} = e$ for all $g$, which for $z \ne e$ (an element of order $p$) means $\lambda(g) = 0$ for all $g$.
+
+  *Part 2.* For homomorphisms $\lambda, \mu$ with $\lambda(z) = \mu(z) = 0$,
+
+  $$\sigma_\lambda(\sigma_\mu(g)) = \sigma_\lambda\bigl(g z^{\mu(g)}\bigr) = g z^{\mu(g)} z^{\lambda(g) + \mu(g)\lambda(z)} = g z^{\lambda(g) + \mu(g)} = \sigma_{\lambda + \mu}(g) .$$
+
+  So $\lambda \mapsto \sigma_\lambda$ is a homomorphism, and by part 1 its kernel is $\lbrace 0 \rbrace$ when $z \ne e$.
+
+  *Part 3.* The image of a homomorphism $\lambda \colon G \to \mathbb{Z}/p$ is elementary abelian, so $\Phi \le \ker\lambda$ by part 3 of [[grp.pgroups.frattini-of-p-group]]; thus $\lambda(z) = 0$ for $z \in \Phi$. Such $\lambda$ correspond to the homomorphisms $V \to \mathbb{Z}/p$, which are the linear maps from a space of dimension $d$ to $\mathbb{F}_p$ (part 3 of [[grp.pgroups.elementary-abelian]]): $p^d$ of them, one for each choice of the values on a basis. Finally $\sigma_\lambda(g) = g z^{\lambda(g)} \in g\Phi$, so $\sigma_\lambda \in K$.
+
+  *Part 4.* If $\Phi \ne \lbrace e \rbrace$, then $Z(G) \cap \Phi$ is not trivial by [[grp.pgroups.normal-meets-centre]], and a suitable power of one of its non-identity elements has order $p$. With this $z$, parts 2 and 3 give $p^d$ different elements $\sigma_\lambda$ of $K$, so $\lvert K \rvert \ge p^d$; here $d \ge 1$ because $G$ is not trivial. The upper bound is part 2 of [[grp.pgroups.aut-acts-on-frattini-quotient]]. If $\Phi$ is trivial then $K$ is trivial, as $\alpha(x) \in x\lbrace e \rbrace$ for all $x$. And $\Phi$ is trivial exactly when $G = G/\Phi$ is elementary abelian (part 3 of [[grp.pgroups.frattini-of-p-group]] with $N$ trivial). $\blacksquare$
+source:
+  path: lessons/groups/pgroups/14-automorphisms.md
+  first: 361
+  last: 386
+cited_uses:
+- atom: grp.pgroups.aut-acts-on-frattini-quotient
+  citation: '[[grp.pgroups.frattini-of-p-group]], [[grp.pgroups.elementary-abelian]], [[grp.pgroups.normal-meets-centre]],
+    [[grp.pgroups.aut-acts-on-frattini-quotient]] (for the upper bound in part 4 only).'
+- atom: grp.pgroups.elementary-abelian
+  citation: '[[grp.pgroups.frattini-of-p-group]], [[grp.pgroups.elementary-abelian]], [[grp.pgroups.normal-meets-centre]],
+    [[grp.pgroups.aut-acts-on-frattini-quotient]] (for the upper bound in part 4 only).'
+- atom: grp.pgroups.frattini-of-p-group
+  citation: '[[grp.pgroups.frattini-of-p-group]], [[grp.pgroups.elementary-abelian]], [[grp.pgroups.normal-meets-centre]],
+    [[grp.pgroups.aut-acts-on-frattini-quotient]] (for the upper bound in part 4 only).'
+- atom: grp.pgroups.normal-meets-centre
+  citation: '[[grp.pgroups.frattini-of-p-group]], [[grp.pgroups.elementary-abelian]], [[grp.pgroups.normal-meets-centre]],
+    [[grp.pgroups.aut-acts-on-frattini-quotient]] (for the upper bound in part 4 only).'
+legacy_target: grp.pgroups.central-shear-automorphisms
+references:
+- grp.pgroups.aut-acts-on-frattini-quotient
+- grp.pgroups.elementary-abelian
+- grp.pgroups.frattini-of-p-group
+- grp.pgroups.normal-meets-centre
+- tech.shear-by-a-central-homomorphism
+annotations:
+  uses_note:
+  - '[[grp.pgroups.frattini-of-p-group]], [[grp.pgroups.elementary-abelian]], [[grp.pgroups.normal-meets-centre]],
+    [[grp.pgroups.aut-acts-on-frattini-quotient]] (for the upper bound in part 4 only).'
+  packaging:
+  - Direct computation ([[tech.shear-by-a-central-homomorphism]]).

@@ -1,0 +1,35 @@
+id: x.grp.cosets.index-two.15.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** (a) False. (b) True. (c) True. (d) False.
+
+  (a) In $D_4$ take $K = \lbrace e, r^2, s, r^2 s \rbrace$, of index $2$, and $H = \lbrace e, s \rbrace$, of index $2$ in $K$. Then $H$ is normal in $K$ and $K$ is normal in $D_4$, both by [[grp.cosets.index-two-normal]], but $r s r^{-1} = r^2 s \notin H$. Normality is not transitive ([[grp.cosets.false-normality-transitive]]).
+
+  (b) An element of order $3$ has odd order, so it lies in every subgroup of index $2$ (part 2 of [[grp.cosets.index-two-contains-squares]]). That part needs no finiteness, so the statement holds in every group, finite or not.
+
+  (c) $|G| = 2\,|H|$ is even. Pair each element $x$ with $x^{-1}$. The elements with $x \ne x^{-1}$ fall into pairs, so there is an even number of them, and so the number of $x$ with $x = x^{-1}$, that is $x^2 = e$, is even too. It is at least $1$, because of $e$, so it is at least $2$: some $x \ne e$ has $x^2 = e$, and it has order $2$.
+
+  (d) $S_3$ has exactly one subgroup of index $2$, $A_3$ (Exercise 12(b)), and three elements of order $2$.
+source:
+  path: lessons/groups/cosets/10-index-two.md
+  first: 798
+  last: 824
+solves: x.grp.cosets.index-two.15
+techniques:
+- atom: tech.pair-off-with-an-involution
+  citation: '[[tech.pair-off-with-an-involution]], in (c).'
+references:
+- grp.actions.cauchy
+- grp.cosets.false-normality-transitive
+- grp.cosets.index-two-contains-squares
+- grp.cosets.index-two-normal
+- lesson.grp.cosets.normal-calculus
+- tech.pair-off-with-an-involution
+annotations:
+  technique_note:
+  - '[[tech.pair-off-with-an-involution]], in (c).'
+  related_uses:
+  - The pairing in (c) is the case $p = 2$ of [[grp.actions.cauchy]]; it is used again in Exercise 16.
+    The witness in (a) is the one of [[grp.cosets.false-normality-transitive]], in [[lesson.grp.cosets.normal-calculus]].

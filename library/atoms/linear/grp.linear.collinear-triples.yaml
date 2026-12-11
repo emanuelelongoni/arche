@@ -1,0 +1,19 @@
+id: grp.linear.collinear-triples
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  **Theorem (orbits on triples of points).** Let $n \ge 3$. Call an ordered triple of distinct points of $P^{n-1}(F)$ *collinear* if its three points lie on one line.
+
+  1. $SL_n(F)$ acts transitively on the set of non-collinear ordered triples of points, and transitively on the set of collinear ordered triples of distinct points. Both sets are non-empty, and no element of $GL_n(F)$ carries a triple of one set to a triple of the other.
+  2. So each of $SL_n(F)$, $GL_n(F)$, $PSL_n(F)$, $PGL_n(F)$ has exactly two orbits on ordered triples of distinct points, and none of them is $3$-transitive on $P^{n-1}(F)$.
+  3. Over $\mathbb{F}_q$, with $N = (q^n - 1)/(q - 1)$ points, there are $N(N-1)(q-1)$ collinear ordered triples of distinct points and $N(N-1)(N-q-1)$ non-collinear ones.
+
+  For $n = 2$ every triple is collinear, $PGL_2(F)$ has one orbit on triples of distinct points ([[grp.linear.pgl2-sharply-three-transitive]]), and $SL_2(F)$ may have more than one ([[grp.linear.psl2-two-transitive]]); the hypothesis $n \ge 3$ is used in the proof to have a basis vector to spare for correcting the determinant.
+source:
+  path: lessons/groups/linear/07-projective-space.md
+  first: 181
+  last: 189
+references:
+- grp.linear.pgl2-sharply-three-transitive
+- grp.linear.psl2-two-transitive

@@ -1,0 +1,26 @@
+id: grp.permutations.sign.proof-act-on-the-difference-product.comparison
+kind: comparison
+cluster: permutations
+status: draft
+body: |-
+  **Comparing the four proofs.** All four prove the same theorem, but they rest on three ideas.
+
+  - *Proof A* uses nothing but the rule for multiplying permutations. It never mentions $n$, so it works word for word for permutations of an infinite set that move only finitely many points. It gives no formula for the sign, and it is the longest: the induction is there only to deal with cancellation, and the four rewriting rules must each be checked.
+  - *Proofs B and C* are one idea with two different counters ([[tech.track-a-parity-invariant]]): find a number attached to each permutation that every generator changes by exactly one (the number of cycles; the number of inversions), and read the parity of the length of a word from it. B needs the merge-or-split theorem and works with all transpositions at once; C needs only the easier count for adjacent transpositions, and pays for it with the factorisation of $(a\,b)$ in Step 2. Each delivers a formula for the sign, $(-1)^{n - c(\sigma)}$ and $(-1)^{\mathrm{inv}(\sigma)}$, and B is in effect the proof of [[grp.permutations.minimal-transposition-length]] with the size of each change forgotten.
+  - *Proof D* is the second idea ([[tech.let-the-group-act]]): find an object on which the group acts and which has exactly two possible images, $\Delta$ and $-\Delta$. Multiplicativity then comes from the action axiom without any work, and the only computation is on one transposition. Of the three ideas it is the one that recurs most widely: an alternating multilinear form changes sign when two of its arguments are exchanged, and the determinant is built on that behaviour. The determinant of a permutation matrix gives the same homomorphism, with the warning recorded in [[grp.permutations.eg-sign-permutation-matrices]].
+
+  Proof A is the only one that proves part 1 head on; the others prove part 2 or part 3 and reach part 1, and the sign, through the lemma.
+source:
+  path: lessons/groups/permutations/05-sign.md
+  first: 274
+  last: 327
+source_proof_group:
+- grp.permutations.sign.proof-identity-is-not-an-odd-product
+- grp.permutations.sign.proof-count-cycles
+- grp.permutations.sign.proof-count-inversions
+- grp.permutations.sign.proof-act-on-the-difference-product
+references:
+- grp.permutations.eg-sign-permutation-matrices
+- grp.permutations.minimal-transposition-length
+- tech.let-the-group-act
+- tech.track-a-parity-invariant

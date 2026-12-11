@@ -1,0 +1,21 @@
+id: x.tech.pass-through-a-characteristic-subgroup.03
+kind: problem
+cluster: techniques
+status: draft
+body: |-
+  The following argument claims to show that in the dihedral group $D_4$ of order $8$ the subgroup $\lbrace e, s \rbrace$ is normal. Exactly one step is wrong. Which one, and why?
+
+  1. $K = \lbrace e, r^2, s, r^2 s \rbrace$ is a subgroup of $D_4$ of index $2$, so $K$ is normal in $D_4$.
+  2. $K$ is abelian, since $r^2$ commutes with every element of $D_4$ and every element of $K$ is a product of $r^2$ and $s$.
+  3. Every subgroup of an abelian group is normal in it, so $\lbrace e, s \rbrace$ is normal in $K$.
+  4. Every subgroup of an abelian group is characteristic in it, because every automorphism of a group is a conjugation, and the conjugations of an abelian group are all the identity map.
+  5. For $g \in D_4$, conjugation by $g$ maps $K$ onto $K$ by step 1, so it restricts to an automorphism of $K$, and by step 4 that automorphism maps $\lbrace e, s \rbrace$ to itself. So $\lbrace e, s \rbrace$ is normal in $D_4$.
+source:
+  path: lessons/techniques/pass-through-a-characteristic-subgroup.md
+  first: 283
+  last: 308
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

@@ -1,0 +1,26 @@
+id: x.grp.cosets.dedekind-law.01.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** (a) $K \cap L = 90\mathbb{Z}$, $H + (K \cap L) = 30\mathbb{Z}$, $H + K = 15\mathbb{Z}$, $(H + K) \cap L = 30\mathbb{Z}$. (b) $K \cap L' = 45\mathbb{Z}$, $H + (K \cap L') = 15\mathbb{Z}$, $H + K = 15\mathbb{Z}$, $(H + K) \cap L' = 45\mathbb{Z}$; the two sides differ.
+
+  (a) $K \cap L = \mathrm{lcm}(45, 6)\mathbb{Z} = 90\mathbb{Z}$ and $H + 90\mathbb{Z} = \gcd(60, 90)\mathbb{Z} = 30\mathbb{Z}$. $H + K = \gcd(60, 45)\mathbb{Z} = 15\mathbb{Z}$ and $15\mathbb{Z} \cap 6\mathbb{Z} = \mathrm{lcm}(15, 6)\mathbb{Z} = 30\mathbb{Z}$. The two sides agree, as Dedekind's law requires, because $6$ divides $60$, so $H \le L$.
+
+  (b) $K \cap L' = \mathrm{lcm}(45, 9)\mathbb{Z} = 45\mathbb{Z}$, which is $K$, and $H + K = 15\mathbb{Z}$; then $(H + K) \cap L' = \mathrm{lcm}(15, 9)\mathbb{Z} = 45\mathbb{Z}$. Here $9$ does not divide $60$, so $H \not\le L'$ and the law does not apply; indeed $15\mathbb{Z} \ne 45\mathbb{Z}$.
+source:
+  path: lessons/groups/cosets/06-dedekind-law.md
+  first: 335
+  last: 355
+solves: x.grp.cosets.dedekind-law.01
+techniques: []
+references:
+- grp.cosets.eg-gcd-lcm-law-in-z
+- grp.cosets.eg-lcm-and-gcd-in-z
+- grp.cosets.false-dedekind-without-containment
+annotations:
+  technique_note:
+  - None from the registry. The solution reads sums and intersections of subgroups of $\mathbb{Z}$ as
+    greatest common divisors and least common multiples.
+  related_uses:
+  - '[[grp.cosets.eg-gcd-lcm-law-in-z]]; [[grp.cosets.eg-lcm-and-gcd-in-z]]; [[grp.cosets.false-dedekind-without-containment]].'

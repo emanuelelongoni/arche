@@ -1,0 +1,43 @@
+id: x.grp.abelian.finite-structure.12.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  Let $p^r = |G[p]|$; this is a power of $p$, since $G[p]$ is a product of cyclic groups of orders $\gcd(p, n_i)$, each $1$ or $p$ ([[grp.abelian.size-of-killed-subgroup]]).
+
+  *Subgroups of order $p$.* Such a subgroup is cyclic, and each of its $p - 1$ elements other than $e$ generates it and lies in $G[p]$. Conversely each of the $p^r - 1$ elements of $G[p]$ other than $e$ generates exactly one subgroup of order $p$. So there are $(p^r - 1)/(p - 1)$ of them.
+
+  *Subgroups of index $p$.* If $[G : M] = p$, then $G/M$ has order $p$, so $(gM)^p = M$, that is $g^p \in M$, for every $g$: $G^p \le M$. By the correspondence theorem ([[grp.homs.correspondence]]), the subgroups of index $p$ in $G$ correspond to the subgroups of index $p$ in $V = G / G^p$. By [[grp.abelian.power-and-torsion-subgroups]], $|V| = |G| / |G^p| = |G[p]| = p^r$, and every element of $V$ has $p$-th power the identity. So $V$ is a vector space of dimension $r$ over the field $\mathbb{F}_p$ with $p$ elements, with the group operation as addition and $v \mapsto v^c$ as multiplication by the scalar $c$ ([[grp.pgroups.elementary-abelian]]); its subgroups are its subspaces, because a subgroup is closed under taking powers. A subgroup of index $p$ is a subspace $W$ of dimension $r - 1$. Each such $W$ is the kernel of a non-zero linear map $f : V \to \mathbb{F}_p$: extend a basis of $W$ by one vector $v$ and let $f$ be $0$ on $W$ and $1$ at $v$. Two non-zero linear maps with the same kernel $W$ are multiples of one another, since each is determined by its value at $v$; and the kernel of a non-zero linear map to $\mathbb{F}_p$ has dimension $r - 1$. The non-zero linear maps $V \to \mathbb{F}_p$ form the dual space less $0$, which has $p^r - 1$ elements, falling into classes of $p - 1$ multiples. So there are $(p^r - 1)/(p - 1)$ subgroups of index $p$, the same number. $\blacksquare$
+
+  For $C_9 \times C_3 \times C_3$ and $p = 3$: $|G[3]| = 3 \cdot 3 \cdot 3 = 27$, so $r = 3$ and both numbers are $(27 - 1)/2 = 13$. For $p \ne 3$ both numbers are $0$, since $p$ does not divide $|G| = 81$ and the order and the index of a subgroup divide $|G|$ ([[grp.cosets.lagrange]]).
+source:
+  path: lessons/groups/abelian/06-finite-structure.md
+  first: 678
+  last: 697
+solves: x.grp.abelian.finite-structure.12
+techniques:
+- atom: tech.do-linear-algebra-over-fp
+  citation: '[[tech.do-linear-algebra-over-fp]], [[tech.lift-from-a-quotient]], [[tech.study-the-nth-power-map]].'
+- atom: tech.lift-from-a-quotient
+  citation: '[[tech.do-linear-algebra-over-fp]], [[tech.lift-from-a-quotient]], [[tech.study-the-nth-power-map]].'
+- atom: tech.study-the-nth-power-map
+  citation: '[[tech.do-linear-algebra-over-fp]], [[tech.lift-from-a-quotient]], [[tech.study-the-nth-power-map]].'
+references:
+- grp.abelian.power-and-torsion-subgroups
+- grp.abelian.size-of-killed-subgroup
+- grp.abelian.subgroups-and-quotients-match
+- grp.cosets.lagrange
+- grp.homs.correspondence
+- grp.pgroups.burnside-basis
+- grp.pgroups.counting-subgroups
+- grp.pgroups.elementary-abelian
+- tech.do-linear-algebra-over-fp
+- tech.lift-from-a-quotient
+- tech.study-the-nth-power-map
+annotations:
+  technique_note:
+  - '[[tech.do-linear-algebra-over-fp]], [[tech.lift-from-a-quotient]], [[tech.study-the-nth-power-map]].'
+  related_uses:
+  - That the number of subgroups of order $p^k$ in a $p$-group is $1$ modulo $p$ is [[grp.pgroups.counting-subgroups]];
+    passing to $G / G^p$ and its linear algebra is the start of [[grp.pgroups.burnside-basis]]; the equality
+    of the two numbers is a case of [[grp.abelian.subgroups-and-quotients-match]].

@@ -1,0 +1,35 @@
+id: x.tech.use-the-smallest-prime-divisor.02.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* A subgroup of order $4$ has index $5$, and $5$ is not the smallest prime dividing $20$; the move does not apply. A subgroup of order $4$ is a Sylow $2$-subgroup, so the question is whether $n_2$ can exceed $1$.
+
+  **Answer.** False.
+
+  By the Sylow theorems $n_2$ divides $5$ and is odd, so $n_2 \in \lbrace 1, 5 \rbrace$; counting allows $5$. It occurs in $F_{20}$, the group of maps $x \mapsto ux + v$ of $\mathbb{Z}/5$ with $u \ne 0$. The map $x \mapsto 2x$ has order $4$, since $2$ has order $4$ modulo $5$, and so do its conjugates $x \mapsto 2x + v$ for $v \in \mathbb{Z}/5$; these generate five different subgroups of order $4$, one fixing each point $-v$ of $\mathbb{Z}/5$, where the map $x \mapsto 2x + v$ fixes $x = -v$. Different subgroups of order $4$ are conjugate Sylow subgroups, so none of them is normal.
+source:
+  path: lessons/techniques/use-the-smallest-prime-divisor.md
+  first: 245
+  last: 262
+solves: x.tech.use-the-smallest-prime-divisor.02
+techniques:
+- atom: tech.narrow-the-sylow-count
+  citation: '[[tech.narrow-the-sylow-count]] to see that $5$ is allowed, and [[tech.realise-inside-a-concrete-group]]
+    to find a group where it occurs, as affine maps of $\mathbb{Z}/5$.'
+- atom: tech.realise-inside-a-concrete-group
+  citation: '[[tech.narrow-the-sylow-count]] to see that $5$ is allowed, and [[tech.realise-inside-a-concrete-group]]
+    to find a group where it occurs, as affine maps of $\mathbb{Z}/5$.'
+references:
+- grp.sylow.counting
+- grp.sylow.eg-order-twenty
+- grp.sylow.false-every-allowed-count-occurs
+- tech.narrow-the-sylow-count
+- tech.realise-inside-a-concrete-group
+annotations:
+  technique_note:
+  - '[[tech.narrow-the-sylow-count]] to see that $5$ is allowed, and [[tech.realise-inside-a-concrete-group]]
+    to find a group where it occurs, as affine maps of $\mathbb{Z}/5$.'
+  related_uses:
+  - '[[grp.sylow.eg-order-twenty]]; [[grp.sylow.counting]]; [[grp.sylow.false-every-allowed-count-occurs]],
+    which warns that an allowed count need not occur, though here it does.'

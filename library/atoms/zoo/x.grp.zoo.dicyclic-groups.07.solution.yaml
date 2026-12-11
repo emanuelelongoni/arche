@@ -1,0 +1,29 @@
+id: x.grp.zoo.dicyclic-groups.07.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** Step 3, at "$a^n$ is not a power of $a^2$". That is correct exactly when $n$ is odd.
+
+  The powers of $a^2$ are the $a^m$ with $m$ even modulo $2n$. If $n$ is even, $a^n = (a^2)^{n/2}$ is one of them, so the intersection is $\lbrace e, a^n \rbrace$, the product in step 4 has only $n \cdot 4 / 2 = 2n$ elements, and the conclusion is false (part 4 of [[grp.zoo.dicn-small-and-odd-cases]]). If $n$ is odd, $n$ is not even modulo $2n$, step 3 is correct and the argument is the proof of part 3 of that theorem. Steps 1, 2, 4 and 5 are correct as inferences from what precedes them.
+source:
+  path: lessons/groups/zoo/08-dicyclic-groups.md
+  first: 615
+  last: 636
+solves: x.grp.zoo.dicyclic-groups.07
+techniques:
+- atom: tech.recognise-a-product-from-inside
+  citation: '[[tech.recognise-a-product-from-inside]]; the flaw is in checking its hypothesis that the
+    two subgroups meet only in the identity.'
+references:
+- grp.products.complement
+- grp.products.crt
+- grp.zoo.dicn-small-and-odd-cases
+- tech.recognise-a-product-from-inside
+annotations:
+  technique_note:
+  - '[[tech.recognise-a-product-from-inside]]; the flaw is in checking its hypothesis that the two subgroups
+    meet only in the identity.'
+  related_uses:
+  - The same check decides whether $C_{mn}$ is the product of its subgroups of orders $m$ and $n$ ([[grp.products.crt]])
+    and whether a normal subgroup has a complement at all ([[grp.products.complement]]).

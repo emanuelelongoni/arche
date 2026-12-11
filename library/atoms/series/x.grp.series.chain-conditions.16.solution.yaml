@@ -1,0 +1,64 @@
+id: x.grp.series.chain-conditions.16.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Answer.** $W = E \rtimes \mathrm{FAlt}(\mathbb{N})$, where $E$ is the group of subsets of $\mathbb{N}$ with a finite even number of elements under symmetric difference, and a permutation acts on a subset by moving its points. $W > E > 1$ is a chief series.
+
+  *The group.* Let $V$ be the set of finite subsets of $\mathbb{N}$ with the operation $X + Y = (X \cup Y) \setminus (X \cap Y)$, the symmetric difference. It is an abelian group with identity $\emptyset$ in which $X + X = \emptyset$; it is the direct sum of infinitely many copies of $C_2$ of [[grp.series.eg-which-groups-satisfy-max-and-min]], a sequence being the set of places where it has a $1$. Since $|X + Y| = |X| + |Y| - 2|X \cap Y|$, the sets with an even number of elements form a subgroup $E$. Let $S = \mathrm{FAlt}(\mathbb{N})$. For $\sigma \in S$ and $X \in E$ put $\sigma \cdot X = \lbrace \sigma(x) : x \in X \rbrace$. Then $\sigma \cdot (X + Y) = \sigma \cdot X + \sigma \cdot Y$ because $\sigma$ is a bijection, $|\sigma \cdot X| = |X|$, and $(\sigma\rho) \cdot X = \sigma \cdot (\rho \cdot X)$. So $\sigma \mapsto (X \mapsto \sigma \cdot X)$ is a homomorphism $S \to \operatorname{Aut}(E)$, and we can form the semidirect product $W = E \rtimes S$ ([[grp.products.semidirect-product]]). Identify $E$ and $S$ with subgroups of $W$: then $E \trianglelefteq W$, $W/E \cong S$, and $\sigma X \sigma^{-1} = \sigma \cdot X$ for $\sigma \in S$, $X \in E$.
+
+  *Step 1: the only normal subgroups of $W$ contained in $E$ are $1$ and $E$.* Let $B \le E$ be normal in $W$ and $B \ne 1$; then $\sigma \cdot X \in B$ for all $X \in B$, $\sigma \in S$. Take $X \in B$ with $X \ne \emptyset$, a point $i \in X$, and two distinct points $j, k$ of $\mathbb{N}$ outside $X$; they exist because $X$ is finite. The $3$-cycle $\sigma = (i\ j\ k)$ lies in $S$. It sends $i$ to $j$ and fixes every other point of $X$, so $\sigma \cdot X = (X \setminus \lbrace i \rbrace) \cup \lbrace j \rbrace$ and
+
+  $$X + \sigma \cdot X = \lbrace i, j \rbrace \in B .$$
+
+  Now let $m \ne n$ be any two points. There is $\rho \in S$ with $\rho(i) = m$ and $\rho(j) = n$: take any permutation of the finite set $\lbrace i, j, m, n \rbrace$ with this property, extended by the identity, and, if it is odd, multiply it on the right by a transposition of two points outside $\lbrace i, j, m, n \rbrace$. So $\lbrace m, n \rbrace = \rho \cdot \lbrace i, j \rbrace \in B$. Every $Y \in E$ is a sum of two-element sets: if $Y = \lbrace y_1, \dots, y_{2r} \rbrace$ then $Y = \lbrace y_1, y_2 \rbrace + \cdots + \lbrace y_{2r-1}, y_{2r} \rbrace$. So $B = E$.
+
+  *Step 2: a chief series.* $W/E \cong S$ is simple ([[grp.permutations.finitary-alternating-group-simple]]), so by the correspondence theorem no normal subgroup of $W$ lies strictly between $E$ and $W$. By Step 1 none lies strictly between $1$ and $E$. And $E \ne 1$, $E \ne W$. So $W > E > 1$ is a chief series, by part 2 of [[grp.series.chief-iff-minimal-normal-factors]].
+
+  *Step 3: no composition series.* If $W$ had a composition series, so would its normal subgroup $E$ (part 2 of [[grp.series.refine-to-composition-series]]). But $E$ is abelian and infinite (it contains $\lbrace 1, n \rbrace$ for every $n \ge 2$), and an abelian group with a composition series is finite ([[grp.series.abelian-composition-series]]).
+
+  *The deductions.* $W$ has a chief series, so it satisfies Max-n and Min-n ([[grp.series.composition-series-iff-chain-conditions]], part 2). Its normal subgroup $E$ satisfies neither: the subgroups of even subsets of $\lbrace 1, \dots, k \rbrace$ strictly ascend as $k$ grows, and the subgroups of even subsets of $\lbrace k+1, k+2, \dots \rbrace$ strictly descend, and in the abelian group $E$ all subgroups are normal. So neither condition passes to normal subgroups. Every subgroup of $E$ is subnormal in $W$, so these two sequences also show that $W$ satisfies neither Max-sn nor Min-sn.
+
+  *Why the set must be infinite.* With $\lbrace 1, \dots, n \rbrace$ in place of $\mathbb{N}$ and $n$ even, the whole set is an element of $E$ fixed by every permutation, and it spans a normal subgroup of order $2$. Step 1 avoids it because it needs two points outside $X$, and in $\mathbb{N}$ there always are two.
+source:
+  path: lessons/groups/series/10-chain-conditions.md
+  first: 924
+  last: 953
+solves: x.grp.series.chain-conditions.16
+techniques:
+- atom: tech.build-a-semidirect-product
+  citation: '[[tech.build-a-semidirect-product]]; [[tech.test-against-infinite-groups]]; in Step 1, the
+    move of producing a short element $X + \sigma \cdot X$ from an arbitrary one, which is [[tech.commutate-to-shrink-support]]
+    in additive form, since $X + \sigma \cdot X$ is the commutator of $X$ and $\sigma$ in $W$.'
+- atom: tech.commutate-to-shrink-support
+  citation: '[[tech.build-a-semidirect-product]]; [[tech.test-against-infinite-groups]]; in Step 1, the
+    move of producing a short element $X + \sigma \cdot X$ from an arbitrary one, which is [[tech.commutate-to-shrink-support]]
+    in additive form, since $X + \sigma \cdot X$ is the commutator of $X$ and $\sigma$ in $W$.'
+- atom: tech.test-against-infinite-groups
+  citation: '[[tech.build-a-semidirect-product]]; [[tech.test-against-infinite-groups]]; in Step 1, the
+    move of producing a short element $X + \sigma \cdot X$ from an arbitrary one, which is [[tech.commutate-to-shrink-support]]
+    in additive form, since $X + \sigma \cdot X$ is the commutator of $X$ and $\sigma$ in $W$.'
+references:
+- grp.permutations.an-simple
+- grp.permutations.finitary-alternating-group-simple
+- grp.products.semidirect-product
+- grp.series.abelian-composition-series
+- grp.series.chief-iff-minimal-normal-factors
+- grp.series.composition-series-iff-chain-conditions
+- grp.series.eg-which-groups-satisfy-max-and-min
+- grp.series.false-minimal-normal-subgroup-is-simple
+- grp.series.minimal-normal-subgroup
+- grp.series.refine-to-composition-series
+- tech.build-a-semidirect-product
+- tech.commutate-to-shrink-support
+- tech.test-against-infinite-groups
+annotations:
+  technique_note:
+  - '[[tech.build-a-semidirect-product]]; [[tech.test-against-infinite-groups]]; in Step 1, the move of
+    producing a short element $X + \sigma \cdot X$ from an arbitrary one, which is [[tech.commutate-to-shrink-support]]
+    in additive form, since $X + \sigma \cdot X$ is the commutator of $X$ and $\sigma$ in $W$.'
+  related_uses:
+  - '[[grp.permutations.an-simple]] shrinks the support of an element of a normal subgroup in the same
+    way; [[grp.series.false-minimal-normal-subgroup-is-simple]]: $E$ is a minimal normal subgroup of $W$
+    that is not a direct product of finitely many simple groups, which a finite minimal normal subgroup
+    always is ([[grp.series.minimal-normal-subgroup]]).'

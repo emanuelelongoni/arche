@@ -1,0 +1,29 @@
+id: grp.sylow.pair-order-56-and-order-30
+kind: comparison
+cluster: sylow
+status: draft
+body: |-
+  **Two orders settled by counting elements.**
+
+  *Case 1: order $56 = 2^3 \cdot 7$.* The number $n_7$ divides $8$ and is $1$ modulo $7$, so $n_7 \in \lbrace 1, 8 \rbrace$. The number $n_2$ divides $7$ and is odd, so $n_2 \in \lbrace 1, 7 \rbrace$. Neither prime is settled by the arithmetic. Suppose $n_7 = 8$. Each Sylow $7$-subgroup has order $7$, so its six elements other than $e$ have order $7$. Two different ones meet in a subgroup whose order divides $7$ and is less than $7$, that is in $\lbrace e \rbrace$. So the eight of them hold $8 \times 6 = 48$ different elements of order $7$. That leaves $56 - 48 = 8$ elements whose order is not $7$. A Sylow $2$-subgroup has $8$ elements, and none of them has order $7$, because their orders divide $8$. So every Sylow $2$-subgroup is the set of those $8$ elements, and there is only one. Both situations happen: the cyclic group $C_{56}$ has $n_7 = 1$, and the group of maps $x \mapsto ax + b$ of the field with $8$ elements has $n_7 = 8$ ([[grp.sylow.eg-order-56-both-ways]]).
+
+  *Case 2: order $30 = 2 \cdot 3 \cdot 5$.* Here $n_5 \in \lbrace 1, 6 \rbrace$ and $n_3 \in \lbrace 1, 10 \rbrace$. If both were the larger value, the six subgroups of order $5$ would hold $6 \times 4 = 24$ elements of order $5$, and the ten subgroups of order $3$ would hold $10 \times 2 = 20$ elements of order $3$. That is $44$ elements other than $e$, and a group of order $30$ has only $29$. So $n_5 = 1$ or $n_3 = 1$.
+
+  **Prompt.** In both cases the counting theorem allowed a value of $n_p$ larger than $1$ at every prime. What extra fact ruled out the large values? Where did it matter that the subgroups being counted had prime order? In which case did the elements fail to run out, and what was done with the room that was left?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  Two different subgroups of prime order $p$ meet only in $e$, so each one contributes $p - 1$ elements of order $p$ that no other contains, and elements of different prime orders are different elements. So the Sylow subgroups of prime order can be counted element by element, and their elements added up across primes.
+
+  In Case 2 the total overflows the group. In Case 1 it does not: the $48$ elements of order $7$ leave exactly $8$ others. The Sylow $2$-subgroups have order $8$, not a prime, and could not have been counted this way, since such subgroups can overlap. Instead they were located: each must lie among the $8$ elements that are left, so there is room for only one. Both moves are statements of this lesson, [[grp.sylow.elements-of-order-p]] and [[grp.sylow.no-room-for-a-second-sylow]].
+
+  </details>
+source:
+  path: lessons/groups/sylow/08-counting-elements.md
+  first: 144
+  last: 161
+references:
+- grp.sylow.eg-order-56-both-ways
+- grp.sylow.elements-of-order-p
+- grp.sylow.no-room-for-a-second-sylow

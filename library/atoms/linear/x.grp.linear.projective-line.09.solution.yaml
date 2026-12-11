@@ -1,0 +1,38 @@
+id: x.grp.linear.projective-line.09.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **Answer.** (a) $(q + 1)q(q - 2)/2$ fix two points, $q^2 - 1$ fix one, $q^2(q - 1)/2$ fix none (and the identity fixes all $q + 1$). (b) $1$ and $2$. (c) The points of $P^1(\mathbb{F}_q)$, with one orbit; the ordered pairs of points, with two orbits.
+
+  (a) *Two fixed points.* For each of the $(q + 1)q/2$ two-element sets $\lbrace x, y \rbrace$ of points, the elements fixing $x$ and $y$ form a group conjugate to $\lbrace z \mapsto az \rbrace$ ([[grp.linear.stabilisers-on-the-line]]), of order $q - 1$; its $q - 2$ non-identity elements fix exactly $x$ and $y$, because a non-identity element fixes at most two points ([[grp.linear.fixed-points-of-mobius-maps]]). Each element with exactly two fixed points is counted once, for its own pair. *One fixed point.* For each of the $q + 1$ points, conjugate it to $\infty$: the elements fixing only $\infty$ are the maps $z \mapsto az + b$ with no fixed point in $F$, that is $a = 1$, $b \ne 0$ (if $a \ne 1$ the point $b/(1 - a)$ is fixed); there are $q - 1$. Total $(q + 1)(q - 1)$. *No fixed point.* The rest:
+
+  $$q(q^2 - 1) - 1 - \frac{(q+1)q(q-2)}{2} - (q^2 - 1) = \frac{q^3 - q^2}{2} = \frac{q^2(q - 1)}{2} .$$
+
+  (b) Sum of the numbers of fixed points: $(q + 1) + 2 \cdot (q + 1)q(q - 2)/2 + (q^2 - 1) = (q + 1)(1 + q^2 - 2q + q - 1) = (q + 1)q(q - 1)$, which is $|G|$; average $1$. Sum of the squares: $(q + 1)^2 + 4 \cdot (q + 1)q(q - 2)/2 + (q^2 - 1) = (q + 1)(q + 1 + 2q^2 - 4q + q - 1) = 2(q+1)q(q - 1)$; average $2$.
+
+  (c) By [[grp.actions.orbit-counting]], the average number of fixed points of the elements of $G$ on a set is the number of orbits. On $P^1(\mathbb{F}_q)$ there is one orbit, since $G$ is transitive. An element fixing $f$ points fixes $f^2$ ordered pairs of points, and $G$ has two orbits on ordered pairs: the pairs $(x, x)$, and the pairs of distinct points, which form one orbit by $2$-transitivity. So the averages are $1$ and $2$.
+source:
+  path: lessons/groups/linear/06-projective-line.md
+  first: 646
+  last: 671
+solves: x.grp.linear.projective-line.09
+techniques:
+- atom: tech.count-orbits-by-averaging
+  citation: '[[tech.count-orbits-by-averaging]].'
+references:
+- grp.actions.derangement-exists
+- grp.actions.orbit-counting
+- grp.actions.orbits-on-pairs
+- grp.linear.fixed-points-of-mobius-maps
+- grp.linear.projective-space-action
+- grp.linear.stabilisers-on-the-line
+- tech.count-orbits-by-averaging
+annotations:
+  technique_note:
+  - '[[tech.count-orbits-by-averaging]].'
+  related_uses:
+  - The average of the square is $2$ for every $2$-transitive action ([[grp.actions.orbits-on-pairs]]);
+    the same check is set for $GL_3(\mathbb{F}_2)$ on the seven points of the Fano plane in the lesson
+    on projective space ([[grp.linear.projective-space-action]]); the count of fixed-point-free elements
+    is the derangement count of [[grp.actions.derangement-exists]] in this group.

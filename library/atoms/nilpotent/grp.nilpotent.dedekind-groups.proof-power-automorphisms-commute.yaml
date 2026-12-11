@@ -1,0 +1,33 @@
+id: grp.nilpotent.dedekind-groups.proof-power-automorphisms-commute
+kind: proof
+cluster: nilpotent
+status: draft
+body: |-
+  **Proof that a Dedekind group has class at most $2$.**
+
+  *Idea.* In a Dedekind group each inner automorphism sends every element to a power of itself, and any two automorphisms of that kind commute; so $\mathrm{Inn}(G)$ is abelian.
+
+  Call an automorphism $\alpha$ of $G$ a *power automorphism* if $\alpha(x) \in \langle x \rangle$ for every $x \in G$. For $g \in G$, the inner automorphism $c_g \colon x \mapsto g x g^{-1}$ is a power automorphism, because $\langle x \rangle$ is normal by hypothesis.
+
+  Let $\alpha$ and $\beta$ be power automorphisms and $x \in G$; write $\alpha(x) = x^m$ and $\beta(x) = x^k$ for integers $m, k$ (which depend on $x$). Since $\alpha$ is a homomorphism, $\alpha(\beta(x)) = \alpha(x^k) = \alpha(x)^k = x^{mk}$, and likewise $\beta(\alpha(x)) = \beta(x)^m = x^{km}$. So $\alpha\beta = \beta\alpha$. In particular the inner automorphisms commute with each other: $\mathrm{Inn}(G)$ ([[grp.homs.inner-automorphisms]]) is abelian, and by [[grp.nilpotent.class-via-inner-automorphisms]] $G$ has class at most $2$. $\blacksquare$
+
+
+  No second proof with a different idea is given; the direct route, that $[x, y] = x^{-1} x^y$ lies in $\langle x \rangle$ and $[x, y] = (y^{-1})^{x} y$ lies in $\langle y \rangle$, shows $[x, y] \in \langle x \rangle \cap \langle y \rangle$ but does not by itself make $[x, y]$ central.
+source:
+  path: lessons/groups/nilpotent/07-class-two.md
+  first: 341
+  last: 354
+cited_uses:
+- atom: grp.homs.inner-automorphisms
+  citation: '[[grp.homs.inner-automorphisms]], [[grp.nilpotent.class-via-inner-automorphisms]].'
+- atom: grp.nilpotent.class-via-inner-automorphisms
+  citation: '[[grp.homs.inner-automorphisms]], [[grp.nilpotent.class-via-inner-automorphisms]].'
+legacy_target: grp.nilpotent.dedekind-groups
+references:
+- grp.homs.inner-automorphisms
+- grp.nilpotent.class-via-inner-automorphisms
+annotations:
+  uses_note:
+  - '[[grp.homs.inner-automorphisms]], [[grp.nilpotent.class-via-inner-automorphisms]].'
+  packaging:
+  - 'Direct. Nothing is assumed finite: $x$ may have infinite order, and $m$, $k$ are then unique.'

@@ -1,0 +1,35 @@
+id: grp.series.composition-factors-of-abelian-and-dihedral-groups.proof-add-up-along-the-series
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof B: add the multiplicities factor by factor.**
+
+  *Idea.* Composition factors are additive along a series, so the factors of $G$ are the factors of the pieces, and the pieces are abelian.
+
+  Take the subnormal series $G = G_0 \ge \cdots \ge G_k = 1$ with abelian factors. For each $i$, $G_{i+1}$ is normal in $G_i$, so by [[grp.series.length-additive]], for every simple group $S$,
+
+  $$m_S(G_i) = m_S(G_{i+1}) + m_S(G_i / G_{i+1}) .$$
+
+  Adding these equations for $i = 0, \dots, k - 1$, and using $m_S(G_k) = m_S(1) = 0$, gives $m_S(G) = \sum_i m_S(G_i / G_{i+1})$. Each $G_i / G_{i+1}$ is finite abelian of order $n_i$, so by part 1 ([[grp.series.abelian-composition-series]]) its composition factors are one $C_p$ for each prime factor of $n_i$, counted with multiplicity. Summing, $m_{C_p}(G)$ is the total exponent of $p$ in $n_0 n_1 \cdots n_{k-1}$, which is $|G|$ by [[grp.series.order-from-factors]]; and $m_S(G) = 0$ for every non-abelian $S$. Part 3 follows from the series given in Proof A. $\blacksquare$
+source:
+  path: lessons/groups/series/06-composition-factors-in-practice.md
+  first: 311
+  last: 326
+cited_uses:
+- atom: grp.series.abelian-composition-series
+  citation: '[[grp.series.length-additive]], [[grp.series.abelian-composition-series]], [[grp.series.order-from-factors]].'
+- atom: grp.series.length-additive
+  citation: '[[grp.series.length-additive]], [[grp.series.abelian-composition-series]], [[grp.series.order-from-factors]].'
+- atom: grp.series.order-from-factors
+  citation: '[[grp.series.length-additive]], [[grp.series.abelian-composition-series]], [[grp.series.order-from-factors]].'
+legacy_target: grp.series.composition-factors-of-abelian-and-dihedral-groups
+references:
+- grp.series.abelian-composition-series
+- grp.series.length-additive
+- grp.series.order-from-factors
+annotations:
+  uses_note:
+  - '[[grp.series.length-additive]], [[grp.series.abelian-composition-series]], [[grp.series.order-from-factors]].'
+  packaging:
+  - Direct; a telescoping sum.

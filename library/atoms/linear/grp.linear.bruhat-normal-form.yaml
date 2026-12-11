@@ -1,0 +1,19 @@
+id: grp.linear.bruhat-normal-form
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  **Theorem (a normal form inside each cell).** For $w \in S_n$ let
+
+  $$U_w = U \cap P_w U^- P_w^{-1} = \lbrace u \in U : u_{kl} = 0 \text{ for all } k < l \text{ with } w^{-1}(k) < w^{-1}(l) \rbrace.$$
+
+  1. $U_w$ is a subgroup of $U$. Its elements are the unitriangular matrices whose entry in place $(k, l)$, $k < l$, may be non-zero only if the value $k$ stands to the right of the value $l$ in the list $w(1), \dots, w(n)$. There are $\ell(w)$ such places, so over $\mathbb{F}_q$, $|U_w| = q^{\ell(w)}$.
+  2. Every element of $C(w) = BP_wB$ is $u\,P_w\,b$ for exactly one $u \in U_w$ and exactly one $b \in B$.
+
+  So $U_e = \lbrace I \rbrace$, $U_{w_0} = U$, and for $n = 2$ this is statement 3 of [[grp.linear.bruhat-gl2]].
+source:
+  path: lessons/groups/linear/08-borel-and-bruhat.md
+  first: 249
+  last: 258
+references:
+- grp.linear.bruhat-gl2

@@ -1,0 +1,24 @@
+id: x.grp.order.modular-lattice.06
+kind: problem
+cluster: order
+status: draft
+body: |-
+  The lines below, in the right order, prove that a failure of the modular law gives two elements with the same meet and the same join with $y$. Two lines do not belong. Give the order and name the two lines.
+
+  - **A.** Let $x \le z$, with $u = x \vee (y \wedge z)$ different from $v = (x \vee y) \wedge z$. By the modular inequality, $u < v$.
+  - **B.** Meet each of $u < v$ with $y$. For the larger, since $y \le x \vee y$, $v \wedge y = (x \vee y) \wedge z \wedge y = y \wedge z$.
+  - **C.** The smaller is squeezed: $y \wedge z \le u \wedge y \le v \wedge y$, and the right-hand end was just found to be $y \wedge z$; so $u \wedge y = y \wedge z$.
+  - **D.** Now join each of $u < v$ with $y$. For the smaller, since $y \wedge z \le y$, $u \vee y = x \vee (y \wedge z) \vee y = x \vee y$.
+  - **E.** The larger is squeezed: $u \vee y \le v \vee y \le (x \vee y) \vee y$, and both ends equal $x \vee y$ by the line before; so $v \vee y = x \vee y$.
+  - **F.** So $u$ and $v$ have the same meet with $y$ and the same join with $y$; with the comparable pairs, the five elements $y \wedge z$, $u$, $v$, $y$, $x \vee y$ are closed under $\wedge$ and $\vee$.
+  - **G.** Since $u < v$, also $u \wedge y < v \wedge y$.
+  - **H.** Since $L$ is modular, $u = v$.
+source:
+  path: lessons/groups/order/12-modular-lattice.md
+  first: 907
+  last: 931
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

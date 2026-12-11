@@ -1,0 +1,46 @@
+id: grp.extensions.h1-of-cyclic.proof-value-at-the-generator
+kind: proof
+cluster: extensions
+status: draft
+body: |-
+  **Proof of the theorem on cyclic groups.**
+
+  *Idea.* A derivation is fixed by its value at the generator, and the single relation $t^n = e$ of $Q$ becomes the single condition $N(d(t)) = 0$. In the semidirect product this is the familiar test for lifting a cyclic group: $\iota(a)\, \sigma(t)$ generates a complement exactly when its $n$-th power, which is $\iota(N(a))$, is the identity.
+
+  For $k \ge 0$ and $a \in A$ write $N_k(a) = \sum_{i=0}^{k-1} t^i \cdot a$, so that $N_0(a) = 0$, $N_1(a) = a$ and $N_n = N$. Splitting the sum at $i = j$ and using $t^j \cdot (t^i \cdot a) = t^{j+i} \cdot a$ and additivity of the action,
+
+  $$N_{j+k}(a) = N_j(a) + t^j \cdot N_k(a) \qquad \text{for all } j, k \ge 0 . \qquad (1)$$
+
+  $N$ and $a \mapsto a - t \cdot a$ are homomorphisms because each $t^i$ acts additively.
+
+  *Item 1.* Let $d$ be a derivation and $a = d(t)$. By induction on $k$: $d(t^0) = d(e) = 0 = N_0(a)$ (proposition on derivations, item 1), and if $d(t^k) = N_k(a)$ then $d(t^{k+1}) = d(t \cdot t^k) = d(t) + t \cdot d(t^k) = a + t \cdot N_k(a) = N_{k+1}(a)$ by (1) with $j = 1$. Taking $k = n$, $0 = d(e) = d(t^n) = N(a)$.
+
+  *Item 2.* The map $d \mapsto d(t)$ is a homomorphism, since addition of derivations is pointwise. It lands in $\ker N$ by item 1. It is one to one, because by item 1 the value $d(t)$ determines $d(t^k)$ for $0 \le k \le n-1$, which is every element of $Q$. It is onto $\ker N$: given $a$ with $N(a) = 0$, (1) with $j = n$ gives $N_{k+n}(a) = N(a) + t^n \cdot N_k(a) = N_k(a)$, so $N_k(a)$ depends only on $k$ modulo $n$, that is, only on $t^k$. So $d(t^k) = N_k(a)$ ($k \ge 0$) defines a function $d : Q \to A$, and by (1),
+
+  $$d(t^j t^k) = N_{j+k}(a) = N_j(a) + t^j \cdot N_k(a) = d(t^j) + t^j \cdot d(t^k)$$
+
+  for all $j, k \ge 0$, which covers every pair of elements of $Q$. So $d$ is a derivation, with $d(t) = N_1(a) = a$.
+
+  Under this isomorphism the principal derivation $d_b$ goes to $d_b(t) = b - t \cdot b$, so $B^1$ goes onto the set of all $b - t \cdot b$, which is $(1 - t)A$. Since $B^1 \le Z^1$, its image $(1 - t)A$ lies in the image $\ker N$ of $Z^1$.
+
+  *Item 3.* Composing the isomorphism of item 2 with the quotient map $\ker N \to \ker N / (1 - t)A$ gives a surjective homomorphism $Z^1 \to \ker N / (1 - t)A$ whose kernel is the preimage of $(1 - t)A$, which is $B^1$ by item 2. The first isomorphism theorem ([[grp.homs.first-isomorphism]]) gives $H^1(Q, A) = Z^1 / B^1 \cong \ker N / (1 - t)A$.
+
+  For the trivial action every $t^i \cdot a$ is $a$, so $N(a) = na$ and $a - t \cdot a = 0$. $\blacksquare$
+source:
+  path: lessons/groups/extensions/05-derivations-and-schur-zassenhaus.md
+  first: 270
+  last: 297
+cited_uses:
+- atom: grp.extensions.derivation
+  citation: '[[grp.extensions.derivation]], [[grp.homs.first-isomorphism]].'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.extensions.derivation]], [[grp.homs.first-isomorphism]].'
+legacy_target: grp.extensions.h1-of-cyclic
+references:
+- grp.extensions.derivation
+- grp.homs.first-isomorphism
+annotations:
+  uses_note:
+  - '[[grp.extensions.derivation]], [[grp.homs.first-isomorphism]].'
+  packaging:
+  - Direct; item 1 by induction on $k$.

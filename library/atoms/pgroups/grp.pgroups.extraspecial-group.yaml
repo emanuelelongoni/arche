@@ -1,0 +1,30 @@
+id: grp.pgroups.extraspecial-group
+kind: definition
+cluster: pgroups
+status: draft
+body: |-
+  **Definition (extraspecial group).** A finite $p$-group $G$ is *extraspecial* if
+
+  $$Z(G) = G' = \Phi(G) \quad\text{and this subgroup has order } p .$$
+
+  Three consequences are used all the time. Let $G$ be extraspecial and $Z = Z(G)$.
+
+  1. $G$ is not abelian, since $G' \ne \lbrace e \rbrace$. In particular the trivial group and the groups of order $p$ and $p^2$ are not extraspecial.
+  2. Every commutator of $G$ lies in $Z$, so the identities for central commutators hold in $G$ ([[grp.pgroups.class-two-identities]]).
+  3. $G/Z = G/\Phi(G)$ is elementary abelian ([[grp.pgroups.frattini-of-p-group]]); in particular $x^p \in Z$ for every $x \in G$.
+
+  The three subgroups need not be compared separately: a $p$-group with $Z(G) = G'$ of order $p$ is extraspecial, and so is one with $Z(G) = \Phi(G)$ of order $p$ (Exercises 4 and 6). But neither $|Z(G)| = p$ alone, nor $|G'| = p$ alone, nor $G' = \Phi(G)$ of order $p$ is enough ([[grp.pgroups.false-centre-of-order-p-extraspecial]], [[grp.pgroups.false-derived-of-order-p-extraspecial]]).
+source:
+  path: lessons/groups/pgroups/13-extraspecial.md
+  first: 148
+  last: 160
+references:
+- grp.pgroups.class-two-identities
+- grp.pgroups.false-centre-of-order-p-extraspecial
+- grp.pgroups.false-derived-of-order-p-extraspecial
+- grp.pgroups.frattini-of-p-group
+relations:
+- relation: uses
+  target: grp.pgroups.frattini-of-p-group
+  reason: An extraspecial group is defined by Z(G) = G' = Phi(G) of order p; Exercise 6 shows that every
+    non-abelian group of order p^3 is one.

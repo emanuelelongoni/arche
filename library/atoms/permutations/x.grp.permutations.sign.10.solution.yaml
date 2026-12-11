@@ -1,0 +1,37 @@
+id: x.grp.permutations.sign.10.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answer.** Odd.
+
+  *The rule.* The new order, by old positions, is $0, 26, 1, 27, \dots, 25, 51$. So the card in position $i \le 25$ moves to $2i$, and the card in position $26 + j$ (with $0 \le j \le 25$) moves to $2j + 1 = 2(26 + j) - 51$. Both say $i \mapsto 2i$ modulo $51$ for $0 \le i \le 50$, and position $51$ stays put.
+
+  *The cycles.* Sort the positions $0, \dots, 50$ by their common factor with $51 = 3 \cdot 17$.
+
+  - $0$ is fixed, and so is $51$.
+  - $17 \mapsto 34 \mapsto 68 - 51 = 17$: one transposition.
+  - The $32$ positions coprime to $51$. The powers of $2$ modulo $51$ are $2, 4, 8, 16, 32, 13, 26, 1$, so $2$ has order $8$ modulo $51$. For $u$ coprime to $51$, $2^k u \equiv u$ exactly when $2^k \equiv 1$ (cancel the invertible $u$), so every cycle has length $8$: four cycles.
+  - The $16$ positions $3k$ with $1 \le k \le 16$. Doubling sends $3k$ to $3 \cdot (2k \bmod 17)$, and $2^4 = 16 \equiv -1$, so $2$ has order $8$ modulo $17$; as before every cycle has length $8$: two cycles.
+
+  That accounts for $2 + 2 + 32 + 16 = 52$ positions. The shuffle has six cycles of length $8$, each odd, and one transposition. Its sign, read from its cycles ([[grp.permutations.sign-on-a-finite-set]]), is $(-1)^6 \cdot (-1) = -1$. Equivalently, $c = 9$ and $52 - 9 = 43$ is odd.
+source:
+  path: lessons/groups/permutations/05-sign.md
+  first: 765
+  last: 789
+solves: x.grp.permutations.sign.10
+techniques:
+- atom: tech.work-cycle-by-cycle
+  citation: '[[tech.work-cycle-by-cycle]].'
+references:
+- grp.permutations.eg-cycles-out-shuffle-of-8
+- grp.permutations.sign-on-a-finite-set
+- tech.work-cycle-by-cycle
+annotations:
+  technique_note:
+  - '[[tech.work-cycle-by-cycle]].'
+  related_uses:
+  - The out-shuffle of $8$ cards is [[grp.permutations.eg-cycles-out-shuffle-of-8]]; the order of $2$
+    modulo $51$, which is $8$, is also the number of out-shuffles that restore the deck. Exercise 21 finds
+    the cycles of multiplication by a generator of the non-zero residues modulo a prime, where every non-zero
+    residue is coprime to the modulus and no splitting is needed.

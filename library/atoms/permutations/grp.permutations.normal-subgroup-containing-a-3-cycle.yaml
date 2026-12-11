@@ -1,0 +1,22 @@
+id: grp.permutations.normal-subgroup-containing-a-3-cycle
+kind: statement
+cluster: permutations
+status: draft
+body: |-
+  **Lemma (a normal subgroup containing a $3$-cycle).** Let $n \ge 5$ and let $N$ be a normal subgroup of $A_n$. If $N$ contains a $3$-cycle, then $N = A_n$.
+
+  The hypothesis $n \ge 5$ is what the proof below needs. The conclusion also holds for $n = 3$, because a $3$-cycle generates $A_3$, and for $n = 4$, by another argument (Exercise 3(c)); for $n \le 2$ there are no $3$-cycles.
+source:
+  path: lessons/groups/permutations/10-a5-simple.md
+  first: 165
+  last: 169
+references: []
+relations:
+- relation: uses
+  target: grp.permutations.three-cycles-conjugate-in-an
+  reason: For n at least 5, a normal subgroup of A_n that contains one 3-cycle contains all of them by
+    conjugacy in A_n, and so is A_n by the generation theorem.
+- relation: uses
+  target: grp.permutations.three-cycles-conjugate-in-an
+  reason: One 3-cycle in a normal subgroup of A_n gives all of them because any two are conjugate by an
+    even permutation when n is at least 5.

@@ -1,0 +1,27 @@
+id: grp.abelian.index-is-determinant
+kind: statement
+cluster: abelian
+status: draft
+body: |-
+  **Theorem (the index is the determinant).**
+
+  1. Let $A$ be an $n \times n$ integer matrix with $\det A \ne 0$. Then $\mathbb{Z}^n / R(A)$ is finite and $[\mathbb{Z}^n : R(A)] = \lvert \det A \rvert$.
+  2. If $\det A = 0$, then $\mathbb{Z}^n / R(A)$ is infinite.
+  3. More generally, for an $m \times n$ integer matrix $A$, $\mathbb{Z}^n / R(A)$ is finite exactly when $A$ has rank $n$ over $\mathbb{Q}$, and then its order is $\Delta_n(A)$, the gcd of the $n \times n$ minors.
+
+  So $n$ vectors of $\mathbb{Z}^n$ generate a subgroup of finite index exactly when their determinant is not $0$, and the index is then the absolute value of the determinant. For $\lvert \det A \rvert = 1$ this is the statement that the rows form a basis ([[grp.abelian.bases-and-unimodular-matrices]]).
+source:
+  path: lessons/groups/abelian/10-smith-normal-form.md
+  first: 204
+  last: 212
+references:
+- grp.abelian.bases-and-unimodular-matrices
+relations:
+- relation: generalises
+  target: grp.abelian.bases-and-unimodular-matrices
+  reason: n independent vectors of Z^n generate a subgroup of index equal to the absolute value of their
+    determinant; the theorem here is the case of index 1.
+- relation: generalises
+  target: grp.abelian.bases-and-unimodular-matrices
+  reason: n vectors of Z^n generate a subgroup of index the absolute value of their determinant; they
+    form a basis exactly when that index is 1, which is the theorem of lesson 09.

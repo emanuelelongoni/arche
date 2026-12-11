@@ -1,0 +1,15 @@
+id: grp.extensions.false-lifts-give-an-action.witness
+kind: witness
+cluster: extensions
+status: draft
+body: |-
+  $G = S_3 \times C_2$ with $C_2 = \lbrace e, q \rbrace$, $N = S_3$ embedded as $S_3 \times \lbrace e \rbrace$, and $\pi$ the projection onto $C_2$. Choose $s(q) = ((1\,2\,3), q)$. Then $\kappa_{s(q)} = c_{(1\,2\,3)}$ and $\kappa_{s(q)} \kappa_{s(q)} = c_{(1\,3\,2)}$, which is not the identity because $(1\,3\,2)$ is not central in $S_3$. But $\kappa_{s(q^2)} = \kappa_{s(e)}$ is the identity.
+
+  *Where the argument fails.* $\kappa$ is a homomorphism on $G$, so $\kappa_{s(q)} \kappa_{s(q)} = \kappa_{s(q) s(q)}$; but $s(q) s(q) = ((1\,3\,2), e)$ is not $s(q^2) = e$. The two lifts of $e$ differ by an element of $\iota(N)$, and the automorphisms differ by the inner automorphism $c_{(1\,3\,2)}$, as part 2 of the theorem allows. Here the choice $s(q) = (e, q)$ does give a homomorphism; whether some choice always does is a different question, and lesson [[lesson.grp.extensions.split-extensions]] shows that when $s$ itself can be chosen to be a homomorphism the extension is split.
+source:
+  path: lessons/groups/extensions/01-extension-problem.md
+  first: 395
+  last: 403
+refutes: grp.extensions.false-lifts-give-an-action
+references:
+- lesson.grp.extensions.split-extensions

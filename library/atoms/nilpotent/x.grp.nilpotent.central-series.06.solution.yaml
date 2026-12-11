@@ -1,0 +1,28 @@
+id: x.grp.nilpotent.central-series.06.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  **Answer.** E, A, B, C, D. Lines F and G do not belong.
+
+  E is the base of the upward induction and A, B its step; C is the base of the downward induction and D its step. Line F is false reasoning: a factor can be abelian without being central, as in $1 < A_3 < S_3$ ([[grp.nilpotent.eg-abelian-factors-not-central]]); the step needs $[G_{i+1}, G] \le G_i$, which B uses. Line G is a non-sequitur: $\gamma_{n+1} = 1$ is one fact about the last term, and it does not give $\gamma_{i+1} \le G_{n-i}$ for any $i < n$. In addition, if statement 2 is taken from Proof A, the line is circular, since Proof A derives statement 2 from these inclusions; Proof B proves statement 2 without them, but the non-sequitur remains.
+source:
+  path: lessons/groups/nilpotent/01-central-series.md
+  first: 561
+  last: 584
+solves: x.grp.nilpotent.central-series.06
+techniques:
+- atom: tech.squeeze-between-series
+  citation: '[[tech.squeeze-between-series]].'
+references:
+- grp.nilpotent.central-quotient-criterion.proof-pull-back-a-central-series
+- grp.nilpotent.closure-properties.proof-intersect-and-push-a-central-series
+- grp.nilpotent.eg-abelian-factors-not-central
+- tech.squeeze-between-series
+annotations:
+  technique_note:
+  - '[[tech.squeeze-between-series]].'
+  related_uses:
+  - The same two inductions show that a subgroup or a quotient of a group with a central series has one
+    ([[grp.nilpotent.closure-properties.proof-intersect-and-push-a-central-series]]), and pulling a central
+    series of $G/N$ back to $G$ is [[grp.nilpotent.central-quotient-criterion.proof-pull-back-a-central-series]].

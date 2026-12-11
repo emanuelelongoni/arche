@@ -1,0 +1,66 @@
+id: x.grp.free.schreier-index-formula.16.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  *Examples.* Write $K_1, K_2, K_3$ for the three subgroups of index $2$: the kernels of $(a, b) \mapsto (1, 0)$, $(0, 1)$, $(1, 1)$ onto $C_2$. The ranks below are computed from products of cores as in [[grp.free.intersection-of-fg-subgroups]]; the check script repeats each.
+
+  | $H_1$ | $H_2$ | $m$ | $n$ | rank of $H_1 \cap H_2$ | $(m-1)(n-1) + 1$ |
+  |---|---|---|---|---|---|
+  | $K_1$ | $K_2$ | $3$ | $3$ | $5$ | $5$ |
+  | $K_1$ | $K_3$ | $3$ | $3$ | $5$ | $5$ |
+  | $K_1$ | $K_1$ | $3$ | $3$ | $3$ | $5$ |
+  | $\langle a^2, b \rangle$ | $\langle a, b^2 \rangle$ | $2$ | $2$ | $2$ | $2$ |
+  | $\langle a, bab^{-1} \rangle$ | $\langle a^2, b \rangle$ | $2$ | $2$ | $2$ | $2$ |
+  | $\langle ab, ba \rangle$ | $\langle a^2, b^2 \rangle$ | $2$ | $2$ | $0$ | $2$ |
+  | $\langle a, bab^{-1}, b^2ab^{-2} \rangle$ | $\langle a^2, b \rangle$ | $3$ | $2$ | $3$ | $3$ |
+
+  For the first row: $K_1 \cap K_2$ is the kernel of $F(a, b) \to C_2 \times C_2$, of index $4$ and rank $5$.
+
+  *A conjecture.* In every row the rank $r$ of the intersection satisfies
+
+  $$r - 1 \le (m - 1)(n - 1) .$$
+
+  The numbers $m - 1$, $n - 1$, $r - 1$ are the natural ones, since "rank minus one" is what the index formula multiplies.
+
+  *Proof for finite index.* Let $H_1, H_2$ have indices $i, j$ in $F = F(a, b)$, so $m - 1 = i$ and $n - 1 = j$ by [[grp.free.schreier-index-formula]]. The index of $H_1 \cap H_2$ is at most $ij$ ([[grp.cosets.poincare]]), and it is finite, so $r - 1 = [F : H_1 \cap H_2] \le ij = (m-1)(n-1)$. Equality holds exactly when $[F : H_1 \cap H_2] = ij$, for instance when $i$ and $j$ are coprime (the index of the intersection is divisible by both), or for $K_1, K_2$. In terms of graphs: exactly when the product of the two coset graphs is connected.
+
+  In a free group $F_q$ of rank $q \ge 2$ the same computation gives $r - 1 = [F_q : H_1 \cap H_2](q - 1) \le ij(q - 1)$, while $(m-1)(n-1) = ij(q-1)^2$. So for subgroups of finite index the bound holds in every free group, with room to spare when $q \ge 3$.
+
+  *A condition is needed.* If $H_1$ is trivial, $m = 0$, and $(m-1)(n-1) = -(n-1)$ is negative for $n \ge 2$, while $r - 1 = -1$. So the inequality is false for $m = 0$, $n \ge 3$. It should be stated for $m, n \ge 1$, or for a non-trivial intersection.
+
+  > **Stated, not proved.** For subgroups of infinite index the question is hard. Hanna Neumann proved in 1957 that $r - 1 \le 2(m-1)(n-1)$ for a non-trivial intersection and asked whether the factor $2$ can be removed. That it can, so that the conjecture above is true, was proved in 2011 by Friedman and, independently, by Mineyev. None of this is proved in the library.
+
+  *What else a reader might find.* From the product of the two cores (the graph on pairs of vertices used in [[grp.free.intersection-of-fg-subgroups]]) one gets, without any theory, the weaker bound that the number of vertices of the product is at most the product of the numbers of vertices of the two cores. Rows 4 to 7 show that for infinite index the rank of the intersection is not determined by $m$ and $n$, and can be $0$.
+source:
+  path: lessons/groups/free/14-schreier-index-formula.md
+  first: 1250
+  last: 1291
+solves: x.grp.free.schreier-index-formula.16
+techniques:
+- atom: tech.bound-the-index-of-an-intersection
+  citation: '[[tech.tabulate-and-guess]]; [[tech.bound-the-index-of-an-intersection]] for the proof at
+    finite index; [[tech.count-edges-and-vertices]] for the ranks in the table.'
+- atom: tech.count-edges-and-vertices
+  citation: '[[tech.tabulate-and-guess]]; [[tech.bound-the-index-of-an-intersection]] for the proof at
+    finite index; [[tech.count-edges-and-vertices]] for the ranks in the table.'
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.tabulate-and-guess]]; [[tech.bound-the-index-of-an-intersection]] for the proof at
+    finite index; [[tech.count-edges-and-vertices]] for the ranks in the table.'
+references:
+- grp.cosets.poincare
+- grp.cosets.product-formula
+- grp.free.intersection-of-fg-subgroups
+- grp.free.schreier-index-formula
+- tech.bound-the-index-of-an-intersection
+- tech.count-edges-and-vertices
+- tech.tabulate-and-guess
+- x.grp.free.nielsen-schreier.19
+annotations:
+  technique_note:
+  - '[[tech.tabulate-and-guess]]; [[tech.bound-the-index-of-an-intersection]] for the proof at finite
+    index; [[tech.count-edges-and-vertices]] for the ranks in the table.'
+  related_uses:
+  - '[[grp.cosets.poincare]]; [[grp.cosets.product-formula]], which counts the cosets of $H \cap K$ in
+    $H$ by the cosets of $K$ inside $HK$; [[x.grp.free.nielsen-schreier.19]] for another count that suggested
+    a formula.'

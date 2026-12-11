@@ -1,0 +1,29 @@
+id: x.grp.permutations.alternating-group.04.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  Let $g \in S_n$ and $x \in A_n$. Because $\operatorname{sgn}$ is a homomorphism to $\lbrace 1, -1 \rbrace$, which is abelian,
+
+  $$\operatorname{sgn}(g x g^{-1}) = \operatorname{sgn}(g)\operatorname{sgn}(x)\operatorname{sgn}(g)^{-1} = \operatorname{sgn}(x)\operatorname{sgn}(g)\operatorname{sgn}(g)^{-1} = \operatorname{sgn}(x) = 1.$$
+
+  So $g x g^{-1} \in A_n$. Together with the fact that $A_n$ is a subgroup (closed under products and inverses because the sign is multiplicative, and containing $e$), this is the definition of a normal subgroup ([[grp.cosets.normal-subgroup]]).
+
+  The same computation shows more: conjugate permutations have the same sign. (Conjugate permutations have the same cycle type, which gives a second proof of that.)
+source:
+  path: lessons/groups/permutations/06-alternating-group.md
+  first: 587
+  last: 606
+solves: x.grp.permutations.alternating-group.04
+techniques: []
+references:
+- grp.cosets.normal-subgroup
+- grp.homs.kernel-normal
+- grp.linear.order-of-gl
+annotations:
+  technique_note:
+  - None from the registry. The definition of normality is checked directly, using that the sign is a
+    homomorphism into an abelian group.
+  related_uses:
+  - Every kernel is normal by this computation ([[grp.homs.kernel-normal]]); the determinant does the
+    same for $SL_n$ inside $GL_n$ ([[grp.linear.order-of-gl]] counts both).

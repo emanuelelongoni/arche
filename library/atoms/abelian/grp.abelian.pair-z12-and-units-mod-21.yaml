@@ -1,0 +1,45 @@
+id: grp.abelian.pair-z12-and-units-mod-21
+kind: comparison
+cluster: abelian
+status: draft
+body: |-
+  **Two groups of order $12$, split the same way.**
+
+  *Case 1: the integers modulo $12$ under addition.* In this case only, the group is written additively, with identity $0$. The classes $x$ with $3x = 0$ are $0, 4, 8$; the classes with $4x = 0$ are $0, 3, 6, 9$. Add each of the first three to each of the last four:
+
+  | $+$ | $0$ | $3$ | $6$ | $9$ |
+  |---|---|---|---|---|
+  | $0$ | $0$ | $3$ | $6$ | $9$ |
+  | $4$ | $4$ | $7$ | $10$ | $1$ |
+  | $8$ | $8$ | $11$ | $2$ | $5$ |
+
+  Each of the twelve classes appears exactly once. For instance $7 = 4 + 3$ and $1 = 4 + 9$, and in no other way.
+
+  *Case 2: the units modulo $21$ under multiplication.* The classes modulo $21$ prime to $21$ are $1, 2, 4, 5, 8, 10, 11, 13, 16, 17, 19, 20$, a group of order $12$ under multiplication. The ones with $x^4 = 1$ are $1, 8, 13, 20$; the ones with $x^3 = 1$ are $1, 4, 16$. Multiply each of the first four by each of the last three:
+
+  | $\times$ | $1$ | $4$ | $16$ |
+  |---|---|---|---|
+  | $1$ | $1$ | $4$ | $16$ |
+  | $8$ | $8$ | $11$ | $2$ |
+  | $13$ | $13$ | $10$ | $19$ |
+  | $20$ | $20$ | $17$ | $5$ |
+
+  Each of the twelve units appears exactly once. For instance $2 = 8 \cdot 16$.
+
+  **Prompt.** In each case the group has order $12 = 4 \cdot 3$. What are the two sets that were combined, described without listing them, and what does each table show? Are the two groups isomorphic? In Case 1, can you find a rule that takes $x$ to its two pieces; for instance, which multiples of $7$ are $4$ and $3$? Is there a matching rule in Case 2?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  In both cases one set is the elements whose order divides $4$ and the other is the elements whose order divides $3$. Each set is a subgroup, of order $4$ and $3$ respectively, the two meet only in the identity, and each table shows that every element of the group is, in exactly one way, an element of the first subgroup combined with an element of the second. So each group is the internal direct product of its elements of $2$-power order and its elements of $3$-power order.
+
+  The groups are not isomorphic. In Case 1 the class $3$ has order $4$, so the first subgroup is cyclic and the whole group is cyclic. In Case 2 every one of $1, 8, 13, 20$ squares to $1$, so there is no element of order $4$ at all. The split is the same; the pieces differ.
+
+  There is a rule. In Case 1, $4x$ is the piece of order dividing $3$ and $9x$ is the piece of order dividing $4$: $4 \cdot 7 = 28 \equiv 4$ and $9 \cdot 7 = 63 \equiv 3$, and $4x + 9x = 13x \equiv x$. In Case 2 the same exponents work multiplicatively: $x^4$ is the piece of order dividing $3$ and $x^9$ is the piece of order dividing $4$, since $x^4 x^9 = x^{13} = x$ because $x^{12} = 1$. For $x = 2$: $2^4 = 16$ and $2^9 = 512 \equiv 8$. The numbers $4$ and $9$ are a multiple of $4$ and a multiple of $3$ with $4 + 9 \equiv 1 \pmod{12}$; Proof A below explains why such a rule always exists.
+
+  </details>
+source:
+  path: lessons/groups/abelian/04-primary-decomposition.md
+  first: 70
+  last: 106
+references: []

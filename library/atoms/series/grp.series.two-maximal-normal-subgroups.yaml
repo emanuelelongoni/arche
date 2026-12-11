@@ -1,0 +1,22 @@
+id: grp.series.two-maximal-normal-subgroups
+kind: statement
+cluster: series
+status: draft
+body: |-
+  **Lemma (two maximal normal subgroups: the diamond).** Let $M$ and $N$ be two different maximal normal subgroups of a group $G$, and put $D = M \cap N$. Then
+
+  1. $G = MN$;
+  2. $G/M \cong N/D$ and $G/N \cong M/D$;
+  3. $D$ is a maximal normal subgroup of $M$ and of $N$;
+  4. $G/D \cong G/M \times G/N$.
+
+  The name comes from the picture: $G$ at the top, $M$ and $N$ on either side, $D$ at the bottom, and opposite sides of the diamond give isomorphic quotients. Statement 2 uses only that $M$ is a maximal normal subgroup and $N$ a normal subgroup not contained in $M$, for $G/M \cong N/D$ (Exercise 2).
+source:
+  path: lessons/groups/series/05-jordan-holder.md
+  first: 173
+  last: 182
+references: []
+relations:
+- relation: uses
+  target: grp.homs.second-isomorphism
+  reason: G = MN gives G/M ≅ N/(M ∩ N), and symmetrically G/N ≅ M/(M ∩ N).

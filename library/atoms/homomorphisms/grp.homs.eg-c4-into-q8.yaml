@@ -1,0 +1,24 @@
+id: grp.homs.eg-c4-into-q8
+kind: example
+cluster: homomorphisms
+status: draft
+body: |-
+  **Example (homomorphisms from $C_4$ into $Q_8$).** Model $Q_8$ as the eight complex $2 \times 2$ matrices $\pm I, \pm A, \pm B, \pm C$ under matrix multiplication ([[grp.zoo.q8]]), where $i^2 = -1$ and
+
+  $$I = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}, \quad A = \begin{pmatrix} i & 0 \\ 0 & -i \end{pmatrix}, \quad B = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}, \quad C = \begin{pmatrix} 0 & i \\ i & 0 \end{pmatrix}.$$
+
+  Multiplying out: $A^2 = B^2 = C^2 = -I$, $AB = C$, $BC = A$, $CA = B$, and $BA = -C$, $CB = -A$, $AC = -B$. So $I$ has order $1$, $-I$ has order $2$, and the other six elements have order $4$ (each squares to $-I$, whose square is $I$). This is an instance of [[tech.realise-inside-a-concrete-group]]: every product can be checked by multiplying matrices.
+
+  Let $C_4 = \langle c \rangle$. By [[grp.homs.counting-homs-from-cyclic]] the homomorphisms $C_4 \to Q_8$ correspond to the solutions of $X^4 = I$, which is all eight elements; the injective ones correspond to the six elements of order $4$. For example $c \mapsto B$ gives
+
+  $$e \mapsto I, \quad c \mapsto B, \quad c^2 \mapsto B^2 = -I, \quad c^3 \mapsto B^3 = -B,$$
+
+  an injective homomorphism with image $\lbrace I, B, -I, -B \rbrace$. The six injective homomorphisms have three images, $\langle A \rangle$, $\langle B \rangle$ and $\langle C \rangle$, each the image of two of them ($c \mapsto X$ and $c \mapsto -X = X^3$). So $Q_8$ has exactly three cyclic subgroups of order $4$. The homomorphisms from $C_2$ to $Q_8$ correspond to the solutions of $X^2 = I$, which are only $I$ and $-I$: there are two.
+source:
+  path: lessons/groups/homomorphisms/03-maps-from-cyclic.md
+  first: 274
+  last: 286
+references:
+- grp.homs.counting-homs-from-cyclic
+- grp.zoo.q8
+- tech.realise-inside-a-concrete-group

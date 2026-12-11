@@ -1,0 +1,18 @@
+id: grp.free.eg-homomorphisms-out-of-c2-c3
+kind: example
+cluster: free
+status: draft
+body: |-
+  **Example (homomorphisms from $C_2 \ast C_3$ to $S_3$ and to $C_6$).** Keep $C_2 = \lbrace e, a \rbrace$ and $C_3 = \lbrace e, b, b^2 \rbrace$. A homomorphism out of $C_2 \ast C_3$ into a group $K$ is a pair: an element $x$ with $x^2 = e$ (the image of $a$) and an element $y$ with $y^3 = e$ (the image of $b$). No condition links $x$ and $y$.
+
+  *Into $S_3$.* The inclusion $a \mapsto (1\,2)$ and $b \mapsto (1\,2\,3)$ induce $f \colon C_2 \ast C_3 \to S_3$, which is onto because a transposition and a $3$-cycle generate $S_3$. It evaluates sequences: $f([a, b]) = (1\,2)(1\,2\,3) = (2\,3)$ and $f([a, b, a, b^2]) = (1\,2)(1\,2\,3)(1\,2)(1\,3\,2) = (1\,2\,3)$. Since $(2\,3)$ has order $2$, the element $[a, b, a, b] = [a, b]^2$ lies in the kernel of $f$. It is not the identity, and it has infinite order. So $f$ is far from injective: $S_3$ satisfies the extra relation $(ab)^2 = e$, and indeed $S_3 \cong D_3 \cong \langle a, b \mid a^2, b^3, (ab)^2 \rangle$ ([[grp.homs.d3-is-s3]]; [[grp.free.dihedral-presentation]], statement 1, with $n = 3$, $s = a$, $r = b$).
+
+  *Into $C_6 = \langle z \rangle$.* The pair $a \mapsto z^3$, $b \mapsto z^2$ induces $f' \colon C_2 \ast C_3 \to C_6$. It is onto, since $f'([a, b]) = z^5$ generates $C_6$. Here $f'([a, b, a, b^2]) = z^{3 + 2 + 3 + 4} = z^{12} = e$: the commutator of $a$ and $b$ is in the kernel, as it must be for an abelian target. The map $f'$ is the map $\pi$ onto $C_2 \times C_3 \cong C_6$ of [[grp.free.free-product-factors-embed]].
+source:
+  path: lessons/groups/free/11-free-products.md
+  first: 482
+  last: 488
+references:
+- grp.free.dihedral-presentation
+- grp.free.free-product-factors-embed
+- grp.homs.d3-is-s3

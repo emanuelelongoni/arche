@@ -1,0 +1,44 @@
+id: x.grp.linear.iwasawa.08.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  (a) $N$ is transitive, so $G = NG_x$ by [[grp.linear.transitive-subgroup-factorisation]]. The intersection $N \cap G_x$ is the stabiliser of $x$ in $N$, which is trivial because $N$ is regular. If $ns = n's'$ then $n'^{-1}n = s's^{-1} \in N \cap G_x = \lbrace e \rbrace$, so $n = n'$ and $s = s'$. A normal subgroup $N$ and a subgroup $G_x$ with $G = NG_x$ and $N \cap G_x = \lbrace e \rbrace$: $G$ is the internal semidirect product of $N$ by $G_x$ ([[grp.products.internal-semidirect-product]]).
+
+  (b) $\varphi$ is onto because $N$ is transitive. If $n \cdot x = n' \cdot x$ then $n'^{-1}n$ fixes $x$, so $n = n'$. For $s \in G_x$:
+
+  $$s \cdot \varphi(n) = (sn) \cdot x = (sns^{-1}) \cdot (s \cdot x) = (sns^{-1}) \cdot x = \varphi(sns^{-1}),$$
+
+  and $sns^{-1} \in N$ because $N$ is normal. So $\varphi$ carries the action of $G_x$ on $N$ by conjugation to the action of $G_x$ on $X$.
+
+  (c) *$S_4$.* $N = V_4$: it is normal, its three non-identity elements fix no point, and it sends $1$ to all four points. $G_4 = S_3$. So $S_4$ is the semidirect product of $V_4$ by $S_3$, and $S_3$ permutes the three non-identity elements of $V_4$ as it permutes the points $1, 2, 3$, with $(1\,4)(2\,3)$ in the place of $1$, and so on, by (b).
+
+  *$F_{20}$.* $N = T$, the five translations, which is normal and regular on $\mathbb{F}_5$. $G_0$ is the group of the four maps $x \mapsto cx$. So $F_{20}$ is the semidirect product of $C_5$ by $C_4$, and $x \mapsto cx$ acts on $T$ by sending the translation by $k$ to the translation by $ck$.
+source:
+  path: lessons/groups/linear/09-iwasawa.md
+  first: 722
+  last: 750
+solves: x.grp.linear.iwasawa.08
+techniques:
+- atom: tech.frattini-argument
+  citation: '[[tech.frattini-argument]] for $G = NG_x$; the recognition of a semidirect product from a
+    normal subgroup and a complement is [[tech.recognise-a-product-from-inside]].'
+- atom: tech.recognise-a-product-from-inside
+  citation: '[[tech.frattini-argument]] for $G = NG_x$; the recognition of a semidirect product from a
+    normal subgroup and a complement is [[tech.recognise-a-product-from-inside]].'
+references:
+- grp.actions.regular-is-the-group-itself
+- grp.linear.affine-group
+- grp.linear.transitive-subgroup-factorisation
+- grp.products.internal-semidirect-product
+- grp.zoo.s4-quotient-by-v4
+- tech.frattini-argument
+- tech.recognise-a-product-from-inside
+annotations:
+  technique_note:
+  - '[[tech.frattini-argument]] for $G = NG_x$; the recognition of a semidirect product from a normal
+    subgroup and a complement is [[tech.recognise-a-product-from-inside]].'
+  related_uses:
+  - '[[grp.actions.regular-is-the-group-itself]] is statement (b) without the stabiliser; [[grp.zoo.s4-quotient-by-v4]]
+    reads the same decomposition of $S_4$ from the quotient; the affine groups of [[grp.linear.affine-group]]
+    are built this way, with the translations as $N$.'

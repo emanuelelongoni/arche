@@ -1,0 +1,28 @@
+id: x.tech.use-the-smallest-prime-divisor.11.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* The hypothesis names the smallest prime, so the move tempts; but its conclusions are about normality and the centre, and this question is about Sylow subgroups. Try the statement without the word "smallest".
+
+  **Answer.** True, and "smallest" is not needed.
+
+  Let $P$ be a Sylow $p$-subgroup. Since $N$ is normal, $NP$ is a subgroup ([[tech.multiply-by-a-normal-subgroup]]), of order $|N|\,|P| / |N \cap P|$, a power of $p$. It contains $P$, and $P$ is a $p$-subgroup of the largest possible order, so $NP = P$ and $N \le P$. The argument works for any normal $p$-subgroup $N$ and any prime $p$: $A_3$, normal of order $3$ in $S_3$, lies in the only Sylow $3$-subgroup, and $3$ is not the smallest prime dividing $6$.
+source:
+  path: lessons/techniques/use-the-smallest-prime-divisor.md
+  first: 439
+  last: 456
+solves: x.tech.use-the-smallest-prime-divisor.11
+techniques:
+- atom: tech.multiply-by-a-normal-subgroup
+  citation: '[[tech.multiply-by-a-normal-subgroup]]. The move is not used: the hypothesis on $p$ is idle.'
+references:
+- grp.sylow.containment
+- grp.sylow.p-core
+- grp.sylow.product-with-normal-p-subgroup
+- tech.multiply-by-a-normal-subgroup
+annotations:
+  technique_note:
+  - '[[tech.multiply-by-a-normal-subgroup]]. The move is not used: the hypothesis on $p$ is idle.'
+  related_uses:
+  - '[[grp.sylow.p-core]]; [[grp.sylow.product-with-normal-p-subgroup]]; [[grp.sylow.containment]].'

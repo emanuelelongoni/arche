@@ -1,0 +1,28 @@
+id: x.grp.extensions.derivations-and-schur-zassenhaus.03.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Step (4).** $\sum_{y \in Q} d(xy) = a$.
+
+  *Reason.* The map $y \mapsto xy$ is a bijection from $Q$ to $Q$, with inverse $z \mapsto x^{-1} z$. So as $y$ runs once over $Q$, $z = xy$ also runs once over $Q$, and $\sum_y d(xy) = \sum_z d(z) = a$: the two sums have the same terms in a different order, and the order does not matter because addition in $A$ is commutative and associative.
+source:
+  path: lessons/groups/extensions/05-derivations-and-schur-zassenhaus.md
+  first: 522
+  last: 543
+solves: x.grp.extensions.derivations-and-schur-zassenhaus.03
+techniques:
+- atom: tech.average-over-the-group
+  citation: '[[tech.average-over-the-group]]: the invariance of a sum over the group under a shift of
+    the index is the whole content of the step.'
+references:
+- grp.extensions.maschke
+- grp.extensions.order-kills-cohomology.proof-sum-the-cocycle-over-one-variable
+- tech.average-over-the-group
+annotations:
+  technique_note:
+  - '[[tech.average-over-the-group]]: the invariance of a sum over the group under a shift of the index
+    is the whole content of the step.'
+  related_uses:
+  - The same shift, $z \mapsto yz$, is the $H^2$ half of [[grp.extensions.order-kills-cohomology.proof-sum-the-cocycle-over-one-variable]];
+    it shows that the averaged projection of [[grp.extensions.maschke]] commutes with the group.

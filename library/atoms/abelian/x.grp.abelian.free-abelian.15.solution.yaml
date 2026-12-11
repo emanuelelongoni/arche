@@ -1,0 +1,37 @@
+id: x.grp.abelian.free-abelian.15.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) False.
+
+  (a) A map $1 \mapsto g$ into a group $Q$ extends to $k \mapsto g^k$, a homomorphism because $g^{j + k} = g^j g^k$; it is the only one, since a homomorphism sending $1$ to $g$ sends $k$ to $g^k$. In the same way $\mathbb{Z}^0 = \lbrace 0 \rbrace$ is free on the empty set: there is exactly one homomorphism from $\lbrace 0 \rbrace$ to any group, and it extends the empty map.
+
+  (b) Send $e_1$ to $(1\,2)$ and $e_2$ to $(2\,3)$ in $S_3$. A homomorphism $f$ extending this would satisfy $f(e_1) f(e_2) = f(e_1 + e_2) = f(e_2 + e_1) = f(e_2) f(e_1)$, but $(1\,2)(2\,3) = (1\,2\,3) \ne (1\,3\,2) = (2\,3)(1\,2)$. So no extension exists. The same map, with the other $e_i$ sent to the identity, shows that $\mathbb{Z}^n$ is not free on $\lbrace e_1, \dots, e_n \rbrace$ for any $n \ge 2$.
+
+  (c) Let $X \subseteq \mathbb{Z}^2$.
+
+  - If $X$ has two distinct elements $x, y$, send them to $(1\,2)$ and $(2\,3)$ and every other element of $X$ to the identity: as in (b), no homomorphism extends this, since $x + y = y + x$.
+  - If $X = \lbrace x \rbrace$, write $x = (x_1, x_2)$. If $x \ne 0$, the homomorphism $g(a, b) = x_2 a - x_1 b$ to $\mathbb{Z}$ has $g(x) = 0$ and is not zero, since $g(e_1) = x_2$ and $g(e_2) = -x_1$ are not both $0$; if $x = 0$, take $g(a, b) = a$ instead. So the map $x \mapsto 0$ into $\mathbb{Z}$ extends in two ways, $g$ and the zero map.
+  - If $X$ is empty, the empty map into $\mathbb{Z}$ is extended by the zero map and by $(a, b) \mapsto a$.
+
+  So $\mathbb{Z}^2$ is free on no subset. Being free on a subset is carried across an isomorphism (compose each map and each homomorphism with it), and a free group of rank $r$ is free on a set of $r$ elements ([[grp.free.free-group]]); so $\mathbb{Z}^2$ is not isomorphic to any free group.
+source:
+  path: lessons/groups/abelian/09-free-abelian.md
+  first: 760
+  last: 789
+solves: x.grp.abelian.free-abelian.15
+techniques: []
+references:
+- grp.abelian.false-zn-is-a-free-group
+- grp.abelian.rank-well-defined
+- grp.free.free-group
+- grp.free.rank
+annotations:
+  technique_note:
+  - None from the registry. Part (b) tests the universal property against a non-abelian target, and part
+    (c) splits by the size of $X$.
+  related_uses:
+  - This is [[grp.abelian.false-zn-is-a-free-group]]. The free group on two letters is not abelian for
+    the same reason, by [[grp.free.free-group]]; and the free abelian group on $X$ is the free group on
+    $X$ made abelian, which connects [[grp.abelian.rank-well-defined]] with [[grp.free.rank]].

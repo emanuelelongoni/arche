@@ -1,0 +1,28 @@
+id: grp.abelian.cauchy-abelian.proof-product-of-orders.comparison
+kind: comparison
+cluster: abelian
+status: draft
+body: '**Comparing the two proofs.** They have different ideas. Proof A shrinks the group by an induction
+  and needs quotients; Proof B uses one map, no induction, and shows more: $|G|$ divides the product of
+  the orders of the elements of $G$, so every prime dividing $|G|$ divides the order of some element.
+  Proof A uses commutativity at two points: to know that $\langle a \rangle$ is normal, and to know that
+  $G/\langle a \rangle$ is abelian, so that it lies in the class of groups the induction runs over. Proof
+  B uses it at one point: to know that $f$ is a homomorphism. Neither survives in a non-abelian group
+  as it stands. Proof A can be repaired there by choosing $a$ in the centre, so that $\langle a \rangle$
+  is normal, and by running the induction over all finite groups, since $G/\langle a \rangle$ need no
+  longer be abelian; this needs the class equation to handle the case where $p$ does not divide $|Z(G)|$.
+  Proof B cannot be repaired in this way: $f$ maps $P$ onto $G$, and a homomorphic image of the abelian
+  group $P$ is abelian, so when $G$ is non-abelian $f$ is never a homomorphism. The proof for all finite
+  groups is by an action ([[grp.actions.cauchy]]). The map $f$ of Proof B, a product of cyclic groups
+  mapping onto $G$, is the move [[tech.cover-by-a-product-of-cyclics]], and it is the starting point of
+  the lesson on generators in this cluster.'
+source:
+  path: lessons/groups/abelian/03-converse-of-lagrange.md
+  first: 170
+  last: 189
+source_proof_group:
+- grp.abelian.cauchy-abelian.proof-induct-through-a-quotient
+- grp.abelian.cauchy-abelian.proof-product-of-orders
+references:
+- grp.actions.cauchy
+- tech.cover-by-a-product-of-cyclics

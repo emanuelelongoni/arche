@@ -1,0 +1,25 @@
+id: grp.actions.fixed-point-exists.proof-read-the-congruence
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof of the corollary.**
+
+  *Idea.* A non-negative number congruent to $\rho$ is at least $\rho$; a positive multiple of $p$ is at least $p$.
+
+  Let $f = |\operatorname{Fix}_G(X)|$. By [[grp.actions.fixed-point-congruence]], $f \equiv |X| \equiv \rho \pmod p$. The non-negative integers congruent to $\rho$ modulo $p$ are $\rho, \rho + p, \rho + 2p, \dots$, so $f \ge \rho$; if $p$ does not divide $|X|$ then $\rho \ge 1$. If $p$ divides $|X|$ then $p$ divides $f$, and if moreover $f \ge 1$ then $f$ is a positive multiple of $p$, so $f \ge p$. $\blacksquare$
+source:
+  path: lessons/groups/actions/08-fixed-point-congruence.md
+  first: 194
+  last: 203
+cited_uses:
+- atom: grp.actions.fixed-point-congruence
+  citation: '[[grp.actions.fixed-point-congruence]].'
+legacy_target: grp.actions.fixed-point-exists
+references:
+- grp.actions.fixed-point-congruence
+annotations:
+  uses_note:
+  - '[[grp.actions.fixed-point-congruence]].'
+  packaging:
+  - Direct.

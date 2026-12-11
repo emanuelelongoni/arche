@@ -1,0 +1,39 @@
+id: x.grp.foundations.coprime-orders.02.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answer.** (a) $i = 9$, $j = 4$. (b) $2^9 = 5$ and $2^4 = 3$, with $5 \cdot 3 = 15 = 2$. (c) $e_1 = 225$, $e_2 = 280$, $e_3 = 216$.
+
+  (a) With $m = 4$, $n = 3$: $1 \cdot 4 + (-1) \cdot 3 = 1$, so $u = 1$, $v = -1$, and [[grp.foundations.coprime-factorisation]] gives $x = g^{vn} = g^{-3} = g^{9}$ and $y = g^{um} = g^{4}$. Check: $|g^9| = 12 / \gcd(12, 9) = 4$, $|g^4| = 12 / \gcd(12, 4) = 3$, and $9 + 4 = 13 \equiv 1 \pmod{12}$. By the uniqueness in the theorem and because $g^i$ depends only on $i$ mod $12$, these are the only exponents in the range. (The choice $i = 3$, $j = 4$ has the right orders, but $g^3 g^4 = g^7 \ne g$.)
+
+  (b) $2^4 = 16 = 3$ and $2^9 = 512 = 39 \cdot 13 + 5 = 5$. From Exercise 1, $|5| = 4$ and $|3| = 3$.
+
+  (c) By [[grp.foundations.primary-factorisation-of-element]], $e_1$ must be a multiple of $N_1 = 45$ that is $\equiv 1 \pmod 8$. Since $45 \equiv 5$ and $5 \cdot 5 = 25 \equiv 1 \pmod 8$, $e_1 = 5 \cdot 45 = 225$. Next $e_2$ is a multiple of $40$ that is $\equiv 1 \pmod 9$: $40 \equiv 4$ and $4 \cdot 7 = 28 \equiv 1$, so $e_2 = 7 \cdot 40 = 280$. And $e_3$ is a multiple of $72$ that is $\equiv 1 \pmod 5$: $72 \equiv 2$ and $2 \cdot 3 = 6 \equiv 1$, so $e_3 = 3 \cdot 72 = 216$. Check: $225 + 280 + 216 = 721 = 2 \cdot 360 + 1$, and the orders are $360 / \gcd(360, 225) = 360/45 = 8$, $360/40 = 9$, $360/72 = 5$. Each $e_i$ is determined mod $360$, because $g^{e_i}$ is determined by the uniqueness in the corollary and $|g| = 360$.
+source:
+  path: lessons/groups/foundations/13-coprime-orders.md
+  first: 622
+  last: 643
+solves: x.grp.foundations.coprime-orders.02
+techniques:
+- atom: tech.argue-one-prime-at-a-time
+  citation: '[[tech.bezout-on-exponents]], and [[tech.argue-one-prime-at-a-time]] applied to one element:
+    $g$ is split into its parts of orders $8$, $9$ and $5$.'
+- atom: tech.bezout-on-exponents
+  citation: '[[tech.bezout-on-exponents]], and [[tech.argue-one-prime-at-a-time]] applied to one element:
+    $g$ is split into its parts of orders $8$, $9$ and $5$.'
+references:
+- grp.abelian.primary-decomposition
+- grp.foundations.coprime-factorisation
+- grp.foundations.eg-order-30-split-into-three-factors
+- grp.foundations.primary-factorisation-of-element
+- grp.products.crt
+- tech.argue-one-prime-at-a-time
+- tech.bezout-on-exponents
+annotations:
+  technique_note:
+  - '[[tech.bezout-on-exponents]], and [[tech.argue-one-prime-at-a-time]] applied to one element: $g$
+    is split into its parts of orders $8$, $9$ and $5$.'
+  related_uses:
+  - '[[grp.foundations.eg-order-30-split-into-three-factors]]; [[grp.abelian.primary-decomposition]],
+    where the same splitting is done for a whole finite abelian group; [[grp.products.crt]].'

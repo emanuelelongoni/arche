@@ -1,0 +1,33 @@
+id: tech.build-a-semidirect-product.eg-order-p-cubed
+kind: example
+cluster: techniques
+status: draft
+body: |-
+  **Two non-abelian groups of order $p^3$.** *Serves* [[grp.pgroups.order-p-cubed]] and [[grp.products.order-p-cubed-as-semidirect]].
+
+  Let $p$ be a prime. *There are non-abelian semidirect products $\mathbb{Z}/p^2 \rtimes C_p$ and $(\mathbb{Z}/p)^2 \rtimes C_p$. For odd $p$ the first has exponent $p^2$ and the second exponent $p$, so they are not isomorphic.*
+
+  *First, $N$ cyclic.* Put $t = 1 + p$, which is coprime to $p^2$. By the binomial theorem
+
+  $$(1 + p)^p = 1 + p \cdot p + \binom{p}{2} p^2 + \dots + p^p \equiv 1 \pmod{p^2},$$
+
+  since every term after the first is divisible by $p^2$. So $b \mapsto \mu_{1+p}$ defines a homomorphism $C_p \to \operatorname{Aut}(\mathbb{Z}/p^2)$, not trivial because $1 + p \not\equiv 1 \pmod{p^2}$. The product $A_p = \mathbb{Z}/p^2 \rtimes C_p$ is non-abelian of order $p^3$, and $(1, e)$ has order $p^2$. No element has order $p^3$, since it would generate the entire non-abelian group. Thus the exponent is $p^2$.
+
+  *Second, $N$ elementary abelian.* Let $\alpha$ be the shear $(x, y) \mapsto (x + y, y)$ of $(\mathbb{Z}/p)^2$. Then $\alpha^p$ is $(x, y) \mapsto (x + py, y)$, the identity, so $b \mapsto \alpha$ defines a non-trivial homomorphism $C_p \to GL_2(\mathbb{F}_p)$, and $B_p = (\mathbb{Z}/p)^2 \rtimes C_p$ is non-abelian of order $p^3$. For odd $p$, every element of $B_p$ has order dividing $p$: with $\beta = \alpha^k$, the shear $(x, y) \mapsto (x + ky, y)$, the power formula gives $(v, b^k)^p = \big((1 + \beta + \dots + \beta^{p-1})v, e\big)$, and
+
+  $$(1 + \beta + \dots + \beta^{p-1})(x, y) = \Big(px + k\,y\,(0 + 1 + \dots + (p-1)),\ py\Big) = \Big(k\,y\,\tfrac{p(p-1)}{2},\ 0\Big) = (0, 0),$$
+
+  because $p$ divides $p(p-1)/2$ when $p$ is odd. So $A_p$ has an element of order $p^2$ and $B_p$ has none ([[tech.distinguish-by-an-invariant]]).
+
+  For $p = 2$ the two constructions give the same group: both are non-abelian of order $8$ with five involutions, so both are $D_4$. In $B_2$ the computation above fails at the last step, since $2$ does not divide $2 \cdot 1 / 2 = 1$. The other non-abelian group of order $8$, $Q_8$, is not a semidirect product of proper subgroups at all ([[grp.pgroups.false-q8-is-split]]).
+
+  The disguise here is in the choice of $N$. The group of exponent $p$ cannot be built on a cyclic $N$ of order $p^2$, and $\operatorname{Aut}(\mathbb{Z}/p)$, of order $p - 1$, has no element of order $p$; the move succeeds only after moving to a non-cyclic $N$ whose automorphism group, $GL_2(\mathbb{F}_p)$, has order divisible by $p$.
+source:
+  path: lessons/techniques/build-a-semidirect-product.md
+  first: 173
+  last: 193
+references:
+- grp.pgroups.false-q8-is-split
+- grp.pgroups.order-p-cubed
+- grp.products.order-p-cubed-as-semidirect
+- tech.distinguish-by-an-invariant

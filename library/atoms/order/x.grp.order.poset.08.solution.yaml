@@ -1,0 +1,31 @@
+id: x.grp.order.poset.08.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** (2) Let $L$ be any upper bound, a subgroup with $H \subseteq L$ and $K \subseteq L$. Then $H \cup K \subseteq L$. The subgroup $\langle H \cup K \rangle$ is the intersection of all subgroups of $G$ containing $H \cup K$, and $L$ is one of them, so $\langle H \cup K \rangle \subseteq L$.
+
+  The step uses the description of a generated subgroup as the smallest subgroup containing the set, which exists because an intersection of subgroups is a subgroup ([[grp.foundations.generated-subgroup]]).
+
+  *Infimum.* $H \cap K$ is a subgroup, since it contains $e$ and is closed under products and inverses because $H$ and $K$ are; it lies in $H$ and in $K$, so it is a lower bound. A subgroup $L$ with $L \subseteq H$ and $L \subseteq K$ lies in $H \cap K$. So $H \cap K$ is the greatest lower bound. Here the infimum among subgroups equals the infimum among all subsets; for suprema the two can differ, and they do unless one of $H$, $K$ contains the other (Exercise 7).
+source:
+  path: lessons/groups/order/04-poset.md
+  first: 694
+  last: 719
+solves: x.grp.order.poset.08
+techniques:
+- atom: tech.define-the-smallest-such-object
+  citation: '[[tech.define-the-smallest-such-object]].'
+references:
+- grp.cosets.product-is-subgroup
+- grp.foundations.generated-subgroup
+- grp.order.complete-lattice
+- grp.order.intersection-structure
+- tech.define-the-smallest-such-object
+annotations:
+  technique_note:
+  - '[[tech.define-the-smallest-such-object]].'
+  related_uses:
+  - The same argument gives the supremum of any family of subgroups, so that the subgroups form a complete
+    lattice ([[grp.order.complete-lattice]]), and the supremum of two normal subgroups $N, M$ is $NM$
+    ([[grp.cosets.product-is-subgroup]]). The general pattern is [[grp.order.intersection-structure]].

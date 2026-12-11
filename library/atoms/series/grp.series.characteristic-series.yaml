@@ -1,0 +1,36 @@
+id: grp.series.characteristic-series
+kind: statement
+cluster: series
+status: draft
+body: |-
+  **Definition and theorem (characteristic series).** Let $G$ be a finite group. A *characteristic series* of $G$ is a series
+
+  $$G = G_0 > G_1 > \cdots > G_n = 1$$
+
+  of characteristic subgroups of $G$ ([[grp.homs.characteristic-subgroup]]), without repeated terms, such that no characteristic subgroup $X$ of $G$ satisfies $G_{i+1} < X < G_i$ for any $i$. In the language of operators it is a $W$-composition series of $G$ for $W = \operatorname{Aut}(G)$, each automorphism acting as itself ([[grp.series.operator-composition-series]], part 4 of [[grp.series.special-cases-of-operators]]).
+
+  1. $G$ has a characteristic series, and every series of characteristic subgroups of $G$ without repeated terms can be refined to one.
+  2. Any two characteristic series of $G$ have the same length, written $\operatorname{ch}(G)$, and their factors can be matched so that matched factors are isomorphic by an isomorphism that commutes with the action of every automorphism of $G$.
+  3. Every factor $G_i/G_{i+1}$ of a characteristic series is a characteristically simple group, so it is isomorphic to $S \times \cdots \times S$ for a simple group $S$ ([[grp.series.characteristically-simple-group]]).
+  4. $\operatorname{ch}(G) \le \operatorname{cl}(G)$, with equality if and only if $G$ has a chief series all of whose terms are characteristic subgroups.
+
+  The converse of part 3 fails: a series of characteristic subgroups whose factors are all characteristically simple need not be a characteristic series ([[grp.series.eg-characteristic-series-of-small-groups]], the group $D_4 \times C_2$). The reason is that a subgroup strictly between $G_{i+1}$ and $G_i$ can be characteristic in $G$ without its image being characteristic in the group $G_i/G_{i+1}$: that group may have automorphisms that do not come from $G$.
+source:
+  path: lessons/groups/series/14-mixed-sheet.md
+  first: 196
+  last: 209
+references:
+- grp.homs.characteristic-subgroup
+- grp.series.characteristically-simple-group
+- grp.series.eg-characteristic-series-of-small-groups
+- grp.series.operator-composition-series
+- grp.series.special-cases-of-operators
+relations:
+- relation: specialises
+  target: grp.series.operator-jordan-holder
+  reason: A characteristic series is a composition series for the operator set Aut(G), so existence, refinement
+    and uniqueness of the factors are the operator theorem for that set.
+- relation: same-idea-as
+  target: grp.series.chief-series
+  reason: A chief series is the same construction with the inner automorphisms as operators; its factors
+    are minimal normal subgroups of quotients, and here they are characteristically simple.

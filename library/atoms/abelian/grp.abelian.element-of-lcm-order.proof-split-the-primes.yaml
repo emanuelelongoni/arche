@@ -1,0 +1,30 @@
+id: grp.abelian.element-of-lcm-order.proof-split-the-primes
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **Proof of the lemma: share out the primes.**
+
+  *Idea.* The least common multiple takes, for each prime, the larger of the two powers. So let $a$ supply the primes where its power is at least as large, let $b$ supply the rest, cut each element down to the part it supplies, and multiply: the two parts commute and have coprime orders.
+
+  Write $m = \prod_p p^{\alpha_p}$ and $n = \prod_p p^{\beta_p}$, products over the primes, with all but finitely many exponents zero. Let $P$ be the set of primes with $\alpha_p \ge \beta_p$ and $Q$ the set with $\alpha_p < \beta_p$. Then $m' = \prod_{p \in P} p^{\alpha_p}$ divides $m$, $n' = \prod_{p \in Q} p^{\beta_p}$ divides $n$, and no prime divides both, since $P$ and $Q$ are disjoint; so $\gcd(m', n') = 1$. The least common multiple of $m$ and $n$ is $\prod_p p^{\max(\alpha_p, \beta_p)}$, and $\max(\alpha_p, \beta_p)$ is $\alpha_p$ for $p \in P$ and $\beta_p$ for $p \in Q$, so $m' n' = \operatorname{lcm}(m, n)$.
+
+  By [[grp.foundations.order-of-power]], $a^{m/m'}$ has order $m / \gcd(m, m/m') = m / (m/m') = m'$, because $m/m'$ divides $m$. In the same way $b^{n/n'}$ has order $n'$. These two elements commute, since $a$ and $b$ do, and their orders $m'$ and $n'$ are coprime. By [[grp.foundations.commuting-coprime-orders]] their product has order $m' n' = \operatorname{lcm}(m, n)$. $\blacksquare$
+source:
+  path: lessons/groups/abelian/01-exponent.md
+  first: 162
+  last: 173
+cited_uses:
+- atom: grp.foundations.commuting-coprime-orders
+  citation: '[[grp.foundations.order-of-power]], [[grp.foundations.commuting-coprime-orders]].'
+- atom: grp.foundations.order-of-power
+  citation: '[[grp.foundations.order-of-power]], [[grp.foundations.commuting-coprime-orders]].'
+legacy_target: grp.abelian.element-of-lcm-order
+references:
+- grp.foundations.commuting-coprime-orders
+- grp.foundations.order-of-power
+annotations:
+  uses_note:
+  - '[[grp.foundations.order-of-power]], [[grp.foundations.commuting-coprime-orders]].'
+  packaging:
+  - 'Direct: an explicit element.'

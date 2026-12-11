@@ -1,0 +1,30 @@
+id: grp.cosets.index.proof-inversion-bijection
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof that the index can be counted on either side.**
+
+  *Idea.* Taking inverses turns each left coset of $H$ into a right coset of $H$, and back.
+
+  By [[grp.cosets.left-right-bijection]], the rule $gH \mapsto H g^{-1}$ is a bijection from the set of left cosets of $H$ to the set of right cosets of $H$. Its value on a coset $C$ is the set $\lbrace x^{-1} : x \in C \rbrace$, because $(gh)^{-1} = h^{-1} g^{-1}$ and $h^{-1}$ runs over all of $H$ as $h$ does; so the rule is defined on sets and needs no check on the choice of $g$. A bijection between two sets shows they have the same cardinal, so the numbers of left and of right cosets agree.
+
+  If $G$ is finite, Lagrange's theorem ([[grp.cosets.lagrange]]) gives $|G| = [G:H] \cdot |H|$, so $[G:H] = |G|/|H|$. $\blacksquare$
+source:
+  path: lessons/groups/cosets/03-index.md
+  first: 147
+  last: 158
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.cosets.left-right-bijection]], and for the finite formula [[grp.cosets.lagrange]].'
+- atom: grp.cosets.left-right-bijection
+  citation: '[[grp.cosets.left-right-bijection]], and for the finite formula [[grp.cosets.lagrange]].'
+references:
+- grp.cosets.lagrange
+- grp.cosets.left-right-bijection
+annotations:
+  uses_note:
+  - '[[grp.cosets.left-right-bijection]], and for the finite formula [[grp.cosets.lagrange]].'
+  packaging:
+  - 'Direct: an explicit bijection.'
+proves: grp.cosets.index-left-right-cardinal

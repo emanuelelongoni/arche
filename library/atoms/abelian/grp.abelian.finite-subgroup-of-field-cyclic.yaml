@@ -1,0 +1,26 @@
+id: grp.abelian.finite-subgroup-of-field-cyclic
+kind: statement
+cluster: abelian
+status: draft
+body: |-
+  **Theorem (finite multiplicative groups of fields are cyclic).** Let $F$ be a field and let $G$ be a finite subgroup of the group $F^\times$ of non-zero elements of $F$ under multiplication. Then $G$ is cyclic. In particular, the multiplicative group of a finite field is cyclic, and for a prime $p$ the group $(\mathbb{Z}/p)^\times$ is cyclic of order $p - 1$.
+
+  Both proofs below quote one fact from algebra: a non-zero polynomial of degree $d$ with coefficients in a field has at most $d$ roots in that field. That fact uses that $F$ is commutative and has no zero divisors, and each of these hypotheses has a false neighbour below.
+source:
+  path: lessons/groups/abelian/01-exponent.md
+  first: 134
+  last: 138
+references: []
+relations:
+- relation: uses
+  target: grp.abelian.exponent
+  reason: Proof A takes an element whose order is the exponent E and shows that the group has at most
+    E elements because all of them are roots of X^E - 1.
+- relation: uses
+  target: grp.foundations.cyclic-by-counting
+  reason: Proof B observes that x^d = 1 has at most d solutions in a field and applies the counting criterion
+    for cyclic groups.
+- relation: uses
+  target: grp.foundations.cyclic-by-counting
+  reason: Proof B of the theorem on fields checks that x^d = 1 has at most d solutions for every d and
+    then applies the counting criterion.

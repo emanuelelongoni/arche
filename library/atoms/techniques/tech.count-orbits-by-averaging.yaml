@@ -1,0 +1,41 @@
+id: tech.count-orbits-by-averaging
+kind: technique
+cluster: techniques
+status: draft
+body: Count the orbits of a finite group on a finite set as the average, over the elements of the group,
+  of the number of points each one fixes.
+source:
+  path: lessons/techniques/registry.yaml
+details:
+  id: tech.count-orbits-by-averaging
+  name: Count orbits by averaging fixed points
+  move: Count the orbits of a finite group on a finite set as the average, over the elements of the group,
+    of the number of points each one fixes.
+  cue: 'Objects are to be counted up to symmetry: colourings, necklaces, conjugacy classes, the poles
+    of a group of rotations.'
+  instances:
+  - grp.actions.orbit-counting
+  - grp.actions.class-equation
+  - grp.linear.finite-subgroups-of-so3
+  - grp.permutations.primitive-group
+  near:
+  - tech.count-two-ways
+  - tech.count-fixed-points-mod-p
+  - tech.average-over-the-group
+references: []
+relations:
+- relation: catalogue-instance
+  target: grp.actions.class-equation
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.actions.orbit-counting
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: confusable-with
+  target: tech.average-over-the-group
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.count-fixed-points-mod-p
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.count-two-ways
+  reason: The technique catalogue identifies these moves as easily confused.

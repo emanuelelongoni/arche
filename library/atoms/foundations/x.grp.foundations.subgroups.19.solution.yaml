@@ -1,0 +1,38 @@
+id: x.grp.foundations.subgroups.19.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) True. (d) False.
+
+  (a) True. $R$ is a group with identity $0$ ([[grp.zoo.q-and-q-mod-z]]). Write $x \in R$ as $p/q$ with $q \ge 1$. Adding $x$ to itself $q$ times modulo $1$ gives the fractional part of $p$, which is $0$, so $x$ has finite order. By the general form of [[grp.foundations.finite-subgroup-test]], a non-empty subset closed under $\oplus$ is a subgroup, even though it may be infinite: for instance the set of all $m / 2^j$ in $R$.
+
+  (b) False. The positive rationals are closed under addition and do not contain $0$.
+
+  (c) True. A root of unity $z$ satisfies $z^n = 1$ for some $n \ge 1$, so it has finite order in $\mathbb{C}^{\ast}$; the general form of the finite subgroup test applies again.
+
+  (d) False. The shifts $t_k(x) = x + k$ for $k \ge 1$ are bijections of $\mathbb{Z}$, closed under composition since $t_k t_l = t_{k+l}$, but the identity $t_0$ is not among them, nor is the inverse $t_{-1}$ of $t_1$.
+source:
+  path: lessons/groups/foundations/07-subgroups.md
+  first: 1072
+  last: 1098
+solves: x.grp.foundations.subgroups.19
+techniques:
+- atom: tech.test-against-infinite-groups
+  citation: '[[tech.test-against-infinite-groups]]: the finite subgroup test is a statement proved by
+    counting, and (a) to (d) test which form of it survives in four infinite groups. Its general form
+    survives exactly where every element of the subset has finite order.'
+references:
+- grp.foundations.false-torsion-group-is-finite
+- grp.foundations.finite-subgroup-test
+- grp.zoo.circle
+- grp.zoo.q-and-q-mod-z
+- tech.test-against-infinite-groups
+annotations:
+  technique_note:
+  - '[[tech.test-against-infinite-groups]]: the finite subgroup test is a statement proved by counting,
+    and (a) to (d) test which form of it survives in four infinite groups. Its general form survives exactly
+    where every element of the subset has finite order.'
+  related_uses:
+  - The same distinction between finite groups and groups in which every element has finite order is [[grp.foundations.false-torsion-group-is-finite]];
+    the infinite groups used here are in [[grp.zoo.q-and-q-mod-z]] and [[grp.zoo.circle]].

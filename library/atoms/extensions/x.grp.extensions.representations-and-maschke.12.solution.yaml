@@ -1,0 +1,40 @@
+id: x.grp.extensions.representations-and-maschke.12.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** One exists: the quaternion group $Q_8$, in its definition as a group of eight matrices in $GL_2(\mathbb{C})$ ([[grp.zoo.q8]]), acting on $\mathbb{C}^2$ by those matrices. Another is $S_3$ on the plane of coordinate sum $0$.
+
+  *$Q_8$.* The group consists of $\pm I, \pm A, \pm B, \pm C$ with
+
+  $$A = \begin{pmatrix} i & 0 \\ 0 & -i \end{pmatrix}, \qquad B = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}, \qquad C = AB = \begin{pmatrix} 0 & i \\ i & 0 \end{pmatrix},$$
+
+  and the inclusion $Q_8 \to GL_2(\mathbb{C})$ is a representation. It is irreducible: an invariant line would be spanned by an eigenvector of $A$; the eigenvalues $i$ and $-i$ of $A$ are different, so its eigenvectors are the multiples of $e_1$ and of $e_2$; and $Be_1 = -e_2$, $Be_2 = e_1$, so $B$ carries neither line to itself.
+
+  Every proper subgroup $H$ of $Q_8$ has order $1$, $2$ or $4$, so it is abelian. The matrices of $H$ commute, so they have a common eigenvector ([[grp.extensions.commuting-maps-common-eigenvector]]), which spans an invariant line: the restriction to $H$ is reducible.
+
+  *$S_3$.* The plane $S$ is irreducible by [[grp.extensions.eg-standard-representation-of-s3]], and after a choice of basis it is a representation on $\mathbb{C}^2$. The proper subgroups of $S_3$ have order $1$, $2$ or $3$, so they are abelian, and the same argument applies.
+
+  Any non-abelian finite group all of whose proper subgroups are abelian, together with any irreducible representation of it of dimension $2$, is an answer.
+source:
+  path: lessons/groups/extensions/10-representations-and-maschke.md
+  first: 759
+  last: 784
+solves: x.grp.extensions.representations-and-maschke.12
+techniques:
+- atom: tech.eigenspaces-of-commuting-maps-are-invariant
+  citation: '[[tech.eigenspaces-of-commuting-maps-are-invariant]], for the proper subgroups. Irreducibility
+    is tested directly on the eigenvectors of one matrix.'
+references:
+- grp.extensions.commuting-maps-common-eigenvector
+- grp.extensions.eg-standard-representation-of-s3
+- grp.zoo.q8
+- tech.eigenspaces-of-commuting-maps-are-invariant
+annotations:
+  technique_note:
+  - '[[tech.eigenspaces-of-commuting-maps-are-invariant]], for the proper subgroups. Irreducibility is
+    tested directly on the eigenvectors of one matrix.'
+  related_uses:
+  - 'Exercise 4, which gives both halves at once: a representation of a finite group on $\mathbb{C}^2$
+    is irreducible exactly when its image is not abelian. The centre $\lbrace \pm I \rbrace$ of $Q_8$
+    acts by scalars and is cyclic, as Exercise 11 requires of a group with a faithful irreducible representation.'

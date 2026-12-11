@@ -1,0 +1,34 @@
+id: x.grp.abelian.converse-of-lagrange.06.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** $A_4$, of order $12$.
+
+  $A_4$ is not CLT by [[grp.abelian.eg-a4-not-clt]]. Let $|G| = n < 12$. Each of $1, 2, 3, 4, 5, 7, 8, 9, 11$ is $1$ or a prime power, and the remaining values $6$ and $10$ are $2p$ with $p$ an odd prime.
+
+  - If $n = p^k$, every group of order $p^k$ has a subgroup of order $p^j$ for each $j \le k$ ([[grp.pgroups.subgroups-of-every-order]]), and these are all the divisors.
+  - If $n = 2p$, the divisors are $1, 2, p, 2p$, and Exercise 4(c) gives subgroups of orders $2$ and $p$ without assuming that the group is abelian.
+
+  So every group of order less than $12$ is CLT. Among the five groups of order $12$ ([[grp.classification.order-12]]), $A_4$ is the only one that is not: $C_{12}$ and $C_2 \times C_6$ are abelian, and the dihedral group $D_6$ and the dicyclic group of order $12$ each contain a cyclic subgroup of order $6$, together with subgroups of orders $2$, $3$ and $4$.
+source:
+  path: lessons/groups/abelian/03-converse-of-lagrange.md
+  first: 435
+  last: 455
+solves: x.grp.abelian.converse-of-lagrange.06
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]].'
+references:
+- grp.abelian.eg-a4-not-clt
+- grp.classification.order-12
+- grp.pgroups.subgroups-of-every-order
+- grp.zoo.counterexamples
+- tech.search-the-small-groups-first
+- x.grp.abelian.converse-of-lagrange.13
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]].'
+  related_uses:
+  - The same search, one order at a time, finds the smallest witnesses in [[grp.zoo.counterexamples]];
+    a group of order $24$ that is not CLT is the subject of Exercise 13 ([[x.grp.abelian.converse-of-lagrange.13]]).

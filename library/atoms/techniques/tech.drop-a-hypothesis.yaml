@@ -1,0 +1,51 @@
+id: tech.drop-a-hypothesis
+kind: technique
+cluster: techniques
+status: draft
+body: 'Remove one hypothesis from a theorem and ask whether the conclusion survives: either the proof
+  never used it, or a witness shows that it is needed.'
+source:
+  path: lessons/techniques/registry.yaml
+details:
+  id: tech.drop-a-hypothesis
+  name: Generalise by dropping a hypothesis
+  move: 'Remove one hypothesis from a theorem and ask whether the conclusion survives: either the proof
+    never used it, or a witness shows that it is needed.'
+  cue: A theorem has just been proved, and it is not clear that each hypothesis was used.
+  instances:
+  - grp.cosets.lagrange
+  - grp.cosets.product-is-subgroup
+  - grp.abelian.converse-of-lagrange
+  - grp.actions.smallest-prime-index
+  - grp.zoo.counterexamples
+  near:
+  - tech.ask-what-the-proof-used
+  - tech.search-the-small-groups-first
+  - tech.test-against-infinite-groups
+  - tech.ask-for-the-converse
+references: []
+relations:
+- relation: catalogue-instance
+  target: grp.abelian.converse-of-lagrange
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.actions.smallest-prime-index
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.cosets.lagrange
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.cosets.product-is-subgroup
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: confusable-with
+  target: tech.ask-for-the-converse
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.ask-what-the-proof-used
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.search-the-small-groups-first
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.test-against-infinite-groups
+  reason: The technique catalogue identifies these moves as easily confused.

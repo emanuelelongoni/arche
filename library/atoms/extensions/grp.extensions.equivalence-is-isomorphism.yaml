@@ -1,0 +1,20 @@
+id: grp.extensions.equivalence-is-isomorphism
+kind: statement
+cluster: extensions
+status: draft
+body: |-
+  **Theorem (short five lemma).** Let $\theta$ be a morphism from an extension $(G, \iota, \pi)$ of $N$ by $Q$ to an extension $(G', \iota', \pi')$ of $N$ by $Q$. Then $\theta$ is an isomorphism of groups, and $\theta^{-1}$ is a morphism from the second extension to the first. Consequently equivalence of extensions of $N$ by $Q$ is an equivalence relation, and equivalent extensions have isomorphic middle groups.
+
+  Nothing is assumed finite. Both hypotheses on $\theta$ are needed: see [[grp.extensions.false-five-lemma-kernel-into-kernel]] and [[grp.extensions.false-five-lemma-without-quotient]].
+source:
+  path: lessons/groups/extensions/01-extension-problem.md
+  first: 136
+  last: 140
+references:
+- grp.extensions.false-five-lemma-kernel-into-kernel
+- grp.extensions.false-five-lemma-without-quotient
+relations:
+- relation: uses
+  target: grp.homs.injective-iff-trivial-kernel
+  reason: The injectivity half of both proofs shows that the kernel of θ is trivial, pushing an element
+    of it into the kernel of π, then into ι(N), where ι' detects it.

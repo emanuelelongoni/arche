@@ -1,0 +1,30 @@
+id: x.grp.free.tietze.09.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  **Answer.** Step 3 is wrong. $\lvert P \rvert = 8$.
+
+  Steps 1 and 2 are each correct. Step 3 removes both relators on the strength of them, but after $a^4$ has been removed, step 2 is no longer available: its derivation of $b^4 = e$ uses $a^4 = e$. A move (T2) requires the relator to be a consequence of the relators remaining at that time, and $b^4$ is not a consequence of $a^2b^{-2}$ and the commutator alone: in the group they present, $b$ has infinite order (steps 4 and 5, which are correct as deductions about the group of step 3: under the map of step 5, $b \mapsto 1$).
+
+  *The order.* Remove only $a^4$. Then $P = \langle a, b \mid b^4,\ a^2b^{-2},\ aba^{-1}b^{-1} \rangle$. Running step 4 on this presentation gives $\langle b, c \mid b^4,\ c^2,\ cbc^{-1}b^{-1} \rangle \cong C_4 \times C_2$ ([[grp.free.cyclic-and-abelian-presentations]], statement 3), of order $8$.
+source:
+  path: lessons/groups/free/10-tietze.md
+  first: 813
+  last: 836
+solves: x.grp.free.tietze.09
+techniques:
+- atom: tech.change-the-presentation
+  citation: '[[tech.change-the-presentation]] (steps 4 and 5 and the correction). The flaw itself is found
+    by checking the side condition of a move, which is no technique from the registry.'
+references:
+- grp.free.cyclic-and-abelian-presentations
+- grp.free.false-remove-all-redundant-relators-at-once
+- tech.change-the-presentation
+annotations:
+  technique_note:
+  - '[[tech.change-the-presentation]] (steps 4 and 5 and the correction). The flaw itself is found by
+    checking the side condition of a move, which is no technique from the registry.'
+  related_uses:
+  - '[[grp.free.false-remove-all-redundant-relators-at-once]] is the same mistake in two lines; the same
+    care is needed when discarding redundant generators of a group one at a time.'

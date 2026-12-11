@@ -1,0 +1,51 @@
+id: grp.free.quaternion-presentation.proof-model-by-matrices
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof A of the quaternion presentations: normal forms and matrices.**
+
+  *Idea.* The three relators let $b$ jump over $a$, turn $b^2$ into $a^2$ and cap the powers of $a$, leaving eight shapes $a^i b^j$. The matrices $A$ and $B$ satisfy the relators and generate a group of order $8$.
+
+  *Statement 1.* Let $G = \langle a, b \mid a^4, a^2 b^{-2}, b a b^{-1} a \rangle$. In $G$: $a^{-1} = a^3$; $b^2 = a^2$, so $b^{-1} = b^{-2} b = a^{-2} b = a^2 b$; and $b a b^{-1} = a^{-1}$, so $b a = a^{-1} b = a^3 b$. These are relations derived by ordinary algebra, usable as moves; so is $b a^k = a^{3k} b$, by $k$ uses of the last one. Replace each $a^{-1}$ by $a^3$ and each $b^{-1}$ by $a^2 b$. We show by induction on the number of letters $b$ that a word without inverse letters can be turned into $a^i b^j$ with $0 \le i \le 3$ and $0 \le j \le 1$. With no letter $b$, delete copies of $a^4$. Otherwise the word is $u\, b\, a^k$, where $u$ has one letter $b$ fewer; replace $b a^k$ by $a^{3k} b$ to get $u' b$ with $u' = u\, a^{3k}$. By induction $u'$ becomes $a^i b^j$, so the word becomes $a^i b^{j+1}$; if $j + 1 = 2$, replace $b^2$ by $a^2$ and delete copies of $a^4$. So the eight words $a^i b^j$ are normal forms.
+
+  For the model, $A^2 = B^2 = -I$, so $A^4 = I$ and $A^2 B^{-2} = (-I)(-I)^{-1} = I$. Also $BA = -AB$, so $B A B^{-1} = -A$, and $-A = A^{-1}$ because $A \cdot (-A) = -A^2 = I$; hence $B A B^{-1} A = A^{-1} A = I$. The matrices $A$ and $B$ generate $Q_8$, which has $8$ elements ([[grp.zoo.q8-generators]]). By [[grp.free.presentation-recognition]], statement 1, $G \cong Q_8$ by $\bar a \mapsto A$, $\bar b \mapsto B$. So $G$ has exactly $8$ elements; every one of them is $\bar a^i \bar b^j$ for some pair, because the eight words are normal forms ([[grp.free.normal-forms-bound-order]]); eight words naming all of a set of eight elements name eight different elements, so each element is $\bar a^i \bar b^j$ for exactly one pair.
+
+  *Statement 2.* Let $G_2 = \langle a, b \mid a^2 b^{-2}, b^2 (ab)^{-2} \rangle$, so that $a^2 = b^2 = abab$ in $G_2$. Steps (ii) and (iii) of [[grp.free.eg-q8-from-a-template]] derive, by algebra from $a^2 = b^2 = abab$ alone, that $a^4 = e$ and $b a b^{-1} = a^{-1}$; the order of the group is not used there, as [[x.grp.free.words-and-relations.19]] records. So the three relators of statement 1 have value $e$ in $G_2$, and the eight words $a^i b^j$ are normal forms for $G_2$ as well. For the model, $A^2 = B^2 = -I$ and $(AB)^2 = C^2 = -I$, with $C = AB$ ([[grp.zoo.q8]]), so $A$ and $B$ satisfy the two relators, and they generate $Q_8$, of order $8$. With the eight normal forms, [[grp.free.presentation-recognition]], statement 1, gives $G_2 \cong Q_8$. $\blacksquare$
+source:
+  path: lessons/groups/free/08-von-dyck.md
+  first: 340
+  last: 353
+cited_uses:
+- atom: grp.free.eg-q8-from-a-template
+  citation: '[[grp.free.presentation-recognition]], [[grp.free.normal-forms-bound-order]], [[grp.zoo.q8]],
+    [[grp.zoo.q8-generators]], [[grp.free.eg-q8-from-a-template]], [[x.grp.free.words-and-relations.19]].'
+- atom: grp.free.normal-forms-bound-order
+  citation: '[[grp.free.presentation-recognition]], [[grp.free.normal-forms-bound-order]], [[grp.zoo.q8]],
+    [[grp.zoo.q8-generators]], [[grp.free.eg-q8-from-a-template]], [[x.grp.free.words-and-relations.19]].'
+- atom: grp.free.presentation-recognition
+  citation: '[[grp.free.presentation-recognition]], [[grp.free.normal-forms-bound-order]], [[grp.zoo.q8]],
+    [[grp.zoo.q8-generators]], [[grp.free.eg-q8-from-a-template]], [[x.grp.free.words-and-relations.19]].'
+- atom: grp.zoo.q8
+  citation: '[[grp.free.presentation-recognition]], [[grp.free.normal-forms-bound-order]], [[grp.zoo.q8]],
+    [[grp.zoo.q8-generators]], [[grp.free.eg-q8-from-a-template]], [[x.grp.free.words-and-relations.19]].'
+- atom: grp.zoo.q8-generators
+  citation: '[[grp.free.presentation-recognition]], [[grp.free.normal-forms-bound-order]], [[grp.zoo.q8]],
+    [[grp.zoo.q8-generators]], [[grp.free.eg-q8-from-a-template]], [[x.grp.free.words-and-relations.19]].'
+- atom: x.grp.free.words-and-relations.19
+  citation: '[[grp.free.presentation-recognition]], [[grp.free.normal-forms-bound-order]], [[grp.zoo.q8]],
+    [[grp.zoo.q8-generators]], [[grp.free.eg-q8-from-a-template]], [[x.grp.free.words-and-relations.19]].'
+legacy_target: grp.free.quaternion-presentation
+references:
+- grp.free.eg-q8-from-a-template
+- grp.free.normal-forms-bound-order
+- grp.free.presentation-recognition
+- grp.zoo.q8
+- grp.zoo.q8-generators
+- x.grp.free.words-and-relations.19
+annotations:
+  uses_note:
+  - '[[grp.free.presentation-recognition]], [[grp.free.normal-forms-bound-order]], [[grp.zoo.q8]], [[grp.zoo.q8-generators]],
+    [[grp.free.eg-q8-from-a-template]], [[x.grp.free.words-and-relations.19]].'
+  packaging:
+  - 'Direct: an upper bound by normal forms and a model.'

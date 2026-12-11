@@ -1,0 +1,15 @@
+id: grp.actions.false-fix-of-product.witness
+kind: witness
+cluster: actions
+status: draft
+body: |-
+  Let $C_2 = \lbrace e, t \rbrace$ act on a set with two elements, $t$ swapping them, and take $g = h = t$. Then $gh = e$ and $\mathrm{Fix}(gh)$ is the whole set, while $\mathrm{Fix}(t) \cap \mathrm{Fix}(t)$ is empty.
+
+  *Where the argument fails.* A point that $h$ moves can be moved back by $g$, so it is fixed by $gh$ without being fixed by $g$ or by $h$. The true statement about intersections concerns the whole group: if $S$ generates $G$ then $X^G = \bigcap_{s \in S} \mathrm{Fix}(s)$, because the elements fixing a given point form a subgroup ([[grp.actions.stabiliser]]), and a subgroup containing $S$ is $G$.
+source:
+  path: lessons/groups/actions/01-actions.md
+  first: 305
+  last: 313
+refutes: grp.actions.false-fix-of-product
+references:
+- grp.actions.stabiliser

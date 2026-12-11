@@ -1,0 +1,31 @@
+id: grp.abelian.rank-well-defined.proof-dependence-over-q
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **Proof B of the rank theorem: $n + 1$ vectors of $\mathbb{Z}^n$ satisfy a relation.**
+
+  *Idea.* $\mathbb{Z}^n$ sits inside the vector space $\mathbb{Q}^n$ of dimension $n$, where any $n + 1$ vectors are linearly dependent. Clearing denominators turns a rational relation into an integer one. So an independent subset of $\mathbb{Z}^n$ has at most $n$ elements, and the rank is the largest size of an independent subset.
+
+  *Step 1.* Let $w_1, \dots, w_{n+1} \in \mathbb{Z}^n$. In the vector space $\mathbb{Q}^n$ over $\mathbb{Q}$, of dimension $n$, any $n + 1$ vectors are linearly dependent (a theorem of linear algebra, quoted here). So there are rationals $q_1, \dots, q_{n+1}$, not all $0$, with $q_1 w_1 + \cdots + q_{n+1} w_{n+1} = 0$. Let $N > 0$ be a common denominator of the $q_i$ and put $c_i = N q_i$. Then the $c_i$ are integers, not all $0$, and $c_1 w_1 + \cdots + c_{n+1} w_{n+1} = 0$. So no list of $n + 1$ elements of $\mathbb{Z}^n$ is independent, and in particular no subset of $n + 1$ elements is.
+
+  *Step 2.* An isomorphism carries independent sets and lists to independent sets and lists, since it carries a relation to a relation with the same coefficients and back. So in any group isomorphic to $\mathbb{Z}^n$, every independent subset has at most $n$ elements, and every independent list at most $n$ entries.
+
+  *Conclusion.* Let $F$ have a basis $b_1, \dots, b_n$, so $F \cong \mathbb{Z}^n$ by consequence 1 of [[grp.abelian.free-abelian-universal-property]], and let $B'$ be another basis. A basis is independent, so by Step 2 every finite subset of $B'$ has at most $n$ elements; hence $B'$ is finite, with $m \le n$ elements. Now $F \cong \mathbb{Z}^m$ by consequence 1 again, and $b_1, \dots, b_n$ is an independent subset of $F$ with $n$ elements, so $n \le m$ by Step 2. Hence $m = n$. The statement about $\mathbb{Z}^n \cong \mathbb{Z}^m$ follows as in Proof A. $\blacksquare$
+source:
+  path: lessons/groups/abelian/09-free-abelian.md
+  first: 231
+  last: 246
+cited_uses:
+- atom: grp.abelian.free-abelian-universal-property
+  citation: '[[grp.abelian.free-abelian-universal-property]] (consequence 1); from linear algebra over
+    $\mathbb{Q}$, that $n + 1$ vectors in a space of dimension $n$ are dependent.'
+legacy_target: grp.abelian.rank-well-defined
+references:
+- grp.abelian.free-abelian-universal-property
+annotations:
+  uses_note:
+  - '[[grp.abelian.free-abelian-universal-property]] (consequence 1); from linear algebra over $\mathbb{Q}$,
+    that $n + 1$ vectors in a space of dimension $n$ are dependent.'
+  packaging:
+  - Two inequalities, each direct from the bound of Step 2.

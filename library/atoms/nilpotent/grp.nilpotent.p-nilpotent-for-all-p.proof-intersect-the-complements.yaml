@@ -1,0 +1,53 @@
+id: grp.nilpotent.p-nilpotent-for-all-p.proof-intersect-the-complements
+kind: proof
+cluster: nilpotent
+status: draft
+body: |-
+  **Proof of the theorem on $p'$-elements.**
+
+  *Idea.* The $q$-elements are the elements that are $p'$-elements for every prime $p \ne q$, so if each $G_{p'}$ is a subgroup then so is each $G_q$, as an intersection. A subgroup made of $q$-elements and containing every Sylow $q$-subgroup is the only Sylow $q$-subgroup.
+
+  Let $\pi$ be the set of primes dividing $|G|$. For a prime $p \notin \pi$, Lagrange's theorem makes every element a $p'$-element and only $e$ a $p$-element, so $G_{p'} = G$ and $G_p = \lbrace e \rbrace$ are subgroups. Only primes in $\pi$ matter below.
+
+  *(i) $\Rightarrow$ (ii) and the last sentence.* Let $G$ be nilpotent, so $G = P_1 \times \cdots \times P_k$ with $P_i$ the Sylow $p_i$-subgroup. By part 1 of [[grp.nilpotent.subgroups-split-over-primes]], $|x| = |x_1| \cdots |x_k|$, so $x$ is a $p_i'$-element exactly when $x_i = e$, that is, when $x \in \prod_{j \ne i} P_j$; and $x$ is a $p_i$-element exactly when $x_j = e$ for all $j \ne i$, that is, when $x \in P_i$. So $G_{p_i'} = \prod_{j \ne i} P_j$ and $G_{p_i} = P_i$ are subgroups, and $G = G_{p_i} \times G_{p_i'}$.
+
+  *(ii) $\Rightarrow$ (iii).* Let $q \in \pi$. The order of every element divides $|G|$ (Lagrange), so the primes dividing it lie in $\pi$; hence $x$ is a $q$-element exactly when no $p \in \pi$ with $p \ne q$ divides $|x|$, that is,
+
+  $$G_q = \bigcap_{p \in \pi,\ p \ne q} G_{p'} ,$$
+
+  which is $G$ when $\pi = \lbrace q \rbrace$. An intersection of subgroups is a subgroup, so $G_q$ is a subgroup.
+
+  *(iii) $\Rightarrow$ (i).* Let $q \in \pi$. If a prime $r \ne q$ divided $|G_q|$, then $G_q$ would contain an element of order $r$ ([[grp.actions.cauchy]]), which is not a $q$-element; so $G_q$ is a $q$-group. Every element of a Sylow $q$-subgroup $S$ has order dividing $|S|$, a power of $q$, so $S \subseteq G_q$. Since $S$ is a maximal $q$-subgroup and $G_q$ is a $q$-subgroup containing it, $S = G_q$. So $G_q$ is the only Sylow $q$-subgroup, and it is normal ([[grp.sylow.normal-iff-unique]]). This holds for every $q \in \pi$, which is condition (e) of [[grp.nilpotent.finite-characterisation]]; so $G$ is nilpotent. $\blacksquare$
+source:
+  path: lessons/groups/nilpotent/06-finite-characterisation.md
+  first: 359
+  last: 378
+cited_uses:
+- atom: grp.actions.cauchy
+  citation: '[[grp.nilpotent.subgroups-split-over-primes]], [[grp.cosets.lagrange]], [[grp.actions.cauchy]],
+    [[grp.sylow.normal-iff-unique]], [[grp.nilpotent.finite-characterisation]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.nilpotent.subgroups-split-over-primes]], [[grp.cosets.lagrange]], [[grp.actions.cauchy]],
+    [[grp.sylow.normal-iff-unique]], [[grp.nilpotent.finite-characterisation]].'
+- atom: grp.nilpotent.finite-characterisation
+  citation: '[[grp.nilpotent.subgroups-split-over-primes]], [[grp.cosets.lagrange]], [[grp.actions.cauchy]],
+    [[grp.sylow.normal-iff-unique]], [[grp.nilpotent.finite-characterisation]].'
+- atom: grp.nilpotent.subgroups-split-over-primes
+  citation: '[[grp.nilpotent.subgroups-split-over-primes]], [[grp.cosets.lagrange]], [[grp.actions.cauchy]],
+    [[grp.sylow.normal-iff-unique]], [[grp.nilpotent.finite-characterisation]].'
+- atom: grp.sylow.normal-iff-unique
+  citation: '[[grp.nilpotent.subgroups-split-over-primes]], [[grp.cosets.lagrange]], [[grp.actions.cauchy]],
+    [[grp.sylow.normal-iff-unique]], [[grp.nilpotent.finite-characterisation]].'
+legacy_target: grp.nilpotent.p-nilpotent-for-all-p
+references:
+- grp.actions.cauchy
+- grp.cosets.lagrange
+- grp.nilpotent.finite-characterisation
+- grp.nilpotent.subgroups-split-over-primes
+- grp.sylow.normal-iff-unique
+annotations:
+  uses_note:
+  - '[[grp.nilpotent.subgroups-split-over-primes]], [[grp.cosets.lagrange]], [[grp.actions.cauchy]], [[grp.sylow.normal-iff-unique]],
+    [[grp.nilpotent.finite-characterisation]].'
+  packaging:
+  - A cycle of three implications, each direct.

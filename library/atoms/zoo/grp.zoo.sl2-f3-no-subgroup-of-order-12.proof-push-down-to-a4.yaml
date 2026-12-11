@@ -1,0 +1,39 @@
+id: grp.zoo.sl2-f3-no-subgroup-of-order-12.proof-push-down-to-a4
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof B: push the subgroup down to $A_4$.**
+
+  *Idea.* A subgroup of order $12$ would contain the unique involution $-I$, so its image modulo $\lbrace \pm I \rbrace$ would be a subgroup of order $6$ of $A_4$, and there is none.
+
+  Suppose $H \le G$ has order $12$. By Cauchy's theorem ([[grp.actions.cauchy]]) $H$ has an element of order $2$, and $-I$ is the only one in $G$, so $-I \in H$. Let $\rho : G \to G/\lbrace \pm I \rbrace$ be the quotient map. Its restriction to $H$ has kernel $\lbrace \pm I \rbrace$, so $\rho(H)$ has $12/2 = 6$ elements. But $G/\lbrace \pm I \rbrace \cong A_4$ ([[grp.zoo.eg-a4-as-psl2-f3]]), and $A_4$ has no subgroup of order $6$ ([[grp.permutations.a4-no-subgroup-of-order-6]]). This contradiction proves the theorem. $\blacksquare$
+source:
+  path: lessons/groups/zoo/13-matrix-groups-over-small-fields.md
+  first: 409
+  last: 420
+cited_uses:
+- atom: grp.actions.cauchy
+  citation: '[[grp.actions.cauchy]], [[grp.zoo.sl2-f3-data-sheet]] (only that $-I$ is the one involution),
+    [[grp.zoo.eg-a4-as-psl2-f3]], [[grp.permutations.a4-no-subgroup-of-order-6]].'
+- atom: grp.permutations.a4-no-subgroup-of-order-6
+  citation: '[[grp.actions.cauchy]], [[grp.zoo.sl2-f3-data-sheet]] (only that $-I$ is the one involution),
+    [[grp.zoo.eg-a4-as-psl2-f3]], [[grp.permutations.a4-no-subgroup-of-order-6]].'
+- atom: grp.zoo.eg-a4-as-psl2-f3
+  citation: '[[grp.actions.cauchy]], [[grp.zoo.sl2-f3-data-sheet]] (only that $-I$ is the one involution),
+    [[grp.zoo.eg-a4-as-psl2-f3]], [[grp.permutations.a4-no-subgroup-of-order-6]].'
+- atom: grp.zoo.sl2-f3-data-sheet
+  citation: '[[grp.actions.cauchy]], [[grp.zoo.sl2-f3-data-sheet]] (only that $-I$ is the one involution),
+    [[grp.zoo.eg-a4-as-psl2-f3]], [[grp.permutations.a4-no-subgroup-of-order-6]].'
+references:
+- grp.actions.cauchy
+- grp.permutations.a4-no-subgroup-of-order-6
+- grp.zoo.eg-a4-as-psl2-f3
+- grp.zoo.sl2-f3-data-sheet
+annotations:
+  uses_note:
+  - '[[grp.actions.cauchy]], [[grp.zoo.sl2-f3-data-sheet]] (only that $-I$ is the one involution), [[grp.zoo.eg-a4-as-psl2-f3]],
+    [[grp.permutations.a4-no-subgroup-of-order-6]].'
+  packaging:
+  - Contradiction.
+proves: grp.zoo.sl2-f3-no-subgroup-of-order-12

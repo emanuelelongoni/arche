@@ -1,0 +1,42 @@
+id: x.grp.sylow.no-simple-below-60.10.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  $144 = 2^4 \cdot 3^2$. Suppose $G$ is simple; it is not abelian. The number $n_3$ divides $16$ and is $1$ modulo $3$, so $n_3 \in \lbrace 1, 4, 16 \rbrace$. Simplicity excludes $1$. If $n_3 = 4$, $G$ would embed in $A_4$ ([[grp.sylow.simple-embeds-in-alternating]]), of order $12 < 144$. So $n_3 = 16$.
+
+  Now $16 \equiv 7 \pmod 9$, so by part 3 of [[grp.sylow.sylow-intersection-normaliser]] there are Sylow $3$-subgroups $P \ne Q$ (of order $9$) meeting in a subgroup $D$ of order $3$. Let $M = N_G(D)$. By part 2, $|M| = 9t$, where $t = [M : P]$ divides $16$ and is a multiple of $n_3(M)$, which is at least $2$ and $1$ modulo $3$, so at least $4$. Hence $t \in \lbrace 4, 8, 16 \rbrace$, and $[G : M] = 16/t \in \lbrace 4, 2, 1 \rbrace$.
+
+  - $[G : M] = 1$: $D$ is normal in $G$, of order $3$, against simplicity.
+  - $[G : M] = 2$: by part 1 of [[grp.sylow.simple-embeds-in-alternating]], $|G|$ divides $2!/2 = 1$, which is absurd.
+  - $[G : M] = 4$: $|G|$ divides $4!/2 = 12$, which is absurd.
+
+  So no group of order $144$ is simple. $\blacksquare$
+
+  None of the arithmetic tests of the lesson reaches $144$: it is forced at no prime, $n_2 = 3$ and $n_3 = 4$ fail the factorial test but $n_2 = 9$ and $n_3 = 16$ pass it, and the prime-power test is silent. The intersection is what decides.
+source:
+  path: lessons/groups/sylow/09-no-simple-below-60.md
+  first: 694
+  last: 717
+solves: x.grp.sylow.no-simple-below-60.10
+techniques:
+- atom: tech.compare-the-order-with-n-factorial
+  citation: '[[tech.narrow-the-sylow-count]], [[tech.normalise-a-sylow-intersection]], [[tech.compare-the-order-with-n-factorial]].'
+- atom: tech.narrow-the-sylow-count
+  citation: '[[tech.narrow-the-sylow-count]], [[tech.normalise-a-sylow-intersection]], [[tech.compare-the-order-with-n-factorial]].'
+- atom: tech.normalise-a-sylow-intersection
+  citation: '[[tech.narrow-the-sylow-count]], [[tech.normalise-a-sylow-intersection]], [[tech.compare-the-order-with-n-factorial]].'
+references:
+- grp.sylow.no-simple-below-60
+- grp.sylow.simple-embeds-in-alternating
+- grp.sylow.simple-of-order-60
+- grp.sylow.sylow-intersection-normaliser
+- tech.compare-the-order-with-n-factorial
+- tech.narrow-the-sylow-count
+- tech.normalise-a-sylow-intersection
+annotations:
+  technique_note:
+  - '[[tech.narrow-the-sylow-count]], [[tech.normalise-a-sylow-intersection]], [[tech.compare-the-order-with-n-factorial]].'
+  related_uses:
+  - The same lemma settles $24$, $36$ and $48$ in Proof B of [[grp.sylow.no-simple-below-60]]; [[grp.sylow.simple-of-order-60]]
+    uses the normaliser of an intersection to find a subgroup of index $5$.

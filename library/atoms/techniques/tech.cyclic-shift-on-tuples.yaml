@@ -1,0 +1,37 @@
+id: tech.cyclic-shift-on-tuples
+kind: technique
+cluster: techniques
+status: draft
+body: Let a cyclic group of order n rotate the n-tuples of a set (those with product e, or colourings);
+  the fixed tuples are the constant ones, so counting fixed points modulo n counts solutions or colourings.
+source:
+  path: lessons/groups/actions/proposals.yaml
+details:
+  id: tech.cyclic-shift-on-tuples
+  name: Rotate the tuples
+  move: Let a cyclic group of order n rotate the n-tuples of a set (those with product e, or colourings);
+    the fixed tuples are the constant ones, so counting fixed points modulo n counts solutions or colourings.
+  instances:
+  - grp.actions.cauchy.proof-rotate-tuples-with-product-e
+  - grp.actions.lucas-congruence.proof-rotate-the-columns
+  - x.grp.actions.fixed-point-congruence.06
+  - x.grp.actions.cauchy.23
+  near:
+  - tech.build-a-set-to-act-on
+references: []
+relations:
+- relation: catalogue-instance
+  target: grp.actions.cauchy.proof-rotate-tuples-with-product-e
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.actions.lucas-congruence.proof-rotate-the-columns
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: x.grp.actions.cauchy.23
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: x.grp.actions.fixed-point-congruence.06
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: confusable-with
+  target: tech.build-a-set-to-act-on
+  reason: The technique catalogue identifies these moves as easily confused.

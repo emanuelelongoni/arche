@@ -1,0 +1,26 @@
+id: grp.linear.iwasawa
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  **Theorem (Iwasawa's criterion).** Let $G$ act primitively on $X$ with kernel $K$. Suppose that for some point $x \in X$ there is a subgroup $A$ of $G$ such that
+
+  - (i) $A \le G_x$ and $A$ is normal in $G_x$;
+  - (ii) $A$ is abelian;
+  - (iii) the conjugates $gAg^{-1}$, $g \in G$, generate $G$.
+
+  Then:
+
+  1. Let $N$ be a normal subgroup of $G$. Then either $N \le K$, or $G = NA$ and $N \ge G'$. In particular every normal subgroup of $G$ is contained in $K$ or contains $G'$.
+  2. If in addition $G$ is perfect, then $G/K$ is a simple group.
+
+  Each hypothesis is used once. Primitivity makes a normal subgroup outside $K$ transitive, so that $G = NG_x$. Normality of $A$ in $G_x$ makes $NA$ normal in $G = NG_x$. Hypothesis (iii) then gives $G = NA$. That $A$ is abelian makes $G/N$ abelian. Perfectness turns "$N$ contains $G'$" into "$N = G$". None can be dropped: see the false statements below. The subgroup $A$ is not assumed normal in $G$. If it were, (iii) would say $A = G$, so $G$ would be abelian.
+source:
+  path: lessons/groups/linear/09-iwasawa.md
+  first: 233
+  last: 246
+references: []
+relations:
+- relation: uses
+  target: grp.homs.second-isomorphism
+  reason: Proof A turns G = NA into G/N isomorphic to A/(A ∩ N), which is abelian because A is.

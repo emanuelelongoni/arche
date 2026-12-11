@@ -1,0 +1,18 @@
+id: grp.series.false-length-two-means-a-product.witness
+kind: witness
+cluster: series
+status: draft
+body: |-
+  $C_4$. Its composition series is $C_4 > C_2 > 1$, with factors $C_2, C_2$, so $l(C_4) = 2$. It has only one subgroup of order $2$, so it is not the internal direct product of two subgroups of order $2$. This is the least order possible: a group of order $1$, $2$ or $3$ has length at most $1$.
+
+  *The failing step.* "$G/M$ is a factor of $G$" does not give a subgroup of $G$ isomorphic to $G/M$ that is normal and meets $M$ only in the identity. In $C_4$ the only subgroup with $H \cap C_2 = 1$ is $H = 1$. In $S_3$, of length $2$, the normal subgroup $A_3$ has complements, but none is normal. In $SL_2(\mathbb{F}_5)$, with composition series $SL_2(\mathbb{F}_5) > \lbrace \pm I \rbrace > 1$ ([[grp.series.eg-three-groups-with-factors-c2-and-a5]]), the subgroup $\lbrace \pm I \rbrace$ has no complement: a complement would have order $60$ and so contain an element of order $2$, and the only element of order $2$ is $-I$ (a matrix $g$ with $g^2 = I$ and $g \ne \pm I$ has both eigenvalues $1$ and $-1$, so determinant $-1$).
+
+  *What is true.* A group $G$ of length $2$ is a direct product of two simple groups exactly when it has two different maximal normal subgroups $M$ and $N$. Indeed $M \cap N$ is then a maximal normal subgroup of $M$, which is simple because $l(M) = 1$; so $M \cap N = 1$ and $G \cong G/M \times G/N$ ([[grp.series.two-maximal-normal-subgroups]], parts 3 and 4). Otherwise $G$ has one maximal normal subgroup $M$, and $G > M > 1$ is its only composition series.
+source:
+  path: lessons/groups/series/14-mixed-sheet.md
+  first: 385
+  last: 395
+refutes: grp.series.false-length-two-means-a-product
+references:
+- grp.series.eg-three-groups-with-factors-c2-and-a5
+- grp.series.two-maximal-normal-subgroups

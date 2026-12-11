@@ -1,0 +1,40 @@
+id: x.grp.solvable.orders-and-symmetric-groups.11.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  (a) By Cauchy's theorem ([[grp.actions.cauchy]]) $G$ has an element $t$ of order $2$. Let $G$ act on itself by left multiplication; this gives a homomorphism $\lambda : G \to \operatorname{Sym}(G)$, $\lambda(g)(x) = gx$ ([[grp.permutations.cayley]]). The permutation $\lambda(t)$ fixes no $x$, since $tx = x$ would give $t = e$, and $\lambda(t)^2 = \lambda(t^2)$ is the identity. So $\lambda(t)$ is a product of disjoint transpositions $(x \ \ tx)$, and as it moves all $2m$ elements there are exactly $m$ of them. Since $m$ is odd, $\lambda(t)$ is an odd permutation. Compose with the sign ([[grp.permutations.sign]], after numbering the elements of $G$ as $1, \dots, 2m$): $\operatorname{sgn} \circ \lambda : G \to \lbrace 1, -1 \rbrace$ is a homomorphism that takes the value $-1$ at $t$, so it is onto. Its kernel $N$ is normal of index $2$.
+
+  (b) $N$ has odd order $m$, so it is solvable by the odd order theorem ([[grp.solvable.feit-thompson]]). $G/N$ has order $2$. So $G$ is solvable by part 3 of [[grp.solvable.closure-properties]].
+
+  (c) $210 = 2 \cdot 105$ and $105 = 3 \cdot 5 \cdot 7$ is odd. By (a), a group of order $210$ has a normal subgroup $N$ of order $105$, which is of the shape $pqr$ and so solvable by [[grp.solvable.orders-pq-p2q-pqr-solvable]]. The quotient has order $2$, so $G$ is solvable.
+source:
+  path: lessons/groups/solvable/05-orders-and-symmetric-groups.md
+  first: 689
+  last: 710
+solves: x.grp.solvable.orders-and-symmetric-groups.11
+techniques:
+- atom: tech.act-on-itself-by-translation
+  citation: '[[tech.act-on-itself-by-translation]]; [[tech.track-a-parity-invariant]]; [[tech.assemble-from-normal-subgroup-and-quotient]].'
+- atom: tech.assemble-from-normal-subgroup-and-quotient
+  citation: '[[tech.act-on-itself-by-translation]]; [[tech.track-a-parity-invariant]]; [[tech.assemble-from-normal-subgroup-and-quotient]].'
+- atom: tech.track-a-parity-invariant
+  citation: '[[tech.act-on-itself-by-translation]]; [[tech.track-a-parity-invariant]]; [[tech.assemble-from-normal-subgroup-and-quotient]].'
+references:
+- grp.actions.cauchy
+- grp.permutations.cayley
+- grp.permutations.order-twice-odd
+- grp.permutations.sign
+- grp.solvable.closure-properties
+- grp.solvable.feit-thompson
+- grp.solvable.orders-pq-p2q-pqr-solvable
+- grp.sylow.twice-odd-order
+- tech.act-on-itself-by-translation
+- tech.assemble-from-normal-subgroup-and-quotient
+- tech.track-a-parity-invariant
+annotations:
+  technique_note:
+  - '[[tech.act-on-itself-by-translation]]; [[tech.track-a-parity-invariant]]; [[tech.assemble-from-normal-subgroup-and-quotient]].'
+  related_uses:
+  - '[[grp.sylow.twice-odd-order]] and [[grp.permutations.order-twice-odd]], where part (a) is proved;
+    Exercise 17 (order $150$).'

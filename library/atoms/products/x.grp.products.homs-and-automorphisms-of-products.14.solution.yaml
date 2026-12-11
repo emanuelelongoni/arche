@@ -1,0 +1,39 @@
+id: x.grp.products.homs-and-automorphisms-of-products.14.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  (a) $Z(G \times H) = Z(G) \times Z(H)$ ([[grp.products.centre-of-product]], part 3), and the centre of any group is characteristic ([[grp.homs.centre-characteristic]]): if $z$ is central and $\varphi$ an automorphism, then for every $x$, $\varphi(z) x = \varphi(z \varphi^{-1}(x)) = \varphi(\varphi^{-1}(x) z) = x \varphi(z)$.
+
+  (b) In $C_2 \times C_2$ the swap carries $C_2 \times 0$ onto $0 \times C_2$ ([[grp.products.false-automorphisms-preserve-factors]]).
+
+  (c) *Coprime orders.* $G \times 1$ is the only subgroup of $G \times H$ of order $|G|$: a subgroup $S$ of that order has $x^{|G|} = e$ for every $x \in S$ ([[grp.cosets.lagrange]]), and the elements with $x^{|G|} = e$ are exactly those of $G \times 1$ (part 3 of [[grp.products.aut-of-product-factorwise]]); so $S \subseteq G \times 1$, with equal orders. An automorphism carries $G \times 1$ to a subgroup of the same order, so to itself.
+
+  *$G$ perfect, $H$ abelian.* The derived subgroup of $G \times H$ is $G' \times H'$ ([[grp.products.centre-of-product]], part 4), which is $G \times 1$ when $G' = G$ and $H' = 1$. The derived subgroup of any group is characteristic: an automorphism $\varphi$ sends a commutator $x y x^{-1} y^{-1}$ to the commutator $\varphi(x) \varphi(y) \varphi(x)^{-1} \varphi(y)^{-1}$, so it carries the set of commutators into itself, and therefore the subgroup they generate. For example, $A_5$ is simple and not abelian, so its derived subgroup is a normal subgroup other than $\lbrace e \rbrace$ and equals $A_5$; hence $A_5 \times 1$ is characteristic in $A_5 \times C_2$.
+source:
+  path: lessons/groups/products/04-homs-and-automorphisms-of-products.md
+  first: 838
+  last: 857
+solves: x.grp.products.homs-and-automorphisms-of-products.14
+techniques:
+- atom: tech.show-normal-by-uniqueness
+  citation: '[[tech.show-normal-by-uniqueness]]: in the coprime case of (c), $G \times 1$ is characteristic
+    because it is the only subgroup of its order. The perfect case of (c) uses a different move: the subgroup
+    is the derived subgroup, defined from the group operation alone.'
+references:
+- grp.cosets.lagrange
+- grp.homs.centre-characteristic
+- grp.homs.characteristic-subgroup
+- grp.products.aut-of-coprime-product
+- grp.products.aut-of-product-factorwise
+- grp.products.centre-of-product
+- grp.products.false-automorphisms-preserve-factors
+- grp.sylow.normal-iff-unique
+- tech.show-normal-by-uniqueness
+annotations:
+  technique_note:
+  - '[[tech.show-normal-by-uniqueness]]: in the coprime case of (c), $G \times 1$ is characteristic because
+    it is the only subgroup of its order. The perfect case of (c) uses a different move: the subgroup
+    is the derived subgroup, defined from the group operation alone.'
+  related_uses:
+  - '[[grp.homs.characteristic-subgroup]]; [[grp.sylow.normal-iff-unique]]; [[grp.products.aut-of-coprime-product]].'

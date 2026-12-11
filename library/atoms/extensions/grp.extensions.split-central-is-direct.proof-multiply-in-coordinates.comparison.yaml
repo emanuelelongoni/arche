@@ -1,0 +1,22 @@
+id: grp.extensions.split-central-is-direct.proof-multiply-in-coordinates.comparison
+kind: comparison
+cluster: extensions
+status: draft
+body: '**Comparing the two proofs.** Both rest on one fact, that kernel elements commute with everything,
+  but they use it on different sides. Proof A conjugates the complement by kernel elements and then calls
+  on the theorem about normal complements as a black box. Proof B builds the isomorphism by hand; it is
+  the computation of [[grp.extensions.group-from-cocycle]] for the factor set $f_s = 0$, and with a section
+  that is not a homomorphism the same coordinates multiply by the twisted rule $(a, x)(b, y) = (a + b
+  + f_s(x, y), xy)$, which is where the theory of [[lesson.grp.extensions.factor-sets]] starts. A third
+  route goes through (c): if the class is $0$, then $E$ is equivalent to the extension built from the
+  cocycle $0$, whose product $(a, x)(b, y) = (a + b, xy)$ is that of $A \times Q$.'
+source:
+  path: lessons/groups/extensions/04-central-extensions.md
+  first: 218
+  last: 235
+source_proof_group:
+- grp.extensions.split-central-is-direct.proof-complement-is-normal
+- grp.extensions.split-central-is-direct.proof-multiply-in-coordinates
+references:
+- grp.extensions.group-from-cocycle
+- lesson.grp.extensions.factor-sets

@@ -1,0 +1,21 @@
+id: grp.permutations.false-class-arithmetic-proves-s5.witness
+kind: witness
+cluster: permutations
+status: draft
+body: |-
+  The classes of $S_5$ are its cycle types ([[grp.permutations.conjugacy-is-cycle-type]]), of sizes $1$ (identity), $10$ (transpositions), $15$ (double transpositions), $20$ (three-cycles), $20$ (type $3\,2$), $30$ (four-cycles) and $24$ (five-cycles). The total
+
+  $$1 + 15 + 24 = 40$$
+
+  divides $120$. So does $1 + 15 + 20 + 24 = 60$ with the class of type $3\,2$ in place of the three-cycles. Neither set is a subgroup. The first contains $(1\,2)(3\,4)$ and $(1\,2)(3\,5)$ but not their product $(3\,4)(3\,5) = (3\,5\,4)$. The second contains $(1\,2\,3)(4\,5)$ but not its square $(1\,3\,2)$.
+
+  *Where the argument fails.* [[grp.permutations.normal-iff-union-of-classes]] says that a normal subgroup is a union of classes of a size dividing the order. The converse needs the union to be closed under products, which the arithmetic cannot see ([[grp.permutations.false-union-of-classes-of-right-size-is-a-subgroup]]). For $A_5$ this did not matter, because the arithmetic left no candidate to test. Exercise 2 lists all the totals for $S_5$.
+source:
+  path: lessons/groups/permutations/10-a5-simple.md
+  first: 476
+  last: 488
+refutes: grp.permutations.false-class-arithmetic-proves-s5
+references:
+- grp.permutations.conjugacy-is-cycle-type
+- grp.permutations.false-union-of-classes-of-right-size-is-a-subgroup
+- grp.permutations.normal-iff-union-of-classes

@@ -1,0 +1,32 @@
+id: x.grp.products.internal-direct-product.03.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** $14$ pairs. Given $H$ of order $3$, there are $3$ choices of $K$. For $C_p \times C_p$: $p(p + 1) + 2$ pairs.
+
+  *The subgroups.* By Lagrange's theorem a subgroup has order $1$, $3$ or $9$. Every non-identity element of $C_3 \times C_3$ has order $3$ (its order is the lcm of orders dividing $3$). A subgroup of order $3$ is cyclic, and contains exactly $2$ non-identity elements, each generating it; two different subgroups of order $3$ share no non-identity element. So the $8$ non-identity elements fall into $8/2 = 4$ subgroups of order $3$.
+
+  *The pairs.* The group is abelian, so all subgroups are normal. A pair needs $|H| \cdot |K| = 9$ and $H \cap K$ trivial: either one of them is trivial and the other is $G$ (2 pairs), or both have order $3$ and are distinct, since two distinct subgroups of prime order meet only in $e$. There are $4 \cdot 3 = 12$ ordered pairs of distinct subgroups of order $3$. Total $14$. For a fixed $H$ of order $3$, any of the other $3$ subgroups of order $3$ is a complement.
+
+  *For $C_p \times C_p$.* The same argument gives $(p^2 - 1)/(p - 1) = p + 1$ subgroups of order $p$, hence $(p + 1)p$ ordered pairs of distinct ones, plus the $2$ trivial pairs.
+source:
+  path: lessons/groups/products/02-internal-direct-product.md
+  first: 548
+  last: 567
+solves: x.grp.products.internal-direct-product.03
+techniques:
+- atom: tech.count-elements-by-order
+  citation: '[[tech.count-elements-by-order]].'
+references:
+- grp.products.complements-are-isomorphic
+- grp.products.false-factor-unique-as-subgroup
+- grp.products.subgroups-of-cp-squared
+- tech.count-elements-by-order
+annotations:
+  technique_note:
+  - '[[tech.count-elements-by-order]].'
+  related_uses:
+  - The count of subgroups of order $p$ is [[grp.products.subgroups-of-cp-squared]]. That a direct factor
+    has many direct complements is [[grp.products.false-factor-unique-as-subgroup]]; the complements are
+    all isomorphic, which is [[grp.products.complements-are-isomorphic]].

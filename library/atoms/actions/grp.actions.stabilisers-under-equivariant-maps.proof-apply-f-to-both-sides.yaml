@@ -1,0 +1,39 @@
+id: grp.actions.stabilisers-under-equivariant-maps.proof-apply-f-to-both-sides
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof of the proposition on equivariant maps.**
+
+  *Idea.* Apply $f$ to an equation $g \cdot x = x$, or to the set $G \cdot x$, and move $g$ out with equivariance.
+
+  *Part 1.* For $g \in G$ and $x \in X$: $f'(f(g \cdot x)) = f'(g \cdot f(x)) = g \cdot f'(f(x))$, using equivariance of $f$ and then of $f'$. If $f$ is a bijection, let $y \in Y$ and $x = f^{-1}(y)$; then $f(g \cdot x) = g \cdot f(x) = g \cdot y$, and applying $f^{-1}$ gives $g \cdot f^{-1}(y) = f^{-1}(g \cdot y)$. The identity map is an isomorphism, so isomorphism of actions is reflexive; by what was just shown it is symmetric and transitive. $\mathrm{Aut}_G(X)$ contains the identity and is closed under composition and inverses, so it is a subgroup of $\mathrm{Sym}(X)$.
+
+  *Part 2.* If $g \cdot x = x$ then $g \cdot f(x) = f(g \cdot x) = f(x)$, so $G_x \le G_{f(x)}$. If $f$ is injective and $g \cdot f(x) = f(x)$, then $f(g \cdot x) = f(x)$, so $g \cdot x = x$; then the two stabilisers are equal.
+
+  *Part 3.* $f(G \cdot x) = \lbrace f(g \cdot x) : g \in G \rbrace = \lbrace g \cdot f(x) : g \in G \rbrace = G \cdot f(x)$. If $x \in X^L$ then $\ell \cdot f(x) = f(\ell \cdot x) = f(x)$ for every $\ell \in L$, so $f(x) \in Y^L$.
+
+  *Part 4.* By the orbit–stabiliser theorem ([[grp.actions.orbit-stabiliser-index]]), $|G \cdot x| = [G : G_x]$ and $|G \cdot f(x)| = [G : G_{f(x)}]$. By part 2, $G_x \le G_{f(x)} \le G$, so $[G : G_x] = [G : G_{f(x)}]\,[G_{f(x)} : G_x]$ ([[grp.cosets.index-multiplicative]]); since the left side is finite, both factors are finite, and $[G : G_{f(x)}]$ divides $[G:G_x]$.
+
+  *Part 5.* Apply part 2 to $f$ and to $f^{-1}$, which is equivariant by part 1: $G_x \le G_{f(x)} \le G_{f^{-1}(f(x))} = G_x$. By part 3 for $f$ and $f^{-1}$, $f$ maps each orbit onto an orbit and is injective, so the two orbits have the same size. The kernel is the intersection of all the stabilisers ([[grp.actions.kernel-is-intersection-of-stabilisers]]); as $x$ runs over $X$, $f(x)$ runs over $Y$, and $G_{f(x)} = G_x$, so the two intersections are equal. By part 3, $f$ maps $X^L$ into $Y^L$ and $f^{-1}$ maps $Y^L$ into $X^L$, so $f$ restricts to a bijection between them. $\blacksquare$
+source:
+  path: lessons/groups/actions/04-actions-on-cosets.md
+  first: 314
+  last: 331
+cited_uses:
+- atom: grp.actions.kernel-is-intersection-of-stabilisers
+  citation: '[[grp.actions.orbit-stabiliser]], [[grp.cosets.index-multiplicative]], [[grp.actions.kernel-is-intersection-of-stabilisers]].'
+- atom: grp.actions.orbit-stabiliser-index
+  citation: '[[grp.actions.orbit-stabiliser-index]], [[grp.cosets.index-multiplicative]], [[grp.actions.kernel-is-intersection-of-stabilisers]].'
+- atom: grp.cosets.index-multiplicative
+  citation: '[[grp.actions.orbit-stabiliser]], [[grp.cosets.index-multiplicative]], [[grp.actions.kernel-is-intersection-of-stabilisers]].'
+legacy_target: grp.actions.stabilisers-under-equivariant-maps
+references:
+- grp.actions.kernel-is-intersection-of-stabilisers
+- grp.actions.orbit-stabiliser-index
+- grp.cosets.index-multiplicative
+annotations:
+  uses_note:
+  - '[[grp.actions.orbit-stabiliser-index]], [[grp.cosets.index-multiplicative]], [[grp.actions.kernel-is-intersection-of-stabilisers]].'
+  packaging:
+  - Direct.

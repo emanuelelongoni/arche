@@ -1,0 +1,33 @@
+id: x.tech.pass-through-a-characteristic-subgroup.06.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* A normal subgroup $N$ is in hand, and one inclusion needs $F(N)$ to be normal in $G$, so that it can be compared with the largest nilpotent normal subgroup of $G$. $F(N)$ is defined from $N$ alone, as the largest subgroup of $N$ with two properties that automorphisms of $N$ respect.
+
+  *$F(N)$ is characteristic in $N$.* Let $\alpha$ be an automorphism of $N$. Then $\alpha(F(N))$ is isomorphic to $F(N)$, so it is nilpotent, and it is normal in $\alpha(N) = N$. So $\alpha(F(N)) \le F(N)$, by the maximality of $F(N)$.
+
+  *$F(N) \le F(G) \cap N$.* $F(N)$ is characteristic in $N$ and $N$ is normal in $G$, so $F(N)$ is a nilpotent normal subgroup of $G$, and it lies in $F(G)$. It also lies in $N$.
+
+  *$F(G) \cap N \le F(N)$.* $F(G) \cap N$ is an intersection of two normal subgroups of $G$, so it is normal in $G$, and in particular normal in $N$. It is a subgroup of the nilpotent group $F(G)$, so it is nilpotent ([[grp.nilpotent.closure-properties]]). So it lies in $F(N)$.
+source:
+  path: lessons/techniques/pass-through-a-characteristic-subgroup.md
+  first: 349
+  last: 368
+solves: x.tech.pass-through-a-characteristic-subgroup.06
+techniques:
+- atom: tech.pass-through-a-characteristic-subgroup
+  citation: '[[tech.pass-through-a-characteristic-subgroup]] for the first inclusion. The second is a
+    direct check.'
+references:
+- grp.nilpotent.closure-properties
+- grp.nilpotent.fitting-self-centralising
+- grp.nilpotent.frattini-of-normal-subgroup
+- tech.pass-through-a-characteristic-subgroup
+- tech.pass-through-a-characteristic-subgroup.eg-fitting-subgroup
+annotations:
+  technique_note:
+  - '[[tech.pass-through-a-characteristic-subgroup]] for the first inclusion. The second is a direct check.'
+  related_uses:
+  - '[[tech.pass-through-a-characteristic-subgroup.eg-fitting-subgroup]]; [[grp.nilpotent.frattini-of-normal-subgroup]],
+    where $\Phi(N)$ is passed through $N$ in the same way and $\Phi(N) \le \Phi(G)$ follows; [[grp.nilpotent.fitting-self-centralising]].'

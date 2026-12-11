@@ -1,0 +1,22 @@
+id: x.grp.sylow.sylow-in-concrete-groups.09
+kind: problem
+cluster: sylow
+status: draft
+body: |-
+  Supply the missing step, with its reason.
+
+  *Claim.* If $n$ has base-$p$ digits $a_0, \dots, a_r$, then $\sum_{i \ge 1} \lfloor n/p^i \rfloor = (n - s_p(n))/(p - 1)$.
+
+  1. Write $n = \sum_{j=0}^{r} a_j p^j$ with $0 \le a_j \le p - 1$.
+  2. *(missing)*
+  3. So $\sum_{i \ge 1} \lfloor n/p^i \rfloor = \sum_{i \ge 1} \sum_{j \ge i} a_j p^{j-i} = \sum_{j} a_j (1 + p + \dots + p^{j-1})$, collecting the terms with the same $j$.
+  4. Since $(p - 1)(1 + p + \dots + p^{j-1}) = p^j - 1$, the sum times $p - 1$ is $\sum_j a_j (p^j - 1) = n - s_p(n)$.
+source:
+  path: lessons/groups/sylow/05-sylow-in-concrete-groups.md
+  first: 614
+  last: 640
+task:
+  level: 2
+  marking: rule
+  form: fill-step
+references: []

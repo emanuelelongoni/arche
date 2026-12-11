@@ -1,0 +1,85 @@
+id: grp.series.characteristically-simple-group.proof-largest-direct-product-of-automorphic-images
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof of the theorem on finite characteristically simple groups.**
+
+  *Idea.* For (i) $\Rightarrow$ (ii), run Proof A of the structure theorem with all automorphisms of $G$ in place of the conjugations. For (ii) $\Rightarrow$ (i), a characteristic subgroup is normal, so in the non-abelian case it is a product of some factors, and an automorphism exchanging two factors moves it; in the abelian case it is a subspace, and the invertible linear maps move any non-zero vector to any other.
+
+  *(i) $\Rightarrow$ (ii).* Let $G$ be finite and characteristically simple. $G \ne 1$, so $G$ has a minimal normal subgroup $S$ ([[grp.series.minimal-normal-subgroup-exists]], part 1). For every $\alpha \in \operatorname{Aut}(G)$, $\alpha(S)$ is a minimal normal subgroup of $G$ (part 2 of that lemma). Call a list $T_1, \dots, T_r$ of such images *independent* if $T_1 = S$ and $(T_1 \cdots T_{j-1}) \cap T_j = 1$ for $j = 2, \dots, r$. As in Step 2 of Proof A of the structure theorem, the product $P = T_1 \cdots T_r$ of an independent list is a normal subgroup of $G$ and the internal direct product of the $T_j$, and $r$ is bounded by $|S|^r \le |G|$. Choose an independent list with $r$ largest.
+
+  Let $\alpha \in \operatorname{Aut}(G)$. By part 1 of [[grp.series.minimal-normal-subgroups-commute]], applied in $G$ to the minimal normal subgroup $\alpha(S)$ and the normal subgroup $P$, either $\alpha(S) \le P$ or $P \cap \alpha(S) = 1$; the second would give an independent list of length $r + 1$. So $\alpha(S) \le P$ for every automorphism $\alpha$.
+
+  $P$ is characteristic in $G$: for $\beta \in \operatorname{Aut}(G)$, with $T_j = \alpha_j(S)$, we get $\beta(P) = \beta(T_1) \cdots \beta(T_r)$ and $\beta(T_j) = (\beta \alpha_j)(S) \le P$, so $\beta(P) \le P$. As $P \ne 1$ and $G$ is characteristically simple, $P = G$. So $G = T_1 \times \cdots \times T_r$. Each $T_j$ is isomorphic to $S$ by $\alpha_j$. And $S = T_1$ is simple: a normal subgroup $K$ of $S$ is normal in $G$ by part 3 of [[grp.series.direct-factors-and-normality]], and $S$ is a minimal normal subgroup of $G$, so $K = 1$ or $K = S$; and $S \ne 1$.
+
+  *(ii) $\Rightarrow$ (i).* Let $G = S_1 \times \cdots \times S_k$ with the $S_i$ simple and isomorphic to one another. $G \ne 1$ because $k \ge 1$ and $S_1 \ne 1$. Let $C$ be a characteristic subgroup of $G$ with $C \ne 1$; we show $C = G$.
+
+  *Case 1: the $S_i$ are not abelian.* $C$ is normal in $G$, so by part 1 of [[grp.series.normal-subgroups-of-products-of-simple-groups]] $C = S_I$ for some non-empty set $I$ of indices. Suppose some index $j$ is not in $I$, and pick $i \in I$. Choose an isomorphism $\varphi : S_i \to S_j$, and define $\theta : G \to G$ by changing two coordinates: $\theta(x)$ has $i$-th coordinate $\varphi^{-1}(x_j)$, $j$-th coordinate $\varphi(x_i)$, and the same coordinates as $x$ elsewhere. Products in $G$ are computed coordinate by coordinate (the multiplication map from the external product is an isomorphism), and $\varphi$, $\varphi^{-1}$ are homomorphisms, so $\theta$ is a homomorphism; it is its own inverse, so it is an automorphism of $G$. It sends an element of $S_i$, whose only non-trivial coordinate is the $i$-th, to an element of $S_j$: $\theta(S_i) = S_j$. Then $S_j = \theta(S_i) \le \theta(C) = C = S_I$ with $j \notin I$, which contradicts part 1 of the theorem on products. So $I$ is everything and $C = G$.
+
+  *Case 2: the $S_i$ are abelian.* A simple abelian group is cyclic of prime order ([[grp.homs.simple-abelian]]), so every $S_i$ has the same prime order $p$. Elements of different factors commute and each factor is abelian, so $G$ is abelian, and $x^p = x_1^p \cdots x_k^p = e$ for every $x \in G$. So $G$ is an elementary abelian $p$-group of order $p^k$, and written additively it is a vector space over $\mathbb{F}_p$ of dimension $k$, whose group automorphisms are exactly the invertible linear maps ([[grp.zoo.elementary-abelian]], [[grp.zoo.elementary-abelian-automorphisms]]). Pick $v \in C$, $v \ne 0$, and let $w \in G$ be any non-zero vector. Extend $v$ to a basis $v, v_2, \dots, v_k$ of $G$ and $w$ to a basis $w, w_2, \dots, w_k$; the linear map sending the first basis to the second, in order, is invertible and sends $v$ to $w$. It is an automorphism of $G$, and $C$ is characteristic, so $w \in C$. Hence $C = G$.
+
+  The equivalence with "$G \cong S \times \cdots \times S$" is the passage between internal and external products ([[grp.products.internal-product-of-many]], parts 1 and 2). $\blacksquare$
+source:
+  path: lessons/groups/series/08-minimal-normal-subgroups.md
+  first: 382
+  last: 403
+cited_uses:
+- atom: grp.homs.simple-abelian
+  citation: '[[grp.series.minimal-normal-subgroup-exists]], [[grp.series.minimal-normal-subgroups-commute]],
+    [[grp.series.direct-factors-and-normality]], [[grp.series.normal-subgroups-of-products-of-simple-groups]],
+    [[grp.homs.simple-abelian]], [[grp.zoo.elementary-abelian]], [[grp.zoo.elementary-abelian-automorphisms]],
+    [[grp.products.internal-product-of-many]].'
+- atom: grp.products.internal-product-of-many
+  citation: '[[grp.series.minimal-normal-subgroup-exists]], [[grp.series.minimal-normal-subgroups-commute]],
+    [[grp.series.direct-factors-and-normality]], [[grp.series.normal-subgroups-of-products-of-simple-groups]],
+    [[grp.homs.simple-abelian]], [[grp.zoo.elementary-abelian]], [[grp.zoo.elementary-abelian-automorphisms]],
+    [[grp.products.internal-product-of-many]].'
+- atom: grp.series.direct-factors-and-normality
+  citation: '[[grp.series.minimal-normal-subgroup-exists]], [[grp.series.minimal-normal-subgroups-commute]],
+    [[grp.series.direct-factors-and-normality]], [[grp.series.normal-subgroups-of-products-of-simple-groups]],
+    [[grp.homs.simple-abelian]], [[grp.zoo.elementary-abelian]], [[grp.zoo.elementary-abelian-automorphisms]],
+    [[grp.products.internal-product-of-many]].'
+- atom: grp.series.minimal-normal-subgroup-exists
+  citation: '[[grp.series.minimal-normal-subgroup-exists]], [[grp.series.minimal-normal-subgroups-commute]],
+    [[grp.series.direct-factors-and-normality]], [[grp.series.normal-subgroups-of-products-of-simple-groups]],
+    [[grp.homs.simple-abelian]], [[grp.zoo.elementary-abelian]], [[grp.zoo.elementary-abelian-automorphisms]],
+    [[grp.products.internal-product-of-many]].'
+- atom: grp.series.minimal-normal-subgroups-commute
+  citation: '[[grp.series.minimal-normal-subgroup-exists]], [[grp.series.minimal-normal-subgroups-commute]],
+    [[grp.series.direct-factors-and-normality]], [[grp.series.normal-subgroups-of-products-of-simple-groups]],
+    [[grp.homs.simple-abelian]], [[grp.zoo.elementary-abelian]], [[grp.zoo.elementary-abelian-automorphisms]],
+    [[grp.products.internal-product-of-many]].'
+- atom: grp.series.normal-subgroups-of-products-of-simple-groups
+  citation: '[[grp.series.minimal-normal-subgroup-exists]], [[grp.series.minimal-normal-subgroups-commute]],
+    [[grp.series.direct-factors-and-normality]], [[grp.series.normal-subgroups-of-products-of-simple-groups]],
+    [[grp.homs.simple-abelian]], [[grp.zoo.elementary-abelian]], [[grp.zoo.elementary-abelian-automorphisms]],
+    [[grp.products.internal-product-of-many]].'
+- atom: grp.zoo.elementary-abelian
+  citation: '[[grp.series.minimal-normal-subgroup-exists]], [[grp.series.minimal-normal-subgroups-commute]],
+    [[grp.series.direct-factors-and-normality]], [[grp.series.normal-subgroups-of-products-of-simple-groups]],
+    [[grp.homs.simple-abelian]], [[grp.zoo.elementary-abelian]], [[grp.zoo.elementary-abelian-automorphisms]],
+    [[grp.products.internal-product-of-many]].'
+- atom: grp.zoo.elementary-abelian-automorphisms
+  citation: '[[grp.series.minimal-normal-subgroup-exists]], [[grp.series.minimal-normal-subgroups-commute]],
+    [[grp.series.direct-factors-and-normality]], [[grp.series.normal-subgroups-of-products-of-simple-groups]],
+    [[grp.homs.simple-abelian]], [[grp.zoo.elementary-abelian]], [[grp.zoo.elementary-abelian-automorphisms]],
+    [[grp.products.internal-product-of-many]].'
+legacy_target: grp.series.characteristically-simple-group
+references:
+- grp.homs.simple-abelian
+- grp.products.internal-product-of-many
+- grp.series.direct-factors-and-normality
+- grp.series.minimal-normal-subgroup-exists
+- grp.series.minimal-normal-subgroups-commute
+- grp.series.normal-subgroups-of-products-of-simple-groups
+- grp.zoo.elementary-abelian
+- grp.zoo.elementary-abelian-automorphisms
+annotations:
+  uses_note:
+  - '[[grp.series.minimal-normal-subgroup-exists]], [[grp.series.minimal-normal-subgroups-commute]], [[grp.series.direct-factors-and-normality]],
+    [[grp.series.normal-subgroups-of-products-of-simple-groups]], [[grp.homs.simple-abelian]], [[grp.zoo.elementary-abelian]],
+    [[grp.zoo.elementary-abelian-automorphisms]], [[grp.products.internal-product-of-many]].'
+  packaging:
+  - '(i) $\Rightarrow$ (ii): choice of an extremal object, as in Proof A of the structure theorem. (ii)
+    $\Rightarrow$ (i): direct, in two cases, with a contradiction in Case 1.'

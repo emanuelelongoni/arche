@@ -1,0 +1,15 @@
+id: grp.linear.false-derived-subgroup-of-gl2-f2.witness
+kind: witness
+cluster: linear
+status: draft
+body: |-
+  $GL_2(\mathbb{F}_2)$. Its only possible determinant is $1$, so $GL_2(\mathbb{F}_2) = SL_2(\mathbb{F}_2)$, whose derived subgroup has order $3$ ([[grp.linear.false-sl2-always-perfect]]), not $6$.
+
+  *Where the argument fails.* The commutator $[\mathrm{diag}(a, 1), E_{12}(x)] = E_{12}((a - 1)x)$ needs $a \in F^\ast$ with $a \ne 1$, and $\mathbb{F}_2^\ast = \lbrace 1 \rbrace$.
+source:
+  path: lessons/groups/linear/04-transvections.md
+  first: 451
+  last: 459
+refutes: grp.linear.false-derived-subgroup-of-gl2-f2
+references:
+- grp.linear.false-sl2-always-perfect

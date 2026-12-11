@@ -1,0 +1,23 @@
+id: grp.free.eg-a-matrix-as-a-word-in-the-two-generators
+kind: example
+cluster: free
+status: draft
+body: |-
+  **Example (a matrix written as a word in the generators of orders 2 and 3).** Let $M = \begin{pmatrix} 7 & 5 \\ 4 & 3 \end{pmatrix}$, of determinant $21 - 20 = 1$. All entries are positive, and the Euclidean algorithm can be run with $T$ and $L$ alone: subtract the smaller row from the larger as often as it fits.
+
+  - Row 1 minus row 2 (multiply on the left by $T^{-1}$): $\begin{pmatrix} 3 & 2 \\ 4 & 3 \end{pmatrix}$.
+  - Row 2 minus row 1 (multiply by $L^{-1}$): $\begin{pmatrix} 3 & 2 \\ 1 & 1 \end{pmatrix}$.
+  - Row 1 minus twice row 2 (multiply by $T^{-2}$): $\begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix} = L$.
+
+  So $T^{-2} L^{-1} T^{-1} M = L$, that is, $M = T\, L\, T^2 L$. Now pass to $PSL_2(\mathbb{Z})$ and use $\overline{T} = \overline{S}\,\overline{U}$, $\overline{L} = \overline{S}\,\overline{U}^2$ from $(\ddagger)$:
+
+  $$\overline{M} = \overline{S}\,\overline{U} \cdot \overline{S}\,\overline{U}^2 \cdot \overline{S}\,\overline{U} \cdot \overline{S}\,\overline{U} \cdot \overline{S}\,\overline{U}^2 .$$
+
+  This is an alternating product of ten factors, the image under $f$ of the reduced sequence $[s, u, s, u^2, s, u, s, u, s, u^2]$, and by the theorem it is the only way to write $\overline{M}$ as such a product. In $SL_2(\mathbb{Z})$ itself, $SU = -T$ and $SU^2 = -L$, so the product of the ten matrices is $(-1)^5 M = -M$, and $M = S^2 \cdot SU \cdot SU^2 \cdot SU \cdot SU \cdot SU^2$.
+
+  A product of $T$'s and $L$'s with positive exponents corresponds to an alternating word with no cancellation at all. That is the observation behind Proof B.
+source:
+  path: lessons/groups/free/12-ping-pong.md
+  first: 664
+  last: 678
+references: []

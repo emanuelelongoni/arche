@@ -1,0 +1,40 @@
+id: grp.order.choice-formulations.proof-choose-from-the-fibres
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof of the formulations of choice.**
+
+  *Idea.* A right inverse of a surjection chooses a point in each fibre; a transversal chooses a point in each class; a choice function chooses a point in each set of a family. Each can be turned into the next by choosing the right family.
+
+  *(a) gives (b).* Let $X$ be a set and let $I$ be the set of non-empty subsets of $X$. The family $(A)_{A \in I}$, whose value at the index $A$ is the set $A$ itself, is a family of non-empty sets. By (a) it has a choice function $c = (c(A))_{A \in I}$, with $c(A) \in A$ for every $A$.
+
+  *(b) gives (c).* Let $f \colon Y \to X$ be surjective. By (b) there is a choice function $c$ on the non-empty subsets of $Y$. For $x \in X$ the fibre $f^{-1}(\lbrace x \rbrace)$ is non-empty because $f$ is surjective; put $h(x) = c(f^{-1}(\lbrace x \rbrace))$. Then $h(x)$ lies in the fibre over $x$, so $f(h(x)) = x$: $h$ is a right inverse of $f$.
+
+  *(c) gives (d).* Let $\sim$ be an equivalence relation on $X$. The projection $\pi \colon X \to X/{\sim}$ is surjective ([[grp.order.quotient-set]]). By (c) it has a right inverse $s$, and $s(X/{\sim})$ is a transversal ([[grp.order.transversal]]).
+
+  *(d) gives (a).* Let $(X_i)_{i \in I}$ be a family of non-empty sets, and let $Y$ be the set of pairs $(i, x)$ with $i \in I$ and $x \in X_i$, a subset of $I \times \bigcup_i X_i$. On $Y$ let $(i, x) \sim (j, y)$ mean $i = j$. This is an equivalence relation ([[grp.order.equivalence-relation]]), since it is defined by equality of first entries. The class of $(i, x)$ is $\lbrace i \rbrace \times X_i$; so the classes are the sets $\lbrace i \rbrace \times X_i$, one for each $i \in I$, and each is non-empty. By (d) there is a transversal $T$. Every pair in $T$ has its first entry in $I$, and for each $i \in I$ the pairs of $Y$ with first entry $i$ form the class $\lbrace i \rbrace \times X_i$, which $T$ meets exactly once. So every $i$ is the first entry of exactly one pair of $T$, and that pair is $(i, x_i)$ with $x_i \in X_i$. That is, $T$ is a family indexed by $I$ with $x_i \in X_i$ for every $i$: a choice function. $\blacksquare$
+source:
+  path: lessons/groups/order/08-zorn-equivalents.md
+  first: 195
+  last: 210
+cited_uses:
+- atom: grp.order.cartesian-product
+  citation: '[[grp.order.cartesian-product]], [[grp.order.quotient-set]], [[grp.order.transversal]], [[grp.order.equivalence-relation]].'
+- atom: grp.order.equivalence-relation
+  citation: '[[grp.order.cartesian-product]], [[grp.order.quotient-set]], [[grp.order.transversal]], [[grp.order.equivalence-relation]].'
+- atom: grp.order.quotient-set
+  citation: '[[grp.order.cartesian-product]], [[grp.order.quotient-set]], [[grp.order.transversal]], [[grp.order.equivalence-relation]].'
+- atom: grp.order.transversal
+  citation: '[[grp.order.cartesian-product]], [[grp.order.quotient-set]], [[grp.order.transversal]], [[grp.order.equivalence-relation]].'
+legacy_target: grp.order.choice-formulations
+references:
+- grp.order.cartesian-product
+- grp.order.equivalence-relation
+- grp.order.quotient-set
+- grp.order.transversal
+annotations:
+  uses_note:
+  - '[[grp.order.cartesian-product]], [[grp.order.quotient-set]], [[grp.order.transversal]], [[grp.order.equivalence-relation]].'
+  packaging:
+  - A round of four implications, each direct.

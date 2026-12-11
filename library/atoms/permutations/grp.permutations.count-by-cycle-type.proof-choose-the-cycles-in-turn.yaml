@@ -1,0 +1,33 @@
+id: grp.permutations.count-by-cycle-type.proof-choose-the-cycles-in-turn
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  **Proof B of the counting theorem: choose the cycles one after another.**
+
+  *Idea.* Choose the support of each cycle in turn by a binomial coefficient, arrange each chosen set into a cycle, then forget the order in which cycles of equal length were chosen.
+
+  *Cycles on a given set.* On a set $B$ with $\ell \ge 1$ elements there are $(\ell - 1)!$ cycles with support exactly $B$ (for $\ell = 1$, the one fixed point). Write such a cycle with the least element $b$ of $B$ first; the rest of the bracket is $\sigma(b), \sigma^2(b), \dots$, an ordering of the other $\ell - 1$ elements. Every ordering of them gives a cycle with support $B$, and different orderings give different cycles, since the ordering can be read back from the cycle. So there are $(\ell - 1)!$.
+
+  *Ordered lists of cycles.* List the cycle lengths with repetition, $\ell_1 \ge \ell_2 \ge \dots \ge \ell_r$, so that $\ell_1 + \dots + \ell_r = n$ and the value $i$ occurs $m_i$ times. Count the lists $(C_1, \dots, C_r)$ in which $C_j$ is a cycle of length $\ell_j$ (a single point if $\ell_j = 1$) and the supports of the $C_j$ are disjoint and cover all $n$ points. Choose the support of $C_1$ in $\binom{n}{\ell_1}$ ways and arrange it in $(\ell_1 - 1)!$ ways; then the support of $C_2$ among the $n - \ell_1$ points left in $\binom{n - \ell_1}{\ell_2}$ ways, and so on. The number of lists is
+
+  $$\binom{n}{\ell_1}\binom{n-\ell_1}{\ell_2}\cdots\binom{\ell_r}{\ell_r}\ \prod_{j=1}^r (\ell_j - 1)! = \frac{n!}{\ell_1!\,\ell_2!\cdots\ell_r!} \prod_{j=1}^r (\ell_j-1)! = \frac{n!}{\ell_1 \ell_2 \cdots \ell_r} = \frac{n!}{\prod_i i^{m_i}} ,$$
+
+  since the product of binomial coefficients telescopes to the multinomial coefficient.
+
+  *Forget the order.* Each list gives the permutation $C_1 C_2 \cdots C_r$, which has the required type. A permutation $\sigma$ of the type arises from exactly $\prod_i m_i!$ lists: the slots of the list for cycles of length $i$ must hold the $m_i$ cycles of $\sigma$ of length $i$ (by uniqueness of the decomposition), in any of $m_i!$ orders. Dividing, the number of permutations of the type is $n! / \prod_i i^{m_i} m_i!$. $\blacksquare$
+source:
+  path: lessons/groups/permutations/02-order-and-cycle-type.md
+  first: 221
+  last: 240
+cited_uses:
+- atom: grp.permutations.cycle-decomposition
+  citation: '[[grp.permutations.cycle-decomposition]].'
+legacy_target: grp.permutations.count-by-cycle-type
+references:
+- grp.permutations.cycle-decomposition
+annotations:
+  uses_note:
+  - '[[grp.permutations.cycle-decomposition]].'
+  packaging:
+  - 'Direct: successive choices, then a division.'

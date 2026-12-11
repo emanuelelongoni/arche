@@ -1,0 +1,38 @@
+id: x.grp.homs.butterfly.02.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** (a) $C = T$, $K = \lbrace e \rbrace$, $L = A_4$, $L_0 = V_4$, $R = T$, $R_0 = \lbrace e \rbrace$; the quotients are $A_4/V_4$, $T/\lbrace e \rbrace$ and $T/\lbrace e \rbrace$, all of order $3$. (b) $C = K = T$, $L = L_0 = A_4$, $R = R_0 = T$: all three quotients are trivial. (c) No: $A_0$ is not normal in $A_4$, whatever $B$ and $B_0$ are.
+
+  (a) $V_4$ is normal in $A_4$: it is normal in $S_4$, and conjugation by an element of $A_4$ is conjugation by an element of $S_4$. The trivial subgroup is normal in $T$. $C = A_4 \cap T = T$. $A_0 \cap B = V_4 \cap T = \lbrace e \rbrace$, because a common subgroup has order dividing $4$ and $3$. $A \cap B_0 = \lbrace e \rbrace$, so $K = \lbrace e \rbrace$. $L = V_4 T$ has $4 \cdot 3 / 1 = 12$ elements, so $L = A_4$; $L_0 = V_4$; $R = T$ and $R_0 = \lbrace e \rbrace$. The lemma gives $A_4/V_4 \cong T$, by $x\lbrace e \rbrace \mapsto xV_4$ for $x \in T$.
+
+  (b) Now $A \cap B_0 = T$, so $K = \lbrace e \rbrace T = T = C$ and the body is trivial; $L_0 = V_4 T = A_4 = L$ and $R_0 = T\lbrace e \rbrace = T = R$.
+
+  (c) $(1\,2\,3)(1\,2)(3\,4)(1\,2\,3)^{-1}$ is obtained by replacing each entry of $(1\,2)(3\,4)$ by its image under $(1\,2\,3)$, which gives $(2\,3)(1\,4) = (1\,4)(2\,3) \notin A_0$. So $A_0$ is not normal in $A_4$ and the hypotheses fail. The conclusion can still hold for some $B$: for $B = V_4$ and $B_0 = \lbrace e \rbrace$ one finds $C = L = R = V_4$ and $K = L_0 = R_0 = A_0$, all six are subgroups, and the three quotients are the same group $V_4/A_0$ of order $2$. Exercise 16 explains when this happens.
+source:
+  path: lessons/groups/homomorphisms/08-butterfly.md
+  first: 464
+  last: 487
+solves: x.grp.homs.butterfly.02
+techniques:
+- atom: tech.multiply-by-a-normal-subgroup
+  citation: '[[tech.slide-across-the-diamond]], [[tech.multiply-by-a-normal-subgroup]]. In (a) the order
+    of $V_4T$ is $|V_4||T|/|V_4 \cap T|$; and with $B_0$ trivial and $C = T$, the lemma is the diamond
+    of $T$ and $V_4$ inside $A_4$: the image of $T$ in $A_4/V_4$ is a copy of $T/(T \cap V_4) = T$.'
+- atom: tech.slide-across-the-diamond
+  citation: '[[tech.slide-across-the-diamond]], [[tech.multiply-by-a-normal-subgroup]]. In (a) the order
+    of $V_4T$ is $|V_4||T|/|V_4 \cap T|$; and with $B_0$ trivial and $C = T$, the lemma is the diamond
+    of $T$ and $V_4$ inside $A_4$: the image of $T$ in $A_4/V_4$ is a copy of $T/(T \cap V_4) = T$.'
+references:
+- grp.homs.eg-s4-modulo-v4
+- tech.multiply-by-a-normal-subgroup
+- tech.slide-across-the-diamond
+annotations:
+  technique_note:
+  - '[[tech.slide-across-the-diamond]], [[tech.multiply-by-a-normal-subgroup]]. In (a) the order of $V_4T$
+    is $|V_4||T|/|V_4 \cap T|$; and with $B_0$ trivial and $C = T$, the lemma is the diamond of $T$ and
+    $V_4$ inside $A_4$: the image of $T$ in $A_4/V_4$ is a copy of $T/(T \cap V_4) = T$.'
+  related_uses:
+  - The same diamond identifies $S_4/V_4$ with $S_3$ ([[grp.homs.eg-s4-modulo-v4]]); Exercise 11 shows
+    that the second isomorphism theorem is always the case $B_0 = \lbrace e \rbrace$, $A = G$ of the lemma.

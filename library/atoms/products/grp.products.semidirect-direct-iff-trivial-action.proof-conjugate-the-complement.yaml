@@ -1,0 +1,29 @@
+id: grp.products.semidirect-direct-iff-trivial-action.proof-conjugate-the-complement
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof B of (3) ⇒ (1): conjugate the complement directly.**
+
+  *Idea.* Conjugate an element of $\widehat{H}$ by an element of $\widehat{N}$ and see when the result stays in $\widehat{H}$.
+
+  For $n \in N$ and $h \in H$, using $(n, e)^{-1} = (n^{-1}, e)$ (part 1 of [[grp.products.semidirect-structure]]),
+
+  $$(n, e)(e, h)(n^{-1}, e) = (n, h)(n^{-1}, e) = \bigl(n\, \varphi_h(n^{-1}),\ h\bigr) = \bigl(n\, \varphi_h(n)^{-1},\ h\bigr) .$$
+
+  This lies in $\widehat{H}$ exactly when its first coordinate is $e$, that is, when $\varphi_h(n) = n$. If $\widehat{H}$ is normal, this holds for every $n$ and $h$, which is (1). The other implications are as in Proof A. $\blacksquare$
+source:
+  path: lessons/groups/products/07-semidirect-product.md
+  first: 408
+  last: 423
+cited_uses:
+- atom: grp.products.semidirect-structure
+  citation: '[[grp.products.semidirect-structure]].'
+legacy_target: grp.products.semidirect-direct-iff-trivial-action
+references:
+- grp.products.semidirect-structure
+annotations:
+  uses_note:
+  - '[[grp.products.semidirect-structure]].'
+  packaging:
+  - Direct computation.

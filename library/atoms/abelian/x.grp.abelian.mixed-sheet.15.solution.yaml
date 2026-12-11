@@ -1,0 +1,45 @@
+id: x.grp.abelian.mixed-sheet.15.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** (a) The five classes of $0, \tfrac15, \tfrac25, \tfrac35, \tfrac45$; the first has order $1$ and the others order $5$. (b) Exactly the primes $p \ge 5$, and $G \cong \bigoplus_{p \ge 5} \mathbb{Z}(p^\infty)$. (c) Yes; no.
+
+  (a) Let $g = q + A$. Then $60g = 0$ means $60q \in A$. Since $\tfrac{1}{12} \in A$ and $12 \in A$, multiplying by $12$ or by $\tfrac{1}{12}$ maps $A$ to $A$; so $60 q \in A$ exactly when $5q \in A$, that is $q = c/5$ with $c \in A$. Write $c = k/(2^i 3^j)$ with $k$ an integer. Choose an integer $u$ with $u \cdot 2^i 3^j \equiv 1 \pmod 5$. Then $c - uk = k(1 - u 2^i 3^j)/(2^i 3^j)$ is $5$ times an element of $A$, so $c/5 - uk/5 \in A$: the class of $c/5$ is the class of $uk/5$, which is one of the classes of $0, \tfrac15, \dots, \tfrac45$. These five are different, because $m/5 \in A$ with $0 < |m| < 5$ is impossible: $m/5$ is in lowest terms with denominator $5$. The class of $m/5$, $1 \le m \le 4$, is killed by $5$ and is not $0$, so it has order $5$.
+
+  (b) The homomorphism $\mathbb{Q}/\mathbb{Z} \to \mathbb{Q}/A$, $q + \mathbb{Z} \mapsto q + A$, is well defined because $\mathbb{Z} \le A$, and onto. Its kernel is $A/\mathbb{Z}$, the set of classes of rationals with denominator $2^i 3^j$; these are the elements of $\mathbb{Q}/\mathbb{Z}$ whose order is $2^i 3^j$ for some $i, j$, that is, $\mathbb{Z}(2^\infty) \oplus \mathbb{Z}(3^\infty)$, the sum of the $2$-primary and $3$-primary components. Since $\mathbb{Q}/\mathbb{Z}$ is the direct sum of its primary components $\mathbb{Z}(p^\infty)$ ([[grp.abelian.eg-q-mod-z-into-prufer-groups]]), the quotient by the sum of two of them is isomorphic to the sum of the others ([[grp.homs.first-isomorphism]], applied to the projection that forgets the components at $2$ and $3$):
+
+  $$G \cong \bigoplus_{p \ge 5} \mathbb{Z}(p^\infty) .$$
+
+  So $G$ has an element of order $p$ exactly for the primes $p \ge 5$, and $p - 1$ of them. This agrees with (a): the elements killed by $60 = 4 \cdot 3 \cdot 5$ are those killed by $5$.
+
+  (c) By (b), $G$ is isomorphic to the subgroup of $\mathbb{Q}/\mathbb{Z}$ of elements whose order is prime to $6$. It is not isomorphic to $\mathbb{Q}/\mathbb{Z}$, which has an element of order $2$.
+source:
+  path: lessons/groups/abelian/13-mixed-sheet.md
+  first: 633
+  last: 660
+solves: x.grp.abelian.mixed-sheet.15
+techniques:
+- atom: tech.argue-one-prime-at-a-time
+  citation: '[[tech.identify-a-quotient-by-a-surjection]] and [[tech.argue-one-prime-at-a-time]] in (b);
+    [[tech.distinguish-by-an-invariant]] in (c).'
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.identify-a-quotient-by-a-surjection]] and [[tech.argue-one-prime-at-a-time]] in (b);
+    [[tech.distinguish-by-an-invariant]] in (c).'
+- atom: tech.identify-a-quotient-by-a-surjection
+  citation: '[[tech.identify-a-quotient-by-a-surjection]] and [[tech.argue-one-prime-at-a-time]] in (b);
+    [[tech.distinguish-by-an-invariant]] in (c).'
+references:
+- grp.abelian.eg-q-mod-z-into-prufer-groups
+- grp.abelian.eg-subgroups-of-q-not-isomorphic
+- grp.homs.first-isomorphism
+- tech.argue-one-prime-at-a-time
+- tech.distinguish-by-an-invariant
+- tech.identify-a-quotient-by-a-surjection
+- x.grp.abelian.not-sums-of-cyclics.12
+annotations:
+  technique_note:
+  - '[[tech.identify-a-quotient-by-a-surjection]] and [[tech.argue-one-prime-at-a-time]] in (b); [[tech.distinguish-by-an-invariant]]
+    in (c).'
+  related_uses:
+  - '[[x.grp.abelian.not-sums-of-cyclics.12]] finds the orders of $A/nA$ for the same $A$; [[grp.abelian.eg-subgroups-of-q-not-isomorphic]].'

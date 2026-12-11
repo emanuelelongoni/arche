@@ -1,0 +1,45 @@
+id: grp.homs.inner-automorphisms.proof-cosets-of-centre
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof B of part 3: build the map on cosets.**
+
+  *Idea.* Two conjugations $c_g$ and $c_h$ are equal exactly when $g$ and $h$ lie in the same coset of the centre. Read forwards, that makes the map on cosets well defined; read backwards, it makes the map injective.
+
+  Write $Z = Z(G)$. For $g, h \in G$, part 2 of [[grp.homs.conjugation-automorphism]] gives $c_h^{-1} c_g = c_{h^{-1}} c_g = c_{h^{-1} g}$. So
+
+  $$c_g = c_h \iff c_{h^{-1} g} = \mathrm{id}_G \iff h^{-1} g \in Z \iff gZ = hZ ,$$
+
+  where the second step is part 3 of [[grp.homs.conjugation-automorphism]] and the third is the criterion for equality of cosets ([[grp.cosets.coset-equality]]). Define $\theta(gZ) = c_g$.
+
+  *Well defined.* If $gZ = hZ$ then $c_g = c_h$, by the chain read from right to left.
+
+  *Injective.* If $c_g = c_h$ then $gZ = hZ$, by the chain read from left to right.
+
+  *Surjective.* Every element of $\operatorname{Inn}(G)$ is $c_g = \theta(gZ)$ for some $g$.
+
+  *A homomorphism.* $\theta(gZ \cdot hZ) = \theta(ghZ) = c_{gh} = c_g c_h = \theta(gZ)\,\theta(hZ)$, by the product in $G/Z$ ([[grp.cosets.quotient-group]]) and part 2 of [[grp.homs.conjugation-automorphism]].
+
+  So $\theta$ is an isomorphism. $\blacksquare$
+source:
+  path: lessons/groups/homomorphisms/09-automorphisms.md
+  first: 262
+  last: 287
+cited_uses:
+- atom: grp.cosets.coset-equality
+  citation: '[[grp.homs.conjugation-automorphism]], [[grp.cosets.coset-equality]], [[grp.cosets.quotient-group]].'
+- atom: grp.cosets.quotient-group
+  citation: '[[grp.homs.conjugation-automorphism]], [[grp.cosets.coset-equality]], [[grp.cosets.quotient-group]].'
+- atom: grp.homs.conjugation-automorphism
+  citation: '[[grp.homs.conjugation-automorphism]], [[grp.cosets.coset-equality]], [[grp.cosets.quotient-group]].'
+legacy_target: grp.homs.inner-automorphisms
+references:
+- grp.cosets.coset-equality
+- grp.cosets.quotient-group
+- grp.homs.conjugation-automorphism
+annotations:
+  uses_note:
+  - '[[grp.homs.conjugation-automorphism]], [[grp.cosets.coset-equality]], [[grp.cosets.quotient-group]].'
+  packaging:
+  - 'Direct: an explicit bijection.'

@@ -1,0 +1,26 @@
+id: grp.nilpotent.nilpotent-group
+kind: definition
+cluster: nilpotent
+status: draft
+body: |-
+  **Definition (nilpotent group, class).** A group $G$ is *nilpotent* if it has a central series. Its *class* is the least length of a central series of $G$.
+
+  By [[grp.nilpotent.central-series]], the following are equivalent for an integer $c \ge 0$: $G$ has a central series of length $c$; $Z_c(G) = G$; $\gamma_{c+1}(G) = \lbrace e \rbrace$. So $G$ is nilpotent exactly when its upper central series reaches $G$ after finitely many steps, exactly when its lower central series reaches $\lbrace e \rbrace$ after finitely many steps, and the class is the least $c$ with $Z_c = G$, which is also the least $c$ with $\gamma_{c+1} = \lbrace e \rbrace$.
+
+  - Class $0$: $\gamma_1 = G = \lbrace e \rbrace$, so only the trivial group has class $0$.
+  - Class at most $1$: $\gamma_2 = [G, G] = \lbrace e \rbrace$, that is, every two elements commute. So *the groups of class at most $1$ are exactly the abelian groups*, and the non-trivial abelian groups are those of class exactly $1$.
+  - "Nilpotent of class at most $c$" means $\gamma_{c+1} = \lbrace e \rbrace$, and is used when the exact class is not known.
+
+  Nothing here assumes $G$ finite. For an infinite group the upper series can climb for ever without reaching $G$, or stop strictly below it; either way the group is not nilpotent.
+source:
+  path: lessons/groups/nilpotent/02-nilpotent-groups.md
+  first: 140
+  last: 150
+references:
+- grp.nilpotent.central-series
+relations:
+- relation: uses
+  target: grp.nilpotent.central-series
+  reason: A group is called nilpotent when it has a central series, and its class is the least length
+    of one; statement 3 of the theorem shows that this length is where the upper series reaches G and
+    where the lower series reaches 1.

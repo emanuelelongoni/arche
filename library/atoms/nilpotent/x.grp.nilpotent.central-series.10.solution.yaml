@@ -1,0 +1,36 @@
+id: x.grp.nilpotent.central-series.10.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) False.
+
+  (a) $D_8$, of order $16$: $Z_1 = \langle r^4 \rangle$ and $Z_2 = \langle r^2 \rangle$ ([[grp.nilpotent.eg-series-of-small-p-groups]]), so $Z_2/Z_1$ has order $2$.
+
+  (c) Let $\bar G = G/Z_{c-2}$. By part 3 of [[grp.nilpotent.upper-central-series]], $Z(\bar G) = Z_1(\bar G) = Z_{c-1}/Z_{c-2}$, and so $\bar G / Z(\bar G) \cong G/Z_{c-1}$ ([[grp.homs.third-isomorphism]]). If this were cyclic, $\bar G$ would be abelian ([[grp.cosets.quotient-by-centre-cyclic]]), so $Z_1(\bar G) = \bar G$, that is $Z_{c-1}/Z_{c-2} = G/Z_{c-2}$, and $Z_{c-1} = G$, against the hypothesis.
+
+  (b) is the case $c = 2$ of (c).
+
+  So in a group of class at least $2$, that is with $Z_c = G \ne Z_{c-1}$ for some $c \ge 2$, the top factor $G/Z_{c-1}$ is never cyclic, while a lower factor can be, as (a) shows. For $c = 1$ the top factor $G/Z_0 = G$ can be cyclic, as in $C_2$.
+source:
+  path: lessons/groups/nilpotent/01-central-series.md
+  first: 661
+  last: 686
+solves: x.grp.nilpotent.central-series.10
+techniques:
+- atom: tech.rule-out-cyclic-central-quotient
+  citation: '[[tech.rule-out-cyclic-central-quotient]].'
+references:
+- grp.cosets.quotient-by-centre-cyclic
+- grp.homs.third-isomorphism
+- grp.nilpotent.class-bound-for-p-groups.proof-top-factor-is-not-cyclic
+- grp.nilpotent.eg-series-of-small-p-groups
+- grp.nilpotent.upper-central-series
+- grp.pgroups.order-p-squared.proof-quotient-by-centre-cyclic
+- tech.rule-out-cyclic-central-quotient
+annotations:
+  technique_note:
+  - '[[tech.rule-out-cyclic-central-quotient]].'
+  related_uses:
+  - The same argument bounds the top factor of a $p$-group of class $c$ below by $p^2$ ([[grp.nilpotent.class-bound-for-p-groups.proof-top-factor-is-not-cyclic]]),
+    and with $c = 2$ it is [[grp.pgroups.order-p-squared.proof-quotient-by-centre-cyclic]].

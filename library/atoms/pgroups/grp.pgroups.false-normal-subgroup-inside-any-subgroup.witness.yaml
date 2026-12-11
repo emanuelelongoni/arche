@@ -1,0 +1,16 @@
+id: grp.pgroups.false-normal-subgroup-inside-any-subgroup.witness
+kind: witness
+cluster: pgroups
+status: draft
+body: |-
+  In $D_4$ take $H = \langle s \rangle$ and $j = k = 1$: the only subgroup of order $2$ inside $H$ is $H$, which is not normal. For a witness with $j < k$, take $G = D_4 \times D_4$, of order $64$, and $H = \langle s \rangle \times \langle s \rangle$, of order $4$, with $j = 1$. A normal subgroup of order $2$ of a $2$-group is central ([[grp.pgroups.normal-of-order-p-central]]). The centre of $D_4 \times D_4$ is $\langle r^2 \rangle \times \langle r^2 \rangle$, and the elements of $H$ are $(s^a, s^b)$, so $H$ meets the centre only in the identity and contains no normal subgroup of order $2$.
+
+  *Where the argument fails.* The proof of part 1 begins by finding a central element of order $p$ inside $N$, using [[grp.pgroups.normal-meets-centre]], and that theorem needs $N$ to be normal. In both witnesses $H \cap Z(G)$ is trivial.
+source:
+  path: lessons/groups/pgroups/04-subgroups-of-every-order.md
+  first: 337
+  last: 345
+refutes: grp.pgroups.false-normal-subgroup-inside-any-subgroup
+references:
+- grp.pgroups.normal-meets-centre
+- grp.pgroups.normal-of-order-p-central

@@ -1,0 +1,35 @@
+id: x.grp.cosets.centre-and-centralisers.15.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  (a) An element $h$ lies in $H \cap C_G(H)$ exactly when $h \in H$ and $h$ commutes with every element of $H$, which is the definition of $h \in Z(H)$.
+
+  (b) Let $g \in G$. By [[grp.cosets.centraliser-of-conjugate]] for the subset $H$, $g\, C_G(H)\, g^{-1} = C_G(g H g^{-1})$, and $g H g^{-1} = H$ because $H$ is normal. So $g\, C_G(H)\, g^{-1} = C_G(H)$ for every $g$, which is normality ([[grp.cosets.normal-subgroup]]).
+
+  (c) $G = S_3$ and $H = \lbrace e, (1\,2) \rbrace$. Then $C_{S_3}(H) = C_{S_3}((1\,2)) = H$, which is not normal ([[grp.cosets.false-centraliser-is-normal]]).
+
+  Part (a) with $H = G$ reads $Z(G) = G \cap C_G(G)$, the definition. Part (b) with $H = G$ gives again that $Z(G)$ is normal.
+source:
+  path: lessons/groups/cosets/12-centre-and-centralisers.md
+  first: 820
+  last: 843
+solves: x.grp.cosets.centre-and-centralisers.15
+techniques:
+- atom: tech.transport-structure-along-an-isomorphism
+  citation: '[[tech.transport-structure-along-an-isomorphism]], in (b).'
+references:
+- grp.cosets.centraliser-normal-in-normaliser
+- grp.cosets.centraliser-of-conjugate
+- grp.cosets.false-centraliser-is-normal
+- grp.cosets.normal-subgroup
+- grp.homs.n-over-c
+- tech.take-a-self-centralising-normal-subgroup
+- tech.transport-structure-along-an-isomorphism
+annotations:
+  technique_note:
+  - '[[tech.transport-structure-along-an-isomorphism]], in (b).'
+  related_uses:
+  - Part (b) is the case $N_G(H) = G$ of [[grp.cosets.centraliser-normal-in-normaliser]], in the next
+    lesson but one. Part (a) is the first step of [[grp.homs.n-over-c]], and the subgroups with $C_G(H)
+    \subseteq H$ are the self-centralising subgroups used in [[tech.take-a-self-centralising-normal-subgroup]].

@@ -1,0 +1,30 @@
+id: grp.linear.small-projective-groups-by-the-line
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  **Theorem (the three smallest fields: the action on the line names the group).** For $q = 2, 3, 4$, let $\varphi_q : PGL_2(\mathbb{F}_q) \to \mathrm{Sym}(P^1(\mathbb{F}_q))$ be the map that regards a Möbius map as a permutation of the $q + 1$ points.
+
+  1. $\varphi_2$ is an isomorphism from $PGL_2(\mathbb{F}_2)$ onto the group of all permutations of $3$ points. So $PGL_2(\mathbb{F}_2) \cong S_3$, and $GL_2(\mathbb{F}_2)$, $SL_2(\mathbb{F}_2)$, $PSL_2(\mathbb{F}_2)$ are the same group.
+  2. $\varphi_3$ is an isomorphism from $PGL_2(\mathbb{F}_3)$ onto the group of all permutations of $4$ points, and it maps $PSL_2(\mathbb{F}_3)$ onto the even permutations. So $PGL_2(\mathbb{F}_3) \cong S_4$ and $PSL_2(\mathbb{F}_3) \cong A_4$.
+  3. $\varphi_4$ is an isomorphism from $PGL_2(\mathbb{F}_4)$ onto the group of even permutations of $5$ points. So $PGL_2(\mathbb{F}_4) \cong A_5$. Moreover $PSL_2(\mathbb{F}_4) = PGL_2(\mathbb{F}_4)$, and $\pi$ restricts to an isomorphism from $SL_2(\mathbb{F}_4)$ onto it.
+
+  For $q \ge 5$ the same map is injective, with image of order $(q+1)q(q-1)<(q+1)!/2$. For even $q$, $PGL_2(\mathbb F_q)=PSL_2(\mathbb F_q)$ is perfect, so the sign homomorphism on this image is trivial. For odd $q$, multiplication by a generator of $\mathbb F_q^\ast$ fixes $0$ and $\infty$ and acts as a single cycle of even length $q-1$ on the other points. Hence the image contains odd permutations in that case.
+source:
+  path: lessons/groups/linear/11-exceptional-isomorphisms.md
+  first: 224
+  last: 232
+references: []
+relations:
+- relation: uses
+  target: grp.linear.kernel-on-lines
+  reason: PGL_2(F_q) is identified with S_3, S_4, A_5 for q = 2, 3, 4 through its action on the q + 1
+    points of the projective line, which must be faithful for the comparison of orders to name the group.
+- relation: uses
+  target: grp.linear.pgl2-sharply-three-transitive
+  reason: The action on q + 1 points is faithful and the order is (q + 1)q(q - 1), which for q = 2, 3,
+    4 is 3!, 4! and 5!/2.
+- relation: uses
+  target: grp.linear.exceptional-cases-solvable
+  reason: The cases q = 2 and q = 3 are the isomorphisms proved there on the way to solvability; they
+    are restated here with generators, and q = 4 is added.

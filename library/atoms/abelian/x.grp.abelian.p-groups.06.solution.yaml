@@ -1,0 +1,33 @@
+id: x.grp.abelian.p-groups.06.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** $B / N = \langle \bar x \rangle \times \langle \bar x^{-1} \bar y \rangle \cong C_9 \times C_3$, where $\bar g = gN$.
+
+  $N = \lbrace e, x^3 y^6, x^6 y^3 \rbrace$ has order $3$, so $|B / N| = 27$. The power $x^k$ lies in $N$ only when $x^k = e$, since the other elements of $N$ involve $y$; so $\bar x$ has order $9$. Every element of $B$ has order dividing $9$, so $9$ is the largest order in $B / N$, attained by $\bar x$. By the splitting theorem $B / N = \langle \bar x \rangle \times X$ with $|X| = 3$.
+
+  To find $X$: $\bar y \notin \langle \bar x \rangle$, since $y x^{-k}$ is never in $N$ (the elements of $N$ have $y$-part $e$, $y^6$ or $y^3$). But $\bar y^3 = \bar x^3$, because $y^3 x^{-3} = x^6 y^3 \in N$. So the coset of $\bar y$ in $(B/N) / \langle \bar x \rangle$ has order $3$, and the root asked for in part 1 of the lemma is $c = \bar x$: put $w = \bar y \bar x^{-1}$. Then $w^3 = \bar y^3 \bar x^{-3} = \bar e$, and $w \ne \bar e$ because $w \langle \bar x \rangle = \bar y \langle \bar x \rangle$ is not the identity coset. So $|w| = 3$, $\langle w \rangle \cap \langle \bar x \rangle = \lbrace \bar e \rbrace$, and $9 \cdot 3 = 27$ gives $B / N = \langle \bar x \rangle \times \langle w \rangle$.
+source:
+  path: lessons/groups/abelian/05-p-groups.md
+  first: 620
+  last: 637
+solves: x.grp.abelian.p-groups.06
+techniques:
+- atom: tech.split-off-an-element-of-maximal-order
+  citation: '[[tech.work-in-a-quotient]], [[tech.split-off-an-element-of-maximal-order]].'
+- atom: tech.work-in-a-quotient
+  citation: '[[tech.work-in-a-quotient]], [[tech.split-off-an-element-of-maximal-order]].'
+references:
+- grp.abelian.eg-split-a-quotient
+- grp.abelian.smith-normal-form
+- tech.split-off-an-element-of-maximal-order
+- tech.work-in-a-quotient
+annotations:
+  technique_note:
+  - '[[tech.work-in-a-quotient]], [[tech.split-off-an-element-of-maximal-order]].'
+  related_uses:
+  - '[[grp.abelian.eg-split-a-quotient]] is the same computation for $C_8 \times C_4$. Groups given as
+    $\mathbb{Z}^2$ modulo relations are decomposed by row and column operations in [[grp.abelian.smith-normal-form]]:
+    here the relations $(9, 0)$, $(0, 9)$, $(3, 6)$ reduce to $(3, 0)$, $(0, 9)$, which gives the same
+    answer.'

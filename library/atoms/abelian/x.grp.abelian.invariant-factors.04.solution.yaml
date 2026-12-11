@@ -1,0 +1,36 @@
+id: x.grp.abelian.invariant-factors.04.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) False. (d) True.
+
+  Compare elementary divisors, using [[grp.products.crt]] to split and [[grp.abelian.isomorphism-criterion]] to decide.
+
+  (a) $4, 2, 3$ against $2, 4, 3$: the same. Both have invariant factors $2, 12$.
+  (b) $4, 2, 9$ against $2, 3, 4, 3$: the $3$-parts are $C_9$ and $C_3 \times C_3$. Invariant factors $2, 36$ against $6, 12$. A count: $|G[3]|$ is $3$ for the first and $9$ for the second.
+  (c) $2, 3, 2, 3$ against $2, 2, 9$: invariant factors $6, 6$ against $2, 18$. The second has an element of order $9$ and the first does not, as its exponent is $6$.
+  (d) $2, 5, 3, 5$ against $5, 2, 3, 5$: the same. Both have invariant factors $5, 30$.
+source:
+  path: lessons/groups/abelian/07-invariant-factors.md
+  first: 513
+  last: 538
+solves: x.grp.abelian.invariant-factors.04
+techniques:
+- atom: tech.argue-one-prime-at-a-time
+  citation: '[[tech.distinguish-by-an-invariant]], [[tech.argue-one-prime-at-a-time]].'
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.distinguish-by-an-invariant]], [[tech.argue-one-prime-at-a-time]].'
+references:
+- grp.abelian.false-different-lists-different-groups
+- grp.abelian.isomorphism-criterion
+- grp.products.crt
+- lesson.grp.abelian.finite-structure
+- tech.argue-one-prime-at-a-time
+- tech.distinguish-by-an-invariant
+annotations:
+  technique_note:
+  - '[[tech.distinguish-by-an-invariant]], [[tech.argue-one-prime-at-a-time]].'
+  related_uses:
+  - The same sorting into classes is Exercise 1 of [[lesson.grp.abelian.finite-structure]]. Part (a) is
+    the second witness in [[grp.abelian.false-different-lists-different-groups]].

@@ -1,0 +1,43 @@
+id: x.grp.products.infinite-products-and-direct-sums.08.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  (a) For each prime $p$ let $H_p = \langle p \rangle \le \mathbb{Q}_{>0}$. Check the three conditions of [[grp.products.internal-direct-sum]].
+
+  - (N) The group is abelian.
+  - (G) A positive rational is $a/b$ with $a, b$ positive integers, and each of $a$, $b$ is a product of primes, so $a/b$ is a product of powers of primes, with integer exponents.
+  - (I) By [[grp.products.independence-is-finitary]] it is enough to take a finite set $F$ of primes, a prime $q \notin F$, and an element $q^m = \prod_{p \in F} p^{a_p}$ of the intersection, with $m, a_p \in \mathbb{Z}$. Multiply both sides by $q^{\max(-m, 0)}$ and by $p^{\max(-a_p, 0)}$ for each $p \in F$:
+
+  $$q^{\max(m, 0)} \prod_{p \in F} p^{\max(-a_p, 0)} = q^{\max(-m, 0)} \prod_{p \in F} p^{\max(a_p, 0)} ,$$
+
+  an equality of positive integers. By uniqueness of prime factorisation the exponents of $q$ on the two sides agree, so $\max(m, 0) = \max(-m, 0)$, which forces $m = 0$. So the element is $q^0 = 1$.
+
+  So $\mathbb{Q}_{>0} \cong \bigoplus_p H_p$. Each $H_p$ is infinite cyclic ($p^m = 1$ only for $m = 0$), so $H_p \cong \mathbb{Z}$, and $\mathbb{Q}_{>0} \cong \bigoplus_p \mathbb{Z}$: the isomorphism sends $r$ to the family of exponents of the primes in $r$.
+
+  (b) In $(\mathbb{Q}, +)$ every element is a multiple of $2$: $x = 2 \cdot (x/2)$. In $\mathbb{Q}_{>0}$ the corresponding property is "every element is a square", and $2$ is not a square: under the isomorphism of (a), squaring doubles every exponent, so a square has an even exponent at the prime $2$, while $2$ has exponent $1$. An isomorphism $\theta : (\mathbb{Q}, +) \to \mathbb{Q}_{>0}$ would give $\theta(x) = \theta(x/2 + x/2) = \theta(x/2)^2$ for every $x$, making every positive rational a square. So there is none.
+source:
+  path: lessons/groups/products/06-infinite-products-and-direct-sums.md
+  first: 669
+  last: 694
+solves: x.grp.products.infinite-products-and-direct-sums.08
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.distinguish-by-an-invariant]]: "every element is divisible by $2$" is preserved by
+    isomorphisms and holds in one group and not the other.'
+references:
+- grp.abelian.divisible-group
+- grp.abelian.free-abelian-group
+- grp.products.eg-roots-of-unity
+- grp.products.independence-is-finitary
+- grp.products.internal-direct-sum
+- tech.distinguish-by-an-invariant
+annotations:
+  technique_note:
+  - '[[tech.distinguish-by-an-invariant]]: "every element is divisible by $2$" is preserved by isomorphisms
+    and holds in one group and not the other.'
+  related_uses:
+  - The property in (b) is that of a divisible group ([[grp.abelian.divisible-group]]); $\mathbb{Q}_{>0}$,
+    being a direct sum of copies of $\mathbb{Z}$, is the free abelian group on the primes ([[grp.abelian.free-abelian-group]]);
+    the decomposition of [[grp.products.eg-roots-of-unity]] is the same kind of argument, one prime at
+    a time.

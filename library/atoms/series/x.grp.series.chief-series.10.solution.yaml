@@ -1,0 +1,56 @@
+id: x.grp.series.chief-series.10.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  (a) **$p + 1$.** The group is abelian of order $p^2$, so a chief series is a chain $G > L > 1$ with $|L| = p$ (Exercise 7, or directly: every subgroup is normal and the steps must have prime index). There are $p + 1$ subgroups of order $p$ ([[grp.zoo.elementary-abelian-subgroup-count]]).
+
+  (b) **$27$.** Let $G = D_4 \times C_2$, of order $16$, with $r, s$ in the first factor and $z$ the generator of the second. By Exercise 7 a chief series is a chain $G > C > B > A > 1$ of normal subgroups of orders $8, 4, 2$, and every such chain is a chief series, the indices being prime. We use $Z(G) = \langle r^2 \rangle \times \langle z \rangle$, of order $4$, and $G' = \langle r^2 \rangle \times 1$ ([[grp.products.centre-of-product]], with $Z(D_4) = D_4' = \langle r^2 \rangle$). Write $R = \langle r^2 \rangle$.
+
+  *Normal subgroups of order $2$.* A normal subgroup $\lbrace e, x \rbrace$ has $g x g^{-1} = x$ for all $g$, so it lies in $Z(G)$; conversely subgroups of the centre are normal. $Z(G) \cong C_2 \times C_2$ has three subgroups of order $2$: $R$, $\langle z \rangle$ and $\langle r^2 z \rangle$.
+
+  *Normal subgroups of order $4$ contain $r^2$.* Let $B \trianglelefteq G$ with $|B| = 4$ and suppose $r^2 \notin B$, so $B \cap G' = 1$. For $x \in B$ and $g \in G$ the commutator $x g x^{-1} g^{-1}$ lies in $B$ (as $B$ is normal) and in $G'$, so it is $e$. Hence $B \le Z(G)$, and by orders $B = Z(G)$, which contains $r^2$: a contradiction.
+
+  *Subgroups containing $R$.* $G/R \cong (D_4/R) \times C_2 \cong C_2 \times C_2 \times C_2$, in which every subgroup is normal. So the normal subgroups of $G$ of orders $4$ and $8$ containing $R$ correspond to the subgroups of orders $2$ and $4$ of $C_2^3$: seven of each ([[grp.zoo.elementary-abelian-subgroup-count]]). A subgroup of index $2$ is normal with abelian quotient, so it contains $G' = R$; hence these are all the normal subgroups of orders $4$ and $8$.
+
+  *Counting chains.* If $A = R$: the pair $B/R < C/R$ is a subgroup of order $2$ inside a subgroup of order $4$ of $C_2^3$. There are $7$ choices for $B/R$, and the subgroups of order $4$ containing it correspond to the $3$ subgroups of order $2$ of the quotient $C_2^3/(B/R) \cong C_2^2$. That gives $7 \cdot 3 = 21$ chains. If $A = \langle z \rangle$ or $A = \langle r^2 z \rangle$: $B$ contains $A$ and $r^2$, so $B \supseteq \langle A, r^2 \rangle = Z(G)$, and $B = Z(G)$ by orders. Then $C$ is one of the $3$ subgroups of order $8$ containing $Z(G)$ (again subgroups of order $2$ of $G/Z(G) \cong C_2^2$). That gives $3 + 3 = 6$ chains. In total $21 + 6 = 27$.
+source:
+  path: lessons/groups/series/09-chief-series.md
+  first: 778
+  last: 801
+solves: x.grp.series.chief-series.10
+techniques:
+- atom: tech.count-by-successive-choices
+  citation: '[[tech.count-by-successive-choices]]; [[tech.trap-a-commutator-in-two-normal-subgroups]]
+    to force a normal subgroup that misses $G''$ into the centre; [[tech.do-linear-algebra-over-fp]] for
+    the count of lines inside planes in $C_2^3$; [[tech.lift-from-a-quotient]].'
+- atom: tech.do-linear-algebra-over-fp
+  citation: '[[tech.count-by-successive-choices]]; [[tech.trap-a-commutator-in-two-normal-subgroups]]
+    to force a normal subgroup that misses $G''$ into the centre; [[tech.do-linear-algebra-over-fp]] for
+    the count of lines inside planes in $C_2^3$; [[tech.lift-from-a-quotient]].'
+- atom: tech.lift-from-a-quotient
+  citation: '[[tech.count-by-successive-choices]]; [[tech.trap-a-commutator-in-two-normal-subgroups]]
+    to force a normal subgroup that misses $G''$ into the centre; [[tech.do-linear-algebra-over-fp]] for
+    the count of lines inside planes in $C_2^3$; [[tech.lift-from-a-quotient]].'
+- atom: tech.trap-a-commutator-in-two-normal-subgroups
+  citation: '[[tech.count-by-successive-choices]]; [[tech.trap-a-commutator-in-two-normal-subgroups]]
+    to force a normal subgroup that misses $G''$ into the centre; [[tech.do-linear-algebra-over-fp]] for
+    the count of lines inside planes in $C_2^3$; [[tech.lift-from-a-quotient]].'
+references:
+- grp.pgroups.counting-normal-subgroups
+- grp.products.centre-of-product
+- grp.series.counting-composition-series
+- grp.series.eg-flags-in-c2-cubed
+- grp.zoo.elementary-abelian-subgroup-count
+- tech.count-by-successive-choices
+- tech.do-linear-algebra-over-fp
+- tech.lift-from-a-quotient
+- tech.trap-a-commutator-in-two-normal-subgroups
+annotations:
+  technique_note:
+  - '[[tech.count-by-successive-choices]]; [[tech.trap-a-commutator-in-two-normal-subgroups]] to force
+    a normal subgroup that misses $G''$ into the centre; [[tech.do-linear-algebra-over-fp]] for the count
+    of lines inside planes in $C_2^3$; [[tech.lift-from-a-quotient]].'
+  related_uses:
+  - '[[grp.series.counting-composition-series]] counts composition series in the same way; [[grp.series.eg-flags-in-c2-cubed]];
+    [[grp.pgroups.counting-normal-subgroups]].'

@@ -1,0 +1,37 @@
+id: grp.cosets.subgroup-of-normal-cyclic.proof-unique-subgroup-of-its-order
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof A that subgroups of a cyclic normal subgroup are normal: each is the only one of its kind.**
+
+  *Idea.* Conjugation by $g$ maps $C$ onto itself and preserves products, so it carries a subgroup of $C$ to a subgroup of $C$ of the same order and of the same index in $C$. A cyclic group has only one subgroup of each order (if finite) or of each index (if infinite).
+
+  Write $C = \langle c \rangle$ and let $H \le C$ and $g \in G$. Since $C \trianglelefteq G$, $g C g^{-1} = C$. By [[grp.cosets.conjugate-subgroup]], the map $\varphi(x) = g x g^{-1}$ is a bijection that preserves products, so it restricts to a bijection from $C$ onto $g C g^{-1} = C$ preserving products, and $\varphi(H) = g H g^{-1}$ is a subgroup of $C$ with $|\varphi(H)| = |H|$. Moreover $\varphi$ carries each left coset $xH$ with $x \in C$ to the left coset $\varphi(x) \varphi(H)$ in $C$, and this is a bijection between the cosets of $H$ in $C$ and those of $\varphi(H)$ in $C$, so the two have the same index in $C$.
+
+  *If $C$ is finite*, of order $n$, it has exactly one subgroup of each order dividing $n$ ([[grp.foundations.subgroups-of-cyclic]]). So $g H g^{-1}$, a subgroup of $C$ of order $|H|$, is $H$.
+
+  *If $C$ is infinite*, every subgroup of $C$ is $\langle c^d \rangle$ for some $d \ge 0$ ([[grp.foundations.subgroups-of-cyclic]]). For $d \ge 1$, $\langle c^d \rangle$ has exactly $d$ cosets in $C$, namely $c^i \langle c^d \rangle$ for $0 \le i < d$, by division with remainder of exponents; for $d = 0$ it is $\lbrace e \rbrace$, the only subgroup of order $1$. So distinct subgroups of $C$ have distinct indices or distinct orders, and $g H g^{-1}$, which has the same order and the same index in $C$ as $H$, is $H$.
+
+  In both cases $g H g^{-1} = H$ for every $g \in G$. $\blacksquare$
+source:
+  path: lessons/groups/cosets/09-normal-calculus.md
+  first: 390
+  last: 405
+cited_uses:
+- atom: grp.cosets.conjugate-subgroup
+  citation: '[[grp.cosets.conjugate-subgroup]], [[grp.foundations.subgroups-of-cyclic]], [[grp.cosets.normal-subgroup]].'
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.cosets.conjugate-subgroup]], [[grp.foundations.subgroups-of-cyclic]], [[grp.cosets.normal-subgroup]].'
+- atom: grp.foundations.subgroups-of-cyclic
+  citation: '[[grp.cosets.conjugate-subgroup]], [[grp.foundations.subgroups-of-cyclic]], [[grp.cosets.normal-subgroup]].'
+legacy_target: grp.cosets.subgroup-of-normal-cyclic
+references:
+- grp.cosets.conjugate-subgroup
+- grp.cosets.normal-subgroup
+- grp.foundations.subgroups-of-cyclic
+annotations:
+  uses_note:
+  - '[[grp.cosets.conjugate-subgroup]], [[grp.foundations.subgroups-of-cyclic]], [[grp.cosets.normal-subgroup]].'
+  packaging:
+  - Direct, by cases on the order of $C$.

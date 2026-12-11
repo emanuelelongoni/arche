@@ -1,0 +1,16 @@
+id: grp.series.false-max-implies-min.witness
+kind: witness
+cluster: series
+status: draft
+body: |-
+  $\mathbb{Z}$: it satisfies Max, and $\mathbb{Z} > 2\mathbb{Z} > 4\mathbb{Z} > \cdots$ ([[grp.series.max-and-min-are-independent]]). The infinite dihedral group is a witness that is not abelian.
+
+  *Where the argument fails.* Turning the subgroup poset of $\mathbb{Z}$ upside down gives a poset with the descending condition, but it is the subgroup poset of a different group ([[grp.order.false-acc-implies-dcc]]; Exercise 15 finds that group for the powers of a prime). The full subgroup poset of $\mathbb{Z}$ has no order-reversing bijection to itself, because such a bijection would force Max and Min to agree. The same failure shows in the pair: on $\mathbb{Z}$ doubling has constant kernels and strictly decreasing images, and nothing turns one sequence into the other.
+source:
+  path: lessons/groups/series/10-chain-conditions.md
+  first: 464
+  last: 472
+refutes: grp.series.false-max-implies-min
+references:
+- grp.order.false-acc-implies-dcc
+- grp.series.max-and-min-are-independent

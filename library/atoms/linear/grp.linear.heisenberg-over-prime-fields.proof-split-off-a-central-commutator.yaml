@@ -1,0 +1,39 @@
+id: grp.linear.heisenberg-over-prime-fields.proof-split-off-a-central-commutator
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof B of the power formula: split off a central commutator.**
+
+  *Idea.* Write $(a, b, c)$ as a product $uw$ of two elements whose own powers are obvious, and use the rule for $(uw)^k$ that holds whenever the commutator of $u$ and $w$ commutes with both.
+
+  *A general rule.* Let $u, w$ be elements of any group such that $d = [w, u]$ commutes with $u$ and with $w$. Then for every $k \ge 0$
+
+  $$w^k u = d^k\, u\, w^k \qquad \text{and} \qquad (uw)^k = u^k w^k d^{\binom{k}{2}} .$$
+
+  For the first, $wu = [w, u]\, uw = d\, uw$, and by induction $w^{k+1} u = w\, d^k u w^k = d^k (wu) w^k = d^{k+1} u w^{k+1}$, using that $d$ commutes with $w$. For the second, by induction on $k$, with $k = 0$ clear:
+
+  $$(uw)^{k+1} = u^k w^k d^{\binom{k}{2}}\, uw = u^k (w^k u)\, w\, d^{\binom{k}{2}} = u^k d^k u w^k w\, d^{\binom{k}{2}} = u^{k+1} w^{k+1} d^{k + \binom{k}{2}} ,$$
+
+  using that $d$ commutes with $u$ and $w$, and $k + \binom{k}{2} = \binom{k+1}{2}$.
+
+  *The formula.* In $H(R)$ let $u = (a, 0, 0)$ and $w = (0, b, c - ab)$. By the product rule of [[grp.linear.heisenberg-group]], $uw = (a, b, c - ab + ab) = (a, b, c)$. Elements of the form $(a, 0, 0)$ multiply by adding the first coordinate, and elements $(0, b, e)$ by adding the second and third (the cross term has a factor $0$), so $u^k = (ka, 0, 0)$ and $w^k = (0, kb, k(c - ab))$. By part 2 of [[grp.linear.heisenberg-group]], $d = [w, u] = (0, 0, 0 \cdot 0 - a b) = (0, 0, -ab)$, which is central. So
+
+  $$(a, b, c)^k = (ka, 0, 0)(0, kb, k(c - ab))\Bigl(0, 0, -\binom{k}{2} ab\Bigr) = \Bigl(ka,\ kb,\ kc - kab + k^2 ab - \binom{k}{2} ab\Bigr) ,$$
+
+  and $k^2 - k - \binom{k}{2} = 2\binom{k}{2} - \binom{k}{2} = \binom{k}{2}$. This is part 1. Parts 2 to 4 follow from part 1 exactly as in Proof A. $\blacksquare$
+source:
+  path: lessons/groups/linear/05-unitriangular-and-heisenberg.md
+  first: 399
+  last: 424
+cited_uses:
+- atom: grp.linear.heisenberg-group
+  citation: '[[grp.linear.heisenberg-group]].'
+legacy_target: grp.linear.heisenberg-over-prime-fields
+references:
+- grp.linear.heisenberg-group
+annotations:
+  uses_note:
+  - '[[grp.linear.heisenberg-group]].'
+  packaging:
+  - Direct, after an induction on $k$ for the general rule.

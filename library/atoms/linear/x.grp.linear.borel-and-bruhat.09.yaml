@@ -1,0 +1,25 @@
+id: x.grp.linear.borel-and-bruhat.09
+kind: problem
+cluster: linear
+status: draft
+body: |-
+  The following argument proves, with no matrices, that for every $n \ge 1$
+
+  $$I_n(x) := \sum_{w \in S_n} x^{\ell(w)} = \prod_{i=1}^{n} (1 + x + \dots + x^{i-1}).$$
+
+  One step is missing. Supply it, with its proof.
+
+  > The proof is by induction on $n$; $I_1(x) = 1$. Let $n \ge 2$. Write $w \in S_n$ as the list $w(1), \dots, w(n)$. Removing the value $n$ from the list leaves a list of $1, \dots, n-1$, that is, an element $w' \in S_{n-1}$; let $k \in \lbrace 0, \dots, n-1 \rbrace$ be the number of entries standing to the right of $n$ in the list of $w$. Then $w \mapsto (w', k)$ is a bijection from $S_n$ to $S_{n-1} \times \lbrace 0, \dots, n-1 \rbrace$, since $n$ can be put back in exactly one way with $k$ entries to its right.
+  >
+  > [Missing step.]
+  >
+  > Hence $I_n(x) = \sum_{w'} \sum_{k=0}^{n-1} x^{\ell(w') + k} = I_{n-1}(x)\,(1 + x + \dots + x^{n-1})$, and the formula follows from the induction hypothesis.
+source:
+  path: lessons/groups/linear/08-borel-and-bruhat.md
+  first: 1021
+  last: 1046
+task:
+  level: 2
+  marking: rule
+  form: fill-step
+references: []

@@ -1,0 +1,15 @@
+id: grp.foundations.false-commutative-implies-associative.witness
+kind: witness
+cluster: foundations
+status: draft
+body: |-
+  The mean $m(a, b) = (a + b)/2$ on $\mathbb{Q}$ is commutative, because $a + b = b + a$. But $m(m(0, 0), 4) = m(0, 4) = 2$, while $m(0, m(0, 4)) = m(0, 2) = 1$. A second witness, on $\mathbb{Z}$: $a \ast b = \lvert a - b \rvert$ is commutative, and $(1 \ast 2) \ast 3 = 1 \ast 3 = 2$, while $1 \ast (2 \ast 3) = 1 \ast 1 = 0$.
+
+  *Where the argument fails.* Commutativity swaps the two factors of one product; it never moves a bracket. From $(a \ast b) \ast c$ it reaches $c \ast (a \ast b)$, $(b \ast a) \ast c$ and $c \ast (b \ast a)$, and in all four $c$ is multiplied by the product of $a$ and $b$, while in $a \ast (b \ast c)$ the element $a$ is multiplied by the product of $b$ and $c$. The converse fails as well: composition of maps is associative and not commutative ([[grp.foundations.eg-maps-of-a-set-under-composition]]).
+source:
+  path: lessons/groups/foundations/01-binary-operations.md
+  first: 395
+  last: 403
+refutes: grp.foundations.false-commutative-implies-associative
+references:
+- grp.foundations.eg-maps-of-a-set-under-composition

@@ -1,0 +1,204 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.actions.transitive-and-regular",
+    "title": "Transitive, free and regular actions, and the orbit equation",
+    "cluster": "grp.actions",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.actions.action",
+        "reason": "Every statement is about an action, and every proof uses its two axioms, e·x = x and (gh)·x = g·(h·x)."
+      },
+      {
+        "id": "grp.actions.fixed-points",
+        "reason": "The orbit equation counts the set X^G of fixed points of the action defined there."
+      },
+      {
+        "id": "grp.actions.kernel-is-intersection-of-stabilisers",
+        "reason": "Faithfulness is a condition on the kernel; Proof A of the abelian theorem writes the kernel as the intersection of the stabilisers, and several false statements and exercises compute a kernel that way."
+      },
+      {
+        "id": "grp.actions.orbit",
+        "reason": "Transitivity is defined there as having a single orbit; this lesson restates it with its consequences."
+      },
+      {
+        "id": "grp.actions.orbits-partition",
+        "reason": "The proof of the orbit equation and the proof that every action is a disjoint union of transitive ones both start from the fact that the orbits partition the set."
+      },
+      {
+        "id": "grp.actions.stabiliser",
+        "reason": "Free and regular actions are defined by their stabilisers, and a fixed point is a point whose stabiliser is the whole group."
+      },
+      {
+        "id": "grp.actions.transporter-is-coset",
+        "reason": "Proof B of the criteria for regularity reads the fibres of the orbit map off this lemma."
+      },
+      {
+        "id": "grp.actions.orbit-stabiliser",
+        "reason": "The count for transitive actions, the orbit equation and Proof B of the theorem on normal subgroups each replace the size of an orbit by the index of a stabiliser."
+      },
+      {
+        "id": "grp.actions.stabilisers-conjugate",
+        "reason": "The stabilisers of a transitive action form one conjugacy class of subgroups because of it; Proof A of the criteria and Proof A of the abelian theorem use it."
+      },
+      {
+        "id": "grp.cosets.index",
+        "reason": "The count for transitive actions and the orbit equation are stated with indices of stabilisers."
+      },
+      {
+        "id": "grp.cosets.lagrange",
+        "reason": "The finite forms of the count for transitive actions and of the orbit equation turn an index into a quotient of orders through the orbit–stabiliser theorem, which uses it."
+      },
+      {
+        "id": "grp.cosets.normal-subgroup",
+        "reason": "The theorem on the orbits of a normal subgroup uses gNg^{-1} = N in both proofs, and Proof A of the abelian theorem uses that a normal stabiliser equals each of its conjugates."
+      },
+      {
+        "id": "grp.zoo.d4",
+        "reason": "The worked example and Exercises 1 and 9 use the eight symmetries of a square, written as permutations of its corners."
+      }
+    ],
+    "techniques": [
+      "tech.restrict-the-action-to-a-subgroup",
+      "tech.use-orbits-of-a-normal-subgroup-as-blocks",
+      "tech.compare-sizes-to-force-equality",
+      "tech.act-on-itself-by-translation",
+      "tech.fibres-are-cosets",
+      "tech.orbit-sizes-divide-the-order"
+    ],
+    "connections": [
+      {
+        "from": "grp.actions.class-equation",
+        "rel": "specialises",
+        "to": "grp.actions.orbit-equation",
+        "reason": "The class equation is the orbit equation for a group acting on itself by conjugation, where the fixed points are the central elements and each index is that of a centraliser."
+      },
+      {
+        "from": "grp.actions.fixed-point-congruence",
+        "rel": "uses",
+        "to": "grp.actions.orbit-equation",
+        "reason": "When a p-group acts, every index in the second sum of the orbit equation is a positive power of p, so reducing the equation modulo p gives the congruence."
+      },
+      {
+        "from": "grp.actions.eg-left-regular-action",
+        "rel": "illuminates",
+        "to": "grp.permutations.cayley",
+        "reason": "Cayley's embedding of G in the symmetric group on G is the permutation representation of the action of G on itself by left multiplication, and it is injective because that action is free."
+      },
+      {
+        "from": "grp.actions.regular-criteria",
+        "rel": "specialises",
+        "to": "grp.actions.transitive-is-coset-action",
+        "reason": "A regular action is a transitive action whose stabiliser is trivial, so it is equivalent to the action of G on the cosets of the trivial subgroup, that is on G by left multiplication; the orbit map of criterion (c) is the bijection that realises this."
+      },
+      {
+        "from": "grp.actions.false-faithful-transitive-is-regular",
+        "rel": "contrasts-with",
+        "to": "grp.actions.abelian-faithful-transitive-is-regular",
+        "reason": "S_3 acting on three points is faithful and transitive and not regular, so the hypothesis that the group is abelian cannot be dropped."
+      },
+      {
+        "from": "grp.actions.normal-subgroup-orbits-equal-size",
+        "rel": "illuminates",
+        "to": "grp.permutations.primitive-group",
+        "reason": "Proof A shows that a transitive group permutes the orbits of a normal subgroup among themselves, so those orbits form a system of blocks; in a primitive group they must be single points or the whole set."
+      },
+      {
+        "from": "grp.actions.orbit-equation",
+        "rel": "uses",
+        "to": "grp.actions.orbit-stabiliser",
+        "reason": "The orbit equation is the partition of the set into orbits, with the size of each orbit written as the index of a stabiliser."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/transitive_and_regular.py"
+      ],
+      "attack": {
+        "date": "2026-12-04",
+        "objections": 13,
+        "open": 0
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 67,
+      "last": 79,
+      "text": "# Transitive, free and regular actions, and the orbit equation\n\nThroughout, $G$ is a group with identity $e$ acting on a set $X$ on the left, so that $e \\cdot x = x$ and $(gh) \\cdot x = g \\cdot (h \\cdot x)$ for all $g, h \\in G$ and $x \\in X$ ([[grp.actions.action]]). The orbit of $x$ is $G \\cdot x$ and its stabiliser is $G_x$ ([[grp.actions.orbit]], [[grp.actions.stabiliser]]). As in [[grp.actions.permutation-representation]], the *kernel* of the action is the set of elements of $G$ that fix every point of $X$, which is the intersection of all the stabilisers $G_x$ ([[grp.actions.kernel-is-intersection-of-stabilisers]]); and the action is *faithful* if its kernel is $\\lbrace e \\rbrace$.\n\nThe square is labelled as in the lesson on orbit–stabiliser: its corners are $1, 2, 3, 4$ anticlockwise, $r = (1\\,2\\,3\\,4)$ is the quarter turn anticlockwise and $s = (2\\,4)$ is the reflection in the diagonal through corners $1$ and $3$. The eight symmetries are\n\n$$e,\\quad r,\\quad r^2 = (1\\,3)(2\\,4),\\quad r^3 = (1\\,4\\,3\\,2),\\quad s = (2\\,4),\\quad rs = (1\\,2)(3\\,4),\\quad r^2 s = (1\\,3),\\quad r^3 s = (1\\,4)(2\\,3).$$\n\nThe reflections $s$ and $r^2 s$ are in the two diagonals; $rs$ and $r^3 s$ are in the two lines through midpoints of opposite sides. Permutations compose from right to left.\n\n## Two cases first"
+    },
+    {
+      "first": 114,
+      "last": 115,
+      "text": "## Statements"
+    },
+    {
+      "first": 182,
+      "last": 183,
+      "text": "## Proofs"
+    },
+    {
+      "first": 334,
+      "last": 335,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 410,
+      "last": 411,
+      "text": "## Exercises"
+    },
+    {
+      "first": 871,
+      "last": 935,
+      "text": "## Techniques in this lesson\n\n**[[tech.restrict-the-action-to-a-subgroup]]: let only a subgroup act.** Each orbit of $G$ breaks into orbits of $H$, and the stabiliser of $x$ in $H$ is $H \\cap G_x$. Used here in both proofs of [[grp.actions.normal-subgroup-orbits-equal-size]] (the subgroup $N$ acting, with $N_x = N \\cap G_x$), in the worked example on pairs of corners (the subgroup $\\langle r^2 \\rangle$), in Exercise 1 (the subgroups of $D_4$ on corners) and in Exercise 16 (the stabiliser of $x$ in $N$ is $N \\cap G_x = \\lbrace e \\rbrace$). Where else: [[grp.sylow.conjugacy]]; [[grp.permutations.class-splitting-in-an]]; [[grp.sylow.counting]].\n\n**[[tech.use-orbits-of-a-normal-subgroup-as-blocks]]: the orbits of a normal subgroup are permuted.** For a transitive group, the orbits of a normal subgroup are carried to one another, so they all have one size and form blocks. Used here in Proof A of [[grp.actions.normal-subgroup-orbits-equal-size]] and in Exercise 13 (a set of prime size has no blocks but points and the whole set). Where else: [[grp.permutations.primitive-group]]; [[grp.linear.iwasawa]]; [[grp.products.wreath-product]].\n\n**[[tech.compare-sizes-to-force-equality]]: prove half and let the count give the rest.** Used here in Proof B of [[grp.actions.regular-criteria]] (a surjection between finite sets of equal size is a bijection), in Exercise 8 (an orbit of $|G|$ points in a set of $|G|$ points), in Exercise 11(c) (a size that divides $p$ and is at least $2$) and in Exercise 12 (an orbit of $24$ vertex–edge pairs among $24$). Where else: [[grp.products.internal-direct-product]]; [[grp.sylow.order-pq]]; [[x.grp.actions.orbit-stabiliser.03]].\n\n**[[tech.act-on-itself-by-translation]]: let the group, or a subgroup, act on its own elements by left multiplication.** The action is free and the orbits of a subgroup are its right cosets. Used here in [[grp.actions.eg-left-regular-action]] and Exercise 10. Where else: [[grp.permutations.cayley]]; [[grp.cosets.lagrange]]; [[grp.sylow.existence]].\n\n**[[tech.fibres-are-cosets]]: the elements with a given effect form a coset.** Used here in Proof B of [[grp.actions.regular-criteria]], where the fibres of the orbit map are the cosets $h G_x$, so the map is injective exactly when $G_x$ is trivial. Where else: [[grp.actions.orbit-stabiliser]]; [[grp.homs.first-isomorphism]]; [[grp.linear.projective-groups]].\n\n**[[tech.orbit-sizes-divide-the-order]]: write the set as a sum of divisors of the group order.** Used here in Exercises 5 and 17, where the orbit equation and arithmetic force or forbid a fixed point. Where else: [[grp.actions.fixed-point-congruence]]; [[grp.actions.class-equation]]; [[grp.sylow.counting]].\n\nExercises 2, 3, 4, 6, 7, 9, 14 and 15 use none of these techniques. Each says so in its solution, with what it uses in their place. [[tech.let-the-group-act]] is not used in this lesson: in every exercise the action is given in the statement, except Exercise 17, where actions on cosets are built only to realise orbit sizes.\n\n## Connections\n\n- **What this lesson uses.** The orbit–stabiliser theorem and the conjugacy of stabilisers along an orbit ([[grp.actions.orbit-stabiliser]], [[grp.actions.stabilisers-conjugate]]), the lemma that the elements carrying $x$ to $y$ form a coset ([[grp.actions.transporter-is-coset]]), and the notion of a normal subgroup ([[grp.cosets.normal-subgroup]]).\n- **What uses it.** The orbit equation is the frame of the class equation ([[grp.actions.class-equation]]), which is the orbit equation for conjugation, and of the fixed-point congruence for $p$-groups ([[grp.actions.fixed-point-congruence]]), which is the orbit equation read modulo $p$. The decomposition into transitive actions reduces the study of all actions to transitive ones, and [[grp.actions.transitive-is-coset-action]] then identifies each transitive action with an action on cosets.\n- **What it specialises.** A regular action is the transitive action whose stabiliser is trivial; by Proof B of [[grp.actions.regular-criteria]] it is the action of $G$ on itself by left multiplication, which is the action behind Cayley's theorem ([[grp.permutations.cayley]]).\n- **What it generalises.** The abelian theorem generalises, by Proof A, to any transitive action whose stabiliser is normal, and so to groups in which every subgroup is normal ([[grp.cosets.dedekind-group]], Exercise 14).\n- **What it illuminates.** The theorem on normal subgroups says that their orbits form blocks, the starting point of [[grp.permutations.primitive-group]].\n- **What it is easily confused with.** Faithful and transitive is not regular ($S_3$ on three points); a normal subgroup of a transitive group need not be transitive (a half turn among rotations of the square); $|X| = |G|$ forces regularity only for transitive actions of finite groups; an abelian group need not act freely unless it acts transitively; the orbits of a subgroup that is not normal can have different sizes. Each is a false statement above or an exercise with a witness.\n\nNo connection was looked for outside group theory.\n\n## Check record\n\n**Attack, round 1.** On 4 December 2026 one attacker, running on the same model as the writer because the stronger attacker model was unavailable, worked from this file and the mathematics only. It re-derived every proof and every solution, and recomputed the concrete claims by hand and with sympy: the tables of the opening pair, the stabilisers and conjugations of the worked example, both orbit equations on pairs of corners, the transitive subgroups of $D_4$, the orbit equation on the $16$ subsets, the ordered pairs for $A_4$ and $D_4$, and the non-representable numbers of Exercise 17. It examined every unit. It raised 10 objections: 2 errors, 1 gap, 2 unclear, 5 nits. It found every statement, every proof and every stated answer correct; both errors were in commentary. All 10 were accepted and fixed. None is open and no unit is disputed.\n\n**The objections, and what was done about each.**\n\n1. [[grp.actions.false-normal-subgroup-of-transitive-is-transitive]], error. \"Where the argument fails\" said that the statement holds only for primitive actions; primitivity is sufficient, not necessary. Fixed: the paragraph now proves that the statement holds for every primitive action, and gives an action that is not primitive for which it also holds, $A_5$ acting on itself by left multiplication, with $30$ blocks of size $2$. The script asserts that action, the simplicity of $A_5$ by normal closures, and the blocks.\n2. [[x.grp.actions.transitive-and-regular.16]], error. \"Where else\" said that part (b) identifies $G$ with a subgroup of the holomorph of $N$, which needs the action to be faithful. Fixed: the sentence now assumes faithfulness, says that in general only the image of $G$ in the group of permutations of $X$ is so identified, and gives the witness $C_2 \\times C_2$ acting on two points through its first factor. The script asserts the witness.\n3. [[grp.actions.normal-subgroup-orbits-equal-size.proof-conjugate-stabilisers-inside-n]], unclear. The comparison of the two proofs said that the stabilisers in $N$ are not one class under conjugation by $N$, which read as \"never\". Fixed: \"not necessarily\", with the witness $N = \\lbrace e, r^2, s, r^2 s \\rbrace$ in $D_4$ on the corners; the script asserts it as an instance.\n4. [[x.grp.actions.transitive-and-regular.12]], unclear. The exercise called a pair (vertex, edge) a *flag*, while a flag of a polyhedron is usually a triple (vertex, edge, face), and \"Where else\" mixed the two. Fixed: the pairs are now called vertex–edge pairs throughout the exercise and in \"Techniques in this lesson\", and \"Where else\" says that the rotation group of each Platonic solid acts regularly on its vertex–edge pairs and that the full symmetry group acts regularly on flags, the usual definition of a regular polyhedron. The answer and the script are unchanged.\n5. [[grp.actions.decomposition-into-transitive-actions.proof-restrict-to-an-orbit]], gap. Statement 4 did not say why the second axiom at $y$ is computed inside one $X_i$. Fixed: the proof now notes that $h \\cdot y$ lies in $X_i$, so $g \\cdot (h \\cdot y)$ is computed by the action on $X_i$.\n6. [[grp.actions.regular-criteria]], nit. The remark after the statement cited one witness for two claims, and it covers only the second. Fixed: the remark now gives a witness for the first, $C_2 = \\lbrace e, (1\\,2) \\rbrace$ on three points, with $G_1$ trivial and $G_3 = C_2$; the script asserts it as an instance.\n7. [[grp.actions.pair-rotations-and-four-group]], nit. \"The product of any two of them is the third\" fails for an element times itself. Fixed: \"any two distinct ones\".\n8. [[grp.actions.transitive-orbit-stabiliser.proof-one-orbit]], nit. Statement 3 cites the orbit equation and the *Uses* line omitted it. Fixed: added.\n9. [[grp.actions.regular-criteria.proof-orbit-map-is-a-bijection]] (the comparison of the two proofs), nit. \"Proof A shows which subgroups occur as stabilisers\" overstated what Proof A does. Fixed: it now says that Proof A uses that the stabilisers are the conjugates of one of them, so that triviality of one spreads to all.\n10. [[x.grp.actions.transitive-and-regular.14]], nit. \"$Q_8$ is a subgroup of $S_8$\" should be \"isomorphic to a subgroup\". Fixed, and the same wording was corrected in [[grp.actions.false-equal-sizes-means-regular]].\n\n**Changed after the attack.** The text of eleven units changed: [[grp.actions.pair-rotations-and-four-group]], [[grp.actions.regular-criteria]], [[grp.actions.transitive-orbit-stabiliser.proof-one-orbit]], [[grp.actions.regular-criteria.proof-orbit-map-is-a-bijection]], [[grp.actions.decomposition-into-transitive-actions.proof-restrict-to-an-orbit]], [[grp.actions.normal-subgroup-orbits-equal-size.proof-conjugate-stabilisers-inside-n]], [[grp.actions.false-normal-subgroup-of-transitive-is-transitive]], [[grp.actions.false-equal-sizes-means-regular]] and Exercises 12, 14 and 16; so did the section \"Techniques in this lesson\". The changed text was re-examined in round 2.\n\n**Attack, round 2.** On 4 December 2026 a second attacker, a fresh agent given this file, the round-1 objections and the list of changed units, worked from the mathematics only. It re-derived every changed unit and recomputed their concrete claims, by hand and with a script: the permutations $rs$, $r^2 s$, $r^3 s$; the normality of $\\lbrace e, r^2, s, r^2 s \\rbrace$ in $D_4$ and its stabilisers at corners $1$ and $2$; the blocks of $A_5$; the witness $C_2 \\times C_2$; the counts of vertex–edge pairs and of flags; the labelling and conjugation of Exercise 16(c). It confirmed that all ten round-1 fixes do what this record says. It raised 3 objections, all nits. All 3 were accepted and fixed. None is open and no unit is disputed.\n\n1. The record of round 1 (\"Changed after the attack\"), nit. It said \"ten units\" and listed eleven. Fixed: \"eleven\".\n2. [[x.grp.actions.transitive-and-regular.12]], nit. \"Where else\" made regularity of the action on flags the definition of a regular polyhedron; the usual definition asks only for transitivity on flags, and freeness follows. Fixed: the sentence now states the definition with transitivity and gives the reason the action is then free (a symmetry fixing a flag fixes four points not in one plane).\n3. [[x.grp.actions.transitive-and-regular.16]], nit. \"Where else\" did not show where faithfulness is used in embedding $G$ in the holomorph of $N$. Fixed: it now names the map and shows that an element of $G_x$ centralising $N$ fixes every point by (b), so faithfulness makes it $e$. The script is unchanged; the new step is argued in the text.\n\n**Changed in round 2.** The text of two units changed: Exercises 12 and 16 (both in \"Where else\"), and this record. The script did not change.\n\n**Script.** `checks/transitive_and_regular.py` asserts the concrete claims of every unit marked `script`:\n\n- the opening pair (the two tables, the group laws of $V$, the element orders that tell $C_4$ from $V$);\n- the worked example on $D_4$ and the corners (orbit, stabilisers of all four corners, kernel, the count, the conjugation $r G_1 r^{-1} = G_2$);\n- the example of $S_3$ acting on itself (regular; no non-identity element has a fixed point);\n- the example on pairs of corners (both orbit equations, with the stabilisers);\n- the witnesses of the five false statements, and the claims of minimality: every faithful transitive action of a group of order less than $6$ is regular (checked over all transitive subgroups of $S_n$ of order less than $6$, $n \\le 5$), and the subgroups of $S_n$ of order $n$ that are not regular, for $n \\le 4$, are exactly the three generated by two disjoint transpositions; and, for the false statement on normal subgroups, that $A_5$ acting on itself is regular, that the normal closure of each of its elements other than $e$ is all of $A_5$, and that the left cosets of a subgroup of order $2$ form $30$ blocks of size $2$;\n- the answers to Exercises 1, 5, 7, 8 (the witness of part (c)), 9, 12 (the cube in coordinates), 14, 15(d), 16 (part (c), and the witness $C_2 \\times C_2$ in \"Where else\") and 17 (for all pairs of primes $p < q$ below $30$, and the remark on $A_4$).\n\nIt also asserts instances only, which do not earn the mark `script`: for Exercises 3 and 4, the symbolic identities that the matrices given are orthogonal or invertible, send $e_1$ (or $\\rho e_1$) to the given vector, multiply like complex numbers, and have the stated stabilisers; for Exercise 8(a) and (b), that every subgroup of $S_n$ of order $n$, $n \\le 4$, is free exactly when it is transitive; for Exercise 10, the orbits of $\\lbrace e, (1\\,2) \\rbrace$ acting on $S_3$; for Exercise 11, the witness of (b), the bijections of (a) on a finite range, and (c) for the subgroups of order $p$ of $S_p$, $p = 2, 3, 5$; for Exercise 13, the case of $D_5$ on five points; for the remark after [[grp.actions.regular-criteria]], its witness on three points; for the comparison after Proof B of [[grp.actions.normal-subgroup-orbits-equal-size]], the witness in $D_4$. The infinite parts of Exercises 3, 4 and 11(a) are argued in the text only."
+    }
+  ],
+  "units": [
+    "grp.actions.pair-rotations-and-four-group",
+    "grp.actions.transitive-action",
+    "grp.actions.transitive-orbit-stabiliser",
+    "grp.actions.free-action",
+    "grp.actions.regular-action",
+    "grp.actions.regular-criteria",
+    "grp.actions.orbit-representatives",
+    "grp.actions.orbit-equation",
+    "grp.actions.decomposition-into-transitive-actions",
+    "grp.actions.abelian-faithful-transitive-is-regular",
+    "grp.actions.normal-subgroup-orbits-equal-size",
+    "grp.actions.transitive-orbit-stabiliser.proof-one-orbit",
+    "grp.actions.regular-criteria.proof-conjugate-stabilisers",
+    "grp.actions.regular-criteria.proof-orbit-map-is-a-bijection",
+    "grp.actions.orbit-equation.proof-sum-over-orbits",
+    "grp.actions.decomposition-into-transitive-actions.proof-restrict-to-an-orbit",
+    "grp.actions.abelian-faithful-transitive-is-regular.proof-stabiliser-equals-kernel",
+    "grp.actions.abelian-faithful-transitive-is-regular.proof-commute-and-move",
+    "grp.actions.normal-subgroup-orbits-equal-size.proof-translate-an-orbit",
+    "grp.actions.normal-subgroup-orbits-equal-size.proof-conjugate-stabilisers-inside-n",
+    "grp.actions.eg-six-questions-about-one-action",
+    "grp.actions.eg-left-regular-action",
+    "grp.actions.eg-free-not-transitive",
+    "grp.actions.eg-pairs-of-corners",
+    "grp.actions.false-faithful-transitive-is-regular",
+    "grp.actions.false-abelian-faithful-is-free",
+    "grp.actions.false-normal-subgroup-of-transitive-is-transitive",
+    "grp.actions.false-equal-sizes-means-regular",
+    "grp.actions.false-subgroup-orbits-equal-size",
+    "x.grp.actions.transitive-and-regular.01",
+    "x.grp.actions.transitive-and-regular.02",
+    "x.grp.actions.transitive-and-regular.03",
+    "x.grp.actions.transitive-and-regular.04",
+    "x.grp.actions.transitive-and-regular.05",
+    "x.grp.actions.transitive-and-regular.06",
+    "x.grp.actions.transitive-and-regular.07",
+    "x.grp.actions.transitive-and-regular.08",
+    "x.grp.actions.transitive-and-regular.09",
+    "x.grp.actions.transitive-and-regular.10",
+    "x.grp.actions.transitive-and-regular.11",
+    "x.grp.actions.transitive-and-regular.12",
+    "x.grp.actions.transitive-and-regular.13",
+    "x.grp.actions.transitive-and-regular.14",
+    "x.grp.actions.transitive-and-regular.15",
+    "x.grp.actions.transitive-and-regular.16",
+    "x.grp.actions.transitive-and-regular.17"
+  ]
+}

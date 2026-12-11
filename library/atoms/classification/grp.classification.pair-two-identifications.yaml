@@ -1,0 +1,35 @@
+id: grp.classification.pair-two-identifications
+kind: comparison
+cluster: classification
+status: draft
+body: |-
+  **Two unknown groups, each named from one fact.**
+
+  *Case 1.* A group $G$ of order $8$ is not cyclic and has exactly one element of order $2$. The groups of order $8$ are $C_8$, $C_4 \times C_2$, $C_2^3$, $D_4$ and $Q_8$ ([[grp.classification.order-8]]). Count the elements of order $2$ in each: $C_8$ has $1$ (the element $4$ of $\mathbb{Z}/8$); $C_4 \times C_2$ has $3$ (the non-identity elements of $\lbrace 0, 2 \rbrace \times \lbrace 0, 1 \rbrace$); $C_2^3$ has $7$; $D_4$ has $5$ ($r^2$ and the four reflections); $Q_8$ has $1$ ($a^2$). Two groups have exactly one, and of those only $Q_8$ is not cyclic. So $G \cong Q_8$.
+
+  *Case 2.* A group $G$ of order $12$ has class equation $12 = 1 + 3 + 4 + 4$. The groups of order $12$ are $C_{12}$, $C_6 \times C_2$, $A_4$, $D_6$ and $\mathrm{Dic}_3$ ([[grp.classification.order-12]]). The two abelian ones have twelve classes of size $1$. In $D_6$ the element $r^3$ commutes with $r$ and with $s$ (since $s r^3 s^{-1} = r^{-3} = r^3$), and in $\mathrm{Dic}_3$ the element $a^3 = b^2$ commutes with $a$ and with $b$; so each has at least two classes of size $1$. The class equation $1 + 3 + 4 + 4$ has only one. In $A_4$ the three double transpositions form one class and the eight $3$-cycles form two classes of four ([[grp.zoo.a4]]), which is $1 + 3 + 4 + 4$. So $G \cong A_4$.
+
+  **Prompt.** Each identification used one fact about $G$. What else did it need? Could the fact of Case 1 have named the group if $G$ had been of order $16$?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  Neither identification built anything inside $G$. Each needed two things besides the fact given: a complete list of the groups of that order, and the value of the fact on every group of the list. The fact then rules out all candidates but one, and completeness of the list says that $G$ must be the one left. Without completeness the argument proves nothing: a group missing from the list could share the fact.
+
+  The second need is as real as the first. The fact "not cyclic, one element of order $2$" picks out one group of order $8$ only because it happens to separate $Q_8$ from the rest.
+
+  At order $16$ the fact of Case 1 still names a group, but not by this route. A group of order $16$ is a $2$-group, and a $2$-group with only one element of order $2$, that is with only one subgroup of order $2$, is cyclic or generalised quaternion ([[grp.pgroups.unique-subgroup-of-order-p]]). So a non-cyclic group of order $16$ with one element of order $2$ is the generalised quaternion group $Q_{16}$ ([[grp.zoo.dicn]]), whose order statistics are $2{:}1,\ 4{:}10,\ 8{:}4$. That identification comes from a theorem about $p$-groups, not from running through a list. Other facts of the same kind fail at order $16$: "three elements of order $2$ and twelve of order $4$" holds in $C_4 \times C_4$ and in $C_2 \times Q_8$, which are not isomorphic ([[grp.classification.false-order-statistics-complete]]), and in a third group, $C_4 \rtimes C_4$ ([[grp.classification.false-statistics-and-class-equation-complete]]). So counts of elements by order do not always name a group of order $16$. This lesson shows that up to order $15$ they always do.
+
+  </details>
+source:
+  path: lessons/groups/classification/07-list-up-to-15.md
+  first: 122
+  last: 141
+references:
+- grp.classification.false-order-statistics-complete
+- grp.classification.false-statistics-and-class-equation-complete
+- grp.classification.order-12
+- grp.classification.order-8
+- grp.pgroups.unique-subgroup-of-order-p
+- grp.zoo.a4
+- grp.zoo.dicn

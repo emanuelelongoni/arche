@@ -1,0 +1,53 @@
+id: grp.actions.class-size-is-centraliser-index.proof-cosets-of-the-centraliser-directly
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof B of the class-size theorem: the chain of equivalences, by hand.**
+
+  *Idea.* Two elements conjugate $a$ to the same place exactly when one followed by the inverse of the other commutes with $a$.
+
+  Let $x, y \in G$. Multiply the equation $x a x^{-1} = y a y^{-1}$ on the left by $y^{-1}$ and on the right by $x$; multiply the result on the left by $y$ and on the right by $x^{-1}$ to go back. So
+
+  $$x a x^{-1} = y a y^{-1} \iff y^{-1} x a = a y^{-1} x \iff y^{-1} x \in C_G(a) .$$
+
+  Two left cosets $xC$ and $yC$ of a subgroup $C$ are equal exactly when $y^{-1} x \in C$ ([[grp.cosets.coset]]). That completes the chain.
+
+  Now define $\psi(xC) = x a x^{-1}$ on left cosets of $C = C_G(a)$. Read from right to left, the chain says that $xC = yC$ forces $x a x^{-1} = y a y^{-1}$, so $\psi$ does not depend on the element chosen to name the coset. Read from left to right, it says $\psi$ is injective. Every element of $\mathrm{cl}(a)$ is $x a x^{-1} = \psi(xC)$ for some $x$, so $\psi$ is surjective. The number of left cosets of $C$ is $[G : C]$ by definition ([[grp.cosets.index]]), so $|\mathrm{cl}(a)| = [G : C]$. If $G$ is finite, Lagrange's theorem ([[grp.cosets.lagrange]]) gives $[G : C] = |G| / |C|$, a divisor of $|G|$. $\blacksquare$
+source:
+  path: lessons/groups/actions/06-class-equation.md
+  first: 255
+  last: 272
+cited_uses:
+- atom: grp.cosets.coset
+  citation: '[[grp.cosets.coset]], [[grp.cosets.index]], [[grp.cosets.lagrange]].'
+- atom: grp.cosets.index
+  citation: '[[grp.cosets.coset]], [[grp.cosets.index]], [[grp.cosets.lagrange]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.cosets.coset]], [[grp.cosets.index]], [[grp.cosets.lagrange]].'
+legacy_target: grp.actions.class-size-is-centraliser-index
+references:
+- grp.cosets.coset
+- grp.cosets.index
+- grp.cosets.lagrange
+annotations:
+  uses_note:
+  - '[[grp.cosets.coset]], [[grp.cosets.index]], [[grp.cosets.lagrange]].'
+  packaging:
+  - 'Direct: an explicit bijection.'
+steps:
+- id: centraliser
+  output: Two conjugates agree exactly when the quotient of their conjugators centralises a.
+- id: bijection
+  output: The cosets of the centraliser correspond bijectively to the conjugates of a.
+  after:
+  - centraliser
+  technique: tech.identify-image-with-coset-space
+- id: index
+  output: The class has cardinality [G:C_G(a)].
+  after:
+  - bijection
+- id: finite
+  output: When G is finite, Lagrange gives the quotient of the two orders.
+  after:
+  - index

@@ -1,0 +1,27 @@
+id: grp.foundations.eg-exponents-of-small-groups
+kind: example
+cluster: foundations
+status: draft
+body: |-
+  **Example (exponents of some small groups).** By part 3 of [[grp.foundations.exponent-and-element-orders]], the exponent of a finite group is the least common multiple of the orders of its elements. Here $V_4$ is the Klein four-group, $Q_8$ the quaternion group, $D_4$ the group of the eight symmetries of a square, and $\mathbb{Z}/4 \times \mathbb{Z}/6$ the group of pairs $(x, y)$ with $x \in \mathbb{Z}/4$, $y \in \mathbb{Z}/6$ under addition in each entry ([[grp.products.direct-product]]).
+
+  | group | order | orders of elements | exponent | largest order of an element |
+  |---|---|---|---|---|
+  | $V_4$ | $4$ | $1, 2$ | $2$ | $2$ |
+  | $S_3$ | $6$ | $1, 2, 3$ | $6$ | $3$ |
+  | $Q_8$ | $8$ | $1, 2, 4$ | $4$ | $4$ |
+  | $D_4$ | $8$ | $1, 2, 4$ | $4$ | $4$ |
+  | $A_4$ | $12$ | $1, 2, 3$ | $6$ | $3$ |
+  | $S_4$ | $24$ | $1, 2, 3, 4$ | $12$ | $4$ |
+  | $\mathbb{Z}/4 \times \mathbb{Z}/6$ | $24$ | $1, 2, 3, 4, 6, 12$ | $12$ | $12$ |
+  | $A_5$ | $60$ | $1, 2, 3, 5$ | $30$ | $5$ |
+  | $S_5$ | $120$ | $1, 2, 3, 4, 5, 6$ | $60$ | $6$ |
+
+  In every row the exponent divides the order of the group, and the largest order of an element divides the exponent. The exponent can equal the order of the group without the group being cyclic ($S_3$), and it can be much smaller ($V_4$). In $V_4$, $Q_8$, $D_4$ and $\mathbb{Z}/4 \times \mathbb{Z}/6$ some element has order equal to the exponent; in $S_3$, $A_4$, $S_4$, $A_5$ and $S_5$ none has. The two groups of order $24$ have the same exponent. In $\mathbb{Z}/4 \times \mathbb{Z}/6$ the element $(1, 1)$ has order $12$.
+source:
+  path: lessons/groups/foundations/13-coprime-orders.md
+  first: 469
+  last: 485
+references:
+- grp.foundations.exponent-and-element-orders
+- grp.products.direct-product

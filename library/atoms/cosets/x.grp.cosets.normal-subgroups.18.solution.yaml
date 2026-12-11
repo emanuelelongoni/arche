@@ -1,0 +1,45 @@
+id: x.grp.cosets.normal-subgroups.18.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  (a) $D_3$: $\lbrace e \rbrace$, $\langle r \rangle$, $D_3$. $D_4$: $\lbrace e \rbrace$, $\langle r^2 \rangle$, $\langle r \rangle$, $\langle r^2, s \rangle$, $\langle r^2, rs \rangle$, $D_4$ (Exercise 2). $D_5$: $\lbrace e \rbrace$, $\langle r \rangle$, $D_5$. $D_6$: $\lbrace e \rbrace$, $\langle r^3 \rangle$, $\langle r^2 \rangle$, $\langle r \rangle$, $\langle r^2, s \rangle$, $\langle r^2, rs \rangle$, $D_6$.
+
+  (b) Every subgroup of the rotations appears in each list, so compare the counts $3, 6, 3, 7$ with the number $d(n)$ of positive divisors of $n$, which is $2, 3, 2, 4$. They suggest: $d(n) + 1$ normal subgroups when $n$ is odd, and $d(n) + 3$ when $n$ is even.
+
+  (c) Every subgroup of $R = \langle r \rangle$ is normal (Exercise 13(a)), and these are the $d(n)$ subgroups $\langle r^m \rangle$, one for each divisor $m$ of $n$ ([[grp.foundations.subgroups-of-cyclic]]). It remains to find the normal subgroups $N$ that contain a reflection $r^k s$. By [[grp.cosets.eg-classes-of-dn]], $r^j (r^k s) r^{-j} = r^{k + 2j} s$, so $N$ contains $r^{k + 2j} s$ for every $j$.
+
+  *$n$ odd.* Then $2$ is invertible modulo $n$, so $k + 2j$ runs through every residue modulo $n$ and $N$ contains every reflection. Then $N$ contains $(r^{k+1} s)(r^k s) = r^{k+1} r^{-k} s s = r$, using $s r^k = r^{-k} s$. So $N$ contains $r$ and $s$, and $N = D_n$.
+
+  *$n$ even.* Now $k + 2j$ runs through the residues of the same parity as $k$, and $N$ contains $(r^{k+2} s)(r^k s) = r^2$. If $k$ is even, $N$ contains $r^2$ and $s$, so $N \supseteq \langle r^2, s \rangle = \lbrace r^{2i}, r^{2i} s \rbrace$, which has $n$ elements and index $2$. A subgroup of prime index is maximal ([[grp.cosets.prime-index-maximal]]), so $N = \langle r^2, s \rangle$ or $N = D_n$. If $k$ is odd, in the same way $N = \langle r^2, rs \rangle$ or $N = D_n$. Both $\langle r^2, s \rangle$ and $\langle r^2, rs \rangle$ are normal: each is a union of classes, since the class of $r^{2i}$ is $\lbrace r^{2i}, r^{-2i} \rbrace$ and the class of a reflection $r^k s$ is the set of $r^{k'} s$ with $k'$ of the parity of $k$.
+
+  So the normal subgroups are the $d(n)$ subgroups of $R$ and $D_n$ when $n$ is odd, and these together with $\langle r^2, s \rangle$ and $\langle r^2, rs \rangle$ when $n$ is even. None of the extra ones lies in $R$, so the counts are $d(n) + 1$ and $d(n) + 3$. $\blacksquare$
+
+  *What else a reader might find.* For $n$ even one of the subgroups of $R$ is $\langle r^{n/2} \rangle$, which is the centre of $D_n$ ([[grp.zoo.dn-centre]]); for $n$ odd the centre is trivial. The script confirms the counts for $3 \le n \le 12$.
+source:
+  path: lessons/groups/cosets/08-normal-subgroups.md
+  first: 797
+  last: 826
+solves: x.grp.cosets.normal-subgroups.18
+techniques:
+- atom: tech.build-normal-subgroups-from-classes
+  citation: '[[tech.build-normal-subgroups-from-classes]], [[tech.tabulate-and-guess]].'
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.build-normal-subgroups-from-classes]], [[tech.tabulate-and-guess]].'
+references:
+- grp.cosets.eg-classes-of-dn
+- grp.cosets.index-two-normal
+- grp.cosets.prime-index-maximal
+- grp.foundations.subgroups-of-cyclic
+- grp.zoo.dn-centre
+- grp.zoo.dn-normal-subgroups
+- grp.zoo.false-normal-subgroups-of-dn-lie-in-the-rotations
+- tech.build-normal-subgroups-from-classes
+- tech.tabulate-and-guess
+annotations:
+  technique_note:
+  - '[[tech.build-normal-subgroups-from-classes]], [[tech.tabulate-and-guess]].'
+  related_uses:
+  - The result is recorded as [[grp.zoo.dn-normal-subgroups]], and the false belief that every normal
+    subgroup of $D_n$ lies in the rotations is [[grp.zoo.false-normal-subgroups-of-dn-lie-in-the-rotations]].
+    The two extra subgroups for even $n$ have index $2$, as in [[grp.cosets.index-two-normal]].

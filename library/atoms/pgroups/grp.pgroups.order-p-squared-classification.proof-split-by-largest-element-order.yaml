@@ -1,0 +1,54 @@
+id: grp.pgroups.order-p-squared-classification.proof-split-by-largest-element-order
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **First proof of the classification: split by the largest element order.**
+
+  *Idea.* An element of order $p^2$ makes $G$ cyclic. Otherwise two subgroups of order $p$ that meet only in $e$ make $G$ a direct product. The groups on the list are told apart by whether they have an element of order $p^2$.
+
+  *Existence.* $C_{p^2}$, the integers modulo $p^2$ under addition, and $C_p \times C_p$, pairs of integers modulo $p$ added componentwise, are groups of order $p^2$.
+
+  *Every group of order $p^2$ is one of them.* Let $\lvert G \rvert = p^2$. If some $g \in G$ has order $p^2$ then $G = \langle g \rangle$ is cyclic of order $p^2$, and so $G \cong C_{p^2}$ ([[grp.foundations.cyclic-classification]]). If not, choose $H = \langle x \rangle$ and $K = \langle y \rangle$ of order $p$ with $y \notin H$, as in Case 2 of Proof C; then $H \cap K = \lbrace e \rbrace$ and $HK = G$ by the same count. Here $G$ is abelian by [[grp.pgroups.order-p-squared]], so $H$ and $K$ are normal without further argument, and [[grp.products.internal-direct-product]] gives $G \cong H \times K \cong C_p \times C_p$.
+
+  *No group is both.* $C_{p^2}$ has an element of order $p^2$, namely $1$. In $C_p \times C_p$ every element satisfies $p \cdot (a, b) = (pa, pb) = (0, 0)$, so no element has order $p^2$. An isomorphism preserves the order of each element, so the two groups are not isomorphic. The same argument shows that $G \cong C_{p^2}$ exactly when $G$ has an element of order $p^2$.
+
+  *The count of elements of order $p$.* In $C_{p^2}$, written additively, the element $k$ has order $p^2 / \gcd(p^2, k)$ ([[grp.foundations.order-of-power]]), which is $p$ exactly when $p$ divides $k$ and $k \ne 0$; there are $p - 1$ such $k$ modulo $p^2$, namely $p, 2p, \dots, (p-1)p$. In $C_p \times C_p$ every element other than $(0, 0)$ has order $p$, by the computation above, so there are $p^2 - 1$. Since $p - 1 \ne p^2 - 1$, a group of order $p^2$ is isomorphic to $C_{p^2}$ exactly when it has $p - 1$ elements of order $p$, and otherwise it is $C_p \times C_p$, in which every element other than $e$ has order $p$. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/02-order-p-squared.md
+  first: 220
+  last: 235
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.pgroups.order-p-squared]], [[grp.cosets.lagrange]], [[grp.cosets.product-formula]],
+    [[grp.products.internal-direct-product]], [[grp.foundations.cyclic-classification]], [[grp.foundations.order-of-power]].'
+- atom: grp.cosets.product-formula
+  citation: '[[grp.pgroups.order-p-squared]], [[grp.cosets.lagrange]], [[grp.cosets.product-formula]],
+    [[grp.products.internal-direct-product]], [[grp.foundations.cyclic-classification]], [[grp.foundations.order-of-power]].'
+- atom: grp.foundations.cyclic-classification
+  citation: '[[grp.pgroups.order-p-squared]], [[grp.cosets.lagrange]], [[grp.cosets.product-formula]],
+    [[grp.products.internal-direct-product]], [[grp.foundations.cyclic-classification]], [[grp.foundations.order-of-power]].'
+- atom: grp.foundations.order-of-power
+  citation: '[[grp.pgroups.order-p-squared]], [[grp.cosets.lagrange]], [[grp.cosets.product-formula]],
+    [[grp.products.internal-direct-product]], [[grp.foundations.cyclic-classification]], [[grp.foundations.order-of-power]].'
+- atom: grp.pgroups.order-p-squared
+  citation: '[[grp.pgroups.order-p-squared]], [[grp.cosets.lagrange]], [[grp.cosets.product-formula]],
+    [[grp.products.internal-direct-product]], [[grp.foundations.cyclic-classification]], [[grp.foundations.order-of-power]].'
+- atom: grp.products.internal-direct-product
+  citation: '[[grp.pgroups.order-p-squared]], [[grp.cosets.lagrange]], [[grp.cosets.product-formula]],
+    [[grp.products.internal-direct-product]], [[grp.foundations.cyclic-classification]], [[grp.foundations.order-of-power]].'
+legacy_target: grp.pgroups.order-p-squared-classification
+references:
+- grp.cosets.lagrange
+- grp.cosets.product-formula
+- grp.foundations.cyclic-classification
+- grp.foundations.order-of-power
+- grp.pgroups.order-p-squared
+- grp.products.internal-direct-product
+annotations:
+  uses_note:
+  - '[[grp.pgroups.order-p-squared]], [[grp.cosets.lagrange]], [[grp.cosets.product-formula]], [[grp.products.internal-direct-product]],
+    [[grp.foundations.cyclic-classification]], [[grp.foundations.order-of-power]].'
+  packaging:
+  - Existence, completeness by two cases, distinctness by an invariant. The completeness step has the
+    same skeleton as Proof C of the theorem.

@@ -1,0 +1,22 @@
+id: grp.classification.order-8.proof-abelian-then-centre.comparison
+kind: comparison
+cluster: classification
+status: draft
+body: |-
+  **Comparing the proofs.** There are two ideas here, each used once for the main theorem and once for the non-abelian theorem.
+
+  Proof A works from the inside with one parameter. It needs only elementary facts: Lagrange's theorem, that a subgroup of index 2 is normal, the arithmetic of a cyclic group of order 4, for the branch $m = 2$ that a group in which every element squares to $e$ is abelian (part 2 of the dichotomy), and, for the branch $t = 1$, the squaring homomorphism with the count of its kernel and the recognition of an internal direct product. It builds the group around a normal cyclic subgroup of order 4 and ends every branch with relations that fix the table, so it says *how* each group is made. It shows that the three groups with $m = 4$ are told apart by two data, the twist $t$ and, under $t = 3$, the common square $w$; and that in the abelian group $C_4 \times C_2$ the elements outside $\langle a \rangle$ have both squares, $e$ and $a^2$, which is why the branch $t = 1$ does not fork: its count of the kernel of squaring puts exactly two of the four outside elements in the kernel, so the other two square to $a^2$ by step 2, and the example of the case tree lists them. What it hides is what $D_4$ and $Q_8$ have in common beyond the shared twist.
+
+  Proof B works from the centre down. It needs the theorem that a $p$-group has a non-trivial centre and the fact that $G/Z(G)$ is never cyclic and non-trivial, and for the abelian groups it borrows the whole structure theorem. It shows what Proof A hides: $D_4$ and $Q_8$ have centres of order 2, quotients $G/Z(G)$ of order 4 with every square trivial, and the same commutators ($e$ or $z$); they differ only in which cosets of the centre square to $z$, one or three. Proof B does not use the largest order of an element or the fork on the twist; it borrows from Proof A only the naming step, which turns the relations into a table, and the existence of the five groups. Proof A, for its part, never looks at the centre.
+
+  They generalise in different directions. Proof B is the start of the classification of groups of order $p^3$ for every prime $p$ ([[grp.pgroups.order-p-cubed]]): there too the centre of a non-abelian group has order $p$ and the quotient is $C_p \times C_p$. Proof A extends to groups with a cyclic subgroup of index 2. At order 16, for instance, a cyclic subgroup $\langle a \rangle$ of order 8 allows four twists: an outside element $b$ has $b^2 \in \langle a \rangle$, which commutes with $a$, so conjugating twice by $b$ fixes $a$ and the twist must satisfy $t^2 \equiv 1 \pmod 8$, and every odd $t$ does. And the square of an outside element can again take more than one value; the dicyclic groups ([[grp.zoo.dicn]]) continue the branch of $Q_8$.
+source:
+  path: lessons/groups/classification/03-order-8.md
+  first: 265
+  last: 286
+source_proof_group:
+- grp.classification.order-8.proof-largest-element-order
+- grp.classification.order-8.proof-abelian-then-centre
+references:
+- grp.pgroups.order-p-cubed
+- grp.zoo.dicn

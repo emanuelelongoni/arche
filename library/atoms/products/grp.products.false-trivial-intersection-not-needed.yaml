@@ -1,0 +1,21 @@
+id: grp.products.false-trivial-intersection-not-needed
+kind: refuted-claim
+cluster: products
+status: draft
+body: |-
+  **False: "if $N \trianglelefteq G$, $H \le G$ and $NH = G$, then $G \cong N \rtimes_\varphi H$ for the conjugation action" (the hypothesis $N \cap H = \lbrace e \rbrace$ dropped).**
+
+  *Why it is tempting.* Proof A of the recognition theorem shows that $\mu(n, h) = nh$ is a surjective homomorphism without using $N \cap H = \lbrace e \rbrace$, and normality is what makes the action exist.
+source:
+  path: lessons/groups/products/08-internal-semidirect-product.md
+  first: 512
+  last: 520
+references: []
+relations:
+- relation: contrasts-with
+  target: grp.products.false-normal-and-product-suffice
+  reason: Both drop the hypothesis of trivial intersection, one from the semidirect and one from the direct
+    recognition theorem, with the same witness (Q_8 = <i><j>), and they fail differently. Here the multiplication
+    map from N x|_phi H is still a surjective homomorphism and only injectivity is lost, so G is a quotient
+    of N x|_phi H; there the map from H x K is not even a homomorphism, because two normal subgroups that
+    meet in more than the identity need not commute.

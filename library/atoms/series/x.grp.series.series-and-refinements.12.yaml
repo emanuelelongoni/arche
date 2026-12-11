@@ -1,0 +1,32 @@
+id: x.grp.series.series-and-refinements.12
+kind: problem
+cluster: series
+status: draft
+body: |-
+  Let $G = G_0 \ge \cdots \ge G_n = 1$ be a subnormal series of $G$ and let $N \trianglelefteq G$. For each $i$ put $L_i = G_{i+1}(G_i \cap N)$. Show that:
+
+  (a) $L_i$ is a subgroup with $G_{i+1} \trianglelefteq L_i \trianglelefteq G_i$;
+  (b) $L_i / G_{i+1} \cong (G_i \cap N)/(G_{i+1} \cap N)$, the $i$-th factor of the series induced on $N$;
+  (c) $G_i / L_i \cong G_i N / G_{i+1} N$, which is isomorphic to the $i$-th factor of the series induced on $G/N$.
+
+  Deduce that if $G$ is finite, the order of each factor $G_i / G_{i+1}$ is the product of the orders of the $i$-th factors of the series induced on $N$ and on $G/N$.
+source:
+  path: lessons/groups/series/02-series-and-refinements.md
+  first: 740
+  last: 775
+task:
+  level: 3
+  marking: judged
+  form: prove
+references: []
+relations:
+- relation: specialises
+  target: grp.series.schreier-refinement
+  reason: Inserting G_(i+1)(G_i ∩ N) between G_i and G_(i+1) is the refinement that Schreier's theorem
+    builds from the given series and the series G ≥ N ≥ 1, and the two isomorphisms of the exercise are
+    the factor matching of that theorem in this case.
+- relation: specialises
+  target: grp.series.schreier-refinement
+  reason: With K the series G ≥ N ≥ 1 the grid inserts exactly H_(i+1)(H_i ∩ N) between H_i and H_(i+1),
+    the subgroup L_i of that exercise, and the two isomorphisms of the exercise are the matching of the
+    grid.

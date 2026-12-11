@@ -1,0 +1,24 @@
+id: x.grp.extensions.schur-centre-finite-index.03.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  Let $n = [G : Z(G)]$. By [[grp.extensions.derived-exponent-divides-index]], $g^n = e$ for every $g \in G'$. So every element of $G'$ has finite order, and the hypothesis forces $G' = \lbrace e \rbrace$. A group whose derived subgroup is trivial has no non-trivial commutator, so $ab = [a, b]\, ba = ba$ for all $a, b$, and $G$ is abelian.
+
+  Schur's theorem alone gives the same: $G'$ is finite, so each of its elements has finite order.
+source:
+  path: lessons/groups/extensions/07-schur-centre-finite-index.md
+  first: 382
+  last: 397
+solves: x.grp.extensions.schur-centre-finite-index.03
+techniques: []
+references:
+- grp.extensions.derived-exponent-divides-index
+annotations:
+  technique_note:
+  - None from the registry. The solution applies the exponent theorem and the hypothesis directly.
+  related_uses:
+  - The same argument shows that $Z(G)$ has finite index in a torsion-free group only when the index is
+    $1$. Groups like the integer Heisenberg group, which is torsion-free and not abelian, therefore have
+    centre of infinite index; its quotient by $\langle z^m \rangle$ (Exercise 2) has torsion and centre
+    of finite index.

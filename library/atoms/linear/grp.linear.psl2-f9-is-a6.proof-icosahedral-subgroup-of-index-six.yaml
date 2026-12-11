@@ -1,0 +1,57 @@
+id: grp.linear.psl2-f9-is-a6.proof-icosahedral-subgroup-of-index-six
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof B, from the other side: a subgroup of index $6$ in $PSL_2(\mathbb{F}_9)$.**
+
+  *Idea.* A group that is to be $A_6$ needs six things to permute. A subgroup of index $6$ gives them, as its cosets ([[tech.act-on-cosets]]). The subgroup is a copy of $A_5$, found from the presentation of $A_5$ with generators of orders $2$ and $3$ whose product has order $5$ ([[tech.define-on-generators-and-check-relations]]).
+
+  Write $G = PSL_2(\mathbb{F}_9)$, and let $a = t : z \mapsto -1/z$ and $b : z \mapsto z + (1 + i)$, both in $G$.
+
+  *The relations.* $a^2 = e$, and $b^3 = e$ because $3(1 + i) = 0$. The product $ab$ is $z \mapsto -1/(z + 1 + i)$, with matrix $C = \begin{pmatrix} 0 & -1 \\ 1 & 1 + i \end{pmatrix}$ of determinant $1$ and trace $\tau = 1 + i$; $\tau^2 = 2i = -i$. By the Cayley–Hamilton theorem $C^2 = \tau C - I$, and then
+
+  $$C^3 = \tau C^2 - C = (\tau^2 - 1) C - \tau I = -(1 + i)(C + I),$$
+
+  $$C^4 = -(1 + i)(C^2 + C) = -(1 + i)\big( (2 + i) C - I \big) = -C + (1 + i) I, \qquad C^5 = -C^2 + (1 + i) C = -(1+i) C + I + (1 + i) C = I,$$
+
+  using $(1 + i)(2 + i) = 2 + 3i + i^2 = 1$. So $(ab)^5 = e$, and $a$, $b$, $ab$ are not the identity.
+
+  *A subgroup isomorphic to $A_5$.* The group $\langle \alpha, \beta \mid \alpha^2, \beta^3, (\alpha\beta)^5 \rangle$ is isomorphic to $A_5$ ([[grp.free.polyhedral-presentations]], statement 4). By von Dyck's theorem ([[grp.free.von-dyck]]) there is a homomorphism from it to $G$ with $\alpha \mapsto a$, $\beta \mapsto b$; its image is $H = \langle a, b \rangle$. It is not trivial, and $A_5$ is simple ([[grp.permutations.a5-simple]]), so it is injective: $H \cong A_5$, $|H| = 60$, and $[G : H] = 360/60 = 6$.
+
+  *The six cosets.* $G$ is simple ([[grp.linear.psl-simple]], with $n = 2$ and $\mathbb{F}_9$) and has a subgroup of index $6$, so it is isomorphic to a subgroup of $A_6$ ([[grp.actions.simple-group-embeds-in-an]]; the map is the action on the cosets of $H$). Since $|G| = 360 = |A_6|$, that subgroup is $A_6$. $\blacksquare$
+source:
+  path: lessons/groups/linear/11-exceptional-isomorphisms.md
+  first: 539
+  last: 562
+cited_uses:
+- atom: grp.actions.simple-group-embeds-in-an
+  citation: '[[grp.free.polyhedral-presentations]], [[grp.free.von-dyck]], [[grp.permutations.a5-simple]],
+    [[grp.linear.psl-simple]], [[grp.actions.simple-group-embeds-in-an]].'
+- atom: grp.free.polyhedral-presentations
+  citation: '[[grp.free.polyhedral-presentations]], [[grp.free.von-dyck]], [[grp.permutations.a5-simple]],
+    [[grp.linear.psl-simple]], [[grp.actions.simple-group-embeds-in-an]].'
+- atom: grp.free.von-dyck
+  citation: '[[grp.free.polyhedral-presentations]], [[grp.free.von-dyck]], [[grp.permutations.a5-simple]],
+    [[grp.linear.psl-simple]], [[grp.actions.simple-group-embeds-in-an]].'
+- atom: grp.linear.psl-simple
+  citation: '[[grp.free.polyhedral-presentations]], [[grp.free.von-dyck]], [[grp.permutations.a5-simple]],
+    [[grp.linear.psl-simple]], [[grp.actions.simple-group-embeds-in-an]].'
+- atom: grp.permutations.a5-simple
+  citation: '[[grp.free.polyhedral-presentations]], [[grp.free.von-dyck]], [[grp.permutations.a5-simple]],
+    [[grp.linear.psl-simple]], [[grp.actions.simple-group-embeds-in-an]].'
+legacy_target: grp.linear.psl2-f9-is-a6
+references:
+- grp.actions.simple-group-embeds-in-an
+- grp.free.polyhedral-presentations
+- grp.free.von-dyck
+- grp.linear.psl-simple
+- grp.permutations.a5-simple
+- tech.act-on-cosets
+- tech.define-on-generators-and-check-relations
+annotations:
+  uses_note:
+  - '[[grp.free.polyhedral-presentations]], [[grp.free.von-dyck]], [[grp.permutations.a5-simple]], [[grp.linear.psl-simple]],
+    [[grp.actions.simple-group-embeds-in-an]].'
+  packaging:
+  - Direct.

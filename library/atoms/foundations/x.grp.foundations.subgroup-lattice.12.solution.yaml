@@ -1,0 +1,37 @@
+id: x.grp.foundations.subgroup-lattice.12.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  For a residue $\lambda$ and $v \in G$ let $\lambda v$ be the integer multiple $kv$, for any integer $k$ representing $\lambda$: for $k \ge 0$ the sum of $k$ copies of $v$, and for $k < 0$ the negative of $(-k)v$. Since $pv = 0$ for every $v$, the result does not depend on the representative, and $\lambda v$ is also the sum of $k$ copies of $v$ for the representative $k \in \lbrace 0, 1, \dots, p - 1 \rbrace$. With this multiplication by scalars, $G$ is the vector space $\mathbb{F}_p^2$ over the field $\mathbb{F}_p$ of residues modulo $p$. A subgroup is closed under adding an element to itself, so it is closed under multiplication by scalars: the subgroups of $G$ are exactly its subspaces.
+
+  *Every subgroup is $\lbrace 0 \rbrace$, a line, or $G$.* Let $H \ne \lbrace 0 \rbrace$ and choose $v \in H$, $v \ne 0$. The line $\mathbb{F}_p v = \lbrace \lambda v \rbrace$ lies in $H$ and has $p$ elements: if $\lambda v = \mu v$ with $\lambda \ne \mu$, multiplying by the inverse of $\lambda - \mu$ in $\mathbb{F}_p$ gives $v = 0$. If $H$ contains some $w$ outside this line, then $v, w$ are linearly independent: $\alpha v + \beta w = 0$ with $\beta \ne 0$ would put $w$ on the line, and with $\beta = 0$ forces $\alpha = 0$. Two independent vectors in a space of dimension $2$ form a basis, so every element of $G$ is $\alpha v + \beta w \in H$, and $H = G$.
+
+  *Counting the lines.* Each line has $p - 1$ non-zero elements. Two different lines share only $0$: a non-zero vector $u$ on both would span each of them. So the $p^2 - 1$ non-zero elements of $G$ fall into disjoint blocks of $p - 1$, one block for each line, and there are $(p^2 - 1)/(p - 1) = p + 1$ lines. These are the subgroups of order $p$.
+
+  *Diagram.* Call the $p + 1$ lines $L_0, L_1, \dots, L_p$, in any order. $\lbrace 0 \rbrace$ is at the bottom and $G$ at the top; the lines sit between them, none containing another; each line is joined by a segment to $\lbrace 0 \rbrace$ and to $G$, and there are no other segments. In the drawing the dots stand for the lines $L_2, \dots, L_{p-1}$, each joined to $G$ and to $\lbrace 0 \rbrace$ in the same way; for $p = 2$ there are none, and the row is $L_0, L_1, L_2$.
+
+  $$\begin{array}{cccccc} & & G & & & \\ & \diagup & \Big\vert & & \diagdown & \\ L_0 & & L_1 & \cdots & & L_p \\ & \diagdown & \Big\vert & & \diagup & \\ & & \lbrace 0 \rbrace & & & \end{array}$$
+
+  For $p = 2$ this is the diamond of $V_4$ in the pair; for $p = 3$, the four middle subgroups of [[grp.foundations.false-lattice-determines-group]]. $\blacksquare$
+source:
+  path: lessons/groups/foundations/09-subgroup-lattice.md
+  first: 854
+  last: 877
+solves: x.grp.foundations.subgroup-lattice.12
+techniques:
+- atom: tech.do-linear-algebra-over-fp
+  citation: '[[tech.do-linear-algebra-over-fp]].'
+references:
+- grp.foundations.false-lattice-determines-group
+- grp.linear.order-of-gl
+- grp.pgroups.elementary-abelian
+- grp.zoo.elementary-abelian
+- tech.do-linear-algebra-over-fp
+annotations:
+  technique_note:
+  - '[[tech.do-linear-algebra-over-fp]].'
+  related_uses:
+  - '[[grp.pgroups.elementary-abelian]], where every elementary abelian $p$-group is treated as a vector
+    space; the same count of lines, $(p^n - 1)/(p - 1)$ in dimension $n$, is used for [[grp.linear.order-of-gl]]
+    and [[grp.zoo.elementary-abelian]].'

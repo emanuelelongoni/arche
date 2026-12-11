@@ -1,0 +1,22 @@
+id: grp.zoo.a5-classes
+kind: statement
+cluster: zoo
+status: draft
+body: |-
+  **Theorem (the classes of $A_5$).** Let $x = (1\,2\,3\,4\,5)$.
+
+  1. $A_5$ has five conjugacy classes: $\lbrace e \rbrace$; the $15$ double transpositions; the $20$ three-cycles; the $12$ five-cycles conjugate in $A_5$ to $x$; and the $12$ five-cycles conjugate in $A_5$ to $x^2 = (1\,3\,5\,2\,4)$. The class equation reads $60 = 1 + 15 + 20 + 12 + 12$.
+  2. The centralisers in $A_5$ of $(1\,2)(3\,4)$, $(1\,2\,3)$ and $x$ have orders $4$, $3$ and $5$: they are $\lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$, $\langle (1\,2\,3) \rangle$ and $\langle x \rangle$.
+  3. $x$ is conjugate in $A_5$ to $x^{-1} = x^4$ and not to $x^2$ or $x^3$. A permutation $\sigma$ with $\sigma x \sigma^{-1} = x^2$ is odd, for example $(2\,3\,5\,4)$.
+  4. Elements of order $1, 2, 3, 5$ occur $1, 15, 20, 24$ times; there are no others. The centre of $A_5$ is trivial.
+source:
+  path: lessons/groups/zoo/11-a5-and-s5.md
+  first: 223
+  last: 230
+references: []
+relations:
+- relation: specialises
+  target: grp.permutations.class-splitting-in-an
+  reason: The parts of the cycle type 5 are odd and pairwise distinct, and its class splits into two classes
+    of 12; the type 3+1+1 repeats the part 1 and the type 2+2+1 has an even part, and their classes do
+    not split.

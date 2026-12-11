@@ -1,0 +1,22 @@
+id: grp.cosets.eg-similar-matrices
+kind: example
+cluster: cosets
+status: draft
+body: |-
+  **Example (similar matrices are conjugates in $GL_n$).** Let $F$ be a field and $A$ an $n \times n$ matrix over $F$. If the columns of an invertible matrix $Q$ are a basis $v_1, \dots, v_n$ of $F^n$, then $Q^{-1} A Q$ is the matrix of the linear map $v \mapsto Av$ in that basis: its $j$-th column holds the coordinates of $A v_j$. So the matrices of one linear map in two bases are $A$ and $P A P^{-1}$ with $P = Q^{-1}$, and "similar" in linear algebra means "conjugate in $GL_n(F)$" ([[grp.foundations.general-linear-group]]), as long as $A$ itself is invertible.
+
+  For instance, over $\mathbb{Q}$ let $A = \begin{pmatrix} 1 & 1 \\ 0 & 2 \end{pmatrix}$. Then $A v_1 = v_1$ for $v_1 = (1, 0)$ and $A v_2 = 2 v_2$ for $v_2 = (1, 1)$. With $Q = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$, whose columns are $v_1, v_2$, one gets $Q^{-1} A Q = \begin{pmatrix} 1 & 0 \\ 0 & 2 \end{pmatrix}$; equivalently $Q \begin{pmatrix} 1 & 0 \\ 0 & 2 \end{pmatrix} Q^{-1} = A$.
+
+  Conjugate matrices share the determinant, the trace, the characteristic polynomial (and so the eigenvalues) and the order, each for its own reason: $\det(P A P^{-1}) = \det P \det A (\det P)^{-1} = \det A$, and the trace is unchanged because $\operatorname{tr}(XY) = \operatorname{tr}(YX)$ with $X = PA$ and $Y = P^{-1}$. The characteristic polynomial is unchanged, because $\det(tI - P A P^{-1}) = \det\bigl(P (tI - A) P^{-1}\bigr) = \det(tI - A)$ by the same computation as for the determinant, applied to the matrix $tI - A$ with polynomial entries; with it the eigenvalues are unchanged. The order of $A$ in $GL_n(F)$ is unchanged by part 4 of [[grp.cosets.conjugation-preserves-structure]]. (For $n \ge 3$ the determinant and the trace alone do not determine the characteristic polynomial, so this needs its own line.) Properties read off the entries in one basis need not survive: the upper triangular matrix $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ is conjugate to the lower triangular matrix $\begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix}$ (Exercise 17(b)). The script checks the computation above and the invariance of determinant and trace, which for $2 \times 2$ matrices are the coefficients of the characteristic polynomial, for four choices of $P$, and the triangular pair.
+source:
+  path: lessons/groups/cosets/07-conjugation.md
+  first: 384
+  last: 390
+references:
+- grp.cosets.conjugation-preserves-structure
+- grp.foundations.general-linear-group
+relations:
+- relation: specialises
+  target: grp.cosets.conjugate
+  reason: 'Two invertible n × n matrices are similar exactly when they are conjugate in GL_n: B = P A
+    P^{-1} with P invertible.'

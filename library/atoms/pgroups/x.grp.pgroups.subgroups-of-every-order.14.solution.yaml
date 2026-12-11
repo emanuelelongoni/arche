@@ -1,0 +1,44 @@
+id: x.grp.pgroups.subgroups-of-every-order.14.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** Exactly the cyclic groups.
+
+  A cyclic group of order $p^n$ has exactly one subgroup of each order $p^k$, $0 \le k \le n$, and no others ([[grp.foundations.subgroups-of-cyclic]]), all normal: $n + 1$ in all. Conversely, we show by induction on $n$ that a group $G$ of order $p^n$ with exactly $n + 1$ normal subgroups is cyclic. Since $G$ has at least one normal subgroup of each of the $n + 1$ orders ([[grp.pgroups.subgroups-of-every-order]]), "exactly $n + 1$" means exactly one of each order. If $n \le 1$, $G$ has order $1$ or $p$ and is cyclic. Let $n \ge 2$ and let $N$ be the normal subgroup of order $p$.
+
+  *Step 1: every non-trivial normal subgroup $K$ of $G$ contains $N$.* By part 1 of [[grp.pgroups.normal-subgroups-around-a-normal-subgroup]], $K$ contains a normal subgroup of $G$ of order $p$, and the only one is $N$.
+
+  *Step 2: $G/N$ is cyclic.* By the correspondence theorem the normal subgroups of $G/N$ are the $K/N$ with $K$ normal in $G$ and $N \subseteq K$, and $|K/N| = |K|/p$. By step 1 these $K$ are all the normal subgroups of $G$ except $\lbrace e \rbrace$, one of each order $p^1, \dots, p^n$. So $G/N$, of order $p^{n-1}$, has exactly one normal subgroup of each order, $n$ in all, and is cyclic by the induction hypothesis.
+
+  *Step 3: $G$ is abelian.* $N$ is normal of order $p$, so it is central ([[grp.pgroups.normal-of-order-p-central]]). Since $N \subseteq Z(G)$, the rule $gN \mapsto g Z(G)$ is a well-defined homomorphism from $G/N$ onto $G/Z(G)$ ([[grp.homs.third-isomorphism]]). The image of a cyclic group is cyclic, so $G/Z(G)$ is cyclic, and so $G$ is abelian ([[grp.cosets.quotient-by-centre-cyclic]]).
+
+  *Step 4: $G$ is cyclic.* Since $G$ is abelian, all its subgroups are normal, so $N$ is its only subgroup of order $p$. Choose $g$ with $gN$ generating $G/N$. As $n \ge 2$, $G/N$ is not trivial, so $g \notin N$ and $g \ne e$. A power of $g$ has order $p$, so $\langle g \rangle$ contains a subgroup of order $p$, which must be $N$. So $N \subseteq \langle g \rangle$. Every $x \in G$ has $xN = g^m N$ for some $m$, so $x \in g^m N \subseteq \langle g \rangle$. Hence $G = \langle g \rangle$. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/04-subgroups-of-every-order.md
+  first: 652
+  last: 675
+solves: x.grp.pgroups.subgroups-of-every-order.14
+techniques:
+- atom: tech.induct-through-the-centre
+  citation: '[[tech.induct-through-the-centre]], [[tech.rule-out-cyclic-central-quotient]].'
+- atom: tech.rule-out-cyclic-central-quotient
+  citation: '[[tech.induct-through-the-centre]], [[tech.rule-out-cyclic-central-quotient]].'
+references:
+- grp.cosets.quotient-by-centre-cyclic
+- grp.foundations.subgroups-of-cyclic
+- grp.homs.third-isomorphism
+- grp.pgroups.cyclic-iff-one-maximal
+- grp.pgroups.normal-of-order-p-central
+- grp.pgroups.normal-subgroups-around-a-normal-subgroup
+- grp.pgroups.subgroups-of-every-order
+- grp.pgroups.unique-subgroup-of-order-p
+- tech.induct-through-the-centre
+- tech.rule-out-cyclic-central-quotient
+annotations:
+  technique_note:
+  - '[[tech.induct-through-the-centre]], [[tech.rule-out-cyclic-central-quotient]].'
+  related_uses:
+  - 'A $p$-group with exactly one subgroup of order $p$ (normal or not) need not be cyclic: $Q_8$ is the
+    smallest witness, and the full answer is [[grp.pgroups.unique-subgroup-of-order-p]]. A $p$-group with
+    exactly one maximal subgroup is cyclic ([[grp.pgroups.cyclic-iff-one-maximal]]).'

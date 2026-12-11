@@ -1,0 +1,23 @@
+id: tech.pass-through-a-characteristic-subgroup.eg-minimal-normal-is-elementary-abelian
+kind: example
+cluster: techniques
+status: draft
+body: |-
+  **A minimal normal subgroup of a solvable group.** *Serves* [[grp.solvable.minimal-normal-elementary-abelian]].
+
+  Let $G$ be a finite solvable group and $M$ a minimal normal subgroup: $M \ne \lbrace e \rbrace$ is normal in $G$, and no normal subgroup of $G$ lies strictly between $\lbrace e \rbrace$ and $M$. *Then $M$ is elementary abelian: abelian, with every element other than $e$ of the same prime order $p$.* The move is made twice, and each time minimality turns "normal in $G$" into "all or nothing".
+
+  *$M$ is abelian.* The derived subgroup $M'$ is characteristic in $M$ ([[grp.solvable.derived-subgroup-functorial]]), so it is normal in $G$, and it lies in $M$. By minimality $M' = \lbrace e \rbrace$ or $M' = M$. The subgroup $M$ of the solvable group $G$ is solvable ([[grp.solvable.closure-properties]]) and not trivial; if $M' = M$ then every term of the derived series of $M$ would be $M$, and the series would never reach $\lbrace e \rbrace$. So $M' = \lbrace e \rbrace$ and $M$ is abelian.
+
+  *$M$ has prime exponent.* Let $p$ be a prime dividing $|M|$ and let $\Omega = \lbrace x \in M : x^p = e \rbrace$. Because $M$ is abelian, $(xy)^p = x^p y^p$, so $\Omega$ is a subgroup; it contains an element of order $p$ by [[grp.actions.cauchy]], so $\Omega \ne \lbrace e \rbrace$. An automorphism $\alpha$ of $M$ satisfies $\alpha(x)^p = \alpha(x^p)$, so it maps $\Omega$ into $\Omega$: $\Omega$ is characteristic in $M$, hence normal in $G$. By minimality $\Omega = M$.
+
+  In $A_4$ and in $S_4$ the only minimal normal subgroup is $V_4$; in $GL_2(\mathbb{F}_3)$ it is $\lbrace I, -I \rbrace$. Solvability was used once, to rule out $M' = M$, and only through $M$: the argument proves that a minimal normal subgroup $M$ of any finite group is elementary abelian provided $M$ itself is solvable. In $A_5$, which is its own minimal normal subgroup and is not solvable, $M' = M$ is what happens.
+source:
+  path: lessons/techniques/pass-through-a-characteristic-subgroup.md
+  first: 144
+  last: 154
+references:
+- grp.actions.cauchy
+- grp.solvable.closure-properties
+- grp.solvable.derived-subgroup-functorial
+- grp.solvable.minimal-normal-elementary-abelian

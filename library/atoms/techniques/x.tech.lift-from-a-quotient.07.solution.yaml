@@ -1,0 +1,31 @@
+id: x.tech.lift-from-a-quotient.07.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* An index is wanted, and a normal subgroup is to hand: the maximal subgroup $M$ itself. Maximality is a statement about the subgroups above $M$, and those are the subgroups of $G/M$.
+
+  Let $M$ be a maximal subgroup; it is normal by hypothesis. By the correspondence theorem ([[grp.homs.correspondence]]), the subgroups of $G/M$ are the $L/M$ with $M \le L \le G$, and since $M$ is maximal these are only $M/M$ and $G/M$. As $M \ne G$, the group $G/M$ is not trivial, and it has no subgroups other than the trivial one and itself. Take $x \in G/M$ with $x$ not the identity; then $\langle x \rangle$ is not trivial, so $\langle x \rangle = G/M$, and $G/M$ is cyclic. It is not infinite, since $\langle x^2 \rangle$ would then be a third subgroup. So $G/M$ is cyclic of some finite order $q > 1$; if $q$ had a divisor $d$ with $1 < d < q$, then $\langle x^{q/d} \rangle$ would be a subgroup of order $d$, a third subgroup. So $q$ is prime ([[grp.homs.simple-abelian]]), and $[G : M] = \lvert G/M \rvert = q$.
+
+  The converse fails: in $S_3$ the maximal subgroup $\langle (1\,2) \rangle$ has prime index $3$ and is not normal. In $D_4$ all three maximal subgroups are normal, each of index $2$. The statement needs no finiteness.
+source:
+  path: lessons/techniques/lift-from-a-quotient.md
+  first: 344
+  last: 361
+solves: x.tech.lift-from-a-quotient.07
+techniques:
+- atom: tech.lift-from-a-quotient
+  citation: '[[tech.lift-from-a-quotient]].'
+references:
+- grp.cosets.prime-index-maximal
+- grp.homs.correspondence
+- grp.homs.simple-abelian
+- grp.nilpotent.maximal-subgroups-normal
+- tech.lift-from-a-quotient
+- tech.lift-from-a-quotient.eg-maximal-subgroups-of-a-p-group
+annotations:
+  technique_note:
+  - '[[tech.lift-from-a-quotient]].'
+  related_uses:
+  - '[[grp.nilpotent.maximal-subgroups-normal]], where this is applied to nilpotent groups; [[grp.cosets.prime-index-maximal]],
+    a converse direction; [[tech.lift-from-a-quotient.eg-maximal-subgroups-of-a-p-group]].'

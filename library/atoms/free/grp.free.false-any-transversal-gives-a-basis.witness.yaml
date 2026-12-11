@@ -1,0 +1,19 @@
+id: grp.free.false-any-transversal-gives-a-basis.witness
+kind: witness
+cluster: free
+status: draft
+body: |-
+  $F = F(a)$, infinite cyclic, $H = \langle a^2 \rangle$ of index $2$, and $T = \lbrace \epsilon, a^3 \rbrace$. This is a right transversal: $a^3$ is not in $H$. It is not closed under prefixes: $a$ and $a^2$ are prefixes of $a^3$. The Schreier generators are
+
+  $$\gamma(\epsilon, a) = a \cdot (a^3)^{-1} = a^{-2}, \qquad \gamma(a^3, a) = a^4 \cdot \epsilon = a^4 .$$
+
+  They generate $H$, and they are not a free basis of it: $a^4 \cdot a^{-2} \cdot a^{-2} = e$ is a relation between them. (With the Schreier transversal $\lbrace \epsilon, a \rbrace$ the generators are $e$ and $a^2$, and $\lbrace a^2 \rbrace$ is a free basis.)
+
+  *The exact step that fails.* Step (i) of Proof A of [[grp.free.schreier-basis]] survives here, but the generator $\gamma(\epsilon, a)$ is the word $\epsilon \cdot a \cdot (a^3)^{-1}$, which is not reduced as written: step (ii), that $s = \overline{ty}$ does not end with the letter $y$, concluded from "$s = s_0y$ with $s_0 \in T$", and here $s = a^3 = a^2 \cdot a$ with $a^2 \notin T$. The middle letter of the first generator is cancelled inside the generator itself.
+source:
+  path: lessons/groups/free/13-nielsen-schreier.md
+  first: 611
+  last: 623
+refutes: grp.free.false-any-transversal-gives-a-basis
+references:
+- grp.free.schreier-basis

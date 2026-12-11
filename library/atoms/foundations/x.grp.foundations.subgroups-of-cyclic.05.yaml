@@ -1,0 +1,24 @@
+id: x.grp.foundations.subgroups-of-cyclic.05
+kind: problem
+cluster: foundations
+status: draft
+body: |-
+  Let $G = \langle g \rangle$ have order $n$, let $d$ be a positive integer, and let $S_d = \lbrace x \in G : x^d = e \rbrace$. The lines below, put in the right order, prove that every subgroup of $G$ of order $d$ equals $S_d$, so that there is at most one. Two lines do not belong to the proof. Give the order and name the two lines that do not belong.
+
+  1. So $S_d$ has exactly $d$ elements, as many as its subset $H$; hence $H = S_d$.
+  2. Let $H \le G$ have order $d$. Every subgroup of a cyclic group is cyclic, so $H = \langle h \rangle$ with $|h| = d$.
+  3. By Lagrange's theorem, $d$ divides $n$.
+  4. But every element of $G$ is a power of $g$, and among the powers of $g$ exactly $\gcd(d, n)$ satisfy $x^d = e$; so this count, at least $d$, equals $\gcd(d, n)$, which is at most $d$.
+  5. $S_d$ was defined without reference to $H$, so every subgroup of $G$ of order $d$ equals $S_d$.
+  6. Every element of $H$ is a power $h^i$, and $(h^i)^d = (h^d)^i = e$; so $H \subseteq S_d$.
+  7. $S_d$ is closed under products, since $(xy)^d = x^d y^d$ in an abelian group, so $S_d$ is a subgroup.
+  8. Since $H \subseteq S_d$ and $H$ has $d$ elements, $S_d$ has at least $d$ elements.
+source:
+  path: lessons/groups/foundations/11-subgroups-of-cyclic.md
+  first: 598
+  last: 624
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

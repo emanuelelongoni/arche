@@ -1,0 +1,19 @@
+id: grp.cosets.periodic-outside-centre
+kind: statement
+cluster: cosets
+status: draft
+body: |-
+  **Proposition (orders outside the centre control all orders).** Suppose $Z(G) \ne G$. Let $z \in Z(G)$ and let $y$ be an element of $G$ outside $Z(G)$. Then $zy$ and $y^{-1}$ both lie outside $Z(G)$, they commute, and $z = (zy)\, y^{-1}$. Consequently:
+
+  1. If $zy$ and $y$ have finite orders $a$ and $b$, then $z$ has finite order dividing $\operatorname{lcm}(a, b)$.
+  2. If every element outside $Z(G)$ has finite order, then every element of $G$ has finite order: $G$ is *periodic* (also called *torsion*, [[grp.foundations.torsion]]).
+  3. If $n \ge 1$ and $x^n = e$ for every $x$ outside $Z(G)$, then $x^n = e$ for every $x \in G$.
+
+  The hypothesis $Z(G) \ne G$ cannot be dropped: in the abelian group $\mathbb{Z}$ no element lies outside the centre, so the condition in part 2 holds with nothing to check, and $\mathbb{Z}$ is not periodic. Nor can $Z(G)$ be replaced by an arbitrary proper subgroup ([[grp.cosets.false-periodic-outside-a-proper-subgroup]]).
+source:
+  path: lessons/groups/cosets/13-quotient-by-centre.md
+  first: 184
+  last: 192
+references:
+- grp.cosets.false-periodic-outside-a-proper-subgroup
+- grp.foundations.torsion

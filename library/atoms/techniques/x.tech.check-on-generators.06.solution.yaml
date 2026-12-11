@@ -1,0 +1,36 @@
+id: x.tech.check-on-generators.06.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* To show that an element is not in $\langle S \rangle$, find a subgroup that contains $S$ and not the element. In a free group, preimages of subgroups under homomorphisms to small finite groups are an easy supply of subgroups, since homomorphisms out of $F$ can be defined freely.
+
+  **Answer.** False.
+
+  By the universal property of the free group ([[grp.free.universal-property]]) there is a homomorphism $\varphi \colon F \to S_4$ with $\varphi(a) = (1\,2)$ and $\varphi(b) = (1\,2\,3\,4)$. Then $\varphi(a^2) = e$ and $\varphi(b^2) = (1\,3)(2\,4)$. Let $K = \lbrace e, (1\,3)(2\,4) \rbrace$, a subgroup of $S_4$, and let $L = \varphi^{-1}(K)$. $L$ is a subgroup of $F$: if $\varphi(u), \varphi(v) \in K$ then $\varphi(u v^{-1}) = \varphi(u) \varphi(v)^{-1} \in K$, and $e \in L$. It contains $a^2$ and $b^2$, so it contains $\langle a^2, b^2 \rangle$.
+
+  But $\varphi(a b^2 a^{-1}) = (1\,2)(1\,3)(2\,4)(1\,2)^{-1}$, which is obtained by applying $(1\,2)$ to the entries of $(1\,3)(2\,4)$: it is $(2\,3)(1\,4)$, not in $K$. So $a b^2 a^{-1} \notin L$, and so $a b^2 a^{-1} \notin \langle a^2, b^2 \rangle$.
+
+  A second route is by reduced words: every element of $\langle a^2, b^2 \rangle$ has a reduced word in which every maximal block of $a$'s or of $b$'s has even exponent, which is proved by induction on the length of a word in $a^{\pm 2}$, $b^{\pm 2}$; and $a b^2 a^{-1}$ is reduced with blocks of exponent $1$, $2$ and $-1$. That route needs the analysis of cancellation; the route above needs one computation in $S_4$.
+source:
+  path: lessons/techniques/check-on-generators.md
+  first: 387
+  last: 408
+solves: x.tech.check-on-generators.06
+techniques:
+- atom: tech.check-on-generators
+  citation: '[[tech.check-on-generators]], with [[tech.extend-from-a-free-basis]] to define $\varphi$.'
+- atom: tech.extend-from-a-free-basis
+  citation: '[[tech.check-on-generators]], with [[tech.extend-from-a-free-basis]] to define $\varphi$.'
+references:
+- grp.free.reduced-words
+- grp.free.residually-finite
+- grp.free.universal-property
+- tech.check-on-generators
+- tech.extend-from-a-free-basis
+annotations:
+  technique_note:
+  - '[[tech.check-on-generators]], with [[tech.extend-from-a-free-basis]] to define $\varphi$.'
+  related_uses:
+  - '[[grp.free.residually-finite]] separates elements of a free group from the identity by maps to finite
+    groups, in the same spirit; [[grp.free.reduced-words]] supplies the second route.'

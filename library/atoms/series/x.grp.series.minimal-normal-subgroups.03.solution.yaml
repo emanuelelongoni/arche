@@ -1,0 +1,40 @@
+id: x.grp.series.minimal-normal-subgroups.03.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  (a) **True.** A non-trivial normal subgroup of least order is minimal normal ([[grp.series.minimal-normal-subgroup-exists]], part 1).
+
+  (b) **True.** Let $M$ be a minimal normal subgroup of the finite $p$-group $G$. Then $M \cap Z(G) \ne 1$ ([[grp.pgroups.normal-meets-centre]]), so $M \cap Z(G)$ contains an element $z$ of order $p$ (a suitable power of any non-identity element). The subgroup $\langle z \rangle$ is normal in $G$ because $z$ is central, and $1 \ne \langle z \rangle \le M$, so $M = \langle z \rangle$ has order $p$. This is [[grp.pgroups.minimal-normal-order-p]].
+
+  (c) **False.** In $V_4$ the subgroups $\langle a \rangle$ and $\langle b \rangle$ are different minimal normal subgroups, both of order $2$. What is true is that they meet only in $e$.
+
+  (d) **False.** $A_4$ has exactly one minimal normal subgroup, $V_4$, which is not simple.
+
+  (e) **False.** $N = V_4$ is minimal normal in $G = A_4$ and $K = \langle a \rangle$ is minimal normal in $V_4$, but $K$ is not normal in $A_4$: $(1\,2\,3)\, a\, (1\,2\,3)^{-1} = c$.
+
+  (f) **False.** Take $G = A_4$, $M = V_4$ and $H = V_4$. In the group $H = V_4$ the subgroup $\langle a \rangle$ is normal and lies strictly between $1$ and $M$. Passing to a subgroup $H$ shrinks the set of conjugations, so more subgroups of $M$ become normal.
+
+  (g) **True.** Let $S \trianglelefteq G$ be simple. Then $S \ne 1$. If $K \trianglelefteq G$ and $K \le S$, then $K \trianglelefteq S$, so $K = 1$ or $K = S$.
+source:
+  path: lessons/groups/series/08-minimal-normal-subgroups.md
+  first: 640
+  last: 673
+solves: x.grp.series.minimal-normal-subgroups.03
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]] for the witnesses, all inside $A_4$.'
+references:
+- grp.pgroups.minimal-normal-order-p
+- grp.pgroups.normal-meets-centre
+- grp.series.false-minimal-normal-subgroup-is-simple
+- grp.series.false-normality-is-transitive
+- grp.series.minimal-normal-subgroup-exists
+- grp.zoo.false-normal-in-normal-is-normal
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]] for the witnesses, all inside $A_4$.'
+  related_uses:
+  - '[[grp.series.false-minimal-normal-subgroup-is-simple]]; [[grp.zoo.false-normal-in-normal-is-normal]];
+    [[grp.series.false-normality-is-transitive]].'

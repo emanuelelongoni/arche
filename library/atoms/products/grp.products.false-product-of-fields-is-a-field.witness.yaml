@@ -1,0 +1,14 @@
+id: grp.products.false-product-of-fields-is-a-field.witness
+kind: witness
+cluster: products
+status: draft
+body: |-
+  Let $\mathbb{F}_2$ be the field with two elements. In the ring $\mathbb{F}_2 \times \mathbb{F}_2$, the element $(1, 0)$ is not zero, but $(1, 0)(x, y) = (x, 0)$ is never the identity $(1, 1)$, so $(1, 0)$ has no inverse. Worse, $(1, 0)(0, 1) = (0, 0)$: two non-zero elements multiply to zero. It is the smallest witness, as a product of two fields has at least $2 \times 2$ elements. The same happens in $\mathbb{R} \times \mathbb{R}$ and in every product of two non-zero rings.
+
+  *Where the argument fails.* "Every non-zero element has an inverse" is not an equation that holds for all elements: it applies only to elements that are not zero, and a pair can be non-zero while one of its entries is zero. Equations pass to products entry by entry; conditions of this shape do not.
+source:
+  path: lessons/groups/products/01-direct-product.md
+  first: 553
+  last: 561
+refutes: grp.products.false-product-of-fields-is-a-field
+references: []

@@ -1,0 +1,15 @@
+id: grp.linear.false-centre-of-sl-has-order-n.witness
+kind: witness
+cluster: linear
+status: draft
+body: |-
+  $SL_2(\mathbb{F}_2)$: here $-I = I$, and the centre is trivial. $SL_3(\mathbb{F}_3)$: the centre is trivial, as in the pair.
+
+  *Where the argument fails.* The centre is the group of $n$-th roots of $1$ in the field, and a field need not have $n$ of them. In $\mathbb{F}_q$ there are $\gcd(n, q - 1)$, because $\mathbb{F}_q^\ast$ is cyclic of order $q - 1$, a finite subgroup of the multiplicative group of a field being cyclic ([[grp.abelian.finite-subgroup-of-field-cyclic]]); in characteristic $p$, for instance, $a^p = 1$ forces $(a - 1)^p = a^p - 1 = 0$, so $a = 1$.
+source:
+  path: lessons/groups/linear/03-centres-and-projective-groups.md
+  first: 371
+  last: 379
+refutes: grp.linear.false-centre-of-sl-has-order-n
+references:
+- grp.abelian.finite-subgroup-of-field-cyclic

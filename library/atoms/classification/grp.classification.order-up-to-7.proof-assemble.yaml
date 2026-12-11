@@ -1,0 +1,65 @@
+id: grp.classification.order-up-to-7.proof-assemble
+kind: proof
+cluster: classification
+status: draft
+body: |-
+  **Proof of the theorem on the groups of order at most 7.**
+
+  *Idea.* Prime orders need only Lagrange's theorem; orders $4$ and $6$ are the two theorems above; order $1$ is a single group. Distinctness is a comparison of orders and of two invariants.
+
+  *Every group on the list exists.* The trivial group, the cyclic groups $C_n$ (the integers modulo $n$ under addition, [[grp.zoo.cn]]), $V_4 = C_2 \times C_2$ ([[grp.zoo.v4]]) and $S_3$ ([[grp.zoo.s3]]) are groups of the stated orders.
+
+  *Every group of order at most $7$ is on the list.* Let $|G| = n \le 7$.
+
+  - $n = 1$: $G$ is the trivial group.
+  - $n \in \lbrace 2, 3, 5, 7 \rbrace$: $n$ is prime. Take $g \ne e$. Its order divides $n$ ([[grp.cosets.lagrange]]) and is not $1$, so it is $n$; then $\langle g \rangle = G$, and $G \cong C_n$ ([[grp.foundations.cyclic-classification]]).
+  - $n = 4$: $G \cong C_4$ or $V_4$ by [[grp.classification.order-4]].
+  - $n = 6$: $G \cong C_6$ or $S_3$ by [[grp.classification.order-6]].
+
+  *No two on the list are isomorphic.* Isomorphic groups have the same order, so only the two pairs of order $4$ and of order $6$ need checking, and those were separated in the two theorems: $C_4$ has an element of order $4$ and $V_4$ does not; $C_6$ is abelian and $S_3$ is not.
+
+  *Only $S_3$ is non-abelian.* Cyclic groups are abelian, $V_4$ is a direct product of abelian groups, and $S_3$ is not abelian. $\blacksquare$
+
+
+  No proof of the whole theorem by a different idea is given here; the two ideas live in the two theorems for orders $4$ and $6$, and Exercises 5, 8 and 12 give further routes to them.
+source:
+  path: lessons/groups/classification/02-orders-up-to-7.md
+  first: 285
+  last: 307
+cited_uses:
+- atom: grp.classification.order-4
+  citation: '[[grp.cosets.lagrange]], [[grp.foundations.cyclic-classification]], [[grp.classification.order-4]],
+    [[grp.classification.order-6]], [[grp.zoo.cn]], [[grp.zoo.v4]], [[grp.zoo.s3]].'
+- atom: grp.classification.order-6
+  citation: '[[grp.cosets.lagrange]], [[grp.foundations.cyclic-classification]], [[grp.classification.order-4]],
+    [[grp.classification.order-6]], [[grp.zoo.cn]], [[grp.zoo.v4]], [[grp.zoo.s3]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.cosets.lagrange]], [[grp.foundations.cyclic-classification]], [[grp.classification.order-4]],
+    [[grp.classification.order-6]], [[grp.zoo.cn]], [[grp.zoo.v4]], [[grp.zoo.s3]].'
+- atom: grp.foundations.cyclic-classification
+  citation: '[[grp.cosets.lagrange]], [[grp.foundations.cyclic-classification]], [[grp.classification.order-4]],
+    [[grp.classification.order-6]], [[grp.zoo.cn]], [[grp.zoo.v4]], [[grp.zoo.s3]].'
+- atom: grp.zoo.cn
+  citation: '[[grp.cosets.lagrange]], [[grp.foundations.cyclic-classification]], [[grp.classification.order-4]],
+    [[grp.classification.order-6]], [[grp.zoo.cn]], [[grp.zoo.v4]], [[grp.zoo.s3]].'
+- atom: grp.zoo.s3
+  citation: '[[grp.cosets.lagrange]], [[grp.foundations.cyclic-classification]], [[grp.classification.order-4]],
+    [[grp.classification.order-6]], [[grp.zoo.cn]], [[grp.zoo.v4]], [[grp.zoo.s3]].'
+- atom: grp.zoo.v4
+  citation: '[[grp.cosets.lagrange]], [[grp.foundations.cyclic-classification]], [[grp.classification.order-4]],
+    [[grp.classification.order-6]], [[grp.zoo.cn]], [[grp.zoo.v4]], [[grp.zoo.s3]].'
+legacy_target: grp.classification.order-up-to-7
+references:
+- grp.classification.order-4
+- grp.classification.order-6
+- grp.cosets.lagrange
+- grp.foundations.cyclic-classification
+- grp.zoo.cn
+- grp.zoo.s3
+- grp.zoo.v4
+annotations:
+  uses_note:
+  - '[[grp.cosets.lagrange]], [[grp.foundations.cyclic-classification]], [[grp.classification.order-4]],
+    [[grp.classification.order-6]], [[grp.zoo.cn]], [[grp.zoo.v4]], [[grp.zoo.s3]].'
+  packaging:
+  - Direct, by cases on the order; the three claims of a classification proved one at a time.

@@ -1,0 +1,36 @@
+id: x.grp.sylow.counting-elements.02.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  **Answer.** (a) False. (b) False. (c) True. (d) False.
+
+  (a) $63 = 3^2 \cdot 7$. Here $n_7$ divides $9$ and is $1$ modulo $7$; the divisors $1, 3, 9$ leave remainders $1, 3, 2$, so $n_7 = 1$. But $n_3$ divides $7$ and $7 \equiv 1 \pmod 3$, so $n_3 = 7$ is allowed, and it happens. Let $F_{21}$ be the group of maps $x \mapsto ax + b$ modulo $7$ with $a \in \lbrace 1, 2, 4 \rbrace$; it has order $21$ and is not abelian, since $x \mapsto 2x$ and $x \mapsto x + 1$ composed in the two orders give $x \mapsto 2x + 2$ and $x \mapsto 2x + 1$. Then $F_{21} \times C_3$ has order $63$ and is not abelian; it has $n_3 = 7$.
+
+  (b) $D_{10}$, the symmetries of a regular $10$-gon, has order $20 = 2^2 \cdot 5$ and $n_2 = 5$: by [[grp.sylow.sylow-of-dihedral]], with $10 = 2 \cdot 5$, it has $5$ Sylow $2$-subgroups.
+
+  (c) $n_7$ divides $4$ and is $1$ modulo $7$; the divisors $1, 2, 4$ are all less than $8$, so $n_7 = 1$.
+
+  (d) $A_4$ has the normal Sylow $2$-subgroup of double transpositions and is not abelian: $(1\,2\,3)(1\,2)(3\,4) = (1\,3\,4)$ while $(1\,2)(3\,4)(1\,2\,3) = (2\,4\,3)$.
+source:
+  path: lessons/groups/sylow/08-counting-elements.md
+  first: 489
+  last: 518
+solves: x.grp.sylow.counting-elements.02
+techniques:
+- atom: tech.narrow-the-sylow-count
+  citation: '[[tech.narrow-the-sylow-count]], [[tech.search-the-small-groups-first]].'
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.narrow-the-sylow-count]], [[tech.search-the-small-groups-first]].'
+references:
+- grp.sylow.index-below-p
+- grp.sylow.order-pq
+- grp.sylow.sylow-of-dihedral
+- tech.narrow-the-sylow-count
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.narrow-the-sylow-count]], [[tech.search-the-small-groups-first]].'
+  related_uses:
+  - Part (a) is the case $p = 3$, $q = 7$ of the condition $p \mid q - 1$ in Exercise 14, which is the
+    condition under which [[grp.sylow.order-pq]] has a non-abelian group; part (c) is [[grp.sylow.index-below-p]].

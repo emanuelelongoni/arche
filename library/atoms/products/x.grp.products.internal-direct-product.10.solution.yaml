@@ -1,0 +1,31 @@
+id: x.grp.products.internal-direct-product.10.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  Normal subgroups multiply to normal subgroups, so the join of any two of $H$, $K$, $L$ is their product set ([[grp.cosets.normal-intersection-and-product]]), and the product sets permute: $HK = KH$ and so on. We need three intersections to be trivial.
+
+  *$L \cap HK$.* This is the hypothesis.
+
+  *$H \cap KL$.* Let $h = kl$ with $h \in H$, $k \in K$, $l \in L$. Then $l = k^{-1} h \in KH = HK$, so $l \in HK \cap L = \lbrace e \rbrace$. So $h = k \in H \cap K = \lbrace e \rbrace$.
+
+  *$K \cap HL$.* Let $k = hl$. Then $l = h^{-1} k \in HK$, so again $l = e$, and $k = h \in H \cap K = \lbrace e \rbrace$. $\blacksquare$
+
+  So the product $HKL$ is the internal direct product of $H$, $K$ and $L$, by [[grp.products.internal-product-of-many]]; the hypotheses are condition (iii) of that theorem, and the exercise shows directly that (iii) gives independence for three factors.
+source:
+  path: lessons/groups/products/02-internal-direct-product.md
+  first: 701
+  last: 722
+solves: x.grp.products.internal-direct-product.10
+techniques: []
+references:
+- grp.cosets.normal-intersection-and-product
+- grp.products.internal-product-of-many
+- grp.products.unique-representation-iff-trivial-intersection
+annotations:
+  technique_note:
+  - None from the registry. Each intersection is reduced to the hypotheses by solving the equation for
+    the element of $L$.
+  related_uses:
+  - The same "solve for one factor" move proves [[grp.products.unique-representation-iff-trivial-intersection]],
+    and the general form is (iii) ⇒ (i) in [[grp.products.internal-product-of-many]].

@@ -1,0 +1,33 @@
+id: grp.series.dimension-from-jordan-holder.proof-flag-of-spans
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof A of the dimension theorem: a basis is a composition series.**
+
+  *Idea.* A basis gives a chain of spans that drops by one vector at each step. Each step is a one-dimensional quotient, which has no subspaces strictly inside it other than $0$, so the chain is a $K$-composition series; Jordan–Hölder then says its length does not depend on the basis.
+
+  *1.* Each $V_i$ is a subspace, so a $K$-subgroup, normal because $(V, +)$ is abelian. Every element of $V_i$ is $a v_{i+1} + u$ with $a \in K$ and $u \in V_{i+1}$, so $V_i / V_{i+1}$ is spanned by the coset $\bar v = v_{i+1} + V_{i+1}$. This coset is not zero: if $v_{i+1} \in V_{i+1}$, then $v_{i+1}$ would be a linear combination of $v_{i+2}, \dots, v_n$, against the linear independence of the basis. A space $U$ spanned by one non-zero vector $\bar v$ is $K$-simple: it is not $0$, and a non-zero subspace contains some $c \bar v$ with $c \ne 0$, hence $c^{-1}(c \bar v) = \bar v$ and all its multiples, so it is $U$. So every factor is $K$-simple and the series is a $K$-composition series, of length $n$.
+
+  *2.* Let $B$ be a second basis. Suppose first that $B$ has at least $n + 1$ elements, and choose distinct $u_1, \dots, u_{n+1}$ in $B$. Let $U_k$ be the span of $u_{k+1}, \dots, u_{n+1}$. Then $V \ge U_0 > U_1 > \cdots > U_{n+1} = 0$ is a $K$-series of $V$, and each inclusion $U_k > U_{k+1}$ is strict for the reason given in 1, so it has at least $n + 1$ non-trivial factors. That contradicts part 4 of [[grp.series.operator-jordan-holder]], since $V$ has a $K$-composition series of length $n$. So $B$ is finite, with $m$ elements say; by 1 it gives a $K$-composition series of length $m$, and part 3 of the same theorem gives $m = n$. Then $l_K(V) = n$ by definition. $\blacksquare$
+source:
+  path: lessons/groups/series/07-groups-with-operators.md
+  first: 350
+  last: 361
+cited_uses:
+- atom: grp.series.operator-jordan-holder
+  citation: '[[grp.series.special-cases-of-operators]] (part 6), [[grp.series.operator-jordan-holder]]
+    (parts 3 and 4).'
+- atom: grp.series.special-cases-of-operators
+  citation: '[[grp.series.special-cases-of-operators]] (part 6), [[grp.series.operator-jordan-holder]]
+    (parts 3 and 4).'
+legacy_target: grp.series.dimension-from-jordan-holder
+references:
+- grp.series.operator-jordan-holder
+- grp.series.special-cases-of-operators
+annotations:
+  uses_note:
+  - '[[grp.series.special-cases-of-operators]] (part 6), [[grp.series.operator-jordan-holder]] (parts
+    3 and 4).'
+  packaging:
+  - Direct.

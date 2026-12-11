@@ -1,0 +1,43 @@
+id: x.grp.order.order-isomorphism.12.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  By [[grp.order.subgroups-of-cyclic-as-divisors]], $\operatorname{Sub}(C_n) \cong D(n)$, so it is enough to prove $D(m) \cong D(n) \iff E(m) = E(n)$.
+
+  *If.* Suppose $E(m) = E(n)$, with $m = p_1^{a_1} \cdots p_k^{a_k}$ and $n = q_1^{b_1} \cdots q_k^{b_k}$. Equal multisets let the primes be numbered so that $a_i = b_i$ for each $i$. The map $p_1^{e_1} \cdots p_k^{e_k} \mapsto q_1^{e_1} \cdots q_k^{e_k}$ is a bijection $D(m) \to D(n)$, and by [[grp.order.eg-divisors-as-exponent-vectors]] both sides are compared exponent by exponent, so it preserves and reflects divisibility.
+
+  *Only if.* Let $\varphi \colon D(m) \to D(n)$ be an order isomorphism. In $D(n)$ the least element is $1$, and the elements covering $1$ (the atoms) are the primes dividing $n$. For an atom $q$, let $T_q$ be the set of elements $x \ne 1$ such that $q$ is the only atom below $x$. A divisor $x \ne 1$ of $n$ has exactly one prime below it iff it is a power of one prime, so $T_q = \lbrace q, q^2, \dots, q^{b} \rbrace$, where $b$ is the exponent of $q$ in $n$, and $|T_q| = b$. The same holds in $D(m)$. The sets $T_q$ are defined from the order alone, so $\varphi$ carries them across: $\varphi(1) = 1$ (least to least), $\varphi$ maps the atoms of $D(m)$ onto those of $D(n)$ (covers of the least element to covers of the least element), and for $x \ne 1$ the atoms below $\varphi(x)$ are the images of the atoms below $x$ (statement 5 of [[grp.order.isomorphism-invariants]], applied to ${\downarrow} x$). So $\varphi(T_p) = T_{\varphi(p)}$ for each prime $p \mid m$, and $|T_p| = |T_{\varphi(p)}|$ since $\varphi$ is injective. So $p \mapsto \varphi(p)$ is a bijection from the primes of $m$ to the primes of $n$ that keeps the exponent, and $E(m) = E(n)$. $\blacksquare$
+
+  *The six groups.* $E(12) = E(18) = E(20) = \lbrace\!\lbrace 2, 1 \rbrace\!\rbrace$, $E(30) = \lbrace\!\lbrace 1, 1, 1 \rbrace\!\rbrace$, $E(36) = \lbrace\!\lbrace 2, 2 \rbrace\!\rbrace$, $E(8) = \lbrace\!\lbrace 3 \rbrace\!\rbrace$. So $C_{12}$, $C_{18}$, $C_{20}$ have isomorphic subgroup posets, and each of $C_{30}$, $C_{36}$, $C_8$ has a poset isomorphic to none of the others. The set of exponents would not do: $\lbrace 2, 1 \rbrace$ is also the set of exponents of $2^2 \cdot 3 \cdot 5 = 60$, whose multiset $\lbrace\!\lbrace 2, 1, 1 \rbrace\!\rbrace$ differs, and $D(60)$ has $12$ elements.
+source:
+  path: lessons/groups/order/05-order-isomorphism.md
+  first: 789
+  last: 808
+solves: x.grp.order.order-isomorphism.12
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.transport-structure-along-an-isomorphism]], [[tech.distinguish-by-an-invariant]],
+    [[tech.keep-the-multiplicities]].'
+- atom: tech.keep-the-multiplicities
+  citation: '[[tech.transport-structure-along-an-isomorphism]], [[tech.distinguish-by-an-invariant]],
+    [[tech.keep-the-multiplicities]].'
+- atom: tech.transport-structure-along-an-isomorphism
+  citation: '[[tech.transport-structure-along-an-isomorphism]], [[tech.distinguish-by-an-invariant]],
+    [[tech.keep-the-multiplicities]].'
+references:
+- grp.abelian.finite-structure
+- grp.order.boolean-subgroup-lattice
+- grp.order.eg-divisors-as-exponent-vectors
+- grp.order.isomorphism-invariants
+- grp.order.subgroups-of-cyclic-as-divisors
+- tech.distinguish-by-an-invariant
+- tech.keep-the-multiplicities
+- tech.transport-structure-along-an-isomorphism
+annotations:
+  technique_note:
+  - '[[tech.transport-structure-along-an-isomorphism]], [[tech.distinguish-by-an-invariant]], [[tech.keep-the-multiplicities]].'
+  related_uses:
+  - Recovering the structure from the atoms and what lies above each one is also how [[grp.order.boolean-subgroup-lattice]]
+    recognises the cyclic groups of squarefree order. Reading the multiset of exponents is how the finite
+    abelian groups are told apart ([[grp.abelian.finite-structure]]).

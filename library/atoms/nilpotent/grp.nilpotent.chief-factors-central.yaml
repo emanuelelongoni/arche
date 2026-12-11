@@ -1,0 +1,29 @@
+id: grp.nilpotent.chief-factors-central
+kind: statement
+cluster: nilpotent
+status: draft
+body: |-
+  **Theorem (chief factors).** Let $G$ be a finite group. A chief factor $H/K$ of $G$ (so $K < H$ are normal subgroups of $G$ with no normal subgroup of $G$ strictly between them, [[grp.series.chief-series]]) is *central* if $H/K \le Z(G/K)$, that is $[H, G] \le K$. The following are equivalent:
+
+  1. $G$ is nilpotent;
+  2. every chief factor of $G$ is central;
+  3. some chief series of $G$ has all its factors central.
+
+  When they hold, every chief factor of $G$ has prime order. In particular every chief factor of a finite $p$-group is central of order $p$.
+
+  Finiteness is used only to know that chief series exist and that a non-trivial finite group has an element of prime order.
+source:
+  path: lessons/groups/nilpotent/03-p-groups-nilpotent.md
+  first: 197
+  last: 207
+references:
+- grp.series.chief-series
+relations:
+- relation: uses
+  target: grp.series.centraliser-of-a-chief-factor
+  reason: A finite group is nilpotent exactly when the centraliser of every chief factor is the whole
+    group.
+- relation: specialises
+  target: grp.solvable.supersolvable-group
+  reason: A central chief factor has prime order, so a finite nilpotent group, whose chief factors are
+    all central, is supersolvable.

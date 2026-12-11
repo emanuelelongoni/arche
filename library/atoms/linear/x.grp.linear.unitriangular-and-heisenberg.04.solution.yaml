@@ -1,0 +1,32 @@
+id: x.grp.linear.unitriangular-and-heisenberg.04.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **Answer.** (a) The largest order is $q^2$, attained for example by $\lbrace (a, 0, c) \rbrace$. There are exactly $q + 1$ abelian subgroups of order $q^2$, the preimages of the $q + 1$ lines through $0$ in $\mathbb{F}_q^2$ under $(a, b, c) \mapsto (a, b)$, and none of larger order. (b) The matrices $\begin{pmatrix} I_2 & X \\ 0 & I_2 \end{pmatrix}$ with $X$ any $2 \times 2$ matrix over $\mathbb{F}_q$.
+
+  (a) Write $\pi(a, b, c) = (a, b)$ and $Z = \lbrace (0, 0, c) \rbrace$, the kernel of $\pi$ and the centre ([[grp.linear.heisenberg-group]]). The commutator of $g$ and $h$ is $(0, 0, \det(\pi g, \pi h))$, where $\det(v, w)$ is the determinant of the matrix with columns $v, w$. So $g$ and $h$ commute exactly when $\pi g$ and $\pi h$ are linearly dependent.
+
+  Let $S$ be an abelian subgroup. Then $SZ$ is an abelian subgroup too, since $Z$ is central, and it contains the kernel $Z$ of $\pi$, so it is the full preimage of $L = \pi(SZ)$, and $|SZ| = q\, |L|$. Any two vectors of $L$ are linearly dependent. If $L \ne 0$, fix $u \ne 0$ in $L$; every $w \in L$ is a multiple of $u$, so $L$ lies in the line $\mathbb{F}_q u$ and $|L| \le q$. So $|S| \le |SZ| \le q^2$. If $|S| = q^2$, then $S = SZ$ is the preimage of a line. Conversely the preimage of a line through $0$ is a subgroup of order $q \cdot q = q^2$, and it is abelian since any two of its elements have dependent images. Different lines have different preimages. The lines through $0$ in $\mathbb{F}_q^2$ are the $(q^2 - 1)/(q - 1) = q + 1$ points of the projective line. Taking the line spanned by $(1, 0)$ gives $\lbrace (a, 0, c) \rbrace$.
+
+  (b) In block form, $\begin{pmatrix} I & X \\ 0 & I \end{pmatrix}\begin{pmatrix} I & Y \\ 0 & I \end{pmatrix} = \begin{pmatrix} I & X + Y \\ 0 & I \end{pmatrix}$, so these matrices form an abelian subgroup isomorphic to the additive group of $2 \times 2$ matrices, of order $q^4$. They are the elements of $U_4(\mathbb{F}_q)$ with zero entries in places $(1, 2)$ and $(3, 4)$.
+source:
+  path: lessons/groups/linear/05-unitriangular-and-heisenberg.md
+  first: 696
+  last: 720
+solves: x.grp.linear.unitriangular-and-heisenberg.04
+techniques:
+- atom: tech.lift-from-a-quotient
+  citation: '[[tech.lift-from-a-quotient]].'
+references:
+- grp.extensions.central-extension
+- grp.linear.heisenberg-group
+- grp.linear.projective-line-action
+- tech.lift-from-a-quotient
+annotations:
+  technique_note:
+  - '[[tech.lift-from-a-quotient]].'
+  related_uses:
+  - The same bound by a pairing on the quotient by the centre classifies the maximal abelian subgroups
+    of extraspecial groups ([[grp.extensions.central-extension]]). The $q + 1$ lines are the points of
+    the projective line, on which $GL_2(\mathbb{F}_q)$ acts in [[grp.linear.projective-line-action]].

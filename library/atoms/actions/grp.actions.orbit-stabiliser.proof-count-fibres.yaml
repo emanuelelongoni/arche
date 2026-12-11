@@ -1,0 +1,39 @@
+id: grp.actions.orbit-stabiliser.proof-count-fibres
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof B of statement 2: count $G$ by where its elements send $x$.**
+
+  *Idea.* Sort the elements of a finite group $G$ into piles according to the point they send $x$ to, as in the table of Case 1. There is one pile for each point of the orbit, and every pile has $|G_x|$ elements.
+
+  Let $G$ be finite. For each point $y$ of the orbit $G \cdot x$ let $T_y = \lbrace g \in G : g \cdot x = y \rbrace$. Every $g \in G$ lies in exactly one of these sets, namely $T_{g \cdot x}$. So $G$ is the disjoint union of the sets $T_y$ as $y$ runs over the orbit, and
+
+  $$|G| = \sum_{y \in G \cdot x} |T_y| .$$
+
+  Fix $y$ in the orbit and choose $h \in G$ with $h \cdot x = y$. By the lemma [[grp.actions.transporter-is-coset]], $T_y = h G_x$. The map $k \mapsto hk$ from $G_x$ to $h G_x$ is surjective by the definition of $h G_x$ and injective because $hk = hk'$ implies $k = k'$ on multiplying by $h^{-1}$. So $|T_y| = |G_x|$ for every $y$ in the orbit. The sum therefore has $|G \cdot x|$ terms, each equal to $|G_x|$:
+
+  $$|G| = |G \cdot x| \cdot |G_x| . \qquad \blacksquare$$
+source:
+  path: lessons/groups/actions/02-orbit-stabiliser.md
+  first: 200
+  last: 222
+proves: grp.actions.orbit-stabiliser-finite-count
+requires:
+- atom: grp.actions.transporter-is-coset
+  capability: apply
+  reason: Identifies each nonempty fibre as a translate of the stabiliser.
+cited_uses:
+- atom: grp.actions.transporter-is-coset
+  citation: '[[grp.actions.transporter-is-coset]] and nothing else; in particular not [[grp.cosets.lagrange]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.actions.transporter-is-coset]] and nothing else; in particular not [[grp.cosets.lagrange]].'
+scope_review: reconciled
+references:
+- grp.actions.transporter-is-coset
+- grp.cosets.lagrange
+annotations:
+  uses_note:
+  - '[[grp.actions.transporter-is-coset]] and nothing else; in particular not [[grp.cosets.lagrange]].'
+  packaging:
+  - 'Direct: a count of one set, sorted into equal piles.'

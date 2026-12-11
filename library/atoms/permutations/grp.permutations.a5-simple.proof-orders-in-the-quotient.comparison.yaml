@@ -1,0 +1,26 @@
+id: grp.permutations.a5-simple.proof-orders-in-the-quotient.comparison
+kind: comparison
+cluster: permutations
+status: draft
+body: |-
+  **Comparing the three proofs.** These are three different ideas.
+
+  - *What each uses.* Proof A uses the complete list of class sizes of $A_5$, including the fact that the $24$ five-cycles split into two classes of $12$, which is the delicate part of [[grp.permutations.classes-of-a5]]. (The arithmetic gives the same verdict if the $24$ five-cycles are counted as one block, as justified in [[grp.permutations.eg-a5-table-of-class-sums]]: the totals are then $1, 16, 21, 25, 36, 40, 45, 60$, and again only $1$ and $60$ divide $60$. So the verdict does not depend on whether the five-cycles form one class or two classes of equal size. The proof still needs that the $15$ double transpositions form a single class of $A_5$ and that the $20$ three-cycles do.) Proof B uses no class sizes at all: it needs how to conjugate by relabelling, that the $3$-cycles are conjugate in $A_5$, and that they generate. Proof C uses only how many elements have each order, and that no element other than $e$ commutes with everything; it never asks which elements are conjugate.
+  - *What each shows that the others hide.* Proof A shows that simplicity of $A_5$ can be read off from five numbers. Proof B is constructive: from any $x \ne e$ it produces a $3$-cycle. If $x$ is already a $3$-cycle it uses $x$ itself, and otherwise it uses the product of a conjugate of $x$ and $x^{-1}$, and so shows how the whole group is rebuilt from any one of its elements (Exercise 9). Proof C shows how little of $A_5$ is used: any group of order $60$ with $24$ elements of order $5$, $20$ of order $3$, $15$ of order $2$ and trivial centre is simple by the same argument (Exercise 19).
+  - *Which generalises.* Proof B is the one that extends to $A_n$ for every $n \ge 5$: for larger $n$ there are more cycle types to treat, and the same commutator handles them ([[grp.permutations.an-simple]]). Proof A works for each $n$ separately as long as the class sizes are known and the arithmetic happens to leave no candidate, as it does for $n = 6$ and $n = 7$ (Exercise 17); it gives no reason why it should keep working. Proof C is the model for arguments about groups of a given order that are not given as permutation groups ([[grp.sylow.simple-of-order-60]]); for $A_6$ the counting alone no longer finishes (Exercise 17).
+
+  A fourth proof, which sees a non-trivial normal subgroup of $A_5$ as a group that must move every point to every other, is [[grp.permutations.a5-simple.proof-a-normal-subgroup-is-transitive]], in a later lesson.
+source:
+  path: lessons/groups/permutations/10-a5-simple.md
+  first: 310
+  last: 347
+source_proof_group:
+- grp.permutations.a5-simple.proof-add-up-class-sizes
+- grp.permutations.a5-simple.proof-force-a-3-cycle
+- grp.permutations.a5-simple.proof-orders-in-the-quotient
+references:
+- grp.permutations.a5-simple.proof-a-normal-subgroup-is-transitive
+- grp.permutations.an-simple
+- grp.permutations.classes-of-a5
+- grp.permutations.eg-a5-table-of-class-sums
+- grp.sylow.simple-of-order-60

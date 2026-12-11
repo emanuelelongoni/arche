@@ -1,0 +1,35 @@
+id: x.grp.sylow.counting-elements.13.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  Suppose $G$ is simple of order $132$. Then no Sylow subgroup is normal, so no $n_p$ equals $1$.
+
+  *The allowed values.* $n_{11}$ divides $12$ and is $1$ modulo $11$; of $1, 2, 3, 4, 6, 12$ only $1$ and $12$ qualify, so $n_{11} = 12$. $n_3$ divides $44$ and is $1$ modulo $3$; of $1, 2, 4, 11, 22, 44$ the values $1, 4, 22$ qualify, so $n_3 \in \lbrace 4, 22 \rbrace$.
+
+  *Counting.* By [[grp.sylow.elements-of-order-p]], $G$ has $12 \times 10 = 120$ elements of order $11$, leaving $12$. If $n_3 = 22$ there would be $44$ elements of order $3$, too many. So $n_3 = 4$, with $8$ elements of order $3$. Now $120 + 8 = 128 = 132 - 4$ elements have order not a power of $2$, and [[grp.sylow.no-room-for-a-second-sylow]] gives $n_2 = 1$. That contradicts the simplicity of $G$. $\blacksquare$
+
+  The count needed two stages: the first prime alone leaves $12$ elements, which is room for several Sylow $3$- and $2$-subgroups, and only the second prime closes the gap.
+source:
+  path: lessons/groups/sylow/08-counting-elements.md
+  first: 742
+  last: 761
+solves: x.grp.sylow.counting-elements.13
+techniques:
+- atom: tech.count-elements-until-no-room
+  citation: '[[tech.narrow-the-sylow-count]], [[tech.count-elements-until-no-room]].'
+- atom: tech.narrow-the-sylow-count
+  citation: '[[tech.narrow-the-sylow-count]], [[tech.count-elements-until-no-room]].'
+references:
+- grp.sylow.elements-of-order-p
+- grp.sylow.no-room-for-a-second-sylow
+- grp.sylow.no-simple-below-60
+- grp.sylow.order-p2q
+- tech.count-elements-until-no-room
+- tech.narrow-the-sylow-count
+annotations:
+  technique_note:
+  - '[[tech.narrow-the-sylow-count]], [[tech.count-elements-until-no-room]].'
+  related_uses:
+  - '[[grp.sylow.order-p2q]]; [[grp.sylow.no-simple-below-60]], where order $56$ is done the same way;
+    Exercise 4.'

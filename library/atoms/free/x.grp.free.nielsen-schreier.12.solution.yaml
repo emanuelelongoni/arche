@@ -1,0 +1,30 @@
+id: x.grp.free.nielsen-schreier.12.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  Q, V, U, P, Y, S. The lines R and W do not belong.
+
+  (Q) names the candidate. (V) is the assumption to be refuted; $u'$ is the least word of the coset that contains $u$, so $u' \ne u$ gives $u' < u$. (U) places $u'y$ in the coset of $t$, using $Hu' = Hu$. (P) compares it with $t$. (Y) is the contradiction, and (S) the conclusion.
+
+  (R) is false in general: nothing makes $u'y$ a member of $T$; what is true is that $u'y$ lies in a coset whose least word is in $T$. (W) is also false in general: $u'$ may end with $y^{-1}$. That is why (P) speaks of the reduced form and allows it to be shorter.
+source:
+  path: lessons/groups/free/13-nielsen-schreier.md
+  first: 891
+  last: 917
+solves: x.grp.free.nielsen-schreier.12
+techniques:
+- atom: tech.choose-an-extremal-object
+  citation: '[[tech.choose-an-extremal-object]]: the least word of each coset is taken, and a prefix that
+    was not least would give a smaller word.'
+references:
+- grp.free.free-equivalence-by-reduced-form
+- grp.free.schreier-transversal.proof-least-word-in-each-coset
+- tech.choose-an-extremal-object
+annotations:
+  technique_note:
+  - '[[tech.choose-an-extremal-object]]: the least word of each coset is taken, and a prefix that was
+    not least would give a smaller word.'
+  related_uses:
+  - '[[grp.free.schreier-transversal.proof-least-word-in-each-coset]]; [[grp.free.free-equivalence-by-reduced-form]],
+    where the reduced word is the least member of its class.'

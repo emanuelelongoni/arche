@@ -1,0 +1,26 @@
+id: x.grp.solvable.supersolvable-groups.09.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  **Answer.** C, G, D, F, A, E. Lines B and H do not belong.
+
+  C sets up the series. G chooses the index $i$ and needs the series. D uses "the term found in the previous line", $G_{i-1}$, so it follows G. F uses the equation $G = MG_{i-1}$ that D reaches. A refers to "the quotient just obtained", the formula of F. E combines F and A. Line B is false: a maximal subgroup need not be normal (in $S_3$ the subgroup $\langle (1\,2) \rangle$ is maximal and not normal), and the proof does not need it. Line H is false: in $S_3$ with the normal series $S_3 > A_3 > 1$, the maximal subgroup $\langle (1\,2) \rangle$ does not contain $A_3$.
+source:
+  path: lessons/groups/solvable/09-supersolvable-groups.md
+  first: 718
+  last: 742
+solves: x.grp.solvable.supersolvable-groups.09
+techniques:
+- atom: tech.supplement-a-maximal-subgroup
+  citation: '[[tech.supplement-a-maximal-subgroup]].'
+references:
+- grp.solvable.maximal-subgroup-complements-minimal-normal
+- tech.supplement-a-maximal-subgroup
+annotations:
+  technique_note:
+  - '[[tech.supplement-a-maximal-subgroup]].'
+  related_uses:
+  - The same move, $M$ maximal and $N$ normal not inside $M$ give $G = MN$, opens the complement theorem
+    [[grp.solvable.maximal-subgroup-complements-minimal-normal]] in lesson 6. In Exercise 15 it is combined
+    with that theorem to show a minimal normal subgroup lies in every maximal subgroup.

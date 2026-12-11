@@ -1,0 +1,33 @@
+id: grp.order.conjugates-form-antichain.proof-iterate-until-the-identity
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof B of the theorem on a conjugate inside a subgroup: iterate the conjugation.**
+
+  *Idea.* Conjugating $gHg^{-1} \subseteq H$ by $g$ again and again pushes $H$ further inside itself; if $g^n = e$, then conjugation by $g^{-1}$ is conjugation by $g^{n-1}$, which also pushes $H$ inside itself, and that is the reverse inclusion.
+
+  We show $g^kHg^{-k} \subseteq H$ for every $k \ge 0$, by induction on $k$. For $k = 0$ it says $H \subseteq H$. If it holds for $k$, then
+
+  $$g^{k+1}Hg^{-(k+1)} = g\,(g^kHg^{-k})\,g^{-1} \subseteq gHg^{-1} \subseteq H ,$$
+
+  because conjugation by $g$ preserves inclusion.
+
+  *Case (c), $g$ of finite order $n \ge 1$.* Then $g^{-1} = g^{n-1}$, so $g^{-1}Hg = g^{n-1}Hg^{-(n-1)} \subseteq H$, by the claim with $k = n - 1$. Conjugating $g^{-1}Hg \subseteq H$ by $g$ gives $H \subseteq gHg^{-1}$. With the hypothesis, $gHg^{-1} = H$.
+
+  *The last consequence.* If every element of $G$ has finite order, the argument of Proof A for the consequence works with case (c) in place of (a) or (b), for any $H$. $\blacksquare$
+source:
+  path: lessons/groups/order/06-chains-and-antichains.md
+  first: 301
+  last: 320
+cited_uses:
+- atom: grp.foundations.order-of-element
+  citation: '[[grp.foundations.order-of-element]] (only that $g^n = e$ gives $g^{-1} = g^{n-1}$).'
+legacy_target: grp.order.conjugates-form-antichain
+references:
+- grp.foundations.order-of-element
+annotations:
+  uses_note:
+  - '[[grp.foundations.order-of-element]] (only that $g^n = e$ gives $g^{-1} = g^{n-1}$).'
+  packaging:
+  - Induction on $k$, then direct.

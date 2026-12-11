@@ -1,0 +1,20 @@
+id: grp.order.false-subgroup-lattice-modular.witness
+kind: witness
+cluster: order
+status: draft
+body: |-
+  $D_4$, with $H = \langle s \rangle$, $K = \langle rs \rangle$, $L = K_1$, as in the pair: the left side is $\langle s \rangle$ and the right side is $K_1$. The five subgroups $\lbrace e \rbrace$, $\langle s \rangle$, $K_1$, $\langle rs \rangle$, $D_4$ form a sublattice isomorphic to $N_5$, as in the precise form of the pentagon criterion. (This is [[grp.cosets.false-modular-law-for-joins]] in other words.)
+
+  *No smaller witness.* A group of order less than $8$ has order $n \le 7$ with $\Omega(n) \le 2$, so its chains of subgroups have at most three elements ([[grp.order.chain-length-bound]]), and its subgroup lattice is modular by the argument for $S_3$ in [[grp.order.eg-small-groups-sorted]]. Of the groups of order $8$, $C_8$, $C_4 \times C_2$ and $C_2^3$ are abelian and every subgroup of $Q_8$ is normal ([[grp.classification.order-8]]), so $D_4$ is the only witness of order $8$.
+
+  *Where the argument fails.* Replacing $\langle s \rangle \langle rs \rangle$ by the join $\langle s \rangle \vee \langle rs \rangle$. The product has $4$ elements and the join $8$, because $\langle s \rangle$ and $\langle rs \rangle$ do not permute.
+source:
+  path: lessons/groups/order/12-modular-lattice.md
+  first: 704
+  last: 714
+refutes: grp.order.false-subgroup-lattice-modular
+references:
+- grp.classification.order-8
+- grp.cosets.false-modular-law-for-joins
+- grp.order.chain-length-bound
+- grp.order.eg-small-groups-sorted

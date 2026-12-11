@@ -1,0 +1,21 @@
+id: grp.zoo.q8-automorphisms
+kind: statement
+cluster: zoo
+status: draft
+body: |-
+  **Theorem (the automorphisms of $Q_8$).**
+
+  1. For each ordered pair $(x, y)$ of elements of order $4$ with $y \ne \pm x$ there is exactly one automorphism of $Q_8$ with $A \mapsto x$ and $B \mapsto y$, and every automorphism arises in this way. So $\operatorname{Aut}(Q_8)$ has $6 \times 4 = 24$ elements.
+  2. The inner automorphisms are the identity and the three maps that fix one of $A, B, C$ and negate the other two. They form a Klein four-group, isomorphic to $Q_8 / Z(Q_8)$.
+  3. Every automorphism permutes the three subgroups $\langle A \rangle, \langle B \rangle, \langle C \rangle$ of order $4$. This gives a homomorphism from $\operatorname{Aut}(Q_8)$ onto $S_3$ whose kernel is the group of inner automorphisms.
+  4. $\operatorname{Aut}(Q_8) \cong S_4$.
+source:
+  path: lessons/groups/zoo/07-quaternion-group.md
+  first: 185
+  last: 192
+references: []
+relations:
+- relation: uses
+  target: grp.zoo.gl2-f3
+  reason: Proof B realises Q_8 as a normal subgroup of GL_2(F_3), and conjugation gives Aut(Q_8) as GL_2(F_3)
+    modulo its scalars.

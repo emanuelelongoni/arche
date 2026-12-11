@@ -1,0 +1,19 @@
+id: grp.order.eg-centraliser-reverses-order
+kind: example
+cluster: order
+status: draft
+body: '**Example (the centraliser reverses order).** For subgroups $H \le K$ of $G$, an element that commutes
+  with every element of $K$ commutes with every element of $H$, so $C_G(K) \le C_G(H)$: the map $H \mapsto
+  C_G(H)$ is order-reversing on $\operatorname{Sub}(G)$. In $S_3$ it sends $\lbrace e \rbrace \mapsto
+  S_3$, each subgroup of order $2$ to itself, $A_3 \mapsto A_3$ and $S_3 \mapsto \lbrace e \rbrace$, a
+  bijection and an anti-automorphism of $\operatorname{Sub}(S_3)$. In an abelian group such as $V_4$ it
+  sends every subgroup to the whole group, so it is far from injective. That $H \mapsto C_G(H)$ is order-reversing
+  is the first step towards the identity $C_G(C_G(C_G(H))) = C_G(H)$ ([[grp.order.galois-connection]]);
+  the guess $C_G(C_G(H)) = H$ is false ([[grp.order.false-double-centraliser]]).'
+source:
+  path: lessons/groups/order/05-order-isomorphism.md
+  first: 430
+  last: 432
+references:
+- grp.order.false-double-centraliser
+- grp.order.galois-connection

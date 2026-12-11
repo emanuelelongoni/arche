@@ -1,0 +1,32 @@
+id: x.grp.series.indecomposable-groups.08.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Answer.** G, C, F, A, E, B, I. The lines D and H do not belong.
+
+  (G) comes first, as it says. (C) introduces $g$ and the automorphism; (F) names $n$, which (A) uses; (E) uses the conclusion of (A); (B) begins "finally, now that $G = NC$ is known"; (I) collects everything.
+
+  (D) is not needed, and it is false as a deduction: nothing makes $C$ abelian. For $N = S_3 \times 1$ in $G = S_3 \times S_3$, the centraliser is $1 \times S_3$. (H) is a wrong reading of (F): the automorphism induced by $g$ agrees with the one induced by $n$, but $g$ need not equal $n$; they differ by the element $n^{-1}g$ of $C$.
+source:
+  path: lessons/groups/series/11-indecomposable-groups.md
+  first: 856
+  last: 883
+solves: x.grp.series.indecomposable-groups.08
+techniques:
+- atom: tech.act-on-normal-subgroup-by-automorphisms
+  citation: '[[tech.act-on-normal-subgroup-by-automorphisms]]: $G$ acts on $N$ by conjugation, the kernel
+    is $C_G(N)$, and what is known about $\operatorname{Aut}(N)$ (here: it is no larger than $N$ itself
+    can account for) controls the rest of $G$.'
+references:
+- grp.homs.n-over-c
+- grp.products.holomorph-of-complete-group
+- grp.series.complete-normal-subgroup-is-a-direct-factor
+- tech.act-on-normal-subgroup-by-automorphisms
+annotations:
+  technique_note:
+  - '[[tech.act-on-normal-subgroup-by-automorphisms]]: $G$ acts on $N$ by conjugation, the kernel is $C_G(N)$,
+    and what is known about $\operatorname{Aut}(N)$ (here: it is no larger than $N$ itself can account
+    for) controls the rest of $G$.'
+  related_uses:
+  - Proof A of [[grp.series.complete-normal-subgroup-is-a-direct-factor]]; [[grp.homs.n-over-c]]; [[grp.products.holomorph-of-complete-group]].

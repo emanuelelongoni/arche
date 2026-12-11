@@ -1,0 +1,25 @@
+id: grp.homs.extension-closed-class.proof-second-isomorphism
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof A of the theorem on closed classes: $HN$ as an extension of $N$ by a quotient of $H$.**
+
+  *Idea.* Inside $HN$ the subgroup $N$ is normal, and the quotient $HN/N$ is a copy of a quotient of $H$. Both pieces lie in $\mathfrak{X}$, so $HN$ does.
+
+  By the second isomorphism theorem ([[grp.homs.second-isomorphism]]), $HN$ is a subgroup of $G$ (part 1), $N \trianglelefteq HN$ (part 2), $H \cap N \trianglelefteq H$ (part 3), and $HN/N \cong H/(H \cap N)$ (part 4). Since $H \in \mathfrak{X}$, condition (ii) gives $H/(H \cap N) \in \mathfrak{X}$, and condition (i) then gives $HN/N \in \mathfrak{X}$. Now $N \trianglelefteq HN$, $N \in \mathfrak{X}$ and $HN/N \in \mathfrak{X}$, so condition (iii) gives $HN \in \mathfrak{X}$. $\blacksquare$
+source:
+  path: lessons/groups/homomorphisms/12-simple-groups.md
+  first: 377
+  last: 386
+cited_uses:
+- atom: grp.homs.second-isomorphism
+  citation: '[[grp.homs.second-isomorphism]].'
+legacy_target: grp.homs.extension-closed-class
+references:
+- grp.homs.second-isomorphism
+annotations:
+  uses_note:
+  - '[[grp.homs.second-isomorphism]].'
+  packaging:
+  - Direct.

@@ -1,0 +1,35 @@
+id: grp.zoo.dn-minimal-generating-sets.proof-subgroup-generated-by-two-reflections
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof of the theorem on generating sets.**
+
+  *Idea.* For 3, two reflections are two involutions, and their product is a rotation whose order can be read off; the theorem on two involutions then gives the order of the subgroup they generate.
+
+  *1.* A rotation $\rho^k$ has order dividing $n$, and a reflection has order $2$ ([[grp.zoo.dn-normal-form]]). So every element of $D_n$ has order at most $\max(n, 2)$, which is less than $2n$ when $n \ge 2$. A cyclic group of order $2n$ has an element of order $2n$. So $D_n$ is not cyclic for $n \ge 2$; and $D_1$ has order $2$, so it is cyclic.
+
+  *2.* Every element is $\sigma^a\rho^k$, so $\rho$ and $\sigma$ generate. Since $\rho = \sigma \cdot \sigma\rho$, the subgroup $\langle \sigma, \sigma\rho \rangle$ contains $\rho$ and $\sigma$, so it is $D_n$.
+
+  *3.* Let $H = \langle \sigma\rho^i, \sigma\rho^j \rangle$. Both generators have order $2$, and their product is $(\sigma\rho^i)(\sigma\rho^j) = \rho^{j-i}$ by the multiplication rule. The order of $\rho^{j-i}$ in the cyclic group $\langle \rho \rangle$ of order $n$ is $n/\gcd(j - i, n) = n/d$ ([[grp.foundations.order-of-power]]); when $n$ divides $j - i$ this reads $n/n = 1$. By [[grp.zoo.dn-two-involutions]] applied to $H$ with $n/d$ in place of $n$, $|H| = 2n/d$ and $H \cong D_{n/d}$. Finally $H = D_n$ exactly when $2n/d = 2n$, that is $d = 1$. $\blacksquare$
+source:
+  path: lessons/groups/zoo/04-dihedral-groups.md
+  first: 426
+  last: 439
+cited_uses:
+- atom: grp.foundations.order-of-power
+  citation: '[[grp.zoo.dn-normal-form]], [[grp.zoo.dn-two-involutions]], [[grp.foundations.order-of-power]].'
+- atom: grp.zoo.dn-normal-form
+  citation: '[[grp.zoo.dn-normal-form]], [[grp.zoo.dn-two-involutions]], [[grp.foundations.order-of-power]].'
+- atom: grp.zoo.dn-two-involutions
+  citation: '[[grp.zoo.dn-normal-form]], [[grp.zoo.dn-two-involutions]], [[grp.foundations.order-of-power]].'
+legacy_target: grp.zoo.dn-minimal-generating-sets
+references:
+- grp.foundations.order-of-power
+- grp.zoo.dn-normal-form
+- grp.zoo.dn-two-involutions
+annotations:
+  uses_note:
+  - '[[grp.zoo.dn-normal-form]], [[grp.zoo.dn-two-involutions]], [[grp.foundations.order-of-power]].'
+  packaging:
+  - Direct.

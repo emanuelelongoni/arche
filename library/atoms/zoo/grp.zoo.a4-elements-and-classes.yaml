@@ -1,0 +1,25 @@
+id: grp.zoo.a4-elements-and-classes
+kind: statement
+cluster: zoo
+status: draft
+body: |-
+  **Theorem (elements, classes and centre of $A_4$).**
+
+  1. $A_4$ consists of $e$, the three double transpositions $a, b, c$, of order 2, and the eight 3-cycles, of order 3.
+  2. Its conjugacy classes are $\lbrace e \rbrace$, $\lbrace a, b, c \rbrace$, and two classes of four 3-cycles each:
+
+  $$K = \lbrace (1\,2\,3),\ (1\,4\,2),\ (1\,3\,4),\ (2\,4\,3) \rbrace, \qquad K' = \lbrace (1\,3\,2),\ (1\,2\,4),\ (1\,4\,3),\ (2\,3\,4) \rbrace .$$
+
+     $K'$ is the set of inverses of the elements of $K$. Each of $K$ and $K'$ holds exactly one 3-cycle fixing each point.
+  3. $C_{A_4}(a) = V$ and $C_{A_4}(x) = P_4 = \langle x \rangle$; the class equation is $12 = 1 + 3 + 4 + 4$.
+  4. The centre $Z(A_4)$ is trivial.
+source:
+  path: lessons/groups/zoo/09-alternating-group-a4.md
+  first: 163
+  last: 174
+references: []
+relations:
+- relation: specialises
+  target: grp.permutations.class-splitting-in-an
+  reason: The 3-cycles of S_4 have cycle type 3 + 1, whose parts are distinct and odd, so their class
+    splits in A_4 into two of size 4; the double transpositions, of type 2 + 2, do not split.

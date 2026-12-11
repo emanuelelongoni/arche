@@ -1,0 +1,56 @@
+id: grp.solvable.orders-pq-p2q-pqr-solvable.proof-normal-sylow-and-small-quotient
+kind: proof
+cluster: solvable
+status: draft
+body: |-
+  **Proof of the theorem on orders $pq$, $p^2q$ and $pqr$: a normal Sylow subgroup and a smaller quotient.**
+
+  *Idea.* In each case the Sylow theory gives a normal Sylow subgroup. It is a $p$-group, and the quotient has an order of a shape already handled.
+
+  *Repeated primes.* If two or three of the primes coincide, the order is $p^2$ or $p^3$ (a $p$-group, solvable by [[grp.solvable.p-groups-solvable]]) or, for $pqr$ with exactly two equal primes, of the shape $p^2q$ with $p \ne q$. So assume the primes in each shape are distinct.
+
+  *Order $pq$ with $p < q$.* The number $n_q$ divides the index $p$ and is $1$ modulo $q$ ([[grp.sylow.counting]]). Its possible values are $1$ and $p$, and $p$ is not $1$ modulo $q$ because $1 < p < q$. So $n_q = 1$ and the Sylow $q$-subgroup $Q$ is normal ([[grp.sylow.normal-iff-unique]]). $Q$ has order $q$ and $G/Q$ has order $p$; both have prime order, so both are cyclic. By part 3 of [[grp.solvable.closure-properties]], $G$ is solvable.
+
+  *Order $p^2q$ with $p \ne q$.* By [[grp.sylow.order-p2q]], $G$ has a normal Sylow subgroup $P$. Either $|P| = p^2$ and $|G/P| = q$, or $|P| = q$ and $|G/P| = p^2$. In both cases $P$ and $G/P$ are groups of prime power order, solvable by [[grp.solvable.p-groups-solvable]], and $G$ is solvable by part 3 of the closure theorem.
+
+  *Order $pqr$ with $p, q, r$ distinct.* By [[grp.sylow.order-pqr]], $G$ has a normal Sylow subgroup $P$, of prime order. The quotient $G/P$ has order the product of the two other primes, which are distinct, so it is solvable by the case $pq$. $P$ is cyclic. So $G$ is solvable. $\blacksquare$
+
+
+  A second packaging of the same idea: the set of integers of the forms $p^n$ ($n \ge 0$), $pq$, $p^2q$ and $pqr$ (primes arbitrary) contains every divisor of each of its members, and no group with such an order is simple unless it has prime order: a $p$-group of order at least $p^2$ has a non-trivial centre, proper unless the group is abelian, and then a proper non-trivial subgroup; the other orders give a proper normal Sylow subgroup by the Sylow results cited above. The reduction lemma then gives the theorem in one line. The two packagings use the same facts; the second only moves the induction into the lemma.
+source:
+  path: lessons/groups/solvable/05-orders-and-symmetric-groups.md
+  first: 227
+  last: 244
+cited_uses:
+- atom: grp.solvable.closure-properties
+  citation: '[[grp.sylow.counting]], [[grp.sylow.normal-iff-unique]], [[grp.sylow.order-p2q]], [[grp.sylow.order-pqr]],
+    [[grp.solvable.p-groups-solvable]], [[grp.solvable.closure-properties]].'
+- atom: grp.solvable.p-groups-solvable
+  citation: '[[grp.sylow.counting]], [[grp.sylow.normal-iff-unique]], [[grp.sylow.order-p2q]], [[grp.sylow.order-pqr]],
+    [[grp.solvable.p-groups-solvable]], [[grp.solvable.closure-properties]].'
+- atom: grp.sylow.counting
+  citation: '[[grp.sylow.counting]], [[grp.sylow.normal-iff-unique]], [[grp.sylow.order-p2q]], [[grp.sylow.order-pqr]],
+    [[grp.solvable.p-groups-solvable]], [[grp.solvable.closure-properties]].'
+- atom: grp.sylow.normal-iff-unique
+  citation: '[[grp.sylow.counting]], [[grp.sylow.normal-iff-unique]], [[grp.sylow.order-p2q]], [[grp.sylow.order-pqr]],
+    [[grp.solvable.p-groups-solvable]], [[grp.solvable.closure-properties]].'
+- atom: grp.sylow.order-p2q
+  citation: '[[grp.sylow.counting]], [[grp.sylow.normal-iff-unique]], [[grp.sylow.order-p2q]], [[grp.sylow.order-pqr]],
+    [[grp.solvable.p-groups-solvable]], [[grp.solvable.closure-properties]].'
+- atom: grp.sylow.order-pqr
+  citation: '[[grp.sylow.counting]], [[grp.sylow.normal-iff-unique]], [[grp.sylow.order-p2q]], [[grp.sylow.order-pqr]],
+    [[grp.solvable.p-groups-solvable]], [[grp.solvable.closure-properties]].'
+legacy_target: grp.solvable.orders-pq-p2q-pqr-solvable
+references:
+- grp.solvable.closure-properties
+- grp.solvable.p-groups-solvable
+- grp.sylow.counting
+- grp.sylow.normal-iff-unique
+- grp.sylow.order-p2q
+- grp.sylow.order-pqr
+annotations:
+  uses_note:
+  - '[[grp.sylow.counting]], [[grp.sylow.normal-iff-unique]], [[grp.sylow.order-p2q]], [[grp.sylow.order-pqr]],
+    [[grp.solvable.p-groups-solvable]], [[grp.solvable.closure-properties]].'
+  packaging:
+  - Direct, by cases; the case $pqr$ uses the case $pq$.

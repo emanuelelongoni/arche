@@ -1,0 +1,40 @@
+id: x.grp.free.von-dyck.16.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  **Answer.** $18$ for $S_3$, $120$ for $S_4$, $40$ for $Q_8$.
+
+  By [[grp.free.cyclic-and-abelian-presentations]], $\mathbb{Z} \times \mathbb{Z} \cong \langle a, b \mid a b a^{-1} b^{-1} \rangle$, so by [[grp.free.homs-out-of-a-presentation]] the homomorphisms to $G$ match the pairs $(x, y) \in G \times G$ with $x y x^{-1} y^{-1} = e$, that is the commuting pairs.
+
+  Count the commuting pairs by their first entry: for fixed $x$ the second entry ranges over the centraliser $C_G(x)$, so the number is $\sum_{x \in G} \lvert C_G(x) \rvert$. Let $G$ act on itself by conjugation. The orbit of $x$ is its conjugacy class $K_x$ and the stabiliser is $C_G(x)$, so $\lvert C_G(x) \rvert = \lvert G \rvert / \lvert K_x \rvert$ ([[grp.actions.orbit-stabiliser-finite-count]]). Group the sum by conjugacy classes: a class $K$ contributes $\lvert K \rvert$ terms, each equal to $\lvert G \rvert / \lvert K \rvert$, so it contributes $\lvert G \rvert$. With $k$ classes the sum is $\lvert G \rvert \cdot k$. $\blacksquare$
+
+  $S_3$ has $3$ classes (identity, transpositions, $3$-cycles): $6 \cdot 3 = 18$. $S_4$ has $5$, one for each cycle type: $24 \cdot 5 = 120$. $Q_8$ has $5$: $\lbrace I \rbrace$, $\lbrace -I \rbrace$, $\lbrace \pm A \rbrace$, $\lbrace \pm B \rbrace$, $\lbrace \pm C \rbrace$ ([[grp.zoo.q8-classes-and-centre]]): $8 \cdot 5 = 40$.
+source:
+  path: lessons/groups/free/08-von-dyck.md
+  first: 917
+  last: 936
+solves: x.grp.free.von-dyck.16
+techniques:
+- atom: tech.act-by-conjugation-on-elements
+  citation: '[[tech.act-by-conjugation-on-elements]], [[tech.define-on-generators-and-check-relations]].'
+- atom: tech.define-on-generators-and-check-relations
+  citation: '[[tech.act-by-conjugation-on-elements]], [[tech.define-on-generators-and-check-relations]].'
+references:
+- grp.actions.class-equation
+- grp.actions.orbit-counting
+- grp.actions.orbit-stabiliser-finite-count
+- grp.free.cyclic-and-abelian-presentations
+- grp.free.homs-out-of-a-presentation
+- grp.zoo.d4-elements-and-classes
+- grp.zoo.q8-classes-and-centre
+- tech.act-by-conjugation-on-elements
+- tech.define-on-generators-and-check-relations
+annotations:
+  technique_note:
+  - '[[tech.act-by-conjugation-on-elements]], [[tech.define-on-generators-and-check-relations]].'
+  related_uses:
+  - The same sum, divided by $\lvert G \rvert$, is the count of orbits in [[grp.actions.orbit-counting]]
+    for the conjugation action. $D_4$ also has $5$ classes and so also $40$ homomorphisms from $\mathbb{Z}
+    \times \mathbb{Z}$ ([[grp.zoo.d4-elements-and-classes]]), so this count does not separate $D_4$ from
+    $Q_8$. Commuting pairs reappear in the class equation, [[grp.actions.class-equation]].

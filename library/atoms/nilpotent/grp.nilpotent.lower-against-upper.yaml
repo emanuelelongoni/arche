@@ -1,0 +1,20 @@
+id: grp.nilpotent.lower-against-upper
+kind: statement
+cluster: nilpotent
+status: draft
+body: |-
+  **Theorem (the lower series against the upper).** For every group $G$, with the convention $Z_m = 1$ for $m \le 0$, and for all $i \ge 1$ and $j \ge 0$,
+
+  $$[\gamma_i(G), Z_j(G)] \le Z_{j-i}(G) .$$
+
+  So $[\gamma_i, Z_j] \le Z_{j-i}$ when $j \ge i$, and $[\gamma_i, Z_j] = 1$ when $i \ge j$. In particular $[\gamma_i, Z_i] = 1$ for every $i$: the $i$-th term of the lower series centralises the $i$-th term of the upper series. For $i = 2$ this says that $Z_2(G)$ centralises $G'$.
+source:
+  path: lessons/groups/nilpotent/04-commutator-calculus.md
+  first: 208
+  last: 214
+references: []
+relations:
+- relation: generalises
+  target: grp.nilpotent.central-series
+  reason: With j = i it gives that the i-th term of the lower series commutes with the i-th term of the
+    upper series, which is the step from Z_c = G to gamma_{c+1} = 1 in the comparison of the two series.

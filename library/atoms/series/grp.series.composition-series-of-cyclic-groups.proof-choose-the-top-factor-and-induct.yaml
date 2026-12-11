@@ -1,0 +1,32 @@
+id: grp.series.composition-series-of-cyclic-groups.proof-choose-the-top-factor-and-induct
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof B for cyclic groups (the count): choose the top factor, then recurse.**
+
+  *Idea.* The second term of a composition series of $C_n$ is a subgroup of prime index $p$, and what follows is a composition series of $C_{n/p}$. This gives a recursion for the number, and the multinomial coefficient satisfies the same recursion.
+
+  Let $c(n)$ be the number of composition series of $C_n$, and $M(n) = m! / (a_1! \cdots a_k!)$ as in the statement; $c(1) = M(1) = 1$. Let $n > 1$. In a composition series $C_n > G_1 > \cdots$, the factor $C_n / G_1$ is abelian and simple, so it has prime order $p$ by [[grp.homs.simple-abelian]], and $G_1 = U_{n/p}$ by [[grp.foundations.subgroups-of-cyclic]]. The rest of the series is a composition series of $U_{n/p} \cong C_{n/p}$. Conversely, for each prime $p$ dividing $n$, the factor $C_n / U_{n/p}$ has prime order and so is simple, and $U_{n/p}$ followed by any composition series of $U_{n/p}$ is a composition series of $C_n$. Different choices give different series. So
+
+  $$c(n) = \sum_{j=1}^{k} c(n / p_j) .$$
+
+  The numbers $M(n)$ satisfy the same recursion. Dividing $n$ by $p_j$ lowers $a_j$ and $m$ by one, so $M(n / p_j) = M(n) \cdot a_j / m$, and the sum over $j$ is $M(n) \cdot (a_1 + \cdots + a_k)/m = M(n)$. By strong induction on $n$, $c(n) = M(n)$ for every $n$. $\blacksquare$
+source:
+  path: lessons/groups/series/03-composition-series.md
+  first: 341
+  last: 356
+cited_uses:
+- atom: grp.foundations.subgroups-of-cyclic
+  citation: '[[grp.homs.simple-abelian]], [[grp.foundations.subgroups-of-cyclic]].'
+- atom: grp.homs.simple-abelian
+  citation: '[[grp.homs.simple-abelian]], [[grp.foundations.subgroups-of-cyclic]].'
+legacy_target: grp.series.composition-series-of-cyclic-groups
+references:
+- grp.foundations.subgroups-of-cyclic
+- grp.homs.simple-abelian
+annotations:
+  uses_note:
+  - '[[grp.homs.simple-abelian]], [[grp.foundations.subgroups-of-cyclic]].'
+  packaging:
+  - Strong induction on $n$.

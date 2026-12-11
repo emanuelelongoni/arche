@@ -1,0 +1,47 @@
+id: x.grp.series.chain-conditions.09.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  (a) **Exists.** $D_\infty$ ([[grp.series.eg-chain-conditions-in-the-infinite-dihedral-group]]), or $S_3 \times \mathbb{Z}$ (Exercise 1).
+
+  (b) **Exists.** Let $\mu$ be the group of complex numbers $z$ with $z^{2^n} = 1$ for some $n \ge 0$, under multiplication; it is $\mathbb{Z}(2^\infty)$ written multiplicatively ([[grp.abelian.prufer-group]]). Inversion $z \mapsto z^{-1}$ is an automorphism of $\mu$, because $\mu$ is abelian; its square is the identity, and it is not the identity because $i \in \mu$ and $i^{-1} = -i \ne i$. Let $D = \mu \rtimes \langle t \rangle$ be the semidirect product of $\mu$ by a group $\langle t \rangle$ of order $2$ acting by inversion ([[grp.products.semidirect-product]]); identify $\mu$ and $\langle t \rangle$ with subgroups of $D$, so that every element of $D$ is $z$ or $zt$ with $z \in \mu$, and $t z t^{-1} = z^{-1}$.
+
+  - $\mu \trianglelefteq D$ and $D/\mu$ has order $2$. Both satisfy Min, so $D$ satisfies Min (part 1 of [[grp.series.chain-conditions-closure]]).
+  - $D$ does not satisfy Max, because its subgroup $\mu$ does not.
+  - $D$ is not abelian: $t i t^{-1} = -i \ne i$.
+  - The centre of $D$ is $\lbrace 1, -1 \rbrace$. An element $z \in \mu$ commutes with all of $\mu$, and commutes with $t$ exactly when $z^{-1} = z$, that is, $z = \pm 1$. An element $zt$ is not central: $(zt)\, i\, (zt)^{-1} = z\, i^{-1} z^{-1} = -i \ne i$.
+  - Suppose $D \cong B \times F$ with $B$ abelian and $F$ finite. The subgroup $B \times 1$ lies in the centre of $B \times F$ and has finite index $|F|$; as $D$ is infinite, the centre of $B \times F$ is infinite. But the centre of $D$ has order $2$. So there is no such isomorphism.
+
+  (c) **None exists.** A group with Max satisfies Max-n, so every surjective endomorphism of it is injective (part 1 of [[grp.series.endomorphisms-under-chain-conditions]]).
+
+  (d) **None exists.** In an abelian group Max-n and Min-n are Max and Min, and an abelian group with both is finite (Exercise 14 (c), or [[x.grp.order.chains-and-antichains.15]]).
+
+  (e) **None exists.** An injective endomorphism of a group with Min is surjective (part 2 of the same theorem). Injective endomorphisms other than the identity do exist: $z \mapsto z^3$ on $\mu$ is injective, because no element of $\mu$ other than $1$ has order dividing $3$, and it is not the identity because $i^3 = -i$. By the theorem it is an automorphism of $\mu$.
+source:
+  path: lessons/groups/series/10-chain-conditions.md
+  first: 732
+  last: 765
+solves: x.grp.series.chain-conditions.09
+techniques:
+- atom: tech.build-a-semidirect-product
+  citation: '[[tech.build-a-semidirect-product]] in (b); [[tech.test-against-infinite-groups]].'
+- atom: tech.test-against-infinite-groups
+  citation: '[[tech.build-a-semidirect-product]] in (b); [[tech.test-against-infinite-groups]].'
+references:
+- grp.abelian.prufer-group
+- grp.products.semidirect-centre
+- grp.products.semidirect-product
+- grp.series.chain-conditions-closure
+- grp.series.eg-chain-conditions-in-the-infinite-dihedral-group
+- grp.series.endomorphisms-under-chain-conditions
+- grp.zoo.infinite-dihedral
+- tech.build-a-semidirect-product
+- tech.test-against-infinite-groups
+- x.grp.order.chains-and-antichains.15
+annotations:
+  technique_note:
+  - '[[tech.build-a-semidirect-product]] in (b); [[tech.test-against-infinite-groups]].'
+  related_uses:
+  - '[[grp.zoo.infinite-dihedral]] is the construction of (b) with $\mathbb{Z}$ in place of $\mathbb{Z}(2^\infty)$;
+    [[grp.products.semidirect-centre]] computes centres of semidirect products in general.'

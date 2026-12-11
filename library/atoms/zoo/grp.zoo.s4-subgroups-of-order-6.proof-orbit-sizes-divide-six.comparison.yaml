@@ -1,0 +1,29 @@
+id: grp.zoo.s4-subgroups-of-order-6.proof-orbit-sizes-divide-six.comparison
+kind: comparison
+cluster: zoo
+status: draft
+body: '**Comparing the two proofs.** Both find a $3$-cycle with Cauchy''s theorem. Proof A then uses the
+  group structure of $H$ (the index-$2$ subgroup is normal). Proof B uses the action of $H$ on the four
+  points: the $3$-cycle puts three points in one orbit, and divisibility ([[tech.orbit-sizes-divide-the-order]])
+  stops that orbit from growing to all four. Divisibility alone would not force a fixed point, since orbit
+  sizes $2 + 2$ also cover four points; the orbit of size $3$ is what does it. Proof B reaches the fixed
+  point in fewer steps, and its pattern generalises: if $H \le S_n$ contains an element with a cycle of
+  length $n - 1$, and $n$ does not divide $|H|$, then $H$ fixes the point that cycle misses, because the
+  orbit containing the cycle has $n - 1$ or $n$ points and cannot have $n$. Both proofs also show why
+  $A_4$, which also contains $3$-cycles, has no subgroup of order $6$: either one puts such an $H$ inside
+  some $G_x$, and $G_x \cap A_4 = \langle c \rangle$ for a $3$-cycle $c$ fixing $x$, which has only three
+  elements ([[grp.permutations.a4-no-subgroup-of-order-6]]). They differ in what they look at. Proof A
+  uses only that $H$ normalises $\langle c \rangle$, so it shows more: every permutation normalising $\langle
+  c \rangle$ fixes $x$, that is, $N_{S_4}(\langle c \rangle) \le G_x$, with equality, as Exercise 9 finds
+  for $c = (1\,2\,3)$. Proof B uses only the orbits of $H$ on the four points, and needs no subgroup of
+  $H$ to be normal. Exercise 6 runs Proof A element by element.'
+source:
+  path: lessons/groups/zoo/10-symmetric-group-s4.md
+  first: 296
+  last: 309
+source_proof_group:
+- grp.zoo.s4-subgroups-of-order-6.proof-normal-three-cycle-subgroup-fixes-a-point
+- grp.zoo.s4-subgroups-of-order-6.proof-orbit-sizes-divide-six
+references:
+- grp.permutations.a4-no-subgroup-of-order-6
+- tech.orbit-sizes-divide-the-order

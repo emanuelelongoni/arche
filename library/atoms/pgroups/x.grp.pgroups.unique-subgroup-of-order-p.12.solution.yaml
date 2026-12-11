@@ -1,0 +1,48 @@
+id: x.grp.pgroups.unique-subgroup-of-order-p.12.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  Suppose $E \le G$ is isomorphic to $C_p \times C_p$. Let $P_0, \dots, P_p$ be its $p + 1$ subgroups of order $p$ ([[grp.pgroups.subgroups-of-order-p-squared-group]]). Every element of $E$ other than the identity has order $p$ and lies in exactly one $P_i$, the one it generates; the identity lies in all $p + 1$.
+
+  Fix $v \in V$. For a subgroup $H$ of $E$ put $s_H = \sum_{g \in H} g(v)$. For $h \in H$, $h(s_H) = \sum_{g \in H} (hg)(v) = s_H$, because $g \mapsto hg$ permutes $H$. So $s_H$ is fixed by every element of $H$. If $H \ne \lbrace 1 \rbrace$, an element of $H$ other than the identity fixes $s_H$, so by hypothesis $s_H = 0$. Hence
+
+  $$s_{P_0} = \cdots = s_{P_p} = 0 \qquad \text{and} \qquad s_E = 0 .$$
+
+  Now add the $p + 1$ sums $s_{P_i}$. Each $g(v)$ with $g \ne 1$ occurs once, and $v = 1(v)$ occurs $p + 1$ times; so
+
+  $$0 = \sum_{i=0}^{p} s_{P_i} = \sum_{g \in E} g(v) + p\,v = s_E + p\,v = p\,v .$$
+
+  As the characteristic of $F$ is not $p$, $p$ is invertible in $F$ and $v = 0$. This holds for every $v \in V$, so $V = 0$, against the hypothesis. So $G$ has no subgroup isomorphic to $C_p \times C_p$, and a subgroup of order $p^2$, being $C_{p^2}$ or $C_p \times C_p$ ([[grp.pgroups.order-p-squared-classification]]), is cyclic.
+
+  *Sylow subgroups.* Let $S$ be a Sylow $p$-subgroup of $G$. If $S$ is trivial it is cyclic. Otherwise $S$ is a non-trivial $p$-group with no subgroup $C_p \times C_p$, so it has exactly one subgroup of order $p$ ([[grp.pgroups.every-abelian-subgroup-cyclic]]), and by the main theorem $S$ is cyclic, or $p = 2$ and $S$ is generalised quaternion.
+
+  An instance: $Q_8$, as the Sylow $2$-subgroup of $SL_2(\mathbb{F}_3)$, acts on $\mathbb{F}_3^2$, and none of its elements other than the identity has the eigenvalue $1$.
+source:
+  path: lessons/groups/pgroups/12-unique-subgroup-of-order-p.md
+  first: 748
+  last: 775
+solves: x.grp.pgroups.unique-subgroup-of-order-p.12
+techniques:
+- atom: tech.average-over-the-group
+  citation: '[[tech.average-over-the-group]]: the sum of the images of $v$ over a subgroup is fixed by
+    that subgroup, by shifting the index of summation. Here the sums are not divided by anything; they
+    are forced to vanish, and comparing the sums over the subgroups of order $p$ with the sum over $E$
+    leaves $p\,v$.'
+references:
+- grp.extensions.all-sylow-cyclic
+- grp.extensions.maschke
+- grp.pgroups.elementary-abelian-subgroup-count
+- grp.pgroups.every-abelian-subgroup-cyclic
+- grp.pgroups.order-p-squared-classification
+- grp.pgroups.subgroups-of-order-p-squared-group
+- tech.average-over-the-group
+annotations:
+  technique_note:
+  - '[[tech.average-over-the-group]]: the sum of the images of $v$ over a subgroup is fixed by that subgroup,
+    by shifting the index of summation. Here the sums are not divided by anything; they are forced to
+    vanish, and comparing the sums over the subgroups of order $p$ with the sum over $E$ leaves $p\,v$.'
+  related_uses:
+  - '[[grp.extensions.maschke]], where the same sum over a group produces an invariant complement; [[grp.pgroups.elementary-abelian-subgroup-count]],
+    which counts the $p + 1$ lines of $C_p \times C_p$; [[grp.extensions.all-sylow-cyclic]], which treats
+    the groups all of whose Sylow subgroups are cyclic.'

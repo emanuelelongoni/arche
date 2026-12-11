@@ -1,0 +1,21 @@
+id: x.tech.apply-dedekind-modular-law.08
+kind: problem
+cluster: techniques
+status: draft
+body: |-
+  The following argument claims: *if $G = HK$ with $H \cap K = \lbrace e \rbrace$, and $L$ is a subgroup containing $H$, then $K \cap L$ is normal in $L$.* Exactly one step is wrong. Which one, and why?
+
+  1. Every $l \in L$ is $hk$ with $h \in H$ and $k \in K$, and then $k = h^{-1} l \in L$. So $L = H(K \cap L)$.
+  2. Let $l = hk \in L$ as in step 1, and $x \in K \cap L$. Then $l x l^{-1} = h (k x k^{-1}) h^{-1}$.
+  3. $k x k^{-1} \in K \cap L$, since $k$ and $x$ both lie in the subgroup $K \cap L$.
+  4. Conjugation by an element of $H$ maps $K$ onto $K$, because $G = HK$ with $H \cap K = \lbrace e \rbrace$.
+  5. So $h(kxk^{-1})h^{-1}$ lies in $K$; it lies in $L$ as a product of elements of $L$. Hence $lxl^{-1} \in K \cap L$, and $K \cap L$ is normal in $L$.
+source:
+  path: lessons/techniques/apply-dedekind-modular-law.md
+  first: 384
+  last: 407
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

@@ -1,0 +1,35 @@
+id: grp.products.centre-of-product.proof-intersect-centralisers
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof B of part 3: the centre is the intersection of the centralisers.**
+
+  *Idea.* The centre of a group is the set of elements that lie in the centraliser of every element. Part 1 says each centraliser in $G \times H$ is a product, and an intersection of products is the product of the intersections.
+
+  For any group $X$, $Z(X) = \bigcap_{x \in X} C_X(x)$, since both sides are the set of elements commuting with every $x$. By part 1, proved in Proof A by a computation that does not use part 3,
+
+  $$Z(G \times H) = \bigcap_{(g, h) \in G \times H} C_G(g) \times C_H(h) .$$
+
+  A pair $(x, y)$ lies in every $C_G(g) \times C_H(h)$ exactly when $x \in C_G(g)$ for every $g \in G$ and $y \in C_H(h)$ for every $h \in H$: the condition for one $(g, h)$ is a condition on $x$ and $g$ together with a condition on $y$ and $h$, and $g$ and $h$ range over all of $G$ and all of $H$ independently. So the intersection is $\big(\bigcap_g C_G(g)\big) \times \big(\bigcap_h C_H(h)\big) = Z(G) \times Z(H)$. $\blacksquare$
+source:
+  path: lessons/groups/products/01-direct-product.md
+  first: 385
+  last: 400
+cited_uses:
+- atom: grp.cosets.centraliser
+  citation: Part 1 of [[grp.products.centre-of-product]], [[grp.cosets.centraliser]], [[grp.cosets.centre]].
+- atom: grp.cosets.centre
+  citation: Part 1 of [[grp.products.centre-of-product]], [[grp.cosets.centraliser]], [[grp.cosets.centre]].
+- atom: grp.products.centre-of-product
+  citation: Part 1 of [[grp.products.centre-of-product]], [[grp.cosets.centraliser]], [[grp.cosets.centre]].
+legacy_target: grp.products.centre-of-product
+references:
+- grp.cosets.centraliser
+- grp.cosets.centre
+- grp.products.centre-of-product
+annotations:
+  uses_note:
+  - Part 1 of [[grp.products.centre-of-product]], [[grp.cosets.centraliser]], [[grp.cosets.centre]].
+  packaging:
+  - Direct.

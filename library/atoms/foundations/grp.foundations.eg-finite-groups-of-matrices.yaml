@@ -1,0 +1,24 @@
+id: grp.foundations.eg-finite-groups-of-matrices
+kind: example
+cluster: foundations
+status: draft
+body: |-
+  **Example (finite groups of matrices: the symmetries of a square and $Q_8$).** The finite subgroup test turns a closure computation into a proof that a set of matrices is a group.
+
+  *The symmetries of a square.* Let $R = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$, the quarter turn, and $S = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}$, the reflection in the horizontal axis. The eight matrices $R^k$ and $R^k S$, $0 \le k \le 3$, are different, and the product of any two of them is again one of them; the relations behind this are $R^4 = I$, $S^2 = I$ and $S R = R^{-1} S$. They form a non-empty finite subset of $GL_2(\mathbb{R})$ closed under multiplication, so by [[grp.foundations.finite-subgroup-test]] they form a subgroup of $GL_2(\mathbb{R})$, with no need to check inverses separately. Each of the eight is an isometry of the plane, so they also form a subgroup of the group of isometries of the plane ([[grp.zoo.euclidean-plane]]): the symmetries of the square with corners $(1, 0)$, $(0, 1)$, $(-1, 0)$, $(0, -1)$, a copy of $D_4$ ([[grp.zoo.d4]]). The same reasoning, with the rotation by $2\pi/n$ in place of $R$, places $D_n$ inside the isometries of the plane ([[grp.zoo.dn]]).
+
+  *The quaternion group.* In $GL_2(\mathbb{C})$ let
+
+  $$\mathbf{i} = \begin{pmatrix} i & 0 \\ 0 & -i \end{pmatrix}, \qquad \mathbf{j} = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}, \qquad \mathbf{k} = \mathbf{i}\mathbf{j} = \begin{pmatrix} 0 & i \\ i & 0 \end{pmatrix} .$$
+
+  Then $\mathbf{i}^2 = \mathbf{j}^2 = \mathbf{k}^2 = -I$, and the eight matrices $\pm I, \pm \mathbf{i}, \pm \mathbf{j}, \pm \mathbf{k}$ are closed under multiplication: for instance $\mathbf{j}\mathbf{i} = -\mathbf{k}$, $\mathbf{j}\mathbf{k} = \mathbf{i}$, $\mathbf{k}\mathbf{i} = \mathbf{j}$. By the finite subgroup test they form a subgroup of $GL_2(\mathbb{C})$ of order $8$, a copy of $Q_8$ ([[grp.zoo.q8]]). Its elements other than $\pm I$ have order $4$, and $-I$ is its only element of order $2$.
+source:
+  path: lessons/groups/foundations/07-subgroups.md
+  first: 434
+  last: 444
+references:
+- grp.foundations.finite-subgroup-test
+- grp.zoo.d4
+- grp.zoo.dn
+- grp.zoo.euclidean-plane
+- grp.zoo.q8

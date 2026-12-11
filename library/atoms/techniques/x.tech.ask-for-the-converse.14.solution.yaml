@@ -1,0 +1,45 @@
+id: x.tech.ask-for-the-converse.14.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* The property is the conclusion of a known theorem: in a nilpotent group every proper subgroup is properly contained in its normaliser ([[grp.nilpotent.normaliser-condition]]). A question that hands over the conclusion of a theorem and asks what follows is asking for the converse. The conjecture to test is that $G$ is nilpotent.
+
+  **(a)** $S_3$ does not: $H = \lbrace e, (1\,2) \rbrace$ has index $3$, so $N_{S_3}(H)$, which contains $H$, has order $2$ or $6$; it is not $S_3$ because $H$ is not normal; so $N_{S_3}(H) = H$. $A_4$ does not: $H = \langle (1\,2\,3) \rangle$ is not normal, and $A_4$ has no subgroup of order $6$ ([[grp.permutations.a4-no-subgroup-of-order-6]]), so $N_{A_4}(H) = H$. $D_4$ does: each proper subgroup $H \ne \lbrace e \rbrace$ of $D_4$ lies in a subgroup $K$ of order $4$; if $H = K$ then $N(H) = D_4$, as $K$ has index $2$; if $|H| = 2$ then $H$ is normal in the abelian group $K$, so $N(H) \supseteq K \supsetneq H$; and $N(\lbrace e \rbrace) = D_4$. These fit the conjecture: $S_3$ and $A_4$ are not nilpotent, and $D_4$ is.
+
+  **(b)** *Such a $G$ is nilpotent.*
+
+  Let $p$ be a prime dividing $|G|$, let $P$ be a Sylow $p$-subgroup, and let $N = N_G(P)$. We show that $N_G(N) = N$. Let $g \in N_G(N)$. Then $g P g^{-1} \le g N g^{-1} = N$, and $g P g^{-1}$ is a Sylow $p$-subgroup of $N$. But $P$ is a normal Sylow $p$-subgroup of $N$, so it is the only one ([[grp.sylow.normal-iff-unique]]); hence $g P g^{-1} = P$, and $g \in N$. So $N$ is its own normaliser. By the hypothesis, a proper subgroup is not its own normaliser; so $N$ is not proper: $N = G$, and $P$ is normal in $G$.
+
+  Every Sylow subgroup of $G$ is therefore normal, and a finite group whose Sylow subgroups are all normal is nilpotent ([[grp.nilpotent.finite-characterisation]]). So the converse holds for finite groups. Finiteness was used through Sylow's theorems.
+source:
+  path: lessons/techniques/ask-for-the-converse.md
+  first: 527
+  last: 552
+solves: x.tech.ask-for-the-converse.14
+techniques:
+- atom: tech.ask-for-the-converse
+  citation: '[[tech.ask-for-the-converse]]; [[tech.show-normal-by-uniqueness]] for $N_G(N_G(P)) = N_G(P)$:
+    the subgroup $P$ is the only Sylow $p$-subgroup of $N$, so conjugation by an element normalising $N$
+    fixes it.'
+- atom: tech.show-normal-by-uniqueness
+  citation: '[[tech.ask-for-the-converse]]; [[tech.show-normal-by-uniqueness]] for $N_G(N_G(P)) = N_G(P)$:
+    the subgroup $P$ is the only Sylow $p$-subgroup of $N$, so conjugation by an element normalising $N$
+    fixes it.'
+references:
+- grp.nilpotent.finite-characterisation
+- grp.nilpotent.normaliser-condition
+- grp.permutations.a4-no-subgroup-of-order-6
+- grp.pgroups.normalisers-grow
+- grp.sylow.normal-iff-unique
+- grp.sylow.normaliser-self-normalising
+- tech.ask-for-the-converse
+- tech.show-normal-by-uniqueness
+annotations:
+  technique_note:
+  - '[[tech.ask-for-the-converse]]; [[tech.show-normal-by-uniqueness]] for $N_G(N_G(P)) = N_G(P)$: the
+    subgroup $P$ is the only Sylow $p$-subgroup of $N$, so conjugation by an element normalising $N$ fixes
+    it.'
+  related_uses:
+  - '[[grp.sylow.normaliser-self-normalising]], the step proved in the middle; [[grp.pgroups.normalisers-grow]],
+    the theorem for $p$-groups; [[grp.nilpotent.finite-characterisation]].'

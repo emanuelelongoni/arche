@@ -1,0 +1,40 @@
+id: x.grp.classification.list-up-to-15.06.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **Answer.** (a) $Q_8$. (b) $D_6$.
+
+  (a) Call the group $P$. First turn the relations into those of the presentation of $Q_8$ in the notation above. The relation $(xy)^2 = x^2$ says $x y x y = x x$; cancelling $x$ on the left gives $y x y = x$, so $y x = x y^{-1}$. Since $y^2 = x^2$, also $y^{-2} = x^{-2}$, and so $y x y^{-1} = x y^{-2} = x x^{-2} = x^{-1}$. So $x^4 = e$, $y^2 = x^2$ and $y x y^{-1} = x^{-1}$ hold in $P$.
+
+  Upper bound. Since $y^4 = (y^2)^2 = (x^2)^2 = x^4 = e$, also $y^{-1} = y^3$ and $x^{-1} = x^3$, so every element of $P$ is a word in $x$ and $y$ without inverses. The relation $y x y^{-1} = x^{-1}$ gives $y x = x^{-1} y = x^3 y$, so every $y$ in such a word can be moved to the right past powers of $x$. Then $y^2 = x^2$ turns $y^2$ into a power of $x$, and $x^4 = e$. Every element is therefore $x^i y^j$ with $0 \le i < 4$ and $0 \le j < 2$, so $|P| \le 8$.
+
+  Lower bound. Use the quaternions $\pm 1, \pm i, \pm j, \pm k$ under multiplication, with $i^2 = j^2 = k^2 = ijk = -1$, and send $x \mapsto i$ and $y \mapsto j$. Then $i^4 = 1$ and $i^2 = j^2 = -1$; and $ij = k$, since $ijk = -1$ and $k^{-1} = -k$ give $ij = -k^{-1} = k$, so $(ij)^2 = k^2 = -1$. So the relations hold, and by von Dyck's theorem ([[grp.free.von-dyck]]) there is a homomorphism $P \to \lbrace \pm 1, \pm i, \pm j, \pm k \rbrace$ whose image contains $i$, $j$ and so $k = ij$, hence all eight elements. So $|P| = 8$ and $P$ is isomorphic to this group, which is $Q_8$.
+
+  (b) Call the group $P$ and put $c = ab$, so $c^6 = e$. As in [[grp.classification.eg-recognise-from-presentation]], $a c a^{-1} = b a = (ab)^{-1} = c^{-1}$, and $b = a c$, so $P = \langle a, c \rangle$ and every element is $c^i a^j$ with $0 \le i < 6$, $0 \le j < 2$: $|P| \le 12$. In $D_6$ send $a \mapsto s$ and $b \mapsto s r$. Both are reflections, so the first two relations hold, and $s \cdot s r = r$ has order $6$. The image contains $s$ and $r$, so it is all of $D_6$. Hence $|P| = 12$ and $P \cong D_6$.
+source:
+  path: lessons/groups/classification/07-list-up-to-15.md
+  first: 512
+  last: 536
+solves: x.grp.classification.list-up-to-15.06
+techniques:
+- atom: tech.define-on-generators-and-check-relations
+  citation: '[[tech.rewrite-to-a-normal-form]] for the upper bounds; [[tech.define-on-generators-and-check-relations]]
+    for the homomorphisms that give the lower bounds.'
+- atom: tech.rewrite-to-a-normal-form
+  citation: '[[tech.rewrite-to-a-normal-form]] for the upper bounds; [[tech.define-on-generators-and-check-relations]]
+    for the homomorphisms that give the lower bounds.'
+references:
+- grp.classification.eg-recognise-from-presentation
+- grp.classification.false-relations-hold-so-isomorphic
+- grp.free.metacyclic-by-generators
+- grp.free.von-dyck
+- tech.define-on-generators-and-check-relations
+- tech.rewrite-to-a-normal-form
+annotations:
+  technique_note:
+  - '[[tech.rewrite-to-a-normal-form]] for the upper bounds; [[tech.define-on-generators-and-check-relations]]
+    for the homomorphisms that give the lower bounds.'
+  related_uses:
+  - '[[grp.classification.eg-recognise-from-presentation]]; [[grp.free.metacyclic-by-generators]]; [[grp.classification.false-relations-hold-so-isomorphic]],
+    where the upper bound is missing.'

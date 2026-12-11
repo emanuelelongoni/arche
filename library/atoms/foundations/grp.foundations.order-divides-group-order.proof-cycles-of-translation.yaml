@@ -1,0 +1,52 @@
+id: grp.foundations.order-divides-group-order.proof-cycles-of-translation
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof A: the cycles of left multiplication by $g$.**
+
+  *Idea.* Apply $x \mapsto gx$ again and again. Starting from any $x$, the walk $x, gx, g^2 x, \dots$ returns to $x$ after exactly $n = |g|$ steps and visits $n$ different elements. Different walks never meet, so $G$ is cut into pieces of $n$ elements each.
+
+  *Proof.* Let $n = |g|$, which is finite by [[grp.foundations.finite-group-is-torsion]]. For $x \in G$ let $C(x) = \lbrace g^i x : i \in \mathbb{Z} \rbrace$, the *cycle* of $x$.
+
+  *Each cycle has exactly $n$ elements.* For integers $i, j$, cancelling $x$ on the right ([[grp.foundations.cancellation]]) shows that $g^i x = g^j x$ if and only if $g^i = g^j$, which by [[grp.foundations.distinct-powers]] holds if and only if $n$ divides $i - j$. So $x, gx, \dots, g^{n-1} x$ are $n$ different elements, and every $g^i x$ equals $g^r x$ where $r$ is the remainder of $i$ on division by $n$. Hence $C(x) = \lbrace x, gx, \dots, g^{n-1} x \rbrace$ has exactly $n$ elements. Also $x = g^0 x \in C(x)$.
+
+  *Two cycles that meet are equal.* Suppose $C(x)$ and $C(y)$ have an element in common, $g^i x = g^j y$. Multiplying on the left by $g^{-j}$ gives $y = g^{i-j} x$. Then every element of $C(y)$ is $g^l y = g^{l + i - j} x \in C(x)$, so $C(y) \subseteq C(x)$. By the same argument with $x$ and $y$ exchanged, using $x = g^{j-i} y$, $C(x) \subseteq C(y)$.
+
+  *Conclusion.* Every element lies in its own cycle, and two different cycles are disjoint. So the different cycles split $G$ into disjoint pieces, each with $n$ elements. If there are $c$ of them, $|G| = cn$. So $n$ divides $|G|$, and $g^{|G|} = (g^n)^c = e$. $\blacksquare$
+
+
+  The cycles are the cycles of the permutation $x \mapsto gx$ of $G$ ([[grp.foundations.translations-are-bijections]]); [[grp.foundations.eg-translation-by-8-modulo-12]] and [[grp.foundations.eg-cycles-of-left-multiplication-in-s3]] draw them.
+source:
+  path: lessons/groups/foundations/06-order-of-power.md
+  first: 262
+  last: 279
+cited_uses:
+- atom: grp.foundations.cancellation
+  citation: '[[grp.foundations.finite-group-is-torsion]], [[grp.foundations.cancellation]], [[grp.foundations.distinct-powers]],
+    `grp.foundations.laws-of-exponents`.'
+- atom: grp.foundations.distinct-powers
+  citation: '[[grp.foundations.finite-group-is-torsion]], [[grp.foundations.cancellation]], [[grp.foundations.distinct-powers]],
+    `grp.foundations.laws-of-exponents`.'
+- atom: grp.foundations.finite-group-is-torsion
+  citation: '[[grp.foundations.finite-group-is-torsion]], [[grp.foundations.cancellation]], [[grp.foundations.distinct-powers]],
+    `grp.foundations.laws-of-exponents`.'
+legacy_target: grp.foundations.order-divides-group-order
+references:
+- grp.foundations.cancellation
+- grp.foundations.distinct-powers
+- grp.foundations.eg-cycles-of-left-multiplication-in-s3
+- grp.foundations.eg-translation-by-8-modulo-12
+- grp.foundations.finite-group-is-torsion
+- grp.foundations.translations-are-bijections
+annotations:
+  uses_note:
+  - '[[grp.foundations.finite-group-is-torsion]], [[grp.foundations.cancellation]], [[grp.foundations.distinct-powers]],
+    `grp.foundations.laws-of-exponents`.'
+  packaging:
+  - 'Direct: a partition into pieces of equal size.'
+relations:
+- relation: same-idea-as
+  target: grp.cosets.lagrange
+  reason: The cycles {x, gx, ..., g^(n-1)x} of the proof are the right cosets of the subgroup of powers
+    of g; the proof is Lagrange's argument for that one subgroup, without the word coset.

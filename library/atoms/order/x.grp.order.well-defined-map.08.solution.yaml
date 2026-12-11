@@ -1,0 +1,27 @@
+id: x.grp.order.well-defined-map.08.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** Step (1).
+
+  Step (1) shows that the rule is total: it gives at least one value at every class. It does not show that it gives only one. A map must also be single-valued, and this rule is not: $[0]_3 = [3]_3$, while $[0]_6 \ne [3]_6$. Steps (2) to (5) are each correct computations from the definitions, and they would prove the claim if $f$ were a map. By [[grp.order.false-residues-any-moduli]], $[x]_m \mapsto [x]_n$ is a map only when $n$ divides $m$. The homomorphisms $\mathbb{Z}/3 \to \mathbb{Z}/6$ are $[x]_3 \mapsto [kx]_6$ with $k = 0, 2, 4$ (Exercise 6).
+source:
+  path: lessons/groups/order/03-well-defined-map.md
+  first: 634
+  last: 656
+solves: x.grp.order.well-defined-map.08
+techniques:
+- atom: tech.check-well-definedness
+  citation: '[[tech.check-well-definedness]].'
+references:
+- grp.order.false-coset-product-any-subgroup
+- grp.order.false-left-coset-to-right-coset
+- grp.order.false-residues-any-moduli
+- tech.check-well-definedness
+annotations:
+  technique_note:
+  - '[[tech.check-well-definedness]].'
+  related_uses:
+  - The same omission, checking that a rule gives a value but not that it gives only one, is the flaw
+    in [[grp.order.false-coset-product-any-subgroup]] and in [[grp.order.false-left-coset-to-right-coset]].

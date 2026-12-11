@@ -1,0 +1,35 @@
+id: x.tech.split-with-a-section.06.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* $A$ is a subgroup of a direct product, not visibly a product. Projecting onto the first coordinate gives a surjection onto a free group, which splits by lifting $1$; the kernel is the multiples of $(0, 5)$.
+
+  **Answer.** The basis $(1, 3)$, $(0, 5)$; index $5$.
+
+  $A$ is a subgroup: it is the kernel of $(x, y) \mapsto (y - 3x) \bmod 5$, a homomorphism onto $\mathbb{Z}/5$; so its index is $5$ ([[grp.homs.first-isomorphism]]). Let $p(x, y) = x$ on $A$. It is onto $\mathbb{Z}$, since $(1, 3) \in A$. Its kernel is $\lbrace (0, y) : y \equiv 0 \pmod 5 \rbrace = \langle (0, 5) \rangle$. The lift $(1, 3)$ of $1$ defines the section $k \mapsto k(1, 3)$, so $A = \langle (0, 5) \rangle \oplus \langle (1, 3) \rangle$. Explicitly, $(x, y) = x (1, 3) + \tfrac{y - 3x}{5} (0, 5)$, with $\tfrac{y - 3x}{5}$ an integer. The determinant of the matrix with rows $(1, 3)$ and $(0, 5)$ is $5$, in agreement ([[grp.abelian.index-is-determinant]]).
+source:
+  path: lessons/techniques/split-with-a-section.md
+  first: 329
+  last: 346
+solves: x.tech.split-with-a-section.06
+techniques:
+- atom: tech.project-onto-a-factor
+  citation: '[[tech.project-onto-a-factor]] for the surjection, [[tech.split-with-a-section]] to split
+    it.'
+- atom: tech.split-with-a-section
+  citation: '[[tech.project-onto-a-factor]] for the surjection, [[tech.split-with-a-section]] to split
+    it.'
+references:
+- grp.abelian.index-is-determinant
+- grp.abelian.smith-normal-form
+- grp.abelian.subgroups-of-free-abelian
+- grp.homs.first-isomorphism
+- tech.project-onto-a-factor
+- tech.split-with-a-section
+annotations:
+  technique_note:
+  - '[[tech.project-onto-a-factor]] for the surjection, [[tech.split-with-a-section]] to split it.'
+  related_uses:
+  - The comparison with [[tech.project-onto-a-factor]] above; [[grp.abelian.subgroups-of-free-abelian]];
+    [[grp.abelian.smith-normal-form]], which finds aligned bases of $A$ and $\mathbb{Z}^2$ at once.

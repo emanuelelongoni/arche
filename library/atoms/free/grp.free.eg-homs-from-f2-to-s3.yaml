@@ -1,0 +1,25 @@
+id: grp.free.eg-homs-from-f2-to-s3
+kind: example
+cluster: free
+status: draft
+body: |-
+  **Example (the epimorphisms from $F(a, b)$ onto $S_3$, and their kernels).** By [[grp.free.homs-from-a-free-group]] there are $2^2 = 4$ homomorphisms $F(a, b) \to C_2$, $3^2 = 9$ to $C_3$ and $6^2 = 36$ to $S_3$, and the $18$ epimorphisms onto $S_3$ ([[grp.free.eg-homs-from-f2-counted]]) are the pairs $(f(a), f(b))$ that generate $S_3$. Sorted by the kinds of element:
+
+  - *two different transpositions:* $3 \times 2 = 6$ ordered pairs, such as $((1\,2), (2\,3))$;
+  - *a transposition, then a $3$-cycle:* $3 \times 2 = 6$ pairs, such as $((1\,2), (1\,2\,3))$;
+  - *a $3$-cycle, then a transposition:* $6$ pairs, such as $((1\,2\,3), (1\,2))$.
+
+  No other pair generates: two $3$-cycles, or an element with itself or with $e$, lie in a proper subgroup. Every automorphism of $S_3$ is conjugation by an element, and there are $6$ ([[grp.zoo.s3-automorphisms]]), so by [[grp.free.normal-subgroups-by-quotient]] there are $18/6 = 3$ normal subgroups $N$ of $F(a, b)$ with $F(a, b)/N \cong S_3$. Which are they? Conjugation carries transpositions to transpositions and $3$-cycles to $3$-cycles, so it preserves the three kinds; each kind has $6$ elements and each orbit of $\mathrm{Aut}(S_3)$ has $6$ elements; so the orbits are exactly the kinds. The three kernels are therefore
+
+  $$N_1 = \ker\bigl(a \mapsto (1\,2),\ b \mapsto (2\,3)\bigr), \quad N_2 = \ker\bigl(a \mapsto (1\,2),\ b \mapsto (1\,2\,3)\bigr), \quad N_3 = \ker\bigl(a \mapsto (1\,2\,3),\ b \mapsto (1\,2)\bigr).$$
+
+  They are told apart by squares: $a^2$ lies in $N_1$ and $N_2$ but not in $N_3$, since $(1\,2\,3)^2 \ne e$; and $b^2$ lies in $N_1$ and $N_3$ but not in $N_2$. Following each epimorphism by the sign map $S_3 \to C_2$ gives a homomorphism onto $C_2$ whose kernel contains $N_i$: for $N_1$ it sends both $a$ and $b$ to $1$, for $N_2$ it sends $a$ to $1$ and $b$ to $0$, and for $N_3$ the reverse. So the three lie in the three different subgroups of index $2$ of the next example.
+source:
+  path: lessons/groups/free/06-rank.md
+  first: 334
+  last: 346
+references:
+- grp.free.eg-homs-from-f2-counted
+- grp.free.homs-from-a-free-group
+- grp.free.normal-subgroups-by-quotient
+- grp.zoo.s3-automorphisms

@@ -1,0 +1,35 @@
+id: grp.zoo.pair-affine-maps-mod-7-and-mod-5
+kind: comparison
+cluster: zoo
+status: draft
+body: |-
+  **Two groups of maps $x \mapsto cx + k$.**
+
+  *Case 1: two maps of $\mathbb{Z}/7$.* Let $t(x) = x + 1$ and $m(x) = 2x$, maps of $\mathbb{Z}/7$ to itself. The inverse of $m$ is $x \mapsto 4x$, because $2 \cdot 4 = 8 \equiv 1$. Conjugate $t$ by $m$:
+
+  $$m\, t\, m^{-1}(x) = 2(4x + 1) = 8x + 2 = x + 2 .$$
+
+  So $m t m^{-1} = t^2$. Which maps do $t$ and $m$ generate? By (F1), composing maps $x \mapsto cx + k$ multiplies the multipliers, and the powers of $2$ modulo $7$ are $1, 2, 4$ (then $2^3 = 8 \equiv 1$). So every composite of $t$, $m$ and their inverses has the form $x \mapsto cx + k$ with $c \in \lbrace 1, 2, 4 \rbrace$. Conversely each such map is $t^k m^j$ with $2^j = c$, because $t^k m^j(x) = 2^j x + k$. A map $x \mapsto cx + k$ is determined by $c$ and $k$ (its value at $0$ is $k$, and its value at $1$ minus its value at $0$ is $c$). So $t$ and $m$ generate exactly $3 \times 7 = 21$ maps.
+
+  *Case 2: all the maps $x \mapsto cx + k$ of $\mathbb{Z}/5$ with $c \ne 0$.* There are $4 \times 5 = 20$ of them, and by (F1) they are closed under composition. Conjugate the translation $t_s(x) = x + s$ by the multiplication $m_c(x) = cx$, whose inverse is $m_{c^{-1}}$:
+
+  $$m_c\, t_s\, m_c^{-1}(x) = c(c^{-1}x + s) = x + cs .$$
+
+  So conjugating a translation by a multiplication gives another translation, $t_{cs}$. For $c = 2$ the translation $t_1$ goes to $t_2$, then $t_4$, then $t_8 = t_3$, then back to $t_1$: conjugation by $m_2$ moves the four non-identity translations round a cycle of length $4$.
+
+  **Prompt.** In each case, which maps form a subgroup that conjugation carries to itself? Which maps form a second subgroup meeting it only in the identity? How does the order of the group factor? And what does conjugation by an element of the second subgroup do to the first?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  In both cases the translations $x \mapsto x + k$ form a subgroup $T$ of order $p$ ($p = 7$, $p = 5$), and conjugation carries it to itself: conjugating a translation gives a translation. The multiplications $x \mapsto cx$ form a second subgroup $M$ ($c \in \lbrace 1, 2, 4 \rbrace$ in Case 1, all four non-zero $c$ in Case 2), and the only map that is both is the identity. Every map is a translation times a multiplication in exactly one way, $f_{c,k} = t_k m_c$, so the order is $|T| \cdot |M|$: $7 \times 3$ and $5 \times 4$.
+
+  Conjugation by $m_c$ acts on $T \cong \mathbb{Z}/p$ as multiplication by $c$, an automorphism of $\mathbb{Z}/p$. So each group is the semidirect product $T \rtimes M$ for an action of $M$ on $T$ by automorphisms ([[grp.products.semidirect-product]]). The action is not trivial, and that is why neither group is abelian: $m_c t_1 = t_c m_c \ne t_1 m_c$ when $c \ne 1$. In Case 1 the acting group has order $3$, and the automorphism $x \mapsto 2x$ has order $3$; in Case 2 it has order $4$, and the action is faithful.
+
+  </details>
+source:
+  path: lessons/groups/zoo/12-small-nonabelian-semidirect-products.md
+  first: 138
+  last: 163
+references:
+- grp.products.semidirect-product

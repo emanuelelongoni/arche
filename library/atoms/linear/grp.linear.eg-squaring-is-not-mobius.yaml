@@ -1,0 +1,16 @@
+id: grp.linear.eg-squaring-is-not-mobius
+kind: example
+cluster: linear
+status: draft
+body: |-
+  **Non-example ($z \mapsto z^2$ is in general not a Möbius map).** Extend $z \mapsto z^2$ to $P^1(F)$ by $\infty \mapsto \infty$. Over $\mathbb{F}_2$ it is the identity of $P^1(\mathbb{F}_2)$, since $0^2 = 0$ and $1^2 = 1$, and so it is a Möbius map there. Over $\mathbb{F}_5$ and $\mathbb{F}_4$ it is not, and over $\mathbb{R}$ the cube map fails in the same way as over $\mathbb{F}_4$.
+
+  - Over $\mathbb{F}_5$ it is not a permutation: $1$ and $4$ both go to $1$.
+  - Over $\mathbb{F}_4$ it is a permutation, since $x^2 = y^2$ gives $(x - y)^2 = 0$ in characteristic $2$. It fixes $0$, $1$ and $\infty$ and swaps $w$ and $w^2$ (as $(w^2)^2 = w^4 = w$). A Möbius map fixing three points is the identity ([[grp.linear.pgl2-sharply-three-transitive]]), so this permutation is not one. (Like the swap of $0$ and $1$ sought in Case 2 of the pair, it is a transposition of the five points. $PGL_2(\mathbb{F}_4)$ contains none of the ten transpositions, because each fixes three points.)
+  - Over $\mathbb{R}$, $z \mapsto z^3$ (with $\infty \mapsto \infty$) is a permutation of $P^1(\mathbb{R})$ fixing four points, $0, 1, -1, \infty$, and it is not the identity, so it is not a Möbius map either; a non-identity Möbius map fixes at most two points.
+source:
+  path: lessons/groups/linear/06-projective-line.md
+  first: 408
+  last: 414
+references:
+- grp.linear.pgl2-sharply-three-transitive

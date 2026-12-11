@@ -1,0 +1,20 @@
+id: grp.abelian.divisible-group
+kind: definition
+cluster: abelian
+status: draft
+body: |-
+  **Definition (divisible group).** Let $A$ be an abelian group. An element $x \in A$ is *divisible by $n$ in $A$*, for an integer $n \ge 1$, if $x = ny$ for some $y \in A$, that is, if $x \in nA$. The group $A$ is *divisible* if every element is divisible by every $n \ge 1$. Each of the following is equivalent to it.
+
+  - (i) $nA = A$ for every integer $n \ge 1$: multiplication by $n$ is a surjective map from $A$ to $A$.
+  - (ii) $pA = A$ for every prime $p$.
+
+  Nothing is said about how many $y$ there are with $ny = x$. A subgroup $D$ of $A$ is a *divisible subgroup* if the group $D$ is divisible: the solution $y$ must be found inside $D$. The groups $\mathbb{Q}$ and $\mathbb{Q}/\mathbb{Z}$ are divisible ([[grp.abelian.divisible-closure]]); the zero group is divisible; $\mathbb{Z}$ is not, since $1 \notin 2\mathbb{Z}$.
+
+  A divisible subgroup of any abelian group is a direct summand of it; that is [[grp.abelian.divisible-subgroup-is-summand]].
+source:
+  path: lessons/groups/abelian/11-divisible.md
+  first: 144
+  last: 153
+references:
+- grp.abelian.divisible-closure
+- grp.abelian.divisible-subgroup-is-summand

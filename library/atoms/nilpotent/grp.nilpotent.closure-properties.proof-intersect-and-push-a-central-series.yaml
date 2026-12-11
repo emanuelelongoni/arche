@@ -1,0 +1,41 @@
+id: grp.nilpotent.closure-properties.proof-intersect-and-push-a-central-series
+kind: proof
+cluster: nilpotent
+status: draft
+body: |-
+  **Proof B of the closure theorem: carry a central series across.**
+
+  *Idea.* Take any central series of $G$. Intersecting its terms with $H$ gives a central series of $H$; taking their images in $G/N$ gives a central series of $G/N$; and the terms of central series of the factors, multiplied together, give one of the product. In each case the condition $[G_{i+1}, G] \le G_i$ survives.
+
+  Let $\lbrace e \rbrace = G_0 \le G_1 \le \dots \le G_c = G$ be a central series of $G$ of length $c$.
+
+  *Part 1.* Put $H_i = G_i \cap H$. Then $H_0 = \lbrace e \rbrace$, $H_c = H$ and $H_i \le H_{i+1}$. For $x \in H_{i+1}$ and $h \in H$, the commutator $[x, h]$ lies in $[G_{i+1}, G] \le G_i$, and it lies in $H$ because $x$ and $h$ do. So every generator of $[H_{i+1}, H]$ lies in the subgroup $H_i$, and $[H_{i+1}, H] \le H_i$. Thus the $H_i$ form a central series of $H$ of length $c$.
+
+  *Part 2.* Let $\pi \colon G \to G/N$ be the quotient map and put $\bar G_i = \pi(G_i)$. Then $\bar G_0$ is trivial, $\bar G_c = G/N$ and $\bar G_i \le \bar G_{i+1}$. Every element of $G/N$ is $\pi(g)$ for some $g$, and $[\pi(x), \pi(g)] = \pi([x, g])$ because $\pi$ is a homomorphism. So the generators of $[\bar G_{i+1}, G/N]$ are the elements $\pi([x, g])$ with $x \in G_{i+1}$ and $g \in G$, and these lie in $\pi(G_i) = \bar G_i$. Thus the $\bar G_i$ form a central series of $G/N$ of length $c$.
+
+  *Part 3.* Let $m = \max_j c_j$. For each $j$ choose a central series of $K_j$ of length $c_j$ and lengthen it to length $m$ by repeating $K_j$ at the top; the added steps satisfy the condition because $[K_j, K_j] \le K_j$. Write $K_{j,i}$ for its terms and put $P_i = K_{1,i} \times \dots \times K_{k,i}$, a subgroup of $P = K_1 \times \dots \times K_k$. Products and inverses in $P$ are taken component by component, so commutators are too:
+
+  $$[(x_1, \dots, x_k), (g_1, \dots, g_k)] = ([x_1, g_1], \dots, [x_k, g_k]) .$$
+
+  If $(x_1, \dots, x_k) \in P_{i+1}$ then each $[x_j, g_j]$ lies in $K_{j,i}$, so the commutator lies in $P_i$. Thus the $P_i$ form a central series of $P$ of length $m$, and the class of $P$ is at most $m$. Conversely, each $K_j$ is isomorphic to the subgroup of $P$ whose elements have every other component equal to $e$; an isomorphism carries central series to central series, so by part 1, $c_j \le$ the class of $P$ for each $j$. So the class of $P$ is exactly $m$. $\blacksquare$
+source:
+  path: lessons/groups/nilpotent/02-nilpotent-groups.md
+  first: 214
+  last: 235
+cited_uses:
+- atom: grp.nilpotent.central-series-definition
+  citation: '[[grp.nilpotent.central-series-definition]], [[grp.nilpotent.nilpotent-group]], [[grp.products.direct-product]].'
+- atom: grp.nilpotent.nilpotent-group
+  citation: '[[grp.nilpotent.central-series-definition]], [[grp.nilpotent.nilpotent-group]], [[grp.products.direct-product]].'
+- atom: grp.products.direct-product
+  citation: '[[grp.nilpotent.central-series-definition]], [[grp.nilpotent.nilpotent-group]], [[grp.products.direct-product]].'
+legacy_target: grp.nilpotent.closure-properties
+references:
+- grp.nilpotent.central-series-definition
+- grp.nilpotent.nilpotent-group
+- grp.products.direct-product
+annotations:
+  uses_note:
+  - '[[grp.nilpotent.central-series-definition]], [[grp.nilpotent.nilpotent-group]], [[grp.products.direct-product]].'
+  packaging:
+  - 'Direct: an explicit central series in each case.'

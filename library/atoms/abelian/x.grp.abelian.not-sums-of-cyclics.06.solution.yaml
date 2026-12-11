@@ -1,0 +1,40 @@
+id: x.grp.abelian.not-sums-of-cyclics.06.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** (a) $\mathbb{Z}(2^\infty)$, or $\mathbb{Q}/\mathbb{Z}$. (b) $\mathbb{Z}[1/2]$. (c) $\mathbb{Z}/2 \oplus \bigoplus_{n \ge 1} \mathbb{Z}$, for instance. (d) None. (e) None.
+
+  (a) In $\mathbb{Z}(2^\infty)$ every proper subgroup is finite and cyclic, and the group is not finitely generated (finitely many elements lie in one layer), so every finitely generated subgroup is a proper subgroup and is cyclic ([[grp.abelian.subgroups-of-prufer]]). It is infinite with every element of finite order, so it is not cyclic. $\overline{1/2}$ has order $2$. For $\mathbb{Q}/\mathbb{Z}$: a finitely generated subgroup is the image of a finitely generated subgroup of $\mathbb{Q}$, which is cyclic.
+
+  (b) $\mathbb{Z}[1/2]$ is a subgroup of $\mathbb{Q}$, so it is torsion-free; $2A = A$ and $1 \notin 3A$ by [[grp.abelian.eg-subgroups-of-q-not-isomorphic]].
+
+  (c) The group $\mathbb{Z}/2 \oplus \Sigma$ with $\Sigma = \bigoplus_{n \ge 1} \mathbb{Z}$ is an external direct sum of cyclic groups. $(1, 0)$ has order $2$ and $(0, e_1)$ has infinite order. It is not finitely generated, since $\Sigma$ is a quotient of it and is not finitely generated ([[grp.abelian.eg-infinite-sums-of-cyclics]]).
+
+  (d) By part 3 of [[grp.abelian.properties-of-sums-of-cyclics]] the only divisible subgroup of a direct sum of cyclic groups is $0$; a divisible group is a divisible subgroup of itself.
+
+  (e) A finitely generated abelian group is a direct sum of finitely many cyclic groups, each infinite or of order $d > 1$ ([[grp.abelian.finitely-generated-structure]]). An infinite cyclic group is indecomposable, and a cyclic group of order $d$ is, by the Chinese remainder theorem ([[grp.products.crt]]), a direct sum of cyclic groups of prime power order, one for each prime dividing $d$; these are indecomposable (part 4 of [[grp.abelian.properties-of-sums-of-cyclics]]). So every finitely generated abelian group is a direct sum of indecomposable groups. (The group $0$ is the empty direct sum.)
+source:
+  path: lessons/groups/abelian/12-not-sums-of-cyclics.md
+  first: 653
+  last: 682
+solves: x.grp.abelian.not-sums-of-cyclics.06
+techniques:
+- atom: tech.test-against-infinite-groups
+  citation: '[[tech.test-against-infinite-groups]] in (a), (b), (c).'
+references:
+- grp.abelian.eg-infinite-sums-of-cyclics
+- grp.abelian.eg-subgroups-of-q-not-isomorphic
+- grp.abelian.false-finitely-generated-divisible
+- grp.abelian.finitely-generated-structure
+- grp.abelian.properties-of-sums-of-cyclics
+- grp.abelian.subgroups-of-prufer
+- grp.products.crt
+- grp.zoo.false-every-finitely-generated-subgroup-cyclic-means-cyclic
+- tech.test-against-infinite-groups
+annotations:
+  technique_note:
+  - '[[tech.test-against-infinite-groups]] in (a), (b), (c).'
+  related_uses:
+  - '[[grp.zoo.false-every-finitely-generated-subgroup-cyclic-means-cyclic]] for (a); [[grp.abelian.false-finitely-generated-divisible]]
+    for (d).'

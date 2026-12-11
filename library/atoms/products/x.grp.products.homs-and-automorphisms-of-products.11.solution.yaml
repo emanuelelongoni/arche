@@ -1,0 +1,24 @@
+id: x.grp.products.homs-and-automorphisms-of-products.11.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  Apply [[grp.products.endomorphisms-as-matrices]] with $A = B = \mathbb{Z}$. Its entries are homomorphisms $\mathbb{Z} \to \mathbb{Z}$. A homomorphism $f : \mathbb{Z} \to \mathbb{Z}$ is fixed by $k = f(1)$, since $f(m) = m f(1)$ for every integer $m$ (by the laws of exponents in additive notation), and every $k$ occurs, since $m \mapsto km$ is a homomorphism. Under this, composition of homomorphisms is multiplication of the integers $k$ ($m \mapsto k(lm) = (kl)m$) and their sum is addition. So an endomorphism of $\mathbb{Z} \times \mathbb{Z}$ is the same as a $2 \times 2$ integer matrix $M = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$, acting by the formula of the exercise, and by part 2 of the theorem composition is the product of matrices.
+
+  By part 3, the endomorphism is an automorphism exactly when $M$ has an inverse integer matrix $N$, with $MN = NM = I$. If so, $\det M \cdot \det N = \det I = 1$, since the determinant of a product of matrices is the product of their determinants; both are integers, so $\det M = \pm 1$. Conversely, if $ad - bc = \epsilon$ with $\epsilon = \pm 1$, then $N = \epsilon \begin{pmatrix} d & -b \\ -c & a \end{pmatrix}$ has integer entries, and multiplying out gives $MN = NM = \epsilon^2 I = I$.
+source:
+  path: lessons/groups/products/04-homs-and-automorphisms-of-products.md
+  first: 782
+  last: 797
+solves: x.grp.products.homs-and-automorphisms-of-products.11
+techniques: []
+references:
+- grp.abelian.smith-normal-form
+- grp.linear.eg-integer-matrices
+- grp.products.endomorphisms-as-matrices
+annotations:
+  technique_note:
+  - None from the registry; the solution applies the matrix theorem and the multiplicativity of the determinant.
+  related_uses:
+  - '[[grp.abelian.smith-normal-form]], where integer matrices with an integer inverse are used to change
+    bases of $\mathbb{Z}^n$; [[grp.linear.eg-integer-matrices]].'

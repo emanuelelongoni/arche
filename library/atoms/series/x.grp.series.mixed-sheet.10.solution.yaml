@@ -1,0 +1,44 @@
+id: x.grp.series.mixed-sheet.10.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  (a) Let $M_1, \dots, M_k$ be all the maximal normal subgroups of $G$. Then $G/R(G)$ is isomorphic to the direct product of some of the groups $G/M_j$ ([[x.grp.series.jordan-holder.16]]), and each $G/M_j$ is simple. (For $G = 1$ there are none and the product is empty.)
+
+  (b) Let $G/N$ be the internal direct product of simple subgroups $T_1/N, \dots, T_k/N$. If $k = 0$ then $N = G$. Otherwise, for each $i$ let $P_i/N$ be the product of the $T_j/N$ with $j \ne i$. Then $P_i \trianglelefteq G$ and $G/P_i \cong T_i/N$ is simple, so $P_i$ is a maximal normal subgroup of $G$. An element of $G/N$ lying in every $P_i/N$ has trivial component in every $T_i/N$, so it is trivial: $P_1 \cap \cdots \cap P_k = N$. Hence $R(G) \le N$.
+
+  (c) If $R(G) = 1$, then $G \cong G/R(G)$ is a product of simple groups by (a). If $G$ is a product of simple groups, (b) with $N = 1$ gives $R(G) = 1$.
+
+  (d)
+
+  | $G$ | order of $R(G)$ | order of $\operatorname{Soc}(G)$ |
+  |---|---|---|
+  | $S_4$ | $12$ | $4$ |
+  | $D_4$ | $2$ | $2$ |
+  | $C_{12}$ | $2$ | $6$ |
+  | $SL_2(\mathbb{F}_3)$ | $8$ | $2$ |
+
+  $S_4$ has one maximal normal subgroup, $A_4$, and one minimal normal subgroup, $V_4$. $D_4$ has three maximal normal subgroups, of order $4$, meeting in $\langle r^2 \rangle$, which is also its only minimal normal subgroup. $C_{12} = \langle g \rangle$ has the maximal subgroups $\langle g^2 \rangle$ and $\langle g^3 \rangle$, meeting in $\langle g^6 \rangle$; its socle is $\langle g^2 \rangle$, of order $6$. The normal subgroups of $SL_2(\mathbb{F}_3)$ form the chain $1 < Z < Q < SL_2(\mathbb{F}_3)$, so $R = Q$ and the socle is $Z$.
+
+  By (a) and (b), $R(G)$ is the smallest normal subgroup with a completely reducible quotient. The socle looks at the bottom of the group and $R(G)$ at the top; $G$ is completely reducible exactly when the socle is everything, and exactly when $R(G)$ is nothing.
+source:
+  path: lessons/groups/series/14-mixed-sheet.md
+  first: 681
+  last: 716
+solves: x.grp.series.mixed-sheet.10
+techniques:
+- atom: tech.take-a-maximal-normal-subgroup
+  citation: '[[tech.take-a-maximal-normal-subgroup]]: the quotient by one is simple, and the quotient
+    by an intersection of several is a product of simple groups.'
+references:
+- grp.pgroups.maximal-subgroups
+- grp.series.completely-reducible-groups
+- tech.take-a-maximal-normal-subgroup
+- x.grp.series.jordan-holder.16
+annotations:
+  technique_note:
+  - '[[tech.take-a-maximal-normal-subgroup]]: the quotient by one is simple, and the quotient by an intersection
+    of several is a product of simple groups.'
+  related_uses:
+  - '[[x.grp.series.jordan-holder.16]]; [[grp.series.completely-reducible-groups]]; for a $p$-group, $R(G)$
+    is the Frattini subgroup ([[grp.pgroups.maximal-subgroups]]), and $G/R(G)$ is elementary abelian.'

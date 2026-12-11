@@ -1,0 +1,31 @@
+id: x.grp.homs.correspondence.05.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** Six subgroups: $V_4$ (index $6$); three subgroups of order $8$ (index $3$), namely $V_4 \cup (1\,2)V_4$, $V_4 \cup (1\,3)V_4$ and $V_4 \cup (1\,4)V_4$; $A_4$ (index $2$); and $S_4$ (index $1$). The normal ones are $V_4$, $A_4$ and $S_4$.
+
+  *The quotient.* $S_4/V_4$ has order $24/4 = 6$. It is not abelian: $(1\,2)(1\,3) = (1\,3\,2)$ and $(1\,3)(1\,2) = (1\,2\,3)$, and these lie in different cosets of $V_4$ because $(1\,3\,2)^{-1}(1\,2\,3) = (1\,2\,3)^2 = (1\,3\,2) \notin V_4$. It is a copy of $S_3$: the copy of $S_3$ in $S_4$ that fixes $4$ meets $V_4$ only in $e$, so it maps injectively, hence onto, the quotient of order $6$ ([[grp.homs.eg-s4-modulo-v4]]). $S_3$ has six subgroups: the trivial one, three of order $2$, one of order $3$, and itself; the normal ones are the trivial subgroup, the subgroup of order $3$ and $S_3$.
+
+  *Lifting.* By part 1 of [[grp.homs.correspondence]] there are exactly six subgroups of $S_4$ containing $V_4$, one above each subgroup of the quotient, and by part 4 each has the same index as its image: $6, 3, 3, 3, 2, 1$, so orders $4, 8, 8, 8, 12, 24$. The subgroup above a subgroup $\lbrace V_4, tV_4 \rbrace$ of order $2$ is $V_4 \cup tV_4$; taking $t = (1\,2)$, $(1\,3)$, $(1\,4)$ gives three different cosets, hence three different subgroups (the three Sylow $2$-subgroups of $S_4$). For instance $V_4 \cup (1\,2)V_4 = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3), (1\,2), (3\,4), (1\,3\,2\,4), (1\,4\,2\,3) \rbrace$. The subgroup of order $12$ containing $V_4$ is $A_4$, since $A_4$ contains $V_4$ and the order-$12$ subgroup above $V_4$ is unique. By part 5, the normal subgroups among the six are those above the normal subgroups of $S_3$: $V_4$, $A_4$ and $S_4$. The three of order $8$ are not normal, matching the three non-normal subgroups of order $2$ in $S_3$.
+source:
+  path: lessons/groups/homomorphisms/07-correspondence.md
+  first: 599
+  last: 616
+solves: x.grp.homs.correspondence.05
+techniques:
+- atom: tech.lift-from-a-quotient
+  citation: '[[tech.lift-from-a-quotient]].'
+references:
+- grp.homs.correspondence
+- grp.homs.eg-s4-modulo-v4
+- grp.sylow.conjugacy
+- lesson.grp.homs.kernels-and-projections
+- tech.lift-from-a-quotient
+annotations:
+  technique_note:
+  - '[[tech.lift-from-a-quotient]].'
+  related_uses:
+  - The same lift finds the subgroups of $Q_8$ above its centre ([[lesson.grp.homs.kernels-and-projections]],
+    Exercise 3) and the subgroups of $D_n$ above $\langle r^k \rangle$ (Exercise 19). That the three subgroups
+    of order $8$ are conjugate is a case of [[grp.sylow.conjugacy]].

@@ -1,0 +1,16 @@
+id: grp.abelian.false-every-abelian-group-sum-of-cyclics.witness
+kind: witness
+cluster: abelian
+status: draft
+body: |-
+  $\mathbb{Q}$ ([[grp.abelian.q-not-sum-of-cyclics]], two proofs). Torsion witnesses: $\mathbb{Q}/\mathbb{Z}$ and $\mathbb{Z}(p^\infty)$ (part 3 of the same theorem). A witness with no element other than $0$ divisible by every $n$: $\mathbb{Z}[1/2]$ (part 2), or $\prod_p \mathbb{Z}/p\mathbb{Z}$ (part 5 of [[grp.abelian.torsion-need-not-split]]).
+
+  *Where the tempting argument fails.* At "let the decompositions grow". If $H \le H'$ are finitely generated, a decomposition of $H$ into cyclic summands need not be part of any decomposition of $H'$, because $H$ need not be a direct summand of $H'$. In $\mathbb{Q}$ take $H = \langle 1/n! \rangle$ and $H' = \langle 1/(n+1)! \rangle$. Both are infinite cyclic, $H$ has index $n + 1$ in $H'$, and an infinite cyclic group is indecomposable, so its only direct summands are $0$ and itself. Each time the subgroup grows the old generator must be thrown away, and in the union nothing is left. Exercise 9 is this failure in the form of a proof with one wrong step.
+source:
+  path: lessons/groups/abelian/12-not-sums-of-cyclics.md
+  first: 452
+  last: 460
+refutes: grp.abelian.false-every-abelian-group-sum-of-cyclics
+references:
+- grp.abelian.q-not-sum-of-cyclics
+- grp.abelian.torsion-need-not-split

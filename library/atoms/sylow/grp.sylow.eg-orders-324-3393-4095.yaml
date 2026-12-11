@@ -1,0 +1,30 @@
+id: grp.sylow.eg-orders-324-3393-4095
+kind: example
+cluster: sylow
+status: draft
+body: |-
+  **Example (three larger orders, each settled first by a different argument).** The orders $324$ and $3393$ both fall to a factorial; what differs is the argument tried first, and at $4095$ neither a factorial nor a count works.
+
+  *Order $324 = 2^2 \cdot 3^4$: a factorial.* The number $n_3$ divides $4$ and is $1$ modulo $3$, so $n_3 \in \lbrace 1, 4 \rbrace$; the $2$-part says nothing, since $n_2$ may be any of $1, 3, 9, 27, 81$. If $n_3 = 1$ the Sylow $3$-subgroup is normal. If $n_3 = 4$, conjugation on the four Sylow $3$-subgroups gives $\psi : G \to S_4$ with kernel $K \ne G$ ([[grp.sylow.sylow-count-factorial]]). The order of $G/K$ divides both $324$ and $4! = 24$, so it divides $\gcd(324, 24) = 12$, and $|K| \ge 324/12 = 27$. Either way $G$ has a normal subgroup other than $\lbrace e \rbrace$ and $G$, so no group of order $324$ is simple. The prime-power test gives the same at once: $3^4 = 81$ does not divide $(4 - 1)! = 6$.
+
+  *Order $3393 = 3^2 \cdot 13 \cdot 29$: counting elements, or a factorial.* The allowed values are
+
+  $$n_3 \in \lbrace 1, 13 \rbrace, \qquad n_{13} \in \lbrace 1, 261 \rbrace, \qquad n_{29} \in \lbrace 1, 117 \rbrace ,$$
+
+  since the divisors of $377 = 13 \cdot 29$ that are $1$ modulo $3$ are $1$ and $13$; those of $261 = 9 \cdot 29$ that are $1$ modulo $13$ are $1$ and $261 = 20 \cdot 13 + 1$; and those of $117 = 9 \cdot 13$ that are $1$ modulo $29$ are $1$ and $117 = 4 \cdot 29 + 1$. So the arithmetic leaves $n_{13} = 261$ and $n_{29} = 117$ possible. They cannot both happen: the primes $13$ and $29$ divide $3393$ once, so by [[grp.sylow.elements-of-order-p]] there would be $261 \cdot 12 = 3132$ elements of order $13$ and $117 \cdot 28 = 3276$ of order $29$, which is $6408 > 3393$ elements. So every group of order $3393$ has a normal Sylow $13$-subgroup or a normal Sylow $29$-subgroup. A second route uses the prime $3$ instead: if $n_3 = 13$, conjugation gives a map to $S_{13}$, and $3393 \nmid 13!$ because the prime $29$ is larger than every factor of $13!$; so the kernel is neither $\lbrace e \rbrace$ nor $G$. This route gives only non-simplicity. The prime-power test is silent at all three primes (for instance $9$ divides $376!$).
+
+  *Order $4095 = 3^2 \cdot 5 \cdot 7 \cdot 13$: one normaliser inside another.* The allowed values are
+
+  $$n_3 \in \lbrace 1, 7, 13, 91 \rbrace, \quad n_5 \in \lbrace 1, 21, 91 \rbrace, \quad n_7 \in \lbrace 1, 15 \rbrace, \quad n_{13} \in \lbrace 1, 105 \rbrace .$$
+
+  Suppose $G$ is simple of order $4095$. It is not abelian (its order is not prime), so $n_p > 1$ for each of the four primes. The factorial tests exclude only $n_3 = 7$, because $13 \nmid 7!$; the values $n_3 \in \lbrace 13, 91 \rbrace$, $n_5 \in \lbrace 21, 91 \rbrace$, $n_7 = 15$ and $n_{13} = 105$ all satisfy $4095 \mid k!/2$. The prime-power test is silent at every prime. Counting elements fails too: there would be $105 \cdot 12 = 1260$ elements of order $13$, $15 \cdot 6 = 90$ of order $7$, at most $91 \cdot 4 = 364$ of order $5$, and at most $91 \cdot 8 = 728$ elements of $3$-power order other than $e$; with $e$ that is at most $2443$ elements, fewer than $4095$.
+
+  What works is the normaliser of a Sylow $7$-subgroup $P_7$. Since $n_7 = 15$, $|N_G(P_7)| = 4095/15 = 273 = 3 \cdot 7 \cdot 13$. Inside $N_G(P_7)$, the number of Sylow $13$-subgroups divides $21$ and is $1$ modulo $13$; the divisors $1, 3, 7, 21$ of $21$ are $1, 3, 7, 8$ modulo $13$, so that number is $1$. So $N_G(P_7)$ has a unique Sylow $13$-subgroup $Q$, of order $13$, the full power of $13$ in $4095$. By [[grp.sylow.normaliser-inside-normaliser]], $n_{13}(G)$ divides $n_7(G) = 15$; but $n_{13}(G) = 105$. In terms of orders: $N_G(P_7) \le N_G(Q)$ would make $273$ divide $|N_G(Q)| = 4095/105 = 39$. This contradiction shows that no group of order $4095$ is simple.
+source:
+  path: lessons/groups/sylow/09-no-simple-below-60.md
+  first: 436
+  last: 454
+references:
+- grp.sylow.elements-of-order-p
+- grp.sylow.normaliser-inside-normaliser
+- grp.sylow.sylow-count-factorial

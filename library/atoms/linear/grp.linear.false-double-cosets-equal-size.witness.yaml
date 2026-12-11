@@ -1,0 +1,17 @@
+id: grp.linear.false-double-cosets-equal-size.witness
+kind: witness
+cluster: linear
+status: draft
+body: |-
+  $GL_2(\mathbb{F}_2)$: $|B| = 2$ and $|BP_sB| = 4$ (the pair at the top). In $GL_2(\mathbb{F}_3)$ the sizes are $12$ and $36$, and $36$ does not even divide $48$.
+
+  *The step that fails.* The map $b \mapsto b\,g\,b'$ is a bijection from $B$ to $Bgb'$, but a double coset is a union of several right cosets $Bgb'$, and the number of them, $[B : B \cap g^{-1}Bg]$, depends on $g$. The sizes are given by [[grp.linear.bruhat-cell-size]]. This is the witness of [[grp.actions.false-double-cosets-have-equal-size]] under $GL_2(\mathbb{F}_2) \cong S_3$ ([[grp.linear.eg-gl2-f2-is-s3]]).
+source:
+  path: lessons/groups/linear/08-borel-and-bruhat.md
+  first: 747
+  last: 755
+refutes: grp.linear.false-double-cosets-equal-size
+references:
+- grp.actions.false-double-cosets-have-equal-size
+- grp.linear.bruhat-cell-size
+- grp.linear.eg-gl2-f2-is-s3

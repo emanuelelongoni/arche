@@ -1,0 +1,14 @@
+id: grp.extensions.new-characters-from-old
+kind: statement
+cluster: extensions
+status: draft
+body: |-
+  **Proposition (two ways to get new characters from old ones).**
+
+  1. *Lifting from a quotient.* Let $N \trianglelefteq G$, let $q : G \to G/N$ be the quotient map, and let $(V, \bar\rho)$ be a representation of $G/N$ with character $\bar\chi$. Then $\rho = \bar\rho \circ q$ is a representation of $G$ on $V$ with character $\chi(g) = \bar\chi(gN)$, and $N \le \ker \rho$. A subspace of $V$ is invariant under $G$ exactly when it is invariant under $G/N$; so $\rho$ is irreducible exactly when $\bar\rho$ is.
+  2. *Multiplying by a linear character.* Let $(V, \rho)$ be a representation of $G$ with character $\chi$ and let $\lambda : G \to \mathbb{C}^\times$ be a homomorphism. Then $g \mapsto \lambda(g)\rho(g)$ is a representation of $G$ on $V$ with character $\lambda\chi : g \mapsto \lambda(g)\chi(g)$. It has the same invariant subspaces as $\rho$; so it is irreducible exactly when $\rho$ is.
+source:
+  path: lessons/groups/extensions/11-characters.md
+  first: 296
+  last: 301
+references: []

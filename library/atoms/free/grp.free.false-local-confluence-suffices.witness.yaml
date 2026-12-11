@@ -1,0 +1,15 @@
+id: grp.free.false-local-confluence-suffices.witness
+kind: witness
+cluster: free
+status: draft
+body: |-
+  Work with words in four letters $a, b, c, d$ and the rules $a \to b$, $b \to a$, $a \to c$, $b \to d$, each replacing a single letter. Two steps at different places of a word commute: each can still be made after the other, with the same result. Two different steps at the same place start from $a$ or from $b$: from $a$ they give $b$ and $c$, and $b \to a \to c$; from $b$ they give $a$ and $d$, and $a \to b \to d$. So the system is locally confluent. But the one-letter word $a$ has the irreducible forms $c$ (by $a \to c$) and $d$ (by $a \to b \to d$), and $c \ne d$.
+
+  *Where the argument fails.* At the induction principle in the proof of [[grp.free.confluence-lemma]]: the elements that are not good (here $a$ and $b$) rewrite into each other forever, $a \to b \to a \to \cdots$, and that infinite chain is exactly what termination excludes.
+source:
+  path: lessons/groups/free/03-reduced-words.md
+  first: 455
+  last: 463
+refutes: grp.free.false-local-confluence-suffices
+references:
+- grp.free.confluence-lemma

@@ -1,0 +1,36 @@
+id: x.grp.pgroups.order-p-cubed.07.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** (a) $C_{p^2} \rtimes C_p$ for odd $p$; $D_4$ for $p = 2$. (b) The map sending $t \mapsto at + b$ to the matrix with entries $a, b$ is an isomorphism. (c) $H_p$ ($D_4$ when $p = 2$) for $GL_3(\mathbb{F}_p)$; $A_p$ itself, so again $C_{p^2} \rtimes C_p$ ($D_4$ when $p = 2$), for the affine group.
+
+  (a) Write $(a, b)$ for $t \mapsto at + b$. Composing, $(a, b) \circ (c, d)$ sends $t$ to $a(ct + d) + b = act + (ad + b)$, so $(a, b)(c, d) = (ac, ad + b)$. If $a \equiv c \equiv 1 \pmod p$ then $ac \equiv 1$, so $A_p$ is closed; it contains the identity $(1, 0)$; and $(a, b)$ has inverse $(a^{-1}, -a^{-1} b)$, where $a$ is a unit and $a^{-1} \equiv 1 \pmod p$. There are $p$ values $a = 1 + kp$ ($0 \le k < p$) and $p^2$ values of $b$, so $\lvert A_p \rvert = p^3$. Let $\tau = (1, 1)$, the translation $t \mapsto t + 1$, of order $p^2$, and $\sigma = (1 + p, 0)$, of order $p$ because $1 + p$ has order $p$ modulo $p^2$ ([[grp.pgroups.order-p-cubed-models]]). Then $\sigma \tau \sigma^{-1}$ sends $t$ to $(1 + p)\big((1 + p)^{-1} t + 1\big) = t + (1 + p)$, so $\sigma \tau \sigma^{-1} = \tau^{1+p}$. By [[grp.pgroups.c-p-squared-by-c-p-recognition]], $A_p \cong C_{p^2} \rtimes C_p$, for every $p$. For $p = 2$ that group is $D_4$ ([[grp.pgroups.eg-recipes-coincide-at-p-equals-2]]).
+
+  (b) $\begin{pmatrix} a & b \\ 0 & 1 \end{pmatrix}\begin{pmatrix} c & d \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} ac & ad + b \\ 0 & 1 \end{pmatrix}$, which is the rule $(a, b)(c, d) = (ac, ad + b)$ of (a). So the map is a bijective homomorphism.
+
+  (c) $\lvert GL_3(\mathbb{F}_p) \rvert = (p^3 - 1)(p^3 - p)(p^3 - p^2) = p^3 (p^3 - 1)(p^2 - 1)(p - 1)$ ([[grp.linear.order-of-gl]]), and the last three factors are prime to $p$, so a Sylow $p$-subgroup has order $p^3$. The unitriangular matrices have order $p^3$ and form one ([[grp.sylow.sylow-of-gl]]); all Sylow $p$-subgroups are conjugate ([[grp.sylow.conjugacy]]), hence isomorphic to $H_p$. The affine group has order $p(p-1) \cdot p^2 = p^3(p - 1)$, so $A_p$, of order $p^3$, is a Sylow $p$-subgroup of it.
+source:
+  path: lessons/groups/pgroups/10-order-p-cubed.md
+  first: 669
+  last: 690
+solves: x.grp.pgroups.order-p-cubed.07
+techniques:
+- atom: tech.realise-inside-a-concrete-group
+  citation: '[[tech.realise-inside-a-concrete-group]].'
+references:
+- grp.linear.order-of-gl
+- grp.nilpotent.eg-order-p-cubed
+- grp.pgroups.c-p-squared-by-c-p-recognition
+- grp.pgroups.eg-recipes-coincide-at-p-equals-2
+- grp.pgroups.order-p-cubed-models
+- grp.pgroups.pair-unitriangular-over-f3-and-f2
+- grp.sylow.conjugacy
+- grp.sylow.sylow-of-gl
+- tech.realise-inside-a-concrete-group
+annotations:
+  technique_note:
+  - '[[tech.realise-inside-a-concrete-group]].'
+  related_uses:
+  - '[[grp.nilpotent.eg-order-p-cubed]], which uses the same model of $C_{p^2} \rtimes C_p$; [[grp.pgroups.pair-unitriangular-over-f3-and-f2]],
+    the model of $H_p$ by matrices; [[grp.sylow.sylow-of-gl]].'

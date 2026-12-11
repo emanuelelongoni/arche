@@ -1,0 +1,18 @@
+id: grp.nilpotent.stability-group-coprime
+kind: statement
+cluster: nilpotent
+status: draft
+body: |-
+  **Theorem (stabilising automorphisms of coprime order are trivial).** Let $\mathcal{G}$ be a chain of $n$ steps in a group $G$; the terms need not be normal. Let $a \in \mathrm{St}(\mathcal{G})$ have finite order $m$.
+
+  1. If no element of $G$ other than $e$ has order dividing $m$, then $a$ is the identity.
+  2. If $G$ is finite, every prime that divides the order of an element of $\mathrm{St}(\mathcal{G})$ divides $|G|$, and so every prime dividing $|\mathrm{St}(\mathcal{G})|$ divides $|G|$. In particular an automorphism of $G$ of order prime to $|G|$ that stabilises a chain is the identity.
+
+  Part 1 applies to infinite groups: for instance, in a group with no elements of finite order other than $e$, every stabilising automorphism of finite order is the identity. Each hypothesis is needed: [[grp.nilpotent.false-trivial-on-n-and-quotient-is-trivial]] drops the condition on the order, and [[grp.nilpotent.false-trivial-on-centre-coprime]] keeps it but asks less than stabilising a chain.
+source:
+  path: lessons/groups/nilpotent/08-stability-groups.md
+  first: 167
+  last: 174
+references:
+- grp.nilpotent.false-trivial-on-centre-coprime
+- grp.nilpotent.false-trivial-on-n-and-quotient-is-trivial

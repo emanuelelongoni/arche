@@ -1,0 +1,49 @@
+id: x.grp.nilpotent.commutator-calculus.09.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  *One group containing $G$ and $A$.* Let $\Gamma = G \rtimes A$ be the semidirect product for the action of $A$ on $G$ ([[grp.products.semidirect-product]]). It contains $G$ as a normal subgroup and $A$ as a subgroup, with $\Gamma = GA$ and $G \cap A = 1$, and conjugation by $\alpha \in A$ acts on $G$ as the automorphism: $\alpha g \alpha^{-1} = \alpha(g)$. So for $g \in G$ and $\alpha \in A$, computing in $\Gamma$,
+
+  $$[g, \alpha] = g^{-1}\alpha^{-1} g\,\alpha = g^{-1}\cdot\alpha^{-1}(g) .$$
+
+  As $\alpha$ runs over $A$ so does $\alpha^{-1}$. So the hypotheses say: $[n, \alpha] = e$ for $n \in N$, and $[g, \alpha] \in N$ for $g \in G$. In terms of subgroups of $\Gamma$:
+
+  $$[N, A] = 1, \qquad [G, A] \le N .$$
+
+  (a) By part 6 of [[grp.nilpotent.commutator-subgroup-basics]], $[G, A, A] \le [N, A] = 1$, and $[A, G, A] = [[G, A], A] = 1$ too. Apply [[grp.nilpotent.three-subgroups-lemma]] in $\Gamma$ with trivial normal subgroup to the subgroups $A, G, A$ in this order: from $[A, G, A] = 1$ and $[G, A, A] = 1$ it follows that $[A, A, G] = 1$. So every $\delta \in A'$ commutes in $\Gamma$ with every $g \in G$, that is $\delta(g) = \delta g \delta^{-1} = g$. An automorphism that fixes every element is the identity, so $A' = 1$. $\blacksquare$
+
+  (b) Put $M = [N, G]$. It is normal in $G$ by [[grp.nilpotent.commutator-of-normal-products]]. It is normalised by $A$: for $\alpha \in A$, $n \in N$, $g \in G$ we have $\alpha[n, g]\alpha^{-1} = [\alpha(n), \alpha(g)] = [n, \alpha(g)] \in M$, so conjugation by $\alpha$ maps the generators of $M$ into $M$, and the same for $\alpha^{-1}$. Since $\Gamma = GA$, $M$ is normal in $\Gamma$. Now $[G, A, G] \le [N, G] = M$ and $[A, G, G] = [[G, A], G] \le M$. Apply the three subgroups lemma in $\Gamma$ with the normal subgroup $M$ to $G, A, G$ in this order: from $[G, A, G] \le M$ and $[A, G, G] \le M$ it follows that $[G, G, A] \le M$. So for $g \in G'$ and $\alpha \in A$, $g^{-1}\alpha^{-1}(g) = [g, \alpha] \in [N, G]$; replace $\alpha$ by $\alpha^{-1}$. If $N$ is central then $[N, G] = 1$ and $\alpha(g) = g$. $\blacksquare$
+
+  (c) Let $G = S_4$, $N = V_4$, and let $\alpha$ be conjugation by $v = (1\,2)(3\,4)$: $\alpha(g) = v g v^{-1}$. It fixes every element of $V_4$, because $V_4$ is abelian, and $g^{-1}\alpha(g) = g^{-1} v g \cdot v^{-1} \in V_4$, because $V_4$ is normal. So $A = \lbrace \mathrm{id}, \alpha \rbrace$ satisfies the hypotheses. But $(1\,2\,3) \in A_4 = G'$ and $\alpha((1\,2\,3)) = (2\,1\,4) = (1\,4\,2)$. Here $[N, G] = V_4$, and indeed $(1\,2\,3)^{-1}(1\,4\,2) \in V_4$.
+source:
+  path: lessons/groups/nilpotent/04-commutator-calculus.md
+  first: 810
+  last: 843
+solves: x.grp.nilpotent.commutator-calculus.09
+techniques:
+- atom: tech.rotate-with-three-subgroups-lemma
+  citation: '[[tech.translate-into-commutator-language]], [[tech.rotate-with-three-subgroups-lemma]].
+    The first step, placing a group and its automorphisms in one group so that the commutator calculus
+    applies to both, is not in the registry; it is described under "Techniques in this lesson".'
+- atom: tech.translate-into-commutator-language
+  citation: '[[tech.translate-into-commutator-language]], [[tech.rotate-with-three-subgroups-lemma]].
+    The first step, placing a group and its automorphisms in one group so that the commutator calculus
+    applies to both, is not in the registry; it is described under "Techniques in this lesson".'
+references:
+- grp.nilpotent.commutator-of-normal-products
+- grp.nilpotent.commutator-subgroup-basics
+- grp.nilpotent.three-subgroups-lemma
+- grp.products.holomorph
+- grp.products.semidirect-product
+- tech.rotate-with-three-subgroups-lemma
+- tech.translate-into-commutator-language
+annotations:
+  technique_note:
+  - '[[tech.translate-into-commutator-language]], [[tech.rotate-with-three-subgroups-lemma]]. The first
+    step, placing a group and its automorphisms in one group so that the commutator calculus applies to
+    both, is not in the registry; it is described under "Techniques in this lesson".'
+  related_uses:
+  - The group $\Gamma$ for $A = \mathrm{Aut}(G)$ is the holomorph ([[grp.products.holomorph]]). Part (a)
+    is the case $n = 2$ of Exercise 18. Automorphisms that induce the identity on $G/Z(G)$ are the central
+    automorphisms; by (b) with $N = Z(G)$, those that also fix $Z(G)$ elementwise fix $G'$ elementwise.

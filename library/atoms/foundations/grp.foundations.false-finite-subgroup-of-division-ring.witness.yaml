@@ -1,0 +1,20 @@
+id: grp.foundations.false-finite-subgroup-of-division-ring.witness
+kind: witness
+cluster: foundations
+status: draft
+body: |-
+  $Q_8 = \lbrace \pm 1, \pm i, \pm j, \pm k \rbrace$ inside the quaternions: a finite group of non-zero elements, not cyclic, in which $X^2 + 1$ has six roots ([[grp.foundations.eg-square-roots-of-minus-one-in-q8]]).
+
+  *Where the argument fails.* Earlier than the step about zero factors: at the identity $f(x) - f(c) = (x - c)\,q(x)$. For $f = X^2 + 1$ and the root $c = i$ the proof takes $q = X + i$. But for a quaternion $x$,
+
+  $$(x - i)(x + i) = x^2 + xi - ix - i^2 = (x^2 + 1) + (xi - ix) ,$$
+
+  which equals $x^2 + 1$ only when $x$ commutes with $i$. At $x = j$: $j^2 + 1 = 0$, while $(j - i)(j + i) = ji - ij = -2k \ne 0$. So $j$ is a root of $f$ and not a root of the product, and the proof has no product to which the step about zero factors could be applied. The counting criterion itself is not contradicted: it is given a group with eight solutions of $x^4 = e$. This is the same witness and the same failing step as [[grp.abelian.false-finite-subgroup-of-division-ring-cyclic]], located here in the proof of this lesson.
+source:
+  path: lessons/groups/foundations/14-cyclic-by-counting.md
+  first: 430
+  last: 442
+refutes: grp.foundations.false-finite-subgroup-of-division-ring
+references:
+- grp.abelian.false-finite-subgroup-of-division-ring-cyclic
+- grp.foundations.eg-square-roots-of-minus-one-in-q8

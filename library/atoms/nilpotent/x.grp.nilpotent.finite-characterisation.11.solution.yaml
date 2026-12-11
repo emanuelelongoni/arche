@@ -1,0 +1,28 @@
+id: x.grp.nilpotent.finite-characterisation.11.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  **Answer.** $u = 9$; a marker accepts any integer $u$ with $u \equiv 9$ modulo $12$, and no other.
+
+  $u$ must be a multiple of $3 = |y|$, so that $y^u = e$, and must be $1$ modulo $4 = |z|$, so that $z^u = z$. Modulo $12$ the only such residue is $9$: the multiples of $3$ below $12$ are $0, 3, 6, 9$, which are $0, 3, 2, 1$ modulo $4$. With $u = 9$: $y^9 = (y^3)^3 = e$ and $z^9 = (z^4)^2 z = z$. A systematic way to find $u$: $1 = 1 \cdot 4 - 1 \cdot 3$, and $u = -3$ is a multiple of $3$ that is $1$ modulo $4$; $-3 \equiv 9$ modulo $12$.
+source:
+  path: lessons/groups/nilpotent/06-finite-characterisation.md
+  first: 703
+  last: 720
+solves: x.grp.nilpotent.finite-characterisation.11
+techniques:
+- atom: tech.bezout-on-exponents
+  citation: '[[tech.bezout-on-exponents]].'
+references:
+- grp.foundations.coprime-factorisation
+- grp.nilpotent.subgroups-split-over-primes.proof-primary-components-of-each-element
+- grp.products.crt
+- tech.bezout-on-exponents
+annotations:
+  technique_note:
+  - '[[tech.bezout-on-exponents]].'
+  related_uses:
+  - Part 1 of [[grp.nilpotent.subgroups-split-over-primes.proof-primary-components-of-each-element]] makes
+    this choice in general; the same exponent splits an element in [[grp.foundations.coprime-factorisation]]
+    and in [[grp.products.crt]].

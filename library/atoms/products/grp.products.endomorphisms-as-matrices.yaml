@@ -1,0 +1,33 @@
+id: grp.products.endomorphisms-as-matrices
+kind: statement
+cluster: products
+status: draft
+body: |-
+  **Theorem (maps between sums of abelian groups are matrices).** Let $A$, $B$, $C$, $D$ be abelian groups, written additively. For abelian groups $X$ and $Y$, $\operatorname{Hom}(X, Y)$ is an abelian group under $(f + g)(x) = f(x) + g(x)$: the sum is a homomorphism because $Y$ is abelian, $(f + g)(x + x') = f(x) + f(x') + g(x) + g(x') = (f + g)(x) + (f + g)(x')$, and the group laws hold because they hold in $Y$ at each $x$, with the zero map as identity and $x \mapsto -f(x)$ as the inverse of $f$.
+
+  1. Given homomorphisms $f_{11} : A \to C$, $f_{12} : B \to C$, $f_{21} : A \to D$ and $f_{22} : B \to D$, the rule
+
+  $$\varphi(a, b) = \big( f_{11}(a) + f_{12}(b),\ f_{21}(a) + f_{22}(b) \big)$$
+
+  defines a homomorphism $\varphi : A \oplus B \to C \oplus D$. Every homomorphism $A \oplus B \to C \oplus D$ arises in this way from exactly one array, namely $f_{ij} = q_i \circ \varphi \circ \iota_j$, where $\iota_1, \iota_2$ are the inclusions of $A$ and $B$ into $A \oplus B$ and $q_1, q_2$ are the projections of $C \oplus D$. We write $\varphi = \begin{pmatrix} f_{11} & f_{12} \\ f_{21} & f_{22} \end{pmatrix}$.
+
+  2. Composition is matrix multiplication. Let $E$ and $F$ also be abelian groups. If $\psi : C \oplus D \to E \oplus F$ has array $(g_{ij})$, then $\psi \circ \varphi$ has array with entries
+
+  $$(\psi \circ \varphi)_{ik} = g_{i1} \circ f_{1k} + g_{i2} \circ f_{2k} ,$$
+
+  where composition plays the part of multiplication and the sum of homomorphisms the part of addition.
+
+  3. In particular the endomorphisms of $A \oplus B$ are the arrays with $f_{11} \in \operatorname{Hom}(A, A)$, $f_{12} \in \operatorname{Hom}(B, A)$, $f_{21} \in \operatorname{Hom}(A, B)$ and $f_{22} \in \operatorname{Hom}(B, B)$, composed as matrices; the identity is $\begin{pmatrix} \mathrm{id}_A & 0 \\ 0 & \mathrm{id}_B \end{pmatrix}$; and the automorphisms of $A \oplus B$ are the arrays that have an inverse array.
+
+  The hypothesis that the groups are abelian is used twice: to add homomorphisms, and to know that the images of $A$ and $B$ commute so that the hypothesis of part 2 of [[grp.products.homs-out-of-product]], that the images commute elementwise, always holds.
+source:
+  path: lessons/groups/products/04-homs-and-automorphisms-of-products.md
+  first: 190
+  last: 208
+references:
+- grp.products.homs-out-of-product
+relations:
+- relation: uses
+  target: grp.products.homs-out-of-product
+  reason: A homomorphism out of A ⊕ B into an abelian group is a pair of homomorphisms with no condition,
+    because images in an abelian group always commute; this gives the columns of the matrix.

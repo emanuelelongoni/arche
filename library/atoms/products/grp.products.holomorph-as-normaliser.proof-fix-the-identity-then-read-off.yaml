@@ -1,0 +1,77 @@
+id: grp.products.holomorph-as-normaliser.proof-fix-the-identity-then-read-off
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof A of the normaliser theorem: move $e$ back, then read off an automorphism.**
+
+  *Idea.* A permutation that normalises $L$ can be corrected by a translation so that it fixes $e$. A normalising permutation $\tau$ that fixes $e$ satisfies $\tau\lambda(g)\tau^{-1} = \lambda(\tau(g))$, and evaluating the two sides at a point shows that $\tau$ respects products.
+
+  *Part 1.* For $x \in G$: $a\lambda(g)a^{-1}(x) = a\bigl(g\, a^{-1}(x)\bigr) = a(g)\, x$, because $a$ is a homomorphism; this is $\lambda(a(g))(x)$. In the same way $a\rho(g)a^{-1}(x) = a\bigl(a^{-1}(x)\, g^{-1}\bigr) = x\, a(g)^{-1} = \rho(a(g))(x)$.
+
+  *Part 2.* Apply [[grp.products.semidirect-universal-property]] to the homomorphisms $\lambda : G \to \mathrm{Sym}(G)$ ([[grp.permutations.cayley]]) and the inclusion $\operatorname{Aut}(G) \to \mathrm{Sym}(G)$. Its condition $(\ast)$ reads $\lambda(a(g)) = a\,\lambda(g)\,a^{-1}$, which is part 1. So $\Theta(g, a) = \lambda(g)\, a$ is a homomorphism. If $\Theta(g, a)$ is the identity map, then evaluating at $e$ gives $g\, a(e) = g = e$, and then $a = \Theta(e, a)$ is the identity. So the kernel of $\Theta$ is trivial and $\Theta$ is injective. The action is transitive because $\Theta(g, \mathrm{id})$ carries $e$ to $g$. And $\Theta(g, a)(e) = g\, a(e) = g$, so $(g, a)$ fixes $e$ exactly when $g = e$: the stabiliser of $e$ is $\widehat{A}$.
+
+  *Part 3.* The image of $\Theta$ is the set $L \operatorname{Aut}(G)$ of all $\lambda(g)\, a$; it is a subgroup, being the image of a homomorphism. It lies in $N = N_{\mathrm{Sym}(G)}(L)$: $L \le N$, and each $a \in \operatorname{Aut}(G)$ satisfies $aLa^{-1} \subseteq L$ by part 1, and so does $a^{-1}$, whence $aLa^{-1} = L$.
+
+  Conversely let $\sigma \in N$. Put $g_0 = \sigma(e)$ and $\tau = \lambda(g_0)^{-1}\sigma$. Then $\tau \in N$, and $\tau(e) = g_0^{-1} g_0 = e$. This correction by an element of the transitive subgroup $L$ is the move [[tech.frattini-argument]]. Let $g \in G$. Since $\tau$ normalises $L$, there is $g' \in G$ with $\tau\lambda(g)\tau^{-1} = \lambda(g')$, that is,
+
+  $$\tau\,\lambda(g) = \lambda(g')\,\tau .$$
+
+  Evaluate both sides at $e$: the left side gives $\tau(g)$ and the right side gives $g'\,\tau(e) = g'$. So $g' = \tau(g)$, and the equation becomes $\tau\,\lambda(g) = \lambda(\tau(g))\,\tau$. Evaluate both sides at an arbitrary $h \in G$:
+
+  $$\tau(gh) = \tau(g)\,\tau(h) .$$
+
+  So $\tau$ is a bijection of $G$ that respects products, an automorphism of $G$. Hence $\sigma = \lambda(g_0)\,\tau \in L\operatorname{Aut}(G)$, and $N = L\operatorname{Aut}(G)$.
+
+  For the semidirect product: $L$ is normal in its normaliser $N$; $LA = N$ with $A = \operatorname{Aut}(G)$ was just shown; and $L \cap A$ is trivial, because every automorphism fixes $e$ while $\lambda(g)(e) = g$. So $N = L \rtimes A$ in the sense of [[grp.products.semidirect-decomposition]]. An element $\lambda(g)\,a$ fixes $e$ exactly when $g = e$, so the elements of $N$ fixing $e$ are the automorphisms.
+
+  *Part 4.* Let $\iota : x \mapsto x^{-1}$, a permutation of $G$ with $\iota^{-1} = \iota$. By [[grp.permutations.regular-representations-centralise]], $\iota\lambda(g)\iota^{-1} = \rho(g)$, so $\iota L \iota^{-1} = R$, and therefore $N_{\mathrm{Sym}(G)}(R) = \iota N \iota^{-1}$. For $a \in A$ and $x \in G$, $\iota a \iota^{-1}(x) = a(x^{-1})^{-1} = a(x)$, so $\iota$ commutes with every automorphism. Hence
+
+  $$N_{\mathrm{Sym}(G)}(R) = \iota\, L A\, \iota^{-1} = (\iota L \iota^{-1})(\iota A \iota^{-1}) = RA .$$
+
+  Now $\lambda(g^{-1})\,c_g$ sends $x$ to $g^{-1} g x g^{-1} = x g^{-1}$, so $\rho(g) = \lambda(g^{-1})\,c_g \in LA$; and $\rho(g^{-1})\,c_g$ sends $x$ to $g x g^{-1} g = gx$, so $\lambda(g) = \rho(g^{-1})\,c_g \in RA$. As $LA$ and $RA$ are groups containing $A$, this gives $RA \subseteq LA$ and $LA \subseteq RA$. So $N_{\mathrm{Sym}(G)}(R) = RA = LA = N$. Finally $R$ is normal in its normaliser and $R \cap A$ is trivial, because $\rho(g)(e) = g^{-1}$; so $N = R \rtimes A$. $\blacksquare$
+source:
+  path: lessons/groups/products/11-holomorph.md
+  first: 350
+  last: 382
+cited_uses:
+- atom: grp.cosets.normaliser
+  citation: '[[grp.products.semidirect-universal-property]], [[grp.permutations.cayley]], [[grp.permutations.regular-representations-centralise]]
+    (the conjugation by $\iota$ only), [[grp.homs.injective-iff-trivial-kernel]], [[grp.cosets.normaliser]],
+    [[grp.products.semidirect-decomposition]].'
+- atom: grp.homs.injective-iff-trivial-kernel
+  citation: '[[grp.products.semidirect-universal-property]], [[grp.permutations.cayley]], [[grp.permutations.regular-representations-centralise]]
+    (the conjugation by $\iota$ only), [[grp.homs.injective-iff-trivial-kernel]], [[grp.cosets.normaliser]],
+    [[grp.products.semidirect-decomposition]].'
+- atom: grp.permutations.cayley
+  citation: '[[grp.products.semidirect-universal-property]], [[grp.permutations.cayley]], [[grp.permutations.regular-representations-centralise]]
+    (the conjugation by $\iota$ only), [[grp.homs.injective-iff-trivial-kernel]], [[grp.cosets.normaliser]],
+    [[grp.products.semidirect-decomposition]].'
+- atom: grp.permutations.regular-representations-centralise
+  citation: '[[grp.products.semidirect-universal-property]], [[grp.permutations.cayley]], [[grp.permutations.regular-representations-centralise]]
+    (the conjugation by $\iota$ only), [[grp.homs.injective-iff-trivial-kernel]], [[grp.cosets.normaliser]],
+    [[grp.products.semidirect-decomposition]].'
+- atom: grp.products.semidirect-decomposition
+  citation: '[[grp.products.semidirect-universal-property]], [[grp.permutations.cayley]], [[grp.permutations.regular-representations-centralise]]
+    (the conjugation by $\iota$ only), [[grp.homs.injective-iff-trivial-kernel]], [[grp.cosets.normaliser]],
+    [[grp.products.semidirect-decomposition]].'
+- atom: grp.products.semidirect-universal-property
+  citation: '[[grp.products.semidirect-universal-property]], [[grp.permutations.cayley]], [[grp.permutations.regular-representations-centralise]]
+    (the conjugation by $\iota$ only), [[grp.homs.injective-iff-trivial-kernel]], [[grp.cosets.normaliser]],
+    [[grp.products.semidirect-decomposition]].'
+legacy_target: grp.products.holomorph-as-normaliser
+references:
+- grp.cosets.normaliser
+- grp.homs.injective-iff-trivial-kernel
+- grp.permutations.cayley
+- grp.permutations.regular-representations-centralise
+- grp.products.semidirect-decomposition
+- grp.products.semidirect-universal-property
+- tech.frattini-argument
+annotations:
+  uses_note:
+  - '[[grp.products.semidirect-universal-property]], [[grp.permutations.cayley]], [[grp.permutations.regular-representations-centralise]]
+    (the conjugation by $\iota$ only), [[grp.homs.injective-iff-trivial-kernel]], [[grp.cosets.normaliser]],
+    [[grp.products.semidirect-decomposition]].'
+  packaging:
+  - Direct.

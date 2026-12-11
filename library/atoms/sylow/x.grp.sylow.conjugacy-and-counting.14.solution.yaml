@@ -1,0 +1,57 @@
+id: x.grp.sylow.conjugacy-and-counting.14.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  Write $N = N_G(H)$.
+
+  (a) Let $H$ act on the set $X$ of left cosets of $H$ in $G$ by $h \cdot gH = hgH$. For $g \in G$,
+
+  $$hgH = gH \text{ for all } h \in H \iff g^{-1}hg \in H \text{ for all } h \in H \iff g^{-1}Hg \le H \iff g^{-1}Hg = H \iff g \in N .$$
+
+  The first step is the criterion for equality of cosets; the third holds because $g^{-1}Hg$ and $H$ are finite of the same order; the last because $N$ is a subgroup, so $g^{-1} \in N$ exactly when $g \in N$. So the cosets fixed by $H$ are the cosets $gH$ with $g \in N$, that is, the left cosets of $H$ in $N$; there are $[N : H]$ of them. Since $H$ has order a power of $p$ and $|X| = [G : H]$, [[grp.actions.fixed-point-congruence]] gives $[N : H] \equiv [G : H] \pmod p$. (If $H$ is trivial then $N = G$ and both sides are $|G|$.)
+
+  (b) If $p$ divides $[G : H]$ then by (a) $p$ divides $[N : H]$, the order of the quotient group $N/H$. By Cauchy's theorem ([[grp.actions.cauchy]]) $N/H$ has a subgroup $C$ of order $p$. By the correspondence theorem ([[grp.homs.correspondence]]) $K = \lbrace x \in N : xH \in C \rbrace$ is a subgroup of $N$ containing $H$ with $K/H = C$. So $|K| = p\,|H|$ is a power of $p$, $[K : H] = p$, and $H$ is normal in $K$ because $K \le N = N_G(H)$.
+
+  (c) Start with $H_0 = \lbrace e \rbrace$. Suppose $H_i$ of order $p^i$ has been found, with $i < n$. Then $[G : H_i] = p^{n-i} m$ is divisible by $p$, and (b) gives $H_{i+1}$ of order $p^{i+1}$ in which $H_i$ is normal. After $n$ steps the chain is complete.
+
+  (d) If $H$ is a Sylow $p$-subgroup then $p \nmid [N : H]$ by part 3 of [[grp.sylow.normaliser-p-elements]]. If $H$ is not a Sylow $p$-subgroup then $|H| \ne p^n$ by (F3), so $|H| = p^k$ with $k < n$ and $p$ divides $[G : H] = p^{n-k}m$; by (a), $p$ divides $[N : H]$. $\blacksquare$
+
+  *Remarks.* Part (c) is a fifth proof of the existence theorem, and it shows more: there are subgroups of every order $p^i$ with $i \le n$. It uses neither the lemma of this lesson nor conjugacy, only Cauchy's theorem and the fixed-point congruence. Part (b) also proves again that a $p$-subgroup which cannot be enlarged has index prime to $p$.
+source:
+  path: lessons/groups/sylow/03-conjugacy-and-counting.md
+  first: 932
+  last: 964
+solves: x.grp.sylow.conjugacy-and-counting.14
+techniques:
+- atom: tech.act-on-cosets
+  citation: '[[tech.act-on-cosets]], [[tech.interpret-the-fixed-points]], [[tech.count-fixed-points-mod-p]],
+    [[tech.lift-from-a-quotient]].'
+- atom: tech.count-fixed-points-mod-p
+  citation: '[[tech.act-on-cosets]], [[tech.interpret-the-fixed-points]], [[tech.count-fixed-points-mod-p]],
+    [[tech.lift-from-a-quotient]].'
+- atom: tech.interpret-the-fixed-points
+  citation: '[[tech.act-on-cosets]], [[tech.interpret-the-fixed-points]], [[tech.count-fixed-points-mod-p]],
+    [[tech.lift-from-a-quotient]].'
+- atom: tech.lift-from-a-quotient
+  citation: '[[tech.act-on-cosets]], [[tech.interpret-the-fixed-points]], [[tech.count-fixed-points-mod-p]],
+    [[tech.lift-from-a-quotient]].'
+references:
+- grp.actions.cauchy
+- grp.actions.fixed-point-congruence
+- grp.homs.correspondence
+- grp.pgroups.normalisers-grow
+- grp.pgroups.subgroups-of-every-order
+- grp.sylow.counting.proof-fixed-cosets-of-the-sylow
+- grp.sylow.normaliser-p-elements
+- tech.act-on-cosets
+- tech.count-fixed-points-mod-p
+- tech.interpret-the-fixed-points
+- tech.lift-from-a-quotient
+annotations:
+  technique_note:
+  - '[[tech.act-on-cosets]], [[tech.interpret-the-fixed-points]], [[tech.count-fixed-points-mod-p]], [[tech.lift-from-a-quotient]].'
+  related_uses:
+  - For $G$ itself a $p$-group, (a) says that a proper subgroup is properly contained in its normaliser
+    ([[grp.pgroups.normalisers-grow]]), and (c) is close to [[grp.pgroups.subgroups-of-every-order]].
+    With $H$ a Sylow $p$-subgroup, (a) is the middle of [[grp.sylow.counting.proof-fixed-cosets-of-the-sylow]].

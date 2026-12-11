@@ -1,0 +1,28 @@
+id: grp.actions.commuting-pairs.proof-add-centraliser-orders-class-by-class
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof B: add the centraliser orders class by class.**
+
+  *Idea.* Every class contributes exactly $|G|$ to the sum of the centraliser orders.
+
+  For a fixed $x$, the pairs $(x, y)$ with $xy = yx$ are the pairs with $y \in C_G(x)$, so the number of commuting pairs is $\sum_{x \in G} |C_G(x)|$. The classes partition $G$. For $x$ in a class $C$, [[grp.actions.class-size-is-centraliser-index]] gives $|C| \cdot |C_G(x)| = |G|$, so $|C_G(x)| = |G| / |C|$, and the $|C|$ elements of $C$ contribute $|G|$ in total. There are $k$ classes, so the sum is $k|G|$. $\blacksquare$
+source:
+  path: lessons/groups/actions/10-orbit-counting.md
+  first: 333
+  last: 344
+cited_uses:
+- atom: grp.actions.class-size-is-centraliser-index
+  citation: '[[grp.actions.class-size-is-centraliser-index]], [[grp.actions.conjugacy-class]].'
+- atom: grp.actions.conjugacy-class
+  citation: '[[grp.actions.class-size-is-centraliser-index]], [[grp.actions.conjugacy-class]].'
+legacy_target: grp.actions.commuting-pairs
+references:
+- grp.actions.class-size-is-centraliser-index
+- grp.actions.conjugacy-class
+annotations:
+  uses_note:
+  - '[[grp.actions.class-size-is-centraliser-index]], [[grp.actions.conjugacy-class]].'
+  packaging:
+  - Direct.

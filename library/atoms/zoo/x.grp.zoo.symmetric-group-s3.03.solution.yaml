@@ -1,0 +1,30 @@
+id: x.grp.zoo.symmetric-group-s3.03.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  A reflection applied twice puts every point back: $\sigma_i^2 = e$. Check the conditions of the subgroup test for $S_i = \lbrace e, \sigma_i \rbrace$.
+
+  *Identity.* $e \in S_i$.
+
+  *Products.* The four products of elements of $S_i$ are $e e = e$, $e \sigma_i = \sigma_i$, $\sigma_i e = \sigma_i$ and $\sigma_i \sigma_i = e$, all in $S_i$.
+
+  *Inverses.* $e^{-1} = e$, and $\sigma_i^{-1} = \sigma_i$ because $\sigma_i \sigma_i = e$.
+
+  So $S_i$ is a subgroup, of order $2$. In the labelling of the pair [[grp.zoo.pair-triangle-and-binary-plane]], $S_1, S_2, S_3$ are the subgroups $\langle (2\,3) \rangle$, $\langle (1\,3) \rangle$, $\langle (1\,2) \rangle$ of [[grp.zoo.s3-subgroup-lattice]].
+source:
+  path: lessons/groups/zoo/03-symmetric-group-s3.md
+  first: 518
+  last: 539
+solves: x.grp.zoo.symmetric-group-s3.03
+techniques: []
+references:
+- grp.zoo.d4
+- grp.zoo.pair-triangle-and-binary-plane
+- grp.zoo.s3-subgroup-lattice
+annotations:
+  technique_note:
+  - None from the registry. The solution applies the subgroup test directly to a set with two elements.
+  related_uses:
+  - For any element $x$ with $x^2 = e$ and $x \ne e$, $\lbrace e, x \rbrace$ is a subgroup of order $2$
+    in the same way; this is how the subgroups of order $2$ of $D_4$ are listed ([[grp.zoo.d4]]).

@@ -1,0 +1,40 @@
+id: x.grp.classification.list-up-to-15.08.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **Answer.** $\mathrm{Aut}(S_3) \cong S_3$ and $\mathrm{Aut}(D_4) \cong D_4$.
+
+  *$S_3$.* Write $S_3 = D_3 = \langle r, s \rangle$. An automorphism $f$ is determined by $f(r)$ and $f(s)$, since $r$ and $s$ generate. It preserves orders, so $f(r)$ is one of the two elements of order $3$ and $f(s)$ one of the three of order $2$: at most $6$ automorphisms. The centre of $S_3$ is trivial, so $\mathrm{Inn}(S_3) \cong S_3 / Z(S_3) \cong S_3$ has $6$ elements ([[grp.homs.inner-automorphisms]]). So $\mathrm{Aut}(S_3) = \mathrm{Inn}(S_3) \cong S_3$.
+
+  *$D_4$, the order.* An automorphism $f$ is determined by $f(r)$ and $f(s)$. It sends $r$ to an element of order $4$, $r$ or $r^3$. It sends $s$ to an element of order $2$, and not into $\langle f(r) \rangle = \langle r \rangle$, since otherwise the image of $f$ would lie in $\langle r \rangle$ and $f$ would not be onto; so $f(s)$ is one of the four reflections. So there are at most $8$. Each of the $8$ choices gives an automorphism: the elements $r' = r^{\pm 1}$ and $s' = r^k s$ satisfy $r'^4 = s'^2 = e$ and $s' r' s'^{-1} = r'^{-1}$, since every reflection inverts every rotation; so by von Dyck's theorem ([[grp.free.von-dyck]]) applied to the presentation of $D_4$ ([[grp.zoo.dn]]) there is a homomorphism $D_4 \to D_4$ with $r \mapsto r'$, $s \mapsto s'$, whose image contains $r$ and a reflection, hence is all of $D_4$; a surjection of a finite set onto itself is a bijection. So $|\mathrm{Aut}(D_4)| = 8$.
+
+  *$D_4$, which group of order 8.* Let $\varphi$ be the automorphism with $r \mapsto r$, $s \mapsto r s$. Then $\varphi^k(s) = r^k s$, so $\varphi$ has order $4$. Let $c_s$ be conjugation by $s$: $r \mapsto r^{-1}$, $s \mapsto s$. Then $\varphi c_s (s) = \varphi(s) = r s$, while $c_s \varphi(s) = s (r s) s^{-1} = s r = r^{-1} s$; these differ, so $\mathrm{Aut}(D_4)$ is not abelian. It is $D_4$ or $Q_8$ ([[grp.classification.order-8]]). It has at least two elements of order $2$: $c_s$, and conjugation by $r$, which sends $r \mapsto r$ and $s \mapsto r s r^{-1} = r^2 s$. $Q_8$ has only one, so $\mathrm{Aut}(D_4) \cong D_4$.
+source:
+  path: lessons/groups/classification/07-list-up-to-15.md
+  first: 561
+  last: 580
+solves: x.grp.classification.list-up-to-15.08
+techniques:
+- atom: tech.define-on-generators-and-check-relations
+  citation: '[[tech.define-on-generators-and-check-relations]] to show that each of the $8$ choices is
+    an automorphism; [[tech.eliminate-from-a-complete-list]] to name the group of order $8$.'
+- atom: tech.eliminate-from-a-complete-list
+  citation: '[[tech.define-on-generators-and-check-relations]] to show that each of the $8$ choices is
+    an automorphism; [[tech.eliminate-from-a-complete-list]] to name the group of order $8$.'
+references:
+- grp.classification.order-8
+- grp.free.von-dyck
+- grp.homs.automorphism-group
+- grp.homs.inner-automorphisms
+- grp.products.holomorph
+- grp.zoo.dn
+- tech.define-on-generators-and-check-relations
+- tech.eliminate-from-a-complete-list
+annotations:
+  technique_note:
+  - '[[tech.define-on-generators-and-check-relations]] to show that each of the $8$ choices is an automorphism;
+    [[tech.eliminate-from-a-complete-list]] to name the group of order $8$.'
+  related_uses:
+  - Exercise 7; [[grp.homs.automorphism-group]]; [[grp.products.holomorph]], which is built from a group
+    and its automorphism group.

@@ -1,0 +1,37 @@
+id: grp.solvable.abelianisation-universal-property.proof-kernel-contains-commutators
+kind: proof
+cluster: solvable
+status: draft
+body: |-
+  **Proof of the universal property.**
+
+  *Idea.* A homomorphism into an abelian group kills every commutator, hence kills $G'$, hence factors through $G/G'$.
+
+  Let $f : G \to A$ with $A$ abelian. For $a, b \in G$, $f([a,b]) = [f(a), f(b)] = e$, because $f(a)$ and $f(b)$ commute in $A$. So every commutator lies in $\ker f$, and since $\ker f$ is a subgroup, $G' \le \ker f$. By [[grp.homs.quotient-universal-property]] there is a homomorphism $\bar f : G/G' \to A$ with $\bar f(gG') = f(g)$, that is, $f = \bar f \circ \pi$. If $h : G^{\mathrm{ab}} \to A$ also satisfies $f = h \circ \pi$, then $h(gG') = f(g) = \bar f(gG')$ for every $g$, and every element of $G^{\mathrm{ab}}$ is $gG'$ for some $g$; so $h = \bar f$.
+
+  For the bijection: the rule $h \mapsto h \circ \pi$ is injective because $\pi$ is surjective (if $h \circ \pi = h' \circ \pi$ then $h$ and $h'$ agree on every $\pi(g)$, which is every element of $G^{\mathrm{ab}}$), and it is surjective by what was just proved. The image of $\bar f$ is $\lbrace f(g) : g \in G \rbrace$, the image of $f$. $\blacksquare$
+source:
+  path: lessons/groups/solvable/02-derived-subgroup.md
+  first: 254
+  last: 265
+cited_uses:
+- atom: grp.homs.quotient-universal-property
+  citation: '[[grp.solvable.commutator]], [[grp.homs.quotient-universal-property]], [[grp.solvable.abelian-quotient-criterion]]
+    (for $G^{\mathrm{ab}}$ to be a group, $G''$ must be normal).'
+- atom: grp.solvable.abelian-quotient-criterion
+  citation: '[[grp.solvable.commutator]], [[grp.homs.quotient-universal-property]], [[grp.solvable.abelian-quotient-criterion]]
+    (for $G^{\mathrm{ab}}$ to be a group, $G''$ must be normal).'
+- atom: grp.solvable.commutator
+  citation: '[[grp.solvable.commutator]], [[grp.homs.quotient-universal-property]], [[grp.solvable.abelian-quotient-criterion]]
+    (for $G^{\mathrm{ab}}$ to be a group, $G''$ must be normal).'
+legacy_target: grp.solvable.abelianisation-universal-property
+references:
+- grp.homs.quotient-universal-property
+- grp.solvable.abelian-quotient-criterion
+- grp.solvable.commutator
+annotations:
+  uses_note:
+  - '[[grp.solvable.commutator]], [[grp.homs.quotient-universal-property]], [[grp.solvable.abelian-quotient-criterion]]
+    (for $G^{\mathrm{ab}}$ to be a group, $G''$ must be normal).'
+  packaging:
+  - Direct.

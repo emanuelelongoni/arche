@@ -1,0 +1,56 @@
+id: x.tech.distinguish-by-an-invariant.15.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* Part (a) asks whether a new quantity may be used by the move, which is a question for transport. Parts (b) and (c) test how fine the invariant is. Part (c) counts one set in two ways.
+
+  **(a)** Yes. If $\varphi \colon G \to H$ is an isomorphism, then $xy = yx$ exactly when $\varphi(x)\varphi(y) = \varphi(y)\varphi(x)$, so $(x, y) \mapsto (\varphi(x), \varphi(y))$ is a bijection from the commuting pairs of $G$ to those of $H$.
+
+  **(b)** For an abelian group every pair commutes, so $c(G) = |G|^2$: $64$ for $C_8$, $C_4 \times C_2$ and $C_2 \times C_2 \times C_2$, and $144$ for $C_{12}$ and $C_2 \times C_6$. For the non-abelian groups, use (c): $c(D_4) = c(Q_8) = 8 \times 5 = 40$, $c(A_4) = 12 \times 4 = 48$, and $c(D_6) = c(\mathrm{Dic}_3) = 12 \times 6 = 72$. So $c$ separates the abelian groups from the non-abelian ones, and $A_4$ from $D_6$ and $\mathrm{Dic}_3$. It does not separate the abelian groups of one order from each other, nor $D_4$ from $Q_8$, nor $D_6$ from $\mathrm{Dic}_3$.
+
+  The class counts used: $D_4$ and $Q_8$ each have $5$ classes, of sizes $1, 1, 2, 2, 2$; $A_4$ has $4$, of sizes $1, 3, 4, 4$; $D_6$ has $6$, of sizes $1, 1, 2, 2, 3, 3$; $\mathrm{Dic}_3$ has $6$, of sizes $1, 1, 2, 2, 3, 3$.
+
+  **(c)** $c(G) = |G| \cdot k(G)$. Count the commuting pairs by their first entry: for fixed $x$ the $y$ with $xy = yx$ form the centraliser $C_G(x)$, so $c(G) = \sum_{x \in G} |C_G(x)|$. By [[grp.actions.orbit-stabiliser-finite-count]] applied to conjugation, $|C_G(x)| = |G| / |\mathrm{cl}(x)|$, where $\mathrm{cl}(x)$ is the conjugacy class of $x$. Grouping the sum by classes, each class $\mathrm{cl}$ contributes $|\mathrm{cl}| \cdot |G| / |\mathrm{cl}| = |G|$, so the sum is $|G| \cdot k(G)$. This explains (b): at a fixed order, $c$ carries exactly the information of the class count, and the pairs it fails to separate have equally many classes.
+
+  **(d)** At most $5/8$. Let $G$ be non-abelian, with centre $Z$. Then $G/Z$ is not cyclic ([[grp.cosets.quotient-by-centre-cyclic]]), so $[G : Z] \ge 4$, since a group of order $2$ or $3$ is cyclic. For $x \in Z$, $|C_G(x)| = |G|$. For $x \notin Z$, $C_G(x)$ is a proper subgroup, so $|C_G(x)| \le |G|/2$ ([[grp.cosets.lagrange]]). Hence
+
+  $$c(G) \le |Z| \cdot |G| + (|G| - |Z|) \cdot \frac{|G|}{2} = \frac{|G|^2}{2} + \frac{|Z| \cdot |G|}{2} \le \frac{|G|^2}{2} + \frac{|G|^2}{8} = \frac{5}{8}|G|^2 .$$
+
+  The bound is attained by $D_4$ and $Q_8$: $40/64 = 5/8$.
+
+  *What else a reader might find.* $c(G)/|G|^2$ is the probability that two elements chosen at random commute. Equality in (d) holds exactly when $[G : Z] = 4$: then each $C_G(x)$ with $x \notin Z$ contains $Z$ and $x$, so it has at least $2|Z| = |G|/2$ elements, and being proper it has exactly that many. And $c(G)$ is the number of homomorphisms $\mathbb{Z}^2 \to G$, since such a homomorphism is a choice of two commuting elements as the images of the two basis vectors; this links $c$ to the homomorphism counts of [[grp.free.invariants-from-presentations]].
+source:
+  path: lessons/techniques/distinguish-by-an-invariant.md
+  first: 622
+  last: 659
+solves: x.tech.distinguish-by-an-invariant.15
+techniques:
+- atom: tech.count-two-ways
+  citation: '[[tech.transport-structure-along-an-isomorphism]] in (a); [[tech.count-two-ways]] in (c);
+    [[tech.distinguish-by-an-invariant]] in (b).'
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.transport-structure-along-an-isomorphism]] in (a); [[tech.count-two-ways]] in (c);
+    [[tech.distinguish-by-an-invariant]] in (b).'
+- atom: tech.transport-structure-along-an-isomorphism
+  citation: '[[tech.transport-structure-along-an-isomorphism]] in (a); [[tech.count-two-ways]] in (c);
+    [[tech.distinguish-by-an-invariant]] in (b).'
+references:
+- grp.actions.class-equation
+- grp.actions.orbit-stabiliser-finite-count
+- grp.classification.false-agreeing-invariants-isomorphic
+- grp.cosets.lagrange
+- grp.cosets.quotient-by-centre-cyclic
+- grp.free.invariants-from-presentations
+- grp.products.hom-counts-determine-group
+- tech.count-two-ways
+- tech.distinguish-by-an-invariant
+- tech.transport-structure-along-an-isomorphism
+annotations:
+  technique_note:
+  - '[[tech.transport-structure-along-an-isomorphism]] in (a); [[tech.count-two-ways]] in (c); [[tech.distinguish-by-an-invariant]]
+    in (b).'
+  related_uses:
+  - '[[grp.actions.class-equation]], another sum over conjugacy classes; [[grp.classification.false-agreeing-invariants-isomorphic]];
+    [[grp.products.hom-counts-determine-group]], where enough homomorphism counts do determine a finite
+    group.'

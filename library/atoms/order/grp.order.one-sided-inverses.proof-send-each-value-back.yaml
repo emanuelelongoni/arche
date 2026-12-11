@@ -1,0 +1,42 @@
+id: grp.order.one-sided-inverses.proof-send-each-value-back
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof of the theorem on one-sided inverses: send each value back.**
+
+  *Idea.* A left inverse must send $f(x)$ back to $x$, which is possible exactly when no value comes from two points; values not hit can go anywhere, so somewhere must exist. A right inverse must pick, for each $y$, a point that $f$ sends to $y$, which is possible exactly when every fibre is non-empty.
+
+  *Statement 1.* Suppose $g \circ f = \mathrm{id}_X$. If $f(x) = f(x')$ then $x = g(f(x)) = g(f(x')) = x'$, so $f$ is injective. Conversely suppose $f$ is injective and $X$ is not empty; fix $x_0 \in X$. For $y \in f(X)$ there is exactly one $x$ with $f(x) = y$, by injectivity; put $g(y) = x$. For $y \notin f(X)$ put $g(y) = x_0$. Then $g(f(x)) = x$ for every $x$.
+
+  *Statement 2.* Suppose $f \circ h = \mathrm{id}_Y$. Each $y$ equals $f(h(y))$, so $f$ is surjective. Conversely suppose $f$ is surjective. Each fibre $f^{-1}(\lbrace y \rbrace)$ is non-empty; choose one element $h(y)$ of it, for each $y$. Then $f(h(y)) = y$. The graph of $h$ is an element of the product of the family of fibres, $\prod_{y \in Y} f^{-1}(\lbrace y \rbrace)$. When $Y$ is finite the choices are finitely many and need nothing beyond induction on $|Y|$; in general they are an application of the axiom of choice ([[grp.order.axiom-of-choice]]).
+
+  *Statement 3.* If $g \circ f = \mathrm{id}_X$ and $f \circ h = \mathrm{id}_Y$, then, composition being associative,
+
+  $$g = g \circ \mathrm{id}_Y = g \circ (f \circ h) = (g \circ f) \circ h = \mathrm{id}_X \circ h = h .$$
+
+  So a map with a left and a right inverse has a two-sided one, and any two two-sided inverses $k, k'$ are equal, since $k$ is a left inverse and $k'$ a right inverse. If $f$ is bijective, the map $g$ sending each $y$ to the unique $x$ with $f(x) = y$ satisfies $g \circ f = \mathrm{id}_X$ and $f \circ g = \mathrm{id}_Y$ (no choice and no non-emptiness is needed). Conversely a two-sided inverse is a left and a right inverse, so $f$ is injective by the first half of statement 1, which needs no non-emptiness, and surjective by statement 2. $\blacksquare$
+
+
+  No proof of this theorem by a different idea is known to the writer of this lesson. What changes from one presentation to another is only how the choice in statement 2 is justified.
+source:
+  path: lessons/groups/order/01-sets-families-multisets.md
+  first: 295
+  last: 314
+cited_uses:
+- atom: grp.order.axiom-of-choice
+  citation: '[[grp.order.binary-relation]], [[grp.order.cartesian-product]], and in general [[grp.order.axiom-of-choice]].'
+- atom: grp.order.binary-relation
+  citation: '[[grp.order.binary-relation]], [[grp.order.cartesian-product]], and in general [[grp.order.axiom-of-choice]].'
+- atom: grp.order.cartesian-product
+  citation: '[[grp.order.binary-relation]], [[grp.order.cartesian-product]], and in general [[grp.order.axiom-of-choice]].'
+legacy_target: grp.order.one-sided-inverses
+references:
+- grp.order.axiom-of-choice
+- grp.order.binary-relation
+- grp.order.cartesian-product
+annotations:
+  uses_note:
+  - '[[grp.order.binary-relation]], [[grp.order.cartesian-product]], and in general [[grp.order.axiom-of-choice]].'
+  packaging:
+  - Direct, in each direction.

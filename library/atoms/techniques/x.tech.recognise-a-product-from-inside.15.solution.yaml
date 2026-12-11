@@ -1,0 +1,35 @@
+id: x.tech.recognise-a-product-from-inside.15.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* Only a normal subgroup and the quotient are given; no candidate complement is in sight, and $G$ may be infinite, so nothing can be counted. The way to produce a complement is to build a homomorphism back from the quotient. A homomorphism out of $\mathbb{Z}$ may send $1$ anywhere, so in (a) there is nothing to check; out of $C_2$ the image of the generator must have order dividing $2$, and that may be impossible.
+
+  (a) Choose $g \in G$ with $f(g) = 1$, and let $\sigma \colon \mathbb{Z} \to G$, $\sigma(k) = g^k$, a homomorphism with $f \sigma(k) = k$. Its image $H = \langle g \rangle$ satisfies: $H \cap K = \lbrace e \rbrace$, since $f(g^k) = k$ is $0$ only for $k = 0$; and $KH = G$, since every $x \in G$ is $(x g^{-f(x)}) \cdot g^{f(x)}$ with $f(x g^{-f(x)}) = 0$. $K$ is normal as a kernel, and $\sigma$ is an isomorphism $\mathbb{Z} \to H$. So $G = K \rtimes H \cong K \rtimes \mathbb{Z}$.
+
+  (b) No. Take $G = C_4 = \langle c \rangle$ and $f(c^k) = k \bmod 2$, with kernel $K = \langle c^2 \rangle$. A complement would be a subgroup of order $2$ other than $K$, but $c^2$ is the only element of order $2$. In the language of sections: the elements mapping to the generator of $C_2$ are $c$ and $c^3$, both of order $4$, so neither satisfies the relation $x^2 = e$ of $C_2$. Nor is $C_4$ isomorphic to $K \rtimes C_2$ by some other map: $K \cong C_2$, whose only automorphism is the identity, so the only semidirect product $C_2 \rtimes C_2$ is $C_2 \times C_2$, in which every element has order at most $2$; it is not cyclic.
+source:
+  path: lessons/techniques/recognise-a-product-from-inside.md
+  first: 611
+  last: 630
+solves: x.tech.recognise-a-product-from-inside.15
+techniques:
+- atom: tech.recognise-a-product-from-inside
+  citation: '[[tech.split-with-a-section]]: lift the generator; in (a) nothing has to be checked, in (b)
+    the relation cannot be satisfied. The last step of (a) is [[tech.recognise-a-product-from-inside]].'
+- atom: tech.split-with-a-section
+  citation: '[[tech.split-with-a-section]]: lift the generator; in (a) nothing has to be checked, in (b)
+    the relation cannot be satisfied. The last step of (a) is [[tech.recognise-a-product-from-inside]].'
+references:
+- grp.products.infinite-cyclic-quotient-splits
+- grp.products.split-iff-section
+- tech.recognise-a-product-from-inside
+- tech.recognise-a-product-from-inside.false-every-normal-subgroup-has-a-complement
+- tech.split-with-a-section
+annotations:
+  technique_note:
+  - '[[tech.split-with-a-section]]: lift the generator; in (a) nothing has to be checked, in (b) the relation
+    cannot be satisfied. The last step of (a) is [[tech.recognise-a-product-from-inside]].'
+  related_uses:
+  - '[[grp.products.infinite-cyclic-quotient-splits]]; [[grp.products.split-iff-section]]; [[tech.recognise-a-product-from-inside.false-every-normal-subgroup-has-a-complement]],
+    whose first witness is (b).'

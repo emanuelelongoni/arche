@@ -1,0 +1,50 @@
+id: grp.order.modular-lattice.proof-count-with-the-product-formula
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof B of statement 3, for finite groups: count with the product formula.**
+
+  *Idea.* Do not chase elements. Show that the two sides $A \le B$ of (M) have the same intersection with $K$ and the same product with $K$; then the product formula forces $|A| = |B|$.
+
+  Let $G$ be finite, $\mathcal{L}$ as in statement 3, and $H, K, L \in \mathcal{L}$ with $H \le L$. As in Proof A, joins in $\mathcal{L}$ are products, so
+
+  $$A = H \vee (K \cap L) = H(K \cap L), \qquad B = (H \vee K) \cap L = HK \cap L$$
+
+  are subgroups, and $A \le B$ by statement 1.
+
+  *Intersections with $K$.* $K \cap L \subseteq A$, since $e \in H$; and $A \subseteq B \subseteq L$. So $K \cap L \subseteq A \cap K \subseteq B \cap K \subseteq L \cap K$, and all four are equal: $A \cap K = B \cap K = K \cap L$.
+
+  *Products with $K$.* $AK = H(K \cap L)K = HK$, because $(K \cap L)K = K$ (it contains $eK = K$ and lies in $KK = K$). Also $AK \subseteq BK$, since $A \subseteq B$; and $B \subseteq HK$ gives $BK \subseteq HKK = HK$. So $AK = BK = HK$.
+
+  By the product formula ([[grp.cosets.product-formula]]),
+
+  $$\frac{|A|\,|K|}{|A \cap K|} = |AK| = |BK| = \frac{|B|\,|K|}{|B \cap K|} ,$$
+
+  and the denominators are equal, so $|A| = |B|$. Since $A \subseteq B$ and both are finite, $A = B$. $\blacksquare$
+source:
+  path: lessons/groups/order/12-modular-lattice.md
+  first: 331
+  last: 356
+cited_uses:
+- atom: grp.cosets.product-formula
+  citation: '[[grp.order.join-of-subgroups]], [[grp.order.lattice-inequalities]], [[grp.cosets.product-formula]].
+    Not Dedekind''s law.'
+- atom: grp.order.join-of-subgroups
+  citation: '[[grp.order.join-of-subgroups]], [[grp.order.lattice-inequalities]], [[grp.cosets.product-formula]].
+    Not Dedekind''s law.'
+- atom: grp.order.lattice-inequalities
+  citation: '[[grp.order.join-of-subgroups]], [[grp.order.lattice-inequalities]], [[grp.cosets.product-formula]].
+    Not Dedekind''s law.'
+references:
+- grp.cosets.product-formula
+- grp.order.join-of-subgroups
+- grp.order.lattice-inequalities
+- tech.compare-sizes-to-force-equality
+annotations:
+  uses_note:
+  - '[[grp.order.join-of-subgroups]], [[grp.order.lattice-inequalities]], [[grp.cosets.product-formula]].
+    Not Dedekind''s law.'
+  packaging:
+  - Direct; an inclusion and a count ([[tech.compare-sizes-to-force-equality]]).
+proves: grp.order.modular-lattice-finite

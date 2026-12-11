@@ -1,0 +1,40 @@
+id: x.grp.series.series-and-refinements.15.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  (a) $c(1), \dots, c(12) = 1, 1, 1, 2, 1, 3, 1, 4, 2, 3, 1, 8$.
+
+  (b) $C_n$ has exactly one subgroup of each order $d$ dividing $n$, and one of order $d$ contains one of order $d'$ exactly when $d'$ divides $d$ ([[grp.foundations.subgroups-of-cyclic]]). Every subgroup is normal. So a series without repetition is a chain of orders $n = a_0 > a_1 > \cdots > a_k = 1$ with each $a_{i+1}$ dividing $a_i$. Sorting by the second term $a_1 = d$, a proper divisor of $n$, gives
+
+  $$c(1) = 1, \qquad c(n) = \sum_{d \mid n,\ d < n} c(d) \quad (n > 1).$$
+
+  Sending a chain to the list of its factor orders, $(a_0/a_1, a_1/a_2, \dots, a_{k-1}/a_k)$, gives an *ordered factorisation* of $n$: a list of integers greater than $1$, in order, with product $n$. The chain is recovered from the list by $a_i = n / (f_1 \cdots f_i)$. So $c(n)$ is the number of ordered factorisations of $n$, with the empty list for $n = 1$.
+
+  (c) For $n = p^k$ the chains are determined by which of $p^{k-1}, \dots, p$ appear, any subset being allowed, so $c(p^k) = 2^{k-1}$ for $k \ge 1$. For $n$ a product of $k$ distinct primes, an ordered factorisation is an ordered partition of the set of the $k$ primes into non-empty blocks, so $c(n)$ is the number of such partitions: $1, 3, 13, 75$ for $k = 1, 2, 3, 4$.
+
+  *Conjecture.* $c(n)$ depends only on the multiset of exponents in the prime factorisation of $n$, not on the primes. *Proof.* A bijection between the primes dividing $n$ and those dividing $n'$, matching exponents, carries divisors to divisors and preserves divisibility; so it carries chains to chains. For instance $c(12) = c(18) = c(20) = 8$ and $c(36) = c(100) = 26$.
+
+  (d) Two series of $C_n$ without repetition are equivalent exactly when their lists of factor orders are rearrangements of each other: equivalence needs the same length and factors matched up to isomorphism, and cyclic groups are determined up to isomorphism by their orders. So the equivalence classes correspond to the factorisations of $n$ into integers greater than $1$ in which the order does not matter.
+
+  A reader may also find that, for $n > 1$, $c(n) \ge 2^{\Omega(n) - 1}$, where $\Omega(n)$ is the number of prime factors counted with multiplicity, with equality exactly for prime powers; or that the series with all factors of prime order are counted by the multinomial coefficient of the exponents.
+source:
+  path: lessons/groups/series/02-series-and-refinements.md
+  first: 828
+  last: 860
+solves: x.grp.series.series-and-refinements.15
+techniques:
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.tabulate-and-guess]].'
+references:
+- grp.foundations.subgroups-of-cyclic
+- grp.series.counting-composition-series
+- grp.series.jordan-holder
+- tech.tabulate-and-guess
+annotations:
+  technique_note:
+  - '[[tech.tabulate-and-guess]].'
+  related_uses:
+  - 'The series with prime factors are the composition series of $C_n$, and the fact that they all have
+    the same factors up to order is the arithmetic content of [[grp.series.jordan-holder]]: unique factorisation
+    of $n$. Counting the series of a group through its subgroup lattice is done for other groups in [[grp.series.counting-composition-series]].'

@@ -1,0 +1,47 @@
+id: x.grp.sylow.conjugacy-and-counting.15.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  (a) Let $C = C_G(y) = \lbrace c \in G : cy = yc \rbrace$, a subgroup of $G$ ([[grp.cosets.centraliser]]).
+
+  *Both $P$ and $gPg^{-1}$ lie in $C$.* Every element of $P$ commutes with $y$, so $P \le C$. For $w \in P$, the element $gwg^{-1}$ commutes with $gxg^{-1} = y$, because $w$ commutes with $x$: $(gwg^{-1})(gxg^{-1}) = g(wx)g^{-1} = g(xw)g^{-1} = (gxg^{-1})(gwg^{-1})$. So $gPg^{-1} \le C$.
+
+  *Both are Sylow $p$-subgroups of $C$.* $P$ and $gPg^{-1}$ are Sylow $p$-subgroups of $G$ (the second by (F2)). A $p$-subgroup of $C$ containing one of them is a $p$-subgroup of $G$ containing it, so equals it.
+
+  *Correct $g$ inside $C$.* By [[grp.sylow.conjugacy]] applied to the group $C$, there is $c \in C$ with $c\,(gPg^{-1})\,c^{-1} = P$. Put $u = cg$. Then $uPu^{-1} = P$, so $u \in N_G(P)$, and
+
+  $$uxu^{-1} = c\,(gxg^{-1})\,c^{-1} = cyc^{-1} = y ,$$
+
+  since $c$ commutes with $y$.
+
+  (b) If $P$ is abelian, every element of $P$ commutes with every element of $P$, so (a) applies to any $x, y \in P$.
+
+  (c) In $S_4$ take $P = D_a$, the Sylow $2$-subgroup of [[grp.sylow.eg-sylow-subgroups-of-s4]], with $N(D_a) = D_a$. The elements $x = (1\,3)(2\,4)$ and $y = (1\,2)(3\,4)$ both lie in $D_a$, and they are conjugate in $S_4$, having the same cycle type ([[grp.permutations.conjugacy-is-cycle-type]]). But $x$ is the square of the $4$-cycle $(1\,2\,3\,4)$ and commutes with every element of $D_a$, so its only conjugate under $N(D_a) = D_a$ is $x$ itself. Hence $x$ and $y$ are not conjugate in $N(D_a)$. Here $y$ does not commute with every element of $D_a$, so (a) does not apply. $\blacksquare$
+source:
+  path: lessons/groups/sylow/03-conjugacy-and-counting.md
+  first: 965
+  last: 996
+solves: x.grp.sylow.conjugacy-and-counting.15
+techniques:
+- atom: tech.frattini-argument
+  citation: None from the registry fits exactly. The move is to apply the conjugacy theorem inside a subgroup
+    that contains two Sylow $p$-subgroups of $G$ (here a centraliser), and to use the element found there
+    to correct the given conjugating element. Its nearest relative in the registry is [[tech.frattini-argument]].
+references:
+- grp.cosets.centraliser
+- grp.extensions.burnside-normal-complement
+- grp.permutations.conjugacy-is-cycle-type
+- grp.sylow.conjugacy
+- grp.sylow.eg-sylow-subgroups-of-s4
+- grp.sylow.frattini-argument
+- tech.frattini-argument
+annotations:
+  technique_note:
+  - None from the registry fits exactly. The move is to apply the conjugacy theorem inside a subgroup
+    that contains two Sylow $p$-subgroups of $G$ (here a centraliser), and to use the element found there
+    to correct the given conjugating element. Its nearest relative in the registry is [[tech.frattini-argument]].
+  related_uses:
+  - In [[grp.sylow.frattini-argument]] the subgroup is a normal subgroup $N$ and the two Sylow subgroups
+    are $P$ and $gPg^{-1}$ inside $N$. The statement (b) is what lets one compute a transfer into an abelian
+    Sylow subgroup, on the way to [[grp.extensions.burnside-normal-complement]].

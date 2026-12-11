@@ -1,0 +1,16 @@
+id: grp.foundations.false-order-of-power-is-n-over-k.witness
+kind: witness
+cluster: foundations
+status: draft
+body: |-
+  The residue $1$ in the residues modulo $6$ under addition has order $6$. Its multiple $4 \cdot 1 = 4$ has multiples $4, 8 \equiv 2, 12 \equiv 0$, so it has order $3$, while $6/4$ is not even an integer. The correct value is $6 / \gcd(6, 4) = 3$.
+
+  *Where the argument fails.* The tempting argument says that $(g^k)^{n/k} = g^n = e$ and that no smaller positive power of $g^k$ is $e$. The first step needs $n/k$ to be a positive integer. In general, for $k \ge 1$, the positive powers of $g^k$ are $g^k, g^{2k}, \dots$, and by the criterion of [[grp.foundations.order-of-element]] $g^{mk} = e$ exactly when $n$ divides $mk$. So $|g^k|$ is the least $m \ge 1$ with $n \mid mk$, and Proof A of [[grp.foundations.order-of-power]] shows that this least $m$ is $n/\gcd(n, k)$, which is $n/k$ only when $\gcd(n, k) = k$, that is, when $k$ divides $n$. For $k = -1$ the formula $n/k$ would even give a negative number, while $|g^{-1}| = n$; for $k = 0$ it is undefined, while $|g^0| = |e| = 1$.
+source:
+  path: lessons/groups/foundations/04-order-of-element.md
+  first: 353
+  last: 361
+refutes: grp.foundations.false-order-of-power-is-n-over-k
+references:
+- grp.foundations.order-of-element
+- grp.foundations.order-of-power

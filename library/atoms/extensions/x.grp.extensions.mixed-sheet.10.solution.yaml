@@ -1,0 +1,39 @@
+id: x.grp.extensions.mixed-sheet.10.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** (3) Since $G/K_p$ is abelian, $G' \le K_p$ ([[grp.solvable.abelian-quotient-criterion]]). So $|G'|$ divides $|K_p|$, and $p$ does not divide $|K_p|$; hence $p$ does not divide $|G'|$. This holds for every prime $p$ dividing $|G|$.
+
+  *The other steps.* (1) is Burnside's theorem ([[grp.extensions.burnside-normal-complement]]), whose statement includes that the hypothesis forces $P$ to be abelian. (2) is item 1 of [[grp.extensions.normal-p-complement]]. (4) restates (3) for all $p$. (5): a positive integer that divides $|G|$ and has no prime factor in common with $|G|$ is $1$.
+
+  *The converse.* If $G$ is abelian then $N_G(P) = G = C_G(P)$ for every subgroup $P$. So a finite group is abelian if and only if every Sylow subgroup is central in its normaliser.
+
+  *One prime is not enough.* For a single prime $p$, steps 1 to 3 give only that $p$ does not divide $|G'|$. In $S_3$ at $p = 2$, $N_G(P) = C_G(P) = P$, and $G' = A_3$ has order $3$.
+source:
+  path: lessons/groups/extensions/12-mixed-sheet.md
+  first: 452
+  last: 477
+solves: x.grp.extensions.mixed-sheet.10
+techniques:
+- atom: tech.abelianise
+  citation: '[[tech.abelianise]]: an abelian quotient bounds $G''$ from above. [[tech.squeeze-by-coprime-divisibility]]
+    in steps (4) and (5).'
+- atom: tech.squeeze-by-coprime-divisibility
+  citation: '[[tech.abelianise]]: an abelian quotient bounds $G''$ from above. [[tech.squeeze-by-coprime-divisibility]]
+    in steps (4) and (5).'
+references:
+- grp.extensions.burnside-normal-complement
+- grp.extensions.normal-p-complement
+- grp.extensions.pair-s3-at-2-and-a4-at-3
+- grp.solvable.abelian-quotient-criterion
+- tech.abelianise
+- tech.squeeze-by-coprime-divisibility
+- x.grp.extensions.burnside-normal-complement.12
+annotations:
+  technique_note:
+  - '[[tech.abelianise]]: an abelian quotient bounds $G''$ from above. [[tech.squeeze-by-coprime-divisibility]]
+    in steps (4) and (5).'
+  related_uses:
+  - '[[x.grp.extensions.burnside-normal-complement.12]], where a normal $p$-complement for every prime
+    characterises the nilpotent groups: the hypothesis here is stronger and so is the conclusion. [[grp.extensions.pair-s3-at-2-and-a4-at-3]].'

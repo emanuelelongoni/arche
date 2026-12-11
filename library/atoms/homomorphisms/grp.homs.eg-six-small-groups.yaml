@@ -1,0 +1,41 @@
+id: grp.homs.eg-six-small-groups
+kind: example
+cluster: homomorphisms
+status: draft
+body: |-
+  **Example (six small groups, every subgroup sorted).** For each group below, the columns count its automorphisms, its subgroups, its normal subgroups, its characteristic subgroups and its fully invariant subgroups; the last column lists the characteristic ones.
+
+  | Group | automorphisms | subgroups | normal | characteristic | fully invariant | characteristic subgroups |
+  |---|---|---|---|---|---|---|
+  | $V_4$ | 6 | 5 | 5 | 2 | 2 | $\lbrace e \rbrace$, $V_4$ |
+  | $C_4$ | 2 | 3 | 3 | 3 | 3 | all three |
+  | $S_3$ | 6 | 6 | 3 | 3 | 3 | $\lbrace e \rbrace$, $A_3$, $S_3$ |
+  | $D_4$ | 8 | 10 | 6 | 4 | 3 | $\lbrace e \rbrace$, $Z(D_4)$, $\langle r \rangle$, $D_4$ |
+  | $Q_8$ | 24 | 6 | 6 | 3 | 3 | $\lbrace 1 \rbrace$, $\lbrace \pm 1 \rbrace$, $Q_8$ |
+  | $A_4$ | 24 | 10 | 3 | 3 | 3 | $\lbrace e \rbrace$, $V$, $A_4$ |
+
+  Here $V = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$, and in $Q_8 = \lbrace \pm 1, \pm i, \pm j, \pm k \rbrace$ the identity is written $1$. The reasons, group by group:
+
+  - $V_4$: every permutation of the three non-identity elements is an automorphism ([[grp.homs.aut-of-v4]]), so each subgroup of order $2$ is carried to each other one. Only $\lbrace e \rbrace$ and $V_4$ survive, and these two are fully invariant in any group.
+  - $C_4$: each subgroup is the only one of its order ([[grp.foundations.subgroups-of-cyclic]]), and each is $\lbrace x : x^d = e \rbrace$ for its order $d$, so each is fully invariant by part 3 of [[grp.homs.centre-characteristic]] and the remark after Proof A.
+  - $S_3$: an automorphism permutes the three transpositions, the elements of order $2$, which generate $S_3$, so there are at most $6$ automorphisms; the six conjugations are distinct, since $c_g = c_h$ only when $h^{-1} g$ is central and $Z(S_3)$ is trivial; so there are exactly $6$. $A_3$ is the only subgroup of order $3$ and equals $\lbrace x : x^3 = e \rbrace$, so it is fully invariant; the three subgroups of order $2$ are not normal.
+  - $D_4$: the normal subgroups are $\lbrace e \rbrace$, $Z(D_4) = \lbrace e, r^2 \rbrace$, $\langle r \rangle$, $K_1$, $K_2$ and $D_4$. The centre is characteristic, and it is the set of squares $\lbrace x^2 : x \in D_4 \rbrace = \lbrace e, r^2 \rbrace$, so it equals $D_4^2$ and is fully invariant ([[grp.homs.power-subgroup-fully-invariant]]). $\langle r \rangle$ is characteristic (the opening pair) but not fully invariant ([[grp.homs.false-characteristic-is-fully-invariant]]). $K_1$ and $K_2$ are exchanged by $\tau$ ([[grp.homs.eg-dihedral-and-quaternion]]).
+  - $Q_8$: every subgroup is normal, but the three cyclic subgroups of order $4$ are permuted by an automorphism ([[grp.homs.eg-dihedral-and-quaternion]]). $\lbrace \pm 1 \rbrace$ is the centre, and it is also the set of squares, so it is fully invariant.
+  - $A_4$: the subgroups are $\lbrace e \rbrace$; three of order $2$, one for each double transposition; four of order $3$, since each of the eight $3$-cycles generates one with two $3$-cycles in it; $V$, the only one of order $4$ ([[grp.homs.eg-alternating-four]]); and $A_4$. There is none of order $6$: it would have index $2$, so it would be normal ([[grp.cosets.index-two-normal]]) and the quotient would have order $2$, so it would contain the square of every element, and every $3$-cycle $x$ is a square, $x = (x^2)^2$; that is eight elements of order $3$, too many. That makes ten. The subgroups of order $2$ are not normal ([[grp.homs.eg-alternating-four]]), nor are those of order $3$: conjugation by $(1\,2)(3\,4)$ relabels $(1\,2\,3)$ as $(2\,1\,4) = (1\,4\,2)$, which is not in $\lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$. So the normal subgroups are $\lbrace e \rbrace$, $V$ and $A_4$. $V$ is the only subgroup of order $4$ and equals $A_4^3$, so it is fully invariant. For the automorphisms: $(1\,2\,3)$ and $(1\,2)(3\,4)$ generate a subgroup of order divisible by $6$, hence all of $A_4$ (there is none of order $6$), so an automorphism is fixed by their images, one of the eight elements of order $3$ and one of the three of order $2$: at most $24$. Conjugation by each of the $24$ elements of $S_4$ carries $A_4$ onto itself, since it keeps cycle type, and two of these conjugations agree on $A_4$ only if they differ by an element of $S_4$ commuting with $(1\,2\,3)$ and $(1\,2\,4)$; the centraliser of $(1\,2\,3)$ in $S_4$ has order $24/8 = 3$, since its class is the eight $3$-cycles ([[grp.permutations.conjugacy-is-cycle-type]], [[grp.actions.orbit-stabiliser-finite-count]]), so it is $\langle (1\,2\,3) \rangle$, and of its elements only $e$ commutes with $(1\,2\,4)$. So there are exactly $24$.
+
+  So among these six groups, normal and characteristic differ in $V_4$, $D_4$ and $Q_8$, and characteristic and fully invariant differ only in $D_4$.
+source:
+  path: lessons/groups/homomorphisms/11-characteristic-subgroups.md
+  first: 401
+  last: 423
+references:
+- grp.actions.orbit-stabiliser-finite-count
+- grp.cosets.index-two-normal
+- grp.foundations.subgroups-of-cyclic
+- grp.homs.aut-of-v4
+- grp.homs.centre-characteristic
+- grp.homs.eg-alternating-four
+- grp.homs.eg-dihedral-and-quaternion
+- grp.homs.false-characteristic-is-fully-invariant
+- grp.homs.power-subgroup-fully-invariant
+- grp.permutations.conjugacy-is-cycle-type

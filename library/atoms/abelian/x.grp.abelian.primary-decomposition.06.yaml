@@ -1,0 +1,23 @@
+id: x.grp.abelian.primary-decomposition.06
+kind: problem
+cluster: abelian
+status: draft
+body: |-
+  The following proof is wrong. Find the first step that fails, and say why.
+
+  > *Claim.* Let $G$ be a finite group and $m, n$ coprime positive integers with $g^{mn} = e$ for every $g \in G$. Then $G \cong G[m] \times G[n]$, where $G[k] = \lbrace g \in G : g^k = e \rbrace$.
+  >
+  > 1. Choose integers $u, v$ with $um + vn = 1$.
+  > 2. For $g \in G$, $g = g^{um + vn} = g^{um} g^{vn}$, since powers of one element commute.
+  > 3. $(g^{vn})^m = (g^{mn})^v = e$, so $g^{vn} \in G[m]$; likewise $g^{um} \in G[n]$.
+  > 4. If $g \in G[m] \cap G[n]$, the order of $g$ divides $\gcd(m, n) = 1$, so $g = e$.
+  > 5. So every element of $G$ is a product of an element of $G[n]$ and an element of $G[m]$, and $G[m] \cap G[n] = \lbrace e \rbrace$. Hence $G$ is the internal direct product of $G[m]$ and $G[n]$, and $G \cong G[m] \times G[n]$.
+source:
+  path: lessons/groups/abelian/04-primary-decomposition.md
+  first: 516
+  last: 541
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

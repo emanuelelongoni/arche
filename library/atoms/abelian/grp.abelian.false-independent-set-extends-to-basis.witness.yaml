@@ -1,0 +1,16 @@
+id: grp.abelian.false-independent-set-extends-to-basis.witness
+kind: witness
+cluster: abelian
+status: draft
+body: |-
+  In $\mathbb{Z}^2$, the one vector $(2, 0)$ is independent: $c(2, 0) = (0, 0)$ forces $c = 0$. It is not part of any basis. A basis of $\mathbb{Z}^2$ has two elements ([[grp.abelian.rank-well-defined]]), and $(2, 0), (c, d)$ is a basis only if the determinant $2d$ is $\pm 1$ ([[grp.abelian.bases-and-unimodular-matrices]]), which no integer $d$ allows. The same goes for the independent pair $(2, 0), (0, 1)$ of the opening pair: it has two elements already and is not a basis, since it misses $(1, 0)$. A vector $(a, b) \ne (0, 0)$ is part of a basis of $\mathbb{Z}^2$ exactly when $\gcd(a, b) = 1$ (Exercise 3).
+
+  *Where the argument fails.* The vector-space proof has two steps, and both fail over $\mathbb{Z}$ for the same reason: they divide by a coefficient $c$. First, it adds to an independent set $S$ any vector $x$ not in the span of $S$, and says that the new set is still independent, because a relation $c x + \sum c_i s_i = 0$ with $c \ne 0$ would give $x = -\sum (c_i / c) s_i$ in the span. Over $\mathbb{Z}$ this fails: $(1, 0)$ is not in $\langle (2, 0) \rangle$, yet $2(1, 0) - (2, 0) = 0$, so $\lbrace (2, 0), (1, 0) \rbrace$ is not independent. Second, it argues that when no vector can be added, $S$ spans: for each $x$ there is a relation $c x + \sum c_i s_i = 0$ with $c \ne 0$, and one divides by $c$. Over $\mathbb{Z}$ the division fails again. For $S = \lbrace (2, 0), (0, 1) \rbrace$, to which no vector can be added (three elements of $\mathbb{Z}^2$ are never independent), and $x = (1, 0)$, the relation is $2x - (2, 0) = 0$, and $x = \tfrac12 (2, 0)$ is not an integer combination. Exercise 7 is the second step with its flaw.
+source:
+  path: lessons/groups/abelian/09-free-abelian.md
+  first: 352
+  last: 360
+refutes: grp.abelian.false-independent-set-extends-to-basis
+references:
+- grp.abelian.bases-and-unimodular-matrices
+- grp.abelian.rank-well-defined

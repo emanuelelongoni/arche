@@ -1,0 +1,15 @@
+id: grp.foundations.false-elements-of-order-d-count-divides-order.witness
+kind: witness
+cluster: foundations
+status: draft
+body: |-
+  $C_3$: it has $\varphi(3) = 2$ elements of order $3$, and $2$ does not divide $3$. This is the smallest witness, since in the groups of order $1$ and $2$ each order that occurs is the order of exactly one element. (The condition that some element has order $d$ is there because a count of $0$ divides no positive group order.)
+
+  *Where the argument fails.* The elements of order $d$ are the solutions of $x^d = e$ minus those of smaller order: in $C_3$ there are $3$ solutions of $x^3 = e$, which does divide $3$, and removing $e$ leaves $2$. What is true is [[grp.foundations.elements-of-order-d-multiple-of-phi]]: the count is a multiple of $\varphi(d)$, and $\varphi(d)$ need not divide $|G|$.
+source:
+  path: lessons/groups/foundations/12-generators-and-totient.md
+  first: 428
+  last: 436
+refutes: grp.foundations.false-elements-of-order-d-count-divides-order
+references:
+- grp.foundations.elements-of-order-d-multiple-of-phi

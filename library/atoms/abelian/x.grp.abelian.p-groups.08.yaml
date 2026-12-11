@@ -1,0 +1,22 @@
+id: x.grp.abelian.p-groups.08
+kind: problem
+cluster: abelian
+status: draft
+body: |-
+  Here is a "proof" that every cyclic subgroup $\langle v \rangle$ of a finite abelian $p$-group $A$ is a direct factor. Exactly one step is wrong. Which, and why?
+
+  1. Let $|v| = p^m$. The quotient $\bar A = A / \langle v \rangle$ is a finite abelian $p$-group, so by the product theorem $\bar A = \langle \bar c_1 \rangle \times \cdots \times \langle \bar c_r \rangle$ for some cosets $\bar c_i$, with $|\bar c_i| = p^{k_i}$.
+  2. Choose $b_i \in A$ with $b_i \langle v \rangle = \bar c_i$. Then $b_i^{p^{k_i}} \in \langle v \rangle$; write $b_i^{p^{k_i}} = v^{s_i}$.
+  3. The order of a coset divides the order of each of its elements, so $p^{k_i}$ divides $|b_i|$.
+  4. Every element $a$ of $A$ satisfies $a^{p^m} = e$. So $v^{s_i p^{m - k_i}} = b_i^{p^m} = e$, and $p^{k_i}$ divides $s_i$.
+  5. Replace $b_i$ by $b_i v^{-s_i / p^{k_i}}$. It lies in the same coset, and now $b_i^{p^{k_i}} = e$.
+  6. As in Proof A of the splitting theorem, $X = \langle b_1, \dots, b_r \rangle$ satisfies $\langle v \rangle X = A$ and $\langle v \rangle \cap X = \lbrace e \rbrace$.
+source:
+  path: lessons/groups/abelian/05-p-groups.md
+  first: 666
+  last: 690
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

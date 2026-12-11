@@ -1,0 +1,31 @@
+id: grp.nilpotent.commutator-of-normal-products.proof-centralise-in-the-quotient
+kind: proof
+cluster: nilpotent
+status: draft
+body: |-
+  **Proof B of part 2: make the right side trivial and use a centraliser.**
+
+  *Idea.* Modulo $M = [H, L][K, L]$ both $H$ and $K$ commute with $L$. The elements commuting with $L$ form a subgroup, so $HK$ commutes with $L$ modulo $M$ as well.
+
+  Part 1 is taken as proved, so $M$ is a normal subgroup of $G$, and $M \le [HK, L]$ as in Proof A. Write $\bar{X}$ for the image of a subgroup $X$ in $\bar{G} = G/M$. Since $[H, L] \le M$ and $[K, L] \le M$, part 5 of [[grp.nilpotent.commutator-subgroup-basics]] says that every element of $\bar{H}$ and every element of $\bar{K}$ commutes with every element of $\bar{L}$. So $\bar{H}$ and $\bar{K}$ lie in the centraliser $C_{\bar{G}}(\bar{L})$, which is a subgroup ([[grp.cosets.centraliser]]). Therefore the subgroup $\bar{H}\bar{K}$, which is the image of $HK$, lies in $C_{\bar{G}}(\bar{L})$. By part 5 again, $[HK, L] \le M$. $\blacksquare$
+source:
+  path: lessons/groups/nilpotent/04-commutator-calculus.md
+  first: 277
+  last: 288
+cited_uses:
+- atom: grp.cosets.centraliser
+  citation: '[[grp.nilpotent.commutator-subgroup-basics]], [[grp.cosets.quotient-group]], [[grp.cosets.centraliser]].'
+- atom: grp.cosets.quotient-group
+  citation: '[[grp.nilpotent.commutator-subgroup-basics]], [[grp.cosets.quotient-group]], [[grp.cosets.centraliser]].'
+- atom: grp.nilpotent.commutator-subgroup-basics
+  citation: '[[grp.nilpotent.commutator-subgroup-basics]], [[grp.cosets.quotient-group]], [[grp.cosets.centraliser]].'
+legacy_target: grp.nilpotent.commutator-of-normal-products
+references:
+- grp.cosets.centraliser
+- grp.cosets.quotient-group
+- grp.nilpotent.commutator-subgroup-basics
+annotations:
+  uses_note:
+  - '[[grp.nilpotent.commutator-subgroup-basics]], [[grp.cosets.quotient-group]], [[grp.cosets.centraliser]].'
+  packaging:
+  - Direct, in a quotient.

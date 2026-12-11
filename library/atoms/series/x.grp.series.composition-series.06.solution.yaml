@@ -1,0 +1,54 @@
+id: x.grp.series.composition-series.06.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) True. (d) True.
+
+  (a) Let $G = G_0 > \cdots > G_n = 1$ be a composition series. The series induced on $G/N$ has terms $G_i N / N$, and its factors are quotients of the factors $G_i / G_{i+1}$ ([[grp.series.series-on-subgroups-and-quotients]]). A quotient of a simple group $S$ is $S/K$ for a normal subgroup $K$ of $S$, which is $1$ or $S$, so the quotient is isomorphic to $S$ or trivial. Delete repeated terms from the induced series: what is left is a subnormal series of $G/N$ whose factors are all simple, a composition series of length at most $n$.
+
+  (b) False. $\mathrm{FAlt}(\mathbb{N})$ is simple ([[grp.permutations.finitary-alternating-group-simple]]), so it has a composition series. Each of finitely many elements of it moves only finitely many points, so together they move only the points of some finite set $F$, and so does every product of them and their inverses. But $\mathrm{FAlt}(\mathbb{N})$ contains a $3$-cycle moving a point outside $F$. So no finite set generates it.
+
+  (c) True. The family of subnormal series without repeated terms is not empty and their lengths are bounded by $b$, so one of them, $S$, has greatest length. A proper subnormal refinement of $S$, with repeated terms deleted, would be a longer series without repeated terms. So $S$ has no proper subnormal refinement, and by [[grp.series.composition-iff-unrefinable]] it is a composition series.
+
+  (d) True. $N = G \times 1$ is normal in $G \times G$, isomorphic to $G$, and $(G \times G)/N \cong G$ by the projection onto the second factor. Take a composition series of $(G \times G)/N$, pull it back to a chain from $G \times G$ down to $N$, and continue with a composition series of $N$. By [[grp.series.splicing-series]] the result is a subnormal series whose factors are those of the two series, all simple, $n + n$ of them.
+source:
+  path: lessons/groups/series/03-composition-series.md
+  first: 583
+  last: 609
+solves: x.grp.series.composition-series.06
+techniques:
+- atom: tech.assemble-from-normal-subgroup-and-quotient
+  citation: (a) [[tech.restrict-and-project-a-series]]; (b) [[tech.test-against-infinite-groups]]; (c)
+    [[tech.choose-an-extremal-object]]; (d) [[tech.assemble-from-normal-subgroup-and-quotient]].
+- atom: tech.choose-an-extremal-object
+  citation: (a) [[tech.restrict-and-project-a-series]]; (b) [[tech.test-against-infinite-groups]]; (c)
+    [[tech.choose-an-extremal-object]]; (d) [[tech.assemble-from-normal-subgroup-and-quotient]].
+- atom: tech.restrict-and-project-a-series
+  citation: (a) [[tech.restrict-and-project-a-series]]; (b) [[tech.test-against-infinite-groups]]; (c)
+    [[tech.choose-an-extremal-object]]; (d) [[tech.assemble-from-normal-subgroup-and-quotient]].
+- atom: tech.test-against-infinite-groups
+  citation: (a) [[tech.restrict-and-project-a-series]]; (b) [[tech.test-against-infinite-groups]]; (c)
+    [[tech.choose-an-extremal-object]]; (d) [[tech.assemble-from-normal-subgroup-and-quotient]].
+references:
+- grp.permutations.finitary-alternating-group-simple
+- grp.series.composition-factors-of-products
+- grp.series.composition-iff-unrefinable
+- grp.series.composition-series-exists
+- grp.series.refine-to-composition-series
+- grp.series.series-on-subgroups-and-quotients
+- grp.series.splicing-series
+- tech.assemble-from-normal-subgroup-and-quotient
+- tech.choose-an-extremal-object
+- tech.restrict-and-project-a-series
+- tech.test-against-infinite-groups
+annotations:
+  technique_note:
+  - (a) [[tech.restrict-and-project-a-series]]; (b) [[tech.test-against-infinite-groups]]; (c) [[tech.choose-an-extremal-object]];
+    (d) [[tech.assemble-from-normal-subgroup-and-quotient]].
+  related_uses:
+  - (a) and its companion for normal subgroups are Exercise 13 and part of [[grp.series.refine-to-composition-series]].
+    (c) is Proof B of [[grp.series.composition-series-exists]] with the bound as a hypothesis; the converse,
+    that in a group with a composition series of length $n$ every subnormal series without repeated terms
+    has length at most $n$, is in [[grp.series.refine-to-composition-series]]. (d) is the case $H = G$
+    of [[grp.series.composition-factors-of-products]].

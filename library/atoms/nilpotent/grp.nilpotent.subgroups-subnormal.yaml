@@ -1,0 +1,23 @@
+id: grp.nilpotent.subgroups-subnormal
+kind: statement
+cluster: nilpotent
+status: draft
+body: |-
+  **Theorem (every subgroup is subnormal).** Let $G$ be nilpotent of class $c$ and let $H \le G$.
+
+  1. For $0 \le i < c$ the subgroup $H Z_i$ is normal in $H Z_{i+1}$. So
+  $$H = H Z_0 \trianglelefteq H Z_1 \trianglelefteq \cdots \trianglelefteq H Z_c = G ,$$
+  and $H$ is subnormal in $G$ with defect at most $c$.
+  2. Put $N^0(H) = H$ and $N^{k+1}(H) = N_G(N^k(H))$. Then $H Z_k \le N^k(H)$ for every $k \ge 0$. In particular $N^c(H) = G$: the tower of normalisers of $H$ reaches $G$ in at most $c$ steps.
+
+  $H Z_i$ is a subgroup because $Z_i$ is normal in $G$. The bound $c$ on the defect is attained for every $c \ge 1$ (Exercise 14), and the defect of $H$ can be strictly smaller than the number of steps its tower of normalisers takes (Exercise 16).
+source:
+  path: lessons/groups/nilpotent/05-normaliser-condition.md
+  first: 165
+  last: 174
+references: []
+relations:
+- relation: generalises
+  target: grp.nilpotent.normaliser-condition
+  reason: If H is proper and H = H_0, H_1, ..., H_d = G is a subnormal chain without repetition, then
+    H is normal in H_1, which is strictly larger than H, so H_1 <= N_G(H).

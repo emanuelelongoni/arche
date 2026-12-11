@@ -1,0 +1,15 @@
+id: grp.pgroups.false-non-cyclic-has-normal-klein.witness
+kind: witness
+cluster: pgroups
+status: draft
+body: |-
+  Two witnesses, which fail in different ways. $Q_8$ has no Klein subgroup at all, since it has one involution. $D_8$, the dihedral group of order $16$ with $x$ of order $8$, $y x y^{-1} = x^{-1}$, $y^2 = e$ and $z = x^4$, has Klein subgroups and none is normal. Indeed a Klein subgroup $V$ contains three involutions; $\langle x \rangle$ contains only one, so $V$ contains some $x^c y$. If $V$ were normal it would contain $x\,(x^c y)\,x^{-1} = x^{c+2} y$ and hence $x^{c+2} y\,(x^c y)^{-1} = x^2$, an element of order $4$; but $V$ has no element of order $4$. (The Klein subgroups of $D_8$ are the four subgroups $\lbrace e, z, x^c y, x^{c+4} y \rbrace$, $0 \le c \le 3$.) The semidihedral group $SD_{16}$ is a third witness, of the second kind.
+
+  *Where the argument fails.* Run the proof for odd $p$ with $p = 2$. For $G = D_8$: $Z_0 = \lbrace e, z \rbrace$, $G/Z_0 \cong D_4$ has a normal Klein subgroup, and its preimage is $E = \langle x^2, y \rangle \cong D_4$. The set $K(E)$ of solutions of $g^2 = e$ in $E$ has six elements and is not a subgroup. For $G = Q_8$: $G/Z_0 \cong V_4$, so $E = Q_8$, and $K(E) = \lbrace e, z \rbrace$ has order $2$, not at least $4$. The step "the elements with $g^p = e$ in a group of order $p^3$ form a subgroup of order at least $p^2$" is true for odd $p$ only ([[grp.pgroups.false-elements-of-order-p-form-subgroup]]).
+source:
+  path: lessons/groups/pgroups/12-unique-subgroup-of-order-p.md
+  first: 466
+  last: 474
+refutes: grp.pgroups.false-non-cyclic-has-normal-klein
+references:
+- grp.pgroups.false-elements-of-order-p-form-subgroup

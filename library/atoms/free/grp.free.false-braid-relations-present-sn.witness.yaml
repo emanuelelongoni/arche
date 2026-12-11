@@ -1,0 +1,16 @@
+id: grp.free.false-braid-relations-present-sn.witness
+kind: witness
+cluster: free
+status: draft
+body: |-
+  Let $B_n$ be the group presented, for $n \ge 2$. In each relation the two sides have the same number of letters, and no inverse letters. So in the additive group $\mathbb{Z}$, sending every generator to $1$ makes the two sides of each relation equal ($3 = 3$ and $2 = 2$), and by [[grp.free.von-dyck]] there is a homomorphism $B_n \to \mathbb{Z}$ with every $s_i \mapsto 1$. It is onto. So $B_n$ is infinite, while $S_n$ is finite. For $n = 2$ there are no relations at all and $B_2 = \langle s_1 \mid\ \rangle \cong \mathbb{Z}$; for $n = 3$, $B_3 = \langle s, t \mid sts = tst \rangle$.
+
+  *Where the tempting argument fails.* The step "$(st)^3 = e$ is the same as $sts = tst$" multiplies by $s^{-1} = s$ and $t^{-1} = t$, which needs $s^2 = t^2 = e$. Without the squares, $sts = tst$ gives $(st)^3 = (sts)(tst) = (sts)^2$, not $e$. And every step of Proofs A and B that cancels $s_k s_k$ fails. The groups $B_n$ are the braid groups; $B_3$ returns in [[grp.free.trefoil-two-presentations]].
+source:
+  path: lessons/groups/free/09-presentations-of-standard-groups.md
+  first: 735
+  last: 743
+refutes: grp.free.false-braid-relations-present-sn
+references:
+- grp.free.trefoil-two-presentations
+- grp.free.von-dyck

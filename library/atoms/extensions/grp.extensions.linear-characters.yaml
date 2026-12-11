@@ -1,0 +1,23 @@
+id: grp.extensions.linear-characters
+kind: statement
+cluster: extensions
+status: draft
+body: |-
+  **Theorem (the characters of degree 1).** Let $G'$ be the derived subgroup of $G$ ([[grp.solvable.derived-subgroup]]).
+
+  1. The characters of $G$ of degree $1$ are exactly the homomorphisms $G \to \mathbb{C}^\times$. Each is irreducible, and two one-dimensional representations are isomorphic exactly when they are given by the same homomorphism.
+  2. There are exactly $[G : G']$ of them. Each is constant on every coset of $G'$.
+
+  So the number of rows of degree $1$ in the character table is $[G : G']$, which divides $|G|$, and $G$ is abelian if and only if every irreducible character has degree $1$ (the last by [[grp.extensions.irreducibles-of-abelian-groups]]).
+source:
+  path: lessons/groups/extensions/11-characters.md
+  first: 288
+  last: 295
+references:
+- grp.extensions.irreducibles-of-abelian-groups
+- grp.solvable.derived-subgroup
+relations:
+- relation: uses
+  target: grp.abelian.dual-group
+  reason: The characters of degree 1 of G are the characters, in the sense of that unit, of the finite
+    abelian group G/G', and there are as many of them as G/G' has elements.

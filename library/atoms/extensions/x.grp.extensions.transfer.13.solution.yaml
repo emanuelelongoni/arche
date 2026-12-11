@@ -1,0 +1,37 @@
+id: x.grp.extensions.transfer.13.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  *The induced map.* $V_{H,K}$ is a homomorphism from $H$ to the abelian group $K/K'$, so it is trivial on $H'$ and factors through $H/H'$ ([[grp.solvable.abelianisation-universal-property]]): $\bar V(hH') = V_{H,K}(h)$ is a well-defined homomorphism.
+
+  *A transversal of $K$ in $G$.* Let $t_1, \dots, t_n$ be a left transversal of $H$ in $G$ and $u_1, \dots, u_m$ a left transversal of $K$ in $H$. The $nm$ elements $t_i u_k$ form a left transversal of $K$ in $G$. Every $x \in G$ is $t_i h$ for one $i$ and some $h \in H$, and $h = u_k c$ for one $k$ and some $c \in K$, so $x \in t_i u_k K$. And if $t_i u_k K = t_{i'} u_{k'} K$ then $t_i H = t_{i'} H$ (both contain the same element), so $i = i'$; cancelling $t_i$ gives $u_k K = u_{k'} K$, so $k = k'$. (This also shows $[G:K] = nm$, [[grp.cosets.index-multiplicative]].)
+
+  *The factors.* Let $g \in G$ and write $g t_i = t_{g(i)} h_i$ with $h_i \in H$. Write $h_i u_k = u_{h_i(k)} c_{i,k}$ with $c_{i,k} \in K$, for the action of $h_i$ on the cosets of $K$ in $H$. Then
+
+  $$g\, t_i u_k = t_{g(i)}\, h_i\, u_k = t_{g(i)}\, u_{h_i(k)}\, c_{i,k},$$
+
+  so for the transversal $\lbrace t_i u_k \rbrace$ the factor of $g$ at $(i, k)$ is $c_{i,k}$. Hence, multiplying in $K/K'$ in any order,
+
+  $$V_{G,K}(g) = \prod_{i=1}^{n} \prod_{k=1}^{m} c_{i,k}\, K' = \prod_{i=1}^{n} V_{H,K}(h_i) = \prod_{i=1}^{n} \bar V(h_i H') = \bar V\left( \prod_{i=1}^{n} h_i H' \right) = \bar V\left( V_{G,H}(g) \right),$$
+
+  where the second step is the definition of $V_{H,K}(h_i)$ with transversal $u_1, \dots, u_m$, and the fourth uses that $\bar V$ is a homomorphism. $\blacksquare$
+source:
+  path: lessons/groups/extensions/06-transfer.md
+  first: 582
+  last: 607
+solves: x.grp.extensions.transfer.13
+techniques:
+- atom: tech.abelianise
+  citation: '[[tech.abelianise]], to obtain $\bar V$.'
+references:
+- grp.cosets.index-multiplicative
+- grp.solvable.abelianisation-universal-property
+- grp.solvable.derived-subgroup-functorial
+- tech.abelianise
+annotations:
+  technique_note:
+  - '[[tech.abelianise]], to obtain $\bar V$.'
+  related_uses:
+  - The transversal $\lbrace t_i u_k \rbrace$ is the standard proof that the index is multiplicative,
+    [[grp.cosets.index-multiplicative]]. A homomorphism inducing a map of abelianisations is [[grp.solvable.derived-subgroup-functorial]].

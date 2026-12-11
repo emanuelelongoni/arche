@@ -1,0 +1,23 @@
+id: grp.products.split-iff-section
+kind: statement
+cluster: products
+status: draft
+body: |-
+  **Theorem (complements are images of homomorphic sections).** Let $N \trianglelefteq G$.
+
+  1. If $H$ is a complement of $N$, the restriction $\pi|_H : H \to G/N$ is an isomorphism, and its inverse $s_H : G/N \to G$ is a homomorphic section with image $H$.
+  2. If $s$ is a homomorphic section of $\pi$, then $s$ is injective and $s(G/N)$ is a complement of $N$.
+  3. The maps $H \mapsto s_H$ and $s \mapsto s(G/N)$ are inverse bijections between the complements of $N$ and the homomorphic sections of $\pi$.
+
+  So $G$ splits over $N$ exactly when $\pi$ has a homomorphic section.
+source:
+  path: lessons/groups/products/09-complements-and-splitting.md
+  first: 184
+  last: 192
+references: []
+relations:
+- relation: equivalent-to
+  target: grp.products.semidirect-by-retraction
+  reason: A homomorphic section s gives the idempotent endomorphism s o pi with kernel N and image s(G/N),
+    and an idempotent endomorphism with kernel N factors as s o pi; Proof B of the theorem on sections
+    is this translation.

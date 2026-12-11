@@ -1,0 +1,54 @@
+id: grp.nilpotent.chief-factors-central.proof-minimal-normal-meets-centre
+kind: proof
+cluster: nilpotent
+status: draft
+body: |-
+  **First proof of the theorem on chief factors: a minimal normal subgroup meets the centre.**
+
+  *Idea.* A chief factor $H/K$ is a minimal normal subgroup of $G/K$. In a nilpotent group a non-trivial normal subgroup meets the centre, and by minimality it must then lie inside the centre.
+
+  *(1) implies (2).* Let $G$ be nilpotent and $H/K$ a chief factor. The quotient $G/K$ is nilpotent ([[grp.nilpotent.closure-properties]]), and $H/K$ is a non-trivial normal subgroup of it, minimal among non-trivial normal subgroups by the correspondence theorem. By [[grp.nilpotent.normal-meets-centre]], $(H/K) \cap Z(G/K)$ is non-trivial. It is normal in $G/K$, as an intersection of two normal subgroups, and it lies in $H/K$; by minimality it equals $H/K$. So $H/K \le Z(G/K)$.
+
+  *(2) implies (3).* A finite group has a chief series ([[grp.series.chief-series]]); by (2) its factors are central.
+
+  *(3) implies (1).* A chief series with central factors is a central series, so $G$ is nilpotent ([[grp.nilpotent.nilpotent-group]]).
+
+  *Prime order.* Let $H/K$ be a central chief factor. Every subgroup of $H/K$ lies in $Z(G/K)$, hence is normal in $G/K$. The non-trivial finite group $H/K$ has an element $x$ of some order $m > 1$; for a prime $q$ dividing $m$, the element $x^{m/q}$ has order $q$ ([[grp.foundations.order-of-power]]). The subgroup it generates is normal in $G/K$, non-trivial and inside $H/K$, so by minimality it is $H/K$, of order $q$. If $G$ is a $p$-group, $q = p$; and $G$ is then nilpotent by [[grp.nilpotent.p-groups-nilpotent]], so all of the above applies. $\blacksquare$
+source:
+  path: lessons/groups/nilpotent/03-p-groups-nilpotent.md
+  first: 412
+  last: 427
+cited_uses:
+- atom: grp.foundations.order-of-power
+  citation: '[[grp.nilpotent.normal-meets-centre]], [[grp.nilpotent.closure-properties]], [[grp.series.chief-series]],
+    [[grp.homs.correspondence]], [[grp.foundations.order-of-power]], [[grp.nilpotent.p-groups-nilpotent]].'
+- atom: grp.homs.correspondence
+  citation: '[[grp.nilpotent.normal-meets-centre]], [[grp.nilpotent.closure-properties]], [[grp.series.chief-series]],
+    [[grp.homs.correspondence]], [[grp.foundations.order-of-power]], [[grp.nilpotent.p-groups-nilpotent]].'
+- atom: grp.nilpotent.closure-properties
+  citation: '[[grp.nilpotent.normal-meets-centre]], [[grp.nilpotent.closure-properties]], [[grp.series.chief-series]],
+    [[grp.homs.correspondence]], [[grp.foundations.order-of-power]], [[grp.nilpotent.p-groups-nilpotent]].'
+- atom: grp.nilpotent.normal-meets-centre
+  citation: '[[grp.nilpotent.normal-meets-centre]], [[grp.nilpotent.closure-properties]], [[grp.series.chief-series]],
+    [[grp.homs.correspondence]], [[grp.foundations.order-of-power]], [[grp.nilpotent.p-groups-nilpotent]].'
+- atom: grp.nilpotent.p-groups-nilpotent
+  citation: '[[grp.nilpotent.normal-meets-centre]], [[grp.nilpotent.closure-properties]], [[grp.series.chief-series]],
+    [[grp.homs.correspondence]], [[grp.foundations.order-of-power]], [[grp.nilpotent.p-groups-nilpotent]].'
+- atom: grp.series.chief-series
+  citation: '[[grp.nilpotent.normal-meets-centre]], [[grp.nilpotent.closure-properties]], [[grp.series.chief-series]],
+    [[grp.homs.correspondence]], [[grp.foundations.order-of-power]], [[grp.nilpotent.p-groups-nilpotent]].'
+legacy_target: grp.nilpotent.chief-factors-central
+references:
+- grp.foundations.order-of-power
+- grp.homs.correspondence
+- grp.nilpotent.closure-properties
+- grp.nilpotent.nilpotent-group
+- grp.nilpotent.normal-meets-centre
+- grp.nilpotent.p-groups-nilpotent
+- grp.series.chief-series
+annotations:
+  uses_note:
+  - '[[grp.nilpotent.normal-meets-centre]], [[grp.nilpotent.closure-properties]], [[grp.series.chief-series]],
+    [[grp.homs.correspondence]], [[grp.foundations.order-of-power]], [[grp.nilpotent.p-groups-nilpotent]].'
+  packaging:
+  - A cycle of implications, each direct.

@@ -1,0 +1,22 @@
+id: x.grp.cosets.dedekind-law.06
+kind: problem
+cluster: cosets
+status: draft
+body: |-
+  The argument below claims that for all subgroups $H \le L$ and $K$, $\langle H, K \cap L \rangle = \langle H, K \rangle \cap L$. Exactly one step is wrong. Which, and why?
+
+  > (1) The join $\langle H, K \rangle$ contains every product $hk$ with $h \in H$, $k \in K$; so $HK \subseteq \langle H, K \rangle$.
+  > (2) Every element of $\langle H, K \rangle$ is a product of an element of $H$ and an element of $K$, so $\langle H, K \rangle = HK$.
+  > (3) Hence $\langle H, K \rangle \cap L = HK \cap L$, which is $H(K \cap L)$ by Dedekind's law, since $H \le L$.
+  > (4) Every element of $H(K \cap L)$ is a product of an element of $H$ and an element of $K \cap L$, so $H(K \cap L) \subseteq \langle H, K \cap L \rangle$.
+  > (5) $H$ and $K \cap L$ both lie in the subgroups $\langle H, K \rangle$ and $L$, hence in their intersection, which is a subgroup; so $\langle H, K \cap L \rangle \subseteq \langle H, K \rangle \cap L$.
+  > (6) By (3), (4) and (5), $\langle H, K \rangle \cap L \subseteq \langle H, K \cap L \rangle \subseteq \langle H, K \rangle \cap L$, so the two are equal.
+source:
+  path: lessons/groups/cosets/06-dedekind-law.md
+  first: 457
+  last: 479
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

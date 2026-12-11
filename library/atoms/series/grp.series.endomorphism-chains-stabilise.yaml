@@ -1,0 +1,29 @@
+id: grp.series.endomorphism-chains-stabilise
+kind: statement
+cluster: series
+status: draft
+body: |-
+  **Theorem (the two chains of an endomorphism).** Let $f$ be an endomorphism of a group $G$. For $k \ge 0$ put $K_k = \ker f^k$ and $I_k = \operatorname{im} f^k$.
+
+  1. *Two monotone sequences.* $1 = K_0 \le K_1 \le K_2 \le \cdots$ and $G = I_0 \ge I_1 \ge I_2 \ge \cdots$. Every $K_k$ is a normal subgroup of $G$. If $f$ is normal, every $I_k$ is a normal subgroup of $G$.
+  2. *Once stopped, always stopped.* If $K_n = K_{n+1}$, then $K_m = K_n$ for all $m \ge n$. If $I_n = I_{n+1}$, then $I_m = I_n$ for all $m \ge n$.
+  3. *The chain conditions stop them.* If $G$ satisfies Max-n, there is $n$ with $K_n = K_{n+1}$. If $G$ satisfies Min-n and $f$ is normal, there is $n$ with $I_n = I_{n+1}$.
+  4. *What each chain gives.* For every $n \ge 0$:
+     - (a) $I_n = I_{2n}$ if and only if $G = I_n K_n$;
+     - (b) $K_n = K_{2n}$ if and only if $I_n \cap K_n = 1$.
+
+  Parts 1, 2 and 4 use no chain condition, and only the last sentence of part 1 uses that $f$ is normal. In part 3 the hypothesis on $f$ is needed for the images and not for the kernels: Max-n speaks about normal subgroups and kernels are always normal, while Min-n can be applied to the $I_k$ only if they are normal. With Min on all subgroups in place of Min-n, the images of any endomorphism stop; that is how part 2 of [[grp.series.endomorphisms-under-chain-conditions]] was proved.
+
+  Part 4 separates the two halves of Fitting's lemma. The descending chain is responsible for "the image and the kernel together give $G$", and the ascending chain for "they meet only in $e$".
+source:
+  path: lessons/groups/series/12-fitting-lemma.md
+  first: 166
+  last: 179
+references:
+- grp.series.endomorphisms-under-chain-conditions
+relations:
+- relation: same-idea-as
+  target: grp.series.endomorphisms-under-chain-conditions
+  reason: Both follow the ascending sequence of kernels and the descending sequence of images of the powers
+    of one endomorphism to the step where a chain condition stops them; the theorem here adds that normality
+    of the endomorphism makes the images normal, so that Min-n is enough for them.

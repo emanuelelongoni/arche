@@ -1,0 +1,37 @@
+id: x.grp.products.semidirect-isomorphism-criterion.08.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  (a) $\operatorname{Aut}(C_q)$ is isomorphic to the unit group of $\mathbb{Z}/q$ ([[grp.homs.aut-of-cyclic]]), which is cyclic of order $q - 1$ ([[grp.homs.units-mod-p-cyclic]]). A homomorphism from $C_p$ is fixed by the image of a generator, which may be any element $\gamma$ with $\gamma^p = 1$ ([[grp.homs.homs-from-cyclic]]). In a cyclic group of order $q - 1$, with $p$ dividing $q - 1$, the solutions of $\gamma^p = 1$ form the unique subgroup of order $p$ ([[grp.foundations.subgroups-of-cyclic]]). So there are $p$ homomorphisms, one of them trivial.
+
+  (b) A non-trivial homomorphism sends the generator to an element of order $p$, so its image is the subgroup of order $p$ of $\operatorname{Aut}(C_q)$, the same for all of them. By part 2 of [[grp.products.semidirect-cyclic-acting-group]] ($C_p$ is finite cyclic) any two are equivalent and give isomorphic products. This is also parts 2 and 3 of [[grp.products.unique-nontrivial-action-of-prime]], since $\operatorname{Aut}(C_q)$ is cyclic.
+
+  (c) We need $k$ prime to $5$ with $4^k \equiv 3 \pmod{11}$. The powers of $4$ are $4, 5, 9, 3$, so $k = 4$. With $\varphi$ of multiplier $3$, $\psi$ of multiplier $4$, $\alpha = \mathrm{id}$ and $\beta(j) = 4j$: $\psi_{\beta(1)} = 4^4 = 3 = \varphi_1$. So $(x, j) \mapsto (x, 4j)$ is an isomorphism $C_{11} \rtimes_3 C_5 \to C_{11} \rtimes_4 C_5$.
+source:
+  path: lessons/groups/products/12-semidirect-isomorphism-criterion.md
+  first: 715
+  last: 736
+solves: x.grp.products.semidirect-isomorphism-criterion.08
+techniques:
+- atom: tech.change-the-generator
+  citation: '[[tech.change-the-generator]]; [[tech.classify-actions-up-to-equivalence]].'
+- atom: tech.classify-actions-up-to-equivalence
+  citation: '[[tech.change-the-generator]]; [[tech.classify-actions-up-to-equivalence]].'
+references:
+- grp.foundations.subgroups-of-cyclic
+- grp.homs.aut-of-cyclic
+- grp.homs.homs-from-cyclic
+- grp.homs.units-mod-p-cyclic
+- grp.products.nonabelian-group-of-order-pq
+- grp.products.semidirect-cyclic-acting-group
+- grp.products.unique-nontrivial-action-of-prime
+- grp.sylow.order-pq
+- tech.change-the-generator
+- tech.classify-actions-up-to-equivalence
+annotations:
+  technique_note:
+  - '[[tech.change-the-generator]]; [[tech.classify-actions-up-to-equivalence]].'
+  related_uses:
+  - This is the uniqueness half of [[grp.products.nonabelian-group-of-order-pq]], where the group is built
+    and studied; from the side of Sylow's theorems it is [[grp.sylow.order-pq]].

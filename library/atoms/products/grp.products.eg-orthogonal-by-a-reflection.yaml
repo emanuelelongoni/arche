@@ -1,0 +1,14 @@
+id: grp.products.eg-orthogonal-by-a-reflection
+kind: example
+cluster: products
+status: draft
+body: |-
+  **Example (orthogonal groups).** For $n \ge 1$, $SO(n)$ is the kernel of $\det : O(n) \to \lbrace 1, -1 \rbrace$, so it is normal of index $2$. The reflection $\rho = \operatorname{diag}(-1, 1, \dots, 1)$ has order $2$ and determinant $-1$, so $\langle \rho \rangle \cap SO(n) = \lbrace I \rbrace$; and every $A$ of determinant $-1$ is $(A\rho)\rho$ with $A\rho \in SO(n)$. So $O(n) = SO(n) \rtimes \langle \rho \rangle$.
+
+  *Is it direct?* For $n \ge 2$ the complement $\langle \rho \rangle$ is not normal: conjugating $\rho$ by the quarter turn in the plane of the first two coordinates gives $\operatorname{diag}(1, -1, 1, \dots, 1) \ne \rho$. But $SO(n)$ may have another complement that is normal. A normal subgroup of order $2$ is central, because conjugation must fix its one element other than the identity, and the centre of $O(n)$ is $\lbrace I, -I \rbrace$ ([[grp.linear.odd-orthogonal-groups-split]]). Since $\det(-I) = (-1)^n$, the subgroup $\lbrace I, -I \rbrace$ meets $SO(n)$ only in the identity exactly when $n$ is odd. So $SO(n)$ has a normal complement, and $O(n) = SO(n) \times \lbrace I, -I \rbrace$ internally, exactly when $n$ is odd.
+source:
+  path: lessons/groups/products/08-internal-semidirect-product.md
+  first: 490
+  last: 494
+references:
+- grp.linear.odd-orthogonal-groups-split

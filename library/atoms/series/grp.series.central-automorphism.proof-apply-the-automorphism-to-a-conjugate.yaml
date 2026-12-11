@@ -1,0 +1,81 @@
+id: grp.series.central-automorphism.proof-apply-the-automorphism-to-a-conjugate
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof of the theorem on central endomorphisms and automorphisms.**
+
+  *Idea.* Apply the map to a conjugate $g x g^{-1}$ in two ways: as a homomorphism, and as a map that commutes with conjugation. The two answers agree exactly when $g^{-1} \alpha(g)$ commutes with every value of the map; for a surjective map that means it is central.
+
+  *Part 1.* Let $z : G \to Z(G)$ be a homomorphism. Every element of $\operatorname{im} z$ is central, so it commutes with every element of $\operatorname{im} \mathrm{id} = G$, and by part 1 of [[grp.series.sum-of-endomorphisms]] the map $f = \mathrm{id} + z$, $f(x) = x z(x)$, is an endomorphism. It is central, since $x^{-1} f(x) = z(x) \in Z(G)$.
+
+  Conversely let $f$ be a central endomorphism and put $z(x) = x^{-1} f(x) \in Z(G)$. For $x, y \in G$,
+
+  $$z(xy) = y^{-1} x^{-1} f(x)\, f(y) = y^{-1}\, z(x)\, f(y) = z(x)\, y^{-1} f(y) = z(x)\, z(y) ,$$
+
+  where the third step moves the central element $z(x)$ past $y^{-1}$. So $z$ is a homomorphism $G \to Z(G)$ and $f = \mathrm{id} + z$. If $\mathrm{id} + z = \mathrm{id} + z'$ then $x z(x) = x z'(x)$ for all $x$, so $z = z'$.
+
+  A central endomorphism $f = \mathrm{id} + z$ is normal: for $g, x \in G$,
+
+  $$f(g x g^{-1}) = g x g^{-1}\, z(g x g^{-1}) = g x g^{-1}\, z(x) = g\, x z(x)\, g^{-1} = g\, f(x)\, g^{-1} .$$
+
+  The second step uses $z(g x g^{-1}) = z(g) z(x) z(g)^{-1} = z(x)$, as $Z(G)$ is abelian; the third moves the central element $z(x)$ past $g^{-1}$.
+
+  *Part 2.* (a) implies (b) by part 1. For (b) implies (a), let $\alpha$ be an automorphism that commutes with every inner automorphism, and let $g, x \in G$. Because $\alpha$ is a homomorphism and because it commutes with conjugation by $g$,
+
+  $$\alpha(g)\, \alpha(x)\, \alpha(g)^{-1} = \alpha(g x g^{-1}) = g\, \alpha(x)\, g^{-1} .$$
+
+  Multiplying on the left by $g^{-1}$ and on the right by $\alpha(g)$ gives $g^{-1}\alpha(g)\, \alpha(x) = \alpha(x)\, g^{-1} \alpha(g)$. So $g^{-1}\alpha(g)$ commutes with $\alpha(x)$ for every $x$, and $\alpha$ is surjective, so $g^{-1}\alpha(g) \in Z(G)$. Finally (a) and (c) say the same thing: $x^{-1}\alpha(x) \in Z(G)$ if and only if $\alpha(x) \in x Z(G)$, if and only if the cosets $\alpha(x) Z(G)$ and $x Z(G)$ are equal.
+
+  *Part 3.* By (b), $\operatorname{Aut}_c(G)$ is the set of elements of the group $\operatorname{Aut}(G)$ that commute with every element of $\operatorname{Inn}(G)$, which is the centraliser of $\operatorname{Inn}(G)$ and so a subgroup. For normality, write $c_g$ for conjugation by $g$ and let $\alpha \in \operatorname{Aut}_c(G)$ and $\beta \in \operatorname{Aut}(G)$. For $g, x \in G$,
+
+  $$(\beta^{-1} \circ c_g \circ \beta)(x) = \beta^{-1}\big(g\, \beta(x)\, g^{-1}\big) = \beta^{-1}(g)\, x\, \beta^{-1}(g)^{-1} ,$$
+
+  so $\beta^{-1} c_g \beta = c_{\beta^{-1}(g)}$ is inner, and $\alpha$ commutes with it. Therefore
+
+  $$(\beta \alpha \beta^{-1})\, c_g = \beta\, \alpha\, (\beta^{-1} c_g \beta)\, \beta^{-1} = \beta\, (\beta^{-1} c_g \beta)\, \alpha\, \beta^{-1} = c_g\, (\beta \alpha \beta^{-1}) ,$$
+
+  and $\beta\alpha\beta^{-1} \in \operatorname{Aut}_c(G)$.
+
+  *Part 4.* $x\, z(x) = e$ if and only if $z(x) = x^{-1}$. If this holds, then $x = z(x)^{-1} \in Z(G)$. So the kernel of $\mathrm{id} + z$ is the set of $c \in Z(G)$ with $z(c) = c^{-1}$, and $\mathrm{id} + z$ is injective exactly when no $c \ne e$ in $Z(G)$ has $z(c) = c^{-1}$.
+
+  Now let $G$ satisfy Max-n and Min-n and let $f = \mathrm{id} + z$ be injective. By part 1, $f$ is a normal endomorphism, so Fitting's lemma applies ([[grp.series.fitting-lemma]]): there is $n \ge 1$ with $G = \operatorname{im} f^n \times \ker f^n$. As $f$ is injective, so is $f^n$, and $\ker f^n = 1$. Hence $\operatorname{im} f^n = G$, and $\operatorname{im} f \supseteq \operatorname{im} f^n = G$. So $f$ is surjective, and an automorphism.
+
+  *Part 5.* Let $z : G \to Z(G)$ be a homomorphism. If $Z(G) = 1$ then $z$ is trivial. In general $G/\ker z \cong \operatorname{im} z$, a subgroup of the abelian group $Z(G)$; so $G / \ker z$ is an abelian quotient of $G$, and if $G$ has none but the trivial one then $\ker z = G$. In both cases the only central endomorphism is $\mathrm{id} + z = \mathrm{id}$, by part 1. $\blacksquare$
+
+
+  Part 2 could also be read off from part 3 of [[grp.series.normal-endomorphism-properties]], which says that an endomorphism $f$ is normal exactly when every $g^{-1} f(g)$ centralises $\operatorname{im} f$; the computation above is that argument for a surjective $f$.
+source:
+  path: lessons/groups/series/13-krull-remak-schmidt.md
+  first: 370
+  last: 415
+cited_uses:
+- atom: grp.cosets.centre
+  citation: '[[grp.series.sum-of-endomorphisms]], [[grp.series.fitting-lemma]], [[grp.homs.inner-automorphisms]],
+    [[grp.homs.first-isomorphism]], [[grp.cosets.centre]].'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.series.sum-of-endomorphisms]], [[grp.series.fitting-lemma]], [[grp.homs.inner-automorphisms]],
+    [[grp.homs.first-isomorphism]], [[grp.cosets.centre]].'
+- atom: grp.homs.inner-automorphisms
+  citation: '[[grp.series.sum-of-endomorphisms]], [[grp.series.fitting-lemma]], [[grp.homs.inner-automorphisms]],
+    [[grp.homs.first-isomorphism]], [[grp.cosets.centre]].'
+- atom: grp.series.fitting-lemma
+  citation: '[[grp.series.sum-of-endomorphisms]], [[grp.series.fitting-lemma]], [[grp.homs.inner-automorphisms]],
+    [[grp.homs.first-isomorphism]], [[grp.cosets.centre]].'
+- atom: grp.series.sum-of-endomorphisms
+  citation: '[[grp.series.sum-of-endomorphisms]], [[grp.series.fitting-lemma]], [[grp.homs.inner-automorphisms]],
+    [[grp.homs.first-isomorphism]], [[grp.cosets.centre]].'
+legacy_target: grp.series.central-automorphism
+references:
+- grp.cosets.centre
+- grp.homs.first-isomorphism
+- grp.homs.inner-automorphisms
+- grp.series.fitting-lemma
+- grp.series.normal-endomorphism-properties
+- grp.series.sum-of-endomorphisms
+annotations:
+  uses_note:
+  - '[[grp.series.sum-of-endomorphisms]], [[grp.series.fitting-lemma]], [[grp.homs.inner-automorphisms]],
+    [[grp.homs.first-isomorphism]], [[grp.cosets.centre]].'
+  packaging:
+  - Direct.

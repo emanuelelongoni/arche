@@ -1,0 +1,42 @@
+id: x.grp.products.crt.20.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  *Data.* Write $g = \gcd(m, n)$ and $l = \operatorname{lcm}(m, n)$.
+
+  | $(m, n)$ | $g$ | $l$ | pairs hit | residues over each pair hit |
+  |---|---|---|---|---|
+  | $(2, 4)$ | $2$ | $4$ | $4$ of $8$ | $2$ |
+  | $(4, 6)$ | $2$ | $12$ | $12$ of $24$ | $2$ |
+  | $(6, 9)$ | $3$ | $18$ | $18$ of $54$ | $3$ |
+  | $(4, 4)$ | $4$ | $4$ | $4$ of $16$ | $4$ |
+
+  *Conjecture.* $\theta$ hits exactly $l$ pairs, namely those $(a, b)$ with $a \equiv b \pmod g$, and every pair that is hit has exactly $g$ preimages.
+
+  *Proof.* The image of $\theta$ is the image of $\pi : \mathbb{Z} \to \mathbb{Z}/m \times \mathbb{Z}/n$, since $\pi(k) = \theta(k \bmod mn)$; by [[grp.products.crt-general-gcd]] it is the set of pairs with $a \equiv b \pmod g$, and it has $l$ elements. The kernel of $\theta$ consists of the residues $x \bmod mn$ with $m \mid x$ and $n \mid x$, that is $l \mid x$ ([[grp.foundations.lattice-of-z]]): the multiples of $l$ modulo $mn$, of which there are $mn / l = g$. The residues mapping to a given pair in the image form a coset of the kernel (if $\theta(x_0)$ is the pair, they are the $x$ with $\theta(x - x_0) = 0$), so each such set has $g$ elements. As a check, $l \cdot g = mn$, the order of $\mathbb{Z}/mn$.
+
+  *Systems.* The system has a solution exactly when $a \equiv b \pmod g$, and then it has exactly $g$ solutions modulo $mn$, which together form one class modulo $l$ (Exercise 11).
+
+  *What else a reader might find.* The cokernel: the quotient of $\mathbb{Z}/m \times \mathbb{Z}/n$ by the image has $mn / l = g$ elements, and $(a, b) \mapsto (a - b) \bmod g$ is a surjective homomorphism onto $\mathbb{Z}/g$ whose kernel is exactly the image, so the quotient is cyclic of order $g$. This is one way to see the factor $\mathbb{Z}/g$ in part 2 of [[grp.products.crt-general-gcd]].
+source:
+  path: lessons/groups/products/03-crt.md
+  first: 960
+  last: 988
+solves: x.grp.products.crt.20
+techniques:
+- atom: tech.fibres-are-cosets
+  citation: '[[tech.fibres-are-cosets]].'
+references:
+- grp.actions.orbit-stabiliser
+- grp.foundations.lattice-of-z
+- grp.homs.first-isomorphism
+- grp.products.crt-general-gcd
+- grp.products.crt.proof-kernel-and-counting
+- tech.fibres-are-cosets
+annotations:
+  technique_note:
+  - '[[tech.fibres-are-cosets]].'
+  related_uses:
+  - '[[grp.products.crt.proof-kernel-and-counting]]; [[grp.homs.first-isomorphism]]; [[grp.actions.orbit-stabiliser]],
+    where the fibres of $g \mapsto g \cdot x$ are cosets of the stabiliser.'

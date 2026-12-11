@@ -1,0 +1,19 @@
+id: grp.products.internal-product-of-many
+kind: statement
+cluster: products
+status: draft
+body: |-
+  **Theorem (recognising a product of $n$ factors).** Let $H_1, \dots, H_n$ be normal subgroups of $G$, $n \ge 1$.
+
+  1. The following are equivalent.
+     - (i) $G$ is the internal direct product of $H_1, \dots, H_n$: they are independent and generate $G$.
+     - (ii) The multiplication map $\mu : H_1 \times \dots \times H_n \to G$, $(h_1, \dots, h_n) \mapsto h_1 h_2 \cdots h_n$, is an isomorphism.
+     - (iii) $G = H_1 H_2 \cdots H_n$, and $(H_1 \cdots H_{k-1}) \cap H_k = \lbrace e \rbrace$ for each $k = 2, \dots, n$.
+  2. Conversely, an external product $G_1 \times \dots \times G_n$ is the internal direct product of its coordinate subgroups $N_i$, where $N_i$ is the set of tuples whose entries other than the $i$-th are $e$.
+
+  Condition (iii) is one-sided: it compares each factor only with the ones before it, which is what an induction needs.
+source:
+  path: lessons/groups/products/02-internal-direct-product.md
+  first: 193
+  last: 203
+references: []

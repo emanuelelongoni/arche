@@ -1,0 +1,123 @@
+id: grp.classification.order-4p.proof-semidirect-cases
+kind: proof
+cluster: classification
+status: draft
+body: |-
+  **Proof A of the theorem on order $4p$: split on the Sylow $2$-subgroup and list the actions.**
+
+  *Idea.* The subgroup of order $p$ is normal, a Sylow $2$-subgroup is $C_4$ or $V_4$, and the group is a semidirect product. The actions of $C_4$ and of $V_4$ on $C_p$ are homomorphisms into a cyclic group of order $p - 1$, and they are easy to list up to equivalence.
+
+  *Step 1: the subgroup of order $p$.* The number $n_p$ of subgroups of order $p$ divides $4$ and is congruent to $1$ modulo $p$ ([[grp.sylow.counting]]). The divisors of $4$ are $1, 2, 4$. Since $p \ge 5$, $2 - 1 = 1$ and $4 - 1 = 3$ are not divisible by $p$, so $n_p = 1$. A Sylow subgroup that is the only one of its order is normal; call it $P = \langle a \rangle$.
+
+  *Step 2: the splitting.* Let $Q$ be a Sylow $2$-subgroup, of order $4$; it is $C_4$ or $V_4$ ([[grp.pgroups.order-p-squared]]). By part 1 of [[grp.classification.order-p-squared-q-scheme]], with $N = P$ and $H = Q$, $G \cong C_p \rtimes_\varphi Q$, where $\varphi(h)$ is conjugation by $h$ on $P$. By [[grp.homs.aut-of-cyclic]], $\mathrm{Aut}(C_p)$ is the group $U = (\mathbb{Z}/p)^\times$, acting by $a \mapsto a^u$; it is cyclic of order $p - 1$ ([[grp.abelian.finite-subgroup-of-field-cyclic]]) and abelian, so the $\alpha$ of $(\ast)$ has no effect, and two homomorphisms $Q \to U$ are equivalent exactly when they differ by an automorphism of $Q$.
+
+  *Step 3: $Q = C_4 = \langle b \rangle$.* A homomorphism $\varphi : C_4 \to U$ is fixed by $t = \varphi(b)$, the twist of $b$ on $a$, and any $t$ with $t^4 \equiv 1$ gives one. The solutions of $t^4 = 1$ in the cyclic group $U$ form its subgroup of order $\gcd(4, p - 1)$. If $p \equiv 3 \pmod 4$ that order is $2$ and the solutions are $1$ and $-1$. If $p \equiv 1 \pmod 4$ it is $4$ and the solutions are $1, -1, i, -i$ with $i$ of order $4$. The automorphisms of $C_4$ are $b \mapsto b$ and $b \mapsto b^3$, which change $t$ to $t$ and to $t^3$; $1^3 = 1$, $(-1)^3 = -1$ and $i^3 = -i$. So the classes are $\lbrace 1 \rbrace$, $\lbrace -1 \rbrace$ and, when $p \equiv 1 \pmod 4$, $\lbrace i, -i \rbrace$. In every case $\langle a \rangle \cap \langle b \rangle = \lbrace e \rbrace$ by the coprime orders $p$ and $4$, so by [[grp.classification.order-4p-by-twist]] twist $1$ gives $C_{4p}$, twist $-1$ gives $\mathrm{Dic}_p$, and twist $\pm i$ gives $F_{4p}$.
+
+  *Step 4: $Q = V_4 = \lbrace e, x, y, xy \rbrace$.* Each element of $V_4$ has order at most $2$, so its image in $U$ is a solution of $u^2 = 1$, which in the cyclic group $U$ means $u = \pm 1$. A homomorphism $V_4 \to \lbrace \pm 1 \rbrace$ is given by any choice of signs for $x$ and $y$, since the target is abelian and each sign squares to $1$; there are four. One is trivial. Each of the other three has a kernel of order $2$, which is one of the three subgroups $\langle x \rangle$, $\langle y \rangle$, $\langle xy \rangle$, and different ones have different kernels. Any permutation of the three involutions of $V_4$, with $e$ fixed, is an automorphism, because the product of two different involutions is the third; so automorphisms of $V_4$ carry any of the three kernels to any other, and the three non-trivial homomorphisms are equivalent. Two classes: the trivial one, and one more.
+
+  The trivial action gives $C_p \times V_4 \cong C_{2p} \times C_2$, by the Chinese remainder theorem $C_p \times C_2 \cong C_{2p}$ ([[grp.products.crt]]). For a non-trivial action, let $k$ be the involution in the kernel and $s$ another involution of $Q$. Then $k$ commutes with $a$ and $s a s^{-1} = a^{-1}$. The element $\rho = a k$ is a product of commuting elements of orders $p$ and $2$, so it has order $2p$ ([[grp.foundations.commuting-coprime-orders]]), and, since $s$ commutes with $k$ in the abelian group $Q$,
+
+  $$s \rho s^{-1} = (s a s^{-1})(s k s^{-1}) = a^{-1} k = (a k)^{-1} = \rho^{-1} .$$
+
+  So $G$ has order $2 \cdot 2p$, an element $\rho$ of order $2p \ge 3$ and an involution $s$ inverting it, and $G \cong D_{2p}$ ([[grp.classification.dihedral-from-inverting-involution]]).
+
+  *Step 5: the count.* Steps 3 and 4 give four groups, or five when $p \equiv 1 \pmod 4$, and every group of order $4p$ is isomorphic to one of them. The groups $F_{4p}$, $\mathrm{Dic}_p$ and $D_{2p}$ exist as constructed or as data sheets ([[grp.classification.f4p]], [[grp.zoo.dicn]], [[grp.zoo.dn]]), and they are pairwise non-isomorphic by [[grp.classification.order-4p-distinct]]. $\blacksquare$
+source:
+  path: lessons/groups/classification/08-orders-4p-and-p-squared-q.md
+  first: 314
+  last: 337
+cited_uses:
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  citation: '[[grp.sylow.counting]], [[grp.sylow.existence]], [[grp.pgroups.order-p-squared]], [[grp.classification.order-p-squared-q-scheme]],
+    [[grp.homs.aut-of-cyclic]], [[grp.abelian.finite-subgroup-of-field-cyclic]], [[grp.classification.order-4p-by-twist]],
+    [[grp.products.crt]], [[grp.foundations.commuting-coprime-orders]], [[grp.classification.dihedral-from-inverting-involution]],
+    [[grp.classification.order-4p-distinct]], [[grp.classification.f4p]], [[grp.zoo.dicn]], [[grp.zoo.dn]].'
+- atom: grp.classification.dihedral-from-inverting-involution
+  citation: '[[grp.sylow.counting]], [[grp.sylow.existence]], [[grp.pgroups.order-p-squared]], [[grp.classification.order-p-squared-q-scheme]],
+    [[grp.homs.aut-of-cyclic]], [[grp.abelian.finite-subgroup-of-field-cyclic]], [[grp.classification.order-4p-by-twist]],
+    [[grp.products.crt]], [[grp.foundations.commuting-coprime-orders]], [[grp.classification.dihedral-from-inverting-involution]],
+    [[grp.classification.order-4p-distinct]], [[grp.classification.f4p]], [[grp.zoo.dicn]], [[grp.zoo.dn]].'
+- atom: grp.classification.f4p
+  citation: '[[grp.sylow.counting]], [[grp.sylow.existence]], [[grp.pgroups.order-p-squared]], [[grp.classification.order-p-squared-q-scheme]],
+    [[grp.homs.aut-of-cyclic]], [[grp.abelian.finite-subgroup-of-field-cyclic]], [[grp.classification.order-4p-by-twist]],
+    [[grp.products.crt]], [[grp.foundations.commuting-coprime-orders]], [[grp.classification.dihedral-from-inverting-involution]],
+    [[grp.classification.order-4p-distinct]], [[grp.classification.f4p]], [[grp.zoo.dicn]], [[grp.zoo.dn]].'
+- atom: grp.classification.order-4p-by-twist
+  citation: '[[grp.sylow.counting]], [[grp.sylow.existence]], [[grp.pgroups.order-p-squared]], [[grp.classification.order-p-squared-q-scheme]],
+    [[grp.homs.aut-of-cyclic]], [[grp.abelian.finite-subgroup-of-field-cyclic]], [[grp.classification.order-4p-by-twist]],
+    [[grp.products.crt]], [[grp.foundations.commuting-coprime-orders]], [[grp.classification.dihedral-from-inverting-involution]],
+    [[grp.classification.order-4p-distinct]], [[grp.classification.f4p]], [[grp.zoo.dicn]], [[grp.zoo.dn]].'
+- atom: grp.classification.order-4p-distinct
+  citation: '[[grp.sylow.counting]], [[grp.sylow.existence]], [[grp.pgroups.order-p-squared]], [[grp.classification.order-p-squared-q-scheme]],
+    [[grp.homs.aut-of-cyclic]], [[grp.abelian.finite-subgroup-of-field-cyclic]], [[grp.classification.order-4p-by-twist]],
+    [[grp.products.crt]], [[grp.foundations.commuting-coprime-orders]], [[grp.classification.dihedral-from-inverting-involution]],
+    [[grp.classification.order-4p-distinct]], [[grp.classification.f4p]], [[grp.zoo.dicn]], [[grp.zoo.dn]].'
+- atom: grp.classification.order-p-squared-q-scheme
+  citation: '[[grp.sylow.counting]], [[grp.sylow.existence]], [[grp.pgroups.order-p-squared]], [[grp.classification.order-p-squared-q-scheme]],
+    [[grp.homs.aut-of-cyclic]], [[grp.abelian.finite-subgroup-of-field-cyclic]], [[grp.classification.order-4p-by-twist]],
+    [[grp.products.crt]], [[grp.foundations.commuting-coprime-orders]], [[grp.classification.dihedral-from-inverting-involution]],
+    [[grp.classification.order-4p-distinct]], [[grp.classification.f4p]], [[grp.zoo.dicn]], [[grp.zoo.dn]].'
+- atom: grp.foundations.commuting-coprime-orders
+  citation: '[[grp.sylow.counting]], [[grp.sylow.existence]], [[grp.pgroups.order-p-squared]], [[grp.classification.order-p-squared-q-scheme]],
+    [[grp.homs.aut-of-cyclic]], [[grp.abelian.finite-subgroup-of-field-cyclic]], [[grp.classification.order-4p-by-twist]],
+    [[grp.products.crt]], [[grp.foundations.commuting-coprime-orders]], [[grp.classification.dihedral-from-inverting-involution]],
+    [[grp.classification.order-4p-distinct]], [[grp.classification.f4p]], [[grp.zoo.dicn]], [[grp.zoo.dn]].'
+- atom: grp.homs.aut-of-cyclic
+  citation: '[[grp.sylow.counting]], [[grp.sylow.existence]], [[grp.pgroups.order-p-squared]], [[grp.classification.order-p-squared-q-scheme]],
+    [[grp.homs.aut-of-cyclic]], [[grp.abelian.finite-subgroup-of-field-cyclic]], [[grp.classification.order-4p-by-twist]],
+    [[grp.products.crt]], [[grp.foundations.commuting-coprime-orders]], [[grp.classification.dihedral-from-inverting-involution]],
+    [[grp.classification.order-4p-distinct]], [[grp.classification.f4p]], [[grp.zoo.dicn]], [[grp.zoo.dn]].'
+- atom: grp.pgroups.order-p-squared
+  citation: '[[grp.sylow.counting]], [[grp.sylow.existence]], [[grp.pgroups.order-p-squared]], [[grp.classification.order-p-squared-q-scheme]],
+    [[grp.homs.aut-of-cyclic]], [[grp.abelian.finite-subgroup-of-field-cyclic]], [[grp.classification.order-4p-by-twist]],
+    [[grp.products.crt]], [[grp.foundations.commuting-coprime-orders]], [[grp.classification.dihedral-from-inverting-involution]],
+    [[grp.classification.order-4p-distinct]], [[grp.classification.f4p]], [[grp.zoo.dicn]], [[grp.zoo.dn]].'
+- atom: grp.products.crt
+  citation: '[[grp.sylow.counting]], [[grp.sylow.existence]], [[grp.pgroups.order-p-squared]], [[grp.classification.order-p-squared-q-scheme]],
+    [[grp.homs.aut-of-cyclic]], [[grp.abelian.finite-subgroup-of-field-cyclic]], [[grp.classification.order-4p-by-twist]],
+    [[grp.products.crt]], [[grp.foundations.commuting-coprime-orders]], [[grp.classification.dihedral-from-inverting-involution]],
+    [[grp.classification.order-4p-distinct]], [[grp.classification.f4p]], [[grp.zoo.dicn]], [[grp.zoo.dn]].'
+- atom: grp.sylow.counting
+  citation: '[[grp.sylow.counting]], [[grp.sylow.existence]], [[grp.pgroups.order-p-squared]], [[grp.classification.order-p-squared-q-scheme]],
+    [[grp.homs.aut-of-cyclic]], [[grp.abelian.finite-subgroup-of-field-cyclic]], [[grp.classification.order-4p-by-twist]],
+    [[grp.products.crt]], [[grp.foundations.commuting-coprime-orders]], [[grp.classification.dihedral-from-inverting-involution]],
+    [[grp.classification.order-4p-distinct]], [[grp.classification.f4p]], [[grp.zoo.dicn]], [[grp.zoo.dn]].'
+- atom: grp.sylow.existence
+  citation: '[[grp.sylow.counting]], [[grp.sylow.existence]], [[grp.pgroups.order-p-squared]], [[grp.classification.order-p-squared-q-scheme]],
+    [[grp.homs.aut-of-cyclic]], [[grp.abelian.finite-subgroup-of-field-cyclic]], [[grp.classification.order-4p-by-twist]],
+    [[grp.products.crt]], [[grp.foundations.commuting-coprime-orders]], [[grp.classification.dihedral-from-inverting-involution]],
+    [[grp.classification.order-4p-distinct]], [[grp.classification.f4p]], [[grp.zoo.dicn]], [[grp.zoo.dn]].'
+- atom: grp.zoo.dicn
+  citation: '[[grp.sylow.counting]], [[grp.sylow.existence]], [[grp.pgroups.order-p-squared]], [[grp.classification.order-p-squared-q-scheme]],
+    [[grp.homs.aut-of-cyclic]], [[grp.abelian.finite-subgroup-of-field-cyclic]], [[grp.classification.order-4p-by-twist]],
+    [[grp.products.crt]], [[grp.foundations.commuting-coprime-orders]], [[grp.classification.dihedral-from-inverting-involution]],
+    [[grp.classification.order-4p-distinct]], [[grp.classification.f4p]], [[grp.zoo.dicn]], [[grp.zoo.dn]].'
+- atom: grp.zoo.dn
+  citation: '[[grp.sylow.counting]], [[grp.sylow.existence]], [[grp.pgroups.order-p-squared]], [[grp.classification.order-p-squared-q-scheme]],
+    [[grp.homs.aut-of-cyclic]], [[grp.abelian.finite-subgroup-of-field-cyclic]], [[grp.classification.order-4p-by-twist]],
+    [[grp.products.crt]], [[grp.foundations.commuting-coprime-orders]], [[grp.classification.dihedral-from-inverting-involution]],
+    [[grp.classification.order-4p-distinct]], [[grp.classification.f4p]], [[grp.zoo.dicn]], [[grp.zoo.dn]].'
+legacy_target: grp.classification.order-4p
+references:
+- grp.abelian.finite-subgroup-of-field-cyclic
+- grp.classification.dihedral-from-inverting-involution
+- grp.classification.f4p
+- grp.classification.order-4p-by-twist
+- grp.classification.order-4p-distinct
+- grp.classification.order-p-squared-q-scheme
+- grp.foundations.commuting-coprime-orders
+- grp.homs.aut-of-cyclic
+- grp.pgroups.order-p-squared
+- grp.products.crt
+- grp.sylow.counting
+- grp.sylow.existence
+- grp.zoo.dicn
+- grp.zoo.dn
+annotations:
+  uses_note:
+  - '[[grp.sylow.counting]], [[grp.sylow.existence]], [[grp.pgroups.order-p-squared]], [[grp.classification.order-p-squared-q-scheme]],
+    [[grp.homs.aut-of-cyclic]], [[grp.abelian.finite-subgroup-of-field-cyclic]], [[grp.classification.order-4p-by-twist]],
+    [[grp.products.crt]], [[grp.foundations.commuting-coprime-orders]], [[grp.classification.dihedral-from-inverting-involution]],
+    [[grp.classification.order-4p-distinct]], [[grp.classification.f4p]], [[grp.zoo.dicn]], [[grp.zoo.dn]].'
+  packaging:
+  - Direct, by cases on the Sylow $2$-subgroup and then on the class of the action.

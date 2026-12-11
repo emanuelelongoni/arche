@@ -1,0 +1,44 @@
+id: grp.foundations.pair-evens-and-rotations
+kind: comparison
+cluster: foundations
+status: draft
+body: |-
+  **Two groups inside groups, and two near misses.**
+
+  *Case 1: inside the integers under addition.* Let $E$ be the set of even integers and $N$ the set of non-negative integers, both inside $(\mathbb{Z}, +)$.
+
+  - $E$: a sum of two even integers is even; $0$ is even; the negative of an even integer is even. So the sum of $\mathbb{Z}$ restricts to an operation on $E$, $0$ is neutral for it, and every element of $E$ has its negative in $E$.
+  - $N$: a sum of two non-negative integers is non-negative, and $0 \in N$. But $3 \in N$ and $-3 \notin N$; no element $x$ of $N$ satisfies $3 + x = 0$, since $3 + x \ge 3$.
+
+  *Case 2: inside the symmetries of a square.* Label the corners of a square $1, 2, 3, 4$ anticlockwise, and write each of its eight symmetries as a permutation of the corners ([[grp.zoo.d4]]). The rotations are $e$, $r = (1\,2\,3\,4)$, $r^2 = (1\,3)(2\,4)$ and $r^3 = (1\,4\,3\,2)$. The reflections are $s = (2\,4)$, $rs = (1\,2)(3\,4)$, $r^2 s = (1\,3)$ and $r^3 s = (1\,4)(2\,3)$.
+
+  - The rotations: $r^i r^j = r^{i+j}$, with the exponent read modulo $4$ because $r^4 = e$; so a product of two rotations is a rotation. The identity $e$ is a rotation, and the inverse of $r^i$ is $r^{4-i}$, again a rotation.
+  - The reflections: each is its own inverse; for instance $s s = e$. But a product of two reflections is a rotation: $s \cdot r^2 s = (2\,4)(1\,3) = (1\,3)(2\,4) = r^2$, and $s \cdot s = e$. The identity is not a reflection.
+
+  **Prompt.** In each case one subset is a group under the operation of the big group and the other is not. Which of the three properties (closed under the operation, contains the identity, closed under taking inverses) does each of the four subsets have? Does any one of the properties follow from the other two? Does any one follow from closure under the operation alone?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  | Subset | closed under the operation | contains the identity | closed under inverses |
+  |---|---|---|---|
+  | even integers | yes | yes | yes |
+  | non-negative integers | yes | yes | no |
+  | rotations of the square | yes | yes | yes |
+  | reflections of the square | no | no | yes |
+
+  The two subsets that are groups have all three properties, and those are exactly what is needed: associativity holds for all elements of the big group, so it holds in the subset. The two near misses fail in opposite ways. The non-negative integers are closed under the operation but not under inverses; the reflections are closed under inverses but not under the operation. So neither of these two properties follows from the other.
+
+  The identity is different: it follows from the other two, as long as the subset is not empty. If $h$ is in the subset and the subset is closed under inverses and products, then $e = h h^{-1}$ is in it. The reflections are not closed under products and miss $e$; the non-negative integers contain $0$ although they are not closed under negation, so containing the identity does not give inverses either. Nor does closure under the operation follow from the other two: the reflections together with the identity, $\lbrace e, s, rs, r^2 s, r^3 s \rbrace$, contain $e$ and the inverse of each of their elements, but $s \cdot rs = (2\,4)(1\,2)(3\,4) = (1\,4\,3\,2) = r^3$ is not among them. So of the three properties only one, the identity, follows from the other two, and only for a non-empty subset. These observations are the subgroup tests ([[grp.foundations.subgroup-tests]]).
+
+  In a finite group, closure under the operation alone is enough for a non-empty subset ([[grp.foundations.finite-subgroup-test]]): the rotations form a finite set closed under products, and that already forces the identity and inverses into it. The non-negative integers show that in an infinite group it is not enough.
+
+  </details>
+source:
+  path: lessons/groups/foundations/07-subgroups.md
+  first: 122
+  last: 154
+references:
+- grp.foundations.finite-subgroup-test
+- grp.foundations.subgroup-tests
+- grp.zoo.d4

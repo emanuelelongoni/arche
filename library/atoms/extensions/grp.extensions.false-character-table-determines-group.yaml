@@ -1,0 +1,19 @@
+id: grp.extensions.false-character-table-determines-group
+kind: refuted-claim
+cluster: extensions
+status: draft
+body: |-
+  **False statement (the character table determines the group).** *"Two finite groups with the same character table are isomorphic."* Here two groups *have the same character table* if there are a bijection between their conjugacy classes and a bijection between their irreducible characters under which the two tables have the same entries.
+
+  *Why it is tempting.* A character determines its representation ([[grp.extensions.character-determines-representation]]), and the table holds every irreducible character. Much of the group can be read from it: the order, as the sum of the squares of the identity column; the index of the derived subgroup, as the number of rows of degree $1$; whether the group is abelian; all the normal subgroups (Exercise 9).
+source:
+  path: lessons/groups/extensions/11-characters.md
+  first: 663
+  last: 684
+references:
+- grp.extensions.character-determines-representation
+relations:
+- relation: contrasts-with
+  target: grp.extensions.character-determines-representation
+  reason: A character determines its representation up to isomorphism, but the table of all irreducible
+    characters does not determine the group - D_4 and Q_8 have the same table.

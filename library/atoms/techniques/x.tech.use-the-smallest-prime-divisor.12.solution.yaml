@@ -1,0 +1,53 @@
+id: x.tech.use-the-smallest-prime-divisor.12.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* Sylow counting is weak here: Sylow's theorems allow $n_7 \in \lbrace 1, 15 \rbrace$ and $n_5 \in \lbrace 1, 6, 21 \rbrace$, and counting the elements of orders $5$ and $7$ does not exclude the large values, since $15 \cdot 6 + 21 \cdot 4 = 174$ elements still fit in $210$. (In fact $n_5 = n_7 = 1$ in every group of order $210$, as the remark at the end shows; the allowed values $6$, $15$ and $21$ never occur.) But each Sylow subgroup has prime order, so it is cyclic, and the smallest prime can be peeled off, then the next smallest.
+
+  *Order $105$.* The Sylow $2$-subgroups have order $2$, so they are cyclic, and $2$ is the smallest prime dividing $210$. By [[tech.use-the-smallest-prime-divisor.eg-cyclic-sylow-complement]], $G$ has a normal $2$-complement $K$, of order $105$. (Without Burnside's theorem: as in Problem 3, an element of order $2$ acts on $G$ by left multiplication as $105$ transpositions, an odd permutation, and the kernel of the sign has index $2$.)
+
+  *Order $35$.* In $K$, of order $3 \cdot 5 \cdot 7$, the smallest prime is $3$ and the Sylow $3$-subgroups are cyclic, so $K$ has a normal $3$-complement $L$ of order $35$. (Or use Exercise 7, [[x.tech.use-the-smallest-prime-divisor.07]], since $|K| = 105$; that route avoids Burnside's theorem.) $L$ is the only subgroup of $K$ of order $35$: any subgroup $L'$ of order $35$ maps to $K/L$, of order $3$, with image of order dividing $\gcd(35, 3) = 1$, so $L' \le L$. Hence each conjugate $gLg^{-1}$ with $g \in G$, which lies in $gKg^{-1} = K$ and has order $35$, equals $L$, and $L \trianglelefteq G$.
+
+  *Remark.* In $L$, of order $35$, the number of subgroups of order $7$ divides $5$ and is $1 \bmod 7$, and the number of order $5$ divides $7$ and is $1 \bmod 5$; so each is $1$. By the same conjugation argument, with $L$ in place of $K$, the subgroups of $L$ of orders $5$ and $7$ are normal in $G$; a normal Sylow subgroup is the only one of its order ([[grp.sylow.normal-iff-unique]]), so $n_5 = n_7 = 1$ in $G$.
+source:
+  path: lessons/techniques/use-the-smallest-prime-divisor.md
+  first: 457
+  last: 476
+solves: x.tech.use-the-smallest-prime-divisor.12
+techniques:
+- atom: tech.narrow-the-sylow-count
+  citation: '[[tech.use-the-smallest-prime-divisor]], twice; [[tech.squeeze-by-coprime-divisibility]]
+    for the uniqueness of $L$ in $K$; [[tech.pass-through-a-characteristic-subgroup]] to lift normality
+    from $K$ to $G$; [[tech.narrow-the-sylow-count]] in the remark.'
+- atom: tech.pass-through-a-characteristic-subgroup
+  citation: '[[tech.use-the-smallest-prime-divisor]], twice; [[tech.squeeze-by-coprime-divisibility]]
+    for the uniqueness of $L$ in $K$; [[tech.pass-through-a-characteristic-subgroup]] to lift normality
+    from $K$ to $G$; [[tech.narrow-the-sylow-count]] in the remark.'
+- atom: tech.squeeze-by-coprime-divisibility
+  citation: '[[tech.use-the-smallest-prime-divisor]], twice; [[tech.squeeze-by-coprime-divisibility]]
+    for the uniqueness of $L$ in $K$; [[tech.pass-through-a-characteristic-subgroup]] to lift normality
+    from $K$ to $G$; [[tech.narrow-the-sylow-count]] in the remark.'
+- atom: tech.use-the-smallest-prime-divisor
+  citation: '[[tech.use-the-smallest-prime-divisor]], twice; [[tech.squeeze-by-coprime-divisibility]]
+    for the uniqueness of $L$ in $K$; [[tech.pass-through-a-characteristic-subgroup]] to lift normality
+    from $K$ to $G$; [[tech.narrow-the-sylow-count]] in the remark.'
+references:
+- grp.classification.twice-odd-index-two
+- grp.extensions.z-group-is-solvable
+- grp.sylow.normal-iff-unique
+- grp.sylow.twice-odd-order
+- tech.narrow-the-sylow-count
+- tech.pass-through-a-characteristic-subgroup
+- tech.squeeze-by-coprime-divisibility
+- tech.use-the-smallest-prime-divisor
+- tech.use-the-smallest-prime-divisor.eg-cyclic-sylow-complement
+- x.tech.use-the-smallest-prime-divisor.07
+annotations:
+  technique_note:
+  - '[[tech.use-the-smallest-prime-divisor]], twice; [[tech.squeeze-by-coprime-divisibility]] for the
+    uniqueness of $L$ in $K$; [[tech.pass-through-a-characteristic-subgroup]] to lift normality from $K$
+    to $G$; [[tech.narrow-the-sylow-count]] in the remark.'
+  related_uses:
+  - '[[grp.extensions.z-group-is-solvable]], which runs the same peeling to the end; [[grp.sylow.twice-odd-order]];
+    [[grp.classification.twice-odd-index-two]].'

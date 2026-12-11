@@ -1,0 +1,43 @@
+id: x.grp.foundations.first-consequences.14.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  (a) Let $S$ be a finite non-empty semigroup with $N$ elements, and let $a \in S$. Positive powers $a^1, a^2, \dots$ are defined in any semigroup, and $a^ra^s = a^{r+s}$ for $r, s \ge 1$ by associativity. Among $a^1, \dots, a^{N+1}$ two are equal: $a^i = a^j$ with $1 \le i < j$. Put $k = j - i \ge 1$.
+
+  *Claim: $a^r = a^{r+k}$ for every $r \ge i$.* For $r = i$ this is $a^i = a^j$. For $r > i$, $a^{r+k} = a^{r-i}a^{i+k} = a^{r-i}a^j = a^{r-i}a^i = a^r$.
+
+  Applying the claim $t$ times gives $a^r = a^{r + tk}$ for every $r \ge i$ and $t \ge 0$. Take $r = ik$, which is at least $i$ because $k \ge 1$, and $t = i$:
+
+  $$a^{ik}a^{ik} = a^{ik + ik} = a^{ik} .$$
+
+  So $x = a^{ik}$ satisfies $xx = x$.
+
+  (b) The positive integers under addition: $n + n = n$ has no positive solution.
+
+  (c) Let $S$ be finite, non-empty and cancellative on both sides, and let $e \in S$ with $ee = e$, by (a). For any $x \in S$, $e(ex) = (ee)x = ex$, which says $e \cdot (ex) = e \cdot x$; left cancellation of $e$ gives $ex = x$. Likewise $(xe)e = x(ee) = xe$, and right cancellation gives $xe = x$. So $e$ is a two-sided identity, $S$ is a finite monoid with cancellation, and [[grp.foundations.finite-cancellative-monoid]] makes it a group.
+
+  Part (c) needs both cancellations; the semigroup $x \ast y = y$ on two elements has $p \ast p = p$ but no identity.
+source:
+  path: lessons/groups/foundations/03-first-consequences.md
+  first: 937
+  last: 968
+solves: x.grp.foundations.first-consequences.14
+techniques:
+- atom: tech.pigeonhole-on-powers
+  citation: '[[tech.pigeonhole-on-powers]] in (a): two of the powers $a, a^2, \dots, a^{N+1}$ coincide.
+    Without an identity there is nothing to cancel down to, so the move is completed differently: the
+    repetition is used to find a power equal to its own square.'
+references:
+- grp.foundations.finite-cancellative-monoid
+- grp.foundations.order-of-element
+- tech.pigeonhole-on-powers
+annotations:
+  technique_note:
+  - '[[tech.pigeonhole-on-powers]] in (a): two of the powers $a, a^2, \dots, a^{N+1}$ coincide. Without
+    an identity there is nothing to cancel down to, so the move is completed differently: the repetition
+    is used to find a power equal to its own square.'
+  related_uses:
+  - With cancellation, the same repetition gives $a^k = e$, which is Proof B of [[grp.foundations.finite-cancellative-monoid]]
+    and, in a group, the finiteness of the order ([[grp.foundations.order-of-element]]). Elements with
+    $xx = x$ (idempotents) are a basic tool in the study of finite semigroups.

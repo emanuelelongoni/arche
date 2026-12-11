@@ -1,0 +1,24 @@
+id: x.grp.actions.orbit-counting.03
+kind: problem
+cluster: actions
+status: draft
+body: |-
+  A finite group $G$ acts on a finite set $X$ with $N$ orbits. The lines below, put in the right order, prove that $N$ is the average of $|\mathrm{Fix}(g)|$ over $G$. Two lines do not belong. Give the order, and name the lines that do not belong.
+
+  - **A.** Group the terms of this sum by orbits. For a point $x$ of an orbit $O$ we have $G \cdot x = O$, so the points of $O$ contribute $|O| \cdot |G| / |O| = |G|$ in total.
+  - **B.** Let $F$ be the set of pairs $(g, x) \in G \times X$ with $g \cdot x = x$. Sorting $F$ by first entries gives $|F| = \sum_{g \in G} |\mathrm{Fix}(g)|$.
+  - **C.** Each orbit has $|G|$ points, so $N = |X| / |G|$.
+  - **D.** Sorting the same set $F$ by second entries instead gives $|F| = \sum_{x \in X} |G_x|$.
+  - **E.** Setting the two expressions for $|F|$ equal and dividing by $|G|$ gives $N = \frac{1}{|G|} \sum_{g} |\mathrm{Fix}(g)|$.
+  - **F.** In this last sum replace each $|G_x|$ by $|G| / |G \cdot x|$, by the orbit–stabiliser theorem.
+  - **G.** There are $N$ orbits, and they partition $X$, so the whole sum is $N |G|$, which is therefore $|F|$.
+  - **H.** Conjugate elements fix equally many points, so the first sum may be taken over one element of each conjugacy class.
+source:
+  path: lessons/groups/actions/10-orbit-counting.md
+  first: 493
+  last: 519
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

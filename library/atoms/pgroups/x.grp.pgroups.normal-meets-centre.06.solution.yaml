@@ -1,0 +1,29 @@
+id: x.grp.pgroups.normal-meets-centre.06.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** B, E, A, D, C. Lines F and G do not belong.
+
+  B must come first: it introduces $z$ and $Z_0$ and the case assumption $N \cap Z_0 = 1$. E uses $Z_0$ and $N \cap Z_0 = 1$, and defines $\bar G$ and $\bar N$. A uses $\bar G$ and $\bar N$ and defines $x$. D uses $x$ and defines $c$. C uses $c$ and concludes.
+
+  Line F does not follow: nothing in the argument makes $\bar G / \bar N$ cyclic, and a cyclic quotient by a subgroup that is not central does not make a group abelian ($D_4 / \langle r \rangle$ is cyclic and $D_4$ is not abelian). Line G is false: in $D_4$ the subgroup $\langle s \rangle$ misses $Z_0 = \langle r^2 \rangle$. It also contradicts the case assumption of line B.
+source:
+  path: lessons/groups/pgroups/03-normal-meets-centre.md
+  first: 533
+  last: 558
+solves: x.grp.pgroups.normal-meets-centre.06
+techniques:
+- atom: tech.induct-through-the-centre
+  citation: '[[tech.induct-through-the-centre]].'
+references:
+- grp.pgroups.subgroups-of-every-order
+- grp.products.internal-direct-product
+- tech.induct-through-the-centre
+annotations:
+  technique_note:
+  - '[[tech.induct-through-the-centre]].'
+  related_uses:
+  - The same inductive step, with "has a normal subgroup of order $p^k$" in place of "meets the centre",
+    proves [[grp.pgroups.subgroups-of-every-order]]. The pattern of a commutator caught in two subgroups
+    that meet only in the identity is the proof of [[grp.products.internal-direct-product]].

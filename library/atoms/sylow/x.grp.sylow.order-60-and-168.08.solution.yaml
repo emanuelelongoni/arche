@@ -1,0 +1,32 @@
+id: x.grp.sylow.order-60-and-168.08.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  **Answer.** C, D, A, B, E, F; lines X and Y do not belong. Any order in which A comes before B, C before D, and B, D and E all come before F is also correct, for example A, B, C, D, E, F.
+
+  Line X is false: $C_{21}$ is abelian, and $3 \mid 7 - 1$ only allows a non-abelian group of order $21$ ([[grp.sylow.order-pq]]). Line Y is true but not used: $S_8$ already has no element of order $21$. The value $n_7 = 8$ in lines A and C comes from part 2 of [[grp.sylow.simple-168-first-facts]].
+source:
+  path: lessons/groups/sylow/10-order-60-and-168.md
+  first: 560
+  last: 591
+solves: x.grp.sylow.order-60-and-168.08
+techniques:
+- atom: tech.compare-the-order-with-n-factorial
+  citation: '[[tech.list-the-possible-kernels]], [[tech.compare-the-order-with-n-factorial]].'
+- atom: tech.list-the-possible-kernels
+  citation: '[[tech.list-the-possible-kernels]], [[tech.compare-the-order-with-n-factorial]].'
+references:
+- grp.sylow.false-element-of-full-p-power-order
+- grp.sylow.order-pq
+- grp.sylow.simple-168-first-facts
+- grp.sylow.sylow-count-factorial
+- tech.compare-the-order-with-n-factorial
+- tech.list-the-possible-kernels
+annotations:
+  technique_note:
+  - '[[tech.list-the-possible-kernels]], [[tech.compare-the-order-with-n-factorial]].'
+  related_uses:
+  - The same embedding into a symmetric group, followed by an element order it cannot have, settles Exercise
+    6(d) and (e); embedding by conjugation on Sylow subgroups is [[grp.sylow.sylow-count-factorial]];
+    listing cycle types to rule out an order is used in [[grp.sylow.false-element-of-full-p-power-order]].

@@ -1,0 +1,35 @@
+id: x.grp.homs.maps-from-cyclic.13.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  (a) For $x, y \in G$, $(\varphi\psi)(xy) = \varphi(x)\varphi(y)\psi(x)\psi(y) = \varphi(x)\psi(x)\varphi(y)\psi(y) = (\varphi\psi)(x)\,(\varphi\psi)(y)$, where the middle step swaps $\varphi(y)$ and $\psi(x)$, which commute because $H$ is abelian. The product is associative and commutative because it is computed pointwise in $H$, which is associative and abelian. The trivial homomorphism $x \mapsto e$ is an identity. The inverse of $\varphi$ is $x \mapsto \varphi(x)^{-1}$, a homomorphism because $(\varphi(x)\varphi(y))^{-1} = \varphi(y)^{-1}\varphi(x)^{-1} = \varphi(x)^{-1}\varphi(y)^{-1}$ in the abelian group $H$.
+
+  (b) Let $C_m = \langle a \rangle$ and $T = \lbrace x \in C_n : x^m = e \rbrace$. The map $\mathrm{ev} \colon \varphi \mapsto \varphi(a)$ is a bijection from $\operatorname{Hom}(C_m, C_n)$ onto $T$ ([[grp.homs.counting-homs-from-cyclic]]), and $\mathrm{ev}(\varphi\psi) = \varphi(a)\psi(a) = \mathrm{ev}(\varphi)\mathrm{ev}(\psi)$. So $T$ is closed under products, and $\mathrm{ev}$ is an isomorphism of groups from $\operatorname{Hom}(C_m, C_n)$ onto the subgroup $T$ of $C_n$. A subgroup of a cyclic group is cyclic ([[grp.foundations.subgroups-of-cyclic]]), and $T$ has $\gcd(m, n)$ elements ([[grp.homs.homs-between-cyclic]]). So $\operatorname{Hom}(C_m, C_n)$ is cyclic of order $\gcd(m, n)$.
+
+  (c) Let $C_2 = \langle a \rangle$ and $H = S_3$. Let $\varphi(a) = (1\,2)$ and $\psi(a) = (1\,3)$; both are homomorphisms, since both images have order $2$. The pointwise product sends $e$ to $e$ and $a$ to $(1\,2)(1\,3) = (1\,3\,2)$, of order $3$. A homomorphism from $C_2$ must send $a$ to an element whose square is $e$, so the pointwise product is not a homomorphism.
+source:
+  path: lessons/groups/homomorphisms/03-maps-from-cyclic.md
+  first: 628
+  last: 645
+solves: x.grp.homs.maps-from-cyclic.13
+techniques:
+- atom: tech.pin-down-a-map-by-generator-images
+  citation: '[[tech.pin-down-a-map-by-generator-images]] in part (b): the group of homomorphisms is identified
+    with the set of possible images of the generator.'
+references:
+- grp.abelian.dual-group
+- grp.foundations.subgroups-of-cyclic
+- grp.homs.aut-of-cyclic
+- grp.homs.counting-homs-from-cyclic
+- grp.homs.homs-between-cyclic
+- tech.pass-to-the-character-group
+- tech.pin-down-a-map-by-generator-images
+annotations:
+  technique_note:
+  - '[[tech.pin-down-a-map-by-generator-images]] in part (b): the group of homomorphisms is identified
+    with the set of possible images of the generator.'
+  related_uses:
+  - '[[grp.homs.aut-of-cyclic]], where composition, not the pointwise product, makes the bijective power
+    maps a group; [[tech.pass-to-the-character-group]], where $\operatorname{Hom}(A, \mathbb{C}^\times)$
+    for a finite abelian $A$ is a group by the same pointwise product; [[grp.abelian.dual-group]].'

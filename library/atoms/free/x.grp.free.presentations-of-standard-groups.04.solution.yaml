@@ -1,0 +1,40 @@
+id: x.grp.free.presentations-of-standard-groups.04.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  **Answer.** $121$.
+
+  By [[grp.free.homs-out-of-a-presentation]], the pairs $(x, y)$ in $A_5$ with $x^2 = y^3 = (xy)^5 = e$ correspond one to one to the homomorphisms $f \colon P_5 \to A_5$, by $x = f(a)$, $y = f(b)$. By statement 4 of [[grp.free.polyhedral-presentations]], $P_5 \cong A_5$. So the number sought is the number of homomorphisms from $A_5$ to itself.
+
+  The kernel of such a homomorphism is a normal subgroup of $A_5$, and $A_5$ is simple ([[grp.zoo.a5-normal-subgroups]]). So the kernel is $A_5$, and the homomorphism is trivial, giving the pair $(e, e)$; or the kernel is trivial, and the homomorphism is injective, hence a bijection of the finite set $A_5$, an automorphism. The automorphisms of $A_5$ are the conjugations by the $120$ elements of $S_5$, all different ([[grp.zoo.a5-automorphisms]]). Total: $1 + 120 = 121$.
+
+  So apart from $(e, e)$ the solutions are the pair $\big((1\,2)(3\,4),\ (1\,3\,5)\big)$ of the theorem and its $119$ other relabellings by elements of $S_5$; each of them generates $A_5$.
+source:
+  path: lessons/groups/free/09-presentations-of-standard-groups.md
+  first: 891
+  last: 910
+solves: x.grp.free.presentations-of-standard-groups.04
+techniques:
+- atom: tech.define-on-generators-and-check-relations
+  citation: '[[tech.define-on-generators-and-check-relations]], [[tech.list-the-possible-kernels]].'
+- atom: tech.list-the-possible-kernels
+  citation: '[[tech.define-on-generators-and-check-relations]], [[tech.list-the-possible-kernels]].'
+references:
+- grp.free.homs-out-of-a-presentation
+- grp.free.normal-subgroups-by-quotient
+- grp.free.polyhedral-presentations
+- grp.zoo.a5-automorphisms
+- grp.zoo.a5-normal-subgroups
+- grp.zoo.eg-a5-generated-by-orders-three-and-five
+- tech.define-on-generators-and-check-relations
+- tech.list-the-possible-kernels
+- x.grp.free.von-dyck.02
+annotations:
+  technique_note:
+  - '[[tech.define-on-generators-and-check-relations]], [[tech.list-the-possible-kernels]].'
+  related_uses:
+  - Counting solutions of relators as homomorphisms is [[x.grp.free.von-dyck.02]]. The count of normal
+    subgroups of a free group with a given quotient, [[grp.free.normal-subgroups-by-quotient]], divides
+    a number of this kind by the number of automorphisms. A pair of generators of orders $3$ and $5$ is
+    found in [[grp.zoo.eg-a5-generated-by-orders-three-and-five]].

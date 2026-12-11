@@ -1,0 +1,43 @@
+id: x.grp.abelian.exponent.13.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  (a) Computing $x^n$ for each class $x$:
+
+  | $n$ | $1$ | $2$ | $3$ | $4$ | $5$ | $6$ | $7$ | $8$ | $9$ | $10$ | $11$ | $12$ |
+  |---|---|---|---|---|---|---|---|---|---|---|---|---|
+  | $N_7(n)$ | $1$ | $2$ | $3$ | $2$ | $1$ | $6$ | $1$ | $2$ | $3$ | $2$ | $1$ | $6$ |
+  | $N_{13}(n)$ | $1$ | $2$ | $3$ | $4$ | $1$ | $6$ | $1$ | $4$ | $3$ | $2$ | $1$ | $12$ |
+
+  (b) *Conjecture.* $N_p(n) = \gcd(n, p - 1)$. The values for $p = 7$ repeat with period $6 = p - 1$ and are the divisors of $6$; for $p = 13$ each value is the greatest common divisor of $n$ and $12$.
+
+  (c) *Proof.* By [[grp.abelian.finite-subgroup-of-field-cyclic]], $(\mathbb{Z}/p)^\times$ is cyclic of order $N = p - 1$; let $g$ generate it. Every class is $g^k$ for exactly one $k$ with $0 \le k < N$, and $(g^k)^n = g^{kn} = 1$ if and only if $N$ divides $kn$. Let $d = \gcd(n, N)$. Then $N \mid kn$ if and only if $N/d$ divides $k \cdot (n/d)$, if and only if $N/d$ divides $k$, because $N/d$ and $n/d$ are coprime. The multiples of $N/d$ in the range $0 \le k < N$ are $0, N/d, 2N/d, \dots, (d-1)N/d$, which are $d$ in number. So $N_p(n) = d = \gcd(n, p - 1)$. $\blacksquare$
+
+  (d) No. $(\mathbb{Z}/8)^\times$ has $4$ elements, and all four satisfy $x^2 \equiv 1$, while $\gcd(2, 4) = 2$. The proof in (c) used that the group is cyclic, and $(\mathbb{Z}/8)^\times$ is not ([[grp.abelian.false-finite-unit-group-of-ring-cyclic]]).
+
+  *What else a reader might find.* The solutions of $x^n = 1$ form a subgroup, the unique subgroup of order $\gcd(n, p-1)$ of the cyclic group. The equation $x^n \equiv a$ with $a \not\equiv 0$ has either no solution or exactly $\gcd(n, p - 1)$ solutions, since the solutions form a coset of that subgroup; for $n = 2$ this gives exactly $(p - 1)/2$ non-zero squares modulo an odd prime.
+source:
+  path: lessons/groups/abelian/01-exponent.md
+  first: 576
+  last: 607
+solves: x.grp.abelian.exponent.13
+techniques:
+- atom: tech.count-elements-by-order
+  citation: '[[tech.tabulate-and-guess]], [[tech.count-elements-by-order]].'
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.tabulate-and-guess]], [[tech.count-elements-by-order]].'
+references:
+- grp.abelian.false-finite-unit-group-of-ring-cyclic
+- grp.abelian.finite-structure
+- grp.abelian.finite-subgroup-of-field-cyclic
+- grp.foundations.subgroups-of-cyclic
+- tech.count-elements-by-order
+- tech.tabulate-and-guess
+annotations:
+  technique_note:
+  - '[[tech.tabulate-and-guess]], [[tech.count-elements-by-order]].'
+  related_uses:
+  - The count in (c) is the statement that a cyclic group of order $N$ has exactly $\gcd(n, N)$ solutions
+    of $x^n = e$, which is part of [[grp.foundations.subgroups-of-cyclic]]. Comparing the number of solutions
+    of $x^n = e$ in two groups is the isomorphism test for finite abelian groups ([[grp.abelian.finite-structure]]).

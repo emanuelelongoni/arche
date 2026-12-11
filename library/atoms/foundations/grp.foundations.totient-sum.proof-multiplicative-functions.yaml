@@ -1,0 +1,43 @@
+id: grp.foundations.totient-sum.proof-multiplicative-functions
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof C of the totient identity: both sides are multiplicative.**
+
+  *Idea.* Reduce to prime powers with the multiplicativity of $\varphi$; for a prime power the sum telescopes.
+
+  Let $n \ge 1$ and write $n = p_1^{k_1} \cdots p_r^{k_r}$ with distinct primes $p_i$ and $k_i \ge 1$ (for $n = 1$, $r = 0$, and both sides of the identity are $1$). By unique factorisation, the divisors of $n$ are the numbers $p_1^{j_1} \cdots p_r^{j_r}$ with $0 \le j_i \le k_i$ for each $i$, and different choices of $(j_1, \dots, j_r)$ give different divisors. The factors $p_i^{j_i}$ of such a divisor are pairwise coprime, so applying part 1 of [[grp.foundations.totient-multiplicative]] $r - 1$ times (each time to the product of the first factors and the next one, which are coprime) gives
+
+  $$\varphi\bigl(p_1^{j_1} \cdots p_r^{j_r}\bigr) = \varphi\bigl(p_1^{j_1}\bigr) \cdots \varphi\bigl(p_r^{j_r}\bigr) .$$
+
+  Summing over all choices of $(j_1, \dots, j_r)$ and multiplying out a product of sums,
+
+  $$\sum_{d \mid n} \varphi(d) = \sum_{j_1 = 0}^{k_1} \cdots \sum_{j_r = 0}^{k_r} \varphi\bigl(p_1^{j_1}\bigr) \cdots \varphi\bigl(p_r^{j_r}\bigr) = \prod_{i=1}^{r} \Bigl( \sum_{j=0}^{k_i} \varphi\bigl(p_i^{j}\bigr) \Bigr) .$$
+
+  For one prime $p$ and $k \ge 1$, using $\varphi(1) = 1$ and part 2 of [[grp.foundations.totient-multiplicative]], the inner sum telescopes:
+
+  $$\sum_{j=0}^{k} \varphi(p^j) = 1 + \sum_{j=1}^{k} \bigl(p^j - p^{j-1}\bigr) = 1 + \bigl(p^k - 1\bigr) = p^k .$$
+
+  So $\sum_{d \mid n} \varphi(d) = p_1^{k_1} \cdots p_r^{k_r} = n$. $\blacksquare$
+source:
+  path: lessons/groups/foundations/12-generators-and-totient.md
+  first: 259
+  last: 282
+cited_uses:
+- atom: grp.foundations.totient
+  citation: '[[grp.foundations.totient-multiplicative]] (whose proofs below do not use the totient identity),
+    [[grp.foundations.totient]], unique factorisation of integers.'
+- atom: grp.foundations.totient-multiplicative
+  citation: '[[grp.foundations.totient-multiplicative]] (whose proofs below do not use the totient identity),
+    [[grp.foundations.totient]], unique factorisation of integers.'
+legacy_target: grp.foundations.totient-sum
+references:
+- grp.foundations.totient
+- grp.foundations.totient-multiplicative
+annotations:
+  uses_note:
+  - '[[grp.foundations.totient-multiplicative]] (whose proofs below do not use the totient identity),
+    [[grp.foundations.totient]], unique factorisation of integers.'
+  packaging:
+  - 'Direct: reduction to prime powers, then a telescoping sum.'

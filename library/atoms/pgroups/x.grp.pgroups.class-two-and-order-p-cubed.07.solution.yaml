@@ -1,0 +1,40 @@
+id: x.grp.pgroups.class-two-and-order-p-cubed.07.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** $p^5 + p^4 - p^3$ pairs for $w = 0$, and $p^5 - p^3$ for each $w \ne 0$. For $p = 2$: $40$ and $24$.
+
+  By [[grp.pgroups.non-abelian-order-p-cubed-shape]], $Z = Z(G) = G'$ has order $p$ and $G/Z \cong C_p \times C_p$. Choose $x, y$ that do not commute; $[x, y]$ generates $Z$, so $[x, y] = z^k$ with $k \not\equiv 0$, and replacing $x$ by $x^{k'}$ with $k k' \equiv 1 \pmod p$ gives $[x, y] = z$ by the power rule. The cosets $xZ$ and $yZ$ form a basis of $G/Z$: if one were a power of the other, say $xZ = (yZ)^t$, then $[x, y] = [y^t u, y] = e$ with $u \in Z$. So each $g$ is $x^a y^b u$ for unique $a, b \in \lbrace 0, \dots, p-1 \rbrace$ and $u \in Z$, and as in Proof A of [[grp.pgroups.central-quotient-of-order-p-squared]],
+
+  $$[x^a y^b u,\ x^c y^d v] = z^{ad - bc} .$$
+
+  So the number of pairs with $[g, h] = z^w$ is $p \cdot p$ (for $u$ and $v$) times the number $N(w)$ of matrices over $\mathbb{F}_p$ with rows $(a, b)$, $(c, d)$ and determinant $w$. The invertible matrices number $|GL_2(\mathbb{F}_p)| = (p^2 - 1)(p^2 - p)$ ([[grp.linear.order-of-gl]]), so $N(0) = p^4 - (p^2-1)(p^2-p) = p^3 + p^2 - p$. The determinant is a homomorphism from $GL_2(\mathbb{F}_p)$ onto $\mathbb{F}_p^\times$ (onto, by the diagonal matrices with entries $w, 1$), so its fibres are cosets of its kernel and all have the same size: $N(w) = (p^2 - 1)(p^2 - p)/(p - 1) = p^3 - p$ for $w \ne 0$. Multiplying by $p^2$ gives the answer. As a check, $p^5 + p^4 - p^3 + (p - 1)(p^5 - p^3) = p^6$, and the commuting pairs number $(p^2 + p - 1) p^3$, the number of classes times $|G|$, as Proof C of the shape theorem says.
+source:
+  path: lessons/groups/pgroups/09-class-two-and-order-p-cubed.md
+  first: 577
+  last: 596
+solves: x.grp.pgroups.class-two-and-order-p-cubed.07
+techniques:
+- atom: tech.compute-with-central-commutators
+  citation: '[[tech.compute-with-central-commutators]], [[tech.do-linear-algebra-over-fp]], [[tech.fibres-are-cosets]].'
+- atom: tech.do-linear-algebra-over-fp
+  citation: '[[tech.compute-with-central-commutators]], [[tech.do-linear-algebra-over-fp]], [[tech.fibres-are-cosets]].'
+- atom: tech.fibres-are-cosets
+  citation: '[[tech.compute-with-central-commutators]], [[tech.do-linear-algebra-over-fp]], [[tech.fibres-are-cosets]].'
+references:
+- grp.linear.order-of-gl
+- grp.pgroups.central-quotient-of-order-p-squared
+- grp.pgroups.eg-commutator-pairing-in-d4-and-heisenberg
+- grp.pgroups.non-abelian-order-p-cubed-shape
+- tech.compute-with-central-commutators
+- tech.do-linear-algebra-over-fp
+- tech.fibres-are-cosets
+- x.grp.pgroups.centre.17
+annotations:
+  technique_note:
+  - '[[tech.compute-with-central-commutators]], [[tech.do-linear-algebra-over-fp]], [[tech.fibres-are-cosets]].'
+  related_uses:
+  - '[[grp.pgroups.eg-commutator-pairing-in-d4-and-heisenberg]]; the proportion of commuting pairs is
+    computed for many groups in [[x.grp.pgroups.centre.17]]; the fibres of the determinant are cosets
+    of $SL_2$, as in [[grp.linear.order-of-gl]].'

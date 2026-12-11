@@ -1,0 +1,18 @@
+id: tech.compare-sizes-to-force-equality.eg-inverses-modulo-n
+kind: example
+cluster: techniques
+status: draft
+body: |-
+  **Inverses modulo $n$.** *Serves* [[grp.zoo.units-mod-n]].
+
+  Let $n \ge 2$ and let $a$ be an integer coprime to $n$. *Then there is an integer $x$ with $ax \equiv 1 \pmod n$.*
+
+  Let $m_a \colon \mathbb{Z}/n \to \mathbb{Z}/n$ be multiplication by $a$. It is injective: if $ax \equiv ay \pmod n$ then $n$ divides $a(x - y)$, and since $\gcd(a, n) = 1$, $n$ divides $x - y$. The set $\mathbb{Z}/n$ is finite, so $m_a$ is surjective, and in particular $1$ is a value of $m_a$.
+
+  For $n = 26$ and $a = 7$ the move says that some $x$ has $7x \equiv 1 \pmod{26}$, and it says nothing about which. Here $x = 15$, since $7 \times 15 = 105 = 4 \times 26 + 1$; Euclid's algorithm finds it, and it is the only such residue. The converse half of the description of the units, that a unit modulo $n$ is coprime to $n$, needs no count: a common prime factor of $a$ and $n$ would divide $ax - 1$ and $ax$, hence $1$.
+source:
+  path: lessons/techniques/compare-sizes-to-force-equality.md
+  first: 113
+  last: 121
+references:
+- grp.zoo.units-mod-n

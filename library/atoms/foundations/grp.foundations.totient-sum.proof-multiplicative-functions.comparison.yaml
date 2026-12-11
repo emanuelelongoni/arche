@@ -1,0 +1,26 @@
+id: grp.foundations.totient-sum.proof-multiplicative-functions.comparison
+kind: comparison
+cluster: foundations
+status: draft
+body: '**Comparing the three proofs.** Proofs A and B are one idea in two forms: split $n$ objects into
+  classes labelled by the divisors $d$ of $n$, with $\varphi(d)$ objects in the class of $d$. The pair
+  shows that they are the same partition: the residue $k$ has order $n/\gcd(n, k)$ and the fraction $k/n$
+  has denominator $n/\gcd(n, k)$ in lowest terms, so $k \mapsto k/n$ (with $0 \mapsto n/n$) carries one
+  partition to the other. Proof A sees the classes through group theory and uses the theorem on elements
+  of each order; Proof B sees them through arithmetic and uses nothing from this cluster. Proof C is a
+  different idea: it partitions nothing, but checks that both sides are multiplicative and agree on prime
+  powers. Proof A generalises to every finite group, where the classes by order have sizes that are multiples
+  of $\varphi(d)$ ([[grp.foundations.elements-of-order-d-multiple-of-phi]]); that is how the identity
+  is used in [[grp.foundations.cyclic-by-counting]]. Proof C generalises to identities between functions
+  of the divisors of $n$ (Exercise 16). Proof B gives the identity with no groups at all.'
+source:
+  path: lessons/groups/foundations/12-generators-and-totient.md
+  first: 259
+  last: 282
+source_proof_group:
+- grp.foundations.totient-sum.proof-sort-elements-by-order
+- grp.foundations.totient-sum.proof-fractions-in-lowest-terms
+- grp.foundations.totient-sum.proof-multiplicative-functions
+references:
+- grp.foundations.cyclic-by-counting
+- grp.foundations.elements-of-order-d-multiple-of-phi

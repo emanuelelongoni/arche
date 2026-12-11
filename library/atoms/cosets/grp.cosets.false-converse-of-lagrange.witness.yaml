@@ -1,0 +1,17 @@
+id: grp.cosets.false-converse-of-lagrange.witness
+kind: witness
+cluster: cosets
+status: draft
+body: |-
+  $A_4$, of order $12$, has no subgroup of order $6$. Suppose $H \le A_4$ had order $6$. Then $H$ would have $12 / 6 = 2$ left cosets, by [[grp.cosets.lagrange]]. Let $c$ be a $3$-cycle not in $H$, if there is one. Then the cosets $H$, $cH$, $c^2 H$ are pairwise distinct, by [[grp.cosets.coset-equality]]: $cH = H$ would put $c$ in $H$; $c^2 H = H$ would put $c^2$ in $H$, and then $c = c^4 = (c^2)^2$ in $H$, because $c^3 = e$; and $cH = c^2 H$ would put $c^{-1} c^2 = c$ in $H$. Three distinct cosets is one too many. So $H$ contains every $3$-cycle. But $A_4$ has eight $3$-cycles, and with $e$ that makes nine elements in a set of six. So no such $H$ exists. This is the fact recorded as [[grp.permutations.a4-no-subgroup-of-order-6]].
+
+  *Where the argument fails.* Lagrange's theorem starts from a subgroup that exists and counts its cosets. Nothing in its proof builds a subgroup from a divisor, and read backwards it gives no construction. Exercise 18 shows that no group of order less than $12$ is a witness, and Exercise 8 finds the flaw in one tempting proof.
+source:
+  path: lessons/groups/cosets/02-lagrange.md
+  first: 287
+  last: 295
+refutes: grp.cosets.false-converse-of-lagrange
+references:
+- grp.cosets.coset-equality
+- grp.cosets.lagrange
+- grp.permutations.a4-no-subgroup-of-order-6

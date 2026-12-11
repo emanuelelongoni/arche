@@ -1,0 +1,30 @@
+id: x.grp.products.direct-product.17.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  (a) For a finite group $X$, the exponent $\exp X$ is the least $N \ge 1$ with $x^N = e$ for every $x \in X$ ([[grp.foundations.exponent-of-group]]). First, an integer $N \ge 1$ satisfies $x^N = e$ for every $x$ exactly when $\exp X$ divides $N$. If $N = q \exp X$, then $x^N = (x^{\exp X})^q = e$. Conversely, write $N = q \exp X + r$ with $0 \le r < \exp X$; then $x^r = x^N (x^{\exp X})^{-q} = e$ for every $x$, so $r = 0$ by the minimality of $\exp X$.
+
+  Now $(g, h)^N = (g^N, h^N)$, so $(g, h)^N = (e, e)$ for every pair exactly when $g^N = e$ for every $g$ and $h^N = e$ for every $h$, that is, when $N$ is a multiple of both $\exp G$ and $\exp H$. The least such $N \ge 1$ is $\operatorname{lcm}(\exp G, \exp H)$.
+
+  (b) An element $(a, b)$ has order $\operatorname{lcm}(|a|, |b|)$ by [[grp.products.order-in-product]]. Since $|a|$ divides $m$ and $|b|$ divides $n$, this least common multiple divides $\operatorname{lcm}(m, n)$, so no element has larger order. The element $(1, 1)$ has order $\operatorname{lcm}(m, n)$, as $1$ has order $m$ in $\mathbb{Z}/m$ and order $n$ in $\mathbb{Z}/n$. $\blacksquare$
+
+  For $\mathbb{Z}/m \times \mathbb{Z}/n$, parts (a) and (b) together say that the exponent, $\operatorname{lcm}(m, n)$, is the order of some element; [[grp.abelian.exponent]] proves this for every finite abelian group. It fails without commutativity: $S_3$ has exponent $6$ and no element of order $6$.
+source:
+  path: lessons/groups/products/01-direct-product.md
+  first: 961
+  last: 981
+solves: x.grp.products.direct-product.17
+techniques: []
+references:
+- grp.abelian.exponent
+- grp.foundations.exponent-of-group
+- grp.foundations.false-element-of-order-exponent
+- grp.products.order-in-product
+annotations:
+  technique_note:
+  - None from the registry. The solution reduces a condition on all pairs to the same condition on each
+    entry, and uses division with remainder for the exponent.
+  related_uses:
+  - That a finite abelian group has an element whose order is its exponent is [[grp.abelian.exponent]];
+    the failure for $S_3$ is [[grp.foundations.false-element-of-order-exponent]].

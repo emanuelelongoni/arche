@@ -1,0 +1,33 @@
+id: x.grp.free.nielsen-schreier.05.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  The exponent sums are $3, 0, 3, 0, 4$, so the first four lie in $K$ and $abab$ does not.
+
+  Use the transversal $T = \lbrace \epsilon, a, a^2 \rbrace$ and rewrite letter by letter: if the prefix read so far has exponent sum $i$ modulo $3$, its representative is $a^i$, and the next letter $y$ contributes $\gamma(a^i, y)$. The generators for the letters $a, b$ are in the example: $\gamma(\epsilon, b) = u$, $\gamma(a, b) = v$, $\gamma(a^2, a) = w$, $\gamma(a^2, b) = z$, and $\gamma(\epsilon, a) = \gamma(a, a) = e$. For the inverse letters, $\gamma(t, x^{-1}) = \gamma(\overline{tx^{-1}}, x)^{-1}$ ([[grp.free.schreier-basis]], statement 2): so $\gamma(a, b^{-1}) = \gamma(\epsilon, b)^{-1} = u^{-1}$, $\gamma(a^2, b^{-1}) = v^{-1}$, $\gamma(\epsilon, b^{-1}) = z^{-1}$, $\gamma(\epsilon, a^{-1}) = w^{-1}$, and $\gamma(a, a^{-1}) = \gamma(a^2, a^{-1}) = e$.
+
+  - $b^3$: the prefixes have representatives $\epsilon, a, a^2, \epsilon$, so $b^3 = \gamma(\epsilon, b)\gamma(a, b)\gamma(a^2, b) = u\,v\,z$. Check: $ba^{-1} \cdot aba^{-2} \cdot a^2 b = b^3$.
+  - $aba^{-1}b^{-1}$: representatives $\epsilon, a, a^2, a, \epsilon$, so it is $\gamma(\epsilon, a)\gamma(a, b)\gamma(a^2, a^{-1})\gamma(a, b^{-1}) = e \cdot v \cdot e \cdot u^{-1} = v\,u^{-1}$. Check: $aba^{-2} \cdot ab^{-1} = aba^{-1}b^{-1}$.
+  - $bab$: representatives $\epsilon, a, a^2, \epsilon$, so it is $\gamma(\epsilon, b)\gamma(a, a)\gamma(a^2, b) = u\,z$. Check: $ba^{-1} \cdot a^2b = bab$.
+  - $ab^{-1}ab^{-1}$: representatives $\epsilon, a, \epsilon, a, \epsilon$, so it is $e \cdot u^{-1} \cdot e \cdot u^{-1} = u^{-2}$. Check: $u^{-1} = ab^{-1}$.
+
+  Because $u, v, w, z$ are a free basis, each of these expressions is the only reduced one.
+source:
+  path: lessons/groups/free/13-nielsen-schreier.md
+  first: 740
+  last: 764
+solves: x.grp.free.nielsen-schreier.05
+techniques:
+- atom: tech.rewrite-along-a-transversal
+  citation: '[[tech.rewrite-along-a-transversal]].'
+references:
+- grp.free.eg-even-length-subgroup
+- grp.free.schreier-basis
+- grp.free.schreier-lemma.proof-rewrite-prefix-by-prefix
+- tech.rewrite-along-a-transversal
+annotations:
+  technique_note:
+  - '[[tech.rewrite-along-a-transversal]].'
+  related_uses:
+  - '[[grp.free.schreier-lemma.proof-rewrite-prefix-by-prefix]]; [[grp.free.eg-even-length-subgroup]].'

@@ -1,0 +1,26 @@
+id: grp.products.eg-finitary-permutations
+kind: example
+cluster: products
+status: draft
+body: '**Non-example (a union of a chain is not a sum).** Let $\operatorname{FSym}(\mathbb{N})$ be the
+  group of permutations of $\mathbb{N}$ that move only finitely many points, and let $S_n \le \operatorname{FSym}(\mathbb{N})$
+  be the permutations that fix every point greater than $n$. Every finitary permutation lies in some $S_n$,
+  so $\operatorname{FSym}(\mathbb{N}) = \bigcup_n S_n$, and the $S_n$ generate it. But the family $(S_n)_{n
+  \ge 2}$ is not independent: $S_2 \subseteq S_3$, so $S_2 \cap \langle S_m : m \neq 2 \rangle = S_2 \neq
+  \lbrace e \rbrace$. Nor is $S_n$ normal for $n \ge 2$: conjugating the transposition $(1\,2) \in S_n$
+  by the transposition that swaps $2$ and $n + 1$ gives the transposition that swaps $1$ and $n + 1$,
+  which is not in $S_n$. So $\operatorname{FSym}(\mathbb{N})$ is not the internal direct sum of the $S_n$.
+  Being the union of a chain of finite groups is a different way of being built from finite pieces. Whether
+  $\operatorname{FSym}(\mathbb{N})$ is at least isomorphic to the external direct sum $\bigoplus_{n \ge
+  2} S_n$ is Exercise 20.'
+source:
+  path: lessons/groups/products/06-infinite-products-and-direct-sums.md
+  first: 442
+  last: 444
+references: []
+relations:
+- relation: contrasts-with
+  target: grp.products.internal-direct-sum
+  reason: The finitary permutations are the union of the chain S_1 ≤ S_2 ≤ ..., which generates the group
+    but is not independent, and Exercise 20 shows the group is not isomorphic to the direct sum of the
+    S_n either.

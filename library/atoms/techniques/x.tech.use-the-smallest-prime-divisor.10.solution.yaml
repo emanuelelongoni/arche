@@ -1,0 +1,37 @@
+id: x.tech.use-the-smallest-prime-divisor.10.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* $3$ divides $|G|$, because it is the index of a subgroup, and $|G|$ is odd, so $3$ is the smallest prime dividing $|G|$: $H$ is a subgroup whose index is the smallest prime.
+
+  By the move, $H \trianglelefteq G$ ([[grp.actions.smallest-prime-index]]). So $HK$ is a subgroup ([[tech.multiply-by-a-normal-subgroup]]), it contains $H$, and it is larger than $H$ because it contains $K \not\subseteq H$. Its index $[HK : H]$ divides $[G : H] = 3$ and is greater than $1$, so it is $3$ and $HK = G$.
+
+  The map $K \to G/H$, $k \mapsto kH$, is a homomorphism with kernel $K \cap H$, so $K \cap H \trianglelefteq K$. It is onto, because every coset of $H$ in $G = HK = KH$ has the form $kH$ with $k \in K$. By the first isomorphism theorem ([[grp.homs.first-isomorphism]]), $K/(K \cap H) \cong G/H$, so $[K : K \cap H] = 3$.
+
+  There is a second way, which does not use the normality of $H$. The set $HK$ has $|H|\,|K| / |H \cap K|$ elements ([[grp.cosets.product-formula]]) and lies in $G$, so $[K : K \cap H] = |K|/|K \cap H| \le |G|/|H| = 3$. That index is greater than $1$, because $K \not\le H$, and it divides $|K|$, which divides the odd number $|G|$; so it is odd, and it is $3$. Then $HK$ has $|G|$ elements, so $HK = G$ as a set. Finally $|K|$ is odd and divisible by $3$, so $3$ is the smallest prime dividing $|K|$, and $K \cap H$, of index $3$ in $K$, is normal in $K$ by the move applied in $K$.
+source:
+  path: lessons/techniques/use-the-smallest-prime-divisor.md
+  first: 419
+  last: 438
+solves: x.tech.use-the-smallest-prime-divisor.10
+techniques:
+- atom: tech.multiply-by-a-normal-subgroup
+  citation: '[[tech.use-the-smallest-prime-divisor]], then [[tech.multiply-by-a-normal-subgroup]].'
+- atom: tech.use-the-smallest-prime-divisor
+  citation: '[[tech.use-the-smallest-prime-divisor]], then [[tech.multiply-by-a-normal-subgroup]].'
+references:
+- grp.actions.smallest-prime-index
+- grp.cosets.product-formula
+- grp.cosets.product-is-subgroup
+- grp.homs.first-isomorphism
+- grp.homs.second-isomorphism
+- tech.multiply-by-a-normal-subgroup
+- tech.use-the-smallest-prime-divisor
+- x.grp.cosets.lagrange.16
+annotations:
+  technique_note:
+  - '[[tech.use-the-smallest-prime-divisor]], then [[tech.multiply-by-a-normal-subgroup]].'
+  related_uses:
+  - '[[grp.cosets.product-is-subgroup]]; [[grp.homs.second-isomorphism]], which this is a case of; [[x.grp.cosets.lagrange.16]],
+    on the indices of proper subgroups.'

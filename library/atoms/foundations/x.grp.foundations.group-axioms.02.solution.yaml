@@ -1,0 +1,36 @@
+id: x.grp.foundations.group-axioms.02.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answer.** The invertible classes are $[1], [5], [7], [11]$, each is its own inverse, and the table (writing $a$ for $[a]$) is:
+
+  | $\cdot$ | $1$ | $5$ | $7$ | $11$ |
+  |---|---|---|---|---|
+  | $1$ | $1$ | $5$ | $7$ | $11$ |
+  | $5$ | $5$ | $1$ | $11$ | $7$ |
+  | $7$ | $7$ | $11$ | $1$ | $5$ |
+  | $11$ | $11$ | $7$ | $5$ | $1$ |
+
+  By [[grp.foundations.units-mod-n-form-a-group]], the invertible classes are those $[a]$, $1 \le a \le 12$, with $\gcd(a, 12) = 1$, that is $a$ divisible by neither $2$ nor $3$: $a = 1, 5, 7, 11$. The products: $5 \cdot 5 = 25 = 2 \cdot 12 + 1$, $7 \cdot 7 = 49 = 4 \cdot 12 + 1$, $11 \cdot 11 = 121 = 10 \cdot 12 + 1$, so each square is $[1]$ and each element is its own inverse; $5 \cdot 7 = 35 = 2 \cdot 12 + 11$, $5 \cdot 11 = 55 = 4 \cdot 12 + 7$, $7 \cdot 11 = 77 = 6 \cdot 12 + 5$. The table is symmetric because multiplication of classes is commutative.
+
+  This group has four elements, as $\mathbb{Z}/4$ under addition does, but the tables differ in a way no renaming can remove: here every element combined with itself gives the identity, while in $\mathbb{Z}/4$ the element $[1]$ gives $[1] + [1] = [2] \ne [0]$.
+source:
+  path: lessons/groups/foundations/02-group-axioms.md
+  first: 452
+  last: 476
+solves: x.grp.foundations.group-axioms.02
+techniques: []
+references:
+- grp.foundations.eg-symmetric-difference
+- grp.foundations.units-mod-n-form-a-group
+- grp.zoo.units-mod-n
+- grp.zoo.v4
+annotations:
+  technique_note:
+  - None from the registry. The theorem on units mod $n$ gives the set, and the table is computed by division
+    with remainder.
+  related_uses:
+  - A group of order $4$ in which every element is its own inverse is the Klein four-group [[grp.zoo.v4]];
+    the same table appears in Exercise 16 and in [[grp.foundations.eg-symmetric-difference]] for a set
+    with two elements. Which unit groups mod $n$ are cyclic is settled in [[grp.zoo.units-mod-n]].

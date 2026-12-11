@@ -1,0 +1,34 @@
+id: x.tech.use-the-smallest-prime-divisor.05.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* $5$ need not be the smallest prime dividing $|G|$; $|G|$ might be divisible by $3$. So the move cannot be quoted. But the question is the one the move answers, what commutes with a normal subgroup of prime order, and the general form of that argument compares $|G|$ with $|\operatorname{Aut}(N)|$.
+
+  **Answer.** None exists.
+
+  Conjugation gives a homomorphism $G \to \operatorname{Aut}(N)$ with kernel $C_G(N)$ ([[grp.homs.n-over-c]]), and $\operatorname{Aut}(N)$ has order $4$ ([[grp.homs.aut-of-cyclic]]). The image has order dividing $|G|$, which is odd, and $4$, so it is $1$. Hence $C_G(N) = G$ and $N \le Z(G)$.
+
+  For even order such a group exists: in $D_5$, of order $10$, $\langle r \rangle$ is normal of order $5$ and $s$ inverts it.
+source:
+  path: lessons/techniques/use-the-smallest-prime-divisor.md
+  first: 307
+  last: 326
+solves: x.tech.use-the-smallest-prime-divisor.05
+techniques:
+- atom: tech.act-on-normal-subgroup-by-automorphisms
+  citation: '[[tech.act-on-normal-subgroup-by-automorphisms]]. The smallest prime plays no part: $|G|$
+    may be $3 \cdot 5 = 15$ or $3 \cdot 5 \cdot 7$, where $5$ is not the smallest.'
+references:
+- grp.actions.normal-of-smallest-prime-order-is-central
+- grp.homs.aut-of-cyclic
+- grp.homs.n-over-c
+- grp.nilpotent.fitting-self-centralising
+- tech.act-on-normal-subgroup-by-automorphisms
+annotations:
+  technique_note:
+  - '[[tech.act-on-normal-subgroup-by-automorphisms]]. The smallest prime plays no part: $|G|$ may be
+    $3 \cdot 5 = 15$ or $3 \cdot 5 \cdot 7$, where $5$ is not the smallest.'
+  related_uses:
+  - '[[grp.homs.n-over-c]]; [[grp.actions.normal-of-smallest-prime-order-is-central]], the special case
+    the move covers; [[grp.nilpotent.fitting-self-centralising]], the same habit in a larger setting.'

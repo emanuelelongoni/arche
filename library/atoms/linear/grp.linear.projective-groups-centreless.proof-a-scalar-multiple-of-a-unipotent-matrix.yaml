@@ -1,0 +1,33 @@
+id: grp.linear.projective-groups-centreless.proof-a-scalar-multiple-of-a-unipotent-matrix
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof A that the projective groups have trivial centre: a scalar multiple of a transvection.**
+
+  *Idea.* If $g$ commutes with a transvection $x$ up to a scalar $c$, then $cx$ is conjugate to $x$. But $x$ has only the eigenvalue $1$ and $cx$ only the eigenvalue $c$, so $c = 1$: $g$ commutes with $x$ exactly, and the lemma applies.
+
+  *Proof of $(\ast)$.* Let $g$ be as in $(\ast)$ and let $x = E_{ij}(1)$ with $i \ne j$, which lies in $SL_n(F)$. By hypothesis $g x g^{-1} x^{-1} = cI$ for some $c \in F^\ast$, so $g x g^{-1} = cx$. Conjugate matrices have the same characteristic polynomial. The matrix $x$ is triangular with every diagonal entry $1$, so its characteristic polynomial is $(t - 1)^n$; the matrix $cx$ is triangular with every diagonal entry $c$, so its characteristic polynomial is $(t - c)^n$. Hence $(t - c)^n = (t - 1)^n$, and putting $t = 1$ gives $(1 - c)^n = 0$; in a field this forces $c = 1$. So $g$ commutes with $x$. As $i \ne j$ were arbitrary, $g$ commutes with every $E_{ij}(1)$, and by [[grp.linear.centraliser-of-elementary-matrices]] $g$ is scalar.
+
+  *From $(\ast)$ to the theorem.* Let $gZ \in Z(PGL_n(F))$. For every $h \in GL_n(F)$, $gZ$ commutes with $hZ$, so $g h g^{-1} h^{-1} \in Z$, a scalar matrix; in particular this holds for every $h \in SL_n(F)$. By $(\ast)$, $g \in Z$, so $gZ$ is the identity of $PGL_n(F)$. Next let $s\,Z(SL_n(F))$ be central in $PSL_n(F)$, with $s \in SL_n(F)$. For every $h \in SL_n(F)$, $s h s^{-1} h^{-1} \in Z(SL_n(F))$, which consists of scalar matrices. By $(\ast)$, $s$ is scalar; being in $SL_n(F)$, it lies in $Z(SL_n(F))$ by [[grp.linear.centre-of-gl]], so $s\,Z(SL_n(F))$ is the identity of $PSL_n(F)$. $\blacksquare$
+source:
+  path: lessons/groups/linear/03-centres-and-projective-groups.md
+  first: 262
+  last: 273
+cited_uses:
+- atom: grp.linear.centraliser-of-elementary-matrices
+  citation: '[[grp.linear.centraliser-of-elementary-matrices]], [[grp.linear.centre-of-gl]]; that conjugate
+    matrices have the same characteristic polynomial.'
+- atom: grp.linear.centre-of-gl
+  citation: '[[grp.linear.centraliser-of-elementary-matrices]], [[grp.linear.centre-of-gl]]; that conjugate
+    matrices have the same characteristic polynomial.'
+legacy_target: grp.linear.projective-groups-centreless
+references:
+- grp.linear.centraliser-of-elementary-matrices
+- grp.linear.centre-of-gl
+annotations:
+  uses_note:
+  - '[[grp.linear.centraliser-of-elementary-matrices]], [[grp.linear.centre-of-gl]]; that conjugate matrices
+    have the same characteristic polynomial.'
+  packaging:
+  - Direct.

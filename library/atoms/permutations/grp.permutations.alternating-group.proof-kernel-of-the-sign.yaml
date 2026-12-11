@@ -1,0 +1,34 @@
+id: grp.permutations.alternating-group.proof-kernel-of-the-sign
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  **Proof A that $A_n$ is normal of index 2: it is a kernel.**
+
+  *Idea.* $A_n$ is the kernel of a homomorphism onto a group of order $2$, and a kernel is normal with index equal to the size of the image.
+
+  Let $n \ge 2$. The sign is a homomorphism $\operatorname{sgn} : S_n \to \lbrace 1, -1 \rbrace$ ([[grp.permutations.sign]]), and $A_n$ is its kernel by definition. A kernel is a normal subgroup ([[grp.homs.kernel-normal]]), so $A_n$ is normal in $S_n$, written $A_n \trianglelefteq S_n$. The transposition $(1\,2)$ exists because $n \ge 2$, and its sign is $-1$; so the image of $\operatorname{sgn}$ is the whole group $\lbrace 1, -1 \rbrace$. By the first isomorphism theorem ([[grp.homs.first-isomorphism]]), $S_n / A_n$ is isomorphic to the image, which has $2$ elements; so $[S_n : A_n] = 2$. By Lagrange's theorem ([[grp.cosets.lagrange]]), $|A_n| = |S_n| / 2 = n!/2$. The two cosets are $A_n$ and the coset of $(1\,2)$; the second consists of the elements outside $A_n$, which are the odd permutations, and because $A_n$ is normal its left and right cosets by $(1\,2)$ agree.
+source:
+  path: lessons/groups/permutations/06-alternating-group.md
+  first: 200
+  last: 210
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.permutations.sign]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.permutations.sign]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
+- atom: grp.homs.kernel-normal
+  citation: '[[grp.permutations.sign]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
+- atom: grp.permutations.sign
+  citation: '[[grp.permutations.sign]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
+legacy_target: grp.permutations.alternating-group
+references:
+- grp.cosets.lagrange
+- grp.homs.first-isomorphism
+- grp.homs.kernel-normal
+- grp.permutations.sign
+annotations:
+  uses_note:
+  - '[[grp.permutations.sign]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
+  packaging:
+  - Direct.

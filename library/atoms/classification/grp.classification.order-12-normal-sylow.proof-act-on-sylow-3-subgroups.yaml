@@ -1,0 +1,109 @@
+id: grp.classification.order-12-normal-sylow.proof-act-on-sylow-3-subgroups
+kind: proof
+cluster: classification
+status: draft
+body: |-
+  **Proof A of the theorem on the normal Sylow subgroup: let $G$ permute its four subgroups of order 3.**
+
+  *Idea.* Sylow's count leaves $n_3 = 1$ or $n_3 = 4$. Four subgroups of order $3$ use up $8$ elements, which leaves room for only one subgroup of order $4$; and $G$ permutes the four subgroups faithfully, which puts $G$ inside $S_4$ as a subgroup of order $12$.
+
+  Let $G$ have order $12 = 2^2 \cdot 3$. Its Sylow $3$-subgroups are its subgroups of order $3$ and its Sylow $2$-subgroups are its subgroups of order $4$; both kinds exist ([[grp.sylow.existence]]).
+
+  *Step 1: $n_3$ is $1$ or $4$.* By [[grp.sylow.counting]], $n_3$ divides $4$ and $n_3 \equiv 1 \pmod 3$. The divisors of $4$ are $1, 2, 4$, and $2 \not\equiv 1 \pmod 3$. So $n_3 \in \lbrace 1, 4 \rbrace$, and exactly one of the two cases holds. If $n_3 = 1$, the one subgroup of order $3$ is normal ([[grp.sylow.normal-iff-unique]]). That is case 1 of the theorem. From here on suppose $n_3 = 4$.
+
+  *Step 2: counting elements.* Two different subgroups of order $3$ meet in a subgroup whose order divides $3$ and is not $3$, so they share only $e$ ([[grp.cosets.lagrange]]). Each has two elements of order $3$, so the four subgroups hold $4 \times 2 = 8$ elements of order $3$, and every element of order $3$ is among them, since it generates a subgroup of order $3$. Let $V$ be the set of the other $12 - 8 = 4$ elements. A Sylow $2$-subgroup has order $4$ and contains no element of order $3$, so it is a subset of $V$ with $4$ elements: it is $V$. So $V$ is a subgroup, it is the only Sylow $2$-subgroup, and it is normal ([[grp.sylow.normal-iff-unique]]).
+
+  *Step 3: a faithful action on four things.* Let $X$ be the set of the four subgroups of order $3$. A conjugate $gHg^{-1}$ of a subgroup of order $3$ is a subgroup of order $3$, so $G$ acts on $X$ by $g \cdot H = gHg^{-1}$, and this gives a homomorphism $\pi$ from $G$ to the group of permutations of $X$. By [[grp.sylow.conjugacy]] the action has one orbit. By [[grp.actions.orbit-stabiliser-finite-count]] the stabiliser of $H \in X$, which is the normaliser $N_G(H)$, has order $12/4 = 3$. It contains $H$, which has order $3$, so $N_G(H) = H$.
+
+  An element of the kernel of $\pi$ fixes every member of $X$, so it lies in every stabiliser, that is, in all four members of $X$. By Step 2 two different members share only $e$. So the kernel is trivial and $\pi$ is injective.
+
+  *Step 4: naming the image.* Numbering the members of $X$ from $1$ to $4$ identifies the group of permutations of $X$ with $S_4$. The image of $\pi$ is then a subgroup of $S_4$ of order $12$, so it is $A_4$ by [[grp.classification.s4-index-two-is-a4]]. Hence $G \cong A_4$.
+
+  *Step 5: the shape of $V$.* An isomorphism from $G$ to $A_4$ carries the only subgroup of order $4$ of $G$ to the only subgroup of order $4$ of $A_4$, which consists of $e$ and the three products of two disjoint transpositions and is a copy of $V_4$. So $V \cong V_4$. $\blacksquare$
+source:
+  path: lessons/groups/classification/06-order-12-completeness.md
+  first: 311
+  last: 332
+cited_uses:
+- atom: grp.actions.orbit-stabiliser-finite-count
+  citation: '[[grp.sylow.existence]], [[grp.sylow.counting]], [[grp.sylow.normal-iff-unique]], [[grp.sylow.conjugacy]],
+    [[grp.cosets.lagrange]], [[grp.actions.orbit-stabiliser-finite-count]], [[grp.classification.s4-index-two-is-a4]],
+    [[grp.zoo.a4]]. Techniques: [[tech.narrow-the-sylow-count]], [[tech.count-elements-until-no-room]],
+    [[tech.act-by-conjugation-on-subgroups]], [[tech.identify-by-a-faithful-action-and-order]].'
+- atom: grp.classification.s4-index-two-is-a4
+  citation: '[[grp.sylow.existence]], [[grp.sylow.counting]], [[grp.sylow.normal-iff-unique]], [[grp.sylow.conjugacy]],
+    [[grp.cosets.lagrange]], [[grp.actions.orbit-stabiliser]], [[grp.classification.s4-index-two-is-a4]],
+    [[grp.zoo.a4]]. Techniques: [[tech.narrow-the-sylow-count]], [[tech.count-elements-until-no-room]],
+    [[tech.act-by-conjugation-on-subgroups]], [[tech.identify-by-a-faithful-action-and-order]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.sylow.existence]], [[grp.sylow.counting]], [[grp.sylow.normal-iff-unique]], [[grp.sylow.conjugacy]],
+    [[grp.cosets.lagrange]], [[grp.actions.orbit-stabiliser]], [[grp.classification.s4-index-two-is-a4]],
+    [[grp.zoo.a4]]. Techniques: [[tech.narrow-the-sylow-count]], [[tech.count-elements-until-no-room]],
+    [[tech.act-by-conjugation-on-subgroups]], [[tech.identify-by-a-faithful-action-and-order]].'
+- atom: grp.sylow.conjugacy
+  citation: '[[grp.sylow.existence]], [[grp.sylow.counting]], [[grp.sylow.normal-iff-unique]], [[grp.sylow.conjugacy]],
+    [[grp.cosets.lagrange]], [[grp.actions.orbit-stabiliser]], [[grp.classification.s4-index-two-is-a4]],
+    [[grp.zoo.a4]]. Techniques: [[tech.narrow-the-sylow-count]], [[tech.count-elements-until-no-room]],
+    [[tech.act-by-conjugation-on-subgroups]], [[tech.identify-by-a-faithful-action-and-order]].'
+- atom: grp.sylow.counting
+  citation: '[[grp.sylow.existence]], [[grp.sylow.counting]], [[grp.sylow.normal-iff-unique]], [[grp.sylow.conjugacy]],
+    [[grp.cosets.lagrange]], [[grp.actions.orbit-stabiliser]], [[grp.classification.s4-index-two-is-a4]],
+    [[grp.zoo.a4]]. Techniques: [[tech.narrow-the-sylow-count]], [[tech.count-elements-until-no-room]],
+    [[tech.act-by-conjugation-on-subgroups]], [[tech.identify-by-a-faithful-action-and-order]].'
+- atom: grp.sylow.existence
+  citation: '[[grp.sylow.existence]], [[grp.sylow.counting]], [[grp.sylow.normal-iff-unique]], [[grp.sylow.conjugacy]],
+    [[grp.cosets.lagrange]], [[grp.actions.orbit-stabiliser]], [[grp.classification.s4-index-two-is-a4]],
+    [[grp.zoo.a4]]. Techniques: [[tech.narrow-the-sylow-count]], [[tech.count-elements-until-no-room]],
+    [[tech.act-by-conjugation-on-subgroups]], [[tech.identify-by-a-faithful-action-and-order]].'
+- atom: grp.sylow.normal-iff-unique
+  citation: '[[grp.sylow.existence]], [[grp.sylow.counting]], [[grp.sylow.normal-iff-unique]], [[grp.sylow.conjugacy]],
+    [[grp.cosets.lagrange]], [[grp.actions.orbit-stabiliser]], [[grp.classification.s4-index-two-is-a4]],
+    [[grp.zoo.a4]]. Techniques: [[tech.narrow-the-sylow-count]], [[tech.count-elements-until-no-room]],
+    [[tech.act-by-conjugation-on-subgroups]], [[tech.identify-by-a-faithful-action-and-order]].'
+- atom: grp.zoo.a4
+  citation: '[[grp.sylow.existence]], [[grp.sylow.counting]], [[grp.sylow.normal-iff-unique]], [[grp.sylow.conjugacy]],
+    [[grp.cosets.lagrange]], [[grp.actions.orbit-stabiliser]], [[grp.classification.s4-index-two-is-a4]],
+    [[grp.zoo.a4]]. Techniques: [[tech.narrow-the-sylow-count]], [[tech.count-elements-until-no-room]],
+    [[tech.act-by-conjugation-on-subgroups]], [[tech.identify-by-a-faithful-action-and-order]].'
+- atom: tech.act-by-conjugation-on-subgroups
+  citation: '[[grp.sylow.existence]], [[grp.sylow.counting]], [[grp.sylow.normal-iff-unique]], [[grp.sylow.conjugacy]],
+    [[grp.cosets.lagrange]], [[grp.actions.orbit-stabiliser]], [[grp.classification.s4-index-two-is-a4]],
+    [[grp.zoo.a4]]. Techniques: [[tech.narrow-the-sylow-count]], [[tech.count-elements-until-no-room]],
+    [[tech.act-by-conjugation-on-subgroups]], [[tech.identify-by-a-faithful-action-and-order]].'
+- atom: tech.count-elements-until-no-room
+  citation: '[[grp.sylow.existence]], [[grp.sylow.counting]], [[grp.sylow.normal-iff-unique]], [[grp.sylow.conjugacy]],
+    [[grp.cosets.lagrange]], [[grp.actions.orbit-stabiliser]], [[grp.classification.s4-index-two-is-a4]],
+    [[grp.zoo.a4]]. Techniques: [[tech.narrow-the-sylow-count]], [[tech.count-elements-until-no-room]],
+    [[tech.act-by-conjugation-on-subgroups]], [[tech.identify-by-a-faithful-action-and-order]].'
+- atom: tech.identify-by-a-faithful-action-and-order
+  citation: '[[grp.sylow.existence]], [[grp.sylow.counting]], [[grp.sylow.normal-iff-unique]], [[grp.sylow.conjugacy]],
+    [[grp.cosets.lagrange]], [[grp.actions.orbit-stabiliser]], [[grp.classification.s4-index-two-is-a4]],
+    [[grp.zoo.a4]]. Techniques: [[tech.narrow-the-sylow-count]], [[tech.count-elements-until-no-room]],
+    [[tech.act-by-conjugation-on-subgroups]], [[tech.identify-by-a-faithful-action-and-order]].'
+- atom: tech.narrow-the-sylow-count
+  citation: '[[grp.sylow.existence]], [[grp.sylow.counting]], [[grp.sylow.normal-iff-unique]], [[grp.sylow.conjugacy]],
+    [[grp.cosets.lagrange]], [[grp.actions.orbit-stabiliser]], [[grp.classification.s4-index-two-is-a4]],
+    [[grp.zoo.a4]]. Techniques: [[tech.narrow-the-sylow-count]], [[tech.count-elements-until-no-room]],
+    [[tech.act-by-conjugation-on-subgroups]], [[tech.identify-by-a-faithful-action-and-order]].'
+legacy_target: grp.classification.order-12-normal-sylow
+references:
+- grp.actions.orbit-stabiliser-finite-count
+- grp.classification.s4-index-two-is-a4
+- grp.cosets.lagrange
+- grp.sylow.conjugacy
+- grp.sylow.counting
+- grp.sylow.existence
+- grp.sylow.normal-iff-unique
+- grp.zoo.a4
+- tech.act-by-conjugation-on-subgroups
+- tech.count-elements-until-no-room
+- tech.identify-by-a-faithful-action-and-order
+- tech.narrow-the-sylow-count
+annotations:
+  uses_note:
+  - '[[grp.sylow.existence]], [[grp.sylow.counting]], [[grp.sylow.normal-iff-unique]], [[grp.sylow.conjugacy]],
+    [[grp.cosets.lagrange]], [[grp.actions.orbit-stabiliser-finite-count]], [[grp.classification.s4-index-two-is-a4]],
+    [[grp.zoo.a4]]. Techniques: [[tech.narrow-the-sylow-count]], [[tech.count-elements-until-no-room]],
+    [[tech.act-by-conjugation-on-subgroups]], [[tech.identify-by-a-faithful-action-and-order]].'
+  packaging:
+  - Direct, in two cases.

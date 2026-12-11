@@ -1,0 +1,22 @@
+id: x.grp.homs.butterfly.10
+kind: problem
+cluster: homomorphisms
+status: draft
+body: |-
+  Here is a proof of $L/L_0 \cong C/K$ (notation of Exercise 8) by a homomorphism defined on $L$. Supply the missing step (ii).
+
+  (i) By the definition of $L = A_0 C$, every element of $L$ can be written $ax$ with $a \in A_0$ and $x \in C$; $L$ is a group by part 3 of the normality theorem, and $K \trianglelefteq C$ by its part 2. Define $\varphi : L \to C/K$ by $\varphi(ax) = xK$.
+  (ii) [missing]
+  (iii) *Homomorphism.* $(ax)(a'x') = a(xa'x^{-1})\,xx'$, with $xa'x^{-1} \in A_0$ because $x \in A$ and $A_0 \trianglelefteq A$; so $\varphi\big((ax)(a'x')\big) = xx'K = \varphi(ax)\varphi(a'x')$.
+  (iv) *Surjective.* $\varphi(x) = xK$ for every $x \in C$.
+  (v) *Kernel.* $\varphi(ax) = K$ exactly when $x \in K$. If $x \in K$, write $x = uv$ with $u \in A_0 \cap B$ and $v \in A \cap B_0$; then $ax = (au)v \in A_0(A \cap B_0) = L_0$. Conversely every element of $L_0$ is $ay$ with $y \in A \cap B_0 \subseteq K$, and $\varphi(ay) = yK = K$. So $\ker \varphi = L_0$.
+  (vi) By the first isomorphism theorem, $L_0 \trianglelefteq L$ and $L/L_0 \cong C/K$.
+source:
+  path: lessons/groups/homomorphisms/08-butterfly.md
+  first: 647
+  last: 669
+task:
+  level: 2
+  marking: rule
+  form: fill-step
+references: []

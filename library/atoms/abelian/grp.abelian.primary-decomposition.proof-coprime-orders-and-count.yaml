@@ -1,0 +1,46 @@
+id: grp.abelian.primary-decomposition.proof-coprime-orders-and-count
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **Proof B of parts 1 to 3: find the sizes first, then count.**
+
+  *Idea.* First show $|A_{p}| = p^e$ for each prime separately, by counting the kernel and image of a power map. Then the multiplication map is injective because a product of commuting elements of coprime orders has order the product of their orders, and a map between finite sets of the same size that is injective is a bijection. No Bezout identity is used for parts 1 and 2; part 3 is about integers $c_i$ with $\sum_i c_i q_i = 1$, and their existence is proved below by the argument of Proof A.
+
+  *Step 1: $|A_{p_i}| = p_i^{e_i}$.* Fix $i$, write $p = p_i$, $e = e_i$, $q = q_i$. By [[grp.abelian.primary-component]], $A_p = A[p^e]$, which is the kernel of the $p^e$-th power map; its image $A^{p^e}$ lies in $A[q]$, because $(a^{p^e})^q = a^n = e$. Every element of $A[q]$ has order dividing $q$, so by $(\ast)$ in [[grp.abelian.primary-component.proof-union-and-surjection]] no prime outside those dividing $q$ divides $|A[q]|$; in particular $p \nmid |A[q]|$. As $A^{p^e} \le A[q]$, Lagrange's theorem gives that $|A^{p^e}|$ divides $|A[q]|$, so $p \nmid |A^{p^e}|$. By [[grp.abelian.power-and-torsion-subgroups]], $n = |A_p| \cdot |A^{p^e}|$. Here $|A_p|$ is a power of $p$ by [[grp.abelian.primary-component]] and $|A^{p^e}|$ is prime to $p$, so $|A_p|$ is the exact power of $p$ dividing $n$: $|A_p| = p^e$. This is part 2.
+
+  *Step 2: $\mu$ is injective.* Let $a_i \in A_{p_i}$ with $a_1 \cdots a_m = e$. The $a_i$ commute and their orders are powers of distinct primes, hence pairwise coprime. By [[grp.foundations.commuting-coprime-orders]], $a_1 a_2$ has order $|a_1| |a_2|$; this is prime to $|a_3|$ and $a_1 a_2$ commutes with $a_3$, so $a_1 a_2 a_3$ has order $|a_1||a_2||a_3|$; continuing, the order of $a_1 \cdots a_m$ is $|a_1| \cdots |a_m|$. That order is $1$, so every $|a_i| = 1$.
+
+  *Step 3: count.* The domain of $\mu$ has $p_1^{e_1} \cdots p_m^{e_m} = n = |A|$ elements by Step 1. An injective map between finite sets of the same size is a bijection, so $\mu$ is bijective. This is part 1.
+
+  *Part 3.* $A_{p_i} = A[p_i^{e_i}]$ by [[grp.abelian.primary-component]], and $A^{q_i} \subseteq A[p_i^{e_i}]$ as in Proof A. The restriction of the $q_i$-th power map to $A_{p_i}$ has trivial kernel, since an element of $A_{p_i}$ with $a^{q_i} = e$ has order dividing both $p_i^{e_i}$ and $q_i$; so the $q_i$-th powers of the elements of $A_{p_i}$ are $p_i^{e_i}$ distinct elements of $A^{q_i}$. So $|A^{q_i}| \ge |A_{p_i}|$, and with the inclusion, $A^{q_i} = A_{p_i}$. The $q_i$ have greatest common divisor $1$: a prime dividing every $q_i$ divides $n$, so it is some $p_j$, but $p_j$ does not divide $q_j$. So integers $c_i$ with $\sum_i c_i q_i = 1$ exist: the integer combinations of the $q_i$ form a subgroup $d\mathbb{Z}$ of $\mathbb{Z}$, with $d$ its least positive element, and $d$ divides every $q_i$, so $d = 1$. Given such $c_i$, the element $a^{c_i q_i}$ lies in $A^{q_i} = A_{p_i}$ and $\prod_i a^{c_i q_i} = a$, so by part 1 it is the component of $a$. $\blacksquare$
+source:
+  path: lessons/groups/abelian/04-primary-decomposition.md
+  first: 253
+  last: 268
+cited_uses:
+- atom: grp.abelian.power-and-torsion-subgroups
+  citation: '[[grp.abelian.primary-component]] and $(\ast)$ in its proof, [[grp.abelian.power-and-torsion-subgroups]],
+    [[grp.cosets.lagrange]], [[grp.foundations.commuting-coprime-orders]].'
+- atom: grp.abelian.primary-component
+  citation: '[[grp.abelian.primary-component]] and $(\ast)$ in its proof, [[grp.abelian.power-and-torsion-subgroups]],
+    [[grp.cosets.lagrange]], [[grp.foundations.commuting-coprime-orders]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.abelian.primary-component]] and $(\ast)$ in its proof, [[grp.abelian.power-and-torsion-subgroups]],
+    [[grp.cosets.lagrange]], [[grp.foundations.commuting-coprime-orders]].'
+- atom: grp.foundations.commuting-coprime-orders
+  citation: '[[grp.abelian.primary-component]] and $(\ast)$ in its proof, [[grp.abelian.power-and-torsion-subgroups]],
+    [[grp.cosets.lagrange]], [[grp.foundations.commuting-coprime-orders]].'
+legacy_target: grp.abelian.primary-decomposition
+references:
+- grp.abelian.power-and-torsion-subgroups
+- grp.abelian.primary-component
+- grp.abelian.primary-component.proof-union-and-surjection
+- grp.cosets.lagrange
+- grp.foundations.commuting-coprime-orders
+annotations:
+  uses_note:
+  - '[[grp.abelian.primary-component]] and $(\ast)$ in its proof, [[grp.abelian.power-and-torsion-subgroups]],
+    [[grp.cosets.lagrange]], [[grp.foundations.commuting-coprime-orders]].'
+  packaging:
+  - 'Direct: sizes first, then an injection between sets of equal size.'

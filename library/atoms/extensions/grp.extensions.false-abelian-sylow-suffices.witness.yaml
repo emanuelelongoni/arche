@@ -1,0 +1,16 @@
+id: grp.extensions.false-abelian-sylow-suffices.witness
+kind: witness
+cluster: extensions
+status: draft
+body: |-
+  $G = S_3$ and $p = 3$. Here $P = A_3$ is abelian (cyclic of order $3$). A normal $3$-complement would be a normal subgroup of order $2$; but $S_3$ has three Sylow $2$-subgroups, so none of them is normal. Order $6$ is the least: a group of order $1$, $2$, $3$ or $5$ is cyclic, a group of order $4$ is abelian ([[grp.pgroups.order-p-squared]]), and in an abelian group every Sylow subgroup is central in its normaliser, the whole group, so Burnside's theorem gives a normal $p$-complement.
+
+  *Where the argument fails.* In Proof A, the factor $y_j = x_j^{-1} x^{n_j} x_j$ is conjugate to $x^{n_j}$ by an element of $N_G(P)$, but that element need not commute with it. Here $P$ is normal, $N_G(P) = S_3$, and $(1\,2)$ inverts $(1\,2\,3)$. With $x = (1\,2\,3)$ and transversal $e$, $(1\,2)$, both cosets of $P$ are fixed and the factors are $x$ and $(1\,2)\, x\, (1\,2) = x^{-1}$, so $V(x) = e$, not $x^2$: the transfer is trivial. This is also the witness that "smallest" cannot be dropped from [[grp.extensions.cyclic-sylow-smallest-prime]]: $P$ is cyclic, but $3$ is not the smallest prime dividing $6$.
+source:
+  path: lessons/groups/extensions/08-burnside-normal-complement.md
+  first: 388
+  last: 396
+refutes: grp.extensions.false-abelian-sylow-suffices
+references:
+- grp.extensions.cyclic-sylow-smallest-prime
+- grp.pgroups.order-p-squared

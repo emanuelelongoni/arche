@@ -1,0 +1,20 @@
+id: grp.extensions.false-full-value-only-at-identity.witness
+kind: witness
+cluster: extensions
+status: draft
+body: |-
+  The representation of $Q_8$ on $\mathbb{C}^2$ with
+
+  $$i \mapsto \begin{pmatrix} i & 0 \\ 0 & -i \end{pmatrix}, \qquad j \mapsto \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix} .$$
+
+  It is faithful, the element $-1 = i^2$ acts as minus the identity matrix, and $\chi(-1) = -2$: so $|\chi(-1)| = 2 = \chi(e)$ with $-1 \ne e$. In degree $1$ the group $C_2$ and its non-trivial character already give a witness: the value at the generator is $-1$.
+
+  *Where the tempting argument fails.* At the step "the eigenvalues add up without cancellation, so they are all $1$". No cancellation means that they are all *equal*; their common value is a root of unity, which need not be $1$. What is true is part 3 of [[grp.extensions.character-values]]: $|\chi(g)| = \chi(e)$ exactly when $g$ acts as a scalar. This is the form that the outline for [[grp.extensions.prime-power-class]] uses, together with the remark that in a faithful representation an element acting as a scalar is central.
+source:
+  path: lessons/groups/extensions/11-characters.md
+  first: 694
+  last: 706
+refutes: grp.extensions.false-full-value-only-at-identity
+references:
+- grp.extensions.character-values
+- grp.extensions.prime-power-class

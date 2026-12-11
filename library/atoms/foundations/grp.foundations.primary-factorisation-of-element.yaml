@@ -1,0 +1,18 @@
+id: grp.foundations.primary-factorisation-of-element
+kind: statement
+cluster: foundations
+status: draft
+body: |-
+  **Corollary (the factors of prime power order of an element).** Let $g \in G$ have finite order $N = q_1 q_2 \cdots q_r$, where $r \ge 1$ and $q_1, \dots, q_r \ge 1$ are coprime in pairs. Then there is exactly one $r$-tuple $(x_1, \dots, x_r)$ of elements of $G$ that commute in pairs, with
+
+  $$g = x_1 x_2 \cdots x_r \qquad \text{and} \qquad |x_i| = q_i \text{ for every } i .$$
+
+  Each $x_i$ is a power of $g$: $x_i = g^{e_i}$ for any integer $e_i$ with $e_i \equiv 1 \pmod{q_i}$ and $e_i \equiv 0 \pmod{N/q_i}$, and such an integer exists.
+
+  The main case: if $N = p_1^{k_1} \cdots p_r^{k_r}$ with distinct primes $p_i$ and every $k_i \ge 1$, take $q_i = p_i^{k_i}$. Then $g$ is in exactly one way a product of pairwise commuting elements of orders $p_1^{k_1}, \dots, p_r^{k_r}$; the factor $x_i$ is called the *$p_i$-part* of $g$. For $N = 30$ the exponents are $15, 10, 6$ ([[grp.foundations.eg-order-30-split-into-three-factors]]).
+source:
+  path: lessons/groups/foundations/13-coprime-orders.md
+  first: 170
+  last: 178
+references:
+- grp.foundations.eg-order-30-split-into-three-factors

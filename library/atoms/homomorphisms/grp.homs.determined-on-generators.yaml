@@ -1,0 +1,21 @@
+id: grp.homs.determined-on-generators
+kind: statement
+cluster: homomorphisms
+status: draft
+body: |-
+  **Theorem (homomorphisms are determined on generators).** Let $f, g \colon G \to H$ be homomorphisms.
+
+  1. The set $E = \lbrace x \in G : f(x) = g(x) \rbrace$, where $f$ and $g$ agree, is a subgroup of $G$.
+  2. If $f(s) = g(s)$ for every $s$ in a subset $S$ of $G$, then $f$ and $g$ agree on the subgroup $\langle S \rangle$. In particular, if $S$ generates $G$, then $f = g$.
+
+  Both hypotheses are used: that $f$ and $g$ are homomorphisms (a false neighbour below drops it), and that $S$ generates $G$ (without it, $f$ and $g$ agree on $\langle S \rangle$ and nothing more is claimed).
+source:
+  path: lessons/groups/homomorphisms/03-maps-from-cyclic.md
+  first: 114
+  last: 121
+references: []
+relations:
+- relation: uses
+  target: grp.foundations.generated-subgroup
+  reason: Proof A uses the description of the generated subgroup as the smallest subgroup containing S,
+    Proof B its description as the set of words in S.

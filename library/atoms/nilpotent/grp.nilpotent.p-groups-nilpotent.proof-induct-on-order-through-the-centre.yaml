@@ -1,0 +1,36 @@
+id: grp.nilpotent.p-groups-nilpotent.proof-induct-on-order-through-the-centre
+kind: proof
+cluster: nilpotent
+status: draft
+body: |-
+  **Proof A that finite $p$-groups are nilpotent, of class at most $n$: induct on the order through the centre.**
+
+  *What it proves.* That $G$ is nilpotent of class at most $n$: the first two claims of the theorem. The last claim, that the upper series strictly increases, is proved by Proof B.
+
+  *Idea.* A non-trivial finite $p$-group has a non-trivial centre, so the quotient by the centre is a smaller $p$-group; it is nilpotent by induction, and nilpotency climbs back through a central subgroup with the class going up by at most one.
+
+  We prove, by strong induction on $n \ge 0$, that every group of order $p^n$ is nilpotent of class at most $n$. If $n = 0$ the group is trivial, of class $0$. Let $n \ge 1$, let $G$ have order $p^n$, and assume the claim for all orders $p^m$ with $m < n$. Since $G$ is a non-trivial finite $p$-group, its centre is non-trivial by [[grp.pgroups.centre-nontrivial]]. Finiteness is used here, and in the induction on the order itself. By Lagrange's theorem $\lvert Z(G) \rvert = p^k$ for some $k$ with $1 \le k \le n$. The quotient $G/Z(G)$ has order $p^{n-k}$ with $n - k < n$, so by the induction hypothesis it is nilpotent of class at most $n - k$. Since $Z(G)$ is central, [[grp.nilpotent.central-quotient-criterion]] (applied with $N = Z(G)$) shows that $G$ is nilpotent of class at most $n - k + 1 \le n$. $\blacksquare$
+source:
+  path: lessons/groups/nilpotent/03-p-groups-nilpotent.md
+  first: 210
+  last: 221
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.nilpotent.central-quotient-criterion]], [[grp.cosets.lagrange]].'
+- atom: grp.nilpotent.central-quotient-criterion
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.nilpotent.central-quotient-criterion]], [[grp.cosets.lagrange]].'
+- atom: grp.pgroups.centre-nontrivial
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.nilpotent.central-quotient-criterion]], [[grp.cosets.lagrange]].'
+legacy_target: grp.nilpotent.p-groups-nilpotent
+references:
+- grp.cosets.lagrange
+- grp.nilpotent.central-quotient-criterion
+- grp.pgroups.centre-nontrivial
+- tech.induct-on-the-order
+- tech.pass-to-quotient-by-centre
+annotations:
+  uses_note:
+  - '[[grp.pgroups.centre-nontrivial]], [[grp.nilpotent.central-quotient-criterion]], [[grp.cosets.lagrange]].'
+  packaging:
+  - 'Strong induction on the exponent $n$ of the order. Technique: [[tech.pass-to-quotient-by-centre]],
+    an instance of [[tech.induct-on-the-order]].'

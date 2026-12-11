@@ -1,0 +1,25 @@
+id: x.grp.free.cyclic-reduction.11.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  **Answer.** $k = 1$: $a^6$. $k = 2$: $(ab)^3 = ababab$. $k = 3$: $(aab)^2 = aabaab$. $k = 4$: none. $k = 6$: $a^5 b$.
+
+  By statement 3 of [[grp.free.conjugacy-in-free-groups]], the cyclically reduced elements of the class of $g$ are the rotations of $g$, and by statement 1 of [[grp.free.rotations-of-a-word]] a word of length $6$ has exactly $d$ different rotations, where $d$ is the length of its primitive root, a divisor of $6$. So $k$ must be $1$, $2$, $3$ or $6$, and $k = 4$ is impossible. The examples: $a^6$ has primitive root $a$; $ababab$ has primitive root $ab$; $aabaab = (aab)^2$, so the length of its primitive root divides $3$, and it is not $1$ since the word is not $a^6$: the primitive root is $aab$; $a^5 b$ is not a repeated block (it has one $b$), so its primitive root is itself. Each begins with $a$ and ends with $a$ or $b$, so each is cyclically reduced.
+source:
+  path: lessons/groups/free/05-cyclic-reduction.md
+  first: 769
+  last: 784
+solves: x.grp.free.cyclic-reduction.11
+techniques: []
+references:
+- grp.actions.orbit-counting
+- grp.free.conjugacy-in-free-groups
+- grp.free.rotations-of-a-word
+annotations:
+  technique_note:
+  - None from the registry. The count of rotations is the lemma on periods; the examples are chosen by
+    their primitive root.
+  related_uses:
+  - Exercise 3 counts whole classes by the same rule; words of length $n$ up to rotation are counted by
+    orbits of the cyclic group $C_n$ ([[grp.actions.orbit-counting]]).

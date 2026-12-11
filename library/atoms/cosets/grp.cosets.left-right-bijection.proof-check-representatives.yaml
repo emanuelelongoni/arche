@@ -1,0 +1,29 @@
+id: grp.cosets.left-right-bijection.proof-check-representatives
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof B: define the map on representatives and check it.**
+
+  *Idea.* Try $aH \mapsto H a^{-1}$. Both "$aH = bH$" and "$H a^{-1} = H b^{-1}$" turn into the same membership, $a^{-1} b \in H$.
+
+  Define $\varphi(aH) = H a^{-1}$. By the criterion for left cosets and then the criterion for right cosets applied to the elements $a^{-1}$ and $b^{-1}$ ([[grp.cosets.coset-equality]]),
+
+  $$aH = bH \iff a^{-1} b \in H \iff a^{-1} (b^{-1})^{-1} \in H \iff H a^{-1} = H b^{-1} .$$
+
+  Read from left to right, this says that $\varphi$ is well defined: two names $a$, $b$ of one left coset give the same right coset. Read from right to left, it says that $\varphi$ is injective. Every right coset $Hc$ is $\varphi(c^{-1} H)$, so $\varphi$ is surjective. $\blacksquare$
+source:
+  path: lessons/groups/cosets/01-cosets.md
+  first: 289
+  last: 304
+cited_uses:
+- atom: grp.cosets.coset-equality
+  citation: '[[grp.cosets.coset-equality]].'
+legacy_target: grp.cosets.left-right-bijection
+references:
+- grp.cosets.coset-equality
+annotations:
+  uses_note:
+  - '[[grp.cosets.coset-equality]].'
+  packaging:
+  - 'Direct: a well-defined map, then injective and surjective.'

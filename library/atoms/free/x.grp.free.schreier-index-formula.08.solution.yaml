@@ -1,0 +1,46 @@
+id: x.grp.free.schreier-index-formula.08.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  *$H_1$.* The wedge: a loop $1 \xrightarrow{a} 1$; $1 \xrightarrow{b} p \xrightarrow{b} 1$; and for $b\,a\,b^{-1}$ the edges $1 \xrightarrow{b} q$, $q \xrightarrow{a} r$, $1 \xrightarrow{b} r$. Three $b$-edges start at $1$; two folds identify $q$ and $r$ with $p$, and the edge $q \xrightarrow{a} r$ becomes a loop at $p$. Writing $2$ for $p$, the folded graph is
+
+  $$1 \xrightarrow{a} 1, \quad 2 \xrightarrow{a} 2, \quad 1 \xrightarrow{b} 2, \quad 2 \xrightarrow{b} 1 .$$
+
+  It is complete, so $[F : H_1] = 2$ (the number of vertices, [[grp.free.folding]], statement 4), and $H_1$ is normal ([[grp.cosets.index-two-normal]]); it is the kernel of $a \mapsto 0$, $b \mapsto 1$ onto $C_2$. $bab$: the walk $1, 2, 2, 1$ returns, so $bab \in H_1$. $ab^2a^{-1}$: $1, 1, 2, 1, 1$, so it is in $H_1$.
+
+  *$H_2$.* The wedge has $1 + 2 + 4 + 5 = 12$ edges. Five $b$-edges start at $1$: the first step of $b^2$, of $ba^2b^{-1}$ and of $bab\,a^{-1}b^{-1}$, and the last step, read backwards, of the latter two. Four folds identify their ends; call the vertex $2$. Now $2 \xrightarrow{b} 1$ (from $b^2$), and three $a$-edges start at $2$: one from $ba^2b^{-1}$, whose second $a$-edge returns to $2$, one from the second letter of $bab\,a^{-1}b^{-1}$, and one from its fourth letter read backwards. Two folds identify their ends; call the vertex $3$. The edge of the third letter $b$ of $bab\,a^{-1}b^{-1}$ has become a loop at $3$. The folded graph, with $12 - 6 = 6$ edges, is
+
+  $$1 \xrightarrow{a} 1, \quad 2 \xrightarrow{a} 3, \quad 3 \xrightarrow{a} 2, \qquad 1 \xrightarrow{b} 2, \quad 2 \xrightarrow{b} 1, \quad 3 \xrightarrow{b} 3 ,$$
+
+  the graph of [[grp.free.eg-index-three-not-normal]]. It is complete, so $[F : H_2] = 3$. $H_2$ is not normal: $a \in H_2$, and $bab^{-1}$ is read along $1, 2, 3, 3$, so $bab^{-1} \notin H_2$. $bab$: $1, 2, 3, 3$; not in $H_2$. $ab^2a^{-1}$: $1, 1, 2, 1, 1$; in $H_2$.
+
+  *A general test for normality.* A subgroup $H$ of finite index is normal exactly when each generator of $H$ is read along a closed walk at every vertex of its coset graph, since the subgroup at the vertex $Hg$ is $g^{-1}Hg$ ([[grp.free.coset-graph]], statement 2) and a conjugate that contains $H$ and has the same finite index equals $H$. Here $a$ is not read along a closed walk at the vertex $2$ of the second graph.
+source:
+  path: lessons/groups/free/14-schreier-index-formula.md
+  first: 1030
+  last: 1059
+solves: x.grp.free.schreier-index-formula.08
+techniques:
+- atom: tech.fold-a-labelled-graph
+  citation: '[[tech.fold-a-labelled-graph]]; [[tech.interpret-the-fixed-points]] in the test for normality:
+    a vertex at which a word closes up is a coset fixed by that word.'
+- atom: tech.interpret-the-fixed-points
+  citation: '[[tech.fold-a-labelled-graph]]; [[tech.interpret-the-fixed-points]] in the test for normality:
+    a vertex at which a word closes up is a coset fixed by that word.'
+references:
+- grp.actions.stabilisers-conjugate
+- grp.cosets.index-two-normal
+- grp.free.coset-graph
+- grp.free.eg-index-three-not-normal
+- grp.free.folding
+- tech.fold-a-labelled-graph
+- tech.interpret-the-fixed-points
+- x.grp.free.nielsen-schreier.19
+annotations:
+  technique_note:
+  - '[[tech.fold-a-labelled-graph]]; [[tech.interpret-the-fixed-points]] in the test for normality: a
+    vertex at which a word closes up is a coset fixed by that word.'
+  related_uses:
+  - '[[grp.free.eg-index-three-not-normal]]; [[x.grp.free.nielsen-schreier.19]], fifth row of the table;
+    [[grp.actions.stabilisers-conjugate]].'

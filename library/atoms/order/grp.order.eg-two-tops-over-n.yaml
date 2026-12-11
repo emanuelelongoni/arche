@@ -1,0 +1,15 @@
+id: grp.order.eg-two-tops-over-n
+kind: example
+cluster: order
+status: draft
+body: |-
+  **Example (infinitely many lower bounds and no meet).** Let $P$ be $\mathbb{N}$ in its usual order with two new elements $a$ and $b$ placed above every natural number and incomparable with each other: the ordinal sum $\mathbb{N} \oplus \lbrace a, b \rbrace$ of $\mathbb{N}$ and a two-element antichain ([[grp.order.disjoint-and-ordinal-sum]]). The lower bounds of $\lbrace a, b \rbrace$ are the natural numbers: each lies below both, $a \not\le b$ and $b \not\le a$. There are infinitely many, and $\mathbb{N}$ has no greatest element, so $\lbrace a, b \rbrace$ has no meet. It has no join either, since nothing lies above $a$ but $a$. Every other pair has both: two natural numbers have their minimum and maximum, and $n \wedge a = n$, $n \vee a = a$.
+
+  If $\mathbb{N}$ is replaced by a finite chain $\lbrace 0, 1, \dots, k \rbrace$, then $k$ is the meet of $a$ and $b$. In this example the meet fails for want of a greatest lower bound among infinitely many, not for want of lower bounds; in [[grp.order.false-bounded-pairs-have-suprema]] the join fails between two incomparable minimal upper bounds.
+source:
+  path: lessons/groups/order/09-lattice.md
+  first: 413
+  last: 417
+references:
+- grp.order.disjoint-and-ordinal-sum
+- grp.order.false-bounded-pairs-have-suprema

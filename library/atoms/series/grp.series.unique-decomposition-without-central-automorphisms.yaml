@@ -1,0 +1,26 @@
+id: grp.series.unique-decomposition-without-central-automorphisms
+kind: statement
+cluster: series
+status: draft
+body: |-
+  **Theorem (when the factors are unique as subgroups).**
+
+  1. *Trivial centre; no chain condition.* Let $G$ be a group with $Z(G) = 1$, and let $G = A \times B$ and $G = K \times M$ be two decompositions of $G$ into two factors. Then
+
+  $$K = (K \cap A) \times (K \cap B) .$$
+
+     Consequently, if $G$ has a Remak decomposition $G = H_1 \times \cdots \times H_r$, then every indecomposable direct factor of $G$ is one of the $H_i$, and $G$ has no other Remak decomposition.
+  2. *No homomorphism to the centre; both chain conditions.* Let $G \ne 1$ be a group that satisfies Max-n and Min-n, and suppose that the only homomorphism $G \to Z(G)$ is the trivial one. This holds if $Z(G) = 1$, and it holds if $G$ has no abelian quotient other than the trivial one. Then $G$ has exactly one Remak decomposition, and every indecomposable direct factor of $G$ is one of its members.
+
+  "Exactly one" and "no other" are meant for decompositions taken as sets of subgroups. Part 1 covers groups that part 2 does not reach, since it assumes no chain condition ([[grp.series.eg-centreless-group-without-chain-conditions]]); part 2 covers groups with non-trivial centre, provided they are equal to their derived subgroup. The hypothesis of part 2 is sufficient and not necessary: $C_4$ has four homomorphisms to its centre and one Remak decomposition. Exercise 11 gives a condition that is necessary and sufficient.
+source:
+  path: lessons/groups/series/13-krull-remak-schmidt.md
+  first: 259
+  last: 270
+references:
+- grp.series.eg-centreless-group-without-chain-conditions
+relations:
+- relation: specialises
+  target: grp.series.remak-decompositions-and-central-automorphisms
+  reason: Two Remak decompositions differ by a central automorphism, and when the only homomorphism from
+    G to its centre is the trivial one the only central automorphism is the identity.

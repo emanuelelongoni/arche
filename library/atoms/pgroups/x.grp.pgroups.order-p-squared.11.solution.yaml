@@ -1,0 +1,35 @@
+id: x.grp.pgroups.order-p-squared.11.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** (a) True. (b) True. (c) False. (d) True.
+
+  (a) Let $x \notin Z(G)$. The centraliser $C_G(x)$ contains $Z(G)$ and also $x$, which is not in $Z(G)$. So $Z(G)$ is a proper subgroup of $C_G(x)$, its index is at least $2$, and $\lvert C_G(x) \rvert = [C_G(x) : Z(G)] \cdot \lvert Z(G) \rvert \ge 2 \lvert Z(G) \rvert$.
+
+  (b) If $G$ is abelian there is nothing outside the centre. Otherwise, by [[grp.pgroups.centraliser-sandwich]], $\lvert Z(G) \rvert = p$ and each element outside the centre has a centraliser of order $p^2$, so its class has $p^3 / p^2 = p$ elements.
+
+  (c) Let $G = D_8$, the symmetries of a regular octagon, of order $16 = 2^4$, with $r$ of order $8$ and $s r s^{-1} = r^{-1}$. The element $s$ commutes with $r^k$ exactly when $r^{-k} = r^k$, that is $k \in \lbrace 0, 4 \rbrace$; and with $r^k s$ exactly when $s r^k s = r^k s s$, that is $r^{-k} = r^k$ again. So $C_G(s) = \lbrace e, r^4, s, r^4 s \rbrace$ has order $4 = p^2$, not $p^3$. The element $s$ is not central, since it does not commute with $r$.
+
+  (d) Let $x \notin Z(G)$. The order of $C_G(x)$ is a power of $p$, a proper multiple of $p^2$ and a proper divisor of $p^4$ ([[grp.pgroups.centraliser-sandwich]]), so it is $p^3$. An instance is $C_2 \times D_4$, of order $16$ with centre of order $4$, where every element outside the centre has a centraliser of order $8$.
+source:
+  path: lessons/groups/pgroups/02-order-p-squared.md
+  first: 595
+  last: 621
+solves: x.grp.pgroups.order-p-squared.11
+techniques:
+- atom: tech.squeeze-a-centraliser
+  citation: '[[tech.squeeze-a-centraliser]].'
+references:
+- grp.pgroups.centraliser-sandwich
+- grp.pgroups.centre-index-at-least-p-squared
+- grp.pgroups.class-sizes-powers-of-p
+- grp.pgroups.order-p-squared.proof-centraliser-too-big
+- tech.squeeze-a-centraliser
+annotations:
+  technique_note:
+  - '[[tech.squeeze-a-centraliser]].'
+  related_uses:
+  - '[[grp.pgroups.order-p-squared.proof-centraliser-too-big]]; [[grp.pgroups.centre-index-at-least-p-squared]];
+    [[grp.pgroups.class-sizes-powers-of-p]], which bounds the size of a non-central class in a group of
+    order $p^n$ by $p^{n-2}$.'

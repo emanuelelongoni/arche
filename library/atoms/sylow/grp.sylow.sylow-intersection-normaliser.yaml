@@ -1,0 +1,23 @@
+id: grp.sylow.sylow-intersection-normaliser
+kind: statement
+cluster: sylow
+status: draft
+body: |-
+  **Lemma (the normaliser of a Sylow intersection).** Let $|G| = p^a m$ with $a \ge 1$ and $p \nmid m$. Let $P \ne Q$ be Sylow $p$-subgroups of $G$ whose intersection $D = P \cap Q$ has index $p$ in $P$, and let $M = N_G(D)$.
+
+  1. $D$ has index $p$ in $Q$ as well, $D$ is normal in $P$ and in $Q$, and $P$ and $Q$ both lie in $M$.
+  2. $P$ and $Q$ are two different Sylow $p$-subgroups of $M$. Hence $n_p(M) \ge p + 1$, and the index $[M : P]$, which divides $m$, is a multiple of $n_p(M)$. In particular $|M| \ge (p + 1) p^a$.
+  3. If $n_p(G) \not\equiv 1 \pmod{p^2}$, then Sylow $p$-subgroups $P \ne Q$ as above exist.
+
+  If $a \ge 2$ then $D \ne \lbrace e \rbrace$. So if $G$ is simple and $a \ge 2$, then $M \ne G$, and $M$ is a proper subgroup of index $[G : M] = m / [M : P] \le m / (p + 1)$. Nothing says that $D$ is normal in $G$ ([[grp.sylow.false-sylow-intersection-is-normal]]).
+source:
+  path: lessons/groups/sylow/09-no-simple-below-60.md
+  first: 176
+  last: 184
+references:
+- grp.sylow.false-sylow-intersection-is-normal
+relations:
+- relation: uses
+  target: grp.sylow.counting-mod-higher-power
+  reason: Part 3 of the lemma, the existence of two Sylow subgroups meeting in index p, is the contrapositive
+    of part 2 of that theorem with j = 2.

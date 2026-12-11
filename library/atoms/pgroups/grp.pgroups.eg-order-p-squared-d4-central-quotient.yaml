@@ -1,0 +1,21 @@
+id: grp.pgroups.eg-order-p-squared-d4-central-quotient
+kind: example
+cluster: pgroups
+status: draft
+body: '**Non-example (the dihedral group of order 8).** Let $D_4 = \langle r, s \rangle$ with $r^4 = s^2
+  = e$ and $s r s^{-1} = r^{-1}$, the symmetries of a square. Its order is $8 = 2^3$, not $p^2$, and it
+  is not abelian: $sr = r^{-1} s$, which is not $rs$ because $r^{-1} \ne r$. Its centre is $\lbrace e,
+  r^2 \rbrace$. The quotient $D_4 / Z(D_4)$ has order $4$, so it is $C_4$ or $V_4$ by the classification.
+  It is not $C_4$: every element of $D_4$ squares into the centre ($r^2$ is central, and $(r^k s)^2 =
+  r^k s r^k s = r^k r^{-k} s s = e$), so every element of the quotient has order at most $2$. So $D_4
+  / Z(D_4) \cong V_4$, a group of order $p^2$ that is not cyclic, as [[grp.cosets.quotient-by-centre-cyclic]]
+  requires of a non-abelian group. The centraliser of $s$ is $\lbrace e, r^2, s, r^2 s \rbrace$, of order
+  $4$, strictly between the centre (order $2$) and the group (order $8$), as [[grp.pgroups.centraliser-sandwich]]
+  says.'
+source:
+  path: lessons/groups/pgroups/02-order-p-squared.md
+  first: 293
+  last: 295
+references:
+- grp.cosets.quotient-by-centre-cyclic
+- grp.pgroups.centraliser-sandwich

@@ -1,0 +1,392 @@
+{
+  "id": "grp.actions",
+  "scope": "Actions as maps and as homomorphisms to a symmetric group; orbits, stabilisers, kernels; faithful, free, transitive and regular actions; the orbit-stabiliser theorem; stabilisers along an orbit are conjugate; the action on cosets and the classification of transitive actions; the n! theorem and subgroups of smallest prime index; the conjugation action, conjugacy classes and the class equation; Cauchy's theorem by several proofs; the fixed-point congruence for p-groups; counting orbits (the Cauchy-Frobenius lemma) and its use in counting colourings; equivariant maps; actions on subgroups and on subsets; the rotation groups of the Platonic solids.\n",
+  "anchors": [
+    {
+      "id": "grp.actions.action",
+      "gist": "definition of a group action, in both forms"
+    },
+    {
+      "id": "grp.actions.orbit",
+      "gist": "orbits; the orbits partition the set"
+    },
+    {
+      "id": "grp.actions.stabiliser",
+      "gist": "stabilisers are subgroups"
+    },
+    {
+      "id": "grp.actions.orbit-stabiliser",
+      "gist": "|G.x| = [G : G_x]"
+    },
+    {
+      "id": "grp.actions.stabilisers-conjugate",
+      "gist": "G_{g.x} = g G_x g^{-1}"
+    },
+    {
+      "id": "grp.actions.coset-action",
+      "gist": "the action of G on the cosets of H; its kernel is the core of H"
+    },
+    {
+      "id": "grp.actions.transitive-is-coset-action",
+      "gist": "every transitive action is equivalent to an action on cosets"
+    },
+    {
+      "id": "grp.actions.n-factorial",
+      "gist": "if [G:H] = n then G/core(H) embeds in S_n"
+    },
+    {
+      "id": "grp.actions.smallest-prime-index",
+      "gist": "a subgroup whose index is the smallest prime dividing |G| is normal"
+    },
+    {
+      "id": "grp.actions.class-equation",
+      "gist": "|G| = |Z(G)| + the sum of the indices of the centralisers of class representatives"
+    },
+    {
+      "id": "grp.actions.cauchy",
+      "gist": "if a prime p divides |G| then G has an element of order p"
+    },
+    {
+      "id": "grp.actions.fixed-point-congruence",
+      "gist": "a p-group acting on a finite set X has |Fix| congruent to |X| mod p"
+    },
+    {
+      "id": "grp.actions.orbit-counting",
+      "gist": "the number of orbits is the average number of fixed points"
+    },
+    {
+      "id": "grp.actions.equivariant-map",
+      "gist": "equivariant maps and equivalence of actions"
+    }
+  ],
+  "coverage": {
+    "1": [
+      "grp.actions.orbit-representatives"
+    ],
+    "2": [
+      "grp.actions.regular-action",
+      "grp.actions.free-action"
+    ],
+    "3": [
+      "grp.actions.action",
+      "grp.actions.permutation-representation",
+      "grp.actions.fixed-points"
+    ],
+    "4": [
+      "grp.actions.transitive-action",
+      "grp.actions.orbit"
+    ],
+    "5": [
+      "grp.actions.conjugacy-class",
+      "grp.actions.conjugacy-class.proof-orbits-of-conjugation"
+    ],
+    "6": [
+      "grp.actions.fixed-points"
+    ],
+    "7": [
+      "grp.actions.coset-action",
+      "grp.actions.pair-cosets-of-s3-and-d4",
+      "grp.actions.action-on-subsets",
+      "x.grp.actions.subgroups-and-subsets.02"
+    ],
+    "8": [
+      "grp.actions.orbit",
+      "grp.actions.orbits-partition",
+      "grp.actions.stabiliser",
+      "grp.actions.orbit-representatives"
+    ],
+    "9": [
+      "grp.actions.stabiliser",
+      "grp.actions.stabiliser.proof-subgroup-test"
+    ],
+    "10": [
+      "grp.actions.cauchy",
+      "grp.actions.solutions-of-x-to-the-p",
+      "grp.actions.count-of-elements-of-order-p",
+      "x.grp.actions.cauchy.04",
+      "grp.actions.false-unique-subgroup-of-order-p"
+    ],
+    "11": [
+      "grp.actions.transitive-orbit-stabiliser",
+      "grp.actions.transitive-orbit-stabiliser.proof-one-orbit"
+    ],
+    "12": [
+      "grp.actions.orbit-equation",
+      "grp.actions.orbit-equation.proof-sum-over-orbits",
+      "grp.actions.orbit-representatives"
+    ],
+    "13": [
+      "grp.actions.conjugation-action",
+      "grp.actions.class-size-is-centraliser-index",
+      "grp.actions.class-equation",
+      "grp.actions.class-equation.proof-orbit-equation-for-conjugation"
+    ],
+    "14": [
+      "grp.actions.conjugation-on-subgroups",
+      "grp.actions.conjugation-on-subgroups.proof-check-the-action-and-read-off",
+      "grp.actions.number-of-conjugates"
+    ],
+    "15": [
+      "grp.actions.fixed-point-congruence",
+      "grp.actions.fixed-point-congruence.proof-orbit-sizes-are-powers-of-p"
+    ],
+    "16": [
+      "grp.actions.quotient-acts-faithfully"
+    ],
+    "17": [
+      "grp.actions.n-factorial",
+      "grp.actions.n-factorial.proof-act-on-cosets"
+    ],
+    "18": [
+      "grp.actions.core-nontrivial-criterion",
+      "grp.actions.smallest-prime-index"
+    ],
+    "19": [
+      "grp.actions.transporter-is-coset",
+      "grp.actions.orbit-stabiliser"
+    ],
+    "20": [
+      "grp.actions.stabilisers-conjugate"
+    ],
+    "21": [
+      "grp.actions.kernel-is-intersection-of-stabilisers"
+    ],
+    "22": [
+      "grp.actions.number-of-conjugates"
+    ],
+    "23": [
+      "grp.actions.class-size-is-centraliser-index"
+    ],
+    "24": [
+      "grp.actions.eg-dihedral-on-vertices",
+      "grp.actions.eg-general-linear-on-vectors"
+    ],
+    "25": [
+      "grp.actions.decomposition-into-transitive-actions"
+    ],
+    "26": [
+      "grp.actions.cauchy.proof-rotate-tuples-with-product-e",
+      "grp.actions.solutions-of-x-to-the-p.proof-read-off-the-fixed-tuples",
+      "grp.actions.eg-rotation-proof-in-s3",
+      "x.grp.actions.cauchy.01",
+      "x.grp.actions.cauchy.02",
+      "x.grp.actions.cauchy.03"
+    ],
+    "27": [
+      "grp.actions.eg-six-questions-about-one-action"
+    ],
+    "28": [
+      "grp.actions.eg-normal-by-core-arithmetic"
+    ],
+    "29": [
+      "grp.actions.action",
+      "grp.actions.two-forms-agree"
+    ],
+    "30": [
+      "grp.actions.eg-six-questions-about-one-action",
+      "x.grp.actions.transitive-and-regular.01"
+    ],
+    "31": [
+      "x.grp.actions.transitive-and-regular.03"
+    ],
+    "32": [
+      "x.grp.actions.class-equation.02",
+      "grp.actions.class-equation"
+    ],
+    "33": [
+      "grp.actions.class-equation",
+      "x.grp.actions.class-equation.04"
+    ],
+    "34": [
+      "x.grp.actions.actions.06"
+    ],
+    "35": [
+      "x.grp.actions.actions.07"
+    ],
+    "36": [
+      "grp.actions.coset-action",
+      "grp.actions.coset-action.proof-kernel-is-largest-normal-subgroup-inside",
+      "x.grp.actions.actions-on-cosets.04",
+      "x.grp.actions.actions-on-cosets.05",
+      "grp.actions.n-factorial.proof-act-on-cosets"
+    ],
+    "37": [
+      "grp.actions.fixing-pairs-count",
+      "grp.actions.fixing-pairs-count.proof-sort-the-pairs",
+      "x.grp.actions.orbit-counting.03"
+    ],
+    "38": [
+      "grp.actions.regular-criteria",
+      "x.grp.actions.transitive-and-regular.06"
+    ],
+    "39": [
+      "grp.actions.regular-criteria",
+      "grp.actions.regular-criteria.proof-conjugate-stabilisers"
+    ],
+    "40": [
+      "x.grp.actions.n-factorial.04"
+    ],
+    "41": [
+      "grp.actions.n-factorial"
+    ],
+    "42": [
+      "x.grp.actions.fixed-point-congruence.01"
+    ],
+    "43": [
+      "grp.actions.transitive-orbit-stabiliser",
+      "grp.actions.transitive-orbit-stabiliser.proof-one-orbit"
+    ],
+    "44": [
+      "grp.actions.class-in-normal-subgroup-of-prime-index",
+      "grp.actions.class-in-normal-subgroup-of-prime-index.proof-subgroup-times-centraliser-is-everything",
+      "grp.actions.class-in-normal-subgroup-of-prime-index.proof-compare-the-two-class-sizes",
+      "x.grp.actions.classes-and-subgroups.07"
+    ],
+    "45": [
+      "x.grp.actions.transitive-and-regular.01"
+    ],
+    "46": [
+      "x.grp.actions.transitive-and-regular.01"
+    ],
+    "47": [
+      "x.grp.actions.transitive-and-regular.01"
+    ],
+    "48": [
+      "grp.actions.fixed-points-divisibility",
+      "grp.actions.fixed-points-divisibility.proof-orbit-equation"
+    ],
+    "49": [
+      "grp.actions.transitive-subgroup-factorisation",
+      "grp.actions.transitive-subgroup-factorisation.proof-correct-by-a-stabiliser-element",
+      "grp.actions.transitive-subgroup-factorisation.proof-count-with-the-product-formula",
+      "x.grp.actions.actions-on-cosets.12",
+      "x.grp.actions.actions-on-cosets.14",
+      "x.grp.actions.transitive-and-regular.16"
+    ],
+    "50": [
+      "grp.actions.normal-subgroup-orbits-equal-size"
+    ],
+    "51": [
+      "x.grp.actions.n-factorial.05"
+    ],
+    "52": [
+      "grp.actions.normal-of-smallest-prime-order-is-central"
+    ],
+    "53": [
+      "grp.actions.complement-of-index-two-is-one-class"
+    ],
+    "54": [
+      "grp.actions.normal-subgroup-is-union-of-classes"
+    ],
+    "55": [
+      "grp.actions.regular-criteria"
+    ],
+    "56": [
+      "grp.actions.coset-action",
+      "grp.actions.coset-action.proof-well-defined-then-axioms",
+      "x.grp.actions.actions-on-cosets.03"
+    ],
+    "57": [
+      "grp.actions.coset-action",
+      "grp.actions.coset-action.proof-well-defined-then-axioms",
+      "grp.actions.coset-action.proof-orbit-of-the-translation-action"
+    ],
+    "58": [
+      "grp.actions.class-in-normal-subgroup-of-prime-index"
+    ],
+    "59": [
+      "grp.actions.class-in-normal-subgroup-of-prime-index",
+      "grp.actions.class-in-normal-subgroup-of-prime-index.proof-subgroup-times-centraliser-is-everything",
+      "grp.actions.class-in-normal-subgroup-of-prime-index.proof-compare-the-two-class-sizes"
+    ],
+    "60": [
+      "grp.actions.inverse-of-class-is-class"
+    ],
+    "61": [
+      "grp.actions.abelian-faithful-transitive-is-regular"
+    ],
+    "62": [
+      "grp.actions.few-classes"
+    ],
+    "63": [
+      "grp.actions.n-factorial",
+      "grp.actions.n-factorial.proof-act-on-cosets"
+    ],
+    "64": [
+      "grp.actions.smallest-prime-index"
+    ],
+    "65": [
+      "grp.actions.orbit-counting",
+      "grp.actions.orbit-counting.proof-count-pairs-two-ways",
+      "grp.actions.orbit-counting.proof-reduce-to-one-orbit",
+      "grp.actions.orbit-counting.proof-trace-of-the-averaging-operator",
+      "x.grp.actions.orbit-counting.03"
+    ],
+    "66": [
+      "grp.actions.orbits-partition.proof-check-equivalence"
+    ],
+    "67": [
+      "grp.actions.finitely-many-groups-with-k-classes",
+      "grp.actions.finitely-many-groups-with-k-classes.proof-bounded-denominators",
+      "grp.actions.unit-fraction-equation-finite",
+      "grp.actions.unit-fraction-equation-finite.proof-bound-the-smallest-denominator",
+      "grp.actions.unit-fraction-equation-finite.proof-pass-to-a-subsequence",
+      "x.grp.actions.classes-and-subgroups.17"
+    ],
+    "68": [
+      "x.grp.actions.transitive-and-regular.04"
+    ],
+    "69": [
+      "grp.actions.self-inverse-classes"
+    ],
+    "70": [
+      "grp.actions.self-inverse-classes",
+      "x.grp.actions.classes-and-subgroups.11"
+    ],
+    "71": [
+      "grp.actions.coset-action",
+      "grp.actions.coset-action.proof-well-defined-then-axioms",
+      "x.grp.actions.actions-on-cosets.03"
+    ],
+    "72": [
+      "x.grp.actions.class-equation.03"
+    ],
+    "73": [
+      "grp.actions.complement-of-index-two-is-one-class",
+      "grp.actions.complement-of-index-two-is-one-class.proof-count-distinct-conjugates",
+      "x.grp.actions.classes-and-subgroups.13"
+    ],
+    "74": [
+      "grp.actions.class-in-normal-subgroup-of-prime-index"
+    ],
+    "75": [
+      "grp.actions.few-classes"
+    ],
+    "76": [
+      "x.grp.actions.orbit-stabiliser.16",
+      "grp.actions.few-classes"
+    ],
+    "77": [
+      "x.grp.actions.orbit-stabiliser.16",
+      "grp.actions.few-classes"
+    ],
+    "78": [
+      "grp.actions.fixing-pairs-count",
+      "grp.actions.fixing-pairs-count.proof-sort-the-pairs",
+      "grp.actions.orbit-counting.proof-count-pairs-two-ways",
+      "x.grp.actions.orbit-counting.04"
+    ]
+  },
+  "inventory": {
+    "witness": 69,
+    "solution": 208,
+    "problem": 208,
+    "refuted-claim": 69,
+    "definition": 16,
+    "statement": 79,
+    "proof": 118,
+    "example": 45,
+    "comparison": 41,
+    "object": 1
+  }
+}

@@ -1,0 +1,54 @@
+id: grp.foundations.generalised-associativity.proof-compose-left-translations
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof B of generalised associativity: let the factors act one at a time.**
+
+  *Idea.* Multiply a bracketed product into a test element $x$ on the right. Associativity lets the factors act on $x$ one at a time, rightmost first, and a list of steps carried out in turn has no brackets. With $x$ a neutral element the product itself is recovered.
+
+  *Step 1: a neutral element may be assumed.* If $S$ has no neutral element, adjoin one: let $S^1 = S \cup \lbrace 1 \rbrace$ where $1$ is a new element, keep the products of elements of $S$, and put $1x = x1 = x$ for every $x \in S^1$. This operation is associative. For a triple $x, y, z$ from $S$ it is the associative law of $S$. If $x = 1$ then $(1y)z = yz = 1(yz)$; if $y = 1$ then $(x1)z = xz = x(1z)$; if $z = 1$ then $(xy)1 = xy = x(y1)$. Each case uses only the rule for products with $1$. The bracketed products of elements of $S$ are the same elements whether computed in $S$ or in $S^1$, since no product of two elements of $S$ involves $1$. So it is enough to prove the theorem in a monoid $M$, with neutral element $e$.
+
+  *Step 2: the action of a product on a test element.* For $a_1, \dots, a_n \in M$ and $x \in M$ define elements $x_{n+1}, x_n, \dots, x_1$ by
+
+  $$x_{n+1} = x, \qquad x_i = a_i\, x_{i+1} \quad (i = n, n-1, \dots, 1) :$$
+
+  start from $x$, multiply on the left by $a_n$, then by $a_{n-1}$, and so on, and finish with $a_1$. Write $T(a_1, \dots, a_n; x)$ for the last element, $x_1$. No brackets enter this definition: it is a list of steps carried out one after another.
+
+  *Claim:* for every bracketed product $p$ of $a_1, \dots, a_n$ and every $x \in M$, $px = T(a_1, \dots, a_n; x)$. The proof is by strong induction on $n$. For $n = 1$, $p = a_1$ and $px = a_1 x = x_1$. Let $n \ge 2$, and write $p = qr$ with $q$ a bracketed product of $a_1, \dots, a_k$ and $r$ one of $a_{k+1}, \dots, a_n$. By the associative law, $px = (qr)x = q(rx)$. By the induction hypothesis for $r$, which has $n - k < n$ factors, $rx$ is the result of multiplying $x$ on the left by $a_n$, then $a_{n-1}$, and so on down to $a_{k+1}$: these are the first $n - k$ steps of the list for $a_1, \dots, a_n$, so $rx = x_{k+1}$. By the induction hypothesis for $q$, which has $k < n$ factors, applied with the test element $x_{k+1}$, $q x_{k+1}$ is the result of multiplying $x_{k+1}$ on the left by $a_k$, then $a_{k-1}$, and so on down to $a_1$: these are the remaining steps of the list, so $q x_{k+1} = x_1$. Hence $px = x_1$.
+
+  *Step 3: recover the product.* Take $x = e$. For every bracketed product $p$, $p = pe = T(a_1, \dots, a_n; e)$, and the right side does not depend on $p$. So all bracketed products of $a_1, \dots, a_n$ are equal; in particular each equals $L(a_1, \dots, a_n)$, which is one of them. $\blacksquare$
+
+
+  *The same proof in the language of maps.* For $p \in M$ let $\lambda_p : M \to M$ be left multiplication, $\lambda_p(x) = px$. Step 2 says that $\lambda_p$ is the composite $\lambda_{a_1} \circ \lambda_{a_2} \circ \dots \circ \lambda_{a_n}$, computed by applying $\lambda_{a_n}$ first; Step 3 recovers $p$ as $\lambda_p(e)$. This is the move of [[tech.act-on-itself-by-translation]], used here for a monoid, where left multiplications are maps but need not be permutations.
+source:
+  path: lessons/groups/foundations/01-binary-operations.md
+  first: 209
+  last: 232
+cited_uses:
+- atom: grp.foundations.neutral-element
+  citation: '[[grp.foundations.semigroup]] (the associative law of $S$: in Step 1, to show that $S^1$
+    is associative, and in Step 2, in the form $(qr)x = q(rx)$), [[grp.foundations.neutral-element]] (adjoined
+    in Step 1 if $S$ has none).'
+- atom: grp.foundations.semigroup
+  citation: '[[grp.foundations.semigroup]] (the associative law of $S$: in Step 1, to show that $S^1$
+    is associative, and in Step 2, in the form $(qr)x = q(rx)$), [[grp.foundations.neutral-element]] (adjoined
+    in Step 1 if $S$ has none).'
+legacy_target: grp.foundations.generalised-associativity
+references:
+- grp.foundations.neutral-element
+- grp.foundations.semigroup
+- tech.act-on-itself-by-translation
+annotations:
+  uses_note:
+  - '[[grp.foundations.semigroup]] (the associative law of $S$: in Step 1, to show that $S^1$ is associative,
+    and in Step 2, in the form $(qr)x = q(rx)$), [[grp.foundations.neutral-element]] (adjoined in Step
+    1 if $S$ has none).'
+  packaging:
+  - Strong induction on the number of factors; direct.
+relations:
+- relation: same-idea-as
+  target: grp.permutations.cayley
+  reason: Both let each element act on the whole set by left multiplication, so that products become composites
+    of maps; Cayley's theorem does this for a group and gets permutations, the proof here does it for
+    a monoid (with a neutral element adjoined if need be) and gets maps.

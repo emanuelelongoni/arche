@@ -1,0 +1,16 @@
+id: grp.zoo.false-psl2-always-simple.witness
+kind: witness
+cluster: zoo
+status: draft
+body: |-
+  $p = 3$: $PSL_2(\mathbb{F}_3) = SL_2(\mathbb{F}_3)/\lbrace \pm I \rbrace \cong A_4$ ([[grp.zoo.eg-a4-as-psl2-f3]]), which has the normal subgroup $V$ of order $4$. (For $p = 2$, $PSL_2(\mathbb{F}_2) = SL_2(\mathbb{F}_2) = GL_2(\mathbb{F}_2)$ has order $6$, and it has a normal subgroup of order $3$.)
+
+  *Where the argument fails.* At the last step of the proof by classes. The same trace count over $\mathbb{F}_3$ gives the classes of $PSL_2(\mathbb{F}_3)$ sizes $1, 3, 4, 4$: the six elements of trace $0$ give a class of $3$, and the sixteen elements of trace $\pm 1$ other than $\pm I$ give two classes of $4$. And $1 + 3 = 4$ divides $12$. That union of classes is $Q/\lbrace \pm I \rbrace$, the image of the quaternion subgroup. In general $PSL_2(\mathbb{F}_q)$ is simple for $q \ge 4$ ([[grp.linear.psl-simple]]); $q = 2, 3$ are the two exceptions.
+source:
+  path: lessons/groups/zoo/13-matrix-groups-over-small-fields.md
+  first: 634
+  last: 642
+refutes: grp.zoo.false-psl2-always-simple
+references:
+- grp.linear.psl-simple
+- grp.zoo.eg-a4-as-psl2-f3

@@ -1,0 +1,28 @@
+id: x.grp.nilpotent.class-two.02.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  **Answer.** $[x, y] = (0, 0, 1)$, $[y, x] = (0, 0, -1)$, $x^n y^n = (n, n, n^2)$, $(xy)^n = (n, n, n(n+1)/2)$.
+
+  By the commutator formula of [[grp.nilpotent.generalised-heisenberg]] with $b(u, v) = uv$: $[x, y] = (0, 0, 1 \cdot 1 - 0 \cdot 0) = (0, 0, 1)$, and $[y, x] = [x, y]^{-1} = (0, 0, -1)$. By the product rule, $x^n = (n, 0, 0)$ and $y^n = (0, n, 0)$ (the correction term $ab'$ is $0$ in each), and $x^n y^n = (n, n, n \cdot n)$.
+
+  For $(xy)^n$, put $xy = (1, 1, 1)$ and $(xy)^n = (n, n, t_n)$. Multiplying on the right by $(1, 1, 1)$ gives $t_{n+1} = t_n + 1 + n \cdot 1$, for every integer $n$, with $t_0 = 0$. The solution of this recursion, running up and down from $n = 0$, is $t_n = n(n+1)/2$; for instance $t_{-1} = t_0 - 1 - (-1) = 0$ and $t_3 = 6$.
+
+  Check against identity 3: $x^n y^n [y, x]^{n(n-1)/2} = (n, n, n^2 - n(n-1)/2) = (n, n, n(n+1)/2)$.
+source:
+  path: lessons/groups/nilpotent/07-class-two.md
+  first: 481
+  last: 500
+solves: x.grp.nilpotent.class-two.02
+techniques: []
+references:
+- grp.linear.heisenberg-over-prime-fields
+- grp.nilpotent.eg-heisenberg-over-rings
+- grp.nilpotent.generalised-heisenberg
+annotations:
+  technique_note:
+  - None from the registry. The triples are multiplied by the rule that defines the group, and a recursion
+    is solved.
+  related_uses:
+  - The general power formula in $H(R)$ is in [[grp.nilpotent.eg-heisenberg-over-rings]] and [[grp.linear.heisenberg-over-prime-fields]].

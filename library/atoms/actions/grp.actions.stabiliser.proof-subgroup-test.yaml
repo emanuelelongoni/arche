@@ -1,0 +1,39 @@
+id: grp.actions.stabiliser.proof-subgroup-test
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof that $G_x$ is a subgroup.**
+
+  *Idea.* Check the three conditions of the subgroup test; each follows from an axiom of an action.
+
+  *Identity.* $e \cdot x = x$, so $e \in G_x$.
+
+  *Products.* If $g, h \in G_x$ then $(gh) \cdot x = g \cdot (h \cdot x) = g \cdot x = x$, so $gh \in G_x$.
+
+  *Inverses.* If $g \in G_x$ then $g^{-1} \cdot x = g^{-1} \cdot (g \cdot x) = (g^{-1} g) \cdot x = e \cdot x = x$, where the first step replaces $x$ by $g \cdot x$, which equals $x$. So $g^{-1} \in G_x$.
+
+  By the subgroup test ([[grp.foundations.subgroup]]), $G_x$ is a subgroup of $G$. $\blacksquare$
+source:
+  path: lessons/groups/actions/02-orbit-stabiliser.md
+  first: 148
+  last: 163
+proves: grp.actions.stabiliser-is-subgroup
+requires:
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: Specifies membership by fixing x.
+cited_uses:
+- atom: grp.actions.action
+  citation: '[[grp.actions.action]], [[grp.foundations.subgroup]].'
+- atom: grp.foundations.subgroup
+  citation: '[[grp.actions.action]], [[grp.foundations.subgroup]].'
+scope_review: reconciled
+references:
+- grp.actions.action
+- grp.foundations.subgroup
+annotations:
+  uses_note:
+  - '[[grp.actions.action]], [[grp.foundations.subgroup]].'
+  packaging:
+  - Direct.

@@ -1,0 +1,28 @@
+id: x.grp.permutations.a5-simple.05.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answer.** C, H, E, A, F, D. Lines B and G do not belong.
+
+  C introduces $N$. H is the first deduction from normality, and E refers to "the classes that make up $N$", so it follows H. A lists "the numbers of that form", the form given in E. F speaks of "that list", the list in A. D draws the conclusion from F.
+
+  Line B is false: the subgroup $\langle (1\,2\,3) \rangle$ has three elements, and the class of $(1\,2\,3)$ has twenty. Being a union of classes is what distinguishes the normal subgroups, and line H states it for $N$ with the reason. Line G is a wrong inference: that the class sizes add up to $60$ is true of every group of order $60$ and says nothing about which classes lie in $N$.
+source:
+  path: lessons/groups/permutations/10-a5-simple.md
+  first: 610
+  last: 636
+solves: x.grp.permutations.a5-simple.05
+techniques:
+- atom: tech.build-normal-subgroups-from-classes
+  citation: '[[tech.build-normal-subgroups-from-classes]].'
+references:
+- grp.permutations.a4-no-subgroup-of-order-6.proof-add-up-class-sizes
+- grp.permutations.normal-subgroups-of-s4.proof-add-up-class-sizes
+- tech.build-normal-subgroups-from-classes
+annotations:
+  technique_note:
+  - '[[tech.build-normal-subgroups-from-classes]].'
+  related_uses:
+  - The same six-line shape, with other numbers, is [[grp.permutations.normal-subgroups-of-s4.proof-add-up-class-sizes]]
+    and [[grp.permutations.a4-no-subgroup-of-order-6.proof-add-up-class-sizes]].

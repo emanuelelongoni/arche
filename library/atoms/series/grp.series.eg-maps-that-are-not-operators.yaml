@@ -1,0 +1,14 @@
+id: grp.series.eg-maps-that-are-not-operators
+kind: example
+cluster: series
+status: draft
+body: |-
+  **Non-example (maps that are not endomorphisms).** Operators must be endomorphisms. Squaring, $x \mapsto x^2$, is an endomorphism of every abelian group, but not of $S_3$: with $x = (1\,2)$ and $y = (1\,3)$, $x^2 = y^2 = e$ while $xy = (1\,3\,2)$ and $(xy)^2 = (1\,2\,3) \ne e = x^2 y^2$. So $S_3$ with squaring is not a group with operators. (Every subgroup contains the squares of its elements, so for squaring nothing would go wrong with subgroups; but nothing is gained either.)
+
+  For a map that is not an endomorphism, part 1 of [[grp.series.operator-isomorphism-theorems]] can fail. In $C_2 \times C_2 \times C_2$, let $\mu$ fix $(0,0,0)$, $(1,0,0)$ and $(0,1,0)$, send $(1,1,0)$ to $(0,0,1)$, and fix the other four elements. The subgroups $A = \lbrace 0, (1,0,0) \rbrace$ and $B = \lbrace 0, (0,1,0) \rbrace$ are mapped into themselves, but their product $AB$, which contains $(1,1,0)$, is not. The proof of part 1 used $w(ab) = w(a)w(b)$ at exactly this point.
+source:
+  path: lessons/groups/series/07-groups-with-operators.md
+  first: 412
+  last: 416
+references:
+- grp.series.operator-isomorphism-theorems

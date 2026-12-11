@@ -1,0 +1,31 @@
+id: grp.series.length-inequalities
+kind: statement
+cluster: series
+status: draft
+body: |-
+  **Theorem (the lengths compared).** Let $G$ be a finite group.
+
+  1. Let $G = H_0 > H_1 > \cdots > H_m = 1$ be a chain of subgroups each of which is subnormal in $G$. Then $m \le l(G)$, and $m = l(G)$ if and only if the chain is a composition series of $G$.
+  2. $2^{l(G)} \le |G|$, and equality holds if and only if every composition factor of $G$ has order $2$, that is, if and only if $|G|$ is a power of $2$.
+  3. $\operatorname{cl}(G) \le l(G)$, and equality holds if and only if every chief factor of $G$ is a simple group.
+  4. $r(G) \le \operatorname{cl}(G)$. Moreover $r(G) = \operatorname{cl}(G)$ if and only if $r(G) = l(G)$, if and only if $G$ is a direct product of simple groups.
+
+  Together with part 4 of [[grp.series.characteristic-series]]:
+
+  $$r(G) \le \operatorname{cl}(G) \le l(G) \le \log_2 |G| \qquad \text{and} \qquad \operatorname{ch}(G) \le \operatorname{cl}(G) .$$
+
+  Part 3 is [[x.grp.series.chief-series.17]] and part 4 contains [[x.grp.series.krull-remak-schmidt.10]]; they are restated here to have the whole chain in one place. A sharper bound than part 2 is $l(G) \le \Omega(|G|)$, the number of prime factors of $|G|$ counted with multiplicity ([[x.grp.series.jordan-holder.10]]). There is no inequality between $r(G)$ and $\operatorname{ch}(G)$: $V_4$ has $r = 2$ and $\operatorname{ch} = 1$, and $C_4$ has $r = 1$ and $\operatorname{ch} = 2$.
+source:
+  path: lessons/groups/series/14-mixed-sheet.md
+  first: 210
+  last: 223
+references:
+- grp.series.characteristic-series
+- x.grp.series.chief-series.17
+- x.grp.series.jordan-holder.10
+- x.grp.series.krull-remak-schmidt.10
+relations:
+- relation: uses
+  target: grp.series.chief-factor-structure
+  reason: The inequality between chief length and composition length, and its case of equality, come from
+    refining a chief series to a composition series.

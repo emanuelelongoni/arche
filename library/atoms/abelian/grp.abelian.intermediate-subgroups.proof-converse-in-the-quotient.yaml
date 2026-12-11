@@ -1,0 +1,42 @@
+id: grp.abelian.intermediate-subgroups.proof-converse-in-the-quotient
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **Proof of the theorem on subgroups between $H$ and $K$.**
+
+  *Idea.* The subgroups between $H$ and $K$ are the subgroups of the abelian group $K/H$, whose order is $[K:H]$.
+
+  $K$ is abelian, being a subgroup of $G$, so $H$ is normal in $K$ and $K/H$ is an abelian group of order $|K|/|H| = [K:H]$ (Lagrange's theorem). Let $d$ divide $[K:H]$. By the converse of Lagrange's theorem ([[grp.abelian.converse-of-lagrange]]) applied to $K/H$, there is a subgroup $Q$ of $K/H$ of order $d$. By the correspondence theorem ([[grp.homs.correspondence]]) applied to $H \trianglelefteq K$, the set $L = \lbrace k \in K : kH \in Q \rbrace$ is a subgroup with $H \le L \le K$ and $L/H = Q$, so $[L:H] = |L/H| = d$. $\blacksquare$
+
+
+  Only one proof is given. The theorem and the converse of Lagrange's theorem are equivalent (each is a case of, or follows at once from, the other), so each proof of the converse gives a proof of this theorem by the same pull-back through $K/H$.
+source:
+  path: lessons/groups/abelian/03-converse-of-lagrange.md
+  first: 242
+  last: 253
+cited_uses:
+- atom: grp.abelian.converse-of-lagrange
+  citation: '[[grp.abelian.converse-of-lagrange]], [[grp.homs.correspondence]], [[grp.cosets.quotient-group]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.abelian.converse-of-lagrange]], [[grp.homs.correspondence]], [[grp.cosets.quotient-group]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.cosets.quotient-group
+  citation: '[[grp.abelian.converse-of-lagrange]], [[grp.homs.correspondence]], [[grp.cosets.quotient-group]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.homs.correspondence
+  citation: '[[grp.abelian.converse-of-lagrange]], [[grp.homs.correspondence]], [[grp.cosets.quotient-group]],
+    [[grp.cosets.lagrange]].'
+legacy_target: grp.abelian.intermediate-subgroups
+references:
+- grp.abelian.converse-of-lagrange
+- grp.cosets.lagrange
+- grp.cosets.quotient-group
+- grp.homs.correspondence
+annotations:
+  uses_note:
+  - '[[grp.abelian.converse-of-lagrange]], [[grp.homs.correspondence]], [[grp.cosets.quotient-group]],
+    [[grp.cosets.lagrange]].'
+  packaging:
+  - Direct.

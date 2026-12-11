@@ -1,0 +1,20 @@
+id: grp.products.central-automorphisms-of-product
+kind: statement
+cluster: products
+status: draft
+body: |-
+  **Theorem (central automorphisms of a product).** Let $f : H \to Z(G)$ be a homomorphism into the centre of $G$. Then
+
+  $$\varphi_f(g, h) = (g\, f(h),\ h)$$
+
+  is an automorphism of $G \times H$. The set $\operatorname{Hom}(H, Z(G))$ is an abelian group under $(f f')(h) = f(h) f'(h)$, and $f \mapsto \varphi_f$ is an injective homomorphism $\operatorname{Hom}(H, Z(G)) \to \operatorname{Aut}(G \times H)$. Each $\varphi_f$ is the identity on $G \times 1$ and carries $1 \times H$ onto the graph $\lbrace (f(h), h) : h \in H \rbrace$; so $\varphi_f$ lies in the image of $\operatorname{Aut}(G) \times \operatorname{Aut}(H)$ only when $f$ is trivial. In the same way each homomorphism $k : G \to Z(H)$ gives the automorphism $(g, h) \mapsto (g,\ k(g)\, h)$.
+source:
+  path: lessons/groups/products/04-homs-and-automorphisms-of-products.md
+  first: 225
+  last: 231
+references: []
+relations:
+- relation: specialises
+  target: grp.series.central-automorphism
+  reason: The automorphism (g, h) -> (g f(h), h) is x -> x z(x) for the homomorphism z(g, h) = (f(h),
+    e) from G x H into its centre.

@@ -1,0 +1,17 @@
+id: grp.sylow.false-prime-power-in-place-of-prime.witness
+kind: witness
+cluster: sylow
+status: draft
+body: |-
+  For $d = 4$: the group $D_4$ has order $8 = 4 \cdot 2$, and it has three subgroups of order $4$, one cyclic and two copies of $V_4$. Each is normal, having index $2$, so no two are conjugate; they are not all isomorphic; and their number $3$ is not $1$ modulo $4$. So conjugacy and the congruence both fail. Existence fails as well, for $d = 6$: $A_4$ has order $12 = 6 \cdot 2$ and no subgroup of order $6$ ([[grp.permutations.a4-no-subgroup-of-order-6]]). No group of order less than $8$ is a witness for $d = 4$: a witness has order divisible by $4$ but not a power of $4$, and the orders below $8$ divisible by $4$ are only $4$ itself.
+
+  *Where the argument fails.* The fixed-point congruence [[grp.actions.fixed-point-congruence]] is a statement about groups of prime power order: an orbit of such a group has size $1$ or a multiple of $p$. An orbit of a group of order $6$ can have size $2$ or $3$, and then nothing is learnt modulo $6$. For sets of primes in place of one prime, the right hypothesis is solvability ([[grp.solvable.hall-existence]]).
+source:
+  path: lessons/groups/sylow/03-conjugacy-and-counting.md
+  first: 552
+  last: 560
+refutes: grp.sylow.false-prime-power-in-place-of-prime
+references:
+- grp.actions.fixed-point-congruence
+- grp.permutations.a4-no-subgroup-of-order-6
+- grp.solvable.hall-existence

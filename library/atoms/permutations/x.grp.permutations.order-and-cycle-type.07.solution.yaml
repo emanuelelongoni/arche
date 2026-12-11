@@ -1,0 +1,32 @@
+id: x.grp.permutations.order-and-cycle-type.07.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answer.** $30$, attained by $(1\,2\,3\,4\,5)(6\,7\,8)(9\,10)$.
+
+  By [[grp.permutations.order-from-cycle-type]] the orders of elements of $S_{10}$ are the lcms of the partitions of $10$. Three changes to a partition keep the lcm and do not increase the sum.
+
+  1. A part $\ell = ab$ with $a, b \ge 2$ coprime may be replaced by the two parts $a$ and $b$: the lcm is unchanged because $\operatorname{lcm}(a, b) = ab$, and $a + b \le ab$ since $ab - a - b = (a-1)(b-1) - 1 \ge 0$.
+  2. Of two parts $p^s$ and $p^t$ with $s \le t$, powers of the same prime, the smaller may be dropped, since $p^s$ divides $p^t$.
+  3. Parts equal to $1$ may be dropped.
+
+  Repeating these until none applies (each change lowers the sum or splits a part into smaller ones, so this stops) leaves a set of powers of distinct primes, with sum at most $10$ and the same lcm, which is their product. So the largest order is the largest product of powers of distinct primes with sum at most $10$.
+
+  The prime powers at most $10$ are $2, 4, 8$; $3, 9$; $5$; $7$. A set containing $7$ has room for at most $3$ more, giving at most $7 \cdot 3 = 21$. Without $7$, a set containing $5$ leaves room $5$ for a power of $2$ and a power of $3$: the best are $2 + 3$ (product $30$), $4$ alone ($20$) or $3$ alone ($15$). Without $5$ and $7$ the products are at most $8$, $9$ or $4 \cdot 3 = 12$. So the largest is $5 \cdot 3 \cdot 2 = 30$.
+source:
+  path: lessons/groups/permutations/02-order-and-cycle-type.md
+  first: 541
+  last: 564
+solves: x.grp.permutations.order-and-cycle-type.07
+techniques: []
+references:
+- grp.permutations.landau-function
+- grp.permutations.order-from-cycle-type
+annotations:
+  technique_note:
+  - None from the registry. The solution reduces a partition to powers of distinct primes without changing
+    its lcm, then searches the few that remain; the reduction is not yet a registered technique.
+  related_uses:
+  - The same reduction computes every value of [[grp.permutations.landau-function]], and Exercise 6 uses
+    its first step. Exercise 15 contrasts the largest order with the exponent of $S_n$.

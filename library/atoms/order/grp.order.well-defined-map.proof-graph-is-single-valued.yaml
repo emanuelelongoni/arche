@@ -1,0 +1,53 @@
+id: grp.order.well-defined-map.proof-graph-is-single-valued
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof A of the theorem on maps on classes: the graph is single-valued.**
+
+  *Idea.* Whatever $\bar f$ is, its graph must be the set of pairs $([x], f(x))$. That set is always total, and it is single-valued exactly when $f$ is constant on classes. No representative is ever chosen.
+
+  Let
+
+  $$\Gamma = \lbrace ([x], f(x)) : x \in X \rbrace \subseteq (X/{\sim}) \times Y ,$$
+
+  a relation from $X/{\sim}$ to $Y$ ([[grp.order.binary-relation]]). A map from $X/{\sim}$ to $Y$ is a relation that is total and single-valued.
+
+  *$\Gamma$ is total.* Every class is $[x]$ for some $x \in X$, and $([x], f(x)) \in \Gamma$.
+
+  *$\Gamma$ is single-valued exactly when $f$ is constant on classes.* Two pairs $([x], f(x))$ and $([x'], f(x'))$ of $\Gamma$ have the same first entry when $[x] = [x']$, that is, by [[grp.order.classes-equal-or-disjoint]], when $x \sim x'$. So $\Gamma$ is single-valued if and only if $x \sim x'$ implies $f(x) = f(x')$.
+
+  *Every candidate has graph $\Gamma$.* Suppose $g : X/{\sim} \to Y$ is any map with $g \circ \pi = f$. For each $x$ its graph contains $([x], g([x])) = ([x], f(x))$, so it contains $\Gamma$. The graph of $g$ and $\Gamma$ are both total, and the graph of $g$ is single-valued; a single-valued relation that contains a total one on the same domain equals it, because for each class $C$ the one pair of the graph of $g$ with first entry $C$ must be the pair of $\Gamma$ with first entry $C$. So the graph of $g$ is $\Gamma$.
+
+  Statement 1 follows: if $f$ is constant on classes, $\Gamma$ is the graph of a map $\bar f$ with $\bar f([x]) = f(x)$; if some $\bar f$ with $\bar f \circ \pi = f$ exists, its graph is $\Gamma$, so $\Gamma$ is single-valued and $f$ is constant on classes. Uniqueness in statement 2 is the last paragraph: there is only one relation $\Gamma$. The image of $\bar f$ is the set of second entries of $\Gamma$, which is $f(X)$; so $\bar f$ is surjective exactly when $f$ is.
+
+  For statement 3, $\bar f([x]) = \bar f([y])$ says $f(x) = f(y)$, and $[x] = [y]$ says $x \sim y$. So $\bar f$ is injective exactly when $f(x) = f(y)$ implies $x \sim y$. Since $f$ is constant on classes, $x \sim y$ already implies $f(x) = f(y)$; so $\bar f$ is injective exactly when the two relations $\sim$ and $\equiv_f$ coincide. $\blacksquare$
+source:
+  path: lessons/groups/order/03-well-defined-map.md
+  first: 161
+  last: 184
+cited_uses:
+- atom: grp.order.binary-relation
+  citation: '[[grp.order.binary-relation]], [[grp.order.classes-equal-or-disjoint]], [[grp.order.quotient-set]],
+    [[grp.order.kernel-of-a-map]].'
+- atom: grp.order.classes-equal-or-disjoint
+  citation: '[[grp.order.binary-relation]], [[grp.order.classes-equal-or-disjoint]], [[grp.order.quotient-set]],
+    [[grp.order.kernel-of-a-map]].'
+- atom: grp.order.kernel-of-a-map
+  citation: '[[grp.order.binary-relation]], [[grp.order.classes-equal-or-disjoint]], [[grp.order.quotient-set]],
+    [[grp.order.kernel-of-a-map]].'
+- atom: grp.order.quotient-set
+  citation: '[[grp.order.binary-relation]], [[grp.order.classes-equal-or-disjoint]], [[grp.order.quotient-set]],
+    [[grp.order.kernel-of-a-map]].'
+legacy_target: grp.order.well-defined-map
+references:
+- grp.order.binary-relation
+- grp.order.classes-equal-or-disjoint
+- grp.order.kernel-of-a-map
+- grp.order.quotient-set
+annotations:
+  uses_note:
+  - '[[grp.order.binary-relation]], [[grp.order.classes-equal-or-disjoint]], [[grp.order.quotient-set]],
+    [[grp.order.kernel-of-a-map]].'
+  packaging:
+  - 'Direct: the map is built as a set of pairs, and its existence is a property of that set.'

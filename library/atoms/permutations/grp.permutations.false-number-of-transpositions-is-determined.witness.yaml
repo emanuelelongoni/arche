@@ -1,0 +1,16 @@
+id: grp.permutations.false-number-of-transpositions-is-determined.witness
+kind: witness
+cluster: permutations
+status: draft
+body: |-
+  In $S_3$, $(1\,2\,3) = (1\,3)(1\,2) = (1\,2)(2\,3) = (2\,3)(1\,2)(2\,3)(1\,2)$: two factors, two factors, four factors.
+
+  *Where the argument fails.* The count $n - c(\sigma)$ is the least number of factors ([[grp.permutations.minimal-transposition-length]]), not the only one. Factorisations can be lengthened, for example by inserting $\tau\tau = e$. Only the parity of the number of factors is determined. That is the theorem of the next lesson ([[grp.permutations.sign]]), and it needs an argument this lesson does not give.
+source:
+  path: lessons/groups/permutations/04-generators-of-sn.md
+  first: 430
+  last: 438
+refutes: grp.permutations.false-number-of-transpositions-is-determined
+references:
+- grp.permutations.minimal-transposition-length
+- grp.permutations.sign

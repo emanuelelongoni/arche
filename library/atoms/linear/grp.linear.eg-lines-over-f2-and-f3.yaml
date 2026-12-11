@@ -1,0 +1,27 @@
+id: grp.linear.eg-lines-over-f2-and-f3
+kind: example
+cluster: linear
+status: draft
+body: |-
+  **Example (the lines over $\mathbb{F}_2$ and $\mathbb{F}_3$).**
+
+  *Over $\mathbb{F}_2$.* $P^1(\mathbb{F}_2) = \lbrace 0, 1, \infty \rbrace$, and $Z$ is trivial, so $PGL_2(\mathbb{F}_2) = GL_2(\mathbb{F}_2)$, of order $6 = 3 \cdot 2 \cdot 1$. By sharp $3$-transitivity each of the six permutations of the three points comes from exactly one matrix, which is the isomorphism $GL_2(\mathbb{F}_2) \cong S_3$ of [[grp.linear.eg-gl2-f2-is-s3]] seen on lines instead of vectors (over $\mathbb{F}_2$ each line has one non-zero vector). The three transpositions are $z \mapsto z + 1$ (fixing $\infty$), $z \mapsto 1/z$ (fixing $1$) and $z \mapsto z/(z + 1)$ (fixing $0$); the two $3$-cycles are $z \mapsto 1/(z+1)$ and $z \mapsto (z + 1)/z$.
+
+  *Over $\mathbb{F}_3$.* The $24$ elements of $PGL_2(\mathbb{F}_3)$ are the $24$ permutations of $0, 1, 2, \infty$ (the pair). Sorting them by the number of points they fix, using [[grp.linear.fixed-points-of-mobius-maps]] and [[grp.linear.stabilisers-on-the-line]]:
+
+  | fixed points | how many | maps (one of each kind) | permutations |
+  |---|---|---|---|
+  | $4$ | $1$ | identity | identity |
+  | $2$ | $6$ | $z \mapsto 2z$: fixes $0, \infty$ | transpositions |
+  | $1$ | $8$ | $z \mapsto z + 1$: fixes $\infty$ | $3$-cycles |
+  | $0$ | $9$ | $z \mapsto 2/z$, $z \mapsto (z + 1)/(2z + 1)$ | $3$ double transpositions, $6$ four-cycles |
+
+  The six elements fixing two points are one for each of the six pairs of points, the conjugates of $z \mapsto 2z$. The eight fixing one point are two for each point, the conjugates of $z \mapsto z \pm 1$. The map $z \mapsto 2/z$ is $(0\ \infty)(1\ 2)$, and $z \mapsto (z+1)/(2z+1)$ is $(0\ 1\ \infty\ 2)$.
+source:
+  path: lessons/groups/linear/06-projective-line.md
+  first: 349
+  last: 364
+references:
+- grp.linear.eg-gl2-f2-is-s3
+- grp.linear.fixed-points-of-mobius-maps
+- grp.linear.stabilisers-on-the-line

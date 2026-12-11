@@ -1,0 +1,32 @@
+id: x.grp.linear.transvections.07.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  By [[grp.linear.transvections-conjugate]], part 3, the classes correspond to $F^\ast/(F^\ast)^2$, and by [[grp.linear.conjugacy-of-transvections]], part 2, $E_{12}(1)$ and $E_{12}(-1)$ are conjugate exactly when $-1$ is a square.
+
+  - $\mathbb{F}_7$: $2$ classes ($q$ odd). The squares of $\mathbb{F}_7^\ast$ are $1, 4, 2$ ($1^2, 2^2, 3^2$), and $-1 = 6$ is not among them: not conjugate.
+  - $\mathbb{F}_8$: $1$ class ($q$ even); conjugate (and $-1 = 1$ anyway).
+  - $\mathbb{F}_{13}$: $2$ classes. $5^2 = 25 = -1$: conjugate.
+  - $\mathbb{R}$: the squares of $\mathbb{R}^\ast$ are the positive reals, of index $2$; $2$ classes, those of $E_{12}(1)$ and $E_{12}(-1)$, which are not conjugate.
+  - $\mathbb{C}$: every complex number is a square; $1$ class; conjugate.
+  - $\mathbb{Q}$: infinitely many classes. For distinct primes $\ell, \ell'$, the quotient $\ell/\ell'$ is not a rational square (in $(x/y)^2 = \ell/\ell'$ with $x, y$ coprime integers, $x^2 \ell' = y^2 \ell$, and $\ell$ divides $x^2 \ell'$, hence $x$, and then $\ell^2$ divides $y^2 \ell$, so $\ell$ divides $y$, a contradiction); so the $E_{12}(\ell)$ for the infinitely many primes $\ell$ lie in distinct classes. $-1$ is not a rational square: not conjugate.
+source:
+  path: lessons/groups/linear/04-transvections.md
+  first: 621
+  last: 641
+solves: x.grp.linear.transvections.07
+techniques: []
+references:
+- grp.linear.conjugacy-of-transvections
+- grp.linear.false-transvections-conjugate-in-sl2
+- grp.linear.psl-inside-pgl
+- grp.linear.transvections-conjugate
+- x.grp.linear.centres-and-projective-groups.08
+annotations:
+  technique_note:
+  - None from the registry. The theorem is applied and the group of squares is found in each field.
+  related_uses:
+  - '[[x.grp.linear.centres-and-projective-groups.08]], where $\mathbb{R}^\ast/(\mathbb{R}^\ast)^2$ and
+    $\mathbb{Q}^\ast/(\mathbb{Q}^\ast)^2$ appear for $PSL_2$ inside $PGL_2$; [[grp.linear.psl-inside-pgl]];
+    [[grp.linear.false-transvections-conjugate-in-sl2]].'

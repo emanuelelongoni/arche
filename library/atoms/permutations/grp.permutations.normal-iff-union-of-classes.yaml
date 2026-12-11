@@ -1,0 +1,20 @@
+id: grp.permutations.normal-iff-union-of-classes
+kind: statement
+cluster: permutations
+status: draft
+body: |-
+  **Theorem (normal means a union of classes).** Let $G$ be a group and $H \le G$. Then $H \trianglelefteq G$ if and only if $H$ is a union of conjugacy classes of $G$. If $G$ is finite and $H \trianglelefteq G$, then $|H|$ is the sum of the sizes of the classes contained in $H$; one of them is $\lbrace e \rbrace$, of size $1$; and the sum divides $|G|$.
+
+  The forward half and the count are [[grp.cosets.normal-union-of-classes]]. The converse needs $H$ to be a subgroup: a union of classes containing $e$, of a size that divides $|G|$, need not be a subgroup ([[grp.permutations.false-union-of-classes-of-right-size-is-a-subgroup]]). In practice the theorem lists candidates, and each candidate must still be tested.
+source:
+  path: lessons/groups/permutations/09-s4-and-a4.md
+  first: 182
+  last: 186
+references:
+- grp.cosets.normal-union-of-classes
+- grp.permutations.false-union-of-classes-of-right-size-is-a-subgroup
+relations:
+- relation: uses
+  target: grp.cosets.normal-union-of-classes
+  reason: The forward half and the count are that theorem; the lesson adds the converse for subgroups,
+    which the lists of normal subgroups use to confirm each candidate.

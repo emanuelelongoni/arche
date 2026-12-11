@@ -1,0 +1,15 @@
+id: grp.permutations.false-normal-subgroup-contains-all-elements-of-order-p.witness
+kind: witness
+cluster: permutations
+status: draft
+body: |-
+  In the Klein four-group $V = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$, which is abelian, the subgroup $N = \lbrace e, (1\,2)(3\,4) \rbrace$ is normal and has order $2$. The prime $2$ divides $|N|$, and $N$ misses the two other elements of order $2$.
+
+  *Where the argument fails.* The condition in [[grp.permutations.orders-in-a-quotient]] is that $p$ does not divide the *index* $[G:N]$. Here the index is $2$. In Proof A of the lemma, the order of the coset $(1\,3)(2\,4)N$ divides $2$ (the order of the element) and divides $2$ (the index), and nothing forces it to be $1$; in fact it is $2$. When $p$ divides $|G|$ exactly once, as $5$ divides $60$, the two conditions "$p$ divides $|N|$" and "$p$ does not divide $[G:N]$" agree, which is why the slip is not visible in Proof C.
+source:
+  path: lessons/groups/permutations/10-a5-simple.md
+  first: 458
+  last: 466
+refutes: grp.permutations.false-normal-subgroup-contains-all-elements-of-order-p
+references:
+- grp.permutations.orders-in-a-quotient

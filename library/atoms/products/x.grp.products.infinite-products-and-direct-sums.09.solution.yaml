@@ -1,0 +1,39 @@
+id: x.grp.products.infinite-products-and-direct-sums.09.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** (a) $\prod_{n} \mathbb{Z}$. (b) $\prod_{n} \mathbb{Z}$. (c) $\bigoplus_{n} \mathbb{Z}$.
+
+  *A preliminary.* For an abelian group $A$, the map $\operatorname{Hom}(\mathbb{Z}, A) \to A$, $\varphi \mapsto \varphi(1)$, is an isomorphism. A homomorphism from $\mathbb{Z}$ is determined by the image of $1$, since $\varphi(m) = m \varphi(1)$; every $a \in A$ occurs, since $m \mapsto ma$ is a homomorphism; and $(\varphi + \psi)(1) = \varphi(1) + \psi(1)$.
+
+  (a) By [[grp.products.coproduct-of-abelian-groups]], $\operatorname{Hom}(\bigoplus_n \mathbb{Z}, \mathbb{Z}) \cong \prod_n \operatorname{Hom}(\mathbb{Z}, \mathbb{Z}) \cong \prod_n \mathbb{Z}$: a homomorphism is given by the arbitrary integer it assigns to each coordinate vector, and these integers need not be eventually $0$.
+
+  (b) By [[grp.products.product-universal-property-family]] a homomorphism $\mathbb{Z} \to \prod_n \mathbb{Z}$ is a family of homomorphisms $\mathbb{Z} \to \mathbb{Z}$, that is, a family of integers; or directly by the preliminary, it is its value at $1$, an element of $\prod_n \mathbb{Z}$.
+
+  (c) By the preliminary, $\operatorname{Hom}(\mathbb{Z}, \bigoplus_n \mathbb{Z}) \cong \bigoplus_n \mathbb{Z}$.
+
+  So the maps out of a sum and the maps into a product are products; the maps from $\mathbb{Z}$ into a sum form a sum. In particular the group of homomorphisms from the countable group $\bigoplus_n \mathbb{Z}$ to $\mathbb{Z}$ is uncountable.
+source:
+  path: lessons/groups/products/06-infinite-products-and-direct-sums.md
+  first: 695
+  last: 720
+solves: x.grp.products.infinite-products-and-direct-sums.09
+techniques:
+- atom: tech.map-into-a-product-by-components
+  citation: '[[tech.map-into-a-product-by-components]]: in (b) a map into the product is given by its
+    components.'
+references:
+- grp.abelian.free-abelian-group
+- grp.products.coproduct-of-abelian-groups
+- grp.products.homs-out-of-product
+- grp.products.product-universal-property-family
+- tech.map-into-a-product-by-components
+annotations:
+  technique_note:
+  - '[[tech.map-into-a-product-by-components]]: in (b) a map into the product is given by its components.'
+  related_uses:
+  - The other mixed case, $\operatorname{Hom}(\prod_n \mathbb{Z}, \mathbb{Z})$, is much harder; a theorem
+    of Specker, not proved or checked here, says it is isomorphic to $\bigoplus_n \mathbb{Z}$. The universal
+    property of free abelian groups is (a) with any index set ([[grp.abelian.free-abelian-group]]); maps
+    out of a finite product are in [[grp.products.homs-out-of-product]].

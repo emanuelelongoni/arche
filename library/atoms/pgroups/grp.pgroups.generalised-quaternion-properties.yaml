@@ -1,0 +1,27 @@
+id: grp.pgroups.generalised-quaternion-properties
+kind: statement
+cluster: pgroups
+status: draft
+body: |-
+  **Theorem (the generalised quaternion groups).** Let $n \ge 3$, let $Q = Q_{2^n}$ with its pair $(x, y)$, and put $N = 2^{n-1}$, $X = \langle x \rangle$ and $z = x^{N/2} = x^{2^{n-2}}$.
+
+  1. *Elements.* The elements outside $X$ are the $x^c y$ with $0 \le c < N$. Each of them has square $z$ and order $4$, and conjugates every element of $X$ to its inverse. The element $z$ is the only involution of $Q$, and it lies in every subgroup of $Q$ other than $\lbrace e \rbrace$.
+  2. *Centre.* $Z(Q) = \lbrace e, z \rbrace$. The quotient $Q/Z(Q)$ is the dihedral group $D_{2^{n-2}}$ of order $2^{n-1}$ if $n \ge 4$, and is $V_4$ if $n = 3$.
+  3. *Subgroups.* Every subgroup of $Q$ is cyclic or generalised quaternion. More exactly, a subgroup $H$ that is not contained in $X$ has $H \cap X = \langle x^d \rangle$ with $d = 2^k$ and $0 \le k \le n - 2$, and for any $x^c y \in H$
+     $$H = \langle x^d \rangle \cup \langle x^d \rangle\, x^c y, \qquad \lvert H \rvert = 2^{n-k} .$$
+     If $k = n - 2$, then $H = \langle x^c y \rangle$ is cyclic of order $4$. If $k \le n - 3$, then $H \cong Q_{2^{n-k}}$.
+  4. *Counting.* For $2 \le m \le n - 1$, $Q$ has exactly $2^{n-m} + 1$ subgroups of order $2^m$: one inside $X$, and the $2^{n-m}$ subgroups $\langle x^d \rangle \cup \langle x^d \rangle x^c y$ with $d = 2^{n-m}$ and $0 \le c < d$. It has one subgroup of each of the orders $1$, $2$ and $2^n$. In all, $Q$ has $2^{n-1} + n - 1$ subgroups.
+  5. *Normal subgroups and quotients.* The normal subgroups of $Q$ are the $n$ subgroups of $X$, the two subgroups $\langle x^2, y \rangle$ and $\langle x^2, xy \rangle$ of index $2$, and $Q$. For $d = 2^k$ with $1 \le k \le n - 2$ the quotient $Q/\langle x^d \rangle$ has order $2d$; it is $V_4$ if $d = 2$ and the dihedral group $D_d$ if $d \ge 4$. Every other quotient of $Q$ by a normal subgroup other than $\lbrace e \rbrace$ has order $1$ or $2$. So no quotient of $Q$ by a non-trivial normal subgroup is cyclic of order greater than $2$, and none is generalised quaternion.
+
+  For $n = 3$ this describes $Q_8$: $x = i$, $y = j$, $z = -1$. The numbers of involutions, the centre and the squares of the outside elements are also in the table of [[grp.pgroups.two-groups-of-maximal-class-data]].
+source:
+  path: lessons/groups/pgroups/12-unique-subgroup-of-order-p.md
+  first: 173
+  last: 185
+references:
+- grp.pgroups.two-groups-of-maximal-class-data
+relations:
+- relation: specialises
+  target: grp.zoo.dicn
+  reason: The generalised quaternion groups are the dicyclic groups of 2-power order; the theorem lists
+    their subgroups and quotients.

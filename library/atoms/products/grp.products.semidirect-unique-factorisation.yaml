@@ -1,0 +1,17 @@
+id: grp.products.semidirect-unique-factorisation
+kind: statement
+cluster: products
+status: draft
+body: |-
+  **Theorem (unique factorisation; the complement is a copy of the quotient).** Let $G = N \rtimes H$.
+
+  1. Every $g \in G$ is $nh$ for exactly one pair $(n, h) \in N \times H$. It is also $h n'$ for exactly one pair, and then $n' = h^{-1} n h$.
+  2. Every coset of $N$ (left and right cosets of $N$ agree) contains exactly one element of $H$. So $H$ is a set of coset representatives, a *transversal*, of $N$ in $G$.
+  3. The map $h \mapsto hN$ is an isomorphism $H \to G/N$, and the map $\pi : G \to H$, $\pi(nh) = h$, is a surjective homomorphism with kernel $N$ that is the identity on $H$. In particular all complements of $N$ are isomorphic to $G/N$, and so to each other.
+
+  The other coordinate, $nh \mapsto n$, is in general not a homomorphism. In Case 2 of the pair it sends $ct$ to $c$, while $(ct)(ct) = c\, c^{-1} t^2 = e$ is sent to $e \ne c^2$.
+source:
+  path: lessons/groups/products/08-internal-semidirect-product.md
+  first: 209
+  last: 217
+references: []

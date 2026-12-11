@@ -1,0 +1,17 @@
+id: grp.actions.false-prime-index-is-normal.witness
+kind: witness
+cluster: actions
+status: draft
+body: |-
+  In $S_3$ let $H = \lbrace e, (1\,2) \rbrace$. Its index is $3$, a prime, and $(1\,3)H(1\,3)^{-1} = \lbrace e, (2\,3) \rbrace \ne H$.
+
+  *Where the argument fails.* Run Proof A with $p = 3$: $[H : N]$ divides $2! = 2$ and divides $|H| = 2$. The prime $2$ is smaller than $3$ and divides $|G| = 6$, so nothing excludes $[H : N] = 2$; and indeed $N = \lbrace e \rbrace$. In Proof B the two cosets other than $H$ may form one orbit of size $2$, and they do.
+
+  The same subgroup refutes a second misreading, with "order" in place of "index": $H$ has order $2$, the smallest prime dividing $|S_3|$, and is not normal. The true statement about order has normality as a hypothesis, not as a conclusion: a normal subgroup whose order is the smallest prime dividing the order of the group lies in the centre. It is proved in the lesson on the class equation ([[grp.actions.class-equation]]).
+source:
+  path: lessons/groups/actions/05-n-factorial.md
+  first: 358
+  last: 368
+refutes: grp.actions.false-prime-index-is-normal
+references:
+- grp.actions.class-equation

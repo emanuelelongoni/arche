@@ -1,0 +1,25 @@
+id: grp.solvable.sylow-systems-exist
+kind: statement
+cluster: solvable
+status: draft
+body: |-
+  **Theorem (Sylow systems).** Let $G$ be a finite group and $P$ the set of primes dividing $|G|$.
+
+  (a) For a complement family $(H_p)_{p \in P}$ put $S_q = \bigcap_{p \in P \setminus \lbrace q \rbrace} H_p$ for $q \in P$. Then $(S_q)$ is a Sylow system, and for every subset $\pi$ of $P$ the product of the $S_q$ with $q \in \pi$, taken in any order, is the Hall $\pi$-subgroup $\bigcap_{p \in P \setminus \pi} H_p$. Conversely, for a Sylow system $(S_q)$ the products $H_p = \prod_{q \in P \setminus \lbrace p \rbrace} S_q$ form a complement family. The two constructions are inverse bijections between complement families and Sylow systems, and they commute with conjugation.
+
+  (b) If $G$ is solvable, $G$ has a Sylow system.
+
+  (c) If $G$ is solvable, any two Sylow systems of $G$ are conjugate, and so are any two complement families.
+
+  Part (a) needs no solvability: a finite group has a Sylow system exactly when it has a $p$-complement for every prime $p$, which by Hall's converse ([[grp.solvable.hall-converse]]) happens exactly when it is solvable.
+source:
+  path: lessons/groups/solvable/08-hall-theorems.md
+  first: 172
+  last: 182
+references:
+- grp.solvable.hall-converse
+relations:
+- relation: uses
+  target: grp.solvable.hall-subgroups-from-p-complements
+  reason: A Sylow system is built by intersecting p-complements, and its products are the Hall subgroups
+    that the theorem on p-complements produces.

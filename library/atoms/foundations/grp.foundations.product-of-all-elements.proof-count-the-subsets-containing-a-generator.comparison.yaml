@@ -1,0 +1,21 @@
+id: grp.foundations.product-of-all-elements.proof-count-the-subsets-containing-a-generator.comparison
+kind: comparison
+cluster: foundations
+status: draft
+body: '**Comparing the two proofs of the product theorem.** Both begin with the pairing $x \leftrightarrow
+  x^{-1}$ and differ in how they treat $T$. Proof A needs nothing about the structure of $T$ beyond its
+  being a subgroup: it pairs a second time, by a translation, and then compares the answers $a^m$ for
+  two choices of $a$. Proof B uses the full description of $T$ and gives more: $|T|$ is a power of $2$,
+  so the number of elements of order $2$ in a finite abelian group is $2^k - 1$, and the product is $e$
+  because an exponent $2^{k-1}$ is even, with no argument by contradiction. Proof A is the one that survives
+  in the abelian cluster ([[grp.abelian.product-of-all-elements-sharp]]), where a third proof computes
+  the product coordinate by coordinate in a decomposition into cyclic groups.'
+source:
+  path: lessons/groups/foundations/15-mixed-sheet.md
+  first: 264
+  last: 284
+source_proof_group:
+- grp.foundations.product-of-all-elements.proof-pair-with-inverse-then-pair-by-translation
+- grp.foundations.product-of-all-elements.proof-count-the-subsets-containing-a-generator
+references:
+- grp.abelian.product-of-all-elements-sharp

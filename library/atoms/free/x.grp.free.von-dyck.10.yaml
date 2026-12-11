@@ -1,0 +1,23 @@
+id: x.grp.free.von-dyck.10
+kind: problem
+cluster: free
+status: draft
+body: |-
+  Put some of these lines in order to prove that $G = \langle a, b \mid a^3, b^2, (ab)^2 \rangle$ is isomorphic to $S_3$. Two lines do not belong.
+
+  - A. The image of $f$ contains $\alpha$ and $\beta$, which generate $S_3$, since the subgroup they generate has order divisible by $3$ and by $2$. So $f$ is onto.
+  - B. Since $a^3$ is a relator, $\bar a$ has order $3$ in $G$, so $G$ has at least six elements.
+  - C. In $G$ the relators give $b a = a^{-1} b^{-1} = a^2 b$, $b^{-1} = b$ and $a^{-1} = a^2$, so every word can be turned into one of the six words $a^i b^j$ with $0 \le i < 3$, $0 \le j < 2$. Hence $G$ has at most six elements.
+  - D. So $f$ maps a set with at most six elements onto a set with six elements; it is therefore a bijection, and $G \cong S_3$.
+  - E. Next, to see that this bound is reached, put $\alpha = (1\,2\,3)$ and $\beta = (1\,2)$ in $S_3$. Then $\alpha^3 = e$, $\beta^2 = e$, and $\alpha\beta = (1\,3)$, whose square is $e$.
+  - F. The kernel of $f$ is the normal closure of the relators, so $f$ is injective.
+  - G. These values satisfy the relators, so there is a homomorphism $f \colon G \to S_3$ with $f(\bar a) = \alpha$ and $f(\bar b) = \beta$.
+source:
+  path: lessons/groups/free/08-von-dyck.md
+  first: 755
+  last: 780
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

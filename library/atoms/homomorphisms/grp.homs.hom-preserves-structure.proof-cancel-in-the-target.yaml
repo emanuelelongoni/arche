@@ -1,0 +1,42 @@
+id: grp.homs.hom-preserves-structure.proof-cancel-in-the-target
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof that a homomorphism preserves the identity, inverses and powers.**
+
+  *Idea.* Apply the product rule to products whose values are already known in $G$ ($ee = e$, and $a a^{-1} = a^{-1} a = e$). For the identity, use an inverse in the target $H$ to cancel; for inverses, read the two equations as saying that $f(a^{-1})$ is a two-sided inverse of $f(a)$.
+
+  *Part 1.* In $G$ we have $e_G e_G = e_G$. Applying $f$ and the product rule, $f(e_G) = f(e_G e_G) = f(e_G)\, f(e_G)$. Multiply both sides on the left by $f(e_G)^{-1}$, which exists because $H$ is a group:
+
+  $$e_H = f(e_G)^{-1} f(e_G) = f(e_G)^{-1} f(e_G) f(e_G) = f(e_G) .$$
+
+  *Part 2.* By the product rule and Part 1, $f(a)\, f(a^{-1}) = f(a a^{-1}) = f(e_G) = e_H$ and $f(a^{-1})\, f(a) = f(a^{-1} a) = f(e_G) = e_H$. So $f(a^{-1})$ is a two-sided inverse of $f(a)$ in $H$; this step uses no inverse of $H$. An element has at most one two-sided inverse: if $y$ and $y'$ are both two-sided inverses of $x$, evaluate the product $y\, x\, y'$ in two ways. Grouping the first two factors gives $e_H\, y' = y'$; grouping the last two gives $y\, e_H = y$. By associativity the two results are equal, so $y = y'$. Hence $f(a^{-1})$ is the inverse of $f(a)$: $f(a^{-1}) = f(a)^{-1}$.
+
+  *Part 3.* First let $k \ge 0$; induct on $k$. For $k = 0$, $f(a^0) = f(e_G) = e_H = f(a)^0$ by Part 1. If $f(a^k) = f(a)^k$, then $f(a^{k+1}) = f(a^k a) = f(a^k)\, f(a) = f(a)^k f(a) = f(a)^{k+1}$. Now let $k = -m$ with $m > 0$. By the definition of negative powers ([[grp.foundations.integer-powers]]), $a^{-m} = (a^{-1})^m$, so by the case already proved and Part 2,
+
+  $$f(a^{-m}) = f\big((a^{-1})^m\big) = f(a^{-1})^m = \big(f(a)^{-1}\big)^m = f(a)^{-m} . \qquad \blacksquare$$
+
+
+  The only place the proof needs $H$ to have inverses is the multiplication by $f(e_G)^{-1}$ in Part 1: Part 2 produces the inverse of $f(a)$ from the inverse of $a$ in $G$, and Part 3 uses only Parts 1 and 2 and associativity. Other routes to Part 1 exist, for instance writing $f(a) = f(e_G a) = f(e_G) f(a)$ and cancelling $f(a)$ on the right, or noting that $f(e_G)$ equals its own square and that in a group only $e$ does ([[grp.foundations.idempotent-is-identity]]). Each of them cancels in $H$, so they are the same idea, and no proof by a different idea is known to the writer. The false statement [[grp.homs.false-monoid-map-preserves-identity]] shows that the cancellation cannot be avoided.
+source:
+  path: lessons/groups/homomorphisms/01-homomorphisms.md
+  first: 174
+  last: 193
+cited_uses:
+- atom: grp.foundations.group
+  citation: '[[grp.foundations.group]], [[grp.foundations.integer-powers]].'
+- atom: grp.foundations.integer-powers
+  citation: '[[grp.foundations.group]], [[grp.foundations.integer-powers]].'
+legacy_target: grp.homs.hom-preserves-structure
+references:
+- grp.foundations.group
+- grp.foundations.idempotent-is-identity
+- grp.foundations.integer-powers
+- grp.homs.false-monoid-map-preserves-identity
+annotations:
+  uses_note:
+  - '[[grp.foundations.group]], [[grp.foundations.integer-powers]].'
+  packaging:
+  - Direct for Parts 1 and 2; Part 3 by induction on $k \ge 0$, then a reduction of negative exponents
+    to positive ones.

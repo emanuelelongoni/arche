@@ -1,0 +1,25 @@
+id: x.grp.abelian.invariant-factors.03.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** $u^{kE/n} = (u^k)^{E/n} = (b^n)^{E/n} = b^E = e$, since $E/n$ is an integer and $b^E = e$ by the definition of the exponent.
+
+  Then $u^{kE/n} = e$ with $|u| = E$ gives $E \mid kE/n$ ([[grp.foundations.order-of-element]]), that is $kE/n = tE$ for an integer $t$, so $k = tn$. And $c^n = b^n u^{-k} = e$ by commutativity.
+source:
+  path: lessons/groups/abelian/07-invariant-factors.md
+  first: 495
+  last: 512
+solves: x.grp.abelian.invariant-factors.03
+techniques: []
+references:
+- grp.abelian.lift-cosets-mod-exponent-element.proof-correct-by-a-power-of-u
+- grp.abelian.roots-in-a-cyclic-subgroup-of-maximal-order
+- grp.foundations.order-of-element
+annotations:
+  technique_note:
+  - None from the registry. The step raises the given equation to the power $E/n$ and applies the definition
+    of the exponent.
+  related_uses:
+  - This is the heart of [[grp.abelian.lift-cosets-mod-exponent-element.proof-correct-by-a-power-of-u]].
+    The same correction of a representative by a power of $u$ appears for $p$-groups in [[grp.abelian.roots-in-a-cyclic-subgroup-of-maximal-order]].

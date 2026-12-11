@@ -1,0 +1,46 @@
+id: x.grp.order.zorn.10.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** (a) False. (b) True. (c) False. (d) False. (e) True. (f) False.
+
+  (a) $\mathbb{Q}$. It is abelian, so every subgroup is normal, and a maximal normal subgroup would be a maximal subgroup; $\mathbb{Q}$ has none ([[grp.order.eg-groups-without-maximal-subgroups]]).
+
+  (b) Let $M$ be a maximal subgroup that is normal. By the correspondence theorem ([[grp.homs.correspondence]]) the subgroups of $G/M$ are the $L/M$ with $M \subseteq L \subseteq G$, so $G/M$ has only the trivial subgroup and itself, and it is non-trivial. By the lemma in [[grp.order.abelian-maximal-subgroup-criterion.proof-simple-abelian-quotient]] it has prime order, and $[G:M] = |G/M|$.
+
+  (c) The Prüfer group $P$ is infinite, and its proper subgroups $P_n$ are finite.
+
+  (d) $\mathbb{Z}$: every non-trivial subgroup $n\mathbb{Z}$, $n \ge 1$, strictly contains $2n\mathbb{Z} \ne \lbrace 0 \rbrace$ (Exercise 3).
+
+  (e) [[grp.order.maximal-normal-subgroup-exists]].
+
+  (f) The trivial group $\lbrace e \rbrace$. Its only subgroup is itself, which is not proper, so the poset of proper subgroups is empty, the hypothesis holds with nothing to check, and there is no maximal subgroup. For non-trivial $G$ the statement is true: $\lbrace e \rbrace$ is proper, so the poset is non-empty, and Zorn's lemma applies.
+source:
+  path: lessons/groups/order/07-zorn.md
+  first: 765
+  last: 797
+solves: x.grp.order.zorn.10
+techniques:
+- atom: tech.look-at-the-smallest-case
+  citation: '[[tech.test-against-infinite-groups]] in (a), (c), (d); [[tech.look-at-the-smallest-case]]
+    in (f).'
+- atom: tech.test-against-infinite-groups
+  citation: '[[tech.test-against-infinite-groups]] in (a), (c), (d); [[tech.look-at-the-smallest-case]]
+    in (f).'
+references:
+- grp.homs.correspondence
+- grp.order.abelian-maximal-subgroup-criterion.proof-simple-abelian-quotient
+- grp.order.eg-groups-without-maximal-subgroups
+- grp.order.false-every-group-has-maximal-subgroup
+- grp.order.false-maximal-normal-is-maximal
+- grp.order.maximal-normal-subgroup-exists
+- grp.zoo.q-and-q-mod-z
+- tech.look-at-the-smallest-case
+- tech.test-against-infinite-groups
+annotations:
+  technique_note:
+  - '[[tech.test-against-infinite-groups]] in (a), (c), (d); [[tech.look-at-the-smallest-case]] in (f).'
+  related_uses:
+  - '[[grp.order.false-every-group-has-maximal-subgroup]]; [[grp.order.false-maximal-normal-is-maximal]];
+    [[grp.zoo.q-and-q-mod-z]].'

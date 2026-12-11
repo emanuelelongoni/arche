@@ -1,0 +1,24 @@
+id: grp.actions.eg-normal-by-core-arithmetic
+kind: example
+cluster: actions
+status: draft
+body: |-
+  **Example (a method: to show that a subgroup is normal, show that it equals its core).** Proof A of [[grp.actions.smallest-prime-index]] is one use of a method that works more widely. To prove that a subgroup $H$ of finite index $n$ is normal:
+
+  1. let $N$ be the core of $H$, so that $H$ is normal exactly when $[H : N] = 1$;
+  2. record that $[H : N]$ divides $(n-1)!$ (part 3 of [[grp.actions.n-factorial]]);
+  3. record that $[H : N]$ divides $|H|$, when $H$ is finite (Lagrange's theorem);
+  4. use arithmetic on $|G|$ to show that the only number satisfying 2 and 3 is $1$.
+
+  *An instance where $n$ is not prime.* Let $G$ be a group of order $140 = 4 \cdot 35$ and $H$ a subgroup of order $35$. Then $n = 4$, so $[H : N]$ divides $3! = 6$ and divides $35$. As $\gcd(6, 35) = 1$, $[H : N] = 1$ and $H$ is normal. The theorem on smallest prime index does not apply here, since $4$ is not a prime; the method does. (One group of this kind is $D_{70}$, where the rotations through even multiples of the smallest angle form a subgroup of order $35$.)
+
+  *An instance where the method gives nothing.* In $S_3$ a subgroup $H$ of order $2$ has index $3$, and steps 2 and 3 say only that $[H : N]$ divides $\gcd(2!, 2) = 2$. That leaves $[H : N] = 2$ possible, and it is what happens: see the first false statement below.
+
+  When the arithmetic does not reach $1$ it still bounds $[H : N]$, and so bounds the order of a normal subgroup inside $H$ from below (Exercise 7).
+source:
+  path: lessons/groups/actions/05-n-factorial.md
+  first: 331
+  last: 344
+references:
+- grp.actions.n-factorial
+- grp.actions.smallest-prime-index

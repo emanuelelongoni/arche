@@ -1,0 +1,40 @@
+id: grp.free.eg-folding-two-loops
+kind: example
+cluster: free
+status: draft
+body: |-
+  **Example (the core of $\langle ab,\ a^2b^{-1} \rangle$ by folding, and what it tells).** Let $H = \langle ab, a^2b^{-1} \rangle \le F(a, b)$.
+
+  *The wedge.* The closed walk reading $ab$ passes through a new vertex $p$; the one reading $a\,a\,b^{-1}$ through new vertices $q, r$, and its last letter $b^{-1}$ is read backwards along an edge from $1$ to $r$. So the wedge has the vertices $1, p, q, r$ and the five edges
+
+  $$1 \xrightarrow{a} p, \quad p \xrightarrow{b} 1, \qquad 1 \xrightarrow{a} q, \quad q \xrightarrow{a} r, \quad 1 \xrightarrow{b} r .$$
+
+  *Folding.* Two edges labelled $a$ start at $1$. Fold the second onto the first: delete $1 \xrightarrow{a} q$ and identify $q$ with $p$. The graph now has the vertices $1, p, r$ and the four edges
+
+  $$1 \xrightarrow{a} p, \quad p \xrightarrow{b} 1, \quad p \xrightarrow{a} r, \quad 1 \xrightarrow{b} r .$$
+
+  At each vertex the edges starting there have different labels, and so have the edges ending there ($r$ is the end of one edge labelled $a$ and one labelled $b$). So the graph is folded, after one fold. By [[grp.free.folding]] it is the core of $H$.
+
+  *Rank and basis.* $4 - 3 + 1 = 2$. With the spanning tree $1 \xrightarrow{a} p$, $p \xrightarrow{a} r$ the tree labels are $\epsilon, a, a^2$, and the two other edges give $g = a \cdot b$ and $g = \epsilon \cdot b \cdot a^{-2}$. So $ab$ and $ba^{-2}$ are a free basis of $H$; the second is the inverse of $a^2b^{-1}$, and replacing a basis element by its inverse gives a basis. So the two given generators are a free basis. (With the spanning tree $p \xrightarrow{b} 1$, $1 \xrightarrow{b} r$ the tree labels are $t_p = b^{-1}$, $t_r = b$ and the basis is $ab$, $b^{-1}ab^{-1}$.)
+
+  *Index.* No edge labelled $a$ starts at $r$. The core is not complete, so $H$ has infinite index.
+
+  *Membership.* Read the reduced word from $1$:
+
+  | word | walk | in $H$? |
+  |---|---|---|
+  | $abab$ | $1, p, 1, p, 1$ | yes |
+  | $ba^{-2}$ | $1, r, p, 1$ | yes |
+  | $ba^{-1}b$ | $1, r, p, 1$ | yes: it is $ba^{-2} \cdot ab$ |
+  | $ab\,a^2b^{-1}$ | $1, p, 1, p, r, 1$ | yes |
+  | $ba$ | $1, r$, then no edge labelled $a$ starts at $r$ | no |
+  | $a^2b$ | $1, p, r$, then no edge labelled $b$ starts at $r$ | no |
+  | $a$ | $1, p$ | no: the walk ends at $p \ne 1$ |
+
+  The two ways of failing are different: the word cannot be read, or it can be read and does not return.
+source:
+  path: lessons/groups/free/14-schreier-index-formula.md
+  first: 723
+  last: 753
+references:
+- grp.free.folding

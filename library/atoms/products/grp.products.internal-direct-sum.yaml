@@ -1,0 +1,41 @@
+id: grp.products.internal-direct-sum
+kind: statement
+cluster: products
+status: draft
+body: |-
+  **Definition and theorem (internal direct sum).** Let $(H_i)_{i \in I}$ be a family of subgroups of a group $G$, with $I$ any set. As in [[grp.products.independent-family]], the family *commutes elementwise* if $hk = kh$ whenever $h \in H_i$, $k \in H_j$ and $i \neq j$; it is a *normal family* if every $H_i$ is normal in $G$; and it is *independent* if $H_j \cap \langle H_i : i \neq j \rangle = \lbrace e \rbrace$ for every $j$. The group $G$ is the *internal direct product*, or *internal direct sum*, of the family if
+
+  - (N) every $H_i$ is normal in $G$,
+  - (G) $G = \langle \bigcup_{i \in I} H_i \rangle$, and
+  - (I) the family is independent.
+
+  A *reduced expression* of $g \in G$ is a finite set $F \subseteq I$ together with elements $h_i \in H_i$, $h_i \neq e$, for $i \in F$, such that $g$ is the product of the $h_i$, $i \in F$, in some order. (For $g = e$ the empty set, with the empty product, is a reduced expression.)
+
+  Suppose $G$ is the internal direct sum of $(H_i)_{i \in I}$. Then:
+
+  - (a) the family commutes elementwise, so a product of elements of distinct members is the same in every order;
+  - (b) every $g \in G$ has exactly one reduced expression: the finite set $F$ and the elements $h_i$ are determined by $g$;
+  - (c) the map $\mu : \bigoplus_{i \in I} H_i \to G$, $\mu(f) = \prod_{i \in \operatorname{supp} f} f(i)$, is an isomorphism, and $\mu \circ \iota_i$ is the inclusion of $H_i$ in $G$.
+
+  Conversely,
+
+  - (d) if a family of subgroups of $G$ commutes elementwise and every element of $G$ has exactly one reduced expression, then $G$ is the internal direct sum of the family.
+
+  For finite $I$ this is [[grp.products.internal-product-of-many]]. Statement (c) is the reason for the name: $G$ is a copy of the restricted product, not of the full product, because a reduced expression has only finitely many factors.
+source:
+  path: lessons/groups/products/06-infinite-products-and-direct-sums.md
+  first: 210
+  last: 230
+references:
+- grp.products.independent-family
+- grp.products.internal-product-of-many
+relations:
+- relation: generalises
+  target: grp.products.internal-product-of-many
+  reason: The same criterion (normal, independent, generating) for a family of any size gives the internal
+    direct sum, isomorphic to the restricted product.
+- relation: generalises
+  target: grp.products.internal-product-of-many
+  reason: For a finite index set the internal direct sum is the internal direct product of finitely many
+    factors, and the restricted product is the full product; Proof A reduces the general case to this
+    one.

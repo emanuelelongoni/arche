@@ -1,0 +1,41 @@
+id: x.tech.ask-for-the-converse.07.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* This is a computation, and no theorem is waiting for its converse. What is needed is the criterion found in Problem 3 for an $S_5$-class not to split, and the size of a class as the index of a centraliser.
+
+  **Answer.** $1, 15, 20, 12, 12$. The element $(1\,2\,3\,4\,5)$ is conjugate to its inverse in $A_5$ and not to its square.
+
+  The even permutations of $5$ points have cycle types $1^5$, $(2, 2, 1)$, $(3, 1, 1)$ and $(5)$, with $1$, $15$, $20$ and $24$ elements: $15$ because a pair of disjoint transpositions is determined by its fixed point ($5$ choices) and a pairing of the other four points ($3$ choices); $20 = 5 \cdot 4 \cdot 3 / 3$; $24 = 4!$.
+
+  - $(1\,2)(3\,4)$ commutes with the odd permutation $(1\,2)$, and $(1\,2\,3)$ with the odd permutation $(4\,5)$; by Problem 3 these two classes do not split, and have $15$ and $20$ elements in $A_5$.
+  - $x = (1\,2\,3\,4\,5)$ has $24$ conjugates in $S_5$, so its centraliser in $S_5$ has $120 / 24 = 5$ elements ([[grp.actions.orbit-stabiliser-finite-count]]); it contains the five powers of $x$, so it is $\langle x \rangle$, all of whose elements are even. The centraliser of $x$ in $A_5$ is therefore also $\langle x \rangle$, and the class of $x$ in $A_5$ has $60/5 = 12$ elements. So the $24$ five-cycles form two classes of $12$.
+
+  The sizes add up: $1 + 15 + 20 + 12 + 12 = 60$.
+
+  *Inverse and square.* Conjugating $x$ by a permutation $g$ relabels its entries: $g x g^{-1} = (g(1)\ g(2)\ g(3)\ g(4)\ g(5))$. With $g = (2\,5)(3\,4)$ this gives $(1\,5\,4\,3\,2) = x^{-1}$, and $g$ is even; so $x$ and $x^{-1}$ are conjugate in $A_5$. With $g = (2\,3\,5\,4)$ it gives $(1\,3\,5\,2\,4) = x^2$, but this $g$ is odd. Any $h \in S_5$ with $h x h^{-1} = x^2 = g x g^{-1}$ has $g^{-1} h$ in the centraliser $\langle x \rangle$ of $x$, so $h = g c$ with $c$ even, and $h$ is odd. So no element of $A_5$ carries $x$ to $x^2$.
+source:
+  path: lessons/techniques/ask-for-the-converse.md
+  first: 359
+  last: 383
+solves: x.tech.ask-for-the-converse.07
+techniques:
+- atom: tech.conjugate-by-relabelling
+  citation: '[[tech.conjugate-by-relabelling]] for the conjugator of $x$ and $x^{-1}$; otherwise none
+    from the registry: the class sizes come from the orbit–stabiliser theorem for the action by conjugation
+    and the criterion of Problem 3.'
+references:
+- grp.actions.orbit-stabiliser-finite-count
+- grp.permutations.a5-simple
+- grp.permutations.class-splitting-in-an
+- grp.zoo.a5
+- tech.conjugate-by-relabelling
+annotations:
+  technique_note:
+  - '[[tech.conjugate-by-relabelling]] for the conjugator of $x$ and $x^{-1}$; otherwise none from the
+    registry: the class sizes come from the orbit–stabiliser theorem for the action by conjugation and
+    the criterion of Problem 3.'
+  related_uses:
+  - '[[grp.permutations.class-splitting-in-an]], the general statement; [[grp.permutations.a5-simple]],
+    which uses these class sizes; [[grp.zoo.a5]].'

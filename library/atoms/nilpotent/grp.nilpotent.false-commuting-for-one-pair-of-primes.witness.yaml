@@ -1,0 +1,15 @@
+id: grp.nilpotent.false-commuting-for-one-pair-of-primes.witness
+kind: witness
+cluster: nilpotent
+status: draft
+body: |-
+  $G = S_3 \times C_5$, of order $30$. The elements of order $5$ are the pairs $(e, c)$ with $c \ne e$, which are central; so for the pairs of primes $2, 5$ and $3, 5$ every element of the one order commutes with every element of the other. But $G$ is not nilpotent: $((1\,2), e)$ and $((1\,2\,3), e)$ have orders $2$ and $3$ and do not commute.
+
+  *Where the argument fails.* Step 8 of [[grp.nilpotent.finite-characterisation.proof-cycle-through-sylow-normalisers]] needs every Sylow subgroup to commute with every Sylow subgroup for each other prime; here the Sylow $2$- and $3$-subgroups do not. Asking only for elements of prime order is not enough either, even for all pairs of primes: see Exercise 5.
+source:
+  path: lessons/groups/nilpotent/06-finite-characterisation.md
+  first: 467
+  last: 475
+refutes: grp.nilpotent.false-commuting-for-one-pair-of-primes
+references:
+- grp.nilpotent.finite-characterisation.proof-cycle-through-sylow-normalisers

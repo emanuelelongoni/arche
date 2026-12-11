@@ -1,0 +1,16 @@
+id: grp.permutations.eg-cayley-conjugation-not-faithful
+kind: example
+cluster: permutations
+status: draft
+body: '**Non-example (conjugation is not faithful in general).** Another way for $G$ to permute its own
+  elements is by conjugation: $c(g)(x) = g x g^{-1}$. Each $c(g)$ is a permutation of $G$ with inverse
+  $c(g^{-1})$, and $c(gh)(x) = gh x h^{-1} g^{-1} = c(g)(c(h)(x))$, so $c : G \to \mathrm{Sym}(G)$ is
+  a homomorphism. But $c(g)$ is the identity exactly when $g x g^{-1} = x$ for every $x$, that is, when
+  $g$ lies in the centre $Z(G)$. So the kernel of $c$ is $Z(G)$, and $c$ is faithful exactly when $Z(G)$
+  is trivial: for $S_3$ it is, for $V_4$, $D_4$ and $Q_8$ it is not. Every $c(g)$ fixes $e$, whereas $\lambda(g)$
+  fixes $e$ exactly when $g=e$. Exercise 13 computes the images.'
+source:
+  path: lessons/groups/permutations/07-cayley.md
+  first: 436
+  last: 438
+references: []

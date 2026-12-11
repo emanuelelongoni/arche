@@ -1,0 +1,40 @@
+id: grp.foundations.false-product-of-finite-orders-finite
+kind: refuted-claim
+cluster: foundations
+status: draft
+body: |-
+  **False: "if $a$ and $b$ have finite order, then so does $ab$."**
+
+  *Why it is tempting.* In a finite group it is true, since every element has finite order ([[grp.foundations.finite-group-is-torsion]]); and for commuting $a, b$ it is true, since $(ab)^{|a||b|} = e$.
+
+  *Witness 1 (matrices).* In $GL_2(\mathbb{R})$ let
+
+  $$A = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}, \qquad C = \begin{pmatrix} 0 & 1 \\ -1 & -1 \end{pmatrix} .$$
+
+  $A$ has order $4$ ([[grp.foundations.eg-quarter-turn-and-shear]]). For $C$:
+
+  $$C^2 = \begin{pmatrix} -1 & -1 \\ 1 & 0 \end{pmatrix}, \qquad C^3 = C^2 C = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} ,$$
+
+  and $C, C^2 \ne I$, so $C$ has order $3$. But
+
+  $$AC = \begin{pmatrix} 0 \cdot 0 + (-1)(-1) & 0 \cdot 1 + (-1)(-1) \\ 1 \cdot 0 + 0 \cdot (-1) & 1 \cdot 1 + 0 \cdot (-1) \end{pmatrix} = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} ,$$
+
+  the shear of [[grp.foundations.eg-quarter-turn-and-shear]], which has infinite order. The matrices $A$, $C$ and $AC$ have integer entries and determinant $1$, so the same happens inside $GL_2(\mathbb{Z})$.
+
+  *Witness 2 (the line).* The bijections $s(x) = -x$ and $r(x) = 1 - x$ of the real line, under composition, each have order $2$, and $sr(x) = s(1 - x) = x - 1$, a translation; its $k$-th power is $x \mapsto x - k$, which is the identity only for $k = 0$.
+
+  *At the other extreme,* $|a a^{-1}| = |e| = 1$ whatever $|a|$ is. So nothing in general can be said about $|ab|$ from $|a|$ and $|b|$ alone: Exercise 19 shows that two elements of order $2$ can have a product of any order.
+
+  *Where the argument fails.* The tempting argument raises $ab$ to the power $|a||b|$ and splits $(ab)^{|a||b|}$ as $a^{|a||b|} b^{|a||b|}$; that splitting needs $ab = ba$. Without it the powers of $ab$ are words $abab \cdots ab$ in which the relations $a^4 = e$ and $b^3 = e$ never get a chance to act.
+source:
+  path: lessons/groups/foundations/06-order-of-power.md
+  first: 382
+  last: 406
+references:
+- grp.foundations.eg-quarter-turn-and-shear
+- grp.foundations.finite-group-is-torsion
+relations:
+- relation: contrasts-with
+  target: grp.foundations.order-of-commuting-product
+  reason: Without commuting the order of ab can be anything, even infinite; for commuting a and b it divides
+    lcm(|a|, |b|).

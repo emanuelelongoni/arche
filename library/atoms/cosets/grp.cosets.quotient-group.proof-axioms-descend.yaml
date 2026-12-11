@@ -1,0 +1,57 @@
+id: grp.cosets.quotient-group.proof-axioms-descend
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof A of the theorem on the quotient group: the axioms come down from $G$.**
+
+  *Idea.* Once the operation is well defined, each group axiom for cosets is the same axiom for representatives, read through the map $a \mapsto aN$.
+
+  Since $N$ is normal, [[grp.cosets.coset-multiplication-well-defined]] says that $(aN)(bN) = abN$ does not depend on the representatives $a$ and $b$, so it is an operation on $G/N$.
+
+  *Associativity.* For $a, b, c \in G$: $((aN)(bN))(cN) = (ab)N\,(cN) = ((ab)c)N$ and $(aN)((bN)(cN)) = (aN)\,(bc)N = (a(bc))N$; these are equal because $(ab)c = a(bc)$ in $G$.
+
+  *Identity.* $(eN)(aN) = (ea)N = aN$ and $(aN)(eN) = aN$, so $eN = N$ is an identity.
+
+  *Inverses.* $(a^{-1}N)(aN) = (a^{-1}a)N = N$ and $(aN)(a^{-1}N) = N$, so $a^{-1}N$ is an inverse of $aN$.
+
+  *Powers.* $(aN)^k = a^kN$ holds for $k = 0$ and $k = 1$; if it holds for $k \ge 1$ then $(aN)^{k+1} = (a^kN)(aN) = a^{k+1}N$; and $(aN)^{-k} = ((aN)^{k})^{-1} = (a^kN)^{-1} = a^{-k}N$ by the rule for inverses.
+
+  *Part 1, the set product.* This is Proof B below; Proof A does not need it.
+
+  *Part 3.* The elements of $G/N$ are the left cosets of $N$, and their number is $[G:N]$ by definition ([[grp.cosets.index]]). If $G$ is finite, Lagrange's theorem ([[grp.cosets.lagrange]]) gives $[G:N] = |G|/|N|$.
+
+  *Part 4.* This is [[grp.cosets.coset-equality]]: $aN = bN$ if and only if $a^{-1}b \in N$, and $a^{-1}b = n$ with $n \in N$ is the same as $b = an$. Taking $a = e$: $N = bN$ exactly when $b \in N$. $\blacksquare$
+source:
+  path: lessons/groups/cosets/11-quotient-group.md
+  first: 270
+  last: 293
+cited_uses:
+- atom: grp.cosets.coset-equality
+  citation: '[[grp.cosets.coset-multiplication-well-defined]], [[grp.foundations.group]], [[grp.cosets.index]],
+    [[grp.cosets.lagrange]], [[grp.cosets.coset-equality]].'
+- atom: grp.cosets.coset-multiplication-well-defined
+  citation: '[[grp.cosets.coset-multiplication-well-defined]], [[grp.foundations.group]], [[grp.cosets.index]],
+    [[grp.cosets.lagrange]], [[grp.cosets.coset-equality]].'
+- atom: grp.cosets.index
+  citation: '[[grp.cosets.coset-multiplication-well-defined]], [[grp.foundations.group]], [[grp.cosets.index]],
+    [[grp.cosets.lagrange]], [[grp.cosets.coset-equality]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.cosets.coset-multiplication-well-defined]], [[grp.foundations.group]], [[grp.cosets.index]],
+    [[grp.cosets.lagrange]], [[grp.cosets.coset-equality]].'
+- atom: grp.foundations.group
+  citation: '[[grp.cosets.coset-multiplication-well-defined]], [[grp.foundations.group]], [[grp.cosets.index]],
+    [[grp.cosets.lagrange]], [[grp.cosets.coset-equality]].'
+legacy_target: grp.cosets.quotient-group
+references:
+- grp.cosets.coset-equality
+- grp.cosets.coset-multiplication-well-defined
+- grp.cosets.index
+- grp.cosets.lagrange
+- grp.foundations.group
+annotations:
+  uses_note:
+  - '[[grp.cosets.coset-multiplication-well-defined]], [[grp.foundations.group]], [[grp.cosets.index]],
+    [[grp.cosets.lagrange]], [[grp.cosets.coset-equality]].'
+  packaging:
+  - 'Direct: the axioms checked one by one; induction on $k$ for powers.'

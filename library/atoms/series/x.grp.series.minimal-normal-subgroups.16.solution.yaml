@@ -1,0 +1,36 @@
+id: x.grp.series.minimal-normal-subgroups.16.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  (a) $E$ is abelian, so its minimal normal subgroups are its subgroups of order $p$, and there are $p + 1$ of them ([[grp.series.false-normal-subgroups-of-powers-of-abelian-simple-groups]]). Any two of them generate $E$, so $\operatorname{Soc}(E) = E$.
+
+  (b) Two different subgroups $X$, $Y$ of order $p$ meet only in $e$, since their intersection is a proper subgroup of a group of prime order. They are normal because $E$ is abelian, and $|XY| = p^2$, so $XY = E$ and $E = X \times Y$. Conversely the two factors of a decomposition are different. So the number of ways is the number of sets of two subgroups of order $p$:
+
+  $$\binom{p+1}{2} = \frac{p(p+1)}{2}, \qquad \text{which is } 3,\ 6,\ 15 \text{ for } p = 2, 3, 5 .$$
+
+  (c) One. The factors of an internal direct product are normal subgroups, and the only proper non-trivial normal subgroups of $A_5 \times A_5$ are $A_5 \times 1$ and $1 \times A_5$ ([[grp.series.normal-subgroups-of-products-of-simple-groups]], part 1).
+source:
+  path: lessons/groups/series/08-minimal-normal-subgroups.md
+  first: 978
+  last: 997
+solves: x.grp.series.minimal-normal-subgroups.16
+techniques:
+- atom: tech.do-linear-algebra-over-fp
+  citation: '[[tech.do-linear-algebra-over-fp]]: the decompositions in (b) are the pairs of different
+    lines in a plane over $\mathbb{F}_p$.'
+references:
+- grp.series.false-factors-of-an-abelian-minimal-normal-subgroup-are-permuted
+- grp.series.false-normal-subgroups-of-powers-of-abelian-simple-groups
+- grp.series.krull-remak-schmidt
+- grp.series.normal-subgroups-of-products-of-simple-groups
+- grp.zoo.elementary-abelian-subgroup-count
+- tech.do-linear-algebra-over-fp
+annotations:
+  technique_note:
+  - '[[tech.do-linear-algebra-over-fp]]: the decompositions in (b) are the pairs of different lines in
+    a plane over $\mathbb{F}_p$.'
+  related_uses:
+  - '[[grp.zoo.elementary-abelian-subgroup-count]]; [[grp.series.false-factors-of-an-abelian-minimal-normal-subgroup-are-permuted]];
+    the uniqueness of direct decompositions up to isomorphism, as opposed to uniqueness of the factors
+    as subgroups, is [[grp.series.krull-remak-schmidt]].'

@@ -1,0 +1,32 @@
+id: x.grp.order.closure-operator.12.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** $S_3$: all six subgroups. $D_4$: $D_4$, $\langle r \rangle$, $\lbrace e, r^2, s, r^2 s \rbrace$, $\lbrace e, r^2, rs, r^3 s \rbrace$ and $\lbrace e, r^2 \rbrace$. $Q_8$: $Q_8$, $\langle i \rangle$, $\langle j \rangle$, $\langle k \rangle$ and $\lbrace \pm 1 \rbrace$.
+
+  Since $C_G(A) = \bigcap_{a \in A} C_G(a)$, with $C_G(\varnothing) = G$, the closed sets are $G$ and the intersections of centralisers of single elements. For $x \notin Z(G)$, $C_G(x)$ is a proper subgroup containing $x$ and $Z(G)$.
+
+  $S_3$. $Z(S_3) = \lbrace e \rbrace$. $C((1\,2))$ contains $\langle (1\,2) \rangle$ and is proper, since $(1\,2)$ is not central. A subgroup strictly containing $\langle (1\,2) \rangle$ has order a multiple of $2$, larger than $2$ and dividing $6$ ([[grp.cosets.lagrange]]), so it is $S_3$. So $C((1\,2)) = \langle (1\,2) \rangle$, and likewise for the other transpositions; $C((1\,2\,3))$ contains $A_3$ and is proper, so it is $A_3$. Any two of these four meet in $\lbrace e \rbrace$. With $S_3$, six closed sets, which are all the subgroups.
+
+  $D_4$. $Z(D_4) = \lbrace e, r^2 \rbrace$. For $x \notin Z(D_4)$, $C(x)$ contains $x$ and $r^2$, so it contains $\lbrace e, r^2, x, r^2 x \rbrace$, which has $4$ elements; being proper, it has order $4$ and equals that set. So $C(r) = C(r^3) = \langle r \rangle$, $C(s) = C(r^2 s) = \lbrace e, r^2, s, r^2 s \rbrace$ and $C(rs) = C(r^3 s) = \lbrace e, r^2, rs, r^3 s \rbrace$. Two distinct ones of these meet in $\lbrace e, r^2 \rbrace$. Five closed sets.
+
+  $Q_8$. $Z(Q_8) = \lbrace \pm 1 \rbrace$, since $i$, $j$, $k$ do not commute with each other. $C(\pm i)$ contains $\langle i \rangle$, of order $4$, and is proper, so equals $\langle i \rangle$; likewise for $j$ and $k$. Two distinct ones meet in $\lbrace \pm 1 \rbrace$. Five closed sets.
+
+  In each group the least closed set is the centre, $C_G(G)$.
+source:
+  path: lessons/groups/order/10-closure-operator.md
+  first: 846
+  last: 869
+solves: x.grp.order.closure-operator.12
+techniques: []
+references:
+- grp.cosets.lagrange
+- grp.order.eg-centraliser-reverses-order
+- grp.order.eg-fixed-points-and-stabilisers
+annotations:
+  technique_note:
+  - None from the registry. The closed sets are built as intersections of the centralisers of single elements,
+    each pinned down by Lagrange's theorem.
+  related_uses:
+  - '[[grp.order.eg-centraliser-reverses-order]]; [[grp.order.eg-fixed-points-and-stabilisers]].'

@@ -1,0 +1,29 @@
+id: x.grp.abelian.primary-decomposition.05.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** A, C, B, D, E. Lines F and G do not belong.
+
+  A introduces $q_j$, which every other line uses. C produces the product that B calls "that product". B removes every factor but one, and D names the one left. E finishes.
+
+  F is wrong: $a_j^n = e$ holds for every element of $A$, and says nothing about $a_j$ being $e$. G is wrong: subgroups that pairwise meet only in $e$ need not be independent, as [[grp.abelian.false-pairwise-trivial-intersections]] shows in $C_2 \times C_2$; what is needed is that $a_j$ is not a product of elements from the other components, and that is what the lines A to E prove.
+source:
+  path: lessons/groups/abelian/04-primary-decomposition.md
+  first: 490
+  last: 515
+solves: x.grp.abelian.primary-decomposition.05
+techniques:
+- atom: tech.squeeze-by-coprime-divisibility
+  citation: '[[tech.squeeze-by-coprime-divisibility]].'
+references:
+- grp.abelian.coprime-splitting.proof-count-kernel-and-image
+- grp.abelian.false-pairwise-trivial-intersections
+- grp.sylow.counting
+- tech.squeeze-by-coprime-divisibility
+annotations:
+  technique_note:
+  - '[[tech.squeeze-by-coprime-divisibility]].'
+  related_uses:
+  - The same squeeze shows that $A[m] \cap A[n]$ is trivial in [[grp.abelian.coprime-splitting.proof-count-kernel-and-image]],
+    and that a subgroup of order prime to $p$ meets a $p$-subgroup only in $e$ in [[grp.sylow.counting]].

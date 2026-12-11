@@ -1,0 +1,28 @@
+id: grp.extensions.extension-problem
+kind: definition
+cluster: extensions
+status: draft
+body: |-
+  **Definition (the extension problem).** Given groups $N$ and $Q$, the *extension problem* asks for
+
+  1. the extensions of $N$ by $Q$ up to equivalence, and
+  2. the middle groups of these extensions up to isomorphism.
+
+  Part 2 is the one classification needs; part 1 is the one with structure (for abelian $N$ and a fixed action it is a group, [[grp.extensions.factor-set]]). The two are linked by [[grp.extensions.twisted-classes]] and [[grp.extensions.count-classes-on-a-middle-group]]: pass from classes to orbits of $\operatorname{Aut}(N) \times \operatorname{Aut}(Q)$, then forget which normal subgroup was chosen.
+
+  *Why it is the problem.* Every finite group $G$ has a composition series $\lbrace e \rbrace = G_0 \trianglelefteq G_1 \trianglelefteq \cdots \trianglelefteq G_r = G$, each $G_{j-1}$ normal in $G_j$ with $G_j / G_{j-1}$ simple ([[grp.series.composition-series]]), and by [[grp.series.jordan-holder]] the factors $G_j/G_{j-1}$, counted with multiplicity, depend only on $G$. Each $G_j$ is an extension of $G_{j-1}$ by the simple group $G_j/G_{j-1}$. So every finite group is reached from $\lbrace e \rbrace$ by $r$ extensions, each by a simple group, and classifying the finite groups splits into two tasks: list the finite simple groups, and solve the extension problems. The first task has been completed. The second has no general answer, and the rest of this cluster solves it in the cases where it can be solved.
+source:
+  path: lessons/groups/extensions/01-extension-problem.md
+  first: 172
+  last: 181
+references:
+- grp.extensions.count-classes-on-a-middle-group
+- grp.extensions.factor-set
+- grp.extensions.twisted-classes
+- grp.series.composition-series
+- grp.series.jordan-holder
+relations:
+- relation: uses
+  target: grp.series.jordan-holder
+  reason: A finite group is built from its composition factors by successive extensions, and Jordan–Hölder
+    says which factors, so classification reduces to simple groups plus extension problems.

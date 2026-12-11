@@ -1,0 +1,30 @@
+id: x.grp.cosets.index.10.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  (a) Let $H \le G$ with $[G:H] = n$ finite, and let $g \in G$. Choose $y$ with $y^{n!} = g$. By [[grp.cosets.power-lands-in-finite-index]], applied to $y$, we have $y^{n!} \in H$, that is $g \in H$. So $H = G$. $\blacksquare$
+
+  (b) In $\mathbb{Q}$, written additively, the condition reads: for every $x$ and every $m \ge 1$ some $y$ has $my = x$; take $y = x/m$. So by (a) the only subgroup of finite index is $\mathbb{Q}$ itself, which has index $1$. Two other groups: the non-zero complex numbers under multiplication, since every non-zero complex number has an $m$-th root for each $m$; and $\mathbb{Q}/\mathbb{Z}$, the rationals modulo the integers, since $x + \mathbb{Z} = m(x/m + \mathbb{Z})$.
+source:
+  path: lessons/groups/cosets/03-index.md
+  first: 558
+  last: 574
+solves: x.grp.cosets.index.10
+techniques: []
+references:
+- grp.abelian.divisible-group
+- grp.cosets.power-lands-in-finite-index
+- grp.foundations.q-no-maximal-subgroup
+- grp.zoo.circle
+- grp.zoo.q-and-q-mod-z
+annotations:
+  technique_note:
+  - None from the registry. The solution combines [[grp.cosets.power-lands-in-finite-index]] with the
+    hypothesis, taking the $n!$-th root.
+  related_uses:
+  - Abelian groups with this property are the divisible groups ([[grp.abelian.divisible-group]]). The
+    group $\mathbb{Q}$ also has no maximal subgroup at all ([[grp.foundations.q-no-maximal-subgroup]]),
+    a stronger statement than (b) proved by another argument. The examples $\mathbb{Q}$ and $\mathbb{Q}/\mathbb{Z}$
+    are in [[grp.zoo.q-and-q-mod-z]]; the circle group [[grp.zoo.circle]] is a further example, since
+    every complex number of absolute value $1$ has an $m$-th root of absolute value $1$.

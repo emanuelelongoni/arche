@@ -1,0 +1,27 @@
+id: grp.linear.rotation-reflection-rules.proof-work-in-the-complex-numbers
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof B of (R1)–(R3): the plane as the complex numbers.**
+
+  *Idea.* Identify the point $(x_1, x_2)$ with the complex number $z = x_1 + i x_2$. Then a rotation is multiplication by a number of modulus $1$ and a reflection is complex conjugation followed by such a multiplication, and the rules become the laws of exponents.
+
+  Under the identification, $\mathrm{Rot}(\theta)$ is $z \mapsto e^{i\theta} z$: the product $(\cos\theta + i\sin\theta)(x_1 + i x_2)$ has real part $x_1\cos\theta - x_2\sin\theta$ and imaginary part $x_1\sin\theta + x_2\cos\theta$, which are the coordinates of $\mathrm{Rot}(\theta)x$. In the same way $\mathrm{Ref}(\varphi)$ is $z \mapsto e^{2i\varphi}\,\bar z$, where $\bar z = x_1 - i x_2$. Using $\overline{wz} = \bar w\,\bar z$, $\overline{e^{it}} = e^{-it}$ and $\bar{\bar z} = z$:
+
+  $$\begin{aligned} \mathrm{Rot}(a)\mathrm{Rot}(b) &: z \mapsto e^{ia} e^{ib} z = e^{i(a+b)} z, \\ \mathrm{Ref}(p)\mathrm{Ref}(q) &: z \mapsto e^{2ip}\, \overline{e^{2iq}\bar z} = e^{2ip} e^{-2iq} z = e^{2i(p - q)} z, \\ \mathrm{Ref}(p)\mathrm{Rot}(t)\mathrm{Ref}(p) &: z \mapsto e^{2ip}\, \overline{e^{it} e^{2ip} \bar z} = e^{2ip} e^{-it} e^{-2ip} z = e^{-it} z . \end{aligned}$$
+
+  These are $\mathrm{Rot}(a + b)$, $\mathrm{Rot}(2(p - q))$ and $\mathrm{Rot}(-t)$. $\blacksquare$
+source:
+  path: lessons/groups/linear/13-plane-isometries.md
+  first: 271
+  last: 286
+cited_uses: []
+legacy_target: grp.linear.rotation-reflection-rules
+references: []
+annotations:
+  uses_note:
+  - Nothing from the library; the arithmetic of complex numbers. The consequences follow from (R1)–(R3)
+    as in Proof A.
+  packaging:
+  - Direct, in a model.

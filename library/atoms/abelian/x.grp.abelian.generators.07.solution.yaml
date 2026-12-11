@@ -1,0 +1,27 @@
+id: x.grp.abelian.generators.07.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** A, D, G, B, F, C. Lines E and H do not belong.
+
+  A introduces $k$, and D uses $k$ to define $d$. G uses $d$ to divide, B uses the quotient $q$ and the remainder $r$ from G, F uses that $g^r \in H$ from B together with $r < d$ from G, and C uses $r = 0$ from F. Each line needs what the line before it provides, so the order is forced. Line E draws a conclusion that normality does not give: that $H$ is normal gives $g^r H = H g^r$, and $g^r H = H$ holds exactly when $g^r \in H$, which is what B proves, from closure under products. So E is either unjustified or a restatement of B, and the proof does not need it. Line H assumes $G$ finite, which the statement does not, and its inference does not follow as written: that $|H|$ divides $|g|$ says nothing by itself about $d$. (When $G$ is finite the conclusion is true, since then $g^{|g|} = e \in H$ and B, F, C applied to $m = |g|$ give $d \mid |g|$; but the proof does not use it.)
+source:
+  path: lessons/groups/abelian/02-generators.md
+  first: 462
+  last: 486
+solves: x.grp.abelian.generators.07
+techniques:
+- atom: tech.take-least-exponent-and-divide
+  citation: '[[tech.take-least-exponent-and-divide]].'
+references:
+- grp.abelian.subgroups-of-n-generated.proof-exponents-of-last-generator
+- grp.foundations.order-of-element
+- tech.take-least-exponent-and-divide
+annotations:
+  technique_note:
+  - '[[tech.take-least-exponent-and-divide]].'
+  related_uses:
+  - The proof is the case $n = 1$ of [[grp.abelian.subgroups-of-n-generated.proof-exponents-of-last-generator]],
+    and Step 3 there runs it inside $\mathbb{Z}$. The same least-element-and-divide argument shows that
+    $g^k = e$ exactly when the order of $g$ divides $k$ ([[grp.foundations.order-of-element]]).

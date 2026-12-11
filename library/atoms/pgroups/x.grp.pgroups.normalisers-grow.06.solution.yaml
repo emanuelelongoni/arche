@@ -1,0 +1,31 @@
+id: x.grp.pgroups.normalisers-grow.06.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** (a) $\langle s \rangle < \langle s, r^8 \rangle < \langle s, r^4 \rangle < \langle s, r^2 \rangle < D_{16}$, of orders $2, 4, 8, 16, 32$. (b) $\langle (s, e) \rangle < \langle s, r^2 \rangle \times C_2 < D_4 \times C_2$, of orders $2, 8, 16$.
+
+  (a) Here $|r| = 16$. For a divisor $d$ of $16$ the subgroup $\langle s, r^d \rangle$ consists of $r^{di}$ and $r^{di} s$, so it has order $2 \cdot 16/d$, and it contains $s$. Conjugating its elements by $r^j$ fixes the rotations $r^{di}$ (rotations commute) and sends $r^{di} s$ to $r^{di + 2j} s$; so $r^j$ normalises it exactly when $d$ divides $2j$. An element $r^j s$ normalises it exactly when $r^j$ does, because $s$ lies in it. For $d$ even, "$d$ divides $2j$" means "$d/2$ divides $j$", so
+
+  $$N(\langle s, r^d \rangle) = \langle s, r^{d/2} \rangle .$$
+
+  Starting from $\langle s \rangle = \langle s, r^{16} \rangle$ this gives $d = 8, 4, 2, 1$, and $\langle s, r \rangle = D_{16}$.
+
+  (b) An element $(g, c)$ conjugates $(s, e)$ to $(g s g^{-1}, e)$, so it normalises $\langle (s, e) \rangle$ exactly when $g s g^{-1} = s$, that is $g \in \lbrace e, r^2, s, r^2 s \rbrace$ (Exercise 1). So the normaliser is $\langle s, r^2 \rangle \times C_2$, of order $8$ and index $2$, hence normal ([[grp.cosets.index-two-normal]]), and the next normaliser is the whole group.
+
+  In (b) the first step multiplies the order by $4$, not by $2$: see [[grp.pgroups.false-normaliser-grows-by-p]].
+source:
+  path: lessons/groups/pgroups/05-normalisers-grow.md
+  first: 594
+  last: 618
+solves: x.grp.pgroups.normalisers-grow.06
+techniques: []
+references:
+- grp.cosets.index-two-normal
+- grp.pgroups.dihedral-quaternion-semidihedral
+- grp.pgroups.false-normaliser-grows-by-p
+annotations:
+  technique_note:
+  - None from the registry. Each normaliser is computed from the definition.
+  related_uses:
+  - Exercise 16 follows the same chain in every dihedral group. The dihedral $2$-groups are [[grp.pgroups.dihedral-quaternion-semidihedral]].

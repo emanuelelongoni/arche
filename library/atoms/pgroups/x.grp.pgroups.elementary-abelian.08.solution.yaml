@@ -1,0 +1,30 @@
+id: x.grp.pgroups.elementary-abelian.08.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** $p$, $p^2$, $p^2$; in general $p^{k(n-k)}$.
+
+  *Direct counts.* In $C_p^2$ a complement of a line $L$ is a line other than $L$: $(p + 1) - 1 = p$. In $C_p^3$ a complement of a line $L$ is a plane not containing $L$. There are $p^2 + p + 1$ planes; those containing $L$ correspond to the lines of $\mathbb{F}_p^3 / L \cong \mathbb{F}_p^2$ (correspondence theorem), and there are $p + 1$ of them; so $p^2$ planes do not contain $L$. A complement of a plane $P$ is a line not in $P$: $(p^2 + p + 1) - (p + 1) = p^2$.
+
+  *General count.* Let $W$ have dimension $k$ and fix one complement $U_0$ ([[grp.pgroups.elementary-abelian-complements]]), of dimension $n - k$. Every $x \in E$ is $w + u$ with $w \in W$, $u \in U_0$ in exactly one way; let $\pi(x) = u$, a linear map onto $U_0$ with kernel $W$. For a linear map $f : U_0 \to W$ let $U_f = \lbrace u + f(u) : u \in U_0 \rbrace$, a subspace with $p^{n-k}$ elements. If $u + f(u) \in W$ then $u \in W \cap U_0 = 0$, so $U_f \cap W = 0$, and $|W + U_f| = p^k p^{n-k} = p^n$: $U_f$ is a complement. Conversely, for a complement $U$, $\pi$ restricted to $U$ has kernel $U \cap W = 0$ and $|U| = |U_0|$, so it is a bijection $U \to U_0$; let $\sigma$ be its inverse and $f(u) = \sigma(u) - u$, which lies in $\ker \pi = W$. Then $U = U_f$, and $f$ is determined by $U$. So complements correspond to linear maps $U_0 \to W$, that is, to $k \times (n - k)$ matrices: $p^{k(n-k)}$ of them. The three direct counts are the cases $(k, n) = (1, 2), (1, 3), (2, 3)$.
+source:
+  path: lessons/groups/pgroups/06-elementary-abelian.md
+  first: 736
+  last: 753
+solves: x.grp.pgroups.elementary-abelian.08
+techniques:
+- atom: tech.do-linear-algebra-over-fp
+  citation: '[[tech.do-linear-algebra-over-fp]]: a complement is the graph of a linear map.'
+references:
+- grp.pgroups.elementary-abelian-complements
+- grp.pgroups.elementary-abelian-subgroup-count
+- grp.products.complement
+- tech.do-linear-algebra-over-fp
+annotations:
+  technique_note:
+  - '[[tech.do-linear-algebra-over-fp]]: a complement is the graph of a linear map.'
+  related_uses:
+  - The same parametrisation of complements by maps appears for complements of a normal subgroup in a
+    semidirect product ([[grp.products.complement]]); the count $p^{k(n-k)}$ is the factor $B$ in Proof
+    B of [[grp.pgroups.elementary-abelian-subgroup-count]].

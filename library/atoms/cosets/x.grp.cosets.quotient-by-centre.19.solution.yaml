@@ -1,0 +1,36 @@
+id: x.grp.cosets.quotient-by-centre.19.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  (a) The unitriangular group of order $27$ has $p^2 + p - 1 = 11$ classes ([[x.grp.cosets.centre-and-centralisers.22]]), so the fraction is $11 \cdot 27 / 27^2 = 11/27$. The group of order $21$ has $5 \cdot 21/21^2 = 5/21$.
+
+  (b) For $p = 2$, $5/8 = (4 + 2 - 1)/8$, and for $p = 3$, $11/27 = (9 + 3 - 1)/27$. *Conjecture:* the fraction is at most $(p^2 + p - 1)/p^3$.
+
+  (c) *Proof.* Write $n = |G|$, $z = |Z(G)|$ and $P$ for the set of commuting pairs, so $|P| = \sum_x |C_G(x)|$ as in [[grp.cosets.commuting-probability]]. The index $[G : Z(G)]$ divides $n$, is not $1$, and is not prime ([[grp.cosets.central-quotient-not-prime]]); so it is a product of at least two primes, each dividing $n$ and so each at least $p$. Hence $[G : Z(G)] \ge p^2$, that is $z \le n/p^2$. For $x \notin Z(G)$, $[G : C_G(x)]$ is a divisor of $n$ greater than $1$, so at least $p$, and $|C_G(x)| \le n/p$. So
+
+  $$|P| \le zn + (n - z)\frac{n}{p} = n\left(\frac{n}{p} + z\Bigl(1 - \frac1p\Bigr)\right) \le n^2\left(\frac1p + \frac{p-1}{p^3}\right) = n^2\, \frac{p^2 + p - 1}{p^3} .$$
+
+  *Equality* needs $z = n/p^2$ and $[G : C_G(x)] = p$ for every non-central $x$. If $[G : Z(G)] = p^2$, then for $x \notin Z(G)$, $p^2 = [G : C_G(x)][C_G(x) : Z(G)]$ with both factors greater than $1$ forces $[G : C_G(x)] = p$. So equality holds exactly when $[G : Z(G)] = p^2$: for instance for every non-abelian group of order $p^3$. The group of order $21$ ($p = 3$) is far below the bound, since its centre is trivial.
+
+  *What else a reader might find.* The bound decreases in $p$, so a non-abelian group of odd order has at most $11/27$ of its pairs commuting. The script checks the bound in seventeen groups; these are instances.
+source:
+  path: lessons/groups/cosets/13-quotient-by-centre.md
+  first: 824
+  last: 851
+solves: x.grp.cosets.quotient-by-centre.19
+techniques:
+- atom: tech.count-two-ways
+  citation: '[[tech.count-two-ways]].'
+references:
+- grp.cosets.central-quotient-not-prime
+- grp.cosets.commuting-probability
+- grp.pgroups.centre-nontrivial
+- tech.count-two-ways
+- x.grp.cosets.centre-and-centralisers.22
+annotations:
+  technique_note:
+  - '[[tech.count-two-ways]].'
+  related_uses:
+  - '[[grp.cosets.commuting-probability]] is the case $p = 2$; [[grp.pgroups.centre-nontrivial]] uses
+    divisibility by $p$ of noncentral class sizes in a $p$-group.'

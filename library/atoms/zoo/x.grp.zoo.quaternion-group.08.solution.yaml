@@ -1,0 +1,33 @@
+id: x.grp.zoo.quaternion-group.08.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** C, G, A, D, B, F. Line E does not belong.
+
+  C sets up the faithful action. G is the assumption for the contradiction; A applies the subgroup lattice ([[grp.zoo.q8-subgroup-lattice]]) to each stabiliser; D reaches the contradiction, since a faithful action has no element other than the identity that fixes every point. B is the conclusion of the contradiction together with the orbit–stabiliser theorem ([[grp.actions.orbit-stabiliser-finite-count]]), and F reads off the size of $X$.
+
+  Line E is false: a non-abelian group can fix points in a faithful action. For instance $Q_8$ acting on its own $8$ elements by left multiplication, together with one extra point fixed by everything, is a faithful action on $9$ points with a fixed point.
+source:
+  path: lessons/groups/zoo/07-quaternion-group.md
+  first: 634
+  last: 659
+solves: x.grp.zoo.quaternion-group.08
+techniques:
+- atom: tech.let-the-group-act
+  citation: '[[tech.let-the-group-act]]: the embedding is read as an action, and the question becomes
+    one about stabilisers and the kernel.'
+references:
+- grp.actions.n-factorial
+- grp.actions.orbit-stabiliser-finite-count
+- grp.zoo.q8-minimal-permutation-degree
+- grp.zoo.q8-subgroup-lattice
+- tech.let-the-group-act
+annotations:
+  technique_note:
+  - '[[tech.let-the-group-act]]: the embedding is read as an action, and the question becomes one about
+    stabilisers and the kernel.'
+  related_uses:
+  - The same pattern, a normal subgroup inside every non-trivial stabiliser forcing a regular orbit, applies
+    to every group with a unique minimal subgroup, such as the cyclic $p$-groups and the generalised quaternion
+    groups; see [[grp.zoo.q8-minimal-permutation-degree]] and [[grp.actions.n-factorial]].

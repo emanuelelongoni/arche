@@ -1,0 +1,45 @@
+id: grp.abelian.lift-cosets-mod-exponent-element.proof-correct-by-a-power-of-u
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **Proof of the lemma on lifting cosets.**
+
+  *Idea.* An element $b$ of the coset satisfies $b^n \in \langle u \rangle$. Because $b^E = e$ and $u$ has order exactly $E$, the element $b^n$ is already an $n$-th power of an element of $\langle u \rangle$, and dividing it out gives an element of order $n$ in the same coset.
+
+  Let $b \langle u \rangle$ have order $n$ in $G / \langle u \rangle$. Since $b^{|b|} = e$, the coset $(b\langle u \rangle)^{|b|}$ is trivial, so $n$ divides $|b|$ ([[grp.foundations.order-of-element]]). By the definition of the exponent ([[grp.abelian.exponent-of-a-group]]), $b^E = e$, so $|b|$ divides $E$ ([[grp.foundations.order-of-element]]), and hence $n$ divides $E$.
+
+  Since $(b \langle u \rangle)^n$ is the trivial coset, $b^n \in \langle u \rangle$, say $b^n = u^k$ with $k$ an integer. Raise both sides to the power $E/n$, an integer:
+
+  $$u^{kE/n} = (b^n)^{E/n} = b^E = e .$$
+
+  As $|u| = E$, this says that $E$ divides $kE/n$, so $kE/n = tE$ for an integer $t$, and $k = tn$. Put $c = b u^{-t}$. Then $c$ lies in the coset $b \langle u \rangle$, and by commutativity
+
+  $$c^n = b^n u^{-tn} = u^k u^{-k} = e .$$
+
+  So $|c|$ divides $n$. The coset of $c$ is $b \langle u \rangle$, of order $n$, and as in the first paragraph $n$ divides $|c|$. Hence $|c| = n$. $\blacksquare$
+source:
+  path: lessons/groups/abelian/07-invariant-factors.md
+  first: 191
+  last: 210
+cited_uses:
+- atom: grp.abelian.exponent-of-a-group
+  citation: '[[grp.abelian.exponent-of-a-group]], [[grp.foundations.order-of-element]], [[grp.cosets.quotient-group]].
+    The exponent theorem is not used: the hypothesis supplies $u$.'
+- atom: grp.cosets.quotient-group
+  citation: '[[grp.abelian.exponent-of-a-group]], [[grp.foundations.order-of-element]], [[grp.cosets.quotient-group]].
+    The exponent theorem is not used: the hypothesis supplies $u$.'
+- atom: grp.foundations.order-of-element
+  citation: '[[grp.abelian.exponent-of-a-group]], [[grp.foundations.order-of-element]], [[grp.cosets.quotient-group]].
+    The exponent theorem is not used: the hypothesis supplies $u$.'
+legacy_target: grp.abelian.lift-cosets-mod-exponent-element
+references:
+- grp.abelian.exponent-of-a-group
+- grp.cosets.quotient-group
+- grp.foundations.order-of-element
+annotations:
+  uses_note:
+  - '[[grp.abelian.exponent-of-a-group]], [[grp.foundations.order-of-element]], [[grp.cosets.quotient-group]].
+    The exponent theorem is not used: the hypothesis supplies $u$.'
+  packaging:
+  - 'Direct: the element is constructed.'

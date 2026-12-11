@@ -1,0 +1,14 @@
+id: grp.permutations.false-product-of-cycles-is-its-decomposition.witness
+kind: witness
+cluster: permutations
+status: draft
+body: |-
+  $(1\,2)(1\,3) = (1\,3\,2)$, a single $3$-cycle: $1 \mapsto 3 \mapsto 3$, $3 \mapsto 1 \mapsto 2$, $2 \mapsto 2 \mapsto 1$.
+
+  *Where the argument fails.* Uniqueness is a statement about factorisations into disjoint cycles only. Without disjointness a permutation has many factorisations into cycles, of different shapes and lengths: $(1\,2\,3) = (1\,3)(1\,2) = (1\,2)(2\,3)$, two different products of two transpositions that both equal one $3$-cycle. To read off the cycles of a product, compute its decomposition point by point.
+source:
+  path: lessons/groups/permutations/01-cycles.md
+  first: 440
+  last: 448
+refutes: grp.permutations.false-product-of-cycles-is-its-decomposition
+references: []

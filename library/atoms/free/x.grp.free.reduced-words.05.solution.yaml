@@ -1,0 +1,39 @@
+id: x.grp.free.reduced-words.05.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  **Answer.** (a) True. (b) True. (c) True. (d) True. (e) False. (f) False.
+
+  (a) The pairs of neighbours in $uv$ are pairs of neighbours in $u$, pairs of neighbours in $v$, and the last letter of $u$ with the first letter of $v$ (when both are non-empty). The first two kinds are not inverse pairs because $u$ and $v$ are reduced, and the third is not by hypothesis.
+
+  (b) If $w = p\, y\, y^{-1} q \to pq$, then $w^{-1} = q^{-1}\, y\, y^{-1} p^{-1} \to q^{-1} p^{-1} = (pq)^{-1}$, using $(y^{-1})^{-1} = y$ and [[grp.free.word-monoid]] (statement 5). So taking formal inverses turns a removal sequence from $w$ to $\rho(w)$ into one from $w^{-1}$ to $\rho(w)^{-1}$. And $\rho(w)^{-1}$ is reduced, since its pairs of neighbours are those of $\rho(w)$, inverted and swapped, and the inverted and swapped form of a pair $z, z'$ with $z' \ne z^{-1}$ is the pair $z'^{-1}, z^{-1}$, which again is not an inverse pair. By [[grp.free.reduced-words]], $\rho(w^{-1}) = \rho(w)^{-1}$.
+
+  (c) By [[grp.free.reduced-product-length]], $0 = \ell(u) + \ell(v) - 2\ell(c)$ with $\ell(c) \le \ell(u)$ and $\ell(c) \le \ell(v)$. So $\ell(u) = \ell(v) = \ell(c)$; then $u = c$ and $v = c^{-1}$, so $v = u^{-1}$.
+
+  (d) Every removal or insertion step changes the length by $2$.
+
+  (e) Witness: $w = a\, b\, a^{-1} b^{-1}$ and $w' = \epsilon$. All exponent sums are $0$ for both. But $w$ is reduced and $w \ne \epsilon$, so $\rho(w) = w \ne \epsilon = \rho(w')$, and $w \not\sim w'$ by [[grp.free.free-equivalence-by-reduced-form]]. (The converse of (e) is true: a step changes no exponent sum.)
+
+  (f) Witness: $u = a\, b$, $v = a^{-1}$. Then $uv = a\, b\, a^{-1}$ is reduced, of length $3 = 2 + 1$, but $vu = a^{-1} a\, b$ has reduced form $b$, of length $1$.
+source:
+  path: lessons/groups/free/03-reduced-words.md
+  first: 616
+  last: 648
+solves: x.grp.free.reduced-words.05
+techniques: []
+references:
+- grp.free.cyclically-reduced-word
+- grp.free.free-equivalence-by-reduced-form
+- grp.free.free-group-small-rank
+- grp.free.reduced-product-length
+- grp.free.reduced-words
+- grp.free.word-monoid
+annotations:
+  technique_note:
+  - None from the registry. Each part applies the definitions or [[grp.free.reduced-product-length]] directly,
+    and (e) and (f) are settled by a small witness.
+  related_uses:
+  - Part (e) shows that exponent sums, which free equivalence preserves, do not decide it; Exercise 14
+    separates the same two words through $S_3$, and [[grp.free.free-group-small-rank]] uses $S_3$ in the
+    same way. Part (f) is the difference between reduced and cyclically reduced words in [[grp.free.cyclically-reduced-word]].

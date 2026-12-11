@@ -1,0 +1,39 @@
+id: x.grp.pgroups.automorphisms.01.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.**
+
+  | $G$ | order of $\operatorname{Aut}(G)$ | $\operatorname{Aut}(G) \cong$ | order of $K$ | order of the image |
+  |---|---|---|---|---|
+  | $C_8$ | $4$ | $C_2 \times C_2$ | $4$ | $1$ |
+  | $C_9$ | $6$ | $C_6$ | $3$ | $2$ |
+  | $C_{16}$ | $8$ | $C_2 \times C_4$ | $8$ | $1$ |
+
+  By [[grp.homs.aut-of-cyclic]] the automorphisms of $C_m = \langle x \rangle$ are the maps $x \mapsto x^k$ with $k$ a unit modulo $m$, composed by multiplying the $k$.
+
+  *$C_8$.* The units are $1, 3, 5, 7$, and $3^2 = 9$, $5^2 = 25$, $7^2 = 49$ are all $\equiv 1 \pmod 8$. A group of order $4$ in which every element squares to the identity is $C_2 \times C_2$. Here $d = 1$ and $G/\Phi(G)$ has order $2$, so its only automorphism is the identity: the image is trivial and $K$ is everything.
+
+  *$C_9$.* The units are $1, 2, 4, 5, 7, 8$, and the powers of $2$ are $2, 4, 8, 7, 5, 1$: cyclic of order $6$. $\Phi(G) = \langle x^3 \rangle$, and $x \mapsto x^k$ maps the coset $x\Phi$ to $x^k\Phi$, which is $x\Phi$ exactly when $k \equiv 1 \pmod 3$. So $K$ consists of $k = 1, 4, 7$, of order $3$, and the image has order $6/3 = 2$: it is all of $\operatorname{Aut}(C_3)$.
+
+  *$C_{16}$.* There are $8$ units, and by part 3 of [[grp.pgroups.units-mod-prime-power]] they form $\langle -1 \rangle \times \langle 5 \rangle \cong C_2 \times C_4$ (the powers of $5$ are $5, 9, 13, 1$). As for $C_8$, $G/\Phi(G)$ has order $2$, so the image is trivial and $K$ has order $8$.
+
+  In all three cases $\lvert K \rvert = p^{n-1}$, the bound $p^{d(n-d)}$ of [[grp.pgroups.aut-acts-on-frattini-quotient]] with $d = 1$.
+source:
+  path: lessons/groups/pgroups/14-automorphisms.md
+  first: 625
+  last: 654
+solves: x.grp.pgroups.automorphisms.01
+techniques: []
+references:
+- grp.homs.aut-of-cyclic
+- grp.homs.eg-units-mod-32
+- grp.pgroups.aut-acts-on-frattini-quotient
+- grp.pgroups.units-mod-prime-power
+annotations:
+  technique_note:
+  - None from the registry. The automorphism group of a cyclic group is read off [[grp.homs.aut-of-cyclic]],
+    and $K$ from its definition.
+  related_uses:
+  - Exercise 8 does this for every cyclic $p$-group. The units modulo $32$ are worked out in [[grp.homs.eg-units-mod-32]].

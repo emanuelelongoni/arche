@@ -1,0 +1,47 @@
+id: grp.classification.orders-16-to-31.proof-assemble
+kind: proof
+cluster: classification
+status: draft
+body: |-
+  **Proof of the theorem on orders 16 to 31: assemble the orders, and search where no proof is written.**
+
+  *Idea.* Each order other than $16$ and $24$ is an instance of a theorem of this cluster. For $16$ and $24$ the script builds every group that has a normal subgroup of prime index from the groups of smaller order, and sorts what it builds up to isomorphism.
+
+  *Orders with a written proof.* A group of prime order is cyclic, by Lagrange's theorem ([[grp.cosets.lagrange]]): orders $17, 19, 23, 29, 31$. Order $2p$ for an odd prime $p$, [[grp.classification.order-2p]]: orders $22$ and $26$. Order $pq$ with $3 \mid 7 - 1$, [[grp.classification.eg-order-21]]: order $21$. Order $p^2$, [[grp.classification.eg-orders-22-25-26]]: order $25$. Order $4p$, [[grp.classification.order-4p]]: orders $20$ ($5 \equiv 1 \pmod 4$, five groups) and $28$ ($7 \equiv 3 \pmod 4$, four groups). Order $18$, [[grp.classification.order-18]]. Order $27$, [[grp.classification.order-27]]. Order $30$, [[grp.classification.order-30]]. Adding the counts: $1 \cdot 5 + 2 \cdot 4 + 4 \cdot 2 + 5 \cdot 3 = 36$ for these fourteen orders, then $14 + 15$ for the other two, $65$ in all.
+
+  *Orders 16 and 24: the search, and why it misses nothing.* Every group $G$ of order $n$ with $1 < n < 60$ has a normal subgroup of prime index. Take a normal subgroup $M \ne G$ of largest order. By [[grp.homs.correspondence]] the normal subgroups of $G/M$ correspond to the normal subgroups of $G$ containing $M$, so $G/M$ is simple. It has order less than $60$, so it is abelian ([[grp.sylow.no-simple-below-60]]); an abelian simple group has no subgroup other than itself and $\lbrace e \rbrace$, so it is cyclic of prime order $p$. Choose $x$ with $xM$ generating $G/M$. Then the multiplication of $G$ is determined by that of $M$, by the automorphism $\varphi : y \mapsto x y x^{-1}$ of $M$ and by the element $z = x^p$ of $M$ ([[x.grp.classification.orders-16-to-31-and-counting.03]]), and these satisfy $\varphi(z) = z$ and $\varphi^p(y) = z y z^{-1}$ for all $y \in M$. The script runs through $n = 2, 3, \dots$; for each prime $p \mid n$, each group $M$ on its list of order $n/p$, each automorphism $\varphi$ of $M$ and each $z \in M$ satisfying the two conditions, it builds the multiplication table that the rule gives, checks the group axioms for each group it keeps, and keeps one table from each isomorphism class. By the argument just given, every group of order $n$ is isomorphic to one of the tables built. The script tells tables apart by isomorphism invariants and merges them only on finding an explicit isomorphism. It finds $14$ classes at order $16$ and $15$ at order $24$, and at every other order up to $52$ it finds the number that the theorems of this cluster give or that [[grp.classification.eg-census-of-small-groups]] reports. That last agreement is a check on the search, not part of the proof. $\blacksquare$
+source:
+  path: lessons/groups/classification/10-orders-16-to-31-and-counting.md
+  first: 356
+  last: 367
+cited_uses:
+- atom: grp.homs.correspondence
+  citation: The units named, and for the search [[grp.homs.correspondence]], [[grp.sylow.no-simple-below-60]]
+    and [[x.grp.classification.orders-16-to-31-and-counting.03]].
+- atom: grp.sylow.no-simple-below-60
+  citation: The units named, and for the search [[grp.homs.correspondence]], [[grp.sylow.no-simple-below-60]]
+    and [[x.grp.classification.orders-16-to-31-and-counting.03]].
+- atom: x.grp.classification.orders-16-to-31-and-counting.03
+  citation: The units named, and for the search [[grp.homs.correspondence]], [[grp.sylow.no-simple-below-60]]
+    and [[x.grp.classification.orders-16-to-31-and-counting.03]].
+legacy_target: grp.classification.orders-16-to-31
+references:
+- grp.classification.eg-census-of-small-groups
+- grp.classification.eg-order-21
+- grp.classification.eg-orders-22-25-26
+- grp.classification.order-18
+- grp.classification.order-27
+- grp.classification.order-2p
+- grp.classification.order-30
+- grp.classification.order-4p
+- grp.cosets.lagrange
+- grp.homs.correspondence
+- grp.sylow.no-simple-below-60
+- x.grp.classification.orders-16-to-31-and-counting.03
+annotations:
+  uses_note:
+  - The units named, and for the search [[grp.homs.correspondence]], [[grp.sylow.no-simple-below-60]]
+    and [[x.grp.classification.orders-16-to-31-and-counting.03]].
+  packaging:
+  - Assembly of cited results; for two orders, an exhaustive computer search whose completeness is argued
+    above. This is not a proof a reader can check line by line, and the lesson does not claim one.

@@ -1,0 +1,15 @@
+id: grp.sylow.false-different-t-different-groups.witness
+kind: witness
+cluster: sylow
+status: draft
+body: |-
+  Write $c, d$ for the generators of $G_4$. In $G_2$ we have $b^2 a b^{-2} = a^{2^2} = a^4$. So $a$ and $b^2$ satisfy the relations of $G_4$, and $c \mapsto a$, $d \mapsto b^2$ extends to a homomorphism $G_4 \to G_2$. Its image contains $a$ and $(b^2)^2 = b^4 = b$, so it is surjective, and both groups have order $21$. It is an isomorphism.
+
+  *Where the argument fails.* The number $t$ is not an invariant of the group. It is an invariant of the group together with a chosen element $b$ of order $p$: by part 5 of [[grp.sylow.order-pq-relation]], replacing $b$ by $b^k$ replaces $t$ by $t^k$. The tempting argument assumes that an isomorphism must send $b$ to $d$. Exercise 8 follows this argument line by line.
+source:
+  path: lessons/groups/sylow/06-order-pq.md
+  first: 525
+  last: 533
+refutes: grp.sylow.false-different-t-different-groups
+references:
+- grp.sylow.order-pq-relation

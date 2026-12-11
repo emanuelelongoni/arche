@@ -1,0 +1,23 @@
+id: x.grp.nilpotent.stability-groups.10
+kind: problem
+cluster: nilpotent
+status: draft
+body: |-
+  Let $A$ be a group of automorphisms of a group $G$ such that $g^{-1}\alpha(g) \in G'$ for all $g \in G$ and $\alpha \in A$. The following lines, in the right order, prove that $[\gamma_i(G), A] \le \gamma_{i+1}(G)$ for every $i \ge 1$, with commutators computed in the semidirect product of $G$ by $A$, so that each $\alpha \in A$ induces the identity on every factor $\gamma_i(G)/\gamma_{i+1}(G)$. The proof is an induction on $i$ that states its base case first. Put the lines that belong in order; two lines do not belong.
+
+  - **A.** For the same $i$: $[G, A, \gamma_i(G)] \le [\gamma_2(G), \gamma_i(G)] \le \gamma_{i+2}(G)$.
+  - **B.** Let $\Gamma = G \rtimes A$, in which $\alpha g \alpha^{-1} = \alpha(g)$. Each $\gamma_m(G)$ is normal in $\Gamma$: it is normal in $G$, and $A$ maps it onto itself because it is characteristic in $G$. In $\Gamma$, $[g, \alpha] = g^{-1} \alpha^{-1}(g)$, so the hypothesis, applied to $\alpha^{-1}$, says $[G, A] \le \gamma_2(G)$. This is the case $i = 1$.
+  - **C.** By the three subgroups lemma with the normal subgroup $\gamma_{i+2}(G)$ of $\Gamma$, $[\gamma_i(G), G, A] \le \gamma_{i+2}(G)$; that is, $[\gamma_{i+1}(G), A] \le \gamma_{i+2}(G)$, which completes the induction.
+  - **D.** Since $\gamma_{i+1}(G) \le \gamma_i(G)$, we get $[\gamma_{i+1}(G), A] \le [\gamma_i(G), A] \le \gamma_{i+1}(G) \le \gamma_{i+2}(G)$.
+  - **E.** Suppose that $[\gamma_i(G), A] \le \gamma_{i+1}(G)$ for some $i \ge 1$.
+  - **F.** By the induction hypothesis, $[A, \gamma_i(G), G] = [[\gamma_i(G), A], G] \le [\gamma_{i+1}(G), G] = \gamma_{i+2}(G)$.
+  - **G.** By associativity of commutators of subgroups, $[\gamma_i(G), G, A] = [\gamma_i(G), [G, A]] \le [\gamma_i(G), \gamma_2(G)]$.
+source:
+  path: lessons/groups/nilpotent/08-stability-groups.md
+  first: 728
+  last: 753
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

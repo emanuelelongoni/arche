@@ -1,0 +1,27 @@
+id: grp.pgroups.normal-subgroups-around-a-normal-subgroup
+kind: statement
+cluster: pgroups
+status: draft
+body: |-
+  **Theorem (normal subgroups around a normal subgroup).** Let $G$ be a group of order $p^n$ and $N$ a normal subgroup of $G$ of order $p^k$.
+
+  1. For every $j$ with $0 \le j \le k$, there is a normal subgroup of $G$ of order $p^j$ contained in $N$.
+  2. For every $j$ with $k \le j \le n$, there is a normal subgroup of $G$ of order $p^j$ containing $N$.
+  3. There is a chain as in [[grp.pgroups.central-chain]] with $G_k = N$.
+
+  Part 1 needs $N$ to be normal in $G$, not merely a subgroup: see [[grp.pgroups.false-normal-subgroup-inside-any-subgroup]].
+source:
+  path: lessons/groups/pgroups/04-subgroups-of-every-order.md
+  first: 141
+  last: 149
+references:
+- grp.pgroups.central-chain
+- grp.pgroups.false-normal-subgroup-inside-any-subgroup
+relations:
+- relation: uses
+  target: grp.pgroups.normal-meets-centre
+  reason: Its proof chooses the central element of order p inside the given normal subgroup, which the
+    main theorem provides.
+- relation: generalises
+  target: grp.pgroups.subgroups-of-every-order
+  reason: Taking N to be the trivial subgroup, part 2 is the theorem.

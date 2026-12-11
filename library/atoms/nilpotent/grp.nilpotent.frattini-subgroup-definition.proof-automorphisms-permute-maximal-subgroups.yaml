@@ -1,0 +1,37 @@
+id: grp.nilpotent.frattini-subgroup-definition.proof-automorphisms-permute-maximal-subgroups
+kind: proof
+cluster: nilpotent
+status: draft
+body: |-
+  **Proof that $\Phi(G)$ is characteristic.**
+
+  *Idea.* An automorphism carries maximal subgroups to maximal subgroups, so it only reorders the family that is being intersected.
+
+  Let $\alpha$ be an automorphism of $G$ and let $M$ be a maximal subgroup. The image $\alpha(M)$ is a subgroup, and $\alpha(M) \ne G$ because $\alpha$ is a bijection and $M \ne G$. If a subgroup $L$ satisfied $\alpha(M) < L < G$, then applying the automorphism $\alpha^{-1}$ would give $M < \alpha^{-1}(L) < G$, which contradicts the maximality of $M$. So $\alpha(M)$ is a maximal subgroup. The same holds for $\alpha^{-1}$, so $M \mapsto \alpha(M)$ is a bijection from the set of maximal subgroups of $G$ to itself, with inverse $M \mapsto \alpha^{-1}(M)$.
+
+  If $G$ has no maximal subgroup, then $\Phi(G) = G$ and $\alpha(G) = G$. Otherwise, because $\alpha$ is injective, the image of an intersection is the intersection of the images:
+
+  $$\alpha\bigl(\Phi(G)\bigr) = \alpha\Bigl(\bigcap_M M\Bigr) = \bigcap_M \alpha(M) = \bigcap_M M = \Phi(G) ,$$
+
+  where $M$ runs over the maximal subgroups and the third equality holds because the subgroups $\alpha(M)$ are the maximal subgroups again, in another order. So $\Phi(G)$ is characteristic. A characteristic subgroup is normal, because conjugation by an element of $G$ is an automorphism ([[grp.homs.characteristic-implies-normal]]). $\blacksquare$
+source:
+  path: lessons/groups/nilpotent/09-frattini-subgroup.md
+  first: 236
+  last: 251
+cited_uses:
+- atom: grp.foundations.maximal-subgroup
+  citation: '[[grp.foundations.maximal-subgroup]], [[grp.homs.characteristic-subgroup]], [[grp.homs.characteristic-implies-normal]].'
+- atom: grp.homs.characteristic-implies-normal
+  citation: '[[grp.foundations.maximal-subgroup]], [[grp.homs.characteristic-subgroup]], [[grp.homs.characteristic-implies-normal]].'
+- atom: grp.homs.characteristic-subgroup
+  citation: '[[grp.foundations.maximal-subgroup]], [[grp.homs.characteristic-subgroup]], [[grp.homs.characteristic-implies-normal]].'
+references:
+- grp.foundations.maximal-subgroup
+- grp.homs.characteristic-implies-normal
+- grp.homs.characteristic-subgroup
+annotations:
+  uses_note:
+  - '[[grp.foundations.maximal-subgroup]], [[grp.homs.characteristic-subgroup]], [[grp.homs.characteristic-implies-normal]].'
+  packaging:
+  - Direct.
+proves: grp.nilpotent.frattini-subgroup-definition-characteristic

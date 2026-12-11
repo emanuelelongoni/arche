@@ -1,0 +1,36 @@
+id: x.grp.actions.actions.01.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  By [[grp.actions.two-forms-agree]], an action is the same as a homomorphism to $\mathrm{Sym}(X)$, so in both parts we count homomorphisms.
+
+  (a) Given a homomorphism $\rho \colon \mathbb{Z} \to \mathrm{Sym}(X)$, put $\pi = \rho(1)$. A homomorphism from $\mathbb{Z}$ sends $m$ to $\pi^m$ for every integer $m$: for $m \ge 0$ by induction, since $\rho(m + 1) = \rho(m)\rho(1)$, and for $m < 0$ because $\rho(m) = \rho(-m)^{-1} = (\pi^{-m})^{-1} = \pi^m$. So $\rho$ is determined by $\pi$. Conversely, for any $\pi \in \mathrm{Sym}(X)$ the rule $m \mapsto \pi^m$ is a homomorphism, by the law of exponents $\pi^{m + m'} = \pi^m \pi^{m'}$. So $\rho \mapsto \rho(1)$ is a bijection from the actions of $\mathbb{Z}$ on $X$ to $\mathrm{Sym}(X)$.
+
+  (b) Given a homomorphism $\rho \colon C_n \to \mathrm{Sym}(X)$, put $\pi = \rho(c)$. Then $\pi^n = \rho(c^n) = \rho(e) = \mathrm{id}_X$, and $\rho(c^m) = \pi^m$ for every $m$, so $\rho$ is determined by $\pi$. Conversely, let $\pi^n = \mathrm{id}_X$ and try to define $\rho(c^m) = \pi^m$. An element of $C_n$ has many names: $c^m = c^{m'}$ exactly when $n$ divides $m - m'$ ([[grp.foundations.order-of-element]]), and then $\pi^m = \pi^{m'}$ because $\pi^{m - m'}$ is a power of $\pi^n = \mathrm{id}_X$. So $\rho$ is well defined, and it is a homomorphism by the law of exponents.
+
+  The kernel of $\rho$ is $\lbrace c^m : \pi^m = \mathrm{id}_X \rbrace$. If $\pi$ has order $n$, then $\pi^m = \mathrm{id}_X$ only when $n$ divides $m$, that is when $c^m = e$, so the kernel is trivial. If $\pi$ has order $d < n$ (a divisor of $n$), then $c^d \ne e$ lies in the kernel. So the action is faithful exactly when $\pi$ has order $n$.
+source:
+  path: lessons/groups/actions/01-actions.md
+  first: 325
+  last: 345
+solves: x.grp.actions.actions.01
+techniques:
+- atom: tech.check-well-definedness
+  citation: '[[tech.pin-down-a-map-by-generator-images]], [[tech.check-well-definedness]].'
+- atom: tech.pin-down-a-map-by-generator-images
+  citation: '[[tech.pin-down-a-map-by-generator-images]], [[tech.check-well-definedness]].'
+references:
+- grp.actions.two-forms-agree
+- grp.foundations.order-of-element
+- grp.free.free-group
+- grp.homs.aut-of-cyclic
+- tech.check-well-definedness
+- tech.pin-down-a-map-by-generator-images
+annotations:
+  technique_note:
+  - '[[tech.pin-down-a-map-by-generator-images]], [[tech.check-well-definedness]].'
+  related_uses:
+  - A homomorphism out of a cyclic group is fixed by the image of a generator, which must have order dividing
+    the order of the generator; the same count of candidates gives the automorphisms of a cyclic group
+    ([[grp.homs.aut-of-cyclic]]). Part (a) says that $\mathbb{Z}$ is the free group on one generator ([[grp.free.free-group]]).

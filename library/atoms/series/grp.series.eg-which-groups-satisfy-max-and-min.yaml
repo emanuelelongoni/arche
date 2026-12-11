@@ -1,0 +1,26 @@
+id: grp.series.eg-which-groups-satisfy-max-and-min
+kind: example
+cluster: series
+status: draft
+body: |-
+  **Example (Max and Min in the standard abelian groups).** All groups here are abelian, so Max, Max-sn and Max-n are one condition, and so are the three forms of Min.
+
+  - *Finite groups* satisfy both.
+  - *$\mathbb{Z}$* satisfies Max and not Min ([[grp.series.max-and-min-are-independent]]).
+  - *$\mathbb{Z}^n$, $n \ge 1$,* satisfies Max and not Min. For Max use induction on $n$: the subgroup $N$ of elements with last coordinate $0$ is isomorphic to $\mathbb{Z}^{n-1}$, and $\mathbb{Z}^n/N \cong \mathbb{Z}$ by the last coordinate; both satisfy Max, so $\mathbb{Z}^n$ does (part 1 of [[grp.series.chain-conditions-closure]]). It has elements of infinite order, so it fails Min.
+  - *The Prüfer groups $\mathbb{Z}(p^\infty)$* satisfy Min and not Max. A product of finitely many Prüfer groups and a finite abelian group satisfies Min by induction (Exercise 6). If there is at least one Prüfer factor, the product fails Max because that factor fails Max.
+  - *$\mathbb{Q}$* satisfies neither. It is not finitely generated ([[grp.foundations.q-not-finitely-generated]]), so it fails Max, and it has elements of infinite order, so it fails Min.
+  - *$\mathbb{Z}[\tfrac12]$* satisfies neither: $\mathbb{Z} < \tfrac12\mathbb{Z} < \tfrac14\mathbb{Z} < \cdots$ ascends and $\mathbb{Z} > 2\mathbb{Z} > 4\mathbb{Z} > \cdots$ descends. Its subgroup $\mathbb{Z}$ satisfies Max and its quotient $\mathbb{Z}[\tfrac12]/\mathbb{Z} = \mathbb{Z}(2^\infty)$ satisfies Min. So an extension of a group with one condition by a group with the other can have neither; the closure theorem needs the same condition on both sides.
+  - *$\mathbb{Q}/\mathbb{Z}$* satisfies neither. It contains $\mathbb{Z}(2^\infty)$, which fails Max, and Max passes to subgroups. For Min, let $p_1 < p_2 < \cdots$ be the primes and let $H_k$ be the set of elements of $\mathbb{Q}/\mathbb{Z}$ whose order is divisible by none of $p_1, \dots, p_k$. In an abelian group the order of $x + y$ divides the least common multiple of the orders of $x$ and $y$, and $-x$ has the order of $x$, so $H_k$ is a subgroup. Then $H_1 \ge H_2 \ge \cdots$, and $\overline{1/p_{k+1}}$, of order $p_{k+1}$, lies in $H_k$ and not in $H_{k+1}$.
+  - *The direct sum $V$ of infinitely many copies of $C_2$,* that is, the sequences $(x_1, x_2, \dots)$ of elements of $\lbrace 0, 1 \rbrace$ with finitely many $x_i = 1$, under addition modulo $2$ in each place, satisfies neither. Let $A_k$ be the set of sequences with $x_i = 0$ for $i > k$, and $B_k$ the set of sequences with $x_i = 0$ for $i \le k$. Then $A_1 < A_2 < \cdots$ and $B_1 > B_2 > \cdots$ are strictly monotone: the sequence with a single $1$, in place $k + 1$, lies in $A_{k+1} \setminus A_k$ and in $B_k \setminus B_{k+1}$. Every non-zero element of $V$ has order $2$, so part 3 of the independence theorem has no converse.
+
+  *Stated without proof.* An abelian group satisfies Min exactly when it is a direct sum of finitely many groups, each a Prüfer group or a finite cyclic group. An abelian group satisfies Max exactly when it is finitely generated (Exercise 6 proves this), and then it is a direct sum of finitely many cyclic groups ([[grp.abelian.finitely-generated-structure]]). An abelian group with both is finite (Exercise 14). For groups that are not abelian the last statement fails badly: for every sufficiently large prime $p$ there is an infinite group in which every subgroup other than $1$ and the group itself has order $p$ (the *Tarski monsters*, constructed by Ol'shanskii). Such a group satisfies Max and Min, since a strictly monotone sequence of its subgroups has at most three terms.
+source:
+  path: lessons/groups/series/10-chain-conditions.md
+  first: 402
+  last: 415
+references:
+- grp.abelian.finitely-generated-structure
+- grp.foundations.q-not-finitely-generated
+- grp.series.chain-conditions-closure
+- grp.series.max-and-min-are-independent

@@ -1,0 +1,30 @@
+id: grp.homs.normal-hall-characteristic
+kind: statement
+cluster: homomorphisms
+status: draft
+body: |-
+  **Theorem (a normal subgroup of coprime order and index).** Let $G$ be a finite group and $H$ a normal subgroup with $\gcd(\lvert H \rvert, [G : H]) = 1$. Write $m = \lvert H \rvert$. Then:
+
+  1. $H = \lbrace g \in G : g^m = e \rbrace$;
+  2. every subgroup of $G$ whose order divides $m$ lies in $H$; in particular $H$ is the only subgroup of $G$ of order $m$;
+  3. $H$ is characteristic in $G$.
+
+  Both hypotheses are needed: see [[grp.homs.false-coprime-without-normal]] and [[grp.homs.false-normal-is-characteristic]]. Exercise 10 strengthens part 3 to full invariance.
+source:
+  path: lessons/groups/homomorphisms/11-characteristic-subgroups.md
+  first: 225
+  last: 233
+references:
+- grp.homs.false-coprime-without-normal
+- grp.homs.false-normal-is-characteristic
+relations:
+- relation: generalises
+  target: grp.sylow.normal-iff-unique
+  reason: 'It generalises one direction of the target, that a normal Sylow p-subgroup is the only Sylow
+    p-subgroup: such a subgroup has order coprime to its index, so the theorem makes it the only subgroup
+    of its order, and the theorem also applies to normal subgroups that are not of prime-power order.
+    The other direction, that a unique Sylow p-subgroup is normal, is not generalised.'
+- relation: uses
+  target: grp.homs.second-isomorphism
+  reason: Proof B squeezes the order of KH/H, which is the order of K/(K cap H) by the second isomorphism
+    theorem.

@@ -1,0 +1,17 @@
+id: grp.solvable.false-converse-of-derived-subgroup-theorem.witness
+kind: witness
+cluster: solvable
+status: draft
+body: |-
+  $A_4$. Its derived subgroup is $V_4$: the quotient $A_4/V_4$ has order $3$, so it is abelian and $A_4' \le V_4$ ([[grp.solvable.abelian-quotient-criterion]]); $A_4' \ne 1$ because $A_4$ is not abelian; and $A_4'$ is normal, while the only normal subgroups of $A_4$ are $1$, $V_4$ and $A_4$. Its only chief series is $A_4 > V_4 > 1$. For the chief factor $A_4/V_4$: every commutator $[g, h]$ with $g \in V_4$ lies in $V_4$, since $V_4$ is normal. For the chief factor $V_4/1$: $[g, h] = e$ for $g, h \in V_4$, since $V_4$ is abelian. So $V_4$ centralises both chief factors, and $A_4$ is not supersolvable. Order $12$ is least, since every group of smaller order is supersolvable.
+
+  *Where the argument fails.* The proof went from "prime order" to "abelian action", and the step does not reverse: an abelian group can act on a chief factor of order $p^2$ with no invariant subgroup of order $p$. Here $A_4/V_4 \cong C_3$ acts on $V_4$ by permuting its three elements of order $2$ cyclically, so it fixes none of the three subgroups of order $2$ ([[grp.solvable.eg-minimal-normal-subgroups-of-s4-and-a4]]). In the language of [[grp.solvable.minimal-normal-irreducible-action]], an element of order $3$ in $GL_2(\mathbb{F}_2)$ has no eigenvector.
+source:
+  path: lessons/groups/solvable/09-supersolvable-groups.md
+  first: 534
+  last: 542
+refutes: grp.solvable.false-converse-of-derived-subgroup-theorem
+references:
+- grp.solvable.abelian-quotient-criterion
+- grp.solvable.eg-minimal-normal-subgroups-of-s4-and-a4
+- grp.solvable.minimal-normal-irreducible-action

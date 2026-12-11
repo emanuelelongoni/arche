@@ -1,0 +1,16 @@
+id: grp.linear.borel-subgroup
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  **Theorem (the Borel subgroup).** Let $n \ge 1$.
+
+  1. $B$ is the stabiliser of the standard flag: for $g \in GL_n(F)$, $g \in B$ if and only if $gV_k = V_k$ for every $k$, and if and only if $gV_k \subseteq V_k$ for every $k$.
+  2. $U$ is a normal subgroup of $B$, and $B$ is the internal semidirect product of $U$ by $T$: every $b \in B$ is $ut$ for exactly one $u \in U$ and one $t \in T$ ([[grp.linear.unitriangular-normal-in-triangular]]). An element $b \in B$ lies in $U$ exactly when $(b - I)V_k \subseteq V_{k-1}$ for every $k \ge 1$.
+  3. Over $\mathbb{F}_q$: $|U| = q^{N_0}$, $|T| = (q-1)^n$ and $|B| = (q - 1)^n q^{N_0}$, where $N_0 = n(n-1)/2$.
+source:
+  path: lessons/groups/linear/08-borel-and-bruhat.md
+  first: 190
+  last: 196
+references:
+- grp.linear.unitriangular-normal-in-triangular

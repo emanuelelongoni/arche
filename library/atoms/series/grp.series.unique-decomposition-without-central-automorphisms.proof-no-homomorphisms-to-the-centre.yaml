@@ -1,0 +1,58 @@
+id: grp.series.unique-decomposition-without-central-automorphisms.proof-no-homomorphisms-to-the-centre
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof A of the uniqueness theorem (part 2): there is no central automorphism to move the factors.**
+
+  *Idea.* Two Remak decompositions differ by a central automorphism, and a central automorphism is $x \mapsto x z(x)$ for a homomorphism $z$ into the centre. If there is no such $z$ except the trivial one, the two decompositions are the same.
+
+  Let $G \ne 1$ satisfy Max-n and Min-n and let the only homomorphism $G \to Z(G)$ be trivial. By part 5 of [[grp.series.central-automorphism]] this hypothesis holds when $Z(G) = 1$ and when $G$ has no abelian quotient other than the trivial one.
+
+  $G$ has a Remak decomposition ([[grp.series.direct-decomposition-exists]]). Let $H_1, \dots, H_r$ and $K_1, \dots, K_s$ be two. By part 2 of [[grp.series.exchange-property]], $r = s$, and with the numbering given there part 1 of [[grp.series.remak-decompositions-and-central-automorphisms]] provides a central automorphism $\theta$ with $\theta(H_i) = K_i$ for all $i$. By part 1 of [[grp.series.central-automorphism]], $\theta = \mathrm{id} + z$ for a homomorphism $z : G \to Z(G)$; by hypothesis $z$ is trivial, so $\theta = \mathrm{id}$ and $K_i = H_i$ for all $i$. So there is exactly one Remak decomposition.
+
+  Let $K$ be an indecomposable direct factor of $G$, say $G = K \times M$. If $M = 1$ then $G = K$ is indecomposable and its one Remak decomposition has the single member $K$. If $M \ne 1$, then $M$ satisfies Max-n and Min-n, because its normal subgroups are normal in $G$ ([[grp.products.direct-factor-quotient]], part 2); so $M$ has a Remak decomposition $M_1, \dots, M_t$, and $K, M_1, \dots, M_t$ is a Remak decomposition of $G$ ([[grp.series.direct-factors-compose]], part 2). It is the only one, so $K$ is one of its members. $\blacksquare$
+source:
+  path: lessons/groups/series/13-krull-remak-schmidt.md
+  first: 436
+  last: 449
+cited_uses:
+- atom: grp.products.direct-factor-quotient
+  citation: '[[grp.series.exchange-property]], [[grp.series.remak-decompositions-and-central-automorphisms]],
+    [[grp.series.central-automorphism]], [[grp.series.direct-decomposition-exists]], [[grp.series.direct-factors-compose]],
+    [[grp.products.direct-factor-quotient]].'
+- atom: grp.series.central-automorphism
+  citation: '[[grp.series.exchange-property]], [[grp.series.remak-decompositions-and-central-automorphisms]],
+    [[grp.series.central-automorphism]], [[grp.series.direct-decomposition-exists]], [[grp.series.direct-factors-compose]],
+    [[grp.products.direct-factor-quotient]].'
+- atom: grp.series.direct-decomposition-exists
+  citation: '[[grp.series.exchange-property]], [[grp.series.remak-decompositions-and-central-automorphisms]],
+    [[grp.series.central-automorphism]], [[grp.series.direct-decomposition-exists]], [[grp.series.direct-factors-compose]],
+    [[grp.products.direct-factor-quotient]].'
+- atom: grp.series.direct-factors-compose
+  citation: '[[grp.series.exchange-property]], [[grp.series.remak-decompositions-and-central-automorphisms]],
+    [[grp.series.central-automorphism]], [[grp.series.direct-decomposition-exists]], [[grp.series.direct-factors-compose]],
+    [[grp.products.direct-factor-quotient]].'
+- atom: grp.series.exchange-property
+  citation: '[[grp.series.exchange-property]], [[grp.series.remak-decompositions-and-central-automorphisms]],
+    [[grp.series.central-automorphism]], [[grp.series.direct-decomposition-exists]], [[grp.series.direct-factors-compose]],
+    [[grp.products.direct-factor-quotient]].'
+- atom: grp.series.remak-decompositions-and-central-automorphisms
+  citation: '[[grp.series.exchange-property]], [[grp.series.remak-decompositions-and-central-automorphisms]],
+    [[grp.series.central-automorphism]], [[grp.series.direct-decomposition-exists]], [[grp.series.direct-factors-compose]],
+    [[grp.products.direct-factor-quotient]].'
+legacy_target: grp.series.unique-decomposition-without-central-automorphisms
+references:
+- grp.products.direct-factor-quotient
+- grp.series.central-automorphism
+- grp.series.direct-decomposition-exists
+- grp.series.direct-factors-compose
+- grp.series.exchange-property
+- grp.series.remak-decompositions-and-central-automorphisms
+annotations:
+  uses_note:
+  - '[[grp.series.exchange-property]], [[grp.series.remak-decompositions-and-central-automorphisms]],
+    [[grp.series.central-automorphism]], [[grp.series.direct-decomposition-exists]], [[grp.series.direct-factors-compose]],
+    [[grp.products.direct-factor-quotient]].'
+  packaging:
+  - Direct.

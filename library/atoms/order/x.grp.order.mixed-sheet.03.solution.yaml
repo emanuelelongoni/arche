@@ -1,0 +1,36 @@
+id: x.grp.order.mixed-sheet.03.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** False. The condition on $B$ is that $B$ has a greatest element. "$B$ finite and $P$ a chain" is not enough as stated, because of $B = \varnothing$; it is enough when $B$ is also non-empty. "$B$ finite and $P$ a lattice" is not enough, even with $B$ non-empty.
+
+  *Witness.* In $(\mathbb{N}, \mid)$ let $A = B = \lbrace 2, 3 \rbrace$. Then $A \sqsubseteq B$, but neither $2$ nor $3$ is a multiple of both. In a group: in $\operatorname{Sub}(S_3)$ let $A = B = \lbrace \langle (1\,2) \rangle, \langle (1\,3) \rangle \rbrace$; neither subgroup contains the other.
+
+  *The right condition.* The conclusion holds for every $A$ with $A \sqsubseteq B$ if and only if $B$ has a greatest element. If $g$ is greatest in $B$ and $a \in A$, then $a \le b$ for some $b \in B$, and $b \le g$, so $g$ works for all of $A$. Conversely, take $A = B$: then $A \sqsubseteq B$, and a single $b \in B$ above every element of $B$ is a greatest element of $B$. (For $B = \varnothing$ the conclusion fails at $A = \varnothing$, as it should: $\varnothing$ has no greatest element.)
+
+  *Chains.* "$B$ finite and $P$ a chain" fails only at $B = \varnothing$: in any non-empty chain $P$, $A = B = \varnothing$ gives $A \sqsubseteq B$ and no $b \in B$ at all. (The convention that chains are non-empty applies to $P$, not to the subset $B$.) If $P$ is a chain and $B$ is finite and non-empty, then $B$ is a finite non-empty chain and has a greatest element ([[grp.order.finite-poset-has-maximal]] with statement 3 of [[grp.order.maximal-and-greatest]]); so the conclusion holds. Finiteness is needed: in $\mathbb{N}$ with its usual order, $\mathbb{N} \sqsubseteq \mathbb{N}$ and no element of $\mathbb{N}$ lies above all of $\mathbb{N}$.
+
+  *Lattices.* "$B$ finite and $P$ a lattice" is not enough: $(\mathbb{N}, \mid)$ and $\operatorname{Sub}(S_3)$ are lattices and the witnesses above have $B$ finite. What a lattice gives is an element of $P$, not of $B$: if $B$ is finite and non-empty, its join $\bigvee B$ lies above every element of $B$ and hence of $A$. For $B = \lbrace 2, 3 \rbrace$ this is $6 \notin B$; for the two subgroups of order $2$ in $S_3$ it is $S_3$.
+source:
+  path: lessons/groups/order/13-mixed-sheet.md
+  first: 410
+  last: 431
+solves: x.grp.order.mixed-sheet.03
+techniques:
+- atom: tech.drop-a-hypothesis
+  citation: '[[tech.drop-a-hypothesis]]: the condition is found by asking which property of $B$ the argument
+    for chains used, and it was only that $B$ has a greatest element.'
+references:
+- grp.order.false-maximal-is-greatest
+- grp.order.false-unique-maximal-is-greatest
+- grp.order.finite-poset-has-maximal
+- grp.order.maximal-and-greatest
+- tech.drop-a-hypothesis
+- x.grp.order.lattice.04
+annotations:
+  technique_note:
+  - '[[tech.drop-a-hypothesis]]: the condition is found by asking which property of $B$ the argument for
+    chains used, and it was only that $B$ has a greatest element.'
+  related_uses:
+  - '[[grp.order.false-maximal-is-greatest]]; [[grp.order.false-unique-maximal-is-greatest]]; [[x.grp.order.lattice.04]].'

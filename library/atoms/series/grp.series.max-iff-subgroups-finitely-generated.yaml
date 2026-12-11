@@ -1,0 +1,20 @@
+id: grp.series.max-iff-subgroups-finitely-generated
+kind: statement
+cluster: series
+status: draft
+body: |-
+  **Theorem (Max means that every subgroup is finitely generated).** A group $G$ satisfies Max if and only if every subgroup of $G$ is finitely generated ([[grp.free.finitely-generated-group]]).
+
+  In particular a group with Max is itself finitely generated. The converse of that is false: a finitely generated group can have a subgroup that is not finitely generated ([[grp.series.false-finitely-generated-implies-max]]). There is no description of Min of this kind.
+source:
+  path: lessons/groups/series/10-chain-conditions.md
+  first: 200
+  last: 204
+references:
+- grp.free.finitely-generated-group
+- grp.series.false-finitely-generated-implies-max
+relations:
+- relation: uses
+  target: grp.order.union-of-chain-of-subgroups
+  reason: The union of an ascending sequence of subgroups is a subgroup, and its finitely many generators
+    lie in one member of the sequence.

@@ -1,0 +1,32 @@
+id: grp.actions.abelian-faithful-transitive-is-regular.proof-commute-and-move
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof B of the abelian theorem: an element fixing one point fixes them all.**
+
+  *Idea.* If $g$ fixes $x$, and $h$ carries $x$ to $y$, then $g$ fixes $y$, because $g$ can be moved past $h$.
+
+  Let $x \in X$ and $g \in G_x$. Let $y \in X$; by transitivity $y = h \cdot x$ for some $h \in G$. Then
+
+  $$g \cdot y = g \cdot (h \cdot x) = (gh) \cdot x = (hg) \cdot x = h \cdot (g \cdot x) = h \cdot x = y ,$$
+
+  using the second axiom, then $gh = hg$, then the second axiom again, then $g \in G_x$. So $g$ fixes every point of $X$, and since the action is faithful, $g = e$. This holds for every $x$, so the action is free; it is transitive by hypothesis, so it is regular. If $G$ is finite, $|X| = |G|$ by part 3 of [[grp.actions.regular-criteria]]. $\blacksquare$
+source:
+  path: lessons/groups/actions/03-transitive-and-regular.md
+  first: 286
+  last: 301
+cited_uses:
+- atom: grp.actions.action
+  citation: '[[grp.actions.action]], and part 3 of [[grp.actions.regular-criteria]] for the count.'
+- atom: grp.actions.regular-criteria
+  citation: '[[grp.actions.action]], and part 3 of [[grp.actions.regular-criteria]] for the count.'
+legacy_target: grp.actions.abelian-faithful-transitive-is-regular
+references:
+- grp.actions.action
+- grp.actions.regular-criteria
+annotations:
+  uses_note:
+  - '[[grp.actions.action]], and part 3 of [[grp.actions.regular-criteria]] for the count.'
+  packaging:
+  - Direct.

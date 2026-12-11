@@ -1,0 +1,22 @@
+id: tech.fibres-are-cosets.eg-sign-halves-the-symmetric-group
+kind: example
+cluster: techniques
+status: draft
+body: |-
+  **Half the permutations are even.** *Serves* [[grp.permutations.alternating-group]] and [[grp.homs.order-of-image]].
+
+  *For $n \ge 2$, $|A_n| = n!/2$, and the odd permutations are exactly the products $(1\,2)\sigma$ with $\sigma \in A_n$.*
+
+  The sign $\varepsilon \colon S_n \to \lbrace 1, -1 \rbrace$ is a homomorphism ([[grp.permutations.sign]]) with kernel $A_n$, and it is onto because $\varepsilon((1\,2)) = -1$. By the move its two fibres are cosets of $A_n$: the fibre over $1$ is $A_n$, and the fibre over $-1$ is $(1\,2) A_n$, since $(1\,2)$ lies in it. The two fibres have the same size and together make up $S_n$, so each has $n!/2$ elements.
+
+  In $S_3$: $A_3 = \lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$, and $(1\,2)(1\,2\,3) = (2\,3)$ and $(1\,2)(1\,3\,2) = (1\,3)$, so $(1\,2)A_3 = \lbrace (1\,2), (2\,3), (1\,3) \rbrace$, the three odd permutations.
+
+  Here the move is the whole argument. Nothing about the sign was used beyond its being a homomorphism onto a group of order $2$.
+source:
+  path: lessons/techniques/fibres-are-cosets.md
+  first: 122
+  last: 132
+references:
+- grp.homs.order-of-image
+- grp.permutations.alternating-group
+- grp.permutations.sign

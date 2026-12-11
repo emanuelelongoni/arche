@@ -1,0 +1,37 @@
+id: x.grp.abelian.free-abelian.01.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** (a) A basis. (b) Not a basis: $(1, 0)$ is missing. (c) Not a basis: $(1, 2) - 2(3, 4) + (5, 6) = (0, 0)$. (d) A basis. (e) Not a basis: $(1, 0, 0)$ is missing.
+
+  By [[grp.abelian.bases-and-unimodular-matrices]], $n$ vectors of $\mathbb{Z}^n$ form a basis exactly when the matrix with them as columns has determinant $\pm 1$, and a list of any other length is never a basis.
+
+  (a) $3 \cdot 2 - 5 \cdot 1 = 1$: a basis.
+
+  (b) $2 \cdot 5 - 3 \cdot 4 = -2$: not a basis. The first coordinate of $a(2, 3) + b(4, 5)$ is $2a + 4b$, which is even, so $(1, 0)$ is not a combination. The two vectors are independent, since the determinant is not $0$.
+
+  (c) Three vectors in a group of rank $2$ are never a basis ([[grp.abelian.rank-well-defined]]), and here is a relation: $(1 - 6 + 5,\ 2 - 8 + 6) = (0, 0)$.
+
+  (d) The matrix with these columns has rows $(1, 0, 5)$, $(2, 1, 6)$, $(3, 4, 0)$. Expanding along the first row, its determinant is $1 \cdot (1 \cdot 0 - 6 \cdot 4) - 0 + 5 \cdot (2 \cdot 4 - 1 \cdot 3) = -24 + 25 = 1$: a basis.
+
+  (e) The determinant is $1 \cdot (1 \cdot 1 - 0 \cdot 1) - 0 + 1 \cdot (1 \cdot 1 - 1 \cdot 0) = 2$ (rows $(1, 0, 1)$, $(1, 1, 0)$, $(0, 1, 1)$, expanded along the first row). The coordinates of $a(1, 1, 0) + b(0, 1, 1) + c(1, 0, 1) = (a + c,\ a + b,\ b + c)$ add up to $2(a + b + c)$, an even number, so $(1, 0, 0)$, whose coordinates add up to $1$, is not a combination.
+source:
+  path: lessons/groups/abelian/09-free-abelian.md
+  first: 425
+  last: 452
+solves: x.grp.abelian.free-abelian.01
+techniques: []
+references:
+- grp.abelian.bases-and-unimodular-matrices
+- grp.abelian.eg-basis-of-a-subgroup-of-z3
+- grp.abelian.index-is-determinant
+- grp.abelian.rank-well-defined
+annotations:
+  technique_note:
+  - None from the registry. Each part computes a determinant and applies the theorem on determinants;
+    the missing vectors are found from a parity that every combination has.
+  related_uses:
+  - The parity in (e) is the homomorphism $\mathbb{Z}^3 \to \mathbb{Z}/2$ whose kernel is the subgroup
+    of [[grp.abelian.eg-basis-of-a-subgroup-of-z3]]; the vectors of (e) generate exactly that subgroup,
+    of index $2 = \det$, as [[grp.abelian.index-is-determinant]] predicts.

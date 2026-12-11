@@ -1,0 +1,37 @@
+id: grp.linear.sl2-f3-structure.proof-count-elements-of-order-two
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof of statement 1 of the theorem on $SL_2(\mathbb{F}_3)$: count the elements of order $2$.**
+
+  *Idea.* The number of elements of order $2$ is preserved by isomorphisms ([[tech.distinguish-by-an-invariant]]). In $SL_2$ over a field where $1 \ne -1$ there is only one.
+
+  *Lemma.* Let $F$ be a field in which $1 \ne -1$, and let $A \in SL_2(F)$ with $A^2 = I$. Then $A = I$ or $A = -I$.
+
+  Let $\tau$ be the trace of $A$. The Cayley–Hamilton theorem for a $2 \times 2$ matrix of determinant $1$ says $A^2 - \tau A + I = 0$. With $A^2 = I$ this gives $\tau A = 2I$. Since $2 \ne 0$ in $F$ and $A$ is invertible, $\tau \ne 0$, so $A = (2/\tau) I$ is a scalar matrix $aI$, and $a^2 = 1$ gives $a = \pm 1$.
+
+  So $-I$ is the only element of order $2$ of $SL_2(\mathbb{F}_3)$. In $S_4$ the elements of order $2$ are the six transpositions and the three products of two disjoint transpositions ([[grp.permutations.order-from-cycle-type]]). An isomorphism preserves the order of each element, so $SL_2(\mathbb{F}_3) \not\cong S_4$.
+
+  For statement 3: $h^2 = \begin{pmatrix} 1 & 1 \\ 1 & 2 \end{pmatrix}$ and $h^4 = \begin{pmatrix} 2 & 3 \\ 3 & 5 \end{pmatrix} = -I$, so $h$ has order $8$. In $S_4 \times C_2$ the order of $(\sigma, c)$ is the least common multiple of the orders of $\sigma$ and $c$; the orders in $S_4$ are $1, 2, 3, 4$, so the orders in $S_4 \times C_2$ are $1, 2, 3, 4, 6$. $\blacksquare$
+source:
+  path: lessons/groups/linear/11-exceptional-isomorphisms.md
+  first: 563
+  last: 578
+cited_uses:
+- atom: grp.permutations.order-from-cycle-type
+  citation: '[[grp.permutations.order-from-cycle-type]]; the Cayley–Hamilton theorem for $2 \times 2$
+    matrices.'
+legacy_target: grp.linear.sl2-f3-structure
+references:
+- grp.permutations.order-from-cycle-type
+- grp.zoo.sl2-f3-not-s4.proof-count-involutions
+- tech.distinguish-by-an-invariant
+annotations:
+  uses_note:
+  - '[[grp.permutations.order-from-cycle-type]]; the Cayley–Hamilton theorem for $2 \times 2$ matrices.'
+  packaging:
+  - 'Direct. The lemma needs the size $2$: in $SL_3(\mathbb{F}_3)$ the matrix $\mathrm{diag}(1, -1, -1)$
+    has square $I$ and is not $\pm I$. The zoo proves statement 1 by sorting the $24$ matrices by trace
+    ([[grp.zoo.sl2-f3-not-s4.proof-count-involutions]]); that is the same invariant, reached by listing,
+    where the lemma reaches it for all fields at once.'

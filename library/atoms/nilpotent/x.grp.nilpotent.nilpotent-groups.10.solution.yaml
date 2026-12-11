@@ -1,0 +1,29 @@
+id: x.grp.nilpotent.nilpotent-groups.10.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  **Answer.** The missing step is: *$N_k \le \gamma_k(G)$ for every $k \ge 1$.* By induction on $k$: $N_1 = N \le G = \gamma_1(G)$, and if $N_k \le \gamma_k(G)$ then $N_{k+1} = [N_k, G] \le [\gamma_k(G), G] = \gamma_{k+1}(G)$, because enlarging one entry of a bracket of subgroups can only enlarge the bracket. The choice is $N = G$.
+
+  *What a marker accepts.* For the missing step, the inclusion $N_k \le \gamma_k(G)$ for every $k \ge 1$, or the equivalent $N \le \gamma_k(G)$ for every $k \ge 1$ (equivalent because $N_k = N$ under the supposition), or either inclusion for $k = c + 1$ alone; in each case with the induction on $k$ that proves it, through $[A, G] \le [B, G]$ for $A \le B$. An inclusion stated with no reason is not accepted. For the last part, the choice $N = G$.
+
+  *The deduction.* Take $N = G$: then $[G, G] = G' \ne G$. So a non-trivial nilpotent group is never perfect, and its abelianisation $G/G'$ is never trivial.
+source:
+  path: lessons/groups/nilpotent/02-nilpotent-groups.md
+  first: 691
+  last: 714
+solves: x.grp.nilpotent.nilpotent-groups.10
+techniques:
+- atom: tech.commute-down-a-normal-subgroup
+  citation: '[[tech.commute-down-a-normal-subgroup]].'
+references:
+- grp.nilpotent.no-proper-supplement-of-derived
+- grp.nilpotent.normal-meets-centre
+- tech.commute-down-a-normal-subgroup
+annotations:
+  technique_note:
+  - '[[tech.commute-down-a-normal-subgroup]].'
+  related_uses:
+  - 'The same chain is Proof A of [[grp.nilpotent.normal-meets-centre]]. The statement $G'' \ne G$ for
+    non-trivial nilpotent $G$ is strengthened by [[grp.nilpotent.no-proper-supplement-of-derived]], and
+    it shows at once that $S_4$ is not nilpotent: its normal subgroup $A_4$ has $[A_4, S_4] = A_4$.'

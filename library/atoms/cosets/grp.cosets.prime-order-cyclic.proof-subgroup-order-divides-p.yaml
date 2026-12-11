@@ -1,0 +1,33 @@
+id: grp.cosets.prime-order-cyclic.proof-subgroup-order-divides-p
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof that a group of prime order is cyclic.**
+
+  *Idea.* A subgroup has order $1$ or $p$, because those are the only divisors of $p$; a subgroup containing an element other than $e$ is too big for order $1$.
+
+  Let $K$ be any subgroup of $G$. By Lagrange's theorem ([[grp.cosets.lagrange]]), $|K|$ divides $p$, so $|K| = 1$ or $|K| = p$. If $|K| = 1$ then $K = \lbrace e \rbrace$. If $|K| = p$ then $K$ is a subset of $G$ with as many elements as $G$, so $K = G$. This proves the last claim.
+
+  Since $p \ge 2$, the group $G$ has an element $g \ne e$. The subgroup $\langle g \rangle$ contains $e$ and $g$, so it is not $\lbrace e \rbrace$; by what was just shown, $\langle g \rangle = G$. So every element other than $e$ generates $G$, and $G$ is cyclic ([[grp.foundations.cyclic-group]]). $\blacksquare$
+
+
+  No proof by a different idea is known to the writer: every proof found has to rule out a subgroup of order strictly between $1$ and $p$, and that is what Lagrange's theorem does.
+source:
+  path: lessons/groups/cosets/02-lagrange.md
+  first: 196
+  last: 209
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.cosets.lagrange]], [[grp.foundations.cyclic-group]].'
+- atom: grp.foundations.cyclic-group
+  citation: '[[grp.cosets.lagrange]], [[grp.foundations.cyclic-group]].'
+legacy_target: grp.cosets.prime-order-cyclic
+references:
+- grp.cosets.lagrange
+- grp.foundations.cyclic-group
+annotations:
+  uses_note:
+  - '[[grp.cosets.lagrange]], [[grp.foundations.cyclic-group]].'
+  packaging:
+  - Direct, by cases on the order of a subgroup.

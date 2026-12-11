@@ -1,0 +1,44 @@
+id: x.tech.use-the-smallest-prime-divisor.14.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* The finite proof used $|G|$ only to bound the image of the action on cosets. That image is a finite group in any case, so the task is to find a hypothesis on $G$ that still controls the primes dividing its order.
+
+  **(a) Yes.** Let $[G : H] = p$, and let $\varphi \colon G \to S_p$ come from the action on the cosets of $H$; its kernel $N$ lies in $H$ ([[grp.actions.n-factorial]]), and its image $I$ is a finite group of order dividing $p!$, transitive on $p$ points, so $p$ divides $|I|$. Suppose a prime $q < p$ divides $|I|$. By Cauchy's theorem $I$ has an element of order $q$, say $\varphi(g)$. The element $g$ has finite order $m$, and $\varphi(g)^m = e$, so $q$ divides $m$, against the hypothesis. So every prime dividing $|I|$ is at least $p$; since $|I|$ divides $p!$ it is a power of $p$ dividing $p!$, so $|I| = p$. Then $[G : N] = p = [G : H]$ and $N = H$.
+
+  **(b) No.** Torsion-free groups satisfy the weaker hypothesis vacuously, and some have non-normal subgroups of index $3$: the group of maps of $\mathbb{Z} \times \mathbb{Z}$ found in [[x.grp.actions.n-factorial.16]] is one. The step of (a) that fails is "$g$ has finite order $m$": an element of infinite order can map to an element of order $2$ in $S_3$.
+
+  **(c)** For $p = 2$ the argument of (a) has nothing to exclude: no prime is smaller than $2$, so $|I|$ divides $2! = 2$ for any $G$. Equivalently, the coset other than $H$ is the complement of $H$ on both sides ([[grp.cosets.index-two-normal]]).
+
+  *What else a reader might find.* [[x.grp.actions.n-factorial.15]] gives a different replacement for finiteness at $p = 3$: every element is a square. At $p = 3$ the hypothesis of (a) implies that one: an element $g$ of odd order $2k + 1$ is the square of $g^{k+1}$. The converse fails: in the additive group of the rationals every element is a double, yet every non-zero element has infinite order. Without either hypothesis index $3$ can fail, as the infinite dihedral group shows ([[grp.actions.false-index-three-is-normal-in-an-infinite-group]]). The same replacement works for use 2 of the move: in a group whose element orders are all finite and have no prime factor less than $p$, a normal subgroup of order $p$ is central, by the same argument applied to the image in $\operatorname{Aut}(N)$, of order dividing $p - 1$.
+source:
+  path: lessons/techniques/use-the-smallest-prime-divisor.md
+  first: 506
+  last: 533
+solves: x.tech.use-the-smallest-prime-divisor.14
+techniques:
+- atom: tech.act-on-cosets
+  citation: '[[tech.use-the-smallest-prime-divisor]], generalised; [[tech.act-on-cosets]]; [[tech.test-against-infinite-groups]]
+    for (b).'
+- atom: tech.test-against-infinite-groups
+  citation: '[[tech.use-the-smallest-prime-divisor]], generalised; [[tech.act-on-cosets]]; [[tech.test-against-infinite-groups]]
+    for (b).'
+- atom: tech.use-the-smallest-prime-divisor
+  citation: '[[tech.use-the-smallest-prime-divisor]], generalised; [[tech.act-on-cosets]]; [[tech.test-against-infinite-groups]]
+    for (b).'
+references:
+- grp.actions.false-index-three-is-normal-in-an-infinite-group
+- grp.actions.n-factorial
+- grp.cosets.index-two-normal
+- tech.act-on-cosets
+- tech.test-against-infinite-groups
+- tech.use-the-smallest-prime-divisor
+- x.grp.actions.n-factorial.15
+- x.grp.actions.n-factorial.16
+annotations:
+  technique_note:
+  - '[[tech.use-the-smallest-prime-divisor]], generalised; [[tech.act-on-cosets]]; [[tech.test-against-infinite-groups]]
+    for (b).'
+  related_uses:
+  - '[[x.grp.actions.n-factorial.15]]; [[x.grp.actions.n-factorial.16]]; [[grp.actions.false-index-three-is-normal-in-an-infinite-group]].'

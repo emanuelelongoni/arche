@@ -1,0 +1,38 @@
+id: grp.extensions.extension
+kind: definition
+cluster: extensions
+status: draft
+body: |-
+  **Definition (extension, morphism, equivalence).** Let $N$ and $Q$ be groups.
+
+  1. An *extension of $N$ by $Q$* is a triple $E = (G, \iota, \pi)$ in which $G$ is a group, $\iota \colon N \to G$ is an injective homomorphism, $\pi \colon G \to Q$ is a surjective homomorphism, and $\iota(N) = \ker \pi$. It is written
+
+     $$1 \longrightarrow N \xrightarrow{\ \iota\ } G \xrightarrow{\ \pi\ } Q \longrightarrow 1 .$$
+
+     $N$ is the *kernel*, $Q$ the *quotient* and $G$ the *middle group* of the extension. Some books say "an extension of $Q$ by $N$" for the same thing; this library always says "kernel $N$, quotient $Q$".
+  2. Since $\iota(N)$ is the kernel of $\pi$, it is a normal subgroup of $G$, and by [[grp.homs.first-isomorphism]] $\pi$ induces an isomorphism $G/\iota(N) \to Q$. Conversely, for every normal subgroup $K$ of a group $G$, the inclusion $K \to G$ and the quotient map $G \to G/K$ make $G$ an extension of $K$ by $G/K$.
+  3. A *morphism* from an extension $(G, \iota, \pi)$ of $N$ by $Q$ to another extension $(G', \iota', \pi')$ of the same $N$ by the same $Q$ is a homomorphism $\theta \colon G \to G'$ with
+
+     $$\theta \circ \iota = \iota' \qquad\text{and}\qquad \pi' \circ \theta = \pi :$$
+
+     on $N$ it is "the identity" and on $Q$ it induces "the identity".
+  4. Two extensions of $N$ by $Q$ are *equivalent* if there is a morphism from the first to the second. A morphism from an extension to itself is a *self-equivalence*.
+
+  Equivalence asks much more than an isomorphism of middle groups. [[grp.extensions.equivalence-is-isomorphism]] shows that it is an equivalence relation.
+source:
+  path: lessons/groups/extensions/01-extension-problem.md
+  first: 118
+  last: 135
+references:
+- grp.extensions.equivalence-is-isomorphism
+- grp.homs.first-isomorphism
+relations:
+- relation: generalises
+  target: grp.products.semidirect-product
+  reason: A semidirect product N ⋊ Q with the inclusion of N and the projection to Q is an extension of
+    N by Q; the split extensions of lesson.grp.extensions.split-extensions are exactly those equivalent
+    to one of these.
+- relation: uses
+  target: grp.homs.short-exact-sequence
+  reason: Equivalence of extensions is defined for short exact sequences with the same two ends, compared
+    by a homomorphism of the middle groups.

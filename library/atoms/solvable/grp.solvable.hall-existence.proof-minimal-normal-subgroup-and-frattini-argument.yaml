@@ -1,0 +1,93 @@
+id: grp.solvable.hall-existence.proof-minimal-normal-subgroup-and-frattini-argument
+kind: proof
+cluster: solvable
+status: draft
+body: |-
+  **Proof B of Hall's theorem: a minimal normal subgroup of $G/M$ and the Frattini argument.**
+
+  *Idea.* Keep the induction of Proof A, which settles everything except the situation of a normal $p$-subgroup $M$ with $p \notin \pi$ and $G/M$ a $\pi$-group. There, instead of quoting Schur–Zassenhaus, go one layer up: a minimal normal subgroup $A/M$ of the solvable group $G/M$ is a $q$-group with $q \in \pi$, and a Sylow $q$-subgroup $Q$ of $A$ is a piece of the wanted Hall subgroup. The Frattini argument gives $G = M N_G(Q)$; then either $N_G(Q)$ is smaller than $G$, and induction applies to it, or $Q$ is normal in $G$, and induction applies to $G/Q$.
+
+  *Proof.* Fix $\pi$ and argue by strong induction on $n = |G|$ as in Proof A: the case $n = 1$ is the same, and for $n > 1$ choose a minimal normal subgroup $M$ of $G$, elementary abelian of order $p^m$, $m \ge 1$ ([[grp.solvable.minimal-normal-elementary-abelian]]), and put $\bar G = G/M$, solvable of smaller order ([[grp.solvable.closure-properties]]).
+
+  *Case 1 ($p \in \pi$), Case 2a and Case 2c are word for word as in Proof A*, and use only the induction hypothesis, the order criterion, the product formula and the correspondence theorem. In brief: if $p \in \pi$, every Hall $\pi$-subgroup contains $M$ (because $HM$ is a $\pi$-subgroup containing $H$), so existence and conjugacy pass up from $\bar G$ through the correspondence theorem. If $p \notin \pi$, every Hall $\pi$-subgroup $H$ meets $M$ only in $e$ and $HM/M$ is a Hall $\pi$-subgroup of $\bar G$; a Hall $\pi$-subgroup $L/M$ of $\bar G$ with $L \ne G$ gives a Hall $\pi$-subgroup of $G$ inside $L$, by induction applied to $L$; and two Hall $\pi$-subgroups $H, K$ of $G$ can be conjugated so that $H_1M = KM = J$, after which, if $J \ne G$, induction applied to $J$ conjugates them.
+
+  What remains are Cases 2b and 2d, in which $p \notin \pi$ and $\bar G$ is a $\pi$-group: $n = n_\pi p^m$. They are treated here without the Schur–Zassenhaus theorem. If $\bar G = 1$, then $G = M$, $n_\pi = 1$, and the only Hall $\pi$-subgroup is $1$; both cases are settled. So let $\bar G \ne 1$. The solvable group $\bar G$ has a minimal normal subgroup, an elementary abelian $q$-group for a prime $q$; write it $A/M$, with $M < A \trianglelefteq G$ and $|A| = p^m q^k$, $k \ge 1$. Since $q$ divides $|\bar G| = n_\pi$, we have $q \in \pi$ and $q \ne p$.
+
+  *Case 2b, existence.* Let $Q$ be a Sylow $q$-subgroup of $A$ ([[grp.sylow.existence]]), of order $q^k$. By the Frattini argument ([[grp.sylow.frattini-argument]]), $G = A\, N_G(Q)$. Since $Q \cap M = 1$ (coprime orders), $|MQ| = p^m q^k = |A|$, so $A = MQ$ and $G = MQ\,N_G(Q) = M\,N_G(Q)$, because $Q \le N_G(Q)$. Put $N = N_G(Q)$.
+
+  - If $N \ne G$: by the product formula $n = |MN| = p^m |N| / |M \cap N|$, so $[G:N] = p^m/|M \cap N|$ is a power of $p$ and $|N|_\pi = n_\pi$. $N$ is solvable and smaller than $G$, so by the induction hypothesis it has a Hall $\pi$-subgroup $H$, of order $|N|_\pi = n_\pi$; $H$ is a Hall $\pi$-subgroup of $G$.
+  - If $N = G$: $Q$ is a non-trivial normal subgroup of $G$. The solvable group $G/Q$ is smaller than $G$, so it has a Hall $\pi$-subgroup $H/Q$, of order $(n/q^k)_\pi = n_\pi/q^k$ (as $q \in \pi$). Then $|H| = n_\pi$, and $H$ is a Hall $\pi$-subgroup of $G$.
+
+  *Case 2d, conjugacy.* Here $H_1$ and $K$ are Hall $\pi$-subgroups of $G$ with $H_1M = KM = G$. Take $A$ and $q$ as above. Since $H_1A \supseteq H_1M = G$, the product formula gives $|H_1 \cap A| = |H_1||A|/n = n_\pi \cdot p^m q^k / (n_\pi p^m) = q^k$; so $H_1 \cap A$ is a Sylow $q$-subgroup of $A$, and likewise $K \cap A$. By Sylow's conjugacy theorem in $A$ ([[grp.sylow.conjugacy]]) there is $a \in A$ with $a(K \cap A)a^{-1} = H_1 \cap A$. Put $K_1 = aKa^{-1}$; since $aAa^{-1} = A$, we have $K_1 \cap A = a(K \cap A)a^{-1} = H_1 \cap A$. Call this subgroup $Q_1$. It is normal in $H_1$, as the intersection of $H_1$ with the normal subgroup $A$ of $G$, and for the same reason normal in $K_1$. So $H_1$ and $K_1$ both lie in $N = N_G(Q_1)$.
+
+  - If $N \ne G$: $H_1$ and $K_1$ are subgroups of $N$ of order $n_\pi$; since $n_\pi$ divides $|N|$ and $|N|$ divides $n$, $|N|_\pi = n_\pi$, so they are Hall $\pi$-subgroups of the solvable group $N$, smaller than $G$, and by the induction hypothesis they are conjugate in $N$.
+  - If $N = G$: $Q_1$ is a normal subgroup of $G$ of order $q^k > 1$, contained in $H_1$ and in $K_1$. Then $H_1/Q_1$ and $K_1/Q_1$ are subgroups of $G/Q_1$ of order $n_\pi/q^k = (n/q^k)_\pi$, so Hall $\pi$-subgroups of the smaller solvable group $G/Q_1$, and by the induction hypothesis $(gQ_1)(H_1/Q_1)(gQ_1)^{-1} = K_1/Q_1$ for some $g \in G$; by the correspondence theorem $gH_1g^{-1} = K_1$.
+
+  In both sub-cases $K_1$ is conjugate to $H_1$, so $K = a^{-1}K_1a$ is conjugate to $H_1$, and hence to the original $H$. This completes the induction. $\blacksquare$
+
+
+  *Comparing the two proofs.* Proofs A and B share the frame and differ only at the hard case: a normal $p$-subgroup $M$ with $p \notin \pi$ and $G/M$ a $\pi$-group, where the Hall $\pi$-subgroups of $G$ are exactly the complements of $M$. Proof A quotes the abelian case of the Schur–Zassenhaus theorem, which is proved in lesson 7 from coset representatives of $M$ and uses that $M$ is abelian and that $|M|$ is coprime to $[G:M]$ ([[grp.solvable.schur-zassenhaus-abelian-case]]). Proof B uses only Sylow's theorems, the Frattini argument and the induction hypothesis. Its hard case never uses that $M$ is abelian, nor that it is minimal: only that $M$ is a normal $p$-subgroup and that $G$, and so $G/M$, is solvable, which provides the $q$-group $A/M$. So these are two ideas, not two packagings of one: Proof A obtains the complement from an argument inside the abelian group $M$, Proof B assembles it from Sylow subgroups one prime at a time. The two hypotheses they lean on in the hard case, "$M$ abelian" and "$G/M$ solvable", correspond to the two alternative hypotheses of the conjugacy part of the Schur–Zassenhaus theorem ([[grp.solvable.schur-zassenhaus-conjugacy]]), either of which suffices there: that the normal Hall subgroup is solvable, of which "$M$ abelian" is a special case, or that the quotient is solvable; the hard case of Proof B is in effect a proof of that theorem for a normal $p$-subgroup of a solvable group. Proof B shows that Hall's theorem is Sylow theory carried along an induction; the frame common to both proofs, induction through a minimal normal subgroup, also proves the containment theorem below, which uses no Sylow theory; Proof A shows the one place where coprimality is used, and its hard case needs nothing of $G/M$ beyond its order.
+source:
+  path: lessons/groups/solvable/08-hall-theorems.md
+  first: 224
+  last: 251
+cited_uses:
+- atom: grp.cosets.product-formula
+  citation: '[[grp.solvable.p-complement]], [[grp.solvable.minimal-normal-elementary-abelian]], [[grp.solvable.closure-properties]],
+    [[grp.sylow.existence]], [[grp.sylow.conjugacy]], [[grp.sylow.frattini-argument]], [[grp.cosets.product-formula]],
+    [[grp.cosets.product-is-subgroup]], [[grp.homs.correspondence]].'
+- atom: grp.cosets.product-is-subgroup
+  citation: '[[grp.solvable.p-complement]], [[grp.solvable.minimal-normal-elementary-abelian]], [[grp.solvable.closure-properties]],
+    [[grp.sylow.existence]], [[grp.sylow.conjugacy]], [[grp.sylow.frattini-argument]], [[grp.cosets.product-formula]],
+    [[grp.cosets.product-is-subgroup]], [[grp.homs.correspondence]].'
+- atom: grp.homs.correspondence
+  citation: '[[grp.solvable.p-complement]], [[grp.solvable.minimal-normal-elementary-abelian]], [[grp.solvable.closure-properties]],
+    [[grp.sylow.existence]], [[grp.sylow.conjugacy]], [[grp.sylow.frattini-argument]], [[grp.cosets.product-formula]],
+    [[grp.cosets.product-is-subgroup]], [[grp.homs.correspondence]].'
+- atom: grp.solvable.closure-properties
+  citation: '[[grp.solvable.p-complement]], [[grp.solvable.minimal-normal-elementary-abelian]], [[grp.solvable.closure-properties]],
+    [[grp.sylow.existence]], [[grp.sylow.conjugacy]], [[grp.sylow.frattini-argument]], [[grp.cosets.product-formula]],
+    [[grp.cosets.product-is-subgroup]], [[grp.homs.correspondence]].'
+- atom: grp.solvable.minimal-normal-elementary-abelian
+  citation: '[[grp.solvable.p-complement]], [[grp.solvable.minimal-normal-elementary-abelian]], [[grp.solvable.closure-properties]],
+    [[grp.sylow.existence]], [[grp.sylow.conjugacy]], [[grp.sylow.frattini-argument]], [[grp.cosets.product-formula]],
+    [[grp.cosets.product-is-subgroup]], [[grp.homs.correspondence]].'
+- atom: grp.solvable.p-complement
+  citation: '[[grp.solvable.p-complement]], [[grp.solvable.minimal-normal-elementary-abelian]], [[grp.solvable.closure-properties]],
+    [[grp.sylow.existence]], [[grp.sylow.conjugacy]], [[grp.sylow.frattini-argument]], [[grp.cosets.product-formula]],
+    [[grp.cosets.product-is-subgroup]], [[grp.homs.correspondence]].'
+- atom: grp.sylow.conjugacy
+  citation: '[[grp.solvable.p-complement]], [[grp.solvable.minimal-normal-elementary-abelian]], [[grp.solvable.closure-properties]],
+    [[grp.sylow.existence]], [[grp.sylow.conjugacy]], [[grp.sylow.frattini-argument]], [[grp.cosets.product-formula]],
+    [[grp.cosets.product-is-subgroup]], [[grp.homs.correspondence]].'
+- atom: grp.sylow.existence
+  citation: '[[grp.solvable.p-complement]], [[grp.solvable.minimal-normal-elementary-abelian]], [[grp.solvable.closure-properties]],
+    [[grp.sylow.existence]], [[grp.sylow.conjugacy]], [[grp.sylow.frattini-argument]], [[grp.cosets.product-formula]],
+    [[grp.cosets.product-is-subgroup]], [[grp.homs.correspondence]].'
+- atom: grp.sylow.frattini-argument
+  citation: '[[grp.solvable.p-complement]], [[grp.solvable.minimal-normal-elementary-abelian]], [[grp.solvable.closure-properties]],
+    [[grp.sylow.existence]], [[grp.sylow.conjugacy]], [[grp.sylow.frattini-argument]], [[grp.cosets.product-formula]],
+    [[grp.cosets.product-is-subgroup]], [[grp.homs.correspondence]].'
+legacy_target: grp.solvable.hall-existence
+references:
+- grp.cosets.product-formula
+- grp.cosets.product-is-subgroup
+- grp.homs.correspondence
+- grp.solvable.closure-properties
+- grp.solvable.minimal-normal-elementary-abelian
+- grp.solvable.p-complement
+- grp.solvable.schur-zassenhaus-abelian-case
+- grp.solvable.schur-zassenhaus-conjugacy
+- grp.sylow.conjugacy
+- grp.sylow.existence
+- grp.sylow.frattini-argument
+annotations:
+  uses_note:
+  - '[[grp.solvable.p-complement]], [[grp.solvable.minimal-normal-elementary-abelian]], [[grp.solvable.closure-properties]],
+    [[grp.sylow.existence]], [[grp.sylow.conjugacy]], [[grp.sylow.frattini-argument]], [[grp.cosets.product-formula]],
+    [[grp.cosets.product-is-subgroup]], [[grp.homs.correspondence]].'
+  packaging:
+  - 'Strong induction on $|G|$, with the same case split as Proof A; in the hard cases a second split,
+    on whether the normaliser of a Sylow subgroup is all of $G$. The induction hypothesis is applied to
+    groups that are neither quotients of $G$ by $M$ nor preimages of subgroups of $G/M$: to $N_G(Q)$ and
+    to $G/Q$.'

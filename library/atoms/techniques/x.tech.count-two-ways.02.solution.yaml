@@ -1,0 +1,32 @@
+id: x.tech.count-two-ways.02.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* "In exactly one way" says that the map $(h, k) \mapsto hk$ from $H \times K$ to $S_5$ is a bijection. Its domain has $|H||K|$ elements, and how many of them land on one element is the size of a fibre. Counting $H \times K$ once directly and once sorted by products turns the condition into a condition on orders.
+
+  **Answer.** For example $H$ the $24$ permutations that fix $5$, and $K = \langle (1\,2\,3\,4\,5) \rangle$. Another answer is $H = A_5$ and $K = \langle (1\,2) \rangle$.
+
+  Count $H \times K$, with $|H||K|$ pairs, by the product $hk$. By the argument of Problem 1, which works in any group, if $h'k' = hk$ then $x = h^{-1}h'$ lies in $H \cap K$ and $(h', k') = (hx, x^{-1}k)$, and each $x \in H \cap K$ gives such a pair; so each element of $HK$ is the product of exactly $|H \cap K|$ pairs, and $|H||K| = |HK| \cdot |H \cap K|$. Every element of $S_5$ is $hk$ in exactly one way exactly when $HK = S_5$ and the fibres have one element, that is, when $H \cap K = \lbrace e \rbrace$ and $|H||K| = 120$.
+
+  For the first answer, $|H||K| = 24 \times 5 = 120$. The elements of $K$ other than $e$ are the powers $(1\,2\,3\,4\,5)^j$ with $1 \le j \le 4$, each a five-cycle, which moves $5$; so none lies in $H$, and $H \cap K = \lbrace e \rbrace$. For the second, $|H||K| = 60 \times 2 = 120$, and $(1\,2)$ is odd, so it is not in $A_5$.
+
+  The orders alone do not decide it. With $H = A_5$ and $K = \langle (1\,2)(3\,4) \rangle$ the product of the orders is again $120$, but $(1\,2)(3\,4)$ is even, so $|H \cap K| = 2$ and $HK = A_5$ has only $60$ elements.
+source:
+  path: lessons/techniques/count-two-ways.md
+  first: 257
+  last: 278
+solves: x.tech.count-two-ways.02
+techniques:
+- atom: tech.count-two-ways
+  citation: '[[tech.count-two-ways]].'
+references:
+- grp.cosets.factorisation-criterion
+- grp.cosets.intersection-lower-bound
+- grp.cosets.product-formula
+- tech.count-two-ways
+annotations:
+  technique_note:
+  - '[[tech.count-two-ways]].'
+  related_uses:
+  - '[[grp.cosets.product-formula]]; [[grp.cosets.intersection-lower-bound]]; [[grp.cosets.factorisation-criterion]].'

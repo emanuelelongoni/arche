@@ -1,0 +1,23 @@
+id: x.grp.classification.order-12-completeness.08
+kind: problem
+cluster: classification
+status: draft
+body: |-
+  The following argument "proves" a false statement. Exactly one step is wrong. Which one, and why?
+
+  *Claim.* A group $G$ of order $12$ with a normal subgroup $\langle a \rangle$ of order $3$ and an element $b$ of order $4$ is abelian.
+
+  1. Since $\langle a \rangle$ is normal, $b a b^{-1}$ is an element of order $3$ of $\langle a \rangle$, so $b a b^{-1} = a$ or $b a b^{-1} = a^2$.
+  2. In both cases $b^2 a b^{-2} = a$: in the first case directly, and in the second because $b^2 a b^{-2} = b a^2 b^{-1} = (b a b^{-1})^2 = a^4 = a$.
+  3. So $b^2$ commutes with $a$. Also $b$ commutes with $b^2$.
+  4. Since $b$ commutes with $b^2$, and $b^2$ commutes with $a$, the element $b$ commutes with $a$.
+  5. The subgroups $\langle a \rangle$ and $\langle b \rangle$ meet only in $e$, so their product has $12$ elements and is $G$. As $a$ and $b$ commute, $G$ is abelian.
+source:
+  path: lessons/groups/classification/06-order-12-completeness.md
+  first: 787
+  last: 812
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

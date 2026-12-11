@@ -1,0 +1,24 @@
+id: grp.pgroups.units-mod-prime-power
+kind: statement
+cluster: pgroups
+status: draft
+body: |-
+  **Theorem (the units modulo a prime power).** Let $m \ge 1$ and write $U(p^m)$ for the group of units of the ring $\mathbb{Z}/p^m$ under multiplication ([[grp.zoo.units-mod-n]]); it has $p^{m-1}(p-1)$ elements, the residues prime to $p$.
+
+  1. *The key congruences.* If $p$ is odd, then $(1 + p)^{p^j} \equiv 1 + p^{j+1} \pmod{p^{j+2}}$ for every $j \ge 0$. For $p = 2$, $\ 5^{2^j} \equiv 1 + 2^{j+2} \pmod{2^{j+3}}$ for every $j \ge 0$.
+  2. *$p$ odd.* $U(p^m)$ is cyclic. The residues congruent to $1$ modulo $p$ form its subgroup $\langle 1 + p \rangle$, of order $p^{m-1}$. If $m \ge 2$, the solutions of $r^p \equiv 1 \pmod{p^m}$ are exactly the $p$ residues
+     $$r \equiv 1 + k p^{m-1} \pmod{p^m}, \qquad 0 \le k \le p - 1,$$
+     and the elements of order $p$ are those with $k \ne 0$.
+  3. *$p = 2$.* $U(2)$ is trivial and $U(4) = \lbrace 1, -1 \rbrace$. If $m \ge 3$, then $5$ has order $2^{m-2}$ in $U(2^m)$, the subgroups $\langle -1 \rangle$ and $\langle 5 \rangle$ meet only in $1$, and
+     $$U(2^m) = \langle -1 \rangle \times \langle 5 \rangle \cong C_2 \times C_{2^{m-2}} .$$
+     It is not cyclic. It has exactly three involutions,
+     $$-1, \qquad 1 + 2^{m-1}, \qquad -1 + 2^{m-1},$$
+     so the solutions of $r^2 \equiv 1 \pmod{2^m}$ are these three residues and $1$.
+
+  In the rest of the lesson the theorem is applied with modulus $N = p^{n-1}$, that is with $m = n - 1$: the exponents $p^{m-1}$ and $2^{m-1}$ become $p^{n-2}$ and $2^{n-2}$.
+source:
+  path: lessons/groups/pgroups/11-cyclic-maximal-subgroup.md
+  first: 172
+  last: 186
+references:
+- grp.zoo.units-mod-n

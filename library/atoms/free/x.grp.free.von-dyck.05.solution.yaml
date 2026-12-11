@@ -1,0 +1,38 @@
+id: x.grp.free.von-dyck.05.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  **Answer.** (a) For instance $G_1 = D_4 = \langle a, b \mid a^4, b^2, baba \rangle$, $G_2 = Q_8 = \langle a, b \mid a^4, a^2 b^{-2}, b a b^{-1} a \rangle$, $H = D_4$, $h_1 = \rho$, $h_2 = \sigma$. (b) See below.
+
+  (a) The assignment satisfies the relators of the first presentation ($\rho^4 = \sigma^2 = e$ and $\sigma\rho\sigma\rho = e$), and fails the relator $a^2 b^{-2}$ of the second ($\rho^2 \sigma^{-2} = \rho^2 \ne e$). With abelian groups an example with $H$ abelian is possible: $C_8 = \langle a, b \mid a^8, b \rangle$ and $C_4 \times C_2 = \langle a, b \mid a^4, b^2, a b a^{-1} b^{-1} \rangle$, with $H = C_8 = \langle z \rangle$, $a \mapsto z$, $b \mapsto e$; the first relators hold, and $a^4 \mapsto z^4 \ne e$.
+
+  (b) A non-abelian group of order $8$ is isomorphic to $D_4$ or $Q_8$ ([[grp.classification.order-8]]), and both have largest abelian quotient isomorphic to $V_4$ ([[grp.free.eg-largest-abelian-quotients]]). Let $P = \langle a, b \mid R \rangle$ be a presentation of either group, and let $\pi \colon P \to P / P'$ be the quotient map. The elements $\pi(\bar a), \pi(\bar b)$ generate $P/P' \cong V_4$, so they are two different elements other than $e$ (otherwise they would generate at most two elements), and $P/P' = \lbrace e, \pi(\bar a), \pi(\bar b), \pi(\bar a)\pi(\bar b) \rbrace$, each element of square $e$.
+
+  Let $H$ be abelian, written additively, and $h_1, h_2 \in H$. If a homomorphism $f \colon P \to H$ with $f(\bar a) = h_1$, $f(\bar b) = h_2$ exists, then $2h_1 = f(\bar a^2) = 0$, because $\pi(\bar a)^2 = e$ means $\bar a^2 \in P'$ and $f$ kills $P'$ ([[grp.solvable.abelianisation-universal-property]]); likewise $2h_2 = 0$. Conversely, if $2h_1 = 2h_2 = 0$, the map $P/P' \to H$ sending $\pi(\bar a)^i \pi(\bar b)^j \mapsto i h_1 + j h_2$ ($i, j \in \lbrace 0, 1 \rbrace$) is well defined, because the four elements are different, and it is a homomorphism: $P/P' \cong V_4 \cong C_2 \times C_2$ with $\pi(\bar a), \pi(\bar b)$ matching $(y, e), (e, y)$, and the rule is the homomorphism $C_2 \times C_2 \to H$, $(y^i, y^j) \mapsto i h_1 + j h_2$, which respects products because $2h_1 = 2h_2 = 0$. Composing with $\pi$ gives $f$. So the assignment extends from $P$ exactly when $2h_1 = 2h_2 = 0$, a condition that does not mention $R$. It is the same for $G_1$ and $G_2$.
+source:
+  path: lessons/groups/free/08-von-dyck.md
+  first: 637
+  last: 658
+solves: x.grp.free.von-dyck.05
+techniques:
+- atom: tech.abelianise
+  citation: '[[tech.define-on-generators-and-check-relations]], [[tech.abelianise]].'
+- atom: tech.define-on-generators-and-check-relations
+  citation: '[[tech.define-on-generators-and-check-relations]], [[tech.abelianise]].'
+references:
+- grp.classification.order-8
+- grp.free.eg-largest-abelian-quotients
+- grp.free.homs-out-of-a-presentation
+- grp.solvable.abelianisation
+- grp.solvable.abelianisation-universal-property
+- grp.zoo.q8-versus-d4
+- tech.abelianise
+- tech.define-on-generators-and-check-relations
+annotations:
+  technique_note:
+  - '[[tech.define-on-generators-and-check-relations]], [[tech.abelianise]].'
+  related_uses:
+  - 'Abelian targets see only the largest abelian quotient: [[grp.free.homs-out-of-a-presentation]], statement
+    3, and [[grp.solvable.abelianisation]]. Telling $D_4$ from $Q_8$ therefore needs a non-abelian invariant,
+    such as the number of elements of order $2$ ([[grp.zoo.q8-versus-d4]]).'

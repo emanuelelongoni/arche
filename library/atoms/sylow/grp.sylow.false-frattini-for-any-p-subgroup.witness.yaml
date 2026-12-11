@@ -1,0 +1,14 @@
+id: grp.sylow.false-frattini-for-any-p-subgroup.witness
+kind: witness
+cluster: sylow
+status: draft
+body: |-
+  $G = A_4$, $N = V_4$, $p = 2$, $Q = \langle (1\,2)(3\,4) \rangle$. Conjugating by the $3$-cycle $(1\,2\,3)$ sends $(1\,2)(3\,4)$ to $(2\,3)(1\,4)$, so the $3$-cycles do not normalise $Q$; and $V_4$ is abelian, so it does. Hence $N_{A_4}(Q) = V_4$ (a subgroup containing $V_4$ and not all of $A_4$ is $V_4$, since $V_4$ has index $3$). So $N \, N_G(Q) = V_4 \ne A_4$.
+
+  *Where the argument fails.* The conjugates $gQg^{-1}$ are subgroups of $N$ of the same order as $Q$, but the step "there is $x \in N$ with $xQx^{-1} = gQg^{-1}$" needs the conjugates of $Q$ under $G$ to form one class under $N$. That is the conjugacy theorem in $N$, which holds for Sylow subgroups of $N$. Here $V_4$ is abelian, conjugation inside it fixes $Q$, and the three subgroups of order $2$ of $V_4$ are one class under $A_4$ and three classes under $V_4$.
+source:
+  path: lessons/groups/sylow/04-normalisers-and-inheritance.md
+  first: 549
+  last: 557
+refutes: grp.sylow.false-frattini-for-any-p-subgroup
+references: []

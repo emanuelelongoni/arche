@@ -1,0 +1,32 @@
+id: x.grp.zoo.matrix-groups-over-small-fields.13.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** There are $21$; they are the matrices $I + v f$ with $v$ a non-zero column vector and $f$ a non-zero row vector with $f v = 0$.
+
+  Over $\mathbb{F}_2$, $(g + I)^2 = g^2 + 2g + I = g^2 + I$. So $g^2 = I$ exactly when $N = g + I = g - I$ satisfies $N^2 = 0$, and $g \ne I$ exactly when $N \ne 0$. If $N^2 = 0$ then the image of $N$ lies in its kernel, so $\operatorname{rank} N \le \dim \ker N = 3 - \operatorname{rank} N$, and $\operatorname{rank} N \le 1$. A matrix of rank $1$ is $N = v f$ with $v$ a non-zero column (spanning the image) and $f$ a non-zero row; then $N^2 = v (f v) f$, which is $0$ exactly when $f v = 0$. Over $\mathbb{F}_2$ the pair $(v, f)$ is determined by $N$: the entry of $N = vf$ in row $i$ and column $j$ is $v_i f_j$, so every non-zero column of $N$ equals $v$, the only non-zero vector in the image, and every non-zero row of $N$ equals $f$. Count: $7$ choices of $v$; the rows $f$ with $f v = 0$ form a subspace of dimension $2$, with $3$ non-zero elements. So $7 \cdot 3 = 21$. Every such $I + N$ is invertible, being its own inverse.
+
+  This agrees with the $21$ elements of order $2$ of $PSL_2(\mathbb{F}_7)$, as the isomorphism [[grp.zoo.psl2-f7-fano-model]] requires.
+
+  **Marking.** The number $21$ is fixed. For the description, any statement equivalent to "$N \ne 0$ and $N^2 = 0$" (for instance "$N$ has rank $1$ and $N^2 = 0$", or "$g = I + vf$ with $v, f \ne 0$ and $fv = 0$") is accepted; the proof that it is right is in the solution and is not marked.
+source:
+  path: lessons/groups/zoo/13-matrix-groups-over-small-fields.md
+  first: 910
+  last: 929
+solves: x.grp.zoo.matrix-groups-over-small-fields.13
+techniques:
+- atom: tech.count-by-successive-choices
+  citation: '[[tech.count-by-successive-choices]].'
+references:
+- grp.linear.transvection
+- grp.linear.transvections-conjugate
+- grp.zoo.psl2-f7-fano-model
+- tech.count-by-successive-choices
+annotations:
+  technique_note:
+  - '[[tech.count-by-successive-choices]].'
+  related_uses:
+  - These matrices are the transvections of $GL_3(\mathbb{F}_2)$ ([[grp.linear.transvection]]); all transvections
+    of $GL_n(F)$ are conjugate ([[grp.linear.transvections-conjugate]]), which matches the single class
+    of $21$ involutions of $PSL_2(\mathbb{F}_7)$.

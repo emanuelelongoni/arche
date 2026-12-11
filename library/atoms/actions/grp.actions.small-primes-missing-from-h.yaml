@@ -1,0 +1,20 @@
+id: grp.actions.small-primes-missing-from-h
+kind: statement
+cluster: actions
+status: draft
+body: |-
+  **Theorem (no small primes in the order of $H$).** Let $H$ be a finite subgroup of finite index $n \ge 2$ in a group $G$, and suppose that no prime smaller than $n$ divides $|H|$. Then $H$ is normal in $G$.
+
+  $G$ is then finite, of order $[G : H]\,|H| = n\,|H|$, since it is the union of $n$ cosets of $H$, each with $|H|$ elements. When $n = p$ is the smallest prime dividing $|G|$, every prime dividing $|H|$ divides $|G|$ and so is at least $p$; so [[grp.actions.smallest-prime-index]] is a special case. Conversely, when $n = p$ is any prime, the hypothesis already makes $p$ the smallest prime dividing $|G|$, because the primes dividing $|G| = p\,|H|$ are $p$ and the primes dividing $|H|$, which are all at least $p$. So for a prime $n$ the theorem says exactly what [[grp.actions.smallest-prime-index]] says, and what it adds is the case of a composite $n$, such as $n = 4$ with $|H| = 35$ ([[grp.actions.eg-normal-by-core-arithmetic]]).
+source:
+  path: lessons/groups/actions/05-n-factorial.md
+  first: 165
+  last: 169
+references:
+- grp.actions.eg-normal-by-core-arithmetic
+- grp.actions.smallest-prime-index
+relations:
+- relation: generalises
+  target: grp.actions.smallest-prime-index
+  reason: When the index is the smallest prime p dividing the order of the finite group G, every prime
+    dividing |H| is at least p, so the hypothesis on |H| holds; G is finite in both theorems.

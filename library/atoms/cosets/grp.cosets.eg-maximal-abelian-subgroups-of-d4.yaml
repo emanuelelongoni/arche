@@ -1,0 +1,21 @@
+id: grp.cosets.eg-maximal-abelian-subgroups-of-d4
+kind: example
+cluster: cosets
+status: draft
+body: |-
+  **Example (the maximal abelian subgroups of $D_4$).** They are
+
+  $$R = \lbrace e, r, r^2, r^3 \rbrace, \qquad V_1 = \lbrace e, r^2, s, r^2 s \rbrace, \qquad V_2 = \lbrace e, r^2, rs, r^3 s \rbrace .$$
+
+  Each is abelian. $R$ is cyclic. In $V_1$ and in $V_2$, the elements $e$ and $r^2$ are central ([[grp.cosets.eg-centres-of-small-groups]]), so they commute with everything, and the two remaining elements commute with each other: $s (r^2 s) = r^{-2} s s = r^2 = r^2 s s = (r^2 s) s$, and $(rs)(r^3 s) = r r^{-3} s s = r^{-2} = r^2$, while $(r^3 s)(rs) = r^3 r^{-1} s s = r^2$. Each equals its own centraliser. For $R$: it is abelian, so $R \subseteq C(R)$ by part 1 of [[grp.cosets.maximal-abelian-self-centralising]]; and $r \in R$, so $C(R) \subseteq C(r) = R$ by part 3 of [[grp.cosets.centraliser]] and [[grp.cosets.eg-centralisers-in-s3-d4-q8]]. In the same way $V_1 \subseteq C(V_1) \subseteq C(s) = V_1$ and $V_2 \subseteq C(V_2) \subseteq C(rs) = V_2$. So by [[grp.cosets.maximal-abelian-self-centralising]] each is maximal abelian. There are no others. Let $M$ be a maximal abelian subgroup of $D_4$. If $M \subseteq Z(D_4) = \lbrace e, r^2 \rbrace$, then $M$ lies properly in the abelian subgroup $R$, so $M$ is not maximal; this case does not occur. Otherwise $M$ contains some $x \notin Z(D_4)$. Every element of $M$ commutes with $x$, since $M$ is abelian, so $M \subseteq C(x)$; by [[grp.cosets.eg-centralisers-in-s3-d4-q8]] $C(x)$ is one of $R, V_1, V_2$, which is abelian, and maximality gives $M = C(x)$. Any two of $R, V_1, V_2$ meet in $Z(D_4)$.
+
+  The subgroup $\langle s \rangle = \lbrace e, s \rbrace$ is abelian but not maximal: its centraliser $C(s) = V_1$ is larger, and $V_1$ is the larger abelian subgroup that the proof of the proposition builds from it with $y = r^2$.
+source:
+  path: lessons/groups/cosets/12-centre-and-centralisers.md
+  first: 410
+  last: 418
+references:
+- grp.cosets.centraliser
+- grp.cosets.eg-centralisers-in-s3-d4-q8
+- grp.cosets.eg-centres-of-small-groups
+- grp.cosets.maximal-abelian-self-centralising

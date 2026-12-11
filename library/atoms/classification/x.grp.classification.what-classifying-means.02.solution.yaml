@@ -1,0 +1,34 @@
+id: x.grp.classification.what-classifying-means.02.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **Answer.** They are not isomorphic.
+
+  Write $D_4 = \langle r, s \rangle$ with $r$ a quarter turn of a square and $s$ a reflection, and $Q_8 = \lbrace \pm 1, \pm i, \pm j, \pm k \rbrace$ with $i^2 = j^2 = k^2 = -1$ and $ij = k$.
+
+  In $D_4$ the elements of order $2$ are the half turn $r^2$ and the four reflections $s, rs, r^2 s, r^3 s$: five of them. In $Q_8$ the element $-1$ has order $2$, and each of $\pm i, \pm j, \pm k$ squares to $-1 \ne 1$, so has order $4$; the element $1$ has order $1$. So $Q_8$ has exactly one element of order $2$.
+
+  An isomorphism preserves the number of elements of order $2$ ([[grp.classification.standard-invariants]], part 3), and five is not one. So $D_4 \not\cong Q_8$. $\blacksquare$
+
+  A second invariant gives the same verdict: $Q_8$ has three cyclic subgroups of order $4$ ($\langle i \rangle$, $\langle j \rangle$, $\langle k \rangle$), and $D_4$ has one ($\langle r \rangle$), because $r$ and $r^3$ are its only elements of order $4$.
+source:
+  path: lessons/groups/classification/01-what-classifying-means.md
+  first: 340
+  last: 361
+solves: x.grp.classification.what-classifying-means.02
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.distinguish-by-an-invariant]].'
+references:
+- grp.classification.false-agreeing-invariants-isomorphic
+- grp.classification.order-8
+- grp.classification.standard-invariants
+- tech.distinguish-by-an-invariant
+annotations:
+  technique_note:
+  - '[[tech.distinguish-by-an-invariant]].'
+  related_uses:
+  - The same two groups are the witness for [[grp.classification.false-agreeing-invariants-isomorphic]];
+    the order, the centre and being non-abelian all agree, so a finer invariant is needed. All five groups
+    of order $8$ are separated this way in [[grp.classification.order-8]].

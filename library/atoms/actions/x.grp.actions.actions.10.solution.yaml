@@ -1,0 +1,28 @@
+id: x.grp.actions.actions.10.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** Step (4).
+
+  The second law gives $h \cdot (g \cdot x) = (hg) \cdot x$, not $(gh) \cdot x$. Steps (1), (2), (3) and (5) apply the definition and the first law correctly. So the argument proves $g \cdot (h \cdot f) = (hg) \cdot f$: the rule is a right action written on the left.
+
+  *The claim is false.* Let $G = S_3$ act on $X = \lbrace 1, 2, 3 \rbrace$, let $Y = \lbrace 0, 1 \rbrace$, and let $f$ take the value $1$ at $1$ and $0$ elsewhere. Take $g = (1\,2)$ and $h = (1\,3)$, so that $hg = (1\,2\,3)$ and $gh = (1\,3\,2)$. At $x = 3$: $(g \cdot (h \cdot f))(3) = f((hg)(3)) = f(1) = 1$, while $((gh) \cdot f)(3) = f((gh)(3)) = f(2) = 0$.
+
+  The repair is $(g \cdot f)(x) = f(g^{-1} \cdot x)$, which is an action (Exercise 12).
+source:
+  path: lessons/groups/actions/01-actions.md
+  first: 525
+  last: 550
+solves: x.grp.actions.actions.10
+techniques: []
+references:
+- grp.actions.eg-permuting-variables
+- grp.actions.false-right-multiplication-is-a-left-action
+annotations:
+  technique_note:
+  - None from the registry. Each step is tested against the law it cites.
+  related_uses:
+  - The same reversal is the false statement [[grp.actions.false-right-multiplication-is-a-left-action]],
+    and the same repair by an inverse turns the rule for polynomials with $\sigma^{-1}$ into the left
+    action of [[grp.actions.eg-permuting-variables]].

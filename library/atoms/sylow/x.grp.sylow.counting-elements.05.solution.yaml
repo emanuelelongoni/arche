@@ -1,0 +1,47 @@
+id: x.grp.sylow.counting-elements.05.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  (a) $n_{13}$ divides $66$ and is $1$ modulo $13$. The divisors $1, 2, 3, 6, 11, 22, 33, 66$ of $66$ leave remainders $1, 2, 3, 6, 11, 9, 7, 1$ on division by $13$, so $n_{13} \in \lbrace 1, 66 \rbrace$. $n_{11}$ divides $78$ and is $1$ modulo $11$. The divisors $1, 2, 3, 6, 13, 26, 39, 78$ of $78$ leave remainders $1, 2, 3, 6, 2, 4, 6, 1$ on division by $11$, so $n_{11} \in \lbrace 1, 78 \rbrace$. Both primes divide $858$ once. If $n_{13} = 66$ and $n_{11} = 78$, there would be $66 \times 12 = 792$ elements of order $13$ and $78 \times 10 = 780$ of order $11$ ([[grp.sylow.elements-of-order-p]]), $1572$ in all, more than $858$. So $n_{13} = 1$ or $n_{11} = 1$, and $G$ has a normal subgroup of order $13$ or $11$, which is neither $\lbrace e \rbrace$ nor $G$.
+
+  (b) Suppose first that the Sylow $13$-subgroup $P_{13}$ is normal. Then $G/P_{13}$ has order $66 = 2 \cdot 3 \cdot 11$, and its number of Sylow $11$-subgroups divides $6$ and is $1$ modulo $11$, so it is $1$. The full preimage of that subgroup is a normal subgroup $H$ of $G$ of order $13 \cdot 11 = 143$ ([[grp.homs.correspondence]]). If instead the Sylow $11$-subgroup $P_{11}$ is normal, then $G/P_{11}$ has order $78 = 2 \cdot 3 \cdot 13$, its number of Sylow $13$-subgroups divides $6$ and is $1$ modulo $13$, so is $1$, and again its preimage is a normal subgroup $H$ of order $143$.
+
+  Since $11 \nmid 13 - 1 = 12$, every group of order $143 = 11 \cdot 13$ is cyclic ([[grp.sylow.order-pq]]), so $H$ is cyclic. It has exactly one subgroup of order $11$ and one of order $13$, each characteristic in $H$ and therefore normal in $G$ ([[grp.sylow.normal-sylow-of-normal-subgroup]]). They are Sylow subgroups of $G$, so $n_{11} = n_{13} = 1$. $\blacksquare$
+source:
+  path: lessons/groups/sylow/08-counting-elements.md
+  first: 559
+  last: 580
+solves: x.grp.sylow.counting-elements.05
+techniques:
+- atom: tech.count-elements-until-no-room
+  citation: '[[tech.narrow-the-sylow-count]], [[tech.count-elements-until-no-room]], [[tech.lift-from-a-quotient]],
+    [[tech.pass-through-a-characteristic-subgroup]].'
+- atom: tech.lift-from-a-quotient
+  citation: '[[tech.narrow-the-sylow-count]], [[tech.count-elements-until-no-room]], [[tech.lift-from-a-quotient]],
+    [[tech.pass-through-a-characteristic-subgroup]].'
+- atom: tech.narrow-the-sylow-count
+  citation: '[[tech.narrow-the-sylow-count]], [[tech.count-elements-until-no-room]], [[tech.lift-from-a-quotient]],
+    [[tech.pass-through-a-characteristic-subgroup]].'
+- atom: tech.pass-through-a-characteristic-subgroup
+  citation: '[[tech.narrow-the-sylow-count]], [[tech.count-elements-until-no-room]], [[tech.lift-from-a-quotient]],
+    [[tech.pass-through-a-characteristic-subgroup]].'
+references:
+- grp.homs.correspondence
+- grp.sylow.elements-of-order-p
+- grp.sylow.normal-sylow-of-normal-subgroup
+- grp.sylow.order-30
+- grp.sylow.order-pq
+- grp.sylow.order-pqr
+- lesson.grp.sylow.forcing-a-normal-sylow
+- tech.count-elements-until-no-room
+- tech.lift-from-a-quotient
+- tech.narrow-the-sylow-count
+- tech.pass-through-a-characteristic-subgroup
+annotations:
+  technique_note:
+  - '[[tech.narrow-the-sylow-count]], [[tech.count-elements-until-no-room]], [[tech.lift-from-a-quotient]],
+    [[tech.pass-through-a-characteristic-subgroup]].'
+  related_uses:
+  - The same three steps for order $30$ in [[grp.sylow.order-30]] and for order $pqr$ in [[grp.sylow.order-pqr]];
+    for order $105$ in Exercise 14 of [[lesson.grp.sylow.forcing-a-normal-sylow]].

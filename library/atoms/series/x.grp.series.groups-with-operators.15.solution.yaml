@@ -1,0 +1,29 @@
+id: x.grp.series.groups-with-operators.15.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Answer.** (a) Four $\tau$-subgroups: $0$, the diagonal $\Delta = \lbrace (x, x) \rbrace$, the antidiagonal $\nabla = \lbrace (x, -x) \rbrace$, and the whole group. Two series, $G > \Delta > 0$ and $G > \nabla > 0$. In the first, $\tau$ acts on $G/\Delta$ by $x \mapsto -x$ and on $\Delta$ as the identity; in the second, on $G/\nabla$ as the identity and on $\nabla$ by $x \mapsto -x$. (b) Three $\tau$-subgroups, $0$, $\Delta$ and $G$; one series, $G > \Delta > 0$, with $\tau$ acting as the identity on both factors.
+
+  (a) The subgroups of order $3$ are the four lines through $0$ in $\mathbb{F}_3^2$, spanned by $(1,0)$, $(0,1)$, $(1,1)$, $(1,2)$. $\tau$ exchanges the first two and fixes the other two: $\tau(1,1) = (1,1)$ and $\tau(1,2) = (2,1) = 2 \cdot (1,2)$. So the $\tau$-subgroups are $0$, $\Delta = \langle (1,1) \rangle$, $\nabla = \langle (1,2) \rangle$ and $G$, and the two series follow. $\tau$ fixes $\Delta$ pointwise and acts on $\nabla$ as multiplication by $2 = -1$. Identify $G/\Delta$ with $\mathbb{F}_3$ by $(x, y) + \Delta \mapsto x - y$: then $\tau$ sends $x - y$ to $y - x$, so it acts by $-1$. Identify $G/\nabla$ with $\mathbb{F}_3$ by $(x, y) \mapsto x + y$: then $\tau$ acts as the identity. Both series have one factor with trivial action and one with $\tau = -1$, matched crosswise.
+
+  (b) For $p = 2$, $-1 = 1$, so $\Delta = \nabla$, and the lines are spanned by $(1,0)$, $(0,1)$, $(1,1)$; $\tau$ exchanges the first two and fixes the third. So $G > \Delta > 0$ is the only series. $\tau$ fixes $\Delta$ pointwise, and on $G/\Delta \cong \mathbb{F}_2$ (by $(x, y) \mapsto x + y$) it acts as the identity. Yet $\tau$ is not the identity on $G$: the series does not split into a direct sum of $\tau$-subgroups, while for $p = 3$, $G = \Delta \oplus \nabla$.
+source:
+  path: lessons/groups/series/07-groups-with-operators.md
+  first: 802
+  last: 822
+solves: x.grp.series.groups-with-operators.15
+techniques:
+- atom: tech.do-linear-algebra-over-fp
+  citation: '[[tech.do-linear-algebra-over-fp]] (the $\tau$-subgroups are the eigenlines of the matrix
+    of $\tau$ over $\mathbb{F}_p$).'
+references:
+- grp.extensions.maschke
+- tech.do-linear-algebra-over-fp
+annotations:
+  technique_note:
+  - '[[tech.do-linear-algebra-over-fp]] (the $\tau$-subgroups are the eigenlines of the matrix of $\tau$
+    over $\mathbb{F}_p$).'
+  related_uses:
+  - The same computation in characteristic $2$ is the failure of Maschke's theorem when the characteristic
+    divides the order of the group ([[grp.extensions.maschke]]); the eigenvalue argument is Exercise 10.

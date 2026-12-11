@@ -1,0 +1,31 @@
+id: x.grp.solvable.minimal-normal-and-maximal-subgroups.08.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  **Missing step.** "$M/N$ is a maximal subgroup of $G/N$."
+
+  **Reason.** By the correspondence theorem ([[grp.homs.correspondence]]), the subgroups of $G/N$ are the groups $L/N$ with $N \le L \le G$, and $L_1/N \le L_2/N$ exactly when $L_1 \le L_2$. A subgroup strictly between $M/N$ and $G/N$ would be $L/N$ with $M < L < G$, contradicting the maximality of $M$; and $M/N \ne G/N$ because $M \ne G$. Without this step the induction hypothesis, which is about maximal subgroups, cannot be applied to $M/N$.
+source:
+  path: lessons/groups/solvable/06-minimal-normal-and-maximal-subgroups.md
+  first: 629
+  last: 650
+solves: x.grp.solvable.minimal-normal-and-maximal-subgroups.08
+techniques:
+- atom: tech.induct-on-the-order
+  citation: '[[tech.lift-from-a-quotient]], [[tech.induct-on-the-order]].'
+- atom: tech.lift-from-a-quotient
+  citation: '[[tech.lift-from-a-quotient]], [[tech.induct-on-the-order]].'
+references:
+- grp.homs.correspondence
+- grp.solvable.closure-properties.proof-restrict-project-and-splice-a-series
+- grp.solvable.maximal-subgroup-prime-power-index.proof-induct-through-a-minimal-normal-subgroup
+- tech.induct-on-the-order
+- tech.lift-from-a-quotient
+annotations:
+  technique_note:
+  - '[[tech.lift-from-a-quotient]], [[tech.induct-on-the-order]].'
+  related_uses:
+  - '[[grp.solvable.maximal-subgroup-prime-power-index.proof-induct-through-a-minimal-normal-subgroup]];
+    [[grp.solvable.closure-properties.proof-restrict-project-and-splice-a-series]], which lifts a series
+    from $G/N$ in the same way.'

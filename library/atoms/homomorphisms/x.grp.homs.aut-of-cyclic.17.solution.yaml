@@ -1,0 +1,40 @@
+id: x.grp.homs.aut-of-cyclic.17.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  Let $G = C_{mn} = \langle a \rangle$, $M = \langle a^n \rangle$ and $N = \langle a^m \rangle$. By [[grp.foundations.order-of-power]], $a^n$ has order $mn / \gcd(mn, n) = m$ and $a^m$ has order $n$, so $|M| = m$ and $|N| = n$.
+
+  *$G$ is the internal direct product of $M$ and $N$.* The order of $M \cap N$ divides $m$ and $n$ ([[grp.cosets.lagrange]]), so it is $1$. Both are normal, as $G$ is abelian, and $MN$ is a subgroup with $|M||N| = mn$ elements (the products $xy$ are distinct, since $xy = x'y'$ gives $x'^{-1}x = y' y^{-1} \in M \cap N$). So $MN = G$, and every $g \in G$ is $xy$ for exactly one $x \in M$, $y \in N$ ([[grp.products.internal-direct-product]]).
+
+  *Automorphisms keep $M$ and $N$.* For $f \in \operatorname{Aut}(G)$, $f(M)$ is a subgroup of $G$ of order $m$. A cyclic group has exactly one subgroup of each order dividing its order ([[grp.foundations.subgroups-of-cyclic]]), so $f(M) = M$; likewise $f(N) = N$. So $f$ restricts to automorphisms $f|_M$ of $M$ and $f|_N$ of $N$.
+
+  *The restriction map is an isomorphism.* $R(f) = (f|_M, f|_N)$ defines $R \colon \operatorname{Aut}(G) \to \operatorname{Aut}(M) \times \operatorname{Aut}(N)$, and $R(f \circ g) = R(f)R(g)$ because restricting a composite is composing the restrictions. If $R(f)$ is the identity then $f(xy) = f(x)f(y) = xy$ for all $x \in M$, $y \in N$, so $f$ is the identity: $R$ is injective. Given $\alpha \in \operatorname{Aut}(M)$ and $\beta \in \operatorname{Aut}(N)$, define $f(xy) = \alpha(x)\beta(y)$; this is well defined by uniqueness of the factors. It is a homomorphism: $f(xy \cdot x'y') = f(xx' \cdot yy') = \alpha(x)\alpha(x')\beta(y)\beta(y') = f(xy)f(x'y')$, using that $G$ is abelian. The same rule with $\alpha^{-1}, \beta^{-1}$ gives its inverse. So $f \in \operatorname{Aut}(G)$ with $R(f) = (\alpha, \beta)$: $R$ is surjective. Finally $M \cong C_m$ and $N \cong C_n$, and isomorphic groups have isomorphic automorphism groups: if $\theta \colon M \to C_m$ is an isomorphism, $\alpha \mapsto \theta \alpha \theta^{-1}$ is an isomorphism $\operatorname{Aut}(M) \to \operatorname{Aut}(C_m)$, with inverse $\gamma \mapsto \theta^{-1} \gamma \theta$. So $\operatorname{Aut}(G) \cong \operatorname{Aut}(C_m) \times \operatorname{Aut}(C_n)$.
+
+  *Deduction.* By [[grp.homs.aut-of-cyclic]], $(\mathbb{Z}/mn)^\times \cong \operatorname{Aut}(C_{mn}) \cong \operatorname{Aut}(C_m) \times \operatorname{Aut}(C_n) \cong (\mathbb{Z}/m)^\times \times (\mathbb{Z}/n)^\times$. Following $[k]$ through: $p_k$ restricts to $x \mapsto x^k$ on $M$ and on $N$, which depends only on $k$ modulo $m$ and modulo $n$; so the composite isomorphism is the reduction map $\rho$ of [[grp.homs.units-mod-n-decomposition]]. $\blacksquare$
+source:
+  path: lessons/groups/homomorphisms/10-aut-of-cyclic.md
+  first: 825
+  last: 846
+solves: x.grp.homs.aut-of-cyclic.17
+techniques:
+- atom: tech.recognise-a-product-from-inside
+  citation: '[[tech.recognise-a-product-from-inside]].'
+references:
+- grp.cosets.lagrange
+- grp.foundations.order-of-power
+- grp.foundations.subgroups-of-cyclic
+- grp.homs.aut-of-cyclic
+- grp.homs.characteristic-subgroup
+- grp.homs.false-aut-of-product
+- grp.homs.units-mod-n-decomposition
+- grp.products.internal-direct-product
+- tech.recognise-a-product-from-inside
+annotations:
+  technique_note:
+  - '[[tech.recognise-a-product-from-inside]].'
+  related_uses:
+  - That automorphisms keep a subgroup determined by its order is the idea of characteristic subgroups
+    ([[grp.homs.characteristic-subgroup]]); the same splitting proves $\operatorname{Aut}(H \times K)
+    \cong \operatorname{Aut}(H) \times \operatorname{Aut}(K)$ for finite $H$, $K$ of coprime orders, and
+    fails without coprimality ([[grp.homs.false-aut-of-product]]).

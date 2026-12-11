@@ -1,0 +1,25 @@
+id: tech.recognise-a-product-from-inside.eg-all-sylows-normal
+kind: example
+cluster: techniques
+status: draft
+body: |-
+  **A finite group whose Sylow subgroups are all normal.** *Serves* [[grp.nilpotent.finite-characterisation]], through [[grp.nilpotent.direct-product-of-sylows]] and [[grp.products.internal-product-of-many]].
+
+  Let $|G| = p_1^{a_1} \cdots p_m^{a_m}$ with distinct primes $p_i$, and suppose that for each $i$ the Sylow $p_i$-subgroup $P_i$ is normal. *Then $G \cong P_1 \times \dots \times P_m$.*
+
+  The move is made $m - 1$ times. Put $M_k = P_1 P_2 \cdots P_k$; a product of normal subgroups is a normal subgroup, so each $M_k$ is one. By the product formula $|AB|$ divides $|A| \cdot |B|$ for any subgroups $A, B$ (the quotient is $|A \cap B|$), so $|M_{k-1}|$ divides $|P_1| \cdots |P_{k-1}|$, which is coprime to $|P_k|$. Hence $M_{k-1} \cap P_k = \lbrace e \rbrace$, and then $|M_k| = |M_{k-1}| \cdot |P_k|$. By induction $|M_m| = |P_1| \cdots |P_m| = |G|$, so $M_m = G$. These are the conditions (iii) of [[grp.products.internal-product-of-many]], and $G$ is the internal direct product of $P_1, \dots, P_m$. Each $P_i$ is nilpotent ([[grp.nilpotent.p-groups-nilpotent]]) and a finite direct product of nilpotent groups is nilpotent ([[grp.nilpotent.closure-properties]]); this is one implication of the finite characterisation.
+
+  What was hidden: with more than two factors, the condition to check is that each factor meets the product of *all the earlier ones* only in $e$; pairwise trivial intersections are not enough ([[grp.products.false-pairwise-trivial-suffices]]). Coprime orders give the stronger condition for free.
+
+  When only some Sylow subgroups are normal, the move still runs one level. In $SL_2(\mathbb{F}_3)$, of order $24$, the Sylow $2$-subgroup $Q$ is normal and isomorphic to $Q_8$, while there are four Sylow $3$-subgroups; any one of them, $C$, meets $Q$ only in $e$, and $8 \cdot 3 = 24$. So $SL_2(\mathbb{F}_3) \cong Q_8 \rtimes C_3$, and it is not a direct product of its Sylow subgroups because $C$ is not normal.
+source:
+  path: lessons/techniques/recognise-a-product-from-inside.md
+  first: 187
+  last: 197
+references:
+- grp.nilpotent.closure-properties
+- grp.nilpotent.direct-product-of-sylows
+- grp.nilpotent.finite-characterisation
+- grp.nilpotent.p-groups-nilpotent
+- grp.products.false-pairwise-trivial-suffices
+- grp.products.internal-product-of-many

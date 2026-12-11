@@ -1,0 +1,35 @@
+id: grp.pgroups.pair-c9-and-c3-by-c3
+kind: comparison
+cluster: pgroups
+status: draft
+body: |-
+  **Two groups of order nine.**
+
+  *Case 1: the cyclic group of order $9$.* Let $C_9 = \langle g \rangle$ with $g$ of order $9$. The element $g^k$ has order $9 / \gcd(9, k)$ ([[grp.foundations.order-of-power]]). So $g^3$ and $g^6$ have order $3$, the six powers $g^k$ with $k$ not divisible by $3$ have order $9$, and $e$ has order $1$. The only subgroup of order $3$ is $\lbrace e, g^3, g^6 \rbrace$, since a subgroup of order $3$ consists of $e$ and two elements of order $3$, and there are only two. Any two powers of $g$ commute: $g^i g^j = g^{i+j} = g^j g^i$.
+
+  *Case 2: the group $C_3 \times C_3$.* Write its elements as pairs $(a, b)$ of integers modulo $3$, added componentwise. Every pair satisfies $(a, b) + (a, b) + (a, b) = (3a, 3b) = (0, 0)$, so all eight elements other than $(0, 0)$ have order $3$. They fall into four subgroups of order $3$, each holding two of them:
+
+  $$\langle (1,0) \rangle,\quad \langle (0,1) \rangle,\quad \langle (1,1) \rangle,\quad \langle (1,2) \rangle .$$
+
+  Addition of pairs is commutative, so this group is abelian too.
+
+  The same comparison one prime lower: $C_4$ has one element of order $2$, and $C_2 \times C_2 = V_4$ has three.
+
+  **Prompt.** What do the two groups of order $9$ share, and what tells them apart? Then try to write down a third group of order $9$ that is not abelian: suppose $G$ has order $9$ and $a, b \in G$ with $ab \ne ba$. What can the centre of $G$ be, and what does that say about the centraliser of $a$?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  Both are abelian, and in both the centre is the whole group. They are told apart by the number of elements of order $3$: two in $C_9$ and eight in $C_3 \times C_3$. An isomorphism carries elements of order $3$ to elements of order $3$, so the two groups are not isomorphic.
+
+  The attempt at a third group fails, and the reason is the subject of this lesson. If $G$ has order $9$ and $a$ does not commute with $b$, then $a \notin Z(G)$. The centre is a subgroup, so its order divides $9$ ([[grp.cosets.lagrange]]); it is not trivial ([[grp.pgroups.centre-nontrivial]]); and it is not $G$, because $a$ is not in it. So $\lvert Z(G) \rvert = 3$. The centraliser $C_G(a)$ is a subgroup containing all of $Z(G)$ and also $a$, so it has more than $3$ elements; its order divides $9$, so it is $9$, and $a$ commutes with every element of $G$, including $b$. That contradicts $ab \ne ba$. So every group of order $9$ is abelian, and the classification below shows that $C_9$ and $C_3 \times C_3$ are the only two.
+
+  </details>
+source:
+  path: lessons/groups/pgroups/02-order-p-squared.md
+  first: 94
+  last: 117
+references:
+- grp.cosets.lagrange
+- grp.foundations.order-of-power
+- grp.pgroups.centre-nontrivial

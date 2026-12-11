@@ -1,0 +1,27 @@
+id: x.grp.order.sets-families-multisets.19.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** (a) $84$ is $\lbrace\!\lbrace 2, 2, 3, 7 \rbrace\!\rbrace$. Sum: $\lbrace\!\lbrace 2,2,2,2,2,3,3,3,5,7 \rbrace\!\rbrace$, the number $30240 = 360 \cdot 84$. Union: $\lbrace\!\lbrace 2,2,2,3,3,5,7 \rbrace\!\rbrace$, the number $2520 = \operatorname{lcm}(360, 84)$. Intersection: $\lbrace\!\lbrace 2,2,3 \rbrace\!\rbrace$, the number $12 = \gcd(360, 84)$.
+
+  (a) $84 = 2^2 \cdot 3 \cdot 7$. Multiplicities of $2, 3, 5, 7$: in $360$, $3, 2, 1, 0$; in $84$, $2, 1, 0, 1$. Adding gives $5, 3, 1, 1$; the larger gives $3, 2, 1, 1$; the smaller gives $2, 1, 0, 0$. By uniqueness of prime factorisation, multiplying numbers adds their multisets, $d$ divides $a$ iff the multiset of $d$ lies below that of $a$ at every prime, so the greatest common divisor has the intersection and the least common multiple the union.
+
+  (b) At each prime $p$, $\min(m, m') + \max(m, m') = m + m'$, where $m$ and $m'$ are the multiplicities of $p$ in $a$ and $b$. So the intersection plus the union is the sum, and translating back to numbers, $\gcd(a, b) \cdot \operatorname{lcm}(a, b) = ab$.
+source:
+  path: lessons/groups/order/01-sets-families-multisets.md
+  first: 880
+  last: 900
+solves: x.grp.order.sets-families-multisets.19
+techniques: []
+references:
+- grp.order.pair-cycle-type-and-composition-factors
+- grp.order.subgroups-of-cyclic-as-divisors
+annotations:
+  technique_note:
+  - None from the registry. The answers are read off multiplicity by multiplicity; the lesson calls this
+    move "keep the multiplicities" and proposes it as a technique.
+  related_uses:
+  - The orders of the factors along any chain of subgroups of $C_{360}$, each of prime index in the one
+    before, form the multiset of prime factors of $360$, as in [[grp.order.pair-cycle-type-and-composition-factors]].
+    The lattice of divisors of $n$ under gcd and lcm is the lattice of subgroups of $C_n$ ([[grp.order.subgroups-of-cyclic-as-divisors]]).

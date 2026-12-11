@@ -1,0 +1,19 @@
+id: grp.series.false-maximal-normal-subgroup-is-a-maximal-subgroup.witness
+kind: witness
+cluster: series
+status: draft
+body: |-
+  The trivial subgroup of $A_5$. It is a maximal normal subgroup, since $A_5 / 1 \cong A_5$ is simple ([[grp.permutations.an-simple]]). It is not a maximal subgroup: $1 < \langle (1\,2)(3\,4) \rangle < A_5$.
+
+  Order $60$ is the least possible. Let $|G| < 60$ and let $M$ be a maximal normal subgroup. Then $G/M$ is simple of order less than $60$, so it is not non-abelian ([[grp.sylow.no-simple-below-60]]); it is abelian and simple, so of prime order ([[grp.homs.simple-abelian]]). A subgroup $H$ with $M \le H \le G$ has $[G:H]$ dividing $[G:M]$, a prime, so $H$ is $M$ or $G$; and $M$ is a maximal subgroup.
+
+  *Where the argument fails.* "Maximal normal" compares $M$ only with normal subgroups. By the correspondence theorem, subgroups between $M$ and $G$ correspond to subgroups of $G/M$, and normal ones to normal ones. A simple group $G/M$ has no normal subgroups between $1$ and itself, but if it is not of prime order it has other subgroups, and these pull back to subgroups strictly between $M$ and $G$.
+source:
+  path: lessons/groups/series/03-composition-series.md
+  first: 441
+  last: 451
+refutes: grp.series.false-maximal-normal-subgroup-is-a-maximal-subgroup
+references:
+- grp.homs.simple-abelian
+- grp.permutations.an-simple
+- grp.sylow.no-simple-below-60

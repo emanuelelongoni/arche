@@ -1,0 +1,54 @@
+id: grp.free.schreier-index-formula.proof-count-schreier-generators
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof A of the index formula: count the Schreier generators.**
+
+  *Idea.* There are $kn$ pairs $(t, x)$. The Schreier generator of a pair is trivial exactly when $tx$ is again in the transversal, and that happens once for each member of the transversal other than $\epsilon$: a non-empty member is either some $t$ followed by a letter $x$, or it ends in $x^{-1}$ and multiplying by $x$ removes its last letter.
+
+  *Reduction to $F(X)$.* A free group $F$ of rank $n$ is isomorphic to $F(X)$ for a set $X$ with $\lvert X \rvert = n$ ([[grp.free.basis-criterion]]). The isomorphism carries $H$ to a subgroup of the same index, isomorphic to $H$. So let $F = F(X)$.
+
+  *Statement 3.* Let $T$ be a Schreier transversal of $H$ ([[grp.free.schreier-transversal]]); it has $k$ elements. Let $Q$ be the set of pairs $(t, x) \in T \times X$ with $tx \in T$. Define a map from $T \setminus \lbrace \epsilon \rbrace$ to $Q$: let $s \in T$ be non-empty with last letter $y$, say $s = s_0 y$ as words; $s_0 \in T$ because $T$ is closed under prefixes.
+
+  - If $y = x \in X$, send $s$ to $(s_0, x)$. It is in $Q$, since $s_0 x = s \in T$.
+  - If $y = x^{-1}$ with $x \in X$, send $s$ to $(s, x)$. It is in $Q$, since $sx = s_0 \in T$.
+
+  Define a map back from $Q$ to $T \setminus \lbrace \epsilon \rbrace$: send $(t, x)$ to the word $tx$ if the word $t$ does not end with $x^{-1}$, and to $t$ if it does. In the first case the word $tx$ is reduced, so it is the element $tx \in T$, and it is not empty; in the second case $t$ is not empty.
+
+  The two maps are inverse to each other. Start from $s = s_0x$: the pair is $(s_0, x)$, and $s_0$ does not end with $x^{-1}$ because $s$ is reduced, so the pair is sent back to $s_0x = s$. Start from $s = s_0x^{-1}$: the pair is $(s, x)$, and $s$ ends with $x^{-1}$, so it is sent back to $s$. Start from $(t, x) \in Q$ with $t$ not ending in $x^{-1}$: it goes to the word $tx$, whose last letter is $x \in X$, and that goes to $(t, x)$. Start from $(t, x) \in Q$ with $t$ ending in $x^{-1}$: it goes to $t$, whose last letter is $x^{-1}$, and that goes to $(t, x)$. So $\lvert Q \rvert = k - 1$.
+
+  By statement 1 of [[grp.free.schreier-basis]], the Schreier generator $t\,x\,\overline{tx}^{\,-1}$ is $e$ exactly for the pairs in $Q$; by statements 3 and 4 the generators of the other pairs are pairwise different and are a free basis $A$ of $H$. This is statement 3.
+
+  *Statement 1.* If $n$ is finite, $T \times X$ has $kn$ elements, so $\lvert A \rvert = kn - (k - 1) = k(n - 1) + 1$, and the rank of $H$ is the size of any free basis ([[grp.free.rank]]).
+
+  *Statement 2.* If $n$ is infinite, $T \times X$ has $k \cdot n = n$ elements, as $1 \le k < \infty$, and removing the finite set $Q$ from an infinite set does not change its cardinality. So $\lvert A \rvert = n$. $\blacksquare$
+source:
+  path: lessons/groups/free/14-schreier-index-formula.md
+  first: 474
+  last: 499
+cited_uses:
+- atom: grp.free.basis-criterion
+  citation: '[[grp.free.schreier-transversal]], statement 1; [[grp.free.schreier-basis]], statements 1,
+    3 and 4; [[grp.free.rank]]; [[grp.free.basis-criterion]].'
+- atom: grp.free.rank
+  citation: '[[grp.free.schreier-transversal]], statement 1; [[grp.free.schreier-basis]], statements 1,
+    3 and 4; [[grp.free.rank]]; [[grp.free.basis-criterion]].'
+- atom: grp.free.schreier-basis
+  citation: '[[grp.free.schreier-transversal]], statement 1; [[grp.free.schreier-basis]], statements 1,
+    3 and 4; [[grp.free.rank]]; [[grp.free.basis-criterion]].'
+- atom: grp.free.schreier-transversal
+  citation: '[[grp.free.schreier-transversal]], statement 1; [[grp.free.schreier-basis]], statements 1,
+    3 and 4; [[grp.free.rank]]; [[grp.free.basis-criterion]].'
+legacy_target: grp.free.schreier-index-formula
+references:
+- grp.free.basis-criterion
+- grp.free.rank
+- grp.free.schreier-basis
+- grp.free.schreier-transversal
+annotations:
+  uses_note:
+  - '[[grp.free.schreier-transversal]], statement 1; [[grp.free.schreier-basis]], statements 1, 3 and
+    4; [[grp.free.rank]]; [[grp.free.basis-criterion]].'
+  packaging:
+  - Direct; a bijection given with its inverse.

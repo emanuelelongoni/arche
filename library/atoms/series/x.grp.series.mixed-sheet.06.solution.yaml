@@ -1,0 +1,34 @@
+id: x.grp.series.mixed-sheet.06.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  (a) $C_2 \times A_4$, of order $24$. It has $l = 4$ (factors $C_2, C_2, C_2, C_3$), $\operatorname{cl} = 3$ (the pair), and $r = 2$: $C_2$ and $A_4$ are indecomposable. No smaller group will do. From $2^{l(G)} \le |G|$ we get $|G| \ge 16$. A group of order $16$ has $\operatorname{cl} = l = 4$ ([[x.grp.series.chief-series.07]]). For $17 \le n \le 23$ the number of prime factors of $n$, with multiplicity, is at most $3$ (it is $3$ for $18$ and $20$), and $l(G)$ is at most that number ([[x.grp.series.jordan-holder.10]]).
+
+  (b) None. $\operatorname{cl}(G) = 1$ says that $G > 1$ is a chief series, so $G$ is a minimal normal subgroup of itself, that is, $G$ is simple; then $l(G) = 1$.
+
+  (c) $A_5 \times A_5$. It is characteristically simple, as a product of two isomorphic simple groups ((ii) $\Rightarrow$ (i) of [[grp.series.characteristically-simple-group]]), so $G > 1$ is its characteristic series. It is not simple, and not abelian. (An abelian example would be $V_4$; a simple one $A_5$.)
+
+  (d) $A_4$: one chief series $A_4 > V_4 > 1$ and three composition series. $S_4$ and $SL_2(\mathbb{F}_3)$ also qualify.
+source:
+  path: lessons/groups/series/14-mixed-sheet.md
+  first: 575
+  last: 599
+solves: x.grp.series.mixed-sheet.06
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]] in (a): the inequalities cut the search down to order
+    $24$.'
+references:
+- grp.series.characteristically-simple-group
+- grp.series.eg-three-groups-of-order-24
+- grp.series.length-inequalities
+- tech.search-the-small-groups-first
+- x.grp.series.chief-series.07
+- x.grp.series.jordan-holder.10
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]] in (a): the inequalities cut the search down to order $24$.'
+  related_uses:
+  - '[[grp.series.eg-three-groups-of-order-24]]; [[grp.series.length-inequalities]]; for (d) see Exercise
+    9, which examines a false proof that no such group exists.'

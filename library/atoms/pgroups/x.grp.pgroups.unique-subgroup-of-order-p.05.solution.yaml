@@ -1,0 +1,32 @@
+id: x.grp.pgroups.unique-subgroup-of-order-p.05.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  $G$ is not trivial, since the trivial group is cyclic. By the main theorem $G$ does not have exactly one subgroup of order $p$.
+
+  *First solution.* By [[grp.pgroups.every-abelian-subgroup-cyclic]], (c) fails as (a) does: $G$ has a subgroup $E \cong C_p \times C_p$. It has $p + 1$ subgroups of order $p$ ([[grp.pgroups.subgroups-of-order-p-squared-group]]), and they are subgroups of $G$.
+
+  *Second solution.* The number of subgroups of order $p$ of a $p$-group is congruent to $1$ modulo $p$ ([[grp.pgroups.counting-subgroups]] with $k = 1$). It is positive and not $1$, so it is at least $1 + p$.
+
+  *The bound is attained.* $C_p \times C_p$ has exactly $p + 1$. So has $C_{p^2} \times C_p$: the solutions of $g^p = e$ are the $p \cdot p$ pairs $(a, b)$ with $a^p = e$, giving $p^2 - 1$ elements of order $p$ and $(p^2 - 1)/(p - 1) = p + 1$ subgroups. For $p = 2$ these are $V_4$ and $C_4 \times C_2$, with three involutions each.
+source:
+  path: lessons/groups/pgroups/12-unique-subgroup-of-order-p.md
+  first: 586
+  last: 605
+solves: x.grp.pgroups.unique-subgroup-of-order-p.05
+techniques: []
+references:
+- grp.actions.false-unique-subgroup-of-order-p
+- grp.pgroups.counting-elements-of-order-p
+- grp.pgroups.counting-subgroups
+- grp.pgroups.eg-order-27-subgroups-of-order-3
+- grp.pgroups.every-abelian-subgroup-cyclic
+- grp.pgroups.subgroups-of-order-p-squared-group
+annotations:
+  technique_note:
+  - None from the registry in the first solution, which applies two statements of this lesson. The second
+    solution combines the main theorem with a congruence from another lesson.
+  related_uses:
+  - '[[grp.pgroups.counting-elements-of-order-p]]; [[grp.actions.false-unique-subgroup-of-order-p]]; [[grp.pgroups.eg-order-27-subgroups-of-order-3]],
+    where the possible numbers at order $27$ are $1$, $4$ and $13$.'

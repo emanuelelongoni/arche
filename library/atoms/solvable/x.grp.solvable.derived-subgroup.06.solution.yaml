@@ -1,0 +1,25 @@
+id: x.grp.solvable.derived-subgroup.06.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  **Answer.** Step (4).
+
+  Rearranging the factors of a product is allowed only when they commute. Steps (1), (2) and (5) are correct computations in any group: the inverse of a product is the product of the inverses in reverse order. Step (3) is the definition, and step (6) is the subgroup test. The conclusion is false in general: [[grp.solvable.false-derived-subgroup-is-set-of-commutators]] gives a group where a product of two commutators is not a commutator. Even the identity claimed by (3) to (5), $[a,b][c,d] = [ac, bd]$, fails in $S_3$: with $a = c = (1\,2)$ and $b = d = (1\,3)$, the left side is $(1\,2\,3)^2 = (1\,3\,2)$ and the right side is $[e, e] = e$.
+source:
+  path: lessons/groups/solvable/02-derived-subgroup.md
+  first: 497
+  last: 520
+solves: x.grp.solvable.derived-subgroup.06
+techniques: []
+references:
+- grp.solvable.commutator-identities
+- grp.solvable.false-derived-subgroup-is-set-of-commutators
+annotations:
+  technique_note:
+  - None from the registry. Each step is checked against the group axioms; the faulty one uses commutativity
+    without warrant.
+  related_uses:
+  - If $G$ is abelian, step (4) is valid, and then all commutators are $e$ anyway. The correct product
+    rules for commutators, which conjugate one factor instead of moving it, are in [[grp.solvable.commutator-identities]];
+    Exercise 13 uses them.

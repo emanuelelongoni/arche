@@ -1,0 +1,36 @@
+id: x.grp.homs.homomorphisms.07.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** (a) $g^k \mapsto (1\,2\,3\,4)^k$, where $g$ generates $C_4$. (b) $e \mapsto e$, $a \mapsto (1\,2)(3\,4)$, $b \mapsto (1\,3)(2\,4)$, $c \mapsto (1\,4)(2\,3)$. (c) None exists.
+
+  (a) Since $(1\,2\,3\,4)^4 = e$, the value $(1\,2\,3\,4)^k$ depends only on $k$ modulo $4$, so the rule gives one value for each element $g^k$. It is a homomorphism because $(1\,2\,3\,4)^{k+l} = (1\,2\,3\,4)^k (1\,2\,3\,4)^l$. Its kernel is trivial, since $(1\,2\,3\,4)^k = e$ only when $4$ divides $k$; so it is injective.
+
+  (b) Call the map $\varphi$ and write $x = (1\,2)(3\,4)$, $y = (1\,3)(2\,4)$, $z = (1\,4)(2\,3)$. Each of $x, y, z$ is a product of two disjoint transpositions, so it squares to $e$ and is its own inverse. Composing right to left, $xy$ sends $1 \mapsto 3 \mapsto 4$, $4 \mapsto 2 \mapsto 1$, $2 \mapsto 4 \mapsto 3$ and $3 \mapsto 1 \mapsto 2$, so $xy = z$. The other five products follow from this one, because each of $x, y, z$ is its own inverse: $yx = y^{-1} x^{-1} = (xy)^{-1} = z^{-1} = z$; $xz = x \cdot xy = y$ and $zx = z^{-1} x^{-1} = (xz)^{-1} = y$; $yz = y \cdot yx = x$ and $zy = (yz)^{-1} = x$. So the product of any two different ones of $x, y, z$, in either order, is the third. Now let $u, v \in V_4$; the rule $\varphi(uv) = \varphi(u)\varphi(v)$ holds when $u$ or $v$ is $e$, when $u = v$ (both sides are $e$, since $u^2 = e$ in $V_4$ and the image of $u$ squares to $e$), and when $u$ and $v$ are two different elements of $a, b, c$ (both sides are the image of the third). So $\varphi$ is a homomorphism. The four images are distinct, so $\varphi$ is injective.
+
+  (c) An injective homomorphism preserves the order of every element ([[grp.homs.order-of-image-element]]), so it would send a generator of $C_8$ to an element of order $8$ in $S_4$. The order of a permutation is the least common multiple of its cycle lengths, and the cycle types of $S_4$ give orders $1$, $2$, $3$, $4$ only. So no element of $S_4$ has order $8$, and no such homomorphism exists.
+source:
+  path: lessons/groups/homomorphisms/01-homomorphisms.md
+  first: 527
+  last: 550
+solves: x.grp.homs.homomorphisms.07
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.distinguish-by-an-invariant]], in (c): the orders of elements are preserved by injective
+    homomorphisms, and $S_4$ lacks an order that $C_8$ has.'
+references:
+- grp.homs.order-of-image-element
+- grp.permutations.cayley
+- grp.permutations.klein-four-in-s4
+- grp.permutations.order-from-cycle-type
+- tech.distinguish-by-an-invariant
+annotations:
+  technique_note:
+  - '[[tech.distinguish-by-an-invariant]], in (c): the orders of elements are preserved by injective homomorphisms,
+    and $S_4$ lacks an order that $C_8$ has.'
+  related_uses:
+  - The order of a permutation from its cycle type is [[grp.permutations.order-from-cycle-type]]. The
+    copy of $V_4$ in (b) is the normal four-group of $S_4$ ([[grp.permutations.klein-four-in-s4]]). Every
+    finite group embeds in some symmetric group ([[grp.permutations.cayley]]); part (c) shows that $S_4$
+    is too small for $C_8$, and $S_8$ is not.

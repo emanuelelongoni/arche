@@ -1,0 +1,23 @@
+id: grp.series.eg-composition-factors-of-standard-groups
+kind: example
+cluster: series
+status: draft
+body: |-
+  **Example (composition factors of some standard groups).** Each line gives the composition factors with multiplicity and the composition length.
+
+  - $C_n$: one $C_p$ for each prime factor $p$ of $n$, counted with multiplicity ([[grp.series.composition-series-of-cyclic-groups]]); $l(C_n)$ is the number of prime factors of $n$ with multiplicity.
+  - $D_n$, $n \ge 3$: the rotations $\langle r \rangle \cong C_n$ form a normal subgroup of index $2$, so by [[grp.series.length-additive]] the factors are those of $C_n$ and one more $C_2$, and $l(D_n) = l(C_n) + 1$. For example $D_6$ has $C_2, C_2, C_3$.
+  - $Q_8$: $Q_8 > \langle i \rangle > \langle -1 \rangle > 1$ has three steps of index $2$, so the factors are $C_2, C_2, C_2$.
+  - $S_3$: $C_2, C_3$; $A_4$: $C_3, C_2, C_2$; $S_4$: $C_2, C_3, C_2, C_2$ ([[grp.series.eg-s3-a4-s4]]).
+  - $S_5$: $C_2, A_5$, from its only composition series $S_5 > A_5 > 1$ ([[grp.series.eg-s5]]).
+  - $C_2 \times A_5$: by [[grp.series.composition-factors-of-products]], $C_2$ and $A_5$, the same as $S_5$. Its normal subgroups are $1$, $C_2 \times 1$, $1 \times A_5$ and the whole group, so it has exactly two composition series, $C_2 \times A_5 > 1 \times A_5 > 1$ and $C_2 \times A_5 > C_2 \times 1 > 1$, with the two factors in the two orders. $S_5$ has the same factors and one composition series. The two groups are not isomorphic: $C_2 \times A_5$ has a centre of order $2$ and $S_5$ has a trivial centre.
+source:
+  path: lessons/groups/series/05-jordan-holder.md
+  first: 422
+  last: 431
+references:
+- grp.series.composition-factors-of-products
+- grp.series.composition-series-of-cyclic-groups
+- grp.series.eg-s3-a4-s4
+- grp.series.eg-s5
+- grp.series.length-additive

@@ -1,0 +1,39 @@
+id: grp.nilpotent.hall-witt.proof-three-words-that-telescope
+kind: proof
+cluster: nilpotent
+status: draft
+body: |-
+  **Proof of the Hall–Witt identity.**
+
+  *Idea.* Each of the three factors is $p^{-1} q$ for two of three words $u, v, w$, arranged so that the product is $u^{-1}v \cdot v^{-1}w \cdot w^{-1}u$.
+
+  By definition $[x, y^{-1}] = x^{-1} y x y^{-1}$, whose inverse is $y x^{-1} y^{-1} x$. So
+
+  $$[x, y^{-1}, z] = [x, y^{-1}]^{-1}\, z^{-1}\, [x, y^{-1}]\, z = y x^{-1} y^{-1} x \cdot z^{-1} \cdot x^{-1} y x y^{-1} \cdot z .$$
+
+  Conjugating by $y$ multiplies by $y^{-1}$ on the left, which cancels the leading $y$, and by $y$ on the right:
+
+  $$[x, y^{-1}, z]^y = x^{-1} y^{-1} x z^{-1} x^{-1} \cdot y x y^{-1} z y .$$
+
+  Put
+
+  $$u = x z x^{-1} y x, \qquad v = y x y^{-1} z y, \qquad w = z y z^{-1} x z .$$
+
+  Then $u^{-1} = x^{-1} y^{-1} x z^{-1} x^{-1}$, so the last display reads $[x, y^{-1}, z]^y = u^{-1} v$. This is an identity in $x, y, z$, so it remains true when $x, y, z$ are replaced by $y, z, x$. That substitution turns $u$ into $v$ and $v$ into $w$, so $[y, z^{-1}, x]^z = v^{-1} w$. Substituting once more turns $v$ into $w$ and $w$ into $u$, so $[z, x^{-1}, y]^x = w^{-1} u$. Multiplying the three,
+
+  $$[x, y^{-1}, z]^y\,[y, z^{-1}, x]^z\,[z, x^{-1}, y]^x = u^{-1} v \cdot v^{-1} w \cdot w^{-1} u = e . \qquad \blacksquare$$
+
+
+  The identity is an equality of words in three letters and their inverses, so any proof comes down to a cancellation; the three words $u, v, w$ are a way to see the cancellation without writing out every letter. No proof by a different idea is known to the writer of this lesson.
+source:
+  path: lessons/groups/nilpotent/04-commutator-calculus.md
+  first: 289
+  last: 314
+cited_uses: []
+legacy_target: grp.nilpotent.hall-witt
+references: []
+annotations:
+  uses_note:
+  - Only the definitions of the commutator and of a conjugate.
+  packaging:
+  - 'Direct: a computation with words, organised by a cyclic substitution.'

@@ -1,0 +1,28 @@
+id: x.grp.zoo.cyclic-groups-and-integers.16.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** Two: $k \mapsto i^k$ and $k \mapsto (-i)^k$.
+
+  An isomorphism sends a generator to a generator, and is fixed by the image of the generator $1$, since every $k \in \mathbb{Z}/4$ is $k \cdot 1$ and must go to the $k$-th power of that image. The elements of $\mu_4$ of order $4$ are $i$ and $-i$: $i^2 = -1$, $i^4 = 1$, and the same for $-i$, while $-1$ has order $2$ and $1$ order $1$. For $w = i$ or $w = -i$, the map $k \mapsto w^k$ is a homomorphism, because $w^4 = 1$ gives $w^{r_4(j + k)} = w^{j + k} = w^j w^k$, and it is a bijection, because $w^0, w^1, w^2, w^3$ are the four different elements of $\mu_4$. So there are exactly two isomorphisms. Their number is the number of generators, $\varphi(4) = 2$, which is also $\lvert \operatorname{Aut}(\mathbb{Z}/4) \rvert$: composing one isomorphism with each automorphism of $\mathbb{Z}/4$ gives all of them.
+source:
+  path: lessons/groups/zoo/01-cyclic-groups-and-integers.md
+  first: 852
+  last: 867
+solves: x.grp.zoo.cyclic-groups-and-integers.16
+techniques:
+- atom: tech.pin-down-a-map-by-generator-images
+  citation: '[[tech.pin-down-a-map-by-generator-images]]: the image of $1$ must have order $4$, which
+    leaves two candidates, and both work.'
+references:
+- grp.zoo.cn-automorphisms
+- grp.zoo.eg-roots-of-unity
+- tech.pin-down-a-map-by-generator-images
+- x.grp.zoo.cyclic-groups-and-integers.11
+annotations:
+  technique_note:
+  - '[[tech.pin-down-a-map-by-generator-images]]: the image of $1$ must have order $4$, which leaves two
+    candidates, and both work.'
+  related_uses:
+  - '[[grp.zoo.eg-roots-of-unity]]; [[grp.zoo.cn-automorphisms]]; [[x.grp.zoo.cyclic-groups-and-integers.11]].'

@@ -1,0 +1,21 @@
+id: x.grp.products.holomorph.11
+kind: problem
+cluster: products
+status: draft
+body: |-
+  The following argument claims to show that, for every group $G$, a permutation of $G$ that commutes with all left translations is itself a left translation. For $G = S_3$ the conclusion is false. Exactly one step is wrong. Which one, and why?
+
+  1. Let $\sigma \in \mathrm{Sym}(G)$ commute with $\lambda(g)$ for every $g \in G$.
+  2. For every $g \in G$ we have $g = \lambda(g)(e)$, so $\sigma(g) = \sigma\bigl(\lambda(g)(e)\bigr) = \lambda(g)\bigl(\sigma(e)\bigr)$.
+  3. Put $k = \sigma(e)$. By step 2, $\sigma(g) = gk$ for every $g \in G$.
+  4. So $\sigma$ is the left translation $\lambda(k)$.
+  5. Hence the centraliser of $L = \lambda(G)$ in $\mathrm{Sym}(G)$ is contained in $L$.
+source:
+  path: lessons/groups/products/11-holomorph.md
+  first: 991
+  last: 1014
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

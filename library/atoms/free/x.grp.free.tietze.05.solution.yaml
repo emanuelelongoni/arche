@@ -1,0 +1,48 @@
+id: x.grp.free.tietze.05.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  **Answers.** (a) False. (b) False. (c) False. (d) True. (e) True.
+
+  (a) $\langle a, b \mid a^2b^{-3},\ a^4b^{-6},\ a^6b^{-9} \rangle$ is $\langle a, b \mid a^2b^{-3} \rangle$: the second and third relators are consequences of the first, since $a^2 = b^3$ gives $a^4 = b^6$ and $a^6 = b^9$. (In the free group, $a^4b^{-6} = (a^2b^{-3}) \cdot b^3(a^2b^{-3})b^{-3}$.) Redundant relators can always be added; only removing them is restricted.
+
+  (b) $\langle a \mid a^2,\ a^3 \rangle$ is trivial, since $a = a^3 (a^2)^{-1}$. But $a^2$ is not a consequence of $a^3$ (in $\langle a \mid a^3 \rangle \cong C_3$ the value of $a^2$ is not $e$), and $a^3$ is not a consequence of $a^2$ (in $C_2$ its value is $\bar a \ne e$).
+
+  (c) Let $X = \lbrace x_1, x_2, x_3, \dots \rbrace$ be countably infinite, $R = \emptyset$ and $S = \lbrace x_1 \rbrace$. Then $\langle X \mid R \rangle = F(X)$. In the relator $x_1$ the generator $x_1$ occurs once, and eliminating it ([[grp.free.generator-elimination]], statements 1 and 3, which allow any $X$ and $R$) gives $\langle X \mid S \rangle \cong \langle x_2, x_3, \dots \mid\ \rangle$, a free group on a countably infinite set, isomorphic to $F(X)$ by [[grp.free.rank]]. But $x_1$ is not a consequence of $\emptyset$: it is a non-empty reduced word, not the identity of $F(X)$.
+
+  (d) Since $R \subseteq S$ hold in $\langle X \mid S \rangle$, [[grp.free.von-dyck]] gives a homomorphism $q \colon \langle X \mid R \rangle \to \langle X \mid S \rangle$ with $q(\bar x) = \bar x$, and it is onto. The two groups are finite of the same order, so $q$ is a bijection. For $s \in S$, $q(\bar s) = \bar s = e$ in $\langle X \mid S \rangle$, so $\bar s = e$ in $\langle X \mid R \rangle$.
+
+  (e) (T3) adds one generator and one relator; (T4) removes one of each.
+source:
+  path: lessons/groups/free/10-tietze.md
+  first: 707
+  last: 736
+solves: x.grp.free.tietze.05
+techniques:
+- atom: tech.change-the-presentation
+  citation: '[[tech.compare-sizes-to-force-equality]] in (d); [[tech.change-the-presentation]] in (c).
+    The others use none from the registry: (a), (b) and (e) read off the definitions of the moves.'
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.compare-sizes-to-force-equality]] in (d); [[tech.change-the-presentation]] in (c).
+    The others use none from the registry: (a), (b) and (e) read off the definitions of the moves.'
+references:
+- grp.free.false-deficiency-is-an-invariant
+- grp.free.finitely-presented-on-any-generators
+- grp.free.generator-elimination
+- grp.free.hopfian
+- grp.free.rank
+- grp.free.von-dyck
+- tech.change-the-presentation
+- tech.compare-sizes-to-force-equality
+- x.grp.free.tietze.12
+annotations:
+  technique_note:
+  - '[[tech.compare-sizes-to-force-equality]] in (d); [[tech.change-the-presentation]] in (c). The others
+    use none from the registry: (a), (b) and (e) read off the definitions of the moves.'
+  related_uses:
+  - (c) is why the proof of [[grp.free.finitely-presented-on-any-generators]] shows that the natural map
+    is injective and does not stop at an abstract isomorphism. A group that is isomorphic to a proper
+    quotient of itself, as $F(X)$ is in (c), is called non-Hopfian; by [[grp.free.hopfian]] this cannot
+    happen for a free group of finite rank. (b) is taken further in [[x.grp.free.tietze.12]]; (e) is the
+    true part of [[grp.free.false-deficiency-is-an-invariant]].

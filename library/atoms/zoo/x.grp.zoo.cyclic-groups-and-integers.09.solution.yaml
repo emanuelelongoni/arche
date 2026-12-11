@@ -1,0 +1,29 @@
+id: x.grp.zoo.cyclic-groups-and-integers.09.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  Let $g = \gcd(d, n)$, and write $d = g d'$ and $n = g n'$, so that $\gcd(d', n') = 1$.
+
+  For $x \in \lbrace 0, \dots, n - 1 \rbrace$, $dx = 0$ in $\mathbb{Z}/n$ means $r_n(dx) = 0$ ([[grp.zoo.zn-is-a-group]], part 2), that is $n$ divides $dx$. Dividing by $g$, this says $n'$ divides $d'x$. Since $n'$ is prime to $d'$, it says $n'$ divides $x$ (Euclid's lemma: from $an' + bd' = 1$, $x = an'x + b(d'x)$). So the solutions are the multiples of $n' = n/g$ in $\lbrace 0, \dots, n - 1 \rbrace$, namely $0, n', 2n', \dots, (g - 1)n'$. There are $g$ of them. They form the subgroup $H_g$ of [[grp.zoo.cn-subgroup-lattice]]. When $d$ divides $n$, $g = d$ and this is part 4 of that theorem. $\blacksquare$
+source:
+  path: lessons/groups/zoo/01-cyclic-groups-and-integers.md
+  first: 703
+  last: 718
+solves: x.grp.zoo.cyclic-groups-and-integers.09
+techniques: []
+references:
+- grp.abelian.finite-subgroup-of-field-cyclic
+- grp.foundations.cyclic-by-counting
+- grp.zoo.cn-subgroup-lattice
+- grp.zoo.zn-is-a-group
+- x.grp.zoo.cyclic-groups-and-integers.11
+annotations:
+  technique_note:
+  - None from the registry. The solution turns the equation into a divisibility of integers and cancels
+    the common factor.
+  related_uses:
+  - The converse, that a finite group in which $x^d = e$ has at most $d$ solutions for every $d$ is cyclic,
+    is [[grp.foundations.cyclic-by-counting]]; it is applied to finite subgroups of the multiplicative
+    group of a field in [[grp.abelian.finite-subgroup-of-field-cyclic]]. Exercise [[x.grp.zoo.cyclic-groups-and-integers.11]]
+    uses this count.

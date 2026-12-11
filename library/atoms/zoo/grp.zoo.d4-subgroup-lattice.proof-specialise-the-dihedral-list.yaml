@@ -1,0 +1,45 @@
+id: grp.zoo.d4-subgroup-lattice.proof-specialise-the-dihedral-list
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof B of the subgroup lattice: intersect with the rotations.**
+
+  *Idea.* This is the general description of the subgroups of $D_n$ ([[grp.zoo.dn]]) at $n = 4$: a subgroup is determined by the rotations it contains, which form a subgroup of the cyclic group $C$, together with any one of its reflections, if it has one. Normality and inclusions are then read off from the same two pieces of data.
+
+  Let $H \le D_4$ and $H_0 = H \cap C$, a subgroup of the cyclic group $C$ of order $4$. The subgroups of a cyclic group of order $4$ are $\langle r^d \rangle$ for $d \in \lbrace 1, 2, 4 \rbrace$, that is $C$, $Z$, $\lbrace e \rbrace$ ([[grp.foundations.subgroups-of-cyclic]]), and $r^k \in \langle r^d \rangle$ exactly when $d \mid k$.
+
+  *The list.* If $H$ contains no reflection, $H = H_0$: three subgroups.
+
+  If $H$ contains a reflection $x = r^i s$, then for every reflection $y \in H$, $y x^{-1} \in H \cap C = H_0$, so $y \in H_0 x$. Conversely $H_0 x \subseteq H$, and $H_0 x$ consists of reflections. So $H = H_0 \cup H_0 x$, with $H_0$ its set of rotations and $H_0 x$ its set of reflections. Conversely, for $H_0 = \langle r^d \rangle$ and any reflection $x = r^i s$, the set $H_0 \cup H_0 x$ is a subgroup: by the multiplication rule of [[grp.zoo.d4]], for $a$, $b$ multiples of $d$ the products $r^a r^b = r^{a+b}$ and $(r^a x)(r^b x) = r^{a - b}$ lie in $H_0$, and $r^a (r^b x) = r^{a+b} x$ and $(r^b x) r^a = r^{b - a} x$ lie in $H_0 x$; a non-empty finite set closed under products is a subgroup. Its rotations are $H_0$ and its reflections are $H_0 x$, so different pairs $(H_0, H_0 x)$ give different subgroups. Two reflections $r^i s$ and $r^{i'} s$ give the same coset of $H_0$ exactly when $(r^i s)(r^{i'} s)^{-1} = r^{i - i'}$ lies in $H_0 = \langle r^d \rangle$, that is exactly when $i \equiv i' \pmod d$. So there are exactly $d$ such cosets, one for each residue of $i$ modulo $d$, and exactly $1$ subgroup with reflections for $d = 1$ ($D_4$), $2$ for $d = 2$ ($K_1$ with $i$ even, $K_2$ with $i$ odd) and $4$ for $d = 4$ (the reflection subgroups).
+
+  Total: $3 + (1 + 2 + 4) = 10$, which is $\tau(4) + \sigma(4)$, the number of divisors of $4$ plus their sum, the count that the general list gives for $D_n$.
+
+  *Normality.* A subgroup is normal when $\kappa_r$ and $\kappa_s$, conjugation by $r$ and by $s$, map it into itself, because every conjugation is a composite of these two ([[grp.zoo.d4-elements-and-classes.proof-conjugate-by-the-generators]]). By the formulas there, $\kappa_r$ fixes every rotation and $\kappa_s$ sends $r^k$ to $r^{-k}$, so both map each $\langle r^d \rangle$ into itself: the three subgroups without a reflection are normal. Let $H = H_0 \cup H_0 x$ with $x = r^i s$, and let $\kappa$ be $\kappa_r$ or $\kappa_s$. Then $\kappa$ maps $H_0$ into itself, $\kappa(H_0 x) = \kappa(H_0)\kappa(x)$, and $\kappa(x)$ is a reflection; so $\kappa$ maps $H$ into itself exactly when $\kappa(x) \in H_0 x$. Now $\kappa_r(x) = r^{i+2} s$, which lies in $H_0 x$ exactly when $r^2 \in H_0$; and $\kappa_s(x) = r^{-i} s$, which lies in $H_0 x$ when $r^{-2i} \in H_0$, so in particular when $r^2 \in H_0$. So a subgroup with a reflection is normal exactly when $r^2 \in H_0$, that is when $d \in \lbrace 1, 2 \rbrace$: $D_4$, $K_1$ and $K_2$ are normal, and the four reflection subgroups ($H_0 = \lbrace e \rbrace$) are not. With the three rotation subgroups, six are normal.
+
+  *Covering pairs.* Each subgroup of order $4$ or $8$ has $d \le 2$, so it contains $r^2$, and $Z$ lies strictly between $\lbrace e \rbrace$ and it. Each subgroup of order $2$ lies in one of order $4$ (shown next). So no subgroup is covered by one of four or eight times its order, and the covering pairs are the inclusions between consecutive orders $1 < 2 < 4 < 8$. $\lbrace e \rbrace$ lies in the five subgroups of order $2$. $Z$ lies in each of $C$, $K_1$, $K_2$. A reflection subgroup $\lbrace e, r^i s \rbrace$ lies in a subgroup of order $4$ exactly when that subgroup contains $r^i s$: in $K_1$ if $i$ is even, in $K_2$ if $i$ is odd, and not in $C$, which has no reflection. The three subgroups of order $4$ lie in $D_4$. That is $5 + 3 + 4 + 3 = 15$ covering pairs, as in the diagram. $\blacksquare$
+source:
+  path: lessons/groups/zoo/06-dihedral-group-of-order-8.md
+  first: 319
+  last: 340
+cited_uses:
+- atom: grp.foundations.subgroups-of-cyclic
+  citation: '[[grp.zoo.dn]], [[grp.foundations.subgroups-of-cyclic]], [[grp.zoo.d4]], [[grp.zoo.d4-elements-and-classes.proof-conjugate-by-the-generators]].'
+- atom: grp.zoo.d4
+  citation: '[[grp.zoo.dn]], [[grp.foundations.subgroups-of-cyclic]], [[grp.zoo.d4]], [[grp.zoo.d4-elements-and-classes.proof-conjugate-by-the-generators]].'
+- atom: grp.zoo.d4-elements-and-classes.proof-conjugate-by-the-generators
+  citation: '[[grp.zoo.dn]], [[grp.foundations.subgroups-of-cyclic]], [[grp.zoo.d4]], [[grp.zoo.d4-elements-and-classes.proof-conjugate-by-the-generators]].'
+- atom: grp.zoo.dn
+  citation: '[[grp.zoo.dn]], [[grp.foundations.subgroups-of-cyclic]], [[grp.zoo.d4]], [[grp.zoo.d4-elements-and-classes.proof-conjugate-by-the-generators]].'
+legacy_target: grp.zoo.d4-subgroup-lattice
+references:
+- grp.foundations.subgroups-of-cyclic
+- grp.zoo.d4
+- grp.zoo.d4-elements-and-classes.proof-conjugate-by-the-generators
+- grp.zoo.dn
+annotations:
+  uses_note:
+  - '[[grp.zoo.dn]], [[grp.foundations.subgroups-of-cyclic]], [[grp.zoo.d4]], [[grp.zoo.d4-elements-and-classes.proof-conjugate-by-the-generators]].'
+  packaging:
+  - Direct; a classification by an invariant ($H \cap C$) and a choice of one more generator, from which
+    normality and inclusions are read off.

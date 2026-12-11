@@ -1,0 +1,33 @@
+id: grp.permutations.symmetric-group.proof-check-the-axioms
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  **Proof that $\operatorname{Sym}(X)$ is a group.**
+
+  *Idea.* Each axiom is a fact about composing maps.
+
+  *Closure.* If $\sigma$ and $\tau$ are bijections of $X$, so is $\sigma\tau$: the map $\tau^{-1}\sigma^{-1}$ undoes it on both sides, since $(\sigma\tau)(\tau^{-1}\sigma^{-1}) = \sigma(\tau\tau^{-1})\sigma^{-1} = \sigma\sigma^{-1} = e$, and likewise in the other order.
+
+  *Associativity.* For $\sigma, \tau, \rho \in \operatorname{Sym}(X)$ and $x \in X$, both $(\sigma\tau)\rho$ and $\sigma(\tau\rho)$ send $x$ to $\sigma(\tau(\rho(x)))$, by the definition of a composite. Two maps that agree at every point are equal.
+
+  *Identity.* The identity map $e$ is a bijection, and $e\sigma = \sigma = \sigma e$ because $e(\sigma(x)) = \sigma(x) = \sigma(e(x))$.
+
+  *Inverses.* A bijection $\sigma$ has an inverse map $\sigma^{-1}$, itself a bijection, with $\sigma(\sigma^{-1}(x)) = x$ and $\sigma^{-1}(\sigma(x)) = x$ for all $x$; that is, $\sigma\sigma^{-1} = e = \sigma^{-1}\sigma$.
+
+  So $\operatorname{Sym}(X)$ satisfies the group axioms ([[grp.foundations.group]]). Nothing here used that $X$ is finite or non-empty; $\operatorname{Sym}(\emptyset)$ is the group with one element, the empty map. $\blacksquare$
+source:
+  path: lessons/groups/permutations/01-cycles.md
+  first: 163
+  last: 180
+cited_uses:
+- atom: grp.foundations.group
+  citation: '[[grp.foundations.group]].'
+references:
+- grp.foundations.group
+annotations:
+  uses_note:
+  - '[[grp.foundations.group]].'
+  packaging:
+  - Direct.
+proves: grp.permutations.symmetric-group-group-laws

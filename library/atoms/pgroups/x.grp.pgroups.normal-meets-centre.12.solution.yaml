@@ -1,0 +1,34 @@
+id: x.grp.pgroups.normal-meets-centre.12.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** $p^3$. It is attained for every $p$ by $H_p$ (the group of Exercise 4) with $A = \lbrace (0, b, c) : b, c \in \mathbb{F}_p \rbrace$; for $p = 2$, $H_2 \cong D_4$ and $A$ is one of its two Klein four-subgroups; $\langle r \rangle$ in $D_4$ also works.
+
+  *The bound.* Conjugation gives a homomorphism $G \to \mathrm{Aut}(A)$ with kernel $C_G(A) = A$, so $G/A$ embeds in $\mathrm{Aut}(A)$ ([[grp.homs.n-over-c]]). $G/A$ is a $p$-group, so its order divides the highest power of $p$ dividing $|\mathrm{Aut}(A)|$. $A$ has order $p^2$, so it is $C_{p^2}$ or $C_p \times C_p$, with automorphism groups of orders $p(p - 1)$ and $p (p - 1)^2 (p + 1)$, as computed in Proof A of [[grp.pgroups.normal-of-order-p-squared]]. In both cases that highest power is $p$. So $|G/A| \le p$ and $|G| \le p^3$.
+
+  *Attained.* In $H_p$, the set $A$ is closed under multiplication, $(0, b, c)(0, b', c') = (0, b + b', c + c')$, so it is an abelian subgroup of order $p^2$. It has index $p$, and it is normal because conjugation changes only the third entry. An element $(a', b', c')$ commutes with $(0, b, c)$ exactly when $a' b = 0 \cdot b' = 0$; for this to hold for all $b$ we need $a' = 0$. So $C_{H_p}(A) = A$, and $|H_p| = p^3$.
+source:
+  path: lessons/groups/pgroups/03-normal-meets-centre.md
+  first: 673
+  last: 690
+solves: x.grp.pgroups.normal-meets-centre.12
+techniques:
+- atom: tech.act-on-normal-subgroup-by-automorphisms
+  citation: '[[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.take-a-self-centralising-normal-subgroup]].'
+- atom: tech.take-a-self-centralising-normal-subgroup
+  citation: '[[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.take-a-self-centralising-normal-subgroup]].'
+references:
+- grp.homs.n-over-c
+- grp.pgroups.normal-abelian-subgroup-bound
+- grp.pgroups.normal-of-order-p-squared
+- grp.sylow.sylow-of-gl
+- tech.act-on-normal-subgroup-by-automorphisms
+- tech.take-a-self-centralising-normal-subgroup
+annotations:
+  technique_note:
+  - '[[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.take-a-self-centralising-normal-subgroup]].'
+  related_uses:
+  - The same bound with $|A| = p^3$ is Exercise 18, and the general bound is [[grp.pgroups.normal-abelian-subgroup-bound]].
+    That a $p$-subgroup of $\mathrm{Aut}(C_p \times C_p) \cong GL_2(\mathbb{F}_p)$ has order at most $p$
+    is the case $n = 2$ of [[grp.sylow.sylow-of-gl]].

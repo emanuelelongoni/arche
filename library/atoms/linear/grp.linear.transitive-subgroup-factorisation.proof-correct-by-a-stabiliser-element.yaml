@@ -1,0 +1,29 @@
+id: grp.linear.transitive-subgroup-factorisation.proof-correct-by-a-stabiliser-element
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof of the factorisation $G = HG_x$.**
+
+  *Idea.* Given $g$, let $H$ do what $g$ does to the point $x$; what is left over fixes $x$ ([[tech.frattini-argument]]).
+
+  Let $g \in G$. Since $H$ is transitive there is $h \in H$ with $h \cdot x = g \cdot x$. Then $(h^{-1}g) \cdot x = h^{-1} \cdot (g \cdot x) = h^{-1} \cdot (h \cdot x) = x$, so $s = h^{-1}g \in G_x$, and $g = hs \in HG_x$. $\blacksquare$
+source:
+  path: lessons/groups/linear/09-iwasawa.md
+  first: 337
+  last: 347
+cited_uses:
+- atom: grp.actions.action
+  citation: '[[grp.actions.action]]. A second proof, by counting when $G$ is finite, is [[grp.actions.transitive-subgroup-factorisation.proof-count-with-the-product-formula]].'
+- atom: grp.actions.transitive-subgroup-factorisation.proof-count-with-the-product-formula
+  citation: '[[grp.actions.action]]. A second proof, by counting when $G$ is finite, is [[grp.actions.transitive-subgroup-factorisation.proof-count-with-the-product-formula]].'
+legacy_target: grp.linear.transitive-subgroup-factorisation
+references:
+- grp.actions.action
+- grp.actions.transitive-subgroup-factorisation.proof-count-with-the-product-formula
+- tech.frattini-argument
+annotations:
+  uses_note:
+  - '[[grp.actions.action]]. A second proof, by counting when $G$ is finite, is [[grp.actions.transitive-subgroup-factorisation.proof-count-with-the-product-formula]].'
+  packaging:
+  - Direct.

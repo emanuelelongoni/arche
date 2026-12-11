@@ -1,0 +1,382 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.extensions.mixed-sheet",
+    "title": "Mixed sheet on extensions, transfer and representations",
+    "cluster": "grp.extensions",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.classification.order-12",
+        "reason": "Exercises 14, 19 and 23 work with the groups of order 12 by name; Exercise 19 finds which of the five are middle groups of a central extension of C_2 by S_3."
+      },
+      {
+        "id": "grp.sylow.counting",
+        "reason": "Exercises 4, 9 and 20 start from the possible numbers of Sylow subgroups; in Exercises 9 and 20 the count alone does not settle the question."
+      },
+      {
+        "id": "grp.extensions.factor-set",
+        "reason": "Exercises 1, 17 and 19 use that the extensions of an abelian kernel with a given action are classified, up to equivalence, by H^2."
+      },
+      {
+        "id": "grp.extensions.split-iff-class-zero",
+        "reason": "Exercise 1 (d) uses that an extension with abelian kernel splits exactly when its class is zero."
+      },
+      {
+        "id": "grp.extensions.h2-of-cyclic",
+        "reason": "Exercise 17 computes H^2 of a cyclic group of order 4 as the fixed points modulo the norms, and reads the class off the fourth power of a lift."
+      },
+      {
+        "id": "grp.extensions.central-extensions-of-cyclic",
+        "reason": "Exercises 1 (e) and 17 use that a central extension with a finite cyclic quotient has abelian middle group and is classified by the power of a lift."
+      },
+      {
+        "id": "grp.extensions.split-central-is-direct",
+        "reason": "Exercise 19 turns a complement of a central subgroup into a direct factor."
+      },
+      {
+        "id": "grp.extensions.central-coprime-is-direct",
+        "reason": "Exercise 1 (a) uses that a central extension of finite groups of coprime orders is a direct product."
+      },
+      {
+        "id": "grp.extensions.retraction-gives-direct-product",
+        "reason": "Exercise 1 (c) is about the difference between a homomorphic section and a retraction."
+      },
+      {
+        "id": "grp.extensions.h1-of-cyclic",
+        "reason": "Exercise 3 counts complements and their classes through the kernel of the norm."
+      },
+      {
+        "id": "grp.extensions.complements-and-h1",
+        "reason": "Exercises 2, 3 and 19 count complements as derivations."
+      },
+      {
+        "id": "grp.extensions.order-kills-cohomology",
+        "reason": "Exercise 21 makes a derivation principal by part 3, for a module on which multiplication by the order of the group is bijective."
+      },
+      {
+        "id": "grp.extensions.transfer",
+        "reason": "Exercise 7 computes two transfers from the definition, with a left transversal."
+      },
+      {
+        "id": "grp.extensions.transfer-into-central-subgroup",
+        "reason": "Exercises 8 and 16 use that the n-th power map is a homomorphism into the centre when the centre has index n."
+      },
+      {
+        "id": "grp.extensions.schur-centre-finite-index",
+        "reason": "Exercise 22 applies Schur's theorem to a finitely generated subgroup."
+      },
+      {
+        "id": "grp.extensions.normal-p-complement",
+        "reason": "Exercises 6, 9, 10, 13, 20 and 23 use that a normal p-complement is the set of elements of order prime to p and that the quotient by it is isomorphic to a Sylow p-subgroup."
+      },
+      {
+        "id": "grp.extensions.burnside-normal-complement",
+        "reason": "Exercises 7, 10, 13, 20 and 23 apply Burnside's theorem to a Sylow subgroup that is central in its normaliser."
+      },
+      {
+        "id": "grp.extensions.burnside-fusion",
+        "reason": "Solution B of Exercise 13 brings conjugacy in G down to the normaliser of an abelian Sylow subgroup."
+      },
+      {
+        "id": "grp.extensions.focal-subgroup",
+        "reason": "Solution B of Exercise 13 uses that the focal subgroup is the intersection of the Sylow subgroup with G'."
+      },
+      {
+        "id": "grp.extensions.cyclic-sylow-smallest-prime",
+        "reason": "Exercises 6 and 9 use the normal complement of a cyclic Sylow subgroup for the smallest prime."
+      },
+      {
+        "id": "grp.extensions.simple-group-order-restriction",
+        "reason": "Exercise 15 applies the restriction on the order of a simple group to a minimal counterexample; Exercise 23 repeats the argument of its proof for orders p^2 q."
+      },
+      {
+        "id": "grp.extensions.all-sylow-cyclic",
+        "reason": "Exercise 9 (d) uses the structure G = <a> x| <b> of a group whose Sylow subgroups are cyclic, with coprime orders of a and b."
+      },
+      {
+        "id": "grp.extensions.cyclic-numbers",
+        "reason": "Exercise 9 uses that a group of square-free order has cyclic Sylow subgroups, and the test gcd(N, phi(N)) = 1."
+      },
+      {
+        "id": "grp.extensions.z-group-is-solvable",
+        "reason": "Exercise 9 (a)."
+      },
+      {
+        "id": "grp.extensions.metacyclic-group",
+        "reason": "The groups G(m, n, r) of the preamble, and the statement that a group of order mn generated by a and b with a^m = b^n = e and b a b^-1 = a^r is G(m, n, r), used in Exercises 3, 9, 14 (c), 17 and 19."
+      },
+      {
+        "id": "grp.extensions.linear-representation",
+        "reason": "Exercises 5, 11 and 21 use the words representation, invariant subspace, irreducible, faithful and homomorphism of representations as that unit defines them."
+      },
+      {
+        "id": "grp.extensions.schur-lemma",
+        "reason": "Exercise 5 turns on the hypothesis of irreducibility in part 2."
+      },
+      {
+        "id": "grp.extensions.maschke",
+        "reason": "Exercise 21 proves this statement again, by another route."
+      },
+      {
+        "id": "grp.extensions.kernel-and-image-invariant",
+        "reason": "Exercise 21 uses that the image of a homomorphism of representations is invariant."
+      },
+      {
+        "id": "grp.extensions.linear-characters",
+        "reason": "Exercises 4, 14 and 18 count the characters of degree 1 by the index of G' in G and write them down through G/G'."
+      },
+      {
+        "id": "grp.extensions.permutation-character",
+        "reason": "Exercises 4, 14 and 18 use that the squares of the degrees add up to the order of the group (part 4); Exercise 18 uses the character of a permutation representation (parts 1 and 3)."
+      },
+      {
+        "id": "grp.extensions.character-determines-representation",
+        "reason": "Exercise 18 uses the test that a character of norm 1 is irreducible."
+      },
+      {
+        "id": "grp.extensions.character-values",
+        "reason": "Exercise 14 (b) uses that the value of a character at the inverse of g is the complex conjugate of its value at g."
+      },
+      {
+        "id": "grp.extensions.outer-action",
+        "reason": "Exercise 1 (a) uses that the quotient of an extension with abelian kernel acts on the kernel by automorphisms."
+      },
+      {
+        "id": "grp.extensions.central-extension",
+        "reason": "Exercise 1 (a) uses that an extension with abelian kernel is central exactly when that action is trivial."
+      },
+      {
+        "id": "grp.extensions.split-iff-complement",
+        "reason": "Exercise 2 (c) passes from homomorphic sections to complements."
+      },
+      {
+        "id": "grp.extensions.schur-zassenhaus-abelian-kernel",
+        "reason": "The second solution of Exercise 3 uses that complements of an abelian normal subgroup of coprime order and index exist and are conjugate."
+      },
+      {
+        "id": "grp.extensions.derivation",
+        "reason": "Exercise 21 (b) checks the rule that defines a derivation."
+      },
+      {
+        "id": "grp.extensions.character-table-facts",
+        "reason": "The first count of classes in Exercise 4 uses fact 1, that there are as many irreducible characters as conjugacy classes; the solution says so."
+      },
+      {
+        "id": "grp.solvable.commutator",
+        "reason": "The convention [a, b] = a b a^-1 b^-1, used throughout."
+      },
+      {
+        "id": "grp.solvable.power-of-product-with-central-commutator",
+        "reason": "Exercise 16 (c) and (d) expand a power of a product when the commutator is central."
+      },
+      {
+        "id": "grp.solvable.central-commutator-powers",
+        "reason": "Exercise 16 (c) uses that a power of a central commutator is the commutator of a power."
+      },
+      {
+        "id": "grp.solvable.abelian-quotient-criterion",
+        "reason": "Exercises 1, 4, 10, 13, 14 and 16 use that a homomorphism to an abelian group kills G', and that G/N abelian means G' lies in N."
+      },
+      {
+        "id": "grp.solvable.closure-properties",
+        "reason": "Exercise 15 uses that an extension of a solvable group by a solvable group is solvable."
+      },
+      {
+        "id": "grp.homs.n-over-c",
+        "reason": "Exercise 23 embeds N_G(P)/C_G(P) in Aut(P)."
+      },
+      {
+        "id": "grp.homs.aut-of-cyclic",
+        "reason": "Exercises 1 (a), 9 (d), 17 and 23 use the order of the automorphism group of a cyclic group."
+      },
+      {
+        "id": "grp.homs.correspondence",
+        "reason": "Exercise 6 pulls subgroups of G/K back to G."
+      },
+      {
+        "id": "grp.foundations.subgroups-of-cyclic",
+        "reason": "Exercise 6 uses that a finite cyclic group has exactly one subgroup of each order dividing its order."
+      },
+      {
+        "id": "grp.cosets.index-two-contains-squares",
+        "reason": "Exercises 1 (f), 9 (b) and 23 (c) use that a subgroup of index 2 contains every square and every element of odd order."
+      },
+      {
+        "id": "grp.cosets.poincare",
+        "reason": "Exercise 22 intersects finitely many centralisers of finite index."
+      },
+      {
+        "id": "grp.actions.orbit-stabiliser",
+        "reason": "Exercises 20 and 22 use that the size of an orbit is the index of a stabiliser."
+      },
+      {
+        "id": "grp.actions.cauchy",
+        "reason": "Exercise 20 takes elements of orders 2 and 3 in a group of order 12."
+      },
+      {
+        "id": "grp.abelian.finite-structure",
+        "reason": "Exercise 17 names an abelian group of order 16 from its exponent."
+      },
+      {
+        "id": "grp.pgroups.order-p-squared",
+        "reason": "Exercise 23 uses that a group of order p^2 is abelian."
+      },
+      {
+        "id": "grp.zoo.elementary-abelian-automorphisms",
+        "reason": "Exercise 23 uses the order of the automorphism group of C_p x C_p."
+      },
+      {
+        "id": "grp.cosets.quotient-by-centre-cyclic",
+        "reason": "Exercises 4, 16 and 19 use that a group whose quotient by a central subgroup is cyclic is abelian."
+      },
+      {
+        "id": "grp.linear.order-of-gl",
+        "reason": "Exercises 11 and 23 use the order of GL_2 of a prime field."
+      },
+      {
+        "id": "grp.foundations.commuting-coprime-orders",
+        "reason": "Exercise 1 (a) uses that a product of commuting elements of coprime orders has order the product."
+      },
+      {
+        "id": "grp.cosets.order-in-quotient",
+        "reason": "Exercise 6 uses that the order of a coset divides the order of the element."
+      },
+      {
+        "id": "grp.actions.class-equation",
+        "reason": "The second count in Exercise 4 uses that the size of a conjugacy class is the index of a centraliser."
+      },
+      {
+        "id": "grp.abelian.finite-subgroup-of-field-cyclic",
+        "reason": "Step (5) of the argument in Exercise 5, which is a correct step."
+      },
+      {
+        "id": "grp.sylow.order-p2q",
+        "reason": "Exercise 23 (d) compares its conclusion with this statement."
+      },
+      {
+        "id": "grp.zoo.dn-centre",
+        "reason": "The centre of D_6 in the preamble and of D_12 in Exercise 14 (c)."
+      },
+      {
+        "id": "grp.zoo.dn-derived-subgroup-and-quotients",
+        "reason": "The derived subgroup of D_6, used in Exercise 14 (a)."
+      },
+      {
+        "id": "grp.zoo.gl2-f3-data-sheet",
+        "reason": "Exercise 1 (f) takes the centre of GL_2(F_3) from the data sheet."
+      },
+      {
+        "id": "grp.zoo.dic3",
+        "reason": "Exercises 14, 19 and 23 work in the dicyclic group of order 12."
+      },
+      {
+        "id": "grp.zoo.f20",
+        "reason": "Exercises 3 and 18 work in the group of affine maps of the field with five elements."
+      },
+      {
+        "id": "grp.zoo.c7-c3",
+        "reason": "Exercises 1 (b) and 4 use the non-abelian group of order 21."
+      }
+    ],
+    "techniques": [
+      "tech.use-the-transfer",
+      "tech.average-over-the-group",
+      "tech.choose-a-section-and-measure-its-failure",
+      "tech.rule-out-a-complement-by-element-orders",
+      "tech.use-the-smallest-prime-divisor",
+      "tech.act-on-normal-subgroup-by-automorphisms",
+      "tech.take-a-minimal-counterexample",
+      "tech.compute-with-central-commutators",
+      "tech.abelianise",
+      "tech.split-with-a-section",
+      "tech.act-by-conjugation-on-elements",
+      "tech.lift-from-a-quotient",
+      "tech.squeeze-by-coprime-divisibility",
+      "tech.translate-into-commutator-language",
+      "tech.trap-a-commutator-in-two-normal-subgroups",
+      "tech.distinguish-by-an-invariant",
+      "tech.check-on-generators",
+      "tech.assemble-from-normal-subgroup-and-quotient",
+      "tech.take-an-outside-element-and-find-its-relations",
+      "tech.narrow-the-sylow-count",
+      "tech.orbit-sizes-divide-the-order",
+      "tech.let-the-group-act",
+      "tech.bound-the-index-of-an-intersection",
+      "tech.search-the-small-groups-first",
+      "tech.tabulate-and-guess",
+      "tech.evaluate-a-word-on-lifts",
+      "tech.control-fusion-in-the-normaliser",
+      "tech.commute-with-an-irreducible-action",
+      "tech.take-inner-products-with-the-irreducible-characters",
+      "tech.complete-the-table-from-the-regular-character"
+    ],
+    "connections": [
+      {
+        "from": "grp.extensions.maschke",
+        "rel": "same-idea-as",
+        "to": "grp.extensions.order-kills-cohomology",
+        "reason": "Exercise 21 writes the failure of a linear section of V -> V/W to commute with the group as a derivation with values in Hom(V/W, W), and the averaging that makes a derivation principal, when the order of the group is invertible, is the averaging of the projection in Proof A of Maschke's theorem."
+      },
+      {
+        "from": "grp.extensions.simple-group-order-restriction",
+        "rel": "illuminates",
+        "to": "grp.sylow.order-p2q",
+        "reason": "Exercise 23 runs the proof of the restriction on a group of order p^2 q and finds that the Sylow subgroup for the smaller prime is central in its normaliser unless the group is A_4; so the Sylow subgroup for the larger prime is normal unless the group is A_4, which is the content of the Sylow-counting result."
+      },
+      {
+        "from": "grp.extensions.central-extensions-of-c2-by-v4",
+        "rel": "contrasts-with",
+        "to": "grp.extensions.central-extensions-of-cyclic",
+        "reason": "With kernel C_2, the quotient V_4 gives eight classes and non-abelian middle groups, a cyclic quotient gives abelian middle groups only, and the quotient S_3 of Exercise 19 gives two classes, told apart, as for V_4, by the square of a lift."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/mixed_sheet.py"
+      ],
+      "attack": {
+        "date": "2026-12-10",
+        "objections": 3,
+        "open": 0,
+        "note": "first mathematical attack with SageMath"
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 161,
+      "last": 193,
+      "text": "# Mixed sheet on extensions, transfer and representations\n\nThis sheet has twenty-three exercises on the whole cluster: extensions and their equivalence (lessons 1 and 2), factor sets and the two cohomology groups (lessons 3 to 5), the transfer and Schur's theorem (lessons 6 and 7), Burnside's theorem and groups with cyclic Sylow subgroups (lessons 8 and 9), and representations and characters (lessons 10 and 11). The exercises are not grouped by lesson, and an exercise does not say which result it needs.\n\n**Conventions.** Groups are written multiplicatively with identity $e$, except that an abelian kernel $A$ of an extension is written additively when cocycles are computed. \"An extension with kernel $N$ and quotient $Q$\" is a triple $(G, \\iota, \\pi)$ as in [[grp.extensions.extension]], and equivalence is the equivalence defined there. Commutators follow [[grp.solvable.commutator]]: $[a, b] = a b a^{-1} b^{-1}$. Transversals are left transversals, as in [[grp.extensions.transfer]]. Representations are finite-dimensional; characters are characters of complex representations of finite groups, with the inner product of [[grp.extensions.character]].\n\n**The groups that appear.**\n\n- $G(m, n, r)$, for integers $m, n \\ge 1$ and $r$ with $r^n \\equiv 1 \\pmod m$, is the group of [[grp.extensions.metacyclic-group]]: it has order $mn$ and is generated by $a$ of order $m$ and $b$ of order $n$ with $b a b^{-1} = a^r$; every element is $a^i b^j$ for exactly one pair $(i, j)$ with $0 \\le i < m$ and $0 \\le j < n$. Every group of order $mn$ generated by two elements that satisfy these three relations is isomorphic to it.\n- $D_6 = \\langle r, s \\rangle$ is the dihedral group of order $12$: $r^6 = s^2 = e$ and $s r s^{-1} = r^{-1}$. Its centre is $\\lbrace e, r^3 \\rbrace$ and its derived subgroup is $\\langle r^2 \\rangle$ ([[grp.zoo.dn-centre]], [[grp.zoo.dn-derived-subgroup-and-quotients]]). It is isomorphic to $C_2 \\times S_3$, as the internal direct product of $\\langle r^3 \\rangle$ and $\\langle r^2, s \\rangle$.\n- $\\mathrm{Dic}_3 = G(3, 4, 2)$ is the dicyclic group of order $12$ ([[grp.zoo.dic3]]). On this sheet its generators are written $a$ and $u$: $a^3 = u^4 = e$ and $u a u^{-1} = a^{-1}$. The element $u^2$ commutes with $a$, because $u^2 a u^{-2} = (a^{-1})^{-1} = a$; so $c = a u^2$ has order $6$ and $c^3 = u^6 = u^2$. The six elements outside $\\langle c \\rangle$ have order $4$, and $u^2$ is the only element of order $2$ ([[grp.zoo.dic3-data-sheet]], where $c$ and $u$ are called $a$ and $b$).\n- $F_{20} = G(5, 4, 2)$ is the group of the maps $x \\mapsto \\lambda x + v$ of the field $\\mathbb{F}_5$, with $\\lambda \\ne 0$ ([[grp.zoo.f20]]); $a$ is $x \\mapsto x + 1$ and $b$ is $x \\mapsto 2x$, so that $b a b^{-1}$ is $x \\mapsto x + 2$, which is $a^2$.\n- The non-abelian group of order $21$ is $G(7, 3, 2)$ ([[grp.zoo.c7-c3]]).\n\n## Two cases first\n\nA mixed sheet has no single phenomenon to show, so it has no pair: its exercises draw on every lesson of the cluster, and a pair placed first would cue one method.\n\n## Statements\n\nThis sheet states no definition or theorem of its own. Every result it uses is cited by its id where it is used, and the front matter lists them with the exercises that use them.\n\n## Proofs\n\nThere is no proof unit, since the sheet has no statement of its own. Where an exercise has two solutions with different ideas (Exercises 3, 4 and 13), both are given and compared in the solution.\n\n## Examples and false neighbours\n\nThe sheet has no example or false statement of its own. Several exercises end in a witness against a tempting statement: a split extension without a retraction (Exercise 1), a subgroup of index $2$ that is abelian while the transfer into it is not the squaring map (Exercise 7), a proof of \"every finite group has a cyclic centre\" (Exercise 5), two groups with the same character degrees and different character tables (Exercise 14), and an irreducible representation in a characteristic that divides the order of the group (Exercise 11).\n\n## Exercises"
+    },
+    {
+      "first": 902,
+      "last": 962,
+      "text": "## Techniques in this lesson\n\n**[[tech.use-the-transfer]].** Computed from the definition in Exercise 7; as the $n$-th power map into the centre in Exercises 8 and 16 (a); through Burnside's theorem in Exercises 13 and 20; through Schur's theorem in Exercise 22. Where else: [[grp.extensions.burnside-normal-complement]]; [[grp.extensions.schur-centre-finite-index]].\n\n**[[tech.average-over-the-group]] and [[tech.choose-a-section-and-measure-its-failure]].** Exercise 2 measures a section of $\\mathbb{Z}/12 \\to \\mathbb{Z}/4$ by its factor set and corrects it by a cochain. Exercise 21 measures a linear section of $V \\to V/W$ by a derivation and corrects it by an average. Where else: [[grp.extensions.order-kills-cohomology]]; [[grp.extensions.maschke]].\n\n**[[tech.evaluate-a-word-on-lifts]] and [[tech.split-with-a-section]].** A relation of the quotient, evaluated on lifts, lands in the kernel and gives the invariant of the extension: $t^3 = e$ in Exercise 1 (e), $t^4 = e$ in Exercises 2 and 17, the square of a transposition in Exercise 19, $u^2 = c^3$ in Exercise 14 (d). Where else: [[grp.extensions.h2-of-cyclic]]; [[grp.extensions.central-extensions-of-c2-by-v4]].\n\n**[[tech.rule-out-a-complement-by-element-orders]].** Exercise 1 (f): an index-$2$ subgroup contains all squares, and a square is already central. Exercise 19: a complement would need three involutions. Where else: [[grp.extensions.pair-d4-and-q8-over-c4]]; [[grp.zoo.gl2-f3-not-a-direct-product]].\n\n**[[tech.use-the-smallest-prime-divisor]] and [[tech.act-on-normal-subgroup-by-automorphisms]].** The order of an automorphism group leaves no room for the prime that would have to act: Exercises 1 (a), 9 (d) and 23 (c). Exercises 6 and 9 (b) use the theorem on a cyclic Sylow subgroup for the smallest prime. Where else: [[grp.extensions.cyclic-sylow-smallest-prime]]; [[grp.extensions.simple-group-order-restriction]].\n\n**[[tech.take-a-minimal-counterexample]] and [[tech.assemble-from-normal-subgroup-and-quotient]].** Exercise 15: a class of orders closed under divisors makes a least counterexample simple. Where else: [[grp.extensions.z-group-is-solvable]]; [[grp.solvable.closure-properties]].\n\n**[[tech.compute-with-central-commutators]], [[tech.translate-into-commutator-language]] and [[tech.trap-a-commutator-in-two-normal-subgroups]].** Exercise 16 (c) and (d) expand a power of a product; Exercise 12 traps $[n, g]$ in $N \\cap G'$; Exercise 22 writes a conjugate as a commutator times the element; Exercise 23 traps a commutator in two Sylow subgroups. Where else: [[grp.solvable.power-of-product-with-central-commutator]]; [[grp.extensions.commutator-pairing]].\n\n**[[tech.abelianise]].** An abelian quotient bounds $G'$ and counts the characters of degree $1$: Exercises 1 (c), 4, 10, 13, 14 and 18. Where else: [[grp.extensions.linear-characters]]; [[grp.solvable.abelian-quotient-criterion]].\n\n**[[tech.complete-the-table-from-the-regular-character]] and [[tech.take-inner-products-with-the-irreducible-characters]].** The squares of the degrees add up to the order: Exercises 4, 14 (a) and 18; the norm of a character tests irreducibility in Exercise 18. Where else: [[grp.extensions.permutation-character]]; [[grp.extensions.eg-table-of-s4]].\n\n**[[tech.commute-with-an-irreducible-action]].** Exercise 5 finds the step where it is used without irreducibility. Where else: [[grp.extensions.schur-lemma]]; [[x.grp.extensions.representations-and-maschke.11]].\n\n**[[tech.control-fusion-in-the-normaliser]].** Solution B of Exercise 13. Where else: [[grp.extensions.burnside-fusion]]; [[grp.extensions.focal-subgroup]].\n\n**[[tech.narrow-the-sylow-count]], [[tech.orbit-sizes-divide-the-order]], [[tech.let-the-group-act]] and [[tech.act-by-conjugation-on-elements]].** The count leaves two cases in Exercises 9 (d) and 20, and something else decides; a group of order $11$ acts on $11$ elements in Exercise 20; $F_{20}$ acts on five points in Exercise 18; a group of order $12$ acts on its four Sylow $3$-subgroups in Exercise 23; centralisers give the classes in Exercise 4. Where else: [[grp.sylow.counting]]; [[grp.actions.class-equation]].\n\n**[[tech.lift-from-a-quotient]], [[tech.squeeze-by-coprime-divisibility]] and [[tech.bound-the-index-of-an-intersection]].** Exercise 6 pulls the subgroups of a cyclic quotient back and uses coprime orders for uniqueness; Exercise 10 squeezes $|G'|$; Exercise 22 intersects finitely many centralisers. Where else: [[grp.homs.correspondence]]; [[grp.cosets.poincare]].\n\n**[[tech.take-an-outside-element-and-find-its-relations]], [[tech.check-on-generators]] and [[tech.distinguish-by-an-invariant]].** Middle groups are recognised from relations between a generator of the kernel and a lift (Exercises 17 and 19), an equivalence is checked on generators (Exercise 19), and groups or tables are told apart by element orders or by real values (Exercises 14 and 17). Where else: [[grp.extensions.metacyclic-group]]; [[grp.extensions.false-m-and-n-determine-the-group]].\n\n**[[tech.search-the-small-groups-first]] and [[tech.tabulate-and-guess]].** The witnesses of Exercises 5, 11 and 16 are among the groups of order at most $8$; Exercise 23 tabulates five groups before conjecturing. Where else: [[grp.extensions.eg-small-z-groups]]; [[grp.extensions.eg-exponent-in-small-groups]].\n\nExercise 3 uses none of these techniques, and says so in its solution.\n\n## Connections\n\n- **What the sheet uses.** The sheet has no statement of its own. From this cluster it uses the classification of extensions with abelian kernel by $H^2$ and of complements by $H^1$, the two theorems on cyclic quotients, the transfer with its three applications (the power map, Schur's theorem, Burnside's theorem), the structure of Z-groups, and the first results on representations and characters. From earlier clusters it uses Sylow counting, the commutator calculus of the cluster on solvable groups, the correspondence theorem, and the small groups of the zoo.\n- **One idea in two places.** Exercise 21 shows that Maschke's theorem ([[grp.extensions.maschke]]) and the vanishing of cohomology when the order of the group is invertible on the module ([[grp.extensions.order-kills-cohomology]]) are the same averaging: a linear section of $V \\to V/W$ fails to commute with $G$ by a derivation with values in $\\operatorname{Hom}(V/W, W)$, and the average that makes the derivation principal is the average of the projection.\n- **A second route to a known result.** Exercise 23 reaches the statement of [[grp.sylow.order-p2q]] without counting elements, by the argument that proves [[grp.extensions.simple-group-order-restriction]]; Exercise 15 obtains solvability for the same orders, and for all cube-free orders not divisible by $12$, from that theorem.\n- **What is easily confused.** A homomorphic section and a retraction (Exercise 1 (c)); a factor set that is not zero and a class that is not zero (Exercise 2); the transfer into an abelian subgroup and into a central one (Exercise 7); a centre of finite index and an abelian subgroup of finite index (Exercises 16 and 22); the same degrees and the same table (Exercise 14); equivalent extensions and isomorphic middle groups (Exercises 1 (e) and 17); \"Maschke's theorem fails\" and \"every representation is reducible\" (Exercise 11).\n- **Central extensions with kernel $C_2$.** Exercise 19 adds the quotient $S_3$ to the quotients treated in the lessons: cyclic quotients give abelian middle groups ([[grp.extensions.central-extensions-of-cyclic]]), $V_4$ gives eight classes ([[grp.extensions.central-extensions-of-c2-by-v4]]), and $S_3$ gives two, again told apart by the square of a lift.\n- **The exercises draw on** lesson 1 (Exercises 1, 17), lesson 2 (1, 2, 19), lesson 3 (1, 2, 17, 19), lesson 4 (1, 14, 17, 19), lesson 5 (2, 3, 21), lesson 6 (7, 8, 16), lesson 7 (8, 16, 22), lesson 8 (6, 7, 10, 13, 15, 20, 23), lesson 9 (6, 9, 12), lesson 10 (5, 11, 21), lesson 11 (4, 14, 18), and on the clusters on Sylow subgroups, actions, cosets, homomorphisms, solvable groups, abelian groups, $p$-groups, linear groups and the zoo.\n- **Not looked at.** The Schur multiplier, which is what Exercise 19 computes for $S_3$ in the form $H^2(S_3, C_2)$, and induced characters, which would give the character of degree $4$ of $F_{20}$ and the characters of degree $3$ of the group of order $21$ directly, are outside the cluster. No connection outside group theory was looked for.\n\n## Check record\n\n**Attack, 10 December 2026.** The mathematical review re-derived the transfer, extension and character calculations and checked the applications of the normal-complement and character theorems. [SageMath checks](../../audit/cas/sage/extensions-12.py) independently compute the normalized cocycle quotient for $S_3$, verify the cyclic extension calculations, and enumerate finite character and Sylow examples.\n\n**What the script asserts.** `checks/mixed_sheet.py` is plain Python with no dependencies; it builds each group as a multiplication table and prints one line for each exercise.\n\n- Units with a `script` mark, where every concrete claim of the answer is asserted: Exercise 1 (the six witnesses and counts, including that every homomorphism $S_3 \\to A_3$ is trivial, the two invariants $1$ and $2$ for $\\mathbb{Z}/9$, and that the centre of $GL_2(\\mathbb{F}_3)$ has no complement); Exercise 2 (the factor set on all sixteen pairs, the one homomorphic section, $dc = -f$, one complement); Exercise 3 (the numbers of complements and of classes in the three groups, by enumeration and by the formula); Exercise 4 (the derived subgroup, the degrees, the five classes and their sizes); Exercise 5 (the witness); Exercise 7 (both transfers on every element, from the definition); Exercise 8 (the finite witness on every pair, the infinite one on a window of values); Exercise 11 (no invariant line, faithful); Exercise 17 (the two cohomology groups by brute force over all normalised cocycles, the six groups built from carry cocycles and their invariants, the relations of the modular group); Exercise 18 (the classes, the table, the row and column relations); Exercise 19 (the order of $H^2(S_3, C_2)$ by linear algebra over $\\mathbb{F}_2$, the square of the elements outside $C$ in both middle groups, the two complements, and that no other group of order $12$ is such a middle group).\n- Units without a `script` mark, whose general claims the script tests on instances only: Exercise 6 (seven groups); Exercise 9 (the twelve groups $G(m, n, r)$ of order $210$ given by the structure theorem); Exercise 10 (twenty-eight groups); Exercise 12 (twenty-three pairs of a group and a normal subgroup); Exercise 13 ($A_5$ and a group of order $168$); Exercise 14 (parts (a) to (c), and the generating pair of part (d), not the non-existence); Exercise 15 (the arithmetic only); Exercise 16 ($Q_8$, $D_4$, and the non-abelian groups of orders $27$ and $125$); Exercise 20 (five groups of order $132$); Exercise 21 ($S_3$ permuting the coordinates of $\\mathbb{Q}^3$); Exercise 22 (the identity of Step 1 on finite groups, which says nothing about the infinite case); Exercise 23 (thirty-seven groups of ten orders).\n\n**Departures from the plan.**\n\n- The plan lists ten exercise ideas and a minimum of twenty exercises. All ten ideas are used (Exercises 19, 4, 3, 9, 16, 8, 13, 6, 21, 23, in the plan's order); thirteen exercises are added.\n- The plan's idea on a cyclic Sylow $2$-subgroup is set for the smallest prime $p$ and asks for uniqueness as well (Exercise 6). The idea on complements adds the group $G(5, 4, 4)$ to $F_{20}$ and $C_5 \\times C_4$ (Exercise 3). The ideas on the $n$-th power map are kept and given further parts (Exercises 8 and 16).\n- The sheet has no pair, as the plan says, and no statement, proof, example or false-statement unit: the plan gives the lesson nothing to own.\n- Techniques beyond the plan's eight are tagged where solutions use them; all are in the registry or in this cluster's proposals. No new technique is proposed.\n- `assumes` lists more units than the plan's two: the results that solutions cite as steps, with the exercises that use them."
+    }
+  ],
+  "units": [
+    "x.grp.extensions.mixed-sheet.01",
+    "x.grp.extensions.mixed-sheet.02",
+    "x.grp.extensions.mixed-sheet.03",
+    "x.grp.extensions.mixed-sheet.04",
+    "x.grp.extensions.mixed-sheet.05",
+    "x.grp.extensions.mixed-sheet.06",
+    "x.grp.extensions.mixed-sheet.07",
+    "x.grp.extensions.mixed-sheet.08",
+    "x.grp.extensions.mixed-sheet.09",
+    "x.grp.extensions.mixed-sheet.10",
+    "x.grp.extensions.mixed-sheet.11",
+    "x.grp.extensions.mixed-sheet.12",
+    "x.grp.extensions.mixed-sheet.13",
+    "x.grp.extensions.mixed-sheet.14",
+    "x.grp.extensions.mixed-sheet.15",
+    "x.grp.extensions.mixed-sheet.16",
+    "x.grp.extensions.mixed-sheet.17",
+    "x.grp.extensions.mixed-sheet.18",
+    "x.grp.extensions.mixed-sheet.19",
+    "x.grp.extensions.mixed-sheet.20",
+    "x.grp.extensions.mixed-sheet.21",
+    "x.grp.extensions.mixed-sheet.22",
+    "x.grp.extensions.mixed-sheet.23"
+  ]
+}

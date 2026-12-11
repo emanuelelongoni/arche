@@ -1,0 +1,22 @@
+id: grp.series.poly-x
+kind: definition
+cluster: series
+status: draft
+body: |-
+  **Definition (classes of groups; poly-$\mathcal{X}$ groups).** A *class of groups* $\mathcal{X}$ is a collection of groups that contains the trivial group and contains every group isomorphic to one of its members. It is
+
+  - *closed under subgroups* if every subgroup of a member is a member;
+  - *closed under quotients* if $G/N$ is a member whenever $G$ is a member and $N \trianglelefteq G$;
+  - *closed under extensions* if $G$ is a member whenever $G$ has a normal subgroup $N$ such that $N$ and $G/N$ are members.
+
+  A group $G$ is *poly-$\mathcal{X}$* if it has a subnormal series all of whose factors lie in $\mathcal{X}$.
+
+  Repeated terms do not matter here. If two consecutive terms of a subnormal series are equal, $G_{i+1} = G_i$, delete one of them, say $G_{i+1}$. What is left is a subnormal series: if $i + 1 < n$, the term after the deleted one, $G_{i+2}$, is normal in $G_{i+1}$, which is $G_i$; if $i + 1 = n$, then $G_i = G_n = 1$ is now the last term. Its factors are the old ones with one trivial factor removed. Deleting repeats one at a time, $G$ is poly-$\mathcal{X}$ exactly when it has a subnormal series without repetition whose factors lie in $\mathcal{X}$. In the other direction, inserting a repeated term adds one trivial factor, and the series keeps all its factors in $\mathcal{X}$ because $\mathcal{X}$ contains the trivial group.
+
+  For the class of cyclic groups the poly-$\mathcal{X}$ groups are called *polycyclic*. Looking ahead (a remark, not used in this lesson): for the class of abelian groups they are the solvable groups of a later cluster ([[grp.solvable.solvable-group]]).
+source:
+  path: lessons/groups/series/02-series-and-refinements.md
+  first: 130
+  last: 142
+references:
+- grp.solvable.solvable-group

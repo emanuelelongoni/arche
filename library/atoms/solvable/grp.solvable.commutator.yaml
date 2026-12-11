@@ -1,0 +1,18 @@
+id: grp.solvable.commutator
+kind: definition
+cluster: solvable
+status: draft
+body: |-
+  **Definition (commutator).** For $a, b \in G$ the *commutator* of $a$ and $b$ is
+
+  $$[a,b] = a b a^{-1} b^{-1} .$$
+
+  For three elements, $[a,b,c]$ means $[[a,b],c]$. Equivalent ways of writing the definition: $[a,b] = (aba^{-1})\,b^{-1} = a\,(b a^{-1} b^{-1})$, so $[a,b]$ is a conjugate of $b$ times $b^{-1}$, and also $a$ times a conjugate of $a^{-1}$.
+
+  The basic identities, proved in [[grp.solvable.commutator-identities]]: the inverse rule $[a,b]^{-1} = [b,a]$; the exchange rule $ab = [a,b]\,ba$; the two product rules $[ab,c] = (a[b,c]a^{-1})[a,c]$ and $[a,bc] = [a,b](b[a,c]b^{-1})$; the conjugation rule $g[a,b]g^{-1} = [gag^{-1}, gbg^{-1}]$; and $f([a,b]) = [f(a), f(b)]$ for a homomorphism $f$.
+source:
+  path: lessons/groups/solvable/01-commutators.md
+  first: 94
+  last: 102
+references:
+- grp.solvable.commutator-identities

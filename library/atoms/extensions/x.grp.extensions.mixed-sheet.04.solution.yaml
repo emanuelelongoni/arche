@@ -1,0 +1,53 @@
+id: x.grp.extensions.mixed-sheet.04.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** The degrees are $1, 1, 1, 3, 3$. There are five conjugacy classes, of sizes $1, 3, 3, 7, 7$.
+
+  *The derived subgroup.* The number of Sylow $7$-subgroups divides $3$ and is congruent to $1$ modulo $7$ ([[grp.sylow.counting]]), so it is $1$: $G$ has a normal subgroup $P$ of order $7$. The quotient $G/P$ has order $3$ and is abelian, so $G' \le P$ ([[grp.solvable.abelian-quotient-criterion]]). As $G$ is not abelian, $G' \ne \lbrace e \rbrace$, and $P$ has prime order, so $G' = P$ and $[G : G'] = 3$.
+
+  *The degrees.* By [[grp.extensions.linear-characters]] there are exactly $3$ characters of degree $1$. The squares of all the degrees add up to $21$ ([[grp.extensions.permutation-character]], part 4), so the degrees $d \ge 2$ satisfy $\sum d^2 = 18$. Each such $d$ is $2$, $3$ or $4$. If some $d = 4$, the rest add up to $2$, which is not a sum of squares of integers $\ge 2$. If some $d = 3$, the rest add up to $9$, which is $3^2$ and is not a sum of fours. If every $d = 2$, the sum is a multiple of $4$, and $18$ is not. So the degrees above $1$ are $3, 3$, and $G$ has five irreducible characters.
+
+  *The classes, first way.* The number of irreducible characters equals the number of conjugacy classes ([[grp.extensions.character-table-facts]], fact 1, proved in [[x.grp.extensions.characters.14]]). So there are five classes.
+
+  *The classes, second way.* Count them directly. The centre of $G$ is trivial: its order is $1$, $3$ or $7$, since $G$ is not abelian, and if it were $3$ or $7$ then $G/Z(G)$ would have prime order and be cyclic, which forces $G$ to be abelian ([[grp.cosets.quotient-by-centre-cyclic]]). An element $x \ne e$ of $P$ has a centraliser that contains $P$ and is not $G$, so it has order $7$ and the class of $x$ has $3$ elements ([[grp.actions.class-equation]]): the six such elements form $2$ classes. An element $y \notin P$ has order $3$: its order divides $21$, it is not $7$ because $P$ contains every element of order $7$, and it is not $21$ because $G$ is not cyclic. Its centraliser contains $\langle y \rangle$, has order dividing $21$ and is not $G$, and it does not have order $21$; an order divisible by $3$ that divides $21$ and is less than $21$ is $3$. So the class of $y$ has $7$ elements, and the $14$ elements outside $P$ form $2$ classes. In all $1 + 2 + 2 = 5$ classes, and $21 = 1 + 3 + 3 + 7 + 7$.
+
+  *Comparison.* The first way gets the number of classes from an arithmetic fact about squares and uses the theorem that there are as many characters as classes; the second uses only centralisers and gives the sizes as well. Read the other way round, the second count with the same theorem gives five characters, hence two of degree above $1$ with squares adding up to $18$, which again forces $3, 3$.
+source:
+  path: lessons/groups/extensions/12-mixed-sheet.md
+  first: 285
+  last: 308
+solves: x.grp.extensions.mixed-sheet.04
+techniques:
+- atom: tech.abelianise
+  citation: '[[tech.abelianise]] for the characters of degree $1$; [[tech.complete-the-table-from-the-regular-character]]
+    for the other degrees; [[tech.act-by-conjugation-on-elements]] in the second count.'
+- atom: tech.act-by-conjugation-on-elements
+  citation: '[[tech.abelianise]] for the characters of degree $1$; [[tech.complete-the-table-from-the-regular-character]]
+    for the other degrees; [[tech.act-by-conjugation-on-elements]] in the second count.'
+- atom: tech.complete-the-table-from-the-regular-character
+  citation: '[[tech.abelianise]] for the characters of degree $1$; [[tech.complete-the-table-from-the-regular-character]]
+    for the other degrees; [[tech.act-by-conjugation-on-elements]] in the second count.'
+references:
+- grp.actions.class-equation
+- grp.cosets.quotient-by-centre-cyclic
+- grp.extensions.character-table-facts
+- grp.extensions.linear-characters
+- grp.extensions.permutation-character
+- grp.solvable.abelian-quotient-criterion
+- grp.sylow.counting
+- grp.zoo.c7-c3-data-sheet
+- tech.abelianise
+- tech.act-by-conjugation-on-elements
+- tech.complete-the-table-from-the-regular-character
+- x.grp.extensions.characters.05
+- x.grp.extensions.characters.13
+- x.grp.extensions.characters.14
+annotations:
+  technique_note:
+  - '[[tech.abelianise]] for the characters of degree $1$; [[tech.complete-the-table-from-the-regular-character]]
+    for the other degrees; [[tech.act-by-conjugation-on-elements]] in the second count.'
+  related_uses:
+  - '[[x.grp.extensions.characters.05]], the same count for the non-abelian groups of order $p^3$; [[grp.zoo.c7-c3-data-sheet]],
+    which lists the five classes; [[x.grp.extensions.characters.13]].'

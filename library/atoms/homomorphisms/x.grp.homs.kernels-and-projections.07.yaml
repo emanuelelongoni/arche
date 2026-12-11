@@ -1,0 +1,21 @@
+id: x.grp.homs.kernels-and-projections.07
+kind: problem
+cluster: homomorphisms
+status: draft
+body: |-
+  The following argument claims that $f(f^{-1}(L)) = L$ for every homomorphism $f : G \to H$ and every subgroup $L$ of $H$. Exactly one step is wrong. Which, and why? Give a witness against the claim, and state the correct formula.
+
+  > (1) Let $y \in f(f^{-1}(L))$. Then $y = f(x)$ for some $x \in f^{-1}(L)$.
+  > (2) By the definition of a preimage, $f(x) \in L$, so $y \in L$. Hence $f(f^{-1}(L)) \subseteq L$.
+  > (3) Conversely, let $y \in L$. Since $L \subseteq H$ and $f$ maps $G$ to $H$, $y = f(x)$ for some $x \in G$.
+  > (4) Then $f(x) = y \in L$, so $x \in f^{-1}(L)$.
+  > (5) Hence $y = f(x) \in f(f^{-1}(L))$, and $L \subseteq f(f^{-1}(L))$.
+source:
+  path: lessons/groups/homomorphisms/04-kernels-and-projections.md
+  first: 515
+  last: 540
+task:
+  level: 1
+  marking: rule
+  form: find-flaw
+references: []

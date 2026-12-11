@@ -1,0 +1,278 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.free.tietze",
+    "title": "Tietze transformations and telling presentations apart",
+    "cluster": "grp.free",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.free.presentation",
+        "reason": "Every statement is about groups <X | R> = F(X)/N with N the normal closure of R; the notation, the value of a word, relators, consequences, \"finitely presented\" and deficiency are taken from there."
+      },
+      {
+        "id": "grp.free.consequence-of-relations",
+        "reason": "The moves are defined through consequences. Statement 2 there (a consequence is the reduced form of a product of finitely many conjugates of relators and their inverses) is what makes the proof of the theorem on finitely presented groups work, and it is used in Proof B of the theorem that moves preserve the group and in statement 3 of generator elimination."
+      },
+      {
+        "id": "grp.free.von-dyck",
+        "reason": "Proof A that adding a generator preserves the group, Proof B of generator elimination, the proof of the theorem on finitely presented groups and Proof B of the trefoil theorem all define homomorphisms out of presented groups by choosing images of generators and checking relators; statement 2 there (the value of a word goes to the value of the word at the images) is used throughout."
+      },
+      {
+        "id": "grp.free.presentation-is-largest-model",
+        "reason": "Statement 1 there (the elements x-bar generate <X | R>) is used whenever a homomorphism is identified by its values on generators."
+      },
+      {
+        "id": "grp.free.homs-out-of-a-presentation",
+        "reason": "The theorem on invariants rests on its statement 1 (homomorphisms are the solutions of the relators), statement 2 (into an abelian group the equations are linear in exponent sums) and statement 3 (the largest abelian quotient is presented by adding the commutators of generators); the last is also used for the trefoil theorem and Exercises 3 and 16."
+      },
+      {
+        "id": "grp.homs.homomorphism",
+        "reason": "Composites of homomorphisms, images and kernels are used throughout; Proof B that moves preserve the group uses that a kernel is a normal subgroup."
+      },
+      {
+        "id": "grp.foundations.check-on-generators",
+        "reason": "Every argument by mutually inverse homomorphisms uses that two homomorphisms agreeing on a generating set are equal."
+      },
+      {
+        "id": "grp.free.universal-property",
+        "reason": "Proof B that moves preserve the group defines the substitution homomorphism from F(X with z) to F(X) on the basis."
+      },
+      {
+        "id": "grp.free.maps-between-free-groups",
+        "reason": "Proof B that moves preserve the group regards F(X) as a subgroup of F(X with z); the inclusion of bases induces an injective homomorphism."
+      },
+      {
+        "id": "grp.homs.first-isomorphism",
+        "reason": "Proof B that moves preserve the group identifies the larger presented group with the image of a homomorphism whose kernel has been computed."
+      },
+      {
+        "id": "grp.cosets.normal-closure",
+        "reason": "The normal closure of a set is the smallest normal subgroup containing it; used in Proof B that moves preserve the group and in the theorem on finitely presented groups."
+      },
+      {
+        "id": "grp.free.dihedral-presentation",
+        "reason": "The example joining the two presentations of D_n starts from its two statements; Exercises 1, 4, 6 and 14 use that <u, v | u^2, v^2, (uv)^n> has order 2n."
+      },
+      {
+        "id": "grp.free.quaternion-presentation",
+        "reason": "The examples on Q_8 take from it that <a, b | a^4, a^2 b^-2, b a b^-1 a> is Q_8 and that the same group is given by a^2 = b^2 = (ab)^2."
+      },
+      {
+        "id": "x.grp.free.von-dyck.14",
+        "reason": "The example reducing <a, b, c | ab = c, bc = a, ca = b> ends at the presentation <a, b | aba = b, bab = a>, which that exercise shows to be Q_8; its derivations are restated as moves."
+      },
+      {
+        "id": "grp.free.cyclic-and-abelian-presentations",
+        "reason": "<c | c^6> is C_6, <a | > is Z and <a, b | a^2, b^3, aba^-1b^-1> is C_2 x C_3; used in the pair, the examples and Exercises 1, 3, 8 and 12."
+      },
+      {
+        "id": "grp.free.presentation-recognition",
+        "reason": "The solution of Exercise 4 concludes that a homomorphism from a group with at most six elements onto S_3 is an isomorphism."
+      },
+      {
+        "id": "grp.free.multiplication-table-presentation",
+        "reason": "The solution of Exercise 13 uses that every finite group is finitely presented."
+      },
+      {
+        "id": "grp.free.positive-deficiency-infinite",
+        "reason": "The discussion of deficiency after the false statement on deficiency, and the solution of Exercise 5(a), compare with it."
+      },
+      {
+        "id": "grp.free.infinite-dihedral-presentation",
+        "reason": "The solution of Exercise 14 uses that every element of <a, b | a^2, b^2> is the value of exactly one alternating word."
+      },
+      {
+        "id": "grp.free.rank",
+        "reason": "The solution of Exercise 5(c) uses that free groups on two sets of the same cardinality are isomorphic."
+      },
+      {
+        "id": "x.grp.free.presentations.05",
+        "reason": "The example of a trivial group in disguise restates as moves the derivation found there."
+      },
+      {
+        "id": "grp.solvable.derived-subgroup",
+        "reason": "The largest abelian quotient G/G' in the theorem on invariants; its proof uses that a homomorphism carries commutators to commutators."
+      },
+      {
+        "id": "grp.zoo.s3",
+        "reason": "The elements of S_3 (three transpositions, two 3-cycles), used in the trefoil theorem, the false statements and Exercises 4, 6 and 15."
+      },
+      {
+        "id": "grp.homs.aut-of-s3",
+        "reason": "The solution of Exercise 15 uses that S_3 has exactly six automorphisms."
+      },
+      {
+        "id": "grp.products.direct-product",
+        "reason": "The answer to Exercise 16 is the direct product C_d x Z, and the solution computes in it componentwise."
+      },
+      {
+        "id": "grp.foundations.subgroups-of-cyclic",
+        "reason": "The solution of Exercise 12 uses that the subgroup of an infinite cyclic group generated by the m_i-th powers of a generator is generated by its g-th power, g the greatest common divisor of the m_i."
+      },
+      {
+        "id": "grp.zoo.q-and-q-mod-z",
+        "reason": "The false statement on equal counts uses that every element of (Q, +) is n times another, for every n >= 1."
+      },
+      {
+        "id": "grp.free.eg-largest-abelian-quotients",
+        "reason": "The false statement on equal counts takes from it that D_4 and Q_8 have the same largest abelian quotient V_4."
+      }
+    ],
+    "techniques": [
+      "tech.change-the-presentation",
+      "tech.mutually-inverse-homs",
+      "tech.define-on-generators-and-check-relations",
+      "tech.factor-through-the-quotient",
+      "tech.distinguish-by-an-invariant",
+      "tech.abelianise",
+      "tech.do-linear-algebra-over-fp",
+      "tech.pin-down-a-map-by-generator-images",
+      "tech.detect-in-a-concrete-model",
+      "tech.compare-sizes-to-force-equality",
+      "tech.rewrite-to-a-normal-form",
+      "tech.sort-homomorphisms-by-image"
+    ],
+    "connections": [
+      {
+        "from": "grp.free.tietze-moves-preserve-the-group",
+        "rel": "uses",
+        "to": "grp.free.von-dyck",
+        "reason": "Proof A builds the isomorphism for a new generator and its inverse by von Dyck's theorem, checking relators in each direction."
+      },
+      {
+        "from": "grp.free.tietze",
+        "rel": "uses",
+        "to": "grp.free.tietze-moves-preserve-the-group",
+        "reason": "The direction from moves to isomorphism composes the move isomorphisms; the other direction uses that each added relator is a consequence, which is read off through a move isomorphism."
+      },
+      {
+        "from": "grp.free.generator-elimination",
+        "rel": "specialises",
+        "to": "grp.free.tietze",
+        "reason": "For a finite presentation, eliminating a generator is a particular finite sequence of Tietze moves, at most two for each other relator and one to remove the generator."
+      },
+      {
+        "from": "grp.free.tietze",
+        "rel": "contrasts-with",
+        "to": "grp.free.false-isomorphic-presentations-have-equal-normal-closures",
+        "reason": "Equal normal closures describe only the isomorphisms that fix the named generators; Tietze's theorem describes every isomorphism between finitely presented groups by also letting the generators change."
+      },
+      {
+        "from": "grp.free.trefoil-two-presentations",
+        "rel": "illuminates",
+        "to": "grp.free.false-braid-relations-present-sn",
+        "reason": "The group <s, t | sts = tst> met there as the braid relations without the squares is the group <a, b | a^2 = b^3>, with a = sts and b = st."
+      },
+      {
+        "from": "grp.free.invariants-from-presentations",
+        "rel": "uses",
+        "to": "grp.free.homs-out-of-a-presentation",
+        "reason": "The number of homomorphisms into a finite group is the number of solutions of the relators, and into C_p it is the number of solutions of a linear system over the field of p elements."
+      },
+      {
+        "from": "grp.free.finitely-presented-on-any-generators",
+        "rel": "uses",
+        "to": "grp.free.consequence-of-relations",
+        "reason": "Each of finitely many translated words is a product of finitely many conjugates of relators, so finitely many relators are used in all."
+      },
+      {
+        "from": "grp.free.invariants-from-presentations",
+        "rel": "same-idea-as",
+        "to": "grp.free.rank",
+        "reason": "Free groups of different finite ranks are told apart by counting homomorphisms to C_2; statement 3 here is the same count for any finite presentation, with the rank of the exponent-sum matrix subtracted."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/tietze.py"
+      ],
+      "attack": {
+        "date": "2026-12-10",
+        "objections": 4,
+        "open": 0,
+        "note": "Mathematical audit and SageMath checks of presentations, abelian invariants and homomorphism counts."
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 101,
+      "last": 112,
+      "text": "# Tietze transformations and telling presentations apart\n\nLessons 08 and 09 proved that particular presentations give particular named groups, each time by an upper bound and a model. This lesson asks the question between two presentations, with no named group in sight: do $\\langle X \\mid R \\rangle$ and $\\langle Y \\mid S \\rangle$ define isomorphic groups? There are two things one can do. To show that they do, change one presentation into the other by small steps, each of which visibly keeps the group; the steps are the four *Tietze moves*, and Tietze's theorem says that for finite presentations they always suffice. To show that they do not, compute something from each presentation that an isomorphism would have to preserve, and find a difference.\n\n**Notation.** As in [[grp.free.presentation]]: a word in $X$ is a finite string of letters $x$ and formal inverses $x^{-1}$, $x \\in X$; $\\epsilon$ is the empty word; $\\rho(w)$ is the reduced form of $w$; $w^{-1}$ is the formal inverse of the word $w$ (the letters in reverse order, each inverted); $\\langle\\!\\langle R \\rangle\\!\\rangle$ is the normal closure in $F(X)$ of the reduced forms of the words in $R$; and $\\bar w$ is the value of $w$ in $\\langle X \\mid R \\rangle$. A relation $u = v$ in a list of relators stands for the relator $u v^{-1}$. For a map $\\varphi$ from $X$ to a group, $w(\\varphi)$ is the value of $w$ when each $x$ is replaced by $\\varphi(x)$. When two presentations are in play, the group in which a bar is taken is named. Since $\\langle\\!\\langle R \\rangle\\!\\rangle$ depends only on the reduced forms, a relator may be replaced by its reduced form, and a relator whose reduced form is $\\epsilon$ may be deleted, without changing the group at all; this is done without comment after substitutions.\n\nFor a word $r$ in $X$, a letter $x \\in X$ and a word $w$, write $r[x := w]$ for the word obtained from $r$ by replacing each letter $x$ by $w$ and each letter $x^{-1}$ by $w^{-1}$. It is not reduced in general.\n\n## Two cases first"
+    },
+    {
+      "first": 142,
+      "last": 143,
+      "text": "## Statements"
+    },
+    {
+      "first": 223,
+      "last": 224,
+      "text": "## Proofs"
+    },
+    {
+      "first": 476,
+      "last": 477,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 606,
+      "last": 607,
+      "text": "## Exercises"
+    },
+    {
+      "first": 1069,
+      "last": 1137,
+      "text": "## Techniques in this lesson\n\n**[[tech.change-the-presentation]]: add or remove a generator with a relation that defines it, add or remove a relation that follows from the others, until the presentation is recognised.** The subject of the lesson. Used in Proof B of [[grp.free.generator-elimination]], in the proof of [[grp.free.tietze]], in Proof A and in the proof of statement 4 of [[grp.free.trefoil-two-presentations]], in the examples [[grp.free.eg-c2-times-c3-to-c6]], [[grp.free.eg-dihedral-and-quaternion-by-moves]], [[grp.free.eg-three-generators-to-q8]] and [[grp.free.eg-a-trivial-group-in-disguise]], and in Exercises 1, 3, 4, 5(c), 6(b), 7, 8, 9, 10 and 14. Three habits inside it: *introduce a name* for a word that keeps recurring (Exercise 3, the pair); *eliminate* a generator that occurs once in some relator (Exercises 1 and 8); *replace a relator* by a conjugate, an inverse or an equivalent one before doing either (Exercise 14). Where else: [[grp.zoo.dn]], [[grp.zoo.q8]], [[grp.zoo.infinite-dihedral]], [[x.grp.free.von-dyck.13]], [[grp.free.free-product-presentation]].\n\n**[[tech.mutually-inverse-homs]] and [[tech.define-on-generators-and-check-relations]]: a homomorphism each way, defined on generators, with composites fixing the generators.** Proof A of [[grp.free.tietze-moves-preserve-the-group]] for (T3), Proof A of [[grp.free.generator-elimination]], Proof B of [[grp.free.trefoil-two-presentations]], and Exercise 16(a). The second technique alone: the proof of [[grp.free.finitely-presented-on-any-generators]] and every model in the lesson. Where else: [[grp.free.dihedral-presentation.proof-mutually-inverse-homomorphisms]], [[grp.free.triangle-presentation-symmetry]], [[x.grp.free.von-dyck.14]], [[grp.free.free-group-unique]].\n\n**[[tech.factor-through-the-quotient]]: a map out of a quotient is a map out of the group that kills the subgroup.** Proof B of [[grp.free.tietze-moves-preserve-the-group]], where the kernel is then computed exactly. Where else: [[grp.free.von-dyck.proof-factor-through-the-quotient]], [[grp.homs.first-isomorphism]].\n\n**[[tech.distinguish-by-an-invariant]]: compute something every isomorphism preserves and find a difference.** [[grp.free.invariants-from-presentations]], [[grp.free.eg-telling-apart-by-counting]], Exercise 6(a) and 6(c). Its limits are [[grp.free.false-equal-counts-on-a-few-groups-imply-isomorphic]] and its completeness for finite groups is Exercise 17. Where else: [[grp.free.rank]], [[grp.classification.order-8]], [[grp.products.crt]].\n\n**[[tech.abelianise]]: push the question into an abelian quotient.** Statement 4 of [[grp.free.trefoil-two-presentations]], Exercises 2, 3, 6(a) and 16(a). What it cannot see: [[grp.free.false-abelianisation-z-means-infinite-cyclic]], Exercise 6(c). Where else: [[grp.free.positive-deficiency-infinite]], [[grp.free.eg-largest-abelian-quotients]], [[grp.solvable.derived-subgroup]].\n\n**[[tech.do-linear-algebra-over-fp]]: homomorphisms to $C_p$ form a vector space over $\\mathbb{F}_p$.** Statement 3 of [[grp.free.invariants-from-presentations]] and Exercise 2. Where else: [[grp.free.rank.proof-quotient-by-squares-is-a-vector-space]], [[grp.pgroups.burnside-basis]].\n\n**[[tech.pin-down-a-map-by-generator-images]]: list the possible images of the generators and test them.** Exercises 6(c) and 15. Where else: [[grp.free.eg-homs-out-of-d4]], [[grp.homs.aut-of-s3]].\n\n**[[tech.detect-in-a-concrete-model]]: map to a group where the question can be computed.** Statements 2 and 3 of [[grp.free.trefoil-two-presentations]], the witnesses of the false statements, Exercises 4, 7 and 16(b), and the reasons in Exercises 5(b) and 10 that a word is *not* a consequence. Where else: [[grp.free.presentation-recognition]], [[grp.free.false-triangle-presentations-are-finite]].\n\n**[[tech.compare-sizes-to-force-equality]]: a map between finite sets of equal size that is onto is a bijection.** Exercises 4, 5(d), 13 and 17. Where else: [[grp.free.presentation-recognition]], [[grp.free.coset-count-bound]].\n\n**[[tech.rewrite-to-a-normal-form]]: push every word into a fixed shape.** The second solution of Exercise 13 and the reduction $w \\mapsto n(w)$ of Exercise 14. Where else: [[grp.free.normal-forms-bound-order]], [[grp.free.infinite-dihedral-presentation]].\n\n**[[tech.sort-homomorphisms-by-image]] (proposed in this cluster's `proposals.yaml`): count the homomorphisms onto a group from the counts into it and into its proper subgroups.** Exercise 17. Where else: [[grp.free.homs-from-a-free-group]], [[grp.free.counting-finite-index-subgroups]].\n\n*A choice the exercises ask for.* Faced with two presentations, one may try to change one into the other or try to separate them by an invariant, and nothing in the question says which will succeed (Exercise 6). A cheap first test is statement 3 of [[grp.free.invariants-from-presentations]] for a few primes; if the counts agree, try a small non-abelian target, and at the same time look for a generator that occurs once in a relator.\n\n## Connections\n\n- **What the lesson uses.** The definition of a presented group and of a consequence ([[grp.free.presentation]], [[grp.free.consequence-of-relations]]); von Dyck's theorem ([[grp.free.von-dyck]]) for every homomorphism it builds; the description of homomorphisms out of a presentation as solutions of the relators, and of the largest abelian quotient ([[grp.free.homs-out-of-a-presentation]]). The front matter records these and the smaller debts.\n- **What it generalises, and what specialises it.** [[grp.free.generator-elimination]] is, for finite presentations, a particular sequence of Tietze moves. The isomorphisms between the two presentations of $D_n$, the presentations of $Q_8$, and the rearrangements of a triangle presentation ([[grp.free.dihedral-presentation]], [[grp.free.quaternion-presentation]], [[grp.free.triangle-presentation-symmetry]]) are instances of [[grp.free.tietze]], each proved in its place by two homomorphisms; [[grp.free.eg-dihedral-and-quaternion-by-moves]] rewrites two of them as moves.\n- **What it contrasts with.** [[grp.free.false-isomorphic-presentations-have-equal-normal-closures]]: equal normal closures capture only isomorphisms that fix the named generators, which is the content of moves (T1) and (T2); the moves (T3) and (T4) are what lets the generators change.\n- **What it illuminates.** The group $B_3 = \\langle s, t \\mid sts = tst \\rangle$ of [[grp.free.false-braid-relations-present-sn]] is $\\langle a, b \\mid a^2 = b^3 \\rangle$ ([[grp.free.trefoil-two-presentations]]); in the second form its central element $a^2 = b^3$ and its quotient $\\langle a, b \\mid a^2, b^3 \\rangle$ are visible. That quotient is the free product $C_2 \\ast C_3$ ([[grp.free.free-product-presentation]]) and is the group of [[grp.free.psl2z-is-free-product]].\n- **What is the same idea elsewhere.** Statement 3 of [[grp.free.invariants-from-presentations]] is the count behind [[grp.free.rank.proof-count-homs-to-c2]], with relators. Reducing an abelian presentation by changes of generators (Exercises 3 and 16) is done systematically in [[grp.abelian.smith-normal-form]].\n- **What uses it.** [[grp.free.free-product-presentation]] and the later lessons of the cluster change presentations freely; [[grp.free.coset-enumeration]] and [[grp.free.word-problem]] take up the question this lesson leaves open, of what can be decided about a presentation by a procedure. The theorem [[grp.free.finitely-presented-on-any-generators]] is what makes \"finitely presented\" a property of the group.\n- **What it is easily confused with.** Removing redundant relators together ([[grp.free.false-remove-all-redundant-relators-at-once]]); treating the count of generators and relators as an invariant ([[grp.free.false-deficiency-is-an-invariant]]); reading agreement of invariants as isomorphism ([[grp.free.false-equal-counts-on-a-few-groups-imply-isomorphic]]).\n- **Looked for and not found.** A connection from Tietze's theorem to a statement outside this cluster with the same proof idea (passing through a common refinement of two descriptions) was looked for; the nearest is the common refinement of two series in the Schreier refinement theorem, but the writer could not make the analogy exact enough to record it as a connection.\n\n## Check record\n\n**Mathematical audit, 10 December 2026.** Re-derived the moves, generator substitutions, and exercise arguments. Ran the existing Python check and an independent SageMath check for the finite presentations, exponent-sum invariants and homomorphism counts.\n\n**What the script checks.** `checks/tietze.py` runs in under a second and recomputes concrete claims; it proves no general statement. It contains a free-reduction routine, a substitution routine, its own coset enumeration (used only to recompute orders of finite presented groups and to test whether a word has value $e$ in a finite presented group), permutations, and a brute-force count of homomorphisms into small groups. A claim that a word is a consequence in an *infinite* group is asserted through an explicit product of conjugates of relators, checked by free reduction; no claim of infiniteness is asserted from an enumeration that fails to close. It asserts:\n\n- [[grp.free.pair-braid-relation-and-cyclic-group-of-order-six]]: the substitutions of Case 1 (images of $xy$, $xyx$, $yxy$; the two recoveries as free identities) and the orders and substitutions of Case 2.\n- [[grp.free.trefoil-two-presentations]] and its three proofs: the image of the braid relator is $a b^{-3} a$, a conjugate of $a^2b^{-3}$; the image of $a^2b^{-3}$ is a conjugate of the braid relator; both composites are the identity in the free groups; the exponent sums; the permutations in $S_3$; the counts of homomorphisms into $C_2, C_3, C_5, C_7$ and $S_3$ agree for the two presentations.\n- [[grp.free.invariants-from-presentations]], statement 3: the formula against a brute-force count for eight presentations and $p = 2, 3, 5, 7$. Statements 1 and 2 are not checked by the script.\n- [[grp.free.generator-elimination]] and [[grp.free.tietze-moves-preserve-the-group]]: finite instances only (equal orders before and after), and the four free identities in the proof of statement 3 of generator elimination. These units have no `script` mark.\n- The five examples: every presentation in the chains has the stated order; each added relator has value $e$ in the group before it; every substituted relator is the word printed; the certificate $ba = (b r_2^{-1} b^{-1}) r_1^{-1}$.\n- The seven false statements: the orders of the finite witnesses, the counts $4$, $1$, $10$ for $D_4$ and $Q_8$ and $36$ against $28$ into $D_4$. For [[grp.free.false-infinitely-many-relators-means-not-finitely-presented]] only the first seven truncations are checked. Witness 2 of [[grp.free.false-equal-counts-on-a-few-groups-imply-isomorphic]] (the group $\\mathbb{Q}$) is a proof in the text and is not checked by the script.\n- Exercises 1 to 17: every order, count, rank and substituted word in the answers. For Exercise 11 the orders for $n = 2, 3, 4$ and the two identities for $\\Delta$ as certificates; for Exercise 14 all words of length at most $6$ (normal form, parity, value in the model of the infinite dihedral group) and the order of $G_w$ by enumeration for all words of length at most $4$ and one word for each further normal form; for Exercise 16 the arithmetic of the two composites and the permutation model for $2 \\le m, n \\le 6$; for Exercise 17 five pairs of small groups. The general arguments of Exercises 5(c), 5(d), 13 and 17 are not checked by the script; they carry `check=script` because their concrete instances are, and the doubts file says so.\n\n**Units without a `script` mark.** The definition, the theorems [[grp.free.tietze-moves-preserve-the-group]], [[grp.free.generator-elimination]], [[grp.free.tietze]], [[grp.free.finitely-presented-on-any-generators]], and all their proofs, and the proof of [[grp.free.invariants-from-presentations]]: these are general arguments with no concrete claim the script could settle.\n\n**Objections resolved.** Distinguished the bound on the number of moves from the lengths of substituted relators. Corrected the elementary move count, the range of deficiencies, and the use of finiteness in the homomorphism-count argument. Checked the quoted Fibonacci group and undecidability claims against references.\n\n**Departures from the plan.**\n\n1. *Order of the statements.* Generator elimination is stated and proved before Tietze's theorem, because the proof of Tietze's theorem for presentations with symbols in common renames generators, and renaming is an elimination (statement 4).\n2. *Tietze's theorem is stated with a supplement*: the moves can be chosen so that their move isomorphisms compose to any given isomorphism. The plan's gist has only the equivalence.\n3. *Generator elimination has four statements* where the plan has one: the plan's statement (1), its realisation by moves for finite $R$ (2), the form \"occurs exactly once\" (3), and renaming (4). It has two proofs; the plan's slug `proof-two-tietze-moves` is kept for the proof by moves, which takes two moves for each relator, and a direct proof for arbitrary $R$ is added.\n4. *Units added:* a second proof of the theorem on moves (`proof-kernel-of-the-substitution`); a separate proof of statements 2 to 4 of the trefoil theorem (`proof-models-in-z-and-s3`); statement 3 of the theorem on invariants (the formula for $C_p$); two false statements ([[grp.free.false-a-defined-generator-can-always-be-removed]], [[grp.free.false-equal-counts-on-a-few-groups-imply-isomorphic]]).\n5. *The planned example \"from $\\langle x, y \\mid xyx = yxy \\rangle$ to $\\langle a, b \\mid a^2 = b^3 \\rangle$, every move shown\"* is not a separate unit: it is Proof A of the trefoil theorem.\n6. *The planned non-example* says of $\\langle a, b \\mid aba^{-1} = b^2, bab^{-1} = a^2 \\rangle$ that \"no short sequence of moves is visible though one exists\". The sequence is three steps long, and the lesson says so; the point made instead is that the first step adds a relator and nothing in the presentation points to it.\n7. *The theorem on invariants* is stated for the counts of homomorphisms and for the largest abelian quotient as a presentation $\\langle X \\mid R \\cup C \\rangle$. Bringing that abelian presentation to a standard form in general is left to [[grp.abelian.smith-normal-form]]; here it is done only in instances.\n8. *Techniques.* The plan lists `tech.eliminate-a-generator`, `tech.introduce-a-new-generator`, `tech.count-homs-to-a-finite-group`, `tech.exponent-sum` and `tech.separate-by-a-homomorphism`, none of which is in the registry. The lesson uses the registry's [[tech.change-the-presentation]] for the first two, [[tech.distinguish-by-an-invariant]] and [[tech.pin-down-a-map-by-generator-images]] for the third, [[tech.abelianise]] and [[tech.do-linear-algebra-over-fp]] for the fourth and [[tech.detect-in-a-concrete-model]] for the fifth. One technique is newly proposed, [[tech.sort-homomorphisms-by-image]].\n9. *Exercise themes.* Not set as exercises: \"prove each of the four moves preserves the group\" (it is the theorem, proved twice); the Fibonacci presentation of $Q_8$ and the trivial group $\\langle a, b \\mid aba^{-1} = b^2, bab^{-1} = a^2 \\rangle$ (both are examples); explicit moves for $C_2 \\times C_2$ (only as Exercise 1(a)). Added beyond the themes: Exercises 2, 11, 12, 15, 16 and 17.\n10. *Assumed units.* The `assumes` list is longer than the plan's six entries; each addition has its reason in the front matter.\n11. *Level.* The plan's `hard` flag is false; one exercise (17) is set at level 4."
+    }
+  ],
+  "units": [
+    "grp.free.pair-braid-relation-and-cyclic-group-of-order-six",
+    "grp.free.tietze-transformations",
+    "grp.free.tietze-moves-preserve-the-group",
+    "grp.free.generator-elimination",
+    "grp.free.tietze",
+    "grp.free.finitely-presented-on-any-generators",
+    "grp.free.trefoil-two-presentations",
+    "grp.free.invariants-from-presentations",
+    "grp.free.tietze-moves-preserve-the-group.proof-same-normal-closure-or-inverse-homs",
+    "grp.free.tietze-moves-preserve-the-group.proof-kernel-of-the-substitution",
+    "grp.free.generator-elimination.proof-inverse-homomorphisms-for-any-relator-set",
+    "grp.free.generator-elimination.proof-two-tietze-moves",
+    "grp.free.tietze.proof-pass-through-the-union-presentation",
+    "grp.free.finitely-presented-on-any-generators.proof-finitely-many-relators-used-in-the-translation",
+    "grp.free.trefoil-two-presentations.proof-substitute-and-eliminate",
+    "grp.free.trefoil-two-presentations.proof-mutually-inverse-homomorphisms",
+    "grp.free.trefoil-two-presentations.proof-models-in-z-and-s3",
+    "grp.free.invariants-from-presentations.proof-count-solutions-of-the-relators",
+    "grp.free.eg-c2-times-c3-to-c6",
+    "grp.free.eg-dihedral-and-quaternion-by-moves",
+    "grp.free.eg-three-generators-to-q8",
+    "grp.free.eg-telling-apart-by-counting",
+    "grp.free.eg-a-trivial-group-in-disguise",
+    "grp.free.false-deficiency-is-an-invariant",
+    "grp.free.false-remove-all-redundant-relators-at-once",
+    "grp.free.false-infinitely-many-relators-means-not-finitely-presented",
+    "grp.free.false-abelianisation-z-means-infinite-cyclic",
+    "grp.free.false-any-generator-in-a-relator-can-be-eliminated",
+    "grp.free.false-a-defined-generator-can-always-be-removed",
+    "grp.free.false-equal-counts-on-a-few-groups-imply-isomorphic",
+    "x.grp.free.tietze.01",
+    "x.grp.free.tietze.02",
+    "x.grp.free.tietze.03",
+    "x.grp.free.tietze.04",
+    "x.grp.free.tietze.05",
+    "x.grp.free.tietze.06",
+    "x.grp.free.tietze.07",
+    "x.grp.free.tietze.08",
+    "x.grp.free.tietze.09",
+    "x.grp.free.tietze.10",
+    "x.grp.free.tietze.11",
+    "x.grp.free.tietze.12",
+    "x.grp.free.tietze.13",
+    "x.grp.free.tietze.14",
+    "x.grp.free.tietze.15",
+    "x.grp.free.tietze.16",
+    "x.grp.free.tietze.17"
+  ]
+}

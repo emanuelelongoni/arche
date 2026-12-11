@@ -1,0 +1,30 @@
+id: x.grp.products.homs-and-automorphisms-of-products.21.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** False.
+
+  Take $G = C_6$, $H = C_2 \times C_2$ and $K = C_3 \times C_3$. Since $C_6 \cong C_2 \times C_3$ ([[grp.products.crt]]), regrouping the factors ([[grp.products.product-commutative-associative]]) gives
+
+  $$C_6 \times C_6 \cong (C_2 \times C_3) \times (C_2 \times C_3) \cong (C_2 \times C_2) \times (C_3 \times C_3) .$$
+
+  An explicit isomorphism is $(x, y) \mapsto \big( (x \bmod 2,\ y \bmod 2),\ (x \bmod 3,\ y \bmod 3) \big)$. But $C_6$ has $6$ elements, while $H$ has $4$ and $K$ has $9$, so $G$ is isomorphic to neither. The true statement nearby is part 2 of [[grp.products.cancellation]], where the two factors on the right are the same group.
+source:
+  path: lessons/groups/products/04-homs-and-automorphisms-of-products.md
+  first: 1017
+  last: 1036
+solves: x.grp.products.homs-and-automorphisms-of-products.21
+techniques: []
+references:
+- grp.abelian.primary-decomposition
+- grp.products.cancellation
+- grp.products.crt
+- grp.products.product-commutative-associative
+- grp.series.krull-remak-schmidt-for-finite-abelian-groups
+annotations:
+  technique_note:
+  - None from the registry; the witness regroups the factors of $C_2 \times C_3 \times C_2 \times C_3$
+    and compares orders.
+  related_uses:
+  - Exercise 6 of this lesson; [[grp.abelian.primary-decomposition]]; [[grp.series.krull-remak-schmidt-for-finite-abelian-groups]].

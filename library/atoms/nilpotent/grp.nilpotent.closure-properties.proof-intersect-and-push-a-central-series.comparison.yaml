@@ -1,0 +1,32 @@
+id: grp.nilpotent.closure-properties.proof-intersect-and-push-a-central-series.comparison
+kind: comparison
+cluster: nilpotent
+status: draft
+body: '**Comparing the two proofs.** They differ in which series they move. Proof A moves one canonical
+  series, the lower one, and so needs two facts proved in [[lesson.grp.nilpotent.central-series]]: images
+  of the $\gamma_i$ and the $\gamma_i$ of a product. In return it proves more: $\gamma_i(H) \le \gamma_i(G)$
+  for every $i$, not just for $i = c + 1$. Proof B moves an arbitrary central series and needs only the
+  definition; it is the move [[tech.restrict-and-project-a-series]], and it applies unchanged to any property
+  defined by a series with a condition on the factors that survives intersection and images, such as solvability
+  ([[grp.solvable.closure-properties]]). The upper central series can be used too. Proof B runs on it
+  word for word, since it is a central series: $Z_i(G) \cap H$ is a central series of $H$. A version of
+  Proof A with the upper series also works, because the upper series is carried *into* the upper series,
+  though not *onto* it. By induction on $i$, $Z_i(G) \cap H \le Z_i(H)$: if $x \in Z_{i+1}(G) \cap H$
+  and $h \in H$, then $[x, h] \in Z_i(G) \cap H \le Z_i(H)$, so $x \in Z_{i+1}(H)$. And $Z_i(G) N/N \le
+  Z_i(G/N)$ ([[grp.nilpotent.series-terms-characteristic]], part 3). So $Z_c(G) = G$ gives $Z_c(H) = H$
+  and $Z_c(G/N) = G/N$. The inclusions can be strict: $Z(H)$ may be much larger than $Z(G) \cap H$ (an
+  abelian subgroup of a group with trivial centre), and $Z(G/N)$ larger than the image of $Z(G)$. Proof
+  A uses the lower series because for quotients and products its statements are equalities, which also
+  give the exact class of a product.'
+source:
+  path: lessons/groups/nilpotent/02-nilpotent-groups.md
+  first: 214
+  last: 235
+source_proof_group:
+- grp.nilpotent.closure-properties.proof-lower-series-is-functorial
+- grp.nilpotent.closure-properties.proof-intersect-and-push-a-central-series
+references:
+- grp.nilpotent.series-terms-characteristic
+- grp.solvable.closure-properties
+- lesson.grp.nilpotent.central-series
+- tech.restrict-and-project-a-series

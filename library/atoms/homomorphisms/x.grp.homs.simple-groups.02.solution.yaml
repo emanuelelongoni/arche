@@ -1,0 +1,33 @@
+id: x.grp.homs.simple-groups.02.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** (a) $\langle g^2 \rangle$ and $\langle g^3 \rangle$, with quotients $C_2$ and $C_3$. (b) $\langle r \rangle$, $\langle r^2, s \rangle$ and $\langle r^2, rs \rangle$, each with quotient $C_2$. (c) $V_4$, with quotient $C_3$.
+
+  (a) $C_{36}$ is abelian, so every subgroup is normal and every quotient is abelian. By [[grp.homs.maximal-normal-subgroup]], $M$ is maximal normal exactly when $C_{36}/M$ is simple, and a simple abelian group has prime order ([[grp.homs.simple-abelian]]). So the maximal normal subgroups are the subgroups of prime index. The primes dividing $36$ are $2$ and $3$, and the subgroups of index $2$ and $3$ are $\langle g^2 \rangle$, of order $18$, and $\langle g^3 \rangle$, of order $12$ ([[grp.foundations.subgroups-of-cyclic]]).
+
+  (b) The normal subgroups of $D_6$ are $\lbrace e \rbrace$, $\langle r^3 \rangle$, $\langle r^2 \rangle$, $\langle r \rangle$, $\langle r^2, s \rangle$, $\langle r^2, rs \rangle$ and $D_6$ ([[grp.zoo.dn]]; the script recomputes the list), of orders $1, 2, 3, 6, 6, 6, 12$. The three of order $6$ have index $2$, so nothing lies strictly between any of them and $D_6$, and each is maximal normal, with quotient $C_2$. The other two proper ones are not maximal normal: $\langle r^3 \rangle$ and $\langle r^2 \rangle$ both lie in $\langle r \rangle$. (Their quotients $D_6/\langle r^3 \rangle$, a copy of $S_3$, and $D_6/\langle r^2 \rangle$, a group of order $4$, are not simple.)
+
+  (c) The normal subgroups of $A_4$ are $\lbrace e \rbrace$, $V_4$ and $A_4$ ([[grp.zoo.a4]]). The only one strictly between $\lbrace e \rbrace$ and $A_4$ is $V_4$, so $\lbrace e \rbrace$ is not maximal normal, and $V_4$ is. The quotient has order $12/4 = 3$, so it is $C_3$.
+source:
+  path: lessons/groups/homomorphisms/12-simple-groups.md
+  first: 556
+  last: 579
+solves: x.grp.homs.simple-groups.02
+techniques: []
+references:
+- grp.foundations.subgroups-of-cyclic
+- grp.homs.eg-maximal-normal-in-small-groups
+- grp.homs.maximal-normal-subgroup
+- grp.homs.simple-abelian
+- grp.series.composition-series
+- grp.zoo.a4
+- grp.zoo.dn
+annotations:
+  technique_note:
+  - None from the registry. Each part lists the normal subgroups and reads off the maximal ones; part
+    (a) uses the theorem on simple abelian groups to replace "maximal normal" by "of prime index".
+  related_uses:
+  - '[[grp.homs.eg-maximal-normal-in-small-groups]]; the first step of a composition series ([[grp.series.composition-series]]);
+    Exercise 16, which finds the maximal normal subgroups of every $D_n$.'

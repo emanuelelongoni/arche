@@ -1,0 +1,39 @@
+id: grp.linear.pair-heisenberg-over-f2-and-f3
+kind: comparison
+cluster: linear
+status: draft
+body: |-
+  **Two groups of $3 \times 3$ unitriangular matrices.**
+
+  Every element of $U_3(F)$ is $g = I + A$ with
+
+  $$A = \begin{pmatrix} 0 & a & c \\ 0 & 0 & b \\ 0 & 0 & 0 \end{pmatrix}, \qquad A^2 = \begin{pmatrix} 0 & 0 & ab \\ 0 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix}, \qquad A^3 = 0 .$$
+
+  Since $I$ and $A$ commute, the binomial theorem gives $g^k = I + kA + \binom{k}{2} A^2$ for every $k \ge 0$.
+
+  *Case 1: $U_3(\mathbb{F}_2)$.* There are $2^3 = 8$ elements, one for each choice of $a, b, c$. Here $g^2 = I + 2A + A^2 = I + A^2$, so $g^2 = I$ exactly when $ab = 0$. That happens for $(a, b) = (0, 0), (1, 0), (0, 1)$ and both values of $c$: six elements, the identity and five elements of order $2$. The two elements with $a = b = 1$ have $g^2 = I + e_{13} \ne I$ and $g^4 = (I + e_{13})^2 = I + 2e_{13} = I$, so they have order $4$. The group is not abelian:
+
+  $$E_{12}(1)\, E_{23}(1) = \begin{pmatrix} 1 & 1 & 1 \\ 0 & 1 & 1 \\ 0 & 0 & 1 \end{pmatrix}, \qquad E_{23}(1)\, E_{12}(1) = \begin{pmatrix} 1 & 1 & 0 \\ 0 & 1 & 1 \\ 0 & 0 & 1 \end{pmatrix}.$$
+
+  *Case 2: $U_3(\mathbb{F}_3)$.* There are $3^3 = 27$ elements. Here $g^3 = I + 3A + 3A^2 = I$ for every $g$, since $3 = 0$ in $\mathbb{F}_3$ and $\binom{3}{2} = 3$. So every element other than $I$ has order $3$. The same two products show that this group is not abelian either.
+
+  **Prompt.** Both groups have order $p^3$ and neither is abelian. In each, which matrices commute with everything, and where do the commutators $[g, h]$ lie? Why does an element of order $4$ appear for $p = 2$ while for $p = 3$ the cube of every element is $I$? Predict the orders of the elements of $U_3(\mathbb{F}_5)$ and of $U_4(\mathbb{F}_3)$.
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  In both, multiplying out shows that $g h$ and $h g$ differ only in the corner entry, so $gh - hg = d\, e_{13}$ for some $d$, and every commutator has the form
+
+  $$[g, h] = gh(hg)^{-1} = I + (gh - hg)(hg)^{-1} = I + d\, e_{13} (hg)^{-1} = I + d\, e_{13} ,$$
+
+  the last step because $e_{13} M$ is row $3$ of $M$ placed in row $1$, and row $3$ of a unitriangular $3 \times 3$ matrix $M$ is $(0, 0, 1)$. And the matrices $I + d\, e_{13}$ are exactly those that commute with every element. So in both groups the commutators lie in the centre, the centre has order $p$, and the quotient by the centre is the group of pairs $(a, b)$ under addition. This is the *Heisenberg group* $H(\mathbb{F}_p)$, studied below.
+
+  The difference is in one binomial coefficient. The $p$-th power is $I + pA + \binom{p}{2} A^2$. The term $pA$ vanishes for every $p$, but $\binom{p}{2} = p(p-1)/2$ is divisible by $p$ only when $(p-1)/2$ is a whole number, that is when $p$ is odd. For $p = 2$ the coefficient is $1$, and the elements with $A^2 \ne 0$ survive the squaring. So for $U_3(\mathbb{F}_5)$ the prediction is order $5$ for every element other than $I$. For $U_4(\mathbb{F}_3)$ the expansion has a term $\binom{3}{3} A^3 = A^3$, and $A^3$ need not vanish for $4 \times 4$ matrices, so elements of order $9$ appear ([[grp.linear.orders-of-unipotent-matrices]]).
+
+  </details>
+source:
+  path: lessons/groups/linear/05-unitriangular-and-heisenberg.md
+  first: 128
+  last: 157
+references:
+- grp.linear.orders-of-unipotent-matrices

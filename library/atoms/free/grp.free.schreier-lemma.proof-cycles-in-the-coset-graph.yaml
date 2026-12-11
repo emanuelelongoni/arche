@@ -1,0 +1,38 @@
+id: grp.free.schreier-lemma.proof-cycles-in-the-coset-graph
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof C of Schreier's lemma: closed walks in the coset graph.**
+
+  *Idea.* Draw the right cosets of $H$ as points and each generator as arrows between them. The elements of $H$ are the labels of the round trips from the coset $H$, and each arrow contributes one element $\gamma$. This is Proof A drawn as a picture.
+
+  Form the *coset graph* of $H$ for $S$ (the graph of [[grp.free.coset-graph]], here for any group): its vertices are the right cosets of $H$, and for each vertex $v$ and each $s \in S$ there is an edge labelled $s$ from $v$ to $vs$, where $(Hg)s = Hgs$. Two different edges may join the same two vertices (for $A_3$ in $S_3$ with $S = \lbrace (1\,2), (2\,3) \rbrace$ both edges out of $H$ end at the other coset), so here a *walk* is a sequence of edges, each traversed forwards (from $v$ to $vs$) or backwards (from $vs$ to $v$), each starting where the previous one ends; its vertices are the points it passes through. A walk is read as a word: an edge labelled $s$ traversed forwards gives the letter $s$, traversed backwards the letter $s^{-1}$. By induction on the length, a walk from $Hp$ that reads the word $w_1 \cdots w_r$ ends at $Hpw_1 \cdots w_r$: one more letter $w$ moves from $Hq$ to $Hqw$ along an edge, forwards if $w \in S$ and backwards if $w^{-1} \in S$. So the walks from $H$ back to $H$ read exactly the words whose value lies in $H$, and $H$ is the set of values of the labels of these closed walks.
+
+  To the edge labelled $s$ from the vertex $Ht$, with $t \in T$, attach the element $\gamma(t, s)$. A walk from $Hp_0$ that reads the word $w_1 \cdots w_r$ passes through the vertices $Hp_0, Hp_1, \dots, Hp_r$, where $p_i = p_{i-1} w_i$, and these satisfy
+
+  $$\overline{p_0}\, (w_1 w_2 \cdots w_r)\, \overline{p_r}^{\,-1} = \prod_{i=1}^{r} \overline{p_{i-1}}\, w_i\, \overline{p_i}^{\,-1},$$
+
+  since the inner factors cancel. The $i$-th factor is the element attached to the $i$-th edge if it is traversed forwards, and the inverse of the element attached to it if it is traversed backwards: that is the pairing of $s$ and $s^{-1}$ in Proof A, read off the picture. A closed walk at $H$ has $\overline{p_0} = \overline{p_r} = e$. So every element of $H$ is a product of the elements attached to edges and their inverses. Each attached element lies in $H$ by statement 1, proved in Proof A by one line, so the attached elements generate $H$: statement 2. There are $kn$ edges: statement 3. $\blacksquare$
+source:
+  path: lessons/groups/free/02-finitely-generated-groups.md
+  first: 331
+  last: 350
+cited_uses:
+- atom: grp.cosets.coset
+  citation: '[[grp.foundations.generated-subgroup]], [[grp.cosets.coset]], [[grp.cosets.index]].'
+- atom: grp.cosets.index
+  citation: '[[grp.foundations.generated-subgroup]], [[grp.cosets.coset]], [[grp.cosets.index]].'
+- atom: grp.foundations.generated-subgroup
+  citation: '[[grp.foundations.generated-subgroup]], [[grp.cosets.coset]], [[grp.cosets.index]].'
+legacy_target: grp.free.schreier-lemma
+references:
+- grp.cosets.coset
+- grp.cosets.index
+- grp.foundations.generated-subgroup
+- grp.free.coset-graph
+annotations:
+  uses_note:
+  - '[[grp.foundations.generated-subgroup]], [[grp.cosets.coset]], [[grp.cosets.index]].'
+  packaging:
+  - Direct; induction on the length of a walk.

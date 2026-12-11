@@ -1,0 +1,29 @@
+id: x.grp.extensions.central-extensions.03.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** $c\big((a, b), (a', b')\big) = a b' - a' b$, the determinant of the matrix with rows $(a, b)$ and $(a', b')$.
+
+  Multiplying out, $M(a, b, c)\, M(a', b', c') = M(a + a', b + b', c + c' + a b')$. So $(a, b, c) \mapsto (a, b)$ is a surjective homomorphism $H \to \mathbb{F}_p^2$ with kernel $K = \lbrace M(0, 0, c) \rbrace$. Write $g = M(a, b, c)$ and $h = M(a', b', c')$. Then $gh$ and $hg$ have the same first two coordinates and third coordinates $c + c' + ab'$ and $c + c' + a'b$. So $gh = M(0, 0, ab' - a'b)\, hg$, because $M(0, 0, d)\, M(x, y, w) = M(x, y, w + d)$. Hence
+
+  $$[g, h] = gh\, (hg)^{-1} = M(0, 0, a b' - a' b) .$$
+
+  This shows that $g$ is central exactly when $ab' - a'b = 0$ for all $a', b'$, that is, when $a = b = 0$: so $Z(H) = K$, and $H / Z(H) \cong \mathbb{F}_p^2$ by the first isomorphism theorem. The pairing is $ab' - a'b$. It is non-zero, so $H$ is not abelian, and it is bilinear and alternating, as [[grp.extensions.commutator-pairing]] requires.
+source:
+  path: lessons/groups/extensions/04-central-extensions.md
+  first: 485
+  last: 508
+solves: x.grp.extensions.central-extensions.03
+techniques: []
+references:
+- grp.extensions.commutator-pairing
+- grp.pgroups.class-two-commutator-pairing
+- grp.zoo.heisenberg-p
+annotations:
+  technique_note:
+  - None from the registry. The solution multiplies two matrices in both orders and compares.
+  related_uses:
+  - This is the Heisenberg group [[grp.zoo.heisenberg-p]]; for $p = 3$ it reappears in Exercise 6(c),
+    and the pairing being the determinant is an instance of [[grp.pgroups.class-two-commutator-pairing]].
+    Exercise 13 shows that every group with $G/Z(G) \cong C_p \times C_p$ has a pairing of this shape.

@@ -1,0 +1,19 @@
+id: grp.sylow.all-sylow-normal
+kind: statement
+cluster: sylow
+status: draft
+body: |-
+  **Theorem (when every Sylow subgroup is normal).** Let $G$ be a finite group, $p_1, \dots, p_k$ the distinct primes dividing $|G|$, and suppose that for each $i$ the group $G$ has a normal Sylow $p_i$-subgroup $P_i$ (equivalently, $n_{p_i}(G) = 1$, by [[grp.sylow.normal-iff-unique]]). Then elements of different $P_i$ commute, and the map
+
+  $$P_1 \times P_2 \times \dots \times P_k \to G, \qquad (x_1, \dots, x_k) \mapsto x_1 x_2 \cdots x_k$$
+
+  is an isomorphism. So $G$ is the internal direct product of its Sylow subgroups. The converse holds too: in a direct product of groups of pairwise coprime prime-power orders, each factor is a normal Sylow subgroup.
+
+  This is one direction of the characterisation of finite nilpotent groups ([[grp.nilpotent.finite-characterisation]]); only this direction is proved here.
+source:
+  path: lessons/groups/sylow/04-normalisers-and-inheritance.md
+  first: 231
+  last: 239
+references:
+- grp.nilpotent.finite-characterisation
+- grp.sylow.normal-iff-unique

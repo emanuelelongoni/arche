@@ -1,0 +1,30 @@
+id: grp.free.eg-kernel-onto-s3
+kind: example
+cluster: free
+status: draft
+body: |-
+  **Example (the kernel of a homomorphism $F(a, b) \to S_3$).** Let $\varphi(a) = r = (1\,2\,3)$ and $\varphi(b) = s = (1\,2)$, and let $K = \ker \varphi$. With permutations composed from right to left, $rs = (1\,3)$, $r^2 s = (2\,3)$ and $sr = r^2 s$. Take
+
+  $$T = \lbrace \epsilon,\ a,\ a^2,\ b,\ ab,\ a^2 b \rbrace, \qquad \text{with images } e,\ r,\ r^2,\ s,\ rs,\ r^2 s .$$
+
+  The images are the six elements of $S_3$, and every prefix of a member is a member, so $T$ is a Schreier transversal. For each $t$ and each letter, compute the image of $tx$ and take the member of $T$ with that image:
+
+  | $t$ | image of $ta$ | $\gamma(t, a)$ | image of $tb$ | $\gamma(t, b)$ |
+  |---|---|---|---|---|
+  | $\epsilon$ | $r$ | $e$ | $s$ | $e$ |
+  | $a$ | $r^2$ | $e$ | $rs$ | $e$ |
+  | $a^2$ | $e$ | $a^3$ | $r^2 s$ | $e$ |
+  | $b$ | $sr = r^2 s$ | $b\,a\,b^{-1}a^{-2}$ | $e$ | $b^2$ |
+  | $ab$ | $rsr = s$ | $ab\,a\,b^{-1}$ | $r$ | $ab\,b\,a^{-1}$ |
+  | $a^2b$ | $r^2 s r = rs$ | $a^2 b\,a\,b^{-1}a^{-1}$ | $r^2$ | $a^2 b\,b\,a^{-2}$ |
+
+  Five of the twelve entries are $e$: one for each member of $T$ other than $\epsilon$, namely the entry in which that member is reached from its longest proper prefix. The other seven are a free basis of $K$:
+
+  $$a^3,\quad b\,a\,b^{-1}a^{-2},\quad b^2,\quad ab\,a\,b^{-1},\quad ab^2a^{-1},\quad a^2b\,a\,b^{-1}a^{-1},\quad a^2b^2a^{-2} .$$
+
+  So the kernel of a homomorphism from $F_2$ onto a group of order $6$ is free of rank $7$. Three of the seven, $a^3$, $b^2$ and $b\,a\,b^{-1}a^{-2}$, record the relations $r^3 = e$, $s^2 = e$ and $srs^{-1} = r^2$ of $S_3$; the other four are further elements of the kernel that are needed to generate it.
+source:
+  path: lessons/groups/free/13-nielsen-schreier.md
+  first: 554
+  last: 575
+references: []

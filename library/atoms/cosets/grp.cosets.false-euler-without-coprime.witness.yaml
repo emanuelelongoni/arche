@@ -1,0 +1,14 @@
+id: grp.cosets.false-euler-without-coprime.witness
+kind: witness
+cluster: cosets
+status: draft
+body: |-
+  $n = 4$, $a = 2$: $\varphi(4) = 2$ and $2^2 = 4 \equiv 0 \pmod 4$. Every higher power of $2$ is also $\equiv 0$, so no positive power of $2$ is $\equiv 1 \pmod 4$. Another: $n = 6$, $a = 2$, $\varphi(6) = 2$, $2^2 = 4 \not\equiv 1 \pmod 6$.
+
+  *Where the argument fails.* Proof A puts the residue of $a$ in the group $(\mathbb{Z}/n)^\times$. When $\gcd(a, n) > 1$ the residue has no inverse modulo $n$, so it is not in that group, and nothing forces any power of it to be $1$. Proof B fails at its first step, that each $a u_i$ is a unit: the units modulo $4$ are $1$ and $3$, and $2 \cdot 1 = 2$ and $2 \cdot 3 = 6 \equiv 2$ are not units, so multiplication by $2$ does not permute the units (it sends both to $2$).
+source:
+  path: lessons/groups/cosets/02-lagrange.md
+  first: 314
+  last: 322
+refutes: grp.cosets.false-euler-without-coprime
+references: []

@@ -1,0 +1,35 @@
+id: x.grp.products.goursat.20.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** (a) False. (b) True. (c) False.
+
+  (a) In $C_2 \times C_2$ the subgroup $L = 1 \times C_2$ is isomorphic to $G = C_2$ and is not a graph over $G$, since its first projection is trivial. ($G \times 1$ is the graph of the trivial homomorphism.) This is the smallest witness, because in a product of order less than $4$ one factor is trivial: if $H = 1$, a subgroup of $G \times 1$ isomorphic to the finite group $G$ is $G \times 1$, the graph of the trivial homomorphism; and if $G = 1$, then $L \cong 1$, so $L = 1 \times 1$, which is again that graph. A witness that does project to something non-trivial: in $V_4 \times C_2$, with $V_4 = C_2 \times C_2$, the subgroup $\big(C_2 \times 0\big) \times C_2$ is isomorphic to $V_4$ (it has order $4$ and every element squares to the identity), and it is not a graph over $V_4$, since its first projection is $C_2 \times 0 \ne V_4$.
+
+  (b) The second axis part is $B_0 = 1$, so the restriction of $p_1$ to $L$ has trivial kernel $1 \times B_0$ and is injective. Its image $A$ has $|A| = |L| = |G|$, so $A = G$ because $G$ is finite. So $A = G$ and $B_0 = 1$, and by [[grp.products.eg-graph-of-a-homomorphism]] $L$ is the graph of $g \mapsto \theta_L(gA_0)$.
+
+  (c) Take $G = \mathbb{Z}$, $H$ trivial, and $L = 2\mathbb{Z} \times 1$. Then $L \cong \mathbb{Z}$ (by $2k \mapsto k$), and $L$ meets $1 \times H$ only in the identity, but its first projection is $2\mathbb{Z} \ne \mathbb{Z}$, so it is not the graph of a map defined on all of $\mathbb{Z}$. The step of (b) that fails is "$|A| = |G|$ forces $A = G$".
+source:
+  path: lessons/groups/products/05-goursat.md
+  first: 955
+  last: 978
+solves: x.grp.products.goursat.20
+techniques:
+- atom: tech.project-onto-a-factor
+  citation: '[[tech.project-onto-a-factor]] in (b); [[tech.test-against-infinite-groups]] in (c).'
+- atom: tech.test-against-infinite-groups
+  citation: '[[tech.project-onto-a-factor]] in (b); [[tech.test-against-infinite-groups]] in (c).'
+references:
+- grp.homs.false-injective-endo-onto
+- grp.products.eg-graph-of-a-homomorphism
+- grp.products.false-factor-unique-as-subgroup
+- tech.project-onto-a-factor
+- tech.test-against-infinite-groups
+annotations:
+  technique_note:
+  - '[[tech.project-onto-a-factor]] in (b); [[tech.test-against-infinite-groups]] in (c).'
+  related_uses:
+  - '[[grp.products.false-factor-unique-as-subgroup]]; [[grp.homs.false-injective-endo-onto]], where an
+    injective map of an infinite group onto a part of itself breaks a counting argument in the same way;
+    Exercise 4.'

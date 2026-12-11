@@ -1,0 +1,14 @@
+id: grp.order.false-one-sided-compatibility.witness
+kind: witness
+cluster: order
+status: draft
+body: |-
+  "Same left coset of $\lbrace e, (1\,2) \rbrace$" on $S_3$, that is $x \sim y$ when $x^{-1} y \in \lbrace e, (1\,2) \rbrace$. It is compatible on the left, because $(zx)^{-1}(zy) = x^{-1} y$. But $(1\,3) \sim (1\,2\,3)$, while multiplying both on the right by $(1\,3)$ gives $e$ and $(2\,3)$, which are not related.
+
+  *Where the argument fails.* Compatibility on the left says nothing about $z^{-1}(x^{-1} y) z$, which is what compatibility on the right needs. Exercise 13 shows that the relations compatible on the left are exactly "same left coset of $H$", and the theorem on congruences shows that those compatible on both sides are exactly those with $H$ normal.
+source:
+  path: lessons/groups/order/03-well-defined-map.md
+  first: 414
+  last: 422
+refutes: grp.order.false-one-sided-compatibility
+references: []

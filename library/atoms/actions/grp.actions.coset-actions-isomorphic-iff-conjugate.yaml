@@ -1,0 +1,20 @@
+id: grp.actions.coset-actions-isomorphic-iff-conjugate
+kind: statement
+cluster: actions
+status: draft
+body: |-
+  **Theorem (coset spaces are isomorphic exactly when the subgroups are conjugate).** Let $H, K \le G$.
+
+  1. $G/H \cong G/K$ if and only if $K = a^{-1}Ha$ for some $a \in G$. When $K = a^{-1}Ha$, the map $gH \mapsto gaK$ is an isomorphism.
+  2. Two transitive actions of $G$ are isomorphic if and only if a point stabiliser of the one is conjugate to a point stabiliser of the other (and then every point stabiliser of the one is conjugate to every point stabiliser of the other).
+  3. So $H \mapsto G/H$ induces a bijection from the set of conjugacy classes of subgroups of $G$ to the set of isomorphism classes of transitive actions of $G$. For every $G$, finite or not, the transitive actions on $n$ points, up to isomorphism, correspond to the conjugacy classes of subgroups of index $n$.
+source:
+  path: lessons/groups/actions/04-actions-on-cosets.md
+  first: 202
+  last: 208
+references: []
+relations:
+- relation: uses
+  target: grp.actions.stabilisers-conjugate
+  reason: The stabilisers of the points of G/H are the conjugates of H, and an isomorphism of actions
+    keeps stabilisers, so isomorphic coset spaces have conjugate subgroups.

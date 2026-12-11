@@ -1,0 +1,21 @@
+id: grp.linear.false-gl-is-sl-times-scalars.witness
+kind: witness
+cluster: linear
+status: draft
+body: |-
+  $F = \mathbb{F}_3$, $n = 2$. The scalar matrix $2I = -I$ has determinant $4 = 1$, so it lies in $SL_2(\mathbb{F}_3) \cap Z$, and the intersection is not trivial. This is Exercise 7 of the previous lesson ([[x.grp.linear.gl-and-sl.07]]), which also shows that the product $SL_2(\mathbb{F}_3)\,Z$ misses $\mathrm{diag}(2, 1)$; counting gives the same: $|SL_2(\mathbb{F}_3)\,Z| = 24 \cdot 2 / 2 = 24$ by the product formula ([[grp.cosets.product-formula]]), so the product is $SL_2(\mathbb{F}_3)$ itself.
+
+  *When it holds, over a finite field.* The statement holds for $GL_n(\mathbb{F}_q)$ exactly when $\gcd(n, q - 1) = 1$. The scalar $cI$ has determinant $c^n$, so $SL_n(\mathbb{F}_q) \cap Z$ consists of the $cI$ with $c^n = 1$. The group $\mathbb{F}_q^\ast$ is cyclic of order $q - 1$ ([[grp.abelian.finite-subgroup-of-field-cyclic]]); if $\zeta$ generates it, $(\zeta^j)^n = 1$ exactly when $q - 1$ divides $jn$, that is, when $(q-1)/r$ divides $j$, where $r = \gcd(n, q - 1)$; so exactly $r$ of the elements $\zeta^0, \dots, \zeta^{q-2}$ qualify, and $|SL_n \cap Z| = r$. By the product formula $|SL_n(\mathbb{F}_q)\,Z| = |SL_n(\mathbb{F}_q)| (q - 1)/r = |GL_n(\mathbb{F}_q)|/r$. Both subgroups are normal, so by the criterion for an internal direct product ([[grp.products.internal-direct-product]]) the statement holds exactly when $r = 1$. For example $GL_2(\mathbb{F}_4) = SL_2(\mathbb{F}_4) \times Z$, while $GL_2(\mathbb{F}_q)$ for odd $q$ and $GL_3(\mathbb{F}_4)$, $GL_3(\mathbb{F}_7)$ are not.
+
+  *Where the argument fails.* "A matrix of determinant $1$ times a scale factor" needs an $n$-th root: to write $A = S \cdot cI$ with $\det S = 1$ one needs $c^n = \det A$, and $c \mapsto c^n$ need not be onto $F^\ast$ (nor one-to-one). The complement that always works is $\lbrace \mathrm{diag}(d, 1, \dots, 1) \rbrace$ ([[grp.linear.sl-normal-in-gl]]), which uses the first coordinate in place of an $n$-th root; it is not normal when $n \ge 2$ and $|F| > 2$. (For $n = 1$ it is all of $GL_1(F)$, and over $\mathbb{F}_2$ it is trivial, so in those two cases it is normal, and $GL_n(F)$ is then the direct product of $SL_n(F)$ and it.) To see that it is not normal otherwise, take $d \ne 0, 1$ and conjugate $\mathrm{diag}(d, 1, \dots, 1)$ by the matrix $s$ that swaps $e_1$ and $e_2$: the result $\mathrm{diag}(1, d, 1, \dots, 1)$ is not of the form $\mathrm{diag}(d', 1, \dots, 1)$.
+source:
+  path: lessons/groups/linear/02-order-of-gl.md
+  first: 381
+  last: 391
+refutes: grp.linear.false-gl-is-sl-times-scalars
+references:
+- grp.abelian.finite-subgroup-of-field-cyclic
+- grp.cosets.product-formula
+- grp.linear.sl-normal-in-gl
+- grp.products.internal-direct-product
+- x.grp.linear.gl-and-sl.07

@@ -1,0 +1,25 @@
+id: grp.order.choice-formulations
+kind: statement
+cluster: order
+status: draft
+body: |-
+  **Theorem (formulations of the axiom of choice).** In ZF the following are equivalent.
+
+  - (a) The axiom of choice ([[grp.order.axiom-of-choice]]).
+  - (b) For every set $X$ there is a map $c$ from the set of non-empty subsets of $X$ to $X$ with $c(A) \in A$ for every non-empty $A \subseteq X$ (a *choice function on the subsets of $X$*).
+  - (c) Every surjective map has a right inverse.
+  - (d) Every equivalence relation has a transversal.
+
+  Statement (c) is the half of [[grp.order.one-sided-inverses]] that needed the axiom; (d) is the form in which the axiom met the cosets in the pair.
+source:
+  path: lessons/groups/order/08-zorn-equivalents.md
+  first: 130
+  last: 139
+references:
+- grp.order.axiom-of-choice
+- grp.order.one-sided-inverses
+relations:
+- relation: uses
+  target: grp.order.transversal
+  reason: The passage from right inverses to transversals takes a right inverse of the projection onto
+    the classes and uses that its image is a transversal.

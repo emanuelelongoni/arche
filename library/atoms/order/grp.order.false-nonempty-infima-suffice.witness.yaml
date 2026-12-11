@@ -1,0 +1,15 @@
+id: grp.order.false-nonempty-infima-suffice.witness
+kind: witness
+cluster: order
+status: draft
+body: |-
+  $\mathbb{N}$ in its usual order. Every non-empty subset has a least element, which is its infimum. But $\mathbb{N}$ itself has no upper bound, so no supremum.
+
+  *Where the argument fails.* The proof writes $\bigvee S$ as the infimum of the set of upper bounds of $S$. For $S = \mathbb{N}$ that set is empty, and its infimum would be $\bigwedge \varnothing$, a greatest element ([[grp.order.eg-empty-join]]), which $\mathbb{N}$ does not have.
+source:
+  path: lessons/groups/order/09-lattice.md
+  first: 470
+  last: 478
+refutes: grp.order.false-nonempty-infima-suffice
+references:
+- grp.order.eg-empty-join

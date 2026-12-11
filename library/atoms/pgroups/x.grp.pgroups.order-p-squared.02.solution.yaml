@@ -1,0 +1,38 @@
+id: x.grp.pgroups.order-p-squared.02.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  By (ii) each class has $1$, $p$ or $p^2$ elements. The class of $e$ is $\lbrace e \rbrace$, since $g e g^{-1} = e$ for every $g$. A class with $p^2$ elements would be all of $G$ and would contain $e$; by (i) it would then equal the class $\lbrace e \rbrace$, which has one element. So no class has $p^2$ elements, and every class has $1$ or $p$ elements.
+
+  By (iii) the classes with one element are the sets $\lbrace z \rbrace$ with $z \in Z(G)$, so there are $\lvert Z(G) \rvert$ of them. Let $m$ be the number of classes with $p$ elements. Counting the elements of $G$ class by class, which (i) allows,
+
+  $$p^2 = \lvert Z(G) \rvert + m p .$$
+
+  So $p$ divides $\lvert Z(G) \rvert$. Since $e \in Z(G)$, $\lvert Z(G) \rvert \ge 1$, and so $\lvert Z(G) \rvert \ge p$.
+
+  The three facts alone stop here: they allow $\lvert Z(G) \rvert = 2p$, for instance, when $p \ge 3$. Lagrange's theorem for the subgroup $Z(G)$ finishes: $\lvert Z(G) \rvert$ divides $p^2$, and the divisors of $p^2$ that are at least $p$ are $p$ and $p^2$.
+
+  (The theorem of this lesson says more: $\lvert Z(G) \rvert = p^2$.)
+source:
+  path: lessons/groups/pgroups/02-order-p-squared.md
+  first: 361
+  last: 390
+solves: x.grp.pgroups.order-p-squared.02
+techniques:
+- atom: tech.class-equation
+  citation: '[[tech.class-equation]], [[tech.orbit-sizes-divide-the-order]].'
+- atom: tech.orbit-sizes-divide-the-order
+  citation: '[[tech.class-equation]], [[tech.orbit-sizes-divide-the-order]].'
+references:
+- grp.actions.fixed-point-congruence
+- grp.pgroups.centre-nontrivial
+- grp.pgroups.class-sizes-powers-of-p
+- tech.class-equation
+- tech.orbit-sizes-divide-the-order
+annotations:
+  technique_note:
+  - '[[tech.class-equation]], [[tech.orbit-sizes-divide-the-order]].'
+  related_uses:
+  - '[[grp.pgroups.centre-nontrivial]] is the same count for a group of order $p^n$; [[grp.pgroups.class-sizes-powers-of-p]];
+    [[grp.actions.fixed-point-congruence]].'

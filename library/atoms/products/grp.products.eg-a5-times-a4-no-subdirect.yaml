@@ -1,0 +1,22 @@
+id: grp.products.eg-a5-times-a4-no-subdirect
+kind: example
+cluster: products
+status: draft
+body: '**Example (a product with no proper subdirect product: $A_5 \times A_4$).** $A_5$ is simple ([[grp.permutations.a5-simple]]),
+  so its quotients have orders $1$ and $60$. The normal subgroups of $A_4$ are $1$, $V_4$ and $A_4$ ([[grp.zoo.a4]]),
+  so its quotients have orders $12$, $3$ and $1$. The two groups have no isomorphic non-trivial quotients,
+  since even the orders do not match, so by [[grp.products.subdirect-is-fibre-product]] the only subdirect
+  product of $A_5$ and $A_4$ is $A_5 \times A_4$. Yet $A_5 \times A_4$ has many subgroups that are not
+  products: $A_4$ is a subgroup of $A_5$ (the even permutations fixing $5$), and the graph of the inclusion
+  of that subgroup, read as the set of pairs $(x, x)$ with $x \in A_4$, has quintuple $(A_4, 1, A_4, 1,
+  \mathrm{id})$. Its projection to $A_5$ is not onto. The Goursat quotient of a subgroup is a common quotient
+  of *subgroups* of the factors, not of the factors themselves; see [[grp.products.false-goursat-quotient-is-a-common-quotient]].'
+source:
+  path: lessons/groups/products/05-goursat.md
+  first: 451
+  last: 453
+references:
+- grp.permutations.a5-simple
+- grp.products.false-goursat-quotient-is-a-common-quotient
+- grp.products.subdirect-is-fibre-product
+- grp.zoo.a4

@@ -1,0 +1,16 @@
+id: grp.sylow.false-sylow-subgroups-meet-trivially.witness
+kind: witness
+cluster: sylow
+status: draft
+body: |-
+  $S_4$ with $p = 2$. The Sylow $2$-subgroups have order $8$ and there are $3$ of them, one for each way of splitting the four points into two pairs. The formula gives $3 \times 7 = 21$ elements. But $S_4$ has only $15$ elements of $2$-power order other than $e$: $9$ of order $2$ (six transpositions, three double transpositions) and $6$ of order $4$. Any two of the Sylow $2$-subgroups meet in the Klein four-group of double transpositions, of order $4$. The smallest witnesses have order $12$: in $D_6$ and in $\mathrm{Dic}_3$, $n_2 = 3$ and the formula gives $3 \times 3 = 9$, while each group has $7$ elements of $2$-power order other than $e$, because any two of the three Sylow $2$-subgroups, of order $4$, meet in the same subgroup of order $2$ (Exercise 18). No group of order below $12$ is a witness: a witness needs $|S| \ge p^2$ and $n_p \ge p + 1$, and $n_p = [G : N_G(S)] \le [G : S]$ gives $|G| \ge n_p |S| \ge (p + 1) p^2 \ge 12$.
+
+  *Where the argument fails.* Part 1 of [[grp.sylow.elements-of-order-p]] uses that a group of prime order has no subgroups other than itself and $\lbrace e \rbrace$. A group of order $p^2$ has subgroups of order $p$, and two different subgroups of order $p^2$ can share one. What survives is [[grp.sylow.no-room-for-a-second-sylow]], which locates a Sylow subgroup of any order without counting its elements.
+source:
+  path: lessons/groups/sylow/08-counting-elements.md
+  first: 421
+  last: 429
+refutes: grp.sylow.false-sylow-subgroups-meet-trivially
+references:
+- grp.sylow.elements-of-order-p
+- grp.sylow.no-room-for-a-second-sylow

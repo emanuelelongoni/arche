@@ -1,0 +1,59 @@
+id: grp.classification.split-data-determine-group.proof-forced-multiplication
+kind: proof
+cluster: classification
+status: draft
+body: |-
+  **Proof of the lemma on two parts and an action.**
+
+  *Idea.* Writing every element as $nh$, the product of two elements is forced once it is known how to move an element of $H$ past an element of $N$, and that is what conjugation records.
+
+  *Unique form.* Every element of $G$ is $nh$ with $n \in N$ and $h \in H$, because $NH = G$. If $nh = n_1 h_1$ then $n_1^{-1} n = h_1 h^{-1}$ lies in $N \cap H = \lbrace e \rbrace$, so $n = n_1$ and $h = h_1$. The same holds in $G'$.
+
+  *The map.* By the unique form, $\Phi(nh) = \varphi(n)\psi(h)$ defines a map $\Phi : G \to G'$. It is a bijection: $\varphi$ and $\psi$ are bijections, so $(n, h) \mapsto (\varphi(n), \psi(h))$ is a bijection from $N \times H$ to $N' \times H'$, and the unique form in $G$ and in $G'$ identifies these sets of pairs with $G$ and $G'$.
+
+  *Products.* Let $n_1, n_2 \in N$ and $h_1, h_2 \in H$. Then
+
+  $$(n_1 h_1)(n_2 h_2) = n_1 \,(h_1 n_2 h_1^{-1})\, h_1 h_2 ,$$
+
+  and $n_1 (h_1 n_2 h_1^{-1})$ lies in $N$ because $N$ is normal, while $h_1 h_2$ lies in $H$. So the right-hand side is in the unique form, and
+
+  $$\begin{aligned}
+  \Phi\big((n_1 h_1)(n_2 h_2)\big) &= \varphi\big(n_1 \, h_1 n_2 h_1^{-1}\big)\, \psi(h_1 h_2) \\
+  &= \varphi(n_1)\, \varphi(h_1 n_2 h_1^{-1})\, \psi(h_1)\psi(h_2) \\
+  &= \varphi(n_1)\, \psi(h_1)\varphi(n_2)\psi(h_1)^{-1}\, \psi(h_1)\psi(h_2) \\
+  &= \varphi(n_1)\psi(h_1) \cdot \varphi(n_2)\psi(h_2) = \Phi(n_1 h_1)\, \Phi(n_2 h_2) .
+  \end{aligned}$$
+
+  The second line uses that $\varphi$ and $\psi$ are homomorphisms, the third uses $(\dagger)$. So $\Phi$ is a bijective homomorphism, that is, an isomorphism.
+
+  *Generators suffice.* Suppose $(\dagger)$ holds for $n$ in a set $S$ generating $N$ and $h$ in a set $T$ generating $H$. Fix $h \in T$. The two sides of $(\dagger)$, as functions of $n$, are homomorphisms from $N$ to $N'$: the left side is conjugation by $h$, which maps $N$ to $N$ because $N$ is normal, followed by $\varphi$; the right side is $\varphi$ followed by conjugation by $\psi(h)$, which maps $N'$ to $N'$. The set of elements on which two homomorphisms agree is a subgroup, and it contains $S$, so it is all of $N$. So $(\dagger)$ holds for all $n \in N$ and all $h \in T$.
+
+  Now let $H_0$ be the set of $h \in H$ for which $(\dagger)$ holds for every $n \in N$. It contains $e$ and $T$. If $h, k \in H_0$ then, for every $n$,
+
+  $$\varphi(hk \, n \, k^{-1}h^{-1}) = \psi(h)\, \varphi(k n k^{-1})\, \psi(h)^{-1} = \psi(h)\psi(k)\, \varphi(n)\, \psi(k)^{-1}\psi(h)^{-1} ,$$
+
+  which is $(\dagger)$ for $hk$. If $h \in H_0$, apply $(\dagger)$ to $h$ and the element $h^{-1} n h$ of $N$: it gives $\varphi(n) = \psi(h)\, \varphi(h^{-1} n h)\, \psi(h)^{-1}$, so $\varphi(h^{-1} n h) = \psi(h)^{-1} \varphi(n) \psi(h)$, which is $(\dagger)$ for $h^{-1}$. So $H_0$ is a subgroup containing $T$, and $H_0 = H$. $\blacksquare$
+source:
+  path: lessons/groups/classification/06-order-12-completeness.md
+  first: 240
+  last: 274
+cited_uses:
+- atom: grp.products.internal-semidirect-product
+  citation: The definition of a normal subgroup and of a generating set; the move of [[tech.check-on-generators]].
+    The lemma is a form of [[grp.products.internal-semidirect-product]], proved here so that the lesson
+    needs only the statement it uses.
+- atom: tech.check-on-generators
+  citation: The definition of a normal subgroup and of a generating set; the move of [[tech.check-on-generators]].
+    The lemma is a form of [[grp.products.internal-semidirect-product]], proved here so that the lesson
+    needs only the statement it uses.
+legacy_target: grp.classification.split-data-determine-group
+references:
+- grp.products.internal-semidirect-product
+- tech.check-on-generators
+annotations:
+  uses_note:
+  - The definition of a normal subgroup and of a generating set; the move of [[tech.check-on-generators]].
+    The lemma is a form of [[grp.products.internal-semidirect-product]], proved here so that the lesson
+    needs only the statement it uses.
+  packaging:
+  - 'Direct: an explicit map.'

@@ -1,0 +1,16 @@
+id: grp.free.false-subgroups-of-fg-are-fg.witness
+kind: witness
+cluster: free
+status: draft
+body: |-
+  The group $G = \langle u \mapsto 2u,\ u \mapsto u+1 \rangle$ and its normal subgroup $N$ of dyadic translations, with $G/N \cong \mathbb{Z}$ ([[grp.free.fg-subgroup-not-fg.proof-dyadic-translations]]). Here $d(G) = 2$, the least possible for a witness: a group with $d(G) \le 1$ is cyclic, and subgroups of cyclic groups are cyclic.
+
+  *Where the argument fails.* The natural attempt is Schreier's lemma: rewrite each element of $N$ along a transversal. The lemma gives one generator for each pair (coset, generator), and $N$ has infinitely many cosets, so it gives infinitely many generators. The finite index in [[grp.free.schreier-lemma]], statement 3, is exactly the hypothesis that is dropped.
+source:
+  path: lessons/groups/free/02-finitely-generated-groups.md
+  first: 455
+  last: 463
+refutes: grp.free.false-subgroups-of-fg-are-fg
+references:
+- grp.free.fg-subgroup-not-fg.proof-dyadic-translations
+- grp.free.schreier-lemma

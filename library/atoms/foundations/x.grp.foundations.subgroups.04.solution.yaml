@@ -1,0 +1,26 @@
+id: x.grp.foundations.subgroups.04.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  (a) $0 = n \cdot 0 \in n\mathbb{Z}$, so it is not empty. If $nk$ and $nl$ are in $n\mathbb{Z}$, so is their difference $nk - nl = n(k - l)$. By the one-step test ([[grp.foundations.subgroup-tests]], in additive notation), $n\mathbb{Z} \le \mathbb{Z}$. The sign of $n$ played no part; $0\mathbb{Z} = \lbrace 0 \rbrace$.
+
+  (b) If $m\mathbb{Z} \subseteq n\mathbb{Z}$, then $m = m \cdot 1 \in n\mathbb{Z}$, so $m = nk$ for some integer $k$, and $n$ divides $m$. Conversely, if $m = nk$, then every $ml = n(kl)$ lies in $n\mathbb{Z}$.
+
+  (c) If $x \in 2\mathbb{Z} \cap 3\mathbb{Z}$, then $2$ and $3$ divide $x$, and since they are coprime, $6$ divides $x$. Conversely $6\mathbb{Z} \subseteq 2\mathbb{Z}$ and $6\mathbb{Z} \subseteq 3\mathbb{Z}$ by (b). $\blacksquare$
+source:
+  path: lessons/groups/foundations/07-subgroups.md
+  first: 655
+  last: 676
+solves: x.grp.foundations.subgroups.04
+techniques: []
+references:
+- grp.foundations.lattice-of-z
+- grp.foundations.subgroup-tests
+annotations:
+  technique_note:
+  - None from the registry. Part (a) is the one-step test, and (b) evaluates the inclusion at the element
+    $m$.
+  related_uses:
+  - Part (b) says that containment of subgroups of $\mathbb{Z}$ is divisibility turned round, the subject
+    of [[grp.foundations.lattice-of-z]]. Exercise 5 does (c) for any two integers.

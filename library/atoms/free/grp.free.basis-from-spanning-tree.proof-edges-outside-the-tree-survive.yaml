@@ -1,0 +1,69 @@
+id: grp.free.basis-from-spanning-tree.proof-edges-outside-the-tree-survive
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof A of the theorem on a free basis from a spanning tree: the edges outside the tree survive.**
+
+  *Idea.* A product of the elements $g_e^{\pm 1}$ is read along a closed walk that crosses the corresponding edges outside the tree in turn and travels inside the tree in between. If the product is a reduced word in the $g_e$, this walk does not backtrack, because a step inside the tree is never the inverse of a step outside it. A walk that does not backtrack in a folded graph reads a reduced word, and a non-empty reduced word is not the identity.
+
+  Write $W_v$ for the tree walk to $v$. For a step $s$ from $u$ to $v$ that reads the letter $y$, put $g(s) = t_u\, y\, t_v^{-1}$. Then $g(e, 1) = g_e$ and $g(e, -1) = t_v\, x^{-1}\, t_u^{-1} = g_e^{-1}$. For a walk from $u$ to $v$ with steps $s_1, \dots, s_r$ and label $w$,
+
+  $$t_u\, w\, t_v^{-1} = g(s_1)\, g(s_2) \cdots g(s_r) \quad \text{in } F(X), \tag{1}$$
+
+  because on the right the factor $t_p^{-1}$ at the end of each $g(s_i)$ cancels against the factor $t_p$ at the start of $g(s_{i+1})$.
+
+  *Statement 1.* $g(s)$ is the value of the label of the closed walk at $v_0$ that follows $W_u$, then $s$, then the inverse of $W_v$; so $g(s) \in H$. If $e \in Y$, then by statement 2 of [[grp.free.spanning-tree]] either $t_v$ is the word $t_u x$, or $t_u$ is the word $t_v x^{-1}$; in both cases $t_u\, x\, t_v^{-1}$ has value $e$.
+
+  *Statement 2.* Let $e \notin Y$. The walk "$W_u$, then $(e, 1)$, then the inverse of $W_v$" is reduced: $W_u$ and the inverse of $W_v$ are reduced, and at the two junctions a step along an edge of $Y$ meets a step along $e \notin Y$, which cannot be its inverse. Its label is $t_u\, x\, t_v^{-1}$, and the label of a reduced walk in a folded graph is a reduced word ([[grp.free.walks-in-folded-graphs]], statement 2).
+
+  *Generation.* Let $h \in H$; it is the value of the label $w$ of a closed walk at $v_0$. By (1) with $u = v = v_0$ and $t_{v_0} = \epsilon$, $h$ is the product of the $g(s_i)$. Each $g(s_i)$ is $e$ if the edge of $s_i$ is in $Y$, and otherwise is $g_e$ or $g_e^{-1}$ for an edge $e \notin Y$. So the elements $g_e$, $e \notin Y$, generate $H$.
+
+  *Travel inside the tree.* For vertices $p, q$ there is a reduced walk from $p$ to $q$ along edges of $Y$: follow the inverse of $W_p$ and then $W_q$, and delete backtracks until none is left. For $p = q$ take the empty walk. Fix such a walk $\tau(p, q)$ for each pair. All its steps $s$ have $g(s) = e$ by statement 1, so by (1) its label has the value $t_p^{-1} t_q$.
+
+  *No relation.* Let $n \ge 1$, let $e_1, \dots, e_n$ be edges not in $Y$ and $\varepsilon_1, \dots, \varepsilon_n = \pm 1$, with never $e_{i+1} = e_i$ and $\varepsilon_{i+1} = -\varepsilon_i$ together. Let $s_i = (e_i, \varepsilon_i)$, a step from $u_i$ to $v_i$. Consider the closed walk at $v_0$
+
+  $$Z = \tau(v_0, u_1),\ s_1,\ \tau(v_1, u_2),\ s_2,\ \dots,\ \tau(v_{n-1}, u_n),\ s_n,\ \tau(v_n, v_0) .$$
+
+  The value of its label is $t_{u_1} \cdot y_1 \cdot t_{v_1}^{-1} t_{u_2} \cdot y_2 \cdots y_n \cdot t_{v_n}^{-1} = g(s_1) g(s_2) \cdots g(s_n) = g_{e_1}^{\varepsilon_1} \cdots g_{e_n}^{\varepsilon_n}$, where $y_i$ is the letter read by $s_i$. The walk $Z$ is reduced: each $\tau$ is reduced; where a step of some $\tau$ meets some $s_i$, one edge is in $Y$ and the other is not; and where $s_i$ is followed directly by $s_{i+1}$ (which happens when $v_i = u_{i+1}$ and $\tau(v_i, u_{i+1})$ is empty), $s_{i+1}$ is not the inverse of $s_i$ by assumption. So the label of $Z$ is a reduced word ([[grp.free.walks-in-folded-graphs]], statement 2) of length at least $n \ge 1$, and its value is not $e$ ([[grp.free.reduced-words]]):
+
+  $$g_{e_1}^{\varepsilon_1} \cdots g_{e_n}^{\varepsilon_n} \ne e . \tag{2}$$
+
+  *Statement 3.* For $e \ne e'$ outside $Y$, (2) with $n = 2$ gives $g_e\, g_{e'}^{-1} \ne e$. So $e \mapsto g_e$ is injective on the edges outside $Y$, and a reduced word of length $n \ge 1$ in the symbols $g_e$ is a product as in (2). Hence no non-empty reduced word in these elements has value $e$; with generation, they are a free basis of $H$ by [[grp.free.basis-criterion]].
+
+  *Statement 4.* If $\Delta$ is finite, $Y$ has $\lvert V \rvert - 1$ edges ([[grp.free.spanning-tree]], statement 2), so the basis has $\lvert E \rvert - \lvert V \rvert + 1$ elements, and this is the rank ([[grp.free.rank]]). $\blacksquare$
+source:
+  path: lessons/groups/free/14-schreier-index-formula.md
+  first: 418
+  last: 452
+cited_uses:
+- atom: grp.free.basis-criterion
+  citation: '[[grp.free.spanning-tree]], statements 1 and 2; [[grp.free.walks-in-folded-graphs]], statement
+    2; [[grp.free.reduced-words]]; [[grp.free.basis-criterion]]; [[grp.free.rank]].'
+- atom: grp.free.rank
+  citation: '[[grp.free.spanning-tree]], statements 1 and 2; [[grp.free.walks-in-folded-graphs]], statement
+    2; [[grp.free.reduced-words]]; [[grp.free.basis-criterion]]; [[grp.free.rank]].'
+- atom: grp.free.reduced-words
+  citation: '[[grp.free.spanning-tree]], statements 1 and 2; [[grp.free.walks-in-folded-graphs]], statement
+    2; [[grp.free.reduced-words]]; [[grp.free.basis-criterion]]; [[grp.free.rank]].'
+- atom: grp.free.spanning-tree
+  citation: '[[grp.free.spanning-tree]], statements 1 and 2; [[grp.free.walks-in-folded-graphs]], statement
+    2; [[grp.free.reduced-words]]; [[grp.free.basis-criterion]]; [[grp.free.rank]].'
+- atom: grp.free.walks-in-folded-graphs
+  citation: '[[grp.free.spanning-tree]], statements 1 and 2; [[grp.free.walks-in-folded-graphs]], statement
+    2; [[grp.free.reduced-words]]; [[grp.free.basis-criterion]]; [[grp.free.rank]].'
+legacy_target: grp.free.basis-from-spanning-tree
+references:
+- grp.free.basis-criterion
+- grp.free.rank
+- grp.free.reduced-words
+- grp.free.spanning-tree
+- grp.free.walks-in-folded-graphs
+- tech.walk-in-a-tree
+annotations:
+  uses_note:
+  - '[[grp.free.spanning-tree]], statements 1 and 2; [[grp.free.walks-in-folded-graphs]], statement 2;
+    [[grp.free.reduced-words]]; [[grp.free.basis-criterion]]; [[grp.free.rank]].'
+  packaging:
+  - 'Direct. The technique is [[tech.walk-in-a-tree]] in the form used throughout this lesson: a product
+    is shown not to be the identity by reading it along a walk that does not backtrack.'

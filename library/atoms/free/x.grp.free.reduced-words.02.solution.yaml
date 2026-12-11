@@ -1,0 +1,39 @@
+id: x.grp.free.reduced-words.02.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  **Answer.** (a) $1 + \dfrac{n\left((2n-1)^k - 1\right)}{n - 1}$ for $n \ge 2$, and $2k + 1$ for $n = 1$. (b) $28$.
+
+  (a) For $j \ge 1$, a reduced word of length $j$ is built letter by letter: $2n$ choices for the first letter, and for each later letter any of the $2n$ letters except the inverse of the letter before it, which leaves $2n - 1$ choices; every such choice gives a reduced word, and different choices give different words. So there are $2n(2n-1)^{j-1}$ reduced words of length $j$, and $1$ of length $0$. Summing the geometric series, for $n \ge 2$,
+
+  $$1 + \sum_{j=1}^{k} 2n (2n-1)^{j-1} = 1 + 2n \cdot \frac{(2n-1)^k - 1}{(2n-1) - 1} = 1 + \frac{n\left((2n-1)^k - 1\right)}{n-1} .$$
+
+  For $n = 1$ each length $j \ge 1$ contributes $2$ words ($x^j$ and $x^{-j}$), so the total is $2k + 1$. For $n = 2$, $k = 3$ the formula gives $1 + 2 \cdot 26 = 53$, the ball of radius $3$ in [[grp.free.eg-tree-on-two-letters]].
+
+  (b) By [[grp.free.tree-of-reduced-words]] (statement 3), a word $y_1 y_2 y_3 y_4$ has reduced form $\epsilon$ exactly when its walk in the tree of reduced words, starting at $\epsilon$, ends at $\epsilon$. The walk changes length by $1$ at each step and must return to length $0$ after four steps, so its lengths are $0,1,2,1,0$ or $0,1,0,1,0$.
+
+  - Lengths $0,1,2,1,0$: the first step goes to one of $4$ neighbours, the second to one of the $3$ longer neighbours of that, and the last two steps are forced (each vertex other than $\epsilon$ has one shorter neighbour). $4 \cdot 3 = 12$ walks.
+  - Lengths $0,1,0,1,0$: out to one of $4$ neighbours and back, twice. $4 \cdot 4 = 16$ walks.
+
+  Words of length $4$ with reduced form $\epsilon$ and walks of four steps from $\epsilon$ back to $\epsilon$ correspond one to one. Different words give different walks, since the walk records each letter as the reading of the edge it traverses. And every such walk is the walk of a word: each step goes from a vertex $r$ to a neighbour $s$, and $s = r \cdot y$ for exactly one letter $y$ (if $s = r\, y$, this $y$; if $r = s\, z$, the letter $z^{-1}$), by statement 2 of [[grp.free.tree-of-reduced-words]]; the word of these letters has this walk and, by statement 3, reduced form $\epsilon$. So the count is $12 + 16 = 28$.
+source:
+  path: lessons/groups/free/03-reduced-words.md
+  first: 544
+  last: 573
+solves: x.grp.free.reduced-words.02
+techniques:
+- atom: tech.count-by-successive-choices
+  citation: '[[tech.count-by-successive-choices]].'
+references:
+- grp.free.eg-tree-on-two-letters
+- grp.free.rank
+- grp.free.tree-of-reduced-words
+- tech.count-by-successive-choices
+annotations:
+  technique_note:
+  - '[[tech.count-by-successive-choices]].'
+  related_uses:
+  - In [[grp.free.rank]] the homomorphisms from a free group on $n$ symbols to a finite group $G$ are
+    counted as $|G|^n$ by choosing the image of each symbol in turn; in Exercise 15 the $2n$ neighbours
+    of a vertex of the tree are counted by the same choices as in (a).

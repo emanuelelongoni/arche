@@ -1,0 +1,42 @@
+id: grp.actions.pair-rotations-and-four-group
+kind: comparison
+cluster: actions
+status: draft
+body: |-
+  **Two groups of order four on the corners of a square.**
+
+  *Case 1: the four rotations.* Let $C_4 = \lbrace e, r, r^2, r^3 \rbrace$ act on the corners. The table says which rotation carries the corner of each row to the corner of each column.
+
+  | from \ to | $1$ | $2$ | $3$ | $4$ |
+  |---|---|---|---|---|
+  | $1$ | $e$ | $r$ | $r^2$ | $r^3$ |
+  | $2$ | $r^3$ | $e$ | $r$ | $r^2$ |
+  | $3$ | $r^2$ | $r^3$ | $e$ | $r$ |
+  | $4$ | $r$ | $r^2$ | $r^3$ | $e$ |
+
+  *Case 2: the half turn and the two reflections in lines through midpoints of sides.* Let $V = \lbrace e, a, b, c \rbrace$ with $a = rs = (1\,2)(3\,4)$, $b = r^2 = (1\,3)(2\,4)$ and $c = r^3 s = (1\,4)(2\,3)$. These four form a group: each of $a, b, c$ is its own inverse, and the product of any two distinct ones among them is the third (for instance $ab = (1\,2)(3\,4)(1\,3)(2\,4) = (1\,4)(2\,3) = c$). The same table for $V$:
+
+  | from \ to | $1$ | $2$ | $3$ | $4$ |
+  |---|---|---|---|---|
+  | $1$ | $e$ | $a$ | $b$ | $c$ |
+  | $2$ | $a$ | $e$ | $c$ | $b$ |
+  | $3$ | $b$ | $c$ | $e$ | $a$ |
+  | $4$ | $c$ | $b$ | $a$ | $e$ |
+
+  The two groups are not isomorphic: $r$ has order $4$, and every element of $V$ has order at most $2$.
+
+  **Prompt.** Look at one row of each table, and then at the diagonal. In how many ways can one corner be carried to another? Which elements leave a corner where it is? Compare the number of corners with the order of the group. What does the first row of each table let you do with the corners?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  In each table every element of the group appears exactly once in every row. So for any two corners $x$ and $y$ there is exactly one element of the group carrying $x$ to $y$: at least one, so the action has a single orbit, and at most one, so no element other than $e$ fixes any corner (the diagonal holds only $e$). The group has as many elements as there are corners.
+
+  The first row is a bijection from the group to the corners: send $g$ to the corner $g \cdot 1$. Naming each corner by the element that carries $1$ there turns the action into the group acting on itself by left multiplication. This happens for two groups that are not isomorphic, so it is a property of the action, not of the group. The next section names it: both actions are *regular*. The full group $D_4$ of eight symmetries also has a single orbit on the corners, but each corner is fixed by a reflection, so in its table each entry would hold two elements.
+
+  </details>
+source:
+  path: lessons/groups/actions/03-transitive-and-regular.md
+  first: 80
+  last: 113
+references: []

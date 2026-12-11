@@ -1,0 +1,30 @@
+id: grp.nilpotent.generators-modulo-frattini
+kind: statement
+cluster: nilpotent
+status: draft
+body: |-
+  **Theorem (generators modulo the Frattini subgroup).** Let $G$ be a finite group and let $\pi : G \to G/\Phi(G)$ be the quotient map.
+
+  1. A subset $S$ of $G$ generates $G$ if and only if $\pi(S)$ generates $G/\Phi(G)$.
+  2. The least number of elements in a generating set is the same for $G$ and for $G/\Phi(G)$.
+  3. $G$ is cyclic if and only if $G/\Phi(G)$ is cyclic.
+
+  For a finite $p$-group, $G/\Phi(G)$ is a vector space over $\mathbb{F}_p$ and part 1 is part 1 of the basis theorem [[grp.pgroups.burnside-basis]]. What does not carry over from $p$-groups is that all minimal generating sets have the same size ([[grp.nilpotent.false-minimal-generating-sets-same-size]]).
+source:
+  path: lessons/groups/nilpotent/09-frattini-subgroup.md
+  first: 199
+  last: 207
+references:
+- grp.nilpotent.false-minimal-generating-sets-same-size
+- grp.pgroups.burnside-basis
+relations:
+- relation: generalises
+  target: grp.pgroups.burnside-basis
+  reason: For a finite p-group the quotient by the Frattini subgroup is a vector space over F_p, "generates"
+    becomes "spans", and part 1 of the basis theorem is the theorem here; the equal size of all minimal
+    generating sets is special to p-groups.
+- relation: generalises
+  target: grp.pgroups.burnside-basis
+  reason: In every finite group a subset generates G exactly when its image generates G/Phi(G); Proof
+    B of the basis theorem proves this in steps that never use the p-group hypothesis, which enters only
+    to make G/Phi(G) a vector space.

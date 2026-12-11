@@ -1,0 +1,36 @@
+id: x.grp.foundations.generators-and-totient.14.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  For each divisor $d$ of $n$ let $A_d$ be the set of $k$ with $1 \le k \le n$ and $\gcd(k, n) = d$. Every $k$ in $1, \dots, n$ has $\gcd(k, n)$ equal to exactly one divisor of $n$, so the sets $A_d$ partition $\lbrace 1, \dots, n \rbrace$.
+
+  *$|A_d| = \varphi(n/d)$.* If $k \in A_d$ then $d \mid k$, so $k = dj$ with $1 \le j \le n/d$. For such $k$, $\gcd(dj, n) = \gcd(dj, d \cdot n/d) = d \gcd(j, n/d)$, which equals $d$ exactly when $\gcd(j, n/d) = 1$. So $j \mapsto dj$ is a bijection from the integers $j$ with $1 \le j \le n/d$ and $\gcd(j, n/d) = 1$ onto $A_d$, and $|A_d| = \varphi(n/d)$.
+
+  *The identity.* Grouping the terms of the left-hand side by the value of $\gcd(k, n)$,
+
+  $$\sum_{k=1}^{n} \gcd(k, n) = \sum_{d \mid n} \sum_{k \in A_d} d = \sum_{d \mid n} d \, |A_d| = \sum_{d \mid n} d \, \varphi(n/d) .$$
+
+  *$n = 12$.* The values $\gcd(k, 12)$ for $k = 1, \dots, 12$ are $1, 2, 3, 4, 1, 6, 1, 4, 3, 2, 1, 12$, with sum $40$. On the right, for $d = 1, 2, 3, 4, 6, 12$: $1 \cdot 4 + 2 \cdot 2 + 3 \cdot 2 + 4 \cdot 2 + 6 \cdot 1 + 12 \cdot 1 = 4 + 4 + 6 + 8 + 6 + 12 = 40$.
+
+  *The totient identity.* Counting the partition without weights, $n = \sum_{d \mid n} |A_d| = \sum_{d \mid n} \varphi(n/d)$. As $d$ runs over the divisors of $n$, so does $n/d$, each once; so this is $\sum_{e \mid n} \varphi(e) = n$. The class $A_d$ consists of the $k$ for which $k/n$ has denominator $n/d$ in lowest terms, so this is Proof B of [[grp.foundations.totient-sum]] once more.
+source:
+  path: lessons/groups/foundations/12-generators-and-totient.md
+  first: 770
+  last: 797
+solves: x.grp.foundations.generators-and-totient.14
+techniques:
+- atom: tech.count-two-ways
+  citation: '[[tech.count-two-ways]]: the sum is taken once term by term and once grouped by the value
+    of $\gcd(k, n)$.'
+references:
+- grp.actions.orbit-counting
+- grp.foundations.totient-sum
+- tech.count-two-ways
+annotations:
+  technique_note:
+  - '[[tech.count-two-ways]]: the sum is taken once term by term and once grouped by the value of $\gcd(k,
+    n)$.'
+  related_uses:
+  - Proof B of [[grp.foundations.totient-sum]]; Exercise 9; [[grp.actions.orbit-counting]], where the
+    number of orbits of the rotations of a necklace is computed by a sum of the same shape.

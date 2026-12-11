@@ -1,0 +1,39 @@
+id: x.grp.nilpotent.nilpotent-groups.03.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  (a) Each $Z_i$ is normal, indeed characteristic ([[grp.nilpotent.series-terms-characteristic]]), so the quotient makes sense. If $G$ is nilpotent, so is $G/Z_i(G)$, by [[grp.nilpotent.closure-properties]].
+
+  For the converse we prove, by induction on $i$: if $G/Z_i(G)$ is nilpotent of class $d$, then $G$ is nilpotent of class at most $d + i$. For $i = 0$, $Z_0 = \lbrace e \rbrace$ and there is nothing to prove. Let $i \ge 1$ and put $\bar G = G/Z_{i-1}(G)$. By the definition of the upper central series ([[grp.nilpotent.upper-central-series]]), $Z_i(G)/Z_{i-1}(G) = Z(\bar G)$, and by [[grp.homs.third-isomorphism]],
+
+  $$\bar G / Z(\bar G) = \big(G/Z_{i-1}\big) \big/ \big(Z_i/Z_{i-1}\big) \cong G/Z_i .$$
+
+  So $\bar G/Z(\bar G)$ is nilpotent of class $d$, and by [[grp.nilpotent.central-quotient-criterion]], part 1, $\bar G = G/Z_{i-1}(G)$ is nilpotent of class at most $d + 1$. By the induction hypothesis for $i - 1$, $G$ is nilpotent of class at most $(d + 1) + (i - 1) = d + i$.
+
+  (b) Since $N \le Z_i(G)$ and both are normal, [[grp.homs.third-isomorphism]] gives $G/Z_i(G) \cong (G/N) / (Z_i(G)/N)$, a quotient of $G/N$. So $G/Z_i(G)$ is nilpotent of class at most $d$, and by (a), $G$ is nilpotent of class at most $d + i$. $\blacksquare$
+source:
+  path: lessons/groups/nilpotent/02-nilpotent-groups.md
+  first: 516
+  last: 542
+solves: x.grp.nilpotent.nilpotent-groups.03
+techniques:
+- atom: tech.induct-along-a-series
+  citation: '[[tech.induct-along-a-series]].'
+references:
+- grp.homs.third-isomorphism
+- grp.nilpotent.central-quotient-criterion
+- grp.nilpotent.closure-properties
+- grp.nilpotent.p-groups-nilpotent
+- grp.nilpotent.series-terms-characteristic
+- grp.nilpotent.upper-central-series
+- tech.induct-along-a-series
+annotations:
+  packaging:
+  - Induction on $i$.
+  technique_note:
+  - '[[tech.induct-along-a-series]].'
+  related_uses:
+  - The same induction, one central factor $Z_i/Z_{i-1}$ at a time, is the second proof of [[grp.nilpotent.p-groups-nilpotent]]
+    (the upper series cannot stall). Part (b) is also reached by pushing the lower series into $N$, as
+    in the comparison after the proofs of [[grp.nilpotent.central-quotient-criterion]].

@@ -1,0 +1,33 @@
+id: grp.pgroups.quotients-of-every-order.proof-along-the-central-chain
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof A of the corollary: read it off the theorems.**
+
+  *Idea.* A normal subgroup of order $p^{n-k}$ gives a quotient of order $p^k$. For generators, take one new element from each step of the central chain.
+
+  *Part 1.* By [[grp.pgroups.subgroups-of-every-order]] there is a normal subgroup $N$ of order $p^{n-k}$, and $|G/N| = p^n / p^{n-k} = p^k$.
+
+  *Part 2.* Take a chain $G_0 < G_1 < \cdots < G_n = G$ as in [[grp.pgroups.central-chain]], and for each $i$ with $1 \le i \le n$ choose $x_i \in G_i$ with $x_i \notin G_{i-1}$. We show by induction on $i$ that $\langle x_1, \dots, x_i \rangle = G_i$. For $i = 0$ the empty set generates $\lbrace e \rbrace = G_0$. Let $i \ge 1$ and put $H = \langle x_1, \dots, x_i \rangle$. By the induction hypothesis $H$ contains $G_{i-1}$, and $H \subseteq G_i$ because every $x_j$ with $j \le i$ lies in $G_i$. So $|H|$ is a multiple of $p^{i-1}$ and a divisor of $p^i$, by Lagrange's theorem; and $H \ne G_{i-1}$ because $x_i \in H$. Hence $|H| = p^i$ and $H = G_i$. With $i = n$, the $n$ elements $x_1, \dots, x_n$ generate $G$. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/04-subgroups-of-every-order.md
+  first: 246
+  last: 257
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.pgroups.subgroups-of-every-order]], [[grp.pgroups.central-chain]], [[grp.cosets.lagrange]].'
+- atom: grp.pgroups.central-chain
+  citation: '[[grp.pgroups.subgroups-of-every-order]], [[grp.pgroups.central-chain]], [[grp.cosets.lagrange]].'
+- atom: grp.pgroups.subgroups-of-every-order
+  citation: '[[grp.pgroups.subgroups-of-every-order]], [[grp.pgroups.central-chain]], [[grp.cosets.lagrange]].'
+legacy_target: grp.pgroups.quotients-of-every-order
+references:
+- grp.cosets.lagrange
+- grp.pgroups.central-chain
+- grp.pgroups.subgroups-of-every-order
+annotations:
+  uses_note:
+  - '[[grp.pgroups.subgroups-of-every-order]], [[grp.pgroups.central-chain]], [[grp.cosets.lagrange]].'
+  packaging:
+  - Part 1 direct; part 2 by induction along the chain.

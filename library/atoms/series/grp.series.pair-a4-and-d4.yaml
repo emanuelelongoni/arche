@@ -1,0 +1,38 @@
+id: grp.series.pair-a4-and-d4
+kind: comparison
+cluster: series
+status: draft
+body: |-
+  **Two normal series into which no normal subgroup fits.**
+
+  *Case 1: $A_4 > V_4 > 1$.* The normal subgroups of $A_4$ are $1$, $V_4$ and $A_4$ ([[grp.zoo.a4-normal-subgroups]]). So this is a normal series, and there is no normal subgroup of $A_4$ left to insert. Its factors are $A_4 / V_4$, of order $3$, and $V_4$, of order $4$. The second factor is not simple. As a subnormal series it can be refined: $\langle a \rangle$ is normal in the abelian group $V_4$, so
+
+  $$A_4 > V_4 > \langle a \rangle > 1$$
+
+  is a subnormal series, with factors of orders $3$, $2$, $2$. But $\langle a \rangle$ is not normal in $A_4$: with $t = (1\,2\,3)$, $t a t^{-1} = (2\,3)(1\,4) = c$. Conjugation by $t$ sends $a \mapsto c \mapsto b \mapsto a$, so it moves each of the three subgroups of order $2$ of $V_4$ to another one.
+
+  *Case 2: $D_4 > \langle r \rangle > \langle r^2 \rangle > 1$.* The normal subgroups of $D_4$ are $1$, $\langle r^2 \rangle$, $\langle r \rangle$, $\langle r^2, s \rangle$, $\langle r^2, rs \rangle$ and $D_4$ ([[grp.zoo.dn-normal-subgroups]] with $n = 4$), of orders $1, 2, 4, 4, 4, 8$. Each step of the series has index $2$, so no subgroup at all lies strictly between two consecutive terms, by Lagrange's theorem. The three factors have order $2$ and are simple. Here nothing can be inserted, normal or not.
+
+  **Prompt.** Both series are normal series that cannot be made finer by inserting normal subgroups of the whole group. In which of them can a subgroup be inserted if it only has to be normal in the term above it? What are the factors, and how does the whole group act by conjugation on each factor: does it move its elements, and does it leave any proper non-trivial subgroup of the factor in place?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  Each is a *chief series*: a normal series without repeated terms that has no proper refinement by normal subgroups ([[grp.series.chief-series]]). The series of $D_4$ is also a composition series; the series of $A_4$ is not, because $V_4$ is not simple.
+
+  In both cases each factor $H/K$ has no proper non-trivial subgroup that conjugation by the whole group carries to itself. For the factors of order $2$ and $3$ that is because they have no proper non-trivial subgroups at all. For $V_4$ in $A_4$ there are three such subgroups, and conjugation by $t$ permutes them in a cycle. This is the general shape: a factor $H/K$ of a chief series is a minimal normal subgroup of $G/K$ ([[grp.series.chief-iff-minimal-normal-factors]]), so in a finite group it is a direct product of copies of one simple group ([[grp.series.chief-factor-structure]]).
+
+  The cases differ in how the group acts. $D_4$ acts as the identity on each of its three factors, since a group of order $2$ has only the identity automorphism. $A_4$ acts as the identity on $A_4 / V_4$, because that quotient is abelian, but it acts on $V_4$ by a permutation of order $3$ of $a, b, c$. The set of elements acting as the identity on a factor is its centraliser ([[grp.series.centraliser-of-a-chief-factor]]): all of $D_4$ in each case there, all of $A_4$ for $A_4/V_4$, and $V_4$ for the factor $V_4$.
+
+  </details>
+source:
+  path: lessons/groups/series/09-chief-series.md
+  first: 168
+  last: 191
+references:
+- grp.series.centraliser-of-a-chief-factor
+- grp.series.chief-factor-structure
+- grp.series.chief-iff-minimal-normal-factors
+- grp.series.chief-series
+- grp.zoo.a4-normal-subgroups
+- grp.zoo.dn-normal-subgroups

@@ -1,0 +1,26 @@
+id: x.grp.sylow.forcing-a-normal-sylow.03.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  **Answer.** "The divisors of $p$ are $1$ and $p$, and $p \not\equiv 1 \pmod q$, because $0 < p - 1 < q$, so $q$ does not divide $p - 1$."
+
+  Both facts are needed. The first lists the candidates; the second rules out $p$. The inequality $p - 1 < q$ comes from $p < q$, and $p - 1 > 0$ from $p \ge 2$; a positive integer smaller than $q$ is not a multiple of $q$.
+source:
+  path: lessons/groups/sylow/07-forcing-a-normal-sylow.md
+  first: 394
+  last: 411
+solves: x.grp.sylow.forcing-a-normal-sylow.03
+techniques:
+- atom: tech.narrow-the-sylow-count
+  citation: '[[tech.narrow-the-sylow-count]].'
+references:
+- grp.sylow.index-below-p.proof-narrow-the-count
+- grp.sylow.order-pq-structure
+- tech.narrow-the-sylow-count
+annotations:
+  technique_note:
+  - '[[tech.narrow-the-sylow-count]].'
+  related_uses:
+  - '[[grp.sylow.order-pq-structure]], where the same step gives the normal subgroup of order $q$; [[grp.sylow.index-below-p.proof-narrow-the-count]],
+    the same step with $m$ in place of $p$.'

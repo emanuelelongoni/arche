@@ -1,0 +1,42 @@
+id: x.tech.build-a-semidirect-product.09.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* An existence statement; the proof builds the group, so its skeleton is fixed by the move: an automorphism, the check that it has order dividing $p$, non-triviality, the product, the extra property. Lines that claim something about all groups of order $p^3$, or that derive the action from a divisibility that is false, cannot belong.
+
+  **Answer.** B, A, C, D, E, F. Lines G and H do not belong.
+
+  B defines $t$, which A uses. A is the relation check that C cites. D refers to $f$, defined in C. E needs $f$ non-trivial, from D. F computes in $G$, defined in E.
+
+  *Why G does not belong.* It is false: for odd $p$ the group $(\mathbb{Z}/p)^2 \rtimes C_p$ of [[tech.build-a-semidirect-product.eg-order-p-cubed]] has exponent $p$ and so no cyclic subgroup of order $p^2$. It is also not needed: an existence proof does not need uniqueness.
+
+  *Why H does not belong.* $p$ does not divide $p^2 - 1$, since $p^2 - 1 \equiv -1 \pmod p$. The divisibility that matters is that $p$ divides $|\operatorname{Aut}(\mathbb{Z}/p^2)| = p(p - 1)$, and lines A to C exhibit an element of order $p$ there directly.
+
+  For $p = 2$ the proof gives $t = 3$, with $3^2 = 9 \equiv 1 \pmod 4$, and $G$ is $D_4$.
+source:
+  path: lessons/techniques/build-a-semidirect-product.md
+  first: 447
+  last: 481
+solves: x.tech.build-a-semidirect-product.09
+techniques:
+- atom: tech.build-a-semidirect-product
+  citation: '[[tech.build-a-semidirect-product]], with [[tech.define-on-generators-and-check-relations]]
+    for line C.'
+- atom: tech.define-on-generators-and-check-relations
+  citation: '[[tech.build-a-semidirect-product]], with [[tech.define-on-generators-and-check-relations]]
+    for line C.'
+references:
+- grp.homs.order-of-one-plus-p
+- grp.pgroups.non-abelian-order-p-cubed-odd
+- grp.products.order-p-cubed-as-semidirect
+- tech.build-a-semidirect-product
+- tech.build-a-semidirect-product.eg-order-p-cubed
+- tech.define-on-generators-and-check-relations
+annotations:
+  technique_note:
+  - '[[tech.build-a-semidirect-product]], with [[tech.define-on-generators-and-check-relations]] for line
+    C.'
+  related_uses:
+  - '[[grp.products.order-p-cubed-as-semidirect]]; [[grp.homs.order-of-one-plus-p]], which finds the order
+    of $1 + p$ modulo every power of $p$; [[grp.pgroups.non-abelian-order-p-cubed-odd]].'

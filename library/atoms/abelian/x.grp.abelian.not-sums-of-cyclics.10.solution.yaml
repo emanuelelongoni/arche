@@ -1,0 +1,44 @@
+id: x.grp.abelian.not-sums-of-cyclics.10.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  *If $m$ and $n$ have the same prime divisors, the two groups are equal as subsets of $\mathbb{Q}$.* Let $j$ be the largest exponent of a prime in the factorisation of $m$ (or $j = 0$ if $m = 1$). Every prime dividing $m$ divides $n$, so $m$ divides $n^j$; write $n^j = mc$. Then for $k \ge 0$,
+
+  $$\frac{a}{m^k} = \frac{a c^k}{n^{jk}} \in \mathbb{Z}[1/n] .$$
+
+  So $\mathbb{Z}[1/m] \subseteq \mathbb{Z}[1/n]$, and by symmetry the reverse inclusion holds. Equal groups are isomorphic.
+
+  *If the two groups are isomorphic, $m$ and $n$ have the same prime divisors.* For an abelian group $A$ let $\pi(A)$ be the set of primes $p$ with $pA = A$. If $\varphi : A \to B$ is an isomorphism then $\varphi(pA) = pB$, so $pA = A$ exactly when $pB = B$, and $\pi(A) = \pi(B)$. It remains to compute $\pi(\mathbb{Z}[1/m])$.
+
+  If $p \mid m$: for $x = a/m^k$ we have $x = p \cdot \dfrac{a(m/p)}{m^{k+1}}$, so $p\mathbb{Z}[1/m] = \mathbb{Z}[1/m]$.
+
+  If $p \nmid m$: suppose $1 = p \cdot a/m^k$. Then $m^k = pa$, so $p$ divides $m^k$ and hence $m$, a contradiction. So $1 \notin p\mathbb{Z}[1/m]$.
+
+  Hence $\pi(\mathbb{Z}[1/m])$ is the set of primes dividing $m$, and an isomorphism $\mathbb{Z}[1/m] \cong \mathbb{Z}[1/n]$ forces the primes dividing $m$ and those dividing $n$ to be the same. $\blacksquare$
+source:
+  path: lessons/groups/abelian/12-not-sums-of-cyclics.md
+  first: 758
+  last: 783
+solves: x.grp.abelian.not-sums-of-cyclics.10
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.distinguish-by-an-invariant]], [[tech.study-the-nth-power-map]] (the invariant is
+    the set of primes for which multiplication by $p$ is surjective).'
+- atom: tech.study-the-nth-power-map
+  citation: '[[tech.distinguish-by-an-invariant]], [[tech.study-the-nth-power-map]] (the invariant is
+    the set of primes for which multiplication by $p$ is surjective).'
+references:
+- grp.abelian.eg-subgroups-of-q-not-isomorphic
+- grp.abelian.isomorphism-criterion
+- grp.zoo.q-subgroup-classification
+- tech.distinguish-by-an-invariant
+- tech.study-the-nth-power-map
+annotations:
+  technique_note:
+  - '[[tech.distinguish-by-an-invariant]], [[tech.study-the-nth-power-map]] (the invariant is the set
+    of primes for which multiplication by $p$ is surjective).'
+  related_uses:
+  - '[[grp.abelian.eg-subgroups-of-q-not-isomorphic]]; [[grp.abelian.isomorphism-criterion]], where the
+    sizes of kernels and images of multiplication by $n$ decide isomorphism of finite abelian groups;
+    [[grp.zoo.q-subgroup-classification]].'

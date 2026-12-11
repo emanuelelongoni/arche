@@ -1,0 +1,345 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.solvable.supersolvable-groups",
+    "title": "Supersolvable groups",
+    "cluster": "grp.solvable",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.series.chief-series",
+        "reason": "The formulations of supersolvability by chief factors, the theorem on chief factors, the theorem on the derived subgroup and both proofs of the tower theorem are stated with chief series and chief factors."
+      },
+      {
+        "id": "grp.series.chief-series-exists",
+        "reason": "Proof A of the theorem on chief factors and the step (d) => (a) of Proof B of that theorem use that a finite group has a chief series; Proof A of the theorem on chief factors (for a minimal normal subgroup), the second proof of part 2 of the closure theorem, Proof B of the tower theorem and Proof B of the theorem on subgroups of every order take a chief series through a given normal subgroup."
+      },
+      {
+        "id": "grp.series.chief-jordan-holder",
+        "reason": "Proof B of the theorem on chief factors compares the factors of two chief series."
+      },
+      {
+        "id": "grp.foundations.subgroups-of-cyclic",
+        "reason": "Subgroups of cyclic groups are cyclic (Proof A of the theorem on chief factors, the closure theorem, and the theorem on the derived subgroup, where G/C embeds in a cyclic group of order p - 1); a finite cyclic group has exactly one subgroup of each order dividing its order (both proofs of the theorem on chief factors)."
+      },
+      {
+        "id": "grp.homs.first-isomorphism",
+        "reason": "The closure theorem, Proof A of the theorem on chief factors and Exercise 10 compare a factor of an induced series with a factor of the original one through a homomorphism and its kernel; the proof of the theorem on the derived subgroup embeds G/C in Aut(H/K), where C is the kernel of the action by conjugation."
+      },
+      {
+        "id": "grp.solvable.commutator-trivial-iff-commute",
+        "reason": "Part 2 of the proof of the theorem on the derived subgroup reads [x, y] in D_{i+1} as saying that x and y commute modulo D_{i+1}."
+      },
+      {
+        "id": "grp.homs.third-isomorphism",
+        "reason": "Part 4 of the closure theorem identifies the factors of a series lifted from G/N with the factors of the series of G/N."
+      },
+      {
+        "id": "grp.homs.correspondence",
+        "reason": "Series are lifted from G/N to G throughout, with normality in G and orders preserved; maximal subgroups of G/N are the M/N with M maximal in G and containing N (Exercises 14 and 15)."
+      },
+      {
+        "id": "grp.homs.aut-of-cyclic",
+        "reason": "The theorem on the derived subgroup uses that the automorphisms of a cyclic group of prime order p form an abelian group of order p - 1; Proof B of the tower theorem uses the order p - 1."
+      },
+      {
+        "id": "grp.homs.characteristic-subgroup",
+        "reason": "Proof A of the theorem on chief factors, both proofs of the tower theorem and Exercises 7 and 20 pass a subgroup that is unique of its order in a normal subgroup (or normal section) on to normality in G."
+      },
+      {
+        "id": "grp.solvable.abelian-quotient-criterion",
+        "reason": "The theorem on the derived subgroup uses that G' is normal and lies in every normal subgroup with abelian quotient; the false converse of that theorem and Exercise 11 use the same fact to bound a derived subgroup (A_4' in V_4, G' in U)."
+      },
+      {
+        "id": "grp.solvable.solvable-equivalent-definitions",
+        "reason": "Part 5 of the closure theorem uses formulation (b') of solvability, a normal series with abelian factors; the false statement on subnormal series uses formulation (c)."
+      },
+      {
+        "id": "grp.solvable.closure-properties",
+        "reason": "Exercise 14 concludes that a group is solvable from a solvable normal subgroup and a solvable quotient."
+      },
+      {
+        "id": "grp.solvable.maximal-subgroup-prime-power-index",
+        "reason": "Proof A of the theorem on maximal subgroups uses that every minimal normal subgroup of the quotient of a finite solvable group by the core of a maximal subgroup has order equal to the index of that maximal subgroup."
+      },
+      {
+        "id": "grp.solvable.maximal-subgroup-complements-minimal-normal",
+        "reason": "Exercise 15 uses that a maximal subgroup not containing an abelian minimal normal subgroup N has index |N|."
+      },
+      {
+        "id": "grp.solvable.minimal-normal-elementary-abelian",
+        "reason": "Exercise 15 uses that a minimal normal subgroup of a finite solvable group is an elementary abelian p-group."
+      },
+      {
+        "id": "grp.solvable.schur-zassenhaus-abelian-case",
+        "reason": "Proof A of the theorem on subgroups of every order takes a complement of a normal subgroup of prime order p in a subgroup of order dp with p not dividing d."
+      },
+      {
+        "id": "grp.solvable.schur-zassenhaus",
+        "reason": "Proof B of the theorem on subgroups of every order takes a complement of a normal Sylow subgroup that need not be abelian."
+      },
+      {
+        "id": "grp.solvable.hall-converse",
+        "reason": "Exercise 13 derives solvability from the existence of a p-complement for every prime p."
+      },
+      {
+        "id": "grp.solvable.p-groups-solvable",
+        "reason": "Exercise 14 uses that a finite p-group is solvable."
+      },
+      {
+        "id": "grp.solvable.eg-minimal-normal-subgroups-of-s4-and-a4",
+        "reason": "The examples of A_4 and S_4 use the lists of their normal subgroups, 1, V_4, A_4 and 1, V_4, A_4, S_4."
+      },
+      {
+        "id": "grp.pgroups.centre-nontrivial",
+        "reason": "Proof A of the theorem on p-groups chooses a central subgroup of order p."
+      },
+      {
+        "id": "grp.pgroups.normal-meets-centre",
+        "reason": "Proof B of the theorem on p-groups shows that a minimal normal subgroup of a p-group is central."
+      },
+      {
+        "id": "grp.actions.cauchy",
+        "reason": "Proof A of the tower theorem, the example of A_4 and Exercises 7 and 20 take a subgroup of prime order."
+      },
+      {
+        "id": "grp.actions.smallest-prime-index",
+        "reason": "Proof A of the tower theorem uses that in a group of order pq with p < q a subgroup of index p is normal."
+      },
+      {
+        "id": "grp.sylow.existence",
+        "reason": "Proof B of the tower theorem and Proof B of the theorem on subgroups of every order take a Sylow subgroup of a subgroup."
+      },
+      {
+        "id": "grp.sylow.normal-iff-unique",
+        "reason": "The pair, both proofs of the tower theorem and the false statement on the smallest prime use that a Sylow subgroup is normal exactly when it is the only Sylow subgroup for its prime."
+      },
+      {
+        "id": "grp.sylow.counting",
+        "reason": "Exercises 3, 7, 14, 19 and 20 use that the number of Sylow p-subgroups is congruent to 1 mod p, divides the index of a Sylow p-subgroup and equals the index of its normaliser."
+      },
+      {
+        "id": "grp.permutations.a4-no-subgroup-of-order-6",
+        "reason": "The example of A_4 uses that A_4 has no subgroup of order 6."
+      },
+      {
+        "id": "grp.products.direct-product",
+        "reason": "Part 3 of the closure theorem and Exercises 1, 15 and 18 work in direct products."
+      },
+      {
+        "id": "grp.cosets.lagrange",
+        "reason": "Used throughout to compare orders and indices."
+      },
+      {
+        "id": "grp.cosets.product-formula",
+        "reason": "Proof B of the tower theorem, Proof B of the theorem on maximal subgroups, both proofs of the theorem on subgroups of every order and Exercises 7, 9 and 16 compute the order of a product HK."
+      },
+      {
+        "id": "grp.cosets.index-two-normal",
+        "reason": "The pair, the infinite dihedral group among the definition's examples, the examples of dihedral groups and of A_4, the false statements on the smallest prime and on normal subgroups of every order (A_3 normal in S_3), and Exercises 1, 7, 9, 16, 17 and 19 use that a subgroup of index 2 is normal."
+      },
+      {
+        "id": "grp.cosets.product-is-subgroup",
+        "reason": "Proof A of the theorem on chief factors, Proof B of the theorem on maximal subgroups, Proof B of the theorem on subgroups of every order and Exercise 19 use that a product of a subgroup with a normal subgroup is a subgroup."
+      },
+      {
+        "id": "grp.cosets.dedekind-law",
+        "reason": "The remark after the proofs of the theorem on maximal subgroups and Exercise 12 intersect a factorisation G = MX with a subgroup containing X."
+      },
+      {
+        "id": "grp.homs.quotient-universal-property",
+        "reason": "The closure theorem and Proof A of the theorem on chief factors pass from a homomorphism whose kernel contains a subgroup to a homomorphism out of the quotient."
+      },
+      {
+        "id": "grp.abelian.finite-subgroup-of-field-cyclic",
+        "reason": "The theorem on the derived subgroup and Exercise 12 use that the multiplicative group of a finite field is cyclic."
+      },
+      {
+        "id": "grp.pgroups.order-p-squared",
+        "reason": "The false statement on the smallest prime and Exercises 7 and 20 use that a group of order p^2 is abelian."
+      },
+      {
+        "id": "grp.sylow.conjugacy",
+        "reason": "Exercise 20 uses that the Sylow 3-subgroups of a group of order 12 are conjugate."
+      },
+      {
+        "id": "grp.sylow.order-pq",
+        "reason": "Exercise 19 uses that a group of order 15 is cyclic."
+      }
+    ],
+    "techniques": [
+      "tech.restrict-and-project-a-series",
+      "tech.pass-through-a-characteristic-subgroup",
+      "tech.lift-from-a-quotient",
+      "tech.induct-through-the-centre",
+      "tech.act-on-normal-subgroup-by-automorphisms",
+      "tech.work-in-a-quotient",
+      "tech.use-the-smallest-prime-divisor",
+      "tech.induct-on-the-order",
+      "tech.take-a-minimal-normal-subgroup",
+      "tech.supplement-a-maximal-subgroup",
+      "tech.multiply-by-a-normal-subgroup",
+      "tech.induct-along-a-series",
+      "tech.narrow-the-sylow-count",
+      "tech.build-normal-subgroups-from-classes",
+      "tech.search-the-small-groups-first",
+      "tech.realise-inside-a-concrete-group",
+      "tech.tabulate-and-guess",
+      "tech.ask-for-the-converse",
+      "tech.act-by-conjugation-on-subgroups",
+      "tech.take-a-minimal-counterexample",
+      "tech.map-into-a-product-by-components",
+      "tech.do-linear-algebra-over-fp",
+      "tech.build-a-semidirect-product",
+      "tech.count-elements-until-no-room",
+      "tech.drop-a-hypothesis"
+    ],
+    "connections": [
+      {
+        "from": "grp.solvable.supersolvable-chief-factors",
+        "rel": "contrasts-with",
+        "to": "grp.solvable.chief-factors-elementary-abelian",
+        "reason": "A finite group is solvable iff every chief factor is elementary abelian, and supersolvable iff every chief factor has prime order; A_4 and S_4, with the chief factor V_4, are solvable and not supersolvable."
+      },
+      {
+        "from": "grp.solvable.supersolvable-maximal-subgroups-prime-index",
+        "rel": "uses",
+        "to": "grp.solvable.maximal-subgroup-prime-power-index",
+        "reason": "Proof A reads the index of a maximal subgroup as the order of a minimal normal subgroup of a quotient, which that theorem gives, and supersolvability makes that order prime."
+      },
+      {
+        "from": "grp.solvable.supersolvable-subgroups-of-every-order",
+        "rel": "uses",
+        "to": "grp.solvable.schur-zassenhaus-abelian-case",
+        "reason": "Proof A needs, at each step, a complement of a normal subgroup of prime order p in a subgroup of order dp with p not dividing d."
+      },
+      {
+        "from": "grp.solvable.supersolvable-subgroups-of-every-order",
+        "rel": "contrasts-with",
+        "to": "grp.solvable.false-solvable-has-subgroup-of-every-order",
+        "reason": "A supersolvable group has a subgroup of every order dividing its order; a solvable group need not (A_4 has none of order 6), and Hall's theorem gives only the orders coprime to their index."
+      },
+      {
+        "from": "grp.solvable.huppert-converse",
+        "rel": "contrasts-with",
+        "to": "grp.solvable.false-prime-power-indices-imply-solvable",
+        "reason": "Prime index of every maximal subgroup forces supersolvability, while prime power index does not even force solvability (the simple group of order 168)."
+      },
+      {
+        "from": "grp.nilpotent.chief-factors-central",
+        "rel": "specialises",
+        "to": "grp.solvable.supersolvable-group",
+        "reason": "A central chief factor has prime order, so a finite nilpotent group, whose chief factors are all central, is supersolvable."
+      },
+      {
+        "from": "grp.solvable.supersolvable-derived-subgroup",
+        "rel": "illuminates",
+        "to": "grp.nilpotent.nilpotent-group",
+        "reason": "The series of the theorem, with each factor central in G' modulo the next term, is a central series of G', so the derived subgroup of a finite supersolvable group is nilpotent."
+      },
+      {
+        "from": "grp.solvable.false-subgroups-of-every-order-implies-supersolvable",
+        "rel": "illuminates",
+        "to": "grp.abelian.clt-groups",
+        "reason": "The groups with a subgroup of every order dividing their order lie strictly between the supersolvable and the solvable groups; S_4 and A_4 are the witnesses (Exercise 13)."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/supersolvable_groups.py"
+      ],
+      "attack": {
+        "date": "2026-12-05",
+        "objections": 9,
+        "open": 0,
+        "note": "two rounds: round 1 read the whole lesson, every unit, and raised 5 nits (no errors, gaps or unclear points), all accepted and fixed, part of one answered without change; round 2 examined the 4 units changed in round 1, every assumes reason, and re-derived in full the theorems on maximal subgroups, on subgroups of every order and on the derived subgroup, and raised 4 nits (no errors, gaps or unclear points), all accepted and fixed. The changes of round 2 (2 units and the assumes list) have not been re-examined."
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 125,
+      "last": 133,
+      "text": "# Supersolvable groups\n\nThroughout, $G$ is a group with identity $e$; the trivial subgroup is written $1$. Conjugation is written out as $gxg^{-1}$ and $gHg^{-1}$, and the commutator is $[a, b] = aba^{-1}b^{-1}$. Permutations compose right to left: $(\\sigma\\tau)(i) = \\sigma(\\tau(i))$. $D_n$ is the dihedral group of order $2n$, and $V_4$ is the subgroup of $A_4$ formed by $e$ and the three products of two disjoint transpositions.\n\nA **normal series** of $G$ is a finite chain $G = G_0 \\ge G_1 \\ge \\dots \\ge G_n = 1$ in which every $G_i$ is normal in $G$; its **factors** are the groups $G_i/G_{i+1}$. A **subnormal series** asks less: only that each $G_{i+1}$ be normal in $G_i$. A **chief series** of a finite group is a normal series $G = G_0 > G_1 > \\dots > G_n = 1$ without repeated terms that cannot be refined by inserting a further normal subgroup of $G$; its factors are the **chief factors** of $G$ ([[grp.series.chief-series]]). Equivalently, each $G_i/G_{i+1}$ is a minimal normal subgroup of $G/G_{i+1}$, since by the correspondence theorem ([[grp.homs.correspondence]]) the normal subgroups of $G/G_{i+1}$ inside $G_i/G_{i+1}$ are the $L/G_{i+1}$ with $L$ normal in $G$ and $G_{i+1} \\le L \\le G_i$.\n\n## Two cases first"
+    },
+    {
+      "first": 162,
+      "last": 163,
+      "text": "## Statements"
+    },
+    {
+      "first": 244,
+      "last": 245,
+      "text": "## Proofs"
+    },
+    {
+      "first": 446,
+      "last": 447,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 552,
+      "last": 553,
+      "text": "## Exercises"
+    },
+    {
+      "first": 979,
+      "last": 1061,
+      "text": "## Techniques in this lesson\n\n**[[tech.restrict-and-project-a-series]]: intersect a series with a subgroup, or take its image in a quotient.** Used in the proof of the closure theorem (parts 1 and 2), in Proof A of [[grp.solvable.supersolvable-chief-factors]] (restrict to $H$, then project modulo $K$), and in Exercise 10. Where else: [[grp.solvable.closure-properties.proof-restrict-project-and-splice-a-series]]; [[grp.series.series-on-subgroups-and-quotients]].\n\n**[[tech.pass-through-a-characteristic-subgroup]]: a subgroup unique of its kind inside a normal subgroup is normal.** Used in Proof A of the theorem on chief factors (the subgroup of prime order of a cyclic chief factor), in both proofs of the tower theorem (the subgroup of order $q$ of a section of order $pq$; the Sylow $p$-subgroup of $P_1$), and in Exercises 7 and 20. Where else: [[grp.solvable.abelian-minimal-normal-prime-exponent]]; [[grp.homs.characteristic-subgroup]].\n\n**[[tech.lift-from-a-quotient]]: solve the problem in $G/N$ and take preimages.** Used in part 4 of the closure theorem, in Proof A for $p$-groups, in both proofs of the theorem on subgroups of every order, in Step 2 of Proof B of the tower theorem, and in Exercise 5. Where else: [[grp.solvable.hall-existence.proof-minimal-normal-subgroup-and-schur-zassenhaus]]; [[grp.pgroups.subgroups-of-every-order]].\n\n**[[tech.induct-through-the-centre]]: pick a central subgroup of order $p$ in a $p$-group, induct on the quotient.** Proof A of [[grp.solvable.p-groups-supersolvable]]. Where else: [[grp.solvable.p-groups-solvable.proof-induct-through-the-centre]]; [[grp.pgroups.subgroups-of-every-order]].\n\n**[[tech.act-on-normal-subgroup-by-automorphisms]]: let $G$ act on a normal subgroup or a chief factor by conjugation and look at the image in its automorphism group.** The proof of [[grp.solvable.supersolvable-derived-subgroup]] (the image is in the abelian group of automorphisms of a cyclic group of order $p$) and Step 1 of Proof B of the tower theorem (a $p$-group acting on a group of order $r < p$). Where else: [[grp.homs.n-over-c]]; [[grp.sylow.order-pq]].\n\n**[[tech.work-in-a-quotient]]: replace $G$ by a section to make a problem smaller.** Proof A of the tower theorem works in the section $G_{i-1}/G_{i+1}$ of order $pq$. Where else: [[grp.solvable.maximal-subgroup-prime-power-index.proof-pass-to-the-core]]; [[grp.solvable.schur-zassenhaus.proof-reduce-to-abelian-by-frattini-argument]].\n\n**[[tech.use-the-smallest-prime-divisor]]: a subgroup of index the smallest prime is normal.** Proof A of the tower theorem, in a section of order $pq$; Proof B uses the mirror image, that a prime larger than $r$ cannot divide $r - 1$. Where else: [[grp.actions.smallest-prime-index]]; [[grp.sylow.order-pq]].\n\n**[[tech.induct-on-the-order]]: strong induction on $|G|$ through a smaller subgroup or quotient.** Both proofs of the theorem on subgroups of every order, Proof B of the tower theorem, and Exercise 14. Where else: [[grp.solvable.hall-existence]]; [[grp.solvable.schur-zassenhaus]].\n\n**[[tech.take-a-minimal-normal-subgroup]]: start the induction with a minimal normal subgroup, here of prime order.** Proof A of the theorem on subgroups of every order and Step 1 of Proof B of the tower theorem. Where else: [[grp.solvable.hall-existence.proof-minimal-normal-subgroup-and-schur-zassenhaus]]; [[grp.solvable.maximal-subgroup-prime-power-index.proof-induct-through-a-minimal-normal-subgroup]].\n\n**[[tech.supplement-a-maximal-subgroup]]: a maximal subgroup and a normal subgroup outside it generate $G$.** Proof B of [[grp.solvable.supersolvable-maximal-subgroups-prime-index]] and Exercise 9. Exercise 15 uses it only through [[grp.solvable.maximal-subgroup-complements-minimal-normal]], which it cites. Where else: [[grp.solvable.maximal-subgroup-complements-minimal-normal]]; [[grp.nilpotent.frattini-subgroup]].\n\n**[[tech.multiply-by-a-normal-subgroup]]: the product of a subgroup with a normal subgroup is a subgroup of known order.** Proof B of the theorem on subgroups of every order ($QL$) and Exercise 7 ($P\\langle t \\rangle$). Where else: [[grp.cosets.product-formula]]; [[grp.solvable.products-of-solvable-groups]].\n\n**[[tech.induct-along-a-series]]: carry a statement up a series one factor at a time.** Exercise 2(a), finite generation lifted up a normal series. Where else: [[grp.solvable.false-solvable-has-series-with-cyclic-factors]]; [[grp.solvable.derived-series-descends-fastest]].\n\n**[[tech.narrow-the-sylow-count]]** in Exercises 3, 7, 19 and 20; **[[tech.count-elements-until-no-room]]** in Exercises 19 and 20; **[[tech.act-by-conjugation-on-subgroups]]** in Exercise 14 (the number of Sylow subgroups as the index of a normaliser). Where else for all three: [[grp.sylow.order-pq]]; [[grp.sylow.order-pqr]]; [[grp.sylow.no-simple-below-60]].\n\n**[[tech.build-normal-subgroups-from-classes]]** in Exercise 4. Where else: [[grp.solvable.eg-minimal-normal-subgroups-of-s4-and-a4]].\n\n**[[tech.search-the-small-groups-first]]** in Exercises 6 and 20, and behind every witness among the false statements. **[[tech.drop-a-hypothesis]]** in the false statements: supersolvability dropped from the tower theorem ([[grp.solvable.false-largest-prime-sylow-normal-in-solvable-group]]), cyclicity of $N$ dropped from part 4 of the closure theorem ([[grp.solvable.false-supersolvable-closed-under-extensions]]), normality in $G$ dropped from the definition ([[grp.solvable.false-cyclic-subnormal-series-is-supersolvable]]). **[[tech.ask-for-the-converse]]** in Exercise 13 and in the false statements on subgroups of every order, on minimal normal subgroups and on the derived subgroup. Where else: [[grp.zoo.a4]]; [[grp.solvable.hall-converse]]; [[grp.abelian.converse-of-lagrange]].\n\n**[[tech.realise-inside-a-concrete-group]]** in Exercises 11 and 12 (matrices over $\\mathbb{F}_3$, affine maps of a finite field); **[[tech.build-a-semidirect-product]]** and **[[tech.do-linear-algebra-over-fp]]** in Exercises 16 and 18 (a vector space extended by a group of matrices, and its invariant lines). **[[tech.tabulate-and-guess]]** in Exercise 12. Where else: [[grp.solvable.eg-triangular-matrices-2x2]]; [[grp.solvable.minimal-normal-irreducible-action]].\n\n**[[tech.take-a-minimal-counterexample]]** and **[[tech.map-into-a-product-by-components]]** in Exercise 15. Where else: [[grp.solvable.hall-converse.proof-minimal-counterexample-from-burnside]]; [[grp.solvable.order-below-60-solvable.proof-minimal-counterexample-is-simple]].\n\nExercises 1, 8 and 17 use no registered technique; each says what it does in place of one.\n\n## Connections\n\n- **What the lesson uses.** Chief series and the existence of chief series through a given normal subgroup ([[grp.series.chief-series]], [[grp.series.chief-series-exists]]), with the Jordan–Hölder theorem for chief series in one proof ([[grp.series.chief-jordan-holder]]). The structure of cyclic groups and of their automorphisms ([[grp.foundations.subgroups-of-cyclic]], [[grp.homs.aut-of-cyclic]]). From earlier lessons of this cluster: the abelian quotient criterion, the theorem on maximal subgroups of solvable groups ([[grp.solvable.maximal-subgroup-prime-power-index]]) and the abelian case of the Schur–Zassenhaus theorem ([[grp.solvable.schur-zassenhaus-abelian-case]]).\n- **What it sharpens.** Each main theorem sharpens one of lesson 6 by a single word: chief factors of prime order instead of elementary abelian ([[grp.solvable.chief-factors-elementary-abelian]]), maximal subgroups of prime index instead of prime power index ([[grp.solvable.maximal-subgroup-prime-power-index]]); and the theorem on $p$-groups sharpens [[grp.solvable.p-groups-solvable]] from a subnormal to a normal series. Lesson 8 gave a solvable group subgroups of the orders coprime to their index ([[grp.solvable.hall-existence]]); here a supersolvable group gets subgroups of every order. $A_4$ and $S_4$ separate the classes throughout.\n- **What it is easily confused with.** Normal against subnormal series; largest against smallest prime in the tower; subgroups against normal subgroups of every order; \"minimal normal subgroups of prime order\" in $G$ against \"every chief factor of prime order\". Each is a false statement above.\n- **Nilpotent groups.** The theorem on the derived subgroup says that $G'$ has a series of subgroups, each factor central in what lies above it: that is, $G'$ is nilpotent ([[grp.nilpotent.nilpotent-group]]), which cluster grp.nilpotent will make precise. In the other direction, a finite nilpotent group has all its chief factors central, hence of prime order, so it is supersolvable ([[grp.nilpotent.chief-factors-central]]); $S_3$ is supersolvable and not nilpotent. So for finite groups: nilpotent $\\Rightarrow$ supersolvable $\\Rightarrow$ solvable, both strict. Proof B for $p$-groups is the first instance of the nilpotent criterion. The theorem on the derived subgroup has no converse: $A_4$ has an abelian, hence nilpotent, derived subgroup and is not supersolvable ([[grp.solvable.false-converse-of-derived-subgroup-theorem]]).\n- **What is left open.** Huppert's converse ([[grp.solvable.huppert-converse]]) is proved here only up to the theorem that $G/\\Phi(G)$ supersolvable implies $G$ supersolvable, which involves the Frattini subgroup of cluster grp.nilpotent. The implication \"subgroups of every order $\\Rightarrow$ solvable\" (Exercise 13) rests on Hall's converse and so on Burnside's theorem. The groups with subgroups of every order are discussed in [[grp.abelian.clt-groups]], with $S_4$ as [[grp.abelian.eg-s4-is-clt]].\n- **What else was looked for.** The class of finite supersolvable groups is closed under subgroups, quotients and finite direct products, but not under extensions, and not under products of normal subgroups (Exercise 16), unlike the solvable groups ([[grp.solvable.products-of-solvable-groups]]). No connection outside group theory was looked for.\n\n## Check record\n\n**Attack, round 1 (2026-12-05).** A second agent, given only this lesson file, read the whole lesson, every unit: the front matter, the pair, the definition and all seven theorem statements, every proof (including the second proof of part 2 of the closure theorem and the extension of Proof B on maximal subgroups to infinite groups), the three examples, the nine false statements, Exercises 1 to 20, the techniques and the connections. It re-derived every proof and solution and re-checked the concrete claims by its own brute-force computation on permutation groups. It found no false statement and no unfillable gap, and raised five nits. So every unit is now marked `attacked`; the units the script covers keep `script`.\n\n1. *Nit, Proof A on maximal subgroups and the `assumes` reason for [[grp.solvable.maximal-subgroup-prime-power-index]].* The proof says *every* minimal normal subgroup of $G/K$ has order $[G:M]$, while the `assumes` reason described the cited fact as the order of *a* minimal normal subgroup. **Accepted, fixed in the front matter.** The cited theorem, as stated in lesson 6, does say \"every minimal normal subgroup of $G/K$ has order $[G:M]$\", so the proof cites it correctly; the `assumes` reason was the inexact one and now matches the theorem. The proof text is unchanged.\n2. *Nit, [[grp.solvable.eg-a4-not-supersolvable]].* The heading called $A_4$ *the* smallest group that is not supersolvable, a uniqueness the lesson does not prove (Exercise 7 leaves the classification of groups of order $12$ aside). **Accepted, fixed.** The heading now says that no group of smaller order fails to be supersolvable, which is what the unit proves.\n3. *Nit, Exercise 13.* \"(S) $\\Rightarrow$ (R) follows from either chain\" was unclear: only one chain is displayed, and going through (L) rests on Burnside's theorem. **Accepted, fixed.** The sentence now says that composing (S) $\\Rightarrow$ (L) $\\Rightarrow$ (R) rests on Burnside's theorem and that part 5 of the closure theorem gives (S) $\\Rightarrow$ (R) directly.\n4. *Nit, Exercise 5(b).* The forward direction of \"supersolvable iff $G/Z(G)$ supersolvable and $Z(G)$ finitely generated\" cited only Exercise 2(a) and part 1 of the closure theorem, which give only that $Z(G)$ is finitely generated. **Accepted, fixed.** The solution now cites part 2 for $G/Z(G)$ and part 1 with Exercise 2(a) for $Z(G)$.\n5. *Nit, the `assumes` list.* (i) The reason for [[grp.cosets.index-two-normal]] named Exercise 20, which does not use it, and omitted units that do. **Accepted, fixed.** Re-checked by searching the text for every index-$2$ step: the pair, the dihedral example, the example of $A_4$, and Exercises 1, 7, 16 and 19; the reason now lists these (round 2 found further units that use the fact; see objection 6). (ii) Four ids from other clusters are cited in the text without an `assumes` entry. **Accepted for one, answered for three.** [[grp.sylow.order-p2q]] appears in a remark at the end of the solution of Exercise 3(c); the verdict rests only on the witness $A_4$, so the remark is now labelled as an aside not used in the answer. The other three are not added: section 4 of the format says `assumes` lists what the lesson's default route takes as known, and none of them is a step of any proof or solution. [[grp.pgroups.subgroups-of-every-order]] appears in a \"why it is tempting\" line and in \"where else\" lists; [[grp.series.schreier-refinement]] in the paragraph comparing the two proofs on chief factors; [[grp.nilpotent.frattini-subgroup]] only names $\\Phi(G)$ when the Huppert unit and Exercise 15 say what is missing from the proof of Huppert's converse, which is stated and not proved.\n\nCounts for round 1: error 0, gap 0, unclear 0, nit 5; accepted and fixed 5 (objection 5 partly answered without change, as above), rejected 0, disputed 0. Open: 0.\n\n*Units whose text changed in round 1:* [[grp.solvable.eg-a4-not-supersolvable]] (heading), [[x.grp.solvable.supersolvable-groups.03]] (the aside in (c)), [[x.grp.solvable.supersolvable-groups.05]] (citation in (b)), [[x.grp.solvable.supersolvable-groups.13]] (the sentence on (S) $\\Rightarrow$ (R)). The front matter `assumes` reasons for [[grp.solvable.maximal-subgroup-prime-power-index]] and [[grp.cosets.index-two-normal]] also changed. No concrete claim checked by the script changed, so the script is unchanged. Round 2 re-examined these four units.\n\n**Attack, round 2 (2026-12-05).** A fresh agent, given only this lesson file, examined the four units whose text changed in round 1, re-checked the two `assumes` reasons changed in round 1 and cross-checked every other `assumes` reason against the units whose text cites that id. Because the lesson is marked hard, it also re-derived in full [[grp.solvable.supersolvable-maximal-subgroups-prime-index]] (both proofs, and the extension of Proof B to infinite groups), [[grp.solvable.supersolvable-subgroups-of-every-order]] (both proofs) and [[grp.solvable.supersolvable-derived-subgroup]] (both parts of the proof, the coordinate remark, and the claim in Connections that the series is a central series of $G'$). It found no error and no gap in any of these, and raised four nits.\n\n6. *Nit, the `assumes` reason for [[grp.cosets.index-two-normal]].* Round 1 said the reason listed exactly the units with an index-$2$ step, but more units use the fact: the infinite dihedral group among the definition's examples, and the series $S_3 > A_3 > 1$ in [[grp.solvable.false-sylow-for-smallest-prime-is-normal]] (where \"$A_3$ is normal\" had no reason), in Exercise 17 and in Exercise 9. **Accepted, fixed.** Re-checked by searching for every place an index-$2$ subgroup is taken as normal, including every use of $A_3 \\trianglelefteq S_3$; the reason now also names the definition's examples, the false statements on the smallest prime and on normal subgroups of every order (whose witness lists $A_3$ among the normal subgroups of $S_3$), and Exercises 9 and 17. In the false statement on the smallest prime the text now gives the reason, index $2$, with the citation.\n7. *Nit, other `assumes` reasons omit units that cite the id.* **Accepted, fixed.** Each reason was extended after finding each citation in the text: [[grp.cosets.product-formula]] now names Proof B of the tower theorem, both proofs on subgroups of every order and Exercise 9 (line F); [[grp.homs.first-isomorphism]] the proof on the derived subgroup and Exercise 10; [[grp.foundations.subgroups-of-cyclic]] the proof on the derived subgroup and Proof A on chief factors; [[grp.homs.characteristic-subgroup]] Exercises 7 and 20; [[grp.solvable.abelian-quotient-criterion]] Exercise 11, [[grp.solvable.false-converse-of-derived-subgroup-theorem]] and the normality of $G'$ in part 2 of the proof on the derived subgroup; [[grp.series.chief-series-exists]] the step (d) $\\Rightarrow$ (a) of Proof B on chief factors, the second proof of part 2 of the closure theorem and the minimal normal subgroup in Proof A on chief factors; [[grp.sylow.normal-iff-unique]] the pair and the false statement on the smallest prime. No proof text changed.\n8. *Nit, [[grp.solvable.supersolvable-derived-subgroup.proof-automorphisms-of-a-group-of-prime-order]].* Part 2 cites [[grp.solvable.commutator-trivial-iff-commute]], a step on the default route, and that id had no `assumes` entry. **Accepted, fixed in the front matter.** The id is added to `assumes` (it is a theorem of lesson 1 of this cluster), with the reason that part 2 reads $[x, y] \\in D_{i+1}$ as $x$ and $y$ commuting modulo $D_{i+1}$. The proof text is unchanged.\n9. *Nit, the same proof, the coordinate remark.* It wrote the image of a commutator as $k(g)k(h)k(g)^{-1}k(h)^{-1}$, with $h$ an arbitrary element of $G$, while in the theorem and the proof $h$ always lies in $H$. **Accepted, fixed.** The remark now speaks of a commutator $[g, g']$ of $G$ and its image $k(g)k(g')k(g)^{-1}k(g')^{-1} = 1$.\n\nCounts for round 2: error 0, gap 0, unclear 0, nit 4; accepted and fixed 4, rejected 0, disputed 0. Open: 0. Over both rounds: 9 objections, all nits, all accepted and fixed (part of objection 5 answered without change); open 0.\n\n*Units whose text changed in round 2:* [[grp.solvable.false-sylow-for-smallest-prime-is-normal]] (the reason why $A_3$ is normal) and [[grp.solvable.supersolvable-derived-subgroup.proof-automorphisms-of-a-group-of-prime-order]] (the coordinate remark). The front matter `assumes` also changed: the reasons for [[grp.cosets.index-two-normal]], [[grp.cosets.product-formula]], [[grp.homs.first-isomorphism]], [[grp.foundations.subgroups-of-cyclic]], [[grp.homs.characteristic-subgroup]], [[grp.solvable.abelian-quotient-criterion]], [[grp.series.chief-series-exists]] and [[grp.sylow.normal-iff-unique]], and the new entry [[grp.solvable.commutator-trivial-iff-commute]]. No concrete claim checked by the script changed, so the script is unchanged. These changes have not been re-examined by an attacker; this was the last round.\n\n**Script.** `checks/supersolvable_groups.py` tests supersolvability straight from the definition, by brute force over multiplication tables: it lists all normal subgroups of a group (all products of normal closures of single elements) and searches for a chain of them from $1$ to $G$ with cyclic steps; it lists all chief series as maximal chains of normal subgroups, and all subgroups of a small group by closing under one more element. Permutations compose right to left.\n\nIt asserts the concrete claims of the units marked `script`:\n\n- *The pair.* The two chains of $D_6$, the normality of their terms and their step sizes; that $\\langle r^3 \\rangle$ is the centre; that $\\langle s, r^3 \\rangle$ is a Sylow $2$-subgroup and its conjugate by $r$ is the different subgroup $\\langle r^2 s, r^3 \\rangle$; for the group of order $21$, the translations $T$, the seven distinct point stabilisers of order $3$, its seven Sylow $3$-subgroups and its normal subgroups $1, T, G$; the normal subgroups of $A_4$ and that $A_4$ is not supersolvable.\n- *The examples.* For $D_n$ with $n = 3, \\dots, 15$: every subgroup of the rotations is normal, $D_n$ is supersolvable, and the Sylow subgroup for the largest prime is unique (the general argument is checked on these instances only); the three Sylow $2$-subgroups of $S_3$. For $A_4$: its only minimal normal subgroup $V_4$, its subgroup orders, that its proper subgroups are abelian, its five maximal subgroups, its four Sylow $3$-subgroups, and that every group of order less than $12$ in the standard list is supersolvable. For $S_4$: a subgroup of each order, the four named subgroups, its $30$ subgroups, its normal subgroups, its eight maximal subgroups and its only chief series $S_4 > A_4 > V_4 > 1$.\n- *The false statements.* Each witness: $A_4$ with $V_4$, and that $\\langle (1\\,2)(3\\,4) \\rangle$ is normal in $V_4$ and not in $A_4$; the subnormal series of $A_4$ with cyclic factors; $S_4$ and $C_2 \\times A_4$ with subgroups of every order, and $SL_2(\\mathbb{F}_3)$ with none of order $12$; the Sylow and normal subgroups of $S_3$; for $SL_2(\\mathbb{F}_3)$, its normal subgroups, its only minimal normal subgroup $\\lbrace \\pm I \\rbrace$ (the centre), that the normal subgroup of order $8$ is non-abelian with $-I$ its only element of order $2$, and its only chief series; for $A_4$, that $A_4' = V_4$, that $V_4$ centralises both chief factors, and that an element of order $3$ permutes the three involutions of $V_4$ cyclically; the four Sylow $3$-subgroups of $A_4$ and of $S_4$.\n- *The exercises.* The answers to Exercises 1, 4, 6, 13 and 17 and every concrete claim in their solutions (for Exercise 17 the number of subgroups of each order); the witness of Exercise 3(c) and instances of (a) and (b); for Exercise 11 the order of $G$, that $U$ is non-abelian of order $27$, that $G' = U$, the products $XY$, $YX$ and $X^aY^b$, the commutators $[X, D] = X^2$ and $[X, Y] = Z$, the conjugates of $X$, $Y$, $Z$ named in the text, the normal series with factor orders $2, 3, 3, 3$, and that $G$ is supersolvable; for Exercise 12 the cases $q = 2, 3, 5, 7, 11, 13$ and $q = 4, 8, 9$, that for $q = 4, 8, 9$ the translations are a minimal normal subgroup and the stabiliser of $0$ is maximal of index $q$, that $\\mathrm{AGL}_1(\\mathbb{F}_4)$ acts on the four field elements by even permutations, and one instance ($q = 9$, $A = \\mathbb{F}_3^{\\times}$) of the remark on $T \\rtimes A$; for Exercise 16 the order of $G$, the relations of $i$ and $j$, the eigenvectors used, that $A$ and $B$ are normal of order $100$ and supersolvable, that $AB = G$, that $V$ is a minimal normal subgroup and that $G$ is not supersolvable; for Exercise 18 that $S_3 \\times S_3$ is supersolvable and the group of order $36$ is not, with its minimal normal subgroup of order $9$, and that $x^2 + 1$ has no root modulo $3$.\n\nThe lists of groups of order less than $12$, of order $12$ (five groups), of order $30$ (four groups) and of a few orders from $14$ to $22$ are the standard ones, taken from the classification of small groups and not re-derived by the script. The general arguments in the text (the example of $A_4$, Exercises 3, 7, 19 and 20) do not depend on those lists; the script checks them on the listed groups as instances only, so Exercises 7, 19 and 20 are not marked `script`. Nor are the definition, whose examples include infinite groups, every theorem and proof, and Exercises 2, 5, 8, 9, 10, 14 and 15, which are general arguments; these units are marked `attacked` only. As sanity checks with no unit of their own, the script also tests on $35$ groups the statements of the theorems on chief factors, on the derived subgroup (both parts, and that $G$ modulo the centraliser of each chief factor is cyclic of order dividing $p - 1$), on the tower, on maximal subgroups and on subgroups of every order, and that all chief series of each group have the same factor orders; these instances do not make the general statements `script`."
+    }
+  ],
+  "units": [
+    "grp.solvable.pair-normal-chains-in-d6-and-c7-c3",
+    "grp.solvable.supersolvable-group",
+    "grp.solvable.supersolvable-chief-factors",
+    "grp.solvable.supersolvable-closure",
+    "grp.solvable.p-groups-supersolvable",
+    "grp.solvable.supersolvable-derived-subgroup",
+    "grp.solvable.supersolvable-sylow-tower",
+    "grp.solvable.supersolvable-maximal-subgroups-prime-index",
+    "grp.solvable.huppert-converse",
+    "grp.solvable.supersolvable-subgroups-of-every-order",
+    "grp.solvable.supersolvable-chief-factors.proof-restrict-and-project",
+    "grp.solvable.supersolvable-chief-factors.proof-refine-and-compare",
+    "grp.solvable.supersolvable-closure.proof-restrict-and-project-a-series",
+    "grp.solvable.p-groups-supersolvable.proof-induct-through-the-centre",
+    "grp.solvable.p-groups-supersolvable.proof-minimal-normal-subgroups-are-central",
+    "grp.solvable.supersolvable-derived-subgroup.proof-automorphisms-of-a-group-of-prime-order",
+    "grp.solvable.supersolvable-sylow-tower.proof-swap-neighbouring-factors",
+    "grp.solvable.supersolvable-sylow-tower.proof-induct-from-the-largest-prime",
+    "grp.solvable.supersolvable-maximal-subgroups-prime-index.proof-index-of-a-chief-factor",
+    "grp.solvable.supersolvable-maximal-subgroups-prime-index.proof-supplement-by-a-term-of-the-series",
+    "grp.solvable.supersolvable-subgroups-of-every-order.proof-normal-subgroup-of-prime-order-and-schur-zassenhaus",
+    "grp.solvable.supersolvable-subgroups-of-every-order.proof-sylow-tower-and-a-complement",
+    "grp.solvable.eg-dihedral-groups-supersolvable",
+    "grp.solvable.eg-a4-not-supersolvable",
+    "grp.solvable.eg-s4-has-subgroups-of-every-order",
+    "grp.solvable.false-supersolvable-closed-under-extensions",
+    "grp.solvable.false-cyclic-subnormal-series-is-supersolvable",
+    "grp.solvable.false-subgroups-of-every-order-implies-supersolvable",
+    "grp.solvable.false-sylow-for-smallest-prime-is-normal",
+    "grp.solvable.false-minimal-normal-prime-order-implies-supersolvable",
+    "grp.solvable.false-supersolvable-has-normal-subgroup-of-every-order",
+    "grp.solvable.false-converse-of-derived-subgroup-theorem",
+    "grp.solvable.false-largest-prime-sylow-normal-in-solvable-group",
+    "x.grp.solvable.supersolvable-groups.01",
+    "x.grp.solvable.supersolvable-groups.02",
+    "x.grp.solvable.supersolvable-groups.03",
+    "x.grp.solvable.supersolvable-groups.04",
+    "x.grp.solvable.supersolvable-groups.05",
+    "x.grp.solvable.supersolvable-groups.06",
+    "x.grp.solvable.supersolvable-groups.07",
+    "x.grp.solvable.supersolvable-groups.08",
+    "x.grp.solvable.supersolvable-groups.09",
+    "x.grp.solvable.supersolvable-groups.10",
+    "x.grp.solvable.supersolvable-groups.11",
+    "x.grp.solvable.supersolvable-groups.12",
+    "x.grp.solvable.supersolvable-groups.13",
+    "x.grp.solvable.supersolvable-groups.14",
+    "x.grp.solvable.supersolvable-groups.15",
+    "x.grp.solvable.supersolvable-groups.16",
+    "x.grp.solvable.supersolvable-groups.17",
+    "x.grp.solvable.supersolvable-groups.18",
+    "x.grp.solvable.supersolvable-groups.19",
+    "x.grp.solvable.supersolvable-groups.20"
+  ]
+}

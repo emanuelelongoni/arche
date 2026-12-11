@@ -1,0 +1,17 @@
+id: grp.linear.false-pgl2-f9-is-s6.witness
+kind: witness
+cluster: linear
+status: draft
+body: |-
+  The map $z \mapsto (1 + i)z$ of $PGL_2(\mathbb{F}_9)$ has order $8$, because $1 + i$ has order $8$ in $\mathbb{F}_9^\ast$: $(1 + i)^2 = -i$ and $(1+i)^4 = -1$. The map $z \mapsto (1 + i)/(z + 1)$ has order $10$. In $S_6$ the order of an element is the least common multiple of a partition of $6$, one of $1, 2, 3, 4, 5, 6$ ([[grp.permutations.order-from-cycle-type]]).
+
+  *The failing step.* A group is not determined by a subgroup of index $2$ and its isomorphism type. There are four groups of order $720$ containing a copy of $A_6$ in [[grp.linear.eg-three-groups-of-order-720]], pairwise not isomorphic. For $A_5$ the corresponding list is shorter, which is why the pattern held for $q = 5$ (Exercise 9 and [[grp.zoo.a5-automorphisms]]).
+source:
+  path: lessons/groups/linear/11-exceptional-isomorphisms.md
+  first: 760
+  last: 768
+refutes: grp.linear.false-pgl2-f9-is-s6
+references:
+- grp.linear.eg-three-groups-of-order-720
+- grp.permutations.order-from-cycle-type
+- grp.zoo.a5-automorphisms

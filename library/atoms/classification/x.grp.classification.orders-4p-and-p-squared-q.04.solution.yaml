@@ -1,0 +1,53 @@
+id: x.grp.classification.orders-4p-and-p-squared-q.04.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **Answer.** (a) $D_{10}$, $\mathrm{Dic}_5$, $F_{20}$ have $8$, $8$, $5$ classes, so the number of classes does not tell $D_{10}$ from $\mathrm{Dic}_5$. (b) The order of the centre ($2$, $2$, $1$) and whether a Sylow $2$-subgroup is cyclic (no, yes, yes). (c) No; the order of the centre ($1$, $3$, $1$ for $D_9$, $S_3 \times C_3$, $\mathrm{Dih}(C_3 \times C_3)$) and whether there is an element of order $9$ (yes, no, no) together do.
+
+  *(a)* An element of the centre is a class by itself, and two elements in one class have the same order.
+
+  - $D_{10}$, with $r$ of order $10$: the centre is $\lbrace e, r^5 \rbrace$, two classes. A rotation $r^k$ is conjugate to $r^{-k}$ and to nothing else, since conjugating by a rotation fixes it and conjugating by any reflection $r^m s$ sends it to $r^{-k}$; so the other eight rotations form the four classes $\lbrace r^k, r^{-k} \rbrace$, $k = 1, 2, 3, 4$. For the reflections, $r (r^k s) r^{-1} = r^{k+2} s$ and $s (r^k s) s^{-1} = r^{-k} s$, so conjugation keeps the parity of $k$ and, through powers of $r$, joins all $k$ of one parity: two classes of five. Total $2 + 4 + 2 = 8$.
+  - $\mathrm{Dic}_5$: the same count works. The centre $\lbrace e, x^5 \rbrace$ gives two classes, the other powers of $x$ the four classes $\lbrace x^k, x^{-k} \rbrace$ (conjugating by a power of $x$ fixes $x^k$, and by any $x^m y$ sends it to $x^{-k}$), and $x (x^k y) x^{-1} = x^{k+1} \cdot x y = x^{k+2} y$ (as $y x^{-1} = x y$), while $y (x^k y) y^{-1} = x^{-k} y$, so the ten elements $x^k y$ fall into two classes of five, by the parity of $k$. Total $8$.
+  - $F_{20}$, with $b a b^{-1} = a^2$: conjugating by $b$ sends $a^k$ to $a^{2k}$, and $2$ generates the units modulo $5$, so the four elements $a^k$, $k \ne 0$, are one class. The relation $b^j a^{-1} = a^{-2^j} b^j$ gives $a (a^k b^j) a^{-1} = a^{k + 1 - 2^j} b^j$; for $j = 1, 2, 3$, $1 - 2^j \not\equiv 0 \pmod 5$, so conjugating by powers of $a$ runs through all five $a^k b^j$ with that $j$. Elements with different $j$ are not conjugate, since $G/\langle a \rangle$ is abelian and conjugation keeps the coset $b^j \langle a \rangle$. Classes: $\lbrace e \rbrace$, the four $a^k$, and the three cosets of $\langle a \rangle$ other than $\langle a \rangle$ itself: $5$ classes. As a check, $1 + 4 + 5 + 5 + 5 = 20$.
+
+  *(b)* The centre has order $2$ in $D_{10}$ and $\mathrm{Dic}_5$ and $1$ in $F_{20}$ (the proof of [[grp.classification.order-4p-distinct]]), and a Sylow $2$-subgroup is $V_4$ in $D_{10}$, which has no element of order $4$, and cyclic in the other two.
+
+  *(c)* The element orders of the three groups are, for orders $1, 2, 3, 6, 9$:
+
+  - $D_9$: $1, 9, 2, 0, 6$ (rotations $r^k$ of order $3$ or $9$, nine reflections);
+  - $S_3 \times C_3$: $1, 3, 8, 6, 0$ (a pair $(\sigma, c)$ has order the least common multiple of the orders);
+  - $\mathrm{Dih}(C_3 \times C_3)$: $1, 9, 8, 0, 0$ (eight elements of order $3$ in $C_3 \times C_3$, nine involutions outside).
+
+  For each $d$ two of the three counts agree: $d = 2$ gives $9, 3, 9$; $d = 3$ gives $2, 8, 8$; $d = 6$ gives $0, 6, 0$; $d = 9$ gives $6, 0, 0$. So no single count separates them, though the whole list does. The centres have orders $1$, $3$, $1$ (proof of [[grp.classification.order-18]]), and an element of order $9$ exists only in $D_9$.
+source:
+  path: lessons/groups/classification/08-orders-4p-and-p-squared-q.md
+  first: 624
+  last: 653
+solves: x.grp.classification.orders-4p-and-p-squared-q.04
+techniques:
+- atom: tech.act-by-conjugation-on-elements
+  citation: '[[tech.act-by-conjugation-on-elements]] in (a); [[tech.distinguish-by-an-invariant]] and
+    [[tech.count-elements-by-order]] in (b) and (c).'
+- atom: tech.count-elements-by-order
+  citation: '[[tech.act-by-conjugation-on-elements]] in (a); [[tech.distinguish-by-an-invariant]] and
+    [[tech.count-elements-by-order]] in (b) and (c).'
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.act-by-conjugation-on-elements]] in (a); [[tech.distinguish-by-an-invariant]] and
+    [[tech.count-elements-by-order]] in (b) and (c).'
+references:
+- grp.classification.order-12-five-distinct
+- grp.classification.order-18
+- grp.classification.order-4p-distinct
+- grp.classification.order-statistics-complete-up-to-15
+- tech.act-by-conjugation-on-elements
+- tech.count-elements-by-order
+- tech.distinguish-by-an-invariant
+- x.grp.classification.five-groups-of-order-12.05
+annotations:
+  technique_note:
+  - '[[tech.act-by-conjugation-on-elements]] in (a); [[tech.distinguish-by-an-invariant]] and [[tech.count-elements-by-order]]
+    in (b) and (c).'
+  related_uses:
+  - The same comparison of invariants proves [[grp.classification.order-12-five-distinct]] and [[grp.classification.order-statistics-complete-up-to-15]];
+    conjugacy classes are counted to tell groups apart in [[x.grp.classification.five-groups-of-order-12.05]].

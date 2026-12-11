@@ -1,0 +1,14 @@
+id: grp.permutations.false-any-n-minus-one-transpositions.witness
+kind: witness
+cluster: permutations
+status: draft
+body: |-
+  $(1\,2)$, $(1\,3)$, $(2\,3)$ in $S_4$: all three fix $4$, so they generate a subgroup of permutations fixing $4$, a copy of $S_3$ of order $6$. For $n = 2$ the only transposition generates, and for $n = 3$ any two distinct transpositions share a point, so their graph is connected; $n = 4$ is the smallest case.
+
+  *Where the argument fails.* Generating depends on the graph being connected, not on the number of edges. $n - 1$ edges are needed for connectedness, but they suffice only when they form no cycle; here three edges close a triangle and leave the point $4$ alone.
+source:
+  path: lessons/groups/permutations/04-generators-of-sn.md
+  first: 421
+  last: 429
+refutes: grp.permutations.false-any-n-minus-one-transpositions
+references: []

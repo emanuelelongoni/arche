@@ -1,0 +1,58 @@
+id: grp.free.free-product-normal-form.proof-diamond-lemma
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof B of statements 1 and 2 of the normal form theorem: two steps can always be rejoined.**
+
+  *Idea.* The steps (D) and (M) form a rewriting system in which every chain of steps stops. If two different steps are possible on one sequence, the two results can be brought together again: at once when the steps touch different letters, and by the laws of one factor when they overlap. The confluence lemma then gives one reduced form, and associativity of the product follows because both bracketings of $u \cdot v \cdot w$ are the reduced form of the one sequence $uvw$.
+
+  *Termination.* Each step shortens a sequence by exactly one letter, so there is no infinite chain of steps: the system is terminating in the sense of [[grp.free.rewriting-system]]. Its irreducible elements are the reduced sequences, by definition.
+
+  *Local confluence.* Let $w \to u_1$ and $w \to u_2$ be two steps. Call the *site* of a step the position of the identity letter it deletes, for (D), or the two neighbouring positions it merges, for (M). A step is determined by its kind and its site.
+
+  - *The sites are disjoint.* Then $w = p\, \alpha\, q\, \beta\, r$, where $\alpha$ and $\beta$ are the letters at the two sites, and the steps replace $\alpha$ by $\alpha'$ and $\beta$ by $\beta'$ (each of $\alpha'$, $\beta'$ is empty or one letter). So $u_1 = p\, \alpha'\, q\, \beta\, r$ and $u_2 = p\, \alpha\, q\, \beta'\, r$, and one further step on each gives the common sequence $p\, \alpha'\, q\, \beta'\, r$.
+  - *A deletion inside a merge.* The site of the (M) step is two neighbours $(i, g), (i, h)$ and the (D) step deletes one of them. If $g = e$ is deleted, the results are $(i, h)$ in place of the two letters, from (D), and $(i, eh) = (i, h)$, from (M). If $h = e$ is deleted, they are $(i, g)$ and $(i, ge) = (i, g)$. In both cases $u_1 = u_2$, by the identity law of $G_i$.
+  - *Two merges sharing one letter.* Then three neighbouring letters $(i, g), (i, h), (i, k)$ belong to one factor, and the results contain $(i, gh), (i, k)$ and $(i, g), (i, hk)$ in their place. One more (M) step on each gives $(i, (gh)k)$ and $(i, g(hk))$, which are the same letter by the associative law of $G_i$.
+  - *The same site.* Two (D) steps at one position are the same step, and so are two (M) steps at the same two positions; then $u_1 = u_2$.
+
+  Two sites that are not disjoint share a position, and the cases above list every way that can happen: a one-position site and a two-position site containing it; two two-position sites sharing one position; equal sites. (A merge may produce an identity letter, when $gh = e$. That is not an overlap: it only means that a (D) step is possible afterwards.) So the system is locally confluent.
+
+  *Statement 1.* By the confluence lemma [[grp.free.confluence-lemma]], every sequence has exactly one irreducible form, which is statement 1.
+
+  *Statement 2.* If $p \to^\ast p'$ then $p\,q \to^\ast p'\,q$ and $q\,p \to^\ast q\,p'$, since a step on a subword is a step on the word. So $\rho(p)\, q$ is reached from $pq$ by steps, and then $\rho(\rho(p)\, q)$ is a reduced sequence reached from $pq$; by statement 1,
+
+  $$\rho(\rho(p)\, q) = \rho(pq), \qquad \text{and likewise} \qquad \rho(p\, \rho(q)) = \rho(pq) . \qquad (\ast)$$
+
+  For reduced $u, v, w$ this gives $(u \cdot v) \cdot w = \rho(\rho(uv)\, w) = \rho(uvw) = \rho(u\, \rho(vw)) = u \cdot (v \cdot w)$. The empty sequence is an identity because $\rho([\,]\,u) = \rho(u) = u$ for reduced $u$. For a reduced $u = [a_1, \dots, a_k]$ with $a_m = (i_m, g_m)$, the sequence $u\,u^{-1}$ has the neighbours $(i_k, g_k), (i_k, g_k^{-1})$ in the middle; merging them gives $(i_k, e)$, deleting it brings $(i_{k-1}, g_{k-1})$ next to $(i_{k-1}, g_{k-1}^{-1})$, and so on: after $2k$ steps the empty sequence is reached. So $u \cdot u^{-1} = [\,]$, and in the same way $u^{-1} \cdot u = [\,]$. Hence the reduced sequences form a group.
+
+  For $g, h \in G_i$: $\iota_i(g) = \rho([(i, g)])$ whether or not $g = e$, so by $(\ast)$ twice and one (M) step, $\iota_i(g) \cdot \iota_i(h) = \rho([(i, g), (i, h)]) = \rho([(i, gh)]) = \iota_i(gh)$. So $\iota_i$ is a homomorphism, injective as in Proof A. For a reduced $r = [a_1, \dots, a_k]$, repeated use of $(\ast)$ gives $\iota_{i_1}(g_1) \cdots \iota_{i_k}(g_k) = \rho([a_1, \dots, a_k]) = r$. The last claim of statement 2 is proved as in Proof A. $\blacksquare$
+source:
+  path: lessons/groups/free/11-free-products.md
+  first: 274
+  last: 306
+cited_uses:
+- atom: grp.free.confluence-lemma
+  citation: '[[grp.free.rewriting-system]], [[grp.free.confluence-lemma]]; the identity and associative
+    laws of each $G_i$.'
+- atom: grp.free.rewriting-system
+  citation: '[[grp.free.rewriting-system]], [[grp.free.confluence-lemma]]; the identity and associative
+    laws of each $G_i$.'
+legacy_target: grp.free.free-product-normal-form
+references:
+- grp.free.confluence-lemma
+- grp.free.rewriting-system
+- tech.diamond-lemma
+annotations:
+  uses_note:
+  - '[[grp.free.rewriting-system]], [[grp.free.confluence-lemma]]; the identity and associative laws of
+    each $G_i$.'
+  packaging:
+  - Local confluence by cases on how two sites meet, then the confluence lemma (itself a well-founded
+    induction); associativity as a chain of equalities ([[tech.diamond-lemma]]).
+relations:
+- relation: same-idea-as
+  target: grp.free.reduced-words.proof-diamond-lemma
+  reason: Both check that two one-step rewrites can be rejoined and conclude by termination; here the
+    overlap of two merges is rejoined by the associative law of a factor, where for free groups the overlapping
+    deletions gave equal words.

@@ -1,0 +1,44 @@
+id: x.grp.solvable.supersolvable-groups.07.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  *(i) $\Rightarrow$ (ii).* $3$ is the largest prime dividing $12$, so by the tower theorem ([[grp.solvable.supersolvable-sylow-tower]]) the Sylow $3$-subgroup is normal.
+
+  *(ii) $\Rightarrow$ (iii).* Let $P$ be the normal Sylow $3$-subgroup and $t$ an element of order $2$ ([[grp.actions.cauchy]]). Since $P$ is normal, $P\langle t \rangle$ is a subgroup, and $P \cap \langle t \rangle = 1$ by Lagrange's theorem, so $|P \langle t \rangle| = 3 \cdot 2 = 6$ ([[grp.cosets.product-formula]]).
+
+  *(iii) $\Rightarrow$ (i).* Let $H$ have order $6$. It has index $2$, so it is normal ([[grp.cosets.index-two-normal]]). The number of Sylow $3$-subgroups of $H$ is congruent to $1$ modulo $3$ and divides $2$ ([[grp.sylow.counting]]), so it is $1$: $H$ has exactly one subgroup $P$ of order $3$. Every automorphism of $H$ maps $P$ to a subgroup of order $3$, so to $P$; so $P$ is characteristic in $H$, and normal in $G$ because $H$ is ([[grp.homs.characteristic-subgroup]]). Now $G/P$ has order $4$, so it is abelian ([[grp.pgroups.order-p-squared]]), and it has a subgroup of order $2$ (Cauchy), which is $X/P$ with $X$ normal in $G$, every subgroup of an abelian group being normal and the correspondence theorem preserving normality. So $G > X > P > 1$ is a normal series with factors of orders $2, 2, 3$, and $G$ is supersolvable.
+
+  So exactly the groups of order $12$ with a non-normal Sylow $3$-subgroup fail; $A_4$ is one ([[grp.solvable.eg-a4-not-supersolvable]]). In fact it is the only one up to isomorphism (a fact of the classification of groups of order $12$, not used here).
+source:
+  path: lessons/groups/solvable/09-supersolvable-groups.md
+  first: 675
+  last: 694
+solves: x.grp.solvable.supersolvable-groups.07
+techniques:
+- atom: tech.multiply-by-a-normal-subgroup
+  citation: '[[tech.narrow-the-sylow-count]], [[tech.pass-through-a-characteristic-subgroup]], [[tech.multiply-by-a-normal-subgroup]].'
+- atom: tech.narrow-the-sylow-count
+  citation: '[[tech.narrow-the-sylow-count]], [[tech.pass-through-a-characteristic-subgroup]], [[tech.multiply-by-a-normal-subgroup]].'
+- atom: tech.pass-through-a-characteristic-subgroup
+  citation: '[[tech.narrow-the-sylow-count]], [[tech.pass-through-a-characteristic-subgroup]], [[tech.multiply-by-a-normal-subgroup]].'
+references:
+- grp.actions.cauchy
+- grp.cosets.index-two-normal
+- grp.cosets.product-formula
+- grp.homs.characteristic-subgroup
+- grp.permutations.a4-no-subgroup-of-order-6
+- grp.pgroups.order-p-squared
+- grp.solvable.eg-a4-not-supersolvable
+- grp.solvable.supersolvable-sylow-tower
+- grp.sylow.counting
+- tech.multiply-by-a-normal-subgroup
+- tech.narrow-the-sylow-count
+- tech.pass-through-a-characteristic-subgroup
+annotations:
+  technique_note:
+  - '[[tech.narrow-the-sylow-count]], [[tech.pass-through-a-characteristic-subgroup]], [[tech.multiply-by-a-normal-subgroup]].'
+  related_uses:
+  - The step "unique in a normal subgroup, hence normal" is the step of both proofs of [[grp.solvable.supersolvable-sylow-tower]].
+    The criterion (iii) is the case of [[grp.permutations.a4-no-subgroup-of-order-6]] turned into a test;
+    Exercise 20 uses it for every group of order less than $24$.

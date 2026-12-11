@@ -1,0 +1,29 @@
+id: x.grp.extensions.central-extensions.10.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** Step (4).
+
+  Since $yx = xy$, the elements $s(x)\, s(y)$ and $s(y)\, s(x)$ both lie in the coset $s(xy) Z$, but the central corrections need not be equal: $s(x)\, s(y) = s(xy)\, z$ and $s(y)\, s(x) = s(xy)\, z'$, and $z\, z'^{-1} = [s(x), s(y)]$, the commutator pairing. In factor-set terms, the step assumes $f_s(x, y) = f_s(y, x)$, which holds exactly when $G$ is abelian ([[grp.extensions.commutator-pairing]], item 6). The claim is false: $Q_8 / \lbrace \pm 1 \rbrace \cong V_4$ is abelian and $Q_8$ is not. Every other step is correct; (2) uses only that $a$ and $b$ commute with everything.
+source:
+  path: lessons/groups/extensions/04-central-extensions.md
+  first: 643
+  last: 665
+solves: x.grp.extensions.central-extensions.10
+techniques:
+- atom: tech.choose-a-section-and-measure-its-failure
+  citation: '[[tech.choose-a-section-and-measure-its-failure]].'
+references:
+- grp.extensions.commutator-pairing
+- grp.extensions.false-central-with-abelian-quotient-is-abelian
+- grp.extensions.false-every-extension-splits
+- tech.choose-a-section-and-measure-its-failure
+annotations:
+  technique_note:
+  - '[[tech.choose-a-section-and-measure-its-failure]].'
+  related_uses:
+  - The correct version of the computation is item 4 of [[grp.extensions.commutator-pairing]]. A related
+    slip, treating a section as if it were a homomorphism, is what [[grp.extensions.false-every-extension-splits]]
+    guards against; and [[grp.extensions.false-central-with-abelian-quotient-is-abelian]] is the false
+    claim itself.

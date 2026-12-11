@@ -1,0 +1,36 @@
+id: x.grp.foundations.order-of-element.13.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answer.** (a) The complex roots of unity under multiplication. (b) The complex numbers $\zeta^j 2^k$, with $\zeta = e^{2\pi i/n}$, $0 \le j < n$ and $k \in \mathbb{Z}$, under multiplication.
+
+  (a) Let $U$ be the set of complex numbers $z$ with $z^m = 1$ for some $m \ge 1$. It contains $1$. If $z^m = 1$ and $w^l = 1$ then $(zw)^{ml} = (z^m)^l (w^l)^m = 1$, because complex multiplication is commutative, and $(z^{-1})^m = (z^m)^{-1} = 1$. So $U$ is closed under products and inverses, and with the associativity of complex multiplication it is a group. Every element has finite order by the definition of $U$. For $n \ge 1$ let $\zeta_n = e^{2\pi i/n}$. Then $\zeta_n^m = e^{2\pi i m/n}$, which is $1$ exactly when $m/n$ is an integer, so $|\zeta_n| = n$. Elements of different orders are different, so the $\zeta_n$ are infinitely many different elements, and $U$ is infinite.
+
+  (b) Fix $n$, let $\zeta = e^{2\pi i/n}$, and let $H$ be the set of numbers $\zeta^j 2^k$ with $0 \le j < n$ and $k \in \mathbb{Z}$. The modulus of $\zeta^j 2^k$ is $2^k$, so the pair $(j, k)$ is determined by the number: $k$ by the modulus, then $\zeta^j$, and the $\zeta^j$ with $0 \le j < n$ are different because $\zeta$ has order $n$ ([[grp.foundations.distinct-powers]]). The product $\zeta^j 2^k \cdot \zeta^{j'} 2^{k'} = \zeta^{j + j'} 2^{k + k'}$ lies in $H$ after reducing $j + j'$ modulo $n$ (since $\zeta^n = 1$), the inverse of $\zeta^j 2^k$ is $\zeta^{n - j} 2^{-k}$ (read $\zeta^0$ when $j = 0$), and $1 = \zeta^0 2^0$. So $H$ is a group, and it is infinite. If $k \ne 0$, then for every $m \ge 1$ the power $(\zeta^j 2^k)^m = \zeta^{jm} 2^{km}$ has modulus $2^{km} \ne 1$, since $km \ne 0$; so no positive power is $1$, and $\zeta^j 2^k$ has infinite order. If $k = 0$, $(\zeta^j)^n = 1$. So the elements of finite order are exactly the $n$ numbers $\zeta^j$.
+
+  For $n = 1$, $H$ is the set of powers of $2$, a copy of the integers: torsion-free. For $n = 2$, $H$ is the set of $\pm 2^k$, and its two elements of finite order are $\pm 1$, as in the non-zero reals.
+source:
+  path: lessons/groups/foundations/04-order-of-element.md
+  first: 687
+  last: 707
+solves: x.grp.foundations.order-of-element.13
+techniques:
+- atom: tech.test-against-infinite-groups
+  citation: '[[tech.test-against-infinite-groups]].'
+references:
+- grp.abelian.torsion-subgroup
+- grp.foundations.distinct-powers
+- grp.foundations.finite-group-is-torsion
+- grp.zoo.q-and-q-mod-z
+- tech.test-against-infinite-groups
+annotations:
+  technique_note:
+  - '[[tech.test-against-infinite-groups]].'
+  related_uses:
+  - The group in (a) is a copy of the rationals modulo the integers, [[grp.zoo.q-and-q-mod-z]], through
+    $r \mapsto e^{2\pi i r}$. In a finite group the orders are bounded by $|G|$ ([[grp.foundations.finite-group-is-torsion]]);
+    part (a) shows that a torsion group can have unbounded orders, and then the group has no exponent
+    of a group; this gap between being a torsion group and having a finite exponent of a group is studied
+    in lesson 10 (`grp.foundations.degrees-of-finiteness`). The elements of finite order in the group
+    of (b) form a subgroup; in an abelian group they always do ([[grp.abelian.torsion-subgroup]]).

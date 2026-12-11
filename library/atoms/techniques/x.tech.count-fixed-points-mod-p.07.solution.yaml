@@ -1,0 +1,33 @@
+id: x.tech.count-fixed-points-mod-p.07.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* Steps 1 to 4 are the move, made correctly: a $p$-group, a set of size $0$ modulo $p$, one known fixed point. The move can only give "at least $p$ central elements in $N$"; any step claiming more must have another source, so look there.
+
+  **Answer.** Step 6. The claim is false.
+
+  The quoted fact is about a group and its own centre: if $K \le Z(N)$ and $N/K$ is cyclic, then $N$ is abelian. Here $K = N \cap Z(G)$ does lie in $Z(N)$, so step 6 proves that $N$ is abelian, which says that elements of $N$ commute with elements of $N$. It says nothing about elements of $G$ outside $N$. (The fact misapplied is the one behind [[tech.rule-out-cyclic-central-quotient]].)
+
+  *Witness.* In $D_4$, $N = \langle r \rangle$ has order $4 = 2^2$ and is normal (it has index $2$). It is abelian, as step 6 correctly shows, but $s r s^{-1} = r^{-1} \ne r$, so $r \notin Z(D_4)$. Here $N \cap Z(D_4) = \lbrace e, r^2 \rbrace$ has exactly $p = 2$ elements, as steps 3 and 4 allow.
+source:
+  path: lessons/techniques/count-fixed-points-mod-p.md
+  first: 352
+  last: 378
+solves: x.tech.count-fixed-points-mod-p.07
+techniques:
+- atom: tech.count-fixed-points-mod-p
+  citation: None from the registry. The solution locates a misapplied fact; steps 1 to 4, which it checks,
+    are [[tech.count-fixed-points-mod-p]].
+references:
+- grp.pgroups.false-normal-of-order-p-squared-central
+- grp.pgroups.normal-of-order-p-central
+- tech.count-fixed-points-mod-p
+- tech.rule-out-cyclic-central-quotient
+annotations:
+  technique_note:
+  - None from the registry. The solution locates a misapplied fact; steps 1 to 4, which it checks, are
+    [[tech.count-fixed-points-mod-p]].
+  related_uses:
+  - '[[grp.pgroups.false-normal-of-order-p-squared-central]]; [[grp.pgroups.normal-of-order-p-central]],
+    the true statement for order $p$, where step 4 already forces $N \cap Z(G) = N$.'

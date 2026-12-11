@@ -1,0 +1,23 @@
+id: grp.abelian.generators-and-invariant-factors
+kind: statement
+cluster: abelian
+status: draft
+body: |-
+  **Theorem (the least number of generators).** Let $G$ be a finite abelian group with invariant factors $d_1 \mid \cdots \mid d_r$.
+
+  1. $d(G) = r$.
+  2. For every prime $p$, $|G[p]| = p^{c_p}$, where $c_p$ is the number of $i$ with $p \mid d_i$; this is also the number $m_p$ of elementary divisors of $G$ that are powers of $p$. Moreover $c_p \le r$; when $r \ge 1$, equality holds exactly when $p$ divides $d_1$ (when $r = 0$, $G$ is trivial and every $c_p$ is $0 = r$). So
+
+  $$d(G) = r = \max_p \log_p |G[p]| = \max_p m_p .$$
+
+  In particular $G$ is cyclic if and only if $|G[p]| \le p$ for every prime $p$.
+source:
+  path: lessons/groups/abelian/07-invariant-factors.md
+  first: 150
+  last: 159
+references: []
+relations:
+- relation: uses
+  target: grp.abelian.subgroups-of-n-generated
+  reason: Proof B bounds d(G) from below by d(G[p]), using that a subgroup of an n-generated abelian group
+    is n-generated.

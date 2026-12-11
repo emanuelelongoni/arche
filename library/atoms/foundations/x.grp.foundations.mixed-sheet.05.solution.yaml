@@ -1,0 +1,35 @@
+id: x.grp.foundations.mixed-sheet.05.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  (a) Every square in $G$ is $e$, so $G$ is abelian ([[grp.foundations.exponent-two-abelian]]). Since $G$ has more than two elements, there are $a \ne e$ and $b \notin \lbrace e, a \rbrace$. Put $H = \lbrace e, a, b, ab \rbrace$. The four elements are different: $ab = e$ would give $b = a^{-1} = a$; $ab = a$ would give $b = e$; $ab = b$ would give $a = e$. $H$ is closed under products: $a \cdot a = b \cdot b = e$, $a \cdot b = b \cdot a = ab$, $a \cdot ab = a^2 b = b$, $b \cdot ab = a b^2 = a$, and $ab \cdot ab = a^2 b^2 = e$. A finite non-empty subset closed under products is a subgroup ([[grp.foundations.finite-subgroup-test]]). So $H$ is a subgroup with four elements containing $a$ and $b$.
+
+  Any subgroup containing $a$ and $b$ contains $ab$, and so contains $H$; if it has four elements it equals $H$. So $H$ is the only subgroup with four elements that contains $a$ and $b$.
+
+  (b) **Answer.** $35$. $G$ has $15$ elements other than $e$, hence $15 \cdot 14 / 2 = 105$ two-element sets $\lbrace a, b \rbrace$ of them. By (a) each such set lies in exactly one subgroup with four elements. A subgroup with four elements has three elements other than $e$ and so contains exactly $3$ of the two-element sets. Counting the pairs (two-element set, four-element subgroup containing it) in two ways gives $105 = 3N$, so $N = 35$.
+
+  The subgroup $H$ has the table of $V_4$ ([[grp.zoo.v4]]). For a finite $G$ this is the first step of the proof of [[grp.foundations.exponent-two-order]], with $a_1 = a$ and $a_2 = b$.
+source:
+  path: lessons/groups/foundations/15-mixed-sheet.md
+  first: 503
+  last: 525
+solves: x.grp.foundations.mixed-sheet.05
+techniques:
+- atom: tech.count-two-ways
+  citation: '[[tech.count-two-ways]] in (b). Part (a) applies the finite subgroup test directly.'
+references:
+- grp.foundations.eg-units-mod-8
+- grp.foundations.exponent-two-abelian
+- grp.foundations.exponent-two-order
+- grp.foundations.exponent-two-order.proof-each-new-generator-doubles
+- grp.foundations.finite-subgroup-test
+- grp.zoo.v4
+- tech.count-two-ways
+- x.grp.foundations.subgroup-lattice.12
+annotations:
+  technique_note:
+  - '[[tech.count-two-ways]] in (b). Part (a) applies the finite subgroup test directly.'
+  related_uses:
+  - '[[grp.foundations.exponent-two-order.proof-each-new-generator-doubles]]; [[x.grp.foundations.subgroup-lattice.12]],
+    which counts the subgroups of order $p$ of $C_p \times C_p$ in the same way; [[grp.foundations.eg-units-mod-8]].'

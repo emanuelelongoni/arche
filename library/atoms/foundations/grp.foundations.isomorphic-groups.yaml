@@ -1,0 +1,29 @@
+id: grp.foundations.isomorphic-groups
+kind: definition
+cluster: foundations
+status: draft
+body: |-
+  **Definition (isomorphism).** An *isomorphism* from a group $G$ to a group $H$ is a bijection $f : G \to H$ such that
+
+  $$f(ab) = f(a) f(b) \quad \text{for all } a, b \in G .$$
+
+  $G$ and $H$ are *isomorphic*, written $G \cong H$, if there is an isomorphism from $G$ to $H$.
+
+  *Same table up to renaming.* If $G = \lbrace g_1, \dots, g_n \rbrace$ is finite and $f$ is an isomorphism, then the entry in row $f(g_i)$ and column $f(g_j)$ of the table of $H$ is $f(g_i g_j)$: the table of $H$, with rows and columns listed as $f(g_1), \dots, f(g_n)$, is the table of $G$ with every entry $x$ replaced by $f(x)$. Conversely, a bijection that turns one table into the other in this way satisfies $f(g_i g_j) = f(g_i) f(g_j)$ for all $i, j$, and so is an isomorphism. In additive notation the condition reads $f(a + b) = f(a) + f(b)$; with additive notation on one side only, $f(a + b) = f(a) f(b)$.
+
+  This is the first form of a notion that the cluster on homomorphisms treats in full: an isomorphism is a homomorphism that is a bijection ([[grp.homs.homomorphism]]). The operation built on a set by [[grp.foundations.transport-of-structure]] is exactly the one that makes a given bijection an isomorphism.
+source:
+  path: lessons/groups/foundations/10-cyclic-groups.md
+  first: 128
+  last: 138
+references:
+- grp.foundations.transport-of-structure
+- grp.homs.homomorphism
+relations:
+- relation: specialises
+  target: grp.homs.homomorphism
+  reason: An isomorphism is a bijective homomorphism; grp.homs treats the notion in full.
+- relation: specialises
+  target: grp.homs.homomorphism
+  reason: An isomorphism in the sense of grp.foundations is a bijection f with f(ab) = f(a)f(b), that
+    is, a homomorphism that is bijective.

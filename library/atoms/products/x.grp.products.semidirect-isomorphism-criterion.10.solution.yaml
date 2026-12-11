@@ -1,0 +1,58 @@
+id: x.grp.products.semidirect-isomorphism-criterion.10.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  When $n$ is even the orders $n$ and $2$ are not coprime, so the converse theorem is not available; we use two invariants.
+
+  *The centre.* If $a \equiv 1$ then $G_a$ is abelian and its centre has order $2n$. If $a \not\equiv 1$, then by [[grp.products.semidirect-centre]] an element $(x, j)$ is central exactly when $ax \equiv x$ and multiplication by $a^j$ is the identity, that is $j = 0$. The congruence $(a - 1)x \equiv 0 \pmod n$ has $\gcd(n, a - 1)$ solutions. So
+
+  $$|Z(G_a)| = 2n \ \text{ if } a \equiv 1, \qquad |Z(G_a)| = \gcd(n, a - 1) \le n \ \text{ otherwise.}$$
+
+  For $a \equiv 1$ also $\gcd(n, a - 1) = n$. So $|Z(G_a)|$ determines whether $a \equiv 1$, and in all cases it determines $g_-(a) = \gcd(n, a - 1)$.
+
+  *The involutions.* $(x, 1)^2 = (x + ax, 0)$, so $(x, 1)$ is an involution exactly when $(a + 1)x \equiv 0 \pmod n$, which has $\gcd(n, a + 1)$ solutions. An element $(x, 0)$ is an involution exactly when $x = n/2$, which needs $n$ even. So the number of involutions of $G_a$ is $\gcd(n, a + 1) + \epsilon$, with $\epsilon = 1$ for even $n$ and $0$ for odd $n$. It determines $g_+(a) = \gcd(n, a + 1)$.
+
+  An isomorphism preserves the order of the centre and the number of involutions. So if $G_a \cong G_b$ then $g_-(a) = g_-(b)$ and $g_+(a) = g_+(b)$. It remains to prove:
+
+  *Claim.* If $a^2 \equiv b^2 \equiv 1 \pmod n$, $g_-(a) = g_-(b)$ and $g_+(a) = g_+(b)$, then $a \equiv b \pmod n$.
+
+  Let $r^e$ be the exact power of a prime $r$ dividing $n$. By [[grp.products.crt]] it is enough to show $a \equiv b \pmod{r^e}$ for each such $r$. Write $v(c)$ for the exponent of $r$ in an integer $c \ne 0$, with $v(0) = \infty$. The exponent of $r$ in $g_-(a)$ is $u = \min(e, v(a - 1))$ and in $g_+(a)$ it is $w = \min(e, v(a + 1))$; by hypothesis $b$ has the same $u$ and $w$. We show that $(u, w)$ determines $a$ modulo $r^e$. Since $r^e$ divides $a^2 - 1 = (a - 1)(a + 1)$, we have $v(a - 1) + v(a + 1) \ge e$.
+
+  *$r$ odd.* $r$ cannot divide both $a - 1$ and $a + 1$, as it would divide their difference $2$. So one of $v(a - 1)$, $v(a + 1)$ is $0$ and the other is at least $e$. Hence $(u, w) = (e, 0)$ and $a \equiv 1 \pmod{r^e}$, or $(u, w) = (0, e)$ and $a \equiv -1$.
+
+  *$r = 2$.* Then $a$ is odd, $a - 1$ and $a + 1$ are consecutive even numbers, and exactly one of them is divisible by $4$; so one of $v(a - 1)$, $v(a + 1)$ equals $1$. If $u = e$, then $a \equiv 1 \pmod{2^e}$. If $w = e$, then $a \equiv -1$. (For $e = 1$ both hold, and $1 \equiv -1$.) Otherwise $u = v(a - 1) < e$ and $w = v(a + 1) < e$, one of them is $1$, and their sum is at least $e$; so the other is at least $e - 1$, hence equal to $e - 1$, and $e - 1 \ge 2$ since it is the one that is not $1$. If $u = e - 1$: $a - 1$ is divisible by $2^{e-1}$ and not by $2^e$, so $a \equiv 1 + 2^{e-1} \pmod{2^e}$. If $w = e - 1$: $a \equiv -1 + 2^{e-1}$. In every case $(u, w)$ determines $a$ modulo $2^e$: the four possibilities $(e, \cdot)$, $(\cdot, e)$, $(e - 1, 1)$, $(1, e - 1)$ are told apart by $(u, w)$, the first two coinciding only when $e = 1$, where they give the same residue.
+
+  So $a \equiv b$ modulo every prime power exactly dividing $n$, and so modulo $n$. $\blacksquare$
+source:
+  path: lessons/groups/products/12-semidirect-isomorphism-criterion.md
+  first: 774
+  last: 807
+solves: x.grp.products.semidirect-isomorphism-criterion.10
+techniques:
+- atom: tech.argue-one-prime-at-a-time
+  citation: '[[tech.distinguish-by-an-invariant]] (two invariants together); [[tech.argue-one-prime-at-a-time]];
+    [[tech.count-elements-by-order]].'
+- atom: tech.count-elements-by-order
+  citation: '[[tech.distinguish-by-an-invariant]] (two invariants together); [[tech.argue-one-prime-at-a-time]];
+    [[tech.count-elements-by-order]].'
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.distinguish-by-an-invariant]] (two invariants together); [[tech.argue-one-prime-at-a-time]];
+    [[tech.count-elements-by-order]].'
+references:
+- grp.products.crt
+- grp.products.semidirect-centre
+- grp.products.semidirect-isomorphism-converse
+- grp.zoo.units-mod-power-of-two
+- tech.argue-one-prime-at-a-time
+- tech.count-elements-by-order
+- tech.distinguish-by-an-invariant
+annotations:
+  technique_note:
+  - '[[tech.distinguish-by-an-invariant]] (two invariants together); [[tech.argue-one-prime-at-a-time]];
+    [[tech.count-elements-by-order]].'
+  related_uses:
+  - The square roots of $1$ modulo $2^e$, of which there are four for $e \ge 3$, are in [[grp.zoo.units-mod-power-of-two]];
+    for $n = 8$ the statement is Exercise 11; for odd $n$ it also follows from [[grp.products.semidirect-isomorphism-converse]],
+    because $\operatorname{Aut}(C_n)$ is abelian and $\operatorname{Aut}(C_2)$ trivial, so equivalent
+    actions are equal.

@@ -1,0 +1,15 @@
+id: grp.permutations.false-parity-for-any-generating-set.witness
+kind: witness
+cluster: permutations
+status: draft
+body: |-
+  Take the subgroup $\lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$ of $S_3$ with the generating set of its two $3$-cycles. Then $(1\,2\,3) = (1\,3\,2)(1\,3\,2)$: one element is a product of one generator and also of two. Likewise $e = (1\,2\,3)(1\,3\,2) = (1\,2\,3)(1\,2\,3)(1\,2\,3)$, so the number of factors is not determined modulo $2$ or modulo $3$. (With the single generator $(1\,2\,3)$ the parity still fails: $(1\,2\,3) = (1\,2\,3)^4$, a product of one factor and of four, and $e$ is the empty product and also $(1\,2\,3)^3$. But now the length is determined modulo $3$: a product of $k$ factors is $(1\,2\,3)^k$, which depends only on $k$ modulo $3$, the order of $(1\,2\,3)$, and takes a different value for each residue.) Generating sets of the whole of $S_3$ fail too: with the generators $(1\,2)$ and $(1\,2\,3)$, which generate $S_3$, $e$ is the empty product and also $(1\,2\,3)^3$, a product of three.
+
+  *Where the argument fails.* Every proof of the parity theorem produces, or rests on, a homomorphism to $\lbrace 1, -1 \rbrace$ that sends each generator to $-1$ (the lemma [[grp.permutations.parity-reduces-to-the-identity]]). A homomorphism sends an element of order $3$ to an element whose order divides $3$, and in $\lbrace 1, -1 \rbrace$ that is $1$. So no such homomorphism exists for $3$-cycles, and the parity of the number of factors means nothing.
+source:
+  path: lessons/groups/permutations/05-sign.md
+  first: 515
+  last: 523
+refutes: grp.permutations.false-parity-for-any-generating-set
+references:
+- grp.permutations.parity-reduces-to-the-identity

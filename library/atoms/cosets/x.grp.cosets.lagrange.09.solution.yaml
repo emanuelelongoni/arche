@@ -1,0 +1,34 @@
+id: x.grp.cosets.lagrange.09.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) True.
+
+  (a) $H \cap K$ is a subgroup of $H$ and of $K$ ([[grp.foundations.intersection-of-subgroups]]), so by [[grp.cosets.lagrange]] its order divides $6$ and $10$, hence divides $\gcd(6, 10) = 2$.
+
+  (b) In $S_4$, of order $24$, let $H = \lbrace e, (1\,2), (3\,4), (1\,2)(3\,4) \rbrace$, a subgroup of order $4$ (the transpositions $(1\,2)$ and $(3\,4)$ commute and each squares to $e$), and let $K$ be the set of permutations fixing $4$, a subgroup of order $6$. Then $H \cap K = \lbrace e, (1\,2) \rbrace$. Here $\gcd(4, 6) = 2$, so Lagrange's theorem allows an intersection of order $2$, and one occurs.
+
+  (c) $\gcd(4, 3) = 1$, so $H \cap K = \lbrace e \rbrace$ by the corollary on intersections of finite subgroups in this lesson. The order of $G$ plays no part.
+source:
+  path: lessons/groups/cosets/02-lagrange.md
+  first: 504
+  last: 527
+solves: x.grp.cosets.lagrange.09
+techniques:
+- atom: tech.squeeze-by-coprime-divisibility
+  citation: '[[tech.squeeze-by-coprime-divisibility]].'
+references:
+- grp.cosets.lagrange
+- grp.cosets.product-formula
+- grp.foundations.intersection-of-subgroups
+- grp.products.internal-direct-product
+- grp.sylow.order-pq
+- tech.squeeze-by-coprime-divisibility
+annotations:
+  technique_note:
+  - '[[tech.squeeze-by-coprime-divisibility]].'
+  related_uses:
+  - The squeeze in (c) is the step that makes a product of two subgroups of coprime orders direct in [[grp.products.internal-direct-product]],
+    and the first step of [[grp.sylow.order-pq]]. The size of $HK$ when the intersection is not trivial
+    is [[grp.cosets.product-formula]].

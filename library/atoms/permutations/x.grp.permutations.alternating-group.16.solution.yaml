@@ -1,0 +1,50 @@
+id: x.grp.permutations.alternating-group.16.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answer.** For odd $n$, always. For even $n$, exactly when $n$ is not a power of $2$ and $n \ne 6$.
+
+  (a) For odd $n$ the $n$-cycle $(1\,2\,\dots\,n)$ has order $n$ and sign $(-1)^{n-1} = 1$. (For $n = 1$ the identity has order $1$.)
+
+  (b) An element of order $n$ in $S_n$ has a cycle type whose lengths add up to $n$ and have least common multiple $n$ ([[grp.permutations.order-from-cycle-type]]); it is even when the number of cycles of even length is even.
+
+  - $n = 2, 4, 8$: some cycle length must be divisible by $n$, so the element is an $n$-cycle, which is odd. No.
+  - $n = 6$: the lengths must include a multiple of $2$ and a multiple of $3$ and add up to $6$. The possibilities are $6$ and $3 + 2 + 1$, each with exactly one cycle of even length. No.
+  - $n = 10$: lengths $5, 2, 2, 1$ add up to $10$, have least common multiple $10$, and include two even lengths. Yes, for example $(1\,2\,3\,4\,5)(6\,7)(8\,9)$.
+  - $n = 12$: lengths $4, 3, 2, 1, 1, 1$, with least common multiple $12$ and two even lengths. Yes.
+
+  (c) *Conjecture.* For even $n$, $A_n$ has an element of order $n$ exactly when $n$ is not a power of $2$ and $n \ne 6$.
+
+  *If $n = 2^a$.* The least common multiple of the cycle lengths is $2^a$ only if some length is divisible by $2^a$; as the lengths add up to $n$, that length is $n$, and the element is an $n$-cycle, which is odd since $n$ is even.
+
+  *If $n = 6$.* Done in (b).
+
+  *Otherwise.* Write $n = 2^a m$ with $a \ge 1$ and $m \ge 3$ odd, and $(a, m) \ne (1, 3)$. Take cycles of lengths $2^a$, $m$ and $2$ on disjoint sets of points, with the remaining points fixed. This needs
+
+  $$2^a + m + 2 \le 2^a m, \quad\text{that is,}\quad (2^a - 1)(m - 1) \ge 3.$$
+
+  If $a \ge 2$, the left side is at least $3 \cdot 2 = 6$; if $a = 1$, it is $m - 1 \ge 4$, since $m \ge 5$. The least common multiple of $2^a$, $m$ and $2$ is $2^a m = n$, and there are two cycles of even length, so the element is even.
+
+  *What else a reader might find.* The same method answers the question for any order: $A_n$ has an element of order $k$ exactly when some multiset of cycle lengths with least common multiple $k$, sum at most $n$, and an even number of even lengths exists. Asking for the largest order of an element of $A_n$ gives the analogue for even permutations of Landau's function ([[grp.permutations.landau-function]]).
+source:
+  path: lessons/groups/permutations/06-alternating-group.md
+  first: 894
+  last: 934
+solves: x.grp.permutations.alternating-group.16
+techniques:
+- atom: tech.look-at-the-smallest-case
+  citation: '[[tech.look-at-the-smallest-case]]: the cases $n \le 12$ are worked out in full, and the
+    exception $n = 6$ is found that way before the general statement is guessed.'
+references:
+- grp.permutations.landau-function
+- grp.permutations.order-from-cycle-type
+- grp.permutations.squares-in-sn
+- tech.look-at-the-smallest-case
+annotations:
+  technique_note:
+  - '[[tech.look-at-the-smallest-case]]: the cases $n \le 12$ are worked out in full, and the exception
+    $n = 6$ is found that way before the general statement is guessed.'
+  related_uses:
+  - '[[grp.permutations.landau-function]] for the largest order in $S_n$; [[grp.permutations.squares-in-sn]]
+    for another question that is settled by choosing cycle lengths.'

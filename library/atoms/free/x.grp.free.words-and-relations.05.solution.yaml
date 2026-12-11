@@ -1,0 +1,38 @@
+id: x.grp.free.words-and-relations.05.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  **Answer.** Exactly $C_2$ and $V_4$.
+
+  *Both fit.* In $V_4$ take $a$ and $b$ to be two different elements other than $e$. In $C_2 = \lbrace e, x \rbrace$ take $a = x$ and $b = e$, or $a = b = x$: in each case the conditions hold and $a$ alone already generates.
+
+  *Nothing else fits.* Let $G$ fit. Since $a^{-1} = a$, $b^{-1} = b$ and $ba = ab$, every element of $G$ is one of $e, a, b, ab$ ([[grp.free.normal-forms-bound-order]]), and $G$ is abelian. Two cases.
+
+  - If $b \in \lbrace e, a \rbrace$, then $G = \langle a \rangle = \lbrace e, a \rbrace$, of order $2$ since $a \ne e$. So $G \cong C_2$.
+  - If $b \notin \lbrace e, a \rbrace$, then $ab$ differs from $e$, $a$ and $b$: $ab = e$ would give $b = a^{-1} = a$, $ab = a$ would give $b = e$, and $ab = b$ would give $a = e$. So $G = \lbrace e, a, b, ab \rbrace$ has four elements, and the product of any two of them is given by $(a^i b^j)(a^k b^l) = a^{i+k} b^{j+l}$ with exponents modulo $2$. That is the table of $V_4$ with two different non-identity elements named $a$ and $b$, so $G \cong V_4$.
+
+  A group of order $3$ cannot occur: the elements are among $e, a, b, ab$, and the case analysis leaves only two or four of them.
+source:
+  path: lessons/groups/free/01-words-and-relations.md
+  first: 622
+  last: 644
+solves: x.grp.free.words-and-relations.05
+techniques:
+- atom: tech.rewrite-to-a-normal-form
+  citation: '[[tech.rewrite-to-a-normal-form]], [[tech.separate-existence-completeness-distinctness]].'
+- atom: tech.separate-existence-completeness-distinctness
+  citation: '[[tech.rewrite-to-a-normal-form]], [[tech.separate-existence-completeness-distinctness]].'
+references:
+- grp.classification.order-up-to-7
+- grp.free.eg-templates-of-order-four
+- grp.free.normal-forms-bound-order
+- tech.rewrite-to-a-normal-form
+- tech.separate-existence-completeness-distinctness
+annotations:
+  technique_note:
+  - '[[tech.rewrite-to-a-normal-form]], [[tech.separate-existence-completeness-distinctness]].'
+  related_uses:
+  - The same template with $\lvert G \rvert = 4$ added defines $V_4$ uniquely, in [[grp.free.eg-templates-of-order-four]].
+    A complete list of the groups fitting a template is also found in Exercises 16 and 19, and the same
+    three-part pattern is the method of [[grp.classification.order-up-to-7]].

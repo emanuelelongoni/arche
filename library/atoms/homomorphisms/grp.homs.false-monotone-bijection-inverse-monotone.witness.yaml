@@ -1,0 +1,14 @@
+id: grp.homs.false-monotone-bijection-inverse-monotone.witness
+kind: witness
+cluster: homomorphisms
+status: draft
+body: |-
+  Let $X$ be a set with two elements $p, q$. Order it first by equality alone ($p \le_1 p$, $q \le_1 q$ and nothing else), and second by $p \le_2 q$ as well. The identity map from $(X, \le_1)$ to $(X, \le_2)$ is a bijection and preserves the order: every relation $x \le_1 y$ is also a relation $x \le_2 y$. Its inverse does not: $p \le_2 q$, but $p \le_1 q$ is false.
+
+  *Where the argument fails.* Proof of the proposition, part 1, starts from the element $g(x) g(y)$, which exists for every $x, y$, applies $f$ and cancels by injectivity. A product is always defined, and $f$ determines it. A relation $g(x) \le g(y)$ may simply fail to hold, and nothing in "$f$ preserves the order" forces it to hold; preserving relations that exist is weaker than reflecting them. For orders, an isomorphism has to be defined as a bijection that both preserves and reflects the order.
+source:
+  path: lessons/groups/homomorphisms/02-isomorphisms.md
+  first: 434
+  last: 442
+refutes: grp.homs.false-monotone-bijection-inverse-monotone
+references: []

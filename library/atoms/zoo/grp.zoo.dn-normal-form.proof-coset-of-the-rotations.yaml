@@ -1,0 +1,68 @@
+id: grp.zoo.dn-normal-form.proof-coset-of-the-rotations
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof of the normal form theorem: the rotations and one coset.**
+
+  *Idea.* The rotations are $n$ distinct elements. One reflection lies outside them, so its coset gives $n$ more. That makes $2n$, which is the order of the group, so nothing is missing. The relation is checked on the labels, where it is a line of arithmetic.
+
+  *1.* By [[grp.zoo.dn-vertex-labelling]] the element $\rho^k$ acts on labels by $x \mapsto x + k$, which is the identity exactly when $n$ divides $k$; the action on vertices is faithful, so $\rho^k = e$ exactly when $n$ divides $k$, and $\rho$ has order $n$. Next, $\sigma$ acts by $x \mapsto -x$, whose square is the identity, and $\sigma \ne e$ since $-1 \ne 1$ in $\mathbb{Z}/n$; so $\sigma$ has order $2$. Finally $\sigma\rho\sigma$ acts by $x \mapsto -x \mapsto -x + 1 \mapsto x - 1$, as does $\rho^{-1}$, so $\sigma\rho\sigma = \rho^{-1}$ by faithfulness.
+
+  *2.* The subgroup $\langle \rho \rangle = \lbrace e, \rho, \dots, \rho^{n-1} \rbrace$ has $n$ elements by 1. The only one of them that fixes $v_0$ is $e$, since $\rho^k(v_0) = v_k$. But $\sigma$ fixes $v_0$ and $\sigma \ne e$. So $\sigma \notin \langle \rho \rangle$, the coset $\sigma \langle \rho \rangle = \lbrace \sigma, \sigma\rho, \dots, \sigma\rho^{n-1} \rbrace$ is disjoint from $\langle \rho \rangle$, and it has $n$ elements ([[grp.cosets.coset]]). The $2n$ listed elements are therefore distinct, and since $|D_n| = 2n$ by [[grp.zoo.dn-order]] they are all of $D_n$ ([[tech.compare-sizes-to-force-equality]]).
+
+  *3.* From $\sigma\rho\sigma = \rho^{-1}$ and $\sigma^2 = e$, for $k \ge 0$ we get $\sigma\rho^k\sigma = (\sigma\rho\sigma)^k = \rho^{-k}$, since the inner factors $\sigma\sigma$ cancel; taking inverses gives the same for negative $k$. Multiplying $\sigma\rho^k\sigma = \rho^{-k}$ on the left by $\sigma$ gives $\rho^k\sigma = \sigma\rho^{-k}$. So $\rho^k \sigma^b = \sigma^b \rho^{(-1)^b k}$ for $b = 0, 1$, and
+
+  $$(\sigma^a\rho^k)(\sigma^b\rho^l) = \sigma^a \sigma^b \rho^{(-1)^b k} \rho^l = \sigma^{a+b}\rho^{(-1)^b k + l}.$$
+
+  With $a = b = 1$, $k = i$, $l = j$ this is $(\sigma\rho^i)(\sigma\rho^j) = \rho^{j - i}$; with $i = j$ it gives $(\sigma\rho^i)^2 = e$, and $\sigma\rho^i \ne e$ by 2, so each reflection has order $2$.
+
+  *4.* $\langle \rho \rangle$ has $n$ elements in a group of $2n$, so its index is $2$. It meets $\langle \sigma \rangle = \lbrace e, \sigma \rbrace$ only in $e$, and every element is a product of an element of one and an element of the other by 2; with normality this is the definition of an internal semidirect product.
+
+  *5.* $\rho^k$ and $\sigma\rho^k$ are the linear maps with matrices $R^k$ and $SR^k$, so $D_n = M_n$ by 2. The matrix $R$ is the rotation matrix of the angle $\theta_1 = 2\pi/n$, and by the addition formulas for sine and cosine the product of the rotation matrices of two angles is the rotation matrix of their sum; so $R^k$ has entries $\cos\theta_k$, $\sin\theta_k$, $-\sin\theta_k$, $\cos\theta_k$, and multiplying on the left by $S$ changes the sign of its first row, which gives the displayed $SR^k$. Its determinant is $-\cos^2\theta_k - \sin^2\theta_k = -1$, while $\det R^k = 1$; this gives a second reason why no reflection equals a rotation. (The symmetry of $SR^k$ can also be read off the relations: its transpose is $(R^k)^{\mathsf T} S = R^{-k} S = S R^k$ by 3.)
+
+  Write $\alpha = \theta_k/2$, $u_k = (-\sin\alpha, \cos\alpha)$ and $w_k = (\cos\alpha, \sin\alpha)$; these are perpendicular vectors of length $1$, so every point of the plane is $a u_k + b w_k$ for exactly one pair of reals $(a, b)$. Since $\theta_k = 2\alpha$, the addition formulas give
+
+  $$\begin{aligned} SR^k u_k &= \left(\cos 2\alpha \sin\alpha - \sin 2\alpha \cos\alpha,\ \sin 2\alpha \sin\alpha + \cos 2\alpha \cos\alpha\right) = \left(-\sin\alpha,\ \cos\alpha\right) = u_k, \\ SR^k w_k &= \left(-\cos 2\alpha \cos\alpha - \sin 2\alpha \sin\alpha,\ -\sin 2\alpha \cos\alpha + \cos 2\alpha \sin\alpha\right) = \left(-\cos\alpha,\ -\sin\alpha\right) = -w_k. \end{aligned}$$
+
+  So $SR^k$ sends $a u_k + b w_k$ to $a u_k - b w_k$: it is the reflection in the line $\mathbb{R} u_k$, and it fixes a point exactly when $b = -b$, that is $b = 0$. The vector $u_k$ makes the clockwise angle $-\alpha = -\pi k/n$ with $(0, 1)$, so the axes of $\sigma\rho^i$ and $\sigma\rho^j$ meet at the angle $\pi(j - i)/n$, while by 3 their product is $\rho^{j-i}$, with matrix $R^{j-i}$, the rotation through $\theta_{j-i} = 2\pi(j - i)/n$.
+
+  *The cases $n = 1, 2$.* In $M_n$ the same statements are matrix computations: $R^n = I$ with $R^k \ne I$ for $0 < k < n$; $S^2 = I \ne S$; $SRS = R^{-1}$ (for $n = 1, 2$ the matrix $R = \pm I$ commutes with $S$ and is its own inverse); the $n$ matrices $R^k$ are distinct, and no $SR^k$ equals an $R^l$ because the determinants differ; and the rule of 3 follows from the relation exactly as above, which also shows that $M_n$ is closed under products; a non-empty finite subset of a group (here of the invertible $2 \times 2$ matrices) closed under products is a subgroup ([[grp.foundations.finite-subgroup-test]]), so $M_n$ is a group. The computation of 5 used nothing about $n$. $\blacksquare$
+source:
+  path: lessons/groups/zoo/04-dihedral-groups.md
+  first: 318
+  last: 347
+cited_uses:
+- atom: grp.cosets.coset
+  citation: '[[grp.zoo.dn-order]], [[grp.zoo.dn-vertex-labelling]], [[grp.cosets.coset]], [[grp.cosets.index-two-normal]],
+    [[grp.products.internal-semidirect-product]]; for $n = 1, 2$, [[grp.foundations.finite-subgroup-test]].'
+- atom: grp.cosets.index-two-normal
+  citation: '[[grp.zoo.dn-order]], [[grp.zoo.dn-vertex-labelling]], [[grp.cosets.coset]], [[grp.cosets.index-two-normal]],
+    [[grp.products.internal-semidirect-product]]; for $n = 1, 2$, [[grp.foundations.finite-subgroup-test]].'
+- atom: grp.foundations.finite-subgroup-test
+  citation: '[[grp.zoo.dn-order]], [[grp.zoo.dn-vertex-labelling]], [[grp.cosets.coset]], [[grp.cosets.index-two-normal]],
+    [[grp.products.internal-semidirect-product]]; for $n = 1, 2$, [[grp.foundations.finite-subgroup-test]].'
+- atom: grp.products.internal-semidirect-product
+  citation: '[[grp.zoo.dn-order]], [[grp.zoo.dn-vertex-labelling]], [[grp.cosets.coset]], [[grp.cosets.index-two-normal]],
+    [[grp.products.internal-semidirect-product]]; for $n = 1, 2$, [[grp.foundations.finite-subgroup-test]].'
+- atom: grp.zoo.dn-order
+  citation: '[[grp.zoo.dn-order]], [[grp.zoo.dn-vertex-labelling]], [[grp.cosets.coset]], [[grp.cosets.index-two-normal]],
+    [[grp.products.internal-semidirect-product]]; for $n = 1, 2$, [[grp.foundations.finite-subgroup-test]].'
+- atom: grp.zoo.dn-vertex-labelling
+  citation: '[[grp.zoo.dn-order]], [[grp.zoo.dn-vertex-labelling]], [[grp.cosets.coset]], [[grp.cosets.index-two-normal]],
+    [[grp.products.internal-semidirect-product]]; for $n = 1, 2$, [[grp.foundations.finite-subgroup-test]].'
+legacy_target: grp.zoo.dn-normal-form
+references:
+- grp.cosets.coset
+- grp.cosets.index-two-normal
+- grp.foundations.finite-subgroup-test
+- grp.products.internal-semidirect-product
+- grp.zoo.dn-order
+- grp.zoo.dn-vertex-labelling
+- tech.compare-sizes-to-force-equality
+annotations:
+  uses_note:
+  - '[[grp.zoo.dn-order]], [[grp.zoo.dn-vertex-labelling]], [[grp.cosets.coset]], [[grp.cosets.index-two-normal]],
+    [[grp.products.internal-semidirect-product]]; for $n = 1, 2$, [[grp.foundations.finite-subgroup-test]].'
+  packaging:
+  - Direct.

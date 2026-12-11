@@ -1,0 +1,28 @@
+id: grp.classification.eg-three-kernels-one-group
+kind: example
+cluster: classification
+status: draft
+body: |-
+  **Example (three kernels, one group).** Let $P = \lbrace e, x, y, xy \rbrace \cong V_4$ act on $\langle a \rangle$ of order $3$ through a sign $\varepsilon$ that is not trivial. The kernel of $\varepsilon$ is one of the three subgroups of order $2$, so there are three possibilities:
+
+  | Kernel of $\varepsilon$ | $x$ | $y$ | $xy$ |
+  |---|---|---|---|
+  | $\langle x \rangle$ | fixes $a$ | inverts $a$ | inverts $a$ |
+  | $\langle y \rangle$ | inverts $a$ | fixes $a$ | inverts $a$ |
+  | $\langle xy \rangle$ | inverts $a$ | inverts $a$ | fixes $a$ |
+
+  All three rows occur inside the single group $D_6$, with the single subgroup $P_0 = \lbrace e, r^3, s, r^3 s \rbrace$ acting on $a = r^2$. There $r^3$ fixes $a$, and $s$ and $r^3 s$ invert it. Naming $x = r^3$, $y = s$ gives the first row. Naming $x = s$, $y = r^3$ gives the second. Naming $x = s$, $y = r^3 s$, so that $xy = r^3$, gives the third. The rows differ only in which names are given to the elements of $P$.
+
+  The same thing in the language of the lemma [[grp.classification.split-data-determine-group]]: let $G = \langle a \rangle P$ and $G' = \langle a' \rangle P'$ be two groups of this kind, with signs $\varepsilon$ and $\varepsilon'$. The automorphisms of $V_4$ permute its three subgroups of order $2$ in every possible way ([[grp.zoo.v4]]), so there is an isomorphism $\psi : P \to P'$ carrying the kernel of $\varepsilon$ to the kernel of $\varepsilon'$. Then $\varepsilon'(\psi(h)) = \varepsilon(h)$ for every $h \in P$, since both sides are $1$ exactly when $h$ is in the kernel of $\varepsilon$. With $\varphi(a^i) = a'^i$, condition $(\dagger)$ holds:
+
+  $$\varphi(h a h^{-1}) = \varphi(a^{\varepsilon(h)}) = a'^{\varepsilon(h)} = a'^{\varepsilon'(\psi(h))} = \psi(h)\, a'\, \psi(h)^{-1} .$$
+
+  So $G \cong G'$. Two actions that differ by an automorphism of the acting group give isomorphic groups; this is the move [[tech.classify-actions-up-to-equivalence]].
+source:
+  path: lessons/groups/classification/06-order-12-completeness.md
+  first: 478
+  last: 494
+references:
+- grp.classification.split-data-determine-group
+- grp.zoo.v4
+- tech.classify-actions-up-to-equivalence

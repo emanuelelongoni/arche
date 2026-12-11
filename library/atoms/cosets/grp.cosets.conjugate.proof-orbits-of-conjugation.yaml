@@ -1,0 +1,29 @@
+id: grp.cosets.conjugate.proof-orbits-of-conjugation
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof B: the classes are orbits.** (An extra proof, in the language of [[grp.actions.action]].)
+
+  *Idea.* $G$ acts on itself by $g \cdot x = g x g^{-1}$, and "conjugate" means "in the same orbit".
+
+  The rule $g \cdot x = g x g^{-1}$ is a left action of $G$ on the set $G$: $e \cdot x = x$, and $g \cdot (h \cdot x) = g h x h^{-1} g^{-1} = (gh) x (gh)^{-1} = (gh) \cdot x$, using $(gh)^{-1} = h^{-1} g^{-1}$. Two elements are conjugate exactly when one is sent to the other by some $g$, that is, when they lie in the same orbit. The orbits of an action partition the set ([[grp.actions.orbits-partition]]), and "lying in the same orbit" is the equivalence relation whose classes are the orbits. The orbit of $x$ is $\lbrace g x g^{-1} : g \in G \rbrace = \operatorname{Cl}_G(x)$. $\blacksquare$
+source:
+  path: lessons/groups/cosets/07-conjugation.md
+  first: 232
+  last: 243
+cited_uses:
+- atom: grp.actions.orbits-partition
+  citation: '[[grp.actions.orbits-partition]], [[grp.foundations.inverse-of-product]].'
+- atom: grp.foundations.inverse-of-product
+  citation: '[[grp.actions.orbits-partition]], [[grp.foundations.inverse-of-product]].'
+legacy_target: grp.cosets.conjugate
+references:
+- grp.actions.action
+- grp.actions.orbits-partition
+- grp.foundations.inverse-of-product
+annotations:
+  uses_note:
+  - '[[grp.actions.orbits-partition]], [[grp.foundations.inverse-of-product]].'
+  packaging:
+  - 'Direct: recognise the relation as "same orbit" of an action.'

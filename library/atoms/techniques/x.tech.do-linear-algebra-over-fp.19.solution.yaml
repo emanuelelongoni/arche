@@ -1,0 +1,44 @@
+id: x.tech.do-linear-algebra-over-fp.19.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* A least number of generators calls for elementary abelian quotients. But $A_5$ is simple and not abelian ([[grp.permutations.a5-simple]]), so its derived subgroup, a normal subgroup other than $\lbrace e \rbrace$, is all of $A_5$; then the derived subgroup of $G = A_5 \times A_5$, which contains the commutators taken inside each factor, is $G$, and every quotient $G / G'G^p$ is trivial. The move gives the lower bound $0$. A lower bound of $2$ comes from $G$ not being cyclic; the work is to show that two elements suffice, which is a question about subgroups of a direct product, settled through their projections and their intersections with the factors.
+
+  **Answer.** $2$.
+
+  *At least $2$.* $G$ is not abelian, so it is not cyclic.
+
+  *At most $2$.* Let $\sigma = (1\,2\,3\,4\,5)$ and $\tau = (1\,2\,3)$, both even, of orders $5$ and $3$. Let $x = (\sigma, \tau)$, $y = (\tau, \sigma)$ and $H = \langle x, y \rangle \le G$.
+
+  First, $\langle \sigma, \tau \rangle = A_5$. Its order is divisible by $5$ and by $3$, by Lagrange's theorem, and divides $60$, so it is $15$, $30$ or $60$. If it were $15$ or $30$, the subgroup would have index $k = 4$ or $2$, and the action of $A_5$ on its $k$ cosets would be a homomorphism $A_5 \to S_k$, not trivial because the action is transitive on $k \ge 2$ points. Its kernel would be a normal subgroup other than $A_5$, so $\lbrace e \rbrace$ by simplicity, and $A_5$ would embed in $S_k$, which has at most $24 < 60$ elements. So the order is $60$. Hence the projection of $H$ to the first factor, which contains $\sigma$ and $\tau$, is $A_5$, and so is the projection to the second.
+
+  Next, let $K = \lbrace a \in A_5 : (a, e) \in H \rbrace$. It is a subgroup of $A_5$, and it is normal: given $c \in A_5$, choose $(c, c') \in H$, possible since the first projection of $H$ is onto; then for $a \in K$, $(c, c')(a, e)(c, c')^{-1} = (c a c^{-1}, e)$ lies in $H$, so $c a c^{-1} \in K$. Now $x^3 = (\sigma^3, \tau^3) = (\sigma^3, e)$ and $\sigma^3 \ne e$, so $K \ne \lbrace e \rbrace$, and $K = A_5$ by simplicity: $H \supseteq A_5 \times \lbrace e \rbrace$. In the same way, with the factors exchanged, $y^3 = (e, \sigma^3)$ gives $H \supseteq \lbrace e \rbrace \times A_5$. These two subgroups generate $G$, so $H = G$.
+
+  The orders were chosen to differ. With $x = (\sigma, \sigma)$ and $y = (\tau, \tau)$ the subgroup generated is the diagonal $\lbrace (a, a) \rbrace$, of order $60$, although both projections are onto: $K$ is then trivial.
+source:
+  path: lessons/techniques/do-linear-algebra-over-fp.md
+  first: 642
+  last: 667
+solves: x.tech.do-linear-algebra-over-fp.19
+techniques:
+- atom: tech.compare-the-order-with-n-factorial
+  citation: '[[tech.project-onto-a-factor]], and [[tech.compare-the-order-with-n-factorial]] to show that
+    $\sigma$ and $\tau$ generate $A_5$.'
+- atom: tech.project-onto-a-factor
+  citation: '[[tech.project-onto-a-factor]], and [[tech.compare-the-order-with-n-factorial]] to show that
+    $\sigma$ and $\tau$ generate $A_5$.'
+references:
+- grp.permutations.a5-simple
+- grp.products.goursat
+- grp.zoo.a5-subgroups
+- tech.compare-the-order-with-n-factorial
+- tech.do-linear-algebra-over-fp.false-irredundant-sets-have-one-size
+- tech.project-onto-a-factor
+annotations:
+  technique_note:
+  - '[[tech.project-onto-a-factor]], and [[tech.compare-the-order-with-n-factorial]] to show that $\sigma$
+    and $\tau$ generate $A_5$.'
+  related_uses:
+  - '[[grp.products.goursat]]; [[grp.zoo.a5-subgroups]]; [[tech.do-linear-algebra-over-fp.false-irredundant-sets-have-one-size]],
+    another group that is not a $p$-group, where the move gives only a lower bound.'

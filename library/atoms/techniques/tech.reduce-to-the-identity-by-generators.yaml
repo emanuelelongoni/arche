@@ -1,0 +1,48 @@
+id: tech.reduce-to-the-identity-by-generators
+kind: technique
+cluster: techniques
+status: draft
+body: 'Show that a set S generates by taking an arbitrary element and multiplying it by members of S,
+  step by step, until it becomes the identity or falls into a smaller group already dealt with: sorting
+  for S_n, row reduction for matrices.'
+source:
+  path: lessons/techniques/registry.yaml
+details:
+  id: tech.reduce-to-the-identity-by-generators
+  name: Reduce an arbitrary element to the identity
+  move: 'Show that a set S generates by taking an arbitrary element and multiplying it by members of S,
+    step by step, until it becomes the identity or falls into a smaller group already dealt with: sorting
+    for S_n, row reduction for matrices.'
+  cue: A candidate generating set each of whose elements makes a small change that can be controlled.
+  instances:
+  - grp.permutations.generators-of-sn
+  - grp.linear.transvections-generate
+  - grp.linear.bruhat
+  - grp.abelian.smith-normal-form
+  near:
+  - tech.reach-a-known-generating-set
+  - tech.diagonalise-the-relation-matrix
+  - tech.rewrite-to-a-normal-form
+references: []
+relations:
+- relation: catalogue-instance
+  target: grp.abelian.smith-normal-form
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.linear.bruhat
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.linear.transvections-generate
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.permutations.generators-of-sn
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: confusable-with
+  target: tech.diagonalise-the-relation-matrix
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.reach-a-known-generating-set
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.rewrite-to-a-normal-form
+  reason: The technique catalogue identifies these moves as easily confused.

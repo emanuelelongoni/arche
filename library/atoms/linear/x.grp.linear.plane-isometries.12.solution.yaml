@@ -1,0 +1,38 @@
+id: x.grp.linear.plane-isometries.12.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **Answer.** (a) False. (b) True. (c) False.
+
+  (a) $\mathrm{Rot}(\pi) = -I$ has order $2$, and it is not a reflection, since its determinant is $1$ (part 3 of [[grp.linear.o2-rotations-and-reflections]]).
+
+  (b) The map $\delta \colon E_2 \to \lbrace 1, -1 \rbrace$, $\delta(f) = \det L(f)$, is the composite of the linear-part homomorphism $L$ of [[grp.linear.translations-normal-in-euclidean-group]] and the determinant on $O_2$, a homomorphism by [[grp.linear.rotation-reflection-rules]]; so it is a homomorphism. Its kernel is the set of isometries whose linear part is a rotation, which is therefore a normal subgroup ([[grp.homs.kernel-normal]]). It is onto, because $\delta(\mathrm{Ref}(0)) = -1$, so by [[grp.homs.first-isomorphism]] the quotient has two elements and the index is $2$.
+
+  (c) The half turn about $e_1$ after the half turn about $0$: by [[grp.linear.eg-rotation-about-another-point]], the half turn about $e_1$ is $t_{e_1 - \mathrm{Rot}(\pi)e_1}\, \mathrm{Rot}(\pi) = t_{2e_1}\, \mathrm{Rot}(\pi)$, so the composite is $t_{2e_1}\, \mathrm{Rot}(\pi)^2 = t_{2e_1}$. In general, the rotation through $\theta$ about $c$ followed by the rotation through $-\theta$ about $d$ has linear part $\mathrm{Rot}(-\theta)\mathrm{Rot}(\theta) = I$, so it is a translation, by the vector $(I - \mathrm{Rot}(-\theta))(d - c)$.
+source:
+  path: lessons/groups/linear/13-plane-isometries.md
+  first: 699
+  last: 722
+solves: x.grp.linear.plane-isometries.12
+techniques:
+- atom: tech.show-normal-as-a-kernel
+  citation: '[[tech.show-normal-as-a-kernel]] in (b).'
+references:
+- grp.cosets.index-two-normal
+- grp.homs.first-isomorphism
+- grp.homs.kernel-normal
+- grp.linear.eg-rotation-about-another-point
+- grp.linear.o2-rotations-and-reflections
+- grp.linear.rotation-reflection-rules
+- grp.linear.special-linear-group
+- grp.linear.translations-normal-in-euclidean-group
+- tech.show-normal-as-a-kernel
+annotations:
+  technique_note:
+  - '[[tech.show-normal-as-a-kernel]] in (b).'
+  related_uses:
+  - Proof B of [[grp.linear.translations-normal-in-euclidean-group]] makes the same move with $L$ itself;
+    the special linear group is the kernel of the determinant ([[grp.linear.special-linear-group]]); a
+    subgroup of index $2$ is always normal ([[grp.cosets.index-two-normal]]), which gives (b) a second
+    time once the index is known.

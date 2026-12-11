@@ -1,0 +1,34 @@
+id: grp.order.intersection-structure
+kind: statement
+cluster: order
+status: draft
+body: |-
+  **Definition and theorem (intersection-closed families).** A family $\mathcal{F}$ of subsets of $X$ is *intersection-closed* if $\bigcap \mathcal{G} \in \mathcal{F}$ for every subfamily $\mathcal{G} \subseteq \mathcal{F}$, the empty subfamily included. Since $\bigcap \varnothing = X$, this says: $X \in \mathcal{F}$, and the intersection of every non-empty subfamily of $\mathcal{F}$ lies in $\mathcal{F}$. (Such a family is also called a *closure system* or a *Moore family*.) Its members are called the *closed* sets.
+
+  Let $\mathcal{F}$ be intersection-closed, ordered by inclusion.
+
+  1. $\mathcal{F}$ is a complete lattice. The infimum of a subfamily $\mathcal{G}$ is $\bigcap \mathcal{G}$, and its supremum is
+  $$\bigvee \mathcal{G} = \bigcap \lbrace C \in \mathcal{F} : \textstyle\bigcup \mathcal{G} \subseteq C \rbrace ,$$
+  the least member of $\mathcal{F}$ containing the union.
+  2. Its least element is $\bigcap \mathcal{F}$ and its greatest element is $X$.
+  3. For every $A \subseteq X$ the set $\bigcap \lbrace C \in \mathcal{F} : A \subseteq C \rbrace$ is the least member of $\mathcal{F}$ containing $A$.
+
+  The join of two members need not be their union, so $\mathcal{F}$ is a lattice inside $\mathcal{P}(X)$ that is in general not a sublattice ([[grp.order.false-closure-of-union]]). If $\mathcal{F}$ is finite, it is enough to check that $X \in \mathcal{F}$ and that $C \cap D \in \mathcal{F}$ for any two members, since a non-empty finite intersection is reached two sets at a time. For an infinite family that is not enough ([[grp.order.false-finite-index-intersections]]).
+source:
+  path: lessons/groups/order/10-closure-operator.md
+  first: 166
+  last: 178
+references:
+- grp.order.false-closure-of-union
+- grp.order.false-finite-index-intersections
+relations:
+- relation: uses
+  target: grp.order.complete-lattice
+  reason: A family of subsets closed under intersections of subfamilies, and containing the whole set,
+    has every infimum (the intersection, and the whole set for the empty subfamily), so statement 1 gives
+    every supremum.
+- relation: uses
+  target: grp.order.complete-lattice
+  reason: An intersection-closed family has every infimum, the intersection, with X for the empty subfamily;
+    statement 1 of the theorem on complete lattices then gives every join, as the least closed set containing
+    the union.

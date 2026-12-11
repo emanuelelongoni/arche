@@ -1,0 +1,23 @@
+id: grp.series.length-additive
+kind: statement
+cluster: series
+status: draft
+body: |-
+  **Theorem (composition factors of a normal subgroup and its quotient).** Let $G$ have a composition series and let $N \trianglelefteq G$. Then $N$ and $G/N$ have composition series, and for every simple group $S$
+
+  $$m_S(G) = m_S(N) + m_S(G/N), \qquad \text{so} \qquad l(G) = l(N) + l(G/N).$$
+
+  If $H$ is a subnormal subgroup of $G$, then $H$ has a composition series and $m_S(H) \le m_S(G)$ for every simple $S$: the composition factors of $H$ are among those of $G$, with multiplicity.
+
+  The word "subnormal" cannot be dropped ([[grp.series.false-subgroup-factors-among-group-factors]]).
+source:
+  path: lessons/groups/series/05-jordan-holder.md
+  first: 199
+  last: 207
+references:
+- grp.series.false-subgroup-factors-among-group-factors
+relations:
+- relation: uses
+  target: grp.series.refine-to-composition-series
+  reason: Proof A refines G > N > 1 to a composition series and reads off the factors above and below
+    N.

@@ -1,0 +1,44 @@
+id: grp.permutations.cayley.proof-left-multiplication
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  **Proof A of Cayley's theorem: left multiplication.**
+
+  *Idea.* Left multiplication by $g$ can be undone by left multiplication by $g^{-1}$, multiplying by $h$ and then by $g$ is multiplying by $gh$, and $g$ can be recovered from where it sends $e$.
+
+  *$\lambda(g)$ is a permutation of $G$.* For every $x \in G$, $\lambda(g)(\lambda(g^{-1})(x)) = g(g^{-1}x) = x$ and $\lambda(g^{-1})(\lambda(g)(x)) = g^{-1}(gx) = x$, by associativity and the definition of the inverse. So $\lambda(g^{-1})$ is a two-sided inverse of $\lambda(g)$, and $\lambda(g) \in \mathrm{Sym}(G)$.
+
+  *$\lambda$ is a homomorphism.* For $g, h, x \in G$, associativity gives $\lambda(gh)(x) = (gh)x = g(hx) = \lambda(g)(\lambda(h)(x))$. Since products in $\mathrm{Sym}(G)$ compose right to left, this says $\lambda(gh) = \lambda(g)\lambda(h)$.
+
+  *$\lambda$ is injective.* If $\lambda(g) = \lambda(h)$ then, evaluating at $e$, $g = ge = he = h$.
+
+  *Conclusion.* The image of a homomorphism is a subgroup ([[grp.homs.homomorphism]]), and an injective homomorphism is an isomorphism onto its image. So $G \cong \lambda(G) \le \mathrm{Sym}(G)$. If $|G| = n$, a labelling $\beta : G \to \lbrace 1, \dots, n \rbrace$ gives an isomorphism $\mathrm{Sym}(G) \to S_n$, $\sigma \mapsto \beta \sigma \beta^{-1}$ ([[grp.permutations.sym-depends-only-on-cardinality]]), which carries $\lambda(G)$ to a subgroup of $S_n$ isomorphic to $G$.
+source:
+  path: lessons/groups/permutations/07-cayley.md
+  first: 200
+  last: 216
+cited_uses:
+- atom: grp.foundations.group
+  citation: '[[grp.foundations.group]], [[grp.homs.homomorphism]], [[grp.permutations.symmetric-group]],
+    [[grp.permutations.sym-depends-only-on-cardinality]].'
+- atom: grp.homs.homomorphism
+  citation: '[[grp.foundations.group]], [[grp.homs.homomorphism]], [[grp.permutations.symmetric-group]],
+    [[grp.permutations.sym-depends-only-on-cardinality]].'
+- atom: grp.permutations.sym-depends-only-on-cardinality
+  citation: '[[grp.foundations.group]], [[grp.homs.homomorphism]], [[grp.permutations.symmetric-group]],
+    [[grp.permutations.sym-depends-only-on-cardinality]].'
+- atom: grp.permutations.symmetric-group
+  citation: '[[grp.foundations.group]], [[grp.homs.homomorphism]], [[grp.permutations.symmetric-group]],
+    [[grp.permutations.sym-depends-only-on-cardinality]].'
+legacy_target: grp.permutations.cayley
+references:
+- grp.foundations.group
+- grp.homs.homomorphism
+- grp.permutations.sym-depends-only-on-cardinality
+- grp.permutations.symmetric-group
+annotations:
+  uses_note:
+  - '[[grp.foundations.group]], [[grp.homs.homomorphism]], [[grp.permutations.symmetric-group]], [[grp.permutations.sym-depends-only-on-cardinality]].'
+  packaging:
+  - Direct.

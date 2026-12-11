@@ -1,0 +1,22 @@
+id: grp.permutations.conjugation-relabels
+kind: statement
+cluster: permutations
+status: draft
+body: |-
+  **Theorem (conjugation relabels).** Let $\sigma \in S_n$.
+
+  1. For a $k$-cycle $(a_1\,a_2\,\dots\,a_k)$ in $S_n$,
+  $$\sigma\,(a_1\,a_2\,\dots\,a_k)\,\sigma^{-1} = (\sigma(a_1)\,\sigma(a_2)\,\dots\,\sigma(a_k)).$$
+  In particular every conjugate of a $k$-cycle is a $k$-cycle.
+  2. If $\tau = c_1 c_2 \cdots c_r$ is a product of cycles, disjoint or not, then $\sigma\tau\sigma^{-1}$ is the product, in the same order, of the cycles obtained from $c_1, \dots, c_r$ by applying $\sigma$ to every entry.
+  3. If $c_1, \dots, c_r$ are the disjoint cycles of $\tau$, then the relabelled cycles are again disjoint, so their product is the disjoint cycle decomposition of $\sigma\tau\sigma^{-1}$. Consequently $\sigma\tau\sigma^{-1}$ has the same cycle type as $\tau$.
+source:
+  path: lessons/groups/permutations/03-conjugacy.md
+  first: 128
+  last: 136
+references: []
+relations:
+- relation: same-idea-as
+  target: grp.permutations.sym-depends-only-on-cardinality
+  reason: Conjugating by sigma is the isomorphism Sym(X) -> Sym(X), rho -> sigma rho sigma^-1, induced
+    by the bijection sigma of X onto itself, so it renames the points and keeps the shape.

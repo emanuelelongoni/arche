@@ -1,0 +1,40 @@
+id: grp.foundations.subgroups-form-a-complete-lattice.proof-apply-the-intersection-theorem
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof A that the subgroups form a complete lattice: from the theorem on families closed under intersections.**
+
+  *Idea.* $\operatorname{Sub}(G)$ is a family of subsets of $G$ closed under intersections, so the general theorem gives meets and joins at once; the join it gives is, by definition, the generated subgroup.
+
+  The family $\operatorname{Sub}(G)$ is closed under intersections: an intersection of a non-empty family of subgroups is a subgroup ([[grp.foundations.intersection-of-subgroups]]), and the intersection of the empty family is $G$, a subgroup. By [[grp.foundations.intersection-closed-family-is-complete-lattice]], $\operatorname{Sub}(G)$ is a complete lattice; the meet of a family is its intersection, which is part 1; and the join of $(H_i)$ is the intersection of all subgroups that contain $\bigcup_i H_i$. By part 1 of [[grp.foundations.generated-subgroup]] that intersection is $\langle \bigcup_i H_i \rangle$, which is $\bigvee_i H_i$ as defined in [[grp.foundations.join-of-subgroups]]. The description by products is [[grp.foundations.join-is-products-from-the-union]]. For part 3, $G$ is the greatest element by the general theorem, and the least element $\bigcap \operatorname{Sub}(G)$ contains $e$ and lies inside the subgroup $\lbrace e \rbrace$, so it is $\lbrace e \rbrace$. $\blacksquare$
+source:
+  path: lessons/groups/foundations/09-subgroup-lattice.md
+  first: 305
+  last: 314
+cited_uses:
+- atom: grp.foundations.generated-subgroup
+  citation: '[[grp.foundations.intersection-of-subgroups]], [[grp.foundations.intersection-closed-family-is-complete-lattice]],
+    [[grp.foundations.generated-subgroup]], [[grp.foundations.join-is-products-from-the-union]].'
+- atom: grp.foundations.intersection-closed-family-is-complete-lattice
+  citation: '[[grp.foundations.intersection-of-subgroups]], [[grp.foundations.intersection-closed-family-is-complete-lattice]],
+    [[grp.foundations.generated-subgroup]], [[grp.foundations.join-is-products-from-the-union]].'
+- atom: grp.foundations.intersection-of-subgroups
+  citation: '[[grp.foundations.intersection-of-subgroups]], [[grp.foundations.intersection-closed-family-is-complete-lattice]],
+    [[grp.foundations.generated-subgroup]], [[grp.foundations.join-is-products-from-the-union]].'
+- atom: grp.foundations.join-is-products-from-the-union
+  citation: '[[grp.foundations.intersection-of-subgroups]], [[grp.foundations.intersection-closed-family-is-complete-lattice]],
+    [[grp.foundations.generated-subgroup]], [[grp.foundations.join-is-products-from-the-union]].'
+legacy_target: grp.foundations.subgroups-form-a-complete-lattice
+references:
+- grp.foundations.generated-subgroup
+- grp.foundations.intersection-closed-family-is-complete-lattice
+- grp.foundations.intersection-of-subgroups
+- grp.foundations.join-is-products-from-the-union
+- grp.foundations.join-of-subgroups
+annotations:
+  uses_note:
+  - '[[grp.foundations.intersection-of-subgroups]], [[grp.foundations.intersection-closed-family-is-complete-lattice]],
+    [[grp.foundations.generated-subgroup]], [[grp.foundations.join-is-products-from-the-union]].'
+  packaging:
+  - 'Direct: a special case of a general theorem.'

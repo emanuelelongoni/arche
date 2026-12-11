@@ -1,0 +1,39 @@
+id: grp.foundations.subgroup-tests.proof-tests-are-equivalent
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof of the subgroup tests.**
+
+  *Idea.* Statements 2 and 3 are the definition with what the lemma gives written out. From closure under $(a, b) \mapsto a b^{-1}$ alone, the identity, the inverses and the products come back one after another: $e = a a^{-1}$, then $b^{-1} = e b^{-1}$, then $ab = a (b^{-1})^{-1}$.
+
+  *1 implies 2.* Let $H \le G$. By definition $H$ is closed under the product. By [[grp.foundations.subgroup-identity]], the identity of $H$ is $e$, so $e \in H$, and the inverse in $H$ of each $a \in H$ is $a^{-1}$, so $a^{-1} \in H$.
+
+  *2 implies 3.* $e \in H$, so $H \ne \emptyset$.
+
+  *3 implies 4.* Let $a, b \in H$. Then $b^{-1} \in H$ by closure under inverses, and $a b^{-1} \in H$ by closure under the product.
+
+  *4 implies 2.* Since $H \ne \emptyset$, choose $a \in H$. Applying the hypothesis to the pair $a, a$ gives $e = a a^{-1} \in H$. Now let $b \in H$; applying the hypothesis to the pair $e, b$ gives $b^{-1} = e b^{-1} \in H$. Finally let $a, b \in H$. Then $b^{-1} \in H$, as just shown, and applying the hypothesis to the pair $a, b^{-1}$ gives $a (b^{-1})^{-1} \in H$. Since $b b^{-1} = e = b^{-1} b$, the element $b$ is an inverse of $b^{-1}$, and inverses are unique ([[grp.foundations.identity-and-inverse-unique]]), so $(b^{-1})^{-1} = b$ and $ab \in H$.
+
+  *2 implies 1.* $H$ is closed under the product, so the product restricts to an operation on $H$. Associativity is an equation that holds for all elements of $G$, so it holds for all elements of $H$ ([[grp.foundations.closed-subset]]). The element $e$ lies in $H$ and satisfies $ea = a = ae$ for every $a \in H$, so it is an identity of $H$. Each $a \in H$ has $a^{-1} \in H$ with $a a^{-1} = e = a^{-1} a$, so it has an inverse in $H$. So $H$ is a group under the restricted product, that is, $H \le G$. $\blacksquare$
+source:
+  path: lessons/groups/foundations/07-subgroups.md
+  first: 250
+  last: 267
+cited_uses:
+- atom: grp.foundations.closed-subset
+  citation: '[[grp.foundations.subgroup-identity]], [[grp.foundations.identity-and-inverse-unique]], [[grp.foundations.closed-subset]].'
+- atom: grp.foundations.identity-and-inverse-unique
+  citation: '[[grp.foundations.subgroup-identity]], [[grp.foundations.identity-and-inverse-unique]], [[grp.foundations.closed-subset]].'
+- atom: grp.foundations.subgroup-identity
+  citation: '[[grp.foundations.subgroup-identity]], [[grp.foundations.identity-and-inverse-unique]], [[grp.foundations.closed-subset]].'
+legacy_target: grp.foundations.subgroup-tests
+references:
+- grp.foundations.closed-subset
+- grp.foundations.identity-and-inverse-unique
+- grp.foundations.subgroup-identity
+annotations:
+  uses_note:
+  - '[[grp.foundations.subgroup-identity]], [[grp.foundations.identity-and-inverse-unique]], [[grp.foundations.closed-subset]].'
+  packaging:
+  - A cycle of implications, each direct.

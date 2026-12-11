@@ -1,0 +1,31 @@
+id: x.grp.homs.aut-of-cyclic.15.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  *Only if.* If $x \equiv y^2 \pmod{2^e}$ with $x$ odd, then $y$ is odd, $y = 2a + 1$, and $y^2 = 4a(a+1) + 1 \equiv 1 \pmod 8$ because $a(a+1)$ is even. As $8$ divides $2^e$, $x \equiv 1 \pmod 8$.
+
+  *If.* Let $G = (\mathbb{Z}/2^e)^\times$, $S = \lbrace u^2 : u \in G \rbrace$ and $T = \lbrace u \in G : u \equiv 1 \pmod 8 \rbrace$. The previous paragraph shows $S \subseteq T$. By part 2 of [[grp.homs.units-mod-power-of-two]] every unit is $\pm 5^i$, so $S = \lbrace 5^{2i} \rbrace = \langle 25 \rangle$. Since $5$ has order $2^{e-2}$, which is even, $25 = 5^2$ has order $2^{e-2}/2 = 2^{e-3}$ ([[grp.foundations.order-of-power]]), so $|S| = 2^{e-3}$. The units $1, 9, 17, \dots$ congruent to $1$ modulo $8$ between $1$ and $2^e$ number $2^e / 8 = 2^{e-3}$, so $|T| = 2^{e-3}$. A subset of a finite set of the same size is the whole set: $S = T$.
+
+  *Four roots.* Squaring $u \mapsto u^2$ is a homomorphism of the abelian group $G$, with kernel the solutions of $u^2 \equiv 1$, of which there are exactly four (part 3 of [[grp.homs.units-mod-power-of-two]]). Each fibre of a homomorphism over a point of its image is a coset of the kernel ([[grp.homs.fibres-of-homomorphism]]), so each square has exactly four square roots. $\blacksquare$
+source:
+  path: lessons/groups/homomorphisms/10-aut-of-cyclic.md
+  first: 787
+  last: 804
+solves: x.grp.homs.aut-of-cyclic.15
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.compare-sizes-to-force-equality]].'
+references:
+- grp.foundations.order-of-power
+- grp.homs.fibres-of-homomorphism
+- grp.homs.units-mod-n-decomposition
+- grp.homs.units-mod-power-of-two
+- tech.compare-sizes-to-force-equality
+annotations:
+  technique_note:
+  - '[[tech.compare-sizes-to-force-equality]].'
+  related_uses:
+  - The same comparison of sizes identifies the squares modulo an odd prime $p$ as the $(p-1)/2$ units
+    of the subgroup of index $2$ in the cyclic group $(\mathbb{Z}/p)^\times$; it is also the last step
+    of Proof A of [[grp.homs.units-mod-n-decomposition]] and of part 2 of [[grp.homs.units-mod-power-of-two]].

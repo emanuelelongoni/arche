@@ -1,0 +1,19 @@
+id: grp.zoo.eg-three-quotients-of-a-group-of-order-16
+kind: example
+cluster: zoo
+status: draft
+body: |-
+  **Example (choosing the central subgroup to divide by).** To show that a list of relations is realised by a group of order $4n$, one can start from a known group of order $8n$ in which the conjugation relation already holds, and divide by a central subgroup $N$ of order $2$. The subgroup must be chosen so that $aN$ still has order $2n$ and $bN$ still has order $4$. Take $n = 2$: $K = C_4 \rtimes C_4$ has order $16$, with $a$ and $b$ of order $4$ and $bab^{-1} = a^{-1}$, and its centre $\lbrace e, a^2, b^2, a^2b^2 \rbrace$ contains three subgroups of order $2$.
+
+  | $N$ | order of $aN$ | order of $bN$ | $K/N$ |
+  |---|---|---|---|
+  | $\lbrace e, a^2b^2 \rbrace$ | $4$ | $4$ | $Q_8$ |
+  | $\lbrace e, b^2 \rbrace$ | $4$ | $2$ | $D_4$ |
+  | $\lbrace e, a^2 \rbrace$ | $2$ | $4$ | $C_2 \times C_4$ |
+
+  Only the first choice keeps both orders. The second makes $b$ an involution and gives the dihedral group; the third halves the order of $a$ and gives an abelian group. One group of order $16$ has three different groups of order $8$ as central quotients. Exercise 15 does this for every $n$.
+source:
+  path: lessons/groups/zoo/08-dicyclic-groups.md
+  first: 440
+  last: 450
+references: []

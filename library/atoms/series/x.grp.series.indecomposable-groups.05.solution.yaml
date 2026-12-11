@@ -1,0 +1,38 @@
+id: x.grp.series.indecomposable-groups.05.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  Suppose $G = H \times K$ with $H \ne 1$ and $K \ne 1$. The orders of $H$ and $K$ divide $|G|$, so $H$ and $K$ are non-trivial finite $p$-groups, and their centres are non-trivial ([[grp.pgroups.centre-nontrivial]]). By part 4 of [[grp.series.direct-factors-and-normality]], $Z(G) = Z(H) \times Z(K)$. Each of $Z(H)$ and $Z(K)$ is a non-trivial $p$-group and so contains a subgroup of order $p$ ([[grp.actions.cauchy]]); call them $P_H$ and $P_K$. They are different, because $P_H \cap P_K \le H \cap K = 1$. So $Z(G)$ has two subgroups of order $p$. A cyclic group has at most one subgroup of each order ([[grp.foundations.subgroups-of-cyclic]]). So $Z(G)$ is not cyclic, a contradiction.
+
+  A second way: every normal subgroup other than $1$ of a finite $p$-group meets the centre in more than $e$ ([[grp.pgroups.normal-meets-centre]]), so it contains the only subgroup $P$ of order $p$ of the cyclic group $Z(G)$; now part 2 of [[grp.series.indecomposability-criteria]] applies with $M = P$.
+
+  The converse is false: [[grp.series.eg-indecomposable-group-with-non-cyclic-centre]].
+source:
+  path: lessons/groups/series/11-indecomposable-groups.md
+  first: 789
+  last: 806
+solves: x.grp.series.indecomposable-groups.05
+techniques:
+- atom: tech.read-invariants-of-a-product-factorwise
+  citation: '[[tech.read-invariants-of-a-product-factorwise]] (proposed): the centre of a product is the
+    product of the centres, so a centre that cannot be a product of two non-trivial groups rules out a
+    decomposition.'
+references:
+- grp.actions.cauchy
+- grp.foundations.subgroups-of-cyclic
+- grp.pgroups.centre-nontrivial
+- grp.pgroups.generalised-quaternion-properties
+- grp.pgroups.normal-meets-centre
+- grp.series.decomposition-of-dihedral-groups
+- grp.series.direct-factors-and-normality
+- grp.series.eg-indecomposable-group-with-non-cyclic-centre
+- grp.series.indecomposability-criteria
+- tech.read-invariants-of-a-product-factorwise
+annotations:
+  technique_note:
+  - '[[tech.read-invariants-of-a-product-factorwise]] (proposed): the centre of a product is the product
+    of the centres, so a centre that cannot be a product of two non-trivial groups rules out a decomposition.'
+  related_uses:
+  - Proof B of [[grp.series.decomposition-of-dihedral-groups]]; Exercise 12; [[grp.pgroups.generalised-quaternion-properties]],
+    whose groups have centre of order $2$.

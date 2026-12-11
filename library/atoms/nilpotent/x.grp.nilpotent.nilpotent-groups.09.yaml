@@ -1,0 +1,22 @@
+id: x.grp.nilpotent.nilpotent-groups.09
+kind: problem
+cluster: nilpotent
+status: draft
+body: |-
+  The following argument claims to prove that if $N \trianglelefteq G$ and both $N$ and $G/N$ are nilpotent, then $G$ is nilpotent. Exactly one step is wrong. Which, and why?
+
+  > Let $\pi \colon G \to G/N$ be the quotient map.
+  > (1) Choose a central series $\lbrace e \rbrace = N_0 \le N_1 \le \dots \le N_a = N$ of $N$ and a central series $\bar G_0 \le \bar G_1 \le \dots \le \bar G_b = G/N$ of $G/N$, with $\bar G_0$ trivial.
+  > (2) Put $M_j = \pi^{-1}(\bar G_j)$. By the correspondence theorem, $N = M_0 \le M_1 \le \dots \le M_b = G$.
+  > (3) For $j < b$, $x \in M_{j+1}$ and $g \in G$, the image $\pi([x, g]) = [\pi(x), \pi(g)]$ lies in $\bar G_j$, so $[x, g] \in M_j$; hence $[M_{j+1}, G] \le M_j$.
+  > (4) For $i < a$, $[N_{i+1}, G] \le N_i$, because the series of $N$ is central.
+  > (5) By (3) and (4), $\lbrace e \rbrace = N_0 \le \dots \le N_a = M_0 \le \dots \le M_b = G$ is a central series of $G$, of length $a + b$.
+source:
+  path: lessons/groups/nilpotent/02-nilpotent-groups.md
+  first: 666
+  last: 690
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

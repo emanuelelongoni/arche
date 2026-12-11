@@ -1,0 +1,36 @@
+id: x.grp.free.nielsen-schreier.08.solution
+kind: solution
+cluster: free
+status: draft
+body: True. By [[grp.free.eg-even-length-subgroup]], $u = ba^{-1}$, $v = a^2$, $w = ab$ are a free basis
+  of $E$; so there is an isomorphism $\varphi \colon F(x, y, z) \to E$ with $x \mapsto u$, $y \mapsto
+  v$, $z \mapsto w$ ([[grp.free.basis-criterion]]). Now $b^2 = ba^{-1} \cdot ab = uw$. Let $\alpha$ be
+  the endomorphism of $F(x, y, z)$ with $x \mapsto xz$, $y \mapsto y$, $z \mapsto z$, and $\beta$ the
+  one with $x \mapsto xz^{-1}$, $y \mapsto y$, $z \mapsto z$. Both $\alpha \circ \beta$ and $\beta \circ
+  \alpha$ fix $x, y, z$, so they are the identity ([[grp.free.universal-property]], uniqueness), and $\alpha$
+  is an automorphism. Hence $\varphi \circ \alpha$ is an isomorphism $F(x, y, z) \to E$, and it sends
+  $x, y, z$ to $uw = b^2$, $a^2$, $ab$. By the basis criterion these three elements are a free basis of
+  $E$.
+source:
+  path: lessons/groups/free/13-nielsen-schreier.md
+  first: 818
+  last: 831
+solves: x.grp.free.nielsen-schreier.08
+techniques:
+- atom: tech.mutually-inverse-homs
+  citation: '[[tech.mutually-inverse-homs]] (proposed in the cluster''s `proposals.yaml`), to see that
+    the change of basis is invertible.'
+references:
+- grp.free.basis-criterion
+- grp.free.eg-even-length-subgroup
+- grp.free.false-unshortenable-set-is-a-basis
+- grp.free.nielsen-schreier.proof-nielsen-reduction
+- grp.free.universal-property
+- tech.mutually-inverse-homs
+annotations:
+  technique_note:
+  - '[[tech.mutually-inverse-homs]] (proposed in the cluster''s `proposals.yaml`), to see that the change
+    of basis is invertible.'
+  related_uses:
+  - The "proved" steps of [[grp.free.nielsen-schreier.proof-nielsen-reduction]]; [[grp.free.false-unshortenable-set-is-a-basis]],
+    where all four of $a^2, ab, ba^{-1}, b^2$ are taken together and are not a basis.

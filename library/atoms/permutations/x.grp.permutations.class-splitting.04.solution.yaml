@@ -1,0 +1,40 @@
+id: x.grp.permutations.class-splitting.04.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answer.**
+
+  | element | centraliser in $S_5$ | odd element | centraliser in $A_5$ | class in $A_5$ |
+  |---|---|---|---|---|
+  | $e$ | $120$ | $(1\,2)$ | $60$ | $1$ |
+  | $(1\,2)(3\,4)$ | $8$ | $(1\,2)$ | $4$ | $15$ |
+  | $(1\,2\,3)$ | $6$ | $(4\,5)$ | $3$ | $20$ |
+  | $(1\,2\,3\,4\,5)$ | $5$ | none | $5$ | $12$ |
+
+  The products $60 \cdot 1$, $4 \cdot 15$, $3 \cdot 20$, $5 \cdot 12$ are all $60$. The centraliser of $(1\,2)(3\,4)$ in $A_5$ is $\lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$.
+
+  The orders in $S_5$ come from $\prod_i i^{m_i} m_i!$, where $m_i$ is the number of cycles of length $i$, fixed points included ([[grp.permutations.centraliser-of-permutation]]): $1^5 \cdot 5! = 120$; type $2, 2, 1$: $2^2 \cdot 2! \cdot 1 = 8$; type $3, 1, 1$: $3 \cdot 1^2 \cdot 2! = 6$; type $5$: $5$. The odd elements listed commute with the element: $(1\,2)$ is a cycle of $(1\,2)(3\,4)$, and $(4\,5)$ is disjoint from $(1\,2\,3)$. The centraliser of the $5$-cycle is $\langle (1\,2\,3\,4\,5) \rangle$, all even. The centraliser in $A_5$ is the even part, of half the order when there is an odd element and of the full order otherwise ([[grp.permutations.subgroup-half-even]]). The class sizes in $A_5$ are those of [[grp.permutations.classes-of-a5]].
+
+  For $(1\,2)(3\,4)$: an element commuting with it permutes its fixed point set $\lbrace 5 \rbrace$, so fixes $5$, and permutes the two transpositions; the eight such permutations of $1, 2, 3, 4$ are $e$, $(1\,2)$, $(3\,4)$, $(1\,2)(3\,4)$, $(1\,3)(2\,4)$, $(1\,4)(2\,3)$, $(1\,3\,2\,4)$ and $(1\,4\,2\,3)$, and the even ones are the four listed.
+source:
+  path: lessons/groups/permutations/08-class-splitting.md
+  first: 522
+  last: 548
+solves: x.grp.permutations.class-splitting.04
+techniques:
+- atom: tech.act-by-conjugation-on-elements
+  citation: '[[tech.act-by-conjugation-on-elements]].'
+references:
+- grp.cosets.class-size-is-index
+- grp.permutations.centraliser-of-permutation
+- grp.permutations.classes-of-a5
+- grp.permutations.subgroup-half-even
+- grp.zoo.s5-classes
+- tech.act-by-conjugation-on-elements
+annotations:
+  technique_note:
+  - '[[tech.act-by-conjugation-on-elements]].'
+  related_uses:
+  - The same table for $S_5$ is in [[grp.zoo.s5-classes]]; the products being $60$ is the orbit–stabiliser
+    theorem for conjugation, [[grp.cosets.class-size-is-index]].

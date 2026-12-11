@@ -1,0 +1,43 @@
+id: x.grp.free.ping-pong.04.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) False. (d) True. (e) False.
+
+  (a) Let $w$ be a non-empty reduced word in two symbols, with block form $x^{n_1} y^{m_1} \cdots$ (beginning with either symbol). Its value at $(g^2, h^2)$ is the value at $(g, h)$ of the word $x^{2n_1} y^{2m_1} \cdots$, which is again in block form, hence non-empty and reduced. Since $g, h$ are a free basis, that value is not $e$. By [[grp.free.basis-criterion]], $g^2, h^2$ are a free basis.
+
+  (b) $g = T$, $h = L$: the squares $T^2 = a$, $L^2 = b$ are a free basis by [[grp.free.sanov-subgroup]], and $T, L$ are not, since $T L^{-1} T$ has order $4$.
+
+  (c) $T$ and $L$ again: $T^n = \begin{pmatrix} 1 & n \\ 0 & 1 \end{pmatrix} \ne I$ for $n \ne 0$, likewise $L^n$, and $TL \ne LT$. Another witness: $x \mapsto 2x$ and $x \mapsto x + 1$ on $\mathbb{Q}$ ([[grp.free.false-torsion-free-two-generator-is-free]]).
+
+  (d) By [[grp.free.sanov-subgroup]] with $m = 3$ the subgroup is free, and a free group has no element of finite order other than the identity ([[grp.free.free-groups-torsion-free]]).
+
+  (e) Let $S_2$ act on $\lbrace 1, 2 \rbrace$ with $A = \lbrace 1 \rbrace$, $B = \lbrace 2 \rbrace$ and $g = h = (1\,2)$. Then $g \cdot B = A$, $h \cdot A = B$, and $gh = e$. The hypothesis controls $g$ and $h$ but not their powers; with the inclusions for all non-zero powers, $gh$ does have infinite order, by [[grp.free.ping-pong]].
+source:
+  path: lessons/groups/free/12-ping-pong.md
+  first: 816
+  last: 845
+solves: x.grp.free.ping-pong.04
+techniques:
+- atom: tech.drop-a-hypothesis
+  citation: '[[tech.drop-a-hypothesis]] for (b), (c), (e): each weakens a true statement and a witness
+    shows the loss. (a) and (d) apply the basis criterion and two theorems directly.'
+references:
+- grp.free.basis-criterion
+- grp.free.eg-free-subgroups-of-f2
+- grp.free.eg-three-non-examples
+- grp.free.false-ping-pong-with-two-groups-of-order-two
+- grp.free.false-torsion-free-two-generator-is-free
+- grp.free.free-groups-torsion-free
+- grp.free.ping-pong
+- grp.free.sanov-subgroup
+- tech.drop-a-hypothesis
+annotations:
+  technique_note:
+  - '[[tech.drop-a-hypothesis]] for (b), (c), (e): each weakens a true statement and a witness shows the
+    loss. (a) and (d) apply the basis criterion and two theorems directly.'
+  related_uses:
+  - (a) is the first part of [[grp.free.eg-free-subgroups-of-f2]], carried from $F(a, b)$ to any free
+    basis; (e) is the witness of [[grp.free.false-ping-pong-with-two-groups-of-order-two]]; (c) is the
+    non-example of [[grp.free.eg-three-non-examples]].

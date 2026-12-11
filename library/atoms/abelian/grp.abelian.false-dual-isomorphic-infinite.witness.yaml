@@ -1,0 +1,18 @@
+id: grp.abelian.false-dual-isomorphic-infinite.witness
+kind: witness
+cluster: abelian
+status: draft
+body: |-
+  ($\mathbb{Z}$ written additively). A character of $\mathbb{Z}$ is determined by $z = \chi(1)$, since $\chi(n) = z^n$, and every $z \in \mathbb{C}^\times$ occurs, because $n \mapsto z^n$ is a homomorphism. So $\chi \mapsto \chi(1)$ is an isomorphism $\widehat{\mathbb{Z}} \to \mathbb{C}^\times$. Now $\mathbb{C}^\times$ has the element $-1$ of order $2$, and $\mathbb{Z}$ has no element of order $2$. So $\widehat{\mathbb{Z}} \not\cong \mathbb{Z}$. Everything here is proved in this paragraph. (If characters are required to take values of absolute value $1$, as is usual for infinite groups, the same argument gives $\widehat{\mathbb{Z}} \cong$ the circle group, which still contains $-1$.)
+
+  *Where the argument fails.* In Proof A of [[grp.abelian.dual-group]], at [[grp.abelian.dual-of-cyclic]]: for a cyclic group of infinite order the image of a generator need satisfy no equation $z^n = 1$, so the dual is all of $\mathbb{C}^\times$, not a group of roots of unity. In Proof B, the first two steps still hold for $\mathbb{Z}$: $\widehat{\mathbb{Z}}[n] = (n\mathbb{Z})^\perp$, and under $\chi \mapsto \chi(1)$ this is $\mu_n$, with $n$ elements, which is $[\mathbb{Z} : n\mathbb{Z}]$. The step that fails is the next one, $[G : G^n] = |G[n]|$, part 3 of [[grp.abelian.power-and-torsion-subgroups]], which needs $G$ finite: $[\mathbb{Z} : n\mathbb{Z}] = n$ but $\mathbb{Z}[n] = \lbrace 0 \rbrace$. The criterion that Proof B ends with also needs finiteness ([[grp.abelian.false-killed-subgroups-determine-infinite]]).
+source:
+  path: lessons/groups/abelian/08-characters.md
+  first: 582
+  last: 590
+refutes: grp.abelian.false-dual-isomorphic-infinite
+references:
+- grp.abelian.dual-group
+- grp.abelian.dual-of-cyclic
+- grp.abelian.false-killed-subgroups-determine-infinite
+- grp.abelian.power-and-torsion-subgroups

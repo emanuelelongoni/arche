@@ -1,0 +1,16 @@
+id: grp.sylow.false-abelian-simple-in-alternating.witness
+kind: witness
+cluster: sylow
+status: draft
+body: |-
+  $C_2$, with its trivial subgroup of index $2$. The action on the two cosets swaps them, a transposition, so the image is $S_2$, which is not inside $A_2 = \lbrace e \rbrace$. No other simple group is a witness. A non-abelian simple group is not one, by [[grp.sylow.simple-embeds-in-alternating]]. An abelian simple group $A$ is cyclic of prime order: every subgroup of $A$ is normal, and by Cauchy's theorem ([[grp.actions.cauchy]]) $A$ has a subgroup of prime order, which must be all of $A$. In $C_p$ the only subgroup of index greater than $1$ is $\lbrace e \rbrace$, of index $p$, and the action on its $p$ cosets is the action of $C_p$ on itself by translation, in which a generator acts as a $p$-cycle and every element as a power of it. For an odd prime $p$ a $p$-cycle is even, so $C_p$ lands in $A_p$. So $C_2$ is the only witness. The check script confirms the parities for $p \le 13$; the argument here covers every $p$.
+
+  *Where the argument fails.* In Proof A the kernel $L$ of the sign has index $2$, and it was excluded because it would be a normal subgroup other than $\lbrace e \rbrace$ and $G$. For $|G| = 2$, $L = \lbrace e \rbrace$, and nothing is excluded.
+source:
+  path: lessons/groups/sylow/09-no-simple-below-60.md
+  first: 473
+  last: 481
+refutes: grp.sylow.false-abelian-simple-in-alternating
+references:
+- grp.actions.cauchy
+- grp.sylow.simple-embeds-in-alternating

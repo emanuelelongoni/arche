@@ -1,0 +1,41 @@
+id: x.grp.series.minimal-normal-subgroups.18.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  (a) By case (B) of [[grp.series.abelian-or-centreless-minimal-normal]], $G$ acts on the set $\lbrace S_1, \dots, S_k \rbrace$ by conjugation, and the action is transitive. The stabiliser of $S_1$ is $N_G(S_1)$ ([[grp.actions.conjugation-on-subgroups]]). By the orbit–stabiliser theorem ([[grp.actions.orbit-stabiliser-index]]), $k = [G : N_G(S_1)]$. Since $S_1$ is normal in $N$, $N \le N_G(S_1)$, and so
+
+  $$[G : N] = [G : N_G(S_1)] \cdot [N_G(S_1) : N] = k \cdot [N_G(S_1) : N]$$
+
+  ([[grp.cosets.index-multiplicative]]). So $k$ divides $[G : N]$.
+
+  (b) $3600 = 2^4 \cdot 3^2 \cdot 5^2$ is not a power of a prime, so $N$ is not an elementary abelian $p$-group, and $N$ is of kind (B): $N = S_1 \times \cdots \times S_k$ with $|S_1|^k = 3600$, and $k \ge 2$ because $N$ is not simple. In the prime factorisation of $|S_1|^k$ every exponent is a multiple of $k$; the exponents of $3600$ are $4, 2, 2$, so $k$ divides $2$. Hence $k = 2$, and by (a), $2$ divides $[G : N]$.
+
+  The group $W$ of the pair is an example: $[W : B] = 2$, and $N_W(A) = B$.
+source:
+  path: lessons/groups/series/08-minimal-normal-subgroups.md
+  first: 1018
+  last: 1039
+solves: x.grp.series.minimal-normal-subgroups.18
+techniques:
+- atom: tech.act-by-conjugation-on-subgroups
+  citation: '[[tech.act-by-conjugation-on-subgroups]] with [[tech.orbit-sizes-divide-the-order]].'
+- atom: tech.orbit-sizes-divide-the-order
+  citation: '[[tech.act-by-conjugation-on-subgroups]] with [[tech.orbit-sizes-divide-the-order]].'
+references:
+- grp.actions.conjugation-on-subgroups
+- grp.actions.orbit-stabiliser
+- grp.actions.orbit-stabiliser-index
+- grp.cosets.index-multiplicative
+- grp.series.abelian-or-centreless-minimal-normal
+- grp.series.chief-factor-structure
+- grp.sylow.counting
+- tech.act-by-conjugation-on-subgroups
+- tech.orbit-sizes-divide-the-order
+annotations:
+  technique_note:
+  - '[[tech.act-by-conjugation-on-subgroups]] with [[tech.orbit-sizes-divide-the-order]].'
+  related_uses:
+  - '[[grp.sylow.counting]] counts Sylow subgroups as the index of a normaliser in the same way; [[grp.actions.orbit-stabiliser]];
+    in [[grp.series.chief-factor-structure]] the same count limits the chief factors of a group of given
+    order.'

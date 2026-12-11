@@ -1,0 +1,43 @@
+id: x.tech.bezout-on-exponents.16.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* The hypothesis "$3 \nmid |G|$" pairs the exponent $3$ with the order of the group, which is the cue: every element is a cube. That turns a statement about cubes into a statement about all elements. The rest is expanding and cancelling.
+
+  *Step 1.* For all $x, y$: $xyxyxy = xxxyyy$. Cancel $x$ on the left and $y$ on the right: $yxyx = xxyy$, that is,
+
+  $$(yx)^2 = x^2 y^2 . \qquad (\ast)$$
+
+  *Step 2.* By the hypothesis applied to $y$ and $x$, $(yx)^3 = y^3 x^3$. By $(\ast)$, $(yx)^3 = (yx)^2 \, yx = x^2 y^2 \, y x = x^2 y^3 x$. So $y^3 x^3 = x^2 y^3 x$, and cancelling $x$ on the right, $y^3 x^2 = x^2 y^3$: every square commutes with every cube.
+
+  *Step 3.* Let $n = |G|$. Since $3 \nmid n$, write $3a + nb = 1$. Every $z \in G$ is $z = (z^a)^3 (z^n)^b = (z^a)^3$, a cube. So by Step 2 every square $x^2$ commutes with every element of $G$.
+
+  *Step 4.* Apply $(\ast)$ with $x$ and $y$ exchanged: $(xy)^2 = y^2 x^2$, and $y^2 x^2 = x^2 y^2$ by Step 3. So $xyxy = xxyy$; cancelling $x$ on the left and $y$ on the right gives $yx = xy$.
+
+  *The condition is needed.* Let $G$ be the group of upper unitriangular $3 \times 3$ matrices over $\mathbb{F}_3$, of order $27$. Every element $g = I + N$, with $N$ strictly upper triangular, satisfies $g^3 = I + 3N + 3N^2 + N^3 = I$, since $3 = 0$ in $\mathbb{F}_3$ and $N^3 = 0$. So both sides of $(xy)^3 = x^3 y^3$ are $I$, while $G$ is not abelian: the matrices with a single $1$ in position $(1, 2)$, respectively $(2, 3)$, above the diagonal do not commute.
+source:
+  path: lessons/techniques/bezout-on-exponents.md
+  first: 583
+  last: 608
+solves: x.tech.bezout-on-exponents.16
+techniques:
+- atom: tech.bezout-on-exponents
+  citation: '[[tech.bezout-on-exponents]] in Step 3; [[tech.evaluate-a-product-two-ways]] in Steps 1,
+    2 and 4.'
+- atom: tech.evaluate-a-product-two-ways
+  citation: '[[tech.bezout-on-exponents]] in Step 3; [[tech.evaluate-a-product-two-ways]] in Steps 1,
+    2 and 4.'
+references:
+- grp.foundations.cube-law
+- grp.foundations.false-cube-law-abelian
+- grp.foundations.square-law-abelian
+- grp.zoo.heisenberg-p
+- tech.bezout-on-exponents
+- tech.evaluate-a-product-two-ways
+annotations:
+  technique_note:
+  - '[[tech.bezout-on-exponents]] in Step 3; [[tech.evaluate-a-product-two-ways]] in Steps 1, 2 and 4.'
+  related_uses:
+  - '[[grp.foundations.cube-law]] is this statement, and [[grp.foundations.false-cube-law-abelian]] with
+    [[grp.zoo.heisenberg-p]] is the example; [[grp.foundations.square-law-abelian]] is Step 4 on its own.'

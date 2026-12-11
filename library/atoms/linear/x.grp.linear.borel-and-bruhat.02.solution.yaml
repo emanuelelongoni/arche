@@ -1,0 +1,66 @@
+id: x.grp.linear.borel-and-bruhat.02.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **(a)** Use statement 2 of [[grp.linear.bruhat]]: $w(j)$ is the largest $i$ for which the block in rows $i, \dots, n$ gains rank when column $j$ is added to columns $1, \dots, j - 1$.
+
+  **$h_1$.** Column $1$ is $(1, 0, 1, 0)$; its lowest non-zero entry is in row $3$, so $w(1) = 3$. Adding column $2$: row $4$ of the first two columns is $(0, 1)$, of rank $1$, while row $4$ of the first column alone is $(0)$; the rank of the block starting at row $4$ jumps, so $w(2) = 4$. Adding column $3$: rows $4$ alone, $(0, 1, 0)$, still rank $1$; rows $3, 4$, namely $(1, 1, 0)$ and $(0, 1, 0)$, rank $2$ as before; rows $2, 3, 4$, namely $(0, 1, 1), (1, 1, 0), (0, 1, 0)$, have determinant $1$, so rank $3$, up from $2$. So $w(3) = 2$, and then $w(4) = 1$. Thus $w = 3421$. The full table of ranks $r(i, j)$ is
+
+  | | $j = 1$ | $j = 2$ | $j = 3$ | $j = 4$ |
+  |---|---|---|---|---|
+  | $i = 1$ | $1$ | $2$ | $3$ | $4$ |
+  | $i = 2$ | $1$ | $2$ | $3$ | $3$ |
+  | $i = 3$ | $1$ | $2$ | $2$ | $2$ |
+  | $i = 4$ | $0$ | $1$ | $1$ | $1$ |
+
+  The inversions of $3421$ are all pairs except the first one $(3, 4)$: $\ell(w) = 5$. The cell has $2^5\,|B| = 32 \cdot 64 = 2048$ elements.
+
+  **$h_2$.** Column $1$ is $(0, 1, 2)$, lowest non-zero entry in row $3$: $w(1) = 3$. Adding column $2$: row $3$ is $(2, 2)$, rank $1$, no jump; rows $2, 3$ are $(1, 1), (2, 2)$, proportional, rank $1$, no jump; rows $1, 2, 3$ have rank $2$, up from $1$. So $w(2) = 1$ and $w(3) = 2$: $w = 312$, with $\ell(w) = 2$. Here $|B| = 2^3 \cdot 3^3 = 216$, and the cell has $3^2 \cdot 216 = 1944$ elements.
+
+  **(b)** Run the algorithm of [[grp.linear.bruhat.proof-row-reduce-from-the-bottom-keeping-pivots]] over $\mathbb{F}_3$.
+
+  Column $1$ is $(0, 1, 2)$: the pivot is the $2$ in row $3$. Above it, row $2$ has a $1$; add $1$ times row $3$ to row $2$ (multiply on the left by $E_{23}(1)$), since $1 + 2 = 0$. Row $2$ becomes $(0, 0, 1)$. To the right of the pivot, row $3$ is $(2, 2, 1)$: add $2$ times column $1$ to column $2$ ($2 + 2 \cdot 2 = 0$) and $1$ times column $1$ to column $3$ ($1 + 2 = 0$), that is, multiply on the right by $E_{12}(2)$ and then by $E_{13}(1)$. Column $1$ is zero outside row $3$, so only row $3$ changes:
+
+  $$m = \begin{pmatrix} 0 & 1 & 2 \\ 0 & 0 & 1 \\ 2 & 0 & 0 \end{pmatrix}.$$
+
+  Column $2$ is $(1, 0, 0)$: the pivot is the $1$ in row $1$, with nothing above it. To its right stands $2$: add $1$ times column $2$ to column $3$ (multiply on the right by $E_{23}(1)$). Column $3$ becomes $(0, 1, 0)$, and
+
+  $$E_{23}(1)\; h_2\; E_{12}(2)\,E_{13}(1)\,E_{23}(1) = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ 2 & 0 & 0 \end{pmatrix} = P_w\,\mathrm{diag}(2, 1, 1), \qquad w = 312,$$
+
+  in agreement with (a). Solving for $h_2$, with $E_{ab}(c)^{-1} = E_{ab}(-c)$ and $-1 = 2$, $-2 = 1$ in $\mathbb{F}_3$:
+
+  $$h_2 = E_{23}(2)\; P_w\; b, \qquad b = \mathrm{diag}(2, 1, 1)\,E_{23}(2)\,E_{13}(2)\,E_{12}(1) = \begin{pmatrix} 2 & 2 & 1 \\ 0 & 1 & 2 \\ 0 & 0 & 1 \end{pmatrix}.$$
+
+  Check: $P_w$ has its ones in places $(3,1), (1,2), (2,3)$, so the rows of $P_wb$ are rows $2, 3, 1$ of $b$: $(0,1,2), (0,0,1), (2,2,1)$. Adding $2$ times the third to the second gives $(4, 4, 3) = (1, 1, 0)$, and the result is $h_2$. The left factor $E_{23}(2)$ lies in $U_w$: in the list $312$ the value $2$ stands to the right of $3$, so the place $(2, 3)$ is free (the place $(1,3)$ is free too, and $(1,2)$ is not). By [[grp.linear.bruhat-normal-form]] these $u$ and $b$ are the only ones.
+source:
+  path: lessons/groups/linear/08-borel-and-bruhat.md
+  first: 810
+  last: 856
+solves: x.grp.linear.borel-and-bruhat.02
+techniques:
+- atom: tech.reduce-to-the-identity-by-generators
+  citation: '[[tech.separate-orbits-by-an-invariant]] (proposed) in (a): the corner ranks do not change
+    under $B$ on either side, and on a permutation matrix they count ones. [[tech.reduce-to-the-identity-by-generators]]
+    in (b).'
+- atom: tech.separate-orbits-by-an-invariant
+  citation: '[[tech.separate-orbits-by-an-invariant]] (proposed) in (a): the corner ranks do not change
+    under $B$ on either side, and on a permutation matrix they count ones. [[tech.reduce-to-the-identity-by-generators]]
+    in (b).'
+references:
+- grp.linear.bruhat
+- grp.linear.bruhat-normal-form
+- grp.linear.bruhat.proof-ranks-of-corner-submatrices
+- grp.linear.bruhat.proof-row-reduce-from-the-bottom-keeping-pivots
+- grp.linear.collinear-triples
+- grp.linear.eg-reduce-a-matrix-over-f5
+- tech.reduce-to-the-identity-by-generators
+- tech.separate-orbits-by-an-invariant
+annotations:
+  technique_note:
+  - '[[tech.separate-orbits-by-an-invariant]] (proposed) in (a): the corner ranks do not change under
+    $B$ on either side, and on a permutation matrix they count ones. [[tech.reduce-to-the-identity-by-generators]]
+    in (b).'
+  related_uses:
+  - '[[grp.linear.bruhat.proof-ranks-of-corner-submatrices]]; the worked case over $\mathbb{F}_5$ in [[grp.linear.eg-reduce-a-matrix-over-f5]];
+    for another invariant that separates orbits, the collinearity of a triple in [[grp.linear.collinear-triples]].'

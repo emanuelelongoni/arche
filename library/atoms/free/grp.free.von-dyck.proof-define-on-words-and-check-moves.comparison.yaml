@@ -1,0 +1,25 @@
+id: grp.free.von-dyck.proof-define-on-words-and-check-moves.comparison
+kind: comparison
+cluster: free
+status: draft
+body: '**Comparing the two proofs.** Proof A is structural: it never looks inside a word. It uses the
+  universal property of $F(X)$, the description of $N$ as the smallest normal subgroup containing $R$,
+  and the universal property of a quotient, and the same three steps define a homomorphism out of any
+  quotient $F/N$ once the generators of $N$ as a normal subgroup are known. Proof B unpacks the same fact
+  into a computation: it needs the harder description of $N$, as the set of words that moves reduce to
+  the empty word, but it shows *why* the relators are enough. Every relation that holds in $G$ is reached
+  from the relators by moves, and moves keep values. The idea is the one used in [[grp.free.model-gives-lower-bound.proof-define-the-map-on-normal-forms]],
+  freed from the need for normal forms. A third route is a corollary of [[grp.free.presentation-is-largest-model]]:
+  apply it with the subgroup $\langle \varphi(X) \rangle$ of $H$ as target, then follow with the inclusion;
+  that is Proof A again, since the largest-model theorem is proved in the same way. Proof A generalises
+  without change; Proof B is the one a computer would follow.'
+source:
+  path: lessons/groups/free/08-von-dyck.md
+  first: 256
+  last: 277
+source_proof_group:
+- grp.free.von-dyck.proof-factor-through-the-quotient
+- grp.free.von-dyck.proof-define-on-words-and-check-moves
+references:
+- grp.free.model-gives-lower-bound.proof-define-the-map-on-normal-forms
+- grp.free.presentation-is-largest-model

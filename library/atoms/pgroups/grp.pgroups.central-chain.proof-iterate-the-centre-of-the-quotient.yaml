@@ -1,0 +1,36 @@
+id: grp.pgroups.central-chain.proof-iterate-the-centre-of-the-quotient
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof of the central chain: climb one central step at a time.**
+
+  *Idea.* Having built $G_i$, the quotient $G/G_i$ is a non-trivial $p$-group while $i < n$, so it has a non-trivial centre; a central subgroup of order $p$ there pulls back to $G_{i+1}$.
+
+  Put $G_0 = \lbrace e \rbrace$. Suppose $0 \le i < n$ and that $G_0 < \cdots < G_i$ have been built, each normal in $G$ with $|G_j| = p^j$. The quotient $\overline{G} = G/G_i$ has order $p^{n-i} \ge p$, so its centre $Z(\overline{G})$ is not trivial ([[grp.pgroups.centre-nontrivial]]). As in Proof A, a power of a non-identity element of $Z(\overline{G})$ is a central element $\bar y$ of order $p$, and $\overline{C} = \langle \bar y \rangle$ is a subgroup of order $p$ of $Z(\overline{G})$, normal in $\overline{G}$ because it is central. Let $G_{i+1} = \lbrace g \in G : g G_i \in \overline{C} \rbrace$. By the correspondence theorem ([[grp.homs.correspondence]]), $G_{i+1}$ is normal in $G$, contains $G_i$, and has order $p \cdot p^i = p^{i+1}$; and $G_{i+1}/G_i = \overline{C}$, which lies in the centre of $G/G_i$.
+
+  After $n$ steps, $G_n$ is a subgroup of order $p^n$, so $G_n = G$. $\blacksquare$
+
+
+  The two forms of the centrality condition agree: $G_{i+1}/G_i$ is central in $G/G_i$ exactly when $(x G_i)(g G_i) = (g G_i)(x G_i)$ for all $x \in G_{i+1}$ and $g \in G$, that is $x^{-1} g^{-1} x g \in G_i$.
+source:
+  path: lessons/groups/pgroups/04-subgroups-of-every-order.md
+  first: 212
+  last: 225
+cited_uses:
+- atom: grp.foundations.order-of-power
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.foundations.order-of-power]], [[grp.homs.correspondence]].'
+- atom: grp.homs.correspondence
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.foundations.order-of-power]], [[grp.homs.correspondence]].'
+- atom: grp.pgroups.centre-nontrivial
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.foundations.order-of-power]], [[grp.homs.correspondence]].'
+legacy_target: grp.pgroups.central-chain
+references:
+- grp.foundations.order-of-power
+- grp.homs.correspondence
+- grp.pgroups.centre-nontrivial
+annotations:
+  uses_note:
+  - '[[grp.pgroups.centre-nontrivial]], [[grp.foundations.order-of-power]], [[grp.homs.correspondence]].'
+  packaging:
+  - Iteration (an induction on $i$ that builds the chain from the bottom).

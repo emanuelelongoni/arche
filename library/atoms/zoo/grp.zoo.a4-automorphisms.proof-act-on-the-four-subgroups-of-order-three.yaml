@@ -1,0 +1,42 @@
+id: grp.zoo.a4-automorphisms.proof-act-on-the-four-subgroups-of-order-three
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof B of the automorphism theorem: automorphisms permute the four subgroups of order 3.**
+
+  *Idea.* An automorphism permutes $P_1, P_2, P_3, P_4$, and the way it does so determines it, because the $P_i$ remember the points: $g P_i g^{-1} = P_{g(i)}$. So $\mathrm{Aut}(A_4)$ embeds in the permutations of four things, and conjugation by $S_4$ already fills them.
+
+  *The basic formula.* $P_i$ is the stabiliser of $i$ in $A_4$. For $g \in S_4$, $g P_i g^{-1}$ is a subgroup of $A_4$ (since $A_4$ is normal in $S_4$) consisting of even permutations fixing $g(i)$, and it has three elements, so
+
+  $$g P_i g^{-1} = P_{g(i)} \qquad (g \in S_4). \qquad (\ast)$$
+
+  This is [[grp.actions.stabilisers-conjugate]] for $S_4$ acting on the four points, intersected with $A_4$.
+
+  *Automorphisms act on the $P_i$.* An automorphism $\varphi$ maps a subgroup of order 3 to a subgroup of order 3, and by [[grp.zoo.a4-subgroup-lattice]] these are the four $P_i$. So $\varphi$ permutes them: there is a permutation $\bar\varphi$ of $1, 2, 3, 4$ with $\varphi(P_i) = P_{\bar\varphi(i)}$, and $\varphi \mapsto \bar\varphi$ is a homomorphism $\mathrm{Aut}(A_4) \to S_4$ ([[tech.act-by-conjugation-on-subgroups]] in a wider form: automorphisms in place of conjugations).
+
+  *The kernel is trivial.* Suppose $\varphi(P_i) = P_i$ for all $i$. Let $g \in A_4$ and $i$ a point. Apply $\varphi$ to $(\ast)$: $\varphi(g) \varphi(P_i) \varphi(g)^{-1} = \varphi(P_{g(i)})$, that is $\varphi(g) P_i \varphi(g)^{-1} = P_{g(i)}$. By $(\ast)$ for $\varphi(g)$ the left side is $P_{\varphi(g)(i)}$. The four $P_j$ are distinct, so $\varphi(g)(i) = g(i)$. This holds for every $i$, so $\varphi(g) = g$ for every $g$, and $\varphi$ is the identity. Hence $|\mathrm{Aut}(A_4)| \le 24$.
+
+  *Conjugation by $S_4$ fills it.* By $(\ast)$, $\gamma_g(P_i) = P_{g(i)}$, so $\bar{\gamma_g} = g$. Thus $g \mapsto \gamma_g$ followed by $\varphi \mapsto \bar\varphi$ is the identity of $S_4$. So $g \mapsto \gamma_g$ is injective, $\varphi \mapsto \bar\varphi$ is surjective, and, as $\varphi \mapsto \bar\varphi$ is also injective, both are isomorphisms. This is part 1; parts 2 and 3 follow from part 1 exactly as in Proof A. $\blacksquare$
+source:
+  path: lessons/groups/zoo/09-alternating-group-a4.md
+  first: 459
+  last: 480
+cited_uses:
+- atom: grp.actions.stabilisers-conjugate
+  citation: '[[grp.actions.stabilisers-conjugate]], [[grp.zoo.a4-subgroup-lattice]], [[grp.homs.automorphism-group]].'
+- atom: grp.homs.automorphism-group
+  citation: '[[grp.actions.stabilisers-conjugate]], [[grp.zoo.a4-subgroup-lattice]], [[grp.homs.automorphism-group]].'
+- atom: grp.zoo.a4-subgroup-lattice
+  citation: '[[grp.actions.stabilisers-conjugate]], [[grp.zoo.a4-subgroup-lattice]], [[grp.homs.automorphism-group]].'
+legacy_target: grp.zoo.a4-automorphisms
+references:
+- grp.actions.stabilisers-conjugate
+- grp.homs.automorphism-group
+- grp.zoo.a4-subgroup-lattice
+- tech.act-by-conjugation-on-subgroups
+annotations:
+  uses_note:
+  - '[[grp.actions.stabilisers-conjugate]], [[grp.zoo.a4-subgroup-lattice]], [[grp.homs.automorphism-group]].'
+  packaging:
+  - Direct; a faithful action and a section of it.

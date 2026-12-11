@@ -1,0 +1,18 @@
+id: grp.abelian.false-squarefree-order-cyclic-nonabelian.witness
+kind: witness
+cluster: abelian
+status: draft
+body: |-
+  $S_3$ ([[grp.zoo.s3]]), of order $6 = 2 \cdot 3$. It is not abelian: composing right to left, $(\sigma\tau)(i) = \sigma(\tau(i))$, gives $(1\,2)(1\,3) = (1\,3\,2)$ and $(1\,3)(1\,2) = (1\,2\,3)$; a cyclic group is abelian, so $S_3$ is not cyclic. Its element orders are $1$, $2$ and $3$, and none is $6$.
+
+  *Where the argument fails.* At the product step of Proof B, [[grp.abelian.all-abelian-groups-of-order-n-cyclic.proof-multiply-elements-of-prime-order]]: $S_3$ has the element $(1\,2)$ of order $2$ and the element $(1\,2\,3)$ of order $3$, but they do not commute, and their product $(1\,2)(1\,2\,3) = (2\,3)$, again composed right to left, has order $2$, not $6$. Proof A fails earlier, since the count of [[grp.abelian.number-of-abelian-groups]] is a count of abelian groups only ([[tech.drop-a-hypothesis]]).
+source:
+  path: lessons/groups/abelian/07-invariant-factors.md
+  first: 435
+  last: 443
+refutes: grp.abelian.false-squarefree-order-cyclic-nonabelian
+references:
+- grp.abelian.all-abelian-groups-of-order-n-cyclic.proof-multiply-elements-of-prime-order
+- grp.abelian.number-of-abelian-groups
+- grp.zoo.s3
+- tech.drop-a-hypothesis

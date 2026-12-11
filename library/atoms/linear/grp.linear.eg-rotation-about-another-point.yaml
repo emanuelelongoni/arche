@@ -1,0 +1,15 @@
+id: grp.linear.eg-rotation-about-another-point
+kind: example
+cluster: linear
+status: draft
+body: |-
+  **Example (the rotation about a point other than $0$).** The rotation through $\theta$ about a point $c$ moves $c$ to $0$, turns about $0$, and moves $0$ back to $c$: it is $t_c\, \mathrm{Rot}(\theta)\, t_{-c}$. Its value at $x$ is $c + \mathrm{Rot}(\theta)(x - c) = \mathrm{Rot}(\theta)x + (c - \mathrm{Rot}(\theta)c)$, so its decomposition is
+
+  $$t_c\, \mathrm{Rot}(\theta)\, t_{-c} = t_{\,c - \mathrm{Rot}(\theta)c}\; \mathrm{Rot}(\theta) .$$
+
+  Its linear part is $\mathrm{Rot}(\theta)$, whatever $c$ is: the centre of the rotation is not visible in the linear part. Its translation part $c - \mathrm{Rot}(\theta)c = (I - \mathrm{Rot}(\theta))c$ is $0$ only if $c = 0$ or $\theta$ is a multiple of $2\pi$, because $\det(I - \mathrm{Rot}(\theta)) = (1 - \cos\theta)^2 + \sin^2\theta = 2 - 2\cos\theta$, which is not $0$ unless $\cos\theta = 1$. For $c = (1/2, 1/2)$ and $\theta = \pi/2$, the translation part is $(1/2, 1/2) - (-1/2, 1/2) = (1, 0)$, and the rotation is the map $f$ of Case 1.
+source:
+  path: lessons/groups/linear/13-plane-isometries.md
+  first: 357
+  last: 363
+references: []

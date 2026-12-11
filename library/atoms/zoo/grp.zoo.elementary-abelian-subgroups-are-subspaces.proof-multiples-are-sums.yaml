@@ -1,0 +1,30 @@
+id: grp.zoo.elementary-abelian-subgroups-are-subspaces.proof-multiples-are-sums
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof that subgroups are subspaces.**
+
+  *Idea.* Scalar multiplication over $\mathbb{F}_p$ is repeated addition, so anything closed under addition is closed under scalars.
+
+  A subspace contains $0$ and is closed under addition and under multiplication by $-1 = p - 1$, which gives negatives; so it is a subgroup. Conversely let $H$ be a subgroup and $v \in H$. Every scalar is the class of some integer $m$ with $0 \le m \le p - 1$, and $m \cdot v = v + \cdots + v$ ($m$ terms, $0$ when $m = 0$) lies in $H$ because $H$ contains $0$ and is closed under addition. So $H$ is closed under scalars and is a subspace.
+
+  In $E = \mathbb{F}_p^n$ a subspace of dimension $k$ has a basis of $k$ vectors, and each of its elements is a unique combination of them with $p$ choices of each coefficient, so it has $p^k$ elements; and $0 \le k \le n$. So the subgroups of order $p^k$ are exactly the subspaces of dimension $k$, and no subgroup has an order that is not of this form. $\blacksquare$
+source:
+  path: lessons/groups/zoo/02-klein-four-and-elementary-abelian.md
+  first: 319
+  last: 330
+cited_uses:
+- atom: grp.pgroups.elementary-abelian
+  citation: '[[grp.zoo.elementary-abelian]], [[grp.pgroups.elementary-abelian]].'
+- atom: grp.zoo.elementary-abelian
+  citation: '[[grp.zoo.elementary-abelian]], [[grp.pgroups.elementary-abelian]].'
+legacy_target: grp.zoo.elementary-abelian-subgroups-are-subspaces
+references:
+- grp.pgroups.elementary-abelian
+- grp.zoo.elementary-abelian
+annotations:
+  uses_note:
+  - '[[grp.zoo.elementary-abelian]], [[grp.pgroups.elementary-abelian]].'
+  packaging:
+  - Direct.

@@ -1,0 +1,24 @@
+id: x.grp.foundations.mixed-sheet.09
+kind: problem
+cluster: foundations
+status: draft
+body: |-
+  Let $G$ be a finite group of order $n$ with at most one subgroup of each order. The lines below, put in a right order, prove that $G$ is cyclic. Two lines do not belong. Give an order, and name the two lines. Here $N_d$ is the number of elements of $G$ of order $d$, and $c_d$ is the number of cyclic subgroups of $G$ of order $d$.
+
+  - **A.** Hence $n = \sum_{d \mid n} N_d \le \sum_{d \mid n} \varphi(d) = n$, so the two sums are equal; since each term of the first is at most the corresponding term of the second, $N_d = \varphi(d)$ for every divisor $d$ of $n$.
+  - **B.** By hypothesis $c_d \le 1$, so $N_d \le \varphi(d)$ for every $d \ge 1$.
+  - **C.** By hypothesis $c_d \ge 1$ for every divisor $d$ of $n$, so $N_d \ge \varphi(d)$.
+  - **D.** An element of order $n$ has $n$ different powers, and $G$ has only $n$ elements; so $G$ is the set of its powers.
+  - **E.** Every element of order $d$ generates a cyclic subgroup of order $d$, and a cyclic subgroup of order $d$ contains exactly $\varphi(d)$ elements of order $d$, its generators. So $N_d = \varphi(d)\, c_d$.
+  - **F.** Since $G$ has at most one subgroup of order $d$, it has at most one element of order $d$.
+  - **G.** In particular $N_n = \varphi(n) \ge 1$: there is an element of order $n$.
+  - **H.** The order of every element of $G$ divides $n$, and every element has exactly one order. So $n = \sum_{d \mid n} N_d$.
+source:
+  path: lessons/groups/foundations/15-mixed-sheet.md
+  first: 608
+  last: 634
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

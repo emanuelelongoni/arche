@@ -1,0 +1,43 @@
+id: grp.actions.quotient-acts-faithfully.proof-first-isomorphism
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof A: the first isomorphism theorem.**
+
+  *Idea.* The permutation representation is a homomorphism with kernel $K$; the first isomorphism theorem makes $G/K$ isomorphic to its image, which sits inside $\mathrm{Sym}(X)$.
+
+  *Part 1.* The permutation representation $\rho \colon G \to \mathrm{Sym}(X)$ is a homomorphism with kernel $K$. By the first isomorphism theorem ([[grp.homs.first-isomorphism]]), the rule $\bar\rho(gK) = \rho(g)$ is a well-defined isomorphism from $G/K$ onto the image $\rho(G)$, a subgroup of $\mathrm{Sym}(X)$. Followed by the inclusion of $\rho(G)$ in $\mathrm{Sym}(X)$, it is an injective homomorphism $G/K \to \mathrm{Sym}(X)$ with image $\rho(G)$. By part 2 of [[grp.actions.two-forms-agree]], it is an action of $G/K$ on $X$, given by $(gK) \cdot x = \bar\rho(gK)(x) = \rho(g)(x) = g \cdot x$, and it is faithful because $\bar\rho$ is injective.
+
+  *Part 2.* Let $X$ have $n$ elements. Then $\mathrm{Sym}(X)$ is a finite group of order $n!$, and $\rho(G)$ is a subgroup of it, in bijection with $G/K$ through $\bar\rho$. So $G/K$ is finite, that is, $[G:K]$ is finite, and $[G:K] = |\rho(G)|$, which divides $n!$ by Lagrange's theorem ([[grp.cosets.lagrange]]).
+
+  *Part 3.* If the action is faithful then $K = \lbrace e \rbrace$, and $g \mapsto g \lbrace e \rbrace$ is a bijection from $G$ to $G / \lbrace e \rbrace$, so $|G| = [G : \lbrace e \rbrace]$, which is finite and divides $n!$ by part 2. $\blacksquare$
+source:
+  path: lessons/groups/actions/01-actions.md
+  first: 217
+  last: 230
+cited_uses:
+- atom: grp.actions.permutation-representation
+  citation: '[[grp.actions.permutation-representation]], [[grp.homs.first-isomorphism]], [[grp.actions.two-forms-agree]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.actions.two-forms-agree
+  citation: '[[grp.actions.permutation-representation]], [[grp.homs.first-isomorphism]], [[grp.actions.two-forms-agree]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.actions.permutation-representation]], [[grp.homs.first-isomorphism]], [[grp.actions.two-forms-agree]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.actions.permutation-representation]], [[grp.homs.first-isomorphism]], [[grp.actions.two-forms-agree]],
+    [[grp.cosets.lagrange]].'
+legacy_target: grp.actions.quotient-acts-faithfully
+references:
+- grp.actions.permutation-representation
+- grp.actions.two-forms-agree
+- grp.cosets.lagrange
+- grp.homs.first-isomorphism
+annotations:
+  uses_note:
+  - '[[grp.actions.permutation-representation]], [[grp.homs.first-isomorphism]], [[grp.actions.two-forms-agree]],
+    [[grp.cosets.lagrange]].'
+  packaging:
+  - Direct.

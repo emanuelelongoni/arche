@@ -1,0 +1,30 @@
+id: grp.order.zorn
+kind: statement
+cluster: order
+status: draft
+body: |-
+  **Theorem (Zorn's lemma).** Let $P$ be a poset. If $P$ is non-empty and every chain in $P$ has an upper bound in $P$, then $P$ has a maximal element.
+
+  - An upper bound of a chain $C$ is an element $u \in P$ with $c \le u$ for every $c \in C$ ([[grp.order.supremum]]). It need not lie in $C$, and it need not be a least upper bound.
+  - The lemma is often stated as "if every chain, the empty one included, has an upper bound". That is the same hypothesis: every element of $P$ is an upper bound of the empty set, so the empty chain has an upper bound exactly when $P$ is non-empty ([[grp.order.chains-and-antichains]]).
+  - Both hypotheses are needed. The empty poset has no chains, so every chain has an upper bound, and it has no maximal element. The integers in their usual order are non-empty and have no maximal element; the chain $\mathbb{Z}$ has no upper bound.
+  - *Status in this lesson.* Zorn's lemma is used here and not proved. Over the other axioms of set theory it is equivalent to the axiom of choice ([[grp.order.axiom-of-choice]], [[grp.order.zorn-equivalents]]); two proofs, [[grp.order.zorn.proof-bound-of-a-maximal-chain]] and [[grp.order.zorn.proof-transfinite-climb]], are given in the next lesson. For a finite poset no choice is needed: [[grp.order.finite-poset-has-maximal]] gives a maximal element above every element.
+  - Exercise 5 proves the strong form: under the same hypotheses, every element of $P$ lies below some maximal element.
+source:
+  path: lessons/groups/order/07-zorn.md
+  first: 166
+  last: 174
+references:
+- grp.order.axiom-of-choice
+- grp.order.chains-and-antichains
+- grp.order.finite-poset-has-maximal
+- grp.order.supremum
+- grp.order.zorn-equivalents
+- grp.order.zorn.proof-bound-of-a-maximal-chain
+- grp.order.zorn.proof-transfinite-climb
+relations:
+- relation: generalises
+  target: grp.order.finite-poset-has-maximal
+  reason: In a finite non-empty poset every chain is finite and non-empty, so it has a greatest element,
+    which is an upper bound; Zorn's lemma then gives a maximal element, as the finite statement does without
+    any choice principle.

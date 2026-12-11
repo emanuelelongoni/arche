@@ -1,0 +1,55 @@
+id: x.grp.nilpotent.normaliser-condition.16.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  (a) $U$ has class $3$ ([[grp.nilpotent.unitriangular-nilpotent]]), so every subgroup has defect at most $3$ and its tower reaches $U$ in at most $3$ steps. The upper and lower series coincide here: $Z_1 = \gamma_3 = \langle 1 + E_{14} \rangle$ and $Z_2 = \gamma_2$, the $8$ matrices with zero first superdiagonal. For $j \ge 1$, a subgroup $C \le Z_j$ has defect at most $j$: for $i < j - 1$, $C Z_i \trianglelefteq C Z_{i+1}$ as in Proof A, and $C Z_{j-1} \trianglelefteq U$ because $c^g = c [c, g]$ with $[c, g] \in Z_{j-1}$. So subgroups inside $Z_2$ have defect at most $2$, and a cyclic subgroup of defect $3$ must have a generator with non-zero first superdiagonal.
+
+  (b) Let $x = 1 + N$ with $N = E_{12} + E_{23}$. Then $N^2 = E_{13}$ and $N^3 = 0$, so $x^2 = 1 + E_{13}$, $x$ has order $4$, and $x^{-1} = 1 + N + E_{13}$. For an elementary matrix $g = 1 + E$ with $E = E_{ab}$, $a < b$, we have $g^{-1} = g$ and $x^g = 1 + N + EN + NE + ENE$. This gives $x^{1 + E_{12}} = x^{1 + E_{23}} = x^{-1}$ and $x^{1 + E_{34}} = 1 + E_{12} + E_{23} + E_{24}$, so the normal closure $K_1$ of $\langle x \rangle$ contains $y = x^{-1} x^{1 + E_{34}} = 1 + E_{14} + E_{24}$, and also $y^{1 + E_{12}} = 1 + E_{24}$ and $y (1 + E_{24}) = 1 + E_{14}$. So $K_1$ contains $x$ and all of $Z_2$; and $K_1 \le \langle x \rangle Z_2$ because $x^g = x[x, g]$ with $[x, g] \in \gamma_2 = Z_2$. So $K_1 = \langle x \rangle Z_2$, of order $16$. Inside $K_1$, conjugation by an element of $Z_2$ multiplies $x$ by an element of $[x, Z_2] \le Z_1$, and $x^{1 + E_{24}} = x (1 + E_{14})$; so the normal closure of $\langle x \rangle$ in $K_1$ is $K_2 = \langle x, 1 + E_{14} \rangle$, of order $8$, which is abelian. So the normal closure series is $U > K_1 > K_2 > \langle x \rangle$, and by [[grp.series.normal-closure-series]] the defect of $\langle x \rangle$ is exactly $3$.
+
+  *The tower of $\langle x \rangle$.* Write $g = 1 + b \in U$, with $b$ strictly upper triangular. Multiplying out, $b N = b_{12} E_{13}$ and $N b = b_{23} E_{13} + b_{24} E_{14} + b_{34} E_{24}$, so $N g = g N + D$ with $D = (b_{12} + b_{23}) E_{13} + b_{24} E_{14} + b_{34} E_{24}$ (signs do not matter over $\mathbb{F}_2$). Hence $g^{-1} N g = N + g^{-1} D$. The first column of the unitriangular matrix $g^{-1}$ is the first unit vector and its second column is $(b_{12}, 1, 0, 0)^{\mathsf T}$, so $g^{-1} E_{13} = E_{13}$, $g^{-1} E_{14} = E_{14}$ and $g^{-1} E_{24} = E_{24} + b_{12} E_{14}$. So
+
+  $$x^g = x + (b_{12} + b_{23}) E_{13} + (b_{24} + b_{12} b_{34}) E_{14} + b_{34} E_{24} .$$
+
+  A conjugate of $x$ has order $4$, and the elements of order $4$ in $\langle x \rangle$ are $x$ and $x^{-1} = x + E_{13}$. So $g$ normalises $\langle x \rangle$ exactly when $b_{34} = 0$ and $b_{24} = 0$: $N(\langle x \rangle) = P_1$, the set of $16$ matrices with $a_{24} = a_{34} = 0$. Let $M_1$ be the set of $32$ matrices with $a_{34} = 0$. It is a subgroup, the preimage of a plane under the homomorphism to the first superdiagonal of Exercise 7; it contains $P_1$ with index $2$, so it normalises $P_1$. But $P_1$ is not normal in $U$: $1 + E_{23} \in P_1$, and $(1 + E_{23})^{1 + E_{34}} = 1 + E_{23} + E_{24} \notin P_1$. So $N(P_1)$ is a proper subgroup containing $M_1$, and since $M_1$ has index $2$, $N(P_1) = M_1$; then $N(M_1) = U$. The tower has orders $4, 16, 32, 64$.
+
+  (c) No. Let $w = 1 + E_{12}$, of order $2$. For $g \in U$, write $E_{12} = e_1 e_2^{\mathsf T}$ with $e_1, e_2$ the first two unit column vectors. Then $g^{-1} E_{12}\, g = (g^{-1} e_1)(e_2^{\mathsf T} g)$. Here $g^{-1} e_1 = e_1$, because the first column of the unitriangular matrix $g^{-1}$ is $e_1$, and $e_2^{\mathsf T} g = (0, 1, g_{23}, g_{24})$ is the second row of $g$. So
+
+  $$w^g = 1 + E_{12} + g_{23} E_{13} + g_{24} E_{14} .$$
+
+  The conjugates of $w$ are therefore exactly the four matrices $1 + E_{12} + \alpha E_{13} + \beta E_{14}$ with $\alpha, \beta \in \mathbb{F}_2$, and $C_U(w)$ is the set of $g$ with $g_{23} = g_{24} = 0$. So the normal closure of $\langle w \rangle$ is $\langle 1 + E_{12}, 1 + E_{13}, 1 + E_{14} \rangle$, the $8$ matrices whose only non-zero entries off the diagonal are in the first row. That group is abelian, so $\langle w \rangle$ is normal in it, and the defect of $\langle w \rangle$ is $2$. But $N(\langle w \rangle) = C_U(w)$, since $\langle w \rangle$ has order $2$, and $C_U(w)$ is the set of $16$ matrices with $a_{23} = a_{24} = 0$, which is not normal: $1 + E_{34}$ lies in it and $(1 + E_{34})^{1 + E_{23}} = 1 + E_{24} + E_{34}$ does not. Let $M_2$ be the set of $32$ matrices with $a_{23} = 0$, a subgroup for the same reason as $M_1$ in (b). It contains $C_U(w)$ with index $2$, so it normalises $C_U(w)$; and $N(C_U(w))$ is proper, so it equals $M_2$, whose normaliser is $U$. The tower has orders $2, 16, 32, 64$: three steps for a subgroup of defect $2$. The tower always takes at least as many steps as the defect, since it is itself a subnormal chain; it can take more.
+
+  (d) A computer count of the $46$ cyclic subgroups gives:
+
+  | Cyclic subgroups | How many | Defect | Steps of the tower |
+  |---|---|---|---|
+  | trivial | $1$ | $1$ | $1$ |
+  | $Z_1 = \langle 1 + E_{14} \rangle$ | $1$ | $1$ | $1$ |
+  | order $2$, not central | $14$ | $2$ | $2$ |
+  | order $2$, not central | $12$ | $2$ | $3$ |
+  | order $4$ | $6$ | $2$ | $2$ |
+  | order $4$ | $12$ | $3$ | $3$ |
+
+  *Pattern.* Sort a generator by its first superdiagonal $(a_{12}, a_{23}, a_{34})$. The cyclic subgroups of defect $3$ are exactly the $12$ of order $4$ whose generators have first superdiagonal $(1, 1, 0)$, $(0, 1, 1)$ or $(1, 1, 1)$: the generator has $a_{23} = 1$ and $(a_{12}, a_{34}) \ne (0, 0)$. The $12$ subgroups whose tower is longer than their defect are exactly the subgroups of order $2$ whose generator has first superdiagonal $(1, 0, 0)$, $(0, 0, 1)$ or $(1, 0, 1)$, like $w$.
+
+  *What else a reader might find.* In $D_4$ and $D_8$ every subgroup has defect equal to the number of steps of its tower (Exercise 2); $U$ is the first group in this lesson where they differ. The tower measures how fast one can climb using the largest possible step each time; the defect measures the shortest climb, and the closure series, which descends from the top, finds it.
+source:
+  path: lessons/groups/nilpotent/05-normaliser-condition.md
+  first: 842
+  last: 889
+solves: x.grp.nilpotent.normaliser-condition.16
+techniques:
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.tabulate-and-guess]].'
+references:
+- grp.nilpotent.eg-factors-of-unitriangular-four
+- grp.nilpotent.unitriangular-nilpotent
+- grp.series.normal-closure-series
+- tech.tabulate-and-guess
+annotations:
+  technique_note:
+  - '[[tech.tabulate-and-guess]].'
+  related_uses:
+  - The superdiagonal filtration of $U$ is [[grp.nilpotent.unitriangular-nilpotent]]; its lower factors
+    are computed in [[grp.nilpotent.eg-factors-of-unitriangular-four]]. The closure series as the fastest
+    descent is [[grp.series.normal-closure-series]].

@@ -1,0 +1,53 @@
+id: grp.pgroups.elementary-abelian.proof-integers-act-through-f-p
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof: the integers act through $\mathbb{F}_p$.**
+
+  *Idea.* Every abelian group is acted on by the integers, through multiples. When $px = 0$ for all $x$, the multiple $kx$ depends only on $k$ modulo $p$, and the vector space axioms are the laws of multiples.
+
+  *Part 1.* For integers $k, l$ and $x, y \in E$, the laws of exponents ([[grp.foundations.laws-of-exponents]]), written additively, give
+
+  $$(k + l)x = kx + lx, \qquad (kl)x = k(lx), \qquad 1x = x ,$$
+
+  and since $E$ is abelian also $k(x + y) = kx + ky$: for $k \ge 0$ rearrange the $2k$ terms of $(x + y) + \cdots + (x + y)$, and for $k < 0$ use in addition $-(x + y) = (-x) + (-y)$. If $k \equiv k' \pmod p$, write $k - k' = pm$; then $kx - k'x = (k - k')x = m(px) = m \cdot 0 = 0$. So $(k \bmod p) \cdot x = kx$ does not depend on the integer chosen to represent the residue. Each vector space axiom is now one of the four laws read modulo $p$: with $\bar a = a \bmod p$,
+
+  $$(\bar a + \bar b) \cdot x = (a + b)x = ax + bx, \quad (\bar a \bar b) \cdot x = (ab)x = a(bx), \quad \bar a \cdot (x + y) = ax + ay, \quad \bar 1 \cdot x = x ,$$
+
+  and $(E, +)$ is an abelian group by hypothesis. So $E$ is a vector space over $\mathbb{F}_p$.
+
+  For uniqueness, let $\ast$ be any scalar multiplication making $(E, +)$ a vector space over $\mathbb{F}_p$. Then $\bar 1 \ast x = x$, and for $k \ge 1$, distributivity over the sum of scalars gives $\bar k \ast x = (\bar 1 + \cdots + \bar 1) \ast x = x + \cdots + x = kx$. Also $\bar 0 \ast x = 0$, since $\bar 0 \ast x = (\bar 0 + \bar 0) \ast x = \bar 0 \ast x + \bar 0 \ast x$. Every residue is $\bar k$ for some $0 \le k < p$, so $\ast$ is the rule above.
+
+  *Part 2.* A subspace contains $0$, is closed under addition, and is closed under multiplication by $\overline{-1}$, which is negation; so it is a subgroup ([[grp.foundations.subgroup]]). A subgroup $S$ contains $0$ and is closed under addition and negation, so it contains $kx$ for every $x \in S$ and every integer $k$; that is, it is closed under scalar multiplication, and it is a subspace.
+
+  *Part 3.* A linear map is additive, so it is a homomorphism. A homomorphism $f$ satisfies $f(kx) = k f(x)$ for $k \ge 0$ by induction on $k$, and $f(-x) = -f(x)$; so $f(\bar k \cdot x) = \bar k \cdot f(x)$ for every residue, and $f$ is linear. An automorphism is a bijective homomorphism, that is, a bijective linear map, which is an invertible linear map. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/06-elementary-abelian.md
+  first: 221
+  last: 244
+cited_uses:
+- atom: grp.foundations.laws-of-exponents
+  citation: '[[grp.zoo.elementary-abelian]], [[grp.foundations.laws-of-exponents]], [[grp.foundations.subgroup]],
+    [[grp.homs.homomorphism]].'
+- atom: grp.foundations.subgroup
+  citation: '[[grp.zoo.elementary-abelian]], [[grp.foundations.laws-of-exponents]], [[grp.foundations.subgroup]],
+    [[grp.homs.homomorphism]].'
+- atom: grp.homs.homomorphism
+  citation: '[[grp.zoo.elementary-abelian]], [[grp.foundations.laws-of-exponents]], [[grp.foundations.subgroup]],
+    [[grp.homs.homomorphism]].'
+- atom: grp.zoo.elementary-abelian
+  citation: '[[grp.zoo.elementary-abelian]], [[grp.foundations.laws-of-exponents]], [[grp.foundations.subgroup]],
+    [[grp.homs.homomorphism]].'
+legacy_target: grp.pgroups.elementary-abelian
+references:
+- grp.foundations.laws-of-exponents
+- grp.foundations.subgroup
+- grp.homs.homomorphism
+- grp.zoo.elementary-abelian
+annotations:
+  uses_note:
+  - '[[grp.zoo.elementary-abelian]], [[grp.foundations.laws-of-exponents]], [[grp.foundations.subgroup]],
+    [[grp.homs.homomorphism]].'
+  packaging:
+  - Direct, part by part.

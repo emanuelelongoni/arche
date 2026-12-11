@@ -1,0 +1,47 @@
+id: x.grp.free.schreier-index-formula.12.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  (a) True. If $H$ has index $k$, the intersection of the conjugates of $H$ is a normal subgroup of $F_2$ contained in $H$, and it is the kernel of the action of $F_2$ on the $k$ cosets of $H$, so its index divides $k!$ ([[grp.cosets.core]], [[grp.actions.coset-action]]). A subgroup of finite index $j$ in $F_2$ is free of rank $j + 1$ ([[grp.free.schreier-index-formula]]).
+
+  (b) True. $K$ has finite index in $F_2$, because it contains $H$; so $K$ is free of some finite rank $r \ge 2$. $H$ is a subgroup of the free group $K$ of finite index $[K : H]$ ([[grp.cosets.index-multiplicative]]), so the index formula inside $K$ gives $\operatorname{rank} H - 1 = [K : H]\,(r - 1) \ge r - 1$.
+
+  (c) False. A free basis of $F(a, b)$ has two elements ([[grp.free.rank]]). Suppose $\lbrace a^2, c \rbrace$ is one. Then there is a homomorphism $f \colon F(a, b) \to \mathbb{Z}$ with $f(a^2) = 1$ and $f(c) = 0$ ([[grp.free.homs-from-a-free-group]]). But $f(a^2) = 2 f(a)$ is even. So $\langle a^2 \rangle$ is a free factor of some subgroups of finite index ([[grp.free.eg-completing-a-core]]) and not of $F(a, b)$ itself.
+
+  (d) True. Let $H$ be finitely generated of infinite index; then $H \ne F_2$, so there is $g \notin H$. By statement 2 of [[grp.free.finite-index-completion]] there is a subgroup $K$ of finite index with $H \le K$ and $g \notin K$; so $K$ is proper.
+source:
+  path: lessons/groups/free/14-schreier-index-formula.md
+  first: 1140
+  last: 1167
+solves: x.grp.free.schreier-index-formula.12
+techniques:
+- atom: tech.combine-all-conjugates
+  citation: '[[tech.combine-all-conjugates]] in (a); [[tech.extend-from-a-free-basis]] in (c): a supposed
+    basis is tested by a homomorphism chosen on it. In (b) and (d) the solution applies a theorem of the
+    lesson.'
+- atom: tech.extend-from-a-free-basis
+  citation: '[[tech.combine-all-conjugates]] in (a); [[tech.extend-from-a-free-basis]] in (c): a supposed
+    basis is tested by a homomorphism chosen on it. In (b) and (d) the solution applies a theorem of the
+    lesson.'
+references:
+- grp.actions.coset-action
+- grp.cosets.core
+- grp.cosets.index-multiplicative
+- grp.free.eg-completing-a-core
+- grp.free.false-generating-set-of-free-group-is-a-basis
+- grp.free.finite-index-completion
+- grp.free.finitely-many-subgroups-of-index-n
+- grp.free.homs-from-a-free-group
+- grp.free.rank
+- grp.free.schreier-index-formula
+- tech.combine-all-conjugates
+- tech.extend-from-a-free-basis
+annotations:
+  technique_note:
+  - '[[tech.combine-all-conjugates]] in (a); [[tech.extend-from-a-free-basis]] in (c): a supposed basis
+    is tested by a homomorphism chosen on it. In (b) and (d) the solution applies a theorem of the lesson.'
+  related_uses:
+  - '[[grp.free.finitely-many-subgroups-of-index-n]], statement 2, gives even a characteristic subgroup
+    in (a); [[grp.free.false-generating-set-of-free-group-is-a-basis]] for another test of a supposed
+    basis.'

@@ -1,0 +1,14 @@
+id: grp.nilpotent.false-central-automorphisms-homomorphic-to-hom.witness
+kind: witness
+cluster: nilpotent
+status: draft
+body: |-
+  $G = C_3$, written additively. It is abelian, so inversion $a(g) = -g$ is central, of order $2$. Its image is $f_a(g) = -g - g = -2g = g$: the identity map of $C_3$, which has order $3$ in $\mathrm{Hom}(C_3, C_3) \cong C_3$. A homomorphism would send an element of order $2$ to an element of order dividing $2$.
+
+  *Where the argument fails.* For central $a$ and $b$, $f_{ab}(g) = f_b(g)\, f_a\bigl(b(g)\bigr) = f_b(g)\, f_a(g)\, f_a\bigl(f_b(g)\bigr)$. The last factor is $e$ when $a$ fixes $Z(G)$ elementwise, as in the stability group; inversion on $C_3$ does not.
+source:
+  path: lessons/groups/nilpotent/08-stability-groups.md
+  first: 486
+  last: 494
+refutes: grp.nilpotent.false-central-automorphisms-homomorphic-to-hom
+references: []

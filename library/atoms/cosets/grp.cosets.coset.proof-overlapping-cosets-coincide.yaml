@@ -1,0 +1,34 @@
+id: grp.cosets.coset.proof-overlapping-cosets-coincide
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof B: two cosets that meet are equal.**
+
+  *Idea.* If $aH$ and $bH$ share an element, then $a$ is $b$ times an element of $H$, and that element is absorbed into $H$.
+
+  Every $g \in G$ lies in the left coset $gH$, because $g = ge$ and $e \in H$. So the left cosets cover $G$.
+
+  Suppose $aH$ and $bH$ have an element $x$ in common, say $x = ah = bk$ with $h, k \in H$. Multiplying $ah = bk$ on the right by $h^{-1}$ gives $a = b k h^{-1}$, and $k h^{-1} \in H$ because $H$ contains inverses and products. So
+
+  $$aH = (b\, k h^{-1}) H = b\, (k h^{-1} H) = bH,$$
+
+  by associativity of set products and because $H$ absorbs its own elements ([[grp.cosets.set-product-laws]], rules 1 and 5). So two left cosets are equal or disjoint. For right cosets, $x = ha = kb$ gives $a = h^{-1} k b$, and $Ha = H h^{-1} k\, b = Hb$ in the same way. $\blacksquare$
+source:
+  path: lessons/groups/cosets/01-cosets.md
+  first: 211
+  last: 226
+cited_uses:
+- atom: grp.cosets.set-product-laws
+  citation: '[[grp.cosets.set-product-laws]], [[grp.foundations.subgroup]].'
+- atom: grp.foundations.subgroup
+  citation: '[[grp.cosets.set-product-laws]], [[grp.foundations.subgroup]].'
+legacy_target: grp.cosets.coset
+references:
+- grp.cosets.set-product-laws
+- grp.foundations.subgroup
+annotations:
+  uses_note:
+  - '[[grp.cosets.set-product-laws]], [[grp.foundations.subgroup]].'
+  packaging:
+  - Direct.

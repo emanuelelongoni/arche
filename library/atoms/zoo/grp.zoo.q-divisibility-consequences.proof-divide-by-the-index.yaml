@@ -1,0 +1,38 @@
+id: grp.zoo.q-divisibility-consequences.proof-divide-by-the-index
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof of [[grp.zoo.q-divisibility-consequences]] (divide by the index).**
+
+  *Idea.* In a quotient of order $n$ everything is killed by $n$; but in $\mathbb{Q}$ everything is $n$ times something.
+
+  *Part 1.* $x = n \cdot (x/n)$.
+
+  *Part 2.* Let $H \le \mathbb{Q}$ have finite index $n$. The quotient $\mathbb{Q}/H$ is a group of order $n$, so $n$ times each of its elements is zero ([[grp.cosets.lagrange]]): $nx \in H$ for every $x \in \mathbb{Q}$. By Part 1 every rational is such an $nx$. So $H = \mathbb{Q}$.
+
+  *Part 3.* Let $f : \mathbb{Q} \to G$ be a homomorphism to a finite group. By [[grp.homs.first-isomorphism]], $\mathbb{Q}/\ker f$ is isomorphic to the image of $f$, which is finite. So $\ker f$ has finite index, and $\ker f = \mathbb{Q}$ by Part 2.
+
+  *Part 4.* Let $f : \mathbb{Q} \to \mathbb{Q}$ be a homomorphism and $c = f(1)$. A homomorphism satisfies $f(nx) = n f(x)$ for integers $n$. For a rational $a/b$ with $b > 0$ this gives $b \cdot f(a/b) = f(a) = a \cdot f(1) = ac$, and dividing by $b$ in $\mathbb{Q}$, $f(a/b) = c \cdot a/b$. So $f$ is multiplication by $c$. Conversely multiplication by any rational $c$ is a homomorphism, by the distributive law. It is a bijection when $c \ne 0$, with inverse multiplication by $1/c$, and it is the zero map when $c = 0$. Composing multiplication by $c$ with multiplication by $c'$ gives multiplication by $cc'$, and different $c$ give different maps (look at the image of $1$). So $c \mapsto (x \mapsto cx)$ is an isomorphism $\mathbb{Q}^\times \to \operatorname{Aut}(\mathbb{Q})$. $\blacksquare$
+source:
+  path: lessons/groups/zoo/14-rationals-and-pruefer-groups.md
+  first: 336
+  last: 352
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.cosets.lagrange]], [[grp.cosets.quotient-group]], [[grp.homs.first-isomorphism]].'
+- atom: grp.cosets.quotient-group
+  citation: '[[grp.cosets.lagrange]], [[grp.cosets.quotient-group]], [[grp.homs.first-isomorphism]].'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.cosets.lagrange]], [[grp.cosets.quotient-group]], [[grp.homs.first-isomorphism]].'
+legacy_target: grp.zoo.q-divisibility-consequences
+references:
+- grp.cosets.lagrange
+- grp.cosets.quotient-group
+- grp.homs.first-isomorphism
+- grp.zoo.q-divisibility-consequences
+annotations:
+  uses_note:
+  - '[[grp.cosets.lagrange]], [[grp.cosets.quotient-group]], [[grp.homs.first-isomorphism]].'
+  packaging:
+  - Direct.

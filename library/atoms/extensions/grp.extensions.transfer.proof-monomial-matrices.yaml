@@ -1,0 +1,73 @@
+id: grp.extensions.transfer.proof-monomial-matrices
+kind: proof
+cluster: extensions
+status: draft
+body: |-
+  **Proof B of parts 2 and 3: monomial matrices.**
+
+  *Idea.* Record the action of $g$ on the transversal as an $n \times n$ matrix with one entry from $H$ in each row and column. These matrices multiply like the elements of $G$; changing the transversal conjugates them by a diagonal matrix; and the product of the entries modulo $H'$ is a homomorphism, so it cannot see the conjugation.
+
+  *Monomial matrices.* Call a pair $(\sigma, a)$, with $\sigma$ a permutation of $\lbrace 1, \dots, n \rbrace$ and $a = (a_1, \dots, a_n)$ a list of elements of $H$, a *monomial matrix*; picture it as the $n \times n$ array with $a_i$ in row $\sigma(i)$ and column $i$ and blanks elsewhere. Multiply two of them as arrays are multiplied, where each entry of the product has only one non-blank term: the entry of $(\sigma, a)(\tau, b)$ in column $i$ is $a_{\tau(i)} b_i$, in row $\sigma(\tau(i))$. So
+
+  $$(\sigma, a)(\tau, b) = \left( \sigma \tau,\ (a_{\tau(1)} b_1, \dots, a_{\tau(n)} b_n) \right) .$$
+
+  This multiplication is associative: both bracketings of $(\sigma, a)(\tau, b)(\rho, c)$ give the permutation $\sigma\tau\rho$ and the entries $a_{\tau(\rho(i))} b_{\rho(i)} c_i$. (These pairs form the wreath product of $H$ by $S_n$, [[grp.products.wreath-product]]; only the multiplication rule is needed here.)
+
+  *The matrix of $g$.* Let $M(g) = (g, (h_1, \dots, h_n))$, writing $g$ also for the permutation $i \mapsto g(i)$. For $g' \in G$ write $g' t_i = t_{g'(i)} h'_i$, so that $M(g') = (g', (h'_1, \dots, h'_n))$. Then $(gg')\, t_i = g\, t_{g'(i)}\, h'_i = t_{g(g'(i))}\, h_{g'(i)}\, h'_i$, with $h_{g'(i)} h'_i \in H$ and $g(g'(i)) = (gg')(i)$ by part 1; so the factor of $gg'$ at $i$ is $h_{g'(i)} h'_i$, and that is the entry in column $i$ of $M(g) M(g')$. The permutations agree too, so $M(gg') = M(g) M(g')$.
+
+  *The product of the entries.* Let $\pi(\sigma, a) = a_1 \cdots a_n H' \in H/H'$. Then
+
+  $$\pi\big( (\sigma, a)(\tau, b) \big) = \prod_{i} a_{\tau(i)} b_i\, H' = \left( \prod_i a_i H' \right) \left( \prod_i b_i H' \right) = \pi(\sigma, a)\, \pi(\tau, b),$$
+
+  reordering in the abelian group $H/H'$ and using that $\tau$ is a permutation. Since $V(g) = \pi(M(g))$, part 3 follows: $V(gg') = \pi(M(g)M(g')) = \pi(M(g))\pi(M(g')) = V(g)V(g')$.
+
+  *Changing the transversal.* Let $t'_1, \dots, t'_n$ be a second left transversal, numbered so that $t'_i H = t_i H$ (renumbering a transversal only renumbers the factors, which does not change their product in the abelian group $H/H'$). Then $k_i = t_i^{-1} t'_i \in H$ and $t'_i = t_i k_i$, so $g\, t'_i = t_{g(i)}\, h_i\, k_i = t'_{g(i)}\, \left( k_{g(i)}^{-1} h_i k_i \right)$ with the bracket in $H$: the factor of $g$ at $i$ for the new transversal is $k_{g(i)}^{-1} h_i k_i$. Let $D = (\mathrm{id}, (k_1, \dots, k_n))$ and $\bar D = (\mathrm{id}, (k_1^{-1}, \dots, k_n^{-1}))$. By the multiplication rule, $\bar D M(g) D$ has permutation $g$ and entry $k_{g(i)}^{-1} h_i k_i$ in column $i$, the factor just found. So the new matrix of $g$ is $\bar D M(g) D$, and
+
+  $$\pi(\bar D M(g) D) = \pi(\bar D)\, \pi(M(g))\, \pi(D) = \pi(M(g)),$$
+
+  because $\pi(\bar D)\pi(D) = \pi(\bar D D) = \pi(\mathrm{id}, (e, \dots, e)) = H'$ and $H/H'$ is abelian. This is part 2. $\blacksquare$
+source:
+  path: lessons/groups/extensions/06-transfer.md
+  first: 188
+  last: 217
+cited_uses:
+- atom: grp.actions.coset-action
+  citation: Part 1 of [[grp.extensions.transfer]] (proved in Proof A, from [[grp.actions.coset-action]]),
+    [[grp.cosets.coset]] (for $k_i = t_i^{-1} t'_i \in H$), [[grp.solvable.derived-subgroup]], and for
+    the remark [[grp.products.wreath-product]]. The two one-line computations of the factors (of $gg'$,
+    and of $g$ for a new transversal) are made here; they are the same as in Proof A.
+- atom: grp.cosets.coset
+  citation: Part 1 of [[grp.extensions.transfer]] (proved in Proof A, from [[grp.actions.coset-action]]),
+    [[grp.cosets.coset]] (for $k_i = t_i^{-1} t'_i \in H$), [[grp.solvable.derived-subgroup]], and for
+    the remark [[grp.products.wreath-product]]. The two one-line computations of the factors (of $gg'$,
+    and of $g$ for a new transversal) are made here; they are the same as in Proof A.
+- atom: grp.extensions.transfer
+  citation: Part 1 of [[grp.extensions.transfer]] (proved in Proof A, from [[grp.actions.coset-action]]),
+    [[grp.cosets.coset]] (for $k_i = t_i^{-1} t'_i \in H$), [[grp.solvable.derived-subgroup]], and for
+    the remark [[grp.products.wreath-product]]. The two one-line computations of the factors (of $gg'$,
+    and of $g$ for a new transversal) are made here; they are the same as in Proof A.
+- atom: grp.products.wreath-product
+  citation: Part 1 of [[grp.extensions.transfer]] (proved in Proof A, from [[grp.actions.coset-action]]),
+    [[grp.cosets.coset]] (for $k_i = t_i^{-1} t'_i \in H$), [[grp.solvable.derived-subgroup]], and for
+    the remark [[grp.products.wreath-product]]. The two one-line computations of the factors (of $gg'$,
+    and of $g$ for a new transversal) are made here; they are the same as in Proof A.
+- atom: grp.solvable.derived-subgroup
+  citation: Part 1 of [[grp.extensions.transfer]] (proved in Proof A, from [[grp.actions.coset-action]]),
+    [[grp.cosets.coset]] (for $k_i = t_i^{-1} t'_i \in H$), [[grp.solvable.derived-subgroup]], and for
+    the remark [[grp.products.wreath-product]]. The two one-line computations of the factors (of $gg'$,
+    and of $g$ for a new transversal) are made here; they are the same as in Proof A.
+legacy_target: grp.extensions.transfer
+references:
+- grp.actions.coset-action
+- grp.cosets.coset
+- grp.extensions.transfer
+- grp.products.wreath-product
+- grp.solvable.derived-subgroup
+annotations:
+  uses_note:
+  - Part 1 of [[grp.extensions.transfer]] (proved in Proof A, from [[grp.actions.coset-action]]), [[grp.cosets.coset]]
+    (for $k_i = t_i^{-1} t'_i \in H$), [[grp.solvable.derived-subgroup]], and for the remark [[grp.products.wreath-product]].
+    The two one-line computations of the factors (of $gg'$, and of $g$ for a new transversal) are made
+    here; they are the same as in Proof A.
+  packaging:
+  - 'Direct: factor $V$ as $\pi \circ M$ and check that each factor is multiplicative.'

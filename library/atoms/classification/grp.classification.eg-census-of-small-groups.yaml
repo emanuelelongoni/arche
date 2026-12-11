@@ -1,0 +1,30 @@
+id: grp.classification.eg-census-of-small-groups
+kind: example
+cluster: classification
+status: draft
+body: |-
+  **Example (how many groups there are: a census).** Write the number of groups of order $n$, counted up to isomorphism, in a table. The row labelled $10a$ and the column labelled $+b$ hold the number for $n = 10a + b$.
+
+  | | +0 | +1 | +2 | +3 | +4 | +5 | +6 | +7 | +8 | +9 |
+  |---|---|---|---|---|---|---|---|---|---|---|
+  | **0** | – | 1 | 1 | 1 | 2 | 1 | 2 | 1 | 5 | 2 |
+  | **10** | 2 | 1 | 5 | 1 | 2 | 1 | 14 | 1 | 5 | 1 |
+  | **20** | 5 | 2 | 2 | 1 | 15 | 2 | 2 | 5 | 4 | 1 |
+  | **30** | 4 | 1 | 51 | 1 | 2 | 1 | 14 | 1 | 2 | 2 |
+  | **40** | 14 | 1 | 6 | 1 | 4 | 2 | 2 | 1 | 52 | 2 |
+
+  So there are $28$ groups of order at most $15$ and $93$ of order at most $31$.
+
+  *Where the numbers come from.* These values are reported from the Small Groups Library of Besche, Eick and O'Brien, not derived here; that is why this unit is not marked `script`. Several of them are theorems of this library or of this cluster, and the table agrees with each: a group of prime order is cyclic, so $1$ at every prime; there are $2$ groups of order $p^2$ for each prime $p$ (Exercise 15), at $4, 9, 25, 49$; for primes $p < q$ there is $1$ group of order $pq$ if $p$ does not divide $q - 1$ and $2$ if it does ([[grp.sylow.order-pq]]), at $15, 33, 35$ and at $6, 10, 14, 21, 22, 26, 34, 38, 39, 46$; there are $5$ groups of order $p^3$ ([[grp.pgroups.order-p-cubed]]), at $8$ and $27$; and there are $5$ groups of order $12$ ([[grp.classification.order-12]]). The two largest entries, $51$ at $32$ and $52$ at $48$, are at the only orders in the table divisible by $16$ apart from $16$ itself, where there are $14$. The lesson on orders 16 to 31 takes the counting further.
+
+  *Far beyond the table.* The Small Groups Library, completed around 2000 to 2002, holds every group of order at most $2000$, except that the groups of order $1024$ were counted but are too many to store. As published with the library, there are $49{,}910{,}529{,}484$ groups of order at most $2000$, and $49{,}487{,}365{,}422$ of them have order $1024$. A recount by Burrell (2021) corrected the number of order $1024$ to $49{,}487{,}367{,}289$, which raises the total to $49{,}910{,}531{,}351$; the two figures move by the same $1{,}867$. On either count more than $99$ per cent of the groups of order at most $2000$ have order exactly $1024$ (about $99.2$ per cent), and all the other orders together contribute $423{,}164{,}062$ groups. When the library was built, $2048$ was the first order whose groups were left uncounted. These figures are reported, not checked by this library; the check script asserts only the arithmetic relating them.
+
+  The census is why the classification problem is open for finite groups in general and closed order by order: the groups of a small order can be listed with proof, and that is the work of the rest of this cluster, but a list of the groups of order $1024$ is not something a person can read.
+source:
+  path: lessons/groups/classification/01-what-classifying-means.md
+  first: 299
+  last: 317
+references:
+- grp.classification.order-12
+- grp.pgroups.order-p-cubed
+- grp.sylow.order-pq

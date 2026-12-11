@@ -1,0 +1,26 @@
+id: tech.bezout-on-exponents.eg-a-power-map-that-is-a-transfer
+kind: example
+cluster: techniques
+status: draft
+body: |-
+  **A power map that is a transfer.** *Serves* [[grp.extensions.central-coprime-is-direct]], and the last step of [[grp.extensions.burnside-normal-complement]].
+
+  Let $G$ be finite and $H$ a subgroup of its centre, of index $r$ with $\gcd(r, |H|) = 1$. The statement to be proved is that $H$ has a normal complement $K$, so that $G = H \times K$. By [[grp.extensions.transfer-into-central-subgroup]] the map $\tau(g) = g^r$ is a homomorphism $G \to H$. Nothing in that statement mentions coprimality; the move is what finishes the proof.
+
+  On $H$ the map $\tau$ is $x \mapsto x^r$. Write $ur + v|H| = 1$. If $x \in H$ and $x^r = e$, then $x = (x^r)^u (x^{|H|})^v = e$, using $x^{|H|} = e$ ([[grp.cosets.lagrange]]). So $\tau$ is injective on $H$, hence a bijection of the finite set $H$, and $\tau(G) = H$. Let $K = \ker \tau$, a normal subgroup. Then $K \cap H = \lbrace e \rbrace$, and $|K| = |G|/|H| = r$ by [[grp.homs.first-isomorphism]]. So $|HK| = |H||K| = |G|$ ([[grp.cosets.product-formula]]) and $HK = G$; $H$ is normal because it is central, and $G = H \times K$ by [[grp.products.internal-direct-product]].
+
+  The proof of Burnside's normal complement theorem ends the same way: for a Sylow $p$-subgroup $P$ that lies in the centre of its normaliser, the transfer $V \colon G \to P$ turns out to be $x \mapsto x^r$ on $P$, with $r = [G : P]$ prime to $p$, and the same lines show that $\ker V$ is a normal complement (Exercise 14).
+
+  *Numbers.* In $G = D_5 \times C_3$ the centre is $H = 1 \times C_3$, of index $r = 10$, coprime to $3$. Every element of $D_5$ has order $1$, $2$ or $5$, so $\tau(d, c) = (d^{10}, c^{10}) = (e, c)$, and $K = D_5 \times 1$.
+source:
+  path: lessons/techniques/bezout-on-exponents.md
+  first: 187
+  last: 197
+references:
+- grp.cosets.lagrange
+- grp.cosets.product-formula
+- grp.extensions.burnside-normal-complement
+- grp.extensions.central-coprime-is-direct
+- grp.extensions.transfer-into-central-subgroup
+- grp.homs.first-isomorphism
+- grp.products.internal-direct-product

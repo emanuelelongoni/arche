@@ -1,0 +1,20 @@
+id: grp.homs.eg-butterfly-two-sylows-in-s4
+kind: example
+cluster: homomorphisms
+status: draft
+body: |-
+  **Example (two Sylow $2$-subgroups of $S_4$, and a wing that collapses).** Let $P$ be the symmetries of the square with corners $1, 2, 3, 4$ in order (the group $A$ of Case 2 of the pair), and $Q$ the symmetries of the square with corners $1, 2, 4, 3$ in order:
+
+  $$Q = \lbrace e,\ (1\,2\,4\,3),\ (1\,4)(2\,3),\ (1\,3\,4\,2),\ (1\,4),\ (2\,3),\ (1\,2)(3\,4),\ (1\,3)(2\,4) \rbrace .$$
+
+  Both have order $8$, and $P \cap Q = V_4$. The centre of $P$ is $\lbrace e, (1\,3)(2\,4) \rbrace$ and the centre of $Q$ is $\lbrace e, (1\,4)(2\,3) \rbrace$; the centre of a group is a normal subgroup of it ([[grp.cosets.centre]]).
+
+  *First choice.* $A = Q$, $A_0 = Z(Q) = \lbrace e, (1\,4)(2\,3) \rbrace$, $B = P$, $B_0 = \lbrace e \rbrace$. Then $C = V_4$, $A_0 \cap B = A_0$ (because $(1\,4)(2\,3) \in P$), $A \cap B_0 = \lbrace e \rbrace$, and $K = A_0$. Further $L = A_0 V_4 = V_4$, $L_0 = A_0$, $R = V_4$ and $R_0 = A_0$. The body and the two wings are all $V_4 / \lbrace e, (1\,4)(2\,3) \rbrace$, of order $2$: here the middle subgroup $K$ is not trivial, and it is what is divided out on all three edges.
+
+  *Second choice.* Keep $A$ and $A_0$, and take $B_0 = Z(P) = \lbrace e, (1\,3)(2\,4) \rbrace$ instead. Now $A \cap B_0 = B_0$ (because $(1\,3)(2\,4) \in Q$), so $K = A_0 B_0 = V_4 = C$, and the body is trivial. By the lemma both wings are trivial too, and indeed $L_0 = A_0 B_0 = V_4 = L$ and $R_0 = B_0 A_0 = V_4 = R$. A wing is trivial exactly when $C = K$, that is, when every element of $A \cap B$ is a product of an element of $A_0 \cap B$ and an element of $A \cap B_0$.
+source:
+  path: lessons/groups/homomorphisms/08-butterfly.md
+  first: 373
+  last: 383
+references:
+- grp.cosets.centre

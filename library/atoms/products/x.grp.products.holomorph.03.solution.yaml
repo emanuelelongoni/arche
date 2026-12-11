@@ -1,0 +1,30 @@
+id: x.grp.products.holomorph.03.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** (a) $1344$, $432$ and $12000$. (b) Exactly for $p^n = 2$, $3$ and $4$. (c) One in thirty.
+
+  (a) By [[grp.products.holomorph-of-elementary-abelian]] the order is $p^n (p^n - 1)(p^n - p)\cdots(p^n - p^{n-1})$: $8 \cdot 7 \cdot 6 \cdot 4 = 1344$; $9 \cdot 8 \cdot 6 = 432$; $25 \cdot 24 \cdot 20 = 12000$.
+
+  (b) The maps $v \mapsto Mv + w$ form the holomorph of $V = \mathbb{F}_p^n$ inside $\mathrm{Sym}(V)$. By [[grp.products.eg-holomorph-is-everything]] the holomorph of a group is the whole symmetric group only for the trivial group, $C_2$, $C_3$ and $V_4$. Among the groups $C_p^n$ with $n \ge 1$ these are $C_2$, $C_3$ and $C_2^2$. A direct check: the orders $2 \cdot 1$, $3 \cdot 2$, $4 \cdot 3 \cdot 2$ equal $2!$, $3!$, $4!$, while for $p^n = 5$ the order is $20 < 120$.
+
+  (c) $8! = 40320$ and $40320 / 1344 = 30$.
+source:
+  path: lessons/groups/products/11-holomorph.md
+  first: 776
+  last: 799
+solves: x.grp.products.holomorph.03
+techniques: []
+references:
+- grp.linear.order-of-gl
+- grp.products.aut-of-elementary-abelian
+- grp.products.eg-holomorph-is-everything
+- grp.products.holomorph-of-elementary-abelian
+- lesson.grp.products.semidirect-families
+annotations:
+  technique_note:
+  - None from the registry. The orders are read off the theorem, and (b) quotes the example.
+  related_uses:
+  - The order of $GL_n(\mathbb{F}_p)$ as a count of ordered bases is [[grp.products.aut-of-elementary-abelian]]
+    and [[grp.linear.order-of-gl]]; $AGL_2(\mathbb{F}_2) \cong S_4$ is Exercise 10 of [[lesson.grp.products.semidirect-families]].

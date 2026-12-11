@@ -1,0 +1,35 @@
+id: grp.extensions.two-cocycle.proof-everything-is-additive
+kind: proof
+cluster: extensions
+status: draft
+body: |-
+  **Proof that $Z^2$ is a group, that $d$ lands in it, and that normalised $H^2$ is the usual $H^2$.**
+
+  *Idea.* Every condition in the definition is a sum of terms each of which is additive in $f$ or in $c$, because each $x$ acts by an automorphism; the rest is one expansion. For item 5, the cocycle identity at triples containing $e$ fixes $f(e, y)$ and $f(x, e)$ in terms of $f(e, e)$, and subtracting $d$ of a constant function normalises $f$.
+
+  *$C^1(Q, A)$ and $Z^2(Q, A)$ are groups.* The functions $Q \to A$, and the functions $Q \times Q \to A$, form abelian groups under pointwise addition, because $A$ does. The conditions $c(e) = 0$ and $f(e, y) = f(x, e) = 0$ hold for $0$ and are preserved by sums and negatives. If $f$ and $g$ satisfy the cocycle identity, so does $f - g$: each $x$ acts by an automorphism, so $x \cdot (f - g)(y, z) = x \cdot f(y, z) - x \cdot g(y, z)$, and subtracting the identity for $g$ from the identity for $f$ gives the identity for $f - g$. By the subgroup test, $Z^2(Q, A)$ is a subgroup.
+
+  *$dc$ is normalised.* $(dc)(e, y) = c(e) + e \cdot c(y) - c(y) = 0$, since $c(e) = 0$ and $e$ acts as the identity; $(dc)(x, e) = c(x) + x \cdot 0 - c(x) = 0$.
+
+  *$dc$ satisfies the cocycle identity.* Expand both sides, using $x \cdot (y \cdot a) = (xy) \cdot a$ and additivity of the action:
+
+  $$\begin{aligned} x \cdot (dc)(y, z) + (dc)(x, yz) &= x \cdot c(y) + xy \cdot c(z) - x \cdot c(yz) + c(x) + x \cdot c(yz) - c(xyz) \\ &= c(x) + x \cdot c(y) + xy \cdot c(z) - c(xyz), \\ (dc)(x, y) + (dc)(xy, z) &= c(x) + x \cdot c(y) - c(xy) + c(xy) + xy \cdot c(z) - c(xyz) \\ &= c(x) + x \cdot c(y) + xy \cdot c(z) - c(xyz) . \end{aligned}$$
+
+  *$d$ is a homomorphism.* $(d(c + c'))(x, y) = (dc)(x, y) + (dc')(x, y)$ because $x \cdot (c(y) + c'(y)) = x \cdot c(y) + x \cdot c'(y)$.
+
+  So $B^2(Q, A)$, the image of a homomorphism, is a subgroup of the abelian group $Z^2(Q, A)$, and the quotient $H^2(Q, A)$ is an abelian group.
+
+  *Item 5: normalised and unnormalised.* Write $Z^2_{\mathrm{all}}$ for the group of all functions $Q \times Q \to A$ satisfying the cocycle identity (a group by the argument above for $Z^2$, without the normalisation) and $B^2_{\mathrm{all}}$ for the set of the $dc$ with $c$ any function $Q \to A$. The expansion above and the proof that $d$ is a homomorphism do not use $c(e) = 0$, so $d$ is a homomorphism from all functions $Q \to A$ to $Z^2_{\mathrm{all}}$, and $B^2_{\mathrm{all}}$, its image, is a subgroup of $Z^2_{\mathrm{all}}$. Then $Z^2 \le Z^2_{\mathrm{all}}$ and $B^2 \le B^2_{\mathrm{all}}$, so the inclusion $Z^2 \to Z^2_{\mathrm{all}}$ followed by the quotient map to $Z^2_{\mathrm{all}} / B^2_{\mathrm{all}}$ is a homomorphism that is $0$ on $B^2$. It therefore induces a well-defined homomorphism $Z^2 / B^2 \to Z^2_{\mathrm{all}} / B^2_{\mathrm{all}}$, sending $[f]$ to the class of $f$ among all cocycles. It remains to show that it is onto and that its kernel is $0$. Let $f \colon Q \times Q \to A$ be any function satisfying the cocycle identity, and put $a = f(e, e)$. The identity at $(e, e, z)$ reads $f(e, z) + f(e, z) = f(e, e) + f(e, z)$, so $f(e, z) = a$; at $(x, e, e)$ it reads $x \cdot f(e, e) + f(x, e) = f(x, e) + f(x, e)$, so $f(x, e) = x \cdot a$. The coboundary of the constant function $k(x) = a$ is $(dk)(x, y) = a + x \cdot a - a = x \cdot a$, by the same formula as in item 3. So $f - dk$ has $(f - dk)(e, y) = a - e \cdot a = 0$ and $(f - dk)(x, e) = x \cdot a - x \cdot a = 0$: it is normalised, and since $dk \in B^2_{\mathrm{all}} \le Z^2_{\mathrm{all}}$ it satisfies the cocycle identity and is cohomologous to $f$ among all cocycles. So $f - dk \in Z^2$, and the class of $f$ among all cocycles is the image of $[f - dk]$: the homomorphism is onto. For its kernel, let $f \in Z^2$ have class $0$ among all cocycles, that is $f = dc$ for some function $c \colon Q \to A$. Then $0 = f(e, e) = c(e) + e \cdot c(e) - c(e) = c(e)$, so $c$ is normalised and $f \in B^2(Q, A)$. So the kernel is $0$, and the homomorphism is an isomorphism. $\blacksquare$
+source:
+  path: lessons/groups/extensions/03-factor-sets.md
+  first: 187
+  last: 208
+cited_uses: []
+legacy_target: grp.extensions.two-cocycle
+references: []
+annotations:
+  uses_note:
+  - The subgroup test, that a quotient of an abelian group by a subgroup is a group, and that a homomorphism
+    vanishing on a subgroup induces a homomorphism on the quotient.
+  packaging:
+  - 'Direct: verification.'

@@ -1,0 +1,40 @@
+id: x.grp.zoo.dihedral-group-of-order-8.01.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  Put the centre at the origin and the sides parallel to the axes. Then $r$ and $s$ are the linear maps with matrices
+  $$R = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}, \qquad S = \begin{pmatrix} -1 & 0 \\ 0 & 1 \end{pmatrix}.$$
+
+  *Orders.* $R^2 = -I$, so $R^2 \ne I$ and $R^4 = (-I)^2 = I$: $r$ has order $4$. $S \ne I$ and $S^2 = I$: $s$ has order $2$.
+
+  *The relation.* $RS = \begin{pmatrix} 0 & -1 \\ -1 & 0 \end{pmatrix}$ and $R^3 = -R = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}$, so $SR^3 = \begin{pmatrix} 0 & -1 \\ -1 & 0 \end{pmatrix} = RS$. So $rs = sr^3$. Multiplying on the right by $r$ gives $rsr = s$, so $s r s^{-1} = r^{-1}$ and, raising to powers, $s r^k s^{-1} = r^{-k}$, that is $r^k s = s r^{-k}$.
+
+  *Distinct.* $\det R = 1$ and $\det S = -1$, so $\det(r^k) = 1$ and $\det(s r^k) = -1$: no $r^k$ equals any $s r^k$. The four powers $r^k$, $0 \le k \le 3$, are distinct because $r$ has order $4$, and so are the four $s r^k$, because left multiplication by $s$ is injective.
+
+  *Closed.* Every element has the form $s^a r^i$ with $a \in \lbrace 0,1 \rbrace$, $i \in \lbrace 0, 1,2,3 \rbrace$. Using $r^i s = s r^{-i}$,
+  $$(s^a r^i)(s^b r^j) = s^a (r^i s^b) r^j = s^{a + b} r^{(-1)^b i + j},$$
+  which is again of the form $s^{a'} r^{i'}$ after reducing $a + b$ modulo $2$ (as $s^2 = e$) and the exponent of $r$ modulo $4$ (as $r^4 = e$).
+
+  *Identity and inverses.* $e = s^0 r^0$ is in the set. The inverse of $r^i$ is $r^{4 - i}$, and $s r^i$ is its own inverse: $(s r^i)(s r^i) = s^2 r^{-i + i} = e$ by the product rule. Composition of maps is associative. So the eight maps form a group of order $8$.
+source:
+  path: lessons/groups/zoo/06-dihedral-group-of-order-8.md
+  first: 476
+  last: 502
+solves: x.grp.zoo.dihedral-group-of-order-8.01
+techniques:
+- atom: tech.rewrite-to-a-normal-form
+  citation: '[[tech.rewrite-to-a-normal-form]]: the relation $r^i s = s r^{-i}$ pushes every product into
+    the shape $s^a r^i$, which shows closure.'
+references:
+- grp.free.von-dyck
+- grp.zoo.dn
+- grp.zoo.q8
+- tech.rewrite-to-a-normal-form
+annotations:
+  technique_note:
+  - '[[tech.rewrite-to-a-normal-form]]: the relation $r^i s = s r^{-i}$ pushes every product into the
+    shape $s^a r^i$, which shows closure.'
+  related_uses:
+  - The same rewriting gives the normal form of every $D_n$ ([[grp.zoo.dn]]) and of $Q_8$ ([[grp.zoo.q8]]);
+    the bound it gives on the order of a group given by a presentation is used in [[grp.free.von-dyck]].

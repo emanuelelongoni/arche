@@ -1,0 +1,32 @@
+id: grp.order.intersection-structure.proof-infima-are-intersections
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof of the theorem on intersection-closed families.**
+
+  *Idea.* In $\mathcal{F}$ the intersection of a subfamily is its greatest lower bound, the empty subfamily giving $X$. A poset in which every subset has an infimum is a complete lattice, and its joins are infima of upper bounds.
+
+  *Statement 1.* Let $\mathcal{G} \subseteq \mathcal{F}$ and $D = \bigcap \mathcal{G}$. By hypothesis $D \in \mathcal{F}$. It lies in every member of $\mathcal{G}$, so it is a lower bound of $\mathcal{G}$ in $\mathcal{F}$. If $C \in \mathcal{F}$ is a lower bound, then every element of $C$ lies in every member of $\mathcal{G}$, so $C \subseteq D$. So $D$ is the infimum of $\mathcal{G}$ in $\mathcal{F}$. For $\mathcal{G} = \varnothing$ this gives $X$, which lies in $\mathcal{F}$ and contains every member, as the infimum of the empty subfamily must be the greatest element. Every subfamily of $\mathcal{F}$ therefore has an infimum, and by statement 1 of [[grp.order.complete-lattice]], $\mathcal{F}$ is a complete lattice in which $\bigvee \mathcal{G}$ is the infimum of the set of upper bounds of $\mathcal{G}$. A member $C$ is an upper bound of $\mathcal{G}$ exactly when it contains every member of $\mathcal{G}$, that is, when $\bigcup \mathcal{G} \subseteq C$. The infimum of these is their intersection, as just shown. This is the formula of statement 1; the intersection lies in $\mathcal{F}$, contains $\bigcup \mathcal{G}$ and lies inside every member containing $\bigcup \mathcal{G}$, so it is the least such member.
+
+  *Statement 2.* The least element of a complete lattice is the infimum of the whole lattice, here $\bigcap \mathcal{F}$; the greatest is the infimum of the empty subfamily, here $X$ ([[grp.order.complete-lattice]], statement 3).
+
+  *Statement 3.* Let $\mathcal{G}_A = \lbrace C \in \mathcal{F} : A \subseteq C \rbrace$; it contains $X$. Its intersection lies in $\mathcal{F}$ by hypothesis, contains $A$ because every member does, and lies inside every member of $\mathcal{G}_A$. $\blacksquare$
+source:
+  path: lessons/groups/order/10-closure-operator.md
+  first: 278
+  last: 291
+cited_uses:
+- atom: grp.order.complete-lattice
+  citation: '[[grp.order.complete-lattice]], [[grp.order.eg-power-set-lattice]].'
+- atom: grp.order.eg-power-set-lattice
+  citation: '[[grp.order.complete-lattice]], [[grp.order.eg-power-set-lattice]].'
+legacy_target: grp.order.intersection-structure
+references:
+- grp.order.complete-lattice
+- grp.order.eg-power-set-lattice
+annotations:
+  uses_note:
+  - '[[grp.order.complete-lattice]], [[grp.order.eg-power-set-lattice]].'
+  packaging:
+  - Direct.

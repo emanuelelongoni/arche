@@ -1,0 +1,38 @@
+id: grp.cosets.power-lands-in-finite-index.proof-exponents-form-a-subgroup-of-z
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof B of the statement on powers: the good exponents form a subgroup of $\mathbb{Z}$.**
+
+  *Idea.* The integers $k$ with $g^k \in H$ form a subgroup $d\mathbb{Z}$ of $\mathbb{Z}$, and the coset $g^k H$ depends only on $k$ modulo $d$. Finitely many cosets force $d \ne 0$.
+
+  Let $E = \lbrace k \in \mathbb{Z} : g^k \in H \rbrace$. It contains $0$, and if $a, b \in E$ then $g^{a-b} = g^a (g^b)^{-1} \in H$, because $H$ is closed under products and inverses ([[grp.foundations.subgroup]]), so $a - b \in E$. So $E$ is a subgroup of $\mathbb{Z}$. For integers $a, b$, [[grp.cosets.coset-equality]] gives
+  $$g^a H = g^b H \iff g^{b-a} \in H \iff b - a \in E . \qquad (\ast)$$
+
+  *$E \ne \lbrace 0 \rbrace$.* If $E = \lbrace 0 \rbrace$, then by $(\ast)$ the cosets $g^a H$ for $a \in \mathbb{Z}$ would be pairwise distinct, infinitely many cosets, against $[G:H] = n$.
+
+  *$E = d\mathbb{Z}$.* So $E$ contains a non-zero integer, and with it its negative, so a positive one. Let $d$ be the least positive element of $E$. For $k \in E$, divide with remainder: $k = qd + r$ with $0 \le r < d$. Then $r = k - qd \in E$, because $E$ is a subgroup, and the minimality of $d$ forces $r = 0$, so $k \in d\mathbb{Z}$. Conversely $d\mathbb{Z} \subseteq E$, since $d \in E$ and $E$ is a subgroup. So $E = d\mathbb{Z}$, as [[grp.foundations.subgroups-of-z]] also says.
+
+  *$d$ counts the cosets.* By $(\ast)$, $g^a H = g^b H$ exactly when $d$ divides $b - a$. So the cosets $H, gH, \dots, g^{d-1}H$ are pairwise distinct, and every $g^a H$ is one of them. There are at most $n$ cosets in all, so $d \le n$, and $g^d \in H$ with $1 \le d \le n$. Finally $d \le n$ divides $n!$, so $n! \in E$. $\blacksquare$
+source:
+  path: lessons/groups/cosets/03-index.md
+  first: 237
+  last: 255
+cited_uses:
+- atom: grp.cosets.coset-equality
+  citation: '[[grp.cosets.coset-equality]], [[grp.foundations.subgroup]], [[grp.foundations.subgroups-of-z]].'
+- atom: grp.foundations.subgroup
+  citation: '[[grp.cosets.coset-equality]], [[grp.foundations.subgroup]], [[grp.foundations.subgroups-of-z]].'
+- atom: grp.foundations.subgroups-of-z
+  citation: '[[grp.cosets.coset-equality]], [[grp.foundations.subgroup]], [[grp.foundations.subgroups-of-z]].'
+legacy_target: grp.cosets.power-lands-in-finite-index
+references:
+- grp.cosets.coset-equality
+- grp.foundations.subgroup
+- grp.foundations.subgroups-of-z
+annotations:
+  uses_note:
+  - '[[grp.cosets.coset-equality]], [[grp.foundations.subgroup]], [[grp.foundations.subgroups-of-z]].'
+  packaging:
+  - Direct, with one step by contradiction ($E \ne \lbrace 0 \rbrace$).

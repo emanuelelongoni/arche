@@ -1,0 +1,29 @@
+id: x.grp.products.direct-product.02.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** Step 1: $p_1$ is a homomorphism. For $(g, h), (g', h') \in G \times H$,
+
+  $$p_1\big((g, h)(g', h')\big) = p_1(g g', h h') = g g' = p_1(g, h)\, p_1(g', h') .$$
+
+  Steps 3 and 4 need it: a kernel is defined only for a homomorphism, and the first isomorphism theorem ([[grp.homs.first-isomorphism]]) applies only to one. The same three lines with the second entry show that $p_2$ is a surjective homomorphism with kernel $G \times 1$.
+source:
+  path: lessons/groups/products/01-direct-product.md
+  first: 593
+  last: 615
+solves: x.grp.products.direct-product.02
+techniques:
+- atom: tech.identify-a-quotient-by-a-surjection
+  citation: '[[tech.identify-a-quotient-by-a-surjection]].'
+references:
+- grp.homs.first-isomorphism
+- grp.products.crt
+- grp.products.internal-direct-product
+- tech.identify-a-quotient-by-a-surjection
+annotations:
+  technique_note:
+  - '[[tech.identify-a-quotient-by-a-surjection]].'
+  related_uses:
+  - The same move identifies $(G_1 \times G_2)/(H_1 \times H_2)$ with $G_1/H_1 \times G_2/H_2$ in [[grp.products.internal-direct-product]],
+    and $\mathbb{Z}/mn$ with a product in [[grp.products.crt]].

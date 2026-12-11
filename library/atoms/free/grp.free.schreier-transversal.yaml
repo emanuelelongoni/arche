@@ -1,0 +1,24 @@
+id: grp.free.schreier-transversal
+kind: statement
+cluster: free
+status: draft
+body: |-
+  **Definition and theorem (Schreier transversals).** Let $H \le F = F(X)$. A *right transversal* of $H$ is a set $T$ of elements of $F$ that contains exactly one element of each right coset $Hg$; for $g \in F$ write $\overline{g}$ for the element of $T$ in $Hg$, the *representative* of $g$. A *Schreier transversal* of $H$ is a right transversal $T$ that is *closed under prefixes*: every prefix of a reduced word in $T$ is in $T$. In particular $\epsilon \in T$, and $\overline{h} = \epsilon$ for $h \in H$.
+
+  1. Every subgroup $H$ of $F(X)$ has a Schreier transversal.
+  2. A set $T$ of reduced words that contains $\epsilon$ is closed under prefixes if and only if it is a subtree of the tree $\mathcal{T}$ of reduced words. So a Schreier transversal of $H$ is the same thing as a subtree of $\mathcal{T}$ that contains $\epsilon$ and exactly one vertex of each orbit of $H$ acting by left multiplication.
+  3. $H$ has a Schreier transversal in which every member is a shortest word of its coset: $\ell(t) \le \ell(g)$ for all $t \in T$ and $g \in Ht$.
+
+  Not every Schreier transversal has the property in 3 ([[grp.free.false-schreier-transversal-has-shortest-representatives]]).
+source:
+  path: lessons/groups/free/13-nielsen-schreier.md
+  first: 199
+  last: 207
+references:
+- grp.free.false-schreier-transversal-has-shortest-representatives
+relations:
+- relation: uses
+  target: grp.order.zorn
+  reason: Proof B obtains the transversal as a maximal subtree with vertices in different orbits; Proof
+    A needs a well-ordering of the letters, which for an uncountable alphabet is also a form of the axiom
+    of choice.

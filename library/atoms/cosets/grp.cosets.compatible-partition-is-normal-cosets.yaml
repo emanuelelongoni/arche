@@ -1,0 +1,23 @@
+id: grp.cosets.compatible-partition-is-normal-cosets
+kind: statement
+cluster: cosets
+status: draft
+body: |-
+  **Theorem (the compatible partitions of a group are the normal coset partitions).** Let $G$ be a group.
+
+  1. If $N \trianglelefteq G$, the partition of $G$ into the left cosets of $N$ is compatible with multiplication, and its group of blocks is $G/N$.
+  2. Conversely, let a partition of $G$ be compatible with multiplication and let $N$ be the block containing $e$. Then $N$ is a normal subgroup of $G$, and the blocks are exactly the left cosets of $N$ (which are also its right cosets).
+
+  So the compatible partitions of $G$ correspond to the normal subgroups of $G$, each partition to the block of $e$. The hypothesis that $G$ is a group cannot be weakened to a monoid ([[grp.cosets.false-compatible-partition-in-a-monoid]]).
+source:
+  path: lessons/groups/cosets/11-quotient-group.md
+  first: 192
+  last: 199
+references:
+- grp.cosets.false-compatible-partition-in-a-monoid
+relations:
+- relation: generalises
+  target: grp.cosets.coset-multiplication-well-defined
+  reason: The theorem on well-definedness starts from the partition into left cosets of a given subgroup;
+    the theorem on compatible partitions starts from any partition and shows it must be such a coset partition,
+    with the block of e normal.

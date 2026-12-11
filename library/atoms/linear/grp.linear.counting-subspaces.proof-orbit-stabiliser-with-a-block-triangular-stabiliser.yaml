@@ -1,0 +1,47 @@
+id: grp.linear.counting-subspaces.proof-orbit-stabiliser-with-a-block-triangular-stabiliser
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof B of the count of subspaces: one orbit, and a block triangular stabiliser.**
+
+  *Idea.* $GL_n$ moves any $k$-dimensional subspace to any other, and the matrices fixing $\langle e_1, \dots, e_k \rangle$ are the block upper triangular ones, whose order can be read off their blocks.
+
+  The cases $k = 0$ and $k = n$ are single subspaces, and the formula gives $1$; let $0 < k < n$. By statement 3 of [[grp.linear.regular-action-on-bases]], $G = GL_n(\mathbb{F}_q)$ acts transitively on the $k$-dimensional subspaces, so their number is the size of the orbit of $V_k = \langle e_1, \dots, e_k \rangle$.
+
+  *The stabiliser.* Since $g$ is injective, $gV_k$ has dimension $k$, so $gV_k = V_k$ exactly when $gV_k \subseteq V_k$, that is, when $g e_j \in V_k$ for $j = 1, \dots, k$. Column $j$ of $g$ is $g e_j$, and it lies in $V_k$ exactly when its entries in rows $k + 1, \dots, n$ are zero. So the stabiliser consists of the invertible matrices of the block form
+
+  $$g = \begin{pmatrix} A & B \\ 0 & D \end{pmatrix}$$
+
+  with $A$ of size $k \times k$, $B$ of size $k \times (n-k)$ and $D$ of size $(n-k) \times (n-k)$. The determinant of a block triangular matrix is $\det A \det D$ (linear algebra), so $g$ is invertible exactly when $A \in GL_k(\mathbb{F}_q)$ and $D \in GL_{n-k}(\mathbb{F}_q)$, while $B$ is arbitrary. Hence
+
+  $$|G_{V_k}| = |GL_k(\mathbb{F}_q)| \, |GL_{n-k}(\mathbb{F}_q)| \, q^{k(n-k)} .$$
+
+  By [[grp.actions.orbit-stabiliser-finite-count]] the number of $k$-dimensional subspaces is $|G| / |G_{V_k}|$, which is the last expression in the statement. To see that it equals the product, write each order in the second form of [[grp.linear.order-of-gl]]. The powers of $q$ cancel, because $\tfrac{k(k-1)}{2} + \tfrac{(n-k)(n-k-1)}{2} + k(n-k) = \tfrac{n(n-1)}{2}$, and what is left is
+
+  $$\frac{\prod_{i=1}^{n} (q^i - 1)}{\prod_{i=1}^{k} (q^i - 1) \prod_{i=1}^{n-k} (q^i - 1)} = \frac{\prod_{i=n-k+1}^{n} (q^i - 1)}{\prod_{i=1}^{k} (q^i - 1)} = \prod_{i=0}^{k-1} \frac{q^{n-i} - 1}{q^{i+1} - 1} . \qquad \blacksquare$$
+source:
+  path: lessons/groups/linear/02-order-of-gl.md
+  first: 287
+  last: 310
+cited_uses:
+- atom: grp.actions.orbit-stabiliser-finite-count
+  citation: '[[grp.linear.regular-action-on-bases]], [[grp.actions.orbit-stabiliser-finite-count]], [[grp.linear.order-of-gl]],
+    and the determinant of a block triangular matrix.'
+- atom: grp.linear.order-of-gl
+  citation: '[[grp.linear.regular-action-on-bases]], [[grp.actions.orbit-stabiliser]], [[grp.linear.order-of-gl]],
+    and the determinant of a block triangular matrix.'
+- atom: grp.linear.regular-action-on-bases
+  citation: '[[grp.linear.regular-action-on-bases]], [[grp.actions.orbit-stabiliser]], [[grp.linear.order-of-gl]],
+    and the determinant of a block triangular matrix.'
+legacy_target: grp.linear.counting-subspaces
+references:
+- grp.actions.orbit-stabiliser-finite-count
+- grp.linear.order-of-gl
+- grp.linear.regular-action-on-bases
+annotations:
+  uses_note:
+  - '[[grp.linear.regular-action-on-bases]], [[grp.actions.orbit-stabiliser-finite-count]], [[grp.linear.order-of-gl]],
+    and the determinant of a block triangular matrix.'
+  packaging:
+  - Direct.

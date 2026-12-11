@@ -1,0 +1,19 @@
+id: grp.products.commutation-rule
+kind: definition
+cluster: products
+status: draft
+body: |-
+  **Definition (commutation rule).** Let $a$ and $b$ be elements of a group and $t$ an integer. We say that $b$ *passes $a$ with exponent $t$*, or that $a$ and $b$ satisfy the *commutation rule* $b a = a^t b$, when
+
+  $$b\, a\, b^{-1} = a^t, \quad\text{equivalently}\quad b\, a = a^t\, b .$$
+
+  The two forms are equivalent: multiply the first on the right by $b$, or the second on the right by $b^{-1}$. The rule says how to move $b$ from the left of $a$ to its right, and what $a$ turns into on the way. It does not say that $a$ and $b$ commute; they do exactly when $a^t = a$.
+
+  *Where it comes from.* Let $N = \langle a \rangle$ be cyclic of order $n$ and $H = \langle b \rangle$ cyclic of order $m$, and send $b$ to the power map $x \mapsto x^t$. This defines a homomorphism $\varphi : H \to \operatorname{Aut}(N)$ exactly when $\gcd(t, n) = 1$ and $t^m \equiv 1 \pmod n$, as in the definition of $C_n \rtimes_t C_m$. In $G = N \rtimes_\varphi H$ put $\hat a = (a, e)$ and $\hat b = (e, b)$. By part 5 of [[grp.products.semidirect-structure]], $\hat b\, \hat a\, \hat b^{-1} = (a^t, e) = \hat a^t$: the elements $\hat a$ and $\hat b$ satisfy the commutation rule with exponent $t$. By part 3, every element of $G$ is $\hat a^i \hat b^j$ for exactly one pair $(i, j)$ with $0 \le i < n$ and $0 \le j < m$, since $(a^i, b^j) = (a^i, e)(e, b^j)$. The next two theorems show that the one rule $\hat b \hat a = \hat a^t \hat b$ determines how any two such elements multiply. Which groups have exactly this shape is the subject of [[grp.products.metacyclic-construction]].
+source:
+  path: lessons/groups/products/07-semidirect-product.md
+  first: 202
+  last: 210
+references:
+- grp.products.metacyclic-construction
+- grp.products.semidirect-structure

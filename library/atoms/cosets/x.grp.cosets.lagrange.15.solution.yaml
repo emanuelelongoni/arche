@@ -1,0 +1,40 @@
+id: x.grp.cosets.lagrange.15.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  By [[grp.cosets.order-of-element-divides]], every element of $G$ has order $1$, $2$, $p$ or $2p$.
+
+  If some $g$ has order $2p$, then $g^2$ has order $2p / \gcd(2p, 2) = p$ ([[grp.foundations.order-of-power]]).
+
+  Suppose no element has order $p$ or $2p$. Then every element has order $1$ or $2$, so $x^2 = e$ for every $x \in G$, and $G$ is abelian ([[grp.foundations.exponent-two-abelian]]). Since $|G| = 2p \ge 6$, choose $a \ne e$, and then $b \notin \lbrace e, a \rbrace$. Let $W = \lbrace e, a, b, ab \rbrace$. Its four elements are distinct: $ab \ne e$ because $b \ne a^{-1} = a$; $ab \ne a$ because $b \ne e$; $ab \ne b$ because $a \ne e$. It is closed under products: $a^2 = b^2 = (ab)^2 = e$, $a \cdot ab = b$, $b \cdot ab = ab \cdot b = a$ (using $ab = ba$), and products with $e$ change nothing. A non-empty finite subset closed under products is a subgroup ([[grp.foundations.finite-subgroup-test]]). So $W$ is a subgroup of order $4$, and by [[grp.cosets.lagrange]] $4$ divides $2p$, so $2$ divides $p$, which is false for an odd prime. So some element has order $p$ or $2p$, and in either case there is an element of order $p$. $\blacksquare$
+source:
+  path: lessons/groups/cosets/02-lagrange.md
+  first: 640
+  last: 659
+solves: x.grp.cosets.lagrange.15
+techniques:
+- atom: tech.split-cases-by-largest-element-order
+  citation: '[[tech.split-cases-by-largest-element-order]].'
+references:
+- grp.actions.cauchy
+- grp.classification.order-2p
+- grp.cosets.lagrange
+- grp.cosets.order-of-element-divides
+- grp.foundations.exponent-two-abelian
+- grp.foundations.finite-subgroup-test
+- grp.foundations.order-of-power
+- tech.split-cases-by-largest-element-order
+- x.grp.cosets.lagrange.03
+annotations:
+  packaging:
+  - Cases on the largest order of an element, the last case by contradiction.
+  technique_note:
+  - '[[tech.split-cases-by-largest-element-order]].'
+  related_uses:
+  - 'This is the case $|G| = 2p$ of Cauchy''s theorem [[grp.actions.cauchy]], which gives an element of
+    order $q$ for every prime $q$ dividing $|G|$. It is the first step of the classification of groups
+    of order $2p$ ([[grp.classification.order-2p]]). The hypothesis that $p$ is odd is used once, to rule
+    out a subgroup of order $4$. For $p = 2$ the conclusion still holds (a group of order $4$ has an element
+    of order $2$, by [[x.grp.cosets.lagrange.03]]), but the last case of the argument reaches no contradiction:
+    $V_4$ is a group of order $4$ in which every element squares to $e$.'

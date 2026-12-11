@@ -1,0 +1,39 @@
+id: x.grp.sylow.counting-elements.14.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  **Answer to the last question.** $45 = 3^2 \cdot 5$, $99 = 3^2 \cdot 11$ and $175 = 5^2 \cdot 7$; not $63 = 3^2 \cdot 7$, since $3 \mid 6$.
+
+  *Proof.* First, $p$ is odd: if $p = 2$ then $q$ is odd and $2 \mid q - 1$.
+
+  *The Sylow $q$-subgroup.* $n_q \in \lbrace 1, p, p^2 \rbrace$ and $p \not\equiv 1 \pmod q$. If $p^2 \equiv 1 \pmod q$ then $q$ divides $(p - 1)(p + 1)$; it does not divide $p - 1$, which lies between $1$ and $q - 1$, so it divides $p + 1$, and $q > p$ forces $q = p + 1$, which is even because $p$ is odd, and greater than $2$. That is impossible, so $n_q = 1$.
+
+  *The Sylow $p$-subgroup.* $n_p$ divides $q$ and is $1$ modulo $p$; $q \not\equiv 1 \pmod p$ by hypothesis, so $n_p = 1$.
+
+  So the Sylow subgroups $P$, of order $p^2$, and $Q$, of order $q$, are both normal. Their intersection is $\lbrace e \rbrace$, as its order divides $p^2$ and $q$, and $|PQ| = p^2 q = |G|$. So $G$ is the internal direct product $P \times Q$ ([[grp.products.internal-direct-product]]). A group of order $p^2$ is abelian ([[grp.pgroups.order-p-squared]]) and a group of order $q$ is cyclic, so $G$ is abelian. $\blacksquare$
+
+  For $63$ the conclusion fails: Exercise 2(a).
+source:
+  path: lessons/groups/sylow/08-counting-elements.md
+  first: 762
+  last: 785
+solves: x.grp.sylow.counting-elements.14
+techniques:
+- atom: tech.narrow-the-sylow-count
+  citation: '[[tech.narrow-the-sylow-count]], [[tech.recognise-a-product-from-inside]].'
+- atom: tech.recognise-a-product-from-inside
+  citation: '[[tech.narrow-the-sylow-count]], [[tech.recognise-a-product-from-inside]].'
+references:
+- grp.classification.order-up-to-15
+- grp.pgroups.order-p-squared
+- grp.products.internal-direct-product
+- grp.sylow.order-pq
+- tech.narrow-the-sylow-count
+- tech.recognise-a-product-from-inside
+annotations:
+  technique_note:
+  - '[[tech.narrow-the-sylow-count]], [[tech.recognise-a-product-from-inside]].'
+  related_uses:
+  - '[[grp.sylow.order-pq]], whose cyclic case is the same argument with $p$ in place of $p^2$; [[grp.classification.order-up-to-15]];
+    [[grp.products.internal-direct-product]].'

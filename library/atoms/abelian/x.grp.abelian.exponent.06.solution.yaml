@@ -1,0 +1,31 @@
+id: x.grp.abelian.exponent.06.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** In the group of all bijections of $\mathbb{Z}$ to itself under composition, take $s(x) = -x$ and $t(x) = 1 - x$.
+
+  Both are bijections, and $s(s(x)) = x$ and $t(t(x)) = 1 - (1 - x) = x$, so each is its own inverse; neither is the identity ($s(1) = -1$ and $t(0) = 1$). So $|s| = |t| = 2$. Their composite is $(ts)(x) = t(-x) = 1 + x$, the shift by $1$. Its $k$-th power is the shift by $k$, which sends $0$ to $k \ne 0$ for $k \ge 1$. So $ts$ has infinite order. (The two maps are reflections of the line, about $0$ and about $\tfrac12$, and they generate the infinite dihedral group.)
+
+  *No abelian group contains such a pair.* If $ab = ba$, $|a| = m$ and $|b| = n$, then $(ab)^{mn} = a^{mn} b^{mn} = (a^m)^n (b^n)^m = e$, so $ab$ has finite order dividing $mn$.
+
+  A second witness, by matrices in $SL_2(\mathbb{Z})$, the group of $2 \times 2$ integer matrices of determinant $1$ under multiplication: $a$ with rows $(0, -1)$ and $(1, 0)$ has order $4$; $b$ with rows $(0, 1)$ and $(-1, -1)$ has order $3$; their product $ab$ has rows $(1, 1)$ and $(0, 1)$, whose $k$-th power has rows $(1, k)$ and $(0, 1)$, so it has infinite order.
+source:
+  path: lessons/groups/abelian/01-exponent.md
+  first: 421
+  last: 440
+solves: x.grp.abelian.exponent.06
+techniques:
+- atom: tech.test-against-infinite-groups
+  citation: '[[tech.test-against-infinite-groups]].'
+references:
+- grp.abelian.torsion-subgroup
+- grp.zoo.infinite-dihedral
+- tech.test-against-infinite-groups
+annotations:
+  technique_note:
+  - '[[tech.test-against-infinite-groups]].'
+  related_uses:
+  - The infinite dihedral group is [[grp.zoo.infinite-dihedral]]. The fact that the elements of finite
+    order in an abelian group form a subgroup, which this exercise proves along the way, is the start
+    of [[grp.abelian.torsion-subgroup]]; this exercise is why the same is false for non-abelian groups.

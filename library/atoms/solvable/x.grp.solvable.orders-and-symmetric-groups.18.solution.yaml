@@ -1,0 +1,33 @@
+id: x.grp.solvable.orders-and-symmetric-groups.18.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  (a) Let $Q$ be a Sylow $q$-subgroup, of order $q^b > 1$. Its centre is not trivial ([[grp.pgroups.centre-nontrivial]]); take $z \ne e$ in $Z(Q)$. Every element of $Q$ commutes with $z$, so $Q \le C_G(z)$. Let $G$ act on itself by conjugation: the class of $z$ is its orbit and $C_G(z)$ its stabiliser, so the class has size $[G : C_G(z)]$ ([[grp.actions.orbit-stabiliser-index]]). Since $Q \le C_G(z) \le G$, the index $[G : C_G(z)]$ divides $[G : Q] = p^a$ ([[grp.cosets.index-multiplicative]]), so it is a power of $p$.
+
+  (b) $Z(G)$ is a normal subgroup; in a non-abelian simple group it is not $G$, so it is trivial. Then $z \notin Z(G)$, its class has more than one element, and its size is $p^k$ with $k \ge 1$.
+
+  (c) $S_4$ has order $2^3 \cdot 3$. With $q = 3$: $(1\,2\,3)$ is central in its Sylow $3$-subgroup (which is cyclic) and its class, the eight $3$-cycles, has size $8 = 2^3$. With $q = 2$: $(1\,3)(2\,4)$ is central in the Sylow $2$-subgroup $\langle (1\,2\,3\,4), (1\,3) \rangle$, and its class, the three double transpositions, has size $3$. $A_5$ has class sizes $1, 12, 12, 15, 20$, none a prime power larger than $1$: with three primes in the order the argument of (a) breaks, since $[G : Q]$ is then a product of two primes' powers.
+
+  The remaining step of Burnside's theorem, that a class of size $p^k > 1$ makes the group not simple, needs characters ([[grp.solvable.burnside-paqb]]).
+source:
+  path: lessons/groups/solvable/05-orders-and-symmetric-groups.md
+  first: 847
+  last: 870
+solves: x.grp.solvable.orders-and-symmetric-groups.18
+techniques:
+- atom: tech.act-by-conjugation-on-elements
+  citation: '[[tech.act-by-conjugation-on-elements]].'
+references:
+- grp.actions.class-equation
+- grp.actions.orbit-stabiliser-index
+- grp.cosets.index-multiplicative
+- grp.pgroups.centre-nontrivial
+- grp.solvable.burnside-paqb
+- grp.solvable.false-three-primes-always-solvable
+- tech.act-by-conjugation-on-elements
+annotations:
+  technique_note:
+  - '[[tech.act-by-conjugation-on-elements]].'
+  related_uses:
+  - '[[grp.actions.class-equation]]; [[grp.pgroups.centre-nontrivial]]; [[grp.solvable.false-three-primes-always-solvable]].'

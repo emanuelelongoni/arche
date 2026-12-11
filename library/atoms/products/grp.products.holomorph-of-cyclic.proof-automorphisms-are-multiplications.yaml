@@ -1,0 +1,35 @@
+id: grp.products.holomorph-of-cyclic.proof-automorphisms-are-multiplications
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof of the theorem on cyclic groups.**
+
+  *Idea.* The automorphisms of $\mathbb{Z}/n$ are the multiplications by units, and the translations are the maps $x \mapsto x + b$; put them together by the normaliser theorem.
+
+  *Part 1.* By [[grp.homs.aut-of-cyclic]], $\operatorname{Aut}(\mathbb{Z}/n) = \lbrace m_a : a \in (\mathbb{Z}/n)^\times \rbrace$ with $m_a(x) = ax$, and different units give different maps. The left translation by $b$ is $t_b : x \mapsto b + x$. So $\Theta(b, m_a) = t_b\, m_a$ is $x \mapsto ax + b$, which is $f_{a,b}$. By part 2 of [[grp.products.holomorph-as-normaliser]], $\Theta$ is an injective homomorphism, so the maps $f_{a,b}$ form a group isomorphic to $\operatorname{Hol}(\mathbb{Z}/n)$ with $n\,\varphi(n)$ elements, and by part 3 it is the holomorph inside $\mathrm{Sym}(\mathbb{Z}/n)$. The product rule of the holomorph, $(b, m_a)(d, m_c) = (b + ad,\ m_{ac})$, becomes $f_{a,b}\,f_{c,d} = f_{ac,\ ad+b}$.
+
+  *Part 2.* If $n = p$ is prime, every non-zero residue is a unit and $\mathbb{Z}/p$ is the field $\mathbb{F}_p$, so the maps $f_{a,b}$ are exactly the elements of $\operatorname{Aff}(\mathbb{F}_p)$.
+
+  *Part 3.* The labelling is a bijection from $\lbrace 1, \dots, n \rbrace$ to $\mathbb{Z}/n$, and it carries $S_n$ isomorphically onto $\mathrm{Sym}(\mathbb{Z}/n)$. The cycle $c$ sends $i$ to $i + 1$ for $i < n$ and $n$ to $1$; on labels this is $x \mapsto x + 1$, the translation $t_1$. So $\langle c \rangle$ is carried onto $\lbrace t_b \rbrace = \lambda(\mathbb{Z}/n)$, and the normaliser of $\langle c \rangle$ onto the normaliser of $\lambda(\mathbb{Z}/n)$, which by part 3 of [[grp.products.holomorph-as-normaliser]] and part 1 above is the group of the maps $f_{a,b}$. $\blacksquare$
+source:
+  path: lessons/groups/products/11-holomorph.md
+  first: 461
+  last: 475
+cited_uses:
+- atom: grp.homs.aut-of-cyclic
+  citation: '[[grp.homs.aut-of-cyclic]], [[grp.products.holomorph-as-normaliser]], [[grp.products.affine-group]].'
+- atom: grp.products.affine-group
+  citation: '[[grp.homs.aut-of-cyclic]], [[grp.products.holomorph-as-normaliser]], [[grp.products.affine-group]].'
+- atom: grp.products.holomorph-as-normaliser
+  citation: '[[grp.homs.aut-of-cyclic]], [[grp.products.holomorph-as-normaliser]], [[grp.products.affine-group]].'
+legacy_target: grp.products.holomorph-of-cyclic
+references:
+- grp.homs.aut-of-cyclic
+- grp.products.affine-group
+- grp.products.holomorph-as-normaliser
+annotations:
+  uses_note:
+  - '[[grp.homs.aut-of-cyclic]], [[grp.products.holomorph-as-normaliser]], [[grp.products.affine-group]].'
+  packaging:
+  - Direct.

@@ -1,0 +1,41 @@
+id: grp.zoo.s4-cube.proof-act-on-the-four-diagonals
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof of the theorem on the cube: act on the four diagonals.**
+
+  *Idea.* The action on the diagonals is a homomorphism $R \to S_4$. A rotation fixing every diagonal sends each corner to itself or to its opposite, and linearity forces the same choice at all four, hence $\pm I$, and $-I$ is not a rotation. An injective map between two sets of $24$ elements is onto.
+
+  *Order of $R$.* $R$ is the set of signed permutation matrices of determinant $1$, a group under multiplication (products and inverses of signed permutation matrices are signed permutation matrices, and the determinant is multiplicative). Counting the columns one at a time, as in the pair, gives $6 \cdot 4 \cdot 1 = 24$. The same number comes from [[grp.actions.orbit-stabiliser-finite-count]]: $R$ moves the face centre $e_3$ to each of the six face centres $\pm e_i$, and the rotations fixing $e_3$ are the four turns about the vertical axis.
+
+  *A homomorphism.* Each $g \in R$ is linear and permutes the corners, so it sends the diagonal through $\pm u$ to the diagonal through $\pm g u$. Let $\theta(g) \in S_4$ be the permutation with $g(d_i) = d_{\theta(g)(i)}$. Since $(gh)(d_i) = g(h(d_i))$, $\theta(gh) = \theta(g)\theta(h)$.
+
+  *Injective.* Let $u_1 = (1,1,1)$, $u_2 = (-1,1,1)$, $u_3 = (1,-1,1)$, $u_4 = (1,1,-1)$, so $d_i$ is the diagonal through $\pm u_i$. Suppose $\theta(g) = e$. Then $g u_i = \varepsilon_i u_i$ with $\varepsilon_i \in \lbrace 1, -1 \rbrace$ for each $i$. Now $u_2 + u_3 + u_4 = u_1$, so applying $g$,
+
+  $$\varepsilon_2 u_2 + \varepsilon_3 u_3 + \varepsilon_4 u_4 = \varepsilon_1 u_1 = \varepsilon_1 u_2 + \varepsilon_1 u_3 + \varepsilon_1 u_4 .$$
+
+  The vectors $u_2, u_3, u_4$ are linearly independent (the matrix with these rows has determinant $4$), so $\varepsilon_2 = \varepsilon_3 = \varepsilon_4 = \varepsilon_1$. Then $g$ agrees with $\varepsilon_1 I$ on the basis $u_2, u_3, u_4$, so $g = \varepsilon_1 I$. But $\det(-I) = -1$, so $-I \notin R$, and $g = I$. So $\theta$ has trivial kernel and is injective.
+
+  *Surjective.* $|R| = 24 = |S_4|$ and $\theta$ is injective, so it is a bijection. $\blacksquare$
+
+
+  The pair [[grp.zoo.pair-diagonals-and-pairings]] shows more than the theorem: rotations of each geometric kind go to one cycle type, so the five kinds are the five conjugacy classes of $R$.
+source:
+  path: lessons/groups/zoo/10-symmetric-group-s4.md
+  first: 364
+  last: 385
+cited_uses:
+- atom: grp.actions.orbit-stabiliser-finite-count
+  citation: '[[grp.actions.orbit-stabiliser-finite-count]] (for the second count of $|R|$ only); linear
+    algebra in $\mathbb{R}^3$.'
+legacy_target: grp.zoo.s4-cube
+references:
+- grp.actions.orbit-stabiliser-finite-count
+- grp.zoo.pair-diagonals-and-pairings
+annotations:
+  uses_note:
+  - '[[grp.actions.orbit-stabiliser-finite-count]] (for the second count of $|R|$ only); linear algebra
+    in $\mathbb{R}^3$.'
+  packaging:
+  - 'Direct: a faithful action and a comparison of orders.'

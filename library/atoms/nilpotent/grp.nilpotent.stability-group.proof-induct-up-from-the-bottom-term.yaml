@@ -1,0 +1,37 @@
+id: grp.nilpotent.stability-group.proof-induct-up-from-the-bottom-term
+kind: proof
+cluster: nilpotent
+status: draft
+body: |-
+  **Proof that a stability group is a group.**
+
+  *Idea.* An element of $G_i$ is moved only within its coset of $G_{i+1}$. Starting from $G_n = 1$ and working up the chain, this forces each $G_i$ onto itself; then products and inverses are checked one term at a time.
+
+  *Part 1.* Let $a \in \mathrm{St}(\mathcal{G})$. We show $a(G_i) = G_i$ by induction on $n - i$. For $i = n$, $G_n = 1$ and $a(e) = e$. Let $i < n$ and suppose $a(G_{i+1}) = G_{i+1}$. For $x \in G_i$, $a(x) = x \cdot x^{-1} a(x)$ with $x \in G_i$ and $x^{-1}a(x) \in G_{i+1} \le G_i$, so $a(x) \in G_i$. Conversely, let $x \in G_i$ and put $z = x^{-1} a(x) \in G_{i+1}$. By the induction hypothesis $z = a(w)$ for some $w \in G_{i+1}$. Then $x w^{-1} \in G_i$ and
+
+  $$a(x w^{-1}) = a(x)\, a(w)^{-1} = x z z^{-1} = x ,$$
+
+  so $x \in a(G_i)$. Hence $a(G_i) = G_i$.
+
+  *Part 2.* The identity stabilises $\mathcal{G}$. Let $a, b \in \mathrm{St}(\mathcal{G})$, $0 \le i < n$ and $x \in G_i$. Then
+
+  $$x^{-1} (ab)(x) = x^{-1} b(x) \cdot b(x)^{-1} a\bigl(b(x)\bigr) .$$
+
+  The first factor lies in $G_{i+1}$ because $b$ stabilises $\mathcal{G}$; by part 1 $b(x) \in G_i$, so the second factor lies in $G_{i+1}$ because $a$ does. So $ab \in \mathrm{St}(\mathcal{G})$. For the inverse, put $y = a^{-1}(x)$, which lies in $G_i$ by part 1. Then $y^{-1} x = y^{-1} a(y) \in G_{i+1}$, so $x^{-1} a^{-1}(x) = x^{-1} y = (y^{-1} x)^{-1} \in G_{i+1}$. So $a^{-1} \in \mathrm{St}(\mathcal{G})$, and $\mathrm{St}(\mathcal{G})$ is a subgroup of $\mathrm{Aut}(G)$.
+
+  *Part 3.* Let the chain be normal. If $a(G_i) = G_i$ and $a(G_{i+1}) = G_{i+1}$, the rule $x G_{i+1} \mapsto a(x) G_{i+1}$ is a well-defined automorphism of $G_i/G_{i+1}$, and it is the identity exactly when $a(x) G_{i+1} = x G_{i+1}$, that is $x^{-1} a(x) \in G_{i+1}$, for every $x \in G_i$. With part 1 this gives the equivalence. Finally $a(x) x^{-1} = x \bigl(x^{-1} a(x)\bigr) x^{-1}$, and $G_{i+1}$ is normal. $\blacksquare$
+source:
+  path: lessons/groups/nilpotent/08-stability-groups.md
+  first: 194
+  last: 215
+cited_uses:
+- atom: grp.homs.automorphism-group
+  citation: '[[grp.homs.automorphism-group]].'
+legacy_target: grp.nilpotent.stability-group
+references:
+- grp.homs.automorphism-group
+annotations:
+  uses_note:
+  - '[[grp.homs.automorphism-group]].'
+  packaging:
+  - Induction from the bottom term of the chain upwards, then direct checks.

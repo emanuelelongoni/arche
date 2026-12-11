@@ -1,0 +1,57 @@
+id: grp.extensions.fixed-space-dimension.proof-trace-of-the-averaging-projection
+kind: proof
+cluster: extensions
+status: draft
+body: |-
+  **Proof of the formula for the dimension of the fixed space.**
+
+  *Idea.* The average of the operators $\rho(g)$ is a projection onto the fixed vectors, and the trace of a projection is the dimension of its image. Taking the trace of the average gives the average of the traces.
+
+  Put $P = \tfrac{1}{|G|}\sum_{g \in G} \rho(g)$, a linear map $V \to V$.
+
+  *Step 1: $\rho(h)P = P$ for every $h \in G$.* Indeed $\rho(h)P = \tfrac{1}{|G|}\sum_g \rho(hg)$, and as $g$ runs through $G$ so does $hg$, each element once; so the sum is again $\sum_{k \in G}\rho(k)$.
+
+  *Step 2: $P$ maps $V$ into $V^G$ and fixes every vector of $V^G$.* By Step 1, $\rho(h)(Pv) = Pv$ for all $h$ and $v$, so $Pv \in V^G$. If $v \in V^G$, every term $\rho(g)v$ equals $v$, so $Pv = \tfrac{1}{|G|} \cdot |G| v = v$. Hence the image of $P$ is exactly $V^G$, and $P(Pv) = Pv$ for all $v$.
+
+  *Step 3: $V = V^G \oplus \ker P$.* Every $v$ is $Pv + (v - Pv)$, with $Pv \in V^G$ and $P(v - Pv) = Pv - P(Pv) = 0$. A vector $v$ in both $V^G$ and $\ker P$ satisfies $v = Pv = 0$.
+
+  *Step 4: the trace.* Take a basis of $V^G$ followed by a basis of $\ker P$; by Step 3 this is a basis of $V$. In it the matrix of $P$ is diagonal, with $1$ in the places belonging to $V^G$ and $0$ in the others, by Step 2. So $\operatorname{tr}P = \dim V^G$. On the other hand, by (T1), $\operatorname{tr}P = \tfrac{1}{|G|}\sum_g \operatorname{tr}\rho(g) = \tfrac{1}{|G|}\sum_g \chi(g)$. The last expression is $\langle \chi, 1_G \rangle$ by the definition of the inner product, since $1_G$ takes the value $1$ everywhere. $\blacksquare$
+source:
+  path: lessons/groups/extensions/11-characters.md
+  first: 404
+  last: 421
+cited_uses:
+- atom: grp.extensions.character
+  citation: '[[grp.extensions.linear-representation]] (fixed vectors), [[grp.extensions.character]]; facts
+    (T1) and (T3). Steps 1 and 2 are the content of [[x.grp.extensions.representations-and-maschke.06]].
+    Techniques: [[tech.average-over-the-group]], [[tech.take-the-trace]].'
+- atom: grp.extensions.linear-representation
+  citation: '[[grp.extensions.linear-representation]] (fixed vectors), [[grp.extensions.character]]; facts
+    (T1) and (T3). Steps 1 and 2 are the content of [[x.grp.extensions.representations-and-maschke.06]].
+    Techniques: [[tech.average-over-the-group]], [[tech.take-the-trace]].'
+- atom: tech.average-over-the-group
+  citation: '[[grp.extensions.linear-representation]] (fixed vectors), [[grp.extensions.character]]; facts
+    (T1) and (T3). Steps 1 and 2 are the content of [[x.grp.extensions.representations-and-maschke.06]].
+    Techniques: [[tech.average-over-the-group]], [[tech.take-the-trace]].'
+- atom: tech.take-the-trace
+  citation: '[[grp.extensions.linear-representation]] (fixed vectors), [[grp.extensions.character]]; facts
+    (T1) and (T3). Steps 1 and 2 are the content of [[x.grp.extensions.representations-and-maschke.06]].
+    Techniques: [[tech.average-over-the-group]], [[tech.take-the-trace]].'
+- atom: x.grp.extensions.representations-and-maschke.06
+  citation: '[[grp.extensions.linear-representation]] (fixed vectors), [[grp.extensions.character]]; facts
+    (T1) and (T3). Steps 1 and 2 are the content of [[x.grp.extensions.representations-and-maschke.06]].
+    Techniques: [[tech.average-over-the-group]], [[tech.take-the-trace]].'
+legacy_target: grp.extensions.fixed-space-dimension
+references:
+- grp.extensions.character
+- grp.extensions.linear-representation
+- tech.average-over-the-group
+- tech.take-the-trace
+- x.grp.extensions.representations-and-maschke.06
+annotations:
+  uses_note:
+  - '[[grp.extensions.linear-representation]] (fixed vectors), [[grp.extensions.character]]; facts (T1)
+    and (T3). Steps 1 and 2 are the content of [[x.grp.extensions.representations-and-maschke.06]]. Techniques:
+    [[tech.average-over-the-group]], [[tech.take-the-trace]].'
+  packaging:
+  - Direct.

@@ -1,0 +1,20 @@
+id: grp.abelian.eg-chain-in-c4xc6
+kind: example
+cluster: abelian
+status: draft
+body: |-
+  **Example (the two proofs run by hand in $C_4 \times C_6$).** Let $G = \langle a \rangle \times \langle b \rangle$ with $|a| = 4$ and $|b| = 6$, an abelian group of order $24$.
+
+  *Proof A, for $d = 8$.* Take $p = 2$ at each stage. Cauchy's theorem offers a subgroup of order $2$; the elements of order $2$ are $a^2$, $b^3$ and $a^2 b^3$, and we choose $N_1 = \langle a^2 \rangle$. Now a subgroup of order $4$ is wanted in $G/N_1$, of order $12$. Running the proof there, $b^3 N_1$ has order $2$ in $G/N_1$ (since $b^3 \notin N_1$ and $b^6 = e$); the subgroup it generates lies over $N_2 = \langle a^2, b^3 \rangle$, of order $4$. A subgroup of order $2$ is then wanted in $(G/N_1)/(N_2/N_1)$, which is isomorphic to $G/N_2$ ([[grp.homs.third-isomorphism]]), of order $6$; $aN_2$ has order $2$ there (since $a \notin N_2$ and $a^2 \in N_2$), and it lies over $N_3 = \langle a, b^3 \rangle$, of order $8$. So the proof, unwound, builds the chain
+
+  $$\lbrace e \rbrace < \langle a^2 \rangle < \langle a^2, b^3 \rangle < \langle a, b^3 \rangle ,$$
+
+  each step of index $2$. Other choices at each stage give other chains: for instance $N_1 = \langle b^3 \rangle$ or $N_1 = \langle a^2 b^3 \rangle$. But every chain ends at the same subgroup of order $8$. A subgroup of order $8$ contains only elements whose order divides $8$, that is, elements of $2$-power order, and these form the subgroup $\langle a, b^3 \rangle$ of order $8$ (next paragraph); so $\langle a, b^3 \rangle$ is the only subgroup of order $8$.
+
+  *Proof B, for $d = 12$.* The elements of $2$-power order form $G_2 = \langle a, b^3 \rangle$, of order $8$, and those of $3$-power order form $G_3 = \langle b^2 \rangle$, of order $3$. We need $A_2 \le G_2$ of order $4$ and $A_3 = G_3$. In $G_2$, $G_2[2] = \lbrace e, a^2, b^3, a^2 b^3 \rbrace$ has order $4 = 2^s$ with $s = 2$, and the squares form $G_2^2 = \langle a^2 \rangle$, of order $8/4 = 2$, as Step 2 predicts. Order $4$ is in the range $k \le s$, so $A_2$ may be $G_2[2]$ itself. Then $A = A_2 A_3 = \langle a^2, b \rangle$, of order $12$.
+source:
+  path: lessons/groups/abelian/03-converse-of-lagrange.md
+  first: 256
+  last: 266
+references:
+- grp.homs.third-isomorphism

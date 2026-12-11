@@ -1,0 +1,28 @@
+id: grp.homs.centre-characteristic.proof-kernel-of-conjugation.comparison
+kind: comparison
+cluster: homomorphisms
+status: draft
+body: '**Comparing the two proofs of part 1.** Proof A works element by element and shows exactly what
+  it needs of $f$: a homomorphism that is onto. Proof B never mentions commuting elements. As written
+  it uses $f^{-1}$, but its identity holds for every endomorphism $f$ in the form $f\, c_z = c_{f(z)}\,
+  f$, since both sides send $x$ to $f(z) f(x) f(z)^{-1}$; with $c_z = \mathrm{id}_G$ this says that $c_{f(z)}$
+  is the identity on $f(G)$, so Proof B too needs only that $f$ is onto. What it says that Proof A hides
+  is a reason: $Z(G)$ is the set of elements that act as the identity in an action of $G$ that $f$ respects,
+  in the sense that $f$ turns the action of $z$ into the action of $f(z)$. Any such set of elements is
+  characteristic, by the same three lines. For instance, let $M$ be the set of $g \in G$ with $g L g^{-1}
+  = L$ for every subgroup $L$ of $G$, the intersection of all normalisers, which is the kernel of the
+  action of $G$ on its subgroups by conjugation. For $f \in \operatorname{Aut}(G)$, $g \in M$ and $L \le
+  G$, the set $f^{-1}(L)$ is a subgroup, so $f(g) L f(g)^{-1} = f\bigl(g f^{-1}(L) g^{-1}\bigr) = f(f^{-1}(L))
+  = L$; hence $f(g) \in M$, and $M$ is characteristic. That computation uses only that $f^{-1}(L)$ is
+  a subgroup and that $f$ is onto, so $M$, like the centre, is carried into itself by every surjective
+  endomorphism. In both proofs, Proof B read this way, the single use of surjectivity is where the centre
+  fails to be fully invariant ([[grp.homs.false-characteristic-is-fully-invariant]]).'
+source:
+  path: lessons/groups/homomorphisms/11-characteristic-subgroups.md
+  first: 321
+  last: 336
+source_proof_group:
+- grp.homs.centre-characteristic.proof-push-the-property
+- grp.homs.centre-characteristic.proof-kernel-of-conjugation
+references:
+- grp.homs.false-characteristic-is-fully-invariant

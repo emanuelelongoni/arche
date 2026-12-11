@@ -1,0 +1,31 @@
+id: x.grp.abelian.primary-decomposition.03.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) True. (d) False.
+
+  (a) Every element of order $2$ lies in $A_2$, and $|A_2| = 2$ by part 2 of [[grp.abelian.primary-decomposition]]. A group of order $2$ is $\lbrace e, t \rbrace$ with $t$ of order $2$, so $t$ is the only element of order $2$ in $A$.
+
+  (b) $C_2 \times C_2 = \lbrace e, x, y, xy \rbrace$, of order $4 = 4 \cdot 1$, has three elements of order $2$. The theorem gives $|A_2| = 4$ and says nothing about which group of order $4$ it is.
+
+  (c) $|A_3|$ is the exact power of $3$ dividing $|A|$, which is at least $9$.
+
+  (d) $C_3 \times C_3$ has order $9$ and every element $g$ satisfies $g^3 = e$, so no element has order $9$.
+source:
+  path: lessons/groups/abelian/04-primary-decomposition.md
+  first: 445
+  last: 471
+solves: x.grp.abelian.primary-decomposition.03
+techniques: []
+references:
+- grp.abelian.invariant-factors
+- grp.abelian.primary-decomposition
+- grp.abelian.product-of-all-elements
+annotations:
+  technique_note:
+  - None from the registry. Parts (a) and (c) apply part 2 of [[grp.abelian.primary-decomposition]] directly;
+    (b) and (d) are settled by a witness.
+  related_uses:
+  - Part (a) is used for the product of all the elements of a finite abelian group ([[grp.abelian.product-of-all-elements]])
+    and in the count of abelian groups of order $2m$ in [[grp.abelian.invariant-factors]].

@@ -1,0 +1,34 @@
+id: x.grp.solvable.commutators.03.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  **Answer.** (a) False. (b) True.
+
+  Since $[b,a] = [a,b]^{-1}$, the condition $[a,b] = [b,a]$ says $[a,b]^2 = e$.
+
+  (a) In $D_4$ with $r = (1\,2\,3\,4)$ and $s = (2\,4)$, the pair computed $[r, s] = r^2$, so $[s, r] = r^{-2} = r^2$ as well. Thus $[r,s] = [s,r]$, but $[r,s] = r^2 \ne e$, so $r$ and $s$ do not commute.
+
+  (b) If $[a,b]^2 = e$, the order of $[a,b]$ is $1$ or $2$. It divides the order of the group by Lagrange's theorem ([[grp.cosets.lagrange]]), which is odd, so it is $1$. Hence $[a,b] = e$ and $ab = ba$.
+source:
+  path: lessons/groups/solvable/01-commutators.md
+  first: 429
+  last: 451
+solves: x.grp.solvable.commutators.03
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.translate-into-commutator-language]], [[tech.search-the-small-groups-first]].'
+- atom: tech.translate-into-commutator-language
+  citation: '[[tech.translate-into-commutator-language]], [[tech.search-the-small-groups-first]].'
+references:
+- grp.cosets.lagrange
+- grp.zoo.counterexamples
+- tech.search-the-small-groups-first
+- tech.translate-into-commutator-language
+annotations:
+  technique_note:
+  - '[[tech.translate-into-commutator-language]], [[tech.search-the-small-groups-first]].'
+  related_uses:
+  - 'Turning a condition on commutators into one on element orders is the start of Exercise 12. Searching
+    the small groups for a witness: [[grp.zoo.counterexamples]], and Exercise 9, where the small groups
+    do not suffice.'

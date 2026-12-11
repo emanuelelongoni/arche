@@ -1,0 +1,22 @@
+id: grp.classification.order-12.proof-element-of-order-6.comparison
+kind: comparison
+cluster: classification
+status: draft
+body: |-
+  **Comparing the two proofs.** Both start from the theorem on the normal Sylow subgroup, and both end with the same two lemmas. Between those they cut the four groups differently.
+
+  - Proof A splits $G$ as $\langle a \rangle P$, with parts of orders $3$ and $4$, and asks how $P$ acts. Its forks are the shape of $P$ and the kernel of the sign. It pairs $C_{12}$ with $\mathrm{Dic}_3$ (cyclic $P$) and $C_6 \times C_2$ with $D_6$ (non-cyclic $P$). It never notices that all four groups have an element of order $6$.
+  - Proof B splits $G$ as $\langle c \rangle \cup \langle c \rangle b$, with a part of order $6$ and one more element. Its forks are the sign with which $b$ acts on $c$ and the value of $b^2$. It pairs $D_6$ with $\mathrm{Dic}_3$: the same action, with $b^2 = e$ or $b^2 = c^3$. That is the pattern of $D_4$ and $Q_8$ in the lesson on order $8$. It does not see the Sylow $2$-subgroup until the group has been named.
+  - Proof A generalises further. For a group of order $4p$ or $p^2 q$ with a normal Sylow subgroup $N$, it becomes: list the homomorphisms from a complement to the automorphism group of $N$, and identify those that give the same group ([[grp.classification.order-4p]]). Proof B depends on the automorphism group of $C_3$ having order $2$, which is what forces an element of order $2$ to commute with $a$. For order $20$ that fails: the group written $F_{20}$ ([[grp.zoo.f20]]) has a normal subgroup of order $5$ and no element of order $10$ (Exercise 15). What Proof B does generalise to is any group with a cyclic subgroup of index $2$.
+
+  Case 3 of Proof A is a small instance of counting actions up to a change of generators; the example on three kernels below makes that explicit.
+source:
+  path: lessons/groups/classification/06-order-12-completeness.md
+  first: 412
+  last: 450
+source_proof_group:
+- grp.classification.order-12.proof-normal-sylow-3
+- grp.classification.order-12.proof-element-of-order-6
+references:
+- grp.classification.order-4p
+- grp.zoo.f20

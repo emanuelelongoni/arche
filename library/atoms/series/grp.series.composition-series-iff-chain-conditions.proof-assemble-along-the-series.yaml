@@ -1,0 +1,32 @@
+id: grp.series.composition-series-iff-chain-conditions.proof-assemble-along-the-series
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof B that a group with a composition series satisfies Max-sn and Min-sn: assemble along the series.**
+
+  *Idea.* A simple group has only two subnormal subgroups, so it satisfies every chain condition on them. A group with a composition series is built from simple groups by finitely many extensions, and Max-sn and Min-sn survive extensions.
+
+  *A simple group $S$ has exactly two subnormal subgroups, $1$ and $S$.* Let $H$ be subnormal in $S$ with $H \ne S$, and take a chain $H = H_0 \trianglelefteq H_1 \trianglelefteq \cdots \trianglelefteq H_d = S$. Let $j$ be the largest index with $H_j \ne S$. Then $H_j \trianglelefteq H_{j+1} = S$ and $H_j \ne S$, so $H_j = 1$ because $S$ is simple, and $H \le H_j$ gives $H = 1$. So every sequence of subnormal subgroups of $S$ takes at most two values, and a monotone one is eventually constant.
+
+  *Induction on the length $l$ of a composition series.* If $l = 0$ then $G = 1$, which satisfies both conditions. Let $l \ge 1$ and let $G = G_0 > G_1 > \cdots > G_l = 1$ be a composition series. Then $G_1 > \cdots > G_l = 1$ is a composition series of $G_1$ of length $l - 1$, so $G_1$ satisfies Max-sn and Min-sn by induction. The quotient $G/G_1$ is simple, so it satisfies both by the first paragraph. By part 3 of [[grp.series.chain-conditions-closure]], with $N = G_1$, $G$ satisfies Max-sn and Min-sn. $\blacksquare$
+source:
+  path: lessons/groups/series/10-chain-conditions.md
+  first: 340
+  last: 353
+cited_uses:
+- atom: grp.series.chain-conditions-closure
+  citation: '[[grp.series.chain-conditions-closure]] (part 3), [[grp.series.composition-series]].'
+- atom: grp.series.composition-series
+  citation: '[[grp.series.chain-conditions-closure]] (part 3), [[grp.series.composition-series]].'
+legacy_target: grp.series.composition-series-iff-chain-conditions
+references:
+- grp.series.chain-conditions-closure
+- grp.series.composition-series
+- tech.assemble-from-normal-subgroup-and-quotient
+- tech.induct-along-a-series
+annotations:
+  uses_note:
+  - '[[grp.series.chain-conditions-closure]] (part 3), [[grp.series.composition-series]].'
+  packaging:
+  - 'Induction on the length of a composition series: [[tech.induct-along-a-series]] with [[tech.assemble-from-normal-subgroup-and-quotient]].'

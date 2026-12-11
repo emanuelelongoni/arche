@@ -1,0 +1,57 @@
+id: grp.series.groups-with-given-small-factors.proof-act-on-the-bottom-term
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof B of part 1: let the group act on the bottom term of a composition series.**
+
+  *Idea.* The bottom term $N$ of a composition series $G > N > 1$ is a normal subgroup of prime order, and $G$ acts on it by conjugation through the small group $\mathrm{Aut}(N)$. If $|N| = p$ the action is forced to be trivial; if $|N| = q$ it is a choice of an element of order dividing $p$ in $\mathrm{Aut}(C_q)$.
+
+  Let $G$ have a composition series $G > N > 1$ with factors $C_p$ and $C_q$ in some order, so $|G| = pq$ ([[grp.series.order-from-factors]]) and $N$ is normal of order $p$ or $q$. Conjugation gives a homomorphism $G \to \mathrm{Aut}(N)$ with kernel the centraliser $C_G(N)$ ([[grp.homs.n-over-c]]), and $\mathrm{Aut}(N)$ has order $|N| - 1$ ([[grp.homs.aut-of-cyclic]]).
+
+  *Case $|N| = p$.* The order of $G / C_G(N)$ divides $|G| = pq$ and $|\mathrm{Aut}(N)| = p - 1$. It is prime to $p$, and $q$ does not divide $p - 1$ because $0 < p - 1 < q$. So $G / C_G(N)$ is trivial and $N$ lies in the centre $Z(G)$. Then $G / Z(G)$ is a quotient of $G / N$, which has prime order $q$ and so is cyclic; so $G / Z(G)$ is cyclic, and $G$ is abelian ([[grp.cosets.quotient-by-centre-cyclic]]). An abelian group of order $pq$ contains elements $a$ of order $p$ and $b$ of order $q$. For $a$ take a generator of $N$. For $b$, take any $g \notin N$: its image in $G/N$ has order $q$, so $q$ divides the order of $g$, which divides $pq$; so $g$ has order $q$ or $pq$, and $b = g$ or $b = g^p$ has order $q$. As $a$ and $b$ commute and have coprime orders, $ab$ has order $pq$, so $G \cong C_{pq}$.
+
+  *Case $|N| = q$.* Take $g \notin N$. Its image in $G/N \cong C_p$ has order $p$, so $p$ divides the order of $g$, and some power $x$ of $g$ has order exactly $p$. Let $P = \langle x \rangle$. Then $P \cap N = 1$, because the orders $p$ and $q$ are coprime, and $|PN| = pq$, so $G = N \rtimes P$ internally ([[grp.products.internal-semidirect-product]]). Write $N = \langle a \rangle$. Conjugation by $x$ is an automorphism of $N$, so $x a x^{-1} = a^r$ for some $r$ prime to $q$ ([[grp.homs.aut-of-cyclic]]), and $x^p = e$ gives $r^p \equiv 1 \pmod q$. If $r \equiv 1$, then $x$ and $a$ commute, $G$ is abelian, and $G \cong C_{pq}$ as before. Otherwise $r$ has order $p$ in the group of units modulo $q$, which has order $q - 1$, so $p \mid q - 1$, and $G$ is not abelian. The units modulo $q$ form a cyclic group of order $q - 1$ ([[grp.abelian.finite-subgroup-of-field-cyclic]]); fix once and for all a unit $r_0$ of order $p$ in it, the one chosen in *Existence* below. A cyclic group has exactly one subgroup of order $p$, so $r_0 \equiv r^k \pmod q$ for some $k$ with $p \nmid k$, and $x' = x^k$, which again has order $p$ and lies outside $N$, has $x' a x'^{-1} = a^{r^k} = a^{r_0}$. Replacing $x$ by $x'$, every non-abelian $G$ in this case has generators $a$, $x'$ with $a^q = x'^p = e$ and $x' a x'^{-1} = a^{r_0}$, and its elements are the $a^i x'^j$ with $0 \le i < q$, $0 \le j < p$, multiplied by these rules. So any two such groups are isomorphic.
+
+  *Existence.* $C_{pq}$ exists for all $p$ and $q$. Now let $p \mid q - 1$. The units modulo $q$ form a cyclic group of order $q - 1$ ([[grp.abelian.finite-subgroup-of-field-cyclic]]); if $u$ generates it, $r_0 = u^{(q-1)/p}$ has order $p$. On $C_q = \langle a \rangle$ the map $a^i \mapsto a^{i r_0}$ is an automorphism ([[grp.homs.aut-of-cyclic]]) of order $p$, since $r_0$ has order $p$ modulo $q$. Let a generator of $C_p$ act by it; the semidirect product $C_q \rtimes C_p$ so built ([[grp.products.semidirect-product]]) has order $pq$, contains $C_q$ as a normal subgroup with quotient $C_p$, and is not abelian, because the generator of $C_p$ sends $a$ to $a^{r_0} \ne a$, as $r_0 \not\equiv 1 \pmod q$. So when $p \mid q - 1$ there is exactly one non-abelian group in the list, and when $p \nmid q - 1$ there is none, since then the case $r \not\equiv 1$ cannot occur. Finally $C_{pq}$ and this group both have the factors $C_p, C_q$: each has a normal subgroup of order $q$ with quotient of order $p$. $\blacksquare$
+source:
+  path: lessons/groups/series/06-composition-factors-in-practice.md
+  first: 401
+  last: 418
+cited_uses:
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  citation: '[[grp.series.order-from-factors]], [[grp.homs.n-over-c]], [[grp.homs.aut-of-cyclic]], [[grp.cosets.quotient-by-centre-cyclic]],
+    [[grp.products.internal-semidirect-product]], [[grp.products.semidirect-product]], [[grp.abelian.finite-subgroup-of-field-cyclic]].'
+- atom: grp.cosets.quotient-by-centre-cyclic
+  citation: '[[grp.series.order-from-factors]], [[grp.homs.n-over-c]], [[grp.homs.aut-of-cyclic]], [[grp.cosets.quotient-by-centre-cyclic]],
+    [[grp.products.internal-semidirect-product]], [[grp.products.semidirect-product]], [[grp.abelian.finite-subgroup-of-field-cyclic]].'
+- atom: grp.homs.aut-of-cyclic
+  citation: '[[grp.series.order-from-factors]], [[grp.homs.n-over-c]], [[grp.homs.aut-of-cyclic]], [[grp.cosets.quotient-by-centre-cyclic]],
+    [[grp.products.internal-semidirect-product]], [[grp.products.semidirect-product]], [[grp.abelian.finite-subgroup-of-field-cyclic]].'
+- atom: grp.homs.n-over-c
+  citation: '[[grp.series.order-from-factors]], [[grp.homs.n-over-c]], [[grp.homs.aut-of-cyclic]], [[grp.cosets.quotient-by-centre-cyclic]],
+    [[grp.products.internal-semidirect-product]], [[grp.products.semidirect-product]], [[grp.abelian.finite-subgroup-of-field-cyclic]].'
+- atom: grp.products.internal-semidirect-product
+  citation: '[[grp.series.order-from-factors]], [[grp.homs.n-over-c]], [[grp.homs.aut-of-cyclic]], [[grp.cosets.quotient-by-centre-cyclic]],
+    [[grp.products.internal-semidirect-product]], [[grp.products.semidirect-product]], [[grp.abelian.finite-subgroup-of-field-cyclic]].'
+- atom: grp.products.semidirect-product
+  citation: '[[grp.series.order-from-factors]], [[grp.homs.n-over-c]], [[grp.homs.aut-of-cyclic]], [[grp.cosets.quotient-by-centre-cyclic]],
+    [[grp.products.internal-semidirect-product]], [[grp.products.semidirect-product]], [[grp.abelian.finite-subgroup-of-field-cyclic]].'
+- atom: grp.series.order-from-factors
+  citation: '[[grp.series.order-from-factors]], [[grp.homs.n-over-c]], [[grp.homs.aut-of-cyclic]], [[grp.cosets.quotient-by-centre-cyclic]],
+    [[grp.products.internal-semidirect-product]], [[grp.products.semidirect-product]], [[grp.abelian.finite-subgroup-of-field-cyclic]].'
+legacy_target: grp.series.groups-with-given-small-factors
+references:
+- grp.abelian.finite-subgroup-of-field-cyclic
+- grp.cosets.quotient-by-centre-cyclic
+- grp.homs.aut-of-cyclic
+- grp.homs.n-over-c
+- grp.products.internal-semidirect-product
+- grp.products.semidirect-product
+- grp.series.order-from-factors
+annotations:
+  uses_note:
+  - '[[grp.series.order-from-factors]], [[grp.homs.n-over-c]], [[grp.homs.aut-of-cyclic]], [[grp.cosets.quotient-by-centre-cyclic]],
+    [[grp.products.internal-semidirect-product]], [[grp.products.semidirect-product]], [[grp.abelian.finite-subgroup-of-field-cyclic]].'
+  packaging:
+  - Direct, by cases on the order of the bottom term.

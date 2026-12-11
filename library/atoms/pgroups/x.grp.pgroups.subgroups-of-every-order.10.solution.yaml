@@ -1,0 +1,45 @@
+id: x.grp.pgroups.subgroups-of-every-order.10.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  *The centre has order $p$.* It is not trivial ([[grp.pgroups.centre-nontrivial]]) and not all of $G$, so it has order $p$ or $p^2$. If it had order $p^2$, then $G/Z(G)$ would have order $p$, hence be cyclic, and a group whose quotient by its centre is cyclic is abelian ([[grp.cosets.quotient-by-centre-cyclic]]). So $|Z(G)| = p$.
+
+  *Order $p$.* A normal subgroup of order $p$ of a $p$-group is central ([[grp.pgroups.normal-of-order-p-central]]), so it lies in $Z(G)$, which has order $p$; hence it equals $Z(G)$. And $Z(G)$ is normal. So there is exactly one.
+
+  *Every subgroup of order $p^2$ is normal and contains $Z(G)$.* A subgroup $M$ of order $p^2$ has index $p$, the smallest prime dividing $|G|$, so it is normal ([[grp.actions.smallest-prime-index]]). Being a non-trivial normal subgroup, its intersection with $Z(G)$ is not $\lbrace e \rbrace$ ([[grp.pgroups.normal-meets-centre]]); that intersection is a subgroup of $Z(G)$, which has prime order $p$, so it is $Z(G)$, and $Z(G) \subseteq M$.
+
+  *Counting them.* By the correspondence theorem, the subgroups of $G$ of order $p^2$ containing $Z(G)$ correspond to the subgroups of order $p$ of $G/Z(G)$, which has order $p^2$. That quotient is not cyclic, for the reason given above. So each of its $p^2 - 1$ non-identity elements has order $p$. Each subgroup of order $p$ contains exactly $p - 1$ of them, and each of them lies in exactly one subgroup of order $p$, the one it generates. So there are $(p^2 - 1)/(p - 1) = p + 1$ subgroups of order $p$ in $G/Z(G)$, and $p + 1$ subgroups of order $p^2$ in $G$, all normal. $\blacksquare$
+
+  For $p = 2$ this says $D_4$ and $Q_8$ each have three normal subgroups of order $4$, as found in Exercise 1. The script checks the counts for $D_4$, $Q_8$, and both non-abelian groups of order $27$ and of order $125$.
+source:
+  path: lessons/groups/pgroups/04-subgroups-of-every-order.md
+  first: 565
+  last: 586
+solves: x.grp.pgroups.subgroups-of-every-order.10
+techniques:
+- atom: tech.count-elements-by-order
+  citation: '[[tech.rule-out-cyclic-central-quotient]], [[tech.use-the-smallest-prime-divisor]], [[tech.count-elements-by-order]].'
+- atom: tech.rule-out-cyclic-central-quotient
+  citation: '[[tech.rule-out-cyclic-central-quotient]], [[tech.use-the-smallest-prime-divisor]], [[tech.count-elements-by-order]].'
+- atom: tech.use-the-smallest-prime-divisor
+  citation: '[[tech.rule-out-cyclic-central-quotient]], [[tech.use-the-smallest-prime-divisor]], [[tech.count-elements-by-order]].'
+references:
+- grp.actions.smallest-prime-index
+- grp.cosets.quotient-by-centre-cyclic
+- grp.pgroups.centre-nontrivial
+- grp.pgroups.maximal-subgroups
+- grp.pgroups.non-abelian-order-p-cubed-shape
+- grp.pgroups.normal-meets-centre
+- grp.pgroups.normal-of-order-p-central
+- grp.pgroups.subgroups-of-order-p-squared-group
+- tech.count-elements-by-order
+- tech.rule-out-cyclic-central-quotient
+- tech.use-the-smallest-prime-divisor
+annotations:
+  technique_note:
+  - '[[tech.rule-out-cyclic-central-quotient]], [[tech.use-the-smallest-prime-divisor]], [[tech.count-elements-by-order]].'
+  related_uses:
+  - The shape of a non-abelian group of order $p^3$ (centre of order $p$, central quotient $C_p \times
+    C_p$) is [[grp.pgroups.non-abelian-order-p-cubed-shape]]. That the subgroups of index $p$ of any $p$-group
+    are normal is part of [[grp.pgroups.maximal-subgroups]], and the count $p + 1$ is [[grp.pgroups.subgroups-of-order-p-squared-group]].

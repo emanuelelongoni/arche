@@ -1,0 +1,20 @@
+id: grp.cosets.two-subgroups-of-index-two
+kind: statement
+cluster: cosets
+status: draft
+body: |-
+  **Theorem (two subgroups of index 2 give a third).** Let $H \ne K$ be subgroups of index $2$ of $G$, and put $D = H \cap K$. No finiteness is assumed.
+
+  1. $H \not\subseteq K$ and $K \not\subseteq H$; $[H : D] = [K : D] = 2$ and $[G : D] = 4$.
+  2. The four left cosets of $D$ are $D$, $H \setminus K$, $K \setminus H$ and $G \setminus (H \cup K)$.
+  3. The set $L = D \cup \big(G \setminus (H \cup K)\big)$ of the elements lying in both $H$ and $K$ or in neither is a subgroup of index $2$, different from $H$ and from $K$. Its parity map is $\varepsilon_L = \varepsilon_H \varepsilon_K$.
+  4. $H$, $K$ and $L$ are the only subgroups of index $2$ of $G$ that contain $D$. Each element of $G \setminus D$ lies in exactly one of them.
+source:
+  path: lessons/groups/cosets/10-index-two.md
+  first: 186
+  last: 193
+references: []
+relations:
+- relation: uses
+  target: grp.cosets.index-two-parity
+  reason: The third subgroup of index 2 is the kernel of the product of the two parity maps.

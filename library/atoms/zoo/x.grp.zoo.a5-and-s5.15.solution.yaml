@@ -1,0 +1,31 @@
+id: x.grp.zoo.a5-and-s5.15.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** Half turn: a double transposition, fixing $1$ triple. Third of a turn: a $3$-cycle, fixing $2$. Rotation of order $5$: a $5$-cycle, fixing none.
+
+  The action is an isomorphism $\rho : G \to A_5$ ([[grp.zoo.a5-icosahedron]]), so $\rho(g)$ has the same order as $g$. In $A_5$ the elements of order $2$ are the double transpositions, those of order $3$ the $3$-cycles, and those of order $5$ the $5$-cycles ([[grp.zoo.a5-classes]]), which fix $1$, $2$ and $0$ points.
+
+  A check by hand: the half turn $D_3 = \mathrm{diag}(-1, -1, 1)$ about the $z$-axis carries each coordinate axis to itself, so it fixes the triple $\mathcal{T}_1$, as a double transposition must fix one triple.
+source:
+  path: lessons/groups/zoo/11-a5-and-s5.md
+  first: 872
+  last: 889
+solves: x.grp.zoo.a5-and-s5.15
+techniques:
+- atom: tech.transport-structure-along-an-isomorphism
+  citation: '[[tech.transport-structure-along-an-isomorphism]].'
+references:
+- grp.zoo.a4-tetrahedron
+- grp.zoo.a5-classes
+- grp.zoo.a5-icosahedron
+- grp.zoo.eg-icosahedron-classes-by-angle
+- grp.zoo.s4-cube
+- tech.transport-structure-along-an-isomorphism
+annotations:
+  technique_note:
+  - '[[tech.transport-structure-along-an-isomorphism]].'
+  related_uses:
+  - The kinds of rotation of the cube and the cycle types of $S_4$ ([[grp.zoo.s4-cube]]); the rotations
+    of the tetrahedron and $A_4$ ([[grp.zoo.a4-tetrahedron]]); [[grp.zoo.eg-icosahedron-classes-by-angle]].

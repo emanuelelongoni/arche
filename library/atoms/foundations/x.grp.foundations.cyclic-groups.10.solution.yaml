@@ -1,0 +1,23 @@
+id: x.grp.foundations.cyclic-groups.10.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **F and G do not belong. A correct order is B, C, A, D, E.** The marking rule: C comes directly before A, and E comes last; B, the pair C–A, and D may come in any order before E. So B C A D E, B D C A E, C A B D E, C A D B E, D B C A E and D C A B E are all correct.
+
+  F is false: the map $k \mapsto 2k$ from $\mathbb{Z}$ to $\mathbb{Z}$ is injective and not onto ([[grp.foundations.false-infinite-order-element-generates]]). G belongs to the finite case; here $g^n = e$ holds for no $n \ge 1$.
+source:
+  path: lessons/groups/foundations/10-cyclic-groups.md
+  first: 729
+  last: 752
+solves: x.grp.foundations.cyclic-groups.10
+techniques: []
+references:
+- grp.foundations.cyclic-classification.proof-exponent-map
+- grp.foundations.false-infinite-order-element-generates
+- grp.foundations.order-of-power-infinite
+annotations:
+  technique_note:
+  - None from the registry. The proof checks the three properties of an isomorphism one at a time.
+  related_uses:
+  - '[[grp.foundations.cyclic-classification.proof-exponent-map]], part 1; [[grp.foundations.order-of-power-infinite]].'

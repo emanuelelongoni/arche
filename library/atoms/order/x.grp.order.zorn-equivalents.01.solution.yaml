@@ -1,0 +1,40 @@
+id: x.grp.order.zorn-equivalents.01.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** Well-orderings: (a), (d), (f), (g), (h). Not: (b), (c), (e).
+
+  (a) Every non-empty set of natural numbers has a least element: this is the well-ordering of $\mathbb{N}$ ([[grp.order.chain-conditions]]).
+
+  (b) Total, but $\mathbb{Z}$ itself has no least element: $n - 1 < n$.
+
+  (c) Total with least element $0$, but the positive rationals have no least element ([[grp.order.false-total-order-with-least-element]]).
+
+  (d) Total: two pairs are compared by their first entries, and if those agree, by their second. A non-empty $S$ has a least element: let $a$ be the least first entry of a pair in $S$, then $b$ the least second entry of a pair in $S$ with first entry $a$. Every $(c, d) \in S$ has $a < c$, or $a = c$ and $b \le d$, so $(a, b) \le (c, d)$.
+
+  (e) Not total: $(0, 1)$ and $(1, 0)$ are incomparable. (Every non-empty subset does have a minimal element, but a well-ordering must be total.)
+
+  (f) Total. A non-empty $S$ either meets $\mathbb{N}$, and then the least element of $S \cap \mathbb{N}$ lies below every element of $S$, including $\infty$ if it is there; or $S = \lbrace \infty \rbrace$.
+
+  (g) The position $p(x)$ in the list is a bijection $\mathbb{Z} \to \mathbb{N}$, and the order is $x \preceq y$ when $p(x) \le p(y)$. A non-empty $S$ has as least element the $x \in S$ with $p(x)$ least, which exists by (a) and is unique as $p$ is injective.
+
+  (h) The map $x \mapsto -x - 1$ is a bijection from the negative integers onto $\mathbb{N}$ with $x \preceq y$ exactly when $-x - 1 \le -y - 1$; so this order is $\mathbb{N}$'s order copied across a bijection, and is a well-ordering by the argument of (g).
+source:
+  path: lessons/groups/order/08-zorn-equivalents.md
+  first: 579
+  last: 617
+solves: x.grp.order.zorn-equivalents.01
+techniques: []
+references:
+- grp.order.chain-conditions
+- grp.order.eg-well-orderings
+- grp.order.every-set-a-group
+- grp.order.false-total-order-with-least-element
+annotations:
+  technique_note:
+  - None from the registry. Each part checks the two conditions of the definition, totality and least
+    elements, directly or by copying the order of $\mathbb{N}$ across a bijection.
+  related_uses:
+  - '[[grp.order.eg-well-orderings]]; the copying of an order across an injection reappears in the proof
+    of statement 2 of [[grp.order.every-set-a-group]].'

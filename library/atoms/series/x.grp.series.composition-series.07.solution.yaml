@@ -1,0 +1,38 @@
+id: x.grp.series.composition-series.07.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Answer.** (a) $C_6$. (b) $S_3$, of order $6$. (c) The group $\mathrm{FSym}(\mathbb{N})$ of all permutations of $\mathbb{N}$ of finite support, with $\mathrm{FSym}(\mathbb{N}) > \mathrm{FAlt}(\mathbb{N}) > 1$; or $\mathrm{FAlt}(\mathbb{N}) \times C_2$.
+
+  *Marking.* (a) and (c) have many right answers, and a reader must check that the group given in (a) has exactly two composition series and that the group given in (c) is infinite with a composition series of length $2$. So this exercise is marked by a reader. In (b) the answer is fixed up to isomorphism: $S_3$.
+
+  (a) By [[grp.series.composition-series-of-cyclic-groups]], $C_6$ has $2!/(1!\,1!) = 2$; so does $C_{pq}$ for any two distinct primes $p, q$.
+
+  (b) $S_3$ has exactly one ([[grp.series.eg-s3-a4-s4]]) and is not cyclic. A smaller non-cyclic group would have order less than $6$; the groups of order less than $6$ are $1$, $C_2$, $C_3$, $C_4$, $V_4$ and $C_5$ ([[grp.classification.order-up-to-7]]), and the only non-cyclic one, $V_4$, has three composition series (Exercise 1).
+
+  (c) For $\sigma$ of finite support, choose a finite set $F$ containing its support and let $\operatorname{sgn}(\sigma)$ be the sign of $\sigma$ as a permutation of $F$. It does not depend on $F$: the sign is the product over the cycles of $(-1)^{\text{length} - 1}$, and enlarging $F$ adds only fixed points, cycles of length $1$. Given $\sigma$ and $\tau$, take $F$ containing both supports; then $\operatorname{sgn}(\sigma\tau) = \operatorname{sgn}(\sigma)\operatorname{sgn}(\tau)$ because the sign is a homomorphism on the permutations of $F$ ([[grp.permutations.sign]]). A transposition has sign $-1$, so $\operatorname{sgn}$ is a homomorphism from $\mathrm{FSym}(\mathbb{N})$ onto $\lbrace \pm 1 \rbrace$, and its kernel, the even permutations of finite support, is $\mathrm{FAlt}(\mathbb{N})$ by definition. So $\mathrm{FAlt}(\mathbb{N})$ is normal of index $2$, the factor $\mathrm{FSym}(\mathbb{N}) / \mathrm{FAlt}(\mathbb{N})$ has order $2$, and $\mathrm{FAlt}(\mathbb{N})$ is simple ([[grp.permutations.finitary-alternating-group-simple]]). So $\mathrm{FSym}(\mathbb{N}) > \mathrm{FAlt}(\mathbb{N}) > 1$ is a composition series of length $2$. In the same way $\mathrm{FAlt}(\mathbb{N}) \times C_2 > \mathrm{FAlt}(\mathbb{N}) \times 1 > 1$ has factors $C_2$ and $\mathrm{FAlt}(\mathbb{N})$.
+source:
+  path: lessons/groups/series/03-composition-series.md
+  first: 610
+  last: 635
+solves: x.grp.series.composition-series.07
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]].'
+references:
+- grp.classification.order-up-to-7
+- grp.permutations.finitary-alternating-group-simple
+- grp.permutations.sign
+- grp.series.composition-series-of-cyclic-groups
+- grp.series.eg-s3-a4-s4
+- grp.series.false-unique-composition-series-implies-cyclic
+- grp.series.unique-composition-series
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]].'
+  related_uses:
+  - A finite group has exactly one composition series exactly when, in a composition series of it, every
+    non-trivial term has exactly one maximal normal subgroup ([[grp.series.unique-composition-series]]);
+    the smallest non-cyclic example $S_3$ is [[grp.series.false-unique-composition-series-implies-cyclic]].

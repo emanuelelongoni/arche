@@ -1,0 +1,15 @@
+id: grp.series.false-same-length-series-are-equivalent.witness
+kind: witness
+cluster: series
+status: draft
+body: |-
+  In $D_4$, the series $D_4 > \langle r \rangle > 1$ has factors $C_2, C_4$, and $D_4 > \langle r^2 \rangle > 1$ has factors $D_4 / \langle r^2 \rangle$, a non-cyclic group of order $4$, so $V_4$, and $\langle r^2 \rangle \cong C_2$. Both have length $2$ and no repeated terms, and $C_4 \not\cong V_4$. The same happens in $C_4 \times C_2$, written additively, with the subgroups $C_4 \times 0$ (factors $C_2, C_4$) and $\langle (2, 0) \rangle$ (factors $V_4, C_2$), and in $Q_8$ with $\langle i \rangle$ and $\langle -1 \rangle$. Order $8$ is the least possible: the script lists every subnormal series without repeated terms of each of the nine groups of order at most $7$ ([[grp.classification.order-up-to-7]]) and finds that, in each group, series of equal length have the same factors up to order and isomorphism. Among the groups of order $8$, $C_8$ and $C_2 \times C_2 \times C_2$ are not witnesses.
+
+  *Where the argument fails.* In Proof A, a composition series gains only repetitions when refined. A series with a non-simple factor gains new non-trivial factors: $D_4 > \langle r \rangle > 1$ refines to $D_4 > \langle r \rangle > \langle r^2 \rangle > 1$, and $D_4 > \langle r^2 \rangle > 1$ to $D_4 > \langle r^2, s \rangle > \langle r^2 \rangle > 1$. The refinements are equivalent; the series are not.
+source:
+  path: lessons/groups/series/05-jordan-holder.md
+  first: 496
+  last: 504
+refutes: grp.series.false-same-length-series-are-equivalent
+references:
+- grp.classification.order-up-to-7

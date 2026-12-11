@@ -1,0 +1,24 @@
+id: x.grp.foundations.first-consequences.07
+kind: problem
+cluster: foundations
+status: draft
+body: |-
+  The following argument claims to show that a semigroup $S$ with a left identity $e$, with respect to which every element has a right inverse, is a group. Exactly one step is wrong. Which, and why?
+
+  > Let $a \in S$. Choose $b$ with $ab = e$, and then $c$ with $bc = e$.
+  > (1) $ba = (ba)e$.
+  > (2) $(ba)e = (ba)(bc)$, since $bc = e$.
+  > (3) $(ba)(bc) = b\,(ab)\,c$, by associativity.
+  > (4) $b\,(ab)\,c = b\,(ec) = bc$, since $ab = e$ and $e$ is a left identity.
+  > (5) $bc = e$. So $ba = e$, and $b$ is a two-sided inverse of $a$.
+  > (6) $ae = a(ba) = (ab)a = ea = a$, so $e$ is also a right identity.
+  > Hence $S$ is a group.
+source:
+  path: lessons/groups/foundations/03-first-consequences.md
+  first: 720
+  last: 746
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

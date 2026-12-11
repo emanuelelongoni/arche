@@ -1,0 +1,25 @@
+id: grp.sylow.index-below-p.proof-narrow-the-count
+kind: proof
+cluster: sylow
+status: draft
+body: |-
+  **Proof A that an index below $p$ forces normality: the order is forced.**
+
+  *Idea.* A divisor of $m$ that is $1$ modulo $p$ and larger than $1$ is at least $p + 1$, and $m$ is too small to have one.
+
+  Let $d$ be a divisor of $m$ with $d \equiv 1 \pmod p$ and $d > 1$. Then $d = 1 + kp$ with $k \ge 1$, so $d \ge p + 1 > m$. But a divisor of $m$ is at most $m$. So no such $d$ exists, $|G|$ is forced at $p$, and [[grp.sylow.forced-means-normal]] gives the conclusion. For the list of orders: the numbers $m = 1, 2, \dots, p - 1$ all satisfy $1 \le m < p$. $\blacksquare$
+source:
+  path: lessons/groups/sylow/07-forcing-a-normal-sylow.md
+  first: 171
+  last: 180
+cited_uses:
+- atom: grp.sylow.forced-means-normal
+  citation: '[[grp.sylow.forced-means-normal]].'
+legacy_target: grp.sylow.index-below-p
+references:
+- grp.sylow.forced-means-normal
+annotations:
+  uses_note:
+  - '[[grp.sylow.forced-means-normal]].'
+  packaging:
+  - Direct.

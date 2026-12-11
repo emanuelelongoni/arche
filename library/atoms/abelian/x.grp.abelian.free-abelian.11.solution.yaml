@@ -1,0 +1,37 @@
+id: x.grp.abelian.free-abelian.11.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** $\ker f$ has the basis $k_1 = (1, 1, 0, -2)$, $k_2 = (-2, 0, 1, 1)$; a basis of $\mathbb{Z}^4$ containing it is $k_1, k_2, (0, 0, 0, 1), (1, 0, 0, -1)$.
+
+  *Onto.* $f(e_4) = (1, 0)$ and $f(e_1) = (1, 1)$, so $f(e_1 - e_4) = (0, 1)$. The image contains $(1, 0)$ and $(0, 1)$, so it is $\mathbb{Z}^2$.
+
+  *Kernel.* The second equation gives $x_1 = x_2 - 2x_3$, and then the first gives $x_4 = -x_1 - x_2 - x_3 = -2x_2 + x_3$. So $\ker f = \lbrace (x_2 - 2x_3,\ x_2,\ x_3,\ -2x_2 + x_3) : x_2, x_3 \in \mathbb{Z} \rbrace = \lbrace x_2 k_1 + x_3 k_2 \rbrace$. The expression is unique, because $x_2$ and $x_3$ are read off as the second and third coordinates; so $k_1, k_2$ is a basis.
+
+  *A basis of $\mathbb{Z}^4$.* The section given by the splitting theorem is $s(1, 0) = e_4$, $s(0, 1) = e_1 - e_4$, and $\mathbb{Z}^4 = \ker f \oplus s(\mathbb{Z}^2)$ ([[grp.abelian.surjection-onto-free-splits]]). So $k_1, k_2, (0, 0, 0, 1), (1, 0, 0, -1)$ is a basis: bases of the two summands together form a basis of the direct sum, as in Proof A of the subgroup theorem. As a check, the matrix with these four columns has determinant $-1$.
+source:
+  path: lessons/groups/abelian/09-free-abelian.md
+  first: 666
+  last: 685
+solves: x.grp.abelian.free-abelian.11
+techniques:
+- atom: tech.extend-from-a-free-basis
+  citation: '[[tech.split-with-a-section]]; [[tech.extend-from-a-free-basis]] (the section is defined
+    by the images of the two standard vectors).'
+- atom: tech.split-with-a-section
+  citation: '[[tech.split-with-a-section]]; [[tech.extend-from-a-free-basis]] (the section is defined
+    by the images of the two standard vectors).'
+references:
+- grp.abelian.eg-splitting-a-map-onto-z2
+- grp.abelian.surjection-onto-free-splits
+- tech.extend-from-a-free-basis
+- tech.split-with-a-section
+annotations:
+  technique_note:
+  - '[[tech.split-with-a-section]]; [[tech.extend-from-a-free-basis]] (the section is defined by the images
+    of the two standard vectors).'
+  related_uses:
+  - '[[grp.abelian.eg-splitting-a-map-onto-z2]] does the same for a map from $\mathbb{Z}^3$; the rank
+    of $\ker f$ is $4 - 2 = 2$ for every surjection $\mathbb{Z}^4 \to \mathbb{Z}^2$, by the argument of
+    Exercise 14(b).'

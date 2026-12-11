@@ -1,0 +1,30 @@
+id: x.grp.order.zorn-equivalents.05.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** Write each rational uniquely as $p/q$ in lowest terms with $q \ge 1$, call $h = |p| + q$ its *height*, and put $r \prec r'$ when $(h, p) < (h', p')$ lexicographically. For $\mathbb{Z} \times \mathbb{Z}$, put $(a, b) \prec (a', b')$ when $(|a| + |b|, a, b) < (|a'| + |b'|, a', b')$ lexicographically. The ordering of $\mathbb{Q}$ begins
+
+  $$0,\ -1,\ 1,\ -2,\ -\tfrac12,\ \tfrac12,\ 2,\ -3,\ -\tfrac13,\ \tfrac13,\ 3,\ -4,\ -\tfrac32,\ -\tfrac23,\ -\tfrac14,\ \tfrac14,\ \tfrac23,\ \tfrac32,\ 4,\ \dots$$
+
+  *Why it is a well-ordering of $\mathbb{Q}$.* The map $r \mapsto (h, p)$ is injective: given $h$ and $p$, the denominator is $q = h - |p|$. So copying the lexicographic order of $\mathbb{N} \times \mathbb{Z}$ across it gives a total order on $\mathbb{Q}$. For each $h$ there are finitely many rationals of height $h$ (at most $2h - 1$ values of $p$). Let $S \subseteq \mathbb{Q}$ be non-empty. The heights of its elements have a least value $h$; the elements of $S$ of height $h$ are finitely many, and the one with least $p$ is the least element of $S$, because every element of greater height comes later.
+
+  *The listing.* Height $1$: only $0 = 0/1$. Height $2$: $\pm 1$. Height $3$: $p = \pm 2$, $q = 1$ and $p = \pm 1$, $q = 2$. Height $4$: $\pm 3$ and $\pm \tfrac13$ ($\pm \tfrac22$ is not in lowest terms). Height $5$: $\pm 4, \pm\tfrac32, \pm\tfrac23, \pm\tfrac14$. Within a height the rationals are listed by increasing numerator $p$.
+
+  *$\mathbb{Z} \times \mathbb{Z}$.* The map $(a, b) \mapsto (|a| + |b|, a, b)$ is injective, and for each $h \ge 1$ exactly $4h$ pairs have $|a| + |b| = h$ (and one pair has $h = 0$). The same argument applies: least $h$ first, then the finitely many pairs at that level are totally ordered lexicographically.
+source:
+  path: lessons/groups/order/08-zorn-equivalents.md
+  first: 699
+  last: 720
+solves: x.grp.order.zorn-equivalents.05
+techniques: []
+references:
+- grp.order.eg-well-orderings
+annotations:
+  technique_note:
+  - None from the registry. Each ordering is built by an injective rule into a set already well-ordered
+    by levels with finitely many elements each; the move "replace a choice by a rule" is not yet in the
+    registry (see Techniques in this lesson).
+  related_uses:
+  - Exercise 4(d), which uses the ordering of $\mathbb{Z} \times \mathbb{Z}$ to choose coset representatives;
+    [[grp.order.eg-well-orderings]] for $\mathbb{Z}$ and $\mathbb{N} \times \mathbb{N}$.

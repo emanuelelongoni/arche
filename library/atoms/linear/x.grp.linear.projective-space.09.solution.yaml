@@ -1,0 +1,84 @@
+id: x.grp.linear.projective-space.09.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **Answer.**
+
+  | order | number of elements | cycle type | fixed points |
+  |---|---|---|---|
+  | $1$ | $1$ | $1^7$ | $7$ |
+  | $2$ | $21$ | $2^2\,1^3$ | $3$ |
+  | $3$ | $56$ | $3^2\,1$ | $1$ |
+  | $4$ | $42$ | $4\,2\,1$ | $1$ |
+  | $7$ | $48$ | $7$ | $0$ |
+
+  No element has any other order. Write $G = GL_3(\mathbb{F}_2)$.
+
+  *Sorting by fixed points.* Over $\mathbb{F}_2$ the only possible eigenvalue of $g$ is $1$, so $g$ fixes $2^d - 1$ points, where $d = \dim\ker(g - I)$: that is $7$, $3$, $1$ or $0$ points.
+
+  - $d = 3$: $g = I$.
+  - $d = 2$: $g - I$ has rank $1$, so $g = I + uf$ for a non-zero vector $u$ and a non-zero form $f$, and $(g - I)^2 = f(u)(g - I)$. If $f(u) = 1$ then $(g - I)^2 = g - I$, so $(g - I)(g - 2I) = 0$, which is $g(g - I) = 0$ because $2 = 0$; this is impossible for an invertible $g \ne I$. So $f(u) = 0$ and $g$ is a transvection ([[grp.linear.transvection]]). There are $21$ transvections, and they are exactly the elements of order $2$ ([[grp.linear.eg-counting-transvections]]). Such a $g$ fixes $3$ points and has order $2$, so its cycle type is $2^2\,1^3$.
+  - $d = 1$ or $d = 0$: by Exercise 8(b), or directly from $\sum_g \mathrm{fix}(g) = 168$ ([[grp.actions.orbit-counting]]), $98$ elements fix exactly one point and $48$ fix none.
+
+  *The elements fixing no point have order $7$.* Let $g$ fix no point and let $\chi$ be its characteristic polynomial, a monic cubic over $\mathbb{F}_2$. It has no root in $\mathbb{F}_2$: not $0$, since $g$ is invertible, and not $1$, since $1$ is not an eigenvalue. The cubics with $\chi(0) = \chi(1) = 1$ are $x^3 + x + 1$ and $x^3 + x^2 + 1$. Both divide $x^7 - 1$, because over $\mathbb{F}_2$
+
+  $$(x + 1)(x^3 + x + 1)(x^3 + x^2 + 1) = (x + 1)(x^6 + x^5 + x^4 + x^3 + x^2 + x + 1) = x^7 + 1 .$$
+
+  By the Cayley–Hamilton theorem $\chi(g) = 0$, so $g^7 = I$, and $g \ne I$; so $g$ has order $7$. Conversely an element of order $7$ fixes no point ([[grp.linear.eg-element-of-order-seven]]). So there are $48$ elements of order $7$, each a $7$-cycle.
+
+  *The elements fixing one point have order $3$ or $4$.* Let $g$ fix exactly one point, and let $m$ be its order, a divisor of $168 = 2^3 \cdot 3 \cdot 7$. If $7$ divided $m$, a power of $g$ would have order $7$ and fix no point, yet every power of $g$ fixes the point that $g$ fixes. So $m$ divides $24$. Also $m \ne 1, 2$, since those elements fix $7$ or $3$ points.
+
+  Suppose $3$ divides $m$ and $m > 3$. Then $m$ is $6$, $12$ or $24$, and the powers $s = g^{m/3}$ and $t = g^{m/2}$ have orders $3$ and $2$ and commute. As $t$ has order $2$ it is a transvection $t_{u, f}$, and $s t s^{-1} = t_{su,\, f \circ s^{-1}}$ ([[grp.linear.conjugacy-of-transvections]]). From $sts^{-1} = t$ and part 2 of [[grp.linear.transvection-properties]] (over $\mathbb{F}_2$ the only scalar is $1$): $su = u$ and $f \circ s^{-1} = f$. So $s$ fixes the point $u$ and carries the line $\ker f$, which contains $u$, to itself. The cycles of $s$ have length $1$ or $3$, so $s$ cannot exchange the other two points of that line; it fixes them. Then $s$ fixes three points, so by the sorting above $s$ is $I$ or a transvection, of order $1$ or $2$, not $3$. This contradiction shows that $m$ is $3$, $4$ or $8$. If $m$ is a power of $2$, then $(g - I)^m = g^m - I = 0$ in characteristic $2$, so $g - I$ is a nilpotent $3 \times 3$ matrix, $(g - I)^3 = 0$, and $g^4 = I + (g - I)^4 = I$. So $m = 3$ or $m = 4$.
+
+  *Cycle types.* An element of order $3$ fixing one point has type $3^2\,1$. An element $g$ of order $4$ fixes one point, and its cycles on the other six points have lengths $2$ or $4$ and are not all of length $2$; so its type is $4\,2\,1$.
+
+  *Counting the elements of order $4$.* By the last paragraph these are the $g$ with $N = g - I$ nilpotent and $N^2 \ne 0$. For such $N$ choose $v$ with $N^2v \ne 0$; then $N^2v, Nv, v$ is a basis (apply $N^2$, then $N$, to a linear relation among them), in which $N$ has the matrix $J_0$ with rows $(0, 1, 0), (0, 0, 1), (0, 0, 0)$. So these elements form one conjugacy class, that of $J = I + J_0$. A matrix commuting with $J_0$ is determined by its last column $w$, since it sends $e_3, e_2 = J_0e_3, e_1 = J_0^2e_3$ to $w, J_0w, J_0^2w$; so the matrices commuting with $J_0$ are the $8$ matrices $aI + bJ_0 + cJ_0^2$, of which the $4$ with $a = 1$ are invertible. The class of $J$ has $168/4 = 42$ elements ([[grp.actions.class-size]]). So $42$ elements have order $4$, and $98 - 42 = 56$ have order $3$. Total: $1 + 21 + 56 + 42 + 48 = 168$.
+source:
+  path: lessons/groups/linear/07-projective-space.md
+  first: 718
+  last: 761
+solves: x.grp.linear.projective-space.09
+techniques:
+- atom: tech.act-by-conjugation-on-elements
+  citation: '[[tech.classify-matrices-by-canonical-form]] (sorting by $\ker(g - I)$, the characteristic
+    polynomial, the nilpotent normal form); [[tech.count-orbits-by-averaging]] for the number $98$; [[tech.act-by-conjugation-on-elements]]
+    for the number $42$; [[tech.expand-one-plus-nilpotent-binomially]] for $g^4 = I$.'
+- atom: tech.classify-matrices-by-canonical-form
+  citation: '[[tech.classify-matrices-by-canonical-form]] (sorting by $\ker(g - I)$, the characteristic
+    polynomial, the nilpotent normal form); [[tech.count-orbits-by-averaging]] for the number $98$; [[tech.act-by-conjugation-on-elements]]
+    for the number $42$; [[tech.expand-one-plus-nilpotent-binomially]] for $g^4 = I$.'
+- atom: tech.count-orbits-by-averaging
+  citation: '[[tech.classify-matrices-by-canonical-form]] (sorting by $\ker(g - I)$, the characteristic
+    polynomial, the nilpotent normal form); [[tech.count-orbits-by-averaging]] for the number $98$; [[tech.act-by-conjugation-on-elements]]
+    for the number $42$; [[tech.expand-one-plus-nilpotent-binomially]] for $g^4 = I$.'
+- atom: tech.expand-one-plus-nilpotent-binomially
+  citation: '[[tech.classify-matrices-by-canonical-form]] (sorting by $\ker(g - I)$, the characteristic
+    polynomial, the nilpotent normal form); [[tech.count-orbits-by-averaging]] for the number $98$; [[tech.act-by-conjugation-on-elements]]
+    for the number $42$; [[tech.expand-one-plus-nilpotent-binomially]] for $g^4 = I$.'
+references:
+- grp.actions.class-size
+- grp.actions.orbit-counting
+- grp.linear.conjugacy-of-transvections
+- grp.linear.eg-counting-transvections
+- grp.linear.eg-cycle-types-on-p1-f5
+- grp.linear.eg-element-of-order-seven
+- grp.linear.psl2-f7-is-gl3-f2
+- grp.linear.transvection
+- grp.linear.transvection-properties
+- grp.sylow.counting
+- grp.zoo.psl2-f7
+- tech.act-by-conjugation-on-elements
+- tech.classify-matrices-by-canonical-form
+- tech.count-orbits-by-averaging
+- tech.expand-one-plus-nilpotent-binomially
+annotations:
+  technique_note:
+  - '[[tech.classify-matrices-by-canonical-form]] (sorting by $\ker(g - I)$, the characteristic polynomial,
+    the nilpotent normal form); [[tech.count-orbits-by-averaging]] for the number $98$; [[tech.act-by-conjugation-on-elements]]
+    for the number $42$; [[tech.expand-one-plus-nilpotent-binomially]] for $g^4 = I$.'
+  related_uses:
+  - 'The table gives the Sylow counts of this group: $48/6 = 8$ subgroups of order $7$ and $56/2 = 28$
+    of order $3$ ([[grp.sylow.counting]]); cycle types of some elements of $PGL_2(\mathbb{F}_5)$ on six
+    points are worked out in [[grp.linear.eg-cycle-types-on-p1-f5]]; the group reappears as $PSL_2(\mathbb{F}_7)$
+    in [[grp.linear.psl2-f7-is-gl3-f2]] and in [[grp.zoo.psl2-f7]].'

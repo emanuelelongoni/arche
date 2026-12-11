@@ -1,0 +1,54 @@
+id: grp.products.semidirect-isomorphism-criterion.proof-two-relabellings
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof B of part 1 of the criterion: two relabellings.**
+
+  *Idea.* Renaming the elements of a group by a bijection gives an isomorphic group whose multiplication is the old one carried along the bijection. Rename only the elements of $N$, by $\alpha$: the result is again a semidirect product, with each $\varphi_h$ replaced by $\alpha \varphi_h \alpha^{-1}$. Rename only the elements of $H$, by $\beta$: the result is a semidirect product with the action composed with $\beta^{-1}$. Doing one and then the other gives $\psi$.
+
+  Recall what carrying a multiplication along a bijection means. If $G$ is a group and $f : G \to S$ a bijection onto a set, then $s \ast s' = f\bigl(f^{-1}(s)\, f^{-1}(s')\bigr)$ is a multiplication on $S$ for which $f(g) \ast f(g') = f(g g')$; so $(S, \ast)$ is a group and $f$ is an isomorphism onto it.
+
+  *Step 1: relabel $N$.* Let $f = \alpha \times \mathrm{id}$, the bijection $(n, h) \mapsto (\alpha(n), h)$ of the set $N \times H$, and carry the multiplication of $N \rtimes_\varphi H$ along it:
+
+  $$(m_1, h_1) \ast (m_2, h_2) = f\bigl((\alpha^{-1}(m_1), h_1)(\alpha^{-1}(m_2), h_2)\bigr) = f\bigl(\alpha^{-1}(m_1)\, \varphi_{h_1}(\alpha^{-1}(m_2)),\ h_1 h_2\bigr) = \bigl(m_1\, \alpha\varphi_{h_1}\alpha^{-1}(m_2),\ h_1 h_2\bigr) ,$$
+
+  using that $\alpha$ is a homomorphism in the last step. This is the multiplication of $N \rtimes_{\varphi'} H$, where $\varphi'_h = \alpha \varphi_h \alpha^{-1}$; and $\varphi'$ is a homomorphism $H \to \operatorname{Aut}(N)$, the composite of $\varphi$ with conjugation by $\alpha$. So $f$ is an isomorphism $N \rtimes_\varphi H \to N \rtimes_{\varphi'} H$.
+
+  *Step 2: relabel $H$.* Let $g = \mathrm{id} \times \beta$, the bijection $(n, h) \mapsto (n, \beta(h))$, and carry the multiplication of $N \rtimes_{\varphi'} H$ along it:
+
+  $$(n_1, k_1) \ast (n_2, k_2) = g\bigl((n_1, \beta^{-1}(k_1))(n_2, \beta^{-1}(k_2))\bigr) = g\bigl(n_1\, \varphi'_{\beta^{-1}(k_1)}(n_2),\ \beta^{-1}(k_1)\beta^{-1}(k_2)\bigr) = \bigl(n_1\, \varphi'_{\beta^{-1}(k_1)}(n_2),\ k_1 k_2\bigr) .$$
+
+  This is the multiplication of $N \rtimes_{\varphi''} H$ with $\varphi''_k = \varphi'_{\beta^{-1}(k)}$, the homomorphism $\varphi' \circ \beta^{-1}$. So $g$ is an isomorphism $N \rtimes_{\varphi'} H \to N \rtimes_{\varphi''} H$.
+
+  *Compose.* $\varphi''_k = \alpha\, \varphi_{\beta^{-1}(k)}\, \alpha^{-1}$, which is $\psi_k$ by $(\mathrm{E})$ in its solved form. So $g \circ f : (n, h) \mapsto (\alpha(n), \beta(h))$ is an isomorphism $N \rtimes_\varphi H \to N \rtimes_\psi H$. $\blacksquare$
+
+
+
+  **The two proofs compared.** Both compute with the product rule, and both use $(\mathrm{E})$ at one point only. Proof A verifies a formula that is handed to it. Proof B explains where the formula and the relation $(\mathrm{E})$ come from: the action of $\operatorname{Aut}(N) \times \operatorname{Aut}(H)$ on homomorphisms in [[grp.products.equivalent-actions]] is what renaming does to the twist, and the inverse on $\beta$ appears because the twist is indexed by the old names of the elements of $H$. Proof B needs no hypothesis linking $\varphi$ and $\psi$ in advance (it produces $\psi$), and it is the proof that extends word for word to isomorphisms onto other groups $N_0$, $H_0$. Proof A is the only one given here for part 2. The ideas are close; they are the verification of a map against the construction of it.
+source:
+  path: lessons/groups/products/12-semidirect-isomorphism-criterion.md
+  first: 284
+  last: 310
+cited_uses:
+- atom: grp.products.semidirect-product
+  citation: '[[grp.products.semidirect-product]]; [[tech.transport-structure-along-an-isomorphism]]. The
+    general statement, with $\alpha$ and $\beta$ isomorphisms onto other groups, is [[grp.products.semidirect-relabel-factors]].'
+- atom: grp.products.semidirect-relabel-factors
+  citation: '[[grp.products.semidirect-product]]; [[tech.transport-structure-along-an-isomorphism]]. The
+    general statement, with $\alpha$ and $\beta$ isomorphisms onto other groups, is [[grp.products.semidirect-relabel-factors]].'
+- atom: tech.transport-structure-along-an-isomorphism
+  citation: '[[grp.products.semidirect-product]]; [[tech.transport-structure-along-an-isomorphism]]. The
+    general statement, with $\alpha$ and $\beta$ isomorphisms onto other groups, is [[grp.products.semidirect-relabel-factors]].'
+legacy_target: grp.products.semidirect-isomorphism-criterion
+references:
+- grp.products.equivalent-actions
+- grp.products.semidirect-product
+- grp.products.semidirect-relabel-factors
+- tech.transport-structure-along-an-isomorphism
+annotations:
+  uses_note:
+  - '[[grp.products.semidirect-product]]; [[tech.transport-structure-along-an-isomorphism]]. The general
+    statement, with $\alpha$ and $\beta$ isomorphisms onto other groups, is [[grp.products.semidirect-relabel-factors]].'
+  packaging:
+  - Direct; two special cases composed.

@@ -1,0 +1,29 @@
+id: x.grp.series.groups-with-operators.17.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  (a) Let $H/K$ be a factor of a $P$-composition series of $N$. Its terms $H$ and $K$ are normal in $P$, $H/K$ is $P$-simple, and $P$ acts on it by $g \cdot hK = g h g^{-1} K$. $H/K$ is a non-trivial $p$-group, so $|H/K|$ is divisible by $p$. The fixed points of this action form a subgroup $F$ of $H/K$, since each $g$ acts by an automorphism. The number of fixed points is congruent to $|H/K|$ modulo $p$ ([[grp.actions.fixed-point-congruence]]), so it is divisible by $p$; and $F$ contains the identity, so $|F| \ge p$ and $F \ne 1$. Choose $x \in F$ of order $p$ (a power of any non-identity element of the $p$-group $F$). Then $\langle x \rangle$ is fixed elementwise by $P$, so it is a $P$-subgroup. Every $P$-subgroup of $H/K$ is normal in $H/K$, because conjugation by elements of $H$ is among the operators. By $P$-simplicity $\langle x \rangle = H/K$. So $H/K$ has order $p$ and every element of $P$ acts on it as the identity.
+
+  (b) A chief series of $P$ is a $P$-composition series of $N = P$ ([[grp.series.special-cases-of-operators]], part 2). By (a) each factor $H/K$ has order $p$, and $g h g^{-1} K = hK$ for all $g \in P$ and $h \in H$, which says that $hK$ commutes with every $gK$ in $P/K$.
+source:
+  path: lessons/groups/series/07-groups-with-operators.md
+  first: 847
+  last: 865
+solves: x.grp.series.groups-with-operators.17
+techniques:
+- atom: tech.count-fixed-points-mod-p
+  citation: '[[tech.count-fixed-points-mod-p]].'
+references:
+- grp.actions.fixed-point-congruence
+- grp.nilpotent.finite-characterisation
+- grp.pgroups.centre-nontrivial
+- grp.series.special-cases-of-operators
+- tech.count-fixed-points-mod-p
+annotations:
+  technique_note:
+  - '[[tech.count-fixed-points-mod-p]].'
+  related_uses:
+  - The same count gives a non-trivial centre for every non-trivial $p$-group ([[grp.pgroups.centre-nontrivial]]);
+    (b) says that a finite $p$-group has a central series with factors of order $p$, a first step towards
+    [[grp.nilpotent.finite-characterisation]].

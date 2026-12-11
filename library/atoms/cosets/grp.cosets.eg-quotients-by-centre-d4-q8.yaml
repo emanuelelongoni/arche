@@ -1,0 +1,22 @@
+id: grp.cosets.eg-quotients-by-centre-d4-q8
+kind: example
+cluster: cosets
+status: draft
+body: |-
+  **Example ($D_4$ and $Q_8$ modulo their centres).** In $D_4$ the element $r^2$ commutes with $r$, and with $s$ because $s r^2 s^{-1} = r^{-2} = r^2$; as $r$ and $s$ generate $D_4$, it commutes with every element. So $Z = \lbrace e, r^2 \rbrace$ is normal ([[grp.cosets.abelian-all-normal]]). (It is the centre of $D_4$, which the next lesson defines: see [[grp.cosets.centre]]. Nothing here uses that.) Its four cosets are
+
+  $$Z = \lbrace e, r^2 \rbrace, \quad rZ = \lbrace r, r^3 \rbrace, \quad sZ = \lbrace s, r^2 s \rbrace, \quad rsZ = \lbrace rs, r^3 s \rbrace .$$
+
+  Each coset squares to $Z$: $r^2 \in Z$, $s^2 = e$, $(rs)^2 = e$. A group of order $4$ in which every element squares to the identity is not cyclic, so it is a four-group $V_4$ ([[grp.classification.order-up-to-7]]). In $Q_8$ the subgroup $\lbrace 1, -1 \rbrace$ is normal for the same reason. The pair noted that each coset of $\lbrace 1, -1 \rbrace$ squares into it ($i^2 = j^2 = k^2 = -1$), so by the same argument $Q_8/\lbrace 1, -1 \rbrace$ is again $V_4$.
+
+  So $D_4$ and $Q_8$, which are not isomorphic ($D_4$ has five elements of order $2$, $Q_8$ has one), have isomorphic normal subgroups of order $2$ with isomorphic quotients. This is the theme of [[grp.cosets.false-same-pieces-same-group]] and of [[grp.cosets.quotient-by-centre-cyclic]] later in this cluster.
+source:
+  path: lessons/groups/cosets/11-quotient-group.md
+  first: 411
+  last: 419
+references:
+- grp.classification.order-up-to-7
+- grp.cosets.abelian-all-normal
+- grp.cosets.centre
+- grp.cosets.false-same-pieces-same-group
+- grp.cosets.quotient-by-centre-cyclic

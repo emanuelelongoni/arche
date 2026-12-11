@@ -1,0 +1,36 @@
+id: x.grp.classification.five-groups-of-order-12.10.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  $12$ automorphisms, of which $6$ are inner.
+
+  Write $\mathrm{Dic}_3 = \langle a, b \mid a^6 = e,\ b^2 = a^3,\ b a b^{-1} = a^{-1} \rangle$. An automorphism $f$ is determined by $f(a)$ and $f(b)$, and it preserves orders. The elements of order $6$ are $a$ and $a^5$; those of order $4$ are the six $a^i b$ ([[grp.classification.eg-dic3-data]]). So there are at most $2 \times 6 = 12$ automorphisms.
+
+  Each of the $12$ choices works. Put $u = a^{\varepsilon}$ with $\varepsilon = \pm 1$ and $v = a^i b$. Then $u^6 = e$; $v^2 = a^i (b a^i b^{-1}) b^2 = a^3 = a^{3\varepsilon} = u^3$, since $a^{-3} = a^3$; and $v u v^{-1} = a^i (b a^{\varepsilon} b^{-1}) a^{-i} = a^{-\varepsilon} = u^{-1}$. By von Dyck's theorem ([[grp.free.von-dyck]]) there is a homomorphism $f$ with $f(a) = u$ and $f(b) = v$. Its image contains $u$, hence $a$, and $v$, hence $b = a^{-i} v$; so it is surjective, and a surjective map of a finite set to itself is a bijection.
+
+  The inner automorphisms form a group isomorphic to the quotient by the centre ([[grp.homs.inner-automorphisms]]), and $Z(\mathrm{Dic}_3) = \lbrace e, a^3 \rbrace$, so there are $12 / 2 = 6$.
+source:
+  path: lessons/groups/classification/05-five-groups-of-order-12.md
+  first: 638
+  last: 656
+solves: x.grp.classification.five-groups-of-order-12.10
+techniques:
+- atom: tech.define-on-generators-and-check-relations
+  citation: '[[tech.pin-down-a-map-by-generator-images]], [[tech.define-on-generators-and-check-relations]].'
+- atom: tech.pin-down-a-map-by-generator-images
+  citation: '[[tech.pin-down-a-map-by-generator-images]], [[tech.define-on-generators-and-check-relations]].'
+references:
+- grp.classification.dic3-two-presentations.proof-maps-normal-form-and-model
+- grp.classification.eg-dic3-data
+- grp.free.von-dyck
+- grp.homs.aut-of-cyclic
+- grp.homs.inner-automorphisms
+- tech.define-on-generators-and-check-relations
+- tech.pin-down-a-map-by-generator-images
+annotations:
+  technique_note:
+  - '[[tech.pin-down-a-map-by-generator-images]], [[tech.define-on-generators-and-check-relations]].'
+  related_uses:
+  - The automorphisms of $C_n$ in [[grp.homs.aut-of-cyclic]]; the maps between the two presentations in
+    [[grp.classification.dic3-two-presentations.proof-maps-normal-form-and-model]].

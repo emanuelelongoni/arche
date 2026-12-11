@@ -1,0 +1,312 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.products.goursat",
+    "title": "Subgroups of a direct product, subdirect products and Goursat's lemma",
+    "cluster": "grp.products",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.products.direct-product",
+        "reason": "Every statement is about subgroups of G x H, and every proof multiplies pairs coordinate by coordinate."
+      },
+      {
+        "id": "grp.products.factors-in-product",
+        "reason": "Proof B of Goursat's lemma uses that G x 1 is normal in G x H, so that its intersection with L is normal in L; the proposition on normal subgroups and the solution of Exercise 12 use the subgroups G x 1 and 1 x H by name."
+      },
+      {
+        "id": "grp.products.centre-of-product",
+        "reason": "The proposition on normal subgroups that meet both factors only in the identity ends with Z(G x H) = Z(G) x Z(H); the solution of Exercise 3 uses the same formula for S_3 x C_2."
+      },
+      {
+        "id": "grp.products.order-in-product",
+        "reason": "Proof A of the count for C_p x C_p uses that every non-identity element of C_p x C_p has order p; the solution of Exercise 2 finds the order of ((1 2 3), a) as the least common multiple of the orders of its entries."
+      },
+      {
+        "id": "grp.products.aut-of-coprime-product",
+        "reason": "The false statement on counting subgroups quotes part 2 of that theorem (for coprime orders every subgroup is a product) as the case where the count does multiply; Exercises 5 and 6(c) compare their results with it."
+      },
+      {
+        "id": "grp.products.internal-direct-product",
+        "reason": "The solution of Exercise 3(e) uses the criterion for an internal direct product (both subgroups normal, product the whole group, intersection trivial)."
+      },
+      {
+        "id": "grp.products.eg-s3-times-c2-is-d6",
+        "reason": "The solution of Exercise 8 transfers its count of 16 subgroups from S_3 x C_2 to the dihedral group D_6 through that isomorphism."
+      },
+      {
+        "id": "x.grp.products.direct-product.09",
+        "reason": "Part 2 of Proof A of the theorem on the diagonal points to that exercise for the fact that the diagonal is normal only when G is abelian."
+      },
+      {
+        "id": "grp.homs.fibres-of-homomorphism",
+        "reason": "Proof A of part 4 of Goursat's lemma uses that the fibres of the restriction of p_1 to L are the cosets of its kernel 1 x B_0."
+      },
+      {
+        "id": "grp.foundations.subgroups-of-z",
+        "reason": "The example of congruent pairs of integers uses that the subgroups of Z are the mZ with m >= 0, to find the axis parts of a subdirect product of Z and Z."
+      },
+      {
+        "id": "grp.cosets.coset",
+        "reason": "Proof A of Goursat's lemma uses that aA_0 = a'A_0 exactly when a^{-1}a' lies in A_0; Proof A of the theorem on the diagonal rewrites g^{-1}h in N as gN = hN; the solution of Exercise 7 uses the same criterion for cosets of the diagonal."
+      },
+      {
+        "id": "grp.cosets.lagrange",
+        "reason": "Case 1 of the pair, Proof B of part 4 of Goursat's lemma, the proof on fibre products, the proofs on C_p x C_p, and the solutions of Exercises 3 and 6 use that the order of a subgroup, and of a quotient, divides the order of the group."
+      },
+      {
+        "id": "grp.cosets.normal-subgroup",
+        "reason": "The Goursat data consist of normal subgroups A_0 of A and B_0 of B; Proof A checks normality from the definition by conjugating."
+      },
+      {
+        "id": "grp.cosets.quotient-group",
+        "reason": "The isomorphism of Goursat's lemma is between the quotient groups A/A_0 and B/B_0, whose product is computed on representatives."
+      },
+      {
+        "id": "grp.cosets.normaliser",
+        "reason": "The closing remark of the solution of Exercise 18(c) computes the normaliser of the diagonal of G x G."
+      },
+      {
+        "id": "grp.cosets.centre",
+        "reason": "The proposition on normal subgroups uses that the centre is a normal subgroup, so that a simple non-abelian group has trivial centre."
+      },
+      {
+        "id": "grp.cosets.product-formula",
+        "reason": "The solution of Exercise 3 computes |HK| = |H||K| / |H cap K|."
+      },
+      {
+        "id": "grp.cosets.subgroup-times-normal",
+        "reason": "The solution of Exercise 19 uses that (A cap B)A_0 and (A cap B_0)A_0 are subgroups because A_0 is normal in A."
+      },
+      {
+        "id": "grp.homs.image-of-normal-subgroup",
+        "reason": "Proof B of Goursat's lemma gets A_0 normal in A as the image of a normal subgroup of L under the surjection L -> A; the solution of Exercise 12 uses the same fact for a normal subgroup of G x H."
+      },
+      {
+        "id": "grp.homs.first-isomorphism",
+        "reason": "Proof B of Goursat's lemma identifies L/(A_0 x B_0) with A/A_0 and with B/B_0; the proof on fibre products identifies H/ker b with Q."
+      },
+      {
+        "id": "grp.homs.correspondence",
+        "reason": "Proof B of Goursat's lemma recovers L as the full preimage of a graph; the solution of Exercise 19 moves normality from A/A_0 up to A."
+      },
+      {
+        "id": "grp.homs.third-isomorphism",
+        "reason": "The solution of Exercise 19 rewrites a quotient of quotients of A/A_0 as a quotient of subgroups of A."
+      },
+      {
+        "id": "grp.homs.simple-group",
+        "reason": "The proposition on normal subgroups, the false statement on subdirect products of simple groups, and the theorem on the diagonal (maximal iff simple) use the definition."
+      },
+      {
+        "id": "grp.homs.aut-of-cyclic",
+        "reason": "Proof B of the count for C_p x C_p, the example of S_3 x S_3 and the solutions of Exercises 1, 8, 9, 16 and 17 count the automorphisms of a cyclic group C_d as phi(d); the example of congruent pairs of integers uses that the automorphisms of Z/n are the multiplications by units modulo n."
+      },
+      {
+        "id": "grp.homs.aut-of-s3",
+        "reason": "The example of S_3 x S_3 and the solution of Exercise 18 use that S_3 has six automorphisms, all inner."
+      },
+      {
+        "id": "grp.actions.conjugation-on-subgroups",
+        "reason": "The closing remark of the solution of Exercise 18(c) uses that the number of conjugates of a subgroup is the index of its normaliser."
+      },
+      {
+        "id": "grp.homs.aut-of-v4",
+        "reason": "The solution of Exercise 15 uses that V_4 has six automorphisms."
+      },
+      {
+        "id": "grp.foundations.subgroups-of-cyclic",
+        "reason": "The example of Z/2 x Z/4 and the solutions of Exercises 1, 16 and 17 use that a cyclic group of order n has exactly one subgroup of each order dividing n, and that it is cyclic."
+      },
+      {
+        "id": "grp.foundations.totient-sum",
+        "reason": "The solution of Exercise 17 ends with the sum of phi(d) over the divisors d of g being g."
+      },
+      {
+        "id": "grp.permutations.sign",
+        "reason": "The example of the equal-sign pairs and the solutions of Exercises 3 and 12 use the sign homomorphism of S_3."
+      },
+      {
+        "id": "grp.permutations.a5-simple",
+        "reason": "The false statement on subdirect products of simple groups, the example A_5 x A_4 and the solution of Exercise 12 use that A_5 is simple and non-abelian."
+      },
+      {
+        "id": "grp.zoo.s3",
+        "reason": "The examples and several solutions use the subgroups of S_3 (one trivial, three of order 2, A_3, S_3), its normal subgroups (1, A_3, S_3) and its trivial centre."
+      },
+      {
+        "id": "grp.zoo.a4",
+        "reason": "The example A_5 x A_4 uses that the normal subgroups of A_4 are 1, V_4 and A_4."
+      },
+      {
+        "id": "grp.zoo.s4",
+        "reason": "The solution of Exercise 14 uses that the normal subgroups of S_4 are 1, V_4, A_4 and S_4."
+      },
+      {
+        "id": "grp.zoo.d4",
+        "reason": "The solution of Exercise 15 uses the normal subgroups of D_4 and the number of its elements of order 2 (five)."
+      },
+      {
+        "id": "grp.zoo.q8",
+        "reason": "The solutions of Exercises 13 and 15 use the normal subgroups and the centre of Q_8; the solution of Exercise 15 also uses that Q_8 has only one element of order 2."
+      }
+    ],
+    "techniques": [
+      "tech.project-onto-a-factor",
+      "tech.check-well-definedness",
+      "tech.identify-a-quotient-by-a-surjection",
+      "tech.lift-from-a-quotient",
+      "tech.fibres-are-cosets",
+      "tech.trap-a-commutator-in-two-normal-subgroups",
+      "tech.count-two-ways",
+      "tech.count-by-successive-choices",
+      "tech.compare-sizes-to-force-equality",
+      "tech.bezout-on-exponents",
+      "tech.turn-coset-equality-into-membership",
+      "tech.transport-structure-along-an-isomorphism",
+      "tech.test-against-infinite-groups"
+    ],
+    "connections": [
+      {
+        "from": "grp.products.goursat",
+        "rel": "illuminates",
+        "to": "grp.homs.butterfly",
+        "reason": "For A_0 normal in A and B_0 normal in B inside one group, the image of A cap B in (A/A_0) x (B/B_0) under x -> (xA_0, xB_0) is a subgroup whose Goursat isomorphism is the butterfly isomorphism; Exercise 19 carries this out."
+      },
+      {
+        "from": "grp.products.aut-of-coprime-product",
+        "rel": "specialises",
+        "to": "grp.products.goursat",
+        "reason": "Part 2 of that theorem (for coprime orders every subgroup is A x B) is the case of Goursat's lemma in which |A/A_0| divides both |G| and |H| and so is 1; Exercise 6(c) derives it this way."
+      },
+      {
+        "from": "grp.products.goursat",
+        "rel": "illuminates",
+        "to": "grp.products.false-subgroups-are-products",
+        "reason": "The witness there, the diagonal of C_2 x C_2, is the subgroup with Goursat data (C_2, 1, C_2, 1, identity); the products A x B are exactly the subgroups whose Goursat quotient is trivial."
+      },
+      {
+        "from": "grp.products.normal-subgroup-meeting-factors-trivially",
+        "rel": "same-idea-as",
+        "to": "grp.products.normal-trivial-intersection-commute",
+        "reason": "Both put a commutator of an element of one normal subgroup with an element of another into their intersection, which is trivial, so the two elements commute."
+      },
+      {
+        "from": "grp.products.normal-subgroup-meeting-factors-trivially",
+        "rel": "illuminates",
+        "to": "grp.products.central-product",
+        "reason": "The subgroup factored out of G x H to form a central product is the graph of an isomorphism between central subgroups; the proposition shows that these graphs are exactly the normal subgroups meeting both factors only in the identity."
+      },
+      {
+        "from": "grp.products.diagonal-subgroup",
+        "rel": "specialises",
+        "to": "grp.products.goursat",
+        "reason": "The subgroups of G x G containing the diagonal are the ones with Goursat data (G, N, G, N, identity of G/N), which is Proof B of the theorem on the diagonal."
+      },
+      {
+        "from": "grp.products.fibre-product",
+        "rel": "illuminates",
+        "to": "grp.products.crt",
+        "reason": "The image of Z in Z/m x Z/n is the fibre product of the reductions onto Z/d with d = gcd(m, n), of order mn/d; it is the whole product exactly when d = 1."
+      },
+      {
+        "from": "grp.products.subgroups-of-cp-squared",
+        "rel": "specialises",
+        "to": "grp.products.goursat",
+        "reason": "Proof B of the count lists the Goursat data of a subgroup of order p of C_p x C_p."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/goursat.py"
+      ],
+      "attack": {
+        "date": "2026-12-05",
+        "objections": 25,
+        "open": 0,
+        "note": "two rounds: round 1 read the whole lesson; round 2 the 17 changed units, the units with an error or gap in round 1, and the assumes list"
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 117,
+      "last": 129,
+      "text": "# Subgroups of a direct product, subdirect products and Goursat's lemma\n\nThroughout, $G$ and $H$ are groups, each written multiplicatively with identity $e$; which group $e$ belongs to is fixed by its position in a pair. Where a group is written additively ($\\mathbb{Z}$, $\\mathbb{Z}/n$) this is said, and its identity is $0$. The projections are $p_1 : G \\times H \\to G$ and $p_2 : G \\times H \\to H$, and $G \\times 1$ and $1 \\times H$ are the copies of the factors, as in [[grp.products.factors-in-product]].\n\nFor a subgroup $L$ of $G \\times H$ we always write\n\n$$A = p_1(L), \\qquad B = p_2(L), \\qquad A_0 = \\lbrace g \\in G : (g, e) \\in L \\rbrace, \\qquad B_0 = \\lbrace h \\in H : (e, h) \\in L \\rbrace .$$\n\n$A$ and $B$ are subgroups, as images of homomorphisms restricted to a subgroup. $A_0 \\times 1 = L \\cap (G \\times 1)$ is an intersection of subgroups, so $A_0$ is a subgroup of $G$, and $A_0 \\subseteq A$ because $x = p_1(x, e)$. Likewise $B_0 \\le B$. We call $A$ and $B$ the *projections* of $L$, and $A_0$ and $B_0$ its *axis parts*. Draw $G \\times H$ as a grid with a row for each element of $G$ and a column for each element of $H$: then $A$ is the set of rows that $L$ meets, and $A_0$ is the set of rows in which $L$ meets the column of $e$.\n\n## Two cases first"
+    },
+    {
+      "first": 166,
+      "last": 167,
+      "text": "## Statements"
+    },
+    {
+      "first": 218,
+      "last": 219,
+      "text": "## Proofs"
+    },
+    {
+      "first": 398,
+      "last": 399,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 499,
+      "last": 500,
+      "text": "## Exercises"
+    },
+    {
+      "first": 979,
+      "last": 1060,
+      "text": "## Techniques in this lesson\n\n**[[tech.project-onto-a-factor]]: study a subgroup of a product through its projections and its intersections with the factors.** This is the move behind the whole lesson: the four sets $A$, $B$, $A_0$, $B_0$ and the isomorphism they carry. Used here in Proof A of [[grp.products.goursat]], in the proofs on fibre products and on the diagonal (Proof B), in Proof B of [[grp.products.subgroups-of-cp-squared]], and in Exercises 1, 3, 5, 6, 12, 13, 14, 19 and 20. Where else: [[grp.abelian.subgroups-of-free-abelian]]; [[grp.products.aut-of-coprime-product]]; [[grp.products.false-subgroups-are-products]].\n\n**[[tech.check-well-definedness]]: take two representatives of the same coset and show that the outputs agree.** Used in Proof A of Goursat's lemma (the equivalence $(\\ast)$) and in Exercise 10. Where else: [[grp.cosets.quotient-group]]; [[grp.homs.first-isomorphism]].\n\n**[[tech.identify-a-quotient-by-a-surjection]]: to identify a quotient, build a surjection with that kernel.** Used in Proof B of Goursat's lemma, where $\\alpha$ and $\\beta$ are two surjections out of $L$ with kernel $A_0 \\times B_0$. Where else: [[grp.products.direct-factor-quotient]]; [[grp.homs.second-isomorphism]].\n\n**[[tech.lift-from-a-quotient]]: solve the problem in a quotient and take the full preimage.** Used in Proof B of Goursat's lemma ($L$ is the preimage of a graph) and in Exercise 19 (normality is moved up from $A/A_0$). Where else: [[grp.homs.correspondence]]; [[grp.sylow.existence]].\n\n**[[tech.fibres-are-cosets]]: the fibres of a homomorphism are the cosets of its kernel.** Used in Proof A of part 4 of Goursat's lemma: the fibres of $p_1$ on $L$ are cosets of $1 \\times B_0$, so $|L| = |A| \\cdot |B_0|$. Where else: [[grp.actions.orbit-stabiliser]]; [[grp.homs.first-isomorphism]].\n\n**[[tech.trap-a-commutator-in-two-normal-subgroups]]: a commutator of elements of two normal subgroups lies in both.** Used in the proof of the proposition on normal subgroups that meet both factors only in the identity: the commutator of $(g, e)$ with $(a, b)$ lies in $N$ and in $G \\times 1$. Also in the remark under [[grp.products.false-normal-subgroups-are-products]], and through the proposition in Exercise 12. Where else: [[grp.products.normal-trivial-intersection-commute]]; [[grp.products.aut-of-power]].\n\n**[[tech.count-two-ways]]: count one finite set in two ways.** Used in Proof A of [[grp.products.subgroups-of-cp-squared]] (pairs of a subgroup of order $p$ and a generator). Where else: [[grp.actions.orbit-stabiliser]]; [[grp.cosets.product-formula]].\n\n**[[tech.count-by-successive-choices]]: build the object one choice at a time and multiply.** Used in the count of [[grp.products.eg-count-subgroups-of-s3-squared]] and in Exercises 8, 9, 15, 16 and 17: a section of one factor, a matching section of the other, an isomorphism. Where else: [[grp.products.aut-of-elementary-abelian]]; [[grp.linear.order-of-gl]].\n\n**[[tech.compare-sizes-to-force-equality]]: prove an inclusion and let the count give equality.** Used in Exercise 3 (a) and (b). Where else: [[grp.products.crt]]; [[grp.products.eg-s3-times-c2-is-d6]].\n\n**[[tech.bezout-on-exponents]]: write $1 = u p^i + v q^j$ and raise an element to both sides.** Used in Exercise 5 to split $(x, y)$ into $(x, e)$ and $(e, y)$ inside $L$. Where else: [[grp.products.crt]]; [[grp.products.cyclic-coprime-splitting]].\n\n**[[tech.turn-coset-equality-into-membership]]: rewrite a statement about cosets as a membership.** Used in Exercise 7, and implicitly in Proof A of Goursat's lemma ($aA_0 = a'A_0$ becomes $a^{-1}a' \\in A_0$). Where else: [[grp.cosets.coset]]; [[grp.actions.transporter-is-coset]].\n\n**[[tech.transport-structure-along-an-isomorphism]]: carry data across a conjugation.** Used in Exercise 18 (a). Where else: [[grp.actions.stabilisers-conjugate]]; [[grp.products.direct-product]].\n\n**[[tech.test-against-infinite-groups]]: check whether a counting argument survives in $\\mathbb{Z}$.** Used in Exercise 20 (c). Where else: [[grp.products.false-cancellation-for-infinite-groups]]; [[grp.homs.false-injective-endo-onto]].\n\nExercises 2, 4 and 11 use none of these techniques. Each says so in its solution, with what it uses in their place. The move \"a subgroup is the graph of a homomorphism exactly when one projection restricts to a bijection\" is used in [[grp.products.eg-graph-of-a-homomorphism]], and in Exercises 3 and 20, but it has no id in the registry and is not tagged.\n\n## Connections\n\n- **What Goursat's lemma uses.** Only the definitions of cosets, normal subgroups and quotient groups (Proof A), or the first isomorphism theorem and the correspondence theorem (Proof B, [[grp.homs.first-isomorphism]], [[grp.homs.correspondence]]).\n- **What it generalises.** The statement that for coprime orders every subgroup of $G \\times H$ is a product, part 2 of [[grp.products.aut-of-coprime-product]], is the case in which the Goursat quotient must be trivial (Exercise 6(c)); so is Exercise 5, for a $p$-group and a $q$-group. The false statement [[grp.products.false-subgroups-are-products]] of the first lesson is explained: its witness, the diagonal of $C_2 \\times C_2$, has quintuple $(C_2, 1, C_2, 1, \\mathrm{id})$. The theorem on the diagonal ([[grp.products.diagonal-subgroup]]) and the count for $C_p \\times C_p$ ([[grp.products.subgroups-of-cp-squared]]) are both special cases, as their Proofs B show.\n- **What it illuminates.** The butterfly lemma ([[grp.homs.butterfly]]) is the Goursat isomorphism of the image of $A \\cap B$ in $(A/A_0) \\times (B/B_0)$ (Exercise 19), and so the Schreier refinement theorem and the Jordan–Hölder theorem rest on it. The fibre products explain the Chinese remainder theorem ([[grp.products.crt]]) from the other side: $k \\mapsto (k \\bmod m, k \\bmod n)$ maps $\\mathbb{Z}$ into the fibre product of the reductions $\\mathbb{Z}/m \\to \\mathbb{Z}/d$ and $\\mathbb{Z}/n \\to \\mathbb{Z}/d$, $d = \\gcd(m, n)$; its image has order $\\operatorname{lcm}(m, n) = mn/d$, which is the order of that fibre product, so the image is the fibre product, and it is all of $\\mathbb{Z}/m \\times \\mathbb{Z}/n$ exactly when $d = 1$.\n- **The same idea elsewhere.** The proposition on normal subgroups meeting both factors only in the identity traps a commutator exactly as [[grp.products.normal-trivial-intersection-commute]] does. Its normal subgroups, graphs of isomorphisms between central subgroups, are the subgroups factored out to form a central product ([[grp.products.central-product]]). The same argument, applied factor by factor, finds the normal subgroups of a power of a non-abelian simple group ([[grp.products.aut-of-power]]).\n- **What it is easily confused with.** A subgroup that projects onto both factors need not be everything; a normal subgroup need not be a product; the number of subgroups does not multiply; the Goursat quotient is a quotient of subgroups of the factors, not of the factors. Each is a false statement above, with a witness. And the left and right cosets of the diagonal are the level sets of $u v^{-1}$ and of $u^{-1} v$ respectively, not the other way round (Exercise 7).\n- **Looked for and not found.** No connection was looked for outside group theory, beyond the remark in the comparison of the proofs of Goursat's lemma that Proof B works for rings and modules.\n\n## Check record\n\n**Attack.** Two rounds. In round 1 an attacker read the whole lesson, re-derived every proof and solution by hand, and recomputed every count with its own brute-force subgroup enumerator (no use of Goursat's lemma); all counts agreed with the lesson. So every unit is marked `attacked`. It raised 17 objections; all were accepted and fixed. In round 2 a fresh attacker examined the 17 units changed in round 1 (which include every unit with an error or gap in round 1) and the front-matter `assumes` list: it re-derived each proof and solution in that scope by hand, checked each round-1 fix against the text (all 17 present and correct), re-ran the brute-force counts, and spot-checked the monoid witness, the axis parts in $\\mathbb{Z} \\times \\mathbb{Z}$, the normaliser of the diagonal of $S_3 \\times S_3$ and the conjugacy in Exercise 18(b). It raised 8 objections (1 gap, 7 nits); all were accepted and fixed. In all 25 objections were raised, and none is open or disputed.\n\n*Round 1.*\n\n1. [[grp.products.false-subdirect-of-simple-is-everything]] (error). \"Why it is tempting\" justified the normality of $A_0$ in $G$ by conjugating by $(g, e)$, which need not lie in $L$. Fixed: the normality now comes from part 1 of Goursat's lemma (conjugate by an element $(g, h)$ of $L$, with $A = G$), the invalid move is named, and \"Where the argument fails\" says that every step is right and only the case $A_0 = 1$ is missed.\n2. [[x.grp.products.goursat.10]] (gap). Lines (g) and (c) showed only that the kernel of $\\theta$ is trivial, which gives injectivity only for a homomorphism, and the lines never show that. Fixed: (g) and (c) now prove injectivity directly from $\\theta(aA_0) = \\theta(a'A_0)$, reaching $(a^{-1}a', e) \\in L$; the answer d, h, b, f, a, g, c is unchanged.\n3. [[x.grp.products.goursat.05]] (gap). The second route said $|A/A_0|$ divides $|G_1|$, \"a power of $p$\", which for a group whose elements have $p$-power order needs Cauchy's theorem. Fixed: the second route now argues on orders of elements ($A/A_0$ has elements of $p$-power order, $B/B_0$ of $q$-power order, an isomorphism preserves orders), needs no finiteness, and the comparison with part 2 of [[grp.products.aut-of-coprime-product]] is stated as a neighbouring result.\n4. [[grp.products.goursat.proof-two-projections-one-quotient]], the comparison paragraph (error). It claimed that Proof B describes subobjects of products of \"any algebras with quotients\"; the submonoid $\\lbrace (a, b) : a \\le b \\rbrace$ of $\\mathbb{N} \\times \\mathbb{N}$ is a counterexample. Fixed: the claim is limited to rings, modules and algebras whose congruences permute, and the monoid is given as the witness that it fails beyond them.\n5. [[grp.products.eg-subgroups-of-c2-times-c4]] (unclear). \"Section\" was used before it was defined, and \"non-trivial section\" in [[grp.products.false-subgroup-count-multiplies]] was ambiguous. Fixed: a section $(A, A_0)$, its quotient and the notation $A/A_0$ are defined in the statement of [[grp.products.goursat]]; the example points there; the example of $S_3 \\times S_3$ no longer redefines the word; the false statement says \"a section with non-trivial quotient\".\n6. [[x.grp.products.goursat.05]] (unclear). The solution wrote $A$, $B$ for the axis parts, against the lesson's notation. Fixed: it now writes $A_0 \\times B_0$ and derives $A = A_0$, $B = B_0$.\n7. [[x.grp.products.goursat.20]] (unclear). In (a), \"$L = G \\times 1$ or\" was redundant, $G \\times 1$ being the graph of the trivial homomorphism. Fixed: (a) now reads \"then $L$ is the graph of a homomorphism $G \\to H$\", and the solution says that $G \\times 1$ is such a graph.\n8. [[x.grp.products.goursat.20]] (nit). The minimality argument treated only $H = 1$. Fixed: the case $G = 1$ is added.\n9. Front matter `assumes` (gap). Units used or cited were missing. Fixed: added [[grp.products.internal-direct-product]], [[grp.products.eg-s3-times-c2-is-d6]], [[x.grp.products.direct-product.09]] and [[grp.homs.fibres-of-homomorphism]] (now also cited by id in Proof A, part 4); Cauchy's theorem is no longer used (objection 3).\n10. Front matter `assumes` reasons (nit). Several reasons were incomplete. Fixed: the reasons for order-in-product, aut-of-cyclic, subgroups-of-cyclic, lagrange, aut-of-coprime-product and coset now name every use, Exercise 16 is dropped from the Lagrange reason, and Exercise 8 cites [[grp.homs.aut-of-cyclic]] for the two isomorphisms $A_3 \\to C_3$.\n11. [[grp.products.eg-congruent-pairs-of-integers]] (gap). The subgroups of $\\mathbb{Z}$ and $\\operatorname{Aut}(\\mathbb{Z})$ were used without reason. Fixed: [[grp.foundations.subgroups-of-z]] is cited (and added to `assumes`), the equality of the two axis parts is argued from the orders of the quotients, and $\\operatorname{Aut}(\\mathbb{Z}) = \\lbrace \\pm \\mathrm{id} \\rbrace$ is proved in two sentences.\n12. The proof of the proposition on normal subgroups meeting both factors only in the identity (`proof-commutator-falls-on-an-axis`) (nit). In part 2, case $A_0 = G$, only $N \\subseteq G \\times B_0$ was shown. Fixed: the reverse inclusion is added.\n13. Techniques in this lesson, last paragraph (nit). It listed Proof B of the theorem on the diagonal as a use of \"graph exactly when a projection is a bijection\", which that proof does not use. Fixed: dropped.\n14. [[grp.products.diagonal-subgroup.proof-goursat-data-of-an-overgroup]], the comparison paragraph (nit). The shear was called \"not a homomorphism\"; it is one for abelian $G$. Fixed: \"in general not a homomorphism; it is one when $G$ is abelian\".\n15. [[grp.products.false-subgroup-count-multiplies]] (nit). \"is at least a lower bound\" was garbled. Fixed: \"is a lower bound\".\n16. [[x.grp.products.goursat.18]] (nit). \"$|G|$ conjugates\" of the diagonal needs $G$ finite. Fixed: stated for finite centreless $G$, as the index of $\\Delta$.\n17. [[x.grp.products.goursat.14]] (nit). \"$G \\times H$ has a subdirect product\" should be \"$G$ and $H$ have\". Fixed.\n\n*Round 2.*\n\n1. [[grp.products.diagonal-subgroup.proof-goursat-data-of-an-overgroup]] (gap). Headed \"Proof B of part 1\", it proved the bijection but not the other two clauses of part 1: that the inverse is $L \\mapsto \\lbrace h : (e, h) \\in L \\rbrace$, and that the bijection preserves inclusion in both directions. Fixed: two sentences added; the $N$ found from $L$ is its axis part $B_0$, which is the stated inverse, and both directions of the inclusion clause are proved.\n2. [[grp.products.goursat.proof-two-projections-one-quotient]], the comparison paragraph (nit). \"Proof B never names an element of $A/A_0$\" was false: its display and the preimage step work with cosets $aA_0$. Fixed: it now says that Proof B does not build $\\theta_L$ coset by coset but gets it as the composite $\\bar\\beta \\circ \\bar\\alpha^{-1}$ of two induced isomorphisms.\n3. [[grp.products.goursat.proof-two-projections-one-quotient]], the same paragraph (nit). \"More generally it works for algebras whose congruences permute\" read as if Proof B applied verbatim, though a general algebra has no identity and so no axis parts. Fixed: the sentence now says that the statement, with congruences on the projections in place of axis parts, holds for such algebras, by a different proof.\n4. [[x.grp.products.goursat.10]] (nit). The solution rejected line (e) only because $A_0$ need not be normal in $G$, suggesting the line would be right if it were. Fixed: the solution now says that normality never makes elements commute, and gives the witness $G = S_3$, $H = 1$, $L = G \\times 1$, $a = (1\\,2\\,3)$, $a' = (1\\,2\\,3)(1\\,2)$, where $A_0 = S_3$ is normal in $G$ and $((1\\,2), e)$ does not commute with $((1\\,2\\,3), e)$.\n5. [[x.grp.products.goursat.18]] (nit). The closing remark of (c) used that the number of conjugates of a subgroup is the index of its normaliser, which was neither cited nor in `assumes`. Fixed: [[grp.actions.conjugation-on-subgroups]] is cited there and added to `assumes`, with [[grp.cosets.normaliser]]; the remark now also proves that the normaliser of the diagonal is $\\lbrace (x, y) : x^{-1} y \\in Z(G) \\rbrace$.\n6. [[x.grp.products.goursat.18]] (nit). In (b), \"the two maps $A_3 \\to A_3$ differ\" did not say which maps. Fixed: \"their Goursat maps, the identity and the inversion of $A_3$, differ\".\n7. [[grp.products.eg-congruent-pairs-of-integers]] (nit). The axis parts were written $a\\mathbb{Z}$ and $b\\mathbb{Z}$, reusing the letters of an element $(a, b)$ of the subgroup two lines earlier. Fixed: they are now $m\\mathbb{Z}$ and $m'\\mathbb{Z}$, with $m = m'$ derived, and the `assumes` reason for [[grp.foundations.subgroups-of-z]] follows.\n8. Front matter `assumes` reasons (nit). The solution of Exercise 15 uses that $D_4$ has five elements of order 2 and $Q_8$ only one, which the reasons for [[grp.zoo.d4]] and [[grp.zoo.q8]] did not mention. Fixed: both reasons now name these counts.\n\n**Script.** `checks/goursat.py` (plain Python, a few seconds) finds subgroups by brute force, closing up under products one generator at a time, with no use of Goursat's lemma, and checks the enumerator against known counts ($S_3$, $C_4$, $C_2 \\times C_2$, $D_4$, $Q_8$, $S_4$). It then enumerates the Goursat quintuples separately, by listing the sections of each factor and every isomorphism between their quotients, and asserts that the map from quintuples to subgroups is injective with image the set of all subgroups (compared as sets, not only counted), that each subgroup recovers its quintuple, that $A_0 \\trianglelefteq A$, that the map on cosets is a well-defined bijection, and that $|L| = |A| \\cdot |B_0| = |A_0| \\cdot |B|$. This is done for $C_2 \\times C_2$, $C_2 \\times C_4$, $C_3 \\times C_3$, $C_4 \\times C_4$, $S_3 \\times C_2$, $S_3 \\times C_3$, $S_3 \\times S_3$, $D_4 \\times C_2$ and $C_3 \\times C_9$; it checks instances of [[grp.products.goursat]] and does not earn that unit the mark `script`.\n\nThe units marked `script` have every concrete claim asserted: the pair; the examples of $\\mathbb{Z}/2 \\times \\mathbb{Z}/4$ (the table), of $S_3 \\times S_3$ (the sections, the counts $36 + 16 + 2 + 6 = 60$, and the brute-force total), of the equal-sign pairs and of $A_5 \\times A_4$ (the quotient orders); the witnesses of the five false statements, and the remark on commutators under the third (on every normal subgroup of $S_3 \\times S_3$, $D_4 \\times C_2$ and $S_3 \\times C_2$); and the answers of Exercises 1, 2, 3, 4, 6, 8, 9, 12, 13, 15 and 20 (for Exercise 20 also the first projections of the two witnesses). For Exercise 12 the normal subgroups of $A_5 \\times A_5$ are found as the normal closures of class representatives.\n\nThe script also checks instances only, which do not earn the mark: [[grp.products.diagonal-subgroup]] (the three subgroups of $S_3 \\times S_3$ containing the diagonal are the $L_N$, and the diagonal of $A_5 \\times A_5$ is maximal); [[grp.products.subgroups-of-cp-squared]] for $p = 2, 3, 5, 7$; the graphs of the sign map and of reduction $\\mathbb{Z}/4 \\to \\mathbb{Z}/2$; $L_5$ in $\\mathbb{Z} \\times \\mathbb{Z}$ on a box of integers; Exercise 5 on every subgroup of $D_4 \\times C_3$, $Q_8 \\times C_9$ and $C_4 \\times (C_3 \\times C_3)$; the coset description of Exercise 7 for $S_3$, $C_4$ and $A_4$, with its example in $S_3 \\times S_3$; the witness for non-normal $N$ in Exercise 11; the application in Exercise 14; Exercise 16 for $p = 2, 3, 5$; the formula of Exercise 17 for $1 \\le m, n \\le 8$ and $m = n = 12$; in Exercise 18 the count of $22$ classes, the class of the six graphs, the conjugacy of the two subgroups of order $3$, and the rule for conjugating data on every subgroup and element of $S_3 \\times S_3$; and in Exercise 19 the normality and the equality of orders for every pair of sections of $S_4$.\n\nNot checked by any script: the proofs, the general statements, and the example of $\\mathbb{Z} \\times \\mathbb{Z}$ beyond the box."
+    }
+  ],
+  "units": [
+    "grp.products.pair-subgroups-of-two-small-grids",
+    "grp.products.subdirect-product",
+    "grp.products.goursat",
+    "grp.products.fibre-product",
+    "grp.products.subdirect-is-fibre-product",
+    "grp.products.normal-subgroup-meeting-factors-trivially",
+    "grp.products.diagonal-subgroup",
+    "grp.products.subgroups-of-cp-squared",
+    "grp.products.goursat.proof-graph-of-an-isomorphism",
+    "grp.products.goursat.proof-two-projections-one-quotient",
+    "grp.products.fibre-product.proof-read-off-the-data",
+    "grp.products.subdirect-is-fibre-product.proof-compose-with-the-isomorphism",
+    "grp.products.normal-subgroup-meeting-factors-trivially.proof-commutator-falls-on-an-axis",
+    "grp.products.diagonal-subgroup.proof-shear-to-a-product",
+    "grp.products.diagonal-subgroup.proof-goursat-data-of-an-overgroup",
+    "grp.products.subgroups-of-cp-squared.proof-count-generators",
+    "grp.products.subgroups-of-cp-squared.proof-graphs-and-one-vertical-line",
+    "grp.products.eg-subgroups-of-c2-times-c4",
+    "grp.products.eg-graph-of-a-homomorphism",
+    "grp.products.eg-count-subgroups-of-s3-squared",
+    "grp.products.eg-equal-sign-pairs",
+    "grp.products.eg-congruent-pairs-of-integers",
+    "grp.products.eg-a5-times-a4-no-subdirect",
+    "grp.products.false-subdirect-is-everything",
+    "grp.products.false-subgroup-count-multiplies",
+    "grp.products.false-normal-subgroups-are-products",
+    "grp.products.false-subdirect-of-simple-is-everything",
+    "grp.products.false-goursat-quotient-is-a-common-quotient",
+    "x.grp.products.goursat.01",
+    "x.grp.products.goursat.02",
+    "x.grp.products.goursat.03",
+    "x.grp.products.goursat.04",
+    "x.grp.products.goursat.05",
+    "x.grp.products.goursat.06",
+    "x.grp.products.goursat.07",
+    "x.grp.products.goursat.08",
+    "x.grp.products.goursat.09",
+    "x.grp.products.goursat.10",
+    "x.grp.products.goursat.11",
+    "x.grp.products.goursat.12",
+    "x.grp.products.goursat.13",
+    "x.grp.products.goursat.14",
+    "x.grp.products.goursat.15",
+    "x.grp.products.goursat.16",
+    "x.grp.products.goursat.17",
+    "x.grp.products.goursat.18",
+    "x.grp.products.goursat.19",
+    "x.grp.products.goursat.20"
+  ]
+}

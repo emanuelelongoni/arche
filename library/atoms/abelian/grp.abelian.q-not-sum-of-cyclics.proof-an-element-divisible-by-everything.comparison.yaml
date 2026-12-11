@@ -1,0 +1,22 @@
+id: grp.abelian.q-not-sum-of-cyclics.proof-an-element-divisible-by-everything.comparison
+kind: comparison
+cluster: abelian
+status: draft
+body: |-
+  **Comparing the two proofs.** They have different ideas, and each reaches groups the other does not.
+
+  - Proof A uses how the subgroups of $\mathbb{Q}$ sit inside it: any two meet. It never divides. So it applies to every subgroup of $\mathbb{Q}$ that is not cyclic, such as $\mathbb{Z}[1/2]$, in which $1$ is not divisible by $3$. It does not apply to $\mathbb{Q}/\mathbb{Z}$, which is a direct sum of infinitely many subgroups other than $0$.
+  - Proof B uses one invariant, the set of elements divisible by every $n$, and nothing about subgroups meeting. It applies to every group with a non-zero divisible subgroup, however decomposable. It does not apply to $\mathbb{Z}[1/2]$ as it stands, since there no element other than $0$ is divisible by every $n$. It can be refined for torsion-free groups: by part 2 of [[grp.abelian.properties-of-sums-of-cyclics]] a non-zero element of a torsion-free direct sum of cyclic groups is divisible by only finitely many $n$, and in $\mathbb{Z}[1/2]$ the element $1$ is divisible by every power of $2$. Exercise 17 gives a subgroup $R$ of $\mathbb{Q}$ that is not cyclic and in which, for every prime $p$, no non-zero element is divisible by every power of $p$; there the refinement through powers of one prime fails, and the refinement through infinitely many $n$ still works, because $1$ is divisible in $R$ by every prime.
+  - Rereading each proof for what it used gives the two general statements: part 2 of the theorem is "what Proof A proves" and part 3 is "what Proof B proves" ([[tech.ask-what-the-proof-used]]).
+
+  Exercise 11 gives a third argument for $\mathbb{Q}$, through subgroups of prime index.
+source:
+  path: lessons/groups/abelian/12-not-sums-of-cyclics.md
+  first: 291
+  last: 310
+source_proof_group:
+- grp.abelian.q-not-sum-of-cyclics.proof-no-two-summands
+- grp.abelian.q-not-sum-of-cyclics.proof-an-element-divisible-by-everything
+references:
+- grp.abelian.properties-of-sums-of-cyclics
+- tech.ask-what-the-proof-used

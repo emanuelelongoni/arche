@@ -1,0 +1,17 @@
+id: grp.abelian.false-different-lists-different-groups.witness
+kind: witness
+cluster: abelian
+status: draft
+body: |-
+  $C_2 \times C_3 \cong C_6$, by [[grp.products.crt]]: the element $(1, 1)$, written additively, has order $\operatorname{lcm}(2, 3) = 6$. With the same number of factors: $C_4 \times C_6 \cong C_2 \times C_{12}$, since both have elementary divisors $4, 2, 3$.
+
+  *Where the argument fails.* Uniqueness holds for lists of prime powers ([[grp.abelian.finite-structure]]) and for divisor chains ([[grp.abelian.invariant-factors]], part 2), and the proofs use the condition: Proof A of part 2 reads the elementary divisors off a chain because $d'_i \mid d'_{i+1}$ makes the exponents of each prime increase along the chain, and Proof B uses that $|G[n]| = n^r$ exactly when $n \mid d_1$, which needs $d_1$ to divide every other term. The list $(4, 6)$ is neither a list of prime powers nor a divisor chain, so neither uniqueness statement applies to it. Each group has many lists, and exactly one of each normal form.
+source:
+  path: lessons/groups/abelian/07-invariant-factors.md
+  first: 408
+  last: 416
+refutes: grp.abelian.false-different-lists-different-groups
+references:
+- grp.abelian.finite-structure
+- grp.abelian.invariant-factors
+- grp.products.crt

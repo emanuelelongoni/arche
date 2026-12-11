@@ -1,0 +1,29 @@
+id: x.grp.extensions.extension-problem.09.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** Exactly for $n = 1$ and $n = 2$.
+
+  $-\pi$ is a surjective homomorphism with the same kernel $n\mathbb{Z}$, so $E'$ is an extension. A homomorphism $\theta \colon \mathbb{Z} \to \mathbb{Z}$ is $x \mapsto kx$ with $k = \theta(1)$. The condition $\theta \iota = \iota$ says $knm = nm$ for all $m$, so $k = 1$ and $\theta$ is the identity. The condition $(-\pi) \circ \theta = \pi$ then says $-x \equiv x \pmod n$ for every $x$, that is $n$ divides $2x$ for all $x$, that is $n \mid 2$.
+
+  For $n \ge 3$ this is an infinite witness to [[grp.extensions.false-isomorphic-middle-groups-equivalent]]: $E'$ is the twist of $E$ by the inversion of $\mathbb{Z}/n$, and the identity of $\mathbb{Z}$ is an isomorphism of middle groups carrying kernel to kernel.
+source:
+  path: lessons/groups/extensions/01-extension-problem.md
+  first: 602
+  last: 619
+solves: x.grp.extensions.extension-problem.09
+techniques:
+- atom: tech.pin-down-a-map-by-generator-images
+  citation: '[[tech.pin-down-a-map-by-generator-images]].'
+references:
+- grp.extensions.eg-c9-two-ways
+- grp.extensions.false-isomorphic-middle-groups-equivalent
+- grp.homs.aut-of-cyclic
+- tech.pin-down-a-map-by-generator-images
+annotations:
+  technique_note:
+  - '[[tech.pin-down-a-map-by-generator-images]].'
+  related_uses:
+  - '[[grp.extensions.eg-c9-two-ways]] is the same phenomenon on $\mathbb{Z}/9$; [[grp.homs.aut-of-cyclic]]
+    pins down the automorphisms of a cyclic group the same way.'

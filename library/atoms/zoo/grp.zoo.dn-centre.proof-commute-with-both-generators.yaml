@@ -1,0 +1,37 @@
+id: grp.zoo.dn-centre.proof-commute-with-both-generators
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof 1 of the centre theorem: test against the two generators.**
+
+  *Idea.* An element is central as soon as it commutes with $r$ and with $s$. Write the element in normal form and compute both products.
+
+  An element $z$ is central exactly when its centraliser $C(z)$ is all of $D_n$. The centraliser is a subgroup ([[grp.cosets.centraliser]]), and $D_n = \langle r, s \rangle$, so $C(z) = D_n$ exactly when $r, s \in C(z)$, that is when $z$ commutes with $r$ and with $s$ ([[grp.cosets.centre]]). By (N2) $z$ is $r^k$ or $s r^k$.
+
+  *Rotations.* $r^k$ commutes with $r$, both being powers of $r$. By (N3), $r^k s = s r^{-k}$, so $r^k s = s r^k$ holds if and only if $s r^{-k} = s r^k$, that is (cancelling $s$) $r^{-k} = r^k$, that is $r^{2k} = e$. Since $r$ has order $n$, this says $n \mid 2k$.
+
+  *Reflections.* By (N3), $r (s r^k) = s r^{k-1}$ and $(s r^k) r = s r^{k+1}$. These are equal if and only if $r^{k-1} = r^{k+1}$, that is $r^2 = e$, that is $n \mid 2$.
+
+  *Conclusion.* If $n \le 2$ then $r^2 = e$, so every rotation commutes with $s$ and every reflection commutes with $r$; every element commutes with both generators, and $D_n$ is abelian. If $n \ge 3$ then no reflection commutes with $r$, so the centre consists of the rotations $r^k$, $0 \le k < n$, with $n \mid 2k$. Now $0 \le 2k < 2n$, so $n \mid 2k$ means $2k = 0$ or $2k = n$. The first gives $k = 0$. The second needs $n$ even and gives $k = n/2$. $\blacksquare$
+source:
+  path: lessons/groups/zoo/05-dihedral-subgroups-and-centre.md
+  first: 192
+  last: 207
+cited_uses:
+- atom: grp.cosets.centraliser
+  citation: (N1), (N2), (N3) of [[grp.zoo.dn]]; [[grp.cosets.centre]], [[grp.cosets.centraliser]].
+- atom: grp.cosets.centre
+  citation: (N1), (N2), (N3) of [[grp.zoo.dn]]; [[grp.cosets.centre]], [[grp.cosets.centraliser]].
+- atom: grp.zoo.dn
+  citation: (N1), (N2), (N3) of [[grp.zoo.dn]]; [[grp.cosets.centre]], [[grp.cosets.centraliser]].
+legacy_target: grp.zoo.dn-centre
+references:
+- grp.cosets.centraliser
+- grp.cosets.centre
+- grp.zoo.dn
+annotations:
+  uses_note:
+  - (N1), (N2), (N3) of [[grp.zoo.dn]]; [[grp.cosets.centre]], [[grp.cosets.centraliser]].
+  packaging:
+  - Direct, by cases on the normal form.

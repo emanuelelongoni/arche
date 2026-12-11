@@ -1,0 +1,99 @@
+id: grp.classification.twice-odd-with-cyclic-half.proof-twist-then-model
+kind: proof
+cluster: classification
+status: draft
+body: |-
+  **Proof of the theorem on a cyclic half: find the twist, solve for it, build a model of each solution.**
+
+  *Idea.* Everything outside the cyclic half acts on it by the same power $a \mapsto a^t$, and $t^2 \equiv 1$. The congruence splits prime by prime into "fix" or "invert". A direct product of a cyclic group (where $b$ fixes) and a dihedral group (where $b$ inverts) realises each choice, and the twist fixes the group by [[grp.classification.twist-determines-the-group]]. When $t \not\equiv 1$ the centre is the part of the cyclic half that $b$ fixes, and its order tells the twists apart.
+
+  *Part 1.* $\langle a \rangle$ has $m$ elements and index $2$, so it is normal ([[grp.cosets.index-two-normal]]), and $G = \langle a \rangle \cup \langle a \rangle b$ for any $b$ outside it. Fix such a $b$. Since $\langle a \rangle$ is normal, $b a b^{-1} = a^t$ for some $t$ coprime to $m$ ([[grp.classification.twist-congruence]], part 3). Every other element outside $\langle a \rangle$ is $a^i b$ for some $i$, and since $\langle a \rangle$ is abelian,
+
+  $$(a^i b)\, a\, (a^i b)^{-1} = a^i (b a b^{-1}) a^{-i} = a^i a^t a^{-i} = a^t .$$
+
+  So every element outside $\langle a \rangle$ has the same twist $t$. The coset $b^2 \langle a \rangle$ is the square of the element $b \langle a \rangle$ of the group $G / \langle a \rangle$ of order $2$, so $b^2 \in \langle a \rangle$, and $b^2$ commutes with $a$. By part 1 of [[grp.classification.twist-congruence]], $a = b^2 a b^{-2} = a^{t^2}$, so $t^2 \equiv 1 \pmod m$. If $a'$ is another element of order $m$, then $\langle a' \rangle = \langle a \rangle$, because $\langle a \rangle$ is the only subgroup of order $m$ ([[grp.classification.twice-odd-index-two]], part 2). So $a' = a^u$ for some $u$, and $b a' b^{-1} = (a^t)^u = (a^u)^t = a'^t$: the twist on $a'$ is again $t$.
+
+  *Part 2.* Let $t^2 \equiv 1 \pmod m$. A common divisor of $m_1$ and $m_2$ divides both $t - 1$ and $t + 1$, hence their difference $2$, and it divides the odd number $m$; so it is $1$. Both $m_1$ and $m_2$ divide $m$ and are coprime, so $m_1 m_2$ divides $m$. Conversely, let $p^e$ be the exact power of a prime $p$ dividing $m$; $p$ is odd. Since $p^e$ divides $t^2 - 1 = (t - 1)(t + 1)$ and $p$ cannot divide both factors (it would divide $2$), $p^e$ divides one of them, hence divides $m_1$ or $m_2$. Doing this for every prime gives $m \mid m_1 m_2$, so $m = m_1 m_2$.
+
+  The map $t \mapsto (m_1, m_2)$ is injective: $t \equiv 1 \pmod{m_1}$ and $t \equiv -1 \pmod{m_2}$, and by the Chinese remainder theorem ([[grp.products.crt]]) these two congruences fix $t$ modulo $m_1 m_2 = m$. It is onto: given coprime $d_1, d_2$ with $d_1 d_2 = m$, choose $t$ with $t \equiv 1 \pmod{d_1}$ and $t \equiv -1 \pmod{d_2}$. Then $t^2 \equiv 1$ modulo $d_1$ and modulo $d_2$, so modulo $m$; and $\gcd(t - 1, m) = d_1$ because $t - 1 \equiv 0 \pmod{d_1}$ while $t - 1 \equiv -2 \pmod{d_2}$ and $\gcd(2, d_2) = 1$; likewise $\gcd(t + 1, m) = d_2$. An ordered pair of coprime factors with product $m$ is the same as a choice, for each of the $k$ primes dividing $m$, of the factor its full power goes into; there are $2^k$ choices.
+
+  *Part 3, completeness.* Let $G$ have twist $t$. It has an involution $b$ ([[grp.actions.cauchy]]), which lies outside $\langle a \rangle$ because $\langle a \rangle$ has odd order ([[grp.cosets.lagrange]]); so $\langle a \rangle \cap \langle b \rangle = \lbrace e \rbrace$ and $b a b^{-1} = a^t$. By [[grp.classification.twist-determines-the-group]], with $n = 2$, $G$ is isomorphic to every group of order $2m$ with an element of order $m$ generating a normal subgroup and an involution with the same twist. So it remains to show that the model has twist $t$.
+
+  *Part 3, the model.* If $t \equiv 1$, let $g$ generate $C_{2m}$; then $g^2$ has order $m$ (as $m$ is odd), $g^m$ is an involution, and they commute, so the twist is $1$. Otherwise $m_2 > 1$, so $m_2 \ge 3$. Let $c$ generate $C_{m_1}$, let $r, s$ be the rotation and reflection of $D_{m_2}$, and in $C_{m_1} \times D_{m_2}$ put $\alpha = (c, r)$ and $\beta = (e, s)$. The components of $\alpha$ commute and have the coprime orders $m_1$ and $m_2$, so $\alpha$ has order $m_1 m_2 = m$ ([[grp.foundations.commuting-coprime-orders]]); $\beta$ is an involution; the group has order $m_1 \cdot 2 m_2 = 2m$. Conjugating in each component,
+
+  $$\beta \alpha \beta^{-1} = (c,\ s r s^{-1}) = (c,\ r^{-1}) = (c^t,\ r^t) = \alpha^t ,$$
+
+  because $t \equiv 1 \pmod{m_1}$ and $t \equiv -1 \pmod{m_2}$. So the model has twist $t$. When $m_1 = 1$ the model is $D_m$ itself.
+
+  *Part 4.* By [[grp.classification.twist-determines-the-group]] every element of $G$ is $a^i b^j$ with $0 \le i < m$ and $j \in \lbrace 0, 1 \rbrace$, and $(a^i b^j)(a^k b^l) = a^{i + t^j k} b^{j + l}$. If $t \equiv 1$ the product rule is symmetric and $G$ is abelian, with centre of order $2m$. Let $t \not\equiv 1$.
+
+  - *The centre.* An element $a^i b$ does not commute with $a$, because $a^i b \cdot a = a^{i + t} b$ and $a \cdot a^i b = a^{i + 1} b$ differ. An element $a^i$ commutes with every power of $a$, and commutes with $b$ exactly when $b a^i b^{-1} = a^{it}$ equals $a^i$, that is when $m$ divides $i(t - 1)$, that is when $m / m_1$ divides $i$. There are $m_1$ such $i$ in the range $0 \le i < m$. So the centre has order $m_1$.
+  - *The involutions.* No element of $\langle a \rangle$ is an involution, its order being odd. For $a^i b$, $(a^i b)^2 = a^{i + ti} = a^{i(1 + t)}$, which is $e$ exactly when $m$ divides $i(1 + t)$, that is when $m / m_2$ divides $i$. There are $m_2$ such $i$, and this count holds for $t \equiv 1$ too, where $m_2 = 1$.
+
+  If $t \not\equiv t'$ are two twists, the centres have different orders: if one of the twists is $1$, that group has centre of order $2m$ and the other of order at most $m$; if neither is, then $m_1(t) \ne m_1(t')$, since by part 2 the pair $(m_1, m/m_1)$ determines the twist. Isomorphic groups have centres of the same order ([[grp.classification.standard-invariants]]), so groups with different twists are not isomorphic. Parts 1 to 4 together give exactly $2^k$ groups. $\blacksquare$
+
+
+  In the language of [[tech.classify-actions-up-to-equivalence]]: the actions of $C_2$ on $C_m$ are the residues $t$ with $t^2 \equiv 1$, and no two of them are equivalent, since $\mathrm{Aut}(C_2)$ is trivial and $\mathrm{Aut}(C_m)$ is abelian, so conjugating by it changes no action. That alone does not show that the groups differ: equivalent actions give isomorphic groups, but inequivalent actions can give isomorphic groups too. What separates them here is that the cyclic half is defined without choices, as the set of elements of odd order (part 2 of [[grp.classification.twice-odd-index-two]]), so an isomorphism must carry the cyclic half to the cyclic half and the twist to the twist. Part 4 shows the groups differ by their centres; [[x.grp.classification.order-30.10]] proves it a second way, by carrying the twist across an isomorphism. For order $pq$ several twists do give one group ([[grp.classification.twist-up-to-generator-change]]), because there the generator of the complement can be changed.
+source:
+  path: lessons/groups/classification/09-order-30.md
+  first: 217
+  last: 251
+cited_uses:
+- atom: grp.actions.cauchy
+  citation: '[[grp.cosets.index-two-normal]], [[grp.classification.twist-congruence]], [[grp.classification.twice-odd-index-two]],
+    [[grp.products.crt]], [[grp.actions.cauchy]], [[grp.cosets.lagrange]], [[grp.classification.twist-determines-the-group]],
+    [[grp.foundations.commuting-coprime-orders]], [[grp.classification.standard-invariants]].'
+- atom: grp.classification.standard-invariants
+  citation: '[[grp.cosets.index-two-normal]], [[grp.classification.twist-congruence]], [[grp.classification.twice-odd-index-two]],
+    [[grp.products.crt]], [[grp.actions.cauchy]], [[grp.cosets.lagrange]], [[grp.classification.twist-determines-the-group]],
+    [[grp.foundations.commuting-coprime-orders]], [[grp.classification.standard-invariants]].'
+- atom: grp.classification.twice-odd-index-two
+  citation: '[[grp.cosets.index-two-normal]], [[grp.classification.twist-congruence]], [[grp.classification.twice-odd-index-two]],
+    [[grp.products.crt]], [[grp.actions.cauchy]], [[grp.cosets.lagrange]], [[grp.classification.twist-determines-the-group]],
+    [[grp.foundations.commuting-coprime-orders]], [[grp.classification.standard-invariants]].'
+- atom: grp.classification.twist-congruence
+  citation: '[[grp.cosets.index-two-normal]], [[grp.classification.twist-congruence]], [[grp.classification.twice-odd-index-two]],
+    [[grp.products.crt]], [[grp.actions.cauchy]], [[grp.cosets.lagrange]], [[grp.classification.twist-determines-the-group]],
+    [[grp.foundations.commuting-coprime-orders]], [[grp.classification.standard-invariants]].'
+- atom: grp.classification.twist-determines-the-group
+  citation: '[[grp.cosets.index-two-normal]], [[grp.classification.twist-congruence]], [[grp.classification.twice-odd-index-two]],
+    [[grp.products.crt]], [[grp.actions.cauchy]], [[grp.cosets.lagrange]], [[grp.classification.twist-determines-the-group]],
+    [[grp.foundations.commuting-coprime-orders]], [[grp.classification.standard-invariants]].'
+- atom: grp.cosets.index-two-normal
+  citation: '[[grp.cosets.index-two-normal]], [[grp.classification.twist-congruence]], [[grp.classification.twice-odd-index-two]],
+    [[grp.products.crt]], [[grp.actions.cauchy]], [[grp.cosets.lagrange]], [[grp.classification.twist-determines-the-group]],
+    [[grp.foundations.commuting-coprime-orders]], [[grp.classification.standard-invariants]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.cosets.index-two-normal]], [[grp.classification.twist-congruence]], [[grp.classification.twice-odd-index-two]],
+    [[grp.products.crt]], [[grp.actions.cauchy]], [[grp.cosets.lagrange]], [[grp.classification.twist-determines-the-group]],
+    [[grp.foundations.commuting-coprime-orders]], [[grp.classification.standard-invariants]].'
+- atom: grp.foundations.commuting-coprime-orders
+  citation: '[[grp.cosets.index-two-normal]], [[grp.classification.twist-congruence]], [[grp.classification.twice-odd-index-two]],
+    [[grp.products.crt]], [[grp.actions.cauchy]], [[grp.cosets.lagrange]], [[grp.classification.twist-determines-the-group]],
+    [[grp.foundations.commuting-coprime-orders]], [[grp.classification.standard-invariants]].'
+- atom: grp.products.crt
+  citation: '[[grp.cosets.index-two-normal]], [[grp.classification.twist-congruence]], [[grp.classification.twice-odd-index-two]],
+    [[grp.products.crt]], [[grp.actions.cauchy]], [[grp.cosets.lagrange]], [[grp.classification.twist-determines-the-group]],
+    [[grp.foundations.commuting-coprime-orders]], [[grp.classification.standard-invariants]].'
+legacy_target: grp.classification.twice-odd-with-cyclic-half
+references:
+- grp.actions.cauchy
+- grp.classification.standard-invariants
+- grp.classification.twice-odd-index-two
+- grp.classification.twist-congruence
+- grp.classification.twist-determines-the-group
+- grp.classification.twist-up-to-generator-change
+- grp.cosets.index-two-normal
+- grp.cosets.lagrange
+- grp.foundations.commuting-coprime-orders
+- grp.products.crt
+- tech.classify-actions-up-to-equivalence
+- x.grp.classification.order-30.10
+annotations:
+  uses_note:
+  - '[[grp.cosets.index-two-normal]], [[grp.classification.twist-congruence]], [[grp.classification.twice-odd-index-two]],
+    [[grp.products.crt]], [[grp.actions.cauchy]], [[grp.cosets.lagrange]], [[grp.classification.twist-determines-the-group]],
+    [[grp.foundations.commuting-coprime-orders]], [[grp.classification.standard-invariants]].'
+  packaging:
+  - 'Direct, in the three steps of a classification: completeness (part 3, first half), existence (part
+    3, second half), distinctness (part 4). Part 2 is arithmetic.'

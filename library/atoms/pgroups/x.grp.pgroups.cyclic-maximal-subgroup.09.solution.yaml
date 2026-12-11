@@ -1,0 +1,40 @@
+id: x.grp.pgroups.cyclic-maximal-subgroup.09.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** D, G, B, F, A, I, C. Lines E and H do not belong.
+
+  Line E is false for odd $p$ and $n \ge 3$: the solutions of $r^p \equiv 1$ are the $p$ residues $1 + kp^{n-2}$, and $-1$ is not among them, since $(-1)^p = -1$. (It is the list of solutions of $r^2 \equiv 1$ modulo $4$.) Line H is false: by part 5 of [[grp.pgroups.cyclic-index-p-normal-form]] the power $y_1^i$ acts by $x \mapsto x^{r_1^i}$, which is the action of $y_1$ only if $i \equiv 1 \pmod p$, and its $p$-th power is $x^{i s_1}$, which is $e$ only if $y_1^p$ already was.
+
+  The order is forced. D introduces $y_0$ and $r$. G derives the two facts about $r$ that B combines. F needs $k$ from B and introduces $y_1$. A needs $y_1$ and its action from F, and introduces $t$. I uses $t$. C uses the formula of I with $c = -t$.
+source:
+  path: lessons/groups/pgroups/11-cyclic-maximal-subgroup.md
+  first: 801
+  last: 828
+solves: x.grp.pgroups.cyclic-maximal-subgroup.09
+techniques:
+- atom: tech.change-the-presentation
+  citation: '[[tech.take-an-outside-element-and-find-its-relations]] (lines D, G, B) and [[tech.change-the-presentation]]
+    (lines F and C, which replace the outside element twice: by a power to normalise the action, then
+    by a multiple to normalise the $p$-th power).'
+- atom: tech.take-an-outside-element-and-find-its-relations
+  citation: '[[tech.take-an-outside-element-and-find-its-relations]] (lines D, G, B) and [[tech.change-the-presentation]]
+    (lines F and C, which replace the outside element twice: by a power to normalise the action, then
+    by a multiple to normalise the $p$-th power).'
+references:
+- grp.classification.order-2p
+- grp.pgroups.cyclic-index-p-normal-form
+- grp.pgroups.cyclic-maximal-subgroup.proof-action-on-the-cyclic-subgroup
+- grp.pgroups.non-abelian-order-p-cubed-odd.proof-extend-a-normal-subgroup-of-order-p-squared
+- tech.change-the-presentation
+- tech.take-an-outside-element-and-find-its-relations
+annotations:
+  technique_note:
+  - '[[tech.take-an-outside-element-and-find-its-relations]] (lines D, G, B) and [[tech.change-the-presentation]]
+    (lines F and C, which replace the outside element twice: by a power to normalise the action, then
+    by a multiple to normalise the $p$-th power).'
+  related_uses:
+  - '[[grp.pgroups.cyclic-maximal-subgroup.proof-action-on-the-cyclic-subgroup]], which these lines are;
+    [[grp.pgroups.non-abelian-order-p-cubed-odd.proof-extend-a-normal-subgroup-of-order-p-squared]], the
+    case $n = 3$; [[grp.classification.order-2p]].'

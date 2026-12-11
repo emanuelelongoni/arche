@@ -1,0 +1,27 @@
+id: x.tech.compare-sizes-to-force-equality.07
+kind: problem
+cluster: techniques
+status: draft
+body: |-
+  Here is a proof, with one step missing, that a group $G$ of order $56$ with eight Sylow $7$-subgroups has a normal Sylow $2$-subgroup. Supply the missing step.
+
+  > (1) The Sylow $7$-subgroups have order $7$, so any two different ones meet only in $e$: their intersection is a subgroup whose order divides $7$ and is not $7$.
+  >
+  > (2) Each Sylow $7$-subgroup contains $6$ elements of order $7$, and every element of order $7$ lies in one of them. So $G$ has $8 \times 6 = 48$ elements of order $7$.
+  >
+  > (3) Let $R$ be the set of the $56 - 48 = 8$ elements of $G$ whose order is not $7$.
+  >
+  > (4) Let $P$ be a Sylow $2$-subgroup of $G$, of order $8$. The order of each element of $P$ divides $8$, so it is not $7$, and $P \subseteq R$.
+  >
+  > (5) …
+  >
+  > (6) So every Sylow $2$-subgroup of $G$ equals $R$. There is exactly one, and it is normal.
+source:
+  path: lessons/techniques/compare-sizes-to-force-equality.md
+  first: 345
+  last: 376
+task:
+  level: 2
+  marking: rule
+  form: fill-step
+references: []

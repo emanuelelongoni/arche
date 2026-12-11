@@ -1,0 +1,53 @@
+id: tech.interpret-the-fixed-points
+kind: technique
+cluster: techniques
+status: draft
+body: 'Translate a fixed point into the language of the group: a fixed coset gH means that the acting
+  subgroup lies in gHg^{-1}, an element fixed under conjugation is central, a subgroup fixed under conjugation
+  is normalised.'
+source:
+  path: lessons/techniques/registry.yaml
+details:
+  id: tech.interpret-the-fixed-points
+  name: Say what a fixed point means
+  move: 'Translate a fixed point into the language of the group: a fixed coset gH means that the acting
+    subgroup lies in gHg^{-1}, an element fixed under conjugation is central, a subgroup fixed under conjugation
+    is normalised.'
+  cue: A fixed point has been produced by counting, and the statement to be proved is a containment, a
+    commuting relation or a normality.
+  instances:
+  - grp.sylow.conjugacy
+  - grp.sylow.containment
+  - grp.pgroups.normalisers-grow
+  - grp.pgroups.normal-meets-centre
+  - grp.actions.cauchy
+  near:
+  - tech.count-fixed-points-mod-p
+  - tech.build-a-set-to-act-on
+  - tech.restrict-the-action-to-a-subgroup
+references: []
+relations:
+- relation: catalogue-instance
+  target: grp.actions.cauchy
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.pgroups.normal-meets-centre
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.pgroups.normalisers-grow
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.sylow.conjugacy
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.sylow.containment
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: confusable-with
+  target: tech.build-a-set-to-act-on
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.count-fixed-points-mod-p
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.restrict-the-action-to-a-subgroup
+  reason: The technique catalogue identifies these moves as easily confused.

@@ -1,0 +1,28 @@
+id: tech.build-a-semidirect-product.eg-automorphism-made-inner
+kind: example
+cluster: techniques
+status: draft
+body: |-
+  **Making an automorphism inner.** *Serves* [[grp.products.automorphisms-become-inner]] and [[grp.zoo.sl2-f3]].
+
+  *Question.* In $Q_8$ the elements $i$, $j$, $k$ are not conjugate: the class of $i$ is $\lbrace i, -i \rbrace$. Is there a group containing $Q_8$ as a normal subgroup in which $i$, $j$ and $k$ are conjugate?
+
+  Nothing in the question mentions semidirect products. But "make the map $i \mapsto j \mapsto k \mapsto i$ into a conjugation" is exactly what the move does, because conjugation by $(e, h)$ in $N \rtimes H$ acts on $\hat N$ as $f(h)$. So what is needed is an automorphism $\alpha$ of $Q_8$ with $\alpha(i) = j$ and $\alpha(j) = k$.
+
+  Such an $\alpha$ exists: check the relators of $Q_8 = \langle a, b \mid a^4,\ a^2 = b^2,\ b a b^{-1} = a^{-1} \rangle$ (with $a = i$, $b = j$) at $a \mapsto j$, $b \mapsto k$. First, $j^4 = 1$ and $j^2 = -1 = k^2$. Second, $k j k^{-1} = kj(-k) = (-i)(-k) = ik = -j = j^{-1}$. So there is a homomorphism $\alpha \colon Q_8 \to Q_8$ with $\alpha(i) = j$, $\alpha(j) = k$; its image contains $j$ and $k$, which generate $Q_8$, so $\alpha$ is an automorphism. Then $\alpha(k) = \alpha(i)\alpha(j) = jk = i$, and $\alpha^3$ fixes $i$ and $j$, so $\alpha^3$ is the identity and $\alpha$ has order $3$. (This is [[x.tech.define-on-generators-and-check-relations.11]].)
+
+  So $c \mapsto \alpha$ defines a homomorphism $C_3 = \langle c \rangle \to \operatorname{Aut}(Q_8)$, and $G = Q_8 \rtimes C_3$ has $24$ elements, with
+
+  $$(1, c)(i, e)(1, c)^{-1} = (\alpha(i), c)(1, c^{-1}) = (j, e).$$
+
+  In $G$ the six elements $\pm i, \pm j, \pm k$ of $\hat N$ form a single conjugacy class. The group $G$ is isomorphic to $SL_2(\mathbb{F}_3)$, which contains a copy of $Q_8$ as its subgroup of order $8$ ([[grp.zoo.sl2-f3]]); but the construction did not need to know that.
+
+  The same recipe works for any group $N$ and any automorphism $\alpha$ of $N$ of finite order $m$: in $N \rtimes C_m$, with the generator acting as $\alpha$, the automorphism $\alpha$ is conjugation by an element. For $\alpha$ of infinite order use $\mathbb{Z}$ in place of $C_m$.
+source:
+  path: lessons/techniques/build-a-semidirect-product.md
+  first: 205
+  last: 221
+references:
+- grp.products.automorphisms-become-inner
+- grp.zoo.sl2-f3
+- x.tech.define-on-generators-and-check-relations.11

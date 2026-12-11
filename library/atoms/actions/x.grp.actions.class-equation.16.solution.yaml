@@ -1,0 +1,35 @@
+id: x.grp.actions.class-equation.16.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  (a) For $g \in G$ let $\gamma_g(n) = g n g^{-1}$ for $n \in N$. Since $N$ is normal, $\gamma_g$ maps $N$ to $N$; it preserves products and has inverse $\gamma_{g^{-1}}$, so it is an automorphism of $N$; and $\gamma_{gh} = \gamma_g \circ \gamma_h$. So $\gamma : G \to \mathrm{Aut}(N)$ is a homomorphism. Its image $I$ is isomorphic to $G / \ker \gamma$ ([[grp.homs.first-isomorphism]]), so $|I|$ divides $|G|$, and $I \le \mathrm{Aut}(N)$, so $|I|$ divides $|\mathrm{Aut}(N)|$ ([[grp.cosets.lagrange]]). A prime factor of $|I|$ would be a common prime factor of $|G|$ and $|\mathrm{Aut}(N)|$; there is none, so $|I| = 1$. Then $\gamma_g$ is the identity for every $g$: $g n g^{-1} = n$ for all $g \in G$, $n \in N$, which says $N \subseteq Z(G)$. $\blacksquare$
+
+  (b) $N$ has prime order $7$, so it is cyclic and $|\mathrm{Aut}(N)| = 6$ ([[grp.homs.aut-of-cyclic]]). The prime factors of $6$ are $2$ and $3$, and those of $35$ are $5$ and $7$: none in common. By (a), $N \subseteq Z(G)$. The theorem of this lesson on smallest primes does not apply, since $5 < 7$.
+
+  (c) Let $G$ be the set of pairs $(x, y)$ with $x$ an integer modulo $7$ and $y$ an integer modulo $3$, with product $(x, y)(x', y') = (x + 2^y x', y + y')$. Since $2^3 = 8 \equiv 1$ modulo $7$, multiplication by $2$ is an automorphism of order $3$ of the integers modulo $7$, and this is the semidirect product $C_7 \rtimes C_3$ of order $21$ ([[grp.products.semidirect-product]]). The map $(x, y) \mapsto y$ is a homomorphism onto the integers modulo $3$, and its kernel $N = \lbrace (x, 0) \rbrace$ is normal of order $7$. But $(0, 1)(1, 0) = (2, 1)$ and $(1, 0)(0, 1) = (1, 1)$, so $(1, 0) \in N$ is not central. Here $|G| = 21$ is odd and $|N| = 7$ is prime, but $|\mathrm{Aut}(N)| = 6$ shares the prime $3$ with $21$.
+source:
+  path: lessons/groups/actions/06-class-equation.md
+  first: 813
+  last: 832
+solves: x.grp.actions.class-equation.16
+techniques:
+- atom: tech.act-on-normal-subgroup-by-automorphisms
+  citation: '[[tech.act-on-normal-subgroup-by-automorphisms]].'
+references:
+- grp.actions.normal-of-smallest-prime-order-is-central
+- grp.cosets.lagrange
+- grp.homs.aut-of-cyclic
+- grp.homs.first-isomorphism
+- grp.homs.n-over-c
+- grp.products.semidirect-product
+- grp.sylow.order-pq
+- tech.act-on-normal-subgroup-by-automorphisms
+annotations:
+  technique_note:
+  - '[[tech.act-on-normal-subgroup-by-automorphisms]].'
+  related_uses:
+  - Proof B of [[grp.actions.normal-of-smallest-prime-order-is-central]] is the case $|N| = p$. The kernel
+    of $\gamma$ is the centraliser of $N$, and the image is the quotient of the normaliser by the centraliser
+    in [[grp.homs.n-over-c]]. The same argument is used to show that a group of order $pq$ with $q \not\equiv
+    1$ modulo $p$ is cyclic ([[grp.sylow.order-pq]]).

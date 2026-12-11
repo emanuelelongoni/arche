@@ -1,0 +1,41 @@
+id: x.grp.homs.butterfly.10.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** (ii) *$\varphi$ is well defined.* An element of $L$ may be written as $ax$ in more than one way. Suppose $ax = a'x'$ with $a, a' \in A_0$ and $x, x' \in C$. Then $a'^{-1}a = x'x^{-1}$. The left side lies in $A_0$ and the right side lies in $C$, so this element lies in $A_0 \cap C = A_0 \cap B \subseteq K$. So $x'x^{-1} \in K$, that is $x' \in Kx$; since $K \trianglelefteq C$, $Kx = xK$, and so $x'K = xK$. The value $\varphi(ax)$ does not depend on the factorisation chosen.
+
+  Without this step, (iii) to (v) would be statements about a rule that might assign two different values to one element. The first isomorphism theorem in (vi) also gives $L_0 \trianglelefteq L$ for free, since $L_0$ is a kernel ([[grp.homs.first-isomorphism]]).
+source:
+  path: lessons/groups/homomorphisms/08-butterfly.md
+  first: 647
+  last: 669
+solves: x.grp.homs.butterfly.10
+techniques:
+- atom: tech.check-well-definedness
+  citation: '[[tech.check-well-definedness]], [[tech.identify-a-quotient-by-a-surjection]]. The proof
+    builds a surjection from $L$ onto $C/K$ with kernel $L_0$ instead of a map on cosets, and the missing
+    step compares the outputs for two factorisations of one element.'
+- atom: tech.identify-a-quotient-by-a-surjection
+  citation: '[[tech.check-well-definedness]], [[tech.identify-a-quotient-by-a-surjection]]. The proof
+    builds a surjection from $L$ onto $C/K$ with kernel $L_0$ instead of a map on cosets, and the missing
+    step compares the outputs for two factorisations of one element.'
+references:
+- grp.homs.butterfly
+- grp.homs.complement-copies-quotient
+- grp.homs.first-isomorphism
+- grp.homs.second-isomorphism
+- tech.check-well-definedness
+- tech.identify-a-quotient-by-a-surjection
+annotations:
+  technique_note:
+  - '[[tech.check-well-definedness]], [[tech.identify-a-quotient-by-a-surjection]]. The proof builds a
+    surjection from $L$ onto $C/K$ with kernel $L_0$ instead of a map on cosets, and the missing step
+    compares the outputs for two factorisations of one element.'
+  related_uses:
+  - Proof A of [[grp.homs.butterfly]] gives the same isomorphism in the other direction, $xK \mapsto xL_0$
+    from the body quotient into the wing, and needs no such check because the second isomorphism theorem
+    has made it. Here the map starts from $L$, and since an element of $L$ factors as $ax$ in more than
+    one way, a value read off from the factors must be shown not to depend on them. The same check, for
+    a map read off from a factorisation $hk$, is in Proof A of [[grp.homs.complement-copies-quotient]];
+    a surjection out of a group identifying a quotient, as here, is Proof A of [[grp.homs.second-isomorphism]].

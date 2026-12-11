@@ -1,0 +1,52 @@
+id: x.grp.linear.exceptional-isomorphisms.10.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  (a) $G = PSL_2(\mathbb{F}_7)$ is a group of permutations of the eight points of $P^1(\mathbb{F}_7)$, so it is a subgroup of $S_8$; its even elements form a subgroup of index $1$ or $2$ ([[grp.permutations.subgroup-half-even]]), and index $2$ is impossible in a simple group with more than two elements. So $G \le A_8$. By [[grp.linear.psl2-f7-is-gl3-f2]], $G \cong GL_3(\mathbb{F}_2)$, which acts faithfully on the seven non-zero vectors of $\mathbb{F}_2^3$ and so is isomorphic to a subgroup of $S_7$; the same argument puts it in $A_7$.
+
+  (b) The points are the non-zero vectors, and a line is the set of the three non-zero vectors of a plane. Let $D$ be the stabiliser of $e_1$ and let $\ell$ be a line.
+
+  If $e_1 \in \ell$, write $\ell = \lbrace e_1, v, v + e_1 \rbrace$ and choose a non-zero vector $v'$ not in $\ell$. Then $e_1, v$ are linearly independent and so are $e_1, v'$. Extend each pair to a basis, $e_1, v, y$ and $e_1, v', y'$, and let $g$ be the matrix with $g e_1 = e_1$, $g v = v'$, $g y = y'$. Then $g \in D$ and $g(\ell)$ contains $v' \notin \ell$.
+
+  If $e_1 \notin \ell$, write $\ell = \lbrace v, v', v + v' \rbrace$; then $e_1, v, v'$ is a basis. Let $g$ be the matrix with $g e_1 = e_1$, $g v = v + e_1$, $g v' = v'$. It is invertible, lies in $D$, and $g(\ell)$ contains $v + e_1$, which is not in the plane spanned by $v, v'$.
+
+  In both cases $g(\ell) \ne \ell$.
+
+  (c) Let $E$ be the stabiliser of a line $\ell_0$. $GL_3(\mathbb{F}_2)$ is transitive on the seven points and on the seven lines (any two independent vectors can be carried to any two others by a matrix), so $D$ and $E$ have index $7$. If $E = g D g^{-1}$ for some $g$, then $E$ is the stabiliser of the point $g e_1$, and $D = g^{-1} E g$ maps the line $g^{-1}(\ell_0)$ to itself, against (b). So $D$ and $E$ are not conjugate. An isomorphism $GL_3(\mathbb{F}_2) \to PSL_2(\mathbb{F}_7)$ carries them to two subgroups of index $7$ that are not conjugate.
+source:
+  path: lessons/groups/linear/11-exceptional-isomorphisms.md
+  first: 987
+  last: 1013
+solves: x.grp.linear.exceptional-isomorphisms.10
+techniques:
+- atom: tech.extend-to-a-basis
+  citation: '[[tech.extend-to-a-basis]] in (b); [[tech.interpret-the-fixed-points]] in (c), where "conjugate
+    to a point stabiliser" is turned into "fixes a point"; [[tech.transport-structure-along-an-isomorphism]]
+    for the last sentence.'
+- atom: tech.interpret-the-fixed-points
+  citation: '[[tech.extend-to-a-basis]] in (b); [[tech.interpret-the-fixed-points]] in (c), where "conjugate
+    to a point stabiliser" is turned into "fixes a point"; [[tech.transport-structure-along-an-isomorphism]]
+    for the last sentence.'
+- atom: tech.transport-structure-along-an-isomorphism
+  citation: '[[tech.extend-to-a-basis]] in (b); [[tech.interpret-the-fixed-points]] in (c), where "conjugate
+    to a point stabiliser" is turned into "fixes a point"; [[tech.transport-structure-along-an-isomorphism]]
+    for the last sentence.'
+references:
+- grp.linear.eg-a-subgroup-of-index-seven
+- grp.linear.eg-two-classes-of-s4-in-gl3-f2
+- grp.linear.points-and-hyperplanes
+- grp.linear.psl2-f7-is-gl3-f2
+- grp.permutations.subgroup-half-even
+- tech.extend-to-a-basis
+- tech.interpret-the-fixed-points
+- tech.transport-structure-along-an-isomorphism
+annotations:
+  technique_note:
+  - '[[tech.extend-to-a-basis]] in (b); [[tech.interpret-the-fixed-points]] in (c), where "conjugate to
+    a point stabiliser" is turned into "fixes a point"; [[tech.transport-structure-along-an-isomorphism]]
+    for the last sentence.'
+  related_uses:
+  - '[[grp.linear.points-and-hyperplanes]], statement 3, of which (b) and (c) are the case $n = 3$, $F
+    = \mathbb{F}_2$; [[grp.linear.eg-two-classes-of-s4-in-gl3-f2]]; [[grp.linear.eg-a-subgroup-of-index-seven]],
+    which finds one of these subgroups from the other side.'

@@ -1,0 +1,36 @@
+id: x.grp.cosets.quotient-group.13.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** "Having at most one element of order $2$", with the witness $Q_8$ and its quotient by $\lbrace 1, -1 \rbrace$.
+
+  *Inherited by subgroups.* The order of an element $h$ of a subgroup $H$ is the same whether computed in $H$ or in $G$, since both are the least $k \ge 1$ with $h^k = e$. So the elements of order $2$ of $H$ are elements of order $2$ of $G$, and if $G$ has at most one, so has $H$.
+
+  *Not inherited by quotients.* $Q_8$ has exactly one element of order $2$, namely $-1$: the elements $\pm i, \pm j, \pm k$ square to $-1$ and so have order $4$. Its quotient by the normal subgroup $\lbrace 1, -1 \rbrace$ is a four-group ([[grp.cosets.eg-quotients-by-centre-d4-q8]]), with three elements of order $2$: $iZ$, $jZ$ and $kZ$, writing $Z = \lbrace 1, -1 \rbrace$, since $i^2 = j^2 = k^2 = -1 \in Z$.
+
+  *Other answers.* "Having no subgroup isomorphic to $V_4$" works with the same witness: if $H \le G$, every subgroup of $H$ is a subgroup of $G$, so if $G$ has no subgroup isomorphic to $V_4$, neither has $H$; $Q_8$ has no such subgroup ([[grp.cosets.false-quotient-is-a-subgroup]]), while its quotient by $\lbrace 1, -1 \rbrace$ is itself $V_4$. So does "being isomorphic to a subgroup of $Q_8$". The first answer also has an abelian witness, an infinite one: $\mathbb{Z} \times \mathbb{Z}$ has no element of order $2$, and its quotient by the pairs with both coordinates even is a four-group (Exercise 15(b)).
+source:
+  path: lessons/groups/cosets/11-quotient-group.md
+  first: 780
+  last: 799
+solves: x.grp.cosets.quotient-group.13
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]].'
+references:
+- grp.abelian.torsion-subgroup
+- grp.cosets.eg-quotients-by-centre-d4-q8
+- grp.cosets.false-quotient-is-a-subgroup
+- grp.cosets.inherited-property
+- grp.cosets.lifting-from-quotient
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]].'
+  related_uses:
+  - Exercise 12 asks for the mirror image; the definition [[grp.cosets.inherited-property]] gives the
+    property "torsion-free", which has no finite witness, since the only finite torsion-free group is
+    trivial (every element of a finite group has finite order). In the other direction, being periodic
+    passes to quotients and to extensions ([[grp.cosets.lifting-from-quotient]]); torsion-free groups
+    are studied in [[grp.abelian.torsion-subgroup]].

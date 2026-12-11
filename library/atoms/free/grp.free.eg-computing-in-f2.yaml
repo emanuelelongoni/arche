@@ -1,0 +1,18 @@
+id: grp.free.eg-computing-in-f2
+kind: example
+cluster: free
+status: draft
+body: |-
+  **Example (computing in $F(a, b)$).** Let $u = a b a^{-1}$ and $v = a b^{-1} a^2$, both reduced.
+
+  - $uv$: the concatenation $a b a^{-1}\, a b^{-1} a^2$ has the inverse pair $a^{-1} a$ at the junction; deleting it brings $b\, b^{-1}$ together; deleting that leaves $a\, a^2$. So $uv = a^3$, a word of length $3$ from two words of length $3$ and $4$: the cancelled block is $c = b a^{-1}$, and $3 + 4 - 2 \cdot 2 = 3$.
+  - $vu$: the concatenation $a b^{-1} a^2\, a b a^{-1}$ has $a$ followed by $a$ at the junction, so no cancellation, and $vu = a b^{-1} a^3 b a^{-1}$, of length $7$.
+  - $u^{-1} = a b^{-1} a^{-1}$ and $v^{-1} = a^{-2} b a^{-1}$, the formal inverses.
+  - $u^2 = a b a^{-1} a b a^{-1} = a b^2 a^{-1}$.
+
+  Let $f \colon F(a, b) \to S_3$ be the homomorphism with $f(a) = (1\,2)$ and $f(b) = (1\,2\,3)$. Then $f(u) = (1\,2)(1\,2\,3)(1\,2) = (1\,3\,2)$ and $f(v) = (1\,2)(1\,3\,2)(1\,2)^2 = (1\,2)(1\,3\,2) = (1\,3)$, and $f(u) f(v) = (1\,3\,2)(1\,3) = (1\,2) = (1\,2)^3 = f(a^3) = f(uv)$, as a homomorphism must give. The commutator $a b a^{-1} b^{-1}$ has $f(a b a^{-1} b^{-1}) = (1\,3\,2)(1\,3\,2) = (1\,2\,3) \ne e$, which shows again that $ab \ne ba$.
+source:
+  path: lessons/groups/free/04-free-group.md
+  first: 378
+  last: 387
+references: []

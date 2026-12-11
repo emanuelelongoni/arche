@@ -1,0 +1,74 @@
+id: grp.sylow.existence.proof-embed-in-gl
+kind: proof
+cluster: sylow
+status: draft
+body: |-
+  **Proof C of existence: embed $G$ in $GL_N(\mathbb{F}_p)$ and descend.**
+
+  *Idea.* Some large group visibly has a subgroup of its full $p$-power order: the upper unitriangular matrices in $GL_N(\mathbb{F}_p)$. Every finite group sits inside such a matrix group, by permutation matrices, and the descent theorem carries a subgroup of the full order down to any subgroup.
+
+  Let $N = |G|$ and write $\mathbb{F}_p$ for the integers modulo $p$.
+
+  *Step 1: $G$ is a group of permutations.* By Cayley's theorem ([[grp.permutations.cayley]]), letting $G$ act on its own elements by left multiplication gives an injective homomorphism from $G$ to the symmetric group $S_N$, once the elements of $G$ are numbered $1, \dots, N$.
+
+  *Step 2: permutations are matrices.* For $\sigma \in S_N$ let $M_\sigma$ be the $N \times N$ matrix over $\mathbb{F}_p$ with $M_\sigma e_i = e_{\sigma(i)}$ for the standard basis vectors $e_1, \dots, e_N$. Then $M_\sigma M_\tau e_i = M_\sigma e_{\tau(i)} = e_{\sigma(\tau(i))} = M_{\sigma\tau} e_i$, so $M_\sigma M_\tau = M_{\sigma \tau}$. Also $M_{\mathrm{id}}$ is the identity matrix, so each $M_\sigma$ is invertible with inverse $M_{\sigma^{-1}}$. And $M_\sigma$ is the identity only if $\sigma(i) = i$ for every $i$. So $\sigma \mapsto M_\sigma$ is an injective homomorphism $S_N \to GL_N(\mathbb{F}_p)$. Composing with Step 1, $G$ is isomorphic to a subgroup $G^\ast$ of $GL_N(\mathbb{F}_p)$, and it is enough to find a subgroup of order $p^n$ in $G^\ast$.
+
+  *Step 3: a subgroup of the full $p$-power order in $GL_N(\mathbb{F}_p)$.* A matrix is invertible exactly when its columns form a basis of $\mathbb{F}_p^N$. Choose the columns in turn: the $(i+1)$-th may be any vector outside the span of the first $i$, which has $p^i$ elements, so there are $p^N - p^i$ choices. Hence ([[grp.linear.order-of-gl]])
+
+  $$|GL_N(\mathbb{F}_p)| = \prod_{i=0}^{N-1} (p^N - p^i) = p^{0 + 1 + \dots + (N-1)} \prod_{j=1}^{N} (p^j - 1) = p^{N(N-1)/2} \prod_{j=1}^{N} (p^j - 1) .$$
+
+  Each $p^j - 1$ with $j \ge 1$ leaves remainder $p - 1$ on division by $p$, so $p$ does not divide the product, and the full power of $p$ in $|GL_N(\mathbb{F}_p)|$ is $p^{N(N-1)/2}$. Now let $U = U_N(\mathbb{F}_p)$ be the group of upper unitriangular matrices, those with $1$ on the diagonal and $0$ below it ([[grp.linear.triangular-and-diagonal-groups]]). Such a matrix is determined by its $N(N-1)/2$ entries above the diagonal, and these may be any elements of $\mathbb{F}_p$; so $|U| = p^{N(N-1)/2}$.
+
+  *Step 4: descend.* By the descent theorem [[grp.sylow.sylow-descends-to-subgroup]], applied in the group $GL_N(\mathbb{F}_p)$ with $U$ in the place of $P$ and $G^\ast$ in the place of $H$, some conjugate $gUg^{-1}$ meets $G^\ast$ in a subgroup whose order is the full power of $p$ in $|G^\ast| = |G|$, that is, $p^n$. Its preimage in $G$ is a subgroup of order $p^n$. $\blacksquare$
+
+  The prime in $\mathbb{F}_p$ must be the prime $p$ of the theorem. Over a field with $q$ elements, $q$ a power of another prime, $U_N$ has order a power of that prime, and it does not supply a subgroup of the full $p$-power order ([[grp.sylow.false-unitriangular-for-other-primes]]).
+source:
+  path: lessons/groups/sylow/02-existence.md
+  first: 302
+  last: 332
+cited_uses:
+- atom: grp.linear.order-of-gl
+  citation: '[[grp.permutations.cayley]], [[grp.linear.order-of-gl]] (whose count is repeated in Step
+    3), [[grp.linear.triangular-and-diagonal-groups]], [[grp.sylow.sylow-descends-to-subgroup]]. Not the
+    existence theorem, and not [[grp.sylow.sylow-of-gl]]: Step 3 is the order count that unit starts from,
+    done here directly, so there is no circle.'
+- atom: grp.linear.triangular-and-diagonal-groups
+  citation: '[[grp.permutations.cayley]], [[grp.linear.order-of-gl]] (whose count is repeated in Step
+    3), [[grp.linear.triangular-and-diagonal-groups]], [[grp.sylow.sylow-descends-to-subgroup]]. Not the
+    existence theorem, and not [[grp.sylow.sylow-of-gl]]: Step 3 is the order count that unit starts from,
+    done here directly, so there is no circle.'
+- atom: grp.permutations.cayley
+  citation: '[[grp.permutations.cayley]], [[grp.linear.order-of-gl]] (whose count is repeated in Step
+    3), [[grp.linear.triangular-and-diagonal-groups]], [[grp.sylow.sylow-descends-to-subgroup]]. Not the
+    existence theorem, and not [[grp.sylow.sylow-of-gl]]: Step 3 is the order count that unit starts from,
+    done here directly, so there is no circle.'
+- atom: grp.sylow.sylow-descends-to-subgroup
+  citation: '[[grp.permutations.cayley]], [[grp.linear.order-of-gl]] (whose count is repeated in Step
+    3), [[grp.linear.triangular-and-diagonal-groups]], [[grp.sylow.sylow-descends-to-subgroup]]. Not the
+    existence theorem, and not [[grp.sylow.sylow-of-gl]]: Step 3 is the order count that unit starts from,
+    done here directly, so there is no circle.'
+- atom: grp.sylow.sylow-of-gl
+  citation: '[[grp.permutations.cayley]], [[grp.linear.order-of-gl]] (whose count is repeated in Step
+    3), [[grp.linear.triangular-and-diagonal-groups]], [[grp.sylow.sylow-descends-to-subgroup]]. Not the
+    existence theorem, and not [[grp.sylow.sylow-of-gl]]: Step 3 is the order count that unit starts from,
+    done here directly, so there is no circle.'
+legacy_target: grp.sylow.existence
+references:
+- grp.linear.order-of-gl
+- grp.linear.triangular-and-diagonal-groups
+- grp.permutations.cayley
+- grp.sylow.false-unitriangular-for-other-primes
+- grp.sylow.sylow-descends-to-subgroup
+- grp.sylow.sylow-of-gl
+annotations:
+  uses_note:
+  - '[[grp.permutations.cayley]], [[grp.linear.order-of-gl]] (whose count is repeated in Step 3), [[grp.linear.triangular-and-diagonal-groups]],
+    [[grp.sylow.sylow-descends-to-subgroup]]. Not the existence theorem, and not [[grp.sylow.sylow-of-gl]]:
+    Step 3 is the order count that unit starts from, done here directly, so there is no circle.'
+  packaging:
+  - 'Direct: embed, then descend.'
+relations:
+- relation: uses
+  target: grp.sylow.sylow-descends-to-subgroup
+  reason: All the group theory of the embedding proof is in the descent step from GL_N(F_p), where U_N(F_p)
+    has the full p-power order, to the image of G.

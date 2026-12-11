@@ -1,0 +1,22 @@
+id: grp.linear.projective-space-action
+kind: definition
+cluster: linear
+status: draft
+body: |-
+  **Definition and proposition (projective space and the action on its points).** Let $n \ge 2$. *Projective space* $P^{n-1}(F)$ is the set of one-dimensional subspaces of $F^n$, called *points*; $\langle v \rangle$ is the point spanned by a non-zero vector $v$ ([[grp.linear.kernel-on-lines]]). A subspace $W$ of $F^n$ of dimension $k \ge 1$ is identified with the set of points it contains (it is the union of them, so it is determined by that set). With this, a *line* of $P^{n-1}(F)$ is a subspace of dimension $2$, a *plane* one of dimension $3$, and a *hyperplane* one of dimension $n - 1$. Points are *collinear* if some line contains them all. A matrix $g \in GL_n(F)$ acts on points by $g \cdot \langle v \rangle = \langle gv \rangle$ and on subspaces by $g \cdot W = gW$.
+
+  1. *Incidence.* Two distinct points $\langle u \rangle, \langle v \rangle$ lie on exactly one line, $\langle u, v \rangle$. If $n = 3$, two distinct lines meet in exactly one point. Every $g \in GL_n(F)$ carries lines to lines and hyperplanes to hyperplanes, and a point $x$ lies on a subspace $W$ exactly when $g \cdot x$ lies on $g \cdot W$; so $g$ carries collinear points to collinear points and non-collinear points to non-collinear points.
+  2. *Kernels.* A matrix fixes every point exactly when it is scalar. So $PGL_n(F)$ acts faithfully on $P^{n-1}(F)$ by $gZ \cdot \langle v \rangle = \langle gv \rangle$, and so does its subgroup $PSL_n(F)$; the kernel of the action of $SL_n(F)$ is $Z(SL_n(F)) = \lbrace aI : a^n = 1 \rbrace$.
+  3. *Fixed points.* $g$ fixes the point $\langle v \rangle$ exactly when $v$ is an eigenvector of $g$. For $\lambda \in F^\ast$ let $E_\lambda(g) = \ker(g - \lambda I)$. The fixed points of $g$ are the points of the subspaces $E_\lambda(g)$, and no point lies in two of them.
+  4. *Counts over $\mathbb{F}_q$.* $P^{n-1}(\mathbb{F}_q)$ has $(q^n - 1)/(q - 1) = 1 + q + \dots + q^{n-1}$ points and as many hyperplanes; a subspace of dimension $k$ contains $(q^k - 1)/(q - 1)$ points, so each line has $q + 1$ points; the number of lines is $\binom{n}{2}_q = \frac{(q^n - 1)(q^{n-1} - 1)}{(q^2 - 1)(q - 1)}$; each point lies on $(q^{n-1} - 1)/(q - 1)$ lines. An element $g$ fixes exactly $\sum_{\lambda \in \mathbb{F}_q^\ast} (q^{d_\lambda} - 1)/(q - 1)$ points, where $d_\lambda = \dim E_\lambda(g)$.
+source:
+  path: lessons/groups/linear/07-projective-space.md
+  first: 148
+  last: 155
+references:
+- grp.linear.kernel-on-lines
+relations:
+- relation: uses
+  target: grp.linear.counting-subspaces
+  reason: The points of projective space are the lines of F_q^n, and the case k = 1 of the count gives
+    (q^n - 1)/(q - 1) of them.

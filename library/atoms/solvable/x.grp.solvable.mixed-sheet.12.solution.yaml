@@ -1,0 +1,35 @@
+id: x.grp.solvable.mixed-sheet.12.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  **Answer.** (a) Yes. (b) Yes. (c) No. (d) No.
+
+  (a) $S_3 \times S_3 > S_3 \times A_3 > A_3 \times A_3 > A_3 \times 1 > 1$. Each term is normal in $S_3 \times S_3$, being a product of normal subgroups of the factors, and the factors have orders $2, 2, 3, 3$, so they are cyclic.
+
+  (b) $\mathrm{Dic}_3 > \langle x, y^2 \rangle > \langle x \rangle > 1$. Here $y^2$ commutes with $x$ (conjugating twice by $y$ inverts $x$ twice), so $\langle x, y^2 \rangle$ is abelian of order $6$ and index $2$, hence normal; $\langle x \rangle$ is normal because $yxy^{-1} = x^{-1}$ and $x$ commutes with itself. The factors have orders $2, 2, 3$.
+
+  (c) Suppose $G = C_2 \times A_4$ had such a series $G = G_0 \ge \dots \ge G_k = 1$. Let $p : G \to A_4$ be the projection. Each $p(G_i)$ is normal in $A_4$, because $p$ is onto, and $x G_{i+1} \mapsto p(x) p(G_{i+1})$ is a well-defined map from $G_i/G_{i+1}$ onto $p(G_i)/p(G_{i+1})$, so the latter is cyclic. So $A_4$ would have such a series too. Its normal subgroups are $1$, $V_4$, $A_4$, and the last non-trivial term would be a non-trivial cyclic normal subgroup of $A_4$; neither $V_4$ nor $A_4$ is cyclic.
+
+  (d) Its normal subgroups are $1$, $\lbrace \pm I \rbrace$, $Q$ and the whole group, and the only possible start, $\lbrace \pm I \rbrace$, leads to a factor $Q/\lbrace \pm I \rbrace$ or $SL_2(\mathbb{F}_3)/\lbrace \pm I \rbrace$, neither cyclic ([[grp.solvable.eg-solvable-not-supersolvable-of-order-24]]).
+
+  All four groups are solvable; (c) and (d) are solvable and not supersolvable, and (c) shows that a direct factor $C_2$ does not help.
+source:
+  path: lessons/groups/solvable/10-mixed-sheet.md
+  first: 521
+  last: 549
+solves: x.grp.solvable.mixed-sheet.12
+techniques:
+- atom: tech.restrict-and-project-a-series
+  citation: '[[tech.restrict-and-project-a-series]] in (c).'
+references:
+- grp.solvable.eg-a4-not-supersolvable
+- grp.solvable.eg-dihedral-groups-supersolvable
+- grp.solvable.eg-solvable-not-supersolvable-of-order-24
+- tech.restrict-and-project-a-series
+- x.grp.solvable.mixed-sheet.22
+annotations:
+  technique_note:
+  - '[[tech.restrict-and-project-a-series]] in (c).'
+  related_uses:
+  - '[[grp.solvable.eg-a4-not-supersolvable]]; [[grp.solvable.eg-dihedral-groups-supersolvable]]; [[x.grp.solvable.mixed-sheet.22]].'

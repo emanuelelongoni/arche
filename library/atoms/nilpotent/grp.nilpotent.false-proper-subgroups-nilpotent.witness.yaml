@@ -1,0 +1,15 @@
+id: grp.nilpotent.false-proper-subgroups-nilpotent.witness
+kind: witness
+cluster: nilpotent
+status: draft
+body: |-
+  $S_3$. Its proper subgroups have orders $1$, $2$ and $3$, so are cyclic. Its normal subgroups are $\lbrace e \rbrace$, $A_3$ and $S_3$, so its proper quotients are $S_3/A_3 \cong C_2$ and the trivial group. All of these are abelian, and $S_3$ is not nilpotent.
+
+  *Where the argument fails.* Nilpotency lifts from $G/N$ to $G$ only when $N$ is central, or more generally lies in some $Z_i(G)$ ([[grp.nilpotent.central-quotient-criterion]], Exercise 3). Knowing the proper quotients supplies no such $N$, and $S_3$ has none. Finite groups all of whose proper subgroups are nilpotent and which are not nilpotent themselves have been described completely (they are called Schmidt groups); that description is not used or proved here.
+source:
+  path: lessons/groups/nilpotent/02-nilpotent-groups.md
+  first: 417
+  last: 425
+refutes: grp.nilpotent.false-proper-subgroups-nilpotent
+references:
+- grp.nilpotent.central-quotient-criterion

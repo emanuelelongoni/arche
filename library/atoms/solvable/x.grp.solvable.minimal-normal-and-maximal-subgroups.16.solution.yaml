@@ -1,0 +1,43 @@
+id: x.grp.solvable.minimal-normal-and-maximal-subgroups.16.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  **Answer.** The subgroup $Q_8$ of elements of order dividing $4$ (index $3$, normal) and the four cyclic subgroups $\langle -g \rangle$ of order $6$, one for each subgroup $\langle g \rangle$ of order $3$ (index $4$). Five in all.
+
+  *One involution.* If $A \in SL_2(\mathbb{F}_3)$ has $A^2 = I$ and $A \ne \pm I$, then $A$ is diagonalisable with eigenvalues $1$ and $-1$ (its minimal polynomial divides $t^2 - 1 = (t-1)(t+1)$ and is neither factor alone), so $\det A = -1$, a contradiction. So $-I$ is the only element of order $2$. Sorting all $24$ elements by order gives one of order $1$, one of order $2$, eight of order $3$, six of order $4$ and eight of order $6$ (if $g$ has order $3$, then $-g$ has order $6$, since $-I$ is central).
+
+  *$Z = \lbrace \pm I \rbrace$ lies in every maximal subgroup.* By [[grp.solvable.minimal-normal-elementary-abelian]] a minimal normal subgroup of the solvable group $SL_2(\mathbb{F}_3)$ is elementary abelian. A $2$-group of that kind consists of $I$ and elements of order $2$, so it is $Z$. A $3$-group of that kind would be a normal subgroup of order $3$ or $9$; $9$ does not divide $24$, and a normal subgroup of order $3$ would be a normal Sylow $3$-subgroup, hence the only one, while there are four ([[grp.sylow.normal-iff-unique]]). So $Z$ is the only minimal normal subgroup. A maximal subgroup $M$ not containing $Z$ would be a complement of $Z$ ([[grp.solvable.maximal-subgroup-complements-minimal-normal]]), of order $12$, with $M \cap Z = 1$; but $|M|$ is even, so $M$ contains an element of order $2$ ([[grp.actions.cauchy]]), which is $-I \in Z$. So every maximal subgroup contains $Z$.
+
+  *There is no subgroup of order $12$.* Such an $H$ has index $2$, so it is normal, $SL_2(\mathbb{F}_3)/H$ has order $2$, and $H$ contains $g^2$ for every $g$. Every element $g$ of order $3$ is a square, $g = (g^2)^2$, so $H$ contains the eight elements of order $3$. It contains $-I = i^2$, where $i$ is any element of order $4$. So it contains the eight products $-g$ with $g$ of order $3$, which have order $6$. With $I$ that is $1 + 1 + 8 + 8 = 18 > 12$ elements, a contradiction.
+
+  *The list.* A maximal subgroup contains $Z$ and has order $2$, $4$, $6$, $8$ or $12$; order $12$ is impossible. $Q_8$, the unique Sylow $2$-subgroup, has prime index $3$ and is maximal. A subgroup of order $6$ containing $Z$ contains an element $g$ of order $3$ and $-I$, so it is $\langle -g \rangle$, cyclic; its only possible overgroups have order $12$ or $24$, so it is maximal; there are four, one for each of the four subgroups of order $3$. Subgroups of order $2$ or $4$ lie in $Q_8$, which contains every element of order $1$, $2$ or $4$.
+
+  *Comparison.* Modulo $Z$ the list becomes the maximal subgroups of $SL_2(\mathbb{F}_3)/Z$, a group of order $12$: one of index $3$ and four of index $4$, exactly as for $A_4$ ([[grp.solvable.false-maximal-subgroup-has-prime-index]]). The indices $3$ and $4$ are the orders of the chief factors $SL_2(\mathbb{F}_3)/Q_8$ and $Q_8/Z$; the chief factor $Z$ of order $2$ is the index of no maximal subgroup, because $Z$ lies in all of them.
+source:
+  path: lessons/groups/solvable/06-minimal-normal-and-maximal-subgroups.md
+  first: 839
+  last: 862
+solves: x.grp.solvable.minimal-normal-and-maximal-subgroups.16
+techniques:
+- atom: tech.count-elements-by-order
+  citation: '[[tech.count-elements-by-order]], [[tech.supplement-a-maximal-subgroup]], [[tech.lift-from-a-quotient]].'
+- atom: tech.lift-from-a-quotient
+  citation: '[[tech.count-elements-by-order]], [[tech.supplement-a-maximal-subgroup]], [[tech.lift-from-a-quotient]].'
+- atom: tech.supplement-a-maximal-subgroup
+  citation: '[[tech.count-elements-by-order]], [[tech.supplement-a-maximal-subgroup]], [[tech.lift-from-a-quotient]].'
+references:
+- grp.actions.cauchy
+- grp.solvable.eg-sl2-f3-from-q8-and-c3
+- grp.solvable.false-maximal-subgroup-has-prime-index
+- grp.solvable.maximal-subgroup-complements-minimal-normal
+- grp.solvable.minimal-normal-elementary-abelian
+- grp.sylow.normal-iff-unique
+- tech.count-elements-by-order
+- tech.lift-from-a-quotient
+- tech.supplement-a-maximal-subgroup
+annotations:
+  technique_note:
+  - '[[tech.count-elements-by-order]], [[tech.supplement-a-maximal-subgroup]], [[tech.lift-from-a-quotient]].'
+  related_uses:
+  - Exercise 12, part (c); Exercise 18; [[grp.solvable.eg-sl2-f3-from-q8-and-c3]].

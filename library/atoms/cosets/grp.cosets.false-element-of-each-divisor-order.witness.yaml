@@ -1,0 +1,16 @@
+id: grp.cosets.false-element-of-each-divisor-order.witness
+kind: witness
+cluster: cosets
+status: draft
+body: |-
+  The Klein four-group $V_4$, here realised as $V = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$. It has order $4$ and every element other than $e$ has order $2$; no element has order $4$. The same group shows that the word "prime" cannot be dropped from [[grp.cosets.prime-order-cyclic]]: $V$ has order $4$ and is not cyclic.
+
+  *Where the argument fails.* An element of order $|G|$ would generate $G$, so it exists only when $G$ is cyclic. For a prime divisor $p$ of $|G|$ an element of order $p$ always exists ([[grp.actions.cauchy]]), but that needs a further idea.
+source:
+  path: lessons/groups/cosets/02-lagrange.md
+  first: 296
+  last: 304
+refutes: grp.cosets.false-element-of-each-divisor-order
+references:
+- grp.actions.cauchy
+- grp.cosets.prime-order-cyclic

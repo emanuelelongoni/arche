@@ -1,0 +1,24 @@
+id: x.grp.order.subgroup-lattice.08
+kind: problem
+cluster: order
+status: draft
+body: |-
+  The lines below, put in the right order, prove: *for every family $(N_i)_{i \in I}$ of normal subgroups of a group $G$, the intersection $M = \bigcap_i N_i$ (taken to be $G$ if $I$ is empty) and the join $J = \bigvee_i N_i$ are normal.* Two lines do not belong. Give the order of the others.
+
+  - A. Let $g \in G$, and let $c_g(x) = g x g^{-1}$; $c_g$ is a homomorphism from $G$ to itself.
+  - B. If $x \in M$, then for each $i$, $c_g(x) \in N_i$ because $N_i$ is normal; so $c_g(M) \subseteq M$.
+  - C. Let $S = \bigcup_i N_i$, so that $J = \langle S \rangle$.
+  - D. For $x \in S$, say $x \in N_i$, $c_g(x) \in N_i \subseteq S$; so $c_g(S) \subseteq S \subseteq J$.
+  - E. The preimage $c_g^{-1}(J)$ is a subgroup of $G$, and by D it contains $S$; so it contains $J$, which says $c_g(J) \subseteq J$.
+  - F. For normal $M_1, M_2$, $g m_1 m_2 g^{-1} = (g m_1 g^{-1})(g m_2 g^{-1}) \in M_1 M_2$, so $M_1 M_2$ is normal; by induction every join of finitely many normal subgroups is normal.
+  - G. $S$ is a normal subgroup, being a union of normal subgroups.
+  - H. As $g$ was arbitrary, $M$ and $J$ are normal.
+source:
+  path: lessons/groups/order/11-subgroup-lattice.md
+  first: 797
+  last: 821
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

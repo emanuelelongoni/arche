@@ -1,0 +1,29 @@
+id: x.grp.classification.list-up-to-15.11.solution
+kind: solution
+cluster: classification
+status: draft
+body: '**Answer.** Step (5). The element $(0, 1)$ also has order $2$: $x$ may be $0$ as long as $y$ is
+  not. An element $(x, y)$ has order $2$ when it is not the identity and both $x$ and $y$ have order dividing
+  $2$, so the elements of order $2$ are $(3, 0)$, $(0, 1)$ and $(3, 1)$: three of them. So $C_6 \times
+  C_2$ also has three elements of order $2$, step (7) does not follow, and the claim is false: $C_6 \times
+  C_2$ is a counterexample. The right identification needs one more datum, for instance whether $G$ has
+  an element of order $6$ (as $C_6 \times C_2$ does and $A_4$ does not).'
+source:
+  path: lessons/groups/classification/07-list-up-to-15.md
+  first: 635
+  last: 658
+solves: x.grp.classification.list-up-to-15.11
+techniques:
+- atom: tech.count-elements-by-order
+  citation: '[[tech.count-elements-by-order]]: the flaw is found by recounting the elements of order $2$
+    in a direct product.'
+references:
+- grp.classification.eg-recognise-from-order-statistics
+- grp.classification.false-involutions-complete-on-order-8
+- tech.count-elements-by-order
+annotations:
+  technique_note:
+  - '[[tech.count-elements-by-order]]: the flaw is found by recounting the elements of order $2$ in a
+    direct product.'
+  related_uses:
+  - '[[grp.classification.eg-recognise-from-order-statistics]]; [[grp.classification.false-involutions-complete-on-order-8]].'

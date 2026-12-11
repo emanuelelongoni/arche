@@ -1,0 +1,46 @@
+id: grp.free.nielsen-schreier.proof-nielsen-reduction
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof C, in outline only, for finitely generated subgroups: Nielsen's method.**
+
+  > **Stated, not proved.** Two steps of this unit, marked (Q1) and (Q2), are quoted. They are theorems of Nielsen that are not proved in this library. The other steps are proved. Nothing else in the lesson depends on this unit.
+
+  *Idea.* Change a finite generating list a little at a time, without changing the subgroup it generates, until products of its members cancel so little that a non-empty reduced product cannot be trivial.
+
+  Let $U = (u_1, \dots, u_m)$ be a finite list of elements of $F$. The *Nielsen moves* are: replace some $u_i$ by $u_i^{-1}$; replace some $u_i$ by $u_i u_j$ or by $u_j u_i$, where $j \ne i$; delete some $u_i$ that equals $e$.
+
+  *Proved: a move does not change the subgroup generated.* The new list lies in $\langle U \rangle$, and the old $u_i$ is recovered as $(u_i^{-1})^{-1}$, as $(u_i u_j) u_j^{-1}$ or as $u_j^{-1}(u_j u_i)$.
+
+  *Proved: a move of the first two kinds carries a free basis to a free basis.* Let $U$ be a list of $m$ different elements forming a free basis of $\langle U \rangle$, and let $\varphi \colon F(x_1, \dots, x_m) \to \langle U \rangle$ be the isomorphism with $x_i \mapsto u_i$. The endomorphism $\alpha$ of $F(x_1, \dots, x_m)$ that sends $x_i$ to $x_i x_j$ and fixes the other symbols has the inverse sending $x_i$ to $x_i x_j^{-1}$ (both composites fix every symbol, so they are the identity). So $\varphi \circ \alpha$ is an isomorphism, and it sends the symbols to the members of the new list; by [[grp.free.basis-criterion]] the new list is a free basis. The other moves are handled in the same way.
+
+  Call a list $V$ *Nielsen reduced* if, writing $V^{\pm}$ for the set of its members and their inverses: the entries are distinct, none is the inverse of another, and none is $e$; $\ell(vw) \ge \ell(v)$ and $\ell(vw) \ge \ell(w)$ for all $v, w \in V^{\pm}$ with $vw \ne e$; and $\ell(uvw) > \ell(u) - \ell(v) + \ell(w)$ for all $u, v, w \in V^{\pm}$ with $uv \ne e$ and $vw \ne e$.
+
+  *(Q1), quoted.* Every finite list can be carried by finitely many Nielsen moves to a Nielsen reduced list.
+
+  *(Q2), quoted.* If $V$ is Nielsen reduced, then every product of $n \ge 1$ members of $V^{\pm}$ in which no member is followed by its inverse has length at least $n$; so $V$ is a free basis of $\langle V \rangle$.
+
+  Granting (Q1) and (Q2): a finitely generated subgroup $\langle U \rangle$ equals $\langle V \rangle$ for a Nielsen reduced $V$, and is free on $V$.
+
+  *What exactly is missing.* Moves that shorten the total length $\ell(u_1) + \dots + \ell(u_m)$ can be made only finitely often, after allowing inversions before a multiplication. Repeated entries, up to inversion, may be removed by turning one into $e$ and deleting it. If no shortening multiplication is possible after that, products of different entries satisfy the length inequalities. Products of an entry with itself satisfy them as well: writing its reduced word as $tct^{-1}$ with $c$ cyclically reduced gives $\ell((tct^{-1})^2)=2\ell(t)+2\ell(c)$. The third condition does not follow: it can fail when exactly half of $v$ cancels into $u$ and the other half into $w$, and to remove such cases one must also make moves that keep the total length the same, chosen by means of an order on words, and prove that this process stops. That argument, and the proof of (Q2), are what is quoted. In particular the short version of the method, "shorten as long as possible; a list that cannot be shortened is a basis", is false: [[grp.free.false-unshortenable-set-is-a-basis]] gives a witness. A complete method for finitely generated subgroups, by folding a labelled graph, belongs with [[grp.free.coset-graph]] in the next lesson.
+source:
+  path: lessons/groups/free/13-nielsen-schreier.md
+  first: 464
+  last: 492
+cited_uses:
+- atom: grp.free.basis-criterion
+  citation: '[[grp.free.basis-criterion]]; [[grp.free.maps-between-free-groups]]; two quoted theorems.'
+- atom: grp.free.maps-between-free-groups
+  citation: '[[grp.free.basis-criterion]]; [[grp.free.maps-between-free-groups]]; two quoted theorems.'
+legacy_target: grp.free.nielsen-schreier
+references:
+- grp.free.basis-criterion
+- grp.free.coset-graph
+- grp.free.false-unshortenable-set-is-a-basis
+- grp.free.maps-between-free-groups
+annotations:
+  uses_note:
+  - '[[grp.free.basis-criterion]]; [[grp.free.maps-between-free-groups]]; two quoted theorems.'
+  packaging:
+  - An outline.

@@ -1,0 +1,29 @@
+id: grp.zoo.a4
+kind: definition
+cluster: zoo
+status: draft
+body: |-
+  **Definition and data sheet ($A_4$).** The *alternating group* $A_4$ is the set of even permutations of four points, under composition. It is the kernel of the sign homomorphism $S_4 \to \lbrace 1, -1 \rbrace$, so it is a normal subgroup of $S_4$ of index 2 and order 12 ([[grp.permutations.alternating-group]]). Its elements are listed in Case 1 above. The facts below are proved in the units that follow.
+
+  | Property | Value |
+  |---|---|
+  | order | 12 |
+  | elements by order | one of order 1, three of order 2, eight of order 3 |
+  | exponent | 6, with no element of order 6 |
+  | conjugacy classes | sizes 1, 3, 4, 4; class equation $12 = 1 + 3 + 4 + 4$ |
+  | centre | trivial |
+  | subgroups | ten: $1$, three of order 2, four of order 3, $V$, $A_4$ |
+  | normal subgroups | $1$, $V$, $A_4$ |
+  | derived subgroup and abelianisation | $V$, and $A_4 / V \cong C_3$ |
+  | structure | $V$ extended by $C_3$: a semidirect product $V \rtimes C_3$ |
+  | automorphism group | $S_4$, with $\mathrm{Inn}(A_4) \cong A_4$ of index 2 |
+  | models | even permutations of 4 points; rotations of a regular tetrahedron; $\mathrm{PSL}_2(\mathbb F_3)$ |
+
+  The subgroup $V$ is a Klein four-group ([[grp.zoo.v4]]): it is abelian and the product of any two distinct elements among $a, b, c$ is the third. For each point $i$, the set $P_i$ is the stabiliser of $i$ in $A_4$, a subgroup; it consists of $e$ and the two 3-cycles that fix $i$, so it has order 3. For example $P_4 = \lbrace e, x, x^2 \rbrace$ with $x = (1\,2\,3)$.
+source:
+  path: lessons/groups/zoo/09-alternating-group-a4.md
+  first: 144
+  last: 162
+references:
+- grp.permutations.alternating-group
+- grp.zoo.v4

@@ -1,0 +1,24 @@
+id: x.grp.free.words-and-relations.04.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  **Answer.** False.
+
+  Suppose $G = \langle a, b \rangle$ is such a group. Since $a = b^2$, $G = \langle b \rangle$, and the order of $b$ divides $3$. If $\lvert b \rvert = 3$, then $\lvert a \rvert = \lvert b^2 \rvert = 3 / \gcd(3, 2) = 3$ ([[grp.foundations.order-of-power]]); but $a^2 = e$ makes the order of $a$ divide $2$. So $\lvert b \rvert = 1$, $b = e$, $a = b^2 = e$, and $G$ is trivial, not of order $6$. In the language of templates, $[\, a, b \mid \lvert G \rvert = 6,\ a^2 = e,\ b^3 = e,\ a = b^2 \,]$ is inconsistent.
+source:
+  path: lessons/groups/free/01-words-and-relations.md
+  first: 606
+  last: 621
+solves: x.grp.free.words-and-relations.04
+techniques: []
+references:
+- grp.foundations.order-of-power
+- grp.free.eg-collapsing-templates
+annotations:
+  technique_note:
+  - None from the registry. The solution computes the order of a power and compares it with the order
+    a relation allows.
+  related_uses:
+  - The same template without $\lvert G \rvert = 6$ is shown to be trivial by algebra alone in [[grp.free.eg-collapsing-templates]].
+    The order of a power, from [[grp.foundations.order-of-power]], is used again in Exercise 7.

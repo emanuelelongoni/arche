@@ -1,0 +1,16 @@
+id: grp.foundations.eg-element-of-order-12-from-orders-4-and-6
+kind: example
+cluster: foundations
+status: draft
+body: |-
+  **Example (building an element of order $\operatorname{lcm}(m, n)$).** *Orders $4$ and $6$.* Let $a, b$ commute with $|a| = 4$ and $|b| = 6$. The prime $2$ occurs to the power $2$ in $4$ and $1$ in $6$, so it goes to $m$; the prime $3$ occurs in $6$ only, so it goes to $n$. Hence $m' = 4$, $n' = 3$, and the theorem [[grp.foundations.element-of-lcm-order]] gives the element $a^{4/4} b^{6/3} = a b^2$, of order $12$. In $\mathbb{Z}/12$ with $a = 3$ and $b = 2$ this is $3 + 2 \cdot 2 = 7$, of order $12$.
+
+  For these two orders the construction was not needed: $ab$ itself has order $12$ whenever $a, b$ commute with orders $4$ and $6$ (in the instance, $3 + 2 = 5$ has order $12$). The reason is that no prime occurs to the same positive power in $4$ and in $6$ (Exercise 20).
+
+  *Orders $6$ and $10$.* Now the prime $2$ occurs to the power $1$ in both. The tie gives $2$ to $m$: $m' = 6$, $n' = 5$, and the element is $a^{6/6} b^{10/5} = a b^2$, of order $30$. Here the construction is needed. In $\mathbb{Z}/30$ take $a = 5$, of order $6$, and $b = 3$, of order $10$. Then $a + b = 8$ has order $15$, not $30$, while $a + 2b = 11$ has order $30$.
+source:
+  path: lessons/groups/foundations/13-coprime-orders.md
+  first: 453
+  last: 459
+references:
+- grp.foundations.element-of-lcm-order

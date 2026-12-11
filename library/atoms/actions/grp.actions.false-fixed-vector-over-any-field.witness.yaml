@@ -1,0 +1,16 @@
+id: grp.actions.false-fixed-vector-over-any-field.witness
+kind: witness
+cluster: actions
+status: draft
+body: |-
+  The group $\lbrace 1, -1 \rbrace$ of order $2$ acting on the line $\mathbb{F}_3$ by multiplication. A fixed vector satisfies $-x = x$, so $2x = 0$ and $x = 0$, since $2$ is invertible in $\mathbb{F}_3$. The same group acting on $\mathbb{R}$ fixes only $0$ as well.
+
+  *Where the argument fails.* The proof over $\mathbb{F}_p$ uses that the space has $p^d$ elements, a multiple of the prime that divides the order of the group. Over $\mathbb{F}_3$ the space has $3$ elements, and the congruence modulo $2$ only says the number of fixed vectors is odd, which $1$ is. Over $\mathbb{R}$ the set is infinite and the congruence does not apply at all.
+
+  Dropping the hypothesis that $X$ is finite leaves nothing to state: the congruence compares sizes of finite sets.
+source:
+  path: lessons/groups/actions/08-fixed-point-congruence.md
+  first: 338
+  last: 348
+refutes: grp.actions.false-fixed-vector-over-any-field
+references: []

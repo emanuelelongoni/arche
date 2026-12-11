@@ -1,0 +1,53 @@
+id: x.grp.products.semidirect-isomorphism-criterion.19.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  (ii) $\Rightarrow$ (i) is part 1 of [[grp.products.inner-action-gives-direct-product]]: $K = \lbrace (t(h)^{-1}, h) \rbrace$ is a normal complement.
+
+  (i) $\Rightarrow$ (ii). Let $K$ be a complement of $\widehat{N}$ that is normal in $G$. Then $\widehat{N}$ and $K$ are normal subgroups with trivial intersection, so every element of $K$ commutes with every element of $\widehat{N}$ ([[grp.products.normal-trivial-intersection-commute]]).
+
+  A complement contains exactly one element of each coset of $\widehat{N}$ ([[grp.products.complement]]), and the coset of $(e, h)$ is $\lbrace (n, h) : n \in N \rbrace$. So for each $h \in H$ there is exactly one $d(h) \in N$ with $(d(h), h) \in K$, and $K = \lbrace (d(h), h) : h \in H \rbrace$.
+
+  *$K$ commutes with $\widehat{N}$.* For $n \in N$: $(d(h), h)(n, e) = (d(h)\varphi_h(n), h)$ and $(n, e)(d(h), h) = (n\, d(h), h)$. These are equal, so $d(h)\, \varphi_h(n) = n\, d(h)$, that is
+
+  $$\varphi_h(n) = d(h)^{-1}\, n\, d(h) \qquad\text{for all } n \in N,\ h \in H .$$
+
+  Put $t(h) = d(h)^{-1}$. Then $\varphi_h = c_{t(h)}$.
+
+  *$t$ is a homomorphism.* $K$ is a subgroup, so $(d(h), h)(d(k), k) = (d(h)\, \varphi_h(d(k)), hk)$ lies in $K$, and by uniqueness of the element of $K$ with second coordinate $hk$,
+
+  $$d(hk) = d(h)\, \varphi_h(d(k)) = d(h)\, d(h)^{-1}\, d(k)\, d(h) = d(k)\, d(h) .$$
+
+  Taking inverses, $t(hk) = d(hk)^{-1} = d(h)^{-1} d(k)^{-1} = t(h)\, t(k)$. $\blacksquare$
+
+  So "$\widehat{N}$ is a direct factor of $G$" ([[grp.products.retraction-gives-direct-factor]]) is the same as "the action is conjugation by a homomorphism into $N$". This is stronger than "$G \cong N \times H$ by some isomorphism", which does not require the isomorphism to respect $\widehat{N}$.
+source:
+  path: lessons/groups/products/12-semidirect-isomorphism-criterion.md
+  first: 1023
+  last: 1057
+solves: x.grp.products.semidirect-isomorphism-criterion.19
+techniques:
+- atom: tech.shear-the-complement
+  citation: '[[tech.trap-a-commutator-in-two-normal-subgroups]] (through the cited theorem); [[tech.shear-the-complement]],
+    read backwards: every normal complement is a sheared copy of $\widehat{H}$.'
+- atom: tech.trap-a-commutator-in-two-normal-subgroups
+  citation: '[[tech.trap-a-commutator-in-two-normal-subgroups]] (through the cited theorem); [[tech.shear-the-complement]],
+    read backwards: every normal complement is a sheared copy of $\widehat{H}$.'
+references:
+- grp.products.complement
+- grp.products.complements-and-crossed-homomorphisms
+- grp.products.holomorph-of-complete-group
+- grp.products.inner-action-gives-direct-product
+- grp.products.normal-trivial-intersection-commute
+- grp.products.retraction-gives-direct-factor
+- tech.shear-the-complement
+- tech.trap-a-commutator-in-two-normal-subgroups
+annotations:
+  technique_note:
+  - '[[tech.trap-a-commutator-in-two-normal-subgroups]] (through the cited theorem); [[tech.shear-the-complement]],
+    read backwards: every normal complement is a sheared copy of $\widehat{H}$.'
+  related_uses:
+  - The map $d$ is a crossed homomorphism, and $K = H_d$ in the notation of [[grp.products.complements-and-crossed-homomorphisms]];
+    the equivalence of direct factors, retractions and normal complements is [[grp.products.retraction-gives-direct-factor]];
+    a complete normal subgroup always satisfies (ii), which is [[grp.products.holomorph-of-complete-group]].

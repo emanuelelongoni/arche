@@ -1,0 +1,21 @@
+id: grp.classification.eg-why-powers-of-two
+kind: example
+cluster: classification
+status: draft
+body: |-
+  **Example (why orders divisible by a high power of 2 carry so many groups in the census).**
+
+  *What the table says.* The search of the script gives $\operatorname{gnu}(n)$ for every $n \le 52$, and adding them up to $50$ gives $257$ groups of order at most $50$. Of these, $14 + 51 + 52 = 117$ have order $16$, $32$ or $48$, the orders up to $50$ divisible by $16$: almost half. The orders divisible by $8$ ($8, 16, 24, 32, 40, 48$) carry $5 + 14 + 15 + 51 + 14 + 52 = 151$, more than half. At the other end, every one of the $15$ primes up to $50$ carries a single group.
+
+  *Why, in outline.* A group of order $p^k$ has a non-trivial centre ([[grp.pgroups.centre-nontrivial]]), so it has a central subgroup $Z$ of order $p$, and $G/Z$ has order $p^{k-1}$. Run backwards: every group of order $p^k$ is obtained from one of order $p^{k-1}$ by adding a central subgroup of order $p$, and there are in general several ways to add it, which depend on more and more data as $k$ grows. This explains the abundance of prime-power groups, not by itself the proportions at mixed orders. Exercise 15 builds a large family of groups of order $2^k$ in this way and counts it.
+
+  *The known growth rate, reported and not proved here.* For a fixed prime $p$, the lower bound of Higman and the upper bound of Sims together give $p^{(2/27) k^3 + O(k^{8/3})}$ as $k$ grows. The asymptotic is cited, not proved here; Exercise 15 proves a lower bound with the leading cubic term for $p=2$. The number of abelian groups of order $p^k$, by contrast, is the number of ways of writing $k$ as a sum, which grows more slowly than any $c^k$ with $c > 1$. So almost all groups of order $p^k$ are non-abelian, and $\log_p\operatorname{gnu}(p^k)$ grows cubically in $k$. The census reported in [[grp.classification.eg-census-of-small-groups]] shows the concentration at another cutoff: more than $99$ per cent of the groups of order at most $2000$ have order $1024 = 2^{10}$.
+
+  This unit is marked `none` because of the reported growth rate and the heuristic; the script asserts its sums.
+source:
+  path: lessons/groups/classification/10-orders-16-to-31-and-counting.md
+  first: 445
+  last: 455
+references:
+- grp.classification.eg-census-of-small-groups
+- grp.pgroups.centre-nontrivial

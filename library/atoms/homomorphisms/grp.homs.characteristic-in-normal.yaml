@@ -1,0 +1,21 @@
+id: grp.homs.characteristic-in-normal
+kind: statement
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proposition (characteristic in normal is normal).** If $H$ is characteristic in $K$ and $K$ is normal in $G$, then $H$ is normal in $G$.
+
+  The conclusion is "normal", not "characteristic" ([[grp.homs.false-characteristic-through-normal]]), and the hypothesis "characteristic in $K$" cannot be weakened to "normal in $K$" ([[grp.homs.false-normality-transitive]]), even when $K$ is characteristic in $G$ ([[grp.homs.false-normal-in-characteristic]]).
+source:
+  path: lessons/groups/homomorphisms/11-characteristic-subgroups.md
+  first: 211
+  last: 215
+references:
+- grp.homs.false-characteristic-through-normal
+- grp.homs.false-normal-in-characteristic
+- grp.homs.false-normality-transitive
+relations:
+- relation: same-idea-as
+  target: grp.homs.characteristic-transitive
+  reason: Both restrict to the middle subgroup an automorphism that carries it onto itself; they differ
+    only in whether that automorphism is a conjugation or any automorphism.

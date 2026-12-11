@@ -1,0 +1,18 @@
+id: grp.solvable.eg-dihedral-groups-supersolvable
+kind: example
+cluster: solvable
+status: draft
+body: |-
+  **Example: every dihedral group is supersolvable.** Let $D_n = \langle r, s \rangle$ with $r$ of order $n$, $s$ of order $2$ and $srs^{-1} = r^{-1}$, of order $2n$. The rotation subgroup $R = \langle r \rangle$ has index $2$, so it is normal, and $D_n \ge R \ge 1$ is a normal series with factors $C_2$ and $C_n$, both cyclic. So $D_n$ is supersolvable.
+
+  Every subgroup of $R$ is even normal in $D_n$: a subgroup of the cyclic group $R$ is $\langle r^m \rangle$ for some $m$, it is normalised by $r$, which commutes with it, and by $s$, since $s r^m s^{-1} = r^{-m}$. So any chain of subgroups of $R$ with prime steps, followed by the step from $R$ to $D_n$, is a chief series; its factor orders are the prime factors of $n$, with multiplicity, and then $2$ at the top.
+
+  *The tower.* Let $q$ be the largest prime dividing $2n$. If $n$ is a power of $2$, $D_n$ is a $2$-group and its Sylow $2$-subgroup is $D_n$ itself. Otherwise $q$ is odd and divides $n$; the Sylow $q$-subgroup is the unique subgroup of $R$ of order the full power of $q$ dividing $n$, a subgroup of $R$ and so normal, as the theorem says.
+
+  *The smallest prime.* In $D_3 = S_3$ the Sylow $2$-subgroups are $\langle s \rangle$, $\langle rs \rangle$ and $\langle r^2 s \rangle$, three of them, so none is normal. Only the Sylow subgroup for the largest prime is forced to be normal ([[grp.solvable.false-sylow-for-smallest-prime-is-normal]]).
+source:
+  path: lessons/groups/solvable/09-supersolvable-groups.md
+  first: 448
+  last: 456
+references:
+- grp.solvable.false-sylow-for-smallest-prime-is-normal

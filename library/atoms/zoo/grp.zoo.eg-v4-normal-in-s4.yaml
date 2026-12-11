@@ -1,0 +1,21 @@
+id: grp.zoo.eg-v4-normal-in-s4
+kind: example
+cluster: zoo
+status: draft
+body: '**Example ($V_4$ as a normal subgroup of $S_4$).** The copy $K = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4),
+  (1\,4)(2\,3) \rbrace$ of [[grp.zoo.v4-realisations]] is normal in $S_4$: two permutations are conjugate
+  in $S_4$ exactly when they have the same cycle type ([[grp.permutations.conjugacy-is-cycle-type]]),
+  so a conjugate of a double transposition is a double transposition, and $K$ contains all three of them.
+  All elements of $K$ are even, so $K$ is also a normal subgroup of $A_4$ ([[grp.zoo.a4]]). Inside $K$
+  every subgroup is normal, because $K$ is abelian; but a subgroup of order $2$ of $K$, such as $\lbrace
+  e, (1\,2)(3\,4) \rbrace$, is not normal in $S_4$, since conjugating by $(2\,3)$ sends $(1\,2)(3\,4)$
+  to $(1\,3)(2\,4)$. So $\lbrace e, (1\,2)(3\,4) \rbrace \trianglelefteq K \trianglelefteq S_4$ while
+  $\lbrace e, (1\,2)(3\,4) \rbrace$ is not normal in $S_4$: normality is not transitive.'
+source:
+  path: lessons/groups/zoo/02-klein-four-and-elementary-abelian.md
+  first: 438
+  last: 440
+references:
+- grp.permutations.conjugacy-is-cycle-type
+- grp.zoo.a4
+- grp.zoo.v4-realisations

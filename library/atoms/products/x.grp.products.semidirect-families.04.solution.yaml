@@ -1,0 +1,37 @@
+id: x.grp.products.semidirect-families.04.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** If $n$ is odd: $Z(D_n) = \lbrace e \rbrace$; the classes are $\lbrace e \rbrace$, the $(n-1)/2$ pairs $\lbrace r^i, r^{-i} \rbrace$, and the set of all $n$ elements $r^i s$; there are $(n + 3)/2$ classes. If $n$ is even: $Z(D_n) = \lbrace e, r^{n/2} \rbrace$; the classes are $\lbrace e \rbrace$, $\lbrace r^{n/2} \rbrace$, the $(n-2)/2$ pairs $\lbrace r^i, r^{-i} \rbrace$ with $r^i \ne r^{-i}$, the $n/2$ elements $r^i s$ with $i$ even, and the $n/2$ elements $r^i s$ with $i$ odd; there are $n/2 + 3$ classes. $D_5$: $10 = 1 + 2 + 2 + 5$. $D_6$: $12 = 1 + 1 + 2 + 2 + 3 + 3$.
+
+  Use $D_n \cong \operatorname{Dih}(A)$ with $A = \langle r \rangle$ ([[grp.products.dihedral-as-semidirect]]) and the theorem [[grp.products.generalised-dihedral]].
+
+  *Centre.* Since $n \ge 3$, $r^2 \ne e$, so by part 3 the centre is $A[2]$, the set of $r^i$ with $r^{2i} = e$, that is, with $n$ dividing $2i$. For $n$ odd this forces $n \mid i$: the centre is trivial. For $n$ even it says $(n/2) \mid i$: the centre is $\lbrace e, r^{n/2} \rbrace$.
+
+  *Classes inside $\langle r \rangle$.* Conjugation by a power of $r$ fixes $r^i$, and conjugation by any element outside $\langle r \rangle$ sends $r^i$ to $r^{-i}$ (part 1). So the class of $r^i$ is $\lbrace r^i, r^{-i} \rbrace$, which has one element when $r^i$ is central and two otherwise. For $n$ odd the $n - 1$ rotations other than $e$ form $(n-1)/2$ pairs. For $n$ even the $n - 2$ rotations other than $e$ and $r^{n/2}$ form $(n-2)/2$ pairs.
+
+  *Classes outside $\langle r \rangle$.* By part 4 the class of $r^i s$ is the set of $r^{i} c\, s$ with $c \in A^2 = \langle r^2 \rangle$, and there are $[A : A^2]$ classes. If $n$ is odd, $r^2$ generates $\langle r \rangle$, so there is one class, of all $n$ reflections. If $n$ is even, $\langle r^2 \rangle$ has index $2$, and there are two classes of $n/2$ elements, sorted by the parity of $i$.
+
+  *Counting.* $n$ odd: $1 + (n-1)/2 + 1 = (n+3)/2$. $n$ even: $2 + (n-2)/2 + 2 = n/2 + 3$.
+
+  For a regular polygon with an even number of sides the two classes of reflections are the reflections in lines through two corners and the reflections in lines through two midpoints of sides; with an odd number of sides every axis passes through one corner and one midpoint.
+source:
+  path: lessons/groups/products/10-semidirect-families.md
+  first: 776
+  last: 801
+solves: x.grp.products.semidirect-families.04
+techniques: []
+references:
+- grp.products.dihedral-as-semidirect
+- grp.products.false-complements-conjugate
+- grp.products.generalised-dihedral
+- grp.zoo.dn-centre
+- grp.zoo.dn-conjugacy-classes
+annotations:
+  technique_note:
+  - None from the registry. The centre and the classes are read off from the theorem on generalised dihedral
+    groups.
+  related_uses:
+  - '[[grp.zoo.dn-centre]] and [[grp.zoo.dn-conjugacy-classes]] reach the same lists from the normal form.
+    The two classes of complements of $\langle r \rangle$ for even $n$ are an instance of [[grp.products.false-complements-conjugate]].'

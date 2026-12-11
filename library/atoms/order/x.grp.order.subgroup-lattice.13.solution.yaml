@@ -1,0 +1,38 @@
+id: x.grp.order.subgroup-lattice.13.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  Let $\alpha$ be an automorphism of $G$. The map $\alpha_\ast \colon H \mapsto \alpha(H)$ is an automorphism of the poset $\operatorname{Sub}(G)$ ([[grp.order.maps-induced-on-subgroups]], statement 4), with inverse $(\alpha^{-1})_\ast$.
+
+  *$\Phi(G)$.* A maximal subgroup is a subgroup covered by the greatest element $G$ of $\operatorname{Sub}(G)$. An automorphism of a poset carries the greatest element to the greatest element and covers to covers ([[grp.order.isomorphism-invariants]], statements 2 and 3), so $\alpha_\ast(G) = G$ and $\alpha_\ast$ maps the set $\mathcal{M}$ of maximal subgroups into itself; as the same holds for $(\alpha^{-1})_\ast$, it maps $\mathcal{M}$ onto itself. $\alpha_\ast$ also carries infima to infima (statement 1 there), so $\alpha(\Phi(G)) = \alpha_\ast(\bigwedge \mathcal{M}) = \bigwedge \alpha_\ast(\mathcal{M}) = \bigwedge \mathcal{M} = \Phi(G)$. If $\mathcal{M}$ is empty, $\Phi(G) = G$, which is characteristic.
+
+  *$\operatorname{Soc}(G)$.* $\alpha_\ast$ maps normal subgroups to normal subgroups: if $N \trianglelefteq G$ and $x \in G$, write $x = \alpha(g)$; then $x \alpha(N) x^{-1} = \alpha(g N g^{-1}) = \alpha(N)$. The same holds for $(\alpha^{-1})_\ast$, so $\alpha_\ast$ restricts to an automorphism of the poset $\operatorname{NSub}(G)$. It therefore permutes the elements of $\operatorname{NSub}(G)$ that cover its least element $\lbrace e \rbrace$, which are the minimal normal subgroups. The join of a set of normal subgroups is the same in $\operatorname{NSub}(G)$ and in $\operatorname{Sub}(G)$ ([[grp.order.normal-subgroup-lattice]]), and $\alpha_\ast$ carries suprema to suprema, so $\alpha(\operatorname{Soc}(G)) = \operatorname{Soc}(G)$.
+
+  So $\alpha(\Phi(G)) = \Phi(G)$ and $\alpha(\operatorname{Soc}(G)) = \operatorname{Soc}(G)$ for every automorphism $\alpha$. The values in Exercise 6 illustrate both: $\Phi(D_4) = \Phi(Q_8)$ is the centre, of order $2$, and $\operatorname{Soc}(S_4) = V$.
+source:
+  path: lessons/groups/order/11-subgroup-lattice.md
+  first: 916
+  last: 935
+solves: x.grp.order.subgroup-lattice.13
+techniques:
+- atom: tech.transport-structure-along-an-isomorphism
+  citation: '[[tech.transport-structure-along-an-isomorphism]]: "maximal", "minimal normal", "meet" and
+    "join" are defined from the order of $\operatorname{Sub}(G)$ and from conjugation, so a lattice automorphism
+    induced by a group automorphism preserves them.'
+references:
+- grp.homs.centre-characteristic
+- grp.nilpotent.frattini-subgroup
+- grp.order.isomorphism-invariants
+- grp.order.maps-induced-on-subgroups
+- grp.order.normal-subgroup-lattice
+- grp.series.socle
+- tech.transport-structure-along-an-isomorphism
+annotations:
+  technique_note:
+  - '[[tech.transport-structure-along-an-isomorphism]]: "maximal", "minimal normal", "meet" and "join"
+    are defined from the order of $\operatorname{Sub}(G)$ and from conjugation, so a lattice automorphism
+    induced by a group automorphism preserves them.'
+  related_uses:
+  - '[[grp.nilpotent.frattini-subgroup]]; [[grp.series.socle]]; [[grp.homs.centre-characteristic]], the
+    same argument for the centre with elements in place of subgroups.'

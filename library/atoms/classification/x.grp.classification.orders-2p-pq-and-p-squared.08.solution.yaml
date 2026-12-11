@@ -1,0 +1,29 @@
+id: x.grp.classification.orders-2p-pq-and-p-squared.08.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **Answer.** Step (6).
+
+  Not every element of order $3$ in $G_4$ has twist $4$ on $a$. The element $b^2 : x \mapsto 16x = 2x$ has order $3$ and twist $4^2 = 16 \equiv 2$. Indeed $G_2$ and $G_4$ are the same set of maps, since the powers of $2$ and the powers of $4$ modulo $7$ are both $\lbrace 1, 2, 4 \rbrace$; so the identity map is an isomorphism from $G_2$ to $G_4$, and it sends the element called $b$ in $G_2$ ($x \mapsto 2x$) to the square of the element called $b$ in $G_4$ ($x \mapsto 4x$, whose square is $x \mapsto 16x = 2x$). There are exactly two groups of order $21$ ([[grp.classification.eg-order-21]]).
+
+  The other steps are sound. Step (5) is correct: if $f(b) a f(b)^{-1} = a^s$, then $a^{si} = a^{2i}$, and since $i$ is invertible modulo $7$, $s \equiv 2$.
+source:
+  path: lessons/groups/classification/04-orders-2p-pq-and-p-squared.md
+  first: 582
+  last: 606
+solves: x.grp.classification.orders-2p-pq-and-p-squared.08
+techniques: []
+references:
+- grp.classification.eg-order-21
+- grp.classification.false-each-twist-a-new-group
+- grp.classification.twist-up-to-generator-change
+- grp.products.semidirect-isomorphism-criterion
+annotations:
+  technique_note:
+  - None from the registry. Each step is tested against what the twist depends on; the flaw is treating
+    the twist as a property of the group rather than of the chosen generator.
+  related_uses:
+  - The correct treatment is [[grp.classification.twist-up-to-generator-change]]; the same error, taking
+    a number attached to a choice of generators as an invariant, is the false statement [[grp.classification.false-each-twist-a-new-group]],
+    and the general rule for when two semidirect products agree is [[grp.products.semidirect-isomorphism-criterion]].

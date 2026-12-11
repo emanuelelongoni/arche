@@ -1,0 +1,47 @@
+id: tech.act-on-subsets-of-fixed-size
+kind: technique
+cluster: techniques
+status: draft
+body: 'Let the group act by left translation on all its subsets of size p^k: every stabiliser has order
+  dividing p^k, and counting the subsets modulo p shows that some stabiliser has order exactly p^k.'
+source:
+  path: lessons/techniques/registry.yaml
+details:
+  id: tech.act-on-subsets-of-fixed-size
+  name: Act on the subsets of a fixed size
+  move: 'Let the group act by left translation on all its subsets of size p^k: every stabiliser has order
+    dividing p^k, and counting the subsets modulo p shows that some stabiliser has order exactly p^k.'
+  cue: A subgroup of a prescribed order is needed and there is no element or smaller subgroup to start
+    from.
+  instances:
+  - grp.sylow.existence
+  - grp.sylow.counting
+  - grp.pgroups.counting-subgroups
+  near:
+  - tech.build-a-set-to-act-on
+  - tech.count-fixed-points-mod-p
+  - tech.orbit-sizes-divide-the-order
+  - tech.let-the-group-act
+references: []
+relations:
+- relation: catalogue-instance
+  target: grp.pgroups.counting-subgroups
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.sylow.counting
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.sylow.existence
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: confusable-with
+  target: tech.build-a-set-to-act-on
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.count-fixed-points-mod-p
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.let-the-group-act
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.orbit-sizes-divide-the-order
+  reason: The technique catalogue identifies these moves as easily confused.

@@ -1,0 +1,16 @@
+id: grp.homs.false-primitive-root-lifts.witness
+kind: witness
+cluster: homomorphisms
+status: draft
+body: |-
+  $p = 3$, $g = 8$: $8 \equiv 2$ is a primitive root modulo $3$, but $8 \equiv -1 \pmod 9$ has order $2$, not $\varphi(9) = 6$. For the least modulus, $p = 3$, the least odd prime, the witnesses are exactly the $g \equiv 8 \equiv -1 \pmod 9$, and $8$ is the least positive one: the primitive roots modulo $3$ are the $g \equiv 2 \pmod 3$, that is $g \equiv 2, 5, 8 \pmod 9$, and $2$ and $5$ are primitive roots modulo $9$ (their powers are $2, 4, 8, 7, 5, 1$ and $5, 7, 8, 4, 2, 1$). Another witness, with a smaller $g$ but a larger modulus, is $7$ modulo $5$ and modulo $25$ (the example above). If $g$ is required to lie between $1$ and $p - 1$, the smallest witness is $p = 29$, $g = 14$: $14$ is a primitive root modulo $29$ and $14^{28} \equiv 1 \pmod{29^2}$.
+
+  *Where the argument fails.* The order of $g$ modulo $p^2$ is a multiple of $p - 1$ (by [[grp.homs.order-of-image-element]] applied to reduction modulo $p$) dividing $p(p-1)$ ([[grp.cosets.lagrange]]), so it is $p - 1$ or $p(p - 1)$, and the information modulo $p$ cannot tell which. It is $p - 1$ exactly when $g^{p-1} \equiv 1 \pmod{p^2}$, here $8^2 = 64 = 7 \cdot 9 + 1$.
+source:
+  path: lessons/groups/homomorphisms/10-aut-of-cyclic.md
+  first: 474
+  last: 482
+refutes: grp.homs.false-primitive-root-lifts
+references:
+- grp.cosets.lagrange
+- grp.homs.order-of-image-element

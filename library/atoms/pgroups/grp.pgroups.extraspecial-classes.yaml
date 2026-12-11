@@ -1,0 +1,23 @@
+id: grp.pgroups.extraspecial-classes
+kind: statement
+cluster: pgroups
+status: draft
+body: |-
+  **Theorem (classes, centralisers and abelian subgroups).** Let $G$ be an extraspecial group of order $p^{1+2n}$ and $Z = Z(G)$.
+
+  1. For $x \notin Z$ the centraliser $C_G(x)$ has index $p$, and the conjugacy class of $x$ is the coset $xZ$. So the classes of $G$ are the $p$ one-element classes in $Z$ and the $p^{2n} - 1$ cosets of $Z$ other than $Z$, and $G$ has $p^{2n} + p - 1$ conjugacy classes.
+  2. Let $A$ be a subgroup of $G$ with $Z \le A$, and $W = A/Z \le V = G/Z$. Then $A$ is abelian exactly when $f(u, v) = 0$ for all $u, v \in W$ (we say $W$ is *isotropic*); $C_G(A)/Z = W^\perp$; and $\dim W^\perp = 2n - \dim W$, so $|C_G(A)| = p^{2n+1}\, p / |A|$.
+  3. Every abelian subgroup of $G$ has order at most $p^{n+1}$. A subgroup $A$ that is abelian and maximal among the abelian subgroups (no abelian subgroup of $G$ contains it strictly) contains $Z$, has order exactly $p^{n+1}$, and satisfies $C_G(A) = A$.
+
+  So the maximal abelian subgroups of $G$ all have the same order, $p^{n+1}$; they are not all isomorphic in general ([[grp.pgroups.eg-extraspecial-groups-of-order-32]]).
+source:
+  path: lessons/groups/pgroups/13-extraspecial.md
+  first: 260
+  last: 268
+references:
+- grp.pgroups.eg-extraspecial-groups-of-order-32
+relations:
+- relation: generalises
+  target: grp.pgroups.central-quotient-of-order-p-squared
+  reason: In both, the class of a non-central element x is the coset x G', because g -> [x, g] is a homomorphism
+    onto G'; there the central quotient has order p^2, here it has order p^(2n).

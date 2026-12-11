@@ -1,0 +1,45 @@
+id: x.grp.series.minimal-normal-subgroups.06.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  Write $S_1 = S \times 1$ and $T_1 = 1 \times T$; both are normal in $G$ and simple. Let $K \trianglelefteq G$. Then $K \cap S_1$ is a normal subgroup of $S_1$, so it is $1$ or $S_1$; likewise $K \cap T_1$ is $1$ or $T_1$.
+
+  *Case 1: $S_1 \le K$.* For $(s, t) \in K$ we get $(e, t) = (s, e)^{-1} (s, t) \in K$. So $K = S \times K_T$, where $K_T = \lbrace t : (e, t) \in K \rbrace$, and $1 \times K_T = K \cap T_1$ is $1$ or $T_1$. So $K = S_1$ or $K = G$.
+
+  *Case 2: $T_1 \le K$.* By the same argument $K = T_1$ or $K = G$.
+
+  *Case 3: $K \cap S_1 = 1$ and $K \cap T_1 = 1$, and $K \ne 1$.* Then $K$ commutes elementwise with the normal subgroups $S_1$ and $T_1$ ([[grp.cosets.disjoint-normals-commute]]), hence with $G = S_1 T_1$: so $K \le Z(G) = Z(S) \times Z(T)$ ([[grp.products.centre-of-product]]). Pick $(s, t) \in K$ other than the identity. If $s = e$ then $(e, t) \in K \cap T_1 = 1$, so $t = e$ too; hence $s \ne e$, and in the same way $t \ne e$. So $Z(S) \ne 1$ and $Z(T) \ne 1$. The centre of a simple group is a normal subgroup, so $Z(S) = S$ and $Z(T) = T$: both are abelian simple groups, hence cyclic of prime orders $p$ and $q$ ([[grp.homs.simple-abelian]]). If $p \ne q$, then $(s, t)^p = (e, t^p)$ lies in $K \cap T_1 = 1$, so $t^p = e$; but $t$ has order $q$, which does not divide $p$. So $p = q$.
+
+  Therefore, unless $S \cong T \cong C_p$, Case 3 does not occur and the normal subgroups are the four listed (they are four different subgroups).
+
+  *The exceptional case.* $G = C_p \times C_p$ is abelian, so every subgroup is normal. Its subgroups have order $1$, $p$ or $p^2$. Each of the $p^2 - 1$ non-identity elements has order $p$ and generates a subgroup of order $p$ containing $p - 1$ of them, and two different subgroups of order $p$ share only $e$; so there are $(p^2 - 1)/(p - 1) = p + 1$ subgroups of order $p$. In all, $G$ has $p + 3$ normal subgroups: the four listed and $p - 1$ more, each of them the graph of an isomorphism $\varphi : S \to T$. For a subgroup of order $p$ other than the two factors, both coordinate projections have trivial kernel and are onto, so composing the inverse of the first projection with the second gives $\varphi$. Conversely each such graph is a subgroup of order $p$.
+source:
+  path: lessons/groups/series/08-minimal-normal-subgroups.md
+  first: 720
+  last: 743
+solves: x.grp.series.minimal-normal-subgroups.06
+techniques:
+- atom: tech.project-onto-a-factor
+  citation: '[[tech.project-onto-a-factor]] (intersect $K$ with each factor, then look at what remains);
+    [[tech.trap-a-commutator-in-two-normal-subgroups]] in Case 3.'
+- atom: tech.trap-a-commutator-in-two-normal-subgroups
+  citation: '[[tech.project-onto-a-factor]] (intersect $K$ with each factor, then look at what remains);
+    [[tech.trap-a-commutator-in-two-normal-subgroups]] in Case 3.'
+references:
+- grp.cosets.disjoint-normals-commute
+- grp.homs.simple-abelian
+- grp.products.centre-of-product
+- grp.series.false-normal-subgroups-of-powers-of-abelian-simple-groups
+- grp.series.normal-subgroups-of-products-of-simple-groups
+- tech.project-onto-a-factor
+- tech.trap-a-commutator-in-two-normal-subgroups
+annotations:
+  technique_note:
+  - '[[tech.project-onto-a-factor]] (intersect $K$ with each factor, then look at what remains); [[tech.trap-a-commutator-in-two-normal-subgroups]]
+    in Case 3.'
+  related_uses:
+  - '[[grp.series.normal-subgroups-of-products-of-simple-groups]] is the case of several non-abelian factors;
+    [[grp.series.false-normal-subgroups-of-powers-of-abelian-simple-groups]]; the extra subgroups in the
+    exceptional case are graphs of isomorphisms between the factors, as the diagonal of $C_2 \times C_2$
+    is the graph of the identity map.'

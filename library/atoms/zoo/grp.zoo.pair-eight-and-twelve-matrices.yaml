@@ -1,0 +1,38 @@
+id: grp.zoo.pair-eight-and-twelve-matrices
+kind: comparison
+cluster: zoo
+status: draft
+body: |-
+  **Eight matrices and twelve matrices.**
+
+  In both cases $B$ is the matrix
+
+  $$B = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}, \qquad B^2 = \begin{pmatrix} -1 & 0 \\ 0 & -1 \end{pmatrix} = -I, \qquad B^{-1} = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix} = -B .$$
+
+  *Case 1.* Let $A = \begin{pmatrix} i & 0 \\ 0 & -i \end{pmatrix}$, where $i^2 = -1$. Then $A^2 = -I$, so $A$ has order $4$, and its powers are the four diagonal matrices $I, A, -I, -A$. Multiplying each by $B$ on the right gives four matrices with zeros on the diagonal:
+
+  $$B = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix},\quad AB = \begin{pmatrix} 0 & -i \\ -i & 0 \end{pmatrix},\quad A^2B = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix},\quad A^3B = \begin{pmatrix} 0 & i \\ i & 0 \end{pmatrix}.$$
+
+  A direct multiplication gives $BA = \begin{pmatrix} 0 & i \\ i & 0 \end{pmatrix} = A^3 B$, that is, $BAB^{-1} = A^3 = A^{-1}$.
+
+  *Case 2.* Let $\zeta = \tfrac12 + \tfrac{\sqrt3}{2} i$, a complex number with $\zeta^3 = -1$ and $\zeta^6 = 1$, and let $A = \begin{pmatrix} \zeta & 0 \\ 0 & \zeta^{-1} \end{pmatrix}$. Then $A^k = \begin{pmatrix} \zeta^k & 0 \\ 0 & \zeta^{-k} \end{pmatrix}$, so $A$ has order $6$ and $A^3 = -I$. The six matrices $A^k B = \begin{pmatrix} 0 & -\zeta^k \\ \zeta^{-k} & 0 \end{pmatrix}$ for $0 \le k \le 5$ have zeros on the diagonal. Again $BA = \begin{pmatrix} 0 & -\zeta^{-1} \\ \zeta & 0 \end{pmatrix} = A^{-1}B$, that is, $BAB^{-1} = A^{-1}$.
+
+  **Prompt.** In each case, consider the set of matrices $A^k$ and $A^k B$. (a) How many are there, and why is the set closed under multiplication? (b) Which power of $A$ is $B^2$? (c) Square one of the matrices $A^kB$. What do you get, and does it depend on $k$? (d) How many of the matrices have order $2$? Compare with the symmetries of a square and of a regular hexagon, which have $5$ and $7$ elements of order $2$.
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  (a) There are $8$ in Case 1 and $12$ in Case 2: the $2n$ powers of $A$ are diagonal and distinct, the $2n$ matrices $A^kB$ have zero diagonal and are distinct, with $n = 2$ and $n = 3$. The relation $BA = A^{-1}B$ moves every $B$ to the right of every $A$, and $B^2 = -I$ is a power of $A$, so a product of two matrices of the set is again $A^k$ or $A^kB$.
+
+  (b) $B^2 = -I = A^n$: in Case 1, $A^2$; in Case 2, $A^3$.
+
+  (c) $(A^kB)^2 = A^k (B A^k) B = A^k A^{-k} B^2 = B^2 = -I$, whatever $k$ is. So every one of the $2n$ matrices outside the powers of $A$ has order $4$.
+
+  (d) Exactly one: $-I$. Outside the powers of $A$ every matrix has order $4$, and among the powers of $A$ only $A^n = -I$ has order $2$. The symmetry group of a square (order $8$) and of a hexagon (order $12$) also consist of a cyclic group and a second half that inverts it, but there the second half consists of elements of order $2$. Here the second half consists of elements of order $4$ whose squares all equal the same element. The first group is the quaternion group, the second is the dicyclic group of order $12$.
+
+  </details>
+source:
+  path: lessons/groups/zoo/08-dicyclic-groups.md
+  first: 100
+  last: 129
+references: []

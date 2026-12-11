@@ -1,0 +1,33 @@
+id: x.grp.nilpotent.p-groups-nilpotent.12.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  Induct on $k$. For $k = 0$ take $1$. Let $k \ge 1$. Among the non-trivial normal subgroups of $G$ contained in $N$, choose one, $M$, of least order. A normal subgroup of $G$ contained in $M$ is contained in $N$, so by the choice of $M$ it is $1$ or $M$; so $M/1$ is a chief factor of $G$. Since $G$ is a $p$-group, $\lvert M \rvert = p$ by [[grp.nilpotent.chief-factors-central]].
+
+  Now $N/M$ is a normal subgroup of the $p$-group $G/M$, of order $p^{k-1}$. By induction, for each $j'$ with $0 \le j' \le k - 1$ there is a normal subgroup of $G/M$ of order $p^{j'}$ inside $N/M$. By the correspondence theorem ([[grp.homs.correspondence]]) it is $L/M$ for a normal subgroup $L$ of $G$ with $M \le L \le N$ and $\lvert L \rvert = p^{j'+1}$. As $j'$ runs from $0$ to $k - 1$ this gives every $j$ from $1$ to $k$, and $j = 0$ is given by $1$. $\blacksquare$
+
+  With $N = G$ this is the theorem that a group of order $p^n$ has a normal subgroup of every order $p^j$, $j \le n$.
+source:
+  path: lessons/groups/nilpotent/03-p-groups-nilpotent.md
+  first: 775
+  last: 792
+solves: x.grp.nilpotent.p-groups-nilpotent.12
+techniques:
+- atom: tech.lift-from-a-quotient
+  citation: '[[tech.take-a-minimal-normal-subgroup]]; [[tech.lift-from-a-quotient]].'
+- atom: tech.take-a-minimal-normal-subgroup
+  citation: '[[tech.take-a-minimal-normal-subgroup]]; [[tech.lift-from-a-quotient]].'
+references:
+- grp.homs.correspondence
+- grp.nilpotent.chief-factors-central
+- grp.pgroups.subgroups-of-every-order
+- grp.series.chief-series
+- grp.solvable.minimal-normal-elementary-abelian
+- tech.lift-from-a-quotient
+- tech.take-a-minimal-normal-subgroup
+annotations:
+  technique_note:
+  - '[[tech.take-a-minimal-normal-subgroup]]; [[tech.lift-from-a-quotient]].'
+  related_uses:
+  - '[[grp.pgroups.subgroups-of-every-order]]; [[grp.series.chief-series]]; [[grp.solvable.minimal-normal-elementary-abelian]].'

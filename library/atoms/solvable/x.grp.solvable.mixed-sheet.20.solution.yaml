@@ -1,0 +1,33 @@
+id: x.grp.solvable.mixed-sheet.20.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  (a) By [[grp.solvable.abelian-normal-subgroup-inside-normal]], with the choice of Proof A, $N$ contains a non-trivial abelian subgroup $A$ that is characteristic in $N$ (the last non-trivial term of the derived series of $N$). Let $p$ be a prime dividing $|A|$, and let $E = \lbrace a \in A : a^p = e \rbrace$. Since $A$ is abelian, $(ab)^p = a^pb^p$, so $E$ is a subgroup; it is non-trivial, because $A$ has an element of order $p$ ([[grp.actions.cauchy]]); and every element other than $e$ has order $p$, so $E$ is elementary abelian. Every automorphism of $A$ preserves the orders of elements, so it maps $E$ onto $E$: $E$ is characteristic in $A$. Now let $\alpha$ be an automorphism of $N$. It maps $A$ onto $A$, so its restriction is an automorphism of $A$, which maps $E$ onto $E$. So $E$ is characteristic in $N$, and since $N$ is normal in $G$, conjugation by any $g \in G$ is an automorphism of $N$, so $E$ is normal in $G$ ([[grp.homs.characteristic-subgroup]]).
+
+  (b) No. A minimal normal subgroup $M \le N$ of $G$ is normal in $G$ and elementary abelian ([[grp.solvable.minimal-normal-elementary-abelian]]), but it need not be characteristic in $N$. Take $G = N = V_4 = \lbrace e, a, b, ab \rbrace$. Each of its three subgroups of order $2$ is normal, hence minimal normal; but the automorphism exchanging $a$ and $b$ moves $\langle a \rangle$ to $\langle b \rangle$, so none is characteristic. Here (a) gives $E = V_4$.
+
+  For $N = G$, part (a) is part 3 of [[grp.solvable.nontrivial-normal-p-subgroup]].
+source:
+  path: lessons/groups/solvable/10-mixed-sheet.md
+  first: 726
+  last: 746
+solves: x.grp.solvable.mixed-sheet.20
+techniques:
+- atom: tech.pass-through-a-characteristic-subgroup
+  citation: '[[tech.pass-through-a-characteristic-subgroup]], twice: $A$ in $N$, then $E$ in $A$.'
+references:
+- grp.actions.cauchy
+- grp.homs.characteristic-subgroup
+- grp.solvable.abelian-minimal-normal-prime-exponent
+- grp.solvable.abelian-normal-subgroup-inside-normal
+- grp.solvable.minimal-normal-elementary-abelian
+- grp.solvable.minimal-normal-elementary-abelian.proof-characteristic-subgroups-of-the-minimal-normal
+- grp.solvable.nontrivial-normal-p-subgroup
+- tech.pass-through-a-characteristic-subgroup
+annotations:
+  technique_note:
+  - '[[tech.pass-through-a-characteristic-subgroup]], twice: $A$ in $N$, then $E$ in $A$.'
+  related_uses:
+  - '[[grp.solvable.minimal-normal-elementary-abelian.proof-characteristic-subgroups-of-the-minimal-normal]];
+    [[grp.solvable.abelian-minimal-normal-prime-exponent]].'

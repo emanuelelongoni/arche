@@ -1,0 +1,25 @@
+id: x.grp.permutations.order-and-cycle-type.10
+kind: problem
+cluster: permutations
+status: draft
+body: |-
+  Here is a claimed theorem with a proof. Exactly one step is wrong. Which, and why? Is the claimed theorem true?
+
+  *Claim.* If $\sigma, \tau \in S_n$ commute, then $|\sigma\tau| = \operatorname{lcm}(|\sigma|, |\tau|)$.
+
+  1. Let $a = |\sigma|$, $b = |\tau|$ and $L = \operatorname{lcm}(a, b)$.
+  2. Since $\sigma$ and $\tau$ commute, $(\sigma\tau)^m = \sigma^m \tau^m$ for every $m \ge 0$.
+  3. So $(\sigma\tau)^L = \sigma^L \tau^L = e \cdot e = e$, since $a$ and $b$ divide $L$.
+  4. Hence $|\sigma\tau|$ divides $L$.
+  5. Conversely, suppose $(\sigma\tau)^m = e$ with $m \ge 1$. Then $\sigma^m \tau^m = e$, and therefore $\sigma^m = e$ and $\tau^m = e$.
+  6. So $a$ and $b$ both divide $m$, and $L$ divides $m$.
+  7. Taking $m = |\sigma\tau|$, $L$ divides $|\sigma\tau|$; with step 4, $|\sigma\tau| = L$.
+source:
+  path: lessons/groups/permutations/02-order-and-cycle-type.md
+  first: 615
+  last: 642
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

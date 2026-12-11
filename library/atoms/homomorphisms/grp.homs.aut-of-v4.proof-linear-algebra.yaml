@@ -1,0 +1,29 @@
+id: grp.homs.aut-of-v4.proof-linear-algebra
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof B: $V_4$ is a plane over the field with two elements.**
+
+  *Idea.* Writing $V_4$ additively as pairs of bits makes it the vector space $\mathbb{F}_2^2$, and its automorphisms become the invertible $2 \times 2$ matrices, which are counted by choosing a basis.
+
+  Identify $V_4$ with $\mathbb{F}_2^2$, the pairs $(u, v)$ with $u, v \in \lbrace 0, 1 \rbrace$ added coordinatewise modulo $2$: $e = (0,0)$, $a = (1,0)$, $b = (0,1)$, $c = (1,1)$. The product of $V_4$ is this addition, so the identification is an isomorphism. A homomorphism $f$ of this group satisfies $f(x + y) = f(x) + f(y)$; it also satisfies $f(0 \cdot x) = f(0) = 0 = 0 \cdot f(x)$ and $f(1 \cdot x) = 1 \cdot f(x)$, so it is linear over $\mathbb{F}_2$. Conversely a linear map is additive. So $\operatorname{Aut}(V_4)$ is the group $\mathrm{GL}_2(\mathbb{F}_2)$ of invertible linear maps of $\mathbb{F}_2^2$.
+
+  An invertible linear map is fixed by the images of the basis vectors $a, b$, and these images must form a basis. Choose the image of $a$: any of the $3$ non-zero vectors. Choose the image of $b$: a non-zero vector that is not a multiple of the first; over $\mathbb{F}_2$ the only non-zero multiple of a vector is the vector itself, so there are $3 - 1 = 2$ choices. So $|\mathrm{GL}_2(\mathbb{F}_2)| = 3 \times 2 = 6$.
+
+  Each automorphism permutes the three non-zero vectors, and the restriction map $\rho$ of Proof A is a homomorphism into the symmetric group on them. It is injective, because an automorphism fixing $a$ and $b$ is the identity ([[grp.homs.determined-on-generators]]). An injective map between two sets of $6$ elements is a bijection, so $\rho$ is an isomorphism onto a copy of $S_3$. $\blacksquare$
+source:
+  path: lessons/groups/homomorphisms/09-automorphisms.md
+  first: 370
+  last: 385
+cited_uses:
+- atom: grp.homs.determined-on-generators
+  citation: '[[grp.homs.determined-on-generators]], linear algebra over $\mathbb{F}_2$.'
+legacy_target: grp.homs.aut-of-v4
+references:
+- grp.homs.determined-on-generators
+annotations:
+  uses_note:
+  - '[[grp.homs.determined-on-generators]], linear algebra over $\mathbb{F}_2$.'
+  packaging:
+  - 'Direct: count, then compare sizes.'

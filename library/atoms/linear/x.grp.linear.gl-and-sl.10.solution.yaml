@@ -1,0 +1,34 @@
+id: x.grp.linear.gl-and-sl.10.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  (a) $P_w$ sends the basis $e_1, \dots, e_n$ to the basis $e_{w(1)}, \dots, e_{w(n)}$, so it is invertible. For $w, v \in S_n$ and each $j$, $P_wP_v e_j = P_w e_{v(j)} = e_{w(v(j))} = P_{wv} e_j$, with $wv$ meaning "first $v$, then $w$" as for permutations. Two matrices that agree on a basis are equal, so $P_wP_v = P_{wv}$. If $P_w = I$ then $e_{w(j)} = e_j$ for all $j$, so $w$ is the identity. So $w \mapsto P_w$ is an injective homomorphism.
+
+  (b) By Cayley's theorem ([[grp.permutations.cayley]]) a group $G$ of order $m$ is isomorphic to a subgroup of $S_m$. Composing with the injective homomorphism of (a) for $n = m$ gives an injective homomorphism $G \to GL_m(F)$, whose image is a subgroup isomorphic to $G$.
+
+  (c) **Answer.** If $F$ has characteristic $2$, every $w$; otherwise exactly the even permutations.
+
+  For a transposition $\tau$, $P_\tau$ is $I$ with two columns exchanged, so $\det P_\tau = -1$ (exchanging two columns changes the sign of a determinant). The maps $w \mapsto \det P_w$ and $w \mapsto \mathrm{sign}(w)$, read in $F^\ast$, are both homomorphisms $S_n \to F^\ast$, by (a) with the multiplicativity of $\det$ and by [[grp.permutations.sign]]. They agree on transpositions, and the transpositions generate $S_n$ ([[grp.permutations.generators-of-sn]]), so they agree everywhere: $\det P_w = \mathrm{sign}(w)$. If $F$ has characteristic $2$, then $-1 = 1$ and every $P_w$ has determinant $1$. Otherwise $-1 \ne 1$, and $P_w \in SL_n(F)$ exactly when $w$ is even.
+source:
+  path: lessons/groups/linear/01-gl-and-sl.md
+  first: 637
+  last: 660
+solves: x.grp.linear.gl-and-sl.10
+techniques:
+- atom: tech.realise-inside-a-concrete-group
+  citation: '[[tech.realise-inside-a-concrete-group]].'
+references:
+- grp.linear.bruhat
+- grp.permutations.cayley
+- grp.permutations.generators-of-sn
+- grp.permutations.sign
+- tech.realise-inside-a-concrete-group
+annotations:
+  technique_note:
+  - '[[tech.realise-inside-a-concrete-group]].'
+  related_uses:
+  - For $n \ge 3$, (a) gives a second proof that $GL_n(F)$ is not abelian, since $S_n$ is not. The permutation
+    matrices form the group $W$ in the Bruhat decomposition [[grp.linear.bruhat]]. Part (c) is the connection
+    between the sign and the determinant recorded under Connections; with (a) it shows that $A_n$ is the
+    preimage of $SL_n(F)$ when the characteristic is not $2$.

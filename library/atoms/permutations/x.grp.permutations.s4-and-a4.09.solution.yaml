@@ -1,0 +1,35 @@
+id: x.grp.permutations.s4-and-a4.09.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answer.** B, E, F, H, A, C. Lines D and G do not belong.
+
+  B introduces $H$ and makes it normal ([[grp.cosets.index-two-normal]]). E needs $H$; the element of order $3$ comes from Cauchy's theorem ([[grp.actions.cauchy]]), since $3$ divides $6$, and the elements of order $3$ of $A_4$ are its $3$-cycles ([[grp.permutations.order-from-cycle-type]]). F needs the normality from B and the $c$ from E; the conjugate is computed by relabelling ([[grp.permutations.conjugation-relabels]]): if $c$ fixes $k$ then $v c v^{-1}$ fixes $v(k)$. H needs F and the fact that $V$ moves $k$ to each point exactly once ([[grp.permutations.klein-four-in-s4]]). A needs H, and C needs A. Each line uses the one before it, so the order is forced.
+
+  D is false: Lagrange's theorem says the order of an element divides $|H|$, not that every divisor occurs, and $S_3$, of order $6$, has no element of order $6$. G is false and unused: two normal subgroups need not be nested, and in fact $V \not\subseteq H$, since $4$ does not divide $6$.
+source:
+  path: lessons/groups/permutations/09-s4-and-a4.md
+  first: 702
+  last: 728
+solves: x.grp.permutations.s4-and-a4.09
+techniques:
+- atom: tech.conjugate-by-relabelling
+  citation: '[[tech.conjugate-by-relabelling]].'
+references:
+- grp.actions.cauchy
+- grp.cosets.index-two-normal
+- grp.permutations.a4-no-subgroup-of-order-6
+- grp.permutations.conjugation-relabels
+- grp.permutations.klein-four-in-s4
+- grp.permutations.order-from-cycle-type
+- grp.permutations.three-cycles-conjugate-in-an
+- tech.conjugate-by-relabelling
+annotations:
+  technique_note:
+  - '[[tech.conjugate-by-relabelling]].'
+  related_uses:
+  - For $n \ge 5$, one conjugates between $3$-cycles in $A_n$ by relabelling the ordered support triple.
+    If the relabelling is odd, composing it with the transposition of two letters outside the target support
+    makes it even without changing the conjugate ([[grp.permutations.three-cycles-conjugate-in-an]]);
+    the four proofs of the same theorem are compared after Proof D of [[grp.permutations.a4-no-subgroup-of-order-6]].

@@ -1,0 +1,15 @@
+id: grp.abelian.eg-q-mod-z-primary
+kind: example
+cluster: abelian
+status: draft
+body: |-
+  **Example (an infinite torsion group: $\mathbb{Q}/\mathbb{Z}$).** In this example the group is written additively. Every element $x + \mathbb{Z}$ of $\mathbb{Q}/\mathbb{Z}$ has finite order: if $x = a/b$ in lowest terms with $b \ge 1$, the order is $b$. So part 4 of [[grp.abelian.primary-decomposition]] applies, and $(\mathbb{Q}/\mathbb{Z})_p$ is the set of classes of fractions whose denominator in lowest terms is a power of $p$.
+
+  The recipe of Proof A works element by element. The class of $\tfrac{1}{6}$ has order $6 = 2 \cdot 3$; with $k_2 = 3$, $k_3 = 2$ and $1 = 1 \cdot 3 + (-1) \cdot 2$, its components are $3 \cdot \tfrac16 = \tfrac12$ and $-2 \cdot \tfrac16 = -\tfrac13 \equiv \tfrac23$, and indeed $\tfrac12 + \tfrac23 = \tfrac76 \equiv \tfrac16$. The class of $\tfrac{7}{12}$ has order $12$; with $1 = 3 \cdot 3 + (-2) \cdot 4$ its components are $9 \cdot \tfrac{7}{12} = \tfrac{21}{4} \equiv \tfrac14$ and $-8 \cdot \tfrac{7}{12} = -\tfrac{14}{3} \equiv \tfrac13$, and $\tfrac14 + \tfrac13 = \tfrac{7}{12}$. No single integer $n$ kills every element, so the global version of Proof A, with $n = |A|$, is not available; the elementwise version is. Each $(\mathbb{Q}/\mathbb{Z})_p$ is a Prüfer group ([[grp.zoo.q-and-q-mod-z]]), and $\mathbb{Q}/\mathbb{Z}$ is their direct sum.
+source:
+  path: lessons/groups/abelian/04-primary-decomposition.md
+  first: 348
+  last: 352
+references:
+- grp.abelian.primary-decomposition
+- grp.zoo.q-and-q-mod-z

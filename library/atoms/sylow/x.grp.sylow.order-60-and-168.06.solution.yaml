@@ -1,0 +1,34 @@
+id: x.grp.sylow.order-60-and-168.06.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  **Answer.** (a) True. (b), (c), (d), (e) False.
+
+  (a) The normaliser of a Sylow $2$-subgroup has order $12$ ([[grp.sylow.order-60-sylow-numbers]], part 3).
+
+  (b), (c) Such subgroups would have index $4$ or $3$, which part 1 of the same theorem rules out.
+
+  (d), (e) By [[grp.sylow.simple-of-order-60]], $G \cong A_5$. The order of a permutation is the least common multiple of its cycle lengths ([[grp.permutations.order-from-cycle-type]]). On five points, order $6$ needs cycles of lengths $3$ and $2$, and order $4$ needs a $4$-cycle; the permutations $(a\,b\,c)(d\,e)$ and $(a\,b\,c\,d)$ are odd, so neither lies in $A_5$.
+source:
+  path: lessons/groups/sylow/10-order-60-and-168.md
+  first: 500
+  last: 529
+solves: x.grp.sylow.order-60-and-168.06
+techniques:
+- atom: tech.compare-the-order-with-n-factorial
+  citation: '[[tech.compare-the-order-with-n-factorial]].'
+references:
+- grp.permutations.false-a5-has-a-subgroup-of-order-30
+- grp.permutations.order-from-cycle-type
+- grp.sylow.order-60-sylow-numbers
+- grp.sylow.simple-168-first-facts
+- grp.sylow.simple-of-order-60
+- grp.sylow.simple-of-order-60.proof-index-five-subgroup
+- tech.compare-the-order-with-n-factorial
+annotations:
+  technique_note:
+  - '[[tech.compare-the-order-with-n-factorial]].'
+  related_uses:
+  - The bound on the index is Step 0 of [[grp.sylow.simple-of-order-60.proof-index-five-subgroup]]; [[grp.permutations.false-a5-has-a-subgroup-of-order-30]]
+    uses the index $2$ case of the same move; orders read from cycle types are used in part 3 of [[grp.sylow.simple-168-first-facts]].

@@ -1,0 +1,33 @@
+id: x.grp.sylow.order-60-and-168.09.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  **Answer.** Count elements: the Sylow $5$-subgroups hold $24$ elements of order $5$, and fifteen Sylow $2$-subgroups meeting pairwise in $e$ would hold $45$ elements of order $2$ or $4$, too many; so two of them meet in a subgroup of order $2$.
+
+  In full: six subgroups of order $5$ meet pairwise in $e$, so they hold $6 \cdot 4 = 24$ elements of order $5$ ([[grp.sylow.elements-of-order-p]]). If every two of the fifteen Sylow $2$-subgroups met only in $e$, their elements other than $e$ would be $15 \cdot 3 = 45$ different elements, of order $2$ or $4$, so different from the elements of order $5$; with $e$ that is $45 + 24 + 1 = 70 > 60$ elements. So some $S \ne S'$ have $S \cap S' \ne \lbrace e \rbrace$. The intersection is a subgroup of $S$, of order $4$, other than $\lbrace e \rbrace$ and other than $S$ (as $S' \ne S$ have the same order), so it has order $2$.
+source:
+  path: lessons/groups/sylow/10-order-60-and-168.md
+  first: 592
+  last: 613
+solves: x.grp.sylow.order-60-and-168.09
+techniques:
+- atom: tech.count-elements-until-no-room
+  citation: '[[tech.count-elements-until-no-room]], [[tech.normalise-a-sylow-intersection]].'
+- atom: tech.normalise-a-sylow-intersection
+  citation: '[[tech.count-elements-until-no-room]], [[tech.normalise-a-sylow-intersection]].'
+references:
+- grp.sylow.elements-of-order-p
+- grp.sylow.order-60-sylow-numbers.proof-narrow-and-normalise
+- grp.sylow.sylow-intersection-normaliser
+- lesson.grp.sylow.counting-elements
+- tech.count-elements-until-no-room
+- tech.normalise-a-sylow-intersection
+annotations:
+  technique_note:
+  - '[[tech.count-elements-until-no-room]], [[tech.normalise-a-sylow-intersection]].'
+  related_uses:
+  - The full argument is [[grp.sylow.order-60-sylow-numbers.proof-narrow-and-normalise]]; the planned
+    statement [[grp.sylow.sylow-intersection-normaliser]] makes the normaliser step general; counting
+    that fails when Sylow subgroups overlap is the first false statement of [[lesson.grp.sylow.counting-elements]],
+    with $S_4$ as witness.

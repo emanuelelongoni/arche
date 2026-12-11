@@ -1,0 +1,15 @@
+id: grp.homs.false-every-subgroup-is-a-kernel.witness
+kind: witness
+cluster: homomorphisms
+status: draft
+body: |-
+  $T = \lbrace e, (1\,2) \rbrace$ in $S_3$. It is not normal: $(1\,3)(1\,2)(1\,3)^{-1} = (2\,3) \notin T$. A kernel is normal, so $T$ is not a kernel.
+
+  *Where the argument fails.* The proof of [[grp.homs.canonical-projection]] uses the product $(aN)(bN) = abN$ on the set of cosets. For $T$ that rule does not give a well-defined product. In fact, if any group structure on the left cosets made the coset map a homomorphism, its kernel would be $T$, which is not normal.
+source:
+  path: lessons/groups/homomorphisms/04-kernels-and-projections.md
+  first: 310
+  last: 318
+refutes: grp.homs.false-every-subgroup-is-a-kernel
+references:
+- grp.homs.canonical-projection

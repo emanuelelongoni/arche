@@ -1,0 +1,46 @@
+id: x.grp.actions.fixed-point-congruence.12.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  Label the points $1, \dots, p$ and read them modulo $p$, so that $p$ and $0$ name the same point. Let $X$ be the set of $p$-cycles in $S_p$.
+
+  *$|X| = (p - 1)!$.* Every $p$-cycle can be written in exactly one way starting with $1$, as $(1\, a_2\, a_3 \dots a_p)$ where $a_2, \dots, a_p$ is an arrangement of $2, \dots, p$; there are $(p - 1)!$ arrangements.
+
+  *The action.* Let $\sigma = (1\,2\,\dots\,p)$, so $\sigma(i) = i + 1$, and let $C = \langle \sigma \rangle$, of order $p$, act on $X$ by conjugation, $\sigma^k \cdot \tau = \sigma^k \tau \sigma^{-k}$. Conjugating a cycle relabels its entries: $\sigma \tau \sigma^{-1} = (\sigma(b_1)\, \dots\, \sigma(b_p))$ when $\tau = (b_1\, \dots\, b_p)$, because $\sigma \tau \sigma^{-1}$ sends $\sigma(b_i)$ to $\sigma(\tau(b_i)) = \sigma(b_{i+1})$. So the conjugate of a $p$-cycle is a $p$-cycle, obtained by adding $1$ to every entry, and conjugation is an action ([[grp.actions.conjugation-action]], restricted to $C$ and to the subset $X$, which it preserves).
+
+  *The fixed points.* A $p$-cycle $\tau$ is fixed exactly when $\sigma \tau = \tau \sigma$, that is $\tau(i + 1) = \tau(i) + 1$ for every $i$. Then $\tau(i) = \tau(0) + i$ for all $i$, by induction on $i$, so $\tau = \sigma^c$ with $c = \tau(0)$. Conversely each power of $\sigma$ commutes with $\sigma$. A power $\sigma^c$ with $c \not\equiv 0$ has order $p / \gcd(p, c) = p$ ([[grp.foundations.order-of-power]]), and an element of order $p$ in $S_p$ is a $p$-cycle: its cycles have lengths whose least common multiple is $p$ ([[grp.permutations.order-from-cycle-type]]), so each has length $1$ or $p$, and not all have length $1$. So the fixed points are $\sigma, \sigma^2, \dots, \sigma^{p-1}$: there are $p - 1$.
+
+  By [[grp.actions.fixed-point-congruence]], $(p - 1)! \equiv p - 1 \equiv -1 \pmod p$. $\blacksquare$
+
+  For $p = 5$: $24 = 4 + 20$, the $20$ non-fixed $5$-cycles falling into $4$ orbits of $5$.
+source:
+  path: lessons/groups/actions/08-fixed-point-congruence.md
+  first: 607
+  last: 630
+solves: x.grp.actions.fixed-point-congruence.12
+techniques:
+- atom: tech.act-by-conjugation-on-elements
+  citation: '[[tech.build-a-set-to-act-on]], [[tech.act-by-conjugation-on-elements]], [[tech.count-fixed-points-mod-p]].'
+- atom: tech.build-a-set-to-act-on
+  citation: '[[tech.build-a-set-to-act-on]], [[tech.act-by-conjugation-on-elements]], [[tech.count-fixed-points-mod-p]].'
+- atom: tech.count-fixed-points-mod-p
+  citation: '[[tech.build-a-set-to-act-on]], [[tech.act-by-conjugation-on-elements]], [[tech.count-fixed-points-mod-p]].'
+references:
+- grp.actions.cauchy
+- grp.actions.conjugation-action
+- grp.actions.fixed-point-congruence
+- grp.foundations.order-of-power
+- grp.permutations.conjugacy-is-cycle-type
+- grp.permutations.order-from-cycle-type
+- tech.act-by-conjugation-on-elements
+- tech.build-a-set-to-act-on
+- tech.count-fixed-points-mod-p
+- x.grp.actions.fixed-point-congruence.06
+annotations:
+  technique_note:
+  - '[[tech.build-a-set-to-act-on]], [[tech.act-by-conjugation-on-elements]], [[tech.count-fixed-points-mod-p]].'
+  related_uses:
+  - The number of $p$-cycles and their centraliser in $S_p$ are found from cycle types in [[grp.permutations.conjugacy-is-cycle-type]];
+    the count of elements of order $p$ in a group whose order $p$ divides is taken modulo $p$ in the lesson
+    on Cauchy's theorem ([[grp.actions.cauchy]]); [[x.grp.actions.fixed-point-congruence.06]].

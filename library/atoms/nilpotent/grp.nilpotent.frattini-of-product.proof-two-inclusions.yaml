@@ -1,0 +1,38 @@
+id: grp.nilpotent.frattini-of-product.proof-two-inclusions
+kind: proof
+cluster: nilpotent
+status: draft
+body: |-
+  **Proof A of the product theorem: two inclusions.**
+
+  *Idea.* Each maximal subgroup $M$ of $G$ gives a maximal subgroup $M \times H$ of the product, and these cut $\Phi(G \times H)$ down to $\Phi(G) \times \Phi(H)$. For the other inclusion, $G \times 1$ is a normal subgroup of the product, and the Frattini subgroup of a normal subgroup lies in the Frattini subgroup of the group.
+
+  *$\Phi(G \times H) \le \Phi(G) \times \Phi(H)$, for all groups.* Let $p : G \times H \to G$ be the projection $(g, h) \mapsto g$, and let $M$ be a maximal subgroup of $G$. The subgroup $M \times H$ is not $G \times H$. Let $L$ be a subgroup with $M \times H \le L \le G \times H$. Then $L$ contains $1 \times H$, and so $L = p(L) \times H$: if $(g, h) \in L$ then $g \in p(L)$; and if $g \in p(L)$, say $(g, h') \in L$, then for every $h \in H$ the element $(g, h) = (g, h')(e, h'^{-1}h)$ lies in $L$. Now $p(L)$ is a subgroup with $M \le p(L) \le G$, so $p(L)$ is $M$ or $G$, and $L$ is $M \times H$ or $G \times H$. So $M \times H$ is a maximal subgroup of $G \times H$, and $\Phi(G \times H) \le M \times H$.
+
+  Intersecting over all maximal subgroups $M$ of $G$ gives $\Phi(G \times H) \le \Phi(G) \times H$; if $G$ has no maximal subgroup this still holds, because then $\Phi(G) \times H = G \times H$. In the same way $\Phi(G \times H) \le G \times \Phi(H)$. A pair lies in both $\Phi(G) \times H$ and $G \times \Phi(H)$ exactly when it lies in $\Phi(G) \times \Phi(H)$.
+
+  *$\Phi(G) \times \Phi(H) \le \Phi(G \times H)$, for finite groups.* The subgroup $G \times 1$ is normal in $G \times H$, and $g \mapsto (g, e)$ is an isomorphism from $G$ onto it. An isomorphism carries maximal subgroups to maximal subgroups, so $\Phi(G \times 1) = \Phi(G) \times 1$. By part 2 of [[grp.nilpotent.frattini-of-normal-subgroup]], $\Phi(G) \times 1 \le \Phi(G \times H)$. In the same way $1 \times \Phi(H) \le \Phi(G \times H)$. As $\Phi(G \times H)$ is a subgroup, it contains every product $(f, e)(e, f') = (f, f')$ with $f \in \Phi(G)$ and $f' \in \Phi(H)$. $\blacksquare$
+source:
+  path: lessons/groups/nilpotent/09-frattini-subgroup.md
+  first: 362
+  last: 375
+cited_uses:
+- atom: grp.nilpotent.frattini-of-normal-subgroup
+  citation: '[[grp.products.direct-product]], [[grp.nilpotent.frattini-of-normal-subgroup]]. Technique:
+    [[tech.project-onto-a-factor]].'
+- atom: grp.products.direct-product
+  citation: '[[grp.products.direct-product]], [[grp.nilpotent.frattini-of-normal-subgroup]]. Technique:
+    [[tech.project-onto-a-factor]].'
+- atom: tech.project-onto-a-factor
+  citation: '[[grp.products.direct-product]], [[grp.nilpotent.frattini-of-normal-subgroup]]. Technique:
+    [[tech.project-onto-a-factor]].'
+legacy_target: grp.nilpotent.frattini-of-product
+references:
+- grp.nilpotent.frattini-of-normal-subgroup
+- grp.products.direct-product
+- tech.project-onto-a-factor
+annotations:
+  uses_note:
+  - '[[grp.products.direct-product]], [[grp.nilpotent.frattini-of-normal-subgroup]]. Technique: [[tech.project-onto-a-factor]].'
+  packaging:
+  - Direct; two inclusions.

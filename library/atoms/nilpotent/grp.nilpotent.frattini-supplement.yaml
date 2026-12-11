@@ -1,0 +1,27 @@
+id: grp.nilpotent.frattini-supplement
+kind: statement
+cluster: nilpotent
+status: draft
+body: |-
+  **Theorem (the Frattini subgroup has no proper supplement).** Let $G$ be a finite group.
+
+  1. If $H$ is a subgroup of $G$ with $G = \Phi(G) H$, then $H = G$.
+  2. A normal subgroup $N$ of $G$ lies in $\Phi(G)$ if and only if the only subgroup $H$ of $G$ with $G = NH$ is $H = G$.
+
+  A subgroup $H$ with $G = NH$ is called a *supplement* of $N$, and a *proper* supplement if $H \ne G$. So part 2 says that the normal subgroups inside $\Phi(G)$ are the normal subgroups with no proper supplement.
+
+  *Where finiteness is used.* In part 2, the direction "if $N \not\le \Phi(G)$ then $N$ has a proper supplement" holds in every group. Part 1, and with it the other direction of part 2, holds in every group in which each proper subgroup lies in a maximal subgroup (Proof A): finite groups, finitely generated groups ([[grp.order.maximal-subgroup-exists]]), and groups with the maximal condition on subgroups ([[grp.series.chain-conditions]]). Part 1 also holds in every group whose Frattini subgroup is finitely generated (Proof B). It fails for the additive group $\mathbb{Q}$ ([[grp.nilpotent.false-frattini-supplement-infinite]]).
+source:
+  path: lessons/groups/nilpotent/09-frattini-subgroup.md
+  first: 189
+  last: 198
+references:
+- grp.nilpotent.false-frattini-supplement-infinite
+- grp.order.maximal-subgroup-exists
+- grp.series.chain-conditions
+relations:
+- relation: contrasts-with
+  target: grp.sylow.frattini-argument
+  reason: The Frattini argument produces a supplement N_G(P) of a normal subgroup; the supplement theorem
+    says that a normal subgroup inside the Frattini subgroup has no supplement except G. Used together
+    they prove that the Frattini subgroup is nilpotent.

@@ -1,0 +1,36 @@
+id: x.grp.series.chain-conditions.05.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  *Max-n gives finite sets.* Let $N \trianglelefteq G$, and let $\mathcal{F}$ be the set of subgroups $\langle X \rangle^G$ with $X$ a finite subset of $N$. Each is a normal subgroup of $G$ contained in $N$, because $N$ is a normal subgroup containing $X$; and $\mathcal{F}$ is not empty, since $\langle \emptyset \rangle^G = 1$. By Max-n, $\mathcal{F}$ has a maximal member $M = \langle X \rangle^G$. If $M \ne N$, take $x \in N \setminus M$. Then $\langle X \cup \lbrace x \rbrace \rangle^G$ is a member of $\mathcal{F}$; it contains $M$, because it is a normal subgroup containing $X$; and it contains $x \notin M$. That contradicts the maximality of $M$. So $N = \langle X \rangle^G$.
+
+  *Finite sets give Max-n.* Let $N_1 \le N_2 \le \cdots$ be normal subgroups of $G$ and $U$ their union. $U$ is a normal subgroup of $G$ (parts 1 and 2 of [[grp.order.union-of-chain-of-subgroups]]). By hypothesis $U = \langle x_1, \dots, x_k \rangle^G$. Each $x_j$ lies in some $N_{i_j}$. Let $n$ be the largest $i_j$, or take $n = 1$ when $k = 0$. Then $N_n$ is a normal subgroup of $G$ containing every $x_j$, so $U \le N_n$, and $N_i = N_n$ for $i \ge n$.
+
+  *The example.* $X = \lbrace b \rbrace$. The normal subgroup $\langle b \rangle^G$ contains $a^k b a^{-k} = \tau_{2^k}$ for every $k \in \mathbb{Z}$, and these generate $A$ (point 1 of the example); and $A$ is a normal subgroup containing $b$. So $A = \langle b \rangle^G$: the subgroup $A$ is not finitely generated as a group, and is generated as a normal subgroup by one element.
+source:
+  path: lessons/groups/series/10-chain-conditions.md
+  first: 642
+  last: 659
+solves: x.grp.series.chain-conditions.05
+techniques:
+- atom: tech.carry-over-by-analogy
+  citation: '[[tech.choose-an-extremal-object]]; [[tech.carry-over-by-analogy]]: the theorem on Max with
+    "normal subgroup" for "subgroup" and "$\langle X \rangle^G$" for "$\langle X \rangle$".'
+- atom: tech.choose-an-extremal-object
+  citation: '[[tech.choose-an-extremal-object]]; [[tech.carry-over-by-analogy]]: the theorem on Max with
+    "normal subgroup" for "subgroup" and "$\langle X \rangle^G$" for "$\langle X \rangle$".'
+references:
+- grp.cosets.normal-closure
+- grp.free.false-normal-closure-finitely-generated
+- grp.order.union-of-chain-of-subgroups
+- grp.series.max-iff-subgroups-finitely-generated.proof-largest-finitely-generated-subgroup
+- tech.carry-over-by-analogy
+- tech.choose-an-extremal-object
+annotations:
+  technique_note:
+  - '[[tech.choose-an-extremal-object]]; [[tech.carry-over-by-analogy]]: the theorem on Max with "normal
+    subgroup" for "subgroup" and "$\langle X \rangle^G$" for "$\langle X \rangle$".'
+  related_uses:
+  - '[[grp.series.max-iff-subgroups-finitely-generated.proof-largest-finitely-generated-subgroup]]; [[grp.cosets.normal-closure]];
+    [[grp.free.false-normal-closure-finitely-generated]].'

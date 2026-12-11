@@ -1,0 +1,17 @@
+id: grp.free.word
+kind: definition
+cluster: free
+status: draft
+body: |-
+  **Definition (words, values and relations).** Let $S$ be a set; its members are called *symbols*. For each $s \in S$ take a new symbol $s^{-1}$, the *formal inverse* of $s$. The symbols and their formal inverses are the *letters*. A *word* in $S$ is a finite sequence of letters, written side by side, such as $a\, b^{-1} a\, a$. The *empty word*, with no letters, is written $\epsilon$. As shorthand, $a^3$ is the word $a\,a\,a$, $a^{-2}$ is $a^{-1} a^{-1}$, and $a^0$ is $\epsilon$. The *formal inverse* of a word $x_1 \cdots x_k$ is the word $x_k^{-1} \cdots x_1^{-1}$, where $(s^{-1})^{-1}$ means $s$.
+
+  An *assignment* of $S$ in a group $G$ is a map $s \mapsto s_G$ from $S$ to $G$. The *value* of the word $x_1 x_2 \cdots x_k$ in $G$ is the product $(x_1)_G (x_2)_G \cdots (x_k)_G$, where $(s^{-1})_G = (s_G)^{-1}$; the value of $\epsilon$ is $e$. When only one group is in play, a symbol and its value are written alike.
+
+  A *relation* in $S$ is an equation $u = v$ between two words. It *holds* in $G$ (under the assignment) when $u$ and $v$ have the same value. A word $w$ written alone as a relation means $w = \epsilon$. Since the value of $u$ equals the value of $v$ exactly when the word $u$ followed by the formal inverse of $v$ has value $e$, every relation can be written as a single word.
+
+  Words are formal objects: $a\,a^{-1}$ and $\epsilon$ are different words, although they have the same value in every group.
+source:
+  path: lessons/groups/free/01-words-and-relations.md
+  first: 130
+  last: 138
+references: []

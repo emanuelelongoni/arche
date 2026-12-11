@@ -1,0 +1,30 @@
+id: grp.cosets.index-two-largest-proper.proof-a-second-coset
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof of the proposition on proper subgroups.**
+
+  *Idea.* An element outside $H$ lies in a coset other than $H$; then Lagrange's theorem converts "at least two cosets" into "at most half the elements".
+
+  1. Since $H \ne G$, there is some $g \in G \setminus H$. The coset $gH$ contains $g = ge$, and $H$ does not, so $gH \ne H$. So $H$ has at least the two left cosets $H = eH$ and $gH$.
+
+  2. Let $G$ be finite. By Lagrange's theorem ([[grp.cosets.lagrange]]), $|G| = [G:H] \cdot |H|$, so $|H| = |G| / [G:H]$. By part 1, $[G:H] \ge 2$, so $|H| \le |G|/2$, and equality holds exactly when $[G:H] = 2$. $\blacksquare$
+source:
+  path: lessons/groups/cosets/10-index-two.md
+  first: 196
+  last: 207
+cited_uses:
+- atom: grp.cosets.coset
+  citation: '[[grp.cosets.coset]], [[grp.cosets.lagrange]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.cosets.coset]], [[grp.cosets.lagrange]].'
+legacy_target: grp.cosets.index-two-largest-proper
+references:
+- grp.cosets.coset
+- grp.cosets.lagrange
+annotations:
+  uses_note:
+  - '[[grp.cosets.coset]], [[grp.cosets.lagrange]].'
+  packaging:
+  - Direct.

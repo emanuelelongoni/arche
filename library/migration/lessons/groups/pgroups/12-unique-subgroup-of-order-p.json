@@ -1,0 +1,327 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.pgroups.unique-subgroup-of-order-p",
+    "title": "p-groups with a unique subgroup of order p",
+    "cluster": "grp.pgroups",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.pgroups.cyclic-maximal-subgroup",
+        "reason": "The lemma on a cyclic subgroup of index p reads its conclusion off the list of non-abelian groups of order p^n with a cyclic subgroup of index p; Proof A of the main theorem and Exercise 15 apply that list to a subgroup or to the whole group."
+      },
+      {
+        "id": "grp.pgroups.cyclic-index-p-normal-form",
+        "reason": "The proof of the properties of the generalised quaternion groups uses the normal form x^a y^b, the uniqueness of a group with given data and the formula for the centre; Step 5 of Proof A and Exercise 15 use the data (r, s) of a pair and the formula for the square of x^c g."
+      },
+      {
+        "id": "grp.pgroups.dihedral-quaternion-semidihedral",
+        "reason": "The generalised quaternion, dihedral and semidihedral groups are the groups defined there by their data; the theorem on the generalised quaternion groups recognises subgroups and quotients by that data."
+      },
+      {
+        "id": "grp.pgroups.two-groups-of-maximal-class-data",
+        "reason": "The lemma on a cyclic subgroup of index p uses the numbers of involutions of the four families of 2-groups; Exercises 1 and 17 use the table of that theorem."
+      },
+      {
+        "id": "grp.pgroups.modular-group-properties",
+        "reason": "The lemma uses that the elements with g^p = e of the modular group form C_p x C_p; Exercise 15 uses that this subgroup is carried to itself by every automorphism."
+      },
+      {
+        "id": "grp.pgroups.units-mod-prime-power",
+        "reason": "Step 5 of Proof A and Exercise 15 use the list of the four solutions of r^2 = 1 modulo 2^m."
+      },
+      {
+        "id": "grp.pgroups.maximal-normal-abelian-self-centralising",
+        "reason": "Proof A of the main theorem and Exercise 15 start from a maximal normal abelian subgroup and use that it is its own centraliser."
+      },
+      {
+        "id": "grp.pgroups.centre-nontrivial",
+        "reason": "The proofs of the equivalences and of the theorem for odd p take a central subgroup of order p."
+      },
+      {
+        "id": "grp.pgroups.normal-subgroups-around-a-normal-subgroup",
+        "reason": "The proof of the theorem for odd p, and Exercise 15, find a normal subgroup of order p^2 of G inside a larger normal subgroup."
+      },
+      {
+        "id": "grp.pgroups.omega-of-order-p-cubed",
+        "reason": "The proof of the theorem for odd p uses that in a non-abelian group of order p^3, p odd, the elements with g^p = e form a subgroup of order at least p^2. This is the one place where p must be odd."
+      },
+      {
+        "id": "grp.pgroups.order-p-squared-classification",
+        "reason": "The proofs of the equivalences and of the theorem for odd p, and the central quotient of Q_8, use that a group of order p^2 is cyclic or C_p x C_p."
+      },
+      {
+        "id": "grp.pgroups.subgroups-of-order-p-squared-group",
+        "reason": "The lemma, Proof B of the main theorem and Exercise 5 use that C_p x C_p has p + 1 subgroups of order p."
+      },
+      {
+        "id": "grp.pgroups.counting-subgroups",
+        "reason": "The second solution of Exercise 5 uses that the number of subgroups of order p of a p-group is 1 modulo p; the examples compare their counts with it."
+      },
+      {
+        "id": "grp.pgroups.subgroups-subnormal",
+        "reason": "Exercise 14 uses that a subgroup of order p^j of a group of order p^n lies in a subgroup of order p^k for every k from j to n."
+      },
+      {
+        "id": "grp.pgroups.cyclic-iff-one-maximal",
+        "reason": "Exercise 3(b) uses that a p-group with at most one maximal subgroup is cyclic."
+      },
+      {
+        "id": "grp.pgroups.maximal-subgroups",
+        "reason": "Exercise 3(b) uses that the maximal subgroups of a p-group are its subgroups of index p."
+      },
+      {
+        "id": "grp.abelian.unique-subgroup-of-order-p-cyclic",
+        "reason": "The theorem on abelian groups is the same statement as that unit; it is restated and proved again here because every other proof of the lesson rests on it."
+      },
+      {
+        "id": "grp.actions.cauchy",
+        "reason": "Used throughout for the fact that a non-trivial p-group contains an element of order p, so that every non-trivial subgroup of G contains a subgroup of order p."
+      },
+      {
+        "id": "grp.homs.n-over-c",
+        "reason": "Step 3 of Proof A embeds G/A in the automorphism group of A."
+      },
+      {
+        "id": "grp.homs.aut-of-cyclic",
+        "reason": "Step 3 of Proof A identifies the automorphisms of a cyclic group of order p^m with the units modulo p^m."
+      },
+      {
+        "id": "grp.homs.first-isomorphism",
+        "reason": "Proofs A and B of the theorem on abelian groups compare the orders of a kernel and an image; Step 3 of Proof A identifies G/A with its image in the group of units."
+      },
+      {
+        "id": "grp.homs.correspondence",
+        "reason": "Proof A takes the preimage of a subgroup of order p of the image of G in the group of units; the proof for odd p takes the preimage of a normal subgroup of G/Z_0."
+      },
+      {
+        "id": "grp.homs.characteristic-in-normal",
+        "reason": "The proof for odd p and Exercises 6 and 15 use that a characteristic subgroup of a normal subgroup is normal."
+      },
+      {
+        "id": "grp.foundations.subgroups-of-cyclic",
+        "reason": "Used for the fact that a cyclic group has exactly one subgroup of each order dividing its order, namely in the converse of the main theorem and in the subgroups of Q_(2^n) that lie in the cyclic subgroup of index 2."
+      },
+      {
+        "id": "grp.foundations.order-of-power",
+        "reason": "Proof A of the theorem on abelian groups uses that an element b other than e of a p-group has order p times the order of b^p."
+      },
+      {
+        "id": "grp.cosets.lagrange",
+        "reason": "Used for the fact that the order of an element or subgroup of a group of order p^n is a power of p."
+      },
+      {
+        "id": "grp.cosets.product-formula",
+        "reason": "The proof of the equivalences computes the order of the product of two subgroups of order p."
+      },
+      {
+        "id": "grp.cosets.product-is-subgroup",
+        "reason": "The proof of the equivalences uses that the product of a central subgroup with any subgroup is a subgroup."
+      },
+      {
+        "id": "grp.cosets.index-two-normal",
+        "reason": "The list of normal subgroups of Q_(2^n) uses that a subgroup of index 2 is normal."
+      },
+      {
+        "id": "grp.zoo.q8",
+        "reason": "The pair and two false statements use Q_8 as the group of the eight quaternions 1, -1, i, -i, j, -j, k, -k."
+      },
+      {
+        "id": "grp.zoo.dicn",
+        "reason": "The false statement on groups that are not p-groups uses the dicyclic group of order 12."
+      },
+      {
+        "id": "grp.zoo.heisenberg-p",
+        "reason": "The example of order 27 and Exercise 1 use the Heisenberg group of order 27, of exponent 3."
+      },
+      {
+        "id": "grp.actions.orbit-stabiliser",
+        "reason": "The solution of Exercise 11 computes the size of an orbit with trivial stabiliser."
+      },
+      {
+        "id": "grp.sylow.existence",
+        "reason": "Exercises 4, 12 and 13 speak of a Sylow subgroup of a finite group."
+      },
+      {
+        "id": "grp.sylow.containment",
+        "reason": "The solution of Exercise 13 puts a subgroup of order 8 inside a Sylow 2-subgroup."
+      },
+      {
+        "id": "grp.linear.order-of-gl",
+        "reason": "The solution of Exercise 13 uses the order of SL_2(F_p)."
+      },
+      {
+        "id": "grp.foundations.unique-involution-central",
+        "reason": "The solution of Exercise 4 uses that a conjugate of the only involution is that involution."
+      }
+    ],
+    "techniques": [
+      "tech.take-a-self-centralising-normal-subgroup",
+      "tech.act-on-normal-subgroup-by-automorphisms",
+      "tech.take-an-outside-element-and-find-its-relations",
+      "tech.change-the-presentation",
+      "tech.study-the-nth-power-map",
+      "tech.count-elements-by-order",
+      "tech.induct-through-the-centre",
+      "tech.pass-through-a-characteristic-subgroup",
+      "tech.lift-from-a-quotient",
+      "tech.multiply-by-a-normal-subgroup",
+      "tech.rewrite-to-a-normal-form",
+      "tech.realise-inside-a-concrete-group",
+      "tech.distinguish-by-an-invariant",
+      "tech.search-the-small-groups-first",
+      "tech.average-over-the-group",
+      "tech.classify-matrices-by-canonical-form",
+      "tech.tabulate-and-guess",
+      "tech.rule-out-a-complement-by-element-orders",
+      "tech.ask-what-the-proof-used",
+      "tech.drop-a-hypothesis"
+    ],
+    "connections": [
+      {
+        "from": "grp.pgroups.unique-subgroup-of-order-p",
+        "rel": "uses",
+        "to": "grp.pgroups.cyclic-maximal-subgroup",
+        "reason": "Proof A reduces to a group with a cyclic subgroup of index p and reads the answer off the classification of those groups."
+      },
+      {
+        "from": "grp.pgroups.unique-subgroup-of-order-p",
+        "rel": "generalises",
+        "to": "grp.abelian.unique-subgroup-of-order-p-cyclic",
+        "reason": "For an abelian p-group the theorem says that one subgroup of order p forces the group to be cyclic; without commutativity the generalised quaternion groups appear."
+      },
+      {
+        "from": "grp.pgroups.abelian-unique-subgroup-of-order-p",
+        "rel": "equivalent-to",
+        "to": "grp.abelian.unique-subgroup-of-order-p-cyclic",
+        "reason": "Both say that a non-trivial finite abelian p-group with exactly one subgroup of order p is cyclic."
+      },
+      {
+        "from": "grp.pgroups.abelian-unique-subgroup-of-order-p.proof-p-th-power-map-has-kernel-of-order-p",
+        "rel": "same-idea-as",
+        "to": "grp.abelian.unique-subgroup-of-order-p-cyclic.proof-through-p-th-powers",
+        "reason": "Both show that the p-th power map has a kernel of order p, apply induction to its image and take a p-th root of a generator of the image."
+      },
+      {
+        "from": "grp.pgroups.abelian-unique-subgroup-of-order-p.proof-count-the-solutions-of-x-to-the-p-to-the-k",
+        "rel": "same-idea-as",
+        "to": "grp.abelian.finite-subgroup-of-field-cyclic",
+        "reason": "Both bound the number of solutions of x^d = e by d and conclude that some element has order equal to the order of the group."
+      },
+      {
+        "from": "grp.pgroups.odd-non-cyclic-has-normal-rank-two",
+        "rel": "contrasts-with",
+        "to": "grp.pgroups.false-non-cyclic-has-normal-klein",
+        "reason": "The statement for odd p fails for p = 2, for Q_8 (no Klein subgroup) and for D_8 (Klein subgroups, none normal)."
+      },
+      {
+        "from": "grp.pgroups.unique-subgroup-of-order-p.proof-maximal-normal-abelian-subgroup",
+        "rel": "uses",
+        "to": "grp.pgroups.maximal-normal-abelian-self-centralising",
+        "reason": "The proof embeds the quotient by a maximal normal abelian subgroup A in the automorphism group of A, which needs that A is its own centraliser."
+      },
+      {
+        "from": "grp.pgroups.false-unique-involution-cyclic",
+        "rel": "same-idea-as",
+        "to": "grp.classification.false-unique-involution-cyclic",
+        "reason": "Both refute \"one involution forces cyclic\" by Q_8."
+      },
+      {
+        "from": "grp.pgroups.false-unique-subgroups-of-prime-order-cyclic",
+        "rel": "illuminates",
+        "to": "grp.extensions.all-sylow-cyclic",
+        "reason": "The dicyclic group of order 12 has cyclic Sylow subgroups and is not cyclic; how groups with all Sylow subgroups cyclic are built is the subject of that theorem."
+      },
+      {
+        "from": "grp.pgroups.generalised-quaternion-properties",
+        "rel": "specialises",
+        "to": "grp.zoo.dicn",
+        "reason": "The generalised quaternion groups are the dicyclic groups of 2-power order; the theorem lists their subgroups and quotients."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/unique_subgroup_of_order_p.py"
+      ],
+      "attack": {
+        "date": "2026-12-10",
+        "objections": 9,
+        "open": 0,
+        "note": "first mathematical attack with SageMath"
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 127,
+      "last": 143,
+      "text": "# p-groups with a unique subgroup of order p\n\nThroughout, $p$ is a prime and all groups are finite. Groups are written multiplicatively with identity $e$. A group of order $p$ is cyclic and each of its $p - 1$ elements other than $e$ generates it; so two different subgroups of order $p$ meet only in $e$, every element of order $p$ lies in exactly one subgroup of order $p$, and\n\n$$\\text{the number of subgroups of order } p \\ = \\ \\frac{\\text{the number of elements of order } p}{p - 1} .$$\n\nFor $p = 2$ this is the number of *involutions* (elements of order $2$). For a group $E$ we write $K(E) = \\lbrace g \\in E : g^p = e \\rbrace$; it is a set, and it need not be a subgroup. A *Klein subgroup* is a subgroup isomorphic to $V_4 = C_2 \\times C_2$.\n\nNotation from the lesson before this one ([[lesson.grp.pgroups.cyclic-maximal-subgroup]]) is used throughout. If $G$ has order $p^n$, $x \\in G$ has order $N = p^{n-1}$ and $y \\in G$ lies outside $\\langle x \\rangle$, then $(x, y)$ is a *pair of $G$ with data $(r, s)$*, where $y x y^{-1} = x^r$ and $y^p = x^s$; every element of $G$ is $x^a y^b$ for exactly one $a$ modulo $N$ and one $b$ with $0 \\le b < p$, and two groups with pairs with the same data are isomorphic ([[grp.pgroups.cyclic-index-p-normal-form]]). The *generalised quaternion group* $Q_{2^n}$, for $n \\ge 3$, is the group of order $2^n$ with a pair $(x, y)$ with data $(-1,\\ 2^{n-2})$:\n\n$$Q_{2^n}: \\qquad \\lvert x \\rvert = 2^{n-1}, \\qquad y \\notin \\langle x \\rangle, \\qquad y x y^{-1} = x^{-1}, \\qquad y^2 = x^{2^{n-2}} = z .$$\n\n$Q_8$ is the quaternion group ([[grp.zoo.q8]]). $D_m$ is the dihedral group of order $2m$; the dihedral, semidihedral and modular $2$-groups $D_{2^{n-1}}$, $SD_{2^n}$, $M_{2^n}$ and the modular group $M_{p^n}$ are as in [[grp.pgroups.dihedral-quaternion-semidihedral]] and [[grp.pgroups.modular-group]]. $U(p^m)$ is the group of units modulo $p^m$.\n\n## Two cases first"
+    },
+    {
+      "first": 166,
+      "last": 167,
+      "text": "## Statements"
+    },
+    {
+      "first": 214,
+      "last": 215,
+      "text": "## Proofs"
+    },
+    {
+      "first": 398,
+      "last": 399,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 484,
+      "last": 487,
+      "text": "## Exercises\n\nIn the exercises $Q_{2^n}$ has its pair $(x, y)$, with $x$ of order $2^{n-1}$, $y x y^{-1} = x^{-1}$ and $y^2 = z = x^{2^{n-2}}$, and $X = \\langle x \\rangle$."
+    },
+    {
+      "first": 915,
+      "last": 992,
+      "text": "## Techniques in this lesson\n\n**[[tech.take-a-self-centralising-normal-subgroup]]: choose a normal abelian subgroup $A$ that is maximal; then $C_G(A) = A$ and $G/A$ embeds in $\\operatorname{Aut}(A)$.** This is the frame of Proof A of the main theorem and of Exercises 9 and 15. Where else: [[grp.pgroups.maximal-normal-abelian-self-centralising]]; [[grp.pgroups.normal-abelian-subgroup-bound]]; [[grp.nilpotent.fitting-self-centralising]].\n\n**[[tech.act-on-normal-subgroup-by-automorphisms]]: what is known about $\\operatorname{Aut}(A)$ limits how the rest of the group acts on $A$.** Used in Steps 3 to 5 of Proof A: the image of $G$ in the units modulo $2^m$ has order at most $2$. Used again in Exercises 9 and 15. Where else: [[grp.homs.n-over-c]]; [[grp.pgroups.normal-of-order-p-central]]; [[grp.pgroups.cyclic-maximal-subgroup.proof-action-on-the-cyclic-subgroup]].\n\n**[[tech.take-an-outside-element-and-find-its-relations]] and [[tech.change-the-presentation]].** In Step 5 of Proof A an element $g$ outside $A$ has its action and its square pinned down, and is then replaced by $x^c g$ to make the square trivial; in the proof of the theorem on the generalised quaternion groups a subgroup is recognised from a new pair $(x^d, x^c y)$. Where else: [[grp.pgroups.cyclic-maximal-subgroup.proof-action-on-the-cyclic-subgroup]]; [[grp.pgroups.order-p-cubed.proof-case-p-equals-2-by-an-element-of-order-4]]; [[grp.classification.order-2p]].\n\n**[[tech.study-the-nth-power-map]]: in an abelian group $a \\mapsto a^p$ is a homomorphism; look at its kernel and its image.** Used in Proofs A and B of the theorem on abelian groups. Where else: [[grp.abelian.unique-subgroup-of-order-p-cyclic.proof-through-p-th-powers]]; [[grp.pgroups.omega-and-p-th-powers]]; [[grp.pgroups.p-th-power-map-class-two]], where it is a homomorphism for odd $p$ in a group that is not abelian.\n\n**[[tech.count-elements-by-order]]: count the solutions of $g^d = e$, or the elements of each order.** Used in Proof B of the theorem on abelian groups, in the examples, and in Exercises 1 and 16. Where else: [[grp.pgroups.counting-elements-of-order-p]]; [[grp.foundations.cyclic-by-counting]]; [[grp.pgroups.two-groups-of-maximal-class-data]].\n\n**[[tech.induct-through-the-centre]] and [[tech.lift-from-a-quotient]].** The proof for odd $p$ divides by a central subgroup of order $p$, applies the induction hypothesis to the quotient and pulls a normal subgroup back. Where else: [[grp.pgroups.subgroups-of-every-order]]; [[grp.pgroups.normalisers-grow]]; [[grp.homs.correspondence]].\n\n**[[tech.pass-through-a-characteristic-subgroup]]: a subgroup of a normal subgroup that is defined without choices is normal in the whole group.** Used in the proof for odd $p$ (the solutions of $g^p = e$ in $E$), in Exercise 6(c) and in Steps 0 and 2 of Exercise 15; Exercise 8 is a failed use of it. Where else: [[grp.homs.characteristic-in-normal]]; [[grp.pgroups.omega-and-p-th-powers]]; [[grp.pgroups.frattini-of-p-group]].\n\n**[[tech.multiply-by-a-normal-subgroup]]: a central (or normal) subgroup times any subgroup is a subgroup.** Used in the proof that (c) implies (a): a central subgroup of order $p$ times another subgroup of order $p$ is $C_p \\times C_p$. Where else: [[grp.cosets.product-is-subgroup]]; [[grp.pgroups.normalisers-grow]]; [[x.grp.extensions.all-sylow-cyclic.14]].\n\n**[[tech.rewrite-to-a-normal-form]].** Used in the proof of the theorem on the generalised quaternion groups and in Exercises 2 and 17. Where else: [[grp.pgroups.cyclic-index-p-normal-form]]; [[grp.pgroups.heisenberg-recognition]].\n\n**[[tech.realise-inside-a-concrete-group]].** The generalised quaternion groups are found inside the quaternions (the example) and inside $SL_2(\\mathbb{F}_p)$ (Exercise 13). Where else: [[grp.zoo.q8]]; [[grp.zoo.sl2-f3]].\n\n**[[tech.distinguish-by-an-invariant]].** Used in Exercise 6(b). Where else: [[grp.pgroups.cyclic-maximal-subgroup.proof-distinct-by-involutions-and-centre]]; [[grp.pgroups.order-16-invariants]].\n\n**[[tech.search-the-small-groups-first]].** Used in Exercises 3 and 7: $Q_8$, $D_4$ and $D_8$ are the witnesses. Where else: [[grp.pgroups.false-all-proper-subgroups-cyclic]]; [[grp.zoo.counterexamples]].\n\n**[[tech.average-over-the-group]].** Used in Exercise 12. Where else: [[grp.extensions.maschke]].\n\n**[[tech.classify-matrices-by-canonical-form]] and [[tech.tabulate-and-guess]].** Used in Exercise 13. Where else: [[grp.linear.order-of-gl]]; [[x.grp.pgroups.cyclic-maximal-subgroup.13]].\n\n**[[tech.rule-out-a-complement-by-element-orders]].** Used in Exercise 10(b). Where else: [[grp.pgroups.false-cyclic-index-p-always-splits]]; [[grp.pgroups.false-q8-is-split]].\n\n**[[tech.ask-what-the-proof-used]] and [[tech.drop-a-hypothesis]].** Exercise 15 reruns Proof A with a weaker hypothesis; Exercise 16(b) and the false statements drop commutativity, the prime power order and the oddness of $p$ in turn. Where else: [[grp.pgroups.false-non-cyclic-has-normal-klein]]; [[grp.abelian.false-finite-subgroup-of-division-ring-cyclic]].\n\nExercises 4, 5, 11 and 14 use none of these techniques; each says so in its solution.\n\n## Connections\n\n- **What the lesson uses.** The main theorem rests on four things. The abelian case ([[grp.abelian.unique-subgroup-of-order-p-cyclic]], proved again here). A normal abelian subgroup that is its own centraliser ([[grp.pgroups.maximal-normal-abelian-self-centralising]]), which turns the question into one about a subgroup of the automorphism group of a cyclic group ([[grp.homs.n-over-c]], [[grp.homs.aut-of-cyclic]]). The classification of the $p$-groups with a cyclic subgroup of index $p$, with the numbers of involutions of the four families of $2$-groups ([[grp.pgroups.cyclic-maximal-subgroup]], [[grp.pgroups.two-groups-of-maximal-class-data]], [[grp.pgroups.modular-group-properties]]). And the units modulo $2^m$ ([[grp.pgroups.units-mod-prime-power]]). The proof for odd $p$ uses instead the non-abelian groups of order $p^3$ ([[grp.pgroups.omega-of-order-p-cubed]]) and normal subgroups of every order inside a normal subgroup ([[grp.pgroups.normal-subgroups-around-a-normal-subgroup]]).\n- **What it generalises.** For abelian groups the theorem is the cyclicity criterion [[grp.abelian.unique-subgroup-of-order-p-cyclic]]; the generalised quaternion groups are what commutativity was excluding. For groups of order $p^2$ it is part 3 of [[grp.pgroups.subgroups-of-order-p-squared-group]].\n- **What uses it.** The identification of $Q_{16}$ in the list of small groups ([[lesson.grp.classification.list-up-to-15]]); the groups all of whose Sylow subgroups are cyclic, where for odd order \"every abelian subgroup is cyclic\" is enough ([[grp.extensions.all-sylow-cyclic]], [[grp.extensions.false-every-abelian-subgroup-cyclic-suffices]]); the Sylow $2$-subgroups of $SL_2(\\mathbb{F}_p)$ (Exercise 13) and, by Exercise 12, of any finite group acting linearly with no fixed non-zero vectors. The generalised quaternion groups are the dicyclic groups of $2$-power order ([[grp.zoo.dicn]], [[grp.zoo.generalised-quaternion-groups]]).\n- **What it is easily confused with.** One involution does not make a $2$-group cyclic ([[grp.pgroups.false-unique-involution-cyclic]]), and the exception is not $Q_8$ alone ([[grp.pgroups.false-unique-involution-q8-or-cyclic]]). \"No subgroup $C_p \\times C_p$\" and \"no normal subgroup $C_p \\times C_p$\" are the same for odd $p$, by the theorem on odd $p$, and different for $p = 2$ ([[grp.pgroups.false-non-cyclic-has-normal-klein]], Exercise 15). The theorem is about groups of prime power order; one subgroup of each prime order in a group of composite order says something only about its Sylow subgroups ([[grp.pgroups.false-unique-subgroups-of-prime-order-cyclic]]). A cyclic centre is weaker than one subgroup of order $p$ (Exercise 3). One subgroup of *index* $p$ is a different condition, and it does force a $p$-group to be cyclic ([[grp.pgroups.cyclic-iff-one-maximal]]).\n- Outside group theory: the finite groups of non-zero elements of a field are cyclic, and those of the quaternions need not be ([[grp.abelian.finite-subgroup-of-field-cyclic]], the example on the quaternions, Exercise 16). No other connection outside group theory was looked for.\n\n## Check record\n\n**Attack, 10 December 2026.** The mathematical review re-derived the maximal normal abelian subgroup argument, the odd-prime induction, and the quaternion subgroup and quotient counts. [SageMath checks](../../audit/cas/sage/pgroups-12.py) independently enumerate the small groups with one subgroup of prime order or no normal Klein subgroup, and test the Sylow subgroups of special linear groups over finite fields of odd order.\n\n**Script.** `checks/unique_subgroup_of_order_p.py` is plain Python and runs in under ten seconds. It builds groups from the product rule of the normal-form theorem of the lesson before this one, $(a, b) = x^a y^b$, and as direct products, semidirect products, matrix groups over $\\mathbb{F}_3$, $\\mathbb{F}_5$, $\\mathbb{F}_7$ and a group of quaternions with coordinates in $\\mathbb{Q}(\\sqrt 2)$. It lists **all** subgroups of each group by adjoining elements one at a time. Its test set is: all $5$ groups of order $8$, $14$ pairwise non-isomorphic groups of order $16$, all $5$ groups of order $27$, the groups of order $2$, $3$, $4$, $5$, $9$, $25$, eight groups of order $81$, ten of order $32$ and the four families of order $64$. A line of its output starting `ok` names a unit whose concrete claims were asserted; a line starting `instances` names a general statement that was only tested on the groups listed.\n\nUnits marked `script`, and what is asserted:\n\n- the pair: the numbers of involutions of the five groups of order $8$, the subgroups of $C_8$ and $Q_8$, and which of the five have a Klein subgroup or a non-cyclic abelian subgroup;\n- the examples on $Q_8$ and $Q_{16}$, on $SD_{16}$ and $M_{16}$, and on order $27$: every subgroup, count, order and normality statement in them;\n- the four false statements: the witnesses $Q_8$, $Q_{16}$, $D_8$, $SD_{16}$, $D_4$ and the dicyclic group of order $12$, with the counts stated; that only $C_{16}$ and $Q_{16}$ among the $14$ groups of order $16$ built have one involution;\n- Exercises 1, 2, 6, 7 and 8: the stated answers; Exercise 3: the witnesses, and parts (b) and (d) on the groups of order at most $27$; Exercise 5: the two groups attaining the bound, and the bound on the groups of order at most $27$; Exercise 12: the identity for the sums in the Klein subgroups of $GL_2(\\mathbb{F}_5)$ and the instance $Q_8 \\le SL_2(\\mathbb{F}_3)$; Exercise 13: for $p = 3, 5, 7$ the order, the single involution, the matrices $a, b$ with the stated $\\alpha, \\beta$, and a Sylow $2$-subgroup with quaternion data of order $8$, $8$, $16$; Exercise 16(b): the $12$ and $2$ solutions.\n\nUnits without a `script` mark:\n\n- all six theorems and all eight proofs. They are general statements and arguments. The script tests them as instances: the theorem on abelian groups on $33$ abelian groups of order up to $125$; the lemma on all $217$ admissible data $(r, s)$ at orders $4$ to $125$; the main theorem and the four equivalences on the test set; the theorem for odd $p$ on $13$ non-cyclic groups of order $9$, $25$, $27$, $81$; the theorem on the generalised quaternion groups, all five parts, for $n = 3, 4, 5, 6$; and for Proof A the facts about units modulo $2^m$ for $3 \\le m \\le 8$ and the existence of the correcting exponent $c$;\n- the example on the quaternions (its general part is an argument; the script builds the groups for $n = 3$ and $n = 4$ only);\n- Exercises 4 and 9 (nothing to compute), and Exercises 10, 11, 14, 15 and 17 (general statements, tested as instances: 10, 11 and 14 on the test set, 15 on the $2$-groups of the test set and on every group of order $16$, $32$, $64$ with a cyclic subgroup of index $2$, and 17 for $n = 3, 4, 5, 6$).\n\nThe script cannot check completeness of a list of groups of a given order. Where the lesson says \"the $14$ groups of order $16$\" or \"the five groups of order $27$\", the script checks that the groups it builds are pairwise non-isomorphic, not that there are no others.\n\n**Departures from the plan.**\n\n- A lemma is added, `grp.pgroups.unique-subgroup-of-order-p-with-cyclic-maximal-subgroup`, with its proof. The plan had it as an exercise theme (\"a group of order $2^n$ with a unique involution and an element of order $2^{n-1}$\"); Proof A needs it, so it is a unit and not an exercise.\n- The theorem `grp.pgroups.every-abelian-subgroup-cyclic` is stated for non-trivial groups, because the trivial group has no subgroup of order $p$ and satisfies the other conditions; a fourth condition (every subgroup of order $p^2$ is cyclic) is added.\n- The theorem `grp.pgroups.generalised-quaternion-properties` has two parts more than the plan: the number of subgroups of each order, and the normal subgroups and quotients. The plan gave it no proof; one is added. For $n = 3$ the central quotient is $V_4$, which the plan's wording \"dihedral of order $2^{n-1}$\" covers only if $V_4$ counts as dihedral.\n- Proof A does not show that $G/A$ \"acts by inversion\", as the plan's idea line has it. It shows that $G/A$ has order $2$ and applies the lemma to $G$; this avoids identifying $A$ inside a group known only up to isomorphism.\n- A second proof of the theorem on abelian groups is added (`proof-count-the-solutions-of-x-to-the-p-to-the-k`), because the planned proof is the one already in the cluster on abelian groups.\n- Exercise themes changed. \"All groups of order $16$ with exactly three involutions\" became \"find five\" (Exercise 6), since completeness needs the list of groups of order $16$, which is a later lesson. \"Identify the Sylow $2$-subgroup of $SL_2(\\mathbb{F}_p)$ for $p = 3, 5, 7$\" is done for every odd $p$. The themes on quotients of $Q_{2^n}$ and on its subgroups are in the theorem, not in exercises; \"not a semidirect product\" is Exercise 10(b) for every group of the theorem. Exercises 4, 11, 15 and 17 are not in the plan.\n- The plan's technique ids `tech.n-over-c`, `tech.quotient-by-a-central-subgroup`, `tech.characteristic-in-normal` and `tech.linearise-over-f-p` are not in the registry; registry ids for the same moves are used.\n- Planned `assumes` not listed: `grp.pgroups.omega-and-p-th-powers` and `grp.pgroups.subgroups-of-every-order` (not needed), `grp.homs.characteristic-subgroup` (the theorem `grp.homs.characteristic-in-normal` is cited instead).\n\n**What a checker should look at first.** Step 5 of Proof A (that a subgroup of order at least $4$ of the units modulo $2^m$ contains $1 + 2^{m-1}$, and the choice of $c$); parts 3 to 5 of the theorem on the generalised quaternion groups; the case of the proof for odd $p$ in which $E$ is abelian; and the solution of Exercise 15, which is long and is tested by the script only on groups of order at most $64$."
+    }
+  ],
+  "units": [
+    "grp.pgroups.pair-order-8-one-or-several-subgroups-of-order-2",
+    "grp.pgroups.abelian-unique-subgroup-of-order-p",
+    "grp.pgroups.generalised-quaternion-properties",
+    "grp.pgroups.unique-subgroup-of-order-p-with-cyclic-maximal-subgroup",
+    "grp.pgroups.unique-subgroup-of-order-p",
+    "grp.pgroups.every-abelian-subgroup-cyclic",
+    "grp.pgroups.odd-non-cyclic-has-normal-rank-two",
+    "grp.pgroups.abelian-unique-subgroup-of-order-p.proof-p-th-power-map-has-kernel-of-order-p",
+    "grp.pgroups.abelian-unique-subgroup-of-order-p.proof-count-the-solutions-of-x-to-the-p-to-the-k",
+    "grp.pgroups.generalised-quaternion-properties.proof-intersect-with-the-cyclic-subgroup",
+    "grp.pgroups.unique-subgroup-of-order-p-with-cyclic-maximal-subgroup.proof-count-subgroups-of-order-p-on-the-list",
+    "grp.pgroups.every-abelian-subgroup-cyclic.proof-pair-with-a-central-subgroup",
+    "grp.pgroups.unique-subgroup-of-order-p.proof-maximal-normal-abelian-subgroup",
+    "grp.pgroups.odd-non-cyclic-has-normal-rank-two.proof-elements-of-order-p-in-a-normal-subgroup-of-order-p-cubed",
+    "grp.pgroups.unique-subgroup-of-order-p.proof-normal-rank-two-for-odd-p",
+    "grp.pgroups.eg-subgroups-of-q8-and-q16",
+    "grp.pgroups.eg-finite-2-subgroups-of-the-quaternions",
+    "grp.pgroups.eg-sd16-and-m16-are-not-on-the-list",
+    "grp.pgroups.eg-order-27-subgroups-of-order-3",
+    "grp.pgroups.false-unique-involution-cyclic",
+    "grp.pgroups.false-unique-involution-q8-or-cyclic",
+    "grp.pgroups.false-non-cyclic-has-normal-klein",
+    "grp.pgroups.false-unique-subgroups-of-prime-order-cyclic",
+    "x.grp.pgroups.unique-subgroup-of-order-p.01",
+    "x.grp.pgroups.unique-subgroup-of-order-p.02",
+    "x.grp.pgroups.unique-subgroup-of-order-p.03",
+    "x.grp.pgroups.unique-subgroup-of-order-p.04",
+    "x.grp.pgroups.unique-subgroup-of-order-p.05",
+    "x.grp.pgroups.unique-subgroup-of-order-p.06",
+    "x.grp.pgroups.unique-subgroup-of-order-p.07",
+    "x.grp.pgroups.unique-subgroup-of-order-p.08",
+    "x.grp.pgroups.unique-subgroup-of-order-p.09",
+    "x.grp.pgroups.unique-subgroup-of-order-p.10",
+    "x.grp.pgroups.unique-subgroup-of-order-p.11",
+    "x.grp.pgroups.unique-subgroup-of-order-p.12",
+    "x.grp.pgroups.unique-subgroup-of-order-p.13",
+    "x.grp.pgroups.unique-subgroup-of-order-p.14",
+    "x.grp.pgroups.unique-subgroup-of-order-p.15",
+    "x.grp.pgroups.unique-subgroup-of-order-p.16",
+    "x.grp.pgroups.unique-subgroup-of-order-p.17"
+  ]
+}

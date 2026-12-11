@@ -1,0 +1,39 @@
+id: x.grp.pgroups.centre.02.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** Only (d) and (f): (d) is the class equation of $D_4$ and of $Q_8$, and (f) is that of $C_2 \times D_4$.
+
+  In each list the number of $1$s is the order of the centre and the other numbers are the non-central class sizes, by [[grp.pgroups.class-sizes-powers-of-p]].
+
+  (a) A class size divides the group order, being the index of a centraliser; $2$ does not divide $9$.
+  (b) Here $n = 4$, $p = 2$, and a non-central class has size at most $p^{n-2} = 4$; the $8$ is too large. (Directly: a class of size $8$ would have a centraliser of order $2$, but the centraliser contains the centre, of order $2$, and the element itself, which is not central.)
+  (c) Here $n = 3$, $p = 3$, and a non-central class has size at most $3$; the $9$s are too large.
+  (e) Here $n = 2$, and a group of order $p^2$ has no non-central class at all (the remark after the proof of the class-size theorem); a group of order $25$ is abelian, with $25$ classes.
+  (d) and (f) were computed in the pair and in the example on $C_2 \times D_4$.
+source:
+  path: lessons/groups/pgroups/01-centre.md
+  first: 386
+  last: 414
+solves: x.grp.pgroups.centre.02
+techniques:
+- atom: tech.class-equation
+  citation: '[[tech.class-equation]].'
+references:
+- grp.classification.order-12
+- grp.pgroups.centre-index-at-least-p-squared
+- grp.pgroups.class-sizes-powers-of-p
+- grp.pgroups.order-p-cubed
+- tech.class-equation
+- x.grp.pgroups.centre.13
+annotations:
+  technique_note:
+  - '[[tech.class-equation]].'
+  related_uses:
+  - 'The same bounds decide which orders the centre can have, in [[x.grp.pgroups.centre.13]] and [[grp.pgroups.order-p-cubed]].
+    For groups that are not $p$-groups the general tests are weaker: each class size and the number of
+    $1$s, which is $|Z(G)|$, divide $|G|$; each class size divides $|G|/|Z(G)|$, because $Z(G) \le C_G(x)$;
+    and $|G|/|Z(G)|$ is not a prime ([[grp.pgroups.centre-index-at-least-p-squared]]). A list can pass
+    all of these and still not occur: $12 = 1 + 1 + 2 + 2 + 2 + 2 + 2$ passes them, but none of the five
+    groups of order $12$ ([[grp.classification.order-12]]) has that class equation.'

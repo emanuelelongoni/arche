@@ -1,0 +1,37 @@
+id: x.grp.homs.kernels-and-projections.09.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  Recall that $N_G(P) = \lbrace g \in G : g P g^{-1} = P \rbrace$ ([[grp.cosets.normaliser]]).
+
+  (a) Let $g \in f^{-1}(N_H(L))$, so that $f(g) L f(g)^{-1} = L$. For $x \in P$, $f(g x g^{-1}) = f(g) f(x) f(g)^{-1}$ lies in $f(g) L f(g)^{-1} = L$, so $g x g^{-1} \in P$; hence $g P g^{-1} \subseteq P$. Since $N_H(L)$ is a subgroup, $f(g^{-1}) = f(g)^{-1}$ also lies in it, so the same argument with $g^{-1}$ gives $g^{-1} P g \subseteq P$, that is $P \subseteq g P g^{-1}$. So $g P g^{-1} = P$ and $g \in N_G(P)$.
+
+  (b) If $L \trianglelefteq H$ then $N_H(L) = H$, so $f^{-1}(N_H(L)) = G$, and (a) gives $N_G(P) = G$: $P$ is normal.
+
+  (c) Let $f$ be surjective and $g \in N_G(P)$. By [[grp.homs.image-preimage-formulas]], $f(P) = L \cap \operatorname{im} f = L$. Then
+
+  $$f(g) L f(g)^{-1} = f(g) f(P) f(g)^{-1} = f(g P g^{-1}) = f(P) = L ,$$
+
+  so $f(g) \in N_H(L)$, that is $g \in f^{-1}(N_H(L))$.
+
+  (d) Let $f$ be the inclusion of $G = \lbrace e, (1\,2) \rbrace$ in $S_3$ and $L = \lbrace e, (1\,3) \rbrace$. Then $P = \lbrace e \rbrace$, whose normaliser is all of $G$. The normaliser contains $L$, so by Lagrange its order is $2$ or $6$. Conjugating $(1\,3)$ by $(1\,2)$ moves it outside $L$, ruling out order $6$. Hence $N_{S_3}(L) = L$, and $f^{-1}(N_{S_3}(L)) = f^{-1}(L) = \lbrace e \rbrace \ne G = N_G(P)$.
+source:
+  path: lessons/groups/homomorphisms/04-kernels-and-projections.md
+  first: 561
+  last: 586
+solves: x.grp.homs.kernels-and-projections.09
+techniques: []
+references:
+- grp.cosets.normaliser
+- grp.homs.image-preimage-formulas
+- grp.homs.n-over-c
+- grp.homs.preimage-of-subgroup
+annotations:
+  technique_note:
+  - None from the registry. The solution pushes a conjugate through $f$ and reads off the definition of
+    a normaliser.
+  related_uses:
+  - Part (b) is the second part of [[grp.homs.preimage-of-subgroup]], obtained here as a special case
+    of a statement about normalisers. Normalisers measure how far a subgroup is from normal, and the same
+    measure is passed along homomorphisms in [[grp.homs.n-over-c]].

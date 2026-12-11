@@ -1,0 +1,23 @@
+id: x.grp.series.schreier-refinement.09
+kind: problem
+cluster: series
+status: draft
+body: |-
+  Let $\mathcal{H} : G = H_0 \ge \cdots \ge H_m = 1$ and $\mathcal{K} : G = K_0 \ge \cdots \ge K_n = 1$ be subnormal series. The argument below claims that inserting $H_i \cap K_1, \dots, H_i \cap K_{n-1}$ between $H_i$ and $H_{i+1}$, for each $i$, gives a subnormal refinement of $\mathcal{H}$ of length $mn$. Exactly one step is wrong. Which, and why?
+
+  > (1) Each $H_i \cap K_j$ is a subgroup of $H_i$.
+  > (2) $H_i \cap K_{j+1} \trianglelefteq H_i \cap K_j$: conjugation by an element of $H_i \cap K_j$ preserves $H_i$, and preserves $K_{j+1}$ because $K_{j+1} \trianglelefteq K_j$.
+  > (3) $H_i \cap K_0 = H_i$, since $K_0 = G$.
+  > (4) $H_i \cap K_j \ge H_i \cap K_{j+1}$, since $K_j \ge K_{j+1}$.
+  > (5) The last inserted term $H_i \cap K_{n-1}$ contains $H_{i+1}$, because $H_{i+1} \le H_i$ and $H_{i+1} \le K_{n-1}$.
+  > (6) $H_{i+1} \trianglelefteq H_i \cap K_{n-1}$, because $H_{i+1}$ is normal in $H_i$ and contained in this subgroup of $H_i$.
+  > (7) So $H_i \ge H_i \cap K_1 \ge \cdots \ge H_i \cap K_{n-1} \ge H_{i+1}$ is a chain, each term normal in the one before, with $n$ steps; doing this for each $i$ gives a subnormal refinement of length $mn$.
+source:
+  path: lessons/groups/series/04-schreier-refinement.md
+  first: 672
+  last: 697
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

@@ -1,0 +1,31 @@
+id: x.grp.free.schreier-index-formula.19.solution
+kind: solution
+cluster: free
+status: draft
+body: 'There are finitely many vertices, so two of the vertices in line 1 coincide: $u \cdot x^i = u \cdot
+  x^j$ with $0 \le i < j$. Now $u \cdot x^j = (u \cdot x^{j-i}) \cdot x^i$, so the vertices $u$ and $u
+  \cdot x^{j-i}$ are carried to the same vertex by reading $x^i$. Reading a word from two different vertices
+  of a folded graph never leads to the same vertex (statement 1 of [[grp.free.walks-in-folded-graphs]]).
+  So $u \cdot x^{j-i} = u$, and $m = j - i \ge 1$.'
+source:
+  path: lessons/groups/free/14-schreier-index-formula.md
+  first: 1341
+  last: 1358
+solves: x.grp.free.schreier-index-formula.19
+techniques:
+- atom: tech.pigeonhole-on-powers
+  citation: '[[tech.pigeonhole-on-powers]]: among the powers of $x$ applied to $u$ two coincide, and cancelling
+    gives a positive power that fixes $u$.'
+references:
+- grp.foundations.order-of-element
+- grp.free.core-graph
+- grp.free.walks-in-folded-graphs
+- tech.pigeonhole-on-powers
+annotations:
+  technique_note:
+  - '[[tech.pigeonhole-on-powers]]: among the powers of $x$ applied to $u$ two coincide, and cancelling
+    gives a positive power that fixes $u$.'
+  related_uses:
+  - '[[grp.free.core-graph]], statement 4, where this step shows that the core of a subgroup of finite
+    index is the whole coset graph; [[grp.foundations.order-of-element]], where the same argument shows
+    that an element of a finite group has finite order.'

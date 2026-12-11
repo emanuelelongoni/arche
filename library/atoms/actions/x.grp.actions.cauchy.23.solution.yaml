@@ -1,0 +1,50 @@
+id: x.grp.actions.cauchy.23.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  (a) The orders of elements give the counts: $s_d$ is the number of elements whose order divides $d$.
+
+  | Group | $s_d$ for each divisor $d$ of the order |
+  |---|---|
+  | $S_3$ | $s_1 = 1$, $s_2 = 4$, $s_3 = 3$, $s_6 = 6$ |
+  | $Q_8$ | $s_1 = 1$, $s_2 = 2$, $s_4 = 8$, $s_8 = 8$ |
+  | $A_4$ | $s_1 = 1$, $s_2 = 4$, $s_3 = 9$, $s_4 = 4$, $s_6 = 12$, $s_{12} = 12$ |
+  | $S_4$ | $s_1 = 1$, $s_2 = 10$, $s_3 = 9$, $s_4 = 16$, $s_6 = 18$, $s_8 = 16$, $s_{12} = 24$, $s_{24} = 24$ |
+
+  For $S_4$: there are $9$ elements of order $2$, $8$ of order $3$ and $6$ of order $4$ (the $4$-cycles), and no element of order $6$, $8$, $12$ or $24$.
+
+  (b) *Conjecture.* For every divisor $d$ of $|G|$, $d$ divides $s_d$. Every entry of the table agrees. This is true, and is known as Frobenius's theorem; for $d$ prime it is statement 1 of [[grp.actions.solutions-of-x-to-the-p]].
+
+  (c) Let $X_4$ be the set of $4$-tuples with product $e$, so $|X_4| = |G|^3$, and let $\rho$ rotate by one place. The orbits have size $1$, $2$ or $4$.
+
+  - *Size $1$:* tuples fixed by $\rho$, which are the $(a, a, a, a)$ with $a^4 = e$; there are $s_4$.
+  - *Fixed by $\rho^2$:* tuples $(a, b, a, b)$ with $(ab)^2 = e$. For each $a$ there are $s_2$ choices of $b$ (namely $b = a^{-1} y$ with $y^2 = e$), so there are $|G| s_2$ such tuples. Those not fixed by $\rho$ lie in orbits of size $2$: $(|G| s_2 - s_4)/2$ orbits.
+  - *Size $4$:* the remaining $|G|^3 - |G| s_2$ tuples, in $(|G|^3 - |G| s_2)/4$ orbits of size $4$.
+
+  The only information is that the number of tuples in orbits of size $2$, $|G| s_2 - s_4$, is even; since $4$ divides $|G|$, $s_4$ is even. The fixed-point congruence for a group of order $4$ gives the same, $s_4 \equiv |G|^3 \pmod 2$, and nothing modulo $4$, because orbits of size $2$ exist and their number is not controlled. So the rotation argument proves $2 \mid s_4$, not $4 \mid s_4$.
+
+  *What else a reader might find.* For $d = p$ prime there are no intermediate orbit sizes, which is why Proof A gives the full statement there. For $d = p^2$ the same computation gives only $p \mid s_{p^2}$. The general theorem needs a different idea, and it is not proved in this lesson.
+source:
+  path: lessons/groups/actions/09-cauchy.md
+  first: 958
+  last: 996
+solves: x.grp.actions.cauchy.23
+techniques:
+- atom: tech.build-a-set-to-act-on
+  citation: '[[tech.tabulate-and-guess]], [[tech.build-a-set-to-act-on]].'
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.tabulate-and-guess]], [[tech.build-a-set-to-act-on]].'
+references:
+- grp.actions.false-element-of-every-divisor-order
+- grp.actions.false-elements-of-order-d-congruence
+- grp.actions.solutions-of-x-to-the-p
+- grp.foundations.cyclic-by-counting
+- tech.build-a-set-to-act-on
+- tech.tabulate-and-guess
+annotations:
+  technique_note:
+  - '[[tech.tabulate-and-guess]], [[tech.build-a-set-to-act-on]].'
+  related_uses:
+  - '[[grp.actions.false-element-of-every-divisor-order]] and [[grp.actions.false-elements-of-order-d-congruence]]
+    show what fails for composite $d$; a bound $s_d \le d$ for all $d$ characterises cyclic groups ([[grp.foundations.cyclic-by-counting]]).'

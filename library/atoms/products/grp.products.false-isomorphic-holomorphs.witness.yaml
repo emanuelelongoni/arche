@@ -1,0 +1,28 @@
+id: grp.products.false-isomorphic-holomorphs.witness
+kind: witness
+cluster: products
+status: draft
+body: |-
+  The dihedral group $D_6 = \langle r, s \rangle$ of order $12$ and the dicyclic group $\mathrm{Dic}_3$ of order $12$ ([[grp.zoo.dic3]]). They are not isomorphic: $\mathrm{Dic}_3$ has elements of order $4$ and $D_6$ has none. Both holomorphs have order $144$, and they are isomorphic. Here is why. Work in $\mathrm{Sym}(D_6)$ with $L = \lambda(D_6)$ and $N = L\operatorname{Aut}(D_6)$, the holomorph of $D_6$, of order $12 \cdot 12$. Let $\alpha$ be the automorphism of $D_6$ with $\alpha(r) = r$ and $\alpha(s) = s r^3$; it is $\alpha_{1,3}$ in the notation of [[grp.zoo.dn-automorphisms]], and it commutes with every automorphism $\alpha_{a,b}$, because $\alpha_{1,3}\alpha_{a,b} = \alpha_{a,\,3+b}$ and $\alpha_{a,b}\alpha_{1,3} = \alpha_{a,\,b+3a}$, and $3a \equiv 3 \pmod 6$ for odd $a$. Put
+
+  $$\tau = \lambda(s)\,\alpha \in N .$$
+
+  Using $\alpha\lambda(g)\alpha^{-1} = \lambda(\alpha(g))$ and $\alpha^2 = \mathrm{id}$: $\tau^2 = \lambda(s)\lambda(\alpha(s))\alpha^2 = \lambda(s \cdot s r^3) = \lambda(r^3)$, and $\tau\lambda(r)\tau^{-1} = \lambda(s\,\alpha(r)\,s^{-1}) = \lambda(r^{-1})$. So $A = \lambda(r)$ has order $6$, $B = \tau$ has order $4$ and $BAB^{-1} = A^{-1}$. The set $T = \lbrace A^i, A^iB : 0 \le i < 6 \rbrace$ is closed under products by these relations, and its twelve elements send $e$ to the twelve different elements $r^i$ and $r^i s$ of $D_6$. So $T$ is a subgroup of order $12$ that is regular on $D_6$, and it is dicyclic of order $12$ by the definition in [[grp.zoo.dicn]]. It is normal in $N$: this is checked on generators in the solution of Exercise 19, and uses that $\langle r \rangle$ is characteristic in $D_6$ and that $\alpha$ commutes with every automorphism. So
+
+  $$N \le N_{\mathrm{Sym}(D_6)}(T) \cong \operatorname{Hol}(\mathrm{Dic}_3)$$
+
+  by [[grp.products.normaliser-of-regular-subgroup]]. Since $\mathrm{Dic}_3$ has $12$ automorphisms, the right side has $144$ elements, as $N$ has. So $N = N_{\mathrm{Sym}(D_6)}(T)$, and $\operatorname{Hol}(D_6) \cong \operatorname{Hol}(\mathrm{Dic}_3)$.
+
+  The check script confirms each step for this pair, including the count of automorphisms of $\mathrm{Dic}_3$, and confirms that no two non-isomorphic groups of order at most $11$ have isomorphic holomorphs: among those groups the orders of the holomorphs coincide only for $C_4 \times C_2$ and $D_4$ (both $64$), and those two holomorphs have different numbers of elements of order $4$ ($36$ and $20$). Exercise 19 proves the isomorphism for all the pairs $D_{2m}$, $\mathrm{Dic}_m$ with $m \ge 3$ without computing an automorphism group of a dicyclic group.
+
+  *Where the argument fails.* The holomorph does contain a regular normal subgroup isomorphic to $G$, namely $\widehat{G}$, but it may contain other regular normal subgroups, and they need not be isomorphic to $G$. Nothing in the group $\operatorname{Hol}(G)$ alone singles out $\widehat{G}$.
+source:
+  path: lessons/groups/products/11-holomorph.md
+  first: 640
+  last: 658
+refutes: grp.products.false-isomorphic-holomorphs
+references:
+- grp.products.normaliser-of-regular-subgroup
+- grp.zoo.dic3
+- grp.zoo.dicn
+- grp.zoo.dn-automorphisms

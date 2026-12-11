@@ -1,0 +1,38 @@
+id: x.tech.pass-through-a-characteristic-subgroup.04.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* The data are a normal subgroup $N$ and a subgroup of $N$, and normality in $G$ is in question: the shape of the move. A Sylow subgroup of $N$ is in general a choice; the question is whether normality in $N$ removes the choice.
+
+  **Answer.** No such example exists.
+
+  Let $P$ be a Sylow $p$-subgroup of $N$ that is normal in $N$. Then $P$ is the only Sylow $p$-subgroup of $N$ ([[grp.sylow.normal-iff-unique]]). Every subgroup of $N$ of order $|P|$ is a Sylow $p$-subgroup of $N$, so $P$ is the only subgroup of $N$ of its order. An automorphism of $N$ maps $P$ to a subgroup of $N$ of the same order, so to $P$: $P$ is characteristic in $N$. As $N$ is normal in $G$, $P$ is normal in $G$.
+
+  Compare [[tech.pass-through-a-characteristic-subgroup.false-a-chosen-subgroup-will-do]]: without the hypothesis that $P$ is normal in $N$, examples exist.
+source:
+  path: lessons/techniques/pass-through-a-characteristic-subgroup.md
+  first: 309
+  last: 328
+solves: x.tech.pass-through-a-characteristic-subgroup.04
+techniques:
+- atom: tech.pass-through-a-characteristic-subgroup
+  citation: '[[tech.pass-through-a-characteristic-subgroup]], with [[tech.show-normal-by-uniqueness]]
+    inside $N$.'
+- atom: tech.show-normal-by-uniqueness
+  citation: '[[tech.pass-through-a-characteristic-subgroup]], with [[tech.show-normal-by-uniqueness]]
+    inside $N$.'
+references:
+- grp.sylow.normal-iff-unique
+- grp.sylow.normal-sylow-of-normal-subgroup
+- grp.sylow.order-pqr
+- tech.pass-through-a-characteristic-subgroup
+- tech.pass-through-a-characteristic-subgroup.eg-fitting-subgroup
+- tech.pass-through-a-characteristic-subgroup.false-a-chosen-subgroup-will-do
+- tech.show-normal-by-uniqueness
+annotations:
+  technique_note:
+  - '[[tech.pass-through-a-characteristic-subgroup]], with [[tech.show-normal-by-uniqueness]] inside $N$.'
+  related_uses:
+  - '[[grp.sylow.normal-sylow-of-normal-subgroup]] is this statement; [[tech.pass-through-a-characteristic-subgroup.eg-fitting-subgroup]]
+    applies it to the Sylow subgroups of a nilpotent normal subgroup; [[grp.sylow.order-pqr]].'

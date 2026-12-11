@@ -1,0 +1,20 @@
+id: grp.foundations.roots-of-identity-among-powers.proof-reduce-to-a-divisor.comparison
+kind: comparison
+cluster: foundations
+status: draft
+body: '**Comparing the two proofs.** Proof A works with exponents throughout and needs the coprimality
+  lemma (E) to cancel $m''$ from $n'' \mid j m''$. Proof B avoids (E): it uses Bézout''s identity on the
+  *element* $x$, with the two relations $x^m = e$ and $x^n = e$, and after that only divides one integer
+  by another. What Proof B shows that Proof A hides is the reason the answer depends on $\gcd(m, n)$ and
+  not on $m$: inside the powers of $g$ the exponent $n$ is free, so $m$ may be traded for any number of
+  the form $um + vn$. That move generalises: in any group whose elements all satisfy $x^N = e$, the equations
+  $x^m = e$ and $x^{\gcd(m, N)} = e$ have the same solutions. Proof A shows where the solutions lie more
+  directly: at the exponents that are multiples of $n/d$.'
+source:
+  path: lessons/groups/foundations/06-order-of-power.md
+  first: 228
+  last: 245
+source_proof_group:
+- grp.foundations.roots-of-identity-among-powers.proof-count-multiples
+- grp.foundations.roots-of-identity-among-powers.proof-reduce-to-a-divisor
+references: []

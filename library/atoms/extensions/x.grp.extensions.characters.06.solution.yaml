@@ -1,0 +1,33 @@
+id: x.grp.extensions.characters.06.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** True.
+
+  This solution uses fact 1 of [[grp.extensions.character-table-facts]]: the number of irreducible characters is the number of conjugacy classes. (Exercise 14 proves that fact.)
+
+  Let $G$ have exactly two irreducible characters, and let $n = |G|$. Then $G$ has exactly two conjugacy classes. One is $\lbrace e \rbrace$, so the other is $G \setminus \lbrace e \rbrace$, with $n - 1$ elements, and $n \ge 2$. The size of a conjugacy class is the index of a centraliser, so it divides $n$ ([[grp.actions.class-size-is-centraliser-index]]). Hence $n - 1$ divides $n$, and therefore divides $n - (n - 1) = 1$. So $n = 2$.
+
+  Conversely the group of order $2$ has two irreducible characters, the trivial one and the one with value $-1$ at the generator.
+source:
+  path: lessons/groups/extensions/11-characters.md
+  first: 894
+  last: 913
+solves: x.grp.extensions.characters.06
+techniques:
+- atom: tech.orbit-sizes-divide-the-order
+  citation: '[[tech.orbit-sizes-divide-the-order]].'
+references:
+- grp.actions.class-equation
+- grp.actions.class-size-is-centraliser-index
+- grp.extensions.character-table-facts
+- grp.pgroups.centre-nontrivial
+- tech.orbit-sizes-divide-the-order
+annotations:
+  technique_note:
+  - '[[tech.orbit-sizes-divide-the-order]].'
+  related_uses:
+  - '[[grp.actions.class-equation]], where the same divisibility limits the possible lists of class sizes;
+    Exercise 18, where the number of classes is again read as the number of irreducible characters; [[grp.pgroups.centre-nontrivial]],
+    the best-known use of the fact that class sizes divide the order.'

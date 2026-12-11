@@ -1,0 +1,64 @@
+id: grp.series.sum-of-nilpotent-normal-endomorphisms.proof-commuting-nilpotents-and-the-binomial-theorem
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof A of the theorem on sums of nilpotents: commuting nilpotents and the expansion of a power.**
+
+  *Idea.* If $f + g$ were an automorphism $h$, dividing by $h$ would give two normal endomorphisms $a$ and $b$ with $a + b = \mathrm{id}$. They are nilpotent by the dichotomy, and they commute. Expanding $\mathrm{id} = (a + b)^m$ as in the binomial theorem, every term contains a high power of $a$ or of $b$ and vanishes; so the identity would be $0$.
+
+  *Set-up, shared with Proof B.* By part 2 of [[grp.series.sum-of-endomorphisms]], $h = f + g$ is a normal endomorphism of $G$. By [[grp.series.indecomposable-normal-endomorphisms]] it is nilpotent or an automorphism. Suppose, for a contradiction, that $h$ is an automorphism. Then $h^{-1}$ is a normal automorphism (part 1 of [[grp.series.normal-endomorphism-properties]]). Put
+
+  $$a = f \circ h^{-1}, \qquad b = g \circ h^{-1} .$$
+
+  These are normal endomorphisms, as composites of normal ones. By part 3 of the theorem on sums, $a + b$ is defined and $a + b = (f + g) \circ h^{-1} = h \circ h^{-1} = \mathrm{id}$. That is,
+
+  $$x = a(x)\, b(x) \qquad \text{for all } x \in G. \qquad (1)$$
+
+  *$a$ and $b$ are nilpotent.* This does not follow from $f^r = 0$ by taking powers, because $(f \circ h^{-1})^r$ is not $f^r \circ h^{-r}$ unless $f$ and $h$ commute. It follows from the dichotomy. Since $f$ is nilpotent and $G \ne 1$, $f$ is not injective (remark 4 of [[grp.series.normal-endomorphism]]): there is $x \ne e$ with $f(x) = e$. Then $h(x) \ne e$ and $a(h(x)) = f(x) = e$, so $a$ is not injective. A normal endomorphism of $G$ that is not injective is nilpotent. The same argument applies to $b$. Choose $r, t \ge 1$ with $a^r = 0$ and $b^t = 0$.
+
+  *$a$ and $b$ commute.* By part 3 of the theorem on sums, applied with $h$ replaced by $a$,
+
+  $$a = a \circ (a + b) = a \circ a + a \circ b, \qquad a = (a + b) \circ a = a \circ a + b \circ a .$$
+
+  So for every $x$ we have $a(a(x)) \cdot a(b(x)) = a(x) = a(a(x)) \cdot b(a(x))$, and cancelling $a(a(x))$ gives $a(b(x)) = b(a(x))$. So $a \circ b = b \circ a$.
+
+  *Expanding.* For $m \ge 1$ let $W_m$ be the set of the $2^m$ sequences $(c_1, \dots, c_m)$ with each $c_i \in \lbrace a, b \rbrace$, and for such a sequence $w$ write $w(x) = c_1(c_2(\cdots c_m(x) \cdots))$. We claim that for every $m \ge 1$ and every $x \in G$, the element $x$ is the product, in a suitable order, of the $2^m$ elements $w(x)$, $w \in W_m$. For $m = 1$ this is (1). Suppose it holds for $m$: $x = w_1(x)\, w_2(x) \cdots w_{2^m}(x)$ for an ordering $w_1, \dots, w_{2^m}$ of $W_m$. Each $w_j$ is a composite of homomorphisms, so applying it to (1) gives $w_j(x) = w_j(a(x))\, w_j(b(x))$. Substituting,
+
+  $$x = w_1(a(x))\, w_1(b(x))\; w_2(a(x))\, w_2(b(x)) \cdots w_{2^m}(a(x))\, w_{2^m}(b(x)) ,$$
+
+  and the factors are the elements $w'(x)$ for the $2^{m+1}$ sequences $w' \in W_{m+1}$, each once: $w_j(a(x))$ is $w'(x)$ for the sequence $w_j$ followed by $a$, and $w_j(b(x))$ for $w_j$ followed by $b$. This proves the claim.
+
+  Now take $m = r + t - 1$. Let $w \in W_m$ have $i$ entries equal to $a$ and $m - i$ equal to $b$. Because $a \circ b = b \circ a$, the composite does not depend on the order of the entries: $w(x) = a^i(b^{m-i}(x))$. Either $i \ge r$, and then $a^i = a^{i - r} \circ a^r = 0$; or $i \le r - 1$, and then $m - i \ge t$, so $b^{m-i}(x) = e$ and $w(x) = a^i(e) = e$. In both cases $w(x) = e$. By the claim, $x$ is a product of elements all equal to $e$. So $x = e$ for every $x \in G$, that is, $G = 1$. This contradicts the fact that an indecomposable group is not $1$.
+
+  So $h$ is not an automorphism, and by the dichotomy $h = f + g$ is nilpotent. $\blacksquare$
+source:
+  path: lessons/groups/series/12-fitting-lemma.md
+  first: 383
+  last: 416
+cited_uses:
+- atom: grp.series.indecomposable-normal-endomorphisms
+  citation: '[[grp.series.indecomposable-normal-endomorphisms]]; [[grp.series.sum-of-endomorphisms]];
+    [[grp.series.normal-endomorphism-properties]], part 1.'
+- atom: grp.series.normal-endomorphism-properties
+  citation: '[[grp.series.indecomposable-normal-endomorphisms]]; [[grp.series.sum-of-endomorphisms]];
+    [[grp.series.normal-endomorphism-properties]], part 1.'
+- atom: grp.series.sum-of-endomorphisms
+  citation: '[[grp.series.indecomposable-normal-endomorphisms]]; [[grp.series.sum-of-endomorphisms]];
+    [[grp.series.normal-endomorphism-properties]], part 1.'
+legacy_target: grp.series.sum-of-nilpotent-normal-endomorphisms
+references:
+- grp.series.indecomposable-normal-endomorphisms
+- grp.series.normal-endomorphism
+- grp.series.normal-endomorphism-properties
+- grp.series.sum-of-endomorphisms
+- tech.expand-a-power-of-a-sum-of-commuting-nilpotents
+annotations:
+  uses_note:
+  - '[[grp.series.indecomposable-normal-endomorphisms]]; [[grp.series.sum-of-endomorphisms]]; [[grp.series.normal-endomorphism-properties]],
+    part 1.'
+  packaging:
+  - 'Contradiction. The expansion is the binomial theorem without its coefficients: the number of sequences
+    in $W_m$ with $i$ entries $a$ is $\binom{m}{i}$, so the claim says "$\mathrm{id} = \sum_i \binom{m}{i}
+    a^i b^{m-i}$", but the proof needs only that every term vanishes, and so never has to ask whether
+    a repeated term such as $a \circ b + a \circ b$ is a defined sum. The move is the proposed [[tech.expand-a-power-of-a-sum-of-commuting-nilpotents]].'

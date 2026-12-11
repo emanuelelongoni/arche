@@ -1,0 +1,24 @@
+id: grp.abelian.subgroups-of-prufer
+kind: statement
+cluster: abelian
+status: draft
+body: |-
+  **Theorem (the Prüfer group: layers, division and subgroups).** Let $p$ be a prime, $P = \mathbb{Z}(p^\infty)$, and $L_n = \langle \overline{1/p^n} \rangle$ for $n \ge 0$.
+
+  1. $L_n$ is cyclic of order $p^n$ and $L_n = P[p^n]$. So $L_0 < L_1 < L_2 < \cdots$, the union of the layers is $P$, every element of $P$ has order a power of $p$, and $P$ is infinite. In particular $P[p] = L_1$ has exactly $p$ elements.
+  2. $P$ is divisible. For $x \in P$ and $n \ge 1$, the equation $ny = x$ has exactly $p^v$ solutions $y$ in $P$, where $p^v$ is the largest power of $p$ dividing $n$.
+  3. The subgroups of $P$ are the layers $L_n$, $n \ge 0$, and $P$ itself. Consequently every proper subgroup of $P$ is finite and cyclic; the only divisible subgroups of $P$ are $0$ and $P$; and $P$ is not the internal direct sum of two non-zero subgroups.
+  4. $P / L_n \cong P$ for every $n \ge 0$.
+
+  Part 3 is also part 2 of [[grp.zoo.pruefer-group-subgroups]], where it is proved twice.
+source:
+  path: lessons/groups/abelian/11-divisible.md
+  first: 177
+  last: 186
+references:
+- grp.zoo.pruefer-group-subgroups
+relations:
+- relation: equivalent-to
+  target: grp.zoo.pruefer-group-subgroups
+  reason: Part 3 here and part 2 there are the same statement, that the subgroups of the Prüfer group
+    are its layers and itself; the proof here is the idea of the proof there by the largest order present.

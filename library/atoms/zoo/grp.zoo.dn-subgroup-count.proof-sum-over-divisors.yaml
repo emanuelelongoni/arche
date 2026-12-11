@@ -1,0 +1,28 @@
+id: grp.zoo.dn-subgroup-count.proof-sum-over-divisors
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof of the count: one sum over the divisors.**
+
+  *Idea.* The subgroup theorem gives a list without repetitions, indexed by divisors; count it.
+
+  By [[grp.zoo.dn-subgroups]], parts 2 and 3, the subgroups of $D_n$ are in bijection with the set of indices consisting of the divisors $d$ of $n$ (for the groups $R_d$) together with the pairs $(d, k)$ with $d \mid n$ and $0 \le k < d$ (for the groups $H_{d,k}$). There are $\tau(n)$ indices of the first kind. For a fixed $d$ there are $d$ pairs $(d, k)$, all giving subgroups of order $2n/d$; summing over $d$ gives $\sum_{d \mid n} d = \sigma(n)$ indices of the second kind. Distinct divisors give different orders $2n/d$, so for each $d$ the $d$ subgroups of order $2n/d$ with reflections are exactly those. $\blacksquare$
+
+
+  No proof by a different idea is offered: any count of the subgroups has to know what they are, and the subgroup theorem is that knowledge.
+source:
+  path: lessons/groups/zoo/05-dihedral-subgroups-and-centre.md
+  first: 298
+  last: 309
+cited_uses:
+- atom: grp.zoo.dn-subgroups
+  citation: '[[grp.zoo.dn-subgroups]].'
+legacy_target: grp.zoo.dn-subgroup-count
+references:
+- grp.zoo.dn-subgroups
+annotations:
+  uses_note:
+  - '[[grp.zoo.dn-subgroups]].'
+  packaging:
+  - Direct count.

@@ -1,0 +1,61 @@
+id: x.grp.sylow.conjugacy-and-counting.19.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  Let $\Omega$ be the set of conjugates of $S$, a finite set by hypothesis.
+
+  *Step 0: conjugates of $S$ are maximal $p$-subgroups.* Conjugate elements have the same order, so a conjugate of a $p$-subgroup is a $p$-subgroup. If $gSg^{-1} \le Q$ with $Q$ a $p$-subgroup, then $S \le g^{-1}Qg$, a $p$-subgroup, so $S = g^{-1}Qg$ and $gSg^{-1} = Q$.
+
+  *Step 1: a $p$-subgroup $T$ that normalises a maximal $p$-subgroup $R$ lies in $R$.* Suppose $T \le N_G(R)$. As in Proof A of [[grp.sylow.normaliser-p-elements]], $RT = TR$, so $RT$ is a subgroup ([[grp.cosets.product-is-subgroup]]). There are no orders to compare, so we show directly that every element of $RT$ has order a power of $p$. Let $x = rt$ with $r \in R$, $t \in T$. We claim $x^k \in R\,t^k$ for all $k \ge 1$. For $k = 1$ it is the equation $x = rt$. If $x^k = r_k t^k$ with $r_k \in R$, then
+
+  $$x^{k+1} = r_k t^k \, r t = r_k\,(t^k r t^{-k})\,t^{k+1} \in R\,t^{k+1} ,$$
+
+  because $t^k \in N_G(R)$. Let $p^a$ be the order of $t$. Then $x^{p^a} \in R$, so $x^{p^a}$ has order $p^b$ for some $b$, and $x^{p^{a+b}} = e$. So the order of $x$ divides $p^{a+b}$. Hence $RT$ is a $p$-subgroup containing $R$, so $RT = R$ by maximality, and $T \le R$.
+
+  *Step 2: a $p$-subgroup $T$ acting on $\Omega$.* $T$ acts on $\Omega$ by conjugation, as in step 1 of Proof A of [[grp.sylow.conjugacy]]. By steps 0 and 1, exactly as in step 2 of that proof, the fixed points are the members of $\Omega$ that contain $T$.
+
+  *Step 3: the fixed-point congruence still applies.* $T$ may be infinite, but it acts on the finite set $\Omega$ through its image $\overline{T}$ in the group of permutations of $\Omega$, and $\overline{T}$ is finite. Each element of $\overline{T}$ is the image of an element of $T$, so its order divides a power of $p$. If a prime $q \ne p$ divided $|\overline{T}|$, Cauchy's theorem ([[grp.actions.cauchy]]) would give an element of order $q$ in $\overline{T}$. So $|\overline{T}|$ is a power of $p$. The orbits and fixed points of $\overline{T}$ on $\Omega$ are those of $T$. By [[grp.actions.fixed-point-congruence]], the number of members of $\Omega$ fixed by $T$ is congruent to $|\Omega|$ modulo $p$.
+
+  (a) Take $T = S$. A member $R$ of $\Omega$ fixed by $S$ contains $S$, and $R$ is a $p$-subgroup, so $R = S$ by maximality of $S$. So $S$ fixes exactly one member of $\Omega$, and $|\Omega| \equiv 1 \pmod p$.
+
+  (b) Let $T$ be any $p$-subgroup. The number of members of $\Omega$ containing $T$ is congruent to $|\Omega| \equiv 1$ modulo $p$, so it is not $0$.
+
+  (c) A conjugate of $S$ is a maximal $p$-subgroup by step 0. Conversely a maximal $p$-subgroup $T$ lies in some $R \in \Omega$ by (b), and $R$ is a $p$-subgroup, so $T = R$.
+
+  (d) In the infinite dihedral group a maximal $2$-subgroup $\lbrace e, \rho_k \rbrace$ has infinitely many conjugates ([[grp.sylow.false-conjugacy-in-infinite-groups]]), so the hypothesis fails. $\blacksquare$
+
+  The finiteness of $G$ was used in the lesson's Proof A only to make $\Omega$ finite and to speak of orders; the existence of a maximal $p$-subgroup, which is (F1) for finite groups, was here part of the hypothesis.
+source:
+  path: lessons/groups/sylow/03-conjugacy-and-counting.md
+  first: 1099
+  last: 1140
+solves: x.grp.sylow.conjugacy-and-counting.19
+techniques:
+- atom: tech.ask-what-the-proof-used
+  citation: '[[tech.ask-what-the-proof-used]], [[tech.multiply-by-a-normal-subgroup]], [[tech.count-fixed-points-mod-p]].'
+- atom: tech.count-fixed-points-mod-p
+  citation: '[[tech.ask-what-the-proof-used]], [[tech.multiply-by-a-normal-subgroup]], [[tech.count-fixed-points-mod-p]].'
+- atom: tech.multiply-by-a-normal-subgroup
+  citation: '[[tech.ask-what-the-proof-used]], [[tech.multiply-by-a-normal-subgroup]], [[tech.count-fixed-points-mod-p]].'
+references:
+- grp.actions.cauchy
+- grp.actions.fixed-point-congruence
+- grp.actions.n-factorial
+- grp.cosets.product-is-subgroup
+- grp.order.zorn
+- grp.sylow.conjugacy
+- grp.sylow.false-conjugacy-in-infinite-groups
+- grp.sylow.normaliser-p-elements
+- grp.zoo.infinite-dihedral
+- tech.ask-what-the-proof-used
+- tech.count-fixed-points-mod-p
+- tech.multiply-by-a-normal-subgroup
+annotations:
+  technique_note:
+  - '[[tech.ask-what-the-proof-used]], [[tech.multiply-by-a-normal-subgroup]], [[tech.count-fixed-points-mod-p]].'
+  related_uses:
+  - In an arbitrary group maximal $p$-subgroups exist by Zorn's lemma ([[grp.order.zorn]]), since the
+    union of a chain of $p$-subgroups is a $p$-subgroup; whether they are conjugate is then a question
+    about the group, and [[grp.zoo.infinite-dihedral]] shows that the answer can be no. The device of
+    step 3, replacing a group by its finite image in a symmetric group, is the one behind [[grp.actions.n-factorial]].

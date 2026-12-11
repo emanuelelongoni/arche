@@ -1,0 +1,23 @@
+id: grp.free.eg-the-game-played-by-hand
+kind: example
+cluster: free
+status: draft
+body: |-
+  **Example (the game played by hand).** Let $a = a_2$ and $b = b_2$ be the shears by two of the pair, with the regions $A$ ($|x| > |y|$) and $B$ ($|x| < |y|$).
+
+  *A word that begins and ends with $a$.* Take $w = a^2 b^{-1} a$, a reduced word of four letters and three blocks. Start at $(0, 1) \in B$ and apply the blocks from the right:
+
+  $$(0, 1) \ \xrightarrow{\ a\ }\ (2, 1) \in A \ \xrightarrow{\ b^{-1}\ }\ (2, -3) \in B \ \xrightarrow{\ a^2\ }\ (-10, -3) \in A .$$
+
+  So $w$ sends $(0, 1)$ to $(-10, -3)$, and $w \ne I$. The three inclusions $a \cdot B \subseteq A$, $b^{-1} \cdot A \subseteq B$, $a^2 \cdot B \subseteq A$ would have told us that the image lies in $A$ without any arithmetic.
+
+  *A word that begins with $a$ and ends with $b$.* Take the commutator $w = a b a^{-1} b^{-1}$. Following $(0, 1)$ does not help at once: the first block applied is $b^{-1}$, and $b^{-1}$ is only known to move $A$, not $B$. And following a point of $A$ ends in $A$, which proves nothing. Conjugate instead, as in step 3 of the proof, with $t = 1$ (allowed, since $t \ne 0$ and $t \ne -n_1 = -1$): $a\, w\, a^{-1} = a^2\, b\, a^{-1} b^{-1} a^{-1}$, reduced, beginning and ending with $a$. Now
+
+  $$(0, 1) \ \xrightarrow{a^{-1}}\ (-2, 1) \ \xrightarrow{b^{-1}}\ (-2, 5) \ \xrightarrow{a^{-1}}\ (-12, 5) \ \xrightarrow{\ b\ }\ (-12, -19) \ \xrightarrow{a^2}\ (-88, -19),$$
+
+  alternately in $A$ and $B$, ending in $A$. So $a w a^{-1} \ne I$, hence $w \ne I$. (Indeed $w = \begin{pmatrix} 21 & -8 \\ 8 & -3 \end{pmatrix}$.) The choice $t = -1$ would have been useless: $a^{-1} w a = b\, a^{-1} b^{-1} a$ begins with $b$.
+source:
+  path: lessons/groups/free/12-ping-pong.md
+  first: 615
+  last: 629
+references: []

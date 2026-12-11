@@ -1,0 +1,15 @@
+id: tech.compute-with-central-commutators.false-squaring-in-class-two
+kind: refuted-claim
+cluster: techniques
+status: draft
+body: |-
+  **False: "if every commutator of $G$ is central and has order dividing a prime $p$, then $x \mapsto x^p$ is a homomorphism" (for $p = 2$).**
+
+  *Why it is tempting.* Here $[x, y] = xyx^{-1}y^{-1}$. For every odd prime the statement is true: with central commutators the collection formula $(xy)^p = x^p y^p [y, x]^{p(p-1)/2}$ holds ([[grp.solvable.power-of-product-with-central-commutator]]), and it gives $(xy)^p = x^p y^p \big([y, x]^p\big)^{(p-1)/2} = x^p y^p$ ([[grp.pgroups.p-th-power-map-class-two]]). Written that way, the proof does not look as if it used that $p$ is odd.
+source:
+  path: lessons/techniques/compute-with-central-commutators.md
+  first: 235
+  last: 245
+references:
+- grp.pgroups.p-th-power-map-class-two
+- grp.solvable.power-of-product-with-central-commutator

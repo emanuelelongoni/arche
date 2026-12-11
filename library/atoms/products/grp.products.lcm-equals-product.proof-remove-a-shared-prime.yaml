@@ -1,0 +1,32 @@
+id: grp.products.lcm-equals-product.proof-remove-a-shared-prime
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof of Lemma 3.**
+
+  *Idea.* If no prime is shared, the lcm of a product of coprime blocks is the product. If a prime $p$ is shared by two of the numbers, dividing the product by $p$ still leaves a common multiple.
+
+  *Common multiples.* For any $k \ge 1$ and positive integers $c_1, \dots, c_k$, the common multiples of $c_1, \dots, c_k$ are exactly the multiples of $\operatorname{lcm}(c_1, \dots, c_k)$. Induct on $k$; for $k = 1$ both sets are $c_1\mathbb{Z}$. For $k \ge 2$, with $L' = \operatorname{lcm}(c_1, \dots, c_{k-1})$, the induction hypothesis and $L'\mathbb{Z} \cap c_k\mathbb{Z} = \operatorname{lcm}(L', c_k)\mathbb{Z}$ ([[grp.foundations.lattice-of-z]]) give
+  $c_1\mathbb{Z} \cap \cdots \cap c_k\mathbb{Z} = L'\mathbb{Z} \cap c_k\mathbb{Z} = \operatorname{lcm}(L', c_k)\mathbb{Z}$. The least positive element of the left side is $\operatorname{lcm}(c_1, \dots, c_k)$ by definition, and of the right side $\operatorname{lcm}(L', c_k)$; so these are equal, and the left side is the set of multiples of $\operatorname{lcm}(c_1, \dots, c_k)$.
+
+  *If.* Induct on $m$; for $m = 1$, $\operatorname{lcm}(n_1) = n_1$ is the product. For $m \ge 2$ let $L = \operatorname{lcm}(n_1, \dots, n_{m-1})$. The paragraph above, with $k = m$, shows $\operatorname{lcm}(n_1, \dots, n_m) = \operatorname{lcm}(L, n_m)$. By induction $L = n_1 \cdots n_{m-1}$, which is coprime to $n_m$ by (E1). Hence $\operatorname{lcm}(L, n_m) = L n_m / \gcd(L, n_m) = n_1 \cdots n_m$, using $\gcd \cdot \operatorname{lcm} = $ product from the introduction.
+
+  *Only if.* Suppose a prime $p$ divides $n_i$ and $n_j$ with $i \ne j$, and let $N = (n_1 \cdots n_m)/p$, an integer. For every $k$, $N$ is a multiple of $n_k$: if $k \ne i$, then $N = n_k \cdot \big(\prod_{l \ne k} n_l\big) / p$, and the bracket is divisible by $p$ because it contains the factor $n_i$; if $k = i$, the same holds with the factor $n_j$. So $N$ is a common multiple smaller than the product, and $\operatorname{lcm}(n_1, \dots, n_m) \le N < n_1 \cdots n_m$. $\blacksquare$
+source:
+  path: lessons/groups/products/03-crt.md
+  first: 298
+  last: 312
+cited_uses:
+- atom: grp.foundations.lattice-of-z
+  citation: '[[grp.foundations.lattice-of-z]], (E1), and $\gcd(m, n) \operatorname{lcm}(m, n) = mn$ from
+    the introduction.'
+legacy_target: grp.products.lcm-equals-product
+references:
+- grp.foundations.lattice-of-z
+annotations:
+  uses_note:
+  - '[[grp.foundations.lattice-of-z]], (E1), and $\gcd(m, n) \operatorname{lcm}(m, n) = mn$ from the introduction.'
+  packaging:
+  - Induction (on the number of integers) for the description of common multiples and for one direction;
+    contrapositive for the other.

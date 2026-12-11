@@ -1,0 +1,45 @@
+id: grp.actions.decomposition-into-orbits.proof-orbit-by-orbit
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof of the decomposition into coset spaces.**
+
+  *Idea.* Cut the action into orbits, replace each orbit by a coset space, and note that an isomorphism carries orbits to orbits of the same type.
+
+  *Part 1.* The orbits partition $X$ and each is a transitive action ([[grp.actions.decomposition-into-transitive-actions]]). For $x \in R$, the map $\varphi_x(gG_x) = g \cdot x$ is an isomorphism from $G/G_x$ onto $G \cdot x$ ([[grp.actions.transitive-is-coset-action]]). The map $\Phi(x, gG_x) = \varphi_x(gG_x)$ from $\bigsqcup_{x \in R} G/G_x$ to $X$ is injective, because each $\varphi_x$ is injective and distinct representatives have disjoint orbits, and surjective, because the orbits of the representatives cover $X$. It is equivariant because each $\varphi_x$ is: $\Phi(k \cdot (x, gG_x)) = \varphi_x(kgG_x) = k \cdot \varphi_x(gG_x)$.
+
+  *Part 2, only if.* Let $f \colon X \to Y$ be an isomorphism. By parts 3 and 5 of [[grp.actions.stabilisers-under-equivariant-maps]], $f$ maps each orbit $O$ of $X$ onto an orbit $f(O)$ of $Y$, with $G_{f(x)} = G_x$; distinct orbits go to distinct orbits since $f$ is injective, and every orbit of $Y$ is reached since $f$ is surjective. So $O \mapsto f(O)$ is a bijection of orbits, and matched orbits have equal stabilisers, so the same type.
+
+  *Part 2, if.* Suppose $O \mapsto O'$ is such a bijection. For each orbit $O$ of $X$, pick points $x \in O$ and $x' \in O'$; their stabilisers are conjugate, so $O \cong G/G_x \cong G/G_{x'} \cong O'$ by [[grp.actions.transitive-is-coset-action]] and [[grp.actions.coset-actions-isomorphic-iff-conjugate]]; choose an isomorphism $f_O \colon O \to O'$. (With infinitely many orbits, making all these choices at once uses the axiom of choice.) Define $f(y) = f_O(y)$ for $y$ in the orbit $O$. It is a bijection because the orbits partition $X$ and $Y$ and the matching is a bijection; it is equivariant because $g \cdot y$ lies in the same orbit as $y$, where $f$ is the equivariant $f_O$.
+
+  *Part 3.* With finitely many orbits, a type-preserving bijection of orbits exists exactly when each type occurs equally often on both sides. $\blacksquare$
+source:
+  path: lessons/groups/actions/04-actions-on-cosets.md
+  first: 418
+  last: 433
+cited_uses:
+- atom: grp.actions.coset-actions-isomorphic-iff-conjugate
+  citation: '[[grp.actions.decomposition-into-transitive-actions]], [[grp.actions.transitive-is-coset-action]],
+    [[grp.actions.coset-actions-isomorphic-iff-conjugate]], [[grp.actions.stabilisers-under-equivariant-maps]].'
+- atom: grp.actions.decomposition-into-transitive-actions
+  citation: '[[grp.actions.decomposition-into-transitive-actions]], [[grp.actions.transitive-is-coset-action]],
+    [[grp.actions.coset-actions-isomorphic-iff-conjugate]], [[grp.actions.stabilisers-under-equivariant-maps]].'
+- atom: grp.actions.stabilisers-under-equivariant-maps
+  citation: '[[grp.actions.decomposition-into-transitive-actions]], [[grp.actions.transitive-is-coset-action]],
+    [[grp.actions.coset-actions-isomorphic-iff-conjugate]], [[grp.actions.stabilisers-under-equivariant-maps]].'
+- atom: grp.actions.transitive-is-coset-action
+  citation: '[[grp.actions.decomposition-into-transitive-actions]], [[grp.actions.transitive-is-coset-action]],
+    [[grp.actions.coset-actions-isomorphic-iff-conjugate]], [[grp.actions.stabilisers-under-equivariant-maps]].'
+legacy_target: grp.actions.decomposition-into-orbits
+references:
+- grp.actions.coset-actions-isomorphic-iff-conjugate
+- grp.actions.decomposition-into-transitive-actions
+- grp.actions.stabilisers-under-equivariant-maps
+- grp.actions.transitive-is-coset-action
+annotations:
+  uses_note:
+  - '[[grp.actions.decomposition-into-transitive-actions]], [[grp.actions.transitive-is-coset-action]],
+    [[grp.actions.coset-actions-isomorphic-iff-conjugate]], [[grp.actions.stabilisers-under-equivariant-maps]].'
+  packaging:
+  - Direct, orbit by orbit.

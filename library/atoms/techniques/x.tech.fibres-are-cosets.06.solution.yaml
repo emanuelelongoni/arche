@@ -1,0 +1,30 @@
+id: x.tech.fibres-are-cosets.06.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* The two conditions are consequences of being a homomorphism, not the definition. The move needs the definition, so the claim that the fibres are equal has no support, and a search through the smallest groups should settle the question.
+
+  **Answer.** $G = C_3 = \lbrace e, a, a^2 \rbrace$, $H = C_2 = \lbrace e, b \rbrace$, $f(e) = e$, $f(a) = f(a^2) = b$. The smallest possible order of $G$ is $3$.
+
+  The conditions hold: $f(e) = e$, and $f(a^{-1}) = f(a^2) = b = b^{-1} = f(a)^{-1}$, and likewise for $a^2$. The fibres are $\lbrace e \rbrace$ and $\lbrace a, a^2 \rbrace$, of sizes $1$ and $2$. The map is not a homomorphism: $f(a \cdot a) = f(a^2) = b$, while $f(a) f(a) = b^2 = e$.
+
+  No group of order $1$ or $2$ will do. For $|G| = 1$ there is one fibre. For $G = \lbrace e, g \rbrace$, either $f(g) = e$ and there is one fibre $\lbrace e, g \rbrace$, or $f(g) \ne e$ and there are two fibres of size $1$.
+source:
+  path: lessons/techniques/fibres-are-cosets.md
+  first: 334
+  last: 353
+solves: x.tech.fibres-are-cosets.06
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]].'
+references:
+- grp.homs.false-identity-and-inverses-suffice
+- grp.zoo.counterexamples
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]].'
+  related_uses:
+  - '[[grp.homs.false-identity-and-inverses-suffice]], the same pair of conditions failing to make a homomorphism;
+    [[grp.zoo.counterexamples]].'

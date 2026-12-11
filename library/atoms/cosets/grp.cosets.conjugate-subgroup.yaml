@@ -1,0 +1,21 @@
+id: grp.cosets.conjugate-subgroup
+kind: statement
+cluster: cosets
+status: draft
+body: |-
+  **Theorem (conjugate subgroups).** Let $H$ be a subgroup of $G$ and $g \in G$.
+
+  1. $g H g^{-1}$ is a subgroup of $G$.
+  2. The map $h \mapsto g h g^{-1}$ is a bijection from $H$ to $g H g^{-1}$ that preserves products. So $g H g^{-1}$ and $H$ have the same order (as cardinals, if they are infinite) and are isomorphic.
+  3. The rule $X \mapsto g X g^{-1}$ is a bijection from the set of left cosets of $H$ to the set of left cosets of $g H g^{-1}$; it sends $aH$ to $(g a g^{-1})(g H g^{-1})$. So $[G : g H g^{-1}] = [G : H]$, whether or not the index is finite. If $a_1 H, \dots, a_n H$ are the distinct left cosets of $H$, then $(g a_1 g^{-1})(g H g^{-1}), \dots, (g a_n g^{-1})(g H g^{-1})$ are the distinct left cosets of $g H g^{-1}$.
+  4. "$K = g H g^{-1}$ for some $g \in G$" is an equivalence relation on the set of subgroups of $G$. Its classes are the *conjugacy classes of subgroups*.
+source:
+  path: lessons/groups/cosets/07-conjugation.md
+  first: 199
+  last: 206
+references: []
+relations:
+- relation: uses
+  target: grp.cosets.conjugation-preserves-structure
+  reason: Proof A that g H g^{-1} is a subgroup of the same order and index carries H, and its cosets,
+    across the bijection x ↦ g x g^{-1}, which preserves products and inverses.

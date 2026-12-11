@@ -1,0 +1,71 @@
+id: x.grp.pgroups.frattini-and-burnside-basis.15.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  *Each has the property.* Subgroups of cyclic groups are cyclic; the maximal subgroups of $C_p \times C_p$ have order $p$; those of $Q_8$ are $\langle i \rangle$, $\langle j \rangle$, $\langle k \rangle$.
+
+  Now let $G$ have the property, with $|G| = p^n$, and suppose $G$ is not cyclic; write $\Phi = \Phi(G)$ and $V = G/\Phi$.
+
+  *Step 1: $d(G) = 2$.* $d(G) \ge 2$ by [[grp.pgroups.cyclic-iff-one-maximal]]. Suppose $d(G) \ge 3$ and let $M$ be a maximal subgroup. It contains $\Phi$, and $M/\Phi$ is a hyperplane of $V$ ([[grp.pgroups.maximal-subgroup-count]]), an elementary abelian group of order $p^{d - 1} \ge p^2$, which is not cyclic. But $M/\Phi$ is a quotient of the cyclic group $M$, so it is cyclic. This contradiction gives $d(G) = 2$, so $|\Phi| = p^{n-2}$.
+
+  *Step 2: $n = 2$.* Then $G$ is a non-cyclic group of order $p^2$, so $G \cong C_p \times C_p$ ([[grp.pgroups.order-p-squared-classification]]). From now on let $n \ge 3$.
+
+  *Step 3: every element outside $\Phi$ has order $p^{n-1}$.* There are $p + 1$ maximal subgroups, each cyclic of order $p^{n-1}$ and containing $\Phi$, of index $p$ in it. Let $g \notin \Phi$. Since $G$ is not cyclic, $\langle g \rangle$ lies in some maximal subgroup $M$ (part 1 of [[grp.pgroups.maximal-subgroups]]). The subgroups of the cyclic group $M$ of order $p^{n-1}$ are one of each order ([[grp.foundations.subgroups-of-cyclic]]), so they form a chain, and the one of index $p$ is $\Phi$. If $\langle g \rangle \ne M$, then $\langle g \rangle$ would have order at most $p^{n-2}$ and so lie in $\Phi$; it does not. So $\langle g \rangle = M$ and $|g| = p^{n-1}$. In particular $\Phi$ is cyclic, and every element of order $p$ lies in $\Phi$ (as $p^{n-1} \ge p^2 > p$); a cyclic group has exactly $p - 1$ elements of order $p$, so $G$ has exactly $p - 1$ elements of order $p$.
+
+  *Step 4: two generators and a central $\Phi$.* Let $M_0 = \langle x \rangle$ and $M_1 = \langle y \rangle$ be two different maximal subgroups. Then $\Phi = \langle x^p \rangle$, the subgroup of index $p$ of $M_0$, and likewise $\Phi = \langle y^p \rangle$. The images of $x$ and $y$ in $V$ span two different lines, so they form a basis and $G = \langle x, y \rangle$ by [[grp.pgroups.burnside-basis]]. Both $x$ and $y$ commute with every element of $\Phi$, which lies in $\langle x \rangle$ and in $\langle y \rangle$; the elements commuting with all of $\Phi$ form a subgroup containing $x$ and $y$, hence all of $G$. So $\Phi \le Z(G)$.
+
+  *Step 5: the action of $y$ on $x$.* Since $G/\Phi$ is abelian, $y x y^{-1} = x c$ for some $c \in \Phi$, and $c$ is central. As $x^p \in \Phi$ is central, $x^p = y x^p y^{-1} = (y x y^{-1})^p = (xc)^p = x^p c^p$, the last step because $x$ and $c$ commute. So $c^p = e$.
+
+  *Step 6: $G$ is not abelian.* If it were, the map $g \mapsto g^p$ would be a homomorphism with image inside $G^p \le \Phi$ ([[grp.pgroups.frattini-of-p-group]]), so its kernel would have at least $|G|/|\Phi| = p^2$ elements, all with $g^p = e$; but by Step 3 only $p$ elements satisfy $g^p = e$. So $G$ is not abelian, $c \ne e$, and $c$ has order $p$.
+
+  *Step 7: a short power.* Since $y^p \in \Phi = \langle x^p \rangle$, write $y^p = x^{pk}$ and put $g = x^{-k} y$. Then $g \notin M_0$ (else $y \in M_0$, and $M_1 = \langle y \rangle \le M_0$ would force $M_1 = M_0$), so $g \notin \Phi$ and $|g| = p^{n-1}$ by Step 3. From Step 5, $y x^{j} y^{-1} = (xc)^{j} = x^{j} c^{j}$ for every integer $j$, and by induction $y^m x^{j} y^{-m} = x^{j} c^{jm}$. Hence, by induction on $m \ge 1$,
+
+  $$g^m = x^{-km}\, c^{-k m(m-1)/2}\, y^m :$$
+
+  for $m = 1$ this is $g = x^{-k} y$, and if it holds for $m$ then $g^{m+1} = x^{-km} c^{-k m(m-1)/2} (y^m x^{-k} y^{-m}) y^{m+1} = x^{-k(m+1)} c^{-k(m(m-1)/2 + m)} y^{m+1}$, with $m(m-1)/2 + m = (m+1)m/2$. For $m = p$, using $y^p = x^{pk}$ and that $c$ is central, $g^p = c^{-kp(p-1)/2}$.
+
+  *Step 8: the cases.* If $p$ is odd, $(p - 1)/2$ is an integer and $g^p = (c^p)^{-k(p-1)/2} = e$, so $|g| \le p < p^{n-1}$, contradicting Step 7. So $p = 2$, and $g^2 = c^{-k}$ has $g^4 = c^{-2k} = e$; so $2^{n-1} = |g| \le 4$ and $n = 3$. Then $G$ is a non-abelian group of order $8$, so $D_4$ or $Q_8$ ([[grp.classification.order-up-to-15]]), and $D_4$ has the non-cyclic maximal subgroup $\lbrace e, r^2, s, r^2 s \rbrace$. So $G \cong Q_8$. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/07-frattini-and-burnside-basis.md
+  first: 807
+  last: 842
+solves: x.grp.pgroups.frattini-and-burnside-basis.15
+techniques:
+- atom: tech.count-elements-by-order
+  citation: '[[tech.do-linear-algebra-over-fp]] (Steps 1 and 4), [[tech.count-elements-by-order]] (Steps
+    3 and 6), [[tech.take-an-outside-element-and-find-its-relations]] (Steps 5 and 7: $y$ outside the
+    normal subgroup $\langle x \rangle$, with $y^p \in \langle x \rangle$ and $y x y^{-1} = x c$).'
+- atom: tech.do-linear-algebra-over-fp
+  citation: '[[tech.do-linear-algebra-over-fp]] (Steps 1 and 4), [[tech.count-elements-by-order]] (Steps
+    3 and 6), [[tech.take-an-outside-element-and-find-its-relations]] (Steps 5 and 7: $y$ outside the
+    normal subgroup $\langle x \rangle$, with $y^p \in \langle x \rangle$ and $y x y^{-1} = x c$).'
+- atom: tech.take-an-outside-element-and-find-its-relations
+  citation: '[[tech.do-linear-algebra-over-fp]] (Steps 1 and 4), [[tech.count-elements-by-order]] (Steps
+    3 and 6), [[tech.take-an-outside-element-and-find-its-relations]] (Steps 5 and 7: $y$ outside the
+    normal subgroup $\langle x \rangle$, with $y^p \in \langle x \rangle$ and $y x y^{-1} = x c$).'
+references:
+- grp.classification.order-up-to-15
+- grp.foundations.subgroups-of-cyclic
+- grp.pgroups.burnside-basis
+- grp.pgroups.cyclic-iff-one-maximal
+- grp.pgroups.cyclic-maximal-subgroup
+- grp.pgroups.frattini-of-p-group
+- grp.pgroups.maximal-subgroup-count
+- grp.pgroups.maximal-subgroups
+- grp.pgroups.order-p-squared-classification
+- grp.pgroups.unique-subgroup-of-order-p
+- tech.count-elements-by-order
+- tech.do-linear-algebra-over-fp
+- tech.take-an-outside-element-and-find-its-relations
+annotations:
+  technique_note:
+  - '[[tech.do-linear-algebra-over-fp]] (Steps 1 and 4), [[tech.count-elements-by-order]] (Steps 3 and
+    6), [[tech.take-an-outside-element-and-find-its-relations]] (Steps 5 and 7: $y$ outside the normal
+    subgroup $\langle x \rangle$, with $y^p \in \langle x \rangle$ and $y x y^{-1} = x c$).'
+  related_uses:
+  - The $p$-groups with a cyclic subgroup of index $p$ are classified in [[grp.pgroups.cyclic-maximal-subgroup]],
+    again by taking an element outside the cyclic subgroup and finding its relations. Step 3 shows that
+    a non-cyclic group as in this exercise of order at least $p^3$ has exactly one subgroup of order $p$
+    (the group $C_p \times C_p$ of Step 2 has $p + 1$), so it is also covered by [[grp.pgroups.unique-subgroup-of-order-p]];
+    the route above avoids that theorem.

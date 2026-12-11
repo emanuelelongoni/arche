@@ -1,0 +1,16 @@
+id: grp.nilpotent.false-extension-closed.witness
+kind: witness
+cluster: nilpotent
+status: draft
+body: |-
+  $G = S_3$ and $N = A_3$. Then $N \cong C_3$ and $G/N \cong C_2$ are abelian, so of class $1$, and $S_3$ is not nilpotent ([[grp.nilpotent.pair-q8-and-s3]]).
+
+  *Where the argument fails.* Proof A of [[grp.nilpotent.central-quotient-criterion]] needs a first step $\lbrace e \rbrace \le N$ with $[N, G] = \lbrace e \rbrace$. A central series of $N$ gives steps with $[N_{k+1}, N] \le N_k$, central in $N$ but not in $G$. Here $[A_3, S_3] = A_3$. Exercise 9 locates the slip in a written proof.
+source:
+  path: lessons/groups/nilpotent/02-nilpotent-groups.md
+  first: 399
+  last: 407
+refutes: grp.nilpotent.false-extension-closed
+references:
+- grp.nilpotent.central-quotient-criterion
+- grp.nilpotent.pair-q8-and-s3

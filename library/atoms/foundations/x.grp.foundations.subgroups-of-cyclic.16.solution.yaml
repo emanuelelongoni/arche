@@ -1,0 +1,33 @@
+id: x.grp.foundations.subgroups-of-cyclic.16.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  Let $G = \langle x_1, \dots, x_r \rangle$. If $r = 0$, $G$ is trivial, of order $p^0$. Otherwise the cyclic subgroups $\langle x_1 \rangle, \dots, \langle x_r \rangle$ are finitely many and any two are comparable, so one of them, say $\langle x_j \rangle$, contains all the others: list them and keep the larger of the current one and the next. Then $\langle x_j \rangle$ is a subgroup containing every $x_i$, so it contains $G$, the smallest such subgroup ([[grp.foundations.generated-subgroup]]). So $G = \langle x_j \rangle$ is cyclic.
+
+  If $x_j$ had infinite order, the subgroups $\langle x_j^2 \rangle$ and $\langle x_j^3 \rangle$ would be comparable, so $3 \mid 2$ or $2 \mid 3$ ([[grp.foundations.subgroups-of-infinite-cyclic]]), which is false. So $G$ is finite, and the theorem on chains, [[grp.foundations.chain-of-subgroups-cyclic]], gives $|G| = p^k$. $\blacksquare$
+
+  Without "finitely many generators" the conclusion fails: [[grp.foundations.false-chain-of-subgroups-implies-cyclic]].
+source:
+  path: lessons/groups/foundations/11-subgroups-of-cyclic.md
+  first: 857
+  last: 874
+solves: x.grp.foundations.subgroups-of-cyclic.16
+techniques:
+- atom: tech.choose-an-extremal-object
+  citation: '[[tech.choose-an-extremal-object]]: the largest of finitely many comparable cyclic subgroups.'
+references:
+- grp.foundations.chain-of-subgroups-cyclic
+- grp.foundations.chain-of-subgroups-cyclic.proof-maximal-cyclic-subgroup
+- grp.foundations.false-chain-of-subgroups-implies-cyclic
+- grp.foundations.finitely-generated-has-maximal
+- grp.foundations.generated-subgroup
+- grp.foundations.subgroups-of-infinite-cyclic
+- tech.choose-an-extremal-object
+annotations:
+  technique_note:
+  - '[[tech.choose-an-extremal-object]]: the largest of finitely many comparable cyclic subgroups.'
+  related_uses:
+  - '[[grp.foundations.chain-of-subgroups-cyclic.proof-maximal-cyclic-subgroup]], where the same choice
+    is made among all cyclic subgroups; [[grp.foundations.finitely-generated-has-maximal]], where finitely
+    many generators again let one member of a chain contain them all.'

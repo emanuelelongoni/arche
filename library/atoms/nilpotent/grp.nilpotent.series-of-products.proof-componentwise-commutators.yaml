@@ -1,0 +1,37 @@
+id: grp.nilpotent.series-of-products.proof-componentwise-commutators
+kind: proof
+cluster: nilpotent
+status: draft
+body: |-
+  **Proof of the theorem on direct products.**
+
+  *Idea.* In a direct product, products, inverses, and so commutators, are computed coordinate by coordinate: $[(x_j), (g_j)] = ([x_j, g_j])$.
+
+  Write $P$ for $\prod_j G_j$ or for $\bigoplus_j G_j$, and for $j \in J$ let $\iota_j : G_j \to P$ put an element in coordinate $j$ and $e$ elsewhere. For two groups, $J$ has two elements and the two products coincide, so the general statements contain the first one.
+
+  *Upper series, by induction on $i$.* For $i = 0$ both sides are trivial. Suppose $Z_i(P)$ consists of the elements of $P$ whose $j$-th coordinate lies in $Z_i(G_j)$ for every $j$. Let $x = (x_j) \in P$. By the element criterion, $x \in Z_{i+1}(P)$ exactly when $[x, g] = ([x_j, g_j])$ lies in $Z_i(P)$ for every $g \in P$, that is, when $[x_j, g_j] \in Z_i(G_j)$ for every $j$ and every $g \in P$. Taking $g = \iota_j(g_j)$ for arbitrary $g_j \in G_j$ shows that this forces $x_j \in Z_{i+1}(G_j)$ for every $j$; conversely, if every $x_j \in Z_{i+1}(G_j)$ then every $[x_j, g_j] \in Z_i(G_j)$. So $Z_{i+1}(P)$ consists of the elements whose coordinates lie in the groups $Z_{i+1}(G_j)$.
+
+  *Lower series, the inclusion $\le$, for both products.* For $i = 1$ there is equality. Suppose every element of $\gamma_i(P)$ has its $j$-th coordinate in $\gamma_i(G_j)$. A generator $[a, g]$ of $\gamma_{i+1}(P)$, with $a \in \gamma_i(P)$ and $g \in P$, has coordinates $[a_j, g_j] \in \gamma_{i+1}(G_j)$. The elements of $P$ with every coordinate in $\gamma_{i+1}(G_j)$ form a subgroup, so it contains $\gamma_{i+1}(P)$.
+
+  *Lower series, the inclusion $\ge$, for $\bigoplus_j G_j$.* An element of $\bigoplus_j \gamma_i(G_j)$ is the product of finitely many elements $\iota_j(y_j)$ with $y_j \in \gamma_i(G_j)$, so it suffices that $\iota_j(\gamma_i(G_j)) \le \gamma_i(P)$. This holds by part 1 of [[grp.nilpotent.series-terms-characteristic]] applied to the homomorphism $\iota_j$: $\iota_j(\gamma_i(G_j)) \le \gamma_i(P)$. $\blacksquare$
+source:
+  path: lessons/groups/nilpotent/01-central-series.md
+  first: 288
+  last: 303
+cited_uses:
+- atom: grp.nilpotent.series-terms-characteristic
+  citation: '[[grp.products.direct-product]], [[grp.nilpotent.upper-central-series]], [[grp.nilpotent.series-terms-characteristic]].'
+- atom: grp.nilpotent.upper-central-series
+  citation: '[[grp.products.direct-product]], [[grp.nilpotent.upper-central-series]], [[grp.nilpotent.series-terms-characteristic]].'
+- atom: grp.products.direct-product
+  citation: '[[grp.products.direct-product]], [[grp.nilpotent.upper-central-series]], [[grp.nilpotent.series-terms-characteristic]].'
+legacy_target: grp.nilpotent.series-of-products
+references:
+- grp.nilpotent.series-terms-characteristic
+- grp.nilpotent.upper-central-series
+- grp.products.direct-product
+annotations:
+  uses_note:
+  - '[[grp.products.direct-product]], [[grp.nilpotent.upper-central-series]], [[grp.nilpotent.series-terms-characteristic]].'
+  packaging:
+  - Induction on $i$.

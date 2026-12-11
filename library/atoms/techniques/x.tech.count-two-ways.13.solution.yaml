@@ -1,0 +1,46 @@
+id: x.tech.count-two-ways.13.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* The set of commuting pairs is counted easily by its first entry, once the centralisers in $D_n$ are known. Part (c) asks for something else, the number of classes, and the link is the count of the same set sorted by classes, which gives $k|G|$ ([[tech.count-two-ways.eg-commuting-probability]]). That second count is what makes listing the classes unnecessary.
+
+  *Centralisers.* From $s r^k s = r^{-k}$ one gets $r^k \cdot r^j s = r^{j+k} s$ and $r^j s \cdot r^k = r^{j-k} s$, and $r^j s \cdot r^i s = r^{j-i}$. So:
+
+  - the rotation $r^k$ commutes with every rotation, and with a reflection exactly when $r^{2k} = e$;
+  - the reflection $r^j s$ commutes with $r^k$ exactly when $r^{2k} = e$, and with $r^i s$ exactly when $r^{2(j-i)} = e$.
+
+  For $n$ odd, $r^{2k} = e$ only for $r^k = e$. So $C(e) = D_n$ has $2n$ elements, each of the $n - 1$ non-trivial rotations has centraliser $\langle r \rangle$ of order $n$, and each of the $n$ reflections has centraliser $\lbrace e, r^j s \rbrace$ of order $2$.
+
+  For $n$ even, $r^{2k} = e$ for $r^k = e$ and $r^k = r^{n/2}$. So $e$ and $r^{n/2}$ have centraliser $D_n$, the other $n - 2$ rotations have centraliser $\langle r \rangle$, and the reflection $r^j s$ has centraliser $\lbrace e, r^{n/2}, r^j s, r^{j + n/2} s \rbrace$ of order $4$.
+
+  **(b)** Sorting the commuting pairs by the first entry:
+
+  $$n \text{ odd:}\quad 2n + (n-1)n + 2n = n(n+3); \qquad n \text{ even:}\quad 2 \cdot 2n + (n-2)n + 4n = n(n+6).$$
+
+  **(a)** $n = 3$: $18$; $n = 4$: $40$; $n = 5$: $40$; $n = 6$: $72$.
+
+  **(c)** The number of commuting pairs is $k \cdot |D_n| = 2nk$, where $k$ is the number of classes. So $k = (n+3)/2$ for $n$ odd and $k = (n+6)/2$ for $n$ even: $3$, $5$, $4$, $6$ classes for $n = 3, 4, 5, 6$.
+
+  **(d)** The proportion is $n(n+3)/(4n^2) = (n+3)/(4n)$ for $n$ odd, which is at least $\tfrac12$ exactly when $n + 3 \ge 2n$, that is, $n \le 3$; and $(n+6)/(4n)$ for $n$ even, which is at least $\tfrac12$ exactly when $n \le 6$. So $n = 3, 4, 6$, with proportions $\tfrac12$, $\tfrac58$ and $\tfrac12$. The value $\tfrac58$ at $n = 4$ is the largest possible for a group that is not abelian.
+
+  *What else a reader might find.* As $n$ grows the proportion tends to $\tfrac14$: almost every commuting pair is a pair of rotations. The classes themselves are $\lbrace r^k, r^{-k} \rbrace$ and, for $n$ odd, one class of all reflections, for $n$ even two classes of $n/2$ reflections each; the count in (c) confirms this list without the work of conjugating.
+source:
+  path: lessons/techniques/count-two-ways.md
+  first: 499
+  last: 541
+solves: x.tech.count-two-ways.13
+techniques:
+- atom: tech.count-two-ways
+  citation: '[[tech.count-two-ways]].'
+references:
+- grp.actions.commuting-pairs
+- grp.zoo.dn
+- tech.count-two-ways
+- tech.count-two-ways.eg-commuting-probability
+- x.grp.permutations.conjugacy.13
+annotations:
+  technique_note:
+  - '[[tech.count-two-ways]].'
+  related_uses:
+  - '[[grp.actions.commuting-pairs]]; [[grp.zoo.dn]]; [[x.grp.permutations.conjugacy.13]].'

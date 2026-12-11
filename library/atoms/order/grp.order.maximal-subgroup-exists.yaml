@@ -1,0 +1,37 @@
+id: grp.order.maximal-subgroup-exists
+kind: statement
+cluster: order
+status: draft
+body: |-
+  **Theorem (maximal subgroups of finitely generated groups).** Let $G$ be a group and $H$ a proper subgroup of $G$. Suppose there are finitely many elements $x_1, \dots, x_n$ of $G$ such that $G = \langle H \cup \lbrace x_1, \dots, x_n \rbrace \rangle$. Then $H$ lies in a maximal subgroup of $G$. In particular:
+
+  1. if $G$ is finitely generated, every proper subgroup of $G$ lies in a maximal subgroup;
+  2. a non-trivial finitely generated group has a maximal subgroup.
+
+  Statement 1 follows because, if $G = \langle y_1, \dots, y_m \rangle$, then $G = \langle H \cup \lbrace y_1, \dots, y_m \rbrace \rangle$ for every subgroup $H$. Statement 2 is statement 1 for $H = \lbrace e \rbrace$, which is proper because $G$ is non-trivial. The hypothesis of finite generation cannot be dropped: in $\mathbb{Q} \times C_2$ some proper subgroup lies in no maximal subgroup ([[grp.order.false-proper-subgroup-in-maximal]]), and $\mathbb{Q}$ and $P$ have no maximal subgroup at all ([[grp.order.false-every-group-has-maximal-subgroup]]). Proof C below shows that for a countable group no form of choice is needed.
+source:
+  path: lessons/groups/order/07-zorn.md
+  first: 180
+  last: 187
+references:
+- grp.order.false-every-group-has-maximal-subgroup
+- grp.order.false-proper-subgroup-in-maximal
+relations:
+- relation: generalises
+  target: grp.order.finite-poset-has-maximal
+  reason: Applied to the finite poset of proper subgroups of a finite group, the finite statement puts
+    every proper subgroup inside a maximal subgroup; the later theorem gets the same conclusion for finitely
+    generated groups, where the poset can be infinite.
+- relation: uses
+  target: grp.order.union-of-chain-of-subgroups
+  reason: The existence of maximal subgroups of finitely generated groups applies Zorn's lemma to the
+    proper subgroups, and needs that the union of a chain of subgroups is a subgroup, proper because finitely
+    many generators would lie in one member.
+- relation: uses
+  target: grp.order.union-of-chain-of-subgroups
+  reason: Proofs A and C bound a chain of subgroups by its union, which is a subgroup by that theorem;
+    finite generation is then what keeps the union proper.
+- relation: illuminates
+  target: grp.nilpotent.frattini-subgroup
+  reason: Exercise 16 shows, with the subgroup maximal avoiding an element used in Proof B, that the elements
+    lying in every maximal subgroup are exactly those that can be dropped from any generating set.

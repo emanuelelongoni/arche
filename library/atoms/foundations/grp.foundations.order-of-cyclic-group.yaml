@@ -1,0 +1,19 @@
+id: grp.foundations.order-of-cyclic-group
+kind: statement
+cluster: foundations
+status: draft
+body: |-
+  **Theorem (the order of a cyclic group).** Let $g \in G$.
+
+  1. If $|g| = n$ is finite, $\langle g \rangle$ has exactly $n$ elements, $e, g, \dots, g^{n-1}$; if $g$ has infinite order, $\langle g \rangle$ is infinite. In both cases $|\langle g \rangle| = |g|$.
+  2. Let $G$ be finite of order $n$. Every element of $G$ has order at most $n$, and $G$ is cyclic if and only if it has an element of order $n$; equivalently, if and only if the largest order of an element of $G$ is $n$. When $G$ is cyclic, its generators are exactly its elements of order $n$.
+  3. Every generator of an infinite cyclic group has infinite order.
+
+  Part 1 is part 3 of [[grp.foundations.powers-form-a-subgroup]], repeated here because the rest rests on it. Part 2 needs $G$ finite ([[grp.foundations.false-infinite-order-element-generates]]).
+source:
+  path: lessons/groups/foundations/10-cyclic-groups.md
+  first: 163
+  last: 171
+references:
+- grp.foundations.false-infinite-order-element-generates
+- grp.foundations.powers-form-a-subgroup

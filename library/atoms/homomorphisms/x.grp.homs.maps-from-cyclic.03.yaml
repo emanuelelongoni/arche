@@ -1,0 +1,23 @@
+id: x.grp.homs.maps-from-cyclic.03
+kind: problem
+cluster: homomorphisms
+status: draft
+body: |-
+  Let $a$ have order $m$ in some group, and let $b$ be an element of a group $G$ with $b^m = e$. The following argument shows that the rule $\varphi(a^i) = b^i$ for $0 \le i < m$ defines a homomorphism $\langle a \rangle \to G$. One step is missing. Supply it, with its reason.
+
+  > (1) The elements $a^0, a^1, \dots, a^{m-1}$ are distinct and are all the elements of $\langle a \rangle$, so the rule defines a map.
+  > (2) Let $0 \le i, j < m$, and divide $i + j$ by $m$ with remainder: $i + j = qm + r$ with $0 \le r < m$ (and $q$ is $0$ or $1$).
+  > (3) Then $a^i a^j = a^{i+j} = (a^m)^q a^r = a^r$, so $\varphi(a^i a^j) = b^r$.
+  > (4) ...
+  > (5) So $\varphi(a^i a^j) = \varphi(a^i)\varphi(a^j)$, and $\varphi$ is a homomorphism.
+
+  Then explain why every homomorphism $\langle a \rangle \to G$ is one of these maps, for exactly one $b$ with $b^m = e$.
+source:
+  path: lessons/groups/homomorphisms/03-maps-from-cyclic.md
+  first: 401
+  last: 426
+task:
+  level: 1
+  marking: rule
+  form: fill-step
+references: []

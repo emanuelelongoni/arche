@@ -1,0 +1,24 @@
+id: grp.abelian.homomorphisms-into-divisible-extend
+kind: statement
+cluster: abelian
+status: draft
+body: |-
+  **Theorem (homomorphisms into a divisible group extend).**
+
+  1. Let $D$ be a divisible abelian group, $G$ an abelian group, $H$ a subgroup of $G$ and $f : H \to D$ a homomorphism. Then there is a homomorphism $g : G \to D$ with $g|_H = f$.
+  2. Conversely, let $D$ be an abelian group such that for every $n \ge 1$ every homomorphism $n\mathbb{Z} \to D$ extends to a homomorphism $\mathbb{Z} \to D$. Then $D$ is divisible.
+
+  The extension in part 1 is usually far from unique (Exercises 13 and 14 count extensions). Divisibility of the target cannot be dropped ([[grp.abelian.false-extension-without-divisible-target]]). Nor can commutativity of $G$ ([[grp.abelian.false-extension-from-subgroup-of-nonabelian-group]]). Nothing is assumed about $G$ or $H$: neither need be divisible, finitely generated or countable.
+source:
+  path: lessons/groups/abelian/11-divisible.md
+  first: 205
+  last: 212
+references:
+- grp.abelian.false-extension-from-subgroup-of-nonabelian-group
+- grp.abelian.false-extension-without-divisible-target
+relations:
+- relation: generalises
+  target: grp.abelian.character-extension
+  reason: A character of a finite abelian group is a homomorphism into the roots of unity, a group isomorphic
+    to Q/Z, which is divisible; extending a character from a subgroup is the extension theorem for a finite
+    group, where finitely many one-element steps replace Zorn's lemma (Exercise 13).

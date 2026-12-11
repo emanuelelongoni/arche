@@ -1,0 +1,26 @@
+id: x.grp.zoo.alternating-group-a4.06.solution
+kind: solution
+cluster: zoo
+status: draft
+body: '**True.** The maximal subgroups are $V$ and the four subgroups $P_1, \dots, P_4$ of order 3 ([[grp.zoo.a4-subgroup-lattice]]).
+  An element of order 2 lies in $V$ and in no $P_i$, since $P_i$ has odd order. A 3-cycle $t$ lies in
+  $\langle t \rangle$, which is one of the $P_i$, and in no other: two distinct subgroups of order 3 meet
+  in a subgroup of order dividing 3 and less than 3, so only in $e$. It does not lie in $V$, which has
+  no element of order 3. So the five maximal subgroups split the eleven non-identity elements as $3 +
+  2 + 2 + 2 + 2$.'
+source:
+  path: lessons/groups/zoo/09-alternating-group-a4.md
+  first: 648
+  last: 661
+solves: x.grp.zoo.alternating-group-a4.06
+techniques: []
+references:
+- grp.zoo.a4-subgroup-lattice
+- grp.zoo.f20
+- grp.zoo.v4
+annotations:
+  technique_note:
+  - None from the registry. The solution reads the containments off the subgroup list.
+  related_uses:
+  - The same kind of splitting, a group as a union of subgroups meeting only in $e$, holds in $V_4$ ([[grp.zoo.v4]])
+    and in the Frobenius group of order 20 ([[grp.zoo.f20]]).

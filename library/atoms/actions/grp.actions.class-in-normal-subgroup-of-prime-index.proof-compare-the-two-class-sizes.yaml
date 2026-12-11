@@ -1,0 +1,59 @@
+id: grp.actions.class-in-normal-subgroup-of-prime-index.proof-compare-the-two-class-sizes
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof B of the prime-index theorem, for finite $G$: compare the two class sizes.**
+
+  *Idea.* $|\mathrm{cl}_G(x)| = |G|/|C_G(x)|$ and $|\mathrm{cl}_H(x)| = |H|/|C_H(x)|$, and $|G| = p|H|$. So the whole question is whether $|C_G(x)|$ is $p\,|C_H(x)|$ or $|C_H(x)|$.
+
+  Let $G$ be finite and write $C = C_G(x)$. Either some element of $C$ lies outside $H$, or $C \subseteq H$; exactly one of the two holds, and they are the hypotheses of (a) and of (b). By [[grp.actions.class-size-is-centraliser-index]] and Lagrange's theorem,
+
+  $$|\mathrm{cl}_G(x)| = \frac{|G|}{|C|} = \frac{p\,|H|}{|C|}, \qquad |\mathrm{cl}_H(x)| = \frac{|H|}{|C_H(x)|} . \qquad (\ast)$$
+
+  *(a)* Suppose some $c \in C$ lies outside $H$. The product $HC$ is a subgroup because $H$ is normal ([[grp.cosets.permutable-subgroups]], [[grp.cosets.product-is-subgroup]]); it contains $H$, so its order is a multiple of $|H|$, and it divides $|G| = p|H|$, by Lagrange's theorem. It contains $c \notin H$, so its order exceeds $|H|$. Hence $|HC| = p|H| = |G|$, and $HC = G$, being a subset of $G$ with $|G|$ elements. The product formula ([[grp.cosets.product-formula]]) gives $|HC| = |H|\,|C| / |H \cap C| = |H|\,|C|/|C_H(x)|$, so $|C| = p\,|C_H(x)|$, that is $[C : C_H(x)] = p$. Then $(\ast)$ gives $|\mathrm{cl}_G(x)| = |H|/|C_H(x)| = |\mathrm{cl}_H(x)|$. Since $\mathrm{cl}_H(x) \subseteq \mathrm{cl}_G(x)$ and the two finite sets have the same size, they are equal.
+
+  *(b)* Suppose $C \subseteq H$. Then $C_H(x) = C$, and $(\ast)$ gives $|\mathrm{cl}_G(x)| = p\,|\mathrm{cl}_H(x)|$. The group $G$ acts transitively on $\mathrm{cl}_G(x)$ by conjugation, and its normal subgroup $H$ acts on the same set by restriction; the orbits of $H$ are the classes of $H$ contained in $\mathrm{cl}_G(x)$, and one of them is $\mathrm{cl}_H(x)$. By [[grp.actions.normal-subgroup-orbits-equal-size]] they all have the same size, $|\mathrm{cl}_H(x)|$. So there are $|\mathrm{cl}_G(x)| / |\mathrm{cl}_H(x)| = p$ of them. $\blacksquare$
+source:
+  path: lessons/groups/actions/11-classes-and-subgroups.md
+  first: 260
+  last: 277
+cited_uses:
+- atom: grp.actions.class-size-is-centraliser-index
+  citation: '[[grp.actions.class-size-is-centraliser-index]], [[grp.cosets.lagrange]], [[grp.cosets.permutable-subgroups]],
+    [[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]], [[grp.actions.normal-subgroup-orbits-equal-size]].'
+- atom: grp.actions.normal-subgroup-orbits-equal-size
+  citation: '[[grp.actions.class-size-is-centraliser-index]], [[grp.cosets.lagrange]], [[grp.cosets.permutable-subgroups]],
+    [[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]], [[grp.actions.normal-subgroup-orbits-equal-size]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.actions.class-size-is-centraliser-index]], [[grp.cosets.lagrange]], [[grp.cosets.permutable-subgroups]],
+    [[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]], [[grp.actions.normal-subgroup-orbits-equal-size]].'
+- atom: grp.cosets.permutable-subgroups
+  citation: '[[grp.actions.class-size-is-centraliser-index]], [[grp.cosets.lagrange]], [[grp.cosets.permutable-subgroups]],
+    [[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]], [[grp.actions.normal-subgroup-orbits-equal-size]].'
+- atom: grp.cosets.product-formula
+  citation: '[[grp.actions.class-size-is-centraliser-index]], [[grp.cosets.lagrange]], [[grp.cosets.permutable-subgroups]],
+    [[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]], [[grp.actions.normal-subgroup-orbits-equal-size]].'
+- atom: grp.cosets.product-is-subgroup
+  citation: '[[grp.actions.class-size-is-centraliser-index]], [[grp.cosets.lagrange]], [[grp.cosets.permutable-subgroups]],
+    [[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]], [[grp.actions.normal-subgroup-orbits-equal-size]].'
+legacy_target: grp.actions.class-in-normal-subgroup-of-prime-index
+references:
+- grp.actions.class-size-is-centraliser-index
+- grp.actions.normal-subgroup-orbits-equal-size
+- grp.cosets.lagrange
+- grp.cosets.permutable-subgroups
+- grp.cosets.product-formula
+- grp.cosets.product-is-subgroup
+- tech.act-by-conjugation-on-elements
+- tech.compare-sizes-to-force-equality
+- tech.restrict-the-action-to-a-subgroup
+annotations:
+  uses_note:
+  - '[[grp.actions.class-size-is-centraliser-index]], [[grp.cosets.lagrange]], [[grp.cosets.permutable-subgroups]],
+    [[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]], [[grp.actions.normal-subgroup-orbits-equal-size]].'
+  packaging:
+  - Direct, in two cases; in (a) an inclusion between finite sets of equal size ([[tech.compare-sizes-to-force-equality]]).
+    In (b) the conjugation action of $G$ on its elements is cut down to the orbit $\mathrm{cl}_G(x)$ and
+    then to the subgroup $H$, whose orbits there are the classes of $H$ ([[tech.act-by-conjugation-on-elements]],
+    [[tech.restrict-the-action-to-a-subgroup]]).

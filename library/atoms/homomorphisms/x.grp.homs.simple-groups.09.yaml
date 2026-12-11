@@ -1,0 +1,22 @@
+id: x.grp.homs.simple-groups.09
+kind: problem
+cluster: homomorphisms
+status: draft
+body: |-
+  Here is a "proof" that *every group with exactly one maximal subgroup is cyclic.* Exactly one step is wrong. Which, and why? Give a group showing that the statement itself is false.
+
+  1. Let $M$ be the only maximal subgroup of $G$. In particular $M \ne G$.
+  2. Choose $g \in G$ with $g \notin M$.
+  3. Suppose that $\langle g \rangle \ne G$.
+  4. Then $\langle g \rangle$ is a proper subgroup of $G$, so it is contained in some maximal subgroup of $G$.
+  5. That maximal subgroup is $M$, so $g \in M$, which contradicts step 2.
+  6. So $\langle g \rangle = G$, and $G$ is cyclic.
+source:
+  path: lessons/groups/homomorphisms/12-simple-groups.md
+  first: 716
+  last: 746
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

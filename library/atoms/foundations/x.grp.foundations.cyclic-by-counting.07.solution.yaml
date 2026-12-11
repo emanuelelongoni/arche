@@ -1,0 +1,35 @@
+id: x.grp.foundations.cyclic-by-counting.07.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Step (2).** For every $k \ge 1$, $N_k \le \varphi(k)$. Reason: by [[grp.foundations.elements-of-order-d-multiple-of-phi]], $N_k$ is $\varphi(k)$ times the number of cyclic subgroups of $G$ of order $k$, and by hypothesis that number is $0$ or $1$.
+
+  Step (1) is the criterion of [[grp.foundations.order-of-element]], step (3) adds the inequalities of step (2) over the divisors $k$ of $d$, and step (4) is [[grp.foundations.totient-sum]] for the integer $d$. A complete answer must give the inequality for every divisor $k$ of $d$ and name the count of elements of order $k$ by cyclic subgroups as its reason; the hypothesis alone, without that count, does not bound $N_k$.
+
+  Note that $d$ need not divide $|G|$, and that the totient identity is used for $d$, not for $|G|$. With [[grp.foundations.cyclic-by-counting]] the argument gives a second route from condition 3 to condition 1 of [[grp.foundations.cyclic-iff-unique-subgroups]].
+source:
+  path: lessons/groups/foundations/14-cyclic-by-counting.md
+  first: 620
+  last: 642
+solves: x.grp.foundations.cyclic-by-counting.07
+techniques:
+- atom: tech.count-elements-by-order
+  citation: '[[tech.count-elements-by-order]].'
+references:
+- grp.foundations.at-most-phi-elements-of-order-d
+- grp.foundations.cyclic-by-counting
+- grp.foundations.cyclic-iff-unique-subgroups
+- grp.foundations.elements-of-order-d-multiple-of-phi
+- grp.foundations.order-of-element
+- grp.foundations.subgroups-of-cyclic.proof-uniqueness-by-solutions
+- grp.foundations.totient-sum
+- grp.foundations.totient-sum.proof-sort-elements-by-order
+- tech.count-elements-by-order
+annotations:
+  technique_note:
+  - '[[tech.count-elements-by-order]].'
+  related_uses:
+  - '[[grp.foundations.subgroups-of-cyclic.proof-uniqueness-by-solutions]], which goes in the opposite
+    direction, from few solutions to one subgroup; part 3 of [[grp.foundations.at-most-phi-elements-of-order-d]];
+    [[grp.foundations.totient-sum.proof-sort-elements-by-order]].'

@@ -1,0 +1,33 @@
+id: x.grp.extensions.burnside-normal-complement.06.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False.
+
+  (a) $2$ divides $|G|$, so it is the smallest prime dividing $|G|$, and the Sylow $2$-subgroups are cyclic. By [[grp.extensions.cyclic-sylow-smallest-prime]], $G$ has a normal $2$-complement $K$, of order $m$ and index $4$. Examples: $\mathrm{Dic}_3$ of order $12$, with $K = \langle c \rangle$ (Exercise 1), and $C_5 \rtimes C_4$ of order $20$, with $K = C_5$.
+
+  (b) *Witness.* $A_4$, of order $4 \cdot 3$, whose Sylow $2$-subgroup is $V_4$. A normal subgroup of index $4$ would have order $3$, and $A_4$ has four Sylow $3$-subgroups, none normal.
+source:
+  path: lessons/groups/extensions/08-burnside-normal-complement.md
+  first: 560
+  last: 580
+solves: x.grp.extensions.burnside-normal-complement.06
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.use-the-smallest-prime-divisor]] for (a); [[tech.search-the-small-groups-first]] for
+    (b).'
+- atom: tech.use-the-smallest-prime-divisor
+  citation: '[[tech.use-the-smallest-prime-divisor]] for (a); [[tech.search-the-small-groups-first]] for
+    (b).'
+references:
+- grp.extensions.cyclic-sylow-smallest-prime
+- grp.sylow.twice-odd-order
+- tech.search-the-small-groups-first
+- tech.use-the-smallest-prime-divisor
+annotations:
+  technique_note:
+  - '[[tech.use-the-smallest-prime-divisor]] for (a); [[tech.search-the-small-groups-first]] for (b).'
+  related_uses:
+  - Exercise 13 decides exactly when a group with Klein four Sylow $2$-subgroups has a normal $2$-complement.
+    The case $|G| = 2m$ is [[grp.sylow.twice-odd-order]].

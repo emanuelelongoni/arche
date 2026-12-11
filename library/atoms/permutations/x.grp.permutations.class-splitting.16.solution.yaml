@@ -1,0 +1,36 @@
+id: x.grp.permutations.class-splitting.16.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  (a) A normal subgroup $N$ of $A_5$ contains, with each of its elements, every conjugate of it in $A_5$, so it is a union of classes of $A_5$ ([[grp.cosets.normal-union-of-classes]]); it contains $e$, so it contains the class $\lbrace e \rbrace$. By [[grp.permutations.classes-of-a5]] the other classes have sizes $15, 20, 12, 12$, so $|N| = 1 + s$ where $s$ is a sum of some of $15, 20, 12, 12$, each used at most once. By Lagrange's theorem ([[grp.cosets.lagrange]]) $|N|$ divides $60$. The possible values of $1 + s$ are
+
+  $$1,\ 13,\ 16,\ 21,\ 25,\ 28,\ 33,\ 36,\ 40,\ 45,\ 48,\ 60,$$
+
+  and of these only $1$ and $60$ divide $60$. So $N = \lbrace e \rbrace$ or $N = A_5$. $\blacksquare$
+
+  (b) The classes of $A_4$ have sizes $1, 3, 4, 4$ ([[grp.permutations.eg-class-splitting-a4]]). Sums $1 + s$ with $s$ a sum of some of $3, 4, 4$: $1, 4, 5, 8, 9, 12$. The divisors of $12$ among them are $1, 4, 12$. A normal subgroup of order $4$ must be $\lbrace e \rbrace$ together with a class of size $3$, since $1 + 3$ is the only way to make $4$: so it is $V = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$. This set is a subgroup, since the product of any two different non-identity elements is the third, and it is a union of classes, so it is normal. It is the only normal subgroup other than $\lbrace e \rbrace$ and $A_4$, since the other possible orders, $1$ and $12$, give those two. $\blacksquare$
+source:
+  path: lessons/groups/permutations/08-class-splitting.md
+  first: 807
+  last: 828
+solves: x.grp.permutations.class-splitting.16
+techniques:
+- atom: tech.build-normal-subgroups-from-classes
+  citation: '[[tech.build-normal-subgroups-from-classes]].'
+references:
+- grp.cosets.lagrange
+- grp.cosets.normal-union-of-classes
+- grp.permutations.a5-simple
+- grp.permutations.classes-of-a5
+- grp.permutations.eg-class-splitting-a4
+- grp.permutations.klein-four-in-s4
+- tech.build-normal-subgroups-from-classes
+annotations:
+  packaging:
+  - 'Direct: a finite list of sums.'
+  technique_note:
+  - '[[tech.build-normal-subgroups-from-classes]].'
+  related_uses:
+  - That $A_5$ is simple is [[grp.permutations.a5-simple]], which may be proved this way or through $3$-cycles;
+    that $V$ is normal in $S_4$ is [[grp.permutations.klein-four-in-s4]].

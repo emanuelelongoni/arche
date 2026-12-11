@@ -1,0 +1,47 @@
+id: grp.pgroups.automorphism-of-order-p.proof-abelian-and-non-abelian-cases
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof A of the theorem on an automorphism of order $p$: three cases.**
+
+  *Idea.* A non-abelian group has inner automorphisms of order $p$. A cyclic group has the power map $x \mapsto x^{1 + p^{n-1}}$. An abelian group that is not cyclic has a shear: move one cyclic factor by an element of order $p$ of another.
+
+  *Part 2, and part 1 for non-abelian $G$.* Let $G$ be non-abelian. By [[grp.homs.inner-automorphisms]], $\operatorname{Inn}(G) \cong G/Z(G)$, and $[G : Z(G)] \ge p^2$ by [[grp.pgroups.centre-index-at-least-p-squared]]. That $\operatorname{Inn}(G) \le K$ is part 2 of [[grp.pgroups.aut-acts-on-frattini-quotient]], proved in Proof A of that theorem. So $\lvert \operatorname{Inn}(G) \rvert$, which is at least $p^2$ and a power of $p$, divides $\lvert K \rvert$, which divides $\lvert \operatorname{Aut}(G) \rvert$. For part 1: a non-identity element of the $p$-group $\operatorname{Inn}(G)$ has order $p^k$ with $k \ge 1$, and its $p^{k-1}$-th power is an automorphism of order $p$.
+
+  *Part 1 for cyclic $G$.* Let $G = \langle x \rangle$ have order $p^n$ with $n \ge 2$, and put $u = 1 + p^{n-1}$. Since $n \ge 2$, $u$ is prime to $p$, so $\alpha \colon g \mapsto g^u$ is an automorphism ([[grp.homs.aut-of-cyclic]]). By the binomial theorem $u^k = 1 + k p^{n-1} + (\text{terms divisible by } p^{2(n-1)})$, and $2(n-1) \ge n$; so $u^k \equiv 1 + k p^{n-1} \pmod{p^n}$. Hence $\alpha^k$, the map $g \mapsto g^{u^k}$, is the identity exactly when $p$ divides $k$: the order of $\alpha$ is $p$.
+
+  *Part 1 for abelian $G$ that is not cyclic.* By [[grp.abelian.finite-structure]], $G$ is the internal direct product of cyclic subgroups $\langle x_1 \rangle, \dots, \langle x_t \rangle$, none trivial, and $t \ge 2$ because $G$ is not cyclic. Let $w$ be an element of order $p$ in $\langle x_2 \rangle$. Every element of $G$ is $x_1^{a} b$ for a unique $b \in B = \langle x_2 \rangle \cdots \langle x_t \rangle$ and an integer $a$ unique modulo the order of $x_1$. Define $\alpha(x_1^a b) = x_1^a w^a b$. This is well defined because $p$ divides the order of $x_1$, so $w^a$ depends only on $a$ modulo that order. It is a homomorphism because $G$ is abelian and the exponents add. And $\alpha^k(x_1^a b) = x_1^a w^{ka} b$ by induction, since $w^a b \in B$. So $\alpha^p$ is the identity, $\alpha(x_1) = x_1 w \ne x_1$, and $\alpha$ is an automorphism of order $p$. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/14-automorphisms.md
+  first: 387
+  last: 400
+cited_uses:
+- atom: grp.abelian.finite-structure
+  citation: '[[grp.homs.inner-automorphisms]], [[grp.pgroups.centre-index-at-least-p-squared]], [[grp.pgroups.aut-acts-on-frattini-quotient]],
+    [[grp.homs.aut-of-cyclic]], [[grp.abelian.finite-structure]].'
+- atom: grp.homs.aut-of-cyclic
+  citation: '[[grp.homs.inner-automorphisms]], [[grp.pgroups.centre-index-at-least-p-squared]], [[grp.pgroups.aut-acts-on-frattini-quotient]],
+    [[grp.homs.aut-of-cyclic]], [[grp.abelian.finite-structure]].'
+- atom: grp.homs.inner-automorphisms
+  citation: '[[grp.homs.inner-automorphisms]], [[grp.pgroups.centre-index-at-least-p-squared]], [[grp.pgroups.aut-acts-on-frattini-quotient]],
+    [[grp.homs.aut-of-cyclic]], [[grp.abelian.finite-structure]].'
+- atom: grp.pgroups.aut-acts-on-frattini-quotient
+  citation: '[[grp.homs.inner-automorphisms]], [[grp.pgroups.centre-index-at-least-p-squared]], [[grp.pgroups.aut-acts-on-frattini-quotient]],
+    [[grp.homs.aut-of-cyclic]], [[grp.abelian.finite-structure]].'
+- atom: grp.pgroups.centre-index-at-least-p-squared
+  citation: '[[grp.homs.inner-automorphisms]], [[grp.pgroups.centre-index-at-least-p-squared]], [[grp.pgroups.aut-acts-on-frattini-quotient]],
+    [[grp.homs.aut-of-cyclic]], [[grp.abelian.finite-structure]].'
+legacy_target: grp.pgroups.automorphism-of-order-p
+references:
+- grp.abelian.finite-structure
+- grp.homs.aut-of-cyclic
+- grp.homs.inner-automorphisms
+- grp.pgroups.aut-acts-on-frattini-quotient
+- grp.pgroups.centre-index-at-least-p-squared
+annotations:
+  uses_note:
+  - '[[grp.homs.inner-automorphisms]], [[grp.pgroups.centre-index-at-least-p-squared]], [[grp.pgroups.aut-acts-on-frattini-quotient]],
+    [[grp.homs.aut-of-cyclic]], [[grp.abelian.finite-structure]].'
+  packaging:
+  - Three cases.

@@ -1,0 +1,48 @@
+id: grp.homs.d3-is-s3.proof-normal-form-and-relation
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof A of part 1: write every element in one form and check one relation.**
+
+  *Idea.* Every element of $D_3$ is $s^i r^k$ in exactly one way, and the relation $s r s^{-1} = r^{-1}$ gives a formula for the product of two such elements. The permutations $\sigma = (2\,3)$ and $\rho = (1\,2\,3)$ satisfy the same relation, so the same formula multiplies them.
+
+  From [[grp.zoo.dn]] we take that the six elements $s^i r^k$, with $i \in \lbrace 0, 1 \rbrace$ and $k \in \lbrace 0, 1, 2 \rbrace$, are distinct and are all of $D_3$, and that $r^3 = e$, $s^2 = e$ and $s r s^{-1} = r^{-1}$.
+
+  *A product formula in $D_3$.* From $s r s^{-1} = r^{-1}$ we get $s r^k s^{-1} = (s r s^{-1})^k = r^{-k}$ for every integer $k$, so $r^k s = s r^{-k}$, and so $r^k s^j = s^j r^{(-1)^j k}$ for $j \in \lbrace 0, 1 \rbrace$. Hence
+
+  $$(s^i r^k)(s^j r^l) = s^{i+j}\, r^{(-1)^j k + l}, \qquad (\ast)$$
+
+  where the exponent of $s$ is read modulo $2$ and that of $r$ modulo $3$.
+
+  *The same formula in $S_3$.* Let $\sigma = (2\,3)$ and $\rho = (1\,2\,3)$. Then $\sigma^2 = e$, $\rho^3 = e$, and $\sigma \rho \sigma^{-1} = (2\,3)(1\,2\,3)(2\,3)$ sends $1 \mapsto 1 \mapsto 2 \mapsto 3$, $2 \mapsto 3 \mapsto 1 \mapsto 1$ and $3 \mapsto 2 \mapsto 3 \mapsto 2$, reading right to left, so it is $(1\,3\,2) = \rho^{-1}$. The derivation of $(\ast)$ used only these three equations, so $(\sigma^i \rho^k)(\sigma^j \rho^l) = \sigma^{i+j} \rho^{(-1)^j k + l}$ with the same reading of exponents.
+
+  *The map.* Define $\psi(s^i r^k) = \sigma^i \rho^k$; this is a definition, because each element of $D_3$ has exactly one such form. By $(\ast)$ and its copy in $S_3$,
+
+  $$\psi\big((s^i r^k)(s^j r^l)\big) = \sigma^{i+j} \rho^{(-1)^j k + l} = (\sigma^i \rho^k)(\sigma^j \rho^l) = \psi(s^i r^k)\, \psi(s^j r^l),$$
+
+  so $\psi$ is a homomorphism. Its six values are
+
+  $$e,\quad \rho = (1\,2\,3),\quad \rho^2 = (1\,3\,2),\quad \sigma = (2\,3),\quad \sigma\rho = (1\,3),\quad \sigma\rho^2 = (1\,2),$$
+
+  which are distinct and are all six elements of $S_3$. So $\psi$ is a bijection, hence an isomorphism.
+
+  *It is the map on corners.* The map $\varphi$ that sends a symmetry to the permutation of the corners it causes is a homomorphism, because doing one symmetry after another permutes the corners by the composite permutation. By Case 1 it agrees with $\psi$ on $r$ and on $s$: $\varphi(r) = (1\,2\,3) = \rho$ and $\varphi(s) = (2\,3) = \sigma$. The elements on which two homomorphisms agree form a subgroup: if $\varphi(a) = \psi(a)$ and $\varphi(b) = \psi(b)$, then $\varphi(ab) = \varphi(a)\varphi(b) = \psi(a)\psi(b) = \psi(ab)$ and $\varphi(a^{-1}) = \varphi(a)^{-1} = \psi(a)^{-1} = \psi(a^{-1})$, and both send $e$ to $e$. This subgroup contains $r$ and $s$, and every element of $D_3$ is a product $s^i r^k$ of them, so it is all of $D_3$. So $\varphi = \psi$. $\blacksquare$
+source:
+  path: lessons/groups/homomorphisms/02-isomorphisms.md
+  first: 262
+  last: 291
+cited_uses:
+- atom: grp.homs.homomorphism
+  citation: '[[grp.zoo.dn]], [[grp.homs.homomorphism]].'
+- atom: grp.zoo.dn
+  citation: '[[grp.zoo.dn]], [[grp.homs.homomorphism]].'
+legacy_target: grp.homs.d3-is-s3
+references:
+- grp.homs.homomorphism
+- grp.zoo.dn
+annotations:
+  uses_note:
+  - '[[grp.zoo.dn]], [[grp.homs.homomorphism]].'
+  packaging:
+  - 'Direct: an explicit map, checked on a normal form.'

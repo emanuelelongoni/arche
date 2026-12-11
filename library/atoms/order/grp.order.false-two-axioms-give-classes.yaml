@@ -1,0 +1,19 @@
+id: grp.order.false-two-axioms-give-classes
+kind: refuted-claim
+cluster: order
+status: draft
+body: |-
+  **False: "two of the three axioms are enough for the sets $[x]$ to partition $X$."** (Each hypothesis of [[grp.order.classes-equal-or-disjoint]], dropped in turn.)
+
+  *Why it is tempting.* The sets $[x] = \lbrace y : x \sim y \rbrace$ can be formed for any relation, and in most first examples they do form a partition.
+
+  *Witnesses.* *Without transitivity:* on the set with elements $1, 2, 3$, let each element be related to itself and let $1 \sim 2$, $2 \sim 1$, $2 \sim 3$, $3 \sim 2$. This is reflexive and symmetric. The sets are $[1] = \lbrace 1, 2 \rbrace$, $[2] = \lbrace 1, 2, 3 \rbrace$ and $[3] = \lbrace 2, 3 \rbrace$: they meet without being equal. No set with fewer than three elements will do, since a reflexive and symmetric relation on one or two points is equality or the full relation, both transitive. *Without symmetry:* $\le$ on the set with elements $1, 2$ is reflexive and transitive, and $[1] = \lbrace 1, 2 \rbrace$, $[2] = \lbrace 2 \rbrace$ meet without being equal. *Without reflexivity:* the empty relation on a one-element set gives $[a] = \varnothing$, which is not allowed as a block, and the sets $[x]$ do not cover $X$.
+
+  *Where the argument fails.* In the proof [[grp.order.classes-equal-or-disjoint.proof-common-element-links-the-classes]], step 1 ⇒ 2 uses transitivity for one inclusion and symmetry to get the other; step 3 ⇒ 1 turns $y \sim z$ into $z \sim y$ (symmetry) and then chains $x \sim z \sim y$ (transitivity); step 2 ⇒ 3 and the covering of $X$ use $x \in [x]$ (reflexivity). Each witness breaks a step that uses its missing axiom. Without transitivity: $1 \sim 2$ and $[1] \ne [2]$, which breaks 1 ⇒ 2, and $[1] \cap [3] = \lbrace 2 \rbrace$ while $1 \not\sim 3$, which breaks 3 ⇒ 1. Without symmetry: $1 \le 2$ and $[1] \ne [2]$, which breaks 1 ⇒ 2, and $[2] \cap [1] = \lbrace 2 \rbrace$ while $2 \not\le 1$, which breaks 3 ⇒ 1 with $x = 2$ and $y = 1$. Without reflexivity: $[a] = [a]$ and $[a] \cap [a] = \varnothing$, which breaks 2 ⇒ 3, and $a$ lies in no set $[x]$, which breaks the covering.
+source:
+  path: lessons/groups/order/02-equivalence-and-partition.md
+  first: 370
+  last: 378
+references:
+- grp.order.classes-equal-or-disjoint
+- grp.order.classes-equal-or-disjoint.proof-common-element-links-the-classes

@@ -1,0 +1,19 @@
+id: grp.extensions.false-any-function-is-a-factor-set.witness
+kind: witness
+cluster: extensions
+status: draft
+body: |-
+  $A = \mathbb{Z}/3$, $Q = C_2 = \lbrace e, t \rbrace$ acting by $t \cdot a = -a$, and $f(t, t) = 1$. Then
+
+  $$\big((0, t)(0, t)\big)(0, t) = (1, e)(0, t) = (1, t), \qquad (0, t)\big((0, t)(0, t)\big) = (0, t)(1, e) = (t \cdot 1, t) = (2, t) .$$
+
+  The product is not associative.
+
+  *Where the argument fails.* By item 1 of [[grp.extensions.group-from-cocycle]] associativity is equivalent to the cocycle identity. At $(t, t, t)$ it reads $t \cdot f(t, t) + f(t, e) = f(t, t) + f(e, t)$, that is $t \cdot f(t, t) = f(t, t)$: the value $f(t, t)$ must lie in $A^Q$, which here is $\lbrace 0 \rbrace$. In group terms: a lift $u$ of $t$ commutes with $u^2$, so $u^2$ must be fixed by the action. The script confirms that $f(t, t) = 0$ is the only cocycle here.
+source:
+  path: lessons/groups/extensions/03-factor-sets.md
+  first: 363
+  last: 375
+refutes: grp.extensions.false-any-function-is-a-factor-set
+references:
+- grp.extensions.group-from-cocycle

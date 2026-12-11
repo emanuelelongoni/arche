@@ -1,0 +1,41 @@
+id: x.grp.abelian.mixed-sheet.11.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** $12$ with quotient $C_6$; $8$ with quotient $C_{12}$; one with quotient $C_2 \times C_2$, namely $G^2 = \langle a^2, b^2 \rangle$, of order $18$; one with quotient $C_6 \times C_6$, namely $\langle b^6 \rangle$.
+
+  For every group $A$, a finite abelian group $G$ has as many subgroups $H$ with $G/H \cong A$ as subgroups isomorphic to $A$ ([[grp.abelian.subgroups-and-quotients-match]], part 2). So count subgroups of $G$ of each kind.
+
+  *Elements by order.* $G = G_2 \times G_3$ with $G_2 \cong C_2 \times C_4$ and $G_3 \cong C_3 \times C_3$. $G_2$ has $3$ elements of order $2$ and $8 - 4 = 4$ of order $4$; $G_3$ has $8$ of order $3$. An element of order $6$ is a product of one of order $2$ and one of order $3$: $3 \cdot 8 = 24$. An element of order $12$: $4 \cdot 8 = 32$.
+
+  *Cyclic subgroups.* A cyclic group of order $6$ has $2$ generators and one of order $12$ has $4$. So $G$ has $24/2 = 12$ cyclic subgroups of order $6$ and $32/4 = 8$ of order $12$. These are the two counts asked for.
+
+  *$C_2 \times C_2$.* A subgroup isomorphic to $C_2 \times C_2$ lies in $G[2]$, which has order $\gcd(2, 6) \gcd(2, 12) = 4$ ([[grp.abelian.size-of-killed-subgroup]]); so $G[2]$ is the only one, and exactly one $H$ has $G/H \cong C_2 \times C_2$. To find it: if $G/H$ has exponent $2$ then every square lies in $H$, so $G^2 \le H$; and $|G^2| = |G| / |G[2]| = 18 = |H|$ ([[grp.abelian.power-and-torsion-subgroups]]). So $H = G^2 = \langle a^2, b^2 \rangle$.
+
+  *$C_6 \times C_6$.* A subgroup isomorphic to $C_6 \times C_6$ lies in $G[6]$, of order $\gcd(6, 6) \gcd(6, 12) = 36$; so it is $G[6]$, and exactly one $H$, of order $2$, has $G/H \cong C_6 \times C_6$. The subgroup $\langle b^6 \rangle$ is one: $G / \langle b^6 \rangle \cong \langle a \rangle \times \langle b \rangle / \langle b^6 \rangle \cong C_6 \times C_6$. So it is the only one. (The other two subgroups of order $2$, $\langle a^3 \rangle$ and $\langle a^3 b^6 \rangle$, have quotients isomorphic to $C_3 \times C_{12}$.)
+
+  The script confirms all four counts by listing the subgroups of $G$ and the element orders of each quotient.
+source:
+  path: lessons/groups/abelian/13-mixed-sheet.md
+  first: 519
+  last: 544
+solves: x.grp.abelian.mixed-sheet.11
+techniques:
+- atom: tech.count-elements-by-order
+  citation: '[[tech.pass-to-the-character-group]]: quotients are counted as subgroups; [[tech.count-elements-by-order]].'
+- atom: tech.pass-to-the-character-group
+  citation: '[[tech.pass-to-the-character-group]]: quotients are counted as subgroups; [[tech.count-elements-by-order]].'
+references:
+- grp.abelian.power-and-torsion-subgroups
+- grp.abelian.size-of-killed-subgroup
+- grp.abelian.subgroups-and-quotients-match
+- tech.count-elements-by-order
+- tech.pass-to-the-character-group
+- x.grp.abelian.characters.12
+- x.grp.abelian.finite-structure.12
+annotations:
+  technique_note:
+  - '[[tech.pass-to-the-character-group]]: quotients are counted as subgroups; [[tech.count-elements-by-order]].'
+  related_uses:
+  - '[[x.grp.abelian.characters.12]], where one subgroup of index $p$ for each prime means cyclic; [[x.grp.abelian.finite-structure.12]].'

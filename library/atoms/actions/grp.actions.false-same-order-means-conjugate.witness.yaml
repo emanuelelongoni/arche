@@ -1,0 +1,15 @@
+id: grp.actions.false-same-order-means-conjugate.witness
+kind: witness
+cluster: actions
+status: draft
+body: |-
+  In $C_3 = \lbrace e, g, g^2 \rbrace$, the elements $g$ and $g^2$ both have order $3$. The group is abelian, so every class has one element, and $g$ is not conjugate to $g^2$. A non-abelian witness: in $S_4$, $(1\,2)$ and $(1\,2)(3\,4)$ both have order $2$, but they have different cycle types, so they are not conjugate ([[grp.permutations.conjugacy-is-cycle-type]]).
+
+  *Where the argument fails.* Conjugation is an automorphism, and automorphisms preserve order; but order is one invariant among several, and conjugation is only one kind of automorphism. In $C_3$ the map $x \mapsto x^2$ is an automorphism carrying $g$ to $g^2$, but it is not conjugation by any element.
+source:
+  path: lessons/groups/actions/06-class-equation.md
+  first: 409
+  last: 417
+refutes: grp.actions.false-same-order-means-conjugate
+references:
+- grp.permutations.conjugacy-is-cycle-type

@@ -1,0 +1,29 @@
+id: x.grp.solvable.commutators.05.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  **Answer.** $[r^i, r^j] = e$, $[r^i, s r^j] = r^{2i}$ and $[s r^j, s r^k] = r^{2(k-j)}$. The set of commutators is $\lbrace r^{2i} : i \in \mathbb{Z} \rbrace = \langle r^2 \rangle$, with $n$ elements when $n$ is odd and $n/2$ when $n$ is even.
+
+  Powers of $r$ commute, so $[r^i, r^j] = e$. From $s r s^{-1} = r^{-1}$, conjugation by $s$ sends $r^k$ to $r^{-k}$, so $s r^k s = r^{-k}$, using $s^{-1} = s$. Each $s r^j$ is its own inverse: $(s r^j)(s r^j) = (s r^j s)\, r^j = r^{-j} r^j = e$. Hence
+
+  $$ [r^i, s r^j] = r^i \cdot s r^j \cdot r^{-i} \cdot s r^j = r^i\,(s\, r^{j-i}\, s)\, r^j = r^i r^{i-j} r^j = r^{2i}, $$
+
+  $$ [s r^j, s r^k] = (s r^j s)\, r^k\, (s r^j s)\, r^k = r^{-j} r^k r^{-j} r^k = r^{2(k-j)} . $$
+
+  $[s r^j, r^i]$ is the inverse of $[r^i, s r^j]$, which is $r^{-2i}$. So every commutator is an even power of $r$, and every even power $r^{2i}$ occurs as $[r^i, s]$. The even powers of $r$ form the subgroup $\langle r^2 \rangle$, whose order is the order of $r^2$, namely $n / \gcd(n, 2)$: $n$ if $n$ is odd, $n/2$ if $n$ is even. For $n = 4$ this is $\lbrace e, r^2 \rbrace$, as in the pair.
+source:
+  path: lessons/groups/solvable/01-commutators.md
+  first: 466
+  last: 487
+solves: x.grp.solvable.commutators.05
+techniques: []
+references:
+- grp.zoo.dn
+annotations:
+  technique_note:
+  - None from the registry. The commutators are multiplied out from the defining relation $s r s^{-1}
+    = r^{-1}$.
+  related_uses:
+  - The subgroup found here is the derived subgroup of $D_n$, computed again from generators in `grp.solvable.eg-derived-subgroup-of-dihedral-groups`.
+    The data sheet of the dihedral groups is [[grp.zoo.dn]].

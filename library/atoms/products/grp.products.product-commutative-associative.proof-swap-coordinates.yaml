@@ -1,0 +1,45 @@
+id: grp.products.product-commutative-associative.proof-swap-coordinates
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof A that the product is commutative and associative: write the isomorphisms down.**
+
+  *Idea.* Each map only rearranges entries, so it respects the entrywise multiplication, and the map that rearranges them back is its inverse.
+
+  *Part 1.* $\sigma((g, h)(g', h')) = \sigma(g g', h h') = (h h', g g') = (h, g)(h', g') = \sigma(g, h)\sigma(g', h')$. The map $(h, g) \mapsto (g, h)$ from $H \times G$ to $G \times H$ is inverse to $\sigma$.
+
+  *Part 2.* Write $\tau((g, h), k) = (g, (h, k))$. Then
+
+  $$\tau\big(((g, h), k)((g', h'), k')\big) = \tau\big((g g', h h'), k k'\big) = \big(g g', (h h', k k')\big) = (g, (h, k))(g', (h', k')),$$
+
+  and $(g, (h, k)) \mapsto ((g, h), k)$ is its inverse. The map to $G \times H \times K$ is handled the same way.
+
+  *Part 3.* $g \mapsto (g, e)$ is a homomorphism by the computation for $\iota_1$ in [[grp.products.factors-in-product]], and it is a bijection onto $G \times 1$, because the second entry can only be $e$.
+
+  *Part 4.* $(g, h) \mapsto (\lambda(g), \mu(h))$ is a homomorphism because $\lambda$ and $\mu$ are, by the computation in the existence part of the proof of [[grp.products.product-universal-property]], applied with $\alpha = \lambda \circ p_1$ and $\beta = \mu \circ p_2$. Its inverse is $(g_0, h_0) \mapsto (\lambda^{-1}(g_0), \mu^{-1}(h_0))$. $\blacksquare$
+source:
+  path: lessons/groups/products/01-direct-product.md
+  first: 401
+  last: 420
+cited_uses:
+- atom: grp.products.direct-product
+  citation: '[[grp.products.direct-product]], [[grp.products.factors-in-product]], [[grp.products.product-universal-property]]
+    (the computation in the existence part of the proof of (a)).'
+- atom: grp.products.factors-in-product
+  citation: '[[grp.products.direct-product]], [[grp.products.factors-in-product]], [[grp.products.product-universal-property]]
+    (the computation in the existence part of the proof of (a)).'
+- atom: grp.products.product-universal-property
+  citation: '[[grp.products.direct-product]], [[grp.products.factors-in-product]], [[grp.products.product-universal-property]]
+    (the computation in the existence part of the proof of (a)).'
+legacy_target: grp.products.product-commutative-associative
+references:
+- grp.products.direct-product
+- grp.products.factors-in-product
+- grp.products.product-universal-property
+annotations:
+  uses_note:
+  - '[[grp.products.direct-product]], [[grp.products.factors-in-product]], [[grp.products.product-universal-property]]
+    (the computation in the existence part of the proof of (a)).'
+  packaging:
+  - Direct.

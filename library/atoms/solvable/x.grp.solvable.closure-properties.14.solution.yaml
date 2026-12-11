@@ -1,0 +1,37 @@
+id: x.grp.solvable.closure-properties.14.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  Let $|G| = 2m$ with $m$ odd. By Cauchy's theorem ([[grp.actions.cauchy]]) $G$ has an element $t$ of order $2$. Let $\lambda : G \to \operatorname{Sym}(G)$ send $g$ to the permutation $x \mapsto gx$ of the set $G$; it is an injective homomorphism ([[grp.permutations.cayley]]). The permutation $\lambda(t)$ fixes no point, since $tx = x$ forces $t = e$, and $\lambda(t)^2 = \lambda(t^2)$ is the identity. So $\lambda(t)$ is a product of $2m/2 = m$ disjoint transpositions, and its sign is $(-1)^m = -1$ ([[grp.permutations.sign]]).
+
+  So the composite $\operatorname{sgn} \circ \lambda : G \to \lbrace \pm 1 \rbrace$ is a surjective homomorphism. Its kernel $K$ is a normal subgroup of index $2$, so $|K| = m$, which is odd. By the assumption $K$ is solvable, and $G/K$ has order $2$, so it is abelian. By part 3 of [[grp.solvable.closure-properties]], $G$ is solvable. $\blacksquare$
+
+  The assumption is the Feit–Thompson theorem, stated in lesson `lesson.grp.solvable.orders-and-symmetric-groups`. Without any assumption the argument still shows that a group of order $2m$ with $m > 1$ odd is not simple. For example, in $D_5$ (order $10$) and $D_{15}$ (order $30$) each reflection acts on the group by left multiplication as a product of $5$, respectively $15$, transpositions.
+source:
+  path: lessons/groups/solvable/04-closure-properties.md
+  first: 690
+  last: 707
+solves: x.grp.solvable.closure-properties.14
+techniques:
+- atom: tech.act-on-itself-by-translation
+  citation: '[[tech.act-on-itself-by-translation]], [[tech.track-a-parity-invariant]], [[tech.assemble-from-normal-subgroup-and-quotient]].'
+- atom: tech.assemble-from-normal-subgroup-and-quotient
+  citation: '[[tech.act-on-itself-by-translation]], [[tech.track-a-parity-invariant]], [[tech.assemble-from-normal-subgroup-and-quotient]].'
+- atom: tech.track-a-parity-invariant
+  citation: '[[tech.act-on-itself-by-translation]], [[tech.track-a-parity-invariant]], [[tech.assemble-from-normal-subgroup-and-quotient]].'
+references:
+- grp.actions.cauchy
+- grp.permutations.cayley
+- grp.permutations.sign
+- grp.solvable.closure-properties
+- tech.act-on-itself-by-translation
+- tech.assemble-from-normal-subgroup-and-quotient
+- tech.track-a-parity-invariant
+annotations:
+  technique_note:
+  - '[[tech.act-on-itself-by-translation]], [[tech.track-a-parity-invariant]], [[tech.assemble-from-normal-subgroup-and-quotient]].'
+  related_uses:
+  - The sign of a permutation as a homomorphism onto a group of order $2$ is [[grp.permutations.sign]];
+    letting a group act on itself to land in a symmetric group is [[grp.permutations.cayley]]; the same
+    reduction to a smaller odd case is part of the planned `grp.solvable.odd-order-equivalent-forms`.

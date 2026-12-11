@@ -1,0 +1,27 @@
+id: grp.order.image-and-preimage.proof-indicators-and-adjunction.comparison
+kind: comparison
+cluster: order
+status: draft
+body: '**Comparing the two proofs.** Proof A works one element at a time and makes visible where the image
+  laws break: an existential quantifier commutes with "or" and with "there exists", not with "and". Proof
+  B uses elements only to set up its basic facts: for statement 1 the indicator calculus (a subset is
+  determined by its indicator; $\chi_{f^{-1}(B)} = \chi_B \circ f$; the indicators of a union, an intersection
+  and a complement are the pointwise supremum, the pointwise infimum and $1 - \chi$; composing with $f$
+  commutes with operations done one point at a time); for statement 2 the equivalence $f(A) \subseteq
+  C \iff A \subseteq f^{-1}(C)$, with the definition of union; and for statement 3 the facts $f^{-1}(f(A))
+  = A$ for injective $f$ and $f(f^{-1}(C)) = C$ for $C \subseteq f(X)$. Otherwise it argues with inclusions
+  and the preimage laws. Proof B generalises: any pair of order-preserving maps related by such an equivalence
+  has one map preserving all unions (more generally, all suprema) and the other all intersections, which
+  is the theory of Galois connections ([[grp.order.galois-connection]]); the same equivalence, for a homomorphism
+  and subgroups, is behind [[grp.order.maps-induced-on-subgroups]]. For statement 3 both proofs need the
+  same witness, two points with one image.'
+source:
+  path: lessons/groups/order/01-sets-families-multisets.md
+  first: 273
+  last: 294
+source_proof_group:
+- grp.order.image-and-preimage.proof-chase-one-element
+- grp.order.image-and-preimage.proof-indicators-and-adjunction
+references:
+- grp.order.galois-connection
+- grp.order.maps-induced-on-subgroups

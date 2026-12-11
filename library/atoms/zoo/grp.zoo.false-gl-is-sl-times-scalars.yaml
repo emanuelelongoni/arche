@@ -1,0 +1,18 @@
+id: grp.zoo.false-gl-is-sl-times-scalars
+kind: refuted-claim
+cluster: zoo
+status: draft
+body: |-
+  **False: "$GL_n(F)$ is the direct product of $SL_n(F)$ and the group of non-zero scalar matrices."**
+
+  *Why it is tempting.* Both are normal subgroups (the scalars are central), and the determinant of a scalar matrix $xI$ is $x^n$, which seems to supply the missing determinants. For $GL_1$, or for $GL_3(\mathbb{F}_3)$ with $\det(-I) = -1$, it is true.
+source:
+  path: lessons/groups/zoo/13-matrix-groups-over-small-fields.md
+  first: 607
+  last: 615
+references: []
+relations:
+- relation: same-idea-as
+  target: grp.linear.false-gl-is-sl-times-scalars
+  reason: The same false statement with the same witness GL_2(F_3); here the failure is located in the
+    intersection of SL_2(F_3) with the scalars.

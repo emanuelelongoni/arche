@@ -1,0 +1,84 @@
+id: grp.zoo.psl2-f7-classes-and-simplicity.proof-class-sizes-and-lagrange
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof: class sizes in $SL_2(\mathbb{F}_7)$, then in the quotient, then Lagrange.**
+
+  *Idea.* Sort $SL_2(\mathbb{F}_7)$ by trace; for each trace count the elements and the centraliser of one of them, which gives the classes. Pass to the quotient by $\pm I$ by pairing each class with its negative. Then a normal subgroup is a union of classes whose size divides $168$, and the numbers leave no room.
+
+  *Counting by trace.* The squares in $\mathbb{F}_7$ are $0, 1, 2, 4$. The polynomial $x^2 - sx + 1$ has discriminant $s^2 - 4$: it is $-4 = 3$ for $s = 0$; $-3 = 4$ for $s = \pm 1$; $0$ for $s = \pm 2$; $5$ for $s = \pm 3$. So it has $0$ roots for $s = 0, \pm 3$, two for $s = \pm 1$ and one for $s = \pm 2$, and by [[grp.zoo.sl2-trace-count]] the numbers of matrices of determinant $1$ with trace $s$ are $42$ for $s = 0, \pm 3$; $56$ for $s = \pm 1$; $49$ for $s = \pm 2$. As a check, $3 \cdot 42 + 2 \cdot 56 + 2 \cdot 49 = 336$.
+
+  *Centralisers in $SL_2(\mathbb{F}_7)$.* For non-scalar $g$ of trace $s$, the centraliser in $SL_2(\mathbb{F}_7)$ has as many elements as there are pairs with $\alpha^2 + s\alpha\beta + \beta^2 = 1$ ([[grp.zoo.two-by-two-normal-form]]); this number depends only on $s$. Since $2$ is invertible, substitute $\sigma = 2\alpha + s\beta$, a bijection of pairs $(\alpha, \beta) \leftrightarrow (\sigma, \beta)$; multiplying the equation by $4$ turns it into $\sigma^2 - (s^2 - 4)\beta^2 = 4$.
+
+  - $s = \pm 2$: $\sigma^2 = 4$, so $\sigma = \pm 2$ and $\beta$ is free: $14$ pairs.
+  - $s = 0$: $\sigma^2 + 4\beta^2 = 4$. Running over $\beta^2 = 0, 1, 2, 4$ gives $\sigma^2 = 4, 0, 3, 2$: $2 + 2 \cdot 1 + 0 + 2 \cdot 2 = 8$ pairs (each non-zero square is the square of two elements, and $3$ is not a square).
+  - $s = \pm 1$: $\sigma^2 + 3\beta^2 = 4$. $\beta^2 = 0, 1, 2, 4$ gives $\sigma^2 = 4, 1, 5, 6$: $2 + 2 \cdot 2 + 0 + 0 = 6$ pairs.
+  - $s = \pm 3$: $\sigma^2 - 5\beta^2 = 4$, that is $\sigma^2 + 2\beta^2 = 4$. $\beta^2 = 0, 1, 2, 4$ gives $\sigma^2 = 4, 2, 0, 3$: $2 + 2 \cdot 2 + 2 \cdot 1 + 0 = 8$ pairs.
+
+  So a non-scalar element of trace $s$ has a class of $336/14 = 24$ elements for $s = \pm 2$, $336/8 = 42$ for $s = 0, \pm 3$, and $336/6 = 56$ for $s = \pm 1$. For $s = 0, \pm 1, \pm 3$ the class is as large as the set of elements of that trace, so that set is one class. For $s = 2$ the $49 - 1 = 48$ non-identity elements fall into two classes of $24$, and for $s = -2$ likewise. So $SL_2(\mathbb{F}_7)$ has $2 + 3 + 2 + 4 = 11$ classes.
+
+  *Orders.* Cayley–Hamilton gives $g^2 = s g - I$ for $g$ of trace $s$.
+
+  - $s = 0$: $g^2 = -I$.
+  - $s = 1$: $g^2 - g + I = 0$, and multiplying by $g + I$ gives $g^3 = -I$; $s = -1$: likewise $g^3 = I$.
+  - $s = 3$: $g^4 = (3g - I)^2 = 9g^2 - 6g + I = 2(3g - I) + g + I = 7g - I = -I$, while $g^2 = 3g - I \ne \pm I$ since $g$ is not scalar; $s = -3$ is the case $-g$.
+  - $s = 2$, $g \ne I$: $g = I + N$ with $N = g - I$, and $N^2 = g^2 - 2g + I = 0$ by Cayley–Hamilton, so $g^k = I + kN$; this is $I$ exactly when $7$ divides $k$, and never $-I$ (its trace is $2 \ne -2$). For $s = -2$, $-g$ is of this kind.
+
+  In $PSL_2(\mathbb{F}_7)$ the order of $\pm g$ is the least $k \ge 1$ with $g^k = \pm I$: it is $2$ for $s = 0$; $3$ for $s = \pm 1$; $4$ for $s = \pm 3$ ($g^2 \ne \pm I$, $g^4 = -I$); $7$ for $s = \pm 2$, $g \ne \pm I$.
+
+  *Classes of the quotient.* $\pm x$ and $\pm y$ are conjugate in $PSL_2(\mathbb{F}_7)$ exactly when $y$ is conjugate in $SL_2(\mathbb{F}_7)$ to $x$ or to $-x$. Negation maps classes to classes (it commutes with conjugation), so each class $C$ of $SL_2(\mathbb{F}_7)$ other than $\lbrace I \rbrace$ and $\lbrace -I \rbrace$ is paired with $-C$, and $C \cup -C$ maps two-to-one onto one class of the quotient. Negation changes the trace from $s$ to $-s$.
+
+  - $\lbrace I, -I \rbrace$ gives the identity: $1$ element.
+  - Trace $0$: $C = -C$ is the class of $42$; it gives $21$ elements, of order $2$.
+  - Traces $\pm 1$: the two classes of $56$ are negatives of each other; together they give $56$ elements, of order $3$.
+  - Traces $\pm 3$: likewise $42$ elements, of order $4$.
+  - Traces $\pm 2$: the two classes of trace $2$ are paired with the two classes of trace $-2$, giving two classes of $24$ elements, of order $7$. The element $t$ and the element $t^{-1}$ lie in different ones: $\begin{pmatrix} 1 & -1 \\ 0 & 1 \end{pmatrix}$ is not conjugate in $SL_2(\mathbb{F}_7)$ to $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ (the computation for $u$ in [[grp.zoo.sl2-f3-data-sheet.proof-sort-by-trace]] works over $\mathbb{F}_7$ word for word, since $-1$ is not a square in $\mathbb{F}_7$), nor to its negative (traces $2$ and $-2$). Conjugating by $\operatorname{diag}(\lambda, \lambda^{-1})$ sends $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ to $\begin{pmatrix} 1 & \lambda^2 \\ 0 & 1 \end{pmatrix}$, so $t^k$ is conjugate to $t$ when $k$ is a non-zero square, $k = 1, 2, 4$; then $t^{-k} = (t^k)^{-1}$, $k = 1, 2, 4$, that is $t^6, t^5, t^3$, is conjugate to $t^{-1}$.
+
+  The six classes have $1 + 21 + 56 + 42 + 24 + 24 = 168$ elements, as the class equation requires ([[grp.actions.class-equation]]).
+
+  *Simplicity.* Let $N$ be a normal subgroup of $PSL_2(\mathbb{F}_7)$ with $N \ne \lbrace e \rbrace$. It is a union of classes containing the identity ([[grp.cosets.normal-union-of-classes]]), so $|N| = 1 + S$ where $S$ is the sum of a non-empty selection from the five numbers $21, 56, 42, 24, 24$; and $|N|$ divides $168$ ([[grp.cosets.lagrange]]). Then $|N| \ge 22$, and if $N$ is not the whole group, $|N|$ is one of the divisors of $168$ from $22$ to $84$, which are $24, 28, 42, 56, 84$; so $S \in \lbrace 23, 27, 41, 55, 83 \rbrace$. Modulo $3$ the numbers $21, 42, 24, 24$ are $0$ and $56$ is $2$, so $S$ is $0$ modulo $3$ if $56$ is left out and $2$ modulo $3$ if it is taken.
+
+  - $S = 55$ is $1$ modulo $3$: impossible.
+  - $S = 27$ is $0$ modulo $3$, so $56$ is left out and $27$ would be a sum of some of $21, 42, 24, 24$. Those sums are $21, 24, 42, 45, 48, 63, 66, 69, 87, 90, 111$; $27$ is not one of them.
+  - $S = 23$, $41$ or $83$ is $2$ modulo $3$, so $56$ is taken. Then $S \ge 56$, which excludes $23$ and $41$; and $83 - 56 = 27$ would be a sum of some of $21, 42, 24, 24$, which it is not.
+
+  So $N$ is the whole group, and $PSL_2(\mathbb{F}_7)$ is simple. $\blacksquare$
+source:
+  path: lessons/groups/zoo/13-matrix-groups-over-small-fields.md
+  first: 483
+  last: 528
+cited_uses:
+- atom: grp.actions.class-equation
+  citation: '[[grp.zoo.sl2-trace-count]], [[grp.zoo.two-by-two-normal-form]], [[grp.actions.orbit-stabiliser]],
+    [[grp.actions.class-equation]], [[grp.cosets.normal-union-of-classes]], [[grp.cosets.lagrange]].'
+- atom: grp.actions.orbit-stabiliser
+  citation: '[[grp.zoo.sl2-trace-count]], [[grp.zoo.two-by-two-normal-form]], [[grp.actions.orbit-stabiliser]],
+    [[grp.actions.class-equation]], [[grp.cosets.normal-union-of-classes]], [[grp.cosets.lagrange]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.zoo.sl2-trace-count]], [[grp.zoo.two-by-two-normal-form]], [[grp.actions.orbit-stabiliser]],
+    [[grp.actions.class-equation]], [[grp.cosets.normal-union-of-classes]], [[grp.cosets.lagrange]].'
+- atom: grp.cosets.normal-union-of-classes
+  citation: '[[grp.zoo.sl2-trace-count]], [[grp.zoo.two-by-two-normal-form]], [[grp.actions.orbit-stabiliser]],
+    [[grp.actions.class-equation]], [[grp.cosets.normal-union-of-classes]], [[grp.cosets.lagrange]].'
+- atom: grp.zoo.sl2-trace-count
+  citation: '[[grp.zoo.sl2-trace-count]], [[grp.zoo.two-by-two-normal-form]], [[grp.actions.orbit-stabiliser]],
+    [[grp.actions.class-equation]], [[grp.cosets.normal-union-of-classes]], [[grp.cosets.lagrange]].'
+- atom: grp.zoo.two-by-two-normal-form
+  citation: '[[grp.zoo.sl2-trace-count]], [[grp.zoo.two-by-two-normal-form]], [[grp.actions.orbit-stabiliser]],
+    [[grp.actions.class-equation]], [[grp.cosets.normal-union-of-classes]], [[grp.cosets.lagrange]].'
+legacy_target: grp.zoo.psl2-f7-classes-and-simplicity
+references:
+- grp.actions.class-equation
+- grp.actions.orbit-stabiliser
+- grp.cosets.lagrange
+- grp.cosets.normal-union-of-classes
+- grp.zoo.sl2-f3-data-sheet.proof-sort-by-trace
+- grp.zoo.sl2-trace-count
+- grp.zoo.two-by-two-normal-form
+annotations:
+  uses_note:
+  - '[[grp.zoo.sl2-trace-count]], [[grp.zoo.two-by-two-normal-form]], [[grp.actions.orbit-stabiliser]],
+    [[grp.actions.class-equation]], [[grp.cosets.normal-union-of-classes]], [[grp.cosets.lagrange]].'
+  packaging:
+  - Direct; the last step by elimination of cases.

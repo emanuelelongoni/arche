@@ -1,0 +1,19 @@
+id: grp.order.zorn-for-set-families
+kind: statement
+cluster: order
+status: draft
+body: |-
+  **Theorem (Zorn's lemma for families of sets).** Let $S$ be a set and $\mathcal{F}$ a non-empty family of subsets of $S$ that is closed under unions of chains. Then for every $A \in \mathcal{F}$ there is a member $M \in \mathcal{F}$ with $A \subseteq M$ that is maximal in $\mathcal{F}$: no member of $\mathcal{F}$ strictly contains $M$. In particular $\mathcal{F}$ has a maximal member.
+
+  Nearly every use of Zorn's lemma in group theory takes this form. Subgroups, sets of vectors and graphs of maps are subsets of a fixed set, and the upper bound of a chain is its union; all the work lies in showing that the union stays in the family.
+source:
+  path: lessons/groups/order/07-zorn.md
+  first: 175
+  last: 179
+references: []
+relations:
+- relation: specialises
+  target: grp.order.zorn
+  reason: It is Zorn's lemma for a family of subsets of a set ordered by inclusion, where the union of
+    a chain, when it lies in the family, is the upper bound; its proof applies Zorn's lemma to the members
+    containing a given one.

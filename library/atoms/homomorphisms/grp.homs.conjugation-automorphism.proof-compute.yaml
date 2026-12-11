@@ -1,0 +1,49 @@
+id: grp.homs.conjugation-automorphism.proof-compute
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof that conjugations are automorphisms.**
+
+  *Idea.* Insert $g^{-1} g = e$ between two factors: $g(xy)g^{-1} = (gxg^{-1})(gyg^{-1})$. Everything else is the associative law.
+
+  *1.* For $x, y \in G$,
+  $$c_g(x)\, c_g(y) = g x g^{-1} g y g^{-1} = g x e y g^{-1} = g (xy) g^{-1} = c_g(xy),$$
+  so $c_g$ is an endomorphism. Part 2, proved next without using part 1, gives $c_g c_{g^{-1}} = c_{gg^{-1}} = c_e = \mathrm{id}_G$ and likewise $c_{g^{-1}} c_g = \mathrm{id}_G$. So $c_g$ is a bijection with inverse $c_{g^{-1}}$, and therefore an automorphism.
+
+  *2.* For $x \in G$, $c_g(c_h(x)) = g(h x h^{-1})g^{-1} = (gh) x (gh)^{-1}$, using $(gh)^{-1} = h^{-1} g^{-1}$ ([[grp.foundations.inverse-of-product]]). So $c_g c_h = c_{gh}$. Also $c_e(x) = e x e = x$. The first equation says that $c(gh) = c(g)\,c(h)$, where the product on the right is the product of $\operatorname{Aut}(G)$, composition. So $c$ is a homomorphism.
+
+  *3.* $c_g = \mathrm{id}_G$ means $g x g^{-1} = x$ for every $x$, which, on multiplying on the right by $g$, is $g x = x g$ for every $x$. That is the definition of $g \in Z(G)$ ([[grp.cosets.centre]]). $\blacksquare$
+
+
+  This is one idea. The same computation appears as [[grp.cosets.conjugation-preserves-structure]]; what is added here is the reading of part 2 as a homomorphism into $\operatorname{Aut}(G)$, with kernel $Z(G)$. Part 3 also shows again that $Z(G)$ is a normal subgroup, as the kernel of $c$.
+source:
+  path: lessons/groups/homomorphisms/09-automorphisms.md
+  first: 228
+  last: 245
+cited_uses:
+- atom: grp.cosets.centre
+  citation: '[[grp.homs.homomorphism]], [[grp.foundations.inverse-of-product]], [[grp.cosets.centre]],
+    and [[grp.homs.automorphism-group]] for the group in which $c$ takes its values.'
+- atom: grp.foundations.inverse-of-product
+  citation: '[[grp.homs.homomorphism]], [[grp.foundations.inverse-of-product]], [[grp.cosets.centre]],
+    and [[grp.homs.automorphism-group]] for the group in which $c$ takes its values.'
+- atom: grp.homs.automorphism-group
+  citation: '[[grp.homs.homomorphism]], [[grp.foundations.inverse-of-product]], [[grp.cosets.centre]],
+    and [[grp.homs.automorphism-group]] for the group in which $c$ takes its values.'
+- atom: grp.homs.homomorphism
+  citation: '[[grp.homs.homomorphism]], [[grp.foundations.inverse-of-product]], [[grp.cosets.centre]],
+    and [[grp.homs.automorphism-group]] for the group in which $c$ takes its values.'
+legacy_target: grp.homs.conjugation-automorphism
+references:
+- grp.cosets.centre
+- grp.cosets.conjugation-preserves-structure
+- grp.foundations.inverse-of-product
+- grp.homs.automorphism-group
+- grp.homs.homomorphism
+annotations:
+  uses_note:
+  - '[[grp.homs.homomorphism]], [[grp.foundations.inverse-of-product]], [[grp.cosets.centre]], and [[grp.homs.automorphism-group]]
+    for the group in which $c$ takes its values.'
+  packaging:
+  - Direct computation.

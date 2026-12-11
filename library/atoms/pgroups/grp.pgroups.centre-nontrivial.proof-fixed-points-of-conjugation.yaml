@@ -1,0 +1,28 @@
+id: grp.pgroups.centre-nontrivial.proof-fixed-points-of-conjugation
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof B of the centre theorem: the fixed points of conjugation.**
+
+  *Idea.* The central elements are the fixed points of $G$ acting on itself by conjugation, and a finite $p$-group acting on a finite set has as many fixed points as points, modulo $p$.
+
+  Let $|G| = p^n$ with $n \ge 1$. The group $G$ acts on the finite set $G$ by $g \cdot x = g x g^{-1}$: $e x e^{-1} = x$, and $(gh) x (gh)^{-1} = g (h x h^{-1}) g^{-1}$. An element $x$ is a fixed point of this action when $g x g^{-1} = x$ for every $g \in G$, that is, when $x \in Z(G)$. By the fixed-point congruence ([[grp.actions.fixed-point-congruence]]), the number of fixed points of an action of a finite $p$-group on a finite set $X$ is congruent to $|X|$ modulo $p$. Here that reads $|Z(G)| \equiv |G| = p^n \equiv 0 \pmod p$. As in Proof A, $|Z(G)| \ge 1$ because $e$ is central, so $|Z(G)| \ge p$. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/01-centre.md
+  first: 200
+  last: 211
+cited_uses:
+- atom: grp.actions.fixed-point-congruence
+  citation: '[[grp.pgroups.p-group-iff-prime-power-order]], [[grp.actions.fixed-point-congruence]].'
+- atom: grp.pgroups.p-group-iff-prime-power-order
+  citation: '[[grp.pgroups.p-group-iff-prime-power-order]], [[grp.actions.fixed-point-congruence]].'
+legacy_target: grp.pgroups.centre-nontrivial
+references:
+- grp.actions.fixed-point-congruence
+- grp.pgroups.p-group-iff-prime-power-order
+annotations:
+  uses_note:
+  - '[[grp.pgroups.p-group-iff-prime-power-order]], [[grp.actions.fixed-point-congruence]].'
+  packaging:
+  - 'Direct: an application of a general congruence to one action.'

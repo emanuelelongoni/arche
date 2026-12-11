@@ -1,0 +1,15 @@
+id: grp.foundations.false-elements-of-order-d-count-divides-order
+kind: refuted-claim
+cluster: foundations
+status: draft
+body: |-
+  **False: "in a finite group $G$, for every $d$ such that $G$ has an element of order $d$, the number of elements of order $d$ divides $|G|$."**
+
+  *Why it is tempting.* Orders of elements divide $|G|$ ([[grp.foundations.order-divides-group-order]]). It is tempting to suppose that the size of a class of elements with the same order also divides $|G|$. Frobenius’s theorem, quoted in [[grp.foundations.false-solutions-of-x-to-the-m-count-gcd]], gives a different divisibility: if $d$ divides $|G|$, then $d$ divides the number of solutions of $x^d=e$. The count of solutions need not divide $|G|$: in $S_3$ there are four solutions of $x^2=e$, and $4$ does not divide $6$.
+source:
+  path: lessons/groups/foundations/12-generators-and-totient.md
+  first: 428
+  last: 436
+references:
+- grp.foundations.false-solutions-of-x-to-the-m-count-gcd
+- grp.foundations.order-divides-group-order

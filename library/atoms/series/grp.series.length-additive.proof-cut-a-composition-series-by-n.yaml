@@ -1,0 +1,38 @@
+id: grp.series.length-additive.proof-cut-a-composition-series-by-n
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof B of additivity: cut a given composition series by $N$.**
+
+  *Idea.* No refinement theorem is needed: intersecting a composition series of $G$ with $N$, and multiplying it by $N$, sends each factor to exactly one side.
+
+  Let $G = G_0 > \cdots > G_n = 1$ be a composition series. By [[x.grp.series.composition-series.13]], deleting repeated terms from $(N \cap G_i)_i$ and from $(G_i N / N)_i$ gives composition series of $N$ and of $G/N$, and each index $i$ contributes its factor $G_i / G_{i+1}$, up to isomorphism, to exactly one of the two. So for each simple $S$, the factors of the series of $G$ isomorphic to $S$ are split between the two new series, and $m_S(G) = m_S(N) + m_S(G/N)$, where by [[grp.series.jordan-holder]] each number does not depend on the series used. The subnormal case follows as in Proof A. $\blacksquare$
+
+
+  The two proofs differ in where the series through $N$ comes from: Proof A asks the refinement theorem for a composition series with $N$ as a term, Proof B takes any composition series and makes its own series of $N$ and of $G/N$. Proof B is the more economical, and its first half is all that Proof D of the theorem uses.
+source:
+  path: lessons/groups/series/05-jordan-holder.md
+  first: 364
+  last: 375
+cited_uses:
+- atom: grp.series.equivalence-ignores-trivial-factors
+  citation: '[[x.grp.series.composition-series.13]], [[grp.series.equivalence-ignores-trivial-factors]]
+    (part 1, deleting repeated terms), [[grp.series.jordan-holder]].'
+- atom: grp.series.jordan-holder
+  citation: '[[x.grp.series.composition-series.13]], [[grp.series.equivalence-ignores-trivial-factors]]
+    (part 1, deleting repeated terms), [[grp.series.jordan-holder]].'
+- atom: x.grp.series.composition-series.13
+  citation: '[[x.grp.series.composition-series.13]], [[grp.series.equivalence-ignores-trivial-factors]]
+    (part 1, deleting repeated terms), [[grp.series.jordan-holder]].'
+legacy_target: grp.series.length-additive
+references:
+- grp.series.equivalence-ignores-trivial-factors
+- grp.series.jordan-holder
+- x.grp.series.composition-series.13
+annotations:
+  uses_note:
+  - '[[x.grp.series.composition-series.13]], [[grp.series.equivalence-ignores-trivial-factors]] (part
+    1, deleting repeated terms), [[grp.series.jordan-holder]].'
+  packaging:
+  - Direct.

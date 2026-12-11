@@ -1,0 +1,37 @@
+id: x.grp.free.presentations-of-standard-groups.09.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  (a), (b) For every $n \ge 2$ the relators $a^2$, $b^3$ of $M$ hold in $P_n$, so by [[grp.free.von-dyck]] there is a homomorphism $M \to P_n$ with $a \mapsto a$, $b \mapsto b$, onto because $a, b$ generate $P_n$. For $n = 2, 3, 4, 5$ the group $P_n$ is isomorphic to $S_3$, $A_4$, $S_4$, $A_5$ ([[grp.free.polyhedral-presentations]]), which gives (b). For $n = 6$ it is infinite, and a group with an infinite image is infinite, which gives (a).
+
+  (c) Let $f \colon M \to A$ be a homomorphism onto an abelian group, and put $x = f(a)$, $y = f(b)$. Then $x^2 = e$, $y^3 = e$, and $x, y$ commute and generate $A$. Put $g = xy$. Then $g^6 = x^6 y^6 = e$, $g^3 = x^3 y^3 = x$ and $g^4 = x^4 y^4 = y$. So $x, y \in \langle g \rangle$, and $A = \langle g \rangle$ is cyclic of order dividing $6$. Conversely, in $C_6 = \langle g \rangle$ the elements $g^3$ and $g^2$ have orders $2$ and $3$, so $a \mapsto g^3$, $b \mapsto g^2$ extends to a homomorphism $M \to C_6$; its image contains $g^3 g^{-2} = g$, so it is onto.
+source:
+  path: lessons/groups/free/09-presentations-of-standard-groups.md
+  first: 1025
+  last: 1044
+solves: x.grp.free.presentations-of-standard-groups.09
+techniques:
+- atom: tech.abelianise
+  citation: '[[tech.define-on-generators-and-check-relations]], [[tech.detect-in-a-concrete-model]], [[tech.abelianise]].'
+- atom: tech.define-on-generators-and-check-relations
+  citation: '[[tech.define-on-generators-and-check-relations]], [[tech.detect-in-a-concrete-model]], [[tech.abelianise]].'
+- atom: tech.detect-in-a-concrete-model
+  citation: '[[tech.define-on-generators-and-check-relations]], [[tech.detect-in-a-concrete-model]], [[tech.abelianise]].'
+references:
+- grp.free.eg-largest-abelian-quotients
+- grp.free.false-orders-two-and-three-generate-a-finite-group
+- grp.free.free-product-presentation
+- grp.free.polyhedral-presentations
+- grp.free.psl2z-is-free-product
+- grp.free.von-dyck
+- tech.abelianise
+- tech.define-on-generators-and-check-relations
+- tech.detect-in-a-concrete-model
+annotations:
+  technique_note:
+  - '[[tech.define-on-generators-and-check-relations]], [[tech.detect-in-a-concrete-model]], [[tech.abelianise]].'
+  related_uses:
+  - $M$ is the free product of $C_2$ and $C_3$ ([[grp.free.free-product-presentation]]) and is isomorphic
+    to the matrix group of [[grp.free.false-orders-two-and-three-generate-a-finite-group]]; that is [[grp.free.psl2z-is-free-product]].
+    Part (c) computes the largest abelian quotient, as in [[grp.free.eg-largest-abelian-quotients]].

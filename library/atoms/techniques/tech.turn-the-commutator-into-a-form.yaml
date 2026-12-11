@@ -1,0 +1,60 @@
+id: tech.turn-the-commutator-into-a-form
+kind: technique
+cluster: techniques
+status: draft
+body: 'When G'' lies in Z(G), read [x, y] as an alternating bilinear form on G/Z(G) (with values in F_p
+  when G'' has order p): commuting becomes orthogonality, centralisers become orthogonal complements,
+  abelian subgroups become isotropic subspaces, and dimension counts for forms give orders of centralisers
+  and of abelian subgroups.'
+source:
+  path: lessons/groups/pgroups/proposals.yaml
+details:
+  id: tech.turn-the-commutator-into-a-form
+  name: Turn the commutator into a bilinear form
+  move: 'When G'' lies in Z(G), read [x, y] as an alternating bilinear form on G/Z(G) (with values in
+    F_p when G'' has order p): commuting becomes orthogonality, centralisers become orthogonal complements,
+    abelian subgroups become isotropic subspaces, and dimension counts for forms give orders of centralisers
+    and of abelian subgroups.'
+  instances:
+  - grp.pgroups.extraspecial-symplectic-form.proof-radical-of-the-commutator-pairing-is-the-centre
+  - grp.pgroups.extraspecial-classes.proof-commutators-with-a-fixed-element-fill-the-centre
+  - x.grp.pgroups.extraspecial.10
+  - x.grp.pgroups.extraspecial.13
+  - x.grp.pgroups.extraspecial.14
+  - x.grp.pgroups.class-two-and-order-p-cubed.16
+  near:
+  - tech.do-linear-algebra-over-fp
+  - tech.compute-with-central-commutators
+  - tech.translate-into-commutator-language
+  from: lesson.grp.pgroups.extraspecial
+  note: The blueprint of grp.nilpotent names tech.bilinear-commutator and tech.symplectic-form-on-a-quotient
+    for the same move; one registry entry could serve both clusters.
+references: []
+relations:
+- relation: catalogue-instance
+  target: grp.pgroups.extraspecial-classes.proof-commutators-with-a-fixed-element-fill-the-centre
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.pgroups.extraspecial-symplectic-form.proof-radical-of-the-commutator-pairing-is-the-centre
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: x.grp.pgroups.class-two-and-order-p-cubed.16
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: x.grp.pgroups.extraspecial.10
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: x.grp.pgroups.extraspecial.13
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: x.grp.pgroups.extraspecial.14
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: confusable-with
+  target: tech.compute-with-central-commutators
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.do-linear-algebra-over-fp
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.translate-into-commutator-language
+  reason: The technique catalogue identifies these moves as easily confused.

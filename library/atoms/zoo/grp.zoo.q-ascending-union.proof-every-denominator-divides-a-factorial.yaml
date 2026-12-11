@@ -1,0 +1,24 @@
+id: grp.zoo.q-ascending-union.proof-every-denominator-divides-a-factorial
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof of [[grp.zoo.q-ascending-union]] (every denominator divides a factorial).**
+
+  *Idea.* $b$ divides $b!$, and $n!$ divides $(n+1)!$.
+
+  Since $1/n! = (n+1) \cdot 1/(n+1)!$, we have $H_n \le H_{n+1}$. If $1/(n+1)!$ were in $H_n$, then $1/(n+1)! = k/n!$ for an integer $k$, so $k(n+1) = 1$, impossible for $n \ge 1$. So $H_n < H_{n+1}$. Each $H_n$ is cyclic by definition. Finally let $a/b \in \mathbb{Q}$ with $b \ge 1$. Then $a/b = a\,(b-1)! \cdot (1/b!) \in H_b$. So the union of the $H_n$ is $\mathbb{Q}$. $\blacksquare$
+source:
+  path: lessons/groups/zoo/14-rationals-and-pruefer-groups.md
+  first: 325
+  last: 335
+cited_uses: []
+legacy_target: grp.zoo.q-ascending-union
+references:
+- grp.zoo.q-ascending-union
+annotations:
+  uses_note:
+  - Nothing beyond the definition of a generated subgroup. Exercise 7 replaces the factorials by any sequence
+    with the two properties used.
+  packaging:
+  - Direct.

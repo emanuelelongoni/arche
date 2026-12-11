@@ -1,0 +1,257 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.actions.subgroups-and-subsets",
+    "title": "Acting on subgroups and on subsets: normalisers and counting conjugates",
+    "cluster": "grp.actions",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.actions.action",
+        "reason": "The proofs that conjugation of subgroups and translation and conjugation of subsets are actions check the two axioms; Exercise 7 and the false statement on unions of conjugates use the second form of an action, a homomorphism to a symmetric group."
+      },
+      {
+        "id": "grp.actions.coset-action",
+        "reason": "The false statement on unions of conjugates lets G act on the left cosets of a subgroup of finite index, to show that only an infinite index lets the conjugates cover G."
+      },
+      {
+        "id": "grp.actions.orbit",
+        "reason": "Part 3 of the proof of the theorem on conjugation of subgroups reads off the orbit of H from the definition of an orbit."
+      },
+      {
+        "id": "grp.actions.stabiliser",
+        "reason": "Proof A of the theorem on translation uses that the stabiliser of a point is a subgroup, to see that the stabiliser of a subset under left translation is one."
+      },
+      {
+        "id": "grp.actions.quotient-acts-faithfully",
+        "reason": "Exercise 7(b) uses that the kernel of an action on a set of n points has index dividing n factorial."
+      },
+      {
+        "id": "grp.actions.orbit-stabiliser",
+        "reason": "Proof A of the theorem on the number of conjugates is statement 1 of the orbit–stabiliser theorem for the action on subgroups; Proof B of the theorem on translation uses statement 2; most exercises turn a count of conjugates into the order of a normaliser with it."
+      },
+      {
+        "id": "grp.actions.orbits-partition",
+        "reason": "Proof B of the theorem on translation uses that the orbits of an action partition the set acted on; Exercise 10 uses it for the action on subsets of a fixed size."
+      },
+      {
+        "id": "grp.actions.stabilisers-conjugate",
+        "reason": "Part 4 of the theorem on conjugation of subgroups, N_G(aHa^{-1}) = a N_G(H) a^{-1}, is this proposition for the action on subgroups."
+      },
+      {
+        "id": "grp.foundations.subgroup",
+        "reason": "The proof that a conjugate of a subgroup is a subgroup checks the subgroup test."
+      },
+      {
+        "id": "grp.cosets.coset",
+        "reason": "Proof B of the theorem on the number of conjugates uses the criterion that aN = bN exactly when b^{-1}a lies in N; Proof A of the theorem on translation uses that distinct right cosets are disjoint and have equal size."
+      },
+      {
+        "id": "grp.cosets.index",
+        "reason": "The number of conjugates is stated as an index."
+      },
+      {
+        "id": "grp.cosets.lagrange",
+        "reason": "Turns the index of a normaliser into a quotient of orders for finite groups; Exercise 10 uses that the order of a stabiliser divides the order of the group, and Exercise 7(b) that the order of a subgroup of S_n divides n factorial."
+      },
+      {
+        "id": "grp.cosets.index-multiplicative",
+        "reason": "The theorem on the number of conjugates writes [G:H] = [G:N_G(H)][N_G(H):H]; Exercise 14(c) uses the same formula."
+      },
+      {
+        "id": "grp.cosets.normaliser",
+        "reason": "The stabiliser of a subgroup under conjugation is its normaliser, and the lesson is about that subgroup throughout."
+      },
+      {
+        "id": "grp.cosets.normal-subgroup",
+        "reason": "Part 5 of the theorem on conjugation of subgroups uses the description of a normal subgroup as one equal to each of its conjugates."
+      },
+      {
+        "id": "grp.cosets.centraliser",
+        "reason": "The example on dihedral groups uses that the normaliser of a subgroup of order 2 is the centraliser of its non-identity element; Exercises 12 and 16 compute centralisers of subgroups and of elements."
+      },
+      {
+        "id": "grp.cosets.index-two-normal",
+        "reason": "Exercises 6, 7, 11 and 13 use that a subgroup of index 2 is normal."
+      },
+      {
+        "id": "grp.homs.n-over-c",
+        "reason": "Exercise 12 uses that N_G(H)/C_G(H) embeds in Aut(H)."
+      },
+      {
+        "id": "grp.permutations.conjugacy-is-cycle-type",
+        "reason": "Exercises 1, 4, 12, 15 and 16 and the false statement on isomorphic subgroups find conjugates in symmetric groups by cycle type."
+      },
+      {
+        "id": "grp.zoo.s3",
+        "reason": "The first case of the pair, and several witnesses."
+      },
+      {
+        "id": "grp.zoo.a4",
+        "reason": "The second case of the pair takes the ten subgroups of A_4 as known."
+      },
+      {
+        "id": "grp.zoo.dn",
+        "reason": "The example on reflections and the witnesses in D_4 use the relations of a dihedral group."
+      },
+      {
+        "id": "grp.zoo.d4",
+        "reason": "Exercise 13 compares its list of the normal subgroups of the dihedral group of order 8 with the data sheet; the solution also derives the list."
+      },
+      {
+        "id": "grp.zoo.q8",
+        "reason": "Exercise 11 uses the quaternion group."
+      }
+    ],
+    "techniques": [
+      "tech.act-by-conjugation-on-subgroups",
+      "tech.act-on-subsets-of-fixed-size",
+      "tech.interpret-the-fixed-points",
+      "tech.restrict-the-action-to-a-subgroup",
+      "tech.measure-the-failure-with-a-subgroup",
+      "tech.compute-order-by-orbit-and-stabiliser",
+      "tech.test-against-infinite-groups",
+      "tech.act-on-itself-by-translation",
+      "tech.conjugate-by-relabelling",
+      "tech.act-on-normal-subgroup-by-automorphisms",
+      "tech.combine-all-conjugates",
+      "tech.compare-sizes-to-force-equality",
+      "tech.search-the-small-groups-first",
+      "tech.realise-inside-a-concrete-group"
+    ],
+    "connections": [
+      {
+        "from": "grp.actions.number-of-conjugates",
+        "rel": "uses",
+        "to": "grp.actions.orbit-stabiliser",
+        "reason": "The conjugates of H form one orbit of the action of G on its subgroups, the stabiliser of H is N_G(H), and statement 1 of the orbit–stabiliser theorem gives the number of conjugates as [G:N_G(H)]."
+      },
+      {
+        "from": "grp.actions.conjugation-on-subgroups",
+        "rel": "uses",
+        "to": "grp.actions.stabilisers-conjugate",
+        "reason": "N_G(aHa^{-1}) = a N_G(H) a^{-1} is the statement G_{a.x} = a G_x a^{-1} for the point x = H of the action on subgroups."
+      },
+      {
+        "from": "grp.actions.number-of-conjugates",
+        "rel": "same-idea-as",
+        "to": "grp.actions.class-equation",
+        "reason": "Both are the orbit–stabiliser theorem for a conjugation action. On elements the stabiliser of a is the centraliser and the class of a has [G:C_G(a)] elements, which the class equation adds up; on subgroups the stabiliser of H is the normaliser and H has [G:N_G(H)] conjugates."
+      },
+      {
+        "from": "grp.sylow.counting",
+        "rel": "uses",
+        "to": "grp.actions.number-of-conjugates",
+        "reason": "Once the Sylow p-subgroups are known to be conjugate, their number is [G:N_G(P)], which divides [G:P] by this theorem since P lies in N_G(P)."
+      },
+      {
+        "from": "grp.sylow.existence",
+        "rel": "uses",
+        "to": "grp.actions.stabiliser-of-subset-under-translation",
+        "reason": "Wielandt's proof lets G act by left translation on its subsets of size p^k and needs that the stabiliser of such a subset has order dividing p^k, which is this theorem."
+      },
+      {
+        "from": "grp.actions.fixed-point-congruence",
+        "rel": "uses",
+        "to": "grp.actions.cosets-fixed-by-a-subgroup",
+        "reason": "When a subgroup H of p-power order acts on its own left cosets, the congruence counts the fixed cosets, and by part 2 of the proposition these are the cosets of H in N_G(H); that gives [N_G(H):H] congruent to [G:H] modulo p."
+      },
+      {
+        "from": "grp.actions.union-of-conjugates",
+        "rel": "uses",
+        "to": "grp.actions.number-of-conjugates",
+        "reason": "The bound on the union counts at most [G:H] conjugates, which is statement 2 of the theorem on the number of conjugates."
+      },
+      {
+        "from": "grp.homs.n-over-c",
+        "rel": "uses",
+        "to": "grp.actions.conjugation-on-subgroups",
+        "reason": "The homomorphism from N_G(H) to Aut(H) is conjugation restricted to H, and it is defined on exactly N_G(H) because N_G(H) is the stabiliser of H in the action on subgroups."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/subgroups_and_subsets.py"
+      ],
+      "attack": {
+        "date": "2026-12-05",
+        "objections": 23,
+        "open": 0,
+        "note": "two rounds: round 1 read the whole lesson (2 errors, 2 gaps, 3 unclear, 12 nits); round 2 examined the 13 changed units, the Techniques entry and the Check record (4 nits); no statement, proof, witness or stated answer was found wrong in either round; all 23 accepted, 22 fixed in the text and 1 (objection 17, the script marks on Exercises 10 and 14) answered with added assertions; round 2 could not open the script; the round-2 changes to 3 units (the pair, grp.actions.false-isomorphic-subgroups-are-conjugate, grp.actions.false-no-group-is-a-union-of-conjugates), to the assumes list and to the Check record are not re-examined"
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 93,
+      "last": 99,
+      "text": "# Acting on subgroups and on subsets: normalisers and counting conjugates\n\nThroughout, $G$ is a group with identity $e$. For $a \\in G$ and a subset $S$ of $G$ write $aS = \\lbrace as : s \\in S \\rbrace$, $Sa = \\lbrace sa : s \\in S \\rbrace$ and $aSa^{-1} = \\lbrace asa^{-1} : s \\in S \\rbrace$. The *normaliser* of a subgroup $H$ is $N_G(H) = \\lbrace a \\in G : aHa^{-1} = H \\rbrace$ ([[grp.cosets.normaliser]]). In $D_n$, the dihedral group of order $2n$, $r$ is a rotation of order $n$ and $s$ a reflection, so that $s r s^{-1} = r^{-1}$ ([[grp.zoo.dn]]). Permutations compose right to left.\n\n## Two cases first"
+    },
+    {
+      "first": 143,
+      "last": 144,
+      "text": "## Statements"
+    },
+    {
+      "first": 205,
+      "last": 206,
+      "text": "## Proofs"
+    },
+    {
+      "first": 325,
+      "last": 326,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 423,
+      "last": 424,
+      "text": "## Exercises"
+    },
+    {
+      "first": 828,
+      "last": 914,
+      "text": "## Techniques in this lesson\n\n**[[tech.act-by-conjugation-on-subgroups]]: let the group act by conjugation on a family of its subgroups.** The stabiliser of $H$ is $N_G(H)$, so the number of conjugates is $[G : N_G(H)]$. Used in both proofs of [[grp.actions.number-of-conjugates]] and in Exercises 1, 4, 7, 15 and 16. Where else: [[grp.sylow.counting]] (the Sylow subgroups as one orbit), [[grp.pgroups.counting-subgroups]], [[grp.sylow.no-simple-below-60]].\n\n**[[tech.act-on-subsets-of-fixed-size]]: let the group act by left translation on its subsets of one size.** The stabiliser of a subset has order dividing its size. Used in Exercise 10, where the stabilisers are forced to be trivial. Where else: Wielandt's proof of [[grp.sylow.existence]].\n\n**[[tech.act-on-itself-by-translation]]: let a group act on itself by left multiplication, which is free.** Used in Proof B of [[grp.actions.stabiliser-of-subset-under-translation]]: the stabiliser $K$ acts on $S$ by left multiplication with trivial stabilisers, and its orbits are the right cosets $Ks$. Where else: [[grp.permutations.cayley]]; [[grp.actions.coset-action]].\n\n**[[tech.interpret-the-fixed-points]]: say what a fixed point means.** A subgroup fixed by conjugation is a normal subgroup (part 5 of [[grp.actions.conjugation-on-subgroups]]). Used in Exercise 11, where every subgroup of $Q_8$ is a fixed point, and in Exercise 13, where a subgroup of $D$ is a candidate exactly when $D$ fixes it. Where else: [[grp.actions.class-equation]] (an element fixed by conjugation is central); [[grp.pgroups.normalisers-grow]].\n\n**[[tech.restrict-the-action-to-a-subgroup]]: let only a subgroup act.** Used in Exercise 4(b), where the stabiliser of $P$ in $A_5$ is $A_5 \\cap N_{S_5}(P)$, and in Exercise 6(b), where an orbit of $D_4$ on subgroups breaks into two orbits of an abelian subgroup. Where else: [[grp.sylow.conjugacy]]; [[grp.permutations.class-splitting-in-an]].\n\n**[[tech.measure-the-failure-with-a-subgroup]]: record how far a property fails by a subgroup.** The normaliser measures how far $H$ is from normal: it is the largest subgroup in which $H$ is normal (Exercise 8), it is $G$ exactly when $H$ is normal, and its index counts the conjugates. Where else: the centre and the centraliser for commutativity ([[grp.cosets.centre]]); the core of a subgroup ([[grp.cosets.core]]).\n\n**[[tech.compute-order-by-orbit-and-stabiliser]]: find a transitive action, count the points and one stabiliser.** Used in Exercise 4, where the normaliser of a subgroup of order $5$ acts transitively on the five points with a stabiliser of order $4$, and in Exercise 16 for the normaliser of $\\langle c \\rangle$. Where else: the rotations of the cube in [[grp.actions.eg-cube-rotations]]; [[grp.linear.order-of-gl]].\n\n**[[tech.test-against-infinite-groups]]: check a statement proved by counting in an infinite group.** Used in [[grp.actions.false-conjugate-inside-means-normalises]] and Exercise 14(d), where one inclusion of a subgroup in its conjugate fails to give equality. Where else: [[grp.actions.eg-translations-of-the-line]]; the remark on $GL_n(\\mathbb{C})$ in [[x.grp.actions.orbit-stabiliser.09]].\n\n**[[tech.conjugate-by-relabelling]]: conjugate a cycle by applying the permutation to its entries.** Used in Exercises 1, 4, 12, 13 and 15, and in the pair. Where else: [[grp.permutations.conjugacy-is-cycle-type]]; [[x.grp.actions.orbit-stabiliser.13]].\n\n**[[tech.act-on-normal-subgroup-by-automorphisms]]: map the normaliser of $H$ to $\\mathrm{Aut}(H)$ by conjugation.** Used in Exercise 12. Where else: [[grp.homs.n-over-c]]; [[grp.sylow.order-pq]].\n\n**[[tech.combine-all-conjugates]]: intersect all the conjugates of a subgroup.** Used in Exercise 7, where the kernel of the action on conjugates is the intersection of the conjugates of the normaliser. Where else: [[grp.cosets.core]]; [[grp.actions.n-factorial]].\n\n**[[tech.compare-sizes-to-force-equality]]: prove an inclusion and let the count give equality.** Used in Exercise 1 (six elements of a normaliser of order six) and Exercise 14(a). Where else: [[x.grp.actions.orbit-stabiliser.03]]; [[grp.cosets.index-two-normal]].\n\n**[[tech.search-the-small-groups-first]]: test a statement on $S_3$, $D_4$, $Q_8$ and the other small groups.** Used in Exercises 3, 6 and 11. Where else: [[grp.zoo.counterexamples]].\n\n**[[tech.realise-inside-a-concrete-group]]: model a group by matrices or affine maps.** Used in [[grp.actions.false-conjugate-inside-means-normalises]], Exercise 14(d) and Exercise 16. Where else: [[grp.zoo.f20]]; [[grp.zoo.euclidean-plane]].\n\nExercises 2, 5 and 9 use none of these techniques; each says so in its solution, with what it uses in their place.\n\n## Connections\n\n- **What the results use.** The theorem on conjugation of subgroups is the general theory of an action ([[grp.actions.action]], [[grp.actions.stabilisers-conjugate]]) read off for one action, together with the fact that conjugation by a fixed element is an automorphism. The count of conjugates is statement 1 of [[grp.actions.orbit-stabiliser]] for that action, and its divisibility statements come from [[grp.cosets.lagrange]] and [[grp.cosets.index-multiplicative]] applied to the chain $H \\le N_G(H) \\le G$. The theorem on translation uses only the partition of $G$ into right cosets, or, in Proof B, the orbit–stabiliser theorem for a free action.\n- **What they are the same idea as.** The size of a conjugacy class of elements is the index of a centraliser; the number of conjugates of a subgroup is the index of a normaliser. Both are orbit–stabiliser for a conjugation action, the first on elements and the second on subgroups, and the action on subsets by conjugation contains both ([[grp.actions.class-equation]]). The stabiliser of a coset $gH$ under translation being $gHg^{-1}$ (Exercise 2) is the same fact as in the action on cosets ([[grp.actions.coset-action]]).\n- **What uses them.** The Sylow theorems: the number of Sylow $p$-subgroups is the index of the normaliser of one of them ([[grp.sylow.counting]]), and Wielandt's proof of [[grp.sylow.existence]] lets $G$ act by translation on its subsets of size $p^k$ and uses the theorem on translation. The embedding $N_G(H)/C_G(H) \\to \\mathrm{Aut}(H)$ ([[grp.homs.n-over-c]]) is defined on $N_G(H)$ because that is the stabiliser of $H$. That the conjugates of a proper subgroup cannot cover a finite group ([[grp.actions.union-of-conjugates]], first met as [[x.grp.actions.orbit-stabiliser.09]]) starts from the count of conjugates proved here. The cosets of $H$ fixed by $H$ are those inside $N_G(H)$ ([[grp.actions.cosets-fixed-by-a-subgroup]]), which is how normalisers enter the fixed-point congruence for groups of prime power order ([[grp.actions.fixed-point-congruence]], [[grp.pgroups.normalisers-grow]]).\n- **What they are easily confused with.** The number of conjugates is the index of the normaliser, not of $H$; the normaliser need not be normal; isomorphic subgroups need not be conjugate; one inclusion $gHg^{-1} \\subseteq H$ is not normalising when $H$ is infinite; an infinite group can be the union of the conjugates of a proper subgroup; the stabiliser of a subset under translation need not have the subset's size; and the divisibility of the theorem on translation fails for conjugation. Each is a false statement above with a witness. Normality is not transitive (Exercise 6).\n- **What generalises them.** Any action of $G$ on a set $X$ induces actions on the subsets of $X$ of each size, $g \\cdot S = \\lbrace g \\cdot x : x \\in S \\rbrace$; the action on subsets of $G$ by translation is the case of the action of $G$ on itself. No connection was looked for outside group theory.\n\n## Check record\n\n**Round 1.** On 5 December 2026 one attacker, given only this file, read every unit and re-derived every proof, every solution, the pair, the example on $D_n$ and the witnesses of all seven false statements by hand. With its own brute-force script it recomputed all $30$ subgroups of $S_4$ and the $11$ classes of Exercise 15 with their sizes and normalisers; the answer of Exercise 13; $N_{S_4}(W)$, $C_{S_4}(W)$ and $C_{S_4}(V)$; the orders $n\\varphi(n)$ for $n = 3$ to $8$; the normalisers, generators and conjugation of Exercise 4; the orbit sizes $3, 3, 3, 6$ and the two products of the example on $S_3$; and the divisibility of Exercise 10 for $n < 60$. It found no false step in any main proof. It raised 19 objections: 2 errors, 2 gaps, 3 unclear, 12 nits. Both errors were in commentary, one in the *Where else* of an exercise and one in the section on techniques; no statement, proof, witness or stated answer was found wrong. All 19 were checked against the text and the mathematics, found correct, and accepted; each is fixed or answered below. None is open and no unit is disputed.\n\n**The objections of round 1, and what was done about each.**\n\n1. [[x.grp.actions.subgroups-and-subsets.14]], *Where else*, error. It said that the argument of (a), which compares the sizes of $gHg^{-1}$ and $H$, is why one inclusion suffices in the definition of a normal subgroup. That argument needs $H$ finite, while one inclusion suffices for every $H$: the inclusion is assumed for $g^{-1}$ too, and $g^{-1}Hg \\subseteq H$ conjugated by $g$ gives $H \\subseteq gHg^{-1}$. The sentence contradicted [[grp.actions.false-conjugate-inside-means-normalises]], which gives the right reason. Fixed: the sentence now gives that reason, cites the false statement, and says that the argument of (a) works one element at a time and only for finite $H$.\n2. Section \"Techniques in this lesson\", the entry [[tech.interpret-the-fixed-points]], about [[x.grp.actions.subgroups-and-subsets.13]], error (minor). \"A subgroup is a candidate exactly when $D$ fixes it\" is false: $D$ fixes $V$, $A_4$ and $S_4$ under conjugation, and $A_4$ and $S_4$ are not candidates. The candidates are the subgroups of $D$ that $D$ fixes. Fixed: \"a subgroup of $D$ is a candidate exactly when $D$ fixes it\".\n3. [[x.grp.actions.subgroups-and-subsets.13]], gap. The list of the normal subgroups of $D \\cong D_4$ was cited from [[grp.zoo.d4]], which was not in `assumes`, and the text showed only that the reflection subgroups are not normal; the completeness of the list, and so the answer \"exactly four\", rested on it. Fixed both ways: the solution now finds every subgroup of $D$ from the formula $r^i s \\cdot r^j s = r^{i-j}$ (order $2$: $\\langle r^2 \\rangle$, central, and four reflection subgroups, each with $2$ conjugates; order $4$: $\\langle r \\rangle$, or a subgroup with two reflections whose product must be $r^2$, which gives the two Klein subgroups; every subgroup of order $4$ normal by index $2$), and [[grp.zoo.d4]] is in `assumes` with a reason. The script asserts the product formula, the ten subgroups of $D$ by order, the normal ones of order $2$, the conjugates of each reflection subgroup and the three subgroups of order $4$.\n4. [[x.grp.actions.subgroups-and-subsets.07]], part (b), gap. It used the first isomorphism theorem and cited [[grp.actions.quotient-acts-faithfully]], neither in `assumes`. Fixed: [[grp.actions.quotient-acts-faithfully]] is now in `assumes` with the reason \"Exercise 7(b)\", and (b) cites it as the fact that the kernel of an action on $n$ points has index dividing $n!$, with the isomorphism to the image named as that unit's reason; the reason for [[grp.cosets.lagrange]] in `assumes` now mentions Exercise 7(b).\n5. [[x.grp.actions.subgroups-and-subsets.07]], part (c), last sentence, unclear. It said that with $n = 2$ a non-abelian simple group never has a subgroup with exactly two conjugates, \"which is also (a)\"; but (c) needs $G$ finite, and (a) proves more. Fixed: the sentence now says that (a) shows that no simple group, finite or infinite, has such a subgroup, and gives the reason: the normal subgroup of index $2$ would be trivial, so $|G| = 2$, and then every subgroup has one conjugate.\n6. [[x.grp.actions.subgroups-and-subsets.12]], the part on $V$, unclear. \"A permutation preserving both splittings is in $V$, as the listed elements show\" pointed to no list of the permutations preserving the second splitting. Fixed: the solution now says that of the $8$ permutations preserving $\\lbrace 1,2 \\rbrace$, $\\lbrace 3,4 \\rbrace$ (the answer for $N_{S_4}(W)$), exactly the four elements of $V$ also preserve $\\lbrace 1,3 \\rbrace$, $\\lbrace 2,4 \\rbrace$, and gives where the other four send $\\lbrace 1, 3 \\rbrace$. The script asserts both centralisers as sets preserving a splitting, the intersection, and the four images.\n7. [[x.grp.actions.subgroups-and-subsets.12]], *Where else*, unclear. It credited [[grp.actions.class-equation]] with using the bound by $|\\mathrm{Aut}(H)|$, which it does not. Fixed: the citation is dropped; the sentence now proves its one example (a normal subgroup of order $2$ is central, since its automorphism group is trivial) and describes truly what [[grp.sylow.order-pq]] does with the same map: the action of a subgroup of order $p$ on a normal subgroup of order $q$ can be non-trivial only when $p$ divides $q - 1$.\n8. Front matter, `assumes` entry [[grp.cosets.centraliser]], nit. Its reason said that Exercise 12 uses that the normaliser of a subgroup of order $2$ is a centraliser, which it does not. Fixed: the reason now names the example on dihedral groups for that fact, and Exercises 12 and 16 for centralisers of subgroups and elements.\n9. Front matter, `assumes` entry [[grp.cosets.index-two-normal]], nit. Exercise 11(b) used it without citing it. Fixed: 11(b) cites it, and the reason names Exercises 6, 7, 11 and 13 (Exercise 13 uses it in the new argument of objection 3).\n10. Front matter, nit. [[grp.actions.orbit]] and [[grp.actions.stabiliser]] were cited by proofs but were not in `assumes`. Fixed: both are added, with the proof that uses each.\n11. [[grp.actions.pair-s3-and-a4-on-subgroups]], Case 2, nit. The row \"the $3$ elements of the subgroup itself\" had no reason, and the bound \"no more than $12/3 = 4$\" used the orbit–stabiliser relation that the prompt asks the reader to find. Fixed: both rows now have direct reasons. For $\\langle (1\\,2\\,3) \\rangle$, an element carries it to itself exactly when it fixes $4$, and the elements of $A_4$ fixing $4$ are the three of the subgroup. For $\\langle (1\\,2)(3\\,4) \\rangle$, the elements of $V$ carry it to itself because $V$ is abelian, $A_4$ is the disjoint union of $V$, $tV$ and $t^2 V$, and the elements of $tV$ and $t^2 V$ carry $(1\\,2)(3\\,4)$ to $(1\\,4)(2\\,3)$ and $(1\\,3)(2\\,4)$. The script asserts each of these.\n12. [[grp.actions.action-on-subsets]], nit. \"Right translation $S \\mapsto Sa$ is not a left action\" is false for abelian $G$. Fixed: it is now a left action only when $G$ is abelian; [[grp.actions.action-on-subsets.proof-check-the-axioms]] now proves both directions (take $S = \\lbrace e \\rbrace$ when $ab \\ne ba$).\n13. [[x.grp.actions.subgroups-and-subsets.02]], closing paragraph, nit. \"The largest size allowed by\" the theorem on translation applies only to finite $H$. Fixed: the paragraph begins \"If $H$ is finite\".\n14. [[x.grp.actions.subgroups-and-subsets.16]], part (c), nit. Two steps were unstated: that every subgroup generated by an $n$-cycle holds exactly $\\varphi(n)$ $n$-cycles, and two such subgroups sharing one are equal; and that $\\sigma\\langle c \\rangle\\sigma^{-1} = \\langle \\sigma c \\sigma^{-1} \\rangle$, which with equal orders gives the criterion for normalising. Fixed: both are now stated with reasons (the first by conjugacy of $n$-cycles, the second because conjugation is a homomorphism). The script asserts, for $n = 3$ to $7$, that the $n$-cycles fall into blocks of $\\varphi(n)$, one block per subgroup, and the criterion.\n15. [[x.grp.actions.subgroups-and-subsets.13]], *Where else*, nit. \"That $D$ is its own normaliser is the case of [[grp.sylow.normaliser-self-normalising]]\" was wrong: that theorem says $N(N(P)) = N(P)$, not $N(P) = P$. Fixed: the sentence now derives $N_{S_4}(D) = D$ from the count of $3$ conjugates, cites [[grp.sylow.counting]] for counting Sylow subgroups that way, and says the fact is consistent with the other theorem but not an instance of it.\n16. [[x.grp.actions.subgroups-and-subsets.03]], *Where else*, nit. The formula $H \\cap G_x$ reused the letter $H$ for the restricting subgroup. Fixed: in the exercise's letters, $N_K(H) = K \\cap G_H$.\n17. The `script` marks on [[x.grp.actions.subgroups-and-subsets.10]] and [[x.grp.actions.subgroups-and-subsets.14]], both of form `prove`, nit. The marks could suggest that the proofs were checked. Answered: by section 8 of FORMAT.md, `script` says that every concrete claim of a unit is asserted, not that its proof is, and the format has no finer mark; the proofs of both rest on the attack. To make the mark true for every concrete claim, the script now also asserts, for Exercise 10(c), the stabiliser and orbit of $\\lbrace 0, 2 \\rbrace$ in $\\mathbb{Z}/4$, and, for Exercise 14(d), that $g^k = \\mathrm{diag}(2^k, 1) \\ne I$ for $1 \\le k < 20$ and that $\\mathrm{diag}(q,1)^{-1}\\mathrm{diag}(q',1) = \\mathrm{diag}(q'/q, 1)$, which lies in $H$ only when $q' = q$. The paragraph on the script below says which parts are proofs.\n18. [[grp.actions.false-isomorphic-subgroups-are-conjugate]], nit. An abelian witness is simpler than $D_4$. Fixed: the unit now adds it, the three subgroups of order $2$ of $V$ taken as a group on its own, which are isomorphic and, $V$ being abelian, not conjugate; the script asserts this and the $D_4$ witness.\n19. [[grp.actions.false-no-group-is-a-union-of-conjugates]], nit. \"$B$ has infinitely many conjugates\" was asserted without reason and is not needed. Fixed: the claim is dropped; the sentence now says only that $B$ and its conjugates are infinite, so the count gives no bound.\n\n**Round 2.** After round 1 the text of thirteen units changed: [[grp.actions.pair-s3-and-a4-on-subgroups]], [[grp.actions.action-on-subsets]], [[grp.actions.action-on-subsets.proof-check-the-axioms]], [[grp.actions.false-isomorphic-subgroups-are-conjugate]], [[grp.actions.false-no-group-is-a-union-of-conjugates]] and Exercises 2, 3, 7, 11, 12, 13, 14 and 16; so did the front matter and the section \"Techniques in this lesson\". On 5 December 2026 a second attacker, not the first, examined those thirteen units, the entry [[tech.interpret-the-fixed-points]] in that section and this Check record. It re-derived each proof and solution by hand, and with its own brute-force script recomputed the subgroups of $S_3$, $A_4$ and $S_4$ with their orbits and normalisers, the conjugations and stabilisers named in the changed units, $N$ and $C$ of $V$ and $W$, the elements of $D$ and the four subgroups of $S_4$ with normaliser $D$, and $n\\varphi(n)$ for $n = 3$ to $7$; every result agreed with the text. It found every fix recorded for round 1 present in the text and each recorded answer correct, except that it was not allowed to open the script, so the answer to objection 17, which rests on assertions in the script, was not verified by it. It found no error and no gap, and raised 4 nits. All 4 were checked against the text and the mathematics, found correct, accepted and fixed. None is open and no unit is disputed.\n\n**The objections of round 2, and what was done about each.** The attacker numbered them 1 to 4; they are numbered 20 to 23 here, after those of round 1.\n\n20. [[grp.actions.pair-s3-and-a4-on-subgroups]], Case 1, last sentence, nit (unclear). \"$(1\\,3)$, $(2\\,3)$ and the two $3$-cycles each send $(1\\,2)$ to a different transposition\" could be read as four different transpositions, while only two transpositions other than $(1\\,2)$ exist. Fixed: the sentence now says that each of the four sends $(1\\,2)$ to a transposition other than $(1\\,2)$, and names the images: $(1\\,3)$ and $(1\\,2\\,3)$ send it to $(2\\,3)$, $(2\\,3)$ and $(1\\,3\\,2)$ to $(1\\,3)$. The script asserts all four images.\n21. [[grp.actions.false-isomorphic-subgroups-are-conjugate]], nit. \"$W$ has three conjugates\" was stated without a reason, though the witness needs only that $W$ is not conjugate to the normal subgroup $V$. Fixed: the unit now gives the reason, that conjugating $W$ relabels the splitting $\\lbrace 1, 2 \\rbrace$, $\\lbrace 3, 4 \\rbrace$ it is built from, so its conjugates are the three subgroups built from the three splittings of $\\lbrace 1, 2, 3, 4 \\rbrace$ into two pairs, and points to Exercise 12 for the same count as $24/8$. The script asserts the three conjugates by name.\n22. [[grp.actions.false-no-group-is-a-union-of-conjugates]], witness, nit. It took as known that every complex square matrix is conjugate to an upper triangular one, but the construction given proves this only for $2 \\times 2$ matrices; for $n \\times n$ an induction is needed. Fixed: the unit now claims it only for the elements of $GL_2(\\mathbb{C})$, which is all the witness uses, and the construction is a full proof that takes as known only that a complex polynomial of positive degree has a root. It now also says why $P^{-1}MP$ has first column $(\\lambda, 0)$ and why it is invertible, so lies in $B$.\n23. [[grp.actions.false-no-group-is-a-union-of-conjugates]], \"Where the argument fails\", nit (unclear). Blaming the failure on $B$ being infinite could suggest that an infinite $H$ is enough to break the theorem; it is not, since the conclusion still holds when $[G:H]$ is finite. Fixed: a paragraph now says that the witness needs infinite index; proves that $[G:B]$ is infinite, since the left cosets of $B$ match the lines through $0$ in $\\mathbb{C}^2$; and proves that for $[G:H] = n$ finite and $H \\ne G$ some element lies in no conjugate of $H$, by mapping $G$ to $S_n$ through the action on the cosets of $H$, checking that the image of $H$ is a proper subgroup of the image of $G$, and applying [[grp.actions.union-of-conjugates]] to the image. The attacker suggested the same argument through the core of $H$ and the quotient by it; the image in $S_n$ is used instead so that no quotient group is needed. [[grp.actions.coset-action]] is added to `assumes`, and the reason for [[grp.actions.action]] now names this unit.\n\n**Changed after round 2, and not re-examined.** The text of three units changed in round 2: [[grp.actions.pair-s3-and-a4-on-subgroups]], [[grp.actions.false-isomorphic-subgroups-are-conjugate]] and [[grp.actions.false-no-group-is-a-union-of-conjugates]]; so did the `assumes` list and this Check record. No attacker has read these changes. Every unit was examined by the round-1 attacker, and the units changed after round 1 by the round-2 attacker; every unit is marked `attacked`.\n\n**Script.** `checks/subgroups_and_subsets.py` asserts, with the lesson's convention for products, the concrete claims of the units marked `script`:\n\n- [[grp.actions.pair-s3-and-a4-on-subgroups]]: the six subgroups of $S_3$ and the ten of $A_4$, their orbits under conjugation, the conjugates computed in the text, every normaliser named, the elements of $A_4$ fixing $4$, the cosets $V$, $tV$, $t^2 V$ and where their elements send $(1\\,2)(3\\,4)$.\n- [[grp.actions.eg-reflection-subgroups-of-dihedral]], for $n = 3$ to $12$: the two conjugation formulas, the orbit sizes, the normaliser of $\\langle s \\rangle$, and the case $n = 4$.\n- [[grp.actions.eg-two-element-subsets-of-s3]]: orbit sizes $3, 3, 3, 6$, the stabilisers, the orbit written out and the two products.\n- Six of the seven false statements: each witness, the affine maps symbolically in $m$. The witness in $GL_2(\\mathbb{C})$, the infinite index of $B$ and the argument for subgroups of finite index are proofs about infinite groups, with no finite computation to assert, so [[grp.actions.false-no-group-is-a-union-of-conjugates]] is marked `attacked` only.\n- Exercises 1 to 7 and 10 to 16: every answer, witness and finite computation. That includes, for Exercise 7, the check against $A_5$; for Exercise 10, primes up to $13$, $n < 40$, the orbits of $C_5$ and $C_4$ on their $2$-subsets, and part (c); for Exercise 11, $Q_8$ as complex matrices with all its subgroups normal; for Exercise 13, every subgroup of $D$ and the answer by brute force over $S_4$; for Exercise 14, part (d) symbolically; for Exercise 15, all $30$ subgroups of $S_4$ sorted into $11$ classes; for Exercise 16, $n = 3$ to $7$, with the normaliser equal to the set of affine maps. The proofs are not checked by the script: Exercise 7(a)–(c), 10(a)–(b), 14(a)–(c) and 16(c) for general $n$, and the universal parts 3(c), 6(c) and 11(c), rest on the written arguments and the attack.\n\nIt also tests, without earning the mark `script`, the statements of the theorems on conjugation of subgroups and on the number of conjugates on every subgroup of $S_3$, $A_4$ and $S_4$; the theorem on unions of conjugates and the proposition on fixed cosets on every pair of subgroups of $S_3$, $A_4$ and $S_4$; the theorem on translation on every subset of $S_3$ and every subset of $A_4$ of size $3$ or $4$; part (c) of Exercise 3 on $S_3$ and $S_4$; and part (c) of Exercise 6 on every chain in $S_4$ and $D_4$. Exercises 8 and 9 have no concrete claims to assert and are marked `attacked` only."
+    }
+  ],
+  "units": [
+    "grp.actions.pair-s3-and-a4-on-subgroups",
+    "grp.actions.conjugation-on-subgroups",
+    "grp.actions.number-of-conjugates",
+    "grp.actions.union-of-conjugates",
+    "grp.actions.action-on-subsets",
+    "grp.actions.stabiliser-of-subset-under-translation",
+    "grp.actions.cosets-fixed-by-a-subgroup",
+    "grp.actions.conjugation-on-subgroups.proof-check-the-action-and-read-off",
+    "grp.actions.number-of-conjugates.proof-orbit-stabiliser-on-subgroups",
+    "grp.actions.number-of-conjugates.proof-cosets-of-the-normaliser-directly",
+    "grp.actions.union-of-conjugates.proof-count-non-identity-elements",
+    "grp.actions.action-on-subsets.proof-check-the-axioms",
+    "grp.actions.stabiliser-of-subset-under-translation.proof-union-of-cosets",
+    "grp.actions.stabiliser-of-subset-under-translation.proof-free-action-of-the-stabiliser",
+    "grp.actions.cosets-fixed-by-a-subgroup.proof-unwind-the-fixing-condition",
+    "grp.actions.eg-reflection-subgroups-of-dihedral",
+    "grp.actions.eg-two-element-subsets-of-s3",
+    "grp.actions.false-normaliser-is-normal",
+    "grp.actions.false-number-of-conjugates-is-index",
+    "grp.actions.false-conjugate-inside-means-normalises",
+    "grp.actions.false-isomorphic-subgroups-are-conjugate",
+    "grp.actions.false-conjugation-stabiliser-divides-size",
+    "grp.actions.false-stabiliser-of-a-subset-has-its-size",
+    "grp.actions.false-no-group-is-a-union-of-conjugates",
+    "x.grp.actions.subgroups-and-subsets.01",
+    "x.grp.actions.subgroups-and-subsets.02",
+    "x.grp.actions.subgroups-and-subsets.03",
+    "x.grp.actions.subgroups-and-subsets.04",
+    "x.grp.actions.subgroups-and-subsets.05",
+    "x.grp.actions.subgroups-and-subsets.06",
+    "x.grp.actions.subgroups-and-subsets.07",
+    "x.grp.actions.subgroups-and-subsets.08",
+    "x.grp.actions.subgroups-and-subsets.09",
+    "x.grp.actions.subgroups-and-subsets.10",
+    "x.grp.actions.subgroups-and-subsets.11",
+    "x.grp.actions.subgroups-and-subsets.12",
+    "x.grp.actions.subgroups-and-subsets.13",
+    "x.grp.actions.subgroups-and-subsets.14",
+    "x.grp.actions.subgroups-and-subsets.15",
+    "x.grp.actions.subgroups-and-subsets.16"
+  ]
+}

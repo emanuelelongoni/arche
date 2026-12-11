@@ -1,0 +1,29 @@
+id: x.grp.zoo.dihedral-group-of-order-8.05.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** $r^{-2}$. Also accepted: $(r^{-1})^2$ and $r^{-1} r^{-1}$, which are the same power written differently. Not accepted: $r^2$ or $r^6$. They name the same element, but with either of them the equality on the left would use $r^4 = e$ as well as the relation; with $r^2$ the equality on the right would say nothing, and with $r^6$ both equalities would use $r^4 = e$. The blank marks the step where the relation alone is used. Full marks need both facts named: on the left, $s r s^{-1} = r^{-1}$; on the right, $r^4 = e$.
+
+  The first equality of the line, $s r^2 s^{-1} = (s r s^{-1})(s r s^{-1})$, holds because $s^{-1} s = e$ in the middle. The equality on the left of the blank holds because $s r s^{-1} = r^{-1}$, the defining relation of $D_4$ ([[grp.zoo.d4]]), so the product is $r^{-1} r^{-1} = r^{-2}$. The equality on the right of the blank, $r^{-2} = r^2$, holds because $r^4 = e$, so $r^{-2} = r^{-2} r^4 = r^2$.
+source:
+  path: lessons/groups/zoo/06-dihedral-group-of-order-8.md
+  first: 586
+  last: 603
+solves: x.grp.zoo.dihedral-group-of-order-8.05
+techniques:
+- atom: tech.check-on-generators
+  citation: '[[tech.check-on-generators]]: normality is tested on the two generators only, the reason
+    being the first sentence of the proof.'
+references:
+- grp.zoo.d4
+- grp.zoo.d4-normality-not-transitive
+- grp.zoo.dn
+- tech.check-on-generators
+annotations:
+  technique_note:
+  - '[[tech.check-on-generators]]: normality is tested on the two generators only, the reason being the
+    first sentence of the proof.'
+  related_uses:
+  - The same check shows $\langle r^k \rangle$ normal in every $D_n$ ([[grp.zoo.dn]]) and, with the roles
+    reversed, shows that $\langle s \rangle$ is not normal (conjugating by $r$ gives $r^2 s$, [[grp.zoo.d4-normality-not-transitive]]).

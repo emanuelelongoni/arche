@@ -1,0 +1,26 @@
+id: grp.nilpotent.p-groups-nilpotent
+kind: statement
+cluster: nilpotent
+status: draft
+body: |-
+  **Theorem (finite $p$-groups are nilpotent).** Let $G$ be a group of order $p^n$, with $n \ge 0$. Then $G$ is nilpotent, of class at most $n$. More precisely, $Z_{i+1} \neq Z_i$ whenever $Z_i \neq G$, so $\lvert Z_i \rvert \ge p^i$ for every $i$ up to the class.
+
+  Three proofs follow, and they prove different parts. Proof B proves all three claims. Proof A proves that $G$ is nilpotent of class at most $n$. Proof C proves only that $G$ is nilpotent, with the weaker bound $p^n - 1$ on the class. The last claim, that the upper series strictly increases, is proved by Proof B alone.
+source:
+  path: lessons/groups/nilpotent/03-p-groups-nilpotent.md
+  first: 150
+  last: 154
+references: []
+relations:
+- relation: uses
+  target: grp.nilpotent.upper-central-series
+  reason: Exercise 11 and the planned proof that the upper series cannot stall both use that a non-trivial
+    p-group G/Z_i has a non-trivial centre, so each Z_{i+1} is strictly larger than Z_i until Z_i = G.
+- relation: uses
+  target: grp.pgroups.centre-nontrivial
+  reason: Proofs A and B need a non-trivial centre in every non-trivial quotient G/Z_i, and that is the
+    theorem applied to the finite p-group G/Z_i.
+- relation: uses
+  target: grp.pgroups.centre-nontrivial
+  reason: The upper central series of a finite p-group climbs to G because each quotient G/Z_i(G) is again
+    a p-group and, when not trivial, has non-trivial centre.

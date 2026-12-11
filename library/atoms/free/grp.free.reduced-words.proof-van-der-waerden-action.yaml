@@ -1,0 +1,72 @@
+id: grp.free.reduced-words.proof-van-der-waerden-action
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof A of uniqueness: let the letters act on the reduced words.**
+
+  *Idea.* Give every letter a permutation of the set of reduced words: put the letter in front, or cancel it against the first letter. A letter and its inverse give inverse permutations, so a word gives the same permutation as each of its reductions, and a reduced word carries $\epsilon$ to itself. So the permutation of $w$ names the reduced word below $w$.
+
+  Let $R$ be the set of reduced words. A subword of a reduced word is reduced, since an inverse pair in the subword would be an inverse pair in the word.
+
+  *The maps.* For a letter $y$ define $\sigma_y \colon R \to R$ by
+
+  $$\sigma_y(r) = \begin{cases} r' & \text{if } r = y^{-1} r' , \\ y\, r & \text{if } r \text{ does not begin with } y^{-1} . \end{cases}$$
+
+  In the first case $r'$ is a subword of $r$, so it is reduced. In the second case the only pair of neighbours in $y\,r$ that is not already in $r$ is $y$ followed by the first letter of $r$, which is not $y^{-1}$; so $y\,r$ is reduced. Hence $\sigma_y(r) \in R$.
+
+  *A letter and its inverse act inversely.* Let $r \in R$. If $r = y^{-1} r'$, then $\sigma_y(r) = r'$, and $r'$ does not begin with $y$, because $y^{-1} y$ would then be a subword of the reduced word $r$; so $\sigma_{y^{-1}}(r') = y^{-1} r' = r$, as the letter that $\sigma_{y^{-1}}$ cancels is $(y^{-1})^{-1} = y$. If $r$ does not begin with $y^{-1}$, then $\sigma_y(r) = y\, r$, which begins with $y = (y^{-1})^{-1}$, so $\sigma_{y^{-1}}(y\, r) = r$. So $\sigma_{y^{-1}} \circ \sigma_y$ is the identity of $R$. This holds for every letter, so also with $y^{-1}$ in place of $y$: $\sigma_y \circ \sigma_{y^{-1}}$ is the identity. Thus each $\sigma_y$ is a permutation of $R$ with inverse $\sigma_{y^{-1}}$, an element of the symmetric group of $R$ ([[grp.foundations.symmetric-group-of-set]]).
+
+  *Words.* For $w = y_1 \cdots y_n$ put $\sigma_w = \sigma_{y_1} \circ \sigma_{y_2} \circ \cdots \circ \sigma_{y_n}$, and $\sigma_\epsilon = \mathrm{id}_R$. Then $\sigma_{uv} = \sigma_u \circ \sigma_v$ for all words $u, v$, since both sides are the composite of the maps of the letters of $u$ followed by those of $v$, in order. If $w \to w'$ is a removal step, $w = p\, y\, y^{-1} q$ and $w' = pq$, then
+
+  $$\sigma_w = \sigma_p \circ \sigma_y \circ \sigma_{y^{-1}} \circ \sigma_q = \sigma_p \circ \sigma_q = \sigma_{w'} .$$
+
+  By induction on the length of a removal sequence, $\sigma_w = \sigma_v$ whenever $v \le w$.
+
+  *A reduced word carries $\epsilon$ to itself.* We show $\sigma_r(\epsilon) = r$ for $r \in R$, by induction on $\ell(r)$. For $r = \epsilon$, $\sigma_\epsilon(\epsilon) = \epsilon$. If $r = y_1 y_2 \cdots y_n$ with $n \ge 1$, put $r'' = y_2 \cdots y_n$, a reduced word of length $n - 1$. By induction $\sigma_{r''}(\epsilon) = r''$, so $\sigma_r(\epsilon) = \sigma_{y_1}(r'')$. The word $r''$ does not begin with $y_1^{-1}$: either it is empty, or its first letter $y_2$ is not $y_1^{-1}$ because $r$ is reduced. So $\sigma_{y_1}(r'') = y_1 r'' = r$.
+
+  *Conclusion.* By [[grp.free.reduction-order]] (statement 4), $w$ has at least one reduced word below it. If $\mu_1 \le w$ and $\mu_2 \le w$ with $\mu_1, \mu_2$ reduced, then $\sigma_{\mu_1} = \sigma_w = \sigma_{\mu_2}$, so
+
+  $$\mu_1 = \sigma_{\mu_1}(\epsilon) = \sigma_w(\epsilon) = \sigma_{\mu_2}(\epsilon) = \mu_2 . \qquad \blacksquare$$
+
+  The proof gives a formula as well: $\rho(w) = \sigma_w(\epsilon)$. Read from the right, it reduces $w$ in a single pass: start with $\epsilon$, and for each letter of $w$, from the last to the first, put it in front of the current word or cancel it against the current first letter.
+source:
+  path: lessons/groups/free/03-reduced-words.md
+  first: 225
+  last: 256
+cited_uses:
+- atom: grp.actions.action
+  citation: '[[grp.foundations.symmetric-group-of-set]], [[grp.free.reduction-order]], [[grp.free.elementary-reduction]];
+    the maps $\sigma_y$ are an action of the letters on $R$ in the sense of [[grp.actions.action]] once
+    the free group of [[grp.free.free-group]] is available.'
+- atom: grp.foundations.symmetric-group-of-set
+  citation: '[[grp.foundations.symmetric-group-of-set]], [[grp.free.reduction-order]], [[grp.free.elementary-reduction]];
+    the maps $\sigma_y$ are an action of the letters on $R$ in the sense of [[grp.actions.action]] once
+    the free group of [[grp.free.free-group]] is available.'
+- atom: grp.free.elementary-reduction
+  citation: '[[grp.foundations.symmetric-group-of-set]], [[grp.free.reduction-order]], [[grp.free.elementary-reduction]];
+    the maps $\sigma_y$ are an action of the letters on $R$ in the sense of [[grp.actions.action]] once
+    the free group of [[grp.free.free-group]] is available.'
+- atom: grp.free.free-group
+  citation: '[[grp.foundations.symmetric-group-of-set]], [[grp.free.reduction-order]], [[grp.free.elementary-reduction]];
+    the maps $\sigma_y$ are an action of the letters on $R$ in the sense of [[grp.actions.action]] once
+    the free group of [[grp.free.free-group]] is available.'
+- atom: grp.free.reduction-order
+  citation: '[[grp.foundations.symmetric-group-of-set]], [[grp.free.reduction-order]], [[grp.free.elementary-reduction]];
+    the maps $\sigma_y$ are an action of the letters on $R$ in the sense of [[grp.actions.action]] once
+    the free group of [[grp.free.free-group]] is available.'
+legacy_target: grp.free.reduced-words
+references:
+- grp.actions.action
+- grp.foundations.symmetric-group-of-set
+- grp.free.elementary-reduction
+- grp.free.free-group
+- grp.free.reduction-order
+annotations:
+  uses_note:
+  - '[[grp.foundations.symmetric-group-of-set]], [[grp.free.reduction-order]], [[grp.free.elementary-reduction]];
+    the maps $\sigma_y$ are an action of the letters on $R$ in the sense of [[grp.actions.action]] once
+    the free group of [[grp.free.free-group]] is available.'
+  packaging:
+  - 'Direct: an invariant of removal steps (the permutation $\sigma_w$) that can be read off a reduced
+    word. The step $\sigma_r(\epsilon) = r$ is an induction on length.'

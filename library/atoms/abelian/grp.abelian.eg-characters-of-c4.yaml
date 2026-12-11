@@ -1,0 +1,25 @@
+id: grp.abelian.eg-characters-of-c4
+kind: example
+cluster: abelian
+status: draft
+body: |-
+  **Example (the characters of $C_4$, its annihilators, and the choice of an isomorphism).** Let $C_4 = \langle g \rangle$ with the characters $\chi_j(g^k) = i^{jk}$ of the table in Case 1. By [[grp.abelian.dual-of-cyclic]] these are all of them, and $\widehat{C_4} = \langle \chi_1 \rangle = \langle \chi_3 \rangle$; $\chi_2$ has order $2$.
+
+  *Annihilators.* $C_4$ has three subgroups: $\lbrace e \rbrace$, $H = \langle g^2 \rangle$ and $C_4$. A character is trivial on $H$ exactly when $\chi_j(g^2) = (-1)^j = 1$, so
+
+  $$\lbrace e \rbrace^\perp = \widehat{C_4}, \qquad H^\perp = \lbrace \chi_0, \chi_2 \rbrace, \qquad C_4^\perp = \lbrace \chi_0 \rbrace ,$$
+
+  of orders $4$, $2$, $1$, which are the indices $[C_4 : \lbrace e \rbrace]$, $[C_4 : H]$, $[C_4 : C_4]$. As [[grp.abelian.annihilator-correspondence]] says, $H^\perp \cong \widehat{C_4/H}$ has order $2$, and $\widehat{C_4}/H^\perp$ has order $2$, like $\widehat{H}$.
+
+  *Two isomorphisms, and what the choice between them is.* A homomorphism $C_4 \to \widehat{C_4}$ is fixed by the image of $g$, and it is an isomorphism exactly when that image generates, so there are exactly two: $\varphi(g) = \chi_1$ and $\varphi'(g) = \chi_3$. The automorphism $\alpha(x) = x^{-1}$ of $C_4$ carries one to the other: $\varphi(\alpha(g)) = \chi_1^{-1} = \chi_3$, so $\varphi \circ \alpha = \varphi'$.
+
+  The choice is not a choice of generator of $C_4$. The generators are $g$ and $g^{-1} = g^3$, and $\varphi$ sends each generator $u$ to the character whose value at $u$ is $i$: $\varphi(g) = \chi_1$ with $\chi_1(g) = i$, and $\varphi(g^{-1}) = \chi_1^3 = \chi_3$ with $\chi_3(g^3) = i^9 = i$. In the same way $\varphi'$ sends each generator $u$ to the character whose value at $u$ is $-i$. So the choice is between $i$ and $-i$, the two generators of $\mu_4$; it is made in $\mathbb{C}$, not in $C_4$, and complex conjugation exchanges the two: $\varphi'(x)$ is $\varphi(x)$ with every value conjugated. Both $\varphi$ and $\varphi'$ are compatible with both automorphisms of $C_4$ in the sense of Exercise 17, as that exercise predicts since $4$ divides $24$. For $C_5$, by contrast, no isomorphism to the dual is compatible with every automorphism (Exercise 17(a)). So no rule of the kind above, one value $z$ at every generator, defines an isomorphism for $C_5$: such an isomorphism $\psi$ would be compatible, because for each automorphism $\alpha$ and generator $u$ the characters $\psi(\alpha(u))$ and $\psi(u) \circ \alpha^{-1}$ both take the value $z$ at the generator $\alpha(u)$, and so are equal; and two homomorphisms from $C_5$ that agree at a generator agree everywhere.
+
+  *The double dual needs no choice.* $\mathrm{ev}_g$ is the character of $\widehat{C_4}$ with $\mathrm{ev}_g(\chi_j) = \chi_j(g) = i^j$; it sends the generator $\chi_1$ to $i$, so it generates $\widehat{\widehat{C_4}}$, and $\mathrm{ev}$ is an isomorphism. Replacing $g$ by $g^{-1}$ changes nothing here: $\mathrm{ev}_{g^{-1}}$ is defined by the same rule and is the inverse of $\mathrm{ev}_g$.
+source:
+  path: lessons/groups/abelian/08-characters.md
+  first: 538
+  last: 552
+references:
+- grp.abelian.annihilator-correspondence
+- grp.abelian.dual-of-cyclic

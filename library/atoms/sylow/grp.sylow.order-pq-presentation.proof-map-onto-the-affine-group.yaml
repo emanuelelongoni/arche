@@ -1,0 +1,55 @@
+id: grp.sylow.order-pq-presentation.proof-map-onto-the-affine-group
+kind: proof
+cluster: sylow
+status: draft
+body: |-
+  **Proof B of the theorem on the presented groups: everything is the group of affine maps.**
+
+  *Idea.* Part 1 is proved as in Proof A (Steps 1 and 2). For the rest, map each $G_t$ onto one concrete group that does not depend on $t$ ([[tech.detect-in-a-concrete-model]]).
+
+  *Part 2, for $t$ of order $p$ modulo $q$.* Then $p$ divides $q - 1$. By part 2 of [[grp.sylow.affine-group-of-order-pq]], with $u$ the class of $t$, the maps $\alpha$ and $\beta_t$ satisfy $\alpha^q = \mathrm{id}$, $\beta_t^p = \mathrm{id}$ and $\beta_t \alpha \beta_t^{-1} = \alpha^t$, and they generate $\mathrm{Aff}_p(q)$. By von Dyck's theorem ([[grp.free.von-dyck]]) there is a homomorphism $\varphi_t \colon G_t \to \mathrm{Aff}_p(q)$ with $\varphi_t(a) = \alpha$ and $\varphi_t(b) = \beta_t$, and it is surjective. So $|G_t| \ge pq$; with part 1, $|G_t| = pq$ and $\varphi_t$ is an isomorphism. It sends $a^i b^j$ to the map $x \mapsto t^j x + i$, and these are $pq$ different maps, so the normal forms are distinct; $a$ and $b$ have the orders of $\alpha$ and $\beta_t$; and $G_t$ is not abelian because $\mathrm{Aff}_p(q)$ is not.
+
+  *Part 2, for $t \equiv 1$.* In the additive group $\mathbb{Z}/q \times \mathbb{Z}/p$ the elements $(1, 0)$ and $(0, 1)$ satisfy the three relations, written additively: $q(1, 0) = 0$, $p(0, 1) = 0$, and $(0, 1) + (1, 0) - (0, 1) = (1, 0)$. So there is a homomorphism from $G_1$ onto $\mathbb{Z}/q \times \mathbb{Z}/p$, and with part 1 it is an isomorphism. The element $(1, 1)$ has order $pq$, so $G_1$ is cyclic.
+
+  *Part 3.* If $s$ and $t$ have order $p$ modulo $q$, then $\varphi_t^{-1} \circ \varphi_s$ is an isomorphism from $G_s$ to $G_t$. It sends the first generator to $\varphi_t^{-1}(\alpha) = a$. If $s \equiv t^k$, then $\beta_s = \beta_t^k$, so it sends the second generator to $\varphi_t^{-1}(\beta_t^k) = b^k$: it is the isomorphism of Proof A.
+
+  *Part 4.* Let $G$ be non-abelian of order $pq$, with $a$, $b$, $s$ as in the statement. By [[grp.sylow.nonabelian-order-pq-is-affine]], $p$ divides $q - 1$ and there is an isomorphism $\lambda \colon G \to \mathrm{Aff}_p(q)$ with $\lambda(a) = \alpha$ and $\lambda(b) = \beta_s$. Then $\lambda^{-1} \circ \varphi_s \colon G_s \to G$ is an isomorphism sending the generators to $a$ and $b$, and for any $t$ of order $p$ modulo $q$, $\lambda^{-1} \circ \varphi_t$ is an isomorphism from $G_t$ to $G$. $\blacksquare$
+
+
+  **The two proofs compared.** They share part 1, the normal form, and they get the lower bound on the order in the same way: by exhibiting a concrete group in which the relations hold and the normal forms can be told apart. That is one idea with two models. The model of Proof A is the set of normal forms itself, with $pq$ points; it works for every admissible $t$, including $t \equiv 1$, and its verification is three lines of arithmetic. The model of Proof B has only $q$ points and is a group one can picture, but it needs $t \not\equiv 1$, and the case $t \equiv 1$ needs a second model.
+
+  The proofs differ in the other two parts. For sameness, Proof A changes the generator $b$ to $b^k$ and has to find $k$; Proof B needs no $k$, because the target $\mathrm{Aff}_p(q)$ is the same for every $t$. The exponent $k$ has not disappeared: it sits in the statement that $\beta_t$ generates all the maps $x \mapsto cx$ with $c \in R$, which is the lemma on the roots of one. For completeness, Proof A maps a presented group onto $G$ and compares orders, which needs only the upper bound; Proof B never mentions a presentation and makes $G$ act on cosets.
+
+  What generalises: Steps 1 to 3 of Proof A, as far as they compute the order, use nowhere that $p$ and $q$ are prime (only the cyclicity of $G_1$ needs $p \ne q$), and they give the order of the group with relations $a^m = b^n = e$, $b a b^{-1} = a^t$ for all $m, n, t$ (Exercise 14, [[grp.free.metacyclic-by-generators]]). Steps 4 and 5 do use the primes. The action on cosets in Proof B is the general way to turn a group with a subgroup of small index into a permutation group ([[grp.actions.n-factorial]]).
+source:
+  path: lessons/groups/sylow/06-order-pq.md
+  first: 383
+  last: 404
+cited_uses:
+- atom: grp.free.von-dyck
+  citation: Steps 1 and 2 of [[grp.sylow.order-pq-presentation.proof-normal-forms-and-a-new-generator]];
+    [[grp.sylow.affine-group-of-order-pq]], [[grp.sylow.nonabelian-order-pq-is-affine]], [[grp.free.von-dyck]].
+- atom: grp.sylow.affine-group-of-order-pq
+  citation: Steps 1 and 2 of [[grp.sylow.order-pq-presentation.proof-normal-forms-and-a-new-generator]];
+    [[grp.sylow.affine-group-of-order-pq]], [[grp.sylow.nonabelian-order-pq-is-affine]], [[grp.free.von-dyck]].
+- atom: grp.sylow.nonabelian-order-pq-is-affine
+  citation: Steps 1 and 2 of [[grp.sylow.order-pq-presentation.proof-normal-forms-and-a-new-generator]];
+    [[grp.sylow.affine-group-of-order-pq]], [[grp.sylow.nonabelian-order-pq-is-affine]], [[grp.free.von-dyck]].
+- atom: grp.sylow.order-pq-presentation.proof-normal-forms-and-a-new-generator
+  citation: Steps 1 and 2 of [[grp.sylow.order-pq-presentation.proof-normal-forms-and-a-new-generator]];
+    [[grp.sylow.affine-group-of-order-pq]], [[grp.sylow.nonabelian-order-pq-is-affine]], [[grp.free.von-dyck]].
+legacy_target: grp.sylow.order-pq-presentation
+references:
+- grp.actions.n-factorial
+- grp.free.metacyclic-by-generators
+- grp.free.von-dyck
+- grp.sylow.affine-group-of-order-pq
+- grp.sylow.nonabelian-order-pq-is-affine
+- grp.sylow.order-pq-presentation.proof-normal-forms-and-a-new-generator
+- tech.detect-in-a-concrete-model
+annotations:
+  uses_note:
+  - Steps 1 and 2 of [[grp.sylow.order-pq-presentation.proof-normal-forms-and-a-new-generator]]; [[grp.sylow.affine-group-of-order-pq]],
+    [[grp.sylow.nonabelian-order-pq-is-affine]], [[grp.free.von-dyck]].
+  packaging:
+  - Direct.

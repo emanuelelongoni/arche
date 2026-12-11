@@ -1,0 +1,30 @@
+id: x.grp.products.internal-direct-product.02.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** Four pairs: $(0, \mathbb{Z}/12)$, $(\mathbb{Z}/12, 0)$, $(\langle 4 \rangle, \langle 3 \rangle)$ and $(\langle 3 \rangle, \langle 4 \rangle)$.
+
+  $\mathbb{Z}/12$ is cyclic, so it has exactly one subgroup of each order dividing $12$: $\langle 12/d \rangle$ of order $d$ ([[grp.foundations.subgroups-of-cyclic]]). All are normal. For $H \oplus K = \mathbb{Z}/12$ we need $H \cap K = 0$ and then $|H| \cdot |K| = 12$ by the product formula. The possible orders are $(1, 12)$, $(2, 6)$, $(3, 4)$ and their reverses. Orders $1$ and $12$ give the trivial pairs. Orders $2$ and $6$ give $\langle 6 \rangle$ and $\langle 2 \rangle$, and $6 \in \langle 2 \rangle$, so they share the non-zero element $6$. Orders $3$ and $4$ give $\langle 4 \rangle$ and $\langle 3 \rangle$, which meet only in $0$ because the order of the intersection divides $\gcd(3, 4) = 1$.
+source:
+  path: lessons/groups/products/02-internal-direct-product.md
+  first: 532
+  last: 547
+solves: x.grp.products.internal-direct-product.02
+techniques:
+- atom: tech.squeeze-by-coprime-divisibility
+  citation: '[[tech.squeeze-by-coprime-divisibility]].'
+references:
+- grp.foundations.subgroups-of-cyclic
+- grp.products.crt-prime-powers
+- tech.squeeze-by-coprime-divisibility
+annotations:
+  technique_note:
+  - '[[tech.squeeze-by-coprime-divisibility]].'
+  related_uses:
+  - The orders $(2, 6)$ fail because in a cyclic group the subgroup of order $d$ lies inside the subgroup
+    of order $d'$ whenever $d \mid d'$; here $2 \mid 6$, so $\langle 6 \rangle \subseteq \langle 2 \rangle$.
+    The subgroups do not form a chain in general ($\langle 4 \rangle$ and $\langle 3 \rangle$ are not
+    comparable, and they are the splitting pair). When the order is a prime power, any two divisors are
+    comparable under divisibility, so the subgroups do form a chain and every two non-trivial subgroups
+    meet; Exercise 20 uses this. The general count is [[grp.products.crt-prime-powers]].

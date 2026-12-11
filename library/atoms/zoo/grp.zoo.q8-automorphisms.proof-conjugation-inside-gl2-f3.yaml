@@ -1,0 +1,49 @@
+id: grp.zoo.q8-automorphisms.proof-conjugation-inside-gl2-f3
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof B of items 1 and 4: let $GL_2(\mathbb{F}_3)$ conjugate a copy of $Q_8$.**
+
+  *Idea.* Find a copy of $Q_8$ inside $GL_2(\mathbb{F}_3)$ that is normal there. Conjugation then gives automorphisms without checking any relation, and the group of automorphisms comes out as $GL_2(\mathbb{F}_3)$ modulo scalars, which acts faithfully on the four lines of $\mathbb{F}_3^2$.
+
+  *The set $Q$.* Work over $\mathbb{F}_3$, writing $2 = -1$. Let $Q$ be the set of $g \in SL_2(\mathbb{F}_3)$ with $g^4 = I$. If $g \in SL_2(\mathbb{F}_3)$ has $g^2 = I$ and $g \ne \pm I$, then $g$ has minimal polynomial $t^2 - 1$, so eigenvalues $1$ and $-1$ and determinant $-1$, a contradiction; so the elements of order dividing $2$ are $\pm I$. Now let $g \in Q$ with $g \ne \pm I$. Its square $g^2$ has determinant $1$ and $(g^2)^2 = I$, so $g^2 = \pm I$; and $g^2 = I$ would force $g = \pm I$ by what was just shown. So $g^2 = -I$. By the Cayley–Hamilton theorem $g^2 - (\operatorname{tr} g) g + I = 0$ for $g$ of determinant $1$, so $g^2 = -I$ exactly when $(\operatorname{tr} g)\, g = 0$, that is when $\operatorname{tr} g = 0$. Conversely, every $g$ of determinant $1$ and trace $0$ has $g^2 = -I$, so $g^4 = I$ and $g \in Q$. Hence $Q$ consists of $\pm I$ (of trace $\pm 2 \ne 0$) and the elements of determinant $1$ and trace $0$. These are $\begin{pmatrix} a & b \\ c & -a \end{pmatrix}$ with $bc = -1 - a^2$. For $a = 0$, $bc = 2$: two choices of $(b, c)$, namely $(1, 2)$ and $(2, 1)$. For $a = 1$ and for $a = -1$, $bc = -2 = 1$: two choices each, $(1, 1)$ and $(2, 2)$. So there are $2 + 2 + 2 = 6$ elements of trace $0$, and $Q$ has $2 + 6 = 8$ elements. Conjugation by any $h \in GL_2(\mathbb{F}_3)$ preserves determinant and fourth powers, so it maps the set $Q$ to itself.
+
+  *$Q$ is a copy of $Q_8$.* Take $A_3 = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}$ and $B_3 = \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}$, both of determinant $1$ and trace $0$, so both in $Q$. Then $A_3^2 = B_3^2 = -I$, and $B_3 A_3 B_3^{-1} = -A_3 = A_3^{-1}$ (direct multiplication: $A_3 B_3 = \begin{pmatrix} 1 & -1 \\ -1 & -1 \end{pmatrix} = -B_3 A_3$). By [[grp.zoo.q8-generators]] there is a homomorphism from $Q_8$ onto $\langle A_3, B_3 \rangle$ with $A \mapsto A_3$, $B \mapsto B_3$. Its image has more than $4$ elements, since $B_3 \notin \lbrace \pm I, \pm A_3 \rbrace$, and its order divides $8$, so it is injective. The image consists of elements of determinant $1$ and fourth power $I$, so it lies in $Q$, and both have $8$ elements: $\langle A_3, B_3 \rangle = Q \cong Q_8$. So $Q$ is a subgroup, and as conjugation by every $h \in GL_2(\mathbb{F}_3)$ maps it to itself, $Q$ is normal in $GL_2(\mathbb{F}_3)$.
+
+  *Conjugation.* Each $h \in GL_2(\mathbb{F}_3)$ gives an automorphism $q \mapsto h q h^{-1}$ of $Q$, and $h \mapsto$ (this automorphism) is a homomorphism $GL_2(\mathbb{F}_3) \to \operatorname{Aut}(Q)$. Its kernel is the set of $h$ commuting with $A_3$ and $B_3$. Commuting with $A_3$ forces $h = \begin{pmatrix} x & y \\ -y & x \end{pmatrix}$; then $h B_3 = B_3 h$ compares top-left entries $x - y$ and $x + y$, so $y = 0$ (as $2y = 0$ and $2$ is invertible), and $h = xI$ is scalar. So the kernel is $\lbrace I, -I \rbrace$. $GL_2(\mathbb{F}_3)$ has $48$ elements ([[grp.linear.order-of-gl]]), so by the first isomorphism theorem ([[grp.homs.first-isomorphism]]) the image has $48 / 2 = 24$ elements. Proof A's upper bound, transported along the isomorphism $Q_8 \to Q$, says $\operatorname{Aut}(Q)$ has at most $24$ elements, so every automorphism of $Q$ is conjugation by some $h$, and
+
+  $$\operatorname{Aut}(Q_8) \cong \operatorname{Aut}(Q) \cong GL_2(\mathbb{F}_3) / \lbrace \pm I \rbrace .$$
+
+  In particular $\operatorname{Aut}(Q_8)$ has $24$ elements. By Proof A's bound, the map $\varphi \mapsto (\varphi(A), \varphi(B))$ is injective and takes values in the $24$ admissible pairs (elements of order $4$, not $\pm$ each other). An injective map between two sets of $24$ elements is a bijection, so every admissible pair is the image of exactly one automorphism: this is item 1.
+
+  *The quotient is $S_4$.* $GL_2(\mathbb{F}_3)$ permutes the four lines of $\mathbb{F}_3^2$, spanned by $(1,0)$, $(0,1)$, $(1,1)$, $(1,-1)$. A matrix fixing every line has $(1,0)$ and $(0,1)$ as eigenvectors, so it is diagonal, $\operatorname{diag}(x, y)$; it sends $(1,1)$ to $(x, y)$, on the same line only if $x = y$. So the kernel of this action is the scalars $\lbrace \pm I \rbrace$, and by the first isomorphism theorem $GL_2(\mathbb{F}_3)/\lbrace \pm I \rbrace$ embeds in $S_4$. Both have order $24$, so it is $S_4$. $\blacksquare$
+source:
+  path: lessons/groups/zoo/07-quaternion-group.md
+  first: 347
+  last: 368
+cited_uses:
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.zoo.q8-generators]], the upper bound in [[grp.zoo.q8-automorphisms.proof-count-ordered-generating-pairs]],
+    [[grp.linear.order-of-gl]], [[grp.homs.first-isomorphism]].'
+- atom: grp.linear.order-of-gl
+  citation: '[[grp.zoo.q8-generators]], the upper bound in [[grp.zoo.q8-automorphisms.proof-count-ordered-generating-pairs]],
+    [[grp.linear.order-of-gl]], [[grp.homs.first-isomorphism]].'
+- atom: grp.zoo.q8-automorphisms.proof-count-ordered-generating-pairs
+  citation: '[[grp.zoo.q8-generators]], the upper bound in [[grp.zoo.q8-automorphisms.proof-count-ordered-generating-pairs]],
+    [[grp.linear.order-of-gl]], [[grp.homs.first-isomorphism]].'
+- atom: grp.zoo.q8-generators
+  citation: '[[grp.zoo.q8-generators]], the upper bound in [[grp.zoo.q8-automorphisms.proof-count-ordered-generating-pairs]],
+    [[grp.linear.order-of-gl]], [[grp.homs.first-isomorphism]].'
+legacy_target: grp.zoo.q8-automorphisms
+references:
+- grp.homs.first-isomorphism
+- grp.linear.order-of-gl
+- grp.zoo.q8-automorphisms.proof-count-ordered-generating-pairs
+- grp.zoo.q8-generators
+annotations:
+  uses_note:
+  - '[[grp.zoo.q8-generators]], the upper bound in [[grp.zoo.q8-automorphisms.proof-count-ordered-generating-pairs]],
+    [[grp.linear.order-of-gl]], [[grp.homs.first-isomorphism]].'
+  packaging:
+  - 'Direct: realise, conjugate, compute the kernel, compare sizes.'

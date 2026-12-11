@@ -1,0 +1,27 @@
+id: x.grp.series.mixed-sheet.09.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Answer.** Step 3 is wrong. The witness is $A_4$.
+
+  Step 1 is right (part 2 of [[grp.series.chief-jordan-holder]]), Step 2 follows, and Step 4 is the criterion of [[grp.series.unique-composition-series]]. Step 3 lists the normal subgroups of $G$ that lie in $G_1$, but a normal subgroup of $G_1$ need not be normal in $G$. In $A_4$ the only chief series is $A_4 > V_4 > 1$, and $G_1 = V_4$ has five normal subgroups, three of them maximal; so $A_4$ has three composition series.
+
+  What is true: a finite group has exactly one chief series if and only if its normal subgroups form a chain (Steps 1 and 2 and their converse). And the converse of the claim holds: if $G$ has one composition series, its subnormal subgroups form a chain ([[grp.series.unique-composition-series]]), so its normal subgroups do, and it has one chief series.
+source:
+  path: lessons/groups/series/14-mixed-sheet.md
+  first: 658
+  last: 680
+solves: x.grp.series.mixed-sheet.09
+techniques: []
+references:
+- grp.series.chief-jordan-holder
+- grp.series.false-normal-series-with-simple-factors-exists
+- grp.series.unique-composition-series
+- grp.zoo.false-normal-in-normal-is-normal
+annotations:
+  technique_note:
+  - None from the registry. The check is to ask of each subgroup in which group it is normal.
+  related_uses:
+  - '[[grp.zoo.false-normal-in-normal-is-normal]]; [[grp.series.false-normal-series-with-simple-factors-exists]];
+    Exercise 6(d).'

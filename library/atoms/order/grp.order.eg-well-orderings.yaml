@@ -1,0 +1,18 @@
+id: grp.order.eg-well-orderings
+kind: example
+cluster: order
+status: draft
+body: |-
+  **Example (well-orderings of familiar sets).**
+
+  - *$\mathbb{Z}$, listed as $0, 1, -1, 2, -2, 3, -3, \dots$.* Let $p(0) = 0$, $p(k) = 2k - 1$ and $p(-k) = 2k$ for $k \ge 1$; then $p$ is a bijection $\mathbb{Z} \to \mathbb{N}$, and $x \preceq y$ when $p(x) \le p(y)$ is a well-ordering of $\mathbb{Z}$: it is $\mathbb{N}$'s order copied across $p$, and a non-empty $S \subseteq \mathbb{Z}$ has as least element the $x \in S$ with $p(x)$ least. The usual order of $\mathbb{Z}$ is total but not a well-ordering: $\mathbb{Z}$ itself has no least element.
+  - *$\mathbb{N} \times \mathbb{N}$, lexicographically*: $(a, b) < (c, d)$ when $a < c$, or $a = c$ and $b < d$. It is total, and a non-empty $S$ has a least element: take the least first entry $a$ among the pairs of $S$, then the least $b$ with $(a, b) \in S$. It begins $(0,0), (0,1), (0,2), \dots$, and $(1, 0)$ comes after all the pairs $(0, b)$. The product order, $(a, b) \le (c, d)$ when $a \le c$ and $b \le d$, is not total: $(0, 1)$ and $(1, 0)$ are incomparable.
+  - *$\mathbb{N}$ with one more element on top*, the ordinal sum $\mathbb{N} \oplus \lbrace \infty \rbrace$ ([[grp.order.disjoint-and-ordinal-sum]]). It is a well-ordering of a countable set that is not isomorphic to $\mathbb{N}$: in $\mathbb{N}$ every element has finitely many elements below it, and $\infty$ has infinitely many.
+  - *The non-negative rationals* in the usual order are totally ordered with a least element, $0$, and are not well-ordered ([[grp.order.false-total-order-with-least-element]]).
+source:
+  path: lessons/groups/order/08-zorn-equivalents.md
+  first: 474
+  last: 481
+references:
+- grp.order.disjoint-and-ordinal-sum
+- grp.order.false-total-order-with-least-element

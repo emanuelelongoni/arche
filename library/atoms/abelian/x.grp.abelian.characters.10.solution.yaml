@@ -1,0 +1,38 @@
+id: x.grp.abelian.characters.10.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  (a) Substitute the definition and exchange the two finite sums:
+
+  $$\sum_{\chi} \hat f(\chi) \chi(g) = \sum_{h \in G} f(h) \sum_{\chi} \chi(g) \overline{\chi(h)} = \sum_{h \in G} f(h) \cdot |G| \, [g = h] = |G| f(g) ,$$
+
+  where $[g = h]$ is $1$ if $g = h$ and $0$ otherwise, by the second half of relation 3 of [[grp.abelian.orthogonality-relations]].
+
+  (b) Expand $|\hat f(\chi)|^2 = \hat f(\chi) \overline{\hat f(\chi)}$ and exchange sums:
+
+  $$\sum_\chi |\hat f(\chi)|^2 = \sum_{g, h \in G} f(g) \overline{f(h)} \sum_\chi \overline{\chi(g)} \chi(h) = \sum_{g, h} f(g) \overline{f(h)} \, |G| \, [g = h] = |G| \sum_{g} |f(g)|^2 ,$$
+
+  using the same relation, conjugated.
+
+  (c) The space of functions $G \to \mathbb{C}$ has dimension $|G|$ (a basis is the functions that are $1$ at one element and $0$ elsewhere). By (a), every function is a linear combination of characters, so the characters span. There are $|\widehat{G}| = |G|$ of them (part 3 of [[grp.abelian.character-extension]]), so a spanning set of that many vectors is a basis. $\blacksquare$
+source:
+  path: lessons/groups/abelian/08-characters.md
+  first: 848
+  last: 877
+solves: x.grp.abelian.characters.10
+techniques: []
+references:
+- grp.abelian.character-extension
+- grp.abelian.false-dual-has-order-of-group-nonabelian
+- grp.abelian.orthogonality-relations
+- grp.extensions.maschke
+annotations:
+  technique_note:
+  - None from the registry. The solution exchanges two finite sums and applies the second orthogonality
+    relation.
+  related_uses:
+  - (a) is the finite Fourier inversion formula and (b) the finite Plancherel formula. For the cyclic
+    group $C_n$ the coefficients $\hat f(\chi_j)$ are the discrete Fourier transform. For non-abelian
+    groups the characters are too few to span (Exercise 13 and [[grp.abelian.false-dual-has-order-of-group-nonabelian]]),
+    and representations of higher dimension take their place; the first step there is [[grp.extensions.maschke]].

@@ -1,0 +1,35 @@
+id: grp.abelian.eg-subgroups-of-q-not-isomorphic
+kind: example
+cluster: abelian
+status: draft
+body: |-
+  **Example (five subgroups of $\mathbb{Q}$, no two isomorphic).** Consider $\mathbb{Z}$, $\mathbb{Z}[1/2]$, $\mathbb{Z}[1/3]$, $\mathbb{Z}[1/6]$ and $\mathbb{Q}$. All five are torsion-free, in each any two elements lie in a cyclic subgroup, and each is indecomposable (part 2 of [[grp.abelian.finitely-generated-subgroups-of-q]]). So neither element orders nor decompositions tell them apart. What does is the set of primes $p$ for which multiplication by $p$ is surjective.
+
+  For an abelian group $A$ let $\pi(A)$ be the set of primes $p$ with $pA = A$. An isomorphism $\varphi : A \to B$ satisfies $\varphi(pA) = p\varphi(A) = pB$, so $\pi(A) = \pi(B)$, and also $A/pA \cong B/pB$ for every prime $p$.
+
+  Let $A = \mathbb{Z}[1/m]$ with $m \ge 1$, and let $p$ be a prime.
+
+  - If $p$ divides $m$, then $pA = A$: this was shown in the proof of part 4 of [[grp.abelian.finitely-generated-subgroups-of-q]].
+  - If $p$ does not divide $m$, then $1 \notin pA$: an equation $1 = p \cdot a/m^k$ gives $m^k = pa$, so $p$ divides $m$. Moreover $A/pA$ has exactly $p$ elements. The homomorphism $\mathbb{Z} \to A/pA$, $c \mapsto c + pA$, has kernel $p\mathbb{Z}$: if $c = p \cdot a/m^k$ then $m^k c = pa$, and $p \mid c$ because $p \nmid m$. It is surjective: given $a/m^k$, choose an integer $w$ with $w m^k \equiv 1 \pmod p$; then $a/m^k - wa = a(1 - w m^k)/m^k$ is $p$ times the element $a \cdot \tfrac{1 - w m^k}{p} / m^k$ of $A$. So $A/pA \cong \mathbb{Z}/p\mathbb{Z}$ ([[grp.homs.first-isomorphism]]).
+
+  In $\mathbb{Q}$ every element is divisible by every prime. This gives the table.
+
+  | Group $A$ | $\pi(A)$ | order of $A/2A$ | order of $A/3A$ | order of $A/5A$ |
+  |---|---|---|---|---|
+  | $\mathbb{Z}$ | no primes | $2$ | $3$ | $5$ |
+  | $\mathbb{Z}[1/2]$ | $2$ | $1$ | $3$ | $5$ |
+  | $\mathbb{Z}[1/3]$ | $3$ | $2$ | $1$ | $5$ |
+  | $\mathbb{Z}[1/6]$ | $2$ and $3$ | $1$ | $1$ | $5$ |
+  | $\mathbb{Q}$ | all primes | $1$ | $1$ | $1$ |
+
+  The five sets $\pi(A)$ are different, so no two of the groups are isomorphic. In particular $\mathbb{Z}[1/2] \not\cong \mathbb{Z}[1/3]$: in the first every element is twice another, and in the second $1$ is not, since $\tfrac12 = a/3^k$ would give $3^k = 2a$.
+
+  The invariant $\pi$ does not decide isomorphism among all subgroups of $\mathbb{Q}$: Exercise 17 gives a subgroup $R$ with $\pi(R)$ empty that is not isomorphic to $\mathbb{Z}$. *Stated, not proved:* a complete invariant exists (the type of the group, a theorem of Baer); the subgroups of $\mathbb{Q}$ as sets, not up to isomorphism, are listed in [[grp.zoo.q-subgroup-classification]].
+source:
+  path: lessons/groups/abelian/12-not-sums-of-cyclics.md
+  first: 408
+  last: 431
+references:
+- grp.abelian.finitely-generated-subgroups-of-q
+- grp.homs.first-isomorphism
+- grp.zoo.q-subgroup-classification

@@ -1,0 +1,19 @@
+id: grp.extensions.commutators-depend-on-cosets
+kind: statement
+cluster: extensions
+status: draft
+body: '**Proposition (a commutator depends only on two cosets of the centre).** Let $a, a'', b, b'' \in
+  G$ with $a Z(G) = a'' Z(G)$ and $b Z(G) = b'' Z(G)$. Then $[a, b] = [a'', b'']$. Consequently, if $n
+  = [G : Z(G)]$ is finite, then $G$ has at most $n^2$ commutators; indeed at most $(n - 1)^2 + 1$, since
+  $[a, b] = e$ when $a$ or $b$ is central.'
+source:
+  path: lessons/groups/extensions/07-schur-centre-finite-index.md
+  first: 126
+  last: 128
+references: []
+relations:
+- relation: same-idea-as
+  target: grp.extensions.commutator-pairing
+  reason: Both evaluate the commutator on lifts from a quotient by a central subgroup and show the value
+    does not depend on the lifts; the pairing adds the hypothesis that the quotient is abelian and gets
+    a bilinear map.

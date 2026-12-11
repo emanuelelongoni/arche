@@ -1,0 +1,50 @@
+id: x.grp.nilpotent.nilpotent-groups.16.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  *Step 1: the centre and the quotient.* $G$ is a non-trivial normal subgroup of itself, so $Z(G) \ne \lbrace e \rbrace$, and $|Z(G)| \ge 2$. Since $G$ is not nilpotent, neither is $G/Z(G)$, by [[grp.nilpotent.central-quotient-criterion]], part 2.
+
+  *Step 2: the possible quotients.* Suppose $|G| \le 23$. Then $|G/Z(G)| \le 11$. The non-nilpotent groups of order at most $11$ are $S_3$ and $D_5$ (Exercise 6). So either $G/Z(G) \cong S_3$ with $|Z(G)| \in \lbrace 2, 3 \rbrace$, or $G/Z(G) \cong D_5$ with $|Z(G)| = 2$. In each case we find a non-trivial normal subgroup that meets $Z(G)$ only in $e$, which contradicts the hypothesis.
+
+  *Step 3: $|Z(G)| = 2$.* Let $q = 3$ if $G/Z(G) \cong S_3$ and $q = 5$ if $G/Z(G) \cong D_5$, and let $K$ be the preimage in $G$ of the cyclic subgroup of order $q$ of $G/Z(G)$, which is normal of index $2$. Then $K$ is normal in $G$ and $|K| = 2q$. By Cauchy's theorem $K$ has a subgroup $P$ of order $q$. It is the only one: two different subgroups of order $q$ would meet only in $e$, and their product set would have $q^2 > 2q$ elements ([[grp.cosets.product-formula]]). So every automorphism of $K$, which maps $P$ to a subgroup of order $q$, maps $P$ to $P$. Conjugation by any $g \in G$ restricts to an automorphism of the normal subgroup $K$, so $P$ is normal in $G$. Its order $q$ is odd, so $P \cap Z(G)$, whose order divides both $q$ and $2$, is trivial.
+
+  *Step 4: $G/Z(G) \cong S_3$ and $|Z(G)| = 3$, so $|G| = 18$.* Let $K$ be the preimage of the subgroup of order $3$ of $G/Z(G)$. Then $K$ is normal, contains $Z(G)$, and has order $9$, so it is abelian ([[grp.pgroups.order-p-squared]]). By Cauchy's theorem $G$ has an element $t$ of order $2$, and $t \notin K$ because $|K|$ is odd. Let $\alpha(k) = t k t$ for $k \in K$; since $t = t^{-1}$ and $K$ is normal, $\alpha$ is an automorphism of $K$ with $\alpha^2 = \mathrm{id}$. Put
+
+  $$I = \lbrace k \in K : \alpha(k) = k^{-1} \rbrace .$$
+
+  - $I$ is a subgroup: $K$ is abelian, so $\alpha(kl) = \alpha(k)\alpha(l) = k^{-1} l^{-1} = (kl)^{-1}$ for $k, l \in I$, and $e \in I$, and $I$ is closed under inverses.
+  - $I \cap Z(G) = \lbrace e \rbrace$: an element $z$ of $Z(G)$ has $\alpha(z) = z$, so if also $\alpha(z) = z^{-1}$ then $z^2 = e$, and $z = e$ because $|Z(G)| = 3$ is odd.
+  - $I \ne \lbrace e \rbrace$: choose $k \in K$ outside $Z(G)$. The image of $t$ in $G/Z(G) \cong S_3$ lies outside the subgroup of order $3$, so it acts on that subgroup by inversion; hence $\alpha(k) Z(G) = k^{-1} Z(G)$. Put $m = k^{-1} \alpha(k)$. Then $\alpha(m) = \alpha(k)^{-1} k = m^{-1}$, using $\alpha^2 = \mathrm{id}$ and that $K$ is abelian, so $m \in I$. And $m Z(G) = k^{-2} Z(G)$, which is not the identity of $G/Z(G)$ because $k Z(G)$ has order $3$. So $m \ne e$.
+  - $I$ is normal in $G$: $G = K \cup Kt$ since $[G : K] = 2$. Elements of $K$ commute with $I$, because $K$ is abelian, and conjugation by $t$ maps $I$ into $I$: for $k \in I$, $\alpha(\alpha(k)) = k = (k^{-1})^{-1} = \alpha(k)^{-1}$, so $\alpha(k) \in I$.
+
+  So $I$ is a non-trivial normal subgroup of $G$ meeting $Z(G)$ only in $e$. This case occurs: in $C_3 \times S_3$ the centre is $C_3 \times \lbrace e \rbrace$, the quotient by it is $S_3$, and $I = \lbrace e \rbrace \times A_3$.
+
+  All cases contradict the hypothesis, so $|G| \ge 24$. Since $SL_2(\mathbb{F}_3)$ has order $24$ and is a witness ([[grp.nilpotent.false-normal-meets-centre-converse]]), $24$ is the least possible order. $\blacksquare$
+source:
+  path: lessons/groups/nilpotent/02-nilpotent-groups.md
+  first: 856
+  last: 888
+solves: x.grp.nilpotent.nilpotent-groups.16
+techniques:
+- atom: tech.pass-through-a-characteristic-subgroup
+  citation: '[[tech.pass-through-a-characteristic-subgroup]] in Step 3.'
+references:
+- grp.classification.order-12
+- grp.cosets.product-formula
+- grp.nilpotent.central-quotient-criterion
+- grp.nilpotent.false-normal-meets-centre-converse
+- grp.pgroups.coprime-automorphism-faithful-on-frattini-quotient
+- grp.pgroups.order-p-squared
+- grp.sylow.order-pq
+- tech.pass-through-a-characteristic-subgroup
+annotations:
+  packaging:
+  - Contradiction, by cases on $G/Z(G)$.
+  technique_note:
+  - '[[tech.pass-through-a-characteristic-subgroup]] in Step 3.'
+  related_uses:
+  - Taking the only subgroup of a given order inside a normal subgroup is how normal subgroups are found
+    in [[grp.sylow.order-pq]] and [[grp.classification.order-12]]. Splitting an abelian group of odd order
+    under an automorphism of order $2$, into the elements it fixes and the elements it inverts, is a first
+    case of automorphisms of coprime order acting on a group; compare [[grp.pgroups.coprime-automorphism-faithful-on-frattini-quotient]].

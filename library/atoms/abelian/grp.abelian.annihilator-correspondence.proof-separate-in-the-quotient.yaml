@@ -1,0 +1,37 @@
+id: grp.abelian.annihilator-correspondence.proof-separate-in-the-quotient
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **Proof B of part 3: separate points in the quotient.**
+
+  *Idea.* An element outside $H$ is not the identity in $G/H$, so a character of $G/H$ sees it; pulled back to $G$, that character lies in $H^\perp$ and is not $1$ at the element.
+
+  Let $g \in G$ with $g \notin H$. Then $gH \ne H$ in the finite abelian group $G/H$, so by part 4 of [[grp.abelian.character-extension]] applied to $G/H$, some $\lambda \in \widehat{G/H}$ has $\lambda(gH) \ne 1$. Then $\chi = \lambda \circ q$ is a character of $G$, trivial on $H$, with $\chi(g) \ne 1$. So $g \notin (H^\perp)_\perp$. This shows $(H^\perp)_\perp \subseteq H$, and the reverse inclusion holds because every element of $H^\perp$ is $1$ on $H$.
+
+  For $X \le \widehat{G}$, apply what was just proved to the finite abelian group $\widehat{G}$ and its subgroup $X$: $X$ is the set of $\chi \in \widehat{G}$ on which every element of the annihilator of $X$ in $\widehat{\widehat{G}}$ takes the value $1$. By [[grp.abelian.double-dual]], those elements are the $\mathrm{ev}_g$ with $g \in X_\perp$ (as in Proof A). So $X = \lbrace \chi : \chi(g) = 1 \text{ for all } g \in X_\perp \rbrace = (X_\perp)^\perp$. $\blacksquare$
+source:
+  path: lessons/groups/abelian/08-characters.md
+  first: 492
+  last: 505
+cited_uses:
+- atom: grp.abelian.character-extension
+  citation: '[[grp.abelian.character-extension]] (part 4, for the quotient $G/H$ and, in the second paragraph,
+    for the quotient $\widehat{G}/X$), [[grp.abelian.double-dual]], [[grp.homs.quotient-universal-property]].'
+- atom: grp.abelian.double-dual
+  citation: '[[grp.abelian.character-extension]] (part 4, for the quotient $G/H$ and, in the second paragraph,
+    for the quotient $\widehat{G}/X$), [[grp.abelian.double-dual]], [[grp.homs.quotient-universal-property]].'
+- atom: grp.homs.quotient-universal-property
+  citation: '[[grp.abelian.character-extension]] (part 4, for the quotient $G/H$ and, in the second paragraph,
+    for the quotient $\widehat{G}/X$), [[grp.abelian.double-dual]], [[grp.homs.quotient-universal-property]].'
+legacy_target: grp.abelian.annihilator-correspondence
+references:
+- grp.abelian.character-extension
+- grp.abelian.double-dual
+- grp.homs.quotient-universal-property
+annotations:
+  uses_note:
+  - '[[grp.abelian.character-extension]] (part 4, for the quotient $G/H$ and, in the second paragraph,
+    for the quotient $\widehat{G}/X$), [[grp.abelian.double-dual]], [[grp.homs.quotient-universal-property]].'
+  packaging:
+  - 'Contrapositive: an element outside $H$ is shown to lie outside $(H^\perp)_\perp$.'

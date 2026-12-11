@@ -1,0 +1,39 @@
+id: x.grp.free.free-products.02.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  **Answer.** (a) $3$. (b) $3$. (c) infinite. (d) $2$. (e) $2$. (f) infinite. (g) $2$. (h) infinite.
+
+  In each case conjugate by the first term until the sequence is cyclically reduced; the order does not change under conjugation. By [[grp.free.torsion-in-free-products]], a cyclically reduced sequence of length at least $2$ has infinite order, and one of length $1$ has the order of its term in its factor.
+
+  (a) $a^{-1} \cdot [a, b, a] \cdot a = [b]$, of order $3$.
+
+  (b) $b^{-1} \cdot [b, a, b, a, b^2] \cdot b = [a, b, a, b^2 b] = [a, b, a]$, since $b^2 b = e$; then (a) gives order $3$. So the element is $(ba)\, b\, (ba)^{-1}$.
+
+  (c) $b^{-1} \cdot [b, a, b^2, a, b] \cdot b = [a, b^2, a, b \cdot b] = [a, b^2, a, b^2]$: here the ends combine into $b^2$ and do not cancel. The result has length $4$ and is cyclically reduced, so the order is infinite.
+
+  (d) Conjugating by $b^2$: $[a, b, a, b^2, a, b \cdot b^2] = [a, b, a, b^2, a]$; by $a$: $[b, a, b^2]$; by $b$: $[a]$. Order $2$.
+
+  (e) The word is $v\,s\,v^{-1}$ with $v = st$, a conjugate of $s$: order $2$. (f) Even length, so cyclically reduced of length $4$: infinite order; it is $(st)^2$.
+
+  (g) $x^2\, c\, x^{-2}$ is a conjugate of $c$: order $2$. (h) $x^{-2} \cdot [x^2, c, x^{-1}] \cdot x^2 = [c, x^{-1} x^2] = [c, x]$, cyclically reduced of length $2$: infinite order.
+source:
+  path: lessons/groups/free/11-free-products.md
+  first: 609
+  last: 640
+solves: x.grp.free.free-products.02
+techniques:
+- atom: tech.cyclically-reduce-first
+  citation: '[[tech.cyclically-reduce-first]].'
+references:
+- grp.free.conjugacy-in-free-groups
+- grp.free.free-groups-torsion-free
+- grp.free.torsion-in-free-products
+- tech.cyclically-reduce-first
+annotations:
+  technique_note:
+  - '[[tech.cyclically-reduce-first]].'
+  related_uses:
+  - Orders of elements of a free group are settled the same way in [[grp.free.free-groups-torsion-free]],
+    where every non-identity element has infinite order; deciding conjugacy by cyclic reduction is [[grp.free.conjugacy-in-free-groups]].

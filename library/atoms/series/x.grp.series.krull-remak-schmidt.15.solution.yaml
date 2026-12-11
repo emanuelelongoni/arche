@@ -1,0 +1,33 @@
+id: x.grp.series.krull-remak-schmidt.15.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Order.** C, E, A, F, D. Lines B and G do not belong: each assumes a part of the conclusion, which is reached only in D.
+
+  The order is forced. E uses the element $h$ introduced in C, and A uses the membership found in E. F refers to the product found in A, and D to the decomposition found in F.
+
+  This is Steps 1 to 5 of the proof of part 1 (c) of [[grp.series.exchange-property]], with $\alpha$ the restriction of $p_j$ to $H$ and $\beta$ the restriction of $\pi$ to $K_j$. In general terms: if $\beta \circ \alpha$ is an automorphism, then $\alpha \circ (\beta\circ\alpha)^{-1} \circ \beta$ is an idempotent endomorphism of $K$ with image $\alpha(H)$ and kernel $\ker \beta$.
+source:
+  path: lessons/groups/series/13-krull-remak-schmidt.md
+  first: 1070
+  last: 1095
+solves: x.grp.series.krull-remak-schmidt.15
+techniques:
+- atom: tech.recognise-a-product-from-inside
+  citation: '[[tech.recognise-a-product-from-inside]]: $K$ is shown to be the direct product of $\alpha(H)$
+    and $\ker \beta$ by product, intersection and normality.'
+references:
+- grp.products.split-iff-section
+- grp.series.direct-factors-and-idempotents
+- grp.series.exchange-property
+- grp.series.fitting-lemma.proof-stabilise-then-split
+- tech.recognise-a-product-from-inside
+annotations:
+  technique_note:
+  - '[[tech.recognise-a-product-from-inside]]: $K$ is shown to be the direct product of $\alpha(H)$ and
+    $\ker \beta$ by product, intersection and normality.'
+  related_uses:
+  - '[[grp.series.direct-factors-and-idempotents]], part 2; [[grp.products.split-iff-section]], where
+    a one-sided inverse of a homomorphism splits a group in the same way; [[grp.series.fitting-lemma.proof-stabilise-then-split]],
+    whose splitting step has the same shape.'

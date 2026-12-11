@@ -1,0 +1,49 @@
+id: grp.extensions.normal-p-complement.proof-orders-in-the-quotient
+kind: proof
+cluster: extensions
+status: draft
+body: |-
+  **Proof of the proposition on normal $p$-complements.**
+
+  *Idea.* The orders $|K| = m$ and $|P| = p^a$ are coprime, which settles the intersection and the product; and an element of order prime to $p$ has an image of order prime to $p$ in the $p$-group $G/K$, so the image is trivial.
+
+  Let $|G| = p^a m$ with $p \nmid m$, let $K$ be a normal $p$-complement and $P$ a Sylow $p$-subgroup. First, $|K| = m$: $|K|$ divides $p^a m$ by Lagrange's theorem ([[grp.cosets.lagrange]]) and is prime to $p$, so it divides $m$; and $|G/K| = p^a m / |K|$ is a power of $p$, so $m$ divides $|K|$. Also $|P| = p^a$ ([[grp.sylow.sylow-theorems]]).
+
+  1. $K \cap P$ is a subgroup of both $K$ and $P$, so its order divides $m$ and $p^a$, which are coprime; hence $K \cap P = \lbrace e \rbrace$. By the product formula ([[grp.cosets.product-formula]]), $|KP| = |K||P|/|K \cap P| = mp^a = |G|$, so $KP = G$. A normal subgroup and a subgroup that meet only in $e$ and have product $G$ make $G$ an internal semidirect product ([[grp.products.semidirect-product]]). By the second isomorphism theorem ([[grp.homs.second-isomorphism]]), $G/K = PK/K \cong P/(P \cap K) = P$.
+
+  2. If $g \in K$, the order of $g$ divides $|K| = m$, so it is prime to $p$. Conversely let $g$ have order $k$ prime to $p$. In $G/K$ we have $(gK)^k = g^k K = K$, so the order of $gK$ divides $k$; it also divides $|G/K| = p^a$ by Lagrange's theorem. Hence it is $1$, and $g \in K$. So $K$ is the set of $p'$-elements. If $K_1$ and $K_2$ are normal $p$-complements, both equal that set, so $K_1 = K_2$. An automorphism of $G$ preserves the order of each element, so it maps the set of $p'$-elements onto itself.
+
+  3. If $p \nmid |G|$ then $a = 0$, $m = |G|$ and $K = G$; and $G$ itself is normal of order $m$. If $G$ is a $p$-group then $m = 1$ and $K = \lbrace e \rbrace$, which is normal of order $1$. $\blacksquare$
+source:
+  path: lessons/groups/extensions/08-burnside-normal-complement.md
+  first: 200
+  last: 216
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.cosets.lagrange]], [[grp.cosets.product-formula]], [[grp.products.semidirect-product]],
+    [[grp.homs.second-isomorphism]], [[grp.sylow.sylow-theorems]].'
+- atom: grp.cosets.product-formula
+  citation: '[[grp.cosets.lagrange]], [[grp.cosets.product-formula]], [[grp.products.semidirect-product]],
+    [[grp.homs.second-isomorphism]], [[grp.sylow.sylow-theorems]].'
+- atom: grp.homs.second-isomorphism
+  citation: '[[grp.cosets.lagrange]], [[grp.cosets.product-formula]], [[grp.products.semidirect-product]],
+    [[grp.homs.second-isomorphism]], [[grp.sylow.sylow-theorems]].'
+- atom: grp.products.semidirect-product
+  citation: '[[grp.cosets.lagrange]], [[grp.cosets.product-formula]], [[grp.products.semidirect-product]],
+    [[grp.homs.second-isomorphism]], [[grp.sylow.sylow-theorems]].'
+- atom: grp.sylow.sylow-theorems
+  citation: '[[grp.cosets.lagrange]], [[grp.cosets.product-formula]], [[grp.products.semidirect-product]],
+    [[grp.homs.second-isomorphism]], [[grp.sylow.sylow-theorems]].'
+legacy_target: grp.extensions.normal-p-complement
+references:
+- grp.cosets.lagrange
+- grp.cosets.product-formula
+- grp.homs.second-isomorphism
+- grp.products.semidirect-product
+- grp.sylow.sylow-theorems
+annotations:
+  uses_note:
+  - '[[grp.cosets.lagrange]], [[grp.cosets.product-formula]], [[grp.products.semidirect-product]], [[grp.homs.second-isomorphism]],
+    [[grp.sylow.sylow-theorems]].'
+  packaging:
+  - Direct.

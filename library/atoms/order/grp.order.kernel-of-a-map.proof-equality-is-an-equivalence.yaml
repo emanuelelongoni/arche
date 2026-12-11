@@ -1,0 +1,32 @@
+id: grp.order.kernel-of-a-map.proof-equality-is-an-equivalence
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof of the proposition on kernels.**
+
+  *Idea.* The three axioms for the kernel are the three properties of equality in $Y$, pulled back along $f$.
+
+  *Statement 1.* $f(x) = f(x)$, so $x \equiv_f x$. If $f(x) = f(y)$ then $f(y) = f(x)$. If $f(x) = f(y)$ and $f(y) = f(z)$ then $f(x) = f(z)$.
+
+  *Statement 2.* The class of $x$ is $\lbrace y : f(x) = f(y) \rbrace$, which is the fibre $f^{-1}(f(x))$ by the definition of a fibre. A fibre $f^{-1}(b)$ that is non-empty contains some $x$, so $b = f(x)$ and the fibre is the class of $x$. Every class is a fibre containing its own element, so it is non-empty.
+
+  *Statement 3.* For $x, y \in X$ we have $\pi(x) = \pi(y)$ exactly when $[x] = [y]$, and by [[grp.order.classes-equal-or-disjoint]] that holds exactly when $x \sim y$. So the kernel of $\pi$ is $\sim$. $\blacksquare$
+source:
+  path: lessons/groups/order/02-equivalence-and-partition.md
+  first: 230
+  last: 243
+cited_uses:
+- atom: grp.order.classes-equal-or-disjoint
+  citation: '[[grp.order.equivalence-relation]], and for statement 3 [[grp.order.classes-equal-or-disjoint]].'
+- atom: grp.order.equivalence-relation
+  citation: '[[grp.order.equivalence-relation]], and for statement 3 [[grp.order.classes-equal-or-disjoint]].'
+legacy_target: grp.order.kernel-of-a-map
+references:
+- grp.order.classes-equal-or-disjoint
+- grp.order.equivalence-relation
+annotations:
+  uses_note:
+  - '[[grp.order.equivalence-relation]], and for statement 3 [[grp.order.classes-equal-or-disjoint]].'
+  packaging:
+  - Direct.

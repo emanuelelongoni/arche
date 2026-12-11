@@ -1,0 +1,36 @@
+id: x.grp.solvable.supersolvable-groups.03.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  **Answer.** (a) True. (b) True. (c) False.
+
+  (a) If $p = q$, the group has order $p^2$ and is supersolvable ([[grp.solvable.p-groups-supersolvable]]). Let $p < q$ and let $n_q$ be the number of Sylow $q$-subgroups. Then $n_q \equiv 1 \pmod q$ and $n_q$ divides $p$ ([[grp.sylow.counting]]); the divisors of $p$ are $1$ and $p$, and since $2 \le p < q$ the number $p$ is not $1$ modulo $q$; so $n_q = 1$. The Sylow $q$-subgroup $Q$ is normal and cyclic of order $q$, and $G/Q$ has order $p$, so it is cyclic. $G > Q > 1$ is a normal series with cyclic factors.
+
+  (b) Let $S$ be the normal cyclic Sylow subgroup. Then $G/S$ has order $q$ or $p^2$. A group of order $q$ is cyclic, and a group of order $p^2$ is supersolvable; so $G/S$ is supersolvable, $S$ is cyclic and normal, and $G$ is supersolvable by part 4 of [[grp.solvable.supersolvable-closure]].
+
+  (c) $A_4$, with $p = 2$ and $q = 3$: its Sylow $2$-subgroup $V_4$ is normal, and $A_4$ is not supersolvable ([[grp.solvable.eg-a4-not-supersolvable]]). The normal Sylow subgroup $V_4$ is not cyclic, which is exactly what (b) required. An aside, not used in the answer: every group of order $p^2 q$ has a normal Sylow subgroup ([[grp.sylow.order-p2q]]), so (c) says the same as "every group of order $p^2q$ is supersolvable".
+source:
+  path: lessons/groups/solvable/09-supersolvable-groups.md
+  first: 594
+  last: 617
+solves: x.grp.solvable.supersolvable-groups.03
+techniques:
+- atom: tech.narrow-the-sylow-count
+  citation: '[[tech.narrow-the-sylow-count]].'
+references:
+- grp.solvable.eg-a4-not-supersolvable
+- grp.solvable.false-supersolvable-closed-under-extensions
+- grp.solvable.p-groups-supersolvable
+- grp.solvable.supersolvable-closure
+- grp.sylow.counting
+- grp.sylow.order-p2q
+- grp.sylow.order-pq
+- tech.narrow-the-sylow-count
+annotations:
+  technique_note:
+  - '[[tech.narrow-the-sylow-count]].'
+  related_uses:
+  - The count $n_q = 1$ in (a) is the first step of [[grp.sylow.order-pq]], and of Proof A of the tower
+    theorem in the form "a subgroup of index the smallest prime is normal". The role of "cyclic" in (b)
+    is the role it plays in part 4 of the closure theorem against [[grp.solvable.false-supersolvable-closed-under-extensions]].

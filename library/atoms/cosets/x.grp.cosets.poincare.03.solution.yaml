@@ -1,0 +1,28 @@
+id: x.grp.cosets.poincare.03.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** (a) $2$, $2$, $2$; $4$, $4$, $4$; and $4$. (b) For each of the three intersections of two subgroups, and not for the intersection of all three ($4 < 8$). (c) $L$.
+
+  (a) Each of $H$, $K$, $L$ is defined by the parity of one integer-valued expression ($x$, $y$, $x + y$) that respects addition and takes an odd value somewhere (at $(1, 0)$, $(0, 1)$, $(1, 0)$ respectively), so it has two cosets: the elements where the expression is even and those where it is odd. Let $E = \lbrace (x, y) : x, y \text{ both even} \rbrace$. Then $H \cap K = E$ by definition; $H \cap L = E$, because if $x$ and $x + y$ are even then so is $y$; and $K \cap L = E$ in the same way. The cosets of $E$ are determined by the parities of $x$ and $y$, so there are four: $E$, $(1, 0) + E$, $(0, 1) + E$, $(1, 1) + E$. Finally $H \cap K \cap L = E \cap L = E$, since $E \subseteq L$; its index is $4$.
+
+  (b) Each pairwise intersection has index $4 = 2 \times 2$; the triple intersection has index $4 < 2 \times 2 \times 2$.
+
+  (c) $E \subseteq L$, so $E + L = L$, which is not $G$: it does not contain $(1, 0)$.
+
+  By the equality criterion, each pairwise sum is all of $G$; for example $(1, 0) = (1, 1) + (0, -1)$ with $(1, 1) \in L$ and $(0, -1) \in H$. So all three pairwise sums are $G$, and still the bound for three subgroups is not attained. Part (c) shows where the obstruction lies.
+source:
+  path: lessons/groups/cosets/05-poincare.md
+  first: 459
+  last: 486
+solves: x.grp.cosets.poincare.03
+techniques: []
+references: []
+annotations:
+  technique_note:
+  - None from the registry. The cosets are listed by parities, and the comparison in (b) is read off from
+    the indices.
+  related_uses:
+  - The same three subgroups, reduced modulo $E$, are the three subgroups of order $2$ in $V_4$ (Exercise
+    13); the criterion that (c) tests is proved in Exercise 11.

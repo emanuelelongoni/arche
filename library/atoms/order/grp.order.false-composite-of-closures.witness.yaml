@@ -1,0 +1,14 @@
+id: grp.order.false-composite-of-closures.witness
+kind: witness
+cluster: order
+status: draft
+body: |-
+  On the subsets of $S_3$ let $c_1(A) = \langle A \rangle$ and let $c_2(A) = \bigcup_{g} g A g^{-1}$, the union of the conjugates of $A$. Both are closure operators (for $c_2$: $e A e^{-1} = A$; it preserves inclusion; and a conjugate of a conjugate is a conjugate, by $h(gag^{-1})h^{-1} = (hg)a(hg)^{-1}$). The composite $c_1 \circ c_2$ is the normal closure, a closure operator. But $c_2 \circ c_1$ sends $\lbrace (1\,2) \rbrace$ to $c_2(\langle (1\,2) \rangle) = \lbrace e, (1\,2), (1\,3), (2\,3) \rbrace$, and applying $c_2 \circ c_1$ again gives $c_2(S_3) = S_3$. So $c_2 \circ c_1$ is not idempotent.
+
+  *Where the argument fails.* (C3) for $c_2 \circ c_1$ holds exactly when $c_2$ leaves $c_1$-closed sets $c_1$-closed, that is, when $c_1(c_2(c_1(A))) = c_2(c_1(A))$ for every $A$ (the sets $c_1(A)$ are the $c_1$-closed sets). If this holds, $c_1$ does nothing to $c_2(c_1(A))$, so $c_2 c_1 c_2 c_1(A) = c_2 c_2 c_1(A) = c_2 c_1(A)$ by (C3) for $c_2$. Conversely, if $c_2 \circ c_1$ satisfies (C3), then (C1) for $c_1$ and for $c_2$ gives $c_2 c_1(A) \subseteq c_1 c_2 c_1(A) \subseteq c_2 c_1 c_2 c_1(A) = c_2 c_1(A)$, so equality holds throughout. With the roles exchanged, $c_1 \circ c_2$ works because generating a subgroup from a set closed under conjugation gives a set closed under conjugation. But $c_2 \circ c_1$ fails because taking the conjugates of a subgroup need not give a subgroup: $c_2(\langle (1\,2) \rangle)$ above has four elements. Note that here $c_1$ does leave $c_2$-closed sets $c_2$-closed, so that condition is not the one that decides $c_2 \circ c_1$.
+source:
+  path: lessons/groups/order/10-closure-operator.md
+  first: 547
+  last: 555
+refutes: grp.order.false-composite-of-closures
+references: []

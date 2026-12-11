@@ -1,0 +1,73 @@
+id: grp.sylow.order-30.proof-count-then-cyclic-15
+kind: proof
+cluster: sylow
+status: draft
+body: |-
+  **Proof A of the theorem on order $30$: count, then use the cyclic subgroup of order $15$.**
+
+  *Idea.* Counting makes one of $P_3$, $P_5$ normal; their product has order $15$, so it is cyclic and of index $2$; in a cyclic group each subgroup is the only one of its order, which makes it characteristic, and so normal in $G$.
+
+  By Case 2 of the opening pair, $n_3 = 1$ or $n_5 = 1$. Let $N$ be the normal one of the two and $M$ a Sylow subgroup for the other prime; $N \cap M = \lbrace e \rbrace$ since $3$ and $5$ are coprime. So $H = NM$ is a subgroup ([[grp.cosets.product-is-subgroup]]) of order $15$ ([[grp.cosets.product-formula]]). It has index $2$, so it is normal ([[grp.cosets.index-two-normal]]). Since $3 \nmid 5 - 1$, every group of order $15$ is cyclic ([[grp.sylow.order-pq]]), so $H$ is cyclic.
+
+  A cyclic group has exactly one subgroup of each order dividing its order ([[grp.foundations.subgroups-of-cyclic]]). Let $H_3$ and $H_5$ be the subgroups of $H$ of orders $3$ and $5$. An automorphism of $H$ carries $H_3$ to a subgroup of $H$ of order $3$, which can only be $H_3$; so $H_3$ is characteristic in $H$, and since $H$ is normal in $G$, $H_3$ is normal in $G$ ([[grp.homs.characteristic-subgroup]]). It has order $3$, so it is a Sylow $3$-subgroup of $G$, and $n_3 = 1$. In the same way $n_5 = 1$. So $H = P_3 P_5$.
+
+  A subgroup of index $2$ contains every element of odd order ([[grp.cosets.index-two-contains-squares]]), so $H$ contains every element of $G$ of odd order. $\blacksquare$
+
+
+  The same argument appears as the witness of [[grp.sylow.false-unforced-means-not-normal]], where the conjugates of $P_5$ are placed inside the cyclic subgroup directly, and [[grp.sylow.false-every-allowed-count-occurs]] reaches $n_5 \ne 6$ by enlarging a normaliser instead. It is also the case $(p, q, r) = (2, 3, 5)$ of Proof A for order $pqr$ followed by one more step.
+source:
+  path: lessons/groups/sylow/08-counting-elements.md
+  first: 338
+  last: 353
+cited_uses:
+- atom: grp.cosets.index-two-contains-squares
+  citation: '[[grp.sylow.elements-of-order-p]] (in the opening pair), [[grp.cosets.product-is-subgroup]],
+    [[grp.cosets.product-formula]], [[grp.cosets.index-two-normal]], [[grp.sylow.order-pq]], [[grp.foundations.subgroups-of-cyclic]],
+    [[grp.homs.characteristic-subgroup]], [[grp.cosets.index-two-contains-squares]].'
+- atom: grp.cosets.index-two-normal
+  citation: '[[grp.sylow.elements-of-order-p]] (in the opening pair), [[grp.cosets.product-is-subgroup]],
+    [[grp.cosets.product-formula]], [[grp.cosets.index-two-normal]], [[grp.sylow.order-pq]], [[grp.foundations.subgroups-of-cyclic]],
+    [[grp.homs.characteristic-subgroup]], [[grp.cosets.index-two-contains-squares]].'
+- atom: grp.cosets.product-formula
+  citation: '[[grp.sylow.elements-of-order-p]] (in the opening pair), [[grp.cosets.product-is-subgroup]],
+    [[grp.cosets.product-formula]], [[grp.cosets.index-two-normal]], [[grp.sylow.order-pq]], [[grp.foundations.subgroups-of-cyclic]],
+    [[grp.homs.characteristic-subgroup]], [[grp.cosets.index-two-contains-squares]].'
+- atom: grp.cosets.product-is-subgroup
+  citation: '[[grp.sylow.elements-of-order-p]] (in the opening pair), [[grp.cosets.product-is-subgroup]],
+    [[grp.cosets.product-formula]], [[grp.cosets.index-two-normal]], [[grp.sylow.order-pq]], [[grp.foundations.subgroups-of-cyclic]],
+    [[grp.homs.characteristic-subgroup]], [[grp.cosets.index-two-contains-squares]].'
+- atom: grp.foundations.subgroups-of-cyclic
+  citation: '[[grp.sylow.elements-of-order-p]] (in the opening pair), [[grp.cosets.product-is-subgroup]],
+    [[grp.cosets.product-formula]], [[grp.cosets.index-two-normal]], [[grp.sylow.order-pq]], [[grp.foundations.subgroups-of-cyclic]],
+    [[grp.homs.characteristic-subgroup]], [[grp.cosets.index-two-contains-squares]].'
+- atom: grp.homs.characteristic-subgroup
+  citation: '[[grp.sylow.elements-of-order-p]] (in the opening pair), [[grp.cosets.product-is-subgroup]],
+    [[grp.cosets.product-formula]], [[grp.cosets.index-two-normal]], [[grp.sylow.order-pq]], [[grp.foundations.subgroups-of-cyclic]],
+    [[grp.homs.characteristic-subgroup]], [[grp.cosets.index-two-contains-squares]].'
+- atom: grp.sylow.elements-of-order-p
+  citation: '[[grp.sylow.elements-of-order-p]] (in the opening pair), [[grp.cosets.product-is-subgroup]],
+    [[grp.cosets.product-formula]], [[grp.cosets.index-two-normal]], [[grp.sylow.order-pq]], [[grp.foundations.subgroups-of-cyclic]],
+    [[grp.homs.characteristic-subgroup]], [[grp.cosets.index-two-contains-squares]].'
+- atom: grp.sylow.order-pq
+  citation: '[[grp.sylow.elements-of-order-p]] (in the opening pair), [[grp.cosets.product-is-subgroup]],
+    [[grp.cosets.product-formula]], [[grp.cosets.index-two-normal]], [[grp.sylow.order-pq]], [[grp.foundations.subgroups-of-cyclic]],
+    [[grp.homs.characteristic-subgroup]], [[grp.cosets.index-two-contains-squares]].'
+legacy_target: grp.sylow.order-30
+references:
+- grp.cosets.index-two-contains-squares
+- grp.cosets.index-two-normal
+- grp.cosets.product-formula
+- grp.cosets.product-is-subgroup
+- grp.foundations.subgroups-of-cyclic
+- grp.homs.characteristic-subgroup
+- grp.sylow.elements-of-order-p
+- grp.sylow.false-every-allowed-count-occurs
+- grp.sylow.false-unforced-means-not-normal
+- grp.sylow.order-pq
+annotations:
+  uses_note:
+  - '[[grp.sylow.elements-of-order-p]] (in the opening pair), [[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]],
+    [[grp.cosets.index-two-normal]], [[grp.sylow.order-pq]], [[grp.foundations.subgroups-of-cyclic]],
+    [[grp.homs.characteristic-subgroup]], [[grp.cosets.index-two-contains-squares]].'
+  packaging:
+  - Direct.

@@ -1,0 +1,73 @@
+id: grp.linear.point-stabiliser-structure.proof-read-off-the-first-column
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof: read off the first column, then multiply blocks.**
+
+  *Idea.* Fixing $\langle e_1 \rangle$ is a condition on the first column only. Everything else follows from the rule for multiplying two block matrices of this shape.
+
+  *Statement 1.* $g$ fixes $\langle e_1 \rangle$ exactly when $ge_1 = a e_1$ for some $a$, that is, when the first column of $g$ is $(a, 0, \dots, 0)$. Expanding the determinant along the first column gives $\det g = a \det A$, so such a matrix is invertible exactly when $a \ne 0$ and $A$ is invertible.
+
+  *Statement 2.* Block multiplication gives
+
+  $$\begin{pmatrix} a & u \\ 0 & A \end{pmatrix}\begin{pmatrix} a' & u' \\ 0 & A' \end{pmatrix} = \begin{pmatrix} aa' & au' + uA' \\ 0 & AA' \end{pmatrix}. \qquad (\ast)$$
+
+  So $g \mapsto (a, A)$ is a homomorphism to $F^\ast \times GL_{n-1}(F)$; it is surjective because the matrix with $u = 0$ and given $a$, $A$ lies in $P$. Its kernel is the set of matrices with $a = 1$ and $A = I$, which is $Q$. By $(\ast)$ with $a = 1$, $A' = I$: $q_u q_{u'} = q_{u + u'}$, and $u \mapsto q_u$ is a bijection onto $Q$, so it is an isomorphism from $(F^{n-1}, +)$. A kernel is a normal subgroup ([[grp.homs.kernel-normal]]) and $P/Q \cong F^\ast \times GL_{n-1}(F)$ by the first isomorphism theorem ([[grp.homs.first-isomorphism]]). The matrices of $P$ with $u = 0$ form a subgroup $L$ by $(\ast)$, $L \cap Q = \lbrace I \rbrace$, and by $(\ast)$ every element of $P$ is $q_{uA^{-1}}$ times the element of $L$ with the same $a$ and $A$; so $P = QL$ and $L$ is a complement ([[grp.products.complement]]).
+
+  *Statement 3.* By $(\ast)$ the inverse of $g$ has blocks $a^{-1}$, $-a^{-1}uA^{-1}$, $A^{-1}$. By $(\ast)$ again, $g q_w$ has blocks $a$, $aw + u$, $A$, and $g q_w g^{-1}$ has blocks $1$, $\ a(-a^{-1}uA^{-1}) + (aw + u)A^{-1} = awA^{-1}$, $\ I$.
+
+  *Statement 4.* For $v = (v_1, v')$, $q_u v = (v_1 + uv', v') = v + f(v)e_1$ with $f$ the form given by the row $(0, u)$; $f(e_1) = 0$, and $f \ne 0$ exactly when $u \ne 0$. So $q_u$, $u \ne 0$, is the transvection $t_{e_1, f}$, with direction $\langle e_1 \rangle$. Conversely a transvection with direction $\langle e_1 \rangle$ is $t_{ce_1, f}$ with $c \ne 0$ and $f$ a non-zero form vanishing at $e_1$ (the direction of a transvection is well defined by part 2 of [[grp.linear.transvection-properties]]); it sends $v$ to $v + cf(v)e_1$, and $cf$ is the row $(0, u)$ for some $u \ne 0$, so it is $q_u$. Each $q_u$ is upper triangular with ones on the diagonal, so it has determinant $1$.
+
+  *Statement 5.* The stabiliser of $g \cdot \langle e_1 \rangle$ is $gPg^{-1}$ by [[grp.actions.stabilisers-conjugate]], and conjugation by $g$ is an isomorphism from $P$ to $gPg^{-1}$, so $gQg^{-1}$ is an abelian normal subgroup of it. By part 1 of [[grp.linear.conjugacy-of-transvections]], $g\,t_{e_1, f}\,g^{-1} = t_{ge_1,\, f \circ g^{-1}}$, a transvection with direction $x$. Conversely let $t_{w, h}$ have direction $x$, so $w = c\,ge_1$ with $c \ne 0$; then $g^{-1} t_{w,h}\, g = t_{g^{-1}w,\, h \circ g} = t_{ce_1,\, h \circ g}$ has direction $\langle e_1 \rangle$ and lies in $Q$ by statement 4. So $gQg^{-1}$ is the set consisting of $I$ and the transvections with direction $x$, a description in which $g$ does not appear.
+
+  *Statement 6.* There are $q - 1$ choices of $a$, $q^{n-1}$ of $u$ and $|GL_{n-1}(\mathbb{F}_q)|$ of $A$. $\blacksquare$
+source:
+  path: lessons/groups/linear/07-projective-space.md
+  first: 263
+  last: 286
+cited_uses:
+- atom: grp.actions.stabilisers-conjugate
+  citation: '[[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.products.complement]],
+    [[grp.linear.transvection]], [[grp.linear.transvection-properties]], [[grp.linear.conjugacy-of-transvections]],
+    [[grp.actions.stabilisers-conjugate]].'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.products.complement]],
+    [[grp.linear.transvection]], [[grp.linear.transvection-properties]], [[grp.linear.conjugacy-of-transvections]],
+    [[grp.actions.stabilisers-conjugate]].'
+- atom: grp.homs.kernel-normal
+  citation: '[[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.products.complement]],
+    [[grp.linear.transvection]], [[grp.linear.transvection-properties]], [[grp.linear.conjugacy-of-transvections]],
+    [[grp.actions.stabilisers-conjugate]].'
+- atom: grp.linear.conjugacy-of-transvections
+  citation: '[[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.products.complement]],
+    [[grp.linear.transvection]], [[grp.linear.transvection-properties]], [[grp.linear.conjugacy-of-transvections]],
+    [[grp.actions.stabilisers-conjugate]].'
+- atom: grp.linear.transvection
+  citation: '[[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.products.complement]],
+    [[grp.linear.transvection]], [[grp.linear.transvection-properties]], [[grp.linear.conjugacy-of-transvections]],
+    [[grp.actions.stabilisers-conjugate]].'
+- atom: grp.linear.transvection-properties
+  citation: '[[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.products.complement]],
+    [[grp.linear.transvection]], [[grp.linear.transvection-properties]], [[grp.linear.conjugacy-of-transvections]],
+    [[grp.actions.stabilisers-conjugate]].'
+- atom: grp.products.complement
+  citation: '[[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.products.complement]],
+    [[grp.linear.transvection]], [[grp.linear.transvection-properties]], [[grp.linear.conjugacy-of-transvections]],
+    [[grp.actions.stabilisers-conjugate]].'
+legacy_target: grp.linear.point-stabiliser-structure
+references:
+- grp.actions.stabilisers-conjugate
+- grp.homs.first-isomorphism
+- grp.homs.kernel-normal
+- grp.linear.conjugacy-of-transvections
+- grp.linear.transvection
+- grp.linear.transvection-properties
+- grp.products.complement
+annotations:
+  uses_note:
+  - '[[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.products.complement]], [[grp.linear.transvection]],
+    [[grp.linear.transvection-properties]], [[grp.linear.conjugacy-of-transvections]], [[grp.actions.stabilisers-conjugate]].'
+  packaging:
+  - Direct. Normality of $Q$ is shown by exhibiting it as a kernel; statement 3 shows it a second time
+    by a conjugation formula, which is the same computation $(\ast)$ and not a second idea.

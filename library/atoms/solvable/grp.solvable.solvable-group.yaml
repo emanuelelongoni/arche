@@ -1,0 +1,28 @@
+id: grp.solvable.solvable-group
+kind: definition
+cluster: solvable
+status: draft
+body: |-
+  **Definition (solvable group).** A *subnormal series with abelian factors*, or *abelian series* for short, of a group $G$ is a finite sequence of subgroups
+
+  $$G = G_0 \ge G_1 \ge \dots \ge G_n = 1$$
+
+  with $G_{i+1} \trianglelefteq G_i$ and $G_i/G_{i+1}$ abelian for each $i < n$ ([[grp.series.subnormal-subgroup]]); $n$ is its *length*. The group $G$ is *solvable* if it satisfies one, and so all, of the following, which [[grp.solvable.solvable-equivalent-definitions]] proves equivalent:
+
+  - **(a)** $G^{(n)} = 1$ for some $n \ge 0$; that is, $G$ has a derived length.
+  - **(b)** $G$ has an abelian series.
+
+  For a finite group $G$ there is a third formulation, equivalent to (a) and (b) for finite groups only:
+
+  - **(c)** $G$ has a composition series ([[grp.series.composition-series]]) all of whose factors have prime order.
+
+  Formulation (c) fails for every infinite group, since a composition series whose factors have prime orders $q_1, \dots, q_n$ makes $G$ finite, of order $q_1 \cdots q_n$ (Lagrange's theorem, one factor at a time). So it cannot serve as the definition in general: $\mathbb{Z}$ satisfies (a) and (b) and has no composition series at all ([[grp.solvable.false-solvable-has-composition-series]]).
+source:
+  path: lessons/groups/solvable/03-derived-series.md
+  first: 146
+  last: 161
+references:
+- grp.series.composition-series
+- grp.series.subnormal-subgroup
+- grp.solvable.false-solvable-has-composition-series
+- grp.solvable.solvable-equivalent-definitions

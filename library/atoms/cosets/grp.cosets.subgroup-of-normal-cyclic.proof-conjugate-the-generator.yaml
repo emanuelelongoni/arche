@@ -1,0 +1,38 @@
+id: grp.cosets.subgroup-of-normal-cyclic.proof-conjugate-the-generator
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof B: conjugation acts on $C$ as a power map.**
+
+  *Idea.* $g c g^{-1}$ lies in $C$, so it is a power $c^k$; then conjugation by $g$ raises every element of $C$ to the power $k$, and every subgroup of $C$ is closed under powers.
+
+  Write $C = \langle c \rangle$, let $H \le C$ and $g \in G$. Since $C \trianglelefteq G$, $g c g^{-1} \in C$, so $g c g^{-1} = c^k$ for some integer $k$. By [[grp.foundations.subgroups-of-cyclic]], $H = \langle c^d \rangle$ for some $d \ge 0$. For every integer $t$, part 3 of [[grp.cosets.conjugation-preserves-structure]] gives
+
+  $$g (c^d)^t g^{-1} = (g c g^{-1})^{dt} = c^{kdt} = (c^d)^{kt} \in H .$$
+
+  So $g H g^{-1} \subseteq H$ for every $g$, and $H \trianglelefteq G$ by condition 2 of [[grp.cosets.normal-subgroup]]. $\blacksquare$
+source:
+  path: lessons/groups/cosets/09-normal-calculus.md
+  first: 406
+  last: 421
+cited_uses:
+- atom: grp.cosets.conjugation-preserves-structure
+  citation: '[[grp.foundations.subgroups-of-cyclic]], [[grp.cosets.conjugation-preserves-structure]],
+    [[grp.cosets.normal-subgroup]].'
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.foundations.subgroups-of-cyclic]], [[grp.cosets.conjugation-preserves-structure]],
+    [[grp.cosets.normal-subgroup]].'
+- atom: grp.foundations.subgroups-of-cyclic
+  citation: '[[grp.foundations.subgroups-of-cyclic]], [[grp.cosets.conjugation-preserves-structure]],
+    [[grp.cosets.normal-subgroup]].'
+legacy_target: grp.cosets.subgroup-of-normal-cyclic
+references:
+- grp.cosets.conjugation-preserves-structure
+- grp.cosets.normal-subgroup
+- grp.foundations.subgroups-of-cyclic
+annotations:
+  uses_note:
+  - '[[grp.foundations.subgroups-of-cyclic]], [[grp.cosets.conjugation-preserves-structure]], [[grp.cosets.normal-subgroup]].'
+  packaging:
+  - Direct.

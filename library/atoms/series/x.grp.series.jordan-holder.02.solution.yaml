@@ -1,0 +1,36 @@
+id: x.grp.series.jordan-holder.02.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False.
+
+  (a) $MN$ is a normal subgroup containing $M$ ([[grp.cosets.normal-intersection-and-product]]), and it is not $M$, because $N \not\le M$. As $M$ is a maximal normal subgroup, $MN = G$. The second isomorphism theorem gives $G/M = MN/M \cong N/(N \cap M) = N/D$. This is simple, and $D$ is normal in $N$ (as $M \trianglelefteq G$), so $D$ is a maximal normal subgroup of $N$ ([[grp.homs.maximal-normal-subgroup]]).
+
+  (b) Take $N = G$: then $N \not\le M$, and $D = M$, which is not a maximal normal subgroup of itself. A less degenerate witness: $G = C_2 \times C_4$, $M = 1 \times C_4$ (of index $2$, so maximal normal), $N = C_2 \times 1$. Then $D = 1$, and $1$ is not a maximal normal subgroup of $M \cong C_4$, because $C_4$ is not simple. Statement 3 of the diamond lemma needs $N$ to be a maximal normal subgroup too, which makes $M/D \cong G/N$ simple.
+source:
+  path: lessons/groups/series/05-jordan-holder.md
+  first: 538
+  last: 558
+solves: x.grp.series.jordan-holder.02
+techniques:
+- atom: tech.drop-a-hypothesis
+  citation: '[[tech.slide-across-the-diamond]] in (a): pass from $N/(N \cap M)$ to $NM/M$. [[tech.drop-a-hypothesis]]
+    in (b): the diamond lemma with one of its two maximality hypotheses removed.'
+- atom: tech.slide-across-the-diamond
+  citation: '[[tech.slide-across-the-diamond]] in (a): pass from $N/(N \cap M)$ to $NM/M$. [[tech.drop-a-hypothesis]]
+    in (b): the diamond lemma with one of its two maximality hypotheses removed.'
+references:
+- grp.cosets.normal-intersection-and-product
+- grp.homs.maximal-normal-subgroup
+- grp.series.series-on-subgroups-and-quotients
+- grp.series.two-maximal-normal-subgroups
+- tech.drop-a-hypothesis
+- tech.slide-across-the-diamond
+annotations:
+  technique_note:
+  - '[[tech.slide-across-the-diamond]] in (a): pass from $N/(N \cap M)$ to $NM/M$. [[tech.drop-a-hypothesis]]
+    in (b): the diamond lemma with one of its two maximality hypotheses removed.'
+  related_uses:
+  - '[[grp.series.two-maximal-normal-subgroups]]; the same slide gives the factors of an induced series
+    in [[grp.series.series-on-subgroups-and-quotients]].'

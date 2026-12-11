@@ -1,0 +1,22 @@
+id: x.grp.nilpotent.normaliser-condition.13.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  **Answer.** Two things must be ruled out. *$Q$ is not infinite.* If $x$ had infinite order, $\langle x^2 \rangle$ would be a subgroup other than $1$ (as $x^2 \ne e$) and other than $Q$ (if $x = x^{2k}$ then $x^{2k-1} = e$ with $2k - 1 \ne 0$). *The order of $Q$ is prime.* If $|Q| = m$ had a divisor $d$ with $1 < d < m$, then $\langle x^d \rangle$ would have order $m/d$, so it would be neither $1$ nor $Q$.
+
+  Nothing here uses that $G$ is finite. Without the first point the argument would prove nothing for infinite $G$, where $G/M$ is not known in advance to be finite.
+source:
+  path: lessons/groups/nilpotent/05-normaliser-condition.md
+  first: 786
+  last: 803
+solves: x.grp.nilpotent.normaliser-condition.13
+techniques: []
+references:
+- grp.foundations.subgroups-of-cyclic
+annotations:
+  technique_note:
+  - None from the registry. The step reads off the subgroups of a cyclic group.
+  related_uses:
+  - The subgroups of a cyclic group are listed in [[grp.foundations.subgroups-of-cyclic]]. The same step
+    shows that a simple abelian group has prime order.

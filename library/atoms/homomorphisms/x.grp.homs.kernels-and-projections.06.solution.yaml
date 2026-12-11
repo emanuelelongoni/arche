@@ -1,0 +1,35 @@
+id: x.grp.homs.kernels-and-projections.06.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** False.
+
+  *Witness.* The sign $S_3 \to \lbrace 1, -1 \rbrace$ and $X = \lbrace e \rbrace$. Then $S_3 \setminus X$ contains $(1\,2\,3)$, of sign $1$, and $(1\,2)$, of sign $-1$, so $f(S_3 \setminus X) = \lbrace 1, -1 \rbrace$. But $T \setminus f(X) = \lbrace 1, -1 \rbrace \setminus \lbrace 1 \rbrace = \lbrace -1 \rbrace$.
+
+  *The two inclusions.* $f(S \setminus X) \subseteq T \setminus f(X)$ for every $X$ holds exactly when $f$ is injective. If $f$ is injective and $t = f(s)$ with $s \notin X$, then $t \ne f(x)$ for every $x \in X$, because $f(x) = f(s)$ would give $x = s$. If $f$ is not injective, say $f(s) = f(s')$ with $s \ne s'$, take $X = \lbrace s \rbrace$: then $f(s') \in f(S \setminus X)$ and $f(s') = f(s) \in f(X)$.
+
+  $T \setminus f(X) \subseteq f(S \setminus X)$ for every $X$ holds exactly when $f$ is surjective. If $f$ is surjective and $t \notin f(X)$, write $t = f(s)$; then $s \notin X$, so $t \in f(S \setminus X)$. If $f$ is not surjective, take $X = S$: the left side is $T \setminus f(S)$, which is not empty, and the right side is $f(\varnothing) = \varnothing$.
+
+  So the equality holds for every $X$ exactly when $f$ is a bijection. For preimages the corresponding rule $f^{-1}(T \setminus Y) = S \setminus f^{-1}(Y)$ holds for every map ([[grp.homs.image-preimage-set-rules]]).
+source:
+  path: lessons/groups/homomorphisms/04-kernels-and-projections.md
+  first: 493
+  last: 514
+solves: x.grp.homs.kernels-and-projections.06
+techniques:
+- atom: tech.dualise-the-statement
+  citation: '[[tech.dualise-the-statement]].'
+references:
+- grp.homs.false-image-of-intersection
+- grp.homs.first-isomorphism
+- grp.homs.image-preimage-set-rules
+- tech.dualise-the-statement
+annotations:
+  technique_note:
+  - '[[tech.dualise-the-statement]].'
+  related_uses:
+  - Mirroring a true rule about preimages into a statement about images, and testing it, is how [[grp.homs.false-image-of-intersection]]
+    arises. Injectivity and surjectivity playing complementary parts recurs in [[grp.homs.first-isomorphism]],
+    where the induced map on $G/\ker f$ is injective because the whole kernel is collapsed, and onto the
+    image by construction.

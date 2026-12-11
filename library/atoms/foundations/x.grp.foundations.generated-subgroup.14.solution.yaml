@@ -1,0 +1,38 @@
+id: x.grp.foundations.generated-subgroup.14.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answer.** $\mathbb{Z}/4$: $0$ and $2$. $\mathbb{Z}/6$: only $0$. $D_4$: $e$ and $r^2$.
+
+  The identity is always a non-generator, since $\langle X \cup \lbrace e \rbrace \rangle = \langle X \rangle$. To show that $x$ is *not* a non-generator, it is enough to give one set $X$ with $\langle X \cup \lbrace x \rbrace \rangle = G$ and $\langle X \rangle \ne G$.
+
+  *$\mathbb{Z}/4$.* For $x = 1$ or $3$ take $X = \varnothing$: each of $1, 3$ generates $\mathbb{Z}/4$ (the multiples of $3$ are $3, 2, 1, 0$), and $\langle \varnothing \rangle = \lbrace 0 \rbrace$. Now let $x = 2$ and suppose $\langle X \cup \lbrace 2 \rbrace \rangle = \mathbb{Z}/4$. The set $\lbrace 0, 2 \rbrace$ is a subgroup, so if $X$ contained only even residues, $\langle X \cup \lbrace 2 \rbrace \rangle$ would lie in it. So $X$ contains $1$ or $3$, either of which generates $\mathbb{Z}/4$, and $\langle X \rangle = \mathbb{Z}/4$.
+
+  *$\mathbb{Z}/6$.* For $x = 1, 5$ take $X = \varnothing$. For $x = 2$ or $4$ take $X = \lbrace 3 \rbrace$: $\langle 3 \rangle = \lbrace 0, 3 \rbrace$, while $\langle 3, 2 \rangle \ni 3 - 2 = 1$ and $\langle 3, 4 \rangle \ni 4 - 3 = 1$. For $x = 3$ take $X = \lbrace 2 \rbrace$: $\langle 2 \rangle = \lbrace 0, 2, 4 \rbrace$, while $\langle 2, 3 \rangle = \mathbb{Z}/6$.
+
+  *$D_4$.* For $x = r$ or $r^3$ take $X = \lbrace s \rbrace$: $\langle s \rangle = \lbrace e, s \rbrace$, while $\langle s, r \rangle = D_4$, and $\langle s, r^3 \rangle$ contains $(r^3)^3 = r^9 = r$. For a reflection $x = r^k s$ take $X = \lbrace r \rbrace$: $\langle r \rangle$ has four elements, while $\langle r, r^k s \rangle$ contains $r^{-k} \cdot r^k s = s$, so it is $D_4$.
+
+  It remains to show that $r^2$ is a non-generator. The reflections fall into two pairs, $A = \lbrace s, r^2 s \rbrace$ and $B = \lbrace rs, r^3 s \rbrace$. The sets $\lbrace e, r^2 \rbrace \cup A = \langle r^2, s \rangle$ (Exercise 1(c)) and $\lbrace e, r^2 \rbrace \cup B = \langle r^2, rs \rangle$ are subgroups of order $4$: the second because $rs = (1\,2)(3\,4)$ has order $2$ and commutes with $r^2 = (1\,3)(2\,4)$, so [[grp.foundations.generated-by-commuting]] applies. Suppose $\langle X \cup \lbrace r^2 \rbrace \rangle = D_4$.
+
+  - If $X$ contains $r$ or $r^3$, then $r^2 = r \cdot r = r^3 \cdot r^3$ lies in $\langle X \rangle$, so $\langle X \rangle$ contains $X \cup \lbrace r^2 \rbrace$ and equals $D_4$.
+  - Otherwise $X \subseteq \lbrace e, r^2 \rbrace \cup A \cup B$. If $X$ contained no element of $B$, then $X \cup \lbrace r^2 \rbrace$ would lie in the subgroup $\lbrace e, r^2 \rbrace \cup A$, which is not $D_4$; so $X$ contains some $y \in B$, and likewise some $x \in A$. Then $xy$ is $r$ or $r^3$ (the four products are $s \cdot rs = r^3$, $s \cdot r^3 s = r$, $r^2 s \cdot rs = r$, $r^2 s \cdot r^3 s = r^3$, using $s r^k s = r^{-k}$). So $(xy)^2 = r^2$ lies in $\langle X \rangle$, and again $\langle X \rangle = D_4$.
+source:
+  path: lessons/groups/foundations/08-generated-subgroup.md
+  first: 804
+  last: 830
+solves: x.grp.foundations.generated-subgroup.14
+techniques: []
+references:
+- grp.foundations.generated-by-commuting
+- grp.nilpotent.frattini-subgroup
+- lesson.grp.foundations.subgroup-lattice
+- tech.discard-non-generators
+annotations:
+  technique_note:
+  - None from the registry. The solution tests each element against small sets $X$, and for $r^2$ sorts
+    the possible $X$ by which subgroup of order $4$ could contain them.
+  related_uses:
+  - The non-generators of a finite group form its Frattini subgroup, the intersection of its maximal subgroups
+    ([[grp.nilpotent.frattini-subgroup]]); [[tech.discard-non-generators]] uses them; the maximal subgroups
+    themselves appear in [[lesson.grp.foundations.subgroup-lattice]].

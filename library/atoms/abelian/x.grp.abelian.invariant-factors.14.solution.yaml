@@ -1,0 +1,35 @@
+id: x.grp.abelian.invariant-factors.14.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  (a) For each prime $p$, let the $p$-power elementary divisors of $G$ be $p^{\lambda_{p,1}}, \dots, p^{\lambda_{p,m_p}}$ and those of $H$ be $p^{\mu_{p,1}}, \dots, p^{\mu_{p,l_p}}$, each in decreasing order. By [[grp.abelian.subgroup-and-quotient-types]], $l_p \le m_p$ and $\mu_{p,j} \le \lambda_{p,j}$ for $j \le l_p$; put $\mu_{p,j} = 0$ for $j > l_p$ and $\lambda_{p,j} = 0$ for $j > m_p$, so that $\mu_{p,j} \le \lambda_{p,j}$ for every $j$. By part 3 of [[grp.abelian.invariant-factors]], $s = \max_p l_p$ and $r = \max_p m_p$, so $s \le r$. And for $j \le s$,
+
+  $$e_{s+1-j} = \prod_p p^{\mu_{p,j}} \quad \text{divides} \quad \prod_p p^{\lambda_{p,j}} = d_{r+1-j} ,$$
+
+  since each exponent on the left is at most the one on the right. The theorem cited gives the same inequalities for $G/K$, and the same computation applies. $\blacksquare$
+
+  (b) No: $C_4 \times C_4$ has invariant factors $4, 4$, and $4$ does not divide the second largest invariant factor $2$ of $C_2 \times C_8$. A direct check: $C_4 \times C_4$ has $16$ solutions of $x^4 = e$, but $C_2 \times C_8$ has only $\gcd(4, 2) \gcd(4, 8) = 8$. Yes for the second: $3 \mid 6$ and $18 \mid 36$, and the subgroup is the product of the subgroup of order $3$ of $C_6$ and the subgroup of order $18$ of $C_{36}$.
+source:
+  path: lessons/groups/abelian/07-invariant-factors.md
+  first: 750
+  last: 772
+solves: x.grp.abelian.invariant-factors.14
+techniques:
+- atom: tech.argue-one-prime-at-a-time
+  citation: '[[tech.argue-one-prime-at-a-time]].'
+references:
+- grp.abelian.generators-and-invariant-factors
+- grp.abelian.invariant-factors
+- grp.abelian.subgroup-and-quotient-types
+- grp.abelian.subgroups-and-quotients-match
+- grp.abelian.subgroups-of-n-generated
+- tech.argue-one-prime-at-a-time
+annotations:
+  technique_note:
+  - '[[tech.argue-one-prime-at-a-time]].'
+  related_uses:
+  - The converse, that every chain dominated in this sense occurs as a subgroup and as a quotient, is
+    part 2 of [[grp.abelian.subgroup-and-quotient-types]]. The inequality $s \le r$ alone is [[grp.abelian.subgroups-of-n-generated]]
+    for finite groups, by [[grp.abelian.generators-and-invariant-factors]]. Duality matches subgroups
+    and quotients in [[grp.abelian.subgroups-and-quotients-match]].

@@ -1,0 +1,25 @@
+id: x.grp.cosets.product-of-subgroups.03.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** $(HK)^{-1} = K^{-1} H^{-1} = KH = HK$.
+
+  In words: the inverse of an element $hk$ is $k^{-1} h^{-1}$, which lies in $KH$ because $k^{-1} \in K$ and $h^{-1} \in H$; and $KH = HK$ by hypothesis. The first equality is rule 2 of [[grp.cosets.product-set]] and the second is rule 3, applied to $H$ and to $K$.
+source:
+  path: lessons/groups/cosets/04-product-of-subgroups.md
+  first: 450
+  last: 467
+solves: x.grp.cosets.product-of-subgroups.03
+techniques: []
+references:
+- grp.cosets.factorisation-criterion
+- grp.cosets.left-right-bijection
+- grp.cosets.product-set
+annotations:
+  technique_note:
+  - None from the registry. The step is the rule for inverting a product of subsets.
+  related_uses:
+  - The same identity $(HK)^{-1} = KH$ proves [[grp.cosets.factorisation-criterion]], and the rule $(gH)^{-1}
+    = H g^{-1}$ behind the bijection of [[grp.cosets.left-right-bijection]] is the same inversion rule
+    with one factor a single element.

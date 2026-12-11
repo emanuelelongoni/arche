@@ -1,0 +1,18 @@
+id: grp.series.eg-normal-and-subnormal-series-of-d4
+kind: example
+cluster: series
+status: draft
+body: |-
+  **Example (a normal series and a subnormal series of $D_4$ with the same factors).** Let $D_4$ be the group of the eight symmetries of a square with corners labelled $1, 2, 3, 4$ in order round the square, $r = (1\,2\,3\,4)$ the quarter turn and $s = (2\,4)$ the reflection in the diagonal through $1$ and $3$ ([[grp.zoo.d4]]).
+
+  - $D_4 \ge \langle r \rangle \ge \langle r^2 \rangle \ge 1$. The subgroup $\langle r \rangle$ has index $2$, so it is normal ([[grp.cosets.index-two-normal]]); $r^2$ commutes with $r$ and with $s$, so $\langle r^2 \rangle$ is normal in $D_4$. This is a normal series, with factors $C_2, C_2, C_2$.
+  - $D_4 \ge \langle s, r^2 \rangle \ge \langle s \rangle \ge 1$, where $\langle s, r^2 \rangle = \lbrace e, s, r^2, r^2 s \rbrace \cong V_4$. It has index $2$, so it is normal in $D_4$, and $\langle s \rangle$ is normal in it because it is abelian. This is a subnormal series, again with factors $C_2, C_2, C_2$. It is not a normal series: $r s r^{-1} = r^2 s$, which is not in $\langle s \rangle$.
+
+  The two series are equivalent, and only one of them is normal: whether a series is normal is not visible from its factors.
+source:
+  path: lessons/groups/series/02-series-and-refinements.md
+  first: 342
+  last: 349
+references:
+- grp.cosets.index-two-normal
+- grp.zoo.d4

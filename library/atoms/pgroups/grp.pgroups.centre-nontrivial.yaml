@@ -1,0 +1,34 @@
+id: grp.pgroups.centre-nontrivial
+kind: statement
+cluster: pgroups
+status: draft
+body: |-
+  **Theorem (the centre of a $p$-group is not trivial).** Let $G$ be a finite $p$-group with $G \ne \lbrace e \rbrace$. Then $p$ divides $|Z(G)|$. In particular $|Z(G)| \ge p$, so $Z(G)$ contains at least $p - 1$ elements other than $e$.
+
+  All three hypotheses are needed: $G$ finite, $G$ a $p$-group, $G$ non-trivial. The section "Examples and false neighbours" drops each in turn.
+source:
+  path: lessons/groups/pgroups/01-centre.md
+  first: 123
+  last: 127
+references: []
+relations:
+- relation: uses
+  target: grp.actions.class-equation
+  reason: In a group of order p^n every term of the class equation other than |Z(G)| is a power of p greater
+    than 1, so p divides |Z(G)|; this lesson writes out that proof.
+- relation: uses
+  target: grp.cosets.class-size-is-index
+  reason: Each class of a group of order p^n has size a power of p because it is the index of a centraliser;
+    Exercise 18 gives the argument.
+- relation: uses
+  target: grp.actions.class-equation
+  reason: Proof A reduces the class equation modulo p, using that every non-central class has size a positive
+    power of p.
+- relation: specialises
+  target: grp.actions.fixed-point-congruence
+  reason: Proof B is the congruence for the action of G on itself by conjugation, whose fixed points are
+    the elements of Z(G).
+- relation: contrasts-with
+  target: grp.pgroups.false-infinite-p-group-has-centre
+  reason: The element-wise definition of a p-group makes sense for infinite groups, but the theorem needs
+    finiteness; the restricted wreath product is an infinite p-group of exponent p^2 with trivial centre.

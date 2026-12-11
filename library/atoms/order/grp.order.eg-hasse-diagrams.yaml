@@ -1,0 +1,39 @@
+id: grp.order.eg-hasse-diagrams
+kind: example
+cluster: order
+status: draft
+body: |-
+  **Example (Hasse diagrams).** Each diagram is given by its covering pairs, listed level by level from the bottom; by [[grp.order.covering-and-hasse]] that determines the order.
+
+  *The divisors of $12$.* Covers: $1 \lessdot 2$, $1 \lessdot 3$, $2 \lessdot 4$, $2 \lessdot 6$, $3 \lessdot 6$, $4 \lessdot 12$, $6 \lessdot 12$. The divisibility $2 \mid 12$ is not a cover, because $4$ lies strictly between. Drawn:
+
+  ```
+        12
+       /  \
+      4    6
+       \  / \
+        2    3
+         \  /
+          1
+  ```
+
+  *The subgroups of $C_{12} = \langle a \rangle$.* The same diagram, with $d$ replaced by the subgroup $\langle a^{12/d} \rangle$ of order $d$, by [[grp.foundations.subgroups-of-cyclic]].
+
+  *The subsets of $\lbrace 1, 2, 3 \rbrace$.* The diagram of a cube: the empty set at the bottom, covered by the three one-element subsets; each one-element subset covered by the two two-element subsets containing it; the three two-element subsets covered by the whole set. Twelve covers in all.
+
+  *The subgroups of $V_4 = \lbrace e, a, b, ab \rbrace$.* The trivial subgroup at the bottom, covered by each of $\langle a \rangle$, $\langle b \rangle$, $\langle ab \rangle$, each covered by $V_4$. Six covers.
+
+  *The subgroups of $S_3$.* The trivial subgroup at the bottom, covered by each of $\langle (1\,2) \rangle$, $\langle (1\,3) \rangle$, $\langle (2\,3) \rangle$ and $A_3 = \langle (1\,2\,3) \rangle$, each covered by $S_3$. Eight covers. As a shape this is $V_4$'s diagram with four middle points in place of three.
+
+  *A set of positive integers.* Let $P = \lbrace 1, 2, 3, 4, 6, 8, 9, 27, 72 \rbrace$ under divisibility; all its elements but $27$ divide $72$. Its covers are
+
+  $$1 \lessdot 2,\ 1 \lessdot 3,\ 2 \lessdot 4,\ 2 \lessdot 6,\ 3 \lessdot 6,\ 3 \lessdot 9,\ 4 \lessdot 8,\ 9 \lessdot 27,\ 6 \lessdot 72,\ 8 \lessdot 72,\ 9 \lessdot 72 .$$
+
+  For instance $6 \lessdot 72$ because no element of $P$ is a multiple of $6$ and a proper divisor of $72$ other than $6$ itself: $12$, $18$, $24$ and $36$ are not in $P$. Reading upward paths: $2$ divides $4$, $6$, $8$ and $72$, and no path leads from $2$ to $9$, so $2 \nmid 9$. The maximal elements are $27$ and $72$; the least element is $1$. The set $\lbrace 2, 27 \rbrace$ has no upper bound in $P$: no upward path from $2$ reaches $27$, and none from $27$ goes anywhere. Arithmetic agrees: an upper bound would be a multiple of $54$, and $27 \nmid 72$.
+source:
+  path: lessons/groups/order/04-poset.md
+  first: 364
+  last: 392
+references:
+- grp.foundations.subgroups-of-cyclic
+- grp.order.covering-and-hasse

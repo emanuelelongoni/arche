@@ -1,0 +1,25 @@
+id: x.grp.linear.transvections.04
+kind: problem
+cluster: linear
+status: draft
+body: |-
+  Let $F$ be a field and $g \in SL_2(F)$ with $g \ne I$. The lines below, put in the right order, prove that $g$ is a transvection if and only if $\operatorname{tr} g = 2$. Two lines do not belong. Give the order and name the two lines.
+
+  - **A.** Write $N = g - I$. Since $\det g = 1$, the Cayley–Hamilton identity gives $g^2 = (\operatorname{tr} g)\, g - I$.
+  - **B.** Hence $N^2 = g^2 - 2g + I = (\operatorname{tr} g - 2)\, g$.
+  - **C.** Suppose $\operatorname{tr} g = 2$. Then $N^2 = 0$, by the equation of line B.
+  - **D.** As $g \ne I$, $N \ne 0$; and $N^2 = 0$ puts the image of $N$ inside its kernel, so both are lines and $N$ has rank $1$.
+  - **E.** So $g$ is a transvection, by the characterisation of transvections by rank and square.
+  - **F.** Conversely, let $g$ be a transvection. By the same characterisation $N^2 = 0$, so the equation of line B gives $(\operatorname{tr} g - 2)\, g = 0$.
+  - **G.** Since $g$ is invertible it is not the zero matrix, so $\operatorname{tr} g - 2 = 0$.
+  - **X.** Since $\det g = 1$, both eigenvalues of $g$ equal $1$, so $\operatorname{tr} g = 2$.
+  - **Y.** As $N^2 = 0$, the matrix $N$ is $0$, so $g = I$.
+source:
+  path: lessons/groups/linear/04-transvections.md
+  first: 547
+  last: 572
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

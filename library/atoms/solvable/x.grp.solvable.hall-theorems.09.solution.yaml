@@ -1,0 +1,29 @@
+id: x.grp.solvable.hall-theorems.09.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  A non-solvable group of order at most $60$ is isomorphic to $A_5$ ([[grp.solvable.smallest-nonsolvable-group]]); so $G$ is solvable. By Hall's theorem ([[grp.solvable.hall-existence]]) it has a Hall $\lbrace 3, 5 \rbrace$-subgroup $K$, of order $60_{\lbrace 3, 5 \rbrace} = 15$, and a Hall $\lbrace 2, 5 \rbrace$-subgroup, of order $20$.
+
+  $K$ is cyclic. The number of its Sylow $5$-subgroups divides $3$ and is $1$ modulo $5$, so it is $1$; the number of its Sylow $3$-subgroups divides $5$ and is $1$ modulo $3$, so it is $1$ ([[grp.sylow.counting]]). So $K$ has a normal subgroup $\langle x \rangle$ of order $3$ and a normal subgroup $\langle y \rangle$ of order $5$, meeting only in $e$. The commutator $xyx^{-1}y^{-1}$ lies in both (it is $x \cdot (yx^{-1}y^{-1})$ and $(xyx^{-1}) \cdot y^{-1}$), so it is $e$, and $x$ and $y$ commute. Then $(xy)^k = x^ky^k$ is $e$ only when $3 \mid k$ and $5 \mid k$ (as $x^k = y^{-k}$ lies in $\langle x \rangle \cap \langle y \rangle = 1$), so $xy$ has order $15$. This is the case $3 \nmid 5 - 1$ of [[grp.sylow.order-pq]].
+
+  $A_5$ has elements of orders $1, 2, 3, 5$ only, so none of order $15$, and it has no subgroup of order $20$ ([[grp.solvable.eg-hall-subgroups-of-a5]]).
+source:
+  path: lessons/groups/solvable/08-hall-theorems.md
+  first: 672
+  last: 689
+solves: x.grp.solvable.hall-theorems.09
+techniques: []
+references:
+- grp.solvable.eg-hall-subgroups-of-a5
+- grp.solvable.false-hall-subgroups-exist-in-every-group
+- grp.solvable.hall-existence
+- grp.solvable.smallest-nonsolvable-group
+- grp.sylow.counting
+- grp.sylow.order-pq
+annotations:
+  technique_note:
+  - None from the registry. The solution applies the classification of the smallest non-solvable group,
+    then Hall's theorem, then the standard argument for a group of order $pq$.
+  related_uses:
+  - '[[grp.solvable.eg-hall-subgroups-of-a5]]; [[grp.solvable.false-hall-subgroups-exist-in-every-group]].'

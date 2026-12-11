@@ -1,0 +1,29 @@
+id: grp.linear.heisenberg-group.proof-multiply-triples
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof of the proposition on $H(R)$.**
+
+  *Idea.* Multiply two matrices once; everything else is read off the product rule.
+
+  *1.* Multiplying the matrices with rows $(1, a, c)$, $(0, 1, b)$, $(0, 0, 1)$ and $(1, a', c')$, $(0, 1, b')$, $(0, 0, 1)$ gives rows $(1,\ a + a',\ c' + ab' + c)$, $(0,\ 1,\ b' + b)$, $(0, 0, 1)$: the product rule. The product is again unitriangular, $(0, 0, 0)$ is $I$, and matrix multiplication is associative. By the product rule, $(a, b, c)(-a, -b, -c + ab) = (0, 0, c - c + ab - ab) = (0, 0, 0)$ and $(-a, -b, -c + ab)(a, b, c) = (0, 0, -c + ab + c - ab) = (0, 0, 0)$. So $H(R)$ is a group with the stated inverse.
+
+  *2.* Let $g = (a, b, c)$ and $h = (a', b', c')$. By the product rule $gh = (a + a', b + b', c + c' + ab')$ and $hg = (a + a', b + b', c + c' + a'b)$. An element $(0, 0, d)$ commutes with every $(a, b, c)$: both products are $(a, b, c + d)$, because the cross term $ab'$ has a factor $0$ in either order. So $gh = (0, 0, ab' - a'b)\, hg$, and $[g, h] = gh\,(hg)^{-1} = (0, 0, ab' - a'b)$.
+
+  *3.* By part 2, $(a, b, c)$ is central exactly when $ab' - a'b = 0$ for all $a', b' \in R$. Taking $(a', b') = (1, 0)$ gives $b = 0$, and $(a', b') = (0, 1)$ gives $a = 0$; conversely every $(0, 0, c)$ is central. So $Z(H(R)) = \lbrace (0, 0, c) \rbrace$. Every commutator lies in this set by part 2, and every $(0, 0, c)$ is a commutator, namely $[(1, 0, 0), (0, c, 0)]$. The set is a subgroup, so $H(R)' = \lbrace (0, 0, c) \rbrace$. The map $(a, b, c) \mapsto (a, b)$ is a homomorphism by the product rule, it is onto, and its kernel is $\lbrace (0, 0, c) \rbrace$; the first isomorphism theorem ([[grp.homs.first-isomorphism]]) gives $H(R)/Z(H(R)) \cong R^2$. $\blacksquare$
+source:
+  path: lessons/groups/linear/05-unitriangular-and-heisenberg.md
+  first: 284
+  last: 297
+cited_uses:
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.homs.first-isomorphism]]; commutativity of $R$, in the product rule.'
+legacy_target: grp.linear.heisenberg-group
+references:
+- grp.homs.first-isomorphism
+annotations:
+  uses_note:
+  - '[[grp.homs.first-isomorphism]]; commutativity of $R$, in the product rule.'
+  packaging:
+  - Direct.

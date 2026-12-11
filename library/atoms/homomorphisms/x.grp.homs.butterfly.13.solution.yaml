@@ -1,0 +1,42 @@
+id: x.grp.homs.butterfly.13.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  (a) $MN$ is a normal subgroup of $G$, as a product of normal subgroups ([[grp.cosets.normal-intersection-and-product]]). $M \le MN$ and $M \trianglelefteq G$, so $M \trianglelefteq MN$. $M \cap N$ is normal in $G$, as an intersection of normal subgroups, hence in $M$; and $\lbrace e \rbrace$ is normal in $M \cap N$. The second chain is the same with $M$ and $N$ exchanged, using $MN = NM$.
+
+  (b) Write $\langle X, X_0;\ Y, Y_0 \rangle$ for the configuration $A = X$, $A_0 = X_0$, $B = Y$, $B_0 = Y_0$. The quotients of the first chain are $G/MN$, $MN/M$, $M/(M \cap N)$ and $(M \cap N)/\lbrace e \rbrace$; those of the second are $G/MN$, $MN/N$, $N/(M \cap N)$ and $(M \cap N)/\lbrace e \rbrace$. The matching is
+
+  $$G/MN \leftrightarrow G/MN, \quad MN/M \leftrightarrow N/(M \cap N), \quad M/(M \cap N) \leftrightarrow MN/N, \quad M \cap N \leftrightarrow M \cap N .$$
+
+  - $\langle G, M;\ N, \lbrace e \rbrace \rangle$: $A \cap B = N$; $A_0 \cap B = M \cap N$ and $A \cap B_0 = \lbrace e \rbrace$, so the bottom of the body is $M \cap N$; $L = MN$ and $L_0 = M\lbrace e \rbrace = M$; $R = N$ and $R_0 = M \cap N$. The lemma gives $MN/M \cong N/(M \cap N)$.
+  - $\langle M, \lbrace e \rbrace;\ G, N \rangle$: $A \cap B = M$; $A_0 \cap B = \lbrace e \rbrace$ and $A \cap B_0 = M \cap N$, so the bottom of the body is $M \cap N$; $L = M$ and $L_0 = M \cap N$; $R = NM = MN$ and $R_0 = N$. The lemma gives $M/(M \cap N) \cong MN/N$.
+  - $\langle G, M;\ G, N \rangle$: $A \cap B = G$; $A_0 \cap B = M$ and $A \cap B_0 = N$, so the bottom of the body is $MN$; $L = MG = G$ and $L_0 = MN$; $R = NG = G$ and $R_0 = NM = MN$. The lemma gives $G/MN \cong G/MN$.
+  - $\langle M, \lbrace e \rbrace;\ N, \lbrace e \rbrace \rangle$: $A \cap B = M \cap N$; $A_0 \cap B = A \cap B_0 = \lbrace e \rbrace$, so the bottom of the body is $\lbrace e \rbrace$; $L = R = M \cap N$ and $L_0 = R_0 = \lbrace e \rbrace$. The lemma gives $(M \cap N)/\lbrace e \rbrace \cong (M \cap N)/\lbrace e \rbrace$.
+
+  In each case the hypotheses hold, because $M$ and $N$ are normal in $G$ and the trivial subgroup is normal in every group. $\blacksquare$
+
+  The two chains are refinements of the series $G \ge M \ge \lbrace e \rbrace$ and $G \ge N \ge \lbrace e \rbrace$ whose factors match one for one. Each of the four configurations above is made of one step of the first series ($M \trianglelefteq G$ or $\lbrace e \rbrace \trianglelefteq M$) and one step of the second ($N \trianglelefteq G$ or $\lbrace e \rbrace \trianglelefteq N$), and each of the four pairs of steps is used once. The two middle matchings are the second isomorphism theorem, read twice.
+source:
+  path: lessons/groups/homomorphisms/08-butterfly.md
+  first: 721
+  last: 752
+solves: x.grp.homs.butterfly.13
+techniques:
+- atom: tech.slide-across-the-diamond
+  citation: '[[tech.slide-across-the-diamond]]. The two middle matchings pass between opposite sides of
+    the diamond with top $MN$ and bottom $M \cap N$.'
+references:
+- grp.cosets.normal-intersection-and-product
+- grp.series.butterfly-grid
+- grp.series.jordan-holder
+- grp.series.schreier-refinement
+- tech.slide-across-the-diamond
+annotations:
+  technique_note:
+  - '[[tech.slide-across-the-diamond]]. The two middle matchings pass between opposite sides of the diamond
+    with top $MN$ and bottom $M \cap N$.'
+  related_uses:
+  - 'For longer series, and for steps that are only normal in the step before, the same choice is made
+    once for each pair of steps: that is [[grp.series.butterfly-grid]], from which [[grp.series.schreier-refinement]]
+    and then [[grp.series.jordan-holder]] follow.'

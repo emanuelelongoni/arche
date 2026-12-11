@@ -1,0 +1,19 @@
+id: tech.compute-with-central-commutators.false-squaring-in-class-two.witness
+kind: witness
+cluster: techniques
+status: draft
+body: |-
+  $D_4 = \langle r, s \rangle$, the dihedral group of order $8$ with $r$ a rotation of order $4$ and $s$ a reflection, with $p = 2$. Its commutators are $e$ and $r^2$, which are central and of order at most $2$. But $(rs)^2 = e$, since $rs$ is a reflection, while $r^2 s^2 = r^2 \ne e$. The quaternion group $Q_8 = \lbrace \pm 1, \pm i, \pm j, \pm k \rbrace$ is another witness: its commutators are $\pm 1$, central, and $(ij)^2 = k^2 = -1$ while $i^2 j^2 = (-1)(-1) = 1$. These are [[grp.nilpotent.false-power-of-product-in-class-two]] and [[grp.pgroups.false-p-th-power-map-homomorphism]].
+
+  They are the smallest witnesses. A witness is not abelian and has $G' \le Z(G)$. The groups of order at most $7$ are abelian except $S_3$ ([[grp.classification.order-up-to-7]]), and $S_3$ has trivial centre and non-trivial derived subgroup $A_3$, so $S_3' \not\le Z(S_3)$. So a witness has order at least $8$, and $D_4$ and $Q_8$ have order $8$.
+
+  *The step that breaks.* The collection formula at $n = p$ leaves the factor $[y, x]^{p(p-1)/2}$; for $p = 2$ the exponent is $1$, and the factor is $[y, x]$ itself. What survives for $p = 2$: if every commutator is central and has order dividing $2$, then $x \mapsto x^4$ is a homomorphism, since $4 \cdot 3/2 = 6$ is even. In $D_4 \times C_8$ it is not the trivial map. Centrality is needed here too: in $A_4$ every commutator lies in $V_4$ and has order dividing $2$, but for $x = (1\,2\,3)$ and $y = (1\,2)(3\,4)$ the product $xy$ is a $3$-cycle, so $(xy)^4 = xy$, while $x^4 y^4 = x \ne xy$.
+source:
+  path: lessons/techniques/compute-with-central-commutators.md
+  first: 235
+  last: 245
+refutes: tech.compute-with-central-commutators.false-squaring-in-class-two
+references:
+- grp.classification.order-up-to-7
+- grp.nilpotent.false-power-of-product-in-class-two
+- grp.pgroups.false-p-th-power-map-homomorphism

@@ -1,0 +1,21 @@
+id: grp.foundations.operation
+kind: definition
+cluster: foundations
+status: draft
+body: |-
+  **Definition (operations).** Let $A$ be a set.
+
+  - A *nullary operation* on $A$ is an element of $A$, singled out. It is a constant of the structure.
+  - A *unary operation* on $A$ is a map $A \to A$.
+  - A *binary operation* on $A$ is a map $A \times A \to A$. Its value at the ordered pair $(a, b)$ is written $a \ast b$, or with another symbol between $a$ and $b$, or as $ab$ with no symbol.
+
+  Two requirements are built into the words "a map $A \times A \to A$": the value $a \ast b$ is defined for *every* ordered pair $(a, b)$ of elements of $A$, and it is again an element of $A$.
+
+  *Tables.* If $A$ is finite, with elements $x_1, \dots, x_n$, a binary operation on $A$ can be given by its *table*: a square with rows and columns labelled $x_1, \dots, x_n$, in which the cell in row $i$ and column $j$ holds $x_i \ast x_j$. Every way of writing an element of $A$ in each of the $n^2$ cells defines a binary operation, and different fillings define different operations. So a set with $n$ elements carries exactly $n^{n^2}$ binary operations.
+
+  *Notation.* In *multiplicative notation* the value is written $ab$, $a \cdot b$ or $a \ast b$ and called the product of $a$ and $b$. In *additive notation* it is written $a + b$ and called the sum; by convention additive notation is used only for commutative operations (defined below). Particular operations keep their own symbols: $\circ$ for composition of maps, $\times$ for the cross product, $\cup$ and $\cap$ for union and intersection, and, for residues modulo $n$, symbols such as $+_n$ and $\cdot_n$ for addition and multiplication modulo $n$ (or plain $+$ and $\cdot$ once $n$ is fixed).
+source:
+  path: lessons/groups/foundations/01-binary-operations.md
+  first: 80
+  last: 92
+references: []

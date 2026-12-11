@@ -1,0 +1,32 @@
+id: grp.classification.order-p-squared-q-scheme
+kind: statement
+cluster: classification
+status: draft
+body: |-
+  **Theorem (the scheme for order $p^2 q$).** Let $p$ and $q$ be different primes.
+
+  1. Every group $G$ of order $p^2 q$ has a normal Sylow subgroup ([[grp.sylow.order-p2q]]). If $N$ is a normal Sylow subgroup of $G$ and $H$ is a Sylow subgroup for the other prime, then $N \cap H = \lbrace e \rbrace$, $NH = G$, and $G \cong N \rtimes_\varphi H$, where $\varphi(h)$ is the automorphism $n \mapsto h n h^{-1}$ of $N$.
+  2. Let $N$ and $H$ be finite groups whose orders are powers of two different primes, and let $\varphi, \psi : H \to \mathrm{Aut}(N)$ be homomorphisms. Then $N \rtimes_\varphi H \cong N \rtimes_\psi H$ if and only if there are $\alpha \in \mathrm{Aut}(N)$ and $\beta \in \mathrm{Aut}(H)$ with
+  $$\psi(\beta(h)) = \alpha \circ \varphi(h) \circ \alpha^{-1} \qquad \text{for every } h \in H . \qquad (\ast)$$
+  Call $\varphi$ and $\psi$ *equivalent* when $(\ast)$ holds.
+  3. Consequently the groups of order $p^2 q$ are listed, each exactly once up to isomorphism, as follows. *Run 1:* for $N = C_{p^2}$ and for $N = C_p \times C_p$, and $H = C_q$, take one homomorphism $H \to \mathrm{Aut}(N)$ from each equivalence class. *Run 2:* for $N = C_q$, and $H = C_{p^2}$ and $H = C_p \times C_p$, do the same. Form the semidirect products. The trivial homomorphisms give the two abelian groups $C_{p^2} \times C_q$ and $C_p \times C_p \times C_q$ in both runs; every other group appears once.
+
+  Part 2 needs the orders of $N$ and $H$ to be powers of different primes only for the "only if" half, and there the hypothesis cannot be dropped altogether ([[grp.classification.false-inequivalent-actions-differ]]); its "if" half is [[grp.products.semidirect-isomorphism-criterion]] and holds for any $N$ and $H$. (The proof below uses Sylow's theorems, and so needs prime powers. For coprime orders in general the same proof would need two other facts in their place: that a normal subgroup whose order is coprime to its index is the only subgroup of its order ([[grp.cosets.normal-coprime-index-unique]]), and that any two of its complements are conjugate, the conjugacy part of [[grp.solvable.schur-zassenhaus]], whose proof in general rests on the Feit–Thompson theorem that groups of odd order are solvable.)
+
+  In part 3 the equivalence classes are what has to be computed, and the two runs ask different questions. In run 1, $H = C_q$ has prime order, and a homomorphism $\varphi : C_q \to \mathrm{Aut}(N)$ is trivial or injective. Two injective ones $\varphi$, $\psi$ are equivalent exactly when their images are conjugate subgroups of $\mathrm{Aut}(N)$: if $\alpha \varphi(C_q) \alpha^{-1} = \psi(C_q)$, then $\beta = \psi^{-1} \circ (\alpha\, \varphi(\cdot)\, \alpha^{-1})$ is an automorphism of $C_q$ satisfying $(\ast)$, and conversely $(\ast)$ makes the images conjugate by $\alpha$. So in run 1 the classes are the subgroups of $\mathrm{Aut}(N)$ of order $1$ or $q$ up to conjugacy; for $q = 2$, the elements of $\mathrm{Aut}(N)$ of order at most $2$ up to conjugacy. In run 2, $N = C_q$ and $\mathrm{Aut}(C_q)$ is abelian, so conjugating by $\alpha$ changes nothing, and the classes are the homomorphisms $H \to \mathrm{Aut}(C_q)$ up to composing with automorphisms of $H$.
+source:
+  path: lessons/groups/classification/08-orders-4p-and-p-squared-q.md
+  first: 192
+  last: 204
+references:
+- grp.classification.false-inequivalent-actions-differ
+- grp.cosets.normal-coprime-index-unique
+- grp.products.semidirect-isomorphism-criterion
+- grp.solvable.schur-zassenhaus
+- grp.sylow.order-p2q
+relations:
+- relation: specialises
+  target: grp.products.semidirect-isomorphism-converse
+  reason: The "only if" half of part 2 of the scheme is that converse in the case where N and H are Sylow
+    subgroups for different primes, where Sylow's theorem makes the complements conjugate; it is proved
+    here directly.

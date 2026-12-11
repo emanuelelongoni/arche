@@ -1,0 +1,29 @@
+id: x.grp.cosets.cosets.13.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  (a) An element of $S(T \cup U)$ is $sv$ with $s \in S$ and $v \in T$ or $v \in U$; in the first case it lies in $ST$ and in the second in $SU$. Conversely an element of $ST$ is $st$ with $t \in T \subseteq T \cup U$, so it lies in $S(T \cup U)$, and likewise for $SU$. The statement with $S$ on the right is the mirror image.
+
+  (b) An element of $S(T \cap U)$ is $sv$ with $v$ in both $T$ and $U$, so it lies in both $ST$ and $SU$. The mirror image is the same.
+
+  (c) The inclusion $\subseteq$ is (b) with $S = \lbrace a \rbrace$. Conversely, let $x \in aT \cap aU$, say $x = at = au$ with $t \in T$ and $u \in U$. Cancelling $a$ gives $t = u$, which lies in $T \cap U$, so $x \in a(T \cap U)$.
+
+  The reverse inclusion in (b) fails in general because an element of $ST \cap SU$ may be written as $st$ and as $s'u$ with $s \ne s'$, and then nothing forces $t = u$; with only one element available on the left, as in (c), cancellation forces it. Exercise 14 asks for witnesses.
+source:
+  path: lessons/groups/cosets/01-cosets.md
+  first: 776
+  last: 799
+solves: x.grp.cosets.cosets.13
+techniques: []
+references:
+- grp.actions.coset-action
+- grp.cosets.product-formula
+annotations:
+  technique_note:
+  - None from the registry. Each identity is proved by comparing elements, and (c) uses cancellation.
+  related_uses:
+  - Part (c) says that left translation preserves intersections, so it carries disjoint cosets to disjoint
+    cosets; together with $a(gH) = (ag)H$, this shows that $x \mapsto ax$ permutes the left cosets of
+    $H$, which is the action of $G$ on $G/H$ ([[grp.actions.coset-action]]). Set products of subgroups
+    are the subject of [[grp.cosets.product-formula]].

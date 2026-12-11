@@ -1,0 +1,14 @@
+id: grp.order.false-fixed-point-monotone-suffices.witness
+kind: witness
+cluster: order
+status: draft
+body: |-
+  Let $P = \lbrace p, q \rbrace$ with $p$ and $q$ incomparable, and $f$ swap them. The chains are $\lbrace p \rbrace$ and $\lbrace q \rbrace$, each its own supremum. The map $f$ is order-preserving (the only relations are $p \le p$ and $q \le q$, and $f(p) \le f(p)$, $f(q) \le f(q)$) and fixes neither point. It is not inflationary: $p \not\le f(p) = q$.
+
+  *Where the tempting argument fails.* The tower of Proof A needs $x \le f(x)$ at once, to show that $\lbrace x : a \le x \rbrace$ is a tower. With a single point $a$ satisfying $a \le f(a)$, order-preserving maps do have a fixed point (Exercise 17); the swap has no such point.
+source:
+  path: lessons/groups/order/08-zorn-equivalents.md
+  first: 532
+  last: 540
+refutes: grp.order.false-fixed-point-monotone-suffices
+references: []

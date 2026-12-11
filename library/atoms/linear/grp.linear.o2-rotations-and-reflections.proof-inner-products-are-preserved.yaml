@@ -1,0 +1,37 @@
+id: grp.linear.o2-rotations-and-reflections.proof-inner-products-are-preserved
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof B of part 1: an isometry fixing $0$ preserves dot products, hence is linear.**
+
+  *Idea.* Lengths and distances determine dot products (polarisation). A map that keeps all dot products sends a point to the vector with the same coordinates in a new orthonormal basis, and that is a linear map.
+
+  Let $s$ be an isometry with $s(0) = 0$. For every $x$, $|s(x)| = d(s(x), s(0)) = d(x, 0) = |x|$. By [[grp.linear.right-angle-by-distance]], for all $x, y$,
+
+  $$x \cdot y = \tfrac{1}{2}\bigl(|x|^2 + |y|^2 - d(x, y)^2\bigr) ,$$
+
+  and the same identity holds for $s(x), s(y)$. Each of the three terms on the right is unchanged when $x, y$ are replaced by $s(x), s(y)$. Hence $s(x) \cdot s(y) = x \cdot y$ for all $x, y$.
+
+  Put $u_1 = s(e_1)$ and $u_2 = s(e_2)$. Then $u_1 \cdot u_1 = u_2 \cdot u_2 = 1$ and $u_1 \cdot u_2 = 0$, so $u_1, u_2$ is a basis of $\mathbb{R}^2$ of perpendicular unit vectors, and every vector $w$ equals $(w \cdot u_1) u_1 + (w \cdot u_2) u_2$: write $w = \alpha u_1 + \beta u_2$ and take the dot product with $u_1$ and with $u_2$. Apply this to $w = s(x)$, with $x = (x_1, x_2)$: $s(x) \cdot u_1 = s(x) \cdot s(e_1) = x \cdot e_1 = x_1$, and likewise $s(x) \cdot u_2 = x_2$. So
+
+  $$s(x) = x_1 u_1 + x_2 u_2 \qquad \text{for every } x ,$$
+
+  which is the linear map whose matrix has columns $u_1$ and $u_2$. As in Proof A, a pair of perpendicular unit vectors is $u_1 = (\cos\theta, \sin\theta)$ with $u_2 = \pm(-\sin\theta, \cos\theta)$, so the matrix is $\mathrm{Rot}(\theta)$ or $\mathrm{Ref}(\theta/2)$. $\blacksquare$
+source:
+  path: lessons/groups/linear/13-plane-isometries.md
+  first: 231
+  last: 252
+cited_uses:
+- atom: grp.linear.right-angle-by-distance
+  citation: '[[grp.linear.right-angle-by-distance]]; the last step, on perpendicular unit vectors, is
+    shared with Proof A.'
+legacy_target: grp.linear.o2-rotations-and-reflections
+references:
+- grp.linear.right-angle-by-distance
+annotations:
+  uses_note:
+  - '[[grp.linear.right-angle-by-distance]]; the last step, on perpendicular unit vectors, is shared with
+    Proof A.'
+  packaging:
+  - Direct.

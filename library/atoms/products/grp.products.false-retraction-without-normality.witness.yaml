@@ -1,0 +1,15 @@
+id: grp.products.false-retraction-without-normality.witness
+kind: witness
+cluster: products
+status: draft
+body: |-
+  $G = S_3$ and $N = \langle (1\,2) \rangle$. The map $r$ sending even permutations to $e$ and odd ones to $(1\,2)$ is the sign homomorphism followed by the isomorphism $\lbrace \pm 1 \rbrace \to N$, so it is a homomorphism, and $r((1\,2)) = (1\,2)$. But $N$ is not normal, since $(1\,3)(1\,2)(1\,3)^{-1} = (2\,3)$, so it is not a direct factor.
+
+  *Where the argument fails.* Proof A still shows that $K = \ker r = A_3$ is normal, $N \cap K = \lbrace e \rbrace$ and $NK = G$. What it then has is $G = K \rtimes N$, an internal semidirect product with the normal factor $K$ ([[grp.products.semidirect-by-retraction]]). The last step, "both factors are normal", needs $N \trianglelefteq G$.
+source:
+  path: lessons/groups/products/09-complements-and-splitting.md
+  first: 502
+  last: 510
+refutes: grp.products.false-retraction-without-normality
+references:
+- grp.products.semidirect-by-retraction

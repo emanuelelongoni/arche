@@ -1,0 +1,30 @@
+id: x.grp.linear.gl-and-sl.03.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **Answer.** (a) $12$, $3$, $4$. (b) $E_{12}(2) = \begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix}$. (c) The class is $\lbrace E_{12}(1), E_{12}(2) \rbrace$; the centraliser has order $6$.
+
+  (a) A matrix in $B_2(\mathbb{F}_3)$ has rows $(a, b)$ and $(0, d)$ with $a, d \in \lbrace 1, 2 \rbrace$ and $b \in \lbrace 0, 1, 2 \rbrace$: $2 \cdot 3 \cdot 2 = 12$ matrices. In $U_2(\mathbb{F}_3)$, $a = d = 1$: $3$ matrices. In $T_2(\mathbb{F}_3)$, $b = 0$: $4$ matrices. As [[grp.linear.unitriangular-normal-in-triangular]] requires, $12 = 3 \cdot 4$.
+
+  (b) By the formula of [[grp.linear.unitriangular-normal-in-triangular]] with $a = 1$, $d = 2$, $x = 1$, the conjugate is $E_{12}(a x / d) = E_{12}(1/2)$, and $1/2 = 2$ in $\mathbb{F}_3$ because $2 \cdot 2 = 4 = 1$. Directly: $g^2 = \begin{pmatrix} 1 & 1 + 2 \\ 0 & 4 \end{pmatrix} = I$, so $g^{-1} = g$, and
+
+  $$g E_{12}(1) g = \begin{pmatrix} 1 & 2 \\ 0 & 2 \end{pmatrix} \begin{pmatrix} 1 & 1 \\ 0 & 2 \end{pmatrix} = \begin{pmatrix} 1 & 1 + 4 \\ 0 & 4 \end{pmatrix} = \begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix}.$$
+
+  (c) By the formula, the conjugate of $E_{12}(1)$ by the matrix with rows $(a, b), (0, d)$ is $E_{12}(a/d)$, and $a/d$ runs over $\mathbb{F}_3^\ast = \lbrace 1, 2 \rbrace$. So the class has $2$ elements. The centraliser is the set of $g$ with $a/d = 1$, that is $a = d$: $2 \cdot 3 = 6$ matrices. As a check, $12 / 2 = 6$ by [[grp.actions.orbit-stabiliser-finite-count]] applied to the action of $B_2(\mathbb{F}_3)$ on itself by conjugation.
+source:
+  path: lessons/groups/linear/01-gl-and-sl.md
+  first: 470
+  last: 495
+solves: x.grp.linear.gl-and-sl.03
+techniques: []
+references:
+- grp.actions.orbit-stabiliser-finite-count
+- grp.linear.unitriangular-normal-in-triangular
+annotations:
+  technique_note:
+  - None from the registry. The answers come from counting entries and applying the conjugation formula
+    of the theorem.
+  related_uses:
+  - The orders of $B_n(\mathbb{F}_q)$, $U_n(\mathbb{F}_q)$ and $T_n(\mathbb{F}_q)$ in general are `grp.linear.order-of-triangular-groups-and-flags`.
+    The classes of the $E_{12}(c)$ in $SL_2(F)$, which are counted by $F^\ast$ modulo squares, are `grp.linear.conjugacy-of-transvections`.

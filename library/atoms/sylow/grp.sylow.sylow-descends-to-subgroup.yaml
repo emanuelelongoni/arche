@@ -1,0 +1,19 @@
+id: grp.sylow.sylow-descends-to-subgroup
+kind: statement
+cluster: sylow
+status: draft
+body: |-
+  **Theorem (descent to a subgroup).** Let $G$ be a finite group of order $p^n m$ with $p \nmid m$, let $P$ be a subgroup of $G$ of order $p^n$, and let $H$ be any subgroup of $G$, with $|H| = p^a b$ and $p \nmid b$. Then for some $g \in G$,
+
+  $$|H \cap gPg^{-1}| = p^a .$$
+
+  So $H \cap gPg^{-1}$ is a subgroup of $H$ of the full $p$-power order of $H$, and by part (c) of [[grp.sylow.first-facts]], applied in $H$, a Sylow $p$-subgroup of $H$. In particular, if $H$ is a $p$-subgroup of $G$ then $H \le gPg^{-1}$ for some $g$.
+
+  The conjugate cannot always be dropped: $P \cap H$ itself need not have the full $p$-power order of $H$ ([[grp.sylow.false-intersection-with-subgroup-is-sylow]]; in $S_3$, the subgroups $\langle (1\,2) \rangle$ and $\langle (1\,3) \rangle$ meet in $\lbrace e \rbrace$). The hypothesis is that one subgroup $P$ of order $p^n$ is given. Proof C of existence applies the theorem with $GL_N(\mathbb{F}_p)$ in the place of $G$, where such a $P$ can be written down.
+source:
+  path: lessons/groups/sylow/02-existence.md
+  first: 168
+  last: 176
+references:
+- grp.sylow.false-intersection-with-subgroup-is-sylow
+- grp.sylow.first-facts

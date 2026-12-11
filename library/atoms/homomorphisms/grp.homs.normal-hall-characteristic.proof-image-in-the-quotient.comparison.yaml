@@ -1,0 +1,27 @@
+id: grp.homs.normal-hall-characteristic.proof-image-in-the-quotient.comparison
+kind: comparison
+cluster: homomorphisms
+status: draft
+body: '**Comparing the two proofs.** Both are the same squeeze, a number dividing two coprime numbers,
+  applied to different objects: Proof A to the order of one coset $gH$, Proof B to the order of the whole
+  image $KH/H$. Proof A is shorter and needs only Lagrange''s theorem in $G/H$; Proof B needs the second
+  isomorphism theorem but proves part 2 directly and part 1 from it, the reverse of Proof A. They prove
+  the same three parts, so neither hides a result from the other; they differ in what each reaches first
+  and hands on. Proof A reaches part 1 first, a description of $H$ by the equation $x^m = e$, from which
+  every endomorphism carries $H$ into itself in one line ($f(h)^m = f(h^m) = e$), which is Exercise 10.
+  Proof B reaches part 2 first, a statement about a whole subgroup at a time, and read through the composite
+  $K \to G \to G/H$ it applies as it stands to maps: a homomorphism from a group of order dividing $m$
+  to $G/H$, a group of order coprime to $m$, is trivial, so every homomorphism from a group of order dividing
+  $m$ into $G$ has its image in $H$. Proof A reaches the same conclusion element by element, so neither
+  proof generalises further than the other here. Exercise 12 of [[lesson.grp.homs.first-isomorphism]]
+  reaches part 2 by a third packaging of the same squeeze ([[x.grp.homs.first-isomorphism.12]]).'
+source:
+  path: lessons/groups/homomorphisms/11-characteristic-subgroups.md
+  first: 353
+  last: 370
+source_proof_group:
+- grp.homs.normal-hall-characteristic.proof-order-in-the-quotient
+- grp.homs.normal-hall-characteristic.proof-image-in-the-quotient
+references:
+- lesson.grp.homs.first-isomorphism
+- x.grp.homs.first-isomorphism.12

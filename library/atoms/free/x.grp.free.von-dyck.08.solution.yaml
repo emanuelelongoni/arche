@@ -1,0 +1,32 @@
+id: x.grp.free.von-dyck.08.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  Write $v = y_1 y_2 \cdots y_k$ with letters $y_i$, and let $v^{-1} = y_k^{-1} \cdots y_1^{-1}$ be its formal inverse. The word $u v^{-1}$ names $\bar u\, \bar v^{-1} = e$, so by line 1 a chain of moves turns $u v^{-1}$ into the empty word.
+
+  First turn $u$ into $u v^{-1} v$ by $k$ insertions of inverse pairs, working from the outside in: insert $y_k^{-1} y_k$ at the end of $u$; then insert $y_{k-1}^{-1} y_{k-1}$ between $y_k^{-1}$ and $y_k$; and so on, until $y_1^{-1} y_1$ is inserted in the middle. The result is $u\, y_k^{-1} \cdots y_1^{-1}\, y_1 \cdots y_k = u v^{-1} v$.
+
+  Now apply to the first part $u v^{-1}$ of this word the chain of moves that turns $u v^{-1}$ into the empty word. A move made inside the first part of a word is a move on the whole word, since the factor it inserts or deletes is a factor of the whole word too. The chain ends with the empty word followed by $v$, which is $v$. $\blacksquare$
+source:
+  path: lessons/groups/free/08-von-dyck.md
+  first: 706
+  last: 730
+solves: x.grp.free.von-dyck.08
+techniques:
+- atom: tech.check-well-definedness
+  citation: '[[tech.check-well-definedness]].'
+references:
+- grp.free.consequence-of-relations
+- grp.free.coset-enumeration
+- grp.free.normal-form-set
+- tech.check-well-definedness
+annotations:
+  technique_note:
+  - '[[tech.check-well-definedness]].'
+  related_uses:
+  - Proof B itself avoids line 2 by evaluating $u v^{-1}$ directly. Line 2 is consequence (b) of [[grp.free.consequence-of-relations]],
+    proved there by the same insertion of $v^{-1} v$. It says that "connected by moves" is exactly the
+    equivalence relation "names the same element", which is how [[grp.free.normal-form-set]] in lesson
+    01 treats derived relations, and which coset enumeration ([[grp.free.coset-enumeration]]) explores
+    mechanically.

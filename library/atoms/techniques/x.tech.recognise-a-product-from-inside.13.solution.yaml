@@ -1,0 +1,42 @@
+id: x.tech.recognise-a-product-from-inside.13.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* The group is a group of isometries, and in the full group of isometries the translations form a normal subgroup with the isometries fixing the origin as a complement. The question is whether that splitting survives the restriction to the lattice, and then, since an abstract isomorphism is asked about, an invariant that tells $\mathbb{Z}^2 \rtimes D_4$ from $\mathbb{Z}^2 \times D_4$.
+
+  **Answer.** $G = T \rtimes D$, where $T$ is the group of translations by vectors of $\mathbb{Z}^2$ and $D$ is the group of the eight symmetries of a square centred at the origin; $G$ is not isomorphic to $\mathbb{Z}^2 \times D_4$, because its centre is trivial.
+
+  *Notation.* For $v \in \mathbb{R}^2$ write $t_v$ for the translation $x \mapsto x + v$; write $e_1 = (1, 0)$ and $e_2 = (0, 1)$ for the standard basis vectors; and write a $2 \times 2$ matrix $A$ also for the linear map $x \mapsto Ax$.
+
+  *The elements.* Let $f \in G$. By [[grp.linear.euclidean-group-decomposition]], $f(x) = Ax + v$ with $A$ orthogonal and $v = f(0)$; since $0 \in \mathbb{Z}^2$, $v \in \mathbb{Z}^2$. Then $x \mapsto Ax = f(x) - v$ also maps $\mathbb{Z}^2$ onto itself, so the columns $A e_1$ and $A e_2$ are vectors of $\mathbb{Z}^2$ of length $1$, that is, among $\pm e_1, \pm e_2$; and they are orthogonal. That gives $4 \cdot 2 = 8$ matrices, the signed permutation matrices, which are the symmetries of the square with vertices $(\pm 1, \pm 1)$; they form a group $D \cong D_4$. Conversely every $x \mapsto Ax + v$ with $A \in D$ and $v \in \mathbb{Z}^2$ maps $\mathbb{Z}^2$ onto itself, so lies in $G$.
+
+  *The splitting.* $T \cap D = \lbrace \mathrm{id} \rbrace$, since a translation fixing $0$ is the identity. $TD = G$, since $f = t_v \circ A$. $T$ is normal: for $f = t_v A$, $f t_a f^{-1} = t_{Aa}$, a translation by a lattice vector. So $G = T \rtimes D \cong \mathbb{Z}^2 \rtimes D_4$, with $D_4$ acting on $\mathbb{Z}^2$ by its matrices.
+
+  *The centre is trivial.* Let $g = t_v A$ be central. Comparing $g t_a = t_{v + Aa} A$ with $t_a g = t_{a + v} A$ gives $Aa = a$ for every $a \in \mathbb{Z}^2$, so $A = I$. Then $g = t_v$ commutes with every $B \in D$, and $B t_v B^{-1} = t_{Bv}$ gives $Bv = v$ for all $B \in D$; the quarter turn fixes only $0$, so $v = 0$. In $\mathbb{Z}^2 \times D_4$ the subgroup $\mathbb{Z}^2 \times \lbrace e \rbrace$ is central and infinite. So the two groups are not isomorphic.
+source:
+  path: lessons/techniques/recognise-a-product-from-inside.md
+  first: 559
+  last: 582
+solves: x.tech.recognise-a-product-from-inside.13
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.recognise-a-product-from-inside]] for the splitting, with $NH = G$ shown by subtracting
+    $f(0)$, not by counting; [[tech.distinguish-by-an-invariant]] for the last part.'
+- atom: tech.recognise-a-product-from-inside
+  citation: '[[tech.recognise-a-product-from-inside]] for the splitting, with $NH = G$ shown by subtracting
+    $f(0)$, not by counting; [[tech.distinguish-by-an-invariant]] for the last part.'
+references:
+- grp.linear.crystallographic-restriction
+- grp.linear.euclidean-group-decomposition
+- grp.products.euclidean-group
+- tech.distinguish-by-an-invariant
+- tech.recognise-a-product-from-inside
+- tech.recognise-a-product-from-inside.eg-plane-isometries
+annotations:
+  technique_note:
+  - '[[tech.recognise-a-product-from-inside]] for the splitting, with $NH = G$ shown by subtracting $f(0)$,
+    not by counting; [[tech.distinguish-by-an-invariant]] for the last part.'
+  related_uses:
+  - '[[tech.recognise-a-product-from-inside.eg-plane-isometries]]; [[grp.linear.crystallographic-restriction]],
+    which limits the rotations a lattice can have; [[grp.products.euclidean-group]].'

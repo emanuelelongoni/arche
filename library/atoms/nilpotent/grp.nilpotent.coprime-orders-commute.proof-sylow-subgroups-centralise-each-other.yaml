@@ -1,0 +1,29 @@
+id: grp.nilpotent.coprime-orders-commute.proof-sylow-subgroups-centralise-each-other
+kind: proof
+cluster: nilpotent
+status: draft
+body: |-
+  **Proof A of the theorem on coprime orders, for finite groups: Sylow subgroups centralise each other.**
+
+  *Idea.* If elements of coprime orders commute, then Sylow subgroups for different primes centralise each other, so one Sylow subgroup for each prime multiply to a subgroup of full order in which each of them is normal. Conversely, in a direct product of Sylow subgroups, elements of coprime orders live in different factors.
+
+  *Part 2.* Let $G$ be finite with any two elements of coprime orders commuting. Step 8 of [[grp.nilpotent.finite-characterisation.proof-cycle-through-sylow-normalisers]] uses only this hypothesis and shows that every Sylow subgroup of $G$ is normal; Steps 5 and 6, which use only that, show that $G$ is nilpotent.
+
+  *Part 1, for finite $G$.* Let $G$ be finite and nilpotent. Steps 1 to 5 of the same proof show $G = P_1 \times \cdots \times P_k$, and Step 7 shows that elements of coprime orders commute. $\blacksquare$
+source:
+  path: lessons/groups/nilpotent/06-finite-characterisation.md
+  first: 291
+  last: 302
+cited_uses:
+- atom: grp.nilpotent.finite-characterisation.proof-cycle-through-sylow-normalisers
+  citation: Steps 1, 2, 3, 4, 5, 6, 7 and 8 of [[grp.nilpotent.finite-characterisation.proof-cycle-through-sylow-normalisers]];
+    none of them uses this theorem.
+references:
+- grp.nilpotent.finite-characterisation.proof-cycle-through-sylow-normalisers
+annotations:
+  uses_note:
+  - Steps 1, 2, 3, 4, 5, 6, 7 and 8 of [[grp.nilpotent.finite-characterisation.proof-cycle-through-sylow-normalisers]];
+    none of them uses this theorem.
+  packaging:
+  - Direct, by citation of the steps.
+proves: grp.nilpotent.coprime-orders-commute-finite

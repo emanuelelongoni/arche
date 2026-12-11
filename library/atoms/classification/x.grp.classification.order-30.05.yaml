@@ -1,0 +1,21 @@
+id: x.grp.classification.order-30.05
+kind: problem
+cluster: classification
+status: draft
+body: |-
+  Here is a proof that every group $G$ of order $30$ has a normal subgroup of order $3$. Exactly one step is wrong. Which, and why? Is the conclusion true?
+
+  1. By the Sylow theorems the number $n_3$ of subgroups of order $3$ divides $10$ and is $1$ modulo $3$, so $n_3 = 1$ or $n_3 = 10$.
+  2. Suppose $n_3 = 10$. Each subgroup of order $3$ has $3$ elements, so together they hold $10 \times 3 = 30$ elements.
+  3. So these subgroups fill all of $G$, and $G$ has no element of order $2$.
+  4. But $G$ has even order, so it has an element of order $2$. This contradiction shows $n_3 = 1$.
+  5. A subgroup that is the only one of its order is normal.
+source:
+  path: lessons/groups/classification/09-order-30.md
+  first: 482
+  last: 507
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

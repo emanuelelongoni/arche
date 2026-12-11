@@ -1,0 +1,23 @@
+id: x.grp.sylow.sylow-in-concrete-groups.08
+kind: problem
+cluster: sylow
+status: draft
+body: |-
+  Find the wrong step in this argument, and say what is wrong with it.
+
+  *Claim.* $GL_2(\mathbb{F}_3)$ has a normal Sylow $3$-subgroup.
+
+  1. $|GL_2(\mathbb{F}_3)| = 48 = 16 \cdot 3$, so the Sylow $3$-subgroups have order $3$.
+  2. The group $U$ of matrices with rows $(1, b)$ and $(0, 1)$, $b \in \mathbb{F}_3$, has order $3$, so it is a Sylow $3$-subgroup.
+  3. Let $g$ have order $3$ and put $N = g - I$. Since $g$ and $I$ commute, $N^3 = g^3 - 3g^2 + 3g - I = g^3 - I = 0$, because $3 = 0$ in $\mathbb{F}_3$.
+  4. So $N$ is nilpotent, and a nilpotent $2 \times 2$ matrix is strictly upper triangular; hence $g = I + N$ lies in $U$.
+  5. So $U$ contains every element of order $3$, every subgroup of order $3$ equals $U$, and $U$ is the only Sylow $3$-subgroup, hence normal.
+source:
+  path: lessons/groups/sylow/05-sylow-in-concrete-groups.md
+  first: 590
+  last: 613
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

@@ -1,0 +1,31 @@
+id: grp.sylow.containment.proof-fixed-coset
+kind: proof
+cluster: sylow
+status: draft
+body: |-
+  **Proof B of the containment theorem: $T$ fixes a coset of $S$.**
+
+  *Idea.* $S$ has index prime to $p$, so the $p$-group $T$ fixes one of its cosets.
+
+  By [[grp.sylow.maximal-has-full-order]], $[G : S] = m$ is prime to $p$. Let $T$ act on the left cosets of $S$ by left multiplication. By [[grp.actions.fixed-point-congruence]] the number of fixed cosets is congruent to $m$ modulo $p$, so it is not $0$. If $gS$ is fixed then $tgS = gS$ for all $t \in T$, that is, $g^{-1}tg \in S$ for all $t \in T$, that is, $T \le gSg^{-1}$. $\blacksquare$
+source:
+  path: lessons/groups/sylow/03-conjugacy-and-counting.md
+  first: 382
+  last: 393
+cited_uses:
+- atom: grp.actions.coset-action
+  citation: '[[grp.sylow.maximal-has-full-order]], [[grp.actions.coset-action]], [[grp.actions.fixed-point-congruence]].'
+- atom: grp.actions.fixed-point-congruence
+  citation: '[[grp.sylow.maximal-has-full-order]], [[grp.actions.coset-action]], [[grp.actions.fixed-point-congruence]].'
+- atom: grp.sylow.maximal-has-full-order
+  citation: '[[grp.sylow.maximal-has-full-order]], [[grp.actions.coset-action]], [[grp.actions.fixed-point-congruence]].'
+legacy_target: grp.sylow.containment
+references:
+- grp.actions.coset-action
+- grp.actions.fixed-point-congruence
+- grp.sylow.maximal-has-full-order
+annotations:
+  uses_note:
+  - '[[grp.sylow.maximal-has-full-order]], [[grp.actions.coset-action]], [[grp.actions.fixed-point-congruence]].'
+  packaging:
+  - Direct.

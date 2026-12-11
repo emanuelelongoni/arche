@@ -1,0 +1,39 @@
+id: x.grp.cosets.dedekind-law.13.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  (a) $C_8$, $C_4 \times C_2$, $C_2^3$ and $Q_8$ do; $D_4$ does not.
+
+  In an abelian group $hk = kh$ for all elements, so $HK = KH$ for all subgroups. In $Q_8 = \lbrace \pm 1, \pm i, \pm j, \pm k \rbrace$ the subgroups are $\lbrace 1 \rbrace$, $\lbrace \pm 1 \rbrace$, $\langle i \rangle$, $\langle j \rangle$, $\langle k \rangle$ and $Q_8$, since every element other than $\pm 1$ has order $4$ and generates one of the three cyclic subgroups of order $4$, and two elements from different ones generate $Q_8$. If one of two subgroups contains the other, both products equal the larger one. Otherwise they are two of $\langle i \rangle$, $\langle j \rangle$, $\langle k \rangle$, which meet in $\lbrace \pm 1 \rbrace$; by the product formula their product set has $4 \cdot 4 / 2 = 8$ elements in either order, so both products are $Q_8$. In $D_4$, with the notation of [[grp.cosets.eg-pentagon-in-d4]], $\langle s \rangle \langle sr \rangle = \lbrace e, s, sr, r \rbrace$ and $\langle sr \rangle \langle s \rangle = \lbrace e, sr, s, r^3 \rbrace$.
+
+  (b) This is [[grp.cosets.modular-identity-for-permuting-subgroups]], whose only extra hypothesis, $HK = KH$, now holds for every pair.
+
+  (c) No. In $S_3$, $\langle (1\,2) \rangle \langle (1\,3) \rangle$ contains $(1\,2)(1\,3) = (1\,3\,2)$ but not $(1\,2\,3)$, while $\langle (1\,3) \rangle \langle (1\,2) \rangle$ contains $(1\,3)(1\,2) = (1\,2\,3)$; so $S_3$ does not have permuting subgroups. Yet the identity holds for every triple in $S_3$: by the solution of Exercise 12 a failure needs $\lbrace e \rbrace < H < L < G$, which needs $\lvert G \rvert \ge 8$.
+
+  *What else a reader might find.* Among the groups of order $8$, the two properties (permuting subgroups, and the identity for all triples) pick out the same four groups; the check script confirms this. A group in which every subgroup is normal has permuting subgroups ([[grp.cosets.dedekind-group]]); $Q_8$ is the smallest non-abelian one. There are also groups with permuting subgroups in which not every subgroup is normal, such as the non-abelian groups of order $p^3$ and exponent $p^2$ for odd primes $p$, which a reader might test for $p = 3$.
+source:
+  path: lessons/groups/cosets/06-dedekind-law.md
+  first: 623
+  last: 648
+solves: x.grp.cosets.dedekind-law.13
+techniques:
+- atom: tech.ask-for-the-converse
+  citation: '[[tech.search-the-small-groups-first]]; [[tech.ask-for-the-converse]], in (c).'
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]]; [[tech.ask-for-the-converse]], in (c).'
+references:
+- grp.cosets.dedekind-group
+- grp.cosets.eg-pentagon-in-d4
+- grp.cosets.modular-identity-for-permuting-subgroups
+- grp.cosets.normal-lattice-modular
+- grp.cosets.permutable-subgroups
+- grp.zoo.q8
+- tech.ask-for-the-converse
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]]; [[tech.ask-for-the-converse]], in (c).'
+  related_uses:
+  - '[[grp.cosets.permutable-subgroups]]; [[grp.cosets.normal-lattice-modular]], where normal subgroups
+    supply the permuting pairs; [[grp.zoo.q8]].'

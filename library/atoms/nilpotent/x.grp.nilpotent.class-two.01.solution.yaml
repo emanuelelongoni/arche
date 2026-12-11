@@ -1,0 +1,27 @@
+id: x.grp.nilpotent.class-two.01.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  **Answer.** $[i, j] = -1$, $[i^3, j] = -1$, $(ij)^2 = -1$, $i^2 j^2 = 1$; the $n$ are $1, 4, 5, 8$.
+
+  $[i, j] = i^{-1} j^{-1} i j = (-i)(-j)(ij) = (ij)(ij) = k^2 = -1$. Since $Q_8$ has class $2$ (its commutators lie in $\lbrace \pm 1 \rbrace$, the centre), identity 2 of [[grp.nilpotent.class-two-identities]] gives $[i^3, j] = [i, j]^3 = -1$. Next $(ij)^2 = k^2 = -1$ and $i^2 j^2 = (-1)(-1) = 1$. By identity 3, $(ij)^n = i^n j^n [j, i]^{n(n-1)/2} = i^n j^n (-1)^{n(n-1)/2}$, so the two agree exactly when $n(n-1)/2$ is even, that is $n \equiv 0$ or $1 \pmod 4$: $n = 1, 4, 5, 8$.
+source:
+  path: lessons/groups/nilpotent/07-class-two.md
+  first: 465
+  last: 480
+solves: x.grp.nilpotent.class-two.01
+techniques:
+- atom: tech.compute-with-central-commutators
+  citation: '[[tech.compute-with-central-commutators]].'
+references:
+- grp.nilpotent.class-two-identities
+- grp.nilpotent.pair-d4-and-order-27
+- grp.pgroups.class-two-identities
+- tech.compute-with-central-commutators
+annotations:
+  technique_note:
+  - '[[tech.compute-with-central-commutators]].'
+  related_uses:
+  - The same computation in $D_4$ is the pair [[grp.nilpotent.pair-d4-and-order-27]]; the general form
+    is [[grp.pgroups.class-two-identities]].

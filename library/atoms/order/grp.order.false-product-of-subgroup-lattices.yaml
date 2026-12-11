@@ -1,0 +1,19 @@
+id: grp.order.false-product-of-subgroup-lattices
+kind: refuted-claim
+cluster: order
+status: draft
+body: |-
+  **False: "every subgroup of $G \times H$ is a product $A \times B$ of subgroups, so $\operatorname{Sub}(G \times H) \cong \operatorname{Sub}(G) \times \operatorname{Sub}(H)$."**
+
+  *Why it is tempting.* Each $A \times B$ is a subgroup, the lattice of such products is the product of the two lattices, and for coprime orders the statement is the theorem [[grp.order.product-of-coprime-lattices]].
+source:
+  path: lessons/groups/order/11-subgroup-lattice.md
+  first: 527
+  last: 535
+references:
+- grp.order.product-of-coprime-lattices
+relations:
+- relation: contrasts-with
+  target: grp.order.product-of-coprime-lattices
+  reason: The theorem holds when the orders are coprime; the false statement drops that hypothesis and
+    the diagonal of C_2 x C_2 escapes.

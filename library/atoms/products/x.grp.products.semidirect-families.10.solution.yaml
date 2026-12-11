@@ -1,0 +1,40 @@
+id: x.grp.products.semidirect-families.10.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  In each part the group is a group of permutations of a set of points, so the inclusion into the group of all permutations of those points is an injective homomorphism. Numbering the $m$ points $1, \dots, m$ turns it into an injective homomorphism to $S_m$.
+
+  (a) $\operatorname{Aff}(\mathbb{F}_3)$ is a group of $3 \cdot 2 = 6$ permutations of the $3$ elements of $\mathbb{F}_3$. A subgroup of $S_3$ with $6$ elements is $S_3$.
+
+  (b) $\operatorname{Aff}(\mathbb{F}_4)$ is a group of $4 \cdot 3 = 12$ permutations of the $4$ elements of $\mathbb{F}_4$. We show that each of them is even. In $\mathbb{F}_4$, $x + x = 0$ for every $x$. So a translation $t_b$ with $b \ne 0$ exchanges $x$ and $x + b$ for every $x$: it is a product of two disjoint transpositions, which is even. A multiplication $f_{a,0}$ with $a \ne 1$ fixes $0$; it fixes no other point, since $ax = x$ with $x \ne 0$ gives $a = 1$; and it has order $3$, because $\mathbb{F}_4^\times$ has order $3$. A permutation of four points of order $3$ with one fixed point is a $3$-cycle, which is even. Every element is $t_b \circ f_{a,0}$, a product of even permutations. So the image lies in $A_4$, and it has $12 = |A_4|$ elements: the image is $A_4$.
+
+  (c) $GL_2(\mathbb{F}_2)$ has $(4 - 1)(4 - 2) = 6$ elements ([[grp.linear.order-of-gl]]) and there are $4$ translations of $\mathbb{F}_2^2$, so $AGL_2(\mathbb{F}_2)$ is a group of $4 \cdot 6 = 24$ permutations of the $4$ points of $\mathbb{F}_2^2$. A subgroup of $S_4$ with $24$ elements is $S_4$. As in (b), a translation by $b \ne 0$ exchanges $x$ and $x + b$, so it is a product of two disjoint transpositions. There are three such translations and three permutations of that cycle type in $S_4$; so the translations correspond to $V$.
+
+  Under the isomorphism in (c), the decomposition $AGL_2(\mathbb{F}_2) = \mathbb{F}_2^2 \rtimes GL_2(\mathbb{F}_2)$ becomes $S_4 = V \rtimes P$ of [[grp.products.sn-as-semidirect]], with $GL_2(\mathbb{F}_2)$, the stabiliser of the point $0$, in the part of $P \cong S_3$. Under (b), $\operatorname{Aff}(\mathbb{F}_4) = T \rtimes M$ becomes $A_4 = V \rtimes C_3$.
+source:
+  path: lessons/groups/products/10-semidirect-families.md
+  first: 951
+  last: 976
+solves: x.grp.products.semidirect-families.10
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.identify-by-a-faithful-action-and-order]]; [[tech.compare-sizes-to-force-equality]].'
+- atom: tech.identify-by-a-faithful-action-and-order
+  citation: '[[tech.identify-by-a-faithful-action-and-order]]; [[tech.compare-sizes-to-force-equality]].'
+references:
+- grp.linear.eg-gl2-f2-is-s3
+- grp.linear.order-of-gl
+- grp.products.eg-s4-over-klein
+- grp.products.sn-as-semidirect
+- grp.zoo.s4
+- tech.compare-sizes-to-force-equality
+- tech.identify-by-a-faithful-action-and-order
+annotations:
+  technique_note:
+  - '[[tech.identify-by-a-faithful-action-and-order]]; [[tech.compare-sizes-to-force-equality]].'
+  related_uses:
+  - '[[grp.linear.eg-gl2-f2-is-s3]] identifies $GL_2(\mathbb{F}_2)$ with $S_3$ by letting it act on the
+    three non-zero vectors. The identification of the rotations of a cube with $S_4$ in [[grp.zoo.s4]]
+    has the same shape: a faithful action on four objects and a count. The description of $S_4$ as $V_4
+    \rtimes \operatorname{Aut}(V_4)$ is [[grp.products.eg-s4-over-klein]].'

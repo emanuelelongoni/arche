@@ -1,0 +1,29 @@
+id: grp.products.euclidean-group
+kind: statement
+cluster: products
+status: draft
+body: |-
+  **Theorem (the isometries of Euclidean space).** Let $n \ge 1$. Write $|x|$ for the length of $x \in \mathbb{R}^n$ and $\langle x, y \rangle$ for the standard inner product, so that $|x|^2 = \langle x, x \rangle$. An *isometry* of $\mathbb{R}^n$ is a map $f : \mathbb{R}^n \to \mathbb{R}^n$ with $|f(x) - f(y)| = |x - y|$ for all $x, y$; nothing else is assumed, not even that $f$ is a bijection. Let $O(n)$ be the group of real $n \times n$ matrices $A$ with $A^{\mathsf{T}} A = I$ ([[grp.linear.orthogonal-group]]).
+
+  1. Every isometry $f$ is $x \mapsto Ax + b$ for exactly one pair $(A, b)$ with $A \in O(n)$ and $b \in \mathbb{R}^n$; here $b = f(0)$. Conversely every such map is an isometry.
+  2. Hence every isometry is a bijection, and the isometries form a group $E(n)$ under composition.
+  3. The translations $t_b : x \mapsto x + b$ form a normal subgroup $T \cong (\mathbb{R}^n, +)$ of $E(n)$; the isometries fixing $0$ form a subgroup, which is $O(n)$ acting by $x \mapsto Ax$; and
+
+  $$E(n) = T \rtimes O(n), \qquad A \circ t_b \circ A^{-1} = t_{Ab} .$$
+
+  So $E(n) \cong \mathbb{R}^n \rtimes O(n)$, with $O(n)$ acting on $\mathbb{R}^n$ by $b \mapsto Ab$. It is the subgroup of $AGL_n(\mathbb{R})$ of the maps whose matrix is orthogonal.
+
+  The matrix $A$ is the *linear part* of $f$, and $f \mapsto A$ is a surjective homomorphism $E(n) \to O(n)$ with kernel $T$. For $n = 2$ this is [[grp.linear.euclidean-group-decomposition]], proved there for the plane; the group $E(2)$ is described in [[grp.zoo.euclidean-plane]].
+source:
+  path: lessons/groups/products/10-semidirect-families.md
+  first: 310
+  last: 322
+references:
+- grp.linear.euclidean-group-decomposition
+- grp.linear.orthogonal-group
+- grp.zoo.euclidean-plane
+relations:
+- relation: generalises
+  target: grp.linear.euclidean-group-decomposition
+  reason: That theorem is the case n = 2; the proof here, through preservation of inner products, works
+    in every dimension.

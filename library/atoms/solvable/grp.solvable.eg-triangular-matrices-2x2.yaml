@@ -1,0 +1,23 @@
+id: grp.solvable.eg-triangular-matrices-2x2
+kind: example
+cluster: solvable
+status: draft
+body: |-
+  **Example (triangular $2 \times 2$ matrices).** Let $F$ be a field with more than two elements, let $B$ be the group of invertible upper triangular matrices $\begin{pmatrix} a & b \\ 0 & d \end{pmatrix}$ ($a, d \in F^\times$, $b \in F$), and let $U$ be its subgroup of *unitriangular* matrices, those with $a = d = 1$. Then $B' = U$, the group $U$ is abelian, and so $B$ is metabelian of derived length $2$.
+
+  *$B' \le U$.* The product of two upper triangular matrices has diagonal entries the products of their diagonal entries, so $\begin{pmatrix} a & b \\ 0 & d \end{pmatrix} \mapsto (a, d)$ is a homomorphism from $B$ onto the abelian group $F^\times \times F^\times$, with kernel $U$. Hence $B/U$ is abelian and $B' \le U$.
+
+  *$U$ is abelian.* Write $u_x = \begin{pmatrix} 1 & x \\ 0 & 1 \end{pmatrix}$. Then $u_x u_y = u_{x+y}$, so $x \mapsto u_x$ is an isomorphism from the additive group of $F$ onto $U$.
+
+  *$U \le B'$.* Choose $t \in F$ with $t \ne 0, 1$, which exists because $F$ has more than two elements, and let $h = \mathrm{diag}(t, 1)$. Then $h u_x h^{-1} = u_{tx}$, so
+
+  $$[h, u_x] = h u_x h^{-1} u_x^{-1} = u_{tx} u_{-x} = u_{(t-1)x}.$$
+
+  As $x$ runs over $F$, so does $(t-1)x$, because $t - 1 \ne 0$. So every element of $U$ is a commutator of $B$.
+
+  *Over $\mathbb{F}_2$.* If $F = \mathbb{F}_2$ then $F^\times = \lbrace 1 \rbrace$, so $B = U$ has order $2$ and is abelian: $B' = 1 \ne U$. The step that fails is the choice of $t$. The $n \times n$ case is Exercise 15.
+source:
+  path: lessons/groups/solvable/03-derived-series.md
+  first: 334
+  last: 348
+references: []

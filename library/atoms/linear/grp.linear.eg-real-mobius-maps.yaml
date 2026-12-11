@@ -1,0 +1,21 @@
+id: grp.linear.eg-real-mobius-maps
+kind: example
+cluster: linear
+status: draft
+body: |-
+  **Example (real Möbius maps).** Over $\mathbb{R}$, $P^1(\mathbb{R})$ is $\mathbb{R}$ with one point $\infty$ added, which may be pictured as closing the line into a circle. Three kinds of map generate $PGL_2(\mathbb{R})$:
+
+  - the *translations* $z \mapsto z + b$, matrix rows $(1, b), (0, 1)$; for $b \ne 0$ the only fixed point is $\infty$, and the matrix is not diagonalisable;
+  - the *dilations* $z \mapsto az$, $a \ne 0$, matrix rows $(a, 0), (0, 1)$; for $a \ne 1$ the fixed points are $0$ and $\infty$;
+  - the *inversion* $j : z \mapsto -1/z$, matrix rows $(0, -1), (1, 0)$; it fixes no point of $P^1(\mathbb{R})$, since $z^2 = -1$ has no real root and $j$ swaps $0$ and $\infty$. Over $\mathbb{C}$ the same map fixes $i$ and $-i$.
+
+  They generate because, for $c \ne 0$,
+
+  $$\frac{az + b}{cz + d} = \frac{a}{c} - \frac{ad - bc}{c^2} \cdot \frac{1}{z + d/c},$$
+
+  so $z \mapsto (az + b)/(cz + d)$ is: translate by $d/c$, apply $j$, dilate by $(ad - bc)/c^2$, translate by $a/c$. For $c = 0$ the map is a dilation followed by a translation. The identity holds over every field, so translations, dilations and $j$ generate $PGL_2(F)$ for every $F$.
+source:
+  path: lessons/groups/linear/06-projective-line.md
+  first: 395
+  last: 407
+references: []

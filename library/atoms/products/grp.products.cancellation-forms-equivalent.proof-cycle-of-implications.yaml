@@ -1,0 +1,38 @@
+id: grp.products.cancellation-forms-equivalent.proof-cycle-of-implications
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof that the three forms of cancellation agree.**
+
+  *Idea.* An internal decomposition and an external product are the same thing up to isomorphism, by the recognition theorem. So (a) gives (b) by passing to external products; (b) gives (c) by taking $W' = W$; and (c) gives (a) by looking at one isomorphism $A \times G \to B \times H$ as two decompositions of the group $B \times H$.
+
+  *(a) implies (b).* Let $W = A \times G_1$ and $W' = B \times H_1$ internally, with $G_1 \cong G \cong H_1$ and an isomorphism $W \to W'$. By part 1 of [[grp.products.internal-direct-product]] the multiplication maps give isomorphisms from the external products $A \times G_1$ and $B \times H_1$ onto $W$ and $W'$. By part 4 of [[grp.products.product-commutative-associative]], $A \times G \cong A \times G_1$. So
+
+  $$A \times G \cong A \times G_1 \cong W \cong W' \cong B \times H_1 ,$$
+
+  with $H_1 \cong G$, and (a) gives $A \cong B$.
+
+  *(b) implies (c).* Take $W' = W$, with the identity as the isomorphism $W \to W'$.
+
+  *(c) implies (a).* Let $\theta : A \times G \to B \times H$ be an isomorphism, with $H \cong G$, and put $W = B \times H$. By part 2 of [[grp.products.internal-direct-product]], with the identity map, $W$ is the internal direct product of $B \times 1$ and $1 \times H$. By the same part with $\theta$, $W$ is the internal direct product of $\theta(A \times 1)$ and $\theta(1 \times G)$, and $\theta(A \times 1) \cong A$, $\theta(1 \times G) \cong G$. Apply (c) with $\theta(A \times 1)$ and $G_1 = \theta(1 \times G)$ in one decomposition, and $B \times 1$ and $H_1 = 1 \times H \cong H \cong G$ in the other: it gives $\theta(A \times 1) \cong B \times 1$, so $A \cong B$.
+
+  *The finite version.* In "(a) implies (b)", $A$ and $B$ are subgroups of the finite groups $W$ and $W'$, so they are finite, and the finite form of (a) applies. In "(c) implies (a)", $W = B \times H$ is finite when $B$ is finite and $H \cong G$ is finite. "(b) implies (c)" introduces no new group. So each implication stays inside finite groups. $\blacksquare$
+source:
+  path: lessons/groups/products/04-homs-and-automorphisms-of-products.md
+  first: 426
+  last: 445
+cited_uses:
+- atom: grp.products.internal-direct-product
+  citation: '[[grp.products.internal-direct-product]], [[grp.products.product-commutative-associative]].'
+- atom: grp.products.product-commutative-associative
+  citation: '[[grp.products.internal-direct-product]], [[grp.products.product-commutative-associative]].'
+legacy_target: grp.products.cancellation-forms-equivalent
+references:
+- grp.products.internal-direct-product
+- grp.products.product-commutative-associative
+annotations:
+  uses_note:
+  - '[[grp.products.internal-direct-product]], [[grp.products.product-commutative-associative]].'
+  packaging:
+  - A cycle of three implications.

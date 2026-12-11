@@ -1,0 +1,15 @@
+id: grp.foundations.false-coprime-orders-without-commuting.witness
+kind: witness
+cluster: foundations
+status: draft
+body: |-
+  In $S_3$, $a = (1\,2)$ has order $2$, $b = (1\,2\,3)$ has order $3$, and $ab = (2\,3)$ has order $2$, not $6$ ([[grp.foundations.pair-sums-mod-12-and-a-product-in-s3]]). $S_3$ has no element of order $6$ at all.
+
+  *Where the argument fails.* At $(\ast)$, the first step of each of the three proofs: $(ab)^k = a^k b^k$ needs $ab = ba$. Here $(ab)^2 = e$, while $a^2 b^2 = b^2 = (1\,3\,2) \ne e$. With the same witness, part 2 of the theorem still holds ($\langle a \rangle \cap \langle b \rangle = \lbrace e \rbrace$, since its proof does not use commutativity), and part 3 fails: $\langle a, b \rangle = S_3$ is not cyclic.
+source:
+  path: lessons/groups/foundations/13-coprime-orders.md
+  first: 514
+  last: 522
+refutes: grp.foundations.false-coprime-orders-without-commuting
+references:
+- grp.foundations.pair-sums-mod-12-and-a-product-in-s3

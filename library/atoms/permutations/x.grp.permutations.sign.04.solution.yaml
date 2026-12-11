@@ -1,0 +1,29 @@
+id: x.grp.permutations.sign.04.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  Two facts about the group $\lbrace 1, -1 \rbrace$ are used: its elements commute, and each is its own inverse ($1 \cdot 1 = 1$ and $(-1)(-1) = 1$).
+
+  (a) $\varepsilon(e) = \varepsilon(e \cdot e) = \varepsilon(e)^2 = 1$, since the square of $\pm 1$ is $1$.
+
+  (b) $\varepsilon(\sigma)\varepsilon(\sigma^{-1}) = \varepsilon(\sigma\sigma^{-1}) = \varepsilon(e) = 1$ by (a). So $\varepsilon(\sigma^{-1})$ is the inverse of $\varepsilon(\sigma)$, which is $\varepsilon(\sigma)$ itself.
+
+  (c) $\varepsilon(\tau\sigma\tau^{-1}) = \varepsilon(\tau)\varepsilon(\sigma)\varepsilon(\tau^{-1}) = \varepsilon(\tau)\varepsilon(\sigma)\varepsilon(\tau) = \varepsilon(\sigma)\varepsilon(\tau)^2 = \varepsilon(\sigma)$, using (b) and then that the values commute.
+
+  (d) $\varepsilon(\sigma\tau) = \varepsilon(\sigma)\varepsilon(\tau) = \varepsilon(\tau)\varepsilon(\sigma) = \varepsilon(\tau\sigma)$. $\blacksquare$
+source:
+  path: lessons/groups/permutations/05-sign.md
+  first: 605
+  last: 628
+solves: x.grp.permutations.sign.04
+techniques: []
+references:
+- grp.permutations.sign-is-unique.proof-transpositions-are-conjugate-and-generate
+annotations:
+  technique_note:
+  - None from the registry. The solution applies the multiplicative property and uses that $\lbrace 1,
+    -1 \rbrace$ is commutative with every element its own inverse.
+  related_uses:
+  - Part (c) is the step "a homomorphism to an abelian group is constant on conjugacy classes" in [[grp.permutations.sign-is-unique.proof-transpositions-are-conjugate-and-generate]]
+    and in Proof D, where it moves the value $-1$ from $(1\,2)$ to every transposition.

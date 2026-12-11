@@ -1,0 +1,28 @@
+id: grp.order.algebraic-closure-operator
+kind: statement
+cluster: order
+status: draft
+body: |-
+  **Definition and theorem (algebraic closure operators).** A closure operator $c$ on $X$ is *algebraic* (or *finitary*) if for every $A \subseteq X$
+
+  $$c(A) = \bigcup \lbrace c(F) : F \subseteq A,\ F \text{ finite} \rbrace .$$
+
+  A family $\mathcal{D}$ of subsets of $X$ is *directed* if it is non-empty and any two members lie in a common member. Every chain of subsets is directed, since of two members the larger contains both. For a closure operator $c$ on $X$ the following are equivalent:
+
+  - (a) $c$ is algebraic;
+  - (b) the union of every directed family of closed sets is closed;
+  - (c) there is a set of finitary rules whose closed sets are exactly the closed sets of $c$.
+
+  Each of them implies
+
+  - (d) the union of every chain of closed sets is closed.
+
+  For the closure operator $S \mapsto \langle S \rangle$ on a group, (b) is statement 1 of [[grp.order.union-of-chain-of-subgroups]]. Not every closure operator is algebraic ([[grp.order.false-every-closure-is-finitary]], [[grp.order.eg-topological-closure]]). The converse of the last implication, from (d) to (a), is also true, but its proof needs a transfinite argument; it is not proved or used here.
+source:
+  path: lessons/groups/order/10-closure-operator.md
+  first: 216
+  last: 232
+references:
+- grp.order.eg-topological-closure
+- grp.order.false-every-closure-is-finitary
+- grp.order.union-of-chain-of-subgroups

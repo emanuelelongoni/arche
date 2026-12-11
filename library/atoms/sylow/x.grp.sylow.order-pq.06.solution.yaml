@@ -1,0 +1,43 @@
+id: x.grp.sylow.order-pq.06.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  **Answer.** Order $21$; for example the group $\mathrm{Aff}_3(7)$ of the maps $x \mapsto cx + d$ on $\mathbb{Z}/7$ with $c \in \lbrace 1, 2, 4 \rbrace$.
+
+  That group has order $21$ and is not abelian ([[grp.sylow.affine-group-of-order-pq]]; the two maps $x \mapsto x + 1$ and $x \mapsto 2x$ do not commute).
+
+  The odd numbers below $21$ are $1, 3, 5, 7, 9, 11, 13, 15, 17, 19$.
+
+  - A group of order $1$ is abelian.
+  - A group of prime order ($3, 5, 7, 11, 13, 17, 19$) is cyclic: by Lagrange's theorem any element other than $e$ generates it.
+  - A group of order $9 = 3^2$ is abelian ([[grp.pgroups.order-p-squared]]).
+  - A group of order $15 = 3 \cdot 5$ is cyclic, because $3$ does not divide $4$ ([[grp.sylow.order-pq]]).
+
+  So every group of odd order less than $21$ is abelian.
+source:
+  path: lessons/groups/sylow/06-order-pq.md
+  first: 696
+  last: 720
+solves: x.grp.sylow.order-pq.06
+techniques:
+- atom: tech.realise-inside-a-concrete-group
+  citation: '[[tech.realise-inside-a-concrete-group]], for the witness. The lower bound runs through the
+    orders one at a time with three classification statements.'
+references:
+- grp.classification.order-up-to-15
+- grp.pgroups.order-p-squared
+- grp.sylow.affine-group-of-order-pq
+- grp.sylow.eg-order-2q-dihedral
+- grp.sylow.order-pq
+- grp.zoo.c7-c3
+- tech.realise-inside-a-concrete-group
+annotations:
+  technique_note:
+  - '[[tech.realise-inside-a-concrete-group]], for the witness. The lower bound runs through the orders
+    one at a time with three classification statements.'
+  related_uses:
+  - The witness is the group of [[grp.zoo.c7-c3]]. Without the word "odd" the answer is $S_3$, of order
+    $6 = 2 \cdot 3$, which is the same construction with $p = 2$ and $q = 3$ ([[grp.sylow.eg-order-2q-dihedral]]).
+    Running through the small orders with the tools at hand is how [[grp.classification.order-up-to-15]]
+    proceeds.

@@ -1,0 +1,19 @@
+id: grp.zoo.eg-a5-generated-by-orders-three-and-five
+kind: example
+cluster: zoo
+status: draft
+body: '**Example (any element of order $3$ and any element of order $5$ generate $A_5$).** Let $u, v \in
+  A_5$ have orders $3$ and $5$, and let $H = \langle u, v \rangle$. By [[grp.cosets.lagrange]], $3$ and
+  $5$ divide $|H|$, so $15$ does, and $|H|$ is $15$, $30$ or $60$. There is no subgroup of order $15$
+  or $30$ ([[grp.zoo.a5-missing-subgroup-orders]]), so $H = A_5$. For instance $(1\,2\,3)(3\,4\,5) = (1\,2\,3\,4\,5)$,
+  so $(1\,2\,3)$ and $(3\,4\,5)$ already generate $A_5$: the subgroup they generate contains elements
+  of orders $3$ and $5$. The argument fails for other pairs of orders: $(1\,2\,3\,4\,5)$ and $(2\,5)(3\,4)$
+  generate only the subgroup $D_5$ of order $10$, and two elements of order $3$ may generate a subgroup
+  $A_4$, such as $(1\,2\,3)$ and $(2\,3\,4)$, which both fix $5$.'
+source:
+  path: lessons/groups/zoo/11-a5-and-s5.md
+  first: 527
+  last: 529
+references:
+- grp.cosets.lagrange
+- grp.zoo.a5-missing-subgroup-orders

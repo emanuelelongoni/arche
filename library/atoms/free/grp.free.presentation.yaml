@@ -1,0 +1,34 @@
+id: grp.free.presentation
+kind: definition
+cluster: free
+status: draft
+body: |-
+  **Definition (presentation, relator, consequence, finitely presented).** Let $X$ be a set and $R$ a set of words in $X$. Write $\langle\!\langle R \rangle\!\rangle$ for the normal closure in $F(X)$ of the set of reduced forms $\rho(r)$, $r \in R$. The *group presented by $X$ and $R$* is the quotient group ([[grp.cosets.quotient-group]])
+
+  $$\langle X \mid R \rangle = F(X) / \langle\!\langle R \rangle\!\rangle .$$
+
+  Write $\pi \colon F(X) \to \langle X \mid R \rangle$ for the quotient map and $\bar x = \pi(x)$ for $x \in X$. For a word $w$, the element $\bar w = \pi(\rho(w))$ is the *value of $w$ in $\langle X \mid R \rangle$*; it is the value of $w$ under the assignment $x \mapsto \bar x$, since $\pi$ is the homomorphism of [[grp.free.universal-property]] for that assignment and a word has the same value as its reduced form.
+
+  - The words in $R$ are the *relators*. A *relation* $u = v$ written in the list stands for the relator $u v^{-1}$, as in [[grp.free.word]]; so $\langle a, b \mid ab = ba \rangle$ means $\langle a, b \mid a b a^{-1} b^{-1} \rangle$.
+  - A word $w$ is a *consequence* of $R$ if $\bar w = e$, that is, if $\rho(w) \in \langle\!\langle R \rangle\!\rangle$.
+  - A *presentation* of a group $G$ is a set $X$, a set $R$ of words in $X$, and an isomorphism $\theta \colon \langle X \mid R \rangle \to G$. Equivalently, it is a map $\varphi \colon X \to G$ whose extension $f \colon F(X) \to G$ is onto with kernel $\langle\!\langle R \rangle\!\rangle$: given $\theta$, take $f = \theta \circ \pi$; given $f$, the first isomorphism theorem ([[grp.homs.first-isomorphism]]) supplies $\theta$. One says that $G$ *has the presentation* $\langle X \mid R \rangle$.
+  - $G$ is *finitely presented* if it has a presentation with $X$ and $R$ both finite. The *deficiency* of a finite presentation is $\lvert X \rvert - \lvert R \rvert$.
+
+  The sets are listed between the brackets: $\langle a, b \mid a^2, b^2 \rangle$, and $\langle a \mid \ \rangle$ when $R$ is empty. What a presentation can and cannot express, compared with a template ([[grp.free.template]]), is set out in [[grp.free.eg-what-a-presentation-cannot-say]].
+source:
+  path: lessons/groups/free/07-presentations.md
+  first: 146
+  last: 159
+references:
+- grp.cosets.quotient-group
+- grp.free.eg-what-a-presentation-cannot-say
+- grp.free.template
+- grp.free.universal-property
+- grp.free.word
+- grp.homs.first-isomorphism
+relations:
+- relation: contrasts-with
+  target: grp.free.template
+  reason: A presentation imposes only equations w = e and names one group, the largest satisfying them;
+    a template may also impose exact orders (inequations) and the order of the group, and names a class
+    of groups.

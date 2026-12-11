@@ -1,0 +1,41 @@
+id: x.grp.homs.first-isomorphism.15.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  First, $f$ fixes every element of $I$: if $i = f(y)$ then $f(i) = f(f(y)) = f(y) = i$.
+
+  (a) *Existence.* Let $x \in G$ and put $i = f(x) \in I$ and $k = x\, f(x)^{-1}$. Then $f(k) = f(x)\, f(f(x))^{-1} = f(x) f(x)^{-1} = e$, so $k \in K$, and $ki = x$.
+
+  *Uniqueness.* Suppose $ki = k'i'$ with $k, k' \in K$ and $i, i' \in I$. Apply $f$: since $f(k) = f(k') = e$ and $f$ fixes $i$ and $i'$, we get $i = i'$. Cancelling, $k = k'$.
+
+  (b) By [[grp.homs.first-isomorphism]], $\bar f : G/K \to I$, $\bar f(xK) = f(x)$, is an isomorphism. For $i \in I$ we have $\bar f(iK) = f(i) = i$. So the map $i \mapsto iK$ is the inverse of $\bar f$, and the inverse of an isomorphism is an isomorphism.
+
+  (c) Let $G = S_3$, and let $f(\sigma) = (1\,2)$ if $\sigma$ is odd and $f(\sigma) = e$ if $\sigma$ is even. This is the sign homomorphism followed by the isomorphism from $\lbrace 1, -1 \rbrace$ to $\lbrace e, (1\,2) \rbrace$, so it is a homomorphism; and $f(f(\sigma)) = f(\sigma)$ because $(1\,2)$ is odd and $e$ is even. Here $K = A_3$ and $I = \lbrace e, (1\,2) \rbrace$. The group $K \times I \cong C_3 \times C_2$ is abelian and $S_3$ is not.
+source:
+  path: lessons/groups/homomorphisms/05-first-isomorphism.md
+  first: 911
+  last: 936
+solves: x.grp.homs.first-isomorphism.15
+techniques:
+- atom: tech.recognise-a-product-from-inside
+  citation: '[[tech.recognise-a-product-from-inside]]: (a) says that $KI = G$ and, taking $x = e$ in the
+    uniqueness, that $K \cap I = \lbrace e \rbrace$, with $K$ normal.'
+references:
+- grp.homs.false-quotient-embeds
+- grp.homs.first-isomorphism
+- grp.products.internal-semidirect-product
+- grp.products.retraction-gives-direct-factor
+- grp.products.semidirect-by-retraction
+- tech.recognise-a-product-from-inside
+annotations:
+  technique_note:
+  - '[[tech.recognise-a-product-from-inside]]: (a) says that $KI = G$ and, taking $x = e$ in the uniqueness,
+    that $K \cap I = \lbrace e \rbrace$, with $K$ normal.'
+  related_uses:
+  - A homomorphism with $f \circ f = f$ is a retraction of $G$ onto $I$, and (a), (b) say that $G$ is
+    the semidirect product of $K$ by $I$ ([[grp.products.semidirect-by-retraction]], [[grp.products.internal-semidirect-product]]).
+    The product is direct exactly when $I$ is normal as well ([[grp.products.retraction-gives-direct-factor]]),
+    which fails in (c). In this situation the quotient $G/K$ is realised by a subgroup of $G$, which [[grp.homs.false-quotient-embeds]]
+    shows is not always possible. For a linear map $P$ with $P^2 = P$ the same computation splits a vector
+    space as the direct sum of the kernel and the image of $P$.

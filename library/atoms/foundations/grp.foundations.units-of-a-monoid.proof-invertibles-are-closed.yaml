@@ -1,0 +1,39 @@
+id: grp.foundations.units-of-a-monoid.proof-invertibles-are-closed
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof that the units of a monoid form a group.**
+
+  *Idea.* Check that the three things a group needs, the identity, products and inverses, stay among the invertible elements; the laws are then inherited from $M$.
+
+  *The identity.* $ee = e$, so $e$ is invertible, with inverse $e$.
+
+  *Products.* Let $a, b \in M^\times$, with inverses $a'$ and $b'$. Brackets may be dropped and regrouped by generalised associativity (`grp.foundations.generalised-associativity`). Then
+
+  $$(ab)(b'a') = a(bb')a' = aea' = aa' = e, \qquad (b'a')(ab) = b'(a'a)b = b'eb = b'b = e .$$
+
+  So $ab$ is invertible, with inverse $b'a'$.
+
+  *Inverses.* Let $a \in M^\times$ with inverse $a'$. The equations $aa' = e = a'a$ that make $a'$ an inverse of $a$ also make $a$ an inverse of $a'$. So $a' \in M^\times$.
+
+  By *Products*, the operation of $M$ sends $M^\times \times M^\times$ into $M^\times$, so it restricts to a binary operation on $M^\times$. It is associative on $M^\times$ because it is associative on all of $M$. The element $e$ lies in $M^\times$ and satisfies $ea = a = ae$ for every $a$ in $M$, in particular in $M^\times$. Each $a \in M^\times$ has an inverse $a'$, which lies in $M^\times$ by *Inverses*. So $M^\times$ satisfies (G1), (G2) and (G3) of formulation (a) of [[grp.foundations.group]]. If $ab = ba$ for all $a, b \in M$, the same holds in $M^\times$. $\blacksquare$
+source:
+  path: lessons/groups/foundations/02-group-axioms.md
+  first: 166
+  last: 185
+cited_uses:
+- atom: grp.foundations.group
+  citation: '`grp.foundations.monoid`, `grp.foundations.generalised-associativity`, [[grp.foundations.group]].
+    The computation under *Products* is the second half of `grp.foundations.inverse-in-a-monoid-unique`,
+    repeated here so that the proof can be read alone.'
+legacy_target: grp.foundations.units-of-a-monoid
+references:
+- grp.foundations.group
+annotations:
+  uses_note:
+  - '`grp.foundations.monoid`, `grp.foundations.generalised-associativity`, [[grp.foundations.group]].
+    The computation under *Products* is the second half of `grp.foundations.inverse-in-a-monoid-unique`,
+    repeated here so that the proof can be read alone.'
+  packaging:
+  - Direct.

@@ -1,0 +1,25 @@
+id: x.grp.order.sets-families-multisets.03.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** $f(x) \notin B$.
+
+  The step before it is the definition of the complement $Y \setminus B$, applied to the element $f(x)$ of $Y$. The step after it is the definition of $f^{-1}(B)$, negated: $x \in f^{-1}(B)$ means $f(x) \in B$, so $x \notin f^{-1}(B)$ means $f(x) \notin B$. The last step is the definition of the complement in $X$.
+
+  Note that the argument needs $f(x)$ to be defined for every $x$, and to be one element of $Y$. For a relation that is not total, or not single-valued, "the preimage" can be defined in more than one way and this law can fail.
+source:
+  path: lessons/groups/order/01-sets-families-multisets.md
+  first: 503
+  last: 522
+solves: x.grp.order.sets-families-multisets.03
+techniques: []
+references:
+- grp.order.image-and-preimage.proof-chase-one-element
+annotations:
+  technique_note:
+  - None from the registry. Each step unpacks one definition at the single element $x$; the lesson calls
+    this move "chase one element" and proposes it as a technique.
+  related_uses:
+  - The same one-element chain proves the other two preimage laws in [[grp.order.image-and-preimage.proof-chase-one-element]],
+    and the criterion for a relation to be a map in Exercise 16.

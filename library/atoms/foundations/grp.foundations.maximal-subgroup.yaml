@@ -1,0 +1,18 @@
+id: grp.foundations.maximal-subgroup
+kind: definition
+cluster: foundations
+status: draft
+body: |-
+  **Definition (maximal and minimal subgroups).**
+
+  - A subgroup $M$ of $G$ is *maximal* if $M \ne G$ and there is no subgroup $K$ with $M \subsetneq K \subsetneq G$. Equivalently, $G$ covers $M$ in $\operatorname{Sub}(G)$; equivalently, $M$ is a maximal element of the poset of proper subgroups of $G$.
+  - A subgroup $H$ of $G$ is *minimal* if $H \ne \lbrace e \rbrace$ and there is no subgroup $K$ with $\lbrace e \rbrace \subsetneq K \subsetneq H$. Equivalently, $H$ covers $\lbrace e \rbrace$; equivalently, $H$ is non-trivial and has no subgroups other than $\lbrace e \rbrace$ and itself.
+
+  "Maximal" means that nothing proper lies above, not that the subgroup is largest. A group can have many maximal subgroups, of different orders ([[grp.foundations.false-maximal-subgroups-same-order]]), or none ([[grp.foundations.q-no-maximal-subgroup]]). In $V_4$ the three subgroups with two elements are both maximal and minimal (the pair above). The trivial group has neither.
+source:
+  path: lessons/groups/foundations/09-subgroup-lattice.md
+  first: 245
+  last: 252
+references:
+- grp.foundations.false-maximal-subgroups-same-order
+- grp.foundations.q-no-maximal-subgroup

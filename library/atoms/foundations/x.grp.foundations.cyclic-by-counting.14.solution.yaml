@@ -1,0 +1,44 @@
+id: x.grp.foundations.cyclic-by-counting.14.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  (a) The complex numbers form a field, so by the remark after [[grp.foundations.root-bound-mod-p]] a polynomial of degree $d \ge 1$ with complex coefficients and leading coefficient $1$ has at most $d$ complex roots. Let $d \ge 1$. The elements $z \in G$ with $z^d = 1$ are roots of $X^d - 1$, so there are at most $d$ of them. $G$ is finite, so it is cyclic by the implication from 3 to 1 of [[grp.foundations.cyclic-by-counting]].
+
+  Every $z \in G$ satisfies $z^n = 1$ by [[grp.foundations.order-divides-group-order]]. So $G$ is contained in the set $W$ of complex roots of $X^n - 1$, and $W$ has at most $n$ elements. As $G$ has $n$ elements, $G = W$. (So $X^n - 1$ has exactly $n$ complex roots as soon as some subgroup of order $n$ exists; that one exists is [[grp.foundations.eg-roots-of-unity-inside-roots-of-unity]].)
+
+  (b) **Answer.** $\lbrace 1 \rbrace$ and $\lbrace 1, -1 \rbrace$. Both are subgroups. Conversely let $G$ be a finite subgroup of $\mathbb{R}^\times$ of order $n$. As in (a), every $x \in G$ satisfies $x^n = 1$. A real number $x$ with $x^n = 1$ has absolute value $1$, since the absolute value $r > 0$ of $x$ satisfies $r^n = 1$, and $r > 1$ or $r < 1$ would give $r^n > 1$ or $r^n < 1$. So $x = \pm 1$, and $G \subseteq \lbrace 1, -1 \rbrace$.
+
+  (c) $\mathbb{Q}/\mathbb{Z}$ is not cyclic: it is infinite, and each of its elements has finite order, so no element has infinitely many multiples ([[grp.foundations.false-counting-criterion-infinite]]).
+
+  Let $H$ be a finite subgroup of order $n$. For each $d \ge 1$ the solutions of $d x = 0$ in $H$ are among the $d$ solutions in $\mathbb{Q}/\mathbb{Z}$, so there are at most $d$. So $H$ is cyclic by [[grp.foundations.cyclic-by-counting]]. Moreover the class of $\tfrac{1}{n}$ has order $n$, so by part 3 of [[grp.foundations.at-most-phi-elements-of-order-d]], applied to the group $\mathbb{Q}/\mathbb{Z}$ and to $d = n$, there is only one subgroup of order $n$: $H$ is the set of classes of $0, \tfrac{1}{n}, \dots, \tfrac{n-1}{n}$. $\blacksquare$
+
+  The proof for finite groups does not apply to $\mathbb{Q}/\mathbb{Z}$ itself because it sorts the elements by the divisors of the order of the group and compares with that order. The hypothesis "at most $d$ solutions" is inherited by every subgroup, and the conclusion is drawn for the finite ones.
+source:
+  path: lessons/groups/foundations/14-cyclic-by-counting.md
+  first: 809
+  last: 834
+solves: x.grp.foundations.cyclic-by-counting.14
+techniques:
+- atom: tech.polynomial-root-bound
+  citation: '[[tech.polynomial-root-bound]] in (a) and (b); [[tech.test-against-infinite-groups]] in (c).'
+- atom: tech.test-against-infinite-groups
+  citation: '[[tech.polynomial-root-bound]] in (a) and (b); [[tech.test-against-infinite-groups]] in (c).'
+references:
+- grp.abelian.false-subgroup-of-field-cyclic-infinite
+- grp.abelian.finite-subgroup-of-field-cyclic
+- grp.foundations.at-most-phi-elements-of-order-d
+- grp.foundations.cyclic-by-counting
+- grp.foundations.eg-roots-of-unity-inside-roots-of-unity
+- grp.foundations.false-counting-criterion-infinite
+- grp.foundations.order-divides-group-order
+- grp.foundations.root-bound-mod-p
+- grp.zoo.q-and-q-mod-z
+- tech.polynomial-root-bound
+- tech.test-against-infinite-groups
+annotations:
+  technique_note:
+  - '[[tech.polynomial-root-bound]] in (a) and (b); [[tech.test-against-infinite-groups]] in (c).'
+  related_uses:
+  - '[[grp.abelian.finite-subgroup-of-field-cyclic]], of which (a) and (b) are instances; [[grp.abelian.false-subgroup-of-field-cyclic-infinite]];
+    [[grp.zoo.q-and-q-mod-z]].'

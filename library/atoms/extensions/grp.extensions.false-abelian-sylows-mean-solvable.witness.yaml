@@ -1,0 +1,17 @@
+id: grp.extensions.false-abelian-sylows-mean-solvable.witness
+kind: witness
+cluster: extensions
+status: draft
+body: |-
+  $A_5$, of order $60$: its Sylow subgroups are $V_4$, $C_3$ and $C_5$, all abelian, and $A_5$ is simple and non-abelian, so $A_5' = A_5$ and it is not solvable. No smaller group will do, since every group of order less than $60$ is solvable ([[grp.solvable.order-below-60-solvable]]).
+
+  *Where the argument fails.* The proof of [[grp.extensions.z-group-is-solvable]] needs a normal complement for the smallest prime, and [[grp.extensions.cyclic-sylow-smallest-prime]] gives one only when the Sylow subgroup is cyclic. For $A_5$ at $p = 2$, the normaliser of a Sylow $2$-subgroup $V_4$ is a copy of $A_4$, which permutes the three involutions of $V_4$; so $V_4$ is not central in its normaliser and there is no normal $2$-complement.
+source:
+  path: lessons/groups/extensions/09-all-sylow-cyclic.md
+  first: 388
+  last: 396
+refutes: grp.extensions.false-abelian-sylows-mean-solvable
+references:
+- grp.extensions.cyclic-sylow-smallest-prime
+- grp.extensions.z-group-is-solvable
+- grp.solvable.order-below-60-solvable

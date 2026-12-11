@@ -1,0 +1,15 @@
+id: grp.pgroups.false-aut-determines-group.witness
+kind: witness
+cluster: pgroups
+status: draft
+body: |-
+  $D_4$ and $C_4 \times C_2$ have order $8$, and $\operatorname{Aut}(D_4) \cong D_4 \cong \operatorname{Aut}(C_4 \times C_2)$ by parts 3 and 4 of [[grp.pgroups.aut-of-small-p-groups]]. One is abelian and the other is not.
+
+  *Where the argument fails.* The abstract group $\operatorname{Aut}(G)$ does not remember how it acts on $G$. In both cases it acts as the symmetries of a square on four elements of $G$ (the reflections; the elements of order $4$), but those four elements generate different groups. Nor does it remember $\operatorname{Inn}(G)$: inside $\operatorname{Aut}(D_4)$ it is a subgroup $V_4$, inside $\operatorname{Aut}(C_4 \times C_2)$ it is trivial.
+source:
+  path: lessons/groups/pgroups/14-automorphisms.md
+  first: 578
+  last: 586
+refutes: grp.pgroups.false-aut-determines-group
+references:
+- grp.pgroups.aut-of-small-p-groups

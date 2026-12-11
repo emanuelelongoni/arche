@@ -1,0 +1,47 @@
+id: grp.actions.regular-criteria.proof-conjugate-stabilisers
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof A of the criteria: move the stabiliser round the orbit.**
+
+  *Idea.* In a transitive action every stabiliser is a conjugate of $G_x$, so if one is trivial all are; and the count $|X| \cdot |G_x| = |G|$ says that $|G_x| = 1$ exactly when $|X| = |G|$.
+
+  *Part 1.* For $g, h \in G$ and $x \in X$, acting by $h^{-1}$ on both sides of $g \cdot x = h \cdot x$ gives $(h^{-1} g) \cdot x = x$ by the two axioms, and acting by $h$ on both sides of the second equation gives back the first. So
+
+  $$g \cdot x = h \cdot x \iff h^{-1} g \in G_x . \qquad (\ast)$$
+
+  If every stabiliser is trivial, $(\ast)$ turns $g \cdot x = h \cdot x$ into $h^{-1} g = e$, that is $g = h$. Conversely, suppose distinct elements send each point to distinct points, and let $g \in G_x$. Then $g \cdot x = x = e \cdot x$, so $g = e$. Hence every stabiliser is trivial.
+
+  *Part 2.* (a) implies (b) because a regular action is free. (b) implies (a): let $y \in X$; by transitivity $y = g \cdot x$ for some $g$, and by [[grp.actions.stabilisers-conjugate]] $G_y = g G_x g^{-1} = g \lbrace e \rbrace g^{-1} = \lbrace e \rbrace$. So the action is free, and it is transitive by hypothesis. (b) implies (c): $\omega_x$ is surjective because the action is transitive, and injective by $(\ast)$, since $g \cdot x = h \cdot x$ gives $h^{-1} g \in G_x = \lbrace e \rbrace$. (c) implies (b): if $g \in G_x$ then $\omega_x(g) = x = \omega_x(e)$, so $g = e$ by injectivity.
+
+  *Part 3.* By [[grp.actions.transitive-orbit-stabiliser]], $|X| \cdot |G_x| = |G|$. So $|X| = |G|$ if and only if $|G_x| = 1$, which by part 2 holds if and only if the action is regular. $\blacksquare$
+source:
+  path: lessons/groups/actions/03-transitive-and-regular.md
+  first: 200
+  last: 217
+cited_uses:
+- atom: grp.actions.action
+  citation: '[[grp.actions.action]], [[grp.actions.stabilisers-conjugate]], [[grp.actions.transitive-orbit-stabiliser]]
+    and, through it, [[grp.actions.orbit-stabiliser]].'
+- atom: grp.actions.orbit-stabiliser
+  citation: '[[grp.actions.action]], [[grp.actions.stabilisers-conjugate]], [[grp.actions.transitive-orbit-stabiliser]]
+    and, through it, [[grp.actions.orbit-stabiliser]].'
+- atom: grp.actions.stabilisers-conjugate
+  citation: '[[grp.actions.action]], [[grp.actions.stabilisers-conjugate]], [[grp.actions.transitive-orbit-stabiliser]]
+    and, through it, [[grp.actions.orbit-stabiliser]].'
+- atom: grp.actions.transitive-orbit-stabiliser
+  citation: '[[grp.actions.action]], [[grp.actions.stabilisers-conjugate]], [[grp.actions.transitive-orbit-stabiliser]]
+    and, through it, [[grp.actions.orbit-stabiliser]].'
+legacy_target: grp.actions.regular-criteria
+references:
+- grp.actions.action
+- grp.actions.orbit-stabiliser
+- grp.actions.stabilisers-conjugate
+- grp.actions.transitive-orbit-stabiliser
+annotations:
+  uses_note:
+  - '[[grp.actions.action]], [[grp.actions.stabilisers-conjugate]], [[grp.actions.transitive-orbit-stabiliser]]
+    and, through it, [[grp.actions.orbit-stabiliser]].'
+  packaging:
+  - Direct; part 2 is a cycle of implications.

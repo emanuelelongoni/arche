@@ -1,0 +1,36 @@
+id: grp.zoo.dicn-small-and-odd-cases.proof-two-involutions-would-be-needed
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof of part 4 (two subgroups of even order always meet in more than $e$; even $n$ does not split).**
+
+  *Idea.* Two subgroups of even order that meet only in $e$ contain two different elements of order $2$, and a dicyclic group has only one.
+
+  Suppose $N$ and $H$ are subgroups of $G$ of even order with $N \cap H = \lbrace e \rbrace$. A group of even order contains an element of order $2$ ([[grp.actions.cauchy]] for the prime $2$). So there are $u \in N$ and $v \in H$ of order $2$, and $u \ne v$ because $N \cap H = \lbrace e \rbrace$. This contradicts part 2 of [[grp.zoo.dicn-element-orders]]. Neither normality of $N$ nor the parity of $n$ was used, which is why the statement is made for every $n$ and for any two subgroups.
+
+  If $n$ is even and $G$ were a semidirect product of a subgroup $N$ of order $n$ by a subgroup $H$ of order $4$, then $N \cap H = \lbrace e \rbrace$ with both orders even, which has just been excluded. If $G$ is generalised quaternion of order $2^k$ and $G = N \rtimes H$ with both subgroups proper, then $N \cap H = \lbrace e \rbrace$ and $NH = G$, so $|N| \cdot |H| = 2^k$. Neither factor is $1$: if $|N| = 1$ then $H = NH = G$, and if $|H| = 1$ then $N = G$, against properness. So both orders are even, which is excluded again. $\blacksquare$
+
+
+  **The two proofs compared.** They prove different parts of the theorem and do not replace one another: the first finds the complement $\langle b \rangle$ to $\langle a^2 \rangle$ when $n$ is odd; the second shows, for every $n$, that two subgroups of even order always meet in more than $e$, which for even $n$ rules out a splitting into a group of order $n$ and a group of order $4$. Together they show that the single fact deciding the matter is whether $b^2 = a^n$ lies in $\langle a^2 \rangle$. For every $n$, every subgroup of even order contains $a^n$, the only element of order $2$. For odd $n$, $\langle a^2 \rangle$ has odd order and avoids $\langle b \rangle$; for even $n$, $\langle a^2 \rangle$ itself contains $a^n = (a^2)^{n/2}$.
+source:
+  path: lessons/groups/zoo/08-dicyclic-groups.md
+  first: 357
+  last: 370
+cited_uses:
+- atom: grp.actions.cauchy
+  citation: '[[grp.zoo.dicn-element-orders]], [[grp.actions.cauchy]]. Techniques: [[tech.rule-out-a-complement-by-element-orders]].'
+- atom: grp.zoo.dicn-element-orders
+  citation: '[[grp.zoo.dicn-element-orders]], [[grp.actions.cauchy]]. Techniques: [[tech.rule-out-a-complement-by-element-orders]].'
+- atom: tech.rule-out-a-complement-by-element-orders
+  citation: '[[grp.zoo.dicn-element-orders]], [[grp.actions.cauchy]]. Techniques: [[tech.rule-out-a-complement-by-element-orders]].'
+legacy_target: grp.zoo.dicn-small-and-odd-cases
+references:
+- grp.actions.cauchy
+- grp.zoo.dicn-element-orders
+- tech.rule-out-a-complement-by-element-orders
+annotations:
+  uses_note:
+  - '[[grp.zoo.dicn-element-orders]], [[grp.actions.cauchy]]. Techniques: [[tech.rule-out-a-complement-by-element-orders]].'
+  packaging:
+  - Contradiction.

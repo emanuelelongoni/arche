@@ -1,0 +1,25 @@
+id: grp.cosets.coprime-orders-meet-trivially.proof-element-orders
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof B of the coprime case: look at one element at a time.**
+
+  *Idea.* An element of $H \cap K$ has order dividing $|H|$ and $|K|$.
+
+  Suppose $\gcd(|H|, |K|) = 1$ and let $x \in H \cap K$. By [[grp.cosets.order-of-element-divides]] applied in the finite group $H$, the order $|x|$ divides $|H|$; applied in $K$, it divides $|K|$. So $|x|$ divides $\gcd(|H|, |K|) = 1$, and $x = e$. $\blacksquare$
+source:
+  path: lessons/groups/cosets/02-lagrange.md
+  first: 246
+  last: 257
+cited_uses:
+- atom: grp.cosets.order-of-element-divides
+  citation: '[[grp.cosets.order-of-element-divides]].'
+legacy_target: grp.cosets.coprime-orders-meet-trivially
+references:
+- grp.cosets.order-of-element-divides
+annotations:
+  uses_note:
+  - '[[grp.cosets.order-of-element-divides]].'
+  packaging:
+  - Direct.

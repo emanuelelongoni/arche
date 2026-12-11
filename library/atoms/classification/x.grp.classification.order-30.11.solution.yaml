@@ -1,0 +1,32 @@
+id: x.grp.classification.order-30.11.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **Answer.** Order $18$: $C_{18}$ and $C_6 \times C_3$, each with one involution and centre of order $18$. ($D_9$ and $\mathrm{Dih}(C_3 \times C_3)$, each with nine involutions and trivial centre, are another such pair.)
+
+  *The pair.* Both groups are abelian of order $18$, so each is its own centre. $C_{18}$ has exactly one involution, the element of order $2$ in a cyclic group of even order. In $C_6 \times C_3$ an element $(x, y)$ is an involution when $x$ has order $2$ and $y = e$ (as $C_3$ has no involution), and $C_6$ has one involution; so again one. They are not isomorphic: $C_{18}$ has an element of order $18$, and in $C_6 \times C_3$ every element satisfies $x^6 = e$. The second pair is in the table of [[grp.classification.order-18]].
+
+  *No smaller order.* The orders $2m < 18$ with $m$ odd are $2$, $6$, $10$ and $14$. Order $2$ has one group. For $m = p$ an odd prime there are exactly two groups, $C_{2p}$ and $D_p$ ([[grp.classification.order-2p]]), with $1$ and $p$ involutions. So no smaller order has two groups agreeing in both numbers.
+source:
+  path: lessons/groups/classification/09-order-30.md
+  first: 643
+  last: 660
+solves: x.grp.classification.order-30.11
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.distinguish-by-an-invariant]].'
+references:
+- grp.classification.false-agreeing-invariants-isomorphic
+- grp.classification.order-18
+- grp.classification.order-2p
+- grp.classification.twice-odd-with-cyclic-half
+- tech.distinguish-by-an-invariant
+annotations:
+  technique_note:
+  - '[[tech.distinguish-by-an-invariant]].'
+  related_uses:
+  - Pairs of groups agreeing in many invariants are collected in [[grp.classification.false-agreeing-invariants-isomorphic]];
+    by part 4 of [[grp.classification.twice-odd-with-cyclic-half]], two groups of order $2m$ that both
+    have a cyclic half are told apart by either number alone, so one group of a pair must have a half
+    that is not cyclic.

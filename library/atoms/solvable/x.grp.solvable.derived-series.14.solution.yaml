@@ -1,0 +1,26 @@
+id: x.grp.solvable.derived-series.14.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  **Answer.** Step 2: for every $x \in F$, $h u_x h^{-1} = u_{tx}$. Indeed $h^{-1} = \begin{pmatrix} t^{-1} & 0 \\ 0 & 1 \end{pmatrix}$, and
+
+  $$h u_x h^{-1} = \begin{pmatrix} t & tx \\ 0 & 1 \end{pmatrix} \begin{pmatrix} t^{-1} & 0 \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} 1 & tx \\ 0 & 1 \end{pmatrix} = u_{tx} .$$
+
+  Step 3 needs exactly this, together with $u_x^{-1} = u_{-x}$.
+source:
+  path: lessons/groups/solvable/03-derived-series.md
+  first: 683
+  last: 705
+solves: x.grp.solvable.derived-series.14
+techniques: []
+references:
+- grp.solvable.eg-derived-series-of-gl2-f3
+- grp.solvable.eg-triangular-matrices-2x2
+annotations:
+  technique_note:
+  - None from the registry. The missing step is a product of three matrices.
+  related_uses:
+  - This is the computation in [[grp.solvable.eg-triangular-matrices-2x2]], and with $t = -1$ over $\mathbb{F}_3$
+    in [[grp.solvable.eg-derived-series-of-gl2-f3]]. Its $n \times n$ form, conjugating an elementary
+    matrix by a diagonal one, is the first step of Exercise 15.

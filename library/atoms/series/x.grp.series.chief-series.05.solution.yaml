@@ -1,0 +1,39 @@
+id: x.grp.series.chief-series.05.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  (a) By part 1 of [[grp.series.chief-factor-centraliser-properties]], $G/C$ is isomorphic to a subgroup of $\operatorname{Aut}(H/K)$. The group $H/K$ is cyclic of order $p$, and $\operatorname{Aut}(C_p)$ is isomorphic to the group of units modulo $p$ ([[grp.zoo.cn-automorphisms]]), which is cyclic of order $p - 1$ ([[grp.abelian.finite-subgroup-of-field-cyclic]]). A subgroup of a cyclic group of order $p - 1$ is cyclic of order dividing $p - 1$.
+
+  (b) For $p = 2$, $|G/C|$ divides $1$, so $C = G$.
+
+  (c) $|G/C|$ divides $|G|$ and divides $p - 1$. If $|G/C| > 1$, it has a prime factor $q$; then $q$ divides $|G|$ and $q \le p - 1 < p$, contradicting the choice of $p$. So $C = G$.
+
+  (d) $A_3/1$ in $S_3$: here $p = 3$, and $(1\,2)$ inverts $A_3$. In agreement with (c), $3$ is not the smallest prime dividing $6$.
+source:
+  path: lessons/groups/series/09-chief-series.md
+  first: 656
+  last: 680
+solves: x.grp.series.chief-series.05
+techniques:
+- atom: tech.act-on-normal-subgroup-by-automorphisms
+  citation: '[[tech.act-on-normal-subgroup-by-automorphisms]]; [[tech.use-the-smallest-prime-divisor]]
+    in (c).'
+- atom: tech.use-the-smallest-prime-divisor
+  citation: '[[tech.act-on-normal-subgroup-by-automorphisms]]; [[tech.use-the-smallest-prime-divisor]]
+    in (c).'
+references:
+- grp.abelian.finite-subgroup-of-field-cyclic
+- grp.pgroups.normal-of-order-p-central
+- grp.series.chief-factor-centraliser-properties
+- grp.solvable.supersolvable-derived-subgroup
+- grp.zoo.cn-automorphisms
+- tech.act-on-normal-subgroup-by-automorphisms
+- tech.use-the-smallest-prime-divisor
+annotations:
+  technique_note:
+  - '[[tech.act-on-normal-subgroup-by-automorphisms]]; [[tech.use-the-smallest-prime-divisor]] in (c).'
+  related_uses:
+  - '[[grp.pgroups.normal-of-order-p-central]]; the proof that the derived subgroup of a supersolvable
+    group is nilpotent, [[grp.solvable.supersolvable-derived-subgroup]], rests on (a); Exercise 4 gives
+    $G/C$ of orders $2$ and $4$.'

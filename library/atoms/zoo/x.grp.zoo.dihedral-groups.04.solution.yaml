@@ -1,0 +1,23 @@
+id: x.grp.zoo.dihedral-groups.04.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** The missing expression is $(s r^k s)(s r s)$.
+
+  The equality before it holds because $s \cdot s = e$ may be inserted between $r^k$ and $r$: $s r^k \cdot r s = s r^k (ss) r s = (s r^k s)(s r s)$. The equality after it replaces the first bracket by $r^{-k}$ (the inductive hypothesis) and the second by $r^{-1}$ (the relation).
+source:
+  path: lessons/groups/zoo/04-dihedral-groups.md
+  first: 595
+  last: 612
+solves: x.grp.zoo.dihedral-groups.04
+techniques: []
+references:
+- grp.homs.inner-automorphisms
+annotations:
+  technique_note:
+  - None from the registry. The step inserts $ss = e$ so that a conjugate of a product becomes a product
+    of conjugates.
+  related_uses:
+  - The same insertion shows that conjugation by any element is a homomorphism, $g(ab)g^{-1} = (gag^{-1})(gbg^{-1})$,
+    which is the basis of [[grp.homs.inner-automorphisms]].

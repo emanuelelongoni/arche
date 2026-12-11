@@ -1,0 +1,77 @@
+id: grp.abelian.cyclic-of-maximal-order-is-direct-factor.proof-lift-generators-of-the-quotient
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **Proof A of the splitting theorem: lift a decomposition of the quotient.**
+
+  *Idea.* The quotient $A / \langle u \rangle$ is smaller, so by induction it is a product of cyclic groups. Lift each of their generators to an element of $A$ of the same order, which part 2 of the lemma allows. The lifts satisfy in $A$ the relations their cosets satisfy in the quotient, and no more, so they generate a subgroup that meets $\langle u \rangle$ only in $e$.
+
+  This proof and the proof of [[grp.abelian.p-group-product-of-cyclics]] below are one induction. Let $A$ be a finite abelian $p$-group, and suppose that the splitting theorem and part 1 of the product theorem hold for every finite abelian $p$-group of smaller order than $A$. This proof shows the splitting theorem for $A$; the proof of the product theorem then shows part 1 for $A$, using the splitting theorem for $A$ and part 1 for a smaller group.
+
+  Let $u$ have the largest order, $|u| = p^n$. If $n = 0$ then every element has order $1$, so $A = \lbrace e \rbrace$ and $X = \lbrace e \rbrace$ will do. Let $n \ge 1$. The quotient $\bar A = A / \langle u \rangle$ is abelian, of order $|A| / p^n$, a power of $p$ smaller than $|A|$. By the induction hypothesis (part 1 of the product theorem for $\bar A$), $\bar A$ is the internal direct product of cyclic subgroups $\langle \bar c_1 \rangle, \dots, \langle \bar c_r \rangle$, with $r \ge 0$. Let $|\bar c_i| = p^{k_i}$. By part 2 of [[grp.abelian.roots-in-a-cyclic-subgroup-of-maximal-order]] choose $b_i \in A$ with $b_i \langle u \rangle = \bar c_i$ and $|b_i| = p^{k_i}$. Let $X = \langle b_1, \dots, b_r \rangle$, which is $\lbrace e \rbrace$ when $r = 0$. Since $A$ is abelian, $X$ is the set of products $b_1^{t_1} \cdots b_r^{t_r}$ with integers $t_i$ ([[grp.abelian.product-of-cyclics-covers]]).
+
+  *$\langle u \rangle X = A$.* Let $a \in A$. Its coset is a product $\bar c_1^{t_1} \cdots \bar c_r^{t_r}$, so $a b_1^{-t_1} \cdots b_r^{-t_r}$ has the identity coset, that is, lies in $\langle u \rangle$. So $a = u^s\, b_1^{t_1} \cdots b_r^{t_r}$ for some $s$, an element of $\langle u \rangle X$.
+
+  *$\langle u \rangle \cap X = \lbrace e \rbrace$.* Suppose $g = b_1^{t_1} \cdots b_r^{t_r}$ lies in $\langle u \rangle$. Passing to cosets, $\bar c_1^{t_1} \cdots \bar c_r^{t_r}$ is the identity of $\bar A$. In an internal direct product the identity is written in only one way ([[grp.products.internal-product-of-many]]), so $\bar c_i^{t_i}$ is the identity for each $i$, and $p^{k_i}$ divides $t_i$. Since $|b_i| = p^{k_i}$, each $b_i^{t_i} = e$, and $g = e$.
+
+  Every subgroup of $A$ is normal, so [[grp.products.internal-direct-product]] gives $A = \langle u \rangle \times X$. $\blacksquare$
+
+  Apart from the case $n = 0$, the largest order of $u$ was used once, inside part 2 of the lemma, to find a lift $b_i$ of the same order as its coset. A lift of larger order would break the second step: $b_i^{t_i}$ could be a non-identity element of $\langle u \rangle$.
+source:
+  path: lessons/groups/abelian/05-p-groups.md
+  first: 211
+  last: 230
+cited_uses:
+- atom: grp.abelian.p-group-product-of-cyclics
+  citation: '[[grp.abelian.roots-in-a-cyclic-subgroup-of-maximal-order]] (part 2), [[grp.abelian.p-group-product-of-cyclics]]
+    for groups of smaller order, [[grp.abelian.product-of-cyclics-covers]], [[grp.foundations.order-of-element]]
+    (that $p^{k_i}$ divides $t_i$, and then $b_i^{t_i} = e$), [[grp.cosets.quotient-group]], [[grp.products.internal-product-of-many]],
+    [[grp.products.internal-direct-product]].'
+- atom: grp.abelian.product-of-cyclics-covers
+  citation: '[[grp.abelian.roots-in-a-cyclic-subgroup-of-maximal-order]] (part 2), [[grp.abelian.p-group-product-of-cyclics]]
+    for groups of smaller order, [[grp.abelian.product-of-cyclics-covers]], [[grp.foundations.order-of-element]]
+    (that $p^{k_i}$ divides $t_i$, and then $b_i^{t_i} = e$), [[grp.cosets.quotient-group]], [[grp.products.internal-product-of-many]],
+    [[grp.products.internal-direct-product]].'
+- atom: grp.abelian.roots-in-a-cyclic-subgroup-of-maximal-order
+  citation: '[[grp.abelian.roots-in-a-cyclic-subgroup-of-maximal-order]] (part 2), [[grp.abelian.p-group-product-of-cyclics]]
+    for groups of smaller order, [[grp.abelian.product-of-cyclics-covers]], [[grp.foundations.order-of-element]]
+    (that $p^{k_i}$ divides $t_i$, and then $b_i^{t_i} = e$), [[grp.cosets.quotient-group]], [[grp.products.internal-product-of-many]],
+    [[grp.products.internal-direct-product]].'
+- atom: grp.cosets.quotient-group
+  citation: '[[grp.abelian.roots-in-a-cyclic-subgroup-of-maximal-order]] (part 2), [[grp.abelian.p-group-product-of-cyclics]]
+    for groups of smaller order, [[grp.abelian.product-of-cyclics-covers]], [[grp.foundations.order-of-element]]
+    (that $p^{k_i}$ divides $t_i$, and then $b_i^{t_i} = e$), [[grp.cosets.quotient-group]], [[grp.products.internal-product-of-many]],
+    [[grp.products.internal-direct-product]].'
+- atom: grp.foundations.order-of-element
+  citation: '[[grp.abelian.roots-in-a-cyclic-subgroup-of-maximal-order]] (part 2), [[grp.abelian.p-group-product-of-cyclics]]
+    for groups of smaller order, [[grp.abelian.product-of-cyclics-covers]], [[grp.foundations.order-of-element]]
+    (that $p^{k_i}$ divides $t_i$, and then $b_i^{t_i} = e$), [[grp.cosets.quotient-group]], [[grp.products.internal-product-of-many]],
+    [[grp.products.internal-direct-product]].'
+- atom: grp.products.internal-direct-product
+  citation: '[[grp.abelian.roots-in-a-cyclic-subgroup-of-maximal-order]] (part 2), [[grp.abelian.p-group-product-of-cyclics]]
+    for groups of smaller order, [[grp.abelian.product-of-cyclics-covers]], [[grp.foundations.order-of-element]]
+    (that $p^{k_i}$ divides $t_i$, and then $b_i^{t_i} = e$), [[grp.cosets.quotient-group]], [[grp.products.internal-product-of-many]],
+    [[grp.products.internal-direct-product]].'
+- atom: grp.products.internal-product-of-many
+  citation: '[[grp.abelian.roots-in-a-cyclic-subgroup-of-maximal-order]] (part 2), [[grp.abelian.p-group-product-of-cyclics]]
+    for groups of smaller order, [[grp.abelian.product-of-cyclics-covers]], [[grp.foundations.order-of-element]]
+    (that $p^{k_i}$ divides $t_i$, and then $b_i^{t_i} = e$), [[grp.cosets.quotient-group]], [[grp.products.internal-product-of-many]],
+    [[grp.products.internal-direct-product]].'
+legacy_target: grp.abelian.cyclic-of-maximal-order-is-direct-factor
+references:
+- grp.abelian.p-group-product-of-cyclics
+- grp.abelian.product-of-cyclics-covers
+- grp.abelian.roots-in-a-cyclic-subgroup-of-maximal-order
+- grp.cosets.quotient-group
+- grp.foundations.order-of-element
+- grp.products.internal-direct-product
+- grp.products.internal-product-of-many
+annotations:
+  uses_note:
+  - '[[grp.abelian.roots-in-a-cyclic-subgroup-of-maximal-order]] (part 2), [[grp.abelian.p-group-product-of-cyclics]]
+    for groups of smaller order, [[grp.abelian.product-of-cyclics-covers]], [[grp.foundations.order-of-element]]
+    (that $p^{k_i}$ divides $t_i$, and then $b_i^{t_i} = e$), [[grp.cosets.quotient-group]], [[grp.products.internal-product-of-many]],
+    [[grp.products.internal-direct-product]].'
+  packaging:
+  - Strong induction on $|A|$, run together with the product theorem.

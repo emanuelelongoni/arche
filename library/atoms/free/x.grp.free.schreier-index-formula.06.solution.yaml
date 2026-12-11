@@ -1,0 +1,50 @@
+id: x.grp.free.schreier-index-formula.06.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  *Classes as orbits.* As in the proof of [[grp.free.counting-finite-index-subgroups]], a subgroup of index $3$ in $F_n$ is the subgroup $L(\Delta(\pi), 1)$ of a connected $n$-tuple $\pi$ of permutations of $\lbrace 1, 2, 3 \rbrace$. Let $\Omega$ be the set of connected tuples; $\lvert \Omega \rvert = 2\,N(3)$. The group $S_3$ acts on $\Omega$ by renaming the points: $\theta \cdot \pi = (\theta\pi_1\theta^{-1}, \dots, \theta\pi_n\theta^{-1})$. The conjugates of $H = L(\Delta(\pi), 1)$ are the subgroups $L(\Delta(\pi), v)$ for the three vertices $v$ ([[grp.free.walks-in-folded-graphs]], statement 4; every vertex is $1 \cdot g$ for some $g$, and every $g$ leads to some vertex). Renaming by $\theta$ with $\theta(v) = 1$ turns $\Delta(\pi)$ based at $v$ into $\Delta(\theta \cdot \pi)$ based at $1$. So $\pi$ and $\pi'$ give conjugate subgroups if and only if they lie in one orbit of $S_3$, and the number of conjugacy classes is the number of orbits.
+
+  *Counting orbits.* By [[grp.actions.orbit-counting]] the number of orbits is the average number of fixed points. A tuple is fixed by $\theta$ when every $\pi_i$ commutes with $\theta$.
+
+  - $\theta = e$ fixes all of $\Omega$: $2 \cdot 13 = 26$ tuples for $n = 2$, and $2 \cdot 97 = 194$ for $n = 3$.
+  - $\theta$ a transposition: only $e$ and $\theta$ commute with it, and tuples from $\lbrace e, \theta \rbrace$ leave a point fixed, so they are not connected. No fixed points.
+  - $\theta$ a $3$-cycle: the permutations commuting with it are its three powers. A tuple of powers of $\theta$ is connected unless every entry is $e$. So $3^n - 1$ fixed points: $8$ and $26$.
+
+  There are three transpositions and two $3$-cycles, so the number of classes is
+
+  $$\frac{26 + 3 \cdot 0 + 2 \cdot 8}{6} = 7 \quad (n = 2), \qquad \frac{194 + 3 \cdot 0 + 2 \cdot 26}{6} = 41 \quad (n = 3) .$$
+
+  *Normal subgroups.* A normal subgroup of index $3$ is the kernel of a surjection onto $C_3$, and two surjections have the same kernel exactly when they differ by one of the $2$ automorphisms of $C_3$ ([[grp.free.normal-subgroups-by-quotient]]). There are $3^n - 1$ surjections, so $(3^n - 1)/2$ normal subgroups: $4$ for $n = 2$ and $13$ for $n = 3$.
+
+  *Check.* The size of the class of $H$ is the index of its normaliser ([[grp.actions.orbit-stabiliser-index]] for conjugation). The normaliser contains $H$, so its index divides $[F_n : H] = 3$ ([[grp.cosets.index-multiplicative]]); so a class has $1$ or $3$ members. For $n = 2$: $4$ classes of one and $3$ of three, $4 + 9 = 13$. For $n = 3$: $13$ classes of one and $28$ of three, $13 + 84 = 97$.
+source:
+  path: lessons/groups/free/14-schreier-index-formula.md
+  first: 964
+  last: 991
+solves: x.grp.free.schreier-index-formula.06
+techniques:
+- atom: tech.classify-actions-up-to-equivalence
+  citation: '[[tech.count-orbits-by-averaging]]; [[tech.classify-actions-up-to-equivalence]]: subgroups
+    up to conjugacy are actions up to renaming all the points.'
+- atom: tech.count-orbits-by-averaging
+  citation: '[[tech.count-orbits-by-averaging]]; [[tech.classify-actions-up-to-equivalence]]: subgroups
+    up to conjugacy are actions up to renaming all the points.'
+references:
+- grp.actions.orbit-counting
+- grp.actions.orbit-stabiliser-index
+- grp.actions.stabilisers-conjugate
+- grp.cosets.index-multiplicative
+- grp.free.counting-finite-index-subgroups
+- grp.free.normal-subgroups-by-quotient
+- grp.free.walks-in-folded-graphs
+- tech.classify-actions-up-to-equivalence
+- tech.count-orbits-by-averaging
+- x.grp.free.nielsen-schreier.19
+annotations:
+  technique_note:
+  - '[[tech.count-orbits-by-averaging]]; [[tech.classify-actions-up-to-equivalence]]: subgroups up to
+    conjugacy are actions up to renaming all the points.'
+  related_uses:
+  - '[[x.grp.free.nielsen-schreier.19]] reaches the number $7$ by listing; [[grp.actions.stabilisers-conjugate]]
+    is the reason a change of base point conjugates the subgroup.'

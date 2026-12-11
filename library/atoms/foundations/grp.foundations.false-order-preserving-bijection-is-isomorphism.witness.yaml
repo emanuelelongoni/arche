@@ -1,0 +1,14 @@
+id: grp.foundations.false-order-preserving-bijection-is-isomorphism.witness
+kind: witness
+cluster: foundations
+status: draft
+body: |-
+  $\mathbb{Z}/5$ and the bijection $f$ that swaps $[1]$ and $[2]$ and fixes $[0]$, $[3]$, $[4]$. It keeps orders: $[0]$ has order $1$ and the other four elements have order $5$. But $f([1] + [1]) = f([2]) = [1]$, while $f([1]) + f([1]) = [2] + [2] = [4]$. In every group of order at most $4$, each bijection of the group to itself that keeps orders is an isomorphism (the script checks every group table on at most four elements), so a witness that maps a group to itself needs order at least $5$.
+
+  *Where the argument fails.* Keeping orders is a condition on one element at a time; respecting products is a condition on pairs. In $\mathbb{Z}/5$ all four non-zero elements have the same order, so orders cannot tell $f$ apart from an isomorphism, but the product $[1] + [1]$ can.
+source:
+  path: lessons/groups/foundations/10-cyclic-groups.md
+  first: 465
+  last: 473
+refutes: grp.foundations.false-order-preserving-bijection-is-isomorphism
+references: []

@@ -1,0 +1,16 @@
+id: grp.extensions.false-abelian-by-abelian-central-or-split.witness
+kind: witness
+cluster: extensions
+status: draft
+body: |-
+  $Q_8$ with kernel $\langle i \rangle = \lbrace \pm 1, \pm i \rbrace$ and quotient $C_2$. It is not central: $j\, i\, j^{-1} = (ji)(-j) = (-k)(-j) = kj = -i$, so the quotient acts on the kernel by inversion. It does not split: a complement would be a subgroup of order $2$ outside $\langle i \rangle$, and the only element of order $2$, which is $-1$, lies in $\langle i \rangle$. Order $8$ is the least. In an abelian group every extension is central. The only non-abelian group of order less than $8$ is $S_3$ ([[grp.classification.order-up-to-7]]), and its abelian normal subgroups are $\lbrace e \rbrace$, which is central, and $A_3$, which has the complement $\langle (1\,2) \rangle$.
+
+  *Where the argument fails.* Abelian kernel and quotient leave room for a non-trivial action and, with it, a non-zero class. Here $C_2 = \langle t \rangle$ acts on $C_4$ by $t \cdot a = -a$, so $A^Q = \lbrace 0, 2 \rbrace$ and $N(a) = a - a = 0$, and [[grp.extensions.h2-of-cyclic]] gives two classes for this action: $D_4$, which splits, and $Q_8$, which neither splits nor is central.
+source:
+  path: lessons/groups/extensions/04-central-extensions.md
+  first: 414
+  last: 422
+refutes: grp.extensions.false-abelian-by-abelian-central-or-split
+references:
+- grp.classification.order-up-to-7
+- grp.extensions.h2-of-cyclic

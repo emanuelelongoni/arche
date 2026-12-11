@@ -1,0 +1,33 @@
+id: x.grp.foundations.cyclic-groups.14.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  (a) Multiplying, the first row of $R_s R_t$ is $(\cos s \cos t - \sin s \sin t,\ -\cos s \sin t - \sin s \cos t) = (\cos(s+t), -\sin(s+t))$ and the second is $(\sin s \cos t + \cos s \sin t,\ -\sin s \sin t + \cos s \cos t) = (\sin(s+t), \cos(s+t))$, by the addition formulas. So $R_s R_t = R_{s+t}$, and $R_0 = I$, so $R_{-t} = R_t^{-1}$ and each $R_t$ is invertible. By induction, $R_t^k = R_{kt}$ for $k \ge 0$ ($R_t^{k+1} = R_{kt} R_t = R_{(k+1)t}$), and for $k < 0$, $R_t^k = (R_t^{-k})^{-1} = R_{-kt}^{-1} = R_{kt}$.
+
+  *When is $R_s = I$?* Exactly when $\cos s = 1$ and $\sin s = 0$, that is, when $s$ is an integer multiple of $2\pi$. So $R_t^k = I$ exactly when $kt/(2\pi)$ is an integer.
+
+  (b) Here $kt/(2\pi) = kp/q$. If $q \mid k$ this is an integer. Conversely, if $kp/q$ is an integer then $q \mid kp$, and since $\gcd(p, q) = 1$, $q \mid k$. So the exponents of $R_t$ are the multiples of $q$, and $|R_t| = q$ ([[grp.foundations.order-of-element]]). By part 2 of [[grp.foundations.cyclic-classification]], $\langle R_t \rangle \cong \mathbb{Z}/q$.
+
+  (c) If $R_t^k = I$ with $k \ne 0$, then $kt/(2\pi) = m$ for an integer $m$, so $t/(2\pi) = m/k$ is rational. So for irrational $t/(2\pi)$ the only exponent is $0$, $R_t$ has infinite order, and $\langle R_t \rangle \cong \mathbb{Z}$ by part 1 of the classification.
+
+  So $\langle R_t \rangle$ is finite exactly when $t/(2\pi)$ is rational.
+source:
+  path: lessons/groups/foundations/10-cyclic-groups.md
+  first: 813
+  last: 838
+solves: x.grp.foundations.cyclic-groups.14
+techniques: []
+references:
+- grp.foundations.cyclic-classification
+- grp.foundations.eg-quarter-turn-and-shear
+- grp.foundations.eg-standard-cyclic-groups
+- grp.foundations.order-of-element
+- grp.zoo.circle
+annotations:
+  technique_note:
+  - None from the registry. The solution finds the set of exponents of $R_t$ directly and applies the
+    classification.
+  related_uses:
+  - '[[grp.foundations.eg-standard-cyclic-groups]] (rotations of a polygon); [[grp.zoo.circle]]; [[grp.foundations.eg-quarter-turn-and-shear]],
+    the case $t = \pi/2$.'

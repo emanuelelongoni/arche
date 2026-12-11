@@ -1,0 +1,39 @@
+id: grp.pgroups.non-abelian-order-p-cubed-shape.proof-classes-from-centraliser-orders
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof B of part 4: from the orders of the centralisers to the classes.**
+
+  *Idea.* A centraliser of a non-central element sits strictly between the centre and the group, and orders $p$ and $p^3$ leave room only for $p^2$; so every non-central class has $p$ elements, and the classes are counted by dividing.
+
+  *Proof.* By Proof A, $|Z(G)| = p$; write $Z = Z(G)$. Let $x \notin Z$. Since $Z$ is central, $\langle x \rangle Z$ is a subgroup. Then
+
+  $$Z \subsetneq \langle x \rangle Z \le C_G(x) \subsetneq G :$$
+
+  the first inclusion is strict because $x \in \langle x \rangle Z$ and $x \notin Z$; the middle one holds because $x$ and every central element commute with $x$; the last is strict because $x \notin Z$. All four orders are powers of $p$ dividing $p^3$ (Lagrange), with $p < |\langle x \rangle Z| \le |C_G(x)| < p^3$. So both orders are $p^2$, and $C_G(x) = \langle x \rangle Z$. This is also [[grp.pgroups.centraliser-sandwich]].
+
+  The class of $x$ is its orbit under conjugation, and its stabiliser is $C_G(x)$, so by [[grp.actions.orbit-stabiliser-index]] it has $[G : C_G(x)] = p$ elements. The $p$ central elements form $p$ classes of one element each; the other $p^3 - p$ elements fall into classes of $p$ elements, so there are $(p^3 - p)/p = p^2 - 1$ of these ([[grp.actions.class-equation]]). In all $G$ has $p + p^2 - 1$ classes. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/09-class-two-and-order-p-cubed.md
+  first: 277
+  last: 292
+cited_uses:
+- atom: grp.actions.class-equation
+  citation: Proof A (for $|Z(G)| = p$), [[grp.cosets.lagrange]], [[grp.actions.orbit-stabiliser]], [[grp.actions.class-equation]].
+- atom: grp.actions.orbit-stabiliser-index
+  citation: Proof A (for $|Z(G)| = p$), [[grp.cosets.lagrange]], [[grp.actions.orbit-stabiliser-index]],
+    [[grp.actions.class-equation]].
+- atom: grp.cosets.lagrange
+  citation: Proof A (for $|Z(G)| = p$), [[grp.cosets.lagrange]], [[grp.actions.orbit-stabiliser]], [[grp.actions.class-equation]].
+legacy_target: grp.pgroups.non-abelian-order-p-cubed-shape
+references:
+- grp.actions.class-equation
+- grp.actions.orbit-stabiliser-index
+- grp.cosets.lagrange
+- grp.pgroups.centraliser-sandwich
+annotations:
+  uses_note:
+  - Proof A (for $|Z(G)| = p$), [[grp.cosets.lagrange]], [[grp.actions.orbit-stabiliser-index]], [[grp.actions.class-equation]].
+  packaging:
+  - Direct.

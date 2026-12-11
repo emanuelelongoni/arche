@@ -1,0 +1,37 @@
+id: x.tech.fibres-are-cosets.15.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* A union of sets is to be shown smaller than $G$, so count it. Two numbers are needed: how many conjugates there are, which is known from the conjugation action (Exercise 10), and how many elements each contributes. The conjugates overlap, at least in $e$, so the count is a bound, not an equation.
+
+  Let $m = [G : H] \ge 2$. The number $c$ of conjugates of $H$ is $[G : N_G(H)]$ ([[grp.cosets.conjugates-of-subgroup-count]], Exercise 10). Since $H \le N_G(H)$, $[G : H] = [G : N_G(H)] \cdot [N_G(H) : H]$ ([[grp.cosets.index-multiplicative]]), so $c \le m$. Each conjugate has $|H|$ elements, one of which is $e$. So the union has at most
+
+  $$c\,(|H| - 1) + 1 \le m\,(|H| - 1) + 1 = |G| - m + 1 \le |G| - 1$$
+
+  elements, and some element of $G$ lies in no conjugate of $H$.
+
+  Finiteness is needed: every complex $2 \times 2$ matrix is conjugate to an upper triangular one, so $GL_2(\mathbb{C})$ is the union of the conjugates of its proper subgroup of invertible upper triangular matrices ([[grp.cosets.false-union-of-conjugates-infinite]]).
+source:
+  path: lessons/techniques/fibres-are-cosets.md
+  first: 522
+  last: 543
+solves: x.tech.fibres-are-cosets.15
+techniques:
+- atom: tech.act-by-conjugation-on-subgroups
+  citation: '[[tech.act-by-conjugation-on-subgroups]] for the number of conjugates, followed by a bound
+    on the size of a union.'
+references:
+- grp.actions.derangement-exists
+- grp.cosets.conjugates-of-subgroup-count
+- grp.cosets.false-union-of-conjugates-infinite
+- grp.cosets.index-multiplicative
+- grp.cosets.union-of-conjugates
+- tech.act-by-conjugation-on-subgroups
+annotations:
+  technique_note:
+  - '[[tech.act-by-conjugation-on-subgroups]] for the number of conjugates, followed by a bound on the
+    size of a union.'
+  related_uses:
+  - '[[grp.cosets.union-of-conjugates]]; [[grp.actions.derangement-exists]], the same statement in the
+    language of actions.'

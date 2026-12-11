@@ -1,0 +1,27 @@
+id: x.grp.actions.subgroups-and-subsets.09.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  (a) By [[grp.actions.stabiliser-of-subset-under-translation]], $S$ is the disjoint union of the right cosets $Ks$ with $s \in S$, each of size $|K|$. If $|K| = |S|$ there is room for exactly one, so $S = Ks$ for any $s \in S$. Conversely, if $S = Ks$ then $|S| = |Ks| = |K|$, because $k \mapsto ks$ is a bijection from $K$ to $Ks$. And once $|K| = |S|$, the first argument applies to every $s \in S$.
+
+  (b) For $g \in G$: $gS = S$ means $gLx = Lx$, which on multiplying by $x^{-1}$ on the right (and back by $x$) is $gL = L$, which holds exactly when $g \in L$. So $K = L$.
+
+  (c) If $S = Lx = L'x'$ for subgroups $L$ and $L'$, then by (b) both are the stabiliser of $S$, so $L = L'$. $\blacksquare$
+source:
+  path: lessons/groups/actions/07-subgroups-and-subsets.md
+  first: 616
+  last: 637
+solves: x.grp.actions.subgroups-and-subsets.09
+techniques: []
+references:
+- grp.actions.stabiliser-of-subset-under-translation
+- grp.sylow.existence
+annotations:
+  technique_note:
+  - None from the registry. The solution applies [[grp.actions.stabiliser-of-subset-under-translation]]
+    and the criterion $gL = L \iff g \in L$.
+  related_uses:
+  - In Wielandt's proof of [[grp.sylow.existence]], a subset of size $p^k$ whose stabiliser has order
+    $p^k$ is found by counting; by (a) the subset is then a right coset of a subgroup of order $p^k$.
+    By (b) and Exercise 2, a left coset $gH$ is also the right coset $(gHg^{-1})g$ of the conjugate subgroup.

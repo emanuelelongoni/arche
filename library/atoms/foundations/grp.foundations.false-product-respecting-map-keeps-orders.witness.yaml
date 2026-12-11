@@ -1,0 +1,14 @@
+id: grp.foundations.false-product-respecting-map-keeps-orders.witness
+kind: witness
+cluster: foundations
+status: draft
+body: |-
+  $f : \mathbb{Z} \to \mathbb{Z}/2$, $f(k) = [k]$. It respects the operations, $[j + k] = [j] + [k]$. But $1$ has infinite order in $\mathbb{Z}$ and $f(1) = [1]$ has order $2$.
+
+  *Where the argument fails.* The step from $f(x)^k = e$ back to $x^k = e$ uses that $f$ is injective, and this $f$ is not ($f(2) = f(0)$). Without injectivity only half survives: when $|x|$ is finite, $|f(x)|$ divides $|x|$. Dropping the other half of the hypothesis, that $f$ respects products, loses everything: any bijection $\mathbb{Z}/4 \to V_4$ sends an element of order $4$ to one of order at most $2$.
+source:
+  path: lessons/groups/foundations/10-cyclic-groups.md
+  first: 474
+  last: 482
+refutes: grp.foundations.false-product-respecting-map-keeps-orders
+references: []

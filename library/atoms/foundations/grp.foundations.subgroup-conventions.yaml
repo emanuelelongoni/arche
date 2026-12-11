@@ -1,0 +1,29 @@
+id: grp.foundations.subgroup-conventions
+kind: explanation
+body: |-
+  - *Proper and trivial.* $H < G$ means $H \le G$ and $H \ne G$; such an $H$ is a *proper* subgroup. Every group has the subgroups $G$ and $\lbrace e \rbrace$, the *trivial* subgroup.
+  - *The set of all subgroups.* $\operatorname{Sub}(G)$ denotes the set of all subgroups of $G$.
+  - *Equivalent formulations.* By statements 2, 3 and 4 of [[grp.foundations.subgroup-tests]], each of the following says the same as $H \le G$:
+    - (b) $e \in H$, and $H$ is closed under the product and under $a \mapsto a^{-1}$; that is, $H$ is closed under the three group operations of formulation (b) of [[grp.foundations.group]];
+    - (c) the *two-step test*: $H$ is not empty, and $ab \in H$ and $a^{-1} \in H$ for all $a, b \in H$;
+    - (d) the *one-step test*: $H$ is not empty, and $a b^{-1} \in H$ for all $a, b \in H$.
+
+    If $H$ is finite, closure under the product and $H \ne \emptyset$ suffice ([[grp.foundations.finite-subgroup-test]]).
+
+  *Remarks.*
+
+  - A subgroup is not empty, since it contains its own identity; by [[grp.foundations.subgroup-identity]] that identity is $e$, and the inverse of $h$ in $H$ is $h^{-1}$.
+  - *Subgroups of subgroups.* If $H \subseteq K$ are both subgroups of $G$, then $H \le K$: the product of $K$ is the product of $G$ restricted to $K$, so restricting it further to $H$ gives the product of $G$ restricted to $H$, under which $H$ is a group. Conversely, if $H \le K$ and $K \le G$, then $H \le G$, for the same reason. So $\le$ is transitive, and for subgroups of one group it agrees with inclusion.
+  - The operation must be the one of $G$. A subset of $G$ that is a group under some other operation is not a subgroup ([[grp.foundations.false-group-inside-is-subgroup]]).
+cluster: foundations
+status: draft
+source:
+  path: lessons/groups/foundations/07-subgroups.md
+  first: 157
+  last: 174
+references:
+- grp.foundations.false-group-inside-is-subgroup
+- grp.foundations.finite-subgroup-test
+- grp.foundations.group
+- grp.foundations.subgroup-identity
+- grp.foundations.subgroup-tests

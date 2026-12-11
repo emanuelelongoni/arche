@@ -1,0 +1,15 @@
+id: grp.zoo.false-residues-form-a-group-under-multiplication.witness
+kind: witness
+cluster: zoo
+status: draft
+body: |-
+  $n = 4$: $2 \cdot 2 = 4$, whose remainder modulo $4$ is $0$, so the set $\lbrace 1, 2, 3 \rbrace$ is not closed under the operation. Including $0$ does not help for any $n \ge 2$: $0 \cdot k = 0$ for every $k$, so $0$ has no inverse.
+
+  *Where the argument fails.* An element $k$ has a multiplicative inverse modulo $n$ exactly when $\gcd(k, n) = 1$: if $ak + bn = 1$ then $a$ is an inverse, and if $ak$ is $1$ more than a multiple of $n$ then any common divisor of $k$ and $n$ divides $1$. So the residues that do form a group under multiplication are the units $U_n$ of [[grp.zoo.cn-automorphisms]], and these are all the non-zero residues exactly when $n$ is prime.
+source:
+  path: lessons/groups/zoo/01-cyclic-groups-and-integers.md
+  first: 492
+  last: 500
+refutes: grp.zoo.false-residues-form-a-group-under-multiplication
+references:
+- grp.zoo.cn-automorphisms

@@ -1,0 +1,30 @@
+id: x.grp.pgroups.cyclic-maximal-subgroup.08.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** Step 4. Since $y$ inverts the elements of $\langle x \rangle$, $y x^c y^{-1} = x^{-c}$, not $x^c$. The correct computation is $(x^c y)^2 = x^c \cdot x^{-c} \cdot x^s = x^s$: every outside element has the same square as $y$, and no choice of $c$ changes it. Steps 1, 2 and 3 are correct, and steps 5 and 6 follow correctly from step 4 as written. The conclusion is false: $Q_{2^n}$ satisfies the hypotheses and has one involution, while $D_{2^{n-1}}$ has $2^{n-1} + 1$.
+
+  In terms of the power formula: replacing $y$ by $x^c y$ changes $s$ to $c\sigma + s$ with $\sigma = 1 + r$, and here $r = -1$ gives $\sigma = 0$. For $r = 1 + 2^{n-2}$ or $r = -1 + 2^{n-2}$ the sum $\sigma$ is not $0$, and a correction of this kind does succeed.
+source:
+  path: lessons/groups/pgroups/11-cyclic-maximal-subgroup.md
+  first: 778
+  last: 800
+solves: x.grp.pgroups.cyclic-maximal-subgroup.08
+techniques:
+- atom: tech.change-the-presentation
+  citation: '[[tech.change-the-presentation]], misapplied: the step tries to replace the generator $y$
+    by $x^c y$ so as to simplify a relation, and the replacement has no effect on the relation.'
+references:
+- grp.pgroups.cyclic-maximal-subgroup.proof-action-on-the-cyclic-subgroup
+- grp.pgroups.order-p-cubed.proof-case-p-equals-2-by-an-element-of-order-4
+- grp.pgroups.pair-d8-and-q16
+- tech.change-the-presentation
+annotations:
+  technique_note:
+  - '[[tech.change-the-presentation]], misapplied: the step tries to replace the generator $y$ by $x^c
+    y$ so as to simplify a relation, and the replacement has no effect on the relation.'
+  related_uses:
+  - '[[grp.pgroups.pair-d8-and-q16]]; [[grp.pgroups.order-p-cubed.proof-case-p-equals-2-by-an-element-of-order-4]],
+    where $(a^i b)^2 = b^2$ separates $D_4$ from $Q_8$; case (iii) of [[grp.pgroups.cyclic-maximal-subgroup.proof-action-on-the-cyclic-subgroup]],
+    where the same correction works.'

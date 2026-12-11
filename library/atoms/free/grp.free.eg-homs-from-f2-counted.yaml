@@ -1,0 +1,18 @@
+id: grp.free.eg-homs-from-f2-counted
+kind: example
+cluster: free
+status: draft
+body: |-
+  **Example (the homomorphisms out of $F(a, b)$, counted).** By [[grp.free.universal-property]] a homomorphism $F(a, b) \to G$ is the same thing as a pair $(g, h)$ of elements of $G$, the images of $a$ and $b$, with no condition. Its image is $\langle g, h \rangle$, so it is onto exactly when $g$ and $h$ generate $G$.
+
+  - To $C_2 = \lbrace 0, 1 \rbrace$ (additive): $4$ homomorphisms, given by the pairs $(0,0)$, $(1,0)$, $(0,1)$, $(1,1)$; the last three are onto. The pair $(1, 1)$ sends a reduced word to its length modulo $2$, because each letter contributes $\pm 1 \equiv 1$.
+  - To $\mathbb{Z}$: one homomorphism for each pair $(m, n)$ of integers, sending $w$ to $m$ times the exponent sum of $a$ in $w$ plus $n$ times that of $b$. Its image is $m\mathbb{Z} + n\mathbb{Z} = \gcd(m, n)\mathbb{Z}$, so it is onto exactly when $\gcd(m, n) = 1$.
+  - To $S_3$: $36$ homomorphisms, of which $18$ are onto. A pair fails to generate exactly when both elements lie in one proper subgroup; the proper subgroups are the trivial one, three of order $2$ and one of order $3$, and the pairs inside them number $9$ (in the subgroup of order $3$) plus $3 \times 3$ (in a subgroup of order $2$, leaving out the pair $(e, e)$ already counted), that is $18$.
+
+  Compare the pair at the start of the lesson: out of $\mathbb{Z} \times \mathbb{Z}$ only the $18$ commuting pairs give homomorphisms to $S_3$.
+source:
+  path: lessons/groups/free/04-free-group.md
+  first: 391
+  last: 399
+references:
+- grp.free.universal-property

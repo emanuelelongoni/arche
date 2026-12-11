@@ -1,0 +1,417 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.series.indecomposable-groups",
+    "title": "Indecomposable groups and the existence of direct decompositions",
+    "cluster": "grp.series",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.products.direct-factor",
+        "reason": "The definition of a decomposable group is stated with internal direct products of two subgroups, direct factors and direct complements as defined there."
+      },
+      {
+        "id": "grp.products.internal-direct-product",
+        "reason": "The definition passes between internal and external direct products through the multiplication map; the dihedral theorem uses it to name the factors."
+      },
+      {
+        "id": "grp.products.internal-direct-product-equivalents",
+        "reason": "Proof A of the theorem on idempotents uses that the factors of an internal direct product commute elementwise and that every element is a product hk in exactly one way."
+      },
+      {
+        "id": "grp.products.internal-product-of-many",
+        "reason": "A Remak decomposition is an internal direct product of finitely many normal subgroups; the lemma on regrouping checks its criterion (iii)."
+      },
+      {
+        "id": "grp.products.direct-factor-quotient",
+        "reason": "The lemma on regrouping uses that a normal subgroup of a direct factor is normal in the whole group; Proof B of the dihedral theorem and Exercise 4 use that G/K is isomorphic to H when G = H x K."
+      },
+      {
+        "id": "grp.products.quotient-of-internal-product",
+        "reason": "Proof A of the criteria identifies G/(M K) with H/M; Proof B of the dihedral theorem and Exercise 12 identify the abelianisation of H x K with the product of the abelianisations."
+      },
+      {
+        "id": "grp.products.centre-of-product",
+        "reason": "Its part 4 (derived subgroup of a product) is used in Proof B of the dihedral theorem and in Exercise 12; its part 3 (centre of a product) in Exercises 6 (c), 9 and 10."
+      },
+      {
+        "id": "grp.products.cyclic-coprime-splitting",
+        "reason": "The theorem on cyclic groups uses it to split a cyclic group whose order is not a prime power."
+      },
+      {
+        "id": "grp.products.retraction-gives-direct-factor",
+        "reason": "Proof B of the theorem on complete normal subgroups builds a retraction and quotes it; the theorem on idempotents is compared with it."
+      },
+      {
+        "id": "grp.products.semidirect-product",
+        "reason": "The groups of order 16, 12 and 21 in the examples and exercises are built as semidirect products of two cyclic groups."
+      },
+      {
+        "id": "grp.cosets.normal-subgroup",
+        "reason": "Direct factors are normal subgroups, and every criterion of the lesson is about normal subgroups."
+      },
+      {
+        "id": "grp.cosets.centre",
+        "reason": "The centre is used in the dihedral theorem, in the theorem on complete normal subgroups and in Exercises 5, 9 and 10."
+      },
+      {
+        "id": "grp.cosets.centraliser",
+        "reason": "The theorem on complete normal subgroups is about the centraliser of N in G."
+      },
+      {
+        "id": "grp.cosets.dedekind-intermediate",
+        "reason": "Exercise 4 (a) and the uniqueness of the complement in the theorem on complete normal subgroups intersect a factorisation with an intermediate subgroup."
+      },
+      {
+        "id": "grp.homs.n-over-c",
+        "reason": "The theorem on complete normal subgroups uses that conjugation gives a homomorphism from G to Aut(N) with kernel the centraliser, so that the centraliser is normal."
+      },
+      {
+        "id": "grp.homs.inner-automorphisms",
+        "reason": "Normal endomorphisms are those commuting with the inner automorphisms, and complete groups are defined by all automorphisms being inner."
+      },
+      {
+        "id": "grp.homs.aut-of-s3",
+        "reason": "The example on S_3 as a normal subgroup and Exercise 9 use that every automorphism of S_3 is inner."
+      },
+      {
+        "id": "grp.homs.maximal-normal-subgroup",
+        "reason": "Both proofs of part 3 of the criteria use that a finite group has maximal normal subgroups above any proper normal subgroup and that M is maximal normal exactly when G/M is simple."
+      },
+      {
+        "id": "grp.homs.second-isomorphism",
+        "reason": "Proof B of the dihedral theorem uses it to see that a subgroup of D_n meets the rotations in a subgroup of index at most 2."
+      },
+      {
+        "id": "grp.homs.simple-abelian",
+        "reason": "The witness Q x C_2 and Exercise 4 (d) use that a simple abelian group has prime order."
+      },
+      {
+        "id": "grp.series.chain-conditions",
+        "reason": "The existence theorem assumes Max-n or Min-n, in the sequence form for Proof A and in the form with maximal and minimal members for Proof B."
+      },
+      {
+        "id": "grp.series.endomorphisms-under-chain-conditions",
+        "reason": "Exercise 17 applies both parts to a composite of an isomorphism with a projection or an inclusion."
+      },
+      {
+        "id": "grp.series.minimal-normal-subgroup-exists",
+        "reason": "The remark after the criteria and Exercise 4 (d) use that every non-trivial normal subgroup of a finite group contains a minimal normal subgroup."
+      },
+      {
+        "id": "grp.series.direct-factors-and-normality",
+        "reason": "Its part 4 gives the centre of an internal direct product as the product of the centres of the factors."
+      },
+      {
+        "id": "grp.zoo.dn-normal-subgroups",
+        "reason": "Proof A of the dihedral theorem inspects the list of normal subgroups of D_n."
+      },
+      {
+        "id": "grp.zoo.dn-subgroups",
+        "reason": "Proof A of the dihedral theorem uses that the subgroup generated by r^2 and a reflection meets the rotations in the subgroup generated by r^2 and is dihedral of order n."
+      },
+      {
+        "id": "grp.zoo.dn-centre",
+        "reason": "Both proofs of the dihedral theorem use the centre of D_n."
+      },
+      {
+        "id": "grp.zoo.dn-derived-subgroup-and-quotients",
+        "reason": "Proof B of the dihedral theorem uses the derived subgroup of D_n and the order of its abelianisation."
+      },
+      {
+        "id": "grp.zoo.q8-subgroup-lattice",
+        "reason": "Q_8 is indecomposable because the element of order 2 lies in every non-trivial subgroup."
+      },
+      {
+        "id": "grp.zoo.a4-normal-subgroups",
+        "reason": "A_4 is indecomposable because its normal subgroups are 1, V and A_4."
+      },
+      {
+        "id": "grp.zoo.dic3-data-sheet",
+        "reason": "The witness for the converse of the first criterion uses the element orders of the dicyclic group of order 12."
+      },
+      {
+        "id": "grp.permutations.normal-subgroups-of-s4",
+        "reason": "S_4 is indecomposable because its normal subgroups are 1, V, A_4 and S_4."
+      },
+      {
+        "id": "grp.permutations.centre-of-sn",
+        "reason": "The proof that S_n is indecomposable for n at least 5 uses that the centre of S_n is trivial."
+      },
+      {
+        "id": "grp.permutations.an-simple",
+        "reason": "The proof that S_n is indecomposable for n at least 5 uses that A_n is simple."
+      },
+      {
+        "id": "grp.zoo.q-and-q-mod-z",
+        "reason": "The theorem on cyclic groups treats Q and the Prüfer groups as defined there; Exercise 11 uses Q/Z."
+      },
+      {
+        "id": "grp.zoo.z-subgroups",
+        "reason": "The theorem on cyclic groups uses that the subgroups of Z are the groups nZ."
+      },
+      {
+        "id": "grp.abelian.subgroups-of-prufer",
+        "reason": "The theorem on cyclic groups uses that the subgroups of a Prüfer group are its layers and the whole group."
+      },
+      {
+        "id": "grp.abelian.indecomposable-group",
+        "reason": "The definition is compared with the definition for abelian groups given there, with which it agrees."
+      },
+      {
+        "id": "grp.abelian.finite-structure",
+        "reason": "Exercises 4 (e) and 15 use that a finite abelian group is a direct product of cyclic groups of prime power order."
+      },
+      {
+        "id": "grp.foundations.subgroups-of-cyclic",
+        "reason": "The theorem on cyclic groups and Exercises 5 and 14 use that a finite cyclic group has exactly one subgroup of each order dividing its order."
+      },
+      {
+        "id": "grp.pgroups.centre-nontrivial",
+        "reason": "Exercise 5 uses that a non-trivial finite p-group has a non-trivial centre."
+      },
+      {
+        "id": "grp.homs.cyclic-unit-groups",
+        "reason": "Exercise 15 uses the list of n for which the units modulo n form a cyclic group."
+      },
+      {
+        "id": "grp.solvable.closure-properties",
+        "reason": "Exercise 12 uses that a subgroup of a solvable group is solvable."
+      },
+      {
+        "id": "grp.solvable.derived-series",
+        "reason": "Exercise 12 uses that a non-trivial solvable group differs from its derived subgroup."
+      },
+      {
+        "id": "grp.classification.order-12",
+        "reason": "Exercise 6 (b) uses the list of the five groups of order 12 to say that it has found all the indecomposable ones."
+      },
+      {
+        "id": "grp.actions.cauchy",
+        "reason": "The witness Dic_3 and Exercise 5 use that a finite group whose order is divisible by a prime p has an element of order p."
+      },
+      {
+        "id": "grp.cosets.cyclic-over-central",
+        "reason": "The example of order 16 uses that a group whose quotient by its centre is cyclic is abelian, to bound the centre."
+      },
+      {
+        "id": "grp.cosets.normal-intersection-and-product",
+        "reason": "The lemma on regrouping uses that the product of two normal subgroups is a normal subgroup."
+      },
+      {
+        "id": "grp.homs.kernel-normal",
+        "reason": "The theorem on idempotents uses that the kernel of an endomorphism is a normal subgroup."
+      },
+      {
+        "id": "grp.homs.conjugation-automorphism",
+        "reason": "Proof B of the theorem on complete normal subgroups uses that conjugation by gh is conjugation by h followed by conjugation by g."
+      },
+      {
+        "id": "grp.pgroups.normal-meets-centre",
+        "reason": "The second solution of Exercise 5 uses that a non-trivial normal subgroup of a finite p-group meets the centre in more than the identity."
+      },
+      {
+        "id": "grp.homs.d3-is-s3",
+        "reason": "The pair identifies the subgroup of order 6 of D_6 generated by r^2 and s with S_3."
+      },
+      {
+        "id": "grp.solvable.perfect-group",
+        "reason": "Exercise 12 (c) uses that A_5 equals its derived subgroup."
+      },
+      {
+        "id": "grp.zoo.a4-derived-subgroup-and-quotient",
+        "reason": "Exercise 12 (b) uses that the derived subgroup of A_4 is V, of index 3."
+      },
+      {
+        "id": "grp.solvable.eg-derived-subgroup-of-symmetric-groups",
+        "reason": "Exercise 12 (b) uses that the derived subgroup of S_4 is A_4."
+      }
+    ],
+    "techniques": [
+      "tech.iterate-until-the-chain-stabilises",
+      "tech.choose-an-extremal-object",
+      "tech.recognise-a-product-from-inside",
+      "tech.read-invariants-of-a-product-factorwise",
+      "tech.abelianise",
+      "tech.act-on-normal-subgroup-by-automorphisms",
+      "tech.project-onto-a-factor",
+      "tech.distinguish-by-an-invariant",
+      "tech.take-a-maximal-normal-subgroup",
+      "tech.induct-on-the-order",
+      "tech.apply-dedekind-modular-law",
+      "tech.bezout-on-exponents",
+      "tech.index-two-contains-squares",
+      "tech.test-against-infinite-groups",
+      "tech.search-the-small-groups-first",
+      "tech.drop-a-hypothesis",
+      "tech.tabulate-and-guess",
+      "tech.count-elements-by-order",
+      "tech.work-coordinatewise"
+    ],
+    "connections": [
+      {
+        "from": "grp.series.indecomposable-group",
+        "rel": "generalises",
+        "to": "grp.abelian.indecomposable-group",
+        "reason": "In an abelian group every subgroup is normal and an internal direct product of two subgroups is an internal direct sum, so the definition here, read for an abelian group, is the definition given there."
+      },
+      {
+        "from": "grp.series.direct-decomposition-exists",
+        "rel": "uses",
+        "to": "grp.series.chain-conditions",
+        "reason": "Repeated splitting produces a strictly descending and a strictly ascending sequence of normal subgroups of G, and Min-n forbids the first and Max-n the second."
+      },
+      {
+        "from": "grp.series.krull-remak-schmidt",
+        "rel": "uses",
+        "to": "grp.series.direct-decomposition-exists",
+        "reason": "The uniqueness theorem compares two Remak decompositions; this theorem says that a group with Max-n or Min-n has at least one."
+      },
+      {
+        "from": "grp.series.direct-factors-and-idempotents",
+        "rel": "equivalent-to",
+        "to": "grp.products.retraction-gives-direct-factor",
+        "reason": "An idempotent endomorphism with image H is a retraction onto H followed by the inclusion of H, and a retraction onto a normal subgroup followed by the inclusion is an idempotent endomorphism with normal image; both theorems say that these exist exactly for direct factors."
+      },
+      {
+        "from": "grp.series.direct-factors-and-idempotents",
+        "rel": "illuminates",
+        "to": "grp.series.fitting-lemma",
+        "reason": "For a normal idempotent endomorphism the decomposition G = im x ker needs no chain condition; Fitting's lemma obtains the same shape of decomposition from a power of an arbitrary normal endomorphism."
+      },
+      {
+        "from": "grp.series.complete-normal-subgroup-is-a-direct-factor",
+        "rel": "uses",
+        "to": "grp.homs.n-over-c",
+        "reason": "Conjugation maps G to Aut(N) with kernel the centraliser of N; when Aut(N) consists of inner automorphisms the image of N is everything, which gives G = N C_G(N)."
+      },
+      {
+        "from": "grp.series.decomposition-of-dihedral-groups",
+        "rel": "equivalent-to",
+        "to": "grp.products.dihedral-direct-decomposition",
+        "reason": "Both say that D_n, for n at least 3, is a direct product of two proper subgroups exactly when n is twice an odd number, the factors then being a dihedral group of order n and the centre."
+      },
+      {
+        "from": "grp.series.indecomposability-criteria",
+        "rel": "uses",
+        "to": "grp.homs.maximal-normal-subgroup",
+        "reason": "Part 3 needs every proper normal subgroup of a finite group to lie in a maximal normal subgroup."
+      },
+      {
+        "from": "grp.series.false-complemented-normal-subgroup-is-a-direct-factor",
+        "rel": "same-idea-as",
+        "to": "grp.products.false-complemented-is-direct-factor",
+        "reason": "The same false statement with the same witness, A_3 in S_3; the unit here adds why no smaller witness exists."
+      },
+      {
+        "from": "grp.series.false-normal-subgroup-of-a-product-is-a-product",
+        "rel": "same-idea-as",
+        "to": "grp.products.false-normal-subgroups-are-products",
+        "reason": "Both use the diagonal of C_2 x C_2 as a normal subgroup of a product that is not the product of its intersections with the factors."
+      },
+      {
+        "from": "grp.series.indecomposable-cyclic-groups",
+        "rel": "uses",
+        "to": "grp.products.cyclic-coprime-splitting",
+        "reason": "A cyclic group whose order has two different prime factors is split by the coprime factorisation of its order."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/indecomposable_groups.py"
+      ],
+      "attack": {
+        "date": "2026-12-10",
+        "objections": 5,
+        "open": 0,
+        "note": "Mathematical review with SageMath."
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 167,
+      "last": 175,
+      "text": "# Indecomposable groups and the existence of direct decompositions\n\nA composition series breaks a group into simple pieces, but the pieces do not say how to put the group back together. A direct product is the one way of building a group from two others in which nothing is hidden: $H \\times K$ is known as soon as $H$ and $K$ are. So it is natural to ask how far a group can be split as a direct product, and what the pieces are when it can be split no further. Those pieces are the *indecomposable* groups. This lesson defines them, gives tests for recognising them, proves that a group satisfying a chain condition on normal subgroups is a direct product of finitely many of them, and describes direct factors by endomorphisms. Whether the pieces are determined by the group is the subject of [[grp.series.krull-remak-schmidt]], which needs Fitting's lemma ([[grp.series.fitting-lemma]]); neither is proved here.\n\nThroughout, $1$ stands for the trivial subgroup $\\lbrace e \\rbrace$ and for a trivial group. \"$G = H \\times K$\" for subgroups $H, K$ of $G$ means that $G$ is the internal direct product of $H$ and $K$ ([[grp.products.direct-factor]]): both are normal, $HK = G$ and $H \\cap K = 1$. The dihedral group $D_n$ of order $2n$ is generated by a rotation $r$ of order $n$ and a reflection $s$ with $s r s^{-1} = r^{-1}$; its elements are the rotations $r^k$ and the reflections $s r^k$. The groups $\\mathbb{Z}$, $\\mathbb{Q}$ and the Prüfer groups are written additively.\n\n## Two cases first"
+    },
+    {
+      "first": 208,
+      "last": 209,
+      "text": "## Statements"
+    },
+    {
+      "first": 307,
+      "last": 308,
+      "text": "## Proofs"
+    },
+    {
+      "first": 533,
+      "last": 534,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 685,
+      "last": 686,
+      "text": "## Exercises"
+    },
+    {
+      "first": 1117,
+      "last": 1191,
+      "text": "## Techniques in this lesson\n\n**[[tech.iterate-until-the-chain-stabilises]]: build a monotone sequence of subgroups and let a chain condition stop it.** Proof A of [[grp.series.direct-decomposition-exists]] splits a group again and again and reads the result as a descending sequence $G_n$ and an ascending sequence $K_n$ of normal subgroups. Where else: [[grp.series.endomorphisms-under-chain-conditions]], with the kernels and images of the powers of an endomorphism; [[grp.series.fitting-lemma]], where both sequences are stopped at once; [[grp.series.composition-series-iff-chain-conditions]].\n\n**[[tech.choose-an-extremal-object]]: take a smallest or largest member of a family.** Proof B of the existence theorem: a smallest direct factor without a Remak decomposition, a largest proper direct factor of $L$, a largest direct factor with a Remak decomposition. Where else: [[grp.series.minimal-normal-subgroup-exists]]; [[grp.series.max-iff-subgroups-finitely-generated]], Proof B; [[grp.order.acc-iff-maximal-condition]], which says that this technique and the one before are interchangeable.\n\n**[[tech.recognise-a-product-from-inside]]: find two subgroups with trivial intersection and product the whole group, and ask which of them is normal.** Every decomposition in the lesson is found this way: the pair, the decompositions of $C_n$, $D_{2m}$ and $C_6 \\times S_3$, and $G = N \\times C_G(N)$. Read negatively it gives the criteria: if no two normal subgroups other than $1$ meet only in $e$, there is no decomposition. Exercise 7 turns on the difference between one normal subgroup and two. Where else: [[grp.products.internal-direct-product]]; [[grp.products.retraction-gives-direct-factor]]; [[grp.products.semidirect-by-retraction]].\n\n**[[tech.read-invariants-of-a-product-factorwise]] (proposed): the centre, the derived subgroup and the abelianisation of $H \\times K$ are the products of those of $H$ and $K$.** So a group whose centre or abelianisation is too small to be a product of two non-trivial groups, or is indecomposable, has little room for two factors. Proof B of [[grp.series.decomposition-of-dihedral-groups]]; the squares in [[grp.series.eg-indecomposable-group-with-non-cyclic-centre]]; Exercises 5, 6 (c) and 12. Where else: [[grp.products.centre-of-product]]; [[grp.series.direct-factors-and-normality]], part 4; [[grp.series.unique-decomposition-without-central-automorphisms]], where a trivial centre or a trivial abelianisation makes the factors unique.\n\n**[[tech.abelianise]]: push the question into the largest abelian quotient.** Proof B of the dihedral theorem and Exercise 12: the abelianisation of a decomposable solvable group is decomposable. Where else: [[grp.solvable.abelianisation]]; [[grp.zoo.dn-derived-subgroup-and-quotients]].\n\n**[[tech.act-on-normal-subgroup-by-automorphisms]]: let $G$ act on a normal subgroup $N$ by conjugation and use what is known about $\\operatorname{Aut}(N)$.** Both proofs of [[grp.series.complete-normal-subgroup-is-a-direct-factor]]; Exercises 8 and 9. Where else: [[grp.homs.n-over-c]]; [[grp.products.normal-prime-order-index-two]].\n\n**[[tech.take-a-maximal-normal-subgroup]].** Proof A of part 3 of the criteria takes a maximal normal subgroup in each factor; Proof B puts each factor inside one. Where else: [[grp.series.maximal-normal-subgroup]]; [[grp.series.two-maximal-normal-subgroups]].\n\n**[[tech.project-onto-a-factor]].** A subgroup of $H \\times K$ is studied through its intersections with the factors: it need not be their product ([[grp.series.false-normal-subgroup-of-a-product-is-a-product]]), and it is when the orders are coprime (Exercise 16). The projection itself, as an endomorphism of $G$, is the subject of [[grp.series.direct-factors-and-idempotents]]. Where else: [[grp.products.goursat]]; [[grp.products.subdirect-product]].\n\n**[[tech.distinguish-by-an-invariant]].** Element orders tell $A_4$ from $\\mathrm{Dic}_3$ (Exercise 6) and $Q_8 \\times C_2$ from $D_4 \\times C_2$ (Exercise 10); the centre tells $S_3 \\times C_4$ from $S_3 \\times V_4$ (Exercise 9) and fails to tell the pair of Exercise 10 apart. Where else: [[grp.classification.eg-order-8-invariant-table]].\n\n**[[tech.induct-on-the-order]]** (Exercise 13), **[[tech.apply-dedekind-modular-law]]** (Exercise 4 (a), and the uniqueness of the complement of a complete normal subgroup), **[[tech.bezout-on-exponents]]** (Exercises 11 and 16), **[[tech.index-two-contains-squares]]** (Exercise 10 (d)), **[[tech.count-elements-by-order]]** (Exercise 14), **[[tech.work-coordinatewise]]** (Exercise 10 (b)) and **[[tech.tabulate-and-guess]]** (Exercise 15) are each used once or twice, as named in the solutions. Where else: [[grp.series.composition-series-exists]]; [[grp.cosets.dedekind-intermediate]]; [[grp.products.cyclic-coprime-splitting]].\n\n**[[tech.search-the-small-groups-first]], [[tech.test-against-infinite-groups]] and [[tech.drop-a-hypothesis]].** The false statements are settled by $C_4$, $V_4$, $S_3$, $D_4$, $Q_8$, $D_6$ and $\\mathrm{Dic}_3$, each with a reason why no smaller witness exists; the finiteness in part 3 of the criteria and the chain condition in the existence theorem are tested on $\\mathbb{Q} \\times C_2$, $\\mathbb{Z} \\times C_2$ and an infinite direct sum; the two hypotheses on a complete normal subgroup are dropped one at a time. Where else: [[grp.zoo.counterexamples]]; [[grp.series.max-and-min-are-independent]].\n\nExercises 1, 2, 3 and 17 use no registry technique.\n\n## Connections\n\n- **What the lesson uses.** The recognition of internal direct products and the behaviour of quotients, centres and derived subgroups in a product come from the cluster on products ([[grp.products.internal-direct-product]], [[grp.products.internal-product-of-many]], [[grp.products.quotient-of-internal-product]], [[grp.products.centre-of-product]]). The existence theorem rests on the chain conditions of the previous lesson ([[grp.series.chain-conditions]]), and part 3 of the criteria on maximal normal subgroups ([[grp.homs.maximal-normal-subgroup]]). The dihedral theorem uses the data on $D_n$ from the zoo.\n- **The abelian case.** For abelian groups the definition is [[grp.abelian.indecomposable-group]], which this lesson generalises without changing its meaning. There the finite indecomposable groups are known completely: they are the cyclic groups of prime power order ([[grp.abelian.finite-structure]]; Exercise 4 (e)). Nothing like that holds for non-abelian groups: $S_n$, $Q_8$, $A_4$, every simple group, every non-trivial finite $p$-group with cyclic centre and many more are indecomposable.\n- **Overlap with the cluster on products.** [[grp.products.retraction-gives-direct-factor]] is the theorem on idempotents in other words. The decomposition of dihedral groups and the indecomposability of $S_n$ and $Q_8$ are planned there as [[grp.products.dihedral-direct-decomposition]], [[grp.products.sn-indecomposable]] and [[grp.products.q8-is-no-product]]; two false statements of this lesson have the same witnesses as [[grp.products.false-complemented-is-direct-factor]] and [[grp.products.false-normal-subgroups-are-products]]. The theorem on complete normal subgroups is close to the planned [[grp.products.inner-action-gives-direct-product]] and [[grp.products.holomorph-of-complete-group]].\n- **What uses it.** The next two lessons. [[grp.series.fitting-lemma]] starts from normal endomorphisms ([[grp.series.normal-endomorphism]]) and proves that in an indecomposable group with Max-n and Min-n a normal endomorphism is nilpotent or an automorphism ([[grp.series.indecomposable-normal-endomorphisms]]); the theorem on idempotents here is the case of an endomorphism with $\\varepsilon^2 = \\varepsilon$, where no chain condition is needed. [[grp.series.krull-remak-schmidt]] proves that two Remak decompositions of a group with both chain conditions have the same number of factors, isomorphic in pairs; the existence half is [[grp.series.direct-decomposition-exists]].\n- **Easily confused.** Indecomposable is not simple ($C_4$). A normal subgroup with a complement is not a direct factor ($A_3$ in $S_3$). A Remak decomposition is not unique as a set of subgroups ($V_4$), although for finite groups its factors are unique up to isomorphism. The factors of a decomposition of $H \\times K$ need not come from $H$ and $K$. Subgroups and quotients of indecomposable groups can be decomposable. Max-n or Min-n is enough for existence; uniqueness, in the next lessons, asks for both.\n- **Looked for and not found.** A criterion for indecomposability that is both necessary and sufficient and easier to check than the definition. The theorem on idempotents is necessary and sufficient, but checking it is the same work as looking for decompositions. A second idea for the existence theorem: both proofs given are the same idea.\n\n## Check record\n\nWritten 9 December 2026. **Mathematics review, 10 December 2026.** Re-derived the arguments and checked finite decompositions and unit groups with `lessons/audit/cas/sage/indecomposable_groups.py`. Made factor order explicit in the definition, restored the non-trivial and finite hypotheses where needed, supplied a counterexample to the converse in Exercise 4(b), and excluded $p=2$ from the Fermat-prime characterization.\n\n**Script.** `checks/indecomposable_groups.py` is plain Python with its own permutation arithmetic. It lists every normal subgroup of a finite group and decides decomposability by trying every pair of normal subgroups. It asserts:\n\n- for the pair: the subgroups named in $C_6$, $D_6$, $C_4$ and $D_4$, the orders of the six normal subgroups of $D_4$, and that all but the trivial one contain $r^2$;\n- for the examples: the Remak decompositions of $C_{12}$, $C_2 \\times C_4$, $D_6$, $S_3 \\times S_3$ (one decomposition only) and $C_6 \\times S_3$, with the subgroup $T$; the numbers $3$, $4$, $2$ of decompositions of $V_4$, $C_2 \\times C_4$, $D_6$; the decomposable groups among those of order at most $8$ in its list; the counts $16/8/8$, $6/4/4$ and $10/5/2$ of endomorphisms, idempotent endomorphisms and normal idempotent endomorphisms of $V_4$, $C_6$, $S_3$; the centraliser of $\\langle r^2, s \\rangle$ in $D_6$, of $A_4$ in $S_4$ and of the subgroup of order $2$ in $C_4$; and, for the group of order $16$, its order, the relation $bab^{-1} = a^{-1}$, its centre, its derived subgroup, its three squares and that it is indecomposable;\n- for the false statements with `check=script`: the witnesses $C_4$, $V_4$ in $D_4$, $Q_8$ modulo its centre, the diagonal of $C_2 \\times C_2$, $D_6$, $A_3$ in $S_3$, and $\\mathrm{Dic}_3$ with its element orders, its normal subgroups of orders $2$ and $3$ and its indecomposability;\n- for Exercises 1, 2, 6, 7, 10, 12, 14 and 15: the answers given. In Exercise 12 this includes the example $A_5 \\times C_2$ of part (c). In Exercise 14 (c) the formula $p^2$ is asserted for $p = 2$ and $p = 3$ only. For Exercise 15 the script asserts the table for $3 \\le n \\le 12$, decides the indecomposability of $U(n)$ by brute force for $n \\le 120$ and compares with the description proved.\n\n**Tested on instances, and not marked `script`.** The script also tests the following, without the units being marked:\n\n- [[grp.series.indecomposable-cyclic-groups]], parts 1 and 2: $C_n$ is indecomposable exactly when $n$ is a prime power, and the factor orders of a Remak decomposition, for $n \\le 64$;\n- [[grp.series.decomposition-of-dihedral-groups]]: for $3 \\le n \\le 14$, $D_n$ is decomposable exactly when $n \\equiv 2 \\pmod 4$, its centre and derived subgroup, and for $n = 6, 10, 14$ that the decompositions are exactly the two named, with first factor having the element orders of $D_{n/2}$ and indecomposable; that $S_3$, $S_4$, $S_5$, $Q_8$, $A_4$, $D_4$, $D_5$ are indecomposable and that $S_3$, $S_4$, $S_5$, $Q_8$, $A_4$, $D_4$, $D_8$ each have a smallest non-trivial normal subgroup contained in all others;\n- [[grp.series.direct-factors-and-idempotents]], on $V_4$, $C_6$, $S_3$ and $C_{12}$: the normal idempotent endomorphisms correspond exactly to the ordered pairs $(H, K)$ with $G = H \\times K$, and an idempotent endomorphism is normal exactly when its image is a normal subgroup;\n- [[grp.series.indecomposability-criteria]], on $27$ finite groups of orders up to $36$: whenever the hypothesis of part 1 or of part 3 holds the group is indecomposable, and every decomposable group in the list has at least two maximal normal subgroups;\n- Exercise 4: the witnesses of (b) and (c), and (a) for the normal subgroups above each direct factor in three groups; Exercise 9: only that $S_3 \\times C_4$ and $S_3 \\times V_4$ have different centres;\n- Exercise 5, on seven $p$-groups with cyclic centre of orders $8$, $9$, $16$ and $27$;\n- Exercise 16, on four products of groups of coprime orders, for normal subgroups only.\n\n**Not checked by the script.** Everything about infinite groups: part 3 of the theorem on cyclic groups, the existence theorem beyond finite groups, [[grp.series.eg-infinite-direct-sum-has-no-remak-decomposition]], [[grp.series.false-one-maximal-normal-subgroup-means-indecomposable]], Exercises 4 (d), 4 (e), 11 and 17. The claims \"order $N$ is least\" in the false statements are argued in the text; the script supports only the one for $\\mathrm{Dic}_3$, and that one relies on a quoted list of the groups of order less than $12$. The general theorems stand on their proofs alone.\n\n**Departures from the plan.**\n\n- A lemma is added, [[grp.series.direct-factors-compose]], because the existence proof needs that a direct factor of a direct factor is a direct factor of the whole group and that decompositions of two factors combine.\n- [[grp.series.direct-decomposition-exists]] is stated for $G \\ne 1$; the plan does not exclude the trivial group, which has no Remak decomposition in the sense defined here. A second proof is added (`proof-extremal-direct-factor`); it is the same idea as the planned proof in another packaging, and the lesson says so.\n- [[grp.series.indecomposability-criteria]]: a second proof of part 3 is added (`proof-both-factors-lie-in-the-one-maximal-normal-subgroup`), and the remark that for finite groups part 2 is the condition \"exactly one minimal normal subgroup\".\n- [[grp.series.indecomposable-cyclic-groups]]: part 2 (uniqueness of the Remak decomposition of a finite cyclic group) is added.\n- [[grp.series.direct-factors-and-idempotents]]: part 2 (any idempotent endomorphism gives a semidirect decomposition, and it is normal exactly when its image is) and part 3 are added. Normal endomorphisms are not given a unit here; the condition is stated and [[grp.series.normal-endomorphism]] is pointed to.\n- [[grp.series.complete-normal-subgroup-is-a-direct-factor]]: the uniqueness of the complement and a second proof (`proof-build-the-retraction`) are added.\n- [[grp.series.decomposition-of-dihedral-groups]]: part 2 says more than the plan (exactly two decompositions). Proof B follows the plan's idea but needs two things the idea line does not mention: that every non-trivial subgroup of $D_n$ differs from its derived subgroup, and that the quotient of $D_n$ by a non-abelian normal subgroup is cyclic. A third proof unit covers $S_n$, $Q_8$ and $A_4$. For $S_n$ with $n \\ge 5$ it relies on the simplicity of $A_n$, which is planned and not yet written.\n- False statements added: [[grp.series.false-indecomposable-means-normal-subgroups-meet]] and [[grp.series.false-one-maximal-normal-subgroup-means-indecomposable]]. The second shows that the word \"finite\" in the plan's third criterion is needed.\n- The plan's example \"$S_n$ normal in $G$ for $n$ not $2$ or $6$\" is stated conditionally on [[grp.permutations.aut-of-sn]], which is planned and not written; only the case $S_3$ is used in exercises.\n- Exercise themes of the plan not set as written: \"a group with a unique minimal normal subgroup lying in all non-trivial normal subgroups is indecomposable\" is part 2 of the criteria, proved in the lesson, and applied in the proof of part 3 of the dihedral theorem and in Exercise 4 (d); \"$D_n$ is decomposable iff $n = 2$ mod $4$\" is a theorem with two proofs; \"$\\mathbb{Q}$, $\\mathbb{Z}$ and the Prüfer groups are indecomposable\" is proved in the lesson, and Exercise 11 extends it; the existence for groups with Min-n is Proof B; \"find all idempotent endomorphisms of a small group\" is the example and Exercise 2; the theme on retractions is [[grp.products.retraction-gives-direct-factor]] and is cited; \"$S_3$ normal in $G$\" is the example, Exercise 8 and Exercise 9; the theme on the centre of a product is Exercise 10, where the centre turns out not to separate $Q_8 \\times C_2$ from $D_4 \\times C_2$ and the count of involutions does. The plan's remark on the group of order $16$ is an example of its own, not part of Exercise 5. Exercises beyond the plan: 14, 16, 17.\n- The plan's theme \"true or false: the false statements of this lesson; a direct factor of a direct factor is a direct factor; if $N$ is a direct factor of $G$ and $N \\le H \\le G$ then $N$ is a direct factor of $H$\" is set only in part: the last item is Exercise 4 (a); \"a direct factor of a direct factor\" is part 1 of the added lemma; the false statements are units of the lesson and are not asked again, and Exercise 4 (b) to (e) ask neighbouring statements instead.\n- The `assumes` list is not the plan's. The plan's `grp.products.direct-product`, `grp.cosets.dedekind-law`, `grp.homs.automorphism-group`, `grp.series.maximal-normal-subgroup`, `grp.series.minimal-normal-subgroups-commute`, `grp.zoo.dn` and `grp.zoo.q8` are replaced by the more specific written units that the proofs and solutions cite, and units from other clusters used by the exercises are added.\n- No exercise at level 4.\n- None of the plan's five technique ids is in the registry. Registry ids are used, and `tech.read-invariants-of-a-product-factorwise` is proposed for the plan's `tech.centre-of-a-product`."
+    }
+  ],
+  "units": [
+    "grp.series.pair-two-groups-that-split-and-two-that-do-not",
+    "grp.series.indecomposable-group",
+    "grp.series.direct-factors-compose",
+    "grp.series.direct-decomposition-exists",
+    "grp.series.indecomposability-criteria",
+    "grp.series.indecomposable-cyclic-groups",
+    "grp.series.direct-factors-and-idempotents",
+    "grp.series.complete-normal-subgroup-is-a-direct-factor",
+    "grp.series.decomposition-of-dihedral-groups",
+    "grp.series.direct-factors-compose.proof-check-the-three-conditions",
+    "grp.series.direct-decomposition-exists.proof-keep-splitting-until-a-chain-condition-objects",
+    "grp.series.direct-decomposition-exists.proof-extremal-direct-factor",
+    "grp.series.indecomposability-criteria.proof-factors-meet-trivially",
+    "grp.series.indecomposability-criteria.proof-both-factors-lie-in-the-one-maximal-normal-subgroup",
+    "grp.series.indecomposable-cyclic-groups.proof-two-subgroups-always-meet",
+    "grp.series.direct-factors-and-idempotents.proof-projection-onto-a-factor",
+    "grp.series.complete-normal-subgroup-is-a-direct-factor.proof-every-conjugation-is-inner-on-n",
+    "grp.series.complete-normal-subgroup-is-a-direct-factor.proof-build-the-retraction",
+    "grp.series.decomposition-of-dihedral-groups.proof-inspect-the-normal-subgroups",
+    "grp.series.decomposition-of-dihedral-groups.proof-centre-and-abelian-quotient-of-a-product",
+    "grp.series.decomposition-of-dihedral-groups.proof-one-normal-subgroup-inside-all-others",
+    "grp.series.eg-indecomposable-standard-groups",
+    "grp.series.eg-remak-decompositions-of-small-groups",
+    "grp.series.eg-decomposable-in-more-than-one-way",
+    "grp.series.eg-idempotent-endomorphisms-of-small-groups",
+    "grp.series.eg-symmetric-group-as-a-normal-subgroup",
+    "grp.series.eg-indecomposable-group-with-non-cyclic-centre",
+    "grp.series.eg-infinite-direct-sum-has-no-remak-decomposition",
+    "grp.series.false-indecomposable-means-simple",
+    "grp.series.false-subgroups-of-indecomposable-groups-are-indecomposable",
+    "grp.series.false-quotients-of-indecomposable-groups-are-indecomposable",
+    "grp.series.false-normal-subgroup-of-a-product-is-a-product",
+    "grp.series.false-dihedral-groups-are-indecomposable",
+    "grp.series.false-complemented-normal-subgroup-is-a-direct-factor",
+    "grp.series.false-indecomposable-means-normal-subgroups-meet",
+    "grp.series.false-one-maximal-normal-subgroup-means-indecomposable",
+    "x.grp.series.indecomposable-groups.01",
+    "x.grp.series.indecomposable-groups.02",
+    "x.grp.series.indecomposable-groups.03",
+    "x.grp.series.indecomposable-groups.04",
+    "x.grp.series.indecomposable-groups.05",
+    "x.grp.series.indecomposable-groups.06",
+    "x.grp.series.indecomposable-groups.07",
+    "x.grp.series.indecomposable-groups.08",
+    "x.grp.series.indecomposable-groups.09",
+    "x.grp.series.indecomposable-groups.10",
+    "x.grp.series.indecomposable-groups.11",
+    "x.grp.series.indecomposable-groups.12",
+    "x.grp.series.indecomposable-groups.13",
+    "x.grp.series.indecomposable-groups.14",
+    "x.grp.series.indecomposable-groups.15",
+    "x.grp.series.indecomposable-groups.16",
+    "x.grp.series.indecomposable-groups.17"
+  ]
+}

@@ -1,0 +1,24 @@
+id: grp.products.product-of-structures
+kind: definition
+cluster: products
+status: draft
+body: |-
+  **Definition (product of two structures of one kind).** The same construction works for any kind of algebraic structure given by operations and named elements. Let $A$ and $B$ be two structures of the same kind. On the set $A \times B$ define every operation entry by entry and take each named element to be the pair of the named elements of $A$ and $B$. For instance:
+
+  - *monoids*: $(a, b)(a', b') = (aa', bb')$, with identity $(e, e)$;
+  - *rings with identity*: $(a, b) + (a', b') = (a + a', b + b')$ and $(a, b)(a', b') = (aa', bb')$, with zero $(0, 0)$ and identity $(1, 1)$;
+  - *modules over a fixed ring $R$*: entrywise addition and $r(a, b) = (ra, rb)$ for $r \in R$;
+  - *lattices*: $(a, b) \wedge (a', b') = (a \wedge a', b \wedge b')$ and $(a, b) \vee (a', b') = (a \vee a', b \vee b')$.
+
+  Every law of the kind that says two expressions are equal for all choices of the letters (associativity, commutativity, distributivity, the identity laws, the absorption laws) holds in $A \times B$, because it holds in each entry separately. So the product of two monoids is a monoid, of two rings a ring, of two modules a module and of two lattices a lattice. A law of another shape need not pass to the product; the false statement [[grp.products.false-product-of-fields-is-a-field]] shows this for fields.
+source:
+  path: lessons/groups/products/01-direct-product.md
+  first: 173
+  last: 182
+references:
+- grp.products.false-product-of-fields-is-a-field
+relations:
+- relation: generalises
+  target: grp.products.direct-product
+  reason: The direct product of groups is the product of structures for the structure of a group; the
+    same componentwise definition gives products of monoids, rings, modules and lattices.

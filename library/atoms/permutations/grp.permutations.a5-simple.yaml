@@ -1,0 +1,38 @@
+id: grp.permutations.a5-simple
+kind: statement
+cluster: permutations
+status: draft
+body: '**Theorem ($A_5$ is simple).** The only normal subgroups of $A_5$ are $\lbrace e \rbrace$ and $A_5$.
+  Since $A_5$ has $60$ elements, it is not trivial, so $A_5$ is a simple group.'
+source:
+  path: lessons/groups/permutations/10-a5-simple.md
+  first: 162
+  last: 164
+references: []
+relations:
+- relation: uses
+  target: grp.permutations.classes-of-a5
+  reason: Exercise 16 proves that A_5 is simple from its class sizes 1, 15, 20, 12, 12, since a normal
+    subgroup is a union of classes containing the identity and its order divides 60.
+- relation: uses
+  target: grp.homs.simple-group
+  reason: The statement is that the only normal subgroups of A_5 are the trivial subgroup and A_5, and
+    that A_5 is not trivial.
+- relation: contrasts-with
+  target: grp.permutations.a4-not-simple
+  reason: For A_4 the class sizes 1 and 3 add up to 4, a divisor of 12, and those two classes form the
+    normal subgroup V; for A_5 no sum of class sizes containing the 1 is a divisor of 60 other than 1
+    and 60.
+- relation: illuminates
+  target: grp.sylow.simple-of-order-60
+  reason: Proof C uses only the numbers of elements of orders 2, 3 and 5 and the trivial centre, which
+    is the kind of information the Sylow theorems give about an unknown group of order 60.
+- relation: illuminates
+  target: grp.sylow.no-simple-below-60
+  reason: A_5 is a simple group of order 60 that is not abelian, so 60 is attained as the order of such
+    a group; that no smaller order is attained is the other statement.
+- relation: same-idea-as
+  target: grp.linear.psl-simple
+  reason: Proof B and the standard proof for the projective special linear groups have the same two steps,
+    a commutator that turns an arbitrary non-identity element of a normal subgroup into an element of
+    one generating conjugacy class (a 3-cycle, a transvection), and then the whole class by normality.

@@ -1,0 +1,21 @@
+id: grp.nilpotent.false-frattini-monotone
+kind: refuted-claim
+cluster: nilpotent
+status: draft
+body: |-
+  **False: "$\Phi(H) \le \Phi(G)$ for every subgroup $H$ of a finite group $G$."**
+
+  *Why it is tempting.* It is true for normal subgroups ([[grp.nilpotent.frattini-of-normal-subgroup]]) and for all subgroups of a $p$-group (part 2 of [[grp.pgroups.frattini-of-subgroups-and-quotients]]). The same statement is refuted, with $S_4$ as the first witness, in [[grp.pgroups.false-frattini-of-subgroup-in-general]]; this unit adds which witness is smallest.
+source:
+  path: lessons/groups/nilpotent/09-frattini-subgroup.md
+  first: 470
+  last: 484
+references:
+- grp.nilpotent.frattini-of-normal-subgroup
+- grp.pgroups.false-frattini-of-subgroup-in-general
+- grp.pgroups.frattini-of-subgroups-and-quotients
+relations:
+- relation: same-idea-as
+  target: grp.pgroups.false-frattini-of-subgroup-in-general
+  reason: Both refute the same statement; the unit there gives S_4 and the group of order 20 as witnesses,
+    the unit here shows that 20 is the least order of a witness.

@@ -1,0 +1,62 @@
+id: x.grp.linear.projective-space.14.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **Answer.** (a) Three orbits: $\lbrace \ell \rbrace$; the $18$ lines that meet $\ell$ in a point; the $16$ lines that do not meet $\ell$. (b) Three orbits, of sizes $1$, $q(q + 1)^2$ and $q^4$. (c) Two orbits; not $2$-transitive. (d) Yes, primitive.
+
+  *An invariant.* Two different lines are two-dimensional subspaces $U \ne W$ of $\mathbb{F}_q^4$, and $\dim(U \cap W) = 4 - \dim(U + W)$ is $1$ or $0$, since $U + W$ has dimension $3$ or $4$. So two different lines either meet in exactly one point (and span a plane) or do not meet (and span the whole space); call them *meeting* or *skew*. A matrix preserves dimensions of intersections, so $G_\ell$ cannot carry a line meeting $\ell$ to a line skew to $\ell$.
+
+  *Transitivity on each kind.* Let $m, m'$ both meet $\ell$ in a point. Choose $v_1$ spanning $\ell \cap m$, then $v_2$ with $\ell = \langle v_1, v_2 \rangle$ and $v_3$ with $m = \langle v_1, v_3 \rangle$; the vectors $v_1, v_2, v_3$ are independent (they span $\ell + m$, of dimension $3$); extend by $v_4$ to a basis. Choose $u_1, \dots, u_4$ in the same way for $m'$. The matrix $A$ with $Av_i = u_i$ ([[grp.linear.regular-action-on-bases]]) sends $\ell = \langle v_1, v_2 \rangle$ to $\langle u_1, u_2 \rangle = \ell$ and $m$ to $m'$. If $m, m'$ are both skew to $\ell$: take bases $v_1, v_2$ of $\ell$ and $v_3, v_4$ of $m$, which together form a basis of $\mathbb{F}_q^4$ because $\ell + m$ is everything; do the same with $m'$; the matrix carrying one basis to the other fixes $\ell$ and sends $m$ to $m'$. So the orbits of $G_\ell$ are $\lbrace \ell \rbrace$, the lines meeting $\ell$, and the lines skew to $\ell$.
+
+  *Sizes.* A line meeting $\ell$ is found by choosing its point $x$ on $\ell$ ($q + 1$ ways) and then a line through $x$ other than $\ell$. There are $(q^3 - 1)/(q - 1) = q^2 + q + 1$ lines through $x$ (statement 4 of [[grp.linear.projective-space-action]]), so $q^2 + q$ choices. Each meeting line is counted once, because it meets $\ell$ in one point. That gives $(q + 1)(q^2 + q) = q(q + 1)^2$. The total number of lines is $\binom{4}{2}_q = (q^2 + 1)(q^2 + q + 1) = q^4 + q^3 + 2q^2 + q + 1$, so the number of skew lines is $q^4 + q^3 + 2q^2 + q + 1 - 1 - (q^3 + 2q^2 + q) = q^4$. For $q = 2$: $1 + 18 + 16 = 35$. (Directly: a line skew to $\langle e_1, e_2 \rangle$ has a unique basis of the form $e_3 + a$, $e_4 + b$ with $a, b \in \langle e_1, e_2 \rangle$, which gives $q^2 \cdot q^2$ lines.)
+
+  (c) $G$ is transitive on $\Lambda$, so the orbits of $G$ on ordered pairs of distinct lines correspond to the orbits of $G_\ell$ on $\Lambda$ without $\ell$: an orbit of pairs is sent to the set of $m$ with $(\ell, m)$ in it. There are two. A $2$-transitive action would have one.
+
+  (d) Let $B$ be a block containing $\ell$ with more than one element. If $g \in G_\ell$ then $\ell \in gB \cap B$, so $gB = B$. So $B$ is a union of orbits of $G_\ell$: it is $\lbrace \ell \rbrace$ together with the meeting lines, or with the skew lines, or with both. The translates $gB$, $g \in G$, are blocks of the same size which cover $\Lambda$, and two of them are equal or disjoint (if $gB \cap hB \ne \emptyset$ then $h^{-1}gB \cap B \ne \emptyset$, so $h^{-1}gB = B$). So $|B|$ divides $|\Lambda| = 1 + q(q + 1)^2 + q^4$ ([[grp.permutations.block-size-divides-degree]]).
+
+  - If $|B| = 1 + q(q + 1)^2$, then $|B|$ divides $|\Lambda| - |B| = q^4$. But $|B| = q^3 + 2q^2 + q + 1$ leaves remainder $1$ on division by the prime $p$ of which $q$ is a power, so it is coprime to $q^4$; and $|B| > 1$. Impossible.
+  - If $|B| = 1 + q^4$, then $|B|$ divides $|\Lambda| - |B| = q(q + 1)^2 = q^3 + 2q^2 + q$. For $q \ge 3$, $q^4 \ge 3q^3 \ge q^3 + 6q^2 > q^3 + 2q^2 + q$, so $0 < q(q + 1)^2 < |B|$, and $|B|$ cannot divide it. For $q = 2$, $|B| = 17$ does not divide $18$. Impossible.
+
+  So $B = \Lambda$, and the action is primitive.
+
+  *What else a reader might find.* The action on lines is primitive and not $2$-transitive, so the converse of "a $2$-transitive action is primitive" fails here too ([[grp.permutations.false-primitive-is-2-transitive]]). The same argument sorts pairs of $k$-dimensional subspaces of $\mathbb{F}_q^n$ by the dimension of their intersection, and shows that $GL_n(\mathbb{F}_q)$ is transitive on the pairs with a given dimension of intersection. For points the invariant is empty, which is $2$-transitivity. A reader may also notice that the three orbit sizes for $q = 2$ are $1$, $18$, $16$ while for the action of $A_7$ or $S_7$ on the $35$ three-element subsets of a seven-element set the corresponding sizes are $1$, $12$, $18$, $4$.
+source:
+  path: lessons/groups/linear/07-projective-space.md
+  first: 868
+  last: 903
+solves: x.grp.linear.projective-space.14
+techniques:
+- atom: tech.count-by-successive-choices
+  citation: '[[tech.extend-to-a-basis]] for the transitivity; [[tech.restrict-the-action-to-a-subgroup]]
+    for the passage from orbits on pairs to orbits of $G_\ell$; [[tech.count-by-successive-choices]] for
+    the sizes.'
+- atom: tech.extend-to-a-basis
+  citation: '[[tech.extend-to-a-basis]] for the transitivity; [[tech.restrict-the-action-to-a-subgroup]]
+    for the passage from orbits on pairs to orbits of $G_\ell$; [[tech.count-by-successive-choices]] for
+    the sizes.'
+- atom: tech.restrict-the-action-to-a-subgroup
+  citation: '[[tech.extend-to-a-basis]] for the transitivity; [[tech.restrict-the-action-to-a-subgroup]]
+    for the passage from orbits on pairs to orbits of $G_\ell$; [[tech.count-by-successive-choices]] for
+    the sizes.'
+references:
+- grp.actions.orbits-on-pairs
+- grp.linear.bruhat
+- grp.linear.parabolic-subgroups
+- grp.linear.projective-space-action
+- grp.linear.regular-action-on-bases
+- grp.permutations.block-size-divides-degree
+- grp.permutations.false-primitive-is-2-transitive
+- grp.permutations.primitive-iff-stabiliser-maximal
+- tech.count-by-successive-choices
+- tech.extend-to-a-basis
+- tech.restrict-the-action-to-a-subgroup
+annotations:
+  technique_note:
+  - '[[tech.extend-to-a-basis]] for the transitivity; [[tech.restrict-the-action-to-a-subgroup]] for the
+    passage from orbits on pairs to orbits of $G_\ell$; [[tech.count-by-successive-choices]] for the sizes.'
+  related_uses:
+  - The orbits of $G$ on pairs of subspaces are the simplest case of the relative position of two flags
+    ([[grp.linear.bruhat]]); primitivity says that $G_\ell$ is a maximal subgroup ([[grp.permutations.primitive-iff-stabiliser-maximal]]),
+    one of the maximal parabolic subgroups of [[grp.linear.parabolic-subgroups]]; orbits of a point stabiliser
+    as a way to count orbits on pairs is [[grp.actions.orbits-on-pairs]].

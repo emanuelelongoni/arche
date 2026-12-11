@@ -1,0 +1,15 @@
+id: grp.linear.eg-collinear-points-stay-collinear
+kind: example
+cluster: linear
+status: draft
+body: |-
+  **Non-example (three collinear points cannot be pulled apart).** In the Fano plane no matrix carries $(100, 010, 110)$ to $(100, 010, 001)$: a matrix fixing $100$ and $010$ is linear, so it sends $110 = 100 + 010$ to $100 + 010 = 110$. On the other hand four matrices fix all of $100, 010, 110$: the third column may be any of the four vectors outside $\lbrace 000, 100, 010, 110 \rbrace$. So for three collinear points the rule "a matrix is determined by the images of the points" fails in both directions: some targets cannot be reached, and those that can are reached more than once. Compare a frame of the Fano plane, $(100, 010, 001, 111)$: its image determines the matrix and can be any frame.
+
+  **Dropping hypotheses.** *"$n \ge 3$" in the theorem on triples:* for $n = 2$ there are no non-collinear triples, and $SL_2(F)$ need not be transitive on the collinear ones ([[grp.linear.false-psl2-three-transitive]]). *"Every $n$ of the points span" in the theorem on frames:* with distinct points only, both existence and uniqueness fail, as the non-example shows. *$PGL_n$ replaced by $PSL_n$ in the theorem on frames:* since $PGL_n(F)$ acts simply transitively on frames, the orbits of the subgroup $\pi(SL_n(F))$ on frames correspond to its cosets in $PGL_n(F)$, so their number is the index $|F^\ast/(F^\ast)^n|$ (statement 2 of [[grp.linear.psl-inside-pgl]]); $PSL_n(F)$ is transitive on frames only when every element of $F^\ast$ is an $n$-th power. *"$n \ge 3$" in statement 3 of the theorem on points and hyperplanes:* for $n = 2$ the two actions coincide.
+source:
+  path: lessons/groups/linear/07-projective-space.md
+  first: 455
+  last: 459
+references:
+- grp.linear.false-psl2-three-transitive
+- grp.linear.psl-inside-pgl

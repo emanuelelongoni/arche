@@ -1,0 +1,36 @@
+id: x.grp.classification.orders-2p-pq-and-p-squared.10.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **Answer.** $C_3 \times C_3$.
+
+  Write $[x, y, z]$ for the matrix with first row $1, x, z$, second row $0, 1, y$ and third row $0, 0, 1$, where $x, y, z \in \mathbb{F}_3$. There are $27$ such matrices, and multiplying out,
+
+  $$[x, y, z]\,[x', y', z'] = [x + x',\ y + y',\ z + z' + x y'] .$$
+
+  *The centre.* $[x, y, z]$ and $[x', y', z']$ commute exactly when $x y' = x' y$. Taking $x' = 0$, $y' = 1$ shows that a central element has $x = 0$; taking $x' = 1$, $y' = 0$ shows $y = 0$. Conversely $[0, 0, z]$ commutes with everything. So $Z(H) = \lbrace [0, 0, z] \rbrace$, of order $3$, and $H / Z(H)$ has order $9$.
+
+  *Which group of order 9.* By [[grp.classification.eg-order-9]] it is $C_9$ or $C_3 \times C_3$. $H$ is not abelian: $[1, 0, 0][0, 1, 0] = [1, 1, 1]$ but $[0, 1, 0][1, 0, 0] = [1, 1, 0]$. If $H / Z(H)$ were cyclic, $H$ would be abelian ([[grp.cosets.quotient-by-centre-cyclic]]). So $H / Z(H) \cong C_3 \times C_3$.
+
+  *A second way.* The map $[x, y, z] \mapsto (x, y)$ is a homomorphism onto $\mathbb{F}_3 \times \mathbb{F}_3$, by the product formula above, and its kernel is $Z(H)$; so $H / Z(H) \cong C_3 \times C_3$ by the first isomorphism theorem.
+source:
+  path: lessons/groups/classification/04-orders-2p-pq-and-p-squared.md
+  first: 634
+  last: 657
+solves: x.grp.classification.orders-2p-pq-and-p-squared.10
+techniques:
+- atom: tech.rule-out-cyclic-central-quotient
+  citation: '[[tech.rule-out-cyclic-central-quotient]].'
+references:
+- grp.classification.eg-order-9
+- grp.cosets.quotient-by-centre-cyclic
+- grp.pgroups.order-p-cubed
+- grp.zoo.heisenberg-p
+- tech.rule-out-cyclic-central-quotient
+annotations:
+  technique_note:
+  - '[[tech.rule-out-cyclic-central-quotient]].'
+  related_uses:
+  - $H$ is the group [[grp.zoo.heisenberg-p]] for $p = 3$; the same argument shows that the quotient of
+    every non-abelian group of order $p^3$ by its centre is $C_p \times C_p$, the starting point of [[grp.pgroups.order-p-cubed]].

@@ -1,0 +1,20 @@
+id: grp.free.infinite-dihedral-as-free-product
+kind: statement
+cluster: free
+status: draft
+body: |-
+  **Theorem ($C_2 \ast C_2$ is the infinite dihedral group).** Let $C_2 = \lbrace e, s \rbrace$ and a second copy $C_2 = \lbrace e, t \rbrace$, and let $P = C_2 \ast C_2$; write $s$ and $t$ also for the one-term sequences $[s]$ and $[t]$. Let $D_\infty$ be the group of the maps $\tau_n(x) = x + n$ and $\rho_n(x) = n - x$ of $\mathbb{Z}$, $n \in \mathbb{Z}$, as in [[grp.free.infinite-dihedral-presentation]].
+
+  1. The homomorphism $P \to D_\infty$ induced by $s \mapsto \rho_0$ and $t \mapsto \rho_1$ is an isomorphism.
+  2. The reduced sequences of $P$ are the alternating words in $s$ and $t$. The element $st$ has infinite order. The subgroup $\langle st \rangle$ is the set of elements of even length; it is normal of index $2$, and $s (st) s^{-1} = (st)^{-1}$. The elements of odd length are exactly the elements of order $2$.
+source:
+  path: lessons/groups/free/11-free-products.md
+  first: 202
+  last: 207
+references:
+- grp.free.infinite-dihedral-presentation
+relations:
+- relation: uses
+  target: grp.free.infinite-dihedral-presentation
+  reason: Proof A is the presentation theorem for C_2 = <s | s^2> twice, followed by the presentation
+    <s, t | s^2, t^2> of the infinite dihedral group.

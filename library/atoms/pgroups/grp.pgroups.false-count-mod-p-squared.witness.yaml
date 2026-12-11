@@ -1,0 +1,14 @@
+id: grp.pgroups.false-count-mod-p-squared.witness
+kind: witness
+cluster: pgroups
+status: draft
+body: |-
+  $V_4 = C_2 \times C_2$ has three subgroups of order $2$, and $3 \not\equiv 1 \pmod 4$. For odd $p$, $C_p \times C_p$ has $p + 1$ subgroups of order $p$, and $p + 1 \not\equiv 1 \pmod{p^2}$.
+
+  *Where the argument fails.* In Proof B every subgroup of an abelian group is a fixed point, so all the information comes from the count of normal subgroups, and there the count of lines in $C_p^a$ is $1 + p + \cdots + p^{a-1}$, which is $1 + p$ modulo $p^2$ as soon as $a \ge 2$. Modulo $p^2$ the right guess for non-cyclic groups of odd order, and for $0 < k < n$, is $1 + p$ (for $k = 0$ and $k = n$ the count is $1$); Exercise 16 tests it.
+source:
+  path: lessons/groups/pgroups/08-counting-subgroups.md
+  first: 351
+  last: 359
+refutes: grp.pgroups.false-count-mod-p-squared
+references: []

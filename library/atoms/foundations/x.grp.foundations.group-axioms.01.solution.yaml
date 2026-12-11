@@ -1,0 +1,39 @@
+id: x.grp.foundations.group-axioms.01.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answer.** (c), (d), (f) and (g) are groups; (a), (b), (e) and (h) are not.
+
+  (a) Not a group: step 5 fails. The identity is $0$, and $1 + b = 0$ has no solution with $b \ge 0$.
+
+  (b) Not a group: step 3 fails. $(1 - 2) - 3 = -4$ but $1 - (2 - 3) = 2$.
+
+  (c) A group. A product of positive rationals is a positive rational; multiplication is associative; $1$ is positive; $1/a$ is a positive rational when $a$ is.
+
+  (d) A group. A sum of even integers is even; addition is associative; $0$ is even; $-a$ is even when $a$ is.
+
+  (e) Not a group: step 2 fails. $1 + 1 = 2$ is not odd. (Step 4 fails too: the only candidate is $0$, which is not odd.)
+
+  (f) A group. The rule gives a real number for every pair. Associativity: $(a \ast b) \ast c = a + b + c - 2 = a \ast (b \ast c)$. Identity $1$: $1 \ast a = 1 + a - 1 = a$, and $a \ast 1 = a$ likewise. Inverse of $a$: $2 - a$, since $a \ast (2 - a) = 1 = (2 - a) \ast a$.
+
+  (g) A group. The products of two of the four numbers are again among them, since $i^2 = -1$, $(-i)^2 = -1$, $i(-i) = 1$ and multiplying by $-1$ only changes signs; multiplication of complex numbers is associative; $1$ is in the set; the inverses are $1^{-1} = 1$, $(-1)^{-1} = -1$, $i^{-1} = -i$, $(-i)^{-1} = i$.
+
+  (h) Not a group: step 3 fails. $(1/1)/2 = \frac{1}{2}$ but $1/(1/2) = 2$. Step 4 fails as well: $a/1 = a$ for every $a$, so $1$ is neutral on the right, but $1/a \ne a$ when $a = 2$, so $1$ is not neutral on the left, and no other element is neutral on the right.
+source:
+  path: lessons/groups/foundations/02-group-axioms.md
+  first: 413
+  last: 451
+solves: x.grp.foundations.group-axioms.01
+techniques: []
+references:
+- grp.foundations.eg-circle-operation
+- grp.zoo.cn
+annotations:
+  technique_note:
+  - None from the registry. Each answer comes from running the five steps of the procedure and stopping
+    at the first that fails.
+  related_uses:
+  - Case (f) is an operation of the same kind as $a + b - 5$ in Exercise 6(a), and the same kind of check
+    is made at length in [[grp.foundations.eg-circle-operation]]. Case (g) reappears as the cyclic group
+    of order $4$ in [[grp.zoo.cn]].

@@ -1,0 +1,17 @@
+id: grp.free.eg-direct-product-is-not-a-free-product
+kind: example
+cluster: free
+status: draft
+body: |-
+  **Non-example (the direct product with its two inclusions is not a free product).** Let $G$ and $H$ be groups, and consider $G \times H$ with $j_G(g) = (g, e)$ and $j_H(h) = (e, h)$. If a homomorphism $f \colon G \times H \to K$ has $f \circ j_G = f_G$ and $f \circ j_H = f_H$, then for all $g, h$
+
+  $$f_G(g)\, f_H(h) = f\big((g, e)(e, h)\big) = f\big((e, h)(g, e)\big) = f_H(h)\, f_G(g) .$$
+
+  So only pairs with commuting images factor through $G \times H$. For $G = \lbrace e, s \rbrace$, $H = \lbrace e, t \rbrace$ and $K = S_3$, the pair $s \mapsto (1\,2)$, $t \mapsto (2\,3)$ does not factor: of the homomorphisms $V_4 \to S_3$, none sends $(s, e)$ to $(1\,2)$ and $(e, t)$ to $(2\,3)$. In general, if $G$ and $H$ are both non-trivial, the pair $\iota_G, \iota_H$ into $K = G \ast H$ does not factor, because $[g, h] \ne [h, g]$ for $g \ne e \ne h$. So $G \times H$ with these maps is a free product of $G$ and $H$ only if one factor is trivial.
+
+  If $H$ is trivial it is one: a pair $(f_G, f_H)$ then has $f_H$ trivial, and $f = f_G \circ p_G$ is the only homomorphism with $f(g, e) = f_G(g)$. So $G \ast \lbrace e \rbrace \cong G \cong G \times \lbrace e \rbrace$.
+source:
+  path: lessons/groups/free/11-free-products.md
+  first: 509
+  last: 517
+references: []

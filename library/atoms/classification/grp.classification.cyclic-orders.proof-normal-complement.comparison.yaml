@@ -1,0 +1,22 @@
+id: grp.classification.cyclic-orders.proof-normal-complement.comparison
+kind: comparison
+cluster: classification
+status: draft
+body: '**Comparing the two proofs.** Both end in the same move: a cyclic normal subgroup of order $m$
+  and a cyclic complement of coprime order $k$ commute, because $\gcd(k, \varphi(m)) = 1$; that is Step
+  2 of Proof A and the last step of Proof B. They differ in how the normal subgroup is found. Proof B
+  gets it in one stroke from a deep theorem, proved with the transfer. Proof A does without it: it lets
+  the minimal counterexample have no normal subgroup at all and then counts, using only that its maximal
+  subgroups are abelian. So Proof A is elementary and self-contained in this library, and Proof B shows
+  the structure: a group of order $n$ is built one prime at a time, and the condition forbids every non-trivial
+  action at every step. Proof B generalises further: run with $p$ the smallest prime dividing $|G|$ and
+  any cyclic Sylow $p$-subgroup, it shows that such a group has a normal $p$-complement, without the condition
+  on $n$.'
+source:
+  path: lessons/groups/classification/10-orders-16-to-31-and-counting.md
+  first: 314
+  last: 325
+source_proof_group:
+- grp.classification.cyclic-orders.proof-minimal-counterexample
+- grp.classification.cyclic-orders.proof-normal-complement
+references: []

@@ -1,0 +1,49 @@
+id: grp.foundations.shifted-power-law.proof-regroup-the-word
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof A of the shifted law: regroup the word.**
+
+  *Idea.* For $n \ge 1$ the word $abab\cdots ab$ with $2n$ letters is $a$, then $n - 1$ copies of $ba$, then $b$. For $n \le 0$ there is no word to regroup, and inverses do the work.
+
+  *$n \ge 1$.* $(ab)^n$ is the product of $n$ copies of $ab$, that is, of the $2n$ letters $a, b, a, b, \ldots, a, b$ in this order. By generalised associativity ([[grp.foundations.generalised-associativity]]) the letters may be grouped as the first letter $a$, then the $n - 1$ pairs $ba$, then the last letter $b$. So $(ab)^n = a (ba)^{n-1} b$.
+
+  *$n = 0$.* By the reversal rule ([[grp.foundations.inverse-of-product]]), $(ba)^{-1} = a^{-1} b^{-1}$, so $a (ba)^{-1} b = a a^{-1} b^{-1} b = e = (ab)^0$.
+
+  *$n = -k$ with $k \ge 1$.* By the reversal rule and the case $n = k$ already proved,
+
+  $$(ab)^{-k} = \big((ab)^k\big)^{-1} = \big(a (ba)^{k-1} b\big)^{-1} = b^{-1} (ba)^{-(k-1)} a^{-1} = b^{-1} (ba)^{-k} (ba) a^{-1} = b^{-1} (ba)^{-k} b ,$$
+
+  where the fourth step writes $-(k-1) = -k + 1$ and uses $x^{-k+1} = x^{-k} x$. On the other side, $a (ba)^{-k-1} b = a (ba)^{-1} (ba)^{-k} b = a a^{-1} b^{-1} (ba)^{-k} b = b^{-1} (ba)^{-k} b$. The two agree.
+
+  *The consequence.* By the laws of exponents $a^n = a\,a^{n-1}$ and $b^n = b^{n-1} b$, so $(ab)^n = a^n b^n$ reads $a (ba)^{n-1} b = a \, a^{n-1} b^{n-1} \, b$. Cancelling $a$ on the left and $b$ on the right ([[grp.foundations.cancellation]]) gives $(ba)^{n-1} = a^{n-1} b^{n-1}$; multiplying that on the left by $a$ and on the right by $b$ gives the equation back. $\blacksquare$
+source:
+  path: lessons/groups/foundations/05-exponents.md
+  first: 238
+  last: 257
+cited_uses:
+- atom: grp.foundations.cancellation
+  citation: '[[grp.foundations.generalised-associativity]], [[grp.foundations.inverse-of-product]], [[grp.foundations.laws-of-exponents]],
+    [[grp.foundations.cancellation]].'
+- atom: grp.foundations.generalised-associativity
+  citation: '[[grp.foundations.generalised-associativity]], [[grp.foundations.inverse-of-product]], [[grp.foundations.laws-of-exponents]],
+    [[grp.foundations.cancellation]].'
+- atom: grp.foundations.inverse-of-product
+  citation: '[[grp.foundations.generalised-associativity]], [[grp.foundations.inverse-of-product]], [[grp.foundations.laws-of-exponents]],
+    [[grp.foundations.cancellation]].'
+- atom: grp.foundations.laws-of-exponents
+  citation: '[[grp.foundations.generalised-associativity]], [[grp.foundations.inverse-of-product]], [[grp.foundations.laws-of-exponents]],
+    [[grp.foundations.cancellation]].'
+legacy_target: grp.foundations.shifted-power-law
+references:
+- grp.foundations.cancellation
+- grp.foundations.generalised-associativity
+- grp.foundations.inverse-of-product
+- grp.foundations.laws-of-exponents
+annotations:
+  uses_note:
+  - '[[grp.foundations.generalised-associativity]], [[grp.foundations.inverse-of-product]], [[grp.foundations.laws-of-exponents]],
+    [[grp.foundations.cancellation]].'
+  packaging:
+  - Direct, in three cases on the sign of $n$.

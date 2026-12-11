@@ -1,0 +1,15 @@
+id: grp.products.false-cyclic-quotient-splits.witness
+kind: witness
+cluster: products
+status: draft
+body: |-
+  $C_4 = \langle a \rangle$ with $N = \langle a^2 \rangle$, of index $2$ with cyclic quotient. A complement would be a subgroup of order $2$ other than $N$, and $N$ is the only subgroup of order $2$. This is Case 1 of the pair, and the smallest witness, since in groups of order $2$ and $3$ every normal subgroup is $\lbrace e \rbrace$ or the whole group.
+
+  *Where the argument fails.* Dropping the word "infinite" from the theorem breaks Proof A at its one step: a homomorphism from a cyclic group of order $m$ may send the generator only to an element $y$ with $y^m = e$ ([[grp.homs.homs-from-cyclic]]), and both preimages $a$, $a^3$ of the generator of $C_4/N$ have order $4$, not dividing $2$.
+source:
+  path: lessons/groups/products/09-complements-and-splitting.md
+  first: 475
+  last: 483
+refutes: grp.products.false-cyclic-quotient-splits
+references:
+- grp.homs.homs-from-cyclic

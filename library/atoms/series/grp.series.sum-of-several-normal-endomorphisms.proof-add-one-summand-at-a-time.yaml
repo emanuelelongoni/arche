@@ -1,0 +1,40 @@
+id: grp.series.sum-of-several-normal-endomorphisms.proof-add-one-summand-at-a-time
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof of the lemma on a sum of several endomorphisms.**
+
+  *Idea.* Add the summands one at a time. Each partial sum is an endomorphism whose image still commutes with the image of the next summand, so the theorems of the previous lesson on two summands apply at every step.
+
+  *Part 1.* Induction on $s$. For $s = 1$ there is nothing to prove. Let $s \ge 2$ and put $g(x) = f_1(x) \cdots f_{s-1}(x)$. By the induction hypothesis $g$ is an endomorphism of $H$, and it is normal if $f_1, \dots, f_{s-1}$ are. Every element of $\operatorname{im} g$ is a product $y_1 \cdots y_{s-1}$ with $y_j \in \operatorname{im} f_j$. Each $y_j$ commutes with every element of $\operatorname{im} f_s$ by hypothesis, hence so does the product. So by part 1 of [[grp.series.sum-of-endomorphisms]] the sum $g + f_s$ is defined: the map $x \mapsto g(x) f_s(x) = f_1(x) \cdots f_s(x)$ is an endomorphism. By part 2 of the same theorem it is normal if $g$ and $f_s$ are. The order of the factors does not matter because, for a fixed $x$, the elements $f_1(x), \dots, f_s(x)$ commute with one another: $f_j(x) \in \operatorname{im} f_j$ and $f_k(x) \in \operatorname{im} f_k$.
+
+  *Part 2.* Induction on $s$. For $s = 1$ the sum is $f_1$. Let $s \ge 2$ and let $g = f_1 + \dots + f_{s-1}$ as in part 1; it is a normal endomorphism of $H$, the sum $g + f_s$ is defined, and $g + f_s = f_1 + \dots + f_s$ is an automorphism of $H$.
+
+  Suppose that neither $g$ nor $f_s$ is an automorphism. By [[grp.series.indecomposable-normal-endomorphisms]], a normal endomorphism of $H$ that is not an automorphism is nilpotent; so $g$ and $f_s$ are nilpotent. By [[grp.series.sum-of-nilpotent-normal-endomorphisms]] their sum $g + f_s$ is nilpotent. But a nilpotent endomorphism of a group other than $1$ is not injective (if $u^m$ sends everything to $e$ then $u^m$ is not injective, so $u$ is not), and $H \ne 1$ because $H$ is indecomposable. This contradicts that $g + f_s$ is an automorphism.
+
+  So $f_s$ is an automorphism, or $g$ is. In the second case the induction hypothesis applies to $f_1, \dots, f_{s-1}$: they are normal, their images commute elementwise in pairs, and their sum $g$ is an automorphism. So one of them is an automorphism. $\blacksquare$
+source:
+  path: lessons/groups/series/13-krull-remak-schmidt.md
+  first: 292
+  last: 307
+cited_uses:
+- atom: grp.series.indecomposable-normal-endomorphisms
+  citation: '[[grp.series.sum-of-endomorphisms]], [[grp.series.indecomposable-normal-endomorphisms]],
+    [[grp.series.sum-of-nilpotent-normal-endomorphisms]].'
+- atom: grp.series.sum-of-endomorphisms
+  citation: '[[grp.series.sum-of-endomorphisms]], [[grp.series.indecomposable-normal-endomorphisms]],
+    [[grp.series.sum-of-nilpotent-normal-endomorphisms]].'
+- atom: grp.series.sum-of-nilpotent-normal-endomorphisms
+  citation: '[[grp.series.sum-of-endomorphisms]], [[grp.series.indecomposable-normal-endomorphisms]],
+    [[grp.series.sum-of-nilpotent-normal-endomorphisms]].'
+legacy_target: grp.series.sum-of-several-normal-endomorphisms
+references:
+- grp.series.indecomposable-normal-endomorphisms
+- grp.series.sum-of-endomorphisms
+- grp.series.sum-of-nilpotent-normal-endomorphisms
+annotations:
+  uses_note:
+  - '[[grp.series.sum-of-endomorphisms]], [[grp.series.indecomposable-normal-endomorphisms]], [[grp.series.sum-of-nilpotent-normal-endomorphisms]].'
+  packaging:
+  - Induction on the number of summands, twice; inside part 2, a contradiction.

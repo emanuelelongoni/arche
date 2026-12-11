@@ -1,0 +1,25 @@
+id: grp.foundations.pairwise-coprime-orders-product.proof-induct-on-the-number-of-factors
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof of the corollary on several factors.**
+
+  *Idea.* Multiply the factors on one at a time; the product of the first $r - 1$ commutes with the last and has order coprime to its order.
+
+  Induction on $r$. For $r = 1$ the claim is $|a_1| = n_1$. Let $r \ge 2$ and suppose the claim holds for $r - 1$ elements. Put $b = a_1 \cdots a_{r-1}$ and $M = n_1 \cdots n_{r-1}$. The elements $a_1, \dots, a_{r-1}$ commute in pairs and their orders are coprime in pairs, so $|b| = M$ by the induction hypothesis. The element $a_r$ commutes with $b$: moving $a_r$ past one factor at a time, $a_r a_1 a_2 \cdots a_{r-1} = a_1 a_r a_2 \cdots a_{r-1} = \dots = a_1 a_2 \cdots a_{r-1} a_r$. And $\gcd(M, n_r) = 1$: a prime dividing $M$ divides one of $n_1, \dots, n_{r-1}$, say $n_i$, and cannot also divide $n_r$, because $\gcd(n_i, n_r) = 1$. By part 1 of [[grp.foundations.commuting-coprime-orders]], $|b a_r| = M n_r$, which is the claim for $r$. $\blacksquare$
+source:
+  path: lessons/groups/foundations/13-coprime-orders.md
+  first: 272
+  last: 281
+cited_uses:
+- atom: grp.foundations.commuting-coprime-orders
+  citation: '[[grp.foundations.commuting-coprime-orders]].'
+legacy_target: grp.foundations.pairwise-coprime-orders-product
+references:
+- grp.foundations.commuting-coprime-orders
+annotations:
+  uses_note:
+  - '[[grp.foundations.commuting-coprime-orders]].'
+  packaging:
+  - Induction on the number $r$ of factors.

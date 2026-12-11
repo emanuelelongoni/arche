@@ -1,0 +1,29 @@
+id: x.tech.fibres-are-cosets.10.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* Steps 1 and 2 set up an action and name a stabiliser. Step 4 needs to know exactly which elements give the same conjugate, which is the question the move answers for an orbit map.
+
+  **The missing step.** For $g, k \in G$: $k H k^{-1} = g H g^{-1}$ if and only if $g^{-1} k H k^{-1} g = H$, that is, $(g^{-1}k) H (g^{-1}k)^{-1} = H$, that is, $g^{-1} k \in N_G(H)$, that is, $k \in g N_G(H)$. So the elements carrying $H$ to $g H g^{-1}$ are exactly those of the left coset $g N_G(H)$.
+
+  The step gives both halves of step 4: "if" makes the rule well defined, and "only if" makes it injective.
+source:
+  path: lessons/techniques/fibres-are-cosets.md
+  first: 414
+  last: 437
+solves: x.tech.fibres-are-cosets.10
+techniques:
+- atom: tech.fibres-are-cosets
+  citation: '[[tech.fibres-are-cosets]].'
+references:
+- grp.actions.class-size
+- grp.cosets.conjugates-of-subgroup-count
+- grp.sylow.counting
+- tech.fibres-are-cosets
+annotations:
+  technique_note:
+  - '[[tech.fibres-are-cosets]].'
+  related_uses:
+  - '[[grp.cosets.conjugates-of-subgroup-count]]; [[grp.sylow.counting]], where the number of Sylow subgroups
+    is found this way; [[grp.actions.class-size]], the same step for elements.'

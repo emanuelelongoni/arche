@@ -1,0 +1,17 @@
+id: grp.sylow.false-every-test-passed-means-simple.witness
+kind: witness
+cluster: sylow
+status: draft
+body: |-
+  $n = 30$, the smallest witness. At $p = 2$, $n_2 = 5$ is allowed and $30 \mid 5!/2 = 60$; at $p = 3$, $n_3 = 10$ and $30 \mid 10!/2$; at $p = 5$, $n_5 = 6$ and $30 \mid 6!/2 = 360$; and the prime-power test is silent at each prime. Yet no group of order $30$ is simple ([[grp.sylow.order-30]]). Below $100$ the orders that are not prime powers and pass every factorial test are $30$, $56$, $60$ and $90$; only $60$ is the order of a simple group, since no group of order $56$ is simple ([[grp.sylow.mersenne-order]]) and none of order $90$ is ([[grp.sylow.twice-odd-order]]).
+
+  *Where the argument fails.* Each factorial test looks at one action at a time and asks only whether the group is too big for it. The count of elements in [[grp.sylow.order-30]] uses that the Sylow subgroups for different primes must fit into one group of $30$ elements, which no single action sees.
+source:
+  path: lessons/groups/sylow/09-no-simple-below-60.md
+  first: 500
+  last: 508
+refutes: grp.sylow.false-every-test-passed-means-simple
+references:
+- grp.sylow.mersenne-order
+- grp.sylow.order-30
+- grp.sylow.twice-odd-order

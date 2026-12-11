@@ -1,0 +1,45 @@
+id: grp.permutations.centraliser-of-n-cycle.proof-count-the-n-cycles
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  **Proof B of the long-cycle theorem: count the conjugates.**
+
+  *Idea.* The cyclic group $\langle\alpha\rangle$ lies inside the centraliser, and the centraliser has exactly as many elements, because there are exactly $(n-1)!$ conjugates.
+
+  *Part 1.* By [[grp.permutations.count-by-cycle-type]] with one cycle of length $n$, there are $n!/n = (n-1)!$ $n$-cycles in $S_n$, and by [[grp.permutations.conjugacy-is-cycle-type]] they form the class of $\alpha$. By [[grp.cosets.class-size-is-index]] and Lagrange's theorem, $|C_{S_n}(\alpha)| = n!/(n-1)! = n$. The powers of $\alpha$ commute with $\alpha$, so $\langle\alpha\rangle \le C_{S_n}(\alpha)$, and $|\langle\alpha\rangle| = n$ because an $n$-cycle has order $n$. A subset of a finite set with as many elements as the set is the whole set, so $C_{S_n}(\alpha) = \langle\alpha\rangle$.
+
+  *Part 2.* For $n \ge 3$ the type of $\beta$ is one cycle of length $n - 1$ and one of length $1$; these lengths differ, so there are $n!/((n-1) \cdot 1)$ such elements, and the same argument gives $|C_{S_n}(\beta)| = n - 1 = |\langle\beta\rangle|$. $\blacksquare$
+source:
+  path: lessons/groups/permutations/03-conjugacy.md
+  first: 304
+  last: 317
+cited_uses:
+- atom: grp.cosets.class-size-is-index
+  citation: '[[grp.permutations.count-by-cycle-type]], [[grp.permutations.conjugacy-is-cycle-type]], [[grp.cosets.class-size-is-index]],
+    [[grp.cosets.lagrange]], [[grp.permutations.power-of-a-cycle]] (an $n$-cycle has order $n$).'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.permutations.count-by-cycle-type]], [[grp.permutations.conjugacy-is-cycle-type]], [[grp.cosets.class-size-is-index]],
+    [[grp.cosets.lagrange]], [[grp.permutations.power-of-a-cycle]] (an $n$-cycle has order $n$).'
+- atom: grp.permutations.conjugacy-is-cycle-type
+  citation: '[[grp.permutations.count-by-cycle-type]], [[grp.permutations.conjugacy-is-cycle-type]], [[grp.cosets.class-size-is-index]],
+    [[grp.cosets.lagrange]], [[grp.permutations.power-of-a-cycle]] (an $n$-cycle has order $n$).'
+- atom: grp.permutations.count-by-cycle-type
+  citation: '[[grp.permutations.count-by-cycle-type]], [[grp.permutations.conjugacy-is-cycle-type]], [[grp.cosets.class-size-is-index]],
+    [[grp.cosets.lagrange]], [[grp.permutations.power-of-a-cycle]] (an $n$-cycle has order $n$).'
+- atom: grp.permutations.power-of-a-cycle
+  citation: '[[grp.permutations.count-by-cycle-type]], [[grp.permutations.conjugacy-is-cycle-type]], [[grp.cosets.class-size-is-index]],
+    [[grp.cosets.lagrange]], [[grp.permutations.power-of-a-cycle]] (an $n$-cycle has order $n$).'
+legacy_target: grp.permutations.centraliser-of-n-cycle
+references:
+- grp.cosets.class-size-is-index
+- grp.cosets.lagrange
+- grp.permutations.conjugacy-is-cycle-type
+- grp.permutations.count-by-cycle-type
+- grp.permutations.power-of-a-cycle
+annotations:
+  uses_note:
+  - '[[grp.permutations.count-by-cycle-type]], [[grp.permutations.conjugacy-is-cycle-type]], [[grp.cosets.class-size-is-index]],
+    [[grp.cosets.lagrange]], [[grp.permutations.power-of-a-cycle]] (an $n$-cycle has order $n$).'
+  packaging:
+  - 'Direct: an inclusion, then equal sizes.'

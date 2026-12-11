@@ -1,0 +1,26 @@
+id: x.grp.extensions.derivations-and-schur-zassenhaus.02.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **False.** The correct rule is $d(x^{-1}) = -x^{-1} \cdot d(x)$, from the derivation identity at $(x^{-1}, x)$: $0 = d(e) = d(x^{-1}) + x^{-1} \cdot d(x)$.
+
+  *Witness.* $Q = \lbrace e, t \rbrace$ acting on $A = \mathbb{Z}/3$ by $t \cdot a = -a$, and $d(e) = 0$, $d(t) = 1$. This is a derivation: the only identity to check that does not involve $e$ is at $(t, t)$, where $d(t^2) = d(e) = 0$ and $d(t) + t \cdot d(t) = 1 - 1 = 0$. Here $t^{-1} = t$, so $d(t^{-1}) = 1$, while $-d(t) = -1 = 2$ in $\mathbb{Z}/3$. In $S_3 \cong \mathbb{Z}/3 \rtimes C_2$ this says that the element $(1, t)$ is its own inverse: it is a reflection, of order $2$.
+
+  The statement is true when $x^{-1}$ fixes $d(x)$, in particular for the trivial action, where derivations are homomorphisms.
+source:
+  path: lessons/groups/extensions/05-derivations-and-schur-zassenhaus.md
+  first: 504
+  last: 521
+solves: x.grp.extensions.derivations-and-schur-zassenhaus.02
+techniques: []
+references:
+- grp.extensions.group-from-cocycle
+annotations:
+  technique_note:
+  - None from the registry. The solution reads the derivation identity at one pair and checks a witness
+    against the definition.
+  related_uses:
+  - The inverse in the group of a cocycle also carries an action term, $(a, x)^{-1} = (-x^{-1} \cdot a
+    - f(x^{-1}, x), x^{-1})$ ([[grp.extensions.group-from-cocycle]]); with $f = 0$ it is this rule for
+    the graph of a derivation.

@@ -1,0 +1,30 @@
+id: x.grp.free.reduced-words.13.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  By [[grp.free.reduced-product-length]], $\ell(\rho(uv)) = \ell(u) + \ell(v) - 2\ell(c)$, which has the parity of $\ell(u) + \ell(v)$, so it is even when $\ell(u)$ and $\ell(v)$ are. The word $u^{-1}$ has the same length as $u$, and it is reduced (Exercise 5(b), or directly: its pairs of neighbours are those of $u$, inverted and in the opposite order).
+
+  For lengths divisible by $3$, closure under inverses still holds, by the same argument: $u^{-1}$ is reduced and has the length of $u$. Closure under the product fails. Take $u = a\, b\, a$ and $v = a^{-1} b\, a$. The longest cancelling block is $c = a$, so $\rho(uv) = a\, b\, b\, a$, of length $3 + 3 - 2 = 4$.
+source:
+  path: lessons/groups/free/03-reduced-words.md
+  first: 815
+  last: 830
+solves: x.grp.free.reduced-words.13
+techniques:
+- atom: tech.track-a-parity-invariant
+  citation: '[[tech.track-a-parity-invariant]]: the parity of the length of a reduced word is carried
+    through the product, since cancellation removes letters two at a time.'
+references:
+- grp.free.reduced-product-length
+- grp.permutations.sign
+- tech.track-a-parity-invariant
+annotations:
+  technique_note:
+  - '[[tech.track-a-parity-invariant]]: the parity of the length of a reduced word is carried through
+    the product, since cancellation removes letters two at a time.'
+  related_uses:
+  - In the free group the words of even length form a subgroup, of index $2$ when $X$ is non-empty (for
+    empty $X$ the free group is trivial and the index is $1$), the kernel of the homomorphism onto a group
+    of order $2$ that sends every letter to the element other than $e$; the sign of a permutation is a
+    parity of the same kind, in [[grp.permutations.sign]], and Exercise 6(b) uses the same parity.

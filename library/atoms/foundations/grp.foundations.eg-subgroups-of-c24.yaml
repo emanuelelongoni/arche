@@ -1,0 +1,28 @@
+id: grp.foundations.eg-subgroups-of-c24
+kind: example
+cluster: foundations
+status: draft
+body: |-
+  **Example (the eight subgroups of $C_{24}$).** Let $G = \langle g \rangle$ with $|g| = 24$. The positive divisors of $24$ are $1, 2, 3, 4, 6, 8, 12, 24$, so $G$ has eight subgroups, one of each of these orders. The subgroup of order $d$ is $\langle g^{24/d} \rangle$, and it is also the set of solutions of $x^d = e$.
+
+  | Order $d$ | Subgroup $\langle g^{24/d} \rangle$ | Number of elements | Covers (the subgroups just below it) |
+  |---|---|---|---|
+  | $1$ | $\langle g^{24} \rangle = \lbrace e \rbrace$ | $1$ | none |
+  | $2$ | $\langle g^{12} \rangle$ | $2$ | order $1$ |
+  | $3$ | $\langle g^{8} \rangle$ | $3$ | order $1$ |
+  | $4$ | $\langle g^{6} \rangle$ | $4$ | order $2$ |
+  | $6$ | $\langle g^{4} \rangle$ | $6$ | orders $2$, $3$ |
+  | $8$ | $\langle g^{3} \rangle$ | $8$ | order $4$ |
+  | $12$ | $\langle g^{2} \rangle$ | $12$ | orders $4$, $6$ |
+  | $24$ | $G$ | $24$ | orders $8$, $12$ |
+
+  By part 3 of [[grp.foundations.subgroup-lattice-of-cyclic]], $d \mapsto G_d$ is an order isomorphism from the divisors of $24$ under divisibility onto $\operatorname{Sub}(G)$. In the Hasse diagram of $D(24)$ ([[grp.foundations.hasse-diagram]]), $d'$ covers $d$ exactly when $d'/d$ is prime; so the diagram is a ladder with two uprights, the orders $1, 2, 4, 8$ and the orders $3, 6, 12, 24$, each rung joining $d$ to $3d$. Meets and joins are gcd and lcm of orders: for instance $\langle g^9 \rangle$ is $\langle g^{\gcd(24, 9)} \rangle = \langle g^3 \rangle$, of order $8$, and $\langle g^{20} \rangle = \langle g^4 \rangle$, of order $6$. Their intersection has order $\gcd(8, 6) = 2$, so it is $\langle g^{12} \rangle$; their join has order $\operatorname{lcm}(8, 6) = 24$, so it is $G$. In exponents, $\operatorname{lcm}(3, 4) = 12$ and $\gcd(3, 4) = 1$ give the same answers.
+
+  The maximal subgroups, those covered by $G$, are $\langle g^2 \rangle$ and $\langle g^3 \rangle$, one for each prime dividing $24$; the minimal ones, those covering $\lbrace e \rbrace$, are $\langle g^{12} \rangle$ and $\langle g^8 \rangle$, again one for each prime.
+source:
+  path: lessons/groups/foundations/11-subgroups-of-cyclic.md
+  first: 388
+  last: 405
+references:
+- grp.foundations.hasse-diagram
+- grp.foundations.subgroup-lattice-of-cyclic

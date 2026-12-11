@@ -1,0 +1,15 @@
+id: grp.classification.false-coprime-orders-commute.witness
+kind: witness
+cluster: classification
+status: draft
+body: |-
+  In $S_3$, $x = (1\,2)$ and $y = (1\,2\,3)$ give $xy = (2\,3)$, of order $2$.
+
+  *Where the argument fails.* The product of two elements of coprime orders $m$ and $n$ has order $mn$ when the elements commute ([[grp.foundations.commuting-coprime-orders]]). The proof of that fact uses $(xy)^k = x^k y^k$, which needs $xy = yx$. Here $yx = (1\,3) \ne xy$.
+source:
+  path: lessons/groups/classification/02-orders-up-to-7.md
+  first: 363
+  last: 371
+refutes: grp.classification.false-coprime-orders-commute
+references:
+- grp.foundations.commuting-coprime-orders

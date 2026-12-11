@@ -1,0 +1,14 @@
+id: tech.use-the-smallest-prime-divisor.false-index-p-squared.witness
+kind: witness
+cluster: techniques
+status: draft
+body: |-
+  In $D_4$, of order $8$, the subgroup $\lbrace e, s \rbrace$ has index $4 = 2^2$, and $r s r^{-1} = r^2 s \ne s$, so it is not normal. This is the smallest witness: a subgroup of index $p^2$ needs $p^2$ to divide $|G|$, every group of order $4$ is abelian, and $D_4$ and $Q_8$ are the non-abelian groups of order $8$ (in $Q_8$ every subgroup is normal). A second witness, where the core is trivial: in $A_4$ a subgroup of order $3$ has index $4$, and its four conjugates meet only in $e$.
+
+  *The step that breaks.* The kernel $N$ of the action on the $p^2$ cosets has $|G/N|$ dividing $\gcd(|G|, (p^2)!)$, and that is no longer $p^2$: the factorial $(p^2)!$ contains $p$ to a power larger than $2$, and also every prime between $p$ and $p^2$. Here $\gcd(8, 24) = 8$ and $\gcd(12, 24) = 12$, so $G/N$ may be all of $G$, and in both witnesses it is.
+source:
+  path: lessons/techniques/use-the-smallest-prime-divisor.md
+  first: 186
+  last: 194
+refutes: tech.use-the-smallest-prime-divisor.false-index-p-squared
+references: []

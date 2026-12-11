@@ -1,0 +1,40 @@
+id: grp.zoo.q-subgroup-invariants.proof-least-positive-integer-and-division
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof of [[grp.zoo.q-subgroup-invariants]] (least positive integer, then division and Bézout).**
+
+  *Idea.* Study $S$ through one extreme element, its least positive integer $z$. Division with remainder by $z$ finds all the integers of $S$; multiplying a fraction by its denominator sends it to an integer of $S$; Bézout's identity, scaled by $z$, comes back from one fraction with denominator $b$ to $z/b$.
+
+  *Part 1.* Since $S \ne \lbrace 0 \rbrace$, it contains some $x = a/b$ with $a \ne 0$ and $b > 0$. The $b$-fold sum $bx = a$ lies in $S$, and so does $-a$, so $S$ contains the positive integer $|a|$. Let $z$ be the least positive integer in $S$. Every multiple of $z$ is in $S$, so $z\mathbb{Z} \subseteq S \cap \mathbb{Z}$. Conversely let $n \in S \cap \mathbb{Z}$ and divide: $n = qz + r$ with $0 \le r < z$. Then $r = n - qz \in S$, and $r$ is a non-negative integer smaller than $z$, so $r = 0$ by the choice of $z$. Hence $n \in z\mathbb{Z}$.
+
+  *Part 2.* If $a/b \in S$ is reduced, then $a = b \cdot (a/b) \in S \cap \mathbb{Z} = z\mathbb{Z}$. A prime dividing both $z$ and $b$ would divide both $a$ and $b$, against $\gcd(a, b) = 1$. So $\gcd(z, b) = 1$.
+
+  *Part 3.* Let $b \in D$, and take a reduced $a/b \in S$. By Bézout's identity $ua + vb = 1$ for some integers $u, v$. Multiplying by $z/b$,
+
+  $$\frac{z}{b} = uz \cdot \frac{a}{b} + vz .$$
+
+  The first term is an integer multiple of $a/b \in S$ and the second an integer multiple of $z \in S$, so $z/b \in S$. (The unscaled identity $1/b = u \cdot a/b + v$ would need $v \in S$, which fails unless $z$ divides $v$.) Now let $q$ be an integer with $\gcd(q, b) = 1$. Then $qz/b \in S$, and it is reduced because $\gcd(qz, b) = 1$ by Part 2; so $qz \in N_b$. Conversely, if $a' \in N_b$ then $a' = qz$ for some $q$ by Part 2, and $\gcd(q, b)$ divides $\gcd(a', b) = 1$. This proves the formula for $N_b$. Every element of $S$ has a reduced form $a/b$, with $b \in D$ and $a \in N_b$ by definition, which gives the first description of $S$. For the second: each $az/b$ with $b \in D$ is a multiple of $z/b \in S$, and the first set is contained in the second.
+
+  *Part 4.* $z = z/1$ is reduced, so $1 \in D$. Let $b \in D$ and $b = cc'$ with $c, c' > 0$. Then $c' \cdot (z/b) = z/c \in S$, and $\gcd(z, c)$ divides $\gcd(z, b) = 1$, so $z/c$ is reduced and $c \in D$. Let $b, c \in D$, $g = \gcd(b, c)$ and $l = bc/g$, their least common multiple. By Bézout's identity $ub + vc = g$, so
+
+  $$\frac{z}{l} = \frac{zg}{bc} = u \cdot \frac{z}{c} + v \cdot \frac{z}{b} \in S ,$$
+
+  using Part 3 for $z/b$ and $z/c$. Every prime dividing $l$ divides $b$ or $c$, so $\gcd(z, l) = 1$ and $z/l$ is reduced: $l \in D$. Finally let $b \ge 1$. If $b \in D$ then each $p^{v_p(b)}$, a divisor of $b$, is in $D$. Conversely, if each $p^{v_p(b)}$ is in $D$, then so is their least common multiple (taking them one at a time), and that is their product $b$, because they are pairwise coprime. $\blacksquare$
+source:
+  path: lessons/groups/zoo/14-rationals-and-pruefer-groups.md
+  first: 210
+  last: 234
+cited_uses:
+- atom: grp.zoo.q-subgroup-denominators
+  citation: Division with remainder and Bézout's identity in $\mathbb{Z}$; the definitions in [[grp.zoo.q-subgroup-denominators]].
+legacy_target: grp.zoo.q-subgroup-invariants
+references:
+- grp.zoo.q-subgroup-denominators
+- grp.zoo.q-subgroup-invariants
+annotations:
+  uses_note:
+  - Division with remainder and Bézout's identity in $\mathbb{Z}$; the definitions in [[grp.zoo.q-subgroup-denominators]].
+  packaging:
+  - Direct. Part 1 chooses a least element and shows by division that a remainder vanishes.

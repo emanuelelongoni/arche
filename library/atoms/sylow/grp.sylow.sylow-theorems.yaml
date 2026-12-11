@@ -1,0 +1,29 @@
+id: grp.sylow.sylow-theorems
+kind: statement
+cluster: sylow
+status: draft
+body: |-
+  **Theorem (the Sylow theorems, collected).** Let $G$ be a finite group of order $p^n m$, where $p$ is a prime and $p \nmid m$.
+
+  1. *Existence and order.* $G$ has a subgroup of order $p^n$. The subgroups of order $p^n$ are exactly the Sylow $p$-subgroups of $G$, the $p$-subgroups contained in no larger $p$-subgroup.
+  2. *Conjugacy and containment.* Any two Sylow $p$-subgroups of $G$ are conjugate in $G$, so $\operatorname{Syl}_p(G)$ is one conjugacy class of subgroups. Every $p$-subgroup of $G$ lies in a Sylow $p$-subgroup, and indeed in a conjugate of any given one.
+  3. *Number.* For any Sylow $p$-subgroup $S$: $n_p = [G : N_G(S)]$, $n_p \equiv 1 \pmod p$, and $n_p$ divides $m$.
+  4. *Normal exactly when alone.* A Sylow $p$-subgroup $S$ is normal in $G$ if and only if $n_p = 1$. In that case $S$ contains every $p$-subgroup and every $p$-element of $G$.
+
+  What each part rests on, in this lesson's order of proof:
+
+  | Part | Rests on |
+  |---|---|
+  | the lemma on the normaliser | Cauchy's theorem, the product formula, Lagrange's theorem, the quotient group, the correspondence theorem |
+  | conjugacy and containment (Proof A) | the lemma, (F2) and the fixed-point congruence; (F1) for containment |
+  | the congruence for $n_p$ | the lemma, (F2) and the fixed-point congruence; not conjugacy |
+  | the formula $n_p = [G : N_G(S)]$ | conjugacy, (F2) and the orbit–stabiliser theorem |
+  | a maximal $p$-subgroup has order $p^n$ | the lemma, (F2), the fixed-point congruence, orbit–stabiliser, the multiplicativity of the index; not conjugacy, not the existence theorem |
+  | existence | (F1) for the trivial subgroup, then the line above |
+  | $n_p$ divides $m$ | the formula for $n_p$ and the order $p^n$ |
+  | normal exactly when alone | conjugacy, containment |
+source:
+  path: lessons/groups/sylow/03-conjugacy-and-counting.md
+  first: 156
+  last: 176
+references: []

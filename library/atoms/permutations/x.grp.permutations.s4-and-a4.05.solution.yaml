@@ -1,0 +1,42 @@
+id: x.grp.permutations.s4-and-a4.05.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answer.** (a) False. (b) True. (c) False. (d) True. (e) True. (f) True.
+
+  (a) The normal subgroups of $S_4$ have orders $1, 4, 12, 24$ ([[grp.permutations.normal-subgroups-of-s4]]). The three subgroups of order $8$ exist but are not normal.
+
+  (b) $V$ is normal in $A_4$ and has index $12/4 = 3$.
+
+  (c) $\langle (1\,2\,3) \rangle = \lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$. Conjugating $(1\,2\,3)$ by $d_1 = (1\,2)(3\,4)$ relabels it as $(2\,1\,4) = (1\,4\,2)$, which is not in the subgroup.
+
+  (d) An element $z$ is central exactly when its class is $\lbrace z \rbrace$ ([[grp.cosets.centre]]). The classes of $A_4$ have sizes $1, 3, 4, 4$ and the only class of size $1$ is $\lbrace e \rbrace$ ([[grp.permutations.eg-class-splitting-a4]]).
+
+  (e) Let $c, c'$ be $3$-cycles with $\langle c \rangle \ne \langle c' \rangle$, and $H = \langle c, c' \rangle$. $H$ contains two different subgroups of order $3$, so it has more than $3$ elements and its order is a multiple of $3$ dividing $12$: $6$ or $12$. $A_4$ has no subgroup of order $6$ ([[grp.permutations.a4-no-subgroup-of-order-6]]). So $H = A_4$.
+
+  (f) A proper subgroup has order $1, 2, 3$ or $4$ ([[grp.permutations.subgroups-of-a4]]): a group of prime order is cyclic, and the only subgroup of order $4$ is $V$, which is abelian.
+source:
+  path: lessons/groups/permutations/09-s4-and-a4.md
+  first: 603
+  last: 635
+solves: x.grp.permutations.s4-and-a4.05
+techniques:
+- atom: tech.conjugate-by-relabelling
+  citation: '[[tech.conjugate-by-relabelling]], in (c).'
+references:
+- grp.cosets.centre
+- grp.cosets.false-maximal-has-prime-index
+- grp.permutations.a4-no-subgroup-of-order-6
+- grp.permutations.centre-of-sn
+- grp.permutations.eg-class-splitting-a4
+- grp.permutations.normal-subgroups-of-s4
+- grp.permutations.subgroups-of-a4
+- tech.conjugate-by-relabelling
+annotations:
+  technique_note:
+  - '[[tech.conjugate-by-relabelling]], in (c).'
+  related_uses:
+  - Statement (e), together with the list of subgroups, gives maximality of every subgroup of order $3$
+    in $A_4$, used in [[grp.cosets.false-maximal-has-prime-index]]; statement (d) for $S_n$ with $n \ge
+    3$ is [[grp.permutations.centre-of-sn]].

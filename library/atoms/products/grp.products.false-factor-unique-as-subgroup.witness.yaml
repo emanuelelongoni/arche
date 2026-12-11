@@ -1,0 +1,19 @@
+id: grp.products.false-factor-unique-as-subgroup.witness
+kind: witness
+cluster: products
+status: draft
+body: |-
+  $G = \lbrace e, a \rbrace$, $H = \lbrace e, b \rbrace$, and $L = \lbrace (e, e), (a, b) \rbrace$, the diagonal. $C_2 \times C_2$ is abelian, so $\mu$ is a homomorphism: $\mu((g, l)(g', l')) = (g g', e)\, l l' = (g, e)\, l\, (g', e)\, l'$. Its four values are
+
+  $$\mu(e, (e,e)) = (e, e),\quad \mu(a, (e,e)) = (a, e),\quad \mu(e, (a,b)) = (a, b),\quad \mu(a, (a,b)) = (e, b),$$
+
+  which are all different, so $\mu$ is an isomorphism, and $L \ne 1 \times H$. So $C_2 \times C_2$ is "$C_2$ times $L$" in two ways with the same first factor $G \times 1$.
+
+  *Where the argument fails.* The quotient by $G \times 1$ determines $L$ up to isomorphism, not as a set of pairs. In general, such an $L$ consists of pairs $(f(h), h)$, one for each $h \in H$, for a homomorphism $f$ from $H$ to $Z(G)$; $L = 1 \times H$ is the case of the trivial $f$. Here $Z(G) = G$ has two elements and there are two choices of $f$. In the language of the next lesson, [[grp.products.internal-direct-product]], a direct factor need not have only one complementary factor.
+source:
+  path: lessons/groups/products/01-direct-product.md
+  first: 540
+  last: 552
+refutes: grp.products.false-factor-unique-as-subgroup
+references:
+- grp.products.internal-direct-product

@@ -1,0 +1,37 @@
+id: x.grp.nilpotent.stability-groups.03.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) True. (d) False.
+
+  (a) Let $B$ be the group of automorphisms mapping every $G_i$ onto itself; it contains $\mathrm{St}(\mathcal{G})$ by part 1 of [[grp.nilpotent.stability-group]]. Let $a \in \mathrm{St}(\mathcal{G})$, $b \in B$ and $x \in G_i$, and put $y = b^{-1}(x) \in G_i$. Then $x^{-1} (b a b^{-1})(x) = b(y)^{-1} b(a(y)) = b\bigl(y^{-1} a(y)\bigr) \in b(G_{i+1}) = G_{i+1}$. So $b a b^{-1} \in \mathrm{St}(\mathcal{G})$. (Equivalently, $\mathrm{St}(\mathcal{G})$ is the kernel of the action of $B$ on the factors $G_i/G_{i+1}$.)
+
+  (b) $G = C_{11}$ and $a(x) = x^3$. Since $G$ is abelian, $Z(G) = G$ and every automorphism induces the identity on $G/Z(G)$. The order of $a$ is the order of $3$ modulo $11$, which is $5$, because $3^5 = 243 = 22 \cdot 11 + 1$ and $3 \not\equiv 1$. And $5$ does not divide $11$.
+
+  (c) Such an automorphism stabilises the normal chain $G \ge Z(G) \ge 1$. By [[grp.nilpotent.stability-group-coprime]] every prime dividing its order divides $|G|$.
+
+  (d) For $G = C_2 \times C_2$, abelian, every automorphism is central, and $\mathrm{Aut}(C_2 \times C_2) \cong S_3$ is not abelian.
+source:
+  path: lessons/groups/nilpotent/08-stability-groups.md
+  first: 545
+  last: 571
+solves: x.grp.nilpotent.stability-groups.03
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]]. The witnesses for (b) and (d) are the first abelian
+    groups tried, where every automorphism is central.'
+references:
+- grp.nilpotent.false-series-preserving-is-nilpotent
+- grp.nilpotent.false-trivial-on-centre-coprime
+- grp.nilpotent.stability-group
+- grp.nilpotent.stability-group-coprime
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]]. The witnesses for (b) and (d) are the first abelian groups
+    tried, where every automorphism is central.'
+  related_uses:
+  - 'Part (b) is why [[grp.nilpotent.false-trivial-on-centre-coprime]] fails from the other side: inducing
+    the identity on $G/Z(G)$ alone, or fixing $Z(G)$ alone, is not stabilising a chain. The kernel description
+    in (a) is the one in [[grp.nilpotent.false-series-preserving-is-nilpotent]].'

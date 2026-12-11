@@ -1,0 +1,28 @@
+id: grp.free.reduced-words-form-a-group.proof-associativity-from-unique-reduced-form.comparison
+kind: comparison
+cluster: free
+status: draft
+body: '**Comparing the two proofs.** They have different ideas. Proof B is three lines, but only because
+  the work was done in [[grp.free.reduced-words]]: it needs the uniqueness of the reduced form, by whatever
+  proof. It shows $F(X)$ as a quotient of the monoid of words by a congruence, with the reduced words
+  as a set of representatives, and that view carries over to any rewriting system whose normal forms are
+  unique, as in the confluence lemma [[grp.free.confluence-lemma]]. Proof A needs nothing: it proves the
+  uniqueness of the reduced form on the way, and is the proof [[grp.free.reduced-words.proof-van-der-waerden-action]]
+  with letters acting on the left and the group axioms carried along. It shows more than B: $F(X)$ is
+  a group of permutations, as Cayley''s theorem [[grp.permutations.cayley]] shows for a group already
+  known. Its advantage when carried to free products ([[grp.free.free-product-normal-form.proof-van-der-waerden-action]])
+  is the same as here: it needs no prior proof that normal forms are unique, and proves that uniqueness
+  on the way.'
+source:
+  path: lessons/groups/free/04-free-group.md
+  first: 215
+  last: 236
+source_proof_group:
+- grp.free.reduced-words-form-a-group.proof-transport-from-permutations
+- grp.free.reduced-words-form-a-group.proof-associativity-from-unique-reduced-form
+references:
+- grp.free.confluence-lemma
+- grp.free.free-product-normal-form.proof-van-der-waerden-action
+- grp.free.reduced-words
+- grp.free.reduced-words.proof-van-der-waerden-action
+- grp.permutations.cayley

@@ -1,0 +1,30 @@
+id: x.grp.permutations.conjugacy.08.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answer.** C, G, E, A, D. Lines B and F do not belong.
+
+  C and G set up the two displays, one under the other; G needs C because it refers to the cycles of $\tau$. E defines $\sigma$ from the two lists, which needs both. A applies [[grp.permutations.conjugation-relabels]] to that $\sigma$, and D reads off the result.
+
+  B has the direction backwards: the rule $\sigma(b_i) = a_i$ defines the inverse of the permutation of line E, and that inverse conjugates $\rho$ to $\tau$. It conjugates $\tau$ to $\rho$ only when the square of the permutation of line E commutes with $\tau$, which fails in general: in Exercise 1, (a) and (b) give different answers. F is false: $(1\,2)$ and $(1\,2)(3\,4)$ have the same order and neither is a power of the other; and it is not needed.
+source:
+  path: lessons/groups/permutations/03-conjugacy.md
+  first: 662
+  last: 687
+solves: x.grp.permutations.conjugacy.08
+techniques:
+- atom: tech.conjugate-by-relabelling
+  citation: '[[tech.conjugate-by-relabelling]].'
+references:
+- grp.permutations.block
+- grp.permutations.conjugation-relabels
+- tech.classify-matrices-by-canonical-form
+- tech.conjugate-by-relabelling
+annotations:
+  technique_note:
+  - '[[tech.conjugate-by-relabelling]].'
+  related_uses:
+  - The same alignment, with blocks in place of cycles, conjugates one partition of a set into blocks
+    of given sizes into another ([[grp.permutations.block]]); with matrices in place of permutations,
+    writing one canonical form under another is how similar matrices are recognised ([[tech.classify-matrices-by-canonical-form]]).

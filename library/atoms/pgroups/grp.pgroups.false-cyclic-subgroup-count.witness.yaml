@@ -1,0 +1,14 @@
+id: grp.pgroups.false-cyclic-subgroup-count.witness
+kind: witness
+cluster: pgroups
+status: draft
+body: |-
+  $C_4 \times C_2$ has exactly two cyclic subgroups of order $4$, $\langle (1, 0) \rangle$ and $\langle (1, 1) \rangle$: its four elements of order $4$ are $(1, 0), (3, 0), (1, 1), (3, 1)$, two in each.
+
+  *Where the argument fails.* The conjugation step only reduces the count to the normal cyclic subgroups, and in an abelian group that is no reduction. In Proof A the induction has nothing to stand on: the maximal subgroup $\lbrace (0, 0), (2, 0), (0, 1), (2, 1) \rbrace \cong V_4$ of $C_4 \times C_2$ has no cyclic subgroup of order $4$, so the counts over the three maximal subgroups are $1, 1, 0$, and they add up to $2$.
+source:
+  path: lessons/groups/pgroups/08-counting-subgroups.md
+  first: 360
+  last: 368
+refutes: grp.pgroups.false-cyclic-subgroup-count
+references: []

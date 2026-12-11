@@ -1,0 +1,30 @@
+id: x.grp.cosets.conjugation.16.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  (a) For every $k \ge 0$, $a^k x a^{-k} = x^{t^k}$, by induction on $k$: the case $k = 0$ is $x = x^1$, and if it holds for $k$ then $a^{k+1} x a^{-(k+1)} = a x^{t^k} a^{-1} = (a x a^{-1})^{t^k} = (x^t)^{t^k} = x^{t^{k+1}}$, by part 3 of [[grp.cosets.conjugation-preserves-structure]] and the laws of exponents. Take $k = m$: since $a^m = e$, the left side is $x$. So $x = x^{t^m}$, that is $x^{t^m - 1} = e$, and the order $n$ of $x$ divides $t^m - 1$ ([[grp.foundations.order-of-element]]).
+
+  (b) Part (a) would give $2^3 \equiv 1 \pmod 5$, but $2^3 = 8 \equiv 3 \pmod 5$.
+
+  (c) $a^{-1}$ is $q \mapsto 4q$, since $2 \cdot 4 = 8 \equiv 1 \pmod 7$. So $a x a^{-1}$ is $q \mapsto 2(4q + 1) = 8q + 2 \equiv q + 2$, which is $x^2$. The order of $a$ is the least $m \ge 1$ with $2^m \equiv 1 \pmod 7$, namely $3$, and $x$ has order $7$. Part (a) asks for $2^3 \equiv 1 \pmod 7$, which holds.
+source:
+  path: lessons/groups/cosets/07-conjugation.md
+  first: 840
+  last: 861
+solves: x.grp.cosets.conjugation.16
+techniques: []
+references:
+- grp.cosets.conjugation-preserves-structure
+- grp.foundations.order-of-element
+- grp.homs.aut-of-cyclic
+- grp.products.semidirect-product
+- grp.zoo.c7-c3
+annotations:
+  technique_note:
+  - None from the registry. The solution iterates one conjugation relation and then uses that a power
+    of $a$ is trivial.
+  related_uses:
+  - 'The condition in (a) is exactly what is needed to build a group of order $mn$ from $a$ and $x$ ([[grp.products.semidirect-product]]);
+    the group in (c) is $C_7 \rtimes C_3$, listed as [[grp.zoo.c7-c3]]. That $t$ is a unit modulo $n$
+    is [[grp.homs.aut-of-cyclic]] in disguise: conjugation by $a$ is an automorphism of $\langle x \rangle$.'

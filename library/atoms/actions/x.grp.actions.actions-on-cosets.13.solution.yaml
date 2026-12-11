@@ -1,0 +1,30 @@
+id: x.grp.actions.actions-on-cosets.13.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  (a) $G/H$ is not empty and $G/K$ is transitive, so $f$ is surjective (Exercise 6(c)). Then $[G:K] = |G/K| \le |G/H| = [G:H]$, which is finite.
+
+  (b) Let $y, y' \in G/K$; by transitivity $y' = g \cdot y$ for some $g$. If $f(x) = y$ then $f(g \cdot x) = g \cdot f(x) = y'$, so $x \mapsto g \cdot x$ maps $f^{-1}(y)$ into $f^{-1}(y')$; likewise $x \mapsto g^{-1} \cdot x$ maps $f^{-1}(y')$ into $f^{-1}(y)$, and the two maps are inverse to each other. So all the fibres have the same size $c$. The $[G:K]$ fibres partition $G/H$, so $[G:H] = [G:K] \cdot c$.
+
+  (c) By [[grp.actions.maps-between-coset-spaces]], $a^{-1}Ha \le K$ and $f(gH) = gaK$. So $f(gH) = aK$ exactly when $a^{-1}(ga) \in K$, that is $a^{-1}ga \in K$, that is $g \in aKa^{-1}$. The subgroup $L = aKa^{-1}$ contains $H$ (from $a^{-1}Ha \le K$), and the cosets $gH$ with $g \in L$ are the left cosets of $H$ in $L$; there are $[L : H]$ of them. Since $[G:H] = [G:L][L:H]$ ([[grp.cosets.index-multiplicative]]) and $[G:L] = [G:K]$ (conjugate subgroups have the same index, as $g \mapsto aga^{-1}$ carries the cosets of $K$ to those of $L$), the fibre has $[G:H]/[G:K]$ points.
+source:
+  path: lessons/groups/actions/04-actions-on-cosets.md
+  first: 874
+  last: 895
+solves: x.grp.actions.actions-on-cosets.13
+techniques:
+- atom: tech.fibres-are-cosets
+  citation: '[[tech.fibres-are-cosets]].'
+references:
+- grp.actions.eg-cube-and-its-coset-spaces
+- grp.actions.maps-between-coset-spaces
+- grp.actions.orbit-stabiliser.proof-count-fibres
+- grp.cosets.index-multiplicative
+- tech.fibres-are-cosets
+annotations:
+  technique_note:
+  - '[[tech.fibres-are-cosets]].'
+  related_uses:
+  - 'The two-to-one maps of the cube, vertices to diagonals and faces to axes, are cases: [[grp.actions.eg-cube-and-its-coset-spaces]].
+    Equal fibres by translating with the group is also [[grp.actions.orbit-stabiliser.proof-count-fibres]].'

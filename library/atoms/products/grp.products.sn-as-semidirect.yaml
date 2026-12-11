@@ -1,0 +1,28 @@
+id: grp.products.sn-as-semidirect
+kind: statement
+cluster: products
+status: draft
+body: |-
+  **Theorem (symmetric groups as semidirect products).**
+
+  1. Let $n \ge 2$ and let $t \in S_n$ be an odd permutation with $t^2 = e$, for example a transposition. Then $S_n = A_n \rtimes \langle t \rangle$.
+  2. Let $n \ge 3$. Then no complement of $A_n$ in $S_n$ is normal, and $S_n$ is not isomorphic to $A_n \times C_2$.
+  3. In $S_4$ let $V = \lbrace e,\ (1\,2)(3\,4),\ (1\,3)(2\,4),\ (1\,4)(2\,3) \rbrace$ and let $P = \lbrace \sigma \in S_4 : \sigma(4) = 4 \rbrace$, a copy of $S_3$. Then $V$ is normal in $S_4$ and
+
+  $$S_4 = V \rtimes P, \qquad S_4 / V \cong S_3 .$$
+
+  Also $A_4 = V \rtimes \langle (1\,2\,3) \rangle$ and $A_4 / V \cong C_3$.
+
+  For $n = 2$, part 1 reads $S_2 = \lbrace e \rbrace \rtimes S_2$, and $S_2 \cong A_2 \times C_2$ does hold; this is why part 2 needs $n \ge 3$.
+source:
+  path: lessons/groups/products/10-semidirect-families.md
+  first: 297
+  last: 309
+references: []
+relations:
+- relation: illuminates
+  target: grp.zoo.s4
+  reason: S_4 = V x| S_3 explains the quotient S_4/V and the subgroups of S_4 above V.
+- relation: same-idea-as
+  target: grp.permutations.s4-modulo-v4
+  reason: Part 3 is the same statement, proved there too by the action on the three pairings.

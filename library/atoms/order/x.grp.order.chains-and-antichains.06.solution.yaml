@@ -1,0 +1,36 @@
+id: x.grp.order.chains-and-antichains.06.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** (a) $n!$. (b) $\binom{a+b}{a}$. (c) $p + 1$.
+
+  In each poset there is a least element and a greatest element, and a maximal chain contains both (each is comparable with everything, so it can always be added) and goes from one to the other by covers, since an element could be inserted where a step is not a cover ([[grp.order.covering-and-hasse]]). So the maximal chains are the upward paths of covers from bottom to top.
+
+  (a) $B$ covers $A$ exactly when $B = A \cup \lbrace s \rbrace$ for one $s \notin A$: if $B \setminus A$ had two elements $s, t$, then $A \subsetneq A \cup \lbrace s \rbrace \subsetneq B$. So a maximal chain $\varnothing = A_0 \subsetneq A_1 \subsetneq \cdots \subsetneq A_n$ adds the elements one at a time, and it is determined by the order in which they are added; every order gives a maximal chain. There are $n$ choices for the first element, $n - 1$ for the second, and so on: $n!$.
+
+  (b) Write a divisor as $p^i q^j$ with $0 \le i \le a$, $0 \le j \le b$; divisibility is $i \le i'$ and $j \le j'$, and a cover raises one exponent by $1$ (as in [[x.grp.order.poset.02]]). A maximal chain from $1$ to $p^a q^b$ is a sequence of $a + b$ steps, $a$ of them raising the power of $p$ and $b$ the power of $q$, and is determined by which $a$ of the $a + b$ steps raise the power of $p$: $\binom{a+b}{a}$.
+
+  (c) By Lagrange's theorem the subgroups have order $1$, $p$ or $p^2$, and the only one of order $p^2$ is the whole group. Every non-identity element has order $p$, since $(x, y)^p = (x^p, y^p) = e$; there are $p^2 - 1$ of them. Each lies in exactly one subgroup of order $p$, the one it generates, and each subgroup of order $p$ contains $p - 1$ of them. So there are $(p^2 - 1)/(p - 1) = p + 1$ subgroups of order $p$. A maximal chain is $\lbrace e \rbrace < H < C_p \times C_p$ with $|H| = p$ (nothing fits between the order $p$ subgroup and either end, by Lagrange), so there are $p + 1$.
+source:
+  path: lessons/groups/order/06-chains-and-antichains.md
+  first: 596
+  last: 621
+solves: x.grp.order.chains-and-antichains.06
+techniques:
+- atom: tech.count-by-successive-choices
+  citation: '[[tech.count-by-successive-choices]] in (a). Part (b) counts arrangements of two kinds of
+    step, and (c) partitions the non-identity elements by the subgroups they generate.'
+references:
+- grp.order.covering-and-hasse
+- grp.pgroups.counting-subgroups
+- tech.count-by-successive-choices
+- x.grp.order.poset.02
+annotations:
+  technique_note:
+  - '[[tech.count-by-successive-choices]] in (a). Part (b) counts arrangements of two kinds of step, and
+    (c) partitions the non-identity elements by the subgroups they generate.'
+  related_uses:
+  - '[[grp.pgroups.counting-subgroups]], which counts the subgroups of order $p^k$ in an elementary abelian
+    group by the same kind of count; Exercise 1, where the divisors of $30$ give $3!$ maximal chains as
+    in (a).'

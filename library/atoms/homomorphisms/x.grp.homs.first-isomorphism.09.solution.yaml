@@ -1,0 +1,28 @@
+id: x.grp.homs.first-isomorphism.09.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** Step 4.
+
+  Steps 1, 2 and 3 are correct, and step 5 is a correct deduction from the lines before it. Step 4 is wrong: $\theta$ is a bijection between two sets, and it says nothing about which elements of $G$ lie in $M$. An element $a$ lies in $M$ or does not, whatever $\theta$ is; by step 3, $\ker F = M$, and the first isomorphism theorem applied to $F$ gives only $G/M \cong G/M$.
+
+  The claim is false, so no repair is possible: in $G = C_4 \times C_2 = \langle a \rangle \times \langle b \rangle$ the subgroups $N = \langle (a^2, e) \rangle$ and $M = \langle (e, b) \rangle$ are isomorphic, and $G/N \cong V_4$ while $G/M \cong C_4$ ([[grp.homs.false-iso-subgroups-iso-quotients]]). To reach the conclusion one needs a homomorphism defined on all of $G$ with kernel $N$ and image $G/M$, and $\theta$ is defined only on $N$.
+source:
+  path: lessons/groups/homomorphisms/05-first-isomorphism.md
+  first: 772
+  last: 797
+solves: x.grp.homs.first-isomorphism.09
+techniques: []
+references:
+- grp.cosets.false-same-order-subgroups-conjugate
+- grp.homs.false-iso-subgroups-iso-quotients
+- grp.permutations.false-isomorphic-subgroups-of-sn-are-conjugate
+annotations:
+  technique_note:
+  - None from the registry. The flaw is found by asking of each step what it uses, and noticing that step
+    4 uses a map on $N$ to draw a conclusion about elements of $G$.
+  related_uses:
+  - Exercise 11 gives the hypothesis under which the conclusion is true. The same confusion between "isomorphic
+    subgroups" and "subgroups in the same position" is behind [[grp.cosets.false-same-order-subgroups-conjugate]]
+    and [[grp.permutations.false-isomorphic-subgroups-of-sn-are-conjugate]].

@@ -1,0 +1,20 @@
+id: x.grp.permutations.cycles.03
+kind: problem
+cluster: permutations
+status: draft
+body: |-
+  In the following computation of $\sigma = (1\,2)(2\,3)$ in $S_3$, composing right to left, exactly one of the steps (1)–(3) is wrong. Which, and why? What is $\sigma$?
+
+  > (1) $\sigma(1)$: the factor $(1\,2)$ sends $1$ to $2$, and then $(2\,3)$ sends $2$ to $3$. So $\sigma(1) = 3$.
+  > (2) $\sigma(2)$: the factor $(2\,3)$ sends $2$ to $3$, and then $(1\,2)$ fixes $3$. So $\sigma(2) = 3$.
+  > (3) $\sigma(3)$: the factor $(2\,3)$ sends $3$ to $2$, and then $(1\,2)$ sends $2$ to $1$. So $\sigma(3) = 1$.
+  > Hence $\sigma(1) = 3$, $\sigma(2) = 3$ and $\sigma(3) = 1$.
+source:
+  path: lessons/groups/permutations/01-cycles.md
+  first: 516
+  last: 536
+task:
+  level: 1
+  marking: rule
+  form: find-flaw
+references: []

@@ -1,0 +1,44 @@
+id: x.grp.series.composition-factors-in-practice.08.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  Let $G$ have a composition series $G > N > 1$ with both factors of order $p$; then $|G| = p^2$ ([[grp.series.order-from-factors]]) and $N$ is a normal subgroup of order $p$.
+
+  *$N$ is central.* Conjugation gives a homomorphism $G \to \mathrm{Aut}(N)$ with kernel $C_G(N)$ ([[grp.homs.n-over-c]]), and $|\mathrm{Aut}(N)| = p - 1$ ([[grp.homs.aut-of-cyclic]]). The order of $G / C_G(N)$ divides both $p^2$ and $p - 1$, which are coprime, so it is $1$ and $N \le Z(G)$.
+
+  *$G$ is abelian.* $G/Z(G)$ is a quotient of $G/N$, which has order $p$ and is cyclic; so $G/Z(G)$ is cyclic and $G$ is abelian ([[grp.cosets.quotient-by-centre-cyclic]]).
+
+  *The two cases.* If $G$ has an element of order $p^2$, $G \cong C_{p^2}$. Otherwise every element other than $e$ has order $p$. Take $a \ne e$ in $N$ and $b \notin N$. Then $\langle a \rangle = N$ and $\langle b \rangle$ are different subgroups of order $p$, so they meet only in $e$, and $\langle a \rangle \langle b \rangle$ has $p^2$ elements, so it is $G$. As $G$ is abelian, $G$ is the internal direct product $\langle a \rangle \times \langle b \rangle \cong C_p \times C_p$.
+
+  *Both occur, and differ.* Both are abelian of order $p^2$, so their factors are $C_p, C_p$ ([[grp.series.composition-factors-of-abelian-and-dihedral-groups]]). $C_{p^2}$ has an element of order $p^2$; in $C_p \times C_p$ every element $x$ satisfies $x^p = e$. $\blacksquare$
+source:
+  path: lessons/groups/series/06-composition-factors-in-practice.md
+  first: 651
+  last: 672
+solves: x.grp.series.composition-factors-in-practice.08
+techniques:
+- atom: tech.act-on-normal-subgroup-by-automorphisms
+  citation: '[[tech.act-on-normal-subgroup-by-automorphisms]]; [[tech.distinguish-by-an-invariant]] for
+    the last step.'
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.act-on-normal-subgroup-by-automorphisms]]; [[tech.distinguish-by-an-invariant]] for
+    the last step.'
+references:
+- grp.cosets.quotient-by-centre-cyclic
+- grp.homs.aut-of-cyclic
+- grp.homs.n-over-c
+- grp.pgroups.order-p-squared
+- grp.series.composition-factors-of-abelian-and-dihedral-groups
+- grp.series.groups-with-given-small-factors
+- grp.series.order-from-factors
+- tech.act-on-normal-subgroup-by-automorphisms
+- tech.distinguish-by-an-invariant
+annotations:
+  technique_note:
+  - '[[tech.act-on-normal-subgroup-by-automorphisms]]; [[tech.distinguish-by-an-invariant]] for the last
+    step.'
+  related_uses:
+  - Proof B of [[grp.series.groups-with-given-small-factors]] makes the same move with factors $C_p, C_q$;
+    [[grp.pgroups.order-p-squared]] proves that groups of order $p^2$ are abelian through the centre of
+    a $p$-group instead; Exercise 14 makes the move with non-abelian factors.

@@ -1,0 +1,14 @@
+id: grp.linear.false-order-of-gl-without-the-power-of-q.witness
+kind: witness
+cluster: linear
+status: draft
+body: |-
+  $n = 2$, $q = 2$: the formula gives $3 \times 1 = 3$, while $GL_2(\mathbb{F}_2)$ has $6$ elements.
+
+  *Where the argument fails.* The false formula gives the second column $q^{n-1} - 1$ choices, as if it were a non-zero vector of an $(n-1)$-dimensional space. In fact the second column may be any vector off the line through the first column, which leaves $q^n - q = q(q^{n-1} - 1)$ choices; the factor $q$ that is lost counts the ways to add a multiple of the first column. For $n = 2$ that is $q^2 - q = q(q - 1)$ choices, not $q - 1$. In general the $(i+1)$-th column has $q^n - q^i = q^i(q^{n-i} - 1)$ choices, and the formula drops every factor $q^i$, which together make $q^{n(n-1)/2}$, the order of $U_n(\mathbb{F}_q)$. So the false formula counts the cosets of $U_n(\mathbb{F}_q)$ in $GL_n(\mathbb{F}_q)$, not the elements.
+source:
+  path: lessons/groups/linear/02-order-of-gl.md
+  first: 425
+  last: 433
+refutes: grp.linear.false-order-of-gl-without-the-power-of-q
+references: []

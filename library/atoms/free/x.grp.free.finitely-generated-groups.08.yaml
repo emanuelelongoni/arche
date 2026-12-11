@@ -1,0 +1,23 @@
+id: x.grp.free.finitely-generated-groups.08
+kind: problem
+cluster: free
+status: draft
+body: |-
+  The lines below, shuffled, form a proof that in a finitely generated group $G$ every subgroup $K \ne G$ lies in a maximal subgroup. Two of the lines do not belong to a correct proof. Put the others in order.
+
+  (A) By Zorn's lemma, $\mathcal{P}$ has a maximal element $M$.
+  (B) Let $\mathcal{P}$ be the set of subgroups $L$ of $G$ with $K \le L$ and $L \ne G$, ordered by inclusion; it is not empty, because $K \in \mathcal{P}$.
+  (C) Then $M \ne G$ and $K \le M$, and any subgroup $L$ with $M \le L$ and $L \ne G$ lies in $\mathcal{P}$, so equals $M$; hence $M$ is a maximal subgroup of $G$.
+  (D) Let $\mathcal{C}$ be a non-empty chain in $\mathcal{P}$ and $U$ its union; $U$ is a subgroup containing $K$, since any two elements of $U$ lie in one member of $\mathcal{C}$.
+  (E) Since $G$ is finitely generated, it has only finitely many subgroups, so $\mathcal{P}$ is finite and has a maximal element.
+  (F) If $U$ were $G$, each of the finitely many generators of $G$ would lie in some member of $\mathcal{C}$, and the largest of these members would contain all the generators and so equal $G$, which is impossible. So $U \in \mathcal{P}$, and $U$ is an upper bound for $\mathcal{C}$.
+  (G) $U \ne G$, because $U$ is a union of subsets of $G$ none of which is $G$.
+source:
+  path: lessons/groups/free/02-finitely-generated-groups.md
+  first: 684
+  last: 709
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

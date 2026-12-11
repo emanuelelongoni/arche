@@ -1,0 +1,30 @@
+id: x.grp.free.words-and-relations.07.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  **Answer.** (a) $3$, $2$, $2$, $2$. (b) $4$ and $4$.
+
+  (a) The template is the case $m = 6$, $n = 2$, $t = -1$ of [[grp.free.metacyclic-by-generators]], so the twelve elements $r^i s^j$ are different and $\lvert r \rvert = 6$. By [[grp.foundations.order-of-power]], $\lvert r^2 \rvert = 6 / \gcd(6, 2) = 3$ and $\lvert r^3 \rvert = 6 / \gcd(6, 3) = 2$. Next, $(r^2 s)^2 = r^2 (s r^2) s = r^2 r^{-2} s^2 = e$ and $r^2 s \ne e$, since $r^2 s$ and $e = r^0 s^0$ are different normal forms; so $\lvert r^2 s \rvert = 2$. In the same way $(rs)^2 = r\, r^{-1} s^2 = e$ and $rs \ne e$, so $\lvert rs \rvert = 2$.
+
+  (b) By [[grp.free.eg-q8-from-a-template]], $ab = c$, the element $z = a^2 = b^2 = c^2$ is not $e$, commutes with $a$ and $b$, and satisfies $z^2 = e$. So $(ab)^2 = c^2 = z \ne e$ and $(ab)^4 = z^2 = e$: the order of $ab$ is $4$. And $a^2 b = zb$, with $(zb)^2 = z^2 b^2 = z \ne e$ (as $z$ commutes with $b$) and $(zb)^4 = z^2 = e$; its order is also $4$.
+source:
+  path: lessons/groups/free/01-words-and-relations.md
+  first: 678
+  last: 696
+solves: x.grp.free.words-and-relations.07
+techniques: []
+references:
+- grp.foundations.order-of-power
+- grp.free.eg-q8-from-a-template
+- grp.free.metacyclic-by-generators
+- grp.zoo.d4-elements-and-classes
+- grp.zoo.q8-generators
+- grp.zoo.q8-versus-d4
+annotations:
+  technique_note:
+  - None from the registry. The solution uses the normal forms already found and the order of a power.
+  related_uses:
+  - The orders of all elements of $D_n$ are listed in [[grp.zoo.d4-elements-and-classes]] for $n = 4$;
+    those of $Q_8$, all $4$ except for $\pm 1$, in [[grp.zoo.q8-generators]]. Counting elements of order
+    $2$ tells $D_4$ from $Q_8$ in [[grp.zoo.q8-versus-d4]].

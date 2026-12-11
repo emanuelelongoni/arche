@@ -1,0 +1,33 @@
+id: x.grp.permutations.cayley.06.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  Let $|G| = 2m$. By [[grp.permutations.order-twice-odd]], $G$ has a normal subgroup $K$ of index $2$, so $|K| = m$. Since $1 < m < 2m$, $K$ is neither the trivial subgroup nor $G$. A simple group is a non-trivial group whose only normal subgroups are the trivial one and the whole group ([[grp.homs.simple-group]]), so $G$ is not simple. In other words, for $k \ge 1$ no group of order $4k + 2$ is simple.
+
+  The hypothesis $m > 1$ is needed: $C_2$, of order $2 \cdot 1$, is simple.
+source:
+  path: lessons/groups/permutations/07-cayley.md
+  first: 613
+  last: 628
+solves: x.grp.permutations.cayley.06
+techniques:
+- atom: tech.show-normal-as-a-kernel
+  citation: '[[tech.show-normal-as-a-kernel]]: the subgroup $K$ is normal because the theorem produces
+    it as the kernel of the sign of the regular representation.'
+references:
+- grp.actions.smallest-prime-index
+- grp.classification.simple-up-to-200
+- grp.homs.simple-group
+- grp.permutations.alternating-group
+- grp.permutations.order-twice-odd
+- tech.show-normal-as-a-kernel
+annotations:
+  technique_note:
+  - '[[tech.show-normal-as-a-kernel]]: the subgroup $K$ is normal because the theorem produces it as the
+    kernel of the sign of the regular representation.'
+  related_uses:
+  - '[[grp.permutations.alternating-group]], where $A_n$ is normal as the kernel of the sign; [[grp.classification.simple-up-to-200]],
+    where this exercise disposes of every order greater than $2$ with $|G| \equiv 2 \pmod 4$ at once;
+    [[grp.actions.smallest-prime-index]], which proves normality once a subgroup of index $2$ is known
+    to exist.'

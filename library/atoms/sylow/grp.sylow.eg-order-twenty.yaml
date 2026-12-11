@@ -1,0 +1,20 @@
+id: grp.sylow.eg-order-twenty
+kind: example
+cluster: sylow
+status: draft
+body: |-
+  **Example (what the counting theorem allows in order $20$, and what happens).** Let $|G| = 20 = 2^2 \cdot 5$. By [[grp.sylow.counting]], $n_5$ divides $4$ and is $1$ modulo $5$: of the divisors $1, 2, 4$ only $1$ qualifies, so $n_5 = 1$ and the Sylow $5$-subgroup is normal in every group of order $20$. And $n_2$ divides $5$ and is odd, so $n_2$ is $1$ or $5$. Three groups of order $20$ show what can happen.
+
+  - The cyclic group $C_{20}$: $n_2 = 1$.
+  - The dihedral group $D_{10}$, with rotation $r$ of order $10$ and a reflection $s$: $n_2 = 5$. The Sylow $2$-subgroups are $\lbrace e, r^5, sr^i, sr^{i+5} \rbrace$ for $i = 0, \dots, 4$. Any two of them meet in the centre $\lbrace e, r^5 \rbrace$, of index $2$. One of them acting on all five by conjugation has orbits of sizes $1, 2, 2$.
+  - The group of maps $x \mapsto ax + b$ of the integers modulo $5$ with $a \ne 0$ ([[grp.zoo.f20]]): $n_2 = 5$. The Sylow $2$-subgroups are cyclic of order $4$, the stabilisers of the five points, and any two meet only in $e$. One of them acting on all five has orbits of sizes $1, 4$.
+
+  So both allowed values of $n_2$ occur. In the third group the hypothesis of part 2 of [[grp.sylow.counting-mod-higher-power]] holds with $j = 2$, and indeed $5 \equiv 1 \pmod 4$. In $D_{10}$ it fails, and $5 \equiv 1 \pmod 4$ all the same: $1 + 2 + 2$.
+source:
+  path: lessons/groups/sylow/03-conjugacy-and-counting.md
+  first: 483
+  last: 491
+references:
+- grp.sylow.counting
+- grp.sylow.counting-mod-higher-power
+- grp.zoo.f20

@@ -1,0 +1,23 @@
+id: grp.actions.quotient-acts-faithfully
+kind: statement
+cluster: actions
+status: draft
+body: |-
+  **Theorem (the quotient by the kernel acts faithfully).** Let $G$ act on $X$ with kernel $K$, which is normal by [[grp.actions.kernel-is-intersection-of-stabilisers]].
+
+  1. The rule $(gK) \cdot x = g \cdot x$ is a well-defined action of the quotient group $G/K$ on $X$, and this action is faithful. Equivalently, $gK \mapsto \rho(g)$ is an injective homomorphism from $G/K$ to $\mathrm{Sym}(X)$, with the same image as the permutation representation $\rho$.
+  2. If $X$ is finite with $n$ elements, then the index $[G:K]$ is finite and divides $n!$.
+  3. In particular, if the action is faithful and $X$ is finite with $n$ elements, then $G$ is finite and $|G|$ divides $n!$.
+
+  Part 2 needs no finiteness of $G$: an infinite group can act on a finite set, and then $K$ has finite index. Part 1 needs nothing finite.
+source:
+  path: lessons/groups/actions/01-actions.md
+  first: 152
+  last: 160
+references:
+- grp.actions.kernel-is-intersection-of-stabilisers
+relations:
+- relation: uses
+  target: grp.homs.first-isomorphism
+  reason: Proof A applies the first isomorphism theorem to the permutation representation G -> Sym(X),
+    whose kernel is the kernel of the action.

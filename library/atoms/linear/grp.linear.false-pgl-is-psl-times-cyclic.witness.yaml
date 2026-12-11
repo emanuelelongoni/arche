@@ -1,0 +1,15 @@
+id: grp.linear.false-pgl-is-psl-times-cyclic.witness
+kind: witness
+cluster: linear
+status: draft
+body: |-
+  $n = 2$, $q = 3$, $d = 2$. The centre of $PGL_2(\mathbb{F}_3)$ is trivial ([[grp.linear.projective-groups-centreless]]). In $PSL_2(\mathbb{F}_3) \times C_2$ the element $(1, c)$, with $c$ the generator of $C_2$, commutes with everything, so the centre is not trivial.
+
+  *Where the argument fails.* A normal subgroup with a cyclic quotient need not be a direct factor. In a direct product $H \times C_d$ the factor $\lbrace 1 \rbrace \times C_d$ is central, and for $n \ge 2$ the centre of $PGL_n(F)$ is trivial; so the statement fails for every $n \ge 2$ and $q$ with $d > 1$.
+source:
+  path: lessons/groups/linear/03-centres-and-projective-groups.md
+  first: 362
+  last: 370
+refutes: grp.linear.false-pgl-is-psl-times-cyclic
+references:
+- grp.linear.projective-groups-centreless

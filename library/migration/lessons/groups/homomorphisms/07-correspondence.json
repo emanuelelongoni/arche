@@ -1,0 +1,337 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.homs.correspondence",
+    "title": "The correspondence theorem and the third isomorphism theorem",
+    "cluster": "grp.homs",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.homs.canonical-projection",
+        "reason": "Every statement is about the projection pi : G -> G/N, a -> aN, which is a surjective homomorphism with kernel N; Proof A of the third isomorphism theorem starts from the projection G -> G/M, Proof B composes two projections, Proof A of the correspondence for surjections composes a restriction of f with the projection f(K) -> f(K)/f(H), and Proof B of that theorem composes the isomorphism beta with the same projection."
+      },
+      {
+        "id": "grp.homs.image-preimage-formulas",
+        "reason": "Proof A of the correspondence for surjections uses f^{-1}(f(X)) = X ker f and f(f^{-1}(Y)) = Y cap im f to show that image and preimage are inverse to each other."
+      },
+      {
+        "id": "grp.homs.preimage-of-subgroup",
+        "reason": "Proof A of the correspondence for surjections obtains that a preimage is a subgroup containing the kernel (part 1); that proof and Proof A of the correspondence use that the preimage of a normal subgroup is normal (part 2), for the normality clause of part 5."
+      },
+      {
+        "id": "grp.homs.image-of-normal-subgroup",
+        "reason": "Images of subgroups are subgroups, and the image of a normal subgroup under a surjective homomorphism is normal: used in both Proofs A of the correspondence (part 5), in Proof B of the correspondence for surjections, and in Proof B of the third isomorphism theorem, to know that M/N is normal before dividing by it."
+      },
+      {
+        "id": "grp.homs.image-preimage-set-rules",
+        "reason": "Image and preimage preserve inclusion; Proof A of the correspondence for surjections uses this for the order clause."
+      },
+      {
+        "id": "grp.homs.quotient-universal-property",
+        "reason": "Proof A of the third isomorphism theorem factors the projection G -> G/M through G/N and reads off the kernel (ker f)/N of the induced map."
+      },
+      {
+        "id": "grp.homs.first-isomorphism",
+        "reason": "Both proofs of the third isomorphism theorem end with it; Proof B of the correspondence for surjections writes a surjection as an isomorphism after a projection; Proof A of that theorem and Exercise 18 identify a quotient with it."
+      },
+      {
+        "id": "grp.homs.kernel-normal",
+        "reason": "Proof A of the third isomorphism theorem obtains that M/N is normal in G/N because it is a kernel."
+      },
+      {
+        "id": "grp.homs.inverse-of-isomorphism",
+        "reason": "Proof B of the correspondence for surjections uses that the inverse of an isomorphism is a homomorphism, so that it carries subgroups to subgroups."
+      },
+      {
+        "id": "grp.cosets.quotient-group",
+        "reason": "The product (aN)(bN) = abN, the identity N, the inverse a^{-1}N and the fact that the order of G/N is [G:N] are used in every proof and in the index clauses."
+      },
+      {
+        "id": "grp.cosets.coset-equality",
+        "reason": "Part 4 of the correspondence, in both proofs, rewrites kH = k'H as k^{-1}k' in H, and likewise in K/N; the index clause of the correspondence for surjections does the same in K and f(K) (Proof A) and in K/N and f(K) (Proof B)."
+      },
+      {
+        "id": "grp.cosets.quotient-inherits",
+        "reason": "The worked example of induction uses that a quotient of an abelian group is abelian."
+      },
+      {
+        "id": "grp.homs.composite-of-homomorphisms",
+        "reason": "Proof B of the third isomorphism theorem composes the two projections, and both proofs of the correspondence for surjections compose homomorphisms to reach the quotient clause."
+      },
+      {
+        "id": "grp.homs.restriction-of-projection",
+        "reason": "HN/N is the image of H in G/N, and HN is a subgroup containing N: used in the first false statement and in Exercise 14."
+      },
+      {
+        "id": "grp.cosets.normality-is-relative",
+        "reason": "If N is normal in G and N <= H, then N is normal in H; this makes H/N a group, and the relative form of the third isomorphism theorem is reduced to the absolute form inside L."
+      },
+      {
+        "id": "grp.cosets.lagrange",
+        "reason": "The finite forms of the index clauses write [K:H] as |K|/|H|, and several exercises bound orders of subgroups."
+      },
+      {
+        "id": "grp.cosets.index-multiplicative",
+        "reason": "The remark on fractions, the false statement on indices below N and Exercise 18 use [G:N] = [G:M][M:N]."
+      },
+      {
+        "id": "grp.homs.diamond-indices",
+        "reason": "The false statement on indices below N explains the missing factor as [HN:H] = [N : H cap N]."
+      },
+      {
+        "id": "grp.foundations.generated-subgroup",
+        "reason": "Proof B of the correspondence writes each element of a join as a word in the generators and their inverses; the proposition on subgroups above N uses that the subgroup generated by a set is the least subgroup containing it."
+      },
+      {
+        "id": "grp.foundations.subgroups-of-cyclic",
+        "reason": "The opening pair and Exercises 1, 9, 12, 15 and 19 use that a cyclic group of order n has exactly one subgroup of each order dividing n, and that every subgroup of Z is dZ."
+      },
+      {
+        "id": "grp.order.order-isomorphism",
+        "reason": "The definition of a lattice isomorphism between Sub(G;N) and a subgroup lattice is that of an order isomorphism."
+      },
+      {
+        "id": "grp.order.false-monotone-bijection-is-isomorphism",
+        "reason": "The definition of a lattice isomorphism asks for both directions of the 'if and only if', because an order-preserving bijection need not have an order-preserving inverse."
+      },
+      {
+        "id": "grp.order.supremum",
+        "reason": "The theorem on order isomorphisms is a statement about suprema and infima."
+      },
+      {
+        "id": "grp.order.complete-lattice",
+        "reason": "Sub(G;N) is shown to be a complete lattice whose meets and joins are those of Sub(G)."
+      },
+      {
+        "id": "grp.order.subgroup-lattice",
+        "reason": "Meets in the subgroup lattice are intersections and joins are generated subgroups; used for Sub(G;N) and for Sub(G/N)."
+      },
+      {
+        "id": "grp.actions.cauchy",
+        "reason": "The worked example of induction through a normal subgroup of prime order, and the flawed proof of Exercise 16, start from an element of prime order."
+      },
+      {
+        "id": "grp.zoo.d4",
+        "reason": "Case 2 of the opening pair, the first false statement, the false statements on the normal bottom subgroup and on surjectivity, and Exercises 3(b), 9(b), 10 and 17 work in D_4 with r = (1 2 3 4) and s = (2 4)."
+      },
+      {
+        "id": "grp.zoo.dn",
+        "reason": "The false statement on the middle subgroup works in D_6, and Exercise 19 in D_n, with s r s^{-1} = r^{-1}."
+      },
+      {
+        "id": "grp.zoo.s4",
+        "reason": "The example of the chain V_4 < A_4 < S_4, the false statement on relative normality and Exercise 5 take place in S_4."
+      },
+      {
+        "id": "grp.zoo.v4",
+        "reason": "V_4 is the quotient D_4/<r^2> in the opening pair, the bottom of the S_4 example and of Exercise 5, a witness in the remark on fractions and in Exercises 4, 9, 11 and 13, and the group D_2 of Exercise 19."
+      },
+      {
+        "id": "grp.zoo.s3",
+        "reason": "S_3 supplies the witnesses of two false statements and of Exercises 4 and 10, and is the quotient S_4/V_4 in the S_4 example and Exercise 5."
+      },
+      {
+        "id": "grp.zoo.a4",
+        "reason": "A_4 is the group in which the method of induction through a normal subgroup of prime order fails, in the worked example and in Exercise 16."
+      },
+      {
+        "id": "grp.zoo.cn",
+        "reason": "The cyclic groups C_n and Z/nZ, with their subgroups, are used in the opening pair, the example in the integers and Exercises 1, 2, 8, 9, 11 and 15."
+      },
+      {
+        "id": "grp.cosets.normal-subgroup",
+        "reason": "The opening paragraph defines N normal in G by gNg^{-1} = N for every g, and every statement uses it."
+      },
+      {
+        "id": "grp.cosets.normaliser",
+        "reason": "Exercise 10(a) uses that N_G(H) is a subgroup containing H, and Exercise 19(a) that a subgroup is normal once its normaliser contains a generating set."
+      },
+      {
+        "id": "grp.cosets.order-in-quotient",
+        "reason": "Exercise 19(a) reads the order of the image of r in D_n/N_k as the least j >= 1 with r^j in N_k."
+      },
+      {
+        "id": "grp.foundations.order-of-power",
+        "reason": "Exercise 17 obtains an element of order p in the centre as a power of a non-trivial central element."
+      },
+      {
+        "id": "grp.cosets.normal-intersection-and-product",
+        "reason": "Exercise 8 uses that the product MN of two normal subgroups is a normal subgroup (step 1 of the flawed proof is true)."
+      },
+      {
+        "id": "grp.cosets.false-converse-of-lagrange",
+        "reason": "The worked example of induction and Exercise 16 use that A_4 has no subgroup of order 6."
+      },
+      {
+        "id": "grp.cosets.false-normality-transitive",
+        "reason": "The definition of a nested pair and the false statement on the normal bottom subgroup use that normality is not transitive, and that no group of order less than 8 is a witness."
+      },
+      {
+        "id": "grp.homs.false-union-of-cosets-is-subgroup",
+        "reason": "Exercises 6 and 7 use its witness, 4Z cup (1 + 4Z) in Z, a union of cosets of 4Z containing 4Z that is not a subgroup."
+      },
+      {
+        "id": "grp.order.maps-induced-on-subgroups",
+        "reason": "Proof B of the correspondence for surjections uses that a group isomorphism gives an order isomorphism of subgroup posets."
+      },
+      {
+        "id": "grp.homs.eg-quotients-are-not-fractions",
+        "reason": "The remark on fractions in the cancellation example sets the third theorem beside its other rules, and its witness for rule (b), in C_4 x C_2, is item 2 of that example."
+      },
+      {
+        "id": "grp.homs.eg-s4-modulo-v4",
+        "reason": "The S_4 example and Exercise 5 use that S_4/V_4 is a copy of S_3."
+      }
+    ],
+    "techniques": [
+      "tech.lift-from-a-quotient",
+      "tech.factor-through-the-quotient",
+      "tech.identify-a-quotient-by-a-surjection",
+      "tech.induct-on-the-order",
+      "tech.transport-structure-along-an-isomorphism",
+      "tech.drop-a-hypothesis",
+      "tech.check-well-definedness",
+      "tech.search-the-small-groups-first",
+      "tech.test-against-infinite-groups"
+    ],
+    "connections": [
+      {
+        "from": "grp.homs.correspondence",
+        "rel": "specialises",
+        "to": "grp.homs.correspondence-for-surjections",
+        "reason": "Parts 1 and 2 of the correspondence theorem are the correspondence for surjections applied to the projection G -> G/N, whose kernel is N and whose image of H is H/N."
+      },
+      {
+        "from": "grp.homs.correspondence",
+        "rel": "equivalent-to",
+        "to": "grp.order.correspondence-lattice-isomorphism",
+        "reason": "The blueprint of grp.order states the same theorem in the language of lattices: H -> H/N is an isomorphism of complete lattices from the interval [N, G] onto Sub(G/N), preserving index and normality."
+      },
+      {
+        "from": "grp.homs.order-iso-preserves-bounds",
+        "rel": "specialises",
+        "to": "grp.order.isomorphism-invariants",
+        "reason": "Its first paragraph restates the clause of that theorem about suprema and infima, and its second specialises that clause to subgroup lattices, where suprema are joins and infima are intersections; it states less than that theorem, which also covers maximal elements, covers, chains and antichains."
+      },
+      {
+        "from": "grp.homs.correspondence",
+        "rel": "contrasts-with",
+        "to": "grp.order.false-lattice-isomorphism-keeps-normality",
+        "reason": "The correspondence preserves normality and indices, and an arbitrary isomorphism of subgroup lattices need not: Sub(S_3) and Sub(C_3 x C_3) are isomorphic lattices, and a non-normal subgroup of order 2 goes to a normal subgroup of order 3."
+      },
+      {
+        "from": "grp.homs.third-isomorphism",
+        "rel": "uses",
+        "to": "grp.homs.first-isomorphism",
+        "reason": "Both proofs apply the first isomorphism theorem to a surjection, G/N -> G/M in Proof A and G -> (G/N)/(M/N) in Proof B."
+      },
+      {
+        "from": "grp.homs.third-isomorphism",
+        "rel": "contrasts-with",
+        "to": "grp.homs.false-extension-determined-by-ends",
+        "reason": "The third theorem recovers G/M from G/N and its subgroup M/N; but G/N is not recovered from G/M and M/N, as the groups C_4 and V_4 with a normal subgroup of order 2 show."
+      },
+      {
+        "from": "grp.homs.maximal-normal-subgroup",
+        "rel": "uses",
+        "to": "grp.homs.correspondence",
+        "reason": "M is maximal among proper normal subgroups exactly when G/M is not trivial and has no normal subgroups besides the trivial one and itself, by part 5 of the correspondence and the order clause of part 2."
+      },
+      {
+        "from": "grp.abelian.converse-of-lagrange",
+        "rel": "uses",
+        "to": "grp.homs.correspondence",
+        "reason": "The worked example proves it by induction on the order: divide by a subgroup of prime order, find the subgroup in the quotient and lift it with parts 1 and 4."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/correspondence.py"
+      ],
+      "attack": {
+        "date": "2026-12-05",
+        "objections": 39,
+        "open": 0,
+        "note": "two rounds: round 1 read the whole lesson; round 2 the 19 units changed in round 1, the units with an error or gap, and the front matter"
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 133,
+      "last": 145,
+      "text": "# The correspondence theorem and the third isomorphism theorem\n\nThroughout, $G$ is a group with identity $e$, and $N \\trianglelefteq G$ means that $N$ is a normal subgroup: $gNg^{-1} = N$ for every $g \\in G$ ([[grp.cosets.normal-subgroup]]). Then the cosets of $N$ form the quotient group $G/N$ with product $(aN)(bN) = abN$, identity $N$ and inverse $(aN)^{-1} = a^{-1}N$; its order is the index $[G:N]$ ([[grp.cosets.quotient-group]]). The map $\\pi : G \\to G/N$, $\\pi(a) = aN$, is a surjective homomorphism with kernel $N$ ([[grp.homs.canonical-projection]]). For a subgroup $H$ with $N \\le H \\le G$ we write\n\n$$H/N = \\pi(H) = \\lbrace hN : h \\in H \\rbrace .$$\n\nThis set of cosets is a subgroup of $G/N$. It is also the quotient group of $H$ by $N$, since $N \\trianglelefteq H$ ([[grp.cosets.normality-is-relative]]) and the cosets $hN$ multiply by the same rule in both readings. So the notation means the same thing whichever way it is read. $\\operatorname{Sub}(G)$ is the set of all subgroups of $G$, ordered by inclusion. Permutations compose right to left: $(\\sigma\\tau)(i) = \\sigma(\\tau(i))$. In $D_n$, of order $2n$, $r$ is a rotation of order $n$, $s$ a reflection, and $srs^{-1} = r^{-1}$.\n\nLesson [[lesson.grp.homs.kernels-and-projections]] pushed subgroups down along a homomorphism and pulled them back. This lesson shows that along a projection $G \\to G/N$ nothing is lost, provided one looks only at subgroups that contain $N$: those subgroups and the subgroups of $G/N$ are the same lattice, with the same inclusions, intersections, joins, indices and normal subgroups. The third isomorphism theorem is one clause of that statement, read for quotients.\n\n## Two cases first"
+    },
+    {
+      "first": 178,
+      "last": 179,
+      "text": "## Statements"
+    },
+    {
+      "first": 248,
+      "last": 249,
+      "text": "## Proofs"
+    },
+    {
+      "first": 416,
+      "last": 417,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 519,
+      "last": 520,
+      "text": "## Exercises"
+    },
+    {
+      "first": 951,
+      "last": 1039,
+      "text": "## Techniques in this lesson\n\n**[[tech.lift-from-a-quotient]]: solve the problem in $G/N$ and take the full preimage.** This is the correspondence theorem used as a move. Used here in the worked example of induction, and in Exercises 5 (the subgroups of $S_4$ above $V_4$, from those of $S_3$), 6 and 7 (the full preimage of a subgroup of the quotient is a subgroup), 9 (counting the subgroups above $N$ in a group of order $4$), 12 (subgroups above $N$ when $G/N$ is cyclic), 15 (a chain above $N$), 17 (a chain of normal subgroups of a $p$-group) and 19 (subgroups of $D_n$ above $\\langle r^k \\rangle$). Where else: finding the subgroups of $Q_8$ from $Q_8/Z(Q_8)$ ([[lesson.grp.homs.kernels-and-projections]]); [[grp.homs.maximal-normal-subgroup]]; the existence of subgroups of every order in finite abelian groups ([[grp.abelian.converse-of-lagrange]]).\n\n**[[tech.factor-through-the-quotient]]: to define a map out of $G/N$, define one out of $G$ that kills $N$.** Used in Proof A of [[grp.homs.third-isomorphism]], where $G \\to G/M$ kills $N$ because $N \\le M$. Where else: [[grp.homs.first-isomorphism]] (Proof B in [[lesson.grp.homs.first-isomorphism]]); [[grp.homs.homs-from-cyclic]].\n\n**[[tech.identify-a-quotient-by-a-surjection]]: build a surjection and compute its kernel.** Used in both proofs of [[grp.homs.third-isomorphism]], once from $G/N$ and once from $G$, and in Exercise 18, where the shift identifies $G/M$ with $G$. Where else: [[grp.homs.second-isomorphism]]; [[grp.homs.inner-automorphisms]].\n\n**[[tech.induct-on-the-order]]: strong induction on $|G|$ through a smaller subgroup or quotient.** Used in the worked example of induction and in Exercise 17. Exercise 16 shows an induction of this shape breaking at the step that needs a normal subgroup. Where else: [[grp.abelian.converse-of-lagrange]]; [[grp.actions.cauchy-abelian]]; [[grp.sylow.existence]].\n\n**[[tech.transport-structure-along-an-isomorphism]]: carry a statement across an isomorphism.** Used in Proof B of [[grp.homs.correspondence-for-surjections]], which carries the quotient case across the isomorphism $G/\\ker f \\cong Q$. Where else: [[grp.homs.isomorphism-invariants]]; [[grp.homs.d3-is-s3]].\n\n**[[tech.drop-a-hypothesis]]: remove one hypothesis and look for a witness.** Used for six of the seven false statements of this lesson: containment for injectivity and for indices, surjectivity, and each of the three hypotheses of the third theorem. The seventh, [[grp.homs.false-normal-upstairs-from-relative]], keeps the hypotheses and strengthens the conclusion, from normality in $H$ to normality in $G$. Where else: [[grp.homs.false-hn-over-n-is-h]]; [[grp.actions.false-monoid-orbit-stabiliser]].\n\n**[[tech.check-well-definedness]]: a rule on cosets must not depend on the representative.** Used in Exercise 8, where the rule $aN \\mapsto aM$ fails it, and in part 4 of Proof A of the correspondence, where the chain of equivalences gives well-definedness one way and injectivity the other. Where else: [[grp.cosets.quotient-group]]; [[grp.homs.false-any-rule-on-cosets]].\n\n**[[tech.search-the-small-groups-first]]: test a statement on the standard small groups.** Used in Exercises 4, 10 and 11 ($V_4$, $S_3$, $C_4 \\times C_2$). Where else: [[grp.cosets.false-converse-of-lagrange]]; [[grp.homs.false-same-order-isomorphic]].\n\n**[[tech.test-against-infinite-groups]]: check whether a statement proved by counting survives in an infinite group.** Used in Exercise 18. Where else: [[grp.homs.false-injective-endo-onto]]; [[grp.homs.false-fixed-point-free-infinite]].\n\nExercises 1, 2, 3, 13, 14 and 16 use none of these techniques; each says so in its solution, with what it uses in their place.\n\n## Connections\n\n- **What the results use.** The correspondence theorem uses the behaviour of images and preimages under a homomorphism from [[lesson.grp.homs.kernels-and-projections]] (Proof A), or only the arithmetic of cosets (Proof B); its meets-and-joins clause is the general fact [[grp.homs.order-iso-preserves-bounds]] about order isomorphisms, a clause of [[grp.order.isomorphism-invariants]]. The third isomorphism theorem uses the universal property of the quotient ([[grp.homs.quotient-universal-property]]) and the first isomorphism theorem ([[grp.homs.first-isomorphism]]).\n- **What it specialises and what it is equivalent to.** The correspondence theorem is the correspondence for surjections ([[grp.homs.correspondence-for-surjections]]) applied to the projection, and the two are equivalent through the first isomorphism theorem (Proof B of the latter). The blueprint of the cluster on order states it in the language of lattices as [[grp.order.correspondence-lattice-isomorphism]]: an isomorphism of complete lattices from the interval $[N, G]$ of $\\operatorname{Sub}(G)$ onto $\\operatorname{Sub}(G/N)$. The third isomorphism theorem is part 5 of the correspondence read for quotients.\n- **What uses them.** Maximal normal subgroups and simple quotients ([[grp.homs.maximal-normal-subgroup]], [[grp.homs.two-maximal-normal]]); composition series and the Jordan–Hölder theorem, where a series through a normal subgroup is split into a series of the subgroup and one of the quotient ([[grp.series.composition-series-through-a-normal-subgroup]], [[grp.series.jordan-holder]]); and every argument by induction on the order that divides by a normal subgroup and lifts, such as [[grp.abelian.converse-of-lagrange]] and Exercise 17.\n- **What they contrast with.** An arbitrary isomorphism of subgroup lattices need not preserve normality or orders ([[grp.order.false-lattice-isomorphism-keeps-normality]]); the correspondence does, because it comes from a homomorphism. The third theorem recovers $G/M$ from $G/N$ and $M/N$, but $G/N$ is not recovered from $G/M$ and $M/N$ ([[grp.homs.false-extension-determined-by-ends]]). The second theorem compares subgroups that need not contain $N$ ([[grp.homs.second-isomorphism]]); the correspondence handles only those that do, and the map $H \\mapsto HN/N$ forgets the rest ([[grp.homs.false-correspondence-all-subgroups]]). The modular-lattice form of the second theorem, matching the interval from $H \\cap N$ to $H$ with the interval from $N$ to $HN$, is [[grp.order.diamond-isomorphism]]; no connection beyond that was found between it and the present theorems.\n- **What they are easily confused with.** Normality in a quotient of a subgroup gives normality in that subgroup only. Indices match only above $N$. The third theorem needs $N \\le M$ and both normal in $G$. Each of these is a false statement above with a witness, and [[grp.homs.eg-cancellation-and-the-third-theorem]] collects them as failures of the arithmetic of fractions.\n\n## Check record\n\n**Written** on 5 December 2026.\n\n**Attack, round 1 (5 December 2026).** An independent agent, given only this file, read and examined the whole lesson: the front matter, the opening pair, the statements, every proof, the examples, the seven false statements, the nineteen exercises, the Techniques section and Connections. It re-derived every proof and solution by hand, checked each proof's citations against `assumes` and the `Uses` lines, and recomputed the concrete claims with throwaway scripts (permutations composed right to left): the subgroups of $D_4$, $S_4$, $A_4$, $D_6$, $C_4 \\times C_2$ and $C_8 \\times C_2$ named in the text, the conjugations and products written out, the subgroup orders of $S_3$ and $C_3 \\times C_3$, and the count of Exercise 19 for every $k$ dividing $n \\le 12$. It found no wrong answer and no false witness. It raised 25 objections: one error, four gaps, six points of unclear writing and fourteen nits. All 25 were resolved, 24 by changes to the text or the script and one (objection 17) answered without a change; none is open and no unit is disputed. Every unit was examined in this round, so every unit is marked `attacked`; the units changed in answer to the objections will be examined again in round 2.\n\n1. **`x.grp.homs.correspondence.03` and the front-matter connection from [[grp.homs.maximal-normal-subgroup]], error.** Both said that $M$ is maximal among the proper normal subgroups exactly when $G/M$ has no normal subgroups besides the trivial one and itself; at $M = G$ the quotient is trivial and satisfies that condition, but $G$ is not proper. *Fixed:* both now add \"$G/M$ is not trivial\", as Exercise 14 already did.\n2. **`grp.homs.correspondence-for-surjections.proof-transport-from-the-quotient`, gap.** Proof B proved only that $A \\mapsto f(A)$ is a lattice isomorphism with inverse $f^{-1}$, and ended as if it had proved parts 2 to 5 as well. *Fixed:* the theorem now has two numbered parts, the second written out in full, and Proof B has a paragraph for part 2: proper subgroups and meets and joins from the lattice isomorphism ([[grp.homs.order-iso-preserves-bounds]]), and the index, normality and quotient clauses carried across the isomorphism $\\beta : K/N \\to f(K)$ obtained by restricting $\\bar f$, then combined with parts 4 and 5 of the correspondence theorem as proved by Proof B.\n3. **[[grp.homs.eg-induct-through-a-normal-subgroup-of-prime-order]] and `x.grp.homs.correspondence.16`, gap.** The claim that no subgroup of order $2$ or $3$ of $A_4$ is normal was supported by one conjugation each, while a subgroup of order $3$ can be generated by any of eight $3$-cycles. *Fixed:* both units now argue for every case: conjugation by $(1\\,2\\,3)$ permutes the three products of two disjoint transpositions cyclically; a subgroup of order $3$ has a single fixed point $i$, and for each $j \\ne i$ the element of $V_4$ with $(i\\,j)$ as a factor conjugates it to a subgroup with fixed point $j$. The script asserts every one of these facts.\n4. **Front matter `assumes`, gap.** Ten results used as warrants, and the standard groups $S_3$ and $A_4$, were missing. *Fixed:* `assumes` now lists [[grp.order.maps-induced-on-subgroups]], [[grp.homs.eg-s4-modulo-v4]], [[grp.cosets.normaliser]], [[grp.cosets.order-in-quotient]], [[grp.foundations.order-of-power]], [[grp.cosets.normal-intersection-and-product]], [[grp.cosets.normal-subgroup]], [[grp.cosets.false-converse-of-lagrange]], [[grp.cosets.false-normality-transitive]], [[grp.homs.false-union-of-cosets-is-subgroup]] and the standard groups [[grp.zoo.s3]], [[grp.zoo.a4]] and [[grp.zoo.cn]], each with a reason. Exercise 5 no longer appeals to the classification of non-abelian groups of order $6$: it identifies $S_4/V_4$ with $S_3$ by the copy of $S_3$ fixing $4$, which meets $V_4$ only in $e$ ([[grp.homs.eg-s4-modulo-v4]]).\n5. **[[grp.homs.eg-cancellation-and-the-third-theorem]], gap.** The rule $HK/K \\cong H$ for $H \\cap K = \\lbrace e \\rbrace$ was quoted with no normality hypothesis. *Fixed:* \"for $H \\le G$ and $K \\trianglelefteq G$ with $H \\cap K = \\lbrace e \\rbrace$\".\n6. **`grp.homs.correspondence-for-surjections.proof-image-preimage-formulas`, unclear.** The letter $K$ meant the kernel and also an upper subgroup; the claim that the arguments of Proof A of the correspondence \"use only that $\\pi$ is a surjective homomorphism\" overlooked the restriction to $K$ in part 5; and the quotient clause pointed to a remark after Proof B of the third theorem that had to be applied to a restriction. *Fixed:* the kernel is now called $N$ in the theorem and in both its proofs. Proof A now proves every clause itself from $(\\ast)$, $x \\in H \\iff f(x) \\in f(H)$: the index by a chain of equivalences, normality through the restriction $f_K : K \\to f(K)$, named explicitly, and the quotient $K/H \\cong f(K)/f(H)$ by the first isomorphism theorem applied to $k \\mapsto f(k)f(H)$. Its `Uses` line lists the new citations.\n7. **Comparison after Proof B of [[grp.homs.correspondence]], with the surjection theorem's Proof A, unclear.** \"Proof A generalises at once to any surjective homomorphism, which is the next theorem\" inverted the dependence, and the two Proofs A referred to each other. *Fixed:* with objection 6, Proof A of the surjection theorem no longer refers back; the comparison now says that Proof A of the correspondence takes parts 1 and 2 from the surjection theorem specialised to $\\pi$, that its arguments for parts 4 and 5 are those of the surjection proof with $\\pi$ for $f$, and that the dependence runs one way.\n8. **`x.grp.homs.correspondence.03`, unclear.** \"Exercise 14 uses it in that form\" was false: Exercise 14 uses part 1 and the image of a normal subgroup. *Fixed:* the cross-reference to Exercise 14 is gone; the Where else line points only to [[grp.homs.maximal-normal-subgroup]], with the corrected statement of objection 1.\n9. **`x.grp.homs.correspondence.01`, unclear.** \"The same list of subgroups of $\\mathbb{Z}/18\\mathbb{Z}$\" was not the same list. *Fixed:* \"The analogous computation for reduction modulo $18$ ... is [[x.grp.homs.kernels-and-projections.01]]\".\n10. **`grp.homs.pair-integers-mod-12-and-d4-mod-half-turn`, unclear.** \"Not lost information about the quotient, but not seen separately either\" did not say anything definite. *Fixed:* \"Each subgroup $H$ that does not contain $N$ still has an image $\\lbrace hN : h \\in H \\rbrace$ in the quotient, but different such subgroups can have the same image\".\n11. **Marks and the Check record (Exercises 13 and 19, the opening pair, Exercise 9), unclear.** Exercise 13 was marked `script` and Exercise 19 was not, though both pair a general proof with named instances; and the claims about all subgroups of $\\mathbb{Z}$ cannot be checked by a script. *Fixed:* one rule is now stated and applied (see **Marks** below). Exercise 19 now earns `script`: the script asserts every claim it makes about a named group or named numbers (the table, the four checks of (c), the description of $D_n/N_k$ for every $k$ dividing $n \\le 12$, the lifts, and the remarks under \"Further directions\"). The script paragraph now says what is checked for $\\mathbb{Z}$ and what is taken from [[grp.foundations.subgroups-of-cyclic]].\n12. **`grp.homs.order-iso-preserves-bounds.proof-bounds-both-ways`, nit.** The closing remark assigned preservation to \"least\" and reflection to \"upper bounds\", while both steps use both. *Fixed:* the remark now says that the step on upper bounds is an \"if and only if\" applied in both directions inside \"least\", that preservation is used again in $f(u) \\le f(v)$, and that surjectivity reaches every upper bound.\n13. **Front-matter connection from [[grp.homs.order-iso-preserves-bounds]] to [[grp.order.isomorphism-invariants]], nit.** The unit restates a clause for arbitrary posets and then specialises it, so \"specialises\" needed a better reason. *Fixed:* the relation is kept, since the unit states less than the cited theorem; the reason now says that the first paragraph restates the clause on suprema and infima, the second specialises it to subgroup lattices, and the cited theorem also covers maximal elements, covers, chains and antichains.\n14. **Front matter, reason for [[grp.homs.preimage-of-subgroup]], nit.** It credited Proof A of the correspondence with a use made in Proof A of the surjection theorem. *Fixed:* reattributed, part by part.\n15. **[[grp.homs.third-isomorphism]], part 3, nit.** The finite form was an identity of fractions that did not mention the indices. *Fixed:* \"If $G$ is finite, $[G:M] = |G|/|M|$ and $[G/N : M/N] = (|G|/|N|)/(|M|/|N|)$\".\n16. **`Uses` lines of the two proofs of [[grp.homs.correspondence]], nit.** Proof B's part 4 needs [[grp.cosets.lagrange]] for the finite formula, and Proof A's part 5 uses $N \\trianglelefteq K$. *Fixed:* Lagrange's theorem added to Proof B's `Uses`; Proof A's part 5 now derives $N \\trianglelefteq K$ from [[grp.cosets.normality-is-relative]] in the text and lists it in `Uses`.\n17. **[[grp.homs.subgroups-above]], nit.** The unit is a definition but contains a proposition with its own proof unit. *Answered:* the cluster plan fixes this unit as a definition whose gist includes closure under intersections and joins, so the proposition is part of what the definition is planned to deliver; splitting it into a separate theorem unit would force a new statement id that the existing proof id `grp.homs.subgroups-above.proof-intersect-and-generate`, which must be kept, could not extend. The gate accepts a proof of a definition unit. The question of whether the format should allow this is recorded under `notes` in the cluster's `proposals.yaml`.\n18. **Techniques section, [[tech.drop-a-hypothesis]], nit.** It claimed every false statement, but [[grp.homs.false-normal-upstairs-from-relative]] strengthens the conclusion instead of dropping a hypothesis. *Fixed:* \"six of the seven\", with the seventh described.\n19. **`x.grp.homs.correspondence.04`, nit.** \"The two smallest groups that are not cyclic and not abelian\" read as one property. *Fixed:* \"the smallest non-cyclic group, $V_4$, and the smallest non-abelian group, $S_3$\".\n20. **`x.grp.homs.correspondence.11`, nit.** The Where else line said $\\langle a^2, b \\rangle$ is normal \"for a different reason\", but $C_4 \\times C_2$ is abelian. *Fixed:* it now says that every subgroup of the witness is normal because the group is abelian, and that $\\langle a^2, b \\rangle$ is the only subgroup of order $4$ containing $N$ without being the only subgroup of order $4$.\n21. **`x.grp.homs.correspondence.13`, nit.** The remark on chains read as a characterisation of equality for every normal subgroup. *Fixed:* \"holds, for instance, when ...\"; the remark now adds that the condition is not necessary, since equality holds for every normal subgroup of a simple group such as $A_5$ (the script asserts that every non-identity element of $A_5$ has normal closure $A_5$).\n22. **`x.grp.homs.correspondence.15`, nit.** \"A chain of length $2$\" did not match the exercise's count, and the finite step did not cover an infinite quotient. *Fixed:* \"with only $N$ and $G$ above $N$\", with the argument written out, including that an infinite cyclic group has infinitely many subgroups and the converse by Lagrange's theorem.\n23. **`x.grp.homs.correspondence.19`, part (a), nit.** \"Of order $n/k$\" was attached to $\\langle r \\rangle$, and conjugation by the generators was shown only to give an inclusion. *Fixed:* \"$N_k$, of order $n/k$, is a subgroup of the cyclic group $\\langle r \\rangle$\"; equality for $s$ now comes from $N_k$ being closed under inverses, and normality from the normaliser being a subgroup that contains both generators ([[grp.cosets.normaliser]]).\n24. **`x.grp.homs.correspondence.03`, nit.** The exercise asked for a clause stated verbatim in part 2 of the correspondence theorem. *Fixed:* the exercise is replaced, under the same id, form and level: (a) asks for an element of $K/N$ outside $H/N$, from the definition of the cosets alone, and (b) for a witness that the conclusion fails when $N \\not\\le H$, with the step of (a) that breaks. The script asserts the witnesses of (b).\n25. **`x.grp.homs.correspondence.16`, nit.** The request \"give a group in which the claim fails\" had many correct answers, which a fixed rule cannot mark. *Fixed:* the exercise now names $A_4$ and asks for which divisors $d$ of $12$ it has no subgroup of order $d$; the answer, the step and $d = 6$, is unique. Since the group is now given, the solution no longer makes the move of [[tech.search-the-small-groups-first]], and the tag and the Techniques section were changed to match.\n\n**Attack, round 2 (5 December 2026).** An independent agent, given only this file, examined the 19 units changed in round 1, the units that had an error or a gap objection in round 1, and the front matter: the opening pair; the statement of [[grp.homs.correspondence-for-surjections]] and both its proofs; the statement of [[grp.homs.third-isomorphism]]; the proof that order isomorphisms preserve bounds; Proofs A and B of [[grp.homs.correspondence]], with the comparison after them; the cancellation example; the example of induction; Exercises 1, 3, 4, 5, 11, 13, 15, 16 and 19; and the Check record. It re-derived every proof and solution by hand, traced the chain of dependencies between the proofs and found no cycle, and recomputed the concrete claims with throwaway scripts; no answer was wrong and no witness failed. It raised 14 objections: one error, one gap, two points of unclear writing and ten nits. All 14 were fixed (objection 4 in part answered); none is open and no unit is disputed. Every changed unit was examined in this round and changed in direct answer to an objection, so it keeps `attacked`.\n\n1. **`x.grp.homs.correspondence.15`, error.** The Where else line said that no subgroup lies strictly between $N$ and $G$ exactly when $G/N$ has prime order; at $N = G$ nothing lies strictly between, but $G/N$ is trivial. The wording came from the round-1 fix of objection 22. *Fixed:* the statement is now made for a normal subgroup $N \\ne G$, with a sentence on the case $N = G$; the argument says that the two subgroups $N$ and $G$ above $N$ are different, and the converse now ends with $N \\ne G$. The whole lesson was searched for statements of the same shape (\"nothing strictly between ... exactly when prime order\", \"maximal ... exactly when ... prime order or simple\"). The other occurrences are the front-matter connection from [[grp.homs.maximal-normal-subgroup]] and the Where else line of Exercise 3, both already correct since round 1 (\"$G/M$ is not trivial and ...\"); the Where else line of Exercise 14, whose hypothesis already says that $G/N$ is not trivial; and the remark on simple groups in Exercise 13, which says only that a simple group has no normal subgroups besides $\\lbrace e \\rbrace$ and $G$. None needed a change.\n2. **`grp.homs.correspondence-for-surjections.proof-transport-from-the-quotient`, unclear.** The Idea line still called the kernel $K$, against round-1 item 6. *Fixed:* \"A surjection with kernel $N$ is the projection onto $G/N$ followed by an isomorphism\".\n3. **[[grp.homs.eg-cancellation-and-the-third-theorem]], rule (b), gap.** The claims that $G/\\langle a^2 \\rangle$ is a copy of $V_4$ and $G/\\langle b \\rangle$ is cyclic of order $4$, in $G = C_4 \\times C_2$, rested on a unit not in `assumes`. *Fixed:* the example now proves both (every element of $G/\\langle a^2 \\rangle$ squares to the identity; the class of $a$ in $G/\\langle b \\rangle$ has order $4$), and [[grp.homs.eg-quotients-are-not-fractions]] is added to `assumes` with its reason. The script now also asserts that both quotients have order $4$ and that $a^k \\in \\langle b \\rangle$ only when $4$ divides $k$.\n4. **`x.grp.homs.correspondence.15` (marking), with Exercises 4 and 11, unclear.** Exercise 15 asks for a proof in its second half but was marked `rule`. *Fixed:* Exercise 15 is now `marking=judged`; its form stays `example-hunt`. *Answered* for Exercises 4 and 11: section 5 of `lessons/FORMAT.md` defines `true-false` as rule-marked on the verdict, with the reason given in the solution; their verdicts are determinate, so the mark stays.\n5. **Comparison after `grp.homs.correspondence.proof-union-of-cosets`, nit.** It said that Proof A's arguments for parts 4 and 5 are those of Proof A for surjections, but for the quotient clause of part 5 Proof A of the correspondence cites the third theorem. *Fixed:* \"for part 4 and for the normality clause of part 5\", with the quotient clause described separately.\n6. **[[grp.homs.correspondence-for-surjections]] and both its proofs, nit.** \"Parts 2 to 5 hold with $f(A)$ in place of $A/N$\" covered $|f(H)| = |H|/|N|$ and the bijection between normal subgroups, which neither the list nor the proofs gave. *Fixed:* the statement now lists both ($|f(H)| = [H:N]$, which is $|H|/|N|$ for finite $H$; and the bijection on normal subgroups); Proof A derives them in a paragraph, from the index clause for the pair $N \\le H$ and the normality clause with $K = G$, and Proof B says that they follow from its clauses in the same way. [[grp.cosets.lagrange]] is added to both `Uses` lines.\n7. **[[grp.homs.correspondence-for-surjections]], part 1, nit.** \"They are lattice isomorphisms\" applied the term to the preimage map, which the definition does not cover. *Fixed:* \"So $A \\mapsto f(A)$ is a lattice isomorphism, with inverse $B \\mapsto f^{-1}(B)$\".\n8. **`grp.homs.correspondence-for-surjections.proof-transport-from-the-quotient` and the front matter, nit.** The proof uses the projection $f(K) \\to f(K)/f(H)$, but [[grp.homs.canonical-projection]] was missing from its `Uses` and from the reason in `assumes`. *Fixed:* added to both; [[grp.cosets.coset-equality]], used in the same proof's index clause, is added to its `Uses` as well.\n9. **`grp.homs.correspondence.proof-union-of-cosets`, part 3, nit.** Step 1 was applied to the join $J$ without saying that $J$ contains $N$. *Fixed:* \"$J$ contains $N$, since $I$ is not empty and $N \\subseteq H_i \\subseteq J$ for any $i \\in I$\".\n10. **`grp.homs.pair-integers-mod-12-and-d4-mod-half-turn`, nit.** The quotient $(D_4/N)/(\\langle r \\rangle/N)$ was formed without saying why $\\langle r \\rangle/N$ is normal. *Fixed:* it is normal because $D_4/N$, a copy of $V_4$, is abelian; the script asserts both.\n11. **`x.grp.homs.correspondence.01`, nit.** The order of $N$ was given as the reason for the containment criterion. *Fixed:* a subgroup contains $N$ exactly when it contains the generator $\\bar{12}$; the order of $N$ is stated separately.\n12. **`grp.homs.order-iso-preserves-bounds.proof-bounds-both-ways`, nit.** The parenthesis in the closing remark did not parse. *Fixed:* \"(an 'if and only if', which the step 'least' uses in both directions: from $u$ to $f(u)$, and from $v' = f(v)$ back to $v$)\".\n13. **Front matter `assumes`, nit.** [[grp.order.false-monotone-bijection-is-isomorphism]] was cited but not assumed, and four reasons were incomplete. *Fixed:* that unit is added with its reason; the reasons for [[grp.zoo.d4]] (now also the false statements on the normal bottom subgroup and on surjectivity, and Exercises 3(b), 9(b) and 17), [[grp.zoo.v4]] (now also the opening pair, the remark on fractions, Exercises 11 and 13, and $D_2$ in Exercise 19), [[grp.foundations.subgroups-of-cyclic]] (now also Exercise 9) and [[grp.cosets.coset-equality]] (now also the index clause of both proofs for surjections) are completed.\n14. **`x.grp.homs.correspondence.19`, (b), nit.** The letter $d$ changed meaning in the last sentence. *Fixed:* \"a subgroup $H$ of $D_n$, with $H \\cap \\langle r \\rangle = \\langle r^d \\rangle$ for a positive divisor $d$ of $n$, contains $\\langle r^k \\rangle$ exactly when $d$ divides $k$\".\n\n**Script.** `checks/correspondence.py` (plain Python, no libraries; permutations as tuples composed right to left, as in the text; groups as lists of elements with a product) asserts:\n\n- the opening pair: for $\\mathbb{Z}$, which $d\\mathbb{Z}$ with $1 \\le d < 40$ contain $12\\mathbb{Z}$, their inclusions and their images in $\\mathbb{Z}/12\\mathbb{Z}$, all on the window of integers from $-300$ to $300$; for $\\mathbb{Z}/12\\mathbb{Z}$, its six subgroups, their inclusions and indices, and the double quotient of order $4$, cyclic; in $D_4$, the ten subgroups, the five containing $\\langle r^2 \\rangle$, the five subgroups of $D_4/\\langle r^2 \\rangle$ and the matching, that $D_4/\\langle r^2 \\rangle$ is abelian, the double quotient of order $2$, and the common image of $\\langle s \\rangle$ and $\\langle r^2 s \\rangle$. That every subgroup of $\\mathbb{Z}$ is some $d\\mathbb{Z}$, and that $d\\mathbb{Z} \\supseteq 12\\mathbb{Z}$ forces $d \\le 12$, is taken from [[grp.foundations.subgroups-of-cyclic]], not from the script; the same holds for $4\\mathbb{Z}$ in Exercise 9(a);\n- for every subgroup $N$ normal in $D_4$, $S_3$, $S_4$, $A_4$, $C_4 \\times C_2$ and $\\mathbb{Z}/n\\mathbb{Z}$ with $n \\le 24$: parts 1 to 5 of the correspondence theorem by exhaustion (bijection, inverse as union of cosets, order, meets and joins of pairs, indices, normality, the map $kH \\mapsto (kN)(H/N)$), and the third theorem for every nested pair of normal subgroups (the map $aN \\mapsto aM$ well defined, a homomorphism, onto, with kernel $M/N$);\n- the examples: the third theorem in $\\mathbb{Z}/n\\mathbb{Z}$ for $m$ dividing $n \\le 24$; the chain $V_4 < A_4 < S_4$ with its normal subgroups and orders; the witnesses of the remark on fractions ($C_4$ and $V_4$, and $C_4 \\times C_2$); in $A_4$, that no subgroup of order $2$ or $3$ is normal, that conjugation by $(1\\,2\\,3)$ permutes the three elements of order $2$ cyclically, that each subgroup of order $3$ has one fixed point and is moved by every non-identity element of $V_4$ to the subgroup with fixed point $g(i)$, the two conjugations named, and that no subgroup of order $6$ exists;\n- the witness of each of the seven false statements, with the conjugates and coset products named in the text; and, by listing every group table of order at most $5$, that every group of order less than $6$ is abelian and every group of order less than $4$ is cyclic, which the claims \"no smaller group will do\" in two false statements and the Techniques note of Exercise 4 rest on;\n- the answers and every claim about a named group or named numbers in Exercises 1 to 5, 8 to 11, 13, 15, 16 and 19; for Exercise 19 this includes, for every $k$ dividing $n \\le 12$, the description of $D_n/N_k$ (a copy of $D_k$ for $k \\ge 3$, of $V_4$ for $k = 2$), its subgroups by type, their lifts $\\langle r^d, r^i s \\rangle$, the rotation-part criterion, the two subgroups of index $2$ for even $k$, and the count $\\tau(2n)$ for the cyclic group of order $2n$.\n\n**Marks.** In this lesson a unit is marked `script` when the script asserts every claim it makes about a named group, a named element or named numbers. A general proof inside such a unit (for instance the inequality of Exercise 13, or the formula of Exercise 19 for all $k$) is not covered by the mark; it was checked by the attack, like the rest of the unit. A claim that the unit takes from a cited unit, such as \"no group of order less than $8$ is a witness\" from [[grp.cosets.false-normality-transitive]] or \"$A_4$ is the smallest group without a subgroup of every order dividing its order\" from [[grp.cosets.false-converse-of-lagrange]], rests on that citation and not on the script. Exhaustive checks of a general theorem in finitely many groups are instances only and do not earn the mark: so the statements and proofs are marked `attacked` alone, although the script checks the correspondence and the third theorem in the groups listed above. On this rule the opening pair, the four examples, the seven false statements and Exercises 1 to 5, 8 to 11, 13, 15, 16 and 19 are marked `attacked,script`. Exercises 6, 7, 12, 14, 17 and 18, the definitions, the statements and the proofs are marked `attacked`."
+    }
+  ],
+  "units": [
+    "grp.homs.pair-integers-mod-12-and-d4-mod-half-turn",
+    "grp.homs.nested-normal-pair",
+    "grp.homs.subgroups-above",
+    "grp.homs.order-iso-preserves-bounds",
+    "grp.homs.correspondence",
+    "grp.homs.correspondence-for-surjections",
+    "grp.homs.third-isomorphism",
+    "grp.homs.subgroups-above.proof-intersect-and-generate",
+    "grp.homs.order-iso-preserves-bounds.proof-bounds-both-ways",
+    "grp.homs.correspondence-for-surjections.proof-image-preimage-formulas",
+    "grp.homs.correspondence.proof-transport-through-the-projection",
+    "grp.homs.correspondence.proof-union-of-cosets",
+    "grp.homs.correspondence-for-surjections.proof-transport-from-the-quotient",
+    "grp.homs.third-isomorphism.proof-induced-map",
+    "grp.homs.third-isomorphism.proof-compose-projections",
+    "grp.homs.eg-third-theorem-in-the-integers",
+    "grp.homs.eg-chain-in-s4",
+    "grp.homs.eg-cancellation-and-the-third-theorem",
+    "grp.homs.eg-induct-through-a-normal-subgroup-of-prime-order",
+    "grp.homs.false-correspondence-all-subgroups",
+    "grp.homs.false-index-below-n",
+    "grp.homs.false-normal-upstairs-from-relative",
+    "grp.homs.false-third-without-containment",
+    "grp.homs.false-third-without-normal-middle",
+    "grp.homs.false-third-without-normal-bottom",
+    "grp.homs.false-correspondence-without-surjectivity",
+    "x.grp.homs.correspondence.01",
+    "x.grp.homs.correspondence.02",
+    "x.grp.homs.correspondence.03",
+    "x.grp.homs.correspondence.04",
+    "x.grp.homs.correspondence.05",
+    "x.grp.homs.correspondence.06",
+    "x.grp.homs.correspondence.07",
+    "x.grp.homs.correspondence.08",
+    "x.grp.homs.correspondence.09",
+    "x.grp.homs.correspondence.10",
+    "x.grp.homs.correspondence.11",
+    "x.grp.homs.correspondence.12",
+    "x.grp.homs.correspondence.13",
+    "x.grp.homs.correspondence.14",
+    "x.grp.homs.correspondence.15",
+    "x.grp.homs.correspondence.16",
+    "x.grp.homs.correspondence.17",
+    "x.grp.homs.correspondence.18",
+    "x.grp.homs.correspondence.19"
+  ]
+}

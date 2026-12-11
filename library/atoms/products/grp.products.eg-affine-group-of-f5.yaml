@@ -1,0 +1,20 @@
+id: grp.products.eg-affine-group-of-f5
+kind: example
+cluster: products
+status: draft
+body: |-
+  **Example (the affine group of $\mathbb{F}_5$).** This is the group of Case 2 of the pair, of order $20$. By [[grp.products.affine-group-classes]] its classes are the identity, the $4$ other translations, and the three sets of $5$ maps with multiplier $2$, $3$ and $4$:
+
+  $$20 = 1 + 4 + 5 + 5 + 5 .$$
+
+  The centre is trivial, since only the identity is alone in its class. The elements with multiplier $4 = -1$ have order $2$ and those with multiplier $2$ or $3$ have order $4$, the orders of $4$, $2$ and $3$ in $\mathbb{F}_5^\times$. The derived subgroup is $T$, of order $5$ (Exercise 18 proves this for every $q > 2$). The maps with multiplier $\pm 1$ form the subgroup of Case 1, a copy of $D_5$ of index $2$. Since $\mathbb{F}_5^\times$ is the whole automorphism group of $(\mathbb{F}_5, +)$, this group is also the holomorph of $C_5$ ([[grp.products.holomorph-of-cyclic]]); its data sheet is [[grp.zoo.f20]].
+
+  The other small cases: $\operatorname{Aff}(\mathbb{F}_2)$ has order $2$; $\operatorname{Aff}(\mathbb{F}_3) \cong S_3$ and $\operatorname{Aff}(\mathbb{F}_4) \cong A_4$ (Exercise 10); $\operatorname{Aff}(\mathbb{F}_7)$ has order $42$ (Exercise 2).
+source:
+  path: lessons/groups/products/10-semidirect-families.md
+  first: 590
+  last: 598
+references:
+- grp.products.affine-group-classes
+- grp.products.holomorph-of-cyclic
+- grp.zoo.f20

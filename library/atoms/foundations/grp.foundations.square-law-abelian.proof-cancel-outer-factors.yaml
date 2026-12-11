@@ -1,0 +1,26 @@
+id: grp.foundations.square-law-abelian.proof-cancel-outer-factors
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof of the square law.**
+
+  *Idea.* $(ab)^2 = abab$ and $a^2 b^2 = aabb$ share their outer letters; cancel them.
+
+  Let $a, b \in G$. If $abab = aabb$, multiplying on the left by $a^{-1}$ and on the right by $b^{-1}$ ([[grp.foundations.cancellation]]) gives $ba = ab$. Conversely, if $ab = ba$ then $abab = a(ba)b = a(ab)b = aabb$. So $(ab)^2 = a^2b^2$ exactly when $ab = ba$. The second sentence follows by applying the first to every pair. This is the case $n = 2$ of [[grp.foundations.shifted-power-law]]. $\blacksquare$
+source:
+  path: lessons/groups/foundations/05-exponents.md
+  first: 274
+  last: 283
+cited_uses:
+- atom: grp.foundations.cancellation
+  citation: '[[grp.foundations.cancellation]].'
+legacy_target: grp.foundations.square-law-abelian
+references:
+- grp.foundations.cancellation
+- grp.foundations.shifted-power-law
+annotations:
+  uses_note:
+  - '[[grp.foundations.cancellation]].'
+  packaging:
+  - Direct, both directions.

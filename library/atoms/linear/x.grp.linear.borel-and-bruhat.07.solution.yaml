@@ -1,0 +1,34 @@
+id: x.grp.linear.borel-and-bruhat.07.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **Answer.** E, D, G, A, B, F. Lines C and H do not belong.
+
+  E sets up the procedure and the property that the later lines rely on. D chooses the pivot of column $j$ and needs that property. G must come before A: A's reason, that column $j$ is zero outside row $w(j)$, is what G achieves. After G and A the property holds for column $j$ as well, so the step can be repeated. B describes the end, and F turns it into the statement.
+
+  Line C is a row exchange, which is multiplication by a permutation matrix and not by an element of $B$; the whole point of the algorithm is to do without it. Line H adds multiples of a row to rows *below* it, which is multiplication on the left by a lower triangular matrix, again not an element of $B$.
+source:
+  path: lessons/groups/linear/08-borel-and-bruhat.md
+  first: 969
+  last: 995
+solves: x.grp.linear.borel-and-bruhat.07
+techniques:
+- atom: tech.reduce-to-the-identity-by-generators
+  citation: '[[tech.reduce-to-the-identity-by-generators]]: the matrix is multiplied by elementary matrices
+    of a fixed kind until it has a standard shape; here the kind is restricted to $U$, and the standard
+    shapes are the monomial matrices.'
+references:
+- grp.linear.bruhat.proof-row-reduce-from-the-bottom-keeping-pivots
+- grp.linear.sl2-over-the-integers
+- grp.linear.transvections-generate
+- tech.reduce-to-the-identity-by-generators
+annotations:
+  technique_note:
+  - '[[tech.reduce-to-the-identity-by-generators]]: the matrix is multiplied by elementary matrices of
+    a fixed kind until it has a standard shape; here the kind is restricted to $U$, and the standard shapes
+    are the monomial matrices.'
+  related_uses:
+  - This is [[grp.linear.bruhat.proof-row-reduce-from-the-bottom-keeping-pivots]]. Reduction with all
+    elementary transvections allowed, ending at a diagonal matrix, is [[grp.linear.transvections-generate]];
+    the Euclidean algorithm as a reduction over $\mathbb{Z}$ is [[grp.linear.sl2-over-the-integers]].

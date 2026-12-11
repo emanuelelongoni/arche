@@ -1,0 +1,28 @@
+id: x.grp.pgroups.centre.01.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** (a) $8 = 1 + 1 + 2 + 2 + 2$, with $Z(Q_8) = \lbrace 1, -1 \rbrace$. (b) $16 = 1 + 1 + 2 + 2 + 2 + 4 + 4$, with $Z(D_8) = \lbrace e, r^4 \rbrace$.
+
+  (a) The elements $1$ and $-1$ are real quaternions, and real quaternions commute with every quaternion, so both are central. In the quaternions $ij = k = -ji$, $jk = i = -kj$ and $ki = j = -ik$, and $j^{-1} = -j$ because $j^2 = -1$. So $j i j^{-1} = -(ji)j = kj = -i$, and the class of $i$ contains $i$ and $-i$. The centraliser of $i$ contains the four elements $\pm 1, \pm i$ and does not contain $j$, since $ij = k \ne -k = ji$; its order divides $8$ by Lagrange's theorem, is at least $4$ and is less than $8$, so it is $4$. The class of $i$ therefore has $8/4 = 2$ elements, $i$ and $-i$. The same argument with the letters permuted cyclically gives the classes of $j$ and $k$. So the classes are $\lbrace 1 \rbrace$, $\lbrace -1 \rbrace$, $\lbrace \pm i \rbrace$, $\lbrace \pm j \rbrace$, $\lbrace \pm k \rbrace$.
+
+  (b) Every element is a product of $r$ and $s$, so a set closed under conjugation by $r$ and by $s$ is closed under conjugation by every element. Conjugating by $r$ fixes each rotation $r^i$, and sends $r^i s$ to $r \cdot r^i s \cdot r^{-1} = r^{i+1} \cdot s r^{-1} = r^{i+1} \cdot r s = r^{i+2} s$, since $s r^{-1} = r s$. Conjugating by $s$ sends $r^i$ to $r^{-i}$, and sends $r^i s$ to $s \cdot r^i s \cdot s^{-1} = s r^i = r^{-i} s$. The sets below are closed under these four rules, and within each set the rules carry any element to any other, so they are exactly the classes. The classes of rotations are $\lbrace e \rbrace$, $\lbrace r^4 \rbrace$ (as $r^{-4} = r^4$), $\lbrace r, r^7 \rbrace$, $\lbrace r^2, r^6 \rbrace$, $\lbrace r^3, r^5 \rbrace$; the class of $s$ is $\lbrace s, r^2 s, r^4 s, r^6 s \rbrace$ and that of $rs$ is $\lbrace rs, r^3 s, r^5 s, r^7 s \rbrace$. No conjugate of a rotation is a reflection, since the rotations form a subgroup of index $2$, which is normal. The two singletons are the centre. The classes of size $4 = 2^{4-2}$ show that the bound of [[grp.pgroups.class-sizes-powers-of-p]] is attained.
+source:
+  path: lessons/groups/pgroups/01-centre.md
+  first: 365
+  last: 385
+solves: x.grp.pgroups.centre.01
+techniques: []
+references:
+- grp.pgroups.class-sizes-powers-of-p
+- grp.pgroups.cyclic-maximal-subgroup
+- grp.zoo.dn
+- grp.zoo.q8
+annotations:
+  technique_note:
+  - None from the registry. The conjugates are computed from the defining relations; in (a) the class
+    size is also checked against the index of a centraliser.
+  related_uses:
+  - The data sheets [[grp.zoo.q8]] and [[grp.zoo.dn]]. The rotations of $D_8$ form a cyclic subgroup of
+    index $2$; the $p$-groups with a cyclic subgroup of index $p$ are taken up in [[grp.pgroups.cyclic-maximal-subgroup]].

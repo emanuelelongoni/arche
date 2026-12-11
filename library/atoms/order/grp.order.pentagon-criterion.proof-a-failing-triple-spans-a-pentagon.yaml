@@ -1,0 +1,62 @@
+id: grp.order.pentagon-criterion.proof-a-failing-triple-spans-a-pentagon
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof of the pentagon criterion.**
+
+  *Idea.* A modular lattice cancels by absorption and one use of (M). The pentagon does not cancel. And a triple at which (M) fails spans a pentagon: the two sides of (M) are the middle of a chain, and $y$ stands beside it.
+
+  *1 implies 2.* Let $x \le y$ with $x \wedge z = y \wedge z$ and $x \vee z = y \vee z$. Then
+
+  $$x = x \vee (x \wedge z) = x \vee (y \wedge z) = x \vee (z \wedge y) = (x \vee z) \wedge y = (y \vee z) \wedge y = y ,$$
+
+  by absorption, the hypothesis, commutativity, (M) applied to $x \le y$ with $z$ in the middle place, the hypothesis, and absorption.
+
+  *2 implies 3.* In $N_5$, $a \le c$, $a \wedge b = 0 = c \wedge b$ and $a \vee b = 1 = c \vee b$, but $a \ne c$ ([[grp.order.eg-pentagon-and-diamond]]). If $S \subseteq L$ is a sublattice and $f \colon N_5 \to S$ a lattice isomorphism, then, since the meets and joins of $S$ are those of $L$, the elements $f(a) \le f(c)$ and $f(b)$ break statement 2 in $L$.
+
+  *3 implies 1.* We prove the contrapositive, in the precise form stated. Let $x \le z$ with $u = x \vee (y \wedge z)$ different from $v = (x \vee y) \wedge z$, and put $p = y \wedge z$ and $q = x \vee y$. By statement 1 of [[grp.order.modular-lattice]], $u < v$.
+
+  (i) $p \le u < v \le q$: the first because $u$ is a join with $p$, the last because $v$ is a meet with $q$.
+
+  (ii) *Meets with $y$.* Since $y \le q$, $v \wedge y = q \wedge z \wedge y = z \wedge y = p$. Also $p \le u$ and $p \le y$, so $p \le u \wedge y \le v \wedge y = p$, and $u \wedge y = p$.
+
+  (iii) *Joins with $y$.* Since $p \le y$, $u \vee y = x \vee p \vee y = x \vee y = q$. Also $q = u \vee y \le v \vee y \le q \vee y = q$, so $v \vee y = q$.
+
+  (iv) *$y$ is incomparable with $u$ and with $v$.* If $u \le y$, then $x \le u \le y$, so $q = x \vee y = y$ and $v = q \wedge z = y \wedge z = p \le u$, against $u < v$. If $v \le y$, then $v = v \wedge y = p \le u$, again against $u < v$. If $y \le v$, then $y = y \wedge v = p \le u$, so $u \vee y = u$; but $u \vee y = q \ge v > u$. And $y \le u$ would give $y \le v$.
+
+  (v) *Five distinct elements.* $p \ne u$, since $p = u$ would give $u = p \le y$; $v \ne q$, since $v = q$ would give $y \le v$. So $p < u < v < q$. And $y$ differs from $u$ and $v$ by (iv), from $p$ because $p \le u$ and from $q$ because $v \le q$.
+
+  (vi) *Closure.* The pairs among $p, u, v, q$ are comparable, and so are $p \le y$ and $y \le q$; for each comparable pair the meet is the smaller and the join the larger. The pairs $u, y$ and $v, y$ have meet $p$ and join $q$ by (ii) and (iii). So $S = \lbrace p, u, v, y, q \rbrace$ is a sublattice. Its order is that of $N_5$ under $p \mapsto 0$, $u \mapsto a$, $v \mapsto c$, $y \mapsto b$, $q \mapsto 1$, and a bijection between lattices that is an order isomorphism is a lattice isomorphism ([[grp.order.sublattice-and-homomorphism]], statement 4). $\blacksquare$
+
+
+  No proof with a different idea is given. The implication from 1 to 3 can also be had at once from statement 2 of [[grp.order.modular-lattice]]: a sublattice of a modular lattice is modular, and $N_5$ is not.
+source:
+  path: lessons/groups/order/12-modular-lattice.md
+  first: 357
+  last: 388
+cited_uses:
+- atom: grp.order.eg-pentagon-and-diamond
+  citation: '[[grp.order.lattice]], [[grp.order.modular-lattice]] (statement 1), [[grp.order.sublattice-and-homomorphism]],
+    [[grp.order.eg-pentagon-and-diamond]].'
+- atom: grp.order.lattice
+  citation: '[[grp.order.lattice]], [[grp.order.modular-lattice]] (statement 1), [[grp.order.sublattice-and-homomorphism]],
+    [[grp.order.eg-pentagon-and-diamond]].'
+- atom: grp.order.modular-lattice
+  citation: '[[grp.order.lattice]], [[grp.order.modular-lattice]] (statement 1), [[grp.order.sublattice-and-homomorphism]],
+    [[grp.order.eg-pentagon-and-diamond]].'
+- atom: grp.order.sublattice-and-homomorphism
+  citation: '[[grp.order.lattice]], [[grp.order.modular-lattice]] (statement 1), [[grp.order.sublattice-and-homomorphism]],
+    [[grp.order.eg-pentagon-and-diamond]].'
+legacy_target: grp.order.pentagon-criterion
+references:
+- grp.order.eg-pentagon-and-diamond
+- grp.order.lattice
+- grp.order.modular-lattice
+- grp.order.sublattice-and-homomorphism
+annotations:
+  uses_note:
+  - '[[grp.order.lattice]], [[grp.order.modular-lattice]] (statement 1), [[grp.order.sublattice-and-homomorphism]],
+    [[grp.order.eg-pentagon-and-diamond]].'
+  packaging:
+  - A cycle of three implications; the last by contrapositive, with the pentagon built explicitly.

@@ -1,0 +1,44 @@
+id: grp.sylow.order-p2q.proof-count-elements
+kind: proof
+cluster: sylow
+status: draft
+body: |-
+  **Proof A of the theorem on order $p^2 q$: count the elements of order $q$.**
+
+  *Idea.* When the larger prime $q$ has as many Sylow subgroups as the arithmetic allows, their elements of order $q$ leave exactly $p^2$ others, which is room for one Sylow $p$-subgroup and no more.
+
+  *(a)* Let $p > q$. Then $|G| = q p^2$ with $q < p$, and [[grp.sylow.order-p-times-q-power]] (with the two primes named the other way round) gives $n_p = 1$. Directly: $n_p$ divides $q$ and is $1$ modulo $p$, and $q$ is not $1$ modulo $p$ because $2 \le q < p$.
+
+  *(b)* Let $p < q$. The number $n_q$ divides $p^2$, so it is $1$, $p$ or $p^2$, and it is $1$ modulo $q$. Since $2 \le p < q$, $p$ is not $1$ modulo $q$. So $n_q = 1$ or $n_q = p^2$. Suppose $n_q = p^2$. The prime $q$ divides $|G|$ exactly once, so by [[grp.sylow.elements-of-order-p]] $G$ has exactly $p^2 (q - 1)$ elements of order $q$. This is
+
+  $$p^2 (q - 1) = p^2 q - p^2 = |G| - p^2$$
+
+  elements whose order is not a power of $p$. By [[grp.sylow.no-room-for-a-second-sylow]], $n_p = 1$. $\blacksquare$
+source:
+  path: lessons/groups/sylow/08-counting-elements.md
+  first: 247
+  last: 262
+cited_uses:
+- atom: grp.sylow.counting
+  citation: '[[grp.sylow.order-p-times-q-power]], [[grp.sylow.counting]], [[grp.sylow.elements-of-order-p]],
+    [[grp.sylow.no-room-for-a-second-sylow]].'
+- atom: grp.sylow.elements-of-order-p
+  citation: '[[grp.sylow.order-p-times-q-power]], [[grp.sylow.counting]], [[grp.sylow.elements-of-order-p]],
+    [[grp.sylow.no-room-for-a-second-sylow]].'
+- atom: grp.sylow.no-room-for-a-second-sylow
+  citation: '[[grp.sylow.order-p-times-q-power]], [[grp.sylow.counting]], [[grp.sylow.elements-of-order-p]],
+    [[grp.sylow.no-room-for-a-second-sylow]].'
+- atom: grp.sylow.order-p-times-q-power
+  citation: '[[grp.sylow.order-p-times-q-power]], [[grp.sylow.counting]], [[grp.sylow.elements-of-order-p]],
+    [[grp.sylow.no-room-for-a-second-sylow]].'
+legacy_target: grp.sylow.order-p2q
+references:
+- grp.sylow.counting
+- grp.sylow.elements-of-order-p
+- grp.sylow.no-room-for-a-second-sylow
+- grp.sylow.order-p-times-q-power
+annotations:
+  uses_note:
+  - '[[grp.sylow.order-p-times-q-power]], [[grp.sylow.counting]], [[grp.sylow.elements-of-order-p]], [[grp.sylow.no-room-for-a-second-sylow]].'
+  packaging:
+  - Direct, by cases on which prime is larger.

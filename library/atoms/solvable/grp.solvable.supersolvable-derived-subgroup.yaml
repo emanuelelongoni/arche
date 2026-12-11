@@ -1,0 +1,21 @@
+id: grp.solvable.supersolvable-derived-subgroup
+kind: statement
+cluster: solvable
+status: draft
+body: |-
+  **Theorem (the derived subgroup centralises the chief factors).** Let $G$ be a finite supersolvable group.
+
+  1. Let $H/K$ be a chief factor of $G$, of prime order $p$. For every $g \in G'$ and every $h \in H$, the commutator $[g, h]$ lies in $K$. More fully: the elements $g \in G$ with $[g, h] \in K$ for all $h \in H$ form a normal subgroup $C$ of $G$, the centraliser of the chief factor, and $G/C$ is cyclic of order dividing $p - 1$; and $G' \le C$.
+  2. Let $G = G_0 > G_1 > \dots > G_n = 1$ be a chief series and put $D_i = G' \cap G_i$. Then $G' = D_0 \ge D_1 \ge \dots \ge D_n = 1$, each $D_i$ is normal in $G$, and $[x, y] \in D_{i+1}$ for all $x \in G'$ and $y \in D_i$. So each factor $D_i/D_{i+1}$ lies in the centre of $G'/D_{i+1}$.
+
+  Part 2 describes $G'$ by a series of subgroups each of whose factors is central in what lies above it; the Connections section says what such groups are called.
+source:
+  path: lessons/groups/solvable/09-supersolvable-groups.md
+  first: 203
+  last: 210
+references: []
+relations:
+- relation: illuminates
+  target: grp.nilpotent.nilpotent-group
+  reason: The series of the theorem, with each factor central in G' modulo the next term, is a central
+    series of G', so the derived subgroup of a finite supersolvable group is nilpotent.

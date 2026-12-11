@@ -1,0 +1,47 @@
+id: x.grp.abelian.not-sums-of-cyclics.14.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  Write $T = T(G)$.
+
+  *Step 1: no element of $G$ other than $0$ is divisible by every power of $2$.* Suppose $x = 2^k y^{(k)}$ for every $k \ge 1$, with $y^{(k)} \in G$. Taking the $n$-th coordinate with $k = n$ gives $x_n = 2^n y^{(n)}_n = 0$ in $\mathbb{Z}/2^n\mathbb{Z}$. So $x = 0$.
+
+  *Step 2: sequences of finite support are torsion.* A sequence that is $0$ beyond the $N$-th coordinate is killed by $2^N$.
+
+  *Step 3: an element of $G/T$ other than $0$ that is divisible by every power of $2$.* Let $x \in G$ have coordinates $x_n = 2^{\lfloor n/2 \rfloor} + 2^n\mathbb{Z}$, so $x = (1, 2, 2, 4, 4, 8, 8, \dots)$.
+
+  - $x \notin T$. The order of $x_n$ in $\mathbb{Z}/2^n\mathbb{Z}$ is $2^{n - \lfloor n/2 \rfloor}$, which is at least $2^{n/2}$ and so exceeds any given bound for large $n$. If $mx = 0$ with $m \ge 1$, then every one of these orders would divide $m$, which is impossible.
+  - $x + T$ is divisible by $2^k$ in $G/T$, for every $k \ge 1$. For $n \ge 2k$ we have $\lfloor n/2 \rfloor \ge k$; define $y \in G$ by $y_n = 2^{\lfloor n/2 \rfloor - k} + 2^n\mathbb{Z}$ for $n \ge 2k$ and $y_n = 0$ for $n < 2k$. Then $x - 2^k y$ is $0$ at every coordinate $n \ge 2k$, so it has finite support and lies in $T$ by Step 2. Hence $x + T = 2^k(y + T)$.
+
+  *Step 4: the contradiction.* Suppose $G = T \oplus C$. As in part 4 of [[grp.abelian.torsion-need-not-split.proof-a-complement-would-be-divisible]], $c \mapsto c + T$ is an isomorphism $C \to G/T$. Let $c \in C$ be the element with $c + T = x + T$; then $c \ne 0$. For each $k$ there is $c_k \in C$ with $c_k + T = y + T$ for the $y$ of Step 3, and then $2^k c_k + T = c + T$; as $c - 2^k c_k \in C \cap T = 0$, we get $c = 2^k c_k$. So $c$ is an element of $G$ other than $0$ that is divisible by every power of $2$, contradicting Step 1. $\blacksquare$
+
+  *Remark.* Here $T$ is larger than the set of sequences of finite support: $(1, 2, 4, 8, \dots)$, with $x_n = 2^{n-1}$, has order $2$ and infinite support. The proof needs only Step 2.
+source:
+  path: lessons/groups/abelian/12-not-sums-of-cyclics.md
+  first: 866
+  last: 892
+solves: x.grp.abelian.not-sums-of-cyclics.14
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.work-in-a-quotient]] (divide modulo $T$), [[tech.distinguish-by-an-invariant]] (the
+    elements divisible by every power of $2$), [[tech.study-the-nth-power-map]].'
+- atom: tech.study-the-nth-power-map
+  citation: '[[tech.work-in-a-quotient]] (divide modulo $T$), [[tech.distinguish-by-an-invariant]] (the
+    elements divisible by every power of $2$), [[tech.study-the-nth-power-map]].'
+- atom: tech.work-in-a-quotient
+  citation: '[[tech.work-in-a-quotient]] (divide modulo $T$), [[tech.distinguish-by-an-invariant]] (the
+    elements divisible by every power of $2$), [[tech.study-the-nth-power-map]].'
+references:
+- grp.abelian.torsion-need-not-split
+- grp.abelian.torsion-need-not-split.proof-a-complement-would-be-divisible
+- tech.distinguish-by-an-invariant
+- tech.study-the-nth-power-map
+- tech.work-in-a-quotient
+annotations:
+  technique_note:
+  - '[[tech.work-in-a-quotient]] (divide modulo $T$), [[tech.distinguish-by-an-invariant]] (the elements
+    divisible by every power of $2$), [[tech.study-the-nth-power-map]].'
+  related_uses:
+  - '[[grp.abelian.torsion-need-not-split]], where the primes vary instead of the exponent; `x.grp.abelian.divisible.19`,
+    where an element divisible by every $n$ lives in a group with no divisible subgroup other than $0$.'

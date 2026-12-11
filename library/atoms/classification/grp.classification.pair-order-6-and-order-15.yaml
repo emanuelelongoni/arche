@@ -1,0 +1,30 @@
+id: grp.classification.pair-order-6-and-order-15
+kind: comparison
+cluster: classification
+status: draft
+body: |-
+  **An element of order 2 acting on one of order 3, and an element of order 3 acting on one of order 5.**
+
+  *Case 1: order 6.* In $S_3$, acting on the points $0, 1, 2$, take $a = (0\,1\,2)$ of order $3$ and $b = (0\,1)$ of order $2$. Conjugating a cycle by $b$ relabels its entries by $b$, so
+
+  $$b a b^{-1} = (b(0)\ b(1)\ b(2)) = (1\,0\,2) = (0\,2\,1) = a^2 .$$
+
+  So $b$ has twist $2$ on $a$. In the cyclic group $C_6$, an element $a$ of order $3$ and an element $b$ of order $2$ commute, so $b$ has twist $1$ on $a$. Both twists satisfy $t^2 \equiv 1 \pmod 3$: $1^2 = 1$ and $2^2 = 4 \equiv 1$.
+
+  *Case 2: order 15.* Suppose a group of order $15$ contains $a$ of order $5$ with $\langle a \rangle$ normal, and $b$ of order $3$. Then $b a b^{-1} = a^t$ for some $t$. Conjugating by $b$ again and again gives $b^2 a b^{-2} = b a^t b^{-1} = (b a b^{-1})^t = a^{t^2}$ and then $b^3 a b^{-3} = a^{t^3}$. But $b^3 = e$, so $a = a^{t^3}$, and $5$ divides $t^3 - 1$. The cubes of $1, 2, 3, 4$ modulo $5$ are $1, 3, 2, 4$ ($8 \equiv 3$, $27 \equiv 2$, $64 \equiv 4$), and $t \equiv 0$ is impossible because $a^0 = e$ is not a conjugate of $a$. So $t \equiv 1$: $b$ commutes with $a$. Then $ab$ has order $15$, and the group is cyclic.
+
+  **Prompt.** In each case an element $b$ conjugates an element $a$ to a power $a^t$. What equation must $t$ satisfy, in terms of the orders of $a$ and $b$, and where does the equation come from? Why does the equation have a solution other than $t = 1$ in Case 1 and none in Case 2?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  In both cases conjugating $a$ by $b$ as many times as the order of $b$ gives $a$ back, because that power of $b$ is $e$, and each conjugation raises the exponent to the power $t$ once more. So $t^{|b|} \equiv 1$ modulo $|a|$: $t^2 \equiv 1 \pmod 3$ in Case 1 and $t^3 \equiv 1 \pmod 5$ in Case 2.
+
+  The residues coprime to $|a|$ form a group under multiplication, and $t$ must be an element of it whose order divides $|b|$. Modulo $3$ that group is $\lbrace 1, 2 \rbrace$, of order $2$, and $2$ is an element of order $2$: a non-trivial twist is possible, and it is realised by $S_3$. Modulo $5$ the group is $\lbrace 1, 2, 3, 4 \rbrace$, of order $4$, and by Lagrange's theorem it has no element of order $3$: only $t = 1$ is left, and the group is forced to be abelian. Whether $|b|$ divides $|a| - 1$ decides everything.
+
+  </details>
+source:
+  path: lessons/groups/classification/04-orders-2p-pq-and-p-squared.md
+  first: 118
+  last: 139
+references: []

@@ -1,0 +1,43 @@
+id: x.grp.products.infinite-products-and-direct-sums.05.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) True. (d) False. (e) False.
+
+  (a) For $f, g$ in the product and every $i$, $(fg)(i) = f(i) g(i) = g(i) f(i) = (gf)(i)$.
+
+  (b) A finitely generated group is countable ([[grp.foundations.countable-generation]]): its elements are finite words in finitely many generators and their inverses. The product is uncountable by [[grp.products.cardinality-of-products]].
+
+  (c) If $m \ge 1$ and $mf = 0$, then $m f(i) = 0$ in $\mathbb{Z}$ for every $i$, so $f(i) = 0$ for every $i$, and $f = 0$.
+
+  (d) Let $j \neq k$ be two indices; $G_j$ and $G_k$ are non-trivial, being simple. The coordinate subgroup $\iota_j(G_j)$ is normal: it is the kernel of the homomorphism to $\prod_{i \neq j} G_i$ that forgets place $j$. It is non-trivial, and it is not everything, since it misses $\iota_k(a)$ for any $a \neq e$ in $G_k$. So the product has a proper non-trivial normal subgroup ([[grp.homs.simple-group]]). Two factors suffice: $A_5 \times A_5$ is not simple.
+
+  (e) Let $I = \mathbb{R}$ and every $G_r = C_2$. The elements $\iota_r(1)$, $r \in \mathbb{R}$, of the direct sum are pairwise distinct, having different supports $\lbrace r \rbrace$, so the direct sum is uncountable. Part 2 of [[grp.products.cardinality-of-products]] needs $I$ countable.
+source:
+  path: lessons/groups/products/06-infinite-products-and-direct-sums.md
+  first: 590
+  last: 619
+solves: x.grp.products.infinite-products-and-direct-sums.05
+techniques:
+- atom: tech.show-normal-as-a-kernel
+  citation: '[[tech.show-normal-as-a-kernel]], in (d): the coordinate subgroup is normal as the kernel
+    of the map that forgets one place. Parts (b) and (e) compare cardinalities, and (a) and (c) work place
+    by place.'
+references:
+- grp.foundations.countable-generation
+- grp.free.false-countable-implies-fg
+- grp.homs.simple-group
+- grp.products.cardinality-of-products
+- grp.products.false-product-of-torsion-is-torsion
+- tech.show-normal-as-a-kernel
+annotations:
+  technique_note:
+  - '[[tech.show-normal-as-a-kernel]], in (d): the coordinate subgroup is normal as the kernel of the
+    map that forgets one place. Parts (b) and (e) compare cardinalities, and (a) and (c) work place by
+    place.'
+  related_uses:
+  - '[[grp.free.false-countable-implies-fg]] uses the direct sum of countably many copies of $C_2$ in
+    the other direction: countable and still not finitely generated (Exercise 6). Torsion in products
+    is [[grp.products.false-product-of-torsion-is-torsion]]. Normal subgroups of sums of simple groups
+    are Exercise 15.'

@@ -1,0 +1,20 @@
+id: grp.cosets.prime-index-maximal
+kind: statement
+cluster: cosets
+status: draft
+body: |-
+  **Theorem (prime index).** Let $p$ be a prime.
+
+  1. If $[G:H] = p$, then $H$ is a maximal subgroup of $G$: $H \ne G$, and no subgroup $M$ satisfies $H < M < G$ ([[grp.foundations.maximal-subgroup]]).
+  2. A group of order $p$ has no subgroups other than itself and $\lbrace e \rbrace$.
+source:
+  path: lessons/groups/cosets/03-index.md
+  first: 134
+  last: 139
+references:
+- grp.foundations.maximal-subgroup
+relations:
+- relation: uses
+  target: grp.cosets.index-multiplicative
+  reason: A subgroup strictly between H and G would split the prime [G:H] into two factors, each greater
+    than 1.

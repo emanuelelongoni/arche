@@ -1,0 +1,45 @@
+id: grp.order.one-maximal-subgroup.proof-an-element-outside-generates
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof of the theorem on one maximal subgroup.**
+
+  *Idea.* In a finite group every proper subgroup lies in a maximal one, so an element outside the only maximal subgroup cannot lie in a proper subgroup and generates the group; and a cyclic group has one maximal subgroup for each prime dividing its order.
+
+  Let $\mathcal{Q}$ be the set of proper subgroups of $G$, ordered by inclusion. It is finite, because $G$ is, and non-empty, because $\lbrace e \rbrace \ne G$. The maximal subgroups of $G$ are the maximal elements of $\mathcal{Q}$.
+
+  *4 gives 3.* If $G$ is cyclic of order $p^k$, then $\operatorname{Sub}(G) \cong D(p^k)$ by [[grp.order.subgroups-of-cyclic-as-divisors]]. The divisors of $p^k$ are $p^0, p^1, \dots, p^k$, and $p^i \mid p^j$ exactly when $i \le j$; so any two are comparable, and $D(p^k)$ is a chain. An order isomorphism carries comparable pairs to comparable pairs, so $\operatorname{Sub}(G)$ is a chain.
+
+  *3 gives 2.* If $\operatorname{Sub}(G)$ is a chain, so is its subset $\mathcal{Q}$. The finite non-empty poset $\mathcal{Q}$ has a maximal element ([[grp.order.finite-poset-has-maximal]]), and in a totally ordered set a maximal element is greatest (statement 3 of [[grp.order.maximal-and-greatest]]). That element is a greatest proper subgroup.
+
+  *2 gives 1.* A greatest element of $\mathcal{Q}$ is maximal, and it is then the only maximal element (statement 2 of [[grp.order.maximal-and-greatest]]).
+
+  *1 gives 4.* Let $M$ be the only maximal subgroup. As $M \ne G$, choose $x \in G \setminus M$. Suppose $\langle x \rangle \ne G$. Then $\langle x \rangle \in \mathcal{Q}$, and by [[grp.order.finite-poset-has-maximal]] there is a maximal element of $\mathcal{Q}$ containing it; that element is $M$, so $x \in M$, which is false. Hence $G = \langle x \rangle$ is cyclic, of some order $n \ge 2$.
+
+  It remains to count the maximal subgroups of a cyclic group $C_n$. Under the isomorphism $\operatorname{Sub}(C_n) \cong D(n)$ the proper subgroups correspond to the divisors $d \ne n$, so the maximal subgroups correspond to the maximal elements of $D(n) \setminus \lbrace n \rbrace$. If $n/d = p$ is prime and $d \mid e \mid n$, then $e/d$ divides $n/d = p$, so $e = d$ or $e = n$; hence $d$ is maximal. If $n/d$ is not prime and $d \ne n$, then $n/d = ab$ with $a, b > 1$, and $d \mid da \mid n$ with $d < da < n$; hence $d$ is not maximal. So the maximal subgroups of $C_n$ are those of index $p$, one for each prime $p$ dividing $n$, and there are $\omega(n)$ of them. Here there is exactly one, so $n$ has exactly one prime factor: $n = p^k$ with $k \ge 1$. The maximal subgroup has index $p$.
+
+
+
+  A second route to statement 4 from statement 1 shows first that $G$ has prime power order: if two primes divided $|G|$, every Sylow subgroup would be proper, hence inside the greatest proper subgroup, and that subgroup would have order divisible by every prime power dividing $|G|$, so it would be $G$. But to show that $G$ is cyclic this route still takes an element outside $M$. The theorem has one idea, and the lesson gives one proof.
+source:
+  path: lessons/groups/order/13-mixed-sheet.md
+  first: 195
+  last: 217
+cited_uses:
+- atom: grp.order.finite-poset-has-maximal
+  citation: '[[grp.order.finite-poset-has-maximal]], [[grp.order.maximal-and-greatest]], [[grp.order.subgroups-of-cyclic-as-divisors]].'
+- atom: grp.order.maximal-and-greatest
+  citation: '[[grp.order.finite-poset-has-maximal]], [[grp.order.maximal-and-greatest]], [[grp.order.subgroups-of-cyclic-as-divisors]].'
+- atom: grp.order.subgroups-of-cyclic-as-divisors
+  citation: '[[grp.order.finite-poset-has-maximal]], [[grp.order.maximal-and-greatest]], [[grp.order.subgroups-of-cyclic-as-divisors]].'
+legacy_target: grp.order.one-maximal-subgroup
+references:
+- grp.order.finite-poset-has-maximal
+- grp.order.maximal-and-greatest
+- grp.order.subgroups-of-cyclic-as-divisors
+annotations:
+  uses_note:
+  - '[[grp.order.finite-poset-has-maximal]], [[grp.order.maximal-and-greatest]], [[grp.order.subgroups-of-cyclic-as-divisors]].'
+  packaging:
+  - A cycle of four implications; the last is by contradiction.

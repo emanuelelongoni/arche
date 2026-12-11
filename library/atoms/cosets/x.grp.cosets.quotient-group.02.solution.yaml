@@ -1,0 +1,32 @@
+id: x.grp.cosets.quotient-group.02.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** (a) $2$, $2$, infinite, infinite. (b) $12$, $2$, $4$. (c) Infinite.
+
+  In each case the order of $x + N$ is the least $k \ge 1$ with $kx \in N$, infinite if there is none ([[grp.cosets.order-in-quotient]]).
+
+  (a) $K = \lbrace (2m, 2m) : m \in \mathbb{Z} \rbrace$: the pairs with equal, even coordinates. $k(1,1) = (k, k)$ lies in $K$ exactly when $k$ is even, so the order is $2$. $k(3,3) = (3k, 3k)$ lies in $K$ exactly when $3k$ is even, that is when $k$ is even: order $2$, although $(3,3)$ itself has infinite order and is not in $K$. $k(2, 0) = (2k, 0)$ has equal coordinates only for $k = 0$, and $k(3,1) = (3k, k)$ likewise only for $k = 0$: both cosets have infinite order.
+
+  (b) $k \cdot 5/12 \in \mathbb{Z}$ exactly when $12$ divides $5k$, that is when $12$ divides $k$: order $12$. $3/2$: $k \cdot 3/2 \in \mathbb{Z}$ exactly when $k$ is even: order $2$ (note $3/2 + \mathbb{Z} = 1/2 + \mathbb{Z}$). $3/4$: order $4$, since $4$ divides $3k$ exactly when $4$ divides $k$.
+
+  (c) $k\sqrt{2} \in \mathbb{Z}$ with $k \ge 1$ would make $\sqrt{2}$ rational, which it is not. So the order is infinite.
+source:
+  path: lessons/groups/cosets/11-quotient-group.md
+  first: 529
+  last: 554
+solves: x.grp.cosets.quotient-group.02
+techniques:
+- atom: tech.turn-coset-equality-into-membership
+  citation: '[[tech.turn-coset-equality-into-membership]].'
+references:
+- grp.cosets.order-in-quotient
+- grp.cosets.power-lands-in-finite-index
+- tech.turn-coset-equality-into-membership
+annotations:
+  technique_note:
+  - '[[tech.turn-coset-equality-into-membership]].'
+  related_uses:
+  - The same reduction from "a power of the coset is trivial" to "a power of the element lies in the subgroup"
+    proves [[grp.cosets.order-in-quotient]] and is used in [[grp.cosets.power-lands-in-finite-index]].

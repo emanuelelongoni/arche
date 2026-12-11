@@ -1,0 +1,40 @@
+id: x.grp.sylow.order-pq.01.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  **Answer.**
+
+  | Order | Factorisation | Does the smaller prime divide the larger minus one? | Number of groups |
+  |---|---|---|---|
+  | $15$ | $3 \cdot 5$ | no: $3 \nmid 4$ | $1$ |
+  | $21$ | $3 \cdot 7$ | yes: $6 = 3 \cdot 2$ | $2$ |
+  | $22$ | $2 \cdot 11$ | yes: $10 = 2 \cdot 5$ | $2$ |
+  | $33$ | $3 \cdot 11$ | no: $3 \nmid 10$ | $1$ |
+  | $35$ | $5 \cdot 7$ | no: $5 \nmid 6$ | $1$ |
+  | $39$ | $3 \cdot 13$ | yes: $12 = 3 \cdot 4$ | $2$ |
+  | $55$ | $5 \cdot 11$ | yes: $10 = 5 \cdot 2$ | $2$ |
+  | $77$ | $7 \cdot 11$ | no: $7 \nmid 10$ | $1$ |
+  | $85$ | $5 \cdot 17$ | no: $5 \nmid 16$ | $1$ |
+  | $91$ | $7 \cdot 13$ | no: $7 \nmid 12$ | $1$ |
+  | $93$ | $3 \cdot 31$ | yes: $30 = 3 \cdot 10$ | $2$ |
+
+  Each order is a product $pq$ of two different primes, so [[grp.sylow.order-pq]] applies: there is one group, the cyclic one, when $p \nmid q - 1$, and there are two, the cyclic one and one non-abelian group, when $p \mid q - 1$.
+source:
+  path: lessons/groups/sylow/06-order-pq.md
+  first: 572
+  last: 601
+solves: x.grp.sylow.order-pq.01
+techniques: []
+references:
+- grp.classification.order-up-to-15
+- grp.homs.aut-of-cyclic
+- grp.sylow.order-pq
+annotations:
+  technique_note:
+  - None from the registry. The classification is applied directly; the only work is the divisibility
+    test.
+  related_uses:
+  - The same test settles the orders $6$, $10$, $14$ and $15$ in [[grp.classification.order-up-to-15]].
+    It also decides whether a cyclic group of order $q$ has an automorphism of order $p$ ([[grp.homs.aut-of-cyclic]]),
+    which is the reason behind it.

@@ -1,0 +1,27 @@
+id: x.grp.homs.aut-of-cyclic.03.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** True.
+
+  $C_n$ is abelian, so inversion $\iota \colon x \mapsto x^{-1}$ is an automorphism ([[grp.homs.inversion-automorphism]]). For $n \ge 3$ the generator $a$ has order $n > 2$, so $a^2 \ne e$ and $a^{-1} \ne a$: $\iota$ is not the identity. Since $\iota \circ \iota$ is the identity, $\lbrace \mathrm{id}, \iota \rbrace$ is a subgroup of order $2$ of $\operatorname{Aut}(C_n)$, and by Lagrange's theorem ([[grp.cosets.lagrange]]) $2$ divides $|\operatorname{Aut}(C_n)|$. By [[grp.homs.aut-of-cyclic]] this says that $\varphi(n)$ is even for $n \ge 3$. For $n = 1, 2$ the group $\operatorname{Aut}(C_n)$ is trivial, of odd order $1$.
+source:
+  path: lessons/groups/homomorphisms/10-aut-of-cyclic.md
+  first: 540
+  last: 555
+solves: x.grp.homs.aut-of-cyclic.03
+techniques: []
+references:
+- grp.abelian.product-of-all-elements
+- grp.cosets.lagrange
+- grp.homs.aut-of-cyclic
+- grp.homs.cyclic-unit-groups
+- grp.homs.inversion-automorphism
+annotations:
+  technique_note:
+  - None from the registry. The solution exhibits one element of order $2$ and applies Lagrange's theorem.
+  related_uses:
+  - Pairing each unit $u$ modulo $n$ with $-u$, which is different from $u$ when $n \ge 3$, gives the
+    same parity count without Lagrange's theorem; [[grp.abelian.product-of-all-elements]] pairs elements
+    with their inverses in the same way. The evenness of $\varphi(q)$ is what drives Proof B of [[grp.homs.cyclic-unit-groups]].

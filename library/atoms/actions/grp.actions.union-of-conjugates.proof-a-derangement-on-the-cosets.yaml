@@ -1,0 +1,42 @@
+id: grp.actions.union-of-conjugates.proof-a-derangement-on-the-cosets
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **A second proof that a finite group is not the union of the conjugates of a proper subgroup.**
+
+  *Idea.* Let $G$ act on the cosets of $H$. An element fixes some coset exactly when it lies in some conjugate of $H$. In this transitive action the fixed points average $1$, while the identity fixes $[G:H]$ cosets; so few elements can fix a coset.
+
+  Let $G$ be finite, $H \le G$ with $H \ne G$, and $n = [G:H] \ge 2$. Let $G$ act on the set $G/H$ of left cosets by $g \cdot aH = gaH$; this action is transitive ([[grp.actions.coset-action]]).
+
+  *Fixed cosets.* $g \cdot aH = aH$ means $gaH = aH$, which holds exactly when $a^{-1} g a \in H$, that is when $g \in aHa^{-1}$. So $g$ fixes at least one coset exactly when $g$ lies in at least one conjugate of $H$. Let $U$ be the union of the conjugates of $H$; then $U$ is the set of elements with at least one fixed coset.
+
+  *Counting.* By [[grp.actions.orbit-counting]], $\sum_{g \in G} |\mathrm{Fix}(g)| = |G|$, since there is one orbit. The identity contributes $n$; each of the other $|U| - 1$ elements of $U$ contributes at least $1$; the elements outside $U$ contribute $0$. So $|G| \ge n + |U| - 1$, that is
+
+  $$|U| \le |G| - [G:H] + 1 .$$
+
+  Since $[G:H] \ge 2$, this is at most $|G| - 1$, so some element of $G$ lies in no conjugate of $H$. $\blacksquare$
+
+
+  This gives the same bound as the proof in [[lesson.grp.actions.subgroups-and-subsets]], [[grp.actions.union-of-conjugates.proof-count-non-identity-elements]], which counts the elements of at most $[G:H]$ conjugates of $H$, each with $|H| - 1$ elements other than $e$. That proof needs the number of conjugates of $H$; this one needs only the coset action and orbit counting, and it shows more: an element that lies in no conjugate of $H$ is a derangement of $G/H$, so the theorem is [[grp.actions.derangement-exists]] for the coset action.
+source:
+  path: lessons/groups/actions/10-orbit-counting.md
+  first: 303
+  last: 322
+cited_uses:
+- atom: grp.actions.coset-action
+  citation: '[[grp.actions.coset-action]], [[grp.actions.orbit-counting]].'
+- atom: grp.actions.orbit-counting
+  citation: '[[grp.actions.coset-action]], [[grp.actions.orbit-counting]].'
+legacy_target: grp.actions.union-of-conjugates
+references:
+- grp.actions.coset-action
+- grp.actions.derangement-exists
+- grp.actions.orbit-counting
+- grp.actions.union-of-conjugates.proof-count-non-identity-elements
+- lesson.grp.actions.subgroups-and-subsets
+annotations:
+  uses_note:
+  - '[[grp.actions.coset-action]], [[grp.actions.orbit-counting]].'
+  packaging:
+  - 'Direct: an inequality read off an exact count.'

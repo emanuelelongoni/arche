@@ -1,0 +1,22 @@
+id: grp.extensions.character-orthogonality.proof-dimension-of-the-fixed-space.comparison
+kind: comparison
+cluster: extensions
+status: draft
+body: |-
+  **Comparing the two proofs.** Both rest on Schur's lemma and on one averaging over the group, and the two averagings are the same operator seen at different resolutions. The map $T \mapsto T^\natural$ of Proof A is the averaging operator $P$ of [[grp.extensions.fixed-space-dimension]] for the representation $\operatorname{Hom}(V, W)$: it is the projection of $\operatorname{Hom}(V, W)$ onto $\operatorname{Hom}_G(V, W)$. Proof A computes this projection completely, entry by entry; Proof B takes only its trace.
+
+  - *What A shows that B hides.* The relations of Step 3 between the matrix entries of irreducible representations. They say more than the orthogonality of characters, which is the sum of the relations with $j = i$ and $l = k$. They hold for the entries in any bases.
+  - *What B shows that A hides.* The formula $\langle \chi_W, \chi_V \rangle = \dim\operatorname{Hom}_G(V, W)$ for all representations, irreducible or not. It explains why an inner product of two characters is always a non-negative integer, and it is the reason the count of orbits by averaging ([[grp.actions.orbit-counting]]) and the orthogonality of characters look alike: both compute the dimension of a fixed space as the average of a trace.
+  - *What each uses.* A needs matrix entries and the value $\chi_V(g^{-1}) = \overline{\chi_V(g)}$. B needs bases of eigenvectors for a single element (to find the character of $\operatorname{Hom}(V, W)$) and no matrix entries of the whole group.
+  - *Which generalises.* B's formula is the one that is used later: the multiplicity formula of [[grp.extensions.character-determines-representation]] is its case where the domain representation $V$ is irreducible. A's relations are what one needs in order to work with the matrix entries themselves as functions on the group; that is not done in this library.
+source:
+  path: lessons/groups/extensions/11-characters.md
+  first: 482
+  last: 506
+source_proof_group:
+- grp.extensions.character-orthogonality.proof-average-a-linear-map-and-apply-schur
+- grp.extensions.character-orthogonality.proof-dimension-of-the-fixed-space
+references:
+- grp.actions.orbit-counting
+- grp.extensions.character-determines-representation
+- grp.extensions.fixed-space-dimension

@@ -1,0 +1,317 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.linear.projective-space",
+    "title": "PGL_n acting on points, lines and frames of projective space",
+    "cluster": "grp.linear",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.linear.kernel-on-lines",
+        "reason": "The definition takes from it the action of GL_n(F) on the lines of F^n and that only scalar matrices fix every point, so that PGL_n(F) acts faithfully."
+      },
+      {
+        "id": "grp.linear.projective-groups",
+        "reason": "PGL_n(F), PSL_n(F), the quotient map and the orders over F_q are defined there; the theorem on frames and Exercise 4 use |PGL_n(F_q)| = |GL_n(F_q)|/(q - 1)."
+      },
+      {
+        "id": "grp.linear.psl-inside-pgl",
+        "reason": "PSL_n(F) is treated as the image of SL_n(F) in PGL_n(F); the paragraph on dropping hypotheses uses the index of that image to count orbits on frames."
+      },
+      {
+        "id": "grp.linear.centre-of-gl",
+        "reason": "The definition uses that the scalar matrices of determinant 1 form the centre of SL_n(F), of order gcd(n, q - 1), for the kernel of SL_n(F) on points and for the false statement on faithfulness."
+      },
+      {
+        "id": "grp.linear.regular-action-on-bases",
+        "reason": "Proof A of 2-transitivity, the proof for triples, Proof A for frames and Exercises 5(c), 14 and 18(c) use that exactly one matrix carries one ordered basis to another; the example on line stabilisers uses transitivity on subspaces."
+      },
+      {
+        "id": "grp.linear.counting-subspaces",
+        "reason": "The definition takes the number of lines of P^(n-1)(F_q) from it; Exercises 1 and 14 use it."
+      },
+      {
+        "id": "grp.linear.order-of-gl",
+        "reason": "The orders 6, 168, 11232 and 20160 are used in the pair, in Proof B of the Fano theorem, in Proof B for frames and in Exercises 4, 6 and 19."
+      },
+      {
+        "id": "grp.linear.transvection",
+        "reason": "The theorem on the stabiliser of a point identifies the subgroup Q with the transvections of direction <e_1>; Exercises 9 and 13 use the definition."
+      },
+      {
+        "id": "grp.linear.transvection-properties",
+        "reason": "The proof for the point stabiliser, Exercise 9 and Exercise 13(c) use that t_(u,f) determines u up to a scalar."
+      },
+      {
+        "id": "grp.linear.conjugacy-of-transvections",
+        "reason": "Statement 5 on the point stabiliser and Exercises 9 and 13 use the formula g t_(u,f) g^(-1) = t_(gu, f g^(-1))."
+      },
+      {
+        "id": "grp.linear.transvections-generate",
+        "reason": "Exercise 13(b) uses that the transvections generate SL_n(F)."
+      },
+      {
+        "id": "grp.linear.row-reduction-in-gl",
+        "reason": "Exercise 10 uses the generating set of GL_n(F) given there."
+      },
+      {
+        "id": "grp.linear.sl-perfect",
+        "reason": "The second reason in Exercise 10(a) uses that SL_3(F_2) is perfect."
+      },
+      {
+        "id": "grp.linear.triangular-and-diagonal-groups",
+        "reason": "Exercises 6(c) and 18(a) identify a flag stabiliser with the upper triangular group."
+      },
+      {
+        "id": "grp.linear.eg-counting-transvections",
+        "reason": "Exercise 9 takes from it that GL_3(F_2) has 21 transvections and that they are its elements of order 2."
+      },
+      {
+        "id": "grp.linear.eg-heisenberg-over-f2-is-d4",
+        "reason": "Exercise 18(a) uses that U_3(F_2) is dihedral of order 8."
+      },
+      {
+        "id": "grp.linear.pgl2-sharply-three-transitive",
+        "reason": "The theorem on frames is compared with it for n = 2, and the proof for collinear triples repeats the adapted-pair step of its Proof B."
+      },
+      {
+        "id": "grp.actions.orbit-stabiliser",
+        "reason": "Proof B for frames, the example on the point stabiliser and Exercises 6 and 19 compute an orbit or a stabiliser from the other."
+      },
+      {
+        "id": "grp.actions.stabilisers-conjugate",
+        "reason": "Statement 5 on the point stabiliser, Proof B for frames, the example on the two kinds of S_4 and Exercise 18(c) use that stabilisers along an orbit are conjugate."
+      },
+      {
+        "id": "grp.actions.equivariant-map",
+        "reason": "Statement 3 of the theorem on points and hyperplanes is the statement that no equivariant bijection exists; the definition of isomorphic actions is taken from there."
+      },
+      {
+        "id": "grp.actions.orbit-counting",
+        "reason": "Exercises 8, 9 and 17 read numbers of orbits as averages of fixed-point counts."
+      },
+      {
+        "id": "grp.actions.orbits-on-pairs",
+        "reason": "Exercise 8 proves its formula for a 2-transitive action and Exercise 14 uses the correspondence between orbits on pairs and orbits of a stabiliser."
+      },
+      {
+        "id": "grp.actions.class-size",
+        "reason": "Exercise 9 counts the elements of order 4 as the index of a centraliser."
+      },
+      {
+        "id": "grp.permutations.k-transitive",
+        "reason": "The definition of a k-transitive action is restated at the top and used in every theorem."
+      },
+      {
+        "id": "grp.permutations.block",
+        "reason": "The definition of a block is restated at the top; statement 2 on 2-transitivity and Exercise 14(d) use it."
+      },
+      {
+        "id": "grp.permutations.primitive-group",
+        "reason": "Statement 2 of the theorem on 2-transitivity says that the action on points is primitive; the definition is restated at the top."
+      },
+      {
+        "id": "grp.permutations.sign",
+        "reason": "Exercise 10 decides parity from the cycle type."
+      },
+      {
+        "id": "grp.permutations.alternating-group",
+        "reason": "Exercise 10 uses that the even permutations form a subgroup."
+      },
+      {
+        "id": "grp.homs.first-isomorphism",
+        "reason": "The proof for the point stabiliser identifies P/Q with F^* x GL_(n-1)(F)."
+      },
+      {
+        "id": "grp.homs.kernel-normal",
+        "reason": "The proof for the point stabiliser shows that Q is normal as a kernel."
+      },
+      {
+        "id": "grp.products.complement",
+        "reason": "Statement 2 on the point stabiliser exhibits a complement to Q in P."
+      },
+      {
+        "id": "grp.cosets.lagrange",
+        "reason": "The example on an element of order 7 uses that a group of order 24 has no element of order 7."
+      },
+      {
+        "id": "grp.cosets.normaliser",
+        "reason": "Exercise 19(c) counts the conjugates of a subgroup as the index of its normaliser."
+      },
+      {
+        "id": "grp.sylow.conjugacy",
+        "reason": "Exercise 18(c) uses that all Sylow 2-subgroups are conjugate; restated there in words."
+      },
+      {
+        "id": "grp.zoo.s4",
+        "reason": "The examples identify the stabilisers of a point and of a line in GL_3(F_2) with S_4, and use its normal Klein four-group and its quotient S_3."
+      }
+    ],
+    "techniques": [
+      "tech.act-on-lines",
+      "tech.extend-to-a-basis",
+      "tech.duality-by-transpose",
+      "tech.compare-sizes-to-force-equality",
+      "tech.identify-by-a-faithful-action-and-order",
+      "tech.show-normal-as-a-kernel",
+      "tech.restrict-the-action-to-a-subgroup",
+      "tech.count-orbits-by-averaging",
+      "tech.compute-order-by-orbit-and-stabiliser",
+      "tech.count-by-successive-choices",
+      "tech.count-two-ways",
+      "tech.stabilise-a-flag",
+      "tech.classify-matrices-by-canonical-form",
+      "tech.act-by-conjugation-on-elements",
+      "tech.expand-one-plus-nilpotent-binomially",
+      "tech.check-on-generators",
+      "tech.abelianise",
+      "tech.transport-structure-along-an-isomorphism",
+      "tech.reach-a-known-generating-set",
+      "tech.fibres-are-cosets",
+      "tech.interpret-the-fixed-points",
+      "tech.act-by-conjugation-on-subgroups"
+    ],
+    "connections": [
+      {
+        "from": "grp.linear.projective-frames",
+        "rel": "generalises",
+        "to": "grp.linear.pgl2-sharply-three-transitive",
+        "reason": "For n = 2 a projective frame is an ordered triple of distinct points, and simple transitivity on frames is sharp 3-transitivity; Proof A here is Proof B there in dimension n."
+      },
+      {
+        "from": "grp.linear.sl-two-transitive-on-points",
+        "rel": "uses",
+        "to": "grp.linear.regular-action-on-bases",
+        "reason": "Proof A completes two independent vectors to a basis and takes the one matrix carrying one basis to the other, then rescales one basis vector to make the determinant 1."
+      },
+      {
+        "from": "grp.linear.sl-two-transitive-on-points",
+        "rel": "uses",
+        "to": "grp.permutations.primitive-group",
+        "reason": "Statement 2 deduces from 2-transitivity that the action on points is primitive, which is the hypothesis Iwasawa's criterion needs."
+      },
+      {
+        "from": "grp.linear.point-stabiliser-structure",
+        "rel": "illuminates",
+        "to": "grp.linear.iwasawa",
+        "reason": "The subgroup Q_x of transvections with direction x is an abelian normal subgroup of the stabiliser of x whose conjugates generate SL_n(F) (Exercise 13), which is the remaining hypothesis of the criterion."
+      },
+      {
+        "from": "grp.linear.collinear-triples",
+        "rel": "illuminates",
+        "to": "grp.permutations.false-2-transitive-is-3-transitive",
+        "reason": "For n >= 3 the group PGL_n(F) is 2-transitive on points and has exactly two orbits on ordered triples of distinct points."
+      },
+      {
+        "from": "grp.linear.points-and-hyperplanes",
+        "rel": "illuminates",
+        "to": "grp.actions.false-equal-fixed-point-counts-isomorphic",
+        "reason": "Points and hyperplanes are two transitive actions in which every element has the same number of fixed points, and for n >= 3 they are not isomorphic."
+      },
+      {
+        "from": "grp.linear.fano-plane",
+        "rel": "illuminates",
+        "to": "grp.linear.aut-of-elementary-abelian",
+        "reason": "Proof A shows that a permutation of the non-zero vectors of F_2^3 preserving the triples {x, y, x+y} is additive, so the collineations are the automorphisms of C_2^3."
+      },
+      {
+        "from": "grp.linear.projective-frames",
+        "rel": "same-idea-as",
+        "to": "grp.linear.isometry-determined-by-three-points",
+        "reason": "Both say that a group element is determined by the image of a rigid configuration of points, and both are proved by moving the configuration to a standard position and finding what fixes it."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/projective_space.py"
+      ],
+      "attack": {
+        "date": "2026-12-10",
+        "objections": 4,
+        "open": 0,
+        "note": "Mathematical review and independent SageMath checks of projective incidence and the Fano plane."
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 115,
+      "last": 125,
+      "text": "# PGL_n acting on points, lines and frames of projective space\n\nThroughout, $F$ is a field, $F^\\ast$ its group of non-zero elements, and $n \\ge 2$. Vectors are columns and a matrix acts on the left; $e_1, \\dots, e_n$ is the standard basis of $F^n$. $Z = \\lbrace aI : a \\in F^\\ast \\rbrace$ is the centre of $GL_n(F)$ ([[grp.linear.centre-of-gl]]), $PGL_n(F) = GL_n(F)/Z$, and $\\pi : GL_n(F) \\to PGL_n(F)$ is the quotient map ([[grp.linear.projective-groups]]). $PSL_n(F)$ is identified with the subgroup $\\pi(SL_n(F))$ of $PGL_n(F)$, as in [[grp.linear.psl-inside-pgl]]. For $i \\ne j$, $E_{ij}(c) = I + c\\,e_{ij}$ is an elementary transvection.\n\nFacts of linear algebra taken as known: every linearly independent list of vectors of $F^n$ can be extended to a basis; the determinant is multiplicative, and multiplying one column of a matrix by $c$ multiplies its determinant by $c$; a matrix and its transpose have the same rank; an invertible matrix carries a $k$-dimensional subspace to a $k$-dimensional subspace; two subspaces $U, W$ of $F^n$ satisfy $\\dim(U \\cap W) = \\dim U + \\dim W - \\dim(U + W)$; and eigenvectors of one matrix with different eigenvalues are linearly independent. A *linear form* is a linear map $f : F^n \\to F$; it is written as a row, so that $f(v)$ is the product of the row $f$ with the column $v$, and the kernel of a non-zero form is a subspace of dimension $n - 1$.\n\nAn action of a group $G$ on a set $X$ with at least $k$ points is *$k$-transitive* if for any two ordered $k$-tuples $(x_1, \\dots, x_k)$ and $(y_1, \\dots, y_k)$ of distinct points of $X$ some $g \\in G$ has $g \\cdot x_i = y_i$ for every $i$ ([[grp.permutations.k-transitive]]). For a transitive action, a *block* is a non-empty subset $B \\subseteq X$ such that for every $g \\in G$ either $gB = B$ or $gB \\cap B = \\emptyset$ ([[grp.permutations.block]]); the one-point subsets and $X$ itself are always blocks, and the action is *primitive* if there are no others ([[grp.permutations.primitive-group]]).\n\n## Two cases first"
+    },
+    {
+      "first": 146,
+      "last": 147,
+      "text": "## Statements"
+    },
+    {
+      "first": 215,
+      "last": 216,
+      "text": "## Proofs"
+    },
+    {
+      "first": 403,
+      "last": 404,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 505,
+      "last": 506,
+      "text": "## Exercises"
+    },
+    {
+      "first": 1028,
+      "last": 1100,
+      "text": "## Techniques in this lesson\n\n**[[tech.act-on-lines]]: let a linear group act on the lines through $0$.** The whole lesson studies this action. Used in the definition (kernel, fixed points as eigenlines), in every theorem, and in Exercises 2 and 9 (sorting elements by their fixed points). Where else: [[grp.linear.kernel-on-lines]], [[grp.linear.projective-line-action]], [[grp.linear.psl-simple]].\n\n**[[tech.extend-to-a-basis]] (proposed): turn points in general position into part of a basis.** Independent spanning vectors are completed to a basis, and one matrix carries one basis to another; a spare or rescaled basis vector corrects the determinant. Used in Proof A of [[grp.linear.sl-two-transitive-on-points]], in the proofs of [[grp.linear.collinear-triples]] and [[grp.linear.projective-frames]] (Proof A), and in Exercise 14; the same step, untagged, appears in Exercises 5(c), 6(c) and 18(c). Where else: [[grp.linear.regular-action-on-bases]], [[grp.linear.transvections-conjugate.proof-adapt-a-basis-to-the-transvection]], [[grp.linear.pgl2-sharply-three-transitive.proof-rescale-a-basis-to-hit-the-third-line]].\n\n**[[tech.duality-by-transpose]] (proposed): move hyperplanes as rows, by the inverse transpose.** A hyperplane is the kernel of a row $f$, and $g$ sends it to the kernel of $fg^{-1}$. Used in the proof of [[grp.linear.points-and-hyperplanes]], in [[grp.linear.eg-two-classes-of-s4-in-gl3-f2]], and in Exercises 7 and 18(b). Where else: the automorphism itself in [[x.grp.linear.gl-and-sl.14]]; the lower triangular group as the transpose-inverse image of the upper one ([[grp.linear.triangular-and-diagonal-groups]]); near to [[tech.dualise-the-statement]], which exchanges statements where this exchanges objects.\n\n**[[tech.compare-sizes-to-force-equality]]: prove an inclusion and let a count finish.** Used in Proof B of [[grp.linear.projective-frames]] (an orbit of $|PGL_n(\\mathbb{F}_q)|$ frames among $|PGL_n(\\mathbb{F}_q)|$ frames) and in Proof B of [[grp.linear.fano-plane]] (at most $168$ collineations, at least $168$ matrices). Where else: [[grp.linear.stabilisers-on-the-line.proof-count-and-compare]], [[grp.sylow.order-pq]].\n\n**[[tech.identify-by-a-faithful-action-and-order]]: embed by a faithful action and compare orders.** Used in [[grp.linear.eg-fano-plane-and-a-point-stabiliser]] (a group of order $24$ acting faithfully on four lines is $S_4$) and for the line stabilisers in the next example. Where else: [[grp.linear.eg-gl2-f2-is-s3]], [[grp.actions.cube-is-s4]], [[grp.linear.exceptional-isomorphisms]].\n\n**[[tech.show-normal-as-a-kernel]]: a subgroup is normal because it is a kernel.** Used in the proof of [[grp.linear.point-stabiliser-structure]] for $Q$. Where else: [[grp.linear.sl-normal-in-gl.proof-kernel-of-determinant]], [[grp.linear.unitriangular-normal-in-triangular.proof-kernel-of-the-diagonal]].\n\n**[[tech.restrict-the-action-to-a-subgroup]]: let only a subgroup act.** Used in Exercise 5 (orbits of $P_x$ and of $Q_x$) and Exercise 14 (orbits of a line stabiliser, which are the orbits of the group on pairs). Where else: [[grp.linear.psl2-two-transitive]], [[grp.linear.bruhat]].\n\n**[[tech.count-orbits-by-averaging]]: the number of orbits is the average number of fixed points.** Used in Exercise 8, in Exercise 9 (for the number $98$) and in Exercise 17. Where else: [[grp.actions.orbit-counting]], [[x.grp.linear.projective-line.09]].\n\n**[[tech.compute-order-by-orbit-and-stabiliser]]: an order, or a count, is an orbit times a stabiliser.** Used in Exercise 6 and in Exercise 19 ($30 = 5040/168$). Where else: [[grp.linear.order-of-gl.proof-orbit-stabiliser-on-non-zero-vectors]], [[grp.actions.orbit-stabiliser]].\n\n**[[tech.count-by-successive-choices]]** (Exercises 1, 4 and 14) and **[[tech.count-two-ways]]** (Exercise 1(c)). Where else: [[grp.linear.order-of-gl.proof-count-ordered-bases]], [[grp.linear.counting-subspaces.proof-count-independent-tuples-two-ways]].\n\n**[[tech.stabilise-a-flag]]: triangular matrices are the stabiliser of a chain of subspaces.** Used in Exercises 6(c) and 18. Where else: [[grp.linear.triangular-and-diagonal-groups]], [[grp.linear.borel-subgroup]].\n\n**[[tech.classify-matrices-by-canonical-form]]**, **[[tech.act-by-conjugation-on-elements]]** and **[[tech.expand-one-plus-nilpotent-binomially]]**, all in Exercise 9 (sorting by $\\ker(g - I)$ and by the characteristic polynomial; a class as $168$ over a centraliser; $g^4 = I + (g - I)^4$). Where else: [[grp.linear.conjugacy-classes-of-gl2]], [[grp.actions.class-size]], [[grp.linear.orders-of-unipotent-matrices]].\n\n**[[tech.check-on-generators]]** and **[[tech.abelianise]]**, in Exercise 10 (parity on a generating set; a perfect group has no homomorphism onto $\\lbrace \\pm 1 \\rbrace$). Where else: [[x.grp.linear.projective-line.15]], [[grp.linear.sl-perfect]].\n\n**[[tech.transport-structure-along-an-isomorphism]]** and **[[tech.reach-a-known-generating-set]]**, in Exercise 13. Where else: [[grp.linear.conjugacy-of-transvections]], [[grp.linear.transvections-generate]].\n\n**[[tech.fibres-are-cosets]]** in Exercise 16; **[[tech.interpret-the-fixed-points]]** in Exercises 18 and 19; **[[tech.act-by-conjugation-on-subgroups]]** in Exercise 19(c). Where else: [[grp.actions.orbit-stabiliser.proof-coset-bijection]], [[grp.sylow.conjugacy]].\n\nExercises 2, 3, 11, 12 and 15 use no registered technique, and each says in its **Techniques** line what it uses instead. The blueprint's entry for this lesson also names `tech.orbit-stabiliser-count`, `tech.count-fixed-points` and `tech.normalise-by-transitivity`, which are not in the registry; the nearest registered ids ([[tech.compute-order-by-orbit-and-stabiliser]], [[tech.count-orbits-by-averaging]]) are used, and moving a configuration to a standard one by transitivity is covered here by [[tech.extend-to-a-basis]].\n\n## Connections\n\n- **What the results use.** The action on lines and its kernel ([[grp.linear.kernel-on-lines]]); the regular action of $GL_n(F)$ on ordered bases ([[grp.linear.regular-action-on-bases]]), on which $2$-transitivity, the orbits on triples and the theorem on frames all rest; transvections and how conjugation moves them ([[grp.linear.transvection]], [[grp.linear.conjugacy-of-transvections]]) for the subgroup $Q$ of a point stabiliser; the count of subspaces ([[grp.linear.counting-subspaces]]) and the order of $GL_n(\\mathbb{F}_q)$ ([[grp.linear.order-of-gl]]); from the actions cluster, orbit–stabiliser, conjugate stabilisers and equivariant maps.\n- **What they generalise.** The theorem on frames generalises sharp $3$-transitivity of $PGL_2(F)$ on the projective line ([[grp.linear.pgl2-sharply-three-transitive]]), and its Proof A is Proof B there in dimension $n$. $2$-transitivity of $SL_n(F)$ generalises statement 1 of [[grp.linear.psl2-two-transitive]].\n- **What uses them.** Iwasawa's criterion applied to $PSL_n(F)$ needs exactly what is proved here: the action of $PSL_n(F)$ on points is faithful and $2$-transitive, hence primitive, and the point stabiliser contains the image of $Q_x$ as an abelian normal subgroup whose conjugates generate $PSL_n(F)$ ([[grp.linear.iwasawa]], [[grp.linear.psl-simple]]; Exercise 13). The point stabiliser and the flag stabiliser are the first parabolic subgroups ([[grp.linear.parabolic-subgroups]], [[grp.linear.borel-subgroup]]). The Fano plane and its $168$ collineations are used to identify $PSL_2(\\mathbb{F}_7)$ with $GL_3(\\mathbb{F}_2)$ ([[grp.linear.psl2-f7-is-gl3-f2]]).\n- **What they illuminate elsewhere.** Points and lines of the Fano plane are two $2$-transitive actions of one group with equal fixed-point counts that are not isomorphic ([[grp.actions.false-equal-fixed-point-counts-isomorphic]], whose own witness is intransitive). $PGL_n(F)$ for $n \\ge 3$ is $2$-transitive and not $3$-transitive ([[grp.permutations.false-2-transitive-is-3-transitive]]). The action of $GL_4(\\mathbb{F}_q)$ on lines (Exercise 14) is primitive and not $2$-transitive ([[grp.permutations.false-primitive-is-2-transitive]]). The Fano plane is also the lattice of subgroups of $C_2^3$ ([[grp.linear.aut-of-elementary-abelian]]).\n- **Same idea.** \"An element is determined by the image of a rigid configuration, found by moving the configuration to a standard position\" is shared with isometries of the plane and three non-collinear points ([[grp.linear.isometry-determined-by-three-points]]).\n- **Easily confused.** $2$-transitive with $3$-transitive; distinct points with points in general position; $SL_n$ with $PSL_n$ (faithfulness) and $PSL_n$ with $PGL_n$ (transitivity on frames); a point stabiliser with $GL_{n-1}$; isomorphic stabilisers with isomorphic actions. Each is a false statement or a remark above, with a witness.\n- No connection outside group theory and linear algebra was looked for.\n\n## Check record\n\nWritten on 9 December 2026. Mathematically verified on 10 December 2026. Four objections were resolved concerning the fixed-point argument, the configurations counted in Exercise 4, the possible eigenvalues in Exercise 9, and the action used for Iwasawa’s criterion. SageMath independently checks the incidence matrix, the element-order and cycle table, and the order-24 subgroup classes in `../../audit/cas/sage/projective_space.py`.\n\n**What the script asserts.** `checks/projective_space.py` builds $\\mathbb{F}_2, \\mathbb{F}_3, \\mathbb{F}_5, \\mathbb{F}_7$ and $\\mathbb{F}_4 = \\mathbb{F}_2[w]/(w^2 + w + 1)$ with exact arithmetic, and asserts:\n\n- the pair: orders $6$ and $168$, the incidence numbers of the Fano plane, the $42 + 168$ ordered triples and their two orbits, and the stabiliser of order $4$ of a collinear triple;\n- the definition: the counts of points, lines and hyperplanes for several $(q, n)$, the kernels for $GL_2(\\mathbb{F}_2)$, $GL_3(\\mathbb{F}_2)$, $GL_3(\\mathbb{F}_3)$, and the fixed-point formula for every element of $GL_3(\\mathbb{F}_2)$ and $GL_3(\\mathbb{F}_3)$;\n- $2$-transitivity of the group generated by the elementary transvections for eleven pairs $(q, n)$ with $n \\le 4$, $q \\le 7$; the two orbits on triples and their sizes for $(q, n) = (2,3), (3,3), (4,3), (2,4)$;\n- frames: the number of frames, counted by brute force, equals $|PGL_n(\\mathbb{F}_q)|$ and equals the orbit of the standard frame for seven pairs $(q, n)$; the stabiliser of the standard frame is the scalars in six groups;\n- the point stabiliser: block shape, order, $Q$ as the transvections with direction $\\langle e_1 \\rangle$, the conjugation formula, and the orbits of $P$ and $Q$, in $GL_3(\\mathbb{F}_2)$, $GL_3(\\mathbb{F}_3)$, $GL_4(\\mathbb{F}_2)$, $GL_2(\\mathbb{F}_5)$, $GL_2(\\mathbb{F}_2)$;\n- points and hyperplanes: $\\delta(g \\cdot H) = g^{-T} \\cdot \\delta(H)$ and equal numbers of fixed points and hyperplanes, for all of $GL_3(\\mathbb{F}_2)$ and $GL_2(\\mathbb{F}_5)$ and for samples of $GL_3(\\mathbb{F}_3)$ and $GL_4(\\mathbb{F}_2)$; that the point stabiliser in $SL_n$ fixes no hyperplane for $n = 3, 4$;\n- the Fano theorem: a search through all $5040$ permutations finds $168$ collineations, the images of the matrices, each additive;\n- every example and false statement marked `script`, including the search showing that $GL_3(\\mathbb{F}_2)$ has exactly fourteen subgroups of order $24$;\n- the answers of Exercises 1, 2, 4, 5, 6, 7, 8, 9, 10, 13 (three groups), 14 ($q = 2, 3$, and the divisibility test for nine values of $q$), 15, 16 (for $GL_3(\\mathbb{F}_2)$), 17 (for a family of subgroups of $GL_3(\\mathbb{F}_2)$), 18 and 19 (a direct search finds $30$ plane structures).\n\n**Scope of the original script.** The script exhaustively checks concrete claims in the pair, the theorem on the Fano plane and its two proofs, the examples, the false statements, and Exercises 1, 2, 4, 7, 8, 9, 10, 15, 18 and 19. A unit that states something for every $n$, every $q$ or every field is checked by proof, with some instances also tested by the script (its line in the script's output says which): the definition, the other five theorems, all proofs other than the two of the Fano theorem, and Exercises 5, 6, 13, 14, 16 and 17. Exercises 3, 11 and 12 have nothing for a script to assert. The proofs themselves are not checked by the script.\n\n**Departures from the plan.**\n\n- The lesson follows the blueprint entry `projective-space` in `lessons/blueprint/grp.linear.yaml`; all seven statement ids, six proof ids and five false-statement ids are kept.\n- Proofs added: `projective-space-action.proof-count-vectors-and-read-off-eigenvectors`, `sl-two-transitive-on-points.proof-a-point-stabiliser-moves-the-other-points`, `point-stabiliser-structure.proof-read-off-the-first-column`, `projective-frames.proof-count-the-frames-over-a-finite-field`.\n- [[grp.linear.collinear-triples]] is stated and proved for $SL_n(F)$, which is stronger than the plan's statement for $PGL_n(F)$. [[grp.linear.points-and-hyperplanes]] states \"as many hyperplanes as points\" as a bijection over any field and as a number only over $\\mathbb{F}_q$, and proves non-isomorphism for $SL_n(F)$.\n- The headline of [[grp.linear.false-pgl3-three-transitive]] carries \"for $n \\ge 3$\", since the plan's wording is true for $n = 2$. The headline of [[grp.linear.false-same-fixed-points-means-equivalent]] says \"finite\".\n- The pair is named `pair-three-points-and-seven-points`. Examples added: `eg-a-map-between-two-frames`. The plan's example on $P^2(\\mathbb{F}_3)$ and $P^3(\\mathbb{F}_2)$ is `eg-small-projective-spaces`.\n- That $2$-transitive actions are primitive is proved inline (four lines) under [[grp.linear.sl-two-transitive-on-points]], because the lesson of `grp.permutations` that owns it is not yet written.\n- Of the plan's five technique ids none is in the registry. Two are proposed in `proposals.yaml` (`tech.extend-to-a-basis`, `tech.duality-by-transpose`); for the other three the nearest registered ids are used.\n- Nineteen exercises; all seventeen exercise themes of the plan are covered. The theme \"the stabiliser of a point in $GL_3(\\mathbb{F}_2)$ is $S_4$\" is an example and Exercise 7."
+    }
+  ],
+  "units": [
+    "grp.linear.pair-three-points-and-seven-points",
+    "grp.linear.projective-space-action",
+    "grp.linear.sl-two-transitive-on-points",
+    "grp.linear.point-stabiliser-structure",
+    "grp.linear.collinear-triples",
+    "grp.linear.projective-frames",
+    "grp.linear.points-and-hyperplanes",
+    "grp.linear.fano-plane",
+    "grp.linear.projective-space-action.proof-count-vectors-and-read-off-eigenvectors",
+    "grp.linear.sl-two-transitive-on-points.proof-extend-to-a-basis-and-fix-the-determinant",
+    "grp.linear.sl-two-transitive-on-points.proof-a-point-stabiliser-moves-the-other-points",
+    "grp.linear.point-stabiliser-structure.proof-read-off-the-first-column",
+    "grp.linear.collinear-triples.proof-reduce-to-a-line-or-a-frame-of-a-plane",
+    "grp.linear.projective-frames.proof-rescale-the-basis-vectors",
+    "grp.linear.projective-frames.proof-count-the-frames-over-a-finite-field",
+    "grp.linear.points-and-hyperplanes.proof-eigenlines-of-a-matrix-and-of-its-transpose",
+    "grp.linear.fano-plane.proof-a-collineation-is-additive",
+    "grp.linear.fano-plane.proof-count-ordered-triangles",
+    "grp.linear.eg-fano-plane-and-a-point-stabiliser",
+    "grp.linear.eg-two-classes-of-s4-in-gl3-f2",
+    "grp.linear.eg-small-projective-spaces",
+    "grp.linear.eg-element-of-order-seven",
+    "grp.linear.eg-a-map-between-two-frames",
+    "grp.linear.eg-collinear-points-stay-collinear",
+    "grp.linear.false-pgl3-three-transitive",
+    "grp.linear.false-points-and-lines-equivalent",
+    "grp.linear.false-same-fixed-points-means-equivalent",
+    "grp.linear.false-sl-faithful-on-points",
+    "grp.linear.false-point-stabiliser-is-smaller-gl",
+    "x.grp.linear.projective-space.01",
+    "x.grp.linear.projective-space.02",
+    "x.grp.linear.projective-space.03",
+    "x.grp.linear.projective-space.04",
+    "x.grp.linear.projective-space.05",
+    "x.grp.linear.projective-space.06",
+    "x.grp.linear.projective-space.07",
+    "x.grp.linear.projective-space.08",
+    "x.grp.linear.projective-space.09",
+    "x.grp.linear.projective-space.10",
+    "x.grp.linear.projective-space.11",
+    "x.grp.linear.projective-space.12",
+    "x.grp.linear.projective-space.13",
+    "x.grp.linear.projective-space.14",
+    "x.grp.linear.projective-space.15",
+    "x.grp.linear.projective-space.16",
+    "x.grp.linear.projective-space.17",
+    "x.grp.linear.projective-space.18",
+    "x.grp.linear.projective-space.19"
+  ]
+}

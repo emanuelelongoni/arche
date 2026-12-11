@@ -1,0 +1,30 @@
+id: x.grp.cosets.quotient-by-centre.04.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** $Z(D_6) = \lbrace e, r^3 \rbrace$. The six cosets are $\lbrace r^k, r^{k+3} \rbrace$ for $k = 0, 1, 2$ and $\lbrace r^k s, r^{k+3} s \rbrace$ for $k = 0, 1, 2$. The quotient is not abelian; it is isomorphic to $S_3$.
+
+  *Centre.* For $n$ even the centre of $D_n$ is $\lbrace e, r^{n/2} \rbrace$ ([[grp.cosets.eg-centre-of-dn]]); here that is $\lbrace e, r^3 \rbrace$. Its cosets pair each element $g$ with $g r^3$, which gives the list.
+
+  *Quotient.* Write $Z = Z(D_6)$. $rZ$ has order $3$ in $D_6/Z$, since $r^3 \in Z$ while $r, r^2 \notin Z$ ([[grp.cosets.order-in-quotient]]). $sZ$ has order $2$. They do not commute: $(sZ)(rZ) = srZ = r^{-1} s Z = r^5 s Z$, while $(rZ)(sZ) = rsZ$, and $r^5 s$ does not lie in $rsZ = \lbrace rs, r^4 s \rbrace$. So $D_6/Z$ is a non-abelian group of order $6$, which is $S_3$ ([[grp.classification.order-up-to-7]]).
+
+  A non-abelian quotient by the centre is the opposite extreme from the cyclic one the main theorem rules out; here the quotient even has trivial centre.
+source:
+  path: lessons/groups/cosets/13-quotient-by-centre.md
+  first: 490
+  last: 509
+solves: x.grp.cosets.quotient-by-centre.04
+techniques: []
+references:
+- grp.classification.order-up-to-7
+- grp.cosets.eg-a4-s4-mod-v4
+- grp.cosets.eg-centre-of-dn
+- grp.cosets.false-central-quotient-has-trivial-centre
+- grp.cosets.order-in-quotient
+annotations:
+  technique_note:
+  - None from the registry. The centre is quoted and the quotient is computed from orders of cosets.
+  related_uses:
+  - '[[grp.cosets.eg-a4-s4-mod-v4]], where another quotient of order $6$ is identified with $S_3$; [[grp.cosets.false-central-quotient-has-trivial-centre]],
+    where the quotient by the centre has a large centre instead.'

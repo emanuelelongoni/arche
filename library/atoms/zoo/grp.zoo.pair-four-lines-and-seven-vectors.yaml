@@ -1,0 +1,30 @@
+id: grp.zoo.pair-four-lines-and-seven-vectors
+kind: comparison
+cluster: zoo
+status: draft
+body: |-
+  **Two matrix groups permuting a small set.**
+
+  *Case 1: $GL_2(\mathbb{F}_3)$ on the lines of the plane.* The plane $\mathbb{F}_3^2$ has $9 - 1 = 8$ non-zero vectors, and each line through $0$ holds two of them, $v$ and $-v$. So there are four lines:
+
+  $$L_1 = \langle (1, 0) \rangle, \quad L_2 = \langle (0, 1) \rangle, \quad L_3 = \langle (1, 1) \rangle, \quad L_4 = \langle (1, -1) \rangle .$$
+
+  An invertible matrix carries a line to a line, so $GL_2(\mathbb{F}_3)$ permutes $L_1, \dots, L_4$. Which matrices fix every line? Such a matrix $g$ has $e_1$ and $e_2$ as eigenvectors, so $g = \begin{pmatrix} x & 0 \\ 0 & y \end{pmatrix}$ with $x, y \ne 0$. It sends $(1, 1)$ to $(x, y)$, which lies on $L_3$ only if $x = y$. So $g = xI$ with $x = \pm 1$: exactly the two matrices $I$ and $-I$ fix every line. The matrix $u = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ sends $(1,0) \mapsto (1,0)$, $(0,1) \mapsto (1,1)$, $(1,1) \mapsto (2,1) = -(1,-1)$ and $(1,-1) \mapsto (0,-1)$: it fixes $L_1$ and moves $L_2 \to L_3 \to L_4 \to L_2$.
+
+  *Case 2: $GL_3(\mathbb{F}_2)$ on the non-zero vectors of space.* Over $\mathbb{F}_2$ the space $\mathbb{F}_2^3$ has $8 - 1 = 7$ non-zero vectors, and each line holds exactly one of them, because the only non-zero scalar is $1$. An invertible matrix permutes these seven vectors. Which matrices fix every one of them? Such a matrix fixes $e_1, e_2, e_3$, so it is $I$. Count the matrices column by column: the first column is any of the $7$ non-zero vectors, the second any vector outside the line of the first ($8 - 2 = 6$ choices), the third any vector outside the plane spanned by the first two ($8 - 4 = 4$ choices). So $GL_3(\mathbb{F}_2)$ has $7 \cdot 6 \cdot 4 = 168$ elements, and it is a group of permutations of seven points. It is not all of $S_7$, which has $5040$ elements. One thing it preserves: for distinct non-zero $v, w$ the set $\lbrace v, w, v + w \rbrace$, the non-zero vectors of a plane, goes to a set of the same kind.
+
+  **Prompt.** In each case the group permutes the lines through $0$. Which matrices fix every line, and what do they have in common? How large is the group of permutations obtained, and is it the whole symmetric group?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  In both cases the matrices that fix every line are the scalar matrices $xI$: over $\mathbb{F}_3$ these are $\pm I$, and over $\mathbb{F}_2$ only $I$. So each action gives an injective homomorphism from the group modulo its scalars into a symmetric group, by the first isomorphism theorem. In Case 1 the image has $48 / 2 = 24$ elements inside $S_4$, so it is all of $S_4$: $GL_2(\mathbb{F}_3)/\lbrace \pm I \rbrace \cong S_4$. In Case 2 the image has $168$ elements inside $S_7$, a proper subgroup that preserves the seven triples $\lbrace v, w, v + w \rbrace$, the lines of the Fano plane.
+
+  The scalars are what the action cannot see, and that is why the projective groups (matrices modulo scalars) are the natural groups of permutations here. This lesson uses Case 1 to find the structure of $GL_2(\mathbb{F}_3)$ and $SL_2(\mathbb{F}_3)$, and Case 2 as a second model of the simple group $PSL_2(\mathbb{F}_7)$.
+
+  </details>
+source:
+  path: lessons/groups/zoo/13-matrix-groups-over-small-fields.md
+  first: 138
+  last: 159
+references: []

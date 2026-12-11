@@ -1,0 +1,42 @@
+id: x.grp.solvable.orders-and-symmetric-groups.07.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  Let $p = 2$ for orders $24$ and $48$ and $p = 3$ for order $36$; in each case $|G| = p^km$ with $m = 3$, $4$, $3$ respectively, and a Sylow $p$-subgroup has index $m$.
+
+  *The count.* $n_p$ divides $m$ and is $1$ modulo $p$. For $24$ and $48$: $n_2 \in \lbrace 1, 3 \rbrace$. For $36$: $n_3 \in \lbrace 1, 4 \rbrace$.
+
+  *If $n_p = 1$.* The Sylow $p$-subgroup $P$ is normal; $P$ is a $p$-group and $G/P$ has order $m \in \lbrace 3, 4 \rbrace$, a prime power. Both are solvable, so $G$ is.
+
+  *If $n_p = m$.* Let $G$ act by conjugation on the set of its $m$ Sylow $p$-subgroups $P_1, \dots, P_m$. This gives a homomorphism $\varphi : G \to S_m$ whose kernel $K$ is the set of elements normalising every $P_i$, that is $K = N_G(P_1) \cap \dots \cap N_G(P_m)$. The stabiliser of $P_1$ is $N_G(P_1)$, of index $n_p = m$ by orbit–stabiliser; so $|N_G(P_1)| = |G|/m = |P_1|$ and $N_G(P_1) = P_1$. Hence $K \le P_1$, and $K$ is a $p$-group, solvable. The image $\varphi(G) \cong G/K$ is a subgroup of $S_3$ or $S_4$, both solvable ([[grp.solvable.sn-not-solvable]]), so $G/K$ is solvable. By part 3 of [[grp.solvable.closure-properties]], $G$ is solvable.
+
+  *Check on $S_4$.* $S_4$ has $n_2 = 3$. The kernel of its action on the three Sylow $2$-subgroups is $V_4$, a $2$-group, and $S_4/V_4 \cong S_3$. (For order $36$ with $n_3 = 4$, the group $C_3 \times A_4$ is an instance: its kernel is $C_3 \times 1$, of order $3$.)
+
+  Note that we never needed $K \ne 1$; the argument works whether or not $|G|$ divides $m!$.
+source:
+  path: lessons/groups/solvable/05-orders-and-symmetric-groups.md
+  first: 594
+  last: 617
+solves: x.grp.solvable.orders-and-symmetric-groups.07
+techniques:
+- atom: tech.act-by-conjugation-on-subgroups
+  citation: '[[tech.narrow-the-sylow-count]]; [[tech.act-by-conjugation-on-subgroups]]; [[tech.assemble-from-normal-subgroup-and-quotient]].'
+- atom: tech.assemble-from-normal-subgroup-and-quotient
+  citation: '[[tech.narrow-the-sylow-count]]; [[tech.act-by-conjugation-on-subgroups]]; [[tech.assemble-from-normal-subgroup-and-quotient]].'
+- atom: tech.narrow-the-sylow-count
+  citation: '[[tech.narrow-the-sylow-count]]; [[tech.act-by-conjugation-on-subgroups]]; [[tech.assemble-from-normal-subgroup-and-quotient]].'
+references:
+- grp.actions.n-factorial
+- grp.solvable.closure-properties
+- grp.solvable.sn-not-solvable
+- grp.sylow.simple-embeds-in-alternating
+- tech.act-by-conjugation-on-subgroups
+- tech.assemble-from-normal-subgroup-and-quotient
+- tech.narrow-the-sylow-count
+annotations:
+  technique_note:
+  - '[[tech.narrow-the-sylow-count]]; [[tech.act-by-conjugation-on-subgroups]]; [[tech.assemble-from-normal-subgroup-and-quotient]].'
+  related_uses:
+  - '[[grp.sylow.simple-embeds-in-alternating]], which uses the same action to rule out simple groups;
+    Exercise 16; [[grp.actions.n-factorial]].'

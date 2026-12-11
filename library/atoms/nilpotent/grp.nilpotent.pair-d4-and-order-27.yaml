@@ -1,0 +1,38 @@
+id: grp.nilpotent.pair-d4-and-order-27
+kind: comparison
+cluster: nilpotent
+status: draft
+body: |-
+  **Powers of a product, in two groups.**
+
+  *Case 1: $D_4$.* Take $x = r$ and $y = s$, and put $c = [y, x] = s^{-1} r^{-1} s r = (s r^{-1} s) r = r \cdot r = r^2$, which is central. Compare $(xy)^n$ with $x^n y^n$:
+
+  - $n = 1$: $rs$ and $rs$; they agree.
+  - $n = 2$: $(rs)^2 = e$, since $rs$ is a reflection; $r^2 s^2 = r^2$. So $(xy)^2 = x^2 y^2 \cdot r^2$.
+  - $n = 3$: $(rs)^3 = rs$; $r^3 s^3 = r^3 s$, and $(r^3 s)^{-1}(rs) = s r^{-3} r s = s r^{-2} s = r^2$. So $(xy)^3 = x^3 y^3 \cdot r^2$.
+  - $n = 4$: $(rs)^4 = e = r^4 s^4$; they agree.
+
+  The correction factors $(x^n y^n)^{-1}(xy)^n$ for $n = 1, 2, 3, 4$ are $e, c, c, e$.
+
+  *Case 2: the group $M_{27}$ of maps $z \mapsto uz + b$ of $\mathbb{Z}/9$ with $u \in \lbrace 1, 4, 7 \rbrace$.* Take $x \colon z \mapsto z + 1$, of order $9$, and $y \colon z \mapsto 4z$, of order $3$. Then $c = [y, x] = y^{-1} x^{-1} y x$ sends $z$ to $z + 1$, then to $4z + 4$, then to $4z + 3$, then to $7(4z + 3) = 28z + 21 \equiv z + 3$: it is the translation by $3$. A translation by a multiple of $3$ commutes with every $z \mapsto uz + b$ of the group, because $u \cdot 3 \equiv 3 \pmod 9$ when $u \equiv 1 \pmod 3$; so $c$ is central, of order $3$. Now $xy \colon z \mapsto 4z + 1$, and
+
+  - $n = 2$: $(xy)^2 \colon z \mapsto 7z + 5$, while $x^2 y^2 \colon z \mapsto 7z + 2$; so $(xy)^2 = x^2 y^2 c$.
+  - $n = 3$: $(xy)^3 \colon z \mapsto 28z + 21 \equiv z + 3$, and $x^3 y^3 \colon z \mapsto z + 3$ as well, since $y^3 = e$. They agree, and neither is the identity.
+
+  Continuing, the correction factors for $n = 1, \dots, 6$ are $e, c, e, e, c, e$.
+
+  **Prompt.** In each case, how is the correction factor at $n$ related to $c$? Write the exponent of $c$ as a function of $n$, and say why cubing behaves well in the second group while squaring behaves badly in both.
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  In both groups the correction factor at $n$ is $c^{n(n-1)/2}$, with $c = [y, x]$ central: the exponents $0, 1, 3, 6, 10, 15$ are the triangular numbers. In $D_4$, $c$ has order $2$, and $n(n-1)/2$ is even exactly when $n \equiv 0$ or $1 \pmod 4$, which gives $e, c, c, e$. In $M_{27}$, $c$ has order $3$, and $n(n-1)/2$ is divisible by $3$ exactly when $n \equiv 0$ or $1 \pmod 3$, which gives $e, c, e, e, c, e$. For $n = 3$ the exponent $3$ is a multiple of the order of $c$, so cubes multiply; for $n = 2$ the exponent is $1$, and squares do not. Both groups have class $2$; the lesson shows that every group of class at most $2$ behaves in this way ([[grp.nilpotent.class-two-identities]]), and that the condition on $n$ decides exactly when $x \mapsto x^n$ is a homomorphism ([[grp.nilpotent.power-map-in-class-two]]).
+
+  </details>
+source:
+  path: lessons/groups/nilpotent/07-class-two.md
+  first: 107
+  last: 134
+references:
+- grp.nilpotent.class-two-identities
+- grp.nilpotent.power-map-in-class-two

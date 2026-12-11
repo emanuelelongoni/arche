@@ -1,0 +1,15 @@
+id: grp.free.eg-all-removal-sequences
+kind: example
+cluster: free
+status: draft
+body: |-
+  **Example (every way to reduce one word).** Let $w = a^{-1} b\, b^{-1} a\, a\, b^{-1} b$, of length $7$. Its inverse pairs are $b\, b^{-1}$ (letters 2, 3) and $b^{-1} b$ (letters 6, 7). The words reachable from $w$ by removal steps, with the steps between them, are:
+
+  $$\begin{aligned} & a^{-1} b\, b^{-1} a\, a\, b^{-1} b \;\to\; a^{-1} a\, a\, b^{-1} b \quad (\text{delete } b\, b^{-1}), \qquad a^{-1} b\, b^{-1} a\, a\, b^{-1} b \;\to\; a^{-1} b\, b^{-1} a\, a \quad (\text{delete } b^{-1} b), \\ & a^{-1} a\, a\, b^{-1} b \;\to\; a\, b^{-1} b, \qquad a^{-1} a\, a\, b^{-1} b \;\to\; a^{-1} a\, a, \qquad a^{-1} b\, b^{-1} a\, a \;\to\; a^{-1} a\, a, \\ & a\, b^{-1} b \;\to\; a, \qquad a^{-1} a\, a \;\to\; a . \end{aligned}$$
+
+  So there are five words besides $w$ itself, three removal sequences from $w$ to a reduced word, and all three end at $a$, after $(7 - 1)/2 = 3$ steps each. The two sequences through $a^{-1} a\, a\, b^{-1} b$ show the disjoint case of Proof B: deleting $a^{-1} a$ and $b^{-1} b$ in either order reaches $a$.
+source:
+  path: lessons/groups/free/03-reduced-words.md
+  first: 406
+  last: 412
+references: []

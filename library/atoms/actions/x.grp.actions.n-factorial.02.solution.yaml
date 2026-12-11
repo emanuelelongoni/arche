@@ -1,0 +1,26 @@
+id: x.grp.actions.n-factorial.02.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** The missing expression is $[G : H]\,[H : N] = n\,[H : N]$.
+
+  The equality $[G : N] = [G : H]\,[H : N]$ is the multiplicativity of the index for a chain of subgroups $N \le H \le G$ ([[grp.cosets.index-multiplicative]]), and $[G : H] = n$ by hypothesis. For the last sentence: $n\,[H : N]$ divides $n! = n \cdot (n-1)!$, say $n \cdot (n-1)! = n\,[H : N]\,k$ with $k$ an integer; cancelling $n$ gives $(n-1)! = [H : N]\,k$.
+source:
+  path: lessons/groups/actions/05-n-factorial.md
+  first: 458
+  last: 475
+solves: x.grp.actions.n-factorial.02
+techniques: []
+references:
+- grp.actions.n-factorial.proof-stabiliser-acts-on-the-other-cosets
+- grp.cosets.index-multiplicative
+- grp.sylow.counting
+annotations:
+  technique_note:
+  - None from the registry. The step is the multiplicativity of the index, followed by cancelling $n$.
+  related_uses:
+  - 'The same splitting of an index along a chain of subgroups appears in [[grp.sylow.counting]]: the
+    number of Sylow $p$-subgroups is the index of the normaliser of one of them, $P$, and so divides $[G
+    : P]$. The second proof of part 3, [[grp.actions.n-factorial.proof-stabiliser-acts-on-the-other-cosets]],
+    reaches the same conclusion without cancelling.'

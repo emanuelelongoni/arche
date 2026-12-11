@@ -1,0 +1,20 @@
+id: grp.linear.order-of-gl
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  **Theorem (the order of $GL_n(\mathbb{F}_q)$).** For $n \ge 1$ and every prime power $q$,
+
+  $$|GL_n(\mathbb{F}_q)| = \prod_{i=0}^{n-1} (q^n - q^i) = q^{n(n-1)/2} \prod_{i=1}^{n} (q^i - 1).$$
+
+  In particular, if $q$ is a power of the prime $p$, the largest power of $p$ dividing $|GL_n(\mathbb{F}_q)|$ is $q^{n(n-1)/2}$, because no factor $q^i - 1$ is divisible by $p$.
+source:
+  path: lessons/groups/linear/02-order-of-gl.md
+  first: 143
+  last: 149
+references: []
+relations:
+- relation: uses
+  target: grp.linear.regular-action-on-bases
+  reason: Proof A counts ordered bases, which are in bijection with GL_n(F_q) because the action on ordered
+    bases is simply transitive.

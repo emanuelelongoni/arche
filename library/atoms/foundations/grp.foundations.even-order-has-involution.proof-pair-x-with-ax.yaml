@@ -1,0 +1,25 @@
+id: grp.foundations.even-order-has-involution.proof-pair-x-with-ax
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof B of "an involution forces even order": pair $x$ with $ax$.**
+
+  *Idea.* If $a$ is an involution, the map $x \mapsto ax$ undoes itself and moves every element, so it splits $G$ into pairs with nothing left over.
+
+  Let $a$ be an involution of the finite group $G$ and let $\tau(x) = ax$. Then $\tau(\tau(x)) = a^2 x = x$, since $a^2 = e$. And $\tau(x) \ne x$ for every $x$: if $ax = x$, multiplying on the right by $x^{-1}$ gives $a = e$, but an involution is not $e$. So the sets $\lbrace x, ax \rbrace$ have two elements each, and two of them are equal or disjoint (if $y \in \lbrace x, ax \rbrace$ then the set is $\lbrace y, ay \rbrace$, because $a(ax) = x$). They cover $G$, so $|G|$ is twice the number of these sets, and is even. $\blacksquare$
+source:
+  path: lessons/groups/foundations/04-order-of-element.md
+  first: 286
+  last: 297
+cited_uses:
+- atom: grp.foundations.involution
+  citation: '[[grp.foundations.involution]], `grp.foundations.cancellation`.'
+legacy_target: grp.foundations.even-order-has-involution
+references:
+- grp.foundations.involution
+annotations:
+  uses_note:
+  - '[[grp.foundations.involution]], `grp.foundations.cancellation`.'
+  packaging:
+  - Direct; a partition into pairs.

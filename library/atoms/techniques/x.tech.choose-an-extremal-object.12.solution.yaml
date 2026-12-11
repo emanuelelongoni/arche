@@ -1,0 +1,34 @@
+id: x.tech.choose-an-extremal-object.12.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* Take $a$ of largest order $m$. If every element order divided $m$, all $|G|$ elements would solve $x^m = e$, so $|G| \le m$ and $G = \langle a \rangle$. But that divisibility is Problem 1, which needs $G$ abelian, and the first false statement shows it can fail otherwise. Nothing in the hypothesis lets two elements be multiplied with control of the order, so the improvement step is not available. The hypothesis is a bound on numbers of solutions; that points to sorting the elements by their orders and counting.
+
+  For each divisor $d$ of $|G|$ let $\psi(d)$ be the number of elements of order $d$; every element order divides $|G|$ ([[grp.cosets.lagrange]]), so $\sum_{d} \psi(d) = |G|$, the sum over the divisors of $|G|$. If $\psi(d) \ge 1$, take $g$ of order $d$. The $d$ elements of $\langle g \rangle$ all satisfy $x^d = e$, so by the hypothesis they are all the solutions; every element of order $d$ is one of them, and $\langle g \rangle$ has exactly $\varphi(d)$ elements of order $d$ ([[grp.zoo.cn-generators]]). So $\psi(d)$ is $0$ or $\varphi(d)$, and in either case $\psi(d) \le \varphi(d)$. Now
+
+  $$|G| = \sum_{d} \psi(d) \le \sum_{d} \varphi(d) = |G|$$
+
+  by [[grp.foundations.totient-sum]]. So $\psi(d) = \varphi(d)$ for every $d$, in particular $\psi(|G|) = \varphi(|G|) \ge 1$: some element has order $|G|$, and $G$ is cyclic.
+source:
+  path: lessons/techniques/choose-an-extremal-object.md
+  first: 462
+  last: 481
+solves: x.tech.choose-an-extremal-object.12
+techniques:
+- atom: tech.count-elements-by-order
+  citation: '[[tech.count-elements-by-order]].'
+references:
+- grp.abelian.finite-subgroup-of-field-cyclic.proof-count-solutions
+- grp.abelian.finite-subgroup-of-field-cyclic.proof-roots-against-exponent
+- grp.cosets.lagrange
+- grp.foundations.cyclic-by-counting
+- grp.foundations.totient-sum
+- grp.zoo.cn-generators
+- tech.count-elements-by-order
+annotations:
+  technique_note:
+  - '[[tech.count-elements-by-order]].'
+  related_uses:
+  - '[[grp.foundations.cyclic-by-counting]]; [[grp.abelian.finite-subgroup-of-field-cyclic.proof-count-solutions]];
+    for an abelian $G$ the extremal route above works, and is [[grp.abelian.finite-subgroup-of-field-cyclic.proof-roots-against-exponent]].'

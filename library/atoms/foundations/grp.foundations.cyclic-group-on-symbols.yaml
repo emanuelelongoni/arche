@@ -1,0 +1,23 @@
+id: grp.foundations.cyclic-group-on-symbols
+kind: statement
+cluster: foundations
+status: draft
+body: |-
+  **Theorem (a cyclic group of each order, built from symbols).** In this theorem a raised integer on the letter $a$ is first only part of the name of a symbol; part 2 and part 4 show that it may also be read as an exponent.
+
+  1. Let $n \ge 1$, and let $C_n$ be a set of $n$ different symbols $a^0, a^1, \dots, a^{n-1}$. Define
+  $$a^i \cdot a^j = a^{(i + j) \bmod n} \qquad (0 \le i, j \le n - 1).$$
+  Then $C_n$ is a group with identity $a^0$; the inverse of $a^0$ is $a^0$, and the inverse of $a^i$ is $a^{n - i}$ for $1 \le i \le n - 1$.
+  2. Write $a^1$ for the symbol $a^{1 \bmod n}$: this is $a^1$ itself when $n \ge 2$, and the only symbol $a^0$ when $n = 1$. For every integer $k$, the $k$-th power of the element $a^1$, computed in this group as in [[grp.foundations.integer-powers]], is the symbol $a^{k \bmod n}$. So if, for every integer $k$, $a^k$ is used as a second name for the symbol $a^{k \bmod n}$, then $a^j a^k = a^{j+k}$ for all integers $j$ and $k$, and the two meanings of $a^k$ (a symbol, and the $k$-th power of $a^1$) agree. In particular $C_n = \langle a^1 \rangle$ is cyclic of order $n$.
+  3. Let $C_\infty$ be a set of different symbols $a^i$, one for each integer $i$, with
+  $$a^i \cdot a^j = a^{i + j} \qquad (i, j \in \mathbb{Z}).$$
+  Then $C_\infty$ is a group with identity $a^0$, and the inverse of $a^i$ is $a^{-i}$.
+  4. For every integer $k$, the $k$-th power of $a^1$ in $C_\infty$ is the symbol $a^k$. So $C_\infty = \langle a^1 \rangle$ is cyclic, and infinite.
+
+  For a concrete choice of symbols one may take the pairs $(\mathrm{a}, i)$; nothing depends on the choice.
+source:
+  path: lessons/groups/foundations/10-cyclic-groups.md
+  first: 177
+  last: 190
+references:
+- grp.foundations.integer-powers

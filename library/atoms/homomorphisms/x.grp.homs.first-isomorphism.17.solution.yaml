@@ -1,0 +1,42 @@
+id: x.grp.homs.first-isomorphism.17.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** Such groups exist, and many answers are correct. The groups are infinite, so marking needs a reader. An answer is correct if and only if it gives a group $G$, a normal subgroup $N \ne \lbrace e \rbrace$, and a correct proof that $G/N \cong G$. The usual proof gives a surjective homomorphism $G \to G$ with kernel $N$, or an explicit isomorphism $G/N \to G$, with its properties checked. A proof may instead rest on a named theorem quoted without proof, as in the answer $G = \mathbb{C}^{\times}$, $N = \mathbb{R}_{>0}$, where $\mathbb{C}^{\times}/\mathbb{R}_{>0} \cong \mathbb{T}$ by the table of examples and $\mathbb{T} \cong \mathbb{C}^{\times}$ by the fact quoted at the end of this solution; it is correct when the theorem is named and its hypotheses are checked. No finite group can be correct, and neither can $\mathbb{Z}$ (see below). The model answer: $G = \mathbb{T}$, the complex numbers of modulus $1$, and $N = \lbrace 1, -1 \rbrace$.
+
+  Let $q : \mathbb{T} \to \mathbb{T}$ be $q(z) = z^2$. It maps into $\mathbb{T}$ because $\lvert z^2 \rvert = \lvert z \rvert^2 = 1$, and it is a homomorphism because $\mathbb{T}$ is abelian: $(zw)^2 = z^2 w^2$. It is surjective: an element of $\mathbb{T}$ is $\cos x + i \sin x$ for some real $x$, and it is the square of $\cos \tfrac{x}{2} + i \sin \tfrac{x}{2}$, which has modulus $1$. Its kernel is the set of $z$ with $z^2 = 1$, which is $\lbrace 1, -1 \rbrace$. By [[grp.homs.first-isomorphism]], $\mathbb{T}/\lbrace 1, -1 \rbrace \cong \mathbb{T}$.
+
+  No finite group will do: for finite $G$, $\lvert G/N \rvert = \lvert G \rvert / \lvert N \rvert < \lvert G \rvert$ when $N \ne \lbrace e \rbrace$ (Exercise 4(e)). Nor will $\mathbb{Z}$: its quotients by non-trivial subgroups are finite.
+
+  Other examples: $\mathbb{C}^{\times}$ with the same map and kernel; $\mathbb{Q}/\mathbb{Z}$ with $x + \mathbb{Z} \mapsto 2x + \mathbb{Z}$, whose kernel is the two classes of $0$ and $\tfrac12$; the group of all sequences of integers under addition, with the map that deletes the first term, whose kernel is the set of sequences that are zero after the first term.
+
+  A further fact, quoted here and not proved: $\mathbb{T}$ and $\mathbb{C}^{\times}$ are isomorphic as abstract groups, although $\mathbb{T}$ is a proper subgroup of $\mathbb{C}^{\times}$. Both are divisible abelian groups; in each, the elements of finite order are the roots of unity, a copy of $\mathbb{Q}/\mathbb{Z}$; and in each, the quotient by the elements of finite order is a vector space over $\mathbb{Q}$ of dimension equal to the cardinality of $\mathbb{R}$. The structure theorem for divisible abelian groups ([[grp.abelian.divisible-group]]) says that these data determine the group up to isomorphism, and its proof chooses a basis of a vector space over $\mathbb{Q}$, so no formula for the isomorphism is offered. So Case 2 of the opening pair is in fact no witness for [[grp.homs.false-quotient-is-codomain]].
+source:
+  path: lessons/groups/homomorphisms/05-first-isomorphism.md
+  first: 959
+  last: 980
+solves: x.grp.homs.first-isomorphism.17
+techniques:
+- atom: tech.identify-a-quotient-by-a-surjection
+  citation: '[[tech.identify-a-quotient-by-a-surjection]], [[tech.test-against-infinite-groups]].'
+- atom: tech.test-against-infinite-groups
+  citation: '[[tech.identify-a-quotient-by-a-surjection]], [[tech.test-against-infinite-groups]].'
+references:
+- grp.abelian.divisible-group
+- grp.foundations.false-not-isomorphic-to-proper-subgroup
+- grp.homs.false-quotient-is-codomain
+- grp.homs.first-isomorphism
+- grp.order.finite-injective-iff-surjective
+- grp.zoo.circle
+- grp.zoo.q-and-q-mod-z
+- tech.identify-a-quotient-by-a-surjection
+- tech.test-against-infinite-groups
+annotations:
+  technique_note:
+  - '[[tech.identify-a-quotient-by-a-surjection]], [[tech.test-against-infinite-groups]].'
+  related_uses:
+  - A surjective homomorphism from a group to itself that is not injective is the mirror image of an injective
+    one that is not surjective, such as $x \mapsto 2x$ on $\mathbb{Z}$; for finite groups neither exists
+    ([[grp.order.finite-injective-iff-surjective]]). The companion statement for subgroups is [[grp.foundations.false-not-isomorphic-to-proper-subgroup]].
+    The groups $\mathbb{T}$ and $\mathbb{Q}/\mathbb{Z}$ are described in [[grp.zoo.circle]] and [[grp.zoo.q-and-q-mod-z]].

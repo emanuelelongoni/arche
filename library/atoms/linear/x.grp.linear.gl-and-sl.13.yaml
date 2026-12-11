@@ -1,0 +1,23 @@
+id: x.grp.linear.gl-and-sl.13
+kind: problem
+cluster: linear
+status: draft
+body: |-
+  Let $n \ge 1$. The lines below, put in the right order, prove that $B_n(F)/U_n(F) \cong (F^\ast)^n$. The map $\delta$ is not given in advance: it is defined by one of the lines, and that line must come before every line that names $\delta$. One line does not belong. Give the order and name the line that does not belong.
+
+  - **A.** To see that $\delta$ is a homomorphism, let $b, c \in B_n(F)$; for each $i$, $(bc)_{ii} = \sum_k b_{ik}c_{ki}$.
+  - **B.** In that sum, $b_{ik} = 0$ when $k < i$ and $c_{ki} = 0$ when $k > i$, because $b$ and $c$ are upper triangular; so $(bc)_{ii} = b_{ii}c_{ii}$.
+  - **C.** Each diagonal entry of an element $b$ of $B_n(F)$ is non-zero, since $\det b = b_{11} \cdots b_{nn} \ne 0$; so $\delta(b) = (b_{11}, \dots, b_{nn})$ defines a map $\delta : B_n(F) \to (F^\ast)^n$.
+  - **D.** By the computation of $(bc)_{ii}$, $\delta(bc) = \delta(b)\delta(c)$: $\delta$ is a homomorphism.
+  - **E.** The homomorphism $\delta$ sends $\mathrm{diag}(t_1, \dots, t_n)$ to $(t_1, \dots, t_n)$, so it is surjective; and it sends $b$ to $(1, \dots, 1)$ exactly when every $b_{ii}$ is $1$, so its kernel is $U_n(F)$.
+  - **F.** By the first isomorphism theorem, $B_n(F)/U_n(F) \cong (F^\ast)^n$.
+  - **G.** Since diagonal matrices commute with one another, $T_n(F)$ is normal in $B_n(F)$.
+source:
+  path: lessons/groups/linear/01-gl-and-sl.md
+  first: 712
+  last: 735
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

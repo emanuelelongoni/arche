@@ -1,0 +1,21 @@
+id: x.grp.nilpotent.frattini-subgroup.11
+kind: problem
+cluster: nilpotent
+status: draft
+body: |-
+  Here is an attempted proof that $\Phi(H) \le \Phi(G)$ for every subgroup $H$ of a finite group $G$. Exactly one step is wrong. Find it, say why it is wrong, and give a condition on $M$ that ensures $H \cap M$ is maximal in $H$ whenever $H \not\le M$.
+
+  1. *Let $M$ be a maximal subgroup of $G$. It is enough to show that $\Phi(H) \le M$, since $\Phi(G)$ is the intersection of all such $M$.*
+  2. *If $H \le M$, then $\Phi(H) \le H \le M$.*
+  3. *Otherwise $H \cap M$ is a subgroup of $H$ other than $H$.*
+  4. *If a subgroup $L$ satisfied $H \cap M < L < H$, then $\langle M, L \rangle$ would be strictly larger than $M$ and strictly smaller than $\langle M, H \rangle = G$, which is impossible as $M$ is maximal. So $H \cap M$ is a maximal subgroup of $H$.*
+  5. *$\Phi(H)$ lies in every maximal subgroup of $H$, so $\Phi(H) \le H \cap M \le M$.*
+source:
+  path: lessons/groups/nilpotent/09-frattini-subgroup.md
+  first: 747
+  last: 772
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

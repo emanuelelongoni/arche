@@ -1,0 +1,40 @@
+id: x.grp.free.von-dyck.06.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  *Upper bound.* Put $c = ab$. Since $a^{-1} = a$, we have $b = a\, c$, so every word in $a, b$ can be rewritten in $a, c$. Also $a c a = a\, ab\, a = b a = b^{-1} a^{-1} = (ab)^{-1} = c^{-1}$, so $a c = c^{-1} a^{-1} = c^{-1} a$, and hence $a c^k = c^{-k} a$. Using $a^{-1} = a$ and $c^{-1} = c^{n-1}$, every word becomes a word in $a, c$ without inverse letters. By induction on the number of letters $a$, such a word becomes $c^k a^j$ with $0 \le k < n$ and $j \in \lbrace 0, 1 \rbrace$: if the word is $u\, a\, c^k$ with $u$ having one letter $a$ fewer, replace $a c^k$ by $c^{-k} a = c^{(n-1)k} a$, apply the induction hypothesis to $u\, c^{(n-1)k}$, and delete $a^2$ if it appears; with no letter $a$, delete copies of $c^n = (ab)^n$. Written in $a$ and $b$ (with $c = ab$), these $2n$ words are normal forms, so $\lvert G \rvert \le 2n$ ([[grp.free.normal-forms-bound-order]]).
+
+  *A model.* On $\mathbb{Z}/n$ let $\alpha(x) = -x$ and $\beta(x) = 1 - x$. Both are bijections with $\alpha^2 = \beta^2 = \mathrm{id}$, and $\alpha\beta(x) = \alpha(1 - x) = x - 1$, so $(\alpha\beta)^k$ is the translation $x \mapsto x - k$, the identity exactly when $n$ divides $k$; in particular $(\alpha\beta)^n = \mathrm{id}$ and $\alpha\beta$ has order $n$. So $a \mapsto \alpha$, $b \mapsto \beta$ satisfies the relators. The value of $c^k a^j$ is $x \mapsto x - k$ for $j = 0$ and $x \mapsto -x - k$ for $j = 1$. Two translations $x \mapsto x - k$, $x \mapsto x - k'$ with $0 \le k, k' < n$ differ unless $k = k'$; likewise two maps $x \mapsto -x - k$, $x \mapsto -x - k'$. A translation and a map $x \mapsto -x - k'$ cannot agree: agreement at $x = 0$ and at $x = 1$ would give $-k = -k'$ and $1 - k = -1 - k'$, so $2 \equiv 0 \pmod n$, which fails for $n \ge 3$. So the $2n$ normal forms have different values.
+
+  *Conclusion.* By [[grp.free.presentation-recognition]], $G$ is isomorphic to the group $\langle \alpha, \beta \rangle$ of these $2n$ maps, so $\lvert G \rvert = 2n$, and $\bar a \bar b$ corresponds to $\alpha\beta$, of order $n$. $\blacksquare$
+source:
+  path: lessons/groups/free/08-von-dyck.md
+  first: 659
+  last: 676
+solves: x.grp.free.von-dyck.06
+techniques:
+- atom: tech.detect-in-a-concrete-model
+  citation: '[[tech.rewrite-to-a-normal-form]], [[tech.realise-inside-a-concrete-group]], [[tech.detect-in-a-concrete-model]].'
+- atom: tech.realise-inside-a-concrete-group
+  citation: '[[tech.rewrite-to-a-normal-form]], [[tech.realise-inside-a-concrete-group]], [[tech.detect-in-a-concrete-model]].'
+- atom: tech.rewrite-to-a-normal-form
+  citation: '[[tech.rewrite-to-a-normal-form]], [[tech.realise-inside-a-concrete-group]], [[tech.detect-in-a-concrete-model]].'
+references:
+- grp.free.dihedral-presentation
+- grp.free.eg-two-reflections-of-the-line
+- grp.free.normal-forms-bound-order
+- grp.free.polyhedral-presentations
+- grp.free.presentation-recognition
+- tech.detect-in-a-concrete-model
+- tech.realise-inside-a-concrete-group
+- tech.rewrite-to-a-normal-form
+annotations:
+  technique_note:
+  - '[[tech.rewrite-to-a-normal-form]], [[tech.realise-inside-a-concrete-group]], [[tech.detect-in-a-concrete-model]].'
+  related_uses:
+  - The same maps on $\mathbb{Z}$ instead of $\mathbb{Z}/n$ give the infinite group $\langle a, b \mid
+    a^2, b^2 \rangle$ in [[grp.free.eg-two-reflections-of-the-line]]. For $n = 2$ the model fails, since
+    $-x = x$ on $\mathbb{Z}/2$; a model of order $4$ is then $V_4$. The presentation is statement 2 of
+    [[grp.free.dihedral-presentation]], and [[grp.free.polyhedral-presentations]] studies its relatives
+    $\langle a, b \mid a^2, b^3, (ab)^n \rangle$.

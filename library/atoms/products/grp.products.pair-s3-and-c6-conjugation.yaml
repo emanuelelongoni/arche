@@ -1,0 +1,45 @@
+id: grp.products.pair-s3-and-c6-conjugation
+kind: comparison
+cluster: products
+status: draft
+body: |-
+  **Two groups of order $6$, each written as (element of order dividing $3$) times (element of order dividing $2$).**
+
+  *Case 1: the cyclic group of order $6$.* Let $C_6 = \langle g \rangle$, $N = \langle g^2 \rangle = \lbrace e, g^2, g^4 \rbrace$ and $H = \langle g^3 \rangle = \lbrace e, g^3 \rbrace$. The six products $nh$ with $n \in N$, $h \in H$ are
+
+  $$e,\quad g^2,\quad g^4,\quad g^3,\quad g^2 g^3 = g^5,\quad g^4 g^3 = g,$$
+
+  so every element of $C_6$ is $nh$ for exactly one pair. To multiply two elements written this way, $(n h)(m k)$, move $h$ past $m$; since $C_6$ is abelian, $hm = mh$ and
+
+  $$(nh)(mk) = (nm)(hk) .$$
+
+  *Case 2: the symmetric group $S_3$.* Let $c = (1\,2\,3)$, $t = (1\,2)$, $N = A_3 = \lbrace e, c, c^2 \rbrace$ and $H = \lbrace e, t \rbrace$. The six products $c^i t^j$ are
+
+  $$e,\quad c,\quad c^2,\quad t,\quad ct = (1\,3),\quad c^2 t = (2\,3),$$
+
+  so again every element is $nh$ for exactly one pair. Now $t$ does not commute with $c$: conjugating, $t c t^{-1} = (1\,2)(1\,2\,3)(1\,2) = (1\,3\,2) = c^{-1}$. So moving $t^j$ past $c^k$ turns $c^k$ into $c^{(-1)^j k}$, that is, $t^j c^k = c^{(-1)^j k} t^j$, and
+
+  $$(c^i t^j)(c^k t^l) = c^i\, (t^j c^k t^{-j})\, t^{j+l} = c^{\,i + (-1)^j k}\, t^{\,j + l} .$$
+
+  For instance $(ct)(c^2 t) = c^{1 - 2} t^2 = c^{-1} = c^2$, and indeed $(1\,3)(2\,3) = (1\,3\,2)$.
+
+  **Prompt.** In both cases $N$ is normal, $H$ is a subgroup, and every element is $nh$ in exactly one way. Write the product $(nh)(mk)$ again in the form $n'h'$, for any $n, m \in N$ and $h, k \in H$. What does $n'$ depend on, besides $n$ and $m$? Compare the two rules with the multiplication of $C_3 \times C_2$ and of $C_3 \rtimes_{-1} C_2$.
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  In both cases
+
+  $$(nh)(mk) = n\, (h m h^{-1})\, h k ,$$
+
+  because $h^{-1} h = e$ may be inserted after $m$. The element $h m h^{-1}$ lies in $N$ because $N$ is normal, so $n' = n \cdot hmh^{-1}$ and $h' = hk$. The only thing the rule needs to know, beyond the multiplications of $N$ and of $H$, is how each $h$ acts on $N$ by conjugation. In Case 1 that action is trivial and the rule is the componentwise rule of $C_3 \times C_2$. In Case 2 the element $t$ acts on $N$ by inversion, and writing $c^i t^j$ as the pair $(i, j)$ the rule becomes $(i, j)(k, l) = (i + (-1)^j k,\ j + l)$, which is the multiplication of $C_3 \rtimes_{-1} C_2$ ([[grp.products.semidirect-product]]).
+
+  The lesson on internal direct products asked of the same two groups whether the map $(n, h) \mapsto nh$ is a homomorphism from the direct product $N \times H$; in Case 2 it is not. This lesson shows that it is always a homomorphism, and indeed an isomorphism, from the semidirect product $N \rtimes_\varphi H$ in which $\varphi_h$ is conjugation by $h$, as soon as $N$ is normal, $NH = G$ and $N \cap H = \lbrace e \rbrace$.
+
+  </details>
+source:
+  path: lessons/groups/products/08-internal-semidirect-product.md
+  first: 134
+  last: 169
+references:
+- grp.products.semidirect-product

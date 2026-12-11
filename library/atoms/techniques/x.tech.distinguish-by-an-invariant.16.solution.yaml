@@ -1,0 +1,49 @@
+id: x.tech.distinguish-by-an-invariant.16.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* An "if and only if" about isomorphism has two halves of opposite kinds. "If" needs an isomorphism, and here the groups may turn out to be equal as sets. "Only if" needs an invariant, and the standard counts agree for these groups (as in the last worked instance), so an invariant has to be made: which primes $p$ divide every element.
+
+  For a group $G$ written additively, let $P(G)$ be the set of primes $p$ with $pG = G$, that is, such that every element of $G$ is $p$ times some element. As in the last worked instance, an isomorphism $\varphi \colon G \to H$ carries $pG$ onto $pH$, so $P$ is an invariant.
+
+  *Computing $P(\mathbb{Z}[1/m])$.* Write $A = \mathbb{Z}[1/m]$. If $p$ divides $m$, then for every element $a/m^k$,
+
+  $$p \cdot \frac{a\,(m/p)}{m^{k+1}} = \frac{a m}{m^{k+1}} = \frac{a}{m^k},$$
+
+  and $a(m/p)/m^{k+1}$ lies in $A$; so $p \in P(A)$. If $p$ does not divide $m$, suppose $1 = p \cdot a/m^k$ with $a/m^k \in A$. Then $m^k = pa$, so the prime $p$ divides $m^k$ and hence divides $m$, which it does not. So $1 \notin pA$ and $p \notin P(A)$. Hence $P(\mathbb{Z}[1/m])$ is the set of prime divisors of $m$. (For $m = 1$ it is empty, and $\mathbb{Z}[1/1] = \mathbb{Z}$.)
+
+  *Only if.* If $\mathbb{Z}[1/m] \cong \mathbb{Z}[1/n]$, then $P(\mathbb{Z}[1/m]) = P(\mathbb{Z}[1/n])$, so $m$ and $n$ have the same prime divisors.
+
+  *If.* Suppose $m$ and $n$ have the same prime divisors. Write $m = \prod p^{\alpha_p}$ and $n = \prod p^{\beta_p}$ over these primes, with every $\beta_p \ge 1$, and choose $e$ with $e\beta_p \ge \alpha_p$ for each $p$. Then $m$ divides $n^e$, so $m^k$ divides $n^{ek}$, and
+
+  $$\frac{a}{m^k} = \frac{a \cdot (n^{ek}/m^k)}{n^{ek}} \in \mathbb{Z}[1/n] .$$
+
+  So $\mathbb{Z}[1/m] \subseteq \mathbb{Z}[1/n]$, and by symmetry the two are equal as subsets of $\mathbb{Q}$; the identity map is an isomorphism. (If $m = n = 1$ both are $\mathbb{Z}$.)
+
+  *What the exercise shows.* Among these groups $P$ is a complete invariant, and the groups $\mathbb{Z}[1/m]$ fall into one isomorphism class for each finite set of primes. The invariant is a property of divisibility, not a count; it was found by asking what the definition of the group allows one to divide by.
+source:
+  path: lessons/techniques/distinguish-by-an-invariant.md
+  first: 660
+  last: 691
+solves: x.tech.distinguish-by-an-invariant.16
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.distinguish-by-an-invariant]] for "only if"; [[tech.transport-structure-along-an-isomorphism]]
+    to certify $P$ as an invariant. "If" is a direct comparison of sets.'
+- atom: tech.transport-structure-along-an-isomorphism
+  citation: '[[tech.distinguish-by-an-invariant]] for "only if"; [[tech.transport-structure-along-an-isomorphism]]
+    to certify $P$ as an invariant. "If" is a direct comparison of sets.'
+references:
+- grp.zoo.pair-dyadic-rationals-and-two-power-roots
+- grp.zoo.q-and-q-mod-z
+- tech.distinguish-by-an-invariant
+- tech.distinguish-by-an-invariant.eg-divisibility-in-groups-of-fractions
+- tech.transport-structure-along-an-isomorphism
+annotations:
+  technique_note:
+  - '[[tech.distinguish-by-an-invariant]] for "only if"; [[tech.transport-structure-along-an-isomorphism]]
+    to certify $P$ as an invariant. "If" is a direct comparison of sets.'
+  related_uses:
+  - '[[tech.distinguish-by-an-invariant.eg-divisibility-in-groups-of-fractions]]; [[grp.zoo.q-and-q-mod-z]];
+    [[grp.zoo.pair-dyadic-rationals-and-two-power-roots]].'

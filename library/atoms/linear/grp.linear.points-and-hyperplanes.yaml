@@ -1,0 +1,25 @@
+id: grp.linear.points-and-hyperplanes
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  **Theorem (points and hyperplanes).** Let $n \ge 2$, let $\mathcal{H}$ be the set of hyperplanes of $P^{n-1}(F)$, on which $GL_n(F)$ acts by $g \cdot H = gH$, and write $g^{-T}$ for the transpose of $g^{-1}$. The map $g \mapsto g^{-T}$ is an automorphism of $GL_n(F)$ that is its own inverse.
+
+  1. Every hyperplane is $\ker f$ for a non-zero linear form $f$ (a row), unique up to a scalar of $F^\ast$. So $\delta : \mathcal{H} \to P^{n-1}(F)$, $\delta(\ker f) = \langle f^T \rangle$, is a well-defined bijection, and for every $g \in GL_n(F)$ and $H \in \mathcal{H}$
+
+  $$\delta(g \cdot H) = g^{-T} \cdot \delta(H).$$
+
+  In words: $g$ moves hyperplanes the way $g^{-T}$ moves points.
+  2. For each $g \in GL_n(F)$ there is a bijection between the set of points fixed by $g$ and the set of hyperplanes fixed by $g$. Over $\mathbb{F}_q$, each element fixes exactly as many hyperplanes as points.
+  3. If $n = 2$, hyperplanes are points and the two actions are the same action. If $n \ge 3$, the actions of $SL_n(F)$ on $P^{n-1}(F)$ and on $\mathcal{H}$ are not isomorphic: there is no bijection $\varphi : P^{n-1}(F) \to \mathcal{H}$ with $\varphi(g \cdot x) = g \cdot \varphi(x)$ for all $g \in SL_n(F)$ and all points $x$ ([[grp.actions.equivariant-map]]). The same then holds for $GL_n(F)$, $PGL_n(F)$ and $PSL_n(F)$.
+source:
+  path: lessons/groups/linear/07-projective-space.md
+  first: 199
+  last: 209
+references:
+- grp.actions.equivariant-map
+relations:
+- relation: illuminates
+  target: grp.actions.false-equal-fixed-point-counts-isomorphic
+  reason: Points and hyperplanes are two transitive actions in which every element has the same number
+    of fixed points, and for n >= 3 they are not isomorphic.

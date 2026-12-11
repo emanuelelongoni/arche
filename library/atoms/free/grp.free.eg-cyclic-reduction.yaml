@@ -1,0 +1,16 @@
+id: grp.free.eg-cyclic-reduction
+kind: example
+cluster: free
+status: draft
+body: |-
+  **Example (cyclic reduction).**
+
+  - $w = a\, b\, a\, b^{-1} a^{-1}$. It begins with $a$ and ends with $a^{-1}$: strip them, leaving $b\, a\, b^{-1}$, which begins with $b$ and ends with $b^{-1}$: strip them, leaving $a$, which is cyclically reduced. So $u = ab$ and $c = a$, and indeed $(ab)\, a\, (ab)^{-1} = a b a b^{-1} a^{-1}$. By [[grp.free.free-groups-torsion-free]], $w^n = a b\, a^n\, b^{-1} a^{-1}$, of length $n + 4$ for $n \ge 1$.
+  - $w = a^{-1} b\, a\, b\, a$. It begins with $a^{-1}$ and ends with $a$: strip them, leaving $b a b$, which begins and ends with $b$, so it is cyclically reduced. So $u = a^{-1}$ and $c = bab$: $w = a^{-1} (bab)\, a$.
+  - $w = a b a^{-1} b^{-1}$ begins with $a$ and ends with $b^{-1}$, so it is cyclically reduced: $u = \epsilon$, $c = w$.
+source:
+  path: lessons/groups/free/05-cyclic-reduction.md
+  first: 441
+  last: 447
+references:
+- grp.free.free-groups-torsion-free

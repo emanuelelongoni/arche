@@ -1,0 +1,42 @@
+id: grp.cosets.dedekind-law.proof-unions-of-right-cosets
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof B of Dedekind's law: both sides are unions of right cosets of $H$.**
+
+  *Idea.* Multiplying on the left by an element of $H$ moves nothing into or out of $HK$, or into or out of $L$. So $HK \cap L$ is a union of right cosets $Hx$, and it is enough to see which right cosets of $H$ it contains.
+
+  *$HK \cap L$ is a union of right cosets of $H$.* Let $x \in HK \cap L$ and $h' \in H$. If $x = hk$ then $h'x = (h'h)k \in HK$; and $h'x \in L$ because $h' \in L$ and $x \in L$. So the whole right coset $Hx$ lies in $HK \cap L$. Since every element $x$ lies in its own right coset $Hx$ ([[grp.cosets.coset]]), $HK \cap L$ is the union of the right cosets $Hx$ with $x \in HK \cap L$.
+
+  *Which right cosets.* If $x = hk \in HK$, then $Hx = Hhk = Hk$, because $Hh = H$. So every right coset of $H$ inside $HK$ is $Hk$ for some $k \in K$. Such a coset lies in $L$ exactly when $k \in L$: if $Hk \subseteq L$ then $k = ek \in L$, and if $k \in L$ then $Hk \subseteq LL = L$. Therefore
+
+  $$HK \cap L = \bigcup_{k \in K,\ Hk \subseteq L} Hk = \bigcup_{k \in K \cap L} Hk = H(K \cap L) .$$
+
+  The second equality follows from the first by taking inverses, as in Proof A. $\blacksquare$
+
+  *A count that comes with it.* For $k, k' \in K \cap L$, $Hk = Hk'$ if and only if $k' k^{-1} \in H$ ([[grp.cosets.coset-equality]]); since $k'k^{-1}$ already lies in $K \cap L$, this says $k'k^{-1} \in H \cap K \cap L = H \cap K$, the last step because $H \subseteq L$. So the right cosets of $H$ contained in $HK \cap L$ correspond to the right cosets of $H \cap K$ in $K \cap L$, and there are $[K \cap L : H \cap K]$ of them (right and left cosets are equally many, [[grp.cosets.index]]). When $H$ and $K$ are finite, $\lvert HK \cap L \rvert = \lvert H \rvert \cdot [K \cap L : H \cap K]$.
+source:
+  path: lessons/groups/cosets/06-dedekind-law.md
+  first: 169
+  last: 188
+cited_uses:
+- atom: grp.cosets.coset
+  citation: '[[grp.cosets.coset]], [[grp.cosets.coset-equality]], [[grp.cosets.index]], [[grp.cosets.product-set]].'
+- atom: grp.cosets.coset-equality
+  citation: '[[grp.cosets.coset]], [[grp.cosets.coset-equality]], [[grp.cosets.index]], [[grp.cosets.product-set]].'
+- atom: grp.cosets.index
+  citation: '[[grp.cosets.coset]], [[grp.cosets.coset-equality]], [[grp.cosets.index]], [[grp.cosets.product-set]].'
+- atom: grp.cosets.product-set
+  citation: '[[grp.cosets.coset]], [[grp.cosets.coset-equality]], [[grp.cosets.index]], [[grp.cosets.product-set]].'
+legacy_target: grp.cosets.dedekind-law
+references:
+- grp.cosets.coset
+- grp.cosets.coset-equality
+- grp.cosets.index
+- grp.cosets.product-set
+annotations:
+  uses_note:
+  - '[[grp.cosets.coset]], [[grp.cosets.coset-equality]], [[grp.cosets.index]], [[grp.cosets.product-set]].'
+  packaging:
+  - 'Direct: describe both sides as unions of the same pieces.'

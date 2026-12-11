@@ -1,0 +1,33 @@
+id: grp.solvable.eg-groups-of-order-42-are-semidirect
+kind: example
+cluster: solvable
+status: draft
+body: |-
+  **Example: every group of order $42$ is a semidirect product of $C_7$ by a group of order $6$.** Let $|G| = 42 = 2 \cdot 3 \cdot 7$. The number of Sylow $7$-subgroups divides $6$ and is congruent to $1$ modulo $7$ ([[grp.sylow.counting]]); the only such divisor is $1$. So the Sylow $7$-subgroup $P$ is normal, of order $7$ and index $6$, and $\gcd(7, 6) = 1$. By the Schur–Zassenhaus theorem $P$ has a complement $H$ of order $6$, and
+
+  $$G \cong P \rtimes H,$$
+
+  with $H$ acting on $P$ by conjugation ([[grp.products.internal-semidirect-product]]). Here $P$ is abelian, so by the abelian case all complements are conjugate. A group of order $6$ is $C_6$ or $S_3$ ([[grp.sylow.order-pq]]), and the action is a homomorphism from $H$ to $\operatorname{Aut}(P) \cong (\mathbb{Z}/7)^\times$, which is cyclic of order $6$ ([[grp.homs.aut-of-cyclic]]).
+
+  Six actions give six groups, which the script builds as $C_7 \rtimes H$ and tells apart by the order of the centre and the number of elements of order $2$:
+
+  | $H$ | image of the action | the group | order of centre | elements of order $2$ |
+  |---|---|---|---|---|
+  | $C_6$ | trivial | $C_{42}$ | $42$ | $1$ |
+  | $C_6$ | order $2$ | $C_3 \times D_7$ | $3$ | $7$ |
+  | $C_6$ | order $3$ | $C_2 \times (C_7 \rtimes C_3)$ | $2$ | $1$ |
+  | $C_6$ | order $6$ | the affine group of $\mathbb{F}_7$ | $1$ | $7$ |
+  | $S_3$ | trivial | $C_7 \times S_3$ | $7$ | $3$ |
+  | $S_3$ | order $2$ | $D_{21}$ | $1$ | $21$ |
+
+  That there are no others needs more than this lesson: two homomorphisms $H \to \operatorname{Aut}(P)$ that differ by an automorphism of $H$ give isomorphic groups ([[grp.products.semidirect-isomorphism-criterion]]). With that criterion, a homomorphism from $C_6$ is fixed up to isomorphism by the order $d \in \lbrace 1, 2, 3, 6 \rbrace$ of its image ($\operatorname{Aut}(P)$ is cyclic, so it has exactly one subgroup of each order $d$ dividing $6$, and homomorphisms whose images have the same order have the same image; two homomorphisms with the same image send a generator to two generators of the same cyclic group of order $d$, which differ by a power $j$ coprime to $d$; $j$ can be chosen coprime to $6$, and then $x \mapsto x^j$ is an automorphism of $C_6$ carrying one homomorphism to the other), and a homomorphism from $S_3$ to the abelian group $\operatorname{Aut}(P)$ kills $A_3 = S_3'$, so it is trivial or has image of order $2$; and there is exactly one with image of order $2$, since it factors through $S_3/A_3 \cong C_2$ and $\operatorname{Aut}(P)$ has a single element of order $2$, namely $-1$. The point of the example for this lesson is the first paragraph: the complement exists, and so the classification reduces to a list of actions.
+source:
+  path: lessons/groups/solvable/07-schur-zassenhaus.md
+  first: 467
+  last: 486
+references:
+- grp.homs.aut-of-cyclic
+- grp.products.internal-semidirect-product
+- grp.products.semidirect-isomorphism-criterion
+- grp.sylow.counting
+- grp.sylow.order-pq

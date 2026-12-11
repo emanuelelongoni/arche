@@ -1,0 +1,37 @@
+id: grp.products.affine-group-classes.proof-solve-for-the-fixed-point
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof A of the theorem on affine groups: solve for the fixed point, then move it.**
+
+  *Idea.* The equation $ax + b = x$ is linear in $x$, with one solution when $a \ne 1$. Conjugating by a translation slides the fixed point anywhere without changing the multiplier, and the multiplier cannot change under conjugation because it is a homomorphism to an abelian group.
+
+  *Part 1.* $f_{a,b}(x) = x$ says $(1 - a)x = b$. If $a = 1$ this says $b = 0$: a translation other than the identity fixes nothing. If $a \ne 1$ then $1 - a$ is a non-zero element of the field $F$, so it has an inverse, and the equation has exactly one solution, $x = b/(1 - a)$.
+
+  *Part 2.* Let $m : G \to F^\times$ be the multiplier map, a homomorphism ([[grp.products.affine-group]]). Since $F^\times$ is abelian, $m(g f g^{-1}) = m(g)\, m(f)\, m(g)^{-1} = m(f)$: conjugate elements have the same multiplier. So each class lies inside the set of maps with one multiplier. The identity is a class by itself. For the rest use the formula $(\dagger)$ of [[grp.products.affine-group]]:
+
+  $$f_{c,d} \circ f_{a,b} \circ f_{c,d}^{-1} = f_{a,\ cb + d(1 - a)} .$$
+
+  *Translations.* Take $a = 1$ and $b \ne 0$: the conjugates of $t_b$ are the $t_{cb}$ with $c \in F^\times$. Any translation $t_{b'}$ with $b' \ne 0$ is among them, with $c = b'/b$, and $t_0$ is not, since $cb \ne 0$. So the translations other than the identity form one class.
+
+  *Multiplier $a \ne 1$.* Take $c = 1$: conjugating $f_{a,b}$ by $t_d$ gives $f_{a,\ b + d(1-a)}$. As $d$ runs through $F$, so does $b + d(1 - a)$, because $1 - a \ne 0$. So every map with multiplier $a$ is conjugate to $f_{a,b}$, and by the first paragraph nothing else is. In terms of part 1: if $f$ fixes $x_0$ then $g f g^{-1}$ fixes $g(x_0)$, and conjugating by the translation $t_d$ moves the fixed point to $x_0 + d$.
+
+  *Part 3.* For $F = \mathbb{F}_q$ there are $q - 1$ translations other than the identity, and for each of the $q - 2$ values $a \ne 0, 1$ there are $q$ maps with multiplier $a$, one for each $b$. That gives $1 + 1 + (q - 2) = q$ classes of the stated sizes. (For $q = 2$ the classes are the identity and the one other element.)
+
+  *Part 4.* Let $a \ne 1$. By part 2, $f_{a,b}$ is conjugate to $f_{a,0}$, and conjugate elements have the same order. By the composition rule $f_{a,0}^k = f_{a^k, 0}$, which is the identity exactly when $a^k = 1$. So the order of $f_{a,b}$ is the order of $a$. For a translation, $t_b^k = t_{kb}$, and for $b \ne 0$ the element $kb = (k \cdot 1)\, b$ is $0$ exactly when $k \cdot 1 = 0$ in $F$: for $k \ge 1$ that happens exactly when the characteristic is a prime $p$ dividing $k$. $\blacksquare$
+source:
+  path: lessons/groups/products/10-semidirect-families.md
+  first: 408
+  last: 429
+cited_uses:
+- atom: grp.products.affine-group
+  citation: '[[grp.products.affine-group]].'
+legacy_target: grp.products.affine-group-classes
+references:
+- grp.products.affine-group
+annotations:
+  uses_note:
+  - '[[grp.products.affine-group]].'
+  packaging:
+  - Direct.

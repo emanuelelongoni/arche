@@ -1,0 +1,59 @@
+id: grp.classification.order-2p.proof-count-involutions
+kind: proof
+cluster: classification
+status: draft
+body: |-
+  **Proof B of the theorem on order $2p$: look at the elements outside the subgroup of order $p$.**
+
+  *Idea.* Half the group lies outside the subgroup of order $p$, and an element there has order $2$ or $2p$. If one has order $2p$ the group is cyclic. Otherwise all of them are involutions, and an involution times $a$ is again an involution, which says $b a b = a^{-1}$.
+
+  Let $|G| = 2p$. By Cauchy's theorem $G$ has an element $a$ of order $p$; let $A = \langle a \rangle$, which has index $2$ and so is normal.
+
+  *$A$ is the only subgroup of order $p$.* Let $Q$ be a subgroup of order $p$ other than $A$. Then $A \cap Q$ is a proper subgroup of $A$, so by Lagrange's theorem it is $\lbrace e \rbrace$, and the product formula ([[grp.cosets.product-formula]]) gives $|AQ| = p^2$. But $AQ \subseteq G$ and $p^2 > 2p$ because $p > 2$. So no such $Q$ exists. Hence every element of order $p$ lies in $A$, since it generates a subgroup of order $p$.
+
+  *The elements outside $A$.* There are $p$ of them. The order of each divides $2p$ (Lagrange's theorem), is not $1$ (they are not $e$), and is not $p$ (those lie in $A$). So each has order $2$ or $2p$. If one has order $2p$, it generates $G$, and $G \cong C_{2p}$.
+
+  Otherwise all $p$ elements outside $A$ have order $2$. Fix one, $b$. The element $ab$ is not in $A$, for otherwise $b = a^{-1}(ab)$ would be. So $(ab)^2 = e$, that is $abab = e$, and multiplying on the left by $a^{-1}$ gives $bab = a^{-1}$. As $b = b^{-1}$, this says $b a b^{-1} = a^{-1}$: the twist of $b$ on $a$ is $-1$. Now $A \cap \langle b \rangle = \lbrace e \rbrace$, as an element of both has order dividing $p$ and $2$, and $|G| = 2p$; so $G$, $a$, $b$ satisfy the hypotheses of [[grp.classification.twist-determines-the-group]] with $m = p$, $n = 2$ and twist $-1$. So do $D_p$, its rotation $r$ and its reflection $s$ ([[grp.zoo.dn]]): as in Proof A, $\langle r \rangle$ has index $2$ and so is normal, it meets $\langle s \rangle$ only in $e$, by the orders, and $s r s^{-1} = r^{-1}$. Part 3 of that theorem gives $G \cong D_p$.
+
+  *Not isomorphic.* In $C_{2p}$ there is exactly one element of order $2$: there is one, $g^p$ for a generator $g$; and there is at most one, because a cyclic group has at most one subgroup of each order ([[grp.foundations.subgroups-of-cyclic]]) and a subgroup of order $2$ contains exactly one element of order $2$. In $D_p$ the $p \ge 3$ reflections $r^k s$ all have order $2$, since $(r^k s)^2 = r^k (s r^k s^{-1}) = r^k r^{-k} = e$ ([[grp.zoo.dn]]). The number of elements of order $2$ is preserved by isomorphisms. $\blacksquare$
+source:
+  path: lessons/groups/classification/04-orders-2p-pq-and-p-squared.md
+  first: 288
+  last: 307
+cited_uses:
+- atom: grp.actions.cauchy
+  citation: '[[grp.actions.cauchy]], [[grp.cosets.index-two-normal]], [[grp.cosets.lagrange]], [[grp.cosets.product-formula]],
+    [[grp.classification.twist-determines-the-group]], [[grp.foundations.subgroups-of-cyclic]], [[grp.zoo.dn]].'
+- atom: grp.classification.twist-determines-the-group
+  citation: '[[grp.actions.cauchy]], [[grp.cosets.index-two-normal]], [[grp.cosets.lagrange]], [[grp.cosets.product-formula]],
+    [[grp.classification.twist-determines-the-group]], [[grp.foundations.subgroups-of-cyclic]], [[grp.zoo.dn]].'
+- atom: grp.cosets.index-two-normal
+  citation: '[[grp.actions.cauchy]], [[grp.cosets.index-two-normal]], [[grp.cosets.lagrange]], [[grp.cosets.product-formula]],
+    [[grp.classification.twist-determines-the-group]], [[grp.foundations.subgroups-of-cyclic]], [[grp.zoo.dn]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.actions.cauchy]], [[grp.cosets.index-two-normal]], [[grp.cosets.lagrange]], [[grp.cosets.product-formula]],
+    [[grp.classification.twist-determines-the-group]], [[grp.foundations.subgroups-of-cyclic]], [[grp.zoo.dn]].'
+- atom: grp.cosets.product-formula
+  citation: '[[grp.actions.cauchy]], [[grp.cosets.index-two-normal]], [[grp.cosets.lagrange]], [[grp.cosets.product-formula]],
+    [[grp.classification.twist-determines-the-group]], [[grp.foundations.subgroups-of-cyclic]], [[grp.zoo.dn]].'
+- atom: grp.foundations.subgroups-of-cyclic
+  citation: '[[grp.actions.cauchy]], [[grp.cosets.index-two-normal]], [[grp.cosets.lagrange]], [[grp.cosets.product-formula]],
+    [[grp.classification.twist-determines-the-group]], [[grp.foundations.subgroups-of-cyclic]], [[grp.zoo.dn]].'
+- atom: grp.zoo.dn
+  citation: '[[grp.actions.cauchy]], [[grp.cosets.index-two-normal]], [[grp.cosets.lagrange]], [[grp.cosets.product-formula]],
+    [[grp.classification.twist-determines-the-group]], [[grp.foundations.subgroups-of-cyclic]], [[grp.zoo.dn]].'
+legacy_target: grp.classification.order-2p
+references:
+- grp.actions.cauchy
+- grp.classification.twist-determines-the-group
+- grp.cosets.index-two-normal
+- grp.cosets.lagrange
+- grp.cosets.product-formula
+- grp.foundations.subgroups-of-cyclic
+- grp.zoo.dn
+annotations:
+  uses_note:
+  - '[[grp.actions.cauchy]], [[grp.cosets.index-two-normal]], [[grp.cosets.lagrange]], [[grp.cosets.product-formula]],
+    [[grp.classification.twist-determines-the-group]], [[grp.foundations.subgroups-of-cyclic]], [[grp.zoo.dn]].'
+  packaging:
+  - Direct, by cases on whether some element has order $2p$.

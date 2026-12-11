@@ -1,0 +1,19 @@
+id: grp.solvable.hall-containment
+kind: statement
+cluster: solvable
+status: draft
+body: |-
+  **Theorem (containment).** Let $G$ be a finite solvable group, $\pi$ a set of primes and $K$ a $\pi$-subgroup of $G$. Then $K$ lies in a Hall $\pi$-subgroup of $G$. Consequently, if $H$ is any Hall $\pi$-subgroup of $G$, then $K \le gHg^{-1}$ for some $g \in G$, and the Hall $\pi$-subgroups of $G$ are exactly the $\pi$-subgroups that are maximal under inclusion among $\pi$-subgroups.
+
+  The consequences follow from the first sentence and [[grp.solvable.hall-existence]]: the Hall $\pi$-subgroup containing $K$ is conjugate to $H$; a $\pi$-subgroup maximal under inclusion lies in a Hall $\pi$-subgroup and so equals it; and a Hall $\pi$-subgroup $H$ is contained in no larger $\pi$-subgroup, since a $\pi$-subgroup has order a $\pi$-number dividing $|G|$, so at most $|G|_\pi = |H|$. The theorem fails without solvability ([[grp.solvable.false-pi-subgroup-lies-in-hall-subgroup-in-every-group]]).
+source:
+  path: lessons/groups/solvable/08-hall-theorems.md
+  first: 150
+  last: 154
+references:
+- grp.solvable.false-pi-subgroup-lies-in-hall-subgroup-in-every-group
+- grp.solvable.hall-existence
+relations:
+- relation: generalises
+  target: grp.sylow.containment
+  reason: For pi = {p} the containment theorem says that every p-subgroup lies in a Sylow p-subgroup.

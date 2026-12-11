@@ -1,0 +1,34 @@
+id: x.tech.compute-with-central-commutators.05.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* Central commutators and orders of elements: a commutator can be raised to a power by raising one of its entries.
+
+  **Answer.** $1$, $2$ or $4$, and each occurs.
+
+  Write $[x, y] = xyx^{-1}y^{-1}$. Since $[x, y]$ commutes with $x$ and $y$, $[x^m, y^n] = [x, y]^{mn}$ for all integers $m, n$ ([[grp.solvable.central-commutator-powers]]); so $[x, y]^8 = [x^8, y] = e$ and $[x, y]^{12} = [x, y^{12}] = e$. So the order of $[x, y]$ divides $\gcd(8, 12) = 4$.
+
+  Examples, in $G = U_3(\mathbb{Z}/4) \times C_{24}$ with $C_{24}$ written additively. Here $U_3(\mathbb{Z}/4)$ is the group of upper unitriangular $3 \times 3$ matrices over $\mathbb{Z}/4$; write $(a, b, z)$ for the matrix with $a$, $b$, $z$ in places $(1, 2)$, $(2, 3)$, $(1, 3)$, so that $(a, b, z)(a', b', z') = (a + a', b + b', z + z' + ab')$. Multiplying out, $[(a, b, z), (a', b', z')] = (0, 0, ab' - a'b)$, and $(0, 0, w)$ commutes with every element, since the term $ab'$ of the product vanishes when either factor has $a = b = 0$. So $U_3(\mathbb{Z}/4)$ has central commutators, and so has $G$, as $C_{24}$ is abelian. In $U_3(\mathbb{Z}/4)$, $(1, 0, 0)$ and $(0, 1, 0)$ have order $4$, $(2, 0, 0)$ has order $2$, and the commutator formula gives $[(1,0,0), (0,1,0)] = (0, 0, 1)$, of order $4$, and $[(2,0,0),(0,1,0)] = (0, 0, 2)$, of order $2$. In $C_{24}$, $3$ has order $8$ and $8$ has order $3$, $2$ has order $12$. The order of a pair is the least common multiple of the orders of its entries.
+
+  - Order $4$: $x = ((1,0,0), 3)$, of order $\operatorname{lcm}(4, 8) = 8$, and $y = ((0,1,0), 8)$, of order $\operatorname{lcm}(4, 3) = 12$; $[x, y] = ((0,0,1), 0)$.
+  - Order $2$: $x = ((2,0,0), 3)$, of order $8$, and the same $y$; $[x, y] = ((0,0,2), 0)$.
+  - Order $1$: $x = (e, 3)$ and $y = (e, 2)$, of orders $8$ and $12$, which commute.
+source:
+  path: lessons/techniques/compute-with-central-commutators.md
+  first: 361
+  last: 384
+solves: x.tech.compute-with-central-commutators.05
+techniques:
+- atom: tech.compute-with-central-commutators
+  citation: '[[tech.compute-with-central-commutators]].'
+references:
+- grp.nilpotent.coprime-orders-commute
+- grp.solvable.central-commutator-powers
+- tech.compute-with-central-commutators
+annotations:
+  technique_note:
+  - '[[tech.compute-with-central-commutators]].'
+  related_uses:
+  - '[[grp.solvable.central-commutator-powers]]; [[grp.nilpotent.coprime-orders-commute]], whose class-$2$
+    case is the same computation with $\gcd(m, n) = 1$; Exercise 3.'

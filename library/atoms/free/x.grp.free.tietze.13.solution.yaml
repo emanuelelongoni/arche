@@ -1,0 +1,40 @@
+id: x.grp.free.tietze.13.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  *First solution.* A finite group is finitely presented: its multiplication table is a finite presentation ([[grp.free.multiplication-table-presentation]]). So [[grp.free.finitely-presented-on-any-generators]] applies and gives $R_0$.
+
+  *Second solution, without that theorem.* Let $G = \langle X \mid R \rangle$ have $N$ elements, and choose words $w_1, \dots, w_N$ in $X$ whose values are the $N$ elements of $G$, with $w_1 = \epsilon$. For each $i$ and each letter $y$ (an element of $X$ or the inverse of one) the word $w_i y$ has the same value in $G$ as exactly one $w_j$; so $w_i\, y\, w_j^{-1}$ is a consequence of $R$. These are $2 N \lvert X \rvert$ words. By statement 2 of [[grp.free.consequence-of-relations]] each is, after reduction, a product of finitely many conjugates of relators and their inverses; let $R_0$ be the finite set of relators occurring in these products. Then each $w_i\, y\, w_j^{-1}$ is a consequence of $R_0$.
+
+  In $G_0 = \langle X \mid R_0 \rangle$ every element is the value of some $w_i$: by induction on the length of a word $t$, the empty word is $w_1$, and if $t$ has the value of $w_i$ then $t y$ has the value of $w_i y$, which is that of $w_j$. So $G_0$ has at most $N$ elements. Since $R_0 \subseteq R$, there is a homomorphism $q \colon G_0 \to G$ with $q(\bar x) = \bar x$ ([[grp.free.von-dyck]]), and it is onto. A map from a set of at most $N$ elements onto a set of $N$ elements is a bijection. So $q$ is injective, and for $r \in R$, $q(\bar r) = e$ gives $\bar r = e$ in $G_0$: every relator of $R$ is a consequence of $R_0$. $\blacksquare$
+
+  For instance, in $\langle a, b \mid a^2,\ b^2,\ (ab)^3,\ (ab)^6,\ (ab)^9, \dots \rangle$ the first three relators suffice, since the others are powers of the third. No two of the three imply the third: $a^2$ and $b^2$ hold for the maps $u \mapsto -u$ and $u \mapsto 1 - u$ of $\mathbb{Z}$, whose product $u \mapsto u - 1$ has infinite order; $a^2$ and $(ab)^3$ hold in $C_3$ with $a \mapsto e$ and $b$ a generator, where $b^2 \ne e$; and likewise with $a$ and $b$ exchanged.
+source:
+  path: lessons/groups/free/10-tietze.md
+  first: 918
+  last: 937
+solves: x.grp.free.tietze.13
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: 'Second solution: [[tech.rewrite-to-a-normal-form]], [[tech.compare-sizes-to-force-equality]].
+    The first solution applies a theorem directly.'
+- atom: tech.rewrite-to-a-normal-form
+  citation: 'Second solution: [[tech.rewrite-to-a-normal-form]], [[tech.compare-sizes-to-force-equality]].
+    The first solution applies a theorem directly.'
+references:
+- grp.free.consequence-of-relations
+- grp.free.coset-enumeration-correct
+- grp.free.finitely-presented-on-any-generators
+- grp.free.multiplication-table-presentation
+- grp.free.von-dyck
+- tech.compare-sizes-to-force-equality
+- tech.rewrite-to-a-normal-form
+annotations:
+  technique_note:
+  - 'Second solution: [[tech.rewrite-to-a-normal-form]], [[tech.compare-sizes-to-force-equality]]. The
+    first solution applies a theorem directly.'
+  related_uses:
+  - 'The second solution is the proof of [[grp.free.multiplication-table-presentation]] run on normal
+    forms, and it is what a completed coset enumeration proves ([[grp.free.coset-enumeration-correct]]):
+    the finitely many relator scans that closed the table already force the group to be finite.'

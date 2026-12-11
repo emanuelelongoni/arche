@@ -1,0 +1,27 @@
+id: grp.zoo.s4-cycle-types.proof-classes-from-centralisers
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof B of parts 1 (counts) and 3: classes from centralisers.**
+
+  *Idea.* Let $S_4$ act on itself by conjugation. The class of $x$ is its orbit and has $24 / |C_{S_4}(x)|$ elements. Take the four centralisers from part 4, which Proof A computes by relabelling; the four classes found, with $\lbrace e \rbrace$, already fill $24$ elements, which both counts each cycle type and shows each type is a single class.
+
+  Conjugation preserves cycle type, since $\sigma (a_1\, \dots\, a_r) \sigma^{-1} = (\sigma(a_1)\, \dots\, \sigma(a_r))$ for each cycle. Part 4 of the theorem, computed in Proof A from this rule alone (it does not use the counts or the classification of classes), gives centralisers of orders $4, 8, 3, 4$ for $(1\,2)$, $(1\,2)(3\,4)$, $(1\,2\,3)$, $(1\,2\,3\,4)$. By [[grp.actions.orbit-stabiliser-finite-count]] applied to the conjugation action, whose stabilisers are centralisers, their classes have $24/4 = 6$, $24/8 = 3$, $24/3 = 8$ and $24/4 = 6$ elements. Each class lies inside the cycle type of its representative, and the four types are different, so these four classes and $\lbrace e \rbrace$ are disjoint. Their sizes add to $1 + 6 + 3 + 8 + 6 = 24 = |S_4|$, so they are all of $S_4$. Hence each cycle type is exactly one class, and the types have $6$, $3$, $8$, $6$ elements. $\blacksquare$
+source:
+  path: lessons/groups/zoo/10-symmetric-group-s4.md
+  first: 270
+  last: 281
+cited_uses:
+- atom: grp.actions.orbit-stabiliser-finite-count
+  citation: '[[grp.actions.orbit-stabiliser-finite-count]]; the relabelling rule for conjugates and the
+    list of five types from step 1 of Proof A.'
+legacy_target: grp.zoo.s4-cycle-types
+references:
+- grp.actions.orbit-stabiliser-finite-count
+annotations:
+  uses_note:
+  - '[[grp.actions.orbit-stabiliser-finite-count]]; the relabelling rule for conjugates and the list of
+    five types from step 1 of Proof A.'
+  packaging:
+  - 'Direct: four class sizes read off as indices of known stabilisers, and a count that leaves no room.'

@@ -1,0 +1,33 @@
+id: grp.homs.maximal-normal-subgroup.proof-correspondence-of-normal-subgroups
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof of the theorem on maximal normal subgroups.**
+
+  *Idea.* Part 1: the normal subgroups of $G/M$ are the images of the normal subgroups of $G$ containing $M$, with inclusions kept, so "nothing strictly between $M$ and $G$" is "nothing strictly between the trivial subgroup and $G/M$". Part 2: in a finite group, take the largest candidate.
+
+  *Part 1.* Let $M \trianglelefteq G$. By part 5 of the correspondence theorem ([[grp.homs.correspondence]]), applied with $N = M$, the rule $L \mapsto L/M$ is a bijection from the normal subgroups $L$ of $G$ that contain $M$ to the normal subgroups of $G/M$, and by part 2 of that theorem it preserves inclusion and proper inclusion in both directions. It sends $M$ to the trivial subgroup $M/M$ and $G$ to $G/M$.
+
+  So $M \ne G$ if and only if $M/M \ne G/M$, that is, if and only if $G/M$ is not trivial. And a normal subgroup $L$ of $G$ with $M < L < G$ exists if and only if a normal subgroup $L/M$ of $G/M$ with $M/M < L/M < G/M$ exists, since every normal subgroup of $G$ strictly above $M$ contains $M$ and every normal subgroup of $G/M$ has the form $L/M$. Putting the two together: $M$ is a maximal normal subgroup of $G$ if and only if $G/M$ is not trivial and has no normal subgroups besides the trivial one and itself, that is, if and only if $G/M$ is simple.
+
+  *Part 2.* Let $G$ be finite and $N \trianglelefteq G$ with $N \ne G$. The set of normal subgroups $L$ of $G$ with $N \le L$ and $L \ne G$ is finite, because $G$ has finitely many subsets, and it is not empty, because it contains $N$. Choose a member $M$ of largest order. If $L$ is a normal subgroup with $M < L < G$, then $L$ contains $N$, $L \ne G$, and $|L| > |M|$, which contradicts the choice of $M$. So $M$ is a maximal normal subgroup containing $N$. If $G$ is not trivial, apply this with $N = \lbrace e \rbrace$, which is then a normal subgroup other than $G$; by part 1, $G/M$ is simple. $\blacksquare$
+
+
+  Part 1 has one idea, the correspondence theorem restricted to normal subgroups, as the plan of this lesson foresaw; no proof avoiding it is known to the writer. The extremal choice in part 2 is where finiteness enters, and [[grp.order.maximal-normal-subgroup-exists]] replaces it by Zorn's lemma for finitely generated groups.
+source:
+  path: lessons/groups/homomorphisms/12-simple-groups.md
+  first: 301
+  last: 316
+cited_uses:
+- atom: grp.homs.correspondence
+  citation: '[[grp.homs.correspondence]] (parts 2 and 5).'
+legacy_target: grp.homs.maximal-normal-subgroup
+references:
+- grp.homs.correspondence
+- grp.order.maximal-normal-subgroup-exists
+annotations:
+  uses_note:
+  - '[[grp.homs.correspondence]] (parts 2 and 5).'
+  packaging:
+  - 'Part 1: a chain of equivalences. Part 2: an extremal choice, then a contradiction.'

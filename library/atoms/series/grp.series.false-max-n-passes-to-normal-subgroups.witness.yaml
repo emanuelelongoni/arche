@@ -1,0 +1,15 @@
+id: grp.series.false-max-n-passes-to-normal-subgroups.witness
+kind: witness
+cluster: series
+status: draft
+body: |-
+  The same group $G = \langle a, b \rangle$. It satisfies Max-n (point 5 of [[grp.series.eg-two-generator-group-of-maps-of-q]]). Its normal subgroup $A$ is abelian and not finitely generated, so $A$ does not satisfy Max, which for an abelian group is Max-n.
+
+  *Where the argument fails.* A normal subgroup of $A$ need not be normal in $G$, so a chain of normal subgroups of $A$ is not a chain of normal subgroups of $G$. Concretely, the terms $\tau_{2^{-j}\mathbb{Z}}$ of the ascending sequence in $A$ are normal in $A$, which is abelian, but $a^{-1} \tau_1 a = \tau_{1/2} \notin \tau_{\mathbb{Z}}$, so $\tau_{\mathbb{Z}}$ is not normal in $G$. Of all the subgroups of $A$, the group $G$ sees as normal subgroups only $1$ and the $\tau_{mR}$ with $m$ odd, and those do satisfy the ascending chain condition. For subnormal subgroups the sentence is correct, because subnormality is transitive; accordingly $G$ does not satisfy Max-sn.
+source:
+  path: lessons/groups/series/10-chain-conditions.md
+  first: 491
+  last: 499
+refutes: grp.series.false-max-n-passes-to-normal-subgroups
+references:
+- grp.series.eg-two-generator-group-of-maps-of-q

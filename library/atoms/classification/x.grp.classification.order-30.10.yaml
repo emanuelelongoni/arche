@@ -1,0 +1,25 @@
+id: x.grp.classification.order-30.10
+kind: problem
+cluster: classification
+status: draft
+body: |-
+  Here is a second proof that groups of order $2m$ ($m \ge 3$ odd) with different twists are not isomorphic. One step is missing. Supply it.
+
+  Let $G$ and $G'$ have elements $a$ and $a'$ of order $m$, and involutions $b \notin \langle a \rangle$ and $b' \notin \langle a' \rangle$, with $b a b^{-1} = a^t$ and $b' a' b'^{-1} = a'^{t'}$. Let $\varphi : G \to G'$ be an isomorphism.
+
+  1. $\langle a \rangle$ is the set of elements of odd order of $G$, and $\langle a' \rangle$ that of $G'$. An isomorphism preserves orders, so $\varphi(\langle a \rangle) = \langle a' \rangle$.
+  2. So $\varphi(a) = a'^u$ for some $u$ coprime to $m$, as $\varphi(a)$ has order $m$.
+  3. $\varphi(b) \notin \langle a' \rangle$, because $b \notin \langle a \rangle$ and $\varphi$ is a bijection carrying $\langle a \rangle$ onto $\langle a' \rangle$.
+  4. By part 1 of [[grp.classification.twice-odd-with-cyclic-half]], every element of $G'$ outside $\langle a' \rangle$ conjugates $a'$ to $a'^{t'}$; by step 3 this holds for $\varphi(b)$, and raising to the power $u$ gives $\varphi(b)\, a'^u\, \varphi(b)^{-1} = a'^{ut'}$.
+  5. *(missing)*
+  6. So $ut \equiv ut' \pmod m$, as $a'$ has order $m$, and as $u$ is a unit modulo $m$, $t \equiv t'$.
+source:
+  path: lessons/groups/classification/09-order-30.md
+  first: 616
+  last: 642
+task:
+  level: 2
+  marking: rule
+  form: fill-step
+references:
+- grp.classification.twice-odd-with-cyclic-half

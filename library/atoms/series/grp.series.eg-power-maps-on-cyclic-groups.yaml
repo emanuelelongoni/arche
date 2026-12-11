@@ -1,0 +1,31 @@
+id: grp.series.eg-power-maps-on-cyclic-groups
+kind: example
+cluster: series
+status: draft
+body: |-
+  **Example (the map $x \mapsto x^k$ on $C_n$).** Let $C_n = \langle g \rangle$ and $f(x) = x^k$ with $k \ge 0$. It is an endomorphism because $C_n$ is abelian, and it is normal for the same reason. Split $n$ as
+
+  $$n = n_1 n_2, \qquad n_2 = \text{the largest divisor of } n \text{ that is coprime to } k ,$$
+
+  so that $n_1$ is the product of the prime powers $p^a$ exactly dividing $n$ for the primes $p$ that divide $k$ (and $n_1 = n$ if $k = 0$). Then the stable kernel of $f$ is the subgroup of order $n_1$, the stable image is the subgroup of order $n_2$, and the least $n_0$ that serves in Fitting's lemma is the least $m \ge 0$ with $n_1$ dividing $k^m$.
+
+  The reason: $f^m(x) = x^{k^m}$, so $\ker f^m$ is the set of solutions of $x^{k^m} = e$, which in a cyclic group of order $n$ is the subgroup of order $\gcd(k^m, n)$ ([[grp.foundations.subgroups-of-cyclic]]), and $\operatorname{im} f^m$ has order $n / \gcd(k^m, n)$. Now $\gcd(k^m, n)$ divides $n_1$ for every $m$, because $k^m$ is coprime to $n_2$; and it equals $n_1$ as soon as $n_1$ divides $k^m$, which happens for large $m$ because every prime factor of $n_1$ divides $k$.
+
+  | $n$ | $k$ | least $n_0$ | order of the stable image | order of the stable kernel |
+  |---|---|---|---|---|
+  | $12$ | $2$ | $2$ | $3$ | $4$ |
+  | $12$ | $3$ | $1$ | $4$ | $3$ |
+  | $12$ | $6$ | $2$ | $1$ | $12$ |
+  | $12$ | $5$ | $0$ | $12$ | $1$ |
+  | $8$ | $2$ | $3$ | $1$ | $8$ |
+  | $18$ | $3$ | $2$ | $2$ | $9$ |
+  | $20$ | $4$ | $1$ | $5$ | $4$ |
+  | $24$ | $6$ | $3$ | $1$ | $24$ |
+
+  The first row is Case 2 of the pair. The second row is the map $x \mapsto x^3$ on $C_{12} = C_4 \times C_3$: it is an automorphism of the factor of order $4$ and sends the factor of order $3$ to $e$ in one step. In the rows with stable image of order $1$ the map is nilpotent, and in the row $k = 5$ it is an automorphism. The script confirms the table, and the rule for all $n \le 40$ and $0 \le k \le n$.
+source:
+  path: lessons/groups/series/12-fitting-lemma.md
+  first: 465
+  last: 486
+references:
+- grp.foundations.subgroups-of-cyclic

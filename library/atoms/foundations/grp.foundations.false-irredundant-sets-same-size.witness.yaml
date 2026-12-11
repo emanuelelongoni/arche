@@ -1,0 +1,15 @@
+id: grp.foundations.false-irredundant-sets-same-size.witness
+kind: witness
+cluster: foundations
+status: draft
+body: |-
+  The residues modulo $6$ under addition. The set $\lbrace 1 \rbrace$ generates, and so does $\lbrace 2, 3 \rbrace$, since $\langle 2, 3 \rangle$ contains $3 - 2 = 1$. The set $\lbrace 2, 3 \rbrace$ is irredundant: $\langle 2 \rangle = \lbrace 0, 2, 4 \rbrace$ and $\langle 3 \rangle = \lbrace 0, 3 \rbrace$ are proper. So there are irredundant generating sets of sizes $1$ and $2$. In the integers $\lbrace 1 \rbrace$ and $\lbrace 6, 10, 15 \rbrace$ are irredundant generating sets of sizes $1$ and $3$ ([[grp.foundations.eg-generated-subgroups-of-z]]). The script checks that in each of the groups $C_1, C_2, C_3, C_4, C_5$ and $V_4$ all irredundant generating sets have the same size.
+
+  *Where the argument fails.* The exchange argument that proves equal sizes for bases writes a vector of one basis as a combination of the other basis and divides by a non-zero coefficient, so that the other vector can be traded for it. In the residues modulo $6$ there is no such division: $1 = 3 - 2$, but $1$ is a multiple of neither $2$ nor $3$, and $2$ and $3$ satisfy relations ($3 \cdot 2 = 0$ and $2 \cdot 3 = 0$) that no two vectors of a basis satisfy. "Irredundant" is a minimality condition, not an independence condition, and a minimal generating set need not be of least size.
+source:
+  path: lessons/groups/foundations/08-generated-subgroup.md
+  first: 420
+  last: 428
+refutes: grp.foundations.false-irredundant-sets-same-size
+references:
+- grp.foundations.eg-generated-subgroups-of-z

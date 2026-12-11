@@ -1,0 +1,18 @@
+id: grp.pgroups.eg-aut-of-c2-cubed
+kind: example
+cluster: pgroups
+status: draft
+body: |-
+  **Example ($\operatorname{Aut}(C_2^3)$ has order $168$).** For $G = C_2^3$ the Frattini subgroup is trivial, so $n = d = 3$, the kernel $K$ is trivial, and $\operatorname{Aut}(G) = GL_3(\mathbb{F}_2)$ has order $(8 - 1)(8 - 2)(8 - 4) = 168 = 2^3 \cdot 3 \cdot 7$ ([[grp.pgroups.elementary-abelian-automorphisms]], [[grp.pgroups.eg-gl-over-f2]]). The primes $3$ and $7$ divide $2^2 - 1$ and $2^3 - 1$, as the remark after [[grp.pgroups.order-of-aut-divides]] requires. An automorphism of order $7$: the linear map with $e_1 \mapsto e_2 \mapsto e_3 \mapsto e_1 + e_2$. It permutes the seven non-zero vectors in a single cycle,
+
+  $$e_1 \mapsto e_2 \mapsto e_3 \mapsto e_1 + e_2 \mapsto e_2 + e_3 \mapsto e_1 + e_2 + e_3 \mapsto e_1 + e_3 \mapsto e_1 .$$
+
+  No group of order $8$ other than $C_2^3$ has an automorphism of order $7$: for the other four, $d \le 2$ and $\lvert GL_d(\mathbb{F}_2) \rvert$ is $1$ or $6$.
+source:
+  path: lessons/groups/pgroups/14-automorphisms.md
+  first: 535
+  last: 541
+references:
+- grp.pgroups.eg-gl-over-f2
+- grp.pgroups.elementary-abelian-automorphisms
+- grp.pgroups.order-of-aut-divides

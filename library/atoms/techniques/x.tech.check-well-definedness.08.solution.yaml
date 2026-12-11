@@ -1,0 +1,40 @@
+id: x.tech.check-well-definedness.08.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* Both rules are written in a matrix $A$ that names a coset, and two names differ by a non-zero scalar: $A' = \lambda A$. Compute what the scalar does to the output.
+
+  **Answer.** (a) False. (b) True.
+
+  For $2 \times 2$ matrices, $\det(\lambda A) = \lambda^2 \det A$.
+
+  (a) $I$ and $2I$ both name the identity of $PGL_2(F_5)$, but $\det I = 1$ and $\det(2I) = 4$.
+
+  (b) The squares in $F_5^\times$ are $1^2 = 1$, $2^2 = 4$, $3^2 = 9 = 4$, $4^2 = 16 = 1$: the subgroup $S = \lbrace 1, 4 \rbrace$, of index $2$. Changing the name multiplies $\det A$ by the square $\lambda^2$, which does not change its coset modulo $S$. So $[A] \mapsto (\det A)\,S$ is a well-defined map to the group $F_5^\times/S$ of order $2$, and the rule in (b) is this map followed by the isomorphism $F_5^\times/S \to \lbrace 1, -1 \rbrace$ that sends $S$ to $1$ and the other coset to $-1$. For the homomorphism property, read the same computation upstairs: $A \mapsto (\det A)\,S$ is a homomorphism from $GL_2(F_5)$ to $F_5^\times/S$, because the determinant is multiplicative and $F_5^\times \to F_5^\times/S$ is a homomorphism, and $Z$ lies in its kernel because $\det(\lambda I) = \lambda^2 \in S$. By [[grp.homs.quotient-universal-property]] the map it induces on $PGL_2(F_5)$, which is the map above, is a homomorphism. It is onto because the diagonal matrix with entries $2$ and $1$ has determinant $2$, which is not in $S$. Since $GL_2(F_5)$ has $(25 - 1)(25 - 5) = 480$ elements and $Z$ has $4$, $PGL_2(F_5)$ has $120$, and the kernel of this homomorphism is a subgroup of order $60$.
+source:
+  path: lessons/techniques/check-well-definedness.md
+  first: 422
+  last: 447
+solves: x.tech.check-well-definedness.08
+techniques:
+- atom: tech.check-well-definedness
+  citation: '[[tech.check-well-definedness]] for (a) and for the map in (b); [[tech.factor-through-the-quotient]]
+    for the homomorphism property in (b), where the map comes from a homomorphism on all of $GL_2(F_5)$.'
+- atom: tech.factor-through-the-quotient
+  citation: '[[tech.check-well-definedness]] for (a) and for the map in (b); [[tech.factor-through-the-quotient]]
+    for the homomorphism property in (b), where the map comes from a homomorphism on all of $GL_2(F_5)$.'
+references:
+- grp.homs.quotient-universal-property
+- grp.linear.projective-groups
+- grp.order.eg-class-functions
+- tech.check-well-definedness
+- tech.check-well-definedness.eg-projective-line
+- tech.factor-through-the-quotient
+annotations:
+  technique_note:
+  - '[[tech.check-well-definedness]] for (a) and for the map in (b); [[tech.factor-through-the-quotient]]
+    for the homomorphism property in (b), where the map comes from a homomorphism on all of $GL_2(F_5)$.'
+  related_uses:
+  - '[[grp.linear.projective-groups]]; [[grp.order.eg-class-functions]], where the determinant on the
+    cosets of $SL_n$ passes the same check; [[tech.check-well-definedness.eg-projective-line]].'

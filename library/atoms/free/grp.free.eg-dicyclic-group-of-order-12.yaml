@@ -1,0 +1,23 @@
+id: grp.free.eg-dicyclic-group-of-order-12
+kind: example
+cluster: free
+status: draft
+body: |-
+  **Example (the dicyclic group of order $12$, by both models).** Take $n = 3$ in [[grp.free.dicyclic-presentation]]: $G = \langle a, b \mid a^6,\ a^3 b^{-2},\ b a b^{-1} a \rangle$, with the twelve elements $a^i b^j$, $0 \le i < 6$, $j \in \lbrace 0, 1 \rbrace$.
+
+  *Orders.* The powers of $a$: $e$ has order $1$; $a^3$ has order $2$; $a^2, a^4$ have order $3$; $a, a^5$ have order $6$. For an element outside $\langle a \rangle$: $(a^i b)^2 = a^i\, (b a^i)\, b = a^i a^{-i} b^2 = b^2 = a^3$, which has order $2$, so $a^i b$ has order $4$. So $G$ has one element of order $2$, two of order $3$, six of order $4$ and two of order $6$. Its only involution is $a^3 = b^2$.
+
+  *Matrix model.* Here $\zeta = e^{\pi i/3}$, a primitive sixth root of unity, and $A = \begin{pmatrix} \zeta & 0 \\ 0 & \zeta^{-1} \end{pmatrix}$, $B = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$. The only involution is $A^3 = -I$, and each $A^i B$ squares to $-I$.
+
+  *Quotient model.* In $K = C_6 \rtimes C_4 = \langle x \rangle \rtimes \langle y \rangle$, of order $24$, the element $z = x^3 y^2$ is central of order $2$ and $G \cong K/\lbrace e, z \rbrace$. In $K$ the elements $x^3$ and $y^2$ are different involutions; in the quotient they become the single involution.
+
+  *As a semidirect product.* Since $3$ is odd, this group is also $C_3 \rtimes C_4$: with $c = a^2$, of order $3$, the subgroup $\langle c \rangle$ is normal, $\langle b \rangle$ has order $4$ and meets it only in $e$ (the orders $3$ and $4$ are coprime), and $b c b^{-1} = c^{-1}$ ([[grp.zoo.dicn-small-and-odd-cases]], part 3). So by [[grp.free.product-presentations]] the same group is $\langle c, b \mid c^3,\ b^4,\ b c b^{-1} = c^{-1} \rangle$; this second presentation is the one in [[grp.classification.dic3-two-presentations]]. No such description exists for $Q_8$, the case $n = 2$.
+source:
+  path: lessons/groups/free/09-presentations-of-standard-groups.md
+  first: 696
+  last: 706
+references:
+- grp.classification.dic3-two-presentations
+- grp.free.dicyclic-presentation
+- grp.free.product-presentations
+- grp.zoo.dicn-small-and-odd-cases

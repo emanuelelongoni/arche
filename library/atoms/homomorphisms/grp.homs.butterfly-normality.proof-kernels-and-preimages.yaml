@@ -1,0 +1,59 @@
+id: grp.homs.butterfly-normality.proof-kernels-and-preimages
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof B of the normality theorem: every subgroup is a kernel or a preimage.**
+
+  *Idea.* Pass to the quotient $A/A_0$. There $A_0$ disappears, $L$ and $L_0$ become the images of $C$ and of $A \cap B_0$, and every claim about them becomes a claim about images, whose preimages are the subgroups wanted.
+
+  Let $\pi : A \to A/A_0$, $\pi(a) = aA_0$, be the projection, a surjective homomorphism with kernel $A_0$ ([[grp.homs.canonical-projection]]), and let $\sigma : C \to A/A_0$ be its restriction to $C$, a homomorphism with kernel $C \cap A_0 = A_0 \cap B$ (because $A_0 \le A$). Put $P = \sigma(C) = \pi(C)$, a subgroup of $A/A_0$ because the image of a subgroup under a homomorphism is a subgroup ([[grp.homs.image-of-normal-subgroup]], part 1).
+
+  *Part 1.* $A_0 \cap B = \ker \sigma$, and a kernel is normal ([[grp.homs.kernel-normal]]); so $A_0 \cap B \trianglelefteq C$. The restriction to $C$ of the projection $B \to B/B_0$ has kernel $C \cap B_0 = A \cap B_0$, so $A \cap B_0 \trianglelefteq C$ in the same way.
+
+  *Part 2.* Put $P_0 = \sigma(A \cap B_0)$. Since $A \cap B_0 \trianglelefteq C$, its image is normal in the image of $\sigma$: $P_0 \trianglelefteq P$ ([[grp.homs.image-of-normal-subgroup]], part 2). By the formula for going down and back up ([[grp.homs.image-preimage-formulas]], part 1), with $\ker \sigma = A_0 \cap B$, the preimage of $\sigma(X)$ is the product of $X$ with the kernel taken in either order, $X \ker\sigma = (\ker\sigma) X$ (the kernel is normal in $C$, so the two products agree). With $X = A \cap B_0$ this gives
+
+  $$\sigma^{-1}(P_0) = (A \cap B_0)(A_0 \cap B) = (A_0 \cap B)(A \cap B_0) = K .$$
+
+  So $K$ is the preimage, under $\sigma$ regarded as a homomorphism $C \to P$, of a normal subgroup of $P$; hence $K$ is a normal subgroup of $C$ ([[grp.homs.preimage-of-subgroup]], part 2), and the display gives $K = (A \cap B_0)(A_0 \cap B)$.
+
+  *Part 3.* By the same formula for $\pi$, whose kernel is $A_0$, with the kernel written first: $\ \pi^{-1}(P) = \pi^{-1}(\pi(C)) = A_0 C = L$ and $\pi^{-1}(\pi(A \cap B_0)) = A_0(A \cap B_0) = L_0$. Preimages of subgroups are subgroups containing the kernel ([[grp.homs.preimage-of-subgroup]], part 1), so $L$ and $L_0$ are subgroups of $A$ containing $A_0$. The inclusions $L_0 \le L$, $K \le L_0$ and $C \le L$ hold as in Proof A ($A \cap B_0 \subseteq C$, $A_0 \cap B \subseteq A_0$, $e \in A_0$). For normality, let $\rho : L \to P$ be the restriction of $\pi$ to $L$; it maps onto $P$, because $\pi(L) = \pi(A_0 C) = \pi(C) = P$. Since $L_0 \subseteq L$,
+
+  $$\rho^{-1}(P_0) = L \cap \pi^{-1}(P_0) = L \cap L_0 = L_0 ,$$
+
+  and $P_0 \trianglelefteq P$ by part 2. A preimage of a normal subgroup is normal, so $L_0 \trianglelefteq L$.
+
+  *Part 4.* The same argument in $B/B_0$, that is, parts 1 to 3 for the mirror configuration. $\blacksquare$
+source:
+  path: lessons/groups/homomorphisms/08-butterfly.md
+  first: 243
+  last: 270
+cited_uses:
+- atom: grp.homs.canonical-projection
+  citation: '[[grp.homs.canonical-projection]], [[grp.homs.kernel-normal]], [[grp.homs.image-of-normal-subgroup]],
+    [[grp.homs.image-preimage-formulas]], [[grp.homs.preimage-of-subgroup]].'
+- atom: grp.homs.image-of-normal-subgroup
+  citation: '[[grp.homs.canonical-projection]], [[grp.homs.kernel-normal]], [[grp.homs.image-of-normal-subgroup]],
+    [[grp.homs.image-preimage-formulas]], [[grp.homs.preimage-of-subgroup]].'
+- atom: grp.homs.image-preimage-formulas
+  citation: '[[grp.homs.canonical-projection]], [[grp.homs.kernel-normal]], [[grp.homs.image-of-normal-subgroup]],
+    [[grp.homs.image-preimage-formulas]], [[grp.homs.preimage-of-subgroup]].'
+- atom: grp.homs.kernel-normal
+  citation: '[[grp.homs.canonical-projection]], [[grp.homs.kernel-normal]], [[grp.homs.image-of-normal-subgroup]],
+    [[grp.homs.image-preimage-formulas]], [[grp.homs.preimage-of-subgroup]].'
+- atom: grp.homs.preimage-of-subgroup
+  citation: '[[grp.homs.canonical-projection]], [[grp.homs.kernel-normal]], [[grp.homs.image-of-normal-subgroup]],
+    [[grp.homs.image-preimage-formulas]], [[grp.homs.preimage-of-subgroup]].'
+legacy_target: grp.homs.butterfly-normality
+references:
+- grp.homs.canonical-projection
+- grp.homs.image-of-normal-subgroup
+- grp.homs.image-preimage-formulas
+- grp.homs.kernel-normal
+- grp.homs.preimage-of-subgroup
+annotations:
+  uses_note:
+  - '[[grp.homs.canonical-projection]], [[grp.homs.kernel-normal]], [[grp.homs.image-of-normal-subgroup]],
+    [[grp.homs.image-preimage-formulas]], [[grp.homs.preimage-of-subgroup]].'
+  packaging:
+  - Direct; part 4 by symmetry.

@@ -1,0 +1,25 @@
+id: grp.cosets.dedekind-intermediate.proof-intersect-the-factorisation
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof of the corollary on intermediate subgroups.**
+
+  *Idea.* Intersect $HK$ with $L$: since $L$ lies inside $HK$, the intersection is $L$, and Dedekind's law rewrites it.
+
+  By [[grp.cosets.dedekind-law]], $HK \cap L = H(K \cap L)$. Since $L \subseteq HK$, the left side is $L$. If $G = HK$ then every $L$ satisfies $L \subseteq HK$. Finally, under the last hypothesis, $H \cap (K \cap L) \subseteq H \cap K = \lbrace e \rbrace$, and $e$ lies in $H$, $K$ and $L$ (in $K$ because $H \cap K = \lbrace e \rbrace$), so $H \cap (K \cap L) = \lbrace e \rbrace$. $\blacksquare$
+source:
+  path: lessons/groups/cosets/06-dedekind-law.md
+  first: 189
+  last: 198
+cited_uses:
+- atom: grp.cosets.dedekind-law
+  citation: '[[grp.cosets.dedekind-law]].'
+legacy_target: grp.cosets.dedekind-intermediate
+references:
+- grp.cosets.dedekind-law
+annotations:
+  uses_note:
+  - '[[grp.cosets.dedekind-law]].'
+  packaging:
+  - Direct.

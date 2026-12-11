@@ -1,0 +1,19 @@
+id: grp.order.hausdorff-maximality
+kind: statement
+cluster: order
+status: draft
+body: '**Theorem (Hausdorff''s maximality principle).** Assume the axiom of choice. Let $P$ be a poset
+  and $C_0$ a chain of $P$. Then there is a maximal chain of $P$ ([[grp.order.chains-and-antichains]])
+  that contains $C_0$. In particular every non-empty poset has a maximal chain.'
+source:
+  path: lessons/groups/order/08-zorn-equivalents.md
+  first: 148
+  last: 150
+references:
+- grp.order.chains-and-antichains
+relations:
+- relation: equivalent-to
+  target: grp.order.zorn
+  reason: An upper bound of a maximal chain is a maximal element (the first proof of Zorn's lemma), and
+    Zorn's lemma applied to the chains containing a given chain gives a maximal chain (the second proof
+    of Hausdorff's principle); both directions use no choice.

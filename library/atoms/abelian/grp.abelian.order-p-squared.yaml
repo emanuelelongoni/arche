@@ -1,0 +1,21 @@
+id: grp.abelian.order-p-squared
+kind: statement
+cluster: abelian
+status: draft
+body: |-
+  **Theorem (abelian groups of order $p^2$).** Let $p$ be a prime and $A$ an abelian group of order $p^2$. Then $A$ is cyclic or $A \cong C_p \times C_p$, and not both.
+
+  By [[grp.pgroups.order-p-squared]], every group of order $p^2$ is abelian, so this lists all groups of order $p^2$; that is [[grp.pgroups.order-p-squared-classification]]. The hypothesis that $p$ is prime is needed: [[grp.abelian.false-order-n-squared]].
+source:
+  path: lessons/groups/abelian/05-p-groups.md
+  first: 188
+  last: 192
+references:
+- grp.abelian.false-order-n-squared
+- grp.pgroups.order-p-squared
+- grp.pgroups.order-p-squared-classification
+relations:
+- relation: specialises
+  target: grp.pgroups.order-p-squared-classification
+  reason: Every group of order p^2 is abelian (grp.pgroups.order-p-squared), so the classification of
+    all groups of order p^2 is this theorem.

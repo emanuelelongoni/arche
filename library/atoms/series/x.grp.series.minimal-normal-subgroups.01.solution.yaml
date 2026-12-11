@@ -1,0 +1,28 @@
+id: x.grp.series.minimal-normal-subgroups.01.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  *$C_{60} = \langle x \rangle$.* Every subgroup of an abelian group is normal, and $C_{60}$ has exactly one subgroup of each order dividing $60$ ([[grp.foundations.subgroups-of-cyclic]]); the subgroup of order $d$ contains the subgroup of order $d'$ exactly when $d'$ divides $d$. So a subgroup is minimal exactly when its order is a prime: the minimal normal subgroups are $\langle x^{30} \rangle$, $\langle x^{20} \rangle$ and $\langle x^{12} \rangle$, of orders $2$, $3$ and $5$. Their product contains subgroups of orders $2$, $3$ and $5$, so its order is divisible by $30$; and it lies in the subgroup $\langle x^2 \rangle$ of order $30$, which contains all three because it contains the subgroup of each order dividing $30$. So the socle is $\langle x^2 \rangle$, of order $30$.
+
+  *$C_8$.* By the same reasoning the only minimal normal subgroup is the subgroup of order $2$, and it is the socle.
+
+  *$D_5$.* The normal subgroups of $D_5$ are $1$, $\langle r \rangle$ and $D_5$ ([[grp.zoo.dn-normal-subgroups]] with $n = 5$: the rotation subgroup has the subgroups of orders $1$ and $5$ only, and $n$ is odd). So $\langle r \rangle$, of order $5$, is the only minimal normal subgroup and is the socle.
+
+  *$Q_8$.* The normal subgroups are $1$, $\langle -1 \rangle$, the three subgroups of order $4$, and $Q_8$; each subgroup of order $4$ contains $-1$, its only element of order $2$. So $\langle -1 \rangle$ is the only minimal normal subgroup and the socle has order $2$.
+source:
+  path: lessons/groups/series/08-minimal-normal-subgroups.md
+  first: 598
+  last: 617
+solves: x.grp.series.minimal-normal-subgroups.01
+techniques: []
+references:
+- grp.foundations.subgroups-of-cyclic
+- grp.series.eg-minimal-normal-subgroups-of-standard-groups
+- grp.zoo.dn-normal-subgroups
+annotations:
+  technique_note:
+  - None from the registry. The solution reads the minimal elements off known lists of normal subgroups.
+  related_uses:
+  - '[[grp.series.eg-minimal-normal-subgroups-of-standard-groups]]; the socle of a cyclic group reappears
+    in Exercise 13.'

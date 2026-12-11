@@ -1,0 +1,16 @@
+id: grp.actions.false-orbits-number-size-over-order.witness
+kind: witness
+cluster: actions
+status: draft
+body: |-
+  The group $\langle (1\,2) \rangle$ of order $2$ acting on the set with elements $1, 2, 3$ has the $2$ orbits with elements $1, 2$ and with the element $3$, while $3 / 2$ is not even a whole number. Orbit counting gives $(3 + 1)/2 = 2$.
+
+  *Where the argument fails.* It assumes that every orbit has $|G|$ points. By [[grp.actions.orbit-stabiliser-finite-count]] an orbit has $|G| / |G_x|$ points, which is $|G|$ only when the stabiliser is trivial. The formula $|X| / |G|$ is correct exactly when every stabiliser is trivial, that is for free actions ([[grp.actions.free-action]]); then every element other than $e$ fixes nothing and orbit counting gives $|X| / |G|$ too. Exercise 5 locates the error in a written proof.
+source:
+  path: lessons/groups/actions/10-orbit-counting.md
+  first: 397
+  last: 405
+refutes: grp.actions.false-orbits-number-size-over-order
+references:
+- grp.actions.free-action
+- grp.actions.orbit-stabiliser-finite-count

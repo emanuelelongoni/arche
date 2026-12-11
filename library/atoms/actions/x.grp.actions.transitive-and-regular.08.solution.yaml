@@ -1,0 +1,35 @@
+id: x.grp.actions.transitive-and-regular.08.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** (a) None exists. (b) None exists. (c) The subgroup $\lbrace e, (1\,2), (3\,4), (1\,2)(3\,4) \rbrace$ of $S_4$ acting on the set with elements $1, 2, 3, 4$.
+
+  (a) $X$ is not empty, since $|X| = |G| \ge 1$. Let $x \in X$. Since the action is free, $G_x = \lbrace e \rbrace$, so by [[grp.actions.orbit-stabiliser-finite-count]] the orbit $G \cdot x$ has $|G|$ points. It is a subset of $X$, which also has $|G|$ points, so it is all of $X$. Hence the action is transitive.
+
+  (b) Let the action be transitive and let $x \in X$. By [[grp.actions.transitive-orbit-stabiliser]], $|X| \cdot |G_x| = |G|$, and $|X| = |G|$, so $|G_x| = 1$: the stabiliser of $x$ is trivial, and by [[grp.actions.regular-criteria]] (part 2) the action is regular, hence free.
+
+  (c) This is the witness of [[grp.actions.false-equal-sizes-means-regular]]: the group has order $4$, it is faithful because its elements are distinct permutations of the four points, its orbits are $\lbrace 1, 2 \rbrace$ and $\lbrace 3, 4 \rbrace$, and $(3\,4)$ fixes $1$.
+
+  So, when $|X| = |G|$, free, transitive and regular are the same; faithful is weaker than all three.
+source:
+  path: lessons/groups/actions/03-transitive-and-regular.md
+  first: 602
+  last: 627
+solves: x.grp.actions.transitive-and-regular.08
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.compare-sizes-to-force-equality]].'
+references:
+- grp.actions.false-equal-sizes-means-regular
+- grp.actions.orbit-stabiliser-finite-count
+- grp.actions.regular-criteria
+- grp.actions.transitive-orbit-stabiliser
+- tech.compare-sizes-to-force-equality
+- x.grp.actions.orbit-stabiliser.03
+annotations:
+  technique_note:
+  - '[[tech.compare-sizes-to-force-equality]].'
+  related_uses:
+  - The same squeeze, an orbit as large as the set, proves transitivity in [[x.grp.actions.orbit-stabiliser.03]]
+    and in Exercise 12. It also proves part 3 of [[grp.actions.regular-criteria]] in Proof B.

@@ -1,0 +1,31 @@
+id: x.grp.nilpotent.finite-characterisation.05.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  **Answer.** $\mathrm{Dic}_3 = \langle a, b : a^3 = b^4 = e,\ b a b^{-1} = a^{-1} \rangle$, of order $12$, or any group isomorphic to it. Any other finite group with both properties is accepted too, once the marker has checked them.
+
+  Its elements are $a^i b^j$ with $0 \le i < 3$ and $0 \le j < 4$, and $b a^i = a^{-i} b$. Then $b^2$ commutes with $a$, since $b^2 a b^{-2} = b a^{-1} b^{-1} = a$, so $b^2$ is central. The orders: $(a^i b)^2 = a^i b a^i b = a^i a^{-i} b^2 = b^2$, so the six elements $a^i b$, $a^i b^3$ have order $4$; $(a^i b^2)^2 = a^{2i} b^4 = a^{2i}$, so $b^2$ has order $2$ and $a b^2$, $a^2 b^2$ have order $6$; and $a$, $a^2$ have order $3$. So the only element of order $2$ is $b^2$, which is central, and every element of order $2$ commutes with every element of order $3$. But $b$, of order $4$, and $a$, of order $3$, do not commute; by [[grp.nilpotent.coprime-orders-commute]] the group is not nilpotent.
+
+  No smaller group works. The non-nilpotent groups of order less than $12$ are $S_3$ and $D_5$ ([[grp.classification.order-up-to-15]]), and in each a reflection and a non-trivial rotation have distinct prime orders and do not commute. At order $12$ the other non-nilpotent groups are $A_4$ (with $(1\,2)(3\,4)$ and $(1\,2\,3)$) and $D_6$ (with $s$ and $r^2$).
+source:
+  path: lessons/groups/nilpotent/06-finite-characterisation.md
+  first: 577
+  last: 594
+solves: x.grp.nilpotent.finite-characterisation.05
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]].'
+references:
+- grp.classification.order-up-to-15
+- grp.nilpotent.coprime-orders-commute
+- grp.nilpotent.false-commuting-for-one-pair-of-primes
+- grp.sylow.false-p-elements-generate-a-p-group
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]].'
+  related_uses:
+  - The condition on elements of prime order sees only the bottom of each Sylow subgroup; the same gap
+    between "elements of order $p$" and "$p$-elements" is [[grp.nilpotent.false-commuting-for-one-pair-of-primes]]
+    and [[grp.sylow.false-p-elements-generate-a-p-group]].

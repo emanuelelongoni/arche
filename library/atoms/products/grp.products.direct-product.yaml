@@ -1,0 +1,23 @@
+id: grp.products.direct-product
+kind: definition
+cluster: products
+status: draft
+body: |-
+  **Definition (external direct product).** The *direct product* $G \times H$ is the set of ordered pairs $(g, h)$ with $g \in G$ and $h \in H$, with the multiplication
+
+  $$(g, h)(g', h') = (g g', h h') .$$
+
+  It is a group, with identity $(e, e)$ and with $(g, h)^{-1} = (g^{-1}, h^{-1})$. The maps
+
+  $$p_1 : G \times H \to G,\ (g, h) \mapsto g, \qquad p_2 : G \times H \to H,\ (g, h) \mapsto h$$
+
+  are the *projections*.
+
+  More generally, for finitely many groups $G_1, \dots, G_n$ the direct product $G_1 \times \cdots \times G_n$ is the set of $n$-tuples $(g_1, \dots, g_n)$ with $g_i \in G_i$, multiplied entry by entry, with projections $p_i(g_1, \dots, g_n) = g_i$. When every factor is written additively the product is also written additively, $(g, h) + (g', h') = (g + g', h + h')$, and it is then usually called the *external direct sum* and written $G \oplus H$ or $G_1 \oplus \cdots \oplus G_n$.
+
+  For example, if one group of order $2$ has elements $e, a$ and another has elements $e, b$, their product has exactly the four elements $(e, e)$, $(a, e)$, $(e, b)$, $(a, b)$; this is Case 1 above, a copy of the Klein four-group $V_4$.
+source:
+  path: lessons/groups/products/01-direct-product.md
+  first: 158
+  last: 172
+references: []

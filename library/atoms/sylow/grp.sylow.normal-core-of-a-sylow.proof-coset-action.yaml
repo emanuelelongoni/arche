@@ -1,0 +1,45 @@
+id: grp.sylow.normal-core-of-a-sylow.proof-coset-action
+kind: proof
+cluster: sylow
+status: draft
+body: |-
+  **Proof of the theorem on the core of a Sylow subgroup.**
+
+  *Idea.* The quotient of $G$ by the core of $S$ fits inside $S_m$, so it cannot carry more than $p^e$ of the $p$-part of $|G|$; the rest stays in the core.
+
+  Let $G$ act by left multiplication on the set of the $m$ left cosets of $S$. By [[grp.actions.coset-action]] this gives a homomorphism $\varphi : G \to S_m$ whose kernel is the core $K$ of $S$. So $K$ is normal ([[grp.homs.kernel-normal]]), and $K \le S$ since $S$ is one of the conjugates intersected; hence $K$ is a $p$-group, say $|K| = p^c$ with $c \le a$. By [[grp.homs.first-isomorphism]], $G/K$ is isomorphic to the image of $\varphi$, a subgroup of $S_m$, so $|G/K| = p^{a-c} m$ divides $m!$ by [[grp.cosets.lagrange]]. Then $p^{a-c}$ divides $m!$, so $a - c \le e$ by the choice of $e$, that is $|K| = p^c \ge p^{a-e}$.
+
+  If $p^a \nmid m!$ then $a > e$, so $|K| \ge p$ and $K \ne \lbrace e \rbrace$. If also $m > 1$, then $K \le S \ne G$, so $K$ is a normal subgroup other than $\lbrace e \rbrace$ and $G$: $G$ is not simple. $\blacksquare$
+source:
+  path: lessons/groups/sylow/07-forcing-a-normal-sylow.md
+  first: 191
+  last: 202
+cited_uses:
+- atom: grp.actions.coset-action
+  citation: '[[grp.actions.coset-action]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]],
+    [[grp.cosets.lagrange]], [[grp.cosets.core]].'
+- atom: grp.cosets.core
+  citation: '[[grp.actions.coset-action]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]],
+    [[grp.cosets.lagrange]], [[grp.cosets.core]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.actions.coset-action]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]],
+    [[grp.cosets.lagrange]], [[grp.cosets.core]].'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.actions.coset-action]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]],
+    [[grp.cosets.lagrange]], [[grp.cosets.core]].'
+- atom: grp.homs.kernel-normal
+  citation: '[[grp.actions.coset-action]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]],
+    [[grp.cosets.lagrange]], [[grp.cosets.core]].'
+legacy_target: grp.sylow.normal-core-of-a-sylow
+references:
+- grp.actions.coset-action
+- grp.cosets.core
+- grp.cosets.lagrange
+- grp.homs.first-isomorphism
+- grp.homs.kernel-normal
+annotations:
+  uses_note:
+  - '[[grp.actions.coset-action]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]],
+    [[grp.cosets.core]].'
+  packaging:
+  - Direct.

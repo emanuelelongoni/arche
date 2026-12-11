@@ -1,0 +1,43 @@
+id: grp.order.well-defined-operation.proof-change-one-argument-at-a-time
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof A of the theorem on operations: change one argument at a time.**
+
+  *Idea.* To pass from $xy$ to $x'y'$, go through $x'y$: change the left factor first, then the right one, using compatibility on one side at each step and transitivity to join the steps.
+
+  *(a) implies (b).* Suppose $[x][y] = [xy]$ defines an operation on $X/{\sim}$, and let $x \sim x'$ and $y \sim y'$. Then $[x] = [x']$ and $[y] = [y']$, so $[xy] = [x][y] = [x'][y'] = [x'y']$, that is $xy \sim x'y'$.
+
+  *(b) implies (c).* Let $x \sim x'$ and $z \in X$. Since $z \sim z$ by reflexivity, (b) applied to the pairs $z \sim z$, $x \sim x'$ gives $zx \sim zx'$, and applied to $x \sim x'$, $z \sim z$ gives $xz \sim x'z$.
+
+  *(c) implies (b).* Let $x \sim x'$ and $y \sim y'$. Compatibility on the right with $z = y$ gives $xy \sim x'y$. Compatibility on the left with $z = x'$ gives $x'y \sim x'y'$. By transitivity, $xy \sim x'y'$.
+
+  *(b) implies (a).* The value $[xy]$ is to be assigned to the pair of classes $([x], [y])$. If $([x], [y]) = ([x'], [y'])$ then $x \sim x'$ and $y \sim y'$, so $[xy] = [x'y']$ by (b). So the set of triples $([x], [y], [xy])$ is the graph of a map from $(X/{\sim}) \times (X/{\sim})$ to $X/{\sim}$, as in Proof A of [[grp.order.well-defined-map]]: it is total because every class has a representative, and single-valued by what was just shown. It is unique because $[x][y] = [xy]$ fixes its value on every pair of classes.
+
+  *The laws pass to the quotient.* Every element of $X/{\sim}$ is $[x]$ for some $x$, so it is enough to check each law on classes of the form $[x]$. Associativity: $([x][y])[z] = [xy][z] = [(xy)z] = [x(yz)] = [x][yz] = [x]([y][z])$. Identity: $[e][x] = [ex] = [x]$ and $[x][e] = [x]$. Inverses: $[x][x^{-1}] = [xx^{-1}] = [e]$ and $[x^{-1}][x] = [e]$. Commutativity: $[x][y] = [xy] = [yx] = [y][x]$. If $X$ is a group, then so is $X/{\sim}$, and $\pi(xy) = [xy] = [x][y] = \pi(x)\pi(y)$ makes $\pi$ a homomorphism, surjective because every class has a representative. $\blacksquare$
+source:
+  path: lessons/groups/order/03-well-defined-map.md
+  first: 229
+  last: 246
+cited_uses:
+- atom: grp.foundations.group
+  citation: '[[grp.order.classes-equal-or-disjoint]], [[grp.order.well-defined-map]] (only the description
+    of a map as a total single-valued relation), [[grp.foundations.group]].'
+- atom: grp.order.classes-equal-or-disjoint
+  citation: '[[grp.order.classes-equal-or-disjoint]], [[grp.order.well-defined-map]] (only the description
+    of a map as a total single-valued relation), [[grp.foundations.group]].'
+- atom: grp.order.well-defined-map
+  citation: '[[grp.order.classes-equal-or-disjoint]], [[grp.order.well-defined-map]] (only the description
+    of a map as a total single-valued relation), [[grp.foundations.group]].'
+legacy_target: grp.order.well-defined-operation
+references:
+- grp.foundations.group
+- grp.order.classes-equal-or-disjoint
+- grp.order.well-defined-map
+annotations:
+  uses_note:
+  - '[[grp.order.classes-equal-or-disjoint]], [[grp.order.well-defined-map]] (only the description of
+    a map as a total single-valued relation), [[grp.foundations.group]].'
+  packaging:
+  - Direct; a cycle of implications.

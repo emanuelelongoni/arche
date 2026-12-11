@@ -1,0 +1,22 @@
+id: grp.series.order-from-factors
+kind: statement
+cluster: series
+status: draft
+body: |-
+  **Theorem (the order from the factors).**
+
+  1. Let $G = G_0 \ge G_1 \ge \cdots \ge G_n$ be a finite chain of subgroups of $G$; no normality is assumed, and $G_n$ need not be trivial. Then the index $[G : G_n]$ is finite if and only if every index $[G_i : G_{i+1}]$ is finite, and then
+
+  $$[G : G_n] = [G_0 : G_1]\,[G_1 : G_2] \cdots [G_{n-1} : G_n] .$$
+
+  2. Let $G = G_0 \ge \cdots \ge G_n = 1$ be a subnormal series of $G$. Each factor has order $|G_i / G_{i+1}| = [G_i : G_{i+1}]$. So $G$ is finite if and only if every factor is finite, and then $|G|$ is the product of the orders of the factors, or equally of the non-trivial factors.
+source:
+  path: lessons/groups/series/02-series-and-refinements.md
+  first: 143
+  last: 151
+references: []
+relations:
+- relation: uses
+  target: grp.cosets.index-multiplicative
+  reason: Proof A multiplies the indices [G_i:G_(i+1)] down the chain, one application of the two-step
+    formula for each term.

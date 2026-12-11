@@ -1,0 +1,23 @@
+id: x.grp.permutations.class-splitting.11.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answer.** Step 3: *$t g t^{-1}$ lies in $A_n$*, because $\operatorname{sgn}(t g t^{-1}) = \operatorname{sgn}(t)\operatorname{sgn}(g)\operatorname{sgn}(t)^{-1} = \operatorname{sgn}(g) = 1$; equivalently, because $A_n$ is normal in $S_n$ ([[grp.permutations.alternating-group]]).
+
+  Without step 3, step 2 shows only that $t y t^{-1}$ is conjugate to $t x t^{-1}$ in $S_n$, which was known already; the point is that the new conjugator is again even. The same argument with $t^{-1}$ in place of $t$ carries $[t x t^{-1}]$ into $[x]$, so conjugation by $t$ is a bijection between the two classes, and they have the same size.
+source:
+  path: lessons/groups/permutations/08-class-splitting.md
+  first: 691
+  last: 711
+solves: x.grp.permutations.class-splitting.11
+techniques: []
+references:
+- grp.permutations.alternating-group
+- grp.permutations.splitting-by-centraliser
+annotations:
+  technique_note:
+  - None from the registry. The step is the normality of $A_n$, read through the sign.
+  related_uses:
+  - The same step, with $A_n$ replaced by a normal subgroup $H$ of a group $G$, makes $G$ act on the set
+    of $H$-classes in Exercise 17; it is part 2 of [[grp.permutations.splitting-by-centraliser]].

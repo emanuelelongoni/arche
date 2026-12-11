@@ -1,0 +1,28 @@
+id: grp.products.commutation-rule-powers.proof-compose-power-maps
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof B: conjugation by $b$ is a power map on $\langle a \rangle$.**
+
+  *Idea.* Conjugation by $b$ maps $\langle a \rangle$ to itself by $x \mapsto x^t$, and composing power maps multiplies their exponents.
+
+  Let $\gamma$ be conjugation by $b$, $\gamma(x) = b x b^{-1}$, an automorphism of the group ([[grp.homs.conjugation-automorphism]]). For every integer $k$, $\gamma(a^k) = \gamma(a)^k = (a^t)^k = (a^k)^t$. So on $\langle a \rangle$ the map $\gamma$ is the power map $x \mapsto x^t$, and in particular $\gamma$ maps $\langle a \rangle$ into itself. Applying it $j \ge 0$ times to an element $x$ of $\langle a \rangle$ raises $x$ to the power $t$ $j$ times over, which gives $x^{t^j}$ by the laws of exponents. On the other hand $g \mapsto (\text{conjugation by } g)$ is a homomorphism ([[grp.homs.conjugation-automorphism]]), so $\gamma^j$ is conjugation by $b^j$. Taking $x = a^k$ gives $b^j a^k b^{-j} = (a^k)^{t^j} = a^{k t^j}$. $\blacksquare$
+source:
+  path: lessons/groups/products/07-semidirect-product.md
+  first: 360
+  last: 371
+cited_uses:
+- atom: grp.foundations.laws-of-exponents
+  citation: '[[grp.homs.conjugation-automorphism]], [[grp.foundations.laws-of-exponents]].'
+- atom: grp.homs.conjugation-automorphism
+  citation: '[[grp.homs.conjugation-automorphism]], [[grp.foundations.laws-of-exponents]].'
+legacy_target: grp.products.commutation-rule-powers
+references:
+- grp.foundations.laws-of-exponents
+- grp.homs.conjugation-automorphism
+annotations:
+  uses_note:
+  - '[[grp.homs.conjugation-automorphism]], [[grp.foundations.laws-of-exponents]].'
+  packaging:
+  - Direct, with an induction on $j$ hidden in "$j$ times over".

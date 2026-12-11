@@ -1,0 +1,40 @@
+id: grp.cosets.lagrange.proof-free-action
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof B of Lagrange's theorem: $H$ acts on $G$ with trivial stabilisers.** This proof uses the language of actions ([[grp.actions.action]]), which comes in a later cluster.
+
+  *Idea.* Let $H$ act on the set $G$ by multiplying on the left. No element other than $e$ fixes anything, so every orbit is as large as $H$.
+
+  Let $H$ act on the set $G$ by $h \cdot g = hg$. This is an action: $e \cdot g = g$, and $(h h') \cdot g = h(h' g) = h \cdot (h' \cdot g)$ by associativity. The orbit of $g$ is $\lbrace hg : h \in H \rbrace = Hg$, a right coset. The stabiliser of $g$ is trivial: if $hg = g$ then $h = e$, on multiplying on the right by $g^{-1}$. By the counting form of the orbit–stabiliser theorem ([[grp.actions.orbit-stabiliser-finite-count]], in the form proved by [[grp.actions.orbit-stabiliser.proof-count-fibres]], which does not use Lagrange's theorem), each orbit has $|H| / 1 = |H|$ elements. The orbits partition $G$ ([[grp.actions.orbits-partition]]), so if there are $r$ of them, $|G| = r |H|$. The orbits are the right cosets, so $r$ is the number of right cosets and $r = |G| / |H|$: this is statement 3, and it gives the first half of statement 2, that $|H|$ divides $|G|$. The map $gH \mapsto H g^{-1}$ is a bijection from the left cosets to the right cosets ([[grp.cosets.left-right-bijection]]), so the number $m$ of left cosets is $r$ as well. So $|G| = m |H|$, which is statement 1, and $m = |G| / |H|$, which is the rest of statement 2. $\blacksquare$
+source:
+  path: lessons/groups/cosets/02-lagrange.md
+  first: 172
+  last: 183
+cited_uses:
+- atom: grp.actions.action
+  citation: '[[grp.actions.action]], [[grp.actions.orbits-partition]], [[grp.actions.orbit-stabiliser]],
+    [[grp.cosets.left-right-bijection]].'
+- atom: grp.actions.orbit-stabiliser-finite-count
+  citation: '[[grp.actions.action]], [[grp.actions.orbits-partition]], [[grp.actions.orbit-stabiliser-finite-count]],
+    [[grp.cosets.left-right-bijection]].'
+- atom: grp.actions.orbits-partition
+  citation: '[[grp.actions.action]], [[grp.actions.orbits-partition]], [[grp.actions.orbit-stabiliser]],
+    [[grp.cosets.left-right-bijection]].'
+- atom: grp.cosets.left-right-bijection
+  citation: '[[grp.actions.action]], [[grp.actions.orbits-partition]], [[grp.actions.orbit-stabiliser]],
+    [[grp.cosets.left-right-bijection]].'
+legacy_target: grp.cosets.lagrange
+references:
+- grp.actions.action
+- grp.actions.orbit-stabiliser-finite-count
+- grp.actions.orbit-stabiliser.proof-count-fibres
+- grp.actions.orbits-partition
+- grp.cosets.left-right-bijection
+annotations:
+  uses_note:
+  - '[[grp.actions.action]], [[grp.actions.orbits-partition]], [[grp.actions.orbit-stabiliser-finite-count]],
+    [[grp.cosets.left-right-bijection]].'
+  packaging:
+  - Direct.

@@ -1,0 +1,42 @@
+id: grp.free.folded-graph-embeds.proof-send-a-vertex-to-the-coset-of-a-word-reaching-it
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof of the theorem that a folded graph lies inside the coset graph of its subgroup.**
+
+  *Idea.* A vertex is recorded by the coset of any word that leads to it from the base. Two words leading to one vertex differ by a closed walk, hence lie in one coset. For the converse, a word $r$ of $H$ is read as a closed walk, and reading $r$ and then $q$ is, after cancellation, reading $p$.
+
+  *Statement 1.* *Well defined.* $\Delta$ is connected, so every vertex is $v_0 \cdot w$ for some word $w$, the label of a walk from $v_0$. If $v_0 \cdot w = v_0 \cdot w'$, then $w\,w'^{-1}$ is the label of a closed walk at $v_0$ (the walk reading $w$, then the inverse of the walk reading $w'$), so its value lies in $H$ and $Hw = Hw'$.
+
+  *A morphism.* The base vertex $v_0 = v_0 \cdot \epsilon$ goes to $H$. Let $u \xrightarrow{x} v$ be an edge of $\Delta$ and $u = v_0 \cdot w$. Then $v = v_0 \cdot wx$, so the images of $u$ and $v$ are $Hw$ and $Hwx$, and the edge of $\Gamma_H$ labelled $x$ that starts at $Hw$ ends at $Hwx$. So starts, ends and labels are preserved.
+
+  *Injective on vertices.* Let $u = v_0 \cdot p$ and $v = v_0 \cdot q$ have the same image, $Hp = Hq$. Then $pq^{-1} \in H = L(\Delta, v_0)$, so by statement 4 of [[grp.free.walks-in-folded-graphs]] the reduced form $r$ of $pq^{-1}$ can be read from $v_0$ and $v_0 \cdot r = v_0$. Hence the word $rq$ can be read from $v_0$: first $r$, returning to $v_0$, then $q$; and $v_0 \cdot rq = v$. By statement 3 of that lemma, $v_0 \cdot \rho(rq) = v$. Now $rq$ and $p$ have the same value in $F$, namely $pq^{-1}q = p$; so $\rho(rq) = \rho(p)$. Also $v_0 \cdot \rho(p) = v_0 \cdot p = u$, again by statement 3. Hence $u = v$.
+
+  *Injective on edges.* Two edges with the same image have the same label, and their starts have the same image, hence are equal; as $\Delta$ is folded the edges are equal.
+
+  *The only morphism.* Let $\theta \colon \Delta \to \Gamma_H$ be a morphism of based graphs. It carries the walk from $v_0$ with label $w$ to a walk from $H$ with label $w$, which ends at $H \cdot w = Hw$. So $\theta(v_0 \cdot w) = Hw$. And $\theta(e)$ is an edge labelled $\lambda(e)$ starting at $\theta(\alpha(e))$; $\Gamma_H$ has only one.
+
+  *Statement 2.* Let $\Delta$ be complete. Every word $w$ can be read from $v_0$, so every vertex $Hw$ of $\Gamma_H$ is the image of $v_0 \cdot w$; and the edge labelled $x$ starting at $Hw$ is the image of the edge labelled $x$ starting at $v_0 \cdot w$. So $\eta$ is bijective on vertices and on edges. The index of $H$ is the number of vertices of $\Gamma_H$ ([[grp.free.coset-graph]], statement 3), which is the number of vertices of $\Delta$.
+
+  *Statement 3.* An isomorphism of based graphs carries closed walks at the base to closed walks at the base with the same labels, in both directions; so isomorphic based graphs have the same subgroup. Two connected, complete, folded based graphs with the same subgroup $H$ are both isomorphic to $\Gamma_H$ by statement 2. Every subgroup $H$ occurs, as the subgroup of $\Gamma_H$ ([[grp.free.coset-graph]], statements 1 and 2). Finally, if $\theta \colon \Delta \to \Delta'$ is a morphism of based graphs with $\Delta$ connected and $\Delta'$ folded, then as above $\theta(v_0 \cdot w) = v_0' \cdot w$, and $\theta(e)$ is the edge labelled $\lambda(e)$ starting at $\theta(\alpha(e))$; so $\theta$ is determined. $\blacksquare$
+source:
+  path: lessons/groups/free/14-schreier-index-formula.md
+  first: 357
+  last: 379
+cited_uses:
+- atom: grp.free.coset-graph
+  citation: '[[grp.free.walks-in-folded-graphs]], statements 1, 3 and 4; [[grp.free.coset-graph]].'
+- atom: grp.free.walks-in-folded-graphs
+  citation: '[[grp.free.walks-in-folded-graphs]], statements 1, 3 and 4; [[grp.free.coset-graph]].'
+legacy_target: grp.free.folded-graph-embeds
+references:
+- grp.free.coset-graph
+- grp.free.walks-in-folded-graphs
+- tech.check-well-definedness
+annotations:
+  uses_note:
+  - '[[grp.free.walks-in-folded-graphs]], statements 1, 3 and 4; [[grp.free.coset-graph]].'
+  packaging:
+  - Direct. The technique is [[tech.check-well-definedness]] for the map and determinism of reading for
+    the rest.

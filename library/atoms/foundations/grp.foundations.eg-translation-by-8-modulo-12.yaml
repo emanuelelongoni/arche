@@ -1,0 +1,18 @@
+id: grp.foundations.eg-translation-by-8-modulo-12
+kind: example
+cluster: foundations
+status: draft
+body: |-
+  **Example (the cycles of translation by 8 modulo 12).** In the residues modulo $12$ under addition, let $g = 8$, of order $3$ (pair above). The cycles of Proof A of [[grp.foundations.order-divides-group-order]] are the sets $\lbrace x, x + 8, x + 16 \rbrace$ reduced modulo $12$:
+
+  $$\lbrace 0, 8, 4 \rbrace, \quad \lbrace 1, 9, 5 \rbrace, \quad \lbrace 2, 10, 6 \rbrace, \quad \lbrace 3, 11, 7 \rbrace .$$
+
+  Four cycles of three elements each: $12 = 4 \cdot 3$. The same picture read as permutations: the map $x \mapsto x + 1$ is a single cycle through all twelve residues, a $12$-cycle $\sigma$, and $x \mapsto x + 8$ is its power $\sigma^8$. The cycle decomposition of $\sigma^8$ ([[grp.permutations.cycle-decomposition]]) consists of the four $3$-cycles above. In general, for $1 \le k \le n$, translation by $k$ modulo $n$ splits the residues into $\gcd(n, k)$ cycles of length $n / \gcd(n, k)$: every cycle has as many elements as the order of the residue $k$, which is $n/\gcd(n, k)$ by [[grp.foundations.order-of-power]], and the cycles partition the $n$ residues.
+source:
+  path: lessons/groups/foundations/06-order-of-power.md
+  first: 326
+  last: 332
+references:
+- grp.foundations.order-divides-group-order
+- grp.foundations.order-of-power
+- grp.permutations.cycle-decomposition

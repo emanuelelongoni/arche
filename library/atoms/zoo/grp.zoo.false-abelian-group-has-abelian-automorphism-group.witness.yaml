@@ -1,0 +1,15 @@
+id: grp.zoo.false-abelian-group-has-abelian-automorphism-group.witness
+kind: witness
+cluster: zoo
+status: draft
+body: |-
+  $V_4$ is abelian and $\operatorname{Aut}(V_4) \cong S_3$ is not ([[grp.zoo.v4-automorphisms]]). Concretely, let $\alpha$ swap $a$ and $b$ and fix $ab$, and let $\beta$ swap $b$ and $ab$ and fix $a$. Then $(\alpha \circ \beta)(a) = \alpha(a) = b$ while $(\beta \circ \alpha)(a) = \beta(b) = ab$. So $\alpha \circ \beta \ne \beta \circ \alpha$.
+
+  *Where the argument fails.* Commutativity of $G$ is about products $gh$ of elements; commutativity of $\operatorname{Aut}(G)$ is about composites of maps $G \to G$, which is a different operation. For cyclic $G$ an automorphism is a power map $g \mapsto g^k$, and power maps commute; that is the special feature of cyclic groups, not of abelian ones. The step "abelian, so automorphisms commute" has no warrant.
+source:
+  path: lessons/groups/zoo/02-klein-four-and-elementary-abelian.md
+  first: 441
+  last: 449
+refutes: grp.zoo.false-abelian-group-has-abelian-automorphism-group
+references:
+- grp.zoo.v4-automorphisms

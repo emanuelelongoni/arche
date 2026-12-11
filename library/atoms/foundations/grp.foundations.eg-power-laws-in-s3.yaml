@@ -1,0 +1,33 @@
+id: grp.foundations.eg-power-laws-in-s3
+kind: example
+cluster: foundations
+status: draft
+body: |-
+  **Example (which exponent laws hold in $S_3$).** The law $(ab)^n = a^n b^n$ holds for all $a, b \in S_3$ exactly when $n \equiv 0$ or $n \equiv 1 \pmod 6$.
+
+  Every element of $S_3$ has order $1$, $2$ or $3$, and each divides $6$, so $x^6 = e$ for every $x$ ([[grp.foundations.order-of-element]]). Writing $n = 6q + r$ with $0 \le r \le 5$ gives $x^n = (x^6)^q x^r = x^r$, so the law at $n$ is the law at $r$. For $r = 0$ both sides are $e$; for $r = 1$ both sides are $ab$. For $r = 2, 3, 4, 5$ the pair $t = (1\,2)$, $u = (1\,3)$ fails. Here $t^2 = u^2 = e$ and $tu = (1\,3\,2)$ has order $3$, so:
+
+  | $r$ | $(tu)^r$ | $t^r u^r$ |
+  |---|---|---|
+  | $2$ | $(1\,2\,3)$ | $e$ |
+  | $3$ | $e$ | $tu = (1\,3\,2)$ |
+  | $4$ | $tu = (1\,3\,2)$ | $e$ |
+  | $5$ | $(1\,2\,3)$ | $tu = (1\,3\,2)$ |
+
+  In particular $t$ and $u$ satisfy the law at $n = 6$ and at $n = 7$, and they do not commute.
+
+  The next six units are the false neighbours of this lesson's theorems, each obtained by dropping or weakening one hypothesis, or, in one case, by reversing an implication. The plainest one, "$(ab)^n = a^n b^n$ in every group", is already a unit of the previous lesson, for $n = 2$: [[grp.foundations.false-square-of-product]]; for $n = -1$ it is [[grp.foundations.false-inverse-of-product-keeps-the-order]], and the table above gives a failing pair for every $n$ with $n \not\equiv 0, 1 \pmod 6$. Dropping "for every element" from the theorem on exponent two gives [[grp.foundations.false-involutions-commute]]; reversing statement 1 of the theorem on commuting powers for one fixed exponent gives [[grp.foundations.false-commuting-powers-give-commuting]]; going from three exponents to one or two gives [[grp.foundations.false-one-exponent-law-forces-abelian]] and [[grp.foundations.false-two-consecutive-powers]]; dropping the condition on elements of order $3$ from statement 4 of the cube law gives [[grp.foundations.false-cube-law-abelian]], and weakening its other hypothesis from all pairs to one pair gives [[grp.foundations.false-cube-law-for-one-pair]]. A seventh, last, is a false statement about commuting itself.
+source:
+  path: lessons/groups/foundations/05-exponents.md
+  first: 386
+  last: 401
+references:
+- grp.foundations.false-commuting-powers-give-commuting
+- grp.foundations.false-cube-law-abelian
+- grp.foundations.false-cube-law-for-one-pair
+- grp.foundations.false-inverse-of-product-keeps-the-order
+- grp.foundations.false-involutions-commute
+- grp.foundations.false-one-exponent-law-forces-abelian
+- grp.foundations.false-square-of-product
+- grp.foundations.false-two-consecutive-powers
+- grp.foundations.order-of-element

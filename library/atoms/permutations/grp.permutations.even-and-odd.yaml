@@ -1,0 +1,25 @@
+id: grp.permutations.even-and-odd
+kind: definition
+cluster: permutations
+status: draft
+body: |-
+  **Definition (even and odd permutations; the sign).** Let $\sigma \in S_n$. Two formulations are used, and the parity theorem [[grp.permutations.sign]] shows that they agree.
+
+  - *By factorisations.* $\sigma$ is **even** if it is a product of an even number of transpositions, and **odd** if it is a product of an odd number of transpositions. The identity is the product of no transpositions, so it is even; this is the only factorisation available when $n = 1$, where there are no transpositions. For $n \ge 2$ every permutation is a product of transpositions ([[grp.permutations.cycle-as-transpositions]]), so it is even or odd. For example $(1\,3\,4) = (1\,4)(1\,3)$ in $S_4$, so the $3$-cycle $(1\,3\,4)$ is even.
+  - *By the sign.* By part 2 of [[grp.permutations.sign]], no permutation is both even and odd. So the rule $\operatorname{sgn}(\sigma) = 1$ if $\sigma$ is even and $\operatorname{sgn}(\sigma) = -1$ if $\sigma$ is odd defines a function $\operatorname{sgn} : S_n \to \lbrace 1, -1 \rbrace$, the **sign**, and $\sigma$ is even exactly when $\operatorname{sgn}(\sigma) = 1$ and odd exactly when $\operatorname{sgn}(\sigma) = -1$. If $\sigma$ is a product of $m$ transpositions then $\operatorname{sgn}(\sigma) = (-1)^m$.
+
+  The same definitions make sense for a permutation of any finite set, with the transpositions of that set; [[grp.permutations.sign-on-a-finite-set]] shows that the sign is then well defined, multiplicative and computed by the same formula, whatever numbering of the set is used.
+
+  Which permutations are even is worked out in this lesson: cycles of odd length ([[grp.permutations.sign-of-a-cycle]]), and every permutation of odd order and every square (Exercise 3); every commutator is even too ([[grp.permutations.commutators-in-sn]]).
+
+  Before the parity theorem is proved, "even" and "odd" are properties of factorisations, and nothing yet rules out a permutation that is both. No proof in this lesson uses the sign before it has proved that it is well defined.
+source:
+  path: lessons/groups/permutations/05-sign.md
+  first: 128
+  last: 139
+references:
+- grp.permutations.commutators-in-sn
+- grp.permutations.cycle-as-transpositions
+- grp.permutations.sign
+- grp.permutations.sign-of-a-cycle
+- grp.permutations.sign-on-a-finite-set

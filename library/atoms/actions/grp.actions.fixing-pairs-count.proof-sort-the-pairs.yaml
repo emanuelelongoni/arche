@@ -1,0 +1,35 @@
+id: grp.actions.fixing-pairs-count.proof-sort-the-pairs
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof of the lemma on fixing pairs.**
+
+  *Idea.* Draw $F$ as marks in a grid with a row for each element and a column for each point. The row of $g$ has $|\mathrm{Fix}(g)|$ marks and the column of $x$ has $|G_x|$ marks.
+
+  *Part 1.* For each $g \in G$, the pairs in $F$ with first entry $g$ are the pairs $(g, x)$ with $x \in \mathrm{Fix}(g)$, by the definition of $\mathrm{Fix}(g)$; there are $|\mathrm{Fix}(g)|$ of them. Every pair in $F$ has exactly one first entry, so $F$ is the disjoint union of these sets as $g$ runs over $G$, and $|F| = \sum_{g} |\mathrm{Fix}(g)|$.
+
+  *Part 2.* For each $x \in X$, the pairs in $F$ with second entry $x$ are the pairs $(g, x)$ with $g \in G_x$, by the definition of the stabiliser; there are $|G_x|$ of them. Sorting $F$ by second entries in the same way gives $|F| = \sum_{x} |G_x|$.
+
+  *Part 3.* $G$ is finite, so [[grp.actions.orbit-stabiliser-finite-count]] gives $|G| = |G \cdot x| \cdot |G_x|$, that is $|G_x| = |G| / |G \cdot x|$, for each $x$. Substituting in part 2 gives part 3. $\blacksquare$
+source:
+  path: lessons/groups/actions/10-orbit-counting.md
+  first: 175
+  last: 188
+cited_uses:
+- atom: grp.actions.fixed-points
+  citation: '[[grp.actions.fixed-points]], [[grp.actions.stabiliser]], [[grp.actions.orbit-stabiliser]].'
+- atom: grp.actions.orbit-stabiliser-finite-count
+  citation: '[[grp.actions.fixed-points]], [[grp.actions.stabiliser]], [[grp.actions.orbit-stabiliser-finite-count]].'
+- atom: grp.actions.stabiliser
+  citation: '[[grp.actions.fixed-points]], [[grp.actions.stabiliser]], [[grp.actions.orbit-stabiliser]].'
+legacy_target: grp.actions.fixing-pairs-count
+references:
+- grp.actions.fixed-points
+- grp.actions.orbit-stabiliser-finite-count
+- grp.actions.stabiliser
+annotations:
+  uses_note:
+  - '[[grp.actions.fixed-points]], [[grp.actions.stabiliser]], [[grp.actions.orbit-stabiliser-finite-count]].'
+  packaging:
+  - 'Direct: one finite set counted two ways.'

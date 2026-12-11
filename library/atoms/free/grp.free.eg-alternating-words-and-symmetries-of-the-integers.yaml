@@ -1,0 +1,23 @@
+id: grp.free.eg-alternating-words-and-symmetries-of-the-integers
+kind: example
+cluster: free
+status: draft
+body: |-
+  **Example ($C_2 \ast C_2$ as alternating words and as symmetries of $\mathbb{Z}$).** With $C_2 = \lbrace e, s \rbrace$ and $C_2 = \lbrace e, t \rbrace$, the only non-identity letters are $s$ and $t$, so there are exactly two reduced sequences of each length $k \ge 1$: the alternating word of length $k$ beginning with $s$ and the one beginning with $t$. Under the isomorphism $s \mapsto \rho_0$, $t \mapsto \rho_1$ of [[grp.free.infinite-dihedral-as-free-product]], where $\rho_n(x) = n - x$ is the reflection of the line in the point $n/2$ and $\tau_n(x) = x + n$:
+
+  | Alternating word | Length | Its image |
+  |---|---|---|
+  | $(st)^k$ | $2k$ | $\tau_{-k}$ |
+  | $(ts)^k$ | $2k$ | $\tau_{k}$ |
+  | $(st)^k s$ | $2k+1$ | $\rho_{-k}$ |
+  | $(ts)^k t$ | $2k+1$ | $\rho_{k+1}$ |
+
+  In the first two rows take $k\ge 1$ and include the empty word separately for $\tau_0$. In the last two rows take $k\ge 0$. Thus each translation and each reflection appears exactly once. The word $sts$ is the reflection $\rho_{-1}$ in the point $-\tfrac12$: it is the conjugate of $t$, the reflection in $\tfrac12$, by $s$, the reflection in $0$, and $s$ carries $\tfrac12$ to $-\tfrac12$.
+
+  Following the point $\tfrac13$ through the word $ststs$, as in Proof B of that theorem (letters are applied from the right): $\tfrac13 \mapsto -\tfrac13 \mapsto \tfrac43 \mapsto -\tfrac43 \mapsto \tfrac73 \mapsto -\tfrac73$. After each $s$ the point is negative; after each $t$ it is greater than $\tfrac12$.
+source:
+  path: lessons/groups/free/11-free-products.md
+  first: 463
+  last: 476
+references:
+- grp.free.infinite-dihedral-as-free-product

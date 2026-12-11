@@ -1,0 +1,57 @@
+id: grp.nilpotent.frattini-subgroup.proof-maximal-subgroup-avoiding-x
+kind: proof
+cluster: nilpotent
+status: draft
+body: |-
+  **Proof that $\Phi(G)$ is the set of non-generators.**
+
+  *Idea.* An element outside a maximal subgroup $M$ is needed by the generating set "$M$ and $x$". In the other direction, if $x$ is needed by some generating set $X \cup \lbrace x \rbrace$, enlarge $\langle X \rangle$ as far as possible without taking in $x$; the result is a maximal subgroup that avoids $x$.
+
+  Both directions are proved in contrapositive form.
+
+  *If $x \notin \Phi(G)$, then $x$ is not a non-generator.* Since $\Phi(G) \ne G$, the group has maximal subgroups, and since $x$ is not in their intersection, some maximal subgroup $M$ does not contain $x$. Take $X = M$. The subgroup $\langle M, x \rangle$ contains $M$ and is not $M$, because it contains $x$; as $M$ is maximal, $\langle M, x \rangle = G$. But $\langle M \rangle = M \ne G$. So $x$ cannot be removed from the generating set $M \cup \lbrace x \rbrace$.
+
+  *If $x$ is not a non-generator, then $x \notin \Phi(G)$.* There is a subset $X$ with $\langle X, x \rangle = G$ and $\langle X \rangle \ne G$. Put $H = \langle X \rangle$. Then $x \notin H$, since otherwise $H$ would contain $X \cup \lbrace x \rbrace$ and so be $G$. Let $\mathcal{F}$ be the set of subgroups $K$ of $G$ with $H \le K$ and $x \notin K$. It contains $H$.
+
+  We claim that $\mathcal{F}$ has a member $M$ that is contained in no other member. If $G$ is finite, take a member of the largest order. In general, use Zorn's lemma: the union of a non-empty chain of members of $\mathcal{F}$ is a subgroup (any two of its elements lie in one member of the chain, and so does their product; likewise for inverses), it contains $H$, and it does not contain $x$ because no member of the chain does; so every chain in $\mathcal{F}$ has an upper bound in $\mathcal{F}$, and Zorn's lemma gives $M$.
+
+  This $M$ is a maximal subgroup of $G$. It is not $G$, because $x \notin M$. If $L$ is a subgroup with $M < L$, then $L$ is not in $\mathcal{F}$, while $H \le M \le L$; so $x \in L$. Then $L$ contains $X \cup \lbrace x \rbrace$, so $L = G$. Hence no subgroup lies strictly between $M$ and $G$.
+
+  So $M$ is a maximal subgroup with $x \notin M$, and therefore $x \notin \Phi(G)$. $\blacksquare$
+
+  The second half is the special case, for the subgroup $H$ and the one further element $x$, of the statement that a proper subgroup which generates $G$ together with finitely many elements lies in a maximal subgroup ([[grp.order.maximal-subgroup-exists]]).
+source:
+  path: lessons/groups/nilpotent/09-frattini-subgroup.md
+  first: 252
+  last: 273
+cited_uses:
+- atom: grp.foundations.generated-subgroup
+  citation: '[[grp.foundations.maximal-subgroup]], [[grp.foundations.generated-subgroup]], and for infinite
+    groups Zorn''s lemma. Techniques: [[tech.choose-an-extremal-object]] for finite groups, [[tech.take-a-maximal-object-by-zorn]]
+    in general.'
+- atom: grp.foundations.maximal-subgroup
+  citation: '[[grp.foundations.maximal-subgroup]], [[grp.foundations.generated-subgroup]], and for infinite
+    groups Zorn''s lemma. Techniques: [[tech.choose-an-extremal-object]] for finite groups, [[tech.take-a-maximal-object-by-zorn]]
+    in general.'
+- atom: tech.choose-an-extremal-object
+  citation: '[[grp.foundations.maximal-subgroup]], [[grp.foundations.generated-subgroup]], and for infinite
+    groups Zorn''s lemma. Techniques: [[tech.choose-an-extremal-object]] for finite groups, [[tech.take-a-maximal-object-by-zorn]]
+    in general.'
+- atom: tech.take-a-maximal-object-by-zorn
+  citation: '[[grp.foundations.maximal-subgroup]], [[grp.foundations.generated-subgroup]], and for infinite
+    groups Zorn''s lemma. Techniques: [[tech.choose-an-extremal-object]] for finite groups, [[tech.take-a-maximal-object-by-zorn]]
+    in general.'
+legacy_target: grp.nilpotent.frattini-subgroup
+references:
+- grp.foundations.generated-subgroup
+- grp.foundations.maximal-subgroup
+- grp.order.maximal-subgroup-exists
+- tech.choose-an-extremal-object
+- tech.take-a-maximal-object-by-zorn
+annotations:
+  uses_note:
+  - '[[grp.foundations.maximal-subgroup]], [[grp.foundations.generated-subgroup]], and for infinite groups
+    Zorn''s lemma. Techniques: [[tech.choose-an-extremal-object]] for finite groups, [[tech.take-a-maximal-object-by-zorn]]
+    in general.'
+  packaging:
+  - Two contrapositives.

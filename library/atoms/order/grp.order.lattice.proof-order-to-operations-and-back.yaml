@@ -1,0 +1,50 @@
+id: grp.order.lattice.proof-order-to-operations-and-back
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof of the theorem on the two descriptions.**
+
+  *Idea.* From the order, each law says that two expressions are infima (or suprema) of the same set. From the laws, define the order by $x \wedge y = x$ and check the axioms of a partial order and of an infimum one at a time, using only the three laws.
+
+  *Statement 1.* Let $(L, \le)$ be a lattice.
+
+  (L1): $x \wedge y$ is the infimum of the set $\lbrace x, y \rbrace$, and $\lbrace x, y \rbrace = \lbrace y, x \rbrace$. The same for $\vee$.
+
+  (L2): Let $w = (x \wedge y) \wedge z$. Then $w \le x \wedge y \le x$, $w \le x \wedge y \le y$ and $w \le z$, so $w$ is a lower bound of $\lbrace x, y, z \rbrace$. If $t$ is a lower bound of $\lbrace x, y, z \rbrace$, then $t$ is a lower bound of $\lbrace x, y \rbrace$, so $t \le x \wedge y$; with $t \le z$ this makes $t$ a lower bound of $\lbrace x \wedge y, z \rbrace$, so $t \le w$. So $w$ is the infimum of $\lbrace x, y, z \rbrace$. The same argument, with the roles of $x$ and $z$ exchanged and (L1) used to reorder, shows that $x \wedge (y \wedge z) = (z \wedge y) \wedge x$ is also the infimum of $\lbrace x, y, z \rbrace$. A set has at most one infimum ([[grp.order.supremum]]), so the two are equal. The law for $\vee$ is the same statement in the dual lattice.
+
+  The order characterisation, before (L3): if $x \le y$, then $x$ is a lower bound of $\lbrace x, y \rbrace$, and every lower bound $t$ of $\lbrace x, y \rbrace$ satisfies $t \le x$; so $x \wedge y = x$. Conversely, if $x \wedge y = x$ then $x = x \wedge y \le y$. So $x \le y \iff x \wedge y = x$, and dually $x \le y \iff x \vee y = y$.
+
+  (L3): $x \le x \vee y$, so $x \wedge (x \vee y) = x$ by the characterisation just proved. Dually, $x \wedge y \le x$ gives $x \vee (x \wedge y) = x$.
+
+  *Statement 2.* Let $(L, \wedge, \vee)$ satisfy (L1) to (L3).
+
+  Idempotence: the second absorption law with $y = x$ gives $x \vee (x \wedge x) = x$. Put this into the first absorption law with $y = x \wedge x$: $x \wedge x = x \wedge (x \vee (x \wedge x)) = x$. Exchanging $\wedge$ and $\vee$, which turns the three laws into themselves, gives $x \vee x = x$.
+
+  If $x \wedge y = x$ then $x \vee y = (x \wedge y) \vee y = y \vee (y \wedge x) = y$, by (L1) twice and absorption. If $x \vee y = y$ then $x \wedge y = x \wedge (x \vee y) = x$, by absorption.
+
+  The relation $x \le y \iff x \wedge y = x$ is a partial order. Reflexive: $x \wedge x = x$. Antisymmetric: if $x \wedge y = x$ and $y \wedge x = y$, then $x = x \wedge y = y \wedge x = y$. Transitive: if $x \wedge y = x$ and $y \wedge z = y$, then $x \wedge z = (x \wedge y) \wedge z = x \wedge (y \wedge z) = x \wedge y = x$.
+
+  $x \wedge y$ is the infimum of $\lbrace x, y \rbrace$. It is a lower bound: $(x \wedge y) \wedge x = x \wedge (x \wedge y) = (x \wedge x) \wedge y = x \wedge y$, by (L1), (L2) and idempotence, so $x \wedge y \le x$; and $(x \wedge y) \wedge y = x \wedge (y \wedge y) = x \wedge y$, so $x \wedge y \le y$. It is the greatest: if $t \le x$ and $t \le y$, then $t \wedge (x \wedge y) = (t \wedge x) \wedge y = t \wedge y = t$, so $t \le x \wedge y$.
+
+  $x \vee y$ is the supremum. By what was shown above, $u \le v \iff u \vee v = v$. Then $x \vee (x \vee y) = (x \vee x) \vee y = x \vee y$, so $x \le x \vee y$; and $y \vee (x \vee y) = (x \vee y) \vee y = x \vee (y \vee y) = x \vee y$, so $y \le x \vee y$. If $x \le t$ and $y \le t$, that is $x \vee t = t$ and $y \vee t = t$, then $(x \vee y) \vee t = x \vee (y \vee t) = x \vee t = t$, so $x \vee y \le t$.
+
+  *Statement 3.* Start from a lattice order $\le$. The order of statement 2 built from its meet is "$x \wedge y = x$", which is $x \le y$ by statement 1. Start from operations $\wedge, \vee$ satisfying the laws. By statement 2 the infimum and supremum of $\lbrace x, y \rbrace$ in the order built from them are $x \wedge y$ and $x \vee y$, so the meet and join of that order are the operations started from. $\blacksquare$
+source:
+  path: lessons/groups/order/09-lattice.md
+  first: 218
+  last: 249
+cited_uses:
+- atom: grp.order.poset
+  citation: '[[grp.order.poset]] (the dual order), [[grp.order.supremum]] (uniqueness of the infimum).'
+- atom: grp.order.supremum
+  citation: '[[grp.order.poset]] (the dual order), [[grp.order.supremum]] (uniqueness of the infimum).'
+legacy_target: grp.order.lattice
+references:
+- grp.order.poset
+- grp.order.supremum
+annotations:
+  uses_note:
+  - '[[grp.order.poset]] (the dual order), [[grp.order.supremum]] (uniqueness of the infimum).'
+  packaging:
+  - Direct, law by law and axiom by axiom.

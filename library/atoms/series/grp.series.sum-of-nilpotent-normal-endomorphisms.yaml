@@ -1,0 +1,18 @@
+id: grp.series.sum-of-nilpotent-normal-endomorphisms
+kind: statement
+cluster: series
+status: draft
+body: |-
+  **Theorem (a sum of nilpotent normal endomorphisms is nilpotent).** Let $G$ be an indecomposable group that satisfies Max-n and Min-n. Let $f$ and $g$ be nilpotent normal endomorphisms of $G$ whose sum is defined. Then $f + g$ is nilpotent.
+
+  Read the other way, by the dichotomy of [[grp.series.indecomposable-normal-endomorphisms]]: if $f$ and $g$ are normal endomorphisms of $G$ and $f + g$ is defined and is an automorphism, then $f$ or $g$ is an automorphism. This is the form in which the theorem is used in [[grp.series.krull-remak-schmidt]], where projections add up to the identity.
+
+  The hypothesis that $G$ is indecomposable cannot be dropped ([[grp.series.false-sum-of-nilpotent-endomorphisms-is-nilpotent]]). A sum of two automorphisms can be nilpotent: on $C_2$ the sum $\mathrm{id} + \mathrm{id}$ is $x \mapsto x^2 = e$. A nilpotent normal endomorphism plus a normal automorphism is an automorphism (Exercise 13).
+source:
+  path: lessons/groups/series/12-fitting-lemma.md
+  first: 227
+  last: 233
+references:
+- grp.series.false-sum-of-nilpotent-endomorphisms-is-nilpotent
+- grp.series.indecomposable-normal-endomorphisms
+- grp.series.krull-remak-schmidt

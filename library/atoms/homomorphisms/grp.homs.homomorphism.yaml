@@ -1,0 +1,23 @@
+id: grp.homs.homomorphism
+kind: definition
+cluster: homomorphisms
+status: draft
+body: |-
+  **Definition (homomorphism, kernel, image).** A *homomorphism* from $G$ to $H$ is a map $f \colon G \to H$ such that
+
+  $$f(ab) = f(a)\, f(b) \qquad \text{for all } a, b \in G .$$
+
+  The product on the left is taken in $G$ and the product on the right in $H$. In additive notation the rule reads $f(a + b) = f(a) + f(b)$.
+
+  The *kernel* of $f$ is the set of elements sent to the identity of $H$, and the *image* of $f$ is the set of values:
+
+  $$\ker f = \lbrace a \in G : f(a) = e_H \rbrace , \qquad \operatorname{im} f = f(G) = \lbrace f(a) : a \in G \rbrace .$$
+
+  For a subset $S \subseteq G$ write $f(S) = \lbrace f(s) : s \in S \rbrace$. For $h \in H$, the *fibre* of $f$ over $h$ is the set $\lbrace a \in G : f(a) = h \rbrace$ of elements sent to $h$; it is non-empty exactly when $h \in \operatorname{im} f$.
+
+  *Notation.* $f(a)^k$ means $(f(a))^k$, and $f(a)^{-1}$ means the inverse of $f(a)$ in $H$. This library writes a map to the left of its argument and composes right to left: $(g \circ f)(a) = g(f(a))$. Some books write maps on the right, as $(a)f$ or $a^f$, and then the composite "first $f$, then $g$" is written $fg$; the mathematics is the same, but formulas must be read in the other order.
+source:
+  path: lessons/groups/homomorphisms/01-homomorphisms.md
+  first: 108
+  last: 122
+references: []

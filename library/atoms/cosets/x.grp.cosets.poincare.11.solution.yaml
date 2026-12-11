@@ -1,0 +1,39 @@
+id: x.grp.cosets.poincare.11.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  Put $D = A \cap B$. By [[grp.cosets.poincare]], $[G:D]$ is finite and $[G:D] \le [G:A][G:B]$. Note $A \cap B \cap C = D \cap C$.
+
+  (a) The bound is a case of [[grp.cosets.poincare-several-subgroups]]; here is a proof that uses only results about two subgroups at a time, because it is the one that leads to (b). By [[grp.cosets.index-of-intersection]], applied to $D$ and $C$, $[D : D \cap C] \le [G:C]$. By the tower law for $D \cap C \le D \le G$,
+
+  $$[G : D \cap C] = [G:D]\,[D : D \cap C] \le [G:A]\,[G:B]\,[G:C] .$$
+
+  (b) Write $x = [G:D]$, $X = [G:A][G:B]$, $y = [D : D \cap C]$ and $Y = [G:C]$: positive whole numbers with $x \le X$ and $y \le Y$, and the claim is that $xy = XY$ exactly when $x = X$ and $y = Y$. If both equalities hold, so does $xy = XY$. If $x < X$ then $xy < Xy \le XY$, since $y \ge 1$; if $y < Y$ then $xy < xY \le XY$, since $x \ge 1$. So $xy = XY$ if and only if $x = X$ and $y = Y$.
+
+  By [[grp.cosets.index-of-intersection-equality]], $x = X$ if and only if $AB = G$. By statement 2 of [[grp.cosets.index-of-intersection]], applied to $D$ and $C$ with $[G:C]$ finite, $y = Y$ if and only if $DC = G$. $\blacksquare$
+
+  The condition in (b) mentions $A$, $B$ and $C$ unequally, although the equality it characterises does not; Exercise 13 resolves this. Exercise 3 is an instance in which $AB = G$ and $(A \cap B)C \ne G$.
+source:
+  path: lessons/groups/cosets/05-poincare.md
+  first: 671
+  last: 697
+solves: x.grp.cosets.poincare.11
+techniques:
+- atom: tech.bound-the-index-of-an-intersection
+  citation: '[[tech.bound-the-index-of-an-intersection]], applied twice, to $A$ and $B$ and to $A \cap
+    B$ and $C$.'
+references:
+- grp.cosets.core
+- grp.cosets.index-of-intersection
+- grp.cosets.index-of-intersection-equality
+- grp.cosets.poincare
+- grp.cosets.poincare-several-subgroups
+- tech.bound-the-index-of-an-intersection
+annotations:
+  technique_note:
+  - '[[tech.bound-the-index-of-an-intersection]], applied twice, to $A$ and $B$ and to $A \cap B$ and
+    $C$.'
+  related_uses:
+  - '[[grp.cosets.poincare-several-subgroups]], Proof B, is the same induction for any number of subgroups;
+    [[grp.cosets.core]] bounds the index of an intersection of many conjugates.'

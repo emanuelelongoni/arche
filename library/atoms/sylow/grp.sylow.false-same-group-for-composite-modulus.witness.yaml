@@ -1,0 +1,16 @@
+id: grp.sylow.false-same-group-for-composite-modulus.witness
+kind: witness
+cluster: sylow
+status: draft
+body: |-
+  $m = 8$, $p = 2$, with $t = 3, 5, 7$. Each satisfies $t^2 \equiv 1 \pmod 8$, and each group has order $16$ with distinct normal forms $a^i b^j$ (Exercise 14). Count the elements of order $2$. The only one among the powers of $a$ is $a^4$. For the others, $(a^i b)^2 = a^i (b a^i b^{-1}) b^2 = a^{i(1+t)}$, which is $e$ exactly when $8$ divides $i(1 + t)$: for $t = 7$ all eight values of $i$, for $t = 3$ the four even ones, for $t = 5$ only $i = 0$ and $i = 4$. So the three groups have $9$, $5$ and $3$ elements of order $2$, and no two of them are isomorphic ([[tech.distinguish-by-an-invariant]]). No smaller modulus will do with exponent $2$: for $m < 8$ there is at most one $t \not\equiv 1$ with $t^2 \equiv 1$.
+
+  *Where the argument fails.* At the lemma [[grp.sylow.roots-of-one-mod-q]]. Modulo $8$ the solutions of $t^2 = 1$ are $1, 3, 5, 7$; they form a group of order $4$ in which every element squares to $1$, so it is not cyclic, and $3$ is not a power of $5$ or of $7$. The lemma needed $\mathbb{Z}/q$ to be a field.
+source:
+  path: lessons/groups/sylow/06-order-pq.md
+  first: 543
+  last: 551
+refutes: grp.sylow.false-same-group-for-composite-modulus
+references:
+- grp.sylow.roots-of-one-mod-q
+- tech.distinguish-by-an-invariant

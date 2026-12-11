@@ -1,0 +1,26 @@
+id: x.grp.linear.plane-isometries.07.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **Answer.** C, E, A, G, B, F. Line D does not belong.
+
+  C comes first, since it defines $a$ and $s$. E shows that $s$ is an isometry; A begins "That isometry $s$", so it follows E, and ends with $s \in O_2$; G begins from $s \in O_2$ and finishes existence. B begins uniqueness and ends with $a = b$, where F begins. Line D is false: an isometry need not be linear, and $f(0) = 0$ only when $f \in O_2$ ([[grp.linear.false-every-isometry-is-linear]]).
+source:
+  path: lessons/groups/linear/13-plane-isometries.md
+  first: 592
+  last: 615
+solves: x.grp.linear.plane-isometries.07
+techniques: []
+references:
+- grp.linear.affine-group
+- grp.linear.euclidean-group-decomposition.proof-translate-back-to-the-origin
+- grp.linear.false-every-isometry-is-linear
+- grp.linear.pgl2-sharply-three-transitive
+annotations:
+  technique_note:
+  - None from the registry. The lines follow [[grp.linear.euclidean-group-decomposition.proof-translate-back-to-the-origin]].
+  related_uses:
+  - The same two moves, translate back and then identify what fixes the origin, are made for affine maps
+    ([[grp.linear.affine-group]]) and for Möbius maps of the projective line ([[grp.linear.pgl2-sharply-three-transitive]]),
+    and in Exercise 15.

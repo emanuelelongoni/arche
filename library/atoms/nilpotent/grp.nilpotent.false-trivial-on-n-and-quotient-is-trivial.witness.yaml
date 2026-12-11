@@ -1,0 +1,16 @@
+id: grp.nilpotent.false-trivial-on-n-and-quotient-is-trivial.witness
+kind: witness
+cluster: nilpotent
+status: draft
+body: |-
+  Inversion on $C_4 = \langle x \rangle$, with $N = \lbrace e, x^2 \rbrace$: it fixes $x^2$, it induces the identity on $C_4/N$, which has order $2$, and it sends $x$ to $x^3 \ne x$ ([[grp.homs.aut-of-cyclic]]). Another: on $C_2 \times C_2$ the map $(u, v) \mapsto (u + v, v)$ with $N = C_2 \times 0$.
+
+  *Where the argument fails.* Fixing each coset setwise does not fix its elements: here $a(x) = x \cdot x^2$, and the displacement $x^2$ is a non-trivial element of $N$. Proof A of [[grp.nilpotent.stability-group-coprime]] shows that the displacement $z$ satisfies $z^m = e$ for the order $m$ of the automorphism; here $m = 2$ and $z = x^2$ has order $2$, so nothing forces $z = e$. The conclusion holds when the order is prime to $|G|$.
+source:
+  path: lessons/groups/nilpotent/08-stability-groups.md
+  first: 432
+  last: 440
+refutes: grp.nilpotent.false-trivial-on-n-and-quotient-is-trivial
+references:
+- grp.homs.aut-of-cyclic
+- grp.nilpotent.stability-group-coprime

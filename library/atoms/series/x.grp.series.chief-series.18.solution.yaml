@@ -1,0 +1,56 @@
+id: x.grp.series.chief-series.18.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  (a) *$V_4$.* $MN = V_4$, every subgroup is normal, and the minimal ones are $\langle a \rangle$, $\langle b \rangle$ and $\langle c \rangle$: three. *$S_3 \times C_3$.* $MN = A_3 \times C_3$ has four subgroups of order $3$; a minimal normal subgroup of $G$ inside $MN$ has order $3$ or $9$, and $MN$ itself is not minimal, so the candidates are these four. By Exercise 3(b) the only normal subgroups of $G$ of order $3$ are $M$ and $N$: two. *$C_6$.* $MN = C_6$, and the minimal subgroups are $M$ and $N$: two.
+
+  (b) In $V_4$ the two subgroups are both central of order $2$, so $M \cong_G N$. In $S_3 \times C_3$ they are isomorphic as groups and not $G$-isomorphic ([[grp.series.false-isomorphic-chief-factors-are-g-isomorphic]]); in $C_6$ they are not isomorphic at all. Guess: **there is a third minimal normal subgroup in $MN$ exactly when $M \cong_G N$.**
+
+  (c) and (d). By [[grp.series.minimal-normal-subgroups-commute]], $M \cap N = 1$ and elements of $M$ commute with elements of $N$; every element of $MN$ is $mn$ for exactly one pair $m \in M$, $n \in N$. Call a homomorphism $\psi : M \to N$ a *$G$-homomorphism* if $\psi(g m g^{-1}) = g \psi(m) g^{-1}$ for all $g \in G$, $m \in M$. For such $\psi$ put
+
+  $$D_\psi = \lbrace m\,\psi(m) : m \in M \rbrace .$$
+
+  *Claim 1: $D_\psi$ is a minimal normal subgroup of $G$, and $D_\psi \ne N$.* It is a subgroup: $(m \psi(m))(m' \psi(m')) = m m' \psi(m)\psi(m') = (mm')\psi(mm')$, using that $\psi(m) \in N$ commutes with $m' \in M$; and $(m\psi(m))^{-1} = \psi(m)^{-1} m^{-1} = m^{-1}\psi(m^{-1})$. It is normal: $g\, m\psi(m)\, g^{-1} = (g m g^{-1})\,\psi(g m g^{-1})$. The map $\pi : D_\psi \to M$, $m\psi(m) \mapsto m$, is a bijective homomorphism commuting with conjugation. If $X \trianglelefteq G$ and $1 \ne X \le D_\psi$, then $\pi(X)$ is a non-trivial normal subgroup of $G$ inside $M$, so $\pi(X) = M = \pi(D_\psi)$ and $X = D_\psi$. Finally $D_\psi \cap N = 1$, because $m\psi(m) \in N$ forces $m \in M \cap N = 1$; so $D_\psi \ne N$.
+
+  *Claim 2: every minimal normal subgroup $D \ne N$ of $G$ inside $MN$ is $D_\psi$ for exactly one $G$-homomorphism $\psi$.* By [[grp.series.minimal-normal-subgroups-commute]], $D \cap N = 1$. Let $\pi_M : MN \to M$ and $\pi_N : MN \to N$ be the maps $mn \mapsto m$ and $mn \mapsto n$. They are homomorphisms, because $M$ and $N$ commute elementwise, and they commute with conjugation, because $g\,mn\,g^{-1} = (g m g^{-1})(g n g^{-1})$ with the first factor in $M$ and the second in $N$. The restriction of $\pi_M$ to $D$ has kernel $D \cap N = 1$, and its image is a non-trivial normal subgroup of $G$ inside $M$, so it is $M$. So for each $m \in M$ there is exactly one $n = \psi(m) \in N$ with $mn \in D$, and $\psi = \pi_N \circ (\pi_M|_D)^{-1}$ is a $G$-homomorphism with $D = D_\psi$. Different $\psi$ give different sets $D_\psi$, since $D_\psi$ determines $\psi(m)$ as the only $n$ with $mn \in D_\psi$.
+
+  *Answer to (d).* By the two claims, the minimal normal subgroups of $G$ inside $MN$ are $N$ and the $D_\psi$, one for each $G$-homomorphism $\psi : M \to N$. So their number is
+
+  $$1 + \big|\lbrace G\text{-homomorphisms } M \to N \rbrace\big| .$$
+
+  The trivial homomorphism gives $D_\psi = M$.
+
+  *Answer to (c).* A third minimal normal subgroup is a $D_\psi$ with $\psi$ not trivial. The kernel of a $G$-homomorphism $\psi$ is a normal subgroup of $G$ inside $M$ and its image is a normal subgroup of $G$ inside $N$ (both are carried to themselves by conjugation, because $\psi$ commutes with it). If $\psi$ is not trivial, the kernel is not $M$, so it is $1$, and the image is not $1$, so it is $N$: $\psi$ is a $G$-isomorphism. Conversely a $G$-isomorphism is a non-trivial $G$-homomorphism. So a third minimal normal subgroup exists exactly when $M \cong_G N$.
+
+  Suppose $\psi : M \to N$ is a $G$-isomorphism. For $n \in N$ and $m \in M$, $n m n^{-1} = m$, so $\psi(m) = \psi(n m n^{-1}) = n \psi(m) n^{-1}$. As $\psi$ is surjective, every element of $N$ commutes with every $n \in N$: $N$ is abelian, and so is $M \cong N$.
+
+  *Checks against (a).* $V_4$: the $G$-homomorphisms $\langle a \rangle \to \langle b \rangle$ are the two homomorphisms, giving $1 + 2 = 3$. $S_3 \times C_3$ and $C_6$: only the trivial one, giving $2$. For $G = C_p \times C_p$ with $M$, $N$ the two factors, all $p$ homomorphisms $C_p \to C_p$ are $G$-homomorphisms, giving the $p + 1$ subgroups of order $p$.
+
+  *What else a reader might find.* In a finite group the $G$-homomorphisms $M \to M$ of an abelian minimal normal subgroup form a finite field under pointwise multiplication and composition (this is not proved here), so when $M \cong_G N$ the count in (d) is $1 + q$ for a power $q$ of the prime $p$ with $|M| = p^k$.
+source:
+  path: lessons/groups/series/09-chief-series.md
+  first: 964
+  last: 1006
+solves: x.grp.series.chief-series.18
+techniques:
+- atom: tech.project-onto-a-factor
+  citation: '[[tech.project-onto-a-factor]]: a normal subgroup of $M \times N$ meeting $N$ only in $e$
+    is the graph of a map from its projection to $M$ into $N$.'
+references:
+- grp.products.goursat
+- grp.series.false-isomorphic-chief-factors-are-g-isomorphic
+- grp.series.krull-remak-schmidt
+- grp.series.minimal-normal-subgroups-commute
+- tech.project-onto-a-factor
+- x.grp.series.minimal-normal-subgroups.15
+- x.grp.series.minimal-normal-subgroups.16
+annotations:
+  technique_note:
+  - '[[tech.project-onto-a-factor]]: a normal subgroup of $M \times N$ meeting $N$ only in $e$ is the
+    graph of a map from its projection to $M$ into $N$.'
+  related_uses:
+  - '[[x.grp.series.minimal-normal-subgroups.15]] and [[x.grp.series.minimal-normal-subgroups.16]]; subgroups
+    of a direct product described by their projections and intersections, [[grp.products.goursat]]; the
+    non-uniqueness of direct decompositions in [[grp.series.krull-remak-schmidt]] comes from the same
+    graphs.'

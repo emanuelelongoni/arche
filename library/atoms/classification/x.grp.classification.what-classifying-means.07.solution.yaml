@@ -1,0 +1,38 @@
+id: x.grp.classification.what-classifying-means.07.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  (a) *Order.* Both are countably infinite: $\mathbb{Q}$ is countable, and so is the set of pairs of elements of a countable set. *Abelian.* Both are. *Order statistics.* In each, $0$ has order $1$; if $n x = 0$ with $n \ge 1$ then $x = 0$, because this holds in $\mathbb{Q}$ and so in each coordinate; so every other element has infinite order. So each group has one element of order $1$, countably many of order $\infty$, and none of any other order. *Subgroups of order $n$.* A finite subgroup consists of elements of finite order, so the only finite subgroup is $\lbrace 0 \rbrace$: one subgroup of order $1$ and none of any other finite order. *Centre.* Each group is abelian, so its centre is the whole group, countably infinite.
+
+  (b) Call a group *locally cyclic* if any two of its elements lie in a common cyclic subgroup. This is an isomorphism invariant: if $\varphi : G \to H$ is an isomorphism and $x, y \in H$, write $x = \varphi(a)$ and $y = \varphi(b)$; if $a, b \in \langle g \rangle$ then $x, y \in \langle \varphi(g) \rangle$. The converse uses $\varphi^{-1}$.
+
+  $\mathbb{Q}$ is locally cyclic: two elements $a/n$ and $b/n$, written over a common denominator $n \ge 1$, are both multiples of $1/n$.
+
+  $\mathbb{Q} \times \mathbb{Q}$ is not: suppose $(1, 0)$ and $(0, 1)$ both lay in $\langle (a, b) \rangle$, say $(1, 0) = m(a, b)$ and $(0, 1) = k(a, b)$ with integers $m, k$. From the first, $m \ne 0$ and $mb = 0$, so $b = 0$; from the second, $k \ne 0$ and $ka = 0$, so $a = 0$. Then $(1, 0) = m(0, 0) = (0, 0)$, which is false.
+
+  So $\mathbb{Q} \not\cong \mathbb{Q} \times \mathbb{Q}$. $\blacksquare$
+
+  The moral: the counting invariants are designed for finite groups, and on infinite groups they can all agree on groups that differ. An invariant built from how elements sit together, as here, is needed. Another proof: any homomorphism between these groups commutes with multiplication by rationals, so it is a linear map of vector spaces over $\mathbb{Q}$, and the spaces have dimensions $1$ and $2$.
+source:
+  path: lessons/groups/classification/01-what-classifying-means.md
+  first: 463
+  last: 489
+solves: x.grp.classification.what-classifying-means.07
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.test-against-infinite-groups]], [[tech.distinguish-by-an-invariant]].'
+- atom: tech.test-against-infinite-groups
+  citation: '[[tech.test-against-infinite-groups]], [[tech.distinguish-by-an-invariant]].'
+references:
+- grp.products.cancellation
+- grp.zoo.q-and-q-mod-z
+- tech.distinguish-by-an-invariant
+- tech.test-against-infinite-groups
+annotations:
+  technique_note:
+  - '[[tech.test-against-infinite-groups]], [[tech.distinguish-by-an-invariant]].'
+  related_uses:
+  - Testing statements on $\mathbb{Z}$, $\mathbb{Q}$ and their relatives is how the hypothesis "finite"
+    is shown to be needed in [[grp.products.cancellation]]; the groups are in [[grp.zoo.q-and-q-mod-z]].
+    Locally cyclic groups reappear among the subgroups of $\mathbb{Q}/\mathbb{Z}$.

@@ -1,0 +1,28 @@
+id: x.grp.permutations.cycles.10.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answer.** (ii).
+
+  (ii) is correct, and needs both of its halves. The disjointness gives that the other factors do nothing to $z$. The right-to-left convention gives that $d_1$, the leftmost factor, acts last, so nothing acts after it. (If $d_1$ were not the leftmost factor, one would also need that the factors to its left fix $d_1(z)$, which holds because $d_1(z) \in D$; this is how Proof A of [[grp.permutations.cycle-decomposition]] treats a factor in any position.)
+
+  (i) does not follow: that $\sigma$ moves $z$ says nothing about where it sends $z$. (iii) uses the other convention: in $d_1 d_2 \cdots d_s$ the factor $d_1$ acts last, not first. Its conclusion is true, but the reason given reads the word left to right, which computes $d_s \cdots d_2 d_1$; that equals $\sigma$ only because disjoint cycles commute, a fact the candidate does not invoke. (iv) never says why $z$ lies outside the supports of $d_2, \dots, d_s$; the hypothesis that makes this true, disjointness, is not used, and without it the step fails (for $(1\,2)(2\,3)$ and $z = 2$, the factor $(2\,3)$ moves $z$).
+
+  Step (3) uses that the orbit of $z$ is the set of $\sigma^k(z)$ with $k \ge 0$ when the orbit is finite, by Part 2 of [[grp.permutations.orbits-of-a-permutation]].
+source:
+  path: lessons/groups/permutations/01-cycles.md
+  first: 709
+  last: 741
+solves: x.grp.permutations.cycles.10
+techniques: []
+references:
+- grp.permutations.cycle-decomposition
+- grp.permutations.disjoint-permutations-commute
+- grp.permutations.orbits-of-a-permutation
+annotations:
+  technique_note:
+  - None from the registry. The step evaluates a product at a point, using disjointness.
+  related_uses:
+  - The same evaluation is the first case of Proof A of [[grp.permutations.disjoint-permutations-commute]],
+    and is used for every factor in Proof A of [[grp.permutations.cycle-decomposition]].

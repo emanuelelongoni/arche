@@ -1,0 +1,302 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.actions.actions-on-cosets",
+    "title": "The action on cosets, equivariant maps and the classification of transitive actions",
+    "cluster": "grp.actions",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.actions.action",
+        "reason": "Every proof that a rule is an action checks the two axioms; Exercise 16 checks them for a twisted action."
+      },
+      {
+        "id": "grp.actions.permutation-representation",
+        "reason": "Part 2 of the theorem on the action on cosets reads the action as a homomorphism to the symmetric group of the set of cosets, and part 5 identifies the kernel of that homomorphism."
+      },
+      {
+        "id": "grp.actions.orbit-stabiliser",
+        "reason": "Part 4 of the proof on equivariant maps, Proof B of the factorisation through a transitive subgroup, part 2 of the proof on double cosets, the opening of the cube example and Exercise 12(c) use that an orbit has as many points as the index of a point stabiliser, for G or for a subgroup acting by restriction; Exercises 11 and 14 use that orbit sizes divide the order of the group. Proof A of the theorem that every transitive action is a coset action rebuilds the bijection of the coset proof of the orbit–stabiliser theorem from the lemma on transporters and does not cite the theorem."
+      },
+      {
+        "id": "grp.actions.transporter-is-coset",
+        "reason": "Proof A of the theorem that every transitive action is a coset action uses that the elements carrying x to g.x form the coset gG_x, to show that the map is well defined and injective."
+      },
+      {
+        "id": "grp.actions.stabilisers-conjugate",
+        "reason": "Proof B of the theorem that every transitive action is a coset action compares the stabiliser g G_x g^{-1} of g.x with that of the coset gG_x; part 2 of Proof A of the theorem on isomorphic coset spaces, the automorphisms paragraph of the cube example, Exercise 10(d) and Step 4 of Exercise 19 also use that the stabilisers along an orbit are conjugate."
+      },
+      {
+        "id": "grp.actions.kernel-is-intersection-of-stabilisers",
+        "reason": "Proof A of the theorem on the action on cosets finds the kernel as the intersection of the stabilisers of the cosets."
+      },
+      {
+        "id": "grp.actions.orbits-partition",
+        "reason": "Part 3 of the proof of the theorem on the orbits of a subgroup on a coset space adds up the sizes of the orbits of H, which partition G/K."
+      },
+      {
+        "id": "grp.actions.transitive-action",
+        "reason": "The classification is a statement about transitive actions, and the three equivalent forms of transitivity are used throughout."
+      },
+      {
+        "id": "grp.actions.decomposition-into-transitive-actions",
+        "reason": "The proof of the decomposition of an action into coset spaces starts from the decomposition of an action into its orbits."
+      },
+      {
+        "id": "grp.actions.action-on-subsets",
+        "reason": "Proof B of the theorem on the action on cosets obtains the action as the restriction of the action of G on its subsets by left translation."
+      },
+      {
+        "id": "grp.cosets.coset",
+        "reason": "Every well-definedness check uses that aH = bH exactly when b^{-1}a lies in H, and the coset space G/H is the set of left cosets, which partition G."
+      },
+      {
+        "id": "grp.cosets.lagrange",
+        "reason": "Proof B of the factorisation through a transitive subgroup and part 3 of the proof on double cosets count cosets with Lagrange's theorem; the cube example uses it to rule out maps from vertices to faces, and Exercises 4 and 11 use it to list the possible orders of subgroups."
+      },
+      {
+        "id": "grp.cosets.index-two-normal",
+        "reason": "Exercise 1 uses that the subgroups of index 2 of Q_8 are normal, and Exercise 4 that the subgroups of order 4 of D_4 are normal."
+      },
+      {
+        "id": "grp.cosets.core",
+        "reason": "Part 5 of the theorem on the action on cosets identifies the kernel with the core of H, which is the largest normal subgroup of G contained in H."
+      },
+      {
+        "id": "grp.cosets.normaliser",
+        "reason": "The theorem on automorphisms of a coset space identifies them with the quotient of the normaliser N_G(H) by H."
+      },
+      {
+        "id": "grp.cosets.normal-subgroup",
+        "reason": "The theorem on right cosets shows that left multiplication on right cosets is well defined exactly when H is normal; Exercise 1 uses that every subgroup of Q_8 is normal."
+      },
+      {
+        "id": "grp.cosets.index-multiplicative",
+        "reason": "Part 4 of the proposition on equivariant maps writes the index of a stabiliser as a product of two indices."
+      },
+      {
+        "id": "grp.cosets.product-formula",
+        "reason": "Proof B of the factorisation through a transitive subgroup counts HG_x with the product formula; Exercise 14 uses it again."
+      },
+      {
+        "id": "grp.cosets.double-coset",
+        "reason": "The theorem on the orbits of a subgroup on a coset space identifies these orbits with double cosets."
+      },
+      {
+        "id": "grp.foundations.subgroups-of-cyclic",
+        "reason": "Step 1 of the solution of Exercise 19 uses that every subgroup of a cyclic group is cyclic."
+      },
+      {
+        "id": "grp.homs.first-isomorphism",
+        "reason": "The proof of the theorem on automorphisms of a coset space passes from a surjective homomorphism with kernel H to an isomorphism with N_G(H)/H."
+      },
+      {
+        "id": "grp.homs.kernel-normal",
+        "reason": "Proof C of the theorem on the action on cosets uses that the kernel of a homomorphism is normal."
+      },
+      {
+        "id": "grp.homs.inner-automorphisms",
+        "reason": "Exercise 16 twists an action by an inner automorphism."
+      },
+      {
+        "id": "grp.permutations.a4-no-subgroup-of-order-6",
+        "reason": "The false statement on transitive actions of every size uses that A_4 has no subgroup of order 6."
+      },
+      {
+        "id": "grp.zoo.s3",
+        "reason": "Case 1 of the opening pair and most witnesses compute in S_3."
+      },
+      {
+        "id": "grp.zoo.dn",
+        "reason": "Case 2 of the opening pair and Exercises 4, 9 and 10 compute in D_4 with the relation s r s^{-1} = r^{-1}; Exercise 4 derives the list of subgroups of D_4 from that relation."
+      },
+      {
+        "id": "grp.zoo.v4",
+        "reason": "Two false statements and Exercise 16 use the three subgroups of order 2 of the Klein four-group."
+      },
+      {
+        "id": "grp.zoo.q8",
+        "reason": "Exercises 1 and 9 use the six subgroups of the quaternion group."
+      },
+      {
+        "id": "grp.zoo.s4",
+        "reason": "Exercise 14 uses that S_4 has exactly three subgroups of order 8 and only one, A_4, of order 12; its solution finds the subgroups of order 4 itself."
+      }
+    ],
+    "techniques": [
+      "tech.act-on-cosets",
+      "tech.check-well-definedness",
+      "tech.turn-coset-equality-into-membership",
+      "tech.combine-all-conjugates",
+      "tech.show-normal-as-a-kernel",
+      "tech.interpret-the-fixed-points",
+      "tech.restrict-the-action-to-a-subgroup",
+      "tech.frattini-argument",
+      "tech.transport-structure-along-an-isomorphism",
+      "tech.fibres-are-cosets",
+      "tech.compare-sizes-to-force-equality",
+      "tech.separate-existence-completeness-distinctness",
+      "tech.search-the-small-groups-first",
+      "tech.tabulate-and-guess"
+    ],
+    "connections": [
+      {
+        "from": "grp.actions.coset-action",
+        "rel": "uses",
+        "to": "grp.cosets.core",
+        "reason": "The kernel of the action of G on G/H is the intersection of the stabilisers aHa^{-1}, which is the core of H; the cosets cluster proves separately that the core is the largest normal subgroup of G inside H."
+      },
+      {
+        "from": "grp.actions.n-factorial",
+        "rel": "uses",
+        "to": "grp.actions.coset-action",
+        "reason": "The n! theorem applies the first isomorphism theorem to the homomorphism from G to the symmetric group of G/H, whose kernel is the core of H by part 5."
+      },
+      {
+        "from": "grp.actions.coset-action",
+        "rel": "generalises",
+        "to": "grp.permutations.cayley",
+        "reason": "For H the trivial subgroup, G/H is the set G and the core is trivial, so the action is a faithful action of G on itself, which is Cayley's theorem."
+      },
+      {
+        "from": "grp.actions.transitive-is-coset-action",
+        "rel": "uses",
+        "to": "grp.actions.orbit-stabiliser",
+        "reason": "The isomorphism from G/G_x to X is the bijection of the coset proof of the orbit–stabiliser theorem, and the new content is only that it respects the action."
+      },
+      {
+        "from": "grp.actions.coset-actions-isomorphic-iff-conjugate",
+        "rel": "uses",
+        "to": "grp.actions.stabilisers-conjugate",
+        "reason": "The stabilisers of the points of G/H are the conjugates of H, and an isomorphism of actions keeps stabilisers, so isomorphic coset spaces have conjugate subgroups."
+      },
+      {
+        "from": "grp.actions.orbits-on-cosets-are-double-cosets",
+        "rel": "equivalent-to",
+        "to": "grp.cosets.double-coset-size",
+        "reason": "By orbit–stabiliser the orbit of gK under H has as many points as there are cosets of H ∩ gKg^{-1} in H, and the union of the cosets in it is the double coset HgK, so the formula for the size of a double coset is this orbit count multiplied by |K|."
+      },
+      {
+        "from": "grp.actions.transitive-subgroup-factorisation",
+        "rel": "generalises",
+        "to": "grp.sylow.frattini-argument",
+        "reason": "In the Frattini argument a normal subgroup N acts transitively by conjugation on its Sylow p-subgroups, which G permutes; the factorisation gives G = N G_P with G_P = N_G(P)."
+      },
+      {
+        "from": "grp.actions.automorphisms-of-a-coset-space",
+        "rel": "same-idea-as",
+        "to": "grp.actions.cosets-fixed-by-a-subgroup",
+        "reason": "An automorphism of G/H is determined by the coset bH to which it sends H, and that coset must be fixed by H; when H is finite (or of finite index) the cosets fixed by H are exactly the cosets of H inside N_G(H), so both results count [N_G(H):H]. For infinite H of infinite index a coset fixed by H can lie outside N_G(H), and the automorphism theorem gets b in N_G(H) from injectivity instead."
+      },
+      {
+        "from": "grp.actions.decomposition-into-orbits",
+        "rel": "uses",
+        "to": "grp.actions.decomposition-into-transitive-actions",
+        "reason": "The decomposition into orbits is proved first for any action; this lesson replaces each orbit by a coset space and adds that the types of the orbits determine the action."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/actions_on_cosets.py"
+      ],
+      "attack": {
+        "date": "2026-12-05",
+        "objections": 21,
+        "open": 0,
+        "note": "two rounds: round 1 read the whole lesson (1 error, 2 gaps, 4 unclear, 9 nits); round 2, a fresh attacker, examined the 15 units changed in round 1, the front matter and the Check record (1 unclear, 4 nits); the round-1 error was in a remark after the proof on automorphisms of a coset space and in a front-matter connection, not in a statement, proof, answer or witness; all 21 accepted and fixed; units used from the later lesson 07 are argued directly instead of assumed; the round-2 changes to 5 units (grp.actions.pair-cosets-of-s3-and-d4, grp.actions.coset-action.proof-orbit-of-the-translation-action, grp.actions.transitive-is-coset-action.proof-maps-out-of-cosets-are-fixed-points, x.grp.actions.actions-on-cosets.04, x.grp.actions.actions-on-cosets.08), to three reasons in the front matter and to the Check record are not re-examined"
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 107,
+      "last": 117,
+      "text": "# The action on cosets, equivariant maps and the classification of transitive actions\n\nThroughout, $G$ is a group with identity $e$ and $H$, $K$ are subgroups of $G$. The set of left cosets of $H$ is written $G/H$; it is only a set, and a group only when $H$ is normal. The set of right cosets is written $H \\backslash G$. Recall that $aH = bH$ exactly when $b^{-1}a \\in H$, and $Ha = Hb$ exactly when $ab^{-1} \\in H$ ([[grp.cosets.coset]]). The *core* of $H$ is\n\n$$\\operatorname{core}_G(H) = \\bigcap_{a \\in G} aHa^{-1} ,$$\n\nthe largest normal subgroup of $G$ contained in $H$ ([[grp.cosets.core]]). For an action of $G$ on a set $X$ and a subgroup $L \\le G$, write $X^L = \\lbrace x \\in X : \\ell \\cdot x = x \\text{ for every } \\ell \\in L \\rbrace$ for the set of points fixed by every element of $L$. In $D_4$, the group of symmetries of a square with corners $1, 2, 3, 4$ in order round the square, $r = (1\\,2\\,3\\,4)$ is the quarter turn and $s = (2\\,4)$ is the reflection in the diagonal through corners $1$ and $3$, so that $srs^{-1} = r^{-1}$ ([[grp.zoo.dn]]). Permutations compose right to left.\n\n## Two cases first"
+    },
+    {
+      "first": 154,
+      "last": 155,
+      "text": "## Statements"
+    },
+    {
+      "first": 246,
+      "last": 247,
+      "text": "## Proofs"
+    },
+    {
+      "first": 478,
+      "last": 479,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 587,
+      "last": 588,
+      "text": "## Exercises"
+    },
+    {
+      "first": 1059,
+      "last": 1139,
+      "text": "## Techniques in this lesson\n\n**[[tech.act-on-cosets]]: let $G$ act on the cosets of a subgroup; the kernel is the core, and every transitive action is of this kind.** It is the subject of the lesson: [[grp.actions.coset-action]] sets it up and [[grp.actions.transitive-is-coset-action]] shows that nothing is lost by using it. Used in Exercise 4 to list the transitive actions of $D_4$. Where else: [[grp.actions.n-factorial]]; [[grp.actions.smallest-prime-index]]; [[grp.permutations.cayley]] (the case $H = \\lbrace e \\rbrace$).\n\n**[[tech.check-well-definedness]]: when a rule is defined through a representative, take two representatives and compare.** Used in Proof A of [[grp.actions.coset-action]], Proof A of [[grp.actions.right-cosets-need-the-inverse]] (and its failure for $Hga$), Proof A of [[grp.actions.coset-actions-isomorphic-iff-conjugate]], part 1 of the proof of [[grp.actions.maps-between-coset-spaces]], and in Exercises 3 and 8. Proof B of [[grp.actions.coset-action]] shows a way round it: define the rule on sets, where no choice is made. Where else: [[grp.cosets.quotient-group]]; [[grp.actions.quotient-acts-faithfully.proof-let-the-quotient-act]].\n\n**[[tech.turn-coset-equality-into-membership]]: rewrite $aH = bH$ as $b^{-1}a \\in H$.** Every computation of a stabiliser in this lesson does it: $gaH = aH$ becomes $a^{-1}ga \\in H$. Used in Exercise 3. Where else: [[grp.actions.transporter-is-coset]]; [[grp.cosets.coset]].\n\n**[[tech.combine-all-conjugates]]: intersect all the conjugates of a subgroup to get a normal one.** The kernel of the coset action is that intersection (part 5 of [[grp.actions.coset-action]]); used in Exercise 4 to find which actions of $D_4$ are faithful. Where else: [[grp.cosets.core]]; [[grp.actions.n-factorial]].\n\n**[[tech.show-normal-as-a-kernel]]: prove a subgroup normal by exhibiting a homomorphism of which it is the kernel.** Used in Proof C of [[grp.actions.coset-action]], where the kernel of $\\mu$ is normal before anything is known about it. Where else: [[grp.homs.kernel-normal]]; [[grp.permutations.alternating-group]].\n\n**[[tech.interpret-the-fixed-points]]: say what a fixed point means in the group.** A coset $aK$ fixed by $H$ means $a^{-1}Ha \\le K$, and that is what an equivariant map out of $G/H$ needs ([[grp.actions.maps-between-coset-spaces]]); the same reading gives the automorphisms ([[grp.actions.automorphisms-of-a-coset-space]]). Used in Exercise 18, where the table of fixed points is read as a table of inclusions. Where else: [[grp.actions.cosets-fixed-by-a-subgroup]]; [[grp.actions.p-subgroup-normaliser-congruence]].\n\n**[[tech.restrict-the-action-to-a-subgroup]]: let only a subgroup act.** The orbits of $H$ on $G/K$ are the double cosets ([[grp.actions.orbits-on-cosets-are-double-cosets]]), and a subgroup is transitive when it factorises $G$ ([[grp.actions.transitive-subgroup-factorisation]]). Used in Exercises 7, 14 and 17. Where else: [[grp.actions.smallest-prime-index.proof-orbits-of-h-on-cosets-are-points]]; [[grp.sylow.conjugacy]].\n\n**[[tech.frattini-argument]]: when a subgroup is transitive, correct any element of $G$ by a stabiliser element, which gives $G = HG_x$.** It is Proof A of [[grp.actions.transitive-subgroup-factorisation]]. Used in Exercises 12 and 14, where a factorisation is turned into transitivity and back. Where else: [[grp.sylow.frattini-argument]]; [[x.grp.actions.transitive-and-regular.16]].\n\n**[[tech.transport-structure-along-an-isomorphism]]: carry a structure across a bijection instead of building it again.** Used in Proof B of [[grp.actions.right-cosets-need-the-inverse]], where the action on right cosets is the action on left cosets carried along inversion, and in Exercise 16, where an action is twisted by an automorphism of $G$. Where else: [[grp.homs.inner-automorphisms]]; [[grp.actions.stabilisers-conjugate]].\n\n**[[tech.fibres-are-cosets]]: show that the fibres of a map are translates of one another, so all have one size.** Used in Exercise 13, where the fibres of an equivariant map between coset spaces are the cosets of $H$ in a conjugate of $K$. Where else: [[grp.actions.orbit-stabiliser.proof-count-fibres]]; [[grp.homs.first-isomorphism]].\n\n**[[tech.compare-sizes-to-force-equality]]: prove an inclusion and let a count give equality.** Used in Proof B of [[grp.actions.transitive-subgroup-factorisation]], where $H \\cdot x \\subseteq G \\cdot x$ is an equality exactly when $|HG_x| = |G|$. Where else: [[x.grp.actions.subgroups-and-subsets.01]]; [[grp.cosets.index-two-normal]].\n\n**[[tech.separate-existence-completeness-distinctness]]: split a classification into a list, a proof that every case is on the list, and a proof that no two are the same.** [[grp.actions.coset-actions-isomorphic-iff-conjugate]], part 3, is such a classification of transitive actions, and [[grp.actions.decomposition-into-orbits]] extends it to all actions. Used in Exercises 11 and 15. Where else: [[grp.actions.eg-transitive-actions-of-s3]]; [[grp.abelian.finite-structure]].\n\n**[[tech.search-the-small-groups-first]]: test a statement on $S_3$, $D_4$, $Q_8$ and the other small groups.** Used in Exercises 2 and 9. Every witness of a false statement in this lesson comes from $C_2$, $V_4$, $S_3$, $D_4$, $A_4$ or $S_4$. Where else: [[grp.zoo.counterexamples]]; [[x.grp.actions.subgroups-and-subsets.03]].\n\n**[[tech.tabulate-and-guess]]: compute a quantity for all small cases, tabulate, and look for the pattern.** Used in Exercise 18, where the table of fixed points turns out triangular. Where else: [[x.grp.actions.subgroups-and-subsets.16]].\n\nExercises 1, 5, 6, 10 and 19 use none of these techniques; each says so in its solution, with what it does instead.\n\n## Connections\n\n- **What the results use.** The action on cosets uses only the criterion for two cosets to be equal ([[grp.cosets.coset]]) and the general facts about an action from the earlier lessons: the kernel is the intersection of the stabilisers ([[grp.actions.kernel-is-intersection-of-stabilisers]]), and stabilisers along an orbit are conjugate ([[grp.actions.stabilisers-conjugate]]). The identification of the kernel with the largest normal subgroup inside $H$ is [[grp.cosets.core]]. The theorem that every transitive action is a coset action is the coset proof of the orbit–stabiliser theorem ([[grp.actions.orbit-stabiliser]]) with equivariance added. The automorphisms of $G/H$ are counted by the normaliser ([[grp.cosets.normaliser]]), and the orbits of a subgroup on $G/K$ are the double cosets of [[grp.cosets.double-coset]], with the size formula [[grp.cosets.double-coset-size]].\n- **What uses them.** The $n!$ theorem ([[grp.actions.n-factorial]]) and everything in [[lesson.grp.actions.n-factorial]] start from part 5 of [[grp.actions.coset-action]]. The fixed-point congruence for groups of prime power order, applied to a subgroup acting on its own cosets, counts the fixed cosets as in [[grp.actions.maps-between-coset-spaces]] ([[grp.actions.p-subgroup-normaliser-congruence]]). The Frattini argument ([[grp.sylow.frattini-argument]]) is [[grp.actions.transitive-subgroup-factorisation]] for a normal subgroup acting on its Sylow subgroups. The projective linear groups start from the action of $GL_2$ on lines as a coset space ([[grp.actions.eg-lines-in-the-plane]], [[grp.linear.projective-groups]]).\n- **What they generalise and specialise.** For $H = \\lbrace e \\rbrace$ the coset action is the action of $G$ on itself, which is Cayley's theorem ([[grp.permutations.cayley]]); for $H$ normal it is the action of the group $G/H$ on itself, pulled back along $G \\to G/H$. A conjugacy class is a coset space of a centraliser ([[grp.actions.eg-conjugacy-class-as-coset-space]]), and the set of conjugates of a subgroup is a coset space of its normaliser ([[grp.actions.number-of-conjugates]]). [[grp.actions.decomposition-into-orbits]] refines [[grp.actions.decomposition-into-transitive-actions]] by naming each piece.\n- **What they are easily confused with.** The kernel of the coset action is the core of $H$, not $H$; left multiplication does not act on right cosets; isomorphic subgroups do not give isomorphic actions, conjugate ones do; an isomorphism of actions need not be unique; equal fixed-point counts for every element do not make actions isomorphic, although counts for every subgroup do (Exercise 18); there need be no equivariant map between two transitive actions; a group need not act transitively on $d$ points for each divisor $d$ of its order; and a subgroup can be large without being transitive. Each is a false statement above with a witness.\n- **Outside group theory.** The classification of transitive actions by conjugacy classes of subgroups has the same shape as the classification of connected covering spaces of a space by conjugacy classes of subgroups of its fundamental group; no link was checked in detail for this lesson, and none is recorded in the front matter.\n\n## Check record\n\n**Round 1.** On 5 December 2026 one attacker, given only this file, read every unit, re-derived the proofs and solutions, and recomputed with its own script the subgroups, classes, cores and normalisers of $D_4$ and $S_3$ used in Exercises 4, 9 and 10, the answer to Exercise 14, the intersections of Exercise 12(c), the product set of the false statement on large subgroups, the table of Exercise 18, the claims about the cube and the lines in $GL_2(\\mathbb{F}_p)$ for $p = 2, 3, 5$. All of its numbers agreed with the lesson, and it found the witnesses of all eight false statements correct. It raised 16 objections: 1 error, 2 gaps, 4 unclear, 9 nits. No proof, stated answer or witness was found wrong; the error is in a remark after a proof and in the matching front-matter connection. Each objection was checked again by the writer (the counterexample of objection 1 and the new claims are asserted by the script) and all 16 were accepted and fixed. None is open and no unit is disputed.\n\n**The objections of round 1, and what was done about each.**\n\n1. [[grp.actions.automorphisms-of-a-coset-space.proof-right-multiplication-by-the-normaliser]] (the remark after the proof) and the front-matter connection to [[grp.actions.cosets-fixed-by-a-subgroup]], error. The remark said that the cosets $bH$ fixed by $H$ are the cosets of $H$ in $N_G(H)$, and read as a general claim. A coset $bH$ is fixed by $H$ exactly when $b^{-1}Hb \\le H$, which for infinite $H$ of infinite index is weaker than $b \\in N_G(H)$. Checked with the attacker's witness: in the group of maps $x \\mapsto 2^k x + c$ of $\\mathbb{Z}[1/2]$, with $H$ the integer translations and $b(x) = x/2$, $b^{-1}t_n b = t_{2n}$, so $bH$ is fixed by $H$ and $b \\notin N_G(H)$. Fixed: the remark now separates equivariant maps $G/H \\to G/H$ (the $b$ with $b^{-1}Hb \\le H$) from automorphisms ($b \\in N_G(H)$), says that the two agree when $H$ is finite or of finite index and why, gives the witness, and shows that $gH \\mapsto gbH$ is then not injective ($t_{1/2}H$ and $H$ have the same image). The theorem and its proof were right and are unchanged; the proof gets $b \\in N_G(H)$ from injectivity. The connection is now `same-idea-as`, with \"is determined by\" in place of the garbled \"is fixed by\", and says when the fixed cosets are the cosets in $N_G(H)$. The other units that cite fixed cosets (Exercises 10 and 18, [[grp.actions.false-isomorphism-of-actions-is-unique]]) are about finite groups and needed no change. The script asserts the witness on a window of the group.\n2. Front matter `assumes`, gap. Several results were used without being proved or assumed. Fixed: [[grp.cosets.lagrange]], [[grp.actions.orbits-partition]], [[grp.cosets.index-two-normal]] and [[grp.foundations.subgroups-of-cyclic]] are now in `assumes`, each with a reason. [[grp.actions.number-of-conjugates]] and [[grp.actions.cosets-fixed-by-a-subgroup]] belong to `07-subgroups-and-subsets.md`, which comes after this lesson on the cluster's route, so they were not added to `assumes`; instead the units that used them now argue directly. The cube example finds $N_G(V)$ as the stabiliser of the diagonal through $v$, from $aVa^{-1} = G_{av}$. Exercise 10(b) finds the normaliser of $\\langle (1\\,2) \\rangle$ from $a(1\\,2)a^{-1} = (a(1)\\,a(2))$, and 10(d) the normaliser of $\\langle s \\rangle$ from the stabilisers of the corners. Exercise 18(b) gets the diagonal entries from part 3 of [[grp.actions.maps-between-coset-spaces]] and a comparison of orders. Each still names the later unit as a cross-reference. The exercise of a later lesson in Proof B of [[grp.actions.coset-action]] is now marked as an aside that the proof does not rely on. In Exercise 4 the citation of the zoo unit for $D_4$ was dropped and the list of ten subgroups is now derived in the solution from Lagrange's theorem and $sr^j = r^{-j}s$; the reason for [[grp.zoo.dn]] says so. The citation of [[grp.actions.eg-reflection-subgroups-of-dihedral]] there is now marked as a cross-reference to a later lesson, since the solution derives the fact itself.\n3. [[grp.actions.transitive-is-coset-action.proof-maps-out-of-cosets-are-fixed-points]] (the paragraph comparing the two proofs), unclear. It said the injectivity step of Proof B also proves the theorem on isomorphic coset spaces and the theorem on automorphisms; those proofs use the converse comparison (an injective equivariant map keeps stabilisers). Fixed: the paragraph now states the step of Proof B and says that the converse comparison is what proves the \"only if\" half of [[grp.actions.coset-actions-isomorphic-iff-conjugate]] and the surjectivity in [[grp.actions.automorphisms-of-a-coset-space]].\n4. [[x.grp.actions.actions-on-cosets.08]], unclear. The rule-marked answer accepted only the order \"only if, then if\", though the other order of the two blocks is an equally good proof; and the solution did not say that line X fails for finite groups too. Fixed: both block orders are now accepted and stated. Lines C, G and H were reworded so that each refers to the line before it (\"These two stabilisers\", \"As $f$ is well defined\", \"the equivariant map $f$\"), which forces the order inside each block, and the solution says so. The solution now adds that equal order does not give isomorphic subgroups: $\\langle r \\rangle$ and $\\lbrace e, r^2, s, r^2 s \\rbrace$ in $D_4$.\n5. [[grp.actions.coset-action.proof-kernel-is-largest-normal-subgroup-inside]] (the paragraph comparing the proofs), unclear. The sentence on how Proof C generalises mixed \"any action\" with \"a transitive action\", and a normal subgroup fixing one point of a non-transitive action need not lie in the kernel. Fixed: the paragraph now states the two facts separately, gives the reason for the transitive one, and gives the attacker's witness ($S_3$ on $\\lbrace 1, 2, 3 \\rbrace$ with one extra fixed point, where $A_3$ fixes the extra point and the kernel is trivial). It also now says that Proof C re-proves the half of [[grp.cosets.core]] only together with Proof A.\n6. [[x.grp.actions.actions-on-cosets.18]], part (c), unclear. \"Sums along the columns\" was wrong: $|X^L|$ is a weighted sum along the row of $L$, with weights $a, b, c, d$, as the displayed equations show. Fixed in those words.\n7. [[grp.actions.pair-cosets-of-s3-and-d4]], Case 2, nit. \"Each element other than $e$ and $r^2$ swaps the cosets in two pairs\" needed also that such an element fixes no coset. Fixed: the text now says that, $Z$ being normal, every coset has stabiliser $Z$, so an element outside $Z$ fixes no coset; the script asserts this.\n8. [[grp.actions.eg-cube-and-its-coset-spaces]], the automorphisms paragraph, nit. \"Moves every vertex off the other three diagonals\" was hard to parse. Fixed: \"a rotation of order $3$ about the diagonal through $v$ fixes only the two vertices on that diagonal, so a vertex on another diagonal has a different stabiliser\". The paragraph was also rewritten for objection 2; the script asserts the new claims.\n9. [[grp.actions.false-equal-fixed-point-counts-isomorphic]], nit. The averaging that gives the number of orbits needs $G$ finite, which the statement did not say. Fixed: the statement is now about a finite group $G$ acting on finite sets, and the remark says where finiteness is used. The witness is unchanged.\n10. [[grp.actions.coset-actions-isomorphic-iff-conjugate]], part 3, nit. \"If $G$ is finite\" was not needed. Fixed in the statement and in part 3 of [[grp.actions.coset-actions-isomorphic-iff-conjugate.proof-compare-stabilisers]], which now says why the index is well defined on a conjugacy class.\n11. Front matter, the reason for [[grp.actions.stabilisers-conjugate]], nit. It credited the factorisation through a transitive subgroup, whose proofs do not use it. Fixed: the reason now names the units that do.\n12. Front-matter connection to [[grp.cosets.double-coset-size]], nit. \"Cosets of $H$ meet $gKg^{-1}$ in $H$\" was garbled. Fixed: \"cosets of $H \\cap gKg^{-1}$ in $H$\".\n13. [[grp.actions.coset-action.proof-orbit-of-the-translation-action]], nit. Part 2 was read off from \"this is an action\" through [[grp.actions.permutation-representation]], which was not in *Uses*. Fixed: added, with what it gives.\n14. [[x.grp.actions.actions-on-cosets.14]], the paragraph on order $8$, gap. The pattern of orbits $3 + 1$ was not excluded. Fixed: the solution now says that the orbits of a subgroup of order $8$ have sizes dividing $8$ ([[grp.actions.orbit-stabiliser]]) and less than $4$, so at most $2$. The answer is unchanged.\n15. [[x.grp.actions.actions-on-cosets.09]], *Where else*, nit. It called part (a) a second instance after the cube, whose five actions all have different sizes. Fixed: the first instance named is now $V_4/\\langle a \\rangle$ against $V_4/\\langle b \\rangle$ from [[grp.actions.false-isomorphic-stabilisers-isomorphic-actions]].\n16. This record, the paragraph on the script, nit. It said the script asserts the answers to Exercises 2, 5 and 6, whose true parts 2(a), 2(c), 6(b) and 6(c) are general statements that a script can only test on examples. Fixed: the paragraph below now says which answers are asserted outright and which general parts are only tested on examples.\n\n**Changed after round 1.** The text of fifteen units changed: [[grp.actions.pair-cosets-of-s3-and-d4]], [[grp.actions.coset-action.proof-orbit-of-the-translation-action]], [[grp.actions.coset-action.proof-kernel-is-largest-normal-subgroup-inside]] (the paragraph comparing the proofs), [[grp.actions.transitive-is-coset-action.proof-maps-out-of-cosets-are-fixed-points]] (the paragraph comparing the proofs), [[grp.actions.coset-actions-isomorphic-iff-conjugate]], [[grp.actions.coset-actions-isomorphic-iff-conjugate.proof-compare-stabilisers]], [[grp.actions.automorphisms-of-a-coset-space.proof-right-multiplication-by-the-normaliser]] (the remark after it), [[grp.actions.eg-cube-and-its-coset-spaces]], [[grp.actions.false-equal-fixed-point-counts-isomorphic]], and Exercises 4, 8, 9, 10, 14 and 18; so did the front matter and this record. These changes were examined in round 2.\n\n**Round 2.** Later on 5 December 2026 a fresh attacker, not the one of round 1, was given this file and asked to examine the fifteen units changed in round 1, the remark with the witness in $\\mathbb{Z}[1/2]$, the front matter and this Check record. It re-derived the proofs and solutions in that scope and recomputed with its own script the $30$ subgroups of $S_4$ and the nine with $S_4 = HK$ (of orders $4, 4, 4, 4, 8, 8, 8, 12, 24$), the ten subgroups of $D_4$ in eight conjugacy classes, exactly three of the classes with trivial core (subgroups of orders $1$, $2$, $2$), and the conjugations $b^{-1}t_n b = t_{2n}$, $bt_nb^{-1} = t_{n/2}$ and $b^{-1}t_{1/2}b = t_1$ in the affine group of $\\mathbb{Z}[1/2]$. It found the witness of the remark after the proof on automorphisms correct, the proof of that theorem valid with no finiteness, all 16 fixes of round 1 present in the text, the counts $1/2/4/9$ in agreement with the list, and the list of fifteen changed units accurate. It found no error and no gap, and every concrete claim it recomputed agreed with the lesson. It raised 5 objections: 0 errors, 0 gaps, 1 unclear, 4 nits. All 5 were checked against the text by the writer, found correct, and fixed. None is open and no unit is disputed.\n\n**The objections of round 2, and what was done about each.**\n\n1. [[x.grp.actions.actions-on-cosets.08]], unclear. The solution accepted both block orders, but line E began \"Conversely\", which refers back to the \"only if\" block, so the order E to H, then A to D, opened with a word that refers to nothing; the accepted set did not match what the lines say. Fixed: line A now opens by naming the \"only if\" half and line E by naming the \"if\" half, and \"Conversely\" is gone, so each block names its half and introduces its own $f$ and $a$. Both orders stay accepted, and the solution now gives this as the reason.\n2. [[grp.actions.transitive-is-coset-action.proof-maps-out-of-cosets-are-fixed-points]] (the paragraph comparing the proofs), nit. \"Proof A needs nothing from this lesson\" overlooked its last sentence, which proves the converse clause from parts 3 and 4 of [[grp.actions.coset-action]]. Fixed: the sentence now makes that exception and says that Proof B uses three other results of this lesson.\n3. [[grp.actions.coset-action.proof-orbit-of-the-translation-action]], nit. Headed \"Proof B of parts 1 to 4\", it proved part 4 only by referring to Proof A. Fixed: the heading is kept and part 4 is now computed with sets: $yH = H$ exactly when $y \\in H$ (proved in the line), so $g(aH) = aH$ exactly when $a^{-1}gaH = H$, that is $a^{-1}ga \\in H$.\n4. [[grp.actions.pair-cosets-of-s3-and-d4]], Case 2, nit. The sentence added for objection 7 of round 1 used the stabiliser formula $aZa^{-1}$, which the reader is asked to find in the Prompt and which is derived only in the hidden answer and in part 4 of [[grp.actions.coset-action]]. Fixed: that wording was replaced by an argument in place, from the fact the paragraph has already stated, that $r^2$ commutes with every element: $g$ fixes $aZ$ exactly when $a^{-1}ga \\in Z$, and since conjugation fixes both elements of $Z$ this holds exactly when $g \\in Z$. The claim is unchanged and the script still asserts it.\n5. Front matter, `assumes`, nit. Three reasons understated or misdescribed the uses. (a) The reason for [[grp.cosets.index-two-normal]] named only Exercise 1, though Exercise 4 uses that the subgroups of order $4$ of $D_4$ are normal. Fixed: the reason names Exercise 4, and Exercise 4 now cites the unit at that step. (b) The reason for [[grp.zoo.s4]] said that Exercise 14 takes the subgroups of order $4$ from the zoo, but the solution finds them itself. Fixed: the reason now names only the three subgroups of order $8$ and the one of order $12$. (c) The reason for [[grp.actions.orbit-stabiliser]] named Proof A of [[grp.actions.transitive-is-coset-action]], which does not cite it, and omitted the units that do. Fixed: it now names part 4 of the proof on equivariant maps, Proof B of the factorisation through a transitive subgroup, part 2 of the proof on double cosets, the opening of the cube example, Exercise 12(c), and Exercises 11 and 14, and says that Proof A rebuilds the orbit–stabiliser bijection without citing the theorem.\n\n**Changed after round 2, and not re-examined.** The text of five units changed: [[grp.actions.pair-cosets-of-s3-and-d4]] (Case 2), [[grp.actions.coset-action.proof-orbit-of-the-translation-action]] (part 4), [[grp.actions.transitive-is-coset-action.proof-maps-out-of-cosets-are-fixed-points]] (the paragraph comparing the proofs), [[x.grp.actions.actions-on-cosets.04]] (one citation) and [[x.grp.actions.actions-on-cosets.08]] (lines A and E and the solution); so did three reasons in the front matter and this record. No attacker has read these changes. No concrete claim changed, so the script is unchanged. Every unit was examined by the round-1 attacker and is marked `attacked`; the fifteen units changed in round 1 were examined a second time.\n\n**Script.** `checks/actions_on_cosets.py` asserts the concrete claims of the units marked `script`: the pair (the three cosets of $\\langle (1\\,2) \\rangle$ in $S_3$ and the products that give them, the labelling by the image of $3$ and that each element moves labels as it moves points, the faithful action; the four cosets of $\\langle s \\rangle$ and of $\\langle r^2 \\rangle$ in $D_4$, the reflections as permutations, the labelling by corners, the kernels, that every coset of $\\langle r^2 \\rangle$ has stabiliser $\\langle r^2 \\rangle$, and that each element outside it fixes no coset and swaps them in two pairs); the example on $S_3$ (four classes of subgroups, the kernels, the unique isomorphism with the action on three points); the cube (the $24$ rotations as signed permutation matrices, the five actions with stabilisers of orders $4, 3, 2, 6, 8$, the face stabiliser cyclic and the diagonal stabiliser non-abelian, the map from vertices to diagonals equivariant and the only one, the absence of maps from vertices to faces, faces to diagonals and vertices to edges, that $aVa^{-1}$ is the stabiliser of $av$, that two vertices have the same stabiliser exactly when they lie on one diagonal, the normaliser of a vertex stabiliser equal to the stabiliser of its diagonal, of order $6$, the four conjugates, the antipodal map as the non-trivial automorphism, and the kernel of order $4$ on the axes); the conjugacy class of transpositions; the lines in the plane for $p = 2, 3, 5$ (the counts, the stabiliser $B$, the kernel of scalars equal to the core of $B$, the isomorphism with $G/B$ for $p = 2, 3$); the witnesses of all eight false statements; and, for the exercises marked `script`, every finite computation and every answer about a particular group: Exercises 1, 4 (with the list of subgroups of $D_4$ and the products $(r^i s)(r^j s) = r^{i-j}$), 7, 9, 10 (with the normalisers found in (b) and (d) and the stabilisers of the corners), 11 (by brute force for $n \\le 7$ and $p = 2, 3, 5$), 12(c), 14 (all subgroups of $S_4$), 15 (by counting the homomorphisms $S_3 \\to S_n$ up to conjugation, for $n = 3$ and $n = 6$), 16(d), 17(b) and 18, and the witnesses and verdicts of Exercises 2, 5 and 6. The general true parts of those three, 2(a), 2(c), 6(b) and 6(c), are statements about every group; the script only tests 2(a) and 2(c) on examples (every normal subgroup of $D_4$, $Q_8$ and $S_4$ for 2(c)), and 6(b) and 6(c) rest on the written solution.\n\nIt also tests, without earning a mark: parts 1 to 5 of [[grp.actions.coset-action]] and parts 1 to 3 of [[grp.actions.right-cosets-need-the-inverse]] on every subgroup of $S_3$, $D_4$, $A_4$, $S_4$, $Q_8$ and $V_4$; that two coset spaces of $D_4$ are isomorphic exactly when the subgroups are conjugate, by searching all bijections; [[grp.actions.maps-between-coset-spaces]] and the fibre sizes of Exercise 13 on every pair of subgroups of $S_4$ and $D_4$ for which there are at most $5000$ maps between the coset sets; the witness in the remark after the proof of [[grp.actions.automorphisms-of-a-coset-space]], on the translations $t_n$ with $-20 \\le n \\le 20$; the identity of Exercise 3 on $S_3$; the two subgroups of order $4$ of line X in Exercise 8; Exercise 17(a) on five pairs of subgroups of $S_3$, $D_4$, $S_4$ and $A_4$; and Exercise 19 for cyclic groups of order at most $6$ acting on at most $6$ points. The proofs, Exercises 3, 8, 13 and 19, and the general parts of Exercises 12, 16 and 17 are not checked by the script."
+    }
+  ],
+  "units": [
+    "grp.actions.pair-cosets-of-s3-and-d4",
+    "grp.actions.coset-action",
+    "grp.actions.right-cosets-need-the-inverse",
+    "grp.actions.equivariant-map",
+    "grp.actions.stabilisers-under-equivariant-maps",
+    "grp.actions.transitive-is-coset-action",
+    "grp.actions.coset-actions-isomorphic-iff-conjugate",
+    "grp.actions.maps-between-coset-spaces",
+    "grp.actions.automorphisms-of-a-coset-space",
+    "grp.actions.decomposition-into-orbits",
+    "grp.actions.transitive-subgroup-factorisation",
+    "grp.actions.orbits-on-cosets-are-double-cosets",
+    "grp.actions.coset-action.proof-well-defined-then-axioms",
+    "grp.actions.coset-action.proof-orbit-of-the-translation-action",
+    "grp.actions.coset-action.proof-kernel-is-largest-normal-subgroup-inside",
+    "grp.actions.right-cosets-need-the-inverse.proof-check-the-axioms-and-a-failing-case",
+    "grp.actions.right-cosets-need-the-inverse.proof-transport-along-inversion",
+    "grp.actions.stabilisers-under-equivariant-maps.proof-apply-f-to-both-sides",
+    "grp.actions.transitive-is-coset-action.proof-orbit-map-is-equivariant",
+    "grp.actions.transitive-is-coset-action.proof-maps-out-of-cosets-are-fixed-points",
+    "grp.actions.coset-actions-isomorphic-iff-conjugate.proof-compare-stabilisers",
+    "grp.actions.coset-actions-isomorphic-iff-conjugate.proof-maps-both-ways",
+    "grp.actions.maps-between-coset-spaces.proof-determined-by-the-image-of-the-base-coset",
+    "grp.actions.automorphisms-of-a-coset-space.proof-right-multiplication-by-the-normaliser",
+    "grp.actions.decomposition-into-orbits.proof-orbit-by-orbit",
+    "grp.actions.transitive-subgroup-factorisation.proof-correct-by-a-stabiliser-element",
+    "grp.actions.transitive-subgroup-factorisation.proof-count-with-the-product-formula",
+    "grp.actions.orbits-on-cosets-are-double-cosets.proof-read-off-orbit-and-stabiliser",
+    "grp.actions.eg-transitive-actions-of-s3",
+    "grp.actions.eg-cube-and-its-coset-spaces",
+    "grp.actions.eg-conjugacy-class-as-coset-space",
+    "grp.actions.eg-lines-in-the-plane",
+    "grp.actions.false-kernel-of-coset-action-is-h",
+    "grp.actions.false-left-multiplication-on-right-cosets",
+    "grp.actions.false-isomorphic-stabilisers-isomorphic-actions",
+    "grp.actions.false-isomorphism-of-actions-is-unique",
+    "grp.actions.false-equal-fixed-point-counts-isomorphic",
+    "grp.actions.false-there-is-always-an-equivariant-map",
+    "grp.actions.false-transitive-action-of-every-divisor-size",
+    "grp.actions.false-large-subgroup-is-transitive",
+    "x.grp.actions.actions-on-cosets.01",
+    "x.grp.actions.actions-on-cosets.02",
+    "x.grp.actions.actions-on-cosets.03",
+    "x.grp.actions.actions-on-cosets.04",
+    "x.grp.actions.actions-on-cosets.05",
+    "x.grp.actions.actions-on-cosets.06",
+    "x.grp.actions.actions-on-cosets.07",
+    "x.grp.actions.actions-on-cosets.08",
+    "x.grp.actions.actions-on-cosets.09",
+    "x.grp.actions.actions-on-cosets.10",
+    "x.grp.actions.actions-on-cosets.11",
+    "x.grp.actions.actions-on-cosets.12",
+    "x.grp.actions.actions-on-cosets.13",
+    "x.grp.actions.actions-on-cosets.14",
+    "x.grp.actions.actions-on-cosets.15",
+    "x.grp.actions.actions-on-cosets.16",
+    "x.grp.actions.actions-on-cosets.17",
+    "x.grp.actions.actions-on-cosets.18",
+    "x.grp.actions.actions-on-cosets.19"
+  ]
+}

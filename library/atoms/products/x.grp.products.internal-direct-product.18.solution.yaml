@@ -1,0 +1,36 @@
+id: x.grp.products.internal-direct-product.18.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  We check condition (iii) of [[grp.products.internal-product-of-many]] for the normal subgroups $P_1, \dots, P_r$, proving by induction on $k$ that the normal subgroup $M_k = P_1 \cdots P_k$ has order $p_1^{a_1} \cdots p_k^{a_k}$ and that $M_{k-1} \cap P_k = \lbrace e \rbrace$ for $k \ge 2$.
+
+  For $k = 1$, $M_1 = P_1$. Let $k \ge 2$ and suppose $|M_{k-1}| = p_1^{a_1} \cdots p_{k-1}^{a_{k-1}}$. This number is coprime to $|P_k| = p_k^{a_k}$, since $p_k$ is none of $p_1, \dots, p_{k-1}$. The order of $M_{k-1} \cap P_k$ divides both, by Lagrange's theorem, so it is $1$. The product formula then gives $|M_k| = |M_{k-1}| \cdot |P_k| = p_1^{a_1} \cdots p_k^{a_k}$. $M_k$ is a subgroup, being a product of normal subgroups.
+
+  For $k = r$, $|M_r| = |G|$, so $M_r = P_1 \cdots P_r = G$. With the intersections trivial, (iii) holds, and $\mu : P_1 \times \dots \times P_r \to G$ is an isomorphism. $\blacksquare$
+
+  The subgroups $P_i$ are the Sylow subgroups of $G$. A Sylow subgroup is normal exactly when it is the only one ([[grp.sylow.normal-iff-unique]]), so the exercise says: a finite group in which every Sylow subgroup is normal is the direct product of its Sylow subgroups.
+source:
+  path: lessons/groups/products/02-internal-direct-product.md
+  first: 870
+  last: 889
+solves: x.grp.products.internal-direct-product.18
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.squeeze-by-coprime-divisibility]], [[tech.compare-sizes-to-force-equality]].'
+- atom: tech.squeeze-by-coprime-divisibility
+  citation: '[[tech.squeeze-by-coprime-divisibility]], [[tech.compare-sizes-to-force-equality]].'
+references:
+- grp.abelian.primary-decomposition
+- grp.nilpotent.direct-product-of-sylows
+- grp.nilpotent.finite-characterisation
+- grp.products.internal-product-of-many
+- grp.sylow.normal-iff-unique
+- tech.compare-sizes-to-force-equality
+- tech.squeeze-by-coprime-divisibility
+annotations:
+  technique_note:
+  - '[[tech.squeeze-by-coprime-divisibility]], [[tech.compare-sizes-to-force-equality]].'
+  related_uses:
+  - This is one half of [[grp.nilpotent.direct-product-of-sylows]] and of the characterisation [[grp.nilpotent.finite-characterisation]];
+    for abelian groups it is [[grp.abelian.primary-decomposition]].

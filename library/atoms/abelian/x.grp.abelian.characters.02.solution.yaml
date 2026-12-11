@@ -1,0 +1,37 @@
+id: x.grp.abelian.characters.02.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) True. (d) True. (e) False.
+
+  (a) Every element of $C_6$ has order dividing $6$, so by part 2 of [[grp.abelian.character]] every value $z$ satisfies $z^6 = 1$.
+
+  (b) By (a) a value $z$ satisfies $z^6 = 1$, but $i^6 = i^4 i^2 = -1$.
+
+  (c) The set of $g \in G$ with $\chi(g) = \psi(g)$ is the kernel of the homomorphism $\chi\psi^{-1}$, so it is a subgroup. It contains the generating set, so it is all of $G$.
+
+  (d) A real root of unity is $1$ or $-1$, since its absolute value is $1$. A character of $C_{12} = \langle g \rangle$ is fixed by $\chi(g)$, every value is a power of $\chi(g)$, and every $z \in \mu_{12}$ is a possible $\chi(g)$ ([[grp.abelian.dual-of-cyclic]]). So the real-valued characters are those with $\chi(g) = 1$ or $\chi(g) = -1$: two.
+
+  (e) In $V_4$ every element $x$ has $x^2 = e$, so every value $z$ of a character has $z^2 = 1$, and $(-i)^2 = -1$.
+source:
+  path: lessons/groups/abelian/08-characters.md
+  first: 656
+  last: 685
+solves: x.grp.abelian.characters.02
+techniques:
+- atom: tech.check-on-generators
+  citation: '[[tech.check-on-generators]], in (c).'
+references:
+- grp.abelian.character
+- grp.abelian.dual-of-cyclic
+- grp.cosets.centraliser
+- grp.cosets.normal-subgroup
+- tech.check-on-generators
+annotations:
+  technique_note:
+  - '[[tech.check-on-generators]], in (c).'
+  related_uses:
+  - The same test on a generating set shows that an element centralises a subgroup when it commutes with
+    its generators ([[grp.cosets.centraliser]]) and that a subgroup is normal when the conjugates of its
+    generators lie in it ([[grp.cosets.normal-subgroup]]).

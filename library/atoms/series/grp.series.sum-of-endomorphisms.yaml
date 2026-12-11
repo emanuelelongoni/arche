@@ -1,0 +1,20 @@
+id: grp.series.sum-of-endomorphisms
+kind: statement
+cluster: series
+status: draft
+body: |-
+  **Theorem (the sum of two endomorphisms).** Let $f$ and $g$ be endomorphisms of a group $G$, and let $s : G \to G$ be the map $s(x) = f(x)\, g(x)$.
+
+  1. $s$ is an endomorphism of $G$ if and only if every element of $\operatorname{im} f$ commutes with every element of $\operatorname{im} g$. When this holds we say that *the sum of $f$ and $g$ is defined* and write $f + g$ for $s$. Then $g + f$ is defined as well and $g + f = f + g$.
+  2. If $f$ and $g$ are normal and $f + g$ is defined, then $f + g$ is normal.
+  3. Let $h$ be an endomorphism of $G$ and suppose that $f + g$ is defined. Then $h \circ f + h \circ g$ and $f \circ h + g \circ h$ are defined, and
+
+  $$h \circ (f + g) = h \circ f + h \circ g, \qquad (f + g) \circ h = f \circ h + g \circ h .$$
+
+  The sum is a partial operation. $f + 0$ is always defined and equals $f$. The sum $f + f$ is defined exactly when $\operatorname{im} f$ is abelian, and the sum of the identity with itself is defined only in an abelian group ([[grp.series.false-sum-of-endomorphisms-is-an-endomorphism]]). In an abelian group every sum is defined, and the endomorphisms form a ring under $+$ and $\circ$ (Exercise 10 (a)). The name "sum" comes from that case, where the group is usually written additively and $(f + g)(x) = f(x) + g(x)$.
+source:
+  path: lessons/groups/series/12-fitting-lemma.md
+  first: 216
+  last: 226
+references:
+- grp.series.false-sum-of-endomorphisms-is-an-endomorphism

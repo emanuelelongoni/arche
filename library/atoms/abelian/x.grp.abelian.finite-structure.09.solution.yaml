@@ -1,0 +1,32 @@
+id: x.grp.abelian.finite-structure.09.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** (a) No. (b) No. (c) Yes: $\langle x^2 \rangle \times \langle y \rangle \times \langle w \rangle$. (d) No. (e) Yes: $G / \langle y \rangle$.
+
+  The type of $G$ is $(3, 2, 1)$. By [[grp.abelian.subgroup-and-quotient-types]], a type occurs among the subgroups, and among the quotients, exactly when it has at most $3$ parts and its parts, sorted downward, are at most $3$, $2$, $1$ in turn.
+
+  (a) Type $(2, 2, 2)$: the third part $2$ exceeds $1$. No.
+  (b) Type $(3, 3)$: the second part $3$ exceeds $2$. No.
+  (c) Type $(2, 2, 1)$: allowed. The subgroup $\langle x^2 \rangle \times \langle y \rangle \times \langle w \rangle$ has factors of orders $4$, $4$, $2$, by [[grp.foundations.order-of-power]].
+  (d) Type $(1, 1, 1, 1)$: four parts. No. Directly: a quotient $Q$ of exponent $2$ has $Q^2$ trivial, so $|Q| = |Q[2]| \le |G[2]| = 8$ by Proof B of the theorem.
+  (e) Type $(3, 1)$: allowed. The map $G \to \langle x \rangle \times \langle w \rangle$ that forgets the component in $\langle y \rangle$ is a surjective homomorphism with kernel $\langle y \rangle$, so $G / \langle y \rangle \cong C_8 \times C_2$.
+source:
+  path: lessons/groups/abelian/06-finite-structure.md
+  first: 606
+  last: 633
+solves: x.grp.abelian.finite-structure.09
+techniques: []
+references:
+- grp.abelian.eg-no-c4-x-c4-in-c8-x-c2-x-c2
+- grp.abelian.subgroup-and-quotient-types
+- grp.abelian.subgroups-and-quotients-match
+- grp.foundations.order-of-power
+annotations:
+  technique_note:
+  - None from the registry. The solution applies [[grp.abelian.subgroup-and-quotient-types]] and writes
+    down the subgroups of its construction.
+  related_uses:
+  - '[[grp.abelian.eg-no-c4-x-c4-in-c8-x-c2-x-c2]] is a case of (a) and (b) with the reason computed directly;
+    that the subgroups and the quotients have the same possible types is Exercise 13 and [[grp.abelian.subgroups-and-quotients-match]].'

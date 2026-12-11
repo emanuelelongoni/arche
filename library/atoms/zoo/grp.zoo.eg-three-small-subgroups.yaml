@@ -1,0 +1,17 @@
+id: grp.zoo.eg-three-small-subgroups
+kind: example
+cluster: zoo
+status: draft
+body: |-
+  **Example (three cyclic subgroups and their invariants).**
+
+  - $S = \langle 2/3 \rangle = \lbrace 2k/3 \rbrace$. Its integers are the $2k/3$ with $3 \mid k$, that is $2\mathbb{Z}$, so $z_S = 2$. The reduced forms are $2k/3$ for $3 \nmid k$ and $2k'/1$, so $D_S = \lbrace 1, 3 \rbrace$, and $m_3 = 1$ with every other $m_p = 0$. The denominator $3$ is coprime to $z_S = 2$, and $z_S/3 = 2/3 \in S$ while $1/3 \notin S$.
+  - $S = \langle 6/5 \rangle$ has $z_S = 6$, $D_S = \lbrace 1, 5 \rbrace$ and $m_5 = 1$. The primes $2$ and $3$ dividing $z_S$ have $m_2 = m_3 = 0$, as admissibility requires.
+  - $S = \langle 1/2 \rangle$ contains $1 = 2 \cdot 1/2$, so $z_S = 1$, not $1/2$: the invariant $z_S$ is the least positive *integer* of $S$, not its least positive element. (A non-zero subgroup of $\mathbb{Q}$ has a least positive element exactly when it is cyclic, and that element is then its positive generator, here $1/2$: if $g$ is the least positive element and $x \in S$, then $x - kg$ with $k$ the integer part of $x/g$ lies in $S$ and in $[0, g)$, so it is $0$.) Here $D_S = \lbrace 1, 2 \rbrace$. Adding a generator, $\langle 1/2, 1/3 \rangle = \langle 1/6 \rangle$, with $D = \lbrace 1, 2, 3, 6 \rbrace$: the least common multiple of the denominators $2$ and $3$ has appeared.
+
+  In general $\langle a/b \rangle$ with $a/b$ reduced and $a > 0$ has $z = a$ and $D$ the set of divisors of $b$ (Exercise 5).
+source:
+  path: lessons/groups/zoo/14-rationals-and-pruefer-groups.md
+  first: 454
+  last: 462
+references: []

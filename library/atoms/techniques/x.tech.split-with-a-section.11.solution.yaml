@@ -1,0 +1,38 @@
+id: x.tech.split-with-a-section.11.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* The quotient is finitely generated abelian, so it has a short presentation: some free generators and some generators of finite order, all commuting. Lifts of the free generators need no check, lifts commute because $A$ is abelian, and a lift of a generator of order $n$ must be killed by $n$, which divisibility of $D$ allows to arrange. The near technique, extending the identity of $D$ to a retraction $A \to D$, works as well; the solution below uses the move.
+
+  Write the group additively. By [[grp.abelian.finitely-generated-structure]], $A/D$ is the internal direct sum of cyclic subgroups $\langle \bar x_1 \rangle, \dots, \langle \bar x_r \rangle$, each infinite, and $\langle \bar y_1 \rangle, \dots, \langle \bar y_t \rangle$ with $\bar y_j$ of order $n_j$.
+
+  *Lifts.* For each $i$ choose any $x_i \in A$ over $\bar x_i$. For each $j$ choose any $y'_j$ over $\bar y_j$. Then $n_j y'_j$ lies over $n_j \bar y_j = 0$, so $n_j y'_j \in D$. Since $D$ is divisible, there is $d_j \in D$ with $n_j d_j = n_j y'_j$. Put $y_j = y'_j - d_j$. It lies over $\bar y_j$, because $d_j \in D$, and $n_j y_j = 0$.
+
+  *The section.* Define $s \colon A/D \to A$ by $s\big(\sum_i a_i \bar x_i + \sum_j b_j \bar y_j\big) = \sum_i a_i x_i + \sum_j b_j y_j$. It is well defined: the coefficients $a_i$ are determined, and each $b_j$ is determined modulo $n_j$, which does not change $b_j y_j$ since $n_j y_j = 0$. It is a homomorphism because $A$ is abelian, and it sends each element to an element over it. So $K = s(A/D)$ is a complement of $D$, and $A = D \oplus K$. $\blacksquare$
+
+  Finite generation was used only to write $A/D$ as a direct sum of cyclic groups, whose only relations, besides commutativity, are the orders of the summands; the same proof works whenever $A/D$ is such a direct sum. The near technique also proves this case without Zorn's lemma: if $A = D + \langle a_1, \dots, a_k \rangle$, extending the identity of $D$ to $D + \langle a_1 \rangle$, then to $D + \langle a_1, a_2 \rangle$, and so on, takes $k$ steps, each using divisibility. Without finite generation the statement is still true, and the proof extends the identity of $D$ one element at a time in the same way, with Zorn's lemma to finish ([[grp.abelian.divisible-group]]).
+source:
+  path: lessons/techniques/split-with-a-section.md
+  first: 430
+  last: 451
+solves: x.tech.split-with-a-section.11
+techniques:
+- atom: tech.extend-a-homomorphism-one-element-at-a-time
+  citation: '[[tech.split-with-a-section]]; [[tech.extend-a-homomorphism-one-element-at-a-time]] would
+    also do.'
+- atom: tech.split-with-a-section
+  citation: '[[tech.split-with-a-section]]; [[tech.extend-a-homomorphism-one-element-at-a-time]] would
+    also do.'
+references:
+- grp.abelian.divisible-and-reduced-parts
+- grp.abelian.divisible-group
+- grp.abelian.finitely-generated-structure
+- tech.extend-a-homomorphism-one-element-at-a-time
+- tech.split-with-a-section
+annotations:
+  technique_note:
+  - '[[tech.split-with-a-section]]; [[tech.extend-a-homomorphism-one-element-at-a-time]] would also do.'
+  related_uses:
+  - '[[tech.extend-a-homomorphism-one-element-at-a-time]], for the general case; Problem 3, where the
+    correction of a lift came from coprimality instead of divisibility; [[grp.abelian.divisible-and-reduced-parts]].'

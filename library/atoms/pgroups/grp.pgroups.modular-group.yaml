@@ -1,0 +1,19 @@
+id: grp.pgroups.modular-group
+kind: definition
+cluster: pgroups
+status: draft
+body: |-
+  **Definition (the modular group $M_{p^n}$).** Let $n \ge 3$, and $n \ge 4$ if $p = 2$. The pair $(1 + p^{n-2},\ 0)$ is admissible: by the binomial theorem $(1 + p^{n-2})^p = 1 + p \cdot p^{n-2} + \cdots$, where every later term is divisible by $p^{2(n-2)}$, and $2(n-2) \ge n - 1$ because $n \ge 3$. The *modular group* $M_{p^n}$ is the group of order $p^n$ with a pair $(x, y)$ with this data:
+
+  $$M_{p^n}: \qquad \lvert x \rvert = p^{n-1}, \qquad y \notin \langle x \rangle, \qquad y x y^{-1} = x^{1 + p^{n-2}}, \qquad y^p = e .$$
+
+  It exists and is unique up to isomorphism by parts 4 and 3 of [[grp.pgroups.cyclic-index-p-normal-form]]. Since $y^p = e$ and $y \notin \langle x \rangle$, the subgroup $\langle y \rangle$ has order $p$ and meets $\langle x \rangle$ only in $e$, so $M_{p^n}$ is the semidirect product $\langle x \rangle \rtimes \langle y \rangle \cong C_{p^{n-1}} \rtimes C_p$ ([[grp.products.internal-semidirect-product]]) in which a generator of $C_p$ acts by $x \mapsto x^{1 + p^{n-2}}$. It is not abelian, because $1 + p^{n-2} \not\equiv 1 \pmod{p^{n-1}}$. For $n = 3$ and $p$ odd it is the group $C_{p^2} \rtimes C_p$ of [[grp.pgroups.order-p-cubed-models]]. For $p = 2$ and $n = 3$ the same recipe gives nothing new ([[grp.pgroups.false-four-families-at-order-8]]), which is why $n \ge 4$ is required there.
+source:
+  path: lessons/groups/pgroups/11-cyclic-maximal-subgroup.md
+  first: 210
+  last: 216
+references:
+- grp.pgroups.cyclic-index-p-normal-form
+- grp.pgroups.false-four-families-at-order-8
+- grp.pgroups.order-p-cubed-models
+- grp.products.internal-semidirect-product

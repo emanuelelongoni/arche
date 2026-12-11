@@ -1,0 +1,45 @@
+id: x.grp.zoo.dihedral-subgroups-and-centre.16.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **(a)** For $n = 1, \dots, 8$: $2, 5, 4, 8, 4, 10, 4, 11$. (For $n = 4$: $\lbrace e \rbrace$, $\langle r^2 \rangle$, $\langle r \rangle$, $D_4$, $H_{2,0}$, $H_{2,1}$, the class of $\langle s \rangle$, the class of $\langle sr \rangle$.)
+
+  **(b)** *Claim.* The number of conjugacy classes of subgroups of $D_n$ is $2\tau(n)$ for odd $n$ and $2\tau(n) + \tau(n/2)$ for even $n$.
+
+  *Proof.* For $n \le 2$ the group is abelian, every class has one subgroup, and the formula gives $2$ and $5$, the subgroup counts. Let $n \ge 3$. Each $R_d$ is normal, so it is a class on its own: $\tau(n)$ classes. Conjugation sends a subgroup with reflections to one with the same rotations $R_d$ (the rotations of $g H g^{-1}$ are $g R_d g^{-1} = R_d$), so it permutes the $d$ subgroups $H_{d,k}$, $0 \le k < d$, among themselves. By the computation in [[grp.zoo.dn-conjugacy-classes.proof-conjugate-the-normal-form]], conjugation by $r^j$ sends $s r^k$ to $s r^{k-2j}$, hence $H_{d,k}$ to $H_{d, k-2j}$; conjugation by $s r^j$ sends it to $H_{d, 2j - k}$. So the classes of the $H_{d,k}$ correspond to the orbits on $\mathbb{Z}/d$ of the maps $k \mapsto k - 2j$ and $k \mapsto 2j - k$. If $d$ is odd, $k - 2j$ runs through all of $\mathbb{Z}/d$: one orbit. If $d$ is even, both maps keep the parity of $k$ and $k - 2j$ reaches every residue of that parity: two orbits. So the subgroups with reflections give $\sum_{d \mid n} (1 \text{ or } 2)$ classes, that is $\tau(n)$ plus the number of even divisors of $n$. The even divisors of $n$ are $2e$ with $e \mid n/2$, and there are $\tau(n/2)$ of them for even $n$, none for odd $n$. $\blacksquare$
+
+  **(c)** For odd $n$. If $n$ is odd, two subgroups of the same order are either both inside the rotations (then they are equal, as $\langle r \rangle$ has one subgroup of each order) or both contain reflections (then they have the same $d$ and lie in the one class for that odd $d$); a subgroup inside the rotations has order dividing $n$, odd, while a subgroup with reflections has even order, so the two kinds never share an order. If $n$ is even, $d = n$ is even, and $\langle s \rangle$ and $\langle sr \rangle$ are subgroups of order $2$ in different classes.
+
+  *What else a reader might find.* The number of classes of subgroups is at most $3\tau(n)$, while there are $\tau(n) + \sigma(n)$ subgroups. For $n \le 2$ the two numbers are equal ($2$ and $5$). For $n \ge 3$ there are fewer classes than subgroups, since the $n$ subgroups $H_{n,k}$ fall into at most two classes, and the gap grows with $\sigma(n)$. For even $d$ the two classes of the $H_{d,k}$ are told apart by the parity of $k$, which for $d = n$ is whether the axis of the reflection passes through vertices or through midpoints of edges (with the convention of [[grp.zoo.dn]], where $s$ reflects in an axis through a vertex, even $k$ gives an axis through vertices), as in [[grp.zoo.false-all-reflections-are-conjugate]].
+source:
+  path: lessons/groups/zoo/05-dihedral-subgroups-and-centre.md
+  first: 741
+  last: 762
+solves: x.grp.zoo.dihedral-subgroups-and-centre.16
+techniques:
+- atom: tech.act-by-conjugation-on-subgroups
+  citation: '[[tech.tabulate-and-guess]]: part (a) is the table, and the formula is guessed from it before
+    it is proved. [[tech.act-by-conjugation-on-subgroups]]: the classes of subgroups are the orbits of
+    the group acting on its subgroups by conjugation, computed here on the indices $k$.'
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.tabulate-and-guess]]: part (a) is the table, and the formula is guessed from it before
+    it is proved. [[tech.act-by-conjugation-on-subgroups]]: the classes of subgroups are the orbits of
+    the group acting on its subgroups by conjugation, computed here on the indices $k$.'
+references:
+- grp.sylow.conjugacy
+- grp.zoo.dn
+- grp.zoo.dn-conjugacy-classes.proof-conjugate-the-normal-form
+- grp.zoo.false-all-reflections-are-conjugate
+- grp.zoo.false-subgroups-of-equal-order-are-conjugate
+- grp.zoo.s4
+- tech.act-by-conjugation-on-subgroups
+- tech.tabulate-and-guess
+annotations:
+  technique_note:
+  - '[[tech.tabulate-and-guess]]: part (a) is the table, and the formula is guessed from it before it
+    is proved. [[tech.act-by-conjugation-on-subgroups]]: the classes of subgroups are the orbits of the
+    group acting on its subgroups by conjugation, computed here on the indices $k$.'
+  related_uses:
+  - '[[grp.sylow.conjugacy]]; [[grp.zoo.false-subgroups-of-equal-order-are-conjugate]]; counting conjugacy
+    classes of subgroups of $S_4$ ([[grp.zoo.s4]]).'

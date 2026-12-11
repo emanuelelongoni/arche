@@ -1,0 +1,32 @@
+id: x.tech.do-linear-algebra-over-fp.02.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* Every element has order dividing $2$, which looks like the setting of the move; but the move needs commutativity as an input, and here commutativity is what is asked. A direct computation with the hypothesis is the way.
+
+  Let $a, b \in G$. From $a^2 = e$ we get $a = a^{-1}$, and likewise $b = b^{-1}$. Evaluate the inverse of $ab$ in two ways. Since $(ab)^2 = e$, it is $ab$ itself. By the rule for the inverse of a product, it is $b^{-1} a^{-1}$, which is $ba$. So $ab = ba$.
+
+  Once $G$ is known to be abelian, it is elementary abelian, and the move applies: a finite such $G$ is $\mathbb{F}_2^n$ for some $n$, of order $2^n$.
+source:
+  path: lessons/techniques/do-linear-algebra-over-fp.md
+  first: 254
+  last: 271
+solves: x.tech.do-linear-algebra-over-fp.02
+techniques:
+- atom: tech.evaluate-a-product-two-ways
+  citation: '[[tech.evaluate-a-product-two-ways]]: the element $(ab)^{-1}$ is evaluated once by the hypothesis
+    and once by the rule for inverses.'
+references:
+- grp.foundations.exponent-two-abelian
+- grp.foundations.group
+- tech.do-linear-algebra-over-fp.false-exponent-p-is-enough
+- tech.evaluate-a-product-two-ways
+annotations:
+  technique_note:
+  - '[[tech.evaluate-a-product-two-ways]]: the element $(ab)^{-1}$ is evaluated once by the hypothesis
+    and once by the rule for inverses.'
+  related_uses:
+  - '[[grp.foundations.exponent-two-abelian]], which is this statement; [[grp.foundations.group]], where
+    the same move shows that the identity is unique; [[tech.do-linear-algebra-over-fp.false-exponent-p-is-enough]],
+    which shows that $3$ in place of $2$ does not give commutativity.'

@@ -1,0 +1,45 @@
+id: grp.free.metacyclic-by-generators.proof-recognise-a-semidirect-product
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof C of the existence part: recognise a semidirect product.**
+
+  *Idea.* The rule $b a b^{-1} = a^t$ says that $b$ acts on $\langle a \rangle \cong C_m$ by the automorphism $x \mapsto x^t$. When $t^n \equiv 1$, the $n$-th power of that automorphism is the identity, so $C_n$ acts on $C_m$, and the semidirect product has the required multiplication.
+
+  Suppose $t^n \equiv 1 \pmod m$. Then $\gcd(t, m) = 1$, since any common divisor of $t$ and $m$ divides $t^n$ and $t^n - 1$. Let $C_m = \langle c \rangle$ and $C_n = \langle d \rangle$. The map $\varphi(x) = x^t$ is an automorphism of $C_m$ ([[grp.homs.aut-of-cyclic]]), and $\varphi^n(x) = x^{t^n} = x$, because $c^{t^n} = c$ when $m$ divides $t^n - 1$. So the rule $d^j \mapsto \varphi^j$ is well defined (if $d^j = d^{j'}$ then $n$ divides $j - j'$, and $\varphi^j = \varphi^{j'}$), and it is a homomorphism from $C_n$ to the automorphism group of $C_m$.
+
+  The semidirect product $C_m \rtimes C_n$ is the set of pairs $(x, d^j)$ with $(x, d^j)(y, d^l) = (x\, \varphi^j(y),\ d^{j+l})$; it is a group of order $mn$ ([[grp.products.semidirect-product]]). Put $a = (c, e)$ and $b = (e, d)$. Then $a^i b^j = (c^i, d^j)$, so $a$ and $b$ generate and the $mn$ elements $a^i b^j$ are different; $a^m = e$ and $b^n = e$; and
+
+  $$(a^i b^j)(a^k b^l) = (c^i\, \varphi^j(c^k),\ d^{j+l}) = (c^{\,i + t^j k},\ d^{\,j+l}) = a^{\,i + t^j k}\, b^{\,j+l}.$$
+
+  With $j = k = 1$ and $i = l = 0$ the left side is $b \cdot a$ and the right side is $a^t b$, so $ba = a^t b$. The rest follows from this model as in Step 4 of Proof A. $\blacksquare$
+source:
+  path: lessons/groups/free/01-words-and-relations.md
+  first: 366
+  last: 389
+cited_uses:
+- atom: grp.free.metacyclic-by-generators.proof-realise-as-maps-of-pairs
+  citation: '[[grp.homs.aut-of-cyclic]], [[grp.products.semidirect-product]], [[grp.free.model-gives-lower-bound]],
+    [[grp.free.metacyclic-by-generators.proof-realise-as-maps-of-pairs]] (Steps 1, 2 and 4).'
+- atom: grp.free.model-gives-lower-bound
+  citation: '[[grp.homs.aut-of-cyclic]], [[grp.products.semidirect-product]], [[grp.free.model-gives-lower-bound]],
+    [[grp.free.metacyclic-by-generators.proof-realise-as-maps-of-pairs]] (Steps 1, 2 and 4).'
+- atom: grp.homs.aut-of-cyclic
+  citation: '[[grp.homs.aut-of-cyclic]], [[grp.products.semidirect-product]], [[grp.free.model-gives-lower-bound]],
+    [[grp.free.metacyclic-by-generators.proof-realise-as-maps-of-pairs]] (Steps 1, 2 and 4).'
+- atom: grp.products.semidirect-product
+  citation: '[[grp.homs.aut-of-cyclic]], [[grp.products.semidirect-product]], [[grp.free.model-gives-lower-bound]],
+    [[grp.free.metacyclic-by-generators.proof-realise-as-maps-of-pairs]] (Steps 1, 2 and 4).'
+legacy_target: grp.free.metacyclic-by-generators
+references:
+- grp.free.metacyclic-by-generators.proof-realise-as-maps-of-pairs
+- grp.free.model-gives-lower-bound
+- grp.homs.aut-of-cyclic
+- grp.products.semidirect-product
+annotations:
+  uses_note:
+  - '[[grp.homs.aut-of-cyclic]], [[grp.products.semidirect-product]], [[grp.free.model-gives-lower-bound]],
+    [[grp.free.metacyclic-by-generators.proof-realise-as-maps-of-pairs]] (Steps 1, 2 and 4).'
+  packaging:
+  - 'Direct: an instance of a general construction.'

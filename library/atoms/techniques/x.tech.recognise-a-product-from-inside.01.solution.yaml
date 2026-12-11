@@ -1,0 +1,34 @@
+id: x.tech.recognise-a-product-from-inside.01.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* $U$ is abelian, so every subgroup is normal, and two subgroups that meet only in $1$ and whose orders multiply to $8$ will split it. The only work is to find them.
+
+  **Answer.** $U = \langle 3 \rangle \times \langle 11 \rangle \cong C_4 \times C_2$; it is not cyclic.
+
+  The units are $1, 3, 7, 9, 11, 13, 17, 19$. The powers of $3$ are $3$, $9$, $27 \equiv 7$, $21 \equiv 1$, so $\langle 3 \rangle = \lbrace 1, 3, 9, 7 \rbrace$ has order $4$. Since $11^2 = 121 \equiv 1$, $\langle 11 \rangle = \lbrace 1, 11 \rbrace$ has order $2$, and $11 \notin \langle 3 \rangle$, so the two subgroups meet only in $1$. Then $|\langle 3 \rangle \langle 11 \rangle| = 8$, and indeed $11 \cdot 3 = 33 \equiv 13$, $11 \cdot 9 = 99 \equiv 19$, $11 \cdot 7 = 77 \equiv 17$ supply the other four units. Both subgroups are normal, so $U \cong C_4 \times C_2$ ([[grp.products.internal-direct-product]]).
+
+  It is not cyclic: in $C_4 \times C_2$ the order of an element is the least common multiple of the orders of its coordinates ([[grp.products.order-in-product]]), which divides $4$; so no element has order $8$.
+source:
+  path: lessons/techniques/recognise-a-product-from-inside.md
+  first: 297
+  last: 316
+solves: x.tech.recognise-a-product-from-inside.01
+techniques:
+- atom: tech.recognise-a-product-from-inside
+  citation: '[[tech.recognise-a-product-from-inside]].'
+references:
+- grp.products.crt-units
+- grp.products.eg-units-mod-8-and-15
+- grp.products.internal-direct-product
+- grp.products.order-in-product
+- grp.zoo.units-mod-n
+- tech.recognise-a-product-from-inside
+annotations:
+  technique_note:
+  - '[[tech.recognise-a-product-from-inside]].'
+  related_uses:
+  - '[[grp.products.eg-units-mod-8-and-15]] does the same for the units modulo $8$ and $15$; [[grp.products.crt-units]]
+    explains the result, since the units modulo $20$ are the units modulo $4$ times the units modulo $5$;
+    [[grp.zoo.units-mod-n]] says for which $n$ the unit group is cyclic.'

@@ -1,0 +1,18 @@
+id: grp.abelian.eg-cyclic-primary-parts
+kind: example
+cluster: abelian
+status: draft
+body: |-
+  **Example (a cyclic group).** Let $A = \langle g \rangle$ be cyclic of order $n = p_1^{e_1} \cdots p_m^{e_m}$. By part 3 of [[grp.abelian.primary-decomposition]], $A_{p_i} = A^{q_i}$, the set of $q_i$-th powers of elements $g^k$, which is $\langle g^{q_i} \rangle$. By [[grp.foundations.order-of-power]] the order of $g^{q_i}$ is $n / \gcd(n, q_i) = n / q_i = p_i^{e_i}$. So each primary component of a cyclic group is cyclic, and
+
+  $$C_n \cong C_{p_1^{e_1}} \times C_{p_2^{e_2}} \times \cdots \times C_{p_m^{e_m}} ,$$
+
+  which is the Chinese remainder theorem for cyclic groups ([[grp.products.crt]]) applied repeatedly. For $n = 360 = 2^3 \cdot 3^2 \cdot 5$ the components are $\langle g^{45} \rangle$, $\langle g^{40} \rangle$ and $\langle g^{72} \rangle$, of orders $8$, $9$ and $5$.
+source:
+  path: lessons/groups/abelian/04-primary-decomposition.md
+  first: 341
+  last: 347
+references:
+- grp.abelian.primary-decomposition
+- grp.foundations.order-of-power
+- grp.products.crt

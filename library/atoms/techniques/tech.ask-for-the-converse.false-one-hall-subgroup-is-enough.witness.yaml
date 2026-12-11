@@ -1,0 +1,15 @@
+id: tech.ask-for-the-converse.false-one-hall-subgroup-is-enough.witness
+kind: witness
+cluster: techniques
+status: draft
+body: |-
+  $A_5$ with $\pi = \lbrace 2, 3 \rbrace$. The five copies of $A_4$ in $A_5$ have order $12 = 2^2 \cdot 3$ and index $5$, so they are Hall $\lbrace 2, 3 \rbrace$-subgroups. But $A_5$ is not solvable: it is non-abelian and has no normal subgroups other than $\lbrace e \rbrace$ and itself. It is a smallest witness, since every group of order less than $60$ is solvable (see [[tech.ask-for-the-converse.eg-hall-converse]]).
+
+  *The step that breaks.* Forming the converse. The theorem's conclusion is "a Hall $\pi$-subgroup for **every** $\pi$", and its converse must assume all of them, as in [[tech.ask-for-the-converse.eg-hall-converse]]. Moving a single $\pi$ across the arrow gives the converse of a weaker theorem, Hall's theorem for that one $\pi$. That converse has a weaker hypothesis than the converse of the full theorem, and it is false. When a theorem's conclusion is a conjunction over all $\pi$, ask the converse of the strongest form of the theorem. For $A_5$ the sets $\lbrace 2, 5 \rbrace$ and $\lbrace 3, 5 \rbrace$ fail, and that is what the true converse uses.
+source:
+  path: lessons/techniques/ask-for-the-converse.md
+  first: 207
+  last: 217
+refutes: tech.ask-for-the-converse.false-one-hall-subgroup-is-enough
+references:
+- tech.ask-for-the-converse.eg-hall-converse

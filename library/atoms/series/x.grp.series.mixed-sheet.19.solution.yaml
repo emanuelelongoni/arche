@@ -1,0 +1,49 @@
+id: x.grp.series.mixed-sheet.19.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  Each $\pi_I$ is a normal endomorphism, as the projection of the decomposition $G = S_I \times S_J$, where $J$ is the complement of $I$ ([[grp.series.direct-factors-and-idempotents]]); and different sets $I$ give different images.
+
+  Let $f$ be a normal endomorphism of $G$.
+
+  *Step 1: the image.* For $g, x \in G$, $g f(x) g^{-1} = f(g x g^{-1})$, so $\operatorname{im} f$ is a normal subgroup of $G$. Hence $\operatorname{im} f = S_I$ for a set $I$ (part 1 of [[grp.series.normal-subgroups-of-products-of-simple-groups]]). Let $J$ be the complement of $I$.
+
+  *Step 2: $g^{-1} f(g)$ centralises the image.* For $g, x \in G$,
+
+  $$f(g)\, f(x)\, f(g)^{-1} = f(g x g^{-1}) = g\, f(x)\, g^{-1},$$
+
+  so $g^{-1} f(g)$ commutes with $f(x)$. Thus $g^{-1} f(g) \in C_G(S_I)$. By part 4 of [[grp.series.direct-factors-and-normality]], an element centralises $S_i$ exactly when its $i$-th component is in $Z(S_i) = 1$; so $C_G(S_I) = S_J$.
+
+  *Step 3.* Write $g = g_I g_J$ with $g_I \in S_I$, $g_J \in S_J$. By Step 2, $f(g) = g_I g_J t$ with $t \in S_J$. But $f(g) \in S_I$, and the decomposition of an element as a product of an element of $S_I$ and one of $S_J$ is unique; so $f(g) = g_I$ (and $t = g_J^{-1}$). That is, $f = \pi_I$.
+
+  *The abelian contrast.* In an abelian group every endomorphism is normal. The endomorphisms of $C_p^k$, a vector space of dimension $k$ over $\mathbb{F}_p$, are its linear maps: $p^{k^2}$ of them. For $k = 2$, $p = 2$ this is $16$, against $4$ for $A_5 \times A_5$.
+
+  So all normal endomorphisms of $G$ are idempotent, and there is nothing for Fitting's lemma to do. This fits the fact that $G$ has only one Remak decomposition ([[grp.series.unique-decomposition-without-central-automorphisms]]).
+source:
+  path: lessons/groups/series/14-mixed-sheet.md
+  first: 949
+  last: 978
+solves: x.grp.series.mixed-sheet.19
+techniques:
+- atom: tech.project-onto-a-factor
+  citation: '[[tech.project-onto-a-factor]]: the endomorphism is identified by comparing components in
+    $S_I \times S_J$.'
+references:
+- grp.series.central-automorphism
+- grp.series.direct-factors-and-idempotents
+- grp.series.direct-factors-and-normality
+- grp.series.normal-subgroups-of-products-of-simple-groups
+- grp.series.unique-decomposition-without-central-automorphisms
+- tech.project-onto-a-factor
+- x.grp.series.fitting-lemma.05
+- x.grp.series.minimal-normal-subgroups.14
+annotations:
+  technique_note:
+  - '[[tech.project-onto-a-factor]]: the endomorphism is identified by comparing components in $S_I \times
+    S_J$.'
+  related_uses:
+  - '[[x.grp.series.fitting-lemma.05]] counts the normal endomorphisms of $V_4$, $S_3$, $D_4$ and $Q_8$;
+    [[grp.series.central-automorphism]] treats the endomorphisms that differ from the identity by central
+    elements, of which this group has only the identity; [[x.grp.series.minimal-normal-subgroups.14]]
+    finds the automorphisms of $S \times \cdots \times S$.'

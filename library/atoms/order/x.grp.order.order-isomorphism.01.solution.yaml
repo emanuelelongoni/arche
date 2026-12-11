@@ -1,0 +1,38 @@
+id: x.grp.order.order-isomorphism.01.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** (a) Order embedding, not an isomorphism. (b) Neither order-preserving nor order-reversing. (c) Order embedding, not an isomorphism. (d) Order embedding, not an isomorphism. (e) Order-reversing (an anti-automorphism), not order-preserving. (f) Order-reversing (an anti-automorphism), not order-preserving. (g) Order embedding, not an isomorphism. None of (a), (c), (d), (g) is order-reversing.
+
+  (a) $m \le n \iff m + 1 \le n + 1$, so it preserves and reflects. $0$ is not a value, so it is not onto. It is not order-reversing: $0 \le 1$ but $2 \not\le 1$.
+
+  (b) $1 \mid 2$, but $2 \nmid 3$, so it does not preserve the order; and $3 \nmid 2$, so it does not reverse it.
+
+  (c) $m \le n \iff 2m \le 2n$; $1$ is not a value. Not reversing: $0 \le 1$ and $2 \not\le 0$.
+
+  (d) $m \mid n \iff 2m \mid 2n$ ([[grp.order.eg-doubling-is-an-embedding]]); $1$ is not a value. Not reversing: $1 \mid 2$ and $4 \nmid 2$.
+
+  (e) $d \mid d'$ implies $(12/d') \mid (12/d)$ ([[grp.order.eg-order-reversing-bijections]]), and the map is its own inverse, so it is an anti-automorphism. It is not order-preserving: $1 \mid 2$ but $12 \nmid 6$.
+
+  (f) $A \subseteq B \iff X \setminus B \subseteq X \setminus A$, and the map is its own inverse. Not order-preserving: $\varnothing \subseteq X$ but $X \not\subseteq \varnothing$.
+
+  (g) If $m \mid n$, say $n = mk$, then $n^2 = m^2 k^2$, so $m^2 \mid n^2$. Conversely suppose $m^2 \mid n^2$. If $m = 0$ then $n^2 = 0$, so $n = 0$ and $m \mid n$. If $n = 0$ then $m \mid n$. Otherwise, for each prime $p$ let $\alpha$ and $\beta$ be the exponents of $p$ in $m$ and $n$; then $2\alpha \le 2\beta$ by unique factorisation, so $\alpha \le \beta$, and $m \mid n$. So the map is an embedding. $2$ is not a square, so it is not onto. Not reversing: $1 \mid 2$ and $4 \nmid 1$.
+source:
+  path: lessons/groups/order/05-order-isomorphism.md
+  first: 494
+  last: 523
+solves: x.grp.order.order-isomorphism.01
+techniques: []
+references:
+- grp.order.eg-doubling-is-an-embedding
+- grp.order.eg-order-reversing-bijections
+- grp.order.finite-injective-iff-surjective
+annotations:
+  technique_note:
+  - None from the registry. Each part tests the definitions on the map, with a pair of elements as witness
+    for each failure.
+  related_uses:
+  - 'The non-surjective embeddings (a), (c), (d), (g) are possible only because $\mathbb{N}$ is infinite:
+    by [[grp.order.finite-injective-iff-surjective]] an order embedding of a finite poset into itself
+    is onto. Order-reversing involutions such as (e) and (f) are the self-dualities of [[grp.order.eg-order-reversing-bijections]].'

@@ -31,7 +31,7 @@ This repo holds the knowledge graph of Archē (arche.academy), an open-source le
 ## Writing nodes
 
 - One node per file at `graph/nodes/<course-id>/<node-id>.yaml`. To write many nodes, author them as one multi-document YAML file under `authoring/` and run `python3 tools/split_bundle.py authoring/<file>.yaml`, which writes the individual files. Then delete the bundle.
-- Use the gold-standard slice as your model of quality and density: `graph/nodes/ib-topological-spaces/` and `graph/nodes/ib-analysis-ii/`.
+- Use the gold-standard slice as your model of quality and density: `graph/nodes/ib-analysis-ii/`.
 - Every `requires` edge needs a specific `reason`. Every anchor must exist in the pinned Mathlib: check with the lean-lsp-mcp server if it's configured, otherwise search the Mathlib source at the commit in `lean/lakefile.toml`.
 - New nodes are `status: draft`. Never set `status: reviewed`; only a human does that.
 - Don't edit a node with `status: reviewed` unless the job explicitly lists it.

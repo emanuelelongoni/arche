@@ -1,0 +1,31 @@
+id: x.grp.series.chief-series.17.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  Fix a chief series $G = G_0 > \cdots > G_c = 1$. By parts 1 and 3 of [[grp.series.chief-factor-structure]], $G_i/G_{i+1}$ is a direct product of $k_i \ge 1$ copies of a simple group, and $l = k_0 + \cdots + k_{c-1}$. So $l \ge c$, with equality exactly when every $k_i = 1$, that is, when every factor of this chief series is simple. (A direct product of $k \ge 2$ non-trivial groups is not simple: its first factor is a proper non-trivial normal subgroup.)
+
+  (i) $\Leftrightarrow$ (ii). By the last paragraph, (i) holds exactly when every factor of the fixed chief series is simple. Every chief factor of $G$ is isomorphic to a factor of the fixed series (part 2 of [[grp.series.chief-jordan-holder]]), so that is the same as (ii).
+
+  (ii) $\Rightarrow$ (iii). The fixed chief series is a normal series with simple factors, so it is a composition series with all terms normal.
+
+  (iii) $\Rightarrow$ (i). Let $G = L_0 > \cdots > L_l = 1$ be a composition series with every $L_j \trianglelefteq G$; its length is $l$ ([[grp.series.composition-factors]]). It is a normal series without repeated terms. If $X \trianglelefteq G$ with $L_{j+1} < X < L_j$, then $X/L_{j+1}$ would be a proper non-trivial normal subgroup of the simple group $L_j/L_{j+1}$. So there is no such $X$, the series is a chief series by (ii) of [[grp.series.chief-iff-minimal-normal-factors]], and $c = l$.
+source:
+  path: lessons/groups/series/09-chief-series.md
+  first: 944
+  last: 963
+solves: x.grp.series.chief-series.17
+techniques: []
+references:
+- grp.series.chief-factor-structure
+- grp.series.chief-iff-minimal-normal-factors
+- grp.series.chief-jordan-holder
+- grp.series.composition-factors
+- grp.series.false-chief-length-equals-composition-length
+- grp.solvable.supersolvable-group
+annotations:
+  technique_note:
+  - None from the registry. The solution reads the two lengths off one chief series by the structure theorem.
+  related_uses:
+  - '[[grp.series.false-chief-length-equals-composition-length]]; Exercise 7 (for $p$-groups (iii) always
+    holds); [[grp.solvable.supersolvable-group]], where (iii) holds with factors of prime order.'

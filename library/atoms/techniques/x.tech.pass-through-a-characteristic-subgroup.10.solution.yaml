@@ -1,0 +1,39 @@
+id: x.tech.pass-through-a-characteristic-subgroup.10.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* A normal subgroup is in hand, and the move would give normal subgroups of $G$ inside $N$, such as the subgroup of order $3$. But the question is about how the rest of $G$ sits next to $N$, and for that what matters is which automorphisms of $N$ conjugation by elements of $G$ can induce. The automorphism group of $S_3$ is small and known.
+
+  Let $C = C_G(N)$. It is normal in $G$: for $g \in G$, $c \in C$ and $x \in N$, $g c g^{-1}$ commutes with $x$ because $c$ commutes with $g^{-1} x g$, which lies in $N$ ([[grp.cosets.centraliser-normal-in-normaliser]] with $N_G(N) = G$).
+
+  *$N \cap C = \lbrace e \rbrace$.* An element of $N \cap C$ commutes with all of $N$, so it lies in $Z(N)$, and the centre of $S_3$ is trivial.
+
+  *$NC = G$.* Let $g \in G$. The restriction of $c_g$ to $N$ is an automorphism of $N$, because $N$ is normal. Every automorphism of $S_3$ is a conjugation by an element of $S_3$ ([[grp.homs.aut-of-s3]]), so there is $n \in N$ with $g x g^{-1} = n x n^{-1}$ for all $x \in N$. Then $n^{-1} g$ commutes with every $x \in N$, so $n^{-1} g \in C$ and $g = n \cdot n^{-1} g \in NC$.
+
+  $N$ and $C$ are normal, $NC = G$ and $N \cap C = \lbrace e \rbrace$, so $G$ is their internal direct product ([[grp.products.internal-direct-product]]).
+source:
+  path: lessons/techniques/pass-through-a-characteristic-subgroup.md
+  first: 448
+  last: 469
+solves: x.tech.pass-through-a-characteristic-subgroup.10
+techniques:
+- atom: tech.act-on-normal-subgroup-by-automorphisms
+  citation: '[[tech.act-on-normal-subgroup-by-automorphisms]] and [[tech.recognise-a-product-from-inside]].'
+- atom: tech.recognise-a-product-from-inside
+  citation: '[[tech.act-on-normal-subgroup-by-automorphisms]] and [[tech.recognise-a-product-from-inside]].'
+references:
+- grp.cosets.centraliser-normal-in-normaliser
+- grp.homs.aut-of-s3
+- grp.homs.inner-automorphisms
+- grp.homs.n-over-c
+- grp.permutations.aut-of-sn
+- grp.products.internal-direct-product
+- tech.act-on-normal-subgroup-by-automorphisms
+- tech.recognise-a-product-from-inside
+annotations:
+  technique_note:
+  - '[[tech.act-on-normal-subgroup-by-automorphisms]] and [[tech.recognise-a-product-from-inside]].'
+  related_uses:
+  - '[[grp.homs.n-over-c]], the general form of the first step; [[grp.permutations.aut-of-sn]], which
+    gives the same result with $S_n$ in place of $S_3$ for every $n \ge 3$ other than $6$; [[grp.homs.inner-automorphisms]].'

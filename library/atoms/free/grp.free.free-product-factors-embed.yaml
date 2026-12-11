@@ -1,0 +1,19 @@
+id: grp.free.free-product-factors-embed
+kind: statement
+cluster: free
+status: draft
+body: |-
+  **Theorem (the factors inside a free product).** Let $(P, j_G, j_H)$ be a free product of two groups $G$ and $H$.
+
+  1. *(Retraction.)* There is exactly one homomorphism $r_G \colon P \to G$ with $r_G \circ j_G = \mathrm{id}_G$ and $r_G(j_H(h)) = e$ for all $h \in H$. So $j_G$ is injective and $r_G$ is onto. In $G \ast H$, $r_G$ sends a reduced sequence to the product, in order, of its terms from $G$.
+  2. *(Trivial intersection.)* $j_G(G) \cap j_H(H) = \lbrace e \rbrace$.
+  3. *(Kernel.)* The kernel of $r_G$ is the normal closure of $j_H(H)$ in $P$ ([[grp.cosets.normal-closure]]). So the quotient of $P$ by the normal closure of $j_H(H)$ is isomorphic to $G$.
+  4. *(The direct product.)* There is exactly one homomorphism $\pi \colon P \to G \times H$ with $\pi(j_G(g)) = (g, e)$ and $\pi(j_H(h)) = (e, h)$. It is $\pi(z) = (r_G(z), r_H(z))$, and it is onto. If $g \ne e$ and $h \ne e$, the commutator $j_G(g)\, j_H(h)\, j_G(g)^{-1} j_H(h)^{-1}$ lies in the kernel of $\pi$ and is not $e$; so $\pi$ is injective only if $G$ or $H$ is trivial.
+
+  Statements 1 to 3, and all of 4 except "is not $e$", use only the universal property. The retraction and normal-closure statements hold for each factor of a free product of any family, where the kernel is the normal closure of the images of all the other factors: the retraction onto $G_i$ is induced by the identity of $G_i$ and the trivial homomorphisms on the other factors.
+source:
+  path: lessons/groups/free/11-free-products.md
+  first: 176
+  last: 185
+references:
+- grp.cosets.normal-closure

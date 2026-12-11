@@ -1,0 +1,46 @@
+id: x.grp.series.fitting-lemma.16.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Answer.** (a) $6$ automorphisms, $4$ nilpotent, $6$ neither. (b) All $6$ such pairs.
+
+  Every element of $V_4$ other than $e$ has order $2$, so $V_4$ is a vector space of dimension $2$ over the field $\mathbb{F}_2$ with two elements, its subgroups are its subspaces and its endomorphisms are the linear maps: $2 \times 2$ matrices over $\mathbb{F}_2$, of which there are $2^4 = 16$.
+
+  (a) *Automorphisms.* An automorphism sends $a$ to one of the three elements other than $e$ and $b$ to one of the two remaining ones, and every such choice gives an automorphism; so there are $6$.
+
+  *Nilpotent.* Let $f \ne 0$ be nilpotent. It is not injective, so its kernel has order $2$ or $4$, and not $4$ since $f \ne 0$. So $\ker f = \lbrace e, c \rbrace$ for one of the three elements $c \ne e$, and $\operatorname{im} f$ has order $2$. If $\operatorname{im} f$ were $\lbrace e, c' \rbrace$ with $c' \ne c$, then $f(c') \ne e$, so $f(c') = c'$ and no power of $f$ would kill $c'$. So $\operatorname{im} f = \ker f = \lbrace e, c \rbrace$, and $f$ is the map
+
+  $$N_c : \quad c \mapsto e, \qquad x \mapsto c \ \text{ for } x \notin \lbrace e, c \rbrace .$$
+
+  Each $N_c$ is an endomorphism (it is the quotient map onto $V_4 / \langle c \rangle$, a group of order $2$, followed by the isomorphism of that group with $\langle c \rangle$), and $N_c \circ N_c = 0$. So the nilpotent endomorphisms are $0$, $N_a$, $N_b$, $N_{ab}$: four.
+
+  *Neither.* $16 - 6 - 4 = 6$. These are the endomorphisms with kernel $\langle c \rangle$ and image $\langle c' \rangle$, $c' \ne c$; each satisfies $f \circ f = f$ and is a projection onto $\langle c' \rangle$ along $\langle c \rangle$.
+
+  (b) Let $c \ne d$ be two of the three elements other than $e$; the third is $cd$. Then
+
+  $$(N_c + N_d)(c) = e \cdot d = d, \qquad (N_c + N_d)(d) = c \cdot e = c, \qquad (N_c + N_d)(cd) = c \cdot d = cd .$$
+
+  So $N_c + N_d$ exchanges $c$ and $d$ and fixes $cd$: an automorphism. There are $3 \cdot 2 = 6$ ordered pairs $(c, d)$, and all of them work. (And $N_c + N_c = 0$.)
+
+  So in $V_4$ the sum of two different non-zero nilpotent endomorphisms is never nilpotent. This is the opposite of what happens in an indecomposable group.
+source:
+  path: lessons/groups/series/12-fitting-lemma.md
+  first: 1072
+  last: 1108
+solves: x.grp.series.fitting-lemma.16
+techniques:
+- atom: tech.do-linear-algebra-over-fp
+  citation: '[[tech.do-linear-algebra-over-fp]]: $V_4$ is read as a plane over $\mathbb{F}_2$.'
+references:
+- grp.products.endomorphisms-as-matrices
+- grp.series.eg-idempotent-endomorphisms-of-small-groups
+- grp.series.false-sum-of-nilpotent-endomorphisms-is-nilpotent
+- tech.do-linear-algebra-over-fp
+annotations:
+  technique_note:
+  - '[[tech.do-linear-algebra-over-fp]]: $V_4$ is read as a plane over $\mathbb{F}_2$.'
+  related_uses:
+  - '[[grp.series.false-sum-of-nilpotent-endomorphisms-is-nilpotent]]; [[grp.series.eg-idempotent-endomorphisms-of-small-groups]],
+    which counts the $8$ idempotent endomorphisms of $V_4$ (the $6$ here, with $0$ and $\mathrm{id}$);
+    [[grp.products.endomorphisms-as-matrices]].'

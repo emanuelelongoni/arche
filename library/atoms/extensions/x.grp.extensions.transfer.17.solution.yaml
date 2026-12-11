@@ -1,0 +1,44 @@
+id: x.grp.extensions.transfer.17.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  Let $P = \langle x \rangle$ be a Sylow $2$-subgroup, of order $2^a$ with $a \ge 1$, and $m = [G:P]$, which is odd. $P$ is abelian, so the transfer is a homomorphism $V \colon G \to P$. Let $P^2 = \langle x^2 \rangle$, the subgroup of order $2^{a-1}$, of index $2$ in $P$; and let $\rho \colon P \to P/P^2$ be the quotient map, onto a group of order $2$. We show that $\rho \circ V$ is onto; its kernel is then a normal subgroup of index $2$.
+
+  *Parity of the fixed cosets.* The subgroup $\langle x \rangle$, of order $2^a$, acts on the $m$ left cosets of $P$; its orbits are the cycles of $x$, and each has length dividing $2^a$, so length $1$ or an even number. Hence the number $f$ of cosets fixed by $x$ satisfies $f \equiv m \equiv 1$ modulo $2$.
+
+  *The factors modulo $P^2$.* By the cycle formula, $V(x)$ is the product of the elements $y_j = x_j^{-1} x^{n_j} x_j \in P$. In a cyclic group of order $2^a$ there is exactly one subgroup of each order dividing $2^a$ ([[grp.foundations.subgroups-of-cyclic]]), so $P^2$ consists exactly of the elements of order dividing $2^{a-1}$.
+
+  - If $n_j = 1$, then $y_j = x_j^{-1} x x_j$ has the same order as $x$, namely $2^a$, so $y_j \notin P^2$ and $\rho(y_j)$ is the non-trivial element.
+  - If $n_j$ is even, then $x^{n_j} \in \langle x^2 \rangle$ has order dividing $2^{a-1}$, and so does its conjugate $y_j$; so $y_j \in P^2$ and $\rho(y_j)$ is trivial.
+
+  So $\rho(V(x))$ is the non-trivial element raised to the power $f$, which is odd. Hence $\rho \circ V$ is onto the group of order $2$, and its kernel is normal of index $2$ by the first isomorphism theorem. $\blacksquare$
+
+  With $a = 1$ this is Exercise 15. The kernel $G_1$ does not contain $x$, so $P G_1 = G$ and $P \cap G_1$, a Sylow $2$-subgroup of $G_1$, is cyclic of order $2^{a-1}$. Applying the result to $G_1$, then to the kernel found in it, and so on $a$ times, gives a subgroup $N$ of odd order and index $2^a$. Every element of odd order of $G$ lies in each kernel in turn (its image in a group of order $2$ has odd order, so is trivial), so $N$ is the set of elements of odd order of $G$; that set is closed under conjugation, so $N$ is normal in $G$. This is the case $p = 2$ of [[grp.extensions.cyclic-sylow-smallest-prime]].
+source:
+  path: lessons/groups/extensions/06-transfer.md
+  first: 676
+  last: 700
+solves: x.grp.extensions.transfer.17
+techniques:
+- atom: tech.act-on-cosets
+  citation: '[[tech.use-the-transfer]], [[tech.count-fixed-points-mod-p]], [[tech.act-on-cosets]].'
+- atom: tech.count-fixed-points-mod-p
+  citation: '[[tech.use-the-transfer]], [[tech.count-fixed-points-mod-p]], [[tech.act-on-cosets]].'
+- atom: tech.use-the-transfer
+  citation: '[[tech.use-the-transfer]], [[tech.count-fixed-points-mod-p]], [[tech.act-on-cosets]].'
+references:
+- grp.actions.fixed-point-congruence
+- grp.extensions.cyclic-sylow-smallest-prime
+- grp.extensions.focal-subgroup
+- grp.foundations.subgroups-of-cyclic
+- grp.sylow.counting
+- tech.act-on-cosets
+- tech.count-fixed-points-mod-p
+- tech.use-the-transfer
+annotations:
+  technique_note:
+  - '[[tech.use-the-transfer]], [[tech.count-fixed-points-mod-p]], [[tech.act-on-cosets]].'
+  related_uses:
+  - Composing the transfer with a further quotient of $P$ is the move of [[grp.extensions.focal-subgroup]].
+    The fixed-point count modulo $p$ is the engine of [[grp.actions.fixed-point-congruence]] and of [[grp.sylow.counting]].

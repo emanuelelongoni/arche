@@ -1,0 +1,28 @@
+id: grp.pgroups.extraspecial-normal-form
+kind: statement
+cluster: pgroups
+status: draft
+body: |-
+  **Theorem (normal form; the data of a symplectic family determine the group).** Let $G$ be an extraspecial group of order $p^{1+2n}$, $z$ a generator of $Z = Z(G)$, and $x_1, y_1, \dots, x_n, y_n$ a symplectic family for $z$. Since $x^p \in Z$ for every $x$, there are numbers $\varepsilon_i, \delta_i \in \lbrace 0, 1, \dots, p - 1 \rbrace$ with
+
+  $$x_i^p = z^{\varepsilon_i}, \qquad y_i^p = z^{\delta_i} .$$
+
+  Call the list $(\varepsilon_1, \delta_1), \dots, (\varepsilon_n, \delta_n)$ the *data* of the family. For integers $a_1, b_1, \dots, a_n, b_n, c$ put
+
+  $$w(a, b, c) = x_1^{a_1} y_1^{b_1}\, x_2^{a_2} y_2^{b_2} \cdots x_n^{a_n} y_n^{b_n}\, z^c .$$
+
+  1. Every element of $G$ equals $w(a, b, c)$ for exactly one choice of exponents with $0 \le a_i, b_i, c < p$.
+  2. For all integer exponents,
+     $$w(a, b, c)\, w(a', b', c') = w\Bigl(a + a',\ b + b',\ c + c' - \sum_{i=1}^n b_i a'_i\Bigr),$$
+     and $w(a, b, c)$ is unchanged if some $a_i$ is replaced by $a_i + p$ and $c$ by $c - \varepsilon_i$, or some $b_i$ by $b_i + p$ and $c$ by $c - \delta_i$, or $c$ by $c + p$.
+  3. If $G^\ast$ is an extraspecial group of the same order with a symplectic family $x_1^\ast, y_1^\ast, \dots$ for a generator $z^\ast$ of its centre, and the two families have the same data, then there is an isomorphism $G \to G^\ast$ with $x_i \mapsto x_i^\ast$, $y_i \mapsto y_i^\ast$ and $z \mapsto z^\ast$.
+source:
+  path: lessons/groups/pgroups/13-extraspecial.md
+  first: 221
+  last: 235
+references: []
+relations:
+- relation: generalises
+  target: grp.pgroups.heisenberg-recognition
+  reason: For n = 1 and data (0, 0) the normal form x^a y^b z^c, its product rule and the isomorphism
+    it gives are those of the recognition theorem for the Heisenberg group.

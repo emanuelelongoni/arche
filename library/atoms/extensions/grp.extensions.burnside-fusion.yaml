@@ -1,0 +1,19 @@
+id: grp.extensions.burnside-fusion
+kind: statement
+cluster: extensions
+status: draft
+body: |-
+  **Theorem (Burnside's fusion lemma).** Let $P$ be an abelian Sylow $p$-subgroup of $G$. If $x, y \in P$ and $y = g x g^{-1}$ for some $g \in G$, then $y = u x u^{-1}$ for some $u \in N_G(P)$.
+
+  In words: two elements of an abelian Sylow subgroup that are conjugate in $G$ are already conjugate in the normaliser. The hypothesis that $P$ is abelian cannot be dropped (Exercise 10 finds the smallest witness), and the normaliser cannot be replaced by the centraliser ([[grp.extensions.false-fusion-in-the-centraliser]]).
+source:
+  path: lessons/groups/extensions/08-burnside-normal-complement.md
+  first: 159
+  last: 163
+references:
+- grp.extensions.false-fusion-in-the-centraliser
+relations:
+- relation: same-idea-as
+  target: grp.sylow.frattini-argument
+  reason: Both correct a given element of G by an element of a subgroup in which all the relevant Sylow
+    subgroups are conjugate, so that the product normalises a chosen Sylow subgroup.

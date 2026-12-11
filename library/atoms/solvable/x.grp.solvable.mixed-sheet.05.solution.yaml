@@ -1,0 +1,49 @@
+id: x.grp.solvable.mixed-sheet.05.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  $72 = 2^3 \cdot 3^2$.
+
+  *Solution A.* The order has only two prime divisors, so every group of order $72$ is solvable by Burnside's theorem ([[grp.solvable.burnside-paqb]]). This rests on a theorem the library states and does not prove.
+
+  *Solution B.* Let $|G| = 72$ and let $n_3$ be the number of Sylow $3$-subgroups. Then $n_3$ divides $8$ and $n_3 \equiv 1 \pmod 3$, so $n_3 \in \lbrace 1, 4 \rbrace$ ([[grp.sylow.counting]]).
+
+  If $n_3 = 1$, the Sylow $3$-subgroup $P$, of order $9$, is normal; $P$ is a $p$-group, so solvable, and $G/P$ has order $8$, so it is solvable too; hence $G$ is solvable (part 3 of [[grp.solvable.closure-properties]]).
+
+  If $n_3 = 4$, conjugation permutes the four Sylow $3$-subgroups and gives a homomorphism $\varphi: G \to S_4$ ([[grp.actions.n-factorial]]). Since $72$ does not divide $24$, $\varphi$ is not injective: $K = \ker \varphi \ne 1$. The action is transitive ([[grp.sylow.conjugacy]]), so $4$ divides $|\varphi(G)|$, which also divides $24$; so $|\varphi(G)| \in \lbrace 4, 8, 12, 24 \rbrace$, and $|K| = 72/|\varphi(G)| \in \lbrace 18, 9, 6, 3 \rbrace$. Every group of order less than $60$ is solvable ([[grp.solvable.order-below-60-solvable]]), so $K$ is solvable; $\varphi(G) \cong G/K$ is a subgroup of the solvable group $S_4$. So $G$ is solvable.
+
+  *Comparison.* Solution A needs only the order's prime divisors, and so settles every order $p^aq^b$ at once, but it rests on a deep theorem. Solution B uses Sylow's theorems and the theorem on orders below $60$, both proved in the library, and has to look at this order in particular.
+source:
+  path: lessons/groups/solvable/10-mixed-sheet.md
+  first: 340
+  last: 363
+solves: x.grp.solvable.mixed-sheet.05
+techniques:
+- atom: tech.assemble-from-normal-subgroup-and-quotient
+  citation: '[[tech.narrow-the-sylow-count]] and [[tech.compare-the-order-with-n-factorial]] in Solution
+    B; [[tech.assemble-from-normal-subgroup-and-quotient]] in both cases of Solution B.'
+- atom: tech.compare-the-order-with-n-factorial
+  citation: '[[tech.narrow-the-sylow-count]] and [[tech.compare-the-order-with-n-factorial]] in Solution
+    B; [[tech.assemble-from-normal-subgroup-and-quotient]] in both cases of Solution B.'
+- atom: tech.narrow-the-sylow-count
+  citation: '[[tech.narrow-the-sylow-count]] and [[tech.compare-the-order-with-n-factorial]] in Solution
+    B; [[tech.assemble-from-normal-subgroup-and-quotient]] in both cases of Solution B.'
+references:
+- grp.actions.n-factorial
+- grp.solvable.burnside-paqb
+- grp.solvable.closure-properties
+- grp.solvable.order-below-60-solvable
+- grp.sylow.conjugacy
+- grp.sylow.counting
+- grp.sylow.no-simple-below-60
+- tech.assemble-from-normal-subgroup-and-quotient
+- tech.compare-the-order-with-n-factorial
+- tech.narrow-the-sylow-count
+- x.grp.solvable.mixed-sheet.10
+annotations:
+  technique_note:
+  - '[[tech.narrow-the-sylow-count]] and [[tech.compare-the-order-with-n-factorial]] in Solution B; [[tech.assemble-from-normal-subgroup-and-quotient]]
+    in both cases of Solution B.'
+  related_uses:
+  - '[[grp.solvable.order-below-60-solvable]]; [[grp.sylow.no-simple-below-60]]; [[x.grp.solvable.mixed-sheet.10]].'

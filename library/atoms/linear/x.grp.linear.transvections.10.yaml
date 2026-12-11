@@ -1,0 +1,20 @@
+id: x.grp.linear.transvections.10
+kind: problem
+cluster: linear
+status: draft
+body: |-
+  Here is a proof that $SL_2(F)$ is perfect when $F$ has more than three elements, with one step missing. Supply the missing step, and say exactly where it uses the size of $F$.
+
+  1. The derived subgroup lies in $SL_2(F)$, and the elementary transvections generate $SL_2(F)$; so it is enough to show that every $E_{12}(c)$ and every $E_{21}(c)$ is a commutator.
+  2. *(missing)*
+  3. Let $D = \mathrm{diag}(a, a^{-1})$ with $a$ as in step 2. Then $D E_{12}(x) D^{-1} = E_{12}(a^2 x)$, so $[D, E_{12}(x)] = E_{12}(a^2 x) E_{12}(-x) = E_{12}((a^2 - 1)x)$.
+  4. Taking $x = c/(a^2 - 1)$ gives $E_{12}(c)$ as a commutator; in the same way $[D, E_{21}(x)] = E_{21}((a^{-2} - 1)x)$ gives every $E_{21}(c)$.
+source:
+  path: lessons/groups/linear/04-transvections.md
+  first: 676
+  last: 696
+task:
+  level: 2
+  marking: judged
+  form: fill-step
+references: []

@@ -1,0 +1,407 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.series.mixed-sheet",
+    "title": "Mixed sheet on series, chief factors and direct decompositions",
+    "cluster": "grp.series",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.series.subnormal-closure-properties",
+        "reason": "The theorem on lengths makes a chain of subnormal subgroups into a subnormal series; Exercises 16 and 21 use images and intersections of subnormal subgroups."
+      },
+      {
+        "id": "grp.series.refine-to-composition-series",
+        "reason": "Proof A of the theorem on lengths refines a subnormal series without repeated terms to a composition series; Exercise 3 uses the same refinement."
+      },
+      {
+        "id": "grp.series.order-from-factors",
+        "reason": "The bound of the composition length by the logarithm of the order multiplies the orders of the composition factors."
+      },
+      {
+        "id": "grp.series.butterfly-grid",
+        "reason": "Exercise 4 computes the grid of two chief series."
+      },
+      {
+        "id": "grp.series.jordan-holder",
+        "reason": "Composition length and composition factors are used throughout."
+      },
+      {
+        "id": "grp.series.composition-factors",
+        "reason": "The multiplicities m_S(G) and the length l(G) are used in the theorem on lengths and in Exercises 1, 12 and 16."
+      },
+      {
+        "id": "grp.series.length-additive",
+        "reason": "Proof B of the theorem on lengths, and Exercises 1, 12 and 16, add lengths and multiplicities over a normal subgroup and its quotient."
+      },
+      {
+        "id": "grp.series.composition-factors-of-products",
+        "reason": "The length of a direct product of simple groups is the number of factors."
+      },
+      {
+        "id": "grp.series.two-maximal-normal-subgroups",
+        "reason": "The false statement on length 2 says when a group of length 2 is a product."
+      },
+      {
+        "id": "grp.series.counting-composition-series",
+        "reason": "The recursion over maximal normal subgroups counts the composition series in the pair, the examples and Exercises 2, 11, 13, 16 and 18; Exercise 16 extends its product formula."
+      },
+      {
+        "id": "grp.series.unique-composition-series",
+        "reason": "Exercise 9 examines an argument that ends with its criterion."
+      },
+      {
+        "id": "grp.series.eg-three-groups-with-factors-c2-and-a5",
+        "reason": "Exercise 7 ends with the three groups listed there."
+      },
+      {
+        "id": "grp.series.operator-group",
+        "reason": "A characteristic series is a composition series for the operator set Aut(G)."
+      },
+      {
+        "id": "grp.series.operator-composition-series",
+        "reason": "The definition of a characteristic series is that of a W-composition series."
+      },
+      {
+        "id": "grp.series.operator-jordan-holder",
+        "reason": "The theorem on characteristic series is deduced from it."
+      },
+      {
+        "id": "grp.series.special-cases-of-operators",
+        "reason": "It identifies the W-subgroups for W = Aut(G) and W = End(G); Exercise 8 computes with all four standard choices."
+      },
+      {
+        "id": "grp.series.minimal-normal-subgroup",
+        "reason": "Both proofs of the theorem on completely reducible groups, and Exercises 5 and 15, work with minimal normal subgroups."
+      },
+      {
+        "id": "grp.series.minimal-normal-subgroup-exists",
+        "reason": "A non-trivial normal subgroup of a finite group contains a minimal normal subgroup."
+      },
+      {
+        "id": "grp.series.minimal-normal-subgroups-commute",
+        "reason": "A minimal normal subgroup not contained in a normal subgroup meets it only in the identity; Proof A of the theorem on completely reducible groups and Exercise 5 rest on this."
+      },
+      {
+        "id": "grp.series.direct-factors-and-normality",
+        "reason": "A normal subgroup of a direct factor is normal in the whole group; the centraliser of a factor is used in Exercise 19."
+      },
+      {
+        "id": "grp.series.characteristically-simple-group",
+        "reason": "The factors of a characteristic series are characteristically simple, so powers of a simple group."
+      },
+      {
+        "id": "grp.series.normal-subgroups-of-products-of-simple-groups",
+        "reason": "Exercises 15 and 19 use the list of normal subgroups of a product of non-abelian simple groups."
+      },
+      {
+        "id": "grp.series.socle",
+        "reason": "One of the three descriptions of a completely reducible group is that it equals its socle; Proof B uses that the socle of a finite group is a product of simple groups."
+      },
+      {
+        "id": "grp.series.chief-series",
+        "reason": "Chief series and chief length are compared with the other lengths throughout."
+      },
+      {
+        "id": "grp.series.chief-jordan-holder",
+        "reason": "A normal series without repeated terms is no longer than a chief series and refines to one; matched chief factors are isomorphic as groups acted on by G."
+      },
+      {
+        "id": "grp.series.chief-factor-structure",
+        "reason": "The chief length is at most the composition length, with equality exactly when every chief factor is simple."
+      },
+      {
+        "id": "grp.series.centraliser-of-a-chief-factor",
+        "reason": "The pair and Exercises 2 and 18 count central chief factors."
+      },
+      {
+        "id": "grp.series.chain-conditions",
+        "reason": "Exercises 5, 14 and 17 assume Max-n or Min-n."
+      },
+      {
+        "id": "grp.series.indecomposable-group",
+        "reason": "The number of indecomposable factors is one of the lengths compared."
+      },
+      {
+        "id": "grp.series.indecomposability-criteria",
+        "reason": "A group with only one minimal normal subgroup is indecomposable; used for S_4, SL_2(F_3), GL_2(F_3), A_4 and D_4."
+      },
+      {
+        "id": "grp.series.direct-factors-compose",
+        "reason": "Decompositions of two factors are put together in Proof A of the theorem on completely reducible groups; the third false statement is its false neighbour."
+      },
+      {
+        "id": "grp.series.direct-decomposition-exists",
+        "reason": "Exercise 14 starts from a Remak decomposition of a group with one chain condition."
+      },
+      {
+        "id": "grp.series.direct-factors-and-idempotents",
+        "reason": "Exercise 19 uses that the projections of a direct decomposition are normal endomorphisms."
+      },
+      {
+        "id": "grp.series.normal-endomorphism",
+        "reason": "Exercises 1 and 19 are about normal endomorphisms."
+      },
+      {
+        "id": "grp.series.krull-remak-schmidt",
+        "reason": "The examples and Exercises 2, 6, 13, 18 and 23 read r(G) off one Remak decomposition, which is legitimate because every Remak decomposition has the same number of members; the theorem on lengths does not use it."
+      },
+      {
+        "id": "grp.cosets.dedekind-law",
+        "reason": "A complement in G of a subgroup L of K is cut down to a complement in K, in the theorem on completely reducible groups and in Exercises 14 and 20."
+      },
+      {
+        "id": "grp.products.internal-direct-product",
+        "reason": "Two normal subgroups with trivial intersection and product G give a direct decomposition."
+      },
+      {
+        "id": "grp.products.internal-product-of-many",
+        "reason": "Direct products of several minimal normal subgroups are recognised by its one-sided criterion."
+      },
+      {
+        "id": "grp.homs.characteristic-subgroup",
+        "reason": "Characteristic series are series of characteristic subgroups."
+      },
+      {
+        "id": "grp.homs.second-isomorphism",
+        "reason": "Exercises 1 and 12 compare HK/K with H/(H n K)."
+      },
+      {
+        "id": "grp.homs.n-over-c",
+        "reason": "Exercise 7 maps a group into the automorphism group of a normal subgroup."
+      },
+      {
+        "id": "grp.zoo.a5-automorphisms",
+        "reason": "Exercise 7 uses that Aut(A_5) is isomorphic to S_5."
+      },
+      {
+        "id": "grp.zoo.sl2-f3-data-sheet",
+        "reason": "The example of order 24 uses the normal subgroups and element orders of SL_2(F_3)."
+      },
+      {
+        "id": "grp.zoo.gl2-f3-data-sheet",
+        "reason": "Exercise 18 finds the normal subgroups of GL_2(F_3) from its class sizes."
+      },
+      {
+        "id": "grp.zoo.gl2-f3-acts-on-four-lines",
+        "reason": "Exercise 18 uses the homomorphism from GL_2(F_3) onto S_4 with kernel the scalar matrices."
+      },
+      {
+        "id": "grp.zoo.dn-normal-subgroups",
+        "reason": "The example on D_6 starts from its seven normal subgroups."
+      },
+      {
+        "id": "grp.zoo.a4-normal-subgroups",
+        "reason": "The normal subgroups of A_4 are 1, V_4 and A_4; used in the pair, the second false statement and several exercises."
+      },
+      {
+        "id": "grp.zoo.dic3",
+        "reason": "Exercise 2 computes in the dicyclic group of order 12."
+      },
+      {
+        "id": "grp.pgroups.maximal-subgroup-count",
+        "reason": "Exercise 11 uses that the number of maximal subgroups of a non-trivial p-group is 1 modulo p."
+      },
+      {
+        "id": "grp.pgroups.maximal-subgroups",
+        "reason": "Exercise 11 uses that the maximal subgroups of a p-group are normal of index p."
+      },
+      {
+        "id": "grp.actions.fixed-point-congruence",
+        "reason": "Exercise 11 counts composition series of a p-group modulo p."
+      },
+      {
+        "id": "grp.sylow.simple-of-order-60",
+        "reason": "The example on small orders uses that A_5 is the only simple group of order 60."
+      },
+      {
+        "id": "grp.series.composition-series-through-a-normal-subgroup",
+        "reason": "Exercise 3 uses that every subnormal subgroup of a finite group is a term of a composition series."
+      },
+      {
+        "id": "grp.pgroups.centre-nontrivial",
+        "reason": "Part 2 of the theorem on lengths uses it to show that a simple group of 2-power order has order 2."
+      },
+      {
+        "id": "grp.pgroups.subgroups-subnormal",
+        "reason": "Exercises 3 and 21 use that every subgroup of a group of prime power order is subnormal."
+      },
+      {
+        "id": "grp.permutations.normal-subgroups-of-sn",
+        "reason": "The pair starts from the four normal subgroups of S_4."
+      },
+      {
+        "id": "grp.zoo.q8-automorphisms",
+        "reason": "The example on characteristic series uses that the three subgroups of order 4 of Q_8 are permuted transitively by automorphisms."
+      },
+      {
+        "id": "grp.sylow.no-simple-below-60",
+        "reason": "The example on small orders uses that a non-abelian simple group has order at least 60."
+      },
+      {
+        "id": "grp.order.modular-lattice",
+        "reason": "Exercise 21 contrasts the lattice of subnormal subgroups with the modular lattice of normal subgroups."
+      }
+    ],
+    "techniques": [
+      "tech.take-a-minimal-normal-subgroup",
+      "tech.choose-an-extremal-object",
+      "tech.apply-dedekind-modular-law",
+      "tech.induct-on-the-order",
+      "tech.recognise-a-product-from-inside",
+      "tech.pass-through-a-characteristic-subgroup",
+      "tech.distinguish-by-an-invariant",
+      "tech.act-by-conjugation-on-subgroups",
+      "tech.count-fixed-points-mod-p",
+      "tech.interpret-the-fixed-points",
+      "tech.project-onto-a-factor",
+      "tech.build-normal-subgroups-from-classes",
+      "tech.act-on-normal-subgroup-by-automorphisms",
+      "tech.search-the-small-groups-first",
+      "tech.test-against-infinite-groups",
+      "tech.do-linear-algebra-over-fp",
+      "tech.induct-along-a-series",
+      "tech.count-by-successive-choices",
+      "tech.multiply-by-a-normal-subgroup",
+      "tech.tabulate-and-guess",
+      "tech.slide-across-the-diamond",
+      "tech.take-a-maximal-normal-subgroup",
+      "tech.intersection-and-image-determine-the-subgroup",
+      "tech.read-invariants-of-a-product-factorwise",
+      "tech.maximal-direct-product-of-conjugates"
+    ],
+    "connections": [
+      {
+        "from": "grp.series.characteristic-series",
+        "rel": "specialises",
+        "to": "grp.series.operator-jordan-holder",
+        "reason": "A characteristic series is a composition series for the operator set Aut(G), so existence, refinement and uniqueness of the factors are the operator theorem for that set."
+      },
+      {
+        "from": "grp.series.characteristic-series",
+        "rel": "same-idea-as",
+        "to": "grp.series.chief-series",
+        "reason": "A chief series is the same construction with the inner automorphisms as operators; its factors are minimal normal subgroups of quotients, and here they are characteristically simple."
+      },
+      {
+        "from": "grp.series.length-inequalities",
+        "rel": "uses",
+        "to": "grp.series.chief-factor-structure",
+        "reason": "The inequality between chief length and composition length, and its case of equality, come from refining a chief series to a composition series."
+      },
+      {
+        "from": "grp.series.krull-remak-schmidt",
+        "rel": "illuminates",
+        "to": "grp.series.length-inequalities",
+        "reason": "By that theorem every Remak decomposition has r(G) members, so the first term of the chain of inequalities can be read off any one of them."
+      },
+      {
+        "from": "grp.series.completely-reducible-groups",
+        "rel": "uses",
+        "to": "grp.series.minimal-normal-subgroups-commute",
+        "reason": "Both the complement of a normal subgroup and the product of simple groups are built by adding minimal normal subgroups that meet what is already there trivially."
+      },
+      {
+        "from": "grp.series.completely-reducible-groups",
+        "rel": "same-idea-as",
+        "to": "grp.series.characteristically-simple-group",
+        "reason": "Both theorems grow a largest direct product of simple or minimal normal subgroups and show that it is everything."
+      },
+      {
+        "from": "grp.series.false-normal-series-with-simple-factors-exists",
+        "rel": "contrasts-with",
+        "to": "grp.series.chief-series-exists",
+        "reason": "Every finite group has a chief series, but its factors need not be simple, so a normal series with simple factors need not exist."
+      },
+      {
+        "from": "grp.series.false-direct-factor-of-a-normal-subgroup-is-a-direct-factor",
+        "rel": "contrasts-with",
+        "to": "grp.series.direct-factors-compose",
+        "reason": "A direct factor of a direct factor is a direct factor; with normal subgroup in place of the outer direct factor this fails in D_4."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/mixed_sheet.py"
+      ],
+      "attack": {
+        "date": "2026-12-10",
+        "objections": 7,
+        "open": 0,
+        "note": "Mathematical review with SageMath."
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 163,
+      "last": 169,
+      "text": "This sheet mixes the thirteen lessons of the cluster: subnormal series, refinement, composition series and the Jordan–Hölder theorem, groups with operators, minimal normal subgroups and the socle, chief series, chain conditions, and direct decompositions up to the Krull–Remak–Schmidt theorem. It adds three statements that tie these together, and then twenty-three exercises in no particular order.\n\nNotation. For a finite group $G$: $l(G)$ is the composition length ([[grp.series.composition-factors]]) and $c(G)$ the number of composition series ([[grp.series.counting-composition-series]]). We write $\\operatorname{cl}(G)$ for the chief length ([[grp.series.chief-series]]); and we write $r(G)$ for the largest $k$ such that $G$ is the internal direct product of $k$ subgroups other than $1$, with $r(1) = 0$. For $G \\ne 1$, a decomposition with $r(G)$ members is a Remak decomposition, since none of its members can be split further; and by the Krull–Remak–Schmidt theorem every Remak decomposition of $G$ has $r(G)$ members ([[grp.series.krull-remak-schmidt]]). The theorem on lengths below needs only the definition; the examples and exercises read $r(G)$ off any Remak decomposition and so use that theorem. A chief factor $H/K$ is *central* if $H/K \\le Z(G/K)$ ([[grp.series.centraliser-of-a-chief-factor]]). In $D_n$, of order $2n$, $r$ is a rotation of order $n$ and $s$ a reflection, so $s r s^{-1} = r^{-1}$. In $A_4$ and $S_4$, $V_4 = \\lbrace e, (1\\,2)(3\\,4), (1\\,3)(2\\,4), (1\\,4)(2\\,3) \\rbrace$.\n\n## Two cases first"
+    },
+    {
+      "first": 194,
+      "last": 195,
+      "text": "## Statements"
+    },
+    {
+      "first": 235,
+      "last": 236,
+      "text": "## Proofs"
+    },
+    {
+      "first": 333,
+      "last": 334,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 418,
+      "last": 419,
+      "text": "## Exercises"
+    },
+    {
+      "first": 1099,
+      "last": 1172,
+      "text": "## Techniques in this lesson\n\n**[[tech.take-a-minimal-normal-subgroup]] and [[tech.choose-an-extremal-object]].** A minimal normal subgroup lies in a given normal subgroup or meets it only in the identity, so it can be added to a direct product or split off. Both proofs of [[grp.series.completely-reducible-groups]] choose something largest (a normal subgroup meeting $N$ only in the identity, a direct product of simple normal subgroups) and enlarge it with a minimal normal subgroup; Exercise 5 does the same under a chain condition. Where else: [[grp.series.socle]]; [[grp.series.chief-series-exists]].\n\n**[[tech.maximal-direct-product-of-conjugates]].** Proof B of [[grp.series.completely-reducible-groups]] is this move with simple normal subgroups of $G$ in place of the conjugates of one minimal normal subgroup. Where else: [[grp.series.characteristically-simple-group]].\n\n**[[tech.apply-dedekind-modular-law]] and [[tech.recognise-a-product-from-inside]].** A complement in $G$ of a subgroup $L$ of a direct factor $K$ is cut down to a complement in $K$: Proof A of [[grp.series.completely-reducible-groups]], Exercises 13, 14 and 20. Where else: [[grp.cosets.dedekind-intermediate]]; [[grp.series.direct-factors-compose]].\n\n**[[tech.pass-through-a-characteristic-subgroup]].** Subgroups defined by a property of elements, and sums and intersections of such, are characteristic: the examples of characteristic series, Exercises 1(c), 8, 13 and 22. Where else: [[grp.homs.characteristic-subgroup]].\n\n**[[tech.distinguish-by-an-invariant]] and [[tech.read-invariants-of-a-product-factorwise]].** Socle, number of chief series, central chief factors, number of Remak factors: the pair, [[grp.series.eg-three-groups-of-order-24]], Exercises 1(g), 2, 7, 13, 18. Where else: [[grp.zoo.pair-q8-and-d4]].\n\n**[[tech.act-by-conjugation-on-subgroups]], [[tech.interpret-the-fixed-points]], [[tech.count-fixed-points-mod-p]], [[tech.induct-on-the-order]].** Exercise 11 lets $G$ act on its composition series; the fixed points are composition series with all terms normal in $G$. In a finite $p$-group these are all its chief series. Where else: [[grp.actions.fixed-point-congruence]]; [[grp.pgroups.maximal-subgroup-count]].\n\n**[[tech.act-on-normal-subgroup-by-automorphisms]].** Exercise 7 compares a group with the automorphism group of a normal subgroup. Where else: [[grp.homs.n-over-c]]; [[x.grp.series.minimal-normal-subgroups.08]].\n\n**[[tech.project-onto-a-factor]] and [[tech.intersection-and-image-determine-the-subgroup]].** A subgroup or an endomorphism of a direct product is studied through its components: Exercises 16 and 19. Where else: [[grp.products.goursat]].\n\n**[[tech.slide-across-the-diamond]].** $HK/K \\cong H/(H \\cap K)$ moves a quotient to the other side: Exercises 1(a), 1(e) and 12. Where else: [[grp.series.two-maximal-normal-subgroups]].\n\n**[[tech.take-a-maximal-normal-subgroup]].** Exercise 10 intersects all of them; the recursion for $c(G)$ sums over them (the pair, Exercises 11, 13, 16, 18). Where else: [[grp.series.counting-composition-series]].\n\n**[[tech.build-normal-subgroups-from-classes]].** Exercise 18. Where else: [[grp.zoo.gl2-f3-data-sheet]].\n\n**[[tech.count-by-successive-choices]].** Exercises 2, 13 and 16(b). Where else: [[grp.series.counting-composition-series]].\n\n**[[tech.induct-along-a-series]] and [[tech.multiply-by-a-normal-subgroup]].** Exercises 20(c) and 21(b) carry a property down a subnormal series one step at a time. Where else: [[grp.series.subnormal-closure-properties]].\n\n**[[tech.search-the-small-groups-first]] and [[tech.tabulate-and-guess]].** The least orders in the false statements, Exercises 6, 21, 22 and 23. Where else: [[grp.zoo.eg-order-statistics-of-order-12]].\n\n**[[tech.test-against-infinite-groups]].** Exercises 14 and 17. Where else: [[grp.series.eg-integers-have-no-chief-series]].\n\n**[[tech.do-linear-algebra-over-fp]].** The case $a = b$ of Exercise 22. Where else: [[grp.series.chief-factor-structure]].\n\n## Connections\n\n- [[grp.series.characteristic-series]] is [[grp.series.operator-jordan-holder]] for the operator set $\\operatorname{Aut}(G)$, as [[grp.series.chief-jordan-holder]] is for $\\operatorname{Inn}(G)$. Exercise 8 puts the four standard operator sets side by side.\n- [[grp.series.length-inequalities]] collects [[x.grp.series.chief-series.17]], [[x.grp.series.krull-remak-schmidt.10]] and [[x.grp.series.jordan-holder.10]] into one chain, and its part 1 sharpens the bound on chains of subnormal subgroups in [[grp.series.composition-series-iff-chain-conditions]] by saying when it is attained.\n- [[grp.series.completely-reducible-groups]] describes the groups in which the three kinds of decomposition of this cluster coincide: composition series, chief series and Remak decompositions all have the same length, and every subnormal subgroup is a direct factor. The semisimple modules of linear algebra and ring theory are the same notion for the operator set of a ring ([[grp.series.special-cases-of-operators]], part 6).\n- A finite solvable group is completely reducible exactly when it is abelian with elementary abelian Sylow subgroups; in general chief factors of solvable groups are elementary abelian ([[grp.solvable.chief-factors-elementary-abelian]]) and those of nilpotent groups are central ([[grp.nilpotent.chief-factors-central]]), which is what the count of central chief factors in the pair measures.\n- Wielandt's theorem on the join of subnormal subgroups ([[grp.series.join-of-subnormals]]) is stated in Exercise 21 and not proved in this cluster.\n- The exercises draw on lesson 1 (Exercises 3, 16, 21), lesson 2 (Exercise 17), lesson 3 (Exercises 3, 9), lesson 4 (Exercise 4), lesson 5 (Exercises 1, 10, 12, 16), lesson 6 (Exercises 2, 7, 9, 11, 13, 16), lesson 7 (Exercises 1, 8, 22), lesson 8 (Exercises 5, 10, 15, 19), lesson 9 (Exercises 2, 4, 6, 9, 11, 18, 23), lesson 10 (Exercises 5, 14, 17), lesson 11 (Exercises 1, 2, 13, 14, 20), lesson 12 (Exercises 1, 19) and lesson 13 (Exercises 2, 6, 13, 23); and on the clusters on homomorphisms (Exercise 7), actions and $p$-groups (Exercise 11), the zoo (Exercises 2, 7, 18) and the order of subgroups (Exercise 21).\n\n## Check record\n\nWritten 9 December 2026. **Mathematics review, 10 December 2026.** Re-derived the arguments and checked finite examples with SageMath/GAP in `lessons/audit/cas/sage/series_mixed_sheet.py`, including matrix conjugacy classes, characteristic series, and the groups with composition factors $C_2$ and $A_5$. Corrected factor positions, a reflection count and several hypotheses and boundary cases.\n\n**Script.** `checks/mixed_sheet.py` builds the groups as permutation groups (matrix groups over $\\mathbb{F}_3$ through their action on vectors) and computes by brute force. It asserts:\n\n- for the pair and the example of order $24$: the orders of the normal subgroups, all chief series with the orders of their factors, that every chief factor is elementary abelian, which factors are central, the orders of the socles, which groups are indecomposable, and the numbers $3, 24, 3$ of composition series;\n- for the example on characteristic series: the characteristic subgroups of the five groups (found from all automorphisms), the orders of the automorphism groups of $V_4$, $C_4 \\times C_2$, $Q_8$, $D_4$ and $D_4 \\times C_2$, the lengths $1, 3, 2, 3, 4$, and that the five characteristic subgroups of $D_4 \\times C_2$ are those named;\n- for the example on small orders: that among the groups of each order from $1$ to $15$ exactly one has every normal subgroup a direct factor, that it is abelian with elements of squarefree order, and that $A_5$ and $C_{30} \\times C_2$ have the property;\n- for the example on $D_6$: the seven normal subgroups, four chief series, the socle and the two decompositions;\n- for the three false statements: the witnesses $C_4$, $A_4$ and $D_4$ (and $C_4 \\times C_2$), and the statements about smaller orders;\n- for Exercises 1 to 4, 6 to 11, 13, 15, 16, 18 and 20 to 23: the answers and the witnesses, as listed in the comments of the script.\n\nThe three theorems carry no `script` check. The script tests instances of them on $41$ groups (all groups of order at most $15$ from a quoted list, and some of orders $16$ to $120$): the chain $r \\le \\operatorname{cl} \\le l \\le \\Omega(|G|)$ and $2^l \\le |G|$ with the stated case of equality; the agreement of the three descriptions of a completely reducible group with each other, with $r = l$, with $r = \\operatorname{cl}$ and with $R(G) = 1$; that all longest chains of subnormal subgroups have length $l(G)$ (groups of order at most $24$); and, on $36$ of the groups, that all characteristic series have one length, at most the chief length. These are tests of instances, not checks of the proofs.\n\nNot tested by the script: anything about infinite groups (Exercises 5, 14, 17); Exercise 12; the general statement of Exercise 16 beyond the instances named; Exercise 19, which carries no `script` check because the script tests it for $A_5$ only ($k = 1$) and counts the $16$ endomorphisms of $V_4$; the witness $A_5 \\times A_5$ of Exercise 6(c); the formula of Exercise 22 beyond the ten groups listed there; the statement about $SL_2(\\mathbb{F}_5)$ in the first false statement. The completeness of the list of groups of order at most $15$ is quoted, not checked.\n\nThe number $r(G)$ in the examples and exercises is read off one Remak decomposition. That every Remak decomposition has the same number of members is the Krull–Remak–Schmidt theorem of lesson 13, which uses Fitting’s lemma and the theorem on sums of nilpotents from lesson 12. The theorem on lengths is stated with a definition of $r(G)$ that does not need it.\n\n**Departures from the plan.**\n\n- The plan's idea for [[grp.series.characteristic-series]] says that each factor is a minimal characteristic subgroup of the quotient. That is not true in general (in $C_4 \\times C_2$ the factor $\\Omega / \\langle a^2 \\rangle$ is not a characteristic subgroup of $G/\\langle a^2 \\rangle \\cong V_4$). Part 3 is proved directly, by pushing an automorphism of $G$ down to the factor, and the remark after the theorem says why the converse fails.\n- [[grp.series.length-inequalities]] has a second proof of part 1, with its own idea, that the plan does not list. Its parts 3 and 4 restate existing exercises, which are cited.\n- [[grp.series.completely-reducible-groups]] is stated for finite groups only; the plan's two proof ids are kept, each proving the whole equivalence by a different route.\n- The plan's second false statement has the same witness as [[grp.series.false-chief-factors-are-simple]] of lesson 9. It is written under the plan's id as a statement about series, and cites that unit.\n- Four examples are added under ids of their own, and the plan's pair is written as planned.\n- Several exercise themes of the plan already exist as exercises of lessons 1 to 13. They are not repeated: some are cited where their results are used, the others are dropped, and the exercises here take other angles.\n- $r(G)$ is defined as the largest number of non-trivial members of a direct decomposition, so that the theorem on lengths does not depend on the Krull–Remak–Schmidt theorem.\n- That $S_5$, $A_5 \\times C_2$ and $SL_2(\\mathbb{F}_5)$ are all the groups with composition factors $C_2, A_5$ is stated in Exercise 7 and proved only for the case of a normal subgroup $A_5$.\n- There is no exercise of level 4."
+    }
+  ],
+  "units": [
+    "grp.series.pair-s4-and-c2-times-a4",
+    "grp.series.characteristic-series",
+    "grp.series.length-inequalities",
+    "grp.series.completely-reducible-groups",
+    "grp.series.characteristic-series.proof-operators-are-all-automorphisms",
+    "grp.series.length-inequalities.proof-refine-and-count",
+    "grp.series.length-inequalities.proof-length-is-strictly-monotone",
+    "grp.series.completely-reducible-groups.proof-split-off-a-minimal-normal-subgroup",
+    "grp.series.completely-reducible-groups.proof-maximal-direct-product-of-simple-normal-subgroups",
+    "grp.series.eg-three-groups-of-order-24",
+    "grp.series.eg-characteristic-series-of-small-groups",
+    "grp.series.eg-completely-reducible-groups-of-small-order",
+    "grp.series.eg-reading-the-lattice-of-normal-subgroups",
+    "grp.series.false-length-two-means-a-product",
+    "grp.series.false-normal-series-with-simple-factors-exists",
+    "grp.series.false-direct-factor-of-a-normal-subgroup-is-a-direct-factor",
+    "x.grp.series.mixed-sheet.01",
+    "x.grp.series.mixed-sheet.02",
+    "x.grp.series.mixed-sheet.03",
+    "x.grp.series.mixed-sheet.04",
+    "x.grp.series.mixed-sheet.05",
+    "x.grp.series.mixed-sheet.06",
+    "x.grp.series.mixed-sheet.07",
+    "x.grp.series.mixed-sheet.08",
+    "x.grp.series.mixed-sheet.09",
+    "x.grp.series.mixed-sheet.10",
+    "x.grp.series.mixed-sheet.11",
+    "x.grp.series.mixed-sheet.12",
+    "x.grp.series.mixed-sheet.13",
+    "x.grp.series.mixed-sheet.14",
+    "x.grp.series.mixed-sheet.15",
+    "x.grp.series.mixed-sheet.16",
+    "x.grp.series.mixed-sheet.17",
+    "x.grp.series.mixed-sheet.18",
+    "x.grp.series.mixed-sheet.19",
+    "x.grp.series.mixed-sheet.20",
+    "x.grp.series.mixed-sheet.21",
+    "x.grp.series.mixed-sheet.22",
+    "x.grp.series.mixed-sheet.23"
+  ]
+}

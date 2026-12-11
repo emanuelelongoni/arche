@@ -1,0 +1,14 @@
+id: grp.solvable.false-subgroup-without-commutators-central.witness
+kind: witness
+cluster: solvable
+status: draft
+body: |-
+  In $S_3$ let $N = \langle (1\,2) \rangle$. The commutators of $S_3$ are the elements of $A_3$, by the pair, and $N \cap A_3 = \lbrace e \rbrace$. But the centre of $S_3$ is trivial, so $N \not\le Z(S_3)$.
+
+  *Where the argument fails.* At part 1 of the proof: $[n,g] = n\,(g n^{-1} g^{-1})$ lies in $N$ only when $g n^{-1} g^{-1}$ does. Here $[(1\,2), (1\,2\,3)] = (1\,2\,3)$ is a commutator outside $N$, so the hypothesis about $N$ says nothing about it.
+source:
+  path: lessons/groups/solvable/01-commutators.md
+  first: 378
+  last: 386
+refutes: grp.solvable.false-subgroup-without-commutators-central
+references: []

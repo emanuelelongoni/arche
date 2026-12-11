@@ -1,0 +1,30 @@
+id: x.grp.pgroups.extraspecial.04.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  Since $G' \le Z(G)$, the identities for central commutators hold. For $x, y \in G$, $[x^p, y] = [x, y]^p$ by part 3 of [[grp.pgroups.class-two-identities]], and $[x, y]^p = e$ because $[x, y]$ lies in $G'$, of order $p$. So $x^p$ commutes with every $y$: $x^p \in Z(G)$. Hence in $G/Z(G)$ every element has $p$-th power the identity; and $G/Z(G) = G/G'$ is abelian. So $G/Z(G)$ is elementary abelian.
+
+  By part 3 of [[grp.pgroups.frattini-of-p-group]], a normal subgroup with elementary abelian quotient contains $\Phi(G)$; so $\Phi(G) \le Z(G)$. And $\Phi(G) = G^p G' \ge G' = Z(G)$. So $\Phi(G) = Z(G) = G'$, of order $p$.
+source:
+  path: lessons/groups/pgroups/13-extraspecial.md
+  first: 706
+  last: 721
+solves: x.grp.pgroups.extraspecial.04
+techniques:
+- atom: tech.compute-with-central-commutators
+  citation: '[[tech.compute-with-central-commutators]]: the commutator is multiplicative, so a bound on
+    the order of commutators bounds the exponent of $G/Z(G)$.'
+references:
+- grp.nilpotent.class-two-commutator-pairing
+- grp.pgroups.central-quotient-of-order-p-squared.proof-two-generators-modulo-the-centre
+- grp.pgroups.class-two-identities
+- grp.pgroups.frattini-of-p-group
+- tech.compute-with-central-commutators
+annotations:
+  technique_note:
+  - '[[tech.compute-with-central-commutators]]: the commutator is multiplicative, so a bound on the order
+    of commutators bounds the exponent of $G/Z(G)$.'
+  related_uses:
+  - '[[grp.pgroups.central-quotient-of-order-p-squared.proof-two-generators-modulo-the-centre]]; [[grp.nilpotent.class-two-commutator-pairing]],
+    where the exponents of $G/Z(G)$ and of $G''$ are shown equal.'

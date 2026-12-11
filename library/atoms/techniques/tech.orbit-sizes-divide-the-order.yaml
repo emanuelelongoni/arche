@@ -1,0 +1,60 @@
+id: tech.orbit-sizes-divide-the-order
+kind: technique
+cluster: techniques
+status: draft
+body: The orbits partition the set and the size of each orbit divides the order of the group, so the size
+  of the set is a sum of divisors of that order; arithmetic then forces an orbit of a particular size.
+source:
+  path: lessons/techniques/registry.yaml
+details:
+  id: tech.orbit-sizes-divide-the-order
+  name: Write the set as a sum of divisors of the group order
+  move: The orbits partition the set and the size of each orbit divides the order of the group, so the
+    size of the set is a sum of divisors of that order; arithmetic then forces an orbit of a particular
+    size.
+  cue: A group of known order acts on a set of known size, and the two numbers fit together awkwardly.
+  instances:
+  - grp.actions.orbit-stabiliser
+  - grp.actions.fixed-point-congruence
+  - grp.actions.class-equation
+  - grp.pgroups.centre-nontrivial
+  - grp.sylow.counting
+  - grp.actions.orbit
+  near:
+  - tech.count-fixed-points-mod-p
+  - tech.count-two-ways
+  - tech.partition-and-compare-sizes
+  - tech.act-on-subsets-of-fixed-size
+  - tech.build-normal-subgroups-from-classes
+references: []
+relations:
+- relation: catalogue-instance
+  target: grp.actions.class-equation
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.actions.fixed-point-congruence
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.actions.orbit
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.pgroups.centre-nontrivial
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.sylow.counting
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: confusable-with
+  target: tech.act-on-subsets-of-fixed-size
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.build-normal-subgroups-from-classes
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.count-fixed-points-mod-p
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.count-two-ways
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.partition-and-compare-sizes
+  reason: The technique catalogue identifies these moves as easily confused.

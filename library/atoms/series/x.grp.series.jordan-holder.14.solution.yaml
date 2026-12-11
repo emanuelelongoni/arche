@@ -1,0 +1,29 @@
+id: x.grp.series.jordan-holder.14.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  *Subgroups.* By [[grp.series.series-on-subgroups-and-quotients]], parts 1 and 3, the subgroups $H \cap G_i$ form a normal series of $H$ (each $H \cap G_i$ is normal in $H$, because $G_i$ is normal in $G$), and $(H \cap G_i)/(H \cap G_{i+1})$ is isomorphic to a subgroup of $G_i / G_{i+1}$. A subgroup of a group of prime order has order $1$ or that prime, by Lagrange's theorem. Delete repeated terms: what is left is a series of $H$ with every term normal in $H$ and every factor of prime order.
+
+  *Quotients.* By the same theorem, parts 2 and 3, the subgroups $G_i K / K$ form a normal series of $G/K$, and each factor is a quotient of $G_i / G_{i+1}$, so has order $1$ or a prime. Delete repeated terms.
+
+  A finite group with such a series is called supersolvable. Its composition factors all have prime order, but the condition asks more: the series must consist of subgroups normal in $G$, not only subnormal.
+source:
+  path: lessons/groups/series/05-jordan-holder.md
+  first: 794
+  last: 811
+solves: x.grp.series.jordan-holder.14
+techniques:
+- atom: tech.restrict-and-project-a-series
+  citation: '[[tech.restrict-and-project-a-series]].'
+references:
+- grp.series.series-on-subgroups-and-quotients
+- grp.solvable.closure-properties
+- grp.solvable.supersolvable-group
+- tech.restrict-and-project-a-series
+annotations:
+  technique_note:
+  - '[[tech.restrict-and-project-a-series]].'
+  related_uses:
+  - '[[grp.solvable.supersolvable-group]]; the same restriction and projection pass solvability to subgroups
+    and quotients in [[grp.solvable.closure-properties]]; Exercise 8.'

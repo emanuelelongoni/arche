@@ -1,0 +1,72 @@
+id: grp.actions.cauchy.proof-stabiliser-of-a-subset-of-prime-power-size
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof C of Cauchy's theorem: the stabiliser of a subset of size $p^k$.**
+
+  *Idea.* Let $p^k$ be the full power of $p$ in $|G|$. The number of subsets of $G$ of size $p^k$ is not a multiple of $p$, so some orbit of $G$ on them, under left translation, has size prime to $p$. The stabiliser of a subset in that orbit has order divisible by $p^k$ and dividing $p^k$, so it has order exactly $p^k$; a suitable power of any of its elements other than $e$ has order $p$.
+
+  Write $|G| = p^k m$ with $k \ge 1$ and $p$ not dividing $m$. Let $\Omega$ be the set of subsets of $G$ with exactly $p^k$ elements, and let $G$ act on $\Omega$ by left translation, $g \cdot S = gS$ ([[grp.actions.action-on-subsets]]). By [[grp.actions.lucas-congruence]],
+
+  $$|\Omega| = \binom{p^k m}{p^k} \equiv m \pmod p ,$$
+
+  so $p$ does not divide $|\Omega|$. The orbits partition $\Omega$ ([[grp.actions.orbits-partition]]), so $|\Omega|$ is the sum of the orbit sizes; if $p$ divided every orbit size it would divide $|\Omega|$. So some orbit $G \cdot S$ has size prime to $p$.
+
+  Let $K = G_S = \lbrace g \in G : gS = S \rbrace$. By [[grp.actions.orbit-stabiliser-finite-count]], $p^k m = |G| = |G \cdot S| \cdot |K|$. The exponent of $p$ in the factorisation of the right side is the sum of its exponents in the two factors, and it is $0$ in $|G \cdot S|$; so $p^k$ divides $|K|$. On the other hand $|K|$ divides $|S| = p^k$, by statement 3 of [[grp.actions.stabiliser-of-subset-under-translation]]. Hence $|K| = p^k \ge p \ge 2$.
+
+  Choose $g \in K$ with $g \ne e$. Its order divides $|K| = p^k$ by Lagrange's theorem, so $|g| = p^j$ with $1 \le j \le k$. By [[grp.foundations.order-of-power]], $g^{p^{j-1}}$ has order $p^j / \gcd(p^j, p^{j-1}) = p^j / p^{j-1} = p$. $\blacksquare$
+source:
+  path: lessons/groups/actions/09-cauchy.md
+  first: 242
+  last: 265
+cited_uses:
+- atom: grp.actions.action-on-subsets
+  citation: '[[grp.actions.action-on-subsets]], [[grp.actions.orbits-partition]], [[grp.actions.orbit-stabiliser]],
+    [[grp.actions.stabiliser-of-subset-under-translation]], [[grp.actions.lucas-congruence]], [[grp.cosets.lagrange]],
+    [[grp.foundations.order-of-power]].'
+- atom: grp.actions.lucas-congruence
+  citation: '[[grp.actions.action-on-subsets]], [[grp.actions.orbits-partition]], [[grp.actions.orbit-stabiliser]],
+    [[grp.actions.stabiliser-of-subset-under-translation]], [[grp.actions.lucas-congruence]], [[grp.cosets.lagrange]],
+    [[grp.foundations.order-of-power]].'
+- atom: grp.actions.orbit-stabiliser-finite-count
+  citation: '[[grp.actions.action-on-subsets]], [[grp.actions.orbits-partition]], [[grp.actions.orbit-stabiliser-finite-count]],
+    [[grp.actions.stabiliser-of-subset-under-translation]], [[grp.actions.lucas-congruence]], [[grp.cosets.lagrange]],
+    [[grp.foundations.order-of-power]].'
+- atom: grp.actions.orbits-partition
+  citation: '[[grp.actions.action-on-subsets]], [[grp.actions.orbits-partition]], [[grp.actions.orbit-stabiliser]],
+    [[grp.actions.stabiliser-of-subset-under-translation]], [[grp.actions.lucas-congruence]], [[grp.cosets.lagrange]],
+    [[grp.foundations.order-of-power]].'
+- atom: grp.actions.stabiliser-of-subset-under-translation
+  citation: '[[grp.actions.action-on-subsets]], [[grp.actions.orbits-partition]], [[grp.actions.orbit-stabiliser]],
+    [[grp.actions.stabiliser-of-subset-under-translation]], [[grp.actions.lucas-congruence]], [[grp.cosets.lagrange]],
+    [[grp.foundations.order-of-power]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.actions.action-on-subsets]], [[grp.actions.orbits-partition]], [[grp.actions.orbit-stabiliser]],
+    [[grp.actions.stabiliser-of-subset-under-translation]], [[grp.actions.lucas-congruence]], [[grp.cosets.lagrange]],
+    [[grp.foundations.order-of-power]].'
+- atom: grp.foundations.order-of-power
+  citation: '[[grp.actions.action-on-subsets]], [[grp.actions.orbits-partition]], [[grp.actions.orbit-stabiliser]],
+    [[grp.actions.stabiliser-of-subset-under-translation]], [[grp.actions.lucas-congruence]], [[grp.cosets.lagrange]],
+    [[grp.foundations.order-of-power]].'
+legacy_target: grp.actions.cauchy
+references:
+- grp.actions.action-on-subsets
+- grp.actions.lucas-congruence
+- grp.actions.orbit-stabiliser-finite-count
+- grp.actions.orbits-partition
+- grp.actions.stabiliser-of-subset-under-translation
+- grp.cosets.lagrange
+- grp.foundations.order-of-power
+annotations:
+  uses_note:
+  - '[[grp.actions.action-on-subsets]], [[grp.actions.orbits-partition]], [[grp.actions.orbit-stabiliser-finite-count]],
+    [[grp.actions.stabiliser-of-subset-under-translation]], [[grp.actions.lucas-congruence]], [[grp.cosets.lagrange]],
+    [[grp.foundations.order-of-power]].'
+  packaging:
+  - 'Direct: a count modulo $p$ picks out one orbit.'
+relations:
+- relation: uses
+  target: grp.actions.lucas-congruence
+  reason: The number of subsets of size p^k of a group of order p^k m is congruent to m modulo p, so some
+    orbit under translation has size prime to p.

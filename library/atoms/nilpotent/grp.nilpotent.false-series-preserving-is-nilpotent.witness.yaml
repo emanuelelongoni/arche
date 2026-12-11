@@ -1,0 +1,14 @@
+id: grp.nilpotent.false-series-preserving-is-nilpotent.witness
+kind: witness
+cluster: nilpotent
+status: draft
+body: |-
+  The chain $C_2 \times C_2 > 1$ of one step: every automorphism preserves both terms, and $\mathrm{Aut}(C_2 \times C_2) \cong S_3$ is not nilpotent. A less degenerate witness: in $C_2^3$, the automorphisms preserving the chain $C_2^3 > \langle e_1 \rangle > 0$ form a group of order $24$ that is not nilpotent (the script checks this); it maps onto $GL_2(\mathbb{F}_2) \cong S_3$ by its action on $C_2^3/\langle e_1 \rangle$.
+
+  *Where the argument fails.* For a normal chain, such as the two witnesses, the group $B$ of chain-preserving automorphisms acts on each factor group $G_i/G_{i+1}$, and the stability group is the kernel of $B \to \prod_i \mathrm{Aut}(G_i/G_{i+1})$ (for a chain that is not normal, $B$ acts on the sets of cosets $G_i/G_{i+1}$ instead). Only the kernel is nilpotent; the image need not be: in the second witness it is $GL_2(\mathbb{F}_2) \cong S_3$. Inducing the identity on the factors is the hypothesis that does the work.
+source:
+  path: lessons/groups/nilpotent/08-stability-groups.md
+  first: 450
+  last: 458
+refutes: grp.nilpotent.false-series-preserving-is-nilpotent
+references: []

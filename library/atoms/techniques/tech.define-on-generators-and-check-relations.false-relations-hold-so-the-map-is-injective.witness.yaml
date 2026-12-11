@@ -1,0 +1,14 @@
+id: tech.define-on-generators-and-check-relations.false-relations-hold-so-the-map-is-injective.witness
+kind: witness
+cluster: techniques
+status: draft
+body: |-
+  $G = C_2 \times C_2 = \langle a, b \mid a^2,\ b^2,\ a b a^{-1} b^{-1} \rangle$ and $H = C_2 = \lbrace e, c \rbrace$, with $a \mapsto c$ and $b \mapsto c$. All three relators have value $e$, and $a$, $b$ and $c$ all have order $2$. The homomorphism sends $ab$ to $c^2 = e$, so its kernel is $\lbrace e, ab \rbrace$. This is the smallest witness there can be: a non-injective homomorphism has a source of order at least $2$, a source of order $2$ or $3$ has one generator whose order is the whole group, and so the source needs order at least $4$.
+
+  *The step that breaks.* The move gives a homomorphism, and the images may satisfy relations beyond those in $R$: here $h_a = h_b$. Every such extra relation is an element of the kernel. Injectivity has to be argued separately, as listed under "What it does not give" above; in Problem 3 it came from the count $|Q_8| = |G|$, and without the hypothesis that $G$ has order $8$ the conclusion there fails (take $G$ trivial).
+source:
+  path: lessons/techniques/define-on-generators-and-check-relations.md
+  first: 218
+  last: 228
+refutes: tech.define-on-generators-and-check-relations.false-relations-hold-so-the-map-is-injective
+references: []

@@ -1,0 +1,34 @@
+id: grp.nilpotent.frattini-of-product.proof-no-proper-supplement-in-the-product
+kind: proof
+cluster: nilpotent
+status: draft
+body: |-
+  **Proof B of the inclusion $\Phi(G) \times \Phi(H) \le \Phi(G \times H)$: no proper supplement.**
+
+  *Idea.* By part 2 of the supplement theorem it is enough to show that the normal subgroup $\Phi(G) \times 1$ of $G \times H$ has no proper supplement. A supplement $L$ of it must contain all of $G \times 1$, because the part of $L$ inside $G \times 1$ is a supplement of $\Phi(G)$ in $G$.
+
+  Let $G$ and $H$ be finite and put $K = \Phi(G) \times 1$. It is normal in $G \times H$, because $\Phi(G)$ is normal in $G$. Let $L$ be a subgroup of $G \times H$ with $KL = G \times H$, and put
+
+  $$L_1 = \lbrace g \in G : (g, e) \in L \rbrace ,$$
+
+  a subgroup of $G$. Let $g \in G$. Since $(g, e) \in KL$, there are $f \in \Phi(G)$ and $(l_1, l_2) \in L$ with $(g, e) = (f, e)(l_1, l_2) = (f l_1, l_2)$. Comparing second coordinates, $l_2 = e$, so $l_1 \in L_1$; comparing first coordinates, $g = f l_1$. Hence $G = \Phi(G) L_1$, and part 1 of [[grp.nilpotent.frattini-supplement]] for the finite group $G$ gives $L_1 = G$. So $G \times 1 \le L$. In particular $K \le L$, and then $L = KL = G \times H$.
+
+  So the only supplement of $K$ in $G \times H$ is $G \times H$, and part 2 of [[grp.nilpotent.frattini-supplement]] for the finite group $G \times H$ gives $K \le \Phi(G \times H)$. The same argument with the coordinates exchanged gives $1 \times \Phi(H) \le \Phi(G \times H)$, and the two together give $\Phi(G) \times \Phi(H) \le \Phi(G \times H)$ as at the end of Proof A. $\blacksquare$
+source:
+  path: lessons/groups/nilpotent/09-frattini-subgroup.md
+  first: 376
+  last: 393
+cited_uses:
+- atom: grp.nilpotent.frattini-supplement
+  citation: '[[grp.nilpotent.frattini-supplement]], both parts. Technique: [[tech.project-onto-a-factor]].'
+- atom: tech.project-onto-a-factor
+  citation: '[[grp.nilpotent.frattini-supplement]], both parts. Technique: [[tech.project-onto-a-factor]].'
+legacy_target: grp.nilpotent.frattini-of-product
+references:
+- grp.nilpotent.frattini-supplement
+- tech.project-onto-a-factor
+annotations:
+  uses_note:
+  - '[[grp.nilpotent.frattini-supplement]], both parts. Technique: [[tech.project-onto-a-factor]].'
+  packaging:
+  - Direct.

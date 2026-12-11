@@ -1,0 +1,32 @@
+id: grp.series.eg-chief-series-of-standard-groups
+kind: example
+cluster: series
+status: draft
+body: |-
+  **Example (the chief series of eight standard groups).** In each case the chief series are the chains of normal subgroups from $G$ to $1$ that cannot be made longer, so they are read off the list of normal subgroups.
+
+  - **$C_{12} = \langle x \rangle$.** Every subgroup is normal, and there is one subgroup of each order $1, 2, 3, 4, 6, 12$, the subgroup of order $d$ containing the subgroup of order $d'$ exactly when $d'$ divides $d$ ([[grp.foundations.subgroups-of-cyclic]]). A chain cannot be made longer exactly when each step has prime index. The chains are given by their orders: $12 > 6 > 3 > 1$, $12 > 6 > 2 > 1$ and $12 > 4 > 2 > 1$. So there are **three** chief series, with factors, from the top, $C_2, C_2, C_3$; then $C_2, C_3, C_2$; then $C_3, C_2, C_2$. In an abelian group the chief series are the composition series.
+  - **$D_4$.** The normal subgroups are $1$, $\langle r^2 \rangle$, the three subgroups $\langle r \rangle$, $\langle r^2, s \rangle$, $\langle r^2, rs \rangle$ of order $4$, and $D_4$; each subgroup of order $4$ contains $r^2$. So there are **three** chief series $D_4 > X > \langle r^2 \rangle > 1$, one for each $X$ of order $4$, and every chief factor has order $2$.
+  - **$Q_8$.** The subgroups are $1$, $\lbrace \pm 1 \rbrace$, $\langle i \rangle$, $\langle j \rangle$, $\langle k \rangle$ and $Q_8$, all normal ([[grp.zoo.q8-subgroup-lattice]]). Again **three** chief series $Q_8 > X > \lbrace \pm 1 \rbrace > 1$, with all factors of order $2$.
+  - **$A_4$.** **One** chief series, $A_4 > V_4 > 1$ (the pair), with factors $C_3$ and $C_2 \times C_2$.
+  - **$S_4$.** The normal subgroups are $1 < V_4 < A_4 < S_4$ ([[grp.zoo.s4-normal-series]]), a single chain. **One** chief series, $S_4 > A_4 > V_4 > 1$, with factors $C_2$, $C_3$, $C_2 \times C_2$ ([[grp.series.eg-chief-series-of-s4]]).
+  - **$D_6$.** By [[grp.zoo.dn-normal-subgroups]] with $n = 6$ the normal subgroups are $1$, $\langle r^3 \rangle$ of order $2$, $\langle r^2 \rangle$ of order $3$, the three subgroups $\langle r \rangle$, $\langle r^2, s \rangle$, $\langle r^2, sr \rangle$ of order $6$, and $D_6$. All three subgroups of order $6$ contain $\langle r^2 \rangle$. Only $\langle r \rangle$ contains $r^3$: a subgroup containing $r^2$ and $r^3$ contains $r$, and $\langle r \rangle$ has order $6$ already. So there are **four** chief series: $D_6 > \langle r \rangle > \langle r^3 \rangle > 1$, with factors $C_2, C_3, C_2$, and $D_6 > X > \langle r^2 \rangle > 1$ for the three $X$ of order $6$, with factors $C_2, C_2, C_3$.
+  - **$S_5$.** The normal subgroups are $1$, $A_5$, $S_5$ ([[grp.zoo.s5-normal-subgroups-and-subgroups]]). **One** chief series, $S_5 > A_5 > 1$, with factors $C_2$ and $A_5$. It is also the only composition series.
+  - **$A_5 \times C_2$.** Write $A = A_5 \times 1$ and $Z = 1 \times C_2$. Let $N \trianglelefteq A_5 \times C_2$. Then $N \cap A$ is a normal subgroup of $A$, so it is $1$ or $A$ because $A_5$ is simple ([[grp.zoo.a5-normal-subgroups]]). If $N \cap A = A$ then $N$ is $A$ or the whole group, as $A$ has index $2$. If $N \cap A = 1$ then $N$ and $A$ are normal subgroups meeting only in $e$, so they commute elementwise ([[grp.cosets.disjoint-normals-commute]]), and $N$ lies in the centraliser of $A$, which is $Z(A_5) \times C_2 = Z$ (part 1 of [[grp.products.centre-of-product]], and $Z(A_5) = 1$). So the normal subgroups are $1$, $Z$, $A$ and the whole group, and there are **two** chief series: $A_5 \times C_2 > A > 1$ with factors $C_2, A_5$, and $A_5 \times C_2 > Z > 1$ with factors $A_5, C_2$.
+
+  In every case with more than one chief series, the series have the same length and the same factors in a different order, as [[grp.series.chief-jordan-holder]] says.
+source:
+  path: lessons/groups/series/09-chief-series.md
+  first: 433
+  last: 446
+references:
+- grp.cosets.disjoint-normals-commute
+- grp.foundations.subgroups-of-cyclic
+- grp.products.centre-of-product
+- grp.series.chief-jordan-holder
+- grp.series.eg-chief-series-of-s4
+- grp.zoo.a5-normal-subgroups
+- grp.zoo.dn-normal-subgroups
+- grp.zoo.q8-subgroup-lattice
+- grp.zoo.s4-normal-series
+- grp.zoo.s5-normal-subgroups-and-subgroups

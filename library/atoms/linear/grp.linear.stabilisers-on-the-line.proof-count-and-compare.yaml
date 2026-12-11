@@ -1,0 +1,28 @@
+id: grp.linear.stabilisers-on-the-line.proof-count-and-compare
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof B of statement 1 over $\mathbb{F}_q$: count, then compare sizes.**
+
+  *Idea.* The maps $z \mapsto az + b$ fix $\infty$ (their matrices have $c = 0$), and orbit–stabiliser says how many elements fix $\infty$; the two numbers agree.
+
+  Let $F = \mathbb{F}_q$ and $G = PGL_2(\mathbb{F}_q)$. The orbit of $\infty$ is all $q + 1$ points, by transitivity ([[grp.linear.pgl2-sharply-three-transitive]]), so $|G_\infty| = q(q^2 - 1)/(q + 1) = q(q - 1)$ by [[grp.actions.orbit-stabiliser-finite-count]]. Each map $z \mapsto az + b$ with $a \ne 0$ is the image of the matrix with rows $(a, b), (0, 1)$, it fixes $\infty$, and the $q(q-1)$ pairs $(a, b)$ give $q(q - 1)$ different maps: the maps differ at $0$ or at $1$ when the pairs differ, since the map sends $0$ to $b$ and $1$ to $a + b$. A subset of $G_\infty$ with $|G_\infty|$ elements is all of $G_\infty$. $\blacksquare$
+source:
+  path: lessons/groups/linear/06-projective-line.md
+  first: 255
+  last: 266
+cited_uses:
+- atom: grp.actions.orbit-stabiliser-finite-count
+  citation: '[[grp.linear.pgl2-sharply-three-transitive]], [[grp.actions.orbit-stabiliser-finite-count]].'
+- atom: grp.linear.pgl2-sharply-three-transitive
+  citation: '[[grp.linear.pgl2-sharply-three-transitive]], [[grp.actions.orbit-stabiliser]].'
+legacy_target: grp.linear.stabilisers-on-the-line
+references:
+- grp.actions.orbit-stabiliser-finite-count
+- grp.linear.pgl2-sharply-three-transitive
+annotations:
+  uses_note:
+  - '[[grp.linear.pgl2-sharply-three-transitive]], [[grp.actions.orbit-stabiliser-finite-count]].'
+  packaging:
+  - 'Direct: an inclusion and a count.'

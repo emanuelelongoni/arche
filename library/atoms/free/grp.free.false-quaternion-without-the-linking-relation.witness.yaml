@@ -1,0 +1,19 @@
+id: grp.free.false-quaternion-without-the-linking-relation.witness
+kind: witness
+cluster: free
+status: draft
+body: |-
+  The group presented is the case $m = n = 4$, $t = -1$ of [[grp.free.metacyclic-presentation]]. Since $(-1)^4 = 1$, it has order $4 \cdot 4 = 16$ and is $C_4 \rtimes C_4$ with a generator of the second factor inverting the first ([[grp.products.eg-c4-by-c4]]). It has $16$ elements, not $8$. In it $a^2 \ne b^2$: the elements $a^i b^j$ with $0 \le i, j < 4$ are all different.
+
+  *Where the tempting argument fails.* The relators hold in $Q_8$, so the presented group surjects onto $Q_8$ ([[grp.free.von-dyck]]) with non-trivial kernel ([[grp.free.false-relations-hold-implies-isomorphism]]): the relation $a^2 = b^2$, which holds in $Q_8$, is not a consequence of the three relators. Adding the relator $a^2 b^{-2}$ gives the presentation of [[grp.free.dicyclic-presentation]] with $n = 2$ (where $b^4$ is no longer needed, being $a^4$). In the language of Proof B there, the presented group is $K$ and $Q_8$ is $K/\lbrace e, a^2b^2 \rbrace$.
+source:
+  path: lessons/groups/free/09-presentations-of-standard-groups.md
+  first: 744
+  last: 752
+refutes: grp.free.false-quaternion-without-the-linking-relation
+references:
+- grp.free.dicyclic-presentation
+- grp.free.false-relations-hold-implies-isomorphism
+- grp.free.metacyclic-presentation
+- grp.free.von-dyck
+- grp.products.eg-c4-by-c4

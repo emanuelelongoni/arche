@@ -1,0 +1,35 @@
+id: grp.free.coset-count-bound.proof-injective-self-map-of-a-finite-list
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof of the lemma: an injective map of a finite list to itself is onto.**
+
+  *Idea.* The listed cosets are closed under each generator. Right multiplication by a generator is injective on cosets, and an injective map of a finite set into itself is a bijection, so the list is closed under the inverses of the generators too. A list of cosets that contains $H$ and is closed under generators and their inverses contains $Hg$ for every $g$.
+
+  Let $\mathcal{C}$ be the set whose members are the cosets $K_1, \dots, K_k$; it has at most $k$ members. Fix $s \in S$. The map $K \mapsto Ks$ on right cosets of $H$ is injective by (I), and by hypothesis it maps $\mathcal{C}$ into $\mathcal{C}$. An injective map from a finite set into itself is onto. So for every $K \in \mathcal{C}$ there is $K' \in \mathcal{C}$ with $K's = K$, that is, $Ks^{-1} = K' \in \mathcal{C}$. Hence $\mathcal{C}$ is closed under right multiplication by $s$ and by $s^{-1}$, for every $s \in S$.
+
+  Let $g \in G$. Since $S$ generates $G$, $g = x_1 x_2 \cdots x_m$ with each $x_i$ in $S$ or the inverse of an element of $S$ ([[grp.foundations.generated-subgroup]]). By induction on $m$ the coset $H x_1 \cdots x_m$ lies in $\mathcal{C}$: for $m = 0$ it is $H = K_1$, and $H x_1 \cdots x_m = (H x_1 \cdots x_{m-1}) x_m$ is the image of a member of $\mathcal{C}$ under right multiplication by $x_m$. So $Hg \in \mathcal{C}$. Every right coset of $H$ is $Hg$ for some $g$, so there are at most $k$ of them: $[G : H] \le k$, the index being the same whether left or right cosets are counted ([[grp.cosets.index]]). If $H$ is finite, $G$ is the union of at most $k$ right cosets, each with $\lvert H \rvert$ elements ([[grp.cosets.coset]]), so $\lvert G \rvert \le k \lvert H \rvert$. $\blacksquare$
+source:
+  path: lessons/groups/free/09-presentations-of-standard-groups.md
+  first: 340
+  last: 351
+cited_uses:
+- atom: grp.cosets.coset
+  citation: '[[grp.foundations.generated-subgroup]], [[grp.cosets.coset]], [[grp.cosets.index]].'
+- atom: grp.cosets.index
+  citation: '[[grp.foundations.generated-subgroup]], [[grp.cosets.coset]], [[grp.cosets.index]].'
+- atom: grp.foundations.generated-subgroup
+  citation: '[[grp.foundations.generated-subgroup]], [[grp.cosets.coset]], [[grp.cosets.index]].'
+legacy_target: grp.free.coset-count-bound
+references:
+- grp.cosets.coset
+- grp.cosets.index
+- grp.foundations.generated-subgroup
+annotations:
+  uses_note:
+  - '[[grp.foundations.generated-subgroup]], [[grp.cosets.coset]], [[grp.cosets.index]].'
+  packaging:
+  - Direct, with an induction on the length of a word. The finiteness of the list is used once, to pass
+    from generators to their inverses; with a list closed under generators and inverses the argument needs
+    no finiteness.

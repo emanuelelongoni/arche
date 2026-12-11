@@ -1,0 +1,51 @@
+id: x.grp.series.composition-series.13.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  By [[grp.series.series-on-subgroups-and-quotients]], $N = A_0 \ge A_1 \ge \cdots \ge A_n = 1$ is a subnormal series of $N$, and $G/N = B_0/N \ge B_1/N \ge \cdots \ge B_n/N = 1$ is a subnormal series of $G/N$.
+
+  (a) Fix $i$ and write $\pi$ for the quotient map $G_i \to G_i / G_{i+1}$.
+
+  *The factor on the $N$ side.* $A_i = N \cap G_i$ is normal in $G_i$, because $N$ is normal in $G$. So $\pi(A_i) = A_i G_{i+1} / G_{i+1}$ is a normal subgroup of the simple group $G_i / G_{i+1}$, and is either trivial or everything. By the second isomorphism theorem ([[grp.homs.second-isomorphism]]) applied in $G_i$, $\pi(A_i) \cong A_i / (A_i \cap G_{i+1}) = A_i / A_{i+1}$.
+
+  *The factor on the quotient side.* The map $G_i \to B_i / B_{i+1}$, $g \mapsto g B_{i+1}$, is a homomorphism. It is onto, because $B_i = G_i N$ and $N \le B_{i+1}$; its kernel contains $G_{i+1}$. So $B_i / B_{i+1}$ is a quotient of $G_i / G_{i+1}$, hence trivial or isomorphic to it.
+
+  *Case 1: $A_i G_{i+1} = G_i$.* Then $A_i / A_{i+1} \cong G_i / G_{i+1}$, so $A_i \ne A_{i+1}$. And $B_i = G_i N = A_i G_{i+1} N = G_{i+1} N = B_{i+1}$, since $A_i \le N$.
+
+  *Case 2: $A_i G_{i+1} = G_{i+1}$,* that is $A_i \le G_{i+1}$, so $A_i = A_i \cap G_{i+1} = A_{i+1}$. Suppose $B_i = B_{i+1}$, that is $G_i N = G_{i+1} N$. Since $G_{i+1} \le G_i$, Dedekind's law ([[grp.cosets.dedekind-law]]) gives
+
+  $$G_i = G_i \cap G_{i+1} N = G_{i+1} (G_i \cap N) = G_{i+1} A_i = G_{i+1},$$
+
+  against $G_i \ne G_{i+1}$. So $B_i \ne B_{i+1}$, and $B_i / B_{i+1}$, a non-trivial quotient of the simple group $G_i / G_{i+1}$, is isomorphic to it.
+
+  Exactly one case occurs, because $\pi(A_i)$ is trivial or everything, and in each case exactly one of the two inequalities holds.
+
+  (b) Delete repeated terms from $A_0 \ge \cdots \ge A_n$. What remains is a subnormal series of $N$ whose factors are the $A_i / A_{i+1}$ of Case 1, each isomorphic to $G_i / G_{i+1}$ and so simple: a composition series of $N$, of length the number $n_1$ of indices in Case 1. In the same way, $B_i / B_{i+1} \cong (B_i / N) / (B_{i+1}/N)$ by the third isomorphism theorem, so deleting repeated terms from the series $B_i / N$ leaves a composition series of $G/N$ of length the number $n_2$ of indices in Case 2. Every $i$ is in exactly one case, so $n_1 + n_2 = n$. For the last claim: an index $i$ in Case 1 keeps the step $A_i > A_{i+1}$ in the series of $N$, with factor $A_i / A_{i+1} \cong G_i / G_{i+1}$, and gives a repeated term $B_i = B_{i+1}$, deleted from the series of $G/N$; an index in Case 2 does the opposite, with $B_i / B_{i+1} \cong G_i / G_{i+1}$. So the factors of the two series are, up to isomorphism, the $G_i / G_{i+1}$, each index $i$ giving one factor to exactly one of the two series. The statement is about indices, not about isomorphism types: for $G = V_4$, the series $V_4 > \langle x \rangle > 1$ and $N = \langle x \rangle$, both factors are $C_2$, and $C_2$ is a factor of the series of $N$ and of the series of $G/N$. $\blacksquare$
+source:
+  path: lessons/groups/series/03-composition-series.md
+  first: 738
+  last: 772
+solves: x.grp.series.composition-series.13
+techniques:
+- atom: tech.apply-dedekind-modular-law
+  citation: '[[tech.restrict-and-project-a-series]], [[tech.apply-dedekind-modular-law]].'
+- atom: tech.restrict-and-project-a-series
+  citation: '[[tech.restrict-and-project-a-series]], [[tech.apply-dedekind-modular-law]].'
+references:
+- grp.cosets.dedekind-law
+- grp.homs.second-isomorphism
+- grp.series.false-subgroups-inherit-composition-series
+- grp.series.length-additive
+- grp.series.refine-to-composition-series
+- grp.series.series-on-subgroups-and-quotients
+- tech.apply-dedekind-modular-law
+- tech.restrict-and-project-a-series
+annotations:
+  technique_note:
+  - '[[tech.restrict-and-project-a-series]], [[tech.apply-dedekind-modular-law]].'
+  related_uses:
+  - This is the theorem [[grp.series.length-additive]] of the Jordan–Hölder lesson, here for one given
+    composition series and without the Jordan–Hölder theorem. That normal subgroups and quotients inherit
+    composition series is also part of [[grp.series.refine-to-composition-series]], proved there by the
+    Schreier refinement theorem; the plain subgroup case fails ([[grp.series.false-subgroups-inherit-composition-series]]).

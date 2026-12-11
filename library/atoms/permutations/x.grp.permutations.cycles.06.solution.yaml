@@ -1,0 +1,48 @@
+id: x.grp.permutations.cycles.06.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answer.**
+
+  | Shape | Example | Number |
+  |---|---|---|
+  | identity | $e$ | $1$ |
+  | transposition | $(1\,2)$ | $10$ |
+  | $3$-cycle | $(1\,2\,3)$ | $20$ |
+  | $4$-cycle | $(1\,2\,3\,4)$ | $30$ |
+  | $5$-cycle | $(1\,2\,3\,4\,5)$ | $24$ |
+  | two disjoint transpositions | $(1\,2)(3\,4)$ | $15$ |
+  | $3$-cycle and disjoint transposition | $(1\,2\,3)(4\,5)$ | $20$ |
+
+  The lengths of the cycles, with fixed points counted as $1$, add up to $5$, so these seven shapes are all there are.
+
+  - *Transpositions:* a choice of $2$ points from $5$, which is $10$.
+  - *$3$-cycles:* choose the $3$ points ($10$ ways) and arrange them as $(a\,b\,c)$ or $(a\,c\,b)$ ($2$ ways): $20$.
+  - *$4$-cycles:* choose the fixed point ($5$ ways); the $4$-cycles on the other four points, spelled from their least point, are $3! = 6$: $30$.
+  - *$5$-cycles:* spelled from $1$ as $(1\,b\,c\,d\,f)$ with $b, c, d, f$ the other four points in some order: $4! = 24$.
+  - *Two disjoint transpositions:* choose the fixed point ($5$ ways), then the partner of the least remaining point ($3$ ways): $15$.
+  - *A $3$-cycle and a disjoint transposition:* the transposition is any of the $10$ pairs, and the other three points form one of $2$ different $3$-cycles: $20$.
+
+  Check: $1 + 10 + 20 + 30 + 24 + 15 + 20 = 120 = 5!$. By the uniqueness part of [[grp.permutations.cycle-decomposition]] each permutation has exactly one shape, so the sum must be $5!$.
+source:
+  path: lessons/groups/permutations/01-cycles.md
+  first: 594
+  last: 628
+solves: x.grp.permutations.cycles.06
+techniques:
+- atom: tech.count-by-successive-choices
+  citation: '[[tech.count-by-successive-choices]].'
+references:
+- grp.permutations.conjugacy-is-cycle-type
+- grp.permutations.count-by-cycle-type
+- grp.permutations.cycle-decomposition
+- grp.permutations.normal-subgroups-of-sn
+- tech.count-by-successive-choices
+annotations:
+  technique_note:
+  - '[[tech.count-by-successive-choices]].'
+  related_uses:
+  - The general count by cycle type is [[grp.permutations.count-by-cycle-type]]. Since conjugate permutations
+    are exactly those of the same shape ([[grp.permutations.conjugacy-is-cycle-type]]), this table is
+    the class equation of $S_5$, used in [[grp.permutations.normal-subgroups-of-sn]].

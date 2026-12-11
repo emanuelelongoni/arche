@@ -1,0 +1,49 @@
+id: grp.homs.second-isomorphism.proof-restrict-the-projection
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof A of the second isomorphism theorem: restrict the projection and apply the first isomorphism theorem.**
+
+  *Idea.* Do not define a map on the quotient $H/(H \cap N)$ at all. Define one on $H$, namely $h \mapsto hN$, which is a homomorphism because it is a restriction of the projection. Its kernel is $H \cap N$ and its image is $HN/N$; the first isomorphism theorem turns those two facts into the isomorphism.
+
+  Let $\rho : H \to G/N$, $\rho(h) = hN$.
+
+  *Part 1.* By part 2 of [[grp.homs.restriction-of-projection]], $HN = NH$ and it is a subgroup of $G$. It contains $H$ (take $n = e$) and $N$ (take $h = e$). Any subgroup that contains $H$ and $N$ contains every product $hn$, so it contains $HN$.
+
+  *Part 2.* This is part 3 of [[grp.homs.restriction-of-projection]].
+
+  *Part 3.* By part 1 of [[grp.homs.restriction-of-projection]], $H \cap N = \ker \rho$, and the kernel of a homomorphism is normal in its domain ([[grp.homs.kernel-normal]]).
+
+  *Part 4.* By [[grp.homs.first-isomorphism]] applied to $\rho$, the rule $h \ker\rho \mapsto \rho(h)$ is a well-defined isomorphism from $H/\ker\rho$ onto $\operatorname{im}\rho$. Here $\ker \rho = H \cap N$ (part 1 of [[grp.homs.restriction-of-projection]]), $\rho(h) = hN$, and $\operatorname{im}\rho = HN/N$ (part 3 of the same). So the rule is $h(H \cap N) \mapsto hN$, which is $\varphi$, and $\varphi$ is an isomorphism onto $HN/N$.
+
+  *Part 5.* Suppose only that $N \le G$ and $hNh^{-1} = N$ for every $h \in H$. Let $L = N_G(N) = \lbrace g \in G : gNg^{-1} = N \rbrace$, the normaliser of $N$. It is a subgroup of $G$ that contains $N$, and $N \trianglelefteq L$ ([[grp.cosets.normaliser]]). The hypothesis says exactly that $H \le L$. So parts 1 to 4 apply with $L$ in place of $G$. Their conclusions concern only the sets $HN$, $H \cap N$, their cosets and their products, which are the same sets whether they are formed in $L$ or in $G$; and a subgroup of $L$ is a subgroup of $G$. The one clause that mentions the ambient group, that $HN$ is the smallest subgroup containing $H$ and $N$, holds in $G$ by the argument of part 1. $\blacksquare$
+source:
+  path: lessons/groups/homomorphisms/06-second-isomorphism.md
+  first: 196
+  last: 215
+cited_uses:
+- atom: grp.cosets.normaliser
+  citation: '[[grp.homs.restriction-of-projection]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]],
+    [[grp.cosets.normaliser]].'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.homs.restriction-of-projection]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]],
+    [[grp.cosets.normaliser]].'
+- atom: grp.homs.kernel-normal
+  citation: '[[grp.homs.restriction-of-projection]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]],
+    [[grp.cosets.normaliser]].'
+- atom: grp.homs.restriction-of-projection
+  citation: '[[grp.homs.restriction-of-projection]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]],
+    [[grp.cosets.normaliser]].'
+legacy_target: grp.homs.second-isomorphism
+references:
+- grp.cosets.normaliser
+- grp.homs.first-isomorphism
+- grp.homs.kernel-normal
+- grp.homs.restriction-of-projection
+annotations:
+  uses_note:
+  - '[[grp.homs.restriction-of-projection]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]],
+    [[grp.cosets.normaliser]].'
+  packaging:
+  - Direct; part 5 by reduction to the normal case inside a smaller group.

@@ -1,0 +1,30 @@
+id: grp.classification.eg-order-144
+kind: example
+cluster: classification
+status: draft
+body: |-
+  **Example (order 144 in full).** No group of order $144 = 2^4 \cdot 3^2$ is simple.
+
+  Suppose $G$ is simple of order $144$; it is not abelian. The values allowed for $n_3$ are the divisors of $16$ that are $1$ modulo $3$: $1, 4, 16$. Part 3 of [[grp.classification.simple-order-filters]] excludes $1$, and part 5 excludes $4$, since $144$ does not divide $4!/2 = 12$. So $n_3 = 16$, and each Sylow $3$-subgroup has order $9$.
+
+  *Two Sylow $3$-subgroups meet in a subgroup of order 3.* Fix $P \in \mathrm{Syl}_3(G)$ and let $P$ act by conjugation on $\mathrm{Syl}_3(G)$. For $Q \in \mathrm{Syl}_3(G)$, the stabiliser of $Q$ in $P$ is $P \cap N_G(Q)$. This is a $3$-subgroup of $N_G(Q)$, in which $Q$ is a normal Sylow $3$-subgroup and so the only one; by [[grp.sylow.containment]] it lies in $Q$. So the stabiliser of $Q$ in $P$ is $P \cap Q$, and the orbit of $Q$ has $9/|P \cap Q|$ elements ([[grp.actions.orbit-stabiliser-finite-count]]). The orbit of $P$ is $\lbrace P \rbrace$. If every $Q \ne P$ met $P$ only in $e$, every other orbit would have $9$ elements, and $16 = 1 + 9j$ for some integer $j$; but $15$ is not a multiple of $9$. So some $Q \ne P$ has $|P \cap Q| = 3$, the only order strictly between $1$ and $9$ that divides $9$.
+
+  *The normaliser of the intersection.* Let $D = P \cap Q$. Groups of order $9$ are abelian ([[grp.pgroups.order-p-squared]]), so $P$ and $Q$ both normalise $D$. Then $N = N_G(D)$ contains the set $PQ$, of $9 \cdot 9 / 3 = 27$ elements ([[grp.cosets.product-formula]]), and $|N|$ is a multiple of $9$ dividing $144$. The multiples of $9$ dividing $144$ are $9, 18, 36, 72, 144$, and those at least $27$ are $36, 72, 144$. As $D$ is not normal in $G$, $N \ne G$; so $[G : N]$ is $4$ or $2$, and part 4 of the theorem on filters would make $144$ divide $12$ or $1$. So $G$ is not simple.
+
+  The first step can be done by counting instead of by a congruence; that is [[x.grp.classification.simple-groups-up-to-200.03]].
+source:
+  path: lessons/groups/classification/11-simple-groups-up-to-200.md
+  first: 302
+  last: 312
+references:
+- grp.actions.orbit-stabiliser-finite-count
+- grp.classification.simple-order-filters
+- grp.cosets.product-formula
+- grp.pgroups.order-p-squared
+- grp.sylow.containment
+- x.grp.classification.simple-groups-up-to-200.03
+relations:
+- relation: same-idea-as
+  target: grp.sylow.sylow-intersection-normaliser
+  reason: Both take two Sylow p-subgroups meeting in a subgroup D of index p in each, put both inside
+    N_G(D), and use that N_G(D) is then large.

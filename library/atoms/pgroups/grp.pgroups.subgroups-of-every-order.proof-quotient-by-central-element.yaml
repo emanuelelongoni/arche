@@ -1,0 +1,49 @@
+id: grp.pgroups.subgroups-of-every-order.proof-quotient-by-central-element
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof A: divide by a central subgroup of order $p$.**
+
+  *Idea.* A central element $z$ of order $p$ generates a normal subgroup $Z$. The quotient $G/Z$ is one step smaller; a normal subgroup of order $p^{k-1}$ there pulls back to a normal subgroup of order $p^k$ in $G$.
+
+  We prove by induction on $n$ that every group of order $p^n$ has a normal subgroup of order $p^k$ for each $0 \le k \le n$.
+
+  If $n = 0$, then $G$ is trivial, $k = 0$, and $G$ itself will do. Let $n \ge 1$, let $G$ have order $p^n$ and let $0 \le k \le n$. If $k = 0$, the trivial subgroup is normal of order $1$. Let $k \ge 1$.
+
+  Since $G$ is a non-trivial $p$-group, its centre $Z(G)$ is not trivial ([[grp.pgroups.centre-nontrivial]]). A power of a non-identity element of $Z(G)$ has order $p$ ([[grp.foundations.order-of-power]]) and is still central; call it $z$. The subgroup $Z = \langle z \rangle$ has order $p$. It is normal in $G$: for $g \in G$ and $0 \le i < p$ we have $g z^i g^{-1} = z^i$, since $z$ commutes with $g$.
+
+  The quotient $G/Z$ is a group of order $p^n / p = p^{n-1}$ ([[grp.cosets.quotient-group]]). Since $0 \le k - 1 \le n - 1$, the induction hypothesis gives a normal subgroup $\overline{N}$ of $G/Z$ of order $p^{k-1}$. Let
+
+  $$N = \lbrace g \in G : gZ \in \overline{N} \rbrace .$$
+
+  By the correspondence theorem ([[grp.homs.correspondence]]), $N$ is a subgroup of $G$ containing $Z$, it is normal in $G$ because $\overline{N}$ is normal in $G/Z$, and $|N| = |\overline{N}| \cdot |Z| = p^{k-1} \cdot p = p^k$. (The count: $N$ is the union of the $p^{k-1}$ cosets of $Z$ that are elements of $\overline{N}$; these cosets are disjoint and each has $p$ elements.) $\blacksquare$
+source:
+  path: lessons/groups/pgroups/04-subgroups-of-every-order.md
+  first: 168
+  last: 187
+cited_uses:
+- atom: grp.cosets.quotient-group
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.foundations.order-of-power]], [[grp.cosets.quotient-group]],
+    [[grp.homs.correspondence]].'
+- atom: grp.foundations.order-of-power
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.foundations.order-of-power]], [[grp.cosets.quotient-group]],
+    [[grp.homs.correspondence]].'
+- atom: grp.homs.correspondence
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.foundations.order-of-power]], [[grp.cosets.quotient-group]],
+    [[grp.homs.correspondence]].'
+- atom: grp.pgroups.centre-nontrivial
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.foundations.order-of-power]], [[grp.cosets.quotient-group]],
+    [[grp.homs.correspondence]].'
+legacy_target: grp.pgroups.subgroups-of-every-order
+references:
+- grp.cosets.quotient-group
+- grp.foundations.order-of-power
+- grp.homs.correspondence
+- grp.pgroups.centre-nontrivial
+annotations:
+  uses_note:
+  - '[[grp.pgroups.centre-nontrivial]], [[grp.foundations.order-of-power]], [[grp.cosets.quotient-group]],
+    [[grp.homs.correspondence]].'
+  packaging:
+  - Induction on $n$, the exponent of the order.

@@ -1,0 +1,36 @@
+id: grp.linear.fano-plane.proof-a-collineation-is-additive
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **The facts about the plane, and Proof A: a collineation is additive.**
+
+  *The plane.* Over $\mathbb{F}_2$ a one-dimensional subspace is $\lbrace 0, x \rbrace$, so points are non-zero vectors; a two-dimensional subspace is $\lbrace 0, x, y, x + y \rbrace$ with $x \ne y$ non-zero, so the line through $x$ and $y$ is $\lbrace x, y, x + y \rbrace$. By statement 4 of [[grp.linear.projective-space-action]] with $q = 2$, $n = 3$ there are $7$ points and $7$ lines, $3$ points on a line and $3$ lines through a point; by statement 1 two points lie on one line and two lines meet in one point. By the same statement 1, each $g \in GL_3(\mathbb{F}_2)$ carries lines to lines, so it acts as a collineation; and different matrices send some basis vector, hence some point, to different places.
+
+  *Idea of Proof A.* The lines record addition: the third point of the line through $x$ and $y$ is $x + y$. A permutation that respects lines therefore respects sums, and an additive bijection of $\mathbb{F}_2^3$ is linear.
+
+  Let $\sigma$ be a collineation, and extend it to all of $\mathbb{F}_2^3$ by $\sigma(0) = 0$. Claim: $\sigma(x + y) = \sigma(x) + \sigma(y)$ for all $x, y \in \mathbb{F}_2^3$.
+
+  - If $x = 0$ or $y = 0$, both sides are equal because $\sigma(0) = 0$.
+  - If $x = y \ne 0$: $\sigma(x + x) = \sigma(0) = 0 = \sigma(x) + \sigma(x)$, since every vector is its own negative.
+  - If $x \ne y$ are both non-zero: $\lbrace x, y, x + y \rbrace$ is a line, so its image $\lbrace \sigma(x), \sigma(y), \sigma(x + y) \rbrace$ is a line containing the distinct points $\sigma(x)$ and $\sigma(y)$. The only line through them is $\lbrace \sigma(x), \sigma(y), \sigma(x) + \sigma(y) \rbrace$. Since $\sigma$ is injective, $\sigma(x + y)$ is the third point: $\sigma(x + y) = \sigma(x) + \sigma(y)$.
+
+  So $\sigma$ is additive. The only scalars are $0$ and $1$, and $\sigma(0 \cdot x) = 0 = 0 \cdot \sigma(x)$, $\sigma(1 \cdot x) = 1 \cdot \sigma(x)$; so $\sigma$ is linear. It is a bijection of $\mathbb{F}_2^3$. So $\sigma$ is $x \mapsto gx$ for a matrix $g \in GL_3(\mathbb{F}_2)$, whose columns are $\sigma(e_1), \sigma(e_2), \sigma(e_3)$. $\blacksquare$
+source:
+  path: lessons/groups/linear/07-projective-space.md
+  first: 369
+  last: 386
+cited_uses:
+- atom: grp.linear.general-linear-group
+  citation: '[[grp.linear.projective-space-action]], [[grp.linear.general-linear-group]].'
+- atom: grp.linear.projective-space-action
+  citation: '[[grp.linear.projective-space-action]], [[grp.linear.general-linear-group]].'
+legacy_target: grp.linear.fano-plane
+references:
+- grp.linear.general-linear-group
+- grp.linear.projective-space-action
+annotations:
+  uses_note:
+  - '[[grp.linear.projective-space-action]], [[grp.linear.general-linear-group]].'
+  packaging:
+  - Direct, by cases on $x, y$.

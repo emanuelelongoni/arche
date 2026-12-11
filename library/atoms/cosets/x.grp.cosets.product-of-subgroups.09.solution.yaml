@@ -1,0 +1,32 @@
+id: x.grp.cosets.product-of-subgroups.09.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** D, A, B, C, E. Lines F and G do not belong.
+
+  D comes first, because it defines $\varphi$, which the statement does not name and which A, C and E use. A starts the comparison of two values and needs $\varphi$; B starts from the condition A reaches; C reads off the equivalence of B; E says "already shown to be injective", so it follows C. Line F assumes that $HK$ is a subgroup, which is false in general and not needed: the cosets of $K$ partition all of $G$, so those inside $HK$ are disjoint anyway. Line G is wrong: $hh'^{-1} \in K$ is the criterion for the right cosets $Kh$ and $Kh'$ to be equal, not the left cosets ([[grp.cosets.coset-equality]]).
+source:
+  path: lessons/groups/cosets/04-product-of-subgroups.md
+  first: 590
+  last: 613
+solves: x.grp.cosets.product-of-subgroups.09
+techniques:
+- atom: tech.fibres-are-cosets
+  citation: '[[tech.fibres-are-cosets]], [[tech.turn-coset-equality-into-membership]].'
+- atom: tech.turn-coset-equality-into-membership
+  citation: '[[tech.fibres-are-cosets]], [[tech.turn-coset-equality-into-membership]].'
+references:
+- grp.actions.orbit-stabiliser
+- grp.cosets.coset-equality
+- grp.cosets.index-of-intersection
+- grp.cosets.product-formula
+- tech.fibres-are-cosets
+- tech.turn-coset-equality-into-membership
+annotations:
+  technique_note:
+  - '[[tech.fibres-are-cosets]], [[tech.turn-coset-equality-into-membership]].'
+  related_uses:
+  - The bijection is Proof B of [[grp.cosets.product-formula]]. Read as an injection into all left cosets
+    of $K$, the same map proves [[grp.cosets.index-of-intersection]]. In the language of actions, $H$
+    acts on the left cosets of $K$, the orbit of $K$ is $X$ and its stabiliser is $H \cap K$ ([[grp.actions.orbit-stabiliser]]).

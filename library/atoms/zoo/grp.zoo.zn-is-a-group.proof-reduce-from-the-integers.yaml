@@ -1,0 +1,47 @@
+id: grp.zoo.zn-is-a-group.proof-reduce-from-the-integers
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof A that $\mathbb{Z}/n$ is a group: everything comes down from $\mathbb{Z}$.**
+
+  *Idea.* Taking remainders is compatible with addition: $r_n(a + b) = r_n(r_n(a) + r_n(b))$. That one identity makes $\pi$ respect addition, and then each axiom for $\mathbb{Z}/n$ is the same axiom in $\mathbb{Z}$, carried down by $\pi$.
+
+  *Step 1: integers that differ by a multiple of $n$ have the same remainder.* Let $x = y + tn$ with $t \in \mathbb{Z}$. Write $y = sn + r_n(y)$. Then $x = (s + t)n + r_n(y)$ with $0 \le r_n(y) \le n - 1$, so $r_n(y)$ is the remainder of $x$ by the uniqueness in division with remainder: $r_n(x) = r_n(y)$.
+
+  *Step 2: $\pi(a + b) = \pi(a) + \pi(b)$ for all integers $a, b$, where the $+$ on the right is the operation of $\mathbb{Z}/n$.* Write $a = qn + r_n(a)$ and $b = q'n + r_n(b)$. Then $a + b = (q + q')n + (r_n(a) + r_n(b))$, so by Step 1, $r_n(a + b) = r_n(r_n(a) + r_n(b))$. The right side is $\pi(a) + \pi(b)$ by the definition of the operation.
+
+  *Step 3: the axioms.* Elements of $\mathbb{Z}/n$ are integers $a$ with $0 \le a \le n - 1$, so $\pi(a) = a$ for them. For $a, b, c \in \mathbb{Z}/n$, using Step 2 three times and associativity in $\mathbb{Z}$ once,
+
+  $$(a + b) + c = \pi(a + b) + \pi(c) = \pi((a + b) + c) = \pi(a + (b + c)) = \pi(a) + \pi(b + c) = a + (b + c).$$
+
+  In the same way $a + b = \pi(a + b) = \pi(b + a) = b + a$, so the group is abelian. The element $0$ is an identity: $a + 0 = r_n(a) = a$. For inverses: $0 + 0 = r_n(0) = 0$; and for $1 \le k \le n - 1$ the integer $n - k$ also lies between $1$ and $n - 1$, so it is an element of $\mathbb{Z}/n$, and $k + (n - k) = r_n(n) = 0$. The set has $n$ elements. This proves part 1.
+
+  *Step 4: part 2.* Step 2 says $\pi$ is a homomorphism. It is surjective because $\pi(j) = j$ for $0 \le j \le n - 1$. Its kernel is the set of $a$ with $r_n(a) = 0$, which is $n\mathbb{Z}$. A homomorphism carries multiples to multiples, $\pi(ka) = k\pi(a)$ ([[grp.foundations.cyclic-group]]), so for $x \in \mathbb{Z}/n$ the multiple $kx$ in $\mathbb{Z}/n$ is $k\pi(x) = \pi(kx) = r_n(kx)$.
+
+  *Step 5: part 3.* Here $1$ is the element $r_n(1)$, which is $1$ for $n \ge 2$ and $0$ for $n = 1$. By part 2, for $0 \le j \le n - 1$ the multiple $j \cdot 1$ in $\mathbb{Z}/n$ is $r_n(j \cdot r_n(1)) = r_n(j) = j$ (Step 1, since $j \cdot r_n(1)$ and $j$ differ by a multiple of $n$). So every element is a multiple of $1$, and $\mathbb{Z}/n = \langle 1 \rangle$. The multiples $j \cdot 1$ with $1 \le j \le n - 1$ are not $0$ and $n \cdot 1 = r_n(n) = 0$, so $1$ has order $n$. $\blacksquare$
+source:
+  path: lessons/groups/zoo/01-cyclic-groups-and-integers.md
+  first: 221
+  last: 242
+cited_uses:
+- atom: grp.foundations.cyclic-group
+  citation: Division with remainder in $\mathbb{Z}$, [[grp.foundations.group]], [[grp.foundations.cyclic-group]],
+    [[grp.homs.homomorphism]].
+- atom: grp.foundations.group
+  citation: Division with remainder in $\mathbb{Z}$, [[grp.foundations.group]], [[grp.foundations.cyclic-group]],
+    [[grp.homs.homomorphism]].
+- atom: grp.homs.homomorphism
+  citation: Division with remainder in $\mathbb{Z}$, [[grp.foundations.group]], [[grp.foundations.cyclic-group]],
+    [[grp.homs.homomorphism]].
+legacy_target: grp.zoo.zn-is-a-group
+references:
+- grp.foundations.cyclic-group
+- grp.foundations.group
+- grp.homs.homomorphism
+annotations:
+  uses_note:
+  - Division with remainder in $\mathbb{Z}$, [[grp.foundations.group]], [[grp.foundations.cyclic-group]],
+    [[grp.homs.homomorphism]].
+  packaging:
+  - Direct.

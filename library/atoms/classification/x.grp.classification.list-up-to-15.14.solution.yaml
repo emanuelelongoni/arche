@@ -1,0 +1,32 @@
+id: x.grp.classification.list-up-to-15.14.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **Answer.** Every group of order $n$ is abelian exactly for $n = 1, 2, 3, 4, 5, 7, 9, 11, 13, 15$, and cyclic exactly for $n = 1, 2, 3, 5, 7, 11, 13, 15$.
+
+  *Cyclic.* $n = 1$: the trivial group. $n$ prime: an element $g \ne e$ generates a subgroup whose order divides $n$ and exceeds $1$ ([[grp.cosets.lagrange]]), so $G = \langle g \rangle$. $n = 15$: the subgroups of order $5$ number $1$ modulo $5$ and divide $3$, so there is one, $P$, normal; likewise the subgroups of order $3$ number $1$ modulo $3$ and divide $5$, so there is one, $Q$, normal ([[grp.sylow.counting]]). They meet in $e$, since $P \cap Q$ is a subgroup of both and its order divides $5$ and $3$; so $|PQ| = |P|\,|Q| / |P \cap Q| = 15$, and $PQ = G$. Two normal subgroups that meet in $e$ and together give $G$ make $G$ their direct product ([[grp.products.internal-direct-product]]), so $G \cong P \times Q \cong C_5 \times C_3 \cong C_{15}$ ([[grp.sylow.order-pq]]).
+
+  *Abelian but not always cyclic.* $n = 4$ and $n = 9$: a group of order $p^2$ is abelian ([[grp.pgroups.order-p-squared]]), and $V_4$ and $C_3 \times C_3$ are not cyclic.
+
+  *Not always abelian.* $n = 6, 10, 14$: $D_3$, $D_5$, $D_7$, since $s r s^{-1} = r^{-1} \ne r$ when $n \ge 3$. $n = 8$: $D_4$. $n = 12$: $D_6$.
+source:
+  path: lessons/groups/classification/07-list-up-to-15.md
+  first: 710
+  last: 729
+solves: x.grp.classification.list-up-to-15.14
+techniques: []
+references:
+- grp.cosets.lagrange
+- grp.pgroups.order-p-squared
+- grp.products.internal-direct-product
+- grp.sylow.counting
+- grp.sylow.order-pq
+annotations:
+  technique_note:
+  - None from the registry. Each order is settled by the result that covers it, with a dihedral witness
+    where the answer is no.
+  related_uses:
+  - In the range of this exercise, every group of order $n$ is cyclic exactly when $n$ and $\varphi(n)$
+    have no common factor; the script checks this up to $15$, and it is a known theorem for every $n$,
+    not proved in this library. [[grp.sylow.order-pq]]; [[grp.pgroups.order-p-squared]].

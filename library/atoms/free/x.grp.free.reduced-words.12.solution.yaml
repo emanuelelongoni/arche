@@ -1,0 +1,29 @@
+id: x.grp.free.reduced-words.12.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  Call $x$ the *symbol* of the letters $x$ and $x^{-1}$.
+
+  *If.* Two neighbouring letters of $x_1^{e_1} \cdots x_k^{e_k}$ either lie in one block $x_i^{e_i}$, where they are equal, or are the last letter of one block and the first of the next, where they have the symbols $x_i \ne x_{i+1}$. An inverse pair $y\, y^{-1}$ consists of two different letters with the same symbol, so neither case gives one. The word is non-empty because $k \ge 1$ and $e_1 \ne 0$.
+
+  *Only if.* Let $w$ be non-empty and reduced. Cut $w$ into maximal blocks of consecutive letters with the same symbol; there is at least one block, and the symbols $x_1, \dots, x_k$ of consecutive blocks differ, by maximality. Inside a block all letters are $x_i$ or $x_i^{-1}$, and two neighbours in it are not $x_i\, x_i^{-1}$ or $x_i^{-1} x_i$, because $w$ is reduced; so neighbours in a block are equal, and the block is $x_i^{e_i}$ with $e_i \ne 0$ (positive if its letters are $x_i$, negative if they are $x_i^{-1}$).
+
+  *Uniqueness.* In any expression of the stated form the blocks $x_i^{e_i}$ are exactly the maximal blocks of letters with one symbol: inside a block the symbol is constant, and consecutive blocks have different symbols. So the blocks, and with them $k$, the $x_i$ and the $e_i$, are determined by the word. $\blacksquare$
+source:
+  path: lessons/groups/free/03-reduced-words.md
+  first: 791
+  last: 814
+solves: x.grp.free.reduced-words.12
+techniques: []
+references:
+- grp.free.free-product-normal-form
+- grp.free.ping-pong
+annotations:
+  technique_note:
+  - None from the registry. The proof cuts the word at the places where the symbol changes and reads off
+    the definition of reduced.
+  related_uses:
+  - The same block form, with the factors taken from two groups, is the normal form of [[grp.free.free-product-normal-form]];
+    it is the form in which the ping-pong argument reads a word, in [[grp.free.ping-pong]] and in Exercise
+    16.

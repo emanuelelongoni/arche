@@ -1,0 +1,36 @@
+id: x.grp.zoo.cyclic-groups-and-integers.07.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** Step 3. A multiple of $n$ need not be a multiple of $m$, and integers that differ by a non-multiple of $m$ can have different remainders on division by $m$. Step 3 is correct exactly when $m$ divides $n$.
+
+  *Failure.* $n = 3$, $m = 2$. In $\mathbb{Z}/3$, $2 + 2 = r_3(4) = 1$, so $\psi(2 + 2) = r_2(1) = 1$; but $\psi(2) + \psi(2) = 0 + 0 = 0$ in $\mathbb{Z}/2$.
+
+  Step 4 is correct: its second equality is the compatibility of remainders with addition, Step 2 of [[grp.zoo.zn-is-a-group.proof-reduce-from-the-integers]], for $m$ in place of $n$. When $m$ divides $n$ the whole argument is valid; it is Proof B of [[grp.zoo.cn-quotients]].
+
+  Another way to see the obstruction, for $n \ge 2$ and $m \ge 2$: $\psi(1) = 1$, and since $n \cdot 1 = 0$ in $\mathbb{Z}/n$, a homomorphism would have to satisfy $0 = \psi(0) = n \cdot \psi(1) = r_m(n)$, which holds only when $m$ divides $n$. So for $n \ge 2$ the rule gives a homomorphism exactly when $m$ divides $n$. (For $n = 1$ the group $\mathbb{Z}/1$ has only the element $0$ and every such rule is a homomorphism.)
+source:
+  path: lessons/groups/zoo/01-cyclic-groups-and-integers.md
+  first: 655
+  last: 680
+solves: x.grp.zoo.cyclic-groups-and-integers.07
+techniques:
+- atom: tech.check-well-definedness
+  citation: '[[tech.check-well-definedness]]: $x + y$ and $r_n(x + y)$ name the same element of $\mathbb{Z}/n$,
+    and the step that fails is the claim that $r_m$ gives the same output on both.'
+references:
+- grp.cosets.quotient-group
+- grp.homs.quotient-universal-property
+- grp.zoo.cn-quotients
+- grp.zoo.cn-quotients.proof-reduce-modulo-the-index
+- grp.zoo.zn-is-a-group.proof-reduce-from-the-integers
+- tech.check-well-definedness
+annotations:
+  technique_note:
+  - '[[tech.check-well-definedness]]: $x + y$ and $r_n(x + y)$ name the same element of $\mathbb{Z}/n$,
+    and the step that fails is the claim that $r_m$ gives the same output on both.'
+  related_uses:
+  - The definition of the quotient group, [[grp.cosets.quotient-group]], where the sum of cosets must
+    not depend on the representatives; [[grp.zoo.cn-quotients.proof-reduce-modulo-the-index]]; [[grp.homs.quotient-universal-property]],
+    where a map on $G$ passes to $G/N$ exactly when $N$ lies in its kernel.

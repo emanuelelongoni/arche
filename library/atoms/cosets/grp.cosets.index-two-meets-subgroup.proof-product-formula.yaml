@@ -1,0 +1,34 @@
+id: grp.cosets.index-two-meets-subgroup.proof-product-formula
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof C of the finite form: the product formula.** Here $G$ is finite.
+
+  *Idea.* If $K \not\subseteq H$ then $KH = G$, and the product formula turns $|KH| = |G|$ into $|K| / |K \cap H| = |G| / |H| = 2$.
+
+  Suppose $K \not\subseteq H$ and choose $k \in K \setminus H$. As in Proof A, $KH \supseteq H \cup kH = G$, so $|KH| = |G|$. By the product formula ([[grp.cosets.product-formula]]), $|KH| = |K| \, |H| / |K \cap H|$. So $|G| = |K| \, |H| / |K \cap H|$, and $|K| / |K \cap H| = |G| / |H| = 2$. $\blacksquare$
+source:
+  path: lessons/groups/cosets/10-index-two.md
+  first: 353
+  last: 364
+cited_uses:
+- atom: grp.cosets.index-two-normal
+  citation: '[[grp.cosets.index-two-normal]] (that $kH = G \setminus H$), [[grp.cosets.product-formula]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.cosets.index-two-normal]] (that $kH = G \setminus H$), [[grp.cosets.product-formula]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.cosets.product-formula
+  citation: '[[grp.cosets.index-two-normal]] (that $kH = G \setminus H$), [[grp.cosets.product-formula]],
+    [[grp.cosets.lagrange]].'
+legacy_target: grp.cosets.index-two-meets-subgroup
+references:
+- grp.cosets.index-two-normal
+- grp.cosets.lagrange
+- grp.cosets.product-formula
+annotations:
+  uses_note:
+  - '[[grp.cosets.index-two-normal]] (that $kH = G \setminus H$), [[grp.cosets.product-formula]], [[grp.cosets.lagrange]].'
+  packaging:
+  - Direct.

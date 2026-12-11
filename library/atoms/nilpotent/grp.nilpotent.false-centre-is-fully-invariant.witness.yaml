@@ -1,0 +1,16 @@
+id: grp.nilpotent.false-centre-is-fully-invariant.witness
+kind: witness
+cluster: nilpotent
+status: draft
+body: |-
+  $G = C_2 \times S_3$, with $C_2 = \lbrace e, z \rbrace$ and $t = (1\,2)$. The map $\varphi(z^a, \sigma) = (e, t^a)$ is an endomorphism: $\varphi\big((z^a, \sigma)(z^b, \tau)\big) = (e, t^{a+b}) = (e, t^a)(e, t^b)$, because $t^2 = e$. The centre of $G$ is $C_2 \times 1$ ([[grp.nilpotent.series-of-products]]), and $\varphi(z, e) = (e, t)$ is not central. So $\varphi(Z_1(G)) \not\le Z_1(G)$.
+
+  *Where the argument fails.* In the proof of part 2 of [[grp.nilpotent.series-terms-characteristic]], at the step that writes $h = f(g)$: the image of $\varphi$ is $1 \times \lbrace e, t \rbrace$, so an element $h$ such as $(e, (1\,3))$ is not of that form, and $(e, t)$ fails to commute with it.
+source:
+  path: lessons/groups/nilpotent/01-central-series.md
+  first: 419
+  last: 427
+refutes: grp.nilpotent.false-centre-is-fully-invariant
+references:
+- grp.nilpotent.series-of-products
+- grp.nilpotent.series-terms-characteristic

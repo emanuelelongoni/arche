@@ -1,0 +1,48 @@
+id: grp.permutations.conjugate-to-coprime-powers.proof-same-cycle-type
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  **Proof that $\sigma$ is conjugate to $\sigma^k$ when $\gcd(k, m) = 1$.**
+
+  *Idea.* Raising to a power coprime to the order raises each cycle to a power coprime to its length, and such a power of a cycle is again one cycle of the same length.
+
+  If $m = 1$ then $\sigma = e = \sigma^k$. Let $m \ge 2$. Since $\sigma^m = e$, $\sigma^k = \sigma^{k'}$ where $k'$ is the remainder of $k$ modulo $m$; then $1 \le k' < m$ and $\gcd(k', m) = \gcd(k, m) = 1$, so we may assume $k \ge 1$. Write $\sigma = c_1 \cdots c_r$ as a product of disjoint cycles of lengths $\ell_1, \dots, \ell_r \ge 2$. Each $\ell_j$ divides $m$, because $m$ is the least common multiple of the cycle lengths ([[grp.permutations.order-from-cycle-type]]). Disjoint cycles commute ([[grp.permutations.disjoint-permutations-commute]]), so $\sigma^k = c_1^k \cdots c_r^k$, and $c_j^k$ moves only points of the support of $c_j$. A common divisor of $k$ and $\ell_j$ divides $k$ and $m$, so $\gcd(k, \ell_j) = 1$, and by [[grp.permutations.power-of-a-cycle]] $c_j^k$ is a single cycle of length $\ell_j$ on the support of $c_j$. So $c_1^k \cdots c_r^k$ is a product of disjoint cycles of lengths $\ell_1, \dots, \ell_r$: it is the disjoint cycle decomposition of $\sigma^k$, which therefore has the cycle type of $\sigma$. By [[grp.permutations.conjugacy-is-cycle-type]], $\sigma^k$ is conjugate to $\sigma$. The case $k = -1$ gives the inverse. $\blacksquare$
+
+
+  For the inverse there is also an explicit conjugator: the inverse of $(a_1\,a_2\,\dots\,a_k)$ is $(a_k\,\dots\,a_2\,a_1)$, so the permutation that reverses each cycle, $a_i \mapsto a_{k+1-i}$ on each cycle of $\sigma$, conjugates $\sigma$ to $\sigma^{-1}$ by [[grp.permutations.conjugation-relabels]]. This conjugator is its own inverse. It is the same idea (relabelling) made explicit; [[x.grp.permutations.conjugacy.18]] finds another conjugator of the same kind as a by-product of writing $\sigma$ as a product of two such reversals.
+source:
+  path: lessons/groups/permutations/03-conjugacy.md
+  first: 350
+  last: 361
+cited_uses:
+- atom: grp.permutations.conjugacy-is-cycle-type
+  citation: '[[grp.permutations.cycle-decomposition]], [[grp.permutations.order-from-cycle-type]], [[grp.permutations.disjoint-permutations-commute]],
+    [[grp.permutations.power-of-a-cycle]], [[grp.permutations.conjugacy-is-cycle-type]].'
+- atom: grp.permutations.cycle-decomposition
+  citation: '[[grp.permutations.cycle-decomposition]], [[grp.permutations.order-from-cycle-type]], [[grp.permutations.disjoint-permutations-commute]],
+    [[grp.permutations.power-of-a-cycle]], [[grp.permutations.conjugacy-is-cycle-type]].'
+- atom: grp.permutations.disjoint-permutations-commute
+  citation: '[[grp.permutations.cycle-decomposition]], [[grp.permutations.order-from-cycle-type]], [[grp.permutations.disjoint-permutations-commute]],
+    [[grp.permutations.power-of-a-cycle]], [[grp.permutations.conjugacy-is-cycle-type]].'
+- atom: grp.permutations.order-from-cycle-type
+  citation: '[[grp.permutations.cycle-decomposition]], [[grp.permutations.order-from-cycle-type]], [[grp.permutations.disjoint-permutations-commute]],
+    [[grp.permutations.power-of-a-cycle]], [[grp.permutations.conjugacy-is-cycle-type]].'
+- atom: grp.permutations.power-of-a-cycle
+  citation: '[[grp.permutations.cycle-decomposition]], [[grp.permutations.order-from-cycle-type]], [[grp.permutations.disjoint-permutations-commute]],
+    [[grp.permutations.power-of-a-cycle]], [[grp.permutations.conjugacy-is-cycle-type]].'
+legacy_target: grp.permutations.conjugate-to-coprime-powers
+references:
+- grp.permutations.conjugacy-is-cycle-type
+- grp.permutations.conjugation-relabels
+- grp.permutations.cycle-decomposition
+- grp.permutations.disjoint-permutations-commute
+- grp.permutations.order-from-cycle-type
+- grp.permutations.power-of-a-cycle
+- x.grp.permutations.conjugacy.18
+annotations:
+  uses_note:
+  - '[[grp.permutations.cycle-decomposition]], [[grp.permutations.order-from-cycle-type]], [[grp.permutations.disjoint-permutations-commute]],
+    [[grp.permutations.power-of-a-cycle]], [[grp.permutations.conjugacy-is-cycle-type]].'
+  packaging:
+  - Direct.

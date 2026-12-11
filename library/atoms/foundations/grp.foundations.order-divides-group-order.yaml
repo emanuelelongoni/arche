@@ -1,0 +1,15 @@
+id: grp.foundations.order-divides-group-order
+kind: statement
+cluster: foundations
+status: draft
+body: |-
+  **Theorem (the order of an element divides the order of the group).** Let $G$ be a finite group and $g \in G$. Then $|g|$ divides $|G|$, and $g^{|G|} = e$.
+
+  The two conclusions are equivalent by the criterion of [[grp.foundations.order-of-element]]. Finiteness of $G$ is needed for $|G|$ to be a number at all. The group axioms are used through cancellation; for a finite monoid the conclusion fails ([[grp.foundations.false-power-of-size-is-neutral-in-a-monoid]]). The proofs below use no cosets.
+source:
+  path: lessons/groups/foundations/06-order-of-power.md
+  first: 168
+  last: 172
+references:
+- grp.foundations.false-power-of-size-is-neutral-in-a-monoid
+- grp.foundations.order-of-element

@@ -1,0 +1,26 @@
+id: x.grp.extensions.transfer.02.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** $V(g^k) = g^{3k}$. The image is $H$ and the kernel is $\langle g^4 \rangle = \lbrace e, g^4, g^8 \rbrace$.
+
+  $H$ has order $4$ and index $3$. $G$ is abelian, so $H$ is central, and by the theorem on central subgroups $V(x) = x^3$ for every $x$, so $V(g^k) = g^{3k}$. As a check from the definition with transversal $e, g, g^2$: $g \cdot e = g$ and $g \cdot g = g^2$ leave $e$ behind, and $g \cdot g^2 = g^3 = e \cdot g^3$ leaves $g^3$, so $V(g) = g^3$.
+
+  The image is $\lbrace g^{3k} \rbrace = \langle g^3 \rangle = H$. The kernel is the set of $g^k$ with $g^{3k} = e$, that is $12 \mid 3k$, that is $4 \mid k$.
+source:
+  path: lessons/groups/extensions/06-transfer.md
+  first: 343
+  last: 360
+solves: x.grp.extensions.transfer.02
+techniques: []
+references:
+- grp.extensions.eg-transfer-from-the-integers
+- grp.extensions.transfer-into-central-subgroup
+annotations:
+  technique_note:
+  - None from the registry. The answer is read off the power-map form of the transfer, [[grp.extensions.transfer-into-central-subgroup]].
+  related_uses:
+  - The additive form of the same computation is [[grp.extensions.eg-transfer-from-the-integers]]. For
+    an abelian group the transfer to any subgroup of index $n$ is $x \mapsto x^n$; Exercise 12 uses this
+    for the units modulo a prime.

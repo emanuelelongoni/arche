@@ -1,0 +1,38 @@
+id: grp.pgroups.c-p-squared-by-c-p-recognition.proof-normal-form
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof of the recognition theorem for $C_{p^2} \rtimes C_p$: a normal form.**
+
+  *Idea.* As for $H_p$: conjugation by $y$ raises $x$ to the power $r = 1 + p$, so every product can be rewritten as $x^a y^b$, and the rule for multiplying these words is the rule of the model.
+
+  Put $r = 1 + p$. *$y \notin \langle x \rangle$:* every element of $\langle x \rangle$ commutes with $x$, but $y x y^{-1} = x^r \ne x$ because $x$ has order $p^2$ and $r - 1 = p$ is not divisible by $p^2$.
+
+  *Moving $y$ past $x$.* Conjugation by $y$ is a homomorphism, so $y x^a y^{-1} = (y x y^{-1})^a = x^{ar}$, that is $y x^a = x^{ar} y$; by induction on $b \ge 0$, $y^b x^a = x^{a r^b} y^b$.
+
+  *The normal form.* Let $S$ be the set of $x^a y^b$ with $0 \le a < p^2$, $0 \le b < p$. Then
+
+  $$(x^a y^b)(x^c y^d) = x^{a + c r^b} y^{b + d} ,$$
+
+  and since $x^{p^2} = y^p = e$ the exponents may be reduced modulo $p^2$ and $p$; so $S$ is closed under multiplication, hence a subgroup, as in the previous proof. It contains $\langle x \rangle$, of order $p^2$, and $y \notin \langle x \rangle$, so its order is a power of $p$ (Lagrange) larger than $p^2$: it is $p^3$, and $S = G$. Counting $p^2 \cdot p = p^3$ pairs against $p^3$ elements shows the pairs give different elements.
+
+  *The isomorphism.* In the model, $x_0 = (1, 0)$ and $y_0 = (0, 1)$ satisfy the same hypotheses ([[grp.pgroups.order-p-cubed-models]]), so the same normal form and the same product rule hold there. The map $x^a y^b \mapsto x_0^a y_0^b = (a, b)$ is a bijection that respects the product rule, hence an isomorphism. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/10-order-p-cubed.md
+  first: 296
+  last: 315
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.cosets.lagrange]], [[grp.pgroups.order-p-cubed-models]].'
+- atom: grp.pgroups.order-p-cubed-models
+  citation: '[[grp.cosets.lagrange]], [[grp.pgroups.order-p-cubed-models]].'
+legacy_target: grp.pgroups.c-p-squared-by-c-p-recognition
+references:
+- grp.cosets.lagrange
+- grp.pgroups.order-p-cubed-models
+annotations:
+  uses_note:
+  - '[[grp.cosets.lagrange]], [[grp.pgroups.order-p-cubed-models]].'
+  packaging:
+  - 'Direct: a normal form, then an explicit bijection.'

@@ -1,0 +1,27 @@
+id: x.grp.actions.class-equation.02.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  (a) Let $z \in Z(G)$. Then $g z g^{-1} = z g g^{-1} = z$ for every $g$, so $\mathrm{cl}(z) = \lbrace z \rbrace$: $z$ lies in a one-element class. Conversely, let $\lbrace a \rbrace$ be a one-element class. Then $g a g^{-1} = a$ for every $g$, so $ga = ag$ for every $g$, and $a \in Z(G)$. So every element of $Z(G)$ lies in a one-element class and every one-element class lies in $Z(G)$, which is the claim.
+
+  (b) $Z(G)$ is a subgroup ([[grp.cosets.centre]]), and by (a) it is a union of classes. By [[grp.actions.normal-subgroup-is-union-of-classes]] it is normal. (Directly: $g z g^{-1} = z \in Z(G)$ for every $g \in G$ and $z \in Z(G)$.) $\blacksquare$
+source:
+  path: lessons/groups/actions/06-class-equation.md
+  first: 456
+  last: 472
+solves: x.grp.actions.class-equation.02
+techniques: []
+references:
+- grp.actions.conjugation-action
+- grp.actions.normal-subgroup-is-union-of-classes
+- grp.cosets.centre
+- grp.homs.characteristic-subgroup
+annotations:
+  technique_note:
+  - None from the registry. Part (a) unwinds the definitions of centre and class; part (b) applies a theorem
+    of this lesson.
+  related_uses:
+  - The same reasoning shows that any subgroup fixed by every automorphism of $G$, a characteristic subgroup
+    ([[grp.homs.characteristic-subgroup]]), is normal; the centre is one. Item 3 of [[grp.actions.conjugation-action]]
+    is part (a) in the language of fixed points.

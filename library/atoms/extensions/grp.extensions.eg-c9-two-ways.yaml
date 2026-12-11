@@ -1,0 +1,26 @@
+id: grp.extensions.eg-c9-two-ways
+kind: example
+cluster: extensions
+status: draft
+body: |-
+  **Example (two inequivalent extensions on $C_9$).** Write $C_9 = \mathbb{Z}/9$ and $C_3 = \mathbb{Z}/3$, additively. Let $\iota(n) = 3n$, and let
+
+  $$\pi_1(x) = x \bmod 3, \qquad \pi_2(x) = -x \bmod 3 .$$
+
+  Both $\pi_1$ and $\pi_2$ are surjective with kernel $\lbrace 0, 3, 6 \rbrace = \iota(C_3)$, so $E_1 = (C_9, \iota, \pi_1)$ and $E_2 = (C_9, \iota, \pi_2)$ are extensions of $C_3$ by $C_3$ with the same middle group and even the same $\iota$.
+
+  *They are not equivalent.* A morphism $E_1 \to E_2$ would be an automorphism of $\mathbb{Z}/9$, so $x \mapsto ux$ with $u \in \lbrace 1, 2, 4, 5, 7, 8 \rbrace$ ([[grp.homs.aut-of-cyclic]]). The condition $\theta \iota = \iota$ says $3un \equiv 3n \pmod 9$ for all $n$, that is $u \equiv 1 \pmod 3$. The condition $\pi_2 \theta = \pi_1$ says $-ux \equiv x \pmod 3$ for all $x$, that is $u \equiv -1 \pmod 3$. No $u$ satisfies both.
+
+  *They differ by a twist.* $E_2 = E_1^{(\mathrm{id}, -1)}$, the twist by the inversion of $Q$; the identity of $C_9$ is an isomorphism of middle groups carrying kernel to kernel, as [[grp.extensions.twisted-classes]] predicts.
+
+  *All extensions of $C_3$ by $C_3$.* A group of order $9$ is $C_9$ or $C_3 \times C_3$ ([[grp.pgroups.order-p-squared]]). Apply [[grp.extensions.count-classes-on-a-middle-group]], where $P = \operatorname{Aut}(C_3) \times \operatorname{Aut}(C_3)$ has order $4$. In $C_9$ the only subgroup of order $3$ is $K = \lbrace 0, 3, 6 \rbrace$, and $x \mapsto ux$ acts on $K$ and on $C_9 / K$ both as multiplication by $u \bmod 3$, so $\rho$ has image $\lbrace (1, 1), (-1, -1) \rbrace$ of order $2$: two classes, $E_1$ and $E_2$. In $C_3 \times C_3 = \mathbb{F}_3^2$ the automorphisms are the invertible $2 \times 2$ matrices over $\mathbb{F}_3$, acting on column vectors ([[grp.pgroups.aut-of-small-p-groups]]: a homomorphism respects addition, hence multiplication by integers, so it is $\mathbb{F}_3$-linear). They permute the four lines transitively, since a non-zero vector $v$ extends to a basis $v, w$ and the matrix with columns $v, w$ carries $(1, 0)$ to $v$; and those fixing the line $K$ spanned by $(1, 0)$ are the upper triangular ones, with diagonal entries $(a, d)$ acting on $K$ by $a$ and on the quotient by $d$. Every pair $(a, d)$ occurs, so $\rho$ is onto: one class. In all, three classes on two middle groups.
+source:
+  path: lessons/groups/extensions/01-extension-problem.md
+  first: 317
+  last: 329
+references:
+- grp.extensions.count-classes-on-a-middle-group
+- grp.extensions.twisted-classes
+- grp.homs.aut-of-cyclic
+- grp.pgroups.aut-of-small-p-groups
+- grp.pgroups.order-p-squared

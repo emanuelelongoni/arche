@@ -1,0 +1,31 @@
+id: x.grp.classification.what-classifying-means.04.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **Answer.** (i) $2$ and $1$. (ii) Three and none. (iii) $2$ and $0$. All three separate them.
+
+  (i) In a direct product, $(a, b)$ commutes with everything exactly when $a$ commutes with everything in $S_3$ and $b$ with everything in $C_2$, so $Z(S_3 \times C_2) = Z(S_3) \times C_2$. Only the identity of $S_3$ commutes with every element (a transposition fails to commute with a $3$-cycle, and two different transpositions do not commute), so the centre is $\lbrace e \rbrace \times C_2$, of order $2$. In $A_4$, conjugation by $c = (1\,2\,3)$ sends a permutation that swaps $i$ and $j$ to one that swaps $c(i)$ and $c(j)$, so it sends $(1\,2)(3\,4)$ to $(2\,3)(1\,4)$, then $(1\,4)(2\,3)$ to $(2\,4)(3\,1) = (1\,3)(2\,4)$, then $(1\,3)(2\,4)$ to $(2\,1)(3\,4) = (1\,2)(3\,4)$: it permutes the three products of two disjoint transpositions cyclically and fixes none of them. So none of them commutes with $c$, and none is central. Now let $c'$ be any $3$-cycle; it fixes exactly one point $i$. Every product $t$ of two disjoint transpositions moves every point, so $t(i) \ne i$. If $c'$ commuted with $t$, then $c'(t(i)) = t(c'(i)) = t(i)$, so $c'$ would fix $t(i)$ as well as $i$, which a $3$-cycle does not. So no $3$-cycle is central either, and $Z(A_4) = \lbrace e \rbrace$.
+
+  (ii) Write $C_2 = \lbrace e, z \rbrace$ and $A_3 = \lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$. A subgroup of order $6$ of $S_3 \times C_2$ has index $2$, so it contains every square, as in Proof A of [[grp.classification.eg-a4-not-d6]], and the squares are the elements $(a, e)$ with $a \in A_3$; so it contains $A_3 \times \lbrace e \rbrace$, and it is that subgroup together with one coset of it. The cosets other than $A_3 \times \lbrace e \rbrace$ itself are $A_3 \times \lbrace z \rbrace$, $(S_3 \setminus A_3) \times \lbrace e \rbrace$ and $(S_3 \setminus A_3) \times \lbrace z \rbrace$, and each gives a subgroup: $A_3 \times C_2$, $S_3 \times \lbrace e \rbrace$, and the set of $(a, e)$ with $a$ even together with $(a, z)$ with $a$ odd, which is the kernel of the homomorphism to $\lbrace 1, -1 \rbrace$ sending $(a, e)$ to the sign of $a$ and $(a, z)$ to minus the sign of $a$. So there are three. $A_4$ has none: this is shown in [[grp.classification.eg-a4-not-d6]].
+
+  (iii) The element $(c, z)$, with $c$ a $3$-cycle, has order the least common multiple of $3$ and $2$, which is $6$; there are two such elements, and no other element has order $6$, because that needs an element of order $3$ in the first coordinate (only the $3$-cycles) and of order $2$ in the second (only $z$). In $A_4$ the orders are $1$, $2$ and $3$ only.
+source:
+  path: lessons/groups/classification/01-what-classifying-means.md
+  first: 397
+  last: 416
+solves: x.grp.classification.what-classifying-means.04
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.distinguish-by-an-invariant]].'
+references:
+- grp.classification.eg-a4-not-d6
+- grp.classification.order-12
+- tech.distinguish-by-an-invariant
+annotations:
+  technique_note:
+  - '[[tech.distinguish-by-an-invariant]].'
+  related_uses:
+  - $S_3 \times C_2$ is isomorphic to $D_6$ (Exercise 5), so this exercise separates $A_4$ from $D_6$
+    again, as in [[grp.classification.eg-a4-not-d6]]. The five groups of order $12$ are told apart in
+    this way in the lessons on order $12$; the anchor is [[grp.classification.order-12]].

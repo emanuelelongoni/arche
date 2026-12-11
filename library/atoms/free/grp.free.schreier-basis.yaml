@@ -1,0 +1,34 @@
+id: grp.free.schreier-basis
+kind: statement
+cluster: free
+status: draft
+body: |-
+  **Theorem (the Schreier basis).** Let $T$ be a Schreier transversal of $H \le F = F(X)$. For $t \in T$ and a letter $y \in X^{\pm}$ put
+
+  $$\gamma(t, y) = t\, y\, \overline{ty}^{\,-1} \in H ,$$
+
+  as in Schreier's lemma [[grp.free.schreier-lemma]]. Let $P$ be the set of pairs $(t, y)$ with $t \in T$, $y \in X^{\pm}$ and $ty \notin T$, where $ty$ means the product in $F$; and let $P_+$ be the set of those pairs in $P$ whose letter $y$ lies in $X$.
+
+  1. $\gamma(t, y) = e$ if and only if $ty \in T$, that is, if and only if $(t, y) \notin P$.
+  2. For $(t, y) \in P$ with $s = \overline{ty}$, the word $t\, y\, s^{-1}$ (the word $t$, then the letter $y$, then the formal inverse of the word $s$) is reduced as written. The pair $(s, y^{-1})$ is again in $P$, and $\gamma(s, y^{-1}) = \gamma(t, y)^{-1}$.
+  3. The map $\gamma$ is injective on $P$: different pairs in $P$ give different elements of $H$.
+  4. The set $A = \lbrace \gamma(t, x) : (t, x) \in P_+ \rbrace$ of the Schreier generators other than $e$ is a free basis of $H$.
+
+  In words: the elements $t\,x\,\overline{tx}^{\,-1}$ with $t \in T$ and $x \in X$, other than the identity, are a free basis of $H$, and no two of them are equal. The hypothesis that $T$ is closed under prefixes cannot be dropped ([[grp.free.false-any-transversal-gives-a-basis]]).
+source:
+  path: lessons/groups/free/13-nielsen-schreier.md
+  first: 208
+  last: 221
+references:
+- grp.free.false-any-transversal-gives-a-basis
+- grp.free.schreier-lemma
+relations:
+- relation: specialises
+  target: grp.free.free-action-implies-free
+  reason: A Schreier transversal is a subtree of the tree of reduced words that meets each orbit of H
+    once, and the elements carrying it to the neighbouring translates are the Schreier generators and
+    their inverses (Proof B of the theorem on the Schreier basis).
+- relation: uses
+  target: grp.free.schreier-lemma
+  reason: That the Schreier generators generate H is Schreier's lemma; the theorem adds that for a transversal
+    closed under prefixes they satisfy no relation.

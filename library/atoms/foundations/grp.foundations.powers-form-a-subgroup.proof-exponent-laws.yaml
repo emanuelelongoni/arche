@@ -1,0 +1,45 @@
+id: grp.foundations.powers-form-a-subgroup.proof-exponent-laws
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof that the powers of an element form a subgroup.**
+
+  *Idea.* The laws of exponents turn products and inverses of powers of $a$ into sums and negatives of exponents, and the integers are closed under both.
+
+  *Statement 1.* $\langle a \rangle$ contains $a^0 = e$, so it is not empty. For $a^j, a^k \in \langle a \rangle$, the laws of exponents give $a^j (a^k)^{-1} = a^j a^{-k} = a^{j-k} \in \langle a \rangle$. By statement 4 of [[grp.foundations.subgroup-tests]], $\langle a \rangle \le G$. It is abelian because $a^j a^k = a^{j+k} = a^{k+j} = a^k a^j$.
+
+  *Statement 2.* Let $K \le G$ with $a \in K$. By induction, $a^k \in K$ for every $k \ge 1$: $a^1 = a$, and $a^{k+1} = a^k a$ is a product of two elements of $K$. Also $a^0 = e \in K$ by statement 2 of [[grp.foundations.subgroup-tests]], and for $k \ge 1$, $a^{-k} = (a^k)^{-1} \in K$ because $K$ is closed under inverses. So $\langle a \rangle \subseteq K$. Since $\langle a \rangle$ is itself a subgroup containing $a$, it is the smallest.
+
+  *Statement 3.* This is [[grp.foundations.distinct-powers]]: if $|a| = n$ is finite, then $a^i = a^j$ exactly when $n$ divides $i - j$, so $e, a, \dots, a^{n-1}$ are $n$ different elements and every power equals one of them, while $a^0 = a^n$ is a repetition; if $a$ has infinite order, the powers are pairwise different.
+
+  *Statement 4.* $\langle a^m \rangle$ is a subgroup of $G$ by statement 1 applied to $a^m$. Each of its elements is $(a^m)^k = a^{mk}$, a power of $a$, so $\langle a^m \rangle \subseteq \langle a \rangle$. Two subgroups of $G$, one inside the other, are a subgroup and a subgroup of it (the remark on subgroups of subgroups under [[grp.foundations.subgroup]]). $\blacksquare$
+source:
+  path: lessons/groups/foundations/07-subgroups.md
+  first: 302
+  last: 317
+cited_uses:
+- atom: grp.foundations.distinct-powers
+  citation: '[[grp.foundations.laws-of-exponents]], [[grp.foundations.subgroup-tests]], [[grp.foundations.distinct-powers]],
+    [[grp.foundations.subgroup]].'
+- atom: grp.foundations.laws-of-exponents
+  citation: '[[grp.foundations.laws-of-exponents]], [[grp.foundations.subgroup-tests]], [[grp.foundations.distinct-powers]],
+    [[grp.foundations.subgroup]].'
+- atom: grp.foundations.subgroup
+  citation: '[[grp.foundations.laws-of-exponents]], [[grp.foundations.subgroup-tests]], [[grp.foundations.distinct-powers]],
+    [[grp.foundations.subgroup]].'
+- atom: grp.foundations.subgroup-tests
+  citation: '[[grp.foundations.laws-of-exponents]], [[grp.foundations.subgroup-tests]], [[grp.foundations.distinct-powers]],
+    [[grp.foundations.subgroup]].'
+legacy_target: grp.foundations.powers-form-a-subgroup
+references:
+- grp.foundations.distinct-powers
+- grp.foundations.laws-of-exponents
+- grp.foundations.subgroup
+- grp.foundations.subgroup-tests
+annotations:
+  uses_note:
+  - '[[grp.foundations.laws-of-exponents]], [[grp.foundations.subgroup-tests]], [[grp.foundations.distinct-powers]],
+    [[grp.foundations.subgroup]].'
+  packaging:
+  - Direct; statement 2 by induction on the exponent.

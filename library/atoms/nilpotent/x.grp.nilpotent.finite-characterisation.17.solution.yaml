@@ -1,0 +1,43 @@
+id: x.grp.nilpotent.finite-characterisation.17.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  Let $\pi$ be the set of primes dividing $|G|$. Since $|K_p|$ is prime to $p$ and $[G : K_p]$ is a power of $p$, $[G : K_p] = |G|_p$ and $|K_p| = |G| / |G|_p$.
+
+  Fix $q \in \pi$ and let $I = \bigcap_{p \in \pi,\ p \ne q} K_p$ (with $I = G$ if $\pi = \lbrace q \rbrace$). It is normal, as an intersection of normal subgroups. The index of an intersection of two subgroups is at most the product of their indices ([[grp.cosets.poincare]]); applied repeatedly,
+
+  $$[G : I] \le \prod_{p \ne q} [G : K_p] = \prod_{p \ne q} |G|_p = \frac{|G|}{|G|_q}, \qquad \text{so} \qquad |I| \ge |G|_q .$$
+
+  For each $p \ne q$ in $\pi$, $|I|$ divides $|K_p|$, which is prime to $p$. So no prime of $\pi$ other than $q$ divides $|I|$; as $|I|$ divides $|G|$, it is a power of $q$ dividing $|G|$, so $|I| \le |G|_q$. Hence $|I| = |G|_q$, and $I$ is a normal Sylow $q$-subgroup. This holds for every $q$, so $G$ is nilpotent by [[grp.nilpotent.finite-characterisation]].
+
+  For the last sentence: every element of $K_p$ has order dividing $|K_p|$, so is a $p'$-element. Conversely, if $x$ is a $p'$-element, the order of $x K_p$ in $G/K_p$ divides $|x|$, which is prime to $p$, and divides $|G/K_p|$, a power of $p$; so $x K_p = K_p$ and $x \in K_p$. So $K_p = G_{p'}$, and the first part also follows from [[grp.nilpotent.p-nilpotent-for-all-p]], (ii) $\Rightarrow$ (i). $\blacksquare$
+
+  Conversely a finite nilpotent group has such subgroups: $K_p = G_{p'}$, the product of the Sylow subgroups for the other primes. So a finite group is nilpotent exactly when it has, for every prime $p$, a normal $p$-complement, and exactly when it has, for every prime $p$, a normal Sylow $p$-subgroup.
+source:
+  path: lessons/groups/nilpotent/06-finite-characterisation.md
+  first: 846
+  last: 869
+solves: x.grp.nilpotent.finite-characterisation.17
+techniques:
+- atom: tech.bound-the-index-of-an-intersection
+  citation: '[[tech.bound-the-index-of-an-intersection]], [[tech.squeeze-by-coprime-divisibility]], [[tech.compare-sizes-to-force-equality]].'
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.bound-the-index-of-an-intersection]], [[tech.squeeze-by-coprime-divisibility]], [[tech.compare-sizes-to-force-equality]].'
+- atom: tech.squeeze-by-coprime-divisibility
+  citation: '[[tech.bound-the-index-of-an-intersection]], [[tech.squeeze-by-coprime-divisibility]], [[tech.compare-sizes-to-force-equality]].'
+references:
+- grp.cosets.poincare
+- grp.extensions.burnside-normal-complement
+- grp.nilpotent.finite-characterisation
+- grp.nilpotent.p-nilpotent-for-all-p
+- grp.products.crt
+- tech.bound-the-index-of-an-intersection
+- tech.compare-sizes-to-force-equality
+- tech.squeeze-by-coprime-divisibility
+annotations:
+  technique_note:
+  - '[[tech.bound-the-index-of-an-intersection]], [[tech.squeeze-by-coprime-divisibility]], [[tech.compare-sizes-to-force-equality]].'
+  related_uses:
+  - The index bound itself is [[grp.cosets.poincare]], and with coprime indices it becomes an equality,
+    as in [[grp.products.crt]]; normal $p$-complements are the subject of [[grp.extensions.burnside-normal-complement]].

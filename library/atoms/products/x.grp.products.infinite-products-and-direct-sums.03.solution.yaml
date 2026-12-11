@@ -1,0 +1,39 @@
+id: x.grp.products.infinite-products-and-direct-sums.03.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  Let $P$ be the set of all such products, the empty product $e$ included. Every $H_i$ lies in $P$ (take $m = 1$), and $P \subseteq G$. It is enough to show that $P$ is a subgroup: then it is a subgroup containing every $H_i$, so it contains $G = \langle \bigcup_i H_i \rangle$, and $P = G$.
+
+  *Inverses.* $(h_1 \cdots h_m)^{-1} = h_m^{-1} \cdots h_1^{-1}$, and $h_t^{-1} \in H_{i_t}$ with the same distinct indices.
+
+  *Products.* Let $x = h_1 \cdots h_m$ and $y = k_1 \cdots k_r$ be in $P$, with $h_t \in H_{i_t}$ and $k_s \in H_{j_s}$. Induct on $r$. If $r = 0$, $xy = x \in P$. Otherwise, $xy = (x k_1 \cdots k_{r-1}) k_r$ and by induction $x k_1 \cdots k_{r-1} = h'_1 \cdots h'_{m'}$ is in $P$, with distinct indices. If none of these indices is $j_r$, then $h'_1 \cdots h'_{m'} k_r$ is in $P$. If $h'_t \in H_{j_r}$ for some $t$, then $k_r$ commutes with every factor after $h'_t$, since those lie in members other than $H_{j_r}$, so
+
+  $$h'_1 \cdots h'_t \cdots h'_{m'}\, k_r = h'_1 \cdots (h'_t k_r) \cdots h'_{m'},$$
+
+  and $h'_t k_r \in H_{j_r}$. The indices are unchanged, so the product is in $P$.
+
+  So $P$ is a subgroup and $P = G$. No normality and no independence were used.
+
+  *Uniqueness.* Not in general. In $V_4 = \lbrace e, a, b, c \rbrace$ (with $ab = c$), take the three subgroups $\langle a \rangle$, $\langle b \rangle$, $\langle c \rangle$. They commute (the group is abelian) and generate, and $c = c = ab$ gives two expressions of $c$ with different sets of members. Independence gives uniqueness after deleting identity factors and disregarding the order of the commuting factors ([[grp.products.internal-direct-sum]]).
+source:
+  path: lessons/groups/products/06-infinite-products-and-direct-sums.md
+  first: 536
+  last: 561
+solves: x.grp.products.infinite-products-and-direct-sums.03
+techniques:
+- atom: tech.check-on-generators
+  citation: '[[tech.check-on-generators]]: the elements with the property are shown to form a subgroup
+    containing every generator.'
+references:
+- grp.products.commuting-subgroups-product
+- grp.products.internal-direct-sum
+- tech.check-on-generators
+annotations:
+  technique_note:
+  - '[[tech.check-on-generators]]: the elements with the property are shown to form a subgroup containing
+    every generator.'
+  related_uses:
+  - For two members this is [[grp.products.commuting-subgroups-product]]; Proof B and part (d) of Proof
+    A of [[grp.products.internal-direct-sum]] use it; for abelian groups it says that the subgroup generated
+    by a family of subgroups is the set of their finite sums.

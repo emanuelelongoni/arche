@@ -1,0 +1,33 @@
+id: x.grp.cosets.cosets.07.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** (a) $\lbrace e, (1\,3), (1\,3\,2) \rbrace$. (b) $A_3 = \lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$. (c) $\lbrace (1\,2), (1\,2\,3), (1\,3\,2) \rbrace$. (d) $8$ and $4$.
+
+  The left cosets are $L_1 = H$, $L_2 = \lbrace (1\,3), (1\,2\,3) \rbrace$, $L_3 = \lbrace (2\,3), (1\,3\,2) \rbrace$, and the right cosets are $R_1 = H$, $R_2 = \lbrace (1\,3), (1\,3\,2) \rbrace$, $R_3 = \lbrace (2\,3), (1\,2\,3) \rbrace$ ([[grp.cosets.eg-cosets-in-s3]]). A left transversal takes one element from each $L_i$.
+
+  (a) $e \in L_1$, $(1\,3) \in L_2$, $(1\,3\,2) \in L_3$; but $(1\,3)$ and $(1\,3\,2)$ both lie in $R_2$. This is [[grp.cosets.false-left-transversal-is-right-transversal]].
+
+  (b) $e \in L_1 \cap R_1$, $(1\,2\,3) \in L_2 \cap R_3$, $(1\,3\,2) \in L_3 \cap R_2$, so $A_3$ meets each left and each right coset once, and it is a subgroup.
+
+  (c) $(1\,2) \in L_1 \cap R_1$, and the other two elements are as in (b).
+
+  (d) There are $2$ choices in each of the three left cosets, so $2^3 = 8$ left transversals. Every element of $L_1 = R_1$ serves for $R_1$. For the other two, the element chosen from $L_2$ and the element chosen from $L_3$ must lie in different right cosets among $R_2$, $R_3$. Choosing $(1\,3) \in R_2$ from $L_2$ forces $(2\,3) \in R_3$ from $L_3$; choosing $(1\,2\,3) \in R_3$ forces $(1\,3\,2) \in R_2$. That gives $2 \times 2 = 4$ sets that are transversals on both sides.
+source:
+  path: lessons/groups/cosets/01-cosets.md
+  first: 610
+  last: 638
+solves: x.grp.cosets.cosets.07
+techniques: []
+references:
+- grp.cosets.eg-cosets-in-s3
+- grp.cosets.false-left-transversal-is-right-transversal
+- grp.products.complement
+annotations:
+  technique_note:
+  - None from the registry. Each candidate is checked against the two lists of cosets, and (d) counts
+    the choices directly.
+  related_uses:
+  - 'For every subgroup of a finite group a set that is a transversal on both sides exists: Exercise 19.
+    A subgroup that meets each coset of $H$ once, as $A_3$ does here, is a complement of $H$ ([[grp.products.complement]]).'

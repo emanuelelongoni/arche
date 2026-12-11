@@ -1,0 +1,33 @@
+id: x.grp.linear.projective-space.15.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  (a) In $\mathbb{F}_4$, $(a + b)^2 = a^2 + 2ab + b^2 = a^2 + b^2$ because $2 = 0$; $(ab)^2 = a^2b^2$; and $a^4 = a$ for every $a$ (for $a \ne 0$ because $\mathbb{F}_4^\ast$ has order $3$). So $\varphi$ is additive, $\varphi(cv) = c^2\varphi(v)$ for $c \in \mathbb{F}_4$, and $\varphi \circ \varphi$ is the identity; in particular $\varphi$ is a bijection.
+
+  Let $W$ be a subspace with basis $w_1, \dots, w_k$. Then $\varphi(W)$ is closed under addition, and under multiplication by any scalar $c$, because $c\,\varphi(v) = (c^2)^2\varphi(v) = \varphi(c^2v)$. So $\varphi(W)$ is a subspace. It is spanned by $\varphi(w_1), \dots, \varphi(w_k)$, since $\varphi(\sum c_iw_i) = \sum c_i^2\varphi(w_i)$. These are independent: if $\sum d_i\varphi(w_i) = 0$ then $\varphi(\sum d_i^2w_i) = 0$, so $\sum d_i^2w_i = 0$, so every $d_i^2 = 0$ and $d_i = 0$. So $\varphi(W)$ has the same dimension as $W$. Hence $\varphi$ carries points to points and lines to lines; $\langle v \rangle \mapsto \langle \varphi(v) \rangle = \varphi(\langle v \rangle)$ does not depend on the choice of $v$; and the map on points is its own inverse, so it is a permutation.
+
+  (b) $\varphi$ fixes the vectors $e_1, e_2, e_3$ and $e_1 + e_2 + e_3$, since $0^2 = 0$ and $1^2 = 1$. So the permutation fixes every point of the standard frame. If it were the action of $g \in PGL_3(\mathbb{F}_4)$, then $g$ would be the identity, the only element fixing a frame ([[grp.linear.projective-frames]]). But $\varphi(1, w, 0) = (1, w^2, 0)$, and $\langle (1, w^2, 0) \rangle \ne \langle (1, w, 0) \rangle$: a scalar carrying one vector to the other would be $1$, from the first coordinates, and $w \ne w^2$.
+
+  (c) **Answer: $7$.** Every point has exactly one spanning vector whose first non-zero coordinate is $1$; call it $v$. Then $\varphi(v)$ also has first non-zero coordinate $1$, so $\langle \varphi(v) \rangle = \langle v \rangle$ exactly when $\varphi(v) = v$, that is, when every coordinate satisfies $a^2 = a$, that is, $a \in \lbrace 0, 1 \rbrace$. The fixed points are the $7$ points spanned by non-zero vectors with coordinates in $\mathbb{F}_2$: a Fano plane inside $P^2(\mathbb{F}_4)$.
+
+  So the group of all permutations of the $21$ points of $P^2(\mathbb{F}_4)$ that carry lines to lines is larger than $PGL_3(\mathbb{F}_4)$, which has order $60480$. The script finds that $PGL_3(\mathbb{F}_4)$ together with this permutation generates a group of order $120960$; that this is the whole group of such permutations is a theorem not proved here.
+source:
+  path: lessons/groups/linear/07-projective-space.md
+  first: 904
+  last: 929
+solves: x.grp.linear.projective-space.15
+techniques: []
+references:
+- grp.linear.aut-of-elementary-abelian
+- grp.linear.eg-squaring-is-not-mobius
+- grp.linear.fano-plane
+- grp.linear.projective-frames
+annotations:
+  technique_note:
+  - 'None from the registry. Part (b) uses the theorem on frames as a test: an element of $PGL_n(F)$ that
+    fixes a frame is the identity.'
+  related_uses:
+  - The same test shows that $z \mapsto z^2$ is not a Möbius map over $\mathbb{F}_4$ ([[grp.linear.eg-squaring-is-not-mobius]]);
+    over $\mathbb{F}_2$ nothing of the kind can happen ([[grp.linear.fano-plane]]); an additive map that
+    is linear over the prime field only is the theme of [[grp.linear.aut-of-elementary-abelian]].

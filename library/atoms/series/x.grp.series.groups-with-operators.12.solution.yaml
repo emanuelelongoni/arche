@@ -1,0 +1,37 @@
+id: x.grp.series.groups-with-operators.12.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  (a) For $n \in N$ and $x \in N$, $c_{gn}(x) = g n x n^{-1} g^{-1} = g x g^{-1}$, because $N$ is abelian. So $c_{gn}$ and $c_g$ agree on $N$, and $t \cdot x = g x g^{-1}$ for $t = gN$ is well defined. It maps $N$ into $N$ because $N$ is normal, and it is an endomorphism of $N$. A subgroup $H \le N$ is a $G/N$-subgroup exactly when $g H g^{-1} \subseteq H$ for all $g \in G$, that is when $H \trianglelefteq G$.
+
+  (b) Each $t$ acts additively, so each $\alpha$ does. For $t = gN$ and $t' = g'N$, $(tt') \cdot x = g g' x (g g')^{-1} = t \cdot (t' \cdot x)$, and the identity coset acts as the identity. By distributivity these give $(\alpha \beta) \cdot x = \alpha \cdot (\beta \cdot x)$, $(\alpha + \beta) \cdot x = \alpha \cdot x + \beta \cdot x$ and $1 \cdot x = x$: $N$ is a module. A subgroup closed under every $\alpha$ is closed under every $t$; conversely, closure under every $t$ and under sums and negatives gives closure under every $\alpha$. So the submodules are the $G/N$-subgroups, which by (a) are the normal subgroups of $G$ in $N$.
+
+  (c) $G/N = \lbrace 1, \bar t \rbrace$ has order $2$, with $\bar t$ the coset of the transpositions. A transposition conjugates the $3$-cycle $(1\,2\,3)$ to its inverse $(1\,3\,2)$, so $\bar t$ acts on $N \cong \mathbb{Z}/3$ as $x \mapsto -x$. The group ring consists of the sums $a + b \bar t$, acting by $(a + b\bar t) \cdot x = (a - b)x$. The submodules are $0$ and $N$, matching the normal subgroups $1$ and $A_3$ of $S_3$ inside $A_3$.
+source:
+  path: lessons/groups/series/07-groups-with-operators.md
+  first: 729
+  last: 750
+solves: x.grp.series.groups-with-operators.12
+techniques:
+- atom: tech.act-on-normal-subgroup-by-automorphisms
+  citation: '[[tech.act-on-normal-subgroup-by-automorphisms]] (conjugation gives a homomorphism $G \to
+    \operatorname{Aut}(N)$ whose kernel contains $N$ because $N$ is abelian); [[tech.factor-through-the-quotient]]
+    (so it factors through $G/N$).'
+- atom: tech.factor-through-the-quotient
+  citation: '[[tech.act-on-normal-subgroup-by-automorphisms]] (conjugation gives a homomorphism $G \to
+    \operatorname{Aut}(N)$ whose kernel contains $N$ because $N$ is abelian); [[tech.factor-through-the-quotient]]
+    (so it factors through $G/N$).'
+references:
+- grp.extensions.extension
+- grp.homs.n-over-c
+- tech.act-on-normal-subgroup-by-automorphisms
+- tech.factor-through-the-quotient
+annotations:
+  technique_note:
+  - '[[tech.act-on-normal-subgroup-by-automorphisms]] (conjugation gives a homomorphism $G \to \operatorname{Aut}(N)$
+    whose kernel contains $N$ because $N$ is abelian); [[tech.factor-through-the-quotient]] (so it factors
+    through $G/N$).'
+  related_uses:
+  - The kernel of $G \to \operatorname{Aut}(N)$ is the centraliser $C_G(N)$ ([[grp.homs.n-over-c]]); the
+    action of a quotient on an abelian normal subgroup is the data of an extension ([[grp.extensions.extension]]).

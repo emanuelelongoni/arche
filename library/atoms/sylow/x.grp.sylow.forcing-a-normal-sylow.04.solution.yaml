@@ -1,0 +1,26 @@
+id: x.grp.sylow.forcing-a-normal-sylow.04.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False.
+
+  (a) Write $n = p^a m$ with $p \nmid m$, and let $d$ be a divisor of $n$ with $p \mid d$. Write $d = p^b m'$ with $p \nmid m'$. Then $m'$ divides $n$ and is prime to $p^a$, so $m'$ divides $m$. Every divisor of $m'$ is a divisor of $m$, and the only divisor of $m$ that is $1$ modulo $p$ is $1$. So $d$ is forced at $p$.
+
+  (b) $n = 15$ is forced at $5$ (here $m = 3$). But $2n = 30 = 5 \cdot 6$ has $m = 6$, and $6 \equiv 1 \pmod 5$. Doubling multiplies $m$ by $2$, which brings in new divisors.
+source:
+  path: lessons/groups/sylow/07-forcing-a-normal-sylow.md
+  first: 412
+  last: 433
+solves: x.grp.sylow.forcing-a-normal-sylow.04
+techniques: []
+references:
+- grp.sylow.false-unforced-means-not-normal
+annotations:
+  technique_note:
+  - None from the registry. The solution compares the divisor lists of the two values of $m$.
+  related_uses:
+  - 'Part (a) says that a group of order $n$ forced at $p$ passes the property to the orders of all its
+    subgroups and quotients that $p$ divides; compare the lesson on normalisers and inheritance, where
+    Sylow subgroups are followed into subgroups and quotients. Part (b) is the arithmetic behind [[grp.sylow.false-unforced-means-not-normal]]:
+    order $15$ is forced at $5$ and order $30$ is not.'

@@ -1,0 +1,33 @@
+id: x.grp.series.series-and-refinements.09.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Answer.** B, A, F, C, E. Lines D and G do not belong.
+
+  B introduces the $Q_i$, which A needs. A introduces the $M_i$, about which F states the basic facts. C uses $M_{i+1} \le M_i$ and that $\pi$ maps $M_i$ onto $Q_i$, both from F. E assembles the chain: above $N$ the factors are those of C, below $N$ they are those of the series of $N$, all in $\mathcal{X}$.
+
+  Line D is not needed, and it assumes a closure property that the theorem does not: [[grp.series.series-with-factors-in-a-class]], part 3, holds for every class. Line G is false: a normal subgroup of a normal subgroup need not be normal. It would be needed only to make the spliced series a normal series, and that conclusion can fail ([[grp.series.false-normal-series-class-closed-under-extensions]]).
+source:
+  path: lessons/groups/series/02-series-and-refinements.md
+  first: 669
+  last: 694
+solves: x.grp.series.series-and-refinements.09
+techniques:
+- atom: tech.assemble-from-normal-subgroup-and-quotient
+  citation: '[[tech.lift-from-a-quotient]], [[tech.assemble-from-normal-subgroup-and-quotient]].'
+- atom: tech.lift-from-a-quotient
+  citation: '[[tech.lift-from-a-quotient]], [[tech.assemble-from-normal-subgroup-and-quotient]].'
+references:
+- grp.series.composition-series-exists
+- grp.series.false-normal-series-class-closed-under-extensions
+- grp.series.series-with-factors-in-a-class
+- grp.solvable.closure-properties
+- tech.assemble-from-normal-subgroup-and-quotient
+- tech.lift-from-a-quotient
+annotations:
+  technique_note:
+  - '[[tech.lift-from-a-quotient]], [[tech.assemble-from-normal-subgroup-and-quotient]].'
+  related_uses:
+  - The same splice can build a composition series of $G$ from one of a maximal normal subgroup ([[grp.series.composition-series-exists]])
+    and gives the closure of solvability under extensions ([[grp.solvable.closure-properties]]).

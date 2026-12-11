@@ -1,0 +1,17 @@
+id: grp.order.partition
+kind: definition
+cluster: order
+status: draft
+body: |-
+  **Definition (partition, refinement).** A *partition* of $X$ is a set $P$ of subsets of $X$, called *blocks*, such that
+
+  - every block is non-empty;
+  - two different blocks are disjoint;
+  - the union of the blocks is $X$.
+
+  Equivalently: every element of $X$ lies in exactly one block, and no block is empty. A partition $P$ *refines* a partition $Q$ (or is *finer* than $Q$) if every block of $P$ is contained in some block of $Q$. The empty set has exactly one partition, the empty set of blocks.
+source:
+  path: lessons/groups/order/02-equivalence-and-partition.md
+  first: 123
+  last: 131
+references: []

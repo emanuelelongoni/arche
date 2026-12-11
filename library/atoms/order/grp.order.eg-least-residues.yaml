@@ -1,0 +1,17 @@
+id: grp.order.eg-least-residues
+kind: example
+cluster: order
+status: draft
+body: '**Example (least residues as a right inverse).** Let $n \ge 2$ and let $\pi \colon \mathbb{Z} \to
+  \mathbb{Z}/n$ be the projection. Define $s \colon \mathbb{Z}/n \to \mathbb{Z}$ by sending a class to
+  its least non-negative element; for the class of $c$ with $0 \le c \le n - 1$ that is $c$. Then $\pi(s(C))
+  = C$ for every class $C$: $s$ is a right inverse of $\pi$, given by a rule. It is not a homomorphism
+  ([[grp.homs.homomorphism]]): $s([n-1]) + s([1]) = (n - 1) + 1 = n$, while $s([n-1] + [1]) = s([0]) =
+  0$. Here a right inverse that is a map comes from a rule; whether some right inverse is a homomorphism
+  is a different question, answered in Exercise 3.'
+source:
+  path: lessons/groups/order/08-zorn-equivalents.md
+  first: 471
+  last: 473
+references:
+- grp.homs.homomorphism

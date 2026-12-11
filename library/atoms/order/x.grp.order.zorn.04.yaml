@@ -1,0 +1,26 @@
+id: x.grp.order.zorn.04
+kind: problem
+cluster: order
+status: draft
+body: |-
+  Put the lines in order to prove: *every abelian subgroup $A$ of a group $G$ lies in a maximal abelian subgroup of $G$.* Two lines do not belong.
+
+  - (A) Let $\mathcal{C}$ be a chain in $\mathcal{F}$, and $U$ its union.
+  - (B) By Zorn's lemma, $\mathcal{F}$ has a maximal element $M$.
+  - (C) Let $\mathcal{F}$ be the set of abelian subgroups of $G$ that contain $A$, ordered by inclusion.
+  - (D) $\mathcal{F}$ is non-empty, since $A \in \mathcal{F}$.
+  - (E) $U$ is a subgroup containing $A$, and it is abelian, because any two of its elements lie in one member of $\mathcal{C}$.
+  - (F) So $U \in \mathcal{F}$, and $U$ is an upper bound of $\mathcal{C}$ in $\mathcal{F}$.
+  - (G) If $B$ is an abelian subgroup with $M \subseteq B$, then $A \subseteq B$, so $B \in \mathcal{F}$, and $B = M$ by the maximality of $M$ in $\mathcal{F}$.
+  - (H) So $M$ is a maximal abelian subgroup of $G$, and $A \subseteq M$.
+  - (X) Since $G$ is finitely generated, $U$ is not all of $G$.
+  - (Y) Hence $M$ contains every abelian subgroup of $G$ that contains $A$.
+source:
+  path: lessons/groups/order/07-zorn.md
+  first: 623
+  last: 651
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

@@ -1,0 +1,21 @@
+id: x.tech.check-well-definedness.03
+kind: problem
+cluster: techniques
+status: draft
+body: |-
+  Let $H$ be a subgroup of a group $G$. The following proof that there are as many left cosets of $H$ as right cosets has one step missing. Supply it.
+
+  1. Send the left coset $gH$ to the right coset $Hg^{-1}$.
+  2. (Missing.)
+  3. So this is a well-defined map $L$ from the set of left cosets of $H$ to the set of right cosets.
+  4. In the same way, $Hg \mapsto g^{-1}H$ is a well-defined map $R$ from right cosets to left cosets.
+  5. $R(L(gH)) = R(Hg^{-1}) = gH$ and $L(R(Hg)) = L(g^{-1}H) = Hg$, so $L$ and $R$ are inverse bijections.
+source:
+  path: lessons/techniques/check-well-definedness.md
+  first: 296
+  last: 323
+task:
+  level: 1
+  marking: rule
+  form: fill-step
+references: []

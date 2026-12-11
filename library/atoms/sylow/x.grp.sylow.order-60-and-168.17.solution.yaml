@@ -1,0 +1,34 @@
+id: x.grp.sylow.order-60-and-168.17.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  **Answer.** (a) $5$. (b) $\lbrace e \rbrace$. (c) The whole alternating group $A_5$ on the five cosets.
+
+  (a) The number of cosets is $[G : H] = 60/12 = 5$.
+
+  (b) The kernel is the core of $H$, a normal subgroup of $G$ contained in $H$ ([[grp.actions.coset-action]]). Since $H \ne G$ and $G$ is simple, it is $\lbrace e \rbrace$.
+
+  (c) The image is isomorphic to $G$, so it has order $60$. $G$ has no subgroup of index $2$, so the image consists of even permutations; the even permutations of five points number $60$, so the image is all of them.
+source:
+  path: lessons/groups/sylow/10-order-60-and-168.md
+  first: 800
+  last: 819
+solves: x.grp.sylow.order-60-and-168.17
+techniques:
+- atom: tech.act-on-cosets
+  citation: '[[tech.act-on-cosets]], [[tech.list-the-possible-kernels]].'
+- atom: tech.list-the-possible-kernels
+  citation: '[[tech.act-on-cosets]], [[tech.list-the-possible-kernels]].'
+references:
+- grp.actions.coset-action
+- grp.sylow.simple-embeds-in-alternating
+- grp.sylow.simple-of-order-60.proof-index-five-subgroup
+- tech.act-on-cosets
+- tech.list-the-possible-kernels
+annotations:
+  technique_note:
+  - '[[tech.act-on-cosets]], [[tech.list-the-possible-kernels]].'
+  related_uses:
+  - This is Step 3 of [[grp.sylow.simple-of-order-60.proof-index-five-subgroup]]; Case 1 of the opening
+    pair is the same action written out in $A_5$; the general form is [[grp.sylow.simple-embeds-in-alternating]].

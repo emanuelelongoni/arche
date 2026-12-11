@@ -1,0 +1,41 @@
+id: x.grp.series.schreier-refinement.07.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Answer.** (a) False. (b) True. (c) False. (d) False.
+
+  (a) In $V_4 = \lbrace e, a, b, ab \rbrace$, the series $V_4 \ge \langle a \rangle \ge 1$ and $V_4 \ge \langle b \rangle \ge 1$ are normal series, since $V_4$ is abelian. A common refinement would be a chain with $\langle a \rangle$ and $\langle b \rangle$ among its terms, and terms of a chain are comparable, but neither of these contains the other. This is [[grp.series.false-two-series-have-a-common-refinement]].
+
+  (b) Every subgroup of an abelian group is normal, so each chain is a normal series, in particular subnormal. Since $G \ne 1$, both have length at least $1$, and [[grp.series.schreier-refinement]] applies.
+
+  (c) The series $1$ of length $0$ and the series $1 \ge 1$ of length $1$. A refinement of the first is given by indices $0 = j_0 = n'$, so it has length $0$; every refinement of the second has length at least $1$. Equivalent series have the same length.
+
+  (d) $C_2 \ge C_2 \ge 1$ has length $2$, and $C_2 > 1$ is a composition series of length $1$. The statement is true for series without repeated terms ([[grp.series.refine-to-composition-series]]), which is why that hypothesis is there.
+source:
+  path: lessons/groups/series/04-schreier-refinement.md
+  first: 624
+  last: 650
+solves: x.grp.series.schreier-refinement.07
+techniques:
+- atom: tech.drop-a-hypothesis
+  citation: '[[tech.search-the-small-groups-first]] for (a) and (d); [[tech.drop-a-hypothesis]] for (c)
+    and (d), which drop "length at least $1$" and "without repeated terms" from the two theorems.'
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]] for (a) and (d); [[tech.drop-a-hypothesis]] for (c)
+    and (d), which drop "length at least $1$" and "without repeated terms" from the two theorems.'
+references:
+- grp.series.false-two-series-have-a-common-refinement
+- grp.series.false-unrefinable-series-is-a-composition-series
+- grp.series.refine-to-composition-series
+- grp.series.schreier-refinement
+- grp.zoo.counterexamples
+- tech.drop-a-hypothesis
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]] for (a) and (d); [[tech.drop-a-hypothesis]] for (c) and (d),
+    which drop "length at least $1$" and "without repeated terms" from the two theorems.'
+  related_uses:
+  - '[[grp.series.false-unrefinable-series-is-a-composition-series]], another statement that fails only
+    because of repeated terms; [[grp.zoo.counterexamples]].'

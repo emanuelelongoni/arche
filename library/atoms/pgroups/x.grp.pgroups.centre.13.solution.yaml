@@ -1,0 +1,45 @@
+id: x.grp.pgroups.centre.13.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** Exactly $m = 1, 2, 4$.
+
+  *Impossible values.* $m = 0$ is ruled out by [[grp.pgroups.centre-nontrivial]], and $m = 3$ by [[grp.pgroups.centre-index-at-least-p-squared]], since a centre of order $p^3$ would have index $p$.
+
+  *$m = 4$.* Any abelian group of order $p^4$, such as $C_{p^4}$.
+
+  *$m = 2$.* $C_p \times K$, where $K$ is a non-abelian group of order $p^3$: $K = D_4$ for $p = 2$ and $K = H_p$ for odd $p$ (indeed $H_p$ works for every $p$). The centre of a direct product is the product of the centres, because $(a, x)$ commutes with every $(b, y)$ exactly when $a$ commutes with every $b$ and $x$ with every $y$. So the centre is $C_p \times Z(K)$, of order $p \cdot p = p^2$.
+
+  *$m = 1$, $p = 2$.* $D_8$, of order $16$, with centre $\lbrace e, r^4 \rbrace$ (Exercise 1).
+
+  *$m = 1$, $p$ odd.* Let $V = \mathbb{F}_p^3$ with basis $e_1, e_2, e_3$, let $N$ be the linear map with $N e_1 = 0$, $N e_2 = e_1$, $N e_3 = e_2$, and let $J = I + N$. Then $N^3 = 0$, and by the binomial theorem $J^p = I + pN + \binom{p}{2} N^2 = I$, because $p$ divides $p$ and, as $p$ is odd, divides $\binom{p}{2} = p(p-1)/2$. Since $J \ne I$, $J$ has order $p$. Let $G$ be the semidirect product of $V$ by $\langle J \rangle$: pairs $(v, J^i)$ with $(v, J^i)(w, J^j) = (v + J^i w, J^{i+j})$. It has order $p^3 \cdot p = p^4$. If $(v, J^i)$ is central, it commutes with every $(w, I)$: $(v + J^i w, J^i) = (w + v, J^i)$, so $J^i w = w$ for all $w$, which forces $J^i = I$. Then $(v, I)$ commutes with $(0, J)$: $(v, J) = (Jv, J)$, so $Nv = 0$ and $v \in \operatorname{span}(e_1)$. Conversely $(a e_1, I)$ commutes with everything, because $J^i e_1 = e_1$. So $|Z(G)| = p$.
+
+  For $p = 2$ this construction fails: $J^2 = I + N^2 \ne I$, so $J$ has order $4$ and the group has order $32$. That is one of the places where $p = 2$ behaves differently.
+source:
+  path: lessons/groups/pgroups/01-centre.md
+  first: 637
+  last: 662
+solves: x.grp.pgroups.centre.13
+techniques:
+- atom: tech.build-a-semidirect-product
+  citation: '[[tech.build-a-semidirect-product]], [[tech.expand-one-plus-nilpotent-binomially]].'
+- atom: tech.expand-one-plus-nilpotent-binomially
+  citation: '[[tech.build-a-semidirect-product]], [[tech.expand-one-plus-nilpotent-binomially]].'
+references:
+- grp.homs.aut-of-cyclic
+- grp.pgroups.centre-index-at-least-p-squared
+- grp.pgroups.centre-nontrivial
+- grp.pgroups.cyclic-maximal-subgroup
+- grp.sylow.sylow-of-gl
+- lesson.grp.pgroups.order-16-outline
+- tech.build-a-semidirect-product
+- tech.expand-one-plus-nilpotent-binomially
+annotations:
+  technique_note:
+  - '[[tech.build-a-semidirect-product]], [[tech.expand-one-plus-nilpotent-binomially]].'
+  related_uses:
+  - For order $16$ all fourteen groups, with their centres, are listed in [[lesson.grp.pgroups.order-16-outline]];
+    $D_8$ reappears among the groups with a cyclic subgroup of index $p$ in [[grp.pgroups.cyclic-maximal-subgroup]].
+    Raising $I + N$ to a power by the binomial theorem also finds the orders of unitriangular matrices
+    in [[grp.sylow.sylow-of-gl]] and of units congruent to $1$ in [[grp.homs.aut-of-cyclic]].

@@ -1,0 +1,27 @@
+id: x.grp.homs.simple-groups.15
+kind: problem
+cluster: homomorphisms
+status: draft
+body: |-
+  Let $\mathfrak{X}$ be a class of groups satisfying conditions (i), (ii) and (iii) of [[grp.homs.extension-closed-class]] and containing at least one group. Let $G$ be a finite group, and call a normal subgroup of $G$ that belongs to $\mathfrak{X}$ a *normal $\mathfrak{X}$-subgroup*.
+
+  (a) Prove that $G$ has a normal $\mathfrak{X}$-subgroup $O$ that contains every normal $\mathfrak{X}$-subgroup of $G$.
+  (b) Prove that $f(O) = O$ for every automorphism $f$ of $G$.
+  (c) Prove that the only normal $\mathfrak{X}$-subgroup of $G/O$ is the trivial subgroup.
+  (d) For $\mathfrak{X}$ the class of finite groups whose order is a power of $2$, find $O$ for $S_3$, $S_4$, $D_4$ and $A_5$.
+source:
+  path: lessons/groups/homomorphisms/12-simple-groups.md
+  first: 855
+  last: 886
+task:
+  level: 3
+  marking: judged
+  form: prove
+references:
+- grp.homs.extension-closed-class
+relations:
+- relation: generalises
+  target: grp.solvable.solvable-radical
+  reason: Exercise 15 builds, for any non-empty class closed under isomorphism, quotients and extensions
+    and any finite group, the largest normal subgroup in the class and shows the quotient by it has no
+    non-trivial normal subgroup in the class; with the class of solvable groups this is the solvable radical.

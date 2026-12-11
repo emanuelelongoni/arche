@@ -1,0 +1,21 @@
+id: x.grp.actions.classes-and-subgroups.12.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  Write $\bar g = gN$. Conjugation passes to the quotient: $\bar g\, \bar x\, \bar g^{-1} = \overline{g x g^{-1}}$. So the image of the class $\mathrm{cl}_G(x)$ under $g \mapsto \bar g$ is the class of $\bar x$ in $G/N$, and every class of $G/N$, say that of $\bar x$, is the image of a class of $G$, that of $x$. Choose for each class of $G/N$ one class of $G$ mapping onto it. Different classes of $G/N$ get different classes of $G$, so $k(G) \ge k(G/N)$.
+
+  Now let $N \ne \lbrace e \rbrace$. The class $\lbrace \bar e \rbrace$ of $G/N$ is the image of every class of $G$ contained in $N$, and at least two classes of $G$ lie in $N$: $\lbrace e \rbrace$ and the class of some $n \in N$ with $n \ne e$ (it lies in $N$ because $N$ is normal). In the choice above only one of them was used. So $k(G) \ge k(G/N) + 1$. $\blacksquare$
+source:
+  path: lessons/groups/actions/11-classes-and-subgroups.md
+  first: 796
+  last: 811
+solves: x.grp.actions.classes-and-subgroups.12
+techniques: []
+references: []
+annotations:
+  technique_note:
+  - None from the registry. The classes of $G$ are mapped onto those of $G/N$ and counted.
+  related_uses:
+  - 'This inequality finishes two cases of Exercise 16. A quotient can have as many classes as its order,
+    while the group has few: $S_3 / A_3 \cong C_2$ has $2$ classes and $S_3$ only $3$.'

@@ -1,0 +1,35 @@
+id: x.grp.actions.subgroups-and-subsets.03.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** (a) False. (b) False. (c) True.
+
+  (a) Take $G = S_3$, $H = \lbrace e \rbrace$, $K = \langle (1\,2) \rangle$. Then $N_G(H) = S_3$, since the trivial subgroup is normal, while $N_G(K) = K$ by the pair. So $N_G(H) \not\le N_G(K)$.
+
+  (b) Take $G = K = S_3$ and $H = \langle (1\,2) \rangle$. Then $N_G(K) = S_3$ and $N_G(H) = H$.
+
+  (c) By definition $N_K(H) = \lbrace k \in K : kHk^{-1} = H \rbrace$, and $N_G(H) \cap K$ is the set of elements of $K$ that satisfy the same condition. The two sets are equal.
+
+  So the normaliser does not respect inclusion in either direction; it only behaves well when the ambient group shrinks, as in (c).
+source:
+  path: lessons/groups/actions/07-subgroups-and-subsets.md
+  first: 467
+  last: 492
+solves: x.grp.actions.subgroups-and-subsets.03
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]].'
+references:
+- grp.pgroups.normalisers-grow
+- grp.sylow.conjugacy
+- grp.sylow.normaliser-self-normalising
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]].'
+  related_uses:
+  - 'Part (c) says that the stabiliser of a point for an action restricted to a subgroup is the intersection
+    of that subgroup with the full stabiliser: in the letters of this exercise, $N_K(H) = K \cap G_H$
+    for the action of $G$ on its subgroups, as in [[grp.sylow.conjugacy]]. The failure of (a) and (b)
+    is one reason why chains of normalisers are studied in [[grp.pgroups.normalisers-grow]] and [[grp.sylow.normaliser-self-normalising]].'

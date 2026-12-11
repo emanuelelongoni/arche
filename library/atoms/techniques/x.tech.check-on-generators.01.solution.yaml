@@ -1,0 +1,38 @@
+id: x.tech.check-on-generators.01.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* A subgroup given by two generators, and a question about the elements that commute with everything in it. Commuting with a fixed element is a subgroup property, so only the two generators need testing.
+
+  **Answer.** $Z(H) = \lbrace e, (1\,3)(2\,4) \rbrace$.
+
+  First list $H$. Conjugating by $t$ relabels the entries of $c$: $t c t^{-1} = (3\,2\,1\,4) = (1\,4\,3\,2) = c^{-1}$, so $t c = c^{-1} t$. The eight elements $c^k$ and $c^k t$ ($0 \le k \le 3$) form a set containing $e$ and closed under multiplication on the right by $c$ and by $t$ ($c^k t \cdot c = c^k c^{-1} t = c^{k-1} t$, and $c^k t \cdot t = c^k$). In a finite group every element of $\langle c, t \rangle$ is a product of the letters $c$ and $t$ (their inverses are positive powers), so every element of $H$ is one of these eight. They are distinct. The powers $c^0, \dots, c^3$ are distinct because $c$ has order $4$, and so are the $c^k t$, since $c^k t = c^j t$ gives $c^k = c^j$. No $c^k t$ equals a power $c^j$, since that would put $t = c^{j-k}$ in $\langle c \rangle = \lbrace e, (1\,2\,3\,4), (1\,3)(2\,4), (1\,4\,3\,2) \rbrace$, which does not contain $t = (1\,3)$. So $H$ has exactly eight elements.
+
+  An element $z \in H$ is central in $H$ exactly when it commutes with $c$ and with $t$, because then $C_H(z)$ is a subgroup containing the generators. Test the eight:
+
+  - $c^k$ commutes with $c$; it commutes with $t$ exactly when $t c^k t^{-1} = c^{-k}$ equals $c^k$, that is $c^{2k} = e$, that is $k = 0$ or $2$.
+  - $c^k t$ does not commute with $c$: $c \cdot c^k t = c^{k+1} t$ and $c^k t \cdot c = c^{k-1} t$, which differ because $c^2 \ne e$.
+
+  So $Z(H) = \lbrace e, c^2 \rbrace$ with $c^2 = (1\,3)(2\,4)$.
+source:
+  path: lessons/techniques/check-on-generators.md
+  first: 270
+  last: 294
+solves: x.tech.check-on-generators.01
+techniques:
+- atom: tech.check-on-generators
+  citation: '[[tech.check-on-generators]], with [[tech.conjugate-by-relabelling]] for $t c t^{-1}$.'
+- atom: tech.conjugate-by-relabelling
+  citation: '[[tech.check-on-generators]], with [[tech.conjugate-by-relabelling]] for $t c t^{-1}$.'
+references:
+- grp.products.centre-of-product.proof-intersect-centralisers
+- grp.zoo.dn-centre
+- tech.check-on-generators
+- tech.conjugate-by-relabelling
+annotations:
+  technique_note:
+  - '[[tech.check-on-generators]], with [[tech.conjugate-by-relabelling]] for $t c t^{-1}$.'
+  related_uses:
+  - '[[grp.zoo.dn-centre]] is the same computation for every $D_n$ ($H$ is a copy of $D_4$); [[grp.products.centre-of-product.proof-intersect-centralisers]]
+    finds the centre of a direct product the same way.'

@@ -1,0 +1,77 @@
+id: grp.permutations.cycle-decomposition.proof-induction-on-support
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  **Proof B of the decomposition: peel off one cycle at a time.**
+
+  *Idea.* Follow one moved point until it returns, and write down that cycle $c$. Then $c^{-1}\sigma$ moves fewer points than $\sigma$, so it decomposes by induction. This is how a decomposition is found by hand.
+
+  Prove the following statement about $\sigma$ by strong induction on the number of points that $\sigma$ moves.
+
+  - *(E)* $\sigma$ is a product of pairwise disjoint cycles of length at least $2$, the support of each of which is an orbit of $\sigma$.
+  - *(U)* Any two factorisations of $\sigma$ into pairwise disjoint cycles of length at least $2$ consist of the same cycles.
+
+  An orbit with at least two points consists of moved points, since the fixed points are exactly the one-point orbits (Part 3 of [[grp.permutations.orbits-of-a-permutation]]). So the supports in (E) lie in $\operatorname{supp}(\sigma)$; this extra information in (E) is what lets the induction step put the factors together, and it also gives Part 3 of the theorem (at the end).
+
+  *An evaluation used below.* Let $\sigma = d_1 \cdots d_s$ with the $d_i$ pairwise disjoint cycles, and let $z$ be moved by $d_i$. Then $\sigma(z) = d_i(z)$. Pass $z$ through the product from the right: the factors to the right of $d_i$ fix $z$, because their supports are disjoint from that of $d_i$; $d_i$ sends $z$ to $d_i(z)$, which is also moved by $d_i$ (a permutation maps its support to itself, by the lemma at the start of [[grp.permutations.disjoint-permutations-commute.proof-check-pointwise]]); and the factors to the left of $d_i$ fix $d_i(z)$ for the same reason. In particular $\sigma$ moves every point that some $d_i$ moves.
+
+  *Existence.* If $\sigma$ moves no point, $\sigma = e$, the empty product. Otherwise choose $a \in \operatorname{supp}(\sigma)$. The points $a, \sigma(a), \sigma^2(a), \dots$ lie in the finite set $X$, so two of them coincide, $\sigma^i(a) = \sigma^j(a)$ with $i < j$, and applying $\sigma^{-i}$ gives $\sigma^{j-i}(a) = a$. Let $m$ be the least positive integer with $\sigma^m(a) = a$; then $m \ge 2$ because $\sigma(a) \ne a$. By Part 2 of [[grp.permutations.orbits-of-a-permutation]] the points $a, \sigma(a), \dots, \sigma^{m-1}(a)$ are distinct and make up the orbit of $a$; call this orbit $A$. Each point of $A$ is moved by $\sigma$: $\sigma$ sends $\sigma^i(a)$ to $\sigma^{i+1}(a)$, which for $i \le m - 2$ is a different point of the list, and for $i = m - 1$ is $a$, different from $\sigma^{m-1}(a)$ because $m \ge 2$. So $A \subseteq \operatorname{supp}(\sigma)$. Let $c = (a\,\ \sigma(a)\,\ \dots\,\ \sigma^{m-1}(a))$, a cycle with support $A$, and $\rho = c^{-1}\sigma$.
+
+  - On $A$: for $0 \le i \le m-1$, $\rho(\sigma^i(a)) = c^{-1}(\sigma^{i+1}(a)) = \sigma^i(a)$, because $c$ sends $\sigma^i(a)$ to $\sigma^{i+1}(a)$ (with $\sigma^m(a) = a$). So $\rho$ fixes every point of $A$.
+  - Off $A$: $\sigma$ maps $A$ into $A$, since $\sigma(\sigma^i(a)) = \sigma^{i+1}(a)$ and $\sigma^m(a) = a$; hence onto $A$, since $A$ is finite and $\sigma$ is injective. So if $y \notin A$ then $\sigma(y) \notin A$, for otherwise $\sigma(y) = \sigma(z)$ for some $z \in A$ and injectivity would give $y = z \in A$. So $c^{-1}$ fixes $\sigma(y)$ and $\rho(y) = \sigma(y)$.
+
+  Hence $\operatorname{supp}(\rho) = \operatorname{supp}(\sigma) \setminus A$, which has fewer points than $\operatorname{supp}(\sigma)$ because $A$ is a non-empty subset of $\operatorname{supp}(\sigma)$. By the induction hypothesis $\rho = c_2 \cdots c_r$ with pairwise disjoint cycles of length at least $2$, the support $O$ of each of which is an orbit of $\rho$ lying in $\operatorname{supp}(\rho)$, so outside $A$.
+
+  Each such $O$ is also an orbit of $\sigma$. Indeed $\rho$ maps $O$ onto $O$ (Part 3 of the proposition), and $\sigma$ agrees with $\rho$ outside $A$, so $\sigma$ maps $O$ onto $O$ as well; then so does $\sigma^{-1}$, and the orbit under $\sigma$ of any $y \in O$ lies in $O$. Conversely, $\sigma^k(y) = \rho^k(y)$ for every $k \ge 0$, by induction on $k$, since both maps agree on $O$ and keep it inside $O$; and the finite orbit $O$ of $y$ under $\rho$ is the set of the points $\rho^k(y)$ with $k \ge 0$ (Part 2). So $O$ is the orbit of $y$ under $\sigma$.
+
+  So $\sigma = c\rho = c\,c_2 \cdots c_r$, where $c$ has support $A$, disjoint from the supports of $c_2, \dots, c_r$, and every support is an orbit of $\sigma$. That is (E) for $\sigma$.
+
+  *Uniqueness.* Let $\sigma = d_1 \cdots d_s$ be any factorisation into pairwise disjoint cycles of length at least $2$. If $\sigma = e$, then $s = 0$: a factor $d_1$ would move some point $z$, and the evaluation above would give $\sigma(z) = d_1(z) \ne z$. If $\sigma \ne e$, let $a$, $m$, $c$ and $\rho$ be as in the existence part. The point $a$ is moved by $\sigma$, so by some factor, for if every factor fixed $a$ then so would their product. As the factors commute ([[grp.permutations.disjoint-permutations-commute]]) we may reorder them so that this factor is $d_1$. By the evaluation, $d_1$ agrees with $\sigma$ on its support, which $d_1$ maps to itself; so, by induction on $k$, $d_1^k(a) = \sigma^k(a)$ for every $k \ge 0$. A cycle can be spelled starting at any of its entries ([[grp.permutations.eg-cycles-names-and-inverses]]), so $d_1 = (a\,\ d_1(a)\,\ \dots\,\ d_1^{l-1}(a))$, where $l$ is its length and also the least $l \ge 1$ with $d_1^l(a) = a$. That least exponent is $m$, since $d_1^k(a) = \sigma^k(a)$; so $d_1 = (a\,\ \sigma(a)\,\ \dots\,\ \sigma^{m-1}(a)) = c$. Multiplying $\sigma = c\,d_2 \cdots d_s$ on the left by $c^{-1}$ gives $d_2 \cdots d_s = \rho$, a factorisation of $\rho$ into pairwise disjoint cycles of length at least $2$. By (U) for $\rho$, from the induction hypothesis, $d_2, \dots, d_s$ are $c_2, \dots, c_r$ in some order. So the $d_i$ are $c, c_2, \dots, c_r$ in some order, and $s = r$.
+
+  *Part 3 of the theorem.* By (E) the supports of the factors are orbits of $\sigma$, each with at least two points. Every orbit $O$ of $\sigma$ with at least two points occurs: a point $y \in O$ is moved by $\sigma$, so by some factor, as in the uniqueness part, and the support of that factor is an orbit containing $y$, which is $O$ because the orbits partition $X$. $\blacksquare$
+source:
+  path: lessons/groups/permutations/01-cycles.md
+  first: 310
+  last: 346
+cited_uses:
+- atom: grp.permutations.cycle
+  citation: '[[grp.permutations.cycle]], [[grp.permutations.orbits-of-a-permutation]] (Parts 1–3), [[grp.permutations.eg-cycles-names-and-inverses]]
+    (the spellings of a cycle), the lemma at the start of [[grp.permutations.disjoint-permutations-commute.proof-check-pointwise]]
+    (a permutation maps its support to itself), and [[grp.permutations.disjoint-permutations-commute]]
+    (for uniqueness).'
+- atom: grp.permutations.disjoint-permutations-commute
+  citation: '[[grp.permutations.cycle]], [[grp.permutations.orbits-of-a-permutation]] (Parts 1–3), [[grp.permutations.eg-cycles-names-and-inverses]]
+    (the spellings of a cycle), the lemma at the start of [[grp.permutations.disjoint-permutations-commute.proof-check-pointwise]]
+    (a permutation maps its support to itself), and [[grp.permutations.disjoint-permutations-commute]]
+    (for uniqueness).'
+- atom: grp.permutations.disjoint-permutations-commute.proof-check-pointwise
+  citation: '[[grp.permutations.cycle]], [[grp.permutations.orbits-of-a-permutation]] (Parts 1–3), [[grp.permutations.eg-cycles-names-and-inverses]]
+    (the spellings of a cycle), the lemma at the start of [[grp.permutations.disjoint-permutations-commute.proof-check-pointwise]]
+    (a permutation maps its support to itself), and [[grp.permutations.disjoint-permutations-commute]]
+    (for uniqueness).'
+- atom: grp.permutations.eg-cycles-names-and-inverses
+  citation: '[[grp.permutations.cycle]], [[grp.permutations.orbits-of-a-permutation]] (Parts 1–3), [[grp.permutations.eg-cycles-names-and-inverses]]
+    (the spellings of a cycle), the lemma at the start of [[grp.permutations.disjoint-permutations-commute.proof-check-pointwise]]
+    (a permutation maps its support to itself), and [[grp.permutations.disjoint-permutations-commute]]
+    (for uniqueness).'
+- atom: grp.permutations.orbits-of-a-permutation
+  citation: '[[grp.permutations.cycle]], [[grp.permutations.orbits-of-a-permutation]] (Parts 1–3), [[grp.permutations.eg-cycles-names-and-inverses]]
+    (the spellings of a cycle), the lemma at the start of [[grp.permutations.disjoint-permutations-commute.proof-check-pointwise]]
+    (a permutation maps its support to itself), and [[grp.permutations.disjoint-permutations-commute]]
+    (for uniqueness).'
+legacy_target: grp.permutations.cycle-decomposition
+references:
+- grp.permutations.cycle
+- grp.permutations.disjoint-permutations-commute
+- grp.permutations.disjoint-permutations-commute.proof-check-pointwise
+- grp.permutations.eg-cycles-names-and-inverses
+- grp.permutations.orbits-of-a-permutation
+annotations:
+  uses_note:
+  - '[[grp.permutations.cycle]], [[grp.permutations.orbits-of-a-permutation]] (Parts 1–3), [[grp.permutations.eg-cycles-names-and-inverses]]
+    (the spellings of a cycle), the lemma at the start of [[grp.permutations.disjoint-permutations-commute.proof-check-pointwise]]
+    (a permutation maps its support to itself), and [[grp.permutations.disjoint-permutations-commute]]
+    (for uniqueness).'
+  packaging:
+  - Strong induction on the size of the support, of a strengthened statement.

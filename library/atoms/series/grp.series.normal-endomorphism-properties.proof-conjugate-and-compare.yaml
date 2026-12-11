@@ -1,0 +1,52 @@
+id: grp.series.normal-endomorphism-properties.proof-conjugate-and-compare
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof of the theorem on what normal endomorphisms preserve.**
+
+  *Idea.* Each part moves a conjugation past $f$, which is what the definition allows. Part 3 computes $f(g x g^{-1})$ twice, once as a homomorphism and once as a normal map, and compares.
+
+  *Part 1.* For $g, x \in G$, using that $h$ is normal and then that $f$ is normal,
+
+  $$(f \circ h)(g x g^{-1}) = f\big(g\, h(x)\, g^{-1}\big) = g\, f(h(x))\, g^{-1} .$$
+
+  So $f \circ h$ is normal, and by induction on $k$ so is $f^k$ ($f^0 = \mathrm{id}$ is normal). Let $f$ be normal and bijective; its inverse $f^{-1}$ is a homomorphism. For $g, y \in G$ put $x = f^{-1}(y)$. Then $f(g x g^{-1}) = g f(x) g^{-1} = g y g^{-1}$, and applying $f^{-1}$ to both ends gives $g\, f^{-1}(y)\, g^{-1} = f^{-1}(g y g^{-1})$.
+
+  *Part 2.* $f(N)$ is a subgroup, as the image of a subgroup under a homomorphism. Let $y \in f(N)$, say $y = f(x)$ with $x \in N$, and let $g \in G$. Then $g y g^{-1} = g f(x) g^{-1} = f(g x g^{-1})$, and $g x g^{-1} \in N$ because $N$ is normal; so $g y g^{-1} \in f(N)$. For the last sentence take $N = G$ and the normal endomorphism $f^k$ (part 1).
+
+  *Part 3.* Let $f$ be any endomorphism and $g, x \in G$. Because $f$ is a homomorphism,
+
+  $$f(g x g^{-1}) = f(g)\, f(x)\, f(g)^{-1} .$$
+
+  So $f$ is normal if and only if $f(g) f(x) f(g)^{-1} = g f(x) g^{-1}$ for all $g, x$. Multiply this equation on the left by $g^{-1}$ and on the right by $f(g)$: it becomes
+
+  $$\big(g^{-1} f(g)\big)\, f(x) = f(x)\, \big(g^{-1} f(g)\big) ,$$
+
+  and the steps can be reversed. So $f$ is normal if and only if $g^{-1} f(g)$ commutes with $f(x)$ for all $g$ and $x$, that is, with every element of $\operatorname{im} f$. If $f$ is surjective, $\operatorname{im} f = G$ and $C_G(G) = Z(G)$. $\blacksquare$
+source:
+  path: lessons/groups/series/12-fitting-lemma.md
+  first: 245
+  last: 270
+cited_uses:
+- atom: grp.cosets.centraliser
+  citation: '[[grp.homs.homomorphism]]; [[grp.cosets.normal-subgroup]]; [[grp.cosets.centraliser]]; [[grp.cosets.centre]].'
+- atom: grp.cosets.centre
+  citation: '[[grp.homs.homomorphism]]; [[grp.cosets.normal-subgroup]]; [[grp.cosets.centraliser]]; [[grp.cosets.centre]].'
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.homs.homomorphism]]; [[grp.cosets.normal-subgroup]]; [[grp.cosets.centraliser]]; [[grp.cosets.centre]].'
+- atom: grp.homs.homomorphism
+  citation: '[[grp.homs.homomorphism]]; [[grp.cosets.normal-subgroup]]; [[grp.cosets.centraliser]]; [[grp.cosets.centre]].'
+legacy_target: grp.series.normal-endomorphism-properties
+references:
+- grp.cosets.centraliser
+- grp.cosets.centre
+- grp.cosets.normal-subgroup
+- grp.homs.homomorphism
+- tech.evaluate-a-product-two-ways
+annotations:
+  uses_note:
+  - '[[grp.homs.homomorphism]]; [[grp.cosets.normal-subgroup]]; [[grp.cosets.centraliser]]; [[grp.cosets.centre]].'
+  packaging:
+  - 'Direct. Part 3 is [[tech.evaluate-a-product-two-ways]]: the one element $f(g x g^{-1})$ is evaluated
+    by two different rules.'

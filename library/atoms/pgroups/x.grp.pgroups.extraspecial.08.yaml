@@ -1,0 +1,27 @@
+id: x.grp.pgroups.extraspecial.08
+kind: problem
+cluster: pgroups
+status: draft
+body: |-
+  Here is a claim with a proof.
+
+  *Claim.* Let $G$ and $H$ be finite groups and let $\theta, \theta' : Z(G) \to Z(H)$ be two isomorphisms. Then $G \circ_\theta H \cong G \circ_{\theta'} H$.
+
+  *Proof.*
+
+  1. The map $\alpha = \theta'^{-1} \circ \theta$ is an automorphism of the group $Z(G)$, and $\theta'(\alpha(a)) = \theta(a)$ for all $a \in Z(G)$.
+  2. Let $\sigma$ be an automorphism of $G$ whose restriction to $Z(G)$ is $\alpha$.
+  3. The map $\Psi : G \times H \to G \times H$, $\Psi(g, h) = (\sigma(g), h)$, is an automorphism of $G \times H$.
+  4. $\Psi$ maps $D_\theta$ onto $D_{\theta'}$: $\Psi(a, \theta(a)^{-1}) = (\alpha(a), \theta(a)^{-1}) = (a', \theta'(a')^{-1})$ with $a' = \alpha(a)$, and $a'$ runs over $Z(G)$ as $a$ does.
+  5. So $\Psi$ induces an isomorphism $(G \times H)/D_\theta \to (G \times H)/D_{\theta'}$.
+
+  Exactly one step is wrong. Which, and why? Show that the claim itself is false, with $G = H = C_2 \times D_4$.
+source:
+  path: lessons/groups/pgroups/13-extraspecial.md
+  first: 802
+  last: 838
+task:
+  level: 3
+  marking: rule
+  form: find-flaw
+references: []

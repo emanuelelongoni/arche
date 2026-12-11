@@ -1,0 +1,15 @@
+id: tech.recognise-a-product-from-inside.false-a-copy-of-the-quotient-is-a-complement.witness
+kind: witness
+cluster: techniques
+status: draft
+body: |-
+  $G = \mathbb{Z} \times \mathbb{Z}$, written additively, with $N = \mathbb{Z} \times \lbrace 0 \rbrace$ and $H = \lbrace 0 \rbrace \times 2\mathbb{Z}$. Every subgroup of an abelian group is normal. $N \cap H = \lbrace (0, 0) \rbrace$. The map $(x, y) \mapsto y$ is onto $\mathbb{Z}$ with kernel $N$, so $G/N \cong \mathbb{Z}$; and $H \cong 2\mathbb{Z} \cong \mathbb{Z}$. But $N + H = \mathbb{Z} \times 2\mathbb{Z}$, which does not contain $(0, 1)$. There is no finite witness, by the count above.
+
+  *The step that breaks.* An abstract isomorphism $H \cong G/N$ is not the map that matters. What the move needs is that the composite $H \to G \to G/N$ be onto, and here it sends $H$ onto the subgroup $2\mathbb{Z}$ of $G/N \cong \mathbb{Z}$, of index $2$. The group $G$ does split over $N$, with $H' = \lbrace 0 \rbrace \times \mathbb{Z}$; the failure is of the shortcut, not of the conclusion. In an infinite group, check $NH = G$ directly, as in [[tech.recognise-a-product-from-inside.eg-plane-isometries]].
+source:
+  path: lessons/techniques/recognise-a-product-from-inside.md
+  first: 268
+  last: 278
+refutes: tech.recognise-a-product-from-inside.false-a-copy-of-the-quotient-is-a-complement
+references:
+- tech.recognise-a-product-from-inside.eg-plane-isometries

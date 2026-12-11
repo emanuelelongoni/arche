@@ -1,0 +1,29 @@
+id: x.grp.homs.correspondence.14.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  The image $\pi(M) = MN/N$ of $M$ under the projection $\pi : G \to G/N$ is normal in $G/N$, being the image of a normal subgroup under a surjective homomorphism ([[grp.homs.image-of-normal-subgroup]], part 3). Here $\pi(M) = \lbrace mN : m \in M \rbrace = \lbrace mnN : m \in M,\ n \in N \rbrace = MN/N$, and $MN$ is a subgroup containing $N$ ([[grp.homs.restriction-of-projection]]). By hypothesis $MN/N$ is trivial or all of $G/N$.
+
+  If $MN/N$ is trivial, then $MN/N = N/N$, so $MN = N$ by part 1 of [[grp.homs.correspondence]], and $M \subseteq MN = N$. If $MN/N = G/N$, then $MN = G$ by the same part.
+source:
+  path: lessons/groups/homomorphisms/07-correspondence.md
+  first: 805
+  last: 820
+solves: x.grp.homs.correspondence.14
+techniques: []
+references:
+- grp.homs.correspondence
+- grp.homs.image-of-normal-subgroup
+- grp.homs.maximal-normal-subgroup
+- grp.homs.restriction-of-projection
+- grp.homs.simple-group
+- grp.homs.two-maximal-normal
+annotations:
+  technique_note:
+  - None from the registry. The image of $M$ is pushed into the quotient, where the hypothesis leaves
+    two cases, and part 1 of the correspondence carries each case back.
+  related_uses:
+  - With $M$ also maximal among proper normal subgroups this gives $M = N$ or $MN = G$, the first step
+    of [[grp.homs.two-maximal-normal]]; the condition on $G/N$ says that $G/N$ is simple ([[grp.homs.simple-group]]),
+    and $N$ is then a maximal normal subgroup ([[grp.homs.maximal-normal-subgroup]]).

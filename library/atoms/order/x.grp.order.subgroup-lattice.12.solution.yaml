@@ -1,0 +1,39 @@
+id: x.grp.order.subgroup-lattice.12.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  $G$ acts on the finite set $\operatorname{Sub}(G)$ by conjugation, $g \cdot H = gHg^{-1}$ ([[grp.actions.conjugation-on-subgroups]]): $gHg^{-1}$ is a subgroup, $e \cdot H = H$, and $g \cdot (g' \cdot H) = (gg') \cdot H$. A subgroup is a fixed point of this action exactly when $gHg^{-1} = H$ for every $g$, that is, when it is normal. $G$ is a $p$-group acting on a finite set, so the number of fixed points is congruent to the number of points modulo $p$ ([[grp.actions.fixed-point-congruence]]): every orbit has size dividing $|G|$, a power of $p$, so an orbit that is not a single point has size divisible by $p$. Hence
+
+  $$\lvert \operatorname{Sub}(G) \rvert \equiv \lvert \operatorname{NSub}(G) \rvert \pmod p .$$
+
+  Check: $D_4$ has $10$ subgroups and $6$ normal subgroups, and $10 - 6 = 4$ is even; the four non-normal subgroups form two orbits of size $2$, $\lbrace \langle s \rangle, \langle r^2 s \rangle \rbrace$ and $\lbrace \langle rs \rangle, \langle r^3 s \rangle \rbrace$. $Q_8$ has $6$ subgroups, all normal. (For an odd prime: the Heisenberg group of order $27$ has $19$ subgroups and $7$ normal ones, and $19 - 7 = 12$ is divisible by $3$.)
+
+  The orbits of the action are the conjugacy classes of subgroups. The same argument shows more: for a $p$-group, the number of subgroups of each fixed order is congruent modulo $p$ to the number of normal subgroups of that order, since conjugation preserves orders.
+source:
+  path: lessons/groups/order/11-subgroup-lattice.md
+  first: 896
+  last: 915
+solves: x.grp.order.subgroup-lattice.12
+techniques:
+- atom: tech.act-by-conjugation-on-subgroups
+  citation: '[[tech.act-by-conjugation-on-subgroups]]: the group acts on its own subgroup lattice. [[tech.count-fixed-points-mod-p]]:
+    the fixed points, here the normal subgroups, are counted modulo $p$.'
+- atom: tech.count-fixed-points-mod-p
+  citation: '[[tech.act-by-conjugation-on-subgroups]]: the group acts on its own subgroup lattice. [[tech.count-fixed-points-mod-p]]:
+    the fixed points, here the normal subgroups, are counted modulo $p$.'
+references:
+- grp.actions.conjugation-on-subgroups
+- grp.actions.fixed-point-congruence
+- grp.order.normal-subgroup-lattice.proof-fixed-points-of-lattice-automorphisms
+- grp.pgroups.counting-normal-subgroups
+- grp.pgroups.counting-subgroups
+- tech.act-by-conjugation-on-subgroups
+- tech.count-fixed-points-mod-p
+annotations:
+  technique_note:
+  - '[[tech.act-by-conjugation-on-subgroups]]: the group acts on its own subgroup lattice. [[tech.count-fixed-points-mod-p]]:
+    the fixed points, here the normal subgroups, are counted modulo $p$.'
+  related_uses:
+  - '[[grp.pgroups.counting-subgroups]]; [[grp.pgroups.counting-normal-subgroups]]; [[grp.order.normal-subgroup-lattice.proof-fixed-points-of-lattice-automorphisms]],
+    where normal subgroups are the fixed points of the same action.'

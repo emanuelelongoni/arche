@@ -1,0 +1,35 @@
+id: x.grp.products.infinite-products-and-direct-sums.16.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** (a) $2$. (b) No, it is uncountable. (c) No. (d) Countably infinitely many.
+
+  (a) $2x = 0$ for every $x$ in $P$, so for every coset. $Q$ is not trivial, since $(1, 1, 1, \dots) \notin W$, so the exponent is not $1$.
+
+  (d) A coset $x + W$ is in bijection with $W$ by $w \mapsto x + w$, and $W$ is countably infinite ([[grp.products.cardinality-of-products]], and it contains the infinitely many distinct $a_k$).
+
+  (b) A short route: $P$ is the union of the cosets of $W$, each countable by (d); if there were only countably many cosets, $P$ would be a countable union of countable sets, hence countable, against [[grp.products.cardinality-of-products]]. That route uses the axiom of choice, to pick a listing of each of countably many cosets. A route with no choice puts an uncountable set inside $Q$ directly.
+
+  Code the finite strings of $0$s and $1$s by positive integers: send $w = w_1 \cdots w_n$ to $c(w) = 2^n + \sum_{k=1}^{n} w_k 2^{k-1}$. This is injective: $2^n \le c(w) < 2^{n+1}$, so $c(w)$ determines $n$, and then the $w_k$ are the binary digits of $c(w) - 2^n$. For an infinite sequence $s$ of $0$s and $1$s, let $A_s = \lbrace c(s_1 \cdots s_n) : n \in \mathbb{N} \rbrace$, the set of codes of the beginnings of $s$, and let $\chi_s \in P$ have a $1$ exactly in the places of $A_s$. The set $A_s$ is infinite, because beginnings of different lengths have different codes. If $s \neq t$ and $m$ is the first place where they differ, a beginning of $s$ and a beginning of $t$ have the same code only if they are the same string, and so only if their length is less than $m$; so $A_s \cap A_t$ has fewer than $m$ elements. Hence $\chi_s + \chi_t$, which has its $1$s on the symmetric difference of $A_s$ and $A_t$, has infinite support, and $\chi_s + W \neq \chi_t + W$. So $s \mapsto \chi_s + W$ is injective from the set of all sequences of $0$s and $1$s, which is uncountable by the diagonal argument in [[grp.products.pair-binary-sequences]], into $Q$. So $Q$ is uncountable.
+
+  (c) Two cosets are equal exactly when the difference of the representatives lies in $W$. The difference is $(1, 1, 1, \dots)$, of infinite support.
+source:
+  path: lessons/groups/products/06-infinite-products-and-direct-sums.md
+  first: 863
+  last: 886
+solves: x.grp.products.infinite-products-and-direct-sums.16
+techniques: []
+references:
+- grp.products.cardinality-of-products
+- grp.products.false-map-out-of-product-determined-by-factors
+- grp.products.pair-binary-sequences
+annotations:
+  technique_note:
+  - None from the registry. (b) compares cardinalities, either through countable unions or by sending
+    each infinite sequence to the set of codes of its beginnings, a family of infinite sets any two of
+    which meet in a finite set.
+  related_uses:
+  - $Q$ is the target of the map in [[grp.products.false-map-out-of-product-determined-by-factors]]; Exercise
+    17 shows that $Q$, like every group of exponent $2$, is a direct sum of copies of $C_2$; Exercise
+    12 studies the analogous quotient $\prod_p \mathbb{Z}/p \big/ \bigoplus_p \mathbb{Z}/p$.

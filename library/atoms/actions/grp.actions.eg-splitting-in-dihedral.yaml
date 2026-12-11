@@ -1,0 +1,20 @@
+id: grp.actions.eg-splitting-in-dihedral
+kind: example
+cluster: actions
+status: draft
+body: |-
+  **Example (the rotations of $D_n$).** Let $n \ge 3$ and $D_n = \lbrace r^i, r^i s : 0 \le i < n \rbrace$ with $r^n = e$, $s^2 = e$ and $s r s^{-1} = r^{-1}$ ([[grp.zoo.dn]]). Let $R = \langle r \rangle$, of index $2$. For $1 \le j \le n - 1$, the class of $r^j$ in $D_n$ is $\lbrace r^j, r^{-j} \rbrace$, and a reflection conjugates $r^j$ to its inverse: $(r^i s)\, r^j\, (r^i s)^{-1} = r^i (s r^j s^{-1}) r^{-i} = r^{-j}$. So the reflection $r^i s$ commutes with $r^j$ exactly when $r^{2j} = e$, that is when $n$ divides $2j$.
+
+  - If $r^j \ne r^{-j}$, nothing outside $R$ commutes with $r^j$, and by part (b) of [[grp.actions.class-in-normal-subgroup-of-prime-index]] the class splits into two classes of $R$: here $\lbrace r^j \rbrace$ and $\lbrace r^{-j} \rbrace$, as it must since $R$ is abelian.
+  - If $n$ is even and $j = n/2$, the class is $\lbrace r^{n/2} \rbrace$ and every reflection commutes with it: part (a).
+
+  For $n$ odd, $C_{D_n}(r^j) = R$ for every $j$ from $1$ to $n - 1$, so condition (i) of [[grp.actions.complement-of-index-two-is-one-class]] holds and the $n$ reflections form one class. For $n$ even, $r^{n/2}$ is central and condition (i) fails; indeed the reflections then form two classes, $\lbrace r^{2i} s \rbrace$ and $\lbrace r^{2i+1} s \rbrace$ ([[x.grp.actions.class-equation.07]]).
+source:
+  path: lessons/groups/actions/11-classes-and-subgroups.md
+  first: 454
+  last: 461
+references:
+- grp.actions.class-in-normal-subgroup-of-prime-index
+- grp.actions.complement-of-index-two-is-one-class
+- grp.zoo.dn
+- x.grp.actions.class-equation.07

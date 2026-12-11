@@ -1,0 +1,28 @@
+id: x.grp.cosets.index-two.02.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** (4) Suppose $a^2 \notin H$. Then $a^2 \in G \setminus H = aH$, so $a^2 = a h$ for some $h \in H$. Cancelling $a$ on the left gives $a = h \in H$, which contradicts $a \notin H$. So $a^2 \in H$.
+
+  The hypothesis $a \notin H$ is used twice: once, in step (3), to identify $aH$ with the complement of $H$, and again in step (4) for the final contradiction.
+source:
+  path: lessons/groups/cosets/10-index-two.md
+  first: 498
+  last: 517
+solves: x.grp.cosets.index-two.02
+techniques:
+- atom: tech.turn-coset-equality-into-membership
+  citation: '[[tech.turn-coset-equality-into-membership]]: the condition $a^2 \in aH$ is turned into $a^{-1}
+    a^2 = a \in H$.'
+references:
+- grp.cosets.index-two-normal.proof-chase-a-conjugate
+- grp.cosets.index-two-parity.proof-only-two-cosets
+- tech.turn-coset-equality-into-membership
+annotations:
+  technique_note:
+  - '[[tech.turn-coset-equality-into-membership]]: the condition $a^2 \in aH$ is turned into $a^{-1} a^2
+    = a \in H$.'
+  related_uses:
+  - The same cancellation is the heart of [[grp.cosets.index-two-normal.proof-chase-a-conjugate]] and
+    of part 2 of [[grp.cosets.index-two-parity.proof-only-two-cosets]].

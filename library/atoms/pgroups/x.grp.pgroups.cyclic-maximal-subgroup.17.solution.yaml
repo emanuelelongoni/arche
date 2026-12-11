@@ -1,0 +1,52 @@
+id: x.grp.pgroups.cyclic-maximal-subgroup.17.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** $2^{n-2} + 3$ for the dihedral, quaternion and semidihedral groups; $p^{n-1} + p^{n-2} - p^{n-3}$ for $M_{p^n}$, for every $p$ (so $5 \cdot 2^{n-3}$ for $M_{2^n}$).
+
+  *The modular group.* By [[grp.pgroups.modular-group-properties]] the centre of $M = M_{p^n}$ has order $p^{n-2}$ and index $p^2$. When $[G : Z(G)] = p^2$, every class outside the centre has exactly $p$ elements ([[grp.pgroups.central-quotient-of-order-p-squared]]). So the number of classes is
+
+  $$p^{n-2} + \frac{p^n - p^{n-2}}{p} = p^{n-2} + p^{n-1} - p^{n-3} .$$
+
+  This is the largest number of classes that a non-abelian group of order $p^n$ can have ([[grp.pgroups.class-number-congruence]]).
+
+  *The other three families.* Let $N = 2^{n-1}$ and let $(r, s)$ be the data. We find the classes directly.
+
+  Classes inside $A = \langle x \rangle$: an element $x^a y^b$ conjugates $x^m$ to $x^{m r^b}$, so the class of $x^m$ is $\lbrace x^m, x^{mr} \rbrace$. It has one element when $x^m$ is central, that is for $e$ and $z$, and two otherwise. So $A$ is the union of $2 + (2^{n-1} - 2)/2 = 2^{n-2} + 1$ classes.
+
+  Classes outside $A$: by the product rule, $x\,(x^c y)\,x^{-1} = x^{c + 1 - r}\, y$ and $y\,(x^c y)\,y^{-1} = x^{rc}\, y$. In all three families $1 - r$ is twice an odd number ($2$, or $2 - 2^{n-2} = 2(1 - 2^{n-3})$), so $x^{1-r}$ generates $\langle x^2 \rangle$, and conjugating by powers of $x$ carries $x^c y$ to every $x^{c'} y$ with $c' \equiv c \pmod 2$. Conjugation by $x$ and by $y$ does not change the parity of the exponent $c$ ($1 - r$ is even and $r$ is odd), and $x$, $y$ generate $G$; so the parity of $c$ is the same throughout a class. Hence there are exactly two classes outside $A$, each with $2^{n-2}$ elements.
+
+  Total: $2^{n-2} + 1 + 2 = 2^{n-2} + 3$. $\blacksquare$
+
+  For $n = 4$ this gives $7$, $7$, $7$ and $10$. The same count for $D_4$ and $Q_8$ gives $2 + 1 + 2 = 5$.
+source:
+  path: lessons/groups/pgroups/11-cyclic-maximal-subgroup.md
+  first: 1022
+  last: 1051
+solves: x.grp.pgroups.cyclic-maximal-subgroup.17
+techniques:
+- atom: tech.act-by-conjugation-on-elements
+  citation: '[[tech.act-by-conjugation-on-elements]]: classes are found as orbits, by conjugating a general
+    element by the two generators. For $M_{p^n}$, [[tech.class-equation]]: the number of classes is read
+    off the centre and the common size of the other classes.'
+- atom: tech.class-equation
+  citation: '[[tech.act-by-conjugation-on-elements]]: classes are found as orbits, by conjugating a general
+    element by the two generators. For $M_{p^n}$, [[tech.class-equation]]: the number of classes is read
+    off the centre and the common size of the other classes.'
+references:
+- grp.actions.orbit-counting
+- grp.pgroups.central-quotient-of-order-p-squared
+- grp.pgroups.class-number-congruence
+- grp.pgroups.modular-group-properties
+- grp.pgroups.non-abelian-order-p-cubed-shape
+- tech.act-by-conjugation-on-elements
+- tech.class-equation
+annotations:
+  technique_note:
+  - '[[tech.act-by-conjugation-on-elements]]: classes are found as orbits, by conjugating a general element
+    by the two generators. For $M_{p^n}$, [[tech.class-equation]]: the number of classes is read off the
+    centre and the common size of the other classes.'
+  related_uses:
+  - '[[grp.pgroups.class-number-congruence]], whose bound $M_{p^n}$ attains; [[grp.pgroups.non-abelian-order-p-cubed-shape]],
+    the count $p^2 + p - 1$ at order $p^3$; [[grp.actions.orbit-counting]].'

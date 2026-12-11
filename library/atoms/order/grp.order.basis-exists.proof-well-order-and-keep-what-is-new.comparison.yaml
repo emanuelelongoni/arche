@@ -1,0 +1,26 @@
+id: grp.order.basis-exists.proof-well-order-and-keep-what-is-new.comparison
+kind: comparison
+cluster: order
+status: draft
+body: '**Comparing the two proofs.** Both depend on the axiom of choice, Proof A through Zorn''s lemma
+  and Proof B through the well-ordering theorem, and both use the step "a vector outside the span can
+  be adjoined". Proof A never says which basis it finds; it gets one maximal independent set and argues
+  that it spans. Proof B names the basis: once the order is fixed, $B$ is determined, and it is the basis
+  that the usual finite algorithm (go along a spanning list and keep what is new) would produce. When
+  $S$ is countable, listed as $s_0, s_1, \dots$, order $I$ in the order of the list and then $S \setminus
+  I$ in the order of the list, every element of $I$ first (the ordinal sum, as in Proof B); this is a
+  well-ordering fixed by the list, and Proof B then needs no choice at all. This is the same observation
+  as Proof C for maximal subgroups. The list''s own order would not do, since Proof B needs $I$ to come
+  first: in $\mathbb{Q}$ over $\mathbb{Q}$ with $S$ listed as $2, 1$ and $I = \lbrace 1 \rbrace$, keeping
+  what is new keeps $2$ and drops $1 \in \operatorname{span}\lbrace 2 \rbrace$, so the basis $\lbrace
+  2 \rbrace$ does not contain $I$. Proof A generalises more readily: the same argument works for any property
+  tested on finitely many elements at a time, as in [[grp.order.inductive-properties-of-subgroups]].'
+source:
+  path: lessons/groups/order/07-zorn.md
+  first: 341
+  last: 363
+source_proof_group:
+- grp.order.basis-exists.proof-maximal-independent-set
+- grp.order.basis-exists.proof-well-order-and-keep-what-is-new
+references:
+- grp.order.inductive-properties-of-subgroups

@@ -1,0 +1,35 @@
+id: grp.actions.weighted-orbit-counting.proof-count-pairs-with-weights
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof of the weighted form.**
+
+  *Idea.* The same double count of the fixing pairs, with the pair $(g, x)$ counted $w(x)$ times.
+
+  Let $F$ be the set of pairs $(g, x)$ with $g \cdot x = x$, and add up $w(x)$ over the pairs $(g, x) \in F$. Sorted by $g$ the total is the right-hand side, $\sum_g \sum_{x \in \mathrm{Fix}(g)} w(x)$. Sorted by $x$ it is $\sum_{x \in X} |G_x|\, w(x)$, since the pairs with second entry $x$ are the $|G_x|$ pairs $(g, x)$ with $g \in G_x$. Sort this second sum by orbits ([[grp.actions.orbits-partition]]). On an orbit $O$ the weight is the constant $w(O)$, and by [[grp.actions.orbit-stabiliser-finite-count]] each point $x$ of $O$ has $|G_x| = |G| / |O|$; so $O$ contributes $|O| \cdot \frac{|G|}{|O|} \cdot w(O) = |G|\, w(O)$. Adding over the orbits gives the left-hand side. $\blacksquare$
+source:
+  path: lessons/groups/actions/10-orbit-counting.md
+  first: 293
+  last: 302
+cited_uses:
+- atom: grp.actions.fixing-pairs-count
+  citation: '[[grp.actions.fixing-pairs-count]] (the same sorting, with weights), [[grp.actions.orbits-partition]],
+    [[grp.actions.orbit-stabiliser]].'
+- atom: grp.actions.orbit-stabiliser-finite-count
+  citation: '[[grp.actions.fixing-pairs-count]] (the same sorting, with weights), [[grp.actions.orbits-partition]],
+    [[grp.actions.orbit-stabiliser-finite-count]].'
+- atom: grp.actions.orbits-partition
+  citation: '[[grp.actions.fixing-pairs-count]] (the same sorting, with weights), [[grp.actions.orbits-partition]],
+    [[grp.actions.orbit-stabiliser]].'
+legacy_target: grp.actions.weighted-orbit-counting
+references:
+- grp.actions.fixing-pairs-count
+- grp.actions.orbit-stabiliser-finite-count
+- grp.actions.orbits-partition
+annotations:
+  uses_note:
+  - '[[grp.actions.fixing-pairs-count]] (the same sorting, with weights), [[grp.actions.orbits-partition]],
+    [[grp.actions.orbit-stabiliser-finite-count]].'
+  packaging:
+  - 'Direct: a weighted count of one set in two ways.'

@@ -1,0 +1,35 @@
+id: x.grp.foundations.generators-and-totient.02.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answer.** (a) $1, 7, 11, 13, 17, 19, 23, 29$. (b) Orders $1, 2, 3, 5, 6, 10, 15, 30$ occur $1, 1, 2, 4, 2, 4, 8, 8$ times; order $5$: $k = 6, 12, 18, 24$; order $6$: $k = 5, 25$. (c) $1 + 1 + 2 + 4 + 2 + 4 + 8 + 8 = 30$.
+
+  (a) By part 1 of [[grp.foundations.generators-of-cyclic]], $g^k$ generates $G$ exactly when $\gcd(k, 30) = 1$, that is, when $k$ is divisible by none of $2, 3, 5$. In $0, \dots, 29$ these are the eight numbers listed; $\varphi(30) = 1 \cdot 2 \cdot 4 = 8$.
+
+  (b) By part 3 of [[grp.foundations.elements-of-order-d-in-cyclic]] there are $\varphi(d)$ elements of order $d$ for each divisor $d$ of $30$, and $\varphi(1), \varphi(2), \varphi(3), \varphi(5), \varphi(6), \varphi(10), \varphi(15), \varphi(30)$ are $1, 1, 2, 4, 2, 4, 8, 8$. By part 2, the exponents of order $5$ are $k = r \cdot 6$ with $0 \le r \le 4$ and $\gcd(r, 5) = 1$, so $r = 1, 2, 3, 4$ and $k = 6, 12, 18, 24$; those of order $6$ are $k = r \cdot 5$ with $0 \le r \le 5$ and $\gcd(r, 6) = 1$, so $r = 1, 5$ and $k = 5, 25$.
+
+  (c) The sum is $30$, as the totient identity [[grp.foundations.totient-sum]] requires.
+source:
+  path: lessons/groups/foundations/12-generators-and-totient.md
+  first: 462
+  last: 485
+solves: x.grp.foundations.generators-and-totient.02
+techniques:
+- atom: tech.count-elements-by-order
+  citation: '[[tech.count-elements-by-order]]: the thirty elements are sorted by order, with $\varphi(d)$
+    in the class of $d$.'
+references:
+- grp.foundations.eg-units-mod-19-by-order
+- grp.foundations.elements-of-order-d-in-cyclic
+- grp.foundations.generators-of-cyclic
+- grp.foundations.totient-sum
+- lesson.grp.foundations.subgroups-of-cyclic
+- tech.count-elements-by-order
+annotations:
+  technique_note:
+  - '[[tech.count-elements-by-order]]: the thirty elements are sorted by order, with $\varphi(d)$ in the
+    class of $d$.'
+  related_uses:
+  - '[[grp.foundations.eg-units-mod-19-by-order]]; Proof A of [[grp.foundations.totient-sum]]; the subgroups
+    of a cyclic group of order $30$ are in [[lesson.grp.foundations.subgroups-of-cyclic]].'

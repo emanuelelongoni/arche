@@ -1,0 +1,34 @@
+id: grp.homs.fibres-of-homomorphism.proof-move-to-the-identity
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof that the fibres are the cosets of the kernel.**
+
+  *Idea.* Two elements have the same image exactly when the "quotient" of the two is sent to $e$; and being sent to $e$ is membership of the kernel.
+
+  Let $a, b \in G$. By Part 2 of [[grp.homs.hom-preserves-structure]], $f(a)$ has the inverse $f(a)^{-1} = f(a^{-1})$ in $H$. Multiplying the equation $f(a) = f(b)$ on the left by $f(a)^{-1}$ gives $e = f(a)^{-1} f(b)$, and multiplying that on the left by $f(a)$ gives the equation back; so the two equations are equivalent. By the product rule, $f(a)^{-1} f(b) = f(a^{-1}) f(b) = f(a^{-1} b)$. So
+
+  $$f(a) = f(b) \iff f(a^{-1} b) = e \iff a^{-1} b \in N .$$
+
+  In the same way, multiplying on the right by $f(a)^{-1}$, $f(a) = f(b) \iff f(b) f(a)^{-1} = e \iff f(b a^{-1}) = e \iff b a^{-1} \in N$.
+
+  Now $a^{-1} b \in N$ means $a^{-1} b = k$ for some $k \in N$, that is $b = ak$ with $k \in N$, that is $b \in aN$. Likewise $b a^{-1} \in N$ means $b \in Na$. So the fibre over $f(a)$, the set of $b$ with $f(b) = f(a)$, is $aN$ and is also $Na$. The map $k \mapsto ak$ from $N$ to $aN$ is onto by the definition of $aN$, and one-to-one because $ak = ak'$ gives $k = k'$ after multiplying on the left by $a^{-1}$. So each non-empty fibre has as many elements as $N$. $\blacksquare$
+source:
+  path: lessons/groups/homomorphisms/01-homomorphisms.md
+  first: 220
+  last: 235
+cited_uses:
+- atom: grp.cosets.coset
+  citation: '[[grp.homs.hom-preserves-structure]], [[grp.cosets.coset]].'
+- atom: grp.homs.hom-preserves-structure
+  citation: '[[grp.homs.hom-preserves-structure]], [[grp.cosets.coset]].'
+legacy_target: grp.homs.fibres-of-homomorphism
+references:
+- grp.cosets.coset
+- grp.homs.hom-preserves-structure
+annotations:
+  uses_note:
+  - '[[grp.homs.hom-preserves-structure]], [[grp.cosets.coset]].'
+  packaging:
+  - Direct; a chain of equivalences.

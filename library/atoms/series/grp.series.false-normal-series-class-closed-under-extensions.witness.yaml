@@ -1,0 +1,17 @@
+id: grp.series.false-normal-series-class-closed-under-extensions.witness
+kind: witness
+cluster: series
+status: draft
+body: |-
+  $G = A_4$ and $N = V_4$. The series $V_4 \ge \langle (1\,2)(3\,4) \rangle \ge 1$ is a normal series of the abelian group $V_4$ with factors $C_2, C_2$, and $A_4 / V_4 \cong C_3$ has the normal series $A_4/V_4 \ge 1$. But the normal subgroups of $A_4$ are $1$, $V_4$ and $A_4$. A normal subgroup is a union of conjugacy classes that contains the class $\lbrace e \rbrace$, and its order divides $12$ by Lagrange's theorem. The classes of $A_4$ have sizes $1$, $3$, $4$ and $4$: $\lbrace e \rbrace$, the three products of two disjoint transpositions, and two classes of four $3$-cycles each ([[grp.zoo.a4]]). The unions containing $\lbrace e \rbrace$ have sizes $1$, $4$, $5$, $8$, $9$ and $12$, and of these only $1$, $4$ and $12$ divide $12$; the union of size $4$ is $V_4$. So the normal series of $A_4$ without repetition are $A_4 \ge 1$ and $A_4 \ge V_4 \ge 1$; each has a factor ($A_4$, or $V_4$) that is not cyclic. Deleting repeated terms removes only trivial factors, so no normal series of $A_4$ has cyclic factors. The subnormal series $A_4 \ge V_4 \ge \langle (1\,2)(3\,4) \rangle \ge 1$ has cyclic factors $C_3, C_2, C_2$, as part 3 promises.
+
+  *Where the argument fails.* At part 3 of [[grp.series.splicing-series]]: the spliced series is normal only if the terms taken from $N$ are normal in $G$, and $\langle (1\,2)(3\,4) \rangle$ is normal in $V_4$ but not in $A_4$. Looking ahead (a remark, not used in this lesson): the finite groups with a normal series with cyclic factors are the supersolvable groups of a later cluster ([[grp.solvable.supersolvable-group]]), and this witness shows that they are not closed under extensions.
+source:
+  path: lessons/groups/series/02-series-and-refinements.md
+  first: 424
+  last: 432
+refutes: grp.series.false-normal-series-class-closed-under-extensions
+references:
+- grp.series.splicing-series
+- grp.solvable.supersolvable-group
+- grp.zoo.a4

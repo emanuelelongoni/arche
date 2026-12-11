@@ -1,0 +1,24 @@
+id: grp.series.chief-series-exists
+kind: statement
+cluster: series
+status: draft
+body: |-
+  **Theorem (existence for finite groups).** Let $G$ be a finite group.
+
+  1. A normal series of $G$ without repeated terms has length at most $\log_2 |G|$.
+  2. Every normal series of $G$ without repeated terms has a refinement that is a chief series. In particular $G$ has a chief series.
+  3. Every normal subgroup of $G$ is a term of some chief series of $G$, and every chief factor $H/K$ of $G$ is a factor of some chief series of $G$.
+
+  Finiteness cannot be dropped: $\mathbb{Z}$ has normal series and no chief series ([[grp.series.eg-integers-have-no-chief-series]]). It is not necessary either: an infinite simple group $S$ has the chief series $S > 1$. For a group that is only assumed to have a chief series, parts 2 and 3 still hold, and the bound in part 1 is replaced by the chief length (part 2 of [[grp.series.chief-jordan-holder]]).
+source:
+  path: lessons/groups/series/09-chief-series.md
+  first: 222
+  last: 230
+references:
+- grp.series.chief-jordan-holder
+- grp.series.eg-integers-have-no-chief-series
+relations:
+- relation: uses
+  target: grp.series.minimal-normal-subgroup-exists
+  reason: The inductive proof takes a minimal normal subgroup inside the last non-trivial term of the
+    given normal series.

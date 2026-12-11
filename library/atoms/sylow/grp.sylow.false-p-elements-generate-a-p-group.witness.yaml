@@ -1,0 +1,17 @@
+id: grp.sylow.false-p-elements-generate-a-p-group.witness
+kind: witness
+cluster: sylow
+status: draft
+body: |-
+  In $S_3$ with $p = 2$, let $H = \langle (1\,2) \rangle$ and $a = (1\,3)$. The subgroup $\langle H, a \rangle$ contains $(1\,2)(1\,3) = (1\,3\,2)$, of order $3$, and $(1\,2)$, of order $2$, so its order is divisible by $6$: it is all of $S_3$, which is not a $2$-group.
+
+  *No smaller witness.* Every group of order $1$, $2$, $3$, $4$ or $5$ has prime power order, so for the prime dividing its order it is itself a $p$-group, and for any other prime its only $p$-element is $e$. A group of order $6$ that is abelian has every subgroup normal, and the product theorem applies. So the smallest witness is a non-abelian group of order $6$. The smallest witness for $p = 3$ is the subject of [[x.grp.sylow.sylow-subgroups.08]].
+
+  *Where the argument fails.* Proof A of the product theorem shows that $H\langle a \rangle$ is closed under multiplication by moving $a$ past elements of $H$, which needs $a H a^{-1} = H$. Here $H \langle a \rangle = \lbrace e, (1\,2), (1\,3), (1\,3\,2) \rbrace$ has $4$ elements, and $4$ does not divide $6$, so it is not even a subgroup.
+source:
+  path: lessons/groups/sylow/01-sylow-subgroups.md
+  first: 309
+  last: 319
+refutes: grp.sylow.false-p-elements-generate-a-p-group
+references:
+- x.grp.sylow.sylow-subgroups.08

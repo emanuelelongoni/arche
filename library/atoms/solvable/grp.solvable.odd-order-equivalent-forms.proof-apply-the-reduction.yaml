@@ -1,0 +1,46 @@
+id: grp.solvable.odd-order-equivalent-forms.proof-apply-the-reduction
+kind: proof
+cluster: solvable
+status: draft
+body: |-
+  **Proof of the equivalence of the forms: the reduction lemma on the odd integers.**
+
+  *Idea.* The odd positive integers are closed under taking divisors, so the reduction lemma applies to them. Cauchy's theorem and Lagrange's theorem turn "even order" into "has an element of order $2$" and back.
+
+  *Proof.* *1 implies 2.* Let $G$ be a non-abelian finite simple group. It is not solvable ([[grp.solvable.solvable-simple-is-prime-order]]), so by statement 1 its order is not odd.
+
+  *2 implies 1.* Let $S$ be the set of odd positive integers. Every positive divisor of an odd integer is odd, so $S$ satisfies the hypothesis of [[grp.solvable.solvable-orders-reduce-to-simple]]. Statement 2 says that no non-abelian simple group has order in $S$. By the lemma, every group with order in $S$, that is every finite group of odd order, is solvable.
+
+  *2 implies 3.* If $|G|$ is even, the prime $2$ divides $|G|$ and $G$ has an element of order $2$ by Cauchy's theorem ([[grp.actions.cauchy]]).
+
+  *3 implies 2.* An element of order $2$ generates a subgroup of order $2$, and $2$ divides $|G|$ by Lagrange's theorem. $\blacksquare$
+source:
+  path: lessons/groups/solvable/05-orders-and-symmetric-groups.md
+  first: 349
+  last: 364
+cited_uses:
+- atom: grp.actions.cauchy
+  citation: '[[grp.solvable.solvable-orders-reduce-to-simple]], [[grp.solvable.solvable-simple-is-prime-order]],
+    [[grp.actions.cauchy]], [[grp.cosets.lagrange]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.solvable.solvable-orders-reduce-to-simple]], [[grp.solvable.solvable-simple-is-prime-order]],
+    [[grp.actions.cauchy]], [[grp.cosets.lagrange]].'
+- atom: grp.solvable.solvable-orders-reduce-to-simple
+  citation: '[[grp.solvable.solvable-orders-reduce-to-simple]], [[grp.solvable.solvable-simple-is-prime-order]],
+    [[grp.actions.cauchy]], [[grp.cosets.lagrange]].'
+- atom: grp.solvable.solvable-simple-is-prime-order
+  citation: '[[grp.solvable.solvable-orders-reduce-to-simple]], [[grp.solvable.solvable-simple-is-prime-order]],
+    [[grp.actions.cauchy]], [[grp.cosets.lagrange]].'
+legacy_target: grp.solvable.odd-order-equivalent-forms
+references:
+- grp.actions.cauchy
+- grp.cosets.lagrange
+- grp.solvable.solvable-orders-reduce-to-simple
+- grp.solvable.solvable-simple-is-prime-order
+annotations:
+  uses_note:
+  - '[[grp.solvable.solvable-orders-reduce-to-simple]], [[grp.solvable.solvable-simple-is-prime-order]],
+    [[grp.actions.cauchy]], [[grp.cosets.lagrange]].'
+  packaging:
+  - A cycle of implications, $1 \Rightarrow 2 \Rightarrow 1$ and $2 \Leftrightarrow 3$. None of the three
+    statements is assumed anywhere in it.

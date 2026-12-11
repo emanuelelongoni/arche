@@ -1,0 +1,26 @@
+id: grp.cosets.normality-on-generators
+kind: statement
+cluster: cosets
+status: draft
+body: |-
+  **Theorem (testing normality on generators).** Let $N = \langle S \rangle$ be a subgroup of $G$ and suppose that $G = \langle T \rangle$, for subsets $S$ and $T$ of $G$.
+
+  1. $N \trianglelefteq G$ if and only if $t s t^{-1} \in N$ and $t^{-1} s t \in N$ for all $s \in S$ and $t \in T$.
+  2. The second family of conditions, on $t^{-1} s t$, may be dropped, so that $t s t^{-1} \in N$ for all $s \in S$ and $t \in T$ suffices, in each of these cases:
+     - each $t^{-1}$ with $t \in T$ is a product of elements of $T$; for instance, every element of $T$ has finite order (in particular, $G$ is finite), or $T$ is closed under inverses;
+     - $N$ is finite;
+     - $N$ has finite index in $G$.
+  3. Nothing is ever needed about the inverses $s^{-1}$ of the generators of $N$, nor about their orders.
+
+  When none of the three hypotheses of part 2 holds, the condition on $t^{-1} s t$ cannot in general be dropped ([[grp.cosets.false-generator-test-without-inverses]]).
+source:
+  path: lessons/groups/cosets/08-normal-subgroups.md
+  first: 180
+  last: 191
+references:
+- grp.cosets.false-generator-test-without-inverses
+relations:
+- relation: uses
+  target: grp.cosets.conjugation-respects-meets-and-joins
+  reason: Proof A turns the condition on the generators of N into an inclusion of subgroups by g⟨S⟩g^{-1}
+    = ⟨g S g^{-1}⟩.

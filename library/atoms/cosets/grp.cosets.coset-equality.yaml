@@ -1,0 +1,23 @@
+id: grp.cosets.coset-equality
+kind: statement
+cluster: cosets
+status: draft
+body: |-
+  **Proposition (when two cosets are equal).** Let $H \le G$ and $a, b \in G$. The following are equivalent:
+
+  (i) $aH = bH$; (ii) $a^{-1} b \in H$; (iii) $b \in aH$; (iv) $a \in bH$.
+
+  For right cosets the following are equivalent: $Ha = Hb$; $a b^{-1} \in H$; $b \in Ha$; $a \in Hb$.
+
+  In particular every element of a coset is a representative of it: if $b \in aH$ then $bH = aH$. Note that the inverse goes on the left for left cosets and on the right for right cosets.
+source:
+  path: lessons/groups/cosets/01-cosets.md
+  first: 127
+  last: 135
+references: []
+relations:
+- relation: same-idea-as
+  target: grp.homs.first-isomorphism
+  reason: For a homomorphism f with kernel K, f(a) = f(b) holds exactly when a^{-1} b lies in K, which
+    by the criterion is aK = bK; so the fibres of f are the left cosets of K, and the first isomorphism
+    theorem is built on this.

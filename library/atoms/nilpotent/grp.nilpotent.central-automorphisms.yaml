@@ -1,0 +1,18 @@
+id: grp.nilpotent.central-automorphisms
+kind: statement
+cluster: nilpotent
+status: draft
+body: |-
+  **Definition and theorem (central automorphisms).** An automorphism $a$ of $G$ is *central* if $g^{-1} a(g) \in Z(G)$ for every $g \in G$, that is, if $a$ induces the identity on $G/Z(G)$. Write $\mathrm{Aut}_c(G)$ for the set of central automorphisms.
+
+  1. $\mathrm{Aut}_c(G) = C_{\mathrm{Aut}(G)}(\mathrm{Inn}(G))$: an automorphism is central exactly when it commutes with every inner automorphism. Hence $\mathrm{Aut}_c(G)$ is a normal subgroup of $\mathrm{Aut}(G)$.
+  2. For $a \in \mathrm{Aut}_c(G)$, the map $f_a(g) = g^{-1} a(g)$ is a homomorphism from $G$ to $Z(G)$, and $a \mapsto f_a$ is injective. Its image is the set of homomorphisms $f \colon G \to Z(G)$ for which $g \mapsto g f(g)$ is a bijection of $G$. When $G$ is finite this condition reads: $f(z) \ne z^{-1}$ for every $z \in Z(G)$ other than $e$. So for finite $G$, $\lvert \mathrm{Aut}_c(G) \rvert \le \lvert \mathrm{Hom}(G/G', Z(G)) \rvert$.
+
+  The map $a \mapsto f_a$ is a map of sets; it need not respect composition ([[grp.nilpotent.false-central-automorphisms-homomorphic-to-hom]]). On the central automorphisms that also fix $Z(G)$ elementwise, which form $\mathrm{St}(G \ge Z(G) \ge 1)$, it is the isomorphism onto $\mathrm{Hom}(G/Z(G), Z(G))$ of [[grp.nilpotent.stability-group-of-two-steps]], because there $a(g) g^{-1}$ is central and so equals $g^{-1} a(g)$.
+source:
+  path: lessons/groups/nilpotent/08-stability-groups.md
+  first: 175
+  last: 182
+references:
+- grp.nilpotent.false-central-automorphisms-homomorphic-to-hom
+- grp.nilpotent.stability-group-of-two-steps

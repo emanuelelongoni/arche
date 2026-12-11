@@ -1,0 +1,44 @@
+id: grp.linear.sl-two-transitive-on-points.proof-extend-to-a-basis-and-fix-the-determinant
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof A: extend to a basis and fix the determinant.**
+
+  *Idea.* Two distinct points are two independent vectors, and independent vectors can be completed to a basis. One matrix carries one basis to another; its determinant can be brought to $1$ by rescaling one basis vector, which does not change the point that vector spans.
+
+  *Statement 1.* Write $x_i = \langle v_i \rangle$ and $y_i = \langle u_i \rangle$ for $i = 1, 2$. Since $x_1 \ne x_2$, the vectors $v_1, v_2$ are independent; extend them to a basis $v_1, \dots, v_n$ of $F^n$. In the same way extend $u_1, u_2$ to a basis $u_1, \dots, u_n$. By [[grp.linear.regular-action-on-bases]] there is $A \in GL_n(F)$ with $Av_i = u_i$ for every $i$. Put $\delta = \det A \ne 0$. The list $\delta^{-1}u_1, u_2, \dots, u_n$ is still a basis, so there is $A' \in GL_n(F)$ with $A'v_1 = \delta^{-1}u_1$ and $A'v_i = u_i$ for $i \ge 2$. Now $A' = AD$, where $D$ is the linear map with $Dv_1 = \delta^{-1}v_1$ and $Dv_i = v_i$ for $i \ge 2$; in the basis $v_1, \dots, v_n$ the matrix of $D$ is $\mathrm{diag}(\delta^{-1}, 1, \dots, 1)$, so $\det D = \delta^{-1}$ and $\det A' = \det A \cdot \det D = 1$. And $A' \cdot x_1 = \langle \delta^{-1}u_1 \rangle = y_1$, $A' \cdot x_2 = \langle u_2 \rangle = y_2$.
+
+  $GL_n(F)$ contains $SL_n(F)$ and acts by the same rule, so it is $2$-transitive too. $PGL_n(F)$ and $PSL_n(F)$ act through the images of the same matrices, so they are $2$-transitive.
+
+  *Statement 2.* Let a group $G$ act $2$-transitively on a set $X$ with at least two points, and let $B$ be a block with at least two points, say $x \ne y$ in $B$. Let $z \in X$, $z \ne x$. By $2$-transitivity some $g \in G$ has $g \cdot x = x$ and $g \cdot y = z$. Then $x \in gB \cap B$, so $gB = B$ by the definition of a block, and $z = g \cdot y \in B$. So $B = X$. The only blocks are therefore the one-point sets and $X$, and the action, which is transitive because it is $2$-transitive, is primitive. This is [[grp.permutations.two-transitive-is-primitive]], proved here because it is short. $\blacksquare$
+source:
+  path: lessons/groups/linear/07-projective-space.md
+  first: 233
+  last: 246
+cited_uses:
+- atom: grp.linear.regular-action-on-bases
+  citation: '[[grp.linear.regular-action-on-bases]], [[grp.permutations.k-transitive]], [[grp.permutations.block]],
+    [[grp.permutations.primitive-group]].'
+- atom: grp.permutations.block
+  citation: '[[grp.linear.regular-action-on-bases]], [[grp.permutations.k-transitive]], [[grp.permutations.block]],
+    [[grp.permutations.primitive-group]].'
+- atom: grp.permutations.k-transitive
+  citation: '[[grp.linear.regular-action-on-bases]], [[grp.permutations.k-transitive]], [[grp.permutations.block]],
+    [[grp.permutations.primitive-group]].'
+- atom: grp.permutations.primitive-group
+  citation: '[[grp.linear.regular-action-on-bases]], [[grp.permutations.k-transitive]], [[grp.permutations.block]],
+    [[grp.permutations.primitive-group]].'
+legacy_target: grp.linear.sl-two-transitive-on-points
+references:
+- grp.linear.regular-action-on-bases
+- grp.permutations.block
+- grp.permutations.k-transitive
+- grp.permutations.primitive-group
+- grp.permutations.two-transitive-is-primitive
+annotations:
+  uses_note:
+  - '[[grp.linear.regular-action-on-bases]], [[grp.permutations.k-transitive]], [[grp.permutations.block]],
+    [[grp.permutations.primitive-group]].'
+  packaging:
+  - Direct.

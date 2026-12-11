@@ -1,0 +1,31 @@
+id: x.grp.pgroups.elementary-abelian.05.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  (a) By distributivity over the sum of scalars, $px = x + \cdots + x = (\bar 1 + \cdots + \bar 1) \cdot x = \bar p \cdot x = \bar 0 \cdot x$, and $\bar 0 \cdot x = 0$ since $\bar 0 \cdot x = (\bar 0 + \bar 0) \cdot x = \bar 0 \cdot x + \bar 0 \cdot x$. So $A$ is abelian with every element of order dividing $p$.
+
+  (b) In $\mathbb{Z}/p^2$, $p \cdot 1 = p \ne 0$, so by (a) no such structure exists, although the group is an abelian $p$-group.
+
+  (c) Let $F$ be a finite field. The multiples $1, 1 + 1, 1 + 1 + 1, \dots$ cannot all be different, so $m \cdot 1 = 0$ for some least $m \ge 2$. If $m = ab$ with $1 < a, b < m$, then $(a \cdot 1)(b \cdot 1) = 0$ with both factors non-zero, impossible in a field; so $m = p$ is prime. Then $px = (p \cdot 1)x = 0$ for every $x \in F$, so the additive group of $F$ is elementary abelian, and by [[grp.pgroups.elementary-abelian-classification]] it has order $p^n$.
+source:
+  path: lessons/groups/pgroups/06-elementary-abelian.md
+  first: 663
+  last: 680
+solves: x.grp.pgroups.elementary-abelian.05
+techniques:
+- atom: tech.do-linear-algebra-over-fp
+  citation: '[[tech.do-linear-algebra-over-fp]] in (c): the additive group of $F$ is read as a vector
+    space over $\mathbb{F}_p$, and its order is $p$ to the dimension.'
+references:
+- grp.pgroups.burnside-basis
+- grp.pgroups.elementary-abelian-classification
+- grp.pgroups.elementary-abelian-subgroup-count
+- tech.do-linear-algebra-over-fp
+annotations:
+  technique_note:
+  - '[[tech.do-linear-algebra-over-fp]] in (c): the additive group of $F$ is read as a vector space over
+    $\mathbb{F}_p$, and its order is $p$ to the dimension.'
+  related_uses:
+  - The same move gives the order of $G/\Phi(G)$ in [[grp.pgroups.burnside-basis]] and the count of subgroups
+    in [[grp.pgroups.elementary-abelian-subgroup-count]].

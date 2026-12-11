@@ -1,0 +1,67 @@
+id: grp.order.bourbaki-witt.proof-the-least-tower-is-a-chain
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof A of the fixed-point theorem: the least tower is a chain.**
+
+  *Idea.* Take the smallest subset of $P$ that contains $a$ and is closed under $f$ and under suprema of chains. It is so lean that any two of its elements are comparable. Then it has a supremum, the supremum belongs to it, and $f$ cannot move it.
+
+  Fix $a \in P$. Call a subset $T \subseteq P$ a *tower* if
+
+  - (T1) $a \in T$;
+  - (T2) $f(x) \in T$ for every $x \in T$;
+  - (T3) $\sup C \in T$ for every chain $C$ of $P$ with $C \subseteq T$.
+
+  Suprema are taken in $P$; they exist by hypothesis and are unique ([[grp.order.supremum]]).
+
+  *Step 1: there is a least tower, and $a$ is its least element.* Let $U = \lbrace x \in P : a \le x \rbrace$. It is a tower: $a \le a$; if $a \le x$ then $a \le x \le f(x)$ because $f$ is inflationary; and if $C \subseteq U$ is a chain, then $C$ has an element $c$ (chains are non-empty), and $a \le c \le \sup C$. Let $M$ be the intersection of all towers, a subset of $U$. It is a tower. (T1): $a$ lies in every tower. (T2): if $x \in M$ then $x$ lies in every tower $T$, so $f(x)$ lies in every $T$, so $f(x) \in M$. (T3): if $C \subseteq M$ is a chain, then $C \subseteq T$ for every tower $T$, so $\sup C$ lies in every $T$, so in $M$. Since $M \subseteq U$, every element of $M$ lies above $a$, and $a \in M$: $a$ is the least element of $M$. And if a tower $T$ is contained in $M$, then $T = M$, because $M \subseteq T$ by the definition of $M$.
+
+  So to show that every element of $M$ has a property, it is enough to show that the elements of $M$ with the property form a tower. The next two lemmas are proved in that way.
+
+  *Step 2: extreme elements.* Call $c \in M$ *extreme* if $f(x) \le c$ for every $x \in M$ with $x < c$.
+
+  *Lemma 1. If $c \in M$ is extreme, then every $x \in M$ satisfies $x \le c$ or $f(c) \le x$.* Let $M_c = \lbrace x \in M : x \le c \text{ or } f(c) \le x \rbrace$. We show that $M_c$ is a tower.
+
+  - (T1) $a \le c$, since $a$ is the least element of $M$. So $a \in M_c$.
+  - (T2) Let $x \in M_c$; then $f(x) \in M$ by (T2) for $M$. If $x < c$, then $f(x) \le c$ because $c$ is extreme. If $x = c$, then $f(c) \le f(x)$, as the two are equal. If $f(c) \le x$, then $f(c) \le x \le f(x)$ because $f$ is inflationary. In each case $f(x) \in M_c$.
+  - (T3) Let $C \subseteq M_c$ be a chain and $s = \sup C$; then $s \in M$ by (T3) for $M$. If every element of $C$ lies below $c$, then $c$ is an upper bound of $C$, and $s \le c$ because $s$ is the least upper bound. Otherwise some $x \in C$ does not satisfy $x \le c$; as $x \in M_c$, $f(c) \le x \le s$. In both cases $s \in M_c$.
+
+  So $M_c$ is a tower contained in $M$, and $M_c = M$, which is the lemma.
+
+  *Lemma 2. Every element of $M$ is extreme.* Let $E$ be the set of extreme elements of $M$. We show that $E$ is a tower.
+
+  - (T1) No $x \in M$ satisfies $x < a$, since $a$ is least in $M$. So $a$ is extreme, with nothing to check.
+  - (T2) Let $c \in E$; then $f(c) \in M$ by (T2) for $M$, and we show that $f(c)$ is extreme. Let $x \in M$ with $x < f(c)$. By Lemma 1, $x \le c$ or $f(c) \le x$; the second is impossible, as with $x < f(c)$ it would give $f(c) < f(c)$. So $x \le c$. If $x < c$, then $f(x) \le c \le f(c)$, since $c$ is extreme and $f$ is inflationary. If $x = c$, then $f(x) = f(c)$. In both cases $f(x) \le f(c)$.
+  - (T3) Let $C \subseteq E$ be a chain and $s = \sup C$; then $s \in M$ by (T3) for $M$. Let $x \in M$ with $x < s$. Then $x$ is not an upper bound of $C$, for otherwise $s \le x$, which with $x < s$ is impossible. So there is $c \in C$ with $c \not\le x$. By Lemma 1 for the extreme element $c$, either $x \le c$ or $f(c) \le x$; the second would give $c \le f(c) \le x$, which is excluded. So $x \le c$, and $x \ne c$ because $c \not\le x$; that is, $x < c$. Since $c$ is extreme, $f(x) \le c \le s$. So $s$ is extreme.
+
+  So $E$ is a tower contained in $M$, and $E = M$.
+
+  *Step 3: $M$ is a chain.* Let $x, c \in M$. By Lemma 2, $c$ is extreme; by Lemma 1, $x \le c$ or $f(c) \le x$, and in the second case $c \le f(c) \le x$. Either way $x$ and $c$ are comparable. And $M$ is non-empty, as $a \in M$.
+
+  *Step 4: the fixed point.* By Step 3 and (T3), $m = \sup M$ exists and lies in $M$. By (T2), $f(m) \in M$, so $f(m) \le m$, $m$ being an upper bound of $M$. As $f$ is inflationary, $m \le f(m)$. By antisymmetry $f(m) = m$, and $a \le m$ because $a \in M$. $\blacksquare$
+
+  *Where the hypotheses were used.* Suprema of chains: in (T3), in the bounds $s \le c$ and "$x$ is not an upper bound" of the two lemmas, and in Step 4. That $f$ is inflationary: to show that $U$ is a tower, in the case $f(c) \le x$ of Lemma 1, in (T2) and (T3) of Lemma 2 (the bounds $f(x) \le c \le f(c)$ and $c \le f(c) \le x$), in Step 3 and in Step 4. No choice was made: $M$, $M_c$ and $E$ are each defined by a condition on the elements of $P$.
+source:
+  path: lessons/groups/order/08-zorn-equivalents.md
+  first: 211
+  last: 254
+cited_uses:
+- atom: grp.order.chains-and-antichains
+  citation: '[[grp.order.supremum]], [[grp.order.extremal-elements]], [[grp.order.chains-and-antichains]].'
+- atom: grp.order.extremal-elements
+  citation: '[[grp.order.supremum]], [[grp.order.extremal-elements]], [[grp.order.chains-and-antichains]].'
+- atom: grp.order.supremum
+  citation: '[[grp.order.supremum]], [[grp.order.extremal-elements]], [[grp.order.chains-and-antichains]].'
+legacy_target: grp.order.bourbaki-witt
+references:
+- grp.order.chains-and-antichains
+- grp.order.extremal-elements
+- grp.order.supremum
+annotations:
+  uses_note:
+  - '[[grp.order.supremum]], [[grp.order.extremal-elements]], [[grp.order.chains-and-antichains]].'
+  packaging:
+  - 'Direct, built on two lemmas. Each lemma is an induction over the tower: a property that holds at
+    $a$ and passes to $f(x)$ and to suprema of chains holds on all of $M$. The step "$M_c \subseteq M$,
+    and $M \subseteq M_c$ by minimality" is a double inclusion.'

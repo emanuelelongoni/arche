@@ -1,0 +1,37 @@
+id: x.grp.actions.colourings.14.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** $6$.
+
+  Let $G$ be the rotation group of the cube and $C_2 = \lbrace 1, \sigma \rbrace$, with $\sigma$ exchanging black and white. The group $G \times C_2$ acts on the colourings by $(g, t) \cdot f = t \circ (g \cdot f)$: exchanging colours commutes with moving the cube, since $\sigma \circ (g \cdot f)$ and $g \cdot (\sigma \circ f)$ both take the value $\sigma(f(x))$ at $g \cdot x$, so the two laws of an action hold componentwise. The orbits are the classes to be counted. Average the fixed colourings over the $48$ elements ([[grp.actions.orbit-counting]]).
+
+  *Elements $(g, 1)$.* They fix $2^{c(g)}$ colourings, $240$ in all ([[grp.actions.eg-cube-numbers]]).
+
+  *Elements $(g, \sigma)$.* They fix $f$ when $\sigma(f(g^{-1} \cdot x)) = f(x)$ for all $x$, that is, $f(g \cdot x)$ is the opposite colour of $f(x)$. Then the colours alternate along each cycle of $g$, which is possible only if every cycle has even length; and then each cycle can start with either colour, giving $2^{c(g)}$ colourings. A rotation with a fixed face has a cycle of length $1$; this excludes the identity, the quarter turns and the face half turns. The third turns have $3$-cycles. Only the $6$ edge half turns, with three $2$-cycles each, qualify: $6 \cdot 2^3 = 48$.
+
+  So there are $(240 + 48)/48 = 6$ classes. As a check: the $10$ colourings up to rotation pair off under exchanging colours as $0 \leftrightarrow 6$ black faces, $1 \leftrightarrow 5$, two adjacent $\leftrightarrow$ four with the white ones adjacent, two opposite $\leftrightarrow$ four with the white ones opposite, while each of the two with three black faces goes to itself (the complement of three faces at a vertex is three faces at the opposite vertex, and the complement of a band is a band): $4 + 2 = 6$.
+source:
+  path: lessons/groups/actions/12-colourings.md
+  first: 747
+  last: 768
+solves: x.grp.actions.colourings.14
+techniques:
+- atom: tech.count-orbits-by-averaging
+  citation: '[[tech.count-orbits-by-averaging]].'
+references:
+- grp.actions.eg-cube-numbers
+- grp.actions.eg-tetrahedron
+- grp.actions.orbit-counting
+- grp.cosets.product-formula
+- lesson.grp.actions.orbit-stabiliser
+- tech.count-orbits-by-averaging
+annotations:
+  technique_note:
+  - '[[tech.count-orbits-by-averaging]].'
+  related_uses:
+  - A product of two groups acting through commuting actions also gives the product formula [[grp.cosets.product-formula]],
+    with $H \times K$ acting on $G$ by $(h, k) \cdot g = h g k^{-1}$ (see the Connections of [[lesson.grp.actions.orbit-stabiliser]]);
+    the full symmetry group of the tetrahedron in [[grp.actions.eg-tetrahedron]] is another enlargement
+    of a rotation group that merges orbits.

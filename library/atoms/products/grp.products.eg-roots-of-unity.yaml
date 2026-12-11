@@ -1,0 +1,22 @@
+id: grp.products.eg-roots-of-unity
+kind: example
+cluster: products
+status: draft
+body: |-
+  **Example (roots of unity, one prime at a time).** Let $\mu_\infty \le \mathbb{C}^\ast$ be the group of all complex roots of unity, and for a prime $p$ let $\mu_{p^\infty}$ be the subgroup of roots of unity whose order is a power of $p$. Then $\mu_\infty$ is the internal direct sum of the family $(\mu_{p^\infty})_{p \text{ prime}}$, so $\mu_\infty \cong \bigoplus_{p} \mu_{p^\infty}$ by [[grp.products.internal-direct-sum]].
+
+  - (N) $\mathbb{C}^\ast$ is abelian, so every subgroup is normal.
+  - Each $\mu_{p^\infty}$ is a subgroup: if $x^{p^a} = 1$ and $y^{p^b} = 1$ with $a \le b$, then $(x y^{-1})^{p^b} = 1$, because the group is abelian.
+  - (G) Let $\zeta$ have order $n = p_1^{a_1} \cdots p_r^{a_r}$ (distinct primes $p_t$, $n \ge 2$). Then $\langle \zeta \rangle$ is cyclic of order $n$, so isomorphic to $\mathbb{Z}/n \cong \mathbb{Z}/p_1^{a_1} \times \cdots \times \mathbb{Z}/p_r^{a_r}$ by [[grp.products.crt-prime-powers]]. The tuple corresponding to $\zeta$ is the sum of the $r$ tuples with a single non-zero coordinate, and these have orders dividing $p_1^{a_1}, \dots, p_r^{a_r}$. So $\zeta$ is a product of $r$ elements of $\langle \zeta \rangle$, the $t$-th of order a power of $p_t$, hence in $\mu_{p_t^\infty}$. For instance, writing $\exp(2\pi i x)$ for the root of unity at angle $x$ turns, $\tfrac{1}{12} = \tfrac{3}{4} + \tfrac{1}{3} - 1$ gives $\exp(2\pi i/12) = \exp(2\pi i \cdot 3/4) \exp(2\pi i/3)$, with factors of orders $4$ and $3$.
+  - (I) By [[grp.products.independence-is-finitary]] it is enough to take a finite set $F$ of primes and a prime $q \notin F$. An element of $\langle \mu_{p^\infty} : p \in F \rangle$ is a product of finitely many commuting elements whose orders are products of primes in $F$, so its order is a product of primes in $F$ (if $x^a = y^b = e$ and $xy = yx$ then $(xy)^{ab} = e$). An element of $\mu_{q^\infty}$ has order a power of $q$. An element in both has order dividing two coprime numbers, so it is $e$.
+
+  The map $x \mapsto \exp(2\pi i x)$ is an isomorphism from $\mathbb{Q}/\mathbb{Z}$ onto $\mu_\infty$ ([[grp.zoo.q-and-q-mod-z]]), so $\mathbb{Q}/\mathbb{Z}$ is the direct sum of its $p$-power torsion parts as well. The direct sum is the right construction here because every root of unity involves only finitely many primes.
+source:
+  path: lessons/groups/products/06-infinite-products-and-direct-sums.md
+  first: 432
+  last: 441
+references:
+- grp.products.crt-prime-powers
+- grp.products.independence-is-finitary
+- grp.products.internal-direct-sum
+- grp.zoo.q-and-q-mod-z

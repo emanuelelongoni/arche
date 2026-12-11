@@ -1,0 +1,44 @@
+id: x.tech.recognise-a-product-from-inside.02.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* $A_4$ is normal of index $2$, and any odd permutation of order $2$ generates a subgroup meeting it only in $e$; so $S_4 = A_4 \rtimes C_2$ comes for nothing, and (a) asks only whether the complement can be normal. Part (b) asks about every possible isomorphism, so it needs either an invariant or a way to turn an isomorphism into subgroups.
+
+  **Answer.** (a) False. (b) False.
+
+  (a) A subgroup $\lbrace e, x \rbrace$ of order $2$ that is normal satisfies $g x g^{-1} \in \lbrace e, x \rbrace$ and $g x g^{-1} \ne e$, so $g x g^{-1} = x$ for every $g$: $x$ is central. The centre of $S_4$ is trivial: if $\sigma \ne e$ sends some $i$ to $j \ne i$, choose $k \notin \lbrace i, j \rbrace$ and $\tau = (j\,k)$; then $\tau \sigma \tau^{-1}(i) = \tau(\sigma(i)) = k \ne \sigma(i)$. So no subgroup of order $2$ is normal, and the move says the product is semidirect and not direct. (A complement exists: $S_4 = A_4 \rtimes \langle (1\,2) \rangle$.)
+
+  (b) If $\theta \colon A_4 \times C_2 \to S_4$ were an isomorphism, then $\theta(\lbrace e \rbrace \times C_2)$ would be a normal subgroup of order $2$ of $S_4$ ([[grp.products.internal-direct-product]], part 2), which (a) has excluded. Equivalently: $A_4 \times C_2$ has a non-trivial centre, containing $\lbrace e \rbrace \times C_2$, and $S_4$ does not.
+source:
+  path: lessons/techniques/recognise-a-product-from-inside.md
+  first: 317
+  last: 340
+solves: x.tech.recognise-a-product-from-inside.02
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: 'For (a), [[tech.recognise-a-product-from-inside]] only frames the question: it supplies the
+    complement and says that the product is direct exactly when the complement is normal. What decides
+    both parts is the centre: a normal subgroup of order $2$ is central, and the centre of $S_4$ is trivial.
+    For (b) that is [[tech.distinguish-by-an-invariant]].'
+- atom: tech.recognise-a-product-from-inside
+  citation: 'For (a), [[tech.recognise-a-product-from-inside]] only frames the question: it supplies the
+    complement and says that the product is direct exactly when the complement is normal. What decides
+    both parts is the centre: a normal subgroup of order $2$ is central, and the centre of $S_4$ is trivial.
+    For (b) that is [[tech.distinguish-by-an-invariant]].'
+references:
+- grp.linear.false-tetrahedron-symmetry-is-a4-times-c2
+- grp.products.false-sn-is-an-times-c2
+- grp.products.internal-direct-product
+- grp.products.sn-indecomposable
+- tech.distinguish-by-an-invariant
+- tech.recognise-a-product-from-inside
+annotations:
+  technique_note:
+  - 'For (a), [[tech.recognise-a-product-from-inside]] only frames the question: it supplies the complement
+    and says that the product is direct exactly when the complement is normal. What decides both parts
+    is the centre: a normal subgroup of order $2$ is central, and the centre of $S_4$ is trivial. For
+    (b) that is [[tech.distinguish-by-an-invariant]].'
+  related_uses:
+  - '[[grp.products.false-sn-is-an-times-c2]]; [[grp.products.sn-indecomposable]]; [[grp.linear.false-tetrahedron-symmetry-is-a4-times-c2]],
+    where the full symmetry group of a regular tetrahedron is $S_4$ and not $A_4 \times C_2$.'

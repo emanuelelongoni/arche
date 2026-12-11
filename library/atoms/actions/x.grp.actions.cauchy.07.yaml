@@ -1,0 +1,22 @@
+id: x.grp.actions.cauchy.07
+kind: problem
+cluster: actions
+status: draft
+body: |-
+  The following argument claims to prove Cauchy's theorem by strong induction on $|G|$, assuming the abelian case. Exactly one step is wrong. Which, and why?
+
+  > Let $p$ divide $|G|$, and assume the theorem for all groups of order less than $|G|$.
+  > (1) If $G$ is abelian, the abelian case gives an element of order $p$.
+  > (2) Otherwise, let $a$ be an element of $G$ such that $p$ divides $|C_G(a)|$; there is one, since $a = e$ has $C_G(e) = G$.
+  > (3) $C_G(a)$ is a group, and $p$ divides its order.
+  > (4) By the induction hypothesis, $C_G(a)$ has an element of order $p$.
+  > (5) That element is an element of $G$ of order $p$.
+source:
+  path: lessons/groups/actions/09-cauchy.md
+  first: 625
+  last: 649
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

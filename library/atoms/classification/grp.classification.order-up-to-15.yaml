@@ -1,0 +1,51 @@
+id: grp.classification.order-up-to-15
+kind: statement
+cluster: classification
+status: draft
+body: |-
+  **Theorem (the groups of order at most 15).** Up to isomorphism there are exactly $28$ groups of order at most $15$. They are:
+
+  | Order | $\operatorname{gnu}$ | Groups |
+  |---|---|---|
+  | $1$ | $1$ | the trivial group |
+  | $2, 3, 5, 7, 11, 13$ | $1$ each | $C_2, C_3, C_5, C_7, C_{11}, C_{13}$ |
+  | $4$ | $2$ | $C_4$, $V_4$ |
+  | $6$ | $2$ | $C_6$, $S_3$ |
+  | $8$ | $5$ | $C_8$, $C_4 \times C_2$, $C_2^3$, $D_4$, $Q_8$ |
+  | $9$ | $2$ | $C_9$, $C_3 \times C_3$ |
+  | $10$ | $2$ | $C_{10}$, $D_5$ |
+  | $12$ | $5$ | $C_{12}$, $C_6 \times C_2$, $A_4$, $D_6$, $\mathrm{Dic}_3$ |
+  | $14$ | $2$ | $C_{14}$, $D_7$ |
+  | $15$ | $1$ | $C_{15}$ |
+
+  Every group of order at most $15$ is isomorphic to one group of the list, and no two groups of the list are isomorphic. Read by order, $\operatorname{gnu}(1), \dots, \operatorname{gnu}(15)$ are $1, 1, 1, 2, 1, 2, 1, 5, 2, 2, 1, 5, 1, 2, 1$.
+source:
+  path: lessons/groups/classification/07-list-up-to-15.md
+  first: 153
+  last: 170
+references: []
+relations:
+- relation: illuminates
+  target: grp.classification.false-order-statistics-complete
+  reason: Forward reference. The list of the 28 groups of order at most 15 shows that the order statistics
+    separate any two groups of the same order below 16, so that no witness is smaller than C_4 x C_4 and
+    C_2 x Q_8.
+- relation: illuminates
+  target: grp.classification.eg-a4-not-d6
+  reason: Forward reference. Running through the list of the 28 groups of order at most 15 shows that
+    A_4 is the only one without a subgroup of some order dividing its order, so it is the smallest witness
+    that the converse of Lagrange's theorem fails.
+- relation: uses
+  target: grp.classification.order-up-to-7
+  reason: The full list up to order 15 takes the nine groups of order at most 7 from this lesson and adds
+    the orders 8 to 15.
+- relation: uses
+  target: grp.classification.order-8
+  reason: The full list up to order 15 takes its five groups of order 8 from this lesson.
+- relation: uses
+  target: grp.classification.order-12
+  reason: The list of the groups of order at most 15 takes its five groups of order 12 from this theorem.
+- relation: uses
+  target: grp.classification.order-12
+  reason: The completeness half of the full list is assembled order by order, and order 12 is the one
+    order whose groups need a lesson of their own.

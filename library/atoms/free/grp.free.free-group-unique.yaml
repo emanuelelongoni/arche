@@ -1,0 +1,18 @@
+id: grp.free.free-group-unique
+kind: statement
+cluster: free
+status: draft
+body: |-
+  **Theorem (a free group is determined by its set).**
+
+  1. If $(F, i)$ is free on $X$, then $i$ is injective and $i(X)$ generates $F$. Injectivity uses only the existence half of the universal property; generation uses the uniqueness half as well.
+  2. If $(F, i)$ and $(F', i')$ are both free on $X$, there is exactly one homomorphism $\theta \colon F \to F'$ with $\theta \circ i = i'$, and it is an isomorphism.
+  3. In particular, let $G$ be a group containing $X$ such that every map from $X$ to a group $H$ extends to exactly one homomorphism $G \to H$. Then the homomorphism $F(X) \to G$ that is the identity on $X$ is an isomorphism, so $G \cong F(X)$ by an isomorphism fixing each element of $X$.
+
+  In 3, "exactly one" may be replaced by "at least one, and $X$ generates $G$", because two homomorphisms that agree on a generating set are equal. It may not be replaced by "at least one" alone: existence without uniqueness forces the map from $X$ to be injective but does not make the group free, as the false statement [[grp.free.false-free-on-image-of-a-non-injective-map]] shows.
+source:
+  path: lessons/groups/free/04-free-group.md
+  first: 139
+  last: 147
+references:
+- grp.free.false-free-on-image-of-a-non-injective-map

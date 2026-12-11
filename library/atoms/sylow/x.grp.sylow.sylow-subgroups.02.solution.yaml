@@ -1,0 +1,35 @@
+id: x.grp.sylow.sylow-subgroups.02.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  **Answer.** $n_3(S_4) = 4$, $n_3(S_5) = 10$, $n_5(S_5) = 6$.
+
+  *The Sylow subgroups are the subgroups of order $p$.* We have $|S_4| = 24 = 2^3 \cdot 3$ and $|S_5| = 120 = 2^3 \cdot 3 \cdot 5$. In each case $p^2$ does not divide the order for the primes asked, so by Lagrange's theorem a $p$-subgroup has order $1$ or $p$. A subgroup of order $p$ has the full power of $p$, so it is Sylow by [[grp.sylow.first-facts]] (c). The trivial subgroup is not Sylow, because it lies in a subgroup of order $p$ (one is exhibited below). So the Sylow $p$-subgroups are exactly the subgroups of order $p$.
+
+  *Counting them.* A group of order $p$ is cyclic and each of its $p - 1$ non-identity elements has order $p$; two different subgroups of order $p$ meet only in $e$, because their intersection is a proper subgroup of a group of prime order. So the elements of order $p$ fall into disjoint sets of $p - 1$, one for each subgroup of order $p$, and $n_p$ is the number of elements of order $p$ divided by $p - 1$.
+
+  The order of a permutation is the least common multiple of its cycle lengths. In $S_4$ and $S_5$ the elements of order $3$ are the $3$-cycles (in $S_5$ the type $3 + 2$ has order $6$), and the elements of order $5$ in $S_5$ are the $5$-cycles.
+
+  - $3$-cycles in $S_4$: choose the $3$ points moved ($4$ ways) and one of $2$ cyclic orders: $8$. So $n_3(S_4) = 8/2 = 4$.
+  - $3$-cycles in $S_5$: $\binom{5}{3} \cdot 2 = 20$. So $n_3(S_5) = 20/2 = 10$.
+  - $5$-cycles in $S_5$: fix the image of $1$, then of that point, and so on: $4! = 24$. So $n_5(S_5) = 24/4 = 6$.
+source:
+  path: lessons/groups/sylow/01-sylow-subgroups.md
+  first: 367
+  last: 390
+solves: x.grp.sylow.sylow-subgroups.02
+techniques:
+- atom: tech.count-elements-by-order
+  citation: '[[tech.count-elements-by-order]].'
+references:
+- grp.sylow.first-facts
+- grp.sylow.no-simple-below-60
+- grp.sylow.simple-of-order-60
+- tech.count-elements-by-order
+annotations:
+  technique_note:
+  - '[[tech.count-elements-by-order]].'
+  related_uses:
+  - Exercise 10 proves the count in general. The same count bounds the number of elements in [[grp.sylow.no-simple-below-60]]
+    and identifies $A_5$ in [[grp.sylow.simple-of-order-60]].

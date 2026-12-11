@@ -1,0 +1,115 @@
+id: grp.classification.order-18.proof-canonical-forms
+kind: proof
+cluster: classification
+status: draft
+body: |-
+  **Proof A of the theorem on order 18: a matrix of order at most 2 has a canonical form.**
+
+  *Idea.* The subgroup of order $9$ is normal and an involution acts on it by an automorphism of order at most $2$. For $C_9$ that is a twist with $t^2 \equiv 1 \pmod 9$; for $C_3 \times C_3$ it is a matrix $M$ with $M^2 = I$ over $\mathbb{F}_3$, and such a matrix is diagonal with entries $\pm 1$ in a suitable basis. Each case names a group.
+
+  *The splitting.* Let $|G| = 18$. A subgroup $P$ of order $9$ exists ([[grp.sylow.existence]]) and has index $2$, so it is normal ([[grp.cosets.index-two-normal]]). By Cauchy's theorem there is an involution $b$; $P \cap \langle b \rangle = \lbrace e \rbrace$ by the orders, so $G \cong P \rtimes \langle b \rangle$, with $b$ acting by conjugation, by part 1 of [[grp.classification.order-p-squared-q-scheme]] ($p = 3$, $q = 2$). The automorphism $\beta = (v \mapsto b v b^{-1})$ of $P$ satisfies $\beta^2 = \mathrm{id}$, as $b^2 = e$. As $\mathrm{Aut}(C_2)$ is trivial, two actions of $\langle b \rangle$ are equivalent exactly when their automorphisms are conjugate in $\mathrm{Aut}(P)$ (part 2 of the scheme). By [[grp.pgroups.order-p-squared]], $P$ is $C_9$ or $C_3 \times C_3$.
+
+  *Case $P = C_9 = \langle a \rangle$.* The twist $t$ of $b$ satisfies $t^2 \equiv 1 \pmod 9$, so $9$ divides $(t - 1)(t + 1)$. The two factors differ by $2$, so $3$ divides at most one of them, and $9$ divides that one: $t \equiv 1$ or $t \equiv -1 \pmod 9$. If $t \equiv 1$, then $a$ and $b$ commute and $ab$ has order $18$ ([[grp.foundations.commuting-coprime-orders]]), so $G \cong C_{18}$. If $t \equiv -1$, then $G$ has an element $a$ of order $9$ and an involution inverting it, so $G \cong D_9$ ([[grp.classification.dihedral-from-inverting-involution]]).
+
+  *Case $P = C_3 \times C_3$.* Write $P$ additively as the plane $\mathbb{F}_3^2$; its automorphisms are the invertible matrices, $\mathrm{Aut}(P) = GL_2(\mathbb{F}_3)$ ([[grp.pgroups.elementary-abelian]]), and $\beta$ is a matrix $M$ with $M^2 = I$. Since $2$ is invertible in $\mathbb{F}_3$ (with inverse $2$), every vector splits as
+
+  $$v = v_+ + v_-, \qquad v_+ = 2(v + Mv), \qquad v_- = 2(v - Mv),$$
+
+  and $M v_+ = 2(Mv + v) = v_+$, $M v_- = 2(Mv - v) = -v_-$, using $M^2 = I$. A vector with $Mv = v$ and $Mv = -v$ has $2v = 0$, so $v = 0$. So $\mathbb{F}_3^2 = E_+ \oplus E_-$, where $E_\pm = \lbrace v : Mv = \pm v \rbrace$. A basis made of a basis of $E_+$ followed by one of $E_-$ makes $M$ diagonal with entries $\pm 1$, so $M$ is conjugate in $GL_2(\mathbb{F}_3)$ to exactly one of
+
+  $$I, \qquad \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}, \qquad -I ,$$
+
+  according as $\dim E_+ = 2, 1, 0$; conjugate matrices have eigenspaces of the same dimensions, so no two of the three are conjugate. By part 2 of the scheme, conjugate matrices give isomorphic groups. So $G$ is isomorphic to one of three groups:
+
+  - $M = I$: $b$ is central, $G \cong P \times C_2 = C_3 \times C_3 \times C_2 \cong C_6 \times C_3$ ([[grp.products.crt]]).
+  - $M = \mathrm{diag}(1, -1)$: in the basis, $P = \langle u \rangle \times \langle w \rangle$ with $b$ fixing $u$ and inverting $w$. The subgroup $S = \langle w, b \rangle$ is $\langle w \rangle \langle b \rangle$, a set of $3 \cdot 2 = 6$ elements (it is a subgroup because $b$ normalises $\langle w \rangle$, and the product formula counts it), and it has an involution inverting an element of order $3$, so $S \cong D_3 = S_3$ ([[grp.classification.dihedral-from-inverting-involution]], [[grp.zoo.s3]]). The element $u$ is central (it commutes with $P$ and with $b$), $S$ is normalised by $u$, $w$ and $b$, hence normal, and $\langle u \rangle \cap S = \lbrace e \rbrace$, as the elements of order $3$ of $S$ lie in $\langle w \rangle$. So $G \cong C_3 \times S_3$ ([[grp.products.internal-direct-product]]).
+  - $M = -I$: $b$ inverts every element of $P$, and $G$ has the same normal subgroup, complement and action as $\mathrm{Dih}(C_3 \times C_3)$, so $G \cong \mathrm{Dih}(C_3 \times C_3)$ ([[grp.classification.split-data-determine-group]]).
+
+  *Exactly one.* The five groups are different by the table: $C_{18}$ and $D_9$ have a cyclic Sylow $3$-subgroup and the other three do not; $C_{18}$ is abelian and $D_9$ is not; among the other three the centres have orders $18$, $3$ and $1$. These centres are read off the actions: $b$ commutes with everything when it acts as the identity, and $C_{18}$ and $C_6 \times C_3$ are abelian; $D_9$ has trivial centre, as an element $a^k b$ does not commute with $a$ and $a^k$ commutes with $b$ only when $a^{-k} = a^k$, that is $k \equiv 0 \pmod 9$; for $M = \mathrm{diag}(1, -1)$ an element $v b^j$ is central only if $j = 0$ (as $b$ moves $w$) and $Mv = v$, so the centre is $\langle u \rangle$; for $M = -I$ the only vector with $-v = v$ is $0$, so the centre is $\lbrace e \rbrace$. The counts of involutions in the table follow in the same way: an element $v b$ outside $P$ has square $v \cdot M v$ (written additively, $v + Mv$), which is $0$ for every $v$ when $M = -I$, for the $3$ vectors of $E_-$ when $M = \mathrm{diag}(1, -1)$, and only for $v = 0$ when $M = I$; for $P = C_9$, $(a^k b)^2 = a^{k(1 + t)}$, which is $e$ for all $k$ when $t \equiv -1$ and only for $k = 0$ when $t \equiv 1$. A group of odd order $9$ has no involutions, so these are all of them. $\blacksquare$
+source:
+  path: lessons/groups/classification/08-orders-4p-and-p-squared-q.md
+  first: 391
+  last: 418
+cited_uses:
+- atom: grp.actions.cauchy
+  citation: '[[grp.sylow.existence]], [[grp.cosets.index-two-normal]], [[grp.actions.cauchy]], [[grp.classification.order-p-squared-q-scheme]],
+    [[grp.pgroups.order-p-squared]], [[grp.pgroups.elementary-abelian]], [[grp.foundations.commuting-coprime-orders]],
+    [[grp.classification.dihedral-from-inverting-involution]], [[grp.products.crt]], [[grp.products.internal-direct-product]],
+    [[grp.classification.split-data-determine-group]], [[grp.zoo.s3]].'
+- atom: grp.classification.dihedral-from-inverting-involution
+  citation: '[[grp.sylow.existence]], [[grp.cosets.index-two-normal]], [[grp.actions.cauchy]], [[grp.classification.order-p-squared-q-scheme]],
+    [[grp.pgroups.order-p-squared]], [[grp.pgroups.elementary-abelian]], [[grp.foundations.commuting-coprime-orders]],
+    [[grp.classification.dihedral-from-inverting-involution]], [[grp.products.crt]], [[grp.products.internal-direct-product]],
+    [[grp.classification.split-data-determine-group]], [[grp.zoo.s3]].'
+- atom: grp.classification.order-p-squared-q-scheme
+  citation: '[[grp.sylow.existence]], [[grp.cosets.index-two-normal]], [[grp.actions.cauchy]], [[grp.classification.order-p-squared-q-scheme]],
+    [[grp.pgroups.order-p-squared]], [[grp.pgroups.elementary-abelian]], [[grp.foundations.commuting-coprime-orders]],
+    [[grp.classification.dihedral-from-inverting-involution]], [[grp.products.crt]], [[grp.products.internal-direct-product]],
+    [[grp.classification.split-data-determine-group]], [[grp.zoo.s3]].'
+- atom: grp.classification.split-data-determine-group
+  citation: '[[grp.sylow.existence]], [[grp.cosets.index-two-normal]], [[grp.actions.cauchy]], [[grp.classification.order-p-squared-q-scheme]],
+    [[grp.pgroups.order-p-squared]], [[grp.pgroups.elementary-abelian]], [[grp.foundations.commuting-coprime-orders]],
+    [[grp.classification.dihedral-from-inverting-involution]], [[grp.products.crt]], [[grp.products.internal-direct-product]],
+    [[grp.classification.split-data-determine-group]], [[grp.zoo.s3]].'
+- atom: grp.cosets.index-two-normal
+  citation: '[[grp.sylow.existence]], [[grp.cosets.index-two-normal]], [[grp.actions.cauchy]], [[grp.classification.order-p-squared-q-scheme]],
+    [[grp.pgroups.order-p-squared]], [[grp.pgroups.elementary-abelian]], [[grp.foundations.commuting-coprime-orders]],
+    [[grp.classification.dihedral-from-inverting-involution]], [[grp.products.crt]], [[grp.products.internal-direct-product]],
+    [[grp.classification.split-data-determine-group]], [[grp.zoo.s3]].'
+- atom: grp.foundations.commuting-coprime-orders
+  citation: '[[grp.sylow.existence]], [[grp.cosets.index-two-normal]], [[grp.actions.cauchy]], [[grp.classification.order-p-squared-q-scheme]],
+    [[grp.pgroups.order-p-squared]], [[grp.pgroups.elementary-abelian]], [[grp.foundations.commuting-coprime-orders]],
+    [[grp.classification.dihedral-from-inverting-involution]], [[grp.products.crt]], [[grp.products.internal-direct-product]],
+    [[grp.classification.split-data-determine-group]], [[grp.zoo.s3]].'
+- atom: grp.pgroups.elementary-abelian
+  citation: '[[grp.sylow.existence]], [[grp.cosets.index-two-normal]], [[grp.actions.cauchy]], [[grp.classification.order-p-squared-q-scheme]],
+    [[grp.pgroups.order-p-squared]], [[grp.pgroups.elementary-abelian]], [[grp.foundations.commuting-coprime-orders]],
+    [[grp.classification.dihedral-from-inverting-involution]], [[grp.products.crt]], [[grp.products.internal-direct-product]],
+    [[grp.classification.split-data-determine-group]], [[grp.zoo.s3]].'
+- atom: grp.pgroups.order-p-squared
+  citation: '[[grp.sylow.existence]], [[grp.cosets.index-two-normal]], [[grp.actions.cauchy]], [[grp.classification.order-p-squared-q-scheme]],
+    [[grp.pgroups.order-p-squared]], [[grp.pgroups.elementary-abelian]], [[grp.foundations.commuting-coprime-orders]],
+    [[grp.classification.dihedral-from-inverting-involution]], [[grp.products.crt]], [[grp.products.internal-direct-product]],
+    [[grp.classification.split-data-determine-group]], [[grp.zoo.s3]].'
+- atom: grp.products.crt
+  citation: '[[grp.sylow.existence]], [[grp.cosets.index-two-normal]], [[grp.actions.cauchy]], [[grp.classification.order-p-squared-q-scheme]],
+    [[grp.pgroups.order-p-squared]], [[grp.pgroups.elementary-abelian]], [[grp.foundations.commuting-coprime-orders]],
+    [[grp.classification.dihedral-from-inverting-involution]], [[grp.products.crt]], [[grp.products.internal-direct-product]],
+    [[grp.classification.split-data-determine-group]], [[grp.zoo.s3]].'
+- atom: grp.products.internal-direct-product
+  citation: '[[grp.sylow.existence]], [[grp.cosets.index-two-normal]], [[grp.actions.cauchy]], [[grp.classification.order-p-squared-q-scheme]],
+    [[grp.pgroups.order-p-squared]], [[grp.pgroups.elementary-abelian]], [[grp.foundations.commuting-coprime-orders]],
+    [[grp.classification.dihedral-from-inverting-involution]], [[grp.products.crt]], [[grp.products.internal-direct-product]],
+    [[grp.classification.split-data-determine-group]], [[grp.zoo.s3]].'
+- atom: grp.sylow.existence
+  citation: '[[grp.sylow.existence]], [[grp.cosets.index-two-normal]], [[grp.actions.cauchy]], [[grp.classification.order-p-squared-q-scheme]],
+    [[grp.pgroups.order-p-squared]], [[grp.pgroups.elementary-abelian]], [[grp.foundations.commuting-coprime-orders]],
+    [[grp.classification.dihedral-from-inverting-involution]], [[grp.products.crt]], [[grp.products.internal-direct-product]],
+    [[grp.classification.split-data-determine-group]], [[grp.zoo.s3]].'
+- atom: grp.zoo.s3
+  citation: '[[grp.sylow.existence]], [[grp.cosets.index-two-normal]], [[grp.actions.cauchy]], [[grp.classification.order-p-squared-q-scheme]],
+    [[grp.pgroups.order-p-squared]], [[grp.pgroups.elementary-abelian]], [[grp.foundations.commuting-coprime-orders]],
+    [[grp.classification.dihedral-from-inverting-involution]], [[grp.products.crt]], [[grp.products.internal-direct-product]],
+    [[grp.classification.split-data-determine-group]], [[grp.zoo.s3]].'
+legacy_target: grp.classification.order-18
+references:
+- grp.actions.cauchy
+- grp.classification.dihedral-from-inverting-involution
+- grp.classification.order-p-squared-q-scheme
+- grp.classification.split-data-determine-group
+- grp.cosets.index-two-normal
+- grp.foundations.commuting-coprime-orders
+- grp.pgroups.elementary-abelian
+- grp.pgroups.order-p-squared
+- grp.products.crt
+- grp.products.internal-direct-product
+- grp.sylow.existence
+- grp.zoo.s3
+annotations:
+  uses_note:
+  - '[[grp.sylow.existence]], [[grp.cosets.index-two-normal]], [[grp.actions.cauchy]], [[grp.classification.order-p-squared-q-scheme]],
+    [[grp.pgroups.order-p-squared]], [[grp.pgroups.elementary-abelian]], [[grp.foundations.commuting-coprime-orders]],
+    [[grp.classification.dihedral-from-inverting-involution]], [[grp.products.crt]], [[grp.products.internal-direct-product]],
+    [[grp.classification.split-data-determine-group]], [[grp.zoo.s3]].'
+  packaging:
+  - Direct, by cases on $P$ and on the canonical form.

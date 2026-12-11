@@ -1,0 +1,17 @@
+id: grp.sylow.false-not-simple-means-normal-sylow.witness
+kind: witness
+cluster: sylow
+status: draft
+body: |-
+  $S_4$. Its normal subgroups $V$ (of order $4$) and $A_4$ show it is not simple, yet $n_2(S_4) = 3$ and $n_3(S_4) = 4$ ([[grp.sylow.eg-sylow-subgroups-of-s4]]), so neither Sylow subgroup is normal. The trivial group is a witness of order $1$, since it is not simple and no prime divides its order; among non-trivial groups, $S_4$ is a witness of least order. A non-trivial group of prime power order is its own Sylow subgroup, and that is normal. Below $24$ the only order that is neither a prime power nor forced at some prime is $12$ ([[grp.sylow.eg-unforced-orders]]), and every group of order $12$ has a normal Sylow subgroup by part 1 of [[grp.sylow.order-12]].
+
+  *Where the argument fails.* In the opening pair, order $24$ was settled by a kernel, not by a Sylow subgroup: the normal subgroup found was $V$, of order $4$, which is not a Sylow subgroup of a group of order $24$. Arguments by factorials and by intersections produce normal subgroups of orders the arithmetic does not predict.
+source:
+  path: lessons/groups/sylow/09-no-simple-below-60.md
+  first: 455
+  last: 463
+refutes: grp.sylow.false-not-simple-means-normal-sylow
+references:
+- grp.sylow.eg-sylow-subgroups-of-s4
+- grp.sylow.eg-unforced-orders
+- grp.sylow.order-12

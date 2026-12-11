@@ -1,0 +1,30 @@
+id: grp.foundations.eg-sums-in-z12-against-the-bounds
+kind: example
+cluster: foundations
+status: draft
+body: |-
+  **Example (sums in $\mathbb{Z}/12$ against the bounds).** In $\mathbb{Z}/12$ every two elements commute. For residues $a, b$ of orders $m, n$, put $L = \operatorname{lcm}(m, n)$, $d = \gcd(m, n)$ and let $c$ be the number of residues that are multiples of both $a$ and $b$, as in [[grp.foundations.order-of-commuting-product]]. The theorem says that the order of $a + b$ divides $L$ and is a multiple of $L/c$, which is a multiple of $L/d$.
+
+  | $a$ | $b$ | $m$ | $n$ | $L$ | $L/d$ | $c$ | $L/c$ | order of $a + b$ |
+  |---|---|---|---|---|---|---|---|---|
+  | $4$ | $3$ | $3$ | $4$ | $12$ | $12$ | $1$ | $12$ | $12$ |
+  | $6$ | $4$ | $2$ | $3$ | $6$ | $6$ | $1$ | $6$ | $6$ |
+  | $6$ | $3$ | $2$ | $4$ | $4$ | $2$ | $2$ | $2$ | $4$ |
+  | $2$ | $4$ | $6$ | $3$ | $6$ | $2$ | $3$ | $2$ | $2$ |
+  | $2$ | $8$ | $6$ | $3$ | $6$ | $2$ | $3$ | $2$ | $6$ |
+  | $1$ | $2$ | $12$ | $6$ | $12$ | $2$ | $6$ | $2$ | $4$ |
+  | $2$ | $2$ | $6$ | $6$ | $6$ | $1$ | $6$ | $1$ | $3$ |
+  | $2$ | $10$ | $6$ | $6$ | $6$ | $1$ | $6$ | $1$ | $1$ |
+  | $3$ | $3$ | $4$ | $4$ | $4$ | $1$ | $4$ | $1$ | $2$ |
+  | $1$ | $5$ | $12$ | $12$ | $12$ | $1$ | $12$ | $1$ | $2$ |
+
+  For instance, in the third row the multiples of $6$ are $\lbrace 0, 6 \rbrace$ and the multiples of $3$ are $\lbrace 0, 3, 6, 9 \rbrace$, so $c = 2$; in the fourth row the multiples of $2$ are the six even residues and the multiples of $4$ are $\lbrace 0, 4, 8 \rbrace$, so $c = 3$.
+
+  What the table shows. The first two rows have coprime orders, and the order of the sum is $mn$. Rows four and five have the same $m$, $n$ and $c$, and the sums have orders $2$ and $6$: the lower bound and the upper bound are both attained, so the numbers $m$, $n$, $c$ do not determine the order of the product. Row three attains the upper bound $L$ although $c \ne 1$. Row seven lies strictly between the bounds $1$ and $6$. In a cyclic group such as $\mathbb{Z}/12$ one has $c = d$ in every row, because a cyclic group has exactly one subgroup of each order dividing its order ([[grp.foundations.subgroups-of-cyclic]]), so the subgroup of order $d$ of $\langle a \rangle$ and that of $\langle b \rangle$ coincide; in other groups $c$ can be smaller than $d$ (Exercise 10).
+source:
+  path: lessons/groups/foundations/13-coprime-orders.md
+  first: 433
+  last: 452
+references:
+- grp.foundations.order-of-commuting-product
+- grp.foundations.subgroups-of-cyclic

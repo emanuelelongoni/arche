@@ -1,0 +1,37 @@
+id: grp.homs.pair-s3-and-v4
+kind: comparison
+cluster: homomorphisms
+status: draft
+body: |-
+  **Six automorphisms, for opposite reasons.**
+
+  *Case A: $S_3$.* Let $T$ be the set of the three transpositions $(1\,2)$, $(1\,3)$, $(2\,3)$; they are the elements of order $2$ in $S_3$. Conjugating a transposition by a permutation $\sigma$ relabels its entries: $\sigma (a\,b) \sigma^{-1} = (\sigma(a)\,\sigma(b))$. So each conjugation $c_\sigma$ carries $T$ to itself. Here is what each of the six conjugations does to $T$.
+
+  | $\sigma$ | $(1\,2)$ goes to | $(1\,3)$ goes to | $(2\,3)$ goes to |
+  |---|---|---|---|
+  | $e$ | $(1\,2)$ | $(1\,3)$ | $(2\,3)$ |
+  | $(1\,2)$ | $(1\,2)$ | $(2\,3)$ | $(1\,3)$ |
+  | $(1\,3)$ | $(2\,3)$ | $(1\,3)$ | $(1\,2)$ |
+  | $(2\,3)$ | $(1\,3)$ | $(1\,2)$ | $(2\,3)$ |
+  | $(1\,2\,3)$ | $(2\,3)$ | $(1\,2)$ | $(1\,3)$ |
+  | $(1\,3\,2)$ | $(1\,3)$ | $(2\,3)$ | $(1\,2)$ |
+
+  The six rows are six different permutations of $T$, so they are all six permutations of a set with three elements, and the six conjugations are six different maps. Each conjugation is an automorphism of $S_3$. There are no others: an automorphism must carry the elements of order $2$ among themselves, and the three transpositions generate $S_3$, so an automorphism is fixed by what it does to $T$, and only six things can happen to $T$.
+
+  *Case B: $V_4$.* Write $V_4 = \lbrace e, a, b, c \rbrace$, where $a$, $b$, $c$ have order $2$ and the product of any two different ones among $a, b, c$ is the third. The group is abelian, so $g x g^{-1} = x$ for all $g, x$: every conjugation is the identity map. Yet take any permutation $\pi$ of $a, b, c$ and extend it by $\pi(e) = e$. Then $\pi$ respects products: a product with $e$ as a factor is the other factor, and since $\pi(e) = e$ the same holds for the images; a product of two equal non-identity elements is $e$, and so is the product of their images; a product of two different non-identity elements is the third, and the images are two different non-identity elements whose product is the third image. So all six permutations of $a, b, c$ are automorphisms of $V_4$, and only one of them is a conjugation.
+
+  **Prompt.** Count the automorphisms in each case and say how many of them are conjugations. What in each group decides how many different conjugations it has? In both cases an automorphism is pinned down by how it permutes three particular elements; what does that say about the automorphism group itself?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  Both groups have exactly six automorphisms, and in both the automorphisms correspond one to one with the permutations of a set of three elements (the transpositions; the non-identity elements), in a way that respects composition. So in both cases the automorphism group is a copy of $S_3$.
+
+  They differ in where the automorphisms come from. In $S_3$ the six conjugations are all different, because no element other than $e$ commutes with every element; in $V_4$ they all coincide, because every element commutes with every element. Two conjugations $c_g$ and $c_h$ agree exactly when $h^{-1} g$ commutes with everything, that is when $g$ and $h$ lie in the same coset of the centre. So the number of different conjugations is the number of cosets of the centre: $6 / 1$ for $S_3$ and $4 / 4$ for $V_4$. The theorem behind this is that $G / Z(G)$ is isomorphic to the group of conjugations of $G$.
+
+  </details>
+source:
+  path: lessons/groups/homomorphisms/09-automorphisms.md
+  first: 106
+  last: 134
+references: []

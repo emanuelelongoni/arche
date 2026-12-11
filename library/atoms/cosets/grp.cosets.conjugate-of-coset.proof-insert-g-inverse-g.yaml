@@ -1,0 +1,37 @@
+id: grp.cosets.conjugate-of-coset.proof-insert-g-inverse-g
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof of the proposition on conjugates of cosets: insert $g^{-1} g$.**
+
+  *Idea.* Between $a$ and $h$ in $g a h g^{-1}$, insert $e = g^{-1} g$.
+
+  *Part 1.* An element of $g(aH)g^{-1}$ is $g a h g^{-1}$ with $h \in H$, and
+
+  $$g a h g^{-1} = g a (g^{-1} g) h g^{-1} = (g a g^{-1})(g h g^{-1}) ,$$
+
+  which lies in $(g a g^{-1})(g H g^{-1})$. Conversely every element of $(g a g^{-1})(g H g^{-1})$ is $(g a g^{-1})(g h g^{-1})$ for some $h \in H$, which is $g a h g^{-1}$ by the same line read backwards. So the two sets are equal. The right-handed identity is the same computation, $g h a g^{-1} = (g h g^{-1})(g a g^{-1})$.
+
+  *Part 2.* An element of $aH$ is $a h = (a h a^{-1}) a$, which lies in $(a H a^{-1}) a$; conversely $(a h a^{-1}) a = a h$. So $aH = (a H a^{-1}) a$. $\blacksquare$
+
+  The same proof can be packaged as an application of part 7 of [[grp.cosets.conjugation-preserves-structure]] to the set product $\lbrace a \rbrace H$; that is the same idea, since part 7 is proved by the same insertion.
+source:
+  path: lessons/groups/cosets/07-conjugation.md
+  first: 290
+  last: 307
+cited_uses:
+- atom: grp.cosets.set-product
+  citation: '[[grp.foundations.group]], [[grp.cosets.set-product]].'
+- atom: grp.foundations.group
+  citation: '[[grp.foundations.group]], [[grp.cosets.set-product]].'
+legacy_target: grp.cosets.conjugate-of-coset
+references:
+- grp.cosets.conjugation-preserves-structure
+- grp.cosets.set-product
+- grp.foundations.group
+annotations:
+  uses_note:
+  - '[[grp.foundations.group]], [[grp.cosets.set-product]].'
+  packaging:
+  - 'Direct: two inclusions, each by one computation.'

@@ -1,0 +1,28 @@
+id: x.grp.free.words-and-relations.09.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  **Answer.** Three elements: on $e, a, b$ put $aa = e$, $bb = e$, $ab = ba = a$, with $e$ the identity. Then $(aa)b = b$ but $a(ab) = e$.
+
+  *No smaller table.* With one element the only table is $ee = e$, which is associative. With two elements $e, x$, the element $x$ needs some $y$ with $xy = e$. If $y = e$ then $xy = x \ne e$; so $y = x$ and $xx = e$. The table is then forced, and it is the table of $C_2$, a group. So the least size is three, and the witness above has it; it is [[grp.free.false-identity-and-inverses-suffice]].
+source:
+  path: lessons/groups/free/01-words-and-relations.md
+  first: 720
+  last: 735
+solves: x.grp.free.words-and-relations.09
+techniques:
+- atom: tech.look-at-the-smallest-case
+  citation: '[[tech.look-at-the-smallest-case]].'
+references:
+- grp.foundations.false-latin-square-is-group
+- grp.free.false-identity-and-inverses-suffice
+- grp.free.false-latin-square-with-identity-is-a-group
+- tech.look-at-the-smallest-case
+annotations:
+  technique_note:
+  - '[[tech.look-at-the-smallest-case]].'
+  related_uses:
+  - The least size of a Latin square with identity that is not a group table is five ([[grp.free.false-latin-square-with-identity-is-a-group]]),
+    larger because a Latin square is far more constrained. Searching the smallest cases first is also
+    how [[grp.foundations.false-latin-square-is-group]] is settled.

@@ -1,0 +1,32 @@
+id: grp.foundations.units-mod-n-form-a-group.proof-bezout
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof A: an inverse is a Bézout equation.**
+
+  *Idea.* "$[u]$ is an inverse of $[a]$" and "$ua + vn = 1$ for some integer $v$" say the same thing, so invertibility is decided by the greatest common divisor.
+
+  *If $\gcd(a, n) = 1$ then $[a]$ is invertible.* By Bézout's identity there are integers $u, v$ with $ua + vn = 1$. Then $ua - 1 = -vn$ is a multiple of $n$, so $[u][a] = [ua] = [1]$. Multiplication of classes is commutative, so $[a][u] = [1]$ as well, and $[u]$ is an inverse of $[a]$.
+
+  *If $[a]$ is invertible then $\gcd(a, n) = 1$.* Suppose $[a][b] = [1]$. Then $[ab] = [1]$, so $ab - 1 = qn$ for some integer $q$. Let $d$ be a positive common divisor of $a$ and $n$. Then $d$ divides $ab$ and $qn$, hence their difference $ab - qn = 1$, so $d = 1$. So $\gcd(a, n) = 1$.
+
+  This proves statement 1. Multiplication makes $\mathbb{Z}/n$ a commutative monoid, so by [[grp.foundations.units-of-a-monoid]] its invertible elements form an abelian group under multiplication of classes, which is statement 2. For statement 3: the $n$ integers $1, 2, \dots, n$ leave the $n$ different remainders $1, 2, \dots, n-1, 0$ on division by $n$, so the classes $[1], \dots, [n]$ are the $n$ classes of $\mathbb{Z}/n$, each listed once. By statement 1 the invertible ones are those $[a]$ with $\gcd(a, n) = 1$, and there are $\varphi(n)$ of them. $\blacksquare$
+source:
+  path: lessons/groups/foundations/02-group-axioms.md
+  first: 186
+  last: 199
+cited_uses:
+- atom: grp.foundations.eg-residues-under-addition
+  citation: Bézout's identity, [[grp.foundations.eg-residues-under-addition]], [[grp.foundations.units-of-a-monoid]].
+- atom: grp.foundations.units-of-a-monoid
+  citation: Bézout's identity, [[grp.foundations.eg-residues-under-addition]], [[grp.foundations.units-of-a-monoid]].
+legacy_target: grp.foundations.units-mod-n-form-a-group
+references:
+- grp.foundations.eg-residues-under-addition
+- grp.foundations.units-of-a-monoid
+annotations:
+  uses_note:
+  - Bézout's identity, [[grp.foundations.eg-residues-under-addition]], [[grp.foundations.units-of-a-monoid]].
+  packaging:
+  - Direct, one direction at a time.

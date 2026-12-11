@@ -1,0 +1,14 @@
+id: grp.actions.eg-dodecahedron
+kind: example
+cluster: actions
+status: draft
+body: |-
+  **Example (the faces of a dodecahedron).** Take as known, from the lesson on the Platonic solids ([[grp.actions.rotation-group-orders]]), that the rotation group of a regular dodecahedron has $60$ elements, and that each of its $6$ axes through the centres of opposite faces, $10$ axes through opposite vertices and $15$ axes through the midpoints of opposite edges carries rotations of order $5$, $3$ and $2$ respectively. The non-identity rotations are $6 \times 4 = 24$ about face axes, $10 \times 2 = 20$ about vertex axes and $15$ half turns about edge axes: $1 + 24 + 20 + 15 = 60$. On the $12$ faces, a rotation fixes a face only if its axis passes through the centre of that face, and each rotation has prime order, so its cycle count is (fixed faces) $+$ (moved faces)/(order): $2 + 10/5 = 4$ for the face axes, $12/3 = 4$ for the vertex axes, $12/2 = 6$ for the edge axes. So the number of colourings of the faces in $k$ colours is
+
+  $$\tfrac{1}{60}\big(k^{12} + 15k^6 + 44k^4\big), \qquad \tfrac{1}{60}\big(4096 + 960 + 704\big) = 96 \text{ for } k = 2.$$
+source:
+  path: lessons/groups/actions/12-colourings.md
+  first: 376
+  last: 380
+references:
+- grp.actions.rotation-group-orders

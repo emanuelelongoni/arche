@@ -1,0 +1,19 @@
+id: grp.actions.union-of-conjugates
+kind: statement
+cluster: actions
+status: draft
+body: |-
+  **Theorem (the conjugates of a proper subgroup do not cover a finite group).** Let $G$ be finite and $H$ a subgroup with $H \ne G$. The union of all the conjugates of $H$ has at most $|G| - [G:H] + 1$ elements. In particular it is not all of $G$: some element of $G$ lies in no conjugate of $H$.
+
+  The hypothesis that $G$ is finite cannot be dropped ([[grp.actions.false-no-group-is-a-union-of-conjugates]]).
+source:
+  path: lessons/groups/actions/07-subgroups-and-subsets.md
+  first: 169
+  last: 173
+references:
+- grp.actions.false-no-group-is-a-union-of-conjugates
+relations:
+- relation: uses
+  target: grp.actions.number-of-conjugates
+  reason: The bound on the union counts at most [G:H] conjugates, which is statement 2 of the theorem
+    on the number of conjugates.

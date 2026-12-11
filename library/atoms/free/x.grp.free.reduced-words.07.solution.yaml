@@ -1,0 +1,25 @@
+id: x.grp.free.reduced-words.07.solution
+kind: solution
+cluster: free
+status: draft
+body: '**Answer.** If $j = i + 1$, then $y_{i+1} = y_i^{-1}$ (the first pair is an inverse pair) and $y_{i+2}
+  = y_{i+1}^{-1} = y_i$ (so is the second). So $w = p\, y\, y^{-1} y\, q$ with $y = y_i$, $p = y_1 \cdots
+  y_{i-1}$ and $q = y_{i+3} \cdots y_n$. Deleting $y\, y^{-1}$ leaves $p\, y\, q$, and deleting $y^{-1}
+  y$ leaves $p\, y\, q$. So $w_1 = w_2$, and they reach a common word in no steps.'
+source:
+  path: lessons/groups/free/03-reduced-words.md
+  first: 673
+  last: 688
+solves: x.grp.free.reduced-words.07
+techniques: []
+references:
+- grp.free.eg-sorting-system
+- grp.free.eg-systems-without-unique-forms
+- grp.free.reduced-words.proof-diamond-lemma
+annotations:
+  technique_note:
+  - None from the registry. The case is settled by writing out the three letters involved.
+  related_uses:
+  - This is the overlap case of Proof B, [[grp.free.reduced-words.proof-diamond-lemma]]; in the sorting
+    system [[grp.free.eg-sorting-system]] overlaps cannot occur at all, and in [[grp.free.eg-systems-without-unique-forms]]
+    the overlap $a\, b\, a$ is exactly where rejoining fails.

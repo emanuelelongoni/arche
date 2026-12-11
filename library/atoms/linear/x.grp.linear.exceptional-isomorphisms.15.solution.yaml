@@ -1,0 +1,58 @@
+id: x.grp.linear.exceptional-isomorphisms.15.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  (a) Take any $A_0$ with $g = A_0 Z$. Then $A_0^5 = cI$ with $c \in \mathbb{F}_4^\ast$, so $c^3 = 1$. Put $A = cA_0$: it lies in the same coset, $\det A = c^3 \det A_0 = 1$, and $A^5 = c^5 \cdot cI = c^6 I = I$. Also $A \ne I$.
+
+  Over $\mathbb{F}_4$,
+
+  $$x^5 - 1 = (x - 1)(x^2 + wx + 1)(x^2 + w^2 x + 1),$$
+
+  since $(x^2 + wx + 1)(x^2 + w^2x + 1) = x^4 + (w + w^2)x^3 + (1 + w^3 + 1)x^2 + (w + w^2)x + 1 = x^4 + x^3 + x^2 + x + 1$, by $w + w^2 = 1$, $w^3 = 1$ and $1 + 1 = 0$. Neither quadratic factor has a root in $\mathbb{F}_4$: a root $\lambda$ would satisfy $\lambda^5 = 1$ and, being in $\mathbb{F}_4^\ast$, $\lambda^3 = 1$, hence $\lambda = \lambda^6/\lambda^5 = 1$; but $1 + w + 1 = w \ne 0$ and $1 + w^2 + 1 \ne 0$.
+
+  Let $m$ be the minimal polynomial of $A$. It divides $x^5 - 1$, and it divides the characteristic polynomial $\chi$ of $A$, of degree $3$ (Cayley–Hamilton); and $m \ne x - 1$ because $A \ne I$. So $m$ is one of the two quadratics $q_\varepsilon = x^2 + \varepsilon x + 1$, or $(x - 1)q_\varepsilon$. The first is impossible: then $\chi = (x - \lambda)\,q_\varepsilon$ for some $\lambda \in \mathbb{F}_4$, so $\lambda$ would be an eigenvalue of $A$, and every eigenvalue is a root of $m$, which has no root. So $m = (x - 1)(x^2 + \varepsilon x + 1)$.
+
+  (b) If $v \in L \cap \Pi$, then $Av = v$ and $0 = (A^2 + \varepsilon A + I)v = (1 + \varepsilon + 1)v = \varepsilon v$, so $v = 0$. Next, in characteristic $2$,
+
+  $$x^2 + \varepsilon x + 1 = (x + 1)(x + 1 + \varepsilon) + \varepsilon,$$
+
+  so for every $v$: $\ \varepsilon v = (A^2 + \varepsilon A + I)v + (A + I)(A + (1 + \varepsilon) I)v$. The first term lies in $L$, because $(A - I)$ kills it by (a); the second lies in $\Pi$, because $(A^2 + \varepsilon A + I)(A + I) = 0$. So $\mathbb{F}_4^3 = L + \Pi$, and the sum is direct. $A$ maps $\Pi$ to itself and has no eigenvector in it: an eigenvalue $\lambda$ of $A$ on $\Pi$ would be a root of $q_\varepsilon$. Hence $\Pi$ has dimension neither $1$ (a line mapped to itself consists of eigenvectors) nor $0$ (then $A = I$), nor $3$ (then $L = 0$, and $m$ would be $q_\varepsilon$). So $\dim \Pi = 2$ and $\dim L = 1$.
+
+  (c) Let $h = BZ$ commute with $g$ and have $h^3 = e$. Then $BAB^{-1} = cA$ for a scalar $c \in \mathbb{F}_4^\ast$. The matrix $BAB^{-1}$ has the same eigenvalues in $\mathbb{F}_4$ as $A$, namely only $1$ (the roots of $m$ in $\mathbb{F}_4$); and $cA$ has the eigenvalue $c$, on $L$. So $c = 1$ and $B$ commutes with $A$. Therefore $B$ maps $L$ and $\Pi$ to themselves.
+
+  On $L$, $B$ is multiplication by some $\lambda \in \mathbb{F}_4^\ast$. On $\Pi$, $B$ commutes with $A_\Pi$, the restriction of $A$, which is not scalar; so $B$ restricted to $\Pi$ is $\kappa = \alpha I + \beta A_\Pi$ for some $\alpha, \beta \in \mathbb{F}_4$ ([[grp.zoo.two-by-two-normal-form]], statement 2). The set $K$ of all sixteen matrices $\alpha I + \beta A_\Pi$ is closed under addition and under multiplication (because $A_\Pi^2 = \varepsilon A_\Pi + I$), its elements commute, and each element other than $0$ is invertible: its determinant is $\alpha^2 + \varepsilon\alpha\beta + \beta^2$ (the same lemma, statement 3), which vanishes only for $\alpha = \beta = 0$, as $q_\varepsilon$ has no root; and the inverse of a matrix commuting with $A_\Pi$ commutes with $A_\Pi$, so it lies in $K$. So $K$ is a field.
+
+  Now $h^3 = e$ says $B^3 = c'I$ for a scalar $c'$. On $L$ this gives $c' = \lambda^3 = 1$. So $\kappa^3 = I$ in $K$. In a field the equation $y^3 = 1$ has at most three solutions, and $I, wI, w^2 I$ are three solutions in $K$. So $\kappa = \mu I$ with $\mu \in \mathbb{F}_4^\ast$. Then $1 = \det B = \lambda \mu^2$, so $\lambda = \mu^{-2} = \mu$, and $B = \mu I$ is scalar: $h = e$.
+
+  *Conclusion.* If $y$ had order $15$, then $g = y^3$ would have order $5$ and $h = y^5$ would have order $3$, and they would commute; but by (c), $h = e$. So there is no element of order $15$.
+source:
+  path: lessons/groups/linear/11-exceptional-isomorphisms.md
+  first: 1134
+  last: 1174
+solves: x.grp.linear.exceptional-isomorphisms.15
+techniques:
+- atom: tech.classify-matrices-by-canonical-form
+  citation: '[[tech.classify-matrices-by-canonical-form]]: the element of order $5$ is put in a block
+    form by factoring $x^5 - 1$, and its centraliser is read off the blocks. [[tech.lift-from-a-quotient]]
+    for the step from "commute modulo scalars" to "commute".'
+- atom: tech.lift-from-a-quotient
+  citation: '[[tech.classify-matrices-by-canonical-form]]: the element of order $5$ is put in a block
+    form by factoring $x^5 - 1$, and its centraliser is read off the blocks. [[tech.lift-from-a-quotient]]
+    for the step from "commute modulo scalars" to "commute".'
+references:
+- grp.linear.projective-groups-centreless
+- grp.sylow.simple-168-first-facts
+- grp.zoo.two-by-two-normal-form
+- tech.classify-matrices-by-canonical-form
+- tech.lift-from-a-quotient
+annotations:
+  technique_note:
+  - '[[tech.classify-matrices-by-canonical-form]]: the element of order $5$ is put in a block form by
+    factoring $x^5 - 1$, and its centraliser is read off the blocks. [[tech.lift-from-a-quotient]] for
+    the step from "commute modulo scalars" to "commute".'
+  related_uses:
+  - '[[grp.zoo.two-by-two-normal-form]], where the centraliser of a non-scalar $2 \times 2$ matrix is
+    found; [[grp.linear.projective-groups-centreless]], whose statement $(\ast)$ is the same passage from
+    commuting up to scalars to an honest statement; [[grp.sylow.simple-168-first-facts]], statement 3,
+    where the centraliser of an element of order $7$ excludes elements of order $14$ and $21$.'

@@ -1,0 +1,27 @@
+id: x.grp.classification.five-groups-of-order-12.09.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  False. Suppose $\mathrm{Dic}_3 = H \times K$ internally, with $H \cap K = \lbrace e \rbrace$ and $|H| \cdot |K| = 12$, both factors proper and non-trivial. A group of even order has an involution ([[grp.actions.cauchy]]), and $\mathrm{Dic}_3$ has only one, $a^3$. If $H$ and $K$ both had even order, both would contain $a^3$, against $H \cap K = \lbrace e \rbrace$. So one of them has odd order. The proper non-trivial divisors of $12$ that are odd are only $3$, so the orders are $3$ and $4$. A group of order $3$ is cyclic and a group of order $4$ is abelian ([[grp.pgroups.order-p-squared]]), and the internal direct product of two abelian subgroups is abelian ([[grp.products.internal-direct-product]]): the elements of $H$ commute with those of $K$. So $\mathrm{Dic}_3$ would be abelian, which it is not.
+
+  $\mathrm{Dic}_3$ is, however, a semidirect product: $\langle a^2 \rangle$ is normal of order $3$, $\langle b \rangle$ has order $4$, and they meet only in $e$. It is not a direct product because $b$ does not commute with $a^2$.
+source:
+  path: lessons/groups/classification/05-five-groups-of-order-12.md
+  first: 623
+  last: 637
+solves: x.grp.classification.five-groups-of-order-12.09
+techniques: []
+references:
+- grp.actions.cauchy
+- grp.classification.false-order-8-split
+- grp.pgroups.order-p-squared
+- grp.products.internal-direct-product
+annotations:
+  technique_note:
+  - None from the registry. The solution pins down the orders of the factors with the unique involution
+    and then uses that a direct product of abelian groups is abelian.
+  related_uses:
+  - The same unique-involution argument shows that no subgroup of order $4$ of $\mathrm{Dic}_3$ is $V_4$
+    (Exercise 4); and the same argument shows that $Q_8$, whose only involution lies in every subgroup
+    of order $4$, is not split by a subgroup of order $2$ ([[grp.classification.false-order-8-split]]).

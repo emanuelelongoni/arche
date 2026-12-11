@@ -1,0 +1,19 @@
+id: tech.distinguish-by-an-invariant.false-a-property-of-the-description.witness
+kind: witness
+cluster: techniques
+status: draft
+body: |-
+  In $S_4$, the subgroups $\langle (1\,2) \rangle$ and $\langle (1\,2)(3\,4) \rangle$ are both cyclic of order $2$, so they are isomorphic ([[grp.classification.order-complete-on-cyclic]]); yet the first non-identity element moves $2$ points and the second moves $4$. A sharper witness in the same group: $V = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$ and $W = \lbrace e, (1\,2), (3\,4), (1\,2)(3\,4) \rbrace$. Each has four elements and each non-identity element has order $2$, so each is isomorphic to $V_4$. But $V$ carries $1$ to each of $1, 2, 3, 4$, while $W$ carries $1$ only to $1$ and $2$; and $V$ is normal in $S_4$ while $W$ is not. No smaller symmetric group has a witness: in $S_3$ any two subgroups of the same order are conjugate.
+
+  The same mistake with a chosen subgroup: in $C_4 \times C_2$ the subgroups $N_1 = \langle (2, 0) \rangle$ and $N_2 = \langle (0, 1) \rangle$ are both of order $2$, yet $(C_4 \times C_2)/N_1 \cong C_2 \times C_2$ and $(C_4 \times C_2)/N_2 \cong C_4$. "The quotient by a subgroup of order $2$" is not an invariant of the group. No group of order less than $8$ has two normal subgroups of the same order with non-isomorphic quotients; this is checked over the list of [[grp.classification.order-up-to-7]].
+
+  *The step that breaks.* An invariant must be defined from the multiplication of the group alone. "The number of points moved" is defined from the action on $\lbrace 1, \dots, n \rbrace$, which is extra structure: an abstract isomorphism $H \to K$ need not come from a relabelling of the points, so it need not respect it. Conjugation in $S_n$ does respect it, which is why the same quantity correctly separates *conjugacy classes* ([[tech.separate-conjugates-by-an-invariant]]). In the second witness, "the quotient by $N$" depends on which $N$ is chosen; one way to obtain an invariant is to choose a subgroup that every isomorphism carries to the corresponding subgroup, such as the centre or the derived subgroup.
+source:
+  path: lessons/techniques/distinguish-by-an-invariant.md
+  first: 227
+  last: 239
+refutes: tech.distinguish-by-an-invariant.false-a-property-of-the-description
+references:
+- grp.classification.order-complete-on-cyclic
+- grp.classification.order-up-to-7
+- tech.separate-conjugates-by-an-invariant

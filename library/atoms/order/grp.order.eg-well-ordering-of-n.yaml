@@ -1,0 +1,17 @@
+id: grp.order.eg-well-ordering-of-n
+kind: example
+cluster: order
+status: draft
+body: |-
+  **Example (the well-ordering of $\mathbb{N}$ at work in groups).** Two definitions of group theory rest on the fact that every non-empty set of natural numbers has a least element.
+
+  - *The order of an element.* If some positive power of $g$ is $e$, the set $\lbrace k \ge 1 : g^k = e \rbrace$ is non-empty and so has a least element, which is the order of $g$ ([[grp.foundations.order-of-element]]).
+  - *The subgroups of $\mathbb{Z}$.* A subgroup $H \ne \lbrace 0 \rbrace$ contains a positive integer, since with $n$ it contains $-n$; the least positive element $d$ of $H$ generates $H$, because dividing any $n \in H$ by $d$ leaves a remainder in $H$ smaller than $d$, which must be $0$. Exercise 16 sets this out.
+
+  In both, the least element is used as a minimal counterexample would be: anything smaller with the property contradicts the choice.
+source:
+  path: lessons/groups/order/06-chains-and-antichains.md
+  first: 402
+  last: 409
+references:
+- grp.foundations.order-of-element

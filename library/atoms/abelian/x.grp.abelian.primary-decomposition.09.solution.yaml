@@ -1,0 +1,39 @@
+id: x.grp.abelian.primary-decomposition.09.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** (a) The integers under addition, with $n = 2$. (b) The non-zero complex numbers under multiplication, with $n = 2$. (c) For finite $A$, $A[n]$ is trivial exactly when $A^n = A$.
+
+  (a) Written additively, $A[2]$ is the set of integers $k$ with $2k = 0$, which is $\lbrace 0 \rbrace$, and $A^2$ is the set of even integers, which is not all of $\mathbb{Z}$.
+
+  (b) In the group of non-zero complex numbers, $-1 \ne 1$ and $(-1)^2 = 1$, so $A[2] \ne \lbrace 1 \rbrace$. Every non-zero complex number $r e^{i\theta}$ is the square of $\sqrt{r}\, e^{i\theta/2}$, so $A^2 = A$. (The group $\mathbb{Q}/\mathbb{Z}$, written additively, also works: $\tfrac12 + \mathbb{Z}$ has order $2$, and $x + \mathbb{Z} = 2\,(\tfrac{x}{2} + \mathbb{Z})$.)
+
+  (c) By part 3 of [[grp.abelian.power-and-torsion-subgroups]], $|A[n]| = [A : A^n]$ for finite $A$. So $A[n]$ is trivial exactly when $A^n$ has index $1$, that is, when $A^n = A$. Each of (a) and (b) asks for one of these without the other.
+
+  The example in (a) also shows that $A[n]$ and $A / A^n$ need not be isomorphic: in $\mathbb{Z}$ with $n = 2$ the first is trivial and the second has order $2$. For finite abelian groups they always have the same order, by (c), and in fact they are isomorphic, which follows from [[grp.abelian.finite-structure]].
+source:
+  path: lessons/groups/abelian/04-primary-decomposition.md
+  first: 590
+  last: 616
+solves: x.grp.abelian.primary-decomposition.09
+techniques:
+- atom: tech.study-the-nth-power-map
+  citation: '[[tech.test-against-infinite-groups]], [[tech.study-the-nth-power-map]].'
+- atom: tech.test-against-infinite-groups
+  citation: '[[tech.test-against-infinite-groups]], [[tech.study-the-nth-power-map]].'
+references:
+- grp.abelian.divisible-group
+- grp.abelian.dual-group
+- grp.abelian.finite-structure
+- grp.abelian.power-and-torsion-subgroups
+- grp.zoo.q-and-q-mod-z
+- tech.study-the-nth-power-map
+- tech.test-against-infinite-groups
+annotations:
+  technique_note:
+  - '[[tech.test-against-infinite-groups]], [[tech.study-the-nth-power-map]].'
+  related_uses:
+  - A group with $A^n = A$ for every $n \ge 1$ is divisible ([[grp.abelian.divisible-group]]); the complex
+    numbers and $\mathbb{Q}/\mathbb{Z}$ are the standard examples ([[grp.zoo.q-and-q-mod-z]]). The equality
+    in (c) is used again in [[grp.abelian.dual-group]] to compare subgroups with quotients.

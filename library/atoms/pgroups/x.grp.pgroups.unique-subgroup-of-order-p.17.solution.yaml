@@ -1,0 +1,37 @@
+id: x.grp.pgroups.unique-subgroup-of-order-p.17.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** There are $2^{n-2} + 3$ classes: two of size $1$, namely $\lbrace e \rbrace$ and $\lbrace z \rbrace$; $2^{n-2} - 1$ of size $2$, the sets $\lbrace x^a, x^{-a} \rbrace$ with $x^a \ne x^{-a}$; and two of size $2^{n-2}$, namely the $x^c y$ with $c$ even and the $x^c y$ with $c$ odd. The quotient by the derived subgroup $\langle x^2 \rangle$ is $V_4$.
+
+  Write $N = 2^{n-1}$. Recall from the proof of the theorem on generalised quaternion groups that an element outside $X$ conjugates $x^a$ to $x^{-a}$, and that $x^b (x^c y) x^{-b} = x^{c + 2b} y$.
+
+  *Classes inside $X$.* Powers of $x$ fix $x^a$ under conjugation and outside elements send it to $x^{-a}$. So the class of $x^a$ is $\lbrace x^a, x^{-a} \rbrace$. It has one element exactly when $2a \equiv 0 \pmod N$, that is for $e$ and $z$. The other $N - 2$ elements of $X$ form $(N - 2)/2 = 2^{n-2} - 1$ classes of size $2$.
+
+  *Classes outside $X$.* Conjugating $x^c y$ by $x^b$ gives $x^{c + 2b} y$. Conjugating by $y$ gives $y x^c = x^{-c} y$, and then by $x^b$ gives $x^{-c + 2b} y$. All of these have an exponent of the same parity as $c$, and $x^{c + 2b} y$ runs through all $N/2$ elements $x^{c'} y$ with $c' \equiv c \pmod 2$. So there are two classes outside $X$, each of size $N/2 = 2^{n-2}$.
+
+  *Check.* $1 + 1 + 2\,(2^{n-2} - 1) + 2 \cdot 2^{n-2} = 2^n$. For $n = 3$ this gives the five classes $\lbrace 1 \rbrace, \lbrace -1 \rbrace, \lbrace \pm i \rbrace, \lbrace \pm j \rbrace, \lbrace \pm k \rbrace$ of $Q_8$, and for $n = 4$ it gives $7$ classes.
+
+  *The quotient by the derived subgroup.* The derived subgroup is $\langle x^2 \rangle$, of index $4$ ([[grp.pgroups.two-groups-of-maximal-class-data]]; for a direct argument, $y x y^{-1} x^{-1} = x^{-2}$ is a commutator, $\langle x^2 \rangle$ is normal, and the quotient by it has order $4$, so it is abelian). In the quotient the images of $x$ and $y$ have square the identity, because $x^2$ and $y^2 = z = (x^2)^{N/4}$ lie in $\langle x^2 \rangle$; neither image is the identity, because $x \notin \langle x^2 \rangle$ and $y \notin X$; and they are different, because $y \notin X$. So the quotient has two involutions and is $V_4$.
+source:
+  path: lessons/groups/pgroups/12-unique-subgroup-of-order-p.md
+  first: 891
+  last: 914
+solves: x.grp.pgroups.unique-subgroup-of-order-p.17
+techniques:
+- atom: tech.rewrite-to-a-normal-form
+  citation: '[[tech.rewrite-to-a-normal-form]]: conjugates are computed on the forms $x^a$ and $x^c y$.'
+references:
+- grp.nilpotent.dihedral-nilpotent
+- grp.pgroups.class-number-congruence
+- grp.pgroups.two-groups-of-maximal-class-data
+- tech.rewrite-to-a-normal-form
+- x.grp.pgroups.cyclic-maximal-subgroup.17
+annotations:
+  technique_note:
+  - '[[tech.rewrite-to-a-normal-form]]: conjugates are computed on the forms $x^a$ and $x^c y$.'
+  related_uses:
+  - '[[x.grp.pgroups.cyclic-maximal-subgroup.17]], where the class numbers of the four families are found;
+    [[grp.pgroups.class-number-congruence]]; [[grp.nilpotent.dihedral-nilpotent]], since the dihedral
+    group of the same order has the same class sizes.'

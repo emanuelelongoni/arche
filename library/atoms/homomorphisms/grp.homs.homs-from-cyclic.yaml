@@ -1,0 +1,28 @@
+id: grp.homs.homs-from-cyclic
+kind: statement
+cluster: homomorphisms
+status: draft
+body: |-
+  **Theorem (homomorphisms out of a cyclic group).** Let $a$ be an element of a group, let $A = \langle a \rangle$, and let $h$ be an element of a group $H$.
+
+  1. If $a$ has infinite order, there is exactly one homomorphism $\varphi \colon A \to H$ with $\varphi(a) = h$. It is $\varphi(a^k) = h^k$ for every integer $k$.
+  2. If $a$ has finite order $n$, there is a homomorphism $\varphi \colon A \to H$ with $\varphi(a) = h$ if and only if $h^n = e$, that is, if and only if the order of $h$ divides $n$. When it exists it is unique, and $\varphi(a^k) = h^k$ for every integer $k$.
+  3. Every homomorphism $\varphi \colon A \to H$ arises in this way from exactly one $h$, namely $h = \varphi(a)$.
+
+  The hypothesis that $A$ is cyclic is what makes the single condition $h^n = e$ enough; for a group with two generators it is not (a false neighbour below).
+source:
+  path: lessons/groups/homomorphisms/03-maps-from-cyclic.md
+  first: 130
+  last: 138
+references: []
+relations:
+- relation: specialises
+  target: grp.free.von-dyck
+  reason: A cyclic group of order n is presented by one generator a and one relation a^n = e; von Dyck's
+    criterion (a choice of images extends when it satisfies the relations) then reads "a -> h extends
+    when h^n = e", which is part 2 of the theorem.
+- relation: same-idea-as
+  target: grp.homs.quotient-universal-property
+  reason: With C_n written as Z/nZ, existence of a -> h is the statement that the homomorphism k -> h^k
+    from Z factors through Z/nZ, which happens iff nZ lies in its kernel, the set of k with h^k = e, that
+    is iff h^n = e.

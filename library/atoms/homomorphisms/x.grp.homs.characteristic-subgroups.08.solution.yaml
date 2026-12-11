@@ -1,0 +1,32 @@
+id: x.grp.homs.characteristic-subgroups.08.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** A, B, D, F. Lines C and E do not belong.
+
+  Line A is [[grp.homs.n-over-c]] with $N_G(N) = G$. Line B holds because the automorphism group of a cyclic group is isomorphic to the unit group of $\mathbb{Z}/n$ or, for an infinite cyclic group, has order $2$ ([[grp.homs.aut-of-cyclic]]); both are abelian. Line D uses that $\varphi$ is a homomorphism, then line B. Line F reads off the kernel.
+
+  Line C is false: a cyclic normal subgroup need not be central ($A_3$ in $S_3$). Line E is false and unneeded: $\varphi$ need not be onto ([[grp.homs.false-n-over-c-is-aut]]).
+source:
+  path: lessons/groups/homomorphisms/11-characteristic-subgroups.md
+  first: 703
+  last: 727
+solves: x.grp.homs.characteristic-subgroups.08
+techniques:
+- atom: tech.act-on-normal-subgroup-by-automorphisms
+  citation: '[[tech.act-on-normal-subgroup-by-automorphisms]].'
+references:
+- grp.extensions.all-sylow-cyclic
+- grp.homs.aut-of-cyclic
+- grp.homs.false-n-over-c-is-aut
+- grp.homs.n-over-c
+- grp.solvable.derived-subgroup
+- tech.act-on-normal-subgroup-by-automorphisms
+annotations:
+  technique_note:
+  - '[[tech.act-on-normal-subgroup-by-automorphisms]].'
+  related_uses:
+  - The statement says that the derived subgroup centralises every cyclic normal subgroup ([[grp.solvable.derived-subgroup]]);
+    the same move, with $\operatorname{Aut}(N)$ abelian, appears in [[grp.extensions.all-sylow-cyclic]]
+    and in Exercise 12.

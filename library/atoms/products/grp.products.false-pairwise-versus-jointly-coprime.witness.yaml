@@ -1,0 +1,14 @@
+id: grp.products.false-pairwise-versus-jointly-coprime.witness
+kind: witness
+cluster: products
+status: draft
+body: |-
+  $a = b = 2$, $c = 3$: $\gcd(2, 2, 3) = 1$, but $C_2 \times C_2 \times C_3 \cong C_2 \times C_6$ (Theorem 1 on the last two factors) is not cyclic, since its elements have order dividing $\operatorname{lcm}(2, 2, 3) = 6 < 12$. It contains $C_2 \times C_2$, which is already not cyclic.
+
+  *Where the argument fails.* Lemma 3: the lcm equals the product only when every two of the numbers are coprime. A prime shared by two factors makes the lcm smaller than the product, whatever the third factor is; $\gcd(a, b, c) = 1$ only says that no prime divides all three.
+source:
+  path: lessons/groups/products/03-crt.md
+  first: 491
+  last: 499
+refutes: grp.products.false-pairwise-versus-jointly-coprime
+references: []

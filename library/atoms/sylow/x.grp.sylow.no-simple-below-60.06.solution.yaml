@@ -1,0 +1,29 @@
+id: x.grp.sylow.no-simple-below-60.06.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  **Answer.** F, A, B, C, D, E. Lines G and H do not belong.
+
+  F introduces $S$, which A uses. A defines $\varphi$, B finds its kernel inside $S$ and not equal to $G$, C uses simplicity to make $\varphi$ injective, D applies Lagrange's theorem to the image, which is isomorphic to $G$, and E cancels $m$. Line G is unjustified: nothing says $n_p = m$ (in $A_5$ with $p = 5$, $m = 12$ and $n_5 = 6$). Line H is false: $p \nmid m$ does not stop smaller factors of $m!$ from being multiples of $p$ (with $p = 3$ and $m = 4$, the factor $3$ of $4!$ is divisible by $3$). Neither is needed.
+source:
+  path: lessons/groups/sylow/09-no-simple-below-60.md
+  first: 605
+  last: 629
+solves: x.grp.sylow.no-simple-below-60.06
+techniques:
+- atom: tech.act-on-cosets
+  citation: '[[tech.act-on-cosets]], [[tech.list-the-possible-kernels]].'
+- atom: tech.list-the-possible-kernels
+  citation: '[[tech.act-on-cosets]], [[tech.list-the-possible-kernels]].'
+references:
+- grp.actions.n-factorial
+- grp.sylow.sylow-count-factorial
+- tech.act-on-cosets
+- tech.list-the-possible-kernels
+annotations:
+  technique_note:
+  - '[[tech.act-on-cosets]], [[tech.list-the-possible-kernels]].'
+  related_uses:
+  - The same chain, with $S$ replaced by a subgroup of any index, is [[grp.actions.n-factorial]]; with
+    conjugation on Sylow subgroups in place of cosets it is [[grp.sylow.sylow-count-factorial]].

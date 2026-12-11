@@ -1,0 +1,25 @@
+id: grp.abelian.primary-decomposition-unique
+kind: statement
+cluster: abelian
+status: draft
+body: |-
+  **Theorem (uniqueness of the primary decomposition).** Let $A$ be a finite abelian group, and suppose $A$ is the internal direct product of subgroups $B_1, \dots, B_k$, where $r_1, \dots, r_k$ are distinct primes, each $B_j$ is non-trivial, and $|B_j|$ is a power of $r_j$. Then $r_1, \dots, r_k$ are exactly the primes dividing $|A|$, and $B_j = A_{r_j}$ for every $j$.
+
+  The same holds for an abelian group $A$ in which every element has finite order, if $A$ is the internal direct sum of non-trivial subgroups $B_j$, every element of $B_j$ having $r_j$-power order for distinct primes $r_j$: then the $r_j$ are exactly the primes $p$ with $A_p \ne \lbrace e \rbrace$, and $B_j = A_{r_j}$.
+
+  So the primary decomposition is unique as a decomposition into subgroups, not merely up to isomorphism. This is special to grouping by primes. A decomposition of $A$ into cyclic subgroups of prime power order exists ([[grp.abelian.finite-structure]]) but need not be unique as a set of subgroups (it is unique, with non-trivial factors, when every $A_p$ is cyclic; see the next paragraph); only the list of their orders, counted with multiplicity, is determined by $A$, which is proved in [[grp.abelian.finite-structure]]. The smallest witness is [[grp.abelian.false-cyclic-decomposition-unique]].
+
+  *The cyclic case.* Suppose every $A_p$ is cyclic and $A$ is the internal direct product of non-trivial cyclic subgroups $Z_1, \dots, Z_s$, each of prime power order. For each prime $p$ that occurs, let $P_p$ be the product of the $Z_l$ of $p$-power order. Uniqueness of expressions in $A$ gives two things: $A$ is the internal direct product of the subgroups $P_p$ (an element of $A$ is uniquely a product of elements of the $Z_l$, and grouping the factors by prime writes it as a product of elements of the $P_p$; two such expressions, each expanded into elements of the $Z_l$, are expressions in the $Z_l$, so they agree), and each $P_p$ is the internal direct product of its own $Z_l$, so $|P_p|$ is the product of their orders, a power of $p$. Each $P_p$ is non-trivial, so the theorem just stated gives $P_p = A_p$. Now a non-trivial subgroup $H$ of the cyclic $p$-group $A_p$ contains an element $h$ of order $p^k$ with $k \ge 1$, hence the element $h^{p^{k-1}}$ of order $p$, hence the subgroup it generates, which is the one subgroup of order $p$ that a cyclic group has. So any two non-trivial subgroups of $A_p$ share that subgroup and do not meet only in $e$. If $P_p$ had two or more factors $Z_l$, it would be the internal direct product of one of them and the product of the rest, two non-trivial subgroups meeting only in $e$; so $P_p$ has exactly one factor, and that factor is $A_p$. The decomposition is therefore the primary decomposition itself.
+source:
+  path: lessons/groups/abelian/04-primary-decomposition.md
+  first: 146
+  last: 154
+references:
+- grp.abelian.false-cyclic-decomposition-unique
+- grp.abelian.finite-structure
+relations:
+- relation: contrasts-with
+  target: grp.abelian.finite-structure
+  reason: The primary components are determined as subgroups, while a decomposition into cyclic subgroups
+    of prime power order is determined only up to the multiset of their orders; V_4 has three different
+    such decompositions (grp.abelian.false-cyclic-decomposition-unique).

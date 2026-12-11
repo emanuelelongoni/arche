@@ -1,0 +1,34 @@
+id: x.grp.permutations.alternating-group.09.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answer.** Step 5 is wrong: $\lbrace 1, 2, 3, 4 \rbrace$ has only one point outside $\lbrace a, b, c \rbrace$, so $d$ and $e$ cannot be chosen. The conclusion is false.
+
+  Steps 2 and 3 are correct ([[grp.permutations.conjugation-relabels]]), and step 6 would be correct if $d$ and $e$ existed.
+
+  *The conclusion is false.* Take $x = (1\,2\,3)$ and $y = (1\,3\,2)$. If $\sigma x \sigma^{-1} = y$, then $(\sigma(1)\,\sigma(2)\,\sigma(3)) = (1\,3\,2)$, so $\sigma$ maps $\lbrace 1, 2, 3 \rbrace$ to itself and fixes $4$, and $(\sigma(1), \sigma(2), \sigma(3))$ is one of $(1, 3, 2)$, $(3, 2, 1)$, $(2, 1, 3)$. So $\sigma$ is $(2\,3)$, $(1\,3)$ or $(1\,2)$, all odd. No even permutation conjugates $x$ to $y$.
+
+  The argument is correct for $n \ge 5$; it is the proof of [[grp.permutations.three-cycles-conjugate-in-an]].
+source:
+  path: lessons/groups/permutations/06-alternating-group.md
+  first: 722
+  last: 750
+solves: x.grp.permutations.alternating-group.09
+techniques:
+- atom: tech.conjugate-by-relabelling
+  citation: '[[tech.conjugate-by-relabelling]]: all conjugators are found by lining up the two cycles
+    in each of the three ways.'
+references:
+- grp.permutations.class-splitting-in-an
+- grp.permutations.conjugation-relabels
+- grp.permutations.false-3-cycles-conjugate-in-every-an
+- grp.permutations.three-cycles-conjugate-in-an
+- tech.conjugate-by-relabelling
+annotations:
+  technique_note:
+  - '[[tech.conjugate-by-relabelling]]: all conjugators are found by lining up the two cycles in each
+    of the three ways.'
+  related_uses:
+  - '[[grp.permutations.false-3-cycles-conjugate-in-every-an]]; the class of $3$-cycles of $A_4$ splitting
+    into two classes of size $4$ is part of [[grp.permutations.class-splitting-in-an]].'

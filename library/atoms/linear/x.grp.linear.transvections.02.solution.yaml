@@ -1,0 +1,36 @@
+id: x.grp.linear.transvections.02.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  (a) **True.** $N = g - I$ is non-zero with $N^2 = 0$, so the image of $N$ lies in its kernel. The kernel is not all of $F^2$ (as $N \ne 0$) and the image is not $0$, so both are lines and $N$ has rank $1$. By part 1 of [[grp.linear.transvection-properties]], $g$ is a transvection.
+
+  (b) **False.** $E_{12}(1)$ and $E_{21}(1)$ are transvections, and their product has rows $(2, 1)$ and $(1, 1)$, with trace $3$. It is not $I$ (its entry $(1, 2)$ is $1$), and it is not a transvection, because a transvection of $SL_2$ has trace $2$ (Exercise 4) and $3 \ne 2$ in any field.
+
+  (c) **False.** The witness is $-I$. A single transvection has trace $2$, and $\operatorname{tr}(-I) = -2 = 1 \ne 2$ in $\mathbb{F}_3$. If $-I = t_1 t_2$ with transvections $t_1, t_2$, then $t_2 = -t_1^{-1}$; but $t_1^{-1} = I + N$ with $N^2 = 0$, so $-t_1^{-1} = -I - N$ has $(-t_1^{-1} + I)^2 = N^2 = 0$, that is, its only eigenvalue is $-1$; a transvection has $1$ as an eigenvalue (it fixes a non-zero vector), and $-1 \ne 1$. So $-I$ is not a product of at most two transvections ($I$ is the product of none). Exercise 17 shows that three suffice.
+
+  (d) **True.** $t_{u,f}^{\,k} = I + u(kf)$ ([[grp.linear.transvection-properties]], part 4), and this is not $I$ for $k \ge 1$, since $u \ne 0$ and $kf \ne 0$ in characteristic $0$.
+source:
+  path: lessons/groups/linear/04-transvections.md
+  first: 497
+  last: 524
+solves: x.grp.linear.transvections.02
+techniques:
+- atom: tech.expand-one-plus-nilpotent-binomially
+  citation: '[[tech.expand-one-plus-nilpotent-binomially]] in (d), where the power of $I + N$ with $N^2
+    = 0$ is $I + kN$. Parts (a) to (c) use none from the registry; they read off the characterisation
+    of transvections and compare traces.'
+references:
+- grp.linear.false-product-of-transvections-is-a-transvection
+- grp.linear.transvection-properties
+- tech.expand-one-plus-nilpotent-binomially
+- x.grp.linear.gl-and-sl.15
+- x.grp.linear.transvections.17
+annotations:
+  technique_note:
+  - '[[tech.expand-one-plus-nilpotent-binomially]] in (d), where the power of $I + N$ with $N^2 = 0$ is
+    $I + kN$. Parts (a) to (c) use none from the registry; they read off the characterisation of transvections
+    and compare traces.'
+  related_uses:
+  - '[[x.grp.linear.gl-and-sl.15]] for the binomial expansion; [[grp.linear.false-product-of-transvections-is-a-transvection]];
+    [[x.grp.linear.transvections.17]].'

@@ -1,0 +1,48 @@
+id: grp.cosets.modular-identity-for-permuting-subgroups.proof-products-are-joins
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof of the modular identity for permuting subgroups.**
+
+  *Idea.* When $HK = KH$ the product set is the join, so $HK \cap L$ is an intersection of two subgroups; the law says it is $H(K \cap L)$, which is therefore a subgroup, and a subgroup that is a product of two subgroups is their join.
+
+  Since $HK = KH$, the set $HK$ is a subgroup and equals $\langle H, K \rangle$ ([[grp.cosets.product-is-subgroup]]). So $HK \cap L = \langle H, K \rangle \cap L$ is an intersection of two subgroups, hence a subgroup ([[grp.foundations.intersection-of-subgroups]]). By [[grp.cosets.dedekind-law]],
+
+  $$H(K \cap L) = HK \cap L = KH \cap L = (K \cap L)H ,$$
+
+  so $H(K \cap L)$ is a subgroup and $H$ and $K \cap L$ permute. A subgroup that contains $H$ and $K \cap L$ contains every product of an element of $H$ and an element of $K \cap L$, so it contains $H(K \cap L)$; and $H(K \cap L)$ is itself a subgroup containing $H = He$ and $K \cap L = e(K \cap L)$. So $H(K \cap L)$ is the smallest such subgroup, $\langle H, K \cap L \rangle$. Putting the pieces together,
+
+  $$\langle H, K \cap L \rangle = H(K \cap L) = HK \cap L = \langle H, K \rangle \cap L . \qquad \blacksquare$$
+
+
+  Only one proof is given. The identity for joins is a statement about the lattice of subgroups, and the only route to it here goes through product sets; the hypothesis $HK = KH$ is exactly what lets a product set stand for a join.
+source:
+  path: lessons/groups/cosets/06-dedekind-law.md
+  first: 221
+  last: 238
+cited_uses:
+- atom: grp.cosets.dedekind-law
+  citation: '[[grp.cosets.dedekind-law]], [[grp.cosets.product-is-subgroup]], [[grp.foundations.intersection-of-subgroups]],
+    [[grp.foundations.join-of-subgroups]].'
+- atom: grp.cosets.product-is-subgroup
+  citation: '[[grp.cosets.dedekind-law]], [[grp.cosets.product-is-subgroup]], [[grp.foundations.intersection-of-subgroups]],
+    [[grp.foundations.join-of-subgroups]].'
+- atom: grp.foundations.intersection-of-subgroups
+  citation: '[[grp.cosets.dedekind-law]], [[grp.cosets.product-is-subgroup]], [[grp.foundations.intersection-of-subgroups]],
+    [[grp.foundations.join-of-subgroups]].'
+- atom: grp.foundations.join-of-subgroups
+  citation: '[[grp.cosets.dedekind-law]], [[grp.cosets.product-is-subgroup]], [[grp.foundations.intersection-of-subgroups]],
+    [[grp.foundations.join-of-subgroups]].'
+legacy_target: grp.cosets.modular-identity-for-permuting-subgroups
+references:
+- grp.cosets.dedekind-law
+- grp.cosets.product-is-subgroup
+- grp.foundations.intersection-of-subgroups
+- grp.foundations.join-of-subgroups
+annotations:
+  uses_note:
+  - '[[grp.cosets.dedekind-law]], [[grp.cosets.product-is-subgroup]], [[grp.foundations.intersection-of-subgroups]],
+    [[grp.foundations.join-of-subgroups]].'
+  packaging:
+  - Direct.

@@ -1,0 +1,39 @@
+id: x.grp.free.tietze.02.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  **Answer.** $4$, $9$, $5$, $7$.
+
+  By statement 3 of [[grp.free.invariants-from-presentations]] the number is $p^{3 - \operatorname{rank}(E_p)}$, where $E_p$ is the matrix of exponent sums
+
+  $$E = \begin{pmatrix} 2 & 2 & 0 \\ 0 & 3 & 3 \\ 6 & 0 & -6 \end{pmatrix}$$
+
+  read modulo $p$. Over the integers the third row is $3$ times the first minus $2$ times the second, so the rank modulo any prime is at most $2$.
+
+  - $p = 2$: the rows are $(0,0,0)$, $(0,1,1)$, $(0,0,0)$. Rank $1$, so $2^2 = 4$ homomorphisms.
+  - $p = 3$: the rows are $(2,2,0)$, $(0,0,0)$, $(0,0,0)$. Rank $1$, so $3^2 = 9$.
+  - $p = 5$ and $p = 7$: the first two rows, $(2,2,0)$ and $(0,3,3)$, are not multiples of one another modulo $p$ (the first has third entry $0$ and the second does not, and the second has first entry $0$ and the first does not). Rank $2$, so $p^1$: $5$ and $7$.
+source:
+  path: lessons/groups/free/10-tietze.md
+  first: 635
+  last: 658
+solves: x.grp.free.tietze.02
+techniques:
+- atom: tech.abelianise
+  citation: '[[tech.do-linear-algebra-over-fp]], [[tech.abelianise]].'
+- atom: tech.do-linear-algebra-over-fp
+  citation: '[[tech.do-linear-algebra-over-fp]], [[tech.abelianise]].'
+references:
+- grp.free.eg-telling-apart-by-counting
+- grp.free.invariants-from-presentations
+- grp.free.positive-deficiency-infinite
+- grp.free.rank.proof-count-homs-to-c2
+- tech.abelianise
+- tech.do-linear-algebra-over-fp
+annotations:
+  technique_note:
+  - '[[tech.do-linear-algebra-over-fp]], [[tech.abelianise]].'
+  related_uses:
+  - '[[grp.free.eg-telling-apart-by-counting]]; [[grp.free.rank.proof-count-homs-to-c2]], where the matrix
+    is empty; [[grp.free.positive-deficiency-infinite]], where the same matrix is used over $\mathbb{Q}$.'

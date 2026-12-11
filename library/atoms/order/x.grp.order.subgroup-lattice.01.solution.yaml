@@ -1,0 +1,39 @@
+id: x.grp.order.subgroup-lattice.01.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** (a) $A_4$, $12$, yes. (b) $A_4$, $6$, no. (c) $A_4$, $9$, no. (d) $V$, $4$, yes.
+
+  The number $|H||K|/|H \cap K|$ is $|HK|$ ([[grp.cosets.product-formula]]). In each case the two subgroups have coprime orders or are distinct of prime order, so $H \cap K = \lbrace e \rbrace$, and $|HK| = |H||K|$.
+
+  (a) $|VT| = 4 \cdot 3 = 12 = |A_4|$, so $VT = A_4$, a subgroup; the join contains $VT$ and lies in $A_4$, so it is $A_4 = VT$. ($V$ is normal, so this also follows from statement 4 of [[grp.order.join-of-subgroups]].)
+
+  (b) The join contains $X$ and $T$, so its order is a multiple of $2$ and of $3$, and divides $12$: it is $6$ or $12$. $A_4$ has no subgroup of order $6$ ([[grp.zoo.a4]]), so the join is $A_4$. $|XT| = 6 \ne 12$, so $XT$ is not the join, and not a subgroup.
+
+  (c) The join contains two distinct subgroups of order $3$, so it has more than $3$ elements and its order is a multiple of $3$ dividing $12$: $6$ or $12$, and $6$ is excluded, so it is $A_4$. $|TU| = 9$, which does not divide $12$, so $TU$ is not a subgroup.
+
+  (d) $X, Y \le V$ and $|XY| = 4 = |V|$, so $XY = V$; the join contains $XY$ and lies in $V$, so it is $V = XY$.
+source:
+  path: lessons/groups/order/11-subgroup-lattice.md
+  first: 601
+  last: 624
+solves: x.grp.order.subgroup-lattice.01
+techniques:
+- atom: tech.double-inclusion
+  citation: '[[tech.double-inclusion]]: in (a) and (d) the join is shown to equal the set product by showing
+    that it contains the product and lies in a subgroup of the same size.'
+references:
+- grp.cosets.product-formula
+- grp.order.join-of-subgroups
+- grp.order.pair-joins-in-v4-and-s3
+- grp.zoo.a4
+- tech.double-inclusion
+- x.grp.order.lattice.01
+annotations:
+  technique_note:
+  - '[[tech.double-inclusion]]: in (a) and (d) the join is shown to equal the set product by showing that
+    it contains the product and lies in a subgroup of the same size.'
+  related_uses:
+  - '[[grp.order.pair-joins-in-v4-and-s3]]; [[x.grp.order.lattice.01]], the same computation in $D_4$;
+    [[grp.order.join-of-subgroups]].'

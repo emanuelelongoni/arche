@@ -1,0 +1,16 @@
+id: grp.homs.false-normal-image-means-normal.witness
+kind: witness
+cluster: homomorphisms
+status: draft
+body: |-
+  The sign $S_3 \to \lbrace 1, -1 \rbrace$ and $A = T = \lbrace e, (1\,2) \rbrace$. The image $\lbrace 1, -1 \rbrace$ is normal, since the codomain is abelian; $T$ is not normal in $S_3$.
+
+  *Where the argument fails.* To pull normality back one would write $A$ as $f^{-1}(f(A))$ and use [[grp.homs.preimage-of-subgroup]]. But $f^{-1}(f(A)) = A \ker f$ by [[grp.homs.image-preimage-formulas]], which is $T A_3 = S_3$, not $T$. Exercise 10 asks whether one extra hypothesis on $A$ rescues the converse.
+source:
+  path: lessons/groups/homomorphisms/04-kernels-and-projections.md
+  first: 328
+  last: 336
+refutes: grp.homs.false-normal-image-means-normal
+references:
+- grp.homs.image-preimage-formulas
+- grp.homs.preimage-of-subgroup

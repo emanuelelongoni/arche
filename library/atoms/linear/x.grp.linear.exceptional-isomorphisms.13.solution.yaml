@@ -1,0 +1,37 @@
+id: x.grp.linear.exceptional-isomorphisms.13.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  $|PSL_2(\mathbb{F}_q)|$ is $q^3 - q$ for even $q$ and $(q^3 - q)/2$ for odd $q$. So one needs $q^3 - q = n!/2$ with $q$ even, or $q^3 - q = n!$ with $q$ odd. The function $z^3 - z$ increases with $z \ge 1$, so each equation has at most one solution, found by bracketing.
+
+  | $n$ | $n!/2$ | even $q$ with $q^3 - q = n!/2$ | odd $q$ with $q^3 - q = n!$ |
+  |---|---|---|---|
+  | $3$ | $3$ | none ($2^3 - 2 = 6$) | none ($3^3 - 3 = 24 > 6$) |
+  | $4$ | $12$ | none ($6 < 12 < 60$) | $q = 3$: $24 = 4!$ |
+  | $5$ | $60$ | $q = 4$: $64 - 4 = 60$ | $q = 5$: $120 = 5!$ |
+  | $6$ | $360$ | none ($7^3 - 7 = 336 < 360 < 504 = 8^3 - 8$) | $q = 9$: $729 - 9 = 720 = 6!$ |
+  | $7$ | $2520$ | none ($13^3 - 13 = 2184$, $14^3 - 14 = 2730$) | none ($17^3 - 17 = 4896$, $18^3 - 18 = 5814$, and $7! = 5040$) |
+  | $8$ | $20160$ | none ($27^3 - 27 = 19656$, $28^3 - 28 = 21924$) | none ($34^3 - 34 = 39270$, $35^3 - 35 = 42840$, and $8! = 40320$) |
+  | $9$ | $181440$ | none ($175560$ for $56$, $185136$ for $57$) | none ($357840$ for $71$, $373176$ for $72$, and $9! = 362880$) |
+  | $10$ | $1814400$ | none | none: $q^3 - q \le 999900$ for $q \le 100$ |
+
+  So the pairs are $(3, 4)$, $(4, 5)$, $(5, 5)$ and $(9, 6)$: exactly the cases in which $PSL_2(\mathbb{F}_q) \cong A_n$ ([[grp.linear.exceptional-isomorphisms]]). In this range an equality of orders between $PSL_2(\mathbb{F}_q)$ and $A_n$ always comes from an isomorphism. Note that $(2, 3)$ is not a pair: $PSL_2(\mathbb{F}_2)$ has order $6$ and is $S_3$, not $A_3$.
+source:
+  path: lessons/groups/linear/11-exceptional-isomorphisms.md
+  first: 1081
+  last: 1106
+solves: x.grp.linear.exceptional-isomorphisms.13
+techniques: []
+references:
+- grp.linear.exceptional-isomorphisms
+- grp.linear.orders-of-simple-psl
+- grp.linear.same-order-not-isomorphic
+- x.grp.linear.psl-simple.01
+annotations:
+  technique_note:
+  - None from the registry. The solution brackets the root of an increasing function between consecutive
+    integers.
+  related_uses:
+  - '[[grp.linear.orders-of-simple-psl]]; [[x.grp.linear.psl-simple.01]]; the equality $|PSL_3(\mathbb{F}_4)|
+    = |A_8|$, which is outside this exercise and does not come from an isomorphism ([[grp.linear.same-order-not-isomorphic]]).'

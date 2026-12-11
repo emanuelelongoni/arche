@@ -1,0 +1,15 @@
+id: grp.free.false-schreier-transversal-has-shortest-representatives.witness
+kind: witness
+cluster: free
+status: draft
+body: |-
+  The kernel $K$ of $F(a, b) \to C_3$, $a, b \mapsto 1$, with $T = \lbrace \epsilon, a, a^2 \rbrace$ ([[grp.free.eg-kernel-onto-c3]]). $T$ is closed under prefixes. The coset of $a^2$ is the set of words with exponent sum congruent to $2$ modulo $3$, and it contains $b^{-1}$ and $a^{-1}$, of length $1$.
+
+  *The exact step that fails.* Closure under prefixes says that the route from $\epsilon$ to each member stays inside $T$; it does not say that the route is a shortest route to that coset. In the coset graph this is the difference between a spanning tree and a spanning tree found by breadth-first search. The least-word transversal for the order $a < a^{-1} < b < b^{-1}$ is $\lbrace \epsilon, a, a^{-1} \rbrace$.
+source:
+  path: lessons/groups/free/13-nielsen-schreier.md
+  first: 624
+  last: 632
+refutes: grp.free.false-schreier-transversal-has-shortest-representatives
+references:
+- grp.free.eg-kernel-onto-c3

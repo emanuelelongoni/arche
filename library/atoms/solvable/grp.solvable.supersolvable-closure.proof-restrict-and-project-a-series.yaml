@@ -1,0 +1,77 @@
+id: grp.solvable.supersolvable-closure.proof-restrict-and-project-a-series
+kind: proof
+cluster: solvable
+status: draft
+body: |-
+  **Proof of the closure theorem.**
+
+  *Idea.* Intersect the series with a subgroup, push it forward along a homomorphism, place two series one above the other, or lift one: in each case the new terms are still normal in the whole group, and the new factors are subgroups or quotients of cyclic groups.
+
+  Let $G = G_0 \ge \dots \ge G_n = 1$ be a normal series of $G$ with cyclic factors.
+
+  *Part 1.* Let $H \le G$ and $H_i = H \cap G_i$. For $h \in H$, $hH_ih^{-1} = hHh^{-1} \cap hG_ih^{-1} = H \cap G_i = H_i$, so $H_i$ is normal in $H$. The map $H_i \to G_i/G_{i+1}$, $x \mapsto xG_{i+1}$, is a homomorphism with kernel $H_i \cap G_{i+1} = H \cap G_{i+1} = H_{i+1}$, so $H_i/H_{i+1}$ is isomorphic to a subgroup of $G_i/G_{i+1}$ ([[grp.homs.first-isomorphism]]), and is cyclic ([[grp.foundations.subgroups-of-cyclic]]). Since $H_0 = H$ and $H_n = 1$, $H$ is supersolvable.
+
+  *Part 2.* Let $f : G \to K$ be a homomorphism. For $g \in G$, $f(g) f(G_i) f(g)^{-1} = f(gG_ig^{-1}) = f(G_i)$, so $f(G_i)$ is normal in $f(G)$. The map $G_i \to f(G_i)/f(G_{i+1})$, $x \mapsto f(x) f(G_{i+1})$, is a surjective homomorphism whose kernel contains $G_{i+1}$; so $f(G_i)/f(G_{i+1})$ is a quotient of $G_i/G_{i+1}$ ([[grp.homs.quotient-universal-property]]), and a quotient of a cyclic group is cyclic. Since $f(G_0) = f(G)$ and $f(G_n) = 1$, $f(G)$ is supersolvable. For a quotient $G/N$, take $f$ to be the quotient map.
+
+  *Part 3.* By induction on $m$ it is enough to take two factors, $G$ and $H$, with $H = H_0 \ge \dots \ge H_k = 1$ a normal series of $H$ with cyclic factors ([[grp.products.direct-product]]). In $G \times H$ consider
+
+  $$G \times H = G_0 \times H \ge G_1 \times H \ge \dots \ge G_n \times H = 1 \times H_0 \ge 1 \times H_1 \ge \dots \ge 1 \times H_k = 1 .$$
+
+  Conjugation in $G \times H$ acts in each coordinate separately, so every term is normal. The map $G_i \times H \to G_i/G_{i+1}$, $(x, y) \mapsto xG_{i+1}$, is a surjective homomorphism with kernel $G_{i+1} \times H$, so $(G_i \times H)/(G_{i+1} \times H) \cong G_i/G_{i+1}$; in the same way $(1 \times H_j)/(1 \times H_{j+1}) \cong H_j/H_{j+1}$. All factors are cyclic.
+
+  *Part 4.* Let $N$ be a cyclic normal subgroup with $G/N$ supersolvable. By the correspondence theorem ([[grp.homs.correspondence]]) a normal series of $G/N$ with cyclic factors has the form $G/N = X_0/N \ge X_1/N \ge \dots \ge X_m/N = N/N$ with every $X_i$ normal in $G$ and $N \le X_i$. By the third isomorphism theorem ([[grp.homs.third-isomorphism]]) $X_i/X_{i+1} \cong (X_i/N)/(X_{i+1}/N)$, which is cyclic. Append the step from $N$ to $1$: the series $G = X_0 \ge \dots \ge X_m = N \ge 1$ consists of normal subgroups of $G$, and its last factor $N$ is cyclic.
+
+  *Part 5.* A cyclic group is abelian, so a normal series with cyclic factors is a normal series with abelian factors, which is formulation (b$'$) of [[grp.solvable.solvable-equivalent-definitions]]. $\blacksquare$
+
+
+  For finite groups part 2 has a second proof, through chief factors. A chief series of $G/N$ lifts to a chain of normal subgroups of $G$ from $G$ down to $N$ that no normal subgroup of $G$ refines; continued below $N$ by the terms below $N$ of a chief series of $G$ through $N$ ([[grp.series.chief-series-exists]]), it is a chief series of $G$. So every chief factor of $G/N$ is isomorphic to a chief factor of $G$, and has prime order when $G$ is supersolvable. This uses finiteness and the theorem on chief factors; the proof above uses neither. Part 1 has no such second proof: the chief factors of a subgroup are not chief factors of the group.
+source:
+  path: lessons/groups/solvable/09-supersolvable-groups.md
+  first: 284
+  last: 309
+cited_uses:
+- atom: grp.foundations.subgroups-of-cyclic
+  citation: '[[grp.homs.first-isomorphism]], [[grp.homs.quotient-universal-property]], [[grp.homs.third-isomorphism]],
+    [[grp.homs.correspondence]], [[grp.foundations.subgroups-of-cyclic]], [[grp.products.direct-product]],
+    [[grp.solvable.solvable-equivalent-definitions]].'
+- atom: grp.homs.correspondence
+  citation: '[[grp.homs.first-isomorphism]], [[grp.homs.quotient-universal-property]], [[grp.homs.third-isomorphism]],
+    [[grp.homs.correspondence]], [[grp.foundations.subgroups-of-cyclic]], [[grp.products.direct-product]],
+    [[grp.solvable.solvable-equivalent-definitions]].'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.homs.first-isomorphism]], [[grp.homs.quotient-universal-property]], [[grp.homs.third-isomorphism]],
+    [[grp.homs.correspondence]], [[grp.foundations.subgroups-of-cyclic]], [[grp.products.direct-product]],
+    [[grp.solvable.solvable-equivalent-definitions]].'
+- atom: grp.homs.quotient-universal-property
+  citation: '[[grp.homs.first-isomorphism]], [[grp.homs.quotient-universal-property]], [[grp.homs.third-isomorphism]],
+    [[grp.homs.correspondence]], [[grp.foundations.subgroups-of-cyclic]], [[grp.products.direct-product]],
+    [[grp.solvable.solvable-equivalent-definitions]].'
+- atom: grp.homs.third-isomorphism
+  citation: '[[grp.homs.first-isomorphism]], [[grp.homs.quotient-universal-property]], [[grp.homs.third-isomorphism]],
+    [[grp.homs.correspondence]], [[grp.foundations.subgroups-of-cyclic]], [[grp.products.direct-product]],
+    [[grp.solvable.solvable-equivalent-definitions]].'
+- atom: grp.products.direct-product
+  citation: '[[grp.homs.first-isomorphism]], [[grp.homs.quotient-universal-property]], [[grp.homs.third-isomorphism]],
+    [[grp.homs.correspondence]], [[grp.foundations.subgroups-of-cyclic]], [[grp.products.direct-product]],
+    [[grp.solvable.solvable-equivalent-definitions]].'
+- atom: grp.solvable.solvable-equivalent-definitions
+  citation: '[[grp.homs.first-isomorphism]], [[grp.homs.quotient-universal-property]], [[grp.homs.third-isomorphism]],
+    [[grp.homs.correspondence]], [[grp.foundations.subgroups-of-cyclic]], [[grp.products.direct-product]],
+    [[grp.solvable.solvable-equivalent-definitions]].'
+legacy_target: grp.solvable.supersolvable-closure
+references:
+- grp.foundations.subgroups-of-cyclic
+- grp.homs.correspondence
+- grp.homs.first-isomorphism
+- grp.homs.quotient-universal-property
+- grp.homs.third-isomorphism
+- grp.products.direct-product
+- grp.series.chief-series-exists
+- grp.solvable.solvable-equivalent-definitions
+annotations:
+  uses_note:
+  - '[[grp.homs.first-isomorphism]], [[grp.homs.quotient-universal-property]], [[grp.homs.third-isomorphism]],
+    [[grp.homs.correspondence]], [[grp.foundations.subgroups-of-cyclic]], [[grp.products.direct-product]],
+    [[grp.solvable.solvable-equivalent-definitions]].'
+  packaging:
+  - Direct, part by part; part 3 by induction on the number of factors.

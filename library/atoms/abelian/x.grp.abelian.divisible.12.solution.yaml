@@ -1,0 +1,30 @@
+id: x.grp.abelian.divisible.12.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  *(i) implies (ii).* $j(G)$ is isomorphic to $G$, so it is a divisible subgroup of $A$, and a divisible subgroup is a direct summand ([[grp.abelian.divisible-subgroup-is-summand]]).
+
+  *(ii) implies (i).* By [[grp.abelian.embeds-in-divisible]] there are a divisible group $E$ and an injective homomorphism $j : G \to E$. By (ii), $E = j(G) \oplus C$ for some subgroup $C$. The projection of $E$ onto $j(G)$ is a surjective homomorphism, so $j(G)$ is divisible, by part 1 of [[grp.abelian.divisible-closure]]. And $G \cong j(G)$. So $G$ is divisible. $\blacksquare$
+
+  Proof A of the embedding theorem uses no choice, so (ii) implies (i) without Zorn's lemma; (i) implies (ii) uses it.
+source:
+  path: lessons/groups/abelian/11-divisible.md
+  first: 960
+  last: 980
+solves: x.grp.abelian.divisible.12
+techniques: []
+references:
+- grp.abelian.divisible-and-reduced-parts
+- grp.abelian.divisible-closure
+- grp.abelian.divisible-subgroup-is-summand
+- grp.abelian.embeds-in-divisible
+- grp.abelian.surjection-onto-free-splits
+annotations:
+  technique_note:
+  - 'None from the registry: the solution puts two theorems of the lesson together. The idea of testing
+    a property of $G$ by placing $G$ inside a well-chosen larger group has no entry in the registry.'
+  related_uses:
+  - 'The mirror statement for free abelian groups is [[grp.abelian.surjection-onto-free-splits]]: a free
+    abelian group splits off whenever it is a quotient, as a divisible group does whenever it is a subgroup.
+    Summands of divisible groups being divisible is also what makes $dG$ behave well in [[grp.abelian.divisible-and-reduced-parts]].'

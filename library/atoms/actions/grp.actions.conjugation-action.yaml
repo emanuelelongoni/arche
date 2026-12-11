@@ -1,0 +1,32 @@
+id: grp.actions.conjugation-action
+kind: definition
+cluster: actions
+status: draft
+body: |-
+  **Definition and proposition (the conjugation action).** For $g, x \in G$ put
+
+  $$g \cdot x = g x g^{-1} .$$
+
+  This is an action of $G$ on the set $G$, called the *conjugation action*. For it:
+
+  1. the orbit of $x$ is $\lbrace g x g^{-1} : g \in G \rbrace$, the *conjugacy class* of $x$ ([[grp.actions.conjugacy-class]]);
+  2. the stabiliser of $x$ is the centraliser $C_G(x)$;
+  3. $x$ is a fixed point exactly when $x \in Z(G)$, so the set of fixed points is $Z(G)$;
+  4. the kernel of the action, the set of $g \in G$ with $g \cdot x = x$ for every $x \in G$, is also $Z(G)$. So the action is faithful exactly when $Z(G) = \lbrace e \rbrace$.
+
+  In items 2 and 3 the element $x$ is a point of the set; in item 4 the element $g$ is a member of the acting group. Items 3 and 4 name the same subset of $G$, in its two parts.
+
+  *Remark.* Each map $x \mapsto g x g^{-1}$ is an automorphism of $G$, an *inner automorphism* ([[grp.homs.inner-automorphisms]]). The homomorphism $G \to \mathrm{Sym}(G)$ sending $g$ to this map has kernel $Z(G)$ by item 4, so by [[grp.homs.first-isomorphism]] the inner automorphisms form a group isomorphic to $G / Z(G)$.
+source:
+  path: lessons/groups/actions/06-class-equation.md
+  first: 144
+  last: 159
+references:
+- grp.actions.conjugacy-class
+- grp.homs.first-isomorphism
+- grp.homs.inner-automorphisms
+relations:
+- relation: illuminates
+  target: grp.homs.inner-automorphisms
+  reason: The permutation representation of the conjugation action has kernel Z(G) and image the inner
+    automorphisms, so the first isomorphism theorem gives Inn(G) isomorphic to G/Z(G).

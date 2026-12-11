@@ -1,0 +1,43 @@
+id: x.grp.order.lattice.13.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  The idea is to split $A$ into a part $X$ on which $f$ is used and the rest, on which $g^{-1}$ is used. For the pieces to fit, the rest $A \setminus X$ must be exactly the image under $g$ of the part of $B$ that $f(X)$ misses. That condition says $X$ is a fixed point of a map on subsets.
+
+  For $X \subseteq A$ let
+
+  $$\Phi(X) = A \setminus g(B \setminus f(X)) .$$
+
+  *$\Phi$ is order-preserving on $\mathcal{P}(A)$.* If $X \subseteq Y$ then $f(X) \subseteq f(Y)$, so $B \setminus f(X) \supseteq B \setminus f(Y)$, so $g(B \setminus f(X)) \supseteq g(B \setminus f(Y))$, and taking complements in $A$ reverses the inclusion once more: $\Phi(X) \subseteq \Phi(Y)$.
+
+  $\mathcal{P}(A)$ is a complete lattice ([[grp.order.eg-power-set-lattice]]), so by [[grp.order.knaster-tarski]] $\Phi$ has a fixed point $X$:
+
+  $$X = A \setminus g(B \setminus f(X)), \qquad \text{that is,} \qquad A \setminus X = g(B \setminus f(X)) .$$
+
+  Write $Y = B \setminus f(X)$. Because $g$ is injective, $g$ restricted to $Y$ is a bijection from $Y$ onto $g(Y) = A \setminus X$; let $k \colon A \setminus X \to Y$ be its inverse. Define $h \colon A \to B$ by $h(a) = f(a)$ for $a \in X$ and $h(a) = k(a)$ for $a \in A \setminus X$.
+
+  *$h$ is injective.* On $X$ it is $f$, which is injective; on $A \setminus X$ it is $k$, a bijection onto $Y$, so injective. An element of $X$ and an element of $A \setminus X$ have images in $f(X)$ and in $Y = B \setminus f(X)$, which are disjoint, so their images differ.
+
+  *$h$ is surjective.* $h(X) = f(X)$ and $h(A \setminus X) = k(A \setminus X) = Y = B \setminus f(X)$. Together these are all of $B$.
+
+  So $h$ is a bijection. The construction makes no choices: the fixed point is given by the theorem, for instance as the least one, $\bigcap \lbrace X : \Phi(X) \subseteq X \rbrace$. $\blacksquare$
+source:
+  path: lessons/groups/order/09-lattice.md
+  first: 830
+  last: 861
+solves: x.grp.order.lattice.13
+techniques: []
+references:
+- grp.order.eg-power-set-lattice
+- grp.order.knaster-tarski
+- x.grp.order.lattice.11
+- x.grp.order.lattice.12
+annotations:
+  technique_note:
+  - None from the registry. The move is to recast the object wanted (here the set $X$) as a fixed point
+    of an order-preserving map on a complete lattice and let the fixed-point theorem produce it; it is
+    not yet in the registry (see Techniques in this lesson).
+  related_uses:
+  - '[[grp.order.knaster-tarski]]; [[x.grp.order.lattice.11]] and [[x.grp.order.lattice.12]], where the
+    fixed points are computed instead of produced.'

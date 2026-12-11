@@ -1,0 +1,25 @@
+id: grp.cosets.index-of-intersection
+kind: statement
+cluster: cosets
+status: draft
+body: |-
+  **Theorem (the index of $H \cap K$ in $H$).** The rule $h(H \cap K) \mapsto hK$, for $h \in H$, is a well-defined injective map from $H/(H \cap K)$ to $G/K$. Its image is the set of left cosets of $K$ contained in the product set $HK$. Consequently:
+
+  1. $[H : H \cap K] \le [G : K]$, in the sense that there is an injection from the first set of cosets into the second. No finiteness is needed.
+  2. If $[G:K]$ is finite, then $[H : H \cap K]$ is finite, and $[H : H \cap K] = [G:K]$ if and only if $HK = G$.
+source:
+  path: lessons/groups/cosets/05-poincare.md
+  first: 123
+  last: 128
+references: []
+relations:
+- relation: same-idea-as
+  target: grp.cosets.product-formula
+  reason: Both rest on the map h(H ∩ K) -> hK from cosets in H to cosets of K; Proof B here shows it is
+    a bijection onto the cosets inside HK, and the Poincaré lesson reads the same injection into all cosets
+    of K as an inequality.
+- relation: same-idea-as
+  target: grp.cosets.product-formula
+  reason: Both rest on the rule h(H ∩ K) ↦ hK, which matches the left cosets of H ∩ K in H with the left
+    cosets of K inside the product set HK; the product formula counts elements with it, this lesson counts
+    cosets.

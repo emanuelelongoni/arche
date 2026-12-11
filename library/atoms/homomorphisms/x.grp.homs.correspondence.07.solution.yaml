@@ -1,0 +1,30 @@
+id: x.grp.homs.correspondence.07.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** Step 3: *If $x, y \in U$, then $xN, yN \in \mathcal{S}$ by step 1, so $(xy)N = (xN)(yN) \in \mathcal{S}$, because the product of cosets is computed on representatives and $\mathcal{S}$ is closed under products; by step 1, $xy \in U$.*
+
+  The identity $(xN)(yN) = (xy)N$ is the definition of the product in $G/N$, which is well defined because $N$ is normal ([[grp.cosets.quotient-group]]).
+
+  Step 3 is where the hypothesis that $\mathcal{S}$ is a subgroup does its work. A union of cosets of $N$ that contains $N$ need not be a subgroup ([[grp.homs.false-union-of-cosets-is-subgroup]]): in that witness, $4\mathbb{Z} \cup (1 + 4\mathbb{Z})$ in $\mathbb{Z}$, the set of cosets $\lbrace \bar 0, \bar 1 \rbrace$ is not closed under addition, and step 3 fails at $x = y = 1$.
+source:
+  path: lessons/groups/homomorphisms/07-correspondence.md
+  first: 643
+  last: 666
+solves: x.grp.homs.correspondence.07
+techniques:
+- atom: tech.lift-from-a-quotient
+  citation: '[[tech.lift-from-a-quotient]]: the set $U$ is the full preimage of $\mathcal{S}$.'
+references:
+- grp.cosets.quotient-group
+- grp.homs.false-union-of-cosets-is-subgroup
+- grp.homs.preimage-of-subgroup
+- lesson.grp.homs.kernels-and-projections
+- tech.lift-from-a-quotient
+annotations:
+  technique_note:
+  - '[[tech.lift-from-a-quotient]]: the set $U$ is the full preimage of $\mathcal{S}$.'
+  related_uses:
+  - Exercise 6 is the same proof with the one-step test and with $U/N = \mathcal{S}$ added; [[lesson.grp.homs.kernels-and-projections]],
+    Exercise 13, gets the same conclusion from [[grp.homs.preimage-of-subgroup]].

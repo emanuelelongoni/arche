@@ -1,0 +1,17 @@
+id: grp.actions.eg-symmetric-group-moments
+kind: example
+cluster: actions
+status: draft
+body: |-
+  **Example (the fixed points of a random permutation).** Let $n \ge 2$ and let $S_n$ act on the set with elements $1, \dots, n$. The action is transitive, and it is transitive on ordered pairs of distinct points: given $(i, j)$ and $(k, l)$ with $i \ne j$ and $k \ne l$, any permutation sending $i \mapsto k$ and $j \mapsto l$ and the remaining $n - 2$ points bijectively onto the remaining $n - 2$ points sends one pair to the other. By [[grp.actions.orbit-counting]], and by parts 1 and 3 of [[grp.actions.orbits-on-pairs]] (part 3 gives $2$ orbits on ordered pairs, part 1 turns that number into the average of $f(g)^2$),
+
+  $$\frac{1}{n!} \sum_{g \in S_n} f(g) = 1, \qquad \frac{1}{n!} \sum_{g \in S_n} f(g)^2 = 2 .$$
+
+  So the number of fixed points of a permutation chosen uniformly at random has mean $1$ and variance $2 - 1^2 = 1$, whatever $n \ge 2$ is. The previous example shows both sums for $n = 4$. Exercise 12 continues with higher powers.
+source:
+  path: lessons/groups/actions/10-orbit-counting.md
+  first: 364
+  last: 370
+references:
+- grp.actions.orbit-counting
+- grp.actions.orbits-on-pairs

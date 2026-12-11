@@ -1,0 +1,41 @@
+id: x.grp.products.internal-direct-product.01.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) True. (d) False. (e) False. (f) True. (g) False.
+
+  (a) $H$ has order $3$ and $K$ order $4$; the group is abelian, so both are normal, and the orders are coprime with product $12$. True by [[grp.products.coprime-normal-subgroups]].
+
+  (b) $H = \lbrace e, c^2, \dots, c^{10} \rbrace$ has order $6$ and $K = \lbrace e, c^3, c^6, c^9 \rbrace$ order $4$; both contain $c^6$. False: $H \cap K = \langle c^6 \rangle$.
+
+  (c) $K = \lbrace e, r^2, r^4, rs, r^3 s, r^5 s \rbrace$. These six elements lie in $K$: the products $r^{2i} \cdot rs = r^{2i+1} s$ give the three reflections $r^a s$ with $a$ odd. They are closed under products: $r^{2i} r^{2j}$ is an even rotation; $r^{2i} (r^b s) = r^{2i+b} s$ and $(r^b s) r^{2i} = r^{b - 2i} s$ are reflections $r^a s$ with $a$ odd when $b$ is odd; and $(r^a s)(r^b s) = r^{a-b}$, an even rotation when $a$ and $b$ are odd. A finite non-empty subset closed under products is a subgroup, so $|K| = 6$, index $2$, normal. $H = \lbrace e, r^3 \rbrace$ is central ($r^3$ commutes with $r$ and with $s$), so normal. $r^3 \notin K$, and $2 \cdot 6 = 12$. True.
+
+  (d) $K = \lbrace e, s \rbrace$ is not normal: $r s r^{-1} = r^2 s \notin K$. False. (Here $HK = D_4$ and $H \cap K = \lbrace e \rbrace$, so $D_4$ is a semidirect product of $H$ by $K$.)
+
+  (e) $H \cap K = \lbrace \pm 1 \rbrace$. False.
+
+  (f) These are the coordinate subgroups of the external product. True by [[grp.products.internal-direct-product]], part 2.
+
+  (g) $H$ has index $2$, so it is normal, and $((1\,2), a) \notin H$, so $H \cap K$ is trivial and $HK = G$ by counting. But $K$ is not normal: conjugating $((1\,2), a)$ by $((1\,3), e)$ gives $((1\,3)(1\,2)(1\,3), a) = ((2\,3), a) \notin K$. False.
+source:
+  path: lessons/groups/products/02-internal-direct-product.md
+  first: 496
+  last: 531
+solves: x.grp.products.internal-direct-product.01
+techniques:
+- atom: tech.recognise-a-product-from-inside
+  citation: '[[tech.recognise-a-product-from-inside]].'
+references:
+- grp.classification.order-up-to-15
+- grp.products.coprime-normal-subgroups
+- grp.products.internal-direct-product
+- grp.products.internal-semidirect-product
+- tech.recognise-a-product-from-inside
+annotations:
+  technique_note:
+  - '[[tech.recognise-a-product-from-inside]].'
+  related_uses:
+  - The same three tests (both normal, product all of $G$, trivial intersection) decide semidirect products
+    when only one subgroup is required to be normal ([[grp.products.internal-semidirect-product]]), and
+    they are run on every group of small order in [[grp.classification.order-up-to-15]].

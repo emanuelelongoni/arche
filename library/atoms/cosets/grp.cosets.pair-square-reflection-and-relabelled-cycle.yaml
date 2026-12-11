@@ -1,0 +1,48 @@
+id: grp.cosets.pair-square-reflection-and-relabelled-cycle
+kind: comparison
+cluster: cosets
+status: draft
+body: |-
+  **A reflection seen from a turned square, and a cycle with its labels changed.**
+
+  *Case 1: a reflection of the square, conjugated by a rotation.* Label the corners of a square $1, 2, 3, 4$ anticlockwise. Let $r = (1\,2\,3\,4)$ be the quarter turn anticlockwise and $s = (2\,4)$ the reflection in the diagonal through corners $1$ and $3$. Compute $r s r^{-1}$ point by point, applying $r^{-1}$ first, then $s$, then $r$:
+
+  | Corner $i$ | $r^{-1}(i)$ | $s(r^{-1}(i))$ | $r s r^{-1}(i)$ |
+  |---|---|---|---|
+  | $1$ | $4$ | $2$ | $3$ |
+  | $2$ | $1$ | $1$ | $2$ |
+  | $3$ | $2$ | $4$ | $1$ |
+  | $4$ | $3$ | $3$ | $4$ |
+
+  So $r s r^{-1} = (1\,3)$: the reflection in the other diagonal, the one through corners $2$ and $4$. The quarter turn $r$ carries the axis of $s$ (through $1$ and $3$) to the line through $r(1) = 2$ and $r(3) = 4$. The half turn $r^2 = (1\,3)(2\,4)$ carries the axis of $s$ to itself, and indeed $r^2 s r^{-2} = (2\,4) = s$.
+
+  *Case 2: a 3-cycle in $S_4$, conjugated by a permutation.* Let $c = (1\,2\,3)$ and $\sigma = (1\,2\,4)$, so $\sigma(1) = 2$, $\sigma(2) = 4$, $\sigma(3) = 3$, $\sigma(4) = 1$. Compute $\sigma c \sigma^{-1}$ at the points $\sigma(1), \sigma(2), \sigma(3), \sigma(4)$:
+
+  | Point $\sigma(i)$ | $\sigma^{-1}$ of it | $c$ of that | $\sigma c \sigma^{-1}(\sigma(i))$ |
+  |---|---|---|---|
+  | $\sigma(1) = 2$ | $1$ | $2$ | $4 = \sigma(2)$ |
+  | $\sigma(2) = 4$ | $2$ | $3$ | $3 = \sigma(3)$ |
+  | $\sigma(3) = 3$ | $3$ | $1$ | $2 = \sigma(1)$ |
+  | $\sigma(4) = 1$ | $4$ | $4$ | $1 = \sigma(4)$ |
+
+  So $\sigma c \sigma^{-1} = (2\,4\,3)$, which is $(\sigma(1)\ \sigma(2)\ \sigma(3))$: the cycle $c$ with each entry renamed by $\sigma$.
+
+  **Prompt.** In Case 1, how is the axis of $r s r^{-1}$ obtained from the axis of $s$? In Case 2, how is $\sigma c \sigma^{-1}$ obtained from $c$? State one rule that covers both, in terms of what $g x g^{-1}$ does to the point $g(i)$.
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  In both, $g x g^{-1}$ does at the point $g(i)$ what $x$ does at the point $i$, carried along by $g$:
+
+  $$g x g^{-1}\bigl(g(i)\bigr) = g\bigl(x(i)\bigr) .$$
+
+  The proof is one line: $g x g^{-1}(g(i)) = g(x(g^{-1}(g(i)))) = g(x(i))$. In Case 1, $s$ fixes the points of its axis, so $r s r^{-1}$ fixes the images under $r$ of those points: its axis is $r$ applied to the axis of $s$. In Case 2, $c$ sends $1 \mapsto 2 \mapsto 3 \mapsto 1$, so $\sigma c \sigma^{-1}$ sends $\sigma(1) \mapsto \sigma(2) \mapsto \sigma(3) \mapsto \sigma(1)$ and fixes $\sigma(4)$.
+
+  So a conjugate is the same motion described in new coordinates: undo $g$, do $x$, redo $g$. It is a motion of the same kind as $x$ (a reflection, a 3-cycle), placed differently. The rest of the lesson makes "of the same kind" exact: conjugation keeps every property defined from the group operation alone.
+
+  </details>
+source:
+  path: lessons/groups/cosets/07-conjugation.md
+  first: 112
+  last: 151
+references: []

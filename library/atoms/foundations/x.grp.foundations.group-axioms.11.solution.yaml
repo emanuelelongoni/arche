@@ -1,0 +1,35 @@
+id: x.grp.foundations.group-axioms.11.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answer.** $600$.
+
+  By [[grp.foundations.units-mod-n-form-a-group]] the order is the number of integers $a$ with $1 \le a \le 2250$ and $\gcd(a, 2250) = 1$. Since $2250 = 2 \cdot 3^2 \cdot 5^3$, the integer $a$ is coprime to $2250$ exactly when none of the primes $2, 3, 5$ divides it. For each divisor $d$ of $2250$, exactly $2250/d$ of the numbers $1, \dots, 2250$ are multiples of $d$. A number is divisible by two or three of the primes exactly when it is divisible by their product. Count the numbers divisible by at least one of $2, 3, 5$ by inclusion and exclusion:
+
+  $$\begin{aligned}
+  &\phantom{-}\ (1125 + 750 + 450) && \text{multiples of } 2, 3, 5 \\
+  &- (375 + 225 + 150) && \text{multiples of } 6, 10, 15 \\
+  &+ 75 && \text{multiples of } 30 \\
+  &= 2325 - 750 + 75 = 1650 .
+  \end{aligned}$$
+
+  So $2250 - 1650 = 600$ numbers are coprime to $2250$.
+
+  The same count can be written as a product: $2250 \cdot \left(1 - \frac{1}{2}\right)\left(1 - \frac{1}{3}\right)\left(1 - \frac{1}{5}\right) = 2250 \cdot \frac{1}{2} \cdot \frac{2}{3} \cdot \frac{4}{5} = 600$; expanding the product gives exactly the terms of the inclusion and exclusion. Lesson 11 proves the general formula (`grp.foundations.totient-formula`), and with it $\varphi(2) \varphi(9) \varphi(125) = 1 \cdot 6 \cdot 100 = 600$.
+source:
+  path: lessons/groups/foundations/02-group-axioms.md
+  first: 693
+  last: 719
+solves: x.grp.foundations.group-axioms.11
+techniques: []
+references:
+- grp.foundations.totient-sum
+- grp.foundations.units-mod-n-form-a-group
+- grp.zoo.units-mod-n
+annotations:
+  technique_note:
+  - None from the registry. The count is an inclusion and exclusion over the three primes dividing $2250$.
+  related_uses:
+  - The identity $\sum_{d \mid n} \varphi(d) = n$ is [[grp.foundations.totient-sum]]; the structure of
+    these unit groups is in [[grp.zoo.units-mod-n]].

@@ -1,0 +1,31 @@
+id: x.grp.nilpotent.finite-characterisation.15.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  **Answer.** $|\gamma_1| = 432$, $|\gamma_2| = 12$, $|\gamma_3| = 2$, $|\gamma_4| = 1$. Class $3$, derived length $2$.
+
+  $G$ is the product of its Sylow $2$-subgroup $D_8$ and its Sylow $3$-subgroup $H$, so by part 4 of [[grp.nilpotent.subgroups-split-over-primes]] $\gamma_j(G) = \gamma_j(D_8) \times \gamma_j(H)$. In $D_8 = \langle r, s \rangle$ with $r$ of order $8$, $\gamma_2 = \langle r^2 \rangle$ of order $4$, $\gamma_3 = \langle r^4 \rangle$ of order $2$ and $\gamma_4 = \lbrace e \rbrace$, so $D_8$ has class $3$ ([[grp.nilpotent.dihedral-nilpotent]]). In $H$, the commutator of two unitriangular matrices has zero entries just above the diagonal, so $\gamma_2(H)$ lies in the subgroup of matrices that differ from the identity only in the corner entry, of order $3$; it equals it, since $H$ is not abelian; and that subgroup is central, so $\gamma_3(H) = \lbrace e \rbrace$ and $H$ has class $2$. So $|\gamma_2(G)| = 4 \cdot 3$, $|\gamma_3(G)| = 2 \cdot 1$, $\gamma_4(G) = \lbrace e \rbrace$, and the class is $3 = \max(3, 2)$.
+
+  The derived series splits in the same way, since $(A \times B)' = A' \times B'$. $D_8' = \langle r^2 \rangle$ and $H' = \gamma_2(H)$ are abelian and non-trivial, so both factors have derived length $2$, and so does $G$: $G' = \langle r^2 \rangle \times \gamma_2(H)$ is abelian and non-trivial.
+source:
+  path: lessons/groups/nilpotent/06-finite-characterisation.md
+  first: 785
+  last: 802
+solves: x.grp.nilpotent.finite-characterisation.15
+techniques:
+- atom: tech.argue-one-prime-at-a-time
+  citation: '[[tech.argue-one-prime-at-a-time]].'
+references:
+- grp.nilpotent.dihedral-nilpotent
+- grp.nilpotent.eg-product-of-classes
+- grp.nilpotent.false-class-equals-derived-length
+- grp.nilpotent.subgroups-split-over-primes
+- tech.argue-one-prime-at-a-time
+annotations:
+  technique_note:
+  - '[[tech.argue-one-prime-at-a-time]].'
+  related_uses:
+  - That class and derived length of a finite nilpotent group are the largest among its Sylow subgroups
+    is part 4 of [[grp.nilpotent.subgroups-split-over-primes]] and [[grp.nilpotent.eg-product-of-classes]];
+    that the two numbers need not agree is [[grp.nilpotent.false-class-equals-derived-length]].

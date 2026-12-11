@@ -1,0 +1,26 @@
+id: x.grp.series.subnormal-series.14.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Answer.** $S_5$ (defect $0$), $A_5$ (defect $1$) and $1$ (defect $1$).
+
+  The normal subgroups of $S_5$ are $1$, $A_5$ and $S_5$ ([[grp.permutations.normal-subgroups-of-sn]]), and $A_5$ is simple ([[grp.permutations.a5-simple]]), so its normal subgroups are $1$ and $A_5$. Let $H = H_d \trianglelefteq \cdots \trianglelefteq H_0 = S_5$ be a chain. We show by induction on $i$ that each $H_i$ is $1$, $A_5$ or $S_5$. For $i = 0$ this holds. If $H_i = S_5$ then $H_{i+1}$ is a normal subgroup of $S_5$; if $H_i = A_5$ it is a normal subgroup of $A_5$; if $H_i = 1$ it is $1$. In each case $H_{i+1}$ is $1$, $A_5$ or $S_5$. So $H$ is one of the three, and each of them is normal in $S_5$, with the defects stated.
+source:
+  path: lessons/groups/series/01-subnormal-series.md
+  first: 651
+  last: 666
+solves: x.grp.series.subnormal-series.14
+techniques: []
+references:
+- grp.permutations.a5-simple
+- grp.permutations.an-simple
+- grp.permutations.normal-subgroups-of-sn
+- grp.series.composition-series
+annotations:
+  technique_note:
+  - None from the registry. The solution walks down a chain using the known lists of normal subgroups.
+  related_uses:
+  - The same argument shows that in any simple group the only subnormal subgroups are $1$ and the group,
+    and that for $n \ge 5$ the subnormal subgroups of $S_n$ are $1$, $A_n$ and $S_n$ ([[grp.permutations.an-simple]]).
+    That is why a composition series of $S_n$ for $n \ge 5$ is forced ([[grp.series.composition-series]]).

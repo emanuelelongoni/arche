@@ -1,0 +1,22 @@
+id: grp.actions.derangement-exists
+kind: statement
+cluster: actions
+status: draft
+body: |-
+  **Theorem (a transitive action has an element with no fixed point).** Let a finite group $G$ act transitively on a set $X$ with at least two elements. Then some element of $G$ fixes no point of $X$.
+
+  An element with no fixed point is often called a *derangement*. The set $X$ is finite here, being one orbit of a finite group. Neither the transitivity nor the finiteness of $G$ can be dropped ([[grp.actions.false-no-common-fixed-point-gives-a-derangement]], [[grp.actions.false-derangement-in-infinite-groups]]); and with one point there is nothing to find, since the identity fixes it.
+source:
+  path: lessons/groups/actions/10-orbit-counting.md
+  first: 143
+  last: 147
+references:
+- grp.actions.false-derangement-in-infinite-groups
+- grp.actions.false-no-common-fixed-point-gives-a-derangement
+relations:
+- relation: equivalent-to
+  target: grp.actions.union-of-conjugates
+  reason: For H = G_x the stabilisers are the conjugates of H, so an element fixing no point is an element
+    in no conjugate of H; conversely G acts transitively on G/H and g fixes aH exactly when g lies in
+    aHa^{-1}. So each statement gives the other, the second in its weak form 'some element lies in no
+    conjugate'.

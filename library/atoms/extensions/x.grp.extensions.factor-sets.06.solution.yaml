@@ -1,0 +1,29 @@
+id: x.grp.extensions.factor-sets.06.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** Step (4). The left side of the cocycle identity at $(x, y, z)$ is $x \cdot f(y, z) + f(x, yz)$, and the step drops the action on the first term. At $(t, t, t)$ the identity is $t \cdot f(t, t) + f(t, e) = f(t, t) + f(e, t)$, that is $-1 = 1$ in $\mathbb{Z}/4$, which is false. So $f$ is not a cocycle and, by item 1 of [[grp.extensions.group-from-cocycle]], the product is not associative.
+
+  The other steps are right. Step (3): if $x = e$, both sides reduce to $f(y, z)$; if $y = e$, both to $f(x, z)$; if $z = e$, both to $f(x, y)$. Step (6) follows from item 3 of [[grp.extensions.group-from-cocycle]] once $f$ is a cocycle.
+
+  The claim is false. In any such group, $u$ commutes with $u^2$, but $u$ inverts $A$, so $u^2 = -u^2$, that is $2u^2 = 0$ and $u^2 \in \lbrace 0, 2 \rbrace$: never the generator. With $u^2 = 2$ one gets $Q_8$, with $u^2 = 0$ the dihedral group $D_4$.
+source:
+  path: lessons/groups/extensions/03-factor-sets.md
+  first: 533
+  last: 558
+solves: x.grp.extensions.factor-sets.06
+techniques: []
+references:
+- grp.extensions.central-extension
+- grp.extensions.factor-set
+- grp.extensions.false-any-function-is-a-factor-set
+- grp.extensions.group-from-cocycle
+annotations:
+  technique_note:
+  - None from the registry. Each step is tested against the definition of a cocycle; the last paragraph
+    applies [[grp.extensions.false-any-function-is-a-factor-set]] in another module.
+  related_uses:
+  - The same omission, forgetting that a correction moved past $s(x)$ is acted on by $x$, is what separates
+    the cocycle identity of [[grp.extensions.factor-set]] from the simpler identity of a central extension
+    ([[grp.extensions.central-extension]]), where it is harmless.

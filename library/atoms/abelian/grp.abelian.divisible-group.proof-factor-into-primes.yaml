@@ -1,0 +1,26 @@
+id: grp.abelian.divisible-group.proof-factor-into-primes
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **Proof that the forms of the definition agree.**
+
+  *Idea.* Dividing by $n$ can be done one prime factor at a time.
+
+  The definition says that every $x \in A$ lies in $nA$ for every $n \ge 1$, which is (i). Form (i) contains (ii) as the case of a prime $n$. Assume (ii) and let $n \ge 1$. If $n = 1$ then $nA = A$. Otherwise write $n = p_1 p_2 \cdots p_k$ as a product of primes, repeats allowed. Since $(mm')A = m(m'A)$ for integers $m, m' \ge 1$,
+
+  $$nA = p_1 \bigl( p_2 ( \cdots (p_k A) \cdots ) \bigr) = p_1 \bigl( p_2 ( \cdots (p_{k-1} A) \cdots ) \bigr) = \cdots = p_1 A = A ,$$
+
+  using $p_j A = A$ once for each factor, from the inside outwards. $\blacksquare$
+source:
+  path: lessons/groups/abelian/11-divisible.md
+  first: 275
+  last: 288
+cited_uses: []
+legacy_target: grp.abelian.divisible-group
+references: []
+annotations:
+  uses_note:
+  - Factorisation of an integer into primes. Not Zorn's lemma, nor any form of choice.
+  packaging:
+  - Direct.

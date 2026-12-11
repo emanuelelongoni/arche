@@ -1,0 +1,21 @@
+id: x.grp.series.chief-series.12
+kind: problem
+cluster: series
+status: draft
+body: |-
+  Write $c(G)$ for the chief length of a finite group $G$. The following argument claims to prove that $c(G) = c(N) + c(G/N)$ for every normal subgroup $N$ of $G$. Exactly one step is wrong. Which, and why? Is the claim true?
+
+  1. Let $N = N_0 > N_1 > \cdots > N_k = 1$ be a chief series of $N$, so $k = c(N)$.
+  2. Let $G/N = Q_0 > \cdots > Q_m = 1$ be a chief series of $G/N$, so $m = c(G/N)$, and let $M_i$ be the preimage of $Q_i$ in $G$. By the correspondence theorem each $M_i$ is normal in $G$, and no normal subgroup of $G$ lies strictly between $M_{i+1}$ and $M_i$.
+  3. So $G = M_0 > \cdots > M_m = N = N_0 > N_1 > \cdots > N_k = 1$ is a normal series of $G$ without repeated terms.
+  4. No normal subgroup of $G$ lies strictly between $N_{j+1}$ and $N_j$: it would be a normal subgroup of $N$ strictly between them, and the series in step 1 is a chief series of $N$.
+  5. By steps 2, 3 and 4 the series in step 3 is a chief series of $G$, of length $m + k$. So $c(G) = m + k$.
+source:
+  path: lessons/groups/series/09-chief-series.md
+  first: 822
+  last: 847
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

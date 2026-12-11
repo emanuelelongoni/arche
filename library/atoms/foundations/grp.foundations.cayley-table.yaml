@@ -1,0 +1,20 @@
+id: grp.foundations.cayley-table
+kind: definition
+cluster: foundations
+status: draft
+body: '**Definition (the table of a finite group).** Let $G$ be a finite group and $g_1, \dots, g_n$ a
+  list of its elements, each once. Its *table* (or *Cayley table*) is the square array with rows and columns
+  labelled $g_1, \dots, g_n$ in that order, whose entry in row $g_i$ and column $g_j$ is the product $g_i
+  g_j$. Then:'
+source:
+  path: lessons/groups/foundations/03-first-consequences.md
+  first: 143
+  last: 151
+references:
+- grp.foundations.eg-table-with-no-identity
+- grp.foundations.false-latin-square-is-a-group-table
+relations:
+- relation: contrasts-with
+  target: grp.foundations.false-latin-square-is-a-group-table
+  reason: Every group table has each element once in each row and column, but a table with that property
+    and an identity can still fail to be associative.

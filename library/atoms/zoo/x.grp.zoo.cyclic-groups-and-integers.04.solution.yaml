@@ -1,0 +1,31 @@
+id: x.grp.zoo.cyclic-groups-and-integers.04.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** False.
+
+  The group has $4 \cdot 6 = 24$ elements, so if it were cyclic it would have an element of order $24$. But for every element $(a, b)$, the multiple $12(a, b) = (r_4(12a), r_6(12b)) = (0, 0)$, because $4$ and $6$ both divide $12$. So every element has order dividing $12$, and none has order $24$.
+
+  In other words, the largest order of an element is an invariant of the group up to isomorphism (for a finite abelian group it equals the exponent, though not for every finite group); it is $24$ for $\mathbb{Z}/24$ and at most $12$ here. (It is exactly $12$: the element $(1, 1)$ has order $\operatorname{lcm}(4, 6) = 12$.)
+source:
+  path: lessons/groups/zoo/01-cyclic-groups-and-integers.md
+  first: 589
+  last: 606
+solves: x.grp.zoo.cyclic-groups-and-integers.04
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.distinguish-by-an-invariant]]: the largest order of an element tells the group apart
+    from $\mathbb{Z}/24$.'
+references:
+- grp.abelian.finite-structure
+- grp.products.crt
+- tech.distinguish-by-an-invariant
+annotations:
+  technique_note:
+  - '[[tech.distinguish-by-an-invariant]]: the largest order of an element tells the group apart from
+    $\mathbb{Z}/24$.'
+  related_uses:
+  - The general criterion, that $\mathbb{Z}/m \times \mathbb{Z}/n$ is cyclic exactly when $\gcd(m, n)
+    = 1$, is [[grp.products.crt]]; invariants of this kind sort the abelian groups of a given order in
+    [[grp.abelian.finite-structure]].

@@ -1,0 +1,41 @@
+id: grp.foundations.generated-by-commuting.proof-centralise-twice
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof B of the theorem on commuting generators: check on generators twice.**
+
+  *Idea.* Apply part 2 of [[grp.foundations.check-on-generators]] once to move from "commutes with the generators" to "commutes with everything generated", and a second time with the roles reversed. No word is written down for part 1.
+
+  *Part 1.* Fix $s \in S$. By hypothesis $s$ commutes with every element of $S$, so by part 2 of [[grp.foundations.check-on-generators]] $s$ commutes with every element of $\langle S \rangle$. Now fix $y \in \langle S \rangle$. By what was just shown, $y$ commutes with every $s \in S$; by part 2 of the same theorem, applied to $y$, the element $y$ commutes with every element of $\langle S \rangle$. As $y$ was arbitrary, $\langle S \rangle$ is abelian.
+
+  *Part 2.* Let $P$ be the set of products $s_1^{k_1} \cdots s_r^{k_r}$ with $r \ge 0$, distinct $s_i \in S$ and $k_i \in \mathbb{Z}$. Then $P \subseteq \langle S \rangle$ by part 3 of [[grp.foundations.generated-subgroup]], and $S \subseteq P$. Since $\langle S \rangle$ is abelian (part 1), any product of elements of $\langle S \rangle$ can be reordered freely (the adjacent-swap argument of Proof A, which needs only that the factors commute). The product of two elements of $P$ is therefore a product of powers in which the powers of each $s \in S$ can be brought together and combined by $s^k s^l = s^{k + l}$, so it lies in $P$. The inverse of $s_1^{k_1} \cdots s_r^{k_r}$ is $s_r^{-k_r} \cdots s_1^{-k_1}$ ([[grp.foundations.inverse-of-product]] and $(s^k)^{-1} = s^{-k}$), again in $P$. And $e \in P$ (take $r = 0$). So $P$ is a subgroup containing $S$, and $\langle S \rangle \le P$ by part 1 of [[grp.foundations.check-on-generators]]. Hence $\langle S \rangle = P$. $\blacksquare$
+source:
+  path: lessons/groups/foundations/08-generated-subgroup.md
+  first: 286
+  last: 299
+cited_uses:
+- atom: grp.foundations.check-on-generators
+  citation: '[[grp.foundations.check-on-generators]] (parts 1 and 2), [[grp.foundations.generated-subgroup]]
+    (part 3), [[grp.foundations.inverse-of-product]], [[grp.foundations.laws-of-exponents]].'
+- atom: grp.foundations.generated-subgroup
+  citation: '[[grp.foundations.check-on-generators]] (parts 1 and 2), [[grp.foundations.generated-subgroup]]
+    (part 3), [[grp.foundations.inverse-of-product]], [[grp.foundations.laws-of-exponents]].'
+- atom: grp.foundations.inverse-of-product
+  citation: '[[grp.foundations.check-on-generators]] (parts 1 and 2), [[grp.foundations.generated-subgroup]]
+    (part 3), [[grp.foundations.inverse-of-product]], [[grp.foundations.laws-of-exponents]].'
+- atom: grp.foundations.laws-of-exponents
+  citation: '[[grp.foundations.check-on-generators]] (parts 1 and 2), [[grp.foundations.generated-subgroup]]
+    (part 3), [[grp.foundations.inverse-of-product]], [[grp.foundations.laws-of-exponents]].'
+legacy_target: grp.foundations.generated-by-commuting
+references:
+- grp.foundations.check-on-generators
+- grp.foundations.generated-subgroup
+- grp.foundations.inverse-of-product
+- grp.foundations.laws-of-exponents
+annotations:
+  uses_note:
+  - '[[grp.foundations.check-on-generators]] (parts 1 and 2), [[grp.foundations.generated-subgroup]] (part
+    3), [[grp.foundations.inverse-of-product]], [[grp.foundations.laws-of-exponents]].'
+  packaging:
+  - Direct.

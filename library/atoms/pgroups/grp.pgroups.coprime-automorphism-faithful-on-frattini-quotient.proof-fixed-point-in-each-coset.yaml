@@ -1,0 +1,32 @@
+id: grp.pgroups.coprime-automorphism-faithful-on-frattini-quotient.proof-fixed-point-in-each-coset
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof B: an automorphism of prime order $q \ne p$ fixes a point in each coset of $\Phi$.**
+
+  *Idea.* Each coset of $\Phi$ has $p$-power size and is mapped to itself, so an automorphism of prime order $q \ne p$ fixes one of its points. The fixed points form a subgroup that reaches every coset of $\Phi$, and such a subgroup is $G$.
+
+  Suppose $\alpha$ is not the identity, of order $m > 1$ prime to $p$, with $\alpha(x) \in x\Phi$ for all $x$. Let $q$ be a prime dividing $m$ and $\beta = \alpha^{m/q}$. Then $\beta$ has order $q$, $q \ne p$, and $\beta(x) \in x\Phi$ for all $x$, because each application of $\alpha$ keeps an element in its coset.
+
+  Fix $x \in G$. The group $\langle \beta \rangle$, of order $q$, acts on the coset $x\Phi$, which has $p^{n-d}$ elements. By [[grp.actions.fixed-point-congruence]] the number of points of $x\Phi$ fixed by $\beta$ is congruent to $p^{n-d}$ modulo $q$, and $q$ does not divide $p^{n-d}$. So $\beta$ fixes at least one element of $x\Phi$.
+
+  The set $F = \lbrace g \in G : \beta(g) = g \rbrace$ is a subgroup of $G$, since $\beta$ is a homomorphism. It contains an element of every coset of $\Phi$, so $\pi(F) = V$. By part 1 of [[grp.pgroups.burnside-basis]], $F$ generates $G$; being a subgroup, $F = G$. So $\beta$ is the identity, against its order being $q$. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/14-automorphisms.md
+  first: 345
+  last: 360
+cited_uses:
+- atom: grp.actions.fixed-point-congruence
+  citation: '[[grp.actions.fixed-point-congruence]], [[grp.pgroups.burnside-basis]].'
+- atom: grp.pgroups.burnside-basis
+  citation: '[[grp.actions.fixed-point-congruence]], [[grp.pgroups.burnside-basis]].'
+legacy_target: grp.pgroups.coprime-automorphism-faithful-on-frattini-quotient
+references:
+- grp.actions.fixed-point-congruence
+- grp.pgroups.burnside-basis
+annotations:
+  uses_note:
+  - '[[grp.actions.fixed-point-congruence]], [[grp.pgroups.burnside-basis]].'
+  packaging:
+  - Contradiction, after reducing to an element of prime order.

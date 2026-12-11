@@ -1,0 +1,37 @@
+id: x.grp.order.order-isomorphism.14.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** $C_6$: $|\operatorname{Aut}(\operatorname{Sub})| = 2$; kernel all of $\operatorname{Aut}(C_6)$ (of order $2$); image trivial. $V_4$: $|\operatorname{Aut}(\operatorname{Sub})| = 6$; kernel trivial; image of order $6$, everything. $S_3$: $|\operatorname{Aut}(\operatorname{Sub})| = 24$; kernel trivial; image of order $6$.
+
+  *Automorphisms of the posets.* An automorphism fixes the least and the greatest element and permutes the atoms (statements 2 and 3 of [[grp.order.isomorphism-invariants]]). $\operatorname{Sub}(C_6) \cong D(6)$ is a least element, a greatest element and two atoms between, $\langle a^3 \rangle$ and $\langle a^2 \rangle$, which are incomparable; the swap of the two atoms, fixing the other two elements, preserves the order, so there are $2$ automorphisms. $\operatorname{Sub}(V_4)$ is a least element, a greatest element and three pairwise incomparable elements, and every permutation of the three, fixing the other two, preserves the order: $3! = 6$. $\operatorname{Sub}(S_3)$ has four pairwise incomparable elements between least and greatest: $4! = 24$.
+
+  *$C_6$.* $\operatorname{Aut}(C_6)$ has order $2$ ([[grp.homs.aut-of-cyclic]]). An automorphism maps each subgroup to a subgroup of the same order, and $C_6$ has only one subgroup of each order, so $\alpha_\ast$ is the identity for every $\alpha$. The swap of $\langle a^3 \rangle$ and $\langle a^2 \rangle$ is an automorphism of the poset that comes from no automorphism of the group, since it changes the order of a subgroup.
+
+  *$V_4 = \lbrace e, a, b, c \rbrace$.* Every permutation of $a, b, c$ extends to an automorphism, and these are all six ([[grp.homs.aut-of-v4]]). $\alpha_\ast(\langle x \rangle) = \langle \alpha(x) \rangle$, so $\alpha_\ast$ permutes the three subgroups of order $2$ exactly as $\alpha$ permutes $a, b, c$. So the homomorphism is injective, and its image has order $6$: all of $\operatorname{Aut}(\operatorname{Sub}(V_4))$.
+
+  *$S_3$.* Every automorphism is conjugation $c_\sigma$ by a unique $\sigma$ ([[grp.homs.aut-of-s3]]). $c_\sigma$ fixes $A_3$, which is normal, and permutes the three subgroups $\langle (i\,j) \rangle$ of order $2$, sending $\langle (i\,j) \rangle$ to $\langle (\sigma(i)\,\sigma(j)) \rangle$. Label $\langle (i\,j) \rangle$ by the point of $\lbrace 1, 2, 3 \rbrace$ it fixes; then $c_\sigma$ permutes the labels as $\sigma$ does ([[grp.order.eg-conjugation-in-s3]]). So $(c_\sigma)_\ast$ is the identity only for $\sigma = e$: the kernel is trivial and the image has order $6$, the permutations of the four atoms that fix $A_3$, of index $4$ in $\operatorname{Aut}(\operatorname{Sub}(S_3))$.
+source:
+  path: lessons/groups/order/05-order-isomorphism.md
+  first: 837
+  last: 858
+solves: x.grp.order.order-isomorphism.14
+techniques: []
+references:
+- grp.homs.aut-of-cyclic
+- grp.homs.aut-of-s3
+- grp.homs.aut-of-v4
+- grp.order.eg-conjugation-in-s3
+- grp.order.false-lattice-isomorphism-keeps-normality
+- grp.order.isomorphism-invariants
+- tech.act-by-conjugation-on-subgroups
+annotations:
+  technique_note:
+  - None from the registry. The solution computes the induced permutation of the subgroups from the known
+    automorphism groups, and counts poset automorphisms by what they do to the atoms.
+  related_uses:
+  - In $C_6$ the poset sees a symmetry the group does not have, as in [[grp.order.false-lattice-isomorphism-keeps-normality]].
+    For $C_n$ in general the kernel is all of $\operatorname{Aut}(C_n)$, by the same argument; the homomorphism
+    $G \to \operatorname{Aut}(G)$ by conjugation, composed with this one, is the action of $G$ on its
+    subgroups by conjugation ([[tech.act-by-conjugation-on-subgroups]]).

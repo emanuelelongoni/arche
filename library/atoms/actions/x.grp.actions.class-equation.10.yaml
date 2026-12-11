@@ -1,0 +1,22 @@
+id: x.grp.actions.class-equation.10
+kind: problem
+cluster: actions
+status: draft
+body: |-
+  The following argument claims to show that every normal subgroup of prime order $p$ of a finite group $G$ lies in the centre. Exactly one step is wrong. Which, and why? Give a group in which the conclusion fails.
+
+  > Let $N$ be normal in $G$ with $|N| = p$.
+  > (1) Since $N$ is normal, $G$ acts on $N$ by conjugation, and the orbits are the conjugacy classes of $G$ that lie in $N$.
+  > (2) The fixed points of this action are the elements of $N \cap Z(G)$, and $e$ is one of them.
+  > (3) Sorting $N$ into orbits gives $p = |N| = |N \cap Z(G)| + s$, where $s$ is the sum of the sizes of the orbits with more than one element.
+  > (4) Each orbit is an orbit of an action on the set $N$, so its size divides $|N| = p$; an orbit with more than one element therefore has exactly $p$ elements.
+  > (5) If $s > 0$ then $|N| \ge 1 + p > p$, which is impossible. So $s = 0$, every element of $N$ is a fixed point, and $N \subseteq Z(G)$.
+source:
+  path: lessons/groups/actions/06-class-equation.md
+  first: 634
+  last: 660
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

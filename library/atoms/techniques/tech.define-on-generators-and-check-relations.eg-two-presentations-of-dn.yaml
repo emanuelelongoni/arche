@@ -1,0 +1,27 @@
+id: tech.define-on-generators-and-check-relations.eg-two-presentations-of-dn
+kind: example
+cluster: techniques
+status: draft
+body: |-
+  **Two presentations of one group.** *Serves* [[grp.free.dihedral-presentation]].
+
+  Let $n \ge 1$, let $G = \langle r, s \mid r^n,\ s^2,\ s r s r \rangle$ and let $H = \langle u, v \mid u^2,\ v^2,\ (uv)^n \rangle$. *Then $G$ and $H$ are isomorphic.* The proof makes the move twice, once in each direction, and never counts elements.
+
+  *From $G$ to $H$.* Send $r \mapsto uv$ and $s \mapsto v$. The relators of $G$ become $(uv)^n = e$; $v^2 = e$; and
+
+  $$v \cdot uv \cdot v \cdot uv = v u (v v) u v = v (u u) v = v v = e.$$
+
+  So there is a homomorphism $\varphi \colon G \to H$ with $\varphi(r) = uv$, $\varphi(s) = v$.
+
+  *From $H$ to $G$.* Send $u \mapsto rs$ and $v \mapsto s$. In $G$, the relator $s r s r = e$ gives $r s r = s^{-1} = s$, so $(rs)^2 = (r s r) s = s^2 = e$. Also $s^2 = e$, and $(rs \cdot s)^n = r^n = e$. So there is a homomorphism $\psi \colon H \to G$ with $\psi(u) = rs$, $\psi(v) = s$.
+
+  *The composites.* $\psi\varphi(r) = \psi(u)\psi(v) = rs \cdot s = r$ and $\psi\varphi(s) = s$. So $\psi\varphi$ and the identity of $G$ are two homomorphisms $G \to G$ with the same values on the generators, and by the uniqueness half of the move they are equal. In the same way $\varphi\psi(u) = \varphi(r)\varphi(s) = uv \cdot v = u$ and $\varphi\psi(v) = v$, so $\varphi\psi$ is the identity of $H$. Hence $\varphi$ is an isomorphism with inverse $\psi$.
+
+  The disguise here is that the statement is about isomorphism, and the tempting route is to count $2n$ elements on each side. The two checks above do not need the order of either group, and the same argument, with the relators $r^n$ and $(uv)^n$ left out on both sides, shows that $\langle r, s \mid s^2,\ s r s r \rangle$ and $\langle u, v \mid u^2,\ v^2 \rangle$ are isomorphic, where counting is not available ([[grp.free.infinite-dihedral-presentation]]).
+source:
+  path: lessons/techniques/define-on-generators-and-check-relations.md
+  first: 177
+  last: 193
+references:
+- grp.free.dihedral-presentation
+- grp.free.infinite-dihedral-presentation

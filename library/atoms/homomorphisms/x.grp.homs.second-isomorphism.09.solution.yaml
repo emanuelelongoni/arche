@@ -1,0 +1,42 @@
+id: x.grp.homs.second-isomorphism.09.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  Since $N$ is normal, $HN$ is a subgroup ([[grp.homs.second-isomorphism]]), and $H \le HN \le G$. So $[G : H] = [G : HN]\,[HN : H]$ ([[grp.cosets.index-multiplicative]]), and $[HN : H]$ divides $[G : H]$.
+
+  On the other side, apply [[grp.homs.diamond-indices]] to the two subgroups $N$ and $H$, in that order. The set $NH$, which equals $HN$, is the union of $[N : N \cap H]$ left cosets of $H$, and since it is a subgroup, $[HN : H] = [N : N \cap H]$. This divides $|N|$ by [[grp.cosets.lagrange]].
+
+  So $[HN : H]$ divides both $[G : H]$ and $|N|$, which are coprime, and it is $1$. Hence $[N : N \cap H] = 1$, so $N = N \cap H$ and $N \le H$.
+
+  Note that only the index statement of the diamond was used. The quotient $HN/H$ need not be a group, because $H$ need not be normal ([[grp.homs.false-diamond-other-side]]).
+
+  For the deduction: a subgroup $P$ of order $8$ in $S_4$ has index $3$, which is coprime to $|V_4| = 4$, and $V_4 \trianglelefteq S_4$. So $V_4 \le P$, whichever subgroup of order $8$ $P$ is; the argument needs no list of them.
+source:
+  path: lessons/groups/homomorphisms/06-second-isomorphism.md
+  first: 560
+  last: 581
+solves: x.grp.homs.second-isomorphism.09
+techniques:
+- atom: tech.multiply-by-a-normal-subgroup
+  citation: '[[tech.squeeze-by-coprime-divisibility]]: $[HN : H]$ divides two coprime numbers. [[tech.multiply-by-a-normal-subgroup]]:
+    forming $HN$ is what places $H$ in a chain of subgroups whose indices can be compared.'
+- atom: tech.squeeze-by-coprime-divisibility
+  citation: '[[tech.squeeze-by-coprime-divisibility]]: $[HN : H]$ divides two coprime numbers. [[tech.multiply-by-a-normal-subgroup]]:
+    forming $HN$ is what places $H$ in a chain of subgroups whose indices can be compared.'
+references:
+- grp.cosets.coprime-indices
+- grp.cosets.index-multiplicative
+- grp.cosets.lagrange
+- grp.homs.diamond-indices
+- grp.homs.false-diamond-other-side
+- grp.homs.second-isomorphism
+- tech.multiply-by-a-normal-subgroup
+- tech.squeeze-by-coprime-divisibility
+- x.grp.homs.second-isomorphism.08
+annotations:
+  technique_note:
+  - '[[tech.squeeze-by-coprime-divisibility]]: $[HN : H]$ divides two coprime numbers. [[tech.multiply-by-a-normal-subgroup]]:
+    forming $HN$ is what places $H$ in a chain of subgroups whose indices can be compared.'
+  related_uses:
+  - '[[x.grp.homs.second-isomorphism.08]]; [[grp.cosets.coprime-indices]].'

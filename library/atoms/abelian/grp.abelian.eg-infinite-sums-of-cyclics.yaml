@@ -1,0 +1,21 @@
+id: grp.abelian.eg-infinite-sums-of-cyclics
+kind: example
+cluster: abelian
+status: draft
+body: |-
+  **Example (direct sums of cyclic groups that are not finitely generated).** The definition does not ask for finitely many summands, and these groups are direct sums of cyclic groups without being finitely generated.
+
+  - $\Sigma = \bigoplus_{n \ge 1} \mathbb{Z}$, the sequences of integers of finite support: free abelian with basis $\lbrace e_n \rbrace$.
+  - The multiplicative group $\mathbb{Q}_{>0}$ of positive rationals: free abelian with the primes as a basis, by unique factorisation (Exercise 16 of lesson 09, `x.grp.abelian.free-abelian.16`).
+  - $\bigoplus_{n \ge 2} \mathbb{Z}/n\mathbb{Z}$: a torsion group with elements of every finite order, in which, unlike $\mathbb{Q}/\mathbb{Z}$, a non-zero element is never divisible by every $n$.
+  - The torsion subgroup $\bigoplus_p \mathbb{Z}/p\mathbb{Z}$ of $\prod_p \mathbb{Z}/p\mathbb{Z}$ (part 1 of [[grp.abelian.torsion-need-not-split]]).
+  - Any infinite abelian group $E$ with $pE = 0$ for a prime $p$ ([[grp.order.eg-elementary-abelian-is-a-sum]], proved there with Zorn's lemma).
+
+  None is finitely generated: finitely many elements involve only finitely many summands, so they generate a subgroup of the sum of those summands, which is not the whole group when infinitely many summands are not $0$.
+source:
+  path: lessons/groups/abelian/12-not-sums-of-cyclics.md
+  first: 441
+  last: 451
+references:
+- grp.abelian.torsion-need-not-split
+- grp.order.eg-elementary-abelian-is-a-sum

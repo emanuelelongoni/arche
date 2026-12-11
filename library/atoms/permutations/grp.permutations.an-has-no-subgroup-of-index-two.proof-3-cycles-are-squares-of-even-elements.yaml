@@ -1,0 +1,53 @@
+id: grp.permutations.an-has-no-subgroup-of-index-two.proof-3-cycles-are-squares-of-even-elements
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  **Proof that $A_n$ has no subgroup of index 2.**
+
+  *Idea.* The argument of Proof A above works inside $A_n$, because each $3$-cycle is the square of a $3$-cycle, which is even.
+
+  If $n \le 2$, $A_n$ is trivial, and its only subgroup has index $1$. Let $n \ge 3$ and suppose $K \le A_n$ has index $2$. Then $K$ is normal in $A_n$ ([[grp.cosets.index-two-normal]]) and $A_n / K$ has order $2$, so $g^2 \in K$ for every $g \in A_n$, as in Proof A above. For distinct $a, b, c$ we have $(a\,b\,c) = (a\,c\,b)^2$, and $(a\,c\,b)$ is a $3$-cycle, so it lies in $A_n$. Hence $K$ contains every $3$-cycle, so $K \supseteq A_n$ by [[grp.permutations.an-generated-by-3-cycles]], which contradicts $[A_n : K] = 2$. For $n = 4$: a subgroup of order $6$ in $A_4$, which has order $12$, would have index $2$.
+
+
+
+  This statement has a second proof with the same idea seen from the side of the homomorphism, as described in the comparison above; it is not given separately.
+source:
+  path: lessons/groups/permutations/06-alternating-group.md
+  first: 356
+  last: 368
+cited_uses:
+- atom: grp.cosets.index-two-normal
+  citation: '[[grp.cosets.index-two-normal]], [[grp.cosets.quotient-group]], [[grp.permutations.an-generated-by-3-cycles]],
+    [[grp.permutations.sign-of-a-cycle]] (a $3$-cycle is even), [[grp.permutations.alternating-group]]
+    ($|A_4| = 12$).'
+- atom: grp.cosets.quotient-group
+  citation: '[[grp.cosets.index-two-normal]], [[grp.cosets.quotient-group]], [[grp.permutations.an-generated-by-3-cycles]],
+    [[grp.permutations.sign-of-a-cycle]] (a $3$-cycle is even), [[grp.permutations.alternating-group]]
+    ($|A_4| = 12$).'
+- atom: grp.permutations.alternating-group
+  citation: '[[grp.cosets.index-two-normal]], [[grp.cosets.quotient-group]], [[grp.permutations.an-generated-by-3-cycles]],
+    [[grp.permutations.sign-of-a-cycle]] (a $3$-cycle is even), [[grp.permutations.alternating-group]]
+    ($|A_4| = 12$).'
+- atom: grp.permutations.an-generated-by-3-cycles
+  citation: '[[grp.cosets.index-two-normal]], [[grp.cosets.quotient-group]], [[grp.permutations.an-generated-by-3-cycles]],
+    [[grp.permutations.sign-of-a-cycle]] (a $3$-cycle is even), [[grp.permutations.alternating-group]]
+    ($|A_4| = 12$).'
+- atom: grp.permutations.sign-of-a-cycle
+  citation: '[[grp.cosets.index-two-normal]], [[grp.cosets.quotient-group]], [[grp.permutations.an-generated-by-3-cycles]],
+    [[grp.permutations.sign-of-a-cycle]] (a $3$-cycle is even), [[grp.permutations.alternating-group]]
+    ($|A_4| = 12$).'
+legacy_target: grp.permutations.an-has-no-subgroup-of-index-two
+references:
+- grp.cosets.index-two-normal
+- grp.cosets.quotient-group
+- grp.permutations.alternating-group
+- grp.permutations.an-generated-by-3-cycles
+- grp.permutations.sign-of-a-cycle
+annotations:
+  uses_note:
+  - '[[grp.cosets.index-two-normal]], [[grp.cosets.quotient-group]], [[grp.permutations.an-generated-by-3-cycles]],
+    [[grp.permutations.sign-of-a-cycle]] (a $3$-cycle is even), [[grp.permutations.alternating-group]]
+    ($|A_4| = 12$).'
+  packaging:
+  - Contradiction.

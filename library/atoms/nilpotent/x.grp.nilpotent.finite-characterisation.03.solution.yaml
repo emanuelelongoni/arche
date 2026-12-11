@@ -1,0 +1,34 @@
+id: x.grp.nilpotent.finite-characterisation.03.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  **Answer.** (a) False. (b) True.
+
+  (a) $S_3$ has one Sylow $3$-subgroup and three Sylow $2$-subgroups, and is not nilpotent. So does $A_4$ with the primes exchanged: one Sylow $2$-subgroup, four Sylow $3$-subgroups.
+
+  (b) Let $P_1, \dots, P_m$ be the Sylow subgroups for the primes other than $q$, each normal because it is the only one for its prime ([[grp.sylow.normal-iff-unique]]). The proof of [[grp.nilpotent.direct-product-of-sylows]] used about the $P_i$ only that they are normal and of orders that are powers of distinct primes; so it shows that $N = P_1 \cdots P_m$ is a normal subgroup of order $|P_1| \cdots |P_m| = |G| / |G|_q$ and the internal direct product of the $P_i$. Each $P_i$ is then the Sylow subgroup of $N$ for its prime and is normal in $N$, so $N$ is nilpotent by [[grp.nilpotent.finite-characterisation]]. Let $Q$ be a Sylow $q$-subgroup. $|N \cap Q|$ divides $|N|$, which is prime to $q$, and $|Q|$, a power of $q$; so $N \cap Q = \lbrace e \rbrace$. By the product formula $|NQ| = |N| |Q| = |G|$, so $G = NQ$. In other words $G$ is a semidirect product $N \rtimes Q$ with $N$ nilpotent ([[grp.products.internal-semidirect-product]]); $S_3 = C_3 \rtimes C_2$ shows that it need not be direct.
+source:
+  path: lessons/groups/nilpotent/06-finite-characterisation.md
+  first: 529
+  last: 550
+solves: x.grp.nilpotent.finite-characterisation.03
+techniques:
+- atom: tech.recognise-a-product-from-inside
+  citation: '[[tech.squeeze-by-coprime-divisibility]], [[tech.recognise-a-product-from-inside]].'
+- atom: tech.squeeze-by-coprime-divisibility
+  citation: '[[tech.squeeze-by-coprime-divisibility]], [[tech.recognise-a-product-from-inside]].'
+references:
+- grp.nilpotent.direct-product-of-sylows
+- grp.nilpotent.finite-characterisation
+- grp.products.internal-semidirect-product
+- grp.sylow.normal-iff-unique
+- grp.sylow.order-pq
+- tech.recognise-a-product-from-inside
+- tech.squeeze-by-coprime-divisibility
+annotations:
+  technique_note:
+  - '[[tech.squeeze-by-coprime-divisibility]], [[tech.recognise-a-product-from-inside]].'
+  related_uses:
+  - The same shape, a normal subgroup and a complement found by orders, is [[grp.sylow.order-pq]]; the
+    question when such a product is direct is the question whether $Q$ is normal too, as in [[grp.products.internal-semidirect-product]].

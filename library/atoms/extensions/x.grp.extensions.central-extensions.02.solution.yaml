@@ -1,0 +1,31 @@
+id: x.grp.extensions.central-extensions.02.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** (a) False. (b) True. (c) False.
+
+  (a) By [[grp.extensions.central-extensions-of-cyclic]] the classes correspond to $C_3 / 2C_3$. Since $2 \cdot 2 = 4 \equiv 1$ modulo $3$, every element $a$ of $C_3$ is $2 \cdot (2a)$, so $2C_3 = C_3$ and there is one class, the split one, with middle group $C_3 \times C_2 \cong C_6$.
+
+  (b) Let $\iota(C_2) = \lbrace e, z \rbrace$, a normal subgroup. Conjugation by any $g$ maps it to itself and fixes $e$, so it fixes $z$: $g z g^{-1} = z$. So $\iota(C_2)$ is central.
+
+  (c) $G = C_2 \times S_3$ with kernel $C_2 \times \lbrace e \rbrace$, which is central, and complement $\lbrace 0 \rbrace \times S_3$. The extension splits and $G$ is not abelian. What is true is that $G \cong A \times Q$ ([[grp.extensions.split-central-is-direct]]), which is abelian only when $Q$ is.
+source:
+  path: lessons/groups/extensions/04-central-extensions.md
+  first: 461
+  last: 484
+solves: x.grp.extensions.central-extensions.02
+techniques: []
+references:
+- grp.extensions.central-extensions-of-cyclic
+- grp.extensions.eg-cyclic-by-cyclic
+- grp.extensions.outer-action
+- grp.extensions.split-central-is-direct
+annotations:
+  technique_note:
+  - None from the registry. Part (a) applies the classification of central extensions of a cyclic group;
+    (b) uses that conjugation fixes the identity; (c) is a direct product.
+  related_uses:
+  - Part (b) says that a normal subgroup with exactly two elements is central in any group; for extensions
+    it is the remark that $\operatorname{Aut}(C_2)$ is trivial, so the action of any extension with kernel
+    $C_2$ is trivial ([[grp.extensions.outer-action]]). Part (a) is the coprime case of [[grp.extensions.eg-cyclic-by-cyclic]].

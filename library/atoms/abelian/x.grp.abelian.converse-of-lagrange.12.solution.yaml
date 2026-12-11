@@ -1,0 +1,57 @@
+id: x.grp.abelian.converse-of-lagrange.12.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  (a) The map $\varphi(g) = g^p$ is a homomorphism from $G$ to $G$, since $(gh)^p = g^p h^p$ in an abelian group, and $G^p$ is its image, so it is a subgroup. By Cauchy's theorem there is $x \ne e$ with $x^p = e$; then $\varphi(x) = e = \varphi(e)$, so $\varphi$ is not injective. A map from a finite set to itself that is not injective is not surjective, so $G^p \ne G$.
+
+  (b) Consider the subgroups $M$ of $G$ with $G^p \le M$ and $M \ne G$. They exist, since $G^p$ is one by (a), and there are finitely many, so choose one, $M$, of largest order. We show $[G:M] = p$. Take $x \in G$ outside $M$, and let
+
+  $$M' = M \cup xM \cup x^2 M \cup \cdots \cup x^{p-1} M .$$
+
+  *$M'$ is a subgroup.* For $u, u' \in M$ and $0 \le t, t' < p$, $(x^t u)(x^{t'} u') = x^{t+t'} u u'$. If $t + t' \ge p$, write $x^{t+t'} = x^{t+t'-p} x^p$, with $x^p \in G^p \le M$. So the product lies in $M'$. The inverse of $x^t u$ is $x^{-t} u^{-1}$, which is $u^{-1} \in M$ if $t = 0$ and $x^{p-t} (x^p)^{-1} u^{-1} \in x^{p-t} M$ if $t > 0$. And $e \in M \subseteq M'$.
+
+  *$M' = G$.* $M'$ contains $M$ and also $x \notin M$, so $|M'| > |M|$, and $M'$ contains $G^p$. By the choice of $M$, a subgroup containing $G^p$ and larger than $M$ cannot be different from $G$. So $M' = G$.
+
+  *The $p$ cosets $x^t M$ are distinct.* If $x^t M = x^{t'} M$ with $0 \le t < t' < p$, then $x^{t'-t} \in M$. Since $0 < t' - t < p$ and $p$ is prime, there are integers $\alpha, \beta$ with $\alpha (t' - t) + \beta p = 1$, and then $x = (x^{t'-t})^\alpha (x^p)^\beta \in M$, which is false.
+
+  So $G$ is the union of $p$ distinct cosets of $M$, each with $|M|$ elements, and $[G:M] = p$.
+
+  (c) Strong induction on $|G|$. Let $d$ divide $|G|$. If $d = |G|$, take $G$. Otherwise $|G|/d > 1$; choose a prime $p$ dividing $|G|/d$. By (a) and (b) there is a subgroup $M$ of index $p$, so $|M| = |G|/p$. Writing $|G| = dpt$ gives $|M| = dt$, so $d$ divides $|M|$. As $M$ is abelian and $|M| < |G|$, the induction hypothesis gives a subgroup of $M$ of order $d$, which is a subgroup of $G$ of order $d$. $\blacksquare$
+
+  The proof chooses the prime from $|G|/d$ and works downwards from $G$ through subgroups of prime index, where Proof A chooses it from $d$ and works upwards from a subgroup of prime order. Apart from Cauchy's theorem, used in (a), it forms no quotient group. Cauchy's theorem can also be had without one: in Proof B of it, replace the first isomorphism theorem by counting fibres. For the surjection $f \colon P \to G$ there, $f(x) = f(y)$ exactly when $x^{-1} y \in \ker f$, so each fibre is a coset of $\ker f$, with $|\ker f|$ elements ([[tech.fibres-are-cosets]]); the $|G|$ fibres partition $P$, so $|P| = |G| \cdot |\ker f|$.
+source:
+  path: lessons/groups/abelian/03-converse-of-lagrange.md
+  first: 574
+  last: 607
+solves: x.grp.abelian.converse-of-lagrange.12
+techniques:
+- atom: tech.choose-an-extremal-object
+  citation: '[[tech.study-the-nth-power-map]] in (a), [[tech.choose-an-extremal-object]] in (b), [[tech.induct-on-the-order]]
+    in (c); [[tech.fibres-are-cosets]] in the closing remark.'
+- atom: tech.fibres-are-cosets
+  citation: '[[tech.study-the-nth-power-map]] in (a), [[tech.choose-an-extremal-object]] in (b), [[tech.induct-on-the-order]]
+    in (c); [[tech.fibres-are-cosets]] in the closing remark.'
+- atom: tech.induct-on-the-order
+  citation: '[[tech.study-the-nth-power-map]] in (a), [[tech.choose-an-extremal-object]] in (b), [[tech.induct-on-the-order]]
+    in (c); [[tech.fibres-are-cosets]] in the closing remark.'
+- atom: tech.study-the-nth-power-map
+  citation: '[[tech.study-the-nth-power-map]] in (a), [[tech.choose-an-extremal-object]] in (b), [[tech.induct-on-the-order]]
+    in (c); [[tech.fibres-are-cosets]] in the closing remark.'
+references:
+- grp.abelian.exponent
+- grp.order.zorn
+- grp.series.composition-series
+- tech.choose-an-extremal-object
+- tech.fibres-are-cosets
+- tech.induct-on-the-order
+- tech.study-the-nth-power-map
+annotations:
+  technique_note:
+  - '[[tech.study-the-nth-power-map]] in (a), [[tech.choose-an-extremal-object]] in (b), [[tech.induct-on-the-order]]
+    in (c); [[tech.fibres-are-cosets]] in the closing remark.'
+  related_uses:
+  - Choosing a subgroup of largest order with a property, and showing that anything larger is everything,
+    is the method of [[grp.abelian.exponent]] (with an element of largest order) and, for infinite groups,
+    of the arguments that use [[grp.order.zorn]]; the descent through subgroups of prime index is the
+    shape of [[grp.series.composition-series]] for finite abelian groups.

@@ -1,0 +1,44 @@
+id: grp.cosets.index-two-parity.proof-only-two-cosets
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof of the parity rule: there are only two cosets.**
+
+  *Idea.* For $a \notin H$ the coset $aH$ is the complement of $H$, and $ab$ lies in $aH$ exactly when $b$ lies in $H$. So multiplying by an element outside $H$ swaps "inside" and "outside".
+
+  1. A subgroup is closed under inverses: if $a \in H$ then $a^{-1} \in H$, and if $a^{-1} \in H$ then $a = (a^{-1})^{-1} \in H$.
+
+  2. *Case $a \in H$.* If $b \in H$ then $ab \in H$. If $ab \in H$ then $b = a^{-1}(ab) \in H$. So $ab \in H$ if and only if $b \in H$, which is the claim when $a$ is inside.
+  *Case $a \notin H$.* By part 1 of [[grp.cosets.index-two-normal]], $aH = G \setminus H$. Now $ab \in aH$ if and only if $b \in H$: if $b \in H$ then $ab \in aH$ by definition, and if $ab = ah$ with $h \in H$ then $b = h$ after cancelling $a$. So $ab \notin H$ if and only if $b \in H$; that is, $ab \in H$ if and only if $b \notin H$, which is the claim when $a$ is outside.
+
+  3. Induction on $n$. For $n = 1$ the claim is that $x_1 \in H$ exactly when no factor is outside $H$, which is true. Let $n \ge 2$ and put $y = x_1 \cdots x_{n-1}$. By part 2, $y x_n \in H$ exactly when $y$ and $x_n$ are on the same side of $H$. By the induction hypothesis, $y \in H$ exactly when the number $m$ of factors among $x_1, \dots, x_{n-1}$ that lie outside $H$ is even. If $x_n \in H$, the product is in $H$ exactly when $m$ is even, and the total count of factors outside is $m$. If $x_n \notin H$, the product is in $H$ exactly when $m$ is odd, and the total count is $m + 1$. In both cases the product is in $H$ exactly when the total count is even.
+
+  4. Part 2 says that $\varepsilon_H(ab) = 1$ exactly when $\varepsilon_H(a) = \varepsilon_H(b)$, which is exactly when $\varepsilon_H(a) \varepsilon_H(b) = 1$. Both sides take only the values $1$ and $-1$, so $\varepsilon_H(ab) = \varepsilon_H(a) \varepsilon_H(b)$. The map is onto because $H \ne G$, and its kernel is $\lbrace g : \varepsilon_H(g) = 1 \rbrace = H$.
+
+  5. Let $\varphi : G \to \lbrace 1, -1 \rbrace$ be a homomorphism onto, and $K = \ker \varphi$, a subgroup of $G$ ([[grp.homs.homomorphism]]). Choose $a$ with $\varphi(a) = -1$. For $g \in G$, $\varphi(a^{-1} g) = \varphi(a)^{-1} \varphi(g) = -\varphi(g)$, so $g \notin K$ if and only if $a^{-1} g \in K$, that is, if and only if $g \in aK$. So $G$ is the union of the two cosets $K$ and $aK$, which are different because $a \notin K$, and $[G:K] = 2$. The maps $\varphi$ and $\varepsilon_K$ both take the value $1$ exactly on $K$ and the value $-1$ elsewhere, so they are equal. Together with $\ker \varepsilon_H = H$ from part 4, this shows that the two assignments are inverse to each other. $\blacksquare$
+source:
+  path: lessons/groups/cosets/10-index-two.md
+  first: 252
+  last: 270
+cited_uses:
+- atom: grp.cosets.coset-equality
+  citation: '[[grp.cosets.index-two-normal]] (part 1, through the first paragraph of Proof A), [[grp.cosets.coset-equality]],
+    [[grp.homs.homomorphism]].'
+- atom: grp.cosets.index-two-normal
+  citation: '[[grp.cosets.index-two-normal]] (part 1, through the first paragraph of Proof A), [[grp.cosets.coset-equality]],
+    [[grp.homs.homomorphism]].'
+- atom: grp.homs.homomorphism
+  citation: '[[grp.cosets.index-two-normal]] (part 1, through the first paragraph of Proof A), [[grp.cosets.coset-equality]],
+    [[grp.homs.homomorphism]].'
+legacy_target: grp.cosets.index-two-parity
+references:
+- grp.cosets.coset-equality
+- grp.cosets.index-two-normal
+- grp.homs.homomorphism
+annotations:
+  uses_note:
+  - '[[grp.cosets.index-two-normal]] (part 1, through the first paragraph of Proof A), [[grp.cosets.coset-equality]],
+    [[grp.homs.homomorphism]].'
+  packaging:
+  - Direct, with a case split in part 2 and induction on the number of factors in part 3.

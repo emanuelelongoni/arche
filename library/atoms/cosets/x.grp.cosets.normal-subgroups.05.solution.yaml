@@ -1,0 +1,31 @@
+id: x.grp.cosets.normal-subgroups.05.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** A, C, E, B. Lines D and F do not belong.
+
+  A introduces $g$ and $k$. C needs $k$ and shows $Hk = Hg$. E combines A and C. B multiplies E on the right by $g^{-1}$, using associativity of set products ([[grp.cosets.set-product-laws]]). No other order works: C uses the $k$ of A, E uses C, and B uses E.
+
+  Line F is false: equal cosets can have different representatives, and here only $k \in Hg$ follows, that is $k g^{-1} \in H$. Line D is false: $gH = Hg$ is an equality of sets and does not mean that $g$ commutes with each element of $H$ ([[grp.cosets.false-normal-means-elementwise-commuting]]).
+source:
+  path: lessons/groups/cosets/08-normal-subgroups.md
+  first: 521
+  last: 545
+solves: x.grp.cosets.normal-subgroups.05
+techniques:
+- atom: tech.turn-coset-equality-into-membership
+  citation: '[[tech.turn-coset-equality-into-membership]].'
+references:
+- grp.cosets.coset-equality
+- grp.cosets.false-normal-means-elementwise-commuting
+- grp.cosets.normal-subgroup.proof-cycle-of-implications
+- grp.cosets.set-product-laws
+- tech.turn-coset-equality-into-membership
+annotations:
+  technique_note:
+  - '[[tech.turn-coset-equality-into-membership]].'
+  related_uses:
+  - Line C is the step $4 \Rightarrow 3$ of [[grp.cosets.normal-subgroup.proof-cycle-of-implications]],
+    and Exercise 11 uses it again. Deciding when $Hk = Hg$ by asking whether $g \in Hk$ is also the core
+    of [[grp.cosets.coset-equality]].

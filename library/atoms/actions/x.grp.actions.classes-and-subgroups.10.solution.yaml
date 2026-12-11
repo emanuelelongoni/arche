@@ -1,0 +1,33 @@
+id: x.grp.actions.classes-and-subgroups.10.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** Let $G$ be the set of maps $t \mapsto at + b$ of the field $\mathbb{F}_{11}$ with $a \in \lbrace 1, 3, 9, 5, 4 \rbrace$ and $b \in \mathbb{F}_{11}$, let $N$ be the translations $t \mapsto t + b$, and let $x$ be $t \mapsto t + 1$.
+
+  The set $A = \lbrace 1, 3, 9, 5, 4 \rbrace$ is the set of powers of $3$ modulo $11$ ($3^2 = 9$, $3^3 = 27 \equiv 5$, $3^4 \equiv 15 \equiv 4$, $3^5 \equiv 12 \equiv 1$), a subgroup of order $5$ of the multiplicative group of $\mathbb{F}_{11}$. Write $(a, b)$ for $t \mapsto at + b$. Composition gives $(a, b)(c, d) = (ac, ad + b)$, and $(a,b)^{-1} = (a^{-1}, -a^{-1}b)$, so $G$ is a group of order $55$; it is the semidirect product of $C_{11}$ by $C_5$ acting through multiplication by $A$ ([[grp.products.semidirect-product]]). The map $(a, b) \mapsto a$ is a homomorphism onto $A$ with kernel $N$, so $N$ is normal of index $5$.
+
+  Conjugating: $(a,b)(1,1)(a,b)^{-1} = (a, a + b)(a^{-1}, -a^{-1}b) = (1, a)$. So the class of $x$ in $G$ is $\lbrace t \mapsto t + a : a \in A \rbrace$, with $5$ elements. $N$ is abelian, so these are five classes of $N$. In the terms of [[grp.actions.class-in-normal-subgroup-of-prime-index]]: $(a, b)$ commutes with $x$ only when $a = 1$, so $C_G(x) = N$, nothing outside $N$ commutes with $x$, and case (b) gives $p = 5$ pieces.
+source:
+  path: lessons/groups/actions/11-classes-and-subgroups.md
+  first: 761
+  last: 778
+solves: x.grp.actions.classes-and-subgroups.10
+techniques:
+- atom: tech.build-a-semidirect-product
+  citation: '[[tech.build-a-semidirect-product]]: a group with a normal subgroup of index $5$ on which
+    the quotient acts without fixing $x$ is built from $C_{11}$ and an automorphism of order $5$.'
+references:
+- grp.actions.class-in-normal-subgroup-of-prime-index
+- grp.actions.eg-affine-maps-of-the-line
+- grp.products.semidirect-product
+- grp.zoo.c7-c3
+- grp.zoo.f20
+- tech.build-a-semidirect-product
+annotations:
+  technique_note:
+  - '[[tech.build-a-semidirect-product]]: a group with a normal subgroup of index $5$ on which the quotient
+    acts without fixing $x$ is built from $C_{11}$ and an automorphism of order $5$.'
+  related_uses:
+  - The same construction over $\mathbb{F}_5$ gives the group of order $20$ in [[grp.actions.eg-affine-maps-of-the-line]]
+    and [[grp.zoo.f20]]; over $\mathbb{F}_7$ with an automorphism of order $3$ it gives [[grp.zoo.c7-c3]].

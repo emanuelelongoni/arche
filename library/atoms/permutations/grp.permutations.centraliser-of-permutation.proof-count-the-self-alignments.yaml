@@ -1,0 +1,49 @@
+id: grp.permutations.centraliser-of-permutation.proof-count-the-self-alignments
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  **Proof A of the centraliser formula: write $\tau$ under itself.**
+
+  *Idea.* $\sigma$ commutes with $\tau$ exactly when $\sigma\tau\sigma^{-1} = \tau$, that is, when relabelling $\tau$ by $\sigma$ gives $\tau$ back. Such a relabelling must carry each cycle onto a cycle of the same length, starting anywhere on it. Count the choices.
+
+  Use the notation of part 2 of the theorem, with indices of the entries of $c_j$ read modulo $k_j$. Cycles of length $1$ are written symbols, one for each fixed point, as part 2 of the theorem says: the written cycle $(a)$ records the point $a$, and its entry set is $\lbrace a \rbrace$. Two written cycles $(b_1\,\dots\,b_k)$ and $(a_1\,\dots\,a_k)$ of length $k$ are equal exactly when $b_1, \dots, b_k$ is a rotation of $a_1, \dots, a_k$, that is, $b_t = a_{t+e}$ for all $t$ and some fixed $e$; for $k = 1$ this says $b_1 = a_1$.
+
+  *Description of the centraliser.* Let $\sigma \in S_n$. By [[grp.permutations.conjugation-relabels]], the cycles of $\sigma\tau\sigma^{-1}$ of length at least $2$ are the $(\sigma(a_{j,1})\,\dots\,\sigma(a_{j,k_j}))$ with $k_j \ge 2$. Its fixed points are the $\sigma(a)$ with $a$ fixed by $\tau$, since $\sigma\tau\sigma^{-1}(\sigma(a)) = \sigma(\tau(a))$ equals $\sigma(a)$ exactly when $\tau(a) = a$. So the written cycles of $\sigma\tau\sigma^{-1}$, one $1$-cycle for each fixed point, are $(\sigma(a_{j,1})\,\dots\,\sigma(a_{j,k_j}))$ for $j = 1, \dots, r$. By the uniqueness of the written decomposition with one $1$-cycle per fixed point ([[grp.permutations.cycle-decomposition]]), $\sigma\tau\sigma^{-1} = \tau$ exactly when these written cycles are those of $\tau$, that is, exactly when there are a permutation $\pi$ of $1, \dots, r$ and integers $e_1, \dots, e_r$ with
+
+  $$\sigma(a_{j,t}) = a_{\pi(j),\, t + e_j} \qquad \text{for all } j \text{ and } t, \qquad k_{\pi(j)} = k_j . \qquad (\ast)$$
+
+  ($\pi$ is a permutation because $\sigma$ is a bijection and distinct written cycles of $\tau$ have disjoint entry sets, so distinct $j$ cannot be sent to the same cycle.) Conversely, for any $\pi$ preserving lengths and any $e_1, \dots, e_r$, the rule $(\ast)$ defines a bijection, since it maps the entries of $c_j$ bijectively onto the entries of $c_{\pi(j)}$ and $\pi$ is a bijection; and that bijection commutes with $\tau$ by the description just given.
+
+  *Counting (part 1).* Build an element of the centraliser by successive choices. First choose $\pi$: it permutes the $m_i$ cycles of length $i$ among themselves for each $i$, in $\prod_i m_i!$ ways. Then choose each $e_j$ modulo $k_j$, in $\prod_j k_j = \prod_i i^{m_i}$ ways. Different choices give different $\sigma$: $\sigma(a_{j,1})$ lies in the cycle $c_{\pi(j)}$ at position $1 + e_j$, so $\sigma$ determines $\pi$ and every $e_j$ modulo $k_j$. Hence $|C_{S_n}(\tau)| = \prod_i i^{m_i} m_i!$.
+
+  *Structure (part 2).* The element $c_1^{f_1} \cdots c_r^{f_r}$ of $R$ is the case $\pi = $ identity, $e_j = f_j$ of $(\ast)$, and $w_\pi$ is the case $e_j = 0$; so $R$ and $W$ lie in the centraliser. $R$ is a subgroup by definition. $W$ is closed under products, since $w_\pi w_{\pi'}(a_{j,t}) = w_\pi(a_{\pi'(j),t}) = a_{\pi\pi'(j),t}$, so $w_\pi w_{\pi'} = w_{\pi\pi'}$; it contains $w_{\mathrm{id}} = e$ and the inverse $w_{\pi^{-1}}$ of each $w_\pi$, and different $\pi$ give different $w_\pi$, so $|W| = \prod_i m_i!$. The disjoint cycles $c_j$ commute ([[grp.permutations.disjoint-permutations-commute]]), so $R$ consists of the products $c_1^{f_1} \cdots c_r^{f_r}$, and such a product acts on the entries of $c_j$ as $c_j^{f_j}$; so it determines each $f_j$ modulo $k_j$, and $|R| = \prod_j k_j$. Finally the element given by $(\ast)$ is $u\, w_\pi$ with $u = \prod_l c_l^{e_{\pi^{-1}(l)}}$: indeed $w_\pi$ sends $a_{j,t}$ to $a_{\pi(j),t}$, and then $u$ moves it $e_j$ places along $c_{\pi(j)}$. For uniqueness, let $u' w_{\pi'}$ be any product with $u' = \prod_l c_l^{f_l} \in R$ and $w_{\pi'} \in W$. It sends $a_{j,t}$ to $a_{\pi'(j),\, t + f_{\pi'(j)}}$, so it is the element given by $(\ast)$ with $\pi = \pi'$ and $e_j = f_{\pi'(j)}$. Since an element of the centraliser determines $\pi$ and each $e_j$ modulo $k_j$, two such products that are equal have the same $\pi'$, so the same $w_{\pi'}$, and the same $f_l$ modulo $k_l$, so the same $u'$. So the factorisation is unique. $\blacksquare$
+source:
+  path: lessons/groups/permutations/03-conjugacy.md
+  first: 244
+  last: 263
+cited_uses:
+- atom: grp.cosets.centraliser
+  citation: '[[grp.cosets.centraliser]] ($\sigma$ commutes with $\tau$ exactly when $\sigma\tau\sigma^{-1}
+    = \tau$), [[grp.permutations.conjugation-relabels]], [[grp.permutations.cycle-decomposition]], [[grp.permutations.disjoint-permutations-commute]].'
+- atom: grp.permutations.conjugation-relabels
+  citation: '[[grp.cosets.centraliser]] ($\sigma$ commutes with $\tau$ exactly when $\sigma\tau\sigma^{-1}
+    = \tau$), [[grp.permutations.conjugation-relabels]], [[grp.permutations.cycle-decomposition]], [[grp.permutations.disjoint-permutations-commute]].'
+- atom: grp.permutations.cycle-decomposition
+  citation: '[[grp.cosets.centraliser]] ($\sigma$ commutes with $\tau$ exactly when $\sigma\tau\sigma^{-1}
+    = \tau$), [[grp.permutations.conjugation-relabels]], [[grp.permutations.cycle-decomposition]], [[grp.permutations.disjoint-permutations-commute]].'
+- atom: grp.permutations.disjoint-permutations-commute
+  citation: '[[grp.cosets.centraliser]] ($\sigma$ commutes with $\tau$ exactly when $\sigma\tau\sigma^{-1}
+    = \tau$), [[grp.permutations.conjugation-relabels]], [[grp.permutations.cycle-decomposition]], [[grp.permutations.disjoint-permutations-commute]].'
+legacy_target: grp.permutations.centraliser-of-permutation
+references:
+- grp.cosets.centraliser
+- grp.permutations.conjugation-relabels
+- grp.permutations.cycle-decomposition
+- grp.permutations.disjoint-permutations-commute
+annotations:
+  uses_note:
+  - '[[grp.cosets.centraliser]] ($\sigma$ commutes with $\tau$ exactly when $\sigma\tau\sigma^{-1} = \tau$),
+    [[grp.permutations.conjugation-relabels]], [[grp.permutations.cycle-decomposition]], [[grp.permutations.disjoint-permutations-commute]].'
+  packaging:
+  - 'Direct: a description of the set, then a count by successive choices.'

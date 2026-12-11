@@ -1,0 +1,41 @@
+id: x.tech.recognise-a-product-from-inside.14.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* A semidirect splitting is in plain view for every $n$. A direct one needs two normal subgroups, so the normal subgroups of $D_n$ have to be listed, and the move then tested on each pair.
+
+  **Answer.** $D_n$ is a semidirect product of two non-trivial subgroups for every $n \ge 3$. It is a direct product of two non-trivial subgroups exactly when $n \equiv 2 \pmod 4$, and then $D_n \cong C_2 \times D_{n/2}$ (for $n = 6$, $D_{n/2} = D_3 \cong S_3$).
+
+  *Experiment.* $D_3 \cong S_3$ is not a direct product (its only proper non-trivial normal subgroup is $A_3$). $D_4$ is not ([[grp.products.eg-d6-centre-times-s3]] shows that every subgroup of order $4$ contains the centre $\lbrace e, r^2 \rbrace$). $D_6 \cong C_2 \times S_3$, as in [[tech.recognise-a-product-from-inside.eg-hexagon]]. $D_5$ and $D_8$ are not, and $D_{10} \cong C_2 \times D_5$ is. The pattern suggests $n \equiv 2 \pmod 4$.
+
+  *Semidirect, always.* $D_n = \langle r \rangle \rtimes \langle s \rangle$: index $2$, a reflection outside, $n \cdot 2 = 2n$.
+
+  *Normal subgroups.* Every subgroup of $\langle r \rangle$ is normal in $D_n$: it is $\langle r^d \rangle$ for some $d$ dividing $n$, and conjugation sends $r^d$ to $r^{\pm d}$. Let $K$ be a normal subgroup containing a reflection $r^i s$. Conjugating by $r$ gives $r^{i+2} s \in K$, and $(r^{i+2} s)(r^i s) = r^{i+2} r^{-i} s s = r^2$, so $r^2 \in K$. If $n$ is odd then $\langle r^2 \rangle = \langle r \rangle$ and $K = D_n$. If $n$ is even, $K$ contains $\langle r^2 \rangle$, of index $4$, and the reflection $r^i s$, so $K$ is $\langle r^2, s \rangle$, $\langle r^2, rs \rangle$ (each of index $2$) or $D_n$.
+
+  *Which pairs give a direct product.* Suppose $D_n$ is the internal direct product of normal subgroups $A$ and $B$, neither trivial; neither is $D_n$, since then the other would be trivial. They cannot both lie in $\langle r \rangle$, since then $AB \subseteq \langle r \rangle$. So one of them, say $B$, contains a reflection; then $n$ is even and $B$ has index $2$, so $|A| = 2$. A normal subgroup of order $2$ is central, and the centre of $D_n$ for even $n$ is $\lbrace e, r^{n/2} \rbrace$ (a reflection does not commute with $r$, as $r (r^i s) r^{-1} = r^{i+2} s$, and $r^k$ commutes with $s$ exactly when $r^{2k} = e$). So $A = \langle r^{n/2} \rangle$. Both index-$2$ subgroups contain $\langle r^2 \rangle$, so $A \cap B = \lbrace e \rbrace$ forces $r^{n/2} \notin \langle r^2 \rangle$, that is, $n/2$ odd, $n \equiv 2 \pmod 4$.
+
+  Conversely let $n = 2m$ with $m$ odd. $A = \langle r^m \rangle$ is central, hence normal; $B = \langle r^2, s \rangle$ has index $2$, hence is normal, and it is the dihedral group of the $m$-gon formed by alternate vertices, so $B \cong D_m$ (for $m \ge 3$). The rotations in $B$ are the even powers of $r$, and $r^m$ with $m$ odd is not one of them, so $A \cap B = \lbrace e \rbrace$; $2 \cdot 2m = 4m = |D_n|$. So $D_n = A \times B \cong C_2 \times D_m$.
+
+  *What else a reader might find.* The obstruction for $n \equiv 0 \pmod 4$ is the centre: every normal subgroup of index $2$ contains $r^{n/2}$, and $r^{n/2}$ is the only candidate for a direct factor of order $2$. A reader may also find many semidirect splittings besides $\langle r \rangle \rtimes \langle s \rangle$: whenever $n = de$ with $d \ge 2$, $e \ge 3$ and $\gcd(d, e) = 1$, take the normal subgroup $N = \langle r^e \rangle$, of order $d$, and $H = \langle r^d, s \rangle \cong D_e$, of order $2e$. Their orders need not be coprime (both are even when $d$ is even), so the intersection is argued directly. $N$ consists of rotations, and the rotations in $H$ are the powers of $r^d$; so an element of $N \cap H$ lies in $\langle r^e \rangle \cap \langle r^d \rangle$, whose order divides both $d$ and $e$ by Lagrange's theorem, and is therefore $1$. Then $|NH| = d \cdot 2e = 2n$, so $D_n = N \rtimes H \cong C_d \rtimes D_e$. For instance $D_{15} = \langle r^3 \rangle \rtimes \langle r^5, s \rangle \cong C_5 \rtimes D_3$, and $D_{12} = \langle r^3 \rangle \rtimes \langle r^4, s \rangle \cong C_4 \rtimes D_3$, where the orders $4$ and $6$ are not coprime.
+source:
+  path: lessons/techniques/recognise-a-product-from-inside.md
+  first: 583
+  last: 610
+solves: x.tech.recognise-a-product-from-inside.14
+techniques:
+- atom: tech.recognise-a-product-from-inside
+  citation: '[[tech.recognise-a-product-from-inside]], applied to each pair from a list of the normal
+    subgroups.'
+references:
+- grp.products.dihedral-direct-decomposition
+- grp.products.eg-d6-centre-times-s3
+- grp.products.false-dihedral-is-direct
+- grp.zoo.dn
+- tech.recognise-a-product-from-inside
+- tech.recognise-a-product-from-inside.eg-hexagon
+annotations:
+  technique_note:
+  - '[[tech.recognise-a-product-from-inside]], applied to each pair from a list of the normal subgroups.'
+  related_uses:
+  - '[[grp.products.dihedral-direct-decomposition]]; [[grp.products.false-dihedral-is-direct]]; [[grp.zoo.dn]].'

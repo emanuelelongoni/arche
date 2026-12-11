@@ -1,0 +1,16 @@
+id: grp.cosets.false-index-of-intersection-is-product.witness
+kind: witness
+cluster: cosets
+status: draft
+body: |-
+  $H = K = 2\mathbb{Z}$ in $\mathbb{Z}$: $[\mathbb{Z} : H \cap K] = 2$ and $[\mathbb{Z}:H][\mathbb{Z}:K] = 4$. A witness with $H \ne K$ is $4\mathbb{Z}$ and $6\mathbb{Z}$: $12 < 24$, as in the pair at the start.
+
+  *Where the argument fails.* The argument behind it counts pairs of cosets, and the map $\psi$ of Proof B of [[grp.cosets.poincare]] is injective but need not be onto. By [[grp.cosets.index-of-intersection-equality]] it is onto exactly when $HK = G$; here $H + K = H \ne \mathbb{Z}$.
+source:
+  path: lessons/groups/cosets/05-poincare.md
+  first: 333
+  last: 341
+refutes: grp.cosets.false-index-of-intersection-is-product
+references:
+- grp.cosets.index-of-intersection-equality
+- grp.cosets.poincare

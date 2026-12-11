@@ -1,0 +1,30 @@
+id: x.grp.nilpotent.central-series.03.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  **Answer.** (a) True. (b) True. (c) True. (d) False. (e) True.
+
+  (a) $Z_1 = 1 = Z_0$, so the upper series stalls at step $0$ ([[grp.nilpotent.upper-central-series]], part 4).
+  (b) $\gamma_2 = G' = G = \gamma_1$, so the lower series stalls at step $1$ ([[grp.nilpotent.lower-central-series]], part 3).
+  (c) Stalling at step $1$.
+  (d) $S_3$ has trivial centre and $S_3' = A_3 \ne S_3$.
+  (e) If $Z(G) = 1$ then by (a) every $Z_i = 1 \ne G$, against the hypothesis.
+source:
+  path: lessons/groups/nilpotent/01-central-series.md
+  first: 492
+  last: 517
+solves: x.grp.nilpotent.central-series.03
+techniques: []
+references:
+- grp.nilpotent.central-quotient-criterion
+- grp.nilpotent.lower-central-series
+- grp.nilpotent.normal-meets-centre
+- grp.nilpotent.upper-central-series
+annotations:
+  technique_note:
+  - None from the registry. Each true part reads off the stalling property of a series, and (d) is settled
+    by the first non-abelian group.
+  related_uses:
+  - Part (e) is the first step of every induction through the centre, for instance [[grp.nilpotent.central-quotient-criterion]]
+    and [[grp.nilpotent.normal-meets-centre]].

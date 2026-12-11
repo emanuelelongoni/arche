@@ -1,0 +1,21 @@
+id: tech.ask-for-the-converse.eg-coprime-product-cyclic
+kind: example
+cluster: techniques
+status: draft
+body: |-
+  **A product of two cyclic groups.** *Serves* [[grp.products.crt]].
+
+  *Theorem.* If $\gcd(m, n) = 1$ then $C_m \times C_n$ is cyclic. With generators $a$ of $C_m$ and $b$ of $C_n$, the elements $(a, e)$ and $(e, b)$ commute and have coprime orders $m$ and $n$, so their product $(a, b)$ has order $mn$ ([[grp.foundations.commuting-coprime-orders]]). *Converse.* If $C_m \times C_n$ is cyclic, then $\gcd(m, n) = 1$.
+
+  *Search.* $C_2 \times C_2 = V_4$ is not cyclic, nor is $C_2 \times C_4$ (no element of order $8$), nor $C_3 \times C_3$; nothing contradicts the converse.
+
+  *Proof.* Let $L = \operatorname{lcm}(m, n) = mn / \gcd(m, n)$. For every element $(x, y)$, $(x, y)^L = (x^L, y^L) = (e, e)$, since $m$ and $n$ divide $L$. So every element has order dividing $L$, and in particular at most $L$. A generator would have order $mn$, so $mn \le L = mn / \gcd(m, n)$, and $\gcd(m, n) = 1$.
+
+  The proof of the converse uses an idea the theorem did not: a bound on the orders of *all* elements (the exponent), where the theorem exhibited *one* element of large order. This is common. A converse turns a construction into a constraint, or the reverse, and needs the other kind of argument.
+source:
+  path: lessons/techniques/ask-for-the-converse.md
+  first: 142
+  last: 152
+references:
+- grp.foundations.commuting-coprime-orders
+- grp.products.crt

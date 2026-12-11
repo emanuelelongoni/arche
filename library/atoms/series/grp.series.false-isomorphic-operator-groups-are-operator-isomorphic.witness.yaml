@@ -1,0 +1,16 @@
+id: grp.series.false-isomorphic-operator-groups-are-operator-isomorphic.witness
+kind: witness
+cluster: series
+status: draft
+body: |-
+  $C_2$ with one operator $w$, once acting as the identity and once as the trivial endomorphism $x \mapsto e$. Both are $W$-simple, since $C_2$ is simple. They are isomorphic as groups, but the only isomorphism $\varphi : C_2 \to C_2$ is the identity, and $\varphi(w(x)) = w(\varphi(x))$ would say $x = e$ for the generator $x$. This is the least witness, since the trivial group carries only one $W$-structure. Similarly $C_3$ with $w$ acting as the identity and as inversion.
+
+  For series, take $G = C_2 \times C_2 \times C_2$, written additively, with one operator $w(x, y, z) = (x, 0, 0)$. The subgroups $A = \lbrace (x, y, 0) \rbrace$ and $B = \lbrace (0, y, z) \rbrace$ are $W$-subgroups ($w$ maps $A$ into $A$ and $B$ to $0$), so $G > A > 0$ and $G > B > 0$ are $W$-series. Each has one factor of order $2$ and one of order $4$, isomorphic to $C_2$ and $C_2 \times C_2$, so the two series are equivalent. On $G/A$, $w$ acts as the trivial endomorphism, since $w(G) \subseteq A$; on $G/B$ it acts as the identity, since $w(x, y, z) - (x, y, z) = (0, -y, -z) \in B$. A bijection of factors respecting orders must match $G/A$ with $G/B$, and these are not $W$-isomorphic, as for $C_2$ above. So the series are not $W$-equivalent. They are not $W$-composition series: $A$ and $B$ are not $W$-simple.
+
+  *Where the argument fails.* A $W$-isomorphism must carry the action of each operator on one group to its action on the other. The $W$-composition factors record the group *and* how the operators act on it, and the Jordan–Hölder theorem with operators asserts that this finer information is an invariant.
+source:
+  path: lessons/groups/series/07-groups-with-operators.md
+  first: 453
+  last: 463
+refutes: grp.series.false-isomorphic-operator-groups-are-operator-isomorphic
+references: []

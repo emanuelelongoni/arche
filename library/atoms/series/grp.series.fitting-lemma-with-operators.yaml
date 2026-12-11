@@ -1,0 +1,20 @@
+id: grp.series.fitting-lemma-with-operators
+kind: statement
+cluster: series
+status: draft
+body: |-
+  **Theorem (Fitting's lemma for a group with operators).** Let $W$ be a set and $G$ a group with operator set $W$ ([[grp.series.operator-group]]). Suppose that every ascending sequence and every descending sequence of normal $W$-subgroups of $G$ is eventually constant. Let $f : G \to G$ be a $W$-homomorphism that is also a normal endomorphism of $G$. Then the conclusions of [[grp.series.fitting-lemma]] hold, and the stable image $H$ and the stable kernel $K$ are normal $W$-subgroups of $G$.
+
+  With $W$ empty this is Fitting's lemma. The hypothesis can be weaker than Max-n and Min-n, since only normal subgroups invariant under every operator are considered; that is the point of the operator form. A vector space of finite dimension $d \ge 1$ over an infinite field is an abelian group with neither chain condition on subgroups, and with both on subspaces.
+source:
+  path: lessons/groups/series/12-fitting-lemma.md
+  first: 199
+  last: 203
+references:
+- grp.series.fitting-lemma
+- grp.series.operator-group
+relations:
+- relation: generalises
+  target: grp.series.fitting-lemma
+  reason: With an empty set of operators the admissible subgroups are all subgroups and the operator form
+    is the lemma itself.

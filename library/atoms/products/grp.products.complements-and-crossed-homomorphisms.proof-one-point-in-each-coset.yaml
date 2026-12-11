@@ -1,0 +1,67 @@
+id: grp.products.complements-and-crossed-homomorphisms.proof-one-point-in-each-coset
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof A of the theorem on crossed homomorphisms: one point in each coset.**
+
+  *Idea.* The cosets of $N$ are the sets $Nh$ with $h \in H$, one for each $h$. A complement picks one point $d(h)h$ from each; multiplying two such points and moving $h$ past $d(k)$ gives the crossed rule.
+
+  Throughout we use unique factorisation ([[grp.products.semidirect-unique-factorisation]]): every element of $G$ is $mh$ with $m \in N$, $h \in H$, for exactly one pair. In particular the coset $Nh$ contains $d(l)\, l$ only for $l = h$.
+
+  *Part 1.* Let $d : H \to N$ be a map. For $h, k \in H$,
+
+  $$\bigl(d(h)\, h\bigr)\bigl(d(k)\, k\bigr) = d(h)\, \bigl(h\, d(k)\, h^{-1}\bigr)\, hk = d(h)\, \varphi_h\bigl(d(k)\bigr) \cdot hk ,$$
+
+  with $d(h)\varphi_h(d(k)) \in N$ and $hk \in H$. This element lies in $H_d$ exactly when it equals $d(l)\, l$ for some $l \in H$, and by unique factorisation exactly when $l = hk$ and $d(hk) = d(h)\, \varphi_h(d(k))$. So $H_d$ is closed under multiplication if and only if $d$ is a crossed homomorphism.
+
+  If $d$ is a crossed homomorphism, $d(e) = e$ (the definition [[grp.products.crossed-homomorphism]]), so $e = d(e)\, e \in H_d$; and the inverse of $d(h)h$ is $h^{-1} d(h)^{-1} = \varphi_{h^{-1}}(d(h)^{-1})\, h^{-1}$, which equals $d(h^{-1})\, h^{-1}$ because $e = d(h^{-1} h) = d(h^{-1})\, \varphi_{h^{-1}}(d(h))$. So $H_d$ is a subgroup. Conversely, if $H_d$ is a subgroup it is closed under multiplication, so $d$ is crossed. Each coset $Nh$ contains exactly one element of $H_d$, namely $d(h)h$, by unique factorisation; so a subgroup $H_d$ is a complement (the remark after [[grp.products.complement]]).
+
+  *Part 2.* Let $K$ be a complement. It contains exactly one element of each coset $Nh$, and that element is $m h$ for a unique $m \in N$; call it $d(h)$. Then $K = H_d$, and $d$ is crossed by part 1. If also $K = H_{d'}$, then $d(h)h$ and $d'(h)h$ are both the element of $K$ in $Nh$, so $d = d'$. The trivial map gives $H_d = H$.
+
+  *Part 3.* For $n \in N$ and $h \in H$,
+
+  $$n\, d(h)\, h\, n^{-1} = n\, d(h)\, \bigl(h n^{-1} h^{-1}\bigr)\, h = \bigl(n\, d(h)\, \varphi_h(n)^{-1}\bigr)\, h = d'(h)\, h ,$$
+
+  so $n H_d n^{-1} = H_{d'}$. This set is a subgroup, being a conjugate of one, so $d'$ is crossed by part 1. With $d$ trivial, $d' = \delta_n$.
+
+  *Part 4.* Let $N$ be abelian. If $d, d'$ are crossed then
+
+  $$(dd')(hk) = d(h)\, \varphi_h(d(k))\, d'(h)\, \varphi_h(d'(k)) = (dd')(h)\, \varphi_h\bigl((dd')(k)\bigr),$$
+
+  rearranging in the abelian group $N$ and using that $\varphi_h$ is a homomorphism. The trivial map is crossed, and the pointwise inverse $h \mapsto d(h)^{-1}$ is crossed by the same rearrangement. So $Z^1(H, N)$ is a group, abelian because $N$ is. The map $n \mapsto \delta_n$ is a homomorphism: $\delta_{nm}(h) = nm\, \varphi_h(nm)^{-1} = n \varphi_h(n)^{-1} \cdot m \varphi_h(m)^{-1} = \delta_n(h)\, \delta_m(h)$, again because $N$ is abelian. Its image is $B^1(H, N)$ by definition, which is therefore a subgroup. Its kernel is the set of $n$ with $\varphi_h(n) = n$, that is $hnh^{-1} = n$, for all $h$: the centraliser $C_N(H)$.
+
+  By [[grp.products.complements-are-isomorphic]], part 3, $H_d$ and $H_{d'}$ are conjugate in $G$ exactly when $H_{d'} = n H_d n^{-1}$ for some $n \in N$. By part 3 of this theorem and the uniqueness in part 2, that happens exactly when $d'(h) = n\, d(h)\, \varphi_h(n)^{-1} = \delta_n(h)\, d(h)$ for all $h$ (using again that $N$ is abelian), that is, when $d' d^{-1} = \delta_n \in B^1(H, N)$. So the conjugacy class of $H_d$ is $\lbrace H_{d''} : d'' \in d\, B^1(H, N) \rbrace$, and classes correspond to cosets of $B^1(H, N)$. Since $d \mapsto H_d$ is injective, the class of $H_d$ has $|B^1(H, N)|$ members, and $|B^1(H, N)| = [N : C_N(H)]$ by the first isomorphism theorem ([[grp.homs.first-isomorphism]]) applied to $n \mapsto \delta_n$. $\blacksquare$
+source:
+  path: lessons/groups/products/09-complements-and-splitting.md
+  first: 281
+  last: 314
+cited_uses:
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.products.semidirect-unique-factorisation]], [[grp.products.complement]], [[grp.products.crossed-homomorphism]],
+    [[grp.products.complements-are-isomorphic]], [[grp.homs.first-isomorphism]].'
+- atom: grp.products.complement
+  citation: '[[grp.products.semidirect-unique-factorisation]], [[grp.products.complement]], [[grp.products.crossed-homomorphism]],
+    [[grp.products.complements-are-isomorphic]], [[grp.homs.first-isomorphism]].'
+- atom: grp.products.complements-are-isomorphic
+  citation: '[[grp.products.semidirect-unique-factorisation]], [[grp.products.complement]], [[grp.products.crossed-homomorphism]],
+    [[grp.products.complements-are-isomorphic]], [[grp.homs.first-isomorphism]].'
+- atom: grp.products.crossed-homomorphism
+  citation: '[[grp.products.semidirect-unique-factorisation]], [[grp.products.complement]], [[grp.products.crossed-homomorphism]],
+    [[grp.products.complements-are-isomorphic]], [[grp.homs.first-isomorphism]].'
+- atom: grp.products.semidirect-unique-factorisation
+  citation: '[[grp.products.semidirect-unique-factorisation]], [[grp.products.complement]], [[grp.products.crossed-homomorphism]],
+    [[grp.products.complements-are-isomorphic]], [[grp.homs.first-isomorphism]].'
+legacy_target: grp.products.complements-and-crossed-homomorphisms
+references:
+- grp.homs.first-isomorphism
+- grp.products.complement
+- grp.products.complements-are-isomorphic
+- grp.products.crossed-homomorphism
+- grp.products.semidirect-unique-factorisation
+annotations:
+  uses_note:
+  - '[[grp.products.semidirect-unique-factorisation]], [[grp.products.complement]], [[grp.products.crossed-homomorphism]],
+    [[grp.products.complements-are-isomorphic]], [[grp.homs.first-isomorphism]].'
+  packaging:
+  - Direct, part by part.

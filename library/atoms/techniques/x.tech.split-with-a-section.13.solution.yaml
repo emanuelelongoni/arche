@@ -1,0 +1,37 @@
+id: x.tech.split-with-a-section.13.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* A section of $d$ halves every element homomorphically, and the element $\tfrac12$, of order $2$, would have to go to an element of order $2$ that doubles to $\tfrac12$. In (b), a complement of $P$ is in plain view: the elements of odd order.
+
+  **Answer.** (a) False. (b) True.
+
+  (a) $d$ is onto, since $x = d(x/2)$, and $d(x) = 0$ exactly when $2x \in \mathbb{Z}$. If $s$ were a homomorphic section, then $2 s(\tfrac12) = s(\tfrac12) + s(\tfrac12) = s(1) = s(0) = 0$, while $d(s(\tfrac12)) = \tfrac12$ says $2 s(\tfrac12) = \tfrac12 \ne 0$. Equivalently: the lifts of $\tfrac12$ are $\tfrac14$ and $\tfrac34$, both of order $4$.
+
+  (b) Let $R$ be the set of elements of odd order, a subgroup since $\mathbb{Q}/\mathbb{Z}$ is abelian. $P \cap R = \lbrace 0 \rbrace$, since an order that is both odd and a power of $2$ is $1$. And $P + R$ is everything: an element $\tfrac{a}{2^k m}$ with $m$ odd has order dividing $2^k m$, and [[grp.abelian.coprime-splitting]], applied to the cyclic subgroup it generates, writes it as the sum of an element of order dividing $2^k$ and one of order dividing $m$. So $R$ is a complement of $P$ and the quotient map splits, $\mathbb{Q}/\mathbb{Z} = P \oplus R$.
+source:
+  path: lessons/techniques/split-with-a-section.md
+  first: 478
+  last: 500
+solves: x.tech.split-with-a-section.13
+techniques:
+- atom: tech.recognise-a-product-from-inside
+  citation: (a) [[tech.rule-out-a-complement-by-element-orders]]. (b) [[tech.recognise-a-product-from-inside]],
+    with the splitting into primary parts.
+- atom: tech.rule-out-a-complement-by-element-orders
+  citation: (a) [[tech.rule-out-a-complement-by-element-orders]]. (b) [[tech.recognise-a-product-from-inside]],
+    with the splitting into primary parts.
+references:
+- grp.abelian.coprime-splitting
+- grp.abelian.eg-q-mod-z-primary
+- grp.abelian.torsion-primary-decomposition
+- grp.zoo.q-and-q-mod-z
+- tech.recognise-a-product-from-inside
+- tech.rule-out-a-complement-by-element-orders
+annotations:
+  technique_note:
+  - (a) [[tech.rule-out-a-complement-by-element-orders]]. (b) [[tech.recognise-a-product-from-inside]],
+    with the splitting into primary parts.
+  related_uses:
+  - '[[grp.zoo.q-and-q-mod-z]]; [[grp.abelian.torsion-primary-decomposition]]; [[grp.abelian.eg-q-mod-z-primary]].'

@@ -1,0 +1,28 @@
+id: grp.order.counting-by-classes.proof-disjoint-union
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof of counting by classes.**
+
+  *Idea.* The classes are pairwise disjoint and cover $X$, so their sizes add up to $|X|$.
+
+  By [[grp.order.equivalence-and-partition]], statement 1, the classes $C_1, \dots, C_m$ form a partition of $X$: each element of $X$ lies in exactly one of them. So counting the elements of $X$ one class at a time counts each element exactly once, and $|X| = |C_1| + \dots + |C_m|$. If every $|C_i|$ equals $k$, with $k \ge 1$, the sum is $mk$, so $m = |X|/k$. $\blacksquare$
+
+
+  No proof by a different idea is offered here. What changes from one application to the next is the relation chosen, and all the work lies there (the examples on $C_{12}$ and on pairing $x$ with $x^{-1}$, and Exercises 15 and 16).
+source:
+  path: lessons/groups/order/02-equivalence-and-partition.md
+  first: 274
+  last: 285
+cited_uses:
+- atom: grp.order.equivalence-and-partition
+  citation: '[[grp.order.equivalence-and-partition]].'
+legacy_target: grp.order.counting-by-classes
+references:
+- grp.order.equivalence-and-partition
+annotations:
+  uses_note:
+  - '[[grp.order.equivalence-and-partition]].'
+  packaging:
+  - Direct.

@@ -1,0 +1,14 @@
+id: grp.order.false-monotone-is-homomorphism.witness
+kind: witness
+cluster: order
+status: draft
+body: |-
+  Let $M = \lbrace 0, a, b, 1 \rbrace$ with $0 < a < 1$, $0 < b < 1$ and $a, b$ incomparable, and let $C = \lbrace 0, 1 \rbrace$ be the chain with $0 < 1$. Define $f(0) = 0$ and $f(a) = f(b) = f(1) = 1$. If $x \le y$ in $M$ then $f(x) \le f(y)$, because the only element with value $0$ is $0$, which lies below everything. But $f(a \wedge b) = f(0) = 0$, while $f(a) \wedge f(b) = 1$. ($f$ does preserve joins.) Even a bijection can fail: $g(0) = 0$, $g(a) = 1$, $g(b) = 2$, $g(1) = 3$, from $M$ to the chain $0 < 1 < 2 < 3$, is order-preserving and bijective, and $g(a \wedge b) = 0 \ne 1 = g(a) \wedge g(b)$. It is not an order isomorphism: $g(a) \le g(b)$ but $a \not\le b$.
+
+  *Where the argument fails.* An order-preserving map gives only half of each equation: $x \wedge y \le x$ and $x \wedge y \le y$ give $f(x \wedge y) \le f(x)$ and $f(x \wedge y) \le f(y)$, so $f(x \wedge y) \le f(x) \wedge f(y)$; dually $f(x) \vee f(y) \le f(x \vee y)$. The reverse inequalities need more. Statement 4 gets them from the inverse being order-preserving as well.
+source:
+  path: lessons/groups/order/09-lattice.md
+  first: 450
+  last: 458
+refutes: grp.order.false-monotone-is-homomorphism
+references: []

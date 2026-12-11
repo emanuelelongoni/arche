@@ -1,0 +1,19 @@
+id: grp.foundations.cayley-table-latin
+cluster: foundations
+source:
+  path: lessons/groups/foundations/03-first-consequences.md
+  first: 143
+  last: 151
+references: []
+body: For a finite group G listed without repetitions, each row and column of its multiplication table
+  contains each element once.
+kind: statement
+status: draft
+requires:
+- atom: grp.foundations.cayley-table
+  capability: read
+  reason: Specifies what the row and column labels mean.
+lean:
+  path: lean/Arche/Lessons/Foundations/FirstConsequences.lean
+  declaration: Arche.Lessons.Foundations.FirstConsequences.tableRowsColumns
+  scope: corresponding table property

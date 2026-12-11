@@ -1,0 +1,38 @@
+id: grp.cosets.normal-subgroup
+kind: definition
+cluster: cosets
+status: draft
+body: |-
+  **Definition and theorem (normal subgroup).** Let $H$ be a subgroup of $G$. The following seven conditions are equivalent.
+
+  1. $g H g^{-1} = H$ for every $g \in G$.
+  2. $g H g^{-1} \subseteq H$ for every $g \in G$; that is, $g h g^{-1} \in H$ for all $g \in G$ and $h \in H$.
+  3. $gH = Hg$ for every $g \in G$.
+  4. Every left coset of $H$ is a right coset of $H$; and, equivalently, every right coset of $H$ is a left coset of $H$.
+  5. $H$ is a union of conjugacy classes of $G$: with each of its elements it contains the whole class of that element.
+  6. For all $a, b \in G$: $ab \in H$ if and only if $ba \in H$.
+  7. The set product of any two left cosets of $H$ is a left coset of $H$. (When this holds, $(aH)(bH) = abH$ for all $a, b \in G$.)
+
+  $H$ is **normal in $G$**, written $H \trianglelefteq G$, when these hold. No finiteness is assumed anywhere. Conditions 1 and 2 differ only in "$=$" against "$\subseteq$": inclusion for *every* $g$ already forces equality, although inclusion for one particular $g$ does not ([[grp.cosets.false-one-sided-containment]]).
+
+  Some authors also use a second symbol, a strict version of this one, for a normal subgroup that is not the whole group. This library uses one symbol only and says "proper" in words when it is needed.
+source:
+  path: lessons/groups/cosets/08-normal-subgroups.md
+  first: 151
+  last: 165
+references:
+- grp.cosets.false-one-sided-containment
+relations:
+- relation: uses
+  target: grp.cosets.coset-equality
+  reason: One of the equivalent descriptions of a normal subgroup N is that gN = Ng for every g; comparing
+    the criteria aN = bN iff a^{-1}b in N and Na = Nb iff ab^{-1} in N is how the descriptions are related.
+- relation: uses
+  target: grp.cosets.conjugate-subgroup
+  reason: A subgroup is normal when it equals each of its conjugates g N g^{-1}; the facts about conjugate
+    subgroups proved here (same order, same index, conjugating twice) are what the next lesson starts
+    from.
+- relation: uses
+  target: grp.cosets.conjugate-subgroup
+  reason: A subgroup is normal when it equals every one of its conjugates; the proof that one-sided containment
+    for all g suffices conjugates the inclusion for g^{-1} by g.

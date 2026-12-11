@@ -1,0 +1,37 @@
+id: x.grp.classification.order-8.10.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **Answer.** A, B, C, D, E, with A and B in either order: B, A, C, D, E is equally correct. Lines F and G do not belong.
+
+  Lines A and B do not depend on each other, and C needs both. Line B uses the orbit–stabiliser theorem ([[grp.actions.orbit-stabiliser-index]] and [[grp.actions.orbit-stabiliser-finite-count]]): the orbit of $x$ has $[Q_8 : (Q_8)_x] = 8 / |(Q_8)_x|$ points. Line C combines A and B. D closes the contradiction, and E applies the claim to $X = \lbrace 1, \dots, n \rbrace$.
+
+  Line F is false. Within one orbit the stabilisers are conjugate, and in $Q_8$ conjugate subgroups are equal; but points in different orbits can have different stabilisers. Let $Q_8$ act by left multiplication on the set made of the eight elements of $Q_8$ and the two left cosets of $\langle i \rangle$, ten points in all. Only $1$ fixes a point of the first orbit, since $gx = x$ forces $g = 1$, so the action satisfies the hypothesis of the claim; yet the stabilisers are $\lbrace 1 \rbrace$ on the first orbit and $\langle i \rangle$ on the second. And the proof does not need it. Line G is false: an element of order $2$ need not fix any point (in the action of $Q_8$ on itself by left multiplication, $-1$ fixes none).
+
+  The bound is reached: $Q_8$ acting on itself by left multiplication is a subgroup of $S_8$, as in Exercise 7(a). By contrast $D_4$ lies in $S_4$, as the symmetries of a square.
+source:
+  path: lessons/groups/classification/03-order-8.md
+  first: 619
+  last: 648
+solves: x.grp.classification.order-8.10
+techniques:
+- atom: tech.let-the-group-act
+  citation: '[[tech.let-the-group-act]]: the question about subgroups of $S_n$ becomes one about stabilisers
+    of an action.'
+references:
+- grp.actions.n-factorial
+- grp.actions.orbit-stabiliser-finite-count
+- grp.actions.orbit-stabiliser-index
+- grp.permutations.cayley
+- grp.pgroups.unique-subgroup-of-order-p
+- tech.let-the-group-act
+annotations:
+  technique_note:
+  - '[[tech.let-the-group-act]]: the question about subgroups of $S_n$ becomes one about stabilisers of
+    an action.'
+  related_uses:
+  - The same argument shows that any group in which all non-trivial subgroups share an element of order
+    $p$ needs $|G|$ points for a faithful action, which includes the cyclic $p$-groups and the generalised
+    quaternion groups ([[grp.pgroups.unique-subgroup-of-order-p]]); acting and reading off stabilisers
+    is also [[grp.actions.n-factorial]] and [[grp.permutations.cayley]].

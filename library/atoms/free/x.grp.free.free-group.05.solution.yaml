@@ -1,0 +1,35 @@
+id: x.grp.free.free-group.05.solution
+kind: solution
+cluster: free
+status: draft
+body: $X$ generates $F(X)$ by statement 3 of [[grp.free.reduced-words-form-a-group]]. Let $Y \subsetneq
+  X$ and choose $x \in X$ outside $Y$. Let $f \colon F(X) \to \mathbb{Z}$ be the homomorphism with $f(x)
+  = 1$ and $f(z) = 0$ for every other symbol $z$; it exists by [[grp.free.universal-property]]. Its kernel
+  is a subgroup containing $Y$, so it contains $\langle Y \rangle$. But $f(x) = 1 \ne 0$, so $x \notin
+  \langle Y \rangle$, and $Y$ does not generate $F(X)$. $\blacksquare$
+source:
+  path: lessons/groups/free/04-free-group.md
+  first: 575
+  last: 587
+solves: x.grp.free.free-group.05
+techniques:
+- atom: tech.detect-in-a-concrete-model
+  citation: '[[tech.extend-from-a-free-basis]] to obtain $f$ with no condition to check; [[tech.detect-in-a-concrete-model]]
+    to show $x \notin \langle Y \rangle$ by its image in $\mathbb{Z}$.'
+- atom: tech.extend-from-a-free-basis
+  citation: '[[tech.extend-from-a-free-basis]] to obtain $f$ with no condition to check; [[tech.detect-in-a-concrete-model]]
+    to show $x \notin \langle Y \rangle$ by its image in $\mathbb{Z}$.'
+references:
+- grp.free.false-relation-free-subset-is-a-basis
+- grp.free.free-group-needs-rank-generators
+- grp.free.reduced-words-form-a-group
+- grp.free.universal-property
+- tech.detect-in-a-concrete-model
+- tech.extend-from-a-free-basis
+annotations:
+  technique_note:
+  - '[[tech.extend-from-a-free-basis]] to obtain $f$ with no condition to check; [[tech.detect-in-a-concrete-model]]
+    to show $x \notin \langle Y \rangle$ by its image in $\mathbb{Z}$.'
+  related_uses:
+  - '[[grp.free.free-group-needs-rank-generators]], which shows that no set of fewer than $n$ elements,
+    of any kind, generates $F_n$; [[grp.free.false-relation-free-subset-is-a-basis]].'

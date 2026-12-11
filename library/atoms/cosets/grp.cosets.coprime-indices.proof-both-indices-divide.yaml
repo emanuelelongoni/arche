@@ -1,0 +1,35 @@
+id: grp.cosets.coprime-indices.proof-both-indices-divide
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof of the theorem on coprime indices.**
+
+  *Idea.* The index of $H \cap K$ is a multiple of $m$ and of $n$, so of $mn$, and it is at most $mn$.
+
+  By Poincaré's inequality ([[grp.cosets.poincare]]), $N = [G : H \cap K]$ is finite and $N \le mn$. By the tower law ([[grp.cosets.index-multiplicative]]) for $H \cap K \le H \le G$, $N = m\,[H : H \cap K]$, so $m$ divides $N$; by the tower law for $H \cap K \le K \le G$, $n$ divides $N$. Write $N = mt$. Then $n$ divides $mt$ and $\gcd(m, n) = 1$, so $n$ divides $t$ (Euclid's lemma), and $mn$ divides $N$. A positive multiple of $mn$ that is at most $mn$ equals $mn$. So $N = mn = [G:H][G:K]$, and by [[grp.cosets.index-of-intersection-equality]], $G = HK = KH$. $\blacksquare$
+
+
+  A variant counts inside $H$ instead: with $t = [H : H \cap K]$, the number $mt$ is a multiple of $n$, since $mt = [G : H \cap K] = n\,[K : H \cap K]$ by the two towers, so $n$ divides $t$, while $t \le n$ by [[grp.cosets.index-of-intersection]]; so $t = n$ and $HK = G$. It is the same idea in a different order, not a second idea. No proof by a different idea is known to the writer of this lesson.
+source:
+  path: lessons/groups/cosets/05-poincare.md
+  first: 275
+  last: 286
+cited_uses:
+- atom: grp.cosets.index-multiplicative
+  citation: '[[grp.cosets.poincare]], [[grp.cosets.index-multiplicative]], [[grp.cosets.index-of-intersection-equality]].'
+- atom: grp.cosets.index-of-intersection-equality
+  citation: '[[grp.cosets.poincare]], [[grp.cosets.index-multiplicative]], [[grp.cosets.index-of-intersection-equality]].'
+- atom: grp.cosets.poincare
+  citation: '[[grp.cosets.poincare]], [[grp.cosets.index-multiplicative]], [[grp.cosets.index-of-intersection-equality]].'
+legacy_target: grp.cosets.coprime-indices
+references:
+- grp.cosets.index-multiplicative
+- grp.cosets.index-of-intersection
+- grp.cosets.index-of-intersection-equality
+- grp.cosets.poincare
+annotations:
+  uses_note:
+  - '[[grp.cosets.poincare]], [[grp.cosets.index-multiplicative]], [[grp.cosets.index-of-intersection-equality]].'
+  packaging:
+  - 'Direct: a number squeezed between a divisibility from below and a bound from above.'

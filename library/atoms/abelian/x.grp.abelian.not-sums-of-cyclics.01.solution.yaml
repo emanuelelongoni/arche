@@ -1,0 +1,35 @@
+id: x.grp.abelian.not-sums-of-cyclics.01.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** (a) $\tfrac1{12}$. (b) $\tfrac29$. (c) $\tfrac1{70}$. And $\tfrac18 \notin \langle \tfrac1{12} \rangle$. (In each case the negative of the generator is the only other correct answer.)
+
+  By part 1 of [[grp.abelian.finitely-generated-subgroups-of-q]], write the generators over a common denominator $b$ and take the greatest common divisor of the numerators.
+
+  (a) $\tfrac34 = \tfrac{9}{12}$ and $\tfrac56 = \tfrac{10}{12}$, with $\gcd(9, 10) = 1$. Indeed $\tfrac56 - \tfrac34 = \tfrac1{12}$.
+
+  (b) $\tfrac43 = \tfrac{12}{9}$ and $\tfrac{10}{9}$, with $\gcd(12, 10) = 2$. Indeed $\tfrac43 - \tfrac{10}{9} = \tfrac29$, and $\tfrac43 = 6 \cdot \tfrac29$, $\tfrac{10}{9} = 5 \cdot \tfrac29$.
+
+  (c) Over the denominator $70$: $\tfrac{6}{35} = \tfrac{12}{70}$, $\tfrac{9}{14} = \tfrac{45}{70}$, $\tfrac57 = \tfrac{50}{70}$, and $\gcd(12, 45, 50) = 1$. Indeed $50 - 45 = 5$, $12 - 2 \cdot 5 = 2$, $5 - 2 \cdot 2 = 1$, so $\tfrac1{70} = 5 \cdot \tfrac{50}{70} - 5 \cdot \tfrac{45}{70} - 2 \cdot \tfrac{12}{70}$.
+
+  A cyclic subgroup $\langle x \rangle$ of $\mathbb{Q}$ with $x \ne 0$ has exactly the generators $x$ and $-x$, as $kx$ generates only if $x = l k x$ for some integer $l$, that is $lk = 1$.
+
+  $\tfrac18 = k \cdot \tfrac1{12}$ would need $k = \tfrac{12}{8} = \tfrac32$, not an integer.
+source:
+  path: lessons/groups/abelian/12-not-sums-of-cyclics.md
+  first: 508
+  last: 539
+solves: x.grp.abelian.not-sums-of-cyclics.01
+techniques: []
+references:
+- grp.abelian.eg-q-has-no-basis
+- grp.abelian.finitely-generated-subgroups-of-q
+- grp.zoo.q-finitely-generated-subgroups-cyclic
+annotations:
+  technique_note:
+  - None from the registry. The solution applies part 1 of the theorem, which is the Euclidean algorithm
+    on the numerators.
+  related_uses:
+  - '[[grp.zoo.q-finitely-generated-subgroups-cyclic]]; the same reduction to a subgroup of $\mathbb{Z}$
+    shows that a finitely generated subgroup of $\mathbb{Q}$ is free of rank at most $1$ in [[grp.abelian.eg-q-has-no-basis]].'

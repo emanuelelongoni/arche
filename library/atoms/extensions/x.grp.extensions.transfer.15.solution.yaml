@@ -1,0 +1,38 @@
+id: x.grp.extensions.transfer.15.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  By Cauchy's theorem ([[grp.actions.cauchy]]) $G$ has an element $t$ of order $2$. Let $H = \langle t \rangle = \lbrace e, t \rbrace$, of index $m$, and consider the transfer $V \colon G \to H$ ($H$ is abelian, so $H' = \lbrace e \rbrace$).
+
+  *The cycles of $t$.* $t$ permutes the $m$ left cosets of $H$, and $t^2 = e$, so every cycle has length $1$ or $2$. Let $f$ be the number of fixed cosets. The cycles of length $2$ pair off the remaining cosets, so $m - f$ is even and $f$ is odd.
+
+  *The factors.* For a fixed coset $xH$, the factor is $x^{-1} t x$, which lies in $H$ and is not $e$ (it has order $2$), so it is $t$. For a cycle of length $2$ through $xH$, the factor is $x^{-1} t^2 x = e$. By the cycle formula, $V(t) = t^f = t$, since $f$ is odd.
+
+  So $V$ maps onto $H$, a group of order $2$, and its kernel has index $2$ by the first isomorphism theorem. A kernel is normal. $\blacksquare$
+source:
+  path: lessons/groups/extensions/06-transfer.md
+  first: 630
+  last: 649
+solves: x.grp.extensions.transfer.15
+techniques:
+- atom: tech.act-on-cosets
+  citation: '[[tech.use-the-transfer]], [[tech.pair-off-with-an-involution]], [[tech.act-on-cosets]].'
+- atom: tech.pair-off-with-an-involution
+  citation: '[[tech.use-the-transfer]], [[tech.pair-off-with-an-involution]], [[tech.act-on-cosets]].'
+- atom: tech.use-the-transfer
+  citation: '[[tech.use-the-transfer]], [[tech.pair-off-with-an-involution]], [[tech.act-on-cosets]].'
+references:
+- grp.actions.cauchy
+- grp.extensions.cyclic-sylow-smallest-prime
+- tech.act-on-cosets
+- tech.pair-off-with-an-involution
+- tech.use-the-transfer
+annotations:
+  technique_note:
+  - '[[tech.use-the-transfer]], [[tech.pair-off-with-an-involution]], [[tech.act-on-cosets]].'
+  related_uses:
+  - 'The same conclusion follows from the sign of the regular representation: left multiplication by $t$
+    is a product of $m$ disjoint transpositions of the $2m$ elements, an odd permutation, so the even
+    part of the image of $G$ in $S_{2m}$ has index $2$; that is one of the two proofs planned for [[grp.extensions.cyclic-sylow-smallest-prime]]
+    when $p = 2$. Exercise 17 extends the transfer argument to any cyclic Sylow $2$-subgroup.'

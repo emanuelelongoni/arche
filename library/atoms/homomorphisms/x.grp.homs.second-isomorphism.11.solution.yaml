@@ -1,0 +1,32 @@
+id: x.grp.homs.second-isomorphism.11.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** $Z(D_6) = \lbrace e, r^3 \rbrace$, and $D_6/Z(D_6) \cong S_3$.
+
+  *The centre.* A rotation $r^k$ commutes with $r$, and it commutes with $s$ exactly when $sr^ks^{-1} = r^{-k}$ equals $r^k$, that is when $6$ divides $2k$, that is $k \in \lbrace 0, 3 \rbrace$. A reflection $sr^k$ does not commute with $r$: $r(sr^k) = s r^{-1} r^k = sr^{k-1}$ (using $rs = sr^{-1}$), while $(sr^k)r = sr^{k+1}$, and these differ because $r^2 \ne e$. So $Z = \lbrace e, r^3 \rbrace$.
+
+  *The quotient.* Let $H = \lbrace e, r^2, r^4, s, sr^2, sr^4 \rbrace = \langle r^2, s \rangle$. It is a subgroup of order $6$: the rotation $r^2$ has order $3$, and $s r^2 s^{-1} = r^{-2}$, so $H$ is a dihedral group of order $6$, a copy of $D_3 \cong S_3$ ([[grp.homs.d3-is-s3]]). It does not contain $r^3$, so $H \cap Z = \lbrace e \rbrace$, and $|HZ| = 6 \cdot 2 = 12$, so $HZ = D_6$. By part 3 of [[grp.homs.complement-copies-quotient]], $D_6/Z \cong H \cong S_3$.
+source:
+  path: lessons/groups/homomorphisms/06-second-isomorphism.md
+  first: 602
+  last: 619
+solves: x.grp.homs.second-isomorphism.11
+techniques:
+- atom: tech.slide-across-the-diamond
+  citation: '[[tech.slide-across-the-diamond]]: the quotient is identified with a subgroup that meets
+    $Z$ only in $e$ and fills up $D_6$ with it.'
+references:
+- grp.homs.complement-copies-quotient
+- grp.homs.d3-is-s3
+- grp.homs.eg-dihedral-quotients
+- grp.homs.inner-automorphisms
+- tech.slide-across-the-diamond
+annotations:
+  technique_note:
+  - '[[tech.slide-across-the-diamond]]: the quotient is identified with a subgroup that meets $Z$ only
+    in $e$ and fills up $D_6$ with it.'
+  related_uses:
+  - '[[grp.homs.eg-dihedral-quotients]]; the quotient by the centre as the group of inner automorphisms,
+    [[grp.homs.inner-automorphisms]].'

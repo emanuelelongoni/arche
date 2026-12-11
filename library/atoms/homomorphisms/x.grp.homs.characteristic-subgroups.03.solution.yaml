@@ -1,0 +1,45 @@
+id: x.grp.homs.characteristic-subgroups.03.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** (a), (c) and (e).
+
+  (a) $A_3 = \lbrace x : x^3 = e \rbrace$ (the opening pair), so it is characteristic.
+
+  (b) Not normal ($(1\,3)(1\,2)(1\,3) = (2\,3)$), so not characteristic.
+
+  (c) A non-zero real is positive exactly when it is the square of a non-zero real. So the positive reals form the set $\lbrace x^2 : x \in \mathbb{R}^\times \rbrace$, and for an automorphism $f$, $f(x^2) = f(x)^2$ is again a square. So $f$ carries the positive reals into themselves.
+
+  (d) No: $x \mapsto x/2$ is an automorphism of $\mathbb{Q}$ and sends $1$ to $1/2 \notin \mathbb{Z}$ ([[grp.homs.false-invariant-means-fixed]]).
+
+  (e) In $D_n$ ([[grp.zoo.dn]]) the elements are the rotations $r^k$ and the reflections $r^k s$, each reflection of order $2$. For $n \ge 3$ an element of order $n$ is therefore a rotation. An automorphism $f$ keeps orders, so $f(r)$ is a rotation, and $f(\langle r \rangle) = \langle f(r) \rangle \subseteq \langle r \rangle$.
+
+  (f) $D_2$ has order $4$ and all its non-identity elements have order $2$, so it is a four-group; $\langle r \rangle$ has order $2$ and is moved by an automorphism ([[grp.homs.aut-of-v4]]). The argument of (e) breaks because for $n = 2$ the reflections also have order $n$.
+source:
+  path: lessons/groups/homomorphisms/11-characteristic-subgroups.md
+  first: 579
+  last: 611
+solves: x.grp.homs.characteristic-subgroups.03
+techniques:
+- atom: tech.describe-by-an-invariant-property
+  citation: '[[tech.describe-by-an-invariant-property]] for (a), (c), (e); [[tech.test-against-infinite-groups]]
+    for (d).'
+- atom: tech.test-against-infinite-groups
+  citation: '[[tech.describe-by-an-invariant-property]] for (a), (c), (e); [[tech.test-against-infinite-groups]]
+    for (d).'
+references:
+- grp.homs.aut-of-v4
+- grp.homs.eg-aut-of-d4
+- grp.homs.false-invariant-means-fixed
+- grp.homs.power-subgroup-fully-invariant
+- grp.zoo.dn
+- tech.describe-by-an-invariant-property
+- tech.test-against-infinite-groups
+annotations:
+  technique_note:
+  - '[[tech.describe-by-an-invariant-property]] for (a), (c), (e); [[tech.test-against-infinite-groups]]
+    for (d).'
+  related_uses:
+  - The count $\lvert \operatorname{Aut}(D_n) \rvert = n \varphi(n)$ for $n \ge 3$ starts from (e); [[grp.homs.eg-aut-of-d4]]
+    is the case $n = 4$. The squares in (c) are the subgroup $G^2$ of [[grp.homs.power-subgroup-fully-invariant]].

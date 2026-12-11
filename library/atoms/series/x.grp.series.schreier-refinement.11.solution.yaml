@@ -1,0 +1,42 @@
+id: x.grp.series.schreier-refinement.11.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  (a) *$\subseteq$.* Let $h \in H$ and $k \in K \cap L$. Then $hk \in HK$, and $hk \in L$ because $h \in H \le L$ and $k \in L$. *$\supseteq$.* Let $x = hk \in L$ with $h \in H$, $k \in K$. Then $k = h^{-1} x$ lies in $L$, because $h \in L$; so $k \in K \cap L$ and $x \in H(K \cap L)$.
+
+  (b) For $D \le Y \le C$: $Y \le A$ normalises $B$, so $BY$ is a subgroup ([[grp.cosets.product-is-subgroup]]), and $B \le BY \le BC = A$. For $B \le X \le A$: $X \cap C$ is a subgroup with $D = B \cap C \le X \cap C \le C$. Both maps preserve inclusion. Now compose.
+
+  - $B(X \cap C) = B(C \cap X) = BC \cap X$, by (a) with $B \le X$; and $BC \cap X = A \cap X = X$.
+  - $BY \cap C = YB \cap C$, since $BY = YB$; by (a) with $Y \le C$ this is $Y(B \cap C) = YD = Y$, since $D \le Y$.
+
+  So the maps are inverse to each other.
+
+  (c) Both are quotients of subgroups. $B \trianglelefteq X$, since $B \trianglelefteq A$ and $B \le X \le A$. $D \trianglelefteq X \cap C$: $D = B \cap (X \cap C)$, because $D = B \cap C$ and $B \le X$, and every element of $X \cap C \le A$ normalises $B$ and $X \cap C$. If $X \trianglelefteq A$, then $X \cap C \trianglelefteq C$, since every element of $C \le A$ normalises $X$ and $C$.
+
+  For the first: $X \cap C \le X$; $X = B(X \cap C)$ by (b); and $B \cap (X \cap C) = B \cap C = D$, because $B \le X$. That is case 1 of [[grp.series.perspective-factors]] with $A, B, C, D$ replaced by $X$, $B$, $X \cap C$, $D$. For the second: $C \le A$; $A = BC \le XC \le A$, so $A = XC$; and $X \cap C$ is the intersection. That is case 1 with $X$ in place of $B$.
+
+  *A remark beyond the exercise: whole refinements.* Parts (a) to (c) do not ask for what follows. The same holds for two consecutive inserted terms. Let $B \le X' \le X \le A$ with $X' \trianglelefteq X$. Then $X' \cap C \trianglelefteq X \cap C$, since conjugation by an element of $X \cap C$ preserves $X'$ and $C$. Further $X \cap C \le X$; $X = B(X \cap C) \le X'(X \cap C) \le X$, by (b) and because $B \le X'$, so $X = X'(X \cap C)$; and $X' \cap (X \cap C) = X' \cap C$, because $X' \le X$. That is case 1 of [[grp.series.perspective-factors]] for $X/X'$ and $(X \cap C)/(X' \cap C)$. In the other direction, if $D \le Y' \le Y \le C$ with $Y' \trianglelefteq Y$, then $BY' \trianglelefteq BY$: an element of $Y$ normalises $Y'$, and $B$ because $Y \le A$; an element $b \in B$ sends $y' \in Y'$ to $b y' b^{-1} = y' \cdot (y'^{-1} b y') b^{-1} \in Y'B = BY'$, because $B \trianglelefteq A$. So, through the bijection of (b), a subnormal refinement $A = X_0 \ge X_1 \ge \cdots \ge X_r = B$ of the step $A \ge B$ corresponds term by term to a subnormal refinement $C = X_0 \cap C \ge X_1 \cap C \ge \cdots \ge X_r \cap C = D$ of the step $C \ge D$, and back, with each factor $X_t/X_{t+1}$ perspective to $(X_t \cap C)/(X_{t+1} \cap C)$.
+source:
+  path: lessons/groups/series/04-schreier-refinement.md
+  first: 718
+  last: 748
+solves: x.grp.series.schreier-refinement.11
+techniques:
+- atom: tech.apply-dedekind-modular-law
+  citation: '[[tech.apply-dedekind-modular-law]], used twice in (b).'
+references:
+- grp.cosets.product-is-subgroup
+- grp.homs.correspondence
+- grp.order.diamond-isomorphism
+- grp.series.perspective-factors
+- grp.series.schreier-refinement.proof-one-normal-subgroup-at-a-time
+- tech.apply-dedekind-modular-law
+annotations:
+  technique_note:
+  - '[[tech.apply-dedekind-modular-law]], used twice in (b).'
+  related_uses:
+  - '[[grp.order.diamond-isomorphism]], the same bijection in any modular lattice; [[grp.homs.correspondence]],
+    read through the case $D = 1$: then $C$ is a complement to $B$ in $A$, $C \cong A/B$, and the bijection
+    matches the subgroups of $C$ with the subgroups of $A$ containing $B$, that is with the subgroups
+    of $A/B$; the lifting step of [[grp.series.schreier-refinement.proof-one-normal-subgroup-at-a-time]].'

@@ -1,0 +1,63 @@
+id: grp.zoo.d4
+kind: definition
+cluster: zoo
+status: draft
+body: |-
+  **Definition and data sheet ($D_4$, the symmetries of a square).** Let $Q$ be the filled square $\lbrace (x, y) : |x| \le 1,\ |y| \le 1 \rbrace$. A *symmetry* of $Q$ is an isometry of the plane (a map preserving distances) that maps $Q$ onto itself. Under composition the symmetries of $Q$ form a group, $D_4$. Two of them have fixed names:
+
+  - $r$, the quarter turn anticlockwise about $0$: $r(x, y) = (-y, x)$;
+  - $s$, the reflection in the vertical axis: $s(x, y) = (-x, y)$.
+
+  As matrices acting on column vectors, and as permutations of the corners ($c_i$ written $i$),
+
+  $$r = R = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix} = (1\,2\,3\,4), \qquad s = S = \begin{pmatrix} -1 & 0 \\ 0 & 1 \end{pmatrix} = (1\,2)(3\,4).$$
+
+  They satisfy
+
+  $$r^4 = e, \qquad s^2 = e, \qquad s r s^{-1} = r^{-1}, \quad\text{equivalently}\quad sr = r^3 s \quad\text{and}\quad rs = s r^3 .$$
+
+  By [[grp.zoo.d4-fixes-the-centre-of-the-square]], $D_4$ has exactly the eight elements below.
+
+  | element | as a permutation of corners | what it is | order |
+  |---|---|---|---|
+  | $e$ | $e$ | identity | $1$ |
+  | $r$ | $(1\,2\,3\,4)$ | quarter turn anticlockwise | $4$ |
+  | $r^2$ | $(1\,3)(2\,4)$ | half turn | $2$ |
+  | $r^3$ | $(1\,4\,3\,2)$ | quarter turn clockwise | $4$ |
+  | $s$ | $(1\,2)(3\,4)$ | reflection in the vertical axis | $2$ |
+  | $rs$ | $(1\,3)$ | reflection in the diagonal through $c_2, c_4$ | $2$ |
+  | $r^2 s$ | $(1\,4)(2\,3)$ | reflection in the horizontal axis | $2$ |
+  | $r^3 s$ | $(2\,4)$ | reflection in the diagonal through $c_1, c_3$ | $2$ |
+
+  *Normal form and multiplication.* Every element is $r^i s^j$ for exactly one $i \in \lbrace 0,1,2,3 \rbrace$ and $j \in \lbrace 0, 1 \rbrace$, and
+
+  $$(r^i s^j)(r^k s^l) = r^{\,i + (-1)^j k}\, s^{\,j + l},$$
+
+  exponents of $r$ read modulo $4$ and of $s$ modulo $2$. The set $\lbrace e, r, r^2, r^3, s, sr, sr^2, sr^3 \rbrace$ is the same set, since $s r^k = r^{-k} s$. Rotations $r^i$ have determinant $1$ and reflections $r^i s$ have determinant $-1$. This is $D_n$ of [[grp.zoo.dn]] for $n = 4$; there the rotation is taken clockwise and the vertices start at the top, which changes names but not the group.
+source:
+  path: lessons/groups/zoo/06-dihedral-group-of-order-8.md
+  first: 114
+  last: 146
+references:
+- grp.zoo.d4-fixes-the-centre-of-the-square
+- grp.zoo.dn
+relations:
+- relation: illuminates
+  target: grp.order.pentagon-criterion
+  reason: Its subgroups {e}, <s>, <s, r^2>, <rs>, D_4 form a pentagon, and D_4 is the smallest group whose
+    subgroup lattice is not modular.
+- relation: specialises
+  target: grp.zoo.dn
+  reason: The group of the square is the case n = 4.
+- relation: specialises
+  target: grp.zoo.dn-subgroups
+  reason: For n = 4 the theorem lists tau(4) + sigma(4) = 3 + 7 = 10 subgroups, the lattice of the group
+    of the square.
+- relation: specialises
+  target: grp.zoo.dn
+  reason: D_4 is the dihedral group D_n with n = 4, the symmetries of a square; every statement here about
+    classes, centre and subgroups is the case n = 4 of a statement about D_n.
+- relation: contrasts-with
+  target: grp.zoo.q8
+  reason: D_4 and Q_8 share order 8, class sizes 1, 1, 2, 2, 2, a centre of order 2 and a central quotient
+    V_4, and differ in the number of elements of order 2 (5 against 1) and of subgroups (10 against 6).

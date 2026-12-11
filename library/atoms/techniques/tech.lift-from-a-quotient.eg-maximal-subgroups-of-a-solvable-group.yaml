@@ -1,0 +1,24 @@
+id: tech.lift-from-a-quotient.eg-maximal-subgroups-of-a-solvable-group
+kind: example
+cluster: techniques
+status: draft
+body: |-
+  **Maximal subgroups of a solvable group.** *Serves* [[grp.solvable.maximal-subgroup-prime-power-index]].
+
+  *If $G$ is finite and solvable and $M$ is a maximal subgroup, then $[G : M]$ is a power of a prime.* Induct on $\lvert G \rvert$. Since $M \ne G$, $G$ is not trivial, so it has a minimal normal subgroup $N$, and $N$ is an elementary abelian $p$-group for some prime $p$ ([[grp.solvable.minimal-normal-elementary-abelian]]).
+
+  - *If $N \le M$.* Then $M/N$ is maximal in $G/N$, by the same argument as in the previous instance, and $G/N$ is solvable and smaller ([[grp.solvable.closure-properties]]). By induction $[G/N : M/N]$ is a prime power, and $[G : M] = [G/N : M/N]$.
+  - *If $N \not\le M$.* Then $MN$ is a subgroup strictly containing $M$, so $MN = G$. The intersection $M \cap N$ is normalised by $M$, because $N$ is normal, and by $N$, because $N$ is abelian; so it is normal in $MN = G$. It is a normal subgroup of $G$ inside $N$ and different from $N$ (as $N \not\le M$), so by minimality $M \cap N = \lbrace e \rbrace$. Hence $[G : M] = \lvert MN \rvert / \lvert M \rvert = \lvert N \rvert / \lvert M \cap N \rvert = \lvert N \rvert$, a power of $p$.
+
+  In $S_4$, with $N = V_4$: the maximal subgroups $A_4$ and the three subgroups of order $8$ contain $V_4$, and their indices $2$ and $3$ are those of the maximal subgroups of $S_4/V_4 \cong S_3$, which has one maximal subgroup of index $2$ and three of index $3$; the four point stabilisers, copies of $S_3$, meet $V_4$ only in $e$, and their index is $4 = \lvert V_4 \rvert$ ([[grp.solvable.eg-maximal-subgroups-of-s4]]).
+
+  The disguise: the normal subgroup is chosen for what it gives in the other case (minimality, abelian), and the move handles only the case it was not chosen for.
+source:
+  path: lessons/techniques/lift-from-a-quotient.md
+  first: 149
+  last: 160
+references:
+- grp.solvable.closure-properties
+- grp.solvable.eg-maximal-subgroups-of-s4
+- grp.solvable.maximal-subgroup-prime-power-index
+- grp.solvable.minimal-normal-elementary-abelian

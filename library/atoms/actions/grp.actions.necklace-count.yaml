@@ -1,0 +1,24 @@
+id: grp.actions.necklace-count
+kind: statement
+cluster: actions
+status: draft
+body: |-
+  **Theorem (necklaces).** Let $n \ge 1$. The number of colourings of the $n$ beads of a necklace in $k$ colours up to rotation, that is, the number of orbits of the cyclic group $C_n = \langle r \rangle$ of rotations, with $r$ sending bead $i$ to bead $i + 1$ modulo $n$, is
+
+  $$N(n, k) = \frac{1}{n} \sum_{d \mid n} \varphi(d)\, k^{n/d} ,$$
+
+  where the sum runs over the positive divisors $d$ of $n$ and $\varphi$ is Euler's function. For $n = p$ prime, $N(p, k) = \dfrac{k^p - k}{p} + k$.
+source:
+  path: lessons/groups/actions/12-colourings.md
+  first: 139
+  last: 145
+references: []
+relations:
+- relation: specialises
+  target: grp.actions.colouring-count
+  reason: For the n rotations of an n-gon, the rotation through j steps has gcd(n, j) cycles, and grouping
+    the rotations by order turns the average into a sum over divisors.
+- relation: illuminates
+  target: x.grp.actions.fixed-point-congruence.06
+  reason: For n = p prime the necklace count is (k^p - k)/p + k; that it is a whole number is the congruence
+    k^p ≡ k (mod p) proved there.

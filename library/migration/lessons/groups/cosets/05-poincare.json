@@ -1,0 +1,224 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.cosets.poincare",
+    "title": "Intersections of subgroups of finite index",
+    "cluster": "grp.cosets",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.foundations.intersection-of-subgroups",
+        "reason": "Every statement is about the subgroup H ∩ K (or A ∩ B ∩ C), which is a subgroup by this result."
+      },
+      {
+        "id": "grp.cosets.coset",
+        "reason": "The proof of the theorem on intersections of cosets uses that two left cosets with a common element are equal."
+      },
+      {
+        "id": "grp.cosets.coset-equality",
+        "reason": "The proofs of the theorem on intersections of cosets, of the injectivity of h(H ∩ K) ↦ hK and of the bound for several subgroups rewrite aH = bH as a^{-1} b ∈ H."
+      },
+      {
+        "id": "grp.cosets.index",
+        "reason": "Every statement is about indices, that is numbers of left cosets."
+      },
+      {
+        "id": "grp.cosets.index-multiplicative",
+        "reason": "Proof A of Poincaré's inequality, Proof A of the equality criterion, the divisibility theorem and the theorem on coprime indices all use the tower law [G:K] = [G:H][H:K] for K ≤ H ≤ G of finite index."
+      },
+      {
+        "id": "grp.cosets.product-formula",
+        "reason": "The witness for several subgroups in S_3 × S_3 and Exercise 2 compute the sizes of product sets HK of finite subgroups as |H||K| / |H ∩ K|."
+      },
+      {
+        "id": "grp.cosets.lagrange",
+        "reason": "Exercise 4(b) and the witness in S_3 × S_3 turn indices in a finite group into quotients of orders, and the witness uses that a set of 24 elements is not a subgroup of a group of order 36."
+      },
+      {
+        "id": "grp.foundations.lattice-of-z",
+        "reason": "The example on lcm and gcd in Z, the pair at the start and Exercises 1, 9 and 13(c) use mZ ∩ nZ = lcm(m, n)Z and mZ + nZ = gcd(m, n)Z."
+      },
+      {
+        "id": "grp.products.direct-product",
+        "reason": "The witness to the false statement on pairwise products lives in S_3 × S_3, with entrywise multiplication."
+      },
+      {
+        "id": "grp.cosets.product-is-subgroup",
+        "reason": "Exercise 12(b) only: if AB = BA then AB is a subgroup."
+      },
+      {
+        "id": "grp.cosets.normal-subgroup",
+        "reason": "Exercises 10(b), 12(b), 14 and 16(b) only, from a later lesson of this cluster: they use or prove that a subgroup N satisfies xNx^{-1} = N for every x. The statements and proofs of this lesson do not use normal subgroups."
+      },
+      {
+        "id": "grp.cosets.subgroup-times-normal",
+        "reason": "Exercise 12(b) only, from a later lesson of this cluster: the product of a subgroup with a normal subgroup is a subgroup."
+      },
+      {
+        "id": "grp.cosets.index-two-normal",
+        "reason": "Exercise 10(b) only, from a later lesson of this cluster: a subgroup of index 2 is normal."
+      },
+      {
+        "id": "grp.cosets.index-two-contains-squares",
+        "reason": "Exercise 10(b) only, from a later lesson of this cluster: a subgroup of index 2 contains the square of every element."
+      },
+      {
+        "id": "grp.cosets.quotient-group",
+        "reason": "Exercise 10(b) only, from a later lesson of this cluster: the cosets of a normal subgroup form a group."
+      },
+      {
+        "id": "grp.cosets.conjugate-subgroup",
+        "reason": "Exercises 14 and 16(b) only, from a later lesson of this cluster: a conjugate of a subgroup is a subgroup of the same index."
+      },
+      {
+        "id": "grp.cosets.conjugation-preserves-structure",
+        "reason": "Exercise 14 only, from a later lesson of this cluster: conjugation by x is a bijection of G that respects products."
+      },
+      {
+        "id": "grp.cosets.power-lands-in-finite-index",
+        "reason": "Exercise 15 only: some multiple ky with 1 ≤ k ≤ n lies in a subgroup of index n."
+      },
+      {
+        "id": "grp.actions.coset-action",
+        "reason": "Exercise 16(a) only, from another cluster: left multiplication permutes the left cosets of a subgroup."
+      }
+    ],
+    "techniques": [
+      "tech.bound-the-index-of-an-intersection",
+      "tech.turn-coset-equality-into-membership",
+      "tech.check-well-definedness",
+      "tech.compare-sizes-to-force-equality",
+      "tech.test-against-infinite-groups",
+      "tech.search-the-small-groups-first",
+      "tech.combine-all-conjugates",
+      "tech.act-on-cosets",
+      "tech.pin-down-a-map-by-generator-images"
+    ],
+    "connections": [
+      {
+        "from": "grp.cosets.poincare",
+        "rel": "uses",
+        "to": "grp.cosets.index-multiplicative",
+        "reason": "Proof A writes [G : H ∩ K] = [G:H][H : H ∩ K] by the tower law and bounds the second factor by [G:K]."
+      },
+      {
+        "from": "grp.cosets.index-of-intersection",
+        "rel": "same-idea-as",
+        "to": "grp.cosets.product-formula",
+        "reason": "Both rest on the rule h(H ∩ K) ↦ hK, which matches the left cosets of H ∩ K in H with the left cosets of K inside the product set HK; the product formula counts elements with it, this lesson counts cosets."
+      },
+      {
+        "from": "grp.cosets.index-of-intersection-equality",
+        "rel": "generalises",
+        "to": "grp.cosets.factorisation-criterion",
+        "reason": "For a finite group, [G : H ∩ K] = [G:H][G:K] says |G| / |H ∩ K| = |G|^2 / (|H||K|), that is |H||K| = |G||H ∩ K|, so the equality criterion becomes the factorisation criterion; the equality criterion needs only finite indices."
+      },
+      {
+        "from": "grp.cosets.index-of-intersection-equality",
+        "rel": "same-idea-as",
+        "to": "grp.products.crt",
+        "reason": "In Z with H = mZ and K = nZ the map g(H ∩ K) ↦ (gH, gK) is the map from Z/lcm(m,n) to Z/m × Z/n, and the equality criterion says it is onto exactly when mZ + nZ = Z, that is when gcd(m, n) = 1."
+      },
+      {
+        "from": "grp.cosets.core",
+        "rel": "uses",
+        "to": "grp.cosets.poincare-several-subgroups",
+        "reason": "The core of a subgroup H of index n is the intersection of at most n conjugates of H, each of index n, so it has index at most n^n by the bound for several subgroups (Exercise 14)."
+      },
+      {
+        "from": "grp.cosets.false-index-of-intersection-divides-product",
+        "rel": "contrasts-with",
+        "to": "grp.cosets.index-of-intersection-divides",
+        "reason": "Divisibility holds when HK is a subgroup and fails for two subgroups of order 2 in S_3, whose product set has 4 elements."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/poincare.py"
+      ],
+      "attack": {
+        "date": "2026-12-04",
+        "objections": 19,
+        "open": 0,
+        "note": "two rounds. Round 1 examined every unit: 15 objections (3 gap, 3 unclear, 9 nit), all fixed. A second attack ran on the units changed in round 1 and those with gap objections: 4 objections (1 gap, 2 unclear, 1 nit), all fixed; no error of mathematics found in either round"
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 75,
+      "last": 81,
+      "text": "# Intersections of subgroups of finite index\n\nThroughout, $G$ is a group with identity $e$, and $H$ and $K$ are subgroups of $G$. The group $G$ may be infinite; what is assumed finite is always stated, and is usually an index. $G/H$ is the set of left cosets of $H$ (a set, not a group, unless something more is said), and $[G:H]$ is the number of them ([[grp.cosets.index]]). The intersection $H \\cap K$ is a subgroup ([[grp.foundations.intersection-of-subgroups]]). Groups of numbers under addition are written additively: the cosets of $4\\mathbb{Z}$ in $\\mathbb{Z}$ are the sets $a + 4\\mathbb{Z}$, and the product set $HK$ becomes the sum $H + K$.\n\n## Two cases first"
+    },
+    {
+      "first": 112,
+      "last": 113,
+      "text": "## Statements"
+    },
+    {
+      "first": 162,
+      "last": 163,
+      "text": "## Proofs"
+    },
+    {
+      "first": 309,
+      "last": 310,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 400,
+      "last": 401,
+      "text": "## Exercises"
+    },
+    {
+      "first": 824,
+      "last": 889,
+      "text": "## Techniques in this lesson\n\n**[[tech.bound-the-index-of-an-intersection]]: send a coset of an intersection to the tuple of cosets containing it.** The map is injective, so the index of the intersection is at most the product of the indices, with equality when every tuple of cosets has a common element, in particular when two indices are coprime. Used here in Proof B of [[grp.cosets.poincare]], in [[grp.cosets.poincare-several-subgroups]], in the proof of [[grp.cosets.coprime-indices]], and in Exercises 1, 4, 5, 6, 11, 14 and 16. Where else: [[grp.cosets.core]], whose index is bounded in this way; [[grp.solvable.hall-existence]] and [[grp.solvable.hall-converse]], where Hall subgroups of coprime index are intersected.\n\n**[[tech.turn-coset-equality-into-membership]]: rewrite $aH = bH$ as $a^{-1} b \\in H$.** The proofs that start this way are those of the proposition on intersections of cosets, of the injectivity of $h(H \\cap K) \\mapsto hK$ and of the tuple map for several subgroups (Proof A); also Exercise 8, where two cosets meeting becomes the membership $a^{-1} b \\in HK$. Where else: [[grp.cosets.coset]], [[grp.cosets.quotient-group]], [[grp.actions.coset-action]].\n\n**[[tech.check-well-definedness]]: a map defined by naming a coset must not depend on the name.** Used for the maps $h(H \\cap K) \\mapsto hK$ and $g(H \\cap K) \\mapsto (gH, gK)$, where the same chain of equivalences gives well-definedness one way and injectivity the other, and in Exercise 14, where $gHg^{-1}$ depends only on $gH$. Where else: the product of cosets in [[grp.cosets.quotient-group]]; the bijection from cosets to an orbit in [[grp.actions.orbit-stabiliser]].\n\n**[[tech.compare-sizes-to-force-equality]]: between finite sets of the same size, injective is enough.** Both proofs of the equality criterion reduce \"the bound is attained\" to \"an injective map is onto\", which needs the sets to be finite; [[grp.cosets.false-equality-criterion-infinite-index]] shows what happens without that. Used also in Exercise 10(a). Where else: [[grp.products.crt]]; [[grp.products.internal-direct-product]].\n\n**[[tech.search-the-small-groups-first]]: test on $V_4$, $S_3$, $D_4$, $Q_8$ before anything larger.** Used in Exercises 5 and 13; the witnesses $S_3$ and $V_4$ for the false statements were found this way. The witness for three subgroups is in a group of order $36$; the check script searches $S_3$, $D_4$, $Q_8$, $(\\mathbb{Z}/2)^3$, $A_4$, $D_6$ and $S_4$ and finds no witness in them. Where else: [[grp.cosets.false-left-coset-is-right-coset]]; [[grp.cosets.false-same-index-isomorphic]].\n\n**[[tech.test-against-infinite-groups]]: does a statement proved by counting survive in $\\mathbb{Z}$ or $\\mathbb{Q}$?** The equality criterion does not survive without finite indices ([[grp.cosets.false-equality-criterion-infinite-index]]), Poincaré's inequality does not survive for infinite families ([[grp.cosets.false-infinite-intersection-finite-index]]), and Exercise 15 measures how far from finite the intersection can be. Where else: [[grp.cosets.false-proper-subgroup-infinite-index]]; [[grp.foundations.false-counting-criterion-infinite]].\n\n**[[tech.combine-all-conjugates]]: intersect all conjugates to get a normal subgroup.** Used in Exercise 14, and in Exercise 16(b), where the family of subgroups of index at most $n$ is closed under conjugation. Where else: [[grp.cosets.core]]; [[grp.cosets.normal-closure]].\n\n**[[tech.act-on-cosets]] and [[tech.pin-down-a-map-by-generator-images]].** Used together in Exercise 16: a subgroup of index $n$ gives a homomorphism to $S_n$, and a homomorphism from a finitely generated group is fixed by the images of the generators. Where else: [[grp.actions.n-factorial]]; [[grp.homs.aut-of-cyclic]].\n\nExercises 2, 3, 7, 9 and 12 use none of these techniques. Each says so in its solution, with what it uses in their place.\n\n## Connections\n\n- **What the results use.** Only the description of cosets ([[grp.cosets.coset]], [[grp.cosets.coset-equality]]) and the tower law ([[grp.cosets.index-multiplicative]]). Proof B of Poincaré's inequality and the theorem on several subgroups use only the first; Proof A, the divisibility theorem and the theorem on coprime indices use the tower law as well.\n- **What it is the same idea as.** The rule $h(H \\cap K) \\mapsto hK$ that proves [[grp.cosets.index-of-intersection]] is the rule behind the product formula ([[grp.cosets.product-formula]]): there it counts the elements of $HK$, here the cosets of $K$ in it. In $\\mathbb{Z}$, the map $g(H \\cap K) \\mapsto (gH, gK)$ is the map of the Chinese remainder theorem ([[grp.products.crt]]), and the equality criterion is the statement that it is onto exactly for coprime moduli. When $H$ and $K$ are normal, the same map is an injective homomorphism $G/(H \\cap K) \\to G/H \\times G/K$ ([[tech.map-into-a-product-by-components]]).\n- **What it generalises.** For finite groups, the equality criterion is the factorisation criterion $G = HK \\iff |H||K| = |G||H \\cap K|$ ([[grp.cosets.factorisation-criterion]]), and Poincaré's inequality is the lower bound $|H \\cap K| \\ge |H||K| / |G|$ ([[grp.cosets.intersection-lower-bound]]). The divisibility theorem generalises $mn = \\mathrm{lcm}(m, n)\\gcd(m, n)$ ([[grp.cosets.eg-lcm-and-gcd-in-z]]).\n- **What uses it.** The core of a subgroup of finite index has finite index ([[grp.cosets.core]], Exercise 14); its sharper bound comes from [[grp.actions.n-factorial]]. Intersections of Hall subgroups ([[grp.solvable.hall-existence]]). Finiteness arguments for finitely generated groups (Exercise 16).\n- **What it is easily confused with.** The index of the intersection is a multiple of the least common multiple of the indices and at most their product; it need not equal either, and need not divide the product unless $HK$ is a subgroup. Coprime indices force $G = HK$, but $G = HK$ does not force coprime indices. Each of these is a false statement above, with a witness. For three subgroups, the pairwise products tell neither when the bound is attained nor when it divides.\n- No connection was looked for outside group theory, beyond the congruences of elementary number theory.\n\n## Check record\n\n**Attack, round 1 (2026-12-04).** A second agent, given only the text of the lesson, examined every unit, recomputed every element list, intersection, index and product-set size in $S_4$, $S_3 \\times S_3$ and $\\mathbb{Z}$, and searched every triple of subgroups of fifteen small groups (up to order $24$, and $S_3 \\times S_3$) for witnesses and counter-examples. It found no error of mathematics, and raised fifteen objections: three gaps, three unclear passages and nine nits. All fifteen are fixed; none is open. Every unit is now marked `attacked`.\n\n1. *gap*, x.grp.cosets.poincare.06. In the intended order, line A says that $m$ divides $[G : H \\cap K]$ before anything has shown that this index is finite; the finiteness came only in line E. **fixed:** line A now begins \"By Poincaré's inequality $[G : H \\cap K]$ is finite\", so the divisibility has a meaning where it is stated; the answer C, A, B, D, E, F is unchanged and the solution says why A needs the finiteness.\n2. *unclear*, x.grp.cosets.poincare.07. Step 4 applied the tower law to \"$K \\le HK \\le G$\" on its own authority, so it could be read as a second wrong step, and \"exactly one step is wrong\" was then false. **fixed:** step 3 now asserts outright that $HK$ is a subgroup containing $K$, step 4 says \"by step 3\" and is a valid deduction from it, and the statement of the exercise says that exactly one step asserts something false and every other step follows from those before it. The answer is still step 3.\n3. *gap*, x.grp.cosets.poincare.13. Part (c) showed only that pairwise coprime moduli give the condition, not the converse. **fixed:** the solution now proves the converse ($\\gcd(\\mathrm{lcm}(a, b), c) = 1$ forces $\\gcd(a, c) = \\gcd(b, c) = 1$) and states the equivalence; the script asserts it, and the equivalence with $[\\mathbb{Z} : A \\cap B \\cap C] = abc$, for $a, b, c \\le 30$.\n4. *gap*, x.grp.cosets.poincare.13. The minimality of $V_4$ used that no group of order less than $4$ has three different proper subgroups, without reducing to different proper subgroups. **fixed:** the solution now shows that if one subgroup is $G$ the bound is attained by the equality criterion, and that if two are equal the product condition forces them to be $G$; the script asserts the count of proper subgroups for orders $1$, $2$, $3$.\n5. *unclear*, lesson-level (Exercise 15, Exercises 10, 12, 14, 16; `assumes`). Exercise 15 said \"once normal subgroups are available\" while other exercises use normal subgroups and quotient groups; and `assumes` missed [[grp.foundations.lattice-of-z]], [[grp.products.direct-product]] and the results the exercises cite. **fixed:** the decision is that the statements, proofs and examples of this lesson do not use normal subgroups, while Exercises 10(b), 12(b), 14 and 16(b) deliberately draw on later lessons of this cluster, as cross-lesson exercises. `assumes` now lists lattice-of-z and direct-product for the body, and every result the exercises cite, each reason naming the exercise and saying when it comes from a later lesson. The parenthesis in Exercise 15 now reads \"by Exercise 14, every subgroup of finite index contains a normal subgroup of finite index\".\n6. *unclear*, grp.cosets.false-infinite-intersection-finite-index. \"Proof A\" and \"Proof B\" did not say of which theorem, and \"a product of infinitely many indices greater than $1$\" overlooked $1\\mathbb{Z} = \\mathbb{Z}$. **fixed:** the proofs are named with their theorems, and the failure is stated as an injection into an infinite product of sets of cosets, infinitely many with more than one element, which bounds nothing.\n7. *unclear*, the comparison after the proofs of grp.cosets.index-of-intersection-equality (inside the unit grp.cosets.index-of-intersection-equality.proof-onto-pairs). It credited Proof B with the conditions of both Exercises 11 and 13. **fixed:** Proof B is now credited with the symmetric condition of Exercise 13(a), and the ordered condition of Exercise 11 with the route of Proof A applied twice.\n8. *nit*, x.grp.cosets.poincare.11 and x.grp.cosets.poincare.13. \"Test small groups\" and \"using only results about two subgroups at a time\" prescribed the method in the statement. **fixed:** both phrases are removed from the statements; the solution of 11(a) says that the bound is a case of the theorem on several subgroups and why it gives the two-subgroup route instead.\n9. *nit*, grp.cosets.false-index-of-intersection-is-lcm and grp.cosets.false-index-of-intersection-divides-product. The false statements omitted \"of finite index\". **fixed:** both now read \"for any two subgroups of finite index\".\n10. *nit*, Techniques section, [[tech.turn-coset-equality-into-membership]]. \"Every proof in this lesson starts this way\" was false. **fixed:** the entry now lists the proofs that do.\n11. *nit*, x.grp.cosets.poincare.03. \"Two cosets\" needs each defining expression to take an odd value somewhere. **fixed:** the solution names the expressions and the points $(1, 0)$, $(0, 1)$, $(1, 0)$ where they are odd; the script asserts it.\n12. *nit*, grp.cosets.coprime-indices.proof-both-indices-divide (variant paragraph). \"$mt$ is a multiple of $n$\" was not justified in place. **fixed:** the paragraph now gives $mt = [G : H \\cap K] = n\\,[K : H \\cap K]$ by the two towers.\n13. *nit*, x.grp.cosets.poincare.06. Distractor Y read as a non sequitur. **fixed:** Y now reads \"By Lagrange's theorem $m$ and $n$ divide $|G|$, so $mn$ divides $|G|$\", and the solution says it is a correct deduction for finite $G$ that does not belong because the statement does not assume $G$ finite.\n14. *nit*, x.grp.cosets.poincare.04. \"Statement (c) is used in Exercise 15\" was inexact. **fixed:** \"The argument of (c), through [[grp.cosets.index-of-intersection]], reappears in Exercise 15\".\n15. *nit*, x.grp.cosets.poincare.16. The closing witness showed only that (a) fails without finite generation. **fixed:** the solution now adds that the intersection of the coordinate subgroups of index $2$ is trivial, so $M_2$ is trivial, of infinite index, and (b) fails too.\n\nUnits changed in substance in round 1, for a second attack: x.grp.cosets.poincare.06, .07, .11, .13, .16; grp.cosets.false-infinite-intersection-finite-index; grp.cosets.index-of-intersection-equality.proof-onto-pairs (the comparison paragraph). Changed in wording only: x.grp.cosets.poincare.03, .04, .15; grp.cosets.coprime-indices.proof-both-indices-divide; grp.cosets.false-index-of-intersection-is-lcm; grp.cosets.false-index-of-intersection-divides-product; the front matter `assumes`; the Techniques section.\n\n**Attack, round 2 (2026-12-04).** A second attack, again given only the text, examined the units changed in substance in round 1 and those with gap objections: x.grp.cosets.poincare.06, .07, .11, .13, .16, grp.cosets.false-infinite-intersection-finite-index, and the comparison paragraph inside grp.cosets.index-of-intersection-equality.proof-onto-pairs. It recomputed the identities of Exercise 13(c) for $a, b, c \\le 30$ and the instances in $Q_8$ and $V_4$, and found them as stated. It found the fixes of round 1 entries 1, 3 and 4 right, and Exercises 6, 11, 13(b), 13(c), 16 and the false statement sound. It raised four objections; all four are fixed and none is open.\n\n16. *unclear*, x.grp.cosets.poincare.07. \"Exactly one step asserts something false\" is false read literally: in the $S_3$ witness, steps 4 and 5 also assert false things, as valid deductions from the false step 3. **fixed:** the statement now says that exactly one step is unjustified (its claim follows from nothing before it and is false in general) and that every other step is a valid deduction from what comes before it, and asks which step is unjustified. The first paragraph of the solution now says that steps 4 and 5 are false in the witness only because they rest on step 3. The answer, step 3, is unchanged.\n17. *gap*, x.grp.cosets.poincare.13 (a). The direct argument gave only one direction of the equivalence, and cited Part 1 of [[grp.cosets.intersection-of-cosets]] for $xA \\cap yB = g(A \\cap B)$, which also needs $xA = gA$ and $yB = gB$. **fixed:** the solution now cites [[grp.cosets.coset]] for $xA = gA$ and $yB = gB$ before Part 1, and adds the converse: the cosets $A$, $B$, $zC$ meeting gives $z \\in (A \\cap B)C$, and $A$, $yB$, $C$ meeting gives $y \\in AB$, both by Part 3. The script already asserts, on every triple of subgroups of the seven small groups, that the tuple map is onto exactly when $AB = G$ and $(A \\cap B)C = G$.\n18. *unclear*, grp.cosets.index-of-intersection-equality.proof-onto-pairs (comparison paragraph). \"Proof A extends to a divisibility statement when the bound is not attained\" read as if divisibility held whenever the bound fails, which two subgroups of order $2$ in $S_3$ refute. **fixed:** the sentence now says that Proof A extends, when $HK$ is a subgroup, to [[grp.cosets.index-of-intersection-divides]], which says by how much the bound fails, and that without that hypothesis there is no divisibility ([[grp.cosets.false-index-of-intersection-divides-product]]).\n19. *nit*, the same comparison paragraph and x.grp.cosets.poincare.13 (a). The labels \"Proof A\" and \"Proof B\" belong to different theorems in the two places, so the two passages seemed to credit the ordered condition to opposite proofs. **fixed:** 13(a) now names \"the induction proof of [[grp.cosets.poincare-several-subgroups]] (its Proof B, induction on $r$)\" for the ordered form, saying it uses the route of Proof A of the equality criterion at each step, and \"the tuple map of Proof A of [[grp.cosets.poincare-several-subgroups]]\" for the symmetric form; the comparison paragraph matches and says that the labels are local to each theorem.\n\nUnits changed in substance in round 2: x.grp.cosets.poincare.07 (statement and the first paragraph of the solution), x.grp.cosets.poincare.13 (part (a)), grp.cosets.index-of-intersection-equality.proof-onto-pairs (the comparison paragraph). This was the last round of fixes; no unit is disputed.\n\n**Script.** `checks/poincare.py` asserts the concrete claims of: the pair (both tables, the twelve pairs hit in Case 1 and the parity rule, all twelve in Case 2); the examples in $\\mathbb{Z}$ (the identities for $m, n \\le 30$), in $S_4$ (the listed elements of $D$, the intersections with $A_4$ and with the stabiliser of $4$, and both factorisations) and of the congruences; the witnesses to the false statements about $\\mathbb{Z}$ (the intersection of the $n\\mathbb{Z}$ is checked on a finite range only), $S_3$, $V_4$ and $S_3 \\times S_3$ (every order, intersection and product set quoted); and the answers to Exercises 1 to 5, 7, 9 and 13 (the instances in $V_4$ and $Q_8$). Indices in $\\mathbb{Z} \\times \\mathbb{Z}$ are computed in the finite quotient by a subgroup $m\\mathbb{Z} \\times n\\mathbb{Z}$ contained in all the subgroups concerned. The script also tests, without earning the mark `script` for any unit, the theorems of the Statements section, the criterion of Exercise 11, its equivalence with the tuple map being onto (Exercise 13(a)), and the identity of Exercise 12 on every pair and every triple of subgroups of $S_3$, $D_4$, $Q_8$, $A_4$, $S_4$, $D_6$ and $(\\mathbb{Z}/2)^3$; and the count of Exercise 16 for $\\mathbb{Z} \\times \\mathbb{Z}$ and $n \\le 4$.\n\n**Not checked by script.** The proofs, the witness for infinite indices ([[grp.cosets.false-equality-criterion-infinite-index]], a statement about countable sets), Exercises 6, 8, 10, 11, 12, 14, 15 and 16, which have no concrete claim beyond what is listed above.\n\n**Independent mathematics review, 10 December 2026.** Re-derived the coset injections, the equality criteria and both tower arguments. SageMath independently reproduced the bounds and equality conditions for subgroup pairs through $S_4$, the simultaneous integer congruences, and the witness in $S_3 \\times S_3$. The lesson's computation script passed."
+    }
+  ],
+  "units": [
+    "grp.cosets.pair-4z-6z-and-3z-4z",
+    "grp.cosets.intersection-of-cosets",
+    "grp.cosets.index-of-intersection",
+    "grp.cosets.poincare",
+    "grp.cosets.index-of-intersection-equality",
+    "grp.cosets.index-of-intersection-divides",
+    "grp.cosets.coprime-indices",
+    "grp.cosets.poincare-several-subgroups",
+    "grp.cosets.intersection-of-cosets.proof-translate-a-common-point",
+    "grp.cosets.index-of-intersection.proof-inject-cosets",
+    "grp.cosets.poincare.proof-tower-then-inject",
+    "grp.cosets.poincare.proof-inject-into-pairs-of-cosets",
+    "grp.cosets.index-of-intersection-equality.proof-tower",
+    "grp.cosets.index-of-intersection-equality.proof-onto-pairs",
+    "grp.cosets.index-of-intersection-divides.proof-two-towers",
+    "grp.cosets.coprime-indices.proof-both-indices-divide",
+    "grp.cosets.poincare-several-subgroups.proof-inject-into-tuples",
+    "grp.cosets.poincare-several-subgroups.proof-induct-on-the-number",
+    "grp.cosets.eg-lcm-and-gcd-in-z",
+    "grp.cosets.eg-s4-dihedral-meets-others",
+    "grp.cosets.eg-simultaneous-congruences",
+    "grp.cosets.false-index-of-intersection-is-product",
+    "grp.cosets.false-index-of-intersection-is-lcm",
+    "grp.cosets.false-index-of-intersection-divides-product",
+    "grp.cosets.false-infinite-intersection-finite-index",
+    "grp.cosets.false-equality-criterion-infinite-index",
+    "grp.cosets.false-converse-of-coprime-indices",
+    "grp.cosets.false-pairwise-products-give-three-subgroup-divisibility",
+    "x.grp.cosets.poincare.01",
+    "x.grp.cosets.poincare.02",
+    "x.grp.cosets.poincare.03",
+    "x.grp.cosets.poincare.04",
+    "x.grp.cosets.poincare.05",
+    "x.grp.cosets.poincare.06",
+    "x.grp.cosets.poincare.07",
+    "x.grp.cosets.poincare.08",
+    "x.grp.cosets.poincare.09",
+    "x.grp.cosets.poincare.10",
+    "x.grp.cosets.poincare.11",
+    "x.grp.cosets.poincare.12",
+    "x.grp.cosets.poincare.13",
+    "x.grp.cosets.poincare.14",
+    "x.grp.cosets.poincare.15",
+    "x.grp.cosets.poincare.16"
+  ]
+}

@@ -1,0 +1,39 @@
+id: x.grp.homs.isomorphisms.08.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  (a) Let $z \in Z(G)$ and $y \in H$. Since $f$ is onto, $y = f(g)$ for some $g \in G$, and $f(z) y = f(zg) = f(gz) = y f(z)$. So $f(z) \in Z(H)$.
+
+  *Equality can fail.* Let $f \colon S_3 \to \lbrace 1, -1 \rbrace$ be the sign, a surjective homomorphism onto a group with $2$ elements under multiplication ([[grp.permutations.sign]]). The centre of $S_3$ is $\lbrace e \rbrace$: a transposition does not commute with a transposition that moves a different pair of points, and a $3$-cycle $\rho$ does not commute with any transposition $\tau$, since $\tau\rho\tau^{-1} = \rho^{-1} \ne \rho$. So $f(Z(S_3)) = \lbrace 1 \rbrace$, while $\lbrace 1, -1 \rbrace$ is abelian and is its own centre.
+
+  (b) Let $h \in Z(H) \cap f(G)$, say $h = f(g)$. For every $x \in G$, $f(gx) = h f(x) = f(x) h = f(xg)$, and since $f$ is injective, $gx = xg$. So $g \in Z(G)$ and $h = f(g) \in f(Z(G))$.
+
+  (c) In $C_2 \times S_3$ pairs are multiplied coordinate by coordinate, $(u, v)(u', v') = (uu', vv')$ ([[grp.products.direct-product]]). Let $f \colon C_2 = \lbrace e, c \rbrace \to C_2 \times S_3$ be given by $f(c) = (e, (1\,2))$; it is an injective homomorphism. The centre of $C_2 \times S_3$ is $C_2 \times \lbrace e \rbrace$: an element $(u, v)$ commutes with every $(u', v')$ exactly when $v$ commutes with every $v' \in S_3$, that is when $v \in Z(S_3) = \lbrace e \rbrace$. Now $f(Z(C_2)) = \lbrace (e, e), (e, (1\,2)) \rbrace$ contains $(e, (1\,2))$, which is not central; and $Z(C_2 \times S_3)$ contains $(c, e)$, which is not in the image of $f$ at all.
+
+  (d) If $f$ is an isomorphism, (a) gives $f(Z(G)) \subseteq Z(H)$, and (b) gives $Z(H) = Z(H) \cap f(G) \subseteq f(Z(G))$.
+
+  Summary: surjectivity carries the centre into the centre, injectivity catches every central element of the image, and an isomorphism has both.
+source:
+  path: lessons/groups/homomorphisms/02-isomorphisms.md
+  first: 610
+  last: 638
+solves: x.grp.homs.isomorphisms.08
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]] for the witnesses in (a) and (c).'
+references:
+- grp.homs.characteristic-subgroup
+- grp.homs.inner-automorphisms
+- grp.permutations.sign
+- grp.products.direct-product
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]] for the witnesses in (a) and (c).'
+  related_uses:
+  - Part (a) applied to a quotient map $G \to G/N$ says that the image of $Z(G)$ is central in $G/N$;
+    the centre is the kernel of the map onto the inner automorphisms in [[grp.homs.inner-automorphisms]].
+    The centre of a direct product, used in (c), is computed coordinate by coordinate, with products as
+    in [[grp.products.direct-product]]. That the centre is a characteristic subgroup is the case $G =
+    H$ of (d), in [[grp.homs.characteristic-subgroup]].

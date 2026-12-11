@@ -1,0 +1,20 @@
+id: grp.cosets.eg-residues-and-circle
+kind: example
+cluster: cosets
+status: draft
+body: |-
+  **Example ($\mathbb{Z}/n\mathbb{Z}$, $\mathbb{R}/\mathbb{Z}$ and $\mathbb{Q}/\mathbb{Z}$).** All three are quotients of abelian groups, so all subgroups involved are normal ([[grp.cosets.abelian-all-normal]]).
+
+  *$\mathbb{Z}/n\mathbb{Z}$*, for $n \ge 1$, is cyclic of order $n$ ([[grp.cosets.quotient-of-cyclic]]). Each non-zero element $k$ of $\mathbb{Z}$ has infinite order, yet its coset has finite order dividing $n$.
+
+  *$\mathbb{R}/\mathbb{Z}$.* Two real numbers lie in the same coset of $\mathbb{Z}$ exactly when they differ by an integer, so every coset contains exactly one number in the interval $[0, 1)$, namely its fractional part. Adding cosets is adding fractional parts and then subtracting $1$ if the sum is at least $1$: "addition of angles measured in turns". The coset $x + \mathbb{Z}$ has finite order exactly when $kx \in \mathbb{Z}$ for some $k \ge 1$, that is when $x$ is rational; the coset of $1/2$ has order $2$ and the coset of $\sqrt{2}$ has infinite order.
+
+  *$\mathbb{Q}/\mathbb{Z}$.* Here every element has finite order: for $x = a/b$ with $b \ge 1$, $b \cdot x = a \in \mathbb{Z}$, so $b(x + \mathbb{Z}) = \mathbb{Z}$. The order of $a/b + \mathbb{Z}$, with $a/b$ in lowest terms, is exactly $b$: if $k a/b \in \mathbb{Z}$ then $b$ divides $ka$, and as $\gcd(a, b) = 1$, $b$ divides $k$. So $3/8 + \mathbb{Z}$ has order $8$, and $1/n + \mathbb{Z}$ has order $n$ for each $n \ge 1$. $\mathbb{Q}$ is torsion-free and its quotient $\mathbb{Q}/\mathbb{Z}$ is periodic: a quotient can be as far from its group as this. See [[grp.zoo.q-and-q-mod-z]].
+source:
+  path: lessons/groups/cosets/11-quotient-group.md
+  first: 402
+  last: 410
+references:
+- grp.cosets.abelian-all-normal
+- grp.cosets.quotient-of-cyclic
+- grp.zoo.q-and-q-mod-z

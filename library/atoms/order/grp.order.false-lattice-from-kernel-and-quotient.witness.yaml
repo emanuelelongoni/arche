@@ -1,0 +1,15 @@
+id: grp.order.false-lattice-from-kernel-and-quotient.witness
+kind: witness
+cluster: order
+status: draft
+body: |-
+  $C_4 = \langle c \rangle$ with $N = \langle c^2 \rangle$, and $V_4 = \lbrace e, a, b, ab \rbrace$ with $N = \langle ab \rangle$. In both, $N$ has order $2$ and $G/N$ has order $2$, so both pieces are two-element chains. But $C_4$ has three subgroups, in a chain, and $V_4$ has five.
+
+  *Where the argument fails.* A subgroup $H$ need neither contain $N$ nor lie in $N$. In $V_4$ the subgroups $\langle a \rangle$ and $\langle b \rangle$ are of this kind, and they are seen from the two pieces only through $H \cap N$ and $HN$, which are $\lbrace e \rbrace$ and $V_4$ for both. The number of subgroups distinguishes the two groups ([[tech.distinguish-by-an-invariant]]).
+source:
+  path: lessons/groups/order/11-subgroup-lattice.md
+  first: 581
+  last: 589
+refutes: grp.order.false-lattice-from-kernel-and-quotient
+references:
+- tech.distinguish-by-an-invariant

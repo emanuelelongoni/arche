@@ -1,0 +1,34 @@
+id: x.grp.order.zorn-equivalents.13.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  (a) If $S \in \mathcal{F}$ and $T \subseteq S$, then $\langle H \cup T \rangle \subseteq \langle H \cup S \rangle \ne G$, so $T \in \mathcal{F}$. Conversely suppose $S \notin \mathcal{F}$, that is, $\langle H \cup S \rangle = G$. Each generator $g_j$ is a product of finitely many elements of $H \cup S$ and their inverses ([[grp.foundations.generated-subgroup]]); let $F$ be the finite set of elements of $S$ used in these $n$ products. Then $g_1, \dots, g_n \in \langle H \cup F \rangle$, so $\langle H \cup F \rangle = G$, and the finite subset $F$ of $S$ is not in $\mathcal{F}$. So $S \in \mathcal{F}$ exactly when every finite subset of $S$ is.
+
+  (b) $\varnothing \in \mathcal{F}$, since $\langle H \rangle = H \ne G$. By Tukey's lemma ([[grp.order.tukey-finite-character]], which follows from the axiom of choice by [[grp.order.zorn-equivalents]]) there is a maximal $S \in \mathcal{F}$. Let $M = \langle H \cup S \rangle$, a proper subgroup containing $H$. Let $K$ be a subgroup with $M \subseteq K \ne G$. As a set, $K$ satisfies $\langle H \cup K \rangle = K \ne G$, so $K \in \mathcal{F}$, and $S \subseteq M \subseteq K$; by maximality $K = S$. Then $M = \langle H \cup S \rangle = \langle H \cup K \rangle = K$. So no proper subgroup lies strictly above $M$: $M$ is a maximal subgroup containing $H$.
+
+  (c) Only in (a), in the direction "if $\langle H \cup S \rangle = G$ then some finite part of $S$ already generates $G$ with $H$": finitely many generators each need finitely many elements of $S$. For $G = \mathbb{Q}$ and $H = \lbrace 0 \rbrace$ the family is not of finite character: $S = \mathbb{Q}$ is not in it, while a finite subset of $\mathbb{Q}$ with common denominator $d$ generates a subgroup of $\tfrac1d \mathbb{Z}$, which does not contain $\tfrac{1}{2d}$ and so is proper. And $\mathbb{Q}$ has no maximal subgroup ([[grp.order.false-every-group-has-maximal-subgroup]]).
+source:
+  path: lessons/groups/order/08-zorn-equivalents.md
+  first: 879
+  last: 900
+solves: x.grp.order.zorn-equivalents.13
+techniques:
+- atom: tech.take-a-maximal-object-by-zorn
+  citation: '[[tech.take-a-maximal-object-by-zorn]], in the form of Tukey''s lemma. The check of finite
+    character in (a) is a move not yet in the registry (see Techniques in this lesson).'
+references:
+- grp.foundations.generated-subgroup
+- grp.order.false-every-group-has-maximal-subgroup
+- grp.order.inductive-properties-of-subgroups
+- grp.order.maximal-subgroup-exists
+- grp.order.tukey-finite-character
+- grp.order.zorn-equivalents
+- tech.take-a-maximal-object-by-zorn
+annotations:
+  technique_note:
+  - '[[tech.take-a-maximal-object-by-zorn]], in the form of Tukey''s lemma. The check of finite character
+    in (a) is a move not yet in the registry (see Techniques in this lesson).'
+  related_uses:
+  - '[[grp.order.maximal-subgroup-exists]], proved there with Zorn''s lemma on the proper subgroups containing
+    $H$; [[grp.order.inductive-properties-of-subgroups]]; Exercise 12.'

@@ -1,0 +1,34 @@
+id: x.grp.solvable.hall-theorems.08.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  **Answer.** $k = 1$: the cyclic group $C_{30}$ (also $C_3 \times D_5$). $k = 3$: $D_{15}$ (also $C_5 \times S_3$). $k = 5$ and $k = 15$: no such group.
+
+  Let $G$ have order $30 = 2 \cdot 3 \cdot 5$. A subgroup of order $10$ has index $3$, coprime to $10$: it is a Hall $\lbrace 2, 5 \rbrace$-subgroup. Every group of order less than $60$ is solvable ([[grp.solvable.order-below-60-solvable]]), so by Hall's theorem the subgroups of order $10$ exist and form one conjugacy class. If $H$ is one of them, the class has $[G : N_G(H)]$ members (orbit–stabiliser for the action by conjugation), and $[G:H] = [G:N_G(H)][N_G(H):H]$, so the number divides $[G:H] = 3$. So $k \in \lbrace 1, 3 \rbrace$.
+
+  *$k = 1$.* A cyclic group has exactly one subgroup of each order dividing its order; so $C_{30}$ has one subgroup of order $10$.
+
+  *$k = 3$.* The pair of this lesson shows that $D_{15}$ has exactly three: $\langle r^3, r^i s \rangle$ for $i = 0, 1, 2$.
+
+  The script also finds $1$ for $C_3 \times D_5$ and $3$ for $C_5 \times S_3$.
+source:
+  path: lessons/groups/solvable/08-hall-theorems.md
+  first: 650
+  last: 671
+solves: x.grp.solvable.hall-theorems.08
+techniques:
+- atom: tech.act-by-conjugation-on-subgroups
+  citation: '[[tech.act-by-conjugation-on-subgroups]]: the number of conjugates of $H$ is the index of
+    its normaliser, so it divides the index of $H$.'
+references:
+- grp.solvable.order-below-60-solvable
+- grp.sylow.counting
+- tech.act-by-conjugation-on-subgroups
+- x.grp.solvable.hall-theorems.02
+annotations:
+  technique_note:
+  - '[[tech.act-by-conjugation-on-subgroups]]: the number of conjugates of $H$ is the index of its normaliser,
+    so it divides the index of $H$.'
+  related_uses:
+  - '[[grp.sylow.counting]], where the same divisibility bounds the number of Sylow subgroups; [[x.grp.solvable.hall-theorems.02]].'

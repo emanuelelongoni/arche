@@ -1,0 +1,29 @@
+id: grp.sylow.maximal-has-full-order.proof-conjugate-to-one-of-full-order
+kind: proof
+cluster: sylow
+status: draft
+body: |-
+  **Proof B that a maximal $p$-subgroup has order $p^n$: it is a conjugate of one that has.**
+
+  *Idea.* The existence theorem gives one subgroup of order $p^n$, and the fixed-coset argument puts every $p$-subgroup inside a conjugate of it.
+
+  This proof uses the existence theorem of the previous lesson. Let $P$ be a subgroup of order $p^n$ ([[grp.sylow.existence]]) and let $S$ be a Sylow $p$-subgroup of $G$. By statement $(\ast)$ in Proof B of [[grp.sylow.conjugacy]], $S \le gPg^{-1}$ for some $g \in G$. The subgroup $gPg^{-1}$ is a $p$-subgroup, and $S$ is contained in no larger one, so $S = gPg^{-1}$ and $|S| = |P| = p^n$. $\blacksquare$
+source:
+  path: lessons/groups/sylow/03-conjugacy-and-counting.md
+  first: 346
+  last: 357
+cited_uses:
+- atom: grp.sylow.conjugacy.proof-fixed-coset
+  citation: '[[grp.sylow.existence]], [[grp.sylow.conjugacy.proof-fixed-coset]].'
+- atom: grp.sylow.existence
+  citation: '[[grp.sylow.existence]], [[grp.sylow.conjugacy.proof-fixed-coset]].'
+legacy_target: grp.sylow.maximal-has-full-order
+references:
+- grp.sylow.conjugacy
+- grp.sylow.conjugacy.proof-fixed-coset
+- grp.sylow.existence
+annotations:
+  uses_note:
+  - '[[grp.sylow.existence]], [[grp.sylow.conjugacy.proof-fixed-coset]].'
+  packaging:
+  - Direct.

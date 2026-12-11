@@ -1,0 +1,24 @@
+id: x.grp.abelian.exponent.07
+kind: problem
+cluster: abelian
+status: draft
+body: |-
+  The following argument claims that in an abelian group, if $|a| = m$ and $|b| = n$ are finite, then $|ab| = \operatorname{lcm}(m, n)$. Exactly one step is wrong. Which, and why?
+
+  > Let $\ell = \operatorname{lcm}(m, n)$.
+  > (1) Since the group is abelian, $(ab)^k = a^k b^k$ for every $k \ge 1$.
+  > (2) As $m$ and $n$ divide $\ell$, $a^\ell = e$ and $b^\ell = e$, so $(ab)^\ell = e$.
+  > (3) So $ab$ has finite order $k$, and $k$ divides $\ell$.
+  > (4) By (1), $a^k b^k = (ab)^k = e$.
+  > (5) Hence $a^k = e$ and $b^k = e$.
+  > (6) So $m$ divides $k$ and $n$ divides $k$, and therefore $\ell$ divides $k$.
+  > (7) By (3) and (6), $k = \ell$.
+source:
+  path: lessons/groups/abelian/01-exponent.md
+  first: 441
+  last: 467
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

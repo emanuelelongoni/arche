@@ -1,0 +1,28 @@
+id: grp.order.modular-chain-lengths
+kind: statement
+cluster: order
+status: draft
+body: |-
+  **Theorem (maximal chains in a modular lattice).** Let $L$ be modular and $a \le b$ in $L$. A chain in $[a, b]$ that is maximal among the chains in $[a, b]$ contains $a$ and $b$, and a finite chain $a = x_0 < x_1 < \cdots < x_n = b$ is maximal among them exactly when $x_{i - 1} \lessdot x_i$ for every $i$. Call such a finite chain a *maximal chain from $a$ to $b$*, of length $n$ ([[grp.order.chains-and-antichains]]).
+
+  1. Any two finite maximal chains from $a$ to $b$ have the same length.
+  2. If there is a maximal chain from $a$ to $b$ of length $n$, then every chain in $[a, b]$ has at most $n + 1$ elements. So every chain in $[a, b]$ that is maximal among chains in $[a, b]$ is finite and has length $n$.
+  3. Suppose $L$ has a least element $0$ and that for every $x \in L$ there is a finite maximal chain from $0$ to $x$. Let $d(x)$ be its length, which by statement 1 does not depend on the chain chosen. Then $x < y$ implies $d(x) < d(y)$, and for all $x, y \in L$
+
+  $$d(x) + d(y) = d(x \wedge y) + d(x \vee y) .$$
+
+  Applied to $\operatorname{NSub}(G)$ for a finite group $G$, statement 1 says that any two chief series of $G$ have the same length (Exercise 11). Without modularity statement 1 fails ([[grp.order.eg-chains-in-a4]]), and its converse is false ([[grp.order.false-equal-chain-lengths-imply-modular]]).
+source:
+  path: lessons/groups/order/12-modular-lattice.md
+  first: 255
+  last: 265
+references:
+- grp.order.chains-and-antichains
+- grp.order.eg-chains-in-a4
+- grp.order.false-equal-chain-lengths-imply-modular
+relations:
+- relation: same-idea-as
+  target: grp.series.schreier-refinement
+  reason: One planned proof of equal chain lengths in a modular lattice inserts x_(i+1) ∨ (x_i ∧ y_j)
+    into one chain and matches intervals in pairs, which is the refinement grid with joins and meets in
+    place of products and intersections.

@@ -1,0 +1,29 @@
+id: grp.pgroups.order-p-cubed-models
+kind: definition
+cluster: pgroups
+status: draft
+body: |-
+  **Definition (five groups of order $p^3$).** Let $p$ be a prime.
+
+  1. *The abelian ones:* $C_{p^3}$, $C_{p^2} \times C_p$ and $C_p^3 = C_p \times C_p \times C_p$.
+  2. *The Heisenberg group* $H_p$ ([[grp.zoo.heisenberg-p]]): the $3 \times 3$ upper triangular matrices over $\mathbb{F}_p$ with ones on the diagonal, with $(a, b, c)(a', b', c') = (a + a', b + b', c + c' + ab')$. Put $X = (1, 0, 0)$, $Y = (0, 1, 0)$, $Z = (0, 0, 1)$. Then
+     $$X^a Y^b Z^c = (a, b, ab + c) \quad (a, b, c \in \mathbb{Z}), \qquad [X, Y] = Z ,$$
+     $Z$ commutes with every element, and $X$, $Y$, $Z$ have order $p$. Indeed $X^a = (a, 0, 0)$ and $Z^c = (0, 0, c)$ by induction, $(a, 0, 0)(0, b, 0) = (a, b, ab)$ and $(a, b, ab)(0, 0, c) = (a, b, ab + c)$. For the commutator, $XY = (1, 1, 1)$, $XYX^{-1} = (1,1,1)(-1,0,0) = (0, 1, 1)$, and $(0,1,1)Y^{-1} = (0,1,1)(0,-1,0) = (0, 0, 1)$. Finally $(0,0,c)(a',b',c') = (a', b', c + c') = (a',b',c')(0,0,c)$.
+  3. *The group $C_{p^2} \rtimes C_p$.* Put $r = 1 + p$. By the binomial theorem $(1 + p)^p = 1 + p \cdot p + \binom{p}{2} p^2 + \cdots$, and every term after the first is divisible by $p^2$; so $r^p \equiv 1 \pmod{p^2}$, while $r \not\equiv 1$. So multiplication by $r$ is an automorphism of $\mathbb{Z}/p^2$ of order exactly $p$ ([[grp.homs.aut-of-cyclic]]), and $b \mapsto (\text{multiplication by } r^b)$ is a homomorphism from $\mathbb{Z}/p$ to $\operatorname{Aut}(\mathbb{Z}/p^2)$. The external semidirect product ([[grp.products.semidirect-product]]) for this homomorphism has elements the pairs $(a, b)$ with $a \in \mathbb{Z}/p^2$ and $b \in \mathbb{Z}/p$, and product
+     $$(a, b)(c, d) = (a + r^b c,\ b + d) ,$$
+     where $r^b$ is well defined modulo $p^2$ because $r^p \equiv 1$. Put $x = (1, 0)$ and $y = (0, 1)$. Then $x$ has order $p^2$, $y$ has order $p$, $x^a y^b = (a, b)$, and $y x y^{-1} = (r, 1)(0, -1) = (r, 0) = x^{1+p}$. The group is not abelian, since $x^{1+p} \ne x$. For odd $p$ this group is the modular group $M_{p^3}$ of [[grp.pgroups.modular-group]], with $n = 3$; for $p = 2$ the same recipe gives $D_4$ ([[grp.pgroups.eg-recipes-coincide-at-p-equals-2]]).
+  4. *The two non-abelian groups of order $8$.* $D_4$ ([[grp.zoo.d4]]) and $Q_8$ ([[grp.zoo.q8]]). Each contains an element $a$ of order $4$ and an element $b \notin \langle a \rangle$ with $b a b^{-1} = a^{-1}$; in $D_4$ take $a = r$, $b = s$, and then $b^2 = e$; in $Q_8$ take $a = A$, $b = B$, and then $b^2 = a^2 = -I$.
+
+  Every exponent of $x$, $y$, $X$, $Y$, $Z$ may be read modulo the order of that element.
+source:
+  path: lessons/groups/pgroups/10-order-p-cubed.md
+  first: 162
+  last: 175
+references:
+- grp.homs.aut-of-cyclic
+- grp.pgroups.eg-recipes-coincide-at-p-equals-2
+- grp.pgroups.modular-group
+- grp.products.semidirect-product
+- grp.zoo.d4
+- grp.zoo.heisenberg-p
+- grp.zoo.q8

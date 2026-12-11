@@ -1,0 +1,22 @@
+id: grp.extensions.eg-regular-representation-of-c3-over-three-fields
+kind: example
+cluster: extensions
+status: draft
+body: |-
+  **Example (the regular representation of $C_3$ over $\mathbb{C}$, $\mathbb{Q}$ and $\mathbb{F}_3$).** Let $C_3 = \langle c \rangle$ and take the basis $e_e, e_c, e_{c^2}$ of $F[C_3]$, so that $\rho(c)$ sends $e_e \mapsto e_c \mapsto e_{c^2} \mapsto e_e$. Let $s = e_e + e_c + e_{c^2}$, a fixed vector, and let $S$ be the plane of coordinate sum $0$. A subspace is invariant exactly when $\rho(c)$ carries it into itself, since $\rho(c^2) = \rho(c)^2$.
+
+  *Over $\mathbb{C}$: three lines.* Let $\omega = e^{2\pi i/3}$ and $v_k = e_e + \omega^{-k} e_c + \omega^{-2k} e_{c^2}$ for $k = 0, 1, 2$. Then $\rho(c)v_k = e_c + \omega^{-k}e_{c^2} + \omega^{-2k}e_e = \omega^k v_k$, using $\omega^{-2k} = \omega^{k}$. The $v_k$ are eigenvectors of $\rho(c)$ for three different eigenvalues, so they are a basis, and $\mathbb{C}[C_3] = \mathbb{C}v_0 \oplus \mathbb{C}v_1 \oplus \mathbb{C}v_2$: one line for each of the three characters $c \mapsto \omega^k$ of $C_3$.
+
+  *Over $\mathbb{Q}$: a line and an irreducible plane.* Maschke's theorem applies, and $\mathbb{Q}[C_3] = \mathbb{Q}s \oplus S$. In the basis $b_1 = e_e - e_c$, $b_2 = e_c - e_{c^2}$ of $S$, $\rho(c)b_1 = b_2$ and $\rho(c)b_2 = e_{c^2} - e_e = -b_1 - b_2$, so $\rho(c)$ acts on $S$ by the matrix $M$ of the previous example. Its characteristic polynomial $x^2 + x + 1$ has no rational root, so $\rho(c)$ has no eigenvector in $S$ and $S$ has no invariant line: $S$ is irreducible over $\mathbb{Q}$. The number of irreducible summands, three over $\mathbb{C}$ and two over $\mathbb{Q}$, depends on the field.
+
+  *Over $\mathbb{F}_3$: not completely reducible.* Here $|C_3| = 0$ in the field. Let $N = \rho(c) - \mathrm{id}$. Then $N^3 = \rho(c)^3 - \mathrm{id} = 0$, because $(x - 1)^3 = x^3 - 1$ in characteristic $3$, and $N^2 e_e = e_{c^2} - 2e_c + e_e = s \ne 0$. A subspace is invariant exactly when $N$ carries it into itself. The kernels $\ker N \subset \ker N^2 \subset \ker N^3 = \mathbb{F}_3[C_3]$ are different from one another (if $\ker N^j = \ker N^{j+1}$ then $\ker N^{j+1} = \ker N^{j+2}$, and $N^2 \ne 0 = N^3$ would be impossible), so they have dimensions $1, 2, 3$. If $U \ne 0$ is invariant and $k \ge 1$ is least with $N^k U = 0$, choose $u \in U$ with $N^{k-1}u \ne 0$; then $u, Nu, \dots, N^{k-1}u$ lie in $U$ and are linearly independent (apply $N^{k-1}$, then $N^{k-2}$, and so on, to a linear relation among them), so $\dim U \ge k = \dim \ker N^k$, while $U \subseteq \ker N^k$. Hence $U = \ker N^k$. So there are exactly four invariant subspaces, in a chain:
+
+  $$0 \ \subset\ \mathbb{F}_3 s = \ker N \ \subset\ S = \ker N^2 \ \subset\ \mathbb{F}_3[C_3] .$$
+
+  (Here $\ker N$ is the space of fixed vectors, which is $\mathbb{F}_3 s$ as in the proof of [[grp.extensions.maschke-converse]], and $S$ is an invariant plane, so it is $\ker N^2$.) Neither $\mathbb{F}_3 s$ nor $S$ has an invariant complement, and $\mathbb{F}_3[C_3]$ is not a direct sum of irreducible subrepresentations. This is [[grp.extensions.maschke-converse]] for $C_3$, and more: the representation cannot be split at all (Exercise 17).
+source:
+  path: lessons/groups/extensions/10-representations-and-maschke.md
+  first: 406
+  last: 418
+references:
+- grp.extensions.maschke-converse

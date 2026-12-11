@@ -1,0 +1,18 @@
+id: grp.foundations.false-lattice-distributive.witness
+kind: witness
+cluster: foundations
+status: draft
+body: |-
+  $V_4 = \lbrace e, a, b, c \rbrace$ with $H = \langle a \rangle$, $K = \langle b \rangle$, $L = \langle c \rangle$. Then $K \vee L = V_4$, since a subgroup containing $b$ and $c$ contains $bc = a$; so the left side is $H \cap V_4 = H$. On the right, $H \cap K = H \cap L = \lbrace e \rbrace$, whose join is $\lbrace e \rbrace$. And $H \ne \lbrace e \rbrace$.
+
+  $V_4$ is the smallest witness. A group of order $1$, $2$ or $3$ has only the subgroups $\lbrace e \rbrace$ and itself: for orders $2$ and $3$, every non-identity element has order dividing the order of the group ([[grp.foundations.order-divides-group-order]]), so it has prime order equal to the order of the group and generates it. When the subgroups form a chain, meet and join are the smaller and the larger, and the law holds: if $K \subseteq L$ the left side is $H \wedge L$, and the right side is the larger of $H \wedge K$ and $H \wedge L$, which is $H \wedge L$; likewise if $L \subseteq K$. A group of order $4$ either has an element of order $4$, and is then cyclic with the chain of three subgroups found in the pair, or every non-identity element has order $2$ (its order divides $4$), and then it is abelian ([[grp.foundations.exponent-two-abelian]]), the product of two different non-identity elements is the third, and the group is $V_4$ up to the names of its elements.
+
+  *Where the argument fails.* For sets the proof of the distributive law takes a point of $A \cap (B \cup C)$ and puts it in $B$ or in $C$. The join $K \vee L$ is larger than $K \cup L$, and it can contain elements of $H$, here $a = bc$, that lie in neither $K$ nor $L$.
+source:
+  path: lessons/groups/foundations/09-subgroup-lattice.md
+  first: 520
+  last: 530
+refutes: grp.foundations.false-lattice-distributive
+references:
+- grp.foundations.exponent-two-abelian
+- grp.foundations.order-divides-group-order

@@ -1,0 +1,44 @@
+id: x.grp.pgroups.extraspecial.15.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  Let $|G| = p^{1+2n}$ and let $\mathcal{A}$ be the set of automorphisms $\sigma$ with $\sigma(g) \in gZ$ for all $g$.
+
+  *Inner automorphisms lie in $\mathcal{A}$.* For $h \in G$, $h g h^{-1} = [h, g]\, g \in Zg$. The inner automorphisms form a group isomorphic to $G/Z(G)$ ([[grp.homs.inner-automorphisms]]), so there are $p^{2n}$ of them.
+
+  *$\mathcal{A}$ has at most $p^{2n}$ elements.* For $\sigma \in \mathcal{A}$ define $\lambda_\sigma : G \to Z$ by $\lambda_\sigma(g) = g^{-1}\sigma(g)$. It is a homomorphism: since $\lambda_\sigma(g)$ is central,
+
+  $$\lambda_\sigma(gh) = h^{-1} g^{-1} \sigma(g) \sigma(h) = h^{-1} \lambda_\sigma(g)\, \sigma(h) = \lambda_\sigma(g)\, h^{-1}\sigma(h) = \lambda_\sigma(g)\,\lambda_\sigma(h) .$$
+
+  And $\sigma$ is recovered from $\lambda_\sigma$ by $\sigma(g) = g \lambda_\sigma(g)$, so $\sigma \mapsto \lambda_\sigma$ is injective. A homomorphism from $G$ to the abelian group $Z$ of exponent $p$ is trivial on commutators and on $p$-th powers, hence on $\Phi(G) = Z$; so it is given by a homomorphism $G/Z \to Z$, a linear map from a space of dimension $2n$ to one of dimension $1$. There are $p^{2n}$ of those. So $|\mathcal{A}| \le p^{2n}$.
+
+  The $p^{2n}$ inner automorphisms lie in $\mathcal{A}$, which has at most $p^{2n}$ elements. So $\mathcal{A}$ is exactly the set of inner automorphisms.
+source:
+  path: lessons/groups/pgroups/13-extraspecial.md
+  first: 1024
+  last: 1047
+solves: x.grp.pgroups.extraspecial.15
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.compare-sizes-to-force-equality]]: an inclusion between two finite sets, and a bound
+    on the larger one by the size of the smaller. Also [[tech.do-linear-algebra-over-fp]] for the count
+    of homomorphisms.'
+- atom: tech.do-linear-algebra-over-fp
+  citation: '[[tech.compare-sizes-to-force-equality]]: an inclusion between two finite sets, and a bound
+    on the larger one by the size of the smaller. Also [[tech.do-linear-algebra-over-fp]] for the count
+    of homomorphisms.'
+references:
+- grp.homs.inner-automorphisms
+- grp.pgroups.aut-acts-on-frattini-quotient
+- grp.pgroups.extraspecial-symplectic-form.proof-duality-across-a-maximal-abelian-subgroup
+- tech.compare-sizes-to-force-equality
+- tech.do-linear-algebra-over-fp
+annotations:
+  technique_note:
+  - '[[tech.compare-sizes-to-force-equality]]: an inclusion between two finite sets, and a bound on the
+    larger one by the size of the smaller. Also [[tech.do-linear-algebra-over-fp]] for the count of homomorphisms.'
+  related_uses:
+  - '[[grp.pgroups.extraspecial-symplectic-form.proof-duality-across-a-maximal-abelian-subgroup]], which
+    also counts homomorphisms into $Z$; [[grp.pgroups.aut-acts-on-frattini-quotient]], on the automorphisms
+    that induce the identity on $G/\Phi(G)$ in any $p$-group.'

@@ -1,0 +1,27 @@
+id: grp.cosets.index-of-intersection-equality.proof-onto-pairs.comparison
+kind: comparison
+cluster: cosets
+status: draft
+body: '**Comparing the two proofs of the equality criterion.** Proof A finds the condition inside $H$:
+  the cosets of $K$ that $H$ reaches must be all of them. Proof B finds it in the pairs: every congruence
+  modulo $H$ must be compatible with every congruence modulo $K$. Proof A extends, when $HK$ is a subgroup,
+  to the divisibility theorem [[grp.cosets.index-of-intersection-divides]], which says by how much the
+  bound fails; when $HK$ is not a subgroup there is no such divisibility ([[grp.cosets.false-index-of-intersection-divides-product]]).
+  Proof B extends to any number of subgroups, where it becomes the tuple map of Proof A of [[grp.cosets.poincare-several-subgroups]]
+  and so is the source of the symmetric condition in Exercise 13(a); the ordered condition of Exercise
+  11 comes from the route of Proof A of the equality criterion, applied twice, which is the induction
+  proof (Proof B) of [[grp.cosets.poincare-several-subgroups]] followed through for equality. The labels
+  A and B are local to each theorem: the tuple-map proof is Proof B here and Proof A there. In $\mathbb{Z}$,
+  Proof B is the familiar statement that two congruences $x \equiv a \pmod m$ and $x \equiv b \pmod n$
+  can always be solved together exactly when $\gcd(m, n) = 1$.'
+source:
+  path: lessons/groups/cosets/05-poincare.md
+  first: 239
+  last: 252
+source_proof_group:
+- grp.cosets.index-of-intersection-equality.proof-tower
+- grp.cosets.index-of-intersection-equality.proof-onto-pairs
+references:
+- grp.cosets.false-index-of-intersection-divides-product
+- grp.cosets.index-of-intersection-divides
+- grp.cosets.poincare-several-subgroups

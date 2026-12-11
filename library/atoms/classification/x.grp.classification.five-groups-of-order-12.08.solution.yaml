@@ -1,0 +1,29 @@
+id: x.grp.classification.five-groups-of-order-12.08.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  Q, T, V, P, U, S.
+
+  Q removes inverses; T draws the consequence ("hence"); V refers to "such a product", the product of T, and finds the rule for moving $b$ past $a^k$ (the step of the induction is $b a^{k+1} = (b a^k) a = a^{-k} b a = a^{-k} a^{-1} b$); P uses "the rule just found"; U works on "that expression", the result of P; S finishes.
+
+  R does not belong: $a$ and $b$ do not commute, since $b a = a^{-1} b$ and $a^{-1} \ne a$. W does not belong: the lines prove only an upper bound, and W's claim has no support, because no homomorphism $f : G \to D_6$ sends the twelve products to twelve different elements. If one did, then $a^0, \dots, a^5$ would have six different images, so $f(a)$ would have order $6$ and be $r$ or $r^5$, whose cube is $r^3$; and $f(b)^2 = f(b^2) = f(a^3) = r^3$. But no element of $D_6$ squares to $r^3$: a rotation $r^k$ squares to $r^{2k}$, an even power of $r$, and a reflection squares to $e$. (Homomorphisms $G \to D_6$ do exist, the trivial one for instance; none is injective.) That the twelve products are different in $G$ needs a model of $G$ with twelve elements ([[grp.classification.dic3-two-presentations.proof-maps-normal-form-and-model]]).
+source:
+  path: lessons/groups/classification/05-five-groups-of-order-12.md
+  first: 597
+  last: 622
+solves: x.grp.classification.five-groups-of-order-12.08
+techniques:
+- atom: tech.rewrite-to-a-normal-form
+  citation: '[[tech.rewrite-to-a-normal-form]].'
+references:
+- grp.classification.dic3-two-presentations.proof-maps-normal-form-and-model
+- grp.classification.nonabelian-order-8
+- grp.classification.twist-determines-the-group.proof-normal-form
+- tech.rewrite-to-a-normal-form
+annotations:
+  technique_note:
+  - '[[tech.rewrite-to-a-normal-form]].'
+  related_uses:
+  - '[[grp.classification.twist-determines-the-group.proof-normal-form]]; the normal form $a^i b^j$ for
+    $Q_8$ in [[grp.classification.nonabelian-order-8]].'

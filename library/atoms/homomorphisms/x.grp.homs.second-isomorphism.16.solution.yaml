@@ -1,0 +1,45 @@
+id: x.grp.homs.second-isomorphism.16.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  *(a)* This is [[grp.homs.eg-gcd-and-lcm]]. With $d = \gcd(a, b)$ and $m = \operatorname{lcm}(a, b)$, $a\mathbb{Z} + b\mathbb{Z} = d\mathbb{Z}$ and $a\mathbb{Z} \cap b\mathbb{Z} = m\mathbb{Z}$, and the theorem gives $d\mathbb{Z}/b\mathbb{Z} \cong a\mathbb{Z}/m\mathbb{Z}$, so $b/d = m/a$.
+
+  *(b)* For $(2, 2, 2)$: $\gcd \cdot \operatorname{lcm} = 2 \cdot 2 = 4$, while $abc = 8$. For $(4, 6, 10)$: $\gcd = 2$ and $\operatorname{lcm} = 60$, so the product is $120$, while $abc = 240$. The two-number identity does not survive.
+
+  *(c)* A tabulation over small triples suggests, and the argument below proves,
+
+  $$\operatorname{lcm}(a, b, c)\cdot \gcd(a, b)\gcd(b, c)\gcd(c, a) = abc\cdot \gcd(a, b, c) .$$
+
+  Proof. Let $L = \operatorname{lcm}(a, b)$, so $a\mathbb{Z} \cap b\mathbb{Z} = L\mathbb{Z}$ and $a\mathbb{Z} \cap b\mathbb{Z} \cap c\mathbb{Z} = L\mathbb{Z} \cap c\mathbb{Z}$; hence $\operatorname{lcm}(a, b, c) = \operatorname{lcm}(L, c) = Lc/\gcd(L, c)$ by (a). Next,
+
+  $$\gcd(L, c) = \gcd\big(\operatorname{lcm}(a, b), c\big) = \operatorname{lcm}\big(\gcd(a, c), \gcd(b, c)\big),$$
+
+  which is the distributive law discussed in (d). By (a) again, the right side is $\gcd(a, c)\gcd(b, c)/\gcd\big(\gcd(a, c), \gcd(b, c)\big) = \gcd(a, c)\gcd(b, c)/\gcd(a, b, c)$. Substituting this and $L = ab/\gcd(a, b)$ gives the formula. Check with $(4, 6, 10)$: $60 \cdot 2 \cdot 2 \cdot 2 = 480 = 240 \cdot 2$.
+
+  *(d)* In subgroup language the step is $(a\mathbb{Z} \cap b\mathbb{Z}) + c\mathbb{Z} = (a\mathbb{Z} + c\mathbb{Z}) \cap (b\mathbb{Z} + c\mathbb{Z})$: the subgroups of $\mathbb{Z}$ satisfy a distributive law. Here it is proved one prime at a time. The power of $p$ in a gcd is the minimum of the powers, and in an lcm the maximum, and $\min(\max(x, y), z) = \max(\min(x, z), \min(y, z))$ holds for any three numbers. So the proof given here for (c), unlike the proof of (a), uses factorisation into primes; this says nothing about whether the law itself could be proved without them. The law fails in other abelian groups. In $V_4 = \lbrace e, a, b, ab \rbrace$ with $A = \langle a \rangle$, $B = \langle b \rangle$, $C = \langle ab \rangle$, the left side $(A \cap B)C$ is $C$, while $(AC) \cap (BC) = V_4$. What every abelian group, indeed every group's normal subgroups, does satisfy is the weaker modular law of [[grp.cosets.dedekind-law]], which needs one subgroup to contain another. A reader might go on to ask which finite groups have a distributive lattice of subgroups; a theorem of Ore, not proved here, says that they are exactly the cyclic ones.
+source:
+  path: lessons/groups/homomorphisms/06-second-isomorphism.md
+  first: 698
+  last: 725
+solves: x.grp.homs.second-isomorphism.16
+techniques:
+- atom: tech.slide-across-the-diamond
+  citation: '[[tech.tabulate-and-guess]]: the formula of (c) is guessed from computed cases. [[tech.slide-across-the-diamond]]:
+    part (a), and each use of it in (c).'
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.tabulate-and-guess]]: the formula of (c) is guessed from computed cases. [[tech.slide-across-the-diamond]]:
+    part (a), and each use of it in (c).'
+references:
+- grp.cosets.dedekind-law
+- grp.cosets.false-distributive-law-for-products
+- grp.homs.eg-gcd-and-lcm
+- grp.order.modular-lattice
+- tech.slide-across-the-diamond
+- tech.tabulate-and-guess
+annotations:
+  technique_note:
+  - '[[tech.tabulate-and-guess]]: the formula of (c) is guessed from computed cases. [[tech.slide-across-the-diamond]]:
+    part (a), and each use of it in (c).'
+  related_uses:
+  - '[[grp.homs.eg-gcd-and-lcm]]; [[grp.order.modular-lattice]]; [[grp.cosets.false-distributive-law-for-products]].'

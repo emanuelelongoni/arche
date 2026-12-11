@@ -1,0 +1,30 @@
+id: grp.series.direct-decomposition-exists
+kind: statement
+cluster: series
+status: draft
+body: |-
+  **Theorem (a Remak decomposition exists under a chain condition).** Let $G \ne 1$ be a group that satisfies Max-n or Min-n ([[grp.series.chain-conditions]]): every ascending sequence of normal subgroups of $G$ is eventually constant, or every descending one is. Then $G$ has a Remak decomposition: $G = G_1 \times \cdots \times G_r$ with $r \ge 1$ and every $G_i$ indecomposable.
+
+  In particular every non-trivial finite group has a Remak decomposition, and so does every non-trivial group with a chief series ([[grp.series.composition-series-iff-chain-conditions]]).
+
+  What the theorem does not say:
+
+  - It does not say that the decomposition is unique. $V_4$ has three Remak decompositions ([[grp.series.eg-decomposable-in-more-than-one-way]]). What is true is that under Max-n and Min-n together the number of factors and their isomorphism types are determined: that is [[grp.series.krull-remak-schmidt]].
+  - It does not hold without a chain condition ([[grp.series.eg-infinite-direct-sum-has-no-remak-decomposition]]).
+
+  The proofs use the chain condition only for normal subgroups of $G$ that are direct factors of $G$.
+source:
+  path: lessons/groups/series/11-indecomposable-groups.md
+  first: 236
+  last: 247
+references:
+- grp.series.chain-conditions
+- grp.series.composition-series-iff-chain-conditions
+- grp.series.eg-decomposable-in-more-than-one-way
+- grp.series.eg-infinite-direct-sum-has-no-remak-decomposition
+- grp.series.krull-remak-schmidt
+relations:
+- relation: uses
+  target: grp.series.chain-conditions
+  reason: Repeated splitting produces a strictly descending and a strictly ascending sequence of normal
+    subgroups of G, and Min-n forbids the first and Max-n the second.

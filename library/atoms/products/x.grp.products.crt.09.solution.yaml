@@ -1,0 +1,32 @@
+id: x.grp.products.crt.09.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  Let $G = G_1 \times \cdots \times G_m$ and $n_i = |G_i|$. For each $i$ let $\iota_i : G_i \to G$ put $g$ in the $i$-th entry and $e$ in the others; it is an injective homomorphism.
+
+  *Only if.* Suppose $G$ is cyclic. Each $\iota_i(G_i)$ is a subgroup of $G$, so it is cyclic ([[grp.foundations.subgroups-of-cyclic]]), and so is $G_i \cong \iota_i(G_i)$. Suppose a prime $p$ divides $n_i$ and $n_j$ with $i \ne j$. The cyclic groups $G_i$ and $G_j$ each have a subgroup of order $p$ ([[grp.foundations.subgroups-of-cyclic]]), say $P_i$ and $P_j$. Then $\iota_i(P_i)$ and $\iota_j(P_j)$ are subgroups of $G$ of order $p$, and they are different: an element lying in both has all entries $e$ except possibly the $i$-th and also except possibly the $j$-th, so it is the identity. But a cyclic group has exactly one subgroup of each order dividing its order ([[grp.foundations.subgroups-of-cyclic]]). This contradiction shows the $n_i$ are pairwise coprime.
+
+  *If.* Each $G_i$ is cyclic of order $n_i$, so $G_i \cong \mathbb{Z}/n_i$ ([[grp.foundations.cyclic-classification]]) and $G \cong \mathbb{Z}/n_1 \times \cdots \times \mathbb{Z}/n_m$. The $n_i$ are pairwise coprime, so by [[grp.products.crt-congruences]] the reduction map $\mathbb{Z}/(n_1 \cdots n_m) \to \mathbb{Z}/n_1 \times \cdots \times \mathbb{Z}/n_m$ is an isomorphism, and $G$ is isomorphic to a cyclic group. $\blacksquare$
+
+  Of the proofs of [[grp.products.crt-congruences]], Proof B computes no order of an element of a product, so with it the route avoids orders of elements of the product throughout. (Proof A reduces to [[grp.products.crt]]; of the proofs of that theorem, Proof C computes no such order, but Proof B does in another form, since it finds the size of $\langle (1, 1) \rangle$, which is the order of $(1, 1)$.)
+source:
+  path: lessons/groups/products/03-crt.md
+  first: 716
+  last: 735
+solves: x.grp.products.crt.09
+techniques: []
+references:
+- grp.foundations.cyclic-classification
+- grp.foundations.cyclic-iff-unique-subgroups
+- grp.foundations.subgroups-of-cyclic
+- grp.products.crt
+- grp.products.crt-congruences
+- grp.products.crt.proof-count-elements-of-order-p
+annotations:
+  technique_note:
+  - None from the registry. The "only if" part uses the uniqueness of subgroups of a given order in a
+    cyclic group; the "if" part applies the Chinese remainder theorem for several moduli.
+  related_uses:
+  - '[[grp.products.crt.proof-count-elements-of-order-p]], which counts elements of order $p$ where this
+    counts subgroups of order $p$; [[grp.foundations.cyclic-iff-unique-subgroups]]; Exercise 19.'

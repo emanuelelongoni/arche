@@ -1,0 +1,24 @@
+id: x.grp.products.semidirect-product.19.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** Step 2: *Conjugating $a$ by $b$ a total of $m$ times raises it to the power $t$ each time, so $b^m a\, b^{-m} = a^{t^m}$.*
+
+  This is [[grp.products.commutation-rule-powers]] with $j = m \ge 0$ and $k = 1$. Step 3 then compares the two values of $b^m a b^{-m}$ from steps 1 and 2. Nothing requires $t^m - 1$ to be positive in step 4: if $t$ is negative and $m$ odd it is negative, and $a^s = e$ still holds exactly when $n$ divides $s$.
+source:
+  path: lessons/groups/products/07-semidirect-product.md
+  first: 1033
+  last: 1053
+solves: x.grp.products.semidirect-product.19
+techniques: []
+references:
+- grp.classification.twist-congruence
+- grp.products.commutation-rule-powers
+annotations:
+  technique_note:
+  - None from the registry. The missing step is an application of the theorem on moving powers.
+  related_uses:
+  - This congruence is [[grp.classification.twist-congruence]]; it is why $C_n \rtimes_t C_m$ is defined
+    only for $t^m \equiv 1$, and why a non-abelian group of order $pq$ needs $q$ to divide $p - 1$ (Exercise
+    11).

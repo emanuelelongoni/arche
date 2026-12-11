@@ -1,0 +1,41 @@
+id: x.grp.order.zorn.13.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  Let $\mathcal{C}$ be a chain of subgroups with the property and $U$ its union.
+
+  *Pass.* Abelian, $p$-group: statements 3 and 4 of [[grp.order.union-of-chain-of-subgroups]]. Exponent dividing $n$, and every element of finite order: each element of $U$ lies in a member, where $g^n = e$, or $g$ has finite order. Simple: let every member be simple and $N$ a normal subgroup of $U$ with $N \ne \lbrace e \rbrace$. Take $n \in N$, $n \ne e$, lying in a member $C_0$. For every member $C \supseteq C_0$, $N \cap C$ is normal in $C$ and contains $n$, so $N \cap C = C$ by simplicity: $C \subseteq N$. Every member lies in $C_0$ or contains it, and in either case lies in $N$; so $U = N$. And $U$ is non-trivial, since its members are. So $U$ is simple.
+
+  *Fail.* Cyclic, finitely generated: the chain $\tfrac{1}{n!}\mathbb{Z}$ in $\mathbb{Q}$ ([[grp.order.eg-families-not-closed-under-chain-unions]], Exercise 2(g)). Finite: $P_0 \subsetneq P_1 \subsetneq \cdots$ in $P$. Free: each $\tfrac{1}{n!}\mathbb{Z}$ is infinite cyclic, a free group of rank $1$ ([[grp.free.free-group]]); their union $\mathbb{Q}$ is not free, since a free group of rank $0$ is trivial, one of rank $1$ is cyclic, one of rank at least $2$ is not abelian, and $\mathbb{Q}$ is abelian, non-trivial and not cyclic.
+
+  *What the survivors share.* Each is a statement "for all elements $g_1, \dots, g_k$ of the subgroup, something holds", or, for simplicity, "some $g \ne e$ exists, and for all $g_1, g_2$ with $g_1 \ne e$, there exists a finite expression of $g_2$ as a product of conjugates of $g_1^{\pm 1}$ by elements of the subgroup", with the witnesses taken from the subgroup. A universal condition on finitely many elements holds in $U$ because finitely many elements of $U$ lie in one member. An existential witness found in a member remains a witness in $U$. The failures other than freeness are all "there is a finite set that generates" or "there are finitely many elements", which assert a bound that the union can exceed. A conjecture: a property expressed by "for all finitely many elements there exist finitely many elements", with witnesses inside the subgroup, and with the condition on the named elements built from equations and inequations among them with "and" and "or", passes to unions of chains. It holds: the named elements lie in one member, the witnesses are found in that member, and an equation or inequation among elements of a member holds in $U$ exactly when it holds in the member. The restriction on the condition is needed: "for all $g_1$ there is $g_2$ such that every element is a power of $g_2$" quantifies over the subgroup inside the condition, says that the subgroup is cyclic, and fails. Freeness does not fit: it asserts a whole basis.
+
+  *Normal in $G$.* "For all $g \in G$ and $h$ in the subgroup, $ghg^{-1}$ is in the subgroup" is universal in $h$ (the $g$ ranges over $G$, a fixed set), and it passes: statement 2 of [[grp.order.union-of-chain-of-subgroups]]. A reader might go on to "every element is a commutator" (passes: "for all $g$ there are $a, b$ with $g = aba^{-1}b^{-1}$" is an equation, and the witnesses for $g$ are found in a member containing $g$), "the subgroup equals its derived subgroup" (passes: each element of a member is a product of commutators of elements of that member) or "proper" (fails, by the pair).
+source:
+  path: lessons/groups/order/07-zorn.md
+  first: 838
+  last: 859
+solves: x.grp.order.zorn.13
+techniques:
+- atom: tech.finitely-many-elements-lie-in-one-member
+  citation: '[[tech.finitely-many-elements-lie-in-one-member]]; [[tech.test-against-infinite-groups]]
+    for the failures.'
+- atom: tech.test-against-infinite-groups
+  citation: '[[tech.finitely-many-elements-lie-in-one-member]]; [[tech.test-against-infinite-groups]]
+    for the failures.'
+references:
+- grp.free.free-group
+- grp.order.eg-families-not-closed-under-chain-unions
+- grp.order.false-union-of-chain-of-proper
+- grp.order.inductive-properties-of-subgroups
+- grp.order.union-of-chain-of-subgroups
+- tech.finitely-many-elements-lie-in-one-member
+- tech.test-against-infinite-groups
+annotations:
+  technique_note:
+  - '[[tech.finitely-many-elements-lie-in-one-member]]; [[tech.test-against-infinite-groups]] for the
+    failures.'
+  related_uses:
+  - '[[grp.order.inductive-properties-of-subgroups]]; [[grp.order.false-union-of-chain-of-proper]]; Exercise
+    2.'

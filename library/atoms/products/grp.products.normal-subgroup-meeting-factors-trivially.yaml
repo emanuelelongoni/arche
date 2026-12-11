@@ -1,0 +1,21 @@
+id: grp.products.normal-subgroup-meeting-factors-trivially
+kind: statement
+cluster: products
+status: draft
+body: |-
+  **Proposition (normal subgroups that meet both factors only in the identity).** Let $N \trianglelefteq G \times H$ with $N \cap (G \times 1) = N \cap (1 \times H) = \lbrace (e, e) \rbrace$.
+
+  1. $N \le Z(G) \times Z(H) = Z(G \times H)$. More exactly, $N = \lbrace (a, \theta(a)) : a \in A \rbrace$ for an isomorphism $\theta : A \to B$ between a subgroup $A$ of $Z(G)$ and a subgroup $B$ of $Z(H)$. Conversely, every such set is a normal subgroup of $G \times H$ meeting both factors only in $(e, e)$.
+  2. If $G$ and $H$ are simple and non-abelian, the normal subgroups of $G \times H$ are exactly $1$, $G \times 1$, $1 \times H$ and $G \times H$.
+
+  In part 2 the hypothesis "non-abelian" cannot be dropped: $C_2$ is simple, and $C_2 \times C_2$ has a fifth normal subgroup, the diagonal, which is the graph of the identity of $Z(C_2) = C_2$ as part 1 allows.
+source:
+  path: lessons/groups/products/05-goursat.md
+  first: 198
+  last: 205
+references: []
+relations:
+- relation: same-idea-as
+  target: grp.products.normal-trivial-intersection-commute
+  reason: Both put a commutator of an element of one normal subgroup with an element of another into their
+    intersection, which is trivial, so the two elements commute.

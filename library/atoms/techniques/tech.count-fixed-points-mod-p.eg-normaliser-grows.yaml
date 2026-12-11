@@ -1,0 +1,23 @@
+id: tech.count-fixed-points-mod-p.eg-normaliser-grows
+kind: example
+cluster: techniques
+status: draft
+body: |-
+  **A subgroup of $p$-power order and its normaliser.** *Serves* [[grp.actions.p-subgroup-normaliser-congruence]] and [[grp.pgroups.normalisers-grow]].
+
+  Let $G$ be finite and $H \le G$ of order $p^m$. *Then $[N_G(H) : H] \equiv [G : H] \pmod p$. In particular, if $G$ is a $p$-group and $H \ne G$, then $H \ne N_G(H)$.*
+
+  Here the acting group and the set are cut from the same subgroup: let $H$ act on its own left cosets, $h \cdot gH = hgH$. A coset $gH$ is fixed exactly when $g^{-1} h g \in H$ for every $h \in H$, that is, when $g^{-1} H g \le H$, which for finite subgroups of the same order means $g^{-1} H g = H$, that is, $g \in N_G(H)$. So the fixed cosets are the cosets of $H$ that lie in $N_G(H)$, and there are $[N_G(H) : H]$ of them. The move gives the congruence.
+
+  If $G$ is a $p$-group and $H \ne G$, then $[G : H]$ is a positive power of $p$, so $p$ divides $[N_G(H) : H]$. That index is at least $1$, so it is at least $p$, and $N_G(H)$ is strictly larger than $H$.
+
+  In $D_4$ with $H = \langle s \rangle$: $N_{D_4}(H) = \lbrace e, r^2, s, r^2 s \rbrace$, and $[N_{D_4}(H) : H] = 2 \equiv 4 = [D_4 : H] \pmod 2$.
+
+  The disguise is that the conclusion is a strict containment, and nothing in it mentions a fixed point. The known fixed point is the coset $H$ itself.
+source:
+  path: lessons/techniques/count-fixed-points-mod-p.md
+  first: 168
+  last: 180
+references:
+- grp.actions.p-subgroup-normaliser-congruence
+- grp.pgroups.normalisers-grow

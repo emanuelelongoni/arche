@@ -1,0 +1,28 @@
+id: x.grp.actions.classes-and-subgroups.03.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** (a) $|C_{S_4}(x)| = 8$; $V_4\,C_{S_4}(x) = C_{S_4}(x)$, of order $8$; $3$ pieces. (b) $|C_{S_4}(y)| = 3$; $A_4\,C_{S_4}(y) = A_4$; $2$ pieces.
+
+  (a) The class of $x$ in $S_4$ is the three double transpositions ([[grp.permutations.conjugacy-is-cycle-type]]), so $|C_{S_4}(x)| = 24/3 = 8$. It contains $V_4$, which is abelian, so $V_4\, C_{S_4}(x) = C_{S_4}(x)$ has order $8$ and index $3$. By [[grp.actions.class-splitting-in-normal-subgroup]] the class breaks into $[S_4 : V_4\,C_{S_4}(x)] = 3$ classes of $V_4$, each of size $3/3 = 1$: the three one-element classes of the abelian group $V_4$. Here the number of pieces, $3$, is a proper divisor of the index $6$.
+
+  (b) The class of $y$ is the eight $3$-cycles, so $|C_{S_4}(y)| = 3$, and the centraliser is $\langle y \rangle \subseteq A_4$. So $A_4\,C_{S_4}(y) = A_4$, of index $2$, and the class breaks into $2$ classes of $A_4$, of $4$ elements each, as in the pair.
+source:
+  path: lessons/groups/actions/11-classes-and-subgroups.md
+  first: 605
+  last: 625
+solves: x.grp.actions.classes-and-subgroups.03
+techniques: []
+references:
+- grp.actions.class-splitting-in-normal-subgroup
+- grp.actions.false-splitting-is-all-or-nothing
+- grp.permutations.conjugacy-is-cycle-type
+- grp.zoo.s4
+annotations:
+  technique_note:
+  - None from the registry. The general splitting theorem is applied with centralisers found from class
+    sizes.
+  related_uses:
+  - The witness [[grp.actions.false-splitting-is-all-or-nothing]] is the same computation in $D_6$. The
+    structure of $C_{S_4}(x)$, a copy of $D_4$, is used in [[grp.zoo.s4]].

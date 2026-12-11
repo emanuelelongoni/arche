@@ -1,0 +1,30 @@
+id: x.grp.solvable.commutators.10.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  **Answer.** C, G, E, H, B, F, A. Line D does not belong.
+
+  C names the statement $P(n)$ and proves $P(0)$; G supposes $P(n)$; E applies that hypothesis to $(xy)^{n+1}$. H moves the power of $d$ to the end of the expression E has just found, producing the bracketed factor $(y^n x)$, which B rewrites; F evaluates the commutator that B introduced, by [[grp.solvable.central-commutator-powers]] for the pair $(y, x)$; A substitutes and adds the exponents. Line D is false in general: if $x$ and $y$ commuted, $d$ would be $e$ and the statement would have no content.
+
+  *Why no other order works.* Each of G, E, H, B, F and A refers to something that only the line just before it introduces: G to the statement $P$ named in C; E to the hypothesis $P(n)$ of G; H to the expression for $(xy)^{n+1}$ obtained in E (A also gives one, but A ends the proof and itself needs F); B to the bracketed factor $(y^n x)$ written in H; F to the commutator $[y^n, x]$ introduced in B; A to the value $d^n x y^n$ of the bracketed factor found in F. C refers to nothing, so it must come first. The lines therefore form a single chain C, G, E, H, B, F, A, and any other order puts some line before the line it refers to. For instance, the order C, G, B, F, E, H, A fails because B, placed after G, speaks of a bracketed factor that no earlier line has written; and swapping any two adjacent lines of the chain puts a line before the one it depends on.
+source:
+  path: lessons/groups/solvable/01-commutators.md
+  first: 580
+  last: 606
+solves: x.grp.solvable.commutators.10
+techniques:
+- atom: tech.compute-with-central-commutators
+  citation: '[[tech.compute-with-central-commutators]].'
+references:
+- grp.pgroups.order-p-cubed
+- grp.solvable.central-commutator-powers
+- grp.solvable.power-of-product-with-central-commutator
+- tech.compute-with-central-commutators
+annotations:
+  technique_note:
+  - '[[tech.compute-with-central-commutators]].'
+  related_uses:
+  - This is the proof of [[grp.solvable.power-of-product-with-central-commutator]] for $n \ge 0$. The
+    same collection of commutators to the right gives the exponent of the groups of order $p^3$ in [[grp.pgroups.order-p-cubed]],
+    and Exercise 11 uses its result.

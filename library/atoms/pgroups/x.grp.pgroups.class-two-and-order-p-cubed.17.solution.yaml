@@ -1,0 +1,36 @@
+id: x.grp.pgroups.class-two-and-order-p-cubed.17.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  (a) From $hg = [h, g]\, gh$, $h g h^{-1} = [h, g]\, g$. Since $[h, g] \in G' = Z$ ([[grp.pgroups.non-abelian-order-p-cubed-shape]]), $h g h^{-1} \in gZ$. If $g \in Z$ then $[h, g] = e$ and $g$ is fixed.
+
+  (b) The inner automorphisms form a group isomorphic to $G/Z$ ([[grp.homs.inner-automorphisms]]), which has order $p^2$.
+
+  (c) Put $\varphi(g) = g^{-1} \alpha(g)$, which lies in $Z$. It is a homomorphism $G \to Z$: $\varphi(gh) = h^{-1} g^{-1} \alpha(g) \alpha(h) = h^{-1} \varphi(g) \alpha(h) = \varphi(g)\, h^{-1} \alpha(h) = \varphi(g) \varphi(h)$, as $\varphi(g)$ is central. $Z$ is abelian, so $\varphi$ is trivial on commutators and on $G' = Z$, and it factors through $G/Z \cong C_p \times C_p$. A homomorphism from $C_p \times C_p$ to $Z \cong C_p$ is fixed by the images of two generators, each one of $p$ elements; so there are at most $p^2$ homomorphisms $\varphi$, and at most $p^2$ automorphisms $\alpha$ of this kind. By (a) every inner automorphism is of this kind, and by (b) there are $p^2$ of them. So the automorphisms with $\alpha(g) \in gZ$ for all $g$ are exactly the inner ones.
+source:
+  path: lessons/groups/pgroups/09-class-two-and-order-p-cubed.md
+  first: 810
+  last: 831
+solves: x.grp.pgroups.class-two-and-order-p-cubed.17
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.pin-down-a-map-by-generator-images]], [[tech.compare-sizes-to-force-equality]].'
+- atom: tech.pin-down-a-map-by-generator-images
+  citation: '[[tech.pin-down-a-map-by-generator-images]], [[tech.compare-sizes-to-force-equality]].'
+references:
+- grp.homs.inner-automorphisms
+- grp.pgroups.aut-of-small-p-groups
+- grp.pgroups.automorphism-of-order-p
+- grp.pgroups.false-trivial-on-frattini-quotient-is-trivial
+- grp.pgroups.non-abelian-order-p-cubed-shape
+- tech.compare-sizes-to-force-equality
+- tech.pin-down-a-map-by-generator-images
+annotations:
+  technique_note:
+  - '[[tech.pin-down-a-map-by-generator-images]], [[tech.compare-sizes-to-force-equality]].'
+  related_uses:
+  - '[[grp.pgroups.aut-of-small-p-groups]] finds the whole of $\mathrm{Aut}(D_4)$ and $\mathrm{Aut}(Q_8)$;
+    [[grp.pgroups.automorphism-of-order-p]] uses inner automorphisms that act as the identity on the Frattini
+    quotient, and [[grp.pgroups.false-trivial-on-frattini-quotient-is-trivial]] shows that such automorphisms
+    need not be the identity.'

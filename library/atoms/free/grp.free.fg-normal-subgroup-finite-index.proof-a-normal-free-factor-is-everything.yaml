@@ -1,0 +1,37 @@
+id: grp.free.fg-normal-subgroup-finite-index.proof-a-normal-free-factor-is-everything
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof B of the theorem on finitely generated normal subgroups: a normal free factor is the whole group.**
+
+  *Idea.* A finitely generated subgroup is a free factor of a subgroup of finite index. If the basis of the larger group had an element $b$ outside the basis of $N$, the conjugate $b\,a\,b^{-1}$ of a basis element $a$ of $N$ would be a reduced word in the larger basis that involves $b$, so it could not lie in $N$.
+
+  By statement 1 of [[grp.free.finite-index-completion]] there are a subgroup $K$ of finite index in $F$, a free basis $B$ of $K$ and a subset $A \subseteq B$ that is a free basis of $N$. Since $N \ne \lbrace e \rbrace$, $A$ is not empty; choose $a \in A$. Suppose $B \ne A$ and choose $b \in B \setminus A$. Then $b\,a\,b^{-1} \in N$, because $N$ is normal in $F$ and $b \in K \le F$. So $b\,a\,b^{-1}$ is the value of a reduced word $v$ in the symbols of $A$. But $b\,a\,b^{-1}$ is itself a reduced word in the symbols of $B$ (as $a \ne b$), and so is $v$. An element of $K$ is the value of only one reduced word in the free basis $B$ ([[grp.free.basis-criterion]]: the evaluation map is an isomorphism). So $v$ is the word $b\,a\,b^{-1}$, which contains the symbol $b \notin A$: a contradiction. Hence $B = A$ and $N = K$ has finite index.
+
+  That $X$ is finite follows as in Proof A, or from the index formula: $N$ has finite rank and finite index, and by statement 2 of [[grp.free.schreier-index-formula]] a subgroup of finite index in a free group of infinite rank has infinite rank. $\blacksquare$
+source:
+  path: lessons/groups/free/14-schreier-index-formula.md
+  first: 631
+  last: 645
+cited_uses:
+- atom: grp.free.basis-criterion
+  citation: '[[grp.free.finite-index-completion]], statement 1; [[grp.free.basis-criterion]]; [[grp.free.schreier-index-formula]],
+    statement 2.'
+- atom: grp.free.finite-index-completion
+  citation: '[[grp.free.finite-index-completion]], statement 1; [[grp.free.basis-criterion]]; [[grp.free.schreier-index-formula]],
+    statement 2.'
+- atom: grp.free.schreier-index-formula
+  citation: '[[grp.free.finite-index-completion]], statement 1; [[grp.free.basis-criterion]]; [[grp.free.schreier-index-formula]],
+    statement 2.'
+legacy_target: grp.free.fg-normal-subgroup-finite-index
+references:
+- grp.free.basis-criterion
+- grp.free.finite-index-completion
+- grp.free.schreier-index-formula
+annotations:
+  uses_note:
+  - '[[grp.free.finite-index-completion]], statement 1; [[grp.free.basis-criterion]]; [[grp.free.schreier-index-formula]],
+    statement 2.'
+  packaging:
+  - Contradiction.

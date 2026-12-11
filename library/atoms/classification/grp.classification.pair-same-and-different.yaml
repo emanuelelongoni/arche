@@ -1,0 +1,34 @@
+id: grp.classification.pair-same-and-different
+kind: comparison
+cluster: classification
+status: draft
+body: |-
+  **Two questions of the form "are these the same group?", settled in opposite directions.**
+
+  *Case 1: $C_6$ and $C_2 \times C_3$.* Write $C_6$ as $\mathbb{Z}/6$ and $C_2 \times C_3$ as the set of pairs $(a, b)$ with $a \in \mathbb{Z}/2$ and $b \in \mathbb{Z}/3$, added componentwise. Define $f(k) = (k \bmod 2,\ k \bmod 3)$. Reducing a sum modulo $2$ gives the sum of the reductions, and the same holds modulo $3$, so $f(k + l) = f(k) + f(l)$: $f$ is a homomorphism. Its values are
+
+  $$f(0) = (0, 0),\quad f(1) = (1, 1),\quad f(2) = (0, 2),\quad f(3) = (1, 0),\quad f(4) = (0, 1),\quad f(5) = (1, 2).$$
+
+  These are six different pairs, and there are only six pairs, so $f$ is a bijection. Hence $C_6 \cong C_2 \times C_3$, although the two were written down quite differently.
+
+  *Case 2: $C_4$ and $V_4$.* Both have four elements. Count the solutions of $x^2 = e$, which in additive notation reads $2x = 0$. In $\mathbb{Z}/4$ they are $0$ and $2$: two solutions. In $V_4 = C_2 \times C_2$ every element satisfies $2x = 0$: four solutions. Suppose $\varphi : C_4 \to V_4$ were an isomorphism. If $x^2 = e$ then $\varphi(x)^2 = \varphi(x^2) = \varphi(e) = e$, so $\varphi$ would carry the solutions in $C_4$ injectively into the solutions in $V_4$; applying the same argument to the inverse isomorphism, it would carry them onto. Two solutions cannot be carried bijectively onto four. So $C_4 \not\cong V_4$.
+
+  **Prompt.** What kind of evidence settled Case 1, and what kind settled Case 2? Could the kind of evidence used in one case have settled the other?
+
+  <details>
+  <summary>What the two cases share, and where they differ</summary>
+
+  Both cases ask whether an isomorphism exists, and both are settled by a fact about all the elements at once. But the evidence is of opposite kinds.
+
+  In Case 1 the evidence is a *construction*: one map, checked to be a bijective homomorphism. A single map suffices to prove that the groups are the same.
+
+  In Case 2 the evidence is an *obstruction*: a number (the count of solutions of $x^2 = e$) that every isomorphism would have to preserve, and which differs. It rules out every map at once, without examining any of them.
+
+  Neither kind can do the other's work. Agreement of a number like this proves nothing: $C_6$ and $C_2 \times C_3$ agree on it, but so do $C_9$ and $C_3 \times C_3$ (no solutions other than $e$ in either), and those two are not isomorphic, since $C_9$ has an element of order $9$ and $C_3 \times C_3$ has none. And a map that fails to be an isomorphism proves nothing about the other maps. The lesson is about the second kind of evidence, and about when it can be made strong enough to do the work of the first.
+
+  </details>
+source:
+  path: lessons/groups/classification/01-what-classifying-means.md
+  first: 100
+  last: 125
+references: []

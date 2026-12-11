@@ -1,0 +1,18 @@
+id: grp.abelian.eg-dividing-modulo-finite-support
+kind: example
+cluster: abelian
+status: draft
+body: |-
+  **Example (dividing $(1, 1, 1, \dots)$ by $6$ in $\prod_p \mathbb{Z}/p\mathbb{Z}$, up to finite support).** Let $P$ and $T$ be as in [[grp.abelian.torsion-need-not-split]] and $u = (1, 1, 1, \dots)$. In $P$ itself $u$ is not divisible by $2$, nor by any prime (part 2 of the theorem). Modulo $T$ it is divisible by $6$. Following the proof of part 3 with $n = 6$: put $y_2 = y_3 = 0$, and for $p \ge 5$ let $y_p$ be the inverse of $6$ modulo $p$:
+
+  $$y_5 = 1 , \quad y_7 = 6 , \quad y_{11} = 2 , \quad y_{13} = 11 , \quad y_{17} = 3 , \quad \dots$$
+
+  since $6 \cdot 1 = 6 \equiv 1 \pmod 5$, $6 \cdot 6 = 36 \equiv 1 \pmod 7$, $6 \cdot 2 = 12 \equiv 1 \pmod{11}$, $6 \cdot 11 = 66 \equiv 1 \pmod{13}$ and $6 \cdot 3 = 18 \equiv 1 \pmod{17}$. Then $u - 6y$ has coordinate $1$ at $p = 2$ and at $p = 3$ and coordinate $0$ at every other prime. It has finite support, and its order is $6$. So $u + T = 6(y + T)$ in $P/T$.
+
+  The element $y$ is not the only choice: $y_2$ and $y_3$ may be anything, and all choices give the same class $y + T$, as they must, since $P/T$ is torsion-free and division in a torsion-free group is unique when it is possible.
+source:
+  path: lessons/groups/abelian/12-not-sums-of-cyclics.md
+  first: 432
+  last: 440
+references:
+- grp.abelian.torsion-need-not-split

@@ -1,0 +1,55 @@
+id: grp.linear.superdiagonal-filtration.proof-multiply-levels
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof of the lemma on levels.**
+
+  *Idea.* A product of a matrix supported $a$ steps above the diagonal and one supported $b$ steps above it is supported at least $a + b$ steps above it. Everything else follows from that, and the generators are found by clearing one superdiagonal at a time.
+
+  *1.* Let $A \in \mathcal{N}_a$ and $B \in \mathcal{N}_b$. The $(i, j)$ entry of $AB$ is $\sum_l a_{il} b_{lj}$. A term is non-zero only if $a_{il} \ne 0$ and $b_{lj} \ne 0$, which needs $l - i \ge a$ and $j - l \ge b$, so $j - i \ge a + b$. So $(AB)_{ij} = 0$ whenever $j - i < a + b$, that is, $AB \in \mathcal{N}_{a+b}$. A sum of two matrices that vanish in a set of places vanishes there too.
+
+  *2.* $\mathcal{N}_{k+1} \subseteq \mathcal{N}_k$, so $U_{n,k+1} \subseteq U_{n,k}$. Let $k \ge 1$ and $A, B \in \mathcal{N}_k$. Then $(I + A)(I + B) = I + (A + B + AB)$, and $A + B + AB \in \mathcal{N}_k$ by part 1, since $AB \in \mathcal{N}_{2k} \subseteq \mathcal{N}_k$. Next, $A^n \in \mathcal{N}_{nk} = 0$ by part 1 applied $n - 1$ times, so
+
+  $$(I + A)\bigl(I - A + A^2 - \cdots + (-1)^{n-1} A^{n-1}\bigr) = I + (-1)^{n-1} A^n = I ,$$
+
+  and the same holds with the factors in the other order, since every term is a polynomial in $A$. The second factor is $I$ plus an element of $\mathcal{N}_k$. So $U_{n,k}$ contains $I$ and is closed under products and inverses: it is a subgroup. For normality, let $b \in B_n(F)$. Both $b$ and $b^{-1}$ are upper triangular, because $B_n(F)$ is a subgroup ([[grp.linear.triangular-and-diagonal-groups]]), so they lie in $\mathcal{N}_0$, and $b (I + A) b^{-1} = I + bAb^{-1}$ with $bAb^{-1} \in \mathcal{N}_0 \mathcal{N}_k \mathcal{N}_0 \subseteq \mathcal{N}_k$ by part 1.
+
+  *3.* Each $E_{ij}(c)$ with $j - i \ge k$ is $I + c\, e_{ij}$ with $c\, e_{ij} \in \mathcal{N}_k$, so it lies in $U_{n,k}$. For the converse we show, by descending induction on $m$ from $m = n$ down to $m = k$, that every element of $U_{n,m}$ is a product of matrices $E_{ij}(c)$ with $j - i \ge m$. For $m = n$ the only element is $I$, the empty product. Let $k \le m < n$ and $x = I + A \in U_{n,m}$. Let $D = \sum_{i=1}^{n-m} a_{i,i+m}\, e_{i,i+m}$ be the $m$-th superdiagonal part of $A$, and
+
+  $$y = E_{1, 1+m}(a_{1,1+m})\, E_{2, 2+m}(a_{2,2+m}) \cdots E_{n-m, n}(a_{n-m,n}) .$$
+
+  Multiplying out, $y = I + D + Y$, where $Y$ is a sum of products of at least two of the matrices $e_{i,i+m}$, so $Y \in \mathcal{N}_{2m} \subseteq \mathcal{N}_{m+1}$ by part 1. Also $A - D \in \mathcal{N}_{m+1}$, since $A - D$ has the entries of $A$ away from the $m$-th superdiagonal. So $x - y = (A - D) - Y \in \mathcal{N}_{m+1}$, and
+
+  $$y^{-1} x = I + y^{-1}(x - y) \in I + \mathcal{N}_0 \mathcal{N}_{m+1} \subseteq U_{n,m+1} ,$$
+
+  using $y^{-1} \in U_n(F) \subseteq I + \mathcal{N}_1 \subseteq \mathcal{N}_0$ and part 1. By the induction hypothesis $y^{-1} x$ is a product of matrices $E_{ij}(c)$ with $j - i \ge m + 1$, and then so is $x = y \cdot y^{-1} x$, with the factors of $y$ added, which have $j - i = m$.
+
+  *4.* Let $x = I + A$ and $x' = I + A'$ lie in $U_{n,k}$. Then $xx' = I + A + A' + AA'$ with $AA' \in \mathcal{N}_{2k} \subseteq \mathcal{N}_{k+1}$ (part 1, $k \ge 1$), which has zero $k$-th superdiagonal. So the $k$-th superdiagonal of $xx' - I$ is the sum of those of $A$ and $A'$: the map is a homomorphism. It is onto, since $I + \sum_i c_i\, e_{i,i+k}$ has $k$-th superdiagonal $(c_1, \dots, c_{n-k})$. Its kernel is the set of elements of $U_{n,k}$ whose $k$-th superdiagonal is also zero, which is $U_{n,k+1}$. By the first isomorphism theorem ([[grp.homs.first-isomorphism]]), $U_{n,k}/U_{n,k+1} \cong F^{n-k}$. Over $\mathbb{F}_q$ the quotient has $q^{n-k}$ elements, and $|U_{n,k}| = |U_{n,k}/U_{n,k+1}| \cdot |U_{n,k+1}|$ by Lagrange's theorem ([[grp.cosets.lagrange]]), so $|U_{n,k}| = q^{n-k}\, |U_{n,k+1}|$; since $U_{n,n} = \lbrace I \rbrace$,
+
+  $$|U_{n,k}(\mathbb{F}_q)| = q^{(n-k) + (n-k-1) + \cdots + 1} = q^{(n-k)(n-k+1)/2} . \qquad \blacksquare$$
+source:
+  path: lessons/groups/linear/05-unitriangular-and-heisenberg.md
+  first: 254
+  last: 283
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.linear.triangular-and-diagonal-groups]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]];
+    multiplication of matrices.'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.linear.triangular-and-diagonal-groups]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]];
+    multiplication of matrices.'
+- atom: grp.linear.triangular-and-diagonal-groups
+  citation: '[[grp.linear.triangular-and-diagonal-groups]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]];
+    multiplication of matrices.'
+legacy_target: grp.linear.superdiagonal-filtration
+references:
+- grp.cosets.lagrange
+- grp.homs.first-isomorphism
+- grp.linear.triangular-and-diagonal-groups
+annotations:
+  uses_note:
+  - '[[grp.linear.triangular-and-diagonal-groups]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]];
+    multiplication of matrices.'
+  packaging:
+  - Direct, with a descending induction on $m$ in part 3.

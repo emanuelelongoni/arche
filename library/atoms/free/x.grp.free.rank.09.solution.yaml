@@ -1,0 +1,38 @@
+id: x.grp.free.rank.09.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  (a) Let $\varphi(a) = a$ and $\varphi(b) = b^2$. A non-empty reduced word $w$ can be grouped into maximal blocks of one symbol, $w = c_1^{m_1} c_2^{m_2} \cdots c_r^{m_r}$ with each $c_j \in \lbrace a, b \rbrace$, $c_j \ne c_{j+1}$ and each $m_j \ne 0$. Then $\varphi(w)$ is the product of the words $c_j^{m_j}$ or $b^{2 m_j}$, block by block. Each of these is a non-empty power of one symbol, and adjacent ones are powers of different symbols, so their concatenation is reduced and non-empty, hence equal to the product ([[grp.free.reduced-words-form-a-group]], statement 2) and not $e$. So $\ker \varphi$ is trivial and $\varphi$ is injective ([[grp.homs.injective-iff-trivial-kernel]]). It is not surjective: $\sigma_b(\varphi(w)) = 2 \sigma_b(w)$ is even for every $w$, while $\sigma_b(b) = 1$.
+
+  (b) Let $f(x_0) = x_0$ and $f(x_i) = x_{i-1}$ for $i \ge 1$. The image contains $x_0 = f(x_0)$ and $x_i = f(x_{i+1})$ for every $i$, so it is all of $F(X)$. No symbol is sent to $e$. But $f(x_0^{-1} x_1) = x_0^{-1} x_0 = e$, and $x_0^{-1} x_1$ is a non-empty reduced word, so $f$ is not injective.
+source:
+  path: lessons/groups/free/06-rank.md
+  first: 617
+  last: 633
+solves: x.grp.free.rank.09
+techniques:
+- atom: tech.extend-from-a-free-basis
+  citation: '[[tech.extend-from-a-free-basis]]: both homomorphisms are defined by the images of the symbols.
+    [[tech.test-against-infinite-groups]]: (b) shows that "surjective implies injective", true for $F_n$,
+    fails once the rank is infinite.'
+- atom: tech.test-against-infinite-groups
+  citation: '[[tech.extend-from-a-free-basis]]: both homomorphisms are defined by the images of the symbols.
+    [[tech.test-against-infinite-groups]]: (b) shows that "surjective implies injective", true for $F_n$,
+    fails once the rank is infinite.'
+references:
+- grp.free.eg-free-subgroups-of-f2
+- grp.free.false-surjective-endomorphism-is-injective
+- grp.free.hopfian
+- grp.free.reduced-words-form-a-group
+- grp.homs.injective-iff-trivial-kernel
+- tech.extend-from-a-free-basis
+- tech.test-against-infinite-groups
+annotations:
+  technique_note:
+  - '[[tech.extend-from-a-free-basis]]: both homomorphisms are defined by the images of the symbols. [[tech.test-against-infinite-groups]]:
+    (b) shows that "surjective implies injective", true for $F_n$, fails once the rank is infinite.'
+  related_uses:
+  - The block argument of (a) is the one that shows $a^2$ and $b^2$ to be a free basis of the subgroup
+    they generate in [[grp.free.eg-free-subgroups-of-f2]]. Part (b) is a second witness to [[grp.free.false-surjective-endomorphism-is-injective]];
+    for finite rank the statement is [[grp.free.hopfian]].

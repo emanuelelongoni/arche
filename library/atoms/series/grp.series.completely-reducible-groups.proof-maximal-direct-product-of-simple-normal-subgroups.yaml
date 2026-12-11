@@ -1,0 +1,50 @@
+id: grp.series.completely-reducible-groups.proof-maximal-direct-product-of-simple-normal-subgroups
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof B (a largest direct product of simple normal subgroups).** We prove (i) $\Leftrightarrow$ (iii), (i) $\Rightarrow$ (ii) with the complement a product of some of the $S_i$, and (ii) $\Rightarrow$ (i) without induction.
+
+  *Idea.* Choose a direct product of simple normal subgroups that cannot be enlarged, and show that it is everything; or, for a given $N$, a product of some of the $S_i$ that is as large as possible subject to meeting $N$ only in the identity.
+
+  *(i) $\Leftrightarrow$ (iii).* (i) $\Rightarrow$ (iii) is as in Proof A. Conversely the socle of a finite group is an internal direct product of simple groups (part 4 of [[grp.series.socle]]), so $G = \operatorname{Soc}(G)$ gives (i).
+
+  *(i) $\Rightarrow$ (ii).* Let $G = S_1 \times \cdots \times S_k$ and $N \trianglelefteq G$. For a set $I$ of indices write $S_I$ for the product of the $S_i$ with $i \in I$. Choose $I$ with $N \cap S_I = 1$ and with as many elements as possible ($I = \emptyset$ is allowed). Let $j \notin I$. By the choice of $I$, $N \cap S_I S_j \ne 1$: take $n \ne e$ in it and write $n = t s$ with $t \in S_I$ and $s \in S_j$. Then $s \ne e$, as otherwise $n \in N \cap S_I$. So $s = t^{-1}n$ is an element other than $e$ of $N S_I \cap S_j$. This is a normal subgroup of $G$ contained in $S_j$, so a normal subgroup of the simple group $S_j$, and it is not trivial; so $S_j \le N S_I$. This holds for every $j \notin I$, and $S_i \le N S_I$ for $i \in I$. So $N S_I = G$, and $G = N \times S_I$.
+
+  *(ii) $\Rightarrow$ (i).* Consider the lists $S_1, \dots, S_k$ ($k \ge 0$) of simple normal subgroups of $G$ whose product $P = S_1 \cdots S_k$ is direct, and choose one for which $|P|$ is greatest. By (ii), $G = P \times C$ for some $C \trianglelefteq G$. Suppose $C \ne 1$. Then $C$ contains a minimal normal subgroup $N$ of $G$ (part 1 of [[grp.series.minimal-normal-subgroup-exists]]). By (ii) again $N$ is a direct factor of $G$, so a normal subgroup of $N$ is normal in $G$ (part 3 of [[grp.series.direct-factors-and-normality]]) and $N$ is simple. Also $N \cap P \le C \cap P = 1$. So $S_1, \dots, S_k, N$ is a longer list with direct product $P \times N$ ([[grp.products.internal-product-of-many]]), contradicting the choice. Hence $C = 1$ and $G = P$.
+
+
+
+  **The two proofs compared.** Proof A goes round the circle once and uses nothing from the lesson on the socle beyond the fact that a minimal normal subgroup lies in a normal subgroup or meets it only in the identity; its step (ii) $\Rightarrow$ (i) is an induction that needs (ii) to pass to a direct factor. Proof B avoids the induction and gives more in (i) $\Rightarrow$ (ii): the complement can be taken among the $2^k$ products $S_I$. In exchange it quotes the structure of the socle for (iii) $\Rightarrow$ (i). Proof A's step (iii) $\Rightarrow$ (ii) and Proof B's step (i) $\Rightarrow$ (ii) are the same extremal argument, run once with all normal subgroups and once with the products $S_I$ only.
+source:
+  path: lessons/groups/series/14-mixed-sheet.md
+  first: 316
+  last: 332
+cited_uses:
+- atom: grp.products.internal-product-of-many
+  citation: '[[grp.series.socle]] (part 4); [[grp.series.minimal-normal-subgroup-exists]]; [[grp.series.direct-factors-and-normality]];
+    [[grp.products.internal-product-of-many]].'
+- atom: grp.series.direct-factors-and-normality
+  citation: '[[grp.series.socle]] (part 4); [[grp.series.minimal-normal-subgroup-exists]]; [[grp.series.direct-factors-and-normality]];
+    [[grp.products.internal-product-of-many]].'
+- atom: grp.series.minimal-normal-subgroup-exists
+  citation: '[[grp.series.socle]] (part 4); [[grp.series.minimal-normal-subgroup-exists]]; [[grp.series.direct-factors-and-normality]];
+    [[grp.products.internal-product-of-many]].'
+- atom: grp.series.socle
+  citation: '[[grp.series.socle]] (part 4); [[grp.series.minimal-normal-subgroup-exists]]; [[grp.series.direct-factors-and-normality]];
+    [[grp.products.internal-product-of-many]].'
+legacy_target: grp.series.completely-reducible-groups
+references:
+- grp.products.internal-product-of-many
+- grp.series.characteristically-simple-group
+- grp.series.direct-factors-and-normality
+- grp.series.minimal-normal-subgroup-exists
+- grp.series.socle
+annotations:
+  uses_note:
+  - '[[grp.series.socle]] (part 4); [[grp.series.minimal-normal-subgroup-exists]]; [[grp.series.direct-factors-and-normality]];
+    [[grp.products.internal-product-of-many]].'
+  packaging:
+  - 'The same extremal choice twice: something as large as possible subject to a product staying direct.
+    This is how the structure of a minimal normal subgroup and of a characteristically simple group was
+    found ([[grp.series.characteristically-simple-group]]).'

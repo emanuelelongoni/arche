@@ -1,0 +1,17 @@
+id: grp.actions.right-cosets-need-the-inverse
+kind: statement
+cluster: actions
+status: draft
+body: |-
+  **Theorem (right cosets need the inverse).** Let $H \le G$ and let $H \backslash G$ be the set of right cosets.
+
+  1. The rule $g \cdot Ha = Hag^{-1}$ is a well-defined action of $G$ on $H \backslash G$. It is transitive, the stabiliser of $Ha$ is $a^{-1}Ha$, and the kernel is $\operatorname{core}_G(H)$.
+  2. The map $\iota \colon G/H \to H \backslash G$, $\iota(aH) = Ha^{-1}$, is a well-defined bijection, and $\iota(g \cdot aH) = g \cdot \iota(aH)$ for all $g, a$, the left side computed with the action on left cosets and the right side with the action of part 1.
+  3. The rule $Ha \mapsto Hga$ is well defined for every $g \in G$ (that is, $Ha = Hb$ implies $Hga = Hgb$) exactly when $H$ is normal in $G$. In that case $Ha = aH$ for every $a$, and the rule is the action on left cosets.
+
+  So "left multiplication on right cosets" is not an action unless $H$ is normal; the correct action on right cosets multiplies on the right by the inverse, and it is the action on left cosets in disguise.
+source:
+  path: lessons/groups/actions/04-actions-on-cosets.md
+  first: 167
+  last: 175
+references: []

@@ -1,0 +1,41 @@
+id: x.grp.products.semidirect-product.13.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** $C_7 \rtimes_2 C_3$: $\lbrace (0,0) \rbrace$; $\lbrace (1,0), (2,0), (4,0) \rbrace$; $\lbrace (3,0), (5,0), (6,0) \rbrace$; the seven pairs $(x, 1)$; the seven pairs $(x, 2)$. Class equation $21 = 1 + 3 + 3 + 7 + 7$.
+
+  $C_5 \rtimes_2 C_4$: $\lbrace (0,0) \rbrace$; the four pairs $(x, 0)$ with $x \ne 0$; for each $j = 1, 2, 3$ the five pairs $(x, j)$. Class equation $20 = 1 + 4 + 5 + 5 + 5$.
+
+  Work in $C_n \rtimes_t C_m$ with $n$ prime and $t$ of order $m$ modulo $n$, which covers both groups. Two facts about conjugation do all the work.
+
+  *Conjugation keeps the second coordinate.* The projection $\pi$ onto the abelian group $\mathbb{Z}/m$ is a homomorphism, so $\pi(g y g^{-1}) = \pi(g) + \pi(y) - \pi(g) = \pi(y)$. So each class lies inside one set $\lbrace (x, j) : x \in \mathbb{Z}/n \rbrace$.
+
+  *Conjugating by $(z, k)$.* For $y = (x, 0)$, part 5 of [[grp.products.semidirect-structure]] and the fact that $\widehat N$ is abelian give $(z, k)(x, 0)(z, k)^{-1} = (t^k x, 0)$. For $y = (x, j)$ conjugated by $(z, 0)$, whose inverse is $(-z, 0)$:
+
+  $$(z, 0)(x, j)(-z, 0) = (z + x,\ j)(-z, 0) = \bigl(x + z - t^j z,\ j\bigr) = \bigl(x + (1 - t^j) z,\ j\bigr) .$$
+
+  *Classes inside $\widehat{N}$.* The class of $(x, 0)$ is $\lbrace (t^k x, 0) \rbrace$. For $C_7 \rtimes_2 C_3$ the powers of $2$ are $1, 2, 4$, giving the classes $\lbrace 0 \rbrace$, $\lbrace 1, 2, 4 \rbrace$, $\lbrace 3, 6, 5 \rbrace$. For $C_5 \rtimes_2 C_4$ the powers of $2$ are all four units, giving $\lbrace 0 \rbrace$ and the four non-zero elements.
+
+  *Classes outside $\widehat{N}$.* For $j \ne 0$, $t^j \not\equiv 1$ because $t$ has order $m$, so $1 - t^j$ is a unit modulo the prime $n$ and $x + (1 - t^j) z$ runs through all of $\mathbb{Z}/n$ as $z$ does. So the class of $(x, j)$ contains all $n$ pairs with second coordinate $j$, and by the first fact it is exactly that set.
+
+  Each class size divides the order of the group, as it must, being the index of a centraliser ([[grp.actions.class-size-is-centraliser-index]]), and the sizes add up to the order, as in [[grp.actions.class-equation]].
+source:
+  path: lessons/groups/products/07-semidirect-product.md
+  first: 875
+  last: 904
+solves: x.grp.products.semidirect-product.13
+techniques: []
+references:
+- grp.actions.class-equation
+- grp.actions.class-size-is-centraliser-index
+- grp.products.affine-group-classes
+- grp.products.order-pq-inside-affine-group
+- grp.products.semidirect-structure
+annotations:
+  technique_note:
+  - None from the registry. The classes are computed from two conjugation formulas; the projection to
+    an abelian quotient bounds each class.
+  related_uses:
+  - The same two formulas give the classes of every non-abelian group of order $pq$ ([[grp.products.order-pq-inside-affine-group]])
+    and of every affine group of a finite field ([[grp.products.affine-group-classes]]).

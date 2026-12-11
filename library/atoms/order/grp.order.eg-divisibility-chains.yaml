@@ -1,0 +1,17 @@
+id: grp.order.eg-divisibility-chains
+kind: example
+cluster: order
+status: draft
+body: |-
+  **Example (chains and antichains among the positive integers).** Order the positive integers by divisibility.
+
+  - The powers of $2$ form a chain: $2^i \mid 2^j$ when $i \le j$, so any two are comparable. It is infinite and has no greatest element, and its finite sub-chains $\lbrace 1, 2, 4, \dots, 2^k \rbrace$ have unbounded length $k$; so the height of the positive integers under divisibility is $\infty$.
+  - The primes form an antichain: if $p \mid q$ for primes $p$ and $q$, then $p$ is a positive divisor of $q$ other than $1$, so $p = q$. It is infinite, so the width of the positive integers under divisibility is $\infty$.
+  - Any set of pairwise coprime integers greater than $1$ is an antichain, for the same reason: $a \mid b$ with $\gcd(a, b) = 1$ forces $a = 1$.
+
+  In a totally ordered set, such as $\mathbb{N}$ in its usual order, any two elements are comparable, so an antichain has exactly one element and the width is $1$. Conversely, a poset in which every antichain has one element is totally ordered, since two incomparable elements would form an antichain of two. So "width $1$" and "totally ordered" say the same thing for non-empty posets, and "height $0$" says that the poset is an antichain.
+source:
+  path: lessons/groups/order/06-chains-and-antichains.md
+  first: 355
+  last: 363
+references: []

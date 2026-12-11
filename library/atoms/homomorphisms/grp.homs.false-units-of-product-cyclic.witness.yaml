@@ -1,0 +1,14 @@
+id: grp.homs.false-units-of-product-cyclic.witness
+kind: witness
+cluster: homomorphisms
+status: draft
+body: |-
+  $m = 3$, $n = 5$: $(\mathbb{Z}/3)^\times \cong C_2$ and $(\mathbb{Z}/5)^\times \cong C_4$ are cyclic, but $(\mathbb{Z}/15)^\times \cong C_2 \times C_4$ is not; no unit modulo $15$ has order more than $4$.
+
+  *Where the argument fails.* The decomposition gives a product of cyclic groups of orders $\varphi(m)$ and $\varphi(n)$, and such a product is cyclic only when $\gcd(\varphi(m), \varphi(n)) = 1$. Coprimality of $m$ and $n$ does not give that: here $\gcd(2, 4) = 2$. Since $\varphi(q)$ is even for every $q \ge 3$, the statement holds only when one of $m, n$ is $1$ or $2$.
+source:
+  path: lessons/groups/homomorphisms/10-aut-of-cyclic.md
+  first: 483
+  last: 491
+refutes: grp.homs.false-units-of-product-cyclic
+references: []

@@ -1,0 +1,30 @@
+id: x.grp.order.subgroup-lattice.03.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** Step 3: since the family is directed, some member $H_k$ contains both $H_i$ and $H_j$; so $x, y \in H_k$.
+
+  Without step 3, $x$ and $y$ lie in possibly different subgroups, and nothing places $xy^{-1}$ in any member: the union of two subgroups is in general not a subgroup ([[grp.foundations.union-of-two-subgroups]]). Directedness is used exactly here, to bring two elements into one member.
+source:
+  path: lessons/groups/order/11-subgroup-lattice.md
+  first: 655
+  last: 677
+solves: x.grp.order.subgroup-lattice.03
+techniques:
+- atom: tech.finitely-many-elements-lie-in-one-member
+  citation: '[[tech.finitely-many-elements-lie-in-one-member]]: the two elements tested by the subgroup
+    test are placed in a single member of the directed family.'
+references:
+- grp.foundations.union-of-two-subgroups
+- grp.order.false-union-of-chain-of-proper
+- grp.order.union-of-chain-of-subgroups
+- tech.finitely-many-elements-lie-in-one-member
+- x.grp.order.chains-and-antichains.07
+annotations:
+  technique_note:
+  - '[[tech.finitely-many-elements-lie-in-one-member]]: the two elements tested by the subgroup test are
+    placed in a single member of the directed family.'
+  related_uses:
+  - '[[grp.order.union-of-chain-of-subgroups]], the case of chains; [[x.grp.order.chains-and-antichains.07]];
+    [[grp.order.false-union-of-chain-of-proper]].'

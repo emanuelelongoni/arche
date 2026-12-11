@@ -1,0 +1,33 @@
+id: grp.series.krull-remak-schmidt-for-finite-abelian-groups.proof-count-elements-killed-by-prime-powers
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof B of the theorem on products of cyclic groups: count the solutions of $x^{p^k} = e$.**
+
+  *Idea.* The number of elements $x$ with $x^{p^k} = e$ is the same in isomorphic groups, and in a product of cyclic groups it can be read off from the orders of the factors. Comparing the counts for $p^k$ and $p^{k-1}$ gives the number of factors whose order is divisible by $p^k$.
+
+  Only the direction from an isomorphism to the equality of the lists needs proof. For a finite abelian group $A$ and $m \ge 1$ write $A[m]$ for the set of $x \in A$ with $x^m = e$. Let $P = C_{q_1} \times \cdots \times C_{q_a}$. An element of $P$ lies in $P[m]$ exactly when each of its entries does, and a cyclic group of order $q$ has $\gcd(m, q)$ elements $x$ with $x^m = e$; so $|P[m]| = \prod_i \gcd(m, q_i)$ ([[grp.abelian.size-of-killed-subgroup]]). Let $p$ be a prime and $k \ge 1$. For a prime power $q$,
+
+  $$\frac{\gcd(p^k, q)}{\gcd(p^{k-1}, q)} = \begin{cases} p & \text{if } p^k \text{ divides } q, \\ 1 & \text{otherwise,} \end{cases}$$
+
+  because if $q$ is a power of another prime both greatest common divisors are $1$, and if $q = p^c$ they are $p^{\min(k, c)}$ and $p^{\min(k-1, c)}$. Hence
+
+  $$\frac{|P[p^k]|}{|P[p^{k-1}]|} = p^{\,n(p, k)}, \qquad n(p, k) = \#\lbrace i : p^k \text{ divides } q_i \rbrace .$$
+
+  An isomorphism $P \to P'$ maps $P[m]$ bijectively onto $P'[m]$ for every $m$. So the numbers $n(p, k)$ are the same for the two lists, for every prime $p$ and every $k \ge 1$. The number of $i$ with $q_i = p^k$ exactly is $n(p, k) - n(p, k+1)$, so each prime power greater than $1$ occurs equally often in the two lists. $\blacksquare$
+source:
+  path: lessons/groups/series/13-krull-remak-schmidt.md
+  first: 516
+  last: 535
+cited_uses:
+- atom: grp.abelian.size-of-killed-subgroup
+  citation: '[[grp.abelian.size-of-killed-subgroup]].'
+legacy_target: grp.series.krull-remak-schmidt-for-finite-abelian-groups
+references:
+- grp.abelian.size-of-killed-subgroup
+annotations:
+  uses_note:
+  - '[[grp.abelian.size-of-killed-subgroup]].'
+  packaging:
+  - Direct; a count of an invariant.

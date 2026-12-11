@@ -1,0 +1,19 @@
+id: grp.solvable.hall-subgroup
+kind: definition
+cluster: solvable
+status: draft
+body: |-
+  **Definition (Hall subgroups).** Let $\pi$ be a set of primes and $\pi'$ the set of all other primes.
+
+  - A *$\pi$-number* is a positive integer all of whose prime factors lie in $\pi$; so $1$ is a $\pi$-number for every $\pi$.
+  - A *$\pi$-group* is a finite group whose order is a $\pi$-number.
+  - A *Hall $\pi$-subgroup* of a finite group $G$ is a subgroup $H$ such that $|H|$ is a $\pi$-number and $[G:H]$ is a $\pi'$-number.
+  - A *Hall subgroup* of $G$ is a subgroup $H$ with $\gcd(|H|, [G:H]) = 1$.
+
+  A Hall subgroup $H$ is a Hall $\pi$-subgroup for $\pi$ the set of primes dividing $|H|$, and conversely every Hall $\pi$-subgroup is a Hall subgroup. A Sylow $p$-subgroup is a Hall $\lbrace p \rbrace$-subgroup; $1$ and $G$ are Hall subgroups. A *normal Hall subgroup* is a normal subgroup $N$ with $\gcd(|N|, [G:N]) = 1$. In $S_4$ the subgroups of order $3$ are Hall subgroups ($\gcd(3, 8) = 1$), while $A_4$ ($\gcd(12, 2) = 2$) and $V_4$ ($\gcd(4, 6) = 2$) are not. Hall subgroups for a prime complement, the $p$-complements, are taken up in [[grp.solvable.p-complement]].
+source:
+  path: lessons/groups/solvable/07-schur-zassenhaus.md
+  first: 155
+  last: 164
+references:
+- grp.solvable.p-complement

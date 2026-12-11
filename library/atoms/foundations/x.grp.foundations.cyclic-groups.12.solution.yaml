@@ -1,0 +1,28 @@
+id: x.grp.foundations.cyclic-groups.12.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  (a) If $|G| = 1$, then $G = \lbrace e \rbrace = \langle e \rangle$. If $|G| = 2$, say $G = \lbrace e, a \rbrace$, then $\langle a \rangle$ contains $e$ and $a$, so it is $G$.
+
+  Let $G = \lbrace e, a, b \rbrace$ with three different elements. Where can $ab$ lie? If $ab = a$, cancelling $a$ on the left gives $b = e$; if $ab = b$, cancelling $b$ on the right gives $a = e$; neither holds, so $ab = e$ and $b = a^{-1}$. Now consider $a^2$. If $a^2 = a$, cancelling gives $a = e$. If $a^2 = e$, then $a = a^{-1} = b$. Neither holds, so $a^2 = b$. Hence $G = \lbrace e, a, a^2 \rbrace = \langle a \rangle$.
+
+  (b) Let $|G| = p$ and $g \ne e$. The order of $g$ divides $p$, since the order of an element of a finite group divides the order of the group; and $|g| \ne 1$ because $g \ne e$. So $|g| = p = |G|$, and $g$ generates $G$ by part 2 of [[grp.foundations.order-of-cyclic-group]]. Part (a) for three elements is the case $p = 3$, proved there without the divisibility.
+source:
+  path: lessons/groups/foundations/10-cyclic-groups.md
+  first: 776
+  last: 794
+solves: x.grp.foundations.cyclic-groups.12
+techniques: []
+references:
+- grp.cosets.lagrange
+- grp.foundations.eg-tables-of-order-at-most-four
+- grp.foundations.no-proper-subgroups
+- grp.foundations.order-of-cyclic-group
+annotations:
+  technique_note:
+  - None from the registry. Part (a) settles a table by cancellation; part (b) combines the divisibility
+    of orders with the characterisation of cyclic groups by an element of full order.
+  related_uses:
+  - '[[grp.foundations.eg-tables-of-order-at-most-four]]; [[grp.cosets.lagrange]], which gives the divisibility
+    in (b) for every subgroup; [[grp.foundations.no-proper-subgroups]].'

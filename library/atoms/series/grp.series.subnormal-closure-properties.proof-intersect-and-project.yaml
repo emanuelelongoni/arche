@@ -1,0 +1,45 @@
+id: grp.series.subnormal-closure-properties.proof-intersect-and-project
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof of the closure theorem: intersect the chain, or push it through the map, term by term.**
+
+  *Idea.* Take a chain of normal steps from $H$ up to $G$. Intersecting every term with $K$, or applying $f$ to every term, or pulling every term back along $f$, gives a chain of the same length, and each step is still normal.
+
+  Fix a chain $H = H_d \trianglelefteq H_{d-1} \trianglelefteq \cdots \trianglelefteq H_0 = G$ of length $d$ equal to the defect of $H$.
+
+  *Part 1.* Take a chain from $H$ up to $K$ of length $a$ and a chain from $K$ up to $G$ of length $b$. Written one after the other, they form a chain from $H$ up to $G$ in which each term is normal in the one before; its length is $a + b$.
+
+  *Part 2.* Put $L_i = H_i \cap K$, a subgroup of $K$. Then $L_0 = G \cap K = K$ and $L_d = H \cap K$, and $L_{i+1} \le L_i$ because $H_{i+1} \le H_i$. To see $L_{i+1} \trianglelefteq L_i$, let $x \in L_i$ and $y \in L_{i+1}$. Then $x y x^{-1} \in H_{i+1}$, because $x \in H_i$, $y \in H_{i+1}$ and $H_{i+1} \trianglelefteq H_i$; and $x y x^{-1} \in K$, because $x$ and $y$ lie in the subgroup $K$. So $x y x^{-1} \in L_{i+1}$, that is, $x L_{i+1} x^{-1} \subseteq L_{i+1}$ for every $x \in L_i$; applying this to $x^{-1}$ gives the reverse inclusion. Hence $H \cap K = L_d \trianglelefteq L_{d-1} \trianglelefteq \cdots \trianglelefteq L_0 = K$ is a chain of length $d$. If $H \le K$ then $H \cap K = H$.
+
+  *Part 3.* Let $K = K_{d'} \trianglelefteq \cdots \trianglelefteq K_0 = G$ be a chain of length $d'$. Lengthen the shorter of the two chains by repeating its last term until both have length $m = \max(d, d')$; a repeated term is normal in itself, so each is still a chain of normal steps. Put $M_i = H_i \cap K_i$. Then $M_0 = G$, $M_m = H \cap K$, and $M_{i+1} \le M_i$. Let $x \in M_i$. Since $x \in H_i$ and $H_{i+1} \trianglelefteq H_i$, conjugation by $x$ carries $H_{i+1}$ onto itself; since $x \in K_i$, it carries $K_{i+1}$ onto itself. So it carries $M_{i+1} = H_{i+1} \cap K_{i+1}$ onto itself, and $M_{i+1} \trianglelefteq M_i$. This is a chain of length $m$ from $H \cap K$ up to $G$.
+
+  *Part 4.* Put $H'_i = f(H_i)$, a subgroup of $G'$. Then $H'_0 = f(G) = G'$ because $f$ is surjective, and $H'_d = f(H)$. Let $u \in H'_i$, say $u = f(x)$ with $x \in H_i$. Then $u H'_{i+1} u^{-1} = f(x H_{i+1} x^{-1}) = f(H_{i+1}) = H'_{i+1}$, because $f$ is a homomorphism and $H_{i+1} \trianglelefteq H_i$. So $f(H) = H'_d \trianglelefteq \cdots \trianglelefteq H'_0 = G'$, of length $d$. For an automorphism $\alpha$ of $G$ this gives that $\alpha(H)$ has defect at most $d$; applying the same to $\alpha^{-1}$ and $\alpha(H)$ gives the reverse inequality, so the defects are equal. Conjugation by $g$ is an automorphism.
+
+  *Part 5.* Let $H' = H'_d \trianglelefteq \cdots \trianglelefteq H'_0 = G'$ and put $P_i = f^{-1}(H'_i)$, a subgroup of $G$. Then $P_0 = f^{-1}(G') = G$, $P_d = f^{-1}(H')$, and $P_{i+1} \le P_i$. If $x \in P_i$ and $y \in P_{i+1}$ then $f(x y x^{-1}) = f(x) f(y) f(x)^{-1} \in H'_{i+1}$, because $f(x) \in H'_i$ and $H'_{i+1} \trianglelefteq H'_i$; so $x y x^{-1} \in P_{i+1}$, and as in part 2 this gives $P_{i+1} \trianglelefteq P_i$. No surjectivity is needed: $f^{-1}(G')$ is all of $G$ for any map. $\blacksquare$
+
+
+  **On a second proof.** Part 3 also follows from parts 1 and 2: $H \cap K$ is subnormal in $K$ by part 2, and $K$ is subnormal in $G$, so part 1 applies. That route gives only the bound $d + d'$ for the defect, where intersecting the two chains term by term gives $\max(d, d')$. The parts can also be proved by comparing normal closure series in place of arbitrary chains, using [[grp.series.normal-closure-series]]; that is the same idea, a term-by-term comparison of two chains, in other packaging. No proof by a different idea is known to the writer.
+source:
+  path: lessons/groups/series/01-subnormal-series.md
+  first: 163
+  last: 184
+cited_uses:
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.series.subnormal-subgroup]], [[grp.cosets.normal-subgroup]], [[grp.homs.homomorphism]].'
+- atom: grp.homs.homomorphism
+  citation: '[[grp.series.subnormal-subgroup]], [[grp.cosets.normal-subgroup]], [[grp.homs.homomorphism]].'
+- atom: grp.series.subnormal-subgroup
+  citation: '[[grp.series.subnormal-subgroup]], [[grp.cosets.normal-subgroup]], [[grp.homs.homomorphism]].'
+legacy_target: grp.series.subnormal-closure-properties
+references:
+- grp.cosets.normal-subgroup
+- grp.homs.homomorphism
+- grp.series.normal-closure-series
+- grp.series.subnormal-subgroup
+annotations:
+  uses_note:
+  - '[[grp.series.subnormal-subgroup]], [[grp.cosets.normal-subgroup]], [[grp.homs.homomorphism]].'
+  packaging:
+  - Direct, part by part.

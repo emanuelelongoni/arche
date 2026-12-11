@@ -1,0 +1,16 @@
+id: grp.solvable.false-solvable-proper-subgroups-imply-solvable.witness
+kind: witness
+cluster: solvable
+status: draft
+body: |-
+  $A_5$. Its $59$ subgroups have orders $1, 2, 3, 4, 5, 6, 10, 12$ and $60$ ([[grp.zoo.a5-subgroups]]); every proper one has order less than $60$, so it is solvable by [[grp.solvable.order-below-60-solvable]]. $A_5$ itself is not solvable.
+
+  *Where the argument fails.* The closure theorem assembles a group from a *normal* subgroup and its quotient, not from arbitrary subgroups. A simple group has no proper non-trivial normal subgroup, so knowing its subgroups gives no handle on it. What is true is Exercise 13: such a group, if not solvable, is perfect, and its quotient by its largest solvable normal subgroup is non-abelian simple.
+source:
+  path: lessons/groups/solvable/05-orders-and-symmetric-groups.md
+  first: 414
+  last: 422
+refutes: grp.solvable.false-solvable-proper-subgroups-imply-solvable
+references:
+- grp.solvable.order-below-60-solvable
+- grp.zoo.a5-subgroups

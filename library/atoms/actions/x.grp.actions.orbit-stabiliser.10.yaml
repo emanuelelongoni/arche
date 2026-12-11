@@ -1,0 +1,23 @@
+id: x.grp.actions.orbit-stabiliser.10
+kind: problem
+cluster: actions
+status: draft
+body: |-
+  The following argument claims to show that two points in the same orbit have the same stabiliser. Exactly one step is wrong. Which, and why?
+
+  > Let $y = g \cdot x$ and let $h \in G_x$.
+  > (1) $h \cdot y = h \cdot (g \cdot x)$, since $y = g \cdot x$.
+  > (2) $h \cdot (g \cdot x) = (hg) \cdot x$, by the second axiom of an action.
+  > (3) $(hg) \cdot x = (gh) \cdot x$.
+  > (4) $(gh) \cdot x = g \cdot (h \cdot x)$, by the second axiom of an action.
+  > (5) $g \cdot (h \cdot x) = g \cdot x = y$, since $h \in G_x$.
+  > So $h \cdot y = y$, that is $h \in G_y$. Hence $G_x \subseteq G_y$, and by symmetry $G_y \subseteq G_x$.
+source:
+  path: lessons/groups/actions/02-orbit-stabiliser.md
+  first: 517
+  last: 542
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

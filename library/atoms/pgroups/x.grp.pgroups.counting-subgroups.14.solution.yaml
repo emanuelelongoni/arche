@@ -1,0 +1,44 @@
+id: x.grp.pgroups.counting-subgroups.14.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  *Above $N$.* Let $\mathcal{T}$ be the set of subgroups of order $p^k$ that contain $N$. Its size is $1$ modulo $p$, by [[grp.pgroups.counting-subgroups-containing]] (or Exercise 13). For $g \in G$ and $K \in \mathcal{T}$, the conjugate $g K g^{-1}$ has order $p^k$ and contains $g N g^{-1} = N$, so $G$ acts on $\mathcal{T}$ by conjugation. A fixed point is a $K$ with $g K g^{-1} = K$ for all $g$, that is a normal subgroup. By the fixed-point congruence ([[grp.actions.fixed-point-congruence]]) the number of fixed points is congruent to $|\mathcal{T}|$ modulo $p$, hence to $1$, so it is not $0$.
+
+  *Inside $N$.* Let $\mathcal{U}$ be the set of subgroups of $N$ of order $p^i$. By [[grp.pgroups.counting-subgroups]] applied to $N$, $|\mathcal{U}| \equiv 1 \pmod p$. For $g \in G$ and $L \in \mathcal{U}$, the conjugate $g L g^{-1}$ has order $p^i$ and lies in $g N g^{-1} = N$, so $G$ acts on $\mathcal{U}$ by conjugation, and its fixed points are the subgroups of $N$ of order $p^i$ that are normal in $G$. By the fixed-point congruence their number is congruent to $|\mathcal{U}|$ modulo $p$, hence to $1$, so it is not $0$. $\blacksquare$
+
+  The two parts together are [[grp.pgroups.normal-subgroups-around-a-normal-subgroup]], proved in lesson 04 through the centre. The argument above makes no step through the centre, and neither need the results it quotes. They rest on the lemma, hence on [[grp.pgroups.maximal-subgroups]], the Frattini quotient and the counts in $C_p^e$; [[grp.pgroups.maximal-subgroups]] has a proof that never uses the centre ([[grp.pgroups.maximal-subgroups.proof-normaliser-of-a-maximal-subgroup]], with [[grp.pgroups.normalisers-grow.proof-h-acts-on-its-own-cosets]]), and the Frattini quotient and the counts in $C_p^e$ are built from it and from linear algebra over $\mathbb{F}_p$. A proof that went through [[grp.pgroups.counting-normal-subgroups]] would use the centre if it rested on the proof in the main text, [[grp.pgroups.counting-normal-subgroups.proof-pairs-with-central-subgroups-of-order-p]]; the proof of Exercise 15 does not, and with it the first part has a second route: by the correspondence theorem ([[grp.homs.correspondence]]) the normal subgroups of $G$ of order $p^k$ containing $N$ match the normal subgroups of $G/N$ of order $p^{k-j}$, whose number is $1$ modulo $p$ by Exercise 15 applied to $G/N$.
+source:
+  path: lessons/groups/pgroups/08-counting-subgroups.md
+  first: 679
+  last: 696
+solves: x.grp.pgroups.counting-subgroups.14
+techniques:
+- atom: tech.act-by-conjugation-on-subgroups
+  citation: '[[tech.act-by-conjugation-on-subgroups]], [[tech.count-fixed-points-mod-p]], [[tech.interpret-the-fixed-points]].'
+- atom: tech.count-fixed-points-mod-p
+  citation: '[[tech.act-by-conjugation-on-subgroups]], [[tech.count-fixed-points-mod-p]], [[tech.interpret-the-fixed-points]].'
+- atom: tech.interpret-the-fixed-points
+  citation: '[[tech.act-by-conjugation-on-subgroups]], [[tech.count-fixed-points-mod-p]], [[tech.interpret-the-fixed-points]].'
+references:
+- grp.actions.fixed-point-congruence
+- grp.homs.correspondence
+- grp.pgroups.counting-normal-subgroups
+- grp.pgroups.counting-normal-subgroups.proof-pairs-with-central-subgroups-of-order-p
+- grp.pgroups.counting-subgroups
+- grp.pgroups.counting-subgroups-containing
+- grp.pgroups.maximal-subgroups
+- grp.pgroups.maximal-subgroups.proof-normaliser-of-a-maximal-subgroup
+- grp.pgroups.normal-subgroups-around-a-normal-subgroup
+- grp.pgroups.normal-subgroups-around-a-normal-subgroup.proof-central-element-inside-n
+- grp.pgroups.normalisers-grow.proof-h-acts-on-its-own-cosets
+- grp.pgroups.subgroups-of-every-order.proof-conjugation-fixes-a-subgroup
+- tech.act-by-conjugation-on-subgroups
+- tech.count-fixed-points-mod-p
+- tech.interpret-the-fixed-points
+annotations:
+  technique_note:
+  - '[[tech.act-by-conjugation-on-subgroups]], [[tech.count-fixed-points-mod-p]], [[tech.interpret-the-fixed-points]].'
+  related_uses:
+  - '[[grp.pgroups.subgroups-of-every-order.proof-conjugation-fixes-a-subgroup]] is the case $N = \lbrace
+    e \rbrace$ of the first part; the second proof in lesson 04 is [[grp.pgroups.normal-subgroups-around-a-normal-subgroup.proof-central-element-inside-n]].'

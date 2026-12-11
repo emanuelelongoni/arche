@@ -1,0 +1,44 @@
+id: grp.sylow.first-facts.proof-largest-in-a-finite-family
+kind: proof
+cluster: sylow
+status: draft
+body: |-
+  **Proof of the first facts.**
+
+  *Idea.* For (a), among the finitely many $p$-subgroups containing a given one, take one of largest order: nothing can properly contain it. Parts (b), (c) and (d) compare a would-be larger $p$-subgroup with $P$.
+
+  *(a)* Let $T$ be a $p$-subgroup of $G$. The set $\mathcal{F}$ of $p$-subgroups of $G$ that contain $T$ is finite, because $G$ is finite, and it is not empty, because $T \in \mathcal{F}$. Choose $P \in \mathcal{F}$ of the largest order. Suppose $Q$ is a $p$-subgroup with $P \le Q$. Then $T \le Q$, so $Q \in \mathcal{F}$ and $|Q| \le |P|$ by the choice of $P$; together with $P \le Q$ this gives $Q = P$. So $P$ is a Sylow $p$-subgroup containing $T$. Applied to $T = \lbrace e \rbrace$, which is a $p$-subgroup since $1 = p^0$, this shows $\mathrm{Syl}_p(G)$ is not empty.
+
+  *(b)* An automorphism $\varphi$ is a bijective homomorphism, so it sends subgroups to subgroups of the same order and keeps inclusions, and so does its inverse $\varphi^{-1}$, which is also an automorphism. So $\varphi(P)$ is a $p$-subgroup. Suppose $Q$ is a $p$-subgroup with $\varphi(P) \le Q$. Then $P = \varphi^{-1}(\varphi(P)) \le \varphi^{-1}(Q)$, and $\varphi^{-1}(Q)$ is a subgroup of order $|Q|$, a $p$-subgroup. By maximality of $P$, $\varphi^{-1}(Q) = P$, and applying $\varphi$ gives $Q = \varphi(P)$. So $\varphi(P)$ is maximal. For $g \in G$ the map $x \mapsto g x g^{-1}$ is an automorphism of $G$, with inverse $x \mapsto g^{-1} x g$; this gives the second sentence. For the action: $e P e^{-1} = P$, and $(gh) P (gh)^{-1} = g (h P h^{-1}) g^{-1}$.
+
+  *(c)* Let $S \le G$ with $|S| = p^n$; it is a $p$-subgroup. Suppose $Q$ is a $p$-subgroup with $S \le Q$, say $|Q| = p^k$. By Lagrange's theorem $p^k$ divides $p^n m$, and since $p$ does not divide $m$, $p^k$ divides $p^n$, so $k \le n$. Also $p^n = |S| \le |Q| = p^k$, so $k = n$. A subgroup of $Q$ with as many elements as $Q$ is $Q$, so $S = Q$.
+
+  *(d)* $P$ is a $p$-subgroup of $H$. If $Q$ is a $p$-subgroup of $H$ with $P \le Q$, then $Q$ is also a $p$-subgroup of $G$, so $Q = P$ by maximality of $P$ in $G$. $\blacksquare$
+source:
+  path: lessons/groups/sylow/01-sylow-subgroups.md
+  first: 180
+  last: 195
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.sylow.sylow-subgroup]], [[grp.cosets.lagrange]] (in (c)), [[grp.homs.automorphism-group]]
+    (in (b)).'
+- atom: grp.homs.automorphism-group
+  citation: '[[grp.sylow.sylow-subgroup]], [[grp.cosets.lagrange]] (in (c)), [[grp.homs.automorphism-group]]
+    (in (b)).'
+- atom: grp.sylow.sylow-subgroup
+  citation: '[[grp.sylow.sylow-subgroup]], [[grp.cosets.lagrange]] (in (c)), [[grp.homs.automorphism-group]]
+    (in (b)).'
+legacy_target: grp.sylow.first-facts
+references:
+- grp.cosets.lagrange
+- grp.homs.automorphism-group
+- grp.sylow.sylow-subgroup
+annotations:
+  uses_note:
+  - '[[grp.sylow.sylow-subgroup]], [[grp.cosets.lagrange]] (in (c)), [[grp.homs.automorphism-group]] (in
+    (b)).'
+  packaging:
+  - 'Direct in each part. Part (a) can be packaged instead as a climb: if $T$ is not maximal, a larger
+    $p$-subgroup $T_1$ contains it; if $T_1$ is not maximal, a larger $T_2$; the orders strictly increase
+    and are bounded by $|G|$, so the climb stops at a maximal one. That is the same idea, the finiteness
+    of $G$, in another form.'

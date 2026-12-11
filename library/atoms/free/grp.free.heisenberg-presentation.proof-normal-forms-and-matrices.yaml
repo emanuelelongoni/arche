@@ -1,0 +1,56 @@
+id: grp.free.heisenberg-presentation.proof-normal-forms-and-matrices
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof of the Heisenberg presentation: normal forms and matrices.**
+
+  *Idea.* The generator $c$ is central, and $b$ passes $a$ at the cost of a power of $c$. So every word can be sorted into $a^i b^j c^k$. The three elementary unitriangular matrices satisfy the relators, and the matrix of $a^i b^j c^k$ shows $i$, $j$ and $k$.
+
+  *$H(A)$ is a group.* (H1) is the product of the two matrices, multiplied out. By (H1), $U(0, 0, 0)$ is an identity and $U(x, y, z)\, U(-x, -y, -z + xy) = U(0, 0, z - z + xy - xy) = U(0, 0, 0)$, and likewise in the other order; matrix multiplication is associative. So $H(A)$ is a group.
+
+  *Commutation rules in $G$.* The relators give $ac = ca$, $bc = cb$ and $ab = c\,ba$. From the first two, each of $c, c^{-1}$ commutes with each of $a, a^{-1}, b, b^{-1}$. From the third, $ba = c^{-1}ab = ab\,c^{-1}$. Multiplying $ba = ab\,c^{-1}$ on the left and on the right by $a^{-1}$ gives $a^{-1}b = b a^{-1} c^{-1}$, that is $b a^{-1} = a^{-1} b\, c$. Multiplying it on the left and on the right by $b^{-1}$ gives $a b^{-1} = b^{-1} a\, c^{-1}$, that is $b^{-1} a = a b^{-1} c$. Inverting $ab = c\,ba$ gives $b^{-1}a^{-1} = a^{-1}b^{-1}c^{-1}$. In one formula, for signs $\varepsilon, \delta \in \lbrace 1, -1 \rbrace$:
+
+  $$b^{\varepsilon} a^{\delta} = a^{\delta} b^{\varepsilon} c^{-\varepsilon\delta} . \qquad \text{(H2)}$$
+
+  *Upper bound.* Take any word. Move every letter $c^{\pm 1}$ to the right end, which is allowed because these letters commute with all others. In the remaining word in $a^{\pm 1}, b^{\pm 1}$, as long as some letter $b^{\varepsilon}$ stands immediately before a letter $a^{\delta}$, apply (H2) and move the new letter $c^{\mp 1}$ to the right end. Each such step lowers by one the number of pairs (a letter $b^{\pm 1}$, a later letter $a^{\pm 1}$), so the process stops, with all letters $a^{\pm 1}$ before all letters $b^{\pm 1}$ before all letters $c^{\pm 1}$. Cancelling inverse pairs leaves $a^i b^j c^k$ with $i, j, k \in \mathbb{Z}$. These words are a set of normal forms.
+
+  Applying (H2) once for each of the $\lvert j \rvert \cdot \lvert l \rvert$ pairs of letters gives $b^j a^l = a^l b^j c^{-jl}$ for all integers $j, l$. Hence
+
+  $$(a^i b^j c^k)(a^l b^m c^n) = a^i\, (b^j a^l)\, b^m c^{k+n} = a^{i+l}\, b^{j+m}\, c^{\,k+n-jl},$$
+
+  which is the product formula of statement 2.
+
+  *Model.* In $H(\mathbb{Z})$ put $\alpha = U(1, 0, 0)$, $\beta = U(0, 1, 0)$, $\gamma = U(0, 0, 1)$. By (H1), $\gamma\, U(x, y, z) = U(x, y, z + 1) = U(x, y, z)\, \gamma$, so $\gamma$ is central and the second and third relators hold. By (H1), $\alpha\beta = U(1, 1, 1)$ and $\beta\alpha = U(1, 1, 0)$, so $\alpha\beta = \gamma\,\beta\alpha$, that is $\alpha\beta\alpha^{-1}\beta^{-1} = \gamma$: the first relator holds. By (H1) and induction, $\alpha^i = U(i, 0, 0)$, $\beta^j = U(0, j, 0)$ and $\gamma^k = U(0, 0, k)$ for all integers $i, j, k$, so
+
+  $$\alpha^i \beta^j \gamma^k = U(i, j, ij)\, U(0, 0, k) = U(i,\ j,\ ij + k) .$$
+
+  Different triples $(i, j, k)$ give different matrices, and every $U(x, y, z)$ arises, as $\alpha^x\beta^y\gamma^{z - xy}$; so $\alpha, \beta, \gamma$ generate $H(\mathbb{Z})$. By [[grp.free.presentation-recognition]], statement 2, $G \cong H(\mathbb{Z})$ and every element of $G$ is $a^i b^j c^k$ for exactly one triple. This proves statements 1 and 2.
+
+  *Statement 3.* In $G_m$ the relations above still hold, so every word can be turned into $a^i b^j c^k$, and now the exponents can be reduced modulo $m$ by inserting or deleting $a^m$, $b^m$, $c^m$ (these may be moved anywhere: $c^m$ because $c$ is central, and $a^{\pm m}$, $b^{\pm m}$ need not be moved, since they are inserted next to the block of letters $a$, or of letters $b$). So the $m^3$ words $a^i b^j c^k$ with $0 \le i, j, k < m$ are normal forms. In $H(\mathbb{Z}/m)$ the elements $\alpha, \beta, \gamma$ with the same names satisfy the three relators by the same computations, and $\alpha^m = U(m, 0, 0) = U(0, 0, 0)$, and likewise $\beta^m$ and $\gamma^m$ are the identity. The values $U(i, j, ij + k)$ of the $m^3$ normal forms are different and are all of $H(\mathbb{Z}/m)$, which has $m^3$ elements. By recognition, $G_m \cong H(\mathbb{Z}/m)$, with unique normal forms. For $m = p$ prime, $H(\mathbb{Z}/p)$ is the group $H_p$ of [[grp.zoo.heisenberg-p]], which is defined by the same matrices and the same rule (H1). $\blacksquare$
+
+
+  No second proof is given. A model built without matrices would let $a$, $b$, $c$ act on the triples $(i, j, k)$ by the product formula of statement 2 and check the relators there ([[tech.act-on-normal-forms]]); the check that the formula is associative is then the whole work, and the matrices do it for free.
+source:
+  path: lessons/groups/free/09-presentations-of-standard-groups.md
+  first: 569
+  last: 600
+cited_uses:
+- atom: grp.free.normal-form-set
+  citation: '[[grp.free.normal-form-set]], [[grp.free.presentation-recognition]], [[grp.zoo.heisenberg-p]].'
+- atom: grp.free.presentation-recognition
+  citation: '[[grp.free.normal-form-set]], [[grp.free.presentation-recognition]], [[grp.zoo.heisenberg-p]].'
+- atom: grp.zoo.heisenberg-p
+  citation: '[[grp.free.normal-form-set]], [[grp.free.presentation-recognition]], [[grp.zoo.heisenberg-p]].'
+legacy_target: grp.free.heisenberg-presentation
+references:
+- grp.free.normal-form-set
+- grp.free.presentation-recognition
+- grp.zoo.heisenberg-p
+- tech.act-on-normal-forms
+annotations:
+  uses_note:
+  - '[[grp.free.normal-form-set]], [[grp.free.presentation-recognition]], [[grp.zoo.heisenberg-p]].'
+  packaging:
+  - 'Direct: normal forms by sorting, with a count of inversions to see that the sorting stops, and a
+    matrix model.'

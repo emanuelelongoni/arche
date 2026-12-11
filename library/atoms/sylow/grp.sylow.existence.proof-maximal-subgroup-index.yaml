@@ -1,0 +1,50 @@
+id: grp.sylow.existence.proof-maximal-subgroup-index
+kind: proof
+cluster: sylow
+status: draft
+body: |-
+  **A fourth proof of the existence theorem: a $p$-subgroup of largest order has index prime to $p$.**
+
+  *Idea.* A maximal $p$-subgroup exists for free. Proof A above shows its order is $p^n$.
+
+  The statement to prove is [[grp.sylow.existence]]: a finite group $G$ of order $p^n m$ with $p \nmid m$ has a subgroup of order $p^n$. The set of $p$-subgroups of $G$ is finite and not empty, since it contains $\lbrace e \rbrace$. Choose a $p$-subgroup $S$ of largest order. A $p$-subgroup that properly contained $S$ would have larger order, so there is none: $S$ is a Sylow $p$-subgroup in the sense of formulation (A). By [[grp.sylow.maximal-has-full-order.proof-index-factorisation]], $|S| = p^n$. $\blacksquare$
+
+  No circle: that proof uses the lemma (Cauchy's theorem, the product formula, the correspondence theorem), the fact (F2) that a conjugate of a maximal $p$-subgroup is one, the fixed-point congruence and the orbit–stabiliser theorem. None of these rests on the existence theorem: (F2) is proved at the head of the lesson from the definition, and Cauchy's theorem is proved in [[grp.actions.cauchy]] by counting tuples.
+
+
+  **Against the three proofs of the previous lesson.** Those construct a subgroup of order $p^n$: as the stabiliser of a subset under translation, by induction through a centraliser or a central quotient, or by descent from a larger group in which one is visible. This proof constructs nothing: it takes any $p$-subgroup that cannot be enlarged and shows by counting that $p$ no longer divides its index. It needs Cauchy's theorem for the group $N_G(S)/S$, which the translation proof does not. Exercise 14 turns the same counting into a construction: a $p$-subgroup whose index is divisible by $p$ can always be enlarged by a factor of exactly $p$.
+source:
+  path: lessons/groups/sylow/03-conjugacy-and-counting.md
+  first: 358
+  last: 371
+cited_uses:
+- atom: grp.actions.cauchy
+  citation: '[[grp.sylow.maximal-has-full-order.proof-index-factorisation]], and through it [[grp.actions.cauchy]],
+    (F2), [[grp.actions.fixed-point-congruence]], [[grp.actions.orbit-stabiliser]].'
+- atom: grp.actions.fixed-point-congruence
+  citation: '[[grp.sylow.maximal-has-full-order.proof-index-factorisation]], and through it [[grp.actions.cauchy]],
+    (F2), [[grp.actions.fixed-point-congruence]], [[grp.actions.orbit-stabiliser]].'
+- atom: grp.actions.orbit-stabiliser
+  citation: '[[grp.sylow.maximal-has-full-order.proof-index-factorisation]], and through it [[grp.actions.cauchy]],
+    (F2), [[grp.actions.fixed-point-congruence]], [[grp.actions.orbit-stabiliser]].'
+- atom: grp.sylow.maximal-has-full-order.proof-index-factorisation
+  citation: '[[grp.sylow.maximal-has-full-order.proof-index-factorisation]], and through it [[grp.actions.cauchy]],
+    (F2), [[grp.actions.fixed-point-congruence]], [[grp.actions.orbit-stabiliser]].'
+legacy_target: grp.sylow.existence
+references:
+- grp.actions.cauchy
+- grp.actions.fixed-point-congruence
+- grp.actions.orbit-stabiliser
+- grp.sylow.existence
+- grp.sylow.maximal-has-full-order.proof-index-factorisation
+annotations:
+  uses_note:
+  - '[[grp.sylow.maximal-has-full-order.proof-index-factorisation]], and through it [[grp.actions.cauchy]],
+    (F2), [[grp.actions.fixed-point-congruence]], [[grp.actions.orbit-stabiliser]].'
+  packaging:
+  - 'Direct: an extremal choice, then a computation of an index.'
+relations:
+- relation: uses
+  target: grp.sylow.maximal-has-full-order
+  reason: A p-subgroup of largest order is a maximal p-subgroup, and the index factorisation, which does
+    not use the existence theorem, shows that its order is p^n.

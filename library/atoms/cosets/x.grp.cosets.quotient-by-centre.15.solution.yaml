@@ -1,0 +1,41 @@
+id: x.grp.cosets.quotient-by-centre.15.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  Write $Z = Z(G)$.
+
+  (a) $G/Z$ has order $p^2$ and is not cyclic ([[grp.cosets.quotient-by-centre-cyclic]]). By Lagrange's theorem the order of each of its elements divides $p^2$, and it is not $p^2$; so every non-identity element has order $p$. Then $(gZ)^p = Z$, that is $g^p \in Z$ ([[grp.cosets.order-in-quotient]]).
+
+  (b) The elements of $A_x$ are the products $x^i z$ with $i$ an integer and $z \in Z$, and two such products commute, by the computation of Proof A of [[grp.cosets.quotient-by-centre-cyclic]]; so $A_x$ is abelian. By (a) $xZ$ has order $p$, so $A_x$ is the union of the $p$ distinct cosets $Z, xZ, \dots, x^{p-1}Z$ and has $p \cdot p = p^2$ elements. By [[grp.cosets.centraliser-sandwich]], $A_x \subseteq C_G(x)$ and $C_G(x) \ne G$; so $|C_G(x)|$ is a divisor of $p^3$ that is at least $p^2$ and less than $p^3$, which forces $C_G(x) = A_x$.
+
+  (c) A subgroup $H$ of order $p^2$ containing $Z$ contains some $x \notin Z$, so $A_x \subseteq H$, and both have $p^2$ elements, so $H = A_x$. Two such subgroups are the full preimages of the subgroups $\langle xZ \rangle$ of $G/Z$, and $A_x = A_y$ exactly when $\langle xZ \rangle = \langle yZ \rangle$. By (a) every subgroup of order $p$ of $G/Z$ consists of the identity and $p - 1$ elements of order $p$; two different ones share only the identity; and every non-identity element lies in one. So there are $(p^2 - 1)/(p - 1) = p + 1$ of them, hence $p + 1$ subgroups $A_x$. Every $x \notin Z$ lies in $A_x$, and every element of $Z$ lies in all of them.
+
+  (d) $p = 2$, so three subgroups of order $4$ containing the centre. For $p = 2$ the exercise says that each of the two non-abelian groups of order $8$ ([[grp.classification.order-8]]) has a centre of order $2$ with a four-group as quotient. In $D_4$: $\lbrace e, r, r^2, r^3 \rbrace$, $\lbrace e, r^2, s, r^2 s \rbrace$, $\lbrace e, r^2, rs, r^3 s \rbrace$. In $Q_8$: $\lbrace \pm 1, \pm i \rbrace$, $\lbrace \pm 1, \pm j \rbrace$, $\lbrace \pm 1, \pm k \rbrace$. These are the subgroups found in the pair. The script also checks the unitriangular group over the field with $3$ elements, with four such subgroups of order $9$.
+source:
+  path: lessons/groups/cosets/13-quotient-by-centre.md
+  first: 724
+  last: 750
+solves: x.grp.cosets.quotient-by-centre.15
+techniques:
+- atom: tech.lift-from-a-quotient
+  citation: '[[tech.rule-out-cyclic-central-quotient]], [[tech.lift-from-a-quotient]].'
+- atom: tech.rule-out-cyclic-central-quotient
+  citation: '[[tech.rule-out-cyclic-central-quotient]], [[tech.lift-from-a-quotient]].'
+references:
+- grp.classification.order-8
+- grp.cosets.centraliser-sandwich
+- grp.cosets.order-in-quotient
+- grp.cosets.quotient-by-centre-cyclic
+- grp.pgroups.class-two-commutator-pairing
+- grp.pgroups.order-p-cubed
+- grp.pgroups.order-p-squared
+- tech.lift-from-a-quotient
+- tech.rule-out-cyclic-central-quotient
+annotations:
+  technique_note:
+  - '[[tech.rule-out-cyclic-central-quotient]], [[tech.lift-from-a-quotient]].'
+  related_uses:
+  - The groups of order $p^3$ are listed in [[grp.pgroups.order-p-cubed]]; (a) says the quotient is $C_p
+    \times C_p$ ([[grp.pgroups.order-p-squared]]). The pairing of two cosets to a central commutator is
+    [[grp.pgroups.class-two-commutator-pairing]].

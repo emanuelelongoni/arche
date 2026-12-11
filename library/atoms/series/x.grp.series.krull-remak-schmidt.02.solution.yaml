@@ -1,0 +1,48 @@
+id: x.grp.series.krull-remak-schmidt.02.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Answer.** $2$ and $12$.
+
+  *$D_6$.* By part 2 of [[grp.series.decomposition-of-dihedral-groups]], $D_6$ has exactly two decompositions into two factors other than $1$, both with factors isomorphic to $S_3$ and $C_2$, which are indecomposable. By [[grp.series.krull-remak-schmidt]] every Remak decomposition of $D_6$ has two factors. So there are two.
+
+  *$G = S \times \langle t \rangle \times \langle u \rangle$ with $S \cong S_3$ and $t, u$ of order $2$.* By the theorem every Remak decomposition is $\lbrace N, C, C' \rbrace$ with $N \cong S_3$ and $C \cong C' \cong C_2$.
+
+  The factors of order $2$. A normal subgroup of order $2$ is central, because a conjugate of its non-trivial element is again its non-trivial element. The centre of $G$ is $Z = \langle t, u \rangle \cong V_4$, since $Z(S_3) = 1$ ([[grp.products.centre-of-product]]). So $C, C' \le Z$, and $CC'$ has order $4$, so $CC' = Z$ and $G = N \times Z$. The pair $\lbrace C, C' \rbrace$ is one of the three pairs of subgroups of order $2$ of $Z$, and each such pair has product $Z$.
+
+  The factor $N$. It is a normal subgroup with $G = N \times Z$. Let $w : S \to Z$ be the map sending $x \in S$ to the inverse of the component of $x$ in $Z$ for the decomposition $N \times Z$. It is a homomorphism, as the composite of a projection with inversion in the abelian group $Z$, and $x\, w(x)$ is the component of $x$ in $N$. So $N$ contains $N_w = \lbrace x\, w(x) : x \in S \rbrace$, which has $6$ elements because different $x$ lie in different cosets of $Z$. As $|N| = 6$, $N = N_w$. Conversely, for every homomorphism $w : S \to Z$ let $z = w \circ \pi_S$, where $\pi_S$ is the projection of $G$ onto $S$ along $Z$. It is a homomorphism $G \to Z(G)$ that kills $Z$, so by part 4 of [[grp.series.central-automorphism]] $\mathrm{id} + z$ is a central automorphism of the finite group $G$. It fixes $Z$ elementwise and maps $S$ onto $N_w$; hence $G = N_w \times Z$. Different $w$ give different $N_w$, since $N_w$ meets the coset $xZ$ only in $x\, w(x)$. A homomorphism $S_3 \to V_4$ has abelian image and so kills $A_3$; it is determined by the image of a transposition, which can be any of the four elements of $V_4$. So there are $4$ subgroups $N$.
+
+  Every choice of $N$ and of $\lbrace C, C' \rbrace$ gives a decomposition: $G = N \times Z$ and $Z = C \times C'$, so $G = N \times C \times C'$ ([[grp.series.direct-factors-compose]], part 2). The total is $4 \cdot 3 = 12$.
+source:
+  path: lessons/groups/series/13-krull-remak-schmidt.md
+  first: 730
+  last: 753
+solves: x.grp.series.krull-remak-schmidt.02
+techniques:
+- atom: tech.abelianise
+  citation: '[[tech.homomorphisms-to-the-centre]]: the complements of the centre are the images of $S$
+    under the central automorphisms $\mathrm{id} + z$, one for each homomorphism $S \to Z$. [[tech.abelianise]]:
+    a homomorphism from $S_3$ to an abelian group is determined on $S_3 / A_3$.'
+- atom: tech.homomorphisms-to-the-centre
+  citation: '[[tech.homomorphisms-to-the-centre]]: the complements of the centre are the images of $S$
+    under the central automorphisms $\mathrm{id} + z$, one for each homomorphism $S \to Z$. [[tech.abelianise]]:
+    a homomorphism from $S_3$ to an abelian group is determined on $S_3 / A_3$.'
+references:
+- grp.products.central-automorphisms-of-product
+- grp.products.centre-of-product
+- grp.series.central-automorphism
+- grp.series.decomposition-of-dihedral-groups
+- grp.series.direct-factors-compose
+- grp.series.eg-two-decompositions-of-d6
+- grp.series.krull-remak-schmidt
+- tech.abelianise
+- tech.homomorphisms-to-the-centre
+annotations:
+  technique_note:
+  - '[[tech.homomorphisms-to-the-centre]]: the complements of the centre are the images of $S$ under the
+    central automorphisms $\mathrm{id} + z$, one for each homomorphism $S \to Z$. [[tech.abelianise]]:
+    a homomorphism from $S_3$ to an abelian group is determined on $S_3 / A_3$.'
+  related_uses:
+  - '[[grp.series.eg-two-decompositions-of-d6]] is the case of one central factor; Exercise 19 is the
+    general count; [[grp.products.central-automorphisms-of-product]].'

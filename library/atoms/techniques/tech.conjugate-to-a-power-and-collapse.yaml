@@ -1,0 +1,33 @@
+id: tech.conjugate-to-a-power-and-collapse
+kind: technique
+cluster: techniques
+status: draft
+body: From b a b^-1 = a^t and b^n = e, conjugating n times gives a = a^(t^n), so the order of a divides
+  t^n - 1 as well as any exponent already imposed on a.
+source:
+  path: lessons/groups/free/proposals.yaml
+details:
+  id: tech.conjugate-to-a-power-and-collapse
+  name: Conjugate repeatedly and collapse
+  move: From b a b^-1 = a^t and b^n = e, conjugating n times gives a = a^(t^n), so the order of a divides
+    t^n - 1 as well as any exponent already imposed on a.
+  instances:
+  - grp.free.false-relation-exponent-is-the-order
+  - grp.free.false-count-of-normal-forms-is-the-order
+  - grp.free.metacyclic-by-generators.proof-realise-as-maps-of-pairs
+  near:
+  - tech.rewrite-to-a-normal-form
+references: []
+relations:
+- relation: catalogue-instance
+  target: grp.free.false-count-of-normal-forms-is-the-order
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.free.false-relation-exponent-is-the-order
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.free.metacyclic-by-generators.proof-realise-as-maps-of-pairs
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: confusable-with
+  target: tech.rewrite-to-a-normal-form
+  reason: The technique catalogue identifies these moves as easily confused.

@@ -1,0 +1,22 @@
+id: grp.cosets.index-two-contains-squares.proof-powers-land.comparison
+kind: comparison
+cluster: cosets
+status: draft
+body: '**Comparing the three proofs.** Proof A uses the parity rule, which comes from the shape of the
+  two cosets. Proof B uses normality and the quotient, and it is the one that explains the result: everything
+  that dies in every group of order $2$ lies in $H$. Proof C uses neither normality nor the parity rule;
+  it needs only that some power of $g$ lands in $H$, and its third step shows something stronger than
+  part 3, namely that *any* subgroup containing all squares contains every product $a b a^{-1} b^{-1}$.
+  Exercise 10 pushes this further: a subgroup containing all squares is normal. Proof C is the one that
+  generalises across indices: for $[G:H] = n$ the theorem it rests on gives $g^k \in H$ for some $k$ with
+  $1 \le k \le n$, and consequently $g^{n!} \in H$, though no longer $g^n \in H$ ([[grp.cosets.false-index-power-lands]]).'
+source:
+  path: lessons/groups/cosets/10-index-two.md
+  first: 309
+  last: 328
+source_proof_group:
+- grp.cosets.index-two-contains-squares.proof-parity-rule
+- grp.cosets.index-two-contains-squares.proof-quotient-of-order-two
+- grp.cosets.index-two-contains-squares.proof-powers-land
+references:
+- grp.cosets.false-index-power-lands

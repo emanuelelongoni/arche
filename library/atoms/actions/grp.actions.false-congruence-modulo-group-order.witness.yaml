@@ -1,0 +1,14 @@
+id: grp.actions.false-congruence-modulo-group-order.witness
+kind: witness
+cluster: actions
+status: draft
+body: |-
+  $C_4 = \langle g \rangle$ acting on a set with two points, $g$ swapping them; $g^2$ then acts as the identity, so this is an action. There are $2$ points and no fixed point, and $2 \not\equiv 0 \pmod 4$. The same witness shows that "$p$ prime" cannot be weakened to "$p$ any integer": $C_4$ is a group of order $4^1$, and the congruence fails modulo $4$.
+
+  *Where the argument fails.* An orbit has size $[G : G_x]$, which equals $|G|$ only when the stabiliser is trivial. Here every stabiliser is $\langle g^2 \rangle$, of order $2$, and the orbit has size $2$. Only $p$, the smallest possible size of a non-trivial orbit, is sure to divide every such size.
+source:
+  path: lessons/groups/actions/08-fixed-point-congruence.md
+  first: 320
+  last: 328
+refutes: grp.actions.false-congruence-modulo-group-order
+references: []

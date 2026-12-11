@@ -1,0 +1,39 @@
+id: x.grp.zoo.matrix-groups-over-small-fields.16.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  Let $G = PSL_2(\mathbb{F}_7)$, which is simple of order $168$ ([[grp.zoo.psl2-f7-classes-and-simplicity]]).
+
+  *Order $84$.* Index $2$; such a subgroup would be normal ([[grp.cosets.index-two-normal]]).
+
+  *Order $56$.* Index $3$. $G$ acts on the three left cosets by left multiplication, transitively, so the homomorphism $G \to S_3$ is not trivial; its kernel is normal and not $G$, hence trivial, and $G$ would embed in $S_3$ of order $6 < 168$ ([[grp.actions.n-factorial]]).
+
+  *Order $28$.* Index $6$. As before $G$ embeds in $S_6$. But $168$ does not divide $720 = |S_6|$, contradicting Lagrange's theorem. (Or: the image would lie in $A_6$, as in Exercise 11(c), and $168$ does not divide $360$.)
+
+  *Order $14$.* Let $H$ have order $14$. Its subgroup $K$ of order $7$ (Cauchy's theorem) has index $2$ in $H$, so it is normal in $H$, and $H$ lies in the normaliser of $K$ in $G$. $K$ is a Sylow $7$-subgroup of $G$, and by Exercise 15 its normaliser has order $21$. But $14$ does not divide $21$, contradicting Lagrange's theorem. $\blacksquare$
+
+  Order $42$, of index $4$, is excluded in the same way as order $56$, since $G$ would embed in $S_4$. So the orders of subgroups of $G$ are among the remaining divisors of $168$: $1, 2, 3, 4, 6, 7, 8, 12, 21, 24, 168$. A search by the script finds that each of these occurs.
+source:
+  path: lessons/groups/zoo/13-matrix-groups-over-small-fields.md
+  first: 970
+  last: 993
+solves: x.grp.zoo.matrix-groups-over-small-fields.16
+techniques:
+- atom: tech.compare-the-order-with-n-factorial
+  citation: '[[tech.compare-the-order-with-n-factorial]], [[tech.list-the-possible-kernels]].'
+- atom: tech.list-the-possible-kernels
+  citation: '[[tech.compare-the-order-with-n-factorial]], [[tech.list-the-possible-kernels]].'
+references:
+- grp.actions.n-factorial
+- grp.cosets.index-two-normal
+- grp.zoo.a5-missing-subgroup-orders
+- grp.zoo.psl2-f7-classes-and-simplicity
+- tech.compare-the-order-with-n-factorial
+- tech.list-the-possible-kernels
+annotations:
+  technique_note:
+  - '[[tech.compare-the-order-with-n-factorial]], [[tech.list-the-possible-kernels]].'
+  related_uses:
+  - The same argument shows that $A_5$ has no subgroup of order $15$, $20$ or $30$ ([[grp.zoo.a5-missing-subgroup-orders]]);
+    [[grp.actions.n-factorial]] is the general statement.

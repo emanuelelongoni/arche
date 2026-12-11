@@ -1,0 +1,23 @@
+id: x.grp.order.modular-lattice.03.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** $(x \wedge y) \vee (x \wedge z)$.
+
+  The equality before the gap is the distributive law (D) applied to $x \wedge (y \vee z)$. The equality after it replaces $x \wedge z$ by $y \wedge z$, which is the first hypothesis. The rest of the chain is: absorption, the second hypothesis ($x \vee z = y \vee z$), (D) read backwards with $y$ in front, the second hypothesis again, absorption.
+source:
+  path: lessons/groups/order/12-modular-lattice.md
+  first: 834
+  last: 851
+solves: x.grp.order.modular-lattice.03
+techniques: []
+references:
+- grp.order.m3-n5-criterion.proof-a-modular-failure-spans-a-diamond
+- grp.order.pentagon-criterion.proof-a-failing-triple-spans-a-pentagon
+annotations:
+  technique_note:
+  - None from the registry. The step is one application of the distributive law.
+  related_uses:
+  - This is the step "1 implies 2" of [[grp.order.m3-n5-criterion.proof-a-modular-failure-spans-a-diamond]];
+    the same chain with $x \le y$ and the modular law in place of (D) is the step "1 implies 2" of [[grp.order.pentagon-criterion.proof-a-failing-triple-spans-a-pentagon]].

@@ -1,0 +1,31 @@
+id: x.grp.classification.order-30.05.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **Answer.** Step 2. The conclusion is true.
+
+  Two different subgroups of order $3$ meet only in $e$, but every one of them contains $e$. So the ten subgroups hold $e$ and $10 \times 2 = 20$ elements of order $3$: $21$ elements, not $30$. That leaves $9$ elements, enough room for elements of orders $2$ and $5$, and step 3 does not follow.
+
+  To see that the method is broken and not just this count, run the same argument at order $12$: there $n_3 \in \lbrace 1, 4 \rbrace$, and "$4 \times 3 = 12$ elements fill the group" would prove that every group of order $12$ has one subgroup of order $3$. But $A_4$ has four, holding $1 + 4 \times 2 = 9$ elements, and its three involutions fill the rest.
+
+  The conclusion holds for order $30$ for another reason: the subgroup of order $3$ is characteristic in the normal cyclic subgroup of order $15$ ([[x.grp.classification.order-30.04]]). The correct count, $20$ elements of order $3$ together with $24$ of order $5$, only shows that $n_3 = 1$ or $n_5 = 1$ (Proof A of [[grp.classification.order-30]]).
+source:
+  path: lessons/groups/classification/09-order-30.md
+  first: 482
+  last: 507
+solves: x.grp.classification.order-30.05
+techniques:
+- atom: tech.count-elements-until-no-room
+  citation: '[[tech.count-elements-until-no-room]].'
+references:
+- grp.classification.order-12-normal-sylow
+- grp.classification.order-30
+- grp.sylow.no-simple-below-60
+- tech.count-elements-until-no-room
+- x.grp.classification.order-30.04
+annotations:
+  technique_note:
+  - '[[tech.count-elements-until-no-room]].'
+  related_uses:
+  - The correct form of the count is used in [[grp.classification.order-12-normal-sylow]] and [[grp.sylow.no-simple-below-60]].

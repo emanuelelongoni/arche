@@ -1,0 +1,61 @@
+id: grp.pgroups.normalisers-grow.proof-centre-induction
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof A: through the centre.**
+
+  *Idea.* Central elements normalise every subgroup. If the centre is not inside $H$, multiplying $H$ by it gives a larger subgroup that normalises $H$. If the centre is inside $H$, divide by it, find a larger normaliser in the smaller group, and pull it back.
+
+  We use strong induction on $|G|$: assume the theorem for every $p$-group of smaller order. If $|G| = 1$ there is no subgroup $H \ne G$. Let $|G| > 1$, let $H \ne G$, and let $Z = Z(G)$, which is not trivial by [[grp.pgroups.centre-nontrivial]] and is a normal subgroup of $G$ ([[grp.cosets.centre]]).
+
+  *Case 1: $Z \not\subseteq H$.* Since $Z$ is normal, $HZ$ is a subgroup of $G$ ([[grp.cosets.subgroup-times-normal]]). It normalises $H$: for $h' \in H$ and $z \in Z$,
+
+  $$(h' z) H (h' z)^{-1} = h' \bigl( z H z^{-1} \bigr) h'^{-1} = h' H h'^{-1} = H ,$$
+
+  because $z$ commutes with every element of $H$, and $h' H h'^{-1} = H$ since $h' \in H$. So $HZ \subseteq N_G(H)$. And $HZ$ contains an element of $Z$ outside $H$. Hence $H < HZ \le N_G(H)$.
+
+  *Case 2: $Z \subseteq H$.* The quotient $\overline{G} = G/Z$ has order $|G|/|Z| < |G|$ ([[grp.cosets.quotient-group]]), and it is a $p$-group. By the correspondence theorem ([[grp.homs.correspondence]]), $\overline{H} = H/Z$ is a subgroup of $\overline{G}$, it is not all of $\overline{G}$ because $H \ne G$, and $H$ is exactly the set of $g \in G$ with $gZ \in \overline{H}$. The induction hypothesis gives $gZ \in N_{\overline{G}}(\overline{H})$ with $gZ \notin \overline{H}$. Then $g \notin H$. For $h \in H$,
+
+  $$g h g^{-1} Z = (gZ)(hZ)(gZ)^{-1} \in \overline{H} ,$$
+
+  so $g h g^{-1} \in H$. Thus $g H g^{-1} \subseteq H$, and the two sets have the same finite size, so $g H g^{-1} = H$. So $g \in N_G(H)$ and $g \notin H$.
+
+  In both cases $H < N_G(H)$. The index $[N_G(H) : H]$ is a power of $p$ by Lagrange's theorem, and it is not $1$. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/05-normalisers-grow.md
+  first: 217
+  last: 240
+cited_uses:
+- atom: grp.cosets.centre
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.cosets.centre]], [[grp.cosets.subgroup-times-normal]],
+    [[grp.cosets.quotient-group]], [[grp.homs.correspondence]], [[grp.cosets.lagrange]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.cosets.centre]], [[grp.cosets.subgroup-times-normal]],
+    [[grp.cosets.quotient-group]], [[grp.homs.correspondence]], [[grp.cosets.lagrange]].'
+- atom: grp.cosets.quotient-group
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.cosets.centre]], [[grp.cosets.subgroup-times-normal]],
+    [[grp.cosets.quotient-group]], [[grp.homs.correspondence]], [[grp.cosets.lagrange]].'
+- atom: grp.cosets.subgroup-times-normal
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.cosets.centre]], [[grp.cosets.subgroup-times-normal]],
+    [[grp.cosets.quotient-group]], [[grp.homs.correspondence]], [[grp.cosets.lagrange]].'
+- atom: grp.homs.correspondence
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.cosets.centre]], [[grp.cosets.subgroup-times-normal]],
+    [[grp.cosets.quotient-group]], [[grp.homs.correspondence]], [[grp.cosets.lagrange]].'
+- atom: grp.pgroups.centre-nontrivial
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.cosets.centre]], [[grp.cosets.subgroup-times-normal]],
+    [[grp.cosets.quotient-group]], [[grp.homs.correspondence]], [[grp.cosets.lagrange]].'
+legacy_target: grp.pgroups.normalisers-grow
+references:
+- grp.cosets.centre
+- grp.cosets.lagrange
+- grp.cosets.quotient-group
+- grp.cosets.subgroup-times-normal
+- grp.homs.correspondence
+- grp.pgroups.centre-nontrivial
+annotations:
+  uses_note:
+  - '[[grp.pgroups.centre-nontrivial]], [[grp.cosets.centre]], [[grp.cosets.subgroup-times-normal]], [[grp.cosets.quotient-group]],
+    [[grp.homs.correspondence]], [[grp.cosets.lagrange]].'
+  packaging:
+  - Strong induction on $|G|$, with two cases.

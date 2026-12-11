@@ -1,0 +1,30 @@
+id: grp.linear.heisenberg-over-prime-fields
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  **Theorem (powers in the Heisenberg group; $H(\mathbb{F}_p)$).** Let $R$ be a commutative ring.
+
+  1. *The power formula.* For every integer $k \ge 0$,
+  $$(a, b, c)^k = \Bigl(ka,\ kb,\ kc + \binom{k}{2} ab\Bigr), \qquad \binom{k}{2} = \frac{k(k-1)}{2} .$$
+
+  Now let $p$ be a prime.
+
+  2. $H(\mathbb{F}_p)$ has order $p^3$, its centre has order $p$, and it is not abelian.
+  3. If $p$ is odd, every element of $H(\mathbb{F}_p)$ other than the identity has order $p$: the group has exponent $p$.
+  4. $H(\mathbb{F}_2)$ has five elements of order $2$ and two of order $4$, and $H(\mathbb{F}_2) \cong D_4$.
+
+  The coefficient is written $\binom{k}{2}$, an integer, and not $k(k-1)/2$ computed in $R$: in $\mathbb{F}_2$ or $\mathbb{Z}/4$ one cannot divide by $2$.
+source:
+  path: lessons/groups/linear/05-unitriangular-and-heisenberg.md
+  first: 194
+  last: 207
+references: []
+relations:
+- relation: illuminates
+  target: grp.zoo.heisenberg-p
+  reason: The power formula (a, b, c)^k = (ka, kb, kc + C(k,2) ab) gives the exponent p for odd p and
+    an element of order 4 for p = 2.
+- relation: illuminates
+  target: grp.pgroups.order-p-cubed
+  reason: H(F_p) is the non-abelian group of order p^3 and exponent p for odd p, and D_4 for p = 2.

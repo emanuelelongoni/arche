@@ -1,0 +1,45 @@
+id: grp.products.sn-as-semidirect.proof-sign-and-centre
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof of parts 1 and 2 of the theorem on symmetric groups.**
+
+  *Idea.* An odd permutation of order $2$ generates a subgroup of order $2$ outside $A_n$. A normal subgroup of order $2$ would be central, and $S_n$ has trivial centre for $n \ge 3$.
+
+  *Part 1.* $A_n$ is the kernel of the sign, a normal subgroup of index $2$ for $n \ge 2$ ([[grp.permutations.alternating-group]]), so $|A_n| = n!/2$. Since $t$ is odd, $t \ne e$ and $t \notin A_n$; since $t^2 = e$, $\langle t \rangle = \lbrace e, t \rbrace$. So $A_n \cap \langle t \rangle = \lbrace e \rbrace$ and $|A_n| \cdot |\langle t \rangle| = n!$. By the finite criterion ([[grp.products.semidirect-finite-criterion]]), $S_n = A_n \rtimes \langle t \rangle$.
+
+  *Part 2.* Let $n \ge 3$ and let $H$ be a complement of $A_n$. Then $H \cong S_n / A_n$ has order $2$ ([[grp.products.semidirect-unique-factorisation]]); say $H = \lbrace e, u \rbrace$. If $H$ were normal, then for every $g$ the element $g u g^{-1}$ would lie in $H$ and not be $e$, so $g u g^{-1} = u$: $u$ would be a central element other than $e$. But $Z(S_n) = \lbrace e \rbrace$ for $n \ge 3$ ([[grp.permutations.centre-of-sn]]). So $H$ is not normal. For the last claim, let $c$ generate $C_2$. The element $(e, c)$ of $A_n \times C_2$ is central and is not the identity. An isomorphism carries the centre onto the centre, so a group isomorphic to $A_n \times C_2$ has a central element other than the identity, and $S_n$ has none. $\blacksquare$
+source:
+  path: lessons/groups/products/10-semidirect-families.md
+  first: 448
+  last: 459
+cited_uses:
+- atom: grp.permutations.alternating-group
+  citation: '[[grp.permutations.alternating-group]], [[grp.permutations.sign]], [[grp.products.semidirect-finite-criterion]],
+    [[grp.products.semidirect-unique-factorisation]], [[grp.permutations.centre-of-sn]].'
+- atom: grp.permutations.centre-of-sn
+  citation: '[[grp.permutations.alternating-group]], [[grp.permutations.sign]], [[grp.products.semidirect-finite-criterion]],
+    [[grp.products.semidirect-unique-factorisation]], [[grp.permutations.centre-of-sn]].'
+- atom: grp.permutations.sign
+  citation: '[[grp.permutations.alternating-group]], [[grp.permutations.sign]], [[grp.products.semidirect-finite-criterion]],
+    [[grp.products.semidirect-unique-factorisation]], [[grp.permutations.centre-of-sn]].'
+- atom: grp.products.semidirect-finite-criterion
+  citation: '[[grp.permutations.alternating-group]], [[grp.permutations.sign]], [[grp.products.semidirect-finite-criterion]],
+    [[grp.products.semidirect-unique-factorisation]], [[grp.permutations.centre-of-sn]].'
+- atom: grp.products.semidirect-unique-factorisation
+  citation: '[[grp.permutations.alternating-group]], [[grp.permutations.sign]], [[grp.products.semidirect-finite-criterion]],
+    [[grp.products.semidirect-unique-factorisation]], [[grp.permutations.centre-of-sn]].'
+legacy_target: grp.products.sn-as-semidirect
+references:
+- grp.permutations.alternating-group
+- grp.permutations.centre-of-sn
+- grp.permutations.sign
+- grp.products.semidirect-finite-criterion
+- grp.products.semidirect-unique-factorisation
+annotations:
+  uses_note:
+  - '[[grp.permutations.alternating-group]], [[grp.permutations.sign]], [[grp.products.semidirect-finite-criterion]],
+    [[grp.products.semidirect-unique-factorisation]], [[grp.permutations.centre-of-sn]].'
+  packaging:
+  - Part 1 direct; part 2 by contradiction.

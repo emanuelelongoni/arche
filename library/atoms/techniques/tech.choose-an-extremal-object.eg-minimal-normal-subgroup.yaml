@@ -1,0 +1,26 @@
+id: tech.choose-an-extremal-object.eg-minimal-normal-subgroup
+kind: example
+cluster: techniques
+status: draft
+body: |-
+  **A minimal normal subgroup of a solvable group.** *Serves* [[grp.solvable.minimal-normal-elementary-abelian]].
+
+  *Claim.* Let $G$ be a finite solvable group with $G \ne \lbrace e \rbrace$. Then $G$ has a minimal normal subgroup (a normal subgroup $N \ne \lbrace e \rbrace$ that contains no normal subgroup of $G$ other than $\lbrace e \rbrace$ and $N$), and every such $N$ is elementary abelian: abelian, with $x^p = e$ for all $x \in N$, for one prime $p$.
+
+  *Existence.* The normal subgroups of $G$ other than $\lbrace e \rbrace$ form a finite family containing $G$. One of least order is minimal, since a normal subgroup strictly inside it and not trivial would have smaller order.
+
+  *Abelian.* Let $N$ be minimal normal. Its derived subgroup $N'$ is characteristic in $N$, hence normal in $G$ ([[grp.homs.characteristic-in-normal]]). *Improvement step:* if $N' \ne \lbrace e \rbrace$, then $N'$ is a non-trivial normal subgroup of $G$ inside $N$, so $N' = N$ by minimality; but $N$ is solvable ([[grp.solvable.closure-properties]]) and not trivial, and a non-trivial group with $N' = N$ has a derived series ([[grp.solvable.derived-series]]) that never reaches $\lbrace e \rbrace$. So $N' = \lbrace e \rbrace$, and $N$ is abelian.
+
+  *Exponent $p$.* Let $p$ be a prime dividing $|N|$ and $N[p] = \lbrace x \in N : x^p = e \rbrace$. As $N$ is abelian, $N[p]$ is a subgroup; it is characteristic in $N$, because an automorphism keeps the equation $x^p = e$; and it is not trivial, by Cauchy's theorem for abelian groups ([[grp.abelian.cauchy-abelian]]). So it is a non-trivial normal subgroup of $G$ inside $N$, and minimality gives $N[p] = N$.
+
+  *Examples.* The normal subgroups of $S_4$ are $\lbrace e \rbrace$, $V$, $A_4$ and $S_4$, so $V$ is the only minimal normal subgroup, and it is elementary abelian with $p = 2$. The cyclic group $C_6$ has two minimal normal subgroups, of orders $2$ and $3$; only one has the least order, so "of least order" finds *a* minimal one, not every one. Solvability is used in the improvement step only. In $A_5$, which is simple, the only minimal normal subgroup is $A_5$ itself, and there $N' = N$: the step from $N' \ne \lbrace e \rbrace$ to a contradiction fails.
+source:
+  path: lessons/techniques/choose-an-extremal-object.md
+  first: 133
+  last: 145
+references:
+- grp.abelian.cauchy-abelian
+- grp.homs.characteristic-in-normal
+- grp.solvable.closure-properties
+- grp.solvable.derived-series
+- grp.solvable.minimal-normal-elementary-abelian

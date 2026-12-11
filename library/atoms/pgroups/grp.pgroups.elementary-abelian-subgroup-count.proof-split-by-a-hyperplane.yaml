@@ -1,0 +1,45 @@
+id: grp.pgroups.elementary-abelian-subgroup-count.proof-split-by-a-hyperplane
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof C of the congruence: split by a hyperplane.**
+
+  *Idea.* Fix a hyperplane $P$. The $k$-dimensional subspaces not inside $P$ come in batches of $p^{n-k}$, one batch for each $(k-1)$-dimensional subspace of $P$. So modulo $p$ only the subspaces inside $P$ count, and induction ends at $1$.
+
+  Let $N(n, k)$ be the number of $k$-dimensional subspaces of $\mathbb{F}_p^n$; then $N(n, 0) = N(n, n) = 1$. Let $1 \le k \le n - 1$ and let $P = \lbrace v : v_n = 0 \rbrace$, a copy of $\mathbb{F}_p^{n-1}$. The subspaces of dimension $k$ inside $P$ number $N(n - 1, k)$.
+
+  Let $W$ have dimension $k$ and $W \not\subseteq P$. The map $W \to \mathbb{F}_p$, $v \mapsto v_n$, is linear and not zero, so it is onto; by the first isomorphism theorem ([[grp.homs.first-isomorphism]]) its kernel $W \cap P$ has $p^{k-1}$ elements, so dimension $k - 1$. Now fix a subspace $U \subseteq P$ of dimension $k - 1$ and count the subspaces $W \not\subseteq P$ with $W \cap P = U$ by counting pairs $(W, v)$ with $v \in W$, $v \notin P$.
+
+  - Each $v \notin P$ lies in exactly one such $W$, namely $U + \langle v \rangle$. Indeed, $\langle v \rangle$ meets $P$ only in $0$ (a multiple $av$ with $a \ne 0$ has last coordinate $a v_n \ne 0$), so $U + \langle v \rangle$ has $p^{k-1} \cdot p = p^k$ elements and dimension $k$; it is not inside $P$, so its intersection with $P$ has dimension $k - 1$ and contains $U$, hence equals $U$. And any $W$ of the kind counted that contains $v$ contains $U + \langle v \rangle$, which has as many elements as $W$, so equals it.
+  - Each such $W$ contains $|W| - |W \cap P| = p^k - p^{k-1}$ vectors outside $P$.
+
+  There are $p^n - p^{n-1}$ vectors outside $P$, so the number of such $W$ is
+
+  $$\frac{p^n - p^{n-1}}{p^k - p^{k-1}} = p^{n-k} .$$
+
+  Summing over the $N(n-1, k-1)$ choices of $U$,
+
+  $$N(n, k) = N(n-1, k) + p^{n-k} N(n-1, k-1) .$$
+
+  Since $n - k \ge 1$, this gives $N(n, k) \equiv N(n-1, k) \pmod p$. Repeating, by induction on $n - k$,
+
+  $$N(n, k) \equiv N(n-1, k) \equiv \cdots \equiv N(k, k) = 1 \pmod p . \qquad \blacksquare$$
+source:
+  path: lessons/groups/pgroups/06-elementary-abelian.md
+  first: 341
+  last: 369
+cited_uses:
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.pgroups.elementary-abelian]], [[grp.homs.first-isomorphism]].'
+- atom: grp.pgroups.elementary-abelian
+  citation: '[[grp.pgroups.elementary-abelian]], [[grp.homs.first-isomorphism]].'
+legacy_target: grp.pgroups.elementary-abelian-subgroup-count
+references:
+- grp.homs.first-isomorphism
+- grp.pgroups.elementary-abelian
+annotations:
+  uses_note:
+  - '[[grp.pgroups.elementary-abelian]], [[grp.homs.first-isomorphism]].'
+  packaging:
+  - A count in two ways gives a recursion; then induction on $n - k$.

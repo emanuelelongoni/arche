@@ -1,0 +1,38 @@
+id: x.grp.zoo.symmetric-group-s3.07.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** Label the corners $w_0, \ldots, w_5$ anticlockwise and let $r$ be the rotation by a sixth of a turn. Let $H$ consist of $\mathrm{id}, r^2, r^4$ and the three reflections whose mirrors pass through opposite corners; let $K$ consist of $\mathrm{id}, r^2, r^4$ and the three reflections whose mirrors pass through the midpoints of opposite sides. Then $HK = D_6$, and $Z(D_6) = \lbrace \mathrm{id}, r^3 \rbrace$, of order $2$.
+
+  *$H$ and $K$ are subgroups isomorphic to $S_3$.* $H$ is the set of symmetries carrying the triangle $\lbrace w_0, w_2, w_4 \rbrace$ to itself: a rotation does so exactly when it is by a multiple of a third of a turn; a reflection in a line through two opposite corners fixes one corner of that triangle and swaps the other two, while a reflection in a line through midpoints of opposite sides swaps $w_0$ with an odd-numbered corner. So $H$ is a stabiliser, hence a subgroup, and restricting to the triangle gives an isomorphism $H \cong S_3$, as in the proof of [[grp.zoo.s3-times-c2]]. For $K$: the composite of $r^3$ with a reflection through opposite corners is a reflection through midpoints of sides (it is a reflection, since $r^3 = -\mathrm{id}$ has determinant $1$, and it moves every corner), so $K = \lbrace g \delta(g) : g \in H \rbrace$, where $\delta(g)$ is $\mathrm{id}$ when $g$ is a rotation ($\det g = 1$) and $r^3$ when $g$ is a reflection ($\det g = -1$). The determinant is a homomorphism to $\lbrace \pm 1 \rbrace$, and $1 \mapsto \mathrm{id}$, $-1 \mapsto r^3$ is an isomorphism $\lbrace \pm 1 \rbrace \to \lbrace \mathrm{id}, r^3 \rbrace$ because $(r^3)^2 = \mathrm{id}$; so $\delta$, their composite, is a homomorphism from $H$ to $\lbrace \mathrm{id}, r^3 \rbrace$. Since $r^3$ is central, $(gh)\delta(gh) = g h \delta(g) \delta(h) = g\delta(g) \cdot h\delta(h)$, so $g \mapsto g\delta(g)$ is a homomorphism. It is injective: $g\delta(g) = \mathrm{id}$ forces $g = \delta(g)^{-1} \in \lbrace \mathrm{id}, r^3 \rbrace \cap H$, and $r^3 \notin H$ because it sends $w_0$ to $w_3$, so $g = \mathrm{id}$. So $K$ is a subgroup isomorphic to $S_3$. Both have trivial centre by [[grp.zoo.s3-classes-and-centre]].
+
+  *$HK = D_6$.* $H \cap K = \lbrace \mathrm{id}, r^2, r^4 \rbrace$, so $|HK| = 6 \cdot 6 / 3 = 12$ by [[grp.cosets.product-formula]].
+
+  *The centre.* $r^3$ is the half turn $x \mapsto -x$, which commutes with every linear map, so $r^3 \in Z(D_6)$. By [[grp.zoo.s3-times-c2]], $D_6 \cong S_3 \times C_2$, whose centre has order $2$. So $Z(D_6) = \lbrace \mathrm{id}, r^3 \rbrace$.
+
+  So a group can be the product of two subgroups with trivial centre and still have a non-trivial centre: here $r^3 = gk$ with $g \in H$ a reflection through corners and $k = g r^3 \in K$.
+source:
+  path: lessons/groups/zoo/03-symmetric-group-s3.md
+  first: 619
+  last: 640
+solves: x.grp.zoo.symmetric-group-s3.07
+techniques:
+- atom: tech.realise-inside-a-concrete-group
+  citation: '[[tech.realise-inside-a-concrete-group]]: the subgroups are found as symmetries of figures
+    inside the hexagon, where membership is a geometric check.'
+references:
+- grp.cosets.product-formula
+- grp.zoo.dn
+- grp.zoo.false-centreless-factor-gives-centreless-product
+- grp.zoo.s3-classes-and-centre
+- grp.zoo.s3-times-c2
+- tech.realise-inside-a-concrete-group
+annotations:
+  technique_note:
+  - '[[tech.realise-inside-a-concrete-group]]: the subgroups are found as symmetries of figures inside
+    the hexagon, where membership is a geometric check.'
+  related_uses:
+  - '[[grp.zoo.false-centreless-factor-gives-centreless-product]], which gives the same pair in the coordinates
+    of $S_3 \times C_2$; the identification of the hexagon group with $S_3 \times C_2$ in [[grp.zoo.s3-times-c2]];
+    and [[grp.zoo.dn]], where the subgroups of $D_n$ of index $2$ are listed.'

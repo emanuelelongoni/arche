@@ -1,0 +1,62 @@
+id: tech.narrow-the-sylow-count
+kind: technique
+cluster: techniques
+status: draft
+body: List the divisors of the index of a Sylow p-subgroup that are congruent to 1 modulo p; these are
+  the only possible values of n_p.
+source:
+  path: lessons/techniques/registry.yaml
+details:
+  id: tech.narrow-the-sylow-count
+  name: Narrow down the number of Sylow subgroups
+  move: List the divisors of the index of a Sylow p-subgroup that are congruent to 1 modulo p; these are
+    the only possible values of n_p.
+  cue: A group of given order, and a question about its normal subgroups, its simplicity or its structure.
+  instances:
+  - grp.sylow.counting
+  - grp.sylow.order-pq
+  - grp.sylow.order-p2q
+  - grp.sylow.no-simple-below-60
+  - grp.classification.order-12
+  - grp.classification.order-30
+  near:
+  - tech.count-elements-until-no-room
+  - tech.compare-the-order-with-n-factorial
+  - tech.show-normal-by-uniqueness
+  - tech.act-by-conjugation-on-subgroups
+  - tech.use-the-smallest-prime-divisor
+references: []
+relations:
+- relation: catalogue-instance
+  target: grp.classification.order-12
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.classification.order-30
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.sylow.counting
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.sylow.no-simple-below-60
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.sylow.order-p2q
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.sylow.order-pq
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: confusable-with
+  target: tech.act-by-conjugation-on-subgroups
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.compare-the-order-with-n-factorial
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.count-elements-until-no-room
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.show-normal-by-uniqueness
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.use-the-smallest-prime-divisor
+  reason: The technique catalogue identifies these moves as easily confused.

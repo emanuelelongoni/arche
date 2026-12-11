@@ -1,0 +1,31 @@
+id: grp.linear.order-of-sl.proof-index-of-the-kernel
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof A of the order of $SL_n(\mathbb{F}_q)$: the index of a kernel.**
+
+  *Idea.* $SL_n(\mathbb{F}_q)$ is the kernel of a homomorphism onto a group of order $q - 1$.
+
+  By [[grp.linear.sl-normal-in-gl]], the determinant is a homomorphism from $GL_n(\mathbb{F}_q)$ onto $\mathbb{F}_q^\ast$ with kernel $SL_n(\mathbb{F}_q)$, and $GL_n(\mathbb{F}_q)/SL_n(\mathbb{F}_q) \cong \mathbb{F}_q^\ast$; so $[GL_n(\mathbb{F}_q) : SL_n(\mathbb{F}_q)] = q - 1$. By Lagrange's theorem ([[grp.cosets.lagrange]]), $|GL_n(\mathbb{F}_q)| = (q - 1)\,|SL_n(\mathbb{F}_q)|$. Dividing the second form of [[grp.linear.order-of-gl]] by $q - 1$, which is its factor with $i = 1$, gives the formula. $\blacksquare$
+source:
+  path: lessons/groups/linear/02-order-of-gl.md
+  first: 241
+  last: 250
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.linear.sl-normal-in-gl]], [[grp.cosets.lagrange]], [[grp.linear.order-of-gl]].'
+- atom: grp.linear.order-of-gl
+  citation: '[[grp.linear.sl-normal-in-gl]], [[grp.cosets.lagrange]], [[grp.linear.order-of-gl]].'
+- atom: grp.linear.sl-normal-in-gl
+  citation: '[[grp.linear.sl-normal-in-gl]], [[grp.cosets.lagrange]], [[grp.linear.order-of-gl]].'
+legacy_target: grp.linear.order-of-sl
+references:
+- grp.cosets.lagrange
+- grp.linear.order-of-gl
+- grp.linear.sl-normal-in-gl
+annotations:
+  uses_note:
+  - '[[grp.linear.sl-normal-in-gl]], [[grp.cosets.lagrange]], [[grp.linear.order-of-gl]].'
+  packaging:
+  - Direct.

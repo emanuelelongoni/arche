@@ -1,0 +1,34 @@
+id: x.grp.products.goursat.13.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** (a) Writing $C_4 = \mathbb{Z}/4$: $\lbrace (x, y) : x \equiv y \pmod 2 \rbrace$, of order $8$; the diagonal $\lbrace (x, x) \rbrace$, of order $4$. None of order $2$. (b) $\lbrace (x, y) \in Q_8 \times Q_8 : y = \pm x \rbrace$.
+
+  (a) Reduction modulo $2$ is a surjection $\mathbb{Z}/4 \to \mathbb{Z}/2$ with kernel $\lbrace 0, 2 \rbrace$. Its fibre product with itself is the first set; by [[grp.products.fibre-product]] it is subdirect, of order $16/2 = 8$. The diagonal is the fibre product of the identity map with itself (or the graph of the identity), subdirect of order $4$. A subdirect product $L$ has $A = \mathbb{Z}/4$, so $|L| = |A| \cdot |B_0| \ge 4$ by part 4 of [[grp.products.goursat]]; there is none of order $2$.
+
+  (b) The centre of $Q_8$ is $Z = \lbrace \pm 1 \rbrace$ and $Q_8/Z$ has order $4$ ([[grp.zoo.q8]]). The fibre product of the quotient map $Q_8 \to Q_8/Z$ with itself is the set of $(x, y)$ with $xZ = yZ$, that is $y = \pm x$. It is subdirect of order $64/4 = 16$.
+source:
+  path: lessons/groups/products/05-goursat.md
+  first: 791
+  last: 809
+solves: x.grp.products.goursat.13
+techniques:
+- atom: tech.project-onto-a-factor
+  citation: '[[tech.project-onto-a-factor]]: the bound $|L| \ge 4$ in (a) comes from the projection onto
+    the first factor.'
+references:
+- grp.products.central-product
+- grp.products.eg-congruent-pairs-of-integers
+- grp.products.eg-equal-sign-pairs
+- grp.products.fibre-product
+- grp.products.goursat
+- grp.zoo.q8
+- tech.project-onto-a-factor
+annotations:
+  technique_note:
+  - '[[tech.project-onto-a-factor]]: the bound $|L| \ge 4$ in (a) comes from the projection onto the first
+    factor.'
+  related_uses:
+  - '[[grp.products.eg-congruent-pairs-of-integers]]; [[grp.products.eg-equal-sign-pairs]]; [[grp.products.central-product]],
+    which is built from the same kind of identification of central elements.'

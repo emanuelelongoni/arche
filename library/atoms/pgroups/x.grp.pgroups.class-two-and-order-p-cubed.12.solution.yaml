@@ -1,0 +1,36 @@
+id: x.grp.pgroups.class-two-and-order-p-cubed.12.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) False.
+
+  (a) This is part 2 of [[grp.pgroups.central-quotient-of-order-p-squared]].
+
+  (b) and (c). Let $D = D_4 \times D_4$ and $N = \lbrace (e, e), (r^2, r^2) \rbrace$. The element $(r^2, r^2)$ is central, so $N$ is a normal subgroup; put $G = D/N$, of order $32$.
+
+  *Derived subgroup.* Commutators in $D$ are computed coordinatewise, $[(a, b), (c, d)] = ([a, c], [b, d])$, and each coordinate can be $e$ or $r^2$ independently, as $([r, s], e) = (r^2, e)$; so $D' = Z(D_4) \times Z(D_4)$, of order $4$. The image of $D'$ under the quotient map is $G'$ ([[grp.solvable.derived-subgroup-functorial]]), and $D'$ contains $N$, so $|G'| = 4/2 = 2$.
+
+  *Centre.* $(a, b)N$ is central in $G$ exactly when $([a, c], [b, d]) \in N$ for all $c, d \in D_4$. Taking $d = e$ forces $([a, c], e) \in N$, so $[a, c] = e$ for every $c$ and $a \in Z(D_4)$; likewise $b \in Z(D_4)$. Conversely such $(a, b)$ is central. So $Z(G) = (Z(D_4) \times Z(D_4))/N$ has order $2$.
+
+  So $|G'| = |Z(G)| = 2$ while $[G : Z(G)] = 16$ and $|G| = 32$.
+source:
+  path: lessons/groups/pgroups/09-class-two-and-order-p-cubed.md
+  first: 689
+  last: 716
+solves: x.grp.pgroups.class-two-and-order-p-cubed.12
+techniques: []
+references:
+- grp.pgroups.central-product
+- grp.pgroups.central-quotient-of-order-p-squared
+- grp.pgroups.extraspecial-group
+- grp.pgroups.false-abelian-subgroup-of-index-p
+- grp.solvable.derived-subgroup-functorial
+annotations:
+  technique_note:
+  - None from the registry. The solution builds a quotient of a direct product and computes its centre
+    and derived subgroup coordinatewise.
+  related_uses:
+  - '$G$ is the central product $D_4 \circ D_4$ of [[grp.pgroups.central-product]], an extraspecial group
+    ([[grp.pgroups.extraspecial-group]]); it is also the witness of [[grp.pgroups.false-abelian-subgroup-of-index-p]].
+    Exercise 16 shows that $[G : Z(G)]$ is always an even power of $p$ when $|G''| = p$.'

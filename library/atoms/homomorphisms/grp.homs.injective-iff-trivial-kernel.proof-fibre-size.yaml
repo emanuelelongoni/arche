@@ -1,0 +1,25 @@
+id: grp.homs.injective-iff-trivial-kernel.proof-fibre-size
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof B: all fibres have the size of the kernel.**
+
+  *Idea.* A map is injective exactly when every non-empty fibre has one element, and every non-empty fibre of a homomorphism has as many elements as the kernel.
+
+  By [[grp.homs.fibres-of-homomorphism]], every non-empty fibre of $f$ is a coset $aN$ of $N = \ker f$ and is in bijection with $N$. The kernel itself is the fibre over $e$, which is non-empty. So all non-empty fibres have exactly one element if and only if $N$ has exactly one element, that is, if and only if $N = \lbrace e \rbrace$. A map is injective if and only if each of its non-empty fibres has exactly one element. $\blacksquare$
+source:
+  path: lessons/groups/homomorphisms/01-homomorphisms.md
+  first: 248
+  last: 259
+cited_uses:
+- atom: grp.homs.fibres-of-homomorphism
+  citation: '[[grp.homs.fibres-of-homomorphism]].'
+legacy_target: grp.homs.injective-iff-trivial-kernel
+references:
+- grp.homs.fibres-of-homomorphism
+annotations:
+  uses_note:
+  - '[[grp.homs.fibres-of-homomorphism]].'
+  packaging:
+  - Direct; a count of fibres, valid for infinite groups because it compares sizes through bijections.

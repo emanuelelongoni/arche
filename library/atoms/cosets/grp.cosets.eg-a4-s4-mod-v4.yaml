@@ -1,0 +1,20 @@
+id: grp.cosets.eg-a4-s4-mod-v4
+kind: example
+cluster: cosets
+status: draft
+body: |-
+  **Example ($A_4$ and $S_4$ modulo $V_4$).** Let $V = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$, normal in $S_4$ as a union of conjugacy classes (condition 5 of [[grp.cosets.normal-subgroup]]) and hence normal in $A_4$.
+
+  *$A_4/V$* has order $12/4 = 3$, so it is cyclic of order $3$ ([[grp.cosets.prime-order-cyclic]]): its cosets are $V$, $(1\,2\,3)V$ and $(1\,3\,2)V$.
+
+  *$S_4/V$* has order $24/4 = 6$, and it is not abelian. Indeed $(1\,2)(1\,2\,3) = (2\,3)$ and $(1\,2\,3)(1\,2) = (1\,3)$, and $(1\,3)^{-1}(2\,3) = (1\,3)(2\,3) = (1\,3\,2)$ is not in $V$, so the cosets $(1\,2)V$ and $(1\,2\,3)V$ do not commute (part 2 of [[grp.cosets.quotient-inherits]]). A non-abelian group of order $6$ is isomorphic to $S_3$ ([[grp.classification.order-up-to-7]]); [[grp.zoo.s4-quotient-by-v4]] gives an isomorphism.
+source:
+  path: lessons/groups/cosets/11-quotient-group.md
+  first: 420
+  last: 426
+references:
+- grp.classification.order-up-to-7
+- grp.cosets.normal-subgroup
+- grp.cosets.prime-order-cyclic
+- grp.cosets.quotient-inherits
+- grp.zoo.s4-quotient-by-v4

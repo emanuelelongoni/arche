@@ -1,0 +1,23 @@
+id: grp.cosets.quotient-group
+kind: statement
+cluster: cosets
+status: draft
+body: |-
+  **Theorem and definition (the quotient group).** Let $N \trianglelefteq G$.
+
+  1. The rule $(aN)(bN) = abN$ is an operation on $G/N$, and for all $a, b \in G$ it agrees with the product of the two cosets as subsets: $(aN)(bN) = \lbrace xy : x \in aN,\ y \in bN \rbrace = abN$.
+  2. With this operation $G/N$ is a group, the **quotient group** of $G$ by $N$ ("$G$ modulo $N$"). Its identity is $N = eN$, the inverse of $aN$ is $a^{-1}N$, and $(aN)^k = a^k N$ for every integer $k$.
+  3. Its order is $|G/N| = [G:N]$, finite or not. If $G$ is finite, $|G/N| = |G| / |N|$.
+  4. *Working in $G/N$.* $aN = bN$ if and only if $a^{-1} b \in N$, if and only if $b = an$ for some $n \in N$. In particular $aN$ is the identity of $G/N$ exactly when $a \in N$.
+
+  In additive notation the operation is $(a + N) + (b + N) = (a + b) + N$, the identity is $0 + N = N$ and the inverse of $a + N$ is $-a + N$.
+source:
+  path: lessons/groups/cosets/11-quotient-group.md
+  first: 175
+  last: 184
+references: []
+relations:
+- relation: generalises
+  target: grp.foundations.eg-residues-under-addition
+  reason: 'The group of residues mod n is the quotient group Z/nZ: the same classes a + nZ with the same
+    addition (part 1 of the theorem on quotients of cyclic groups).'

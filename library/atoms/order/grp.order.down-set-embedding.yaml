@@ -1,0 +1,24 @@
+id: grp.order.down-set-embedding
+kind: statement
+cluster: order
+status: draft
+body: '**Theorem (every poset is a family of sets).** Let $P$ be a poset. The map $P \to \mathcal{P}(P)$,
+  $x \mapsto {\downarrow} x$, sending each element to its principal down-set ([[grp.order.interval-and-down-set]]),
+  is an order embedding. Hence $P$ is isomorphic to the family $\lbrace {\downarrow} x : x \in P \rbrace$
+  of subsets of $P$, ordered by inclusion.'
+source:
+  path: lessons/groups/order/05-order-isomorphism.md
+  first: 241
+  last: 243
+references:
+- grp.order.interval-and-down-set
+relations:
+- relation: uses
+  target: grp.order.interval-and-down-set
+  reason: The embedding sends each element to its principal down-set, defined here, and Proof B of the
+    statement on preorders already uses the same map.
+- relation: same-idea-as
+  target: grp.permutations.cayley
+  reason: Cayley's theorem realises every group as a group of permutations by letting it act on itself;
+    the down-set embedding realises every poset as a family of sets ordered by inclusion by sending each
+    element to the set of elements below it.

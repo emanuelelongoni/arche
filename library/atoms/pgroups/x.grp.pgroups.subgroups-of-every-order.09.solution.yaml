@@ -1,0 +1,31 @@
+id: x.grp.pgroups.subgroups-of-every-order.09.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  Fix $i < n$ and write $\overline{G} = G/N_i$, a group of order $p^{n-i}$, and $\overline{M} = N_{i+1}/N_i$, a subgroup of $\overline{G}$ of order $p$. It is normal in $\overline{G}$: for $g \in G$ and $x \in N_{i+1}$, $(g N_i)(x N_i)(g N_i)^{-1} = g x g^{-1} N_i$, and $g x g^{-1} \in N_{i+1}$ because $N_{i+1}$ is normal in $G$.
+
+  So $\overline{G}$ acts on the set $\overline{M}$ by conjugation, $\bar g \cdot \bar x = \bar g \bar x \bar g^{-1}$. The group $\overline{G}$ has order a power of $p$, so the number of points of $\overline{M}$ fixed by every element is congruent to $|\overline{M}| = p$, hence to $0$, modulo $p$ ([[grp.actions.fixed-point-congruence]]). The identity of $\overline{M}$ is fixed, so there is at least one fixed point, hence at least $p$, hence all $p$ points are fixed. A point $\bar x$ fixed by every $\bar g$ commutes with every $\bar g$. So $\overline{M}$ lies in the centre of $\overline{G}$. $\blacksquare$
+
+  The hypothesis that each step has index $p$ is needed: in $D_4$ the chain $\lbrace e \rbrace < \langle r \rangle < D_4$ consists of normal subgroups, but $\langle r \rangle$ is not central.
+source:
+  path: lessons/groups/pgroups/04-subgroups-of-every-order.md
+  first: 547
+  last: 564
+solves: x.grp.pgroups.subgroups-of-every-order.09
+techniques:
+- atom: tech.count-fixed-points-mod-p
+  citation: '[[tech.count-fixed-points-mod-p]].'
+references:
+- grp.actions.fixed-point-congruence
+- grp.nilpotent.central-series
+- grp.pgroups.normal-meets-centre.proof-union-of-classes
+- grp.pgroups.normal-of-order-p-central
+- tech.count-fixed-points-mod-p
+annotations:
+  technique_note:
+  - '[[tech.count-fixed-points-mod-p]].'
+  related_uses:
+  - This is the proof of [[grp.pgroups.normal-of-order-p-central]] applied in $G/N_i$, and the argument
+    that a normal subgroup meets the centre, [[grp.pgroups.normal-meets-centre.proof-union-of-classes]],
+    counts in the same way. The conclusion is that every such chain is a central series ([[grp.nilpotent.central-series]]).

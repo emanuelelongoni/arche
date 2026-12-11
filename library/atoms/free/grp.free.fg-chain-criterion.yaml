@@ -1,0 +1,24 @@
+id: grp.free.fg-chain-criterion
+kind: statement
+cluster: free
+status: draft
+body: |-
+  **Theorem (the chain criterion, and maximal subgroups).** A *chain* of subgroups is a set of subgroups any two of which are comparable under inclusion. For a group $G$ the following are equivalent.
+
+  1. $G$ is finitely generated.
+  2. For every non-empty chain of subgroups of $G$, each different from $G$, the union of the chain is different from $G$.
+
+  Consequently, in a finitely generated group $G$ every subgroup $K \ne G$ lies in a maximal subgroup (a subgroup $M \ne G$ such that the only subgroups between $M$ and $G$ are $M$ and $G$); in particular a non-trivial finitely generated group has a maximal subgroup.
+
+  The union of a non-empty chain of subgroups is always a subgroup; the content of statement 2 is that it is not all of $G$.
+source:
+  path: lessons/groups/free/02-finitely-generated-groups.md
+  first: 154
+  last: 163
+references: []
+relations:
+- relation: specialises
+  target: grp.order.inductive-properties-of-subgroups
+  reason: The existence of a maximal subgroup over a given proper subgroup K is the case of the property
+    'contains K and is not G', which passes to unions of non-empty chains exactly because G is finitely
+    generated.

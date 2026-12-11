@@ -1,0 +1,15 @@
+id: grp.actions.false-non-normal-index-n-gives-all-of-sn.witness
+kind: witness
+cluster: actions
+status: draft
+body: |-
+  In $D_4$, with $r$ a rotation of order $4$ and $s$ a reflection, let $H = \lbrace e, s \rbrace$, of index $4$. Then $rHr^{-1} = \lbrace e, r^2s \rbrace \ne H$, so $H$ is not normal, and the core of $H$ is $\lbrace e \rbrace$. So $G/N$ is $D_4$ itself, of order $8$, not $S_4$, of order $24$.
+
+  *Where the argument fails.* Part 2 of [[grp.actions.n-factorial]] gives a transitive subgroup of $S_n$ and nothing more. In $S_3$ the only subgroups whose order is a multiple of $3$ are $A_3$ and $S_3$, which is why $n = 3$ leaves no room. In $S_4$ there are subgroups of orders $4$, $8$, $12$ and $24$ that are transitive, and each order occurs as $[G : N]$ (Exercise 10).
+source:
+  path: lessons/groups/actions/05-n-factorial.md
+  first: 378
+  last: 386
+refutes: grp.actions.false-non-normal-index-n-gives-all-of-sn
+references:
+- grp.actions.n-factorial

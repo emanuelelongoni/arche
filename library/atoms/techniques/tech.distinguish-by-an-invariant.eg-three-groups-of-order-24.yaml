@@ -1,0 +1,28 @@
+id: tech.distinguish-by-an-invariant.eg-three-groups-of-order-24
+kind: example
+cluster: techniques
+status: draft
+body: |-
+  **Three groups of order $24$ whose pieces agree.** *Serves* [[grp.zoo.sl2-f3]].
+
+  Compare $S_4$, $SL_2(\mathbb{F}_3)$ and $A_4 \times C_2$. *No two are isomorphic.*
+
+  *First invariant: the centre.* The centre of $S_4$ is trivial (Exercise 3). The centre of $SL_2(\mathbb{F}_3)$ is $\lbrace I, -I \rbrace$: the scalar matrices of determinant $1$ (part 2 of [[grp.linear.centre-of-gl]]), and $\lambda^2 = 1$ in $\mathbb{F}_3$ only for $\lambda = \pm 1$. The centre of $A_4 \times C_2$ is $Z(A_4) \times C_2$ ([[grp.products.centre-of-product]]), of order $2$, since $Z(A_4)$ is trivial ([[grp.zoo.a4]]). So $S_4$ is isomorphic to neither of the others.
+
+  *Second invariant: the quotient by the centre.* It is a natural next step, and it fails: $SL_2(\mathbb{F}_3)/\lbrace \pm I \rbrace \cong A_4$ ([[grp.zoo.eg-a4-as-psl2-f3]]) and $(A_4 \times C_2)/(\lbrace e \rbrace \times C_2) \cong A_4$. The centres agree and the quotients by them agree. The two groups are built from the same pieces, and the involution count distinguishes them.
+
+  *Third invariant: the number of involutions.* In $A_4 \times C_2$, a pair $(g, c)$ has $(g, c)^2 = e$ exactly when $g^2 = e$ and $c^2 = e$. In $A_4$ there are $4$ such $g$ (the identity and the three products of two disjoint transpositions), and in $C_2$ there are $2$ such $c$; that makes $8$ pairs, and $7$ involutions. In $SL_2(\mathbb{F}_3)$, let $g^2 = I$. The polynomial $t^2 - 1 = (t - 1)(t + 1)$ has distinct roots in $\mathbb{F}_3$, because $1 \ne -1$ there, so $g$ is diagonalisable with eigenvalues $\pm 1$, whose product is $\det g = 1$; hence $g = \pm I$. So $SL_2(\mathbb{F}_3)$ has exactly $1$ involution.
+
+  Since $1 \ne 7$, the last two groups are not isomorphic. The abelianisations would also have done it: they have orders $2$, $3$ and $6$ for $S_4$, $SL_2(\mathbb{F}_3)$ and $A_4 \times C_2$.
+
+  The full order statistics, for reference: $S_4$ has $1$, $9$, $8$, $6$ elements of orders $1$, $2$, $3$, $4$; $SL_2(\mathbb{F}_3)$ has $1$, $1$, $8$, $6$, $8$ of orders $1$, $2$, $3$, $4$, $6$; $A_4 \times C_2$ has $1$, $7$, $8$, $8$ of orders $1$, $2$, $3$, $6$.
+source:
+  path: lessons/techniques/distinguish-by-an-invariant.md
+  first: 180
+  last: 194
+references:
+- grp.linear.centre-of-gl
+- grp.products.centre-of-product
+- grp.zoo.a4
+- grp.zoo.eg-a4-as-psl2-f3
+- grp.zoo.sl2-f3

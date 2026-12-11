@@ -1,0 +1,30 @@
+id: x.grp.series.groups-with-operators.04.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  (a) By part 2 of [[grp.series.special-cases-of-operators]], the normal $G$-subgroups of $N$ are the normal subgroups of $G$ contained in $N$. So "$N \ne 1$ and its only normal $G$-subgroups are $1$ and $N$" says word for word that $N$ is a minimal normal subgroup.
+
+  (b) The action of $g$ on $H/K$ is the restriction of conjugation by $gK$ in $G/K$, since $gK \cdot hK \cdot (gK)^{-1} = g h g^{-1} K$. So a subgroup of $H/K$ is a $G$-subgroup exactly when it is normalised by every element of $G/K$, that is when it is normal in $G/K$; and such a subgroup is normal in $H/K$. Hence $H/K$ is $G$-simple exactly when $H/K \ne 1$ and its only subgroups normal in $G/K$ are $1$ and $H/K$, which is the definition of a minimal normal subgroup of $G/K$. By the correspondence theorem ([[grp.homs.correspondence]]) the same condition says that no normal subgroup of $G$ lies strictly between $K$ and $H$: $H/K$ is a chief factor of $G$, as defined in part 2 of [[grp.series.special-cases-of-operators]].
+source:
+  path: lessons/groups/series/07-groups-with-operators.md
+  first: 536
+  last: 554
+solves: x.grp.series.groups-with-operators.04
+techniques:
+- atom: tech.lift-from-a-quotient
+  citation: '[[tech.lift-from-a-quotient]] (part (b): normal subgroups of $G/K$ inside $H/K$ are the images
+    of normal subgroups of $G$ between $K$ and $H$).'
+references:
+- grp.homs.correspondence
+- grp.series.chief-series
+- grp.series.minimal-normal-subgroup
+- grp.series.special-cases-of-operators
+- tech.lift-from-a-quotient
+annotations:
+  technique_note:
+  - '[[tech.lift-from-a-quotient]] (part (b): normal subgroups of $G/K$ inside $H/K$ are the images of
+    normal subgroups of $G$ between $K$ and $H$).'
+  related_uses:
+  - Chief factors are minimal normal subgroups of quotients in [[grp.series.chief-series]]; minimal normal
+    subgroups are studied in [[grp.series.minimal-normal-subgroup]].

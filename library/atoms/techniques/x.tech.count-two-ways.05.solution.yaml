@@ -1,0 +1,46 @@
+id: x.tech.count-two-ways.05.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* The number $40$ can be found by successive choices, normalised as in Exercise 1: write the three-cycle that contains $1$ starting at $1$, and nothing is counted twice. The centraliser is the part that calls for more. Its elements are the $\sigma$ with $\sigma \pi \sigma^{-1} = \pi$, so they form one batch when all of $S_6$ is sorted by the conjugate of $\pi$ that each element gives; the number of batches is the number just found, and all batches have the same size. So count $S_6$ directly, and again sorted by conjugates.
+
+  **Answer.** $40$; the centraliser has order $18$.
+
+  *The number $40$.* A permutation of type $(3, 3)$ has a three-cycle containing $1$, which can be written in exactly one way as $(1\,b\,c)$: $5$ choices for $b$ and then $4$ for $c$, so $20$ three-cycles. The other three points, say $d < e < f$, then form one of exactly two three-cycles, $(d\,e\,f)$ or $(d\,f\,e)$. Different choices give different permutations, by the uniqueness of the cycle decomposition ([[grp.permutations.cycle-decomposition]]), and every permutation of the type arises. So there are $20 \times 2 = 40$.
+
+  *The centraliser.* Put $\pi = (1\,2\,3)(4\,5\,6)$. Sort the $720$ elements $\sigma$ of $S_6$ by the conjugate $\sigma \pi \sigma^{-1}$ that each gives. Two permutations are conjugate in $S_6$ exactly when they have the same cycle type ([[grp.permutations.conjugacy-is-cycle-type]]), so the conjugates of $\pi$ are exactly the $40$ permutations of type $(3, 3)$, and each of them is $\sigma \pi \sigma^{-1}$ for at least one $\sigma$. Fix one of them, $\tau = \sigma_0 \pi \sigma_0^{-1}$. Then $\sigma \pi \sigma^{-1} = \tau$ holds exactly when $\sigma_0^{-1} \sigma \pi \sigma^{-1} \sigma_0 = \pi$, that is, when $\sigma_0^{-1}\sigma \in C_{S_6}(\pi)$, that is, when $\sigma \in \sigma_0 C_{S_6}(\pi)$. So the elements giving $\tau$ form a left coset of $C_{S_6}(\pi)$, with $|C_{S_6}(\pi)|$ elements, as in [[tech.count-two-ways.eg-orbit-stabiliser]] for the action of $S_6$ on itself by conjugation. Counting $S_6$ in the two ways,
+
+  $$720 = 40 \cdot |C_{S_6}(\pi)|, \qquad |C_{S_6}(\pi)| = 18.$$
+
+  *An independent check, which also gives generators.* Let $S$ be the set of sequences $(a, b, c, d, e, f)$ listing the six points in some order, and let each sequence give the permutation $(a\,b\,c)(d\,e\,f)$. Since $\sigma (a\,b\,c) \sigma^{-1} = (\sigma(a)\,\sigma(b)\,\sigma(c))$, the sequence $(\sigma(1), \dots, \sigma(6))$ gives $\sigma \pi \sigma^{-1}$, and every sequence is of this form for exactly one $\sigma$. So the sequences giving $\pi$ are those $(\sigma(1), \dots, \sigma(6))$ with $\sigma \in C_{S_6}(\pi)$, one for each element of the centraliser. Count them directly: a sequence gives $\pi$ exactly when its two halves write the two cycles of $\pi$, by uniqueness of the cycle decomposition; either cycle can be written first ($2$ ways), and each can be started at any of its three points ($3 \times 3$ ways). That is $18$ sequences, as found above. The rotations of each cycle and the exchange of the two cycles correspond to $(1\,2\,3)$, $(4\,5\,6)$ and $(1\,4)(2\,5)(3\,6)$; each of the $18$ sequences is reached from $(1, \dots, 6)$ by an exchange or none followed by rotations of the two cycles, so these three permutations generate the centraliser.
+source:
+  path: lessons/techniques/count-two-ways.md
+  first: 317
+  last: 340
+solves: x.tech.count-two-ways.05
+techniques:
+- atom: tech.count-by-successive-choices
+  citation: '[[tech.count-two-ways]] for the centraliser: $S_6$ counted directly and sorted by the conjugate
+    of $\pi$ each element gives. [[tech.count-by-successive-choices]] for $40$ and for the $18$ sequences
+    of the check.'
+- atom: tech.count-two-ways
+  citation: '[[tech.count-two-ways]] for the centraliser: $S_6$ counted directly and sorted by the conjugate
+    of $\pi$ each element gives. [[tech.count-by-successive-choices]] for $40$ and for the $18$ sequences
+    of the check.'
+references:
+- grp.actions.class-size-is-centraliser-index
+- grp.permutations.conjugacy-is-cycle-type
+- grp.permutations.count-by-cycle-type
+- grp.permutations.cycle-decomposition
+- tech.count-by-successive-choices
+- tech.count-two-ways
+- tech.count-two-ways.eg-orbit-stabiliser
+- x.grp.permutations.cycles.15
+annotations:
+  technique_note:
+  - '[[tech.count-two-ways]] for the centraliser: $S_6$ counted directly and sorted by the conjugate of
+    $\pi$ each element gives. [[tech.count-by-successive-choices]] for $40$ and for the $18$ sequences
+    of the check.'
+  related_uses:
+  - '[[grp.permutations.count-by-cycle-type]]; [[grp.actions.class-size-is-centraliser-index]]; [[x.grp.permutations.cycles.15]].'

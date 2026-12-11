@@ -1,0 +1,30 @@
+id: x.grp.extensions.extension-problem.08.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** Step (6).
+
+  Two elements of $G$ with the same image under $\pi$ differ by an element of $\ker \pi = \iota(N)$; they need not be equal. The correct statement is $s(q)\, s(q') = \iota(f(q, q'))\, s(qq')$ for some $f(q, q') \in N$, and step (7) then gives $\Phi(n, q)\Phi(n', q') = \Phi\big((n n' f(q, q'), qq')\big)$, which is not the product in $N \times Q$ unless $f$ is trivial. The claim is false: $C_4 = \mathbb{Z}/4$ with $\iota(N) = \lbrace 0, 2 \rbrace$ is central, and with $s(1) = 1$ one has $s(1) + s(1) = 2 \ne 0 = s(0)$; $C_4$ is not $C_2 \times C_2$.
+
+  Every other step is correct: (1) to (4) show that $\Phi$ is a bijection for any extension, whatever $s$, and (5) is where centrality is used. The step treats the set-theoretic choice $s$ as a homomorphism.
+source:
+  path: lessons/groups/extensions/01-extension-problem.md
+  first: 576
+  last: 601
+solves: x.grp.extensions.extension-problem.08
+techniques:
+- atom: tech.choose-a-section-and-measure-its-failure
+  citation: '[[tech.choose-a-section-and-measure-its-failure]]: the failure of $s$ to be a homomorphism
+    is exactly $f$.'
+references:
+- grp.extensions.factor-set
+- grp.extensions.split-central-is-direct
+- tech.choose-a-section-and-measure-its-failure
+annotations:
+  technique_note:
+  - '[[tech.choose-a-section-and-measure-its-failure]]: the failure of $s$ to be a homomorphism is exactly
+    $f$.'
+  related_uses:
+  - The function $f$ is the factor set of [[grp.extensions.factor-set]]; the extension is a direct product
+    exactly when $s$ can be chosen with $f$ trivial, [[grp.extensions.split-central-is-direct]].

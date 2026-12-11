@@ -1,0 +1,28 @@
+id: x.grp.solvable.supersolvable-groups.08.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  **Answer.** Step (5).
+
+  Normality is not transitive: a normal subgroup of a normal subgroup need not be normal in the whole group. Step (3) gives the $Y_j$ normal in $N$, because that is all the supersolvability of $N$ provides. In $A_4$ with $N = V_4$, the series of $N$ may be $V_4 > \langle (1\,2)(3\,4) \rangle > 1$, and $\langle (1\,2)(3\,4) \rangle$ is not normal in $A_4$; indeed no series of $V_4$ with cyclic factors has its terms normal in $A_4$, because $A_4$ is not supersolvable ([[grp.solvable.false-supersolvable-closed-under-extensions]]). Every other step is correct: (1) and (3) are the definitions, (2) is correct, and (4) only collects the factors.
+source:
+  path: lessons/groups/solvable/09-supersolvable-groups.md
+  first: 695
+  last: 717
+solves: x.grp.solvable.supersolvable-groups.08
+techniques: []
+references:
+- grp.solvable.closure-properties
+- grp.solvable.false-cyclic-subnormal-series-is-supersolvable
+- grp.solvable.false-supersolvable-closed-under-extensions
+- grp.solvable.supersolvable-closure
+annotations:
+  technique_note:
+  - None from the registry. Each step is tested against its stated warrant.
+  related_uses:
+  - The same broken step would prove that a subnormal series with cyclic factors makes a group supersolvable
+    ([[grp.solvable.false-cyclic-subnormal-series-is-supersolvable]]). For solvable groups the argument
+    is correct, because solvability asks only for a subnormal series ([[grp.solvable.closure-properties]]).
+    The argument does become correct when $N$ is cyclic, since every subgroup of a cyclic normal subgroup
+    is normal in $G$ (part 4 of [[grp.solvable.supersolvable-closure]] and Exercise 5).

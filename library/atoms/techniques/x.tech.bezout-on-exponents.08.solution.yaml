@@ -1,0 +1,35 @@
+id: x.tech.bezout-on-exponents.08.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* $|\sigma| = 15$. In (a) the exponent $2$ is coprime to $15$, which is the cue: $\sigma$ is the square of one of its own powers. In (b) the exponent $3$ divides $15$, the move does not apply, and a root, if any, has to be built from scratch; the cycles of a power are known, so look at the cycles.
+
+  **Answer.** (a) True. (b) False.
+
+  (a) $2 \cdot 8 = 16 = 15 + 1$, so $(\sigma^8)^2 = \sigma^{16} = \sigma$. Explicitly $\sigma^8 = (1\,2\,3\,4\,5)^3 (6\,7\,8)^2 = (1\,4\,2\,5\,3)(6\,8\,7)$.
+
+  (b) Suppose $\tau^3 = \sigma$. A cycle of $\tau$ of length $L$ becomes, in $\tau^3$, a product of $\gcd(L, 3)$ cycles of length $L / \gcd(L, 3)$ ([[grp.permutations.power-of-a-cycle]]), and the cycles of $\tau^3$ are obtained this way from the cycles of $\tau$. The $3$-cycle $(6\,7\,8)$ of $\sigma$ must arise from a cycle of $\tau$ with $L / \gcd(L, 3) = 3$. If $3 \nmid L$ this says $L = 3$, a contradiction; if $3 \mid L$ it says $L = 9$, and a $9$-cycle needs $9$ points. So no such $\tau$ exists in $S_8$.
+source:
+  path: lessons/techniques/bezout-on-exponents.md
+  first: 389
+  last: 412
+solves: x.tech.bezout-on-exponents.08
+techniques:
+- atom: tech.bezout-on-exponents
+  citation: '[[tech.bezout-on-exponents]] in (a). In (b) none from the registry: it reads the cycles of
+    $\tau^3$ off the cycles of $\tau$, one cycle at a time (this move is proposed as `tech.work-cycle-by-cycle`
+    in the permutations cluster''s proposals, and is not yet in the registry).'
+references:
+- grp.permutations.false-every-permutation-is-a-square
+- grp.permutations.power-of-a-cycle
+- grp.permutations.squares-in-sn
+- tech.bezout-on-exponents
+annotations:
+  technique_note:
+  - '[[tech.bezout-on-exponents]] in (a). In (b) none from the registry: it reads the cycles of $\tau^3$
+    off the cycles of $\tau$, one cycle at a time (this move is proposed as `tech.work-cycle-by-cycle`
+    in the permutations cluster''s proposals, and is not yet in the registry).'
+  related_uses:
+  - '[[grp.permutations.squares-in-sn]] uses the move for odd cycles and the cycle analysis for even ones;
+    [[grp.permutations.false-every-permutation-is-a-square]] gives a permutation with no square root.'

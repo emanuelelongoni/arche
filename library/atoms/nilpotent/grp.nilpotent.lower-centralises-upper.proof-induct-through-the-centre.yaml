@@ -1,0 +1,46 @@
+id: grp.nilpotent.lower-centralises-upper.proof-induct-through-the-centre
+kind: proof
+cluster: nilpotent
+status: draft
+body: |-
+  **Proof that $[\gamma_i, Z_i] = 1$.**
+
+  *Idea.* The statement for $i$, applied to $G/Z(G)$, says that the commutator of an element of $\gamma_i$ with an element of $Z_{i+1}$ is central. Applied to $G$ itself, it lets an element of $Z_i$ pass through elements of $\gamma_i$. With these two facts, conjugating a generator $[a, g]$ of $\gamma_{i+1}$ by an element of $Z_{i+1}$ gives $[a, g]$ back.
+
+  Induct on $i$, proving for each $i$ the statement "for every group $G$, $[\gamma_i(G), Z_i(G)] = 1$". For $i = 1$ it says that every element of $G$ commutes with every element of $Z(G)$.
+
+  Suppose the statement holds for $i$. Let $G$ be a group, $a \in \gamma_i(G)$, $g \in G$ and $x \in Z_{i+1}(G)$. Write $Z = Z(G)$ and $\bar G = G/Z$.
+
+  - *$w = [a, x]$ is central.* The quotient map sends $\gamma_i(G)$ into $\gamma_i(\bar G)$ ([[grp.nilpotent.series-terms-characteristic]], part 1), and $xZ \in Z_{i+1}(G)/Z = Z_i(\bar G)$ ([[grp.nilpotent.upper-central-series]], part 3 with $k = 1$). The statement for $i$, applied to $\bar G$, says that $aZ$ and $xZ$ commute, so $[a, x] Z = [aZ, xZ]$ is the identity of $\bar G$, that is $w \in Z$.
+  - *$d = [g, x]$ lies in $Z_i(G)$.* By the element criterion $[x, g] \in Z_i(G)$, and $d = [x, g]^{-1}$ by (C1).
+  - *Conjugating $[a, g]$ by $x$.* By (C2), $a^x = aw$ and $g^x = gd$. By (C3), $[a, g]^x = [aw, gd]$. Since $w$ is central, $[aw, gd] = w^{-1} a^{-1} (gd)^{-1} a w\, (gd) = [a, gd]$. By (C4), $[a, gd] = [a, d]\, [a, g]^d$. Here $a \in \gamma_i(G)$ and $d \in Z_i(G)$, so $[a, d] = e$ by the statement for $i$ applied to $G$. Also $[a, g] \in \gamma_{i+1}(G) \le \gamma_i(G)$, so $[a, g]$ commutes with $d$ by the same statement, and $[a, g]^d = [a, g]$. Hence $[a, g]^x = [a, g]$.
+
+  So $x$ commutes with every generator $[a, g]$ of $\gamma_{i+1}(G)$. The elements commuting with $x$ form a subgroup, so $x$ commutes with all of $\gamma_{i+1}(G)$. As $x$ was any element of $Z_{i+1}(G)$, the statement holds for $i + 1$.
+
+  *The consequence.* Let $j \ge i \ge 1$ and $\bar G = G / Z_{j-i}$. Then $Z_i(\bar G) = Z_j / Z_{j-i}$ by part 3 of [[grp.nilpotent.upper-central-series]], and the image of $\gamma_i(G)$ lies in $\gamma_i(\bar G)$. For $a \in \gamma_i$ and $z \in Z_j$, the first part applied to $\bar G$ gives $[a, z] Z_{j-i} = [a Z_{j-i}, z Z_{j-i}] = Z_{j-i}$, so $[a, z] \in Z_{j-i}$. These commutators generate $[\gamma_i, Z_j]$, so $[\gamma_i, Z_j] \le Z_{j-i}$. $\blacksquare$
+source:
+  path: lessons/groups/nilpotent/01-central-series.md
+  first: 238
+  last: 257
+cited_uses:
+- atom: grp.nilpotent.lower-central-series
+  citation: '[[grp.nilpotent.upper-central-series]], [[grp.nilpotent.lower-central-series]], [[grp.nilpotent.series-terms-characteristic]],
+    (C1) to (C4).'
+- atom: grp.nilpotent.series-terms-characteristic
+  citation: '[[grp.nilpotent.upper-central-series]], [[grp.nilpotent.lower-central-series]], [[grp.nilpotent.series-terms-characteristic]],
+    (C1) to (C4).'
+- atom: grp.nilpotent.upper-central-series
+  citation: '[[grp.nilpotent.upper-central-series]], [[grp.nilpotent.lower-central-series]], [[grp.nilpotent.series-terms-characteristic]],
+    (C1) to (C4).'
+legacy_target: grp.nilpotent.lower-centralises-upper
+references:
+- grp.nilpotent.lower-central-series
+- grp.nilpotent.series-terms-characteristic
+- grp.nilpotent.upper-central-series
+annotations:
+  uses_note:
+  - '[[grp.nilpotent.upper-central-series]], [[grp.nilpotent.lower-central-series]], [[grp.nilpotent.series-terms-characteristic]],
+    (C1) to (C4).'
+  packaging:
+  - Induction on $i$, with a statement about all groups, so that the hypothesis can be used for $G$ and
+    for $G/Z(G)$ in the same step.

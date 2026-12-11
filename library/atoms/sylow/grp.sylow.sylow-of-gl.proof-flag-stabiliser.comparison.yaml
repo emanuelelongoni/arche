@@ -1,0 +1,26 @@
+id: grp.sylow.sylow-of-gl.proof-flag-stabiliser.comparison
+kind: comparison
+cluster: sylow
+status: draft
+body: '**Comparing the two proofs.** Proof A counts ordered bases to get $|G|$, uses the counting theorem
+  and conjugacy, and reaches the flags last, as the cosets of $B$. Proof B starts from the flags: it gets
+  $|G|$ as the number of flags times $|B|$, and from the fixed-point congruence it shows that every $p$-subgroup
+  lies in a conjugate of $U$, so that every Sylow $p$-subgroup is conjugate to $U$ (conjugacy, proved
+  here directly for this group) and $n_p$ is the number of flags. It uses no Sylow theorem, under either
+  formulation of the definition. Proof B shows more: Steps 1, 3 and 4 say that every $p$-subgroup of $GL_n(\mathbb{F}_q)$
+  is conjugate to a subgroup of $U$ (it fixes a complete flag $gF_0$, so it lies in $gBg^{-1}$ and hence
+  in $gUg^{-1}$), which with Cayley''s theorem and permutation matrices embeds every finite $p$-group
+  in some $U_N(\mathbb{F}_p)$. The embedding proof of existence, [[grp.sylow.existence.proof-embed-in-gl]],
+  needs only part 1, a subgroup of $GL_N(\mathbb{F}_p)$ of the full $p$-power order, and it makes the
+  count of bases itself. Both proofs here get part 1 without any Sylow theorem (Proof A by counting bases,
+  Proof B by counting flags), so neither depends on that existence proof, and there is no circle. The
+  two ideas are different: a count of bases against a fixed-point congruence and a count of flags.'
+source:
+  path: lessons/groups/sylow/05-sylow-in-concrete-groups.md
+  first: 299
+  last: 326
+source_proof_group:
+- grp.sylow.sylow-of-gl.proof-order-count
+- grp.sylow.sylow-of-gl.proof-flag-stabiliser
+references:
+- grp.sylow.existence.proof-embed-in-gl

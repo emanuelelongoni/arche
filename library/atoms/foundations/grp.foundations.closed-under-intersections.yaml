@@ -1,0 +1,25 @@
+id: grp.foundations.closed-under-intersections
+kind: definition
+cluster: foundations
+status: draft
+body: |-
+  **Definition (families closed under intersections or unions).** Let $X$ be a set. A *family of subsets* of $X$ is a set $\mathcal{I}$ whose members are subsets of $X$. For a subfamily $\mathcal{F} \subseteq \mathcal{I}$ write
+
+  $$\bigcap \mathcal{F} = \lbrace x \in X : x \in A \text{ for every } A \in \mathcal{F} \rbrace, \qquad \bigcup \mathcal{F} = \lbrace x \in X : x \in A \text{ for some } A \in \mathcal{F} \rbrace .$$
+
+  The family $\mathcal{I}$ is *closed under intersections* if $\bigcap \mathcal{F} \in \mathcal{I}$ for every subfamily $\mathcal{F}$ of $\mathcal{I}$, finite or infinite, the empty subfamily included. It is *closed under unions* if $\bigcup \mathcal{F} \in \mathcal{I}$ for every subfamily $\mathcal{F}$.
+
+  - *The empty subfamily.* The intersection is taken inside $X$, and no member of the empty family excludes any point, so $\bigcap \varnothing = X$. Likewise $\bigcup \varnothing = \varnothing$. Hence a family closed under intersections contains $X$, and $X$ is its greatest member under inclusion; a family closed under unions contains $\varnothing$.
+  - *Substructures.* Let $W$ be an algebraic structure ([[grp.foundations.algebraic-structure]]) and let $\mathcal{S}$ be the family of subsets of $W$ closed under every operation of $W$ ([[grp.foundations.closed-subset]]). Then $\mathcal{S}$ is closed under intersections. The empty subfamily gives $W$, which is closed under its own operations. For a non-empty subfamily $\mathcal{F}$: if $b, b'$ lie in every member of $\mathcal{F}$ and $\ast$ is a binary operation, then $b \ast b'$ lies in every member, since each member is closed under $\ast$; the same holds for unary operations; and a constant that lies in every member lies in the intersection. In particular $\operatorname{Sub}(G)$ is closed under intersections: for a non-empty family by [[grp.foundations.intersection-of-subgroups]], and $G$ itself for the empty one. So are the subspaces of a vector space ([[grp.foundations.eg-subspaces-of-r3]]).
+  - *Why empty substructures are allowed.* This library allows an empty carrier for kinds with no nullary operation ([[grp.foundations.algebraic-structure]]). If non-empty subsets were demanded, the last point could fail: in the set $\lbrace 0, 1 \rbrace$ under multiplication the subsets $\lbrace 0 \rbrace$ and $\lbrace 1 \rbrace$ are each closed, and their intersection is empty. For groups the question does not arise, since every subgroup contains $e$.
+  - *Unions.* $\operatorname{Sub}(G)$ is never closed under unions, since the union of the empty subfamily is $\varnothing$, which is not a subgroup. Even for two subgroups, $H \cup K$ is a subgroup only when one of $H, K$ contains the other ([[grp.foundations.union-of-two-subgroups]]). The same holds for the subspaces of a vector space: none is empty, and the union of two different lines through $0$ is not a subspace ([[grp.foundations.eg-subspaces-of-r3]]).
+source:
+  path: lessons/groups/foundations/09-subgroup-lattice.md
+  first: 144
+  last: 155
+references:
+- grp.foundations.algebraic-structure
+- grp.foundations.closed-subset
+- grp.foundations.eg-subspaces-of-r3
+- grp.foundations.intersection-of-subgroups
+- grp.foundations.union-of-two-subgroups

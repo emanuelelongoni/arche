@@ -1,0 +1,36 @@
+id: x.grp.linear.gl-and-sl.07.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **Answer.** False.
+
+  Both subgroups are normal: $SL_n(F)$ by [[grp.linear.sl-normal-in-gl]], and $Z$ because a scalar matrix commutes with every matrix, so $g(cI)g^{-1} = cI$. So by the criterion for an internal direct product ([[grp.products.internal-direct-product]]) the statement holds exactly when $SL_n(F) \cap Z = \lbrace I \rbrace$ and $SL_n(F) \cdot Z = GL_n(F)$. Both conditions can fail.
+
+  *Witness: $F = \mathbb{F}_3$, $n = 2$.* The scalar matrix $-I = 2I$ has determinant $(-1)^2 = 1$, so it lies in $SL_2(\mathbb{F}_3) \cap Z$, which is therefore not trivial. The product also falls short: for $S \in SL_2(F)$ and $c \in F^\ast$, $\det(S \cdot cI) = c^2$, a square, while $\mathrm{diag}(2, 1)$ has determinant $2$, which is not a square in $\mathbb{F}_3$ (the squares of $1$ and $2$ are both $1$). So $\mathrm{diag}(2, 1) \notin SL_2(\mathbb{F}_3)\, Z$. Over $\mathbb{R}$ with $n = 2$ the same two failures occur: $-I \in SL_2(\mathbb{R})$, and $\mathrm{diag}(-1, 1)$ has negative determinant, not a square.
+
+  *It is true in some cases.* For $n = 1$, $SL_1(F) = \lbrace 1 \rbrace$ and $Z = GL_1(F)$. For $F = \mathbb{R}$ and $n = 3$: $\det(cI) = c^3$, which is $1$ only for $c = 1$, so the intersection is trivial; and for $A \in GL_3(\mathbb{R})$ let $c$ be the real cube root of $\det A$; then $c^{-1}A$ has determinant $c^{-3}\det A = 1$ and $A = (c^{-1}A)(cI)$.
+
+  So the answer depends on whether every element of $F^\ast$ is an $n$-th power and whether $1$ is the only $n$-th root of $1$ in $F$. Contrast [[grp.linear.sl-normal-in-gl]], where the complement $\lbrace \mathrm{diag}(d, 1, \dots, 1) \rbrace$ always works but is not normal.
+source:
+  path: lessons/groups/linear/01-gl-and-sl.md
+  first: 565
+  last: 586
+solves: x.grp.linear.gl-and-sl.07
+techniques:
+- atom: tech.recognise-a-product-from-inside
+  citation: '[[tech.recognise-a-product-from-inside]].'
+references:
+- grp.linear.centre-of-gl
+- grp.linear.projective-groups
+- grp.linear.sl-normal-in-gl
+- grp.products.internal-direct-product
+- tech.recognise-a-product-from-inside
+annotations:
+  technique_note:
+  - '[[tech.recognise-a-product-from-inside]].'
+  related_uses:
+  - The exact condition, phrased with the centre of $SL_n(F)$, is part of [[grp.linear.centre-of-gl]]
+    and [[grp.linear.projective-groups]], where the quotient $GL_n(F)/(SL_n(F) Z)$ is identified with
+    $F^\ast$ modulo $n$-th powers. The same test, both normal, trivial intersection, product the whole
+    group, is applied in [[grp.products.internal-direct-product]].

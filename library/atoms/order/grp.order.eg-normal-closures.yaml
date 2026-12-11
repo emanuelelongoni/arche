@@ -1,0 +1,18 @@
+id: grp.order.eg-normal-closures
+kind: example
+cluster: order
+status: draft
+body: |-
+  **Example (normal closures in $S_4$).** By [[grp.order.generated-from-below]], $\operatorname{ncl}_G(S)$ is the set of products of conjugates of elements of $S$ and their inverses.
+
+  - $S = \lbrace (1\,2)(3\,4) \rbrace$. Conjugation relabels the cycles ([[grp.permutations.conjugation-relabels]]), so the conjugates of $(1\,2)(3\,4)$ are the products of two disjoint transpositions: $(1\,2)(3\,4)$, $(1\,3)(2\,4)$ and $(1\,4)(2\,3)$. Each is its own inverse, and the product of two different ones is the third; for instance $(1\,2)(3\,4) \cdot (1\,3)(2\,4) = (1\,4)(2\,3)$. So these three with $e$ form a subgroup, $V_4$, which is a union of conjugacy classes and so normal. Hence $\operatorname{ncl}_{S_4}((1\,2)(3\,4)) = V_4$.
+  - $S = \lbrace (1\,2) \rbrace$. The conjugates are all six transpositions, and every permutation is a product of transpositions. So $\operatorname{ncl}_{S_4}((1\,2)) = S_4$.
+
+  In $S_3$ the normal closure of $(1\,2)$ is $S_3$, by the pair.
+source:
+  path: lessons/groups/order/10-closure-operator.md
+  first: 448
+  last: 455
+references:
+- grp.order.generated-from-below
+- grp.permutations.conjugation-relabels

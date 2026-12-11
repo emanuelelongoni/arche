@@ -1,0 +1,23 @@
+id: grp.zoo.dicn-uniqueness
+kind: statement
+cluster: zoo
+status: draft
+body: |-
+  **Theorem (normal form; uniqueness).** Let $G$ be dicyclic of order $4n$ with standard pair of generators $(a, b)$.
+
+  1. The subgroup $\langle a \rangle$ has index $2$ and is normal, $b \notin \langle a \rangle$, and $\langle a \rangle \cap \langle b \rangle = \lbrace e, b^2 \rbrace$ has order $2$. Consequently $a^n = b^2$.
+  2. Every element of $G$ can be written as $a^i b^j$ with $0 \le i < 2n$ and $j \in \lbrace 0, 1 \rbrace$, in exactly one way.
+  3. Products are given by
+
+  $$(a^i b^j)(a^k b^l) = a^{\,i + (-1)^j k}\, b^{\,j + l},$$
+
+  where, if $j = l = 1$, the factor $b^2$ is replaced by $a^n$: $(a^i b)(a^k b) = a^{\,i - k + n}$. Since $2n - 1 \equiv -1$ modulo $2n$, the exponent of $a$ may also be written $i + k(2n-1)^j$.
+
+  4. If $G'$ is another dicyclic group of order $4n$, with standard pair $(a', b')$, then $a^i b^j \mapsto a'^{\,i} b'^{\,j}$ is an isomorphism from $G$ to $G'$. So any two dicyclic groups of order $4n$ are isomorphic.
+
+  The relation $bab^{-1} = a^{-1}$ is not used in parts 1 and 2; it is used in part 3.
+source:
+  path: lessons/groups/zoo/08-dicyclic-groups.md
+  first: 152
+  last: 166
+references: []

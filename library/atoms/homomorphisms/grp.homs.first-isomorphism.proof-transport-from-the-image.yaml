@@ -1,0 +1,77 @@
+id: grp.homs.first-isomorphism.proof-transport-from-the-image
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof C: build the quotient out of the image.**
+
+  *Idea.* Proofs A and B start from the group $G/K$ and construct a map out of it. Start instead from the group $\operatorname{im} f$. Sort $G$ into the sets on which $f$ is constant. There is one such set for each element of the image, and multiplying two of them as sets gives the one that belongs to the product. So these sets form a group that is a copy of $\operatorname{im} f$ by construction, and only at the end are they recognised as the cosets of $K$.
+
+  For $x \in \operatorname{im} f$ let $F_x = \lbrace a \in G : f(a) = x \rbrace$, the *fibre* of $f$ over $x$. Each $F_x$ is non-empty, and $F_x \cap F_y$ is empty when $x \ne y$. Let $\mathcal{F}$ be the set of these fibres. The map $x \mapsto F_x$ from $\operatorname{im} f$ to $\mathcal{F}$ is a bijection: it is surjective by the definition of $\mathcal{F}$, and injective because different fibres are disjoint and non-empty.
+
+  *Step 1: the product of two fibres is a fibre.* For subsets $A, B$ of $G$ write $AB = \lbrace ab : a \in A,\ b \in B \rbrace$. We claim that $F_x F_y = F_{xy}$ for all $x, y \in \operatorname{im} f$. If $a \in F_x$ and $b \in F_y$ then $f(ab) = f(a)f(b) = xy$, so $F_x F_y \subseteq F_{xy}$. Conversely let $c \in F_{xy}$. Choose any $a \in F_x$, which is possible because $F_x$ is not empty, and put $b = a^{-1} c$. Then $f(b) = f(a)^{-1} f(c) = x^{-1} x y = y$, so $b \in F_y$ and $c = ab \in F_x F_y$.
+
+  *Step 2: the fibres form a group isomorphic to the image.* By Step 1 the product of sets is a binary operation on $\mathcal{F}$, and the bijection $x \mapsto F_x$ carries the product of $\operatorname{im} f$ to it. A set with an operation that is in bijection with a group, the bijection carrying one operation to the other, is a group, and the bijection is an isomorphism ([[grp.foundations.transport-of-structure]], [[tech.transport-structure-along-an-isomorphism]]). So $\mathcal{F}$ is a group under the product of sets, and $F_x \mapsto x$ is an isomorphism from $\mathcal{F}$ to $\operatorname{im} f$.
+
+  *Step 3: the fibres are the cosets of $K$.* Let $a \in G$. For $b \in G$ we have $f(b) = f(a)$ exactly when $f(a^{-1}b) = e$, that is when $a^{-1} b \in K$, that is when $b \in aK$. So the fibre containing $a$ is $F_{f(a)} = aK$ ([[tech.fibres-are-cosets]]). Hence $\mathcal{F}$ is the set of left cosets of $K$, and Step 1 reads $(aK)(bK) = F_{f(a)} F_{f(b)} = F_{f(a)f(b)} = F_{f(ab)} = abK$, which is the product of $G/K$. So $\mathcal{F}$ with the product of sets is the quotient group $G/K$, and the isomorphism of Step 2 sends $aK = F_{f(a)}$ to $f(a)$: it is $\bar f$. The three consequences follow from this isomorphism exactly as at the end of Proof A. $\blacksquare$
+source:
+  path: lessons/groups/homomorphisms/05-first-isomorphism.md
+  first: 285
+  last: 308
+cited_uses:
+- atom: grp.cosets.quotient-group
+  citation: '[[grp.homs.homomorphism]], [[grp.foundations.transport-of-structure]]. It does not use the
+    theorem of [[grp.cosets.quotient-group]] that the cosets of a normal subgroup form a group, nor [[grp.homs.kernel-normal]]:
+    Step 1 proves again, for kernels, that the product of two cosets is a coset, and Step 2 makes the
+    cosets a group. From [[grp.cosets.quotient-group]] it takes only the name $G/K$ and the product of
+    sets that defines it, in the last sentence of Step 3. Normality of the kernel is not needed for the
+    proof, and a remark shows that it follows: the same computation with $b a^{-1}$ in place of $a^{-1}
+    b$ in Step 3 shows that the fibre containing $a$ is also $Ka$, so $aK = Ka$ for every $a$: the kernel
+    is normal.'
+- atom: grp.foundations.transport-of-structure
+  citation: '[[grp.homs.homomorphism]], [[grp.foundations.transport-of-structure]]. It does not use the
+    theorem of [[grp.cosets.quotient-group]] that the cosets of a normal subgroup form a group, nor [[grp.homs.kernel-normal]]:
+    Step 1 proves again, for kernels, that the product of two cosets is a coset, and Step 2 makes the
+    cosets a group. From [[grp.cosets.quotient-group]] it takes only the name $G/K$ and the product of
+    sets that defines it, in the last sentence of Step 3. Normality of the kernel is not needed for the
+    proof, and a remark shows that it follows: the same computation with $b a^{-1}$ in place of $a^{-1}
+    b$ in Step 3 shows that the fibre containing $a$ is also $Ka$, so $aK = Ka$ for every $a$: the kernel
+    is normal.'
+- atom: grp.homs.homomorphism
+  citation: '[[grp.homs.homomorphism]], [[grp.foundations.transport-of-structure]]. It does not use the
+    theorem of [[grp.cosets.quotient-group]] that the cosets of a normal subgroup form a group, nor [[grp.homs.kernel-normal]]:
+    Step 1 proves again, for kernels, that the product of two cosets is a coset, and Step 2 makes the
+    cosets a group. From [[grp.cosets.quotient-group]] it takes only the name $G/K$ and the product of
+    sets that defines it, in the last sentence of Step 3. Normality of the kernel is not needed for the
+    proof, and a remark shows that it follows: the same computation with $b a^{-1}$ in place of $a^{-1}
+    b$ in Step 3 shows that the fibre containing $a$ is also $Ka$, so $aK = Ka$ for every $a$: the kernel
+    is normal.'
+- atom: grp.homs.kernel-normal
+  citation: '[[grp.homs.homomorphism]], [[grp.foundations.transport-of-structure]]. It does not use the
+    theorem of [[grp.cosets.quotient-group]] that the cosets of a normal subgroup form a group, nor [[grp.homs.kernel-normal]]:
+    Step 1 proves again, for kernels, that the product of two cosets is a coset, and Step 2 makes the
+    cosets a group. From [[grp.cosets.quotient-group]] it takes only the name $G/K$ and the product of
+    sets that defines it, in the last sentence of Step 3. Normality of the kernel is not needed for the
+    proof, and a remark shows that it follows: the same computation with $b a^{-1}$ in place of $a^{-1}
+    b$ in Step 3 shows that the fibre containing $a$ is also $Ka$, so $aK = Ka$ for every $a$: the kernel
+    is normal.'
+legacy_target: grp.homs.first-isomorphism
+references:
+- grp.cosets.quotient-group
+- grp.foundations.transport-of-structure
+- grp.homs.homomorphism
+- grp.homs.kernel-normal
+- tech.fibres-are-cosets
+- tech.transport-structure-along-an-isomorphism
+annotations:
+  uses_note:
+  - '[[grp.homs.homomorphism]], [[grp.foundations.transport-of-structure]]. It does not use the theorem
+    of [[grp.cosets.quotient-group]] that the cosets of a normal subgroup form a group, nor [[grp.homs.kernel-normal]]:
+    Step 1 proves again, for kernels, that the product of two cosets is a coset, and Step 2 makes the
+    cosets a group. From [[grp.cosets.quotient-group]] it takes only the name $G/K$ and the product of
+    sets that defines it, in the last sentence of Step 3. Normality of the kernel is not needed for the
+    proof, and a remark shows that it follows: the same computation with $b a^{-1}$ in place of $a^{-1}
+    b$ in Step 3 shows that the fibre containing $a$ is also $Ka$, so $aK = Ka$ for every $a$: the kernel
+    is normal.'
+  packaging:
+  - 'Direct: transport of a group structure along a bijection.'

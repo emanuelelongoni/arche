@@ -1,0 +1,32 @@
+id: x.grp.free.cyclic-reduction.01.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  **Answer.** (a) $u = a b^{-1}$, $c = a$. (b) $u = ba$, $c = ab$. (c) $u = \epsilon$, $c = a b a^{-1} b^{-1}$. (d) $u = a^2$, $c = b$.
+
+  (a) The word is reduced. It begins with $a$ and ends with $a^{-1}$; stripping leaves $b^{-1} a b$, which begins with $b^{-1}$ and ends with $b$; stripping leaves $a$. So $u = a b^{-1}$, $c = a$, and $(a b^{-1})\, a\, (b a^{-1}) = a b^{-1} a b a^{-1}$.
+
+  (b) Strip $b \dots b^{-1}$, leaving $a^2 b a^{-1}$; strip $a \dots a^{-1}$, leaving $ab$, which begins with $a$ and ends with $b$. So $u = ba$, $c = ab$.
+
+  (c) First letter $a$, last letter $b^{-1}$: not inverse, so the word is cyclically reduced.
+
+  (d) The word is not reduced: deleting $b\, b^{-1}$ gives $a a b a^{-1} a^{-1}$, which is reduced. Strip twice, leaving $b$. So $u = a^2$, $c = b$.
+source:
+  path: lessons/groups/free/05-cyclic-reduction.md
+  first: 539
+  last: 562
+solves: x.grp.free.cyclic-reduction.01
+techniques: []
+references:
+- grp.free.conjugacy-in-free-groups
+- grp.free.cyclically-reduced-word
+- grp.free.roots-in-free-groups
+- grp.free.torsion-in-free-products
+annotations:
+  technique_note:
+  - None from the registry. Each part reduces the word and then strips matching ends, the procedure of
+    [[grp.free.cyclically-reduced-word]].
+  related_uses:
+  - The same stripping starts every computation in [[grp.free.conjugacy-in-free-groups]] and [[grp.free.roots-in-free-groups]];
+    the analogous step for sequences in a free product is in [[grp.free.torsion-in-free-products]].

@@ -1,0 +1,18 @@
+id: grp.abelian.divisible-subgroup-is-summand.proof-extend-the-identity.comparison
+kind: comparison
+cluster: abelian
+status: draft
+body: |-
+  **Comparing the two proofs.** Both take a maximal object by Zorn's lemma and both pass it by one more element with one division in $D$. They differ in the object and in what they deliver.
+
+  - Proof A maximises a subgroup. The maximal $M$ exists for every subgroup $D$, divisible or not; divisibility enters only in Step 3, to show $D + M = G$, and only division by primes is used. For a subgroup that is not divisible the conclusion can fail: in $\mathbb{Z}$ the only subgroup meeting $2\mathbb{Z}$ in $0$ is $0$, and $2\mathbb{Z} + 0 \ne \mathbb{Z}$.
+  - Proof B maximises a homomorphism, inside the extension theorem. It delivers a map $r$, and with it a description of all complements: the kernels of the homomorphisms $G \to D$ that are the identity on $D$ (Exercise 15 counts them). It shows the summand theorem to be the special case "extend the identity" of the extension theorem; Exercise 12 shows that the property characterises divisible groups.
+  - They are the same idea to this extent: a subgroup $C$ with $D \cap C = 0$ is the same thing as a homomorphism $D + C \to D$ that is the identity on $D$ and has kernel $C$, so enlarging $M$ and extending $r$ are two descriptions of one process. By the standard of this library they are two forms of one idea, the second resting on a stronger and separately useful theorem.
+source:
+  path: lessons/groups/abelian/11-divisible.md
+  first: 419
+  last: 436
+source_proof_group:
+- grp.abelian.divisible-subgroup-is-summand.proof-largest-subgroup-avoiding-d
+- grp.abelian.divisible-subgroup-is-summand.proof-extend-the-identity
+references: []

@@ -1,0 +1,28 @@
+id: x.grp.pgroups.frattini-and-burnside-basis.12.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** B, E, A, C, G, F. Line D does not belong.
+
+  B gives $\pi(x) \ne 0$, which E needs; E defines the $v_i$, which A needs; A defines the $x_i$, and C names the set $S$ built from them; G counts the elements of $S$; F begins "Finally" and needs nothing from the others.
+
+  Line D is false. $x \notin \Phi(G)$ says only that *some* maximal subgroup misses $x$. In $D_4$, the element $r$ is outside $\Phi(D_4) = \lbrace e, r^2 \rbrace$ and lies in the maximal subgroup $\langle r \rangle$. In fact, when $G$ is not cyclic every element lies in some maximal subgroup (Exercise 11 for $d = 2$).
+source:
+  path: lessons/groups/pgroups/07-frattini-and-burnside-basis.md
+  first: 735
+  last: 760
+solves: x.grp.pgroups.frattini-and-burnside-basis.12
+techniques:
+- atom: tech.do-linear-algebra-over-fp
+  citation: '[[tech.do-linear-algebra-over-fp]].'
+references:
+- grp.pgroups.burnside-basis
+- grp.pgroups.elementary-abelian-automorphisms
+- tech.do-linear-algebra-over-fp
+annotations:
+  technique_note:
+  - '[[tech.do-linear-algebra-over-fp]].'
+  related_uses:
+  - The same extension of one vector to a basis proves part 3 of [[grp.pgroups.burnside-basis]] and part
+    3 of [[grp.pgroups.elementary-abelian-automorphisms]].

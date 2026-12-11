@@ -1,0 +1,21 @@
+id: grp.linear.eg-u4-over-f2
+kind: example
+cluster: linear
+status: draft
+body: |-
+  **Example ($U_4(\mathbb{F}_2)$: order $64$, class $3$, derived length $2$).** By part 4 of [[grp.linear.superdiagonal-filtration]], $|U_4(\mathbb{F}_2)| = 2^6 = 64$, $|U_{4,2}| = 2^3 = 8$ and $|U_{4,3}| = 2^1 = 2$. By [[grp.linear.unitriangular-group]] the three series are:
+
+  - *lower central series*: $\gamma_1 = U_4(\mathbb{F}_2) > \gamma_2 = U_{4,2} > \gamma_3 = U_{4,3} > \gamma_4 = \lbrace I \rbrace$, of orders $64, 8, 2, 1$;
+  - *upper central series*: $Z_0 = \lbrace I \rbrace < Z_1 = U_{4,3} < Z_2 = U_{4,2} < Z_3 = U_4(\mathbb{F}_2)$, the same chain read upwards;
+  - *derived series*: $U_4(\mathbb{F}_2) > U_{4,2} > [U_{4,2}, U_{4,2}] = U_{4,4} = \lbrace I \rbrace$, of orders $64, 8, 1$ ([[grp.linear.triangular-group-solvable]]).
+
+  So the class is $3$ and the derived length is $2$: a group can be far from abelian in the sense of the central series while two steps of the derived series kill it. The subgroup $U_{4,2}$ is $C_2 \times C_2 \times C_2$: it is abelian, and for $x = I + A$ with $A \in \mathcal{N}_2$, $x^2 = I + 2A + A^2 = I + A^2$ with $A^2 \in \mathcal{N}_4 = 0$. The exponent of $U_4(\mathbb{F}_2)$ is $4$, the least power of $2$ that is at least $4$ ([[grp.linear.orders-of-unipotent-matrices]]); it has $27$ elements of order $2$ and $36$ of order $4$ (Exercise 2).
+source:
+  path: lessons/groups/linear/05-unitriangular-and-heisenberg.md
+  first: 547
+  last: 555
+references:
+- grp.linear.orders-of-unipotent-matrices
+- grp.linear.superdiagonal-filtration
+- grp.linear.triangular-group-solvable
+- grp.linear.unitriangular-group

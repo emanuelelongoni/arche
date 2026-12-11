@@ -1,0 +1,39 @@
+id: x.grp.products.goursat.05.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  Let $(x, y) \in L$. The order of $x$ is $p^i$ and the order of $y$ is $q^j$ for some $i, j \ge 0$, and these are coprime, so there are integers $u, v$ with $u p^i + v q^j = 1$. Then
+
+  $$(x, y)^{v q^j} = \big(x^{v q^j},\ (y^{q^j})^v\big) = \big(x^{1 - u p^i},\ e\big) = \big(x \cdot (x^{p^i})^{-u},\ e\big) = (x, e) ,$$
+
+  and this is a power of an element of $L$, so $(x, e) \in L$. In the same way $(x, y)^{u p^i} = (e, y) \in L$. So $(x, y) = (x, e)(e, y)$ is a product of an element of $L \cap (G_1 \times 1)$ and an element of $L \cap (1 \times G_2)$. This shows $L \subseteq \big(L \cap (G_1 \times 1)\big)\big(L \cap (1 \times G_2)\big)$; the other inclusion holds because $L$ is closed under products. With $A$, $B$ the projections and $A_0$, $B_0$ the axis parts of $L$, the right-hand side is $(A_0 \times 1)(1 \times B_0) = A_0 \times B_0$. So $L = A_0 \times B_0$; its first projection is then $A = A_0$ and its second is $B = B_0$, and $L = A \times B$.
+
+  There is a second route, through [[grp.products.goursat]]. The quotient $A/A_0$ is isomorphic to $B/B_0$. Every element of $A/A_0$ is a coset $aA_0$ with $a \in G_1$, and its order divides the order of $a$, a power of $p$; in the same way every element of $B/B_0$ has order a power of $q$. An isomorphism preserves the order of each element, so every element of $A/A_0$ has order both a power of $p$ and a power of $q$, that is order $1$. So $A_0 = A$, the isomorphic quotient $B/B_0$ is trivial too, and $L = A \times B$ by part 1 of the lemma. Neither route needs $G_1$ or $G_2$ to be finite, so both cover, for example, a product of a Prüfer $p$-group and a Prüfer $q$-group. Part 2 of [[grp.products.aut-of-coprime-product]] is the neighbouring statement for finite groups of coprime orders; the hypothesis here is on the orders of elements, not of the groups.
+source:
+  path: lessons/groups/products/05-goursat.md
+  first: 594
+  last: 617
+solves: x.grp.products.goursat.05
+techniques:
+- atom: tech.bezout-on-exponents
+  citation: '[[tech.bezout-on-exponents]]: the element $(x, y)$ is split into its two coordinate parts
+    by raising it to $v q^j$ and $u p^i$. [[tech.project-onto-a-factor]]: the second route.'
+- atom: tech.project-onto-a-factor
+  citation: '[[tech.bezout-on-exponents]]: the element $(x, y)$ is split into its two coordinate parts
+    by raising it to $v q^j$ and $u p^i$. [[tech.project-onto-a-factor]]: the second route.'
+references:
+- grp.abelian.primary-decomposition
+- grp.products.aut-of-coprime-product
+- grp.products.crt.proof-bezout-idempotents
+- grp.products.cyclic-coprime-splitting
+- grp.products.goursat
+- tech.bezout-on-exponents
+- tech.project-onto-a-factor
+annotations:
+  technique_note:
+  - '[[tech.bezout-on-exponents]]: the element $(x, y)$ is split into its two coordinate parts by raising
+    it to $v q^j$ and $u p^i$. [[tech.project-onto-a-factor]]: the second route.'
+  related_uses:
+  - '[[grp.products.crt.proof-bezout-idempotents]]; [[grp.products.cyclic-coprime-splitting]]; [[grp.abelian.primary-decomposition]],
+    where the same splitting, done in an abelian group, gives the $p$-primary parts.'

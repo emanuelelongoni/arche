@@ -1,0 +1,33 @@
+id: x.grp.series.chain-conditions.07.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Answer.** (a) $H(K \cap N)$. The equality $K \cap HN = H(K \cap N)$ is Dedekind's law ([[grp.cosets.dedekind-law]]) for the subgroups $H$, $N$ and $K$.
+
+  (b) Dedekind's law needs $H \le K$, and that is the only place where this hypothesis is used. The first equality uses $e \in N$, so that $K \subseteq KN$. The second uses $HN = KN$. The fourth uses $K \cap N = H \cap N$. The last holds because $H \cap N \subseteq H$ and $H$ is a subgroup containing $e$.
+
+  (c) In $V_4 = \lbrace e, a, b, ab \rbrace$ take $H = \langle a \rangle$, $K = \langle b \rangle$, $N = \langle ab \rangle$. Then $H \cap N = K \cap N = 1$ and $HN = KN = V_4$, but $H \ne K$. Here $K \cap HN = K$, while $H(K \cap N) = H$: the missing equality is what fails.
+source:
+  path: lessons/groups/series/10-chain-conditions.md
+  first: 684
+  last: 707
+solves: x.grp.series.chain-conditions.07
+techniques:
+- atom: tech.apply-dedekind-modular-law
+  citation: '[[tech.apply-dedekind-modular-law]]; [[tech.intersection-and-image-determine-the-subgroup]].'
+- atom: tech.intersection-and-image-determine-the-subgroup
+  citation: '[[tech.apply-dedekind-modular-law]]; [[tech.intersection-and-image-determine-the-subgroup]].'
+references:
+- grp.cosets.dedekind-cancellation
+- grp.cosets.dedekind-law
+- grp.cosets.false-cancellation-without-containment
+- grp.series.chain-conditions-closure.proof-intersection-and-image-determine-the-subgroup
+- tech.apply-dedekind-modular-law
+- tech.intersection-and-image-determine-the-subgroup
+annotations:
+  technique_note:
+  - '[[tech.apply-dedekind-modular-law]]; [[tech.intersection-and-image-determine-the-subgroup]].'
+  related_uses:
+  - '[[grp.cosets.dedekind-cancellation]], where this is a theorem; Step 2 of [[grp.series.chain-conditions-closure.proof-intersection-and-image-determine-the-subgroup]];
+    [[grp.cosets.false-cancellation-without-containment]].'

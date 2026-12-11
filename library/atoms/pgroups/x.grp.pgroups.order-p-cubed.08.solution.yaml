@@ -1,0 +1,33 @@
+id: x.grp.pgroups.order-p-cubed.08.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: '**Answer.** Step 2. The identity $(xy)^2 = x^2 y^2 [y, x]$ is right when commutators are central
+  (here $(xy)^2 = x (yx) y = x [y, x] xy\, y = x^2 y^2 [y, x]$), but $[y, x]$ cannot be dropped: in the
+  general formula $(xy)^p = x^p y^p [y, x]^{p(p-1)/2}$ the exponent is $p(p-1)/2 = 1$ at $p = 2$, not
+  a multiple of $p$. In $D_4$ itself, $s$ and $sr$ both square to $e$ but $s \cdot sr = r$ has order $4$,
+  so squaring is not a homomorphism. Step 1 is correct ([[grp.pgroups.non-abelian-order-p-cubed-shape]]),
+  and steps 3 to 7 follow correctly from what precedes them. The conclusion is false: $Q_8$ is non-abelian
+  of order $8$ and is not $D_4$. In $Q_8$ the set $K$ is $\lbrace e, a^2 \rbrace$, so the $y$ of step
+  5 does not exist.'
+source:
+  path: lessons/groups/pgroups/10-order-p-cubed.md
+  first: 691
+  last: 712
+solves: x.grp.pgroups.order-p-cubed.08
+techniques:
+- atom: tech.ask-what-the-proof-used
+  citation: '[[tech.ask-what-the-proof-used]]: the proof for odd $p$ uses that $p$ divides $p(p-1)/2$,
+    and this step is the one that needs it.'
+references:
+- grp.pgroups.false-elements-of-order-p-form-subgroup
+- grp.pgroups.false-p-th-power-map-homomorphism
+- grp.pgroups.non-abelian-order-p-cubed-shape
+- tech.ask-what-the-proof-used
+annotations:
+  technique_note:
+  - '[[tech.ask-what-the-proof-used]]: the proof for odd $p$ uses that $p$ divides $p(p-1)/2$, and this
+    step is the one that needs it.'
+  related_uses:
+  - '[[grp.pgroups.false-p-th-power-map-homomorphism]]; [[grp.pgroups.false-elements-of-order-p-form-subgroup]];
+    Exercise 15, which runs the other proof at $p = 2$.'

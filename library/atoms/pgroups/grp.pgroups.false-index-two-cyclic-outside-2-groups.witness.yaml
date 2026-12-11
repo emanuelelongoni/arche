@@ -1,0 +1,15 @@
+id: grp.pgroups.false-index-two-cyclic-outside-2-groups.witness
+kind: witness
+cluster: pgroups
+status: draft
+body: |-
+  $m = 15$. The residue $4$ satisfies $4^2 = 16 \equiv 1 \pmod{15}$, so $x \mapsto x^4$ is an automorphism of order $2$ of $C_{15} = \langle x \rangle$; let $G = \langle x \rangle \rtimes \langle y \rangle$ with $y$ of order $2$ and $y x y^{-1} = x^4$. It is non-abelian of order $30$. The element $x^a$ commutes with $y$ exactly when $4a \equiv a \pmod{15}$, that is when $5 \mid a$, so $x^5$ is a central element of order $3$. In $D_{15}$, where $y x y^{-1} = x^{-1}$, the element $x^a$ is central only when $-2a \equiv 0 \pmod{15}$, that is $a \equiv 0$, and no reflection commutes with $x$: the centre of $D_{15}$ is trivial. So $G \not\cong D_{15}$. (Also $(x^a y)^2 = x^{5a}$, so $G$ has $5$ involutions, and $D_{15}$ has $15$.)
+
+  *Where the argument fails.* At "the units form a cyclic group". Modulo $15$ there are three involutions, $4$, $11$ and $14 = -1$. The list of possible actions is short only because the modulus is a prime power; this is where the classification uses that $G$ is a $p$-group. See also [[grp.classification.false-index-two-cyclic-means-dihedral]].
+source:
+  path: lessons/groups/pgroups/11-cyclic-maximal-subgroup.md
+  first: 586
+  last: 594
+refutes: grp.pgroups.false-index-two-cyclic-outside-2-groups
+references:
+- grp.classification.false-index-two-cyclic-means-dihedral

@@ -1,0 +1,45 @@
+id: grp.series.composition-factors-of-symmetric-groups.proof-simple-subgroup-of-index-two-and-trivial-centre
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof B for $n \ge 5$: use only that $A_n$ is simple and that $S_n$ has trivial centre.**
+
+  *Idea.* A maximal normal subgroup $M$ meets the simple normal subgroup $A_n$ either in all of $A_n$, and then $M = A_n$, or only in the identity, and then $M$ is tiny and normal, hence central.
+
+  Let $n \ge 5$ and let $M$ be a maximal normal subgroup of $S_n$. The intersection $M \cap A_n$ is normal in $S_n$, as an intersection of two normal subgroups ($A_n$ is normal because it has index $2$, [[grp.cosets.index-two-normal]]), so it is normal in $A_n$. As $A_n$ is simple ([[grp.permutations.an-simple]]), $M \cap A_n$ is $A_n$ or $1$.
+
+  *Case $M \cap A_n = A_n$.* Then $A_n \le M < S_n$, and $[S_n : A_n] = 2$ leaves no room for a subgroup strictly between, so $M = A_n$.
+
+  *Case $M \cap A_n = 1$.* Restrict the quotient map $S_n \to S_n / A_n$ to $M$: its kernel is $M \cap A_n = 1$, so $M$ embeds in a group of order $2$ and $|M| \le 2$. If $M = 1$, then $S_n / M \cong S_n$ would be simple, which it is not, since $A_n$ is a normal subgroup other than $1$ and $S_n$. So $M = \lbrace e, t \rbrace$ with $t$ of order $2$. For every $g \in S_n$, $g t g^{-1}$ lies in $M$, since $M$ is normal, and is not $e$, so it is $t$: $t$ commutes with every element and lies in the centre of $S_n$. But the centre of $S_n$ is trivial for $n \ge 3$ ([[grp.permutations.centre-of-sn]]). This case cannot occur.
+
+  So $A_n$ is the only maximal normal subgroup of $S_n$, and $S_n / A_n \cong C_2$. Since $A_n$ is simple, the only composition series of $A_n$ is $A_n > 1$, and by the first step of every composition series ([[grp.homs.maximal-normal-subgroup]]) the only composition series of $S_n$ is $S_n > A_n > 1$. $\blacksquare$
+source:
+  path: lessons/groups/series/06-composition-factors-in-practice.md
+  first: 277
+  last: 294
+cited_uses:
+- atom: grp.cosets.index-two-normal
+  citation: '[[grp.permutations.an-simple]], [[grp.permutations.centre-of-sn]], [[grp.cosets.index-two-normal]],
+    [[grp.homs.maximal-normal-subgroup]].'
+- atom: grp.homs.maximal-normal-subgroup
+  citation: '[[grp.permutations.an-simple]], [[grp.permutations.centre-of-sn]], [[grp.cosets.index-two-normal]],
+    [[grp.homs.maximal-normal-subgroup]].'
+- atom: grp.permutations.an-simple
+  citation: '[[grp.permutations.an-simple]], [[grp.permutations.centre-of-sn]], [[grp.cosets.index-two-normal]],
+    [[grp.homs.maximal-normal-subgroup]].'
+- atom: grp.permutations.centre-of-sn
+  citation: '[[grp.permutations.an-simple]], [[grp.permutations.centre-of-sn]], [[grp.cosets.index-two-normal]],
+    [[grp.homs.maximal-normal-subgroup]].'
+legacy_target: grp.series.composition-factors-of-symmetric-groups
+references:
+- grp.cosets.index-two-normal
+- grp.homs.maximal-normal-subgroup
+- grp.permutations.an-simple
+- grp.permutations.centre-of-sn
+annotations:
+  uses_note:
+  - '[[grp.permutations.an-simple]], [[grp.permutations.centre-of-sn]], [[grp.cosets.index-two-normal]],
+    [[grp.homs.maximal-normal-subgroup]].'
+  packaging:
+  - Case analysis on $M \cap A_n$; the second case is ruled out by contradiction.

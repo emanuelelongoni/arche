@@ -1,0 +1,14 @@
+id: grp.homs.false-iso-quotients-iso-kernels.witness
+kind: witness
+cluster: homomorphisms
+status: draft
+body: |-
+  Again $G = C_4 \times C_2 = \langle a \rangle \times \langle b \rangle$. Let $M = \langle (a, e) \rangle$, cyclic of order $4$, and $N = \langle (a^2, e), (e, b) \rangle$, of order $4$ with every square trivial, so $N \cong V_4$. Both have index $2$, so both quotients are isomorphic to $C_2$; but $M \not\cong N$. The dihedral group $D_4$ is a second witness of the same order: the rotation subgroup $\langle r \rangle \cong C_4$ and the subgroup $\langle r^2, s \rangle \cong V_4$ both have index $2$. No group of order less than $8$ is a witness (checked by the script).
+
+  *Where the argument fails.* The quotient $G/M$ forgets everything inside $M$: all of $M$ becomes one element. Two homomorphisms from $G$ onto $C_2$ have isomorphic images and need not have isomorphic kernels. A third statement of the same family, "a group is determined by a normal subgroup and the quotient by it", fails already for $C_4$ and $V_4$, each of which has a normal subgroup of order $2$ with quotient of order $2$.
+source:
+  path: lessons/groups/homomorphisms/05-first-isomorphism.md
+  first: 527
+  last: 535
+refutes: grp.homs.false-iso-quotients-iso-kernels
+references: []

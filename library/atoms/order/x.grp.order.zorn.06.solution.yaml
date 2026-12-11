@@ -1,0 +1,30 @@
+id: x.grp.order.zorn.06.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  (a) $M \subseteq C_G(M)$ because $M$ is abelian. Let $g \in C_G(M)$. The subgroup $\langle M \cup \lbrace g \rbrace \rangle$ is abelian: $g$ commutes with every element of $M$ and with itself, the elements of $M$ commute with one another, and a set of pairwise commuting elements generates an abelian subgroup, since products of commuting elements and their inverses commute. It contains $M$, so by maximality it equals $M$, and $g \in M$. So $C_G(M) = M$.
+
+  (b) Let $B$ be an abelian subgroup with $A \subseteq B$. Every element of $B$ commutes with every element of $A$, so $B \subseteq C_G(A) = A$. So $B = A$, and $A$ is maximal among abelian subgroups.
+
+  (c) An element $z$ of $Z(G)$ commutes with everything, so $z \in C_G(M) = M$ by (a). For $g \in G$, the cyclic subgroup $\langle g \rangle$ is abelian, so by [[grp.order.inductive-properties-of-subgroups]] (a) it lies in a maximal abelian subgroup, which then contains $g$. So the maximal abelian subgroups cover $G$.
+
+  In $S_3$, $D_4$ and $Q_8$ the script checks (a) and (c) on the maximal abelian subgroups of [[grp.order.eg-maximal-abelian-subgroups]]. A maximal abelian subgroup need not be normal: $\langle (1\,2) \rangle$ in $S_3$.
+source:
+  path: lessons/groups/order/07-zorn.md
+  first: 670
+  last: 693
+solves: x.grp.order.zorn.06
+techniques:
+- atom: tech.take-a-maximal-object-by-zorn
+  citation: '[[tech.take-a-maximal-object-by-zorn]] in (c), for groups that are not finite.'
+references:
+- grp.cosets.centraliser
+- grp.order.eg-maximal-abelian-subgroups
+- grp.order.inductive-properties-of-subgroups
+- tech.take-a-maximal-object-by-zorn
+annotations:
+  technique_note:
+  - '[[tech.take-a-maximal-object-by-zorn]] in (c), for groups that are not finite.'
+  related_uses:
+  - '[[grp.cosets.centraliser]]; Exercise 4; [[grp.order.eg-maximal-abelian-subgroups]].'

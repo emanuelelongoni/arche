@@ -1,0 +1,30 @@
+id: x.grp.products.complements-and-splitting.19.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** A, C, B, D, F. Lines E and G do not belong.
+
+  A introduces $n$ and $h$; C expresses conjugation by $g$ through them; B removes $n$ because it is central; D concludes that $H$ is normal; F combines this with the normality of $N$. Line E is false in general: $h$ is an element of $H$, which need not be central. Line G is false in general: $G/N$ need not be abelian (for $G = C_2 \times S_3$ and $N = C_2 \times 1$, $G/N \cong S_3$).
+
+  So a central subgroup with a complement is a direct factor; in particular in an abelian group every complemented subgroup is a direct factor.
+source:
+  path: lessons/groups/products/09-complements-and-splitting.md
+  first: 941
+  last: 966
+solves: x.grp.products.complements-and-splitting.19
+techniques:
+- atom: tech.recognise-a-product-from-inside
+  citation: '[[tech.recognise-a-product-from-inside]].'
+references:
+- grp.extensions.central-coprime-is-direct
+- grp.products.false-complemented-is-direct-factor
+- grp.products.retraction-gives-direct-factor
+- tech.recognise-a-product-from-inside
+annotations:
+  technique_note:
+  - '[[tech.recognise-a-product-from-inside]].'
+  related_uses:
+  - Contrast [[grp.products.false-complemented-is-direct-factor]], where $N$ is not central. The same
+    conclusion, from a different hypothesis, is [[grp.products.retraction-gives-direct-factor]]; and [[grp.extensions.central-coprime-is-direct]]
+    supplies the complement when the orders are coprime.

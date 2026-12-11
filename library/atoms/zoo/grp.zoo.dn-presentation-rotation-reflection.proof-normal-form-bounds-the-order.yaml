@@ -1,0 +1,62 @@
+id: grp.zoo.dn-presentation-rotation-reflection.proof-normal-form-bounds-the-order
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof 1 of the characterisation theorem (parts 1 to 4): the normal form bounds the order, and the multiplication rule gives the map.**
+
+  *Idea.* The relation $srs = r^{-1}$ lets every $s$ be moved to the left of every $r$, so every element can be written $s^a r^k$ ([[tech.rewrite-to-a-normal-form]]). The product of two such expressions is given by a rule that mentions only the relations, so it is the same rule in $D_n$ and in $G$; sending $\sigma^a\rho^k$ to $s^a r^k$ is then a homomorphism.
+
+  *The equivalent forms of the relation.* Given $s^2 = e$, so that $s^{-1} = s$: multiplying $srs = r^{-1}$ on the left by $s$ gives $rs = sr^{-1}$, on the right by $s$ gives $sr = r^{-1}s$, and on the right by $r$ gives $(sr)^2 = e$; each step can be undone. Since $r^n = e$, $r^{-1} = r^{n-1}$.
+
+  *Part 1.* Exactly as in part 3 of [[grp.zoo.dn-normal-form.proof-coset-of-the-rotations]], which used only $\sigma^2 = e$ and $\sigma\rho\sigma = \rho^{-1}$, we get $r^k s = s r^{-k}$ and
+
+  $$(s^a r^k)(s^b r^l) = s^{a+b} r^{(-1)^b k + l} \qquad (\ast)$$
+
+  for all integers $a, b, k, l$. Let $N$ be the set of elements $s^a r^k$. Because $r^n = e$ and $s^2 = e$, each of them equals one with $a \in \lbrace 0, 1 \rbrace$ and $0 \le k < n$, so $N$ has at most $2n$ elements. $N$ contains $e$, $r$ and $s$; it is closed under products by $(\ast)$; and it is closed under inverses, since $(r^k)^{-1} = r^{-k}$ and $(sr^k)^{-1} = r^{-k}s = s r^{k}$. So $N$ is a subgroup containing the generators, and $N = G$ ([[grp.foundations.generated-subgroup]], [[tech.check-on-generators]]).
+
+  *Part 2.* By [[grp.zoo.dn-normal-form]] every element of $D_n$ is $\sigma^a\rho^k$ for exactly one pair $(a, k)$ with $a \in \lbrace 0, 1 \rbrace$ and $0 \le k < n$. Define $\varphi(\sigma^a\rho^k) = s^a r^k$ for these pairs. Then $\varphi(\sigma^a\rho^k) = s^a r^k$ holds for all integers $a, k$, because changing $a$ by a multiple of $2$ or $k$ by a multiple of $n$ changes neither side. The rule $(\ast)$ holds in $D_n$ and in $G$, so
+
+  $$\varphi\big((\sigma^a\rho^k)(\sigma^b\rho^l)\big) = \varphi\big(\sigma^{a+b}\rho^{(-1)^b k + l}\big) = s^{a+b}r^{(-1)^b k + l} = \varphi(\sigma^a\rho^k)\,\varphi(\sigma^b\rho^l),$$
+
+  and $\varphi$ is a homomorphism. It is surjective by part 1. It is the only homomorphism with the given values at $\rho$ and $\sigma$, because these generate $D_n$. By the first isomorphism theorem ([[grp.homs.first-isomorphism]]) $G \cong D_n/\ker\varphi$, and the quotient has $2n/|\ker\varphi|$ elements ([[grp.cosets.lagrange]]), so $|G| \cdot |\ker\varphi| = 2n$.
+
+  *Part 3.* (i) $\Leftrightarrow$ (ii): $\varphi$ is a surjective map from a set of $2n$ elements, so it is a bijection exactly when $G$ has $2n$ elements. (ii) $\Rightarrow$ (iii): an isomorphism preserves orders and carries $\langle \rho \rangle$ onto $\langle r \rangle$, and $\rho$ has order $n$ with $\sigma \notin \langle \rho \rangle$. (iii) $\Rightarrow$ (i): $\langle r \rangle$ has $n$ elements, and the coset $s\langle r \rangle$ has $n$ elements and is disjoint from $\langle r \rangle$ because $s \notin \langle r \rangle$; so $|G| \ge 2n$, and $|G| \le 2n$ by part 1.
+
+  *Part 4.* Let $n \ge 3$ and let $r$ have order $n$. Suppose $s \in \langle r \rangle$ (this includes the case $s = e$). Then $s$ commutes with $r$, so $r^{-1} = srs = r s^2 = r$, hence $r^2 = e$ and $n \le 2$, a contradiction. So $s \notin \langle r \rangle$. $\blacksquare$
+source:
+  path: lessons/groups/zoo/04-dihedral-groups.md
+  first: 348
+  last: 373
+cited_uses:
+- atom: grp.cosets.coset
+  citation: '[[grp.zoo.dn-normal-form]], [[grp.foundations.generated-subgroup]], [[grp.homs.first-isomorphism]],
+    [[grp.cosets.lagrange]], [[grp.cosets.coset]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.zoo.dn-normal-form]], [[grp.foundations.generated-subgroup]], [[grp.homs.first-isomorphism]],
+    [[grp.cosets.lagrange]], [[grp.cosets.coset]].'
+- atom: grp.foundations.generated-subgroup
+  citation: '[[grp.zoo.dn-normal-form]], [[grp.foundations.generated-subgroup]], [[grp.homs.first-isomorphism]],
+    [[grp.cosets.lagrange]], [[grp.cosets.coset]].'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.zoo.dn-normal-form]], [[grp.foundations.generated-subgroup]], [[grp.homs.first-isomorphism]],
+    [[grp.cosets.lagrange]], [[grp.cosets.coset]].'
+- atom: grp.zoo.dn-normal-form
+  citation: '[[grp.zoo.dn-normal-form]], [[grp.foundations.generated-subgroup]], [[grp.homs.first-isomorphism]],
+    [[grp.cosets.lagrange]], [[grp.cosets.coset]].'
+legacy_target: grp.zoo.dn-presentation-rotation-reflection
+references:
+- grp.cosets.coset
+- grp.cosets.lagrange
+- grp.foundations.generated-subgroup
+- grp.homs.first-isomorphism
+- grp.zoo.dn-normal-form
+- grp.zoo.dn-normal-form.proof-coset-of-the-rotations
+- tech.check-on-generators
+- tech.rewrite-to-a-normal-form
+annotations:
+  uses_note:
+  - '[[grp.zoo.dn-normal-form]], [[grp.foundations.generated-subgroup]], [[grp.homs.first-isomorphism]],
+    [[grp.cosets.lagrange]], [[grp.cosets.coset]].'
+  packaging:
+  - Direct; part 4 by contradiction.

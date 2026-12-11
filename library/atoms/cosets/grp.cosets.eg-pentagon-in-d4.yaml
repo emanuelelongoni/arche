@@ -1,0 +1,18 @@
+id: grp.cosets.eg-pentagon-in-d4
+kind: example
+cluster: cosets
+status: draft
+body: |-
+  **Example (five subgroups of $D_4$ in the shape of a pentagon).** Let $D_4$ act on the vertices $1, 2, 3, 4$ of a square, with $r = (1\,2\,3\,4)$ and $s = (2\,4)$. Then $r^2 = (1\,3)(2\,4)$, $sr = (1\,4)(2\,3)$ and $sr^2 = (1\,3)$. Take
+
+  $$H = \langle s \rangle = \lbrace e, (2\,4) \rbrace, \quad L = \lbrace e, r^2, s, sr^2 \rbrace = \lbrace e, (1\,3)(2\,4), (2\,4), (1\,3) \rbrace, \quad K = \langle sr \rangle = \lbrace e, (1\,4)(2\,3) \rbrace .$$
+
+  Then $\lbrace e \rbrace < H < L < D_4$, and $K$ is comparable with none of $H$, $L$: it meets both in $\lbrace e \rbrace$, and its join with either is $D_4$, because $s \cdot sr = r$ and $r$ and $s$ generate $D_4$. Drawn by inclusion, the five subgroups $\lbrace e \rbrace, H, L, K, D_4$ form a pentagon: two chains from $\lbrace e \rbrace$ to $D_4$, one of length $3$ through $H$ and $L$, one of length $2$ through $K$.
+
+  Dedekind's law holds here, as it must: $K \cap L = \lbrace e \rbrace$, so $H(K \cap L) = H$; and $HK = \lbrace e, s, sr, r \rbrace$ meets $L$ in $\lbrace e, s \rbrace = H$. But $HK$ is not a subgroup (it contains $r$ and not $r^2$), and $KH = \lbrace e, sr, s, r^3 \rbrace$ differs from it: $(sr)s = r^{-1} = r^3$. So $H$ and $K$ do not permute, and the identity for joins fails ([[grp.cosets.false-modular-law-for-joins]]).
+source:
+  path: lessons/groups/cosets/06-dedekind-law.md
+  first: 278
+  last: 286
+references:
+- grp.cosets.false-modular-law-for-joins

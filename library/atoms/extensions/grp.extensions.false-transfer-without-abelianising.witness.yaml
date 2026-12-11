@@ -1,0 +1,14 @@
+id: grp.extensions.false-transfer-without-abelianising.witness
+kind: witness
+cluster: extensions
+status: draft
+body: |-
+  $G = H = S_3$, so $n = 1$ and a transversal is a single element $t$. The equation $g t = t h_1$ gives $h_1 = t^{-1} g t$. For $g = (1\,2)$, the transversal $t = e$ gives $h_1 = (1\,2)$ and the transversal $t = (1\,3)$ gives $h_1 = (1\,3)(1\,2)(1\,3) = (2\,3)$. For $n > 1$ even the order of the factors matters: in $S_4$ over $D_4$, with transversal $e, (2\,3), (3\,4)$ and $g = (1\,2\,3)$, the factors are $(1\,3)$, $(1\,2)(3\,4)$, $(1\,2\,3\,4)$, whose product in this order is $(1\,3)(2\,4)$ and in the opposite order is $e$.
+
+  *Where the argument fails.* In Proof A the new factor is $k_{g(i)}^{-1} h_i k_i$, and the $k$'s cancel only after the factors are reordered, which is allowed in $H/H'$ and not in $H$. For $n = 1$ the transfer is the quotient map $G \to G/G'$, and the witness shows two elements, $(1\,2)$ and $(2\,3)$, of the same coset of $G' = A_3$.
+source:
+  path: lessons/groups/extensions/06-transfer.md
+  first: 290
+  last: 298
+refutes: grp.extensions.false-transfer-without-abelianising
+references: []

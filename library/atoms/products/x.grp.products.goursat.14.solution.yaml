@@ -1,0 +1,29 @@
+id: x.grp.products.goursat.14.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  (a) If $L \ne G \times H$ is subdirect, [[grp.products.subdirect-is-fibre-product]] gives $G/A_0 \cong H/B_0 \ne 1$. Conversely, let $\varphi : G/M \to H/N$ be an isomorphism with $G/M \ne 1$. Let $\alpha : G \to H/N$ be the quotient map $G \to G/M$ followed by $\varphi$, and $\beta : H \to H/N$ the quotient map; both are surjective. By [[grp.products.fibre-product]] their fibre product $F$ is subdirect, with first axis part $\ker \alpha = M$. Since $M \ne G$, $F \ne G \times H$.
+
+  (b) $S_3 \times C_3$: the normal subgroups of $S_3$ are $1$, $A_3$, $S_3$, so its quotients have orders $6$, $2$, $1$; those of $C_3$ have orders $3$, $1$. No non-trivial quotient is shared, so the only subdirect product is $S_3 \times C_3$. $S_4 \times C_3$: the quotients of $S_4$ have orders $24$, $6$, $2$, $1$ (its normal subgroups are $1$, $V_4$, $A_4$, $S_4$, by [[grp.zoo.s4]]), and none has order $3$; again only the whole group. $A_5 \times A_5$: the two factors are isomorphic, so the diagonal is a proper subdirect product (and so is the graph of any automorphism).
+source:
+  path: lessons/groups/products/05-goursat.md
+  first: 810
+  last: 826
+solves: x.grp.products.goursat.14
+techniques:
+- atom: tech.project-onto-a-factor
+  citation: '[[tech.project-onto-a-factor]].'
+references:
+- grp.products.eg-a5-times-a4-no-subdirect
+- grp.products.false-subdirect-of-simple-is-everything
+- grp.products.fibre-product
+- grp.products.subdirect-is-fibre-product
+- grp.zoo.s4
+- tech.project-onto-a-factor
+annotations:
+  technique_note:
+  - '[[tech.project-onto-a-factor]].'
+  related_uses:
+  - '[[grp.products.eg-a5-times-a4-no-subdirect]]; [[grp.products.false-subdirect-of-simple-is-everything]];
+    Exercise 15.'

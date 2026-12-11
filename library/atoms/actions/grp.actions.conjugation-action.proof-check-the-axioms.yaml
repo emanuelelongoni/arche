@@ -1,0 +1,43 @@
+id: grp.actions.conjugation-action.proof-check-the-axioms
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof that conjugation is an action, and of items 1 to 4.**
+
+  *Idea.* Check the two axioms by multiplying out. Then each item is the definition of orbit, stabiliser, fixed point or kernel with $g \cdot x = g x g^{-1}$ written in, and the equation $g x g^{-1} = x$ rewritten as $gx = xg$.
+
+  *The axioms.* For $x \in G$, $e \cdot x = e x e^{-1} = x$. For $g, h, x \in G$,
+
+  $$(gh) \cdot x = (gh) x (gh)^{-1} = g (h x h^{-1}) g^{-1} = g \cdot (h \cdot x),$$
+
+  using $(gh)^{-1} = h^{-1} g^{-1}$ and associativity. So the rule is an action ([[grp.actions.action]]).
+
+  *Item 1.* The orbit of $x$ is $\lbrace g \cdot x : g \in G \rbrace$ by its definition ([[grp.actions.orbit]]), which is $\lbrace g x g^{-1} : g \in G \rbrace$.
+
+  *Item 2.* Multiplying on the right by $g$, or by $g^{-1}$ to go back, shows $g x g^{-1} = x \iff gx = xg$. So the stabiliser $\lbrace g : g \cdot x = x \rbrace$ ([[grp.actions.stabiliser]]) is $\lbrace g : gx = xg \rbrace = C_G(x)$.
+
+  *Item 3.* A fixed point is a point whose stabiliser is all of $G$. By item 2 that says $C_G(x) = G$, that is $gx = xg$ for every $g$, that is $x \in Z(G)$.
+
+  *Item 4.* $g$ lies in the kernel when $g x g^{-1} = x$, that is $gx = xg$, for every $x \in G$; that says $g \in Z(G)$. An action is faithful when its kernel is trivial, so this one is faithful exactly when $Z(G) = \lbrace e \rbrace$. $\blacksquare$
+source:
+  path: lessons/groups/actions/06-class-equation.md
+  first: 209
+  last: 230
+cited_uses:
+- atom: grp.actions.action
+  citation: '[[grp.actions.action]], [[grp.actions.orbit]], [[grp.actions.stabiliser]].'
+- atom: grp.actions.orbit
+  citation: '[[grp.actions.action]], [[grp.actions.orbit]], [[grp.actions.stabiliser]].'
+- atom: grp.actions.stabiliser
+  citation: '[[grp.actions.action]], [[grp.actions.orbit]], [[grp.actions.stabiliser]].'
+legacy_target: grp.actions.conjugation-action
+references:
+- grp.actions.action
+- grp.actions.orbit
+- grp.actions.stabiliser
+annotations:
+  uses_note:
+  - '[[grp.actions.action]], [[grp.actions.orbit]], [[grp.actions.stabiliser]].'
+  packaging:
+  - Direct.

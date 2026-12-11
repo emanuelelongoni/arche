@@ -1,0 +1,46 @@
+id: x.grp.abelian.p-groups.16.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  (a) *$K_\varphi$ is a complement.* It is a subgroup: $e = \varphi(e) e \in K_\varphi$, and $\varphi(k) k \cdot \varphi(k') k' = \varphi(k k')\, k k'$ and $(\varphi(k) k)^{-1} = \varphi(k^{-1}) k^{-1}$, since $\varphi$ is a homomorphism and $A$ is abelian. If $\varphi(k) k \in H$ then $k \in H$, so $k \in H \cap K = \lbrace e \rbrace$ and the element is $e$. The map $k \mapsto \varphi(k) k$ is injective, because the $K$-part of $\varphi(k) k$ in $H \times K$ is $k$; so $|K_\varphi| = |K| = |A| / |H|$, and $K_\varphi$ is a complement.
+
+  *Every complement is some $K_\varphi$, for one $\varphi$ only.* Let $\pi_H$ and $\pi_K$ be the projections of $A = H \times K$ onto its factors; they are homomorphisms because $A$ is abelian. Let $L$ be a complement of $H$. The restriction of $\pi_K$ to $L$ has kernel $L \cap H = \lbrace e \rbrace$, so it is injective, and $|L| = |K|$, so it is a bijection $L \to K$. Let $\sigma : K \to L$ be its inverse, a homomorphism, and $\varphi = \pi_H \circ \sigma$. For $k \in K$, $\sigma(k) = \pi_H(\sigma(k))\, \pi_K(\sigma(k)) = \varphi(k) k$, so $L = K_\varphi$. And $K_\varphi$ determines $\varphi$: $\varphi(k)$ is the $H$-part of the one element of $K_\varphi$ with $K$-part $k$. So complements of $H$ correspond one to one with homomorphisms $K \to H$.
+
+  (b) *Table*, for $p = 2$: $(a, b) = (1, 1), (2, 1), (1, 2), (2, 2), (3, 1), (3, 2), (3, 3)$ give $2, 2, 2, 4, 2, 4, 8$ complements; for $p = 3$, $(1, 1), (2, 1), (1, 2), (2, 2)$ give $3, 3, 3, 9$. *Guess:* $p^{\min(a, b)}$. *Proof.* By (a) the complements correspond to homomorphisms $\langle y \rangle \to \langle x \rangle$. Such a homomorphism is determined by the image $x^j$ of $y$, and $y \mapsto x^j$ defines a homomorphism exactly when $(x^j)^{p^b} = e$, that is, when $p^a$ divides $j p^b$. For $0 \le j < p^a$ that means $p^{a - \min(a, b)}$ divides $j$, which leaves $p^a / p^{a - \min(a,b)} = p^{\min(a, b)}$ values of $j$.
+
+  (c) *Conjecture:* the number of complements of $\langle u \rangle$ is $[A : \langle u \rangle]$. This fits every case above where $x$ has the largest order: $C_4 \times C_2$ has $2$, $C_4 \times C_4$ has $4$, $C_9 \times C_3$ has $3$, and $(\mathbb{Z}/16)^\times$ has $2$. *Proof.* Let $|u| = p^n$. By the splitting theorem $A = \langle u \rangle \times X$, and by the product theorem $X = \langle w_1 \rangle \times \cdots \times \langle w_s \rangle$ with $|w_j| = p^{f_j}$; each $f_j \le n$ because $u$ has the largest order. By (a) the complements correspond to homomorphisms $X \to \langle u \rangle$. A homomorphism out of a product of cyclic groups is given by choosing an image of each $w_j$ whose order divides $|w_j|$, and every such choice gives one; as in (b), $\langle u \rangle$ has exactly $p^{\min(f_j, n)} = p^{f_j}$ elements killed by $p^{f_j}$. So the number is $p^{f_1} \cdots p^{f_s} = |X| = [A : \langle u \rangle]$.
+
+  *What else a reader might find.* For a cyclic subgroup not of largest order the count can be $0$ (Exercise 1(c)). For $u$ of largest order in any finite abelian group $G$, not necessarily a $p$-group, the same count $[G : \langle u \rangle]$ holds, by the argument of (c): Exercise 14 gives $G = \langle u \rangle \times X$; part 2 of the product theorem writes $X$ as an internal direct product of cyclic subgroups $\langle w_j \rangle$; each $|w_j|$ divides $|u|$, because every element order divides the largest one ([[grp.abelian.exponent]]); and a cyclic group of order $m$ has exactly $d$ elements $z$ with $z^d = e$ for each divisor $d$ of $m$ ([[grp.foundations.subgroups-of-cyclic]]). So by (a) the count is $\prod_j |w_j| = |X|$; for instance, in $C_{12} \times C_2 = \langle x \rangle \times \langle y \rangle$ with $|x| = 12$ and $|y| = 2$, the subgroup $\langle xy \rangle$ has exactly $2$ complements. In $C_2 \times C_2$ each subgroup of order $2$ has $2$ complements, $|{\rm Hom}(C_2, C_2)| = 2$.
+source:
+  path: lessons/groups/abelian/05-p-groups.md
+  first: 847
+  last: 872
+solves: x.grp.abelian.p-groups.16
+techniques:
+- atom: tech.pin-down-a-map-by-generator-images
+  citation: '[[tech.project-onto-a-factor]], in (a); [[tech.pin-down-a-map-by-generator-images]], in (b)
+    and (c); [[tech.tabulate-and-guess]], in (b).'
+- atom: tech.project-onto-a-factor
+  citation: '[[tech.project-onto-a-factor]], in (a); [[tech.pin-down-a-map-by-generator-images]], in (b)
+    and (c); [[tech.tabulate-and-guess]], in (b).'
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.project-onto-a-factor]], in (a); [[tech.pin-down-a-map-by-generator-images]], in (b)
+    and (c); [[tech.tabulate-and-guess]], in (b).'
+references:
+- grp.abelian.dual-group
+- grp.abelian.exponent
+- grp.foundations.subgroups-of-cyclic
+- grp.products.complement
+- grp.products.goursat
+- tech.pin-down-a-map-by-generator-images
+- tech.project-onto-a-factor
+- tech.tabulate-and-guess
+annotations:
+  technique_note:
+  - '[[tech.project-onto-a-factor]], in (a); [[tech.pin-down-a-map-by-generator-images]], in (b) and (c);
+    [[tech.tabulate-and-guess]], in (b).'
+  related_uses:
+  - Complements of a normal subgroup in general are [[grp.products.complement]]; subgroups of a direct
+    product described through their projections are [[grp.products.goursat]]; homomorphisms into a cyclic
+    group are counted again for characters in [[grp.abelian.dual-group]].

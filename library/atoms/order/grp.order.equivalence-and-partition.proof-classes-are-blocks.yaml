@@ -1,0 +1,37 @@
+id: grp.order.equivalence-and-partition.proof-classes-are-blocks
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof A of the theorem: build both maps and compose them.**
+
+  *Idea.* Check by hand that classes form a partition and that "same block" is an equivalence relation, then check that each composite of the two rules is the identity.
+
+  *Statement 1.* Each class $[x]$ contains $x$ by reflexivity, so it is non-empty, and every $x \in X$ lies in a class, so the union of the classes is $X$. Two different classes are disjoint by [[grp.order.classes-equal-or-disjoint]]. So $X/{\sim}$ is a partition.
+
+  *Statement 2.* Let $P$ be a partition. For $x \in X$ let $B_x$ be the block containing $x$; it exists because the blocks cover $X$, and it is unique because different blocks are disjoint. *Reflexive:* $B_x$ contains $x$ and $x$. *Symmetric:* the condition "some block contains both $x$ and $y$" does not change when $x$ and $y$ are exchanged. *Transitive:* if a block $B$ contains $x, y$ and a block $B'$ contains $y, z$, then $y \in B \cap B'$, so $B = B'$ because different blocks are disjoint, and $B$ contains $x$ and $z$. The class of $x$ under $\sim_P$ is the set of $y$ that share a block with $x$; the only block containing $x$ is $B_x$, so that class is $B_x$. Every block $B$ is non-empty, and for any $x \in B$ we have $B = B_x$. So the classes of $\sim_P$ are exactly the blocks.
+
+  *Statement 3.* Starting from a partition $P$, statement 2 says that the classes of $\sim_P$ are the blocks of $P$, so $X/{\sim_P} = P$. Starting from an equivalence relation $\sim$, we show that $\sim_{X/\sim}$ is $\sim$. If $x \sim y$ then the class $[x]$ contains $x$ and $y$, so $x \sim_{X/\sim} y$. Conversely, if some class $[z]$ contains $x$ and $y$, then $z \sim x$ and $z \sim y$, so $x \sim z$ by symmetry and $x \sim y$ by transitivity. Each composite of the two rules is the identity, so each rule is a bijection and the other is its inverse.
+
+  *Statement 4.* Suppose ${\sim} \subseteq {\approx}$. If $y \in [x]_\sim$ then $x \sim y$, so $x \approx y$ and $y \in [x]_\approx$. So $[x]_\sim \subseteq [x]_\approx$: each block of $X/{\sim}$ lies in a block of $X/{\approx}$. Conversely, suppose every class of $\sim$ lies in some class of $\approx$, and let $x \sim y$. Then $x$ and $y$ both lie in $[x]_\sim$, which lies in some class $C$ of $\approx$. Two elements of one class of $\approx$ are related by $\approx$, as shown in the proof of statement 3, so $x \approx y$. $\blacksquare$
+source:
+  path: lessons/groups/order/02-equivalence-and-partition.md
+  first: 198
+  last: 213
+cited_uses:
+- atom: grp.order.classes-equal-or-disjoint
+  citation: '[[grp.order.equivalence-relation]], [[grp.order.partition]], [[grp.order.classes-equal-or-disjoint]].'
+- atom: grp.order.equivalence-relation
+  citation: '[[grp.order.equivalence-relation]], [[grp.order.partition]], [[grp.order.classes-equal-or-disjoint]].'
+- atom: grp.order.partition
+  citation: '[[grp.order.equivalence-relation]], [[grp.order.partition]], [[grp.order.classes-equal-or-disjoint]].'
+legacy_target: grp.order.equivalence-and-partition
+references:
+- grp.order.classes-equal-or-disjoint
+- grp.order.equivalence-relation
+- grp.order.partition
+annotations:
+  uses_note:
+  - '[[grp.order.equivalence-relation]], [[grp.order.partition]], [[grp.order.classes-equal-or-disjoint]].'
+  packaging:
+  - 'Direct: two explicit maps, each composite checked to be the identity; statement 4 by double inclusion.'

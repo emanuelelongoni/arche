@@ -1,0 +1,43 @@
+id: x.grp.permutations.cycles.15.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  (a) *Subgroup.* $e(A) = A$. If $\sigma(A) = A$ and $\tau(A) = A$ then $\sigma\tau(A) = \sigma(A) = A$. If $\sigma(A) = A$, applying $\sigma^{-1}$ gives $A = \sigma^{-1}(A)$. By the subgroup test, $H_A \le S_n$. *Order.* If $\sigma(A) = A$ then also $\sigma$ maps the complement $B$ of $A$ onto $B$, since $\sigma$ is a bijection of the whole set. So $\sigma$ restricts to a permutation of $A$ and a permutation of $B$, and is determined by the two. Conversely any permutation of $A$ and any permutation of $B$ together define an element of $H_A$. So $|H_A| = |\operatorname{Sym}(A)| \cdot |\operatorname{Sym}(B)| = k!\,(n-k)!$, by [[grp.permutations.sym-depends-only-on-cardinality]] for $A$, which has $k \ge 1$ elements, and for $B$ when $k < n$. When $k = n$, $B$ is empty and $\operatorname{Sym}(B)$ has one element, the empty map ([[grp.permutations.symmetric-group.proof-check-the-axioms]]), which agrees with $0! = 1$.
+
+  (b) $\sigma H_A = \tau H_A$ holds exactly when $\tau^{-1}\sigma \in H_A$ ([[grp.cosets.coset]]), that is $\tau^{-1}\sigma(A) = A$, that is $\sigma(A) = \tau(A)$ (apply $\tau$, or $\tau^{-1}$). So the rule $\sigma H_A \mapsto \sigma(A)$ is well defined and injective, from the left cosets of $H_A$ to the $k$-element subsets. It is surjective: any $k$-element subset $C$ is $\sigma(A)$ for some $\sigma$, for instance one that sends the elements of $A$ to those of $C$ in any order and those of $B$ to the rest. So the number of $k$-element subsets is the index $[S_n : H_A]$, which by Lagrange's theorem ([[grp.cosets.lagrange]]) is
+
+  $$\frac{|S_n|}{|H_A|} = \frac{n!}{k!\,(n-k)!} .$$
+
+  (c) The same three checks show that $K_A = \lbrace \sigma : \sigma(a) = a \text{ for all } a \in A \rbrace$ is a subgroup. Its elements are the permutations of $B$, extended by fixing $A$, so $|K_A| = (n-k)!$ and $[S_n : K_A] = n!/(n-k)!$. By the argument of (b), its left cosets correspond to the ways of sending the elements of $A$, in a fixed order, to $k$ distinct points: $n(n-1)\cdots(n-k+1)$ of them, the same number. For $k = 1$, $A = \lbrace n \rbrace$, this is the subgroup $H$ of Proof B of [[grp.permutations.order-of-sn]], of index $n$.
+source:
+  path: lessons/groups/permutations/01-cycles.md
+  first: 846
+  last: 869
+solves: x.grp.permutations.cycles.15
+techniques:
+- atom: tech.count-two-ways
+  citation: '[[tech.fibres-are-cosets]] (the permutations with the same image of $A$ form one coset) and
+    [[tech.count-two-ways]] (the number of cosets is both the index and the number of subsets).'
+- atom: tech.fibres-are-cosets
+  citation: '[[tech.fibres-are-cosets]] (the permutations with the same image of $A$ form one coset) and
+    [[tech.count-two-ways]] (the number of cosets is both the index and the number of subsets).'
+references:
+- grp.actions.orbit-stabiliser
+- grp.cosets.coset
+- grp.cosets.lagrange
+- grp.permutations.index-n-subgroups
+- grp.permutations.order-of-sn
+- grp.permutations.small-index-in-sn
+- grp.permutations.sym-depends-only-on-cardinality
+- grp.permutations.symmetric-group.proof-check-the-axioms
+- tech.count-two-ways
+- tech.fibres-are-cosets
+annotations:
+  technique_note:
+  - '[[tech.fibres-are-cosets]] (the permutations with the same image of $A$ form one coset) and [[tech.count-two-ways]]
+    (the number of cosets is both the index and the number of subsets).'
+  related_uses:
+  - The index computed here is the size of an orbit, by [[grp.actions.orbit-stabiliser]]. Subgroups of
+    small index in $S_n$, of which $H_A$ for $k = 1$ is the first example, are the subject of [[grp.permutations.small-index-in-sn]]
+    and [[grp.permutations.index-n-subgroups]].

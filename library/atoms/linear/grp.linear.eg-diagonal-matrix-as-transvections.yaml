@@ -1,0 +1,15 @@
+id: grp.linear.eg-diagonal-matrix-as-transvections
+kind: example
+cluster: linear
+status: draft
+body: |-
+  **Example ($\mathrm{diag}(a, a^{-1})$ as four elementary transvections).** Let $a \in F^\ast$. Running Proof A on $A = \mathrm{diag}(a, a^{-1})$ with $a \ne 1$: the first column has zero below the corner, so Step 1 adds row $1$ to row $2$, giving rows $(a, 0)$ and $(a, a^{-1})$; Step 2 adds $(1 - a)/a$ times row $2$ to row $1$, giving rows $(1, (1 - a)a^{-2})$ and $(a, a^{-1})$; Step 3 subtracts $a$ times row $1$ from row $2$, giving rows $(1, (1 - a)a^{-2})$ and $(0, 1)$, since $a^{-1} - (1 - a)a^{-1} = 1$; and this is $E_{12}((1 - a)a^{-2})$. So $E_{21}(-a) E_{12}((1 - a)a^{-1}) E_{21}(1)\, A = E_{12}(a^{-2} - a^{-1})$, and
+
+  $$\mathrm{diag}(a, a^{-1}) = E_{21}(-1)\; E_{12}(1 - a^{-1})\; E_{21}(a)\; E_{12}(a^{-2} - a^{-1}).$$
+
+  The identity holds for $a = 1$ too (the right side is $E_{21}(-1) E_{21}(1) = I$), and in every characteristic. With $a = 2$ in $\mathbb{F}_5$ ($a^{-1} = 3$, $a^{-2} = 4$) it is the factorisation $E_{21}(4) E_{12}(3) E_{21}(2) E_{12}(1)$ of the pair. A diagonal matrix other than $I$ cannot be written with fewer than four elementary transvections (Exercise 17).
+source:
+  path: lessons/groups/linear/04-transvections.md
+  first: 368
+  last: 374
+references: []

@@ -1,0 +1,45 @@
+id: x.tech.ask-for-the-converse.09.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* A cyclic group has exactly one subgroup of each order dividing its order ([[grp.foundations.subgroups-of-cyclic]]); in particular, for every prime $p$ dividing $|G|$, it has exactly one subgroup of order $p$. The statement is the converse of that prime-order case. The converse of the full theorem is true (Exercise 10), but its hypothesis asks about every divisor, and the hypothesis here asks only about primes, so it is weaker and Exercise 10 does not settle it. So test it on the small groups, and if a witness appears, look for the extra hypothesis.
+
+  **Answer.** False. $Q_8$ has exactly one subgroup of order $2$, namely $\lbrace \pm 1 \rbrace$, because $-1$ is its only element of order $2$; and $2$ is the only prime dividing $8$. But $Q_8$ is not cyclic: it has no element of order $8$.
+
+  It is a smallest witness. The non-cyclic groups of order less than $8$ are $V_4$ and $S_3$ ([[grp.classification.order-up-to-7]]), and each has three subgroups of order $2$. Of the non-cyclic groups of order $8$, $C_2 \times C_4$, $C_2^3$ and $D_4$ have $3$, $7$ and $5$ elements of order $2$, hence as many subgroups of order $2$; only $Q_8$ has one. Among the groups of order at most $15$ there is one more witness, the dicyclic group of order $12$ ([[grp.zoo.dic3]]).
+
+  With the extra hypothesis that $G$ is abelian, the statement is true: each $p$-part of $G$ then has a unique subgroup of order $p$, so it is cyclic ([[grp.abelian.unique-subgroup-of-order-p-cyclic]]), and a product of cyclic groups of coprime orders is cyclic ([[grp.products.crt]]).
+source:
+  path: lessons/techniques/ask-for-the-converse.md
+  first: 404
+  last: 423
+solves: x.tech.ask-for-the-converse.09
+techniques:
+- atom: tech.ask-for-the-converse
+  citation: '[[tech.ask-for-the-converse]], with [[tech.search-the-small-groups-first]] as its middle
+    step: the converse of the prime-order case is stated, the search finds the smallest witness $Q_8$,
+    and the extra hypothesis "abelian" repairs it.'
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.ask-for-the-converse]], with [[tech.search-the-small-groups-first]] as its middle
+    step: the converse of the prime-order case is stated, the search finds the smallest witness $Q_8$,
+    and the extra hypothesis "abelian" repairs it.'
+references:
+- grp.abelian.unique-subgroup-of-order-p-cyclic
+- grp.actions.false-unique-subgroup-of-order-p
+- grp.classification.order-up-to-7
+- grp.foundations.subgroups-of-cyclic
+- grp.pgroups.unique-subgroup-of-order-p
+- grp.products.crt
+- grp.zoo.dic3
+- grp.zoo.q8
+- tech.ask-for-the-converse
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.ask-for-the-converse]], with [[tech.search-the-small-groups-first]] as its middle step: the
+    converse of the prime-order case is stated, the search finds the smallest witness $Q_8$, and the extra
+    hypothesis "abelian" repairs it.'
+  related_uses:
+  - '[[grp.pgroups.unique-subgroup-of-order-p]], which finds all $p$-groups with this property; [[grp.actions.false-unique-subgroup-of-order-p]];
+    [[grp.zoo.q8]].'

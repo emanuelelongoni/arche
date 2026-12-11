@@ -1,0 +1,47 @@
+id: grp.abelian.annihilator-correspondence.proof-count
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **Proof A of the annihilator correspondence: inclusions and counts.**
+
+  *Idea.* Each annihilator contains, by definition, what it must; the sizes, all computed from the extension theorem and the double dual, leave no room for more.
+
+  *Part 1.* $H^\perp$ is the kernel of the homomorphism $\operatorname{res}_H$, so a subgroup. $X_\perp$ is the intersection of the kernels of the characters in $X$, so a subgroup.
+
+  *Part 2.* By part 2 of [[grp.abelian.character-extension]], $\operatorname{res}_H : \widehat{G} \to \widehat{H}$ is surjective with kernel $H^\perp$, so $\widehat{G}/H^\perp \cong \widehat{H}$ ([[grp.homs.first-isomorphism]]). Let $q : G \to G/H$ be the quotient map. The map $\widehat{G/H} \to \widehat{G}$, $\lambda \mapsto \lambda \circ q$, is a homomorphism (value by value), injective because $q$ is onto, and its image is $H^\perp$: each $\lambda \circ q$ is trivial on $H$, and each $\chi \in H^\perp$ factors through $q$ ([[grp.homs.quotient-universal-property]]). So $H^\perp \cong \widehat{G/H}$, and $|H^\perp| = |G/H| = [G : H]$ by part 3 of [[grp.abelian.character-extension]].
+
+  *A count for $X_\perp$.* Let $X \le \widehat{G}$. By [[grp.abelian.double-dual]], every character of $\widehat{G}$ is $\mathrm{ev}_g$ for exactly one $g$. Hence $\mathrm{ev}$ maps $X_\perp = \lbrace g : \mathrm{ev}_g(\chi) = 1 \text{ for all } \chi \in X \rbrace$ bijectively onto the annihilator of $X$ in $\widehat{\widehat{G}}$, which by part 2 applied to the finite abelian group $\widehat{G}$ has $[\widehat{G} : X]$ elements. So $|X_\perp| = [\widehat{G} : X] = |G| / |X|$.
+
+  *Part 3.* Every $\chi \in H^\perp$ is $1$ on $H$, so $H \subseteq (H^\perp)_\perp$. By the count, $|(H^\perp)_\perp| = |G| / |H^\perp| = |G| / [G : H] = |H|$. An inclusion between finite sets of the same size is an equality. Likewise every $g \in X_\perp$ is killed by every $\chi \in X$, so $X \subseteq (X_\perp)^\perp$, and $|(X_\perp)^\perp| = [G : X_\perp] = |G| / (|G| / |X|) = |X|$; so $X = (X_\perp)^\perp$. The two maps are therefore inverse bijections.
+
+  *Part 4.* If $H \le K$, a character trivial on $K$ is trivial on $H$, so $K^\perp \le H^\perp$. If $K^\perp \le H^\perp$, then $(H^\perp)_\perp \le (K^\perp)_\perp$, since a larger set of characters imposes more conditions; by part 3 this says $H \le K$. $\blacksquare$
+source:
+  path: lessons/groups/abelian/08-characters.md
+  first: 474
+  last: 491
+cited_uses:
+- atom: grp.abelian.character-extension
+  citation: '[[grp.abelian.character-extension]], [[grp.abelian.double-dual]], [[grp.homs.first-isomorphism]],
+    [[grp.homs.quotient-universal-property]].'
+- atom: grp.abelian.double-dual
+  citation: '[[grp.abelian.character-extension]], [[grp.abelian.double-dual]], [[grp.homs.first-isomorphism]],
+    [[grp.homs.quotient-universal-property]].'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.abelian.character-extension]], [[grp.abelian.double-dual]], [[grp.homs.first-isomorphism]],
+    [[grp.homs.quotient-universal-property]].'
+- atom: grp.homs.quotient-universal-property
+  citation: '[[grp.abelian.character-extension]], [[grp.abelian.double-dual]], [[grp.homs.first-isomorphism]],
+    [[grp.homs.quotient-universal-property]].'
+legacy_target: grp.abelian.annihilator-correspondence
+references:
+- grp.abelian.character-extension
+- grp.abelian.double-dual
+- grp.homs.first-isomorphism
+- grp.homs.quotient-universal-property
+annotations:
+  uses_note:
+  - '[[grp.abelian.character-extension]], [[grp.abelian.double-dual]], [[grp.homs.first-isomorphism]],
+    [[grp.homs.quotient-universal-property]].'
+  packaging:
+  - Direct; the main step compares sizes after proving an inclusion.

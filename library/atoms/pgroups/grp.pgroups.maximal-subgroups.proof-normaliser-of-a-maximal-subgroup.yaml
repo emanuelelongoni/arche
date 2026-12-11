@@ -1,0 +1,43 @@
+id: grp.pgroups.maximal-subgroups.proof-normaliser-of-a-maximal-subgroup
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof A of the theorem on maximal subgroups: the normaliser of a maximal subgroup.**
+
+  *Idea.* The normaliser of a maximal subgroup $M$ is strictly larger than $M$, so it is $G$. Then $G/M$ is a non-trivial $p$-group with no subgroups but the trivial one and itself, which forces order $p$.
+
+  *Part 1* is shown after the statement.
+
+  *Part 3.* Let $M$ be maximal. By [[grp.pgroups.normalisers-grow]], $M < N_G(M) \le G$. By maximality $N_G(M) = G$, so $M$ is normal. The quotient $G/M$ has order $p^j$ with $j \ge 1$, since $M \ne G$. By the correspondence theorem ([[grp.homs.correspondence]]) the subgroups of $G/M$ correspond to the subgroups $K$ with $M \le K \le G$, and by maximality there are only two of these, $M$ and $G$. So $G/M$ has exactly two subgroups. Choose $x \in G/M$ other than the identity; its order is $p^t$ with $t \ge 1$, so $y = x^{p^{t-1}}$ has order $p$ ([[grp.foundations.order-of-power]]). The subgroup $\langle y \rangle$ is not trivial, so it is all of $G/M$. Hence $|G/M| = p$, and a group of order $p$ is cyclic.
+
+  *Part 2.* If $M$ is maximal, part 3 gives $[G : M] = p$. Conversely, let $[G : M] = p$ and let $M \le K \le G$. Then $[G : K] \cdot [K : M] = p$ ([[grp.cosets.index-multiplicative]]), so $[K : M] = 1$ or $[G : K] = 1$, that is $K = M$ or $K = G$. And $M \ne G$. So $M$ is maximal. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/05-normalisers-grow.md
+  first: 264
+  last: 277
+cited_uses:
+- atom: grp.cosets.index-multiplicative
+  citation: '[[grp.pgroups.normalisers-grow]], [[grp.homs.correspondence]], [[grp.foundations.order-of-power]],
+    [[grp.cosets.index-multiplicative]].'
+- atom: grp.foundations.order-of-power
+  citation: '[[grp.pgroups.normalisers-grow]], [[grp.homs.correspondence]], [[grp.foundations.order-of-power]],
+    [[grp.cosets.index-multiplicative]].'
+- atom: grp.homs.correspondence
+  citation: '[[grp.pgroups.normalisers-grow]], [[grp.homs.correspondence]], [[grp.foundations.order-of-power]],
+    [[grp.cosets.index-multiplicative]].'
+- atom: grp.pgroups.normalisers-grow
+  citation: '[[grp.pgroups.normalisers-grow]], [[grp.homs.correspondence]], [[grp.foundations.order-of-power]],
+    [[grp.cosets.index-multiplicative]].'
+legacy_target: grp.pgroups.maximal-subgroups
+references:
+- grp.cosets.index-multiplicative
+- grp.foundations.order-of-power
+- grp.homs.correspondence
+- grp.pgroups.normalisers-grow
+annotations:
+  uses_note:
+  - '[[grp.pgroups.normalisers-grow]], [[grp.homs.correspondence]], [[grp.foundations.order-of-power]],
+    [[grp.cosets.index-multiplicative]].'
+  packaging:
+  - Direct.

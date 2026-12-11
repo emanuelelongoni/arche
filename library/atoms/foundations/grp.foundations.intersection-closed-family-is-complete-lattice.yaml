@@ -1,0 +1,25 @@
+id: grp.foundations.intersection-closed-family-is-complete-lattice
+kind: statement
+cluster: foundations
+status: draft
+body: |-
+  **Theorem (a family closed under intersections is a complete lattice).** Let $X$ be a set and $\mathcal{I}$ a family of subsets of $X$ that is closed under intersections, ordered by inclusion. Then $\mathcal{I}$ is a complete lattice, and for every subfamily $\mathcal{F} \subseteq \mathcal{I}$:
+
+  1. the meet of $\mathcal{F}$ is its intersection, $\bigwedge \mathcal{F} = \bigcap \mathcal{F}$;
+  2. the join of $\mathcal{F}$ is the intersection of the members of $\mathcal{I}$ that contain every member of $\mathcal{F}$:
+
+  $$\bigvee \mathcal{F} = \bigcap \Big\lbrace A \in \mathcal{I} : \bigcup \mathcal{F} \subseteq A \Big\rbrace ;$$
+
+  3. $X$ is the greatest element of $\mathcal{I}$, and $\bigcap \mathcal{I}$ is the least.
+
+  The join contains $\bigcup \mathcal{F}$, and it equals $\bigcup \mathcal{F}$ exactly when $\bigcup \mathcal{F}$ belongs to $\mathcal{I}$.
+source:
+  path: lessons/groups/foundations/09-subgroup-lattice.md
+  first: 204
+  last: 215
+references: []
+relations:
+- relation: same-idea-as
+  target: grp.foundations.generated-subgroup
+  reason: Both obtain the smallest member of a family containing given data as the intersection of all
+    members containing it; the join of the theorem is the generated subgroup when the family is the subgroups.

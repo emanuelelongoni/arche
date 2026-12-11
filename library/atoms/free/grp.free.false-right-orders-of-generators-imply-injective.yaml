@@ -1,0 +1,20 @@
+id: grp.free.false-right-orders-of-generators-imply-injective
+kind: refuted-claim
+cluster: free
+status: draft
+body: |-
+  **False: "if a homomorphism out of $\langle X \mid R \rangle$ sends each generator $x$ with a relator $x^k$ to an element of order exactly $k$, it is injective."**
+
+  *Why it is tempting.* For a cyclic group $\langle a \mid a^n \rangle$ it is true, and for $D_n$ with $n \ge 3$, a homomorphism sending $r$ to an element of order $n$ and $s$ to an element outside the subgroup that element generates is injective ([[grp.zoo.dn-presentation-rotation-reflection]]). Orders look like the only thing that a homomorphism can lose.
+
+  *Witnesses.* $\langle a, b \mid a^2, b^2 \rangle$ is infinite: it is the infinite dihedral group of [[grp.free.eg-two-reflections-of-the-line]]. Sending $a$ and $b$ to two different elements of $V_4$ other than $e$ satisfies the relators, each image has order exactly $2$, and the homomorphism cannot be injective, its target being finite. A finite witness: $\langle u, v \mid u^2, v^2, (uv)^6 \rangle \cong D_6$, of order $12$ ([[grp.free.dihedral-presentation]]), maps onto $D_3$ by $u \mapsto \sigma$, $v \mapsto \sigma\rho$, since $(\sigma \cdot \sigma\rho)^6 = \rho^6 = e$; both images have order exactly $2$, and the map is not injective, as $12 > 6$.
+
+  *Where the argument fails.* An injective homomorphism must keep the order of every element, not only of the generators. In the finite witness $uv$ has order $6$ and its image $\rho$ has order $3$: the kernel is $\lbrace e, (uv)^3 \rbrace$, which meets each of $\langle u \rangle$ and $\langle v \rangle$ only in $e$.
+source:
+  path: lessons/groups/free/08-von-dyck.md
+  first: 498
+  last: 506
+references:
+- grp.free.dihedral-presentation
+- grp.free.eg-two-reflections-of-the-line
+- grp.zoo.dn-presentation-rotation-reflection

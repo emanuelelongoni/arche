@@ -1,0 +1,32 @@
+id: x.grp.classification.orders-2p-pq-and-p-squared.03.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) False.
+
+  (a) By Cauchy's theorem $G$ has a subgroup of order $q$, a Sylow $q$-subgroup. The number of them divides $p$ and is congruent to $1$ modulo $q$ ([[grp.sylow.counting]]). The divisors of $p$ are $1$ and $p$, and $p \not\equiv 1 \pmod q$ because $2 \le p < q$. So there is exactly one subgroup of order $q$. Each of its conjugates is a subgroup of order $q$, hence equal to it, so it is normal.
+
+  (b) $S_3$, with $p = 2$, $q = 3$. Its subgroup $\lbrace e, (0\,1) \rbrace$ is not normal: conjugating by $(0\,1\,2)$ gives $\lbrace e, (1\,2) \rbrace$. The same happens in each of the three subgroups of order $2$, so none is normal.
+
+  (c) $m = 7$, $n = 3$, $t = 2$: $\gcd(7, 3) = 1$ and $2^3 = 8 \equiv 1 \pmod 7$, but $2 \not\equiv 1$. What matters for prime $m$ is not whether $n$ is coprime to $m$ but whether $n$ shares a factor with $m - 1$, the order of the group of units ([[grp.classification.twist-congruence]], part 4).
+source:
+  path: lessons/groups/classification/04-orders-2p-pq-and-p-squared.md
+  first: 464
+  last: 487
+solves: x.grp.classification.orders-2p-pq-and-p-squared.03
+techniques:
+- atom: tech.narrow-the-sylow-count
+  citation: '[[tech.narrow-the-sylow-count]] in (a). Parts (b) and (c) are settled by a witness.'
+references:
+- grp.classification.twist-congruence
+- grp.sylow.counting
+- grp.sylow.order-p2q
+- grp.sylow.order-pq
+- tech.narrow-the-sylow-count
+annotations:
+  technique_note:
+  - '[[tech.narrow-the-sylow-count]] in (a). Parts (b) and (c) are settled by a witness.'
+  related_uses:
+  - Part (a) is the first step of [[grp.sylow.order-pq]] and of [[grp.sylow.order-p2q]]. Part (b) is false
+    for every non-abelian group of order $pq$, by Exercise 11.

@@ -1,0 +1,33 @@
+id: x.grp.solvable.derived-subgroup.01.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  **Answer.** For the three abelian groups: $G' = \lbrace e \rbrace$, $Z(G) = G$, $G^{\mathrm{ab}} \cong G$. For $D_4$: $D_4' = Z(D_4) = \lbrace e, r^2 \rbrace$ and $D_4^{\mathrm{ab}}$ is a Klein four-group. For $Q_8$: $Q_8' = Z(Q_8) = \lbrace \pm 1 \rbrace$ and $Q_8^{\mathrm{ab}}$ is a Klein four-group.
+
+  *Abelian groups.* All commutators are $e$, so $G' = \lbrace e \rbrace$ and $G^{\mathrm{ab}} = G / \lbrace e \rbrace \cong G$; every element is central.
+
+  *$D_4$.* By [[grp.solvable.eg-derived-subgroup-of-dihedral-groups]] with $n = 4$, $D_4' = \langle r^2 \rangle = \lbrace e, r^2 \rbrace$ and the abelianisation is a Klein four-group. For the centre: $r^2$ commutes with $r$, and $s r^2 s^{-1} = r^{-2} = r^2$, so $r^2$ commutes with both generators and is central. No other non-identity element is central: $r$ and $r^3$ do not commute with $s$ (since $srs^{-1} = r^{-1} \ne r$), and $r^k s$ does not commute with $r$, because $r (r^k s) r^{-1} = r^{k+1} s r^{-1} = r^{k+2} s \ne r^k s$.
+
+  *$Q_8$.* By [[grp.solvable.eg-derived-subgroup-of-q8]], $Q_8' = \lbrace \pm 1 \rbrace$ with abelianisation a Klein four-group. The element $-1$ is central, and none of $\pm i, \pm j, \pm k$ is, since each fails to commute with one of $i, j$.
+
+  In every group of order $8$, then, $G' \le Z(G)$, with equality for the two non-abelian ones. So $D_4$ and $Q_8$ cannot be told apart by their derived subgroups, centres or abelianisations; they differ in their numbers of elements of order $2$.
+source:
+  path: lessons/groups/solvable/02-derived-subgroup.md
+  first: 377
+  last: 398
+solves: x.grp.solvable.derived-subgroup.01
+techniques: []
+references:
+- grp.classification.order-8
+- grp.pgroups.order-p-cubed
+- grp.solvable.eg-derived-subgroup-of-dihedral-groups
+- grp.solvable.eg-derived-subgroup-of-q8
+annotations:
+  technique_note:
+  - None from the registry. The derived subgroups are read off from the worked examples, and the centres
+    are found by testing commutation with the generators.
+  related_uses:
+  - 'That this list is all the groups of order $8$ is [[grp.classification.order-8]]. For a non-abelian
+    group of order $p^3$ the same pattern holds: $G'' = Z(G)$ has order $p$ ([[grp.pgroups.order-p-cubed]]).
+    Exercise 9 explains why $G'' \le Z(G)$ here: $G/Z(G)$ is abelian.'

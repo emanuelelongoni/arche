@@ -1,0 +1,39 @@
+id: x.grp.foundations.coprime-orders.03.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answer.** (a) False. (b) True. (c) True. (d) False.
+
+  (a) In $\mathbb{Z}/2$, $a = b = 1$ have order $2$ and $a + b = 0$ has order $1$, not $4$.
+
+  (b) This is part 1 of [[grp.foundations.order-of-commuting-product]]: with $L$ the least common multiple, $(ab)^L = a^L b^L = e$.
+
+  (c) Let $m = |a|$, $n = |b|$, $d = \gcd(m, n)$. By part 1 of [[grp.foundations.order-of-commuting-product]], $|ab|$ divides $\operatorname{lcm}(m, n) = mn/d$, so $mn = |ab| \le mn/d$, which forces $d = 1$.
+
+  (d) In $S_3$, $(1\,2)$ and $(1\,2\,3)$ have orders $2$ and $3$ and their product $(2\,3)$ has order $2$ ([[grp.foundations.false-coprime-orders-without-commuting]]).
+source:
+  path: lessons/groups/foundations/13-coprime-orders.md
+  first: 644
+  last: 670
+solves: x.grp.foundations.coprime-orders.03
+techniques:
+- atom: tech.drop-a-hypothesis
+  citation: '[[tech.drop-a-hypothesis]]: (a) drops coprimality and (d) drops commutativity from the theorem
+    on coprime orders, and each has a witness; (c) shows that for commuting elements coprimality is necessary
+    as well as sufficient.'
+references:
+- grp.cosets.lagrange
+- grp.foundations.false-commuting-product-order-is-lcm
+- grp.foundations.false-coprime-orders-without-commuting
+- grp.foundations.false-order-of-product-divides-lcm
+- grp.foundations.order-of-commuting-product
+- tech.drop-a-hypothesis
+annotations:
+  technique_note:
+  - '[[tech.drop-a-hypothesis]]: (a) drops coprimality and (d) drops commutativity from the theorem on
+    coprime orders, and each has a witness; (c) shows that for commuting elements coprimality is necessary
+    as well as sufficient.'
+  related_uses:
+  - '[[grp.foundations.false-commuting-product-order-is-lcm]]; [[grp.foundations.false-order-of-product-divides-lcm]],
+    which is (b) without commutativity; [[grp.cosets.lagrange]] and its converse.'

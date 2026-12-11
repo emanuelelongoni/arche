@@ -1,0 +1,17 @@
+id: grp.pgroups.false-order-p-cubed-abelian.witness
+kind: witness
+cluster: pgroups
+status: draft
+body: |-
+  For $p = 2$: $D_4$ (above) and $Q_8$. For every prime $p$: the group of upper unitriangular $3 \times 3$ matrices over $\mathbb{F}_p$ ([[grp.zoo.heisenberg-p]]). Writing $(a, b, c)$ for the matrix with $a$ and $b$ just above the diagonal and $c$ in the top right corner, the product is $(a, b, c)(a', b', c') = (a + a', b + b', c + c' + ab')$. Then $(1, 0, 0)(0, 1, 0) = (1, 1, 1)$ and $(0, 1, 0)(1, 0, 0) = (1, 1, 0)$, which differ. For $p = 3$ this group has order $27$, centre $\lbrace (0, 0, c) \rbrace$ of order $3$, and every element other than the identity has order $3$; so even "exponent $p$" does not force commutativity when $p$ is odd ([[grp.pgroups.false-exponent-p-abelian]]), although every group of exponent $2$ is abelian ([[grp.foundations.exponent-two-abelian]]).
+
+  *Where the argument fails.* In Proof A the centre now has order $p$, $p^2$ or $p^3$. The case $p^2$ is still refuted, since the quotient would have order $p$. But a centre of order $p$ leaves a quotient of order $p^2$, which may be $C_p \times C_p$, and the lemma on cyclic quotients says nothing. In Proof B a centraliser of order $p^2$ fits strictly between a centre of order $p$ and a group of order $p^3$. In Proof C a subgroup of order $p$ has index $p^2$, not $p$, so it need not be normal.
+source:
+  path: lessons/groups/pgroups/02-order-p-squared.md
+  first: 296
+  last: 304
+refutes: grp.pgroups.false-order-p-cubed-abelian
+references:
+- grp.foundations.exponent-two-abelian
+- grp.pgroups.false-exponent-p-abelian
+- grp.zoo.heisenberg-p

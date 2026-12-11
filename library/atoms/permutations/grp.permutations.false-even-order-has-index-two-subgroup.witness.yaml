@@ -1,0 +1,19 @@
+id: grp.permutations.false-even-order-has-index-two-subgroup.witness
+kind: witness
+cluster: permutations
+status: draft
+body: |-
+  $A_4$, of order $12$, by [[grp.permutations.a4-no-subgroup-of-order-6]]. It is the smallest witness. A group of even order less than $12$ has order $2$, $4$, $6$, $8$ or $10$. Order $2$: the trivial subgroup has index $2$. Orders $4$ and $8$: a group of prime power order has a subgroup of each order dividing its order ([[grp.pgroups.subgroups-of-every-order]]), so one of order $2$, respectively $4$. Orders $6$ and $10$: Cauchy's theorem gives an element of order $3$, respectively $5$, and it generates a subgroup of index $2$.
+
+  *Where the argument fails.* An element of order $2$ gives a subgroup of order $2$, not of index $2$. A subgroup of index $2$ must contain every square ([[grp.cosets.index-two-contains-squares]]), and in $A_4$ the squares are $e$ and the eight $3$-cycles, already nine of the twelve elements. The same statement is [[grp.cosets.false-even-order-has-index-two]]; it does hold for groups of order $2m$ with $m$ odd ([[grp.permutations.order-twice-odd]]).
+source:
+  path: lessons/groups/permutations/09-s4-and-a4.md
+  first: 496
+  last: 504
+refutes: grp.permutations.false-even-order-has-index-two-subgroup
+references:
+- grp.cosets.false-even-order-has-index-two
+- grp.cosets.index-two-contains-squares
+- grp.permutations.a4-no-subgroup-of-order-6
+- grp.permutations.order-twice-odd
+- grp.pgroups.subgroups-of-every-order

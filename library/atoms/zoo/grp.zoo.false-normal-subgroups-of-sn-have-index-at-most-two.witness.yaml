@@ -1,0 +1,16 @@
+id: grp.zoo.false-normal-subgroups-of-sn-have-index-at-most-two.witness
+kind: witness
+cluster: zoo
+status: draft
+body: |-
+  $V \trianglelefteq S_4$, of order $4$ and index $6$ ([[grp.zoo.s4-normal-series]]). The action on the three splittings, $S_4 \to \mathrm{Sym}(\Pi) \cong S_3$, is a homomorphism out of $S_4$ whose kernel, $V$, is none of $1$, $A_4$, $S_4$ ([[grp.zoo.s4-quotient-by-v4]]).
+
+  *Where the argument fails.* The proof for $n \ge 5$ has two steps. Let $N \ne 1$ be normal in $S_n$. First, $N \cap A_n \ne 1$: otherwise $N$ maps injectively to $S_n / A_n$ (the kernel of that map is $N \cap A_n$), so $|N| \le 2$; then the non-identity element of $N$ is alone in its conjugacy class, so it is central; but $Z(S_n) = 1$ for $n \ge 3$, since if $\sigma(i) = j \ne i$ and $k \notin \lbrace i, j \rbrace$, conjugating $\sigma$ by $(j\,k)$ gives a permutation sending $i$ to $k$ rather than $j$. Second, $N \cap A_n$ is a non-trivial normal subgroup of $A_n$, hence equal to $A_n$ because $A_n$ is simple; so $A_n \le N$, and $N$ is $A_n$ or $S_n$. For $n = 4$ the first step still works, and the second fails: $A_4$ is not simple, $V$ is normal in it, and $N = V$ meets $A_4$ in $V \ne A_4$.
+source:
+  path: lessons/groups/zoo/10-symmetric-group-s4.md
+  first: 464
+  last: 472
+refutes: grp.zoo.false-normal-subgroups-of-sn-have-index-at-most-two
+references:
+- grp.zoo.s4-normal-series
+- grp.zoo.s4-quotient-by-v4

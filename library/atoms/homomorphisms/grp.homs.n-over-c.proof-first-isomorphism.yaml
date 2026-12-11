@@ -1,0 +1,47 @@
+id: grp.homs.n-over-c.proof-first-isomorphism
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof of the N/C theorem.**
+
+  *Idea.* Conjugation is a homomorphism into automorphisms; restrict it to the elements that carry $H$ to itself, and read off the kernel.
+
+  Let $g \in N_G(H)$, so $g H g^{-1} = H$ ([[grp.cosets.normaliser]]). The conjugation $c_g$ is an automorphism of $G$ ([[grp.homs.conjugation-automorphism]]) carrying $H$ onto $H$, so its restriction $\gamma_g \colon H \to H$ is a homomorphism, injective because $c_g$ is and onto because $c_g(H) = H$: $\gamma_g \in \operatorname{Aut}(H)$.
+
+  For $g, g' \in N_G(H)$ and $h \in H$, $\gamma_{g g'}(h) = g g' h g'^{-1} g^{-1} = \gamma_g(\gamma_{g'}(h))$, so $\gamma_{gg'} = \gamma_g \gamma_{g'}$ and $\gamma$ is a homomorphism.
+
+  Its kernel is the set of $g \in N_G(H)$ with $g h g^{-1} = h$ for every $h \in H$, that is $N_G(H) \cap C_G(H)$ ([[grp.cosets.centraliser]]). Every element of $C_G(H)$ satisfies $g h g^{-1} = h$ for all $h \in H$, so $g H g^{-1} = H$ and $C_G(H) \subseteq N_G(H)$; the kernel is $C_G(H)$. A kernel is normal, and by the first isomorphism theorem ([[grp.homs.first-isomorphism]]) $N_G(H)/C_G(H)$ is isomorphic to the image of $\gamma$, a subgroup of $\operatorname{Aut}(H)$.
+
+  If $H$ is normal in $G$ then $g H g^{-1} = H$ for every $g$, so $N_G(H) = G$. If $H = G$ then $C_G(G) = Z(G)$, and the image of $\gamma$ is the set of all conjugations, $\operatorname{Inn}(G)$. $\blacksquare$
+source:
+  path: lessons/groups/homomorphisms/11-characteristic-subgroups.md
+  first: 383
+  last: 398
+cited_uses:
+- atom: grp.cosets.centraliser
+  citation: '[[grp.cosets.normaliser]], [[grp.cosets.centraliser]], [[grp.homs.conjugation-automorphism]],
+    [[grp.homs.first-isomorphism]].'
+- atom: grp.cosets.normaliser
+  citation: '[[grp.cosets.normaliser]], [[grp.cosets.centraliser]], [[grp.homs.conjugation-automorphism]],
+    [[grp.homs.first-isomorphism]].'
+- atom: grp.homs.conjugation-automorphism
+  citation: '[[grp.cosets.normaliser]], [[grp.cosets.centraliser]], [[grp.homs.conjugation-automorphism]],
+    [[grp.homs.first-isomorphism]].'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.cosets.normaliser]], [[grp.cosets.centraliser]], [[grp.homs.conjugation-automorphism]],
+    [[grp.homs.first-isomorphism]].'
+legacy_target: grp.homs.n-over-c
+references:
+- grp.cosets.centraliser
+- grp.cosets.normaliser
+- grp.homs.conjugation-automorphism
+- grp.homs.first-isomorphism
+- tech.act-on-normal-subgroup-by-automorphisms
+annotations:
+  uses_note:
+  - '[[grp.cosets.normaliser]], [[grp.cosets.centraliser]], [[grp.homs.conjugation-automorphism]], [[grp.homs.first-isomorphism]].'
+  packaging:
+  - Direct. One idea, the first isomorphism theorem for $\gamma$; checking by hand that $g C_G(H) \mapsto
+    \gamma_g$ is a well-defined injective homomorphism is the same idea unpacked. Its use is the technique
+    [[tech.act-on-normal-subgroup-by-automorphisms]].

@@ -1,0 +1,20 @@
+id: grp.foundations.eg-multiples-in-z12
+kind: example
+cluster: foundations
+status: draft
+body: |-
+  **Example (multiples in $\mathbb{Z}/12$).** In the residues modulo $12$ under addition ([[grp.foundations.eg-residues-under-addition]]) the power $a^n$ is written $na$, a *multiple* of $a$ ([[grp.foundations.integer-powers]]). The multiples $k \cdot 5$ for $k = 0, 1, \ldots, 11$ are
+
+  $$0,\ 5,\ 10,\ 3,\ 8,\ 1,\ 6,\ 11,\ 4,\ 9,\ 2,\ 7 ,$$
+
+  every residue once. Negative multiples use the inverse: $(-1)\cdot 5 = -5 = 7$, and $(-3) \cdot 5 = 3 \cdot 7 = 21 = 9$, which is the law $(-n)a = n(-a)$. Since $12 \cdot 5 = 0$, multiples can be reduced: $7 \cdot 5 = 35 = 11$, and also $7 \cdot 5 = (7 - 12) \cdot 5 = 5 \cdot 7 = 35 = 11$.
+
+  The law $(ab)^n = a^n b^n$ becomes $n(a + b) = na + nb$. It holds for every pair, for instance $3(x + y) = 3x + 3y$ for all residues $x, y$, because addition of residues is commutative: statement 2 of [[grp.foundations.commuting-powers]] with nothing to check.
+source:
+  path: lessons/groups/foundations/05-exponents.md
+  first: 366
+  last: 374
+references:
+- grp.foundations.commuting-powers
+- grp.foundations.eg-residues-under-addition
+- grp.foundations.integer-powers

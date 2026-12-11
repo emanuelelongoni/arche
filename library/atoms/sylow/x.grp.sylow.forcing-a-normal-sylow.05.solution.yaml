@@ -1,0 +1,32 @@
+id: x.grp.sylow.forcing-a-normal-sylow.05.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  **Answer.** False.
+
+  The arithmetic allows a counterexample: $80 = 5 \cdot 16$, and $16 \equiv 1 \pmod 5$, so $n_5 \in \lbrace 1, 16 \rbrace$. Here is a group with $n_5 = 16$. Let $F$ be a field with $16$ elements, for example $\mathbb{F}_2[t]/(t^4 + t + 1)$. That quotient is a field because $t^4 + t + 1$ is irreducible over $\mathbb{F}_2$: it has no root, since $0$ and $1$ both give the value $1$, so a factorisation would be into two irreducible quadratics; the only irreducible quadratic over $\mathbb{F}_2$ is $t^2 + t + 1$, and $(t^2 + t + 1)^2 = t^4 + t^2 + 1 \ne t^4 + t + 1$. (That a quotient by an irreducible polynomial is a field is field theory, outside this group-theory library.) Its multiplicative group is cyclic of order $15$ ([[grp.abelian.finite-subgroup-of-field-cyclic]]), so it has an element $\zeta$ of order $5$; let $U = \langle \zeta \rangle$. Let $G$ be the set of maps $F \to F$ of the form $x \mapsto u x + b$ with $u \in U$ and $b \in F$. The composite of $x \mapsto ux + b$ after $x \mapsto u'x + b'$ is $x \mapsto uu'x + (ub' + b)$, the inverse of $x \mapsto ux + b$ is $x \mapsto u^{-1}x - u^{-1}b$, and two such maps are equal only if their values at $0$ and at $1$ agree, which fixes $b$ and $u$. So $G$ is a group of $5 \cdot 16 = 80$ permutations of $F$.
+
+  The maps $x \mapsto ux$ form a subgroup $P$ of order $5$, a Sylow $5$-subgroup. Conjugating $x \mapsto \zeta x$ by the translation $x \mapsto x + b$ gives $x \mapsto \zeta(x - b) + b = \zeta x + (1 - \zeta) b$, which sends $0$ to $(1 - \zeta) b \ne 0$ when $b \ne 0$, because $\zeta \ne 1$ and $F$ is a field. So the conjugate is not in $P$, $P$ is not normal, and $n_5 = 16$. The translations form a normal Sylow $2$-subgroup.
+source:
+  path: lessons/groups/sylow/07-forcing-a-normal-sylow.md
+  first: 434
+  last: 451
+solves: x.grp.sylow.forcing-a-normal-sylow.05
+techniques:
+- atom: tech.narrow-the-sylow-count
+  citation: '[[tech.narrow-the-sylow-count]], [[tech.realise-inside-a-concrete-group]].'
+- atom: tech.realise-inside-a-concrete-group
+  citation: '[[tech.narrow-the-sylow-count]], [[tech.realise-inside-a-concrete-group]].'
+references:
+- grp.abelian.finite-subgroup-of-field-cyclic
+- grp.sylow.eg-affine-maps
+- grp.zoo.f20
+- tech.narrow-the-sylow-count
+- tech.realise-inside-a-concrete-group
+annotations:
+  technique_note:
+  - '[[tech.narrow-the-sylow-count]], [[tech.realise-inside-a-concrete-group]].'
+  related_uses:
+  - '[[grp.sylow.eg-affine-maps]], the same construction over a field with a prime number of elements;
+    Exercise 6 over a plane over $\mathbb{F}_5$; [[grp.zoo.f20]], the maps $x \mapsto ax + b$ modulo $5$.'

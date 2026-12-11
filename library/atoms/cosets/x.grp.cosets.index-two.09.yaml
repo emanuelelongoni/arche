@@ -1,0 +1,19 @@
+id: x.grp.cosets.index-two.09
+kind: problem
+cluster: cosets
+status: draft
+body: |-
+  The following "proof" has exactly one wrong step. Which is it, and why is it wrong?
+
+  *Claim.* Every subgroup $H$ of index $3$ is normal.
+
+  *Proof.* (1) Let $[G:H] = 3$ and $g \in G$. If $g \in H$ then $gH = H = Hg$. (2) Let $g \notin H$. Then $gH \ne H$, because $g \in gH$ and $g \notin H$. (3) In the same way $Hg \ne H$. (4) The left cosets of $H$ partition $G$, so $gH$, being different from $H$, is disjoint from $H$: $gH \subseteq G \setminus H$. In the same way $Hg \subseteq G \setminus H$. (5) Hence $gH$ and $Hg$ are both cosets of $H$ lying in $G \setminus H$, which is a union of two left cosets and also a union of two right cosets. (6) Therefore $gH = Hg$. (7) So $gH = Hg$ for every $g \in G$, and $H$ is normal. $\blacksquare$
+source:
+  path: lessons/groups/cosets/10-index-two.md
+  first: 660
+  last: 679
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

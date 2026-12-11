@@ -1,0 +1,39 @@
+id: x.grp.products.complements-and-splitting.14.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  *Only if.* Suppose $x \in G$ has order $p^2$, and let $M = \langle x^p \rangle$, of order $p$. Suppose $M$ had a complement $K$. Then $G = MK$, so $x = mk$ with $m \in M$, $k \in K$, and since $G$ is abelian, $x^p = m^p k^p = k^p$, because $m^p = e$. So $x^p \in M \cap K = \lbrace e \rbrace$, contradicting that $x^p$ has order $p$.
+
+  *If.* Write $G = G_{p_1} \times \dots \times G_{p_r}$, where $G_p$ is the set of elements of order a power of $p$ ([[grp.abelian.primary-decomposition]]). By hypothesis every non-identity element of $G_p$ has order $p$, so each $G_p$ is a vector space over $\mathbb{F}_p$. Let $L \le G$ and put $L_p = L \cap G_p$. Every $g \in L$ is $\prod_p g_p$ with $g_p \in G_p$, and each $g_p$ is a power of $g$: if $g_p$ has order $p^a$ and the other components have order prime to $p$, an integer $u$ with $u \equiv 1$ modulo $p^a$ and $u \equiv 0$ modulo the orders of the other components ([[grp.products.crt-congruences]]) gives $g^u = g_p$. So $g_p \in L_p$, and $L = \prod_p L_p$. By Exercise 13(b), each $L_p$ has a complement $K_p$ in $G_p$. Put $K = \prod_p K_p$. Then $LK \supseteq L_p K_p = G_p$ for every $p$, so $LK = G$. If $g \in L \cap K$, its component $g_p$ lies in $L_p$ (by what was shown) and in $K_p$ (likewise, for $K$), so $g_p \in L_p \cap K_p = \lbrace e \rbrace$ for each $p$, and $g = e$. So $K$ is a complement of $L$. $\blacksquare$
+
+  So these are exactly the finite abelian groups that are direct products of elementary abelian groups for distinct primes, such as $C_6$, $C_2 \times C_2 \times C_3$ or $C_{30}$, while $C_4$, $C_2 \times C_4$ and $C_9$ fail.
+source:
+  path: lessons/groups/products/09-complements-and-splitting.md
+  first: 825
+  last: 842
+solves: x.grp.products.complements-and-splitting.14
+techniques:
+- atom: tech.argue-one-prime-at-a-time
+  citation: '[[tech.argue-one-prime-at-a-time]], [[tech.do-linear-algebra-over-fp]].'
+- atom: tech.do-linear-algebra-over-fp
+  citation: '[[tech.argue-one-prime-at-a-time]], [[tech.do-linear-algebra-over-fp]].'
+references:
+- grp.abelian.primary-decomposition
+- grp.permutations.a4-no-subgroup-of-order-6
+- grp.products.complement
+- grp.products.crt-congruences
+- tech.argue-one-prime-at-a-time
+- tech.do-linear-algebra-over-fp
+- tech.rule-out-a-complement-by-element-orders
+annotations:
+  technique_note:
+  - '[[tech.argue-one-prime-at-a-time]], [[tech.do-linear-algebra-over-fp]].'
+  related_uses:
+  - 'The step "$x^p$ would lie in the complement" is the abelian form of [[tech.rule-out-a-complement-by-element-orders]],
+    as in Exercise 10(b). For a subgroup $L$ that need not be normal, call a subgroup $K$ a complement
+    of $L$ when $LK = G$ and $L \cap K = \lbrace e \rbrace$; this extends [[grp.products.complement]],
+    which asks $L$ to be normal. Groups, abelian or not, in which every subgroup has a complement in this
+    wider sense are called complemented groups. Elementary abelian Sylow subgroups do not suffice for
+    a non-abelian group: in $A_4$ a subgroup of order $2$, which is not normal, would need a complement
+    in this sense, of order $6$, and $A_4$ has no subgroup of order $6$ ([[grp.permutations.a4-no-subgroup-of-order-6]]).'

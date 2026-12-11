@@ -1,0 +1,18 @@
+id: grp.pgroups.eg-generating-pairs-of-d4
+kind: example
+cluster: pgroups
+status: draft
+body: |-
+  **Example (all generating pairs of $D_4$).** By [[grp.pgroups.burnside-basis]], an ordered pair $(x, y)$ generates $D_4$ exactly when $(\pi(x), \pi(y))$ is an ordered basis of $V = D_4/\Phi(D_4) \cong \mathbb{F}_2^2$. There are $(4 - 1)(4 - 2) = 6 = |GL_2(\mathbb{F}_2)|$ ordered bases ([[grp.linear.order-of-gl]]), and each vector of $V$ has $|\Phi(D_4)| = 2$ preimages, so there are $6 \cdot 2^2 = 24$ ordered generating pairs, and $12$ unordered ones. They are of two kinds:
+
+  - a rotation of order $4$ ($r$ or $r^3$) with any of the four reflections: $2 \cdot 4 = 8$ unordered pairs;
+  - two reflections from different cosets, one of $s, r^2 s$ and one of $rs, r^3 s$: $2 \cdot 2 = 4$ unordered pairs.
+
+  Every minimal generating set of $D_4$ has two elements. The six elements outside $\Phi(D_4) = \lbrace e, r^2 \rbrace$ each lie in one, and $e$ and $r^2$ lie in none. In general a finite $p$-group with $d(G) = d$ has $|\Phi(G)|^d \, |GL_d(\mathbb{F}_p)|$ ordered generating $d$-tuples (Exercise 2).
+source:
+  path: lessons/groups/pgroups/07-frattini-and-burnside-basis.md
+  first: 408
+  last: 415
+references:
+- grp.linear.order-of-gl
+- grp.pgroups.burnside-basis

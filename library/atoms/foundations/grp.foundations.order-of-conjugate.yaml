@@ -1,0 +1,20 @@
+id: grp.foundations.order-of-conjugate
+kind: statement
+cluster: foundations
+status: draft
+body: |-
+  **Proposition (conjugates and inverses have the same order).** Let $g, x \in G$.
+
+  1. $(x g x^{-1})^k = x g^k x^{-1}$ for every integer $k$.
+  2. $|g^{-1}| = |g|$ and $|x g x^{-1}| = |g|$. Here an equation between orders means that both are finite and equal, or both are infinite.
+  3. Consequently $|ab| = |ba|$ for all $a, b \in G$, whether or not $a$ and $b$ commute.
+source:
+  path: lessons/groups/foundations/04-order-of-element.md
+  first: 132
+  last: 138
+references: []
+relations:
+- relation: same-idea-as
+  target: grp.actions.stabilisers-conjugate
+  reason: Both carry a property across conjugation by an element, which is an automorphism of the group;
+    here the property is the order of an element, there it is being the stabiliser of a point.

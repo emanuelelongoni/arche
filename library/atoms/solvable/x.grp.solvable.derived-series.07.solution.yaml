@@ -1,0 +1,29 @@
+id: x.grp.solvable.derived-series.07.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  **Answer.** No such group exists.
+
+  Let $N \trianglelefteq G$ with $N$ and $G/N$ abelian. Since $G/N$ is abelian, $G' \le N$: the image in $G/N$ of each commutator $[a,b]$ is $[aN, bN] = N$, so every commutator lies in $N$, and so does the subgroup they generate. A subgroup of an abelian group is abelian, so $G'$ is abelian and $G'' = 1$: $G$ is metabelian.
+
+  So "metabelian" can be read as "an extension of an abelian group by an abelian group". The bound on derived length that this gives is a special case of one for any normal subgroup, in [[lesson.grp.solvable.closure-properties]].
+source:
+  path: lessons/groups/solvable/03-derived-series.md
+  first: 531
+  last: 548
+solves: x.grp.solvable.derived-series.07
+techniques:
+- atom: tech.translate-into-commutator-language
+  citation: '[[tech.translate-into-commutator-language]]: "$G/N$ is abelian" becomes "$G'' \le N$".'
+references:
+- grp.solvable.closure-properties
+- grp.solvable.derived-series-descends-fastest
+- lesson.grp.solvable.closure-properties
+- tech.translate-into-commutator-language
+annotations:
+  technique_note:
+  - '[[tech.translate-into-commutator-language]]: "$G/N$ is abelian" becomes "$G'' \le N$".'
+  related_uses:
+  - The same translation proves [[grp.solvable.derived-series-descends-fastest]] and Exercise 3; the extension
+    statement for solvable groups is [[grp.solvable.closure-properties]].

@@ -1,0 +1,47 @@
+id: grp.pgroups.elementary-abelian-subgroup-count.proof-orbit-stabiliser-on-subspaces
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof B of the subgroup count: orbit and stabiliser on subspaces.**
+
+  *Idea.* $GL_n(\mathbb{F}_p)$ permutes the subspaces of dimension $k$ transitively, so their number is the order of the group divided by the order of the stabiliser of one of them; that stabiliser is a group of block triangular matrices.
+
+  Let $G = GL_n(\mathbb{F}_p)$ act on the set $X_k$ of $k$-dimensional subspaces by $g \cdot W = g(W)$; an invertible linear map sends a subspace to a subspace of the same dimension. The action is transitive by part 3 of [[grp.pgroups.elementary-abelian-automorphisms]]. By the orbit–stabiliser theorem ([[grp.actions.orbit-stabiliser-finite-count]]), $|X_k| = |G| / |G_{W_0}|$, where $W_0$ is the span of $e_1, \dots, e_k$.
+
+  A matrix $g$ maps $W_0$ into itself exactly when $g e_j \in W_0$ for $j \le k$, that is, when its first $k$ columns are zero in rows $k + 1, \dots, n$; and then $g(W_0) = W_0$, since $g$ is one-to-one and both have $p^k$ elements. So $G_{W_0}$ consists of the invertible matrices of block form
+
+  $$g = \begin{pmatrix} A & B \\ 0 & D \end{pmatrix}, \qquad A \in M_k(\mathbb{F}_p),\ B \in M_{k \times (n-k)}(\mathbb{F}_p),\ D \in M_{n-k}(\mathbb{F}_p) .$$
+
+  Since $\det g = \det A \det D$, such a $g$ is invertible exactly when $A$ and $D$ are; $B$ is free. So $|G_{W_0}| = |GL_k(\mathbb{F}_p)| \cdot |GL_{n-k}(\mathbb{F}_p)| \cdot p^{k(n-k)}$.
+
+  Taking $p^i$ out of each factor $p^m - p^i$ gives $|GL_m(\mathbb{F}_p)| = p^{m(m-1)/2} \prod_{j=1}^{m} (p^j - 1)$. The powers of $p$ cancel, because with $m = n - k$
+
+  $$\frac{n(n-1)}{2} - \frac{k(k-1)}{2} - \frac{m(m-1)}{2} - km = \frac{(k+m)^2 - k^2 - m^2}{2} - km = 0 .$$
+
+  So
+
+  $$|X_k| = \frac{\prod_{j=1}^{n} (p^j - 1)}{\prod_{j=1}^{k} (p^j - 1) \prod_{j=1}^{n-k} (p^j - 1)} = \frac{\prod_{j=n-k+1}^{n} (p^j - 1)}{\prod_{j=1}^{k} (p^j - 1)} = \prod_{i=0}^{k-1} \frac{p^{n-i} - 1}{p^{k-i} - 1} . \qquad \blacksquare$$
+source:
+  path: lessons/groups/pgroups/06-elementary-abelian.md
+  first: 317
+  last: 340
+cited_uses:
+- atom: grp.actions.orbit-stabiliser-finite-count
+  citation: '[[grp.pgroups.elementary-abelian-automorphisms]], [[grp.actions.orbit-stabiliser-finite-count]],
+    [[grp.linear.order-of-gl]].'
+- atom: grp.linear.order-of-gl
+  citation: '[[grp.pgroups.elementary-abelian-automorphisms]], [[grp.actions.orbit-stabiliser]], [[grp.linear.order-of-gl]].'
+- atom: grp.pgroups.elementary-abelian-automorphisms
+  citation: '[[grp.pgroups.elementary-abelian-automorphisms]], [[grp.actions.orbit-stabiliser]], [[grp.linear.order-of-gl]].'
+legacy_target: grp.pgroups.elementary-abelian-subgroup-count
+references:
+- grp.actions.orbit-stabiliser-finite-count
+- grp.linear.order-of-gl
+- grp.pgroups.elementary-abelian-automorphisms
+annotations:
+  uses_note:
+  - '[[grp.pgroups.elementary-abelian-automorphisms]], [[grp.actions.orbit-stabiliser-finite-count]],
+    [[grp.linear.order-of-gl]].'
+  packaging:
+  - 'Direct: orbit and stabiliser.'

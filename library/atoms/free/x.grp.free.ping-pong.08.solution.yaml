@@ -1,0 +1,28 @@
+id: x.grp.free.ping-pong.08.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  **Answer.** Step (4).
+
+  From $|n| \ge 1$ and $|x| < |y|$ one gets only $|n||y| - |x| \ge |y| - |x| > 0$. The claimed bound $|n||y| - |x| > |y|$ needs $(|n| - 1)|y| > |x|$, which is false for $|n| = 1$, even when $x=0$. Example: $(x, y) = (-1, 2)$ and $n = 1$ give $|n||y| - |x| = 1 < 2$; and indeed $T(-1, 2) = (1, 2)$ is in $B$, not in $A$. Steps (1), (2), (3) are correct; (5) follows from (3) and (4), and (6) is the correct proof of the lemma from (2) and (5).
+
+  The conclusion is false as well: $T L^{-1} T$ has order $4$. With $2$ in place of $1$ in the matrices, step (4) becomes $2|n||y| - |x| \ge 2|y| - |x| > |y|$, which is correct.
+source:
+  path: lessons/groups/free/12-ping-pong.md
+  first: 926
+  last: 950
+solves: x.grp.free.ping-pong.08
+techniques: []
+references:
+- grp.free.false-unipotent-pair-is-free
+- grp.free.sanov-subgroup
+- x.grp.free.reduced-words.16
+annotations:
+  technique_note:
+  - None from the registry. Each inequality is tested against the definition of the sets, and one fails
+    for a specific point.
+  related_uses:
+  - The correct inequality is in the proof of [[grp.free.sanov-subgroup]]; the false statement is [[grp.free.false-unipotent-pair-is-free]];
+    Exercise 16(e) of the lesson on reduced words, [[x.grp.free.reduced-words.16]], asks what goes wrong
+    for the same pair.

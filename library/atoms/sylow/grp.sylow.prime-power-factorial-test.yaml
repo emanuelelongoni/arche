@@ -1,0 +1,20 @@
+id: grp.sylow.prime-power-factorial-test
+kind: statement
+cluster: sylow
+status: draft
+body: |-
+  **Theorem (the prime-power test).** Let $p$ be a prime and $|G| = p^k m$ with $k \ge 1$, $p \nmid m$ and $m > 1$. If $p^k \nmid (m-1)!$, then $G$ is not simple.
+
+  *Relation to the previous lesson.* Since $p \nmid m$, the power of $p$ dividing $m! = m \cdot (m-1)!$ is the power of $p$ dividing $(m-1)!$. So "$p^k \nmid (m-1)!$" says the same as "$p^k \nmid m!$", and the theorem restates the last sentence of [[grp.sylow.normal-core-of-a-sylow]], which also gives a normal $p$-subgroup of order at least $p^{k-e}$, where $p^e$ is the largest power of $p$ dividing $m!$. What the form with $(m-1)!$ adds is Proof A below, which needs only a subgroup of index $m$ and uses no property of the core beyond its being the kernel of an action. The test applies when $k$ is large compared with $m$: $p^k \nmid (m-1)!$ as soon as $k \ge (m-1)/(p-1)$ (Exercise 16). The hypothesis $m > 1$ cannot be dropped ([[grp.sylow.false-factorial-test-without-m-above-one]]).
+source:
+  path: lessons/groups/sylow/09-no-simple-below-60.md
+  first: 166
+  last: 170
+references:
+- grp.sylow.false-factorial-test-without-m-above-one
+- grp.sylow.normal-core-of-a-sylow
+relations:
+- relation: specialises
+  target: grp.sylow.normal-core-of-a-sylow
+  reason: Since p does not divide m, the power of p dividing m! equals the power dividing (m - 1)!, so
+    the test is the last sentence of the theorem on the core of a Sylow subgroup, written with (m - 1)!.

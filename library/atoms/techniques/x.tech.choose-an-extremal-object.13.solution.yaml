@@ -1,0 +1,61 @@
+id: x.tech.choose-an-extremal-object.13.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* The equality $m(G) = \exp(G)$ says that every order divides the largest one, which is what Problem 1 proved by an extremal choice. The question is where that proof's improvement step survives. It needed two elements of coprime orders to commute, so look for groups where such elements always commute.
+
+  **(a)**
+
+  | Group | Element orders | $m(G)$ | $\exp(G)$ |
+  |---|---|---|---|
+  | $S_3$ | 1, 2, 3 | 3 | 6 |
+  | $D_4$ | 1, 2, 4 | 4 | 4 |
+  | $Q_8$ | 1, 2, 4 | 4 | 4 |
+  | $A_4$ | 1, 2, 3 | 3 | 6 |
+  | $D_6$ | 1, 2, 3, 6 | 6 | 6 |
+  | $S_4$ | 1, 2, 3, 4 | 4 | 12 |
+
+  In $D_6$ the rotations $r$ and $r^{-1} = r^5$ have order $6$, $r^2$ and $r^4$ order $3$, $r^3$ order $2$, and the six reflections order $2$.
+
+  **(b)** *Conjecture: $m(G) = \exp(G)$ for every finite nilpotent group.* $D_4$ and $Q_8$, which are $2$-groups and so nilpotent, fit it. *Proof.* In a finite nilpotent group two elements of coprime orders commute ([[grp.nilpotent.coprime-orders-commute]]). Run the proof of Problem 1: take $a$ of order $m = m(G)$, and suppose some $b$ has an order $n$ not dividing $m$, with a prime $p$ and $m = p^j u$, $n = p^i v$, $i > j$, as there. The elements $a^{p^j}$ and $b^v$ have the coprime orders $u$ and $p^i$, so they commute, and their product has order $p^i u > m$. That contradicts the choice of $a$. So every order divides $m$, and $\exp(G) = m$.
+
+  **(c)** No. $D_6$ has $m(D_6) = \exp(D_6) = 6$, but it is not nilpotent: $r^2$, of order $3$, and $s$, of order $2$, do not commute, since $s r^2 s = r^{-2} = r^4 \ne r^2$, and in a nilpotent group they would.
+
+  *What else a reader might find.* $m(G)$ always divides $\exp(G)$, since $\exp(G)$ is a common multiple of the orders, and the quotient can be large ($3$ for $S_4$). No group of order less than $12$ is a counterexample to the converse, so $D_6$ has the least possible order. A group whose order is a power of a prime is nilpotent, and below $12$ the only orders that are not prime powers (or $1$) are $6 = 2 \cdot 3$ and $10 = 2 \cdot 5$. A group $G$ of order $pq$, with $p \ne q$ primes, has elements of order $p$ and of order $q$ ([[grp.actions.cauchy]]), so $pq$ divides $\exp(G)$; if $m(G) = \exp(G)$, some element has order $pq = |G|$, and $G$ is cyclic, hence nilpotent. The other non-nilpotent groups in the table, and $D_5$ and $C_3 \rtimes C_4$ (the group of order $12$ in which an element of order $4$ inverts a normal subgroup of order $3$), have $m(G) < \exp(G)$: $3 < 6$, $3 < 6$, $4 < 12$, $5 < 10$ and $6 < 12$. The equality says exactly that some element has order $\exp(G)$, which is what [[grp.abelian.exponent]] gives for abelian groups.
+source:
+  path: lessons/techniques/choose-an-extremal-object.md
+  first: 482
+  last: 514
+solves: x.tech.choose-an-extremal-object.13
+techniques:
+- atom: tech.ask-what-the-proof-used
+  citation: '[[tech.choose-an-extremal-object]]; [[tech.tabulate-and-guess]] for the conjecture; [[tech.ask-what-the-proof-used]]
+    for (b), which finds the one thing Problem 1''s proof used (elements of coprime orders commute) and
+    states the result for the groups that have it.'
+- atom: tech.choose-an-extremal-object
+  citation: '[[tech.choose-an-extremal-object]]; [[tech.tabulate-and-guess]] for the conjecture; [[tech.ask-what-the-proof-used]]
+    for (b), which finds the one thing Problem 1''s proof used (elements of coprime orders commute) and
+    states the result for the groups that have it.'
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.choose-an-extremal-object]]; [[tech.tabulate-and-guess]] for the conjecture; [[tech.ask-what-the-proof-used]]
+    for (b), which finds the one thing Problem 1''s proof used (elements of coprime orders commute) and
+    states the result for the groups that have it.'
+references:
+- grp.abelian.exponent
+- grp.abelian.exponent.proof-larger-element
+- grp.abelian.false-exponent-attained-without-commuting
+- grp.actions.cauchy
+- grp.nilpotent.coprime-orders-commute
+- grp.nilpotent.direct-product-of-sylows
+- tech.ask-what-the-proof-used
+- tech.choose-an-extremal-object
+- tech.tabulate-and-guess
+annotations:
+  technique_note:
+  - '[[tech.choose-an-extremal-object]]; [[tech.tabulate-and-guess]] for the conjecture; [[tech.ask-what-the-proof-used]]
+    for (b), which finds the one thing Problem 1''s proof used (elements of coprime orders commute) and
+    states the result for the groups that have it.'
+  related_uses:
+  - '[[grp.abelian.exponent.proof-larger-element]]; [[grp.nilpotent.direct-product-of-sylows]], from which
+    the conjecture also follows prime by prime; [[grp.abelian.false-exponent-attained-without-commuting]].'

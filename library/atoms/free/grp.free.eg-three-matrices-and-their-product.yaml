@@ -1,0 +1,21 @@
+id: grp.free.eg-three-matrices-and-their-product
+kind: example
+cluster: free
+status: draft
+body: |-
+  **Example (two shears and their product: which pairs are free bases).** With $a = a_2$, $b = b_2$ let $c = ab = \begin{pmatrix} 5 & 2 \\ 2 & 1 \end{pmatrix}$, and let $\Gamma = \langle a, b \rangle$, free on $\lbrace a, b \rbrace$ by [[grp.free.sanov-subgroup]].
+
+  - $\lbrace a, b \rbrace$ is a free basis of $\Gamma$.
+  - $\lbrace a, c \rbrace$ is a free basis of $\Gamma$. Since $\Gamma$ is free on $\lbrace a, b \rbrace$, there are homomorphisms $\theta, \theta' \colon \Gamma \to \Gamma$ with $\theta(a) = a$, $\theta(b) = ab$ and $\theta'(a) = a$, $\theta'(b) = a^{-1} b$ ([[grp.free.universal-property]]). Then $\theta'\theta(b) = \theta'(a)\theta'(b) = a \cdot a^{-1} b = b$ and $\theta\theta'(b) = a^{-1} \cdot ab = b$, and both composites fix $a$. A homomorphism from $\Gamma$ that fixes $a$ and $b$ is the identity, by the uniqueness half of the universal property. So $\theta$ is an automorphism of $\Gamma$, and it carries $a, b$ to $a, c$. An automorphism carries a free basis to a free basis: a non-empty reduced word in $a, c$ is the image under $\theta$ of the same word in $a, b$, which is not $e$, and $\theta$ is injective; and $a, c$ generate $\theta(\Gamma) = \Gamma$.
+  - $\lbrace b, c \rbrace$ is a free basis of $\Gamma$, in the same way, with $a \mapsto ab$, $b \mapsto b$ and its inverse $a \mapsto ab^{-1}$, $b \mapsto b$.
+  - The three elements $a, b, c$ together are not a free basis of anything: the word $x\, y\, z^{-1}$ in three symbols is non-empty and reduced, and its value $a\, b\, c^{-1}$ is $I$. This is [[grp.free.false-three-elements-rank-three]] among matrices.
+
+  So every pair works and the triple does not. One could also play ping-pong directly with $a$ and $c$, but the regions would have to be found again; the change of basis costs nothing.
+source:
+  path: lessons/groups/free/12-ping-pong.md
+  first: 630
+  last: 639
+references:
+- grp.free.false-three-elements-rank-three
+- grp.free.sanov-subgroup
+- grp.free.universal-property

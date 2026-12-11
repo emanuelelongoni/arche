@@ -1,0 +1,36 @@
+id: x.grp.cosets.conjugation.01.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answers.** (a) $(2\,4\,3)$. (b) $(2\,3)(1\,4)$. (c) $r s r^{-1} = r^2 s$ and $s r s^{-1} = r^3$. (d) $i j i^{-1} = -j$ and $j i j^{-1} = -i$. (e) $\begin{pmatrix} 1 & 1 \\ 0 & 2 \end{pmatrix}$.
+
+  (a) $\sigma x \sigma^{-1}$ sends $\sigma(i)$ to $\sigma(x(i))$, so it is the cycle $(\sigma(1)\ \sigma(3)\ \sigma(4)) = (2\,4\,3)$.
+
+  (b) In the same way, $(\sigma(1)\ \sigma(2))(\sigma(3)\ \sigma(4)) = (2\,3)(1\,4)$.
+
+  (c) From $s r = r^{-1} s$ it follows by induction that $s r^k = r^{-k} s$ for every $k \ge 0$; with $k = 3$ and $r^4 = e$ this gives $s r^{-1} = s r^3 = r^{-3} s = r s$. Then $r s r^{-1} = r (s r^{-1}) = r r s = r^2 s$. As a permutation, $r^2 s = (1\,3)(2\,4)(2\,4) = (1\,3)$, the answer found in the pair. Next, $s r s^{-1} = (s r) s^{-1} = r^{-1} s s^{-1} = r^{-1} = r^3$.
+
+  (d) $i^{-1} = -i$. So $i j i^{-1} = (ij)(-i) = -(k i) = -j$. Likewise $j^{-1} = -j$. From $jk = i$, $ji = j(jk) = j^2 k = -k$, and from $ki = j$, $kj = k(ki) = k^2 i = -i$. So $j i j^{-1} = (ji)(-j) = (-k)(-j) = kj = -i$.
+
+  (e) $P^{-1} = \begin{pmatrix} 1 & -1 \\ 0 & 1 \end{pmatrix}$, $PA = \begin{pmatrix} 1 & 2 \\ 0 & 2 \end{pmatrix}$, and $PAP^{-1} = \begin{pmatrix} 1 & -1 + 2 \\ 0 & 2 \end{pmatrix} = \begin{pmatrix} 1 & 1 \\ 0 & 2 \end{pmatrix}$.
+source:
+  path: lessons/groups/cosets/07-conjugation.md
+  first: 476
+  last: 505
+solves: x.grp.cosets.conjugation.01
+techniques:
+- atom: tech.conjugate-by-relabelling
+  citation: '[[tech.conjugate-by-relabelling]], in (a) and (b). Parts (c) to (e) multiply out with the
+    relations of each group.'
+references:
+- grp.cosets.eg-similar-matrices
+- grp.permutations.conjugacy-is-cycle-type
+- tech.conjugate-by-relabelling
+annotations:
+  technique_note:
+  - '[[tech.conjugate-by-relabelling]], in (a) and (b). Parts (c) to (e) multiply out with the relations
+    of each group.'
+  related_uses:
+  - Relabelling is the method of [[grp.permutations.conjugacy-is-cycle-type]] and of the pair of this
+    lesson. The matrix in (e) reappears in [[grp.cosets.eg-similar-matrices]] and Exercise 17.

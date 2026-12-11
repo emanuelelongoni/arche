@@ -1,0 +1,30 @@
+id: grp.linear.eg-fano-plane-and-a-point-stabiliser
+kind: example
+cluster: linear
+status: draft
+body: |-
+  **Example (the Fano plane, and the stabiliser of a point).** Write the vector $(a, b, c) \in \mathbb{F}_2^3$ as $abc$. Each line of $P^2(\mathbb{F}_2)$ is the kernel of one of the seven non-zero forms:
+
+  | form | line | | form | line |
+  |---|---|---|---|---|
+  | $x_1$ | $\lbrace 010, 001, 011 \rbrace$ | | $x_1 + x_2$ | $\lbrace 110, 001, 111 \rbrace$ |
+  | $x_2$ | $\lbrace 100, 001, 101 \rbrace$ | | $x_1 + x_3$ | $\lbrace 101, 010, 111 \rbrace$ |
+  | $x_3$ | $\lbrace 100, 010, 110 \rbrace$ | | $x_2 + x_3$ | $\lbrace 100, 011, 111 \rbrace$ |
+  | $x_1 + x_2 + x_3$ | $\lbrace 110, 101, 011 \rbrace$ | | | |
+
+  Let $P$ be the stabiliser of the point $100$ in $GL_3(\mathbb{F}_2)$. The action on the seven points is transitive, so $|P| = 168/7 = 24$ ([[grp.actions.orbit-stabiliser-finite-count]]), in agreement with statement 6 of [[grp.linear.point-stabiliser-structure]]: $2^2 \cdot 1 \cdot |GL_2(\mathbb{F}_2)| = 4 \cdot 6$. On points, $P$ has the orbits $\lbrace 100 \rbrace$ and the six other points (Step 2 of Proof B of [[grp.linear.sl-two-transitive-on-points]]). On lines, $P$ permutes the three lines through $100$ (the kernels of $x_2$, $x_3$, $x_2 + x_3$) and the four lines not through $100$:
+
+  $$\ell_1 = \lbrace 010, 001, 011 \rbrace,\quad \ell_2 = \lbrace 110, 001, 111 \rbrace,\quad \ell_3 = \lbrace 101, 010, 111 \rbrace,\quad \ell_4 = \lbrace 110, 101, 011 \rbrace .$$
+
+  *$P$ is isomorphic to $S_4$.* An element of $P$ that fixes each of $\ell_1, \dots, \ell_4$ fixes the point where two of them meet. The six meeting points are $\ell_1 \cap \ell_2 = 001$, $\ell_1 \cap \ell_3 = 010$, $\ell_1 \cap \ell_4 = 011$, $\ell_2 \cap \ell_3 = 111$, $\ell_2 \cap \ell_4 = 110$, $\ell_3 \cap \ell_4 = 101$: all six points other than $100$. So such an element fixes all seven points and is the identity. The action of $P$ on $\lbrace \ell_1, \ell_2, \ell_3, \ell_4 \rbrace$ is therefore faithful, and a group of order $24$ acting faithfully on four objects is all of $S_4$.
+
+  *The normal subgroup $Q$.* Here $Q = \lbrace q_u : u \in \mathbb{F}_2^2 \rbrace$ has order $4$ and each $q_u$ is its own inverse, so $Q \cong V_4$; and $P/Q \cong \mathbb{F}_2^\ast \times GL_2(\mathbb{F}_2) \cong S_3$. Under the isomorphism with $S_4$, $Q$ is the Klein four-group of double transpositions (the script lists the four permutations), and $P/Q \cong S_3$ is the quotient of [[grp.permutations.s4-modulo-v4]].
+source:
+  path: lessons/groups/linear/07-projective-space.md
+  first: 405
+  last: 422
+references:
+- grp.actions.orbit-stabiliser-finite-count
+- grp.linear.point-stabiliser-structure
+- grp.linear.sl-two-transitive-on-points
+- grp.permutations.s4-modulo-v4

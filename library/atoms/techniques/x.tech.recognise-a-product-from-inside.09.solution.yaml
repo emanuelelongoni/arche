@@ -1,0 +1,36 @@
+id: x.tech.recognise-a-product-from-inside.09.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* Two normal subgroups meeting only in $e$ look like the cue for the move, but the data are about the two quotients, not about $MN$. The move can be made to serve after a case split. By the second isomorphism theorem $MN/M \cong N/(M \cap N) = N$, a subgroup of $G/M \cong C_4$, and $|G| = 4|M| = 4|N|$; so $|N|$ is $1$, $2$ or $4$. If $|N| = 1$ then $G \cong G/N \cong C_4$. If $|N| = 4$ then $|MN| = 16 = |G|$, so $MN = G$, and the move gives $G \cong M \times N \cong C_4 \times C_4$, since $M \cong MN/N = G/N$. If $|N| = 2$, the move does not apply, and another argument is needed: a normal subgroup of order $2$ is central, so $M$ and $N$ are two different central subgroups of order $2$, $|Z(G)| \ge 4$, $G/Z(G)$ has order at most $2$ and is cyclic, so $G$ is abelian of order $8$; it has a quotient $C_4$, so it is not $C_2 \times C_2 \times C_2$, and two subgroups of order $2$, so it is not $C_8$; hence $G \cong C_4 \times C_2$. A map into the product of the two quotients uses exactly what is given, needs nothing to fill the group, and gives at once, with no cases, that $G$ is abelian and that $|G|$ divides $16$; that is the reason to prefer it.
+
+  **Answer.** $C_4$, $C_4 \times C_2$ and $C_4 \times C_4$.
+
+  *An embedding.* The map $\theta \colon g \mapsto (gM, gN)$ from $G$ to $G/M \times G/N \cong C_4 \times C_4$ is a homomorphism, since each component is a quotient map, and its kernel is $M \cap N = \lbrace e \rbrace$. So $G$ is isomorphic to its image, a subgroup of $C_4 \times C_4$. Hence $G$ is abelian, $|G|$ divides $16$, and every element of $G$ has order dividing $4$.
+
+  *The possible groups.* Let $g \in G$ map to a generator of $G/M$. The order of $gM$ divides the order of $g$, so $g$ has order $4$, and $|G| \ge 4$. If $|G| = 4$, then $G = \langle g \rangle \cong C_4$. If $|G| = 16$, then $\theta$ is onto and $G \cong C_4 \times C_4$. If $|G| = 8$: an abelian group of order $8$ is $C_8$, $C_4 \times C_2$ or $C_2 \times C_2 \times C_2$ ([[grp.abelian.finite-structure]]); the first has an element of order $8$ and the last has none of order $4$, so $G \cong C_4 \times C_2$.
+
+  *All three occur.* For $G = C_4$ take $M = N = \lbrace e \rbrace$. For $G = C_4 \times C_4$ take $M = C_4 \times \lbrace 0 \rbrace$ and $N = \lbrace 0 \rbrace \times C_4$, written additively. For $G = C_4 \times C_2$, written additively, take $M = \langle (0, 1) \rangle$ and $N = \langle (2, 1) \rangle$. They meet only in $(0, 0)$. Each quotient has order $4$, and $(1, 0)$ has order $4$ in each, because $2 \cdot (1, 0) = (2, 0)$ lies in neither $M$ nor $N$; so both quotients are cyclic of order $4$.
+
+  *Where the move stands.* In $C_4 \times C_4$ the two subgroups fill the group and the move applies. In $C_4 \times C_2$ the hypotheses hold but $M + N = \lbrace (0, 0), (0, 1), (2, 1), (2, 0) \rbrace$ has order $4$, not $8$, so the move does not apply. The move settles one of the three cases of the case split above; the map by components covers every case at once.
+source:
+  path: lessons/techniques/recognise-a-product-from-inside.md
+  first: 467
+  last: 490
+solves: x.tech.recognise-a-product-from-inside.09
+techniques:
+- atom: tech.map-into-a-product-by-components
+  citation: '[[tech.map-into-a-product-by-components]].'
+references:
+- grp.abelian.finite-structure
+- grp.products.crt
+- grp.products.internal-direct-product.proof-two-quotients
+- grp.products.subdirect-product
+- tech.map-into-a-product-by-components
+annotations:
+  technique_note:
+  - '[[tech.map-into-a-product-by-components]].'
+  related_uses:
+  - '[[grp.products.internal-direct-product.proof-two-quotients]], which uses the same map when $MN =
+    G$; [[grp.products.subdirect-product]]; [[grp.products.crt]].'

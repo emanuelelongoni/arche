@@ -1,0 +1,56 @@
+id: grp.zoo.dicn-uniqueness.proof-normal-form-and-forced-products
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof of the normal form and of uniqueness.**
+
+  *Idea.* The cyclic subgroup $\langle a \rangle$ is half of the group, so the group is $\langle a \rangle$ together with one more coset, and every element is $a^i$ or $a^i b$. The relations say how to bring any product back to that shape, so the whole multiplication table is forced.
+
+  *Part 1.* Write $A = \langle a \rangle$. Since $|a| = 2n$, the subgroup $A$ has $2n$ elements, half of $|G| = 4n$, so $[G : A] = 2$ and $A$ is normal ([[grp.cosets.index-two-normal]]). If $b$ were in $A$, then $G = \langle a, b \rangle$ would be contained in $A$ and have at most $2n$ elements; so $b \notin A$. The quotient $G/A$ has order $2$, so the square of each of its elements is the identity coset; hence $g^2 \in A$ for every $g \in G$, and in particular $b^2 \in A$. The powers of $b$ are $e, b, b^2, b^3$. Of these $e$ and $b^2$ lie in $A$; $b$ does not; and $b^3 = b^2 \cdot b$ does not, since otherwise $b = b^{-2} b^3$ would. So $A \cap \langle b \rangle = \lbrace e, b^2 \rbrace$, which has order $2$ because $|b| = 4$ gives $b^2 \ne e$.
+
+  Now $b^2$ is an element of order $2$ in the cyclic group $A$ of order $2n$. An element $a^k$ of $A$ has order $2$ exactly when $a^{2k} = e$ and $a^k \ne e$, that is, when $2n$ divides $2k$ and does not divide $k$; this means $k \equiv n$ modulo $2n$, so $a^k = a^n$ ([[grp.foundations.order-of-element]]). Hence $b^2 = a^n$.
+
+  *Part 2.* The index of $A$ is $2$ and $b \notin A$, so $G$ is the disjoint union of the two cosets $A$ and $Ab$. The elements of $A$ are $a^i$ for $0 \le i < 2n$, each once; the elements of $Ab$ are $a^i b$ for $0 \le i < 2n$, each once. So every element is $a^i b^j$ with $0 \le i < 2n$, $j \in \lbrace 0, 1 \rbrace$, for exactly one pair $(i, j)$.
+
+  *Part 3.* Conjugation by $b$ is a homomorphism from $G$ to $G$, so $b a^k b^{-1} = (bab^{-1})^k = a^{-k}$ for every integer $k$, that is, $b a^k = a^{-k} b$. Therefore
+
+  $$(a^i)(a^k b^l) = a^{i+k} b^l, \qquad (a^i b)(a^k b^l) = a^i a^{-k}\, b\, b^l = a^{i-k} b^{1+l},$$
+
+  which is the displayed formula for $j = 0$ and for $j = 1$. If $j = l = 1$ the result is $a^{i-k} b^2 = a^{i-k+n}$ by part 1. Reducing the exponent of $a$ modulo $2n$ gives the normal form of the product.
+
+  *Part 4.* Let $G'$ be dicyclic of order $4n$ with standard pair $(a', b')$. By part 2 applied to $G$, the rule $\phi(a^i b^j) = a'^{\,i} b'^{\,j}$ for $0 \le i < 2n$, $j \in \lbrace 0, 1 \rbrace$ defines a map $\phi$ on all of $G$ without ambiguity; by part 2 applied to $G'$ it is a bijection onto $G'$. By part 3, applied in both groups, the product of two normal forms is given in $G$ and in $G'$ by the same rule on the exponents: the normal form of $(a^ib^j)(a^kb^l)$ has exponents $(i + (-1)^j k + n j l \bmod 2n,\ j + l \bmod 2)$. So $\phi(xy) = \phi(x)\phi(y)$ for all $x, y \in G$, and $\phi$ is an isomorphism. $\blacksquare$
+source:
+  path: lessons/groups/zoo/08-dicyclic-groups.md
+  first: 243
+  last: 264
+cited_uses:
+- atom: grp.cosets.index-two-normal
+  citation: '[[grp.cosets.index-two-normal]], [[grp.cosets.quotient-group]], [[grp.foundations.order-of-element]].
+    Techniques: [[tech.rewrite-to-a-normal-form]] for parts 2 and 3. Part 2 gets the count of elements
+    from the two cosets of $\langle a \rangle$, not from the relations.'
+- atom: grp.cosets.quotient-group
+  citation: '[[grp.cosets.index-two-normal]], [[grp.cosets.quotient-group]], [[grp.foundations.order-of-element]].
+    Techniques: [[tech.rewrite-to-a-normal-form]] for parts 2 and 3. Part 2 gets the count of elements
+    from the two cosets of $\langle a \rangle$, not from the relations.'
+- atom: grp.foundations.order-of-element
+  citation: '[[grp.cosets.index-two-normal]], [[grp.cosets.quotient-group]], [[grp.foundations.order-of-element]].
+    Techniques: [[tech.rewrite-to-a-normal-form]] for parts 2 and 3. Part 2 gets the count of elements
+    from the two cosets of $\langle a \rangle$, not from the relations.'
+- atom: tech.rewrite-to-a-normal-form
+  citation: '[[grp.cosets.index-two-normal]], [[grp.cosets.quotient-group]], [[grp.foundations.order-of-element]].
+    Techniques: [[tech.rewrite-to-a-normal-form]] for parts 2 and 3. Part 2 gets the count of elements
+    from the two cosets of $\langle a \rangle$, not from the relations.'
+legacy_target: grp.zoo.dicn-uniqueness
+references:
+- grp.cosets.index-two-normal
+- grp.cosets.quotient-group
+- grp.foundations.order-of-element
+- tech.rewrite-to-a-normal-form
+annotations:
+  uses_note:
+  - '[[grp.cosets.index-two-normal]], [[grp.cosets.quotient-group]], [[grp.foundations.order-of-element]].
+    Techniques: [[tech.rewrite-to-a-normal-form]] for parts 2 and 3. Part 2 gets the count of elements
+    from the two cosets of $\langle a \rangle$, not from the relations.'
+  packaging:
+  - Direct.

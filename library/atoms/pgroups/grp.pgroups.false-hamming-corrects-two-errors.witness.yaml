@@ -1,0 +1,14 @@
+id: grp.pgroups.false-hamming-corrects-two-errors.witness
+kind: witness
+cluster: pgroups
+status: draft
+body: |-
+  Send $0000000$ and change the letters in positions $1$ and $2$: $v = 1100000$. Then $s(v) = 001 + 010 = 011$, which is $3$ in binary, and the rule changes the letter in position $3$, giving $1110000$. That is a codeword ($001 + 010 + 011 = 000$), but not the one sent. It always goes this way: for any codeword $c$ and positions $i \ne j$, the syndrome is the binary sum $k$ of $i$ and $j$, which is neither $0$ nor $i$ nor $j$; the rule returns $c + \varepsilon_i + \varepsilon_j + \varepsilon_k$, a codeword at distance $3$ from $c$.
+
+  *Where the argument fails.* To correct $t$ errors the balls of radius $t$ about the codewords must be disjoint, which needs minimum distance at least $2t + 1$. With minimum distance $3$ only $t = 1$ is possible; and since $H_3$ is perfect (Exercise 17), every word with two errors already lies in the ball of radius $1$ about some other codeword.
+source:
+  path: lessons/groups/pgroups/06-elementary-abelian.md
+  first: 558
+  last: 568
+refutes: grp.pgroups.false-hamming-corrects-two-errors
+references: []

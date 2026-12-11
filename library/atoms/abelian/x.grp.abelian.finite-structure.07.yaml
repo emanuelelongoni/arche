@@ -1,0 +1,23 @@
+id: x.grp.abelian.finite-structure.07
+kind: problem
+cluster: abelian
+status: draft
+body: |-
+  The following argument claims to prove that the orders of the factors of a decomposition of a finite abelian $p$-group are determined. Exactly one step is wrong. Which, and why?
+
+  > Let $P = Z_1 \times \cdots \times Z_m = W_1 \times \cdots \times W_n$ be two decompositions into non-trivial cyclic subgroups, numbered so that $|Z_1| \ge |Z_2| \ge \cdots$ and $|W_1| \ge |W_2| \ge \cdots$. Induct on $|P|$.
+  > (1) An element $z_1 \cdots z_m$ with $z_i \in Z_i$ has order equal to the largest of the orders $|z_i|$, since these are powers of $p$ and the order of the product is their least common multiple.
+  > (2) So the largest order of an element of $P$ is $|Z_1|$, attained by a generator of $Z_1$.
+  > (3) In the same way it is $|W_1|$, so $|Z_1| = |W_1|$.
+  > (4) $Z_1$ and $W_1$ are cyclic subgroups of $P$ of the same order, so $Z_1 = W_1$, because a cyclic group has only one subgroup of each order.
+  > (5) Hence $Z_2 \times \cdots \times Z_m \cong P / Z_1 = P / W_1 \cong W_2 \times \cdots \times W_n$.
+  > (6) By the induction hypothesis, applied to this group of smaller order, the orders $|Z_2|, \dots, |Z_m|$ agree with $|W_2|, \dots, |W_n|$ up to order; with (3), all the orders agree.
+source:
+  path: lessons/groups/abelian/06-finite-structure.md
+  first: 553
+  last: 578
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

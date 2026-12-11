@@ -1,0 +1,38 @@
+id: x.grp.order.modular-lattice.08.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** (a) Yes. (b) Yes. (c) No. (d) No. (e) Yes.
+
+  (e) If $HK = KH$, the modular identity holds ([[grp.cosets.modular-identity-for-permuting-subgroups]]). Directly: $H \vee K = HK$. Also $H$ and $K \cap L$ permute: for $h \in H$ and $k \in K \cap L$, $kh \in KH = HK$, say $kh = h'k'$ with $h' \in H$, $k' \in K$; then $k' = h'^{-1}kh \in L$, as $h, h' \in H \le L$ and $k \in L$; so $kh \in H(K \cap L)$, and $(K \cap L)H \subseteq H(K \cap L)$; the reverse inclusion follows by taking inverses of both sides. So $H \vee (K \cap L) = H(K \cap L)$, and Dedekind's law gives $H(K \cap L) = HK \cap L = (H \vee K) \cap L$.
+
+  (a) and (b): a normal subgroup permutes with every subgroup ([[grp.order.join-of-subgroups]], statement 4), so $H$ and $K$ permute, and (e) applies.
+
+  (c) and (d): the triple of the pair, in $D_4$, $H = \langle s \rangle$, $K = \langle rs \rangle$, $L = K_1$. There $K \cap L = \lbrace e \rbrace$, which is normal and permutes with $H$, and the law fails.
+
+  Permutability of $H$ and $K$ suffices. Permutability involving only $K\cap L$ does not suffice.
+source:
+  path: lessons/groups/order/12-modular-lattice.md
+  first: 956
+  last: 979
+solves: x.grp.order.modular-lattice.08
+techniques:
+- atom: tech.apply-dedekind-modular-law
+  citation: '[[tech.apply-dedekind-modular-law]]: in (e), Dedekind''s law is applied to the factorisation
+    $HK$ intersected with $L \ge H$.'
+references:
+- grp.cosets.modular-identity-for-permuting-subgroups
+- grp.cosets.permutable-subgroups
+- grp.order.diamond-isomorphism.proof-modular-law-twice
+- grp.order.false-normal-l-suffices
+- grp.order.join-of-subgroups
+- tech.apply-dedekind-modular-law
+annotations:
+  technique_note:
+  - '[[tech.apply-dedekind-modular-law]]: in (e), Dedekind''s law is applied to the factorisation $HK$
+    intersected with $L \ge H$.'
+  related_uses:
+  - '[[grp.order.false-normal-l-suffices]] adds the hypothesis that $L$ is normal to the list of insufficient
+    ones; [[grp.cosets.permutable-subgroups]]; [[grp.order.diamond-isomorphism.proof-modular-law-twice]]
+    uses the case (b) with $K = N$ normal.'

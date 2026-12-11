@@ -1,0 +1,38 @@
+id: grp.solvable.supersolvable-group
+kind: definition
+cluster: solvable
+status: draft
+body: |-
+  **Definition (supersolvable group).** A group $G$ is *supersolvable* if it has a normal series with cyclic factors: a chain
+
+  $$G = G_0 \ge G_1 \ge \dots \ge G_n = 1$$
+
+  in which every $G_i$ is normal in $G$, not merely in $G_{i-1}$, and every factor $G_i/G_{i+1}$ is cyclic. Repeated terms are allowed, since a group of order $1$ is cyclic.
+
+  For a **finite** group $G$ the following formulations are equivalent; the theorem [[grp.solvable.supersolvable-chief-factors]] proves it.
+
+  - **(a)** $G$ has a normal series with cyclic factors (the definition).
+  - **(b)** $G$ has a normal series all of whose factors have prime order.
+  - **(c)** $G$ has a chief series all of whose factors have prime order.
+  - **(d)** Every chief factor of every chief series of $G$ has prime order.
+
+  The word *normal* carries the definition. Every finite solvable group has a *subnormal* series with factors of prime order (formulation (c) of [[grp.solvable.solvable-group]]), and that does not make it supersolvable ([[grp.solvable.false-cyclic-subnormal-series-is-supersolvable]]).
+
+  *Examples.* A finite cyclic group, a finite abelian group and a group of prime power order are supersolvable ([[grp.solvable.p-groups-supersolvable]] for the last). Every dihedral group is ([[grp.solvable.eg-dihedral-groups-supersolvable]]). Among infinite groups, $\mathbb{Z}$ is supersolvable, with the series $\mathbb{Z} \ge 0$; so is the infinite dihedral group, which has the infinite cyclic subgroup of rotations as a normal subgroup of index $2$; so is every finitely generated abelian group, and an abelian group that is not finitely generated, such as $\mathbb{Q}$, is not (Exercise 2). *Non-examples.* $A_4$ ([[grp.solvable.eg-a4-not-supersolvable]]) and $S_4$ ([[grp.solvable.eg-s4-has-subgroups-of-every-order]]).
+source:
+  path: lessons/groups/solvable/09-supersolvable-groups.md
+  first: 164
+  last: 181
+references:
+- grp.solvable.eg-a4-not-supersolvable
+- grp.solvable.eg-dihedral-groups-supersolvable
+- grp.solvable.eg-s4-has-subgroups-of-every-order
+- grp.solvable.false-cyclic-subnormal-series-is-supersolvable
+- grp.solvable.p-groups-supersolvable
+- grp.solvable.solvable-group
+- grp.solvable.supersolvable-chief-factors
+relations:
+- relation: specialises
+  target: grp.solvable.solvable-group
+  reason: A supersolvable group has a normal series with cyclic factors; cyclic groups are abelian, so
+    that series satisfies formulation (b) of a solvable group.

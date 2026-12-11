@@ -1,0 +1,29 @@
+id: grp.cosets.product-formula.proof-fibres-of-multiplication
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof A of part 2: count the pairs.**
+
+  *Idea.* Count the set $H \times K$ of pairs in two ways: there are $|H| \cdot |K|$ of them, and they fall into one pile for each element of $HK$, each pile with $|H \cap K|$ pairs.
+
+  Let $H$ and $K$ be finite, and let $\mu : H \times K \to HK$ be the map $\mu(h, k) = hk$. It is onto $HK$ by the definition of $HK$. For each $g \in HK$ the set $\mu^{-1}(g)$ of pairs with product $g$ is non-empty, and by the lemma [[grp.cosets.product-fibres]] it has exactly $|H \cap K|$ elements. These sets, one for each $g \in HK$, are disjoint and cover $H \times K$, since each pair has exactly one product. So
+
+  $$|H| \cdot |K| = |H \times K| = \sum_{g \in HK} |\mu^{-1}(g)| = |HK| \cdot |H \cap K| ,$$
+
+  and dividing by $|H \cap K|$, which is at least $1$, gives the formula. $\blacksquare$
+source:
+  path: lessons/groups/cosets/04-product-of-subgroups.md
+  first: 174
+  last: 187
+cited_uses:
+- atom: grp.cosets.product-fibres
+  citation: '[[grp.cosets.product-fibres]].'
+legacy_target: grp.cosets.product-formula
+references:
+- grp.cosets.product-fibres
+annotations:
+  uses_note:
+  - '[[grp.cosets.product-fibres]].'
+  packaging:
+  - 'Direct: one finite set counted twice.'

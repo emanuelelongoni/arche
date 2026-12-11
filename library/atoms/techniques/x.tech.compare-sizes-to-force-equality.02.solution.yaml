@@ -1,0 +1,33 @@
+id: x.tech.compare-sizes-to-force-equality.02.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* Two orders are given and they are coprime, which points to the squeeze. Nothing is to be shown equal to anything, so the move has no role: the answer is a count, and it falls short of $|G|$.
+
+  **Answer.** $|H \cap K| = 1$ and $|HK| = 420$.
+
+  $H \cap K$ is a subgroup of $H$ and of $K$, so its order divides $12$ and $35$ ([[grp.cosets.lagrange]]). Since $\gcd(12, 35) = 1$, it is $1$. By the product formula ([[grp.cosets.product-formula]]), $|HK| = 12 \times 35 / 1 = 420$.
+
+  So $HK$ is half of $G$. Whether it is a subgroup is not decided by these numbers; it depends on $G$, $H$ and $K$. In $\mathbb{Z}/840$, with $H$ and $K$ the subgroups of orders $12$ and $35$, $H + K$ is a subgroup, since the group is abelian. In $G = S_5 \times C_7$, with $H = \langle (1\,2\,3), (1\,2), (4\,5) \rangle \times \lbrace e \rbrace$ of order $12$ and $K = \langle (1\,2\,3\,4\,5) \rangle \times C_7$ of order $35$, it is not. A subgroup with $420$ elements would have index $2$, and a subgroup of index $2$ contains the square of every element ([[grp.cosets.index-two-contains-squares]]). Each $3$-cycle $c$ is $(c^2)^2$, and each $(e, z)$ with $z \in C_7$ is $(e, z^4)^2$, since $z^7 = e$. So the squares include every $3$-cycle and every element of $C_7$. The $3$-cycles generate $A_5$ ([[grp.permutations.an-generated-by-3-cycles]]), so the subgroup would contain $A_5 \times C_7$, of order $420$, and be equal to it. But $HK$ contains $((1\,2), e)$, which is odd.
+source:
+  path: lessons/techniques/compare-sizes-to-force-equality.md
+  first: 244
+  last: 263
+solves: x.tech.compare-sizes-to-force-equality.02
+techniques:
+- atom: tech.squeeze-by-coprime-divisibility
+  citation: '[[tech.squeeze-by-coprime-divisibility]].'
+references:
+- grp.cosets.coprime-orders-meet-trivially
+- grp.cosets.index-two-contains-squares
+- grp.cosets.lagrange
+- grp.cosets.product-formula
+- grp.permutations.an-generated-by-3-cycles
+- grp.products.coprime-normal-subgroups
+- tech.squeeze-by-coprime-divisibility
+annotations:
+  technique_note:
+  - '[[tech.squeeze-by-coprime-divisibility]].'
+  related_uses:
+  - '[[grp.cosets.coprime-orders-meet-trivially]]; [[grp.products.coprime-normal-subgroups]].'

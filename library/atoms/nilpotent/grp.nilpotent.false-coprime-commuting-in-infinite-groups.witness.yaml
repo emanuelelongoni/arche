@@ -1,0 +1,15 @@
+id: grp.nilpotent.false-coprime-commuting-in-infinite-groups.witness
+kind: witness
+cluster: nilpotent
+status: draft
+body: |-
+  The infinite dihedral group $D_\infty = \langle r, s \rangle$ ([[grp.zoo.infinite-dihedral]]), with $r$ of infinite order, $s^2 = e$ and $s r s^{-1} = r^{-1}$. Its elements are the $r^k$ and the $r^k s$ for $k \in \mathbb{Z}$. Each $r^k$ with $k \ne 0$ has infinite order, and $(r^k s)^2 = r^k (s r^k s^{-1}) = r^k r^{-k} = e$, so each $r^k s$ has order $2$. So the finite orders are $1$ and $2$, and two elements of coprime finite orders include $e$, which commutes with everything: the hypothesis holds. But $D_\infty$ is not nilpotent: $[r^a, s] = r^{-a} s^{-1} r^{a} s = r^{-a} r^{-a} = r^{-2a}$, so if $r^a \in \gamma_i$ then $r^{-2a} \in \gamma_{i+1}$; starting from $r \in \gamma_1$, this gives $r^{(-2)^{i-1}} \in \gamma_i$ for every $i$, and no $\gamma_i$ is trivial.
+
+  *Where the argument fails.* Step 8 of Proof A needs a Sylow subgroup for each prime and needs their product to be all of $G$, which comes from counting orders. In $D_\infty$ the elements of finite order do not even form a subgroup: $s$ and $rs$ have order $2$, and their product $s \cdot rs = r^{-1}$ has infinite order.
+source:
+  path: lessons/groups/nilpotent/06-finite-characterisation.md
+  first: 476
+  last: 484
+refutes: grp.nilpotent.false-coprime-commuting-in-infinite-groups
+references:
+- grp.zoo.infinite-dihedral

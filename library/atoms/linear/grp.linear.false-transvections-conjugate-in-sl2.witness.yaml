@@ -1,0 +1,15 @@
+id: grp.linear.false-transvections-conjugate-in-sl2.witness
+kind: witness
+cluster: linear
+status: draft
+body: |-
+  $E_{12}(1)$ and $E_{12}(-1)$ in $SL_2(\mathbb{F}_3)$. The squares of $\mathbb{F}_3^\ast$ are $1^2 = 2^2 = 1$, so $-1 = 2$ is not a square, and by [[grp.linear.conjugacy-of-transvections]], part 2, the two matrices are not conjugate in $SL_2(\mathbb{F}_3)$. Directly: a matrix of $SL_2(\mathbb{F}_3)$ commuting with $E_{12}(1)$ has rows $(a, b)$, $(0, a)$ with $a = \pm 1$, so the centraliser has $6$ elements and the class of $E_{12}(1)$ has $24/6 = 4$ elements, while there are $8$ transvections. The same pair works in $SL_2(\mathbb{R})$, since $-1$ is not the square of a real number.
+
+  *Where the argument fails.* The proof for $n \ge 3$ rescales a vector of $\ker f$ other than the direction $u$ to make the change of basis have determinant $1$. When $n = 2$, $\ker f = \langle u \rangle$; rescaling $u$ by $\delta^{-1}$ changes the matrix from $E_{12}(1)$ to $E_{12}(\delta)$, and the class of $\delta$ modulo squares cannot be removed.
+source:
+  path: lessons/groups/linear/04-transvections.md
+  first: 413
+  last: 421
+refutes: grp.linear.false-transvections-conjugate-in-sl2
+references:
+- grp.linear.conjugacy-of-transvections

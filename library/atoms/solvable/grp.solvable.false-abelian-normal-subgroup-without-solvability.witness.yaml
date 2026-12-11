@@ -1,0 +1,17 @@
+id: grp.solvable.false-abelian-normal-subgroup-without-solvability.witness
+kind: witness
+cluster: solvable
+status: draft
+body: |-
+  $G = N = A_5$. It is simple ([[grp.permutations.a5-simple]]), so its normal subgroups are $1$ and $A_5$, and $A_5$ is not abelian. So no non-trivial abelian subgroup is normal.
+
+  *Where the argument fails.* Proof A needs $N$ solvable: here $N' = N$ ([[grp.solvable.an-perfect]]), so the derived series of $N$ never reaches $1$ and has no last non-trivial term. Proof B needs a term of the derived series of $G$ whose intersection with $N$ is $1$, and there is none. A minimal normal subgroup of a finite group is a product of isomorphic simple groups, abelian only when those are of prime order ([[grp.solvable.false-minimal-normal-subgroup-is-abelian]]).
+source:
+  path: lessons/groups/solvable/10-mixed-sheet.md
+  first: 205
+  last: 213
+refutes: grp.solvable.false-abelian-normal-subgroup-without-solvability
+references:
+- grp.permutations.a5-simple
+- grp.solvable.an-perfect
+- grp.solvable.false-minimal-normal-subgroup-is-abelian

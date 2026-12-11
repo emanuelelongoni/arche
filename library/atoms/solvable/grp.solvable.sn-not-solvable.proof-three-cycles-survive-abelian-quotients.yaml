@@ -1,0 +1,37 @@
+id: grp.solvable.sn-not-solvable.proof-three-cycles-survive-abelian-quotients
+kind: proof
+cluster: solvable
+status: draft
+body: |-
+  **Proof C for $S_n$: no abelian quotient can kill a 3-cycle.**
+
+  *Idea.* If a group $H$ of permutations contains every $3$-cycle and $H/N$ is abelian, then $N$ contains every commutator of $H$, and by the identity every $3$-cycle is one. So the $3$-cycles pass down any chain of subgroups with abelian factors, which therefore never reaches $1$.
+
+  *Proof.* Let $n \ge 5$. *Claim:* if $H \le S_n$ contains every $3$-cycle and $N \trianglelefteq H$ with $H/N$ abelian, then $N$ contains every $3$-cycle. Indeed $H' \le N$ by [[grp.solvable.abelian-quotient-criterion]]. Given a $3$-cycle $(a\,b\,c)$, choose two further points $d, e$; the $3$-cycles $(a\,b\,d)$ and $(a\,c\,e)$ lie in $H$, so $(a\,b\,c) = [(a\,b\,d), (a\,c\,e)] \in H' \le N$.
+
+  Now let $H$ be a subgroup of $S_n$ that contains every $3$-cycle (for instance $H = S_n$ or $H = A_n$), and let $H = H_0 \ge H_1 \ge \dots \ge H_k$ be any chain of subgroups with each $H_{i+1}$ normal in $H_i$ and each $H_i/H_{i+1}$ abelian. By the claim and induction on $i$, every $H_i$ contains every $3$-cycle; so $H_k \ne 1$. Hence no such chain ends in $1$: $H$ has no abelian series, and by definition (b) it is not solvable. $\blacksquare$
+source:
+  path: lessons/groups/solvable/05-orders-and-symmetric-groups.md
+  first: 325
+  last: 338
+cited_uses:
+- atom: grp.solvable.abelian-quotient-criterion
+  citation: '[[grp.solvable.an-perfect]] (the identity only), [[grp.solvable.abelian-quotient-criterion]],
+    definition (b) of [[grp.solvable.solvable-group]].'
+- atom: grp.solvable.an-perfect
+  citation: '[[grp.solvable.an-perfect]] (the identity only), [[grp.solvable.abelian-quotient-criterion]],
+    definition (b) of [[grp.solvable.solvable-group]].'
+- atom: grp.solvable.solvable-group
+  citation: '[[grp.solvable.an-perfect]] (the identity only), [[grp.solvable.abelian-quotient-criterion]],
+    definition (b) of [[grp.solvable.solvable-group]].'
+legacy_target: grp.solvable.sn-not-solvable
+references:
+- grp.solvable.abelian-quotient-criterion
+- grp.solvable.an-perfect
+- grp.solvable.solvable-group
+annotations:
+  uses_note:
+  - '[[grp.solvable.an-perfect]] (the identity only), [[grp.solvable.abelian-quotient-criterion]], definition
+    (b) of [[grp.solvable.solvable-group]].'
+  packaging:
+  - Induction along an arbitrary chain of subgroups with abelian factors.

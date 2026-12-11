@@ -1,0 +1,47 @@
+id: grp.pgroups.abelian-order-p-cubed.proof-split-off-an-element-of-largest-order
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof of the abelian case, by hand: split off an element of largest order.**
+
+  *Idea.* Sort by the exponent. In the middle case, an element $a$ of order $p^2$ and any element outside $\langle a \rangle$, corrected by a power of $a$, give a complement of order $p$.
+
+  Let $A$ be abelian of order $p^3$. By Lagrange's theorem ([[grp.cosets.lagrange]]) every element has order $1$, $p$, $p^2$ or $p^3$, so the exponent is $p$, $p^2$ or $p^3$.
+
+  *Exponent $p^3$.* Some element has order $p^3$ and generates $A$, so $A \cong C_{p^3}$.
+
+  *Exponent $p$.* $A$ is elementary abelian of order $p^3$, so $A \cong C_p^3$ ([[grp.pgroups.elementary-abelian-classification]]).
+
+  *Exponent $p^2$.* Choose $a$ of order $p^2$ and put $N = \langle a \rangle$, of index $p$. Choose $b \notin N$. The quotient $A/N$ has order $p$, so $b^p \in N$. Also $(b^p)^p = b^{p^2} = e$ because the exponent is $p^2$, so $b^p$ lies in the unique subgroup of order $p$ of $N$, which is $\langle a^p \rangle$ ([[grp.foundations.subgroups-of-cyclic]]): $b^p = a^{pj}$ for some $j$. Put $c = b a^{-j}$. Since $A$ is abelian, $c^p = b^p a^{-pj} = e$. And $c \notin N$, because $b = c a^j$ and $b \notin N$. So $c$ has order $p$, and $\langle c \rangle \cap N$ is a subgroup of $\langle c \rangle$ other than $\langle c \rangle$, hence $\lbrace e \rbrace$. The product $N \langle c \rangle$ is a subgroup (in an abelian group every product of subgroups is one) with $p^2 \cdot p / 1 = p^3$ elements, so it is $A$. Both subgroups are normal, so $A$ is the internal direct product of $N \cong C_{p^2}$ and $\langle c \rangle \cong C_p$ ([[grp.products.internal-direct-product]]).
+
+  *Exactly one.* $C_{p^3}$, $C_{p^2} \times C_p$ and $C_p^3$ have exponents $p^3$, $p^2$ and $p$: in $C_{p^2} \times C_p$ the element $(1, 0)$ has order $p^2$ and every element $(u, v)$ satisfies $p^2 (u, v) = (0, 0)$. Isomorphic groups have the same exponent. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/10-order-p-cubed.md
+  first: 242
+  last: 259
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.cosets.lagrange]], [[grp.pgroups.elementary-abelian-classification]], [[grp.foundations.subgroups-of-cyclic]],
+    [[grp.products.internal-direct-product]].'
+- atom: grp.foundations.subgroups-of-cyclic
+  citation: '[[grp.cosets.lagrange]], [[grp.pgroups.elementary-abelian-classification]], [[grp.foundations.subgroups-of-cyclic]],
+    [[grp.products.internal-direct-product]].'
+- atom: grp.pgroups.elementary-abelian-classification
+  citation: '[[grp.cosets.lagrange]], [[grp.pgroups.elementary-abelian-classification]], [[grp.foundations.subgroups-of-cyclic]],
+    [[grp.products.internal-direct-product]].'
+- atom: grp.products.internal-direct-product
+  citation: '[[grp.cosets.lagrange]], [[grp.pgroups.elementary-abelian-classification]], [[grp.foundations.subgroups-of-cyclic]],
+    [[grp.products.internal-direct-product]].'
+legacy_target: grp.pgroups.abelian-order-p-cubed
+references:
+- grp.cosets.lagrange
+- grp.foundations.subgroups-of-cyclic
+- grp.pgroups.elementary-abelian-classification
+- grp.products.internal-direct-product
+annotations:
+  uses_note:
+  - '[[grp.cosets.lagrange]], [[grp.pgroups.elementary-abelian-classification]], [[grp.foundations.subgroups-of-cyclic]],
+    [[grp.products.internal-direct-product]].'
+  packaging:
+  - A case split on the exponent; direct in each case.

@@ -1,0 +1,23 @@
+id: grp.permutations.order-of-sn.proof-cosets-of-the-point-stabiliser.comparison
+kind: comparison
+cluster: permutations
+status: draft
+body: '**Comparing the two proofs.** The ideas are close. Proof B sorts the permutations by the value
+  $\sigma(n)$, which is one choice of Proof A (made for the point $n$ first instead of $1$), and then
+  recognises the piles as cosets of a subgroup, so that the rest of the count is the induction hypothesis.
+  Proof A needs nothing but counting. Proof B needs Lagrange''s theorem, and in return shows a structure
+  that Proof A hides: a chain from $S_1$ up to $S_n$ in which $S_{k-1}$, identified with the stabiliser
+  of $k$ in $S_k$ (extend a permutation of $\lbrace 1, \dots, k-1 \rbrace$ by fixing $k$), has index $k$
+  in $S_k$, with its cosets labelled by points. It is the orbit–stabiliser theorem ([[grp.actions.orbit-stabiliser-bijection]])
+  for $S_n$ acting on its $n$ points, before actions have been defined. The subgroups of index $n$ in
+  $S_n$ return in [[grp.permutations.index-n-subgroups]].'
+source:
+  path: lessons/groups/permutations/01-cycles.md
+  first: 193
+  last: 214
+source_proof_group:
+- grp.permutations.order-of-sn.proof-choose-images-one-at-a-time
+- grp.permutations.order-of-sn.proof-cosets-of-the-point-stabiliser
+references:
+- grp.actions.orbit-stabiliser-bijection
+- grp.permutations.index-n-subgroups

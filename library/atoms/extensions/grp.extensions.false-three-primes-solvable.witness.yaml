@@ -1,0 +1,18 @@
+id: grp.extensions.false-three-primes-solvable.witness
+kind: witness
+cluster: extensions
+status: draft
+body: |-
+  The alternating group $A_5$, of order $60 = 2^2 \cdot 3 \cdot 5$. It is equal to its own derived subgroup, so it is not solvable ([[grp.solvable.sn-not-solvable]]). Order $60$ is least: every group of smaller order is solvable ([[grp.solvable.smallest-nonsolvable-group]]). The same witness is used in [[grp.solvable.false-three-primes-always-solvable]].
+
+  *Where the tempting argument fails.* Run the conditional proof of Burnside's theorem on $A_5$. Step 4 takes a non-identity element $z$ in the centre of a Sylow subgroup $P$ and finds that the size of its class divides $[G : P]$. With two primes $[G : P]$ is a power of the other prime. With three it is not a prime power, and neither is the size of the class: the classes of $A_5$ have $1, 12, 12, 15, 20$ elements, where $12 = 2^2 \cdot 3$ for an element of order $5$, $15 = 3 \cdot 5$ for an element of order $2$ and $20 = 2^2 \cdot 5$ for an element of order $3$. No class has prime-power size greater than $1$, so [[grp.extensions.prime-power-class]] has nothing to apply to; and it must not, since $A_5$ is simple.
+source:
+  path: lessons/groups/extensions/11-characters.md
+  first: 685
+  last: 693
+refutes: grp.extensions.false-three-primes-solvable
+references:
+- grp.extensions.prime-power-class
+- grp.solvable.false-three-primes-always-solvable
+- grp.solvable.smallest-nonsolvable-group
+- grp.solvable.sn-not-solvable

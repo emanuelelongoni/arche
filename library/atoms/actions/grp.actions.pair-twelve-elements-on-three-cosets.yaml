@@ -1,0 +1,43 @@
+id: grp.actions.pair-twelve-elements-on-three-cosets
+kind: comparison
+cluster: actions
+status: draft
+body: |-
+  **Two groups of order twelve, each permuting three cosets.**
+
+  *Case 1: $A_4$ and the cosets of $V_4$.* Let $V = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$, a subgroup of $A_4$ with four elements, and let $c = (1\,2\,3)$. The subgroup $V$ has three left cosets in $A_4$: $V$, $cV$ and $c^2V$. Multiplying on the left by $c$ carries $V$ to $cV$, $cV$ to $c^2V$, and $c^2V$ to $c^3V = V$. Now take $v \in V$. Conjugation in $S_4$ keeps the cycle type of a permutation, and $V$ contains every permutation of $A_4$ that is a product of two disjoint transpositions, so $a^{-1}va \in V$ for every $a \in A_4$. Hence $v \cdot aV = vaV = a(a^{-1}va)V = aV$: each of the four elements of $V$ leaves every coset where it is. Every element of $A_4$ is $c^iv$ with $i \in \lbrace 0, 1, 2 \rbrace$ and $v \in V$, and it moves the cosets exactly as $c^i$ does. So the twelve elements of $A_4$ produce only three permutations of the three cosets, each produced by four elements.
+
+  *Case 2: $D_6$ and the cosets of a subgroup of order four.* Let $D_6$ be the group of the twelve symmetries of a regular hexagon, with $r$ a rotation of order $6$ and $s$ a reflection, so that $r^6 = e$, $s^2 = e$ and $sr = r^{-1}s$. The half turn $r^3$ commutes with $r$ and with $s$ (because $sr^3 = r^{-3}s = r^3s$), hence with every element. Let
+
+  $$K = \lbrace e,\ r^3,\ s,\ r^3s \rbrace ,$$
+
+  a subgroup of order $4$. It has three left cosets: $K$, $rK$ and $r^2K$. Multiplying on the left by $r$ carries $K$ to $rK$, $rK$ to $r^2K$, and $r^2K$ to $r^3K = K$. Multiplying by $s$ fixes $K$, carries $rK$ to $srK = r^{-1}sK = r^{-1}K = r^2r^3K = r^2K$, and carries $r^2K$ back to $rK$. Multiplying by $r^3$ fixes every coset, because $r^3aK = ar^3K = aK$. Working through all twelve elements in this way gives the table.
+
+  | What happens to the three cosets | Produced by exactly |
+  |---|---|
+  | each coset stays where it is | $e,\ r^3$ |
+  | $K \to rK \to r^2K \to K$ | $r,\ r^4$ |
+  | $K \to r^2K \to rK \to K$ | $r^2,\ r^5$ |
+  | $K$ stays; $rK$ and $r^2K$ change places | $s,\ r^3s$ |
+  | $rK$ stays; $K$ and $r^2K$ change places | $r^2s,\ r^5s$ |
+  | $r^2K$ stays; $K$ and $rK$ change places | $rs,\ r^4s$ |
+
+  So the twelve elements of $D_6$ produce all six permutations of the three cosets, each produced by two elements.
+
+  **Prompt.** In each case, how many elements of the group leave every coset where it is? Could that number have been $1$? Where do those elements lie in relation to the subgroup whose cosets are being permuted, and in relation to its conjugates? How many different permutations of the cosets arise in each case, and how are those two numbers related to $3$ and to $6 = 3!$?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  In Case 1 four elements leave every coset where it is; in Case 2 two do. The number could not have been $1$ in either case. There are only $3! = 6$ permutations of three cosets and the group has $12$ elements, so two different elements $g \ne h$ produce the same permutation, and then $g^{-1}h \ne e$ leaves every coset where it is.
+
+  An element $k$ that fixes every coset fixes in particular the coset $H$ itself, the subgroup whose cosets are permuted: $kH = H$, so $k \in H$. More exactly, $k$ fixes the coset $aH$ when $a^{-1}ka \in H$, that is, when $k \in aHa^{-1}$. So the elements fixing every coset are the elements common to all the conjugates of $H$. In Case 1 the subgroup $V$ is normal, its conjugates all equal $V$, and all of $V$ fixes every coset. In Case 2 the subgroup $K$ is not normal: $rKr^{-1} = \lbrace e, r^3, r^2s, r^5s \rbrace$ and $r^2Kr^{-2} = \lbrace e, r^3, r^4s, rs \rbrace$. The three conjugates have only $e$ and $r^3$ in common, and only that half of $K$ fixes every coset.
+
+  The numbers of permutations that arise are $12/4 = 3$ and $12/2 = 6$. Both are multiples of $3$, the number of cosets, and both divide $6 = 3!$, the number of all permutations of three objects. The theorem below says that this always happens.
+
+  </details>
+source:
+  path: lessons/groups/actions/05-n-factorial.md
+  first: 96
+  last: 130
+references: []

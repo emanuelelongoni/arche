@@ -1,0 +1,83 @@
+id: grp.solvable.hall-existence.proof-minimal-normal-subgroup-and-schur-zassenhaus
+kind: proof
+cluster: solvable
+status: draft
+body: |-
+  **Proof A of Hall's theorem: a minimal normal subgroup and the Schur–Zassenhaus theorem.**
+
+  *Idea.* Induct on $|G|$ through a minimal normal subgroup $M$, an elementary abelian $p$-group. If $p \in \pi$, then $M$ lies in every Hall $\pi$-subgroup and everything is decided in $G/M$. If $p \notin \pi$, lift a Hall $\pi$-subgroup of $G/M$ to its full preimage $L$. When $L$ is smaller than $G$ the induction applies to $L$; when $L = G$, the subgroup $M$ is an abelian normal Hall subgroup of $G$, the Hall $\pi$-subgroups of $G$ are exactly its complements, and the abelian case of the Schur–Zassenhaus theorem supplies them and conjugates them.
+
+  *Proof.* Fix $\pi$. We prove, by strong induction on $|G|$, that every finite solvable group $G$ has a Hall $\pi$-subgroup and that any two are conjugate in $G$. Write $n = |G|$. If $n = 1$, the only subgroup is $G$ itself, of order $1 = n_\pi$, so it is the unique Hall $\pi$-subgroup ([[grp.solvable.p-complement]], order criterion).
+
+  Let $n > 1$ and suppose the statement holds for every solvable group of order less than $n$. Among the non-trivial normal subgroups of $G$ (there is at least $G$) choose one, $M$, of least order; it is a minimal normal subgroup, so it is an elementary abelian $p$-group for some prime $p$, of order $p^m$ with $m \ge 1$ ([[grp.solvable.minimal-normal-elementary-abelian]]). The quotient $\bar G = G/M$ is solvable ([[grp.solvable.closure-properties]]) of order $n/p^m < n$.
+
+  *Case 1: $p \in \pi$.* Then $(n/p^m)_\pi = n_\pi/p^m$.
+
+  Existence. By the induction hypothesis $\bar G$ has a Hall $\pi$-subgroup $L/M$, of order $n_\pi/p^m$. So $|L| = n_\pi$, and $L$ is a Hall $\pi$-subgroup of $G$.
+
+  Conjugacy. Let $H$ and $K$ be Hall $\pi$-subgroups of $G$. Since $M$ is normal, $HM$ is a subgroup ([[grp.cosets.product-is-subgroup]]), and by the product formula ([[grp.cosets.product-formula]]) $|HM| = |H||M|/|H \cap M|$ divides $|H||M| = n_\pi p^m$, a $\pi$-number. Also $|HM|$ divides $n$. A $\pi$-number dividing $n$ divides $n_\pi$, so $|HM| \le n_\pi = |H|$; as $H \le HM$, we get $HM = H$, that is, $M \le H$. In the same way $M \le K$. Now $H/M$ and $K/M$ are subgroups of $\bar G$ of order $n_\pi/p^m$, so they are Hall $\pi$-subgroups of $\bar G$, and by the induction hypothesis there is $g \in G$ with $(gM)(H/M)(gM)^{-1} = K/M$, that is, $gHg^{-1}/M = K/M$. Both $gHg^{-1}$ and $K$ contain $M$, so by the correspondence theorem $gHg^{-1} = K$.
+
+  *Case 2: $p \notin \pi$.* Then $(n/p^m)_\pi = n_\pi$. First a remark: if $H$ is a Hall $\pi$-subgroup of $G$, then $H \cap M = 1$, since $|H \cap M|$ divides the $\pi$-number $|H|$ and the power $p^m$ of the prime $p \notin \pi$. So $|HM| = |H||M| = n_\pi p^m$ and $HM/M$ has order $n_\pi$: it is a Hall $\pi$-subgroup of $\bar G$.
+
+  Existence. By the induction hypothesis $\bar G$ has a Hall $\pi$-subgroup $L/M$; then $|L| = n_\pi p^m$.
+
+  - *Case 2a: $L \ne G$.* $L$ is solvable and $|L| < n$, so by the induction hypothesis $L$ has a Hall $\pi$-subgroup $H$, of order $|L|_\pi = n_\pi$. By the order criterion $H$ is a Hall $\pi$-subgroup of $G$.
+  - *Case 2b: $L = G$.* Then $n = n_\pi p^m$. So $M$ is a normal subgroup of order $p^m$ and index $n_\pi$, which is coprime to $p$: $M$ is an abelian normal Hall subgroup of $G$. By the abelian case of the Schur–Zassenhaus theorem ([[grp.solvable.schur-zassenhaus-abelian-case]]), $M$ has a complement $H$: a subgroup with $HM = G$ and $H \cap M = 1$. Its order is $n/p^m = n_\pi$, so $H$ is a Hall $\pi$-subgroup of $G$.
+
+  Conjugacy. Let $H$ and $K$ be Hall $\pi$-subgroups of $G$. By the remark, $HM/M$ and $KM/M$ are Hall $\pi$-subgroups of $\bar G$, so by the induction hypothesis there is $g \in G$ with $(gM)(HM/M)(gM)^{-1} = KM/M$, that is, $gHg^{-1}M = KM$ (note $g(HM)g^{-1} = gHg^{-1} \cdot gMg^{-1} = gHg^{-1}M$). Put $H_1 = gHg^{-1}$, another Hall $\pi$-subgroup, and $J = H_1M = KM$, of order $n_\pi p^m$.
+
+  - *Case 2c: $J \ne G$.* $H_1$ and $K$ are subgroups of $J$ of order $n_\pi = |J|_\pi$, so they are Hall $\pi$-subgroups of the solvable group $J$, which is smaller than $G$. By the induction hypothesis $K = xH_1x^{-1}$ for some $x \in J$, so $K = (xg)H(xg)^{-1}$.
+  - *Case 2d: $J = G$.* Then $n = n_\pi p^m$ and $M$ is an abelian normal Hall subgroup of $G$ as in Case 2b. Both $H_1$ and $K$ are complements of $M$: $H_1M = G = KM$ and $H_1 \cap M = 1 = K \cap M$ by the remark. By the abelian case of the Schur–Zassenhaus theorem, they are conjugate in $G$; so $K$ is conjugate to $H$.
+
+  In every case $G$ has a Hall $\pi$-subgroup and any two are conjugate, which completes the induction. $\blacksquare$
+source:
+  path: lessons/groups/solvable/08-hall-theorems.md
+  first: 192
+  last: 223
+cited_uses:
+- atom: grp.cosets.product-formula
+  citation: '[[grp.solvable.p-complement]], [[grp.solvable.minimal-normal-elementary-abelian]], [[grp.solvable.closure-properties]],
+    [[grp.solvable.schur-zassenhaus-abelian-case]], [[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]],
+    [[grp.homs.correspondence]].'
+- atom: grp.cosets.product-is-subgroup
+  citation: '[[grp.solvable.p-complement]], [[grp.solvable.minimal-normal-elementary-abelian]], [[grp.solvable.closure-properties]],
+    [[grp.solvable.schur-zassenhaus-abelian-case]], [[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]],
+    [[grp.homs.correspondence]].'
+- atom: grp.homs.correspondence
+  citation: '[[grp.solvable.p-complement]], [[grp.solvable.minimal-normal-elementary-abelian]], [[grp.solvable.closure-properties]],
+    [[grp.solvable.schur-zassenhaus-abelian-case]], [[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]],
+    [[grp.homs.correspondence]].'
+- atom: grp.solvable.closure-properties
+  citation: '[[grp.solvable.p-complement]], [[grp.solvable.minimal-normal-elementary-abelian]], [[grp.solvable.closure-properties]],
+    [[grp.solvable.schur-zassenhaus-abelian-case]], [[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]],
+    [[grp.homs.correspondence]].'
+- atom: grp.solvable.minimal-normal-elementary-abelian
+  citation: '[[grp.solvable.p-complement]], [[grp.solvable.minimal-normal-elementary-abelian]], [[grp.solvable.closure-properties]],
+    [[grp.solvable.schur-zassenhaus-abelian-case]], [[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]],
+    [[grp.homs.correspondence]].'
+- atom: grp.solvable.p-complement
+  citation: '[[grp.solvable.p-complement]], [[grp.solvable.minimal-normal-elementary-abelian]], [[grp.solvable.closure-properties]],
+    [[grp.solvable.schur-zassenhaus-abelian-case]], [[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]],
+    [[grp.homs.correspondence]].'
+- atom: grp.solvable.schur-zassenhaus-abelian-case
+  citation: '[[grp.solvable.p-complement]], [[grp.solvable.minimal-normal-elementary-abelian]], [[grp.solvable.closure-properties]],
+    [[grp.solvable.schur-zassenhaus-abelian-case]], [[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]],
+    [[grp.homs.correspondence]].'
+legacy_target: grp.solvable.hall-existence
+references:
+- grp.cosets.product-formula
+- grp.cosets.product-is-subgroup
+- grp.homs.correspondence
+- grp.solvable.closure-properties
+- grp.solvable.minimal-normal-elementary-abelian
+- grp.solvable.p-complement
+- grp.solvable.schur-zassenhaus-abelian-case
+annotations:
+  uses_note:
+  - '[[grp.solvable.p-complement]], [[grp.solvable.minimal-normal-elementary-abelian]], [[grp.solvable.closure-properties]],
+    [[grp.solvable.schur-zassenhaus-abelian-case]], [[grp.cosets.product-is-subgroup]], [[grp.cosets.product-formula]],
+    [[grp.homs.correspondence]].'
+  packaging:
+  - 'Strong induction on $|G|$, with $\pi$ fixed, and a case split on whether the prime of a minimal normal
+    subgroup lies in $\pi$. The only cases that need more than the induction hypothesis are 2b and 2d,
+    and they are the same situation: a normal $p$-subgroup $M$ with $p \notin \pi$ and $G/M$ a $\pi$-group.'

@@ -1,0 +1,18 @@
+id: grp.actions.false-conjugate-inside-means-normalises.witness
+kind: witness
+cluster: actions
+status: draft
+body: |-
+  Let $G$ be the group of maps $x \mapsto \alpha x + \beta$ of the rational numbers to themselves, with $\alpha \ne 0$ and $\beta$ rational, under composition. Let $H = \lbrace t_m : m \in \mathbb{Z} \rbrace$, where $t_m(x) = x + m$, and let $g(x) = 2x$, so $g^{-1}(x) = x/2$. Then
+
+  $$g\, t_m\, g^{-1}(x) = 2\left(\tfrac{x}{2} + m\right) = x + 2m ,$$
+
+  so $g t_m g^{-1} = t_{2m}$ and $gHg^{-1} = \lbrace t_{2m} : m \in \mathbb{Z} \rbrace$, which lies in $H$ and misses $t_1$. So $gHg^{-1} \ne H$ and $g \notin N_G(H)$.
+
+  *Where the argument fails.* For normality, the inclusion is assumed for every element, $g^{-1}$ included, and the inclusion for $g^{-1}$, read after conjugating by $g$, gives $H \subseteq gHg^{-1}$. Here the inclusion fails for $g^{-1}$: $g^{-1} t_1 g = t_{1/2} \notin H$. The finite-size argument fails because $H$ is infinite, and an infinite set can be in bijection with a proper subset of itself. The statement is true when $H$ is finite, when $g$ has finite order, or when $[G:H]$ is finite (Exercise 14).
+source:
+  path: lessons/groups/actions/07-subgroups-and-subsets.md
+  first: 372
+  last: 384
+refutes: grp.actions.false-conjugate-inside-means-normalises
+references: []

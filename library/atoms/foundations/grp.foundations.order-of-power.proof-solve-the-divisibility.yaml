@@ -1,0 +1,35 @@
+id: grp.foundations.order-of-power.proof-solve-the-divisibility
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof A of the formula for $|g^k|$: compute the exponents of $g^k$.**
+
+  *Idea.* An integer $m$ is an exponent of $g^k$ exactly when $km$ is an exponent of $g$, that is, when $n$ divides $km$. Cancel the common factor of $n$ and $k$ and solve for $m$.
+
+  *Part 1.* Let $|g| = n$ and $d = \gcd(n, k)$, and write $n = d n'$ and $k = d k'$. By Bézout's identity $d = un + vk$ for some integers $u, v$; dividing by $d \ge 1$ gives
+  $$1 = u n' + v k' . \qquad (\dagger)$$
+  For an integer $m$, the laws of exponents and the criterion of [[grp.foundations.order-of-element]] give
+
+  $$(g^k)^m = e \iff g^{km} = e \iff n \mid km \iff d n' \mid d k' m \iff n' \mid k' m \iff n' \mid m .$$
+
+  The fourth equivalence divides by $d \ge 1$. The last uses $(\dagger)$: if $n'$ divides $k'm$, then $m = u n' m + v k' m$ is a sum of two multiples of $n'$, so $n'$ divides $m$. Conversely, if $n'$ divides $m$ then it divides $k'm$. So the exponents of $g^k$ are exactly the multiples of $n'$, and the least positive one is $n' = n / \gcd(n, k)$.
+
+  The consequences: $n / \gcd(n, k)$ divides $n$; it equals $n$ exactly when $\gcd(n, k) = 1$; and for a positive divisor $c$ of $n$, $\gcd(n, c) = c$, so $|g^c| = n/c$.
+
+  *Part 2.* Let $|g|$ be infinite and $k \ne 0$. If $(g^k)^m = e$ then $g^{km} = e$, so $km = 0$ by the criterion, and $m = 0$. So $g^k$ has no positive exponent. $\blacksquare$
+source:
+  path: lessons/groups/foundations/04-order-of-element.md
+  first: 196
+  last: 215
+cited_uses:
+- atom: grp.foundations.order-of-element
+  citation: '[[grp.foundations.order-of-element]], `grp.foundations.laws-of-exponents`, Bézout''s identity.'
+legacy_target: grp.foundations.order-of-power
+references:
+- grp.foundations.order-of-element
+annotations:
+  uses_note:
+  - '[[grp.foundations.order-of-element]], `grp.foundations.laws-of-exponents`, Bézout''s identity.'
+  packaging:
+  - 'Direct: the set of exponents of $g^k$ is computed outright.'

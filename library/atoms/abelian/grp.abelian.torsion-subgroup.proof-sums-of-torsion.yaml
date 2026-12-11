@@ -1,0 +1,29 @@
+id: grp.abelian.torsion-subgroup.proof-sums-of-torsion
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **Proof of parts 1, 2 and 4 of the torsion theorem.**
+
+  *Idea.* If $mx = 0$ and $ny = 0$, then $mn$ kills $x + y$; this is where commutativity is used.
+
+  *Part 1.* $1 \cdot 0 = 0$, so $0 \in T(A)$. Let $x, y \in T(A)$, with $mx = 0$ and $ny = 0$ for integers $m, n \ge 1$. In an abelian group $k(x + y) = kx + ky$ for every integer $k$, since the terms of a sum may be reordered. So $mn(x + y) = n(mx) + m(ny) = 0$, and $x + y \in T(A)$. Also $m(-x) = -(mx) = 0$, so $-x \in T(A)$. Hence $T(A)$ is a subgroup.
+
+  *Part 2.* Let $x + T(A)$ be an element of finite order of $A / T(A)$, say $k(x + T(A)) = T(A)$ with $k \ge 1$. Then $kx \in T(A)$, so $l(kx) = 0$ for some $l \ge 1$. So $(lk)x = 0$ with $lk \ge 1$, which means $x \in T(A)$ and $x + T(A)$ is the zero of $A / T(A)$.
+
+  *Part 4.* If $mx = 0$ then $m \varphi(x) = \varphi(mx) = 0$, so $\varphi(T(A)) \subseteq T(B)$. If $\varphi$ is an isomorphism, the same applied to $\varphi^{-1}$ gives $\varphi^{-1}(T(B)) \subseteq T(A)$, so $\varphi(T(A)) = T(B)$. The composite of $\varphi$ with the quotient map $B \to B / T(B)$ is surjective with kernel $\varphi^{-1}(T(B)) = T(A)$, so $A / T(A) \cong B / T(B)$ by [[grp.homs.first-isomorphism]]. $\blacksquare$
+source:
+  path: lessons/groups/abelian/10-smith-normal-form.md
+  first: 438
+  last: 451
+cited_uses:
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.homs.first-isomorphism]].'
+legacy_target: grp.abelian.torsion-subgroup
+references:
+- grp.homs.first-isomorphism
+annotations:
+  uses_note:
+  - '[[grp.homs.first-isomorphism]].'
+  packaging:
+  - Direct.

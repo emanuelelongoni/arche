@@ -1,0 +1,38 @@
+id: x.grp.sylow.normalisers-and-inheritance.06.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  *The Sylow subgroups of $N$ are normal in $N$.* In $N$, $n_5(N)$ divides $7$ and is $1$ modulo $5$, so $n_5(N) = 1$ (since $7 \equiv 2 \pmod 5$); $n_7(N)$ divides $5$ and is $1$ modulo $7$, so $n_7(N) = 1$ ([[grp.sylow.counting]]). By [[grp.sylow.normal-iff-unique]], the Sylow $5$-subgroup $P_5$ and the Sylow $7$-subgroup $P_7$ of $N$ are normal in $N$.
+
+  *They are normal in $G$.* $N$ is normal in $G$, and $P_5$, $P_7$ are normal Sylow subgroups of $N$, so they are normal in $G$ by [[grp.sylow.normal-sylow-of-normal-subgroup]]. (Directly: conjugation by $g \in G$ is an automorphism of $N$, and it sends the only subgroup of $N$ of order $5$ to a subgroup of order $5$, so to itself; likewise for $7$.)
+
+  *There are no other subgroups.* By Lagrange's theorem a subgroup of $N$ has order $1$, $5$, $7$ or $35$. A subgroup of order $5$ is a Sylow $5$-subgroup of $N$, so it is $P_5$; one of order $7$ is $P_7$. So the subgroups of $N$ are $\lbrace e \rbrace$, $P_5$, $P_7$ and $N$, and all four are normal in $G$.
+source:
+  path: lessons/groups/sylow/04-normalisers-and-inheritance.md
+  first: 691
+  last: 708
+solves: x.grp.sylow.normalisers-and-inheritance.06
+techniques:
+- atom: tech.narrow-the-sylow-count
+  citation: '[[tech.narrow-the-sylow-count]], [[tech.pass-through-a-characteristic-subgroup]], [[tech.show-normal-by-uniqueness]].'
+- atom: tech.pass-through-a-characteristic-subgroup
+  citation: '[[tech.narrow-the-sylow-count]], [[tech.pass-through-a-characteristic-subgroup]], [[tech.show-normal-by-uniqueness]].'
+- atom: tech.show-normal-by-uniqueness
+  citation: '[[tech.narrow-the-sylow-count]], [[tech.pass-through-a-characteristic-subgroup]], [[tech.show-normal-by-uniqueness]].'
+references:
+- grp.sylow.counting
+- grp.sylow.eg-order-75
+- grp.sylow.normal-iff-unique
+- grp.sylow.normal-subgroup-toolkit
+- grp.sylow.normal-sylow-of-normal-subgroup
+- grp.sylow.order-pq-structure
+- tech.narrow-the-sylow-count
+- tech.pass-through-a-characteristic-subgroup
+- tech.show-normal-by-uniqueness
+annotations:
+  technique_note:
+  - '[[tech.narrow-the-sylow-count]], [[tech.pass-through-a-characteristic-subgroup]], [[tech.show-normal-by-uniqueness]].'
+  related_uses:
+  - Narrowing a Sylow count to $1$ is the method of [[grp.sylow.order-pq-structure]] and [[grp.sylow.eg-order-75]];
+    passing normality through a characteristic subgroup is [[grp.sylow.normal-subgroup-toolkit]].

@@ -1,0 +1,24 @@
+id: grp.permutations.sign-is-unique
+kind: statement
+cluster: permutations
+status: draft
+body: |-
+  **Theorem (homomorphisms to an abelian group; the sign is the only homomorphism onto $\lbrace 1, -1 \rbrace$).** Let $n \ge 2$, let $A$ be an abelian group with identity $1_A$, and let $\varphi : S_n \to A$ be a homomorphism. Put $a = \varphi((1\,2))$. Then $a^2 = 1_A$, $\varphi$ takes the value $a$ on every transposition, and
+
+  $$\varphi(\sigma) = \begin{cases} 1_A & \text{if } \sigma \text{ is even,} \\ a & \text{if } \sigma \text{ is odd.} \end{cases}$$
+
+  Conversely, for every $a \in A$ with $a^2 = 1_A$ this rule is a homomorphism. So the homomorphisms $S_n \to A$ correspond one to one to the elements $a$ of $A$ with $a^2 = 1_A$, and every one of them is $\psi \circ \operatorname{sgn}$ for a homomorphism $\psi : \lbrace 1, -1 \rbrace \to A$. In particular $\operatorname{sgn}$ is the only homomorphism from $S_n$ onto $\lbrace 1, -1 \rbrace$; the only other homomorphism $S_n \to \lbrace 1, -1 \rbrace$ is the trivial one.
+source:
+  path: lessons/groups/permutations/05-sign.md
+  first: 174
+  last: 180
+references: []
+relations:
+- relation: uses
+  target: grp.permutations.generators-of-sn
+  reason: A homomorphism out of S_n is fixed by its values on the transpositions, because they generate
+    (part (i)); Exercise 14 is that argument.
+- relation: uses
+  target: grp.permutations.conjugacy-is-cycle-type
+  reason: All transpositions are conjugate, so a homomorphism to an abelian group takes one value on all
+    of them.

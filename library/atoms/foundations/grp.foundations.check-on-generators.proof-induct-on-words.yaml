@@ -1,0 +1,30 @@
+id: grp.foundations.check-on-generators.proof-induct-on-words
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof B of part 2 of checking on generators: induction on the length of a word.**
+
+  *Idea.* Every element of $\langle S \rangle$ is the value of a word in $S$; add the letters one at a time and check that commuting with $x$ survives each step.
+
+  By part 2 of [[grp.foundations.generated-subgroup]], every element of $\langle S \rangle$ is the value of a word $x_1^{\varepsilon_1} \cdots x_n^{\varepsilon_n}$ in $S$. We prove by induction on $n$ that this value commutes with $x$. For $n = 0$ the value is $e$, which commutes with $x$. Suppose the value $w$ of every word of length $n$ commutes with $x$, and consider $w\, y^{\varepsilon}$ with $y \in S$. Since $yx = xy$, also $y^{\varepsilon} x = x y^{\varepsilon}$ for $\varepsilon = \pm 1$ ([[grp.foundations.commuting-powers]], part 1). Then
+
+  $$(w\, y^{\varepsilon})\, x = w\, (x\, y^{\varepsilon}) = (w x)\, y^{\varepsilon} = (x w)\, y^{\varepsilon} = x\, (w\, y^{\varepsilon}) . \qquad \blacksquare$$
+source:
+  path: lessons/groups/foundations/08-generated-subgroup.md
+  first: 256
+  last: 269
+cited_uses:
+- atom: grp.foundations.commuting-powers
+  citation: '[[grp.foundations.generated-subgroup]] (part 2), [[grp.foundations.commuting-powers]].'
+- atom: grp.foundations.generated-subgroup
+  citation: '[[grp.foundations.generated-subgroup]] (part 2), [[grp.foundations.commuting-powers]].'
+legacy_target: grp.foundations.check-on-generators
+references:
+- grp.foundations.commuting-powers
+- grp.foundations.generated-subgroup
+annotations:
+  uses_note:
+  - '[[grp.foundations.generated-subgroup]] (part 2), [[grp.foundations.commuting-powers]].'
+  packaging:
+  - Induction on the length of a word.

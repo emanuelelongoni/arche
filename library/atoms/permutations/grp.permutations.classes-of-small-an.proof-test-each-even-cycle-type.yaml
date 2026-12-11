@@ -1,0 +1,33 @@
+id: grp.permutations.classes-of-small-an.proof-test-each-even-cycle-type
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  **Proof of the theorem on $A_3$, $A_4$, $A_6$ and $A_7$.**
+
+  *Idea.* List the even types, count each with the formula of [[grp.permutations.count-by-cycle-type]], and halve exactly those whose parts are odd and distinct.
+
+  The even types are those with an even number of parts of even length ([[grp.permutations.sign-formulas]]). For $n = 3$ they are $1^3$ and $3$; for $n = 4$, $1^4$, $2,2$ and $3,1$. For $n = 6$ the types of $S_6$ are the $11$ partitions of $6$, and the even ones are $1^6$, $2,2,1,1$, $3,1,1,1$, $3,3$, $4,2$ and $5,1$; the other five, $2,1^4$, $2,2,2$, $3,2,1$, $4,1,1$ and $6$, have one or three parts of even length. For $n = 7$ the even types are the eight listed in the statement; the other seven partitions of $7$ have an odd number of even parts.
+
+  Each class is counted by $n!/\prod_i i^{m_i} m_i!$, with $m_i$ the number of parts equal to $i$. For example, in $S_6$ the type $2,2,1,1$ has $720 / (2^2 \cdot 2! \cdot 1^2 \cdot 2!) = 45$ elements and the type $3,3$ has $720/(3^2 \cdot 2!) = 40$. The types with odd, pairwise distinct parts are $3$ for $n = 3$, $3,1$ for $n = 4$, $5,1$ for $n = 6$ and $7$ for $n = 7$, and no others: every other even type above has an even part or a repeated part. By [[grp.permutations.class-splitting-in-an]], those four classes split in half ($2 = 1 + 1$, $8 = 4 + 4$, $144 = 72 + 72$, $720 = 360 + 360$) and the others do not. The totals $3$, $12$, $360$ and $2520$ are $n!/2$, as they must be. $\blacksquare$
+source:
+  path: lessons/groups/permutations/08-class-splitting.md
+  first: 315
+  last: 326
+cited_uses:
+- atom: grp.permutations.class-splitting-in-an
+  citation: '[[grp.permutations.sign-formulas]], [[grp.permutations.count-by-cycle-type]], [[grp.permutations.class-splitting-in-an]].'
+- atom: grp.permutations.count-by-cycle-type
+  citation: '[[grp.permutations.sign-formulas]], [[grp.permutations.count-by-cycle-type]], [[grp.permutations.class-splitting-in-an]].'
+- atom: grp.permutations.sign-formulas
+  citation: '[[grp.permutations.sign-formulas]], [[grp.permutations.count-by-cycle-type]], [[grp.permutations.class-splitting-in-an]].'
+legacy_target: grp.permutations.classes-of-small-an
+references:
+- grp.permutations.class-splitting-in-an
+- grp.permutations.count-by-cycle-type
+- grp.permutations.sign-formulas
+annotations:
+  uses_note:
+  - '[[grp.permutations.sign-formulas]], [[grp.permutations.count-by-cycle-type]], [[grp.permutations.class-splitting-in-an]].'
+  packaging:
+  - 'Direct: a finite check, type by type.'

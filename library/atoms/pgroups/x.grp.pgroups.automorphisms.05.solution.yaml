@@ -1,0 +1,45 @@
+id: x.grp.pgroups.automorphisms.05.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  (a) $V = G/\Phi(G)$ has dimension $2$ over $\mathbb{F}_2$. By [[grp.pgroups.maximal-subgroup-count]] the maximal subgroups of $G$ are the preimages $M_1, M_2, M_3$ of the hyperplanes of $V$, which here are the three lines $\lbrace 0, v \rbrace$, one for each non-zero vector $v$.
+
+  Let $\lvert G \rvert = 2^n$. By [[grp.pgroups.aut-acts-on-frattini-quotient]], $\lvert \operatorname{Aut}(G) \rvert = \lvert K \rvert \cdot \lvert \rho(\operatorname{Aut}(G)) \rvert$ with $\lvert K \rvert$ a power of $2$ and $\rho(\operatorname{Aut}(G))$ a subgroup of $\operatorname{Aut}(V) \cong GL_2(\mathbb{F}_2)$, of order $6$. So the image has order $1$, $2$, $3$ or $6$, and $\lvert \operatorname{Aut}(G) \rvert$ is $2^a$ or $3 \cdot 2^a$.
+
+  An automorphism $\alpha$ maps maximal subgroups to maximal subgroups, and $\alpha(M_i)$ is the preimage of $\bar\alpha(M_i/\Phi)$. So the permutation of $\lbrace M_1, M_2, M_3 \rbrace$ made by $\alpha$ is the permutation of the three lines made by $\bar\alpha$. A linear map of $V$ that maps each line $\lbrace 0, v \rbrace$ to itself fixes all three non-zero vectors, so it is the identity. Hence $\rho(\operatorname{Aut}(G))$ is isomorphic to the group $P$ of permutations of $\lbrace M_1, M_2, M_3 \rbrace$ that automorphisms induce, a subgroup of the symmetric group on three objects.
+
+  If $3$ divides $\lvert \operatorname{Aut}(G) \rvert$ then $3$ divides $\lvert P \rvert$, so $P$ has order $3$ or $6$; a subgroup of that order of the symmetric group on three objects contains an element of order $3$ (in a group of order $3$ every non-identity element has order $3$; the group of order $6$ is the whole symmetric group), and the elements of order $3$ are the two $3$-cycles. So some automorphism permutes the $M_i$ in a cycle. Conversely, if $\alpha$ does, then the image of $\alpha$ in $P$ has order $3$, so $3$ divides $\lvert P \rvert$, which divides $\lvert \operatorname{Aut}(G) \rvert$.
+
+  (b) An automorphism $\alpha$ restricts to an isomorphism from $M_i$ onto $\alpha(M_i)$. If $\alpha$ permuted the $M_i$ in a cycle, then $M_1 \cong \alpha(M_1) \cong \alpha^2(M_1)$ would be all three of them. So if they are not all isomorphic, no such $\alpha$ exists and by (a) $\operatorname{Aut}(G)$ is a $2$-group.
+
+  The maximal subgroups of $D_4$ are $\langle r \rangle \cong C_4$ and two four-groups; those of $C_4 \times C_2$ are $\langle x \rangle \cong C_4$, $\langle x + y \rangle \cong C_4$ and $\lbrace 0, 2x, y, 2x + y \rbrace \cong V_4$. In both cases they are not all isomorphic, and both automorphism groups have order $8$. In $Q_8$ all three are cyclic of order $4$, and there is an automorphism that cycles them.
+
+  The converse of (b) is false: Exercise 17 has a group whose three maximal subgroups are isomorphic and whose automorphism group is a $2$-group.
+source:
+  path: lessons/groups/pgroups/14-automorphisms.md
+  first: 736
+  last: 764
+solves: x.grp.pgroups.automorphisms.05
+techniques:
+- atom: tech.do-linear-algebra-over-fp
+  citation: '[[tech.do-linear-algebra-over-fp]], [[tech.let-the-group-act]] (on the three maximal subgroups).'
+- atom: tech.let-the-group-act
+  citation: '[[tech.do-linear-algebra-over-fp]], [[tech.let-the-group-act]] (on the three maximal subgroups).'
+references:
+- grp.pgroups.aut-acts-on-frattini-quotient
+- grp.pgroups.coprime-automorphism-faithful-on-frattini-quotient
+- grp.pgroups.maximal-subgroup-count
+- tech.do-linear-algebra-over-fp
+- tech.let-the-group-act
+annotations:
+  technique_note:
+  - '[[tech.do-linear-algebra-over-fp]], [[tech.let-the-group-act]] (on the three maximal subgroups).'
+  related_uses:
+  - '[[grp.pgroups.maximal-subgroup-count]] sets up the correspondence between maximal subgroups and hyperplanes.
+    For a $2$-group of any rank the same argument shows that an odd prime $q$ divides $\lvert \operatorname{Aut}(G)
+    \rvert$ only if an automorphism of order $q$ moves some maximal subgroup, because every line is the
+    intersection of the hyperplanes containing it, and over $\mathbb{F}_2$ fixing a line setwise fixes
+    its unique non-zero vector; this is [[grp.pgroups.coprime-automorphism-faithful-on-frattini-quotient]]
+    read on hyperplanes. For odd $p$ it fails: inversion on $C_p \times C_p$ has order $2$ and maps every
+    subgroup to itself.'

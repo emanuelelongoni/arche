@@ -1,0 +1,30 @@
+id: grp.series.eg-exchange-in-c2-times-c4
+kind: example
+cluster: series
+status: draft
+body: |-
+  **Example (the exchange, step by step, in $C_2 \times C_4$).** Let $G = \langle a \rangle \times \langle b \rangle$ with $|a| = 2$ and $|b| = 4$. Besides this decomposition $G$ has the Remak decomposition
+
+  $$G = K_1 \times K_2, \qquad K_1 = \langle a b^2 \rangle, \quad K_2 = \langle ab \rangle = \lbrace e,\ ab,\ b^2,\ ab^3 \rbrace ,$$
+
+  since $ab^2 \notin K_2$. Take $H_1 = \langle b \rangle$ and $H_2 = \langle a \rangle$, and run part 1 of the exchange property for $H = H_1$, $L = \langle a \rangle$.
+
+  The components of $b$ in $K_1 \times K_2$ are found from $b = (ab^2)(ab^3)$: so $p_1(b) = ab^2$ and $p_2(b) = ab^3$. The projection $\pi$ onto $\langle b \rangle$ along $\langle a \rangle$ deletes the letter $a$. So
+
+  $$f_1(b) = \pi(ab^2) = b^2, \qquad f_2(b) = \pi(ab^3) = b^3 .$$
+
+  On $H = \langle b \rangle$ the map $f_1$ is $x \mapsto x^2$, which is nilpotent ($f_1^2$ sends $b$ to $b^4 = e$), and $f_2$ is $x \mapsto x^3 = x^{-1}$, an automorphism. Their sum is $x \mapsto x^2 x^3 = x^5 = x$, the identity, as part (a) says. Part (b) promised an automorphism among $f_1, f_2$; it is $f_2$. Part (c) then says that $p_2$ maps $\langle b \rangle$ isomorphically onto $K_2$ (indeed $b \mapsto ab^3$, a generator of $K_2$) and that $G = K_2 \times \langle a \rangle$, which is true because $a \notin K_2$.
+
+  The other factor could not have been used: $K_1$ has order $2$ and $H$ has order $4$. So the numbering of part 2 pairs $H_1 = \langle b \rangle$ with $K_2$ and then $H_2 = \langle a \rangle$ with $K_1$. For the second step, $a = (ab^2)(b^2)$ gives $p_1(a) = ab^2$. The automorphism of [[grp.series.remak-decompositions-and-central-automorphisms]] is therefore
+
+  $$\theta : \quad b \mapsto ab^3, \qquad a \mapsto ab^2 ,$$
+
+  which carries $\langle b \rangle$ to $K_2$ and $\langle a \rangle$ to $K_1$.
+
+  The example shows why the theorem on sums is needed: the round trips $f_j$ are not all zero or bijective, and one must know that they cannot all be nilpotent.
+source:
+  path: lessons/groups/series/13-krull-remak-schmidt.md
+  first: 538
+  last: 558
+references:
+- grp.series.remak-decompositions-and-central-automorphisms

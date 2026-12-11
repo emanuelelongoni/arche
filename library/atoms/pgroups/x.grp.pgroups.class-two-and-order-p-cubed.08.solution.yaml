@@ -1,0 +1,31 @@
+id: x.grp.pgroups.class-two-and-order-p-cubed.08.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** (a) $C_2 \times D_4$. (b) $D_8$.
+
+  (a) In $C_2 \times D_4$ commutators are computed in each coordinate: $[(a, g), (b, h)] = ([a, b], [g, h]) = (e, [g, h])$, and $[g, h] \in \lbrace e, r^2 \rbrace$, the centre of $D_4$. So every commutator is $(e, e)$ or $(e, r^2)$, and both commute with every $(b, h)$ because $r^2$ is central in $D_4$. The group is not abelian, since $D_4$ is not.
+
+  (b) In $D_8$, $[r, s] = r^2$ and $s r^2 s^{-1} = r^{-2} = r^6 \ne r^2$, as in [[grp.pgroups.eg-d8-commutators-not-central]].
+
+  Other answers: for (a) also $C_2 \times Q_8$ and the modular group $M_{16}$ (Exercise 14); for (b) also $SD_{16}$ and $Q_{16}$.
+source:
+  path: lessons/groups/pgroups/09-class-two-and-order-p-cubed.md
+  first: 597
+  last: 616
+solves: x.grp.pgroups.class-two-and-order-p-cubed.08
+techniques: []
+references:
+- grp.nilpotent.false-derived-equals-centre-in-class-two
+- grp.pgroups.eg-d8-commutators-not-central
+- grp.pgroups.false-abelian-index-p-gives-class-two
+- grp.pgroups.order-16-list
+annotations:
+  technique_note:
+  - None from the registry. The solution takes a direct product with a known group of class two and computes
+    coordinatewise, and for (b) computes in a dihedral group.
+  related_uses:
+  - $D_8$ is also the witness of [[grp.pgroups.false-abelian-index-p-gives-class-two]]; $C_2 \times D_4$
+    is the witness of [[grp.nilpotent.false-derived-equals-centre-in-class-two]]. All fourteen groups
+    of order $16$ are in [[grp.pgroups.order-16-list]].

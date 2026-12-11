@@ -1,0 +1,22 @@
+id: grp.order.eg-diamonds-among-normal-subgroups
+kind: example
+cluster: order
+status: draft
+body: |-
+  **Example (diamonds among the subgroups of $V_4$, $Q_8$ and $D_4$).**
+
+  - $V_4 = \lbrace e, a, b, ab \rbrace$ has the five subgroups $\lbrace e \rbrace$, $\langle a \rangle$, $\langle b \rangle$, $\langle ab \rangle$, $V_4$; any two of the middle three meet in $\lbrace e \rbrace$ and generate $V_4$ ([[grp.zoo.v4]]). So $\operatorname{Sub}(V_4) = \operatorname{NSub}(V_4)$ is a copy of $M_3$.
+  - In $Q_8$ the interval $[Z, Q_8]$ is $\lbrace Z, \langle i \rangle, \langle j \rangle, \langle k \rangle, Q_8 \rbrace$. Any two of $\langle i \rangle, \langle j \rangle, \langle k \rangle$ meet in $Z = \lbrace \pm 1 \rbrace$ and their product has $4 \cdot 4 / 2 = 8$ elements, so is $Q_8$. This is a copy of $M_3$ inside $\operatorname{NSub}(Q_8) = \operatorname{Sub}(Q_8)$.
+  - In $D_4$ the normal subgroups are $\lbrace e \rbrace$, $Z$, $\langle r \rangle$, $K_1$, $K_2$, $D_4$ ([[grp.order.eg-normal-subgroup-lattices]]). Any two of $\langle r \rangle$, $K_1$, $K_2$ meet in $Z$ and their product has $8$ elements. So $\lbrace Z, \langle r \rangle, K_1, K_2, D_4 \rbrace$ is a copy of $M_3$ inside $\operatorname{NSub}(D_4)$.
+
+  By the correspondence theorem the last two diamonds are $\operatorname{Sub}(Q_8/Z)$ and $\operatorname{Sub}(D_4/Z)$, and both quotients are copies of $V_4$ ([[grp.zoo.d4-quotient-by-centre]]; for $Q_8$ because $Q_8/Z$ has order $4$ and every element of it has order at most $2$, as $i^2, j^2, k^2 \in Z$). So $\operatorname{NSub}(Q_8)$ and $\operatorname{NSub}(D_4)$ are modular, by statement 3 of [[grp.order.modular-lattice]], and not distributive, by [[grp.order.m3-n5-criterion]].
+source:
+  path: lessons/groups/order/12-modular-lattice.md
+  first: 643
+  last: 651
+references:
+- grp.order.eg-normal-subgroup-lattices
+- grp.order.m3-n5-criterion
+- grp.order.modular-lattice
+- grp.zoo.d4-quotient-by-centre
+- grp.zoo.v4

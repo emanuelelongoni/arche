@@ -1,0 +1,24 @@
+id: x.grp.classification.orders-up-to-7.09
+kind: problem
+cluster: classification
+status: draft
+body: |-
+  The lines below, put in the right order, prove that *every group $G$ of order $6$ has an element of order $3$*. Two of the lines do not belong. Give the order of the lines that do.
+
+  - A. Then every element of $G$ other than $e$ has order $2$, because the order of each element divides $6$ and is not $3$ or $6$.
+  - B. Suppose, for a contradiction, that no element of $G$ has order $3$ or $6$.
+  - C. Then $G$ is abelian: for any $x, y$, we have $xy = (xy)^{-1} = y^{-1} x^{-1} = yx$.
+  - D. Choose two distinct elements $x, y$ other than $e$. The set $\lbrace e, x, y, xy \rbrace$ has four elements and is closed under products, so it is a subgroup of order $4$.
+  - E. But $4$ does not divide $6$, which contradicts Lagrange's theorem.
+  - F. So $G$ has an element $g$ of order $3$ or $6$, and then $g$ or $g^2$ has order $3$.
+  - X. Since $6$ is even, $G$ has an element of order $2$.
+  - Y. A subgroup of order $2$ has index $3$, so it is normal.
+source:
+  path: lessons/groups/classification/02-orders-up-to-7.md
+  first: 606
+  last: 632
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

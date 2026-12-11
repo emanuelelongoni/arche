@@ -1,0 +1,59 @@
+id: grp.sylow.all-sylow-normal.proof-grow-the-product
+kind: proof
+cluster: sylow
+status: draft
+body: |-
+  **Proof of the theorem on groups whose Sylow subgroups are all normal (grow the product one prime at a time).**
+
+  *Idea.* Normal subgroups of coprime orders meet only in $e$ and commute elementwise; multiplying them in one at a time builds a normal subgroup whose order is the product of their orders, which reaches $|G|$.
+
+  *Elements of different $P_i$ commute.* Let $i \ne j$, $x \in P_i$ and $y \in P_j$. The element $x y x^{-1} y^{-1}$ equals $(x y x^{-1}) y^{-1}$, which lies in $P_j$ because $P_j$ is normal, and equals $x (y x^{-1} y^{-1})$, which lies in $P_i$ because $P_i$ is normal. The order of $P_i \cap P_j$ divides both $|P_i|$ and $|P_j|$, powers of the different primes $p_i$ and $p_j$, so $P_i \cap P_j = \lbrace e \rbrace$ and $xy = yx$.
+
+  *The product is all of $G$.* Let $M_j = P_1 P_2 \cdots P_j$ for $1 \le j \le k$. We show by induction on $j$ that $M_j$ is a normal subgroup of order $|P_1| \cdots |P_j|$. For $j = 1$, $M_1 = P_1$. Suppose it holds for $j < k$. The product of two normal subgroups is a subgroup ([[grp.cosets.permutable-subgroups]]), and it is normal, since $g M_j P_{j+1} g^{-1} = (g M_j g^{-1})(g P_{j+1} g^{-1}) = M_j P_{j+1}$; so $M_{j+1} = M_j P_{j+1}$ is a normal subgroup. The order of $M_j \cap P_{j+1}$ divides $|M_j| = |P_1| \cdots |P_j|$, which is prime to $p_{j+1}$, and divides $|P_{j+1}|$, a power of $p_{j+1}$; so the intersection is trivial, and by the product formula $|M_{j+1}| = |M_j| \, |P_{j+1}|$. For $j = k$, $|M_k| = |P_1| \cdots |P_k| = |G|$, so $M_k = G$.
+
+  *The isomorphism.* Because elements of different $P_i$ commute, the map $(x_1, \dots, x_k) \mapsto x_1 \cdots x_k$ is a homomorphism from $P_1 \times \dots \times P_k$ to $G$: the product of $x_1 \cdots x_k$ and $y_1 \cdots y_k$ can be rearranged to $(x_1 y_1) \cdots (x_k y_k)$. Its image is $M_k = G$. Both groups have $|P_1| \cdots |P_k| = |G|$ elements, so the surjection is a bijection, and an isomorphism. This is the criterion for an internal direct product of a family ([[grp.products.internal-product-of-many]]).
+
+  *The converse.* In $G = Q_1 \times \dots \times Q_k$ with $|Q_i|$ a power of $p_i$ and the $p_i$ distinct, the factor $Q_i$ is a normal subgroup (the kernel of the projection onto the other factors) whose order is the full power of $p_i$ in $|G|$; so it is a normal Sylow $p_i$-subgroup.
+
+
+
+  Only one proof is given. The surjectivity could also be taken from [[grp.sylow.generated-by-sylow]]: since the $P_i$ commute elementwise, the subgroup they generate is the set of products $x_1 \cdots x_k$. That replaces the induction by Proof A of that theorem, and the count is still needed for injectivity.
+source:
+  path: lessons/groups/sylow/04-normalisers-and-inheritance.md
+  first: 482
+  last: 500
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.cosets.permutable-subgroups]], [[grp.cosets.product-formula]], [[grp.cosets.lagrange]],
+    [[grp.products.internal-product-of-many]], [[grp.sylow.normal-iff-unique]] (for the equivalent hypothesis
+    $n_{p_i}(G) = 1$).'
+- atom: grp.cosets.permutable-subgroups
+  citation: '[[grp.cosets.permutable-subgroups]], [[grp.cosets.product-formula]], [[grp.cosets.lagrange]],
+    [[grp.products.internal-product-of-many]], [[grp.sylow.normal-iff-unique]] (for the equivalent hypothesis
+    $n_{p_i}(G) = 1$).'
+- atom: grp.cosets.product-formula
+  citation: '[[grp.cosets.permutable-subgroups]], [[grp.cosets.product-formula]], [[grp.cosets.lagrange]],
+    [[grp.products.internal-product-of-many]], [[grp.sylow.normal-iff-unique]] (for the equivalent hypothesis
+    $n_{p_i}(G) = 1$).'
+- atom: grp.products.internal-product-of-many
+  citation: '[[grp.cosets.permutable-subgroups]], [[grp.cosets.product-formula]], [[grp.cosets.lagrange]],
+    [[grp.products.internal-product-of-many]], [[grp.sylow.normal-iff-unique]] (for the equivalent hypothesis
+    $n_{p_i}(G) = 1$).'
+- atom: grp.sylow.normal-iff-unique
+  citation: '[[grp.cosets.permutable-subgroups]], [[grp.cosets.product-formula]], [[grp.cosets.lagrange]],
+    [[grp.products.internal-product-of-many]], [[grp.sylow.normal-iff-unique]] (for the equivalent hypothesis
+    $n_{p_i}(G) = 1$).'
+legacy_target: grp.sylow.all-sylow-normal
+references:
+- grp.cosets.lagrange
+- grp.cosets.permutable-subgroups
+- grp.cosets.product-formula
+- grp.products.internal-product-of-many
+- grp.sylow.generated-by-sylow
+- grp.sylow.normal-iff-unique
+annotations:
+  uses_note:
+  - '[[grp.cosets.permutable-subgroups]], [[grp.cosets.product-formula]], [[grp.cosets.lagrange]], [[grp.products.internal-product-of-many]],
+    [[grp.sylow.normal-iff-unique]] (for the equivalent hypothesis $n_{p_i}(G) = 1$).'
+  packaging:
+  - Induction on the number of primes taken so far; the commuting is direct.

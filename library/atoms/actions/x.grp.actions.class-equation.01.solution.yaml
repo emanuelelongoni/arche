@@ -1,0 +1,28 @@
+id: x.grp.actions.class-equation.01.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** $Z(Q_8) = \lbrace 1, -1 \rbrace$. The classes are $\lbrace 1 \rbrace$, $\lbrace -1 \rbrace$, $\lbrace i, -i \rbrace$, $\lbrace j, -j \rbrace$, $\lbrace k, -k \rbrace$. $C_{Q_8}(i) = \lbrace 1, -1, i, -i \rbrace$. The class equation is $8 = 2 + 2 + 2 + 2$, with $|Z(Q_8)| = 2$ as one term and three classes of size $2$; written as the list of all class sizes, it is $8 = 1 + 1 + 2 + 2 + 2$. Either form is a correct answer.
+
+  *Centraliser of $i$.* The elements $\pm 1$ commute with everything and $\pm i$ commute with $i$. But $ji = -k \ne k = ij$, so $j$ does not commute with $i$. The centraliser is a subgroup containing the four elements $\pm 1, \pm i$ and not $j$, so its order is a multiple of $4$ dividing $8$ and less than $8$: it is $\lbrace \pm 1, \pm i \rbrace$.
+
+  *Classes.* By [[grp.actions.class-size-is-centraliser-index]], $|\mathrm{cl}(i)| = 8 / 4 = 2$. The class contains $i$, and $j i j^{-1} = j i (-j) = -jij = -(-k)j = kj = -i$; so $\mathrm{cl}(i) = \lbrace i, -i \rbrace$. The same argument with $j$ and $k$ in place of $i$ (the relations are unchanged when $i, j, k$ are permuted cyclically) gives $\lbrace \pm j \rbrace$ and $\lbrace \pm k \rbrace$. Since $i$ is not central, neither is $-i$, nor by symmetry $\pm j$, $\pm k$; so the centre is $\lbrace \pm 1 \rbrace$. The classes account for $1 + 1 + 2 + 2 + 2 = 8$ elements.
+source:
+  path: lessons/groups/actions/06-class-equation.md
+  first: 438
+  last: 455
+solves: x.grp.actions.class-equation.01
+techniques: []
+references:
+- grp.actions.class-size-is-centraliser-index
+- grp.actions.false-class-equation-determines-group
+- grp.classification.order-8
+- grp.zoo.q8
+annotations:
+  technique_note:
+  - None from the registry. The statement asks for the classes and a centraliser; the solution finds the
+    centraliser by hand and reads the class size off [[grp.actions.class-size-is-centraliser-index]].
+  related_uses:
+  - The same class equation as $D_4$, in either form; see [[grp.actions.false-class-equation-determines-group]].
+    The data sheet is [[grp.zoo.q8]], and $Q_8$ is one of the two non-abelian groups of order $8$ ([[grp.classification.order-8]]).

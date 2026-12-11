@@ -1,0 +1,35 @@
+id: grp.cosets.index-two-normal.proof-complement-is-the-other-coset
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof A of the normality theorem: on each side the second coset is the complement.**
+
+  *Idea.* The left cosets split $G$ into two pieces, one of which is $H$; so the other is $G \setminus H$. The same holds on the right. So for $a \notin H$ both $aH$ and $Ha$ are $G \setminus H$.
+
+  The left cosets of $H$ partition $G$ ([[grp.cosets.coset]]), there are two of them, and one of them is $H = eH$. So the other is $G \setminus H$. Let $a \in G \setminus H$. The coset $aH$ contains $a$, which is not in $H$, so $aH \ne H$, and therefore $aH = G \setminus H$.
+
+  A subgroup has as many right cosets as left cosets ([[grp.cosets.index]]), so $H$ has exactly two right cosets. They partition $G$ and one of them is $He = H$, so the other is $G \setminus H$. The right coset $Ha$ contains $a \notin H$, so $Ha = G \setminus H$.
+
+  So $aH = G \setminus H = Ha$ for $a \notin H$, and $G$ is the disjoint union of $H$ and $aH$. For $a \in H$, $aH = H = Ha$, because a coset of $H$ that contains an element of $H$ is $H$ itself. So $gH = Hg$ for every $g \in G$, which is condition 3 of [[grp.cosets.normal-subgroup]], and $H$ is normal. $\blacksquare$
+source:
+  path: lessons/groups/cosets/10-index-two.md
+  first: 208
+  last: 221
+cited_uses:
+- atom: grp.cosets.coset
+  citation: '[[grp.cosets.coset]], [[grp.cosets.index]], [[grp.cosets.normal-subgroup]].'
+- atom: grp.cosets.index
+  citation: '[[grp.cosets.coset]], [[grp.cosets.index]], [[grp.cosets.normal-subgroup]].'
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.cosets.coset]], [[grp.cosets.index]], [[grp.cosets.normal-subgroup]].'
+legacy_target: grp.cosets.index-two-normal
+references:
+- grp.cosets.coset
+- grp.cosets.index
+- grp.cosets.normal-subgroup
+annotations:
+  uses_note:
+  - '[[grp.cosets.coset]], [[grp.cosets.index]], [[grp.cosets.normal-subgroup]].'
+  packaging:
+  - Direct.

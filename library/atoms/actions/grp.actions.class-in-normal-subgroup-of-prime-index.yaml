@@ -1,0 +1,23 @@
+id: grp.actions.class-in-normal-subgroup-of-prime-index
+kind: statement
+cluster: actions
+status: draft
+body: |-
+  **Theorem (a class inside a normal subgroup of prime index).** Let $H \trianglelefteq G$ with $[G:H] = p$ a prime; $G$ may be infinite. Let $x \in H$. Since $C_H(x) = C_G(x) \cap H$, the subgroup $C_H(x)$ is a proper subgroup of $C_G(x)$ exactly when some element of $G$ outside $H$ commutes with $x$. Exactly one of the following holds.
+
+  - **(a)** Some element of $G \setminus H$ commutes with $x$. Then $G = H\, C_G(x)$ and $[C_G(x) : C_H(x)] = p$, so $|C_G(x)| = p\, |C_H(x)|$ when $C_G(x)$ is finite. And $\mathrm{cl}_G(x) = \mathrm{cl}_H(x)$: every element of $H$ that is conjugate to $x$ in $G$ is already conjugate to $x$ by an element of $H$.
+  - **(b)** $C_G(x) \subseteq H$. Then $C_G(x) = C_H(x)$, and $\mathrm{cl}_G(x)$ is the union of exactly $p$ classes of $H$, all of the same size. If $G$ is finite, each has $|\mathrm{cl}_G(x)|/p$ elements.
+source:
+  path: lessons/groups/actions/11-classes-and-subgroups.md
+  first: 158
+  last: 163
+references: []
+relations:
+- relation: specialises
+  target: grp.actions.class-splitting-in-normal-subgroup
+  reason: 'When [G:N] = p is prime, the subgroup N C_G(x) lies between N and G, so it is N or G and the
+    number [G : N C_G(x)] of pieces is p or 1.'
+- relation: uses
+  target: grp.actions.transitive-subgroup-factorisation
+  reason: Part (a) is the statement that H is transitive on the class cl_G(x) because G = H C_G(x), the
+    stabiliser of x being C_G(x).

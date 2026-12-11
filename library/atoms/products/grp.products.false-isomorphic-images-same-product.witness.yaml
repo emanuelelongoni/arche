@@ -1,0 +1,22 @@
+id: grp.products.false-isomorphic-images-same-product.witness
+kind: witness
+cluster: products
+status: draft
+body: |-
+  Case 2 of the pair: $C_8 \rtimes_t C_2$ for $t = 3, 5, 7$. The three images $\lbrace 1, 3 \rbrace$, $\lbrace 1, 5 \rbrace$, $\lbrace 1, 7 \rbrace$ are subgroups of order $2$ of $(\mathbb{Z}/8)^\times$, isomorphic to each other. The groups have $5$, $3$ and $9$ involutions. They are the semidihedral group of order $16$, the modular group of order $16$ and the dihedral group $D_8$ ([[grp.pgroups.dihedral-quaternion-semidihedral]], [[grp.pgroups.modular-group]]). The same three groups are the witness of [[grp.products.false-multiplier-order-determines-group]].
+
+  *Order $16$ is the smallest possible.* A witness needs two cyclic subgroups of $\operatorname{Aut}(N)$ of the same order that are not conjugate. If $|N| \le 7$ then $N$ is cyclic, $V_4$ or $S_3$, and $\operatorname{Aut}(N)$ is cyclic ([[grp.homs.aut-of-cyclic]]: the unit groups of $\mathbb{Z}/n$ for $n \le 7$ have orders $1, 1, 2, 2, 4, 2, 6$ and are cyclic) or isomorphic to $S_3$ ([[grp.homs.aut-of-v4]], [[grp.homs.aut-of-s3]]). In a cyclic group two subgroups of the same order are equal, and in $S_3$ the three subgroups of order $2$ are conjugate and there is one subgroup of order $3$. So $|N| \ge 8$, and with $|H| \ge 2$ the order is at least $16$.
+
+  *Where the argument fails.* Proof of part 2: "conjugation by $\alpha$ carries $\varphi_x$ to a generator of $\psi(H)$." An isomorphism between the two images need not be conjugation by an element of $\operatorname{Aut}(N)$. In the abelian group $(\mathbb{Z}/8)^\times$ conjugation is the identity, so different subgroups are never conjugate.
+source:
+  path: lessons/groups/products/12-semidirect-isomorphism-criterion.md
+  first: 506
+  last: 516
+refutes: grp.products.false-isomorphic-images-same-product
+references:
+- grp.homs.aut-of-cyclic
+- grp.homs.aut-of-s3
+- grp.homs.aut-of-v4
+- grp.pgroups.dihedral-quaternion-semidihedral
+- grp.pgroups.modular-group
+- grp.products.false-multiplier-order-determines-group

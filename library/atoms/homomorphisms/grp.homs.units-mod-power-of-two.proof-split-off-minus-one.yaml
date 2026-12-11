@@ -1,0 +1,51 @@
+id: grp.homs.units-mod-power-of-two.proof-split-off-minus-one
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof A: split off $-1$.**
+
+  *Idea.* The powers of $5$ are all $1$ modulo $4$ and $-1$ is not, so $\pm 5^i$ gives twice as many units as $\langle 5 \rangle$ has elements, which is all of them.
+
+  *Part 1.* The only unit modulo $2$ is $1$. The units modulo $4$ are $1$ and $3$, and $3^2 = 9 \equiv 1 \pmod 4$, so $(\mathbb{Z}/4)^\times = \langle 3 \rangle$ is cyclic of order $2$.
+
+  *Part 2.* Let $e \ge 3$. By [[grp.homs.order-of-one-plus-p]], $5$ has order $2^{e-2}$ modulo $2^e$. Reduction modulo $4$ is well defined on residues modulo $2^e$, since $4$ divides $2^e$, and respects products. As $5 \equiv 1 \pmod 4$, every power of $5$ is $1$ modulo $4$, while $-1 \equiv 3 \pmod 4$. Suppose $\varepsilon 5^i \equiv \varepsilon' 5^{i'} \pmod{2^e}$ with signs $\varepsilon, \varepsilon'$ and $0 \le i, i' < 2^{e-2}$. Reducing modulo $4$ gives $\varepsilon \equiv \varepsilon' \pmod 4$, so $\varepsilon = \varepsilon'$; cancelling, $5^{i - i'} \equiv 1$, so $2^{e-2}$ divides $i - i'$ and $i = i'$. So the $2 \cdot 2^{e-2} = 2^{e-1}$ elements $\pm 5^i$ are distinct. There are $\varphi(2^e) = 2^{e-1}$ units, so these are all of them. In group terms: $\langle -1 \rangle = \lbrace 1, -1 \rbrace$ has order $2$ (as $2^e > 2$, $-1 \not\equiv 1$), it meets $\langle 5 \rangle$ only in $1$ (every power of $5$ is $1$ modulo $4$ and $-1$ is not), both are normal because the group is abelian, and their product is the whole group; so the group is their internal direct product ([[grp.products.internal-direct-product]]), isomorphic to $C_2 \times C_{2^{e-2}}$.
+
+  *Part 3.* Let $u = \varepsilon 5^i$. Then $u^{2^{e-2}} = \varepsilon^{2^{e-2}} (5^{2^{e-2}})^i = 1$, because $2^{e-2}$ is even for $e \ge 3$ and $5$ has order $2^{e-2}$. Next, $u^2 = 5^{2i}$, and $5^{2i} \equiv 1$ exactly when $2^{e-2}$ divides $2i$, that is when $2^{e-3}$ divides $i$; with $0 \le i < 2^{e-2}$ this means $i = 0$ or $i = 2^{e-3}$. Every integer solution $x$ of $x^2 \equiv 1 \pmod{2^e}$ is a unit, since $x \cdot x \equiv 1$, so it is $\pm 5^i$ by part 2, and $(\pm 5^i)^2 = 5^{2i}$. So the solutions of $x^2 \equiv 1$ are $\pm 1$ and $\pm 5^{2^{e-3}}$, four distinct units by part 2. By [[grp.homs.powers-near-one]] with $p = 2$, $j = 2$, $k = e - 3$: $5^{2^{e-3}} = 1 + 2^{e-1} w$ with $w$ odd, and $2^{e-1} w \equiv 2^{e-1} \pmod{2^e}$ because $w - 1$ is even. So $5^{2^{e-3}} \equiv 2^{e-1} + 1$, and $-5^{2^{e-3}} \equiv 2^e - 2^{e-1} - 1 = 2^{e-1} - 1$. Finally, $-1$, $2^{e-1} + 1$ and $2^{e-1} - 1$ are three different elements of order $2$. A cyclic group has at most one element of order $2$, because it has only one subgroup of order $2$ ([[grp.foundations.subgroups-of-cyclic]]). So $(\mathbb{Z}/2^e)^\times$ is not cyclic. $\blacksquare$
+source:
+  path: lessons/groups/homomorphisms/10-aut-of-cyclic.md
+  first: 334
+  last: 347
+cited_uses:
+- atom: grp.cosets.euler-phi
+  citation: '[[grp.homs.order-of-one-plus-p]], [[grp.homs.powers-near-one]], [[grp.products.internal-direct-product]],
+    [[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.order-of-element]], [[grp.cosets.euler-phi]].'
+- atom: grp.foundations.order-of-element
+  citation: '[[grp.homs.order-of-one-plus-p]], [[grp.homs.powers-near-one]], [[grp.products.internal-direct-product]],
+    [[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.order-of-element]], [[grp.cosets.euler-phi]].'
+- atom: grp.foundations.subgroups-of-cyclic
+  citation: '[[grp.homs.order-of-one-plus-p]], [[grp.homs.powers-near-one]], [[grp.products.internal-direct-product]],
+    [[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.order-of-element]], [[grp.cosets.euler-phi]].'
+- atom: grp.homs.order-of-one-plus-p
+  citation: '[[grp.homs.order-of-one-plus-p]], [[grp.homs.powers-near-one]], [[grp.products.internal-direct-product]],
+    [[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.order-of-element]], [[grp.cosets.euler-phi]].'
+- atom: grp.homs.powers-near-one
+  citation: '[[grp.homs.order-of-one-plus-p]], [[grp.homs.powers-near-one]], [[grp.products.internal-direct-product]],
+    [[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.order-of-element]], [[grp.cosets.euler-phi]].'
+- atom: grp.products.internal-direct-product
+  citation: '[[grp.homs.order-of-one-plus-p]], [[grp.homs.powers-near-one]], [[grp.products.internal-direct-product]],
+    [[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.order-of-element]], [[grp.cosets.euler-phi]].'
+legacy_target: grp.homs.units-mod-power-of-two
+references:
+- grp.cosets.euler-phi
+- grp.foundations.order-of-element
+- grp.foundations.subgroups-of-cyclic
+- grp.homs.order-of-one-plus-p
+- grp.homs.powers-near-one
+- grp.products.internal-direct-product
+annotations:
+  uses_note:
+  - '[[grp.homs.order-of-one-plus-p]], [[grp.homs.powers-near-one]], [[grp.products.internal-direct-product]],
+    [[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.order-of-element]], [[grp.cosets.euler-phi]].'
+  packaging:
+  - Direct; the count of part 2 compares sizes.

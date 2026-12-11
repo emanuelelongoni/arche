@@ -1,0 +1,42 @@
+id: x.grp.classification.orders-16-to-31-and-counting.08.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **Answer.** $H_3$, the non-abelian group of exponent $3$.
+
+  *Order.* $|GL_3(\mathbb{F}_3)| = (3^3 - 1)(3^3 - 3)(3^3 - 9) = 26 \cdot 24 \cdot 18 = 11232 = 2^5 \cdot 3^3 \cdot 13$ ([[grp.linear.order-of-gl]]), so a Sylow $3$-subgroup has order $27$.
+
+  *A Sylow subgroup.* Let $U$ be the set of upper triangular matrices with $1$ on the diagonal. They have three free entries above the diagonal, so $|U| = 27$; products and inverses of such matrices are again such matrices, so $U$ is a subgroup, and it is a Sylow $3$-subgroup ([[grp.sylow.sylow-of-gl]]). All Sylow $3$-subgroups are conjugate, so all are isomorphic to $U$.
+
+  *$U$ is not abelian.* Let $E_{12}$ and $E_{23}$ be the matrices with a single $1$ in places $(1, 2)$ and $(2, 3)$. Then $E_{12} E_{23} = E_{13}$ and $E_{23} E_{12} = 0$, so $(I + E_{12})(I + E_{23}) = I + E_{12} + E_{23} + E_{13}$ while $(I + E_{23})(I + E_{12}) = I + E_{12} + E_{23}$.
+
+  *$U$ has exponent $3$.* Write an element as $I + N$ with $N$ strictly upper triangular; then $N^3 = 0$. As $I$ and $N$ commute, the binomial theorem gives $(I + N)^3 = I + 3N + 3N^2 + N^3 = I$, since $3 = 0$ in $\mathbb{F}_3$.
+
+  By [[grp.classification.order-27]], the only non-abelian group of order $27$ and exponent $3$ is $H_3$. (In fact $U$ is $H_3$ in coordinates: the matrix with entries $a, c$ in the first row and $b$ in the second row above the diagonal multiplies as the triples $(a, b, c)$.)
+source:
+  path: lessons/groups/classification/10-orders-16-to-31-and-counting.md
+  first: 646
+  last: 669
+solves: x.grp.classification.orders-16-to-31-and-counting.08
+techniques:
+- atom: tech.eliminate-from-a-complete-list
+  citation: '[[tech.expand-one-plus-nilpotent-binomially]], [[tech.eliminate-from-a-complete-list]].'
+- atom: tech.expand-one-plus-nilpotent-binomially
+  citation: '[[tech.expand-one-plus-nilpotent-binomially]], [[tech.eliminate-from-a-complete-list]].'
+references:
+- grp.classification.eg-recognise-from-order-statistics
+- grp.classification.order-27
+- grp.linear.order-of-gl
+- grp.sylow.sylow-of-gl
+- lesson.grp.classification.list-up-to-15
+- tech.eliminate-from-a-complete-list
+- tech.expand-one-plus-nilpotent-binomially
+annotations:
+  technique_note:
+  - '[[tech.expand-one-plus-nilpotent-binomially]], [[tech.eliminate-from-a-complete-list]].'
+  related_uses:
+  - The comparison of orders in [[grp.sylow.sylow-of-gl]] identifies the upper unitriangular Sylow subgroup
+    for every $p$ and $n$. The binomial step gives exponent dividing $p$ when $n\le p$, since then $N^p=0$.
+    Identifying a group by eliminating candidates from a complete list is used throughout [[lesson.grp.classification.list-up-to-15]],
+    for instance in [[grp.classification.eg-recognise-from-order-statistics]].

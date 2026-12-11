@@ -1,0 +1,26 @@
+id: x.grp.free.words-and-relations.15.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  (a) For $x \in G$: $\lambda_a(\lambda_b(x)) = a(bx) = (ab)x = \lambda_{ab}(x)$; $\rho_a(\rho_b(x)) = (xb)a = x(ba) = \rho_{ba}(x)$; and $\lambda_a(\rho_b(x)) = a(xb) = (ax)b = \rho_b(\lambda_a(x))$. Each uses associativity once.
+
+  (b) For $x \in G$, $x = ex = \rho_x(e)$. So $\varphi(x) = \varphi(\rho_x(e)) = \rho_x(\varphi(e)) = \varphi(e)\, x = \lambda_c(x)$. $\blacksquare$
+
+  In the table of $G$, the $\lambda_a$ are the rows and the $\rho_b$ are the columns. Part (a) says the rows compose like the elements that label them, which is the forward direction of [[grp.free.rows-closed-test]], and that rows and columns commute. Part (b) says the rows are exactly the maps that commute with every column.
+source:
+  path: lessons/groups/free/01-words-and-relations.md
+  first: 861
+  last: 881
+solves: x.grp.free.words-and-relations.15
+techniques: []
+references:
+- grp.actions.action
+- grp.free.rows-closed-test
+- grp.permutations.cayley
+annotations:
+  technique_note:
+  - None from the registry. The solution unwinds the definitions and uses associativity.
+  related_uses:
+  - The rows are the permutations of [[grp.permutations.cayley]]; the left and right translations commuting
+    with each other is the reason the left and right regular actions are both actions, in [[grp.actions.action]].

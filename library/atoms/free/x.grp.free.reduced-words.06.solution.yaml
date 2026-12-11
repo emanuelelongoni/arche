@@ -1,0 +1,37 @@
+id: x.grp.free.reduced-words.06.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  **Answer.** (a) For example $u = a\, b\, a$ and $v = a^{-1} b^{-1} a^{-1} b$. (b) None. (c) None.
+
+  (a) By [[grp.free.reduced-product-length]], $1 = 3 + 4 - 2\ell(c)$ forces $\ell(c) = 3$, so $c = u$ and $v = u^{-1} y$ for a letter $y$ that is not the inverse of the last letter of $u^{-1}$. With $u = a\, b\, a$, $u^{-1} = a^{-1} b^{-1} a^{-1}$, and $y = b$ works: $v = a^{-1} b^{-1} a^{-1} b$ is reduced and $\rho(uv) = b$.
+
+  (b) $\ell(\rho(uv)) = 3 + 3 - 2\ell(c)$ is even, so it is never $3$.
+
+  (c) Let $u = y_1 \cdots y_n$ with $n \ge 1$, and let $c$ be the longest block with $u = u'c$ and $u = c^{-1} v'$; put $k = \ell(c)$. Then $\ell(\rho(u^2)) = 2n - 2k$, which is at most $n$ exactly when $2k \ge n$. Suppose $2k \ge n$. Since $c = y_{n-k+1} \cdots y_n$ and $c^{-1} = y_1 \cdots y_k$, comparing letters gives $y_i = y_{n+1-i}^{-1}$ for $1 \le i \le k$. If $n = 2m$ is even, then $k \ge m$, and $i = m$ gives $y_m = y_{m+1}^{-1}$, an inverse pair in $u$. If $n = 2m + 1$ is odd, then $k \ge m + 1$, and $i = m + 1$ gives $y_{m+1} = y_{m+1}^{-1}$, but no letter is its own inverse. Both are impossible. So $2k \le n - 1$ and $\ell(\rho(u^2)) \ge n + 1 > \ell(u)$ for every non-empty reduced $u$.
+source:
+  path: lessons/groups/free/03-reduced-words.md
+  first: 649
+  last: 672
+solves: x.grp.free.reduced-words.06
+techniques:
+- atom: tech.track-a-parity-invariant
+  citation: '[[tech.track-a-parity-invariant]] in (b): the length formula changes the sum $\ell(u) + \ell(v)$
+    by the even number $2\ell(c)$, so the parity of the length is carried through the product. Parts (a)
+    and (c) read the same formula of [[grp.free.reduced-product-length]]; (c) compares letters from the
+    two ends of $u$.'
+references:
+- grp.free.free-groups-torsion-free
+- grp.free.reduced-product-length
+- tech.track-a-parity-invariant
+annotations:
+  technique_note:
+  - '[[tech.track-a-parity-invariant]] in (b): the length formula changes the sum $\ell(u) + \ell(v)$
+    by the even number $2\ell(c)$, so the parity of the length is carried through the product. Parts (a)
+    and (c) read the same formula of [[grp.free.reduced-product-length]]; (c) compares letters from the
+    two ends of $u$.'
+  related_uses:
+  - Part (c) is the first step towards the fact that a free group has no elements of finite order other
+    than $e$ ([[grp.free.free-groups-torsion-free]]); the parity in (b) is the homomorphism onto a group
+    of order $2$ of Exercise 13.

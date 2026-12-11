@@ -1,0 +1,38 @@
+id: x.grp.classification.order-12-completeness.04.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **Answer.** (a) $12$. (b) $4$.
+
+  *(a)* Here $a$ and $g$ commute and their orders $3$ and $4$ are coprime, so $ag$ has order $3 \cdot 4 = 12$ ([[grp.foundations.commuting-coprime-orders]]).
+
+  *(b)* Compute the square, moving $g$ past $a$ with $g a = a^2 g$:
+
+  $$(ag)^2 = a\,(g a)\,g = a \cdot a^2 g \cdot g = a^3 g^2 = g^2 .$$
+
+  So $(ag)^2 = g^2$, which has order $2$ because $g$ has order $4$. Hence $(ag)^2 \ne e$ and $(ag)^4 = g^4 = e$, and the order of $ag$ is $4$.
+
+  The same computation with $a^2$ in place of $a$ shows that $a^2 g$ has order $4$ as well. So in $\mathrm{Dic}_3$ all six elements $x^i y$ and $x^i y^3$ have order $4$ and share the square $y^2$.
+source:
+  path: lessons/groups/classification/06-order-12-completeness.md
+  first: 665
+  last: 692
+solves: x.grp.classification.order-12-completeness.04
+techniques:
+- atom: tech.compute-order-as-lcm
+  citation: '[[tech.compute-order-as-lcm]] in (a). Part (b) uses none from the registry: the product is
+    squared directly, with the relation used once.'
+references:
+- grp.foundations.commuting-coprime-orders
+- grp.zoo.q8
+- tech.compute-order-as-lcm
+annotations:
+  technique_note:
+  - '[[tech.compute-order-as-lcm]] in (a). Part (b) uses none from the registry: the product is squared
+    directly, with the relation used once.'
+  related_uses:
+  - In $Q_8$ the six elements outside the centre have order $4$ and share one square, by the same computation
+    with a cyclic subgroup of order $4$ in place of $\langle a \rangle$ ([[grp.zoo.q8]]). The contrast
+    with a reflection in a dihedral group, where the outside elements have order $2$, is the subject of
+    the lesson on the five groups of order $12$.

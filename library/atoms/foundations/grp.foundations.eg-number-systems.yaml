@@ -1,0 +1,20 @@
+id: grp.foundations.eg-number-systems
+kind: example
+cluster: foundations
+status: draft
+body: |-
+  **Example (the number systems).** Write $\mathbb{Z}$, $\mathbb{Q}$, $\mathbb{R}$, $\mathbb{C}$ for the integers, rationals, reals and complex numbers.
+
+  *Under addition, all four are groups.* (1) The set is one of the four. (2) The sum of two integers is an integer, and likewise for the other three, so addition is a binary operation on each. (3) Addition is associative. (4) $0$ lies in each set and $0 + a = a = a + 0$. (5) $-a$ lies in the same set as $a$, and $a + (-a) = 0 = (-a) + a$. All four groups are abelian and infinite.
+
+  *Under multiplication, none of the four is a group.* Steps 2 to 4 succeed, with identity $1$, so each is a monoid. Step 5 fails at $0$: $0 \cdot b = 0 \ne 1$ for every $b$. In $\mathbb{Z}$ it fails at $2$ as well, since $2b = 1$ has no integer solution. In the language of formulation (b), $a \mapsto a^{-1}$ is only a *partial* operation on these sets: on $\mathbb{Q}$, $\mathbb{R}$ and $\mathbb{C}$ it is defined at every $a \ne 0$, and on $\mathbb{Z}$ only at $1$ and $-1$.
+
+  *The non-zero numbers under multiplication are groups.* Write $\mathbb{Q}^\times$, $\mathbb{R}^\times$, $\mathbb{C}^\times$ for the non-zero elements. (2) A product of two non-zero numbers is not zero, so multiplication is a binary operation on each. (3) It is associative. (4) $1$ is non-zero. (5) For $a \ne 0$ the number $1/a$ is non-zero, lies in the same system (the reciprocal of a non-zero rational is rational), and $a \cdot \frac{1}{a} = 1 = \frac{1}{a} \cdot a$. These are the unit groups of the monoids $\mathbb{Q}$, $\mathbb{R}$, $\mathbb{C}$ under multiplication, as [[grp.foundations.units-of-a-monoid]] predicts. They are abelian and infinite.
+
+  *The positive reals are a group under multiplication, the negative reals are not.* A product of positive reals is positive, $1$ is positive, and $1/a$ is positive when $a$ is, so the positive reals pass every step. The negative reals fail step 2: $(-1)(-1) = 1$ is not negative, so multiplication is not a binary operation on them. They also fail step 4, since $1$ is not negative.
+source:
+  path: lessons/groups/foundations/02-group-axioms.md
+  first: 260
+  last: 270
+references:
+- grp.foundations.units-of-a-monoid

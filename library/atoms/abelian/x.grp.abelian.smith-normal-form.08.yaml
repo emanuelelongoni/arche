@@ -1,0 +1,22 @@
+id: x.grp.abelian.smith-normal-form.08
+kind: problem
+cluster: abelian
+status: draft
+body: |-
+  The following argument claims to prove that every torsion-free abelian group is free abelian. Exactly one step is wrong. Which, and why?
+
+  > Let $A$ be a torsion-free abelian group.
+  > (1) Let $S$ be an independent subset of $A$ that is maximal among independent subsets (it exists by Zorn's lemma; take this as given), and let $F = \langle S \rangle$. Then $S$ is a basis of $F$, so $F$ is free abelian.
+  > (2) Let $x \in A$. If $x \in S$, then $1 \cdot x \in F$. Otherwise $S \cup \lbrace x \rbrace$ is larger than $S$, so it is dependent: $cx + \sum_{s} c_s s = 0$ with finitely many non-zero integer coefficients, not all $0$; and $c \ne 0$ because $S$ is independent. In either case some integer $c_x \ge 1$ has $c_x x \in F$.
+  > (3) Hence there is one integer $m \ge 1$ with $mx \in F$ for every $x \in A$.
+  > (4) The map $x \mapsto mx$ is a homomorphism from $A$ to $F$, since $A$ is abelian, and it is injective, since $A$ is torsion-free.
+  > (5) So $A$ is isomorphic to a subgroup of the free abelian group $F$, and every subgroup of a free abelian group is free abelian. Hence $A$ is free abelian.
+source:
+  path: lessons/groups/abelian/10-smith-normal-form.md
+  first: 843
+  last: 867
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

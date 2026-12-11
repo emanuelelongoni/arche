@@ -1,0 +1,34 @@
+id: x.grp.free.presentations-of-standard-groups.01.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  **Answer.** (a) $s_2 s_1 \cdot s_3 s_2$, that is $k_2 = 2$, $k_3 = 1$, $k_4 = 2$. (b) $s_1 \cdot s_2 s_1$, that is $k_2 = 1$, $k_3 = 1$, $k_4 = 4$; the permutation is $(1\,3)$.
+
+  (a) The run $\rho_{4,k} = s_3 s_2 \cdots s_k$, read from the right as permutations are, sends $k \mapsto k+1 \mapsto \cdots \mapsto 4$. The part $\rho_{2,k_2}\rho_{3,k_3}$ in front of it involves only $s_1, s_2$ and fixes $4$. So a permutation $\pi = u\,\rho_{4,k}$ sends $k$ to $4$: $k_4 = \pi^{-1}(4)$. For $\pi = (1\,3)(2\,4)$ this is $k_4 = 2$, and $\rho_{4,2} = s_3 s_2 = (3\,4)(2\,3) = (2\,4\,3)$. The rest is $u = \pi\,\rho_{4,2}^{-1} = (1\,3)(2\,4)\,(2\,3\,4)$, which sends $1 \mapsto 1 \mapsto 3$, $3 \mapsto 4 \mapsto 2$, $2 \mapsto 3 \mapsto 1$ and $4 \mapsto 2 \mapsto 4$: $u = (1\,3\,2)$. In the same way $k_3 = u^{-1}(3) = 1$, and $\rho_{3,1} = s_2 s_1 = (2\,3)(1\,2) = (1\,3\,2) = u$, so nothing is left and $k_2 = 2$ (the empty run). Check: $s_2 s_1 s_3 s_2$ sends $1 \mapsto 1 \mapsto 1 \mapsto 2 \mapsto 3$, $2 \mapsto 3 \mapsto 4 \mapsto 4 \mapsto 4$, and it is $(1\,3)(2\,4)$.
+
+  (b) Using the braid relation on $s_2 s_3 s_2$, then the commutation of $s_1$ and $s_3$ twice, then $s_3^2 = e$ twice:
+
+  $$s_3 s_1\, s_2 s_3 s_2\, s_1 s_3 \to s_3 s_1\, s_3 s_2 s_3\, s_1 s_3 \to s_3 s_3\, s_1 s_2 s_1\, s_3 s_3 \to s_1 s_2 s_1 .$$
+
+  The word $s_1 s_2 s_1$ is $\rho_{2,1}\,\rho_{3,1}\,\rho_{4,4}$ with $\rho_{2,1} = s_1$, $\rho_{3,1} = s_2 s_1$ and $\rho_{4,4}$ empty. Its value is $(1\,2)(2\,3)(1\,2) = (1\,3)$.
+source:
+  path: lessons/groups/free/09-presentations-of-standard-groups.md
+  first: 802
+  last: 826
+solves: x.grp.free.presentations-of-standard-groups.01
+techniques:
+- atom: tech.rewrite-to-a-normal-form
+  citation: '[[tech.rewrite-to-a-normal-form]].'
+references:
+- grp.actions.orbit-stabiliser
+- grp.free.metacyclic-presentation
+- grp.zoo.dn-normal-form
+- tech.rewrite-to-a-normal-form
+annotations:
+  technique_note:
+  - '[[tech.rewrite-to-a-normal-form]].'
+  related_uses:
+  - The same peeling of one coset representative at a time gives the normal form $\rho^i\sigma^j$ of [[grp.zoo.dn-normal-form]]
+    and the form $a^i b^j$ of [[grp.free.metacyclic-presentation]]. Reading $k_n = \pi^{-1}(n)$ off a
+    permutation is the choice of a coset of the stabiliser of a point, as in [[grp.actions.orbit-stabiliser]].

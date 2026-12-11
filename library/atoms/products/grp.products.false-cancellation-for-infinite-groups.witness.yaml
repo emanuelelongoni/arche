@@ -1,0 +1,23 @@
+id: grp.products.false-cancellation-for-infinite-groups.witness
+kind: witness
+cluster: products
+status: draft
+body: |-
+  Let $K$ be the direct sum of countably many copies of $\mathbb{Z}$ ([[grp.products.direct-sum]]): the sequences $(k_1, k_2, \dots)$ of integers with only finitely many non-zero entries, added entry by entry. The map
+
+  $$\mathbb{Z} \times K \to K, \qquad (m, (k_1, k_2, \dots)) \mapsto (m, k_1, k_2, \dots)$$
+
+  adds entry by entry, so it is a homomorphism; it keeps the number of non-zero entries finite; and it is bijective, with inverse that splits off the first entry. So $\mathbb{Z} \times K \cong K \cong 1 \times K$, with $K \cong K$, although $\mathbb{Z} \not\cong 1$. So $K$ is not cancellable. Exercise 19 gives a witness of another shape: every element has order at most $2$, the two factors that are cancelled are given as different subgroups of one group (the internal form (c) of [[grp.products.cancellation-forms-equivalent]]), its closing remark turns it into the isomorphism $C_2 \times W \cong W \cong 1 \times W$, in which $A = C_2$ and $B = 1$ are finite and only the cancelled group $W$ is infinite; in that form, with $A$ and $B$ finite, it breaks the first use of finiteness in Proof A rather than the second. (As posed, with $B$ the infinite group of sequences that are $0$ in odd places, it breaks both.)
+
+  *Where the arguments fail.* Proof A of [[grp.products.cancellation]] needs finiteness twice, and this witness breaks the second use. Every element of $K$ other than $0$ has infinite order, so a homomorphism from a finite group into $K$ or into $\mathbb{Z}$ is trivial, and $\hom(L, \mathbb{Z}) = \hom(L, 1) = 1$ for every finite $L$. The counts divide perfectly, but [[grp.products.hom-counts-determine-group]] cannot be applied, because $\mathbb{Z}$ is not finite: its Step 3 tests with $L = \mathbb{Z}$. In Exercise 19 the first use breaks: there $\operatorname{Hom}(C_2, G)$ is infinite, and an equation between infinite counts cannot be divided. Proof B cannot start: $K$ has the strictly descending chain $K \supset K_1 \supset K_2 \supset \cdots$ of normal subgroups, where $K_m$ is the set of sequences whose first $m$ entries are $0$, so $K$ fails the descending chain condition that [[grp.series.krull-remak-schmidt]] needs.
+source:
+  path: lessons/groups/products/04-homs-and-automorphisms-of-products.md
+  first: 561
+  last: 573
+refutes: grp.products.false-cancellation-for-infinite-groups
+references:
+- grp.products.cancellation
+- grp.products.cancellation-forms-equivalent
+- grp.products.direct-sum
+- grp.products.hom-counts-determine-group
+- grp.series.krull-remak-schmidt

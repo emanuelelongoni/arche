@@ -1,0 +1,18 @@
+id: grp.order.false-conjugate-inside-is-equal.witness
+kind: witness
+cluster: order
+status: draft
+body: |-
+  Let $\mathbb{Z}[\tfrac12]$ be the rationals whose denominator is a power of $2$, and let $G$ be the set of maps $\mathbb{Q} \to \mathbb{Q}$ of the form $x \mapsto 2^k x + b$ with $k \in \mathbb{Z}$ and $b \in \mathbb{Z}[\tfrac12]$. Composing $x \mapsto 2^k x + b$ after $x \mapsto 2^l x + c$ gives $x \mapsto 2^{k+l}x + (2^k c + b)$, and $2^k c + b \in \mathbb{Z}[\tfrac12]$; the inverse of $x \mapsto 2^k x + b$ is $x \mapsto 2^{-k}x - 2^{-k}b$, of the same form. So $G$ is a group under composition. Let $t_m$ be the translation $x \mapsto x + m$, let $H = \lbrace t_m : m \in \mathbb{Z} \rbrace$, a subgroup since $t_m t_{m'} = t_{m + m'}$ and $t_m^{-1} = t_{-m}$, and let $g$ be $x \mapsto 2x$. Then
+
+  $$g\, t_m\, g^{-1}(x) = 2\Big(\frac{x}{2} + m\Big) = x + 2m ,$$
+
+  so $gHg^{-1} = \lbrace t_{2m} : m \in \mathbb{Z} \rbrace$. This lies in $H$, and it is not $H$: $t_1 = g t_{1/2} g^{-1}$, and $t_{1/2} \notin H$, so $t_1 \notin gHg^{-1}$ by injectivity of conjugation.
+
+  *Where the argument fails.* Here $H \cong \mathbb{Z}$ is infinite; its cosets $t_c H$ for $c \in [0, 1) \cap \mathbb{Z}[\tfrac12]$ are distinct, so its index is infinite; and $g$ has infinite order, since $g^k$ is $x \mapsto 2^k x$. So none of the hypotheses (a), (b), (c) holds. The tempting argument "$gHg^{-1}$ has as many elements as $H$ and lies in $H$, so it is $H$" is valid only for finite sets: $m \mapsto 2m$ maps $\mathbb{Z}$ bijectively onto a proper subset of itself, and that is what conjugation by $g$ does to $H$.
+source:
+  path: lessons/groups/order/06-chains-and-antichains.md
+  first: 415
+  last: 427
+refutes: grp.order.false-conjugate-inside-is-equal
+references: []

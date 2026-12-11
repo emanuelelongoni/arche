@@ -1,0 +1,23 @@
+id: x.grp.cosets.centre-and-centralisers.12
+kind: problem
+cluster: cosets
+status: draft
+body: |-
+  The following argument claims to prove that $C_G(x)$ is normal in $G$ for every $x \in G$. Exactly one step is wrong. Which, and why?
+
+  > Let $c \in C_G(x)$ and $g \in G$. We must show that $g c g^{-1} \in C_G(x)$, that is $(g c g^{-1})\, x\, (g c g^{-1})^{-1} = x$.
+  > (1) $(g c g^{-1})^{-1} = g c^{-1} g^{-1}$, by the rule for the inverse of a product.
+  > (2) So the left side equals $g c g^{-1} x g c^{-1} g^{-1}$.
+  > (3) The condition defining $C_G(x)$ is a condition about conjugation, and conjugating it by $g$ does not change it; so $g^{-1} x g = x$.
+  > (4) Substituting (3) into (2), the left side equals $g c x c^{-1} g^{-1}$.
+  > (5) Since $c \in C_G(x)$, $c x c^{-1} = x$, so the left side equals $g x g^{-1}$.
+  > (6) By (3) again, $g x g^{-1} = g (g^{-1} x g) g^{-1} = x$.
+source:
+  path: lessons/groups/cosets/12-centre-and-centralisers.md
+  first: 749
+  last: 774
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

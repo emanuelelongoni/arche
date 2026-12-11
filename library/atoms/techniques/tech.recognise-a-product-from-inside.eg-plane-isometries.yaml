@@ -1,0 +1,26 @@
+id: tech.recognise-a-product-from-inside.eg-plane-isometries
+kind: example
+cluster: techniques
+status: draft
+body: |-
+  **The isometries of the plane.** *Serves* [[grp.zoo.euclidean-plane]] and [[grp.linear.translations-normal-in-euclidean-group]].
+
+  Let $E_2$ be the group of isometries of the plane $\mathbb{R}^2$, let $t_a$ be the translation $x \mapsto x + a$, let $\mathrm{Trans}_2$ be the group of translations and $O_2$ the isometries that fix the origin, which are linear ([[grp.linear.euclidean-group-decomposition]]).
+
+  *$\mathrm{Trans}_2\, O_2 = E_2$*: for any isometry $f$, the isometry $t_{-f(0)} f$ fixes $0$, so lies in $O_2$, and $f = t_{f(0)} \cdot (t_{-f(0)} f)$.
+
+  *$\mathrm{Trans}_2 \cap O_2 = \lbrace \mathrm{id} \rbrace$*: a translation $t_a$ fixing $0$ has $a = t_a(0) = 0$.
+
+  *$\mathrm{Trans}_2$ is normal.* For $s \in O_2$ and any $x$, $s t_a s^{-1}(x) = s(s^{-1}(x) + a) = x + s(a)$, because $s$ is linear; so $s t_a s^{-1} = t_{s(a)}$. Translations commute with one another. By the previous step every isometry is $f = t_b s$ with $s \in O_2$, and then $f t_a f^{-1} = t_b t_{s(a)} t_{-b} = t_{s(a)}$, a translation.
+
+  So $E_2 = \mathrm{Trans}_2 \rtimes O_2 \cong \mathbb{R}^2 \rtimes O_2$, with $O_2$ acting on $\mathbb{R}^2$ as matrices act on vectors. It is not direct: the quarter turn $\rho$ about $0$ gives $\rho\, t_{e_1} \rho^{-1} = t_{e_2} \ne t_{e_1}$, where $e_1, e_2$ are the standard basis vectors.
+
+  What was hidden: the group is infinite, so no count is available, and the step $NH = G$ is the geometric act of "subtracting $f(0)$", which chooses in each coset of $\mathrm{Trans}_2$ the one element fixing the origin. The normal subgroup is also the kernel of the map $t_a s \mapsto s$ that takes the linear part ([[grp.linear.translations-normal-in-euclidean-group]], part 4).
+source:
+  path: lessons/techniques/recognise-a-product-from-inside.md
+  first: 213
+  last: 227
+references:
+- grp.linear.euclidean-group-decomposition
+- grp.linear.translations-normal-in-euclidean-group
+- grp.zoo.euclidean-plane

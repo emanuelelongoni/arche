@@ -1,0 +1,34 @@
+id: x.grp.homs.characteristic-subgroups.01.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** $D_4$: $e, r^2, s, rs, r^2 s, r^3 s$, not a subgroup. $Q_8$: $1, -1$, a subgroup, characteristic. $C_2 \times C_4$: $e, a, b^2, ab^2$, a subgroup, characteristic.
+
+  *$D_4$.* $r$ and $r^3$ have order $4$; the other six elements have order $1$ or $2$. Six elements cannot form a subgroup of a group of order $8$, since $6$ does not divide $8$ ([[grp.cosets.lagrange]]); directly, $rs \cdot s = r$ has order $4$.
+
+  *$Q_8$.* $\pm i, \pm j, \pm k$ all square to $-1$, so only $1$ and $-1$ square to $1$. The set $\lbrace 1, -1 \rbrace$ is a subgroup.
+
+  *$C_2 \times C_4$.* An element $a^i b^j$ ($0 \le i \le 1$, $0 \le j \le 3$) has square $b^{2j}$, which is $e$ exactly when $j$ is $0$ or $2$. The group is abelian, so a product of two solutions is a solution, and the four solutions form a subgroup.
+
+  In both subgroups the set is $\lbrace x : x^2 = e \rbrace$, so it is characteristic by part 3 of [[grp.homs.centre-characteristic]] (indeed fully invariant, by the remark after Proof A).
+source:
+  path: lessons/groups/homomorphisms/11-characteristic-subgroups.md
+  first: 530
+  last: 551
+solves: x.grp.homs.characteristic-subgroups.01
+techniques:
+- atom: tech.describe-by-an-invariant-property
+  citation: '[[tech.describe-by-an-invariant-property]].'
+references:
+- grp.cosets.lagrange
+- grp.homs.centre-characteristic
+- grp.pgroups.unique-subgroup-of-order-p
+- tech.describe-by-an-invariant-property
+annotations:
+  technique_note:
+  - '[[tech.describe-by-an-invariant-property]].'
+  related_uses:
+  - 'The opening pair, where $A_3 = \lbrace x : x^3 = e \rbrace$; Exercise 3(c), with squares in place
+    of square roots of $e$; [[grp.pgroups.unique-subgroup-of-order-p]], where the elements of order dividing
+    $p$ are counted.'

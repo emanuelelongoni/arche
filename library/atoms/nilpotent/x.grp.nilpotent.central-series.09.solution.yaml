@@ -1,0 +1,34 @@
+id: x.grp.nilpotent.central-series.09.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  **Answer.** (a) False. (b) False. (c) True.
+
+  (a), (b). Take $G_k = D_{2^k}$, whose upper series reaches the group at step $k$ (Exercise 12). In $D_{2^k}$ the lower series does not reach $1$ before step $k + 1$: by induction $r^{(-2)^{i-1}} \in \gamma_i$, since $r \in \gamma_1$ and $[r^m, s] = r^{-2m}$; and $r^{(-2)^{k-1}} \ne e$ because $r$ has order $2^k > 2^{k-1}$. So $\gamma_k(D_{2^k}) \ne 1$.
+
+  Let $P$ be either product, and fix $c \ge 0$. The projection $\pi$ of $P$ onto the coordinate $k = c + 1$ is a surjective homomorphism, so $\pi(\gamma_{c+1}(P)) = \gamma_{c+1}(D_{2^{c+1}}) \ne 1$ ([[grp.nilpotent.series-terms-characteristic]], part 1). Hence $\gamma_{c+1}(P) \ne 1$ for every $c$, and by statement 2 of [[grp.nilpotent.central-series]], $Z_c(P) \ne P$ for every $c$.
+
+  (c) By [[grp.nilpotent.series-of-products]], $Z_c(\prod_k G_k) = \prod_k Z_c(G_k) = \prod_k G_k$.
+source:
+  path: lessons/groups/nilpotent/01-central-series.md
+  first: 637
+  last: 660
+solves: x.grp.nilpotent.central-series.09
+techniques:
+- atom: tech.project-onto-a-factor
+  citation: '[[tech.project-onto-a-factor]].'
+references:
+- grp.nilpotent.central-series
+- grp.nilpotent.closure-properties
+- grp.nilpotent.series-of-products
+- grp.nilpotent.series-terms-characteristic
+- grp.products.goursat
+- tech.project-onto-a-factor
+annotations:
+  technique_note:
+  - '[[tech.project-onto-a-factor]].'
+  related_uses:
+  - 'The finite case is [[grp.nilpotent.closure-properties]]: a product of finitely many groups with central
+    series has one, of length the largest of theirs. Projecting onto a factor to see that a subgroup of
+    a product is large is the first step of [[grp.products.goursat]].'

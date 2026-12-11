@@ -1,0 +1,57 @@
+id: x.grp.extensions.characters.02.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** Both groups have the table shown in [[grp.extensions.false-character-table-determines-group]]: four characters of degree $1$ and one of degree $2$, the last with values $2, -2, 0, 0, 0$.
+
+  *$D_4$: classes.* The classes are $\lbrace e \rbrace$, $\lbrace r^2 \rbrace$, $\lbrace r, r^3 \rbrace$, $\lbrace s, r^2s \rbrace$, $\lbrace rs, r^3s \rbrace$ ([[grp.zoo.d4-elements-and-classes]]).
+
+  *$D_4$: degree 1.* The derived subgroup is $\langle r^2 \rangle$, of index $4$ ([[grp.solvable.eg-derived-subgroup-of-dihedral-groups]]), so there are exactly four linear characters ([[grp.extensions.linear-characters]]). A linear character $\lambda$ has $\lambda(s)^2 = \lambda(s^2) = 1$ and, from $srs = r^{-1}$, $\lambda(r) = \lambda(r)^{-1}$; so $\lambda(r)$ and $\lambda(s)$ are $\pm 1$, and they determine $\lambda$ because $r$ and $s$ generate. That allows at most four linear characters, and there are four, so every choice of signs occurs:
+
+  | | $e$ | $r^2$ | $r$ | $s$ | $rs$ |
+  |---|---|---|---|---|---|
+  | $\lambda_1$ | $1$ | $1$ | $1$ | $1$ | $1$ |
+  | $\lambda_2$ | $1$ | $1$ | $1$ | $-1$ | $-1$ |
+  | $\lambda_3$ | $1$ | $1$ | $-1$ | $1$ | $-1$ |
+  | $\lambda_4$ | $1$ | $1$ | $-1$ | $-1$ | $1$ |
+
+  *$D_4$: the rest.* The squares of the degrees of all irreducible characters add up to $8$ ([[grp.extensions.permutation-character]], part 4). The four linear characters contribute $4$, and the others have degree at least $2$; so there is exactly one more, $\chi$, of degree $2$. By the same part, $\sum_i d_i\chi_i(g) = 0$ for $g \ne e$, that is,
+
+  $$2\chi(g) = -\big(\lambda_1(g) + \lambda_2(g) + \lambda_3(g) + \lambda_4(g)\big) .$$
+
+  The column sums of the table above are $4$ at $r^2$ and $0$ at $r$, $s$ and $rs$. So $\chi(r^2) = -2$ and $\chi(r) = \chi(s) = \chi(rs) = 0$.
+
+  *A check with matrices.* The symmetries of a square centred at the origin act on $\mathbb{C}^2$ with $r \mapsto \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$ and $s \mapsto \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}$. The traces of $e, r^2, r, s, rs$ are $2, -2, 0, 0, 0$, and $\langle \chi, \chi \rangle = \tfrac18(4 + 4) = 1$.
+
+  *$Q_8$.* The classes are $\lbrace 1 \rbrace$, $\lbrace -1 \rbrace$, $\lbrace \pm i \rbrace$, $\lbrace \pm j \rbrace$, $\lbrace \pm k \rbrace$, and the derived subgroup is $\lbrace \pm 1 \rbrace$, of index $4$ ([[grp.zoo.q8-classes-and-centre]]). A linear character $\lambda$ is trivial on $\lbrace \pm 1 \rbrace$, so $\lambda(i)^2 = \lambda(-1) = 1$ and likewise for $j$; it is determined by the signs $\lambda(i), \lambda(j)$, with $\lambda(k) = \lambda(i)\lambda(j)$, and all four choices occur because there are four linear characters. As for $D_4$, there is one more irreducible character, of degree $2$, and $2\chi(g) = -\sum_l \lambda_l(g)$ gives $\chi(-1) = -2$ and $\chi(\pm i) = \chi(\pm j) = \chi(\pm k) = 0$. Matching $1, -1, i, j, k$ with $e, r^2, r, s, rs$ turns the table of $Q_8$ into that of $D_4$. A check with matrices: the representation in [[grp.extensions.false-full-value-only-at-identity]] has these traces.
+source:
+  path: lessons/groups/extensions/11-characters.md
+  first: 761
+  last: 795
+solves: x.grp.extensions.characters.02
+techniques:
+- atom: tech.abelianise
+  citation: '[[tech.abelianise]], [[tech.complete-the-table-from-the-regular-character]].'
+- atom: tech.complete-the-table-from-the-regular-character
+  citation: '[[tech.abelianise]], [[tech.complete-the-table-from-the-regular-character]].'
+references:
+- grp.extensions.eg-table-of-s4
+- grp.extensions.false-character-table-determines-group
+- grp.extensions.false-full-value-only-at-identity
+- grp.extensions.linear-characters
+- grp.extensions.permutation-character
+- grp.solvable.eg-derived-subgroup-of-dihedral-groups
+- grp.zoo.d4-elements-and-classes
+- grp.zoo.q8-classes-and-centre
+- grp.zoo.q8-versus-d4
+- tech.abelianise
+- tech.complete-the-table-from-the-regular-character
+- x.grp.extensions.representations-and-maschke.09
+annotations:
+  technique_note:
+  - '[[tech.abelianise]], [[tech.complete-the-table-from-the-regular-character]].'
+  related_uses:
+  - Exercise 3 and the example [[grp.extensions.eg-table-of-s4]] finish a table by the same count; [[x.grp.extensions.representations-and-maschke.09]]
+    counts the linear characters of these groups; [[grp.zoo.q8-versus-d4]] lists what else $D_4$ and $Q_8$
+    share.

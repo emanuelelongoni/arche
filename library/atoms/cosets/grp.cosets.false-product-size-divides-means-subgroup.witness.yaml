@@ -1,0 +1,15 @@
+id: grp.cosets.false-product-size-divides-means-subgroup.witness
+kind: witness
+cluster: cosets
+status: draft
+body: |-
+  $D_4$ with $H = \lbrace e, s \rbrace$ and $K = \lbrace e, sr \rbrace$. Since $s \cdot sr = r$, $HK = \lbrace e, s, sr, r \rbrace$, which has $4$ elements, and $4$ divides $8$. But $r^2 = r \cdot r$ is not in $HK$, so $HK$ is not a subgroup. No group of order less than $8$ is a witness: every group of order at most $7$ other than $S_3$ is abelian ([[grp.classification.order-up-to-7]]), where every $HK$ is a subgroup, and $S_3$ was just described.
+
+  *Where the argument fails.* Divisibility is a consequence of being a subgroup, not a test for it. The test is $HK = KH$, and here $KH = \lbrace e, s, sr, r^3 \rbrace$, since $sr \cdot s = s s r^{-1} = r^3$.
+source:
+  path: lessons/groups/cosets/04-product-of-subgroups.md
+  first: 360
+  last: 368
+refutes: grp.cosets.false-product-size-divides-means-subgroup
+references:
+- grp.classification.order-up-to-7

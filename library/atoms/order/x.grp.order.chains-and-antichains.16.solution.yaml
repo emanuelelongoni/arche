@@ -1,0 +1,26 @@
+id: x.grp.order.chains-and-antichains.16.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** Step 5: $r = n - qd$ lies in $H$, because $n \in H$ and $qd \in d\mathbb{Z} \subseteq H$ (step 3), and $H$ is closed under subtraction. Since $0 \le r < d$ and $d$ is the least positive element of $H$, $r$ is not positive. So $r = 0$.
+
+  The minimality of $d$, from the well-ordering of $\mathbb{N}$ in step 2, is used only here: it turns "$r$ is in $H$ and smaller than $d$" into "$r = 0$".
+source:
+  path: lessons/groups/order/06-chains-and-antichains.md
+  first: 830
+  last: 852
+solves: x.grp.order.chains-and-antichains.16
+techniques:
+- atom: tech.take-least-exponent-and-divide
+  citation: '[[tech.take-least-exponent-and-divide]].'
+references:
+- grp.foundations.subgroups-of-cyclic
+- grp.order.eg-well-ordering-of-n
+- tech.take-least-exponent-and-divide
+annotations:
+  technique_note:
+  - '[[tech.take-least-exponent-and-divide]].'
+  related_uses:
+  - '[[grp.order.eg-well-ordering-of-n]]; [[grp.foundations.subgroups-of-cyclic]], whose proof for a finite
+    cyclic group takes the least positive exponent in the same way.'

@@ -1,0 +1,51 @@
+id: x.grp.free.rank.08.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  (a) For each integer $n$ the set $B_n = \lbrace x, x^n y \rbrace$ is a free basis, and so is $B'_n = \lbrace x, y x^n \rbrace$.
+
+  Let $\theta_n$ be the endomorphism of $F(x, y)$ with $\theta_n(x) = x$ and $\theta_n(y) = x^n y$ ([[grp.free.universal-property]]). Then $\theta_{-n}(\theta_n(x)) = x$ and $\theta_{-n}(\theta_n(y)) = \theta_{-n}(x)^n \theta_{-n}(y) = x^n x^{-n} y = y$. So $\theta_{-n} \circ \theta_n$ and the identity agree on $x$ and $y$, and are equal ([[grp.foundations.check-on-generators]]); with $-n$ in place of $n$, also $\theta_n \circ \theta_{-n}$ is the identity. So $\theta_n$ is an automorphism, and it carries $\lbrace x, y \rbrace$ to $B_n$.
+
+  An automorphism $\theta$ carries a free basis $B$ to a free basis. Indeed, $\theta(B)$ generates the group, because $\theta$ is onto and $B$ generates. And no non-empty reduced word in the symbols $\theta(b)$, $b \in B$, has value $e$: its value is $\theta$ of the value of the same word in the symbols $b$, which is not $e$ by [[grp.free.basis-criterion]] applied to $B$, and $\theta$ is injective. By the basis criterion again, $\theta(B)$ is a free basis. So $B_n$ is a free basis for every $n$, and in particular it generates.
+
+  The sets $B_n$ are pairwise different: $x^n y$ is a reduced word of length $\lvert n \rvert + 1$ whose last letter is $y$ and whose earlier letters are all $x$ (for $n \ge 0$) or all $x^{-1}$ (for $n < 0$), and distinct reduced words are distinct elements. Also $x^n y \ne x$. The same argument with $\theta'_n(y) = y x^n$ gives the free bases $B'_n$; and $B_n = B'_m$ only when $n = m = 0$, since $x^n y$ ends in $y$ and $y x^m$ ends in $x^{\pm 1}$ unless $m = 0$.
+
+  (b) For each $n \ge 1$ the set $T_n = \lbrace x^n, x^{n+1}, y \rbrace$ generates: it contains $y$, and $x = x^{n+1} (x^n)^{-1}$. It is not a free basis: with symbols $s, t$ for $x^n, x^{n+1}$, the word $s^{n+1} t^{-n}$ is reduced and non-empty and has value $x^{n(n+1)} x^{-(n+1)n} = e$. (It also has three elements, while every free basis of $F(x, y)$ has two, by [[grp.free.rank]].) The sets $T_n$ are pairwise different, since the least positive power of $x$ in $T_n$ is $x^n$. Another family: $B_n \cup \lbrace e \rbrace$, or $B_n \cup \lbrace y \rbrace$ for $n \ne 0$.
+
+  *What else a reader might find.* Every generating set with exactly two elements found by trying turns out to be a free basis. That is a theorem: $n$ elements that generate $F_n$ always form a free basis ([[grp.free.hopfian]]). So a generating set of $F(x, y)$ that is not a free basis must have some number of elements other than two.
+source:
+  path: lessons/groups/free/06-rank.md
+  first: 590
+  last: 616
+solves: x.grp.free.rank.08
+techniques:
+- atom: tech.check-on-generators
+  citation: '[[tech.extend-from-a-free-basis]]: the automorphisms $\theta_n$ are defined by choosing the
+    images of $x$ and $y$. [[tech.check-on-generators]]: $\theta_{-n} \circ \theta_n$ is shown to be the
+    identity by checking it on $x$ and $y$.'
+- atom: tech.extend-from-a-free-basis
+  citation: '[[tech.extend-from-a-free-basis]]: the automorphisms $\theta_n$ are defined by choosing the
+    images of $x$ and $y$. [[tech.check-on-generators]]: $\theta_{-n} \circ \theta_n$ is shown to be the
+    identity by checking it on $x$ and $y$.'
+references:
+- grp.foundations.check-on-generators
+- grp.free.automorphisms-onto-gln-z
+- grp.free.basis-criterion
+- grp.free.hopfian
+- grp.free.rank
+- grp.free.universal-property
+- tech.check-on-generators
+- tech.extend-from-a-free-basis
+annotations:
+  technique_note:
+  - '[[tech.extend-from-a-free-basis]]: the automorphisms $\theta_n$ are defined by choosing the images
+    of $x$ and $y$. [[tech.check-on-generators]]: $\theta_{-n} \circ \theta_n$ is shown to be the identity
+    by checking it on $x$ and $y$.'
+  related_uses:
+  - Changing one basis element by multiplying it by another is a Nielsen move. Together with permuting
+    the basis and inverting one basis element, such moves generate the automorphism group of $F_n$ (a
+    theorem of Nielsen, not proved here); through exponent sums the multiplying moves become the elementary
+    matrices of [[grp.free.automorphisms-onto-gln-z]], which have determinant $1$, so on their own they
+    cannot give the swap $\beta$ of Exercise 14, whose integer matrix of exponent sums has determinant
+    $-1$. Exercise 14 reduces these automorphisms modulo $2$.

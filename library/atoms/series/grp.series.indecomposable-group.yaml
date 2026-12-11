@@ -1,0 +1,37 @@
+id: grp.series.indecomposable-group
+kind: definition
+cluster: series
+status: draft
+body: |-
+  **Definition (decomposable and indecomposable groups; Remak decomposition).** A group $G$ is *decomposable* if it is the internal direct product of two normal subgroups both different from $1$: there are $H, K \trianglelefteq G$ with $H \ne 1$, $K \ne 1$, $HK = G$ and $H \cap K = 1$. A group $G$ is *indecomposable* if $G \ne 1$ and $G$ is not decomposable.
+
+  Two more forms of the same condition, for a group $G \ne 1$:
+
+  - (a) $G$ is indecomposable if and only if its only direct factors ([[grp.products.direct-factor]]) are $1$ and $G$.
+  - (b) $G$ is indecomposable if and only if $G$ is not isomorphic to an external direct product $A \times B$ of two non-trivial groups.
+
+  Form (a) is the definition reworded: in $G = H \times K$, the factor $K$ is $1$ exactly when $H = G$. For form (b): if $G = H \times K$ internally then $G \cong H \times K$ externally by the multiplication map ([[grp.products.internal-direct-product]]); conversely an isomorphism $\theta : A \times B \to G$ carries the subgroups $A \times 1$ and $1 \times B$, which are normal, meet only in the identity and generate $A \times B$, to subgroups $\theta(A \times 1) \cong A$ and $\theta(1 \times B) \cong B$ of $G$ with the same three properties. So being indecomposable is a property of the isomorphism type.
+
+  A *Remak decomposition* of a group $G \ne 1$ is a finite collection $G_1, \dots, G_r$ ($r \ge 1$) of indecomposable normal subgroups of $G$ such that $G$ is their internal direct product ([[grp.products.internal-product-of-many]]); one writes $G = G_1 \times \cdots \times G_r$. Reordering the factors gives the same decomposition. An indecomposable group has the Remak decomposition with $r = 1$.
+
+  Three remarks.
+
+  1. The trivial group is neither decomposable nor indecomposable, in the way that $1$ is neither composite nor prime.
+  2. For an abelian group this is the definition of [[grp.abelian.indecomposable-group]]: every subgroup is normal, and the internal direct product of two subgroups is their internal direct sum.
+  3. A simple group is indecomposable, since it has no normal subgroups to use. The converse fails ([[grp.series.false-indecomposable-means-simple]]): indecomposable is much weaker than simple.
+source:
+  path: lessons/groups/series/11-indecomposable-groups.md
+  first: 210
+  last: 227
+references:
+- grp.abelian.indecomposable-group
+- grp.products.direct-factor
+- grp.products.internal-direct-product
+- grp.products.internal-product-of-many
+- grp.series.false-indecomposable-means-simple
+relations:
+- relation: generalises
+  target: grp.abelian.indecomposable-group
+  reason: In an abelian group every subgroup is normal and an internal direct product of two subgroups
+    is an internal direct sum, so the definition here, read for an abelian group, is the definition given
+    there.

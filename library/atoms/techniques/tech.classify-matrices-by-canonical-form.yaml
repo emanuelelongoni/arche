@@ -1,0 +1,40 @@
+id: tech.classify-matrices-by-canonical-form
+kind: technique
+cluster: techniques
+status: draft
+body: 'Find the conjugacy classes and the element orders of a matrix group from linear algebra: eigenvalues,
+  characteristic and minimal polynomials, and one canonical form for each similarity class.'
+source:
+  path: lessons/techniques/registry.yaml
+details:
+  id: tech.classify-matrices-by-canonical-form
+  name: Classify matrices by a canonical form
+  move: 'Find the conjugacy classes and the element orders of a matrix group from linear algebra: eigenvalues,
+    characteristic and minimal polynomials, and one canonical form for each similarity class.'
+  cue: Conjugacy classes, or elements of a given order, in GL_n or SL_n over a small field; or a rotation
+    whose axis is wanted.
+  instances:
+  - grp.zoo.gl2-f3
+  - grp.zoo.sl2-f3
+  - grp.zoo.psl2-f7
+  - grp.linear.finite-subgroups-of-so3
+  near:
+  - tech.conjugate-by-relabelling
+  - tech.distinguish-by-an-invariant
+references: []
+relations:
+- relation: catalogue-instance
+  target: grp.zoo.gl2-f3
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.zoo.psl2-f7
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.zoo.sl2-f3
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: confusable-with
+  target: tech.conjugate-by-relabelling
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.distinguish-by-an-invariant
+  reason: The technique catalogue identifies these moves as easily confused.

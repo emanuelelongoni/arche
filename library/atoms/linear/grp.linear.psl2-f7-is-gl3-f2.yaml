@@ -1,0 +1,29 @@
+id: grp.linear.psl2-f7-is-gl3-f2
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  **Theorem ($PSL_2(\mathbb{F}_7) \cong GL_3(\mathbb{F}_2)$).** Both groups have order $168$, and they are isomorphic. Explicitly, with the matrices
+
+  $$T = \begin{pmatrix} 0 & 0 & 1 \\ 1 & 0 & 1 \\ 0 & 1 & 0 \end{pmatrix}, \qquad M = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 0 & 1 \\ 0 & 1 & 1 \end{pmatrix}, \qquad W = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 0 & 1 \\ 0 & 1 & 0 \end{pmatrix}$$
+
+  of [[grp.zoo.psl2-f7-fano-model]]:
+
+  1. $GL_3(\mathbb{F}_2)$ has eight subgroups of order $7$, and they can be labelled by the points of $P^1(\mathbb{F}_7)$ in such a way that conjugation by $T$, $M$, $W$ permutes them as $z \mapsto z + 1$, $z \mapsto 2z$, $z \mapsto -1/z$ permute the points. The resulting map $\varphi : GL_3(\mathbb{F}_2) \to PSL_2(\mathbb{F}_7)$ is an isomorphism.
+  2. $PSL_2(\mathbb{F}_7)$ acts linearly on a vector space $U$ of dimension $3$ over $\mathbb{F}_2$ that is built from subsets of $P^1(\mathbb{F}_7)$ (defined in Proof B). The resulting map $\rho : PSL_2(\mathbb{F}_7) \to GL(U) \cong GL_3(\mathbb{F}_2)$ is an isomorphism, and in a suitable basis
+
+  $$\rho(z \mapsto z + 1) = \begin{pmatrix} 0 & 0 & 1 \\ 1 & 0 & 0 \\ 0 & 1 & 1 \end{pmatrix}, \qquad \rho(z \mapsto -1/z) = \begin{pmatrix} 1 & 1 & 0 \\ 0 & 1 & 0 \\ 0 & 1 & 1 \end{pmatrix}.$$
+
+  $GL_3(\mathbb{F}_2)$ is equal to $SL_3(\mathbb{F}_2)$, $PGL_3(\mathbb{F}_2)$ and $PSL_3(\mathbb{F}_2)$, since the only non-zero scalar is $1$ ([[grp.linear.fano-plane]]).
+source:
+  path: lessons/groups/linear/11-exceptional-isomorphisms.md
+  first: 251
+  last: 264
+references:
+- grp.linear.fano-plane
+- grp.zoo.psl2-f7-fano-model
+relations:
+- relation: equivalent-to
+  target: grp.zoo.psl2-f7-fano-model
+  reason: Both state that PSL_2(F_7) is isomorphic to GL_3(F_2); the zoo defines the map on generators
+    of PSL_2(F_7), the proofs here label Sylow subgroups or build the space.

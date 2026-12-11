@@ -1,0 +1,40 @@
+id: grp.order.zorn.proof-bound-of-a-maximal-chain
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof A of Zorn's lemma: an upper bound of a maximal chain.**
+
+  Recall the statement ([[grp.order.zorn]]): a non-empty poset $P$ in which every chain has an upper bound has a maximal element. The axiom of choice is assumed, through Hausdorff's principle.
+
+  *Idea.* Take a maximal chain. An upper bound of it is maximal in $P$, because anything strictly above the bound could be added to the chain.
+
+  $P$ is not empty; let $p \in P$. The set $\lbrace p \rbrace$ is a chain, so by [[grp.order.hausdorff-maximality]] there is a maximal chain $K$ of $P$ containing $p$. By hypothesis $K$ has an upper bound $u$. Suppose some $y \in P$ satisfied $u < y$. Every $k \in K$ satisfies $k \le u < y$, so $y$ is comparable with every element of $K$, and $K \cup \lbrace y \rbrace$ is a chain. And $y \notin K$, since $y \in K$ would give $y \le u$, which with $u < y$ contradicts antisymmetry. So $K \subsetneq K \cup \lbrace y \rbrace$, against the maximality of $K$. Hence no element lies strictly above $u$: $u$ is maximal. Moreover $p \le u$. $\blacksquare$
+
+  The last sentence gives the strong form: every element of $P$ lies below a maximal element. Incidentally $u \in K$, since $K \cup \lbrace u \rbrace$ is a chain and $K$ is maximal.
+source:
+  path: lessons/groups/order/08-zorn-equivalents.md
+  first: 303
+  last: 316
+cited_uses:
+- atom: grp.order.bourbaki-witt
+  citation: '[[grp.order.hausdorff-maximality]] (and through Proof A of it, the axiom of choice and [[grp.order.bourbaki-witt]]),
+    [[grp.order.chains-and-antichains]].'
+- atom: grp.order.chains-and-antichains
+  citation: '[[grp.order.hausdorff-maximality]] (and through Proof A of it, the axiom of choice and [[grp.order.bourbaki-witt]]),
+    [[grp.order.chains-and-antichains]].'
+- atom: grp.order.hausdorff-maximality
+  citation: '[[grp.order.hausdorff-maximality]] (and through Proof A of it, the axiom of choice and [[grp.order.bourbaki-witt]]),
+    [[grp.order.chains-and-antichains]].'
+legacy_target: grp.order.zorn
+references:
+- grp.order.bourbaki-witt
+- grp.order.chains-and-antichains
+- grp.order.hausdorff-maximality
+- grp.order.zorn
+annotations:
+  uses_note:
+  - '[[grp.order.hausdorff-maximality]] (and through Proof A of it, the axiom of choice and [[grp.order.bourbaki-witt]]),
+    [[grp.order.chains-and-antichains]].'
+  packaging:
+  - 'Contradiction: an element above the bound would enlarge a maximal chain.'

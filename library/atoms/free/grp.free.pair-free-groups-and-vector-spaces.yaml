@@ -1,0 +1,36 @@
+id: grp.free.pair-free-groups-and-vector-spaces
+kind: comparison
+cluster: free
+status: draft
+body: |-
+  **Maps out of $F(a)$ and $F(a, b)$; maps out of $\mathbb{R}$ and $\mathbb{R}^2$.**
+
+  *Case 1: homomorphisms out of two free groups.* By the universal property [[grp.free.universal-property]], a homomorphism out of $F(a)$ is the same thing as a choice of the image of $a$, and a homomorphism out of $F(a, b)$ is the same thing as a choice of the images of $a$ and $b$, with no condition. So:
+
+  | Target | from $F(a)$ | from $F(a, b)$ |
+  |---|---|---|
+  | $C_2$ | $2$ | $4$ |
+  | $C_3$ | $3$ | $9$ |
+
+  The homomorphisms from $F(a, b)$ to $C_2 = \lbrace 0, 1 \rbrace$ are given by the four pairs $(0, 0)$, $(1, 0)$, $(0, 1)$, $(1, 1)$, the images of $a$ and $b$. The sum of two homomorphisms to $C_2$, taken pointwise, is again a homomorphism, because $C_2$ is abelian.
+
+  *Case 2: linear maps out of two real vector spaces.* A linear map $\mathbb{R} \to \mathbb{R}$ is the same thing as a choice of the image of the basis vector $1$, and a linear map $\mathbb{R}^2 \to \mathbb{R}$ is the same thing as a choice of the images of the two standard basis vectors, with no condition. The spaces $\mathbb{R}$ and $\mathbb{R}^2$ are not isomorphic as vector spaces, because an isomorphism carries a basis to a basis, and every basis of $\mathbb{R}$ has one vector while every basis of $\mathbb{R}^2$ has two: all bases of one space have the same size, its dimension.
+
+  **Prompt.** In both cases a map out of the object is a free choice of images for a basis. For vector spaces, "all bases have the same size" is what tells $\mathbb{R}$ from $\mathbb{R}^2$. Could $F(a)$ and $F(a, b)$ be isomorphic groups? What number attached to a free group behaves like the dimension, and how could one prove that it does not depend on the basis chosen?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  $F(a)$ and $F(a, b)$ are not isomorphic. An isomorphism $\theta \colon F(a, b) \to F(a)$ would give a bijection $f \mapsto f \circ \theta$ from $\mathrm{Hom}(F(a), C_2)$ to $\mathrm{Hom}(F(a, b), C_2)$, with inverse $f \mapsto f \circ \theta^{-1}$; but the first set has $2$ elements and the second $4$.
+
+  The same count separates every two finite ranks: the free group on $n$ symbols has $2^n$ homomorphisms to $C_2$. Better, with pointwise addition these homomorphisms form a vector space over $\mathbb{F}_2$, and restriction to the symbols identifies it with $C_2^n$, of dimension $n$. So a vector space is attached to the group, without reference to any basis, and its dimension is the number of symbols. That number is the *rank*, and its invariance (the theorem [[grp.free.rank]] below) is the free-group version of "all bases have the same size". The analogy has limits: rank behaves like dimension under quotients but not under subgroups ([[grp.free.false-subgroup-rank-at-most-ambient-rank]]).
+
+  </details>
+source:
+  path: lessons/groups/free/06-rank.md
+  first: 126
+  last: 150
+references:
+- grp.free.false-subgroup-rank-at-most-ambient-rank
+- grp.free.rank
+- grp.free.universal-property

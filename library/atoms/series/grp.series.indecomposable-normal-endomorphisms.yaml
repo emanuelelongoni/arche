@@ -1,0 +1,29 @@
+id: grp.series.indecomposable-normal-endomorphisms
+kind: statement
+cluster: series
+status: draft
+body: |-
+  **Theorem (in an indecomposable group a normal endomorphism is nilpotent or an automorphism).** Let $G$ be an indecomposable group ([[grp.series.indecomposable-group]]) that satisfies Max-n and Min-n, and let $f$ be a normal endomorphism of $G$. Then exactly one of the following holds:
+
+  - $f$ is nilpotent;
+  - $f$ is an automorphism of $G$.
+
+  So a normal endomorphism of $G$ that is not injective is nilpotent, and so is one that is not surjective.
+
+  There is a converse, which needs no chain condition: if $G \ne 1$ is decomposable, say $G = A \times B$ with $A \ne 1$ and $B \ne 1$, then the projection $ab \mapsto a$ is a normal endomorphism of $G$ that is neither nilpotent nor an automorphism ([[grp.series.eg-projections-and-their-sum]]). So for a group $G \ne 1$ with Max-n and Min-n, being indecomposable is the same as having every normal endomorphism nilpotent or bijective.
+
+  "Exactly one" uses that an indecomposable group is not $1$. The theorem says nothing about endomorphisms that are not normal ([[grp.series.false-fitting-for-arbitrary-endomorphisms]]), and it fails without either chain condition ([[grp.series.false-fitting-without-chain-conditions]]).
+source:
+  path: lessons/groups/series/12-fitting-lemma.md
+  first: 204
+  last: 215
+references:
+- grp.series.eg-projections-and-their-sum
+- grp.series.false-fitting-for-arbitrary-endomorphisms
+- grp.series.false-fitting-without-chain-conditions
+- grp.series.indecomposable-group
+relations:
+- relation: uses
+  target: grp.series.fitting-lemma
+  reason: In the Fitting decomposition of an indecomposable group one of the two factors is 1, and the
+    two cases are nilpotent and bijective.

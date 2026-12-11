@@ -1,0 +1,24 @@
+id: x.grp.linear.borel-and-bruhat.07
+kind: problem
+cluster: linear
+status: draft
+body: |-
+  The lines below, in the right order, prove that every $g \in GL_n(F)$ lies in $BP_wB$ for some permutation $w$. Two lines do not belong. Give the order, and name the two lines that do not belong.
+
+  - **A.** Add multiples of column $j$ to the columns to its right so as to clear the rest of row $w(j)$. This multiplies $m$ on the right by elements of $U$, and it changes only row $w(j)$, because column $j$ is now zero outside that row.
+  - **B.** After the last column, every row and every column of $m$ contains exactly one non-zero entry, so $m = P_w d$ with $d$ diagonal.
+  - **C.** If the entry of $m$ in place $(j, j)$ is zero, exchange row $j$ with a lower row whose entry in column $j$ is not zero.
+  - **D.** In column $j$, take as pivot the lowest non-zero entry, and call its row $w(j)$. By the property carried along, column $j$ is zero in the rows $w(1), \dots, w(j-1)$, so $w(j)$ is a new row.
+  - **E.** Set $m = g$ and treat the columns $j = 1, 2, \dots, n$ in turn, carrying along this property: each earlier column $k < j$ has exactly one non-zero entry, in a row $w(k)$, and that entry is the only non-zero entry of its row.
+  - **F.** Since $m = u_1\,g\,u_2$ with $u_1, u_2 \in U$, we get $g = u_1^{-1}\,P_w\,(d\,u_2^{-1}) \in BP_wB$.
+  - **G.** Add multiples of row $w(j)$ to the rows above it so as to clear the rest of column $j$. This multiplies $m$ on the left by elements of $U$, and it leaves columns $1, \dots, j-1$ alone, because row $w(j)$ is zero there.
+  - **H.** In column $j$, take as pivot the highest non-zero entry, and add multiples of its row to the rows below it so as to clear the rest of column $j$.
+source:
+  path: lessons/groups/linear/08-borel-and-bruhat.md
+  first: 969
+  last: 995
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

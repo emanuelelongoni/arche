@@ -1,0 +1,16 @@
+id: grp.foundations.false-commuting-product-order-is-lcm.witness
+kind: witness
+cluster: foundations
+status: draft
+body: |-
+  In the group $\mathbb{Z}/2$ of order $2$ take $a = b = 1$, of order $2$. They commute, $\operatorname{lcm}(2, 2) = 2$, and $a + b = 0$ has order $1$. More generally $b = a^{-1}$ always commutes with $a$ and has the same order, and $ab = e$. Rows four, six, seven, eight, nine and ten of the table in [[grp.foundations.eg-sums-in-z12-against-the-bounds]] are further witnesses.
+
+  *Where the argument fails.* From $(ab)^k = e$ one gets $a^k = b^{-k}$, and the tempting step is to conclude $a^k = e$ and $b^k = e$. That needs $\langle a \rangle \cap \langle b \rangle = \lbrace e \rbrace$ (part 4 of [[grp.foundations.order-of-commuting-product]]). In the witness $\langle a \rangle = \langle b \rangle$, and $a^1 = b^{-1}$ is not $e$.
+source:
+  path: lessons/groups/foundations/13-coprime-orders.md
+  first: 523
+  last: 531
+refutes: grp.foundations.false-commuting-product-order-is-lcm
+references:
+- grp.foundations.eg-sums-in-z12-against-the-bounds
+- grp.foundations.order-of-commuting-product

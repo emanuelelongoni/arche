@@ -1,0 +1,15 @@
+id: grp.order.false-union-of-chain-of-proper.witness
+kind: witness
+cluster: order
+status: draft
+body: |-
+  The Prüfer $2$-group $P$ is the union of the chain of proper subgroups $P_0 \subsetneq P_1 \subsetneq \cdots$ (the pair). The rationals are the union of the chain of proper subgroups $\tfrac{1}{n!}\mathbb{Z}$, $n \ge 1$: a rational $\tfrac{a}{b}$ with $b \ge 1$ equals $a \cdot \tfrac{b!/b}{b!}$, which lies in $\tfrac{1}{b!}\mathbb{Z}$; and $\tfrac{1}{n!}\mathbb{Z} \ne \mathbb{Q}$ because it misses $\tfrac{1}{2 \cdot n!}$.
+
+  *Where the argument fails.* The tempting argument says "the union contains no element missed by every member"; but different members may miss different elements, and each element of $G$ may lie in some member. The statement is true when $G$ is finitely generated: the generators lie in finitely many members, hence all in one member, which is then $G$, against properness. That is how [[grp.order.maximal-subgroup-exists]] gets maximal subgroups by Zorn's lemma. Neither $P$ nor $\mathbb{Q}$ is finitely generated.
+source:
+  path: lessons/groups/order/06-chains-and-antichains.md
+  first: 428
+  last: 436
+refutes: grp.order.false-union-of-chain-of-proper
+references:
+- grp.order.maximal-subgroup-exists

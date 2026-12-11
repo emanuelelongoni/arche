@@ -1,0 +1,27 @@
+id: grp.products.product-commutative-associative.proof-by-universal-property
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof B of parts 1 and 4: the universal property.**
+
+  *Idea.* $H \times G$ with its two projections taken in the other order has the universal property of a product of $G$ and $H$, so part (b) of the universal property gives the isomorphism with no computation.
+
+  *Part 1.* Let $P = H \times G$, with $q_1 : P \to G$, $q_1(h, g) = g$, and $q_2 : P \to H$, $q_2(h, g) = h$. Given homomorphisms $\alpha : K \to G$ and $\beta : K \to H$, part (a) of [[grp.products.product-universal-property]], applied to the product $H \times G$ and the pair $(\beta, \alpha)$, says that there is exactly one homomorphism $\psi : K \to H \times G$ whose first entry is $\beta$ and whose second entry is $\alpha$; that is, exactly one with $q_1 \circ \psi = \alpha$ and $q_2 \circ \psi = \beta$. So $(P, q_1, q_2)$ has the property, and part (b) gives the isomorphism $P \to G \times H$, $(h, g) \mapsto (q_1(h, g), q_2(h, g)) = (g, h)$. Its inverse is $\sigma$.
+
+  *Part 4.* Let $P = G \times H$ with $q_1 = \lambda \circ p_1$ and $q_2 = \mu \circ p_2$, maps to $G_0$ and $H_0$. Given $\alpha : K \to G_0$ and $\beta : K \to H_0$, a homomorphism $\psi : K \to G \times H$ satisfies $\lambda \circ p_1 \circ \psi = \alpha$ and $\mu \circ p_2 \circ \psi = \beta$ exactly when $p_1 \circ \psi = \lambda^{-1} \circ \alpha$ and $p_2 \circ \psi = \mu^{-1} \circ \beta$, and by part (a) there is exactly one such $\psi$. So $P$ has the property of a product of $G_0$ and $H_0$, and part (b) gives the isomorphism $(g, h) \mapsto (\lambda(g), \mu(h))$. $\blacksquare$
+source:
+  path: lessons/groups/products/01-direct-product.md
+  first: 421
+  last: 434
+cited_uses:
+- atom: grp.products.product-universal-property
+  citation: '[[grp.products.product-universal-property]].'
+legacy_target: grp.products.product-commutative-associative
+references:
+- grp.products.product-universal-property
+annotations:
+  uses_note:
+  - '[[grp.products.product-universal-property]].'
+  packaging:
+  - Direct.

@@ -1,0 +1,20 @@
+id: grp.nilpotent.false-derived-equals-centre-in-class-two.witness
+kind: witness
+cluster: nilpotent
+status: draft
+body: |-
+  $C_2 \times D_4$, of order $16$. By [[grp.nilpotent.series-of-products]], its centre is $C_2 \times \lbrace e, r^2 \rbrace$, of order $4$, and its derived subgroup is $1 \times \lbrace e, r^2 \rbrace$, of order $2$. So $G' < Z(G)$, and the class is $2$. The groups $C_4 \rtimes C_4$ and $M_{16}$ are witnesses with no abelian direct factor ([[grp.nilpotent.eg-centre-larger-than-derived]]).
+
+  *No smaller witness.* A finite nilpotent group is the direct product of its Sylow subgroups ([[grp.nilpotent.direct-product-of-sylows]]); if it is not abelian, one Sylow subgroup is not abelian, and so has order at least $p^3$. If the order is less than $16$ this forces $p = 2$ (as $27 > 16$) and a Sylow $2$-subgroup of order $8$ with odd cofactor $k$, $8k < 16$, so $k = 1$: the group is $D_4$ or $Q_8$ ([[grp.pgroups.order-p-cubed]]), where $Z = G'$.
+
+  *Where the argument fails.* Nothing in the definition puts the centre inside $G'$. An abelian direct factor, or any central element that is not a product of commutators, enlarges $Z(G)$ without contributing to $G'$.
+source:
+  path: lessons/groups/nilpotent/07-class-two.md
+  first: 422
+  last: 432
+refutes: grp.nilpotent.false-derived-equals-centre-in-class-two
+references:
+- grp.nilpotent.direct-product-of-sylows
+- grp.nilpotent.eg-centre-larger-than-derived
+- grp.nilpotent.series-of-products
+- grp.pgroups.order-p-cubed

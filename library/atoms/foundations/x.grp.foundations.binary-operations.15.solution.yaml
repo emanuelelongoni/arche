@@ -1,0 +1,32 @@
+id: x.grp.foundations.binary-operations.15.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  The proof is by induction on $n$. For $n = 1$ both sides are $a_1$. Let $n \ge 2$ and suppose the statement holds for $n - 1$ elements and every permutation of them. Write $b_i = a_{\sigma(i)}$, so the left side is $b_1 \cdots b_n$, and let $j$ be the position at which $a_n$ stands: $\sigma(j) = n$, so $b_j = a_n$. The other terms $b_1, \dots, b_{j-1}, b_{j+1}, \dots, b_n$ are $a_1, \dots, a_{n-1}$ in some order.
+
+  *Move $a_n$ to the end.* If $j = n$ there is nothing to do. If $j < n$, let $y = b_{j+1} \cdots b_n$, the product of the terms after position $j$. By generalised associativity, $b_1 \cdots b_n = b_1 \cdots b_{j-1} (a_n y)$, where the first part is absent if $j = 1$. By commutativity $a_n y = y a_n$, and by generalised associativity again
+
+  $$b_1 \cdots b_n = b_1 \cdots b_{j-1}\, b_{j+1} \cdots b_n\, a_n .$$
+
+  *Apply the induction hypothesis.* The product $b_1 \cdots b_{j-1} b_{j+1} \cdots b_n$ has $n - 1$ factors, which are $a_1, \dots, a_{n-1}$ in some order. By the induction hypothesis it equals $a_1 \cdots a_{n-1}$. So $b_1 \cdots b_n = (a_1 \cdots a_{n-1})\, a_n = a_1 \cdots a_n$. $\blacksquare$
+
+  The commutative law was used once, for the two elements $a_n$ and $y$. So the same proof shows: in any semigroup, if the factors commute in pairs, $a_i a_k = a_k a_i$ for all $i, k$, then their product does not depend on the order. In that case $a_n$ commutes with each factor of $y$, and so with $y$: if $c$ commutes with $x$ and with $z$, then $c(xz) = (cx)z = (xc)z = x(cz) = x(zc) = (xz)c$, and induction on the number of factors of $y$ does the rest.
+source:
+  path: lessons/groups/foundations/01-binary-operations.md
+  first: 841
+  last: 866
+solves: x.grp.foundations.binary-operations.15
+techniques: []
+references:
+- grp.foundations.powers-in-a-monoid
+- grp.zoo.units-mod-n
+annotations:
+  technique_note:
+  - None from the registry. The proof is an induction on the number of factors in which one chosen factor,
+    $a_n$, is moved to its place.
+  related_uses:
+  - Proof B of law 3 in [[grp.foundations.powers-in-a-monoid]] rearranges the factors of $(ab)^n$ by swaps,
+    using only that $a$ and $b$ commute. In a finite abelian group this exercise makes the product of
+    all the elements well defined, which is how $a^{\lvert G \rvert} = e$ is proved for abelian groups
+    later in this cluster without Lagrange's theorem; compare the units modulo $n$ ([[grp.zoo.units-mod-n]]).

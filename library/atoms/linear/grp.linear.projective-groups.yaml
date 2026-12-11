@@ -1,0 +1,26 @@
+id: grp.linear.projective-groups
+kind: definition
+cluster: linear
+status: draft
+body: |-
+  **Definition (the projective general and special linear groups).** Let $n \ge 1$ and write $Z = Z(GL_n(F))$. The *projective general linear group* and the *projective special linear group* are the quotient groups
+
+  $$PGL_n(F) = GL_n(F) / Z(GL_n(F)), \qquad PSL_n(F) = SL_n(F) / Z(SL_n(F)).$$
+
+  They are groups because a centre is a normal subgroup ([[grp.cosets.centre]], [[grp.cosets.quotient-group]]). By [[grp.linear.centre-of-gl]], $PGL_n(F)$ is $GL_n(F)$ with matrices identified when they differ by a non-zero scalar factor, and $PSL_n(F)$ is $SL_n(F)$ with matrices identified when they differ by a factor $a$ with $a^n = 1$. Write $\pi : GL_n(F) \to PGL_n(F)$, $g \mapsto gZ$, for the quotient map.
+
+  *Orders.* Over $\mathbb{F}_q$, Lagrange's theorem ([[grp.cosets.lagrange]]) and the orders of the two centres give
+
+  $$|PGL_n(\mathbb{F}_q)| = \frac{|GL_n(\mathbb{F}_q)|}{q - 1} = |SL_n(\mathbb{F}_q)|, \qquad |PSL_n(\mathbb{F}_q)| = \frac{|SL_n(\mathbb{F}_q)|}{\gcd(n, q - 1)},$$
+
+  the equality $|GL_n(\mathbb{F}_q)|/(q-1) = |SL_n(\mathbb{F}_q)|$ being [[grp.linear.order-of-sl]]. For $n = 1$ both groups are trivial.
+source:
+  path: lessons/groups/linear/03-centres-and-projective-groups.md
+  first: 139
+  last: 151
+references:
+- grp.cosets.centre
+- grp.cosets.lagrange
+- grp.cosets.quotient-group
+- grp.linear.centre-of-gl
+- grp.linear.order-of-sl

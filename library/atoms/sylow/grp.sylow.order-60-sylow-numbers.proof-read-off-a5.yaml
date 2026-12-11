@@ -1,0 +1,31 @@
+id: grp.sylow.order-60-sylow-numbers.proof-read-off-a5
+kind: proof
+cluster: sylow
+status: draft
+body: |-
+  **Proof B of the theorem on the Sylow numbers: read them off $A_5$.**
+
+  *Idea.* An isomorphism carries Sylow subgroups to Sylow subgroups and normalisers to normalisers, and $G \cong A_5$.
+
+  By [[grp.sylow.simple-of-order-60]] (either proof), there is an isomorphism $\theta : G \to A_5$. It carries subgroups of order $p^a$ to subgroups of order $p^a$, and $\theta(N_G(S)) = N_{A_5}(\theta(S))$, so $n_p(G) = n_p(A_5)$ and the normalisers have the same orders. In $A_5$, $n_5 = 6$, $n_3 = 10$, $n_2 = 5$, with normalisers of orders $10$, $6$ and $12$ ([[grp.sylow.eg-a5]]). For part 1, a subgroup of index $k \in \lbrace 2, 3, 4 \rbrace$ would give, by the coset action, an injective homomorphism into $S_k$, as in Step 0 of Proof A of [[grp.sylow.simple-of-order-60]]. $\blacksquare$
+source:
+  path: lessons/groups/sylow/10-order-60-and-168.md
+  first: 292
+  last: 303
+cited_uses:
+- atom: grp.actions.coset-action
+  citation: '[[grp.sylow.simple-of-order-60]], [[grp.sylow.eg-a5]], [[grp.actions.coset-action]].'
+- atom: grp.sylow.eg-a5
+  citation: '[[grp.sylow.simple-of-order-60]], [[grp.sylow.eg-a5]], [[grp.actions.coset-action]].'
+- atom: grp.sylow.simple-of-order-60
+  citation: '[[grp.sylow.simple-of-order-60]], [[grp.sylow.eg-a5]], [[grp.actions.coset-action]].'
+legacy_target: grp.sylow.order-60-sylow-numbers
+references:
+- grp.actions.coset-action
+- grp.sylow.eg-a5
+- grp.sylow.simple-of-order-60
+annotations:
+  uses_note:
+  - '[[grp.sylow.simple-of-order-60]], [[grp.sylow.eg-a5]], [[grp.actions.coset-action]].'
+  packaging:
+  - Direct, through an isomorphism.

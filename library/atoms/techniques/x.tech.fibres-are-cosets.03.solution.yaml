@@ -1,0 +1,28 @@
+id: x.tech.fibres-are-cosets.03.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* The condition is on the value of the determinant, a homomorphism onto $\mathbb{F}_7^\times$. If its fibres all have the same size, the fraction is the proportion of values that are squares, and no matrix need be counted.
+
+  **Answer.** One half.
+
+  The determinant is a homomorphism $GL_2(\mathbb{F}_7) \to \mathbb{F}_7^\times$ with kernel $SL_2(\mathbb{F}_7)$, and it is onto, since the diagonal matrix with entries $d$ and $1$ has determinant $d$. By the move its six fibres are cosets of $SL_2(\mathbb{F}_7)$ and have the same size. The squares in $\mathbb{F}_7^\times$ are $1^2 = 6^2 = 1$, $2^2 = 5^2 = 4$ and $3^2 = 4^2 = 2$: three of the six values. So three of the six equal fibres consist of matrices with square determinant, which is half of $GL_2(\mathbb{F}_7)$: $1008$ of its $2016$ elements.
+source:
+  path: lessons/techniques/fibres-are-cosets.md
+  first: 274
+  last: 291
+solves: x.tech.fibres-are-cosets.03
+techniques:
+- atom: tech.fibres-are-cosets
+  citation: '[[tech.fibres-are-cosets]].'
+references:
+- grp.linear.order-of-sl
+- grp.linear.psl-inside-pgl
+- tech.fibres-are-cosets
+annotations:
+  technique_note:
+  - '[[tech.fibres-are-cosets]].'
+  related_uses:
+  - '[[grp.linear.order-of-sl]]; [[grp.linear.psl-inside-pgl]], where the square classes of determinants
+    measure how far $PSL$ is from $PGL$; Exercise 16.'

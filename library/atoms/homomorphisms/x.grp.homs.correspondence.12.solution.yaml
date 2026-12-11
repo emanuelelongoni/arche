@@ -1,0 +1,30 @@
+id: x.grp.homs.correspondence.12.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  By parts 1 and 4 of [[grp.homs.correspondence]], $H \mapsto H/N$ is a bijection from the subgroups of $G$ containing $N$ to the subgroups of $G/N$, and $[G : H] = [G/N : H/N] = n / |H/N|$, using Lagrange's theorem in the finite group $G/N$. So the subgroups $H \supseteq N$ of index $d$ correspond to the subgroups of $G/N$ of order $n/d$. A cyclic group of order $n$ has exactly one subgroup of each order dividing $n$ ([[grp.foundations.subgroups-of-cyclic]]), and $n/d$ divides $n$. So there is exactly one such $H$.
+
+  Every subgroup of the cyclic, hence abelian, group $G/N$ is normal in it. By part 5 of the correspondence theorem, every subgroup of $G$ containing $N$ is normal in $G$; in particular the subgroup $H$ above is.
+
+  Nothing was assumed about $G$ itself: it may be infinite and need not be abelian. For instance $G = S_3$ with $N = A_3$, where the quotient is cyclic of order $2$, or $G = \mathbb{Z}$ with $N = n\mathbb{Z}$.
+source:
+  path: lessons/groups/homomorphisms/07-correspondence.md
+  first: 763
+  last: 780
+solves: x.grp.homs.correspondence.12
+techniques:
+- atom: tech.lift-from-a-quotient
+  citation: '[[tech.lift-from-a-quotient]].'
+references:
+- grp.foundations.subgroups-of-cyclic
+- grp.homs.correspondence
+- grp.order.subgroups-of-cyclic-as-divisors
+- tech.lift-from-a-quotient
+annotations:
+  technique_note:
+  - '[[tech.lift-from-a-quotient]].'
+  related_uses:
+  - With $G = \mathbb{Z}$ this is the fact that the subgroups containing $n\mathbb{Z}$ are the $d\mathbb{Z}$
+    for $d$ dividing $n$ (Case 1 of the opening pair); the subgroups of a cyclic group form the lattice
+    of divisors ([[grp.order.subgroups-of-cyclic-as-divisors]]).

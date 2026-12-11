@@ -1,0 +1,19 @@
+id: grp.series.false-subnormal-defect-at-most-two.witness
+kind: witness
+cluster: series
+status: draft
+body: |-
+  In $D_8$, the sixteen symmetries of a regular octagon, let $r$ be the rotation by an eighth of a turn and $s$ a reflection, so that $s r s = r^{-1}$ and $r^a s r^{-a} = r^{2a} s$. The conjugates of $s$ in $D_8$ are the $r^{2a} s$, which generate $\langle r^2, s \rangle$, of order $8$. Inside $\langle r^2, s \rangle$ the conjugates of $s$ are the $r^{4a} s$, which generate $\langle r^4, s \rangle$, of order $4$. That group is abelian, so the normal closure of $\langle s \rangle$ in it is $\langle s \rangle$. The normal closure series is
+
+  $$D_8 > \langle r^2, s \rangle > \langle r^4, s \rangle > \langle s \rangle ,$$
+
+  so by [[grp.series.normal-closure-series]] the subgroup $\langle s \rangle$ has defect exactly $3$. In the same way $\langle s \rangle$ has defect exactly $k$ in $D_{2^k}$, so the defect of a subnormal subgroup of a finite group is not bounded (Exercise 12).
+
+  *Where the argument fails.* The evidence comes only from groups of order less than $16$, and the one constraint it reflects is $[G:H] \ge 2^d$: each step of the closure series at least halves the order. Nothing else limits the number of steps, so in larger groups the defect can grow with the order, as $D_{2^k}$ shows.
+source:
+  path: lessons/groups/series/01-subnormal-series.md
+  first: 294
+  last: 306
+refutes: grp.series.false-subnormal-defect-at-most-two
+references:
+- grp.series.normal-closure-series

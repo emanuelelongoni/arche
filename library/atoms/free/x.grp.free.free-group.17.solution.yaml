@@ -1,0 +1,29 @@
+id: x.grp.free.free-group.17.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  (a) $g = a^n$ for $n \in \mathbb{Z}$, by statement 3 of [[grp.free.free-group-small-rank]]: the elements commuting with a symbol are its powers.
+
+  (b) None. Let $\sigma_a \colon F(a, b) \to \mathbb{Z}$ be the homomorphism with $a \mapsto 1$, $b \mapsto 0$ (the exponent sum of $a$). From $g a = b g$, applying $\sigma_a$ gives $\sigma_a(g) + 1 = \sigma_a(g)$, which is impossible.
+
+  (c) Only $g = e$. By (a) with $b$ in place of $a$, $g b = b g$ gives $g = b^m$. If $m \ne 0$, the products $b^m a^2$ and $a^2 b^m$ are the reduced words $b^m a a$ and $a a b^m$ (no inverse pair at either junction), which differ in their first letter; so $g a^2 \ne a^2 g$. Hence $m = 0$.
+source:
+  path: lessons/groups/free/04-free-group.md
+  first: 838
+  last: 854
+solves: x.grp.free.free-group.17
+techniques:
+- atom: tech.abelianise
+  citation: '[[tech.abelianise]] in (b), where the equation is pushed into $\mathbb{Z}$.'
+references:
+- grp.free.commuting-elements
+- grp.free.conjugacy-in-free-groups
+- grp.free.free-group-small-rank
+- tech.abelianise
+annotations:
+  technique_note:
+  - '[[tech.abelianise]] in (b), where the equation is pushed into $\mathbb{Z}$.'
+  related_uses:
+  - '[[grp.free.commuting-elements]], which describes all commuting pairs; [[grp.free.conjugacy-in-free-groups]],
+    which decides when $g a g^{-1} = b$ can be solved for other elements than letters.'

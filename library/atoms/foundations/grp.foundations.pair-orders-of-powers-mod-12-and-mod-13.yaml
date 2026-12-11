@@ -1,0 +1,38 @@
+id: grp.foundations.pair-orders-of-powers-mod-12-and-mod-13
+kind: comparison
+cluster: foundations
+status: draft
+body: |-
+  **Pair (the multiples of $1$ modulo $12$ and the powers of $2$ modulo $13$).**
+
+  *First case.* In the residues modulo $12$ under addition, the identity is $0$ and the "power" $g^k$ of an element is the multiple $kg$. The residue $1$ has order $12$, and every residue $k$ is the multiple $k \cdot 1$. The orders were computed in [[grp.foundations.eg-orders-of-residues-mod-12]]: the residue $k$ has order the least $m \ge 1$ with $12 \mid mk$. For instance $8$ has multiples $8, 16 \equiv 4, 24 \equiv 0$, so it has order $3$, and its set of multiples is $\lbrace 0, 8, 4 \rbrace$; the residue $4$ has multiples $4, 8, 12 \equiv 0$, the same set.
+
+  *Second case.* In the units modulo $13$ under multiplication ([[grp.foundations.units-mod-n-form-a-group]]; every residue $1, \dots, 12$ is coprime to the prime $13$), take the powers of $2$. Each is twice the one before, reduced modulo $13$:
+
+  $$2^0, 2^1, \dots, 2^{11} \equiv 1, 2, 4, 8, 3, 6, 12, 11, 9, 5, 10, 7, \qquad 2^{12} \equiv 2 \cdot 7 = 14 \equiv 1 .$$
+
+  The twelve values are different, so $2$ has order $12$, and every unit modulo $13$ is a power of $2$. Orders found directly: $3 = 2^4$ has powers $3, 9, 27 \equiv 1$, so order $3$; $12 = 2^6$ squares to $144 \equiv 1$, so order $2$; $8 = 2^3$ has powers $8, 64 \equiv 12, 96 \equiv 5, 40 \equiv 1$, so order $4$. The powers of $9 = 2^8$ are $9, 81 \equiv 3, 27 \equiv 1$, the same set $\lbrace 1, 3, 9 \rbrace$ as the powers of $3 = 2^4$. The powers of $5 = 2^9$ are $5, 25 \equiv 12, 60 \equiv 8, 40 \equiv 1$, the same set as the powers of $8 = 2^3$.
+
+  | $k$ | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 |
+  |---|---|---|---|---|---|---|---|---|---|---|---|---|
+  | order of the residue $k$ modulo 12 | 1 | 12 | 6 | 4 | 3 | 12 | 2 | 12 | 3 | 4 | 6 | 12 |
+  | $2^k$ modulo 13 | 1 | 2 | 4 | 8 | 3 | 6 | 12 | 11 | 9 | 5 | 10 | 7 |
+  | order of $2^k$ modulo 13 | 1 | 12 | 6 | 4 | 3 | 12 | 2 | 12 | 3 | 4 | 6 | 12 |
+
+  *What do the two cases share? What decides the order of the $k$-th entry, and which entries have the same set of powers?*
+
+  <details>
+  <summary>What they share</summary>
+
+  In each case we start with an element of order $12$ (the residue $1$ or the unit $2$), and the $k$-th entry is its $k$-th power. The order of the $k$-th entry depends only on $k$, and in both rows it is $12 / \gcd(12, k)$: that is [[grp.foundations.order-of-power]]. The set of powers of the $k$-th entry depends only on $\gcd(12, k)$: $k = 4$ and $k = 8$ (both with $\gcd$ $4$) give the same set, as do $k = 3$ and $k = 9$ (both with $\gcd$ $3$). The entries whose powers are everything are those with $k = 1, 5, 7, 11$, coprime to $12$. Nothing about addition or multiplication was used: only that the element has order $12$. The rule sending $k$ to $2^k$ matches the two groups and turns sums into products (they are isomorphic, [[grp.foundations.isomorphic-groups]]), but the theorems below explain the agreement without it.
+
+  </details>
+source:
+  path: lessons/groups/foundations/06-order-of-power.md
+  first: 112
+  last: 137
+references:
+- grp.foundations.eg-orders-of-residues-mod-12
+- grp.foundations.isomorphic-groups
+- grp.foundations.order-of-power
+- grp.foundations.units-mod-n-form-a-group

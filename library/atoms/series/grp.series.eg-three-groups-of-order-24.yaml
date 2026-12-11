@@ -1,0 +1,26 @@
+id: grp.series.eg-three-groups-of-order-24
+kind: example
+cluster: series
+status: draft
+body: |-
+  **Example (three groups of order $24$ with the factors $C_2, C_2, C_2, C_3$).** Add $SL_2(\mathbb{F}_3)$ to the pair. Its normal subgroups are $1$, $Z = \lbrace \pm I \rbrace$, the quaternion subgroup $Q$ of order $8$, and the whole group ([[grp.zoo.sl2-f3-data-sheet]]). They form a chain, so there is one chief series, $SL_2(\mathbb{F}_3) > Q > Z > 1$, with factors of orders $3, 4, 2$; the factor $Q/Z$ has order $4$ and is not cyclic, since the six elements of $Q$ outside $Z$ have square $-I$, so it is $V_4$.
+
+  | | $S_4$ | $C_2 \times A_4$ | $SL_2(\mathbb{F}_3)$ |
+  |---|---|---|---|
+  | orders of the normal subgroups | $1, 4, 12, 24$ | $1, 2, 4, 8, 12, 24$ | $1, 2, 8, 24$ |
+  | chief series, by orders of factors from the top | $2, 3, 4$ | $2, 3, 4$; $\ 3, 2, 4$; $\ 3, 4, 2$ | $3, 4, 2$ |
+  | central chief factors | $1$ | $2$ | $2$ |
+  | order of the socle | $4$ | $8$ | $2$ |
+  | $r(G)$ | $1$ | $2$ | $1$ |
+  | $c(G)$ | $3$ | $24$ | $3$ |
+
+  For $SL_2(\mathbb{F}_3)$: the top factor is central because the quotient by $Q$ is abelian, and $Z$ is the centre; $Q/Z$ is not central, since conjugation by an element of order $3$ permutes the three subgroups of order $4$ of $Q$ cyclically. The only minimal normal subgroup is $Z$, so the socle is $Z$ and the group is indecomposable (part 2 of [[grp.series.indecomposability-criteria]]). The only maximal normal subgroup is $Q$, so $c(SL_2(\mathbb{F}_3)) = c(Q_8) = 3$.
+
+  All three groups have chief length $3$ and chief factors $C_2$, $C_3$, $V_4$. The row of central chief factors separates $S_4$ from the other two but not $C_2 \times A_4$ from $SL_2(\mathbb{F}_3)$; the socle separates all three. In $S_4$ the factor $V_4$ is at the bottom and $C_2$ at the top, in $SL_2(\mathbb{F}_3)$ the factor $V_4$ is in the middle and $C_2$ is at the bottom, and in $C_2 \times A_4$ the factor $C_2$ can be put in any of the three positions.
+source:
+  path: lessons/groups/series/14-mixed-sheet.md
+  first: 335
+  last: 350
+references:
+- grp.series.indecomposability-criteria
+- grp.zoo.sl2-f3-data-sheet

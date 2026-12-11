@@ -1,0 +1,25 @@
+id: grp.extensions.central-coprime-is-direct
+kind: statement
+cluster: extensions
+status: draft
+body: '**Theorem (a central extension of coprime orders is a direct product).** Let $E = (G, \iota, \pi)$
+  be a central extension of $A$ by $Q$ ([[grp.extensions.central-extension]]), with $A$ and $Q$ finite
+  and $\gcd(|A|, |Q|) = 1$. Then $\iota(A)$ has exactly one complement $K$ in $G$; $K$ is normal, $G$
+  is the internal direct product of $\iota(A)$ and $K$, and $E$ is equivalent to the direct-product extension
+  $1 \to A \to A \times Q \to Q \to 1$. In particular $G \cong A \times Q$. The complement is $K = \lbrace
+  g \in G : g^{|Q|} = e \rbrace$.'
+source:
+  path: lessons/groups/extensions/05-derivations-and-schur-zassenhaus.md
+  first: 215
+  last: 217
+references:
+- grp.extensions.central-extension
+relations:
+- relation: uses
+  target: grp.extensions.schur-zassenhaus-abelian-kernel
+  reason: Proof A takes the complement from the Schur–Zassenhaus theorem and shows it is normal because
+    the kernel is central.
+- relation: uses
+  target: grp.extensions.transfer-into-central-subgroup
+  reason: Proof B builds a retraction from the transfer g ↦ g^n into the central kernel, inverting its
+    restriction to the kernel, a ↦ na, by coprimality.

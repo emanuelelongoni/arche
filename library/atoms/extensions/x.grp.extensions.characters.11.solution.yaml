@@ -1,0 +1,30 @@
+id: x.grp.extensions.characters.11.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  (a) **The missing statement.** $P \le C_G(z)$: every element of $P$ commutes with $z$, because $z$ lies in the centre of $P$.
+
+  **The reason for "divides".** Since $P \le C_G(z) \le G$, the index is multiplicative ([[grp.cosets.index-multiplicative]]): $[G : P] = [G : C_G(z)] \cdot [C_G(z) : P]$. So $[G : C_G(z)]$ is a divisor of $[G : P]$. And $[G : P] = |G|/|P| = q^b$ because a Sylow $p$-subgroup has order $p^a$; a divisor of $q^b$ is a power of $q$, possibly $q^0 = 1$.
+
+  (b) In $S_4$, of order $2^3 \cdot 3$, take $P = \langle (1\,2\,3\,4), (1\,3) \rangle$, a Sylow $2$-subgroup of order $8$, and $z = (1\,3) \in P$. The class of $z$ in $S_4$ is the set of six transpositions, and $6$ is not a power of $3$. Here $z$ is not central in $P$: it does not commute with $(1\,2\,3\,4)$. The centre of $P$ is $\lbrace e, (1\,3)(2\,4) \rbrace$, and the class of $(1\,3)(2\,4)$ has $3$ elements, a power of $3$ as (a) says.
+source:
+  path: lessons/groups/extensions/11-characters.md
+  first: 1027
+  last: 1050
+solves: x.grp.extensions.characters.11
+techniques: []
+references:
+- grp.cosets.index-multiplicative
+- grp.pgroups.centre-nontrivial
+- grp.solvable.burnside-paqb.proof-prime-power-class
+- x.grp.solvable.orders-and-symmetric-groups.18
+annotations:
+  technique_note:
+  - None from the registry. The solution reads off the definition of the centraliser and applies the multiplicativity
+    of the index.
+  related_uses:
+  - Step 4 of the conditional proof [[grp.solvable.burnside-paqb.proof-prime-power-class]] is this argument;
+    [[x.grp.solvable.orders-and-symmetric-groups.18]] is the same step with the two primes exchanged;
+    in the proof of [[grp.pgroups.centre-nontrivial]] the classes are likewise sorted by whether their
+    size is $1$ or divisible by $p$.

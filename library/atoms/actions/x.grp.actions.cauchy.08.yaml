@@ -1,0 +1,23 @@
+id: x.grp.actions.cauchy.08
+kind: problem
+cluster: actions
+status: draft
+body: |-
+  The following argument claims to prove Cauchy's theorem for a finite abelian group $G$ by strong induction on $|G|$. Exactly one step does not follow from the steps before it, the induction hypothesis and the results this lesson uses. Which, and why? Give an example in which the step fails.
+
+  > Take $x \in G$ with $x \ne e$.
+  > (1) If $p$ divides $|x|$, then $x^{|x|/p}$ has order $p$.
+  > (2) Otherwise let $N = \langle x \rangle$; it is normal, since $G$ is abelian.
+  > (3) $p$ divides $|G/N| = |G|/|x|$, because $p$ divides $|G|$ and not $|x|$.
+  > (4) $G/N$ is abelian, since $G$ is, and $|G/N| < |G|$; so by the induction hypothesis $G/N$ has an element $yN$ of order $p$.
+  > (5) Then $(yN)^p = N$, so $y^p = e$.
+  > (6) $y \ne e$, since $yN \ne N$; so $y$ has order $p$.
+source:
+  path: lessons/groups/actions/09-cauchy.md
+  first: 650
+  last: 677
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

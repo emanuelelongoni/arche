@@ -1,0 +1,46 @@
+id: x.grp.pgroups.extraspecial.06.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  (a) **True.** Part 1 of [[grp.pgroups.non-abelian-order-p-cubed-shape]].
+
+  (b) **True.** If $G$ were abelian, then $G = Z(G)$ would have order $p$, and a group of order $p$ has $\Phi = \lbrace e \rbrace$ (its only maximal subgroup is trivial), not of order $p$. So $G' \ne \lbrace e \rbrace$. Since $G/\Phi(G)$ is abelian, $G' \le \Phi(G) = Z(G)$, which has order $p$; so $G' = Z(G)$.
+
+  (c) **False.** $C_2 \times D_4$: $G' = \Phi(G)$ has order $2$ and the centre has order $4$ ([[grp.pgroups.false-derived-of-order-p-extraspecial]]).
+
+  (d) **False.** In $D_4 \circ D_4$ let $S = \langle r_1, s_1, r_2 \rangle$. It is not abelian, and $r_2$ commutes with $r_1$, $s_1$ and itself, so $r_2 \in Z(S)$; also $z \in Z(S)$ and $r_2$ has order $4$, so $|Z(S)| \ge 4$. (In fact $S = \langle r_2 \rangle \langle r_1, s_1 \rangle \cong C_4 \circ D_4$, of order $16$.) What is true: a non-abelian subgroup $S$ has $S' = Z$ and $\Phi(S) = Z$, and $S$ is extraspecial exactly when the form $f$ restricted to $SZ/Z$ is non-degenerate.
+
+  (e) **False.** By part 3 of [[grp.pgroups.extraspecial-classes]] with $n = 2$, an abelian subgroup has order at most $p^3$.
+
+  (f) **True.** By [[grp.pgroups.extraspecial-classification]] there are two groups of each order $p^{1+2n}$, and the numbers of solutions differ: $p^{1+2n}$ and $p^{2n}$ for odd $p$, $4^n + 2^n$ and $4^n - 2^n$ for $p = 2$.
+source:
+  path: lessons/groups/pgroups/13-extraspecial.md
+  first: 748
+  last: 783
+solves: x.grp.pgroups.extraspecial.06
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.search-the-small-groups-first]] for the witnesses; [[tech.distinguish-by-an-invariant]]
+    in (f), used in the direction that needs the classification: an invariant that separates all the groups
+    of a complete list identifies a group.'
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]] for the witnesses; [[tech.distinguish-by-an-invariant]]
+    in (f), used in the direction that needs the classification: an invariant that separates all the groups
+    of a complete list identifies a group.'
+references:
+- grp.pgroups.extraspecial-classes
+- grp.pgroups.extraspecial-classification
+- grp.pgroups.false-centre-of-order-p
+- grp.pgroups.false-derived-of-order-p-extraspecial
+- grp.pgroups.non-abelian-order-p-cubed-shape
+- grp.pgroups.order-p-cubed.proof-distinct-by-exponent-and-commutativity
+- tech.distinguish-by-an-invariant
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]] for the witnesses; [[tech.distinguish-by-an-invariant]] in
+    (f), used in the direction that needs the classification: an invariant that separates all the groups
+    of a complete list identifies a group.'
+  related_uses:
+  - '[[grp.pgroups.order-p-cubed.proof-distinct-by-exponent-and-commutativity]]; [[grp.pgroups.false-centre-of-order-p]].'

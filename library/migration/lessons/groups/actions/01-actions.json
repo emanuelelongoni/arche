@@ -1,0 +1,195 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.actions.actions",
+    "title": "Group actions: the two definitions, kernels and fixed points",
+    "cluster": "grp.actions",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.foundations.group",
+        "reason": "The proof that the two forms of an action agree inverts the map by which g acts, using the inverse of g and the identity of the group."
+      },
+      {
+        "id": "grp.homs.homomorphism",
+        "reason": "The second form of an action is a homomorphism to a symmetric group. The proof that the two forms agree uses that a homomorphism sends e to the identity, and faithfulness is defined as injectivity, which holds exactly when the kernel is trivial."
+      },
+      {
+        "id": "grp.homs.kernel-normal",
+        "reason": "Proof A that the kernel of an action is normal reads it as the kernel of the permutation representation. Proof B does not use it."
+      },
+      {
+        "id": "grp.cosets.normal-subgroup",
+        "reason": "Proof B that the kernel is normal checks that it contains each of its conjugates."
+      },
+      {
+        "id": "grp.cosets.quotient-group",
+        "reason": "The theorem on the quotient acting faithfully is stated for the group G/K, and Proof B uses the rule (gK)(hK) = ghK."
+      },
+      {
+        "id": "grp.homs.first-isomorphism",
+        "reason": "Proof A of the theorem on the quotient acting faithfully is the first isomorphism theorem applied to the permutation representation. The solution of Exercise 9 uses it again."
+      },
+      {
+        "id": "grp.cosets.lagrange",
+        "reason": "The divisibility by n! in the theorem on the quotient comes from Lagrange's theorem in a symmetric group of order n!. The minimality argument after the false statement about the kernel and a stabiliser uses it to list the possible orders of subgroups of a group of order at most 4 and the possible orders of elements of a group of order 4. The solution of Exercise 6 uses it to list the possible orders of subgroups of S4."
+      },
+      {
+        "id": "grp.foundations.order-of-element",
+        "reason": "The solution of Exercise 1(b) uses that c^m = c^m' exactly when the order n of c divides m - m'. The minimality argument after the false statement about the kernel and a stabiliser uses that a group of order 4 with an element of order 4 is cyclic, and that an element of order 2 is its own inverse."
+      },
+      {
+        "id": "grp.permutations.order-from-cycle-type",
+        "reason": "The solutions of Exercises 2, 5(c), 8 and 14 find the orders of permutations as the least common multiples of their cycle lengths."
+      },
+      {
+        "id": "grp.cosets.centre",
+        "reason": "The solution of Exercise 3(c) identifies the kernel of the action by conjugation as the centre."
+      },
+      {
+        "id": "grp.zoo.v4",
+        "reason": "Exercise 8 asks for the least degree of a faithful action of the Klein four-group, and its solution writes the group as permutations of four points. The minimality argument after the false statement about the kernel and a stabiliser names the group of order 4 it reaches."
+      },
+      {
+        "id": "grp.zoo.q8",
+        "reason": "Exercise 8 asks for the least degree of a faithful action of the quaternion group, and its solution uses its elements and their squares."
+      },
+      {
+        "id": "grp.zoo.dn",
+        "reason": "The example of the dihedral group acting on the vertices of a polygon uses its elements written as rotations and reflections."
+      }
+    ],
+    "techniques": [
+      "tech.show-normal-as-a-kernel",
+      "tech.measure-the-failure-with-a-subgroup",
+      "tech.check-well-definedness",
+      "tech.act-on-lines",
+      "tech.pin-down-a-map-by-generator-images",
+      "tech.list-the-possible-kernels",
+      "tech.compare-the-order-with-n-factorial",
+      "tech.average-over-the-group",
+      "tech.act-on-itself-by-translation",
+      "tech.identify-a-quotient-by-a-surjection",
+      "tech.identify-by-a-faithful-action-and-order",
+      "tech.tabulate-and-guess",
+      "tech.transport-structure-along-an-isomorphism"
+    ],
+    "connections": [
+      {
+        "from": "grp.actions.kernel-is-intersection-of-stabilisers",
+        "rel": "uses",
+        "to": "grp.homs.kernel-normal",
+        "reason": "Proof A gets the normality of the kernel of an action from its being the kernel of the permutation representation."
+      },
+      {
+        "from": "grp.actions.quotient-acts-faithfully",
+        "rel": "uses",
+        "to": "grp.homs.first-isomorphism",
+        "reason": "Proof A applies the first isomorphism theorem to the permutation representation G -> Sym(X), whose kernel is the kernel of the action."
+      },
+      {
+        "from": "grp.permutations.cayley",
+        "rel": "specialises",
+        "to": "grp.actions.quotient-acts-faithfully",
+        "reason": "Cayley's theorem is the faithful case of the theorem for the action of a group on itself by left translation, whose kernel is trivial (Exercise 3)."
+      },
+      {
+        "from": "grp.actions.n-factorial",
+        "rel": "specialises",
+        "to": "grp.actions.quotient-acts-faithfully",
+        "reason": "The n! theorem is the theorem applied to the action of G on the n left cosets of a subgroup H, whose kernel is the core of H."
+      },
+      {
+        "from": "grp.actions.orbit-counting",
+        "rel": "uses",
+        "to": "grp.actions.fixed-points",
+        "reason": "The number of orbits is the average over the group of the sizes of the sets Fix(g) defined here."
+      },
+      {
+        "from": "grp.actions.kernel-is-intersection-of-stabilisers",
+        "rel": "contrasts-with",
+        "to": "grp.actions.stabilisers-conjugate",
+        "reason": "A single stabiliser is carried to another by conjugation and need not be normal; the intersection of all of them is carried to itself, and that is why the kernel is normal (Proof B)."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/actions.py"
+      ],
+      "attack": {
+        "date": "2026-12-05",
+        "objections": 18,
+        "open": 0,
+        "note": "three rounds, each by a fresh attacker. Round 1, on every unit: 2 gaps, 3 unclear, 6 nits (first recorded as 2 unclear, 7 nits; the total of 11 was right and the split was corrected in round 3), all accepted and answered. Round 2, on the nine units changed in round 1: 1 gap, 2 nits, all accepted and fixed. Round 3, on the two units changed in round 2 (grp.actions.false-kernel-is-some-stabiliser, x.grp.actions.actions.08), the front-matter reason for grp.zoo.v4 and the Check record: 2 errors in the Check record's bookkeeping, 2 nits, all accepted and fixed. The text changed in round 3 is not yet re-examined: the name of the witness in grp.actions.false-kernel-is-some-stabiliser, the front-matter reasons for grp.foundations.order-of-element and grp.cosets.lagrange, and the Check record"
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 63,
+      "last": 69,
+      "text": "# Group actions: the two definitions, kernels and fixed points\n\nThroughout, $G$ is a group with identity $e$ and $X$ is a set. Permutations compose right to left, $(\\sigma\\tau)(i) = \\sigma(\\tau(i))$, and $D_n$ is the dihedral group of order $2n$, with $r$ a rotation of order $n$ and $s$ a reflection ([[grp.zoo.dn]]).\n\n## Two cases first"
+    },
+    {
+      "first": 101,
+      "last": 102,
+      "text": "## Statements"
+    },
+    {
+      "first": 161,
+      "last": 162,
+      "text": "## Proofs"
+    },
+    {
+      "first": 249,
+      "last": 250,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 323,
+      "last": 324,
+      "text": "## Exercises"
+    },
+    {
+      "first": 692,
+      "last": 778,
+      "text": "## Techniques in this lesson\n\n**[[tech.show-normal-as-a-kernel]]: prove a subgroup normal by exhibiting a homomorphism of which it is the kernel.** Used here in Proof A that the kernel of an action is normal, and in line F of Exercise 11. Where else: the alternating group as the kernel of the sign ([[grp.permutations.alternating-group]]); the core of a subgroup as the kernel of the action on its cosets ([[grp.cosets.core]], [[grp.actions.coset-action]]).\n\n**[[tech.measure-the-failure-with-a-subgroup]]: define the object that records how badly a property fails.** The kernel records how far an action is from faithful, and the theorem [[grp.actions.quotient-acts-faithfully]], with Proof B, shows that the kernel is all of the failure: dividing by it leaves a faithful action. Where else: the centre for commutativity ([[grp.cosets.centre]]), whose role in Exercise 3(c) is exactly this; the core for normality ([[grp.cosets.core]]).\n\n**[[tech.check-well-definedness]]: when an operation is defined through a representative, show that two representatives give the same result.** Used in Proof B of [[grp.actions.quotient-acts-faithfully]], where a coset acts through any of its elements, and in Exercise 1(b), where $c^m$ has many exponents. Where else: [[grp.cosets.quotient-group]]; [[grp.actions.coset-action]]; [[grp.homs.first-isomorphism]].\n\n**[[tech.act-on-lines]]: let a linear group act on the lines through the origin; the kernel is the scalar matrices.** Used in [[grp.actions.eg-general-linear-on-vectors]]. Where else: [[grp.linear.projective-groups]]; [[grp.linear.exceptional-isomorphisms]].\n\n**[[tech.pin-down-a-map-by-generator-images]]: a homomorphism is fixed by the images of generators, whose orders are constrained.** Used in Exercises 1 and 2, where an action of a cyclic group is one permutation of suitable order. Where else: [[grp.homs.aut-of-cyclic]]; [[grp.free.von-dyck]].\n\n**[[tech.list-the-possible-kernels]]: the kernel is a normal subgroup, so a homomorphism out of a simple group is injective or trivial.** Used in Exercise 5(b), for a group of prime order, and in Exercise 11, for any simple group. Where else: [[grp.homs.simple-group]]; [[grp.sylow.simple-of-order-60]].\n\n**[[tech.compare-the-order-with-n-factorial]]: a non-trivial action on $n$ points of a group whose order does not divide $n!$ has a kernel other than $\\lbrace e \\rbrace$.** Used in Exercise 5(b), and in Exercise 8, where it rules out a faithful action of $V_4$ or $D_4$ on fewer than $4$ points. Where else: [[grp.actions.n-factorial]]; [[grp.actions.smallest-prime-index]]; [[grp.sylow.no-simple-below-60]].\n\n**[[tech.average-over-the-group]]: sum over all elements of a finite group to make something invariant; shifting the index shows the invariance.** Used in Exercise 6, to build a polynomial fixed by the symmetries of a square. Where else: [[grp.extensions.maschke]].\n\n**[[tech.act-on-itself-by-translation]]: let the group act on its own elements by left multiplication.** Used in Exercise 8, to give $Q_8$ a faithful action on $8$ points, and met in Exercise 3(a), where the action is given. Where else: [[grp.permutations.cayley]]; [[grp.cosets.lagrange]].\n\n**[[tech.identify-a-quotient-by-a-surjection]]: to identify $G/N$, build a surjective homomorphism out of $G$ with kernel $N$.** Used in Exercise 9 for $S_4 / V \\cong S_3$. Where else: [[grp.homs.first-isomorphism]]; [[grp.zoo.s4]].\n\n**[[tech.identify-by-a-faithful-action-and-order]]: embed the group in $S_n$ by a faithful action and compare orders.** Used in Exercise 9 (a group of order $6$ acting faithfully on $3$ points is all of their permutations) and in [[grp.actions.eg-dihedral-on-vertices]] for $D_3 = S_3$. Where else: [[grp.zoo.s4]]; [[grp.sylow.simple-of-order-60]].\n\n**[[tech.tabulate-and-guess]]: compute a run of small cases, look for a pattern, state it.** Used in Exercise 14. Where else: [[grp.actions.class-equation]]; [[grp.classification.order-up-to-15]].\n\n**[[tech.transport-structure-along-an-isomorphism]]: carry a fact across conjugation instead of proving it again.** Used in Exercise 15(c) and (d): the fixed points of a conjugate are the translates of the fixed points. Where else: [[grp.actions.stabilisers-conjugate]]; [[grp.permutations.conjugacy-is-cycle-type]].\n\nExercises 3, 4, 7, 10, 12 and 13 use none of these techniques. Each says so in its solution, with what it does in their place.\n\n## Connections\n\n- **What the lesson uses.** The definition of a group, of a homomorphism and its kernel ([[grp.homs.homomorphism]], [[grp.homs.kernel-normal]]), of a quotient group ([[grp.cosets.quotient-group]]), the first isomorphism theorem ([[grp.homs.first-isomorphism]]) for Proof A of the main theorem, and Lagrange's theorem ([[grp.cosets.lagrange]]) for the divisibility by $n!$. Proof B of normality and Proof B of the main theorem replace the theory of homomorphisms by direct computation with the two laws. The exercises also use the order of an element ([[grp.foundations.order-of-element]]), the order of a permutation read from its cycle type ([[grp.permutations.order-from-cycle-type]]), the centre ([[grp.cosets.centre]]), and the groups $V_4$ and $Q_8$ ([[grp.zoo.v4]], [[grp.zoo.q8]]).\n- **What uses it.** Everything in the cluster is stated for an action. The kernel and the faithful quotient are used in the n! theorem ([[grp.actions.n-factorial]]), which is the main theorem for the action on the cosets of a subgroup, whose kernel is the core ([[grp.cosets.core]], [[grp.actions.coset-action]]). The sets $\\mathrm{Fix}(g)$ are counted in [[grp.actions.orbit-counting]] and, for $p$-groups, in [[grp.actions.fixed-point-congruence]].\n- **What it specialises to.** Cayley's theorem ([[grp.permutations.cayley]]) is the faithful case of the main theorem for left translation (Exercise 3(a)). The embedding of $G/Z(G)$ in a symmetric group comes from conjugation (Exercise 3(c)).\n- **What it is the same idea as.** The permutation representation of an action of $G$ on a vector space by linear maps is a linear representation; the two forms of an action correspond to the two forms of a module. No connection of this kind is developed in the library yet.\n- **What it is easily confused with.** Faithful (some point moved by each $g \\ne e$) with free (every point moved by each $g \\ne e$); the kernel (the intersection of all stabilisers, always normal) with one stabiliser (often not normal, [[grp.actions.stabilisers-conjugate]]); a left action with a right action, as in $g \\cdot x = xg$; the fixed points of one element with the fixed points of the whole group. Each has a false statement or an exercise above.\n\n## Check record\n\n**Attack, round 1.** On 4 December 2026 one attacker, given only this file, re-derived every proof and every solution by hand and recomputed by its own script the counts of Exercises 2, 6, 9 and 14. The attacker ran on the same model as the writer, because the stronger model meant for attacks was unavailable, so this round is weaker evidence than an attack by a different model. It examined every unit, found no mathematical error in any statement, proof, witness or answer, and raised 11 objections: 2 gaps, 3 unclear, 6 nits. All 11 were accepted. (This split was first recorded as 2 unclear and 7 nits, which disagreed with the labels in the list below; round 3 found the mismatch and the split was corrected. The total of 11 was right.) None is open and no unit is disputed.\n\n**The objections, and what was done about each.**\n\n1. [[x.grp.actions.actions.06]], gap. The exercise lets the reader choose the polynomial, but the solution found the permutations fixing its own $f$ only, so a marker could not tell whether another valid polynomial gives another answer. Fixed: a paragraph now proves that every valid polynomial has the same stabiliser, by Lagrange's theorem (a subgroup of $S_4$ containing the group of order $8$ is that group or $S_4$). The script asserts that every subgroup of $S_4$ containing it is it or $S_4$.\n2. [[x.grp.actions.actions.04]], unclear. \"Where else\" said the failure in (a) is possible because the maps form only a monoid; in the witness they form a one-element group, and the real point is that the identity acts as an idempotent map that need not be $\\mathrm{id}_X$. The comparison with the monoid false statement was also off. Fixed: \"Where else\" now says that the second law forces $\\rho_e \\rho_e = \\rho_e$, that only $\\mathrm{id}_X$ has this property in $\\mathrm{Sym}(X)$ but not among all maps, and that part (b) is the injective case; and it states how the case differs from [[grp.actions.false-monoid-acts-by-permutations]].\n3. [[x.grp.actions.actions.14]], unclear. \"Where else\" could be read as saying that the order of any product of commuting elements is the least common multiple of their orders, which fails for $g$ and $g^{-1}$. Fixed: the sentence now gives the condition recorded for [[tech.compute-order-as-lcm]] (the cyclic subgroups meet only in $e$, as for disjoint cycles or coprime orders) and the example $g, g^{-1}$.\n4. [[grp.actions.false-kernel-is-some-stabiliser]], gap. The minimality paragraph went from \"the stabilisers are not nested\" to \"two different stabilisers of order $2$\" without the case analysis, and it cited two later units, [[grp.actions.orbit-stabiliser]] and [[grp.actions.stabilisers-conjugate]], that are not assumed. Fixed: the paragraph now proves that the kernel is a stabiliser exactly when one stabiliser lies inside all the others, excludes $\\lbrace e \\rbrace$ and the case of a single subgroup of order $2$ explicitly, and shows by a direct computation in the abelian group that $g \\cdot x$ has the same stabiliser as $x$, so that neither later unit is needed. The script now also checks that $C_4$ has one subgroup of order $2$ and, by exhaustion, every action of $C_4$ on at most $5$ points.\n5. [[grp.actions.false-kernel-is-some-stabiliser]], unclear. \"This group needs four points\" could be read as saying that every witness needs four points. Fixed: a parenthesis gives $S_3$ on three points as a witness with fewer points; the script asserts its stabilisers and kernel.\n6. [[x.grp.actions.actions.11]], nit. The statement did not name the set that lines F and G call $X$. Fixed: \"a set $X$ with $n$ elements\".\n7. [[x.grp.actions.actions.08]], nit. The solution compares $|G|$ with $3!$, the move of [[tech.compare-the-order-with-n-factorial]], but did not tag it. Fixed: the tag is added, and the section \"Techniques in this lesson\" lists Exercise 8 under that technique. While there, the step was completed: $4$ and $8$ do not divide $1!$ or $2!$ either, as these divide $3!$.\n8. [[x.grp.actions.actions.01]], nit. The solution checks well-definedness in (b), and \"Techniques in this lesson\" says so, but the exercise did not tag [[tech.check-well-definedness]]. Fixed: the tag is added.\n9. [[grp.actions.quotient-acts-faithfully.proof-let-the-quotient-act]], nit. The proof cites [[grp.actions.permutation-representation]] but its *Uses* line left it out. Fixed: added.\n10. [[grp.actions.eg-dihedral-on-vertices]], nit. \"$X^G$ is empty\" used symbols the example never introduced. Fixed: \"no vertex is fixed by all of $D_n$\".\n11. Front matter `assumes`, nit. Solutions used the order of an element, the order of a permutation from its cycle type, the centre and the group $Q_8$ without assuming them. Fixed: `assumes` is read as covering the exercises as well, and now lists [[grp.foundations.order-of-element]], [[grp.permutations.order-from-cycle-type]], [[grp.cosets.centre]], [[grp.zoo.q8]] and also [[grp.zoo.v4]], each with the exercise that uses it; the reason for [[grp.cosets.lagrange]] now names its new uses. The section \"Connections\" says the same.\n\n**Changed after the attack.** The text of nine units changed: [[grp.actions.false-kernel-is-some-stabiliser]], [[grp.actions.eg-dihedral-on-vertices]], [[grp.actions.quotient-acts-faithfully.proof-let-the-quotient-act]] and Exercises 1, 4, 6, 8, 11 and 14; so did the front matter and the sections \"Techniques in this lesson\" and \"Connections\". Every unit is now marked `attacked`. Round 2 re-examined these nine units.\n\n**Attack, round 2.** On 4 December 2026 a second fresh attacker, given only this file, re-examined the nine units changed in round 1, re-derived every proof and solution in them by hand, and recomputed by its own script the table of Exercise 14, the dihedral counts, the stabilisers and kernel of $S_3$ on three points, and the order of the element in Exercise 11. It found all 11 fixes of round 1 present and correct, and raised 3 objections: 1 gap, 2 nits. All 3 were accepted. None is open and no unit is disputed.\n\n1. [[grp.actions.false-kernel-is-some-stabiliser]], gap. The minimality paragraph concluded from \"not cyclic\" that a group of order $4$ is the Klein four-group, which uses an unproved classification, and the next step used that this group is abelian. Fixed: the paragraph now proves what it needs directly: by Lagrange's theorem every element other than $e$ has order $2$, so every element is its own inverse and $gh = (gh)^{-1} = h^{-1} g^{-1} = hg$; the name Klein four-group is kept as a parenthesis citing [[grp.zoo.v4]], whose reason in `assumes` now mentions this use. The script asserts these facts for the witness.\n2. [[grp.actions.false-kernel-is-some-stabiliser]], nit. \"A group of order $1$, $2$ or $3$ has only two subgroups\" is wrong for order $1$. Fixed: \"has no subgroups other than itself and $\\lbrace e \\rbrace$\".\n3. [[x.grp.actions.actions.08]], nit. The definition allows the empty set, so $n = 0$ had to be excluded too, and the step for $C_6$ spoke of $S_4$ only. Fixed: the step for $V_4$ and $D_4$ now names $0!$, and the step for $C_6$ says that the orders of elements of $S_n$ for $n \\le 4$ are among $1, 2, 3, 4$. The script now asserts both for every $n$ from $0$ to $4$.\n\n**Changed after round 2.** The text of two units changed: [[grp.actions.false-kernel-is-some-stabiliser]] and [[x.grp.actions.actions.08]]; so did the reason for [[grp.zoo.v4]] in the front matter. Round 3 re-examined them.\n\n**Attack, round 3.** On 5 December 2026 a third fresh attacker examined the two units changed in round 2, the reason for [[grp.zoo.v4]] in the front matter, and this Check record. It re-derived the witness, the minimality argument step by step and the solution of Exercise 8 by hand, and recomputed by its own search: the stabilisers and kernel of the witness and of $S_3$ on three points; that no action of $C_1$, $C_2$, $C_3$ or $C_4$ on at most $5$ points, and none of $V_4$ on at most $3$ points, is a witness, while $V_4$ has a witness on $4$ points; the smallest faithful degrees $5$, $4$, $4$ for $C_6$, $V_4$, $D_4$ (over $S_0$ to $S_5$); and that no subgroup of $S_1$ to $S_7$ is isomorphic to $Q_8$, while $S_8$ has one. It found the mathematics of all three changed items correct, and raised 4 objections: 2 errors, both in the bookkeeping of this Check record, and 2 nits. All 4 were accepted. None is open and no unit is disputed.\n\n1. Check record, round 1, and the note in the front matter, error. Both gave the split of the 11 round-1 objections as 2 gaps, 2 unclear, 7 nits, but the list labels objections 2, 3 and 5 unclear and 6 to 11 nits: 2 gaps, 3 unclear, 6 nits. Recounted and confirmed. Fixed in both places, with a remark that the split was corrected; the total of 11, and so the total of 14 after round 2, was right.\n2. Check record, the paragraph \"Changed after the attack\", error. It still said that the changed text had not been re-examined and that a second attack would follow, although round 2 had re-examined exactly those nine units. Fixed: the paragraph now says that round 2 re-examined them, and the paragraph \"Changed after round 2\" says the same of round 3.\n3. [[grp.actions.false-kernel-is-some-stabiliser]], nit. The witness was called $V$, the name Exercise 9 gives to a different subgroup of $S_4$, the one made of $e$ and the three products of two disjoint transpositions; a reader following the link from line H of Exercise 11 meets two subgroups under one name. Fixed: the witness is now $W$, and the text says that it is a different subgroup from the $V$ of Exercise 9. No concrete claim changed.\n4. Front matter `assumes`, nit. The minimality argument now uses orders of elements (by Lagrange's theorem each divides $4$; an element of order $4$ would make the group cyclic; an element of order $2$ is its own inverse), but the reason for [[grp.foundations.order-of-element]] named only Exercise 1(b), and the reason for [[grp.cosets.lagrange]] spoke only of orders of subgroups. Fixed: both reasons now name these uses.\n\n**Changed after round 3.** The text of one unit changed: [[grp.actions.false-kernel-is-some-stabiliser]], where the witness is renamed $W$ and set apart from the $V$ of Exercise 9. So did the reasons for [[grp.foundations.order-of-element]] and [[grp.cosets.lagrange]] in the front matter, the note on the attack in the front matter, and this Check record. [[x.grp.actions.actions.08]] did not change in round 3. None of the text changed in round 3 has been re-examined by an attacker.\n\n**Script.** `checks/actions.py` asserts the concrete claims of the units marked `script`:\n\n- the pair: the eight symmetries of the square as permutations, which keep and which swap the diagonals, that the effect on the diagonals is a homomorphism; for the turnings of the plane, the identity $R_t R_u = R_{t+u}$ (symbolically) and that $R_t$ is the identity at multiples of $2\\pi$ and not at a few other values;\n- the dihedral example, for $3 \\le n \\le 9$: that $D_n$ gives $2n$ distinct permutations of the vertices, the fixed vertices of rotations and reflections in the odd and even cases, that no vertex is fixed by the whole group, and that $D_3$ is all of $S_3$;\n- the example of permuting variables: the worked instance, the second law for every pair of elements of $S_4$ on a test polynomial, and that the rule with $\\sigma^{-1}$ fails it;\n- the witnesses of the five false statements (for the monoid, that it is closed under composition, satisfies both laws and contains a map that is not a bijection), and for the kernel and the stabilisers, the witness $S_3$ on three points, that $C_4$ has one subgroup of order $2$, and the minimality claims by exhaustion: every action of $C_2$, $C_3$ and $C_4$ on at most $5$ points, and of $V_4$ on at most $3$ points, has its kernel among the stabilisers;\n- the answers to Exercises 2, 4, 5 (the arithmetic of (b) and the element orders of $S_4$ in (c)), 6 (including that every subgroup of $S_4$ containing the symmetries of the square is that group or $S_4$), 7, 8 (including a search of $S_7$ showing that it has no subgroup isomorphic to $Q_8$), 9, 10, 14 (the formula for $\\mu(n)$ against a search, for $2 \\le n \\le 40$) and 15 (exhaustively for the symmetric groups on at most four points).\n\nIt also checks instances only, which do not earn the mark `script`: Exercise 1 for $C_4$ acting on three points, and Exercise 13(b) for $S_4$ acting on its subsets of each size.\n\nThe units marked `attacked` alone (the statements, the proofs, the example of matrices, and Exercises 1, 3, 11, 12 and 13) contain general arguments and no concrete claim that a script could assert, apart from the instances just listed."
+    }
+  ],
+  "units": [
+    "grp.actions.pair-diagonals-and-turning-the-plane",
+    "grp.actions.action",
+    "grp.actions.two-forms-agree",
+    "grp.actions.permutation-representation",
+    "grp.actions.fixed-points",
+    "grp.actions.kernel-is-intersection-of-stabilisers",
+    "grp.actions.quotient-acts-faithfully",
+    "grp.actions.two-forms-agree.proof-inverse-element-gives-inverse-map",
+    "grp.actions.kernel-is-intersection-of-stabilisers.proof-unwind-the-definitions",
+    "grp.actions.kernel-is-intersection-of-stabilisers.proof-conjugate-directly",
+    "grp.actions.quotient-acts-faithfully.proof-first-isomorphism",
+    "grp.actions.quotient-acts-faithfully.proof-let-the-quotient-act",
+    "grp.actions.eg-dihedral-on-vertices",
+    "grp.actions.eg-general-linear-on-vectors",
+    "grp.actions.eg-permuting-variables",
+    "grp.actions.false-right-multiplication-is-a-left-action",
+    "grp.actions.false-faithful-moves-every-point",
+    "grp.actions.false-kernel-is-some-stabiliser",
+    "grp.actions.false-fix-of-product",
+    "grp.actions.false-monoid-acts-by-permutations",
+    "x.grp.actions.actions.01",
+    "x.grp.actions.actions.02",
+    "x.grp.actions.actions.03",
+    "x.grp.actions.actions.04",
+    "x.grp.actions.actions.05",
+    "x.grp.actions.actions.06",
+    "x.grp.actions.actions.07",
+    "x.grp.actions.actions.08",
+    "x.grp.actions.actions.09",
+    "x.grp.actions.actions.10",
+    "x.grp.actions.actions.11",
+    "x.grp.actions.actions.12",
+    "x.grp.actions.actions.13",
+    "x.grp.actions.actions.14",
+    "x.grp.actions.actions.15"
+  ]
+}

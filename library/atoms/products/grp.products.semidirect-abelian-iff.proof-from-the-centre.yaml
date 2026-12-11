@@ -1,0 +1,27 @@
+id: grp.products.semidirect-abelian-iff.proof-from-the-centre
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof B: every element is central.**
+
+  *Idea.* A group is abelian when its centre is everything; read off what the three conditions of the theorem on the centre say when they hold for every pair $(n, h)$.
+
+  $G$ is abelian exactly when every $(n, h)$ is central. By [[grp.products.semidirect-centre]] that means: for all $n \in N$ and $h \in H$, (1) $h \in Z(H)$, (2) $\varphi_k(n) = n$ for every $k$, and (3) $\varphi_h$ is conjugation by $n^{-1}$.
+
+  If these hold for all pairs, then (1) says $H$ is abelian, (2) says the action is trivial, and then (3) says that conjugation by every $n^{-1}$ is $\varphi_h = \mathrm{id}_N$, so $N$ is abelian. Conversely, if $H$ and $N$ are abelian and the action is trivial, (1) and (2) hold for every pair, and (3) holds because $\varphi_h = \mathrm{id}_N$ and conjugation by any element of an abelian group is the identity. $\blacksquare$
+source:
+  path: lessons/groups/products/07-semidirect-product.md
+  first: 434
+  last: 447
+cited_uses:
+- atom: grp.products.semidirect-centre
+  citation: '[[grp.products.semidirect-centre]].'
+legacy_target: grp.products.semidirect-abelian-iff
+references:
+- grp.products.semidirect-centre
+annotations:
+  uses_note:
+  - '[[grp.products.semidirect-centre]].'
+  packaging:
+  - Direct, both directions.

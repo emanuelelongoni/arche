@@ -1,0 +1,36 @@
+id: x.grp.series.jordan-holder.05.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Answer.** (a) $C_6$ and $S_3$. (b) $C_4$ and $V_4$. (c) For instance $S_5$ and $C_2 \times A_5$.
+
+  (a) A group with these factors has order $2 \cdot 3 = 6$ ([[grp.series.order-from-factors]]). The groups of order $6$ are $C_6$ and $S_3$ ([[grp.classification.order-up-to-7]]), and both have the factors $C_2, C_3$: $C_6 > U_3 > 1$ and $S_3 > A_3 > 1$.
+
+  (b) In the same way: order $4$, so $C_4$ or $V_4$, and both have $C_2, C_2$.
+
+  (c) $S_5 > A_5 > 1$ and $C_2 \times A_5 > 1 \times A_5 > 1$ are composition series with factors $C_2, A_5$ ([[grp.series.eg-composition-factors-of-standard-groups]]). $C_2 \times A_5$ has the central element $(t, e)$, $t$ the generator of $C_2$; $S_5$ has trivial centre, since for each $\sigma \ne e$ some transposition does not commute with it: take $i$ with $\sigma(i) = j \ne i$ and $k \notin \lbrace i, j \rbrace$; then $\sigma (i\,k) \sigma^{-1} = (j\,\sigma(k))$, which is not $(i\,k)$ because $j \notin \lbrace i, k \rbrace$. A third example is $SL_2(\mathbb{F}_5)$, with centre $\lbrace \pm I \rbrace$ and quotient $PSL_2(\mathbb{F}_5)$, a simple group of order $60$ ([[grp.linear.psl-simple]]), which is isomorphic to $A_5$ (every simple group of order $60$ is; that is not proved here); it differs from $C_2 \times A_5$ in having only one element of order $2$, and from $S_5$ in having a centre of order $2$. That $-I$ is the only element of order $2$: if $g \in SL_2(\mathbb{F}_5)$ has trace $t$ and $g^2 = I$, then $g^2 = t g - I$ (as in Exercise 4) gives $t g = 2I$, so $t \ne 0$ and $g$ is a scalar $cI$; then $c^2 = \det g = 1$, so $g = \pm I$. $C_2 \times A_5$ has $1 + 15 + 15 = 31$ elements of order $2$: $(t, e)$, and $(e, x)$ and $(t, x)$ for the $15$ elements $x$ of order $2$ of $A_5$.
+source:
+  path: lessons/groups/series/05-jordan-holder.md
+  first: 606
+  last: 625
+solves: x.grp.series.jordan-holder.05
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.distinguish-by-an-invariant]]: the order of an element in (b), the centre in (c).'
+references:
+- grp.classification.order-8
+- grp.classification.order-up-to-7
+- grp.linear.psl-simple
+- grp.series.eg-composition-factors-of-standard-groups
+- grp.series.false-same-composition-factors-implies-isomorphic
+- grp.series.groups-with-given-small-factors
+- grp.series.order-from-factors
+- tech.distinguish-by-an-invariant
+annotations:
+  technique_note:
+  - '[[tech.distinguish-by-an-invariant]]: the order of an element in (b), the centre in (c).'
+  related_uses:
+  - '[[grp.series.false-same-composition-factors-implies-isomorphic]]; [[grp.series.groups-with-given-small-factors]]
+    lists the groups with factors $C_2, C_2, C_3$; [[tech.distinguish-by-an-invariant]] is used to separate
+    the groups of order $8$ in [[grp.classification.order-8]].'

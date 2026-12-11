@@ -1,0 +1,18 @@
+id: grp.cosets.eg-lcm-and-gcd-in-z
+kind: example
+cluster: cosets
+status: draft
+body: |-
+  **Example (subgroups of $\mathbb{Z}$).** For positive integers $m$ and $n$, $m\mathbb{Z} \cap n\mathbb{Z} = \mathrm{lcm}(m, n)\mathbb{Z}$ and $m\mathbb{Z} + n\mathbb{Z} = \gcd(m, n)\mathbb{Z}$ ([[grp.foundations.lattice-of-z]]). So
+
+  $$[\mathbb{Z} : m\mathbb{Z} \cap n\mathbb{Z}] = \mathrm{lcm}(m, n) \le mn ,$$
+
+  with equality exactly when $\gcd(m, n) = 1$, that is, exactly when $m\mathbb{Z} + n\mathbb{Z} = \mathbb{Z}$, as [[grp.cosets.index-of-intersection-equality]] predicts. In an abelian group every product set of two subgroups is a subgroup, so [[grp.cosets.index-of-intersection-divides]] applies to every pair and reads $mn = \mathrm{lcm}(m, n) \cdot \gcd(m, n)$. For $m = 4$ and $n = 6$: $24 = 12 \times 2$.
+source:
+  path: lessons/groups/cosets/05-poincare.md
+  first: 311
+  last: 317
+references:
+- grp.cosets.index-of-intersection-divides
+- grp.cosets.index-of-intersection-equality
+- grp.foundations.lattice-of-z

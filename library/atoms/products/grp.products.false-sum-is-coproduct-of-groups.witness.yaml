@@ -1,0 +1,21 @@
+id: grp.products.false-sum-is-coproduct-of-groups.witness
+kind: witness
+cluster: products
+status: draft
+body: |-
+  Two factors already suffice. Let $G_1 = C_3 = \lbrace 0, 1, 2 \rbrace$ and $G_2 = C_2 = \lbrace 0, 1 \rbrace$, written additively, let $K = S_3$, and let $\varphi_1(1) = (1\,2\,3)$ and $\varphi_2(1) = (1\,2)$. If $\varphi : C_3 \times C_2 \to S_3$ restricted to these, then, since $(1, 1) = (1, 0) + (0, 1) = (0, 1) + (1, 0)$,
+
+  $$(1\,2\,3)(1\,2) = \varphi(1, 1) = (1\,2)(1\,2\,3).$$
+
+  Composing right to left, the left side is $(1\,3)$ and the right side is $(2\,3)$, so no such $\varphi$ exists. Another way to see it: $C_3 \times C_2$ is cyclic, so its image would be a cyclic subgroup of $S_3$ containing $(1\,2\,3)$ and $(1\,2)$, which generate $S_3$; but $S_3$ has no element of order $6$. Lesson 04 gives a witness with two copies of $C_2$ ([[grp.products.false-homs-out-are-pairs]]).
+
+  *Where the argument fails.* In part 2 of [[grp.products.homs-from-sum-commuting-images]], moving $y_t$ past $x_u$ needs the images of distinct $\varphi_i$ to commute; here $(1\,2)$ and $(1\,2\,3)$ do not. A coproduct of groups does exist: it is the free product, in which the images of the factors need not commute. That is stated here as a remark, not proved; it is the subject of [[grp.free.free-product]].
+source:
+  path: lessons/groups/products/06-infinite-products-and-direct-sums.md
+  first: 457
+  last: 469
+refutes: grp.products.false-sum-is-coproduct-of-groups
+references:
+- grp.free.free-product
+- grp.products.false-homs-out-are-pairs
+- grp.products.homs-from-sum-commuting-images

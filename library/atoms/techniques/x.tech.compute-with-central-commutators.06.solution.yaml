@@ -1,0 +1,34 @@
+id: x.tech.compute-with-central-commutators.06.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* A product $(ab)^3$ invites the formula for powers of a product. But $[b, a] = b a b^{-1} a^{-1} = a^{-2}$, and $b a^{-2} b^{-1} = a^2 \ne a^{-2}$ (as $a^4 \ne e$), so the commutator is not central and the formula has no warrant. There is a normal form and a rule for moving $b$ past powers of $a$: $b a^k = a^{-k} b$. Use those.
+
+  **Answer.** One element of order $1$, one of order $2$ ($a^3$), two of order $3$ ($a^2, a^4$), six of order $4$ (all $a^k b$), two of order $6$ ($a, a^5$). $(ab)^3 = a^4 b$, while $a^3 b^3 [b, a]^3 = b$.
+
+  The powers $a^k$ have order $6/\gcd(k, 6)$. For the others, $(a^k b)^2 = a^k (b a^k b^{-1}) b^2 = a^k a^{-k} a^3 = a^3$, of order $2$, so each $a^k b$ has order $4$.
+
+  $(ab)^3 = (ab)^2\, ab = a^3 \cdot ab = a^4 b$. On the other side, $[b, a]^3 = a^{-6} = e$ and $b^3 = b^2 b = a^3 b$, so $a^3 b^3 [b, a]^3 = a^6 b = b$. The two differ, as they may: the formula needs a central commutator.
+source:
+  path: lessons/techniques/compute-with-central-commutators.md
+  first: 385
+  last: 404
+solves: x.tech.compute-with-central-commutators.06
+techniques:
+- atom: tech.rewrite-to-a-normal-form
+  citation: None from the registry. The solution computes in the normal form $a^k$, $a^k b$ with the rule
+    $b a^k = a^{-k} b$; it does not count the normal forms to bound the order, which is the move recorded
+    as [[tech.rewrite-to-a-normal-form]], since the elements are listed in the statement.
+references:
+- grp.solvable.false-power-of-product-without-centrality
+- grp.zoo.dic3-power-formula
+- grp.zoo.dicn-element-orders
+- tech.rewrite-to-a-normal-form
+annotations:
+  technique_note:
+  - None from the registry. The solution computes in the normal form $a^k$, $a^k b$ with the rule $b a^k
+    = a^{-k} b$; it does not count the normal forms to bound the order, which is the move recorded as
+    [[tech.rewrite-to-a-normal-form]], since the elements are listed in the statement.
+  related_uses:
+  - '[[grp.zoo.dic3-power-formula]]; [[grp.zoo.dicn-element-orders]]; [[grp.solvable.false-power-of-product-without-centrality]].'

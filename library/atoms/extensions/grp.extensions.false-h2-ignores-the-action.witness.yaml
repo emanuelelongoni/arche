@@ -1,0 +1,15 @@
+id: grp.extensions.false-h2-ignores-the-action.witness
+kind: witness
+cluster: extensions
+status: draft
+body: |-
+  $Q = C_2 = \langle t \rangle$ and $A = V_4 = (\mathbb{Z}/2)^2$. With the trivial action, $A^Q = A$ and $N(a) = 2a = 0$, so $H^2 \cong V_4$ has four elements. With $t$ swapping the coordinates, $A^Q = \lbrace (0,0), (1,1) \rbrace$ and $N(p, q) = (p + q, p + q)$, so $N(A) = A^Q$ and $H^2 = 0$: every extension splits, and the only middle group is $V_4 \rtimes C_2 \cong D_4$. With an infinite kernel the same happens for $A = \mathbb{Z}$ and $Q = C_2$: the trivial action gives two classes and the action $a \mapsto -a$ gives one (Exercise 3). The script checks the finite case only.
+
+  *Where the argument fails.* Every ingredient of the definition ([[grp.extensions.two-cocycle]]) contains the action: the term $x \cdot f(y, z)$ of the cocycle identity and the term $x \cdot c(y)$ of a coboundary. In the cyclic case, $A^Q$ and $N$ are both made from the action.
+source:
+  path: lessons/groups/extensions/03-factor-sets.md
+  first: 398
+  last: 406
+refutes: grp.extensions.false-h2-ignores-the-action
+references:
+- grp.extensions.two-cocycle

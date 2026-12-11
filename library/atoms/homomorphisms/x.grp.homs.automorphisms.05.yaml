@@ -1,0 +1,21 @@
+id: x.grp.homs.automorphisms.05
+kind: problem
+cluster: homomorphisms
+status: draft
+body: |-
+  Here is an argument that every automorphism of $D_5$ is inner. Exactly one step is wrong. Which, and why? What is the correct number of automorphisms?
+
+  1. The centre of $D_5$ is trivial, so $g \mapsto c_g$ is injective and $\operatorname{Inn}(D_5)$ has $10$ elements.
+  2. An automorphism $f$ of $D_5$ is fixed by $f(r)$ and $f(s)$, since $r$ and $s$ generate $D_5$.
+  3. $f(s)$ has order $2$, so it is one of the five reflections $r^a s$: at most $5$ choices.
+  4. $f(r)$ is conjugate to $r$, because an automorphism carries each conjugacy class to itself; the class of $r$ is $\lbrace r, r^4 \rbrace$, so there are at most $2$ choices.
+  5. So there are at most $5 \times 2 = 10$ automorphisms. Since $\operatorname{Inn}(D_5)$ already has $10$, every automorphism is inner.
+source:
+  path: lessons/groups/homomorphisms/09-automorphisms.md
+  first: 655
+  last: 678
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

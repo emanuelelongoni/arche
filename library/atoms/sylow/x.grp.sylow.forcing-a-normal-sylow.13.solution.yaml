@@ -1,0 +1,55 @@
+id: x.grp.sylow.forcing-a-normal-sylow.13.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  By the order $561$ example [[grp.sylow.eg-order-561]], the order is forced at $11$ and at $17$, so the Sylow subgroups $P_{11}$ and $P_{17}$ are normal ([[grp.sylow.forced-means-normal]]), cyclic of prime order, and meet in $\lbrace e \rbrace$. The arithmetic at $3$ allows $n_3 = 187$, so more is needed. Two routes follow.
+
+  *Route 1: a central subgroup with cyclic quotient.* Let $N = P_{11} P_{17}$. It is a subgroup because $P_{17}$ is normal, it has order $187$ by the product formula, and it is normal, since $g N g^{-1} = (g P_{11} g^{-1})(g P_{17} g^{-1}) = N$. It is the internal direct product $P_{11} \times P_{17} \cong C_{11} \times C_{17}$, which is cyclic ([[grp.products.crt]]). Let $G$ act on $N$ by conjugation, giving a homomorphism $G \to \mathrm{Aut}(N)$ with kernel $C_G(N)$ ([[grp.homs.n-over-c]]). By [[grp.homs.aut-of-cyclic]], $|\mathrm{Aut}(N)|$ is the number of units modulo $187$, which is $10 \cdot 16 = 160$. Since $N$ is abelian, $N \le C_G(N)$, so $|G / C_G(N)|$ divides $[G : N] = 3$. As $3 \nmid 160$, $G / C_G(N)$ is trivial, so $N \le Z(G)$. Then $G/Z(G)$ is a quotient of $G/N$, which has order $3$, so $G/Z(G)$ is cyclic and $G$ is abelian ([[grp.cosets.quotient-by-centre-cyclic]]).
+
+  *Route 2: two cyclic quotients.* $G/P_{17}$ has order $33$, which is forced at $3$ ($11 \equiv 2 \pmod 3$) and at $11$ ($3 \not\equiv 1 \pmod{11}$), so it is cyclic by the argument of the order $85$ example. Likewise $G/P_{11}$ has order $51$, forced at $3$ ($17 \equiv 2 \pmod 3$) and at $17$, so it is cyclic. The homomorphism $G \to G/P_{11} \times G/P_{17}$, $g \mapsto (g P_{11}, g P_{17})$, has kernel $P_{11} \cap P_{17} = \lbrace e \rbrace$. So $G$ is isomorphic to a subgroup of a product of two abelian groups, and is abelian.
+
+  *Conclusion.* By either route $G$ is abelian. It has elements of orders $3$, $11$ and $17$ ([[grp.actions.cauchy]]), which commute and have coprime orders, so their product has order $561$ ([[grp.foundations.commuting-coprime-orders]]). So $G$ is cyclic.
+source:
+  path: lessons/groups/sylow/07-forcing-a-normal-sylow.md
+  first: 596
+  last: 615
+solves: x.grp.sylow.forcing-a-normal-sylow.13
+techniques:
+- atom: tech.act-on-normal-subgroup-by-automorphisms
+  citation: '[[tech.narrow-the-sylow-count]], [[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.rule-out-cyclic-central-quotient]]
+    (Route 1), [[tech.map-into-a-product-by-components]] (Route 2).'
+- atom: tech.map-into-a-product-by-components
+  citation: '[[tech.narrow-the-sylow-count]], [[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.rule-out-cyclic-central-quotient]]
+    (Route 1), [[tech.map-into-a-product-by-components]] (Route 2).'
+- atom: tech.narrow-the-sylow-count
+  citation: '[[tech.narrow-the-sylow-count]], [[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.rule-out-cyclic-central-quotient]]
+    (Route 1), [[tech.map-into-a-product-by-components]] (Route 2).'
+- atom: tech.rule-out-cyclic-central-quotient
+  citation: '[[tech.narrow-the-sylow-count]], [[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.rule-out-cyclic-central-quotient]]
+    (Route 1), [[tech.map-into-a-product-by-components]] (Route 2).'
+references:
+- grp.actions.cauchy
+- grp.cosets.poincare
+- grp.cosets.quotient-by-centre-cyclic
+- grp.foundations.commuting-coprime-orders
+- grp.homs.aut-of-cyclic
+- grp.homs.n-over-c
+- grp.nilpotent.finite-characterisation
+- grp.products.crt
+- grp.sylow.eg-order-561
+- grp.sylow.forced-means-normal
+- grp.sylow.order-pq
+- tech.act-on-normal-subgroup-by-automorphisms
+- tech.map-into-a-product-by-components
+- tech.narrow-the-sylow-count
+- tech.rule-out-cyclic-central-quotient
+annotations:
+  technique_note:
+  - '[[tech.narrow-the-sylow-count]], [[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.rule-out-cyclic-central-quotient]]
+    (Route 1), [[tech.map-into-a-product-by-components]] (Route 2).'
+  related_uses:
+  - Exercise 7; [[grp.sylow.order-pq]]; [[grp.products.crt]]. Route 2 is the move of [[grp.cosets.poincare]]
+    and [[grp.nilpotent.finite-characterisation]]. The number $561$ satisfies $\gcd(561, \varphi(561))
+    = \gcd(561, 320) = 1$; a theorem not proved in this library says that every group of order $n$ is
+    cyclic exactly when $\gcd(n, \varphi(n)) = 1$.

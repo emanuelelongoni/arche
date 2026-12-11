@@ -1,0 +1,34 @@
+id: x.grp.permutations.conjugacy.22.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answer.** (a) $420$. (b) $1260$. (c) $15120$.
+
+  By [[grp.permutations.conjugacy-is-cycle-type]] the conjugates are the permutations of the same cycle type, and by [[grp.permutations.count-by-cycle-type]] there are $n!/\prod_i i^{m_i} m_i!$ of them, where $m_i$ is the number of cycles of length $i$, fixed points included.
+
+  (a) The permutation sends $1 \mapsto 6 \mapsto 1$, $2 \mapsto 4 \mapsto 2$, $5 \mapsto 8 \mapsto 5$, and fixes $3$ and $7$: it is $(1\,6)(2\,4)(5\,8)$, of type $2, 2, 2, 1, 1$ (the cycles are also found in [[x.grp.permutations.cycles.23]]). So $m_2 = 3$, $m_1 = 2$, and the number is $40320/(2^3 \cdot 3! \cdot 1^2 \cdot 2!) = 40320/96 = 420$.
+
+  (b) It sends $1 \mapsto 5 \mapsto 8 \mapsto 3 \mapsto 1$ and $2 \mapsto 6 \mapsto 4 \mapsto 7 \mapsto 2$: it is $(1\,5\,8\,3)(2\,6\,4\,7)$, of type $4, 4$. So $m_4 = 2$ and the number is $40320/(4^2 \cdot 2!) = 40320/32 = 1260$.
+
+  (c) The type is $4, 3, 2$, with every point in a cycle and the lengths distinct, so by [[grp.permutations.centraliser-distinct-cycle-lengths]] the number is $9!/(4 \cdot 3 \cdot 2) = 362880/24 = 15120$.
+source:
+  path: lessons/groups/permutations/03-conjugacy.md
+  first: 1034
+  last: 1059
+solves: x.grp.permutations.conjugacy.22
+techniques: []
+references:
+- grp.permutations.centraliser-distinct-cycle-lengths
+- grp.permutations.conjugacy-is-cycle-type
+- grp.permutations.count-by-cycle-type
+- x.grp.permutations.conjugacy.04
+- x.grp.permutations.cycles.23
+- x.grp.permutations.order-and-cycle-type.03
+annotations:
+  technique_note:
+  - None from the registry. Each part reads off the cycle type and applies the count of permutations of
+    a given type.
+  related_uses:
+  - The same count gives the class sizes of $S_5$ in Exercise 4 ([[x.grp.permutations.conjugacy.04]])
+    and the counts of [[x.grp.permutations.order-and-cycle-type.03]].

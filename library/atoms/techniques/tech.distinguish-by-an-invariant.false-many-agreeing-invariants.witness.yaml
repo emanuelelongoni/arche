@@ -1,0 +1,19 @@
+id: tech.distinguish-by-an-invariant.false-many-agreeing-invariants.witness
+kind: witness
+cluster: techniques
+status: draft
+body: |-
+  $D_4$ and $Q_8$. Both have order $8$. Both have centre of order $2$, and in both the centre is also the derived subgroup, so both have abelianisation and quotient by the centre isomorphic to $C_2 \times C_2$. Both have five conjugacy classes, of sizes $1, 1, 2, 2, 2$. Both have three subgroups of order $4$, all normal, and one normal subgroup of order $2$. Yet they are not isomorphic: $D_4$ has $5$ involutions and $Q_8$ has $1$ ([[grp.classification.false-agreeing-invariants-isomorphic]] uses the same pair).
+
+  *This is the smallest witness.* Two non-isomorphic groups with isomorphic abelianisations cannot both be abelian, since then each is its own abelianisation. And they cannot be one abelian and one not, because a non-abelian group $H$ has $|H^{\mathrm{ab}}| < |H|$ while an abelian $G$ of the same order has $|G^{\mathrm{ab}}| = |G|$. So both are non-abelian. Below order $8$ the only non-abelian group is $S_3$ ([[grp.classification.order-up-to-7]]), so there is no pair below order $8$.
+
+  *The step that breaks.* An invariant proves only "different". However long the list of agreeing invariants, the conclusion "isomorphic" needs either an isomorphism or an invariant known to be complete on a family containing both groups. Even the full order statistics are incomplete on finite groups. Their smallest failure is at order $16$ ([[grp.classification.false-order-statistics-complete]]).
+source:
+  path: lessons/techniques/distinguish-by-an-invariant.md
+  first: 240
+  last: 252
+refutes: tech.distinguish-by-an-invariant.false-many-agreeing-invariants
+references:
+- grp.classification.false-agreeing-invariants-isomorphic
+- grp.classification.false-order-statistics-complete
+- grp.classification.order-up-to-7

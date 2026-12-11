@@ -1,0 +1,27 @@
+id: x.grp.homs.butterfly.05.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) True.
+
+  (a) If $C \subseteq A_0$ then $C = A_0 \cap C = A_0 \cap B$ (as $A_0 \le A$), so $C = A_0 \cap B \subseteq K \subseteq C$ and $K = C$. The body $C/K$ is trivial, and by [[grp.homs.butterfly]] both wings are isomorphic to it.
+
+  (b) Case 2 of the opening pair: $A_0(A \cap B) = A$ has order $8$ and $B_0(A \cap B) = B$ has order $6$. Groups of different orders are not isomorphic. Only the quotients match.
+
+  (c) Both wings are isomorphic to the body $C/K$ by [[grp.homs.butterfly]], so each is trivial exactly when $C = K$.
+source:
+  path: lessons/groups/homomorphisms/08-butterfly.md
+  first: 531
+  last: 554
+solves: x.grp.homs.butterfly.05
+techniques: []
+references:
+- grp.homs.butterfly
+- grp.homs.eg-butterfly-two-sylows-in-s4
+annotations:
+  technique_note:
+  - None from the registry. Each part applies the lemma or reads a witness off the opening pair.
+  related_uses:
+  - The condition $C = K$ for trivial wings is the one met in the second choice of [[grp.homs.eg-butterfly-two-sylows-in-s4]];
+    that it does not force $C$ into $A_0$ or $B_0$ is Exercise 6(a).

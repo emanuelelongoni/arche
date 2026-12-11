@@ -1,0 +1,24 @@
+id: grp.foundations.closed-subset
+kind: definition
+cluster: foundations
+status: draft
+body: |-
+  **Definition and proposition (closed subsets).** Let $A$ be a set and $B$ a subset of $A$.
+
+  - $B$ is *closed under* a nullary operation $c$ of $A$ if $c \in B$;
+  - under a unary operation $f$ if $f(b) \in B$ for every $b \in B$, that is, $f(B) \subseteq B$;
+  - under a binary operation $\ast$ if $b \ast b' \in B$ for all $b, b' \in B$, that is, $\lbrace b \ast b' : b, b' \in B \rbrace \subseteq B$.
+
+  If $B$ is closed under every operation of a structure on $A$, then restricting each operation to $B$ gives operations on $B$, and $B$ with them is a structure of the same signature. **Claim:** every law of $A$ that is an equation required to hold for all elements also holds in $B$. In particular a subset of a semigroup closed under the operation is a semigroup, and a subset of a monoid closed under the operation and containing $e$ is a monoid with the same neutral element. A law that asserts the existence of an element is not inherited in general ([[grp.foundations.false-closed-subset-keeps-the-neutral-element]]).
+source:
+  path: lessons/groups/foundations/01-binary-operations.md
+  first: 164
+  last: 172
+references:
+- grp.foundations.false-closed-subset-keeps-the-neutral-element
+relations:
+- relation: specialises
+  target: grp.order.intersection-structure
+  reason: The subsets of a structure closed under its operations are closed under the intersection of
+    any family of them, since each closure condition asks only that certain elements lie in the subset;
+    so they form an intersection structure, and every subset lies in a smallest closed one.

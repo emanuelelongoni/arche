@@ -1,0 +1,53 @@
+id: x.grp.extensions.extension-problem.16.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  Let $K = \iota(N)$ and let $C = C_G(K)$, the set of elements of $G$ commuting with every element of $K$.
+
+  *$C$ is normal.* For $g \in G$ and $c \in C$, the element $gcg^{-1}$ commutes with $g k g^{-1}$ for every $k \in K$, and $gKg^{-1} = K$ because $K$ is normal; so $gcg^{-1} \in C$.
+
+  *$C \cap K = \lbrace e \rbrace$.* An element of $C \cap K$ is $\iota(z)$ with $\iota(z)$ commuting with all of $\iota(N)$, so $z \in Z(N) = \lbrace e \rbrace$.
+
+  *$G = KC$.* Let $g \in G$. The automorphism $\kappa_g$ of $N$, $\iota(\kappa_g(n)) = g\, \iota(n)\, g^{-1}$, is inner by hypothesis: $\kappa_g = c_m$ for some $m \in N$. Then for every $n$,
+
+  $$\big(\iota(m)^{-1} g\big)\, \iota(n)\, \big(\iota(m)^{-1} g\big)^{-1} = \iota(m)^{-1}\, \iota(m n m^{-1})\, \iota(m) = \iota(n),$$
+
+  so $\iota(m)^{-1} g \in C$ and $g = \iota(m) \cdot \iota(m)^{-1} g \in KC$.
+
+  So $K$ and $C$ are normal subgroups with $KC = G$ and $K \cap C = \lbrace e \rbrace$, and $G$ is their internal direct product ([[grp.products.internal-direct-product]]): $(k, c) \mapsto kc$ is an isomorphism $K \times C \to G$, and elements of $K$ commute with elements of $C$.
+
+  *$C$ is a copy of $Q$.* The restriction of $\pi$ to $C$ has kernel $C \cap K = \lbrace e \rbrace$ and is onto, since $\pi(kc) = \pi(c)$; let $\sigma \colon Q \to C$ be its inverse, an isomorphism.
+
+  *The equivalence.* Define $\theta \colon N \times Q \to G$ by $\theta(n, q) = \iota(n)\, \sigma(q)$. It is a homomorphism, because $\iota$ and $\sigma$ are and elements of $K$ commute with elements of $C$. It satisfies $\theta(n, e) = \iota(n)$ and $\pi(\theta(n, q)) = \pi(\sigma(q)) = q$. So it is a morphism from the direct product extension to $(G, \iota, \pi)$, and the two are equivalent. $\blacksquare$
+
+  Examples of such $N$: $S_3$ ([[grp.homs.aut-of-s3]]), and $S_n$ for $n \ge 3$, $n \ne 6$, whose centre is trivial ([[grp.permutations.centre-of-sn]]) and whose automorphisms are all inner ([[grp.permutations.aut-of-sn]]). The hypothesis on the centre cannot be dropped: $N = C_2$ has only the identity automorphism and the non-split extension $C_4$ (Exercise 10).
+source:
+  path: lessons/groups/extensions/01-extension-problem.md
+  first: 784
+  last: 815
+solves: x.grp.extensions.extension-problem.16
+techniques:
+- atom: tech.act-on-normal-subgroup-by-automorphisms
+  citation: '[[tech.recognise-a-product-from-inside]]; [[tech.act-on-normal-subgroup-by-automorphisms]]
+    (the map $g \mapsto \kappa_g$, with kernel $C$).'
+- atom: tech.recognise-a-product-from-inside
+  citation: '[[tech.recognise-a-product-from-inside]]; [[tech.act-on-normal-subgroup-by-automorphisms]]
+    (the map $g \mapsto \kappa_g$, with kernel $C$).'
+references:
+- grp.extensions.split-central-is-direct
+- grp.homs.aut-of-s3
+- grp.homs.inner-automorphisms
+- grp.permutations.aut-of-sn
+- grp.permutations.centre-of-sn
+- grp.products.internal-direct-product
+- tech.act-on-normal-subgroup-by-automorphisms
+- tech.recognise-a-product-from-inside
+annotations:
+  technique_note:
+  - '[[tech.recognise-a-product-from-inside]]; [[tech.act-on-normal-subgroup-by-automorphisms]] (the map
+    $g \mapsto \kappa_g$, with kernel $C$).'
+  related_uses:
+  - '[[grp.extensions.split-central-is-direct]], another route from a complement to a direct product;
+    [[grp.homs.inner-automorphisms]], where $\operatorname{Inn}(N) \cong N/Z(N)$ is the same comparison
+    of $N$ with its automorphisms.'

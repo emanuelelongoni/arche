@@ -1,0 +1,41 @@
+id: x.grp.linear.exceptional-isomorphisms.02.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  *$p = 7$.* A Sylow $7$-subgroup has order $7$ and contains six elements of order $7$; two different subgroups of prime order meet only in the identity. So the $48$ elements of order $7$ lie in $48/6 = 8$ subgroups.
+
+  *$p = 3$.* In the same way the $56$ elements of order $3$ lie in $56/2 = 28$ subgroups of order $3$.
+
+  *$p = 2$.* A Sylow $2$-subgroup has order $8$. One of them is the group $U$ of upper unitriangular matrices ([[grp.sylow.sylow-of-gl]]), which is the Heisenberg group over $\mathbb{F}_2$ and is dihedral of order $8$ ([[grp.linear.eg-heisenberg-over-f2-is-d4]]); it has exactly two elements of order $4$. All Sylow $2$-subgroups are conjugate ([[grp.sylow.conjugacy]]), so each has exactly two elements of order $4$. Every element of order $4$ generates a subgroup of order $4$, which lies in some Sylow $2$-subgroup ([[grp.sylow.containment]]). So the $42$ elements of order $4$ are covered by the Sylow $2$-subgroups, two at most from each: $n_2 \ge 21$. And $n_2$ divides $168/8 = 21$ ([[grp.sylow.counting]]). So $n_2 = 21$.
+
+  Answer: $8$, $28$, $21$. (It follows that each element of order $4$ lies in exactly one Sylow $2$-subgroup.)
+source:
+  path: lessons/groups/linear/11-exceptional-isomorphisms.md
+  first: 799
+  last: 817
+solves: x.grp.linear.exceptional-isomorphisms.02
+techniques:
+- atom: tech.count-elements-by-order
+  citation: '[[tech.count-elements-by-order]] for $p = 7, 3$; [[tech.narrow-the-sylow-count]] for $p =
+    2$, where the divisibility condition leaves $1, 3, 7, 21$ and a count of elements decides.'
+- atom: tech.narrow-the-sylow-count
+  citation: '[[tech.count-elements-by-order]] for $p = 7, 3$; [[tech.narrow-the-sylow-count]] for $p =
+    2$, where the divisibility condition leaves $1, 3, 7, 21$ and a count of elements decides.'
+references:
+- grp.linear.eg-heisenberg-over-f2-is-d4
+- grp.permutations.a5-census
+- grp.sylow.conjugacy
+- grp.sylow.containment
+- grp.sylow.counting
+- grp.sylow.simple-168-first-facts
+- grp.sylow.sylow-of-gl
+- tech.count-elements-by-order
+- tech.narrow-the-sylow-count
+annotations:
+  technique_note:
+  - '[[tech.count-elements-by-order]] for $p = 7, 3$; [[tech.narrow-the-sylow-count]] for $p = 2$, where
+    the divisibility condition leaves $1, 3, 7, 21$ and a count of elements decides.'
+  related_uses:
+  - '[[grp.sylow.simple-168-first-facts]], which leaves $n_2 \in \lbrace 7, 21 \rbrace$ open for an abstract
+    simple group of order $168$; [[grp.permutations.a5-census]].'

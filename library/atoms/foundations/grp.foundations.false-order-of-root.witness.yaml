@@ -1,0 +1,16 @@
+id: grp.foundations.false-order-of-root.witness
+kind: witness
+cluster: foundations
+status: draft
+body: |-
+  The residue $1$ modulo $3$ under addition has order $3$; its double $2$ also has order $3$. With $k = 2$ and $m = 3$, the statement would give $|1| = 6$.
+
+  *Where the argument fails.* From $|g^k| = m$ one gets $g^{km} = (g^k)^m = e$, so $|g|$ is finite and divides $km$, by the criterion of [[grp.foundations.order-of-element]]; the step from "$g^{km} = e$" to "$|g| = km$" is the error of [[grp.foundations.false-kth-power-trivial-means-order-k]]. The truth: with $n = |g|$, $m = n / \gcd(n, k)$, so $n = m \gcd(n, k)$, which equals $km$ exactly when $\gcd(n, k) = k$, that is, when $k$ divides $n$.
+source:
+  path: lessons/groups/foundations/06-order-of-power.md
+  first: 355
+  last: 363
+refutes: grp.foundations.false-order-of-root
+references:
+- grp.foundations.false-kth-power-trivial-means-order-k
+- grp.foundations.order-of-element

@@ -1,0 +1,28 @@
+id: grp.products.quotient-of-internal-product.proof-componentwise-surjection
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof that quotients go factor by factor.**
+
+  *Idea.* Do not build a map on the cosets of $N_1 N_2$; build a surjective homomorphism out of $G$ and find that its kernel is $N_1 N_2$.
+
+  Let $\varphi : G \to H_1/N_1 \times H_2/N_2$ be $\mu^{-1} : G \to H_1 \times H_2$ (an isomorphism by [[grp.products.internal-direct-product]]) followed by $(h_1, h_2) \mapsto (h_1 N_1, h_2 N_2)$, which is a homomorphism because each component is a quotient map. So $\varphi(h_1 h_2) = (h_1 N_1, h_2 N_2)$ and $\varphi$ is a homomorphism. It is surjective, since each pair of cosets $(h_1 N_1, h_2 N_2)$ is $\varphi(h_1 h_2)$. Its kernel is the set of $h_1 h_2$ with $h_1 \in N_1$ and $h_2 \in N_2$, which is the product set $N_1 N_2$. A kernel is a normal subgroup, so $N_1 N_2 \trianglelefteq G$, and [[grp.homs.first-isomorphism]] gives an isomorphism $G/(N_1 N_2) \to H_1/N_1 \times H_2/N_2$ sending $h_1 h_2 N_1 N_2$ to $\varphi(h_1 h_2) = (h_1 N_1, h_2 N_2)$. $\blacksquare$
+source:
+  path: lessons/groups/products/02-internal-direct-product.md
+  first: 372
+  last: 381
+cited_uses:
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.products.internal-direct-product]], [[grp.homs.first-isomorphism]].'
+- atom: grp.products.internal-direct-product
+  citation: '[[grp.products.internal-direct-product]], [[grp.homs.first-isomorphism]].'
+legacy_target: grp.products.quotient-of-internal-product
+references:
+- grp.homs.first-isomorphism
+- grp.products.internal-direct-product
+annotations:
+  uses_note:
+  - '[[grp.products.internal-direct-product]], [[grp.homs.first-isomorphism]].'
+  packaging:
+  - Direct.

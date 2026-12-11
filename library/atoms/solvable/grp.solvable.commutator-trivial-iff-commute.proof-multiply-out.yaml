@@ -1,0 +1,27 @@
+id: grp.solvable.commutator-trivial-iff-commute.proof-multiply-out
+kind: proof
+cluster: solvable
+status: draft
+body: |-
+  **Proof that $ab = [a,b]\,ba$, and its consequences.**
+
+  *Idea.* Multiply out; then cancel $ba$.
+
+  By the definition, $[a,b]\,ba = a b a^{-1} b^{-1} b a = a b a^{-1} a = ab$, using associativity, $b^{-1} b = e$ and $a^{-1} a = e$.
+
+  If $[a,b] = e$ the equation reads $ab = ba$. Conversely, if $ab = ba$, multiplying the equation $ab = [a,b]\,ba$ on the right by $(ba)^{-1} = (ab)^{-1}$ gives $e = [a,b]$. So $[a,b] = e$ exactly when $ab = ba$. The condition $ab = ba$ is symmetric in $a$ and $b$, so $[a,b] = e$ exactly when $[b,a] = e$. Applying this to all pairs, $G$ is abelian exactly when all its commutators are $e$. $\blacksquare$
+source:
+  path: lessons/groups/solvable/01-commutators.md
+  first: 170
+  last: 181
+cited_uses:
+- atom: grp.foundations.group
+  citation: '[[grp.foundations.group]].'
+legacy_target: grp.solvable.commutator-trivial-iff-commute
+references:
+- grp.foundations.group
+annotations:
+  uses_note:
+  - '[[grp.foundations.group]].'
+  packaging:
+  - Direct.

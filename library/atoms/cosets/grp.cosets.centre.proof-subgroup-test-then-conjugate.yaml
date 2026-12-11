@@ -1,0 +1,38 @@
+id: grp.cosets.centre.proof-subgroup-test-then-conjugate
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof of the proposition on the centre.**
+
+  *Idea.* Commuting with everything is preserved by products and inverses; and conjugating a central element does nothing.
+
+  *Part 1.* $Z(G) = C_G(G)$ is a subgroup by the proposition on centralisers ([[grp.cosets.centraliser]]). Directly, by the subgroup test: $e$ commutes with every $g$. If $y, z \in Z(G)$ and $g \in G$ then $(yz)g = y(gz) = (yg)z = g(yz)$, using $zg = gz$ and then $yg = gy$. If $z \in Z(G)$ and $g \in G$, multiply $zg = gz$ on the left and on the right by $z^{-1}$ to get $g z^{-1} = z^{-1} g$. So $yz$ and $z^{-1}$ are central. Any two elements of $Z(G)$ commute, since each commutes with everything, so $Z(G)$ is abelian.
+
+  *Part 2.* Let $H$ be a subgroup of $Z(G)$ and $g \in G$. For $h \in H$, $g h g^{-1} = h g g^{-1} = h$, because $h$ is central. So $g H g^{-1} = H$ for every $g \in G$, which is the definition of a normal subgroup ([[grp.cosets.normal-subgroup]]). Taking $H = Z(G)$ shows that the centre is normal. This is part 2 of [[grp.cosets.abelian-all-normal]].
+
+  *Part 3.* $Z(G) = G$ says that every element commutes with every element, which is the definition of an abelian group.
+
+  The description as a union of classes: $z \in Z(G)$ exactly when $g z g^{-1} = z$ for all $g$, that is when $\operatorname{Cl}_G(z) = \lbrace z \rbrace$. $\blacksquare$
+source:
+  path: lessons/groups/cosets/12-centre-and-centralisers.md
+  first: 241
+  last: 256
+cited_uses:
+- atom: grp.cosets.centraliser
+  citation: '[[grp.cosets.centraliser]], [[grp.foundations.subgroup]], [[grp.cosets.normal-subgroup]].'
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.cosets.centraliser]], [[grp.foundations.subgroup]], [[grp.cosets.normal-subgroup]].'
+- atom: grp.foundations.subgroup
+  citation: '[[grp.cosets.centraliser]], [[grp.foundations.subgroup]], [[grp.cosets.normal-subgroup]].'
+legacy_target: grp.cosets.centre
+references:
+- grp.cosets.abelian-all-normal
+- grp.cosets.centraliser
+- grp.cosets.normal-subgroup
+- grp.foundations.subgroup
+annotations:
+  uses_note:
+  - '[[grp.cosets.centraliser]], [[grp.foundations.subgroup]], [[grp.cosets.normal-subgroup]].'
+  packaging:
+  - Direct.

@@ -1,0 +1,34 @@
+id: x.grp.solvable.hall-theorems.07.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  **Answer.** $S_4$: $12$ Sylow systems, and the elements normalising every member of one system form a subgroup of order $2$, of index $12$. $A_4$: $4$, with a subgroup of order $3$, of index $4$. $D_{15}$: $15$, with a subgroup of order $2$, of index $15$.
+
+  *$S_4$.* The primes are $2$ and $3$. Take any Sylow $2$-subgroup $S_2$ (order $8$) and any Sylow $3$-subgroup $S_3$ (order $3$). They meet only in $e$ (coprime orders), so $|S_2S_3| = 24$ and $S_2S_3 = S_4 = S_3S_2$: every pair permutes. So the Sylow systems are all the pairs: $3 \cdot 4 = 12$. For the system with $S_3 = \langle (1\,2\,3) \rangle$ and $S_2$ the Sylow $2$-subgroup containing $(1\,2)$, namely $\lbrace e, (1\,2), (3\,4), (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3), (1\,3\,2\,4), (1\,4\,2\,3) \rbrace$: $N(S_2) = S_2$ (there are three Sylow $2$-subgroups, so $|N(S_2)| = 24/3$), and $N(S_3)$ is the stabiliser of the point $4$, a copy of $S_3$ (there are four Sylow $3$-subgroups, so $|N(S_3)| = 6$, and the stabiliser of $4$ normalises $\langle (1\,2\,3) \rangle$). Their intersection is $\lbrace e, (1\,2) \rbrace$: the only elements of $S_2$ fixing $4$.
+
+  *$A_4$.* The Sylow $2$-subgroup is $V_4$, which is normal; with any of the four Sylow $3$-subgroups it permutes, so there are $4$ systems. For $(V_4, S_3)$: $N(V_4) = A_4$ and $N_{A_4}(S_3) = S_3$ (four Sylow $3$-subgroups, so the normaliser has order $3$); the intersection is $S_3$, of index $4$.
+
+  *$D_{15}$.* From [[grp.solvable.eg-sylow-system-of-d15]]: $15$ systems, and the subgroup is $\lbrace e, s \rbrace$, of index $15$.
+
+  In each case the count equals the index. This is what [[grp.solvable.sylow-systems-exist]] (c) predicts: $G$ acts transitively by conjugation on its Sylow systems, the stabiliser of a system is the subgroup of elements normalising each member, and the number of systems is its index (orbit–stabiliser).
+source:
+  path: lessons/groups/solvable/08-hall-theorems.md
+  first: 628
+  last: 649
+solves: x.grp.solvable.hall-theorems.07
+techniques:
+- atom: tech.act-by-conjugation-on-subgroups
+  citation: '[[tech.act-by-conjugation-on-subgroups]]: conjugation acts on families of subgroups, with
+    the intersection of the normalisers as stabiliser.'
+references:
+- grp.actions.orbit-stabiliser
+- grp.solvable.eg-sylow-system-of-d15
+- grp.solvable.sylow-systems-exist
+- tech.act-by-conjugation-on-subgroups
+annotations:
+  technique_note:
+  - '[[tech.act-by-conjugation-on-subgroups]]: conjugation acts on families of subgroups, with the intersection
+    of the normalisers as stabiliser.'
+  related_uses:
+  - '[[grp.solvable.eg-sylow-system-of-d15]]; [[grp.actions.orbit-stabiliser]].'

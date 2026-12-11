@@ -1,0 +1,26 @@
+id: x.grp.actions.subgroups-and-subsets.05.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** Step (3).
+
+  From $(b^{-1}a)H(b^{-1}a)^{-1} = H$ it follows that $b^{-1}a \in N_G(H)$, not that $b^{-1}a \in H$. The normaliser can be larger than $H$. In $D_4$, with $H = \langle s \rangle$, $a = r^2$ and $b = e$: $r^2$ commutes with $s$, so $r^2 H r^{-2} = H$, but $r^2 \notin H$, so $r^2 H \ne H$. Step (1) is correct, since $hHh^{-1} = H$ for $h \in H$; step (2) is correct by definition.
+
+  Repaired, step (3) shows that $\varphi(aH) = \varphi(bH)$ exactly when $aN = bN$ for $N = N_G(H)$, so the number of conjugates is $[G:N]$, which is [[grp.actions.number-of-conjugates]] by Proof B.
+source:
+  path: lessons/groups/actions/07-subgroups-and-subsets.md
+  first: 516
+  last: 539
+solves: x.grp.actions.subgroups-and-subsets.05
+techniques: []
+references:
+- grp.actions.false-number-of-conjugates-is-index
+- grp.actions.number-of-conjugates
+- grp.actions.number-of-conjugates.proof-cosets-of-the-normaliser-directly
+annotations:
+  technique_note:
+  - None from the registry. Each step is checked against the definitions of a coset and of the normaliser.
+  related_uses:
+  - The same slip, putting an element in $H$ when it is only known to normalise $H$, is what [[grp.actions.false-number-of-conjugates-is-index]]
+    records. The correct version of step (3) is the chain of equivalences in [[grp.actions.number-of-conjugates.proof-cosets-of-the-normaliser-directly]].

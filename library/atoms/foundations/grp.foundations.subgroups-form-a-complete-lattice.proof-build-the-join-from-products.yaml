@@ -1,0 +1,43 @@
+id: grp.foundations.subgroups-form-a-complete-lattice.proof-build-the-join-from-products
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof B that the subgroups form a complete lattice: build the join from below.**
+
+  *Idea.* Write down the obvious candidate for the join, the set of all finite products of elements taken from the subgroups, and check that it is a subgroup and is the least upper bound.
+
+  *Meet.* Let $D = \bigcap_i H_i$ ($D = G$ if $I$ is empty). It is a subgroup by [[grp.foundations.intersection-of-subgroups]], it lies in every $H_i$, and any subgroup lying in every $H_i$ lies in $D$. So $D$ is the meet.
+
+  *Join.* Let $U = \bigcup_i H_i$ and let $W$ be the set of products $u_1 u_2 \cdots u_n$ with $n \ge 0$ and each $u_j \in U$; the empty product, $n = 0$, is $e$. Then $W$ is a subgroup: it contains $e$; the product of two such products is a longer such product; and $(u_1 \cdots u_n)^{-1} = u_n^{-1} \cdots u_1^{-1}$ by [[grp.foundations.inverse-of-product]], where each $u_j^{-1}$ lies in the same subgroup $H_i$ as $u_j$, and so in $U$. So $W$ is a subgroup by [[grp.foundations.subgroup-tests]]. It contains each $H_i$ (products with $n = 1$). If $K$ is a subgroup containing every $H_i$, then $K \supseteq U$ and $K$ is closed under products, so $K \supseteq W$. So $W$ is the least upper bound. For $I$ empty, $U$ is empty and $W = \lbrace e \rbrace$.
+
+  *Least and greatest.* $\lbrace e \rbrace$ lies in every subgroup and $G$ contains every subgroup. Every family has a meet and a join, so $\operatorname{Sub}(G)$ is a complete lattice. Since $W$ is the smallest subgroup containing $U$, it equals $\langle U \rangle$ by part 1 of [[grp.foundations.generated-subgroup]], and that is the intersection of all subgroups containing $U$. $\blacksquare$
+source:
+  path: lessons/groups/foundations/09-subgroup-lattice.md
+  first: 315
+  last: 330
+cited_uses:
+- atom: grp.foundations.generated-subgroup
+  citation: '[[grp.foundations.intersection-of-subgroups]], [[grp.foundations.inverse-of-product]], [[grp.foundations.subgroup-tests]],
+    [[grp.foundations.generated-subgroup]].'
+- atom: grp.foundations.intersection-of-subgroups
+  citation: '[[grp.foundations.intersection-of-subgroups]], [[grp.foundations.inverse-of-product]], [[grp.foundations.subgroup-tests]],
+    [[grp.foundations.generated-subgroup]].'
+- atom: grp.foundations.inverse-of-product
+  citation: '[[grp.foundations.intersection-of-subgroups]], [[grp.foundations.inverse-of-product]], [[grp.foundations.subgroup-tests]],
+    [[grp.foundations.generated-subgroup]].'
+- atom: grp.foundations.subgroup-tests
+  citation: '[[grp.foundations.intersection-of-subgroups]], [[grp.foundations.inverse-of-product]], [[grp.foundations.subgroup-tests]],
+    [[grp.foundations.generated-subgroup]].'
+legacy_target: grp.foundations.subgroups-form-a-complete-lattice
+references:
+- grp.foundations.generated-subgroup
+- grp.foundations.intersection-of-subgroups
+- grp.foundations.inverse-of-product
+- grp.foundations.subgroup-tests
+annotations:
+  uses_note:
+  - '[[grp.foundations.intersection-of-subgroups]], [[grp.foundations.inverse-of-product]], [[grp.foundations.subgroup-tests]],
+    [[grp.foundations.generated-subgroup]].'
+  packaging:
+  - 'Direct: a candidate, checked.'

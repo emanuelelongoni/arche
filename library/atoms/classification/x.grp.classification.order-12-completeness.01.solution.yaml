@@ -1,0 +1,42 @@
+id: x.grp.classification.order-12-completeness.01.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **Answer.** (a) $x y x^{-1} = x^2 y$. (b) $n_2 = 3$; the Sylow $2$-subgroups are
+
+  $$\langle y \rangle = \lbrace e, y, y^2, y^3 \rbrace, \qquad \langle xy \rangle = \lbrace e, xy, y^2, xy^3 \rbrace, \qquad \langle x^2 y \rangle = \lbrace e, x^2 y, y^2, x^2 y^3 \rbrace .$$
+
+  (c) $e$ and $y^2$.
+
+  *(a)* Inverting both sides of $y x y^{-1} = x^2$ gives $y x^{-1} y^{-1} = x^{-2} = x$, so $y x^{-1} = x y$. Then $x y x^{-1} = x (y x^{-1}) = x \cdot x y = x^2 y$.
+
+  *(b)* $\langle y \rangle$ has order $4$, so it is a Sylow $2$-subgroup. Every Sylow $2$-subgroup is a conjugate $g \langle y \rangle g^{-1}$ ([[grp.sylow.conjugacy]]). Writing $g = x^i y^j$, and noting that $y^j$ carries $\langle y \rangle$ to itself, the conjugate is $x^i \langle y \rangle x^{-i} = \langle x^i y x^{-i} \rangle$. By (a), $x y x^{-1} = x^2 y$, and conjugating once more, $x^2 y x^{-2} = x (x^2 y) x^{-1} = x^2 \cdot x y x^{-1} = x^2 \cdot x^2 y = x y$. So the Sylow $2$-subgroups are $\langle y \rangle$, $\langle x^2 y \rangle$ and $\langle x y \rangle$.
+
+  Their elements: using $y x = x^2 y$,
+
+  $$(xy)^2 = x (y x) y = x \cdot x^2 y \cdot y = y^2, \qquad (x^2 y)^2 = x^2 (y x^2 y^{-1}) y^2 = x^2 \cdot x^4 \cdot y^2 = y^2 ,$$
+
+  so $(xy)^3 = x y^3$ and $(x^2 y)^3 = x^2 y^3$. The three subgroups are different, because $xy$ and $x^2 y$ are not in $\langle y \rangle$ and $x^2 y$ is not in $\langle xy \rangle$, by the uniqueness of the form $x^i y^j$. So $n_2 = 3$.
+
+  *(c)* Read off the three lists: the common elements are $e$ and $y^2$.
+
+  In the tree of cases $\mathrm{Dic}_3$ sits at: one subgroup of order $3$, cyclic Sylow $2$-subgroup, generator inverting $x$.
+source:
+  path: lessons/groups/classification/06-order-12-completeness.md
+  first: 582
+  last: 619
+solves: x.grp.classification.order-12-completeness.01
+techniques: []
+references:
+- grp.sylow.conjugacy
+- grp.sylow.containment
+annotations:
+  technique_note:
+  - None from the registry. The relation $y x y^{-1} = x^2$ is used to bring each product to the form
+    $x^i y^j$, and the Sylow $2$-subgroups are found as the conjugates of one of them.
+  related_uses:
+  - 'The same computation in $D_6$ gives the three subgroups $P_0, P_1, P_2$ of the opening pair. That
+    the three Sylow $2$-subgroups share $y^2$ is forced: $y^2$ commutes with $x$ and $y$, so it is central,
+    and a central element of order $2$ lies in every Sylow $2$-subgroup, since it lies in one ([[grp.sylow.containment]])
+    and is fixed by the conjugations that carry that one to the others.'

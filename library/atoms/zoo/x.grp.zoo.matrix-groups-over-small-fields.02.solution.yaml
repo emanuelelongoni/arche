@@ -1,0 +1,30 @@
+id: x.grp.zoo.matrix-groups-over-small-fields.02.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** There are six:
+
+  $$\pm \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}, \quad \pm \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}, \quad \pm \begin{pmatrix} 1 & -1 \\ -1 & -1 \end{pmatrix},$$
+
+  and each squares to $-I$.
+
+  Write the matrix as $\begin{pmatrix} x & y \\ z & -x \end{pmatrix}$; its determinant is $-x^2 - yz$, so the condition is $yz = -1 - x^2$. For $x = 0$, $yz = -1$: $(y, z) = (1, -1)$ or $(-1, 1)$. For $x = \pm 1$, $yz = -2 = 1$: $(y, z) = (1, 1)$ or $(-1, -1)$. That gives $2 + 2 + 2 = 6$ matrices, the six listed. By Cayley–Hamilton $g^2 - 0 \cdot g + I = 0$, so $g^2 = -I$ for each.
+source:
+  path: lessons/groups/zoo/13-matrix-groups-over-small-fields.md
+  first: 668
+  last: 687
+solves: x.grp.zoo.matrix-groups-over-small-fields.02
+techniques:
+- atom: tech.count-by-successive-choices
+  citation: '[[tech.count-by-successive-choices]].'
+references:
+- grp.zoo.sl2-f3-quaternion-subgroup
+- grp.zoo.sl2-trace-count
+- tech.count-by-successive-choices
+annotations:
+  technique_note:
+  - '[[tech.count-by-successive-choices]].'
+  related_uses:
+  - The same choice of the diagonal first is the proof of [[grp.zoo.sl2-trace-count]]; these six matrices
+    with $\pm I$ form the quaternion subgroup [[grp.zoo.sl2-f3-quaternion-subgroup]].

@@ -1,0 +1,20 @@
+id: tech.choose-an-extremal-object.eg-only-maximal-element
+kind: example
+cluster: techniques
+status: draft
+body: |-
+  **A finite poset with one maximal element.** *Serves* [[grp.order.poset]] and [[grp.order.finite-poset-has-maximal]].
+
+  *Claim.* Let $P$ be a finite partially ordered set with exactly one maximal element $m$. Then $x \le m$ for every $x \in P$.
+
+  A poset has no orders or sizes, so a measure has to be made up. For $y \in P$ let $U(y)$ be the set of elements $z$ with $y \le z$; it is finite. Fix $x \in P$. Among the elements $y$ with $x \le y$, a family that contains $x$, choose one for which $U(y)$ has the fewest elements. *Improvement step.* If some $z$ satisfied $y < z$, then $U(z) \subseteq U(y)$ by transitivity, and $y \in U(y)$ but $y \notin U(z)$, since $z \le y$ and $y \le z$ would give $y = z$. So $U(z)$ is strictly smaller, and $z$ is in the family because $x \le y < z$. That contradicts the choice of $y$. So $y$ is maximal, hence $y = m$, and $x \le m$.
+
+  *In groups.* The proper subgroups of $C_8 = \langle g \rangle$ are $\lbrace e \rbrace$, $\langle g^4 \rangle$ and $\langle g^2 \rangle$; the only maximal one is $\langle g^2 \rangle$, and it contains the others. The proper subgroups of $Q_8$ have three maximal members, $\langle i \rangle$, $\langle j \rangle$ and $\langle k \rangle$, and none contains the others. The claim needs finiteness, which was used to choose $y$; [[grp.order.false-unique-maximal-is-greatest]] gives an infinite poset with exactly one maximal element and no greatest element.
+source:
+  path: lessons/techniques/choose-an-extremal-object.md
+  first: 124
+  last: 132
+references:
+- grp.order.false-unique-maximal-is-greatest
+- grp.order.finite-poset-has-maximal
+- grp.order.poset

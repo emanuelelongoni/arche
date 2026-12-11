@@ -1,0 +1,41 @@
+id: x.grp.actions.fixed-point-congruence.16.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  Besides the group theory cited, the solution uses linear algebra that has no id in this library: the quotient $V/L$ of a vector space by a subspace and its dimension, and the matrix of a linear map in a basis, whose $j$-th column holds the coordinates of the image of the $j$-th basis vector.
+
+  Write $V = \mathbb{F}_p^n$. It is enough to find a basis $v_1, \dots, v_n$ of $V$ such that, for every $A \in P$ and every $j$, $A v_j - v_j$ lies in the span of $v_1, \dots, v_{j-1}$: then $Q$ with columns $v_1, \dots, v_n$ works, because the $j$-th column of $Q^{-1} A Q$ gives the coordinates of $A v_j$ in that basis. The proof is by induction on $n$, for all such $P$ at once.
+
+  *$n = 1$.* $GL_1(\mathbb{F}_p)$ has order $p - 1$, prime to $p$, so $P$ is trivial by [[grp.cosets.lagrange]], and any basis works.
+
+  *Step.* Let $n \ge 2$. By Exercise 7(a) there is $v_1 \ne 0$ with $A v_1 = v_1$ for all $A \in P$. Let $L$ be the line spanned by $v_1$. Each $A \in P$ carries $L$ to itself, so it induces a linear map $\bar A$ of the quotient space $V / L$, $\bar A (u + L) = Au + L$, well defined because $A(L) \subseteq L$; $\bar A$ is invertible with inverse induced by $A^{-1}$, and $A \mapsto \bar A$ is a homomorphism from $P$ to the invertible linear maps of $V/L$. After choosing a basis of $V/L$, which has dimension $n - 1$, its image $\bar P$ is a subgroup of $GL_{n-1}(\mathbb{F}_p)$ whose order divides $|P|$ ([[grp.homs.first-isomorphism]] and [[grp.cosets.lagrange]]), so a power of $p$. By the induction hypothesis there are $u_2, \dots, u_n \in V$ such that $u_2 + L, \dots, u_n + L$ is a basis of $V/L$ and $\bar A(u_j + L) - (u_j + L)$ lies in the span of $u_2 + L, \dots, u_{j-1} + L$ for every $A$ and $j$.
+
+  Lifting, $A u_j - u_j$ lies in the span of $u_2, \dots, u_{j-1}$ and $L$, that is of $v_1, u_2, \dots, u_{j-1}$. And $v_1, u_2, \dots, u_n$ is a basis of $V$: these are $n$ vectors, and a vanishing combination $c_1 v_1 + \sum c_j u_j = 0$ gives $\sum c_j (u_j + L) = 0$ in $V/L$, so every $c_j$ with $j \ge 2$ is $0$, and then $c_1 = 0$. With $A v_1 - v_1 = 0$, the basis $v_1, u_2, \dots, u_n$ has the property required. $\blacksquare$
+source:
+  path: lessons/groups/actions/08-fixed-point-congruence.md
+  first: 723
+  last: 744
+solves: x.grp.actions.fixed-point-congruence.16
+techniques:
+- atom: tech.count-fixed-points-mod-p
+  citation: '[[tech.count-fixed-points-mod-p]], [[tech.work-in-a-quotient]].'
+- atom: tech.work-in-a-quotient
+  citation: '[[tech.count-fixed-points-mod-p]], [[tech.work-in-a-quotient]].'
+references:
+- grp.cosets.lagrange
+- grp.homs.first-isomorphism
+- grp.linear.order-of-gl
+- grp.sylow.containment
+- grp.sylow.sylow-of-gl
+- tech.count-fixed-points-mod-p
+- tech.stabilise-a-flag
+- tech.work-in-a-quotient
+annotations:
+  technique_note:
+  - '[[tech.count-fixed-points-mod-p]], [[tech.work-in-a-quotient]].'
+  related_uses:
+  - The upper unitriangular matrices have order $p^{n(n-1)/2}$, the largest power of $p$ dividing $|GL_n(\mathbb{F}_p)|$
+    ([[grp.linear.order-of-gl]]), so this exercise proves directly that every $p$-subgroup of $GL_n(\mathbb{F}_p)$
+    lies in a conjugate of that Sylow subgroup ([[grp.sylow.sylow-of-gl]], [[grp.sylow.containment]]);
+    the flag stabilised is read off in [[tech.stabilise-a-flag]].

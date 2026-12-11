@@ -1,0 +1,24 @@
+id: grp.foundations.finite-subgroup-test.proof-translation-injective-on-subset.comparison
+kind: comparison
+cluster: foundations
+status: draft
+body: '**Comparing the two proofs.** Proof A uses finiteness only through the powers of one element at
+  a time: it needs every element of $H$ to have finite order, and nothing about the size of $H$. So it
+  proves the general form of the theorem, for instance that a non-empty set of roots of unity closed under
+  multiplication is a subgroup of the non-zero complex numbers, however many elements it has. Proof B
+  uses the size of $H$ as a whole: it needs $H$ finite, but it says more about one element, that $aH =
+  H$ for every $a \in H$. That is the first step of the counting with cosets that leads to Lagrange''s
+  theorem ([[grp.cosets.lagrange]]). With small changes both arguments run in a finite monoid in which
+  cancellation holds, and there they show that such a monoid is a group: Proof B corresponds to [[grp.foundations.finite-cancellative-monoid.proof-injective-translation-is-onto]]
+  and Proof A to [[grp.foundations.finite-cancellative-monoid.proof-powers-repeat]].'
+source:
+  path: lessons/groups/foundations/07-subgroups.md
+  first: 284
+  last: 301
+source_proof_group:
+- grp.foundations.finite-subgroup-test.proof-inverse-is-a-power
+- grp.foundations.finite-subgroup-test.proof-translation-injective-on-subset
+references:
+- grp.cosets.lagrange
+- grp.foundations.finite-cancellative-monoid.proof-injective-translation-is-onto
+- grp.foundations.finite-cancellative-monoid.proof-powers-repeat

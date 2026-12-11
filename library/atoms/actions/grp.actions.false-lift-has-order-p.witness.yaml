@@ -1,0 +1,14 @@
+id: grp.actions.false-lift-has-order-p.witness
+kind: witness
+cluster: actions
+status: draft
+body: |-
+  Let $C_4 = \langle g \rangle$ and $N = \lbrace e, g^2 \rbrace$. Then $gN \ne N$ and $(gN)^2 = g^2 N = N$, so $gN$ has order $2$ in $G/N$, but $g$ has order $4$. The other element of the coset, $g^3$, also has order $4$.
+
+  *Where the argument fails.* $(xN)^p = N$ says $x^p \in N$, not $x^p = e$. What does follow is that $p$ divides $|x|$, since $x^{|x|} = e$ gives $(xN)^{|x|} = N$; so $x^{|x|/p}$ has order $p$, which is the step taken in Proof A of the abelian case.
+source:
+  path: lessons/groups/actions/09-cauchy.md
+  first: 443
+  last: 451
+refutes: grp.actions.false-lift-has-order-p
+references: []

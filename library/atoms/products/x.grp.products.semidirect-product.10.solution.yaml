@@ -1,0 +1,38 @@
+id: x.grp.products.semidirect-product.10.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  (a) Let $x = (n_1, h_1)$ and $y = (n_2, h_2)$. The two products are $(n_1 n_2, h_1 h_2)$ and $(n_1 \varphi_{h_1}(n_2), h_1 h_2)$. Cancelling $n_1$, they are equal exactly when $\varphi_{h_1}(n_2) = n_2$: when the first coordinate of $y$ is fixed by the automorphism attached to the second coordinate of $x$. The identity map is a bijection, so it is an isomorphism exactly when it is a homomorphism, that is, when the products agree for all $x, y$; that means $\varphi_h(n) = n$ for all $h$ and $n$, so exactly when the action is trivial. Then the two groups are the same set with the same multiplication, and the semidirect product is the direct product. This is (1) ⇔ (2) of [[grp.products.semidirect-direct-iff-trivial-action]].
+
+  (b) *The action is not trivial.* $\tau (1\,2\,3) \tau^{-1}$ relabels each point $i$ as $\tau(i)$, giving $(2\,1\,3) = (1\,3\,2) \ne (1\,2\,3)$. So $\varphi_c \ne \mathrm{id}$.
+
+  *An isomorphism.* Let $\psi : H \to N$ be the homomorphism with $\psi(c) = \tau$, which exists because $\tau^2 = e$. Then $\varphi_h$ is conjugation by $\psi(h)$ for both $h \in H$. Define $\alpha : N \to N \times H$, $n \mapsto (n, e)$, and $\beta : H \to N \times H$, $h \mapsto (\psi(h), h)$; both are homomorphisms into the direct product, since their coordinates are. Condition $(\ast)$ of [[grp.products.semidirect-universal-property]] holds:
+
+  $$\beta(h)\, \alpha(n)\, \beta(h)^{-1} = \bigl(\psi(h)\, n\, \psi(h)^{-1},\ h e h^{-1}\bigr) = \bigl(\varphi_h(n), e\bigr) = \alpha\bigl(\varphi_h(n)\bigr) .$$
+
+  So $\theta(n, h) = \alpha(n)\beta(h) = (n\, \psi(h),\ h)$ is a homomorphism $N \rtimes_\varphi H \to N \times H$. It is a bijection, with inverse $(m, h) \mapsto (m\, \psi(h)^{-1}, h)$. So it is an isomorphism, and $N \rtimes_\varphi H \cong S_3 \times C_2$.
+
+  *What happened.* The subgroup $\widehat{H}$ is not normal, by [[grp.products.semidirect-direct-iff-trivial-action]]. But the preimage of $1 \times H$ under $\theta$, which is $\lbrace (e, e), (\tau, c) \rbrace$, is another complement of $\widehat{N}$, and it commutes with $\widehat{N}$: $(\tau, c)(n, e) = (\tau \tau n \tau^{-1}, c) = (n \tau, c)$, using $\tau^2 = e$, and $(n, e)(\tau, c) = (n \tau, c)$. Whether a semidirect product "is a direct product" depends on the complement chosen. $\blacksquare$
+source:
+  path: lessons/groups/products/07-semidirect-product.md
+  first: 809
+  last: 836
+solves: x.grp.products.semidirect-product.10
+techniques:
+- atom: tech.define-on-generators-and-check-relations
+  citation: '[[tech.define-on-generators-and-check-relations]]: the map out of the semidirect product
+    is defined on the two factors and the one relation $(\ast)$ is checked.'
+references:
+- grp.products.eg-s3-times-c2-is-d6
+- grp.products.inner-action-gives-direct-product
+- grp.products.semidirect-direct-iff-trivial-action
+- grp.products.semidirect-universal-property
+- tech.define-on-generators-and-check-relations
+annotations:
+  technique_note:
+  - '[[tech.define-on-generators-and-check-relations]]: the map out of the semidirect product is defined
+    on the two factors and the one relation $(\ast)$ is checked.'
+  related_uses:
+  - 'The general statement, for any action through inner automorphisms given by a homomorphism $\psi :
+    H \to N$, is [[grp.products.inner-action-gives-direct-product]]. The group here is $D_6$ ([[grp.products.eg-s3-times-c2-is-d6]]).'

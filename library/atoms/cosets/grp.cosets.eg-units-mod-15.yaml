@@ -1,0 +1,16 @@
+id: grp.cosets.eg-units-mod-15
+kind: example
+cluster: cosets
+status: draft
+body: |-
+  **Example (the cosets of a subgroup of the units modulo $15$).** The integers from $1$ to $15$ coprime to $15$ are $1, 2, 4, 7, 8, 11, 13, 14$, so $\varphi(15) = 8$ and $(\mathbb{Z}/15)^\times$ has these eight residues. Since $4^2 = 16 \equiv 1$, the set $H = \lbrace 1, 4 \rbrace$ is a subgroup. Its cosets, found by multiplying $H$ by each residue in turn, are
+
+  $$\lbrace 1, 4 \rbrace,\quad \lbrace 2, 8 \rbrace,\quad \lbrace 7, 13 \rbrace,\quad \lbrace 11, 14 \rbrace ,$$
+
+  since $2 \cdot 4 = 8$, $7 \cdot 4 = 28 \equiv 13$ and $11 \cdot 4 = 44 \equiv 14$. Four cosets of two elements: $8 = 4 \cdot 2$. By [[grp.cosets.order-of-element-divides]], $a^8 \equiv 1 \pmod{15}$ for each of the eight residues, which is Euler's theorem for $n = 15$.
+source:
+  path: lessons/groups/cosets/02-lagrange.md
+  first: 280
+  last: 286
+references:
+- grp.cosets.order-of-element-divides

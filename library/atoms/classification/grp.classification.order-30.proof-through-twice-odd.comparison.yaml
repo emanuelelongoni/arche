@@ -1,0 +1,20 @@
+id: grp.classification.order-30.proof-through-twice-odd.comparison
+kind: comparison
+cluster: classification
+status: draft
+body: |-
+  **Comparing the two proofs.** They differ only in how the subgroup of order $15$ is found, and the two ways are different ideas.
+
+  - Proof A uses the Sylow theorems and the arithmetic of $30$: it needs the lists $\lbrace 1, 10 \rbrace$ and $\lbrace 1, 6 \rbrace$ and the inequality $44 > 30$. It shows more than it needs, namely that a subgroup of order $3$ or one of order $5$ is normal, and it generalises in a different direction: to orders $pqr$, where the same count shows that some Sylow subgroup is normal ([[grp.sylow.order-pqr]]). It says nothing about $2m$ for other odd $m$.
+  - Proof B finds the subgroup of order $15$ without the Sylow theorems, from Cayley's theorem, the sign and an involution; the Sylow theorems enter only through the cited fact that a group of order $15$ is cyclic. It works for every order $2m$ with $m$ odd, and hands over the uniqueness of the subgroup with it. It hides which Sylow subgroups are normal; that has to be read off afterwards, and Exercise 4 asks for it.
+
+  Both proofs then need the same two further facts: that a group of order $15$ is cyclic, which is where the primes $3$ and $5$ matter ($3$ does not divide $5 - 1$), and the theorem on a cyclic half.
+source:
+  path: lessons/groups/classification/09-order-30.md
+  first: 275
+  last: 291
+source_proof_group:
+- grp.classification.order-30.proof-by-counting
+- grp.classification.order-30.proof-through-twice-odd
+references:
+- grp.sylow.order-pqr

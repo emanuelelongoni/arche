@@ -1,0 +1,14 @@
+id: grp.homs.false-hn-over-n-is-h.witness
+kind: witness
+cluster: homomorphisms
+status: draft
+body: |-
+  Let $G = H = C_4 = \langle a \rangle$ and $N = \langle a^2 \rangle$, of order $2$. Then $HN = G$, and $HN/N$ has $4/2 = 2$ elements, while $H$ has $4$.
+
+  *Where the argument fails.* Proof A of the corollary sends each coset of $N$ in $HN$ to "its" element of $H$. Here the coset $N = \lbrace e, a^2 \rbrace$ contains two elements of $H$, so the rule does not define a map. The step "if $hN = h'N$ then $h = h'$" used $h^{-1}h' \in H \cap N = \lbrace e \rbrace$, and here $H \cap N = \langle a^2 \rangle$. What is true is $HN/N \cong H/(H \cap N) = C_4/\langle a^2 \rangle$. For finite groups, $HN/N \cong H$ forces $|H \cap N| = 1$ by counting; for infinite groups it does not (Exercise 14).
+source:
+  path: lessons/groups/homomorphisms/06-second-isomorphism.md
+  first: 370
+  last: 378
+refutes: grp.homs.false-hn-over-n-is-h
+references: []

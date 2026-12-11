@@ -1,0 +1,38 @@
+id: grp.zoo.dn-conjugacy-classes.proof-centralisers-and-class-sizes
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof 2 of the class theorem: centralisers first, then a few conjugates fill the class.**
+
+  *Idea.* Compute each centraliser by deciding which normal forms commute with a given element. Orbit–stabiliser then gives the size of each class, and conjugating by rotations alone already produces that many elements.
+
+  Let $n \ge 3$ and act on $D_n$ by conjugation ([[tech.act-by-conjugation-on-elements]]).
+
+  *A reflection $x = s r^k$.* A rotation $r^j$ commutes with $x$ iff $r^j s r^k = s r^k r^j$, that is $s r^{k - j} = s r^{k + j}$, that is $r^{2j} = e$. A reflection $s r^j$ commutes with $x$ iff $(s r^j)(s r^k) = (s r^k)(s r^j)$, that is $r^{k - j} = r^{j - k}$, that is $n \mid 2(j - k)$. For odd $n$, $n \mid 2i$ only when $n \mid i$, so $C(x) = \lbrace e, s r^k \rbrace$. For even $n$, $n \mid 2i$ when $i \equiv 0$ or $n/2 \pmod n$, so $C(x) = \lbrace e, r^{n/2}, s r^k, s r^{k + n/2} \rbrace$. By [[grp.actions.orbit-stabiliser-finite-count]] the class of $x$ has $2n/2 = n$ elements for odd $n$ and $2n/4 = n/2$ for even $n$. Conjugating by rotations gives the elements $r^j x r^{-j} = s r^{k - 2j}$, and as $j$ runs from $0$ to $n - 1$ the exponent $k - 2j$ takes $n/\gcd(2, n)$ distinct values modulo $n$ (the order of $2$ in $\mathbb{Z}/n$, by [[grp.foundations.order-of-power]] written additively). That is $n$ values for odd $n$ and $n/2$ for even $n$, the whole class in each case. These values are all of $\mathbb{Z}/n$ for odd $n$ and the residues with the parity of $k$ for even $n$.
+
+  *A rotation $x = r^k$.* The centraliser contains $\langle r \rangle$. A reflection $s r^j$ commutes with $r^k$ iff $s r^{j + k} = s r^{j - k}$, that is $r^{2k} = e$. So $C(x) = D_n$ if $n \mid 2k$ and $C(x) = \langle r \rangle$ otherwise, and the class has $1$ or $2$ elements. It contains $r^k$ and $s r^k s^{-1} = r^{-k}$, so it is $\lbrace r^k, r^{-k} \rbrace$.
+
+  The count of classes and the class equation follow as in Proof 1. $\blacksquare$
+source:
+  path: lessons/groups/zoo/05-dihedral-subgroups-and-centre.md
+  first: 256
+  last: 273
+cited_uses:
+- atom: grp.actions.orbit-stabiliser-finite-count
+  citation: (N3) of [[grp.zoo.dn]]; [[grp.actions.orbit-stabiliser-finite-count]], [[grp.foundations.order-of-power]].
+- atom: grp.foundations.order-of-power
+  citation: (N3) of [[grp.zoo.dn]]; [[grp.actions.orbit-stabiliser]], [[grp.foundations.order-of-power]].
+- atom: grp.zoo.dn
+  citation: (N3) of [[grp.zoo.dn]]; [[grp.actions.orbit-stabiliser]], [[grp.foundations.order-of-power]].
+legacy_target: grp.zoo.dn-conjugacy-classes
+references:
+- grp.actions.orbit-stabiliser-finite-count
+- grp.foundations.order-of-power
+- grp.zoo.dn
+- tech.act-by-conjugation-on-elements
+annotations:
+  uses_note:
+  - (N3) of [[grp.zoo.dn]]; [[grp.actions.orbit-stabiliser-finite-count]], [[grp.foundations.order-of-power]].
+  packaging:
+  - 'Direct: compute stabilisers, then an orbit of the known size.'

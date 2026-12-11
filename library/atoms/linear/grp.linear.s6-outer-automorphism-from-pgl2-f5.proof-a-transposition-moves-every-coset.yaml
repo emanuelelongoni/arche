@@ -1,0 +1,34 @@
+id: grp.linear.s6-outer-automorphism-from-pgl2-f5.proof-a-transposition-moves-every-coset
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof B of statement 3: a transposition moves every coset.**
+
+  *Idea.* Look at one element instead of a subgroup. A fixed coset of $g$ means that a conjugate of $g$ lies in $H$ ([[tech.interpret-the-fixed-points]]), and $H$ contains no transposition.
+
+  Take statements 1 and 2 as proved above. Let $\tau$ be a transposition. It fixes the coset $gH$ exactly when $\tau g H = gH$, that is, when $g^{-1} \tau g \in H$. Now $g^{-1} \tau g$ is again a transposition, so it fixes four of the six points; but an element of $H = PGL_2(\mathbb{F}_5)$ other than the identity fixes at most two points of $P^1(\mathbb{F}_5)$ ([[grp.linear.fixed-points-of-mobius-maps]], statement 2). So $\tau$ fixes no coset. Then $\theta(\tau)$ is a permutation of six things of order $2$ without fixed points: a product of three disjoint transpositions. So $\alpha(\tau)$ is a product of three disjoint transpositions.
+
+  An inner automorphism $g \mapsto \sigma g \sigma^{-1}$ carries each permutation to one of the same cycle type ([[grp.permutations.conjugation-relabels]]). So $\alpha$ is not inner. $\blacksquare$
+source:
+  path: lessons/groups/linear/11-exceptional-isomorphisms.md
+  first: 593
+  last: 606
+cited_uses:
+- atom: grp.linear.fixed-points-of-mobius-maps
+  citation: '[[grp.linear.fixed-points-of-mobius-maps]], [[grp.permutations.conjugation-relabels]], and
+    statements 1 and 2.'
+- atom: grp.permutations.conjugation-relabels
+  citation: '[[grp.linear.fixed-points-of-mobius-maps]], [[grp.permutations.conjugation-relabels]], and
+    statements 1 and 2.'
+legacy_target: grp.linear.s6-outer-automorphism-from-pgl2-f5
+references:
+- grp.linear.fixed-points-of-mobius-maps
+- grp.permutations.conjugation-relabels
+- tech.interpret-the-fixed-points
+annotations:
+  uses_note:
+  - '[[grp.linear.fixed-points-of-mobius-maps]], [[grp.permutations.conjugation-relabels]], and statements
+    1 and 2.'
+  packaging:
+  - Direct, then contraposition for the last line.

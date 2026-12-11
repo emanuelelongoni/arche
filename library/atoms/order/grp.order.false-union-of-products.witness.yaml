@@ -1,0 +1,15 @@
+id: grp.order.false-union-of-products.witness
+kind: witness
+cluster: order
+status: draft
+body: |-
+  $A = B = \lbrace 1 \rbrace$ and $C = D = \lbrace 2 \rbrace$: the left side has the two pairs $(1, 1)$ and $(2, 2)$, the right side has four. In group theory: in a direct product $H \times K$ of non-trivial groups ([[grp.products.direct-product]]), the union of the subgroups $H \times \lbrace e \rbrace$ and $\lbrace e \rbrace \times K$ is not $H \times K$; for $H = K = C_2$ it has $3$ of the $4$ elements, and the subgroup they generate is all of $H \times K$.
+
+  *Where the argument fails.* A pair in the right side has its first coordinate in $A$ or in $C$, and its second in $B$ or in $D$, and the two "or"s may be answered differently: the pair $(1, 2)$ has its first coordinate from the first product and its second from the second. The inclusion $\subseteq$ does hold.
+source:
+  path: lessons/groups/order/01-sets-families-multisets.md
+  first: 434
+  last: 442
+refutes: grp.order.false-union-of-products
+references:
+- grp.products.direct-product

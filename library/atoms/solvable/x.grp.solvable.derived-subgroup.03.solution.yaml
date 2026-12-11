@@ -1,0 +1,56 @@
+id: x.grp.solvable.derived-subgroup.03.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) True. (d) True.
+
+  (a) By [[grp.solvable.abelian-quotient-criterion]], $G' \le N$ and $G' \le M$, so $G' \le N \cap M$. The intersection of two normal subgroups is normal, so the criterion again gives that $G/(N \cap M)$ is abelian. (Another route: $g \mapsto (gN, gM)$ is a homomorphism from $G$ to the abelian group $G/N \times G/M$ with kernel $N \cap M$.)
+
+  (b) False for $G = S_3$ and $N = A_3$: $A_3$ is cyclic of order $3$, $S_3 / A_3$ has order $2$, both are abelian, and $S_3$ is not.
+
+  (c) Let $G' = \lbrace e, c \rbrace$. $G'$ is normal, so for each $g \in G$, $gcg^{-1} \in G'$; and $gcg^{-1} \ne e$ because $c \ne e$. So $gcg^{-1} = c$, that is, $c$ commutes with every $g$.
+
+  (d) $N'$ is characteristic in $N$ by [[grp.solvable.derived-subgroup-functorial]], statement 1. For $g \in G$, conjugation by $g$ maps $N$ onto $N$ (as $N$ is normal), so its restriction to $N$ is an automorphism of $N$, and it maps $N'$ onto $N'$. So $gN'g^{-1} = N'$.
+source:
+  path: lessons/groups/solvable/02-derived-subgroup.md
+  first: 419
+  last: 445
+solves: x.grp.solvable.derived-subgroup.03
+techniques:
+- atom: tech.map-into-a-product-by-components
+  citation: '[[tech.translate-into-commutator-language]] in (a), and [[tech.map-into-a-product-by-components]]
+    in its second route; [[tech.search-the-small-groups-first]] in (b); [[tech.pass-through-a-characteristic-subgroup]]
+    in (d).'
+- atom: tech.pass-through-a-characteristic-subgroup
+  citation: '[[tech.translate-into-commutator-language]] in (a), and [[tech.map-into-a-product-by-components]]
+    in its second route; [[tech.search-the-small-groups-first]] in (b); [[tech.pass-through-a-characteristic-subgroup]]
+    in (d).'
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.translate-into-commutator-language]] in (a), and [[tech.map-into-a-product-by-components]]
+    in its second route; [[tech.search-the-small-groups-first]] in (b); [[tech.pass-through-a-characteristic-subgroup]]
+    in (d).'
+- atom: tech.translate-into-commutator-language
+  citation: '[[tech.translate-into-commutator-language]] in (a), and [[tech.map-into-a-product-by-components]]
+    in its second route; [[tech.search-the-small-groups-first]] in (b); [[tech.pass-through-a-characteristic-subgroup]]
+    in (d).'
+references:
+- grp.solvable.abelian-quotient-criterion
+- grp.solvable.derived-series
+- grp.solvable.derived-subgroup-functorial
+- grp.solvable.solvable-group
+- tech.map-into-a-product-by-components
+- tech.pass-through-a-characteristic-subgroup
+- tech.search-the-small-groups-first
+- tech.translate-into-commutator-language
+annotations:
+  technique_note:
+  - '[[tech.translate-into-commutator-language]] in (a), and [[tech.map-into-a-product-by-components]]
+    in its second route; [[tech.search-the-small-groups-first]] in (b); [[tech.pass-through-a-characteristic-subgroup]]
+    in (d).'
+  related_uses:
+  - Part (b) is the first sign that groups built from abelian pieces need not be abelian, which is what
+    [[grp.solvable.solvable-group]] is about. Part (d), applied again and again, shows that every term
+    of the derived series of a normal subgroup is normal in the whole group ([[grp.solvable.derived-series]]).
+    The argument of (c) shows that every normal subgroup of order $2$ is central; Exercise 8 finds another
+    kind of normal subgroup that must be central.

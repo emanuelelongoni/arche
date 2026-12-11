@@ -1,0 +1,27 @@
+id: x.grp.zoo.dihedral-groups.09.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** C, F, B, I, A, E, H. Lines D and G do not belong.
+
+  C makes the assumption. F draws the first value of $xrx$ from it. B computes $xrx$ again without the assumption ("But"), and I compares "the two values", so B must follow F and I must follow B. A starts from $r = r^{-1}$ ("Hence"), E uses $\langle r \rangle = \lbrace e, r \rbrace$ together with $x \in \langle r \rangle$, and H ends the proof.
+
+  Line G assumes the group is abelian, which is not given and is false in $D_3$. Line D is false in general (take $x, y$ two distinct reflections in $D_3$: $r$ has order $3$) and is not used.
+
+  This is the step of [[grp.zoo.dn-two-involutions.proof-product-plays-the-rotation]] that makes a hypothesis on the order of the group unnecessary.
+source:
+  path: lessons/groups/zoo/04-dihedral-groups.md
+  first: 707
+  last: 736
+solves: x.grp.zoo.dihedral-groups.09
+techniques: []
+references:
+- grp.zoo.dn-presentation-rotation-reflection
+- grp.zoo.dn-two-involutions.proof-product-plays-the-rotation
+annotations:
+  technique_note:
+  - None from the registry. The proof evaluates $xrx$ once with the assumption and once without, and compares.
+  related_uses:
+  - The same comparison, an element that both commutes with $r$ and inverts it, gives part 4 of [[grp.zoo.dn-presentation-rotation-reflection]]
+    and, in the next lesson of the cluster, the centre of $D_n$.

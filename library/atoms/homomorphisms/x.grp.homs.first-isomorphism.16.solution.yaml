@@ -1,0 +1,38 @@
+id: x.grp.homs.first-isomorphism.16.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  (a) Let $f : \mathbb{Q} \to H$ be a homomorphism, with $H$ finite of order $n$ and written multiplicatively. Let $x \in \mathbb{Q}$. Then $x/n \in \mathbb{Q}$ and $x$ is the sum of $n$ copies of $x/n$, so $f(x) = f(x/n)^n$. The $n$-th power of every element of a group of order $n$ is the identity, because the order of an element divides the order of the group ([[grp.cosets.order-of-element-divides]]). So $f(x) = e$.
+
+  (b) Let $N$ be a subgroup of $\mathbb{Q}$ of finite index. Since $\mathbb{Q}$ is abelian, $N$ is normal, and $\mathbb{Q}/N$ is a finite group. The projection $\pi : \mathbb{Q} \to \mathbb{Q}/N$ is a homomorphism to a finite group, so it is trivial by (a): $\pi(x) = N$ for all $x$. Hence $N = \ker \pi = \mathbb{Q}$.
+
+  (c) Let $f : G \to \mathbb{Z}$ be a homomorphism with $G$ finite, and let $a \in G$ have order $m \ge 1$. Then $m \cdot f(a) = f(a^m) = f(e) = 0$ in $\mathbb{Z}$, and $m \ne 0$, so $f(a) = 0$. $\blacksquare$
+source:
+  path: lessons/groups/homomorphisms/05-first-isomorphism.md
+  first: 937
+  last: 958
+solves: x.grp.homs.first-isomorphism.16
+techniques:
+- atom: tech.work-in-a-quotient
+  citation: '[[tech.work-in-a-quotient]] in (b): the question whether $x$ lies in $N$ becomes the question
+    whether the coset of $x$ is the identity of a finite group, where (a) applies.'
+references:
+- grp.abelian.divisible-group
+- grp.cosets.order-of-element-divides
+- grp.cosets.power-lands-in-finite-index
+- grp.foundations.q-no-maximal-subgroup
+- grp.foundations.torsion
+- grp.zoo.q-and-q-mod-z
+- tech.work-in-a-quotient
+annotations:
+  technique_note:
+  - '[[tech.work-in-a-quotient]] in (b): the question whether $x$ lies in $N$ becomes the question whether
+    the coset of $x$ is the identity of a finite group, where (a) applies.'
+  related_uses:
+  - The property of $\mathbb{Q}$ used in (a), that every element can be divided by every positive integer,
+    defines a divisible group ([[grp.abelian.divisible-group]]); the same proofs work for $\mathbb{Q}/\mathbb{Z}$,
+    $\mathbb{R}$ and $\mathbb{T}$ ([[grp.zoo.q-and-q-mod-z]]). Part (b) is a step in showing that $\mathbb{Q}$
+    has no maximal subgroup ([[grp.foundations.q-no-maximal-subgroup]]). The general fact behind (a) is
+    [[grp.cosets.power-lands-in-finite-index]]. Part (c) holds with any group that has no element of finite
+    order other than the identity in place of $\mathbb{Z}$ ([[grp.foundations.torsion]]).

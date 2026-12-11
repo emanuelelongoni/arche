@@ -1,0 +1,31 @@
+id: grp.linear.psl2-f5-is-a5
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  **Theorem ($PSL_2(\mathbb{F}_5) \cong A_5$ and $PGL_2(\mathbb{F}_5) \cong S_5$).** For $k \in \mathbb{F}_5$ let $V_k$ be the set of the four Möbius maps
+
+  $$z \mapsto z, \qquad r_k : z \mapsto 2k - z, \qquad s_k : z \mapsto k + \frac{1}{z - k}, \qquad u_k : z \mapsto k - \frac{1}{z - k} .$$
+
+  1. Each $V_k$ is a subgroup of $PSL_2(\mathbb{F}_5)$ of order $4$, the five subgroups are different, and the set $\mathcal{V} = \lbrace V_0, \dots, V_4 \rbrace$ is closed under conjugation by every element of $PGL_2(\mathbb{F}_5)$.
+  2. Sending $g$ to the permutation $k \mapsto k'$ defined by $g V_k g^{-1} = V_{k'}$ is an isomorphism $\rho : PGL_2(\mathbb{F}_5) \to S_5$, where $S_5$ is the group of permutations of $\lbrace 0, 1, 2, 3, 4 \rbrace$. It maps $PSL_2(\mathbb{F}_5)$ onto $A_5$, and
+
+  $$\rho(z \mapsto z + 1) = (0\ 1\ 2\ 3\ 4), \qquad \rho(z \mapsto -1/z) = (1\ 2)(3\ 4), \qquad \rho(z \mapsto 2z) = (1\ 2\ 4\ 3).$$
+
+  3. In the other direction, there is an isomorphism $\varphi$ from the group $S_5$ of permutations of $\lbrace 1, 2, 3, 4, 5 \rbrace$ onto $PGL_2(\mathbb{F}_5)$ with
+
+  $$\varphi\big((1\ 2\ 3\ 4\ 5)\big) = \big(z \mapsto z + 1\big), \qquad \varphi\big((1\ 2)\big) = \Big(z \mapsto \frac{3(z + 1)}{z + 2}\Big),$$
+
+  and it maps $A_5$ onto $PSL_2(\mathbb{F}_5)$.
+
+  The five groups $V_k$ are all the Sylow $2$-subgroups of $PSL_2(\mathbb{F}_5)$.
+source:
+  path: lessons/groups/linear/11-exceptional-isomorphisms.md
+  first: 233
+  last: 250
+references: []
+relations:
+- relation: uses
+  target: grp.sylow.simple-of-order-60
+  reason: One planned proof that PSL_2(F_5) is A_5 shows that it is simple of order 60 and applies the
+    theorem.

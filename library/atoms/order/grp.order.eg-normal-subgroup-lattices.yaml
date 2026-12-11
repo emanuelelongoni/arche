@@ -1,0 +1,19 @@
+id: grp.order.eg-normal-subgroup-lattices
+kind: example
+cluster: order
+status: draft
+body: |-
+  **Example (lattices of normal subgroups).**
+
+  - $\operatorname{NSub}(D_4)$ has six elements: $\lbrace e \rbrace$, $Z$, $\langle r \rangle$, $K_1$, $K_2$, $D_4$. Above $Z$ it is all of the interval $[Z, D_4]$ of $\operatorname{Sub}(D_4)$, which by [[grp.order.correspondence-lattice-isomorphism]] is a copy of $\operatorname{Sub}(D_4/Z) \cong \operatorname{Sub}(V_4)$; below $Z$ there is only $\lbrace e \rbrace$. Joins agree with those of $\operatorname{Sub}(D_4)$, as [[grp.order.normal-subgroup-lattice]] says: for instance $K_1 \vee K_2 = K_1 K_2 = D_4$.
+  - $\operatorname{NSub}(A_4)$ is the chain $\lbrace e \rbrace < V < A_4$, and $\operatorname{NSub}(S_4)$ is the chain $\lbrace e \rbrace < V < A_4 < S_4$ ([[grp.permutations.normal-subgroups-of-s4]]). In both, the normal subgroups form a chain although the subgroups do not.
+  - In $Q_8$ every subgroup is normal: $\lbrace 1 \rbrace$, $\lbrace \pm 1 \rbrace$ and $Q_8$ are, and each of $\langle i \rangle$, $\langle j \rangle$, $\langle k \rangle$ has index $2$. So $\operatorname{NSub}(Q_8) = \operatorname{Sub}(Q_8)$ although $Q_8$ is not abelian ($ij = k$ and $ji = -k$). Groups with this property are the Dedekind groups ([[grp.cosets.dedekind-group]]).
+source:
+  path: lessons/groups/order/11-subgroup-lattice.md
+  first: 485
+  last: 491
+references:
+- grp.cosets.dedekind-group
+- grp.order.correspondence-lattice-isomorphism
+- grp.order.normal-subgroup-lattice
+- grp.permutations.normal-subgroups-of-s4

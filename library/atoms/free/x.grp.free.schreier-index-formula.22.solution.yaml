@@ -1,0 +1,80 @@
+id: x.grp.free.schreier-index-formula.22.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  Write $N = N_F(H)$ ([[grp.cosets.normaliser]]) and let $V$ be the set of vertices of $\Gamma_H$, the right cosets of $H$.
+
+  *Step 1: $N$ acts on the coset graph.* For $g \in N$ define $\varphi_g(Hw) = Hgw$. This is well defined: if $Hw = Hw'$, then $w'w^{-1} \in H$, so $g\,w'w^{-1}g^{-1} \in H$ because $g$ normalises $H$, that is, $Hgw' = Hgw$. It carries the edge labelled $x$ from $Hw$ (to $Hwx$) to the edge labelled $x$ from $Hgw$ (to $Hgwx$), so it is a morphism of $X$-graphs from $\Gamma_H$ to itself; it need not fix the base vertex. Also $\varphi_g(\varphi_{g'}(Hw)) = Hgg'w = \varphi_{gg'}(Hw)$ and $\varphi_e$ is the identity. So $g \mapsto \varphi_g$ is an action of $N$ on $V$ ([[grp.actions.action]]) by isomorphisms of the $X$-graph $\Gamma_H$.
+
+  *Step 2: who fixes a vertex.* $\varphi_g(Hw) = Hw$ means $Hgw = Hw$, that is, $Hg = H$, that is, $g \in H$. So the stabiliser in $N$ of every vertex is $H$.
+
+  *Step 3: a finite set that $N$ preserves.* Let $\Omega \subseteq V$ be the set of vertices that lie on cyclically reduced closed walks of $\Gamma_H$. An isomorphism of $X$-graphs carries a cyclically reduced closed walk to a cyclically reduced closed walk, so each $\varphi_g$ maps $\Omega$ to itself. $\Omega$ lies in the core of $H$ (statement 2 of [[grp.free.core-graph]]), which is finite because $H$ is finitely generated (statement 3). And $\Omega$ is not empty: take $h \ne e$ in $H$ and write its reduced word as $u\,c\,u^{-1}$ with $c$ cyclically reduced and not empty; then $(Hu) \cdot c = Huc = H\,(ucu^{-1})\,u = Hu$, so $c$ is read along a closed walk at $Hu$, cyclically reduced because the word $c$ is.
+
+  *Step 4: count.* Choose $\omega \in \Omega$. Its orbit under $N$ lies in $\Omega$, and by [[grp.actions.orbit-stabiliser-index]] and Step 2 the orbit has $[N : H]$ elements. So
+
+  $$[N_F(H) : H] \le \lvert \Omega \rvert \le \lvert V(\mathrm{Core}(H)) \rvert .$$
+
+  *The example.* The core of $\langle a^3 \rangle$ is a triangle of three $a$-edges, with $3$ vertices; so $[N : H] \le 3$. The subgroup $\langle a \rangle$ normalises $H = \langle a^3 \rangle$ and contains it with index $3$. So $H \le \langle a \rangle \le N$ with $[N : H] \le 3 = [\langle a \rangle : H]$, and $N = \langle a \rangle$.
+
+  *Where the hypotheses are used.* "Finitely generated" makes the core finite; a non-trivial normal subgroup of infinite index has $N = F$ and $[N : H]$ infinite. "Non-trivial" makes $\Omega$ non-empty; the trivial subgroup has $N = F$.
+source:
+  path: lessons/groups/free/14-schreier-index-formula.md
+  first: 1419
+  last: 1446
+solves: x.grp.free.schreier-index-formula.22
+techniques:
+- atom: tech.build-a-set-to-act-on
+  citation: '[[tech.let-the-group-act]] and [[tech.build-a-set-to-act-on]]: the normaliser acts on the
+    coset graph, and the circuits give a finite set that the action preserves. [[tech.cyclically-reduce-first]]
+    (proposed in this cluster) in Step 3. [[tech.compute-order-by-orbit-and-stabiliser]] in Step 4, in
+    the form "the size of an orbit is the index of a stabiliser". [[tech.check-well-definedness]] in Step
+    1.'
+- atom: tech.check-well-definedness
+  citation: '[[tech.let-the-group-act]] and [[tech.build-a-set-to-act-on]]: the normaliser acts on the
+    coset graph, and the circuits give a finite set that the action preserves. [[tech.cyclically-reduce-first]]
+    (proposed in this cluster) in Step 3. [[tech.compute-order-by-orbit-and-stabiliser]] in Step 4, in
+    the form "the size of an orbit is the index of a stabiliser". [[tech.check-well-definedness]] in Step
+    1.'
+- atom: tech.compute-order-by-orbit-and-stabiliser
+  citation: '[[tech.let-the-group-act]] and [[tech.build-a-set-to-act-on]]: the normaliser acts on the
+    coset graph, and the circuits give a finite set that the action preserves. [[tech.cyclically-reduce-first]]
+    (proposed in this cluster) in Step 3. [[tech.compute-order-by-orbit-and-stabiliser]] in Step 4, in
+    the form "the size of an orbit is the index of a stabiliser". [[tech.check-well-definedness]] in Step
+    1.'
+- atom: tech.cyclically-reduce-first
+  citation: '[[tech.let-the-group-act]] and [[tech.build-a-set-to-act-on]]: the normaliser acts on the
+    coset graph, and the circuits give a finite set that the action preserves. [[tech.cyclically-reduce-first]]
+    (proposed in this cluster) in Step 3. [[tech.compute-order-by-orbit-and-stabiliser]] in Step 4, in
+    the form "the size of an orbit is the index of a stabiliser". [[tech.check-well-definedness]] in Step
+    1.'
+- atom: tech.let-the-group-act
+  citation: '[[tech.let-the-group-act]] and [[tech.build-a-set-to-act-on]]: the normaliser acts on the
+    coset graph, and the circuits give a finite set that the action preserves. [[tech.cyclically-reduce-first]]
+    (proposed in this cluster) in Step 3. [[tech.compute-order-by-orbit-and-stabiliser]] in Step 4, in
+    the form "the size of an orbit is the index of a stabiliser". [[tech.check-well-definedness]] in Step
+    1.'
+references:
+- grp.actions.action
+- grp.actions.orbit-stabiliser-index
+- grp.cosets.normaliser
+- grp.free.axis-of-a-cyclically-reduced-word
+- grp.free.core-graph
+- grp.free.fg-normal-subgroup-finite-index
+- grp.homs.n-over-c
+- tech.build-a-set-to-act-on
+- tech.check-well-definedness
+- tech.compute-order-by-orbit-and-stabiliser
+- tech.cyclically-reduce-first
+- tech.let-the-group-act
+annotations:
+  technique_note:
+  - '[[tech.let-the-group-act]] and [[tech.build-a-set-to-act-on]]: the normaliser acts on the coset graph,
+    and the circuits give a finite set that the action preserves. [[tech.cyclically-reduce-first]] (proposed
+    in this cluster) in Step 3. [[tech.compute-order-by-orbit-and-stabiliser]] in Step 4, in the form
+    "the size of an orbit is the index of a stabiliser". [[tech.check-well-definedness]] in Step 1.'
+  related_uses:
+  - '[[grp.homs.n-over-c]], where a quotient of the normaliser is embedded in a group of automorphisms
+    (there of the subgroup, here of its coset graph); [[grp.free.fg-normal-subgroup-finite-index]], the
+    case $N = F$; [[grp.free.axis-of-a-cyclically-reduced-word]], where a cyclically reduced word likewise
+    marks out a part of a graph that conjugation must respect.'

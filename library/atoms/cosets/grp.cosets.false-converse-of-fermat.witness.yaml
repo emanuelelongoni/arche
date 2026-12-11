@@ -1,0 +1,14 @@
+id: grp.cosets.false-converse-of-fermat.witness
+kind: witness
+cluster: cosets
+status: draft
+body: |-
+  $341 = 11 \cdot 31$ is not prime, yet $2^{10} = 1024 = 3 \cdot 341 + 1 \equiv 1 \pmod{341}$, so $2^{340} = (2^{10})^{34} \equiv 1 \pmod{341}$. For the stronger form, $561 = 3 \cdot 11 \cdot 17$ is not prime, and $a^{560} \equiv 1 \pmod{561}$ for every $a$ coprime to $561$: by Fermat's little theorem $a^2 \equiv 1 \pmod 3$, $a^{10} \equiv 1 \pmod{11}$ and $a^{16} \equiv 1 \pmod{17}$, and $560 = 2 \cdot 280 = 10 \cdot 56 = 16 \cdot 35$, so each of $3$, $11$, $17$ divides $a^{560} - 1$; being distinct primes, their product $561$ divides it too.
+
+  *Where the argument fails.* A base $a$ that passes is coprime to $n$, since $a \cdot a^{n-2} \equiv 1 \pmod n$; so Fermat's test only checks that $n - 1$ is a multiple of the order of $a$ in $(\mathbb{Z}/n)^\times$. For a prime $n$ that group has $n - 1$ elements, but for a composite $n$ it has $\varphi(n) < n - 1$ elements, and $n - 1$ can still be a multiple of the order of every one of them. For $561$, $\varphi(561) = 2 \cdot 10 \cdot 16 = 320$, every order divides the least common multiple $80$ of $2$, $10$, $16$ (each of these divides $80$, so for $a$ coprime to $561$ the argument of the witness gives $a^{80} \equiv 1$ modulo $3$, $11$ and $17$, hence modulo $561$), and $80$ divides $560$. Exercise 14 counts the bases coprime to $341$ that fail to detect that it is composite.
+source:
+  path: lessons/groups/cosets/02-lagrange.md
+  first: 305
+  last: 313
+refutes: grp.cosets.false-converse-of-fermat
+references: []

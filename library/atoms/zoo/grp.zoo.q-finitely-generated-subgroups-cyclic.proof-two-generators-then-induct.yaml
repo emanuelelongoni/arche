@@ -1,0 +1,32 @@
+id: grp.zoo.q-finitely-generated-subgroups-cyclic.proof-two-generators-then-induct
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof B of [[grp.zoo.q-finitely-generated-subgroups-cyclic]] (two generators, then induction).**
+
+  *Idea.* Two rationals can always be replaced by one, by a formula; repeat.
+
+  *Two generators.* Let $x = a/b$ and $y = c/d$ with $b, d > 0$, and $g = \gcd(ad, bc)$. If $g = 0$ then $a = c = 0$ and both sides of $\langle x, y \rangle = \langle g/(bd) \rangle$ are $\lbrace 0 \rbrace$. Otherwise write $g = u \cdot ad + v \cdot bc$ by Bézout's identity. Then
+
+  $$\frac{g}{bd} = u \cdot \frac{a}{b} + v \cdot \frac{c}{d} \in \langle x, y \rangle, \qquad x = \frac{ad}{g} \cdot \frac{g}{bd}, \qquad y = \frac{bc}{g} \cdot \frac{g}{bd},$$
+
+  where $ad/g$ and $bc/g$ are integers. So $\langle x, y \rangle = \langle g/(bd) \rangle$.
+
+  *Induction on the number $k$ of generators.* For $k = 1$ there is nothing to prove. For $k \ge 2$, the subgroup $\langle x_1, \dots, x_{k-1} \rangle$ is $\langle w \rangle$ for some rational $w$ by the inductive hypothesis. Then $\langle x_1, \dots, x_k \rangle = \langle w, x_k \rangle$, since each side contains the generators of the other, and this is cyclic by the case of two generators. $\blacksquare$
+source:
+  path: lessons/groups/zoo/14-rationals-and-pruefer-groups.md
+  first: 269
+  last: 287
+cited_uses:
+- atom: grp.foundations.generated-subgroup
+  citation: Bézout's identity; [[grp.foundations.generated-subgroup]].
+legacy_target: grp.zoo.q-finitely-generated-subgroups-cyclic
+references:
+- grp.foundations.generated-subgroup
+- grp.zoo.q-finitely-generated-subgroups-cyclic
+annotations:
+  uses_note:
+  - Bézout's identity; [[grp.foundations.generated-subgroup]].
+  packaging:
+  - Induction on the number of generators.

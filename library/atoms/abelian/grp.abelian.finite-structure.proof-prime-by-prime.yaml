@@ -1,0 +1,52 @@
+id: grp.abelian.finite-structure.proof-prime-by-prime
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **Proof of the structure theorem: one prime at a time.**
+
+  *Idea.* Both existence and uniqueness reduce to the primary components, which are determined as subgroups; inside each, use the theorem for $p$-groups ([[tech.argue-one-prime-at-a-time]]).
+
+  *Existence.* Let $p_1, \dots, p_t$ be the primes dividing $|G|$. By [[grp.abelian.primary-decomposition]], $G$ is the internal direct product of $G_{p_1}, \dots, G_{p_t}$, and each $G_{p_j}$ is a finite abelian $p_j$-group ([[grp.abelian.primary-component]]). By [[grp.abelian.p-group-product-of-cyclics]], each $G_{p_j}$ is the internal direct product of non-trivial cyclic subgroups of $p_j$-power order. Every element of $G$ is in exactly one way a product of one element from each $G_{p_j}$, and each of those is in exactly one way a product of one element from each of its cyclic factors. So every element of $G$ is in exactly one way a product of one element from each of the cyclic factors of all the $G_{p_j}$ together: these factors form a primary cyclic decomposition of $G$. If $G$ is trivial, $t = 0$ and the decomposition is empty.
+
+  *Uniqueness.* Let $Z_1, \dots, Z_s$ be a primary cyclic decomposition of $G$. For each prime $p$ that occurs among the orders, let $P_p$ be the set of products of elements of the $Z_i$ of $p$-power order. Grouping the factors of an expression $z_1 \cdots z_s$ by prime writes every element of $G$ as a product of one element from each $P_p$; and two such products, each expanded into elements of the $Z_i$, are two expressions in the $Z_i$, so they agree. So $G$ is the internal direct product of the subgroups $P_p$, and each $P_p$ is the internal direct product of its own $Z_i$, so $|P_p|$ is a power of $p$ and $P_p$ is not trivial. By [[grp.abelian.primary-decomposition-unique]], the primes that occur are the primes dividing $|G|$, and $P_p = G_p$ for each of them. So the $Z_i$ of $p$-power order form a decomposition of $G_p$ into non-trivial cyclic subgroups, and by [[grp.abelian.type-of-p-group-unique]] their number and orders are determined by $G_p$, which is determined by $G$.
+
+  *The formula.* An element $g$ with $g^{p^k} = e$ has order dividing $p^k$, so it lies in $G_p$; hence $G[p^k] = G_p[p^k]$ for every $k \ge 0$. The factors $Z_i$ whose order is divisible by $p^k$ are the factors of $G_p$ of order at least $p^k$, and by [[grp.abelian.type-of-p-group-unique]] there are $\log_p (|G_p[p^k]| / |G_p[p^{k-1}]|) = \log_p (|G[p^k]| / |G[p^{k-1}]|)$ of them. $\blacksquare$
+
+
+  The formula can also be had without the uniqueness of the primary decomposition: [[grp.abelian.size-of-killed-subgroup]] applies to the whole decomposition $Z_1, \dots, Z_s$ at once, and a factor whose order is a power of a prime other than $p$ contributes $\gcd(p^k, n_i) = 1$. That is Proof A for $p$-groups with the primes left mixed, so the same idea; no proof of existence by a different idea is given here, since existence is the work of the two lessons before this one.
+source:
+  path: lessons/groups/abelian/06-finite-structure.md
+  first: 251
+  last: 266
+cited_uses:
+- atom: grp.abelian.p-group-product-of-cyclics
+  citation: '[[grp.abelian.primary-decomposition]], [[grp.abelian.primary-component]], [[grp.abelian.p-group-product-of-cyclics]],
+    [[grp.abelian.primary-decomposition-unique]], [[grp.abelian.type-of-p-group-unique]].'
+- atom: grp.abelian.primary-component
+  citation: '[[grp.abelian.primary-decomposition]], [[grp.abelian.primary-component]], [[grp.abelian.p-group-product-of-cyclics]],
+    [[grp.abelian.primary-decomposition-unique]], [[grp.abelian.type-of-p-group-unique]].'
+- atom: grp.abelian.primary-decomposition
+  citation: '[[grp.abelian.primary-decomposition]], [[grp.abelian.primary-component]], [[grp.abelian.p-group-product-of-cyclics]],
+    [[grp.abelian.primary-decomposition-unique]], [[grp.abelian.type-of-p-group-unique]].'
+- atom: grp.abelian.primary-decomposition-unique
+  citation: '[[grp.abelian.primary-decomposition]], [[grp.abelian.primary-component]], [[grp.abelian.p-group-product-of-cyclics]],
+    [[grp.abelian.primary-decomposition-unique]], [[grp.abelian.type-of-p-group-unique]].'
+- atom: grp.abelian.type-of-p-group-unique
+  citation: '[[grp.abelian.primary-decomposition]], [[grp.abelian.primary-component]], [[grp.abelian.p-group-product-of-cyclics]],
+    [[grp.abelian.primary-decomposition-unique]], [[grp.abelian.type-of-p-group-unique]].'
+legacy_target: grp.abelian.finite-structure
+references:
+- grp.abelian.p-group-product-of-cyclics
+- grp.abelian.primary-component
+- grp.abelian.primary-decomposition
+- grp.abelian.primary-decomposition-unique
+- grp.abelian.size-of-killed-subgroup
+- grp.abelian.type-of-p-group-unique
+- tech.argue-one-prime-at-a-time
+annotations:
+  uses_note:
+  - '[[grp.abelian.primary-decomposition]], [[grp.abelian.primary-component]], [[grp.abelian.p-group-product-of-cyclics]],
+    [[grp.abelian.primary-decomposition-unique]], [[grp.abelian.type-of-p-group-unique]].'
+  packaging:
+  - Direct, one prime at a time.

@@ -1,0 +1,21 @@
+id: grp.permutations.false-simple-means-no-proper-subgroups.witness
+kind: witness
+cluster: permutations
+status: draft
+body: |-
+  $A_5$ is simple and has subgroups of orders $2, 3, 4, 5, 6, 10$ and $12$:
+
+  $$\begin{aligned}
+  &\langle (1\,2)(3\,4) \rangle, \qquad \langle (1\,2\,3) \rangle, \qquad V_5, \qquad \langle (1\,2\,3\,4\,5) \rangle, \\
+  &\langle (1\,2\,3),\ (1\,2)(4\,5) \rangle \text{ of order } 6, \qquad \langle (1\,2\,3\,4\,5),\ (2\,5)(3\,4) \rangle \text{ of order } 10, \\
+  &\text{the even permutations fixing the point } 5, \text{ of order } 12 .
+  \end{aligned}$$
+
+  *Where the argument fails.* Simplicity restricts the *normal* subgroups only. A subgroup $H$ is normal when $g H g^{-1} = H$ for every $g$, and none of the subgroups above passes that test. For instance, conjugating $(1\,2\,3)$ by $(1\,2)(3\,4)$ gives $(2\,1\,4) = (1\,4\,2)$, which is not in $\langle (1\,2\,3) \rangle$. The same false statement, with $A_5$ again as the witness, is [[grp.homs.false-simple-has-no-subgroups]].
+source:
+  path: lessons/groups/permutations/10-a5-simple.md
+  first: 434
+  last: 448
+refutes: grp.permutations.false-simple-means-no-proper-subgroups
+references:
+- grp.homs.false-simple-has-no-subgroups

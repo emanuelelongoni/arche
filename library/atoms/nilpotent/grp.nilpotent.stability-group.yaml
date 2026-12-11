@@ -1,0 +1,21 @@
+id: grp.nilpotent.stability-group
+kind: definition
+cluster: nilpotent
+status: draft
+body: |-
+  **Definition and proposition (the stability group of a chain).** Let $\mathcal{G}$ be a chain $G = G_0 \ge G_1 \ge \dots \ge G_n = 1$ of $n$ steps in $G$. An automorphism $a$ of $G$ *stabilises* $\mathcal{G}$ if
+
+  $$x^{-1} a(x) \in G_{i+1} \qquad \text{for all } i \text{ with } 0 \le i < n \text{ and all } x \in G_i ,$$
+
+  that is, if $a(x) \in x G_{i+1}$: $a$ moves each element of $G_i$ only within its left coset of $G_{i+1}$. The *stability group* $\mathrm{St}(\mathcal{G})$ is the set of automorphisms of $G$ that stabilise $\mathcal{G}$.
+
+  1. Every $a \in \mathrm{St}(\mathcal{G})$ maps each $G_i$ onto itself: $a(G_i) = G_i$.
+  2. $\mathrm{St}(\mathcal{G})$ is a subgroup of $\mathrm{Aut}(G)$.
+  3. If $\mathcal{G}$ is a normal chain, then $a \in \mathrm{Aut}(G)$ lies in $\mathrm{St}(\mathcal{G})$ exactly when, for each $i$, $a(G_i) = G_i$ and the automorphism $x G_{i+1} \mapsto a(x) G_{i+1}$ of the factor $G_i / G_{i+1}$ that $a$ induces is the identity. In that case $x^{-1} a(x) \in G_{i+1}$ and $a(x) x^{-1} \in G_{i+1}$ are the same condition, because each is a conjugate of the other by $x$.
+
+  Parts 1 and 2 hold for chains of subgroups that need not be normal; they use that the chain ends at $1$.
+source:
+  path: lessons/groups/nilpotent/08-stability-groups.md
+  first: 134
+  last: 146
+references: []

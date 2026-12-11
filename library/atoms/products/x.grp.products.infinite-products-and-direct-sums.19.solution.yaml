@@ -1,0 +1,30 @@
+id: x.grp.products.infinite-products-and-direct-sums.19.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  (a) Let $\varphi_n : C_2 \to \operatorname{Sym}(\mathbb{N})$ send $1$ to $\tau_n$; it is a homomorphism since $\tau_n^2 = e$. For $m \neq n$, $\tau_m$ and $\tau_n$ move disjoint pairs of points, so they commute, and so do the images. By [[grp.products.homs-from-sum-commuting-images]] there is exactly one homomorphism $\varphi$ with $\varphi \circ \iota_n = \varphi_n$, namely $\varphi(f) = \prod_{n \in \operatorname{supp} f} \tau_n$. Injective: if $f \neq 0$ and $n \in \operatorname{supp} f$, then $\varphi(f)$ sends $2n - 1$ to $2n$, since $\tau_n$ does and the other factors fix both points. So the kernel is $0$.
+
+  (b) $\sigma_f$ is a well-defined permutation of $\mathbb{N}$: the pairs $\lbrace 2n - 1, 2n \rbrace$ partition $\mathbb{N}$, and $\sigma_f$ acts on each pair separately, as the swap or the identity according as $f(n) = 1$ or $0$. For $f, g$ in the product, $\sigma_f \sigma_g$ acts on the pair of index $n$ as the swap composed $f(n) + g(n)$ times, that is, as the swap exactly when $(f + g)(n) = 1$. So $\sigma_f \sigma_g = \sigma_{f+g}$. It is injective because $\sigma_f$ swaps $2n - 1$ and $2n$ for each $n \in \operatorname{supp} f$, so $\sigma_f = e$ only for $f = 0$. For $f$ of finite support, $\sigma_f$ is the finite product in (a).
+
+  (c) $\prod_n C_2$ is uncountable ([[grp.products.cardinality-of-products]]) and embeds in $\operatorname{Sym}(\mathbb{N})$. The map in (b) is not an infinite product in the group: each $\sigma_f$ is defined point by point, and each point of $\mathbb{N}$ is moved by at most one $\tau_n$. The homomorphism property is checked on each pair separately, again with no infinite product. What a group lacks is a way to multiply infinitely many elements in general; a particular group of functions may still allow a pointwise construction like this one.
+source:
+  path: lessons/groups/products/06-infinite-products-and-direct-sums.md
+  first: 929
+  last: 946
+solves: x.grp.products.infinite-products-and-direct-sums.19
+techniques: []
+references:
+- grp.permutations.cycle-decomposition
+- grp.products.cardinality-of-products
+- grp.products.eg-finitary-permutations
+- grp.products.homs-from-sum-commuting-images
+annotations:
+  technique_note:
+  - None from the registry. (a) applies the theorem on maps out of a direct sum; (b) defines the permutation
+    separately on each block of a partition of $\mathbb{N}$.
+  related_uses:
+  - The image of (a) lies in the finitary permutations of [[grp.products.eg-finitary-permutations]]; the
+    image of (b) does not, since $\sigma_f$ moves infinitely many points when $f$ has infinite support;
+    the coordinate subgroups and products of commuting transpositions in $S_n$ are the finite version
+    ([[grp.permutations.cycle-decomposition]]).

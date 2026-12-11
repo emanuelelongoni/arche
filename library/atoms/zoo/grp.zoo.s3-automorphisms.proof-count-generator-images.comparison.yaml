@@ -1,0 +1,25 @@
+id: grp.zoo.s3-automorphisms.proof-count-generator-images.comparison
+kind: comparison
+cluster: zoo
+status: draft
+body: '**Comparing the two proofs.** Proof B is shorter and needs only the normal form and the centre,
+  but it does not say what $\mathrm{Aut}(S_3)$ looks like as an action. Proof A identifies $\mathrm{Aut}(S_3)$
+  with the symmetric group of the set of transpositions, and that is the form that generalises: for $n
+  \ne 6$ an automorphism of $S_n$ must send transpositions to transpositions, and the same argument shows
+  it is inner ([[grp.permutations.aut-of-sn]]). For $n = 6$ an automorphism may send the transpositions
+  to products of three disjoint transpositions, and Proof A''s first step fails. Proof B generalises in
+  another direction, to any group with few generators ([[tech.pin-down-a-map-by-generator-images]]), but
+  its bound need not be attained. For $S_4$ with generators $(1\,2\,3\,4)$ and $(1\,2)$, an automorphism
+  must send the first to one of the six elements of order $4$ and the second to one of the nine elements
+  of order $2$ (six transpositions and three products of two disjoint transpositions), which bounds the
+  number of automorphisms by $6 \cdot 9 = 54$; but $S_4$ has only $24$ automorphisms, all inner ([[grp.permutations.aut-of-sn]]).'
+source:
+  path: lessons/groups/zoo/03-symmetric-group-s3.md
+  first: 343
+  last: 356
+source_proof_group:
+- grp.zoo.s3-automorphisms.proof-act-on-the-three-involutions
+- grp.zoo.s3-automorphisms.proof-count-generator-images
+references:
+- grp.permutations.aut-of-sn
+- tech.pin-down-a-map-by-generator-images

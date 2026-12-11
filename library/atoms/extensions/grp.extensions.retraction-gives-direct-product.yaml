@@ -1,0 +1,23 @@
+id: grp.extensions.retraction-gives-direct-product
+kind: statement
+cluster: extensions
+status: draft
+body: |-
+  **Theorem (retractions and direct products).** Let $1 \to N \xrightarrow{i} G \xrightarrow{\pi} Q \to 1$ be an extension. The following are equivalent.
+
+  - (a) There is a *retraction*: a homomorphism $r : G \to N$ with $r \circ i = \mathrm{id}_N$.
+  - (b) The extension is equivalent to the direct-product extension $1 \to N \to N \times Q \to Q \to 1$.
+  - (c) $i(N)$ has a normal complement in $G$.
+
+  Moreover, $r \mapsto \ker r$ is a bijection from retractions to normal complements of $i(N)$. When these conditions hold the extension splits. The converse fails: a homomorphic section alone gives only a semidirect product ([[grp.extensions.false-split-means-direct]]).
+source:
+  path: lessons/groups/extensions/02-split-extensions.md
+  first: 143
+  last: 151
+references:
+- grp.extensions.false-split-means-direct
+relations:
+- relation: equivalent-to
+  target: grp.products.retraction-gives-direct-factor
+  reason: Both say that a retraction onto N exists exactly when N has a normal complement; this lesson
+    adds that the extension is then equivalent, not only isomorphic, to N → N × Q → Q.

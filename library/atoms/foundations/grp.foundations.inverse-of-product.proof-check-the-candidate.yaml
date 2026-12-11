@@ -1,0 +1,37 @@
+id: grp.foundations.inverse-of-product.proof-check-the-candidate
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof of the rules for inverses.**
+
+  *Idea.* By [[grp.foundations.identity-and-inverse-unique]], to show that $c$ is the inverse of $d$ it is enough to check $cd = e$. So guess the inverse and check it.
+
+  *$(a^{-1})^{-1} = a$.* We have $a \, a^{-1} = e$. So $a$ is a left inverse of $a^{-1}$, and by statement 2 of [[grp.foundations.identity-and-inverse-unique]] it is the inverse of $a^{-1}$.
+
+  *$(ab)^{-1} = b^{-1} a^{-1}$.* Using associativity to regroup,
+
+  $$(b^{-1} a^{-1})(ab) = b^{-1} (a^{-1} a) b = b^{-1} e b = b^{-1} b = e .$$
+
+  So $b^{-1}a^{-1}$ is a left inverse of $ab$, hence its inverse.
+
+  *$n$ factors.* Induction on $n$. For $n = 1$ there is nothing to prove. Suppose $n \ge 2$ and the statement holds for $n - 1$ factors. Put $c = a_1 \cdots a_{n-1}$, so that $a_1 \cdots a_n = c\, a_n$. By the two-factor case and then the induction hypothesis,
+
+  $$(c\, a_n)^{-1} = a_n^{-1} c^{-1} = a_n^{-1} (a_{n-1}^{-1} \cdots a_1^{-1}) = a_n^{-1} a_{n-1}^{-1} \cdots a_1^{-1} . \qquad \blacksquare$$
+source:
+  path: lessons/groups/foundations/03-first-consequences.md
+  first: 197
+  last: 216
+cited_uses:
+- atom: grp.foundations.identity-and-inverse-unique
+  citation: '[[grp.foundations.identity-and-inverse-unique]], and for the last step that products may
+    be written without brackets (`grp.foundations.generalised-associativity`).'
+legacy_target: grp.foundations.inverse-of-product
+references:
+- grp.foundations.identity-and-inverse-unique
+annotations:
+  uses_note:
+  - '[[grp.foundations.identity-and-inverse-unique]], and for the last step that products may be written
+    without brackets (`grp.foundations.generalised-associativity`).'
+  packaging:
+  - Direct for two factors; induction on the number of factors.

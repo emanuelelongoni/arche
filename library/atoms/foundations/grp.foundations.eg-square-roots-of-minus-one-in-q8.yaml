@@ -1,0 +1,20 @@
+id: grp.foundations.eg-square-roots-of-minus-one-in-q8
+kind: example
+cluster: foundations
+status: draft
+body: |-
+  **Example (six square roots of $-1$ in $Q_8$).** The quaternions are the expressions $t + ai + bj + ck$ with real $t, a, b, c$, added coordinatewise and multiplied by the rules $i^2 = j^2 = k^2 = -1$, $ij = k = -ji$, $jk = i = -kj$, $ki = j = -ik$, real numbers commuting with everything. Every non-zero quaternion has an inverse, so a product of two non-zero quaternions is not zero; multiplication is associative and not commutative. The eight quaternions $\pm 1, \pm i, \pm j, \pm k$ are closed under multiplication and form the group $Q_8$ ([[grp.zoo.q8]]).
+
+  In $Q_8$ the equation $x^2 = -1$ has the six solutions $\pm i, \pm j, \pm k$. So the polynomial $X^2 + 1$, of degree $2$, has six roots among these eight elements, and $X^4 - 1$ has eight. In terms of the group: $R_2(Q_8) = \lbrace 1, -1 \rbrace$ has $2$ elements and $R_4(Q_8) = Q_8$ has $8$; the orders are $1$ once, $2$ once and $4$ six times, and $Q_8$ is not cyclic.
+
+  In the quaternions as a whole there are infinitely many square roots of $-1$: for real $a, b, c$ with $a^2 + b^2 + c^2 = 1$,
+
+  $$(ai + bj + ck)^2 = -(a^2 + b^2 + c^2) + ab\,(ij + ji) + ac\,(ik + ki) + bc\,(jk + kj) = -1 ,$$
+
+  because each bracket is $0$. For instance $\tfrac{3}{5} i + \tfrac{4}{5} j$ is one. So "six" is the count inside $Q_8$, not inside the quaternions.
+source:
+  path: lessons/groups/foundations/14-cyclic-by-counting.md
+  first: 401
+  last: 411
+references:
+- grp.zoo.q8

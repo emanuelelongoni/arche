@@ -1,0 +1,27 @@
+id: grp.permutations.order-of-sn.proof-choose-images-one-at-a-time
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  **Proof A of $|S_n| = n!$: choose the images one at a time.**
+
+  *Idea.* A permutation is the same thing as a list of the $n$ points in some order, namely the list of images $\sigma(1), \dots, \sigma(n)$; count the lists.
+
+  A map $\sigma : \lbrace 1, \dots, n \rbrace \to \lbrace 1, \dots, n \rbrace$ is determined by the list $\sigma(1), \sigma(2), \dots, \sigma(n)$, its one-line notation. It is injective exactly when the entries of the list are distinct. An injective map from a finite set to itself is also surjective, because its image has as many elements as the set. So the permutations correspond one to one with the lists of $n$ distinct points.
+
+  Count the lists by choosing the entries in turn. There are $n$ choices for $\sigma(1)$. Whatever it is, there are $n - 1$ choices for $\sigma(2)$, the points other than $\sigma(1)$. In general, once $\sigma(1), \dots, \sigma(i)$ are chosen there are $n - i$ choices for $\sigma(i+1)$. The number of lists is $n(n-1)(n-2)\cdots 1 = n!$. $\blacksquare$
+source:
+  path: lessons/groups/permutations/01-cycles.md
+  first: 181
+  last: 192
+cited_uses:
+- atom: grp.permutations.symmetric-group
+  citation: '[[grp.permutations.symmetric-group]].'
+references:
+- grp.permutations.symmetric-group
+annotations:
+  uses_note:
+  - '[[grp.permutations.symmetric-group]].'
+  packaging:
+  - 'Direct: a count by successive choices.'
+proves: grp.permutations.order-of-sn

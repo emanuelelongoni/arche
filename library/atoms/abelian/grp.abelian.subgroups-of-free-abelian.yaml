@@ -1,0 +1,24 @@
+id: grp.abelian.subgroups-of-free-abelian
+kind: statement
+cluster: abelian
+status: draft
+body: |-
+  **Theorem (subgroups of a free abelian group of finite rank).** Let $F$ be a free abelian group of rank $n$ and let $H \le F$. Then $H$ is free abelian of rank at most $n$.
+
+  This is the free version of the theorem of lesson 02 that a subgroup of an $n$-generated abelian group is $n$-generated ([[grp.abelian.subgroups-of-n-generated]]): here the group is free, and the conclusion gains independence. The rank of $H$ can equal $n$ with $H \ne F$ ([[grp.abelian.false-full-rank-subgroup-is-whole]]); Exercise 10 shows that rank $n$ happens exactly when $H$ has finite index. Commutativity is needed: subgroups of free groups are free ([[grp.free.nielsen-schreier]], a stated fact from another cluster), but their rank can exceed that of the group ([[grp.abelian.false-subgroup-rank-bound-nonabelian]]). For bases of infinite size see fact (ii) in [[grp.abelian.rank-of-free-abelian]].
+source:
+  path: lessons/groups/abelian/09-free-abelian.md
+  first: 184
+  last: 188
+references:
+- grp.abelian.false-full-rank-subgroup-is-whole
+- grp.abelian.false-subgroup-rank-bound-nonabelian
+- grp.abelian.rank-of-free-abelian
+- grp.abelian.subgroups-of-n-generated
+- grp.free.nielsen-schreier
+relations:
+- relation: same-idea-as
+  target: grp.abelian.subgroups-of-n-generated
+  reason: Proof A here and Proof B of the theorem of lesson 02 run the same induction, projecting a subgroup
+    of Z^n onto the last coordinate; here the splitting theorem is applied to that projection, which adds
+    the independence of the generators found there.

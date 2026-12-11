@@ -1,0 +1,36 @@
+id: x.grp.order.lattice.03.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** (a) $\bigvee P$ exists exactly when $P$ has a greatest element, and is that element; $\bigwedge P$ exists exactly when $P$ has a least element, and is that element. (b), in the order $\bigvee P$, $\bigwedge P$, $\bigvee \varnothing$, $\bigwedge \varnothing$: $D(12)$: $12, 1, 1, 12$. $\operatorname{Sub}(S_3)$: $S_3, \lbrace e \rbrace, \lbrace e \rbrace, S_3$. $\lbrace 1, 2, 3, 4, 9 \rbrace$: none, $1$, $1$, none. $(\mathbb{Z}, \le)$: none of the four. $(\mathbb{N}, \mid)$: $0, 1, 1, 0$.
+
+  (a) An upper bound of $P$ is an element $u$ with $x \le u$ for every $x \in P$, which is the definition of a greatest element. A poset has at most one greatest element ([[grp.order.maximal-and-greatest]]). If $P$ has one, it is the only upper bound of $P$, so it is the least upper bound. If $P$ has none, $P$ has no upper bound and so no supremum. The statement for $\bigwedge P$ is the same in the dual order.
+
+  (b) By (a), $\bigvee P$ and $\bigwedge P$ are the greatest and least elements, and by [[grp.order.eg-empty-join]], $\bigvee \varnothing$ and $\bigwedge \varnothing$ are the least and greatest elements. So in each case one needs only the least and greatest elements. $D(12)$: $1$ and $12$. $\operatorname{Sub}(S_3)$: $\lbrace e \rbrace$ and $S_3$. $\lbrace 1, 2, 3, 4, 9 \rbrace$: $1$ divides everything; there is no greatest element, since $4$ and $9$ are both maximal ([[grp.order.eg-two-divisor-sets]]). $(\mathbb{Z}, \le)$: neither, since $n - 1 < n < n + 1$. $(\mathbb{N}, \mid)$: $1$ and $0$ ([[grp.order.eg-number-orders]]).
+
+  So for any poset, $\bigvee P = \bigwedge \varnothing$ and $\bigwedge P = \bigvee \varnothing$, each side existing exactly when the other does.
+source:
+  path: lessons/groups/order/09-lattice.md
+  first: 588
+  last: 607
+solves: x.grp.order.lattice.03
+techniques:
+- atom: tech.dualise-the-statement
+  citation: '[[tech.dualise-the-statement]]: the infimum of $P$ is the supremum of $P$ in the dual order,
+    so only one of the two needs an argument.'
+references:
+- grp.order.complete-lattice
+- grp.order.eg-empty-join
+- grp.order.eg-number-orders
+- grp.order.eg-two-divisor-sets
+- grp.order.extremal-elements
+- grp.order.maximal-and-greatest
+- tech.dualise-the-statement
+annotations:
+  technique_note:
+  - '[[tech.dualise-the-statement]]: the infimum of $P$ is the supremum of $P$ in the dual order, so only
+    one of the two needs an argument.'
+  related_uses:
+  - '[[grp.order.complete-lattice]], statement 3; [[grp.order.extremal-elements]], where least and minimal
+    are defined as greatest and maximal for the dual order.'

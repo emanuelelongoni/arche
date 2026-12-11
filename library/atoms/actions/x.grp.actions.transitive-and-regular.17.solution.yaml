@@ -1,0 +1,46 @@
+id: x.grp.actions.transitive-and-regular.17.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  (a) *Answer: exactly the $n$ of the form $ap + bq$ with whole numbers $a, b \ge 0$.*
+
+  *Necessary.* By [[grp.actions.orbit-equation]], with no fixed point $n$ is a sum of indices that divide $pq$ and are at least $2$, so each is $p$, $q$ or $pq$. Since $pq = q \cdot p$, any orbit of size $pq$ can be counted as $q$ orbits of size $p$ in the sum, and $n = ap + bq$.
+
+  *Sufficient.* Because $p$ and $q$ divide $|G|$, the group $G$ has an element of order $q$ and one of order $p$ ([[grp.actions.cauchy]]); let $Q$ and $P$ be the subgroups they generate. $G$ acts transitively on the left cosets of $Q$ by $g \cdot yQ = gyQ$ ([[grp.actions.coset-action]]), a set of $[G : Q] = p$ points, so with no fixed point, since $p \ge 2$; likewise on the $q$ left cosets of $P$. By statement 4 of [[grp.actions.decomposition-into-transitive-actions]], $a$ disjoint copies of the first and $b$ of the second give an action on $ap + bq$ points with no fixed point.
+
+  (b) *Conjecture from small cases.* For $p = 3$, $q = 5$ the numbers that are not of the form $3a + 5b$ are $1, 2, 4, 7$; for $5$ and $7$ they end at $23$; for $5$ and $11$ at $39$. The largest is $pq - p - q$ in each case: $7$, $23$ and $39$. (The case $39$ is part (a) of Exercise 5.)
+
+  *Proof that $pq - p - q$ is not of the form $ap + bq$.* If $ap + bq = pq - p - q$, then $(a + 1) p + (b + 1) q = pq$. Then $q$ divides $(a + 1) p$, and $q$ does not divide $p$, so $q$ divides $a + 1$; likewise $p$ divides $b + 1$. So $a + 1 \ge q$ and $b + 1 \ge p$, and the left side is at least $qp + pq = 2pq > pq$, a contradiction.
+
+  *Proof that every $n > pq - p - q$ is of that form.* Since $p$ is invertible modulo $q$, there is $a$ with $0 \le a \le q - 1$ and $ap \equiv n$ modulo $q$. Then $n - ap$ is a multiple of $q$, and $n - ap \ge n - (q - 1) p > pq - p - q - pq + p = -q$. A multiple of $q$ greater than $-q$ is at least $0$, so $n - ap = bq$ with $b \ge 0$.
+
+  So the answer is $n = pq - p - q$: by (a), every action of a group of order $pq$ on that many points has a fixed point, and for every larger $n$ every group of order $pq$ has an action on $n$ points with none.
+
+  (c) *Answer: $(p - 1)(q - 1)/2$.* Pair each $n$ with $0 \le n \le pq - p - q$ with $pq - p - q - n$. Exactly one of each pair is of the form $ap + bq$: not both, since the sum of two such numbers would be such a number, and $pq - p - q$ is not; and at least one, by an argument like the one in (b): write $n \equiv ap$ modulo $q$ with $0 \le a \le q - 1$; if $n - ap \ge 0$ then $n$ is of the form, and if $n - ap < 0$ then $n - ap \le -q$, so $pq - p - q - n = (q - 1 - a) p + (- (n - ap) - q)$, and the last bracket is a non-negative multiple of $q$. The numbers $0, 1, \dots, pq - p - q$ are $pq - p - q + 1 = (p - 1)(q - 1)$ in number. This is even, because $q$ is an odd prime (it is larger than $p \ge 2$), so no number is paired with itself, and there are $(p - 1)(q - 1)/2$ pairs. So exactly $(p - 1)(q - 1)/2$ of the numbers $0, 1, \dots, pq - p - q$ are not of the form. None of them is $0$, which is of the form, and every number larger than $pq - p - q$ is of the form by (b). So the positive $n$ for which a fixed point is forced number $(p - 1)(q - 1)/2$. For $15$, $35$, $55$ that is $4$, $12$, $20$.
+
+  *What else a reader might find.* For a group whose order has more prime factors, the same question asks which $n$ are sums of indices of proper subgroups, and the answer depends on which subgroups exist, not only on the order: a group of order $12$ acting without fixed points can have orbits of size $2$, $3$, $4$ or $6$, and $A_4$, which has no subgroup of order $6$, has no orbit of size $2$. The largest number that is not a combination of two coprime numbers $p$ and $q$ is a classical result on coins, due to Sylvester.
+source:
+  path: lessons/groups/actions/03-transitive-and-regular.md
+  first: 837
+  last: 870
+solves: x.grp.actions.transitive-and-regular.17
+techniques:
+- atom: tech.orbit-sizes-divide-the-order
+  citation: '[[tech.orbit-sizes-divide-the-order]].'
+references:
+- grp.actions.cauchy
+- grp.actions.coset-action
+- grp.actions.decomposition-into-transitive-actions
+- grp.actions.fixed-point-congruence
+- grp.actions.orbit-equation
+- grp.actions.transitive-is-coset-action
+- tech.orbit-sizes-divide-the-order
+- x.grp.actions.orbit-stabiliser.04
+annotations:
+  technique_note:
+  - '[[tech.orbit-sizes-divide-the-order]].'
+  related_uses:
+  - '[[x.grp.actions.orbit-stabiliser.04]] and Exercise 5 are single cases. Building an action with given
+    orbit sizes from actions on cosets is the content of [[grp.actions.transitive-is-coset-action]]; for
+    groups of prime power order the analogous question is governed by [[grp.actions.fixed-point-congruence]].'

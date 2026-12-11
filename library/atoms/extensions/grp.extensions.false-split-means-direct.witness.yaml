@@ -1,0 +1,16 @@
+id: grp.extensions.false-split-means-direct.witness
+kind: witness
+cluster: extensions
+status: draft
+body: |-
+  $S_3$ with $N = A_3 = \langle (1\,2\,3) \rangle$. The subgroup $\langle (1\,2) \rangle$ is a complement (there are three, one for each transposition), so the extension splits. But $S_3$ is not abelian, while $C_3 \times C_2$ is; so $S_3 \not\cong A_3 \times C_2$. Order $6$ is the least possible: every group of order at most $5$ is abelian ([[grp.classification.order-up-to-7]]), and in an abelian group every complement is normal, so by [[grp.extensions.retraction-gives-direct-product]] a split extension with abelian middle group is equivalent to the direct-product one.
+
+  *Where the argument fails.* Products $nk$ multiply as $(nk)(n'k') = n (k n' k^{-1}) \cdot k k'$. The factor $k n' k^{-1}$ equals $n'$ only if the complement centralises $N$. In $S_3$ conjugation by $(1\,2)$ inverts $A_3$. The extra hypothesis that the complement is normal is exactly what [[grp.extensions.retraction-gives-direct-product]] adds.
+source:
+  path: lessons/groups/extensions/02-split-extensions.md
+  first: 268
+  last: 276
+refutes: grp.extensions.false-split-means-direct
+references:
+- grp.classification.order-up-to-7
+- grp.extensions.retraction-gives-direct-product

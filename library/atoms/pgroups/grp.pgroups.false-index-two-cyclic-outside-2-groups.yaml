@@ -1,0 +1,18 @@
+id: grp.pgroups.false-index-two-cyclic-outside-2-groups
+kind: refuted-claim
+cluster: pgroups
+status: draft
+body: |-
+  **False statement.** "Let $m \ge 3$ be odd. A non-abelian group of order $2m$ with a cyclic subgroup of index $2$ is the dihedral group $D_m$."
+
+  *Why it is tempting.* It is true when $m$ is a power of an odd prime, by the argument of this lesson: an outside element $y$ acts on $\langle x \rangle$ by $x \mapsto x^r$ with $r^2 \equiv 1$ and $r \not\equiv 1 \pmod m$; the units modulo an odd prime power form a cyclic group, with the single involution $-1$; and $y^2 = x^s$ with $-2s \equiv 0 \pmod m$ forces $s \equiv 0$.
+source:
+  path: lessons/groups/pgroups/11-cyclic-maximal-subgroup.md
+  first: 586
+  last: 594
+references: []
+relations:
+- relation: same-idea-as
+  target: grp.classification.false-index-two-cyclic-means-dihedral
+  reason: Both refute "a cyclic subgroup of index 2 makes a non-abelian group dihedral" by an action x
+    -> x^r with r^2 = 1 other than inversion.

@@ -1,0 +1,41 @@
+id: x.grp.order.subgroup-lattice.10.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** (a) $Q_8$, of order $8$. (b) $S_4$. (c) $G = V_4$, $N = \langle ab \rangle$, $H = \langle a \rangle$, $K = \langle b \rangle$. For (b) and (c) any correct example is accepted.
+
+  (a) In $Q_8$ every subgroup is normal ([[grp.order.eg-normal-subgroup-lattices]]), and $Q_8$ is not abelian. No smaller group will do: a group of order less than $8$ is cyclic, $V_4$ or $S_3$ ([[grp.classification.order-up-to-7]]), and the only non-abelian one, $S_3$, has the non-normal subgroup $T_{12}$, since $(1\,3) (1\,2) (1\,3)^{-1} = (2\,3)$.
+
+  (b) The normal subgroups of $S_4$ are $\lbrace e \rbrace < V < A_4 < S_4$ ([[grp.permutations.normal-subgroups-of-s4]]), and $S_4$ has no element of order $24$. $S_4$ is not the smallest example: in the dihedral group $D_9 = \langle r, s \rangle$, of order $18$, with $r$ a rotation of order $9$, the normal subgroups are the three rotation subgroups and $D_9$ (Exercise 18 gives $d(9) + 1 = 4$ of them), forming the chain $\lbrace e \rbrace < \langle r^3 \rangle < \langle r \rangle < D_9$, and $D_9$ is not cyclic, since it is not abelian.
+
+  (c) $\langle a \rangle \cap N = \lbrace e \rbrace = \langle b \rangle \cap N$, and $\langle a \rangle N = \lbrace e, a, ab, b \rbrace = V_4 = \langle b \rangle N$.
+source:
+  path: lessons/groups/order/11-subgroup-lattice.md
+  first: 848
+  last: 871
+solves: x.grp.order.subgroup-lattice.10
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]]: the groups of order less than $8$ settle (a); for
+    (b) and (c) the search runs through groups already met in the lesson, and for (b) a search of the
+    dihedral groups finds $D_9$, smaller than $S_4$.'
+references:
+- grp.classification.order-up-to-7
+- grp.cosets.dedekind-law
+- grp.order.eg-normal-subgroup-lattices
+- grp.order.false-cancellation-without-comparability
+- grp.order.false-normal-chain-means-cyclic
+- grp.permutations.normal-subgroups-of-s4
+- grp.zoo.smallest-hamiltonian-group
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]]: the groups of order less than $8$ settle (a); for (b) and
+    (c) the search runs through groups already met in the lesson, and for (b) a search of the dihedral
+    groups finds $D_9$, smaller than $S_4$.'
+  related_uses:
+  - '[[grp.order.false-normal-chain-means-cyclic]]; [[grp.zoo.smallest-hamiltonian-group]]; [[grp.order.false-cancellation-without-comparability]],
+    which is (c) read in the lattice. For comparable subgroups $H \le K$ the pair does determine the subgroup:
+    $H \cap N = K \cap N$ and $HN = KN$ give $K = K \cap HN = H(K \cap N) = H(H \cap N) = H$, by Dedekind''s
+    law ([[grp.cosets.dedekind-law]]).'

@@ -1,0 +1,39 @@
+id: x.grp.free.ping-pong.11.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  **Answer.** $x$ and $y = c\,x\,c$ are a free basis. (Another answer: the commutators $x c x^{-1} c$ and $x^2 c x^{-2} c$, by [[grp.free.free-product-contains-free-group]] with $G = \mathbb{Z}$, $g_1 = x$, $g_2 = x^2$, $h = c$.)
+
+  Since $c^2 = e$, $y^m = c\,x^m c$ for every integer $m$. Let $w$ be a non-empty reduced word in two symbols $p, q$, with block form $p^{n_1} q^{m_1} p^{n_2} \cdots$ or $q^{m_1} p^{n_1} \cdots$, all exponents non-zero. Its value at $(x, y)$ is the product of the factors $x^{n_i}$ and $c\, x^{m_i} c$ in that order. Write the terms in a row: for example
+
+  $$p^{n_1} q^{m_1} p^{n_2} \ \longmapsto\ [x^{n_1},\ c,\ x^{m_1},\ c,\ x^{n_2}] .$$
+
+  Each block $p^{n}$ contributes the term $x^n \ne e$ and each block $q^m$ the three terms $c, x^m, c$. Blocks in $p$ and in $q$ alternate, so no two blocks $q$ are neighbours, and the terms of the row alternate between $\mathbb{Z}$ and $C_2$: after a term $x^{n}$ from a $p$-block comes $c$, and after the final $c$ of a $q$-block comes a term from a $p$-block. All terms are non-identity. So the row is a non-empty reduced sequence, and it is the value of $w$ (a reduced sequence is the product of its terms, statement 2 of [[grp.free.free-product-normal-form]]). A non-empty reduced sequence is not the identity. By [[grp.free.basis-criterion]], $x \ne y$ and they are a free basis of $\langle x, y \rangle$.
+
+  The subgroup $\langle x, cxc \rangle$ is normal: conjugation by $c$ exchanges the two generators and conjugation by $x^{\pm 1}$ maps each of them into the subgroup. It contains $x$, and it is contained in the normal closure of $x$, so it is the normal closure of $\langle x \rangle$, the kernel of the retraction $P \to C_2$ ([[grp.free.free-product-factors-embed]], statement 3). So $\mathbb{Z} \ast C_2$ has a free subgroup of rank $2$ and index $2$.
+source:
+  path: lessons/groups/free/12-ping-pong.md
+  first: 1000
+  last: 1021
+solves: x.grp.free.ping-pong.11
+techniques:
+- atom: tech.induct-on-word-length
+  citation: '[[tech.induct-on-word-length]] in its simplest form: the product is written down and seen
+    to be reduced, with no cancellation at any junction.'
+references:
+- grp.free.basis-criterion
+- grp.free.conjugates-free-of-infinite-rank.proof-read-off-the-reduced-form
+- grp.free.false-every-free-product-contains-a-free-group-of-rank-2
+- grp.free.free-product-contains-free-group
+- grp.free.free-product-factors-embed
+- grp.free.free-product-normal-form
+- tech.induct-on-word-length
+annotations:
+  technique_note:
+  - '[[tech.induct-on-word-length]] in its simplest form: the product is written down and seen to be reduced,
+    with no cancellation at any junction.'
+  related_uses:
+  - '[[grp.free.conjugates-free-of-infinite-rank.proof-read-off-the-reduced-form]] is the same argument
+    in $F(a, b)$; in $C_2 \ast C_2$ the analogous pair $s$, $t s t$ is useless because both have order
+    $2$ ([[grp.free.false-every-free-product-contains-a-free-group-of-rank-2]]).'

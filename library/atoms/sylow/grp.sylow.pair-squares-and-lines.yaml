@@ -1,0 +1,34 @@
+id: grp.sylow.pair-squares-and-lines
+kind: comparison
+cluster: sylow
+status: draft
+body: |-
+  **Two groups whose Sylow subgroups belong to pictures.**
+
+  *Case 1: $S_4$ and the ways to label a square.* Write $1, 2, 3, 4$ at the corners of a square, one at each corner. Moving the square around does not change which corners face each other across a diagonal, so a labelled square determines a *splitting* of the labels into two pairs of opposite corners. There are three splittings: $12 \mid 34$, $13 \mid 24$ and $14 \mid 23$. For a splitting $\Pi$, let $P_\Pi$ be the set of permutations of the labels that carry each pair of $\Pi$ to a pair of $\Pi$. For the square with corners $1, 2, 3, 4$ in order round it the splitting is $13 \mid 24$, and $P_{13 \mid 24}$ is the set of its eight symmetries, written as permutations of the corners:
+
+  $$e,\quad (1\,2\,3\,4),\quad (1\,3)(2\,4),\quad (1\,4\,3\,2),\quad (1\,3),\quad (2\,4),\quad (1\,2)(3\,4),\quad (1\,4)(2\,3).$$
+
+  Each of the three sets $P_\Pi$ is a subgroup of order $8$, by relabelling this list. They are different: the transposition $(1\,3)$ lies in $P_{13 \mid 24}$, but it carries the pair $\lbrace 1, 2 \rbrace$ to $\lbrace 3, 2 \rbrace$ and the pair $\lbrace 1, 4 \rbrace$ to $\lbrace 3, 4 \rbrace$, so it keeps neither of the other two splittings; relabelling, each $P_\Pi$ contains a transposition that keeps $\Pi$ and no other splitting. Since $|S_4| = 24 = 8 \cdot 3$, each is a Sylow $2$-subgroup of $S_4$ ([[grp.sylow.first-facts]], part (c)). If $\sigma \in S_4$ and $g$ keeps the splitting $\Pi$, then $\sigma g \sigma^{-1}$ keeps the splitting $\sigma(\Pi)$ obtained by applying $\sigma$ to every label, so $\sigma P_\Pi \sigma^{-1} = P_{\sigma(\Pi)}$. Every Sylow $2$-subgroup is a conjugate of $P_{13 \mid 24}$ ([[grp.sylow.conjugacy]]), hence one of the three. So $n_2(S_4) = 3$, and the normaliser of each has order $24 / 3 = 8$: each Sylow $2$-subgroup is its own normaliser.
+
+  *Case 2: $GL_2(\mathbb{F}_3)$ and the lines of the plane.* An invertible $2 \times 2$ matrix over $\mathbb{F}_3$ has as first column any of the $8$ non-zero vectors and as second column any of the $9 - 3 = 6$ vectors off the line through the first, so $|GL_2(\mathbb{F}_3)| = 48 = 16 \cdot 3$. The plane $\mathbb{F}_3^2$ has four lines through $0$, each holding two of the eight non-zero vectors: $\langle e_1 \rangle$, $\langle e_2 \rangle$, $\langle e_1 + e_2 \rangle$ and $\langle e_1 - e_2 \rangle$. For a line $L = \langle v \rangle$, let $P_L$ be the set of matrices $g$ with $gv = v$ and $gw - w \in L$ for every vector $w$. Choose $w$ off $L$; then $v, w$ is a basis, and $g \in P_L$ is determined by $gv = v$ and $gw = w + cv$ with $c \in \mathbb{F}_3$. So $P_L$ has three elements, and in the basis $v, w$ they are the matrices with rows $(1, c)$ and $(0, 1)$. For $L = \langle e_1 \rangle$ this is the group $U$ of upper unitriangular matrices, and in general $P_L = hUh^{-1}$ where $h$ has columns $v, w$. Each $P_L$ is a subgroup of order $3$, a Sylow $3$-subgroup. The two elements of $P_L$ other than the identity fix exactly the vectors of $L$ (the vector $w + tv$ goes to $w + (t + c)v$), so the four subgroups $P_L$ are different. For $h \in GL_2(\mathbb{F}_3)$, $hP_Lh^{-1} = P_{hL}$; every Sylow $3$-subgroup is a conjugate of $U = P_{\langle e_1 \rangle}$, so these are all: $n_3 = 4$. A matrix normalises $P_L$ exactly when it carries $L$ to itself, so the normaliser of $P_L$ is the stabiliser of the line $L$, and it has $48 / 4 = 12$ elements.
+
+  **Prompt.** In each case, list the Sylow subgroups, say what object each one belongs to, and compare the normaliser of a Sylow subgroup with the stabiliser of its object. What do the two cases share, and where do they part?
+
+  <details>
+  <summary>What the two cases share, and where they part</summary>
+
+  In both cases the group acts transitively on a small set of configurations (three splittings of four labels, four lines of the plane), each Sylow subgroup belongs to exactly one configuration, and conjugating a Sylow subgroup by $g$ gives the subgroup that belongs to the configuration moved by $g$. So the Sylow subgroups are counted by counting configurations, and the normaliser of a Sylow subgroup is the stabiliser of its configuration.
+
+  They part at the size of that stabiliser. In $S_4$ the stabiliser of a splitting is the Sylow subgroup itself. In $GL_2(\mathbb{F}_3)$ the stabiliser of a line has $12$ elements, four times as many as $P_L$: in the basis $v, w$ it consists of the invertible upper triangular matrices, and the diagonal ones among them other than $I$ normalise $P_L$ without lying in it.
+
+  This lesson finds such configurations in four families: blocks of points for the symmetric groups, chains of subspaces (complete flags) for the general linear groups (in dimension $2$ a complete flag is a line), sets of reflections for the dihedral groups, and sets of four points for $A_5$.
+
+  </details>
+source:
+  path: lessons/groups/sylow/05-sylow-in-concrete-groups.md
+  first: 110
+  last: 133
+references:
+- grp.sylow.conjugacy
+- grp.sylow.first-facts

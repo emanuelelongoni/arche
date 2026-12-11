@@ -1,0 +1,29 @@
+id: x.grp.series.minimal-normal-subgroups.10.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  Let $x \in N$ and $y \in K$. Write $x = x_1 z$ with $x_1 \in S_1$ and $z \in S_2 \cdots S_k$. For $j \ne 1$, $S_j$ and $S_1$ are normal subgroups of $N$ with $S_1 \cap S_j = 1$ (the factorisation in a direct product is unique), so their elements commute; hence $z$ commutes with $y \in S_1$. Therefore
+
+  $$x y x^{-1} = x_1 z y z^{-1} x_1^{-1} = x_1 y x_1^{-1} ,$$
+
+  which lies in $K$ because $x_1 \in S_1$ and $K \trianglelefteq S_1$. So $K \trianglelefteq N$.
+
+  A correct answer must use that $N$ is the *direct product* of $S_1$ with the other factors; "normal in $S_1$ and $S_1$ normal in $N$" is not a reason.
+source:
+  path: lessons/groups/series/08-minimal-normal-subgroups.md
+  first: 820
+  last: 841
+solves: x.grp.series.minimal-normal-subgroups.10
+techniques: []
+references:
+- grp.products.centre-of-product
+- grp.series.direct-factors-and-normality
+- grp.series.minimal-normal-subgroup.proof-largest-direct-product-of-conjugates
+annotations:
+  technique_note:
+  - None from the registry. The solution computes a conjugate in a direct product coordinate by coordinate,
+    using that different factors commute.
+  related_uses:
+  - '[[grp.series.direct-factors-and-normality]], part 3; Step 5 of [[grp.series.minimal-normal-subgroup.proof-largest-direct-product-of-conjugates]];
+    [[grp.products.centre-of-product]].'

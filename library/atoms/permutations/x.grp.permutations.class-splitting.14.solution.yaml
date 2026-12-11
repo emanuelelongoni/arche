@@ -1,0 +1,30 @@
+id: x.grp.permutations.class-splitting.14.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  A subgroup of index $2$ is normal ([[grp.cosets.index-two-normal]]), and the quotient $G/H$ has two elements, $H$ and the other coset $G \setminus H$. Call the elements of $H$ *inside* and the others *outside*. The product of two inside elements is inside; of an inside and an outside element, in either order, outside; of two outside elements, inside, because $(aH)(bH) = abH$ and in a group of order $2$ the product of the non-identity element with itself is the identity.
+
+  (a) For $g \in G$, $g x g^{-1} \in g H g^{-1} = H$, by normality.
+
+  (b) Let $t$ be outside with $t x = x t$, and let $y = \sigma x \sigma^{-1}$ with $\sigma \in G$. If $\sigma$ is inside, $y$ is in the $H$-class of $x$. If $\sigma$ is outside, $\sigma t$ is inside, and $(\sigma t) x (\sigma t)^{-1} = \sigma t x t^{-1} \sigma^{-1} = \sigma x \sigma^{-1} = y$. So every $y$ in the $G$-class is in the $H$-class of $x$.
+
+  (c) Suppose no outside element commutes with $x$. Fix an outside $t$ and put $x' = t x t^{-1}$. If $y = \sigma x \sigma^{-1}$ with $\sigma$ outside, then $\sigma t^{-1}$ is inside and carries $x'$ to $y$; so the $G$-class is the union of the $H$-classes of $x$ and of $x'$. They are different: if $x' = g x g^{-1}$ with $g$ inside, then $g^{-1} t$ is outside and commutes with $x$. Conjugation by $t$ carries the $H$-class of $x$ into that of $x'$: if $y = g x g^{-1}$ with $g$ inside, then $t y t^{-1} = (t g t^{-1}) x' (t g t^{-1})^{-1}$ and $t g t^{-1}$ is inside, by normality. In the same way conjugation by $t^{-1}$, also outside, carries the $H$-class of $x'$ into that of $t^{-1} x' t = x$. The two maps are inverse to each other, so conjugation by $t$ is a bijection from the $H$-class of $x$ onto that of $x'$; this needs no finiteness. Conjugation by $t$ is also a bijection of the $G$-class of $x$ onto itself, with inverse conjugation by $t^{-1}$, and that class is the disjoint union of the two $H$-classes; since it carries the $H$-class of $x$ onto that of $x'$, it carries the rest, the $H$-class of $x'$, onto the rest, the $H$-class of $x$. And $t$ was any outside element. $\blacksquare$
+source:
+  path: lessons/groups/permutations/08-class-splitting.md
+  first: 762
+  last: 787
+solves: x.grp.permutations.class-splitting.14
+techniques: []
+references:
+- grp.cosets.index-two-normal
+- grp.permutations.splitting-by-centraliser
+annotations:
+  packaging:
+  - Direct, by cases on whether a conjugator is inside or outside $H$.
+  technique_note:
+  - None from the registry. A conjugator lying outside $H$ is corrected by an element outside $H$ that
+    commutes with $x$; that move is described in the section below.
+  related_uses:
+  - The case $G = S_n$, $H = A_n$ is [[grp.permutations.splitting-by-centraliser]]; for a normal subgroup
+    of larger index see Exercise 17. Exercise 15 applies the statement to two other groups.

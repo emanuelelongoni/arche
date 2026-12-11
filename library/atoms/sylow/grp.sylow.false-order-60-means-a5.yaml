@@ -1,0 +1,17 @@
+id: grp.sylow.false-order-60-means-a5
+kind: refuted-claim
+cluster: sylow
+status: draft
+body: |-
+  **False statement: every group of order $60$ is isomorphic to $A_5$.**
+
+  *Why it is tempting.* The two proofs that a simple group of order $60$ is $A_5$ seem to use nothing but the number $60$ and the Sylow theorems.
+
+  *Witnesses.* $C_{60}$, $A_4 \times C_5$ and $D_{30}$ all have order $60$, and each has a normal subgroup of order $5$, so none is simple: in $C_{60}$ every subgroup is normal; in $A_4 \times C_5$ the subgroup $\lbrace e \rbrace \times C_5$ is normal, being a factor; in $D_{30}$ the rotations by multiples of a fifth of a turn form the only subgroup of order $5$. In all three $n_5 = 1$, while $A_5$ has $n_5 = 6$. The element orders also differ: the elements of $A_5$ have orders $1$, $2$, $3$ and $5$ only, while $C_{60}$, $A_4 \times C_5$ and $D_{30}$ each have elements of order $10$ or more ($C_{60}$ has $16$ elements of order $60$, $A_4 \times C_5$ has elements of order $15$, and $D_{30}$ has elements of order $30$).
+
+  *Where the argument fails.* Both proofs use simplicity early: Proof A to rule out subgroups of index $2$, $3$ and $4$ and to discard $n_p = 1$, Proof B to discard $n_5 = 1$; and the faithfulness of each action uses simplicity again. Without simplicity the arithmetic allows $n_5 = 1$, and the theorem on several Sylow $5$-subgroups shows that for order $60$ the two cases are exactly the two values: $n_5 = 6$ gives $A_5$, and otherwise $n_5 = 1$.
+source:
+  path: lessons/groups/sylow/10-order-60-and-168.md
+  first: 343
+  last: 351
+references: []

@@ -1,0 +1,24 @@
+id: x.grp.homs.homomorphisms.04
+kind: problem
+cluster: homomorphisms
+status: draft
+body: |-
+  The following argument claims to show that a homomorphism $f \colon G \to H$ preserves the order of every element of finite order. Exactly one step is wrong. Which, and why?
+
+  > Let $a \in G$ have order $n$.
+  > (1) By Part 3 of [[grp.homs.hom-preserves-structure]], $f(a)^n = f(a^n)$.
+  > (2) $f(a^n) = f(e) = e$, since $a^n = e$.
+  > (3) So $f(a)$ has finite order $m$, and $m$ divides $n$.
+  > (4) Then $f(a^m) = f(a)^m = e$.
+  > (5) Hence $a^m = e$, since $f(a^m) = e = f(e)$.
+  > (6) So $n$ divides $m$, and together with (3), $m = n$.
+source:
+  path: lessons/groups/homomorphisms/01-homomorphisms.md
+  first: 456
+  last: 479
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references:
+- grp.homs.hom-preserves-structure

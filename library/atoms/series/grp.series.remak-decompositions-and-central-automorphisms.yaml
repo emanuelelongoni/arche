@@ -1,0 +1,26 @@
+id: grp.series.remak-decompositions-and-central-automorphisms
+kind: statement
+cluster: series
+status: draft
+body: |-
+  **Theorem (two Remak decompositions differ by a central automorphism).** Let $G \ne 1$ be a group that satisfies Max-n and Min-n.
+
+  1. Let $G = H_1 \times \cdots \times H_r = K_1 \times \cdots \times K_r$ be two Remak decompositions, with projections $\pi_i$ onto $H_i$ and $p_i$ onto $K_i$, and with the $K_i$ numbered as in part 2 of [[grp.series.exchange-property]]. Then
+
+  $$\theta = p_1 \circ \pi_1 + p_2 \circ \pi_2 + \dots + p_r \circ \pi_r$$
+
+     is defined and is a central automorphism of $G$. It is given by $\theta(h_1 h_2 \cdots h_r) = p_1(h_1)\, p_2(h_2) \cdots p_r(h_r)$ for $h_i \in H_i$, and $\theta(H_i) = K_i$ for every $i$.
+  2. If $\alpha$ is any automorphism of $G$ and $H_1, \dots, H_r$ is a Remak decomposition of $G$, then $\alpha(H_1), \dots, \alpha(H_r)$ is a Remak decomposition of $G$. So $\operatorname{Aut}_c(G)$ acts on the set $\mathcal{R}(G)$ of Remak decompositions of $G$, taken as sets of subgroups, and by part 1 this action is transitive.
+  3. If $G$ is finite and $H_1, \dots, H_r$ is one Remak decomposition of $G$, then the number of Remak decompositions of $G$, as sets of subgroups, is
+
+  $$|\mathcal{R}(G)| = \frac{|\operatorname{Aut}_c(G)|}{|S|} ,$$
+
+     where $S$ is the set of central automorphisms $\alpha$ with $\lbrace \alpha(H_1), \dots, \alpha(H_r) \rbrace = \lbrace H_1, \dots, H_r \rbrace$.
+
+  The first sentence of part 2 holds for every group. Part 1 is where the chain conditions are used, through the exchange property, and the transitivity in part 2 and the count in part 3 rest on part 1.
+source:
+  path: lessons/groups/series/13-krull-remak-schmidt.md
+  first: 242
+  last: 258
+references:
+- grp.series.exchange-property

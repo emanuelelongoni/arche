@@ -1,0 +1,22 @@
+id: grp.series.perspective-factors
+kind: definition
+cluster: series
+status: draft
+body: |-
+  **Definition (perspective and projective quotients).** In this lesson a *quotient of subgroups* of $G$ is a pair of subgroups $B \trianglelefteq A \le G$, written $A/B$. Two quotients of subgroups $A/B$ and $C/D$ are *perspective* if one of the following holds:
+
+  1. $C \le A$, $A = BC$ and $D = B \cap C$;
+  2. $A \le C$, $C = DA$ and $B = D \cap A$ (the first condition with the two quotients exchanged).
+
+  They are *projective* if there is a finite sequence $A/B = A_0/B_0,\ A_1/B_1,\ \dots,\ A_k/B_k = C/D$ of quotients of subgroups, each perspective to the next. Projectivity is an equivalence relation: take $k = 0$ for reflexivity, reverse the sequence for symmetry (perspectivity is symmetric by definition), and join two sequences for transitivity.
+
+  *Perspective quotients are isomorphic.* In case 1, $C \le A$ and $B \trianglelefteq A$, so every element of $C$ normalises $B$. By part 5 of [[grp.homs.second-isomorphism]], $BC$ is a subgroup, $B \cap C \trianglelefteq C$, and $cD \mapsto cB$ is an isomorphism $C/(B \cap C) \to BC/B$, that is $C/D \cong A/B$. Case 2 is the same with the roles exchanged. Hence projective quotients are isomorphic. The converse fails: [[grp.series.false-isomorphic-factors-are-projective]].
+
+  In the lattice of subgroups, the four subgroups $D = B \cap C \le C$ and $B \le A = BC$ are the corners of a parallelogram whose two opposite sides are the quotients $C/D$ and $A/B$.
+source:
+  path: lessons/groups/series/04-schreier-refinement.md
+  first: 146
+  last: 157
+references:
+- grp.homs.second-isomorphism
+- grp.series.false-isomorphic-factors-are-projective

@@ -1,0 +1,45 @@
+id: x.tech.abelianise.14.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* A normal subgroup of index $4$ is wanted, and nothing is known about $G$. For index $2$ there is a homomorphism to $\lbrace 1, -1 \rbrace$ ready to use: the sign of the left regular representation, which is non-trivial as soon as some element acts as an odd permutation. An element of order $4$ acting without fixed points is a product of $4$-cycles, each of them odd. Then repeat inside the kernel, and check that the result is normal in $G$.
+
+  Let $u$ have order $4$, and let $\lambda$ be the left regular representation of $G$ on its $4m$ elements ([[grp.permutations.cayley]]). The permutation $\lambda(u)$, $g \mapsto ug$, has no fixed point, and for $1 \le k \le 3$ neither has $\lambda(u)^k = \lambda(u^k)$, since $u^k \ne e$. So every cycle of $\lambda(u)$ has length exactly $4$, and there are $4m/4 = m$ of them. A $4$-cycle is odd ([[grp.permutations.sign-of-a-cycle]]), and $m$ is odd, so $\lambda(u)$ is odd. Hence $\operatorname{sgn} \circ \lambda$ maps $G$ onto $\lbrace 1, -1 \rbrace$, and its kernel $K$ is normal in $G$ with $\lvert K \rvert = 2m$.
+
+  $K$ has order twice an odd number, so it has a subgroup $L$ of index $2$, normal in $K$ ([[tech.abelianise.eg-order-twice-odd]]); $\lvert L \rvert = m$.
+
+  *$L$ is the only subgroup of index $2$ in $K$.* Let $L_1$ and $L_2$ be two of them. Both are normal in $K$, so $L_1 L_2$ is a subgroup, containing $L_1$; if $L_1 \ne L_2$ it is $K$. By the product formula ([[grp.cosets.product-formula]]), $\lvert L_1 \cap L_2 \rvert = \lvert L_1 \rvert \lvert L_2 \rvert / \lvert L_1 L_2 \rvert = m^2/2m = m/2$, which is not an integer, because $m$ is odd. So $L_1 = L_2$.
+
+  *$L$ is normal in $G$.* For $g \in G$, conjugation by $g$ maps $K$ onto itself, because $K$ is normal, and so it carries $L$ to a subgroup of index $2$ in $K$, which must be $L$. So $L$ is characteristic in $K$ and normal in $G$ ([[grp.homs.characteristic-subgroup]]).
+source:
+  path: lessons/techniques/abelianise.md
+  first: 550
+  last: 571
+solves: x.tech.abelianise.14
+techniques:
+- atom: tech.abelianise
+  citation: '[[tech.abelianise]], twice, through the sign of the regular representation; [[tech.pass-through-a-characteristic-subgroup]]
+    for the normality of $L$ in $G$.'
+- atom: tech.pass-through-a-characteristic-subgroup
+  citation: '[[tech.abelianise]], twice, through the sign of the regular representation; [[tech.pass-through-a-characteristic-subgroup]]
+    for the normality of $L$ in $G$.'
+references:
+- grp.cosets.product-formula
+- grp.extensions.cyclic-sylow-smallest-prime
+- grp.homs.characteristic-subgroup
+- grp.permutations.cayley
+- grp.permutations.order-twice-odd
+- grp.permutations.sign-of-a-cycle
+- tech.abelianise
+- tech.abelianise.eg-order-twice-odd
+- tech.pass-through-a-characteristic-subgroup
+annotations:
+  technique_note:
+  - '[[tech.abelianise]], twice, through the sign of the regular representation; [[tech.pass-through-a-characteristic-subgroup]]
+    for the normality of $L$ in $G$.'
+  related_uses:
+  - '[[grp.permutations.order-twice-odd]], which, for a group of order $2^a m$ ($m$ odd) with an element
+    of order $2^a$, gives a normal subgroup of index $2$; its case $a = 2$ is the first step here (the
+    second step and the uniqueness are not in it); [[grp.extensions.cyclic-sylow-smallest-prime]], which
+    gives a normal subgroup of order $m$ whenever the Sylow $2$-subgroup is cyclic, by the transfer; [[tech.abelianise.eg-order-twice-odd]].'

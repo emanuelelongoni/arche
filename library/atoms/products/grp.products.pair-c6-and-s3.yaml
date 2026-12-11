@@ -1,0 +1,39 @@
+id: grp.products.pair-c6-and-s3
+kind: comparison
+cluster: products
+status: draft
+body: |-
+  **Two groups of order $6$, each cut into a piece of order $2$ and a piece of order $3$.**
+
+  *Case 1: the cyclic group of order $6$.* Let $C_6 = \langle c \rangle$ with $c^6 = e$. Take $H = \langle c^3 \rangle = \lbrace e, c^3 \rbrace$ and $K = \langle c^2 \rangle = \lbrace e, c^2, c^4 \rbrace$. The six products $hk$ are
+
+  $$e,\quad c^2,\quad c^4,\quad c^3,\quad c^3 c^2 = c^5,\quad c^3 c^4 = c^7 = c,$$
+
+  which are the six elements of $C_6$, each once. So $HK = C_6$ and $H \cap K = \lbrace e \rbrace$. Every element of $H$ commutes with every element of $K$, because $C_6$ is abelian. The map $H \times K \to C_6$, $(h, k) \mapsto hk$, is a bijection, and it respects products: $(hk)(h'k') = (hh')(kk')$ because $k$ and $h'$ commute. So it is an isomorphism, and $C_6 \cong C_2 \times C_3$.
+
+  *Case 2: the symmetric group $S_3$.* Permutations compose right to left. Take $H = A_3 = \lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$ and $K = \langle (1\,2) \rangle = \lbrace e, (1\,2) \rbrace$. The six products $hk$ are
+
+  $$e,\quad (1\,2),\quad (1\,2\,3),\quad (1\,2\,3)(1\,2) = (1\,3),\quad (1\,3\,2),\quad (1\,3\,2)(1\,2) = (2\,3),$$
+
+  which are the six elements of $S_3$, each once. So again $HK = S_3$ and $H \cap K = \lbrace e \rbrace$, and $(h, k) \mapsto hk$ is again a bijection $H \times K \to S_3$. But it is not a homomorphism. In $H \times K$ the pairs $((1\,2\,3), e)$ and $(e, (1\,2))$ commute, while their images do not:
+
+  $$(1\,2\,3)(1\,2) = (1\,3), \qquad (1\,2)(1\,2\,3) = (2\,3).$$
+
+  Indeed $S_3$ is not isomorphic to $C_3 \times C_2$ at all, since one is abelian and the other is not. The subgroup $H$ is normal in $S_3$ (it has index $2$), but $K$ is not: $(1\,2\,3)(1\,2)(1\,2\,3)^{-1} = (2\,3)$, which is not in $K$.
+
+  **Prompt.** In both cases every element of the group is a product $hk$ in exactly one way. What further property do $H$ and $K$ have in Case 1 and lack in Case 2? Is it a property of $H$ alone, of $K$ alone, or of the pair?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  Both cases have $HK = G$ and $H \cap K = \lbrace e \rbrace$, and in both the multiplication map $H \times K \to G$ is a bijection of sets. The difference is that in Case 1 the elements of $H$ commute with those of $K$, which makes the bijection a homomorphism, and in Case 2 they do not. Commuting elementwise is a property of the pair. In Case 1 both subgroups are normal; in Case 2 only $H$ is.
+
+  The lesson shows that the three wishes (every element is $hk$, in one way only, with $h$ and $k$ commuting) are exactly what it takes for $G$ to be isomorphic to $H \times K$ through $(h, k) \mapsto hk$, and that they are equivalent to three conditions that are easy to test: $H$ and $K$ are both normal, $HK = G$, and $H \cap K = \lbrace e \rbrace$. Case 2 fails only the first, and only for one of the two subgroups, $K$; that is the false statement [[grp.products.false-one-normal-suffices]], whose witness is exactly this case.
+
+  </details>
+source:
+  path: lessons/groups/products/02-internal-direct-product.md
+  first: 100
+  last: 129
+references:
+- grp.products.false-one-normal-suffices

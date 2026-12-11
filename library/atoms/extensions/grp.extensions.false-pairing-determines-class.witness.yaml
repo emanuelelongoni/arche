@@ -1,0 +1,16 @@
+id: grp.extensions.false-pairing-determines-class.witness
+kind: witness
+cluster: extensions
+status: draft
+body: |-
+  The least is order $4$: kernel $C_2$, quotient $C_2$. The pairing on the cyclic group $C_2$ is zero for every extension, and there are two classes, $V_4$ and $C_4$ ([[grp.extensions.eg-cyclic-by-cyclic]]). With a non-abelian middle group: $D_4$ over $\lbrace e, r^2 \rbrace$, with $\bar r \mapsto e_1$ and $\bar s \mapsto e_2$, and $Q_8$ over $\lbrace \pm 1 \rbrace$, with $\bar\imath \mapsto e_1$ and $\bar\jmath \mapsto e_2$. Both pairings are the only non-zero alternating form on $\mathbb{F}_2^2$, $x_1 y_2 + x_2 y_1$. The squares of lifts differ: for $D_4$, $q = x_1 + x_1 x_2$ ($r^2 \ne e$, $s^2 = e$, $(rs)^2 = e$); for $Q_8$, $q = x_1 + x_2 + x_1 x_2$. The middle groups are not even isomorphic. Below order $4$ the kernel or the quotient is trivial and there is one class.
+
+  *Where the argument fails.* The pairing is a homomorphism from $H^2(Q, A)$ to $\operatorname{Alt}(Q, A)$, and its kernel consists of the classes whose middle group is abelian (item 6). Those classes, and everything that differs by one of them, are invisible to it. For $C_2$ by $V_4$ the kernel has four classes, the four with $\gamma = 0$ in [[grp.extensions.central-extensions-of-c2-by-v4]], and the squares of lifts see what the pairing misses.
+source:
+  path: lessons/groups/extensions/04-central-extensions.md
+  first: 405
+  last: 413
+refutes: grp.extensions.false-pairing-determines-class
+references:
+- grp.extensions.central-extensions-of-c2-by-v4
+- grp.extensions.eg-cyclic-by-cyclic

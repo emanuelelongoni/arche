@@ -1,0 +1,14 @@
+id: grp.foundations.false-wilson-for-composite.witness
+kind: witness
+cluster: foundations
+status: draft
+body: |-
+  $n = 4$: $3! = 6 \equiv 2 \pmod 4$, and $-1 \equiv 3$. Also $n = 6$: $5! = 120 \equiv 0 \pmod 6$.
+
+  *Where the argument fails.* At its first step. For a composite $n$ the residues $1, \dots, n - 1$ are not all invertible mod $n$: a proper divisor $d$ of $n$ with $d > 1$ is among them and has no inverse. So $(n-1)!$ is not the product of the elements of a group, and the pairing with inverses is not defined. What is true: for a composite $n$, $(n-1)!$ is divisible by a proper divisor $d > 1$ of $n$, so $(n - 1)! \equiv -1 \pmod n$ would make $d$ divide $1$; hence the congruence holds exactly when $n$ is prime. More precisely $(n - 1)! \equiv 0 \pmod n$ for every composite $n > 4$ (Exercise 13). The statement that does extend to composite moduli is about the product of the units mod $n$ (Exercise 25).
+source:
+  path: lessons/groups/foundations/15-mixed-sheet.md
+  first: 328
+  last: 336
+refutes: grp.foundations.false-wilson-for-composite
+references: []

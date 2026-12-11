@@ -1,0 +1,55 @@
+id: x.grp.products.semidirect-isomorphism-criterion.12.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  $\operatorname{Aut}(\mathbb{Z}) = \lbrace \pm 1 \rbrace$ ([[grp.zoo.z-automorphisms]]).
+
+  (a) A homomorphism $\mathbb{Z} \to \lbrace \pm 1 \rbrace$ sends the generator to $1$ or $-1$. Two actions, so at most two groups: $\mathbb{Z} \times \mathbb{Z}$, abelian, and $\mathbb{Z} \rtimes_{-1} \mathbb{Z}$ with $(x, j)(y, k) = (x + (-1)^j y, j + k)$, not abelian ([[grp.products.semidirect-abelian-iff]]). **Two groups.**
+
+  (b) A homomorphism $C_n \to \lbrace \pm 1 \rbrace$ sends the generator to an element whose order divides $n$. If $n$ is odd, only $1$: **one group**, $\mathbb{Z} \times C_n$. If $n$ is even, $1$ or $-1$: **two groups**, $\mathbb{Z} \times C_n$ and the non-abelian $\mathbb{Z} \rtimes_{-1} C_n$. (For $n = 2$ the second is the infinite dihedral group, [[grp.zoo.infinite-dihedral]].)
+
+  (c) Let $A$ be one of the matrices and $G_A = \mathbb{Z}^2 \rtimes C_2$, with elements $(v, j)$, $v \in \mathbb{Z}^2$, $j \in \lbrace 0, 1 \rbrace$. We count the conjugacy classes of involutions, a number that isomorphic groups share.
+
+  *The involutions.* An element $(v, 0)$ with $v \ne 0$ has infinite order. And $(v, 1)^2 = (v + Av, 0)$. So the involutions are the $(v, 1)$ with $(I + A)v = 0$.
+
+  *Their conjugates.* For $m \in \mathbb{Z}^2$: $(m, 0)(v, 1)(m, 0)^{-1} = (m + v, 1)(-m, 0) = (m + v - Am, 1) = \bigl(v + (I - A)m,\ 1\bigr)$. And $(0, 1)(v, 1)(0, 1)^{-1} = (Av, 0)(0, 1) = (Av, 1)$, which for an involution is $(-v, 1) = (v - 2v, 1)$, and $2v = v - Av = (I - A)v$. Every element of $G_A$ is $(m, 0)$ or $(m, 0)(0, 1)$. So the conjugacy class of an involution $(v, 1)$ is $\lbrace (v + w, 1) : w \in (I - A)\mathbb{Z}^2 \rbrace$, and the number of classes of involutions is the index of $(I - A)\mathbb{Z}^2$ in $\ker(I + A)$. (The first is inside the second because $(I + A)(I - A) = I - A^2 = 0$.)
+
+  - $A = \operatorname{diag}(1, -1)$: $\ker(I + A) = \lbrace (0, y) \rbrace$ and $(I - A)\mathbb{Z}^2 = \lbrace (0, 2y) \rbrace$. Index $2$.
+  - $A$ the swap: $(I + A)(x, y) = (x + y, x + y)$, so $\ker(I + A) = \lbrace (x, -x) \rbrace$; and $(I - A)(x, y) = (x - y, y - x)$, which takes every value $(z, -z)$. Index $1$.
+  - $A = -I$: $\ker(I + A) = \mathbb{Z}^2$ and $(I - A)\mathbb{Z}^2 = 2\mathbb{Z}^2$. Index $4$.
+
+  The three groups have $2$, $1$ and $4$ conjugacy classes of involutions, so no two are isomorphic. (None is isomorphic to $\mathbb{Z}^2 \times C_2$ either, which is abelian.) $\blacksquare$
+
+  The first two matrices are conjugate over the rationals, both having eigenvalues $1$ and $-1$, but not by a matrix in $GL_2(\mathbb{Z})$: if they were, the two groups would be isomorphic by the criterion.
+source:
+  path: lessons/groups/products/12-semidirect-isomorphism-criterion.md
+  first: 829
+  last: 864
+solves: x.grp.products.semidirect-isomorphism-criterion.12
+techniques:
+- atom: tech.classify-actions-up-to-equivalence
+  citation: '[[tech.classify-actions-up-to-equivalence]] in (a) and (b); [[tech.distinguish-by-an-invariant]]
+    in (c).'
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.classify-actions-up-to-equivalence]] in (a) and (b); [[tech.distinguish-by-an-invariant]]
+    in (c).'
+references:
+- grp.free.eg-z2-and-klein-bottle-group
+- grp.products.complements-and-crossed-homomorphisms
+- grp.products.eg-infinite-dihedral-complements
+- grp.products.semidirect-abelian-iff
+- grp.zoo.infinite-dihedral
+- grp.zoo.z-automorphisms
+- tech.classify-actions-up-to-equivalence
+- tech.distinguish-by-an-invariant
+annotations:
+  technique_note:
+  - '[[tech.classify-actions-up-to-equivalence]] in (a) and (b); [[tech.distinguish-by-an-invariant]]
+    in (c).'
+  related_uses:
+  - In (c) the involutions outside $\mathbb{Z}^2$ generate exactly the complements of $\mathbb{Z}^2$,
+    and the count is the number of conjugacy classes of complements, the index of the principal crossed
+    homomorphisms among all crossed homomorphisms in part 4 of [[grp.products.complements-and-crossed-homomorphisms]];
+    the infinite dihedral case is [[grp.products.eg-infinite-dihedral-complements]]. The group $\mathbb{Z}
+    \rtimes_{-1} \mathbb{Z}$ of (a) is the fundamental group of the Klein bottle, [[grp.free.eg-z2-and-klein-bottle-group]].

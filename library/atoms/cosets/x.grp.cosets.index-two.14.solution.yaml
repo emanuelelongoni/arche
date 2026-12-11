@@ -1,0 +1,44 @@
+id: x.grp.cosets.index-two.14.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** (a) $D_6$ and $P = \lbrace e, r^3, s, r^3 s \rbrace$. (b) The stabiliser of $4$. (c) $SL_2(\mathbb{F}_3)$, the $2 \times 2$ matrices of determinant $1$ over the field with three elements.
+
+  (a) $r^3$ commutes with $s$ (since $s r^3 s^{-1} = r^{-3} = r^3$) and both have order $2$, so $P$ is a subgroup of order $4$, of index $3$. But $r s r^{-1} = r \cdot r s = r^2 s$, using $s r^{-1} = r s$, and $r^2 s \notin P$. So $P$ is not normal. It has three conjugates: those by $e$, $r$ and $r^2$ are $P$, $\lbrace e, r^3, r^2 s, r^5 s \rbrace$ and $\lbrace e, r^3, r^4 s, r s \rbrace$, which are different; and there are no others, because every element of $D_6$ is $r^j p$ with $0 \le j \le 2$ and $p \in P$ (as $r^3 \in P$ and $s \in P$), and conjugating by $r^j p$ gives the same subgroup as conjugating by $r^j$.
+
+  (b) The stabiliser of $4$ has $6$ elements, so index $4$. Conjugating by $(3\,4)$ carries it to the stabiliser of $3$, a different subgroup: $(3\,4)(1\,2\,3)(3\,4) = (1\,2\,4)$, which does not fix $4$.
+
+  (c) First the orders of the elements of $G = SL_2(\mathbb{F}_3)$. It has $24$ elements: the first row is any of the $8$ non-zero vectors, and for each the second rows giving determinant $1$ are the $3$ solutions of one linear equation. Write $I$ for the identity matrix and $\operatorname{tr} x$ for the trace. For a $2 \times 2$ matrix $x$ with rows $(a, b)$ and $(c, d)$ one checks directly, by multiplying out, that $x^2 - (a + d)\, x + (ad - bc) I = 0$. So for $x$ of determinant $1$, $x^2 - (\operatorname{tr} x)\, x + I = 0$, and the trace is $0$, $1$ or $-1$.
+
+  - Trace $0$: $x^2 = -I$, so $x^4 = I$ and $x^2 \ne I$: order $4$. Writing $x$ with rows $(a, b)$ and $(c, -a)$, the condition $\det x = 1$ is $a^2 + bc = -1$: for $a = 0$, $bc = -1$ (two choices), and for $a = \pm 1$, $bc = 1$ (two choices each). Six elements.
+  - Trace $-1$: $x^2 = -x - I$, so $x^3 = -x^2 - x = I$: order $1$ (only $x = I$, whose trace is $2 = -1$) or $3$.
+  - Trace $1$: $x^2 = x - I$, so $x^3 = x^2 - x = -I$: order $2$ or $6$, and order $2$ only for $x^3 = x$, that is $x = -I$.
+
+  The map $x \mapsto -x$ keeps the determinant and changes the sign of the trace, so the $24 - 6 = 18$ elements of non-zero trace split $9$ and $9$. So the orders are: $1$ (one element, $I$), $2$ (one, $-I$), $3$ (eight), $4$ (six) and $6$ (eight), and the elements of order $6$ are the products $-x$ with $x$ of order $3$.
+
+  A subgroup $H$ of index $2$ would have $12$ elements. It contains every element of odd order ([[grp.cosets.index-two-contains-squares]]): $I$ and the eight of order $3$. It contains the square of an element of order $4$, which is $-I$. Then it contains the eight products $-x$ with $x$ of order $3$, which are the eight elements of order $6$. That is $1 + 8 + 1 + 8 = 18 > 12$ elements. So there is no such $H$.
+
+  $S_4$ and $A_4 \times C_2$ would not do for (c): each has exactly one subgroup of index $2$ (Exercise 6).
+source:
+  path: lessons/groups/cosets/10-index-two.md
+  first: 764
+  last: 797
+solves: x.grp.cosets.index-two.14
+techniques:
+- atom: tech.count-elements-by-order
+  citation: '[[tech.count-elements-by-order]], in (c).'
+references:
+- grp.actions.smallest-prime-index
+- grp.cosets.index-two-contains-squares
+- grp.zoo.sl2-f3
+- tech.count-elements-by-order
+- x.grp.cosets.lagrange.18
+annotations:
+  technique_note:
+  - '[[tech.count-elements-by-order]], in (c).'
+  related_uses:
+  - 'The same group and a close count appear in [[x.grp.cosets.lagrange.18]], where it shows that $24$
+    is not an order for which the converse of Lagrange''s theorem holds; the data sheet is [[grp.zoo.sl2-f3]].
+    Part (a) shows that the hypothesis of [[grp.actions.smallest-prime-index]] cannot be dropped: $3$
+    is not the smallest prime dividing $12$, and this subgroup of index $3$ is not normal.'

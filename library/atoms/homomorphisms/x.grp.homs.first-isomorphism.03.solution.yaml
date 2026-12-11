@@ -1,0 +1,49 @@
+id: x.grp.homs.first-isomorphism.03.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** (a), (c) and (d) are maps; (b) and (e) are not. The general rule is a map exactly when $n$ divides $cm$.
+
+  *The general statement first.* The map $F : \mathbb{Z} \to \mathbb{Z}/n\mathbb{Z}$, $F(x) = cx + n\mathbb{Z}$, is a homomorphism. By part 1 of [[grp.homs.quotient-universal-property]], there is a map $g$ on $\mathbb{Z}/m\mathbb{Z}$ with $g(x + m\mathbb{Z}) = F(x)$ exactly when $m\mathbb{Z} \subseteq \ker F$. Since $\ker F$ is a subgroup, this holds exactly when $m \in \ker F$, that is when $n$ divides $cm$. When it holds, $g$ is a homomorphism with the same image as $F$ and with kernel $(\ker F)/m\mathbb{Z}$.
+
+  (a) $c = 1$: $5$ divides $10$. A map. Its image is all of $\mathbb{Z}/5\mathbb{Z}$; its kernel is $5\mathbb{Z}/10\mathbb{Z}$, the two classes of $0$ and $5$.
+
+  (b) $c = 1$: $10$ does not divide $5$. Not a map: $0$ and $5$ name the same class modulo $5$ and are sent to different classes modulo $10$.
+
+  (c) $c = 2$: $10$ divides $2 \cdot 5$. A map. $2x \equiv 0 \pmod{10}$ exactly when $5$ divides $x$, so $\ker F = 5\mathbb{Z}$ and the kernel of the induced map is trivial: it is injective. Its image is the set of classes of $0, 2, 4, 6, 8$.
+
+  (d) $c = 3$: $9$ divides $3 \cdot 6$. A map. $3x \equiv 0 \pmod 9$ exactly when $3$ divides $x$, so the kernel is $3\mathbb{Z}/6\mathbb{Z}$, the classes of $0$ and $3$. The image is the set of classes of $0, 3, 6$.
+
+  (e) $c = 2$: $9$ does not divide $2 \cdot 6 = 12$. Not a map: $0$ and $6$ name the same class modulo $6$, and $2 \cdot 0 = 0$, $2 \cdot 6 = 12 \equiv 3 \pmod 9$.
+source:
+  path: lessons/groups/homomorphisms/05-first-isomorphism.md
+  first: 593
+  last: 626
+solves: x.grp.homs.first-isomorphism.03
+techniques:
+- atom: tech.check-well-definedness
+  citation: '[[tech.factor-through-the-quotient]], which here decides the question that [[tech.check-well-definedness]]
+    asks: instead of comparing two representatives, one checks that the generator $m$ of $m\mathbb{Z}$
+    lies in a kernel.'
+- atom: tech.factor-through-the-quotient
+  citation: '[[tech.factor-through-the-quotient]], which here decides the question that [[tech.check-well-definedness]]
+    asks: instead of comparing two representatives, one checks that the generator $m$ of $m\mathbb{Z}$
+    lies in a kernel.'
+references:
+- grp.free.von-dyck
+- grp.homs.aut-of-cyclic
+- grp.homs.false-any-rule-on-cosets
+- grp.homs.quotient-universal-property
+- tech.check-well-definedness
+- tech.factor-through-the-quotient
+annotations:
+  technique_note:
+  - '[[tech.factor-through-the-quotient]], which here decides the question that [[tech.check-well-definedness]]
+    asks: instead of comparing two representatives, one checks that the generator $m$ of $m\mathbb{Z}$
+    lies in a kernel.'
+  related_uses:
+  - The false statement [[grp.homs.false-any-rule-on-cosets]] is case (b) with other moduli. The same
+    test, applied to the relations of a presentation in place of the single relation "$m$ times the generator
+    is zero", is [[grp.free.von-dyck]]. Counting the values of $c$ that work gives the number of homomorphisms
+    between two cyclic groups, which feeds [[grp.homs.aut-of-cyclic]].

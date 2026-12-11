@@ -1,0 +1,37 @@
+id: grp.nilpotent.subgroups-subnormal.proof-multiply-by-the-upper-series
+kind: proof
+cluster: nilpotent
+status: draft
+body: |-
+  **Proof A of subnormality: multiply $H$ by the upper series.**
+
+  *Idea.* $Z_{i+1}$ is central modulo $Z_i$, so conjugating $H Z_i$ by an element of $Z_{i+1}$ only multiplies its elements by elements of $Z_i$.
+
+  *Part 1.* Fix $i$ with $0 \le i < c$. The sets $H Z_i$ and $H Z_{i+1}$ are subgroups, because $Z_i$ and $Z_{i+1}$ are normal in $G$ ([[grp.nilpotent.upper-central-series]]). Let $z \in Z_{i+1}$, $h \in H$ and $y \in Z_i$. Then
+
+  $$(h y)^z = h^z y^z = h [h, z] \cdot z^{-1} y z .$$
+
+  Here $[h, z] = [z, h]^{-1} \in Z_i$ by the element criterion, and $z^{-1} y z \in Z_i$ because $Z_i$ is normal. So $(hy)^z \in H Z_i$. Hence $z^{-1} (H Z_i) z \subseteq H Z_i$ for every $z$ in the subgroup $Z_{i+1}$, and so every element of $Z_{i+1}$ normalises $H Z_i$. Every element $h_0$ of $H$ normalises $H Z_i$ too, since $h_0^{-1} H Z_i h_0 = (h_0^{-1} H h_0)(h_0^{-1} Z_i h_0) = H Z_i$. The normaliser of $H Z_i$ is a subgroup containing $H$ and $Z_{i+1}$, so it contains $H Z_{i+1}$, and $H Z_i \trianglelefteq H Z_{i+1}$. Since $Z_0 = 1$ and $Z_c = G$, the chain runs from $H$ to $G$ in $c$ steps, so $H$ is subnormal with defect at most $c$.
+
+  *Part 2.* Induct on $k$. For $k = 0$, $H Z_0 = H = N^0(H)$. Suppose $H Z_k \le N^k(H)$; write $N = N^k(H)$. Then $H \le N \le N_G(N) = N^{k+1}(H)$. For $z \in Z_{k+1}$ and $x \in N$, $x^z = x[x, z]$ with $[x, z] \in Z_k \le N$; so $z^{-1} N z \subseteq N$, and as before every element of $Z_{k+1}$ normalises $N$. So $Z_{k+1} \le N^{k+1}(H)$, and $H Z_{k+1} \le N^{k+1}(H)$. For $k = c$ this gives $G = H Z_c \le N^c(H)$. $\blacksquare$
+source:
+  path: lessons/groups/nilpotent/05-normaliser-condition.md
+  first: 250
+  last: 265
+cited_uses:
+- atom: grp.nilpotent.nilpotent-group
+  citation: '[[grp.nilpotent.upper-central-series]], [[grp.nilpotent.nilpotent-group]], [[grp.series.subnormal-subgroup]].'
+- atom: grp.nilpotent.upper-central-series
+  citation: '[[grp.nilpotent.upper-central-series]], [[grp.nilpotent.nilpotent-group]], [[grp.series.subnormal-subgroup]].'
+- atom: grp.series.subnormal-subgroup
+  citation: '[[grp.nilpotent.upper-central-series]], [[grp.nilpotent.nilpotent-group]], [[grp.series.subnormal-subgroup]].'
+legacy_target: grp.nilpotent.subgroups-subnormal
+references:
+- grp.nilpotent.nilpotent-group
+- grp.nilpotent.upper-central-series
+- grp.series.subnormal-subgroup
+annotations:
+  uses_note:
+  - '[[grp.nilpotent.upper-central-series]], [[grp.nilpotent.nilpotent-group]], [[grp.series.subnormal-subgroup]].'
+  packaging:
+  - Direct for part 1; induction on $k$ for part 2.

@@ -1,0 +1,19 @@
+id: grp.foundations.at-most-phi-elements-of-order-d
+kind: statement
+cluster: foundations
+status: draft
+body: |-
+  **Theorem (few solutions: no element of order $d$, or exactly $\varphi(d)$).** Let $G$ be a group, finite or infinite, and let $d \ge 1$ be an integer such that at most $d$ elements $x$ of $G$ satisfy $x^d = e$. Then:
+
+  1. If $a \in G$ has order $d$, then the solutions of $x^d = e$ are exactly the powers of $a$: $R_d(G) = \langle a \rangle = \lbrace e, a, \dots, a^{d-1} \rbrace$. In particular there are exactly $d$ solutions.
+  2. $G$ has either no element of order $d$, or exactly $\varphi(d)$ of them. In the second case they are the generators of one cyclic subgroup, which is the only cyclic subgroup of $G$ of order $d$.
+  3. $G$ has at most one subgroup of order $d$, cyclic or not. If $H$ is one, then $H = R_d(G)$.
+
+  The hypothesis concerns the one number $d$ only. Both cases of part 2 occur: in $(\mathbb{Z}/7)^\times$ with $d = 3$ there are $\varphi(3) = 2$ elements of order $3$; in $V_4$ with $d = 4$ the hypothesis holds, since the group has only four elements, and there is no element of order $4$ ([[grp.foundations.false-few-solutions-give-an-element]]). Without the hypothesis the number of elements of order $d$ is still a multiple of $\varphi(d)$ ([[grp.foundations.elements-of-order-d-multiple-of-phi]]), and the hypothesis cuts the multiple down to $0$ or $1$.
+source:
+  path: lessons/groups/foundations/14-cyclic-by-counting.md
+  first: 139
+  last: 147
+references:
+- grp.foundations.elements-of-order-d-multiple-of-phi
+- grp.foundations.false-few-solutions-give-an-element

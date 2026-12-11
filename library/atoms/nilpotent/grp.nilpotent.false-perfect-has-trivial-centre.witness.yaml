@@ -1,0 +1,20 @@
+id: grp.nilpotent.false-perfect-has-trivial-centre.witness
+kind: witness
+cluster: nilpotent
+status: draft
+body: |-
+  $SL_2(\mathbb{F}_5)$, the $2 \times 2$ matrices of determinant $1$ over the field with five elements. It has order $120$ ([[grp.linear.order-of-gl]]: $\lvert GL_2(\mathbb{F}_5) \rvert = 24 \cdot 20 = 480$, and the determinant maps it onto the four non-zero scalars). Let $t_b$ be the matrix with rows $(1, b)$ and $(0, 1)$, and $u_b$ the matrix with rows $(1, 0)$ and $(b, 1)$, for $b \in \mathbb{F}_5$; these lie in $SL_2(\mathbb{F}_5)$. The centre of $SL_2(\mathbb{F}_5)$ is $\lbrace I, -I \rbrace$. Indeed, let $M$ have rows $(\alpha, \beta)$ and $(\kappa, \delta)$. Multiplying out, $M t_1$ has rows $(\alpha, \alpha + \beta)$ and $(\kappa, \kappa + \delta)$, while $t_1 M$ has rows $(\alpha + \kappa, \beta + \delta)$ and $(\kappa, \delta)$; so $M$ commutes with $t_1$ exactly when $\kappa = 0$ and $\alpha = \delta$. In the same way $M$ commutes with $u_1$ exactly when $\beta = 0$ and $\alpha = \delta$. So a central element is a scalar matrix $\alpha I$, and its determinant $\alpha^2$ is $1$, so $(\alpha - 1)(\alpha + 1) = 0$ in the field $\mathbb{F}_5$, and $\alpha = \pm 1$. Both $I$ and $-I$ commute with every matrix, and they differ since $5 \ne 2$. It is perfect: with $d = \mathrm{diag}(2, 3)$, direct multiplication gives $[d, t_b] = t_{2b}$ and $[d^{-1}, u_b] = u_{2b}$. As $b$ runs over $\mathbb{F}_5$ so does $2b$, so every $t_b$ and every $u_b$ is a commutator, and these matrices generate $SL_2(\mathbb{F}_5)$ ([[grp.linear.transvections-generate]]).
+
+  *No smaller witness.* Let $G$ be finite and perfect with $Z(G) \ne 1$. Then $G/Z(G)$ is perfect, as the image of a perfect group (part 1 of [[grp.nilpotent.series-terms-characteristic]] with $i = 2$), and it is not trivial, since otherwise $G = Z(G)$ would be abelian and perfect, hence trivial. A non-trivial finite perfect group $Q$ has a non-abelian simple quotient: take a normal subgroup $M \ne Q$ of largest order; then $Q/M$ is simple by the correspondence, and it is not abelian, since otherwise $Q' \le M < Q$. So $\lvert Q \rvert \ge 60$ ([[grp.sylow.no-simple-below-60]]), and $\lvert G \rvert = \lvert Z(G) \rvert \cdot \lvert G/Z(G) \rvert \ge 2 \cdot 60 = 120$.
+
+  *Where the argument fails.* Grün's lemma compares $Z_2$ with $Z_1$; it says nothing about $Z_1$ itself.
+source:
+  path: lessons/groups/nilpotent/01-central-series.md
+  first: 408
+  last: 418
+refutes: grp.nilpotent.false-perfect-has-trivial-centre
+references:
+- grp.linear.order-of-gl
+- grp.linear.transvections-generate
+- grp.nilpotent.series-terms-characteristic
+- grp.sylow.no-simple-below-60

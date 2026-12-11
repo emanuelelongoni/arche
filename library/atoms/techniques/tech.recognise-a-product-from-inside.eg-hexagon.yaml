@@ -1,0 +1,22 @@
+id: tech.recognise-a-product-from-inside.eg-hexagon
+kind: example
+cluster: techniques
+status: draft
+body: |-
+  **One group, three splittings.** *Serves* [[grp.products.dihedral-as-semidirect]] and [[grp.products.internal-direct-product]].
+
+  The group $D_6$ of the $12$ symmetries of a regular hexagon can be cut in three ways.
+
+  - *Rotations by a reflection.* $N = \langle r \rangle$ has order $6$ and index $2$, so it is normal ([[grp.cosets.index-two-normal]]). $H = \langle s \rangle = \lbrace e, s \rbrace$ meets it only in $e$, since $s$ is not a rotation, and $6 \cdot 2 = 12$. So $D_6 = \langle r \rangle \rtimes \langle s \rangle$, with $s$ acting by $r \mapsto s r s^{-1} = r^{-1}$. It is not direct: $r s r^{-1} = r^2 s \notin H$.
+  - *The centre by a triangle group.* $N = \langle r^3 \rangle = \lbrace e, r^3 \rbrace$ is central: $r^3$ commutes with $r$, and $s r^3 s^{-1} = r^{-3} = r^3$. $H = \langle r^2, s \rangle = \lbrace e, r^2, r^4, s, r^2 s, r^4 s \rbrace$ has order $6$ and index $2$, so it is normal too. $r^3 \notin H$, and $2 \cdot 6 = 12$. Both are normal, so $D_6 = \langle r^3 \rangle \times \langle r^2, s \rangle \cong C_2 \times S_3$.
+  - *A cyclic group of order $3$ by a Klein group.* $N = \langle r^2 \rangle$ has order $3$ and is normal, since $s r^2 s^{-1} = r^{-2}$ lies in it and $r$ commutes with it. $H = \lbrace e, r^3, s, r^3 s \rbrace$ is a subgroup of order $4$ in which every element has order at most $2$, so $H \cong V_4$. The orders are coprime and $3 \cdot 4 = 12$, so $D_6 = \langle r^2 \rangle \rtimes H$. Here $r^3$ acts as the identity on $N$ and $s$ inverts it, so the action is not trivial and the product is not direct.
+
+  The move does not say which normal subgroup to choose, and whether the result is direct is a property of the pair, not of the group: the same group is a direct product in one splitting and only semidirect in the other two.
+source:
+  path: lessons/techniques/recognise-a-product-from-inside.md
+  first: 144
+  last: 154
+references:
+- grp.cosets.index-two-normal
+- grp.products.dihedral-as-semidirect
+- grp.products.internal-direct-product

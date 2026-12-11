@@ -1,0 +1,37 @@
+id: grp.abelian.clt-groups
+kind: definition
+cluster: abelian
+status: draft
+body: |-
+  **Definition (CLT group).** A finite group $G$ is a *CLT group* (for "converse of Lagrange's theorem") if for every positive divisor $d$ of $|G|$ it has at least one subgroup of order $d$.
+
+  Lagrange's theorem says the orders of subgroups are among the divisors of $|G|$; a CLT group is one in which every divisor occurs. Every finite cyclic group is CLT, with exactly one subgroup of each order ([[grp.foundations.subgroups-of-cyclic]]). $A_4$ is not CLT: it has no subgroup of order $6$ ([[grp.abelian.eg-a4-not-clt]]). The definition asks for existence only. It does not ask for uniqueness, and it does not ask for cyclic subgroups; see [[grp.abelian.false-subgroup-of-given-order-unique]] and [[grp.abelian.false-cyclic-subgroup-of-every-order]].
+
+  **Remark: CLT groups beyond abelian groups (cited from the literature, not proved here).** Which finite groups are CLT is an open question: no usable characterisation is known. This lesson quotes three facts from the literature on CLT groups. It does not prove them, does not give their source, and has not checked them in general.
+
+  - (i) Every finite supersolvable group ([[grp.solvable.supersolvable-group]]) is CLT.
+  - (ii) Every CLT group is solvable ([[grp.solvable.solvable-group]]).
+  - (iii) Every finite group $G$ whose centre has index $[G : Z(G)] < 12$ is CLT.
+
+  Neither inclusion in (i) and (ii) is an equality: $S_4$ is CLT ([[grp.abelian.eg-s4-is-clt]]) and not supersolvable, and $A_4$ is solvable and not CLT. Finite abelian groups and groups of prime power order are supersolvable, which fits the theorems of this lesson and [[grp.pgroups.subgroups-of-every-order]].
+
+  Fact (iii) reduces to fact (i); since (i) is not proved here, neither is (iii). Write $Z = Z(G)$. The group $G/Z$ has order at most $11$, so its order is $1$, a prime power, or $2p$ with $p$ an odd prime. A group of prime power order is supersolvable (a standard fact about groups of prime power order, also not proved here). A group of order $2p$ has a subgroup of order $p$ (Exercise 4(c)), which has index $2$ and so is normal, and its factors in the series $\lbrace e \rbrace < C_p < G/Z$ are cyclic. So $G/Z$ is supersolvable. Its normal series with cyclic factors pulls back to a series of normal subgroups of $G$ from $Z$ up to $G$ with the same factors up to isomorphism ([[grp.homs.correspondence]], [[grp.homs.third-isomorphism]]). Below $Z$, the finite abelian group $Z$ has a chain of subgroups from $\lbrace e \rbrace$ to $Z$ in which each has prime index in the next: by [[grp.abelian.converse-of-lagrange]] below, $Z$ has a subgroup of index $p$ for a prime $p$ dividing $|Z|$; that subgroup is again finite abelian, so the theorem applies to it in turn, and repeating this down to $\lbrace e \rbrace$ gives the chain (or build it upwards with [[grp.abelian.intermediate-subgroups]]); each of them is central, hence normal in $G$, and each factor, of prime order, is cyclic. So $G$ is supersolvable, and (i) makes it CLT. The reduction stops at $12$ because $A_4$, of order $12$, is not supersolvable.
+
+  The bound in (iii) cannot be raised. $Z(A_4) = \lbrace e \rbrace$, so $[A_4 : Z(A_4)] = 12$, and $A_4$ is not CLT ([[grp.abelian.eg-a4-not-clt]]). $\mathrm{SL}_2(\mathbb{F}_3)$, of order $24$ with centre of order $2$, is a second group with central index $12$ that is not CLT (Exercise 13). What the script checks of (i), (ii) and (iii) is a set of instances only, listed in the Check record.
+source:
+  path: lessons/groups/abelian/03-converse-of-lagrange.md
+  first: 120
+  last: 136
+references:
+- grp.abelian.converse-of-lagrange
+- grp.abelian.eg-a4-not-clt
+- grp.abelian.eg-s4-is-clt
+- grp.abelian.false-cyclic-subgroup-of-every-order
+- grp.abelian.false-subgroup-of-given-order-unique
+- grp.abelian.intermediate-subgroups
+- grp.foundations.subgroups-of-cyclic
+- grp.homs.correspondence
+- grp.homs.third-isomorphism
+- grp.pgroups.subgroups-of-every-order
+- grp.solvable.solvable-group
+- grp.solvable.supersolvable-group

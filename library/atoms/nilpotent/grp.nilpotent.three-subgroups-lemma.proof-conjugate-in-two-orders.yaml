@@ -1,0 +1,44 @@
+id: grp.nilpotent.three-subgroups-lemma.proof-conjugate-in-two-orders
+kind: proof
+cluster: nilpotent
+status: draft
+body: |-
+  **Proof B of the case $N = 1$: conjugate an element of $K$ by $hl$ and by $lh$.**
+
+  *Idea.* The conclusion says that $[h', l']$ fixes every $k \in K$ under conjugation, which is the same as saying that conjugating $k$ by $h$ then $l$ gives the same as conjugating by $l$ then $h$. The two hypotheses let each of these be computed.
+
+  The reduction to $N = 1$ is as in Proof A. Assume $[H, K, L] = 1$ and $[K, L, H] = 1$, and put $A = [H, K] = [K, H]$ and $B = [K, L]$. By part 4 of [[grp.nilpotent.commutator-subgroup-basics]] the hypotheses say that every element of $L$ commutes with every element of $A$, and every element of $H$ with every element of $B$. By part 2 of the same lemma, $K$ normalises $B$.
+
+  Let $h \in H$, $k \in K$, $l \in L$. By (C4), $k^h = k\,[k, h]$ with $[k, h] \in A$, and $k^l = k\,[k, l]$ with $[k, l] \in B$. Conjugate $k$ by $h$ and then by $l$; since $l$ commutes with $[k, h] \in A$,
+
+  $$k^{hl} = \bigl(k\,[k, h]\bigr)^l = k^l\,[k, h]^l = k\,[k, l]\,[k, h] .$$
+
+  Conjugate $k$ by $l$ and then by $h$; since $h$ commutes with $[k, l] \in B$,
+
+  $$k^{lh} = \bigl(k\,[k, l]\bigr)^h = k^h\,[k, l]^h = k\,[k, h]\,[k, l] .$$
+
+  The elements $b = [k, l]$ and $[k, h]$ commute. Indeed $[k, h] = k^{-1} h^{-1} k h$, and conjugating $b$ by its four factors in turn gives: $b^{k^{-1}}$, which lies in $B$ because $K$ normalises $B$; then $(b^{k^{-1}})^{h^{-1}} = b^{k^{-1}}$, because $h^{-1}$ commutes with every element of $B$; then $(b^{k^{-1}})^k = b$; then $b^h = b$. So $b^{[k, h]} = b$.
+
+  Hence $k^{hl} = k^{lh}$. Conjugating both sides by $(lh)^{-1} = h^{-1} l^{-1}$ gives $k^{h l h^{-1} l^{-1}} = k$, and $h l h^{-1} l^{-1} = [h^{-1}, l^{-1}]$. So $[h^{-1}, l^{-1}]$ commutes with $k$, for all $h \in H$, $l \in L$, $k \in K$. As $h$ and $l$ run over $H$ and $L$, the elements $[h^{-1}, l^{-1}]$ run over all the generators of $[H, L] = [L, H]$. As at the end of Proof A, the centraliser $C_G(K)$ is a subgroup containing these generators, so $[L, H] \le C_G(K)$ and $[L, H, K] = 1$. $\blacksquare$
+source:
+  path: lessons/groups/nilpotent/04-commutator-calculus.md
+  first: 335
+  last: 358
+cited_uses:
+- atom: grp.cosets.centraliser
+  citation: '[[grp.solvable.commutator]], [[grp.nilpotent.commutator-subgroup-basics]], [[grp.cosets.centraliser]].'
+- atom: grp.nilpotent.commutator-subgroup-basics
+  citation: '[[grp.solvable.commutator]], [[grp.nilpotent.commutator-subgroup-basics]], [[grp.cosets.centraliser]].'
+- atom: grp.solvable.commutator
+  citation: '[[grp.solvable.commutator]], [[grp.nilpotent.commutator-subgroup-basics]], [[grp.cosets.centraliser]].'
+legacy_target: grp.nilpotent.three-subgroups-lemma
+references:
+- grp.cosets.centraliser
+- grp.nilpotent.commutator-subgroup-basics
+- grp.solvable.commutator
+- tech.evaluate-a-product-two-ways
+annotations:
+  uses_note:
+  - '[[grp.solvable.commutator]], [[grp.nilpotent.commutator-subgroup-basics]], [[grp.cosets.centraliser]].'
+  packaging:
+  - 'Direct: one element computed in two ways. Technique: [[tech.evaluate-a-product-two-ways]].'

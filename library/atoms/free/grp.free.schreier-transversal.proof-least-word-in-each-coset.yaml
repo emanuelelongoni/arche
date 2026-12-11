@@ -1,0 +1,36 @@
+id: grp.free.schreier-transversal.proof-least-word-in-each-coset
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof A of the theorem on Schreier transversals (statements 1 and 3): the least word of each coset.**
+
+  *Idea.* Order all reduced words, shorter words first and words of equal length as in a dictionary. Take the least word of each coset. If a prefix of a chosen word were not the least word of its own coset, replacing the prefix by the least word would give a smaller word in the original coset.
+
+  *The order.* Choose a well-order of the set $X^{\pm}$ of letters: a total order in which every non-empty subset has a least element. For a finite or countable alphabet list the letters; for an arbitrary set the existence of a well-order is the well-ordering theorem, which is equivalent to the axiom of choice and is taken as known. For reduced words $u \ne u'$ write $u' < u$ if either $\ell(u') < \ell(u)$, or $\ell(u') = \ell(u)$ and, at the first place where the two words differ, the letter of $u'$ is less than the letter of $u$. This is a total order on the reduced words. Every non-empty set $M$ of reduced words has a least element: let $n$ be the least length of a word in $M$; among the words of $M$ of length $n$ keep those with the least first letter, among those keep the ones with the least second letter, and so on; after $n$ steps one word is left, and it is less than every other word of $M$.
+
+  *The key property.* Let $u', u$ be reduced words with $u' < u$, and let $y$ be a letter such that the word $uy$ is reduced. Then $\rho(u'y) < uy$. Indeed, if $\ell(u') < \ell(u)$ then $\ell(\rho(u'y)) \le \ell(u') + 1 < \ell(uy)$. If $\ell(u') = \ell(u)$ and $u'y$ is not reduced, then $\rho(u'y)$ is shorter than $u'y$, which has the length of $uy$. If $\ell(u') = \ell(u)$ and $u'y$ is reduced, then $u'y$ and $uy$ have equal length and first differ at the place where $u'$ and $u$ first differ, where $u'y$ has the smaller letter.
+
+  *The transversal.* For each right coset $C$ of $H$ let $t_C$ be the least reduced word in $C$, and let $T$ be the set of all $t_C$. It is a right transversal. Let $t \in T$ be non-empty and write $t = uy$ with $y$ its last letter; the word $uy$ is reduced. Let $u'$ be the least word of the coset $Hu$. If $u' \ne u$, then $u' < u$, so $\rho(u'y) < uy = t$ by the key property; but $\rho(u'y)$ is the element $u'y$ of $F$, and it lies in $Hu'y = Huy = Ht$, because $Hu' = Hu$. That contradicts the choice of $t$ as the least word of $Ht$. So $u = u' \in T$. Repeating the argument with $u$ in place of $t$ shows that every prefix of $t$ lies in $T$. So $T$ is a Schreier transversal: statement 1.
+
+  *Statement 3.* A word that is least in its coset for this order is in particular of least length there. $\blacksquare$
+source:
+  path: lessons/groups/free/13-nielsen-schreier.md
+  first: 339
+  last: 355
+cited_uses:
+- atom: grp.cosets.coset
+  citation: '[[grp.cosets.coset]]; [[grp.free.reduced-words]]; the well-ordering theorem for uncountable
+    alphabets.'
+- atom: grp.free.reduced-words
+  citation: '[[grp.cosets.coset]]; [[grp.free.reduced-words]]; the well-ordering theorem for uncountable
+    alphabets.'
+legacy_target: grp.free.schreier-transversal
+references:
+- grp.cosets.coset
+- grp.free.reduced-words
+annotations:
+  uses_note:
+  - '[[grp.cosets.coset]]; [[grp.free.reduced-words]]; the well-ordering theorem for uncountable alphabets.'
+  packaging:
+  - Direct construction; closure under prefixes by contradiction with leastness.

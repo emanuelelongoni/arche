@@ -1,0 +1,41 @@
+id: x.grp.actions.fixed-point-congruence.02.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) True. (d) False.
+
+  The orbit sizes divide the order of the group ([[grp.actions.orbit-stabiliser-finite-count]]), and the orbits partition the set.
+
+  (a) Every orbit has size $1, 2, 4, 8$ or $16$; the sizes other than $1$ are even and add up to $15 - f$, where $f$ is the number of fixed points. So $15 - f$ is even and $f$ is odd, in particular $f \ge 1$.
+
+  (b) $15 = 1 + 2 + 4 + 8$ allows exactly one fixed point, and it happens. Let $g = (1\,2)(3\,4\,5\,6)(7\,8\,9\,10\,11\,12\,13\,14)$ in $S_{15}$. Its order is $\operatorname{lcm}(2, 4, 8) = 8$ ([[grp.permutations.order-from-cycle-type]]), which divides $16$, so $g^{16} = e$ and $k \mapsto g^k$ is a well-defined homomorphism from $C_{16} = \mathbb{Z}/16\mathbb{Z}$ to $S_{15}$ ([[grp.foundations.order-of-element]]); by [[grp.actions.two-forms-agree]], $C_{16}$ acts on the $15$ points through it. The orbits are the supports of the three cycles and the single point $15$, so exactly one point is fixed.
+
+  (c) Every orbit has size $1, 3$ or $9$; the sizes other than $1$ are multiples of $3$, so $f \equiv 11 \equiv 2 \pmod 3$. A non-negative integer congruent to $2$ modulo $3$ is at least $2$.
+
+  (d) $6 = 2 + 4$, and it happens. Let $g = (1\,2)(3\,4\,5\,6)$ in $S_6$, of order $\operatorname{lcm}(2, 4) = 4$, which divides $8$. Then, as in (b), $C_8$ acts on the six points through $k \mapsto g^k$, with orbits of sizes $2$ and $4$ and no fixed point. Here $6$ is even, so the residue of $6$ modulo $2$ is $0$ and nothing forces a fixed point.
+source:
+  path: lessons/groups/actions/08-fixed-point-congruence.md
+  first: 367
+  last: 395
+solves: x.grp.actions.fixed-point-congruence.02
+techniques:
+- atom: tech.count-fixed-points-mod-p
+  citation: '[[tech.count-fixed-points-mod-p]], [[tech.orbit-sizes-divide-the-order]].'
+- atom: tech.orbit-sizes-divide-the-order
+  citation: '[[tech.count-fixed-points-mod-p]], [[tech.orbit-sizes-divide-the-order]].'
+references:
+- grp.actions.orbit-stabiliser-finite-count
+- grp.actions.two-forms-agree
+- grp.foundations.order-of-element
+- grp.permutations.order-from-cycle-type
+- tech.count-fixed-points-mod-p
+- tech.orbit-sizes-divide-the-order
+- x.grp.actions.fixed-point-congruence.05
+- x.grp.actions.orbit-stabiliser.04
+annotations:
+  technique_note:
+  - '[[tech.count-fixed-points-mod-p]], [[tech.orbit-sizes-divide-the-order]].'
+  related_uses:
+  - '[[x.grp.actions.orbit-stabiliser.04]], the same question for a group of order $15$, which is not
+    a $p$-group; [[x.grp.actions.fixed-point-congruence.05]].'

@@ -1,0 +1,15 @@
+id: grp.foundations.false-never-union-of-three.witness
+kind: witness
+cluster: foundations
+status: draft
+body: |-
+  $V_4 = \lbrace e, a \rbrace \cup \lbrace e, b \rbrace \cup \lbrace e, c \rbrace$. Larger witnesses: $Q_8 = \langle \mathbf{i} \rangle \cup \langle \mathbf{j} \rangle \cup \langle \mathbf{k} \rangle$, three subgroups of order $4$ ([[grp.zoo.q8]]); and $D_4$, with rotations $e, r, r^2, r^3$ and reflections $s, rs, r^2s, r^3s$, is the union of $\lbrace e, r, r^2, r^3 \rbrace$, $\lbrace e, r^2, s, r^2 s \rbrace$ and $\lbrace e, r^2, rs, r^3 s \rbrace$.
+
+  *Where the argument fails.* For two subgroups, $h \in H \setminus K$ and $k \in K \setminus H$ give a product $hk$ in neither $H$ nor $K$, and there is nowhere else for it to go. With a third subgroup $L$ it can go into $L$: in $V_4$, $ab = c$. Not every group is a union of three proper subgroups. A cyclic group is not a union of any proper subgroups, since a generator lies in none of them. And Exercise 15 shows that three proper subgroups covering a group all have index $2$, which rules out $S_3$, whose only subgroup with two cosets is the subgroup of rotations.
+source:
+  path: lessons/groups/foundations/07-subgroups.md
+  first: 511
+  last: 519
+refutes: grp.foundations.false-never-union-of-three
+references:
+- grp.zoo.q8

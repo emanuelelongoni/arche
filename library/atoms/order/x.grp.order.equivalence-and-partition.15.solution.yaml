@@ -1,0 +1,39 @@
+id: x.grp.order.equivalence-and-partition.15.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  (a) Use the equivalence relation "$y = x$ or $y = x^{-1}$" of [[grp.order.eg-element-and-inverse]]. Its class $\lbrace x, x^{-1} \rbrace$ has one element when $x = x^{-1}$, that is when $x^2 = e$, and two otherwise. Let $a$ be the number of solutions of $x^2 = e$ and $b$ the number of two-element classes. Counting by classes ([[grp.order.counting-by-classes]]) gives $|G| = a + 2b$, so $a$ and $|G|$ have the same parity.
+
+  (b) If $|G|$ is even then $a$ is even by (a). The identity is a solution, so $a \ge 1$, hence $a \ge 2$, and some $x \ne e$ has $x^2 = e$. Such an $x$ has order $2$.
+
+  (c) Let $X_d$ be the set of elements of order $d$, and on $X_d$ let $x \approx y$ when $\langle x \rangle = \langle y \rangle$. This is the kernel of the map $x \mapsto \langle x \rangle$ on $X_d$, so an equivalence relation ([[grp.order.kernel-of-a-map]]). The class of $x \in X_d$ is the set of generators of the cyclic group $\langle x \rangle$ of order $d$; each generator has order $d$, so lies in $X_d$, and there are $\varphi(d)$ of them ([[grp.foundations.generators-of-cyclic]]). Every class has $\varphi(d)$ elements, so by [[grp.order.counting-by-classes]] $|X_d| = \varphi(d) \cdot m$, where $m$ is the number of classes, which is the number of cyclic subgroups of order $d$. $\blacksquare$
+source:
+  path: lessons/groups/order/02-equivalence-and-partition.md
+  first: 786
+  last: 807
+solves: x.grp.order.equivalence-and-partition.15
+techniques:
+- atom: tech.count-elements-by-order
+  citation: '[[tech.pair-off-with-an-involution]] in (a) and (b); [[tech.count-elements-by-order]] in
+    (c).'
+- atom: tech.pair-off-with-an-involution
+  citation: '[[tech.pair-off-with-an-involution]] in (a) and (b); [[tech.count-elements-by-order]] in
+    (c).'
+references:
+- grp.actions.cauchy
+- grp.foundations.elements-of-order-d-multiple-of-phi
+- grp.foundations.even-order-involution
+- grp.foundations.generators-of-cyclic
+- grp.order.counting-by-classes
+- grp.order.eg-element-and-inverse
+- grp.order.kernel-of-a-map
+- tech.count-elements-by-order
+- tech.pair-off-with-an-involution
+annotations:
+  technique_note:
+  - '[[tech.pair-off-with-an-involution]] in (a) and (b); [[tech.count-elements-by-order]] in (c).'
+  related_uses:
+  - Parts (a) and (b) are [[grp.foundations.even-order-involution]], and (c) is [[grp.foundations.elements-of-order-d-multiple-of-phi]].
+    Pairing elements and counting the unpaired ones modulo $2$ generalises to counting fixed points modulo
+    $p$ in the proof of [[grp.actions.cauchy]].

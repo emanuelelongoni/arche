@@ -1,0 +1,19 @@
+id: grp.zoo.false-faithful-action-gives-trivial-centre
+kind: refuted-claim
+cluster: zoo
+status: draft
+body: |-
+  **False: "if $H$ acts faithfully on an abelian group $N$, then $N \rtimes H$ has trivial centre."**
+
+  *Why it is tempting.* In $C_7 \rtimes C_3$, in $F_{20}$ and in $S_3 = C_3 \rtimes C_2$ the action is faithful and the centre is trivial. And faithfulness does rule out central elements in $H$: an element of $H$ that commutes with all of $N$ acts on it as the identity.
+
+  *Witnesses.* $D_4 = C_4 \rtimes C_2$ with the generator of $C_2$ inverting $C_4 = \langle r \rangle$: inversion is not the identity on $C_4$, so the action is faithful, but $r^2$ is central. And $H_p = N \rtimes \langle U(1, 0, 0) \rangle$ with $N = \lbrace U(0, b, c) \rbrace$, as in [[grp.zoo.heisenberg-p]]: the shear $U(0, b, c) \mapsto U(0, b, c + b)$ is not the identity, but the centre $Z_0$ has order $p$.
+
+  *Where the argument fails.* Faithfulness says nothing about elements of $N$. An element $n$ of the abelian group $N$ is central in $N \rtimes H$ exactly when every element of $H$ fixes it. Inversion fixes $r^2 = r^{-2}$, and the shear fixes every $U(0, 0, c)$. In $C_7 \rtimes C_3$ and in $F_{20}$ the action is by multiplications $x \mapsto cx$ with $c \ne 1$, which fix only $0$ in $\mathbb{Z}/p$; that is why their centres are trivial. The general statement is [[grp.products.semidirect-centre]].
+source:
+  path: lessons/groups/zoo/12-small-nonabelian-semidirect-products.md
+  first: 496
+  last: 504
+references:
+- grp.products.semidirect-centre
+- grp.zoo.heisenberg-p

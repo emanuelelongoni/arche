@@ -1,0 +1,28 @@
+id: grp.linear.elementary-matrix-relations.proof-multiply-matrix-units
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof of the relations: multiply out with the rule for matrix units.**
+
+  *Idea.* Every product expands into $I$ plus multiples of matrix units, and the rule $e_{ij} e_{kl} = e_{il}$ if $j = k$, $0$ otherwise, kills almost every cross term.
+
+  *Part 1.* $(I + a e_{ij})(I + b e_{ij}) = I + (a + b) e_{ij} + ab\, e_{ij} e_{ij}$, and $e_{ij} e_{ij} = 0$ because $j \ne i$. With $b = -a$ this gives the inverse, and induction on $m \ge 0$ gives $E_{ij}(a)^m = E_{ij}(ma)$; for negative $m$ apply this to $E_{ij}(-a) = E_{ij}(a)^{-1}$.
+
+  *Part 3.* $E_{ij}(a) E_{kl}(b) = I + a e_{ij} + b e_{kl} + ab\, e_{ij} e_{kl}$ and $E_{kl}(b) E_{ij}(a) = I + a e_{ij} + b e_{kl} + ab\, e_{kl} e_{ij}$. Since $j \ne k$, $e_{ij} e_{kl} = 0$, and since $l \ne i$, $e_{kl} e_{ij} = 0$. So the two products are equal.
+
+  *Part 2.* Let $x = E_{ij}(a)$ and $y = E_{jk}(b)$ with $i, j, k$ distinct. Then $xy = I + a e_{ij} + b e_{jk} + ab\, e_{ik}$, and by part 1, $x^{-1}y^{-1} = (I - a e_{ij})(I - b e_{jk}) = I - a e_{ij} - b e_{jk} + ab\, e_{ik}$. Write $xy = I + S$ and $x^{-1}y^{-1} = I + T$; then $[x, y] = (I + S)(I + T) = I + S + T + ST$ with $S + T = 2ab\, e_{ik}$. In $ST$ the only non-zero product of matrix units is $e_{ij} e_{jk} = e_{ik}$, from $a e_{ij}$ in $S$ and $-b e_{jk}$ in $T$: every other pair is one of $e_{ij}e_{ij}$, $e_{ij}e_{ik}$, $e_{jk}e_{ij}$, $e_{jk}e_{jk}$, $e_{jk}e_{ik}$, $e_{ik}e_{ij}$, $e_{ik}e_{jk}$, $e_{ik}e_{ik}$, and each is $0$ because the inner indices ($j$ and $i$, $j$ and $i$, $k$ and $i$, $k$ and $j$, $k$ and $i$, $k$ and $i$, $k$ and $j$, $k$ and $i$) differ. So $ST = -ab\, e_{ik}$ and $[x, y] = I + ab\, e_{ik} = E_{ik}(ab)$.
+
+  *Part 4.* $D e_{ij} D^{-1}$ is $e_{ij}$ with its row $i$ multiplied by $d_i$ and its column $j$ by $d_j^{-1}$, so it is $d_i d_j^{-1} e_{ij}$, and $D E_{ij}(a) D^{-1} = I + a d_i d_j^{-1} e_{ij}$. Then $[D, E_{ij}(a)] = E_{ij}(d_i d_j^{-1} a) E_{ij}(-a) = E_{ij}\big((d_i d_j^{-1} - 1)a\big)$ by part 1. $\blacksquare$
+source:
+  path: lessons/groups/linear/04-transvections.md
+  first: 221
+  last: 236
+cited_uses: []
+legacy_target: grp.linear.elementary-matrix-relations
+references: []
+annotations:
+  uses_note:
+  - Matrix multiplication only.
+  packaging:
+  - Direct computation.

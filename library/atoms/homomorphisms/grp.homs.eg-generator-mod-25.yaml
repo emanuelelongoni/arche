@@ -1,0 +1,17 @@
+id: grp.homs.eg-generator-mod-25
+kind: example
+cluster: homomorphisms
+status: draft
+body: |-
+  **Example (a primitive root modulo $25$, found both ways).** The integer $7$ is a primitive root modulo $5$, since $7 \equiv 2$ and $2$ has order $4$ modulo $5$. Modulo $25$: $7^2 = 49 \equiv -1$, so $7^4 \equiv 1$ and $7$ has order $4$, not $\varphi(25) = 20$. So $7$ is not a primitive root modulo $25$.
+
+  *Proof A's route.* The order of $7$ modulo $25$ is $4 = (5 - 1) \cdot 5^0$, so $k = 0$ and $h = 7$ has order $4$. The class of $1 + 5 = 6$ has order $5$ ([[grp.homs.order-of-one-plus-p]]; directly, $6^5 = 7776 = 311 \cdot 25 + 1$). So $7 \cdot 6 = 42 \equiv 17$ has order $20$ and is a primitive root modulo $25$.
+
+  *Proof B's route.* $7^4 = 2401 = 1 + 5 \cdot 480$ and $5$ divides $480$, so $7^4 \equiv 1 \pmod{25}$: the condition of part 3 fails for $7$. Try $7 + 5 = 12$: $12^2 = 144 \equiv 19$ and $12^4 \equiv 19^2 = 361 \equiv 11 \not\equiv 1 \pmod{25}$. So $12$ is a primitive root modulo $25$, and by part 3 of [[grp.homs.units-mod-odd-prime-power]] modulo $5^e$ for every $e$. As a check, $12^{10} \equiv 11^2 \cdot 19 \equiv 21 \cdot 19 = 399 \equiv 24 \equiv -1 \pmod{25}$, so the order of $12$ divides neither $4$ nor $10$, and divides $20$: it is $20$.
+source:
+  path: lessons/groups/homomorphisms/10-aut-of-cyclic.md
+  first: 433
+  last: 439
+references:
+- grp.homs.order-of-one-plus-p
+- grp.homs.units-mod-odd-prime-power

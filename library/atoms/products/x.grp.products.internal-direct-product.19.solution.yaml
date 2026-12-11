@@ -1,0 +1,39 @@
+id: x.grp.products.internal-direct-product.19.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  (a) $S$ is the kernel of the homomorphism $\det : GL_n(F) \to F^\ast$, so it is normal. A scalar matrix commutes with every matrix, so $Z$ lies in the centre, and a central subgroup is normal.
+
+  (b) $\det(\lambda I) = \lambda^n$. So $Z \cap S = \lbrace \lambda I : \lambda^n = 1 \rbrace$, which corresponds to the kernel of $p_n$. A matrix $g$ is $\lambda s$ with $s \in S$ exactly when $\det g = \lambda^n$ (if so, $s = \lambda^{-1} g$ has determinant $1$). So $ZS = \lbrace g : \det g \in p_n(F^\ast) \rbrace$, and $ZS = GL_n(F)$ exactly when $p_n$ is surjective, since $\det$ takes every value in $F^\ast$ (on diagonal matrices).
+
+  *Criterion.* $GL_n(F)$ is the internal direct product of $Z$ and $SL_n(F)$ if and only if $\lambda \mapsto \lambda^n$ is a bijection of $F^\ast$. This follows from (a) and (b) and the definition. When $n = 1$ it always holds, with $S$ trivial.
+
+  (c) Let $n \ge 2$.
+
+  - $\mathbb{C}$: $p_n$ is surjective (every complex number has an $n$-th root), so $ZS = GL_n(\mathbb{C})$, but its kernel is the $n$ complex $n$-th roots of $1$. Not a direct product.
+  - $\mathbb{Q}$: $2$ is not the $n$-th power of a rational for $n \ge 2$ (if $(a/b)^n = 2$ with $a/b$ in lowest terms, then $a^n = 2 b^n$, so $a$ is even; then $2^n \mid a^n = 2 b^n$, so $2^{n-1} \mid b^n$ with $n - 1 \ge 1$, and $b$ is even too, a contradiction), so $p_n$ is not surjective and $ZS$ is a proper subgroup. Not a direct product, for any $n \ge 2$ (for even $n$ the intersection is also $\lbrace \pm I \rbrace$).
+  - $\mathbb{F}_q$: $\mathbb{F}_q^\ast$ is cyclic of order $q - 1$ ([[grp.abelian.finite-subgroup-of-field-cyclic]]), and the $n$-th power map on a cyclic group of order $q - 1$ is a bijection exactly when $\gcd(n, q - 1) = 1$ ([[grp.foundations.order-of-power]]). So $GL_n(\mathbb{F}_q) = Z \times SL_n(\mathbb{F}_q)$ exactly when $\gcd(n, q - 1) = 1$: for example $GL_2(\mathbb{F}_4)$ and $GL_3(\mathbb{F}_5)$, but not $GL_2(\mathbb{F}_3)$, where $-I \in SL_2(\mathbb{F}_3)$.
+  - $\mathbb{R}$, from the example: exactly when $n$ is odd.
+
+  *What else a reader might find.* Even when $Z \cap S$ is non-trivial and $ZS \ne GL_n(F)$, the group $GL_n(F)$ might be a direct product of some other pair of subgroups; the criterion is about this pair only. Over $\mathbb{F}_q$ one has $|ZS| = |GL_n(\mathbb{F}_q)| / \gcd(n, q - 1)$.
+source:
+  path: lessons/groups/products/02-internal-direct-product.md
+  first: 890
+  last: 920
+solves: x.grp.products.internal-direct-product.19
+techniques:
+- atom: tech.recognise-a-product-from-inside
+  citation: '[[tech.recognise-a-product-from-inside]].'
+references:
+- grp.abelian.finite-subgroup-of-field-cyclic
+- grp.foundations.order-of-power
+- grp.linear.false-gl-is-sl-times-scalars
+- grp.linear.psl-inside-pgl
+- tech.recognise-a-product-from-inside
+annotations:
+  technique_note:
+  - '[[tech.recognise-a-product-from-inside]].'
+  related_uses:
+  - The false statement [[grp.linear.false-gl-is-sl-times-scalars]] is this exercise's negative case;
+    the quotient $ZS/Z$ appears as a subgroup of the projective group in [[grp.linear.psl-inside-pgl]].

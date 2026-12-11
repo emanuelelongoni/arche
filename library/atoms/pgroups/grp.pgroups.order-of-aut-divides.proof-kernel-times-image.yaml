@@ -1,0 +1,36 @@
+id: grp.pgroups.order-of-aut-divides.proof-kernel-times-image
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof A of the divisibility in part 2: the kernel times the image.**
+
+  *Idea.* The homomorphism $\rho$ splits the order of $\operatorname{Aut}(G)$ into the order of its kernel, which divides $p^{d(n-d)}$, and the order of its image, which divides $\lvert GL_d(\mathbb{F}_p) \rvert$.
+
+  By part 3 of [[grp.pgroups.aut-acts-on-frattini-quotient]] and [[grp.cosets.lagrange]], $\lvert \operatorname{Aut}(G) \rvert = \lvert K \rvert \cdot \lvert \rho(\operatorname{Aut}(G)) \rvert$. The first factor divides $p^{d(n-d)}$ by part 2 of that theorem. The second is the order of a subgroup of $\operatorname{Aut}(V) \cong GL_d(\mathbb{F}_p)$, so it divides $\lvert GL_d(\mathbb{F}_p) \rvert = (p^d - 1)(p^d - p) \cdots (p^d - p^{d-1})$ ([[grp.pgroups.elementary-abelian-automorphisms]], [[grp.linear.order-of-gl]]). $\blacksquare$
+source:
+  path: lessons/groups/pgroups/14-automorphisms.md
+  first: 307
+  last: 316
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.pgroups.aut-acts-on-frattini-quotient]], [[grp.pgroups.elementary-abelian-automorphisms]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.pgroups.aut-acts-on-frattini-quotient
+  citation: '[[grp.pgroups.aut-acts-on-frattini-quotient]], [[grp.pgroups.elementary-abelian-automorphisms]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.pgroups.elementary-abelian-automorphisms
+  citation: '[[grp.pgroups.aut-acts-on-frattini-quotient]], [[grp.pgroups.elementary-abelian-automorphisms]],
+    [[grp.cosets.lagrange]].'
+legacy_target: grp.pgroups.order-of-aut-divides
+references:
+- grp.cosets.lagrange
+- grp.linear.order-of-gl
+- grp.pgroups.aut-acts-on-frattini-quotient
+- grp.pgroups.elementary-abelian-automorphisms
+annotations:
+  uses_note:
+  - '[[grp.pgroups.aut-acts-on-frattini-quotient]], [[grp.pgroups.elementary-abelian-automorphisms]],
+    [[grp.cosets.lagrange]].'
+  packaging:
+  - Direct. It proves the divisibility only, not parts 1 and 3.

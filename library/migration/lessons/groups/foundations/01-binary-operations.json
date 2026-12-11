@@ -1,0 +1,155 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.foundations.binary-operations",
+    "title": "Operations, associativity and monoids",
+    "cluster": "grp.foundations",
+    "state": "draft",
+    "assumes": [],
+    "techniques": [
+      "tech.evaluate-a-product-two-ways",
+      "tech.act-on-itself-by-translation",
+      "tech.drop-a-hypothesis",
+      "tech.ask-what-the-proof-used",
+      "tech.look-at-the-smallest-case",
+      "tech.tabulate-and-guess",
+      "tech.count-by-successive-choices",
+      "tech.compare-sizes-to-force-equality",
+      "tech.transport-structure-along-an-isomorphism"
+    ],
+    "connections": [
+      {
+        "from": "grp.foundations.group",
+        "rel": "specialises",
+        "to": "grp.foundations.monoid",
+        "reason": "In its third formulation a group is a monoid in which every element is invertible, so every statement proved here for monoids (one neutral element, generalised associativity, the laws of powers, one inverse per element, inverse of a product) holds in every group."
+      },
+      {
+        "from": "grp.foundations.subgroup",
+        "rel": "specialises",
+        "to": "grp.foundations.closed-subset",
+        "reason": "A subgroup is a subset closed under the product, under inversion and under the nullary operation e; the group laws pass to it because each is an equation required for all elements, which is the claim proved for closed subsets here."
+      },
+      {
+        "from": "grp.foundations.order-of-element",
+        "rel": "uses",
+        "to": "grp.foundations.powers-in-a-monoid",
+        "reason": "The proof that g^k = e exactly when the order n of g divides k writes k = qn + r and uses g^k = (g^n)^q g^r; for k >= 0 this is laws 1 and 2 of the powers theorem here, and for negative k it needs the laws of exponents for all integers (grp.foundations.laws-of-exponents, lesson 3)."
+      },
+      {
+        "from": "grp.foundations.generalised-associativity.proof-compose-left-translations",
+        "rel": "same-idea-as",
+        "to": "grp.permutations.cayley",
+        "reason": "Both let each element act on the whole set by left multiplication, so that products become composites of maps; Cayley's theorem does this for a group and gets permutations, the proof here does it for a monoid (with a neutral element adjoined if need be) and gets maps."
+      },
+      {
+        "from": "grp.foundations.neutral-element-unique",
+        "rel": "same-idea-as",
+        "to": "grp.foundations.inverse-in-a-monoid-unique",
+        "reason": "Both proofs write down one product containing the two candidates (l r for a left and a right neutral element, b a c for a left and a right inverse) and evaluate it once with each hypothesis."
+      },
+      {
+        "from": "grp.foundations.closed-subset",
+        "rel": "specialises",
+        "to": "grp.order.intersection-structure",
+        "reason": "The subsets of a structure closed under its operations are closed under the intersection of any family of them, since each closure condition asks only that certain elements lie in the subset; so they form an intersection structure, and every subset lies in a smallest closed one."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/binary_operations.py"
+      ],
+      "attack": {
+        "date": "2026-12-05",
+        "objections": 13,
+        "open": 0,
+        "note": "two rounds: round 1 read the whole lesson; round 2 the 9 units changed after round 1 and the front-matter connection from grp.foundations.order-of-element"
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 37,
+      "last": 43,
+      "text": "# Operations, associativity and monoids\n\nThis lesson sets up the vocabulary of the whole cluster: operations on a set, the laws they may satisfy, and the first two kinds of structure, semigroups and monoids. Groups are defined in the next lesson as monoids in which every element can be undone ([[grp.foundations.group]]). Maps compose right to left: $(f \\circ g)(x) = f(g(x))$.\n\n## Two cases first"
+    },
+    {
+      "first": 78,
+      "last": 79,
+      "text": "## Statements"
+    },
+    {
+      "first": 173,
+      "last": 174,
+      "text": "## Proofs"
+    },
+    {
+      "first": 311,
+      "last": 312,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 457,
+      "last": 458,
+      "text": "## Exercises"
+    },
+    {
+      "first": 961,
+      "last": 1027,
+      "text": "## Techniques in this lesson\n\n**[[tech.evaluate-a-product-two-ways]]: write down one product that contains both candidates and evaluate it twice.** Used in the proof that a left and a right neutral element agree (the product $l \\ast r$), in the proof that a left and a right inverse agree (the product $bac$), in Exercise 6 (the product $buu$ for an idempotent $u$ with a left inverse $b$), and through it in Exercise 12(b), and in Exercise 13 (the product $abc$). Where else: a group in which every square is $e$ is abelian ([[grp.foundations.exponent-two-abelian]]); a homomorphism sends $e$ to $e$ ([[grp.homs.homomorphism]]); the uniqueness of the identity and of inverses in a group (lesson 3, `grp.foundations.identity-and-inverse-unique`).\n\n**[[tech.act-on-itself-by-translation]]: let the elements act on the set of all elements by left multiplication.** Used in Proof B of [[grp.foundations.generalised-associativity]], in a monoid: a product becomes the composite of the left multiplications by its factors, and the element is recovered as the value at $e$. The registry records the move for groups, where left multiplications are permutations; in a monoid they are only maps, and a request to widen the wording is recorded in the cluster's proposals. Exercise 13 also looks at one left multiplication, $x \\mapsto bx$, but makes the move of the next technique with it, not this one, and is not tagged. Where else: Cayley's theorem ([[grp.permutations.cayley]]); Lagrange's theorem through the action of a subgroup on the group ([[grp.cosets.lagrange]]).\n\n**[[tech.drop-a-hypothesis]]: remove one hypothesis and see whether the conclusion survives.** Used in the false statements: two left neutral elements instead of a left and a right one ([[grp.foundations.false-left-neutral-element-is-unique]]), the neutral element of a closed subset ([[grp.foundations.false-closed-subset-keeps-the-neutral-element]]), one-sided inverses ([[grp.foundations.false-one-sided-inverse-is-two-sided]]), commuting factors ([[grp.foundations.false-powers-of-a-product-split]]) and associativity ([[grp.foundations.false-inverses-agree-without-associativity]]); and in Exercise 10 (a statement about groups tested in monoids). Where else: [[grp.cosets.product-is-subgroup]]; [[grp.abelian.converse-of-lagrange]]; the orbit–stabiliser count for monoids ([[grp.actions.false-monoid-orbit-stabiliser]]).\n\n**[[tech.ask-what-the-proof-used]]: mark where each hypothesis is used.** Used in Exercise 9, where a proof of generalised associativity that never uses the associative law must be wrong, and in the comparison of the two proofs of [[grp.foundations.generalised-associativity]], which marks where each uses the associative law: Proof A in each step of its lemma, Proof B in the check that a neutral element can be adjoined and in the step $(qr)x = q(rx)$, which makes a product act as the composite of its factors. Where else: [[grp.actions.orbit-stabiliser]] (its Proof B needs no Lagrange); [[grp.sylow.frattini-argument]].\n\n**[[tech.look-at-the-smallest-case]]: work out the smallest case in full first.** Used in Exercise 10, where the witness is found among the four maps of a two-point set, in [[grp.foundations.false-powers-of-a-product-split]], and in Exercise 16, which starts from the sixteen operations on two points. Where else: [[grp.pgroups.order-p-squared]]; [[grp.classification.order-up-to-7]].\n\n**[[tech.tabulate-and-guess]]: compute a run of cases, tabulate, conjecture.** Used in Exercise 16: the table of the sixteen operations on two points suggests that a neutral element forces associativity there, and the next case, three points, refutes the general version. Where else: [[grp.foundations.totient-sum]]; [[grp.classification.order-up-to-15]].\n\n**[[tech.count-by-successive-choices]]: fill in the object one piece at a time and multiply the options.** Used in Exercise 4, where a table is filled in cell by cell, with the cells of the row and column of a neutral element forced. Where else: [[grp.linear.order-of-gl]]; [[grp.permutations.conjugacy-is-cycle-type]].\n\n**[[tech.compare-sizes-to-force-equality]]: on a finite set, injective gives surjective.** Used in Exercise 13, where left multiplication by $b$ is injective and so reaches $e$. Where else: the finite subgroup test ([[grp.foundations.subgroup]]); [[grp.sylow.order-pq]].\n\n**[[tech.transport-structure-along-an-isomorphism]]: carry a statement across a bijection that respects the operation.** Used in Exercise 3, where the table $T_2$ is addition modulo $3$ after renaming, and in Exercise 17, where the operations with $s \\ne 0$ are multiplication of reals carried across $x \\mapsto sx + q$. Where else: [[grp.actions.stabilisers-conjugate]]; [[grp.permutations.conjugacy-is-cycle-type]].\n\nExercises 1, 2, 5, 7, 8, 11, 14 and 15 use none of these techniques. Each says so in its solution, with what it does in their place.\n\n## Connections\n\n- **What this lesson uses.** Nothing from the library: it is the first lesson of the first cluster. It takes as known the arithmetic of $\\mathbb{Z}$, $\\mathbb{Q}$ and $\\mathbb{R}$, composition of maps, multiplication of matrices, the cross product, the irrationality of $\\sqrt 2$, and, in Exercise 17, that a real polynomial vanishing everywhere has zero coefficients.\n- **What uses it.** Every later lesson. A group is a monoid in which every element is invertible ([[grp.foundations.group]]), so every result here holds in groups: one identity, one inverse per element, the inverse of a product with the order reversed, products without brackets, and the laws of powers, which lesson 3 extends to negative exponents (`grp.foundations.laws-of-exponents`). The order of an element ([[grp.foundations.order-of-element]]) is defined and handled with laws 1 and 2 of [[grp.foundations.powers-in-a-monoid]] for exponents $k \\ge 0$, and with their extension to all integers in lesson 3 (`grp.foundations.laws-of-exponents`) for negative ones. A subgroup ([[grp.foundations.subgroup]]) is a subset closed under the product, inversion and the identity, and it inherits the group laws by [[grp.foundations.closed-subset]].\n- **What it is the same idea as.** Proof B of generalised associativity and Cayley's theorem ([[grp.permutations.cayley]]) both turn elements into maps by left multiplication; Cayley's theorem stops at the representation, the proof here uses it to borrow from composition the fact that it needs no brackets. The proofs of the two uniqueness statements, for neutral elements and for inverses, are one idea: a product containing both candidates, evaluated with each hypothesis.\n- **What it specialises.** The subsets of a structure closed under its operations are closed under intersection of any family of them, because each closure condition asks for certain elements to lie in the subset; so they form an intersection structure ([[grp.order.intersection-structure]]), and every subset lies in a smallest closed one. This is how the subgroup generated by a set is built later in the cluster ([[grp.foundations.generated-subgroup]]).\n- **What it is easily confused with.** Commutative and associative are independent. A left neutral element need not be unique; only a left and a right one must agree. A closed subset need not contain the neutral element. A one-sided inverse need not be two-sided. Each is a false statement above with a witness. Statements that hold in groups by cancelling may fail in monoids (Exercise 10). No connection was looked for outside algebra beyond the cross product, which belongs to a Lie algebra.\n\n## Check record\n\n**Independent mathematics review, 10 December 2026.** Re-derived the arguments and checked the finite operation tables and counts independently in SageMath. No mathematical correction was needed.\n\n**State.** Written by one agent on 4 December 2026 and attacked twice on 5 December 2026, each time by a second agent given only the lesson file. *Round 1* read the whole lesson, re-derived all seven proofs and the solutions of all seventeen exercises by hand, and recomputed the concrete claims in Python and sympy (all agreed); it raised nine objections, about stated warrants, overstated comparisons and one exercise statement that named its technique. *Round 2* examined only the nine units changed in answer to round 1, namely [[grp.foundations.algebraic-structure]], [[grp.foundations.generalised-associativity]], [[grp.foundations.closed-subset]], both proofs of generalised associativity, both proofs of [[grp.foundations.powers-in-a-monoid]], [[grp.foundations.eg-square-then-multiply]] and Exercise 17, together with the front-matter connection from [[grp.foundations.order-of-element]] to [[grp.foundations.powers-in-a-monoid]]; it re-derived those proofs and solutions by hand and recomputed their concrete claims with sympy (all agreed), found no false statement, failing witness or wrong computation, and raised four objections: one warrant that was false as worded, two overstated sentences in comparison paragraphs and one ambiguous definition. All thirteen objections were resolved by a fix to the text; none is open, and no unit is disputed. Every unit is marked `attacked`; units whose concrete claims the script asserts are also marked `script`. Nothing here has been read by a mathematician. There will be no third attack. The units changed in answer to round 2 have not been re-attacked: [[grp.foundations.algebraic-structure]] (the definition of the signature), Proof B of [[grp.foundations.generalised-associativity]] (its comparison paragraph) and Proof B of [[grp.foundations.powers-in-a-monoid]] (the warrant of the sorting step and its comparison paragraph). The Connections and Techniques sections were changed in answer to round 1 and were not examined in round 2.\n\n**Script.** `checks/binary_operations.py` asserts every concrete claim of the units marked `script`: the pair (the three maps and their composites, associativity of all $27^3$ triples of maps of three points, the six maps that can be undone); the number of tables in [[grp.foundations.operation]] for $n \\le 3$; the computations in the examples of maps and matrices, the cross product (including the identity quoted for Lie algebras, symbolically), square-then-multiply (the expansions symbolically, the neutral elements over a range of integers, and the value at $-17$), subtraction, the table without a neutral element and the closed subsets of $\\mathbb{R}$; the witnesses of the false statements on the mean and $\\lvert a - b \\rvert$, on $a \\ast b = b$, on the shift of $\\mathbb{N}$ (on an initial segment), on the power of a product and on the three-element operation with two inverses; and the answers to Exercises 1, 2, 3, 4, 5, 9, 10, 12, 16 (all sixteen operations on two points, the counts $243$, $33$ and $113$ on three points, and the witness) and 17 (the coefficient equations, each associative family including non-zero $r$, the factorisation behind $\\varphi$, the map $\\varphi$, the neutral and absorbing elements, the inverse $\\varphi^{-1}(1/\\varphi(a))$ on both sides, and part (d)).\n\nIt also asserts instances only, which do not earn the mark `script`: [[grp.foundations.neutral-element-unique]] for every operation on one, two and three points; [[grp.foundations.generalised-associativity]] for random sequences of maps of three points, together with the numbers of bracketings $1, 1, 2, 5, 14, 42$; the three laws of [[grp.foundations.powers-in-a-monoid]] in the monoid of maps of three points; [[grp.foundations.eg-subsets-of-a-monoid]] for the four maps of two points; Exercise 7 for the bijections of three points; Exercise 11 for sets of at most three points; Exercise 13 for the maps of three points and for $2 \\times 2$ matrices modulo $2$; Exercise 14 for three small monoids; Exercise 15 for multiplication modulo $101$; and the sorting step of Proof B of [[grp.foundations.powers-in-a-monoid]] (that replacing an adjacent $b, a$ by $a, b$ lowers the number of out-of-order pairs by exactly one, and that some $b$ is followed at once by an $a$ while any pair is out of order) for every sequence of $a$'s and $b$'s of length $2$ to $8$.\n\n**Points the writer asked the attacker to examine first,** kept as written before the attack. The attacker judged point 1 a genuinely different idea (the regular representation against a normal form); point 2 led to objection 6, and the tag was removed; on point 3 it made no comment; point 4 it checked and found consistent; point 5 it confirmed (the order is forced by line G).\n\n1. Proof B of generalised associativity is offered as a second idea. Both proofs are inductions on the number of factors; the claimed difference is that Proof B compares a bracketing with a list of steps that has no brackets, so that it needs no lemma about the split point. An attacker may judge this to be one idea in two packagings.\n2. The tag [[tech.strengthen-the-statement-to-induct]] on Proof A, where the strengthening is to compare every bracketing with a fixed one.\n3. The tag [[tech.act-on-itself-by-translation]] on Proof B, where the move is used in a monoid and the registry's wording is for groups.\n4. The convention on empty carriers in [[grp.foundations.algebraic-structure]], which allows an empty semigroup; lesson 3 says \"non-empty semigroup\" where it needs it.\n5. Exercise 8 is rule-marked: the order B, A, C, D, E, G is meant to be forced by line G (\"treated first\") and by the chained expressions in C, D and E.\n\n**Objections from the first attack.**\n\n1. `grp.foundations.generalised-associativity`, gap. The \"in particular\" clause, that each bracketed product equals $L(a_1, \\dots, a_n)$, needs $L$ to be a bracketed product, which no unit showed; Proof B ended only with \"all bracketed products are equal\", yet Proof B of the laws of powers uses the clause. Fixed: the statement now says that $L(a_1, \\dots, a_n)$ is a bracketed product, by induction on $n$ with $k = n - 1$, and Proof B ends \"in particular each equals $L(a_1, \\dots, a_n)$, which is one of them\".\n2. `grp.foundations.generalised-associativity.proof-compose-left-translations`, unclear. The comparison said that Proof B uses associativity \"only as $(qr)x = q(rx)$\" and so \"proves more\"; but with $q, r, x$ ranging over the whole monoid that is the whole associative law, Step 1 also uses the law of $S$, and an operation carried faithfully to composition is already associative, so nothing more is proved. Fixed: the *Uses* line now names both places where the law is used, without \"only\"; the comparison says that Proof B proves no more than Proof A and that what it shows is why an operation given as composition of maps, such as matrices acting on column vectors, needs no brackets; the Techniques entry for [[tech.ask-what-the-proof-used]] now says where each proof uses the law.\n3. `grp.foundations.powers-in-a-monoid.proof-induction-on-the-exponent`, nit. Law 3 proved $b a^n = a^n b$ but its last display used $b^n a = a b^n$, obtained only \"with the letters exchanged\", and the warrant \"law 1 twice ($a^n a = a^{n+1}$ and $b^n b = b^{n+1}$)\" named the definition of powers as law 1. Fixed: the induction step now starts from $(ab)^{n+1} = (ab)(ab)^n$, by law 1, and uses $b a^n = a^n b$, the form proved; its last step is $a a^n = a^{1+n}$ and $b b^n = b^{1+n}$, which is law 1; each step's warrant is given, and the sentence on exchanging the letters is gone.\n4. `grp.foundations.powers-in-a-monoid.proof-count-the-factors`, unclear. The comparison called Proof A \"self-contained\" although Proof A cites generalised associativity, and said that Proof A \"carries over without change\" to negative exponents, which need a separate induction or a split by sign. Fixed: it now says that Proof A uses generalised associativity only to drop brackets in one display, and that Proof A's method, induction on the exponent, extends to negative exponents with a separate induction or a split by the signs of the exponents, and that Proof B does not apply there as it stands.\n5. `x.grp.foundations.binary-operations.17`, unclear. Part (c) told the reader to find a bijection $\\varphi$ with $\\varphi(a \\ast b) = \\varphi(a)\\varphi(b)$ and use it, which names the move of [[tech.transport-structure-along-an-isomorphism]] in the statement. Fixed: part (c) now asks only which elements are invertible; the solution begins by showing where $\\varphi$ comes from (multiplying $a \\ast b$ by $s$ and adding $q$ gives $(sa + q)(sb + q)$), and the script now asserts this factorisation and the inverse $\\varphi^{-1}(1/\\varphi(a))$ on both sides.\n6. `grp.foundations.generalised-associativity.proof-induction-on-the-last-product`, nit. The packaging called \"every bracketing equals $L$\" stronger than \"any two bracketings agree\", though the two are equivalent since $L$ is a bracketing; and the Techniques section's \"any two bracketings agree gives the induction nothing to work with\" was overstated, since the two-bracketing statement can be proved by a direct induction. Fixed: the packaging now says that the two are equivalent and that the fixed bracketing gives the induction a definite value for each half. The attacker proposed crediting [[tech.strengthen-the-statement-to-induct]] to the lemma instead, but the lemma is proved for every split point $k$ only because the theorem needs every $k$, so it is not stronger than what is used either; the tag was removed from the front matter and the Techniques section.\n7. `grp.foundations.algebraic-structure`, nit. \"Closed subsets inherit laws of the first sort and not of the second\" overstated the closed-subset unit, which says \"not inherited in general\"; a closed subset of a monoid containing $e$ keeps the neutral element. Fixed: \"and not, in general, of the second\".\n8. `grp.foundations.closed-subset`, nit. \"A structure of the same sort\" used a phrase never defined: \"sort\" named the arity of an operation, and [[grp.foundations.eg-square-then-multiply]] spoke of \"the same sort as a monoid\". Fixed: [[grp.foundations.algebraic-structure]] now defines the *signature* of a structure (how many operations of each sort it has, in order); the closed-subset unit and the example use that phrase.\n9. Front matter, connection from `grp.foundations.order-of-element` to `grp.foundations.powers-in-a-monoid`, nit. The reason cited \"laws (i) and (ii) of the powers theorem\" for $g^k = (g^n)^q g^r$, but in a group $k$ and $q$ may be negative and the powers theorem covers only exponents $\\ge 0$; the theorem also numbers its laws 1, 2, 3. Fixed: the reason now says laws 1 and 2 for $k \\ge 0$ and the laws of exponents for all integers (`grp.foundations.laws-of-exponents`, lesson 3) for negative $k$; the matching sentence of the Connections section says the same.\n\n**Objections from the second attack.**\n\n1. `grp.foundations.powers-in-a-monoid.proof-count-the-factors`, gap. The step \"each replacement lowers the number of out-of-order pairs by exactly one\" was justified by \"only the pair that is swapped changes its order\", which is false for pairs of positions: in $b, b, a$, swapping positions $2$ and $3$ changes the status of the pairs $(1, 2)$ and $(1, 3)$ as well. The conclusion is true. Fixed: the warrant now splits the pairs into three cases (pairs avoiding both swapped positions keep their letters; for any other position $j$ the two pairs it forms with the swapped positions hold one $a$ and one $b$ there before and after, so contain the same number of out-of-order pairs; the swapped pair goes from out of order to in order), and the script asserts the drop by one for every $a$/$b$ sequence of length $2$ to $8$, as an instance check.\n2. `grp.foundations.generalised-associativity.proof-compose-left-translations`, unclear. The comparison said that Proof B shows that an operation given as composition of maps, as with matrices, needs no brackets \"without first checking the associative law\", but in Proof B as written the test element lies in $M$, so its step $(qr)x = q(rx)$ is the associative law, and $p$ is recovered as $pe$; the sentence holds only of a variant, so the fix to objection 2 of round 1 was incomplete. Fixed: the paragraph now describes that variant explicitly (test elements from a set $X$ on which the elements act, $(qr)x = q(rx)$ true by the definition of the product, $p$ determined by faithfulness rather than as $pe$), and says that in Proof B as written the same step is the associative law of $M$.\n3. `grp.foundations.algebraic-structure`, nit. \"The list of how many operations of each of these three sorts the structure has, in order\" could mean the counts of each arity or the arities in the order of the tuple, which give different answers for $(A, \\ast, e)$ and $(A, e, \\ast)$; and \"sort\" was used both for the arity of an operation and for a type of law. Fixed: the unit now defines the *arity* of an operation and the signature as the list of arities in the order of the tuple, with the example that $(A, \\ast, e)$ has signature $(2, 0)$. With \"three sorts\" gone, \"sort\" is used only of laws (\"two sorts of law\"); the attacker's proposed \"two kinds of law\" was not taken, because *kind* of structure is a defined term in the same unit, and the wording \"a law of another sort\" in [[grp.foundations.false-closed-subset-keeps-the-neutral-element]] stands for the same reason.\n4. `grp.foundations.powers-in-a-monoid.proof-count-the-factors`, nit. The comparison called Proof B's argument for law 3 \"the start of the proof\" that a product in a commutative semigroup does not depend on the order of its factors (Exercise 15), but Exercise 15's solution moves one factor past a whole product and uses no adjacent swaps. Fixed: the comparison now says that the same sorting by adjacent swaps would also prove that fact, that Exercise 15 proves it by a different route, moving one factor at a time to its place, and that the remark after its solution extends it to factors that commute in pairs."
+    }
+  ],
+  "units": [
+    "grp.foundations.pair-adding-and-composing",
+    "grp.foundations.operation",
+    "grp.foundations.algebraic-structure",
+    "grp.foundations.associative-and-commutative",
+    "grp.foundations.neutral-element",
+    "grp.foundations.neutral-element-unique",
+    "grp.foundations.semigroup",
+    "grp.foundations.monoid",
+    "grp.foundations.generalised-associativity",
+    "grp.foundations.powers-in-a-monoid",
+    "grp.foundations.invertible-element",
+    "grp.foundations.inverse-in-a-monoid-unique",
+    "grp.foundations.closed-subset",
+    "grp.foundations.neutral-element-unique.proof-evaluate-the-product-of-the-two",
+    "grp.foundations.generalised-associativity.proof-induction-on-the-last-product",
+    "grp.foundations.generalised-associativity.proof-compose-left-translations",
+    "grp.foundations.powers-in-a-monoid.proof-induction-on-the-exponent",
+    "grp.foundations.powers-in-a-monoid.proof-count-the-factors",
+    "grp.foundations.inverse-in-a-monoid-unique.proof-bracket-three-factors-two-ways",
+    "grp.foundations.closed-subset.proof-restrict-the-equation",
+    "grp.foundations.eg-integers-as-two-monoids",
+    "grp.foundations.eg-maps-of-a-set-under-composition",
+    "grp.foundations.eg-cross-product",
+    "grp.foundations.eg-square-then-multiply",
+    "grp.foundations.eg-subtraction",
+    "grp.foundations.eg-subsets-of-a-monoid",
+    "grp.foundations.eg-table-without-neutral-element",
+    "grp.foundations.eg-closure-inside-the-reals",
+    "grp.foundations.eg-scalar-multiplication",
+    "grp.foundations.false-commutative-implies-associative",
+    "grp.foundations.false-left-neutral-element-is-unique",
+    "grp.foundations.false-closed-subset-keeps-the-neutral-element",
+    "grp.foundations.false-one-sided-inverse-is-two-sided",
+    "grp.foundations.false-powers-of-a-product-split",
+    "grp.foundations.false-inverses-agree-without-associativity",
+    "x.grp.foundations.binary-operations.01",
+    "x.grp.foundations.binary-operations.02",
+    "x.grp.foundations.binary-operations.03",
+    "x.grp.foundations.binary-operations.04",
+    "x.grp.foundations.binary-operations.05",
+    "x.grp.foundations.binary-operations.06",
+    "x.grp.foundations.binary-operations.07",
+    "x.grp.foundations.binary-operations.08",
+    "x.grp.foundations.binary-operations.09",
+    "x.grp.foundations.binary-operations.10",
+    "x.grp.foundations.binary-operations.11",
+    "x.grp.foundations.binary-operations.12",
+    "x.grp.foundations.binary-operations.13",
+    "x.grp.foundations.binary-operations.14",
+    "x.grp.foundations.binary-operations.15",
+    "x.grp.foundations.binary-operations.16",
+    "x.grp.foundations.binary-operations.17"
+  ]
+}

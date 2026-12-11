@@ -1,0 +1,56 @@
+id: grp.homs.aut-of-cyclic.proof-filter-the-power-maps
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof A of the theorem on $\operatorname{Aut}(C_n)$: pick out the bijective power maps.**
+
+  *Idea.* The endomorphisms of $C_n$ are already known to be the power maps, composing by multiplication of exponents. A power map with exponent coprime to $n$ has an inverse power map, by Bezout; one with a common factor has a kernel.
+
+  By [[grp.homs.homs-between-cyclic]], the endomorphisms of $C_n$ are the $n$ maps $p_k$ with $0 \le k < n$, these are distinct, and $p_k \circ p_l = p_{kl}$. For any integer $k$, $p_k$ depends only on $k$ modulo $n$: if $k = k' + tn$ then $x^k = x^{k'} (x^n)^t = x^{k'}$, since the order of $x$ divides $n$ ([[grp.cosets.order-of-element-divides]]). So the endomorphisms are the $p_k$ for $k \in \mathbb{Z}$, with $p_k = p_l$ exactly when $k \equiv l \pmod n$, and the rule $p_k \circ p_l = p_{kl}$ holds for all integers $k, l$.
+
+  *Part 1.* Suppose $\gcd(k, n) = 1$. By Bezout there are integers $s, t$ with $sk + tn = 1$, so $sk \equiv 1 \pmod n$. Then $p_s \circ p_k = p_{sk} = p_1$ and $p_k \circ p_s = p_{ks} = p_1$, and $p_1$ is the identity. So $p_k$ is a bijection with inverse $p_s$, and it is an automorphism. Conversely suppose $d = \gcd(k, n) > 1$. Then $a^{n/d} \ne e$, because $0 < n/d < n$ and $a$ has order $n$; but $p_k(a^{n/d}) = a^{kn/d} = (a^n)^{k/d} = e$. So $p_k$ has a non-trivial kernel and is not injective ([[grp.homs.injective-iff-trivial-kernel]]).
+
+  *Part 2.* An automorphism $f$ is an endomorphism, so $f = p_k$ for some $k$; then $f(a) = a^k$. If also $f(a) = a^{k'}$ then $a^{k - k'} = e$, so $k \equiv k' \pmod n$ and $p_{k'} = p_k$. The criterion for $p_k = p_l$ was shown above.
+
+  *Part 3.* $\Phi([k]) = p_k$ does not depend on the integer chosen in the class $[k]$, by the paragraph above, and it lies in $\operatorname{Aut}(C_n)$ by part 1, since $\gcd(k, n)$ depends only on the class. It is a homomorphism: $\Phi([k][l]) = p_{kl} = p_k \circ p_l$. It is injective: $p_k = p_1$ forces $k \equiv 1 \pmod n$. It is surjective by part 2 and part 1, since an automorphism $p_k$ has $\gcd(k, n) = 1$. So $\Phi$ is an isomorphism; $(\mathbb{Z}/n)^\times$ is abelian of order $\varphi(n)$, and so is $\operatorname{Aut}(C_n)$.
+
+  *Part 4.* Let $C = \langle a \rangle$ be infinite cyclic. By part 1 of [[grp.homs.homs-from-cyclic]] its endomorphisms are the maps $p_k$, $k \in \mathbb{Z}$, with $p_k(a) = a^k$. If $p_k$ is surjective then $a = p_k(a^m) = a^{km}$ for some integer $m$, so $a^{km - 1} = e$; as $a$ has infinite order, $km = 1$ and $k = \pm 1$. Conversely $p_1$ is the identity and $p_{-1}$ is inversion, an automorphism because $C$ is abelian ([[grp.homs.inversion-automorphism]]). They differ because $a^{-1} \ne a$. So $\operatorname{Aut}(C) = \lbrace p_1, p_{-1} \rbrace$, with $p_{-1} \circ p_{-1} = p_1$, matching the units $\pm 1$ of $\mathbb{Z}$ under multiplication. This is also [[grp.homs.eg-aut-of-z]]. $\blacksquare$
+source:
+  path: lessons/groups/homomorphisms/10-aut-of-cyclic.md
+  first: 192
+  last: 209
+cited_uses:
+- atom: grp.cosets.order-of-element-divides
+  citation: '[[grp.homs.homs-between-cyclic]], [[grp.homs.homs-from-cyclic]], [[grp.homs.injective-iff-trivial-kernel]],
+    [[grp.homs.inversion-automorphism]], [[grp.cosets.order-of-element-divides]], [[grp.foundations.units-mod-n-form-a-group]].'
+- atom: grp.foundations.units-mod-n-form-a-group
+  citation: '[[grp.homs.homs-between-cyclic]], [[grp.homs.homs-from-cyclic]], [[grp.homs.injective-iff-trivial-kernel]],
+    [[grp.homs.inversion-automorphism]], [[grp.cosets.order-of-element-divides]], [[grp.foundations.units-mod-n-form-a-group]].'
+- atom: grp.homs.homs-between-cyclic
+  citation: '[[grp.homs.homs-between-cyclic]], [[grp.homs.homs-from-cyclic]], [[grp.homs.injective-iff-trivial-kernel]],
+    [[grp.homs.inversion-automorphism]], [[grp.cosets.order-of-element-divides]], [[grp.foundations.units-mod-n-form-a-group]].'
+- atom: grp.homs.homs-from-cyclic
+  citation: '[[grp.homs.homs-between-cyclic]], [[grp.homs.homs-from-cyclic]], [[grp.homs.injective-iff-trivial-kernel]],
+    [[grp.homs.inversion-automorphism]], [[grp.cosets.order-of-element-divides]], [[grp.foundations.units-mod-n-form-a-group]].'
+- atom: grp.homs.injective-iff-trivial-kernel
+  citation: '[[grp.homs.homs-between-cyclic]], [[grp.homs.homs-from-cyclic]], [[grp.homs.injective-iff-trivial-kernel]],
+    [[grp.homs.inversion-automorphism]], [[grp.cosets.order-of-element-divides]], [[grp.foundations.units-mod-n-form-a-group]].'
+- atom: grp.homs.inversion-automorphism
+  citation: '[[grp.homs.homs-between-cyclic]], [[grp.homs.homs-from-cyclic]], [[grp.homs.injective-iff-trivial-kernel]],
+    [[grp.homs.inversion-automorphism]], [[grp.cosets.order-of-element-divides]], [[grp.foundations.units-mod-n-form-a-group]].'
+legacy_target: grp.homs.aut-of-cyclic
+references:
+- grp.cosets.order-of-element-divides
+- grp.foundations.units-mod-n-form-a-group
+- grp.homs.eg-aut-of-z
+- grp.homs.homs-between-cyclic
+- grp.homs.homs-from-cyclic
+- grp.homs.injective-iff-trivial-kernel
+- grp.homs.inversion-automorphism
+annotations:
+  uses_note:
+  - '[[grp.homs.homs-between-cyclic]], [[grp.homs.homs-from-cyclic]], [[grp.homs.injective-iff-trivial-kernel]],
+    [[grp.homs.inversion-automorphism]], [[grp.cosets.order-of-element-divides]], [[grp.foundations.units-mod-n-form-a-group]].'
+  packaging:
+  - Direct; part 1 by exhibiting the inverse in one direction and a kernel element in the other.

@@ -1,0 +1,43 @@
+id: grp.classification.twist-up-to-generator-change.proof-replace-b-by-a-power
+kind: proof
+cluster: classification
+status: draft
+body: |-
+  **Proof A of the change-of-generator theorem: replace $b$ by a power of $b$.**
+
+  *Idea.* The twist belongs to a chosen generator, not to the group. A different generator $b^k$ of the same cyclic subgroup has twist $t^k$, and every non-trivial solution of $t^p \equiv 1 \pmod q$ is a power of any other.
+
+  *Part 1.* The order of $b^k$ is $n / \gcd(n, k) = n$ ([[grp.foundations.order-of-power]]). So $\langle b^k \rangle \subseteq \langle b \rangle$ are two subgroups with $n$ elements, and they are equal. By part 1 of [[grp.classification.twist-congruence]] with $i = 1$, which applies as $k \ge 0$, $b^k a b^{-k} = a^{t^k}$. Since $\langle b^k \rangle = \langle b \rangle$, also $\langle a \rangle \cap \langle b^k \rangle = \lbrace e \rbrace$, and the other hypotheses do not involve $b$.
+
+  *Part 2.* Apply part 3 of [[grp.classification.twist-determines-the-group]] to the pair $a, b^k$ in $G$, whose twist is $t^k \equiv t'$, and the pair $a', b'$ in $G'$.
+
+  *Part 3.* The subgroups $\langle a \rangle$ and $\langle b \rangle$ have orders $q$ and $p$; an element of their intersection has order dividing both ([[grp.cosets.lagrange]]), so the intersection is $\lbrace e \rbrace$, and likewise in $G'$. So both groups satisfy the hypotheses of [[grp.classification.twist-determines-the-group]] with $m = q$ and $n = p$. By parts 2 and 3 of [[grp.classification.twist-congruence]], $t^p \equiv 1$ and $t'^p \equiv 1 \pmod q$. By part 4, both lie in the subgroup of order $p$ of $(\mathbb{Z}/q)^\times$, and $t \not\equiv 1$ generates it. So $t' \equiv t^k$ for some $k$ with $0 \le k < p$; $k \ne 0$ because $t' \not\equiv 1$, so $k$ is coprime to $p$. Part 2 gives $G \cong G'$. $\blacksquare$
+source:
+  path: lessons/groups/classification/04-orders-2p-pq-and-p-squared.md
+  first: 234
+  last: 247
+cited_uses:
+- atom: grp.classification.twist-congruence
+  citation: '[[grp.foundations.order-of-power]], [[grp.cosets.lagrange]], [[grp.classification.twist-congruence]],
+    [[grp.classification.twist-determines-the-group]].'
+- atom: grp.classification.twist-determines-the-group
+  citation: '[[grp.foundations.order-of-power]], [[grp.cosets.lagrange]], [[grp.classification.twist-congruence]],
+    [[grp.classification.twist-determines-the-group]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.foundations.order-of-power]], [[grp.cosets.lagrange]], [[grp.classification.twist-congruence]],
+    [[grp.classification.twist-determines-the-group]].'
+- atom: grp.foundations.order-of-power
+  citation: '[[grp.foundations.order-of-power]], [[grp.cosets.lagrange]], [[grp.classification.twist-congruence]],
+    [[grp.classification.twist-determines-the-group]].'
+legacy_target: grp.classification.twist-up-to-generator-change
+references:
+- grp.classification.twist-congruence
+- grp.classification.twist-determines-the-group
+- grp.cosets.lagrange
+- grp.foundations.order-of-power
+annotations:
+  uses_note:
+  - '[[grp.foundations.order-of-power]], [[grp.cosets.lagrange]], [[grp.classification.twist-congruence]],
+    [[grp.classification.twist-determines-the-group]].'
+  packaging:
+  - Direct.

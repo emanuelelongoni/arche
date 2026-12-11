@@ -1,0 +1,44 @@
+id: grp.homs.homs-from-simple.proof-the-kernel-is-normal
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof of the theorem on homomorphisms out of a simple group.**
+
+  *Idea.* The kernel of a homomorphism is a normal subgroup, and every normal subgroup is a kernel. So "few normal subgroups" and "few kinds of homomorphism" say the same thing.
+
+  *Part 1.* Let $G$ be simple and $f : G \to H$ a homomorphism. Its kernel is a normal subgroup of $G$ ([[grp.homs.kernel-normal]], part 1), so it is $\lbrace e \rbrace$ or $G$. If $\ker f = \lbrace e \rbrace$, then $f$ is injective ([[grp.homs.injective-iff-trivial-kernel]]). If $\ker f = G$, then $f(g) = e$ for every $g$. For the image: $f(G) \cong G/\ker f$ by the first isomorphism theorem ([[grp.homs.first-isomorphism]]), and $G/\lbrace e \rbrace \cong G$ while $G/G$ is trivial.
+
+  *Part 2.* Let $G$ be non-trivial, suppose every homomorphism out of $G$ is injective or trivial, and let $N \trianglelefteq G$. The projection $\pi : G \to G/N$ is a homomorphism with kernel $N$ ([[grp.homs.canonical-projection]]). If $\pi$ is injective, its kernel $N$ is $\lbrace e \rbrace$. If $\pi$ is trivial, every $g \in G$ lies in its kernel, so $N = G$. Hence the only normal subgroups of $G$ are $\lbrace e \rbrace$ and $G$, and $G$ is simple. $\blacksquare$
+
+
+  This theorem has one idea, the matching of kernels with normal subgroups, and no second proof by a different idea is known to the writer of this lesson.
+source:
+  path: lessons/groups/homomorphisms/12-simple-groups.md
+  first: 251
+  last: 264
+cited_uses:
+- atom: grp.homs.canonical-projection
+  citation: '[[grp.homs.kernel-normal]], [[grp.homs.injective-iff-trivial-kernel]], [[grp.homs.first-isomorphism]],
+    [[grp.homs.canonical-projection]].'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.homs.kernel-normal]], [[grp.homs.injective-iff-trivial-kernel]], [[grp.homs.first-isomorphism]],
+    [[grp.homs.canonical-projection]].'
+- atom: grp.homs.injective-iff-trivial-kernel
+  citation: '[[grp.homs.kernel-normal]], [[grp.homs.injective-iff-trivial-kernel]], [[grp.homs.first-isomorphism]],
+    [[grp.homs.canonical-projection]].'
+- atom: grp.homs.kernel-normal
+  citation: '[[grp.homs.kernel-normal]], [[grp.homs.injective-iff-trivial-kernel]], [[grp.homs.first-isomorphism]],
+    [[grp.homs.canonical-projection]].'
+legacy_target: grp.homs.homs-from-simple
+references:
+- grp.homs.canonical-projection
+- grp.homs.first-isomorphism
+- grp.homs.injective-iff-trivial-kernel
+- grp.homs.kernel-normal
+annotations:
+  uses_note:
+  - '[[grp.homs.kernel-normal]], [[grp.homs.injective-iff-trivial-kernel]], [[grp.homs.first-isomorphism]],
+    [[grp.homs.canonical-projection]].'
+  packaging:
+  - Direct, in both directions.

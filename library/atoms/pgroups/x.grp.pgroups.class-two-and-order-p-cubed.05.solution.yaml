@@ -1,0 +1,31 @@
+id: x.grp.pgroups.class-two-and-order-p-cubed.05.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** (a) False. (b) True.
+
+  (a) In $D_4$, $s$ and $sr$ square to $e$ but $(s \cdot sr)^2 = r^2 \ne e$. More generally, $(xy)^2 = x^2 y^2$ means $xyxy = xxyy$, that is $yx = xy$; so squaring is a homomorphism exactly in the abelian groups, and fails in $D_4$ and $Q_8$.
+
+  (b) If $G$ is abelian, $(xy)^3 = x^3 y^3$ by rearranging. If $G$ is not abelian, it has order $3^3$ with $3$ odd; part 3 of [[grp.pgroups.p-th-power-map-class-two]] says that its hypotheses hold, and part 2 that cubing is a homomorphism. The reason, from part 4 of [[grp.pgroups.class-two-identities]]: $(xy)^3 = x^3 y^3 [y, x]^3$, and $[y, x]^3 = e$ since $G'$ has order $3$.
+source:
+  path: lessons/groups/pgroups/09-class-two-and-order-p-cubed.md
+  first: 534
+  last: 554
+solves: x.grp.pgroups.class-two-and-order-p-cubed.05
+techniques:
+- atom: tech.compute-with-central-commutators
+  citation: '[[tech.compute-with-central-commutators]].'
+references:
+- grp.foundations.exponent-two-abelian
+- grp.pgroups.class-two-identities
+- grp.pgroups.false-p-th-power-map-homomorphism
+- grp.pgroups.p-th-power-map-class-two
+- tech.compute-with-central-commutators
+annotations:
+  technique_note:
+  - '[[tech.compute-with-central-commutators]].'
+  related_uses:
+  - '[[grp.pgroups.false-p-th-power-map-homomorphism]]; Exercise 13 finds all $n$ for which $x \mapsto
+    x^n$ is a homomorphism. That a group in which $x^2 = e$ for all $x$ is abelian, the same computation,
+    is [[grp.foundations.exponent-two-abelian]].'

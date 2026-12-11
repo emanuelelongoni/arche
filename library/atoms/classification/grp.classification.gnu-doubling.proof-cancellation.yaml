@@ -1,0 +1,28 @@
+id: grp.classification.gnu-doubling.proof-cancellation
+kind: proof
+cluster: classification
+status: draft
+body: |-
+  **Proof A of the theorem on multiplying the order: cancellation.**
+
+  *Idea.* This is the cancellation theorem for finite direct products, applied to the factor $C_m$.
+
+  Finite direct factors cancel: if $A$, $B$, $C$ are finite groups and $A \times C \cong B \times C$, then $A \cong B$ ([[grp.products.cancellation]]). With $C = C_m$ this is the first statement. Since $G \times C_m$ has order $|G| \cdot m$, the map $G \mapsto G \times C_m$ sends groups of order $n$ to groups of order $nm$, and it sends isomorphic groups to isomorphic groups; by cancellation it sends non-isomorphic groups to non-isomorphic groups. So it is an injective map between the two sets of isomorphism classes, and $\operatorname{gnu}(n) \le \operatorname{gnu}(nm)$. $\blacksquare$
+source:
+  path: lessons/groups/classification/10-orders-16-to-31-and-counting.md
+  first: 326
+  last: 335
+cited_uses:
+- atom: grp.products.cancellation
+  citation: '[[grp.products.cancellation]], [[grp.products.direct-product]].'
+- atom: grp.products.direct-product
+  citation: '[[grp.products.cancellation]], [[grp.products.direct-product]].'
+legacy_target: grp.classification.gnu-doubling
+references:
+- grp.products.cancellation
+- grp.products.direct-product
+annotations:
+  uses_note:
+  - '[[grp.products.cancellation]], [[grp.products.direct-product]].'
+  packaging:
+  - Direct.

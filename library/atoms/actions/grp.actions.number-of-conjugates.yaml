@@ -1,0 +1,27 @@
+id: grp.actions.number-of-conjugates
+kind: statement
+cluster: actions
+status: draft
+body: |-
+  **Theorem (the number of conjugates of a subgroup).** Let $H \le G$. The number of conjugates of $H$ is the index of its normaliser:
+
+  $$\bigl|\lbrace aHa^{-1} : a \in G \rbrace\bigr| = [G : N_G(H)] .$$
+
+  This holds for every group, as an equality of cardinals. Consequently:
+
+  1. If $G$ is finite, the number of conjugates of $H$ is $|G| / |N_G(H)|$, which divides $|G|$.
+  2. If $[G : H]$ is finite, the number of conjugates of $H$ divides $[G : H]$. It is at most $[G : H]$, with equality exactly when $N_G(H) = H$.
+  3. $H$ has exactly one conjugate, itself, exactly when $H$ is normal.
+
+  The index of the normaliser measures how far $H$ is from being normal: it is $1$ for a normal subgroup and as large as $[G:H]$ for a subgroup that is its own normaliser.
+source:
+  path: lessons/groups/actions/07-subgroups-and-subsets.md
+  first: 156
+  last: 168
+references: []
+relations:
+- relation: same-idea-as
+  target: grp.actions.class-equation
+  reason: Both are the orbit–stabiliser theorem for a conjugation action. On elements the stabiliser of
+    a is the centraliser and the class of a has [G:C_G(a)] elements, which the class equation adds up;
+    on subgroups the stabiliser of H is the normaliser and H has [G:N_G(H)] conjugates.

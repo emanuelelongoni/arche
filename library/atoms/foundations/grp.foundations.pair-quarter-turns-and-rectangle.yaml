@@ -1,0 +1,35 @@
+id: grp.foundations.pair-quarter-turns-and-rectangle
+kind: comparison
+cluster: foundations
+status: draft
+body: |-
+  **Two groups of four elements, and their subgroups.**
+
+  *Case 1: the quarter turns of a square.* Let $a$ be the rotation of a square about its centre by a quarter turn. Its powers $e, a, a^2, a^3$ are the four rotations that carry the square to itself, and $a^4 = e$. Call this group $C_4$. We find every subgroup $H$ of $C_4$. If $H$ contains $a$, it contains every power of $a$, so $H = C_4$. If $H$ contains $a^3$, it contains $a^3$, $(a^3)^2 = a^6 = a^2$ and $(a^3)^3 = a^9 = a$, so again $H = C_4$. Otherwise $H$ is a subset of $\lbrace e, a^2 \rbrace$ containing $e$, so $H$ is $\lbrace e \rbrace$ or $\lbrace e, a^2 \rbrace$, and both are subgroups because $a^2 a^2 = e$. So $C_4$ has exactly three subgroups, and each contains the one before:
+
+  $$\begin{array}{c} C_4 \\ \Big\vert \\ \lbrace e, a^2 \rbrace \\ \Big\vert \\ \lbrace e \rbrace \end{array}$$
+
+  *Case 2: the symmetries of a rectangle.* Take a rectangle that is not a square. Four symmetries carry it to itself: the identity $e$, the half turn $h$ about its centre, the reflection $x$ in its horizontal axis and the reflection $y$ in its vertical axis. Each of $h, x, y$ is its own inverse, and the product of any two of them is the third; for instance reflecting in one axis and then in the perpendicular axis is the half turn, $xy = h$. This is the four-group $V_4$ ([[grp.zoo.v4]]). Its subgroups are $\lbrace e \rbrace$, $\lbrace e, h \rbrace$, $\lbrace e, x \rbrace$, $\lbrace e, y \rbrace$ and $V_4$, and there are no others: a subgroup containing two of $h, x, y$ contains their product, the third, and so is $V_4$ ([[grp.foundations.eg-subgroups-of-small-groups]]). Drawn with each subgroup above the ones it contains, and a segment wherever nothing lies between:
+
+  $$\begin{array}{ccccc} & & V_4 & & \\ & \diagup & \Big\vert & \diagdown & \\ \lbrace e, h \rbrace & & \lbrace e, x \rbrace & & \lbrace e, y \rbrace \\ & \diagdown & \Big\vert & \diagup & \\ & & \lbrace e \rbrace & & \end{array}$$
+
+  **Prompt.** Both groups have four elements. What lies at the bottom and at the top of each diagram? How many subgroups with two elements does each group have, and how do they sit? Could a bijection from $C_4$ to $V_4$ that turns products into products exist?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  In both diagrams $\lbrace e \rbrace$ is at the bottom and the whole group at the top, and every subgroup lies between them. In both, any two subgroups have a largest subgroup inside both (their intersection) and a smallest subgroup containing both (the subgroup they generate). That is what the word *lattice* will record.
+
+  They differ in shape. $C_4$ has one subgroup with two elements, and the subgroups form a chain. $V_4$ has three, none containing another, and any two of them together generate the whole group.
+
+  The shape tells the groups apart. Suppose $f : C_4 \to V_4$ were a bijection with $f(gk) = f(g) f(k)$ for all $g, k$ (an isomorphism, [[grp.foundations.isomorphic-groups]]). Then $f(e) f(e) = f(e)$, so $f(e)$ is the identity of $V_4$, and $f(g^{-1})$ is the inverse of $f(g)$. So $f$ carries each subgroup of $C_4$ to a subset of $V_4$ that contains the identity and is closed under products and inverses, that is, to a subgroup of the same size; and the inverse map $f^{-1}$ does the same in the other direction. Then $f^{-1}$ would carry the three different subgroups of $V_4$ with two elements to three different subgroups of $C_4$ with two elements, and $C_4$ has only one. So no such $f$ exists: $C_4$ and $V_4$ are not isomorphic.
+
+  </details>
+source:
+  path: lessons/groups/foundations/09-subgroup-lattice.md
+  first: 118
+  last: 141
+references:
+- grp.foundations.eg-subgroups-of-small-groups
+- grp.foundations.isomorphic-groups
+- grp.zoo.v4

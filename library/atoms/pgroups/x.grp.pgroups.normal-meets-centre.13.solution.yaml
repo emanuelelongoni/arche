@@ -1,0 +1,49 @@
+id: x.grp.pgroups.normal-meets-centre.13.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** (a) True. (b) True. (c) False. (d) True.
+
+  (a) By statement 3 of [[grp.pgroups.minimal-normal-order-p]], both subgroups contain the unique minimal normal subgroup, which is not trivial.
+
+  (b) By statement 1 of [[grp.pgroups.minimal-normal-order-p]], $Z(G)$ has exactly one subgroup of order $p$. $Z(G)$ is a non-trivial finite abelian $p$-group, so it is isomorphic to $C_{p^{a_1}} \times \dots \times C_{p^{a_t}}$ with $t \ge 1$ and every $a_i \ge 1$ ([[grp.abelian.finite-structure]]). If $t \ge 2$, the first two factors each contain a subgroup of order $p$, and these two subgroups of the product are different, since they meet only in the identity. So $t = 1$ and $Z(G)$ is cyclic.
+
+  (c) $S_4$: its normal subgroups are $1$, $V_4 = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$, $A_4$ and $S_4$, so every non-trivial one contains $V_4$; but $Z(S_4) = 1$. No $p$-group can be a witness, since a non-trivial $p$-group has non-trivial centre whatever its normal subgroups are.
+
+  (d) Let $N$ be normal of order $q$. Conjugation embeds $G/C_G(N)$ in $\mathrm{Aut}(N)$, which has order $q - 1$ ([[grp.homs.n-over-c]], [[grp.homs.aut-of-cyclic]]). So $|G/C_G(N)|$ divides both $|G|$ and $q - 1$. Every prime factor of $q - 1$ is smaller than $q$, so does not divide $|G|$. Hence $|G/C_G(N)| = 1$, and $N$ is central.
+source:
+  path: lessons/groups/pgroups/03-normal-meets-centre.md
+  first: 691
+  last: 717
+solves: x.grp.pgroups.normal-meets-centre.13
+techniques:
+- atom: tech.act-on-normal-subgroup-by-automorphisms
+  citation: '[[tech.search-the-small-groups-first]] in (c); [[tech.use-the-smallest-prime-divisor]] and
+    [[tech.act-on-normal-subgroup-by-automorphisms]] in (d).'
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]] in (c); [[tech.use-the-smallest-prime-divisor]] and
+    [[tech.act-on-normal-subgroup-by-automorphisms]] in (d).'
+- atom: tech.use-the-smallest-prime-divisor
+  citation: '[[tech.search-the-small-groups-first]] in (c); [[tech.use-the-smallest-prime-divisor]] and
+    [[tech.act-on-normal-subgroup-by-automorphisms]] in (d).'
+references:
+- grp.abelian.finite-structure
+- grp.actions.smallest-prime-index
+- grp.homs.aut-of-cyclic
+- grp.homs.n-over-c
+- grp.pgroups.abelian-unique-subgroup-of-order-p
+- grp.pgroups.minimal-normal-order-p
+- grp.sylow.order-pq
+- tech.act-on-normal-subgroup-by-automorphisms
+- tech.search-the-small-groups-first
+- tech.use-the-smallest-prime-divisor
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]] in (c); [[tech.use-the-smallest-prime-divisor]] and [[tech.act-on-normal-subgroup-by-automorphisms]]
+    in (d).'
+  related_uses:
+  - Part (b) is the abelian case of [[grp.pgroups.abelian-unique-subgroup-of-order-p]], applied to the
+    centre. Part (d) is the companion of [[grp.actions.smallest-prime-index]], with $\mathrm{Aut}(C_q)$,
+    of order $q - 1$, in the place of $S_q$; the same arithmetic on $q - 1$ recurs wherever the smallest
+    prime divisor is used, as in [[grp.sylow.order-pq]].

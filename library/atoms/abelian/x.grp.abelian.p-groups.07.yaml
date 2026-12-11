@@ -1,0 +1,25 @@
+id: x.grp.abelian.p-groups.07
+kind: problem
+cluster: abelian
+status: draft
+body: |-
+  The following lines, put in the right order, prove: *if $p$ is a prime and $A$ is a finite abelian group with $a^p = e$ for every $a \in A$, then every subgroup $H$ of $A$ has a complement.* Two lines do not belong. Give the order.
+
+  - A. Then $a \ne e$, so $a$ has order $p$; and since $a \notin HK$, the subgroup $\langle a \rangle$ of prime order meets $HK$ only in $e$.
+  - B. Choose a subgroup $K$ of largest order among the subgroups of $A$ that meet $H$ only in $e$.
+  - C. Suppose that $HK \ne A$, and take $a \in A$ outside $HK$.
+  - D. Hence $HK = A$, and $A = H \times K$.
+  - E. Let $K' = K \langle a \rangle$. Since $\langle a \rangle \cap K \subseteq \langle a \rangle \cap HK = \lbrace e \rbrace$, the subgroup $K'$ has order $p |K| > |K|$.
+  - F. Let $h \in H \cap K'$, and write $h = k a^j$ with $k \in K$. Then $a^j = k^{-1} h \in HK$, so $a^j = e$ by line A.
+  - G. So $h = k \in H \cap K = \lbrace e \rbrace$; thus $K'$ meets $H$ only in $e$ and is larger than $K$, against the choice of $K$.
+  - X. Since $H$ is cyclic, $H = \langle h \rangle$ for some $h \in H$.
+  - Y. Then $|A| = |H| \cdot |K|$ by Lagrange's theorem, so $HK = A$.
+source:
+  path: lessons/groups/abelian/05-p-groups.md
+  first: 638
+  last: 665
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

@@ -1,0 +1,28 @@
+id: grp.free.consequence-of-relations
+kind: statement
+cluster: free
+status: draft
+body: |-
+  **Theorem (consequences of relators).** Let $P = \langle X \mid R \rangle$ and let $w$ be a word in $X$. The following are equivalent.
+
+  1. $w$ is a consequence of $R$: $\bar w = e$ in $P$.
+  2. $\rho(w)$ is the reduced form of a product of conjugates of relators and their inverses: there are $k \ge 0$, words $u_1, \dots, u_k$ in $X$, relators $r_1, \dots, r_k \in R$ and signs $\varepsilon_1, \dots, \varepsilon_k \in \lbrace 1, -1 \rbrace$ with
+
+  $$\rho(w) = \rho\big(u_1 r_1^{\varepsilon_1} u_1^{-1}\; u_2 r_2^{\varepsilon_2} u_2^{-1} \cdots u_k r_k^{\varepsilon_k} u_k^{-1}\big) .$$
+
+  3. $w$ can be carried to $\epsilon$ by finitely many *moves*, each of one of two kinds:
+     - (M1) insert or delete an inverse pair $y\, y^{-1}$, $y$ a letter, anywhere in the word;
+     - (M2) insert or delete a relator $r \in R$, or its formal inverse $r^{-1}$, anywhere in the word.
+
+  Consequently:
+
+  - (a) $\langle\!\langle R \rangle\!\rangle$ is the set of reduced forms of the products displayed in 2;
+  - (b) two words $u$ and $v$ have the same value in $P$ exactly when moves carry $u$ to $v$;
+  - (c) for a set of relations read as relators, a relation is *derived* from them in the sense of [[grp.free.normal-form-set]] exactly when it holds in $P$. So a set $W$ of words is a set of normal forms for $(X, R)$ exactly when every element of $P$ is the value of a member of $W$, and the group specified by relations in [[grp.free.group-specified-by-relations]] is described exactly: its elements are the words, two words being equal when moves carry one to the other.
+source:
+  path: lessons/groups/free/07-presentations.md
+  first: 170
+  last: 187
+references:
+- grp.free.group-specified-by-relations
+- grp.free.normal-form-set

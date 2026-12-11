@@ -1,0 +1,28 @@
+id: grp.cosets.dedekind-cancellation.proof-apply-the-law
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof A of cancellation: apply the law.**
+
+  *Idea.* $L$ lies inside $LK = HK$, so the corollary on intermediate subgroups writes $L$ as $H(K \cap L)$; and $K \cap L$ is $K \cap H$, which $H$ absorbs.
+
+  Since $L = Le \subseteq LK = HK$, and $H \le L$, [[grp.cosets.dedekind-intermediate]] gives $L = H(K \cap L)$. By hypothesis $K \cap L = K \cap H$, which is a subgroup of $H$ containing $e$. So $H(K \cap L) = H(K \cap H)$ is contained in $HH = H$ and contains $He = H$; it equals $H$. Hence $L = H$. $\blacksquare$
+source:
+  path: lessons/groups/cosets/06-dedekind-law.md
+  first: 199
+  last: 208
+cited_uses:
+- atom: grp.cosets.dedekind-intermediate
+  citation: '[[grp.cosets.dedekind-intermediate]], [[grp.cosets.product-set]].'
+- atom: grp.cosets.product-set
+  citation: '[[grp.cosets.dedekind-intermediate]], [[grp.cosets.product-set]].'
+legacy_target: grp.cosets.dedekind-cancellation
+references:
+- grp.cosets.dedekind-intermediate
+- grp.cosets.product-set
+annotations:
+  uses_note:
+  - '[[grp.cosets.dedekind-intermediate]], [[grp.cosets.product-set]].'
+  packaging:
+  - 'Direct: a chain of equalities $L = HK \cap L = H(K \cap L) = H(K \cap H) = H$.'

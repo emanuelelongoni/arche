@@ -1,0 +1,37 @@
+id: grp.extensions.pair-reflections-in-d3-and-d4
+kind: comparison
+cluster: extensions
+status: draft
+body: |-
+  **The reflections of a triangle and of a square.**
+
+  In the dihedral group $D_n$ of order $2n$ ([[grp.zoo.dn]]), let $r$ be the rotation through a turn of $1/n$ and $s$ a reflection. Then $s r s^{-1} = r^{-1}$, so $s r^j = r^{-j} s$ for every integer $j$, and the elements of $D_n$ are $r^i$ and $r^i s$ for $i \in \mathbb{Z}/n$. Each $r^i s$ is a reflection, of order $2$: $(r^i s)(r^i s) = r^i r^{-i} s s = e$. The rotations $R = \langle r \rangle$ form a normal subgroup of index $2$. A complement of $R$ is a subgroup of order $2$ outside $R$, and every element outside $R$ is some $r^i s$, so the complements of $R$ are the $n$ subgroups $\langle r^i s \rangle = \lbrace e, r^i s \rbrace$, one for each $i \in \mathbb{Z}/n$.
+
+  Conjugating by a rotation $r^j$:
+
+  $$r^j\, (r^i s)\, r^{-j} = r^{i + j}\, s\, r^{-j} = r^{i + j}\, r^{j}\, s = r^{i + 2j} s .$$
+
+  Conjugating by a reflection $r^j s$, which is its own inverse, and using $s r^i s = r^{-i}$:
+
+  $$(r^j s)\, (r^i s)\, (r^j s)^{-1} = r^j\, (s r^i s)\, r^j s = r^{j - i + j} s = r^{2j - i} s .$$
+
+  *Case 1: the triangle, $n = 3$.* The three complements $\langle s \rangle$, $\langle r s \rangle$, $\langle r^2 s \rangle$. Conjugating $\langle s \rangle$ by $e$, $r$, $r^2$ gives $\langle s \rangle$, $\langle r^2 s \rangle$, $\langle r^4 s \rangle = \langle r s \rangle$. So all three complements are conjugate: one class.
+
+  *Case 2: the square, $n = 4$.* The four complements $\langle r^i s \rangle$, $i \in \mathbb{Z}/4$. Conjugation by $r^j$ sends $i$ to $i + 2j$ and conjugation by $r^j s$ sends $i$ to $2j - i$; both keep the parity of $i$. So there are two classes, $\lbrace \langle s \rangle, \langle r^2 s \rangle \rbrace$ (the reflections in the two diagonals, if $s$ is one of them) and $\lbrace \langle r s \rangle, \langle r^3 s \rangle \rbrace$.
+
+  **Prompt.** In both cases the complements are labelled by the elements $i$ of the kernel $\mathbb{Z}/n$. What does conjugation do to the label, and what decides how many classes there are? Is conjugating by a reflection ever needed to reach a complement that conjugating by rotations does not reach?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  Write the kernel additively, $\mathbb{Z}/n$, with $r^a$ written $a$. The quotient $D_n / R = \lbrace e, t \rbrace$ acts on it by $t \cdot a = -a$, since $s r^a s^{-1} = r^{-a}$. The complement $\langle r^i s \rangle$ is $\lbrace (0, e), (i, t) \rbrace$ in the notation of $\mathbb{Z}/n \rtimes C_2$: a function $d$ from the quotient to the kernel with $d(e) = 0$ and $d(t) = i$. Conjugating by the rotation $a$ changes $d(t) = i$ to $i + 2a = i + (a - t \cdot a)$. So the classes are the labels modulo the subgroup $2(\mathbb{Z}/n)$ of doubles: one class for $n = 3$, where every label is a double ($1 = 2 \cdot 2$), and two for $n = 4$, where the doubles are the even labels. Exercise 1 does every $n$.
+
+  Reflections are never needed. Every element of $D_n$ is a rotation times an element of the complement being conjugated, and an element of a subgroup conjugates the subgroup to itself; indeed $2j - i = i + 2(j - i)$, so conjugating $\langle r^i s \rangle$ by $r^j s$ has the same effect as conjugating by $r^{j - i}$. So the classes of complements are the orbits of the kernel alone, acting on labels by $i \mapsto i + (a - t \cdot a)$. The functions $d$ are the *derivations* of this lesson, the shifts $a - t \cdot a$ are the *principal* ones, and the number of classes is the order of the quotient group $H^1$.
+
+  </details>
+source:
+  path: lessons/groups/extensions/05-derivations-and-schur-zassenhaus.md
+  first: 132
+  last: 159
+references:
+- grp.zoo.dn

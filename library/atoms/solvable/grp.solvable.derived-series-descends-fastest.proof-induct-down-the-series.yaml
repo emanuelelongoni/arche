@@ -1,0 +1,42 @@
+id: grp.solvable.derived-series-descends-fastest.proof-induct-down-the-series
+kind: proof
+cluster: solvable
+status: draft
+body: |-
+  **Proof that the derived series descends fastest.**
+
+  *Idea.* An abelian quotient $G_i/G_{i+1}$ forces $G_i' \le G_{i+1}$, and taking derived subgroups preserves inclusion; so one step down the derived series stays inside one step down the given series.
+
+  Induct on $i$. For $i = 0$, $G^{(0)} = G = G_0$.
+
+  Let $i < n$ and suppose $G^{(i)} \le G_i$. Let $a, b \in G_i$. The image of $[a,b]$ in $G_i/G_{i+1}$ is $[aG_{i+1}, bG_{i+1}]$, the commutator of two elements of an abelian group, which is the identity coset. So $[a,b] \in G_{i+1}$. As $G_{i+1}$ is a subgroup containing every commutator of $G_i$, it contains $G_i'$. (This is the criterion [[grp.solvable.abelian-quotient-criterion]].) Next, $G^{(i)} \le G_i$, so by Part 2 of [[grp.solvable.derived-series-functorial]], applied to the subgroup $G^{(i)}$ of the group $G_i$, $\big(G^{(i)}\big)' \le G_i'$. Together,
+
+  $$G^{(i+1)} = \big(G^{(i)}\big)' \le G_i' \le G_{i+1}. \qquad \blacksquare$$
+
+
+  The same idea can be packaged as an induction on $n$ from the top: $G/G_1$ is abelian, so $G' \le G_1$; the shorter series $G_1 \ge \dots \ge G_n$ gives $G_1^{(i-1)} \le G_i$ by induction; and $G^{(i)} = (G')^{(i-1)} \le G_1^{(i-1)}$ by Parts 0 and 2. Both versions turn on the inclusion $G_i' \le G_{i+1}$, so they are one idea. No proof by a different idea is known to the writer of this lesson.
+source:
+  path: lessons/groups/solvable/03-derived-series.md
+  first: 226
+  last: 241
+cited_uses:
+- atom: grp.solvable.abelian-quotient-criterion
+  citation: '[[grp.solvable.derived-subgroup]], [[grp.solvable.abelian-quotient-criterion]], [[grp.solvable.derived-series-functorial]]
+    (Part 2, for $i = 1$ only).'
+- atom: grp.solvable.derived-series-functorial
+  citation: '[[grp.solvable.derived-subgroup]], [[grp.solvable.abelian-quotient-criterion]], [[grp.solvable.derived-series-functorial]]
+    (Part 2, for $i = 1$ only).'
+- atom: grp.solvable.derived-subgroup
+  citation: '[[grp.solvable.derived-subgroup]], [[grp.solvable.abelian-quotient-criterion]], [[grp.solvable.derived-series-functorial]]
+    (Part 2, for $i = 1$ only).'
+legacy_target: grp.solvable.derived-series-descends-fastest
+references:
+- grp.solvable.abelian-quotient-criterion
+- grp.solvable.derived-series-functorial
+- grp.solvable.derived-subgroup
+annotations:
+  uses_note:
+  - '[[grp.solvable.derived-subgroup]], [[grp.solvable.abelian-quotient-criterion]], [[grp.solvable.derived-series-functorial]]
+    (Part 2, for $i = 1$ only).'
+  packaging:
+  - Induction on $i$, down the series.

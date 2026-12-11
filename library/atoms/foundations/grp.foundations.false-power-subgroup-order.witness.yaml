@@ -1,0 +1,16 @@
+id: grp.foundations.false-power-subgroup-order.witness
+kind: witness
+cluster: foundations
+status: draft
+body: |-
+  The smallest: $n = 3$, $a = 2$. For $n = 1$ and $n = 2$ there is none, since every $a$ with $1 \le a \le n$ then divides $n$. (Without the bound on $a$ there are witnesses for every $n$, for instance $n = 1$, $a = 2$, where $n/a = 1/2$; the bound is kept because the formula is tempting only in that range.) For $n = 3$, $a = 2$: $n/a = 3/2$, but $g^2$ has order $3/\gcd(3, 2) = 3$ and $\langle g^2 \rangle = \lbrace e, g^2, g^4 = g \rbrace = G$. A witness in which the answer is a proper subgroup: $n = 12$, $a = 8$. Then $n/a = 3/2$ is not even an integer. In fact $|g^8| = 12 / \gcd(12, 8) = 3$, and $\langle g^8 \rangle = \lbrace e, g^8, g^{16} = g^4 \rbrace = \langle g^4 \rangle$.
+
+  *Where the argument fails.* Listing $e, g^a, g^{2a}, \dots$ until the list returns to $e$ takes $n/a$ steps only if $a \mid n$. For $a = 8$ the multiples $0, 8, 16, 24$ reach a multiple of $12$ after three steps, at $24$. The right formula is $|\langle g^a \rangle| = n / \gcd(n, a)$ ([[grp.foundations.order-of-power]]), and $\langle g^a \rangle = \langle g^{\gcd(n, a)} \rangle$ ([[grp.foundations.powers-of-a-power]]).
+source:
+  path: lessons/groups/foundations/11-subgroups-of-cyclic.md
+  first: 427
+  last: 435
+refutes: grp.foundations.false-power-subgroup-order
+references:
+- grp.foundations.order-of-power
+- grp.foundations.powers-of-a-power

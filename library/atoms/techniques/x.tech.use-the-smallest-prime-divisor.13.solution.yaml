@@ -1,0 +1,58 @@
+id: x.tech.use-the-smallest-prime-divisor.13.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* Each $n$ is a product $pq$ of primes with $p < q$. A subgroup of order $q$ has index $p$, the smallest prime, so it is normal. Counting gives the same normality just as fast: the number of subgroups of order $q$ divides $p < q$ and is $1 \bmod q$, so it is $1$. Either works; what decides the question is the next step, how a subgroup of order $p$ can act on the normal subgroup, which is a question about $\operatorname{Aut}(C_q)$.
+
+  **Answer.** $21$, $39$, $55$ and $57$.
+
+  Let $|G| = pq$ with $p < q$. By Cauchy's theorem there are subgroups $P$ of order $p$ and $Q$ of order $q$, and $Q$ is normal, by the move or by counting. $G = QP$ with $Q \cap P = \lbrace e \rbrace$, and $G$ is abelian exactly when every element of $P$ acts on $Q$ by conjugation as the identity. That action is a homomorphism $P \to \operatorname{Aut}(Q)$, a cyclic group of order $q - 1$; a non-trivial one exists exactly when $p$ divides $q - 1$, and then $\mathbb{Z}/q \rtimes_t \mathbb{Z}/p$ with $t$ of order $p$ modulo $q$ is non-abelian ([[tech.build-a-semidirect-product]]).
+
+  | $n$ | $p, q$ | $p$ divides $q - 1$? |
+  |---|---|---|
+  | $15$ | $3, 5$ | no |
+  | $21$ | $3, 7$ | yes, $t = 2$ |
+  | $33$ | $3, 11$ | no |
+  | $35$ | $5, 7$ | no |
+  | $39$ | $3, 13$ | yes, $t = 3$ |
+  | $51$ | $3, 17$ | no |
+  | $55$ | $5, 11$ | yes, $t = 3$ |
+  | $57$ | $3, 19$ | yes, $t = 7$ |
+source:
+  path: lessons/techniques/use-the-smallest-prime-divisor.md
+  first: 477
+  last: 505
+solves: x.tech.use-the-smallest-prime-divisor.13
+techniques:
+- atom: tech.act-on-normal-subgroup-by-automorphisms
+  citation: '[[tech.use-the-smallest-prime-divisor]], or equally [[tech.narrow-the-sylow-count]], for
+    the normality of $Q$; [[tech.act-on-normal-subgroup-by-automorphisms]] for the action; [[tech.build-a-semidirect-product]]
+    for existence.'
+- atom: tech.build-a-semidirect-product
+  citation: '[[tech.use-the-smallest-prime-divisor]], or equally [[tech.narrow-the-sylow-count]], for
+    the normality of $Q$; [[tech.act-on-normal-subgroup-by-automorphisms]] for the action; [[tech.build-a-semidirect-product]]
+    for existence.'
+- atom: tech.narrow-the-sylow-count
+  citation: '[[tech.use-the-smallest-prime-divisor]], or equally [[tech.narrow-the-sylow-count]], for
+    the normality of $Q$; [[tech.act-on-normal-subgroup-by-automorphisms]] for the action; [[tech.build-a-semidirect-product]]
+    for existence.'
+- atom: tech.use-the-smallest-prime-divisor
+  citation: '[[tech.use-the-smallest-prime-divisor]], or equally [[tech.narrow-the-sylow-count]], for
+    the normality of $Q$; [[tech.act-on-normal-subgroup-by-automorphisms]] for the action; [[tech.build-a-semidirect-product]]
+    for existence.'
+references:
+- grp.classification.eg-order-21
+- grp.classification.false-pq-cyclic
+- grp.sylow.order-pq
+- tech.act-on-normal-subgroup-by-automorphisms
+- tech.build-a-semidirect-product
+- tech.narrow-the-sylow-count
+- tech.use-the-smallest-prime-divisor
+annotations:
+  technique_note:
+  - '[[tech.use-the-smallest-prime-divisor]], or equally [[tech.narrow-the-sylow-count]], for the normality
+    of $Q$; [[tech.act-on-normal-subgroup-by-automorphisms]] for the action; [[tech.build-a-semidirect-product]]
+    for existence.'
+  related_uses:
+  - '[[grp.sylow.order-pq]]; [[grp.classification.eg-order-21]]; [[grp.classification.false-pq-cyclic]].'

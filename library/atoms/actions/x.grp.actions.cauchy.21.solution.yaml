@@ -1,0 +1,32 @@
+id: x.grp.actions.cauchy.21.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  Suppose not: every $a \notin Z(G)$ has $|C_G(a)|$ prime to $p$. Then $p$ divides each index $[G : C_G(a)]$ for $a \notin Z(G)$, since $|G| = [G : C_G(a)] \cdot |C_G(a)|$. The class equation
+
+  $$|G| = |Z(G)| + \sum_{i=1}^{k} [G : C_G(a_i)] ,$$
+
+  with $a_1, \dots, a_k$ representatives of the classes with more than one element ([[grp.actions.class-equation]]), then shows that $p$ divides $|Z(G)|$. But $Z(G)$ is a subgroup of $C_G(a)$ for every $a$, since central elements commute with $a$; so $|Z(G)|$ divides $|C_G(a)|$ by Lagrange's theorem, and $p$ divides $|C_G(a)|$ for every $a$. Since $G$ is not abelian there is some $a \notin Z(G)$, and for it this contradicts the assumption. $\blacksquare$
+
+  *What it says about Proof B.* Case 2 of [[grp.actions.cauchy.proof-induction-with-the-class-equation]] happens only when $G$ is abelian: for a non-abelian $G$ the argument just given puts us in Case 1. So Proof B could be written as "if $G$ is abelian, use the abelian case; if not, a proper centraliser has order divisible by $p$", where the second clause is this exercise.
+source:
+  path: lessons/groups/actions/09-cauchy.md
+  first: 914
+  last: 933
+solves: x.grp.actions.cauchy.21
+techniques:
+- atom: tech.act-by-conjugation-on-elements
+  citation: '[[tech.act-by-conjugation-on-elements]].'
+references:
+- grp.actions.cauchy.proof-induction-with-the-class-equation
+- grp.actions.class-equation
+- grp.cosets.quotient-by-centre-cyclic
+- grp.pgroups.centre-nontrivial
+- tech.act-by-conjugation-on-elements
+annotations:
+  technique_note:
+  - '[[tech.act-by-conjugation-on-elements]].'
+  related_uses:
+  - 'The same comparison of $Z(G)$ with a centraliser shows that $[G : Z(G)]$ is never prime ([[grp.cosets.quotient-by-centre-cyclic]]);
+    the class equation with the centre isolated is the engine of [[grp.pgroups.centre-nontrivial]].'

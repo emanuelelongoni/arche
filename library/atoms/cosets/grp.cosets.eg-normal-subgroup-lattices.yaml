@@ -1,0 +1,22 @@
+id: grp.cosets.eg-normal-subgroup-lattices
+kind: example
+cluster: cosets
+status: draft
+body: |-
+  **Example (the lattices of normal subgroups of $D_4$, $Q_8$ and $S_4$).**
+
+  - *$D_4$.* The six normal subgroups ([[x.grp.cosets.normal-subgroups.02]]) are $\lbrace e \rbrace$; $Z = \lbrace e, r^2 \rbrace$; the three subgroups of order $4$, $R = \langle r \rangle$, $V = \lbrace e, r^2, s, r^2 s \rbrace$ and $V' = \lbrace e, r^2, rs, r^3 s \rbrace$, each containing $Z$; and $D_4$. Drawn by order, this is a chain $\lbrace e \rbrace < Z$, then three incomparable subgroups above $Z$, then $D_4$ above all three. The product of any two of the three subgroups of order $4$ has $4 \cdot 4 / 2 = 8$ elements, so it is $D_4$; the intersection of any two is $Z$.
+  - *$Q_8$.* All six subgroups are normal: $\lbrace 1 \rbrace < \lbrace \pm 1 \rbrace$, then $\langle i \rangle$, $\langle j \rangle$, $\langle k \rangle$, each containing $-1$, then $Q_8$. The lattice has the same shape as that of $D_4$, although the groups are not isomorphic. A lattice of normal subgroups does not determine the group.
+  - *$S_4$.* The four normal subgroups form a chain: $\lbrace e \rbrace < V_4 < A_4 < S_4$ ([[grp.cosets.eg-normal-subgroups-of-s4]]).
+
+  In each lattice the modular law holds, as [[grp.cosets.normal-lattice-modular]] says (the script checks every triple). The distributive law does not hold in $D_4$: with the three subgroups of order $4$,
+
+  $$R \cap (V V') = R \cap D_4 = R, \qquad (R \cap V)(R \cap V') = Z Z = Z \ne R .$$
+source:
+  path: lessons/groups/cosets/09-normal-calculus.md
+  first: 443
+  last: 453
+references:
+- grp.cosets.eg-normal-subgroups-of-s4
+- grp.cosets.normal-lattice-modular
+- x.grp.cosets.normal-subgroups.02

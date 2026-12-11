@@ -1,0 +1,23 @@
+id: grp.homs.image-preimage-formulas
+kind: statement
+cluster: homomorphisms
+status: draft
+body: |-
+  **Theorem (going down and back up).** Let $f : G \to H$ be a homomorphism with kernel $K$.
+
+  1. For every subset $X$ of $G$, $\ f^{-1}(f(X)) = XK = KX$, where $XK = \lbrace xk : x \in X,\ k \in K \rbrace$.
+  2. For every subset $Y$ of $H$, $\ f(f^{-1}(Y)) = Y \cap \operatorname{im} f$.
+  3. For a subgroup $A$ of $G$ the following are equivalent: $A$ is the preimage of some subset of $H$; $K \subseteq A$; $A = f^{-1}(f(A))$. When they hold, $A$ is the preimage of the subgroup $f(A)$.
+  4. For every subgroup $A$ of $G$, the set $AK$ is a subgroup of $G$: it is the preimage of the subgroup $f(A)$, and it is the smallest subgroup of $G$ that contains both $A$ and $K$.
+
+  In words: going down to $H$ and back up adds the kernel; going up to $G$ and back down cuts down to the image.
+source:
+  path: lessons/groups/homomorphisms/04-kernels-and-projections.md
+  first: 156
+  last: 165
+references: []
+relations:
+- relation: illuminates
+  target: grp.cosets.subgroup-times-normal
+  reason: With f the projection onto G/N, the first formula says that AN is the preimage of the subgroup
+    π(A), so AN is a subgroup for every subgroup A, without a computation with products.

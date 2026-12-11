@@ -1,0 +1,27 @@
+id: grp.pgroups.pair-d4-and-q8-commutators-and-squares
+kind: comparison
+cluster: pgroups
+status: draft
+body: |-
+  **$D_4$ and $Q_8$: every commutator datum the same, the squares different.**
+
+  *Case 1: $D_4$.* The centre is $Z = \lbrace e, r^2 \rbrace$, and the quotient $D_4/Z$ has the four elements $Z$, $rZ = \lbrace r, r^3 \rbrace$, $sZ = \lbrace s, r^2 s \rbrace$ and $rsZ = \lbrace rs, r^3 s \rbrace$; every element squares into $Z$, so the quotient is $V_4$. The classes are $\lbrace e \rbrace$, $\lbrace r^2 \rbrace$, $\lbrace r, r^3 \rbrace$, $\lbrace s, r^2 s \rbrace$, $\lbrace rs, r^3 s \rbrace$: class equation $8 = 1 + 1 + 2 + 2 + 2$. The maximal subgroups are $\langle r \rangle$, $\lbrace e, r^2, s, r^2 s \rbrace$ and $\lbrace e, r^2, rs, r^3 s \rbrace$, each made of $Z$ and one other coset. The commutator $[r, s] = r (s r^{-1} s^{-1}) = r \cdot r = r^2$, and going through all $64$ pairs: $[x, y] = r^2$ exactly when $x$ and $y$ lie outside $Z$ and in different cosets of $Z$, which happens for $3 \cdot 2 \cdot 2 \cdot 2 = 24$ ordered pairs; otherwise $[x, y] = e$. So $D_4' = Z$. The squares: $r$ and $r^3$ square to $r^2$, and every other element squares to $e$.
+
+  *Case 2: $Q_8$.* The centre is $Z = \lbrace 1, -1 \rbrace$, the cosets are $Z$, $\lbrace \pm i \rbrace$, $\lbrace \pm j \rbrace$, $\lbrace \pm k \rbrace$, every element squares into $Z$, and $Q_8/Z \cong V_4$. The classes are $\lbrace 1 \rbrace$, $\lbrace -1 \rbrace$, $\lbrace \pm i \rbrace$, $\lbrace \pm j \rbrace$, $\lbrace \pm k \rbrace$: class equation $8 = 1 + 1 + 2 + 2 + 2$. The maximal subgroups are $\langle i \rangle$, $\langle j \rangle$, $\langle k \rangle$, each made of $Z$ and one other coset. Again $[x, y] = -1$ exactly when $x$ and $y$ lie outside $Z$ in different cosets (Exercise 1), for $24$ ordered pairs, and $Q_8' = Z$. The squares: all six of $\pm i, \pm j, \pm k$ square to $-1$.
+
+  **Prompt.** List what the two groups share: the centre, the quotient by it, the derived subgroup, the class equation, the maximal subgroups and how they sit over the quotient, the rule giving $[x, y]$. Then look at the squares. In each group, does $x^2$ depend only on the coset $xZ$? Which cosets square to the non-trivial central element? Check in both groups that $(xy)^2 = x^2 y^2 [y, x]$ for all $x, y$.
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  Everything built from commutators is the same. In both, $Z = G'$ has order $2$, $G/Z \cong V_4$, the class equation is $1 + 1 + 2 + 2 + 2$, the three maximal subgroups are $Z$ together with one non-trivial coset, and $[x, y]$ depends only on the cosets $xZ$ and $yZ$: it is the non-trivial central element exactly when the two cosets are different and both non-trivial. The theorem on the shape of a non-abelian group of order $p^3$ below says that this is forced, for every $p$.
+
+  The difference is in the squares. In both groups $x^2 \in Z$ and $x^2$ depends only on $xZ$ (if $u \in Z$ then $(xu)^2 = x^2 u^2 = x^2$). In $D_4$ one non-trivial coset, $rZ$, squares to $r^2$ and the other two square to $e$; in $Q_8$ all three non-trivial cosets square to $-1$. Squaring is not a homomorphism in either group: the rule $(xy)^2 = x^2 y^2 [y, x]$, checked in both, says that the failure is measured exactly by the commutator. The commutator data do not tell the two groups apart; the squares do ([[grp.pgroups.false-shape-determines-group]]).
+
+  </details>
+source:
+  path: lessons/groups/pgroups/09-class-two-and-order-p-cubed.md
+  first: 119
+  last: 136
+references:
+- grp.pgroups.false-shape-determines-group

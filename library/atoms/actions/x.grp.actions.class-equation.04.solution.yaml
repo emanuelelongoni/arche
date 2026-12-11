@@ -1,0 +1,27 @@
+id: x.grp.actions.class-equation.04.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** (3) *Each class $K$ with more than one element is $\mathrm{cl}(a_i)$ for exactly one $i$, and $|\mathrm{cl}(a_i)| = [G : C_G(a_i)]$; so $\sum_K |K| = \sum_{i=1}^{k} [G : C_G(a_i)]$.*
+
+  The first part of the step holds because a class is the class of each of its elements, so $K = \mathrm{cl}(a_i)$ for the $a_i$ chosen from $K$, and distinct classes give distinct $i$. The second part is [[grp.actions.class-size-is-centraliser-index]].
+
+  *The two forms.* Line (2) ends with the form $|G| = |Z(G)| + \sum_K |K|$, a sum of class sizes over the non-central classes; line (4) is the form with indices. Step (3) says they are the same sum, term by term. The form with indices does not depend on which $a_i$ is chosen from each class: two choices $a$ and $b = g a g^{-1}$ from one class have conjugate centralisers, $C_G(b) = g C_G(a) g^{-1}$ ([[grp.actions.stabilisers-conjugate]]), which have the same order and hence, when $G$ is finite, the same index.
+source:
+  path: lessons/groups/actions/06-class-equation.md
+  first: 496
+  last: 519
+solves: x.grp.actions.class-equation.04
+techniques: []
+references:
+- grp.actions.class-size-is-centraliser-index
+- grp.actions.fixed-point-congruence
+- grp.actions.stabilisers-conjugate
+annotations:
+  technique_note:
+  - None from the registry. The step applies the class-size theorem to each term.
+  related_uses:
+  - The same passage from a sum over orbits to a sum of indices over representatives is made for any action
+    in the orbit equation, and in [[grp.actions.fixed-point-congruence]]. Changing the representative
+    and replacing its stabiliser by a conjugate is [[grp.actions.stabilisers-conjugate]].

@@ -1,0 +1,24 @@
+id: x.grp.free.schreier-index-formula.18
+kind: problem
+cluster: free
+status: draft
+body: |-
+  Let $\Delta$ be a connected folded $X$-graph with base vertex $v_0$ and subgroup $H = L(\Delta, v_0)$. The lines below, in the right order, prove: *if the words $p$ and $q$ can be read from $v_0$ and $Hp = Hq$, then $v_0 \cdot p = v_0 \cdot q$.* Two of the lines do not belong to the proof. Put the others in order.
+
+  - (P) Since $p$ is read from $v_0$ to $u$, cancelling gives $v_0 \cdot \rho(p) = u$ as well. Hence $u = v$.
+  - (Q) Cancelling pairs $y\,y^{-1}$ in a word keeps the end of its walk, so $v_0 \cdot \rho(rq) = v$.
+  - (R) The word $p\,q^{-1}$ can be read from $v_0$ along a closed walk, because $p$ leads from $v_0$ to $u$ and $q^{-1}$ leads from $v$ back to $v_0$.
+  - (S) Write $u = v_0 \cdot p$ and $v = v_0 \cdot q$. Since $Hp = Hq$, the element $pq^{-1}$ lies in $H$.
+  - (T) Hence the word $rq$ can be read from $v_0$: first $r$, back to $v_0$, then $q$; and it ends at $v$.
+  - (U) Since $Hp = Hq$, the reduced forms of $p$ and $q$ are equal.
+  - (V) Now $\rho(rq) = \rho(p)$, because $rq$ and $p$ have the same value in $F(X)$; so the previous line says $v_0 \cdot \rho(p) = v$.
+  - (W) So the reduced form $r$ of $pq^{-1}$ can be read from $v_0$, and $v_0 \cdot r = v_0$.
+source:
+  path: lessons/groups/free/14-schreier-index-formula.md
+  first: 1314
+  last: 1340
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

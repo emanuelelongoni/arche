@@ -1,0 +1,46 @@
+id: x.grp.series.subnormal-series.11.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  (a) *First, one normal step.* Let $N \trianglelefteq X$ with $X$ finite, and let $Q$ be a Sylow $p$-subgroup of $X$. Since $N$ is normal, $QN$ is a subgroup, and by the product formula ([[grp.cosets.product-formula]])
+
+  $$[N : Q \cap N] = \frac{|N|}{|Q \cap N|} = \frac{|QN|}{|Q|} = [QN : Q] .$$
+
+  This divides $[X : Q]$, since $[X:Q] = [X:QN][QN:Q]$, and $[X:Q]$ is coprime to $p$. So $[N : Q \cap N]$ is coprime to $p$, while $Q \cap N$, a subgroup of $Q$, has order a power of $p$. Hence $|Q \cap N|$ is the largest power of $p$ dividing $|N|$, and $Q \cap N$ is a Sylow $p$-subgroup of $N$ ([[grp.sylow.sylow-subgroup]]).
+
+  *Then climb down the chain.* Let $H = H_d \trianglelefteq \cdots \trianglelefteq H_0 = G$. We show by induction on $i$ that $P \cap H_i$ is a Sylow $p$-subgroup of $H_i$. For $i = 0$ it is $P$. If $P \cap H_i$ is Sylow in $H_i$, apply the first step with $X = H_i$, $N = H_{i+1}$ and $Q = P \cap H_i$: then $Q \cap H_{i+1} = P \cap H_{i+1}$ is Sylow in $H_{i+1}$. At $i = d$ this is the claim.
+
+  (b) Let $H$ be subnormal with $|H|$ a power of $p$, and let $P$ be any Sylow $p$-subgroup of $G$. By (a), $P \cap H$ is a Sylow $p$-subgroup of $H$. But $H$ is itself a $p$-group, so its only Sylow $p$-subgroup is $H$. Hence $P \cap H = H$, that is, $H \le P$.
+
+  (c) Let $H$ be a subnormal Sylow $p$-subgroup. By (b) it lies in every Sylow $p$-subgroup $P$, and $|H| = |P|$, so $H = P$. So $H$ is the only Sylow $p$-subgroup of $G$, and therefore normal ([[grp.sylow.normal-iff-unique]]). $\blacksquare$
+
+  Part (c) is also a case of [[grp.series.subnormal-coprime-index-normal]], since a Sylow subgroup has order coprime to its index; the route here does not use that theorem. Part (b) says that a subnormal $p$-subgroup lies in the intersection of all Sylow $p$-subgroups, a normal subgroup of $G$ because the Sylow $p$-subgroups form a full set of conjugates ([[grp.sylow.conjugacy]]).
+source:
+  path: lessons/groups/series/01-subnormal-series.md
+  first: 567
+  last: 596
+solves: x.grp.series.subnormal-series.11
+techniques:
+- atom: tech.follow-a-sylow-into-subgroup-or-quotient
+  citation: '[[tech.follow-a-sylow-into-subgroup-or-quotient]], [[tech.show-normal-by-uniqueness]].'
+- atom: tech.show-normal-by-uniqueness
+  citation: '[[tech.follow-a-sylow-into-subgroup-or-quotient]], [[tech.show-normal-by-uniqueness]].'
+references:
+- grp.cosets.product-formula
+- grp.series.subnormal-coprime-index-normal
+- grp.solvable.hall-existence
+- grp.sylow.conjugacy
+- grp.sylow.containment
+- grp.sylow.frattini-argument
+- grp.sylow.normal-iff-unique
+- grp.sylow.sylow-subgroup
+- tech.follow-a-sylow-into-subgroup-or-quotient
+- tech.show-normal-by-uniqueness
+annotations:
+  technique_note:
+  - '[[tech.follow-a-sylow-into-subgroup-or-quotient]], [[tech.show-normal-by-uniqueness]].'
+  related_uses:
+  - Intersecting a Sylow subgroup with a normal subgroup is used in [[grp.sylow.frattini-argument]] and
+    [[grp.solvable.hall-existence]]; that a normal $p$-subgroup of $G$ lies in every Sylow $p$-subgroup
+    follows from [[grp.sylow.containment]] and [[grp.sylow.conjugacy]].

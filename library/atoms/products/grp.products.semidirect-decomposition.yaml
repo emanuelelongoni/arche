@@ -1,0 +1,22 @@
+id: grp.products.semidirect-decomposition
+kind: definition
+cluster: products
+status: draft
+body: |-
+  **Definition (internal semidirect product; conjugation action).** Let $N \trianglelefteq G$ and $H \le G$. The group $G$ is the *internal semidirect product of $N$ by $H$*, written $G = N \rtimes H$, if
+
+  1. $NH = G$, and
+  2. $N \cap H = \lbrace e \rbrace$.
+
+  Then $H$ is called a *complement* of $N$ in $G$. Complements are studied for their own sake in a later lesson ([[grp.products.complement]]); here the word only names $H$. The *conjugation action* of $H$ on $N$ is the map $\varphi : H \to \operatorname{Aut}(N)$ with
+
+  $$\varphi_h(n) = h\, n\, h^{-1} \qquad (h \in H,\ n \in N) .$$
+
+  Only $N$ is required to be normal; the factor written on the left is the normal one. If $H$ is normal as well, $G$ is the internal direct product of $N$ and $H$ ([[grp.products.direct-factor]]). The same symbol $\rtimes$ is used for the external product; the main theorem below shows that the two uses agree.
+source:
+  path: lessons/groups/products/08-internal-semidirect-product.md
+  first: 172
+  last: 183
+references:
+- grp.products.complement
+- grp.products.direct-factor

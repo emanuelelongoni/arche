@@ -1,0 +1,24 @@
+id: grp.foundations.meet-and-join
+kind: definition
+cluster: foundations
+status: draft
+body: |-
+  **Definition (join and meet).** Let $(P, \le)$ be a poset and $S \subseteq P$.
+
+  - A *join*, or *least upper bound*, of $S$ is an upper bound of $S$ that is $\le$ every upper bound of $S$. It is written $\bigvee S$, and for two elements $a \vee b = \bigvee \lbrace a, b \rbrace$; for finitely many, $a_1 \vee \cdots \vee a_n$.
+  - A *meet*, or *greatest lower bound*, of $S$ is a lower bound of $S$ that is $\ge$ every lower bound of $S$. It is written $\bigwedge S$, $a \wedge b$, $a_1 \wedge \cdots \wedge a_n$.
+
+  A subset has at most one join: two joins are each $\le$ the other, since each is an upper bound and each is below every upper bound, and antisymmetry makes them equal. Likewise for meets. A join need not exist, and when it exists it need not lie in $S$. Three remarks used later:
+
+  1. Every element is an upper bound of $\varnothing$, so $\bigvee \varnothing$ is the least element of $P$, if $P$ has one; dually $\bigwedge \varnothing$ is the greatest element of $P$.
+  2. If $S$ has a greatest element, that element is $\bigvee S$.
+  3. The join of $S$ for the opposite order $\le^{\mathrm{op}}$ is its meet for $\le$, and the other way round.
+
+  In a family of subsets of $X$ ordered by inclusion, a union that lies in the family is the join, and an intersection that lies in the family is the meet. The symbols $\vee$ and $\bigvee$ were used for the join of subgroups in [[grp.foundations.join-of-subgroups]]; [[grp.foundations.subgroups-form-a-complete-lattice]] shows that this is the join in the sense just defined.
+source:
+  path: lessons/groups/foundations/09-subgroup-lattice.md
+  first: 165
+  last: 178
+references:
+- grp.foundations.join-of-subgroups
+- grp.foundations.subgroups-form-a-complete-lattice

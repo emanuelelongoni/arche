@@ -1,0 +1,40 @@
+id: grp.actions.fixed-point-congruence.proof-orbit-sizes-are-powers-of-p
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof A of the fixed-point congruence: every non-trivial orbit has size a multiple of $p$.**
+
+  *Idea.* Orbit sizes divide $p^n$, so they are powers of $p$; the orbits of size more than $1$ therefore contribute multiples of $p$ to $|X|$, and only the fixed points are left over.
+
+  *Statement 1.* Let $x \in X$. By [[grp.actions.orbit-stabiliser-index]] and [[grp.actions.orbit-stabiliser-finite-count]], $|G \cdot x| = [G : G_x] = p^n / |G_x|$, which divides $p^n$. By uniqueness of factorisation into primes, the positive divisors of $p^n$ are $p^0, p^1, \dots, p^n$. So $|G \cdot x| = p^t$ with $0 \le t \le n$. If the orbit has more than one point then $t \ge 1$ and $p$ divides $p^t$.
+
+  *Statement 2.* By statement 1, $k = p$ divides every index $[G : G_x]$ that is greater than $1$. By the orbit equation ([[grp.actions.orbit-equation]]),
+
+  $$|X| - |\operatorname{Fix}_G(X)| = \sum_{x \in R'} [G : G_x] ,$$
+
+  where $R'$ is a set of representatives of the orbits with more than one point, and every term on the right is a multiple of $p$. So $|\operatorname{Fix}_G(X)| \equiv |X| \pmod p$.
+
+  $\blacksquare$
+source:
+  path: lessons/groups/actions/08-fixed-point-congruence.md
+  first: 176
+  last: 193
+cited_uses:
+- atom: grp.actions.orbit-equation
+  citation: '[[grp.actions.orbit-stabiliser]], [[grp.actions.orbit-equation]].'
+- atom: grp.actions.orbit-stabiliser
+  citation: '[[grp.actions.orbit-stabiliser]], [[grp.actions.orbit-equation]].'
+legacy_target: grp.actions.fixed-point-congruence
+references:
+- grp.actions.fixed-points-divisibility
+- grp.actions.orbit-equation
+- grp.actions.orbit-stabiliser
+- grp.actions.orbit-stabiliser-finite-count
+- grp.actions.orbit-stabiliser-index
+annotations:
+  uses_note:
+  - '[[grp.actions.orbit-stabiliser]], [[grp.actions.orbit-equation]].'
+  packaging:
+  - Direct. Statement 2 is the case $k = p$ of [[grp.actions.fixed-points-divisibility]], and the argument
+    above is the proof of that statement written out again with $p$ for $k$.

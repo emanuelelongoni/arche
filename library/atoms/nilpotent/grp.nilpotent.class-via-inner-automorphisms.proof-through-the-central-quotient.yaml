@@ -1,0 +1,45 @@
+id: grp.nilpotent.class-via-inner-automorphisms.proof-through-the-central-quotient
+kind: proof
+cluster: nilpotent
+status: draft
+body: |-
+  **Proof A of the theorem on inner automorphisms: go through $G/Z(G)$.**
+
+  *Idea.* $\mathrm{Inn}(G)$ is a copy of $G/Z(G)$, and the central-quotient criterion relates the class of $G$ to that of $G/Z(G)$ in both directions.
+
+  The map $x \mapsto c_x$ is a surjective homomorphism from $G$ to $\mathrm{Inn}(G)$ with kernel $Z(G)$, so $\mathrm{Inn}(G)$ is isomorphic to $G/Z(G)$ ([[grp.homs.inner-automorphisms]]). An isomorphism $f$ satisfies $f(\gamma_i) = \gamma_i$, so isomorphic groups have the same class. It is therefore enough to prove: $G$ has class at most $c + 1$ if and only if $G/Z(G)$ has class at most $c$.
+
+  *If.* Suppose $G/Z(G)$ has class $d \le c$. By [[grp.nilpotent.central-quotient-criterion]], part 1 with $N = Z(G)$, $G$ has class at most $d + 1 \le c + 1$.
+
+  *Only if.* Suppose $\gamma_{c+2}(G) = \lbrace e \rbrace$. Then $[\gamma_{c+1}(G), G] = \lbrace e \rbrace$, so $\gamma_{c+1}(G) \le Z(G)$, and $\gamma_{c+1}(G/Z(G)) = \gamma_{c+1}(G) Z(G)/Z(G)$ is trivial ([[grp.nilpotent.series-terms-characteristic]]). So $G/Z(G)$ has class at most $c$.
+
+  Since this holds for every $c \ge 0$, $G$ is nilpotent exactly when $\mathrm{Inn}(G)$ is. For $c = 1$: $G$ has class at most $2$ if and only if $\mathrm{Inn}(G)$, equivalently $G/Z(G)$, has class at most $1$, that is, is abelian; and $G/Z(G)$ is abelian exactly when $G' \le Z(G)$ ([[grp.solvable.derived-subgroup]]). $\blacksquare$
+source:
+  path: lessons/groups/nilpotent/02-nilpotent-groups.md
+  first: 330
+  last: 345
+cited_uses:
+- atom: grp.homs.inner-automorphisms
+  citation: '[[grp.homs.inner-automorphisms]], [[grp.nilpotent.central-quotient-criterion]], [[grp.nilpotent.series-terms-characteristic]],
+    [[grp.solvable.derived-subgroup]].'
+- atom: grp.nilpotent.central-quotient-criterion
+  citation: '[[grp.homs.inner-automorphisms]], [[grp.nilpotent.central-quotient-criterion]], [[grp.nilpotent.series-terms-characteristic]],
+    [[grp.solvable.derived-subgroup]].'
+- atom: grp.nilpotent.series-terms-characteristic
+  citation: '[[grp.homs.inner-automorphisms]], [[grp.nilpotent.central-quotient-criterion]], [[grp.nilpotent.series-terms-characteristic]],
+    [[grp.solvable.derived-subgroup]].'
+- atom: grp.solvable.derived-subgroup
+  citation: '[[grp.homs.inner-automorphisms]], [[grp.nilpotent.central-quotient-criterion]], [[grp.nilpotent.series-terms-characteristic]],
+    [[grp.solvable.derived-subgroup]].'
+legacy_target: grp.nilpotent.class-via-inner-automorphisms
+references:
+- grp.homs.inner-automorphisms
+- grp.nilpotent.central-quotient-criterion
+- grp.nilpotent.series-terms-characteristic
+- grp.solvable.derived-subgroup
+annotations:
+  uses_note:
+  - '[[grp.homs.inner-automorphisms]], [[grp.nilpotent.central-quotient-criterion]], [[grp.nilpotent.series-terms-characteristic]],
+    [[grp.solvable.derived-subgroup]].'
+  packaging:
+  - Direct; two implications.

@@ -1,0 +1,26 @@
+id: x.grp.nilpotent.class-two.08.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  **Answer.** Step (4).
+
+  $p - 1$ is even only when $p$ is odd. For $p = 2$, $p(p-1)/2 = 1$, which is not a multiple of $2$. The other steps are correct: (1) is the hypothesis of class at most $2$, (2) is identity 3 of [[grp.nilpotent.class-two-identities]], (3) is the hypothesis on $G'$, and (5) follows from (4). The claim itself fails for $p = 2$: in $D_4$, $G' = \lbrace e, r^2 \rbrace$ has exponent $2$, and $(rs)^2 = e \ne r^2 = r^2 s^2$. For odd $p$ the argument is correct and is the proof of the special case of [[grp.nilpotent.power-map-in-class-two]].
+source:
+  path: lessons/groups/nilpotent/07-class-two.md
+  first: 616
+  last: 638
+solves: x.grp.nilpotent.class-two.08
+techniques: []
+references:
+- grp.nilpotent.class-two-identities
+- grp.nilpotent.false-elements-of-order-p-form-subgroup
+- grp.nilpotent.power-map-in-class-two
+- grp.pgroups.false-p-th-power-map-homomorphism
+annotations:
+  technique_note:
+  - None from the registry. Each step is tested against its stated reason, and the one that depends on
+    the parity of $p$ is tried at $p = 2$.
+  related_uses:
+  - The prime $2$ fails in the same place in [[grp.nilpotent.false-elements-of-order-p-form-subgroup]]
+    and in [[grp.pgroups.false-p-th-power-map-homomorphism]].

@@ -1,0 +1,51 @@
+id: grp.foundations.coprime-factorisation.proof-count-the-products-then-squeeze
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof B of the coprime factorisation: count products, then compare two factorisations.**
+
+  *Idea.* The subgroups $\langle g^n \rangle$ and $\langle g^m \rangle$ have $m$ and $n$ elements and share only $e$, so the $mn$ products $xy$ with $x$ in the first and $y$ in the second are all different. There are only $mn$ powers of $g$, so every power of $g$, including $g$, is such a product. No Bézout coefficients are needed.
+
+  *Existence.* Put $A = \langle g^n \rangle$ and $B = \langle g^m \rangle$. By [[grp.foundations.order-of-power]], $|g^n| = mn / n = m$ and $|g^m| = mn / m = n$, since $n$ and $m$ are positive divisors of $mn$; so $|A| = m$ and $|B| = n$ ([[grp.foundations.order-of-cyclic-group]]). Every element of $A$ is a power of $g^n$, so its order divides $m$; every element of $B$ has order dividing $n$ ([[grp.foundations.order-of-power]]). An element of $A \cap B$ therefore has order dividing $\gcd(m, n) = 1$: $A \cap B = \lbrace e \rbrace$.
+
+  Consider the map $f : A \times B \to \langle g \rangle$, $f(x, y) = xy$; its values are powers of $g$ because $x$ and $y$ are. It is injective: if $xy = x_1 y_1$ with $x, x_1 \in A$ and $y, y_1 \in B$, then $x_1^{-1} x = y_1 y^{-1}$, an element of $A \cap B$, so it is $e$, and $x = x_1$, $y = y_1$. The set $A \times B$ has $mn$ elements and so has $\langle g \rangle$ ([[grp.foundations.order-of-cyclic-group]]), so the injective map $f$ between finite sets of the same size is surjective. Hence $g = xy$ for some $x \in A$ and $y \in B$. These commute, being powers of $g$. Let $m_0 = |x|$ and $n_0 = |y|$; $m_0$ divides $m$ and $n_0$ divides $n$, so $\gcd(m_0, n_0) = 1$, and by part 1 of [[grp.foundations.commuting-coprime-orders]] $mn = |g| = |xy| = m_0 n_0$. With $m_0 \le m$ and $n_0 \le n$ this forces $m_0 = m$ and $n_0 = n$.
+
+  *Uniqueness.* Let $g = xy$ be the factorisation just found and let $g = x'y'$ with $x'y' = y'x'$, $|x'| = m$, $|y'| = n$. First, $x'$ commutes with $g$: $x' g = x' x' y' = x' y' x' = g x'$. So $x'$ commutes with every power of $g$ (statement 1 of [[grp.foundations.commuting-powers]]), in particular with $x$ and with $y$. In the same way $y'$ commutes with $x$ and $y$. From $xy = x'y'$, multiplying by $x'^{-1}$ on the left and $y^{-1}$ on the right,
+
+  $$z := x'^{-1} x = y' y^{-1} .$$
+
+  Since $x'^{-1}$ and $x$ commute, $z^m = (x'^{\,m})^{-1} x^m = e$; since $y'$ and $y^{-1}$ commute, $z^n = y'^{\,n} (y^n)^{-1} = e$. So $|z|$ divides $m$ and $n$, hence $|z| = 1$, and $x = x'$, $y = y'$. $\blacksquare$
+
+  This proof shows that $x \in \langle g^n \rangle$ and $y \in \langle g^m \rangle$ are powers of $g$; the explicit exponents $vn$ and $um$ come from Proof A.
+source:
+  path: lessons/groups/foundations/13-coprime-orders.md
+  first: 340
+  last: 361
+cited_uses:
+- atom: grp.foundations.commuting-coprime-orders
+  citation: '[[grp.foundations.order-of-power]], [[grp.foundations.order-of-cyclic-group]], [[grp.foundations.commuting-coprime-orders]],
+    [[grp.foundations.commuting-powers]].'
+- atom: grp.foundations.commuting-powers
+  citation: '[[grp.foundations.order-of-power]], [[grp.foundations.order-of-cyclic-group]], [[grp.foundations.commuting-coprime-orders]],
+    [[grp.foundations.commuting-powers]].'
+- atom: grp.foundations.order-of-cyclic-group
+  citation: '[[grp.foundations.order-of-power]], [[grp.foundations.order-of-cyclic-group]], [[grp.foundations.commuting-coprime-orders]],
+    [[grp.foundations.commuting-powers]].'
+- atom: grp.foundations.order-of-power
+  citation: '[[grp.foundations.order-of-power]], [[grp.foundations.order-of-cyclic-group]], [[grp.foundations.commuting-coprime-orders]],
+    [[grp.foundations.commuting-powers]].'
+legacy_target: grp.foundations.coprime-factorisation
+references:
+- grp.foundations.commuting-coprime-orders
+- grp.foundations.commuting-powers
+- grp.foundations.order-of-cyclic-group
+- grp.foundations.order-of-power
+- tech.compare-sizes-to-force-equality
+- tech.squeeze-by-coprime-divisibility
+annotations:
+  uses_note:
+  - '[[grp.foundations.order-of-power]], [[grp.foundations.order-of-cyclic-group]], [[grp.foundations.commuting-coprime-orders]],
+    [[grp.foundations.commuting-powers]].'
+  packaging:
+  - Direct. Existence by [[tech.compare-sizes-to-force-equality]]; uniqueness by [[tech.squeeze-by-coprime-divisibility]].

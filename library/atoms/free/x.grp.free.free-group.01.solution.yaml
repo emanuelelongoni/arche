@@ -1,0 +1,31 @@
+id: x.grp.free.free-group.01.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  Multiply by concatenating and deleting inverse pairs at the junction until none is left.
+
+  (a) $a a b^{-1} \cdot b a^{-1} b$: the pair $b^{-1} b$ at the junction goes, then $a\, a^{-1}$ comes together and goes, leaving $a\, b$. So $uv = ab$.
+
+  (b) $b a^{-1} b \cdot a a b^{-1}$: the junction is $b$ followed by $a$, not an inverse pair, so $vu = b a^{-1} b a^2 b^{-1}$, of length $6$.
+
+  (c) Reverse the order and invert each letter: $u^{-1} = b a^{-2}$ and $v^{-1} = b^{-1} a b^{-1}$.
+
+  (d) $uvu^{-1} = (uv) u^{-1} = ab \cdot b a^{-2}$, with junction $b$ followed by $b$: so $uvu^{-1} = a b^2 a^{-2}$.
+
+  (e) $b a^{-1} b \cdot b a^{-1} b$, with junction $b$ followed by $b$: so $v^2 = b a^{-1} b^2 a^{-1} b$.
+source:
+  path: lessons/groups/free/04-free-group.md
+  first: 486
+  last: 508
+solves: x.grp.free.free-group.01
+techniques: []
+references:
+- grp.free.eg-computing-in-f2
+- grp.free.reduced-product-length
+annotations:
+  technique_note:
+  - None from the registry; each part applies the definition of the product in $F(X)$.
+  related_uses:
+  - '[[grp.free.reduced-product-length]] gives the length of each product from the cancelled block; [[grp.free.eg-computing-in-f2]]
+    does the same computations.'

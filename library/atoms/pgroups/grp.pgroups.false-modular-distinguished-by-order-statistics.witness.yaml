@@ -1,0 +1,16 @@
+id: grp.pgroups.false-modular-distinguished-by-order-statistics.witness
+kind: witness
+cluster: pgroups
+status: draft
+body: |-
+  $M_{16}$ and $C_8 \times C_2$: each has $1$ element of order $1$, $3$ of order $2$, $4$ of order $4$ and $8$ of order $8$. More generally part 4 of [[grp.pgroups.modular-group-properties]] gives a bijection between $M_{p^n}$ and $C_{p^{n-1}} \times C_p$ that preserves the order of every element.
+
+  *Where the argument fails.* The order of $x^a y^b$ is decided by its $p$-th power, and in $M_{p^n}$ that is $x^{ap}$ (raised to an odd power when $p = 2$, which does not change its order), exactly as if $x$ and $y$ commuted: the commutator $w$ enters $(x^a y^b)^p$ only through $w^{ab\,p(p-1)/2}$, which is trivial or harmless. The two groups are told apart by commutativity, or by the order of the centre, not by element orders. The same happens at order $p^3$ ([[grp.pgroups.false-order-statistics-determine-p-cubed]]).
+source:
+  path: lessons/groups/pgroups/11-cyclic-maximal-subgroup.md
+  first: 559
+  last: 567
+refutes: grp.pgroups.false-modular-distinguished-by-order-statistics
+references:
+- grp.pgroups.false-order-statistics-determine-p-cubed
+- grp.pgroups.modular-group-properties

@@ -1,0 +1,29 @@
+id: grp.free.rotations-of-a-word.proof-rotations-form-a-subgroup
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof of the lemma on periods of a word.**
+
+  *Idea.* The rotations that fix $c$ form a subgroup of $\mathbb{Z}$; its generator $d$ is the shortest period, and every way of writing $c$ as a power is read off from it.
+
+  *Statement 1.* Number the places of $c$ by $\mathbb{Z}/N$. The letter in place $i$ of $\mathrm{rot}_k(c)$ is the letter in place $i + k$ of $c$, for $i = 1, \dots, N$, places read modulo $N$. So rotating by $k$ and then by $j$ moves each letter by $j + k$ places in all: $\mathrm{rot}_j(\mathrm{rot}_k(c)) = \mathrm{rot}_{j+k}(c)$, and $\mathrm{rot}_k$ depends only on $k$ modulo $N$. Hence $P(c)$ contains $0$ and $N$, is closed under addition, and is closed under negation, since $\mathrm{rot}_k(c) = c$ gives $c = \mathrm{rot}_{-k}(\mathrm{rot}_k(c)) = \mathrm{rot}_{-k}(c)$. So $P(c)$ is a subgroup of $\mathbb{Z}$, hence $P(c) = d\mathbb{Z}$ with $d \ge 0$ ([[grp.zoo.z-subgroups]]); $d \ge 1$ and $d \mid N$ because $N \in P(c)$. From $\mathrm{rot}_d(c) = c$, the letter in place $i$ equals the letter in place $i + d$ for every $i$, so each letter equals the letter in the place among $1, \dots, d$ congruent to it modulo $d$: $c = z^{N/d}$ with $z$ the prefix of length $d$. Finally $\mathrm{rot}_j(c) = \mathrm{rot}_k(c)$ if and only if $\mathrm{rot}_{j-k}(c) = c$, that is $d \mid j - k$; so the rotations $\mathrm{rot}_0(c), \dots, \mathrm{rot}_{N-1}(c)$ take exactly $d$ different values.
+
+  *Statement 2.* Suppose $c = t^m$ as words with $m \ge 1$, and let $s = \ell(t)$, so $sm = N$. Rotating $t^m$ by $s$ moves the first copy of $t$ to the end and gives $t^m$ again, so $s \in P(c)$ and $s = di$ for some $i \ge 1$. Then $t$ is the prefix of $c = z^{N/d}$ of length $di$, which is $z^i$, and $im = N/d$. Conversely, if $t = z^i$ with $im = N/d$ then $t^m = z^{N/d} = c$. Every such $t$ has length $di \ge d$, so $z$ is the shortest. If $z = t^m$ with $m \ge 2$, then $c = t^{mN/d}$ and $t$ would be shorter than $z$; so that is impossible.
+
+  *Statement 3.* If $w = \epsilon$ take $t = w'$, $i = 0$, $j = 1$; similarly if $w' = \epsilon$. Otherwise let $c = w w'$, of length $N = \ell(w) + \ell(w')$. Then $\mathrm{rot}_{\ell(w)}(c) = w' w = w w' = c$, so $\ell(w) \in P(c) = d\mathbb{Z}$, and $\ell(w') = N - \ell(w)$ is a multiple of $d$ too. With $z$ as in statement 1, $w$ is the prefix of $z^{N/d}$ of length $\ell(w)$, which is $z^{\ell(w)/d}$, and $w'$ is the suffix of length $\ell(w')$, which is $z^{\ell(w')/d}$. Take $t = z$. $\blacksquare$
+source:
+  path: lessons/groups/free/05-cyclic-reduction.md
+  first: 226
+  last: 239
+cited_uses:
+- atom: grp.zoo.z-subgroups
+  citation: '[[grp.zoo.z-subgroups]].'
+legacy_target: grp.free.rotations-of-a-word
+references:
+- grp.zoo.z-subgroups
+annotations:
+  uses_note:
+  - '[[grp.zoo.z-subgroups]].'
+  packaging:
+  - Direct.

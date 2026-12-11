@@ -1,0 +1,41 @@
+id: x.grp.permutations.conjugacy.18.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  *One cycle.* Let $c = (a_0\,a_1\,\dots\,a_{k-1})$ be a $k$-cycle, indices modulo $k$, so $c(a_i) = a_{i+1}$. Think of $a_i$ as the residue $i$ modulo $k$: then $c$ is $x \mapsto x + 1$. Define permutations of the support by $s_c(a_i) = a_{-i}$ and $t_c(a_i) = a_{1-i}$, the maps $x \mapsto -x$ and $x \mapsto 1 - x$, and let both fix every other point. Each is its own inverse, since $-(-i) = i$ and $1 - (1 - i) = i$. And
+
+  $$t_c(s_c(a_i)) = t_c(a_{-i}) = a_{1+i} = c(a_i),$$
+
+  so $c = t_c s_c$. (Geometrically, $c$ is the rotation of a regular $k$-gon with corners $a_0, \dots, a_{k-1}$ by one step, and $s_c$, $t_c$ are two reflections of the $k$-gon whose product is that rotation.) For $k = 1$ all three maps are the identity.
+
+  *Any permutation.* Write $\sigma = c_1 \cdots c_r$ as a product of disjoint cycles, fixed points included as cycles of length $1$. Let $s = s_{c_1} \cdots s_{c_r}$ and $t = t_{c_1} \cdots t_{c_r}$. The factors of $s$ have disjoint supports, so they commute ([[grp.permutations.disjoint-permutations-commute]]) and $s^2 = s_{c_1}^2 \cdots s_{c_r}^2 = e$; likewise $t^2 = e$. On the support of $c_j$, $s$ acts as $s_{c_j}$ and $t$ as $t_{c_j}$, so $ts$ acts as $t_{c_j} s_{c_j} = c_j$, which is how $\sigma$ acts there. The supports cover every point, so $ts = \sigma$.
+
+  *Conjugate to the inverse.* Since $s = s^{-1}$ and $t = t^{-1}$,
+
+  $$s \sigma s^{-1} = s (ts) s = st = s^{-1} t^{-1} = (ts)^{-1} = \sigma^{-1}.$$
+
+  So $s$ conjugates $\sigma$ to $\sigma^{-1}$, which recovers the case $k = -1$ of [[grp.permutations.conjugate-to-coprime-powers]] with an explicit conjugator of order at most $2$. The conjugator $s$ reverses each cycle about one of its points, $a_i \mapsto a_{-i}$. It is a reversal of the same kind as the conjugator described after the proof of that theorem, but a different reflection of each cycle: for $(1\,2\,3\,4)$ that conjugator is $(1\,4)(2\,3)$ and $s$ is $(2\,4)$, and for a $2$-cycle that conjugator swaps the two points while $s$ fixes them.
+source:
+  path: lessons/groups/permutations/03-conjugacy.md
+  first: 925
+  last: 950
+solves: x.grp.permutations.conjugacy.18
+techniques:
+- atom: tech.realise-inside-a-concrete-group
+  citation: '[[tech.realise-inside-a-concrete-group]].'
+references:
+- grp.permutations.conjugate-to-coprime-powers
+- grp.permutations.disjoint-permutations-commute
+- grp.permutations.power-of-a-cycle
+- grp.zoo.dn
+- tech.realise-inside-a-concrete-group
+annotations:
+  technique_note:
+  - '[[tech.realise-inside-a-concrete-group]].'
+  related_uses:
+  - The same factorisation of a rotation into two reflections is the structure of the dihedral group [[grp.zoo.dn]];
+    writing a cycle as addition modulo $k$ is how [[grp.permutations.power-of-a-cycle]] is proved. A group
+    in which every element is a product of two elements of order at most $2$ (equivalently, every element
+    is carried to its inverse by conjugation by an element of order at most $2$) is called strongly real;
+    the symmetric groups are examples, and so are the dihedral groups.

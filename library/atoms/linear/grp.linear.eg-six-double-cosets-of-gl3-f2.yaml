@@ -1,0 +1,26 @@
+id: grp.linear.eg-six-double-cosets-of-gl3-f2
+kind: example
+cluster: linear
+status: draft
+body: |-
+  **Example (the six cells of $GL_3(\mathbb{F}_2)$).** Here $|G| = 168$ and $B = U$ has order $8$, since the only non-zero element of $\mathbb{F}_2$ is $1$. There are $3! = 6$ cells, of sizes $8 \cdot 2^{\ell(w)}$. Write $w$ as the list $w(1)w(2)w(3)$, and $\mu$ for the minor $g_{21}g_{32} - g_{31}g_{22}$ of $g$ in rows $2, 3$ and columns $1, 2$. By statement 2 of [[grp.linear.bruhat]], $w(1)$ is the row of the lowest non-zero entry of column $1$, and $w(2)$ is then decided by the ranks of the two corner blocks with two columns.
+
+  | $w$ | $\ell(w)$ | size of $C(w)$ | the matrices $g$ of $C(w)$ | the flag $g \cdot \mathcal{V} = (p, L)$ |
+  |---|---|---|---|---|
+  | $123$ | $0$ | $8$ | $g_{21} = g_{31} = g_{32} = 0$ | $p = p_0$, $L = L_0$ |
+  | $213$ | $1$ | $16$ | $g_{31} = g_{32} = 0$, $g_{21} \ne 0$ | $p \ne p_0$, $L = L_0$ |
+  | $132$ | $1$ | $16$ | $g_{21} = g_{31} = 0$, $g_{32} \ne 0$ | $p = p_0$, $L \ne L_0$ |
+  | $231$ | $2$ | $32$ | $g_{31} = 0$, $g_{21} \ne 0$, $g_{32} \ne 0$ | $p \ne p_0$ on $L_0$, and $L \ne L_0$ |
+  | $312$ | $2$ | $32$ | $g_{31} \ne 0$, $\mu = 0$ | $p$ not on $L_0$, and $L$ passes through $p_0$ |
+  | $321$ | $3$ | $64$ | $g_{31} \ne 0$, $\mu \ne 0$ | $p$ not on $L_0$, and $L$ does not pass through $p_0$ |
+
+  The sizes add up: $8 + 16 + 16 + 32 + 32 + 64 = 168$. In the last column $p_0 = \langle e_1 \rangle$ and $L_0 = V_2$ are the point and the line of the standard flag in the Fano plane ([[grp.linear.fano-plane]]), and the entries are read from $\dim(V_i \cap gV_j)$ as in statement 3 of the theorem. Dividing the sizes by $|B| = 8$ gives the number of flags in each position relative to $(p_0, L_0)$: $1, 2, 2, 4, 4, 8$, in all $21 = 7 \cdot 3$ flags. For instance in the row $231$ there are two points $p \ne p_0$ on $L_0$ and, through each, two lines other than $L_0$.
+
+  The same table describes the cells of $GL_3(F)$ for every field $F$; only the sizes are special to $\mathbb{F}_2$.
+source:
+  path: lessons/groups/linear/08-borel-and-bruhat.md
+  first: 643
+  last: 658
+references:
+- grp.linear.bruhat
+- grp.linear.fano-plane

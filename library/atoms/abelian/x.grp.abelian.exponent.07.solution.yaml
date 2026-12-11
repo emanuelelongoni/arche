@@ -1,0 +1,34 @@
+id: x.grp.abelian.exponent.07.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** Step (5).
+
+  From $a^k b^k = e$ one gets only $a^k = b^{-k}$. That is an element of both $\langle a \rangle$ and $\langle b \rangle$, and it need not be $e$. Witness: in $C_4 = \langle g \rangle$ with $a = g$ and $b = g^{-1}$, the product $ab = e$ has order $k = 1$, and $a^1 = g \ne e$. Every other step is right: (1) uses commutativity, (2) and (6) use [[grp.foundations.order-of-element]], (3) uses it again, and (7) uses that two positive integers dividing each other are equal.
+
+  Step (5) is valid when $\langle a \rangle \cap \langle b \rangle = \lbrace e \rbrace$: then $a^k = b^{-k}$ lies in the intersection and is $e$, and the argument proves $|ab| = \operatorname{lcm}(m, n)$. That happens in particular when $\gcd(m, n) = 1$, since the intersection is a subgroup of both cyclic groups, whose order divides both $m$ and $n$.
+source:
+  path: lessons/groups/abelian/01-exponent.md
+  first: 441
+  last: 467
+solves: x.grp.abelian.exponent.07
+techniques:
+- atom: tech.compute-order-as-lcm
+  citation: '[[tech.compute-order-as-lcm]]: the repaired argument is that move, with its hypothesis that
+    the cyclic subgroups meet only in $e$.'
+references:
+- grp.abelian.element-of-lcm-order
+- grp.abelian.false-order-of-product-is-lcm
+- grp.foundations.commuting-coprime-orders
+- grp.foundations.order-of-element
+- tech.compute-order-as-lcm
+annotations:
+  technique_note:
+  - '[[tech.compute-order-as-lcm]]: the repaired argument is that move, with its hypothesis that the cyclic
+    subgroups meet only in $e$.'
+  related_uses:
+  - The false statement [[grp.abelian.false-order-of-product-is-lcm]]; the lemma [[grp.abelian.element-of-lcm-order]],
+    which avoids the problem by cutting $a$ and $b$ down to powers of coprime orders before multiplying;
+    and [[grp.foundations.commuting-coprime-orders]], which is this argument with the hypothesis that
+    does make step (5) valid.

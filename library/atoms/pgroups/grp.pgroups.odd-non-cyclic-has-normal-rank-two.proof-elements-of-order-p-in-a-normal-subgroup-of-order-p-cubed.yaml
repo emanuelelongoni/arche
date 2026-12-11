@@ -1,0 +1,97 @@
+id: grp.pgroups.odd-non-cyclic-has-normal-rank-two.proof-elements-of-order-p-in-a-normal-subgroup-of-order-p-cubed
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof of the theorem for odd $p$: the elements with $g^p = e$ in a normal subgroup of order $p^3$.**
+
+  *Idea.* Divide by a central subgroup of order $p$ and use induction: a normal $C_p \times C_p$ of the quotient pulls back to a normal subgroup $E$ of order $p^3$. In a group of order $p^3$, for odd $p$, the elements with $g^p = e$ form a subgroup of order at least $p^2$, and no choice was made in defining it, so it is normal in $G$. A normal subgroup of $G$ of order $p^2$ inside it is the subgroup wanted.
+
+  Let $p$ be odd and let $G$ be a non-cyclic group of order $p^n$. Groups of order $1$ and $p$ are cyclic, so $n \ge 2$. We use strong induction on $n$: assume the theorem for non-cyclic groups of order $p^k$ with $k < n$.
+
+  The centre of $G$ is not trivial ([[grp.pgroups.centre-nontrivial]]); let $w \in Z(G)$ have order $p$ ([[grp.actions.cauchy]]) and put $Z_0 = \langle w \rangle$, a normal subgroup of order $p$.
+
+  *Case 1: $G/Z_0$ is cyclic.* Let $g Z_0$ generate it. Then every element of $G$ is $g^i w^j$, and $g$ and $w$ commute, so $G$ is abelian. As $G$ is abelian and not cyclic, it has two different subgroups $P_1, P_2$ of order $p$ ([[grp.pgroups.abelian-unique-subgroup-of-order-p]], and $G$ has at least one by Cauchy's theorem). They meet only in $e$, and $N = P_1 P_2$ is a subgroup of the abelian group $G$, of order $p^2$ ([[grp.cosets.product-formula]]). Every element of $N$ has $p$-th power $e$, so $N$ is not cyclic, and $N \cong C_p \times C_p$ ([[grp.pgroups.order-p-squared-classification]]). It is normal because $G$ is abelian.
+
+  *Case 2: $G/Z_0$ is not cyclic.* It has order $p^{n-1}$, so by the induction hypothesis it has a normal subgroup $\bar E \cong C_p \times C_p$. Let $E$ be the preimage of $\bar E$ in $G$: a normal subgroup of $G$ containing $Z_0$, of order $p^3$, with $E/Z_0 \cong C_p \times C_p$ ([[grp.homs.correspondence]]). Consider
+
+  $$K = K(E) = \lbrace g \in E : g^p = e \rbrace .$$
+
+  *$K$ is a subgroup of $E$ of order $p^2$ or $p^3$.* If $E$ is abelian, $K$ is the kernel of the homomorphism $g \mapsto g^p$, so it is a subgroup. The group $E$ is not cyclic, because its quotient $E/Z_0$ is not; so $E$ has at least two subgroups of order $p$ ([[grp.pgroups.abelian-unique-subgroup-of-order-p]]), both inside $K$, and $\lvert K \rvert \ge 2p - 1 > p$. As $\lvert K \rvert$ is a power of $p$, it is $p^2$ or $p^3$. If $E$ is not abelian, it is a non-abelian group of order $p^3$ with $p$ odd, and $K$ is a subgroup of order $p^2$ or $p^3$ by [[grp.pgroups.omega-of-order-p-cubed]]. **This is the one place where $p$ must be odd.**
+
+  *$K$ is normal in $G$.* An automorphism $f$ of $E$ sends an element with $g^p = e$ to an element with $f(g)^p = f(g^p) = e$, so $f(K) \subseteq K$: $K$ is characteristic in $E$. As $E$ is normal in $G$, $K$ is normal in $G$ ([[grp.homs.characteristic-in-normal]]).
+
+  *A normal subgroup of order $p^2$ inside $K$.* By part 1 of [[grp.pgroups.normal-subgroups-around-a-normal-subgroup]], applied to the normal subgroup $K$ of order $p^2$ or $p^3$, there is a normal subgroup $N$ of $G$ of order $p^2$ with $N \subseteq K$. Every element of $N$ has $p$-th power $e$, so $N$ has no element of order $p^2$ and is not cyclic. Hence $N \cong C_p \times C_p$ ([[grp.pgroups.order-p-squared-classification]]). $\blacksquare$
+source:
+  path: lessons/groups/pgroups/12-unique-subgroup-of-order-p.md
+  first: 360
+  last: 383
+cited_uses:
+- atom: grp.actions.cauchy
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.actions.cauchy]], [[grp.pgroups.abelian-unique-subgroup-of-order-p]],
+    [[grp.pgroups.omega-of-order-p-cubed]], [[grp.pgroups.normal-subgroups-around-a-normal-subgroup]],
+    [[grp.pgroups.order-p-squared-classification]], [[grp.homs.correspondence]], [[grp.homs.characteristic-in-normal]],
+    [[grp.cosets.product-formula]].'
+- atom: grp.cosets.product-formula
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.actions.cauchy]], [[grp.pgroups.abelian-unique-subgroup-of-order-p]],
+    [[grp.pgroups.omega-of-order-p-cubed]], [[grp.pgroups.normal-subgroups-around-a-normal-subgroup]],
+    [[grp.pgroups.order-p-squared-classification]], [[grp.homs.correspondence]], [[grp.homs.characteristic-in-normal]],
+    [[grp.cosets.product-formula]].'
+- atom: grp.homs.characteristic-in-normal
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.actions.cauchy]], [[grp.pgroups.abelian-unique-subgroup-of-order-p]],
+    [[grp.pgroups.omega-of-order-p-cubed]], [[grp.pgroups.normal-subgroups-around-a-normal-subgroup]],
+    [[grp.pgroups.order-p-squared-classification]], [[grp.homs.correspondence]], [[grp.homs.characteristic-in-normal]],
+    [[grp.cosets.product-formula]].'
+- atom: grp.homs.correspondence
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.actions.cauchy]], [[grp.pgroups.abelian-unique-subgroup-of-order-p]],
+    [[grp.pgroups.omega-of-order-p-cubed]], [[grp.pgroups.normal-subgroups-around-a-normal-subgroup]],
+    [[grp.pgroups.order-p-squared-classification]], [[grp.homs.correspondence]], [[grp.homs.characteristic-in-normal]],
+    [[grp.cosets.product-formula]].'
+- atom: grp.pgroups.abelian-unique-subgroup-of-order-p
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.actions.cauchy]], [[grp.pgroups.abelian-unique-subgroup-of-order-p]],
+    [[grp.pgroups.omega-of-order-p-cubed]], [[grp.pgroups.normal-subgroups-around-a-normal-subgroup]],
+    [[grp.pgroups.order-p-squared-classification]], [[grp.homs.correspondence]], [[grp.homs.characteristic-in-normal]],
+    [[grp.cosets.product-formula]].'
+- atom: grp.pgroups.centre-nontrivial
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.actions.cauchy]], [[grp.pgroups.abelian-unique-subgroup-of-order-p]],
+    [[grp.pgroups.omega-of-order-p-cubed]], [[grp.pgroups.normal-subgroups-around-a-normal-subgroup]],
+    [[grp.pgroups.order-p-squared-classification]], [[grp.homs.correspondence]], [[grp.homs.characteristic-in-normal]],
+    [[grp.cosets.product-formula]].'
+- atom: grp.pgroups.normal-subgroups-around-a-normal-subgroup
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.actions.cauchy]], [[grp.pgroups.abelian-unique-subgroup-of-order-p]],
+    [[grp.pgroups.omega-of-order-p-cubed]], [[grp.pgroups.normal-subgroups-around-a-normal-subgroup]],
+    [[grp.pgroups.order-p-squared-classification]], [[grp.homs.correspondence]], [[grp.homs.characteristic-in-normal]],
+    [[grp.cosets.product-formula]].'
+- atom: grp.pgroups.omega-of-order-p-cubed
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.actions.cauchy]], [[grp.pgroups.abelian-unique-subgroup-of-order-p]],
+    [[grp.pgroups.omega-of-order-p-cubed]], [[grp.pgroups.normal-subgroups-around-a-normal-subgroup]],
+    [[grp.pgroups.order-p-squared-classification]], [[grp.homs.correspondence]], [[grp.homs.characteristic-in-normal]],
+    [[grp.cosets.product-formula]].'
+- atom: grp.pgroups.order-p-squared-classification
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.actions.cauchy]], [[grp.pgroups.abelian-unique-subgroup-of-order-p]],
+    [[grp.pgroups.omega-of-order-p-cubed]], [[grp.pgroups.normal-subgroups-around-a-normal-subgroup]],
+    [[grp.pgroups.order-p-squared-classification]], [[grp.homs.correspondence]], [[grp.homs.characteristic-in-normal]],
+    [[grp.cosets.product-formula]].'
+legacy_target: grp.pgroups.odd-non-cyclic-has-normal-rank-two
+references:
+- grp.actions.cauchy
+- grp.cosets.product-formula
+- grp.homs.characteristic-in-normal
+- grp.homs.correspondence
+- grp.pgroups.abelian-unique-subgroup-of-order-p
+- grp.pgroups.centre-nontrivial
+- grp.pgroups.normal-subgroups-around-a-normal-subgroup
+- grp.pgroups.omega-of-order-p-cubed
+- grp.pgroups.order-p-squared-classification
+- tech.induct-through-the-centre
+- tech.lift-from-a-quotient
+- tech.pass-through-a-characteristic-subgroup
+annotations:
+  uses_note:
+  - '[[grp.pgroups.centre-nontrivial]], [[grp.actions.cauchy]], [[grp.pgroups.abelian-unique-subgroup-of-order-p]],
+    [[grp.pgroups.omega-of-order-p-cubed]], [[grp.pgroups.normal-subgroups-around-a-normal-subgroup]],
+    [[grp.pgroups.order-p-squared-classification]], [[grp.homs.correspondence]], [[grp.homs.characteristic-in-normal]],
+    [[grp.cosets.product-formula]].'
+  packaging:
+  - Strong induction on the order, through a central quotient ([[tech.induct-through-the-centre]], [[tech.lift-from-a-quotient]]);
+    the step from $E$ to $K$ is [[tech.pass-through-a-characteristic-subgroup]].

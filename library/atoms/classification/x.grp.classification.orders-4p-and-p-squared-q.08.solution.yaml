@@ -1,0 +1,43 @@
+id: x.grp.classification.orders-4p-and-p-squared-q.08.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  By the proof of [[grp.classification.order-4p-distinct]], $Z = \lbrace e, z \rbrace$ with $z = x^p$, and $z$ is the only involution of $\mathrm{Dic}_p$. The centre is a normal subgroup. Let $\bar g$ denote the image of $g$ in $\bar G = \mathrm{Dic}_p / Z$, a group of order $4p / 2 = 2p$ ([[grp.cosets.quotient-group]]). Then:
+
+  - $\bar x$ has order $p$: $\bar x^k = \bar e$ exactly when $x^k \in Z = \lbrace e, x^p \rbrace$, that is when $p \mid k$.
+  - $\bar y$ has order $2$: $\bar y^2$ is the image of $y^2 = z$, which is $\bar e$, and $\bar y \ne \bar e$ because $y \notin Z$.
+  - $\bar y \bar x \bar y^{-1} = \overline{y x y^{-1}} = \overline{x^{-1}} = \bar x^{-1}$.
+
+  So $\bar G$ has order $2p$, an element of order $p \ge 3$ and an involution that inverts it, and $\bar G \cong D_p$ by [[grp.classification.dihedral-from-inverting-involution]].
+
+  For the second claim: in $D_p$ the $p$ reflections $r^k s$ are involutions, and $p \ge 3$. A subgroup of $\mathrm{Dic}_p$ isomorphic to $D_p$ would contain $p \ge 3$ involutions of $\mathrm{Dic}_p$, which has only one. So there is none. The quotient map does not split: the involution $\bar y$ of the quotient has no involution of $\mathrm{Dic}_p$ above it, since $y$ and $yz = x^p y$ both have order $4$.
+source:
+  path: lessons/groups/classification/08-orders-4p-and-p-squared-q.md
+  first: 719
+  last: 740
+solves: x.grp.classification.orders-4p-and-p-squared-q.08
+techniques:
+- atom: tech.recognise-a-dihedral-group
+  citation: '[[tech.work-in-a-quotient]], [[tech.recognise-a-dihedral-group]]. The second claim compares
+    numbers of involutions, a step too short to tag.'
+- atom: tech.work-in-a-quotient
+  citation: '[[tech.work-in-a-quotient]], [[tech.recognise-a-dihedral-group]]. The second claim compares
+    numbers of involutions, a step too short to tag.'
+references:
+- grp.classification.dihedral-from-inverting-involution
+- grp.classification.order-2p
+- grp.classification.order-4p
+- grp.classification.order-4p-distinct
+- grp.classification.order-8
+- grp.cosets.quotient-group
+- tech.recognise-a-dihedral-group
+- tech.work-in-a-quotient
+annotations:
+  technique_note:
+  - '[[tech.work-in-a-quotient]], [[tech.recognise-a-dihedral-group]]. The second claim compares numbers
+    of involutions, a step too short to tag.'
+  related_uses:
+  - The same quotient for $p = 2$ is $Q_8 / \lbrace \pm 1 \rbrace \cong V_4$ in [[grp.classification.order-8]],
+    where $Q_8$ likewise contains no copy of $V_4$; recognising a dihedral group from an inverted element
+    is [[grp.classification.order-2p]] and Proof B of [[grp.classification.order-4p]].

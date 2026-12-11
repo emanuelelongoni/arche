@@ -1,0 +1,37 @@
+id: grp.foundations.pair-powers-repeat
+kind: comparison
+cluster: foundations
+status: draft
+body: |-
+  **Two lists of powers.**
+
+  *Case 1: powers of $3$ among the non-zero residues modulo $7$.* The six residues $1, 2, 3, 4, 5, 6$ form a group under multiplication modulo $7$ ([[grp.zoo.units-mod-n]]). Multiply by $3$ again and again, reducing modulo $7$ each time:
+
+  $$3^1 = 3,\quad 3^2 = 9 \equiv 2,\quad 3^3 \equiv 6,\quad 3^4 \equiv 18 \equiv 4,\quad 3^5 \equiv 12 \equiv 5,\quad 3^6 \equiv 15 \equiv 1,\quad 3^7 \equiv 3,\quad 3^8 \equiv 2, \ \dots$$
+
+  Once $3^6 \equiv 1$ appears, the list starts again: $3^{6 + j} = 3^6 \cdot 3^j \equiv 3^j$. Going backwards, $3^{-1} \equiv 5$, because $3 \cdot 5 = 15 \equiv 1$, and $5 = 3^5$.
+
+  *Case 2: powers of the quarter turn.* In the group $GL_2(\mathbb{R})$ of invertible real $2 \times 2$ matrices under matrix multiplication, let
+
+  $$A = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix},$$
+
+  the rotation of the plane by a quarter turn anticlockwise. Then
+
+  $$A^2 = \begin{pmatrix} -1 & 0 \\ 0 & -1 \end{pmatrix},\quad A^3 = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix},\quad A^4 = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} = I,\quad A^5 = A, \ \dots$$
+
+  and $A^{-1} = A^3$, the quarter turn clockwise.
+
+  **Prompt.** In each case, for which exponents $k$ is the $k$-th power the identity? How many different elements appear in the whole list of powers, negative powers included? How does the $k$-th power depend on $k$?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  In Case 1 the identity $1$ appears exactly at the exponents $0, \pm 6, \pm 12, \dots$, the multiples of $6$; in Case 2 the identity $I$ appears exactly at the multiples of $4$. In each case the first positive exponent at which the identity appears, $6$ or $4$, is also the number of different powers, and the $k$-th power depends only on the remainder of $k$ on division by that number. So one number controls the whole list: where the identity occurs, how long the list is before it repeats, and which exponents give the same element. That number is the order of the element, and the Statements below prove that it always behaves this way.
+
+  </details>
+source:
+  path: lessons/groups/foundations/04-order-of-element.md
+  first: 62
+  last: 89
+references:
+- grp.zoo.units-mod-n

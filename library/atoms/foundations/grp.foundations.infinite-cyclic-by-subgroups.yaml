@@ -1,0 +1,20 @@
+id: grp.foundations.infinite-cyclic-by-subgroups
+kind: statement
+cluster: foundations
+status: draft
+body: |-
+  **Theorem (infinite groups isomorphic to each of their subgroups).** Let $G$ be an infinite group. Then $G$ is cyclic if and only if $G$ is isomorphic to each of its subgroups other than $\lbrace e \rbrace$.
+
+  *Hypotheses.* The trivial subgroup has to be left out, since it is not infinite. For a finite group $G$ the statement is false in one direction: if a finite group is isomorphic to each of its non-trivial subgroups, those subgroups all have $|G|$ elements, so $G$ has no subgroup other than $\lbrace e \rbrace$ and $G$, and $G$ is trivial or cyclic of prime order ([[grp.foundations.no-proper-subgroups]]); but $\mathbb{Z}/4$ is cyclic and is not isomorphic to its subgroup $\lbrace 0, 2 \rbrace$. The theorem asks for an isomorphism with every non-trivial subgroup. Being isomorphic to some proper subgroup is weaker: $\mathbb{Z}$ is isomorphic to $2\mathbb{Z}$ ([[grp.foundations.false-not-isomorphic-to-proper-subgroup]]), and so is a group that is not cyclic to one of its proper subgroups (Exercise 17).
+source:
+  path: lessons/groups/foundations/15-mixed-sheet.md
+  first: 167
+  last: 171
+references:
+- grp.foundations.false-not-isomorphic-to-proper-subgroup
+- grp.foundations.no-proper-subgroups
+relations:
+- relation: uses
+  target: grp.foundations.subgroups-of-infinite-cyclic
+  reason: That every non-trivial subgroup of an infinite cyclic group is infinite cyclic is part 1 of
+    that theorem.

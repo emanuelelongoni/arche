@@ -1,0 +1,34 @@
+id: grp.permutations.cayley.proof-right-translation-by-inverses
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  **Proof B of Cayley's theorem: right translation by inverses.**
+
+  *Idea.* Do the same on the other side, with $\rho(g)(x) = xg^{-1}$; the inverse makes the order of products come out right.
+
+  *$\rho(g)$ is a permutation.* $\rho(g)\rho(g^{-1})(x) = (xg)g^{-1} = x$ and $\rho(g^{-1})\rho(g)(x) = (xg^{-1})g = x$.
+
+  *$\rho$ is a homomorphism.* $\rho(gh)(x) = x(gh)^{-1} = x h^{-1} g^{-1} = \rho(g)(x h^{-1}) = \rho(g)(\rho(h)(x))$, using $(gh)^{-1} = h^{-1}g^{-1}$ and associativity. So $\rho(gh) = \rho(g)\rho(h)$.
+
+  *$\rho$ is injective.* $\rho(g)(e) = g^{-1}$, so $\rho(g) = \rho(h)$ gives $g^{-1} = h^{-1}$ and $g = h$.
+
+  So $G \cong \rho(G) \le \mathrm{Sym}(G)$, and the step to $S_n$ is as in Proof A. To recover the stated left representation, put $\iota(x)=x^{-1}$. Then $\iota\rho(g)\iota^{-1}(x)=(x^{-1}g^{-1})^{-1}=gx$, so $\lambda$ too is an injective homomorphism.
+source:
+  path: lessons/groups/permutations/07-cayley.md
+  first: 217
+  last: 235
+cited_uses:
+- atom: grp.foundations.group
+  citation: '[[grp.foundations.group]], [[grp.homs.homomorphism]].'
+- atom: grp.homs.homomorphism
+  citation: '[[grp.foundations.group]], [[grp.homs.homomorphism]].'
+legacy_target: grp.permutations.cayley
+references:
+- grp.foundations.group
+- grp.homs.homomorphism
+annotations:
+  uses_note:
+  - '[[grp.foundations.group]], [[grp.homs.homomorphism]].'
+  packaging:
+  - Direct.

@@ -1,0 +1,22 @@
+id: grp.classification.eg-models-of-order-4p
+kind: example
+cluster: classification
+status: draft
+body: |-
+  **Example (the groups of order $4p$ as twists).** Let $p$ be an odd prime. Each group of the list has an element $a$ of order $p$ generating a normal subgroup, and its Sylow $2$-subgroup acts on $\langle a \rangle$ by conjugation. The five ways it does so:
+
+  - $C_{4p} = \langle g \rangle$: $a = g^4$ and $b = g^p$, of orders $p$ and $4$, commute; twist $1$.
+  - $\mathrm{Dic}_p$: $a = x^2$ and $b = y$, of orders $p$ and $4$, with $y x^2 y^{-1} = x^{-2}$; twist $-1$. The square $b^2 = x^p$ commutes with $a$.
+  - $F_{4p}$, for $p \equiv 1 \pmod 4$: $a$ and $b$ as in [[grp.classification.f4p]]; twist $i$, of order $4$, so no power of $b$ but $e$ commutes with $a$.
+  - $C_{2p} \times C_2 \cong C_p \times V_4$: $a$ generates the factor $C_p$, and every element of the Sylow $2$-subgroup $V_4$ commutes with it.
+  - $D_{2p}$: $a = r^2$ has order $p$; $k = r^p$ is central and $s$ inverts $a$, so the Sylow $2$-subgroup $V_4 = \lbrace e, k, s, ks \rbrace$ acts with $k$ fixing $a$ and $s$, $ks$ inverting it.
+
+  The first three are the pairs exhibited in the proof of [[grp.classification.order-4p-by-twist]], which is what makes the twist of an element of order $4$ name the group. The last two show the two ways a Sylow $2$-subgroup $V_4$ can act: with every element fixing $a$, or with a kernel of order $2$; Step 4 of Proof A of [[grp.classification.order-4p]] shows that there are no others up to equivalence. In the first three the centraliser of $\langle a \rangle$ has index $1$, $2$ and $4$ in turn, which is how Proof B of [[grp.classification.order-4p]] sorts the groups; in the last two it has index $1$ and $2$.
+source:
+  path: lessons/groups/classification/08-orders-4p-and-p-squared-q.md
+  first: 439
+  last: 449
+references:
+- grp.classification.f4p
+- grp.classification.order-4p
+- grp.classification.order-4p-by-twist

@@ -1,0 +1,35 @@
+id: x.grp.sylow.order-60-and-168.10.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  Let $H \le G$ with $|H| = 12$. By [[grp.sylow.order-60-sylow-numbers]], $n_3(G) = 10$ and $n_2(G) = 5$, so a Sylow $3$-subgroup $T$ of $G$ has $|N_G(T)| = 6$ and a Sylow $2$-subgroup $S$ has $|N_G(S)| = 12$.
+
+  The Sylow $3$-subgroups of $H$ have order $3$. If $H$ had only one, $T$, it would be normal in $H$ ([[grp.sylow.normal-iff-unique]]), so $H \le N_G(T)$, which has only $6$ elements. So $n_3(H) \ne 1$, and by part 2 of [[grp.sylow.order-12]], $H \cong A_4$; by part 1 of the same theorem, $n_2(H) = 1$. So $H$ has a normal subgroup $S$ of order $4$, which is a Sylow $2$-subgroup of $G$. Then $H \le N_G(S)$, and both have order $12$, so $H = N_G(S)$.
+
+  Conversely $N_G(S)$ has order $12$ for each of the five Sylow $2$-subgroups $S$. Different $S$ give different normalisers: $S$ is a normal Sylow $2$-subgroup of $N_G(S)$, so it is the only subgroup of order $4$ in $N_G(S)$, and $S$ can be recovered from $N_G(S)$. So there are exactly five subgroups of order $12$. The Sylow $2$-subgroups are conjugate, and $g N_G(S) g^{-1} = N_G(gSg^{-1})$, so the five subgroups of order $12$ are conjugate.
+source:
+  path: lessons/groups/sylow/10-order-60-and-168.md
+  first: 614
+  last: 631
+solves: x.grp.sylow.order-60-and-168.10
+techniques:
+- atom: tech.follow-a-sylow-into-subgroup-or-quotient
+  citation: '[[tech.show-normal-by-uniqueness]], [[tech.follow-a-sylow-into-subgroup-or-quotient]].'
+- atom: tech.show-normal-by-uniqueness
+  citation: '[[tech.show-normal-by-uniqueness]], [[tech.follow-a-sylow-into-subgroup-or-quotient]].'
+references:
+- grp.sylow.normal-iff-unique
+- grp.sylow.order-12
+- grp.sylow.order-12.proof-act-on-four-sylows
+- grp.sylow.order-60-several-sylow-5.proof-orders-of-a-normal-subgroup
+- grp.sylow.order-60-sylow-numbers
+- tech.follow-a-sylow-into-subgroup-or-quotient
+- tech.show-normal-by-uniqueness
+annotations:
+  technique_note:
+  - '[[tech.show-normal-by-uniqueness]], [[tech.follow-a-sylow-into-subgroup-or-quotient]].'
+  related_uses:
+  - In $A_5$ these are the five stabilisers of points of Case 1 of the opening pair; the same uniqueness
+    move gives Step 2 of [[grp.sylow.order-60-several-sylow-5.proof-orders-of-a-normal-subgroup]]; the
+    theorem on order $12$ is proved in [[grp.sylow.order-12.proof-act-on-four-sylows]].

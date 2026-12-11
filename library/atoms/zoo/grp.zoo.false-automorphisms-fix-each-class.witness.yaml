@@ -1,0 +1,15 @@
+id: grp.zoo.false-automorphisms-fix-each-class.witness
+kind: witness
+cluster: zoo
+status: draft
+body: |-
+  Conjugation by $(1\,2)$ is an automorphism of $A_5$ ([[grp.zoo.a5-automorphisms]]). It carries $x = (1\,2\,3\,4\,5)$ to $(2\,1\,3\,4\,5) = (1\,3\,4\,5\,2)$, which lies in the class of $x^2$, not in the class of $x$. So it exchanges the two classes of $5$-cycles.
+
+  *Where the argument fails.* An automorphism carries classes to classes of the same size made of elements of the same order. $A_5$ has two classes with these data equal (size $12$, order $5$), and an automorphism that is not inner is free to swap them. (In $A_4$ the outer automorphisms likewise swap the two classes of $3$-cycles.)
+source:
+  path: lessons/groups/zoo/11-a5-and-s5.md
+  first: 572
+  last: 580
+refutes: grp.zoo.false-automorphisms-fix-each-class
+references:
+- grp.zoo.a5-automorphisms

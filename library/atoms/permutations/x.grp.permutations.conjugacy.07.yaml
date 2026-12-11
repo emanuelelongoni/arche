@@ -1,0 +1,22 @@
+id: x.grp.permutations.conjugacy.07
+kind: problem
+cluster: permutations
+status: draft
+body: |-
+  Here $A_4$ is the set of even permutations in $S_4$. Take as known: every permutation is either even or odd, and not both; a transposition is odd and a $3$-cycle is even; a product of an even and an odd permutation is odd, and a product of two odd ones is even. The following argument claims that any two $3$-cycles in $A_4$ are conjugate in $A_4$. Exactly one step is wrong. Which, and why? Is the claim true?
+
+  1. Let $x$ and $y$ be $3$-cycles in $A_4$. They have the same cycle type, so there is $\sigma \in S_4$ with $\sigma x \sigma^{-1} = y$.
+  2. If $\sigma$ is even, it lies in $A_4$ and we are done. Otherwise $\sigma$ is odd.
+  3. The $3$-cycle $x$ moves three points, so there are two points $d$ and $f$ that $x$ does not move.
+  4. The transposition $t = (d\,f)$ has support disjoint from that of $x$, so $t$ commutes with $x$.
+  5. Then $(\sigma t) x (\sigma t)^{-1} = \sigma (t x t^{-1}) \sigma^{-1} = \sigma x \sigma^{-1} = y$.
+  6. $\sigma$ and $t$ are both odd, so $\sigma t$ is even and lies in $A_4$, and it conjugates $x$ to $y$.
+source:
+  path: lessons/groups/permutations/03-conjugacy.md
+  first: 635
+  last: 661
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

@@ -1,0 +1,26 @@
+id: x.grp.foundations.generated-subgroup.06.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answer.** Step (3).
+
+  The equation $(x_1 \cdots x_n)^{-1} = x_n^{-1} \cdots x_1^{-1}$ is correct ([[grp.foundations.inverse-of-product]]), but the factors $x_i^{-1}$ need not lie in $S$, so the right side need not be a product of elements of $S$. Steps (1), (2) and (5) are correct, and (4) and (6) follow correctly from the steps before them. The conclusion is false: for $S = \lbrace 1 \rbrace$ in $\mathbb{Z}$ the set $P$ is $\lbrace 0, 1, 2, \dots \rbrace$ ([[grp.foundations.false-generated-by-products-only]]). Step (3) is correct when every element of $S$ has finite order, since then each $x_i^{-1}$ is a power $x_i^{m-1}$ with $m = |x_i|$; so the argument is valid in every finite group.
+source:
+  path: lessons/groups/foundations/08-generated-subgroup.md
+  first: 638
+  last: 660
+solves: x.grp.foundations.generated-subgroup.06
+techniques: []
+references:
+- grp.foundations.false-closed-subset-is-subgroup
+- grp.foundations.false-generated-by-products-only
+- grp.foundations.finite-subgroup-test
+- grp.foundations.inverse-of-product
+annotations:
+  technique_note:
+  - None from the registry. Each step is tested against the definitions; the faulty one asserts membership
+    without a reason.
+  related_uses:
+  - The same gap, closure under the operation without closure under inverses, is the subject of [[grp.foundations.false-closed-subset-is-subgroup]];
+    the finite case is [[grp.foundations.finite-subgroup-test]].

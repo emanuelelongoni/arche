@@ -1,0 +1,31 @@
+id: x.grp.order.closure-operator.20.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** (a) The three sides of the triangle $pqr$. (b) Not in $A_1$; in $A_2$. (c) Two stages reach the whole closed triangle.
+
+  (a) A rule with premises in $A_0$ gives a point of a segment between two of the three points (with equal points giving the point itself). So $A_1$ is the union of the segments $pq$, $qr$ and $rp$.
+
+  (b) The three sides lie on the lines $y = 0$, $x = 0$ and $x + y = 3$, and $(1, 1)$ is on none of them; so $(1, 1) \notin A_1$. The midpoint $m = (\tfrac32, 0)$ of $pq$ is in $A_1$, and so is $r$. Then $\tfrac23 m + \tfrac13 r = (1, 0) + (0, 1) = (1, 1)$, so $(1, 1) \in A_2$. (It is the centroid $\tfrac13(p + q + r)$.)
+
+  (c) Each stage lies in the closure, so $A_2 \subseteq \operatorname{conv}(A)$. By statement 3 of [[grp.order.convex-sets]], a point of $\operatorname{conv}(A)$ is $x = ap + bq + cr$ with $a, b, c \ge 0$ and $a + b + c = 1$. If $c = 1$ then $x = r \in A_2$. Otherwise $y = \frac{a}{1 - c} p + \frac{b}{1 - c} q$ is a point of the segment $pq$, so $y \in A_1$, and $x = (1 - c) y + c r$ lies on the segment from $y$ to $r \in A_1$; so $x \in A_2$.
+source:
+  path: lessons/groups/order/10-closure-operator.md
+  first: 1020
+  last: 1039
+solves: x.grp.order.closure-operator.20
+techniques:
+- atom: tech.generate-from-above-and-from-below
+  citation: '[[tech.generate-from-above-and-from-below]]: the hull from above (statement 3) is compared
+    with the stages from below.'
+references:
+- grp.order.convex-sets
+- grp.order.convex-sets.proof-segments-and-combinations
+- tech.generate-from-above-and-from-below
+annotations:
+  technique_note:
+  - '[[tech.generate-from-above-and-from-below]]: the hull from above (statement 3) is compared with the
+    stages from below.'
+  related_uses:
+  - '[[grp.order.convex-sets.proof-segments-and-combinations]]; Exercise 3.'

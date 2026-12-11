@@ -1,0 +1,22 @@
+id: grp.foundations.coprime-factorisation
+kind: statement
+cluster: foundations
+status: draft
+body: |-
+  **Theorem (splitting an element of order $mn$ with $m$, $n$ coprime).** Let $g \in G$ have finite order $mn$, where $m, n \ge 1$ and $\gcd(m, n) = 1$. Then there is exactly one pair $(x, y)$ of elements of $G$ with
+
+  $$g = xy, \qquad xy = yx, \qquad |x| = m, \qquad |y| = n .$$
+
+  Both $x$ and $y$ are powers of $g$: for any integers $u, v$ with $um + vn = 1$,
+
+  $$x = g^{vn}, \qquad y = g^{um} .$$
+
+  The exponents are $vn$ and $um$, not $n$ and $m$: the product $g^n g^m = g^{m+n}$ is not $g$ unless $m = 1$ or $n = 1$ (Exercise 5). Uniqueness is among commuting pairs; a non-commuting pair with the same orders and the same product can exist ([[grp.foundations.false-factorisation-unique-without-commuting]]). Coprimality cannot be dropped: an element of order $4$ is not a product of two commuting elements of order $2$ ([[grp.foundations.false-factorisation-without-coprimality]]). Together with [[grp.foundations.commuting-coprime-orders]] the theorem says that $(x, y) \mapsto xy$ is a bijection from the commuting pairs with $|x| = m$, $|y| = n$ onto the elements of order $mn$.
+source:
+  path: lessons/groups/foundations/13-coprime-orders.md
+  first: 159
+  last: 169
+references:
+- grp.foundations.commuting-coprime-orders
+- grp.foundations.false-factorisation-unique-without-commuting
+- grp.foundations.false-factorisation-without-coprimality

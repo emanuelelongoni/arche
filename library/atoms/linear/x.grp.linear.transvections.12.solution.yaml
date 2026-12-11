@@ -1,0 +1,36 @@
+id: x.grp.linear.transvections.12.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  For $n = 1$, $\det$ is the identity of $GL_1(F) = F^\ast$ and $\psi = \varphi$. Let $n \ge 2$. Since $A$ is abelian, $\varphi([x, y]) = \varphi(x)\varphi(y)\varphi(x)^{-1}\varphi(y)^{-1} = 1$ for all $x, y$, so the kernel of $\varphi$, a subgroup, contains every commutator and hence $GL_n(F)'$. By [[grp.linear.sl-perfect]], part 2, $GL_n(F)' = SL_n(F)$, which is the kernel of $\det$. The determinant is onto $F^\ast$, since $\det \mathrm{diag}(d, 1, \dots, 1) = d$, so it induces an isomorphism $GL_n(F)/SL_n(F) \cong F^\ast$ ([[grp.homs.first-isomorphism]]). As $SL_n(F) \le \ker \varphi$, $\varphi$ factors through the quotient ([[grp.homs.quotient-universal-property]]): there is a homomorphism $\bar\varphi$ on $GL_n(F)/SL_n(F)$ with $\varphi(g) = \bar\varphi(g\, SL_n(F))$, and composing with the inverse of the isomorphism gives $\psi$ with $\varphi = \psi \circ \det$. It is unique: if $\psi \circ \det = \psi' \circ \det$ then $\psi = \psi'$ because $\det$ is onto.
+
+  For $GL_2(\mathbb{F}_2)$, $\det$ is trivial (its only value is $1$), so every $\psi \circ \det$ is trivial. But $GL_2(\mathbb{F}_2)$ has the normal subgroup $R$ of order $3$ and index $2$ found in [[grp.linear.false-sl2-always-perfect]], and the quotient map onto $GL_2(\mathbb{F}_2)/R \cong C_2$ is a non-trivial homomorphism to an abelian group. (Under $GL_2(\mathbb{F}_2) \cong S_3$, [[grp.linear.eg-gl2-f2-is-s3]], it is the sign.)
+source:
+  path: lessons/groups/linear/04-transvections.md
+  first: 717
+  last: 732
+solves: x.grp.linear.transvections.12
+techniques:
+- atom: tech.abelianise
+  citation: '[[tech.abelianise]], with [[tech.factor-through-the-quotient]] to pass from $GL_n(F)$ to
+    $GL_n(F)/SL_n(F)$.'
+- atom: tech.factor-through-the-quotient
+  citation: '[[tech.abelianise]], with [[tech.factor-through-the-quotient]] to pass from $GL_n(F)$ to
+    $GL_n(F)/SL_n(F)$.'
+references:
+- grp.homs.first-isomorphism
+- grp.homs.quotient-universal-property
+- grp.linear.eg-gl2-f2-is-s3
+- grp.linear.false-sl2-always-perfect
+- grp.linear.sl-perfect
+- grp.permutations.sign
+- tech.abelianise
+- tech.factor-through-the-quotient
+- x.grp.linear.transvections.11
+annotations:
+  technique_note:
+  - '[[tech.abelianise]], with [[tech.factor-through-the-quotient]] to pass from $GL_n(F)$ to $GL_n(F)/SL_n(F)$.'
+  related_uses:
+  - '[[grp.permutations.sign]], the analogous statement for $S_n$ and the sign; [[x.grp.linear.transvections.11]];
+    [[grp.homs.quotient-universal-property]].'

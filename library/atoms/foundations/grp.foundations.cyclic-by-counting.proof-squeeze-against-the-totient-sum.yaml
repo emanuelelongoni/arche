@@ -1,0 +1,56 @@
+id: grp.foundations.cyclic-by-counting.proof-squeeze-against-the-totient-sum
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof A of the counting criterion: at most $\varphi(d)$ elements of each order, then the squeeze.**
+
+  *Idea.* If $x^d = e$ has at most $d$ solutions, there are at most $\varphi(d)$ elements of order $d$. The numbers $\varphi(d)$ add up to $n$, exactly the number of elements to be accounted for, so every order dividing $n$ must occur, and $n$ itself is one of them.
+
+  *1 implies 2.* Let $G = \langle g \rangle$ with $|g| = n$. Every element of $G$ is a power of $g$, so the solutions of $x^d = e$ in $G$ are the solutions among the powers of $g$, and by [[grp.foundations.roots-of-identity-among-powers]] there are exactly $\gcd(d, n)$ of them.
+
+  *2 implies 3.* $\gcd(d, n) \le d$.
+
+  *3 implies 4.* Condition 4 is condition 3 for some values of $d$.
+
+  *4 implies 1.* Let $d$ be a positive divisor of $n$. By 4, at most $d$ elements satisfy $x^d = e$, so part 2 of [[grp.foundations.at-most-phi-elements-of-order-d]] applies: $N_d(G)$ is $0$ or $\varphi(d)$. In both cases $N_d(G) \le \varphi(d)$. This holds for every divisor $d$ of $n$, so $G$ is cyclic by the squeeze lemma [[grp.foundations.cyclic-by-order-counts]]. $\blacksquare$
+source:
+  path: lessons/groups/foundations/14-cyclic-by-counting.md
+  first: 231
+  last: 246
+cited_uses:
+- atom: grp.foundations.at-most-phi-elements-of-order-d
+  citation: '[[grp.foundations.at-most-phi-elements-of-order-d]], [[grp.foundations.cyclic-by-order-counts]]
+    (and through it [[grp.foundations.totient-sum]] and [[grp.foundations.order-divides-group-order]]),
+    [[grp.foundations.roots-of-identity-among-powers]].'
+- atom: grp.foundations.cyclic-by-order-counts
+  citation: '[[grp.foundations.at-most-phi-elements-of-order-d]], [[grp.foundations.cyclic-by-order-counts]]
+    (and through it [[grp.foundations.totient-sum]] and [[grp.foundations.order-divides-group-order]]),
+    [[grp.foundations.roots-of-identity-among-powers]].'
+- atom: grp.foundations.order-divides-group-order
+  citation: '[[grp.foundations.at-most-phi-elements-of-order-d]], [[grp.foundations.cyclic-by-order-counts]]
+    (and through it [[grp.foundations.totient-sum]] and [[grp.foundations.order-divides-group-order]]),
+    [[grp.foundations.roots-of-identity-among-powers]].'
+- atom: grp.foundations.roots-of-identity-among-powers
+  citation: '[[grp.foundations.at-most-phi-elements-of-order-d]], [[grp.foundations.cyclic-by-order-counts]]
+    (and through it [[grp.foundations.totient-sum]] and [[grp.foundations.order-divides-group-order]]),
+    [[grp.foundations.roots-of-identity-among-powers]].'
+- atom: grp.foundations.totient-sum
+  citation: '[[grp.foundations.at-most-phi-elements-of-order-d]], [[grp.foundations.cyclic-by-order-counts]]
+    (and through it [[grp.foundations.totient-sum]] and [[grp.foundations.order-divides-group-order]]),
+    [[grp.foundations.roots-of-identity-among-powers]].'
+legacy_target: grp.foundations.cyclic-by-counting
+references:
+- grp.foundations.at-most-phi-elements-of-order-d
+- grp.foundations.cyclic-by-order-counts
+- grp.foundations.order-divides-group-order
+- grp.foundations.roots-of-identity-among-powers
+- grp.foundations.totient-sum
+- tech.count-elements-by-order
+- tech.squeeze-a-sum
+annotations:
+  uses_note:
+  - '[[grp.foundations.at-most-phi-elements-of-order-d]], [[grp.foundations.cyclic-by-order-counts]] (and
+    through it [[grp.foundations.totient-sum]] and [[grp.foundations.order-divides-group-order]]), [[grp.foundations.roots-of-identity-among-powers]].'
+  packaging:
+  - Direct, as a cycle of implications. The techniques are [[tech.count-elements-by-order]] and [[tech.squeeze-a-sum]].

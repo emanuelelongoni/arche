@@ -1,0 +1,15 @@
+id: grp.sylow.false-conjugacy-in-infinite-groups.witness
+kind: witness
+cluster: sylow
+status: draft
+body: |-
+  The infinite dihedral group ([[grp.zoo.infinite-dihedral]]): the maps of the integers $x \mapsto \varepsilon x + k$ with $\varepsilon = \pm 1$ and $k$ an integer, under composition. The maps with $\varepsilon = 1$ and $k \ne 0$ are translations, of infinite order. The maps $\rho_k : x \mapsto -x + k$ are reflections, of order $2$. The composite $\rho_k \rho_l$ is the translation $x \mapsto x + (k - l)$, of infinite order when $k \ne l$. So a $2$-subgroup contains no translation other than the identity and at most one reflection: the maximal $2$-subgroups are the subgroups $\lbrace e, \rho_k \rbrace$. Conjugating $\rho_k$ by the translation $x \mapsto x + a$ gives $\rho_{k + 2a}$, and conjugating it by $\rho_b$ gives $\rho_{2b - k}$. Both have the same parity of $k$. So $\lbrace e, \rho_0 \rbrace$ and $\lbrace e, \rho_1 \rbrace$ are maximal $2$-subgroups that are not conjugate. There are two conjugacy classes of them, each infinite.
+
+  *Where the argument fails.* In step 3 of Proof A. The set $\Omega$ of conjugates of $\lbrace e, \rho_0 \rbrace$ is infinite, and the fixed-point congruence compares two finite numbers. Indeed $\lbrace e, \rho_1 \rbrace$ acts on $\Omega$ with no fixed point, in orbits of size $2$. If a maximal $p$-subgroup has only finitely many conjugates, Proof A goes through in any group once two of its steps are rewritten, the lemma's part 1 on elements and the fixed-point congruence through a finite image (Exercise 19).
+source:
+  path: lessons/groups/sylow/03-conjugacy-and-counting.md
+  first: 561
+  last: 571
+refutes: grp.sylow.false-conjugacy-in-infinite-groups
+references:
+- grp.zoo.infinite-dihedral

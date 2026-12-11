@@ -1,0 +1,45 @@
+id: grp.series.groups-with-given-small-factors.proof-order-and-a-normal-subgroup-of-prime-index
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof A: the factors fix the order, and the groups of that order are known.**
+
+  *Idea.* The composition factors determine the order of the group; turn the question into a list of groups of that order, and check that each has the right factors.
+
+  *Part 1.* If $G$ has composition factors $C_p, C_q$, then $|G| = pq$ by [[grp.series.order-from-factors]]. Conversely, let $|G| = pq$. By [[grp.sylow.order-pq]], $G$ has a normal subgroup $N$ of order $q$ (in the non-abelian case it is the unique Sylow $q$-subgroup; in the cyclic case every subgroup is normal), and $G > N > 1$ has factors $G/N$ of order $p$ and $N$ of order $q$, both of prime order and so simple. So the groups with factors $C_p, C_q$ are exactly the groups of order $pq$, and [[grp.sylow.order-pq]] lists them: $C_{pq}$ only when $p \nmid q - 1$, and $C_{pq}$ and one non-abelian group $C_q \rtimes C_p$ when $p \mid q - 1$.
+
+  *Part 2.* A group with factors $C_2, C_2, C_3$ has order $12$. Conversely, a group of order $12$ has a composition series whose factors are simple of order less than $60$, so abelian ([[grp.sylow.no-simple-below-60]]) and of prime order ([[grp.homs.simple-abelian]]), with product $12$ ([[grp.series.order-from-factors]]): they are $C_2, C_2, C_3$. The five groups of order $12$ are listed in [[grp.classification.order-12]]. $\blacksquare$
+source:
+  path: lessons/groups/series/06-composition-factors-in-practice.md
+  first: 389
+  last: 400
+cited_uses:
+- atom: grp.classification.order-12
+  citation: '[[grp.series.order-from-factors]], [[grp.sylow.order-pq]], [[grp.sylow.no-simple-below-60]],
+    [[grp.homs.simple-abelian]], [[grp.classification.order-12]].'
+- atom: grp.homs.simple-abelian
+  citation: '[[grp.series.order-from-factors]], [[grp.sylow.order-pq]], [[grp.sylow.no-simple-below-60]],
+    [[grp.homs.simple-abelian]], [[grp.classification.order-12]].'
+- atom: grp.series.order-from-factors
+  citation: '[[grp.series.order-from-factors]], [[grp.sylow.order-pq]], [[grp.sylow.no-simple-below-60]],
+    [[grp.homs.simple-abelian]], [[grp.classification.order-12]].'
+- atom: grp.sylow.no-simple-below-60
+  citation: '[[grp.series.order-from-factors]], [[grp.sylow.order-pq]], [[grp.sylow.no-simple-below-60]],
+    [[grp.homs.simple-abelian]], [[grp.classification.order-12]].'
+- atom: grp.sylow.order-pq
+  citation: '[[grp.series.order-from-factors]], [[grp.sylow.order-pq]], [[grp.sylow.no-simple-below-60]],
+    [[grp.homs.simple-abelian]], [[grp.classification.order-12]].'
+legacy_target: grp.series.groups-with-given-small-factors
+references:
+- grp.classification.order-12
+- grp.homs.simple-abelian
+- grp.series.order-from-factors
+- grp.sylow.no-simple-below-60
+- grp.sylow.order-pq
+annotations:
+  uses_note:
+  - '[[grp.series.order-from-factors]], [[grp.sylow.order-pq]], [[grp.sylow.no-simple-below-60]], [[grp.homs.simple-abelian]],
+    [[grp.classification.order-12]].'
+  packaging:
+  - Direct; a reduction to a classification by order.

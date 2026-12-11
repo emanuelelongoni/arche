@@ -1,0 +1,78 @@
+id: grp.extensions.simple-group-order-restriction.proof-normaliser-in-gl2
+kind: proof
+cluster: extensions
+status: draft
+body: |-
+  **Proof of the restriction on the order of a simple group: the normaliser inside $GL_2(\mathbb{F}_p)$.**
+
+  *Idea.* A simple group has no normal $p$-complement. So its Sylow $p$-subgroup for the smallest prime is not cyclic, and if it has order $p^2$ its normaliser must induce on it an automorphism other than the identity, of order prime to $p$, inside $GL_2(\mathbb{F}_p)$. The only prime that can supply such an automorphism is $p + 1$, which forces $p = 2$ and brings in the prime $3$.
+
+  Let $|P| = p^a$ with $a \ge 1$ (as $p$ divides $|G|$), and $N = N_G(P)$, $C = C_G(P)$.
+
+  *Step 1: $G$ has no normal $p$-complement.* Suppose $K$ were one. $K$ is normal and $G$ is simple, so $K = \lbrace e \rbrace$ or $K = G$. $K = G$ is impossible because $p$ divides $|G|$ but not $|K|$. If $K = \lbrace e \rbrace$, then $G \cong G/K$ is a $p$-group. A non-trivial $p$-group has a non-trivial centre ([[grp.pgroups.centre-nontrivial]]), which is normal, so $Z(G) = G$ and $G$ is abelian, contrary to hypothesis.
+
+  *Step 2: $a \ge 2$.* If $P$ were cyclic, [[grp.extensions.cyclic-sylow-smallest-prime]] would give a normal $p$-complement, contrary to Step 1. A group of order $p$ is cyclic, so $a \ge 2$.
+
+  *Step 3: the case $a = 2$.* If $a \ge 3$ there is nothing to prove, so let $a = 2$. A group of order $p^2$ is abelian ([[grp.pgroups.order-p-squared]]), and $P$ is not cyclic, so every non-identity element of $P$ has order $p$ (by Lagrange's theorem, [[grp.cosets.lagrange]], its order is $p$ or $p^2$, and $p^2$ would make $P$ cyclic); thus $P \cong C_p \times C_p$, and $\mathrm{Aut}(P) \cong GL_2(\mathbb{F}_p)$, of order
+
+  $$(p^2 - 1)(p^2 - p) = p\,(p-1)^2\,(p+1)$$
+
+  ([[grp.products.aut-of-elementary-abelian]]). Since $P$ is abelian, $P \le C$. If $N = C$, Burnside's theorem ([[grp.extensions.burnside-normal-complement]]) would give a normal $p$-complement, contrary to Step 1. So $[N : C] > 1$; let $q$ be a prime dividing it.
+
+  $N/C$ embeds in $\mathrm{Aut}(P)$ ([[grp.homs.n-over-c]]), so $q$ divides $p(p-1)^2(p+1)$. As $P \le C$, $[N:C]$ divides $[N:P]$, which divides $[G:P]$ ([[grp.cosets.index-multiplicative]]) and so is prime to $p$; hence $q \ne p$, and $q$ divides $(p-1)^2 (p+1)$, so $q$ divides $p - 1$ or $p + 1$. Also $q$ divides $|G|$ and $q \ne p$, so $q > p$ because $p$ is the smallest prime dividing $|G|$. Then $q$ does not divide $p - 1$, which is a positive integer smaller than $q$. So $q$ divides $p + 1$, and as $q > p$ this gives $q = p + 1$. Of the two consecutive integers $p$ and $p + 1$, one is even; both are prime, so the even one is $2$, and since $p \ge 2$ we get $p = 2$ and $q = 3$.
+
+  So $p = 2$, and both $4 = |P|$ and $3 = q$ divide $|G|$; hence $12$ divides $|G|$. $\blacksquare$
+source:
+  path: lessons/groups/extensions/08-burnside-normal-complement.md
+  first: 349
+  last: 373
+cited_uses:
+- atom: grp.cosets.index-multiplicative
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.pgroups.order-p-squared]], [[grp.products.aut-of-elementary-abelian]],
+    [[grp.homs.n-over-c]], [[grp.cosets.index-multiplicative]], [[grp.cosets.lagrange]], [[grp.extensions.cyclic-sylow-smallest-prime]],
+    [[grp.extensions.burnside-normal-complement]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.pgroups.order-p-squared]], [[grp.products.aut-of-elementary-abelian]],
+    [[grp.homs.n-over-c]], [[grp.cosets.index-multiplicative]], [[grp.cosets.lagrange]], [[grp.extensions.cyclic-sylow-smallest-prime]],
+    [[grp.extensions.burnside-normal-complement]].'
+- atom: grp.extensions.burnside-normal-complement
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.pgroups.order-p-squared]], [[grp.products.aut-of-elementary-abelian]],
+    [[grp.homs.n-over-c]], [[grp.cosets.index-multiplicative]], [[grp.cosets.lagrange]], [[grp.extensions.cyclic-sylow-smallest-prime]],
+    [[grp.extensions.burnside-normal-complement]].'
+- atom: grp.extensions.cyclic-sylow-smallest-prime
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.pgroups.order-p-squared]], [[grp.products.aut-of-elementary-abelian]],
+    [[grp.homs.n-over-c]], [[grp.cosets.index-multiplicative]], [[grp.cosets.lagrange]], [[grp.extensions.cyclic-sylow-smallest-prime]],
+    [[grp.extensions.burnside-normal-complement]].'
+- atom: grp.homs.n-over-c
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.pgroups.order-p-squared]], [[grp.products.aut-of-elementary-abelian]],
+    [[grp.homs.n-over-c]], [[grp.cosets.index-multiplicative]], [[grp.cosets.lagrange]], [[grp.extensions.cyclic-sylow-smallest-prime]],
+    [[grp.extensions.burnside-normal-complement]].'
+- atom: grp.pgroups.centre-nontrivial
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.pgroups.order-p-squared]], [[grp.products.aut-of-elementary-abelian]],
+    [[grp.homs.n-over-c]], [[grp.cosets.index-multiplicative]], [[grp.cosets.lagrange]], [[grp.extensions.cyclic-sylow-smallest-prime]],
+    [[grp.extensions.burnside-normal-complement]].'
+- atom: grp.pgroups.order-p-squared
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.pgroups.order-p-squared]], [[grp.products.aut-of-elementary-abelian]],
+    [[grp.homs.n-over-c]], [[grp.cosets.index-multiplicative]], [[grp.cosets.lagrange]], [[grp.extensions.cyclic-sylow-smallest-prime]],
+    [[grp.extensions.burnside-normal-complement]].'
+- atom: grp.products.aut-of-elementary-abelian
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.pgroups.order-p-squared]], [[grp.products.aut-of-elementary-abelian]],
+    [[grp.homs.n-over-c]], [[grp.cosets.index-multiplicative]], [[grp.cosets.lagrange]], [[grp.extensions.cyclic-sylow-smallest-prime]],
+    [[grp.extensions.burnside-normal-complement]].'
+legacy_target: grp.extensions.simple-group-order-restriction
+references:
+- grp.cosets.index-multiplicative
+- grp.cosets.lagrange
+- grp.extensions.burnside-normal-complement
+- grp.extensions.cyclic-sylow-smallest-prime
+- grp.homs.n-over-c
+- grp.pgroups.centre-nontrivial
+- grp.pgroups.order-p-squared
+- grp.products.aut-of-elementary-abelian
+annotations:
+  uses_note:
+  - '[[grp.pgroups.centre-nontrivial]], [[grp.pgroups.order-p-squared]], [[grp.products.aut-of-elementary-abelian]],
+    [[grp.homs.n-over-c]], [[grp.cosets.index-multiplicative]], [[grp.cosets.lagrange]], [[grp.extensions.cyclic-sylow-smallest-prime]],
+    [[grp.extensions.burnside-normal-complement]].'
+  packaging:
+  - Contradiction in Step 1, then a case split on $a$; the case $a = 2$ is direct.

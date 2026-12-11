@@ -1,0 +1,26 @@
+id: grp.linear.bruhat-cell-size
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  **Theorem (the sizes of the cells).** Let $w \in S_n$.
+
+  1. $B \cap P_w B P_w^{-1}$ is the set of $b \in B$ with $b_{kl} = 0$ for all $k < l$ with $w^{-1}(k) > w^{-1}(l)$. It contains $T$.
+  2. Over $\mathbb{F}_q$: $|B \cap P_w B P_w^{-1}| = (q-1)^n q^{N_0 - \ell(w)}$ and
+
+  $$|B P_w B| = q^{\ell(w)}\,|B|.$$
+
+  3. Hence, for every prime power $q$,
+
+  $$\sum_{w \in S_n} q^{\ell(w)} = \prod_{i=1}^{n} (1 + q + \dots + q^{i-1}),$$
+
+  the number of complete flags of $\mathbb{F}_q^n$; and the same holds as an identity of polynomials in a variable $q$.
+source:
+  path: lessons/groups/linear/08-borel-and-bruhat.md
+  first: 259
+  last: 272
+references: []
+relations:
+- relation: uses
+  target: grp.permutations.inversions
+  reason: The exponent of q in the size of the double coset of P_w is the number of inversions of w.

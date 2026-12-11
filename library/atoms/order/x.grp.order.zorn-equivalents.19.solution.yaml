@@ -1,0 +1,27 @@
+id: x.grp.order.zorn-equivalents.19.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** There is none.
+
+  By Zorn's lemma ([[grp.order.zorn]]) such a poset $P$ has a maximal element $m$. Then $m \le f(m)$, and maximality gives $f(m) = m$. So every inflationary map has a fixed point.
+
+  So, given the axiom of choice, upper bounds of chains are enough for the conclusion of the fixed-point theorem. Without choice the suprema are used in an essential way: Step 4 of Proof A of [[grp.order.bourbaki-witt]] needs the supremum of the least tower to lie in the tower, and an arbitrary upper bound of the tower need not lie in it.
+source:
+  path: lessons/groups/order/08-zorn-equivalents.md
+  first: 1028
+  last: 1045
+solves: x.grp.order.zorn-equivalents.19
+techniques: []
+references:
+- grp.order.bourbaki-witt
+- grp.order.zorn
+- grp.order.zorn.proof-transfinite-climb
+annotations:
+  technique_note:
+  - None from the registry. The solution applies Zorn's lemma and reads off a fixed point from maximality;
+    the move *fixed point of an inflationary map* is not yet in the registry (see Techniques in this lesson).
+  related_uses:
+  - '[[grp.order.bourbaki-witt]], the version with suprema and no choice; Exercise 17; [[grp.order.zorn.proof-transfinite-climb]],
+    where the choice of strict upper bounds is made for every chain.'

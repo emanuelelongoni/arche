@@ -1,0 +1,36 @@
+id: x.grp.homs.first-isomorphism.12.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  (a) Let $\pi : G \to G/N$ be the projection and let $\pi_K : K \to G/N$ be its restriction to $K$, which is a homomorphism. By [[grp.homs.order-of-image]] applied to $\pi_K$, the order of its image divides $\lvert K \rvert$ and divides $\lvert G/N \rvert = [G : N]$. These are coprime, so the image has one element: $\pi(k) = N$ for every $k \in K$. That says $k \in \ker \pi = N$ for every $k \in K$. $\blacksquare$
+
+  (b) Let $K$ be a subgroup of order $\lvert N \rvert$. Its order is coprime to $[G : N]$, so $K \subseteq N$ by (a). Two finite sets of the same size, one inside the other, are equal. So $K = N$. $\blacksquare$
+source:
+  path: lessons/groups/homomorphisms/05-first-isomorphism.md
+  first: 847
+  last: 865
+solves: x.grp.homs.first-isomorphism.12
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.squeeze-by-coprime-divisibility]] in (a), [[tech.compare-sizes-to-force-equality]]
+    in (b).'
+- atom: tech.squeeze-by-coprime-divisibility
+  citation: '[[tech.squeeze-by-coprime-divisibility]] in (a), [[tech.compare-sizes-to-force-equality]]
+    in (b).'
+references:
+- grp.cosets.unique-subgroup-of-its-order-normal
+- grp.homs.order-of-image
+- grp.homs.second-isomorphism
+- grp.solvable.schur-zassenhaus
+- tech.compare-sizes-to-force-equality
+- tech.squeeze-by-coprime-divisibility
+annotations:
+  technique_note:
+  - '[[tech.squeeze-by-coprime-divisibility]] in (a), [[tech.compare-sizes-to-force-equality]] in (b).'
+  related_uses:
+  - 'A normal subgroup whose order is coprime to its index is a normal Hall subgroup; that it has a complement
+    is [[grp.solvable.schur-zassenhaus]]. Part (a) can also be proved through the second isomorphism theorem
+    ([[grp.homs.second-isomorphism]]): $K/(K \cap N) \cong KN/N$ has order dividing both numbers. A subgroup
+    that is the only one of its order is normal, indeed characteristic ([[grp.cosets.unique-subgroup-of-its-order-normal]]);
+    (b) is a converse of sorts.'

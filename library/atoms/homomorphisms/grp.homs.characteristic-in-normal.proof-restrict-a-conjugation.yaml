@@ -1,0 +1,31 @@
+id: grp.homs.characteristic-in-normal.proof-restrict-a-conjugation
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof that a characteristic subgroup of a normal subgroup is normal.**
+
+  *Idea.* A conjugation of $G$ carries the normal subgroup $K$ onto itself, so it restricts to an automorphism of $K$; it need not be an inner automorphism of $K$, which is why normality of $H$ in $K$ would not be enough, but $H$ is fixed by every automorphism of $K$.
+
+  Let $g \in G$. Since $K$ is normal in $G$, $c_g(K) = g K g^{-1} = K$. The conjugation $c_g$ is an automorphism of $G$ ([[grp.homs.conjugation-automorphism]]), so its restriction $k \mapsto g k g^{-1}$ is a homomorphism from $K$ to $K$, injective because $c_g$ is, and onto because $c_g(K) = K$: an automorphism of $K$. Since $H$ is characteristic in $K$, form (b) of [[grp.homs.characteristic-equivalent-forms]] in the group $K$ gives $g H g^{-1} = H$. This holds for every $g \in G$, so $H$ is normal in $G$. $\blacksquare$
+source:
+  path: lessons/groups/homomorphisms/11-characteristic-subgroups.md
+  first: 287
+  last: 298
+cited_uses:
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.homs.conjugation-automorphism]], [[grp.homs.characteristic-equivalent-forms]], [[grp.cosets.normal-subgroup]].'
+- atom: grp.homs.characteristic-equivalent-forms
+  citation: '[[grp.homs.conjugation-automorphism]], [[grp.homs.characteristic-equivalent-forms]], [[grp.cosets.normal-subgroup]].'
+- atom: grp.homs.conjugation-automorphism
+  citation: '[[grp.homs.conjugation-automorphism]], [[grp.homs.characteristic-equivalent-forms]], [[grp.cosets.normal-subgroup]].'
+legacy_target: grp.homs.characteristic-in-normal
+references:
+- grp.cosets.normal-subgroup
+- grp.homs.characteristic-equivalent-forms
+- grp.homs.conjugation-automorphism
+annotations:
+  uses_note:
+  - '[[grp.homs.conjugation-automorphism]], [[grp.homs.characteristic-equivalent-forms]], [[grp.cosets.normal-subgroup]].'
+  packaging:
+  - Direct.

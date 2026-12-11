@@ -1,0 +1,52 @@
+id: x.grp.solvable.hall-theorems.18.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  Let $n = |G|$ and let $L/N$ be a Hall $\pi$-subgroup of $G/N$, so $N \le L$, $|L/N| = (n/|N|)_\pi$ and $L/N$ is a $\pi$-group. The $\pi$-part of a product is the product of the $\pi$-parts, so $n_\pi = (n/|N|)_\pi \cdot |N|_\pi = |L/N| \cdot |N|_\pi$. We look for a subgroup of $L$ of this order.
+
+  *Step 1: a Hall subgroup of $N$ and its normaliser.* $N$ is solvable, so it has a Hall $\pi$-subgroup $H_N$ ([[grp.solvable.hall-existence]]), of order $|N|_\pi$. Since $N \trianglelefteq L$ and $N$ is solvable, the Frattini argument for Hall subgroups ([[grp.solvable.hall-frattini-argument]]) gives $L = N\,X$ with $X = N_L(H_N)$.
+
+  *Step 2: the structure of $X$.* Put $Y = X \cap N = N_N(H_N)$, normal in $X$ because $N$ is normal in $L$. By the product formula $|X|/|Y| = |XN|/|N| = |L|/|N|$, so $X/Y$ has order $|L/N|$, a $\pi$-number. Also $H_N \trianglelefteq X$ and $H_N \le Y$, and $|Y/H_N|$ divides $[N : H_N] = |N|_{\pi'}$, a $\pi'$-number.
+
+  *Step 3: a complement in $X/H_N$.* In $\bar X = X/H_N$, the subgroup $\bar Y = Y/H_N$ is normal, of $\pi'$-order, and its index $[\bar X : \bar Y] = [X : Y] = |L/N|$ is a $\pi$-number: $\bar Y$ is a normal Hall subgroup of $\bar X$. By the Schur–Zassenhaus theorem ([[grp.solvable.schur-zassenhaus]]) it has a complement $C/H_N$, with $H_N \le C \le X$ and $|C/H_N| = [\bar X : \bar Y] = |L/N|$.
+
+  *Step 4: the Hall subgroup.* $|C| = |L/N| \cdot |H_N| = |L/N| \cdot |N|_\pi = n_\pi$, so $C$ is a Hall $\pi$-subgroup of $G$ ([[grp.solvable.p-complement]]).
+
+  *The example.* Take $G = N = A_5$ and $\pi = \lbrace 3, 5 \rbrace$. Then $G/N$ is trivial and has the trivial Hall $\pi$-subgroup, while $A_5$ has no subgroup of order $15$ ([[grp.solvable.eg-hall-subgroups-of-a5]]). Step 1 is where it breaks: $A_5$ has no Hall $\lbrace 3, 5 \rbrace$-subgroup to begin with.
+
+  Applied with $N$ a solvable normal subgroup and $G/N$ solvable, the result gives back Hall's existence theorem for the solvable group $G$, but only by using it for $N$ and $G/N$; it is a statement about extensions, not a new proof.
+source:
+  path: lessons/groups/solvable/08-hall-theorems.md
+  first: 885
+  last: 910
+solves: x.grp.solvable.hall-theorems.18
+techniques:
+- atom: tech.frattini-argument
+  citation: '[[tech.frattini-argument]] in Step 1; [[tech.work-in-a-quotient]] in Step 3, where $H_N$
+    is divided out so that $\bar Y$ becomes a normal Hall subgroup; [[tech.lift-from-a-quotient]] in Step
+    4.'
+- atom: tech.lift-from-a-quotient
+  citation: '[[tech.frattini-argument]] in Step 1; [[tech.work-in-a-quotient]] in Step 3, where $H_N$
+    is divided out so that $\bar Y$ becomes a normal Hall subgroup; [[tech.lift-from-a-quotient]] in Step
+    4.'
+- atom: tech.work-in-a-quotient
+  citation: '[[tech.frattini-argument]] in Step 1; [[tech.work-in-a-quotient]] in Step 3, where $H_N$
+    is divided out so that $\bar Y$ becomes a normal Hall subgroup; [[tech.lift-from-a-quotient]] in Step
+    4.'
+references:
+- grp.solvable.eg-hall-subgroups-of-a5
+- grp.solvable.hall-existence
+- grp.solvable.hall-frattini-argument
+- grp.solvable.p-complement
+- grp.solvable.schur-zassenhaus
+- grp.sylow.frattini-argument
+- tech.frattini-argument
+- tech.lift-from-a-quotient
+- tech.work-in-a-quotient
+annotations:
+  technique_note:
+  - '[[tech.frattini-argument]] in Step 1; [[tech.work-in-a-quotient]] in Step 3, where $H_N$ is divided
+    out so that $\bar Y$ becomes a normal Hall subgroup; [[tech.lift-from-a-quotient]] in Step 4.'
+  related_uses:
+  - '[[grp.solvable.hall-frattini-argument]]; [[grp.solvable.schur-zassenhaus]]; [[grp.sylow.frattini-argument]].'

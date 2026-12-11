@@ -1,0 +1,35 @@
+id: x.grp.sylow.normalisers-and-inheritance.01.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  **Answer.** For $p = 2$: $P = \lbrace e, r^3, s, r^3 s \rbrace$; $P \cap Z = Z$ has order $2$; $PZ/Z$ has order $2$; $n_2(D_6) = 3$, $n_2(Z) = 1$, $n_2(D_6/Z) = 3$. For $p = 3$: $P = \langle r^2 \rangle$; $P \cap Z = \lbrace e \rbrace$; $PZ/Z$ has order $3$; $n_3(D_6) = n_3(Z) = n_3(D_6/Z) = 1$.
+
+  *$Z$ is normal.* From $s r s^{-1} = r^{-1}$ we get $s r^3 s^{-1} = r^{-3} = r^3$, and $r^3$ commutes with every rotation; so $r^3$ is central, and $Z$ is normal.
+
+  *$p = 2$.* $|D_6| = 4 \cdot 3$, so Sylow $2$-subgroups have order $4$. $Z$ is a normal $2$-subgroup, so it lies in every Sylow $2$-subgroup ([[grp.sylow.p-core]]). The elements of order $2$ are $r^3$ and the six reflections $r^i s$ (from $s r^i = r^{-i} s$ we get $(r^i s)^2 = r^i r^{-i} s^2 = e$). A subgroup of order $4$ containing $Z$ has two more elements; if one of them were a rotation it would be $r^{\pm 1}$ or $r^{\pm 2}$, of order $6$ or $3$, impossible in a group of order $4$. So the two are reflections, and since the subgroup contains $r^3$ they are $r^i s$ and $r^3 \cdot r^i s = r^{i+3} s$. Conversely $\lbrace e, r^3, r^i s, r^{i+3} s \rbrace$ is a subgroup: $(r^i s)(r^{i+3} s) = r^i r^{-i-3} = r^3$, and every element is its own inverse. The six reflections fall into three such pairs ($i = 0, 1, 2$), so $n_2(D_6) = 3$. $Z$ is its own Sylow $2$-subgroup, so $n_2(Z) = 1$. The image of each Sylow $2$-subgroup in $D_6/Z$ has order $4/2 = 2$; by [[grp.sylow.sylow-of-quotient]] (b) these images are all the Sylow $2$-subgroups of $D_6/Z$, and they are three different subgroups, because the three Sylow $2$-subgroups of $D_6$ are different subgroups containing $Z$ ([[grp.homs.correspondence]]). So $n_2(D_6/Z) = 3$.
+
+  *$p = 3$.* $\langle r^2 \rangle$ has order $3$, the full power of $3$ in $12$. It is the only subgroup of order $3$: an element of order $3$ is not a reflection and is a rotation $r^i$ with $3 \cdot i \equiv 0 \pmod 6$ and $r^i \ne e$, so $r^2$ or $r^4$. So $n_3(D_6) = 1$. It meets $Z$ only in $e$, so its image in $D_6/Z$ has order $3$, and $D_6/Z$, of order $6$, has $n_3 = 1$ by part (c) of the quotient theorem, since $n_3(D_6/Z)$ divides $n_3(D_6) = 1$. And $n_3(Z) = 1$ because $3 \nmid |Z|$.
+
+  As the theorems require, $n_p(Z)$ and $n_p(D_6/Z)$ divide $n_p(D_6)$.
+source:
+  path: lessons/groups/sylow/04-normalisers-and-inheritance.md
+  first: 587
+  last: 608
+solves: x.grp.sylow.normalisers-and-inheritance.01
+techniques:
+- atom: tech.follow-a-sylow-into-subgroup-or-quotient
+  citation: '[[tech.follow-a-sylow-into-subgroup-or-quotient]].'
+references:
+- grp.homs.correspondence
+- grp.sylow.eg-inheritance-in-s4
+- grp.sylow.p-core
+- grp.sylow.sylow-of-quotient
+- tech.follow-a-sylow-into-subgroup-or-quotient
+- x.grp.sylow.normalisers-and-inheritance.15
+annotations:
+  technique_note:
+  - '[[tech.follow-a-sylow-into-subgroup-or-quotient]].'
+  related_uses:
+  - The same table for $S_4$ is [[grp.sylow.eg-inheritance-in-s4]]; following a Sylow subgroup into a
+    quotient is also the first step of [[x.grp.sylow.normalisers-and-inheritance.15]].

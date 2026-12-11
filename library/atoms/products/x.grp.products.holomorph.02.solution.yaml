@@ -1,0 +1,51 @@
+id: x.grp.products.holomorph.02.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.**
+
+  | $n$ | order $1$ | order $2$ | order $3$ | order $4$ | order $5$ | order $6$ | order $8$ |
+  |---|---|---|---|---|---|---|---|
+  | $5$ | $1$ | $5$ | | $10$ | $4$ | | |
+  | $6$ | $1$ | $7$ | $2$ | | | $2$ | |
+  | $8$ | $1$ | $15$ | | $8$ | | | $8$ |
+
+  Work with the maps $f_{a,b} : x \mapsto ax + b$ ([[grp.products.holomorph-of-cyclic]]). From $f_{a,b}f_{c,d} = f_{ac,\,ad+b}$,
+
+  $$f_{a,b}^{\,2} = f_{a^2,\ (a+1)b}, \qquad f_{a,b}^{\,k} = f_{a^k,\ (1 + a + \dots + a^{k-1})b} .$$
+
+  The maps with $a = 1$ are the translations $t_b$, and $t_b$ has the order of $b$ in $\mathbb{Z}/n$.
+
+  *$n = 5$.* Translations: one of order $1$, four of order $5$. For $a \ne 1$, $\mathbb{Z}/5$ being a field, $f_{a,b}$ has the order of $a$ ([[grp.products.affine-group-classes]], part 4): the five maps with $a = 4$ have order $2$, the ten with $a = 2$ or $3$ have order $4$.
+
+  *$n = 6$.* Translations: $b = 0$ has order $1$, $b = 3$ order $2$, $b = 2, 4$ order $3$, $b = 1, 5$ order $6$. For $a = 5 = -1$: $f^2 = f_{1,\,0}$, so all six maps have order $2$. Total of order $2$: $1 + 6 = 7$.
+
+  *$n = 8$.* Translations: orders $1$ ($b = 0$), $2$ ($b = 4$), $4$ ($b = 2, 6$), $8$ (the four odd $b$).
+
+  - $a = 7$: $f^2 = f_{49,\,8b} = f_{1,0}$. Eight maps of order $2$.
+  - $a = 3$: $f^2 = f_{9,\,4b} = t_{4b}$, which is the identity when $b$ is even and $t_4$, of order $2$, when $b$ is odd. Four maps of order $2$ and four of order $4$.
+  - $a = 5$: $f^2 = f_{25,\,6b} = t_{6b}$. For $b = 0, 4$ this is the identity: two maps of order $2$. For $b = 2, 6$ it is $t_4$: two maps of order $4$. For odd $b$, $6b$ is $2$ or $6$ modulo $8$, so $f^2$ has order $4$ and $f$ has order $8$: four maps.
+
+  Totals: order $2$: $1 + 8 + 4 + 2 = 15$; order $4$: $2 + 4 + 2 = 8$; order $8$: $4 + 4 = 8$; and $1 + 15 + 8 + 8 = 32$.
+source:
+  path: lessons/groups/products/11-holomorph.md
+  first: 738
+  last: 775
+solves: x.grp.products.holomorph.02
+techniques:
+- atom: tech.count-elements-by-order
+  citation: '[[tech.count-elements-by-order]], organised by the multiplier $a$.'
+references:
+- grp.products.affine-group-classes
+- grp.products.holomorph-of-cyclic
+- grp.products.pair-pentagon-and-affine-maps-of-z5
+- grp.zoo.f20-data-sheet
+- tech.count-elements-by-order
+annotations:
+  technique_note:
+  - '[[tech.count-elements-by-order]], organised by the multiplier $a$.'
+  related_uses:
+  - The same sorting by multiplier gives the table in [[grp.products.pair-pentagon-and-affine-maps-of-z5]]
+    and the order statistics on the data sheet [[grp.zoo.f20-data-sheet]]; counting elements of each order
+    tells groups of order $16$ apart in Exercise 17.

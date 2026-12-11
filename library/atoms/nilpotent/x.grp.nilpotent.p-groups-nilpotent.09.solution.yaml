@@ -1,0 +1,31 @@
+id: x.grp.nilpotent.p-groups-nilpotent.09.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  **Answer.** Any pair $(x, y)$ with the stated properties is accepted; there are $8$ of them. One is $x = \left(\begin{smallmatrix} 1 & 1 & 0 \\ 0 & 1 & 1 \\ 0 & 0 & 1 \end{smallmatrix}\right)$ and $y = \left(\begin{smallmatrix} 1 & 1 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{smallmatrix}\right)$. There is no subgroup isomorphic to $Q_8$ or to $C_8$.
+
+  Write $x = 1 + e_{12} + e_{23}$ and $y = 1 + e_{12}$, with $e_{ij}$ the matrix units. Over $\mathbb{F}_2$, $(1 + a)^2 = 1 + a^2$, so $x^2 = 1 + e_{13}$ and $x^4 = 1$: $x$ has order $4$, and $y^2 = 1$. Using $e_{12} e_{23} = e_{13}$ and that the other products of these units vanish, $y x = 1 + e_{23} + e_{13}$ and $y x y = 1 + e_{12} + e_{23} + e_{13}$, while $x^{-1} = 1 - a + a^2 = 1 + e_{12} + e_{23} + e_{13}$ for $a = e_{12} + e_{23}$. So $y x y = x^{-1}$. The powers of $x$ are $1$, $x$, $1 + e_{13}$ and $x^{-1}$, and $y$ is none of them, so $\langle x, y \rangle$ has order $8 = \lvert U_3(\mathbb{F}_2) \rvert$; it is $U_3(\mathbb{F}_2)$, and the relations show it is $D_4$.
+
+  Why there are $8$ pairs: in $D_4 = \langle x \rangle \cup \langle x \rangle y$ the elements of order $4$ are $x$ and $x^{-1}$, and the involutions other than the central one, $x^2$, are the four elements $x^j y$. Each $x^j y$ inverts $x$ and $x^{-1}$ and lies outside $\langle x \rangle$, so it generates the group with either of them; the central involution $x^2$ commutes with $x$, so it does not invert it. That gives $2 \cdot 4 = 8$ pairs.
+
+  A subgroup isomorphic to $Q_8$ would have order $8$, so it would be the whole group $D_4$; but $D_4$ has five elements of order $2$ ($x^2$, $y$, $xy$, $x^2 y$, $x^3 y$) and $Q_8$ has one. For $C_8$: every element is $1 + a$ with $a^3 = 0$, and $(1 + a)^4 = 1 + a^4 = 1$, so no element has order $8$. (Every group of order $8$ does embed in some unitriangular group over $\mathbb{F}_2$, by Proof C, in $U_8(\mathbb{F}_2)$.)
+source:
+  path: lessons/groups/nilpotent/03-p-groups-nilpotent.md
+  first: 707
+  last: 726
+solves: x.grp.nilpotent.p-groups-nilpotent.09
+techniques:
+- atom: tech.realise-inside-a-concrete-group
+  citation: '[[tech.realise-inside-a-concrete-group]].'
+references:
+- grp.nilpotent.p-groups-nilpotent.proof-embed-in-unitriangular-matrices
+- grp.zoo.heisenberg-p
+- tech.realise-inside-a-concrete-group
+- x.grp.nilpotent.p-groups-nilpotent.16
+annotations:
+  technique_note:
+  - '[[tech.realise-inside-a-concrete-group]].'
+  related_uses:
+  - '[[grp.nilpotent.p-groups-nilpotent.proof-embed-in-unitriangular-matrices]]; [[x.grp.nilpotent.p-groups-nilpotent.16]];
+    [[grp.zoo.heisenberg-p]], the case of odd $p$.'

@@ -1,0 +1,48 @@
+id: x.grp.cosets.cosets.12.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  (a) $a = ae \in aH \subseteq bK$, so $a \in bK$, and then $aK = bK$ because an element of a coset represents it ([[grp.cosets.coset-equality]]). So $aH \subseteq aK$. Multiplying both sides on the left by $a^{-1}$ preserves the inclusion, so $H \subseteq K$ (rule 4 of [[grp.cosets.set-product-laws]]).
+
+  (b) Apply (a) to $aH \subseteq bK$ and to $bK \subseteq aH$.
+
+  (c) For $x \in G$: $x \in aH$ exactly when $a^{-1} x \in H$, and $x \in aK$ exactly when $a^{-1} x \in K$. So $x \in aH \cap aK$ exactly when $a^{-1} x \in H \cap K$, that is, when $x \in a(H \cap K)$. ($H \cap K$ is a subgroup, but the argument does not need it.)
+
+  (d) $e = a e a^{-1} \in a H a^{-1}$. For two elements $a h a^{-1}$ and $a k a^{-1}$, with $h, k \in H$,
+
+  $$(a h a^{-1})(a k a^{-1})^{-1} = a h a^{-1} a k^{-1} a^{-1} = a (h k^{-1}) a^{-1} \in a H a^{-1},$$
+
+  using $(a k a^{-1})^{-1} = a k^{-1} a^{-1}$ and $h k^{-1} \in H$. By the one-step subgroup test, $a H a^{-1}$ is a subgroup. By rules 1 and 2 of [[grp.cosets.set-product-laws]], $(a H a^{-1}) a = a H (a^{-1} a) = aH$.
+
+  *In $S_3$.* Take $a = (1\,3)$. Conjugating $(1\,2)$ by $(1\,3)$ gives $(1\,3)(1\,2)(1\,3) = (2\,3)$, so $a H a^{-1} = \lbrace e, (2\,3) \rbrace$, and by (d)
+
+  $$(1\,3) H = \lbrace (1\,3), (1\,2\,3) \rbrace = \lbrace e, (2\,3) \rbrace (1\,3),$$
+
+  which can be checked directly: $(2\,3)(1\,3) = (1\,2\,3)$. This set is not a right coset of $H$: the right cosets of $H$ are $H$, $\lbrace (1\,3), (1\,3\,2) \rbrace$ and $\lbrace (2\,3), (1\,2\,3) \rbrace$. By the mirror image of (b), it is a right coset of $\lbrace e, (2\,3) \rbrace$ only.
+source:
+  path: lessons/groups/cosets/01-cosets.md
+  first: 739
+  last: 775
+solves: x.grp.cosets.cosets.12
+techniques:
+- atom: tech.turn-coset-equality-into-membership
+  citation: '[[tech.turn-coset-equality-into-membership]] in (a) and (c), where membership in a coset
+    $aH$ is rewritten as $a^{-1} x \in H$.'
+references:
+- grp.cosets.conjugate-of-coset
+- grp.cosets.conjugate-subgroup
+- grp.cosets.coset-equality
+- grp.cosets.cosets-characterised
+- grp.cosets.intersection-of-cosets
+- grp.cosets.set-product-laws
+- tech.turn-coset-equality-into-membership
+annotations:
+  technique_note:
+  - '[[tech.turn-coset-equality-into-membership]] in (a) and (c), where membership in a coset $aH$ is
+    rewritten as $a^{-1} x \in H$.'
+  related_uses:
+  - Part (d) is the start of conjugation of subgroups ([[grp.cosets.conjugate-subgroup]], [[grp.cosets.conjugate-of-coset]]).
+    Part (c) is the case $b = a$ of the statement that two cosets of $H$ and $K$ meet in a coset of $H
+    \cap K$ or not at all ([[grp.cosets.intersection-of-cosets]]). Part (b) is why [[grp.cosets.cosets-characterised]]
+    can speak of *the* subgroup of which $S$ is a left coset.

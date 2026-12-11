@@ -1,0 +1,53 @@
+id: grp.solvable.supersolvable-sylow-tower.proof-swap-neighbouring-factors
+kind: proof
+cluster: solvable
+status: draft
+body: |-
+  **Proof A of the tower theorem: exchange neighbouring factors that are in the wrong order.**
+
+  *Idea.* Two neighbouring factors of a chief series span a section of order $pq$. If $p < q$, a group of order $pq$ has only one subgroup of order $q$, so it can be moved to the bottom of the section; repeating this sorts the factors.
+
+  By [[grp.solvable.supersolvable-chief-factors]], every chief series of $G$ has all its factors of prime order; the orders, with multiplicity, multiply to $|G|$, so each $p_j$ occurs exactly $a_j$ times. Call a pair of factors of a chief series an *inversion* if the lower of the two has smaller order than the upper one. Among all chief series of $G$ choose one, $G = G_0 > G_1 > \dots > G_n = 1$, with the fewest inversions.
+
+  Suppose it has an inversion. Then it has one between neighbouring factors: if every factor, read from the bottom up, were at least as large as the next one up, then by transitivity every factor would be at least as large as every factor above it, and there would be no inversion. So for some $i$ the factor $G_i/G_{i+1}$ has prime order $p$, the factor $G_{i-1}/G_i$ just above it has prime order $q$, and $p < q$.
+
+  Work in $X = G_{i-1}/G_{i+1}$, a group of order $pq$ ([[grp.homs.correspondence]]). By Cauchy's theorem ([[grp.actions.cauchy]]) $X$ has a subgroup $Q/G_{i+1}$ of order $q$. Its index $p$ is the smallest prime dividing $|X|$, so it is normal in $X$ ([[grp.actions.smallest-prime-index]]); it is a Sylow $q$-subgroup of $X$, so, being normal, it is the only subgroup of $X$ of order $q$ ([[grp.sylow.normal-iff-unique]]). For $g \in G$, conjugation by $gG_{i+1}$ is an automorphism of $G/G_{i+1}$ that maps $X$ onto itself, because $G_{i-1}$ is normal in $G$; it therefore maps $Q/G_{i+1}$ onto a subgroup of $X$ of order $q$, which must be $Q/G_{i+1}$. So $Q/G_{i+1}$ is normal in $G/G_{i+1}$, and $Q$ is normal in $G$ ([[grp.homs.correspondence]]).
+
+  Replace $G_i$ by $Q$. The new chain $\dots > G_{i-1} > Q > G_{i+1} > \dots$ consists of normal subgroups of $G$; its new factors are $G_{i-1}/Q$, of order $p$, and $Q/G_{i+1}$, of order $q$, and all other factors are unchanged. A normal series whose factors have prime order cannot be refined (Proof B of [[grp.solvable.supersolvable-chief-factors]], step (b) $\Rightarrow$ (c)), so the new chain is a chief series. Count its inversions. The pair at positions $i-1$ and $i$ was an inversion and is not one now. A factor at any other position lies above both of these positions or below both, and the two orders at these positions are still $p$ and $q$, in the other order; so it forms the same number of inversions with them as before. Pairs not meeting these positions are unchanged. So the new chief series has one inversion fewer, against the choice of the old one. Hence the chosen series has no inversions, which is statement 1.
+
+  *Statement 2.* In that series the lowest $a_1 + \dots + a_j$ factors have orders $p_1, \dots, p_1, \dots, p_j, \dots, p_j$, so the term $G_{n - a_1 - \dots - a_j}$ is a normal subgroup of order $p_1^{a_1} \cdots p_j^{a_j}$. For $j = 1$ it is a Sylow $p_1$-subgroup, normal, and so the only one ([[grp.sylow.normal-iff-unique]]).
+
+  *Statement 3.* The top factor $G_0/G_1$ has order $p_k$, so $G_1$ is a normal subgroup of index $p_k$. $\blacksquare$
+source:
+  path: lessons/groups/solvable/09-supersolvable-groups.md
+  first: 350
+  last: 369
+cited_uses:
+- atom: grp.actions.cauchy
+  citation: '[[grp.solvable.supersolvable-chief-factors]], [[grp.actions.cauchy]], [[grp.actions.smallest-prime-index]],
+    [[grp.sylow.normal-iff-unique]], [[grp.homs.correspondence]].'
+- atom: grp.actions.smallest-prime-index
+  citation: '[[grp.solvable.supersolvable-chief-factors]], [[grp.actions.cauchy]], [[grp.actions.smallest-prime-index]],
+    [[grp.sylow.normal-iff-unique]], [[grp.homs.correspondence]].'
+- atom: grp.homs.correspondence
+  citation: '[[grp.solvable.supersolvable-chief-factors]], [[grp.actions.cauchy]], [[grp.actions.smallest-prime-index]],
+    [[grp.sylow.normal-iff-unique]], [[grp.homs.correspondence]].'
+- atom: grp.solvable.supersolvable-chief-factors
+  citation: '[[grp.solvable.supersolvable-chief-factors]], [[grp.actions.cauchy]], [[grp.actions.smallest-prime-index]],
+    [[grp.sylow.normal-iff-unique]], [[grp.homs.correspondence]].'
+- atom: grp.sylow.normal-iff-unique
+  citation: '[[grp.solvable.supersolvable-chief-factors]], [[grp.actions.cauchy]], [[grp.actions.smallest-prime-index]],
+    [[grp.sylow.normal-iff-unique]], [[grp.homs.correspondence]].'
+legacy_target: grp.solvable.supersolvable-sylow-tower
+references:
+- grp.actions.cauchy
+- grp.actions.smallest-prime-index
+- grp.homs.correspondence
+- grp.solvable.supersolvable-chief-factors
+- grp.sylow.normal-iff-unique
+annotations:
+  uses_note:
+  - '[[grp.solvable.supersolvable-chief-factors]], [[grp.actions.cauchy]], [[grp.actions.smallest-prime-index]],
+    [[grp.sylow.normal-iff-unique]], [[grp.homs.correspondence]].'
+  packaging:
+  - 'Extremal choice: a chief series with the fewest inversions, and a contradiction if it has any.'

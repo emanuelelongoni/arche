@@ -1,0 +1,53 @@
+id: grp.classification.standard-invariants.proof-carry-across
+kind: proof
+cluster: classification
+status: draft
+body: |-
+  **Proof of the five standard invariants: carry each property across.**
+
+  *Idea.* An isomorphism renames the elements and keeps the multiplication. Anything defined from the multiplication alone is renamed with them.
+
+  First, the inverse $\varphi^{-1} : H \to G$ is also an isomorphism. It is a bijection; for $x, y \in H$, applying $\varphi$ to $\varphi^{-1}(x)\varphi^{-1}(y)$ gives $xy$, because $\varphi$ is a homomorphism, and applying $\varphi$ to $\varphi^{-1}(xy)$ also gives $xy$; since $\varphi$ is injective, $\varphi^{-1}(xy) = \varphi^{-1}(x)\varphi^{-1}(y)$. So in each part it is enough to prove one direction, or one inclusion, and then apply it to $\varphi^{-1}$.
+
+  Also $\varphi(e) = e$: from $\varphi(e) = \varphi(ee) = \varphi(e)\varphi(e)$, multiply by $\varphi(e)^{-1}$. And $\varphi(g^k) = \varphi(g)^k$ for $k \ge 1$, by induction on $k$ from $\varphi(g^{k}) = \varphi(g^{k-1})\varphi(g)$.
+
+  1. $\varphi$ is a bijection from $G$ to $H$.
+
+  2. Let $G$ be abelian and $x, y \in H$. Since $\varphi$ is surjective, $x = \varphi(a)$ and $y = \varphi(b)$ for some $a, b \in G$, and $xy = \varphi(ab) = \varphi(ba) = yx$. So $H$ is abelian. The converse is the same argument for $\varphi^{-1}$.
+
+  3. Let $g \in G$ and $k \ge 1$. Then $g^k = e$ if and only if $\varphi(g^k) = \varphi(e)$, because $\varphi$ is injective; that is, if and only if $\varphi(g)^k = e$. So the positive integers $k$ with $g^k = e$ are exactly those with $\varphi(g)^k = e$. The order of an element is the least such $k$, or $\infty$ if there is none ([[grp.foundations.order-of-element]]), so $|\varphi(g)| = |g|$. Hence $\varphi$ maps the set of elements of order $d$ in $G$ into the set of elements of order $d$ in $H$, injectively, and $\varphi^{-1}$ maps the second set into the first. These two maps are inverse to each other, so the sets are in bijection.
+
+  4. Let $K \le G$. Then $\varphi(K)$ is a subgroup of $H$: it contains $\varphi(e) = e$, and for $a, b \in K$ we have $\varphi(a)\varphi(b)^{-1} = \varphi(ab^{-1}) \in \varphi(K)$, using $\varphi(b^{-1}) = \varphi(b)^{-1}$, which holds because $\varphi(b)\varphi(b^{-1}) = \varphi(e) = e$. Since $\varphi$ is injective, $|\varphi(K)| = |K|$. So $K \mapsto \varphi(K)$ sends subgroups of order $n$ of $G$ to subgroups of order $n$ of $H$, and $L \mapsto \varphi^{-1}(L)$ goes back; the two are inverse to each other.
+
+  5. Let $z \in Z(G)$ and $h \in H$. Since $\varphi$ is surjective, $h = \varphi(g)$ for some $g \in G$. Then $\varphi(z) h = \varphi(zg) = \varphi(gz) = h \varphi(z)$, so $\varphi(z) \in Z(H)$ ([[grp.cosets.centre]]). This shows $\varphi(Z(G)) \subseteq Z(H)$. The same argument for $\varphi^{-1}$ gives $\varphi^{-1}(Z(H)) \subseteq Z(G)$, and applying $\varphi$ to both sides gives $Z(H) \subseteq \varphi(Z(G))$. So $\varphi(Z(G)) = Z(H)$, and since $\varphi$ is injective the centres have the same order. $\blacksquare$
+
+
+  The five parts are one idea applied five times, so no second proof by a different idea is offered. The same idea proves that any property or quantity defined from the multiplication alone is an invariant: the number of conjugacy classes, the number of homomorphisms to $C_2$, the smallest size of a generating set, the isomorphism class of the automorphism group. Exercises 3 and 14 take up some of these.
+source:
+  path: lessons/groups/classification/01-what-classifying-means.md
+  first: 197
+  last: 220
+cited_uses:
+- atom: grp.cosets.centre
+  citation: '[[grp.homs.homomorphism]], [[grp.foundations.order-of-element]], [[grp.foundations.subgroup]],
+    [[grp.cosets.centre]].'
+- atom: grp.foundations.order-of-element
+  citation: '[[grp.homs.homomorphism]], [[grp.foundations.order-of-element]], [[grp.foundations.subgroup]],
+    [[grp.cosets.centre]].'
+- atom: grp.foundations.subgroup
+  citation: '[[grp.homs.homomorphism]], [[grp.foundations.order-of-element]], [[grp.foundations.subgroup]],
+    [[grp.cosets.centre]].'
+- atom: grp.homs.homomorphism
+  citation: '[[grp.homs.homomorphism]], [[grp.foundations.order-of-element]], [[grp.foundations.subgroup]],
+    [[grp.cosets.centre]].'
+legacy_target: grp.classification.standard-invariants
+references:
+- grp.cosets.centre
+- grp.foundations.order-of-element
+- grp.foundations.subgroup
+- grp.homs.homomorphism
+annotations:
+  uses_note:
+  - '[[grp.homs.homomorphism]], [[grp.foundations.order-of-element]], [[grp.foundations.subgroup]], [[grp.cosets.centre]].'
+  packaging:
+  - Direct, five times over.

@@ -1,0 +1,32 @@
+id: x.grp.actions.transitive-and-regular.13.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  Let $N$ act on $X$ by the same rule. By [[grp.actions.normal-subgroup-orbits-equal-size]] all orbits of $N$ have the same size $k$, and if there are $m$ of them then $mk = p$. Since $p$ is prime, $k = 1$ or $k = p$.
+
+  If $k = 1$, every orbit of $N$ is a single point, so every element of $N$ fixes every point; but some element of $N$ moves some point. Hence $k = p$ and $m = 1$: there is one orbit, and $N$ is transitive. If $N$ is finite, the size $p$ of that orbit divides $|N|$ by [[grp.actions.orbit-stabiliser-finite-count]]. $\blacksquare$
+
+  So in a faithful transitive action on a set of prime size, every normal subgroup other than $\lbrace e \rbrace$ is transitive. The hypothesis that $|X|$ is prime cannot be dropped: [[grp.actions.false-normal-subgroup-of-transitive-is-transitive]].
+source:
+  path: lessons/groups/actions/03-transitive-and-regular.md
+  first: 732
+  last: 749
+solves: x.grp.actions.transitive-and-regular.13
+techniques:
+- atom: tech.use-orbits-of-a-normal-subgroup-as-blocks
+  citation: '[[tech.use-orbits-of-a-normal-subgroup-as-blocks]].'
+references:
+- grp.actions.false-normal-subgroup-of-transitive-is-transitive
+- grp.actions.normal-subgroup-orbits-equal-size
+- grp.actions.orbit-stabiliser-finite-count
+- grp.linear.iwasawa
+- grp.permutations.primitive-group
+- tech.use-orbits-of-a-normal-subgroup-as-blocks
+annotations:
+  technique_note:
+  - '[[tech.use-orbits-of-a-normal-subgroup-as-blocks]].'
+  related_uses:
+  - A transitive action on a set of prime size is primitive, and the statement is the case of [[grp.permutations.primitive-group]]
+    that every normal subgroup of a primitive group that moves a point is transitive. The same step is
+    used in proving that $PSL_n(F)$ is simple ([[grp.linear.iwasawa]]).

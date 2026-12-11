@@ -1,0 +1,26 @@
+id: grp.cosets.poincare.proof-inject-into-pairs-of-cosets
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof B of Poincaré's inequality: a coset of $H \cap K$ is fixed by a pair of cosets.**
+
+  *Idea.* Send each coset of $H \cap K$ to the coset of $H$ and the coset of $K$ that contain it. Different cosets go to different pairs, so there are at most as many cosets of $H \cap K$ as pairs.
+
+  Define $\psi$ from $G/(H \cap K)$ to the set of pairs $G/H \times G/K$ by $\psi(g(H \cap K)) = (gH, gK)$. By Part 2 of [[grp.cosets.intersection-of-cosets]], $g(H \cap K) = g'(H \cap K)$ if and only if $gH = g'H$ and $gK = g'K$. The forward direction says that $\psi$ is well defined; the backward direction says that $\psi$ is injective. The set of pairs has $[G:H][G:K]$ elements, so $[G : H \cap K] \le [G:H][G:K]$. For finitely many subgroups the same argument, with tuples in place of pairs, is the proof of [[grp.cosets.poincare-several-subgroups]] below. $\blacksquare$
+source:
+  path: lessons/groups/cosets/05-poincare.md
+  first: 212
+  last: 226
+cited_uses:
+- atom: grp.cosets.intersection-of-cosets
+  citation: '[[grp.cosets.intersection-of-cosets]].'
+legacy_target: grp.cosets.poincare
+references:
+- grp.cosets.intersection-of-cosets
+- grp.cosets.poincare-several-subgroups
+annotations:
+  uses_note:
+  - '[[grp.cosets.intersection-of-cosets]].'
+  packaging:
+  - 'Direct: an explicit injection.'

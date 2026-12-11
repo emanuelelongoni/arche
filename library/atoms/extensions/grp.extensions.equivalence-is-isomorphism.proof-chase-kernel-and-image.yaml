@@ -1,0 +1,42 @@
+id: grp.extensions.equivalence-is-isomorphism.proof-chase-kernel-and-image
+kind: proof
+cluster: extensions
+status: draft
+body: |-
+  **Proof A of the short five lemma: chase an element through the kernel and through the image.**
+
+  *Idea.* An element killed by $\theta$ is killed by $\pi$, so it comes from $N$, where $\iota'$ sees it. An element of $G'$ agrees with some $\theta(g)$ modulo $\iota'(N)$, and $\iota'(N)$ is already in the image of $\theta$.
+
+  Let $\theta \colon G \to G'$ satisfy $\theta \circ \iota = \iota'$ and $\pi' \circ \theta = \pi$.
+
+  *$\theta$ is injective.* Let $g \in G$ with $\theta(g) = e$. Then $\pi(g) = \pi'(\theta(g)) = \pi'(e) = e$, so $g \in \ker \pi = \iota(N)$; write $g = \iota(n)$ with $n \in N$. Then $\iota'(n) = \theta(\iota(n)) = \theta(g) = e$, and $\iota'$ is injective, so $n = e$ and $g = \iota(e) = e$. A homomorphism with trivial kernel is injective.
+
+  *$\theta$ is surjective.* Let $g' \in G'$. Since $\pi$ is surjective there is $g \in G$ with $\pi(g) = \pi'(g')$. Then
+
+  $$\pi'\big(\theta(g)^{-1} g'\big) = \pi'(\theta(g))^{-1}\, \pi'(g') = \pi(g)^{-1}\, \pi'(g') = e ,$$
+
+  so $\theta(g)^{-1} g' \in \ker \pi' = \iota'(N)$; write $\theta(g)^{-1} g' = \iota'(m)$ with $m \in N$. Then
+
+  $$g' = \theta(g)\, \iota'(m) = \theta(g)\, \theta(\iota(m)) = \theta\big(g\, \iota(m)\big) .$$
+
+  *The inverse is a morphism.* The inverse of a bijective homomorphism is a homomorphism. From $\theta \circ \iota = \iota'$ we get $\theta^{-1} \circ \iota' = \theta^{-1} \circ \theta \circ \iota = \iota$, and from $\pi' \circ \theta = \pi$ we get $\pi \circ \theta^{-1} = \pi' \circ \theta \circ \theta^{-1} = \pi'$.
+
+  *Equivalence relation.* The identity of $G$ is a morphism from an extension to itself, so the relation is reflexive. It is symmetric because the inverse of a morphism is a morphism. It is transitive because if $\theta$ goes from $(G, \iota, \pi)$ to $(G', \iota', \pi')$ and $\theta'$ from there to $(G'', \iota'', \pi'')$, then $\theta' \theta \iota = \theta' \iota' = \iota''$ and $\pi'' \theta' \theta = \pi' \theta = \pi$. Equivalent extensions have isomorphic middle groups because $\theta$ is an isomorphism. $\blacksquare$
+source:
+  path: lessons/groups/extensions/01-extension-problem.md
+  first: 184
+  last: 207
+cited_uses:
+- atom: grp.extensions.extension
+  citation: '[[grp.extensions.extension]]; that a homomorphism with trivial kernel is injective ([[grp.homs.injective-iff-trivial-kernel]]).'
+- atom: grp.homs.injective-iff-trivial-kernel
+  citation: '[[grp.extensions.extension]]; that a homomorphism with trivial kernel is injective ([[grp.homs.injective-iff-trivial-kernel]]).'
+legacy_target: grp.extensions.equivalence-is-isomorphism
+references:
+- grp.extensions.extension
+- grp.homs.injective-iff-trivial-kernel
+annotations:
+  uses_note:
+  - '[[grp.extensions.extension]]; that a homomorphism with trivial kernel is injective ([[grp.homs.injective-iff-trivial-kernel]]).'
+  packaging:
+  - 'Direct: two element chases.'

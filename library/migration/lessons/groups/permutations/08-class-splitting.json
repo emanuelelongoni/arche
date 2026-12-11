@@ -1,0 +1,277 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.permutations.class-splitting",
+    "title": "Conjugacy classes of A_n: when a class of S_n splits",
+    "cluster": "grp.permutations",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.permutations.conjugacy-is-cycle-type",
+        "reason": "The classes of S_n are the cycle types. Part 3, that the permutations carrying x to y form one left coset of C_{S_n}(x), is the starting point of the theorem on the parities of conjugators and so of everything after it."
+      },
+      {
+        "id": "grp.permutations.conjugation-relabels",
+        "reason": "The proof of the cycle-type criterion checks that the swap of two cycles of equal length commutes with x; the pair, part 4 of the proof on parities of conjugators, the proofs on inverses and on A_5, the example of A_4, the example of which 5-cycles share a class and the example of classes that stay whole build or apply conjugators by applying a permutation to the entries of each cycle; so do Exercises 2, 3(a) and (b), 6 and 7."
+      },
+      {
+        "id": "grp.permutations.centraliser-of-permutation",
+        "reason": "The orders of centralisers in S_n in the pair and in Exercises 3(b), 4, 6(a), 9 and 12 come from the formula prod i^(m_i) m_i!."
+      },
+      {
+        "id": "grp.permutations.centraliser-distinct-cycle-lengths",
+        "reason": "The proof of the cycle-type criterion uses parts 1 and 3, that when the cycle lengths are pairwise distinct, fixed points included, the centraliser consists of the products of powers of the cycles, all even when the lengths are odd, and part 2, that the class then has n!/(k_1...k_m) elements; Exercises 6(d), 9 and 10 use part 1."
+      },
+      {
+        "id": "grp.permutations.centraliser-of-n-cycle",
+        "reason": "Part 1, that the centraliser in S_n of an n-cycle is the cyclic group it generates, is used in part 4 of the proof on parities of conjugators (the S_3 example), in the proof on A_5, in the example of which 5-cycles share a class, in the false statement about 5-cycles and in Exercises 2, 8 and 18; part 2, the same for an (n-1)-cycle with n at least 3, in Exercise 7(d)."
+      },
+      {
+        "id": "grp.permutations.count-by-cycle-type",
+        "reason": "The class sizes in the proofs on A_5 and on A_3, A_4, A_6 and A_7 and in Exercises 1 and 12(a) are the numbers n!/prod i^(m_i) m_i!."
+      },
+      {
+        "id": "grp.permutations.number-of-classes-of-sn",
+        "reason": "The count of the classes of A_n starts from the bijection between the classes of S_n and the partitions of n."
+      },
+      {
+        "id": "grp.permutations.conjugate-to-coprime-powers",
+        "reason": "The theorem on inverses, the false statement about 5-cycles and Exercise 13 use that x and its powers coprime to its order have the same cycle type."
+      },
+      {
+        "id": "grp.permutations.power-of-a-cycle",
+        "reason": "Exercise 13(e) uses that the cube of a 3-cycle is the identity, and part (d) that a power of a cycle coprime to its length is again a cycle of that length."
+      },
+      {
+        "id": "grp.permutations.disjoint-permutations-commute",
+        "reason": "The cycle-type criterion uses that a cycle of x commutes with x, because it commutes with each of the other cycles, which are disjoint from it; the proof on inverses uses that the inverted cycles commute, and Exercise 20 that a transposition of two new points commutes with x."
+      },
+      {
+        "id": "grp.permutations.sign",
+        "reason": "Every proof uses that sgn is a homomorphism onto the group with elements 1 and -1, so that parities multiply and a conjugate has the sign of the element conjugated."
+      },
+      {
+        "id": "grp.permutations.sign-of-a-cycle",
+        "reason": "Cycles of odd length are even and cycles of even length are odd; this decides which centralising elements are odd in the cycle-type criterion, and the signs of the conjugators and of the centraliser in the proof on A_5."
+      },
+      {
+        "id": "grp.permutations.sign-formulas",
+        "reason": "The count of classes of A_n and the proofs on A_5 and on A_3, A_4, A_6 and A_7 use that a cycle type is even exactly when it has an even number of parts of even length."
+      },
+      {
+        "id": "grp.permutations.alternating-group",
+        "reason": "A_n is a normal subgroup of index 2 of S_n whose other coset is the set of odd permutations; the definition of an A_n-class and every proof use it."
+      },
+      {
+        "id": "grp.permutations.subgroup-half-even",
+        "reason": "Proof B of the splitting criterion and Exercise 4 use that C_{S_n}(x) lies in A_n or meets it in a subgroup of index 2."
+      },
+      {
+        "id": "grp.permutations.three-cycles-conjugate-in-an",
+        "reason": "The example on 3-cycles compares the cycle-type criterion with this earlier theorem, whose proof is the special case of Proof A in which the odd centralising element is a transposition of two fixed points."
+      },
+      {
+        "id": "grp.cosets.conjugate",
+        "reason": "Conjugacy classes, in S_n and in A_n, are the classes of the equivalence relation of conjugacy in a group."
+      },
+      {
+        "id": "grp.cosets.centraliser",
+        "reason": "The splitting criterion is stated with the centraliser C_G(x) of an element, a subgroup."
+      },
+      {
+        "id": "grp.cosets.class-size-is-index",
+        "reason": "Part 4 of Proof A of the splitting criterion, Proof B and Exercise 4 use that the class of x in a finite group G has [G : C_G(x)] elements."
+      },
+      {
+        "id": "grp.cosets.lagrange",
+        "reason": "Part 4 of Proof A and Proof B of the splitting criterion turn indices into quotients of orders; the solution of Exercise 16 uses that the order of a subgroup divides the order of the group."
+      },
+      {
+        "id": "grp.cosets.normaliser",
+        "reason": "The remark after the proof on A_5 and Exercise 18 compute the normaliser of the subgroup generated by a cycle of prime length."
+      },
+      {
+        "id": "grp.cosets.index-two-normal",
+        "reason": "The solution of Exercise 14 uses that a subgroup of index 2 is normal, so that its cosets multiply like the signs; the solution of Exercise 17 uses it to deduce Exercise 14 from the case of a normal subgroup."
+      },
+      {
+        "id": "grp.cosets.normal-union-of-classes",
+        "reason": "The solution of Exercise 16 uses that a normal subgroup is a union of conjugacy classes."
+      },
+      {
+        "id": "grp.cosets.product-is-subgroup",
+        "reason": "The solution of Exercise 17 notes that H C_G(x) is a subgroup when H is normal."
+      },
+      {
+        "id": "grp.cosets.index-multiplicative",
+        "reason": "The solution of Exercise 17 shows that the number of pieces divides [G : H] by multiplying indices along H <= H C_G(x) <= G."
+      },
+      {
+        "id": "grp.actions.orbit-stabiliser",
+        "reason": "The solution of Exercise 17 counts the classes of H inside a class of G as an orbit, with stabiliser H C_G(x)."
+      },
+      {
+        "id": "grp.foundations.primitive-root-mod-p",
+        "reason": "Part (d) of the solution of Exercise 18 uses that the unit group modulo a prime p is cyclic."
+      },
+      {
+        "id": "grp.zoo.dn",
+        "reason": "The solution of Exercise 15 uses the relation s r s^-1 = r^-1 and that every reflection of D_n is r^j s."
+      },
+      {
+        "id": "grp.zoo.q8",
+        "reason": "The solution of Exercise 15 uses the conjugacy classes and the multiplication of Q_8."
+      }
+    ],
+    "techniques": [
+      "tech.fibres-are-cosets",
+      "tech.restrict-the-action-to-a-subgroup",
+      "tech.act-by-conjugation-on-elements",
+      "tech.compare-sizes-to-force-equality",
+      "tech.conjugate-by-relabelling",
+      "tech.work-cycle-by-cycle",
+      "tech.let-the-group-act",
+      "tech.build-normal-subgroups-from-classes",
+      "tech.model-a-cycle-as-z-mod-k",
+      "tech.tabulate-and-guess"
+    ],
+    "connections": [
+      {
+        "from": "grp.permutations.splitting-by-centraliser",
+        "rel": "generalises",
+        "to": "grp.permutations.three-cycles-conjugate-in-an",
+        "reason": "For n at least 5 a 3-cycle commutes with the odd transposition of two of its fixed points, so by part 1 of the criterion its class in S_n is one class of A_n; the earlier proof is Proof A with that transposition as the odd centralising element."
+      },
+      {
+        "from": "grp.permutations.class-splitting-in-an",
+        "rel": "uses",
+        "to": "grp.permutations.centraliser-distinct-cycle-lengths",
+        "reason": "When the parts of the cycle type are odd and pairwise distinct, the centraliser consists of products of powers of the cycles, all even, so the class splits."
+      },
+      {
+        "from": "grp.permutations.class-splitting-in-an",
+        "rel": "contrasts-with",
+        "to": "grp.permutations.conjugacy-is-cycle-type",
+        "reason": "In S_n the cycle type decides conjugacy; in A_n it does not, exactly for the types whose parts are odd and pairwise distinct."
+      },
+      {
+        "from": "grp.permutations.conjugate-to-inverse-in-an",
+        "rel": "contrasts-with",
+        "to": "grp.permutations.conjugate-to-coprime-powers",
+        "reason": "Every element of S_n is conjugate in S_n to its inverse; in A_7 a 7-cycle is not conjugate in A_7 to its inverse, because every permutation carrying it to its inverse is odd."
+      },
+      {
+        "from": "grp.permutations.number-of-classes-of-an",
+        "rel": "uses",
+        "to": "grp.permutations.number-of-classes-of-sn",
+        "reason": "The classes of A_n are counted by grouping them by the class of S_n, that is by the partition of n, that contains them."
+      },
+      {
+        "from": "grp.permutations.splitting-by-centraliser",
+        "rel": "uses",
+        "to": "grp.actions.orbit-stabiliser",
+        "reason": "Proof B restricts the conjugation action of S_n on the class of x to A_n and compares the index of C_{A_n}(x) in A_n with the index of C_{S_n}(x) in S_n; Exercise 17 does the same for any normal subgroup and counts the pieces by the orbit-stabiliser theorem."
+      },
+      {
+        "from": "grp.permutations.a5-simple",
+        "rel": "uses",
+        "to": "grp.permutations.classes-of-a5",
+        "reason": "Exercise 16 proves that A_5 is simple from its class sizes 1, 15, 20, 12, 12, since a normal subgroup is a union of classes containing the identity and its order divides 60."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/class_splitting.py"
+      ],
+      "attack": {
+        "date": "2026-12-05",
+        "objections": 23,
+        "open": 0,
+        "note": "two rounds: round 1 read the whole lesson; round 2 re-examined 18 units, the introduction and the assumes reasons"
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 99,
+      "last": 105,
+      "text": "# Conjugacy classes of $A_n$: when a class of $S_n$ splits\n\nThroughout, $S_n$ is the group of permutations of the set with elements $1, \\dots, n$, products are composed right to left, $(\\sigma\\tau)(i) = \\sigma(\\tau(i))$, and $A_n$ is the subgroup of even permutations ([[grp.permutations.alternating-group]]). Fixed points are written as cycles of length $1$ when a cycle type is listed: the cycle type of $(1\\,2\\,3)$ in $S_5$ is $3, 1, 1$. A part repeated $r$ times may be written with exponent $r$: $1^4$ is the type $1, 1, 1, 1$ and $3, 1^4$ is $3, 1, 1, 1, 1$. Two permutations are conjugate in $S_n$ exactly when they have the same cycle type ([[grp.permutations.conjugacy-is-cycle-type]]). This lesson asks when they are conjugate in $A_n$.\n\n## Two cases first"
+    },
+    {
+      "first": 134,
+      "last": 135,
+      "text": "## Statements"
+    },
+    {
+      "first": 203,
+      "last": 204,
+      "text": "## Proofs"
+    },
+    {
+      "first": 355,
+      "last": 356,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 449,
+      "last": 450,
+      "text": "## Exercises"
+    },
+    {
+      "first": 952,
+      "last": 1028,
+      "text": "## Techniques in this lesson\n\n**[[tech.fibres-are-cosets]]: the elements with a given effect form a coset.** The permutations carrying $x$ to $y$ form a left coset of $C_{S_n}(x)$; that is the whole content of the theorem on parities of conjugators, and it is used in the pair, in Exercises 2, 6, 7 and 18. Where else: [[grp.actions.transporter-is-coset]]; part 3 of [[grp.permutations.conjugacy-is-cycle-type]]; [[grp.homs.first-isomorphism]].\n\n**[[tech.restrict-the-action-to-a-subgroup]]: let only a subgroup act, and watch an orbit break up.** Proof B of the splitting criterion restricts the conjugation action of $S_n$ to $A_n$, with stabiliser $C_{S_n}(x) \\cap A_n$; Exercises 15 and 17 do the same for a subgroup of index $2$ and for a normal subgroup. Where else: [[grp.sylow.conjugacy]]; Exercise 5 of [[lesson.grp.actions.orbit-stabiliser]], [[x.grp.actions.orbit-stabiliser.05]].\n\n**[[tech.act-by-conjugation-on-elements]]: orbits are classes, stabilisers are centralisers.** Proof B of the splitting criterion and Exercise 4 read class sizes off centraliser orders. Where else: [[grp.actions.class-equation]], [[grp.permutations.centraliser-of-permutation.proof-divide-by-the-class-size]].\n\n**[[tech.compare-sizes-to-force-equality]]: prove an inclusion and let the count give equality.** In Proof B, the $A_n$-class of $x$ lies in the $S_n$-class and has as many elements when an odd permutation commutes with $x$. Where else: [[grp.permutations.centraliser-of-n-cycle.proof-count-the-n-cycles]], [[grp.cosets.product-formula]].\n\n**[[tech.conjugate-by-relabelling]]: compute a conjugate by renaming entries; find a conjugator by aligning cycles.** The proof of the cycle-type criterion (the swap of two equal cycles), the proofs on $A_5$ and on inverses, the example of which $5$-cycles share a class, and Exercises 2, 6 and 7. In Exercise 6(c) a different alignment of the same cycles changes the parity of the conjugator. Where else: [[grp.permutations.conjugacy-is-cycle-type]], [[grp.permutations.three-cycles-conjugate-in-an]].\n\n**[[tech.work-cycle-by-cycle]]: answer the question on each cycle and assemble.** The proof on inverses reverses each cycle separately and multiplies the signs; Exercise 6(d) does the same for a $3$-cycle and a disjoint $5$-cycle. Where else: [[grp.permutations.sign-formulas]], [[grp.permutations.order-from-cycle-type]].\n\n**[[tech.let-the-group-act]]: choose a set for the group to act on.** Exercise 17 lets $G$ act on the set of classes of $H$ inside one class of $G$. Where else: [[grp.actions.orbit-stabiliser]], [[grp.sylow.frattini-argument]].\n\n**[[tech.build-normal-subgroups-from-classes]]: a normal subgroup is a union of classes whose sizes add up to a divisor of the order.** Exercise 16. Where else: [[grp.permutations.a5-simple]], [[grp.permutations.normal-subgroups-of-s4]].\n\n**[[tech.model-a-cycle-as-z-mod-k]]: number the points of a cycle modulo its length.** Exercise 18, where the conjugators become the affine maps $i \\mapsto ki + c$. Where else: [[grp.permutations.centraliser-of-n-cycle]], [[grp.permutations.power-of-a-cycle.proof-model-the-cycle-as-addition-mod-k]].\n\n**[[tech.tabulate-and-guess]]: tabulate small cases and guess.** Exercise 19. Where else: [[x.grp.permutations.conjugacy.17]], [[grp.permutations.eg-order-landau-table]].\n\n**A move not in the registry: repair a conjugator with a centralising element.** When a conjugator has the wrong property (here the wrong parity; in Exercise 14, lying outside $H$), multiply it on the right by an element of the centraliser of the element being conjugated that has the opposite property: the conjugate does not change. It is used in Proof A of the splitting criterion, in Exercises 6(b), 14 and 20, and in [[grp.permutations.three-cycles-conjugate-in-an.proof-repair-the-parity-with-a-spare-transposition]]. It is not in the registry, so it is not tagged.\n\nExercises 1, 3, 5, 8, 9, 10, 11, 12, 13, 14 and 20 use none of the registered techniques; each says so in its solution, with what it does instead.\n\n## Connections\n\n- **What the lesson uses.** The relabelling formula and the fact that the conjugators form a coset of the centraliser ([[grp.permutations.conjugacy-is-cycle-type]]); the centraliser of a permutation, in the general form and for distinct cycle lengths ([[grp.permutations.centraliser-of-permutation]], [[grp.permutations.centraliser-distinct-cycle-lengths]]); the sign and its values on cycles ([[grp.permutations.sign]], [[grp.permutations.sign-of-a-cycle]]); and from the general theory, that the size of a class is the index of a centraliser ([[grp.cosets.class-size-is-index]]).\n- **What it generalises.** The theorem that $3$-cycles are conjugate in $A_n$ for $n \\ge 5$ ([[grp.permutations.three-cycles-conjugate-in-an]]) is the case of the splitting criterion where the odd centralising element is a transposition of two fixed points. The splitting criterion is itself the case $G = S_n$, $H = A_n$ of the statement for a subgroup of index $2$ (Exercise 14), which is the case of index $2$ of the count $[G : H\\,C_G(x)]$ for a normal subgroup (Exercise 17).\n- **What it contrasts with.** In $S_n$ the cycle type decides conjugacy and every element is conjugate to its inverse ([[grp.permutations.conjugacy-is-cycle-type]], [[grp.permutations.conjugate-to-coprime-powers]]). In $A_n$ the first fails for the types with odd, distinct parts, and the second fails for those among them with an odd number of parts congruent to $3$ modulo $4$.\n- **What uses it.** The simplicity of $A_5$ by class sizes (Exercise 16, [[grp.permutations.a5-simple]]); the data sheets of $A_4$ and $A_5$ ([[grp.zoo.a4]], [[grp.zoo.a5-classes]]); the automorphisms of $A_n$: conjugation by an odd permutation is an automorphism of $A_n$ that exchanges the two halves of each split class, so it is not conjugation by any element of $A_n$ ([[grp.permutations.aut-of-an]]).\n- **What it is easily confused with.** Splitting with \"every cycle odd\" (the fixed points must be counted, [[grp.permutations.false-splits-iff-all-cycles-odd]]); an odd conjugator with non-conjugacy ([[grp.permutations.false-odd-conjugator-means-not-conjugate-in-an]]); splitting with \"not conjugate to the inverse\" ([[grp.permutations.false-split-means-not-conjugate-to-inverse]]).\n\n## Check record\n\n**Written.** By one agent on 5 December 2026, from the blueprint entry for this lesson. Nothing in this file has been read by a mathematician.\n\n**Attack.** Two rounds; see \"Attack, round 1\" and \"Attack, round 2\" below. Every unit was examined in round 1 and is marked `attacked` (with `script` where the script asserts its concrete claims). Exercise 19, whose proof was re-argued after round 1 and marked `none`, was re-traced step by step in round 2, found complete, and is now marked `attacked`.\n\n**Script.** `checks/class_splitting.py` computes with permutations as tuples, composing right to left as the lesson does, and first checks its composition rule on a product computed by hand in the pair.\n\n*What earns the mark `script`.* The script asserts every concrete claim of these units: the pair (the three conjugators in $S_4$ and the six in $S_5$, with their signs, the two centralisers, and the $A_4$-class of $(1\\,2\\,3)$ with its fixed points); the classes of $A_5$, the powers of $x$ in each half, the two conjugators named in the proof, and the normaliser orders $20$ and $10$ of the remark; the class sizes of $A_3$, $A_4$, $A_6$ and $A_7$ by type, found by computing every class; the five examples (the classes of $A_3$ and $A_4$, the table of types for $n \\le 10$, the twenty-four $5$-cycles sorted by even rearrangements, the classes that stay whole in $A_5$, $A_6$, $A_7$); the witnesses of the six false statements; and the answers of Exercises 1 to 9, 12 and 16. In Exercise 3, part (e) is a statement about every odd $n$ and is checked only for odd $n < 40$; it is one line about a type with a single part.\n\n*Instances that do not earn the mark.* The general theorems are not marked `script`, since the script checks them on instances only: the theorem on parities of conjugators for every pair of conjugate elements of $S_4$ and $S_5$, with the $S_3$ example of part 4; the bound of two pieces, all four parts of the splitting criterion, the cycle-type criterion and its explicit odd centralising elements, by computing every class of $A_n$ for $2 \\le n \\le 7$; the count of classes for $n \\le 7$ by brute force and the values $e(n)$, $d(n)$ for $n \\le 8$ from the partitions; the theorem on inverses for every element of $A_n$ with $n \\le 7$, and the sign of the reversing permutation for every type with distinct odd parts and $n \\le 12$. Among the exercises: Exercise 13 for every class of $A_n$, $n \\le 7$, with its two witnesses; Exercise 15(a) for $3 \\le n \\le 10$ and 15(b) in full; Exercise 18, parts (a) to (c) for $p = 3, 5, 7$ and the rule of part (d) for every odd prime $p \\le 23$, with every cycle of $m_k$ listed in part (b); Exercise 19, the table and the hook bijection for $n \\le 14$, with the partitions listed for $8$ and $9$; Exercise 20, part (a) for every pair of conjugate elements of $A_n$ with $n \\le 5$, and the witness of part (b). Exercises 10, 11, 14 and 17 are not checked by the script. After round 1 the script also asserts: the exchange of the two halves by an odd $t$ in both directions; the claim of \"why it is tempting\" in [[grp.permutations.false-splits-iff-all-cycles-odd]] for every element of $A_3$ and $A_4$, with the identity as a witness; the centraliser $\\langle (1\\,2\\,3\\,4\\,5) \\rangle$ named in the solution of Exercise 6(a); the centraliser of $(1\\,2\\,3)$ in $S_4$ named in Exercise 9; the renumbering of Exercise 18 for $p = 5, 7$; and, in Exercise 19, that the nested hooks of every partition of $n \\le 14$ into distinct odd parts form a self-transposed partition with those hooks; and the cases $n = 1$ and $n = 2$ of the splitting theorems. After round 2 it also asserts: that the inverses of the $A_4$-class of $(1\\,2\\,3)$ form a second class, disjoint from it (the pair); that $(4\\,5)$ and $(1\\,4)(2\\,5)(3\\,6)$ are odd and commute with $(1\\,2\\,3)$ in $S_5$ and with $(1\\,2\\,3)(4\\,5\\,6)$ in $S_6$ ([[grp.permutations.false-splits-iff-all-cycles-odd]]); the factor $|K|/|[x]| = 2/[C : C \\cap A_n]$ of the comparison after Proof B, for every even type with $n \\le 7$; and in Exercise 18, for every odd prime $p \\le 23$, that there are $(p-1)/2$ non-zero squares and that $p(p-1)/2$ of the $p(p-1)$ affine maps are even.\n\n**Attack, round 1 (2026-12-05).** A second agent, given only the text, read the whole lesson, wrote its own permutation code composing right to left, and recomputed: every class of $A_n$ for $n \\le 8$ with its size by type; the splitting criterion, the cycle-type criterion and the theorem on inverses for every class with $n \\le 8$, including $n = 1, 2, 3$ and types with fixed points; $e(n)$, $d(n)$, $s(n)$ and $p(n)$; the pair; the powers of $x$ in each half of the $5$-cycles of $A_5$ and the normaliser orders $20/10$ and $42/21$; Exercises 1 to 8, 12, 15, 16, 17 (on $S_4$ with $H = V_4$ and $H = A_4$), 18 and 19; and the witnesses of all six false statements. It found no computational error. It raised the fifteen objections below: 1 *error*, 3 *gap*, 3 *unclear*, 8 *nit*. Each was re-derived before it was accepted. None is open, and no unit is disputed. The front matter is not a unit; objections on it were fixed in place.\n\n1. *error*, [[grp.permutations.false-splits-iff-all-cycles-odd]]. \"Why it is tempting\" said the false criterion holds for every example in $A_3$ and $A_4$, but the identity has all cycles odd and its class does not split. **Fixed:** it now says every element other than the identity, says why for the $3$-cycles and the products of two transpositions, and the Witness names the identity as a witness. The script asserts both.\n2. *gap*, [[grp.permutations.splitting-by-centraliser.proof-repair-the-conjugator-with-an-odd-centralising-element]], part 2, last sentence. The argument \"with $t^{-1}$ in place of $t$\" gives that conjugation by $t^{-1}$ carries $[x]$ onto $[t^{-1} x t]$, not onto $[x']$. **Fixed** as the attacker proposed: conjugation by $t$ is a bijection of $K$ with inverse conjugation by $t^{-1}$; it carries $[x]$ onto $[x']$, so it carries the complement $[x']$ onto the complement $[x]$.\n3. *nit*, [[grp.permutations.splitting-by-centraliser.proof-compare-centraliser-indices]], last paragraph. It showed only that conjugation by $t$ moves $[x]$, not that it exchanges the two classes. **Fixed:** conjugation by $t$ maps $K$ onto $K$ and so permutes its two $A_n$-classes; it moves one, so it exchanges them.\n4. *gap*, [[x.grp.permutations.class-splitting.17]]. The deduction of Exercise 14 stopped at \"one class, or two of equal size\" and did not give 14(c), that every element outside $H$ carries each piece onto the other. **Fixed:** when $C_G(x) \\subseteq H$ the stabiliser of $[x]_H$ is $H$, so every $g$ outside $H$ moves $[x]_H$, and a permutation of a two-element set that moves one element exchanges the two.\n5. *unclear*, [[x.grp.permutations.class-splitting.09]]. The solution called step 2 \"the only false assertion\" though it also said step 3's conclusion is false, and \"Where else\" said the argument is correct in $S_4$, where step 2's stated reason is still insufficient. **Fixed:** step 2 is \"the only invalid step\", the later conclusions being false but validly drawn; in $S_4$ the conclusion of step 2 is correct for a different reason, that the lengths $3$ and $1$ are distinct. The script asserts the centraliser of $(1\\,2\\,3)$ in $S_4$.\n6. *unclear*, Exercises 3, 6, 8 and 13, marked `marking=rule` though their statements ask for a proof. **Fixed for Exercise 6:** a `compute` exercise; \"if not, prove it\" is dropped, so a rule marks the verdict and, for a conjugate pair, the even conjugator; the solution still shows, for (a) and (d), one odd conjugator and an even centraliser. **Fixed for Exercise 8:** \"Show that no smaller $n \\ge 5$ works\" is dropped; the answer is the number $7$ and an element, and the solution still shows why $5$ and $6$ fail. **Answered for Exercises 3 and 13:** section 5 of the format, which the attacker could not read, defines `true-false` as \"a statement to settle, with a proof or a witness\", with the verdict rule-marked and the reason in the solution, which is what they ask.\n7. *unclear*, [[x.grp.permutations.class-splitting.16]], part (b). \"From the class sizes of $A_4$ alone\" named the method and was inaccurate, since the solution must also check that $V$ is closed under multiplication. **Fixed:** the phrase is removed.\n8. *nit*, [[x.grp.permutations.class-splitting.18]]. Numbering the points modulo $p$ in the statement handed over the technique [[tech.model-a-cycle-as-z-mod-k]]. **Fixed:** the statement now takes $x = (1\\,2\\,\\dots\\,p)$; the solution begins by renaming the point $p$ as $0$, which leaves the points $1, \\dots, p - 1$ and the listed cycles of the $m_k$ unchanged. The script checks the renaming for $p = 5, 7$.\n9. *gap*, [[x.grp.permutations.class-splitting.19]], part (b). Three steps of the hook bijection were asserted: that every cell lies in the hook with $i = \\min(a, b) \\le q$; that the nested hooks form the diagram of a partition; and that the two constructions undo each other. **Fixed:** the proof now shows that the diagonal cells are $(1, 1), \\dots, (q, q)$ and that every cell has $\\min(a, b) \\le q$; that the union of the nested hooks is closed under moving a cell left or up, hence is a partition diagram, symmetric, with the given hooks; and that both composites are the identity. These steps are new reasoning, so the unit is marked `none`.\n10. *nit*, [[x.grp.permutations.class-splitting.14]]. \"Conjugation by $t$ also carries the class of $x'$ onto the class of $t x' t^{-1}$\" used \"onto\" where only \"into\" had been argued. **Fixed:** conjugation by $t$ is a bijection of the $G$-class, which is the disjoint union of the two $H$-classes, and it carries the class of $x$ onto that of $x'$, so it carries the class of $x'$ onto that of $x$.\n11. *nit*, the `Uses` lists. **Fixed:** [[grp.permutations.sign]] and [[grp.permutations.disjoint-permutations-commute]] added to the proof on inverses; [[grp.permutations.sign]] to the proof of the cycle-type criterion; [[grp.permutations.sign-of-a-cycle]] to the proof on $A_5$; [[grp.permutations.alternating-group]] to Proof A of the splitting criterion; [[grp.permutations.conjugate-by-even-or-odd]] to Proof B. The `assumes` reasons for the sign of a cycle and for disjoint permutations commuting now name these uses.\n12. *nit*, the `assumes` reasons. The reason for [[grp.permutations.centraliser-of-n-cycle]] omitted part 4 of the proof on parities and Exercise 7(d), which uses part 2 (an $(n-1)$-cycle); the reason for [[grp.permutations.conjugation-relabels]] listed Exercise 20, which relabels nothing. **Fixed:** the first reason names both parts and their users; the second drops Exercise 20 and adds part 4 of the proof on parities and the example of which $5$-cycles share a class.\n13. *nit*, undefined symbols. **Fixed:** $m_i$ is defined where the formula $\\prod_i i^{m_i} m_i!$ appears in the pair and in Exercises 1 and 4; $p(m)$ is defined in the solution of Exercise 5; the introduction explains the exponent notation $1^4$, $3, 1^4$.\n14. *nit*, [[x.grp.permutations.class-splitting.08]]. \"$5 \\equiv 1 \\equiv 1$\" was garbled. **Fixed:** \"$5 \\equiv 1$ and $1 \\equiv 1 \\pmod 4$\".\n15. *nit*, the paragraph comparing the two proofs of [[grp.permutations.splitting-by-centraliser]]. It said \"a normal subgroup $H$ of any finite index\", but Exercise 17 assumes $G$ finite. **Fixed:** \"a normal subgroup $H$ of a finite group $G$\".\n\n**Attack, round 2 (2026-12-05).** A second attacker, given the text after the round-1 fixes, examined: the introduction; [[grp.permutations.pair-splitting-3-cycles-in-a4-and-a5]]; [[grp.permutations.false-splits-iff-all-cycles-odd]]; Proof A and Proof B of [[grp.permutations.splitting-by-centraliser]], with the paragraph comparing them; the proof of [[grp.permutations.class-splitting-in-an]]; the proof on $A_5$, with the remark on the normaliser; the proof of [[grp.permutations.conjugate-to-inverse-in-an]]; Exercises 1, 4, 5, 6, 8, 9, 14, 16, 17, 18 and 19; and the `assumes` reasons in the front matter. It wrote its own code composing right to left and recomputed every concrete claim in these units, and found no computational error; it re-traced Proof A part 2, the last paragraph of Proof B, Exercise 14(c), the index-$2$ deduction in Exercise 17 and every step of the hook bijection in Exercise 19, and found them correct. It judged the round-1 *error* and *gap* objections (1, 2, 4 and 9) resolved, so none was carried over. It raised the eight objections below: 1 *error*, 1 *gap*, 1 *unclear*, 5 *nit*. Each was re-derived before it was accepted. None is open, and no unit is disputed.\n\n1. *error*, [[grp.permutations.splitting-by-centraliser.proof-compare-centraliser-indices]], the paragraph comparing the proofs. It said the orbit of $x$ shrinks by the factor $[C : C \\cap A_n]$; the factor is $|K|/|[x]| = 2/[C : C \\cap A_n]$, so it is $2$ when $C \\le A_n$ and $1$ otherwise. **Fixed:** the factor is now $2/[C : C \\cap A_n] = [S_n : A_n C]$, by $2$ when $C \\le A_n$ and not at all otherwise. The script asserts the factor for every even type with $n \\le 7$.\n2. *nit*, the same paragraph. \"Parts 1 to 3 would go through for any group with a subgroup of index $2$\" overlooked that part 2 counts $|K|/2$ elements, meaningless for an infinite group; and Exercise 17 counts the pieces by an action, not by comparing indices. **Fixed:** parts 1 to 3 carry over \"with 'the two have the same size' in place of 'each with $|K|/2$ elements'\", and Exercise 17 is described as \"the same idea, made into an action of $G$ on the classes of $H$\".\n3. *gap*, [[x.grp.permutations.class-splitting.18]], part (c). It asks for the normaliser orders for a general odd prime, but the solution gave $|N_{A_p}(\\langle x \\rangle)|$ only for $p = 5, 7$; the general $p(p-1)/2$ appeared only in \"What else\", undeduced. **Fixed:** after the proof in (d), the solution counts the $(p-1)/2$ non-zero squares and deduces that $N_{A_p}(\\langle x \\rangle)$, the set of $m_k x^b$ with $k$ a square, has $p(p-1)/2$ elements; (c) points to it, and the sentence in \"What else\" is removed. The script asserts both counts for odd primes $p \\le 23$.\n4. *unclear*, [[grp.permutations.false-splits-iff-all-cycles-odd]], \"Where the argument fails\". \"Here $(4\\,5)$\" followed the last-named witness $(1\\,2\\,3)(4\\,5\\,6)$, which $(4\\,5)$ does not commute with. **Fixed:** it now names $(4\\,5)$ for $(1\\,2\\,3)$ in $A_5$ and $(1\\,4)(2\\,5)(3\\,6)$ for $(1\\,2\\,3)(4\\,5\\,6)$, and says that two fixed points count as two cycles of length $1$. The script asserts both swaps.\n5. *nit*, [[grp.permutations.pair-splitting-3-cycles-in-a4-and-a5]], Case 1. That the inverses of the four $3$-cycles form a second class of $A_4$ was asserted without a reason. **Fixed:** since $g x^{-1} g^{-1} = (g x g^{-1})^{-1}$, the inverses of a class form a class, and this one is disjoint from the first. The script asserts it.\n6. *nit*, [[grp.permutations.class-splitting-in-an.proof-exhibit-an-odd-centralising-element-or-count]]. First, the class size $n!/(k_1 \\cdots k_m)$ was credited to part 2 of [[grp.permutations.centraliser-distinct-cycle-lengths]], which the `assumes` reason described only as giving the centraliser. **Answered:** part 2 of that corollary states exactly that the element has $n!/(k_1 \\cdots k_m)$ conjugates in $S_n$, so the citation is right; the `assumes` reason now names parts 1, 2 and 3. Second, the Idea said \"powers of the cycles\". **Fixed:** \"products of powers of the cycles\".\n7. *nit*, [[x.grp.permutations.class-splitting.05]]. \"The smaller cases are listed in the theorem\" pointed to a theorem whose values for $n \\le 8$ are only script-checked. **Fixed:** it now cites [[grp.permutations.classes-of-small-an]] for $n = 3, 4, 6, 7$ and [[grp.permutations.classes-of-a5]] for $n = 5$, which prove the counts, and says that $A_2$ is trivial.\n8. *nit*, the `assumes` reasons. Several did not match where the lesson uses the unit. **Fixed:** the reason for [[grp.permutations.centraliser-of-permutation]] drops Proof B and \"the example of $A_5$\" and names the pair and Exercises 3(b), 4, 6(a), 9 and 12; [[grp.permutations.count-by-cycle-type]] names the proofs on $A_5$ and on $A_3$, $A_4$, $A_6$, $A_7$ and Exercise 12(a); [[grp.cosets.lagrange]] names part 4 of Proof A and Exercise 16; [[grp.cosets.class-size-is-index]] says \"part 4 of Proof A\"; [[grp.permutations.sign-formulas]] names $A_3$ and $A_4$; [[grp.permutations.conjugate-to-coprime-powers]] names the false statement about $5$-cycles; [[grp.permutations.subgroup-half-even]] names Exercise 4; [[grp.permutations.conjugation-relabels]] names the pair, the example of $A_4$, the example of classes that stay whole and Exercise 3(a) and (b); [[grp.permutations.centraliser-of-n-cycle]] names the example of which $5$-cycles share a class, the false statement about $5$-cycles and Exercise 8, which use $C_{S_5}(x) = \\langle x \\rangle$ or $C_{S_7}(x) = \\langle x \\rangle$ without citing it.\n\n*A further check, from the review of lesson 03.* The fixer of lesson 03 noted that the statements of [[grp.permutations.class-splitting-in-an]] and [[grp.permutations.splitting-by-centraliser]] would fail for $n = 1$, where $A_1 = S_1$ and the type $1$ has distinct odd parts. Both already assume $n \\ge 2$ and say why, as do [[grp.permutations.conjugators-of-one-parity]], [[grp.permutations.number-of-classes-of-an]] and [[grp.permutations.conjugate-to-inverse-in-an]]; [[grp.permutations.at-most-two-classes]] allows $n = 1$ and its proof treats it. For $n = 2$ the statements hold: $A_2 = \\lbrace e \\rbrace$, the type $1, 1$ repeats the part $1$, the odd $(1\\,2)$ commutes with $e$, nothing splits, and $e(2) + d(2) = 1 + 0 = 1$. No change was needed, so this is not counted among the objections; the script now asserts the cases $n = 1$ and $n = 2$ explicitly."
+    }
+  ],
+  "units": [
+    "grp.permutations.pair-splitting-3-cycles-in-a4-and-a5",
+    "grp.permutations.conjugate-by-even-or-odd",
+    "grp.permutations.conjugators-of-one-parity",
+    "grp.permutations.at-most-two-classes",
+    "grp.permutations.splitting-by-centraliser",
+    "grp.permutations.class-splitting-in-an",
+    "grp.permutations.classes-of-a5",
+    "grp.permutations.classes-of-small-an",
+    "grp.permutations.number-of-classes-of-an",
+    "grp.permutations.conjugate-to-inverse-in-an",
+    "grp.permutations.conjugators-of-one-parity.proof-cosets-of-the-centraliser",
+    "grp.permutations.at-most-two-classes.proof-two-odd-conjugations-make-an-even-one",
+    "grp.permutations.splitting-by-centraliser.proof-repair-the-conjugator-with-an-odd-centralising-element",
+    "grp.permutations.splitting-by-centraliser.proof-compare-centraliser-indices",
+    "grp.permutations.class-splitting-in-an.proof-exhibit-an-odd-centralising-element-or-count",
+    "grp.permutations.classes-of-a5.proof-apply-the-criterion-type-by-type",
+    "grp.permutations.classes-of-small-an.proof-test-each-even-cycle-type",
+    "grp.permutations.number-of-classes-of-an.proof-count-split-types-twice",
+    "grp.permutations.conjugate-to-inverse-in-an.proof-sign-of-the-cycle-reversing-permutation",
+    "grp.permutations.eg-class-splitting-a3-and-subgroup-conjugacy",
+    "grp.permutations.eg-class-splitting-a4",
+    "grp.permutations.eg-class-splitting-distinct-odd-types",
+    "grp.permutations.eg-class-splitting-which-5-cycles",
+    "grp.permutations.eg-class-splitting-classes-that-stay-whole",
+    "grp.permutations.false-same-type-conjugate-in-an",
+    "grp.permutations.false-every-class-splits",
+    "grp.permutations.false-splits-iff-all-cycles-odd",
+    "grp.permutations.false-5-cycle-conjugate-to-all-powers",
+    "grp.permutations.false-odd-conjugator-means-not-conjugate-in-an",
+    "grp.permutations.false-split-means-not-conjugate-to-inverse",
+    "x.grp.permutations.class-splitting.01",
+    "x.grp.permutations.class-splitting.02",
+    "x.grp.permutations.class-splitting.03",
+    "x.grp.permutations.class-splitting.04",
+    "x.grp.permutations.class-splitting.05",
+    "x.grp.permutations.class-splitting.06",
+    "x.grp.permutations.class-splitting.07",
+    "x.grp.permutations.class-splitting.08",
+    "x.grp.permutations.class-splitting.09",
+    "x.grp.permutations.class-splitting.10",
+    "x.grp.permutations.class-splitting.11",
+    "x.grp.permutations.class-splitting.12",
+    "x.grp.permutations.class-splitting.13",
+    "x.grp.permutations.class-splitting.14",
+    "x.grp.permutations.class-splitting.15",
+    "x.grp.permutations.class-splitting.16",
+    "x.grp.permutations.class-splitting.17",
+    "x.grp.permutations.class-splitting.18",
+    "x.grp.permutations.class-splitting.19",
+    "x.grp.permutations.class-splitting.20"
+  ]
+}

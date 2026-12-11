@@ -1,0 +1,24 @@
+id: grp.order.multiset-as-orbit.proof-sort-to-a-canonical-form.comparison
+kind: comparison
+cluster: order
+status: draft
+body: '**Comparing the two proofs.** The easy half (reordering keeps the multiplicities) is the same in
+  both. For the other half they differ in idea. Proof A builds the reordering directly, value by value,
+  and needs no order on $X$; its count goes through multiplicity functions, by stars and bars. Proof B
+  never builds a permutation from $a$ to $b$: it carries both to one representative, and so needs an order
+  on the values; its count goes through sorted tuples, by a shift. Proof B gives more: an algorithm (sort
+  both and compare) and a canonical name for each orbit. That is how cycle types are named: the cycle
+  lengths written in decreasing order, which is the sorted form for the reverse of the usual order on
+  whole numbers, a partition of $n$. Proof A generalises further: for any sets $I$ and $X$, two maps $I
+  \to X$ lie in one orbit of the group of bijections of $I$ exactly when their fibres over each value
+  have the same cardinality, with no order on $X$ needed (choosing one bijection between the fibres for
+  each value; with infinitely many values this uses the axiom of choice, [[grp.order.axiom-of-choice]]).'
+source:
+  path: lessons/groups/order/01-sets-families-multisets.md
+  first: 233
+  last: 254
+source_proof_group:
+- grp.order.multiset-as-orbit.proof-match-the-fibres
+- grp.order.multiset-as-orbit.proof-sort-to-a-canonical-form
+references:
+- grp.order.axiom-of-choice

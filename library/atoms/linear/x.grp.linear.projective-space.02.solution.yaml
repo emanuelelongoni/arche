@@ -1,0 +1,39 @@
+id: x.grp.linear.projective-space.02.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **Answer.** Fixed points: (a) $1$, (b) $5$, (c) $4$, (d) $1$, (e) $1$, (f) $0$. In each case the number of fixed lines is the same as the number of fixed points.
+
+  Fixed points are the points of the eigenspaces (statement 3 of [[grp.linear.projective-space-action]]), and a subspace of dimension $d$ over $\mathbb{F}_q$ has $(q^d - 1)/(q - 1)$ points.
+
+  (a) The matrix sends $(v_1, v_2, v_3)$ to $(v_3, v_1, v_2)$. Over $\mathbb{F}_2$ the only possible eigenvalue is $1$, and $v$ is fixed exactly when $v_1 = v_2 = v_3$. One point, $111$.
+
+  (b) $E_1 = \langle e_1, e_2 \rangle$ has $4$ points and $E_2 = \langle e_3 \rangle$ has $1$. Five points.
+
+  (c) $E_{12}(1)v = (v_1 + v_2, v_2, v_3)$. Eigenvalue $1$: $v_2 = 0$, a space of dimension $2$ with $4$ points. Eigenvalue $2$: the second and third coordinates give $v_2 = v_3 = 0$ and then the first gives $v_1 = 2v_1$, so $v = 0$. Four points.
+
+  (d) The matrix sends $v$ to $(v_1 + v_2, v_2 + v_3, v_3)$. Eigenvalue $1$: $v_2 = 0$ and $v_3 = 0$; one point, $\langle e_1 \rangle$. Eigenvalue $2$: the third coordinate gives $v_3 = 0$, then the second gives $v_2 = 0$, then the first gives $v_1 = 0$. One point.
+
+  (e) The matrix sends $v$ to $(2v_2, v_1, v_3)$. Eigenvalue $1$: $v_1 = 2v_2$ and $v_2 = v_1$ give $v_2 = 2v_2$, so $v_1 = v_2 = 0$; one point, $\langle e_3 \rangle$. Eigenvalue $2$: $v_3 = 2v_3$ gives $v_3 = 0$; $2v_2 = 2v_1$ and $v_1 = 2v_2$ give $v_1 = 2v_1$, so $v = 0$. One point.
+
+  (f) The matrix sends $v$ to $(v_3, v_1 + v_3, v_2)$. A fixed vector has $v_3 = v_1$, $v_2 = v_1 + v_3 = 0$ and $v_3 = v_2 = 0$, so $v = 0$. No point.
+
+  In $P^2$ the hyperplanes are the lines, and each element fixes as many hyperplanes as points (statement 2 of [[grp.linear.points-and-hyperplanes]]).
+source:
+  path: lessons/groups/linear/07-projective-space.md
+  first: 536
+  last: 572
+solves: x.grp.linear.projective-space.02
+techniques: []
+references:
+- grp.linear.eg-element-of-order-seven
+- grp.linear.fixed-points-of-mobius-maps
+- grp.linear.points-and-hyperplanes
+- grp.linear.projective-space-action
+annotations:
+  technique_note:
+  - None from the registry. Each part solves $gv = \lambda v$ and counts the points of the solution spaces.
+  related_uses:
+  - The same reading of fixed points as eigenlines sorts Möbius maps in [[grp.linear.fixed-points-of-mobius-maps]];
+    the matrix in (f) is that of [[grp.linear.eg-element-of-order-seven]].

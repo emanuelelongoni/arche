@@ -1,0 +1,33 @@
+id: grp.classification.eg-order-12-case-tree
+kind: example
+cluster: classification
+status: draft
+body: |-
+  **Example (the tree of cases).** Proof A is a tree with four forks, and every path from the top to a leaf meets three of them. At each fork one quantity is read off the group.
+
+  - **How many subgroups of order $3$?**
+    - Four. Then $G \cong A_4$.
+    - One, say $\langle a \rangle$, and it is normal. **What is a Sylow $2$-subgroup $P$?**
+      - Cyclic, $P = \langle b \rangle$. **Does $b$ fix $a$ or invert it?**
+        - It fixes $a$. Then $G \cong C_{12}$.
+        - It inverts $a$. Then $G \cong \mathrm{Dic}_3$.
+      - Not cyclic, $P \cong V_4$. **How many elements of $P$ fix $a$?**
+        - All four. Then $G \cong C_6 \times C_2$.
+        - Two. Then $G \cong D_6$.
+
+  The answers for the five groups themselves, with the number $n_2$ of subgroups of order $4$ added:
+
+  | Group | $n_3$ | $n_2$ | Sylow $2$-subgroup | Elements of it that fix $a$ |
+  |---|---|---|---|---|
+  | $C_{12}$ | $1$ | $1$ | $C_4$ | all four |
+  | $C_6 \times C_2$ | $1$ | $1$ | $V_4$ | all four |
+  | $A_4$ | $4$ | $1$ | $V_4$ | (no normal subgroup of order $3$) |
+  | $D_6$ | $1$ | $3$ | $V_4$ | two |
+  | $\mathrm{Dic}_3$ | $1$ | $3$ | $C_4$ | two |
+
+  Counted before any identification, the branch $n_3 = 1$ holds six actions. A homomorphism from $C_4$ to $\lbrace 1, -1 \rbrace$ is determined by the image of a generator, and either sign can be chosen, since $(-1)^4 = 1$: so there are two. A homomorphism from $V_4 = \lbrace e, x, y, xy \rbrace$ is determined by the images of the two generators $x$ and $y$, and any two signs $\varepsilon_x, \varepsilon_y$ can be chosen: the rule $x^j y^k \mapsto \varepsilon_x^j \varepsilon_y^k$, for $j, k \in \lbrace 0, 1 \rbrace$, respects products, because in $V_4$ the exponents add modulo $2$, the group $\lbrace 1, -1 \rbrace$ is abelian and each sign squares to $1$. So there are four. Six actions give four groups, the four leaves of the tree under $n_3 = 1$, because three of the four actions of $V_4$ give $D_6$.
+source:
+  path: lessons/groups/classification/06-order-12-completeness.md
+  first: 453
+  last: 477
+references: []

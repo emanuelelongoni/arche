@@ -1,0 +1,25 @@
+id: grp.free.eg-homs-out-of-d4
+kind: example
+cluster: free
+status: draft
+body: |-
+  **Example (all homomorphisms out of $D_4$ into three groups).** Use $D_4 \cong \langle r, s \mid r^4, s^2, srsr \rangle$ ([[grp.free.dihedral-presentation]]). By [[grp.free.homs-out-of-a-presentation]] the homomorphisms $D_4 \to H$ match the pairs $(x, y) \in H \times H$ with
+
+  $$x^4 = e, \qquad y^2 = e, \qquad (y x)^2 = e .$$
+
+  *Into $C_2$.* Every element of $C_2$ has square $e$, and $C_2$ is abelian, so $(yx)^2 = y^2 x^2 = e$. All $4$ pairs are solutions: $4$ homomorphisms.
+
+  *Into $V_4$.* The same reasoning, since $V_4$ is abelian and every element has square $e$: all $16$ pairs, so $16$ homomorphisms.
+
+  *Into $D_4$ itself.* Let $I$ be the set of elements of $D_4$ with square $e$: the identity, $\rho^2$ and the four reflections, six in all ([[grp.zoo.d4-elements-and-classes]]). Every element of $D_4$ has order $1$, $2$ or $4$, so $x^4 = e$ always holds. The conditions are $y \in I$ and $y x \in I$. For each of the $6$ choices of $y$, the element $x$ must lie in $y^{-1} I$, a set of $6$ elements, and every such $x$ works. So there are $6 \times 6 = 36$ endomorphisms of $D_4$.
+
+  *Automorphisms.* An endomorphism of a finite group is an automorphism exactly when it is onto, that is when $x$ and $y$ generate $D_4$. If $x$ has order $4$, it is $\rho$ or $\rho^3$; then $y$ cannot be $e$ or $\rho^2$, because $y x$ would be a rotation of order $4$, whose square is $\rho^2 \ne e$; and $y$ can be any of the four reflections, for then $y x$ is a reflection. The rotations $\rho^{\pm 1}$ and a reflection generate $D_4$. If $x$ has order at most $2$, then $x$ and $y$ are elements of square $e$ with $(yx)^2 = e$, so $yx = (yx)^{-1} = x^{-1} y^{-1} = x y$: they commute, and they generate a subgroup with at most $4$ elements. So there are $2 \times 4 = 8$ automorphisms. The count agrees with the one found by other means in [[grp.zoo.d4-automorphisms]].
+source:
+  path: lessons/groups/free/08-von-dyck.md
+  first: 426
+  last: 438
+references:
+- grp.free.dihedral-presentation
+- grp.free.homs-out-of-a-presentation
+- grp.zoo.d4-automorphisms
+- grp.zoo.d4-elements-and-classes

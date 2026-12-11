@@ -1,0 +1,28 @@
+id: x.grp.solvable.derived-subgroup.07.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  **Answer.** C, E, G, A, D. Lines B and F do not belong.
+
+  C introduces $q$, $a$ and $b$, which every other line uses. E proves the forward direction for one pair, and G draws the conclusion for $G'$ from it, so G follows E. A begins "Conversely", so it comes after the forward direction is finished, and D completes the converse from A. Line B assumes that $N$ is abelian, which is not a hypothesis and is not needed. Line F is false: $[b,a] = [a,b]^{-1}$, which differs from $[a,b]$ unless $[a,b]^2 = e$.
+source:
+  path: lessons/groups/solvable/02-derived-subgroup.md
+  first: 521
+  last: 544
+solves: x.grp.solvable.derived-subgroup.07
+techniques:
+- atom: tech.work-in-a-quotient
+  citation: '[[tech.work-in-a-quotient]].'
+references:
+- grp.nilpotent.central-series
+- grp.solvable.abelian-quotient-criterion
+- grp.solvable.abelian-quotient-criterion.proof-commutators-die-in-the-quotient
+- tech.work-in-a-quotient
+annotations:
+  technique_note:
+  - '[[tech.work-in-a-quotient]].'
+  related_uses:
+  - This is statement 2 of [[grp.solvable.abelian-quotient-criterion]], as proved in [[grp.solvable.abelian-quotient-criterion.proof-commutators-die-in-the-quotient]].
+    The same pattern with "central" in place of "abelian" ($N/M$ is central in $G/M$ exactly when $[N,
+    G] \le M$) builds the lower central series in [[grp.nilpotent.central-series]].

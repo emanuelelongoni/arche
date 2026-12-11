@@ -1,0 +1,20 @@
+id: grp.pgroups.eg-finite-2-subgroups-of-the-quaternions
+kind: example
+cluster: pgroups
+status: draft
+body: |-
+  **Example (the finite $2$-subgroups of the non-zero quaternions).** Let $\mathbb{H}$ be the real quaternions $a + bi + cj + dk$, with $i^2 = j^2 = k^2 = -1$ and $ij = k = -ji$. Every non-zero quaternion has an inverse, so the non-zero quaternions form a group $\mathbb{H}^\times$ under multiplication, and a product of two non-zero quaternions is not zero.
+
+  *One involution.* If $q^2 = 1$, then $(q - 1)(q + 1) = q^2 - 1 = 0$, so $q = 1$ or $q = -1$. So $-1$ is the only involution of $\mathbb{H}^\times$, and a finite subgroup of $\mathbb{H}^\times$ of even order contains it ([[grp.actions.cauchy]]). By the main theorem, a finite subgroup of $\mathbb{H}^\times$ whose order is a power of $2$ is cyclic or generalised quaternion.
+
+  *Both kinds occur.* Let $n \ge 3$ and $\zeta = \cos(2\pi/2^{n-1}) + i \sin(2\pi/2^{n-1})$, a complex number of order $2^{n-1}$ with $\zeta^{2^{n-2}} = -1$. Then $\langle \zeta \rangle$ is cyclic of order $2^{n-1}$. Since $j i j^{-1} = -i$, conjugation by $j$ sends $a + bi$ to $a - bi$, so $j \zeta j^{-1} = \zeta^{-1}$; and $j^2 = -1 = \zeta^{2^{n-2}}$. The $2^n$ quaternions $\zeta^a$ and $\zeta^a j$, $0 \le a < 2^{n-1}$, are different from one another (the first kind have the form $a' + b'i$, the second kind $c'j + d'k$), and the two relations show that a product of two of them is one of them. So they form a group of order $2^n$ in which $(\zeta, j)$ is a pair with data $(-1,\ 2^{n-2})$: it is $Q_{2^n}$. For $n = 3$, $\zeta = i$ and the group is $\lbrace \pm 1, \pm i, \pm j, \pm k \rbrace$. This is the matrix model of [[grp.pgroups.dihedral-quaternion-semidihedral]] in other clothes.
+
+  In a field the same argument gives more, and every finite subgroup of the non-zero elements is cyclic; Exercise 16 says what changes ([[grp.abelian.false-finite-subgroup-of-division-ring-cyclic]]).
+source:
+  path: lessons/groups/pgroups/12-unique-subgroup-of-order-p.md
+  first: 419
+  last: 427
+references:
+- grp.abelian.false-finite-subgroup-of-division-ring-cyclic
+- grp.actions.cauchy
+- grp.pgroups.dihedral-quaternion-semidihedral

@@ -1,0 +1,16 @@
+id: grp.series.false-two-series-have-a-common-refinement.witness
+kind: witness
+cluster: series
+status: draft
+body: |-
+  $V_4 = \lbrace e, a, b, ab \rbrace$, with the series $V_4 > \langle a \rangle > 1$ and $V_4 > \langle b \rangle > 1$. A common refinement would be a chain of subgroups containing both $\langle a \rangle$ and $\langle b \rangle$ as terms, and any two terms of a chain are comparable; but neither of $\langle a \rangle$ and $\langle b \rangle$ contains the other. In fact neither series has a proper refinement at all, since no subgroup lies strictly between $V_4$ and a subgroup of order $2$, or between that subgroup and $1$.
+
+  Order $4$ is the least possible among non-trivial groups. A group of order $2$ or $3$ has only the subgroups $1$ and $G$, so any series is $G$ repeated some number of times and then $1$ repeated some number of times, and two such series have the common refinement that repeats $G$ and $1$ as often as the more generous of the two. (The trivial group is degenerate: its series $1$ of length $0$ refines only to itself, so it has no common refinement with $1 \ge 1$.)
+
+  *Where the argument fails.* The refinement theorem produces two different refinements with matching factors, not one refinement of both. In the witness the two grid refinements are $V_4 \ge V_4 \ge \langle a \rangle \ge 1 \ge 1$ and $V_4 \ge V_4 \ge \langle b \rangle \ge 1 \ge 1$: equivalent, with different terms.
+source:
+  path: lessons/groups/series/04-schreier-refinement.md
+  first: 412
+  last: 422
+refutes: grp.series.false-two-series-have-a-common-refinement
+references: []

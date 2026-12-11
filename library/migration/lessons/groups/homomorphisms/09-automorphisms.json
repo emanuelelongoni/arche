@@ -1,0 +1,288 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.homs.automorphisms",
+    "title": "Automorphisms, conjugation and the inner automorphism group",
+    "cluster": "grp.homs",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.homs.homomorphism",
+        "reason": "The proof that conjugations are automorphisms checks the definition of a homomorphism for c_g and for g -> c_g."
+      },
+      {
+        "id": "grp.homs.kinds-of-homomorphism",
+        "reason": "The definition of the automorphism group starts from the definitions of endomorphism and automorphism given there."
+      },
+      {
+        "id": "grp.homs.composite-of-homomorphisms",
+        "reason": "The proof that Aut(G) is a group uses that a composite of homomorphisms is a homomorphism."
+      },
+      {
+        "id": "grp.homs.inverse-of-isomorphism",
+        "reason": "The proof that Aut(G) is a group uses that the inverse map of a bijective homomorphism is a homomorphism."
+      },
+      {
+        "id": "grp.homs.isomorphism-invariants",
+        "reason": "An automorphism keeps the order of each element and carries the centre onto the centre; the opening pair, the proposition on conjugacy classes, both proofs about S_3, Proof A that Inn(G) is never non-trivial cyclic (part 3: a copy of a cyclic group is cyclic), the example of D_4, the cyclic rows of the table of small groups and Exercises 4, 5, 10, 11, 12 and 14 use this."
+      },
+      {
+        "id": "grp.homs.determined-on-generators",
+        "reason": "The opening pair, both proofs that Aut(S_3) has at most six elements, Proof B for V_4, the example of D_4, the cyclic rows of the table of small groups, the false statement on abelian automorphism groups and Exercises 4, 11, 12 and 14 use that a homomorphism is fixed by its values on a generating set."
+      },
+      {
+        "id": "grp.homs.hom-preserves-structure",
+        "reason": "The example of Aut(Z), Proof B that Inn(G) is never non-trivial cyclic (c_a^m = c_{a^m} for every integer m) and Exercise 7 use that a homomorphism carries integer powers (in additive notation, integer multiples) to integer powers; so do f(2a) = 2f(a) in Exercise 4 and f(<r>) = <r> in the example of D_4 and in Exercise 12. That a homomorphism carries inverses to inverses is used in part 2 of Proof A on inner automorphisms, in the proof on conjugacy classes, in both proofs of the theorem on automorphisms fixing only e (f(b)f(a)^{-1} = f(ba^{-1}), f(a^{-1}) = f(a)^{-1} and the subgroup check of Proof B) and in Exercise 3 (psi(g^{-1}) = psi(g)^{-1})."
+      },
+      {
+        "id": "grp.homs.kernel-image-subgroups",
+        "reason": "Inn(G) is a subgroup of Aut(G) because it is the image of the homomorphism g -> c_g."
+      },
+      {
+        "id": "grp.homs.first-isomorphism",
+        "reason": "Proof A that G/Z(G) is isomorphic to Inn(G) applies the theorem to g -> c_g; Exercise 3 applies it to get Out(G) isomorphic to Out(H), and Exercise 11 to embed Out(Q_8) in a copy of S_3."
+      },
+      {
+        "id": "grp.cosets.centre",
+        "reason": "The kernel of g -> c_g is the centre Z(G); the theorem on inner automorphisms is stated with G/Z(G)."
+      },
+      {
+        "id": "grp.cosets.normal-subgroup",
+        "reason": "The theorem on inner automorphisms proves that Inn(G) is normal in Aut(G) by showing f Inn(G) f^{-1} = Inn(G) for every f."
+      },
+      {
+        "id": "grp.cosets.quotient-group",
+        "reason": "G/Z(G) and Out(G) = Aut(G)/Inn(G) are quotient groups."
+      },
+      {
+        "id": "grp.cosets.coset-equality",
+        "reason": "Proof B that G/Z(G) is isomorphic to Inn(G) uses that gZ = hZ exactly when h^{-1}g lies in Z, and the proof of the claims about Out(G) uses the same criterion in Aut(G)."
+      },
+      {
+        "id": "grp.cosets.quotient-by-centre-cyclic",
+        "reason": "Proof A that Inn(G) is never non-trivial cyclic is this statement carried across the isomorphism G/Z(G) -> Inn(G)."
+      },
+      {
+        "id": "grp.cosets.lagrange",
+        "reason": "Proof A of the theorem on inner automorphisms uses the count |G/H| = |G|/|H| of Lagrange's theorem, for H = Z(G); the example of D_4 and the solutions of Exercises 4 and 13 use that the order of a subgroup of a finite group divides the order of the group."
+      },
+      {
+        "id": "grp.cosets.order-of-element-divides",
+        "reason": "Exercise 15(a) uses that in a group of odd order no element has order 2, since the order of an element divides the order of the group."
+      },
+      {
+        "id": "grp.cosets.prime-order-cyclic",
+        "reason": "Exercise 2(c) uses that a group of order 2 or 3 is cyclic, and Exercise 10(b) that a group of order 2 is cyclic."
+      },
+      {
+        "id": "grp.cosets.centraliser",
+        "reason": "Exercise 13 uses that the centraliser C_G(x) is a subgroup, so that its order divides |G|."
+      },
+      {
+        "id": "grp.foundations.subgroup",
+        "reason": "Proof B of part 1 of the theorem on automorphisms fixing only e checks that the fixed points of an automorphism form a subgroup."
+      },
+      {
+        "id": "grp.foundations.subgroups-of-cyclic",
+        "reason": "Exercise 8 uses that every subgroup of a cyclic group is cyclic."
+      },
+      {
+        "id": "grp.foundations.inverse-of-product",
+        "reason": "The proof of the theorem on inversion and squaring, the computation c_g c_h = c_{gh} and the solution of Exercise 13 (f(xy) = (xy)^{-1} = y^{-1} x^{-1}) use (ab)^{-1} = b^{-1} a^{-1}."
+      },
+      {
+        "id": "grp.foundations.symmetric-group-of-set",
+        "reason": "Aut(G) is shown to be a group by showing that it is a subgroup of Sym(G)."
+      },
+      {
+        "id": "grp.foundations.even-order-involution",
+        "reason": "The second part of the theorem on fixed-point-free automorphisms and Exercise 15 use that a finite group of even order has an element of order 2."
+      },
+      {
+        "id": "grp.zoo.v4",
+        "reason": "The opening pair, the theorem on Aut(V_4) and several witnesses use V_4."
+      },
+      {
+        "id": "grp.zoo.s3",
+        "reason": "The opening pair and the theorem on Aut(S_3) use S_3 and its three transpositions."
+      },
+      {
+        "id": "grp.zoo.d4",
+        "reason": "The example of Aut(D_4), three false statements (on conjugations, on extending automorphisms and on cyclic Aut or Out) and Exercises 2(c), 8, 10 and 13 use D_4 with its conjugacy classes."
+      },
+      {
+        "id": "grp.zoo.q8",
+        "reason": "Exercises 1, 6, 10 and 11 use Q_8 and its multiplication rules, and Exercise 2(c) uses Q_8 as a group with Inn of order 4."
+      }
+    ],
+    "techniques": [
+      "tech.act-on-normal-subgroup-by-automorphisms",
+      "tech.show-normal-as-a-kernel",
+      "tech.identify-a-quotient-by-a-surjection",
+      "tech.pin-down-a-map-by-generator-images",
+      "tech.rule-out-cyclic-central-quotient",
+      "tech.identify-by-a-faithful-action-and-order",
+      "tech.compare-sizes-to-force-equality",
+      "tech.do-linear-algebra-over-fp",
+      "tech.transport-structure-along-an-isomorphism",
+      "tech.test-against-infinite-groups",
+      "tech.fibres-are-cosets",
+      "tech.conjugate-by-relabelling",
+      "tech.count-by-successive-choices",
+      "tech.distinguish-by-an-invariant",
+      "tech.tabulate-and-guess",
+      "tech.evaluate-a-product-two-ways",
+      "tech.drop-a-hypothesis",
+      "tech.search-the-small-groups-first"
+    ],
+    "connections": [
+      {
+        "from": "grp.homs.inner-automorphisms",
+        "rel": "uses",
+        "to": "grp.homs.first-isomorphism",
+        "reason": "Proof A applies the first isomorphism theorem to the homomorphism g -> c_g from G onto Inn(G), whose kernel is Z(G)."
+      },
+      {
+        "from": "grp.homs.inn-not-cyclic",
+        "rel": "uses",
+        "to": "grp.cosets.quotient-by-centre-cyclic",
+        "reason": "Inn(G) is isomorphic to G/Z(G), so Inn(G) is cyclic exactly when G/Z(G) is, and then G is abelian."
+      },
+      {
+        "from": "grp.homs.conjugation-automorphism",
+        "rel": "same-idea-as",
+        "to": "grp.cosets.conjugation-preserves-structure",
+        "reason": "Both rest on the computation g(xy)g^{-1} = (gxg^{-1})(gyg^{-1}); this lesson adds that g -> c_g is a homomorphism into Aut(G) with kernel Z(G)."
+      },
+      {
+        "from": "grp.homs.n-over-c",
+        "rel": "generalises",
+        "to": "grp.homs.inner-automorphisms",
+        "reason": "Taking H = G in the N/C theorem gives N_G(G) = G and C_G(G) = Z(G), and the image of conjugation is Inn(G); so the N/C theorem for H = G is the isomorphism G/Z(G) -> Inn(G)."
+      },
+      {
+        "from": "grp.homs.aut-of-v4",
+        "rel": "specialises",
+        "to": "grp.products.aut-of-elementary-abelian",
+        "reason": "V_4 is C_2 x C_2, and Proof B identifies Aut(V_4) with GL_2(F_2), the case p = 2, n = 2 of Aut(C_p^n) = GL_n(F_p)."
+      },
+      {
+        "from": "grp.homs.aut-of-s3",
+        "rel": "specialises",
+        "to": "grp.permutations.aut-of-sn",
+        "reason": "Aut(S_n) = Inn(S_n) is isomorphic to S_n for n other than 2 and 6; Proof A here, through the transpositions, is the case n = 3 of the argument there."
+      },
+      {
+        "from": "grp.homs.characteristic-subgroup",
+        "rel": "uses",
+        "to": "grp.homs.conjugation-automorphism",
+        "reason": "A characteristic subgroup is normal because each conjugation c_g is an automorphism, so g H g^{-1} = c_g(H) = H."
+      },
+      {
+        "from": "grp.homs.false-aut-of-product",
+        "rel": "contrasts-with",
+        "to": "grp.products.aut-of-product-factorwise",
+        "reason": "Aut(G) x Aut(H) is always a subgroup of Aut(G x H), and equality holds when the orders are coprime (C_2 x C_3) but fails for C_2 x C_2, where 1 x 1 sits inside a group of order 6."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/automorphisms.py"
+      ],
+      "attack": {
+        "date": "2026-12-05",
+        "objections": 27,
+        "open": 0,
+        "note": "two rounds: round 1 read the whole lesson; round 2 the 16 units changed in round 1, the units with an error or gap, the Techniques section and the front matter"
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 99,
+      "last": 105,
+      "text": "# Automorphisms, conjugation and the inner automorphism group\n\nThroughout, $G$ is a group with identity $e$. Maps are composed right to left: $fg$ means $f \\circ g$, so $(fg)(x) = f(g(x))$. Permutations also compose right to left, $(\\sigma\\tau)(i) = \\sigma(\\tau(i))$. For $g \\in G$ the map $c_g \\colon G \\to G$ is $c_g(x) = g x g^{-1}$, *conjugation by $g$*. The dihedral group $D_n$ has order $2n$ and is written $D_n = \\langle r, s \\rangle$ with $r^n = s^2 = e$ and $s r s^{-1} = r^{-1}$; its elements are $r^a s^\\varepsilon$ with $0 \\le a < n$ and $\\varepsilon \\in \\lbrace 0, 1 \\rbrace$.\n\n## Two cases first"
+    },
+    {
+      "first": 135,
+      "last": 136,
+      "text": "## Statements"
+    },
+    {
+      "first": 206,
+      "last": 207,
+      "text": "## Proofs"
+    },
+    {
+      "first": 442,
+      "last": 443,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 562,
+      "last": 563,
+      "text": "## Exercises"
+    },
+    {
+      "first": 914,
+      "last": 1005,
+      "text": "## Techniques in this lesson\n\n**[[tech.act-on-normal-subgroup-by-automorphisms]]: conjugation gives a homomorphism into the automorphism group, with the centraliser as kernel.** Here with the normal subgroup equal to $G$ itself: $g \\mapsto c_g$ maps $G$ to $\\operatorname{Aut}(G)$ with kernel $Z(G)$, in [[grp.homs.conjugation-automorphism]] and [[grp.homs.inner-automorphisms]]. The exercises only apply these theorems (Exercises 1 and 10 use that $g \\mapsto c_g$ is a homomorphism with kernel $Z(G)$) and do not make the move again. Where else: [[grp.homs.n-over-c]], the same with a subgroup $H$ and its normaliser; [[grp.sylow.order-pq]].\n\n**[[tech.show-normal-as-a-kernel]].** $Z(G)$ is normal because it is the kernel of $g \\mapsto c_g$ (the remark after the proof of [[grp.homs.conjugation-automorphism]]). Normality of $\\operatorname{Inn}(G)$ in $\\operatorname{Aut}(G)$ is not shown this way; it comes from the identity $f c_a f^{-1} = c_{f(a)}$. Where else: [[grp.homs.kernel-normal]], [[grp.permutations.alternating-group]], [[grp.cosets.core]].\n\n**[[tech.identify-a-quotient-by-a-surjection]].** Proof A that $G / Z(G) \\cong \\operatorname{Inn}(G)$; $\\operatorname{Out}(G) \\cong \\operatorname{Out}(H)$ in Exercise 3; the identification of $\\operatorname{Out}(Q_8)$ in Exercise 11. Where else: [[grp.homs.first-isomorphism]], [[grp.homs.second-isomorphism]], [[grp.homs.third-isomorphism]].\n\n**[[tech.pin-down-a-map-by-generator-images]].** The opening pair; Proof A for $S_3$ (injectivity of $\\rho$) and Proof B for $S_3$; Proof B for $V_4$ (injectivity of the restriction map); the upper bound in the example of $D_4$; the cyclic rows of [[grp.homs.eg-out-small-groups]]; the reason why $\\operatorname{Aut}(C_n)$ is abelian in [[grp.homs.false-aut-of-abelian-is-abelian]]; Exercises 4, 11, 12 and 14. Where else: [[grp.homs.aut-of-cyclic]], [[grp.products.semidirect-isomorphism-criterion]].\n\n**[[tech.rule-out-cyclic-central-quotient]].** [[grp.homs.inn-not-cyclic]] (Proof A), and through it Exercises 2(c), 8 and 10(b). Where else: [[grp.cosets.quotient-by-centre-cyclic]], [[grp.pgroups.order-p-squared]], [[grp.classification.order-8]].\n\n**[[tech.identify-by-a-faithful-action-and-order]].** Proof A for $S_3$ (on the transpositions), Proof B for $V_4$ (on the non-zero vectors), and $\\operatorname{Out}(Q_8)$ on the three subgroups of order $4$ in Exercise 11. Where else: [[grp.zoo.s4]], [[grp.sylow.simple-of-order-60]].\n\n**[[tech.compare-sizes-to-force-equality]].** $\\operatorname{Inn}(S_3) = \\operatorname{Aut}(S_3)$ from an inclusion and equal orders (both proofs); Proof B for $V_4$ (an injection between two sets of $6$ elements); the step \"exactly eight\" in the example of $D_4$; the cyclic rows of [[grp.homs.eg-out-small-groups]] (a surjective power map); Proof A of [[grp.homs.fixed-point-free-automorphism]] (injective on a finite set); Exercises 4, 11 ($\\operatorname{Out}(Q_8)$ embedded in a group of order $6$), 12 (an injective endomorphism of a finite group) and 15(a). Where else: [[grp.products.internal-direct-product]], [[grp.products.crt]].\n\n**[[tech.do-linear-algebra-over-fp]].** Proof B for $V_4$; Exercise 9. Where else: [[grp.products.aut-of-elementary-abelian]], [[grp.pgroups.elementary-abelian]].\n\n**[[tech.transport-structure-along-an-isomorphism]].** Exercise 3, Exercise 14 (the automorphism group of $C_2 \\times C_3$ read off from that of $C_6$), and the proposition [[grp.homs.automorphisms-permute-classes]], which carries orders, centres and classes along an automorphism. Where else: [[grp.actions.stabilisers-conjugate]], [[grp.homs.characteristic-subgroup]].\n\n**[[tech.test-against-infinite-groups]].** [[grp.homs.false-fixed-point-free-infinite]] on $\\mathbb{Z}$; Exercise 7 on $\\mathbb{Q}$, where the argument for $\\mathbb{Z}$ breaks. Where else: [[grp.zoo.z]], [[grp.zoo.q-and-q-mod-z]].\n\n**[[tech.fibres-are-cosets]].** Proof B of [[grp.homs.fixed-point-free-automorphism]]: the fibres of $a \\mapsto a^{-1} f(a)$ are the right cosets of the fixed subgroup; Proof B of part 3 of [[grp.homs.inner-automorphisms]]: the fibres of $g \\mapsto c_g$ are the cosets of $Z(G)$. Where else: [[grp.homs.fibres-of-homomorphism]], [[grp.actions.transporter-is-coset]].\n\n**[[tech.conjugate-by-relabelling]].** The table of the opening pair, Proof A for $S_3$ and Exercise 2(d): $\\sigma (a\\,b) \\sigma^{-1} = (\\sigma(a)\\,\\sigma(b))$. Where else: [[grp.permutations.conjugacy-is-cycle-type]].\n\n**[[tech.count-by-successive-choices]].** $|\\mathrm{GL}_2(\\mathbb{F}_2)| = 3 \\times 2$ in Proof B for $V_4$; the upper bounds $3 \\times 2$ in Proof B for $S_3$ and $2 \\times 4$ in the example of $D_4$; $4 \\times 2$ in Exercise 4 and $6 \\times 4$ in Exercise 11. Where else: [[grp.products.aut-of-elementary-abelian]].\n\n**[[tech.distinguish-by-an-invariant]].** The conjugacy class, kept by inner automorphisms, shows that $\\tau$ on $D_4$ and $\\rho$ on $Q_8$ (Exercise 6) are outer; the number of elements of order $2$ separates $D_4$ from $Q_8$ in Exercise 10. Where else: [[grp.homs.isomorphism-invariants]].\n\n**[[tech.tabulate-and-guess]].** Exercise 12. Where else: [[grp.homs.aut-of-cyclic]].\n\n**[[tech.evaluate-a-product-two-ways]].** Exercise 13, $f(xy)$ computed as $(xy)^{-1}$ and as $f(x)f(y)$; the same move proves [[grp.homs.inversion-automorphism]]. Where else: [[grp.foundations.exponent-two-abelian]].\n\n**[[tech.drop-a-hypothesis]].** The two false statements on automorphisms fixing only $e$, which drop finiteness and $ff = \\mathrm{id}$ in turn. Where else: every lesson's false statements.\n\n**[[tech.search-the-small-groups-first]].** The witnesses $C_3$, $V_4$, $D_4$, $D_5$ to the false statements, and Exercise 15. Where else: [[grp.zoo.counterexamples]].\n\nExercises 1, 5 and parts of 2 use none of these; each solution says what it uses instead.\n\n## Connections\n\n- **What the results use.** The automorphism group is a subgroup of $\\operatorname{Sym}(G)$, so it rests only on [[grp.homs.composite-of-homomorphisms]] and [[grp.homs.inverse-of-isomorphism]]. The isomorphism $G/Z(G) \\cong \\operatorname{Inn}(G)$ is the first isomorphism theorem ([[grp.homs.first-isomorphism]]) applied to $g \\mapsto c_g$, whose kernel is the centre ([[grp.cosets.centre]]). That $\\operatorname{Inn}(G)$ is never non-trivial cyclic is [[grp.cosets.quotient-by-centre-cyclic]] carried across that isomorphism.\n- **The same computation elsewhere.** That $c_g$ preserves products is also [[grp.cosets.conjugation-preserves-structure]]; this lesson adds the homomorphism $g \\mapsto c_g$ and its kernel.\n- **What uses these results.** Lesson [[grp.homs.characteristic-subgroup]] needs that every $c_g$ is an automorphism: a subgroup carried to itself by every automorphism is in particular normal. The N/C theorem [[grp.homs.n-over-c]] generalises $G/Z(G) \\cong \\operatorname{Inn}(G)$ from $G$ acting on itself to a normaliser acting on a subgroup. [[grp.homs.aut-of-cyclic]] computes $\\operatorname{Aut}(C_n)$, which this lesson only quotes. The holomorph ([[grp.products.holomorph]]) is a larger group in which every automorphism of $G$ becomes a conjugation ([[grp.products.automorphisms-become-inner]]), which is one way to understand why outer automorphisms exist at all.\n- **What specialises or generalises them.** $\\operatorname{Aut}(V_4) \\cong \\mathrm{GL}_2(\\mathbb{F}_2)$ is the smallest case of $\\operatorname{Aut}(C_p^n) \\cong \\mathrm{GL}_n(\\mathbb{F}_p)$ ([[grp.products.aut-of-elementary-abelian]]). $\\operatorname{Aut}(S_3) = \\operatorname{Inn}(S_3)$ is the case $n = 3$ of [[grp.permutations.aut-of-sn]]; for $n = 6$ the analogue fails ([[grp.permutations.outer-automorphism-of-s6]]). The automorphism groups of $D_4$ and $Q_8$ are part of [[grp.pgroups.aut-of-small-p-groups]].\n- **What they are easily confused with.** Not every automorphism is inner, even with trivial centre; the automorphism group of an abelian group need not be abelian; $\\operatorname{Aut}$ of a direct product is not the product of the $\\operatorname{Aut}$s unless the orders are coprime ([[grp.products.aut-of-product-factorwise]]); groups with isomorphic automorphism groups need not be isomorphic. Each is a false statement above with a witness.\n- No connection was looked for outside group theory.\n\n## Check record\n\n**Written** on 4 December 2026.\n\n**Attack, round 1 (5 December 2026).** An independent agent, given only this file, read and examined the whole lesson. It re-derived every proof and every exercise solution by hand (the table of conjugations of the opening pair, right to left; the classes of $D_4$; the four cases for $\\tau$ and $\\tau^2 = c_r$; the conjugations in $Q_8$; the exponent check for $f_{k,j}$; the counting in Exercise 13; the cubes in the Heisenberg group of Exercise 15(b)), and in throwaway scripts brute-forced $\\operatorname{Aut}$ and $\\operatorname{Inn}$ for $C_2$ to $C_6$, $V_4$, $C_2 \\times C_3$, $S_3$, $D_4$, $Q_8$, $D_5$, $\\mathbb{Z}/4 \\times \\mathbb{Z}/2$ and $D_n$ for $n = 2, \\dots, 8$. Every number in the lesson matched. It raised sixteen objections: one false sentence, gaps in the bookkeeping of assumptions and techniques, a few unsupported steps, and wording. All sixteen were checked independently and found correct, and all sixteen were fixed: by changes to the text, and for objection 11 by changes to the marks. None is open, and no unit is disputed. Every unit was examined in this round, and every change below answers an objection on the unit changed, so every unit is marked `attacked`.\n\n1. **`grp.homs.eg-out-small-groups`, error.** \"$S_3$ is the only group in the table all of whose automorphisms are inner\" is false: $C_2$ is in the table and its only automorphism, the identity, is $c_e$. *Fixed:* \"Apart from $C_2$, whose only automorphism is the identity map $c_e$, $S_3$ is the only group in the table all of whose automorphisms are inner.\" The script now asserts that $C_2$ and $S_3$ are the only rows with $\\operatorname{Out}$ trivial.\n2. **Techniques section, `x.grp.homs.automorphisms.01`, `x.grp.homs.automorphisms.10`, gap.** The entry for [[tech.act-on-normal-subgroup-by-automorphisms]] said the technique was \"used again in Exercises 1 and 10\", while those exercises do not list it and the section ends by saying Exercise 1 uses no technique. *Fixed:* the exercises only apply the theorem that $g \\mapsto c_g$ is a homomorphism with kernel $Z(G)$; they do not themselves let a group act on a normal subgroup. The entry now says so, and the exercises' lines and the closing sentence are unchanged.\n3. **Front matter `assumes`, gap.** Eight results used as warrants were missing. *Fixed:* [[grp.homs.homomorphism]], [[grp.foundations.inverse-of-product]] (now also cited in the proof of $c_g c_h = c_{gh}$), [[grp.foundations.subgroup]], [[grp.cosets.prime-order-cyclic]], [[grp.foundations.subgroups-of-cyclic]], [[grp.cosets.order-of-element-divides]] and [[grp.cosets.centraliser]] (for Exercise 13) were added with reasons. [[grp.homs.aut-of-cyclic]] is the next lesson of the route, so it is not assumed; instead the table of small groups now derives its cyclic rows directly (an automorphism of $C_n = \\langle g \\rangle$ is fixed by $f(g)$, an element of order $n$, and each power map $x \\mapsto x^k$ with $g^k$ of order $n$ is a surjective endomorphism), and the false statement on abelian automorphism groups gives its own reason why $\\operatorname{Aut}(C_n)$ is abelian (every automorphism is a power map, and power maps commute). Both keep [[grp.homs.aut-of-cyclic]] only as a pointer forward. The script asserts the cyclic rows in the new form.\n4. **Front matter, reasons of `assumes`, nit.** Several reasons understated where the result is used. *Fixed:* [[grp.cosets.lagrange]] now names Proof A on inner automorphisms, whose text and *Uses* line now cite it; [[grp.homs.determined-on-generators]] names the opening pair, Proof B for $V_4$, the cyclic rows and the false statement on abelian automorphism groups; [[grp.homs.hom-preserves-structure]] names Proof B that $\\operatorname{Inn}(G)$ is never non-trivial cyclic; [[grp.homs.isomorphism-invariants]] names Proof A of that theorem, the opening pair, the cyclic rows and Exercises 4, 5, 12 and 14; [[grp.zoo.d4]] names the three false statements and Exercises 2(c) and 8. The attacker's doubt about Exercise 6 was right: its solution argues through Exercise 1 and conjugacy classes and does not use the invariants of an isomorphism, so Exercise 6 was removed from that reason.\n5. **`grp.homs.inn-not-cyclic.proof-inside-inn`, gap.** Proof B proved only the first sentence of the theorem. *Fixed:* it now ends with the one-line proof of the second sentence from part 3 of [[grp.homs.conjugation-automorphism]], saying that it is the same as in Proof A; the comparison of the two proofs says that they differ only in the first sentence.\n6. **`x.grp.homs.automorphisms.03`, gap.** \"In consequence $\\operatorname{Out}(G) \\cong \\operatorname{Out}(H)$\" had no argument. *Fixed:* the solution now shows that the composite of $\\Psi$ with the projection onto $\\operatorname{Out}(H)$ is surjective with kernel $\\operatorname{Inn}(G)$, and applies [[grp.homs.first-isomorphism]]; the Techniques line and the Techniques section now credit [[tech.identify-a-quotient-by-a-surjection]] to this step.\n7. **`x.grp.homs.automorphisms.12`, unclear.** The range of $k$ was not given, so \"all different\" was false as written ($k$ and $k + n$ give one map), and it was not argued. *Fixed:* the claim now has $1 \\le k < n$, and a paragraph shows that different pairs $(k, j)$ give maps that differ at $r$ or at $s$. The script asserts that the $n\\varphi(n)$ maps are different and are all the automorphisms, for $n = 3, \\dots, 8$.\n8. **`grp.homs.false-aut-not-cyclic`, unclear.** \"Neither $\\operatorname{Aut}(G)$ nor $\\operatorname{Out}(G)$ is of that form\" is false in particular cases ($\\operatorname{Aut}(S_3) \\cong S_3 / Z(S_3)$). *Fixed:* \"is in general a quotient of $G$ by a central subgroup\", followed by the case $S_3$, where it is, and the witness $C_3$, where $\\operatorname{Aut}(C_3)$ has $2$ elements and is not a quotient of $C_3$ at all.\n9. **`x.grp.homs.automorphisms.07`, unclear.** The solution said that \"$f(1)$ generates $\\mathbb{Q}$\" has no meaning; it has one, and is false. *Fixed:* the solution now says that surjectivity makes $f(1)$ a generator of $f(\\langle 1 \\rangle)$, which is all of $\\mathbb{Q}$ only if $1$ generates $\\mathbb{Q}$; no element does, as $\\mathbb{Q}$ is not cyclic; and $x \\mapsto 2x$ is an automorphism with $c = 2$.\n10. **`x.grp.homs.automorphisms.14`, unclear.** For a rule-marked question, \"In which cases\" left open which groups count as products. *Fixed:* the exercise now asks, for each of the two direct products $C_2 \\times C_2$ and $C_2 \\times C_3$, whether the equation holds. The answer is unchanged.\n11. **Marks of `x.grp.homs.automorphisms.02`, `.12`, `.13`, `.15`, unclear.** These carried `script` although parts of their answers are general theorems that a script checks only on instances; the record itself said so for Exercise 13. *Fixed:* following the rule below, the mark `script` was removed from Exercises 2, 12, 13 and 15, and, for the same reason, from Exercises 5 (the answer to a find-flaw is the wrong step) and 10 (part (b) is a proof). The script's output lines for these exercises say which parts are asserted.\n12. **`x.grp.homs.automorphisms.02` (d), nit.** The citation of [[grp.homs.aut-of-s3]] for \"they correspond to the permutations of the transpositions that fix $(1\\,2)$\" did not match the statement of that theorem. *Fixed:* the solution now argues from the statement: every automorphism is $c_\\sigma$ for exactly one $\\sigma$, and by relabelling $c_\\sigma$ fixes $(1\\,2)$ exactly when $\\sigma$ maps $\\lbrace 1, 2 \\rbrace$ onto itself, that is $\\sigma \\in \\lbrace e, (1\\,2) \\rbrace$. The script asserts this.\n13. **`grp.homs.false-fixed-point-free-infinite`, nit.** It appealed to Proof B \"in any case\", while Proof B was stated for finite groups. *Fixed:* Proof B now describes the fibres for any group, finite or not, and brings in finiteness only for the count $[G : F]$; the false statement says that this first part uses no finiteness and gives injectivity only.\n14. **`grp.homs.fixed-point-free-automorphism.proof-fibres-of-phi`, nit.** The step $ba^{-1} \\in F \\iff b \\in Fa$ is about right cosets but cited the left-coset criterion. *Fixed:* the step is now proved in one line in the text, and the citation and the *Uses* entry were removed.\n15. **`grp.homs.pair-s3-and-v4`, nit.** Case B checked products of two non-identity elements only. *Fixed:* it now adds that a product with $e$ as a factor is the other factor, and $\\pi(e) = e$.\n16. **Techniques section and the exercises' Techniques lines, nit.** The section credited [[tech.identify-a-quotient-by-a-surjection]] to Exercise 11, whose line did not list it, and credited [[tech.count-by-successive-choices]] to too few places. *Fixed:* Exercise 11's line now lists the first, and Exercise 4's line lists the second; the section's entry for the second now also names Proof B for $S_3$ ($3 \\times 2$), the example of $D_4$ ($2 \\times 4$) and Exercise 4 ($4 \\times 2$).\n\n**Found while answering.** The script's blocks for Exercises 5 and 6 checked the wrong objects: the block for Exercise 5 checked a count in $D_4$, not $D_5$, and the block for Exercise 6 checked $\\tau^2$ in $D_4$, not the automorphism $\\rho$ of $Q_8$. Both were rewritten: the first asserts the concrete parts of Exercise 5 in $D_5$ (trivial centre, the reflections as the elements of order $2$, the classes $\\lbrace r, r^4 \\rbrace$ and $\\lbrace r^2, r^3 \\rbrace$, the witness $r^a s^\\varepsilon \\mapsto r^{2a} s^\\varepsilon$, the count $20$), the second asserts that $\\rho$ is an automorphism of order $3$ that is not inner; $\\tau^2 = c_r$ is now asserted under the example of $D_4$. The block for [[grp.homs.aut-of-v4]] was also made to assert the theorem's claims directly, the block for Exercise 4 now asserts that exactly $(0, 0)$ and $(2, 0)$ are fixed by all automorphisms and that $\\alpha$, $\\beta$ and $x \\mapsto 3x$ move the rest, and the block for Exercise 11 asserts that the action on the three subgroups of order $4$ gives all six permutations.\n\n**Attack, round 2 (5 December 2026).** An independent agent, given only this file, examined the units changed in round 1 and those that had an error or gap objection: the opening pair, the proof that conjugations are automorphisms, Proof A of the theorem on inner automorphisms, Proof B that $\\operatorname{Inn}(G)$ is never non-trivial cyclic, Proof B (fibres of $\\varphi$) of the theorem on automorphisms fixing only $e$, the table of small groups, the false statements on abelian automorphism groups, on infinite groups and on cyclic $\\operatorname{Aut}$ or $\\operatorname{Out}$, Exercises 1, 2, 3, 4, 7, 10, 11, 12 and 14, the Techniques section and the front matter. It redid the opening table, the conjugations in $Q_8$, the order of the lines in Exercise 7, the exponent identity for $f_{k,j}$ and the fibre equivalence by hand, and in a throwaway script brute-forced $\\operatorname{Aut}$ and $\\operatorname{Inn}$ for $D_n$ ($n = 2, \\dots, 8$), $\\mathbb{Z}/4 \\times \\mathbb{Z}/2$, $Q_8$, $\\tau$ on $D_4$ and the Heisenberg group modulo $3$. Every number matched, and it found no mathematical error. It raised eleven objections, on bookkeeping, wording and marks: two unclear and nine nits. All eleven were checked and found correct, and all eleven were fixed by changes to the text (and, where a new concrete claim appeared, to the script). None is open, and no unit is disputed. Every changed unit had been examined in round 1 or 2 and was changed in direct answer to an objection on it, so it keeps the mark `attacked`.\n\n1. **`grp.homs.eg-out-small-groups`, nit.** The title \"the smallest groups\" overstated the table, which is a selection. *Fixed:* retitled \"automorphism groups of some small groups\", with a sentence saying that the table is a selection and naming $C_7$, $C_8$, $C_2^3$ and $\\mathbb{Z}/4 \\times \\mathbb{Z}/2$ (Exercise 4) among the groups it leaves out. No row was added.\n2. **`grp.homs.false-aut-of-abelian-is-abelian`, unclear.** \"Where the argument fails\" answered a different confusion and did not say where the argument for $C_n$ breaks; the witness did not say why $f$ and $g$ are automorphisms. *Fixed:* the witness cites [[grp.homs.aut-of-v4]]; \"Where the argument fails\" now says that the argument needs every automorphism to be a power map, hence a single generator, that on $V_4$ the power maps are only $\\mathrm{id}$ and $x \\mapsto e$, and that the other five automorphisms are not power maps; the old sentence stays as a second remark. The script now asserts the power maps of $V_4$, the count five, and that $f$ and $g$ are automorphisms.\n3. **`x.grp.homs.automorphisms.07`, nit.** The round-1 wording tied \"$f(1)$ generates $f(\\langle 1 \\rangle)$\" to surjectivity, though it holds for every homomorphism. *Fixed:* the solution now says that $f(\\langle 1 \\rangle) = \\langle f(1) \\rangle$ always, that surjectivity gives $f(\\mathbb{Q}) = \\mathbb{Q}$, and that by injectivity $\\langle f(1) \\rangle = \\mathbb{Q}$ only if $\\langle 1 \\rangle = \\mathbb{Q}$, which fails as $\\mathbb{Q}$ is not cyclic.\n4. **`x.grp.homs.automorphisms.02` and the Techniques section, nit.** Exercise 2(d) uses relabelling but its line did not list it, and the entries for [[tech.pin-down-a-map-by-generator-images]] and [[tech.compare-sizes-to-force-equality]] named too few places. *Fixed:* Exercise 2's line lists [[tech.conjugate-by-relabelling]] in (d), and that entry names 2(d). The entry for pinning down by generators now names the opening pair, both proofs for $S_3$, Proof B for $V_4$, the cyclic rows and the false statement on abelian $\\operatorname{Aut}$. The entry for comparing sizes now names Proof B for $V_4$, the step \"exactly eight\" for $D_4$, the cyclic rows, and Exercises 11 and 12, whose Techniques lines now list it too.\n5. **Front matter, reason for `grp.homs.first-isomorphism`, nit.** It named only Proof A. *Fixed:* it now names Exercise 3 ($\\operatorname{Out}(G) \\cong \\operatorname{Out}(H)$) and Exercise 11 ($\\operatorname{Out}(Q_8)$).\n6. **Front matter, reason for `grp.homs.hom-preserves-structure`, nit.** The places that use $f(a^{-1}) = f(a)^{-1}$ or $f(a^k) = f(a)^k$ were mostly not named. *Fixed:* the reason now names, for powers, Exercise 4 ($f(2a) = 2f(a)$), the example of $D_4$ and Exercise 12 ($f(\\langle r \\rangle) = \\langle r \\rangle$), and, for inverses, part 2 of Proof A on inner automorphisms, the proof on conjugacy classes, both proofs on automorphisms fixing only $e$ and Exercise 3.\n7. **Front matter, reason for `grp.cosets.lagrange`, nit.** Proof A uses the count $|G/H| = |G|/|H|$, not divisibility. *Fixed:* the reason now gives the count for Proof A and divisibility for the example of $D_4$ and Exercises 4 and 13.\n8. **Front matter, other reasons, nit.** Three uses were not named. *Fixed:* [[grp.cosets.prime-order-cyclic]] names Exercise 10(b), whose solution now cites it; [[grp.foundations.inverse-of-product]] names Exercise 13; [[grp.zoo.q8]] names Exercise 2(c).\n9. **`x.grp.homs.automorphisms.10` and `x.grp.homs.automorphisms.06`, unclear.** Both are rule-marked example hunts with many correct answers, and gave no rule for checking another one. *Fixed:* each solution now names a second correct answer ($S_3$ and $S_3 \\times C_2$; $Q_8 \\times C_3$ with $\\rho$ on the first factor) and states what an answer must show to be accepted. The forms stay rule-marked: checking the stated properties of a given object is a fixed rule. The script asserts the new example of Exercise 6, which carries the mark `script`, and also the orders and centres for $S_3 \\times C_2$.\n10. **`grp.homs.false-same-aut-same-group`, nit.** The witness also claimed that $\\operatorname{Aut}(\\mathbb{Z})$ has two elements, which the script cannot assert, while the unit is marked `script`. *Fixed:* that clause was removed; the witness no longer needs it, and $\\operatorname{Aut}(\\mathbb{Z}) \\cong C_2$ is stated and proved in [[grp.homs.eg-aut-of-z]]. The mark `script` is now accurate.\n11. **`x.grp.homs.automorphisms.14`, nit.** \"$\\operatorname{Aut}(C_2)$ is trivial and $\\operatorname{Aut}(C_3)$ has $2$ elements\" had no argument, and the step for $C_2 \\times C_3$ used transport along an isomorphism without listing it. *Fixed:* the solution now argues both facts and points to the cyclic rows of [[grp.homs.eg-out-small-groups]]; the Techniques line and the section entry list [[tech.transport-structure-along-an-isomorphism]]. The script asserts $|\\operatorname{Aut}(C_2)| = 1$ and $\\operatorname{Aut}(C_3) = \\lbrace \\mathrm{id}, \\iota \\rbrace$ separately.\n\n**Script.** `checks/automorphisms.py` computes automorphism groups by brute force over the images of generators, checking every pair of elements, for $C_n$, $V_4$, $C_2 \\times C_3$, $\\mathbb{Z}/4 \\times \\mathbb{Z}/2$, $S_3$, $D_n$ ($n \\le 8$), $Q_8$ and the Heisenberg group modulo $3$. It asserts every concrete claim of the opening pair (the table of conjugations on the transpositions, the six automorphisms of each group); of the theorems on $V_4$ and $S_3$; of the examples of $D_4$, of the table of small groups (with the elements of order $n$ in $C_n$ for $n \\le 6$) and of automorphisms fixing only $e$; of the witnesses to every false statement except the one on $\\mathbb{Z}$, where it checks a window of integers only; and the answers to Exercises 1, 4, 6, 11 and 14. For Exercises 2, 5, 10, 12, 13 and 15 it asserts the concrete parts named in its output: the witnesses in 2(b), (c) and (d); the facts about $D_5$ in 5; part (a) of 10; the table of 12 and the case $n = 2$; the sharpness witness of 13; the witnesses in 15(b) and (c). It also checks instances only: the general theorems on conjugation, on inner automorphisms (including $f c_a f^{-1} = c_{f(a)}$ for every automorphism of five groups), on $\\operatorname{Inn}(G)$ never being non-trivial cyclic, on inversion and squaring, on automorphisms fixing only $e$ (including the count $[G : F]$ of Proof B for every automorphism of seven groups), and on conjugacy classes; 2(a) on $C_1$ to $C_7$; the formulas of 12 for $n = 3, \\dots, 8$; the statement of 13 on every automorphism of $S_3$, $D_4$, $Q_8$ and $D_5$; and 15(a) on $C_n$ for $n < 16$. Exercises 3, 7, 8 and 9 have no concrete claims to check, apart from the small cases of Exercise 9, which the script checks.\n\n**Marks.** A unit is marked `script` only where the script asserts every concrete claim in it; a general proof, a characterisation, and the answer to a find-flaw or order-lines exercise are not things a script asserts. So `script` is on the opening pair, the theorems on $V_4$ and $S_3$, the three examples with finite groups, the false statements other than the one on $\\mathbb{Z}$ (each claims that a statement fails, and the witness settles it), and Exercises 1, 4, 6, 11 and 14. Every unit is marked `attacked`."
+    }
+  ],
+  "units": [
+    "grp.homs.pair-s3-and-v4",
+    "grp.homs.automorphism-group",
+    "grp.homs.conjugation-automorphism",
+    "grp.homs.inner-automorphism",
+    "grp.homs.inner-automorphisms",
+    "grp.homs.outer-automorphism-group",
+    "grp.homs.automorphisms-permute-classes",
+    "grp.homs.inn-not-cyclic",
+    "grp.homs.inversion-automorphism",
+    "grp.homs.aut-of-v4",
+    "grp.homs.aut-of-s3",
+    "grp.homs.fixed-point-free-automorphism",
+    "grp.homs.automorphism-group.proof-subgroup-of-sym",
+    "grp.homs.conjugation-automorphism.proof-compute",
+    "grp.homs.inner-automorphisms.proof-first-isomorphism",
+    "grp.homs.inner-automorphisms.proof-cosets-of-centre",
+    "grp.homs.outer-automorphism-group.proof-quotient-by-normal",
+    "grp.homs.automorphisms-permute-classes.proof-push-through-f",
+    "grp.homs.inn-not-cyclic.proof-through-central-quotient",
+    "grp.homs.inn-not-cyclic.proof-inside-inn",
+    "grp.homs.inversion-automorphism.proof-cancel",
+    "grp.homs.aut-of-v4.proof-by-the-table",
+    "grp.homs.aut-of-v4.proof-linear-algebra",
+    "grp.homs.aut-of-s3.proof-permute-transpositions",
+    "grp.homs.aut-of-s3.proof-generator-images",
+    "grp.homs.fixed-point-free-automorphism.proof-injective-then-count",
+    "grp.homs.fixed-point-free-automorphism.proof-fibres-of-phi",
+    "grp.homs.eg-aut-of-z",
+    "grp.homs.eg-aut-of-d4",
+    "grp.homs.eg-out-small-groups",
+    "grp.homs.eg-fixed-point-free",
+    "grp.homs.false-every-automorphism-inner",
+    "grp.homs.false-aut-of-abelian-is-abelian",
+    "grp.homs.false-same-aut-same-group",
+    "grp.homs.false-automorphism-extends",
+    "grp.homs.false-fixed-point-free-infinite",
+    "grp.homs.false-fixed-point-free-any-order",
+    "grp.homs.false-aut-of-product",
+    "grp.homs.false-centreless-means-complete",
+    "grp.homs.false-aut-not-cyclic",
+    "x.grp.homs.automorphisms.01",
+    "x.grp.homs.automorphisms.02",
+    "x.grp.homs.automorphisms.03",
+    "x.grp.homs.automorphisms.04",
+    "x.grp.homs.automorphisms.05",
+    "x.grp.homs.automorphisms.06",
+    "x.grp.homs.automorphisms.07",
+    "x.grp.homs.automorphisms.08",
+    "x.grp.homs.automorphisms.09",
+    "x.grp.homs.automorphisms.10",
+    "x.grp.homs.automorphisms.11",
+    "x.grp.homs.automorphisms.12",
+    "x.grp.homs.automorphisms.13",
+    "x.grp.homs.automorphisms.14",
+    "x.grp.homs.automorphisms.15"
+  ]
+}

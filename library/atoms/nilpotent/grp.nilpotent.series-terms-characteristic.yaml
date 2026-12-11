@@ -1,0 +1,19 @@
+id: grp.nilpotent.series-terms-characteristic
+kind: statement
+cluster: nilpotent
+status: draft
+body: |-
+  **Theorem (how the terms behave under homomorphisms).**
+
+  1. For every homomorphism $f : G \to H$ and every $i \ge 1$, $f(\gamma_i(G)) \le \gamma_i(H)$, with equality when $f$ is surjective. In particular $\varphi(\gamma_i(G)) \le \gamma_i(G)$ for every endomorphism $\varphi$ of $G$: each $\gamma_i$ is *fully invariant*, and so characteristic.
+  2. For every **surjective** homomorphism $f : G \to H$ and every $i \ge 0$, $f(Z_i(G)) \le Z_i(H)$. In particular each $Z_i$ is characteristic in $G$.
+  3. For $N \trianglelefteq G$: $\gamma_i(G/N) = \gamma_i(G) N / N$ for every $i \ge 1$, and $Z_i(G) N / N \le Z_i(G/N)$ for every $i \ge 0$.
+
+  In 2 the hypothesis of surjectivity cannot be dropped, and the inclusion can be strict ([[grp.nilpotent.eg-image-of-the-upper-series]]); the terms $Z_i$ need not be fully invariant ([[grp.nilpotent.false-centre-is-fully-invariant]]).
+source:
+  path: lessons/groups/nilpotent/01-central-series.md
+  first: 147
+  last: 155
+references:
+- grp.nilpotent.eg-image-of-the-upper-series
+- grp.nilpotent.false-centre-is-fully-invariant

@@ -1,0 +1,47 @@
+id: grp.nilpotent.frattini-supplement.proof-put-h-inside-a-maximal-subgroup
+kind: proof
+cluster: nilpotent
+status: draft
+body: |-
+  **Proof A of the supplement theorem: put $H$ inside a maximal subgroup.**
+
+  *Idea.* A proper subgroup $H$ lies in some maximal subgroup $M$, and $M$ contains $\Phi(G)$ as well; so $\Phi(G) H$ is stuck inside $M$.
+
+  *Part 1.* Let $G$ be finite and $G = \Phi(G) H$. Suppose $H \ne G$. Then $H$ lies in a maximal subgroup $M$ of $G$, by the first fact of the preamble. By definition $\Phi(G) \le M$. So every product $fh$ with $f \in \Phi(G)$ and $h \in H$ lies in $M$, that is, $\Phi(G) H \le M \ne G$. This contradicts $G = \Phi(G) H$. So $H = G$.
+
+  *Part 2, "if".* We prove the contrapositive, in any group: let $N$ be a normal subgroup with $N \not\le \Phi(G)$. Then $\Phi(G) \ne G$, so $G$ has maximal subgroups, and one of them, say $M$, does not contain $N$. By the second fact of the preamble, $NM = G$. So $M$ is a subgroup other than $G$ with $G = NM$.
+
+  *Part 2, "only if".* Let $N \le \Phi(G)$ and $G = NH$. Then $G = NH \subseteq \Phi(G) H \subseteq G$, so $G = \Phi(G) H$, and $H = G$ by part 1. $\blacksquare$
+source:
+  path: lessons/groups/nilpotent/09-frattini-subgroup.md
+  first: 274
+  last: 287
+cited_uses:
+- atom: grp.cosets.product-is-subgroup
+  citation: '[[grp.nilpotent.frattini-subgroup-definition]], [[grp.cosets.product-is-subgroup]]. Techniques:
+    [[tech.put-it-inside-a-maximal-subgroup]] in part 1 and [[tech.supplement-a-maximal-subgroup]] in
+    part 2.'
+- atom: grp.nilpotent.frattini-subgroup-definition
+  citation: '[[grp.nilpotent.frattini-subgroup-definition]], [[grp.cosets.product-is-subgroup]]. Techniques:
+    [[tech.put-it-inside-a-maximal-subgroup]] in part 1 and [[tech.supplement-a-maximal-subgroup]] in
+    part 2.'
+- atom: tech.put-it-inside-a-maximal-subgroup
+  citation: '[[grp.nilpotent.frattini-subgroup-definition]], [[grp.cosets.product-is-subgroup]]. Techniques:
+    [[tech.put-it-inside-a-maximal-subgroup]] in part 1 and [[tech.supplement-a-maximal-subgroup]] in
+    part 2.'
+- atom: tech.supplement-a-maximal-subgroup
+  citation: '[[grp.nilpotent.frattini-subgroup-definition]], [[grp.cosets.product-is-subgroup]]. Techniques:
+    [[tech.put-it-inside-a-maximal-subgroup]] in part 1 and [[tech.supplement-a-maximal-subgroup]] in
+    part 2.'
+legacy_target: grp.nilpotent.frattini-supplement
+references:
+- grp.cosets.product-is-subgroup
+- grp.nilpotent.frattini-subgroup-definition
+- tech.put-it-inside-a-maximal-subgroup
+- tech.supplement-a-maximal-subgroup
+annotations:
+  uses_note:
+  - '[[grp.nilpotent.frattini-subgroup-definition]], [[grp.cosets.product-is-subgroup]]. Techniques: [[tech.put-it-inside-a-maximal-subgroup]]
+    in part 1 and [[tech.supplement-a-maximal-subgroup]] in part 2.'
+  packaging:
+  - Part 1 by contradiction; part 2 by a contrapositive and a direct step.

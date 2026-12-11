@@ -1,0 +1,46 @@
+id: x.grp.order.zorn-equivalents.14.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  Treat partial orders on $X$ as subsets of $X \times X$. Let $\mathcal{O}$ be the set of partial orders $R$ on $X$ with $\le \subseteq R$, ordered by inclusion. It is non-empty, as it contains $\le$.
+
+  *Chains have upper bounds.* Let $\mathcal{K}$ be a chain of $\mathcal{O}$ and $U = \bigcup \mathcal{K}$. It contains $\le$, so it is reflexive. If $(x, y), (y, x) \in U$, the two pairs lie in members $R_1, R_2$ of $\mathcal{K}$, one of which contains the other, so both lie in one partial order and $x = y$. If $(x, y), (y, z) \in U$, the same argument puts both in one $R$, which contains $(x, z)$, so $(x, z) \in U$. So $U \in \mathcal{O}$.
+
+  By Zorn's lemma ([[grp.order.zorn]]) there is a maximal $R \in \mathcal{O}$. Suppose $R$ is not total, and let $a, b$ be incomparable for $R$. Put
+
+  $$R' = R \cup \lbrace (x, y) : (x, a) \in R \text{ and } (b, y) \in R \rbrace ,$$
+
+  the relation that puts everything below $a$ under everything above $b$. It contains $(a, b)$. It is a partial order:
+
+  - *Reflexive*: it contains $R$.
+  - *Antisymmetric*: let $(x, y), (y, x) \in R'$. If both lie in $R$, then $x = y$. If $(x, y) \in R$ and $(y, x)$ is new, then $(y, a) \in R$ and $(b, x) \in R$, so $b \le_R x \le_R y \le_R a$ and $(b, a) \in R$, against incomparability. The case with $(x, y)$ new and $(y, x) \in R$ is the same with the names exchanged. If both are new, then $(b, y) \in R$ and $(y, a) \in R$, so again $(b, a) \in R$, impossible.
+  - *Transitive*: let $(x, y), (y, z) \in R'$. If both lie in $R$, so does $(x, z)$. If $(x, y) \in R$ and $(y, z)$ is new, then $(x, a) \in R$ by transitivity from $(y, a)$, and $(b, z) \in R$, so $(x, z)$ is new and in $R'$. If $(x, y)$ is new and $(y, z) \in R$, then $(x, a) \in R$ and $(b, z) \in R$ by transitivity from $(b, y)$, so $(x, z) \in R'$. Both new is impossible, as it gives $(b, y), (y, a) \in R$ and so $(b, a) \in R$.
+
+  So $R' \in \mathcal{O}$ and $R \subsetneq R'$, against maximality. Hence $R$ is total.
+source:
+  path: lessons/groups/order/08-zorn-equivalents.md
+  first: 901
+  last: 928
+solves: x.grp.order.zorn-equivalents.14
+techniques:
+- atom: tech.finitely-many-elements-lie-in-one-member
+  citation: '[[tech.take-a-maximal-object-by-zorn]]; [[tech.finitely-many-elements-lie-in-one-member]]
+    (two pairs of the union lie in one member).'
+- atom: tech.take-a-maximal-object-by-zorn
+  citation: '[[tech.take-a-maximal-object-by-zorn]]; [[tech.finitely-many-elements-lie-in-one-member]]
+    (two pairs of the union lie in one member).'
+references:
+- grp.order.basis-exists
+- grp.order.inductive-properties-of-subgroups
+- grp.order.zorn
+- tech.finitely-many-elements-lie-in-one-member
+- tech.take-a-maximal-object-by-zorn
+annotations:
+  technique_note:
+  - '[[tech.take-a-maximal-object-by-zorn]]; [[tech.finitely-many-elements-lie-in-one-member]] (two pairs
+    of the union lie in one member).'
+  related_uses:
+  - '[[grp.order.basis-exists]], where a maximal independent set spans because a vector outside its span
+    could be added; Exercise 21, where a maximal set of "positive" elements is shown to decide every sign;
+    [[grp.order.inductive-properties-of-subgroups]].'

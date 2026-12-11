@@ -1,0 +1,18 @@
+id: grp.order.false-coset-product-any-subgroup
+kind: refuted-claim
+cluster: order
+status: draft
+body: |-
+  **False: "for any subgroup $H$ of $G$, $(xH)(yH) = xyH$ defines an operation on the left cosets of $H$."**
+
+  *Why it is tempting.* It works for every subgroup of an abelian group, and in particular in every group of order less than $6$, and the rule looks like the one that defines $\mathbb{Z}/n$.
+source:
+  path: lessons/groups/order/03-well-defined-map.md
+  first: 369
+  last: 377
+references: []
+relations:
+- relation: same-idea-as
+  target: grp.cosets.false-quotient-by-any-subgroup
+  reason: Both say that the cosets of a subgroup that is not normal cannot be multiplied by representatives;
+    this lesson gives the witness (1 3)H = (1 2 3)H in S_3.

@@ -1,0 +1,22 @@
+id: grp.cosets.central-quotient-not-prime
+kind: statement
+cluster: cosets
+status: draft
+body: |-
+  **Theorem (the index of the centre).** Let $G$ be a group.
+
+  1. $[G : Z(G)]$ is not a prime number.
+  2. If $G$ is not abelian, then $[G : Z(G)] \ge 4$ or $[G : Z(G)]$ is infinite; and if $[G : Z(G)] = 4$, then $G/Z(G)$ is a four-group.
+  3. Let $p$ and $q$ be primes, equal or not. A non-abelian group of order $pq$ has trivial centre.
+
+  Parts 1 and 2 assume nothing about finiteness. Part 3 is empty when $p = q$, since a group of order $p^2$ is abelian (Exercise 8).
+source:
+  path: lessons/groups/cosets/13-quotient-by-centre.md
+  first: 162
+  last: 170
+references: []
+relations:
+- relation: uses
+  target: grp.cosets.quotient-by-centre-cyclic
+  reason: 'Proof A: a quotient G/Z(G) of prime order is cyclic, which the main theorem forbids unless
+    it is trivial.'

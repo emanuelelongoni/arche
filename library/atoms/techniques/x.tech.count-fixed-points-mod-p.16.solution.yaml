@@ -1,0 +1,48 @@
+id: x.tech.count-fixed-points-mod-p.16.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* A $p$-group of matrices acts on a set of size $p + 1 \equiv 1 \pmod p$; that alone gives a fixed line. Turning "at least one" into "exactly one", and then into a count of subgroups, is the rest of the work.
+
+  (a) $U$ has order $p$. The line spanned by $(x, y)$ is sent to the line spanned by $(x + by, y)$. If $y = 0$ this is the same line. If $y \ne 0$ and $(x + by, y) = \lambda (x, y)$ then comparing second entries gives $\lambda = 1$ and then $b y = 0$, so $b = 0$. So the only line fixed by all of $U$ is the line spanned by $(1, 0)$, for $p = 2$ and for $p = 3$ (and for every $p$).
+
+  (b) $|G| = (p - 1)^2 p (p + 1)$, and $p$ divides neither $p - 1$ nor $p + 1$, so a Sylow $p$-subgroup has order $p$; $U$ is one. *Conjecture:* every Sylow $p$-subgroup fixes exactly one line.
+
+  (c) *At least one.* A Sylow $p$-subgroup $P$ is a $p$-group acting on $p + 1$ lines, so the number of lines it fixes is congruent to $p + 1 \equiv 1 \pmod p$, and is not $0$.
+
+  *At most one.* Suppose $P$ fixed two different lines, spanned by $v_1$ and $v_2$. These form a basis, and each $A \in P$ sends $v_1$ to a multiple of $v_1$ and $v_2$ to a multiple of $v_2$; so in this basis $P$ consists of diagonal matrices with entries in $\mathbb{F}_p^\times$. The diagonal matrices form a group of order $(p - 1)^2$, which is prime to $p$, so by [[grp.cosets.lagrange]] it has no subgroup of order $p$. Contradiction.
+
+  *The count.* Send each Sylow $p$-subgroup $P$ to the line $\ell(P)$ it fixes. Every line is $\ell(P)$ for some $P$. Let $\ell$ be a line, spanned by $v \ne 0$, and choose $w$ outside $\ell$; then $v, w$ is a basis, so the matrix $g$ with columns $v$ and $w$ is invertible, and it sends $(1, 0)$ to $v$, so the line of $(1, 0)$ to $\ell$. Then $g U g^{-1}$, a subgroup of order $p$ and so a Sylow $p$-subgroup, fixes $\ell$. And only one $P$ fixes a given line. For the line $\ell_0$ of $(1, 0)$, the matrices fixing it are the upper triangular ones, a group $B$ of order $(p - 1)^2 p$; the map sending an upper triangular matrix to its pair of diagonal entries is a homomorphism onto $\mathbb{F}_p^\times \times \mathbb{F}_p^\times$ with kernel $U$, so $U$ is normal in $B$, and it is the only Sylow $p$-subgroup of $B$ ([[grp.sylow.normal-iff-unique]]). A $P$ fixing $\ell_0$ lies in $B$, so $P = U$. Any other line is $g \ell_0$ for some $g$, and $P$ fixes $g \ell_0$ exactly when $g^{-1} P g$ fixes $\ell_0$, so again only one $P$ does. Hence $P \mapsto \ell(P)$ is a bijection, and
+
+  $$n_p(GL_2(\mathbb{F}_p)) = p + 1.$$
+
+  For $p = 2$ this is $3$, the number of subgroups of order $2$ of $GL_2(\mathbb{F}_2) \cong S_3$; for $p = 3$ it is $4$. It satisfies $n_p \equiv 1 \pmod p$ and divides $(p - 1)^2 (p + 1)$, as it must.
+
+  *What else a reader might find.* In $GL_n(\mathbb{F}_p)$ a Sylow $p$-subgroup fixes exactly one complete flag (a chain of subspaces of dimensions $1, 2, \dots, n - 1$), and the same argument shows that $n_p$ is the number of complete flags, $\prod_{j=1}^{n} (p^j - 1)/(p - 1)$. The same count shows that the Sylow $p$-subgroups of $SL_2(\mathbb{F}_p)$ are the same $p + 1$ groups.
+source:
+  path: lessons/techniques/count-fixed-points-mod-p.md
+  first: 554
+  last: 589
+solves: x.tech.count-fixed-points-mod-p.16
+techniques:
+- atom: tech.act-on-lines
+  citation: '[[tech.act-on-lines]], [[tech.count-fixed-points-mod-p]], [[tech.interpret-the-fixed-points]].'
+- atom: tech.count-fixed-points-mod-p
+  citation: '[[tech.act-on-lines]], [[tech.count-fixed-points-mod-p]], [[tech.interpret-the-fixed-points]].'
+- atom: tech.interpret-the-fixed-points
+  citation: '[[tech.act-on-lines]], [[tech.count-fixed-points-mod-p]], [[tech.interpret-the-fixed-points]].'
+references:
+- grp.cosets.lagrange
+- grp.linear.borel-subgroup
+- grp.linear.sylow-subgroups-of-sl2
+- grp.sylow.normal-iff-unique
+- grp.sylow.sylow-of-gl
+- tech.act-on-lines
+- tech.count-fixed-points-mod-p
+- tech.interpret-the-fixed-points
+annotations:
+  technique_note:
+  - '[[tech.act-on-lines]], [[tech.count-fixed-points-mod-p]], [[tech.interpret-the-fixed-points]].'
+  related_uses:
+  - '[[grp.sylow.sylow-of-gl]]; [[grp.linear.borel-subgroup]]; [[grp.linear.sylow-subgroups-of-sl2]].'

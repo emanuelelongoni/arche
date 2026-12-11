@@ -1,0 +1,25 @@
+id: grp.foundations.eg-units-of-the-field-with-nine-elements
+kind: example
+cluster: foundations
+status: draft
+body: |-
+  **Example (the units of a field with nine elements).** Let $F$ be the set of the nine expressions $a + bi$ with $a, b \in \mathbb{Z}/3$, added coordinatewise and multiplied by the rule $i^2 = -1$:
+
+  $$(a + bi)(c + di) = (ac - bd) + (ad + bc)\, i .$$
+
+  Addition and multiplication are commutative and satisfy the usual laws, since the computation is the one for complex numbers with coefficients read mod $3$. A non-zero element $a + bi$ has an inverse: the squares mod $3$ are $0$ and $1$, so $a^2 + b^2$ is $0$ mod $3$ only if $a = b = 0$; otherwise $a^2 + b^2$ is $1$ or $2$, invertible mod $3$, and $(a + bi)(a - bi) = a^2 + b^2$ gives $(a + bi)^{-1} = (a - bi)(a^2 + b^2)^{-1}$. So a product of two non-zero elements is not zero, the root bound holds in $F$ by the remark after [[grp.foundations.root-bound-mod-p]], and the eight non-zero elements form a group $F^\times$ to which both proofs of [[grp.foundations.primitive-root-mod-p]] apply word for word. So $F^\times$ is cyclic of order $8$.
+
+  A generator can be found with [[grp.foundations.generator-test]]: the only prime dividing $8$ is $2$, so $g$ generates exactly when $g^4 \ne 1$. For $g = 1 + i$: $g^2 = 1 + 2i + i^2 = 2i$ and $g^4 = (2i)^2 = 4 i^2 = -4 = 2 \ne 1$. So $1 + i$ is a generator. Its powers $g^1, \dots, g^8$ are
+
+  $$1 + i, \quad 2i, \quad 1 + 2i, \quad 2, \quad 2 + 2i, \quad i, \quad 2 + i, \quad 1 .$$
+
+  By [[grp.foundations.elements-of-order-d-in-cyclic]] the generators are $g^k$ with $k$ odd, namely $1 + i$, $1 + 2i$, $2 + 2i$, $2 + i$: the $\varphi(8) = 4$ elements with both coordinates non-zero. The elements of order $4$ are $g^2 = 2i$ and $g^6 = i$, the element of order $2$ is $g^4 = 2 = -1$. The same construction over $\mathbb{Z}/5$ does not give a field: there $2^2 + 1^2 = 5 = 0$, and $(2 + i)(2 - i) = 0$.
+source:
+  path: lessons/groups/foundations/14-cyclic-by-counting.md
+  first: 376
+  last: 388
+references:
+- grp.foundations.elements-of-order-d-in-cyclic
+- grp.foundations.generator-test
+- grp.foundations.primitive-root-mod-p
+- grp.foundations.root-bound-mod-p

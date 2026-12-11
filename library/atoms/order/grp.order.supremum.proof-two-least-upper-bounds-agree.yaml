@@ -1,0 +1,29 @@
+id: grp.order.supremum.proof-two-least-upper-bounds-agree
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof that a supremum is unique.**
+
+  *Idea.* Each of two least upper bounds is an upper bound, so each lies below the other.
+
+  Let $u$ and $u'$ both be suprema of $S$. Then $u'$ is an upper bound of $S$ and $u$ lies below every upper bound of $S$, so $u \le u'$. In the same way $u' \le u$. By antisymmetry $u = u'$. The infimum of $S$ is the supremum of $S$ in the dual poset, so it is unique for the same reason. $\blacksquare$
+
+
+  The same argument is statement 1 of [[grp.order.maximal-and-greatest]], in its form for least elements, applied to the subposet of upper bounds of $S$: a supremum is a least element of that subposet. So it is one idea, said twice.
+source:
+  path: lessons/groups/order/04-poset.md
+  first: 265
+  last: 276
+cited_uses:
+- atom: grp.order.poset
+  citation: '[[grp.order.poset]].'
+references:
+- grp.order.maximal-and-greatest
+- grp.order.poset
+annotations:
+  uses_note:
+  - '[[grp.order.poset]].'
+  packaging:
+  - Direct.
+proves: grp.order.supremum-unique

@@ -1,0 +1,23 @@
+id: x.grp.classification.orders-up-to-7.06
+kind: problem
+cluster: classification
+status: draft
+body: |-
+  The following argument claims that every group of order $6$ is abelian. Find the wrong step and say what is wrong with it.
+
+  1. By Cauchy's theorem, $G$ has an element $a$ of order $2$ and an element $b$ of order $3$.
+  2. The subgroup $H = \langle b \rangle$ has order $3$ and index $2$, so it is normal.
+  3. Hence $a b a^{-1} \in H$.
+  4. Conjugation preserves orders, so $a b a^{-1}$ has order $3$.
+  5. The only element of $H$ of order $3$ is $b$, so $a b a^{-1} = b$; that is, $a$ and $b$ commute.
+  6. Since $a$ and $b$ commute and have coprime orders $2$ and $3$, the element $ab$ has order $6$.
+  7. So $G$ is cyclic, and in particular abelian.
+source:
+  path: lessons/groups/classification/02-orders-up-to-7.md
+  first: 521
+  last: 546
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

@@ -1,0 +1,65 @@
+id: grp.products.holomorph-of-complete-group.proof-a-complete-normal-subgroup-splits-off
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof B: a complete normal subgroup is a direct factor.**
+
+  *Idea.* Whenever a complete group $M$ is a normal subgroup of a group $H$, conjugation by any $u \in H$ acts on $M$ as some element of $M$ does; dividing that element off leaves something that centralises $M$. So $H = M \times C_H(M)$. Apply this to $\widehat{G}$ inside $\operatorname{Hol}(G)$.
+
+  *Proof.* Let $H = \operatorname{Hol}(G)$, $M = \widehat{G}$ and $C = C_H(M)$. The subgroup $M$ is normal in $H$ and isomorphic to $G$, so it has trivial centre and only inner automorphisms.
+
+  *$M \cap C$ is trivial:* an element of $M$ that commutes with all of $M$ lies in $Z(M)$.
+
+  *$C$ is normal in $H$:* if $u \in H$, $w \in C$ and $m \in M$, then $u^{-1} m u \in M$, so $w$ commutes with it, and $(u w u^{-1})\, m\, (u w u^{-1})^{-1} = u\, w\, (u^{-1} m u)\, w^{-1} u^{-1} = m$.
+
+  *$MC = H$:* let $u \in H$. Conjugation by $u$ maps $M$ onto $M$ and is an automorphism of $M$. It is inner, so there is $n \in M$ with $u m u^{-1} = n m n^{-1}$ for all $m \in M$. Then $n^{-1}u$ commutes with every $m \in M$, so $n^{-1}u \in C$ and $u \in MC$.
+
+  So $H$ is the internal direct product of its normal subgroups $M$ and $C$, and $H \cong M \times C$ ([[grp.products.internal-direct-product]], part 1). Further, $C \cong H/M$ ([[grp.products.direct-factor-quotient]]), and $H/M \cong \operatorname{Aut}(G)$ by the definition of the holomorph. Finally $\operatorname{Aut}(G) = \operatorname{Inn}(G) \cong G/Z(G) = G$ ([[grp.homs.inner-automorphisms]]). So $\operatorname{Hol}(G) \cong G \times G$. $\blacksquare$
+
+  By part 3 of [[grp.products.centraliser-of-regular-representation]], $C = \Theta^{-1}(R)$: the second factor found here is the copy of the right translations, so this is the same decomposition as in Proof A.
+source:
+  path: lessons/groups/products/11-holomorph.md
+  first: 538
+  last: 560
+cited_uses:
+- atom: grp.homs.inner-automorphism
+  citation: '[[grp.products.holomorph]], [[grp.products.internal-direct-product]], [[grp.products.direct-factor-quotient]],
+    [[grp.homs.inner-automorphisms]], [[grp.homs.inner-automorphism]]. The general statement is [[grp.series.complete-normal-subgroup-is-a-direct-factor]],
+    whose argument is repeated here in full.'
+- atom: grp.homs.inner-automorphisms
+  citation: '[[grp.products.holomorph]], [[grp.products.internal-direct-product]], [[grp.products.direct-factor-quotient]],
+    [[grp.homs.inner-automorphisms]], [[grp.homs.inner-automorphism]]. The general statement is [[grp.series.complete-normal-subgroup-is-a-direct-factor]],
+    whose argument is repeated here in full.'
+- atom: grp.products.direct-factor-quotient
+  citation: '[[grp.products.holomorph]], [[grp.products.internal-direct-product]], [[grp.products.direct-factor-quotient]],
+    [[grp.homs.inner-automorphisms]], [[grp.homs.inner-automorphism]]. The general statement is [[grp.series.complete-normal-subgroup-is-a-direct-factor]],
+    whose argument is repeated here in full.'
+- atom: grp.products.holomorph
+  citation: '[[grp.products.holomorph]], [[grp.products.internal-direct-product]], [[grp.products.direct-factor-quotient]],
+    [[grp.homs.inner-automorphisms]], [[grp.homs.inner-automorphism]]. The general statement is [[grp.series.complete-normal-subgroup-is-a-direct-factor]],
+    whose argument is repeated here in full.'
+- atom: grp.products.internal-direct-product
+  citation: '[[grp.products.holomorph]], [[grp.products.internal-direct-product]], [[grp.products.direct-factor-quotient]],
+    [[grp.homs.inner-automorphisms]], [[grp.homs.inner-automorphism]]. The general statement is [[grp.series.complete-normal-subgroup-is-a-direct-factor]],
+    whose argument is repeated here in full.'
+- atom: grp.series.complete-normal-subgroup-is-a-direct-factor
+  citation: '[[grp.products.holomorph]], [[grp.products.internal-direct-product]], [[grp.products.direct-factor-quotient]],
+    [[grp.homs.inner-automorphisms]], [[grp.homs.inner-automorphism]]. The general statement is [[grp.series.complete-normal-subgroup-is-a-direct-factor]],
+    whose argument is repeated here in full.'
+legacy_target: grp.products.holomorph-of-complete-group
+references:
+- grp.homs.inner-automorphism
+- grp.homs.inner-automorphisms
+- grp.products.centraliser-of-regular-representation
+- grp.products.direct-factor-quotient
+- grp.products.holomorph
+- grp.products.internal-direct-product
+- grp.series.complete-normal-subgroup-is-a-direct-factor
+annotations:
+  uses_note:
+  - '[[grp.products.holomorph]], [[grp.products.internal-direct-product]], [[grp.products.direct-factor-quotient]],
+    [[grp.homs.inner-automorphisms]], [[grp.homs.inner-automorphism]]. The general statement is [[grp.series.complete-normal-subgroup-is-a-direct-factor]],
+    whose argument is repeated here in full.'
+  packaging:
+  - Direct.

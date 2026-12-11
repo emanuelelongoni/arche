@@ -1,0 +1,37 @@
+id: x.grp.products.semidirect-isomorphism-criterion.03.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  (a) Isomorphic. $7 \equiv 4^2 \pmod 9$, so with $\psi$ of multiplier $7$ and $\varphi$ of multiplier $4$ we need $\beta(j) = kj$ with $7^k \equiv 4$; $7^2 = 49 \equiv 4$, so $k = 2$. The map $(x, j) \mapsto (x, 2j)$ is an isomorphism $C_9 \rtimes_4 C_3 \to C_9 \rtimes_7 C_3$.
+
+  (b) Not isomorphic. By [[grp.products.semidirect-centre]], with $N$ abelian and $t \ne 1$ of order $2$, the centre of $C_{15} \rtimes_t C_2$ is $\lbrace (x, 0) : tx = x \rbrace$, of order $\gcd(15, t - 1)$: that is $\gcd(15, 3) = 3$ for $t = 4$ and $\gcd(15, 10) = 5$ for $t = 11$. (The groups are $C_3 \times D_5$ and $C_5 \times S_3$.)
+
+  (c) Not isomorphic. $(x, 1)^2 = ((1 + t)x, 0)$. For $t = 7$ this is $8x$, which is $0$ modulo $16$ exactly for the $8$ even values of $x$. For $t = 9$ it is $10x$, which is $0$ modulo $16$ only for $x = 0, 8$. Each group has one more involution, $(8, 0)$, inside $\widehat{N}$. So the groups have $9$ and $3$ involutions.
+
+  (d) Isomorphic. Modulo $7$, $2$ and $4$ generate the same subgroup $\lbrace 1, 2, 4 \rbrace$. We need $k$ prime to $6$ with $4^k \equiv 2$; as $4$ has order $3$ and $4^2 \equiv 2$, any $k \equiv 2 \pmod 3$ works, and $k = 5$ is prime to $6$. The map $(x, j) \mapsto (x, 5j) = (x, -j)$ is an isomorphism $C_7 \rtimes_2 C_6 \to C_7 \rtimes_4 C_6$. Here $k = 2$ would not do: $j \mapsto 2j$ is not an automorphism of $\mathbb{Z}/6$. This is the lifting step of [[grp.products.semidirect-cyclic-acting-group]].
+source:
+  path: lessons/groups/products/12-semidirect-isomorphism-criterion.md
+  first: 587
+  last: 611
+solves: x.grp.products.semidirect-isomorphism-criterion.03
+techniques:
+- atom: tech.change-the-generator
+  citation: '[[tech.change-the-generator]] in (a) and (d); [[tech.distinguish-by-an-invariant]] in (b)
+    and (c).'
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.change-the-generator]] in (a) and (d); [[tech.distinguish-by-an-invariant]] in (b)
+    and (c).'
+references:
+- grp.products.false-multiplier-order-determines-group
+- grp.products.semidirect-centre
+- grp.products.semidirect-cyclic-acting-group
+- grp.zoo.dn-involutions
+- tech.change-the-generator
+- tech.distinguish-by-an-invariant
+annotations:
+  technique_note:
+  - '[[tech.change-the-generator]] in (a) and (d); [[tech.distinguish-by-an-invariant]] in (b) and (c).'
+  related_uses:
+  - (b) is part of the witness of [[grp.products.false-multiplier-order-determines-group]]; counting involutions
+    as in (c) is the method of [[grp.zoo.dn-involutions]].

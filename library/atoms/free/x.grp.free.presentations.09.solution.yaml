@@ -1,0 +1,32 @@
+id: x.grp.free.presentations.09.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  **Answer.** (a) $16$. (b) $\bar x_0 = e$, $\bar x_2 = \bar x_1^2$, $\bar x_3 = \bar x_1^3$, $\bar x_1^4 = e$. (c) Yes.
+
+  (a) One relator $x_i x_j x_k^{-1}$, $k = i + j$ modulo $4$, for each of the $4 \times 4$ pairs $(i, j)$.
+
+  (b) The four relators of (c) give, in turn: $\bar x_0 \bar x_0 = \bar x_0$, so $\bar x_0 = e$; $\bar x_2 = \bar x_1^2$; $\bar x_3 = \bar x_1 \bar x_2 = \bar x_1^3$; $\bar x_1^4 = \bar x_1 \bar x_3 = \bar x_0 = e$.
+
+  (c) The four are among the sixteen, so their normal closure is contained in that of the sixteen. Conversely, in $\langle x_0, \dots, x_3 \mid \text{the four} \rangle$, part (b) used only the four, so $\bar x_i = \bar x_1^i$ for $i = 0, 1, 2, 3$ and $\bar x_1^4 = e$. A table relator $x_i x_j x_k^{-1}$ then has value $\bar x_1^{\,i + j - k}$, and $i + j - k$ is $0$ or $4$. So all sixteen are consequences of the four: by the definition of a consequence, the reduced form of each of the sixteen lies in the normal closure of the four. That normal closure is therefore a normal subgroup containing the sixteen, so it contains their normal closure, the smallest such subgroup ([[grp.cosets.normal-closure]]). The two normal closures are equal.
+source:
+  path: lessons/groups/free/07-presentations.md
+  first: 644
+  last: 667
+solves: x.grp.free.presentations.09
+techniques:
+- atom: tech.change-the-presentation
+  citation: '[[tech.change-the-presentation]]: relators that follow from the others are removed without
+    changing the group.'
+references:
+- grp.cosets.normal-closure
+- grp.free.eg-table-presentations-of-c3-and-v4
+- grp.free.tietze-transformations
+- tech.change-the-presentation
+annotations:
+  technique_note:
+  - '[[tech.change-the-presentation]]: relators that follow from the others are removed without changing
+    the group.'
+  related_uses:
+  - '[[grp.free.eg-table-presentations-of-c3-and-v4]]; [[grp.free.tietze-transformations]].'

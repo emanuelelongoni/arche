@@ -1,0 +1,42 @@
+id: x.grp.series.composition-factors-in-practice.04.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  Write $G = C_{p^2} \times C_p$ additively, $C_{p^2} = \mathbb{Z}/p^2$ and $C_p = \mathbb{Z}/p$. It is abelian of order $p^3$, so its maximal normal subgroups are its subgroups $M$ of index $p$ ([[grp.homs.simple-abelian]]).
+
+  *There are $p + 1$ of them.* If $[G : M] = p$ then $p (x + M) = M$ for every $x$, so $px \in M$: $M$ contains $pG = \lbrace px : x \in G \rbrace = \langle (p, 0) \rangle$, of order $p$. By the correspondence theorem, subgroups of index $p$ containing $pG$ correspond to subgroups of index $p$ of $G / pG$. This quotient has order $p^2$ and is $C_p \times C_p$: the map $\mathbb{Z}/p \times \mathbb{Z}/p \to G/pG$ sending $(i, j)$ to the coset of $(i, j)$ is well defined, because changing $i$ or $j$ by a multiple of $p$ changes $(i, j)$ by an element of $pG$; it is a homomorphism; it is onto, because for $(u, v) \in G$ with $0 \le u < p^2$, writing $u = u_0 + pu_1$ with $0 \le u_0 < p$, the coset of $(u, v)$ is the image of $(u_0, v)$, as $(pu_1, 0) \in \langle (p, 0) \rangle = pG$; and both groups have order $p^2$, so it is an isomorphism. $C_p \times C_p$ has $p + 1$ subgroups of order $p$, that is of index $p$ ([[grp.products.subgroups-of-cp-squared]]).
+
+  *What they are.* Let $\Omega = \lbrace x : px = 0 \rbrace = \lbrace (pa, b) \rbrace$, a subgroup of order $p^2$ isomorphic to $C_p \times C_p$. It has index $p$, so it is one of the $M$. Every other $M$ has order $p^2$ and is not contained in $\Omega$ (it is a different subgroup of the same order), so it contains an element $x$ with $px \ne 0$, of order $p^2$: $M = \langle x \rangle \cong C_{p^2}$.
+
+  *The count.* By part 1 of [[grp.series.counting-composition-series]], $c(G) = c(\Omega) + p \cdot c(C_{p^2}) = (p + 1) + p \cdot 1 = 2p + 1$, using $c(C_p \times C_p) = p + 1$ (part 2) and $c(C_{p^2}) = 1$ ([[grp.series.composition-series-of-cyclic-groups]]). $\blacksquare$
+
+  For $p = 2$ this is the $5$ of $C_4 \times C_2$ in Exercise 3.
+source:
+  path: lessons/groups/series/06-composition-factors-in-practice.md
+  first: 562
+  last: 583
+solves: x.grp.series.composition-factors-in-practice.04
+techniques:
+- atom: tech.lift-from-a-quotient
+  citation: '[[tech.take-a-maximal-normal-subgroup]]; [[tech.lift-from-a-quotient]] to find the subgroups
+    of index $p$ as preimages from $G / pG$.'
+- atom: tech.take-a-maximal-normal-subgroup
+  citation: '[[tech.take-a-maximal-normal-subgroup]]; [[tech.lift-from-a-quotient]] to find the subgroups
+    of index $p$ as preimages from $G / pG$.'
+references:
+- grp.homs.simple-abelian
+- grp.pgroups.burnside-basis
+- grp.products.subgroups-of-cp-squared
+- grp.series.composition-series-of-cyclic-groups
+- grp.series.counting-composition-series
+- tech.lift-from-a-quotient
+- tech.take-a-maximal-normal-subgroup
+annotations:
+  technique_note:
+  - '[[tech.take-a-maximal-normal-subgroup]]; [[tech.lift-from-a-quotient]] to find the subgroups of index
+    $p$ as preimages from $G / pG$.'
+  related_uses:
+  - The same sum over hyperplanes is Proof A of part 2 of [[grp.series.counting-composition-series]];
+    counting the subgroups of index $p$ of a $p$-group through its quotient of exponent $p$ is the idea
+    of [[grp.pgroups.burnside-basis]].

@@ -1,0 +1,47 @@
+id: grp.zoo.s4-quotient-by-v4.proof-act-on-the-three-pairings
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof A of parts 1 and 3 of the theorem on the quotient: act on the three splittings.**
+
+  *Idea.* Build a set of three things that $S_4$ permutes, the splittings into pairs. The action is a homomorphism to a group of order $6$. Two elements show it is onto, so its kernel has $24/6 = 4$ elements; the kernel contains $V$, so it is $V$, and $V$ is normal because it is a kernel.
+
+  *A homomorphism.* For $\sigma \in S_4$ and a splitting $ab/cd$, the image $\sigma(a)\sigma(b)/\sigma(c)\sigma(d)$ is again a splitting, and $(\sigma\tau)$ acts as $\sigma$ after $\tau$. So $\sigma \mapsto \varphi(\sigma)$ is a homomorphism $S_4 \to \mathrm{Sym}(\Pi)$.
+
+  *The kernel contains $V$.* Let $v = (a\,b)(c\,d)$ be a double transposition. It maps the splitting $ab/cd$ to $ba/dc$, the same splitting. It maps $ac/bd$ to $bd/ac$ and $ad/bc$ to $bc/ad$, the same splittings again. These are all three splittings, so $v \in \ker \varphi$.
+
+  *Surjective.* The transposition $(1\,2)$ sends $\Pi_1 = 14/23$ to $24/13 = \Pi_2$, $\Pi_2$ to $14/23 = \Pi_1$, and $\Pi_3 = 34/12$ to $34/21 = \Pi_3$, so $\varphi((1\,2))$ is a transposition of $\Pi$, of order $2$. The $3$-cycle $(1\,2\,3)$ sends $\Pi_3 \mapsto \Pi_1 \mapsto \Pi_2 \mapsto \Pi_3$ (computed in the pair [[grp.zoo.pair-diagonals-and-pairings]]), so $\varphi((1\,2\,3))$ has order $3$. The image of $\varphi$ is a subgroup of $\mathrm{Sym}(\Pi)$ containing elements of orders $2$ and $3$, so by [[grp.cosets.lagrange]] its order is divisible by $6$; as $|\mathrm{Sym}(\Pi)| = 3! = 6$, the image is all of $\mathrm{Sym}(\Pi)$.
+
+  *The kernel is $V$.* By [[grp.homs.first-isomorphism]], $S_4 / \ker \varphi \cong \mathrm{Sym}(\Pi)$, so $|\ker \varphi| = 24/6 = 4$. The kernel contains the four elements of $V$, so $\ker \varphi = V$. In particular $V$ is a normal subgroup of $S_4$, being a kernel, and $S_4 / V \cong \mathrm{Sym}(\Pi) \cong S_3$.
+
+  *Part 3.* If $\sigma(4) = 4$, then $\sigma$ sends $\Pi_k$, the splitting pairing $4$ with $k$, to the splitting pairing $\sigma(4) = 4$ with $\sigma(k)$, which is $\Pi_{\sigma(k)}$. Similarly $v_k = (k\,4)(i\,j)$ with $\lbrace i, j, k \rbrace = \lbrace 1, 2, 3 \rbrace$, and relabelling gives $\sigma v_k \sigma^{-1} = (\sigma(k)\,4)(\sigma(i)\,\sigma(j)) = v_{\sigma(k)}$. As $\sigma$ runs over $G_4$, $k \mapsto \sigma(k)$ runs over all six permutations of $\lbrace 1, 2, 3 \rbrace$. $\blacksquare$
+source:
+  path: lessons/groups/zoo/10-symmetric-group-s4.md
+  first: 332
+  last: 349
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]], [[grp.zoo.pair-diagonals-and-pairings]]
+    (the action of $(1\,2\,3)$), [[grp.permutations.conjugacy-is-cycle-type]] (the relabelling rule).'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]], [[grp.zoo.pair-diagonals-and-pairings]]
+    (the action of $(1\,2\,3)$), [[grp.permutations.conjugacy-is-cycle-type]] (the relabelling rule).'
+- atom: grp.permutations.conjugacy-is-cycle-type
+  citation: '[[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]], [[grp.zoo.pair-diagonals-and-pairings]]
+    (the action of $(1\,2\,3)$), [[grp.permutations.conjugacy-is-cycle-type]] (the relabelling rule).'
+- atom: grp.zoo.pair-diagonals-and-pairings
+  citation: '[[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]], [[grp.zoo.pair-diagonals-and-pairings]]
+    (the action of $(1\,2\,3)$), [[grp.permutations.conjugacy-is-cycle-type]] (the relabelling rule).'
+legacy_target: grp.zoo.s4-quotient-by-v4
+references:
+- grp.cosets.lagrange
+- grp.homs.first-isomorphism
+- grp.permutations.conjugacy-is-cycle-type
+- grp.zoo.pair-diagonals-and-pairings
+annotations:
+  uses_note:
+  - '[[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]], [[grp.zoo.pair-diagonals-and-pairings]]
+    (the action of $(1\,2\,3)$), [[grp.permutations.conjugacy-is-cycle-type]] (the relabelling rule).'
+  packaging:
+  - 'Direct: a homomorphism, shown onto by two elements, and its kernel found by a count.'

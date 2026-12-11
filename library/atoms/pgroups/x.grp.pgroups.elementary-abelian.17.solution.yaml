@@ -1,0 +1,38 @@
+id: x.grp.pgroups.elementary-abelian.17.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  *Disjoint.* If a word $v$ were within distance $1$ of two different codewords $c, c'$, the triangle inequality ([[grp.zoo.binary-words-hamming-weight]], part 5) would give $d(c, c') \le 2$, against $d(H_r) = 3$ ([[grp.pgroups.hamming-code]]).
+
+  *Covering.* Each ball $B(c)$ consists of $c$ and the $n$ words $c + \varepsilon_i$, which are all different, so $|B(c)| = n + 1 = 2^r$. There are $2^{n - r}$ codewords, so the disjoint balls contain $2^{n - r} \cdot 2^r = 2^n$ words in all, which is every word of $\mathbb{F}_2^n$.
+
+  A second view: the fibres of the syndrome map are the cosets of $H_r$, and each coset other than $H_r$ contains exactly one word of weight $1$ (the one $\varepsilon_i$ with $s(\varepsilon_i)$ equal to the common syndrome). So every $v$ is $c + \varepsilon_i$ for exactly one codeword $c$ and one $i$, or is itself a codeword.
+
+  For $r = 2, 3, 4$: $2 \cdot 4 = 8 = 2^3$, $16 \cdot 8 = 128 = 2^7$ and $2048 \cdot 16 = 32768 = 2^{15}$.
+source:
+  path: lessons/groups/pgroups/06-elementary-abelian.md
+  first: 922
+  last: 941
+solves: x.grp.pgroups.elementary-abelian.17
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.compare-sizes-to-force-equality]]: disjointness is proved, and the count gives the
+    covering; [[tech.fibres-are-cosets]] in the second view.'
+- atom: tech.fibres-are-cosets
+  citation: '[[tech.compare-sizes-to-force-equality]]: disjointness is proved, and the count gives the
+    covering; [[tech.fibres-are-cosets]] in the second view.'
+references:
+- grp.actions.orbit-stabiliser
+- grp.cosets.lagrange
+- grp.pgroups.hamming-code
+- grp.zoo.binary-words-hamming-weight
+- tech.compare-sizes-to-force-equality
+- tech.fibres-are-cosets
+annotations:
+  technique_note:
+  - '[[tech.compare-sizes-to-force-equality]]: disjointness is proved, and the count gives the covering;
+    [[tech.fibres-are-cosets]] in the second view.'
+  related_uses:
+  - 'The same count shows that a perfect code with radius $1$ and length $n$ can exist only when $n +
+    1$ is a power of $2$. Equal-sized pieces filling a set: [[grp.cosets.lagrange]], [[grp.actions.orbit-stabiliser]].'

@@ -1,0 +1,34 @@
+id: grp.order.modular-lattice
+kind: statement
+cluster: order
+status: draft
+body: |-
+  **Definition and theorem (modular lattices; the normal subgroups).** A lattice $L$ is *modular* if
+
+  $$x \vee (y \wedge z) = (x \vee y) \wedge z \qquad \text{for all } x, y, z \in L \text{ with } x \le z . \tag{M}$$
+
+  1. Since $x \vee (y \wedge z) \le (x \vee y) \wedge z$ holds in every lattice when $x \le z$, $L$ is modular if and only if $(x \vee y) \wedge z \le x \vee (y \wedge z)$ whenever $x \le z$.
+  2. $L$ is modular if and only if its dual $L^{\mathrm{op}}$ is. Every sublattice of a modular lattice, in particular every interval, is modular.
+  3. Let $G$ be a group and $\mathcal{L}$ a sublattice of $\operatorname{Sub}(G)$ any two of whose members permute. Then $H \vee K = HK$ for all $H, K \in \mathcal{L}$, and $\mathcal{L}$ is modular. In particular:
+     - (a) $\operatorname{NSub}(G)$ is modular, for every group $G$;
+     - (b) if every subgroup of $G$ is normal, for instance if $G$ is abelian or $G = Q_8$, then $\operatorname{Sub}(G)$ is modular.
+
+  For subgroups $H \le L$ and $K$, (M) reads $\langle H, K \cap L \rangle = \langle H, K \rangle \cap L$. It holds as soon as $H$ and $K$ permute ([[grp.cosets.modular-identity-for-permuting-subgroups]]) and can fail when they do not ([[grp.order.false-subgroup-lattice-modular]]). A modular subgroup lattice does not force subgroups to permute ([[grp.order.false-modular-means-permutable]]).
+source:
+  path: lessons/groups/order/12-modular-lattice.md
+  first: 218
+  last: 230
+references:
+- grp.cosets.modular-identity-for-permuting-subgroups
+- grp.order.false-modular-means-permutable
+- grp.order.false-subgroup-lattice-modular
+relations:
+- relation: uses
+  target: grp.order.lattice-inequalities
+  reason: One inequality of the modular law, x join (y meet z) <= (x join y) meet z for x <= z, holds
+    in every lattice by statement 3, so to prove a lattice modular only the reverse inequality has to
+    be shown.
+- relation: uses
+  target: grp.cosets.dedekind-law
+  reason: In Proof A of statement 3 the modular law for permuting subgroups is Dedekind's law H(K ∩ L)
+    = HK ∩ L with each product read as a join.

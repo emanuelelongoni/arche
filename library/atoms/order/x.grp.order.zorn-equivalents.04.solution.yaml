@@ -1,0 +1,35 @@
+id: x.grp.order.zorn-equivalents.04.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** Yes for (a) to (f); no for (g) and (h).
+
+  (a) By [[grp.order.finite-choice]], an induction on $n$ with one choice per step.
+  (b) $A \mapsto \min A$, since $\mathbb{N}$ is well-ordered.
+  (c) Every subgroup contains the identity: $H \mapsto e$.
+  (d) The set $\mathbb{Z} \times \mathbb{Z}$ has an explicit well-ordering, for instance by $|a| + |b|$ and then lexicographically (Exercise 5). Send each coset to its least element in that order.
+  (e) Send $\lbrace u, v \rbrace$ to the smaller of $u$ and $v$.
+  (f) Send $(u, v)$ to its midpoint $(u + v)/2$.
+  (g) It is known, and quoted here, that ZF does not prove that a choice function exists for this family, if ZF is consistent: a choice function for it is the same as a transversal of $\mathbb{Q}$ in $\mathbb{R}$ (the pair).
+  (h) A choice function $c$ for all non-empty subsets of $\mathbb{R}$ would give one for (g), by restricting $c$ to the cosets of $\mathbb{Q}$, so ZF does not prove that one exists either.
+source:
+  path: lessons/groups/order/08-zorn-equivalents.md
+  first: 667
+  last: 698
+solves: x.grp.order.zorn-equivalents.04
+techniques: []
+references:
+- grp.order.eg-choice-by-a-rule
+- grp.order.finite-choice
+- grp.order.transversal
+- grp.order.zorn-equivalents.proof-round-of-implications
+annotations:
+  technique_note:
+  - None from the registry. Parts (b) to (f) replace a choice by a rule (a well-ordering, an identity
+    element, an order on $\mathbb{R}$, a midpoint); this move is not yet in the registry (see Techniques
+    in this lesson). Parts (g) and (h) quote a theorem of set theory.
+  related_uses:
+  - '[[grp.order.eg-choice-by-a-rule]]; the step W ⇒ AC of [[grp.order.zorn-equivalents.proof-round-of-implications]],
+    which replaces every choice by "the least element"; [[grp.order.transversal]], where a rule for residue
+    classes is mentioned.'

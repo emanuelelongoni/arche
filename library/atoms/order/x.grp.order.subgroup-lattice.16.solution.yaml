@@ -1,0 +1,41 @@
+id: x.grp.order.subgroup-lattice.16.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  *If.* This is statement 1 of [[grp.order.product-of-coprime-lattices]].
+
+  *Only if.* Suppose a prime $p$ divides both $|G|$ and $|H|$. By Cauchy's theorem ([[grp.actions.cauchy]]) there are $x \in G$ and $y \in H$ of order $p$. Let $L = \langle (x, y) \rangle$. The element $(x, y)$ has order $\operatorname{lcm}(p, p) = p$, so $|L| = p$. Suppose $L = A \times B$. The projection of $A \times B$ to $G$ is $A$, since $B$ is not empty, and the projection of $L$ to $G$ is $\langle x \rangle$; so $A = \langle x \rangle$, and likewise $B = \langle y \rangle$. Then $|L| = |A||B| = p^2 \ne p$, a contradiction. So $L$ is not a product.
+
+  For instance, for $G = H = C_2$, $L$ is the diagonal of [[grp.order.false-product-of-subgroup-lattices]], and for $S_3 \times C_2$ the graph of a transposition, $\lbrace (e, e), ((1\,2), c) \rbrace$, is a subgroup that is not a product (Exercise 4).
+source:
+  path: lessons/groups/order/11-subgroup-lattice.md
+  first: 993
+  last: 1010
+solves: x.grp.order.subgroup-lattice.16
+techniques:
+- atom: tech.drop-a-hypothesis
+  citation: '[[tech.project-onto-a-factor]]: a product subgroup is the product of its projections, and
+    the diagonal subgroup $\langle (x, y) \rangle$ is too small for that. [[tech.drop-a-hypothesis]]:
+    the solution shows that coprimality cannot be dropped from the theorem for any pair of groups.'
+- atom: tech.project-onto-a-factor
+  citation: '[[tech.project-onto-a-factor]]: a product subgroup is the product of its projections, and
+    the diagonal subgroup $\langle (x, y) \rangle$ is too small for that. [[tech.drop-a-hypothesis]]:
+    the solution shows that coprimality cannot be dropped from the theorem for any pair of groups.'
+references:
+- grp.actions.cauchy
+- grp.order.false-product-of-subgroup-lattices
+- grp.order.product-of-coprime-lattices
+- grp.order.product-of-coprime-lattices.proof-no-common-quotient
+- grp.products.crt
+- grp.products.goursat
+- tech.drop-a-hypothesis
+- tech.project-onto-a-factor
+annotations:
+  technique_note:
+  - '[[tech.project-onto-a-factor]]: a product subgroup is the product of its projections, and the diagonal
+    subgroup $\langle (x, y) \rangle$ is too small for that. [[tech.drop-a-hypothesis]]: the solution
+    shows that coprimality cannot be dropped from the theorem for any pair of groups.'
+  related_uses:
+  - '[[grp.order.product-of-coprime-lattices.proof-no-common-quotient]], where the common quotient $\langle
+    x \rangle \cong \langle y \rangle$ is what Goursat''s lemma uses; [[grp.products.goursat]]; [[grp.products.crt]].'

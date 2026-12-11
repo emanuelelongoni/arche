@@ -1,0 +1,63 @@
+id: grp.extensions.central-extensions-of-c2-by-v4.proof-squares-of-lifts-form-a-quadratic-form
+kind: proof
+cluster: extensions
+status: draft
+body: |-
+  **Proof A of the theorem on $C_2$ by $V_4$: squares of lifts form a quadratic form.**
+
+  *Idea.* The square of a lift does not depend on the lift, since the kernel is central of exponent $2$. The square of a product is the product of the squares times a commutator, which makes $q_E$ quadratic with polar form $c_E$. A section built from two lifts has a factor set read off from $q_E$, so $q_E$ determines the class, and bilinear cocycles realise every form.
+
+  *Item 1.* Let $g$ be a lift of $x$. Then $\pi(g^2) = 2x = 0$, so $g^2 \in \iota(\mathbb{F}_2)$. Any other lift is $\iota(a)\, g$, and $(\iota(a)\, g)^2 = \iota(a)^2 g^2 = \iota(2a)\, g^2 = g^2$, because $\iota(a)$ is central and $2a = 0$. So $q_E$ is well defined, and $q_E(0) = 0$ because $e$ is a lift of $0$. For lifts $g$ of $x$ and $h$ of $y$, the product $gh$ is a lift of $x + y$, and
+
+  $$(gh)^2 = g\, (hg)\, h = g\, [h, g]\, g\, h\, h = [h, g]\, g^2 h^2,$$
+
+  by the exchange rule $hg = [h, g]\, gh$ (item 2 of [[grp.solvable.commutator-identities]]) and then because $[h, g] \in \iota(\mathbb{F}_2)$ is central. So $q_E(x + y) = c_E(y, x) + q_E(x) + q_E(y)$, and $c_E(y, x) = -c_E(x, y) = c_E(x, y)$ in $\mathbb{F}_2$. That $q_E$ is a quadratic form follows from item 2.
+
+  *Item 2.* The form with coefficients $\alpha, \beta, \gamma$ takes the values $\alpha$, $\beta$, $\alpha + \beta + \gamma$ at $e_1$, $e_2$, $e_1 + e_2$, and $0$ at $0$. A function $q$ with $q(0) = 0$ is the form with $\alpha = q(e_1)$, $\beta = q(e_2)$, $\gamma = q(e_1 + e_2) - q(e_1) - q(e_2)$, and with no other coefficients. So the map from coefficients to functions is a bijection from $\mathbb{F}_2^3$ onto the eight functions vanishing at $0$.
+
+  *Item 3, injectivity.* Choose lifts $u_1$ of $e_1$ and $u_2$ of $e_2$, and let $s(x) = u_1^{x_1} u_2^{x_2}$, the exponents read as integers $0$ or $1$. This is a normalised section. Write $q = q_E$, $c = c_E$ and $c_{12} = c(e_1, e_2)$. For $x, y \in \mathbb{F}_2^2$,
+
+  $$s(x)\, s(y) = u_1^{x_1}\, u_2^{x_2}\, u_1^{y_1}\, u_2^{y_2} = \iota(x_2 y_1\, c_{12})\, u_1^{x_1 + y_1}\, u_2^{x_2 + y_2} .$$
+
+  If $x_2 y_1 = 0$, one of $u_2^{x_2}$, $u_1^{y_1}$ is $e$ and nothing moves. If $x_2 = y_1 = 1$, the exchange rule gives $u_2 u_1 = [u_2, u_1]\, u_1 u_2 = \iota(c(e_2, e_1))\, u_1 u_2$, with $c(e_2, e_1) = c_{12}$ in $\mathbb{F}_2$, and the central factor moves to the front. The exponent $x_1 + y_1$ is an integer from $0$ to $2$; it is $2$ exactly when $x_1 y_1 = 1$, and then $u_1^2 = \iota(q(e_1))$. Likewise for $u_2$. So
+
+  $$f_s(x, y) = q(e_1)\, x_1 y_1 + c_{12}\, x_2 y_1 + q(e_2)\, x_2 y_2, \qquad c_{12} = q(e_1 + e_2) + q(e_1) + q(e_2),$$
+
+  the second formula being item 1 at $x = e_1$, $y = e_2$. So $f_s$ is determined by $q_E$. If two central extensions $E$, $E'$ of $\mathbb{F}_2$ by $\mathbb{F}_2^2$ have $q_E = q_{E'}$, sections built in this way in each have the same factor set, so the two have the same class in $H^2$ ([[grp.extensions.factor-set]], item 2) and are equivalent (item 4). Conversely equivalent extensions have the same $q$, since a morphism carries lifts to lifts and squares to squares and is the identity on the kernel. So $E \mapsto q_E$ is well defined and injective on classes.
+
+  *Item 3, surjectivity, and the count.* Given $q = \alpha x_1 + \beta x_2 + \gamma x_1 x_2$, let $b(x, y) = \alpha x_1 y_1 + \gamma x_1 y_2 + \beta x_2 y_2$. A bilinear map $b$ is a normalised $2$-cocycle for the trivial action: $b(x, 0) = b(0, y) = 0$, and both sides of the cocycle identity equal $b(x, y) + b(x, z) + b(y, z)$. In the group $G_b$ of [[grp.extensions.group-from-cocycle]] the lift $(0, x)$ of $x$ has $(0, x)^2 = (b(x, x), 0)$, and $b(x, x) = \alpha x_1 + \gamma x_1 x_2 + \beta x_2 = q(x)$, using $x_i^2 = x_i$. So every form is $q_E$ for some $E$, and there are exactly $8$ classes, so $H^2(\mathbb{F}_2^2, \mathbb{F}_2)$ has $8$ elements.
+
+  *Item 4.* The middle group has order $|\mathbb{F}_2| \cdot |\mathbb{F}_2^2| = 8$. Its elements are $e$ and $z = \iota(1)$, of order $1$ and $2$, and the two lifts of each non-zero $x$; such a lift $g$ has $g^2 = \iota(q_E(x))$, so it has order $2$ if $q_E(x) = 0$ and order $4$ if $q_E(x) = 1$ (then $g^2 = z$ and $g^4 = z^2 = e$). So the number of elements of order $4$ is $2 \cdot \#\lbrace x \ne 0 : q_E(x) = 1 \rbrace$, and there is none of order $8$. By item 1 the commutator pairing is the polar form $\gamma (x_1 y_2 + x_2 y_1)$, so by item 6 of [[grp.extensions.commutator-pairing]] the middle group is abelian exactly when $\gamma = 0$. Now use the list of groups of order $8$ ([[grp.classification.order-8]]). If $\gamma = 0$ and $q_E = 0$, the group is abelian of exponent $2$: $C_2^3$. If $\gamma = 0$ and $q_E \ne 0$, the values $\alpha, \beta, \alpha + \beta$ are not all $0$, so exactly two are $1$; the group is abelian with elements of order $4$ and none of order $8$: $C_4 \times C_2$. These are the forms $x_1$, $x_2$, $x_1 + x_2$. If $\gamma = 1$, the group is non-abelian of order $8$, so $D_4$, with $2$ elements of order $4$, or $Q_8$, with $6$. The values at $e_1, e_2, e_1 + e_2$ are $\alpha, \beta, \alpha + \beta + 1$: all three are $1$ when $\alpha = \beta = 1$, giving $Q_8$; in the other three cases exactly one is $1$, giving $D_4$. $\blacksquare$
+source:
+  path: lessons/groups/extensions/04-central-extensions.md
+  first: 332
+  last: 361
+cited_uses:
+- atom: grp.classification.order-8
+  citation: '[[grp.extensions.commutator-pairing]], [[grp.solvable.commutator-identities]], [[grp.extensions.factor-set]],
+    [[grp.extensions.group-from-cocycle]], [[grp.classification.order-8]].'
+- atom: grp.extensions.commutator-pairing
+  citation: '[[grp.extensions.commutator-pairing]], [[grp.solvable.commutator-identities]], [[grp.extensions.factor-set]],
+    [[grp.extensions.group-from-cocycle]], [[grp.classification.order-8]].'
+- atom: grp.extensions.factor-set
+  citation: '[[grp.extensions.commutator-pairing]], [[grp.solvable.commutator-identities]], [[grp.extensions.factor-set]],
+    [[grp.extensions.group-from-cocycle]], [[grp.classification.order-8]].'
+- atom: grp.extensions.group-from-cocycle
+  citation: '[[grp.extensions.commutator-pairing]], [[grp.solvable.commutator-identities]], [[grp.extensions.factor-set]],
+    [[grp.extensions.group-from-cocycle]], [[grp.classification.order-8]].'
+- atom: grp.solvable.commutator-identities
+  citation: '[[grp.extensions.commutator-pairing]], [[grp.solvable.commutator-identities]], [[grp.extensions.factor-set]],
+    [[grp.extensions.group-from-cocycle]], [[grp.classification.order-8]].'
+legacy_target: grp.extensions.central-extensions-of-c2-by-v4
+references:
+- grp.classification.order-8
+- grp.extensions.commutator-pairing
+- grp.extensions.factor-set
+- grp.extensions.group-from-cocycle
+- grp.solvable.commutator-identities
+annotations:
+  uses_note:
+  - '[[grp.extensions.commutator-pairing]], [[grp.solvable.commutator-identities]], [[grp.extensions.factor-set]],
+    [[grp.extensions.group-from-cocycle]], [[grp.classification.order-8]].'
+  packaging:
+  - 'Direct: an invariant, shown to be complete (injective) and to take every value (surjective).'

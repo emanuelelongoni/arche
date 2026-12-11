@@ -1,0 +1,31 @@
+id: grp.homs.outer-automorphism-group.proof-quotient-by-normal
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof of the claims in the definition of $\operatorname{Out}(G)$.**
+
+  *Idea.* Each claim is the definition of a quotient group read for this normal subgroup.
+
+  $\operatorname{Inn}(G)$ is normal in $\operatorname{Aut}(G)$ by part 2 of [[grp.homs.inner-automorphisms]], so the cosets form a group ([[grp.cosets.quotient-group]]). Two automorphisms $f, g$ give the same coset exactly when $g^{-1} f \in \operatorname{Inn}(G)$ ([[grp.cosets.coset-equality]]), that is, when $f = g k$ for an inner $k$. The quotient is trivial exactly when there is only one coset, that is when $\operatorname{Inn}(G) = \operatorname{Aut}(G)$. If $G$ is abelian, every conjugation is $\mathrm{id}_G$, so $\operatorname{Inn}(G)$ is trivial, and the projection $\operatorname{Aut}(G) \to \operatorname{Out}(G)$ is an isomorphism because its kernel is trivial. $\blacksquare$
+source:
+  path: lessons/groups/homomorphisms/09-automorphisms.md
+  first: 288
+  last: 297
+cited_uses:
+- atom: grp.cosets.coset-equality
+  citation: '[[grp.homs.inner-automorphisms]], [[grp.cosets.quotient-group]], [[grp.cosets.coset-equality]].'
+- atom: grp.cosets.quotient-group
+  citation: '[[grp.homs.inner-automorphisms]], [[grp.cosets.quotient-group]], [[grp.cosets.coset-equality]].'
+- atom: grp.homs.inner-automorphisms
+  citation: '[[grp.homs.inner-automorphisms]], [[grp.cosets.quotient-group]], [[grp.cosets.coset-equality]].'
+legacy_target: grp.homs.outer-automorphism-group
+references:
+- grp.cosets.coset-equality
+- grp.cosets.quotient-group
+- grp.homs.inner-automorphisms
+annotations:
+  uses_note:
+  - '[[grp.homs.inner-automorphisms]], [[grp.cosets.quotient-group]], [[grp.cosets.coset-equality]].'
+  packaging:
+  - Direct.

@@ -1,0 +1,40 @@
+id: x.grp.solvable.orders-and-symmetric-groups.03.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) False. (d) True.
+
+  (a) $100 = 2^2 \cdot 5^2$. In a group of order $100$, $n_5$ divides $4$ and is $1$ modulo $5$, so $n_5 = 1$: the Sylow $5$-subgroup $P$, of order $25$, is normal. $P$ is a $5$-group and $G/P$ has order $4$; both are solvable ([[grp.solvable.p-groups-solvable]]), so $G$ is solvable by part 3 of [[grp.solvable.closure-properties]]. (Burnside's theorem also gives it, since $100$ has two prime divisors.)
+
+  (b) $S_5$ has order $120$ and is not solvable ([[grp.solvable.sn-not-solvable]]).
+
+  (c) $A_5 \times C_3$ has order $180$ and contains $A_5 \times 1 \cong A_5$, which is not solvable; a subgroup of a solvable group is solvable, so $A_5 \times C_3$ is not.
+
+  (d) $1000 = 2^3 \cdot 5^3$. Now $n_5$ divides $8$ and is $1$ modulo $5$; the divisors $1, 2, 4, 8$ leave only $1$. The Sylow $5$-subgroup of order $125$ is normal, and the quotient has order $8$; both are $p$-groups, and $G$ is solvable.
+source:
+  path: lessons/groups/solvable/05-orders-and-symmetric-groups.md
+  first: 502
+  last: 528
+solves: x.grp.solvable.orders-and-symmetric-groups.03
+techniques:
+- atom: tech.assemble-from-normal-subgroup-and-quotient
+  citation: '[[tech.narrow-the-sylow-count]] in (a) and (d); [[tech.assemble-from-normal-subgroup-and-quotient]]
+    in (a) and (d).'
+- atom: tech.narrow-the-sylow-count
+  citation: '[[tech.narrow-the-sylow-count]] in (a) and (d); [[tech.assemble-from-normal-subgroup-and-quotient]]
+    in (a) and (d).'
+references:
+- grp.solvable.closure-properties
+- grp.solvable.p-groups-solvable
+- grp.solvable.pair-groups-of-order-20-and-42
+- grp.solvable.sn-not-solvable
+- grp.sylow.order-p2q
+- tech.assemble-from-normal-subgroup-and-quotient
+- tech.narrow-the-sylow-count
+annotations:
+  technique_note:
+  - '[[tech.narrow-the-sylow-count]] in (a) and (d); [[tech.assemble-from-normal-subgroup-and-quotient]]
+    in (a) and (d).'
+  related_uses:
+  - The pair of this lesson, [[grp.solvable.pair-groups-of-order-20-and-42]]; Exercises 6 and 17; [[grp.sylow.order-p2q]].

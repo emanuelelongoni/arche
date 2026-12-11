@@ -1,0 +1,18 @@
+id: grp.abelian.eg-units-mod-11
+kind: example
+cluster: abelian
+status: draft
+body: |-
+  **Example (the units modulo $11$).** The non-zero classes modulo $11$ form a group $(\mathbb{Z}/11)^\times$ of order $10$, cyclic by [[grp.abelian.finite-subgroup-of-field-cyclic]]. The powers of $2$ modulo $11$ are
+
+  $$2^0, 2^1, \dots, 2^9 \equiv 1, 2, 4, 8, 5, 10, 9, 7, 3, 6,$$
+
+  all ten classes, so $2$ is a generator. By [[grp.foundations.order-of-power]], $2^k$ has order $10 / \gcd(10, k)$: the class $1$ has order $1$, the class $10 = 2^5$ has order $2$, the classes $4, 5, 9, 3$ (the powers $2^k$ with $k = 2, 4, 6, 8$) have order $5$, and the classes $2, 8, 7, 6$ (with $k = 1, 3, 7, 9$) have order $10$. So $\exp = m = 10$, and every element order divides $10$, as [[grp.abelian.exponent]] says.
+source:
+  path: lessons/groups/abelian/01-exponent.md
+  first: 238
+  last: 244
+references:
+- grp.abelian.exponent
+- grp.abelian.finite-subgroup-of-field-cyclic
+- grp.foundations.order-of-power

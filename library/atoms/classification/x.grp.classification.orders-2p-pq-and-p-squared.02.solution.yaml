@@ -1,0 +1,25 @@
+id: x.grp.classification.orders-2p-pq-and-p-squared.02.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **Answer.** The missing expression is $(b a b^{-1})^{t^k}$.
+
+  The equality $b\, a^{t^k}\, b^{-1} = (b a b^{-1})^{t^k}$ holds because conjugation by $b$ respects products: in the product of $s$ copies of $b a b^{-1}$, each inner $b^{-1} b$ cancels, leaving $b a^s b^{-1}$. Here $s = t^k \ge 1$ when $t$ is positive; for a negative exponent, use that conjugation also respects inverses, $(b a b^{-1})^{-1} = b a^{-1} b^{-1}$. The next equality substitutes $b a b^{-1} = a^t$, and the last is the rule $(a^t)^{s} = a^{ts}$.
+source:
+  path: lessons/groups/classification/04-orders-2p-pq-and-p-squared.md
+  first: 446
+  last: 463
+solves: x.grp.classification.orders-2p-pq-and-p-squared.02
+techniques: []
+references:
+- grp.classification.twist-congruence
+- grp.products.semidirect-product
+annotations:
+  technique_note:
+  - None from the registry. The step is that conjugation by a fixed element is a homomorphism, applied
+    to a power.
+  related_uses:
+  - The whole induction is part 1 of [[grp.classification.twist-congruence]], whose Proof B replaces it
+    by a homomorphism into $\mathrm{Aut}(\langle a \rangle)$. The same computation, with a general normal
+    subgroup, underlies [[grp.products.semidirect-product]].

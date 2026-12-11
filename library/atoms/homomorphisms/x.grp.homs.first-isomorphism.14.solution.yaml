@@ -1,0 +1,46 @@
+id: x.grp.homs.first-isomorphism.14.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  (a) Any two transpositions $\tau, \tau'$ are conjugate in $S_n$: $\tau' = \sigma \tau \sigma^{-1}$ for some $\sigma$ ([[grp.permutations.conjugacy-is-cycle-type]]). Then
+
+  $$f(\tau') = f(\sigma) f(\tau) f(\sigma)^{-1} = f(\tau),$$
+
+  because $A$ is abelian. So all transpositions have one common image $c \in A$, and $c^2 = f(\tau^2) = f(e) = e$. Every permutation is a product of transpositions ([[grp.permutations.generators-of-sn]]), say $\rho = \tau_1 \tau_2 \cdots \tau_k$, and then $f(\rho) = c^k$, which is $e$ or $c$. So $\operatorname{im} f \subseteq \lbrace e, c \rbrace$.
+
+  (b) Apply (a) to the projection $\pi : S_n \to S_n/N$, with $c$ the common image of the transpositions. If $c$ is the identity of $S_n/N$ then $\pi$ sends every permutation to the identity, and $N = \ker \pi = S_n$. Otherwise $c \ne e$ and $c^2 = e$, so for $\rho = \tau_1 \cdots \tau_k$ we have $\pi(\rho) = c^k = e$ exactly when $k$ is even. A permutation is a product of an even number of transpositions exactly when it is even, the parity of $k$ being the same for every way of writing $\rho$ ([[grp.permutations.sign]]). So $N = \ker \pi$ is the set of even permutations, $A_n$. $\blacksquare$
+source:
+  path: lessons/groups/homomorphisms/05-first-isomorphism.md
+  first: 888
+  last: 910
+solves: x.grp.homs.first-isomorphism.14
+techniques:
+- atom: tech.pin-down-a-map-by-generator-images
+  citation: '[[tech.pin-down-a-map-by-generator-images]].'
+references:
+- grp.linear.false-derived-subgroup-of-gl2-f2
+- grp.linear.sl-perfect
+- grp.permutations.commutators-in-sn
+- grp.permutations.conjugacy-is-cycle-type
+- grp.permutations.generators-of-sn
+- grp.permutations.sign
+- grp.permutations.sign-is-unique
+- grp.permutations.unique-subgroup-of-index-two
+- grp.solvable.derived-subgroup
+- tech.pin-down-a-map-by-generator-images
+annotations:
+  technique_note:
+  - '[[tech.pin-down-a-map-by-generator-images]].'
+  related_uses:
+  - 'Part (b) says that $A_n$ is the smallest normal subgroup of $S_n$ with abelian quotient, that is,
+    the derived subgroup of $S_n$ ([[grp.permutations.commutators-in-sn]], [[grp.solvable.derived-subgroup]]).
+    Part (a) with $A = \lbrace 1, -1 \rbrace$ shows that the sign is the only non-trivial homomorphism
+    from $S_n$ to a group of order $2$ ([[grp.permutations.sign-is-unique]]), and so that $A_n$ is the
+    only subgroup of index $2$ ([[grp.permutations.unique-subgroup-of-index-two]]). An argument of the
+    same kind, with transvections in place of transpositions, shows that every homomorphism from $GL_n(F)$
+    to an abelian group factors through the determinant, with one small exception, $GL_2(\mathbb{F}_2)
+    \cong S_3$: the derived subgroup of $GL_n(F)$ is $SL_n(F)$ except in that case ([[grp.linear.sl-perfect]],
+    [[grp.linear.false-derived-subgroup-of-gl2-f2]]). This is not the statement that $SL_n(F)$ is its
+    own derived subgroup, which has two exceptions, $SL_2(\mathbb{F}_2)$ and $SL_2(\mathbb{F}_3)$; in
+    $GL_2(\mathbb{F}_3)$ every homomorphism to an abelian group still factors through the determinant.'

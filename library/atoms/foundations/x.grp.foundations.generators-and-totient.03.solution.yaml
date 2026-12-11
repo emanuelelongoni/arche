@@ -1,0 +1,33 @@
+id: x.grp.foundations.generators-and-totient.03.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answer.** (a) False, at $n = 1$ only. (b) True. (c) True. (d) False, at $n = 1$ only.
+
+  (a) For $n = 1$ there is no integer $a$ with $1 \le a < 1$, so the count is $0$, while $\varphi(1) = 1$. For $n \ge 2$ the statement holds, by count 3 of [[grp.foundations.totient]]: $n$ itself is not coprime to $n$, so leaving it out of the range changes nothing.
+
+  (b) *$n = 1$.* $\varphi(1) = 1 \ne 0 = n - 1$, and $1$ is not prime, so both sides of the "if and only if" are false and the statement holds. *$n \ge 2$ prime.* Each $a$ with $1 \le a \le n - 1$ is coprime to $n$, because the only divisors of $n$ are $1$ and $n$, and $n$ does not divide $a$; and $n$ is not coprime to $n$. So $\varphi(n) = n - 1$. *$n \ge 2$ not prime.* Then $n = ab$ with $1 < a < n$, and neither $a$ nor $n$ is coprime to $n$, so $\varphi(n) \le n - 2$. Note that (b) would fail at $n = 1$ if $\varphi(n)$ were defined by the count in (a): that count is $0 = 1 - 1$ at $n = 1$.
+
+  (c) This is part 1 of [[grp.foundations.generators-of-cyclic]], which holds for $n = 1$ too: $C_1 = \lbrace e \rbrace$ has the one generator $e$, and $\varphi(1) = 1$.
+
+  (d) For $n = 1$ the set is empty, and the empty set is not a group; the unit group of $\mathbb{Z}/1$ is $\lbrace [0] \rbrace$, of order $1 = \varphi(1)$, but its one class is represented by $0$, which the condition $1 \le a$ leaves out. This is [[grp.foundations.false-coprime-residues-below-n-for-every-n]]. For $n \ge 2$ the statement holds: [[x.grp.foundations.group-axioms.12]] proves it.
+source:
+  path: lessons/groups/foundations/12-generators-and-totient.md
+  first: 486
+  last: 512
+solves: x.grp.foundations.generators-and-totient.03
+techniques: []
+references:
+- grp.foundations.false-coprime-residues-below-n-for-every-n
+- grp.foundations.false-prime-power-formula-for-any-base
+- grp.foundations.generators-of-cyclic
+- grp.foundations.totient
+- x.grp.foundations.group-axioms.12
+annotations:
+  technique_note:
+  - None from the registry. Each part tests a description of $\varphi$ or of the unit group at the edge
+    case $n = 1$.
+  related_uses:
+  - Count 3 of [[grp.foundations.totient]]; [[grp.foundations.false-prime-power-formula-for-any-base]],
+    whose smallest witness is also $n = 1$; Exercise 8(c).

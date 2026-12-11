@@ -1,0 +1,35 @@
+id: grp.foundations.powers-in-a-monoid.proof-count-the-factors
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof B of the laws of powers: count the factors.**
+
+  *Idea.* By generalised associativity a product depends only on the list of its factors. Both sides of laws 1 and 2 are products of the same number of copies of $a$; both sides of law 3 are products of the same factors in different orders, and commuting $a$ with $b$ turns one order into the other.
+
+  For $n \ge 1$, $a^n$ is the left-normed product of $n$ copies of $a$: $a^1 = ea = a$, and if $a^n = L(a, \dots, a)$ with $n$ factors then $a^{n+1} = a^n a$ is $L$ of $n + 1$ factors, by the definition of $L$.
+
+  *Law 1.* If $m = 0$ or $n = 0$ the law reads $a^n = e a^n$ or $a^m = a^m e$. If $m, n \ge 1$, then $a^m a^n$ is a bracketed product of $m$ copies of $a$ times a bracketed product of $n$ copies, so it is a bracketed product of $m + n$ copies; by [[grp.foundations.generalised-associativity]] it equals $L(a, \dots, a) = a^{m+n}$.
+
+  *Law 2.* If $n = 0$ both sides are $e$. If $m = 0$, then $(a^0)^n = e^n$, and $e^n = e$ by induction on $n$ ($e^{n+1} = e^n e = ee = e$), which is $a^0$. Let $m, n \ge 1$. Then $(a^m)^n$ is the left-normed product of $n$ factors, each a bracketed product of $m$ copies of $a$. By induction on $n$ it is a bracketed product of $mn$ copies of $a$: for $n = 1$ this is given, and $(a^m)^{n+1} = (a^m)^n a^m$ is a bracketed product of the first $mn$ copies times a bracketed product of the last $m$. So $(a^m)^n = a^{mn}$ by generalised associativity.
+
+  *Law 3.* If $n = 0$ both sides are $e$. Let $n \ge 1$. As in law 2, $(ab)^n$ is a bracketed product of the sequence of $2n$ terms $a, b, a, b, \dots, a, b$. By generalised associativity, the product of a sequence does not change if two adjacent terms $b, a$ (with $b$ immediately before $a$) are replaced by $a, b$: the product is $u (ba) v$, where $u$ is the product of the terms before the pair and $v$ the product of the terms after it (either may be absent), and $ba = ab$. Call a pair of positions *out of order* if a $b$ stands at the earlier one and an $a$ at the later one. Each such replacement, at positions $i$ and $i + 1$, lowers the number of out-of-order pairs by exactly one. A pair of positions neither of which is $i$ or $i + 1$ keeps its two letters, so its status does not change. For a position $j$ other than $i$ and $i + 1$, the two pairs it forms with $i$ and with $i + 1$ hold one $a$ and one $b$ at those two positions, both before and after the replacement; so if $j < i$ they contain one out-of-order pair when a $b$ stands at $j$ and none when an $a$ does, and if $j > i + 1$ they contain one when an $a$ stands at $j$ and none when a $b$ does, before and after alike. The pair $(i, i + 1)$ itself goes from $b, a$, out of order, to $a, b$, in order. If some pair is out of order, then some $b$ is immediately followed by an $a$: otherwise, after the first $b$ only $b$'s follow, and no pair is out of order. So, after finitely many replacements, there are none left, and the sequence is $a, \dots, a, b, \dots, b$, with $n$ of each. Its product is $(a \cdots a)(b \cdots b)$, by the displayed consequence of generalised associativity, and each bracket is $n$ copies of one element, so the product is $a^n b^n$ by the first paragraph of this proof. $\blacksquare$
+source:
+  path: lessons/groups/foundations/01-binary-operations.md
+  first: 259
+  last: 276
+cited_uses:
+- atom: grp.foundations.generalised-associativity
+  citation: '[[grp.foundations.generalised-associativity]], [[grp.foundations.monoid]].'
+- atom: grp.foundations.monoid
+  citation: '[[grp.foundations.generalised-associativity]], [[grp.foundations.monoid]].'
+legacy_target: grp.foundations.powers-in-a-monoid
+references:
+- grp.foundations.generalised-associativity
+- grp.foundations.monoid
+annotations:
+  uses_note:
+  - '[[grp.foundations.generalised-associativity]], [[grp.foundations.monoid]].'
+  packaging:
+  - 'Laws 1 and 2: direct, from the theorem on bracketings. Law 3: sorting, that is, induction on the
+    number of out-of-order pairs.'

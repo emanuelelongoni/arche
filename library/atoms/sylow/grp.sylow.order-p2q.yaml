@@ -1,0 +1,26 @@
+id: grp.sylow.order-p2q
+kind: statement
+cluster: sylow
+status: draft
+body: |-
+  **Theorem (order $p^2 q$).** Let $p$ and $q$ be different primes and $|G| = p^2 q$. Then $n_p = 1$ or $n_q = 1$. More precisely:
+
+  (a) if $p > q$, then $n_p = 1$;
+
+  (b) if $p < q$, then either $n_q = 1$, or $n_q = p^2$ and $n_p = 1$.
+
+  So $G$ has a normal Sylow subgroup, which is neither $\lbrace e \rbrace$ nor $G$, and no group of order $p^2 q$ is simple. Proof B below shows also that the second alternative in (b) can occur only when $p = 2$ and $q = 3$, that is in order $12$, where $A_4$ realises it.
+
+  Which Sylow subgroup is normal depends on the group. In $A_4$, of order $2^2 \cdot 3$, the Sylow $3$-subgroups are not normal ([[grp.sylow.false-larger-prime-to-a-power]]); in $D_{10}$, of order $2^2 \cdot 5$, the Sylow $2$-subgroups are not normal (Exercise 2).
+source:
+  path: lessons/groups/sylow/08-counting-elements.md
+  first: 178
+  last: 188
+references:
+- grp.sylow.false-larger-prime-to-a-power
+relations:
+- relation: same-idea-as
+  target: grp.sylow.mersenne-order
+  reason: In both, the largest value the counting theorem allows for the number of subgroups of prime
+    order q produces exactly |G| - p^a elements of order q, which leaves room for exactly one Sylow subgroup
+    for the other prime.

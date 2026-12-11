@@ -1,0 +1,38 @@
+id: x.tech.bezout-on-exponents.07.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* The coprime numbers $5$ and $7$ are in sight, and the goal, an element of order $35$, sounds like the product of commuting elements of coprime orders. But the hard part is to find two elements that commute, and nothing is to be inverted. The tools are the Sylow counts, which make two subgroups normal, the coprimality of their orders, which makes them meet only in $e$, and a commutator caught in both of them.
+
+  Let $|G| = 35 = 5 \cdot 7$. By [[grp.sylow.counting]] the number $n_7$ of Sylow $7$-subgroups divides $5$ and is $\equiv 1 \pmod 7$, so $n_7 = 1$; and $n_5$ divides $7$ and is $\equiv 1 \pmod 5$, so $n_5 = 1$. So $G$ has one subgroup $P$ of order $5$ and one subgroup $R$ of order $7$, and both are normal ([[grp.sylow.normal-iff-unique]]). The order of $P \cap R$ divides $5$ and $7$, so $P \cap R = \lbrace e \rbrace$. Now let $h \in P$ and $k \in R$. The element $hkh^{-1}k^{-1}$ is $(hkh^{-1}) \, k^{-1}$, a product of two elements of $R$ because $R$ is normal; and it is $h \, (kh^{-1}k^{-1})$, a product of two elements of $P$ because $P$ is normal. So it lies in $P \cap R = \lbrace e \rbrace$, and $hk = kh$: every element of $P$ commutes with every element of $R$ ([[grp.products.normal-trivial-intersection-commute]]). Let $x$ generate $P$ and $y$ generate $R$; they commute and have coprime orders $5$ and $7$, so $xy$ has order $35$ ([[grp.foundations.commuting-coprime-orders]]), and $G = \langle xy \rangle$.
+
+  The move of this lesson is used only inside the last cited theorem, in one of its proofs.
+source:
+  path: lessons/techniques/bezout-on-exponents.md
+  first: 371
+  last: 388
+solves: x.tech.bezout-on-exponents.07
+techniques:
+- atom: tech.narrow-the-sylow-count
+  citation: '[[tech.narrow-the-sylow-count]], [[tech.squeeze-by-coprime-divisibility]], [[tech.trap-a-commutator-in-two-normal-subgroups]].'
+- atom: tech.squeeze-by-coprime-divisibility
+  citation: '[[tech.narrow-the-sylow-count]], [[tech.squeeze-by-coprime-divisibility]], [[tech.trap-a-commutator-in-two-normal-subgroups]].'
+- atom: tech.trap-a-commutator-in-two-normal-subgroups
+  citation: '[[tech.narrow-the-sylow-count]], [[tech.squeeze-by-coprime-divisibility]], [[tech.trap-a-commutator-in-two-normal-subgroups]].'
+references:
+- grp.foundations.commuting-coprime-orders
+- grp.products.coprime-normal-subgroups
+- grp.products.normal-trivial-intersection-commute
+- grp.sylow.counting
+- grp.sylow.normal-iff-unique
+- grp.sylow.order-pq
+- tech.narrow-the-sylow-count
+- tech.squeeze-by-coprime-divisibility
+- tech.trap-a-commutator-in-two-normal-subgroups
+annotations:
+  technique_note:
+  - '[[tech.narrow-the-sylow-count]], [[tech.squeeze-by-coprime-divisibility]], [[tech.trap-a-commutator-in-two-normal-subgroups]].'
+  related_uses:
+  - '[[grp.sylow.order-pq]] is the general case $p \nmid q - 1$; [[grp.products.coprime-normal-subgroups]]
+    packages the last three steps.'

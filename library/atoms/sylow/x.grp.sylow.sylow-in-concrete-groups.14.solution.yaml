@@ -1,0 +1,45 @@
+id: x.grp.sylow.sylow-in-concrete-groups.14.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  **Answer.** $\lbrace \pm I, \pm i, \pm j, \pm k \rbrace$ with $i$, $j$ below and $k = ij$. It is normal; it is the only Sylow $2$-subgroup of $SL_2(\mathbb{F}_3)$.
+
+  The determinant is a homomorphism from $GL_2(\mathbb{F}_3)$ onto $\mathbb{F}_3^\times$, of order $2$, so $SL_2(\mathbb{F}_3)$ is a normal subgroup of order $24 = 8 \cdot 3$. By [[grp.sylow.sylow-of-normal-subgroup]], the matrices of determinant $1$ in the Sylow $2$-subgroup $S$ of [[grp.sylow.eg-gl2-f3]] form a Sylow $2$-subgroup of $SL_2(\mathbb{F}_3)$. Two of them are
+
+  $$i = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}, \qquad j = \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix},$$
+
+  with determinants $1$ and $-1 - 1 = -2 = 1$. Computing, $i^2 = j^2 = -I$, and $k = ij$ has rows $(-1, 1)$ and $(1, 1)$, with $k^2 = -I$ and $ji = -k$. The eight matrices $\pm I, \pm i, \pm j, \pm k$ multiply by the rules of $Q_8$ ($i^2 = j^2 = k^2 = -I$, $ij = k = -ji$, $-I$ central), so they form a subgroup isomorphic to $Q_8$; it has a single element of order $2$, $-I$.
+
+  *Normal.* By [[grp.sylow.sylow-of-gl]] the elements of order $3$ in $GL_2(\mathbb{F}_3)$ are the eight non-identity elements of the four conjugates of $U$; they have determinant $1$. Their negatives have the same determinant, since $\det(-g) = (-1)^2 \det g$, and they have order $6$, by the argument of Exercise 10 (c), which uses only that $g$ has order $3$. So $SL_2(\mathbb{F}_3)$ contains these $16$ different elements, whose orders $3$ and $6$ are not powers of $2$. A Sylow $2$-subgroup of $SL_2(\mathbb{F}_3)$ has $8$ elements, each of $2$-power order, so it contains none of the $16$ and lies in the set of the remaining $24 - 16 = 8$ elements. Having $8$ elements, it is that set. So there is only one Sylow $2$-subgroup, the subgroup $\lbrace \pm I, \pm i, \pm j, \pm k \rbrace$ found above, and it is normal ([[grp.sylow.normal-iff-unique]]).
+source:
+  path: lessons/groups/sylow/05-sylow-in-concrete-groups.md
+  first: 724
+  last: 745
+solves: x.grp.sylow.sylow-in-concrete-groups.14
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.follow-a-sylow-into-subgroup-or-quotient]], [[tech.count-elements-by-order]]; [[tech.compare-sizes-to-force-equality]]
+    at the end, where the Sylow $2$-subgroup lies in a set of $8$ elements and has $8$ elements.'
+- atom: tech.count-elements-by-order
+  citation: '[[tech.follow-a-sylow-into-subgroup-or-quotient]], [[tech.count-elements-by-order]]; [[tech.compare-sizes-to-force-equality]]
+    at the end, where the Sylow $2$-subgroup lies in a set of $8$ elements and has $8$ elements.'
+- atom: tech.follow-a-sylow-into-subgroup-or-quotient
+  citation: '[[tech.follow-a-sylow-into-subgroup-or-quotient]], [[tech.count-elements-by-order]]; [[tech.compare-sizes-to-force-equality]]
+    at the end, where the Sylow $2$-subgroup lies in a set of $8$ elements and has $8$ elements.'
+references:
+- grp.sylow.eg-gl2-f3
+- grp.sylow.normal-iff-unique
+- grp.sylow.sylow-of-gl
+- grp.sylow.sylow-of-normal-subgroup
+- grp.zoo.q8
+- grp.zoo.sl2-f3
+- tech.compare-sizes-to-force-equality
+- tech.count-elements-by-order
+- tech.follow-a-sylow-into-subgroup-or-quotient
+annotations:
+  technique_note:
+  - '[[tech.follow-a-sylow-into-subgroup-or-quotient]], [[tech.count-elements-by-order]]; [[tech.compare-sizes-to-force-equality]]
+    at the end, where the Sylow $2$-subgroup lies in a set of $8$ elements and has $8$ elements.'
+  related_uses:
+  - The group $SL_2(\mathbb{F}_3)$ appears as [[grp.zoo.sl2-f3]]; the quaternion group is [[grp.zoo.q8]].

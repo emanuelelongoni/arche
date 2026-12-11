@@ -1,0 +1,49 @@
+id: grp.pgroups.order-p-squared-classification.proof-distinct-by-elements-of-order-p
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Second proof of the classification: count the solutions of $x^p = e$.**
+
+  *Idea.* In an abelian group the solutions of $x^p = e$ form a subgroup. Its order, $p$ or $p^2$, decides which group $G$ is, and the number of elements of order $p$ tells the two groups apart.
+
+  Let $\lvert G \rvert = p^2$. By [[grp.pgroups.order-p-squared]], $G$ is abelian. Let $\Omega = \lbrace x \in G : x^p = e \rbrace$.
+
+  *$\Omega$ is a subgroup.* It contains $e$. If $x, y \in \Omega$ then, because $G$ is abelian, $(x y^{-1})^p = x^p (y^p)^{-1} = e$, so $x y^{-1} \in \Omega$.
+
+  *$\Omega$ is not trivial.* Choose $x \ne e$. Its order is $p$ or $p^2$. If it is $p$ then $x \in \Omega$. If it is $p^2$ then $x^p$ has order $p^2 / \gcd(p^2, p) = p$ ([[grp.foundations.order-of-power]]), so $x^p \in \Omega$ and $x^p \ne e$. By Lagrange's theorem, $\lvert \Omega \rvert$ is $p$ or $p^2$.
+
+  *If $\lvert \Omega \rvert = p$.* The $p^2 - p$ elements outside $\Omega$ do not satisfy $x^p = e$, so their order is neither $1$ nor $p$, and is $p^2$. Any one of them generates $G$, and $G \cong C_{p^2}$ by [[grp.foundations.cyclic-classification]].
+
+  *If $\lvert \Omega \rvert = p^2$.* Every element satisfies $x^p = e$. Write $G$ additively. For an integer $k$ the element $kx$ depends only on $k$ modulo $p$, because $px = 0$, so this defines a product of an element of the field $\mathbb{F}_p$ (the integers modulo $p$) with an element of $G$. The laws of a vector space, $(k + l)x = kx + lx$, $k(x + y) = kx + ky$, $(kl)x = k(lx)$ and $1x = x$, are the laws of exponents in an abelian group. A vector space of dimension $d$ over $\mathbb{F}_p$ has $p^d$ elements, so $G$ has dimension $2$. If $u, v$ is a basis, the map $(a, b) \mapsto au + bv$ from $C_p \times C_p$ to $G$ is a bijection, and it is additive, so it is an isomorphism. (This is the case $n = 2$ of [[grp.pgroups.elementary-abelian]].)
+
+  *Distinctness, and the count.* The elements of order $p$ are the elements of $\Omega$ other than $e$. In $C_{p^2}$, written additively, $px \equiv 0$ modulo $p^2$ exactly when $p$ divides $x$, so $\Omega = \lbrace 0, p, 2p, \dots, (p-1)p \rbrace$ and there are $p - 1$ elements of order $p$. In $C_p \times C_p$ every element is in $\Omega$, so there are $p^2 - 1$. Since $p^2 - 1 > p - 1$ and an isomorphism carries elements of order $p$ to elements of order $p$, the two groups are not isomorphic. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/02-order-p-squared.md
+  first: 236
+  last: 257
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.pgroups.order-p-squared]], [[grp.cosets.lagrange]], [[grp.foundations.order-of-power]],
+    [[grp.foundations.cyclic-classification]].'
+- atom: grp.foundations.cyclic-classification
+  citation: '[[grp.pgroups.order-p-squared]], [[grp.cosets.lagrange]], [[grp.foundations.order-of-power]],
+    [[grp.foundations.cyclic-classification]].'
+- atom: grp.foundations.order-of-power
+  citation: '[[grp.pgroups.order-p-squared]], [[grp.cosets.lagrange]], [[grp.foundations.order-of-power]],
+    [[grp.foundations.cyclic-classification]].'
+- atom: grp.pgroups.order-p-squared
+  citation: '[[grp.pgroups.order-p-squared]], [[grp.cosets.lagrange]], [[grp.foundations.order-of-power]],
+    [[grp.foundations.cyclic-classification]].'
+legacy_target: grp.pgroups.order-p-squared-classification
+references:
+- grp.cosets.lagrange
+- grp.foundations.cyclic-classification
+- grp.foundations.order-of-power
+- grp.pgroups.elementary-abelian
+- grp.pgroups.order-p-squared
+annotations:
+  uses_note:
+  - '[[grp.pgroups.order-p-squared]], [[grp.cosets.lagrange]], [[grp.foundations.order-of-power]], [[grp.foundations.cyclic-classification]].'
+  packaging:
+  - A case split on $\lvert \Omega \rvert$; distinctness by counting.

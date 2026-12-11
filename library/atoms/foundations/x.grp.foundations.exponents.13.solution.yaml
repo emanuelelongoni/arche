@@ -1,0 +1,42 @@
+id: x.grp.foundations.exponents.13.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  (a) Suppose $\gcd(n, N) = 1$. By Bézout's identity there are integers $u, v$ with $un + vN = 1$. For every $y \in G$ the order of $y$ divides $N$ ([[grp.cosets.lagrange]]), so $y^N = e$ ([[grp.foundations.order-of-element]]). Let $f(x) = x^n$ and $g(y) = y^u$. By the laws of exponents, for every $x \in G$
+
+  $$g(f(x)) = (x^n)^u = x^{un} = x^{1 - vN} = x\,(x^N)^{-v} = x ,$$
+
+  and for every $y \in G$, in the same way, $f(g(y)) = (y^u)^n = y^{un} = y\,(y^N)^{-v} = y$. So $f$ and $g$ are inverse to each other, and $f$ is a bijection with inverse $y \mapsto y^u$. In particular every element has exactly one $n$-th root.
+
+  (b) Let $p$ be a prime dividing both $n$ and $N$. By Cauchy's theorem ([[grp.actions.cauchy]]) $G$ has an element $y$ of order $p$. Then $y^n = (y^p)^{n/p} = e = e^n$ with $y \ne e$, so $x \mapsto x^n$ is not injective.
+
+  For $n = 2$ and $N$ odd this gives Exercise 12 again, with the root $y^u$ where $2u + vN = 1$.
+source:
+  path: lessons/groups/foundations/05-exponents.md
+  first: 781
+  last: 805
+solves: x.grp.foundations.exponents.13
+techniques:
+- atom: tech.bezout-on-exponents
+  citation: '[[tech.bezout-on-exponents]] in (a): $1$ is written as $un + vN$, and every element is a
+    power of its own $n$-th power. [[tech.drop-a-hypothesis]] in (b): without the coprimality the conclusion
+    fails, with an element of prime order as witness.'
+- atom: tech.drop-a-hypothesis
+  citation: '[[tech.bezout-on-exponents]] in (a): $1$ is written as $un + vN$, and every element is a
+    power of its own $n$-th power. [[tech.drop-a-hypothesis]] in (b): without the coprimality the conclusion
+    fails, with an element of prime order as witness.'
+references:
+- grp.actions.cauchy
+- grp.cosets.lagrange
+- grp.foundations.order-of-element
+- grp.foundations.order-of-power.proof-divisor-case-then-bezout
+- tech.bezout-on-exponents
+- tech.drop-a-hypothesis
+annotations:
+  technique_note:
+  - '[[tech.bezout-on-exponents]] in (a): $1$ is written as $un + vN$, and every element is a power of
+    its own $n$-th power. [[tech.drop-a-hypothesis]] in (b): without the coprimality the conclusion fails,
+    with an element of prime order as witness.'
+  related_uses:
+  - '[[grp.foundations.order-of-power.proof-divisor-case-then-bezout]]; Exercise 4(c) of this lesson.'

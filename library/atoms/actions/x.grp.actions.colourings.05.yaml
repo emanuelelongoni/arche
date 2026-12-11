@@ -1,0 +1,23 @@
+id: x.grp.actions.colourings.05
+kind: problem
+cluster: actions
+status: draft
+body: |-
+  The following count of the colourings of the faces of a cube in $2$ colours, up to rotation, gives $12$. Exactly one step is wrong. Which, and why? What is the right count?
+
+  > The $24$ rotations are: the identity; $6$ quarter turns and $3$ half turns about axes through the centres of opposite faces; $8$ turns through a third of a turn about long diagonals; $6$ half turns about axes through the midpoints of opposite edges.
+  > (1) The identity has $6$ cycles on the faces.
+  > (2) A quarter turn fixes the two faces its axis passes through and moves the other four in one cycle: $3$ cycles.
+  > (3) A half turn about a face axis fixes two faces and swaps the other four in two pairs: $4$ cycles.
+  > (4) A third of a turn about a long diagonal fixes no face and moves the faces in two $3$-cycles: $2$ cycles.
+  > (5) A half turn about an edge axis fixes the two faces its axis passes through and swaps the other four in two pairs: $4$ cycles.
+  > (6) So the count is $\frac{1}{24}\big(2^6 + 6 \cdot 2^3 + 3 \cdot 2^4 + 8 \cdot 2^2 + 6 \cdot 2^4\big) = \frac{288}{24} = 12$.
+source:
+  path: lessons/groups/actions/12-colourings.md
+  first: 525
+  last: 550
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

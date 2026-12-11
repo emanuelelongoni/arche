@@ -1,0 +1,33 @@
+id: x.grp.foundations.coprime-orders.15.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answer to (b).** $\operatorname{lcm}(k, l)$.
+
+  Let $A$ be the set of points moved by $\sigma$ and $B$ the set of points moved by $\tau$; by hypothesis $A \cap B = \emptyset$.
+
+  (a) First, $\sigma$ maps $A$ into $A$: if $i \in A$, then $\sigma(i) \ne i$, and applying the injective map $\sigma$ gives $\sigma(\sigma(i)) \ne \sigma(i)$, so $\sigma(i) \in A$. Likewise $\tau$ maps $B$ into $B$. Now let $i$ be a point. If $i \in A$, then $i \notin B$ and $\sigma(i) \notin B$, so $\tau$ fixes both, and $\sigma\tau(i) = \sigma(i) = \tau\sigma(i)$. If $i \in B$, the same argument with the roles exchanged gives $\sigma\tau(i) = \tau(i) = \tau\sigma(i)$. If $i$ is in neither, both products fix $i$. So $\sigma\tau = \tau\sigma$.
+
+  (b) Let $z \in \langle \sigma \rangle \cap \langle \tau \rangle$, say $z = \sigma^i = \tau^j$. A power of $\sigma$ fixes every point that $\sigma$ fixes, so $z$ fixes every point outside $A$. A power of $\tau$ fixes every point outside $B$. Since $A \cap B = \emptyset$, every point is outside $A$ or outside $B$, so $z$ fixes every point: $z = e$. Thus $\langle \sigma \rangle \cap \langle \tau \rangle = \lbrace e \rbrace$, and by (a) and part 4 of [[grp.foundations.order-of-commuting-product]], $|\sigma\tau| = \operatorname{lcm}(|\sigma|, |\tau|) = \operatorname{lcm}(k, l)$. $\blacksquare$
+
+  For example $(1\,2\,3\,4)(5\,6)$ has order $4$, not $8$: the theorem on coprime orders does not apply, and the general theorem with $C = \lbrace e \rbrace$ does.
+source:
+  path: lessons/groups/foundations/13-coprime-orders.md
+  first: 932
+  last: 956
+solves: x.grp.foundations.coprime-orders.15
+techniques:
+- atom: tech.compute-order-as-lcm
+  citation: '[[tech.compute-order-as-lcm]].'
+references:
+- grp.foundations.order-of-commuting-product
+- grp.permutations.cycle-decomposition
+- grp.permutations.order-from-cycle-type
+- tech.compute-order-as-lcm
+annotations:
+  technique_note:
+  - '[[tech.compute-order-as-lcm]].'
+  related_uses:
+  - '[[grp.permutations.order-from-cycle-type]], which extends this to any number of disjoint cycles;
+    [[grp.permutations.cycle-decomposition]]; Exercise 14.'

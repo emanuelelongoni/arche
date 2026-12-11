@@ -1,0 +1,46 @@
+id: x.grp.foundations.generators-and-totient.16.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  (a) The identity says $\varphi(n) = n - \sum_{d \mid n,\ d < n} \varphi(d)$. This gives $\varphi(1) = 1$, and then each $\varphi(n)$ from the values at the smaller divisors of $n$:
+
+  | $n$ | $1$ | $2$ | $3$ | $4$ | $5$ | $6$ | $7$ | $8$ | $9$ | $10$ | $11$ | $12$ |
+  |---|---|---|---|---|---|---|---|---|---|---|---|---|
+  | $\varphi(n)$ | $1$ | $1$ | $2$ | $2$ | $4$ | $2$ | $6$ | $4$ | $6$ | $4$ | $10$ | $4$ |
+
+  For instance $\varphi(12) = 12 - (\varphi(1) + \varphi(2) + \varphi(3) + \varphi(4) + \varphi(6)) = 12 - 8 = 4$. Two functions satisfying the identity for every $n$ agree at $1$ and, by strong induction on $n$, at every $n$, since the identity expresses the value at $n$ through the values at smaller numbers.
+
+  (b) $\varphi(p) = p - 1 = \frac{n}{1} - \frac{n}{p}$. $\varphi(p^2) = p^2 - p = \frac{n}{1} - \frac{n}{p}$. $\varphi(pq) = pq - p - q + 1 = \frac{n}{1} - \frac{n}{p} - \frac{n}{q} + \frac{n}{pq}$. $\varphi(p^2 q) = p^2 q - pq - p^2 + p = \frac{n}{1} - \frac{n}{p} - \frac{n}{q} + \frac{n}{pq}$.
+
+  (c) *Rule.* The $e$ that occur are the divisors of $n$ that are products of distinct primes (with $e = 1$ the empty product), and the sign of $n/e$ is $+$ for an even number of primes and $-$ for an odd number. Writing $\mu(e) = (-1)^s$ when $e$ is a product of $s$ distinct primes and $\mu(e) = 0$ when the square of a prime divides $e$, the rule reads
+
+  $$\varphi(n) = \sum_{e \mid n} \mu(e) \, \frac{n}{e} .$$
+
+  *Tests.* $n = 12$: the divisors $1, 2, 3, 6$ are products of distinct primes, so $12 - 6 - 4 + 2 = 4 = \varphi(12)$. $n = 30$: $30 - 15 - 10 - 6 + 5 + 3 + 2 - 1 = 8 = \varphi(30)$.
+
+  (d) Let $p_1, \dots, p_r$ be the distinct primes dividing $n$. By part 3 of [[grp.foundations.totient-multiplicative]], $\varphi(n) = n \prod_{i=1}^{r} (1 - 1/p_i)$. Multiplying out gives one term for each subset $S$ of $\lbrace 1, \dots, r \rbrace$, namely $(-1)^{|S|} n / e_S$ with $e_S = \prod_{i \in S} p_i$. As $S$ runs over the subsets, $e_S$ runs over the divisors of $n$ that are products of distinct primes, each once (by unique factorisation), and $(-1)^{|S|} = \mu(e_S)$. The divisors with a square factor do not occur, matching $\mu = 0$. This proves the rule.
+
+  *What else a reader might find.* The function $\mu$ is the Möbius function, and the rule is the case $f = \varphi$, $F(n) = n$ of Möbius inversion: if $F(n) = \sum_{d \mid n} f(d)$ for all $n$ then $f(n) = \sum_{e \mid n} \mu(e) F(n/e)$. A reader might also notice that $\sum_{e \mid n} \mu(e) = 0$ for every $n \ge 2$; that is the case $t = r \ge 1$ of the computation $(1 - 1)^t = 0$ in Proof B of [[grp.foundations.totient-multiplicative]], and it returns in Exercise 17.
+source:
+  path: lessons/groups/foundations/12-generators-and-totient.md
+  first: 831
+  last: 867
+solves: x.grp.foundations.generators-and-totient.16
+techniques:
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.tabulate-and-guess]]: (a) and (b) tabulate cases, (c) states the pattern and tests
+    it on new values before (d) proves it.'
+references:
+- grp.actions.orbit-counting
+- grp.foundations.totient-multiplicative
+- grp.foundations.totient-sum
+- tech.tabulate-and-guess
+annotations:
+  technique_note:
+  - '[[tech.tabulate-and-guess]]: (a) and (b) tabulate cases, (c) states the pattern and tests it on new
+    values before (d) proves it.'
+  related_uses:
+  - Proof B of [[grp.foundations.totient-multiplicative]], which is the rule read the other way; Proof
+    C of [[grp.foundations.totient-sum]]; [[grp.actions.orbit-counting]], where counts of necklaces lead
+    to sums over divisors of the same kind.

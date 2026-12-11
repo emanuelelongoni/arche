@@ -1,0 +1,34 @@
+id: x.grp.actions.actions-on-cosets.16.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  (a) $e \ast x = \alpha(e) \cdot x = e \cdot x = x$, and $g \ast (k \ast x) = \alpha(g) \cdot (\alpha(k) \cdot x) = (\alpha(g)\alpha(k)) \cdot x = \alpha(gk) \cdot x = (gk) \ast x$, since $\alpha$ is a homomorphism.
+
+  (b) Let $f(x) = a^{-1} \cdot x$, a bijection of $X$ with inverse $x \mapsto a \cdot x$. As a map from $X^\alpha$ to $X$ it is equivariant: $f(g \ast x) = a^{-1} \cdot (aga^{-1} \cdot x) = (ga^{-1}) \cdot x = g \cdot (a^{-1} \cdot x) = g \cdot f(x)$.
+
+  (c) $(G/H)^\alpha$ is transitive, because $\alpha(g)$ runs over all of $G$ as $g$ does and $G$ is transitive on $G/H$. The stabiliser of the point $H$ is $\lbrace g : \alpha(g)H = H \rbrace = \lbrace g : \alpha(g) \in H \rbrace = \alpha^{-1}(H)$. By [[grp.actions.transitive-is-coset-action]], $(G/H)^\alpha \cong G/\alpha^{-1}(H)$.
+
+  (d) $\alpha$ is an automorphism, because it permutes the three elements of order $2$ and the product of any two of them is the third. Here $\alpha^{-1} = \alpha$, so by (c) the twisted action is isomorphic to $V_4/\langle b \rangle$, whose kernel is $\langle b \rangle$, while the kernel of $V_4/\langle a \rangle$ is $\langle a \rangle$. Isomorphic actions have the same kernel, so the two are not isomorphic. Since $V_4$ is abelian, its only inner automorphism is the identity, in agreement with (b).
+
+  So inner automorphisms never change an action up to isomorphism, and outer ones can; for coset spaces (c) agrees with [[grp.actions.coset-actions-isomorphic-iff-conjugate]], since for inner $\alpha$ the subgroup $\alpha^{-1}(H) = a^{-1}Ha$ is conjugate to $H$.
+source:
+  path: lessons/groups/actions/04-actions-on-cosets.md
+  first: 940
+  last: 966
+solves: x.grp.actions.actions-on-cosets.16
+techniques:
+- atom: tech.transport-structure-along-an-isomorphism
+  citation: '[[tech.transport-structure-along-an-isomorphism]].'
+references:
+- grp.actions.coset-actions-isomorphic-iff-conjugate
+- grp.actions.right-cosets-need-the-inverse.proof-transport-along-inversion
+- grp.actions.transitive-is-coset-action
+- grp.homs.inner-automorphisms
+- tech.transport-structure-along-an-isomorphism
+annotations:
+  technique_note:
+  - '[[tech.transport-structure-along-an-isomorphism]].'
+  related_uses:
+  - Carrying an action along a bijection is [[grp.actions.right-cosets-need-the-inverse.proof-transport-along-inversion]].
+    The inner automorphisms are [[grp.homs.inner-automorphisms]].

@@ -1,0 +1,24 @@
+id: x.grp.linear.projective-line.14.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **Answer.** B, A, C, D, E, F, G. Lines H and I do not belong.
+
+  B introduces the vectors that A, C, D, E use. A needs $v_1, v_2$ and makes the basis that C uses ("in that basis"). D needs the coefficients from C, and E needs $\alpha, \beta \ne 0$ from D (otherwise the new vectors would not span $L_1$ and $L_2$). F repeats B to E for the other triple, and G needs both pairs. Line H is not needed (the statement asks only for an invertible matrix) and is not always possible (a square root may not exist in $F$; compare Exercise 13). Line I is false: $w$ is only some vector of $L_3$, and the rescaling in E is what makes the sum land on $L_3$.
+source:
+  path: lessons/groups/linear/06-projective-line.md
+  first: 781
+  last: 806
+solves: x.grp.linear.projective-line.14
+techniques: []
+references:
+- grp.linear.pgl2-sharply-three-transitive
+- grp.linear.projective-frames
+- grp.linear.regular-action-on-bases
+annotations:
+  technique_note:
+  - None from the registry. The order is read off from which line uses what an earlier line introduced.
+  related_uses:
+  - This is the existence half of Proof B of [[grp.linear.pgl2-sharply-three-transitive]], and in dimension
+    $n$ the proof of [[grp.linear.projective-frames]]; the unique matrix in G is [[grp.linear.regular-action-on-bases]].

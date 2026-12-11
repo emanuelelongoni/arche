@@ -1,0 +1,23 @@
+id: x.grp.foundations.order-of-power.14
+kind: problem
+cluster: foundations
+status: draft
+body: |-
+  The following argument claims: *if $|a| = m$ and $|b| = n$ are finite and coprime, then $|ab|$ is infinite or a multiple of $mn$.* Exactly one step is wrong. Which, and why? Is the claim true?
+
+  > (1) Suppose $(ab)^k = e$ for some $k \ge 1$; we show that $mn$ divides $k$.
+  > (2) Then $a^k b^k = e$.
+  > (3) So $a^k = b^{-k}$; call this element $z$. It is a power of $a$ and a power of $b$.
+  > (4) By [[grp.foundations.order-of-power]], $|z|$ divides $|a| = m$ and $|z|$ divides $|b| = n$.
+  > (5) Since $\gcd(m, n) = 1$, $|z| = 1$, that is $z = e$. So $a^k = e$ and $b^k = e$.
+  > (6) Hence $m \mid k$ and $n \mid k$, and since $\gcd(m, n) = 1$, $mn \mid k$.
+source:
+  path: lessons/groups/foundations/06-order-of-power.md
+  first: 778
+  last: 804
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references:
+- grp.foundations.order-of-power

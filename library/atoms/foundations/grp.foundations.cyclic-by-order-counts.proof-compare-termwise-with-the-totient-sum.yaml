@@ -1,0 +1,40 @@
+id: grp.foundations.cyclic-by-order-counts.proof-compare-termwise-with-the-totient-sum
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof of the squeeze lemma: two sums with the same total and termwise inequalities.**
+
+  *Idea.* Sort the $n$ elements by their order. Each class is at most as large as the corresponding term of the totient identity, and both sums are $n$, so no class can be smaller than its term.
+
+  Let $G$ be finite of order $n$ with $N_d(G) \le \varphi(d)$ for every positive divisor $d$ of $n$. By [[grp.foundations.order-divides-group-order]] the order of every element of $G$ is a divisor of $n$. Every element has exactly one order, so sorting the elements by order gives
+
+  $$n = \sum_{d \mid n} N_d(G) \;\le\; \sum_{d \mid n} \varphi(d) = n ,$$
+
+  where the inequality is the hypothesis, term by term, and the last equality is [[grp.foundations.totient-sum]]. The two ends are equal, so the inequality in the middle is an equality of sums. If $N_{d_0}(G) < \varphi(d_0)$ for some divisor $d_0$, then, as every other term on the left is at most the term on the right, the left sum would be strictly smaller than the right sum. So $N_d(G) = \varphi(d)$ for every divisor $d$ of $n$. For $d = n$: $N_n(G) = \varphi(n) \ge 1$, because $\gcd(1, n) = 1$ counts towards $\varphi(n)$. So $G$ has an element of order $n$, and $G$ is cyclic by part 2 of [[grp.foundations.order-of-cyclic-group]]. $\blacksquare$
+
+
+  No second idea was found: the lemma is the squeeze itself.
+source:
+  path: lessons/groups/foundations/14-cyclic-by-counting.md
+  first: 215
+  last: 230
+cited_uses:
+- atom: grp.foundations.order-divides-group-order
+  citation: '[[grp.foundations.order-divides-group-order]], [[grp.foundations.totient-sum]], [[grp.foundations.order-of-cyclic-group]].'
+- atom: grp.foundations.order-of-cyclic-group
+  citation: '[[grp.foundations.order-divides-group-order]], [[grp.foundations.totient-sum]], [[grp.foundations.order-of-cyclic-group]].'
+- atom: grp.foundations.totient-sum
+  citation: '[[grp.foundations.order-divides-group-order]], [[grp.foundations.totient-sum]], [[grp.foundations.order-of-cyclic-group]].'
+legacy_target: grp.foundations.cyclic-by-order-counts
+references:
+- grp.foundations.order-divides-group-order
+- grp.foundations.order-of-cyclic-group
+- grp.foundations.totient-sum
+- tech.squeeze-a-sum
+annotations:
+  uses_note:
+  - '[[grp.foundations.order-divides-group-order]], [[grp.foundations.totient-sum]], [[grp.foundations.order-of-cyclic-group]].'
+  packaging:
+  - 'Direct. The technique is [[tech.squeeze-a-sum]]: termwise inequalities between two sums with equal
+    totals are all equalities.'

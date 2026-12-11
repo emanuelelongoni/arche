@@ -1,0 +1,33 @@
+id: x.grp.cosets.index.12.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** (a) $2\mathbb{Z}$ only. (b) Three: the pairs $(a, b)$ with $a$ even; with $b$ even; with $a + b$ even. (c) Three: $\langle i \rangle$, $\langle j \rangle$, $\langle k \rangle$.
+
+  *A first step for all three.* If $[G:H] = 2$ then every square lies in $H$. Indeed, by [[grp.cosets.power-lands-in-finite-index]] either $g \in H$ or $g^2 \in H$; if $g \in H$ then $g^2 \in H$ too. In additive notation: $2x \in H$ for every $x$.
+
+  (a) A subgroup of index $2$ contains $2\mathbb{Z}$, and $2\mathbb{Z}$ already has index $2$, so by the tower law the subgroup equals $2\mathbb{Z}$.
+
+  (b) Let $H$ have index $2$. Then $H$ contains $2\mathbb{Z}^2 = \lbrace (2a, 2b) \rbrace$, which has index $4$, with transversal $(0,0), (1,0), (0,1), (1,1)$. By the tower law $[H : 2\mathbb{Z}^2] = 4/2 = 2$, so $H$ is the union of $2\mathbb{Z}^2$ and exactly one other coset $v + 2\mathbb{Z}^2$ with $v \in \lbrace (1,0), (0,1), (1,1) \rbrace$. Each of the three unions is a subgroup: it contains $0$; it is closed under negation, since $-v \in v + 2\mathbb{Z}^2$; and it is closed under addition, since $v + v \in 2\mathbb{Z}^2$. The three are the sets in the answer.
+
+  (c) A subgroup of index $2$ has order $4$. The squares in $Q_8$ are $1$ and $-1$, so it contains $\pm 1$ and two more elements. If it contains $x \in \lbrace \pm i, \pm j, \pm k \rbrace$, it contains $x^3 = -x$ as well. So it is $\lbrace \pm 1, \pm x \rbrace = \langle x \rangle$, and there are three of these.
+source:
+  path: lessons/groups/cosets/03-index.md
+  first: 599
+  last: 620
+solves: x.grp.cosets.index.12
+techniques: []
+references:
+- grp.cosets.index-two-contains-squares
+- grp.cosets.index-two-normal
+- grp.cosets.power-lands-in-finite-index
+- grp.zoo.q8
+annotations:
+  technique_note:
+  - None from the registry. Each part applies [[grp.cosets.power-lands-in-finite-index]] with $n = 2$
+    and then the tower law.
+  related_uses:
+  - Subgroups of index $2$ are studied in [[grp.cosets.index-two-normal]] and [[grp.cosets.index-two-contains-squares]],
+    which proves the first step again from normality. Part (b) is the case $n = 2$ of Exercise 17. The
+    quaternion group is [[grp.zoo.q8]].

@@ -1,0 +1,33 @@
+id: x.tech.distinguish-by-an-invariant.03.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* The invariant has been chosen in step 2 and computed for one group in step 3. Step 5 uses $|Z(S_4)| = 1$, so step 4 must compute the centre of $S_4$.
+
+  **The missing step.** *The centre of $S_4$ is trivial.* Let $\sigma \in S_4$ with $\sigma \ne e$; say $\sigma(i) = j$ with $j \ne i$. Choose $k$ in $\lbrace 1, 2, 3, 4 \rbrace$ different from $i$ and $j$, and let $\tau = (j\,k)$. Since $\tau$ fixes $i$,
+
+  $$\sigma\tau(i) = \sigma(i) = j, \qquad \tau\sigma(i) = \tau(j) = k .$$
+
+  As $k \ne j$, $\sigma\tau \ne \tau\sigma$, so $\sigma$ is not central. Hence $Z(S_4) = \lbrace e \rbrace$.
+
+  The argument works in $S_n$ for every $n \ge 3$, which is what is needed to choose $k$.
+source:
+  path: lessons/techniques/distinguish-by-an-invariant.md
+  first: 328
+  last: 355
+solves: x.tech.distinguish-by-an-invariant.03
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.distinguish-by-an-invariant]], with the order of the centre as the invariant.'
+references:
+- grp.zoo.false-dn-splits-off-its-centre
+- tech.distinguish-by-an-invariant
+- tech.distinguish-by-an-invariant.eg-three-groups-of-order-24
+- x.grp.zoo.symmetric-group-s4.13
+annotations:
+  technique_note:
+  - '[[tech.distinguish-by-an-invariant]], with the order of the centre as the invariant.'
+  related_uses:
+  - The third worked instance, [[tech.distinguish-by-an-invariant.eg-three-groups-of-order-24]], uses
+    the same invariant to set $S_4$ apart; [[grp.zoo.false-dn-splits-off-its-centre]]; [[x.grp.zoo.symmetric-group-s4.13]].

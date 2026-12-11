@@ -1,0 +1,19 @@
+id: grp.cosets.false-one-sided-containment
+kind: refuted-claim
+cluster: cosets
+status: draft
+body: |-
+  **False: "if $g H g^{-1} \subseteq H$ for one element $g$, then $g H g^{-1} = H$, so $g$ normalises $H$."**
+
+  *Why it is tempting.* Conditions 1 and 2 of [[grp.cosets.normal-subgroup]] are equivalent, and it is natural to read the equivalence one $g$ at a time. When $H$ is finite the reading is correct, by counting.
+source:
+  path: lessons/groups/cosets/08-normal-subgroups.md
+  first: 409
+  last: 417
+references:
+- grp.cosets.normal-subgroup
+relations:
+- relation: same-idea-as
+  target: grp.cosets.false-conjugate-into-is-equal
+  reason: Both rest on the same witness, the translations by integers conjugated by q ↦ 2q; here the point
+    is that the inclusion for one g does not give normality, while the inclusion for every g does.

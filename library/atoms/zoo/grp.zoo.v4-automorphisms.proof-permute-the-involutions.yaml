@@ -1,0 +1,34 @@
+id: grp.zoo.v4-automorphisms.proof-permute-the-involutions
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof A of $\operatorname{Aut}(V_4) \cong S_3$: permute the three involutions.**
+
+  *Idea.* The multiplication of $V_4$ can be described without naming any of $a, b, ab$, so any relabelling of them preserves it.
+
+  Write $X = \lbrace a, b, ab \rbrace$. The multiplication of $V_4$ is the following rule, by [[grp.zoo.v4]]: $e u = u e = u$ for every $u$; $u u = e$ for every $u \in X$; and for $u \ne w$ in $X$, $u w$ is the element of $X$ other than $u$ and $w$.
+
+  *Restriction is an injective homomorphism.* An automorphism $\varphi$ sends $e$ to $e$, and it is a bijection, so it permutes $X = V_4 \setminus \lbrace e \rbrace$. Write $\rho(\varphi)$ for this permutation. Then $\rho(\varphi \circ \psi) = \rho(\varphi) \circ \rho(\psi)$, since both sides are the restriction of $\varphi \circ \psi$ to $X$. If $\rho(\varphi)$ is the identity then $\varphi$ fixes $e$ and every element of $X$, so $\varphi$ is the identity map. So $\rho : \operatorname{Aut}(V_4) \to \operatorname{Sym}(X)$ is an injective homomorphism. (Counted another way: $V_4 = \langle a, b \rangle$, so $\varphi$ is pinned down by $\varphi(a)$ and $\varphi(b)$, which must be two different elements of order $2$; there are $3 \times 2 = 6$ candidates.)
+
+  *Restriction is surjective.* Let $\sigma$ be a permutation of $X$, and define $\varphi$ by $\varphi(e) = e$ and $\varphi(u) = \sigma(u)$ for $u \in X$. It is a bijection of $V_4$. Check $\varphi(uw) = \varphi(u) \varphi(w)$ in each case of the rule. If $u = e$ or $w = e$, both sides equal $\varphi$ of the other factor. If $u = w \in X$, then $\varphi(uu) = \varphi(e) = e$ and $\varphi(u)\varphi(u) = \sigma(u)^2 = e$ because $\sigma(u) \in X$. If $u \ne w$ are in $X$ and $z$ is the third element of $X$, then $uw = z$, so $\varphi(uw) = \sigma(z)$; on the other side $\sigma(u) \ne \sigma(w)$ are in $X$, so $\sigma(u)\sigma(w)$ is the element of $X$ other than $\sigma(u)$ and $\sigma(w)$, and that is $\sigma(z)$ because $\sigma$ is a bijection of $X$. So $\varphi$ is an automorphism with $\rho(\varphi) = \sigma$.
+
+  So $\rho$ is an isomorphism and $\operatorname{Aut}(V_4) \cong \operatorname{Sym}(X) \cong S_3$. $\blacksquare$
+source:
+  path: lessons/groups/zoo/02-klein-four-and-elementary-abelian.md
+  first: 289
+  last: 304
+cited_uses:
+- atom: grp.homs.automorphism-group
+  citation: '[[grp.zoo.v4]], [[grp.homs.automorphism-group]].'
+- atom: grp.zoo.v4
+  citation: '[[grp.zoo.v4]], [[grp.homs.automorphism-group]].'
+legacy_target: grp.zoo.v4-automorphisms
+references:
+- grp.homs.automorphism-group
+- grp.zoo.v4
+annotations:
+  uses_note:
+  - '[[grp.zoo.v4]], [[grp.homs.automorphism-group]].'
+  packaging:
+  - 'Direct: an explicit isomorphism, injective and surjective checked separately.'

@@ -1,0 +1,29 @@
+id: grp.series.subnormal-coprime-index-normal.proof-largest-normal-pi-subgroup.comparison
+kind: comparison
+cluster: series
+status: draft
+body: '**Comparing the two proofs.** Both climb the chain from $H$ to $G$ and pass normality through a
+  characteristic subgroup at each step, which normality alone could not do. They differ in which characteristic
+  subgroup. Proof A uses $H$ itself, made characteristic by a uniqueness argument that needs the coprimality
+  at every step. Proof B uses a subgroup defined without reference to $H$, the largest normal $\pi$-subgroup,
+  and uses coprimality only once, at the top. So Proof B proves more: *every* subnormal $\pi$-subgroup
+  of a finite group lies in $O_\pi(G)$, with no condition on the index. For $\pi = \lbrace p \rbrace$
+  this says that a subnormal $p$-subgroup lies in the largest normal $p$-subgroup $O_p(G)$. Exercise 11(b)
+  reaches the same place by another road: it puts a subnormal $p$-subgroup inside every Sylow $p$-subgroup,
+  so inside their intersection, and that intersection is $O_p(G)$. Indeed the intersection is a $p$-group,
+  and it is normal because a conjugate of a Sylow $p$-subgroup has the same order and so is again a Sylow
+  $p$-subgroup, so conjugation permutes the Sylow $p$-subgroups; hence the intersection lies in $O_p(G)$.
+  Conversely $O_p(G)$, a normal $p$-subgroup, lies in some Sylow $p$-subgroup $P$ ([[grp.sylow.containment]]),
+  so in every conjugate of $P$, and these are all the Sylow $p$-subgroups ([[grp.sylow.conjugacy]]); only
+  this direction needs the conjugacy theorem. Proof A shows something Proof B hides: at each step $H$
+  is the unique subgroup of its order in the next term up.'
+source:
+  path: lessons/groups/series/01-subnormal-series.md
+  first: 243
+  last: 260
+source_proof_group:
+- grp.series.subnormal-coprime-index-normal.proof-only-subgroup-of-its-order
+- grp.series.subnormal-coprime-index-normal.proof-largest-normal-pi-subgroup
+references:
+- grp.sylow.conjugacy
+- grp.sylow.containment

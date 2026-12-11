@@ -1,0 +1,46 @@
+id: x.grp.pgroups.normalisers-grow.05.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  (a) By [[grp.pgroups.normalisers-grow]], $M < N_G(M)$. By the multiplicativity of the index, $[G : N_G(M)] \cdot [N_G(M) : M] = [G : M] = p$, and $[N_G(M) : M] > 1$, so $[N_G(M) : M] = p$ and $[G : N_G(M)] = 1$. Hence $N_G(M) = G$, and $M$ is normal.
+
+  (b) The only prime dividing $|G| = p^n$ is $p$, so $p$ is the smallest prime dividing $|G|$. A subgroup whose index is the smallest prime dividing the order of a finite group is normal ([[grp.actions.smallest-prime-index]]).
+
+  (c) $G$ acts on the set of $p$ left cosets of $M$ by left multiplication. This gives a homomorphism $\varphi : G \to S_p$ whose kernel $K$ is contained in $M$ ([[grp.actions.n-factorial]]): an element of $K$ fixes the coset $M$, so it lies in $M$. The image $\varphi(G)$ is isomorphic to $G/K$ ([[grp.homs.first-isomorphism]]), so its order is a power of $p$; and it is a subgroup of $S_p$, so its order divides $p! = p \cdot (p-1)!$, in which $p$ appears exactly once, since $(p-1)!$ is a product of numbers smaller than $p$. So $|\varphi(G)|$ is $1$ or $p$. The action is transitive on the $p$ cosets, so the orbit of $M$ has $p$ points, and $p$ divides $|\varphi(G)|$ by the orbit–stabiliser theorem ([[grp.actions.orbit-stabiliser-finite-count]]) applied to $\varphi(G)$ acting on the cosets, which has the same orbits. Hence $|G/K| = p = |G/M|$, and since $K \subseteq M$ the two have the same order, so $K = M$. A kernel is normal, so $M$ is normal. $\blacksquare$
+
+  All three are proofs that a subgroup of index $p$ is normal; (b) and (c) are really one proof, since the usual proof of [[grp.actions.smallest-prime-index]] is (c) with the prime factors of $(p-1)!$ compared with those of $|G|$.
+source:
+  path: lessons/groups/pgroups/05-normalisers-grow.md
+  first: 570
+  last: 593
+solves: x.grp.pgroups.normalisers-grow.05
+techniques:
+- atom: tech.act-on-cosets
+  citation: '[[tech.climb-by-normalisers]] for (a); [[tech.use-the-smallest-prime-divisor]] for (b); [[tech.act-on-cosets]]
+    for (c).'
+- atom: tech.climb-by-normalisers
+  citation: '[[tech.climb-by-normalisers]] for (a); [[tech.use-the-smallest-prime-divisor]] for (b); [[tech.act-on-cosets]]
+    for (c).'
+- atom: tech.use-the-smallest-prime-divisor
+  citation: '[[tech.climb-by-normalisers]] for (a); [[tech.use-the-smallest-prime-divisor]] for (b); [[tech.act-on-cosets]]
+    for (c).'
+references:
+- grp.actions.n-factorial
+- grp.actions.orbit-stabiliser-finite-count
+- grp.actions.prime-index-quotient
+- grp.actions.smallest-prime-index
+- grp.homs.first-isomorphism
+- grp.pgroups.maximal-subgroups
+- grp.pgroups.normalisers-grow
+- tech.act-on-cosets
+- tech.climb-by-normalisers
+- tech.use-the-smallest-prime-divisor
+annotations:
+  technique_note:
+  - '[[tech.climb-by-normalisers]] for (a); [[tech.use-the-smallest-prime-divisor]] for (b); [[tech.act-on-cosets]]
+    for (c).'
+  related_uses:
+  - Argument (c) is the proof of [[grp.actions.smallest-prime-index]] and of [[grp.actions.prime-index-quotient]].
+    Argument (a) is the proof of part 3 of [[grp.pgroups.maximal-subgroups]], since a subgroup of index
+    $p$ is maximal.

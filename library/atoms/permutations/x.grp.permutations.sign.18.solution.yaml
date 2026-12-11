@@ -1,0 +1,38 @@
+id: x.grp.permutations.sign.18.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  Treat the empty cell as a tile labelled $16$. A position is then a permutation $\alpha$ of $\lbrace 1, \dots, 16 \rbrace$: $\alpha(c)$ is the label in cell $c$. The starting position is $e$.
+
+  *A move is a transposition.* A move exchanges the contents of the empty cell $b$ and a neighbouring cell $d$. The new position $\alpha'$ has $\alpha'(b) = \alpha(d)$, $\alpha'(d) = \alpha(b) = 16$, and $\alpha'(c) = \alpha(c)$ otherwise; that is, $\alpha' = \alpha\,(b\,d)$. So after $m$ moves the position is $\tau_1 \tau_2 \cdots \tau_m$, a product of $m$ transpositions.
+
+  *The number of moves is even.* Colour the cell in row $r$ and column $s$ black if $r + s$ is even and white if it is odd. Cells sharing a side differ by one in exactly one of $r$, $s$, so they have different colours. Each move takes the empty cell to a neighbouring cell, so it changes the colour of the cell holding $16$. A sequence that starts and ends with the empty cell in cell $16$ therefore has an even number of moves.
+
+  *The target is odd.* The target position has $14$ in cell $15$, $15$ in cell $14$ and everything else in place: it is the transposition $(14\;\,15)$, which is odd.
+
+  So the target would be a product of an even number of transpositions and also a single transposition, which the parity theorem [[grp.permutations.sign]] forbids. No sequence of moves reaches it. $\blacksquare$
+source:
+  path: lessons/groups/permutations/05-sign.md
+  first: 960
+  last: 983
+solves: x.grp.permutations.sign.18
+techniques:
+- atom: tech.track-a-parity-invariant
+  citation: '[[tech.track-a-parity-invariant]].'
+references:
+- grp.permutations.eg-sign-quarter-turn
+- grp.permutations.sign
+- grp.permutations.sign.proof-count-cycles
+- tech.track-a-parity-invariant
+annotations:
+  packaging:
+  - 'Contradiction, resting on two quantities that each move flips: the sign of the position, and the
+    colour of the cell holding the empty space.'
+  technique_note:
+  - '[[tech.track-a-parity-invariant]].'
+  related_uses:
+  - 'The face turns of the cube in [[grp.permutations.eg-sign-quarter-turn]]; [[grp.permutations.sign.proof-count-cycles]],
+    where the flipping quantity is $n - c$. The converse, that every even position with the empty cell
+    at $16$ can be reached, is true but needs more: the moves that return the empty cell generate the
+    even permutations of the fifteen tiles.'

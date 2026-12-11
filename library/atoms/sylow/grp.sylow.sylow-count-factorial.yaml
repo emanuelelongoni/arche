@@ -1,0 +1,20 @@
+id: grp.sylow.sylow-count-factorial
+kind: statement
+cluster: sylow
+status: draft
+body: |-
+  **Theorem (many Sylow subgroups give a map to a symmetric group).** Suppose $n_p(G) = k > 1$. Conjugation permutes $\mathrm{Syl}_p(G)$ and so gives a homomorphism $\psi : G \to S_k$. Its image is transitive on the $k$ points, so $\psi$ is not trivial, and its kernel
+
+  $$K = \bigcap_{P \in \mathrm{Syl}_p(G)} N_G(P)$$
+
+  is a normal subgroup of $G$, different from $G$, contained in the normaliser of every Sylow $p$-subgroup. If $|G| \nmid k!$, then $K \ne \lbrace e \rbrace$, and so $G$ is not simple.
+source:
+  path: lessons/groups/sylow/07-forcing-a-normal-sylow.md
+  first: 142
+  last: 148
+references: []
+relations:
+- relation: specialises
+  target: grp.actions.n-factorial
+  reason: The action of G on its n_p Sylow p-subgroups by conjugation is equivalent to its action on the
+    left cosets of N_G(P), a subgroup of index n_p.

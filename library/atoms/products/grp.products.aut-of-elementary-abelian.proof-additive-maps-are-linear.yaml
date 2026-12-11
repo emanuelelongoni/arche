@@ -1,0 +1,32 @@
+id: grp.products.aut-of-elementary-abelian.proof-additive-maps-are-linear
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof A of the theorem on $\operatorname{Aut}(C_p^n)$: additive maps are linear.**
+
+  *Idea.* In $\mathbb{F}_p^n$, multiplying by a scalar is adding a vector to itself a number of times. A map that respects addition therefore respects scalars, so the group automorphisms are the invertible linear maps, and linear algebra does the rest.
+
+  *Part 1.* For $k \in \lbrace 0, 1, \dots, p - 1 \rbrace$, representing an element of $\mathbb{F}_p$, and $v \in V$, the scalar multiple $kv$ (multiply every entry by $k$ modulo $p$) equals the sum $v + v + \dots + v$ of $k$ copies of $v$, since both have $i$-th entry $k v_i$ modulo $p$. Let $f : V \to V$ be a homomorphism. Then $f(kv) = f(v + \dots + v) = f(v) + \dots + f(v) = k f(v)$, and $f(v + w) = f(v) + f(w)$; so $f$ is linear. Conversely a linear map respects addition, so it is a homomorphism. This is the identification of [[grp.pgroups.elementary-abelian]]. So the endomorphisms of $C_p^n$ are the linear maps and its automorphisms are the bijective linear maps. Sending a linear map to its matrix with respect to $e_1, \dots, e_n$ is a bijection from linear maps $V \to V$ to $n \times n$ matrices over $\mathbb{F}_p$, it sends composites to products, and it sends bijective maps exactly to invertible matrices. So it restricts to an isomorphism $\operatorname{Aut}(C_p^n) \to GL_n(\mathbb{F}_p)$.
+
+  *Part 2.* $|GL_n(\mathbb{F}_p)| = (p^n - 1)(p^n - p) \cdots (p^n - p^{n-1})$ by [[grp.linear.order-of-gl]].
+
+  *Part 3.* The $k$-th column of the matrix of $\varphi$ is $\varphi(e_k)$. A square matrix is invertible exactly when its columns form a basis, that is, when no column is a linear combination of the columns before it. The linear combinations of $v_1, \dots, v_{k-1}$ are the sums $c_1 v_1 + \dots + c_{k-1} v_{k-1}$ with $c_i \in \mathbb{F}_p$; each $c_i v_i$ is a sum of copies of $v_i$, so these sums are exactly the elements of $\langle v_1, \dots, v_{k-1} \rangle$. A linear map is fixed by the images of a basis, which gives uniqueness. $\blacksquare$
+source:
+  path: lessons/groups/products/04-homs-and-automorphisms-of-products.md
+  first: 326
+  last: 339
+cited_uses:
+- atom: grp.linear.order-of-gl
+  citation: '[[grp.pgroups.elementary-abelian]], [[grp.linear.order-of-gl]].'
+- atom: grp.pgroups.elementary-abelian
+  citation: '[[grp.pgroups.elementary-abelian]], [[grp.linear.order-of-gl]].'
+legacy_target: grp.products.aut-of-elementary-abelian
+references:
+- grp.linear.order-of-gl
+- grp.pgroups.elementary-abelian
+annotations:
+  uses_note:
+  - '[[grp.pgroups.elementary-abelian]], [[grp.linear.order-of-gl]].'
+  packaging:
+  - Direct; a translation into linear algebra.

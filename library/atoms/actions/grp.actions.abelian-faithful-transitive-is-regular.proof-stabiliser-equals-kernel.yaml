@@ -1,0 +1,39 @@
+id: grp.actions.abelian-faithful-transitive-is-regular.proof-stabiliser-equals-kernel
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof A of the abelian theorem: the stabiliser is the kernel.**
+
+  *Idea.* In a transitive action the kernel is the intersection of the conjugates of one stabiliser. In an abelian group every subgroup equals its conjugates, so the kernel is the stabiliser itself, and faithfulness makes it trivial.
+
+  Fix $x \in X$. The kernel $K$ is the set of elements fixing every point, which is $\bigcap_{y \in X} G_y$ by [[grp.actions.kernel-is-intersection-of-stabilisers]]. By [[grp.actions.transitive-orbit-stabiliser]] (statement 2) the stabilisers $G_y$ are exactly the subgroups $g G_x g^{-1}$ with $g \in G$, so
+
+  $$K = \bigcap_{g \in G} g G_x g^{-1} .$$
+
+  Since $G$ is abelian, $g k g^{-1} = k$ for all $g$ and $k$, so $g G_x g^{-1} = G_x$ for every $g$, and $K = G_x$. The action is faithful, so $K = \lbrace e \rbrace$; hence $G_x = \lbrace e \rbrace$. By [[grp.actions.regular-criteria]] (part 2, (b) implies (a)) the action is regular, and if $G$ is finite then $|X| = |G|$ by part 3. $\blacksquare$
+source:
+  path: lessons/groups/actions/03-transitive-and-regular.md
+  first: 272
+  last: 285
+cited_uses:
+- atom: grp.actions.kernel-is-intersection-of-stabilisers
+  citation: '[[grp.actions.kernel-is-intersection-of-stabilisers]], [[grp.actions.transitive-orbit-stabiliser]],
+    [[grp.actions.regular-criteria]].'
+- atom: grp.actions.regular-criteria
+  citation: '[[grp.actions.kernel-is-intersection-of-stabilisers]], [[grp.actions.transitive-orbit-stabiliser]],
+    [[grp.actions.regular-criteria]].'
+- atom: grp.actions.transitive-orbit-stabiliser
+  citation: '[[grp.actions.kernel-is-intersection-of-stabilisers]], [[grp.actions.transitive-orbit-stabiliser]],
+    [[grp.actions.regular-criteria]].'
+legacy_target: grp.actions.abelian-faithful-transitive-is-regular
+references:
+- grp.actions.kernel-is-intersection-of-stabilisers
+- grp.actions.regular-criteria
+- grp.actions.transitive-orbit-stabiliser
+annotations:
+  uses_note:
+  - '[[grp.actions.kernel-is-intersection-of-stabilisers]], [[grp.actions.transitive-orbit-stabiliser]],
+    [[grp.actions.regular-criteria]].'
+  packaging:
+  - Direct.

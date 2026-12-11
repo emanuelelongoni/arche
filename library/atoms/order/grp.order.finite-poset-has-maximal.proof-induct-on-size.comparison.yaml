@@ -1,0 +1,24 @@
+id: grp.order.finite-poset-has-maximal.proof-induct-on-size.comparison
+kind: comparison
+cluster: order
+status: draft
+body: '**Comparing the two proofs.** These are two ideas, not one. Proof A builds an increasing sequence
+  and uses finiteness only to stop it: the same climb works in any poset with no infinite strictly increasing
+  sequence, given the axiom of dependent choice, which turns a climb that never stops into an infinite
+  strictly increasing sequence. That is the route to [[grp.order.acc-iff-maximal-condition]], and when
+  the climb can go on for ever the step "while possible, move up" becomes the chains of [[grp.order.zorn]].
+  Proof B never climbs; it shrinks the poset and repairs the answer, and it needs a finite number of elements
+  to have something to induct on. Proof B shows something Proof A hides: when one element is added to
+  a poset, a maximal element either survives or is replaced by the new element itself. Proof A shows something
+  Proof B hides: a maximal element above $x$ can be reached from $x$ by a sequence of strict steps, at
+  most $n - 1$ of them. Proof A generalises; Proof B does not.'
+source:
+  path: lessons/groups/order/04-poset.md
+  first: 245
+  last: 264
+source_proof_group:
+- grp.order.finite-poset-has-maximal.proof-climb-until-stuck
+- grp.order.finite-poset-has-maximal.proof-induct-on-size
+references:
+- grp.order.acc-iff-maximal-condition
+- grp.order.zorn

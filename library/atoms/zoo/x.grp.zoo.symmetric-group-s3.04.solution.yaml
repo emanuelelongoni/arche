@@ -1,0 +1,29 @@
+id: x.grp.zoo.symmetric-group-s3.04.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** $S_1 S_2 = \lbrace e, \sigma_1, \sigma_2, \rho \rbrace$ and $S_2 S_1 = \lbrace e, \sigma_1, \sigma_2, \rho^2 \rbrace$. $S_1 S_2$ is not a subgroup.
+
+  The products are $ee = e$, $e\sigma_2 = \sigma_2$, $\sigma_1 e = \sigma_1$ and $\sigma_1\sigma_2$. On corners, $\sigma_1 = (2\,3)$ and $\sigma_2 = (1\,3)$, so $\sigma_1 \sigma_2$ (first $\sigma_2$, then $\sigma_1$) sends $1 \mapsto 3 \mapsto 2$, $2 \mapsto 2 \mapsto 3$, $3 \mapsto 1 \mapsto 1$: it is $(1\,2\,3)$, which is $\rho$. So $S_1 S_2$ has four elements. In the same way $\sigma_2\sigma_1 = (1\,3)(2\,3) = (1\,3\,2) = \rho^2$.
+
+  $S_1 S_2$ is not a subgroup: it has four elements and $4$ does not divide $6$; or directly, $\rho \in S_1 S_2$ but $\rho^2 = \rho\rho \notin S_1 S_2$, so it is not closed under products.
+
+  Geometrically: the mirror lines of $\sigma_1$ and $\sigma_2$ meet at the centre at an angle of a sixth of a turn, and the composite of two reflections is the rotation by twice the angle between the mirrors, in the direction from the mirror applied first to the one applied second.
+source:
+  path: lessons/groups/zoo/03-symmetric-group-s3.md
+  first: 540
+  last: 559
+solves: x.grp.zoo.symmetric-group-s3.04
+techniques: []
+references:
+- grp.zoo.dn
+- grp.zoo.false-product-of-subgroups-is-a-subgroup
+- grp.zoo.s3-product-of-reflection-subgroups
+annotations:
+  technique_note:
+  - None from the registry. The products are computed from the permutations of the corners, and Lagrange's
+    theorem is applied.
+  related_uses:
+  - '[[grp.zoo.s3-product-of-reflection-subgroups]], [[grp.zoo.false-product-of-subgroups-is-a-subgroup]];
+    in $D_n$ two reflections whose mirrors are at angle $\pi/n$ generate the whole group ([[grp.zoo.dn]]).'

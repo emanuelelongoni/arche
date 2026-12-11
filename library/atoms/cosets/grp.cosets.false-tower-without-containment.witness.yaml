@@ -1,0 +1,15 @@
+id: grp.cosets.false-tower-without-containment.witness
+kind: witness
+cluster: cosets
+status: draft
+body: |-
+  $G = S_3$, $H = \langle (1\,2) \rangle$, $K = \langle (1\,3) \rangle$. Then $H \cap K = \lbrace e \rbrace$, $[G:K] = 3$ and $[G:H]\,[H : H \cap K] = 3 \times 2 = 6$.
+
+  *Where the argument fails.* The tower law applied to $H \cap K \le H \le G$ gives $[G:H]\,[H : H \cap K] = [G : H \cap K]$, which is $6$ here, not $[G:K]$. The tower law applied to $H \cap K \le K \le G$ gives $[G : H \cap K] = [G:K]\,[K : H \cap K]$. So when $[G : H \cap K]$ is finite, the tempting formula holds exactly when $[K : H \cap K] = 1$, that is when $K = H \cap K$, that is when $K \le H$. In the witness $[K : H \cap K] = 2$, and the formula is off by that factor. How $[G : H \cap K]$ compares with $[G:H]$ and $[G:K]$ is the subject of [[grp.cosets.poincare]].
+source:
+  path: lessons/groups/cosets/03-index.md
+  first: 314
+  last: 322
+refutes: grp.cosets.false-tower-without-containment
+references:
+- grp.cosets.poincare

@@ -1,0 +1,31 @@
+id: x.grp.zoo.cyclic-groups-and-integers.01.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** (a) Order $3$; $\langle 12 \rangle = \lbrace 0, 6, 12 \rbrace$. (b) Order $9$. (c) $1, 5, 7, 11, 13, 17$. (d) $3$ and $15$.
+
+  (a) $\gcd(12, 18) = 6$, so the order is $18/6 = 3$ by [[grp.zoo.cn-generators]], part 1. The multiples are $12$, $r_{18}(24) = 6$, $r_{18}(36) = 0$, so $\langle 12 \rangle = \lbrace 0, 6, 12 \rbrace = \langle 6 \rangle = H_3$.
+
+  (b) $\gcd(10, 18) = 2$, so the order is $9$.
+
+  (c) The generators are the $k$ in $\lbrace 0, \dots, 17 \rbrace$ prime to $18 = 2 \cdot 3^2$, that is neither even nor divisible by $3$: $1, 5, 7, 11, 13, 17$. There are $\varphi(18) = 6$.
+
+  (d) The elements of order $6$ are the generators of $H_6 = \langle 3 \rangle = \lbrace 0, 3, 6, 9, 12, 15 \rbrace$, which are $3j$ with $\gcd(j, 6) = 1$, $0 \le j \le 5$: $j = 1, 5$, giving $3$ and $15$. There are $\varphi(6) = 2$. As a check, $\gcd(3, 18) = \gcd(15, 18) = 3$ and $18/3 = 6$.
+source:
+  path: lessons/groups/zoo/01-cyclic-groups-and-integers.md
+  first: 512
+  last: 538
+solves: x.grp.zoo.cyclic-groups-and-integers.01
+techniques: []
+references:
+- grp.foundations.cyclic-by-counting
+- grp.foundations.order-of-power
+- grp.zoo.cn-generators
+annotations:
+  technique_note:
+  - None from the registry. Each part applies the formula for the order of an element of $\mathbb{Z}/n$,
+    or the description of its subgroups, directly.
+  related_uses:
+  - The same computation in the multiplicative model is the order of a power, [[grp.foundations.order-of-power]];
+    counts of elements of each order are the basis of [[grp.foundations.cyclic-by-counting]].

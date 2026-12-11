@@ -1,0 +1,53 @@
+id: x.grp.solvable.derived-subgroup.14.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  (a) If $G/N$ is abelian then $G' \le N \le H$, so $H$ is normal by [[grp.solvable.abelian-quotient-criterion]], statement 3. (Or: $H/N$ is a subgroup of the abelian group $G/N$, so it is normal there, and [[grp.homs.correspondence]] carries normality back to $H$.)
+
+  *Reformulation.* By [[grp.homs.correspondence]], (P) holds exactly when every subgroup of $G/N$ is normal in $G/N$. So the question is about groups in which every subgroup is normal, and (a) says that abelian groups are such groups.
+
+  (b) No. Take $G = Q_8$ and $N = \lbrace 1 \rbrace$. Every subgroup of $Q_8$ is normal: the subgroups of order $4$ have index $2$, and $\lbrace \pm 1 \rbrace$ is the centre. But $Q_8 / \lbrace 1 \rbrace$ is not abelian.
+
+  (c) Every abelian group qualifies, by (a). Of the non-abelian groups of order at most $8$, which are $S_3$, $D_4$ and $Q_8$ ([[grp.classification.order-up-to-7]], [[grp.classification.order-8]]): $S_3$ fails, since $\langle (1\,2) \rangle$ is not normal; $D_4$ fails, since $\langle s \rangle$ is not normal, as $rsr^{-1} = r^2 s \notin \langle s \rangle$; and $Q_8$ qualifies, by (b).
+
+  *A reformulation that makes testing quick.* When $N = \lbrace e \rbrace$, (P) holds exactly when every cyclic subgroup is normal, that is, when $gxg^{-1}$ is a power of $x$ for all $g, x \in G$. One direction is a special case. For the other, a subgroup $H$ is the union of the cyclic subgroups $\langle h \rangle$ with $h \in H$; if each is normal, then $gHg^{-1}$ is the union of the subgroups $g\langle h \rangle g^{-1} = \langle h \rangle$, which is $H$. In $Q_8$ the condition holds because $gxg^{-1} = \pm x$ for all $g, x$, with $gxg^{-1} = x$ when $x = \pm 1$, and $-x = x^{-1}$ for $x \ne \pm 1$.
+
+  *A conjecture.* Every non-abelian group in which every subgroup is normal contains a subgroup isomorphic to $Q_8$.
+
+  *Testing it.* A test that could refute the conjecture looks for a non-abelian group with no subgroup isomorphic to $Q_8$ in which every subgroup is normal. The next candidates include $D_5$ (order $10$), $D_6$, $A_4$ and the group of Exercise 5 (order $12$), and $D_7$ (order $14$); by [[grp.classification.order-12]] the three of order $12$ are all the non-abelian groups of that order. None has a subgroup of order $8$, by Lagrange's theorem, so none contains $Q_8$. In each, one cyclic subgroup is not normal:
+
+  - in $D_n$ with $n \ge 3$, $\langle s \rangle = \lbrace e, s \rbrace$, since $rsr^{-1} = r \cdot rs = r^2 s$ (using $sr^{-1} = rs$), and $r^2 s \ne e, s$ because $r^2 \ne e$;
+  - in $A_4$, $\langle (1\,2)(3\,4) \rangle$, since conjugating $(1\,2)(3\,4)$ by $(1\,2\,3)$ gives $(1\,4)(2\,3)$, as computed in [[grp.solvable.eg-derived-subgroup-of-symmetric-groups]];
+  - in the group of Exercise 5, $\langle b \rangle = \lbrace e, b, b^2, b^3 \rbrace$ with $b = (1\,2)(4\,5\,6\,7)$, since conjugating by $a = (1\,2\,3)$ relabels the entries of $b$ and gives $aba^{-1} = (2\,3)(4\,5\,6\,7)$, which is not among $e$, $b$, $b^2 = (4\,6)(5\,7)$, $b^3 = (1\,2)(4\,7\,6\,5)$.
+
+  So the conjecture survives these tests: each candidate that could have refuted it fails (P). The conjecture is true. The full answer, due to Dedekind and Baer, is that such a group is $Q_8 \times E \times A$ with $E$ an elementary abelian $2$-group and $A$ an abelian group whose elements all have odd order; it is stated in [[grp.cosets.dedekind-group]] and not proved in this cluster.
+
+  *The converse is false.* Containing $Q_8$ does not give (P). In $Q_8 \times C_4$, with $u$ a generator of $C_4$, the cyclic subgroup $\langle (i, u) \rangle$ is not normal: conjugating $(i, u)$ by $(j, e)$ gives $(-i, u)$, and $(i,u)^m = (-i, u)$ would need $m \equiv 3$ and $m \equiv 1$ modulo $4$ at once.
+
+  *What else a reader might find.* Groups that do satisfy (P) and are larger than $Q_8$: $Q_8 \times C_2$ and $Q_8 \times C_3$. Conjugating $(x, y)$ by $(g, h)$ gives $(gxg^{-1}, y)$, which is $(x, y)$ or $(x^{-1}, y)$ by the fact about $Q_8$ above. And $(x^{-1}, y)$ is a power of $(x, y)$: it is $(x,y)^3$ in $Q_8 \times C_2$, because $x^4 = 1$ and $y^2 = e$, and $(x,y)^7$ in $Q_8 \times C_3$, because $x^8 = 1$ and $y^3 = e$. Comparing with $Q_8 \times C_4$ suggests the shape of the Dedekind–Baer answer: an extra factor may have elements of order $2$ or of odd order, but not of order $4$.
+source:
+  path: lessons/groups/solvable/02-derived-subgroup.md
+  first: 672
+  last: 713
+solves: x.grp.solvable.derived-subgroup.14
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]].'
+references:
+- grp.classification.order-12
+- grp.classification.order-8
+- grp.classification.order-up-to-7
+- grp.cosets.dedekind-group
+- grp.cosets.permutable-subgroups
+- grp.homs.correspondence
+- grp.solvable.abelian-quotient-criterion
+- grp.solvable.eg-derived-subgroup-of-symmetric-groups
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]].'
+  related_uses:
+  - The groups of (c) are the Dedekind groups, [[grp.cosets.dedekind-group]]. Comparing a group whose
+    subgroups are all normal with an abelian group is the same contrast as [[grp.cosets.permutable-subgroups]],
+    where products $HK$ of subgroups are subgroups without $G$ being abelian.

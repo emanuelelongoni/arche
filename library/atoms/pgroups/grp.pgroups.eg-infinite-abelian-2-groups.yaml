@@ -1,0 +1,21 @@
+id: grp.pgroups.eg-infinite-abelian-2-groups
+kind: example
+cluster: pgroups
+status: draft
+body: '**Example (infinite $2$-groups: the hypothesis that $G$ is finite).** Let $E$ be the group of sequences
+  $(a_1, a_2, \dots)$ of elements of $\mathbb{F}_2$ with only finitely many entries $1$, added entry by
+  entry. Every element other than $0$ has order $2$, and there are infinitely many, so $E$ has infinitely
+  many subgroups of order $2$: there is no number to reduce modulo $2$. On the other hand, the group $\mu_{2^\infty}$
+  of complex roots of unity of $2$-power order ([[grp.zoo.q-and-q-mod-z]]) has exactly one subgroup of
+  order $2^k$ for every $k$: a subgroup of order $2^k$ consists of roots of $z^{2^k} = 1$ by Lagrange''s
+  theorem, and that polynomial has exactly $2^k$ complex roots, which form the group $\mu_{2^k}$. Without
+  finiteness the count may be infinite, as for $E$, or may be $1$ for every $k$, as for $\mu_{2^\infty}$.
+  Both proofs need finiteness from their first line: Proof A is an induction on the order of the group,
+  and Proof B counts the fixed points of a finite $p$-group acting on a finite set of subgroups and rests
+  on the theorem on normal subgroups, which is proved by induction on the order.'
+source:
+  path: lessons/groups/pgroups/08-counting-subgroups.md
+  first: 348
+  last: 350
+references:
+- grp.zoo.q-and-q-mod-z

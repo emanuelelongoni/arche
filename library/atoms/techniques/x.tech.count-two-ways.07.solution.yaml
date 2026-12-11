@@ -1,0 +1,34 @@
+id: x.tech.count-two-ways.07.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* The group may be infinite and nothing is to be counted. What is given is two equations, each telling how one element looks after conjugation by the other. Both can be fed into a single product, the commutator $a b a^{-1} b^{-1}$, by grouping its factors in two ways.
+
+  Evaluate $a b a^{-1} b^{-1}$ in two ways. Grouping the first three factors and using the first equation:
+
+  $$(a b a^{-1})\, b^{-1} = b^2 b^{-1} = b.$$
+
+  Grouping the last three and using the second equation, in the form $b a^{-1} b^{-1} = (b a b^{-1})^{-1} = a^{-2}$:
+
+  $$a\, (b a^{-1} b^{-1}) = a \cdot a^{-2} = a^{-1}.$$
+
+  So $b = a^{-1}$. Put this into the first equation: $a \cdot a^{-1} \cdot a^{-1} = a^{-2}$, that is, $a^{-1} = a^{-2}$, and multiplying by $a^2$ gives $a = e$. Then $b = a^{-1} = e$.
+source:
+  path: lessons/techniques/count-two-ways.md
+  first: 365
+  last: 388
+solves: x.tech.count-two-ways.07
+techniques:
+- atom: tech.evaluate-a-product-two-ways
+  citation: '[[tech.evaluate-a-product-two-ways]].'
+references:
+- grp.foundations.exponent-two-abelian
+- grp.foundations.group
+- tech.evaluate-a-product-two-ways
+annotations:
+  technique_note:
+  - '[[tech.evaluate-a-product-two-ways]].'
+  related_uses:
+  - '[[grp.foundations.exponent-two-abelian]]; [[grp.foundations.group]], where the uniqueness of inverses
+    is the same move.'

@@ -1,0 +1,42 @@
+id: grp.cosets.coset.proof-orbits-of-right-multiplication
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof C (in the language of actions): the cosets are orbits.**
+
+  *Idea.* Let $H$ move the elements of $G$ by multiplying them on the right. The orbits of this action are the left cosets, and the orbits of any action partition the set acted on.
+
+  For $h \in H$ and $g \in G$ put $h \cdot g = g h^{-1}$. This is a left action of $H$ on the set $G$: $e \cdot g = g$, and
+
+  $$h_1 \cdot (h_2 \cdot g) = (g h_2^{-1}) h_1^{-1} = g (h_1 h_2)^{-1} = (h_1 h_2) \cdot g ,$$
+
+  using $(h_1 h_2)^{-1} = h_2^{-1} h_1^{-1}$. The inverse in the definition is there to make this hold: with $h \cdot g = gh$ the two sides would be $g h_2 h_1$ and $g h_1 h_2$. The orbit of $g$ is $\lbrace g h^{-1} : h \in H \rbrace = g H^{-1} = gH$, since $H^{-1} = H$ ([[grp.cosets.set-product-laws]], rule 5). The orbits of an action partition the set ([[grp.actions.orbits-partition]]), so the left cosets partition $G$. For right cosets, let $H$ act by $h \cdot g = hg$; the orbit of $g$ is $Hg$. $\blacksquare$
+source:
+  path: lessons/groups/cosets/01-cosets.md
+  first: 227
+  last: 246
+cited_uses:
+- atom: grp.actions.action
+  citation: '[[grp.actions.action]], [[grp.actions.orbits-partition]], [[grp.cosets.set-product-laws]],
+    [[grp.foundations.inverse-of-product]].'
+- atom: grp.actions.orbits-partition
+  citation: '[[grp.actions.action]], [[grp.actions.orbits-partition]], [[grp.cosets.set-product-laws]],
+    [[grp.foundations.inverse-of-product]].'
+- atom: grp.cosets.set-product-laws
+  citation: '[[grp.actions.action]], [[grp.actions.orbits-partition]], [[grp.cosets.set-product-laws]],
+    [[grp.foundations.inverse-of-product]].'
+- atom: grp.foundations.inverse-of-product
+  citation: '[[grp.actions.action]], [[grp.actions.orbits-partition]], [[grp.cosets.set-product-laws]],
+    [[grp.foundations.inverse-of-product]].'
+legacy_target: grp.cosets.coset
+references:
+- grp.actions.action
+- grp.actions.orbits-partition
+- grp.cosets.set-product-laws
+- grp.foundations.inverse-of-product
+annotations:
+  uses_note:
+  - '[[grp.actions.action]], [[grp.actions.orbits-partition]], [[grp.cosets.set-product-laws]], [[grp.foundations.inverse-of-product]].'
+  packaging:
+  - Direct; a reduction to a theorem about actions.

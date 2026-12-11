@@ -1,0 +1,30 @@
+id: x.grp.linear.exceptional-isomorphisms.11.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  $PGL_2(\mathbb{F}_9)$. It has $10 \cdot 9 \cdot 8 = 720$ elements, and $PSL_2(\mathbb{F}_9) \cong A_6$ has index $2$ in it. The map $z \mapsto (1 + i)z$ has order $8$, since $(1 + i)^2 = -i$, $(1 + i)^4 = -1$ and $(1 + i)^8 = 1$ in $\mathbb{F}_9$, and $z \mapsto cz$ is the identity only for $c = 1$.
+
+  $S_6$ has no element of order $8$: the order of a permutation of six points is the least common multiple of a partition of $6$, at most $6$. $A_6 \times C_2$ has none either: the order of $(a, c)$ is the least common multiple of the order of $a$, one of $1, 2, 3, 4, 5$, and of $1$ or $2$.
+
+  Another way to exclude $A_6 \times C_2$: its centre has order $2$, and the centre of $PGL_2(\mathbb{F}_9)$ is trivial ([[grp.linear.projective-groups-centreless]]).
+source:
+  path: lessons/groups/linear/11-exceptional-isomorphisms.md
+  first: 1014
+  last: 1030
+solves: x.grp.linear.exceptional-isomorphisms.11
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.distinguish-by-an-invariant]], with the element orders as invariant.'
+references:
+- grp.linear.eg-three-groups-of-order-720
+- grp.linear.false-pgl2-f9-is-s6
+- grp.linear.projective-groups-centreless
+- grp.zoo.gl2-f3-not-a-direct-product
+- tech.distinguish-by-an-invariant
+annotations:
+  technique_note:
+  - '[[tech.distinguish-by-an-invariant]], with the element orders as invariant.'
+  related_uses:
+  - '[[grp.linear.false-pgl2-f9-is-s6]]; [[grp.linear.eg-three-groups-of-order-720]], which has one more
+    answer; [[grp.zoo.gl2-f3-not-a-direct-product]].'

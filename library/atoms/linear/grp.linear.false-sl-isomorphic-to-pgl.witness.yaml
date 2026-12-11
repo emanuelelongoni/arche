@@ -1,0 +1,17 @@
+id: grp.linear.false-sl-isomorphic-to-pgl.witness
+kind: witness
+cluster: linear
+status: draft
+body: |-
+  $SL_2(\mathbb{F}_3)$ and $PGL_2(\mathbb{F}_3)$, both of order $24$. The centre of $SL_2(\mathbb{F}_3)$ is $\lbrace I, -I \rbrace$ (the pair), and the centre of $PGL_2(\mathbb{F}_3)$ is trivial ([[grp.linear.projective-groups-centreless]]). An isomorphism carries the centre onto the centre, so there is none. A second invariant tells them apart as well: $SL_2(\mathbb{F}_3)$ has one element of order $2$, and $PGL_2(\mathbb{F}_3)$ has nine. Both counts rest on one consequence of the Cayley–Hamilton identity $g^2 = (\mathrm{tr}\, g)\, g - (\det g) I$ for $2 \times 2$ matrices: if $g$ is not scalar and $g^2$ is scalar, then $\mathrm{tr}\, g = 0$ (otherwise $g = (g^2 + (\det g) I)/\mathrm{tr}\, g$ would be scalar), and then $g^2 = -(\det g) I$. Conversely, a matrix of trace $0$ has $g^2 = -(\det g) I$ by the same identity.
+
+  In $SL_2(\mathbb{F}_3)$, a matrix $g \ne \pm I$ with $g^2 = I$ is not scalar (the only scalars are $\pm I$), so $I = g^2 = -(\det g) I$ and $\det g = -1 \ne 1$; only $-I$ remains. In $PGL_2(\mathbb{F}_3)$ the elements of order $2$ are the cosets $\lbrace g, -g \rbrace$ with $g$ not scalar and $g^2$ scalar, that is, by the above, with $\mathrm{tr}\, g = 0$ and $g$ invertible (an invertible scalar $aI$ has trace $2a \ne 0$ in $\mathbb{F}_3$, so such a $g$ is not scalar). A matrix of trace $0$ has rows $(a, b)$ and $(c, -a)$ and determinant $-(a^2 + bc)$. Determinant $-1$ means $a^2 + bc = 1$: for $a = 0$, $bc = 1$ has $2$ solutions, and for each of $a = \pm 1$, $bc = 0$ has $5$; that is $12$ matrices, those with $g^2 = I$. Determinant $1$ means $a^2 + bc = -1 = 2$: for $a = 0$, $bc = 2$ has $2$ solutions, and for each of $a = \pm 1$, $bc = 1$ has $2$; that is $6$ matrices, those with $g^2 = -I$. The $18$ matrices fall into $18/2 = 9$ cosets $\lbrace g, -g \rbrace$, since $-g$ also has trace $0$.
+
+  *Where the argument fails.* Equal orders do not make the natural map an isomorphism. Its kernel is $Z(SL_n(\mathbb{F}_q))$, of order $\gcd(n, q - 1)$, and when that is $1$ the map is injective between groups of the same order, hence an isomorphism. Otherwise it is not, and here no other map is either.
+source:
+  path: lessons/groups/linear/03-centres-and-projective-groups.md
+  first: 342
+  last: 352
+refutes: grp.linear.false-sl-isomorphic-to-pgl
+references:
+- grp.linear.projective-groups-centreless

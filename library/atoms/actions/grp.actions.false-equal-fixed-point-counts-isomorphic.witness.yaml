@@ -1,0 +1,18 @@
+id: grp.actions.false-equal-fixed-point-counts-isomorphic.witness
+kind: witness
+cluster: actions
+status: draft
+body: |-
+  In $V_4 = \lbrace e, a, b, c \rbrace$, compare the two actions on $6$ points
+
+  $$X = V_4/\langle a \rangle \sqcup V_4/\langle b \rangle \sqcup V_4/\langle c \rangle, \qquad Y = V_4/\lbrace e \rbrace \sqcup 2 \cdot V_4/V_4 .$$
+
+  In $X$, the element $a$ fixes both points of $V_4/\langle a \rangle$ and no point of the other two pieces, where it acts as a swap; so $a$ fixes $2$ points, and likewise $b$ and $c$. In $Y$, each of $a, b, c$ fixes no point of the regular piece and both of the single points: again $2$. And $e$ fixes all $6$ in both. But $X$ has three orbits of size $2$, and $Y$ has orbits of sizes $4$, $1$, $1$, so $X \not\cong Y$.
+
+  *Where the argument fails.* An isomorphism preserves $|X^L|$ for every subgroup $L$, not only for cyclic ones, and the subgroup $V_4$ separates the two: $|X^{V_4}| = 0$ and $|Y^{V_4}| = 2$. Fixed-point counts of single elements see only the cyclic subgroups. For cyclic groups the statement is true (Exercise 19), so a witness needs a non-cyclic group, and $V_4$ is the smallest; $S_3$ gives another (Exercise 18).
+source:
+  path: lessons/groups/actions/04-actions-on-cosets.md
+  first: 547
+  last: 559
+refutes: grp.actions.false-equal-fixed-point-counts-isomorphic
+references: []

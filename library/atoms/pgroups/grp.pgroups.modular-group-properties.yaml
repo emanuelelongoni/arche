@@ -1,0 +1,19 @@
+id: grp.pgroups.modular-group-properties
+kind: statement
+cluster: pgroups
+status: draft
+body: |-
+  **Theorem (the modular group).** Let $M = M_{p^n}$ with its pair $(x, y)$, where $n \ge 3$, and $n \ge 4$ if $p = 2$. Put $w = x^{p^{n-2}}$, an element of order $p$.
+
+  1. $[y, x] = w$, the derived subgroup is $M' = \langle w \rangle$ of order $p$, and the centre is $Z(M) = \langle x^p \rangle$, of order $p^{n-2}$ and index $p^2$. In particular $M' \le Z(M)$.
+  2. For all integers $a$ and $b$ with $b \ge 0$:
+     $$(x^a y^b)^p = x^{ap} \quad (p \text{ odd}), \qquad (x^a y^b)^2 = x^{2a + ab\,2^{n-2}} = x^{2a}\, w^{ab} \quad (p = 2) .$$
+  3. The elements $g$ with $g^p = e$ are the $p^2$ elements $w^i y^b$ ($0 \le i, b < p$). They form a subgroup $\langle w \rangle \times \langle y \rangle \cong C_p \times C_p$.
+  4. The bijection $x^a y^b \mapsto (x^a, y^b)$ from $M$ to the abelian group $\langle x \rangle \times \langle y \rangle \cong C_{p^{n-1}} \times C_p$ preserves the order of every element. So $M$ and $C_{p^{n-1}} \times C_p$ have the same number of elements of each order: $p^2 - 1$ of order $p$, and $p^{k+1} - p^k$ of order $p^k$ for $2 \le k \le n - 1$.
+
+  The restriction $n \ge 4$ for $p = 2$ is used in parts 2 to 4: the exponent $2a + ab\,2^{n-2} = 2a(1 + b\,2^{n-3})$ has the same power of $2$ in it as $2a$ only when $2^{n-3}$ is even.
+source:
+  path: lessons/groups/pgroups/11-cyclic-maximal-subgroup.md
+  first: 259
+  last: 269
+references: []

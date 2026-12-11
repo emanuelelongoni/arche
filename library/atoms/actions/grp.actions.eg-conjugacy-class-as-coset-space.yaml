@@ -1,0 +1,15 @@
+id: grp.actions.eg-conjugacy-class-as-coset-space
+kind: example
+cluster: actions
+status: draft
+body: |-
+  **Example (a conjugacy class is a coset space of a centraliser).** Let $G$ act on itself by conjugation, $g \cdot x = gxg^{-1}$. The orbit of $x$ is its conjugacy class and the stabiliser is the centraliser $C_G(x)$, so by [[grp.actions.transitive-is-coset-action]] the class of $x$, with $G$ acting by conjugation, is isomorphic to $G/C_G(x)$, by $gC_G(x) \mapsto gxg^{-1}$.
+
+  In $S_3$, the class of the transposition $(1\,2)$ has centraliser $\langle (1\,2) \rangle$, so the three transpositions under conjugation form an action isomorphic to $S_3/\langle (1\,2) \rangle$, which is the action on $\lbrace 1, 2, 3 \rbrace$ (Case 1 of the pair). The isomorphism can be written without cosets: send the transposition $(i\,j)$ to the third point $k$. It is equivariant because $g (i\,j) g^{-1} = (g(i)\,g(j))$, whose third point is $g(k)$. It is the only isomorphism, since $\langle (1\,2) \rangle$ is its own normaliser and so the action has only the identity as automorphism ([[grp.actions.automorphisms-of-a-coset-space]]).
+source:
+  path: lessons/groups/actions/04-actions-on-cosets.md
+  first: 501
+  last: 505
+references:
+- grp.actions.automorphisms-of-a-coset-space
+- grp.actions.transitive-is-coset-action

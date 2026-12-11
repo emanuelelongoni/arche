@@ -1,0 +1,37 @@
+id: grp.series.direct-factors-and-idempotents
+kind: statement
+cluster: series
+status: draft
+body: |-
+  **Theorem (direct decompositions and normal idempotent endomorphisms).** An endomorphism $\varepsilon$ of a group $G$ is *idempotent* if $\varepsilon \circ \varepsilon = \varepsilon$, and *normal* if it commutes with every inner automorphism of $G$, that is,
+
+  $$\varepsilon(g x g^{-1}) = g\, \varepsilon(x)\, g^{-1} \qquad \text{for all } g, x \in G$$
+
+  (normal endomorphisms are studied in their own right in [[grp.series.normal-endomorphism]]).
+
+  1. For subgroups $H$ and $K$ of $G$ the following are equivalent:
+     - (a) $G = H \times K$;
+     - (b) there is a normal idempotent endomorphism $\varepsilon$ of $G$ with image $H$ and kernel $K$.
+
+     The endomorphism in (b) is then unique: it is the projection $hk \mapsto h$ ($h \in H$, $k \in K$).
+  2. Let $\varepsilon$ be any idempotent endomorphism of $G$. Then $\ker \varepsilon \trianglelefteq G$, $\ker \varepsilon \cap \operatorname{im} \varepsilon = 1$ and $G = (\ker \varepsilon)(\operatorname{im} \varepsilon)$. Moreover $\varepsilon$ is normal if and only if $\operatorname{im} \varepsilon$ is a normal subgroup of $G$.
+  3. A group $G \ne 1$ is indecomposable if and only if its only normal idempotent endomorphisms are the identity and the map $x \mapsto e$.
+
+  Part 2 says that an idempotent endomorphism always splits $G$ as a semidirect product of its kernel by its image, and that normality of the endomorphism is what makes the product direct. The theorem is [[grp.products.retraction-gives-direct-factor]] in the language of endomorphisms: an idempotent endomorphism with image $H$ is a retraction of $G$ onto $H$, followed by the inclusion of $H$ in $G$.
+source:
+  path: lessons/groups/series/11-indecomposable-groups.md
+  first: 268
+  last: 284
+references:
+- grp.products.retraction-gives-direct-factor
+- grp.series.normal-endomorphism
+relations:
+- relation: equivalent-to
+  target: grp.products.retraction-gives-direct-factor
+  reason: An idempotent endomorphism with image H is a retraction onto H followed by the inclusion of
+    H, and a retraction onto a normal subgroup followed by the inclusion is an idempotent endomorphism
+    with normal image; both theorems say that these exist exactly for direct factors.
+- relation: illuminates
+  target: grp.series.fitting-lemma
+  reason: For a normal idempotent endomorphism the decomposition G = im x ker needs no chain condition;
+    Fitting's lemma obtains the same shape of decomposition from a power of an arbitrary normal endomorphism.

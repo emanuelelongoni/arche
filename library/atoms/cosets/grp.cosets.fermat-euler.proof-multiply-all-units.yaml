@@ -1,0 +1,29 @@
+id: grp.cosets.fermat-euler.proof-multiply-all-units
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof B of Euler's theorem: multiply all the units together.**
+
+  *Idea.* Multiplying every unit by $a$ only reorders the units, so the product of all of them is unchanged; but it has also gained a factor $a^{\varphi(n)}$.
+
+  Let $u_1, \dots, u_k$ be the integers from $1$ to $n$ that are coprime to $n$, so $k = \varphi(n)$. Each product $a u_i$ is coprime to $n$: a prime dividing $n$ and $a u_i$ would divide $a$ or $u_i$, and so would be a common factor of $n$ with $a$ or with $u_i$, of which there are none. So $a u_i$ is congruent modulo $n$ to exactly one of $u_1, \dots, u_k$. Two different $i, j$ give different ones: if $a u_i \equiv a u_j$, multiplying by an inverse of $a$ modulo $n$ (which exists because $\gcd(a, n) = 1$) gives $u_i \equiv u_j$, so $i = j$ since $u_i$ and $u_j$ lie between $1$ and $n$. A map from a finite set to itself that is injective is a bijection, so the residues of $a u_1, \dots, a u_k$ are those of $u_1, \dots, u_k$ in some order.
+
+  Let $P = u_1 u_2 \cdots u_k$. Evaluate the product $(a u_1)(a u_2) \cdots (a u_k)$ in two ways. Reordering its factors, which is allowed because multiplication of integers is commutative, gives $a^k P$. Replacing each factor by the $u_j$ it is congruent to gives a product of all of $u_1, \dots, u_k$ in some order, which is $P$. So $a^k P \equiv P \pmod n$. Now $P$ is coprime to $n$, as a product of integers coprime to $n$, so it has an inverse modulo $n$; multiplying by it gives $a^{\varphi(n)} = a^k \equiv 1 \pmod n$. Fermat's little theorem follows as in Proof A. $\blacksquare$
+source:
+  path: lessons/groups/cosets/02-lagrange.md
+  first: 222
+  last: 235
+cited_uses:
+- atom: grp.foundations.units-mod-n
+  citation: That an integer coprime to $n$ has an inverse modulo $n$ ([[grp.foundations.units-mod-n]]);
+    no cosets and no subgroups.
+legacy_target: grp.cosets.fermat-euler
+references:
+- grp.foundations.units-mod-n
+annotations:
+  uses_note:
+  - That an integer coprime to $n$ has an inverse modulo $n$ ([[grp.foundations.units-mod-n]]); no cosets
+    and no subgroups.
+  packaging:
+  - 'Direct: one product evaluated in two ways.'

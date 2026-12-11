@@ -1,0 +1,25 @@
+id: x.grp.linear.projective-space.03.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **Answer.** (3) By linearity and (1), $g(e_1 + \dots + e_n) = d_1 e_1 + \dots + d_n e_n$. With (2), $d_1 e_1 + \dots + d_n e_n = \lambda e_1 + \dots + \lambda e_n$, and comparing coefficients in the basis $e_1, \dots, e_n$ gives $d_i = \lambda$ for every $i$.
+
+  Any answer is right that computes $g(e_1 + \dots + e_n)$ from (1) and compares it with (2) coefficient by coefficient. The comparison uses that $e_1, \dots, e_n$ are linearly independent.
+source:
+  path: lessons/groups/linear/07-projective-space.md
+  first: 573
+  last: 594
+solves: x.grp.linear.projective-space.03
+techniques: []
+references:
+- grp.linear.centre-of-gl.proof-a-central-matrix-preserves-every-line
+- grp.linear.pgl2-sharply-three-transitive
+- grp.linear.projective-frames
+annotations:
+  technique_note:
+  - None from the registry. The step is linearity of $g$ and the uniqueness of coordinates in a basis.
+  related_uses:
+  - This is the first paragraph of Proof B of [[grp.linear.projective-frames]]; for $n = 2$ it says that
+    a Möbius map fixing $\infty$, $0$ and $1$ is the identity ([[grp.linear.pgl2-sharply-three-transitive]]);
+    the same comparison of coefficients finds the centre in [[grp.linear.centre-of-gl.proof-a-central-matrix-preserves-every-line]].

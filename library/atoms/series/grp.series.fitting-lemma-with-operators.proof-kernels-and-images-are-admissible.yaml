@@ -1,0 +1,32 @@
+id: grp.series.fitting-lemma-with-operators.proof-kernels-and-images-are-admissible
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof of the operator form.**
+
+  *Idea.* The kernels and the images of the powers of a $W$-homomorphism are $W$-subgroups. So the two sequences consist of normal $W$-subgroups, the hypothesis stops them, and from there on Proof A does not mention the chain conditions again.
+
+  Let $w \in W$ and $k \ge 0$. The map $f^k$ is a $W$-homomorphism: $f^k(w(x)) = w(f^k(x))$, by applying $f(w(x)) = w(f(x))$ $k$ times. If $x \in K_k$ then $f^k(w(x)) = w(f^k(x)) = w(e) = e$, so $w(x) \in K_k$. If $y = f^k(x) \in I_k$ then $w(y) = f^k(w(x)) \in I_k$. So $K_k$ and $I_k$ are $W$-subgroups. They are normal subgroups by part 1 of [[grp.series.endomorphism-chains-stabilise]], since $f$ is a normal endomorphism. By hypothesis the ascending sequence $K_k$ and the descending sequence $I_k$ of normal $W$-subgroups are eventually constant, so there is $n$ with $K_m = K_n$ and $I_m = I_n$ for all $m \ge n$. The three parts of Proof A now apply as written, since after the choice of $n$ that proof uses only parts 2 and 4 of the theorem on the two chains and the normality of $f$. The subgroups $H = I_n$ and $K = K_n$ are normal $W$-subgroups by what was just shown. $\blacksquare$
+source:
+  path: lessons/groups/series/12-fitting-lemma.md
+  first: 331
+  last: 340
+cited_uses:
+- atom: grp.series.endomorphism-chains-stabilise
+  citation: '[[grp.series.operator-group]]; [[grp.series.endomorphism-chains-stabilise]]; [[grp.series.fitting-lemma.proof-stabilise-then-split]].'
+- atom: grp.series.fitting-lemma.proof-stabilise-then-split
+  citation: '[[grp.series.operator-group]]; [[grp.series.endomorphism-chains-stabilise]]; [[grp.series.fitting-lemma.proof-stabilise-then-split]].'
+- atom: grp.series.operator-group
+  citation: '[[grp.series.operator-group]]; [[grp.series.endomorphism-chains-stabilise]]; [[grp.series.fitting-lemma.proof-stabilise-then-split]].'
+legacy_target: grp.series.fitting-lemma-with-operators
+references:
+- grp.series.endomorphism-chains-stabilise
+- grp.series.fitting-lemma.proof-stabilise-then-split
+- grp.series.operator-group
+- tech.carry-over-by-analogy
+annotations:
+  uses_note:
+  - '[[grp.series.operator-group]]; [[grp.series.endomorphism-chains-stabilise]]; [[grp.series.fitting-lemma.proof-stabilise-then-split]].'
+  packaging:
+  - Direct; the earlier proof is reread with "normal $W$-subgroup" for "normal subgroup" ([[tech.carry-over-by-analogy]]).

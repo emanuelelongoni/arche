@@ -1,0 +1,27 @@
+id: x.grp.foundations.generated-subgroup.10.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  (a) The join is $\langle m\mathbb{Z} \cup n\mathbb{Z} \rangle$. It equals $\langle m, n \rangle$: on one side $m, n \in m\mathbb{Z} \cup n\mathbb{Z}$; on the other $m\mathbb{Z} \cup n\mathbb{Z} \subseteq \langle m, n \rangle$, because $\langle m, n \rangle$ is a subgroup containing $m$ and $n$ and so all their multiples. Part 1 of [[grp.foundations.check-on-generators]] turns the two inclusions of sets into inclusions of the subgroups they generate. By [[grp.foundations.eg-generated-subgroups-of-z]], $\langle m, n \rangle = \gcd(m, n)\mathbb{Z}$.
+
+  (b) Write $\bar x$ for the residue of $x$. Since $\mathbb{Z}/n$ is abelian, $\langle \bar a, \bar b \rangle$ is the set of residues of the integers $xa + yb$ ([[grp.foundations.generated-by-commuting]]). It is all of $\mathbb{Z}/n$ if and only if it contains $\bar 1$: if it does, it contains every multiple of $\bar 1$, that is every residue; the converse is immediate. Now $\bar 1$ is the residue of some $xa + yb$ exactly when $xa + yb + zn = 1$ for some integers $x, y, z$, that is, when $1 \in \langle a, b, n \rangle = \gcd(a, b, n)\mathbb{Z}$ in $\mathbb{Z}$ ([[grp.foundations.eg-generated-subgroups-of-z]]; $n \ne 0$, so not all three are $0$). And $1 \in d\mathbb{Z}$ with $d \ge 1$ exactly when $d = 1$. The condition depends only on the residues, since $\gcd(a + un, b + vn, n) = \gcd(a, b, n)$ for all integers $u, v$: the two triples have the same common divisors.
+source:
+  path: lessons/groups/foundations/08-generated-subgroup.md
+  first: 721
+  last: 737
+solves: x.grp.foundations.generated-subgroup.10
+techniques: []
+references:
+- grp.foundations.check-on-generators
+- grp.foundations.eg-generated-subgroups-of-z
+- grp.foundations.generated-by-commuting
+- grp.foundations.subgroups-of-cyclic
+- lesson.grp.foundations.generators-and-totient
+annotations:
+  technique_note:
+  - None from the registry. The solution reduces a question about residues to one about subgroups of $\mathbb{Z}$,
+    which are described by a greatest common divisor.
+  related_uses:
+  - '[[grp.foundations.subgroups-of-cyclic]]; the generators of a cyclic group in [[lesson.grp.foundations.generators-and-totient]];
+    Exercise 13.'

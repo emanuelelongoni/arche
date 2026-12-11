@@ -1,0 +1,23 @@
+id: x.grp.zoo.klein-four-and-elementary-abelian.08.solution
+kind: solution
+cluster: zoo
+status: draft
+body: '**Answer.** (3) For every integer $m \ge 0$ and every $v \in E$, $f(m \cdot v) = m \cdot f(v)$.
+  Proof by induction on $m$: for $m = 0$ both sides are $0$, by (1) and (2); if it holds for $m$, then
+  $f((m + 1) \cdot v) = f(m \cdot v + v) = f(m \cdot v) + f(v) = m \cdot f(v) + f(v) = (m + 1) \cdot f(v)$,
+  using that $f$ respects addition.'
+source:
+  path: lessons/groups/zoo/02-klein-four-and-elementary-abelian.md
+  first: 676
+  last: 697
+solves: x.grp.zoo.klein-four-and-elementary-abelian.08
+techniques: []
+references:
+- grp.homs.aut-of-cyclic
+- grp.zoo.elementary-abelian-automorphisms
+annotations:
+  technique_note:
+  - None from the registry. The step is an induction on the number of terms in a repeated sum.
+  related_uses:
+  - The same induction shows that a homomorphism $f$ satisfies $f(g^m) = f(g)^m$, which underlies [[grp.homs.aut-of-cyclic]];
+    the result is [[grp.zoo.elementary-abelian-automorphisms]].

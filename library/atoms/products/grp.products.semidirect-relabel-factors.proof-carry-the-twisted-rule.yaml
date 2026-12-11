@@ -1,0 +1,38 @@
+id: grp.products.semidirect-relabel-factors.proof-carry-the-twisted-rule
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof of the relabelling theorem: carry the twisted rule across.**
+
+  *Idea.* Renaming the elements of $N$ by $\alpha$ and of $H$ by $\beta$, and renaming the action to match, leaves the multiplication rule of the semidirect product unchanged.
+
+  Since $\beta$ is a bijection, every element of $H_0$ is $\beta(h)$ for exactly one $h \in H$, so $\psi$ is well defined. Each $\psi_{\beta(h)}$ is a composite of the isomorphisms $\alpha^{-1} : N_0 \to N$, $\varphi_h : N \to N$ and $\alpha : N \to N_0$, so it is an automorphism of $N_0$. For $h, k \in H$, since $\beta$ and $\varphi$ are homomorphisms,
+
+  $$\psi_{\beta(h)\beta(k)} = \psi_{\beta(hk)} = \alpha\, \varphi_h \varphi_k\, \alpha^{-1} = (\alpha\, \varphi_h\, \alpha^{-1})(\alpha\, \varphi_k\, \alpha^{-1}) = \psi_{\beta(h)}\, \psi_{\beta(k)} ,$$
+
+  so $\psi$ is a homomorphism and $N_0 \rtimes_\psi H_0$ is a group ([[grp.products.semidirect-product-is-a-group]]). Let $\theta(n, h) = \bigl(\alpha(n), \beta(h)\bigr)$. It is a bijection, because $\alpha$ and $\beta$ are. For $n, m \in N$ and $h, k \in H$, by the twisted rule of [[grp.products.semidirect-product]],
+
+  $$\theta\bigl((n, h)(m, k)\bigr) = \theta\bigl(n\, \varphi_h(m),\ hk\bigr) = \bigl(\alpha(n)\, \alpha(\varphi_h(m)),\ \beta(h)\beta(k)\bigr),$$
+
+  $$\theta(n, h)\, \theta(m, k) = \bigl(\alpha(n)\, \psi_{\beta(h)}(\alpha(m)),\ \beta(h)\beta(k)\bigr) = \bigl(\alpha(n)\, \alpha(\varphi_h(m)),\ \beta(h)\beta(k)\bigr) .$$
+
+  So $\theta$ is a bijective homomorphism, and its inverse is then a homomorphism too; $\theta$ is an isomorphism. $\blacksquare$
+source:
+  path: lessons/groups/products/08-internal-semidirect-product.md
+  first: 299
+  last: 318
+cited_uses:
+- atom: grp.products.semidirect-product
+  citation: '[[grp.products.semidirect-product]], [[grp.products.semidirect-product-is-a-group]].'
+- atom: grp.products.semidirect-product-is-a-group
+  citation: '[[grp.products.semidirect-product]], [[grp.products.semidirect-product-is-a-group]].'
+legacy_target: grp.products.semidirect-relabel-factors
+references:
+- grp.products.semidirect-product
+- grp.products.semidirect-product-is-a-group
+annotations:
+  uses_note:
+  - '[[grp.products.semidirect-product]], [[grp.products.semidirect-product-is-a-group]].'
+  packaging:
+  - Direct.

@@ -1,0 +1,33 @@
+id: x.grp.foundations.subgroups.11.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answer.** (a) $G = S_3$, $H = \lbrace e, (1\,2) \rbrace$, $K = \lbrace e, (1\,3) \rbrace$.
+
+  (a) $HK = \lbrace e,\ (1\,3),\ (1\,2),\ (1\,2)(1\,3) \rbrace = \lbrace e, (1\,3), (1\,2), (1\,3\,2) \rbrace$. It does not contain $(1\,3)(1\,2) = (1\,2\,3)$, a product of two of its elements, so it is not a subgroup.
+
+  (b) $HK$ contains $e = ee$. For $hk, h'k' \in HK$, since $G$ is abelian, $(hk)(h'k')^{-1} = h k k'^{-1} h'^{-1} = (h h'^{-1})(k k'^{-1}) \in HK$. By the one-step test $HK \le G$.
+
+  (c) Every group with at most five elements is abelian. A group of order $1$ is. A group of prime order $p \in \lbrace 2, 3, 5 \rbrace$ consists of the powers of any element $g \ne e$, because $|g|$ divides $p$ and is not $1$, so $|g| = p$ and $g$ has $p$ different powers; powers of one element commute. In a group of order $4$, each element has order $1$, $2$ or $4$, since its order divides $4$. If some element has order $4$, the group is the set of its powers and is abelian; if not, every square is $e$, and a group in which every square is $e$ is abelian. So by (b), in every group with fewer than six elements $HK$ is a subgroup for all subgroups $H, K$, and an example in (a) has at least $6$ elements; $S_3$ is a smallest one.
+source:
+  path: lessons/groups/foundations/07-subgroups.md
+  first: 835
+  last: 858
+solves: x.grp.foundations.subgroups.11
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]]: the first non-abelian group is the first place to
+    look, by (b).'
+references:
+- grp.cosets.false-product-is-subgroup
+- grp.cosets.lagrange
+- grp.cosets.product-is-subgroup
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]]: the first non-abelian group is the first place to look, by
+    (b).'
+  related_uses:
+  - When $HK$ is a subgroup is settled in [[grp.cosets.product-is-subgroup]], and this witness is [[grp.cosets.false-product-is-subgroup]].
+    Here $|HK| = 4$ does not divide $6$, which is another proof that it is not a subgroup ([[grp.cosets.lagrange]]).

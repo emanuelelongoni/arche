@@ -1,0 +1,26 @@
+id: grp.actions.eg-unit-fraction-solutions
+kind: example
+cluster: actions
+status: draft
+body: |-
+  **Example (the unit-fraction equation for small $k$).** Write the solutions of $1 = 1/m_1 + \cdots + 1/m_k$ with $m_1 \le \cdots \le m_k$.
+
+  | $k$ | number of solutions | largest entry $M_k$ |
+  |---|---|---|
+  | $1$ | $1$ | $1$ |
+  | $2$ | $1$ | $2$ |
+  | $3$ | $3$ | $6$ |
+  | $4$ | $14$ | $42$ |
+  | $5$ | $147$ | $1806$ |
+
+  For $k = 3$ the solutions are $(2, 3, 6)$, $(2, 4, 4)$ and $(3, 3, 3)$. The centralisers of the three classes of $S_3$ have orders $2, 3, 6$ and those of $C_3$ have orders $3, 3, 3$; no group gives $(2, 4, 4)$, by the case $n = 4$ of Proof A of [[grp.actions.few-classes]]. For $k = 4$ the fourteen solutions are
+
+  $$\begin{aligned} &(2,3,7,42),\ (2,3,8,24),\ (2,3,9,18),\ (2,3,10,15),\ (2,3,12,12),\ (2,4,5,20),\ (2,4,6,12),\\ &(2,4,8,8),\ (2,5,5,10),\ (2,6,6,6),\ (3,3,4,12),\ (3,3,6,6),\ (3,4,4,6),\ (4,4,4,4). \end{aligned}$$
+
+  Exercise 16 decides which of them come from groups. The values of $M_k$ in the table satisfy $M_{k+1} = M_k(M_k + 1)$ for $k = 1, 2, 3, 4$; the table is computed, and whether the pattern continues is not settled here.
+source:
+  path: lessons/groups/actions/11-classes-and-subgroups.md
+  first: 462
+  last: 478
+references:
+- grp.actions.few-classes

@@ -1,0 +1,31 @@
+id: x.grp.homs.homomorphisms.15.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  (a) If $x = f(y)$ then $f(x) = f(f(y)) = f(y) = x$; conversely if $f(x) = x$ then $x \in \operatorname{im} f$. So the image is the set of elements that $f$ fixes. If $x$ is in both the kernel and the image, then $x = f(x) = e$.
+
+  (b) *Existence.* Put $x = f(g)$ and $k = g\, f(g)^{-1}$, so that $g = kx$ and $x \in \operatorname{im} f$. By [[grp.homs.hom-preserves-structure]], $f(k) = f(g)\, f(f(g))^{-1} = f(g)\, f(g)^{-1} = e$, using $f \circ f = f$; so $k \in \ker f$.
+  *Uniqueness.* If $kx = k'x'$ with $k, k' \in \ker f$ and $x, x' \in \operatorname{im} f$, then $k'^{-1} k = x' x^{-1}$. The left side lies in $\ker f$ and the right side in $\operatorname{im} f$, both subgroups ([[grp.homs.kernel-image-subgroups]]). By (a) both sides are $e$, so $k = k'$ and $x = x'$.
+
+  (c) $f$ is the sign followed by the map $1 \mapsto e$, $-1 \mapsto (1\,2)$, which is a homomorphism from $\lbrace 1, -1 \rbrace$ to $S_3$ because $(1\,2)^2 = e$; so $f$ is a homomorphism by [[grp.homs.composite-of-homomorphisms]]. Since $e$ is even and $(1\,2)$ is odd, $f(e) = e$ and $f((1\,2)) = (1\,2)$, so $f$ fixes each of its values and $f \circ f = f$. The kernel is the set of even permutations, $A_3$, and the image is $\lbrace e, (1\,2) \rbrace$. As (b) predicts, each of the six elements of $S_3$ is $kx$ for exactly one $k \in A_3$ and one $x \in \lbrace e, (1\,2) \rbrace$.
+source:
+  path: lessons/groups/homomorphisms/01-homomorphisms.md
+  first: 738
+  last: 760
+solves: x.grp.homs.homomorphisms.15
+techniques: []
+references:
+- grp.homs.composite-of-homomorphisms
+- grp.homs.hom-preserves-structure
+- grp.homs.kernel-image-subgroups
+- grp.products.retraction-gives-direct-factor
+- grp.products.semidirect-by-retraction
+annotations:
+  technique_note:
+  - None from the registry. The move is to split $g$ as $(g f(g)^{-1}) \cdot f(g)$, using that $f$ fixes
+    its own values.
+  related_uses:
+  - This is the statement that a homomorphism onto a subgroup that fixes that subgroup (a retraction)
+    splits the group as a semidirect product of the kernel and the image ([[grp.products.semidirect-by-retraction]]).
+    For abelian groups it gives a direct sum, as for projections of vector spaces ([[grp.products.retraction-gives-direct-factor]]).

@@ -1,0 +1,42 @@
+id: x.grp.linear.exceptional-isomorphisms.08.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  *$PSL_2(\mathbb{F}_4)$.* It is the group of all even permutations of the five points ([[grp.linear.small-projective-groups-by-the-line]]). Its elements of order $2$ are products of two disjoint transpositions, fixing $1$ point; those of order $3$ are $3$-cycles, fixing $2$; those of order $5$ are $5$-cycles, fixing $0$.
+
+  *$PSL_2(\mathbb{F}_5)$.* An element other than the identity fixes at most two of the six points ([[grp.linear.fixed-points-of-mobius-maps]]).
+
+  - Order $5$: a permutation of six points of order $5$ is a $5$-cycle and fixes $1$ point.
+  - Order $3$: the cycle type is one $3$-cycle with three fixed points, or two $3$-cycles. Three fixed points are excluded, so it fixes $0$ points.
+  - Order $2$: let $A \in SL_2(\mathbb{F}_5)$ represent it. Then $A^2 = \pm I$ and $A \ne \pm I$, so $A^2 = -I$ by the lemma in the proof of [[grp.linear.sl2-f3-structure]]. With $\tau$ the trace, $A^2 = \tau A - I$ gives $\tau A = 0$, so $\tau = 0$ and the characteristic polynomial is $x^2 + 1 = (x - 2)(x + 2)$ over $\mathbb{F}_5$. Two distinct roots: the element fixes $2$ points.
+
+  | order | $2$ | $3$ | $5$ |
+  |---|---|---|---|
+  | points fixed, in $PSL_2(\mathbb{F}_4)$ on $5$ points | $1$ | $2$ | $0$ |
+  | points fixed, in $PSL_2(\mathbb{F}_5)$ on $6$ points | $2$ | $0$ | $1$ |
+
+  The two rows are permutations of one another, and in each row the elements whose order is the characteristic of the field fix exactly one point. The number of fixed points is a property of the action, not of the group.
+source:
+  path: lessons/groups/linear/11-exceptional-isomorphisms.md
+  first: 942
+  last: 967
+solves: x.grp.linear.exceptional-isomorphisms.08
+techniques:
+- atom: tech.classify-matrices-by-canonical-form
+  citation: '[[tech.classify-matrices-by-canonical-form]] for the elements of order $2$ over $\mathbb{F}_5$;
+    the rest reads off cycle types under the constraint of at most two fixed points.'
+references:
+- grp.linear.eg-cycle-types-on-p1-f5
+- grp.linear.fixed-points-of-mobius-maps
+- grp.linear.psl-simple.proof-class-sizes-have-no-admissible-union
+- grp.linear.sl2-f3-structure
+- grp.linear.small-projective-groups-by-the-line
+- tech.classify-matrices-by-canonical-form
+annotations:
+  technique_note:
+  - '[[tech.classify-matrices-by-canonical-form]] for the elements of order $2$ over $\mathbb{F}_5$; the
+    rest reads off cycle types under the constraint of at most two fixed points.'
+  related_uses:
+  - '[[grp.linear.psl-simple.proof-class-sizes-have-no-admissible-union]], which sorts $PSL_2(\mathbb{F}_5)$
+    by fixed points; [[grp.linear.eg-cycle-types-on-p1-f5]]; Exercise 16 does the same for $PGL_2(\mathbb{F}_5)$.'

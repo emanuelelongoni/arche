@@ -1,0 +1,20 @@
+id: grp.order.zorn.proof-transfinite-climb.comparison
+kind: comparison
+cluster: order
+status: draft
+body: '**Comparing the two proofs.** Proof A is complete. It reduces Zorn''s lemma to Hausdorff''s principle,
+  which comes from the fixed-point theorem; the axiom of choice is used once, to enlarge chains, and the
+  ordinals never appear. Proof B is the picture behind the lemma, the climb "pick something larger, and
+  at each limit pick something above everything so far", made honest: the climb has to continue past every
+  countable stage, which needs transfinite recursion, and it stops only because of Hartogs'' lemma, which
+  says that the ordinals outgrow every set. Proof B makes it clear why a set cannot be climbed through
+  for ever; Proof A hides that inside the least tower of the fixed-point theorem. The naive version of
+  Proof B, which stops after a sequence $x_0 < x_1 < \cdots$, is not a proof (Exercise 9).'
+source:
+  path: lessons/groups/order/08-zorn-equivalents.md
+  first: 317
+  last: 330
+source_proof_group:
+- grp.order.zorn.proof-bound-of-a-maximal-chain
+- grp.order.zorn.proof-transfinite-climb
+references: []

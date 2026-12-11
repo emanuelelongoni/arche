@@ -1,0 +1,41 @@
+id: grp.order.eg-small-groups-sorted
+kind: example
+cluster: order
+status: draft
+body: |-
+  **Example (the groups of order at most 12, sorted).** By the classifications ([[grp.classification.order-up-to-7]], [[grp.classification.order-8]], [[grp.classification.order-up-to-15]], [[grp.classification.order-12]]) the groups of order at most $12$ are the cyclic groups $C_1, \dots, C_{12}$ and $V_4$, $S_3$, $C_4 \times C_2$, $C_2^3$, $D_4$, $Q_8$, $C_3 \times C_3$, $D_5$, $C_6 \times C_2$, $A_4$, $D_6$, $\mathrm{Dic}_3$.
+
+  | Subgroup lattice | Groups | Reason |
+  |---|---|---|
+  | distributive | the cyclic groups | [[grp.order.ore-locally-cyclic]] |
+  | modular, not distributive | $V_4$, $C_4 \times C_2$, $C_2^3$, $C_3 \times C_3$, $C_6 \times C_2$ | abelian, not cyclic |
+  | modular, not distributive | $S_3$, $D_5$ | chains of subgroups have at most $3$ elements |
+  | modular, not distributive | $Q_8$ | every subgroup is normal |
+  | modular, not distributive | $\mathrm{Dic}_3$ | no pentagon, shown below |
+  | not modular | $D_4$, $A_4$, $D_6$ | a pentagon, shown below or above |
+
+  *$S_3$ and $D_5$.* A chain of subgroups of a group of order $6$ or $10$ has length at most $\Omega(6) = \Omega(10) = 2$ ([[grp.order.chain-length-bound]]). A lattice with a least and a greatest element and no chain of four elements is modular, since (M) can fail only for $0 < x < z < 1$ ([[x.grp.order.lattice.06]], part (b)).
+
+  *$D_4$ and $A_4$.* The pentagons of [[grp.order.false-subgroup-lattice-modular]] and [[grp.order.eg-chains-in-a4]].
+
+  *$D_6$.* $D_6 \cong S_3 \times C_2$ ([[grp.zoo.s3-times-c2]]); write $C_2 = \lbrace e, c \rbrace$. Take $H = \langle ((1\,2), e) \rangle$, $L = \langle ((1\,2), e), (e, c) \rangle$, of order $4$, and $K = \langle ((1\,3), c) \rangle$. The non-identity element of $K$ is not in $L$, so $K \cap L$ is trivial and $H \vee (K \cap L) = H$. The join $H \vee K$ contains $((1\,2), e)((1\,3), c) = ((1\,3\,2), c)$, whose cube is $(e, c)$; so it contains $(e, c)$, then $((1\,3), e)$ and $((1\,2), e)$, which generate $S_3 \times \lbrace e \rbrace$; so $H \vee K = S_3 \times C_2$ and $(H \vee K) \cap L = L \ne H$.
+
+  *$\mathrm{Dic}_3$.* Write it as $\langle a, b \rangle$ with $a$ of order $6$, $b$ of order $4$, $bab^{-1} = a^{-1}$ and $b^2 = a^3$ ([[grp.zoo.dic3-data-sheet]]). Its only element of order $2$ is $a^3$, its elements of order $3$ are $a^2, a^4$, and its elements of order $4$ are the six $a^i b$. So its subgroups are: $\lbrace e \rbrace$; $\langle a^3 \rangle$; $\langle a^2 \rangle$; $\langle a \rangle$, the only subgroup of order $6$ (by Cauchy's theorem one of order $6$ contains elements of orders $2$ and $3$, so $a^3$ and $a^2$, hence $a^5 = a^2 a^3$, of order $6$); the three cyclic subgroups $\langle b \rangle$, $\langle ab \rangle$, $\langle a^2 b \rangle$ of order $4$, each $\lbrace e, a^3, a^i b, a^{i + 3} b \rbrace$ (a subgroup of order $4$ with one element of order $2$ is cyclic); and $\mathrm{Dic}_3$. Every subgroup of even order contains an element of order $2$ ([[grp.actions.cauchy]]), so every subgroup except $\lbrace e \rbrace$ and $\langle a^2 \rangle$ contains $a^3$. Suppose $p < x < z < q$ and $y$ formed a pentagon, with $y \wedge z = p$ and $y \vee x = q$. Chains of subgroups have at most $\Omega(12) + 1 = 4$ elements, so $p = \lbrace e \rbrace$, $q = \mathrm{Dic}_3$, and $z$ has order $4$ or $6$, so contains $a^3$. Then $y \cap z = \lbrace e \rbrace$ forces $a^3 \notin y$, so $y = \langle a^2 \rangle$. If $x = \langle a^3 \rangle$, $y \vee x = \langle a \rangle \ne q$; and $x$ cannot be $\langle a^2 \rangle = y$. So there is no pentagon, and $\operatorname{Sub}(\mathrm{Dic}_3)$ is modular by [[grp.order.pentagon-criterion]], although $\langle b \rangle$ and $\langle ab \rangle$ do not permute: their product has $4 \cdot 4 / 2 = 8$ elements, which does not divide $12$.
+source:
+  path: lessons/groups/order/12-modular-lattice.md
+  first: 684
+  last: 703
+references:
+- grp.actions.cauchy
+- grp.classification.order-12
+- grp.classification.order-8
+- grp.classification.order-up-to-15
+- grp.classification.order-up-to-7
+- grp.order.chain-length-bound
+- grp.order.eg-chains-in-a4
+- grp.order.false-subgroup-lattice-modular
+- grp.order.ore-locally-cyclic
+- grp.order.pentagon-criterion
+- grp.zoo.dic3-data-sheet
+- grp.zoo.s3-times-c2
+- x.grp.order.lattice.06

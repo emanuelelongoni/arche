@@ -1,0 +1,19 @@
+id: tech.abelianise.false-same-image-means-conjugate
+kind: refuted-claim
+cluster: techniques
+status: draft
+body: |-
+  **False: "elements that no abelian image can tell apart are conjugate."**
+
+  *The claim.* If $x$ and $y$ have the same image under every homomorphism from $G$ to an abelian group (equivalently, $xG' = yG'$), then $x$ and $y$ are conjugate in $G$, and in particular have the same order.
+
+  *Why it is tempting.* The converse holds: a homomorphism to an abelian group takes the same value on conjugate elements, since $f(g x g^{-1}) = f(g) f(x) f(g)^{-1} = f(x)$. In the first examples the abelian invariants do separate the classes that one is looking at: in $S_3$ the odd permutations, the three transpositions, form a single class; in the trefoil group of the worked instance, $x$ and $y$ have the same image and are conjugate: using the relation $xyx = yxy$,
+
+  $$(xy)\, x\, (xy)^{-1} = (xyx)\, y^{-1} x^{-1} = (yxy)\, y^{-1} x^{-1} = y .$$
+
+  Put another way, the word $(xy)\, x\, (xy)^{-1} y^{-1}$ is, letter for letter, the relator $x y x y^{-1} x^{-1} y^{-1}$.
+source:
+  path: lessons/techniques/abelianise.md
+  first: 216
+  last: 230
+references: []

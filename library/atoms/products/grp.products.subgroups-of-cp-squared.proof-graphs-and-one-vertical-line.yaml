@@ -1,0 +1,28 @@
+id: grp.products.subgroups-of-cp-squared.proof-graphs-and-one-vertical-line
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof B of the count: two axes and $p - 1$ graphs.**
+
+  *Idea.* By Goursat's lemma a subgroup of order $p$ is either an axis or the graph of an isomorphism $C_p \to C_p$.
+
+  Let $L \le C_p \times C_p$ have order $p$, with quintuple $(A, A_0, B, B_0, \theta)$. By part 4 of [[grp.products.goursat]], $|A| \cdot |B_0| = p$, and the subgroups of $C_p$ are $1$ and $C_p$. If $|B_0| = p$ then $B_0 = B = C_p$, $A = 1$, and $L = 1 \times C_p$. If $|B_0| = 1$ then $A = C_p$; the quotient $B/1 \cong A/A_0$ then has order $1$ or $p$. Order $1$ gives $B = 1$, $A_0 = C_p$ and $L = C_p \times 1$. Order $p$ gives $A_0 = 1$, $B = C_p$, and $\theta$ an automorphism of $C_p$; there are $p - 1$ of these ([[grp.homs.aut-of-cyclic]]), and by part 3 of Goursat's lemma each gives its own subgroup, the graph $\lbrace (x, \theta(x)) \rbrace$. That makes $2 + (p - 1) = p + 1$ subgroups of order $p$; with the trivial subgroup and the whole group, $p + 3$. $\blacksquare$
+source:
+  path: lessons/groups/products/05-goursat.md
+  first: 386
+  last: 397
+cited_uses:
+- atom: grp.homs.aut-of-cyclic
+  citation: '[[grp.products.goursat]], [[grp.homs.aut-of-cyclic]].'
+- atom: grp.products.goursat
+  citation: '[[grp.products.goursat]], [[grp.homs.aut-of-cyclic]].'
+legacy_target: grp.products.subgroups-of-cp-squared
+references:
+- grp.homs.aut-of-cyclic
+- grp.products.goursat
+annotations:
+  uses_note:
+  - '[[grp.products.goursat]], [[grp.homs.aut-of-cyclic]].'
+  packaging:
+  - 'Direct: a classification by cases on the Goursat data.'

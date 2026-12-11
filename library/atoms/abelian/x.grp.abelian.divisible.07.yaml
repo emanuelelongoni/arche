@@ -1,0 +1,21 @@
+id: x.grp.abelian.divisible.07
+kind: problem
+cluster: abelian
+status: draft
+body: |-
+  The following argument claims to prove that for every abelian group $G$, every subgroup $H$ and every abelian group $W$, each homomorphism $f : H \to W$ extends to a homomorphism $G \to W$. Exactly one step is wrong. Which, and why?
+
+  > (1) Consider the pairs $(K, g)$ with $H \le K \le G$ and $g : K \to W$ a homomorphism extending $f$, ordered by $(K, g) \le (K', g')$ when $K \le K'$ and $g'|_K = g$. The pair $(H, f)$ is one of them, and every non-empty chain of pairs has an upper bound: the union of the domains, with the map that agrees with each member of the chain.
+  > (2) By Zorn's lemma there is a maximal pair $(M, g)$.
+  > (3) Suppose $M \ne G$ and choose $x \in G \setminus M$. Every element of $M + \langle x \rangle$ can be written $m + kx$ with $m \in M$ and $k \in \mathbb{Z}$.
+  > (4) Define $g' : M + \langle x \rangle \to W$ by $g'(m + kx) = g(m)$. Then $g'$ is a homomorphism, because $g'((m + kx) + (m' + k'x)) = g(m + m') = g(m) + g(m')$, and $g'$ extends $g$.
+  > (5) So $(M + \langle x \rangle, g')$ is a pair strictly above $(M, g)$, contradicting maximality. Hence $M = G$.
+source:
+  path: lessons/groups/abelian/11-divisible.md
+  first: 845
+  last: 870
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

@@ -1,0 +1,29 @@
+id: grp.products.aut-of-product-factorwise
+kind: statement
+cluster: products
+status: draft
+body: |-
+  **Theorem (automorphisms that keep both factors).** Let $G$ and $H$ be groups.
+
+  1. For $\alpha \in \operatorname{Aut}(G)$ and $\beta \in \operatorname{Aut}(H)$, the map $\alpha \times \beta : (g, h) \mapsto (\alpha(g), \beta(h))$ is an automorphism of $G \times H$, and $(\alpha, \beta) \mapsto \alpha \times \beta$ is an injective homomorphism $\operatorname{Aut}(G) \times \operatorname{Aut}(H) \to \operatorname{Aut}(G \times H)$.
+  2. Its image is exactly the set of automorphisms $\varphi$ of $G \times H$ with $\varphi(G \times 1) \subseteq G \times 1$ and $\varphi(1 \times H) \subseteq 1 \times H$; for these, both inclusions are equalities.
+  3. If $G$ and $H$ are finite of coprime orders, then every automorphism of $G \times H$ satisfies the condition in 2, so $\operatorname{Aut}(G \times H) \cong \operatorname{Aut}(G) \times \operatorname{Aut}(H)$. This is also part of [[grp.products.aut-of-coprime-product]].
+
+  Without the condition in 3 the image in 2 can be a proper subgroup: [[grp.homs.false-aut-of-product]] and [[grp.products.false-automorphisms-preserve-factors]].
+source:
+  path: lessons/groups/products/04-homs-and-automorphisms-of-products.md
+  first: 216
+  last: 224
+references:
+- grp.homs.false-aut-of-product
+- grp.products.aut-of-coprime-product
+- grp.products.false-automorphisms-preserve-factors
+relations:
+- relation: illuminates
+  target: grp.homs.false-aut-of-product
+  reason: It says exactly which automorphisms of G x H come from pairs, namely those keeping both factors,
+    so every automorphism that moves a factor is a witness to that false statement.
+- relation: same-idea-as
+  target: grp.products.aut-of-coprime-product
+  reason: For coprime orders both see G x 1 as the set of elements whose order divides |G|, which every
+    automorphism keeps.

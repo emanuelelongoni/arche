@@ -1,0 +1,23 @@
+id: x.tech.apply-dedekind-modular-law.14
+kind: problem
+cluster: techniques
+status: draft
+body: |-
+  Let $N$ be a normal subgroup of a finite group $G$, let $P$ be a Sylow $p$-subgroup of $N$, and let $L$ be a subgroup of $G$ that contains $N_G(P)$. The lines below, put in an order that gives a proof and with every line that is false or not used removed, prove that $N_G(L) = L$. Give an order of the lines by their numbers, and say which lines are removed.
+
+  - **(1)** $N \cap L \le L$, and $N_X(P) \le N_G(P) \le L$; so $X \le L$, and $X = L$.
+  - **(2)** By the Frattini argument in $G$, $G = N \, N_G(P)$; since $L$ contains $N_G(P)$, every element of $L$ is $mn$ with $m \in N_G(P)$ and $n \in N \cap L$.
+  - **(3)** Put $X = N_G(L)$. Then $L \le X$, so it is enough to show $X \le L$.
+  - **(4)** $P$ lies in $N \cap L$, because $P \le N$ and $P \le N_G(P) \le L$; and $P$ is a Sylow $p$-subgroup of $N \cap L$, since it is one of $N$.
+  - **(5)** Since $L$ is normal in $X$ and $P \le L$, $P$ is normal in $X$.
+  - **(6)** By the Frattini argument applied in $X$ to its normal subgroup $N \cap L$, $X = (N \cap L) \, N_X(P)$.
+  - **(7)** $N \cap L$ is normal in $X$: for $x \in X$, $x(N \cap L)x^{-1} = xNx^{-1} \cap xLx^{-1} = N \cap L$.
+source:
+  path: lessons/techniques/apply-dedekind-modular-law.md
+  first: 518
+  last: 547
+task:
+  level: 3
+  marking: rule
+  form: order-lines
+references: []

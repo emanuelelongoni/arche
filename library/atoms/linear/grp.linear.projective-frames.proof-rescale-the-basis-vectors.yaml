@@ -1,0 +1,35 @@
+id: grp.linear.projective-frames.proof-rescale-the-basis-vectors
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof A: rescale the basis vectors until their sum hits the last point.**
+
+  *Idea.* The first $n$ points of a frame give a basis, with each vector free up to its own scalar. The last point ties the $n$ scalars together, leaving one common scalar; and a matrix is determined by what it does to a basis.
+
+  *Statement 1.* Choose $v_i$ spanning $x_i$ for $i \le n$, and $w$ spanning $x_{n+1}$. The points $x_1, \dots, x_n$ span $F^n$, so $v_1, \dots, v_n$ is a basis and $w = \alpha_1 v_1 + \dots + \alpha_n v_n$. If some $\alpha_j = 0$, then $w$ lies in the span of the $v_i$ with $i \ne j$, so the $n$ points $x_i$ ($i \ne j$) and $x_{n+1}$ lie in a subspace of dimension $n - 1$ and do not span $F^n$, against the definition of a frame. So every $\alpha_i \ne 0$, and $(\alpha_1 v_1, \dots, \alpha_n v_n)$ is as required: call such a list *adapted* to the frame. If $(v'_1, \dots, v'_n)$ is also adapted, then $v'_i = \lambda_i v_i$ with $\lambda_i \in F^\ast$ (taking $v_i$ adapted now), and $\sum_i \lambda_i v_i = \mu \sum_i v_i$ for some $\mu$, since both sums span $x_{n+1}$. Comparing coefficients in the basis $v_1, \dots, v_n$ gives $\lambda_i = \mu$ for every $i$.
+
+  *Statement 2, existence.* Let $(v_i)$ be adapted to $(x_1, \dots, x_{n+1})$ and $(u_i)$ adapted to $(y_1, \dots, y_{n+1})$. Both are bases, so there is $A \in GL_n(F)$ with $Av_i = u_i$ for all $i$ ([[grp.linear.regular-action-on-bases]]). Then $A \cdot x_i = y_i$ for $i \le n$, and $A \cdot x_{n+1} = \langle A(v_1 + \dots + v_n) \rangle = \langle u_1 + \dots + u_n \rangle = y_{n+1}$.
+
+  *Statement 2, uniqueness.* Let $B \in GL_n(F)$ also carry the first frame to the second. Then $(Bv_1, \dots, Bv_n)$ is adapted to the second frame: $Bv_i$ spans $y_i$, and $\sum_i Bv_i = B(\sum_i v_i)$ spans $y_{n+1}$. By statement 1, $Bv_i = \lambda u_i = \lambda A v_i$ for one $\lambda \in F^\ast$ and all $i$. So $B = \lambda A$ and $\pi(B) = \pi(A)$. Taking both frames equal, where the identity is one such element, shows that only scalar matrices fix every point of a frame.
+
+  *Statement 3.* The standard frame is a frame: $e_1, \dots, e_n$ is a basis, and replacing $e_j$ by $s = e_1 + \dots + e_n$ gives a basis again because the coefficient of $e_j$ in $s$ is not zero. An element of $PGL_n(F)$ carries frames to frames, because matrices carry bases to bases. By statement 2 the map sending $g \in PGL_n(F)$ to the image of the standard frame under $g$ is a bijection from $PGL_n(F)$ to the set of ordered projective frames. $\blacksquare$
+source:
+  path: lessons/groups/linear/07-projective-space.md
+  first: 305
+  last: 320
+cited_uses:
+- atom: grp.linear.projective-groups
+  citation: '[[grp.linear.regular-action-on-bases]], [[grp.linear.projective-groups]].'
+- atom: grp.linear.regular-action-on-bases
+  citation: '[[grp.linear.regular-action-on-bases]], [[grp.linear.projective-groups]].'
+legacy_target: grp.linear.projective-frames
+references:
+- grp.linear.pgl2-sharply-three-transitive
+- grp.linear.projective-groups
+- grp.linear.regular-action-on-bases
+annotations:
+  uses_note:
+  - '[[grp.linear.regular-action-on-bases]], [[grp.linear.projective-groups]].'
+  packaging:
+  - Direct. For $n = 2$ this is, word for word, Proof B of [[grp.linear.pgl2-sharply-three-transitive]].

@@ -1,0 +1,32 @@
+id: x.grp.pgroups.order-p-cubed.03.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  (a) Write $g = I + N$ where $N$ has the entries $a, b, c$ of $g$ above the diagonal and zeros elsewhere. Then $N^2$ has the single entry $ab$ in place $(1, 3)$ and $N^3 = 0$. Since $I$ commutes with $N$, the binomial theorem gives
+
+  $$g^p = \sum_{i=0}^{p} \binom{p}{i} N^i = I + pN + \binom{p}{2} N^2 .$$
+
+  In $\mathbb{F}_p$, $p = 0$; and $\binom{p}{2} = p \cdot \frac{p - 1}{2}$ is a multiple of $p$ because $p - 1$ is even. So $g^p = I$, and an element $g \ne I$ has order dividing $p$ and not $1$: order $p$.
+
+  (b) At $p = 2$ the computation gives $g^2 = I + N^2$, the matrix $(0, 0, ab)$ in the notation $(a, b, c)$. So $g^2 = I$ unless $a = b = 1$. The identity $(0,0,0)$ has order $1$; $(1, 1, 0)$ and $(1, 1, 1)$ have $g^2 = (0, 0, 1) \ne I$ and $g^4 = I$, so order $4$; the other five, $(1,0,0)$, $(0,1,0)$, $(0,0,1)$, $(1,0,1)$, $(0,1,1)$, have order $2$. The step that fails is "$\binom{p}{2}$ is a multiple of $p$": $\binom{2}{2} = 1$.
+source:
+  path: lessons/groups/pgroups/10-order-p-cubed.md
+  first: 590
+  last: 610
+solves: x.grp.pgroups.order-p-cubed.03
+techniques:
+- atom: tech.expand-one-plus-nilpotent-binomially
+  citation: '[[tech.expand-one-plus-nilpotent-binomially]].'
+references:
+- grp.linear.false-unitriangular-has-exponent-p
+- grp.pgroups.false-heisenberg-exponent-p-for-all-p
+- grp.pgroups.order-p-cubed-models
+- tech.expand-one-plus-nilpotent-binomially
+annotations:
+  technique_note:
+  - '[[tech.expand-one-plus-nilpotent-binomially]].'
+  related_uses:
+  - The definition [[grp.pgroups.order-p-cubed-models]], where $(1 + p)^p \equiv 1 \pmod{p^2}$ is the
+    same expansion in $\mathbb{Z}/p^2$; [[grp.linear.false-unitriangular-has-exponent-p]], where the same
+    computation for $n \times n$ matrices fails once $n > p$; [[grp.pgroups.false-heisenberg-exponent-p-for-all-p]].

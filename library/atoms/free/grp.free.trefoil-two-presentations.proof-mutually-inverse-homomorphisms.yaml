@@ -1,0 +1,50 @@
+id: grp.free.trefoil-two-presentations.proof-mutually-inverse-homomorphisms
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof B of statement 1 (two homomorphisms that undo each other).**
+
+  *Idea.* The substitutions of the pair define homomorphisms in both directions by von Dyck's theorem, and the composites fix the generators.
+
+  *From $B$ to $T$.* Put $\varphi(x) = \bar b^{-1}\bar a$ and $\varphi(y) = \bar a^{-1}\bar b^2$ in $T$, where $\bar a^2 = \bar b^3$. Then $\varphi(x)\varphi(y) = \bar b^{-1}\bar a\,\bar a^{-1}\bar b^2 = \bar b$, so $\varphi(x)\varphi(y)\varphi(x) = \bar b\,\bar b^{-1}\bar a = \bar a$ and $\varphi(y)\varphi(x)\varphi(y) = \bar a^{-1}\bar b^2\,\bar b = \bar a^{-1}\bar b^3 = \bar a^{-1}\bar a^2 = \bar a$. The relator $xyx(yxy)^{-1}$ has value $\bar a\,\bar a^{-1} = e$, so by [[grp.free.von-dyck]] there is a homomorphism $\theta \colon B \to T$ with $\theta(\bar x) = \bar b^{-1}\bar a$, $\theta(\bar y) = \bar a^{-1}\bar b^2$.
+
+  *From $T$ to $B$.* Put $\chi(a) = \bar x\bar y\bar x$ and $\chi(b) = \bar x \bar y$ in $B$. Then $\chi(a)^2 = (\bar x\bar y\bar x)(\bar x\bar y\bar x) = (\bar x\bar y\bar x)(\bar y\bar x\bar y) = (\bar x\bar y)^3 = \chi(b)^3$, by the relation of $B$. The relator $a^2b^{-3}$ has value $e$, and there is a homomorphism $\eta \colon T \to B$ with $\eta(\bar a) = \bar x\bar y\bar x$, $\eta(\bar b) = \bar x\bar y$.
+
+  *The composites.* $\eta\theta(\bar x) = (\bar x \bar y)^{-1}(\bar x\bar y\bar x) = \bar x$ and $\eta\theta(\bar y) = (\bar x\bar y\bar x)^{-1}(\bar x \bar y)^2 = \bar y$. $\theta\eta(\bar b) = \theta(\bar x)\theta(\bar y) = \bar b$ and $\theta\eta(\bar a) = \theta(\bar x)\theta(\bar y)\theta(\bar x) = \bar a$, both computed above. Both composites fix the generators, so they are identity maps ([[grp.foundations.check-on-generators]]), and $\theta$ is an isomorphism with inverse $\eta$. That the presentations are then joined by moves follows from [[grp.free.tietze]]. $\blacksquare$
+
+
+  **The two proofs compared.** They make the same four computations: $a^2 = b^3$ from the braid relation, the braid relation from $a^2 = b^3$, and the two recoveries of the generators. Proof A files them as moves, and its table is what the proof of Tietze's theorem produces from the isomorphism of Proof B, tidied. Proof B is shorter and needs no bookkeeping. Proof A is the one to imitate when the second presentation is not known in advance: one adds names for promising words and watches what the relations become. As with generator elimination, this is one idea in two packagings.
+source:
+  path: lessons/groups/free/10-tietze.md
+  first: 428
+  last: 443
+cited_uses:
+- atom: grp.foundations.check-on-generators
+  citation: '[[grp.free.von-dyck]], [[grp.foundations.check-on-generators]]; for the last sentence, [[grp.free.tietze]].
+    Techniques: [[tech.define-on-generators-and-check-relations]], [[tech.mutually-inverse-homs]].'
+- atom: grp.free.tietze
+  citation: '[[grp.free.von-dyck]], [[grp.foundations.check-on-generators]]; for the last sentence, [[grp.free.tietze]].
+    Techniques: [[tech.define-on-generators-and-check-relations]], [[tech.mutually-inverse-homs]].'
+- atom: grp.free.von-dyck
+  citation: '[[grp.free.von-dyck]], [[grp.foundations.check-on-generators]]; for the last sentence, [[grp.free.tietze]].
+    Techniques: [[tech.define-on-generators-and-check-relations]], [[tech.mutually-inverse-homs]].'
+- atom: tech.define-on-generators-and-check-relations
+  citation: '[[grp.free.von-dyck]], [[grp.foundations.check-on-generators]]; for the last sentence, [[grp.free.tietze]].
+    Techniques: [[tech.define-on-generators-and-check-relations]], [[tech.mutually-inverse-homs]].'
+- atom: tech.mutually-inverse-homs
+  citation: '[[grp.free.von-dyck]], [[grp.foundations.check-on-generators]]; for the last sentence, [[grp.free.tietze]].
+    Techniques: [[tech.define-on-generators-and-check-relations]], [[tech.mutually-inverse-homs]].'
+legacy_target: grp.free.trefoil-two-presentations
+references:
+- grp.foundations.check-on-generators
+- grp.free.tietze
+- grp.free.von-dyck
+- tech.define-on-generators-and-check-relations
+- tech.mutually-inverse-homs
+annotations:
+  uses_note:
+  - '[[grp.free.von-dyck]], [[grp.foundations.check-on-generators]]; for the last sentence, [[grp.free.tietze]].
+    Techniques: [[tech.define-on-generators-and-check-relations]], [[tech.mutually-inverse-homs]].'
+  packaging:
+  - Direct.

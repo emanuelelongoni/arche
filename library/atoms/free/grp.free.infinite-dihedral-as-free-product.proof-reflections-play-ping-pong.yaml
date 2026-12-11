@@ -1,0 +1,56 @@
+id: grp.free.infinite-dihedral-as-free-product.proof-reflections-play-ping-pong
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof B of statement 1: two reflections throw a point back and forth.**
+
+  *Idea.* Let $s$ act on the line as $x \mapsto -x$ and $t$ as $x \mapsto 1 - x$. The first sends everything to the right of $\tfrac12$ to the left of $0$; the second sends everything to the left of $0$ to the right of $\tfrac12$. A point between, such as $\tfrac13$, is thrown out by the first letter applied and can never come back while the letters alternate. So no non-empty alternating word acts as the identity.
+
+  *The induced homomorphism is onto.* $\rho_0^2 = \rho_1^2 = \tau_0$, so $s \mapsto \rho_0$ and $t \mapsto \rho_1$ define homomorphisms $C_2 \to D_\infty$; let $f \colon P \to D_\infty$ be induced by them. From the composition rules of [[grp.free.infinite-dihedral-presentation]], $\rho_1 \rho_0 = \tau_1$, so the image of $f$ contains $\tau_n = \tau_1^n$ and $\rho_n = \tau_n \rho_0$ for all $n \in \mathbb{Z}$. So $f$ is onto.
+
+  *An action on $\mathbb{Q}$.* The maps $\alpha(x) = -x$ and $\beta(x) = 1 - x$ are permutations of $\mathbb{Q}$ with $\alpha^2 = \beta^2 = \mathrm{id}$. So $s \mapsto \alpha$, $t \mapsto \beta$ induce a homomorphism $F \colon P \to \mathrm{Sym}(\mathbb{Q})$. Every $F(w)$ is a composite of copies of $\alpha$ and $\beta$, hence a map $x \mapsto mx + c$ with $m \in \lbrace 1, -1 \rbrace$ and $c \in \mathbb{Z}$ (such maps are closed under composition). It maps $\mathbb{Z}$ to $\mathbb{Z}$, and its restriction to $\mathbb{Z}$ is $f(w)$: restriction is compatible with composition, and the restrictions of $\alpha$ and $\beta$ are $\rho_0$ and $\rho_1$. A map $x \mapsto mx + c$ that is the identity on $\mathbb{Z}$ has $c = 0$ (look at $x = 0$) and $m = 1$ (look at $x = 1$). So if $f(w)$ is the identity of $\mathbb{Z}$, then $F(w)$ is the identity of $\mathbb{Q}$.
+
+  *The game.* Let $A = \lbrace x \in \mathbb{Q} : x < 0 \rbrace$ and $B = \lbrace x \in \mathbb{Q} : x > \tfrac12 \rbrace$, and $p = \tfrac13$, which lies in neither. Then:
+
+  - $\alpha(B) \subseteq A$, since $x > \tfrac12$ gives $-x < -\tfrac12 < 0$; and $\alpha(p) = -\tfrac13 \in A$;
+  - $\beta(A) \subseteq B$, since $x < 0$ gives $1 - x > 1 > \tfrac12$; and $\beta(p) = \tfrac23 \in B$.
+
+  Let $w = [a_1, \dots, a_k]$ be a non-empty reduced sequence, an alternating word, and put $p_m = F([a_m, \dots, a_k])(p)$ for $1 \le m \le k$. We claim $p_m \in A$ if $a_m = s$ and $p_m \in B$ if $a_m = t$, by downward induction on $m$. For $m = k$ this is $\alpha(p) \in A$ and $\beta(p) \in B$. For $m < k$: $p_m$ is $\alpha(p_{m+1})$ or $\beta(p_{m+1})$. If $a_m = s$ then $a_{m+1} = t$, so $p_{m+1} \in B$ and $p_m = \alpha(p_{m+1}) \in A$. If $a_m = t$ then $a_{m+1} = s$, so $p_{m+1} \in A$ and $p_m = \beta(p_{m+1}) \in B$. Hence $F(w)(p) = p_1 \in A \cup B$, and $p \notin A \cup B$; so $F(w) \ne \mathrm{id}$, and therefore $f(w) \ne \mathrm{id}$.
+
+  So the kernel of $f$ is trivial, $f$ is injective ([[grp.homs.injective-iff-trivial-kernel]]), and with the first paragraph $f$ is an isomorphism. $\blacksquare$
+source:
+  path: lessons/groups/free/11-free-products.md
+  first: 423
+  last: 445
+cited_uses:
+- atom: grp.free.free-product-normal-form
+  citation: '[[grp.free.free-product-normal-form]] (statements 3 and 4: the induced homomorphisms, and
+    the reduced sequences as the elements), [[grp.free.infinite-dihedral-presentation]] (only the group
+    $D_\infty$ and its composition rules, not the presentation), [[grp.homs.injective-iff-trivial-kernel]].'
+- atom: grp.free.infinite-dihedral-presentation
+  citation: '[[grp.free.free-product-normal-form]] (statements 3 and 4: the induced homomorphisms, and
+    the reduced sequences as the elements), [[grp.free.infinite-dihedral-presentation]] (only the group
+    $D_\infty$ and its composition rules, not the presentation), [[grp.homs.injective-iff-trivial-kernel]].'
+- atom: grp.homs.injective-iff-trivial-kernel
+  citation: '[[grp.free.free-product-normal-form]] (statements 3 and 4: the induced homomorphisms, and
+    the reduced sequences as the elements), [[grp.free.infinite-dihedral-presentation]] (only the group
+    $D_\infty$ and its composition rules, not the presentation), [[grp.homs.injective-iff-trivial-kernel]].'
+legacy_target: grp.free.infinite-dihedral-as-free-product
+references:
+- grp.free.free-product-normal-form
+- grp.free.infinite-dihedral-presentation
+- grp.homs.injective-iff-trivial-kernel
+- tech.play-ping-pong
+annotations:
+  uses_note:
+  - '[[grp.free.free-product-normal-form]] (statements 3 and 4: the induced homomorphisms, and the reduced
+    sequences as the elements), [[grp.free.infinite-dihedral-presentation]] (only the group $D_\infty$
+    and its composition rules, not the presentation), [[grp.homs.injective-iff-trivial-kernel]].'
+  packaging:
+  - Direct, with a downward induction along the word ([[tech.play-ping-pong]]).
+relations:
+- relation: specialises
+  target: grp.free.ping-pong-for-free-products
+  reason: That proof is statement 2 of the lemma (the form with a point outside both sets) for the two
+    reflections of the line, with A the negative numbers, B the numbers above 1/2 and the point 1/3.

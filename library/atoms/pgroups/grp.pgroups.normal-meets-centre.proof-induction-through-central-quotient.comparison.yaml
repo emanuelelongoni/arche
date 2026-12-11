@@ -1,0 +1,26 @@
+id: grp.pgroups.normal-meets-centre.proof-induction-through-central-quotient.comparison
+kind: comparison
+cluster: pgroups
+status: draft
+body: '**Comparing the two proofs.** Proof A counts: it uses that a normal subgroup is a union of classes
+  and that all non-central classes have size divisible by one prime. Proof B never looks at a conjugacy
+  class inside $N$. It uses only that every non-trivial $p$-group, including each quotient met on the
+  way, has a central element of prime order; so it shows that the theorem for all $N$ follows from its
+  special case $N = G$, which is [[grp.pgroups.centre-nontrivial]]. That is also why Proof B generalises
+  where Proof A does not. In a finite nilpotent group every non-trivial quotient has non-trivial centre
+  ([[grp.nilpotent.finite-characterisation]]), and Proof B goes through word for word once $z$ is chosen
+  central of some prime order: so every non-trivial normal subgroup of a finite nilpotent group meets
+  the centre. Proof A does not extend as it stands, because the class sizes of a nilpotent group need
+  not share a prime: in $D_4 \times H_3$ there are classes of sizes $2$, $3$ and $6$. Proof A gives the
+  stronger-looking congruence $|N \cap Z(G)| \equiv |N| \pmod p$ directly; Proof B gets the same divisibility
+  only at the end, from Lagrange''s theorem.'
+source:
+  path: lessons/groups/pgroups/03-normal-meets-centre.md
+  first: 194
+  last: 220
+source_proof_group:
+- grp.pgroups.normal-meets-centre.proof-union-of-classes
+- grp.pgroups.normal-meets-centre.proof-induction-through-central-quotient
+references:
+- grp.nilpotent.finite-characterisation
+- grp.pgroups.centre-nontrivial

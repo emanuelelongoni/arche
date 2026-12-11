@@ -1,0 +1,45 @@
+id: grp.products.affine-group-classes.proof-centraliser-is-a-point-stabiliser
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof B of part 3: count each class through a centraliser.**
+
+  *Idea.* For a finite group, the size of a class is the index of a centraliser. An element with a single fixed point can commute only with elements fixing that point, and the stabiliser of a point is abelian; so the centraliser is the stabiliser, of order $q - 1$, and the class has $q$ elements.
+
+  Let $F = \mathbb{F}_q$ and $G = \operatorname{Aff}(F)$, of order $q(q-1)$. This proof takes part 1 from Proof A, and the fact that conjugate elements have the same multiplier.
+
+  *The stabiliser of a point.* $G$ acts on $F$, and the translations carry any point to any other, so the action is transitive and every stabiliser $G_x$ has order $q(q-1)/q = q - 1$ ([[grp.actions.orbit-stabiliser-finite-count]]). The stabiliser of $0$ is $M \cong F^\times$, which is abelian; the stabiliser of $x$ is the conjugate $t_x M t_x^{-1}$ ([[grp.actions.stabilisers-conjugate]]), so it is abelian too.
+
+  *Multiplier $a \ne 1$.* Let $f$ have multiplier $a \ne 1$ and fixed point $x_0$. If $g \in G$ commutes with $f$, then $f(g(x_0)) = g(f(x_0)) = g(x_0)$, so $g(x_0)$ is a fixed point of $f$; by part 1 it is $x_0$. So the centraliser $C_G(f)$ lies in $G_{x_0}$. Conversely $G_{x_0}$ is abelian and contains $f$, so it lies in $C_G(f)$. Hence $C_G(f) = G_{x_0}$ has order $q - 1$, and the class of $f$ has $|G| / |C_G(f)| = q$ elements ([[grp.actions.class-equation]]). The class lies in the set of maps with multiplier $a$, which has $q$ elements; so it is that set.
+
+  *Translations.* Let $b \ne 0$. By $(\dagger)$, $f_{c,d}$ commutes with $t_b$ exactly when $t_{cb} = t_b$, that is, $c = 1$. So $C_G(t_b) = T$, of order $q$, and the class of $t_b$ has $q - 1$ elements. It lies in the set of translations other than the identity, because $T$ is normal; that set has $q - 1$ elements; so the class is that set. $\blacksquare$
+source:
+  path: lessons/groups/products/10-semidirect-families.md
+  first: 430
+  last: 447
+cited_uses:
+- atom: grp.actions.class-equation
+  citation: '[[grp.actions.orbit-stabiliser]], [[grp.actions.stabilisers-conjugate]], [[grp.actions.class-equation]],
+    [[grp.products.affine-group]], and part 1.'
+- atom: grp.actions.orbit-stabiliser-finite-count
+  citation: '[[grp.actions.orbit-stabiliser-finite-count]], [[grp.actions.stabilisers-conjugate]], [[grp.actions.class-equation]],
+    [[grp.products.affine-group]], and part 1.'
+- atom: grp.actions.stabilisers-conjugate
+  citation: '[[grp.actions.orbit-stabiliser]], [[grp.actions.stabilisers-conjugate]], [[grp.actions.class-equation]],
+    [[grp.products.affine-group]], and part 1.'
+- atom: grp.products.affine-group
+  citation: '[[grp.actions.orbit-stabiliser]], [[grp.actions.stabilisers-conjugate]], [[grp.actions.class-equation]],
+    [[grp.products.affine-group]], and part 1.'
+legacy_target: grp.products.affine-group-classes
+references:
+- grp.actions.class-equation
+- grp.actions.orbit-stabiliser-finite-count
+- grp.actions.stabilisers-conjugate
+- grp.products.affine-group
+annotations:
+  uses_note:
+  - '[[grp.actions.orbit-stabiliser-finite-count]], [[grp.actions.stabilisers-conjugate]], [[grp.actions.class-equation]],
+    [[grp.products.affine-group]], and part 1.'
+  packaging:
+  - 'Direct: each class is trapped inside a set of the same size.'

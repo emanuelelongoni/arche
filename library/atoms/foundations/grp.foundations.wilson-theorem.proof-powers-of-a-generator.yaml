@@ -1,0 +1,39 @@
+id: grp.foundations.wilson-theorem.proof-powers-of-a-generator
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof B of Wilson's theorem: write every unit as a power of one generator.**
+
+  *Idea.* If $g$ generates the group of units, the product of all the units is $g$ raised to $0 + 1 + \dots + (p - 2)$, and that exponent is an odd multiple of $(p - 1)/2$.
+
+  For $p = 2$ see Proof A. Let $p$ be odd. By part 1 of [[grp.foundations.primitive-root-mod-p]] there is an integer $g$ whose class generates $(\mathbb{Z}/p)^\times$, a group of order $p - 1$; its elements are the classes of $g^0, g^1, \dots, g^{p-2}$, each once. So, modulo $p$,
+
+  $$(p - 1)! \equiv g^{0 + 1 + \dots + (p - 2)} = g^{(p-1)(p-2)/2} = \bigl( g^{(p-1)/2} \bigr)^{p - 2} .$$
+
+  Put $h = g^{(p-1)/2}$. Then $h^2 = g^{p-1} \equiv 1$, and $h \not\equiv 1$ because the order of $g$ is $p - 1 > (p-1)/2$. So $h$ has order $2$. The class of $-1$ also has order $2$, since $p > 2$. A cyclic group of even order has exactly $\varphi(2) = 1$ element of order $2$ (part 3 of [[grp.foundations.elements-of-order-d-in-cyclic]]), so $h \equiv -1$. Since $p - 2$ is odd, $(p-1)! \equiv (-1)^{p-2} = -1 \pmod p$. $\blacksquare$
+source:
+  path: lessons/groups/foundations/15-mixed-sheet.md
+  first: 214
+  last: 230
+cited_uses:
+- atom: grp.foundations.elements-of-order-d-in-cyclic
+  citation: '[[grp.foundations.primitive-root-mod-p]]; [[grp.foundations.elements-of-order-d-in-cyclic]];
+    [[grp.foundations.laws-of-exponents]].'
+- atom: grp.foundations.laws-of-exponents
+  citation: '[[grp.foundations.primitive-root-mod-p]]; [[grp.foundations.elements-of-order-d-in-cyclic]];
+    [[grp.foundations.laws-of-exponents]].'
+- atom: grp.foundations.primitive-root-mod-p
+  citation: '[[grp.foundations.primitive-root-mod-p]]; [[grp.foundations.elements-of-order-d-in-cyclic]];
+    [[grp.foundations.laws-of-exponents]].'
+legacy_target: grp.foundations.wilson-theorem
+references:
+- grp.foundations.elements-of-order-d-in-cyclic
+- grp.foundations.laws-of-exponents
+- grp.foundations.primitive-root-mod-p
+- tech.exponent-map
+annotations:
+  uses_note:
+  - '[[grp.foundations.primitive-root-mod-p]]; [[grp.foundations.elements-of-order-d-in-cyclic]]; [[grp.foundations.laws-of-exponents]].'
+  packaging:
+  - Direct. The technique is [[tech.exponent-map]].

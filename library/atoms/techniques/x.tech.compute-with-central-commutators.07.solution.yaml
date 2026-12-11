@@ -1,0 +1,31 @@
+id: x.tech.compute-with-central-commutators.07.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* A group of order $p^3$ is a cue for the move, and the move works; but the statement is about cosets of the centre, and the quotient $G/Z(G)$ answers it in one line. Here the near idea is the shorter one.
+
+  If $G$ is abelian there is nothing to prove. Otherwise $\lvert Z(G) \rvert = p$: the centre is not trivial ([[grp.pgroups.centre-nontrivial]]), not all of $G$, and not of index $p$, since a cyclic quotient $G/Z(G)$ would make $G$ abelian ([[grp.cosets.quotient-by-centre-cyclic]]). So $G/Z(G)$ is a non-cyclic group of order $p^2$, that is $C_p \times C_p$ ([[grp.pgroups.order-p-squared-classification]]), of exponent $p$. So $(xZ(G))^p = Z(G)$, which says $x^p \in Z(G)$.
+
+  With the move: $G' = Z(G)$ has order $p$ ([[grp.pgroups.non-abelian-order-p-cubed-shape]]), so $[x^p, y] = [x, y]^p = e$ for every $y$. This needs $G' \le Z(G)$ and $\lvert G' \rvert = p$; the quotient argument needs only the shape of $G/Z(G)$.
+source:
+  path: lessons/techniques/compute-with-central-commutators.md
+  first: 405
+  last: 422
+solves: x.tech.compute-with-central-commutators.07
+techniques:
+- atom: tech.work-in-a-quotient
+  citation: '[[tech.work-in-a-quotient]].'
+references:
+- grp.cosets.quotient-by-centre-cyclic
+- grp.pgroups.centre-nontrivial
+- grp.pgroups.non-abelian-order-p-cubed-shape
+- grp.pgroups.order-p-squared-classification
+- tech.compute-with-central-commutators.eg-power-map-into-the-centre
+- tech.work-in-a-quotient
+annotations:
+  technique_note:
+  - '[[tech.work-in-a-quotient]].'
+  related_uses:
+  - '[[grp.cosets.quotient-by-centre-cyclic]]; [[tech.compute-with-central-commutators.eg-power-map-into-the-centre]],
+    which starts from this fact; Exercise 10.'

@@ -1,0 +1,19 @@
+id: grp.sylow.false-every-allowed-count-occurs.witness
+kind: witness
+cluster: sylow
+status: draft
+body: |-
+  Order $30 = 2 \cdot 3 \cdot 5$ and $p = 5$. The divisors of $6$ that are $1$ modulo $5$ are $1$ and $6$. But no group of order $30$ has $n_5 = 6$.
+
+  *Proof that $n_5 \ne 6$.* Let $|G| = 30$ and suppose $n_5 = 6$. The Sylow $5$-subgroups have order $5$, and two different subgroups of prime order meet only in $e$. So the six of them contain $6 \cdot 4 = 24$ elements of order $5$. The number $n_3$ divides $10$ and is $1$ modulo $3$, so it is $1$ or $10$. If $n_3 = 10$ there are $10 \cdot 2 = 20$ elements of order $3$, and $24 + 20 > 30$. So $n_3 = 1$: there is a normal subgroup $Q$ of order $3$. Let $P$ be a Sylow $5$-subgroup. Since $Q$ is normal, $QP$ is a subgroup, of order $15$ because $Q \cap P = \lbrace e \rbrace$. Inside the group $QP$ the number of Sylow $5$-subgroups divides $3$ and is $1$ modulo $5$, so it is $1$, and $P$ is normal in $QP$. Hence $QP \le N_G(P)$, so $|N_G(P)| \ge 15$ and $n_5 = [G : N_G(P)] \le 2$, against $n_5 = 6$. $\blacksquare$
+
+  The same argument with the two primes exchanged shows that $n_3 = 10$, which the counting theorem also allows, does not occur either. The four groups of order $30$ ([[grp.classification.order-30]]) have $(n_2, n_3, n_5) = (1, 1, 1)$, $(3, 1, 1)$, $(5, 1, 1)$ and $(15, 1, 1)$.
+
+  *Where the argument fails.* The counting theorem gives necessary conditions on $n_p$ one prime at a time. The Sylow subgroups for different primes live in one group and have to fit into it together: here the elements of order $5$ leave too little room, and a normal Sylow $3$-subgroup then enlarges the normaliser of $P$.
+source:
+  path: lessons/groups/sylow/03-conjugacy-and-counting.md
+  first: 539
+  last: 551
+refutes: grp.sylow.false-every-allowed-count-occurs
+references:
+- grp.classification.order-30

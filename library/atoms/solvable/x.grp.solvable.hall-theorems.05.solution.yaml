@@ -1,0 +1,30 @@
+id: x.grp.solvable.hall-theorems.05.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  **Missing step.** $[G : H_p \cap H_q] \le n_pn_q$.
+
+  *Proof of the step.* Write $D = H_p \cap H_q$ and send the coset $xD$ to the pair $(xH_p, xH_q)$. This is well defined: if $xD = yD$ then $x^{-1}y \in D$, so $x^{-1}y \in H_p$ and $x^{-1}y \in H_q$, and $xH_p = yH_p$, $xH_q = yH_q$. It is injective: if $xH_p = yH_p$ and $xH_q = yH_q$, then $x^{-1}y$ lies in $H_p$ and in $H_q$, so in $D$, and $xD = yD$. So the number of cosets of $D$ is at most the number of pairs, $[G:H_p][G:H_q] = n_pn_q$.
+
+  With step 3 this gives equality. The step uses nothing about $p$-complements; it is the bound of [[grp.cosets.poincare]], and steps 2–4 together are the theorem on coprime indices ([[grp.cosets.coprime-indices]]).
+source:
+  path: lessons/groups/solvable/08-hall-theorems.md
+  first: 577
+  last: 600
+solves: x.grp.solvable.hall-theorems.05
+techniques:
+- atom: tech.bound-the-index-of-an-intersection
+  citation: '[[tech.bound-the-index-of-an-intersection]].'
+references:
+- grp.cosets.coprime-indices
+- grp.cosets.poincare
+- grp.solvable.hall-converse.proof-minimal-counterexample-from-burnside
+- grp.solvable.hall-subgroups-from-p-complements.proof-coprime-indices-multiply
+- tech.bound-the-index-of-an-intersection
+annotations:
+  technique_note:
+  - '[[tech.bound-the-index-of-an-intersection]].'
+  related_uses:
+  - '[[grp.solvable.hall-subgroups-from-p-complements.proof-coprime-indices-multiply]]; [[grp.solvable.hall-converse.proof-minimal-counterexample-from-burnside]],
+    Step 3; [[grp.cosets.poincare]].'

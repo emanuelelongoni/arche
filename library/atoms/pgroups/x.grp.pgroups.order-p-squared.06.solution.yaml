@@ -1,0 +1,31 @@
+id: x.grp.pgroups.order-p-squared.06.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** (a) Writing $C_9$ as the integers modulo $9$: $\lbrace 0 \rbrace$, $\lbrace 0, 3, 6 \rbrace$ and $C_9$. Writing $C_3 \times C_3$ as pairs modulo $3$: $\lbrace (0,0) \rbrace$, the four subgroups $\langle (1,0) \rangle$, $\langle (0,1) \rangle$, $\langle (1,1) \rangle$, $\langle (1,2) \rangle$ of order $3$, and the whole group; six in all. (b) $C_{25}$ has $3$ and $C_5 \times C_5$ has $8$.
+
+  A subgroup has order $1$, $p$ or $p^2$ by Lagrange's theorem, and there is exactly one subgroup of order $1$ and one of order $p^2$. A subgroup of order $p$ is $\lbrace e \rbrace$ together with $p - 1$ elements of order $p$, and two different ones share only $e$, so the number of subgroups of order $p$ is the number of elements of order $p$ divided by $p - 1$.
+
+  In $C_9$ the elements of order $3$ are $3$ and $6$, which gives one subgroup of order $3$. In $C_3 \times C_3$ all eight non-zero pairs have order $3$, giving $8/2 = 4$ subgroups; each is $\lbrace (0,0), u, 2u \rbrace$ for a non-zero $u$, and the four listed are different because no listed generator is a multiple of another. In $C_{25}$ there are $4$ elements of order $5$ and so $4/4 = 1$ subgroup of order $5$, giving $3$ subgroups. In $C_5 \times C_5$ there are $24$ elements of order $5$ and so $24/4 = 6$ subgroups of order $5$, giving $1 + 6 + 1 = 8$.
+source:
+  path: lessons/groups/pgroups/02-order-p-squared.md
+  first: 469
+  last: 486
+solves: x.grp.pgroups.order-p-squared.06
+techniques:
+- atom: tech.count-elements-by-order
+  citation: '[[tech.count-elements-by-order]].'
+references:
+- grp.foundations.subgroups-of-cyclic
+- grp.pgroups.counting-subgroups
+- grp.pgroups.elementary-abelian-subgroup-count
+- tech.count-elements-by-order
+annotations:
+  technique_note:
+  - '[[tech.count-elements-by-order]].'
+  related_uses:
+  - '[[grp.pgroups.elementary-abelian-subgroup-count]] counts the subgroups of every order in $C_p^n$;
+    [[grp.foundations.subgroups-of-cyclic]] gives one subgroup of each order dividing $n$ in $C_n$; [[grp.pgroups.counting-subgroups]]
+    shows that the number of subgroups of order $p$ in a $p$-group is always $1$ modulo $p$, as $1$ and
+    $p + 1$ are.'

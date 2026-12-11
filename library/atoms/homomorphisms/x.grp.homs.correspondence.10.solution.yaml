@@ -1,0 +1,38 @@
+id: x.grp.homs.correspondence.10.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) False.
+
+  (a) First, $N_G(H)$ contains $H$, hence $N$ ([[grp.cosets.normaliser]]), so $N_G(H)/N$ makes sense. For $g \in G$, the subgroup $gHg^{-1}$ contains $gNg^{-1} = N$, and $(gN)(hN)(gN)^{-1} = (ghg^{-1})N$, so
+
+  $$(gN)(H/N)(gN)^{-1} = (gHg^{-1})/N .$$
+
+  Hence $gN$ normalises $H/N$ if and only if $(gHg^{-1})/N = H/N$, if and only if $gHg^{-1} = H$, by part 1 of [[grp.homs.correspondence]] (both subgroups contain $N$), if and only if $g \in N_G(H)$. Finally $g \in N_G(H)$ if and only if $gN \in N_G(H)/N$, by the same part, because $N_G(H)$ contains $N$.
+
+  (b) $G = S_3$, $N = A_3$. The quotient has order $2$, so it is abelian and its centre is all of it. But $Z(S_3)$ is trivial, so $Z(G)N/N = N/N$ is trivial.
+
+  (c) The same group, with $x = (1\,2\,3)$. The centraliser of $xN$ in the abelian group $G/N$ is all of $G/N$, of order $2$. But $C_G(x) = \langle (1\,2\,3) \rangle = N$: it contains the powers of $x$, and no transposition $t$ commutes with $x$, since $t x t^{-1}$ is the $3$-cycle $(t(1)\,t(2)\,t(3))$, which is $(1\,3\,2) \ne x$ for each of the three transpositions. So $C_G(x)N/N$ is trivial. In $D_4$ with $N = \langle r^2 \rangle$ and $x = r$ the same happens: $C_G(r)N/N = \langle r \rangle/N$ has order $2$, while $G/N$ is abelian of order $4$.
+
+  What is true in (b) and (c) is one inclusion: if $g$ commutes with $x$ then $gN$ commutes with $xN$, so $C_G(x)N/N \subseteq C_{G/N}(xN)$ and $Z(G)N/N \subseteq Z(G/N)$. Elements that commute only up to an element of $N$ are new in the quotient. Normalisers behave better because a subgroup containing $N$ is determined by its image, while a single element is not.
+source:
+  path: lessons/groups/homomorphisms/07-correspondence.md
+  first: 715
+  last: 744
+solves: x.grp.homs.correspondence.10
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]] for (b) and (c).'
+references:
+- grp.cosets.false-central-quotient-has-trivial-centre
+- grp.cosets.false-centre-of-quotient
+- grp.cosets.normaliser
+- grp.homs.correspondence
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]] for (b) and (c).'
+  related_uses:
+  - 'Statement (b) is [[grp.cosets.false-centre-of-quotient]]. The inclusion $Z(G)N/N \subseteq Z(G/N)$
+    can be strict even for $N = Z(G)$: the quotient $G/Z(G)$ can have non-trivial centre ([[grp.cosets.false-central-quotient-has-trivial-centre]]).'

@@ -1,0 +1,16 @@
+id: grp.cosets.false-cancellation-without-containment.witness
+kind: witness
+cluster: cosets
+status: draft
+body: |-
+  In $V_4$ as above, take $H = \langle a \rangle$, $L = \langle b \rangle$, $K = \langle c \rangle$. Then $H \cap K = \lbrace e \rbrace = L \cap K$ and $HK = V_4 = LK$, but $H \ne L$.
+
+  *Where the argument fails.* Proof A applies Dedekind's law to $H \le L$, which is false here.
+
+  *The other two hypotheses are needed as well,* even with $H \le L$. Let $C_2 = \lbrace e, a \rbrace$. With $H = \lbrace e \rbrace$ and $K = L = C_2$: $HK = C_2 = LK$, but $H \cap K = \lbrace e \rbrace \ne C_2 = L \cap K$. With $H = K = \lbrace e \rbrace$ and $L = C_2$: $H \cap K = \lbrace e \rbrace = L \cap K$, but $HK = \lbrace e \rbrace \ne C_2 = LK$.
+source:
+  path: lessons/groups/cosets/06-dedekind-law.md
+  first: 313
+  last: 323
+refutes: grp.cosets.false-cancellation-without-containment
+references: []

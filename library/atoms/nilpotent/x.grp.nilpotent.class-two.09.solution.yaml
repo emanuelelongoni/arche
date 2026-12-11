@@ -1,0 +1,30 @@
+id: x.grp.nilpotent.class-two.09.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  **Answer.** $[x, y]^w\, [w, y]$, which is rule (C4).
+
+  The equality $[x, y]^w [w, y] = [x, y][w, y]$ needs $[x, y]^w = [x, y]$, that is, that $w$ commutes with $[x, y]$. For an arbitrary $w$ this holds because $[x, y]$ lies in $G' \le Z(G)$; in $D_8$, where the hypothesis fails, $[r, s]^s = r^2 \ne r^{-2} = [r, s]$ ([[grp.nilpotent.eg-d8-not-bilinear]]). The last sentence uses $[w, y] = e$ for central $w$. This is the computation that makes the commutator pairing well defined on $G/Z(G)$.
+source:
+  path: lessons/groups/nilpotent/07-class-two.md
+  first: 639
+  last: 656
+solves: x.grp.nilpotent.class-two.09
+techniques:
+- atom: tech.check-well-definedness
+  citation: '[[tech.expand-a-commutator-of-products]], [[tech.check-well-definedness]].'
+- atom: tech.expand-a-commutator-of-products
+  citation: '[[tech.expand-a-commutator-of-products]], [[tech.check-well-definedness]].'
+references:
+- grp.nilpotent.class-two-commutator-pairing.proof-read-off-the-identities
+- grp.nilpotent.eg-d8-not-bilinear
+- grp.nilpotent.lower-factors-from-generators
+- tech.check-well-definedness
+- tech.expand-a-commutator-of-products
+annotations:
+  technique_note:
+  - '[[tech.expand-a-commutator-of-products]], [[tech.check-well-definedness]].'
+  related_uses:
+  - '[[grp.nilpotent.class-two-commutator-pairing.proof-read-off-the-identities]], part 1; the same check
+    for $\beta_i$ on the factors of the lower central series in [[grp.nilpotent.lower-factors-from-generators]].'

@@ -1,0 +1,35 @@
+id: x.grp.linear.order-of-gl.09.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **Answer.** (a) $7$. (b) $130$. (c) $67$.
+
+  Write $C_p^n$ additively as $\mathbb{F}_p^n$. A subgroup $H$ is closed under addition, hence under adding an element to itself $m$ times, which is multiplication by the scalar $m \bmod p$; so $H$ is a subspace. Conversely a subspace is a subgroup. A subspace of dimension $k$ has $p^k$ elements. So the subgroups of order $p^k$ are the $k$-dimensional subspaces, counted by [[grp.linear.counting-subspaces]].
+
+  (a) $\binom{3}{2}_2 = \frac{(8 - 1)(4 - 1)}{(2 - 1)(4 - 1)} = 7$.
+
+  (b) $\binom{4}{2}_3 = \frac{(81 - 1)(27 - 1)}{(3 - 1)(9 - 1)} = \frac{80 \cdot 26}{16} = 130$; equally $(q^2 + 1)(q^2 + q + 1) = 10 \cdot 13$ from Exercise 7.
+
+  (c) $\binom{4}{0}_2 + \binom{4}{1}_2 + \binom{4}{2}_2 + \binom{4}{3}_2 + \binom{4}{4}_2 = 1 + 15 + 35 + 15 + 1 = 67$.
+source:
+  path: lessons/groups/linear/02-order-of-gl.md
+  first: 637
+  last: 660
+solves: x.grp.linear.order-of-gl.09
+techniques:
+- atom: tech.do-linear-algebra-over-fp
+  citation: '[[tech.do-linear-algebra-over-fp]].'
+references:
+- grp.linear.aut-of-elementary-abelian
+- grp.linear.counting-subspaces
+- grp.pgroups.burnside-basis
+- grp.pgroups.elementary-abelian-subgroup-count
+- tech.do-linear-algebra-over-fp
+annotations:
+  technique_note:
+  - '[[tech.do-linear-algebra-over-fp]].'
+  related_uses:
+  - The same identification gives the automorphisms in [[grp.linear.aut-of-elementary-abelian]] and the
+    subgroup count [[grp.pgroups.elementary-abelian-subgroup-count]]; the Burnside basis theorem [[grp.pgroups.burnside-basis]]
+    uses it on the quotient of a $p$-group by its Frattini subgroup.

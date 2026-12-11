@@ -1,0 +1,44 @@
+id: x.grp.linear.borel-and-bruhat.16.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **(a)** *If $g = LU$.* Both factors are invertible. Split off the first $k$ rows and columns: $L = \begin{pmatrix} L_1 & 0 \\ \ast & \ast \end{pmatrix}$ and $U = \begin{pmatrix} U_1 & \ast \\ 0 & \ast \end{pmatrix}$, so the leading $k \times k$ block of $LU$ is $L_1U_1$, a product of two triangular matrices with non-zero diagonal entries. Its determinant is not zero.
+
+  *If the minors are non-zero.* Induction on $n$; for $n = 1$, $g = (1)(g)$. Let $n \ge 2$ and write
+
+  $$g = \begin{pmatrix} A & x \\ y & d \end{pmatrix},$$
+
+  with $A$ of size $n - 1$, $x$ a column, $y$ a row and $d$ a scalar. The leading principal minors of $A$ are the first $n - 1$ of $g$, so $A$ is invertible and, by induction, $A = L'U'$ with $L'$ lower and $U'$ upper triangular, both invertible. Then
+
+  $$\begin{pmatrix} L' & 0 \\ yU'^{-1} & 1 \end{pmatrix} \begin{pmatrix} U' & L'^{-1}x \\ 0 & d - yA^{-1}x \end{pmatrix} = \begin{pmatrix} L'U' & x \\ y & yU'^{-1}L'^{-1}x + d - yA^{-1}x \end{pmatrix} = g,$$
+
+  because $U'^{-1}L'^{-1} = A^{-1}$. The first factor is lower triangular and the second upper triangular.
+
+  **(b)** If $L_1U_1 = L_2U_2$ with $L_1, L_2 \in U^-$ and $U_1, U_2 \in B$, then $L_2^{-1}L_1 = U_2U_1^{-1}$ is lower unitriangular and upper triangular, hence $I$.
+
+  **(c)** The set in question is $B^-B$, where $B^-$ is the lower triangular group. $|B^-| = |B|$, and $B^- \cap B = T$. By the product formula ([[grp.cosets.product-formula]]),
+
+  $$|B^-B| = \frac{|B^-|\,|B|}{|B^- \cap B|} = \frac{|B|^2}{|T|} = (q-1)^n q^{2N_0} = q^{N_0}\,|B|.$$
+
+  This is the size of the big cell ([[grp.linear.bruhat-cell-size]] with $\ell(w_0) = N_0$). The two sets are translates of each other: $B^- = P_{w_0}BP_{w_0}$, so $B^-B = P_{w_0}\,(BP_{w_0}B)$, as in [[grp.linear.false-lu-decomposition]]. Reversing the order of the rows turns leading principal minors into lower left corner minors, up to sign, which matches [[grp.linear.eg-the-big-cell]].
+source:
+  path: lessons/groups/linear/08-borel-and-bruhat.md
+  first: 1216
+  last: 1253
+solves: x.grp.linear.borel-and-bruhat.16
+techniques: []
+references:
+- grp.cosets.product-formula
+- grp.linear.bruhat-cell-size
+- grp.linear.bruhat-normal-form
+- grp.linear.eg-the-big-cell
+- grp.linear.false-lu-decomposition
+annotations:
+  technique_note:
+  - None from the registry. Part (a) is an induction on $n$ with an explicit block factorisation; (b)
+    uses $U^- \cap B = \lbrace I \rbrace$, as in the uniqueness half of the normal form; (c) applies the
+    product formula.
+  related_uses:
+  - '[[grp.linear.bruhat-normal-form]] (the same uniqueness argument); [[grp.linear.false-lu-decomposition]];
+    the product formula in [[grp.cosets.product-formula]].'

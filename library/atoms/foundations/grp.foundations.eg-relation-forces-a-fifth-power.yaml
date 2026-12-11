@@ -1,0 +1,23 @@
+id: grp.foundations.eg-relation-forces-a-fifth-power
+kind: example
+cluster: foundations
+status: draft
+body: |-
+  **Example (relations force an order).** Let $a, b$ be elements of a group with $a^2 = e$ and $ab^2a = b^3$. Then $b^5 = e$.
+
+  Since $a^2 = e$, $a$ is its own inverse, so the relation says $ab^2a^{-1} = b^3$. Two facts about $x \mapsto axa$ are used. First, $(axa)(aya) = ax(aa)ya = axya$, so it respects products, and by induction $(axa)^k = ax^ka$ for every $k \ge 1$. Second, applying it twice gives $a(axa)a = (aa)x(aa) = x$.
+
+  *Cube the relation.* $b^9 = (b^3)^3 = (ab^2a)^3 = a(b^2)^3 a = ab^6a$.
+
+  *Undo the relation, then square.* Applying $x \mapsto axa$ to both sides of $ab^2a = b^3$ gives $b^2 = ab^3a$. Squaring, $b^4 = (ab^3a)^2 = ab^6a$.
+
+  So $b^9 = ab^6a = b^4$, and multiplying both sides by $b^{-4}$ gives $b^5 = e$ by [[grp.foundations.laws-of-exponents]].
+
+  This does not say $b$ has five distinct powers; $b = e$ satisfies both relations. The order of $b$ divides $5$ (in the sense of [[grp.foundations.order-of-element]]), and Exercise 12 finds a group in which it is exactly $5$.
+source:
+  path: lessons/groups/foundations/03-first-consequences.md
+  first: 470
+  last: 482
+references:
+- grp.foundations.laws-of-exponents
+- grp.foundations.order-of-element

@@ -1,0 +1,45 @@
+id: x.grp.permutations.sign.21.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  Let $U$ be the group of non-zero residues modulo $p$ under multiplication, cyclic of order $p - 1$ with generator $g$ ([[grp.foundations.cyclic-group]]). Since $p$ is odd, $p - 1$ is even.
+
+  *A homomorphism.* $\mu_a$ is a permutation of $U$, with inverse $\mu_{a^{-1}}$, and $\mu_a(\mu_b(r)) = abr = \mu_{ab}(r)$, so $a \mapsto \mu_a$ is a homomorphism from $U$ to the group of permutations of $U$. Composing with the sign of that group, a homomorphism by [[grp.permutations.sign-on-a-finite-set]], gives a homomorphism $\chi : U \to \lbrace 1, -1 \rbrace$, $\chi(a) = \operatorname{sgn}(\mu_a)$.
+
+  *Its value on $g$.* The cycle of $\mu_g$ through $r$ is $r, gr, g^2 r, \dots$, and $g^k r = r$ exactly when $g^k = 1$, that is, when $p - 1$ divides $k$. So every cycle of $\mu_g$ has length $p - 1$: $\mu_g$ is a single cycle through all of $U$, of even length $p - 1$. So $c(\mu_g) = 1$, and by part 4 of [[grp.permutations.sign-on-a-finite-set]] its sign is $(-1)^{(p-1)-1} = -1$, as for a cycle of even length in [[grp.permutations.sign-of-a-cycle]]. So $\chi(g) = -1$ and $\chi(g^k) = (-1)^k$.
+
+  *The squares.* Every $a \in U$ is $g^k$ for some $k$, determined modulo the even number $p - 1$, so the parity of $k$ is determined by $a$. If $k$ is even, $a = (g^{k/2})^2$ is a square and $\chi(a) = 1$. If $a = b^2$ with $b = g^j$, then $a = g^{2j}$, so $k \equiv 2j \pmod{p-1}$ is even and $\chi(a) = 1$. So $\chi(a) = 1$, that is $\mu_a$ is even, exactly when $k$ is even, exactly when $a$ is a square. $\blacksquare$
+source:
+  path: lessons/groups/permutations/05-sign.md
+  first: 1050
+  last: 1071
+solves: x.grp.permutations.sign.21
+techniques:
+- atom: tech.abelianise
+  citation: '[[tech.abelianise]], [[tech.pin-down-a-map-by-generator-images]]. The abelian quotient is
+    the image of the sign of $\operatorname{Sym}(U)$: the question about the permutations $\mu_a$ is pushed
+    into $\lbrace 1, -1 \rbrace$, where it becomes a question about a homomorphism out of a cyclic group.'
+- atom: tech.pin-down-a-map-by-generator-images
+  citation: '[[tech.abelianise]], [[tech.pin-down-a-map-by-generator-images]]. The abelian quotient is
+    the image of the sign of $\operatorname{Sym}(U)$: the question about the permutations $\mu_a$ is pushed
+    into $\lbrace 1, -1 \rbrace$, where it becomes a question about a homomorphism out of a cyclic group.'
+references:
+- grp.foundations.cyclic-group
+- grp.permutations.order-twice-odd
+- grp.permutations.sign-of-a-cycle
+- grp.permutations.sign-on-a-finite-set
+- tech.abelianise
+- tech.pin-down-a-map-by-generator-images
+annotations:
+  packaging:
+  - 'Direct: a homomorphism out of a cyclic group is fixed by its value on a generator.'
+  technique_note:
+  - '[[tech.abelianise]], [[tech.pin-down-a-map-by-generator-images]]. The abelian quotient is the image
+    of the sign of $\operatorname{Sym}(U)$: the question about the permutations $\mu_a$ is pushed into
+    $\lbrace 1, -1 \rbrace$, where it becomes a question about a homomorphism out of a cyclic group.'
+  related_uses:
+  - The same computation for left multiplication on any finite group is [[grp.permutations.order-twice-odd]];
+    Exercise 8(c) is the case $p = 7$, $a = 3$, restricted to the non-zero residues (the fixed point $0$
+    does not change the sign), where $3$ is not a square modulo $7$ (the squares are $1, 2, 4$); Exercise
+    17 fixes the sign of an induced permutation by its value on one generator in the same way.

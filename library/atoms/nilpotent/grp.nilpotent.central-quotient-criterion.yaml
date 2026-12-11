@@ -1,0 +1,22 @@
+id: grp.nilpotent.central-quotient-criterion
+kind: statement
+cluster: nilpotent
+status: draft
+body: |-
+  **Theorem (central quotients).** Let $N$ be a subgroup of $Z(G)$; it is normal, because conjugation fixes central elements.
+
+  1. If $G/N$ is nilpotent of class $c$, then $G$ is nilpotent of class at most $c + 1$.
+  2. Consequently $G$ is nilpotent if and only if $G/Z(G)$ is nilpotent. If $G$ is nilpotent of class $c \ge 1$, then $G/Z(G)$ has class exactly $c - 1$.
+
+  The condition $c \ge 1$ in part 2 only excludes the trivial group, for which $G/Z(G)$ is trivial too. Without the hypothesis $N \le Z(G)$ part 1 is false: see [[grp.nilpotent.false-extension-closed]].
+source:
+  path: lessons/groups/nilpotent/02-nilpotent-groups.md
+  first: 160
+  last: 167
+references:
+- grp.nilpotent.false-extension-closed
+relations:
+- relation: contrasts-with
+  target: grp.solvable.closure-properties
+  reason: Solvability passes from N and G/N to G for every normal N; nilpotency passes up only when N
+    is central (or lies in some Z_i), and S_3 with N = A_3 shows the difference.

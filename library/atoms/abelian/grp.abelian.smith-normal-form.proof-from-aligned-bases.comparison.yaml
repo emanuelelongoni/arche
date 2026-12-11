@@ -1,0 +1,18 @@
+id: grp.abelian.smith-normal-form.proof-from-aligned-bases.comparison
+kind: comparison
+cluster: abelian
+status: draft
+body: |-
+  **Comparing the proofs of the Smith normal form and of aligned bases.** The two theorems are one fact in two languages: Proof A of aligned bases derives it from the matrix form, and Proof B of the Smith normal form derives the matrix form from it. The ideas differ.
+
+  - *Proof A of the Smith normal form* minimises an entry over all matrices reachable by elementary operations. It is an algorithm: it computes $P$, $Q$ and $D$, and it is what one does by hand. It starts from a matrix, so it needs the subgroup to be given by finitely many generators; that is why Proof A of aligned bases has to know beforehand that $H$ is finitely generated.
+  - *Proof B of aligned bases* minimises the generator of an image $g(H)$ over all homomorphisms $g : F \to \mathbb{Z}$. It uses coordinates of a fixed basis only to see that some $g(H)$ is not $0$ and to divide $h_1$ by $d_1$ (Steps 1 and 3), and in the lemma on kernels, where Euclid's algorithm runs on the $n$ values of one homomorphism; and it needs nothing about $H$. So it proves more, and it is the route by which subgroups of $\mathbb{Z}^n$ are shown to be finitely generated without assuming it (the two proofs at the end of this section). It is not an algorithm as it stands, since it ranges over infinitely many homomorphisms; when $H = R(A)$, its $d_1$ is $\Delta_1(A)$, the gcd of the entries of $A$, as in Proof A.
+  - *Which generalises.* Proof A needs division with remainder, so as written it works only over rings with such a division; over a general principal ideal domain elementary operations need not suffice (a fact not proved here). Proof B adapts to a free module of finite rank over a principal ideal domain $R$, but not word for word; two changes are needed, and this lesson does not carry them out. First, "$d_1$ least" becomes "the ideal $g(H)$ not strictly contained in any other ideal of the form $g'(H)$", which exists because $R$ has no infinite strictly increasing chain of ideals; Steps 2 and 6 then compare ideals instead of sizes. Second, the lemma on kernels minimises $\lvert f(b_1) \rvert + \cdots + \lvert f(b_n) \rvert$, which uses division with remainder. In its place, two basis vectors $b_i, b_j$ with values $a, b$, not both $0$, are replaced by $s b_i + t b_j$ and $-(b/g) b_i + (a/g) b_j$, where $g = sa + tb$ generates the ideal $aR + bR$; the matrix $\begin{pmatrix} s & t \\ -b/g & a/g \end{pmatrix}$ has determinant $1$, so the new list is a basis, and the new values are $g$ and $0$. Doing this $n - 1$ times leaves one non-zero value.
+source:
+  path: lessons/groups/abelian/10-smith-normal-form.md
+  first: 328
+  last: 353
+source_proof_group:
+- grp.abelian.smith-normal-form.proof-smallest-entry-to-the-corner
+- grp.abelian.smith-normal-form.proof-from-aligned-bases
+references: []

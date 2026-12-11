@@ -1,0 +1,37 @@
+id: x.grp.foundations.cyclic-groups.16.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  (a) The exponential function $\exp : \mathbb{R} \to \mathbb{R}_{>0}$ is a bijection, with inverse the natural logarithm, and $\exp(a + b) = \exp(a) \exp(b)$. So it is an isomorphism.
+
+  (b) In $(\mathbb{Q}, +)$ every element is twice another: $x = 2 \cdot (x/2)$, that is $x = y + y$ with $y = x/2 \in \mathbb{Q}$. In $\mathbb{Q}_{>0}$ the corresponding statement would be that every element is the square of another, and $2$ is not: $y^2 = 2$ has no rational solution. Now suppose $f : \mathbb{Q} \to \mathbb{Q}_{>0}$ were an isomorphism. Let $x = f^{-1}(2)$ and $y = x/2$. Then $2 = f(x) = f(y + y) = f(y)^2$, so $f(y)$ is a positive rational whose square is $2$. Contradiction.
+
+  The property "every element is a square" (in additive notation, "every element is twice another") is carried across any isomorphism, which is why the attempt to copy (a) with $\exp$ fails: $\exp(1)$ is not rational, and no other bijection can do better.
+source:
+  path: lessons/groups/foundations/10-cyclic-groups.md
+  first: 857
+  last: 874
+solves: x.grp.foundations.cyclic-groups.16
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.distinguish-by-an-invariant]] in (b): being divisible by $2$ is preserved by isomorphisms.
+    [[tech.transport-structure-along-an-isomorphism]]: in (b) the equation $x = y + y$ is carried across
+    $f$ to $2 = f(y)^2$.'
+- atom: tech.transport-structure-along-an-isomorphism
+  citation: '[[tech.distinguish-by-an-invariant]] in (b): being divisible by $2$ is preserved by isomorphisms.
+    [[tech.transport-structure-along-an-isomorphism]]: in (b) the equation $x = y + y$ is carried across
+    $f$ to $2 = f(y)^2$.'
+references:
+- grp.abelian.divisible-group
+- grp.foundations.false-same-order-isomorphic
+- grp.foundations.q-no-maximal-subgroup
+- tech.distinguish-by-an-invariant
+- tech.transport-structure-along-an-isomorphism
+annotations:
+  technique_note:
+  - '[[tech.distinguish-by-an-invariant]] in (b): being divisible by $2$ is preserved by isomorphisms.
+    [[tech.transport-structure-along-an-isomorphism]]: in (b) the equation $x = y + y$ is carried across
+    $f$ to $2 = f(y)^2$.'
+  related_uses:
+  - '[[grp.foundations.false-same-order-isomorphic]]; [[grp.abelian.divisible-group]]; [[grp.foundations.q-no-maximal-subgroup]].'

@@ -1,0 +1,108 @@
+id: grp.solvable.schur-zassenhaus-conjugacy.proof-reduce-to-abelian-or-to-sylow
+kind: proof
+cluster: solvable
+status: draft
+body: |-
+  **Proof of the conjugacy theorem: induct through an abelian piece of $N$, or through a Sylow subgroup of a piece of $G/N$.**
+
+  *Idea.* In case (a), divide by an abelian characteristic subgroup $A$ of $N$: the images of two complements are conjugate in $G/A$ by induction, which puts both complements inside one group $KA$, where the abelian case applies to $A$. In case (b), a minimal normal subgroup $M/N$ of $G/N$ has prime power order; the traces of two complements on $M$ are Sylow subgroups of $M$, so after conjugating they coincide, both complements normalise that common trace $R$, and induction applies in $N_G(R)$ or in $G/R$.
+
+  Both parts are by strong induction on $|G|$. In each, $N$ is a normal Hall subgroup of $G$, $m = [G:N]$, and $H$ and $K$ are complements of $N$. Once $H$ and $K$ are shown to be conjugate by some $g \in G$, they are conjugate by an element of $N$: write $g = n h$ with $n \in N$ and $h \in H$ (possible as $G = NH$); then $K = g H g^{-1} = n (h H h^{-1}) n^{-1} = n H n^{-1}$.
+
+  Two facts are used repeatedly. (i) A conjugate $xHx^{-1}$ of a complement is a complement: it has order $m$ (lemma on complements by order). (ii) If $L \le G$ and $L \cap N$ is a normal Hall subgroup of $L$ of index $m$, then every subgroup of $L$ of order $m$ is a complement of $L \cap N$ in $L$, by the same lemma applied in $L$.
+
+  *Part (a): $N$ is solvable.* Assume the statement for every finite group $G_1$ with $|G_1| < |G|$ and every solvable normal Hall subgroup $N_1$ of $G_1$: any two complements of $N_1$ in $G_1$ are conjugate in $G_1$. If $N$ is abelian, the abelian case applies. Otherwise let $k$ be the derived length of $N$, so $k \ge 2$, and let $A = N^{(k-1)}$, the last non-trivial term of the derived series of $N$. Then $A \ne 1$, $A$ is abelian because $A' = N^{(k)} = 1$, and $A$ is characteristic in $N$ ([[grp.solvable.derived-series-functorial]]), hence normal in $G$ ([[grp.homs.characteristic-subgroup]]).
+
+  Pass to $\bar G = G/A$, of order less than $|G|$. The subgroup $N/A$ is normal in $\bar G$, of order dividing $|N|$ and of index $m$, so it is a normal Hall subgroup, and it is solvable as a quotient of $N$ ([[grp.solvable.closure-properties]]). The subgroup $HA/A$ is a complement of $N/A$: the product $(N/A)(HA/A) = NHA/A = G/A$; and, by Dedekind's law ([[grp.cosets.dedekind-law]]) with $A \le N$, $HA \cap N = A(H \cap N) = A$, so $(HA/A) \cap (N/A) = (HA \cap N)/A$ is trivial. Likewise $KA/A$ is a complement. By the induction hypothesis there is $g \in G$ with $(gA)(HA/A)(gA)^{-1} = KA/A$, that is $g H g^{-1} A = KA$, using $gAg^{-1} = A$ and the correspondence theorem. In particular $g H g^{-1} \le KA$.
+
+  Now work in $L = KA$. Here $A$ is normal and abelian, $K \cap A \le K \cap N = 1$, so $|L| = |K||A| = m|A|$ by the product formula ([[grp.cosets.product-formula]]), and $[L:A] = m$ is coprime to $|A|$. Both $K$ and $gHg^{-1}$ are subgroups of $L$ of order $m$, so both are complements of $A$ in $L$ (lemma on complements by order, applied in $L$ to $A$). By the abelian case there is $y \in L$ with $K = y (gHg^{-1}) y^{-1} = (yg) H (yg)^{-1}$. So $H$ and $K$ are conjugate in $G$.
+
+  *Part (b): $G/N$ is solvable.* Assume the statement for every finite group $G_1$ with $|G_1| < |G|$ and every normal Hall subgroup $N_1$ of $G_1$ with $G_1/N_1$ solvable: any two complements of $N_1$ in $G_1$ are conjugate in $G_1$. If $G = N$ then $H = K = 1$. Otherwise $G/N$ is a non-trivial solvable group. Let $M/N$ be a minimal normal subgroup of $G/N$; by the correspondence theorem $N \le M \trianglelefteq G$. By [[grp.solvable.minimal-normal-elementary-abelian]], $M/N$ is an elementary abelian $q$-group for a prime $q$; all that is used is that $|M/N| = q^b$ with $b \ge 1$. Since $q$ divides $|G/N| = m$, $q$ does not divide $|N|$.
+
+  By Dedekind's law with $N \le M$, $M = M \cap NH = N (M \cap H)$, and $N \cap (M \cap H) = 1$, so $|M \cap H| = |M|/|N| = q^b$. As $q$ does not divide $|N|$, the highest power of $q$ dividing $|M| = |N| q^b$ is $q^b$, so $M \cap H$ is a Sylow $q$-subgroup of $M$; so is $M \cap K$, by the same argument. By Sylow's theorem ([[grp.sylow.conjugacy]]) there is $x \in M$ with $x (M \cap H) x^{-1} = M \cap K$. Put $H_1 = x H x^{-1}$, a complement of $N$ by fact (i). Since $M$ is normal, $M \cap H_1 = x(M \cap H)x^{-1} = M \cap K$. Call this subgroup $R$. It is non-trivial, of order $q^b$, and it is normal in $H_1$ and in $K$, being the intersection of each with the normal subgroup $M$.
+
+  Let $L = N_G(R)$. Then $H_1 \le L$ and $K \le L$.
+
+  - *If $L \ne G$.* By Dedekind's law with $H_1 \le L$, $L = L \cap N H_1 = (L \cap N) H_1$, and $(L \cap N) \cap H_1 = 1$; so $H_1$ is a complement of $L \cap N$ in $L$, and $[L : L \cap N] = |H_1| = m$. The subgroup $L \cap N$ is normal in $L$ and its order divides $|N|$, so it is a normal Hall subgroup of $L$; and $L/(L \cap N) \cong H_1 \cong G/N$ is solvable. Also $K \le L$ has order $m$, so it too is a complement of $L \cap N$ in $L$ (fact (ii)). As $|L| < |G|$, the induction hypothesis gives $y \in L$ with $y H_1 y^{-1} = K$.
+  - *If $L = G$.* Then $R \trianglelefteq G$; pass to $\hat G = G/R$, of order less than $|G|$ because $R \ne 1$. Since $R \le H_1$, $N \cap R = 1$, so $|NR| = |N||R|$ by the product formula, and $NR/R$ is a normal subgroup of $\hat G$ (as $N$ and $R$ are normal in $G$) of order $|NR|/|R| = |N|$ and index $|G|/(|N||R|) = m/q^b$, coprime to $|N|$: a normal Hall subgroup. Its quotient $\hat G/(NR/R) \cong G/NR$ is a quotient of $G/N$, hence solvable. The subgroups $H_1/R$ and $K/R$ have order $m/q^b$, so they are complements of $NR/R$ in $\hat G$ (lemma on complements by order, applied in $\hat G$). By the induction hypothesis there is $g \in G$ with $(gR)(H_1/R)(gR)^{-1} = K/R$; since both $g H_1 g^{-1}$ and $K$ contain $R$, the correspondence theorem gives $g H_1 g^{-1} = K$.
+
+  In both sub-cases $K$ is conjugate to $H_1 = xHx^{-1}$, hence to $H$. This completes the induction. $\blacksquare$
+source:
+  path: lessons/groups/solvable/07-schur-zassenhaus.md
+  first: 381
+  last: 409
+cited_uses:
+- atom: grp.cosets.dedekind-law
+  citation: '[[grp.solvable.schur-zassenhaus-abelian-case]], [[grp.solvable.complement-of-normal-hall-subgroup-by-order]],
+    [[grp.solvable.derived-series-functorial]], [[grp.solvable.closure-properties]], [[grp.solvable.minimal-normal-elementary-abelian]],
+    [[grp.homs.characteristic-subgroup]], [[grp.homs.correspondence]], [[grp.cosets.dedekind-law]], [[grp.cosets.product-formula]],
+    [[grp.sylow.conjugacy]].'
+- atom: grp.cosets.product-formula
+  citation: '[[grp.solvable.schur-zassenhaus-abelian-case]], [[grp.solvable.complement-of-normal-hall-subgroup-by-order]],
+    [[grp.solvable.derived-series-functorial]], [[grp.solvable.closure-properties]], [[grp.solvable.minimal-normal-elementary-abelian]],
+    [[grp.homs.characteristic-subgroup]], [[grp.homs.correspondence]], [[grp.cosets.dedekind-law]], [[grp.cosets.product-formula]],
+    [[grp.sylow.conjugacy]].'
+- atom: grp.homs.characteristic-subgroup
+  citation: '[[grp.solvable.schur-zassenhaus-abelian-case]], [[grp.solvable.complement-of-normal-hall-subgroup-by-order]],
+    [[grp.solvable.derived-series-functorial]], [[grp.solvable.closure-properties]], [[grp.solvable.minimal-normal-elementary-abelian]],
+    [[grp.homs.characteristic-subgroup]], [[grp.homs.correspondence]], [[grp.cosets.dedekind-law]], [[grp.cosets.product-formula]],
+    [[grp.sylow.conjugacy]].'
+- atom: grp.homs.correspondence
+  citation: '[[grp.solvable.schur-zassenhaus-abelian-case]], [[grp.solvable.complement-of-normal-hall-subgroup-by-order]],
+    [[grp.solvable.derived-series-functorial]], [[grp.solvable.closure-properties]], [[grp.solvable.minimal-normal-elementary-abelian]],
+    [[grp.homs.characteristic-subgroup]], [[grp.homs.correspondence]], [[grp.cosets.dedekind-law]], [[grp.cosets.product-formula]],
+    [[grp.sylow.conjugacy]].'
+- atom: grp.solvable.closure-properties
+  citation: '[[grp.solvable.schur-zassenhaus-abelian-case]], [[grp.solvable.complement-of-normal-hall-subgroup-by-order]],
+    [[grp.solvable.derived-series-functorial]], [[grp.solvable.closure-properties]], [[grp.solvable.minimal-normal-elementary-abelian]],
+    [[grp.homs.characteristic-subgroup]], [[grp.homs.correspondence]], [[grp.cosets.dedekind-law]], [[grp.cosets.product-formula]],
+    [[grp.sylow.conjugacy]].'
+- atom: grp.solvable.complement-of-normal-hall-subgroup-by-order
+  citation: '[[grp.solvable.schur-zassenhaus-abelian-case]], [[grp.solvable.complement-of-normal-hall-subgroup-by-order]],
+    [[grp.solvable.derived-series-functorial]], [[grp.solvable.closure-properties]], [[grp.solvable.minimal-normal-elementary-abelian]],
+    [[grp.homs.characteristic-subgroup]], [[grp.homs.correspondence]], [[grp.cosets.dedekind-law]], [[grp.cosets.product-formula]],
+    [[grp.sylow.conjugacy]].'
+- atom: grp.solvable.derived-series-functorial
+  citation: '[[grp.solvable.schur-zassenhaus-abelian-case]], [[grp.solvable.complement-of-normal-hall-subgroup-by-order]],
+    [[grp.solvable.derived-series-functorial]], [[grp.solvable.closure-properties]], [[grp.solvable.minimal-normal-elementary-abelian]],
+    [[grp.homs.characteristic-subgroup]], [[grp.homs.correspondence]], [[grp.cosets.dedekind-law]], [[grp.cosets.product-formula]],
+    [[grp.sylow.conjugacy]].'
+- atom: grp.solvable.minimal-normal-elementary-abelian
+  citation: '[[grp.solvable.schur-zassenhaus-abelian-case]], [[grp.solvable.complement-of-normal-hall-subgroup-by-order]],
+    [[grp.solvable.derived-series-functorial]], [[grp.solvable.closure-properties]], [[grp.solvable.minimal-normal-elementary-abelian]],
+    [[grp.homs.characteristic-subgroup]], [[grp.homs.correspondence]], [[grp.cosets.dedekind-law]], [[grp.cosets.product-formula]],
+    [[grp.sylow.conjugacy]].'
+- atom: grp.solvable.schur-zassenhaus-abelian-case
+  citation: '[[grp.solvable.schur-zassenhaus-abelian-case]], [[grp.solvable.complement-of-normal-hall-subgroup-by-order]],
+    [[grp.solvable.derived-series-functorial]], [[grp.solvable.closure-properties]], [[grp.solvable.minimal-normal-elementary-abelian]],
+    [[grp.homs.characteristic-subgroup]], [[grp.homs.correspondence]], [[grp.cosets.dedekind-law]], [[grp.cosets.product-formula]],
+    [[grp.sylow.conjugacy]].'
+- atom: grp.sylow.conjugacy
+  citation: '[[grp.solvable.schur-zassenhaus-abelian-case]], [[grp.solvable.complement-of-normal-hall-subgroup-by-order]],
+    [[grp.solvable.derived-series-functorial]], [[grp.solvable.closure-properties]], [[grp.solvable.minimal-normal-elementary-abelian]],
+    [[grp.homs.characteristic-subgroup]], [[grp.homs.correspondence]], [[grp.cosets.dedekind-law]], [[grp.cosets.product-formula]],
+    [[grp.sylow.conjugacy]].'
+legacy_target: grp.solvable.schur-zassenhaus-conjugacy
+references:
+- grp.cosets.dedekind-law
+- grp.cosets.product-formula
+- grp.homs.characteristic-subgroup
+- grp.homs.correspondence
+- grp.solvable.closure-properties
+- grp.solvable.complement-of-normal-hall-subgroup-by-order
+- grp.solvable.derived-series-functorial
+- grp.solvable.minimal-normal-elementary-abelian
+- grp.solvable.schur-zassenhaus-abelian-case
+- grp.sylow.conjugacy
+annotations:
+  uses_note:
+  - '[[grp.solvable.schur-zassenhaus-abelian-case]], [[grp.solvable.complement-of-normal-hall-subgroup-by-order]],
+    [[grp.solvable.derived-series-functorial]], [[grp.solvable.closure-properties]], [[grp.solvable.minimal-normal-elementary-abelian]],
+    [[grp.homs.characteristic-subgroup]], [[grp.homs.correspondence]], [[grp.cosets.dedekind-law]], [[grp.cosets.product-formula]],
+    [[grp.sylow.conjugacy]].'
+  packaging:
+  - 'Two strong inductions on $|G|$, with two sub-cases in part (b). The ideas of the two parts differ:
+    part (a) reduces to the abelian case through an abelian characteristic subgroup of $N$, and never
+    uses Sylow''s theorems; part (b) never uses the abelian case and works with a Sylow subgroup of a
+    minimal normal subgroup of $G/N$ instead. Part (b) uses nothing beyond Sylow''s conjugacy theorem
+    and the fact that a minimal normal subgroup of a solvable group has prime power order.'

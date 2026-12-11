@@ -1,0 +1,29 @@
+id: x.grp.products.semidirect-product.08.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** (a) The whole group if $n \le 2$; $\lbrace (0, 0) \rbrace$ if $n \ge 3$ is odd; $\lbrace (0, 0), (n/2, 0) \rbrace$ if $n \ge 4$ is even. (b) $\lbrace (0, 0) \rbrace$. (c) $\lbrace (0, 0), (2, 0), (0, 2), (2, 2) \rbrace$.
+
+  In each case $N$ and $H$ are abelian, so by [[grp.products.semidirect-centre]] the pair $(x, j)$ is central exactly when $x$ is fixed by every $\varphi_k$ (condition 2) and $\varphi_j$ is the identity (condition 3); condition 1 always holds.
+
+  (a) For $n \le 2$, $-x = x$ for all $x \in \mathbb{Z}/n$, so the action is trivial and the group is $C_n \times C_2$, which is abelian. For $n \ge 3$, inversion is not the identity ($-1 \ne 1$), so condition 3 forces $j = 0$, and condition 2 says $-x = x$, that is, $2x = 0$ in $\mathbb{Z}/n$. For odd $n$ only $x = 0$ satisfies this; for even $n$, $x = 0$ and $x = n/2$.
+
+  (b) $\varphi_j$ is multiplication by $2^j$, which is the identity only for $j = 0$. Condition 2 needs $2x = x$, so $x = 0$.
+
+  (c) $\varphi_j$ is multiplication by $(-1)^j$, the identity exactly when $j$ is even, and condition 2 needs $-x = x$, so $x \in \lbrace 0, 2 \rbrace$.
+source:
+  path: lessons/groups/products/07-semidirect-product.md
+  first: 757
+  last: 782
+solves: x.grp.products.semidirect-product.08
+techniques: []
+references:
+- grp.products.semidirect-centre
+- grp.zoo.dn-centre
+annotations:
+  technique_note:
+  - None from the registry. Each part applies [[grp.products.semidirect-centre]].
+  related_uses:
+  - Part (a) is the centre of $D_n$ ([[grp.zoo.dn-centre]]); part (b) shows again that the non-abelian
+    group of order $21$ has trivial centre, which also follows from its class equation (Exercise 13).

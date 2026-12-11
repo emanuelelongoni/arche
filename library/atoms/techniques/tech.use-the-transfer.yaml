@@ -1,0 +1,47 @@
+id: tech.use-the-transfer
+kind: technique
+cluster: techniques
+status: draft
+body: Use the transfer from G into the abelianisation of a subgroup of finite index to produce a homomorphism
+  to an abelian group, and compute it on an element by following the cycles of that element on the cosets.
+source:
+  path: lessons/techniques/registry.yaml
+details:
+  id: tech.use-the-transfer
+  name: Use the transfer
+  move: Use the transfer from G into the abelianisation of a subgroup of finite index to produce a homomorphism
+    to an abelian group, and compute it on an element by following the cycles of that element on the cosets.
+  cue: A Sylow subgroup that is abelian or central in its normaliser, or a centre of finite index, and
+    a need for a normal subgroup of index divisible by p.
+  instances:
+  - grp.extensions.transfer
+  - grp.extensions.burnside-normal-complement
+  - grp.extensions.all-sylow-cyclic
+  - grp.extensions.schur-centre-finite-index
+  near:
+  - tech.abelianise
+  - tech.rewrite-along-a-transversal
+  - tech.average-over-the-group
+references: []
+relations:
+- relation: catalogue-instance
+  target: grp.extensions.all-sylow-cyclic
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.extensions.burnside-normal-complement
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.extensions.schur-centre-finite-index
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.extensions.transfer
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: confusable-with
+  target: tech.abelianise
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.average-over-the-group
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.rewrite-along-a-transversal
+  reason: The technique catalogue identifies these moves as easily confused.

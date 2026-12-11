@@ -1,0 +1,20 @@
+id: grp.permutations.symmetric-group
+kind: definition
+cluster: permutations
+status: draft
+body: |-
+  **Definition and proposition (the symmetric group).** Let $X$ be a set. A *permutation* of $X$ is a bijection $X \to X$. The set of all permutations of $X$ is written $\operatorname{Sym}(X)$, and the product of $\sigma, \tau \in \operatorname{Sym}(X)$ is the composite $\sigma\tau = \sigma \circ \tau$, so that $(\sigma\tau)(x) = \sigma(\tau(x))$.
+
+  With this product, $\operatorname{Sym}(X)$ is a group. Its identity $e$ is the identity map of $X$, and the inverse of $\sigma$ is the inverse map $\sigma^{-1}$. It is called the *symmetric group* on $X$. For a whole number $n \ge 1$, $S_n$ denotes $\operatorname{Sym}(\lbrace 1, 2, \dots, n \rbrace)$. A subgroup of some $\operatorname{Sym}(X)$ is called a *permutation group* on $X$ (studied from [[grp.permutations.permutation-group]] on).
+
+  A permutation $\sigma \in S_n$ can be written in *two-line notation*, with the points on the top line and their images below them:
+
+  $$\sigma = \begin{pmatrix} 1 & 2 & \cdots & n \\ \sigma(1) & \sigma(2) & \cdots & \sigma(n) \end{pmatrix},$$
+
+  or in *one-line notation*, the bottom line alone: $\sigma(1)\,\sigma(2) \cdots \sigma(n)$.
+source:
+  path: lessons/groups/permutations/01-cycles.md
+  first: 100
+  last: 110
+references:
+- grp.permutations.permutation-group

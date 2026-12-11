@@ -1,0 +1,41 @@
+id: grp.extensions.split-central-is-direct.proof-multiply-in-coordinates
+kind: proof
+cluster: extensions
+status: draft
+body: |-
+  **Proof B: multiply in coordinates.**
+
+  *Idea.* A homomorphic section gives every element coordinates $(a, x)$, and centrality makes the coordinates multiply as in $A \times Q$.
+
+  *(a) implies (b), and the moreover.* Let $s$ be a homomorphic section. Each $g \in G$ is $\iota(a)\, s(x)$ for exactly one pair $(a, x)$: the equation forces $x = \pi(g)$, because $\pi(\iota(a)) = e$; then $g\, s(x)^{-1}$ lies in $\ker \pi = \iota(A)$, which gives $a$, and $a$ is unique because $\iota$ is injective. Define $\theta \colon A \times Q \to G$ by $\theta(a, x) = \iota(a)\, s(x)$; it is a bijection by what was just said. It is a homomorphism:
+
+  $$\theta(a, x)\, \theta(b, y) = \iota(a)\, s(x)\, \iota(b)\, s(y) = \iota(a)\, \iota(b)\, s(x)\, s(y) = \iota(a + b)\, s(xy) = \theta\big((a, x)(b, y)\big),$$
+
+  where the second step moves the central element $\iota(b)$ past $s(x)$, and the third uses that $\iota$ and $s$ are homomorphisms. Also $\theta(a, e) = \iota(a)$, since $s(e) = e$, and $\pi(\theta(a, x)) = x$. So $\theta$ is a morphism from the direct-product extension to $E$, and $E$ is equivalent to it. The complement $s(Q)$ is $\theta(\lbrace 0 \rbrace \times Q)$, the image of a normal subgroup of $A \times Q$ under an isomorphism, so it is normal. Every complement of $\iota(A)$ is $s(Q)$ for some homomorphic section $s$ ([[grp.extensions.split-iff-complement]]), so every complement is normal, and $G$ is the internal direct product of $\iota(A)$ and it, as in Proof A.
+
+  The other implications are as in Proof A. $\blacksquare$
+source:
+  path: lessons/groups/extensions/04-central-extensions.md
+  first: 218
+  last: 235
+cited_uses:
+- atom: grp.extensions.equivalence-is-isomorphism
+  citation: '[[grp.extensions.split-iff-complement]], [[grp.extensions.split-iff-class-zero]], and for
+    (b) implies (a) [[grp.extensions.equivalence-is-isomorphism]].'
+- atom: grp.extensions.split-iff-class-zero
+  citation: '[[grp.extensions.split-iff-complement]], [[grp.extensions.split-iff-class-zero]], and for
+    (b) implies (a) [[grp.extensions.equivalence-is-isomorphism]].'
+- atom: grp.extensions.split-iff-complement
+  citation: '[[grp.extensions.split-iff-complement]], [[grp.extensions.split-iff-class-zero]], and for
+    (b) implies (a) [[grp.extensions.equivalence-is-isomorphism]].'
+legacy_target: grp.extensions.split-central-is-direct
+references:
+- grp.extensions.equivalence-is-isomorphism
+- grp.extensions.split-iff-class-zero
+- grp.extensions.split-iff-complement
+annotations:
+  uses_note:
+  - '[[grp.extensions.split-iff-complement]], [[grp.extensions.split-iff-class-zero]], and for (b) implies
+    (a) [[grp.extensions.equivalence-is-isomorphism]].'
+  packaging:
+  - 'Direct: an explicit isomorphism.'

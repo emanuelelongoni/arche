@@ -1,0 +1,73 @@
+id: grp.order.zorn-equivalents.proof-round-of-implications
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof of the equivalence: a round of implications.**
+
+  *Idea.* Choice gives Hausdorff by the fixed-point theorem; Hausdorff gives Zorn; Zorn gives Tukey; Tukey gives choice, because partial choice functions form a family of finite character. Separately, Zorn gives the well-ordering theorem, and a well-ordering gives choice by taking least elements.
+
+  We prove AC ⇒ H ⇒ Z ⇒ T ⇒ AC and Z ⇒ W ⇒ AC. Then from any one of the five statements each other one follows, by going round.
+
+  *AC ⇒ H.* Proof A of [[grp.order.hausdorff-maximality]]; it uses the axiom only through a choice function on the subsets of $P$, and otherwise only [[grp.order.bourbaki-witt]], which needs no choice.
+
+  *H ⇒ Z.* Proof A of [[grp.order.zorn]], which uses Hausdorff's principle and no other form of choice.
+
+  *Z ⇒ T.* The proof of [[grp.order.tukey-finite-character]], which uses Zorn's lemma (through [[grp.order.zorn-for-set-families]], proved from it) and no other form of choice.
+
+  *T ⇒ AC.* Let $(X_i)_{i \in I}$ be a family of non-empty sets and $X = \bigcup_i X_i$. Call $g \subseteq I \times X$ a *partial choice function* if no two pairs of $g$ have the same first entry, and $(i, x) \in g$ implies $x \in X_i$. Let $\mathcal{F}$ be the set of partial choice functions, a set of subsets of $I \times X$.
+
+  - $\mathcal{F}$ has finite character. A subset of a partial choice function is one, so if $g \in \mathcal{F}$ then every finite subset of $g$ is in $\mathcal{F}$. Conversely, let every finite subset of $g$ be in $\mathcal{F}$. For $(i, x) \in g$, the one-element set $\lbrace (i, x) \rbrace$ is a partial choice function, so $x \in X_i$. For $(i, x), (i, y) \in g$, the set $\lbrace (i, x), (i, y) \rbrace$ is a partial choice function, so its two pairs, having the same first entry, are equal: $x = y$. So $g \in \mathcal{F}$.
+  - $\mathcal{F}$ is non-empty: $\varnothing \in \mathcal{F}$.
+
+  By (T) there is a maximal $g \in \mathcal{F}$. Suppose some $i \in I$ is the first entry of no pair of $g$. The set $X_i$ is non-empty; let $x \in X_i$. Then $g \cup \lbrace (i, x) \rbrace$ is a partial choice function strictly containing $g$, against maximality. So every $i \in I$ is the first entry of exactly one pair of $g$, the second entry of which lies in $X_i$: $g$ is a choice function.
+
+  *Z ⇒ W.* Proof A of [[grp.order.well-ordering-theorem]], which uses Zorn's lemma and no other form of choice.
+
+  *W ⇒ AC.* Let $(X_i)_{i \in I}$ be a family of non-empty sets. By (W) the set $X = \bigcup_i X_i$ has a well-ordering $\le$. Each $X_i$ is a non-empty subset of $X$, so it has a least element $\min X_i$, which is unique ([[grp.order.maximal-and-greatest]]). The set of pairs $(i, \min X_i)$, $i \in I$, is a choice function. It is defined by a rule from $\le$, so no further choice is made. $\blacksquare$
+source:
+  path: lessons/groups/order/08-zorn-equivalents.md
+  first: 388
+  last: 414
+cited_uses:
+- atom: grp.order.chain-conditions
+  citation: '[[grp.order.hausdorff-maximality]], [[grp.order.zorn]], [[grp.order.tukey-finite-character]],
+    [[grp.order.well-ordering-theorem]] and their proofs named above; [[grp.order.finite-character]];
+    [[grp.order.chain-conditions]].'
+- atom: grp.order.finite-character
+  citation: '[[grp.order.hausdorff-maximality]], [[grp.order.zorn]], [[grp.order.tukey-finite-character]],
+    [[grp.order.well-ordering-theorem]] and their proofs named above; [[grp.order.finite-character]];
+    [[grp.order.chain-conditions]].'
+- atom: grp.order.hausdorff-maximality
+  citation: '[[grp.order.hausdorff-maximality]], [[grp.order.zorn]], [[grp.order.tukey-finite-character]],
+    [[grp.order.well-ordering-theorem]] and their proofs named above; [[grp.order.finite-character]];
+    [[grp.order.chain-conditions]].'
+- atom: grp.order.tukey-finite-character
+  citation: '[[grp.order.hausdorff-maximality]], [[grp.order.zorn]], [[grp.order.tukey-finite-character]],
+    [[grp.order.well-ordering-theorem]] and their proofs named above; [[grp.order.finite-character]];
+    [[grp.order.chain-conditions]].'
+- atom: grp.order.well-ordering-theorem
+  citation: '[[grp.order.hausdorff-maximality]], [[grp.order.zorn]], [[grp.order.tukey-finite-character]],
+    [[grp.order.well-ordering-theorem]] and their proofs named above; [[grp.order.finite-character]];
+    [[grp.order.chain-conditions]].'
+- atom: grp.order.zorn
+  citation: '[[grp.order.hausdorff-maximality]], [[grp.order.zorn]], [[grp.order.tukey-finite-character]],
+    [[grp.order.well-ordering-theorem]] and their proofs named above; [[grp.order.finite-character]];
+    [[grp.order.chain-conditions]].'
+legacy_target: grp.order.zorn-equivalents
+references:
+- grp.order.bourbaki-witt
+- grp.order.chain-conditions
+- grp.order.finite-character
+- grp.order.hausdorff-maximality
+- grp.order.maximal-and-greatest
+- grp.order.tukey-finite-character
+- grp.order.well-ordering-theorem
+- grp.order.zorn
+- grp.order.zorn-for-set-families
+annotations:
+  uses_note:
+  - '[[grp.order.hausdorff-maximality]], [[grp.order.zorn]], [[grp.order.tukey-finite-character]], [[grp.order.well-ordering-theorem]]
+    and their proofs named above; [[grp.order.finite-character]]; [[grp.order.chain-conditions]].'
+  packaging:
+  - A round of implications, each direct.

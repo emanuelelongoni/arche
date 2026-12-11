@@ -1,0 +1,29 @@
+id: grp.actions.inverse-of-class-is-class.proof-invert-a-conjugate
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof that the inverses of a class form a class.**
+
+  *Idea.* The inverse of a conjugate is the conjugate of the inverse.
+
+  Let $K = \mathrm{cl}(a)$. For $g \in G$,
+
+  $$(g a g^{-1})^{-1} = (g^{-1})^{-1} a^{-1} g^{-1} = g a^{-1} g^{-1},$$
+
+  using $(xyz)^{-1} = z^{-1} y^{-1} x^{-1}$. So inverting the elements $g a g^{-1}$ of $K$, as $g$ runs over $G$, gives exactly the elements $g a^{-1} g^{-1}$ of $\mathrm{cl}(a^{-1})$, as $g$ runs over $G$. Hence $K^{-1} = \mathrm{cl}(a^{-1})$, a conjugacy class. Inversion is a bijection of $G$, being its own inverse, so $|K^{-1}| = |K|$. Two classes are equal or disjoint ([[grp.actions.conjugacy-class]]), so $K^{-1} = K$ or $K^{-1} \cap K$ is empty. $\blacksquare$
+source:
+  path: lessons/groups/actions/06-class-equation.md
+  first: 331
+  last: 344
+cited_uses:
+- atom: grp.actions.conjugacy-class
+  citation: '[[grp.actions.conjugacy-class]].'
+legacy_target: grp.actions.inverse-of-class-is-class
+references:
+- grp.actions.conjugacy-class
+annotations:
+  uses_note:
+  - '[[grp.actions.conjugacy-class]].'
+  packaging:
+  - Direct.

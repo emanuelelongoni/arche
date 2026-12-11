@@ -1,0 +1,35 @@
+id: grp.abelian.sum-of-cyclic-groups.proof-match-the-three-forms
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **Proof that the three forms of the definition agree.**
+
+  *Idea.* A cyclic basis is a choice of one generator for each summand; an external direct sum is the internal direct sum of its coordinate subgroups.
+
+  *(i) implies (iii).* Let $A = \bigoplus_{i \in I} H_i$ with every $H_i$ cyclic. Leave out the indices with $H_i = 0$; this changes neither the subgroup generated nor the condition on sums. For each remaining $i$ choose a generator $x_i$ of $H_i$, so $x_i \ne 0$, and let $X$ be the set of the $x_i$. For $i \ne j$ we have $x_i \ne x_j$, since otherwise $x_i - x_j = 0$ would be a sum of non-zero elements from two distinct subgroups of the family. $X$ generates $A$, because the $H_i$ do. If $n_1 x_{i_1} + \cdots + n_k x_{i_k} = 0$ with distinct $i_1, \dots, i_k$, the terms lie in distinct subgroups of the family, so each is $0$.
+
+  *(iii) implies (i).* Let $X$ be a cyclic basis. The subgroups $\langle x \rangle$, $x \in X$, are cyclic and generate $A$. For distinct $x, x' \in X$ the subgroups $\langle x \rangle$ and $\langle x' \rangle$ are distinct: if they were equal then $x' = nx$ for some integer $n$, and $nx - x' = 0$ would force $x' = 0$. A finite sum of elements from distinct subgroups $\langle x_j \rangle$ has the form $n_1 x_1 + \cdots + n_k x_k$, and if it is $0$ every term is $0$ by (iii). So $A = \bigoplus_{x \in X} \langle x \rangle$.
+
+  *(i) implies (ii).* Let $A = \bigoplus_{i \in I} H_i$ with every $H_i$ cyclic. The map from the external direct sum of the groups $H_i$ to $A$ that sends a family $(h_i)$ of finite support to the sum of its non-zero terms is a homomorphism, since $A$ is abelian. It is surjective because the $H_i$ generate $A$, and its kernel is $0$ because a sum of elements from distinct $H_i$ is $0$ only if every term is $0$.
+
+  *(ii) implies (i).* In an external direct sum $E = \bigoplus_{i \in I} A_i$ let $A_i'$ be the subgroup of families that are $0$ outside the coordinate $i$; it is isomorphic to $A_i$, hence cyclic. A family of finite support is the sum of its parts in the finitely many $A_i'$ of its support, and a sum of elements of distinct $A_i'$ has these elements as its coordinates, so it is $0$ only if each is $0$. So $E = \bigoplus_i A_i'$. An isomorphism $\varphi : E \to A$ carries the subgroups $A_i'$ to cyclic subgroups $\varphi(A_i')$ of $A$ that generate $A$ and satisfy the same condition on sums, because $\varphi$ is a bijective homomorphism. $\blacksquare$
+source:
+  path: lessons/groups/abelian/12-not-sums-of-cyclics.md
+  first: 205
+  last: 220
+cited_uses:
+- atom: grp.order.axiom-of-choice
+  citation: The notation paragraph on direct sums. In "(i) implies (iii)" one generator is chosen for
+    every summand at once; for an infinite family this is an instance of the axiom of choice ([[grp.order.axiom-of-choice]]).
+    Not Zorn's lemma.
+legacy_target: grp.abelian.sum-of-cyclic-groups
+references:
+- grp.order.axiom-of-choice
+annotations:
+  uses_note:
+  - The notation paragraph on direct sums. In "(i) implies (iii)" one generator is chosen for every summand
+    at once; for an infinite family this is an instance of the axiom of choice ([[grp.order.axiom-of-choice]]).
+    Not Zorn's lemma.
+  packaging:
+  - Direct; a cycle of four implications.

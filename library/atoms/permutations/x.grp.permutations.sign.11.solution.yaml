@@ -1,0 +1,28 @@
+id: x.grp.permutations.sign.11.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  (a) Send an inversion $(i, j)$ of $\sigma$, with $i < j$ and $\sigma(i) > \sigma(j)$, to the pair $(p, q) = (\sigma(j), \sigma(i))$. Then $p < q$ and $\sigma^{-1}(p) = j > i = \sigma^{-1}(q)$, so $(p, q)$ is an inversion of $\sigma^{-1}$. The same rule applied to $\sigma^{-1}$ sends $(p, q)$ back to $(\sigma^{-1}(q), \sigma^{-1}(p)) = (i, j)$. So the rule is a bijection from the inversions of $\sigma$ to those of $\sigma^{-1}$, and the counts agree.
+
+  (b) *$\sigma\omega$.* Let $i < j$; then $\omega(i) > \omega(j)$. The pair $(i, j)$ is an inversion of $\sigma\omega$ when $\sigma(\omega(i)) > \sigma(\omega(j))$, that is, when the pair of positions $\omega(j) < \omega(i)$ is **not** an inversion of $\sigma$. The rule $\lbrace i, j \rbrace \mapsto \lbrace \omega(i), \omega(j) \rbrace$ is a bijection from the set of $N$ pairs to itself, with inverse given by $\omega^{-1} = \omega$. So the inversions of $\sigma\omega$ correspond to the pairs that are not inversions of $\sigma$, and $\mathrm{inv}(\sigma\omega) = N - \mathrm{inv}(\sigma)$.
+
+  *$\omega\sigma$.* $(i, j)$ is an inversion of $\omega\sigma$ when $\omega(\sigma(i)) > \omega(\sigma(j))$, that is, when $\sigma(i) < \sigma(j)$, since $\omega$ reverses order. So the inversions of $\omega\sigma$ are exactly the pairs that are not inversions of $\sigma$, and $\mathrm{inv}(\omega\sigma) = N - \mathrm{inv}(\sigma)$. $\blacksquare$
+
+  In terms of rows: the row of $\sigma\omega$ is the row of $\sigma$ read backwards, and the row of $\omega\sigma$ is the row of $\sigma$ with each entry $k$ replaced by $n + 1 - k$.
+source:
+  path: lessons/groups/permutations/05-sign.md
+  first: 790
+  last: 812
+solves: x.grp.permutations.sign.11
+techniques: []
+references:
+- grp.permutations.eg-sign-reversal
+- grp.permutations.sign.proof-act-on-the-difference-product
+annotations:
+  technique_note:
+  - None from the registry. Each part matches two sets of pairs by an explicit bijection.
+  related_uses:
+  - The bijection $\lbrace i, j \rbrace \mapsto \lbrace \sigma(i), \sigma(j) \rbrace$ on pairs is the
+    step in [[grp.permutations.sign.proof-act-on-the-difference-product]] that turns $\sigma \cdot \Delta$
+    into $\pm\Delta$; with $\sigma = e$, part (b) gives the count for the reversal in [[grp.permutations.eg-sign-reversal]].

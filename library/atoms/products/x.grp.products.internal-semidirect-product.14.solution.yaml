@@ -1,0 +1,30 @@
+id: x.grp.products.internal-semidirect-product.14.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** Step 3 is wrong. The conclusion is false.
+
+  The element $j$ has order $4$, since $j^2 = -1$, so $\langle j \rangle = \lbrace 1, j, -1, -j \rbrace$ has order $4$, not $2$. A representative of a coset of order $2$ in $G/N$ need not have order $2$ in $G$: its square need only lie in $N$, and here $j^2 = -1 \in N$. Steps 4 and 5 follow correctly from what step 3 asserts. With the true $H$, $N \cap H = \lbrace \pm 1 \rbrace$.
+
+  No other choice repairs the argument: a complement of $N$ would have order $2$, and the only element of order $2$ in $Q_8$ is $-1 \in N$. By part 3 of [[grp.products.internal-semidirect-product]], an isomorphism $Q_8 \cong C_4 \rtimes C_2$ would give a normal subgroup isomorphic to $C_4$ with a complement of order $2$, so the claim is false ([[grp.products.eg-no-decomposition]]).
+source:
+  path: lessons/groups/products/08-internal-semidirect-product.md
+  first: 863
+  last: 888
+solves: x.grp.products.internal-semidirect-product.14
+techniques:
+- atom: tech.rule-out-a-complement-by-element-orders
+  citation: '[[tech.rule-out-a-complement-by-element-orders]], for the falsity of the claim.'
+references:
+- grp.products.eg-no-decomposition
+- grp.products.false-quotient-lifts-to-subgroup
+- grp.products.false-trivial-intersection-not-needed
+- grp.products.internal-semidirect-product
+- tech.rule-out-a-complement-by-element-orders
+annotations:
+  technique_note:
+  - '[[tech.rule-out-a-complement-by-element-orders]], for the falsity of the claim.'
+  related_uses:
+  - The same confusion between a coset of order $2$ and an element of order $2$ underlies [[grp.products.false-quotient-lifts-to-subgroup]]
+    and [[grp.products.false-trivial-intersection-not-needed]].

@@ -1,0 +1,48 @@
+id: x.grp.homs.maps-from-cyclic.08.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** $6$ homomorphisms, none injective. Images: $\lbrace e \rbrace$ once, the subgroup of order $2$ once, the subgroup of order $3$ twice, the subgroup of order $6$ twice; the subgroups of orders $9$ and $18$ never.
+
+  By [[grp.homs.homs-between-cyclic]] there are $\gcd(12, 18) = 6$, sending $a$ to $c^{3j}$ for $0 \le j \le 5$. None is injective: that would need an element of order $12$ in $C_{18}$, and the order of every element of $C_{18}$ divides $18$, while $12$ does not.
+
+  The image of the homomorphism with $a \mapsto c^{3j}$ is $\langle c^{3j} \rangle$, of order $18 / \gcd(18, 3j)$ ([[grp.foundations.order-of-power]]):
+
+  | $j$ | $a \mapsto$ | order of the image |
+  |---|---|---|
+  | $0$ | $e$ | $1$ |
+  | $1$ | $c^3$ | $6$ |
+  | $2$ | $c^6$ | $3$ |
+  | $3$ | $c^9$ | $2$ |
+  | $4$ | $c^{12}$ | $3$ |
+  | $5$ | $c^{15}$ | $6$ |
+
+  $C_{18}$ has exactly one subgroup of each order dividing $18$ ([[grp.foundations.subgroups-of-cyclic]]), so the counts follow.
+source:
+  path: lessons/groups/homomorphisms/03-maps-from-cyclic.md
+  first: 514
+  last: 542
+solves: x.grp.homs.maps-from-cyclic.08
+techniques:
+- atom: tech.count-elements-by-order
+  citation: '[[tech.pin-down-a-map-by-generator-images]]; [[tech.count-elements-by-order]] (an image of
+    order $d$ arises once for each element of order $d$ in it).'
+- atom: tech.pin-down-a-map-by-generator-images
+  citation: '[[tech.pin-down-a-map-by-generator-images]]; [[tech.count-elements-by-order]] (an image of
+    order $d$ arises once for each element of order $d$ in it).'
+references:
+- grp.foundations.order-of-power
+- grp.foundations.subgroups-of-cyclic
+- grp.foundations.totient-sum
+- grp.homs.eg-endomorphisms-of-c6
+- grp.homs.homs-between-cyclic
+- tech.count-elements-by-order
+- tech.pin-down-a-map-by-generator-images
+annotations:
+  technique_note:
+  - '[[tech.pin-down-a-map-by-generator-images]]; [[tech.count-elements-by-order]] (an image of order
+    $d$ arises once for each element of order $d$ in it).'
+  related_uses:
+  - Exercise 1; [[grp.homs.eg-endomorphisms-of-c6]]; [[grp.foundations.totient-sum]], which counts the
+    elements of $C_n$ by their orders.

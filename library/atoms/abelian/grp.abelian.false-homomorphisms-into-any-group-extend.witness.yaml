@@ -1,0 +1,17 @@
+id: grp.abelian.false-homomorphisms-into-any-group-extend.witness
+kind: witness
+cluster: abelian
+status: draft
+body: |-
+  $G = C_4 = \langle g \rangle$, $H = \langle g^2 \rangle$, $B = C_2 = \langle b \rangle$, and $\lambda : H \to B$ with $\lambda(g^2) = b$. An extension $\chi$ would satisfy $\chi(g)^2 = \chi(g^2) = b$, but the square of every element of $C_2$ is $e$.
+
+  *Where the argument fails.* At (d) of Step 1: the extensions correspond to solutions of $w^m = \lambda(x^m)$, here $w^2 = b$ in $C_2$, and there are none. $\mathbb{C}^\times$ has the needed roots by [[grp.abelian.roots-of-roots-of-unity]]; a target in which every element has $k$-th roots for every $k$ always does ([[grp.abelian.homomorphisms-into-divisible-extend]]). The same witness, $\langle g^2 \rangle$ in $C_4$, appears in [[grp.abelian.false-every-cyclic-subgroup-is-a-factor]]: if $\langle g^2 \rangle$ were a direct factor of $C_4$, the projection onto it would be a homomorphism $C_4 \to \langle g^2 \rangle$ extending the identity map of $\langle g^2 \rangle$, and the computation above shows that there is none.
+source:
+  path: lessons/groups/abelian/08-characters.md
+  first: 609
+  last: 617
+refutes: grp.abelian.false-homomorphisms-into-any-group-extend
+references:
+- grp.abelian.false-every-cyclic-subgroup-is-a-factor
+- grp.abelian.homomorphisms-into-divisible-extend
+- grp.abelian.roots-of-roots-of-unity

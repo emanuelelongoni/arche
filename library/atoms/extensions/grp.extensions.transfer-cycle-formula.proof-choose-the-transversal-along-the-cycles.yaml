@@ -1,0 +1,32 @@
+id: grp.extensions.transfer-cycle-formula.proof-choose-the-transversal-along-the-cycles
+kind: proof
+cluster: extensions
+status: draft
+body: |-
+  **Proof B of the cycle formula: choose a transversal adapted to $g$.**
+
+  *Idea.* Since $V(g)$ does not depend on the transversal, pick the one in which $g$ carries each member to the next member with nothing left behind, except once per cycle.
+
+  For the cycle through $x_j H$, its $n_j$ cosets are $x_j H, g x_j H, \dots, g^{n_j - 1} x_j H$, all different, and $g^{n_j} x_j H = x_j H$; that is what it means for $x_j H$ to lie in a cycle of length $n_j$. So $x_j^{-1} g^{n_j} x_j \in H$, which is part 2; and these cosets, over all cycles, are each coset of $H$ exactly once, which gives part 1. Take as transversal the elements $g^k x_j$ for $0 \le k < n_j$ and $1 \le j \le r$. For $k < n_j - 1$, $g \cdot g^k x_j = g^{k+1} x_j$ is again a member, so the factor left behind is $e$. For $k = n_j - 1$,
+
+  $$g \cdot g^{n_j - 1} x_j = g^{n_j} x_j = x_j \left( x_j^{-1} g^{n_j} x_j \right),$$
+
+  so the factor is $x_j^{-1} g^{n_j} x_j$. The product of all factors is therefore the product of these, one for each cycle, and by part 2 of [[grp.extensions.transfer]] it computes $V(g)$ whatever transversal was used to define it. $\blacksquare$
+
+
+  The two proofs differ in what they need and what they give. Proof B is shorter, but it leans on the independence of the transversal. Proof A uses only the definition and gives more: for every transversal, the factors along a cycle, multiplied in the order opposite to the cycle, give exactly an element of $H$ conjugate in $H$ to $x_j^{-1} g^{n_j} x_j$, before any passage to $H/H'$.
+source:
+  path: lessons/groups/extensions/06-transfer.md
+  first: 236
+  last: 251
+cited_uses:
+- atom: grp.extensions.transfer
+  citation: '[[grp.extensions.transfer]], parts 1 and 2.'
+legacy_target: grp.extensions.transfer-cycle-formula
+references:
+- grp.extensions.transfer
+annotations:
+  uses_note:
+  - '[[grp.extensions.transfer]], parts 1 and 2.'
+  packaging:
+  - Direct.

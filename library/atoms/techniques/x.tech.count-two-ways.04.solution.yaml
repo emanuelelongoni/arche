@@ -1,0 +1,30 @@
+id: x.tech.count-two-ways.04.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* A matrix is fixed by its entries, chosen one row or one entry at a time, and the condition of invertibility can be imposed step by step. Nothing is counted twice, so there is nothing to divide by.
+
+  **Answer.** $480$, of which $80$ are upper triangular.
+
+  A $2 \times 2$ matrix is invertible exactly when its rows are linearly independent. The first row can be any non-zero vector of $\mathbb{F}_5^2$: $25 - 1 = 24$ choices. The second row can be any vector outside the line spanned by the first, which has $5$ elements: $25 - 5 = 20$ choices. So there are $24 \times 20 = 480$ invertible matrices.
+
+  An upper triangular matrix with diagonal entries $a, d$ and top right entry $b$ has determinant $ad$, so it is invertible exactly when $a \ne 0$ and $d \ne 0$: $4 \times 5 \times 4 = 80$ choices.
+source:
+  path: lessons/techniques/count-two-ways.md
+  first: 297
+  last: 316
+solves: x.tech.count-two-ways.04
+techniques:
+- atom: tech.count-by-successive-choices
+  citation: '[[tech.count-by-successive-choices]].'
+references:
+- grp.linear.order-of-gl
+- grp.sylow.sylow-of-gl
+- tech.count-by-successive-choices
+annotations:
+  technique_note:
+  - '[[tech.count-by-successive-choices]].'
+  related_uses:
+  - '[[grp.linear.order-of-gl]]; [[grp.sylow.sylow-of-gl]], where the unitriangular matrices are counted
+    the same way.'

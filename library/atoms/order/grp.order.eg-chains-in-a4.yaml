@@ -1,0 +1,18 @@
+id: grp.order.eg-chains-in-a4
+kind: example
+cluster: order
+status: draft
+body: |-
+  **Example (maximal chains of two lengths in $\operatorname{Sub}(A_4)$).** Let $V \le A_4$ be the normal four-group. In $\operatorname{Sub}(A_4)$:
+
+  $$\lbrace e \rbrace \lessdot \langle (1\,2)(3\,4) \rangle \lessdot V \lessdot A_4 \qquad\text{and}\qquad \lbrace e \rbrace \lessdot \langle (1\,2\,3) \rangle \lessdot A_4 .$$
+
+  The first chain has steps of prime index, so each step is a cover (a subgroup strictly between would have an order strictly between, dividing the larger and divisible by the smaller). In the second, a subgroup strictly between $\langle (1\,2\,3) \rangle$ and $A_4$ would have order $6$, and $A_4$ has none ([[grp.permutations.a4-no-subgroup-of-order-6]]). So $\operatorname{Sub}(A_4)$ has maximal chains from $\lbrace e \rbrace$ to $A_4$ of lengths $3$ and $2$, and by [[grp.order.modular-chain-lengths]] it is not modular. A pentagon is visible: $\langle (1\,2\,3) \rangle$ meets $\langle (1\,2)(3\,4) \rangle$ and $V$ in $\lbrace e \rbrace$ (coprime orders), and its join with either has order divisible by $6$, so is $A_4$; so $\lbrace e \rbrace, \langle (1\,2)(3\,4) \rangle, V, \langle (1\,2\,3) \rangle, A_4$ form a copy of $N_5$. Its normal subgroups, by contrast, form the chain $\lbrace e \rbrace < V < A_4$ ([[grp.zoo.a4-normal-subgroups]]), which is distributive.
+source:
+  path: lessons/groups/order/12-modular-lattice.md
+  first: 672
+  last: 678
+references:
+- grp.order.modular-chain-lengths
+- grp.permutations.a4-no-subgroup-of-order-6
+- grp.zoo.a4-normal-subgroups

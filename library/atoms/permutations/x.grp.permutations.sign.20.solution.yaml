@@ -1,0 +1,42 @@
+id: x.grp.permutations.sign.20.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  *Step 1: the count without signs.* We show $\sum_{\sigma \in S_n} y^{c(\sigma)} = y(y + 1) \cdots (y + n - 1)$ by induction on $n$. For $n = 1$ both sides are $y$. Let $n \ge 2$. For $\sigma \in S_n$ define $\sigma' \in S_{n-1}$ by cutting $n$ out of its cycle: $\sigma'(i) = \sigma(i)$ if $\sigma(i) \ne n$, and $\sigma'(i) = \sigma(n)$ if $\sigma(i) = n$, for $1 \le i \le n - 1$. (If $\sigma(n) = n$ the second case does not occur. If $\sigma(n) \ne n$, the values of $\sigma'$ are the values of $\sigma$ other than $n$, each once, so $\sigma'$ is a permutation of $\lbrace 1, \dots, n-1 \rbrace$.) If $\sigma$ fixes $n$, then $c(\sigma) = c(\sigma') + 1$. Otherwise the cycle $(\cdots\ p\ \,n\ \,\sigma(n)\ \cdots)$ of $\sigma$ through $n$, of length at least $2$, becomes $(\cdots\ p\ \,\sigma(n)\ \cdots)$ and no cycle disappears, so $c(\sigma) = c(\sigma')$.
+
+  Conversely, a given $\rho \in S_{n-1}$ is $\sigma'$ for exactly $n$ permutations $\sigma$: the one that agrees with $\rho$ and fixes $n$, and for each $p \in \lbrace 1, \dots, n - 1 \rbrace$ the one that inserts $n$ after $p$ ($\sigma(p) = n$, $\sigma(n) = \rho(p)$, and $\sigma(i) = \rho(i)$ otherwise). These are different, and every $\sigma$ with $\sigma' = \rho$ is one of them, with $p = \sigma^{-1}(n)$ when $\sigma(n) \ne n$. So
+
+  $$\sum_{\sigma \in S_n} y^{c(\sigma)} = \sum_{\rho \in S_{n-1}} \big(y \cdot y^{c(\rho)} + (n - 1)\, y^{c(\rho)}\big) = (y + n - 1) \sum_{\rho \in S_{n-1}} y^{c(\rho)} ,$$
+
+  and the induction hypothesis gives the claim.
+
+  *Step 2: the signs.* By [[grp.permutations.sign-formulas]], $\operatorname{sgn}(\sigma) = (-1)^{n - c(\sigma)} = (-1)^n (-1)^{c(\sigma)}$. So, putting $y = -x$ in Step 1,
+
+  $$\sum_{\sigma} \operatorname{sgn}(\sigma)\, x^{c(\sigma)} = (-1)^n \sum_{\sigma} (-x)^{c(\sigma)} = (-1)^n (-x)(-x + 1) \cdots (-x + n - 1) = x(x - 1) \cdots (x - n + 1) ,$$
+
+  taking one factor $-1$ out of each of the $n$ factors.
+
+  *The deduction.* At $x = 1$ the left side is the number of even permutations minus the number of odd ones, and for $n \ge 2$ the right side has the factor $x - 1 = 0$. So the two numbers are equal. $\blacksquare$
+source:
+  path: lessons/groups/permutations/05-sign.md
+  first: 1016
+  last: 1049
+solves: x.grp.permutations.sign.20
+techniques:
+- atom: tech.count-by-successive-choices
+  citation: '[[tech.count-by-successive-choices]].'
+references:
+- grp.permutations.order-of-sn
+- grp.permutations.sign-formulas
+- tech.count-by-successive-choices
+annotations:
+  packaging:
+  - Induction on $n$, through a map $S_n \to S_{n-1}$ all of whose fibres have $n$ elements; then a substitution.
+  technique_note:
+  - '[[tech.count-by-successive-choices]].'
+  related_uses:
+  - Choosing a permutation one point at a time, with a known number of options at each step, is also how
+    $|S_n| = n!$ is counted in [[grp.permutations.order-of-sn]]; Exercise 12 gives the half-even statement
+    for every subgroup containing an odd permutation; the coefficients of $y(y+1)\cdots(y+n-1)$ count
+    permutations by their number of cycles.

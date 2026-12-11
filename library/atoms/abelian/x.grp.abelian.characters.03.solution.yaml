@@ -1,0 +1,23 @@
+id: x.grp.abelian.characters.03.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** A, B, C, D, E. Lines F and G do not belong.
+
+  A introduces $\chi$ and $S$. B needs $\chi$ and introduces $h$. C needs $h$. D reindexes the sum by the bijection of C and uses that $\chi$ is a homomorphism. E uses D and the property of $h$ from B. Line F is false: the triangle inequality gives only $|S| \le |G|$, and here the sum is $0$. Line G is false: $\chi(h)^{|G|} = 1$ says only that $\chi(h)$ is a root of unity, for example $i^4 = 1$ with $i \ne 1$.
+source:
+  path: lessons/groups/abelian/08-characters.md
+  first: 686
+  last: 709
+solves: x.grp.abelian.characters.03
+techniques: []
+references:
+- grp.abelian.orthogonality-relations
+annotations:
+  technique_note:
+  - None from the registry. The proof reindexes a sum over the group by a translation, a move not yet
+    recorded in the registry (it is the move of Proof A of [[grp.abelian.orthogonality-relations]]).
+  related_uses:
+  - The same reindexing proves the second orthogonality relation, with the dual group in place of $G$,
+    and it is how Exercise 15 shows a sum over a subgroup of characters to be $0$.

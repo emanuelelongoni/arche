@@ -1,0 +1,32 @@
+id: grp.homs.powers-near-one.proof-binomial-induction
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof of the lemma: expand $(1 + p^j u)^p$.**
+
+  *Idea.* Raising $1 + p^j u$ to the $p$-th power multiplies the "distance from $1$" by exactly $p$: the linear term of the binomial expansion contributes $p^{j+1}u$ and every other term is divisible by $p^{j+2}$. Carrying the exact power, not just a divisibility, through the induction is what makes the conclusion usable for orders.
+
+  It is enough to prove the case $k = 1$, in the form: *if $x = 1 + p^j u$ with $p \nmid u$ (and $j \ge 2$ when $p = 2$), then $x^p = 1 + p^{j+1} u'$ with $p \nmid u'$.* The general case follows by induction on $k$: $x^{p^0} = x = 1 + p^j u$ gives $k = 0$, and if $x^{p^k} = 1 + p^{j+k} u_k$ with $p \nmid u_k$, apply the case $k = 1$ to $x^{p^k}$, with $j + k$ in place of $j$ (still $\ge 2$ when $p = 2$): $x^{p^{k+1}} = (x^{p^k})^p = 1 + p^{j+k+1} u_{k+1}$ with $p \nmid u_{k+1}$.
+
+  By the binomial theorem,
+
+  $$x^p = (1 + p^j u)^p = 1 + p \cdot p^j u + \sum_{i=2}^{p-1} \binom{p}{i} p^{ij} u^i + p^{pj} u^p .$$
+
+  For $1 \le i \le p - 1$, the prime $p$ divides $\binom{p}{i} = \frac{p!}{i!\,(p-i)!}$, because $p$ divides the numerator and no factor of the denominator, each being less than $p$. So for $2 \le i \le p - 1$ the term $\binom{p}{i} p^{ij} u^i$ is divisible by $p \cdot p^{2j} = p^{2j+1}$, and $2j + 1 \ge j + 2$ because $j \ge 1$. The last term $p^{pj} u^p$ is divisible by $p^{j+2}$ when $pj \ge j + 2$, that is $(p - 1)j \ge 2$: this holds when $p \ge 3$ (and $j \ge 1$), and when $p = 2$ and $j \ge 2$. So
+
+  $$x^p = 1 + p^{j+1} u + p^{j+2} w = 1 + p^{j+1}(u + p w)$$
+
+  for an integer $w$. Put $u' = u + pw$; since $p \nmid u$, also $p \nmid u'$. $\blacksquare$
+source:
+  path: lessons/groups/homomorphisms/10-aut-of-cyclic.md
+  first: 264
+  last: 283
+cited_uses: []
+legacy_target: grp.homs.powers-near-one
+references: []
+annotations:
+  uses_note:
+  - The binomial theorem; that $p$ divides $\binom{p}{i}$ for $0 < i < p$.
+  packaging:
+  - Induction on $k$, with the strengthened statement "exactly $p^{j+k}$" as the induction hypothesis.

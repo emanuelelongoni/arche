@@ -1,0 +1,28 @@
+id: x.grp.products.semidirect-product.09.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** (c), (g), (b), (d), (f). Lines (a) and (e) do not belong.
+
+  Line (c) sets up what is to be shown. Line (g) computes $gx$ by the product rule. Line (b) multiplies this $gx$ on the right by $g^{-1}$, which it writes out by the inverse formula of [[grp.products.semidirect-product-is-a-group]]. Line (d) simplifies the expression that line (b) reached, and line (f) concludes from the form that line (d) reached. Each line works on the result of the one before, so no other order is a proof.
+
+  Line (a) uses a hypothesis that is not available: $N$ need not be abelian, and the conclusion does not need it, since $m\, \varphi_k(n)\, m^{-1}$ is in $N$ whatever $N$ is. Line (e) is false: a homomorphism turns a product into a product, but $\varphi_{k^{-1}}(m^{-1})$ is not a product, and the right side mixes two different automorphisms.
+source:
+  path: lessons/groups/products/07-semidirect-product.md
+  first: 783
+  last: 808
+solves: x.grp.products.semidirect-product.09
+techniques: []
+references:
+- grp.products.semidirect-product-is-a-group
+- grp.products.semidirect-structure
+- tech.act-on-normal-subgroup-by-automorphisms
+- tech.show-normal-as-a-kernel
+annotations:
+  technique_note:
+  - None from the registry. The proof is a direct computation with the product rule.
+  related_uses:
+  - The proof of [[grp.products.semidirect-structure]] reaches the same conclusion through a kernel ([[tech.show-normal-as-a-kernel]]);
+    the formula $(m, k)(n, e)(m, k)^{-1} = (m \varphi_k(n) m^{-1}, e)$ says that $G$ acts on $\widehat{N}$
+    by automorphisms, the situation of [[tech.act-on-normal-subgroup-by-automorphisms]].

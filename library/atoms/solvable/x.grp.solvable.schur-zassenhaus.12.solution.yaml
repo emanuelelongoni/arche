@@ -1,0 +1,29 @@
+id: x.grp.solvable.schur-zassenhaus.12.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  **Missing step.** "$(HA/A) \cap (N/A)$ is trivial, because $HA \cap N = A(H \cap N) = A$."
+
+  **Reason.** By the correspondence theorem $(HA/A) \cap (N/A) = (HA \cap N)/A$. Dedekind's law ([[grp.cosets.dedekind-law]]), applied with $A \le N$, gives $AH \cap N = A(H \cap N)$, and $H \cap N = 1$. So the intersection is $A/A$, the trivial subgroup of $G/A$. Without this step $HA/A$ is only a supplement of $N/A$ (a subgroup whose product with it is everything), and the induction hypothesis, which is about complements, cannot be applied.
+source:
+  path: lessons/groups/solvable/07-schur-zassenhaus.md
+  first: 777
+  last: 796
+solves: x.grp.solvable.schur-zassenhaus.12
+techniques:
+- atom: tech.apply-dedekind-modular-law
+  citation: '[[tech.apply-dedekind-modular-law]], [[tech.work-in-a-quotient]].'
+- atom: tech.work-in-a-quotient
+  citation: '[[tech.apply-dedekind-modular-law]], [[tech.work-in-a-quotient]].'
+references:
+- grp.cosets.dedekind-law
+- grp.products.complements-in-intermediate-and-quotient
+- grp.solvable.schur-zassenhaus-conjugacy.proof-reduce-to-abelian-or-to-sylow
+- tech.apply-dedekind-modular-law
+- tech.work-in-a-quotient
+annotations:
+  technique_note:
+  - '[[tech.apply-dedekind-modular-law]], [[tech.work-in-a-quotient]].'
+  related_uses:
+  - '[[grp.solvable.schur-zassenhaus-conjugacy.proof-reduce-to-abelian-or-to-sylow]]; [[grp.products.complements-in-intermediate-and-quotient]].'

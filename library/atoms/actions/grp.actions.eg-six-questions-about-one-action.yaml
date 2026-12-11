@@ -1,0 +1,24 @@
+id: grp.actions.eg-six-questions-about-one-action
+kind: example
+cluster: actions
+status: draft
+body: |-
+  **Example (six questions to put to an action).** Faced with an action, ask in turn: (1) what are the orbits; (2) what are the stabilisers, and which points are fixed; (3) what is the kernel; (4) what does orbit–stabiliser give; (5) what is the orbit equation; (6) how are the stabilisers related by conjugation. Usually only some of the answers carry information, and part of the skill is to see which. Keep two sides apart: orbits and fixed points are subsets of $X$, the side acted on; stabilisers and the kernel are subgroups of $G$, the acting side. When $X$ is $G$ itself, or a set built from $G$, the two sides are easily confused.
+
+  Here are the six answers for $D_4$ acting on the corners of the square.
+
+  1. *Orbits.* The quarter turn $r$ sends $1 \mapsto 2 \mapsto 3 \mapsto 4$, so the orbit of $1$ is all four corners. The action is transitive, with one orbit.
+  2. *Stabilisers and fixed points.* A symmetry fixing corner $1$ fixes the diagonal through $1$ and $3$; besides $e$, the only one is the reflection $s = (2\,4)$ in that diagonal. So $G_1 = \lbrace e, s \rbrace$. Likewise $G_3 = \lbrace e, s \rbrace$ and $G_2 = G_4 = \lbrace e, r^2 s \rbrace$ with $r^2 s = (1\,3)$. No corner is fixed by the whole group.
+  3. *Kernel.* $G_1 \cap G_2 = \lbrace e \rbrace$, so the kernel is trivial and the action is faithful: a symmetry of the square is determined by what it does to the corners.
+  4. *Orbit–stabiliser.* $4 \times 2 = 8 = |D_4|$.
+  5. *Orbit equation.* One representative, corner $1$, and no fixed points: $4 = [D_4 : G_1]$.
+  6. *Conjugacy.* $r G_1 r^{-1} = \lbrace e, r s r^{-1} \rbrace$, and $r s r^{-1} = (r(2)\ r(4)) = (3\,1)$, so $r G_1 r^{-1} = G_2$, as [[grp.actions.stabilisers-conjugate]] requires for $2 = r \cdot 1$. The stabilisers are not all equal, so $G_1$ is not normal. Corners $1$ and $3$ are different points with the same stabiliser.
+
+  The answers to (2) and (3) together show that the action is faithful and transitive but not regular: each stabiliser has order $2$. In [[grp.actions.pair-rotations-and-four-group]] the subgroups $C_4$ and $V$ of $D_4$ act regularly on the same corners. Exercise 1 asks the first question for the other subgroups of $D_4$.
+source:
+  path: lessons/groups/actions/03-transitive-and-regular.md
+  first: 336
+  last: 349
+references:
+- grp.actions.pair-rotations-and-four-group
+- grp.actions.stabilisers-conjugate

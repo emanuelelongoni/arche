@@ -1,0 +1,33 @@
+id: grp.series.fitting-decomposition-of-a-linear-map.proof-ranks-of-powers-stabilise
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof B of the theorem on linear maps: the ranks of the powers stop falling.**
+
+  *Idea.* The ranks of $T^0, T^1, T^2, \dots$ are a non-increasing sequence of integers between $0$ and $d$. At the step where the rank stops falling, $T^n$ maps its image onto itself, so it is injective there by a count of dimensions; and the dimensions of the image and the kernel add up to $d$.
+
+  Let $\rho_k = \dim \operatorname{im} T^k$. Since $\operatorname{im} T^{k+1} \le \operatorname{im} T^k$, we have $d = \rho_0 \ge \rho_1 \ge \cdots \ge 0$. The $d + 2$ integers $\rho_0, \dots, \rho_{d+1}$ lie between $0$ and $d$, so they are not all different: there is $n \le d$ with $\rho_n = \rho_{n+1}$. A subspace of the same finite dimension as a space containing it is that space, so $\operatorname{im} T^{n+1} = \operatorname{im} T^n$, and then $\operatorname{im} T^m = \operatorname{im} T^n$ for all $m \ge n$ by part 2 of [[grp.series.endomorphism-chains-stabilise]]. Put $H = \operatorname{im} T^n$ and $K = \ker T^n$.
+
+  Let $S : H \to H$ be the restriction of $T^n$. It is onto, because $T^n(H) = \operatorname{im} T^{2n} = H$. By the rank–nullity formula for $S$, $\dim \ker S = \dim H - \dim H = 0$. So $H \cap K = \ker S = 0$. By the rank–nullity formula for $T^n$ on $V$, $\dim H + \dim K = d$. Hence
+
+  $$\dim (H + K) = \dim H + \dim K - \dim (H \cap K) = d ,$$
+
+  so $H + K = V$, and $V = H \oplus K$. The restriction of $T$ to $H$ maps $H$ onto $\operatorname{im} T^{n+1} = H$, so it is invertible, again by rank–nullity. If $v \in K$ then $T^n(Tv) = T(T^n v) = 0$, so $T(K) \le K$, and $T^n$ is $0$ on $K$. Finally the kernels are constant from $n$ on as well, because $\dim \ker T^m = d - \rho_m$ and $\ker T^n \le \ker T^m$ for $m \ge n$. $\blacksquare$
+source:
+  path: lessons/groups/series/12-fitting-lemma.md
+  first: 445
+  last: 462
+cited_uses:
+- atom: grp.series.endomorphism-chains-stabilise
+  citation: The rank–nullity formula and the dimension formula for a sum of two subspaces, from linear
+    algebra; [[grp.series.endomorphism-chains-stabilise]], part 2.
+legacy_target: grp.series.fitting-decomposition-of-a-linear-map
+references:
+- grp.series.endomorphism-chains-stabilise
+annotations:
+  uses_note:
+  - The rank–nullity formula and the dimension formula for a sum of two subspaces, from linear algebra;
+    [[grp.series.endomorphism-chains-stabilise]], part 2.
+  packaging:
+  - Direct, by counting dimensions.

@@ -1,0 +1,16 @@
+id: grp.abelian.false-quotient-of-reduced-is-reduced.witness
+kind: witness
+cluster: abelian
+status: draft
+body: |-
+  $\mathbb{Z}[1/p]$ is reduced: it is a subgroup of $\mathbb{Q}$, the divisible subgroups of $\mathbb{Q}$ are $0$ and $\mathbb{Q}$ ([[grp.abelian.false-subgroup-of-divisible-is-divisible]]), and $\mathbb{Z}[1/p] \ne \mathbb{Q}$. Its quotient $\mathbb{Z}[1/p]/\mathbb{Z} = \mathbb{Z}(p^\infty)$ is divisible and not $0$. More drastically, Proof A of [[grp.abelian.embeds-in-divisible]] writes every abelian group, divisible ones included, as a quotient of a group $\mathbb{Z}^{(G)}$, which is reduced because a non-zero function $c$ with integer values has a value $c(y) \ne 0$ that is not divisible by $2\lvert c(y) \rvert$.
+
+  *Where the argument fails.* An element $x + N$ of $A/N$ is divisible by $n$ as soon as $x - ny \in N$ for some $y$: the subgroup $N$ absorbs the error. In $\mathbb{Z}[1/p]/\mathbb{Z}$ the class of $1/p^k$ is $q$ times a class, for a prime $q \ne p$, because $1/p^k - q \cdot (a/p^k)$ is an integer when $aq \equiv 1 \pmod{p^k}$, although $1/(qp^k) \notin \mathbb{Z}[1/p]$.
+source:
+  path: lessons/groups/abelian/11-divisible.md
+  first: 679
+  last: 687
+refutes: grp.abelian.false-quotient-of-reduced-is-reduced
+references:
+- grp.abelian.embeds-in-divisible
+- grp.abelian.false-subgroup-of-divisible-is-divisible

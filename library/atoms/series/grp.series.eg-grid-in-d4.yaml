@@ -1,0 +1,28 @@
+id: grp.series.eg-grid-in-d4
+kind: example
+cluster: series
+status: draft
+body: |-
+  **Example (a grid with a subnormal series that is not normal).** Permutations compose right to left, $(\sigma\tau)(x) = \sigma(\tau(x))$, as everywhere in this library. Label the corners of a square $1, 2, 3, 4$ anticlockwise, and let $r = (1\,2\,3\,4)$ and $s = (2\,4)$, so that $D_4 = \lbrace e, r, r^2, r^3, s, rs, r^2 s, r^3 s \rbrace$ with $r^2 = (1\,3)(2\,4)$, $rs = (1\,2)(3\,4)$, $r^2 s = (1\,3)$ and $r^3 s = (1\,4)(2\,3)$. Take
+
+  $$\mathcal{H}:\ D_4 \ \ge\ \langle r \rangle \ \ge\ 1, \qquad \mathcal{K}:\ D_4 \ \ge\ \langle r^2, s \rangle \ \ge\ \langle s \rangle \ \ge\ 1 .$$
+
+  Here $\langle r^2, s \rangle = \lbrace e, r^2, s, r^2 s \rbrace$. Both are subnormal: $\langle r \rangle$ has index $2$ in $D_4$, and so does each term of $\mathcal{K}$ in the one before, and a subgroup of index $2$ is normal ([[grp.cosets.index-two-normal]]); the last term $1$ of $\mathcal{H}$ has index $4$ in $\langle r \rangle$, but $1$ is normal in every group. The series $\mathcal{K}$ is not a normal series, because $\langle s \rangle$ is not normal in $D_4$: $r s r^{-1} = r^2 s \notin \langle s \rangle$. So $m = 2$, $n = 3$ and the grid has $6$ cells.
+
+  *The terms $H_{i,j} = H_{i+1}(H_i \cap K_j)$.* For $i = 0$: $\langle r \rangle K_j$, which is $D_4$ for $j = 0, 1, 2$ (each $K_j$ with $j \le 2$ contains $s \notin \langle r \rangle$, and a subgroup strictly containing $\langle r \rangle$ is $D_4$) and $\langle r \rangle$ for $j = 3$. For $i = 1$: $\langle r \rangle \cap K_j$, which is $\langle r \rangle$, $\langle r^2 \rangle$, $1$, $1$ for $j = 0, 1, 2, 3$. So
+
+  $$\mathcal{H}^\ast:\ D_4 \ \ge\ D_4 \ \ge\ D_4 \ \ge\ \langle r \rangle \ \ge\ \langle r^2 \rangle \ \ge\ 1 \ \ge\ 1, \qquad \text{factors } 1, 1, C_2, C_2, C_2, 1 .$$
+
+  *The terms $K_{j,i} = K_{j+1}(K_j \cap H_i)$.* For $j = 0$: $\langle r^2, s \rangle H_i$, which is $D_4$, $D_4$, $\langle r^2, s \rangle$ for $i = 0, 1, 2$. For $j = 1$: $\langle s \rangle (\langle r^2, s \rangle \cap H_i)$, which is $\langle r^2, s \rangle$, $\langle s \rangle \langle r^2 \rangle = \langle r^2, s \rangle$, $\langle s \rangle$. For $j = 2$: $\langle s \rangle \cap H_i$, which is $\langle s \rangle$, $1$, $1$. So
+
+  $$\mathcal{K}^\ast:\ D_4 \ \ge\ D_4 \ \ge\ \langle r^2, s \rangle \ \ge\ \langle r^2, s \rangle \ \ge\ \langle s \rangle \ \ge\ 1 \ \ge\ 1, \qquad \text{factors } 1, C_2, 1, C_2, C_2, 1 .$$
+
+  *The matching.* The $(i,j)$ factor of $\mathcal{H}^\ast$ stands at position $3i + j$, the $(j,i)$ factor of $\mathcal{K}^\ast$ at position $2j + i$. The three non-trivial pairs are: $(0,2)$, $D_4/\langle r \rangle$, with $(2,0)$, $\langle s \rangle / 1$; $(1,0)$, $\langle r \rangle / \langle r^2 \rangle$, with $(0,1)$, $D_4 / \langle r^2, s \rangle$; and $(1,1)$, $\langle r^2 \rangle / 1$, with $(1,1)$, $\langle r^2, s \rangle / \langle s \rangle$. The top factor of $\mathcal{H}$ is matched with the bottom factor of $\mathcal{K}$. That pair is perspective directly: $\langle s \rangle \le D_4$, $D_4 = \langle r \rangle \langle s \rangle$ and $\langle r \rangle \cap \langle s \rangle = 1$.
+
+  The series $\mathcal{K}$ was already a composition series, and $\mathcal{K}^\ast$ only repeats its terms. Deleting the repetitions gives $D_4 > \langle r \rangle > \langle r^2 \rangle > 1$ and $D_4 > \langle r^2, s \rangle > \langle s \rangle > 1$, two composition series with three factors $C_2$ each.
+source:
+  path: lessons/groups/series/04-schreier-refinement.md
+  first: 379
+  last: 397
+references:
+- grp.cosets.index-two-normal

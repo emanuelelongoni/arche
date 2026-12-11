@@ -1,0 +1,31 @@
+id: x.grp.order.well-defined-map.03.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** (a) Image $\lbrace 0, 1, 4 \rbrace$; classes $\lbrace 0, 4 \rbrace$, $\lbrace 1, 3, 5, 7 \rbrace$, $\lbrace 2, 6 \rbrace$; $\beta$ sends them to $0$, $1$, $4$. (b) Image $\lbrace 0, 2, 4, 6 \rbrace$; classes $\lbrace 0, 4 \rbrace$, $\lbrace 1, 5 \rbrace$, $\lbrace 2, 6 \rbrace$, $\lbrace 3, 7 \rbrace$; $\beta$ sends them to $0$, $2$, $4$, $6$.
+
+  (a) The squares modulo $8$ of $0, 1, \dots, 7$ are $0, 1, 4, 1, 0, 1, 4, 1$. The classes of the kernel are the non-empty fibres ([[grp.order.canonical-factorisation]]), read off from this list. The sizes add up: $2 + 4 + 2 = 8$.
+
+  (b) The doubles are $0, 2, 4, 6, 0, 2, 4, 6$. The fibres are as stated, and $2 + 2 + 2 + 2 = 8$.
+
+  (c) $g$ is a homomorphism of the additive group $\mathbb{Z}/8$, with kernel $K = \lbrace 0, 4 \rbrace$. If $g(a) = y$, then $g(x) = y$ exactly when $g(x - a) = 0$, that is $x - a \in K$, that is $x \in a + K$. So each non-empty fibre is a coset of $K$ and has $|K| = 2$ elements. Squaring is not a homomorphism of the additive group, since $(1 + 1)^2 = 4$ while $1^2 + 1^2 = 2$, and nothing forces its fibres to have one size.
+source:
+  path: lessons/groups/order/03-well-defined-map.md
+  first: 495
+  last: 518
+solves: x.grp.order.well-defined-map.03
+techniques:
+- atom: tech.fibres-are-cosets
+  citation: '[[tech.fibres-are-cosets]].'
+references:
+- grp.actions.transporter-is-coset
+- grp.homs.first-isomorphism
+- grp.order.canonical-factorisation
+- tech.fibres-are-cosets
+annotations:
+  technique_note:
+  - '[[tech.fibres-are-cosets]].'
+  related_uses:
+  - That all non-empty fibres of a homomorphism are cosets of the kernel is the step from the canonical
+    factorisation to [[grp.homs.first-isomorphism]]; for an action it is [[grp.actions.transporter-is-coset]].

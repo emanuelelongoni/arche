@@ -1,0 +1,27 @@
+id: x.grp.series.series-and-refinements.10.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Answer.** Step (3).
+
+  Normality is not transitive: from $N_j \trianglelefteq N \trianglelefteq G$ nothing follows about conjugating $N_j$ by elements of $G$ outside $N$. The claim is false. In $S_4$ take $N = V_4$, with the normal series $V_4 \ge \langle (1\,2)(3\,4) \rangle \ge 1$ of $V_4$, and the normal series $S_4/V_4 \ge A_4/V_4 \ge 1$ of the quotient. The spliced series $S_4 \ge A_4 \ge V_4 \ge \langle (1\,2)(3\,4) \rangle \ge 1$ is not normal: conjugation by $(1\,3)$ sends $(1\,2)(3\,4)$ to $(1\,4)(2\,3)$.
+
+  Step (3) becomes correct if each $N_j$ is characteristic in $N$, since a characteristic subgroup of a normal subgroup is normal ([[grp.homs.characteristic-subgroup]]). Steps (1), (2) and (4) are correct as they stand; (1) is part 3 of [[grp.series.splicing-series]].
+source:
+  path: lessons/groups/series/02-series-and-refinements.md
+  first: 695
+  last: 718
+solves: x.grp.series.series-and-refinements.10
+techniques: []
+references:
+- grp.homs.characteristic-subgroup
+- grp.pgroups.false-normality-transitive
+- grp.series.splicing-series
+- grp.series.subnormal-subgroup
+annotations:
+  technique_note:
+  - None from the registry. Each step is tested against the definition of a normal subgroup.
+  related_uses:
+  - The same slip is [[grp.pgroups.false-normality-transitive]]; subnormal subgroups of defect $2$ ([[grp.series.subnormal-subgroup]])
+    are exactly where it bites.

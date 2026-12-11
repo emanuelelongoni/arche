@@ -1,0 +1,41 @@
+id: x.grp.series.series-and-refinements.02.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Answer.** (a), (d) and (e) are subnormal series (indeed normal series); (b) and (c) are not. The factors are $C_2, C_2, C_3$ for (a), $C_2, C_2, C_3$ for (d) and $C_2, C_3, C_2$ for (e). All three are pairwise equivalent.
+
+  From $s r s^{-1} = r^{-1}$ we get $r s r^{-1} = r^2 s$, and more generally $r^k s r^{-k} = r^{2k} s$. The subgroup $\langle r^2, s \rangle$ consists of $e, r^2, r^4, s, r^2 s, r^4 s$; it has order $6$ and index $2$. The subgroup $\langle r^3, s \rangle$ consists of $e, r^3, s, r^3 s$; it has order $4$.
+
+  (a) $\langle r \rangle$ has index $2$, so it is normal ([[grp.cosets.index-two-normal]]). $\langle r^2 \rangle$ is normal in the cyclic group $\langle r \rangle$, and in fact in $D_6$, since $s r^2 s^{-1} = r^{-2}$. The factors have orders $2$, $6/3 = 2$ and $3$.
+
+  (b) $\langle s \rangle$ is not normal in $\langle r^2, s \rangle$: $r^2 s r^{-2} = r^4 s \notin \langle s \rangle$. Not a subnormal series.
+
+  (c) $\langle r^3, s \rangle$ is not normal in $D_6$: $r s r^{-1} = r^2 s$ is not among $e, r^3, s, r^3 s$. Not a subnormal series, although $\langle s \rangle$ is normal in $\langle r^3, s \rangle$.
+
+  (d) $\langle r^2, s \rangle$ has index $2$; $\langle r^2 \rangle$ has index $2$ in it and is normal in $D_6$, as in (a). Factors of orders $2$, $2$, $3$.
+
+  (e) $\langle r^3 \rangle$ is normal in $D_6$: $r^3$ commutes with $r$, and $s r^3 s^{-1} = r^{-3} = r^3$. Factors of orders $2$, $6/2 = 3$ and $2$.
+
+  Every factor has prime order and is therefore cyclic. The three lists each consist of two copies of $C_2$ and one of $C_3$, so (a), (d) and (e) are pairwise equivalent ([[grp.series.refinement]]).
+source:
+  path: lessons/groups/series/02-series-and-refinements.md
+  first: 475
+  last: 508
+solves: x.grp.series.series-and-refinements.02
+techniques: []
+references:
+- grp.cosets.index-two-normal
+- grp.series.normal-closure-series
+- grp.series.refinement
+- grp.zoo.dn
+annotations:
+  technique_note:
+  - None from the registry. Each chain is tested against the definition, one step at a time, using the
+    relation $r^k s r^{-k} = r^{2k} s$.
+  related_uses:
+  - 'The relation $r s r^{-1} = r^2 s$ is the computation that decides normality in every dihedral group
+    ([[grp.zoo.dn]]). In (c), $\langle s \rangle$ is normal in $\langle r^3, s \rangle$ but not subnormal
+    in $D_6$ at all: its normal closure in $D_6$ is $\langle r^2, s \rangle$, and its normal closure in
+    $\langle r^2, s \rangle$ is $\langle r^2, s \rangle$ again, so the series of [[grp.series.normal-closure-series]]
+    never reaches $\langle s \rangle$.'

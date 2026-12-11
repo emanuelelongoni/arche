@@ -1,0 +1,36 @@
+id: x.grp.zoo.small-nonabelian-semidirect-products.14.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** $|N_{S_5}(P)| = 20$, and $N_{S_5}(P) = F_{20}$.
+
+  *How many subgroups of order $5$.* There are $5!/5 = 24$ five-cycles in $S_5$ (arrange the five points in a cycle, and divide by the five starting points). Each subgroup of order $5$ contains four of them, and two different subgroups of order $5$ meet only in $e$; so there are $24/4 = 6$ subgroups of order $5$.
+
+  *The normaliser.* Let $S_5$ act on its subgroups of order $5$ by conjugation. Any two five-cycles are conjugate in $S_5$ ([[grp.permutations.conjugacy-is-cycle-type]]), so any two subgroups of order $5$ are conjugate, and the action is transitive on the six of them. The stabiliser of $P$ is $N_{S_5}(P)$, so by [[grp.actions.orbit-stabiliser-finite-count]] it has $120/6 = 20$ elements.
+
+  *It is $F_{20}$.* The five-cycle $(0\,1\,2\,3\,4)$ is the translation $t_1$. For $f \in F_{20}$, (F3) gives $f t_1 f^{-1} = t_c$ with $c$ the multiplier of $f$, and $t_c = t_1^c \in P$. So every element of $F_{20}$ normalises $P$: $F_{20} \subseteq N_{S_5}(P)$. Both have $20$ elements, so they are equal.
+source:
+  path: lessons/groups/zoo/12-small-nonabelian-semidirect-products.md
+  first: 799
+  last: 818
+solves: x.grp.zoo.small-nonabelian-semidirect-products.14
+techniques:
+- atom: tech.act-by-conjugation-on-subgroups
+  citation: '[[tech.act-by-conjugation-on-subgroups]], [[tech.compare-sizes-to-force-equality]].'
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.act-by-conjugation-on-subgroups]], [[tech.compare-sizes-to-force-equality]].'
+references:
+- grp.actions.orbit-stabiliser-finite-count
+- grp.permutations.conjugacy-is-cycle-type
+- grp.sylow.counting
+- grp.zoo.a5-automorphisms
+- tech.act-by-conjugation-on-subgroups
+- tech.compare-sizes-to-force-equality
+annotations:
+  technique_note:
+  - '[[tech.act-by-conjugation-on-subgroups]], [[tech.compare-sizes-to-force-equality]].'
+  related_uses:
+  - The six subgroups of order $5$ are the Sylow $5$-subgroups of $S_5$, and $6 \equiv 1$ modulo $5$ ([[grp.sylow.counting]]).
+    The action of $S_5$ on them gives a map $S_5 \to S_6$, which reappears in [[grp.zoo.a5-automorphisms]].
+    Exercise 7 is the same computation for seven points.

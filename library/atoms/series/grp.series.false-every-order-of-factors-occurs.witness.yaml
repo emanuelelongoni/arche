@@ -1,0 +1,15 @@
+id: grp.series.false-every-order-of-factors-occurs.witness
+kind: witness
+cluster: series
+status: draft
+body: |-
+  $S_3$. Its only composition series is $S_3 > A_3 > 1$ ([[grp.series.eg-s3-a4-s4]]), with $C_2$ on top and $C_3$ below. A series with $C_3$ on top would need a normal subgroup of order $2$, and $S_3$ has none. Order $6$ is the least possible: a group of order less than $6$ has order $1$ or a prime or $4$, and its composition factors are all isomorphic to one another ($C_p$ for the one prime $p$ dividing the order), so there is only one ordering to find. At order $6$, $C_6$ realises both orderings and $S_3$ only one.
+
+  *Where the argument fails.* The top factor of a composition series is $G/M$ for a maximal normal subgroup $M$, and which simple groups occur as quotients of $G$ depends on the normal subgroups of $G$, not on its composition factors. Only the bottom factor in $S_3$ can be $C_3$, because $A_3$ is the only normal subgroup with a simple quotient.
+source:
+  path: lessons/groups/series/05-jordan-holder.md
+  first: 460
+  last: 468
+refutes: grp.series.false-every-order-of-factors-occurs
+references:
+- grp.series.eg-s3-a4-s4

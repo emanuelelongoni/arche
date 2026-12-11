@@ -1,0 +1,264 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.foundations.order-of-power",
+    "title": "Orders of powers",
+    "cluster": "grp.foundations",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.foundations.order-of-element",
+        "reason": "The definition of |g| as the least positive exponent is used throughout, and the criterion that g^k = e exactly when |g| divides k wherever an exponent of g is shown to be a multiple of |g|, for instance in both proofs of the solutions of x^m = e and in Proof B of the divisibility of |G|."
+      },
+      {
+        "id": "grp.foundations.distinct-powers",
+        "reason": "For an element of order n, g^i = g^j exactly when n divides i - j, so it has exactly n different powers; one of infinite order has its powers pairwise different. Both proofs of the powers of a power and both proofs of the solutions of x^m = e count with the first, the proof for infinite order uses the second, and Proof A of the divisibility of |G| uses the equivalence in both directions to show that each cycle has exactly n elements; several exercises, among them 4(e) and 7(a), also use it."
+      },
+      {
+        "id": "grp.foundations.order-of-power",
+        "reason": "The formula |g^k| = n / gcd(n, k) is used in both proofs of the powers of a power and both proofs of the solutions of x^m = e, in the pair and the example of translation by 8 modulo 12, in the false statements on the order of a power, on the order of a root and on equal orders, and in many exercises; with k = -1 it gives |c^-1| = |c|, for finite order by the formula and for infinite order by its part 2, in the remark after the theorem on a unique involution and in Exercises 16(e) and 17(c)."
+      },
+      {
+        "id": "grp.foundations.laws-of-exponents",
+        "reason": "Powers of powers and products of powers of one element are rewritten with the laws g^a g^b = g^(a+b) and (g^a)^b = g^(ab) throughout."
+      },
+      {
+        "id": "grp.foundations.cancellation",
+        "reason": "Proof A of the divisibility of |G| cancels x from g^i x = g^j x, and Proof B cancels the product of all the elements."
+      },
+      {
+        "id": "grp.foundations.translations-are-bijections",
+        "reason": "Proof B of the divisibility of |G| uses that x -> gx is a bijection of G, so that gx_1, ..., gx_N list every element once."
+      },
+      {
+        "id": "grp.foundations.generalised-associativity",
+        "reason": "Proof B of the divisibility of |G| writes a product of N factors without brackets and reorders it."
+      },
+      {
+        "id": "grp.foundations.order-of-conjugate",
+        "reason": "The proof that a unique involution is central uses that a conjugate has the same order; Exercise 16(c) uses that |xyx^-1| = |y|."
+      },
+      {
+        "id": "grp.foundations.finite-group-is-torsion",
+        "reason": "Proof A of the divisibility of |G|, Exercise 12(b) and the false statement on products of elements of finite order need every element of a finite group to have finite order."
+      },
+      {
+        "id": "grp.foundations.commuting-powers",
+        "reason": "For commuting elements (ab)^k = a^k b^k; used in Exercises 15, 16, 18 and 20, where the elements are powers of one element or commute by hypothesis."
+      },
+      {
+        "id": "grp.foundations.eg-orders-of-residues-mod-12",
+        "reason": "The first case of the pair takes the orders of the residues modulo 12 from this example's table; the pair recomputes the instances it quotes."
+      },
+      {
+        "id": "grp.foundations.eg-quarter-turn-and-shear",
+        "reason": "Witness 1 of the false statement on products of elements of finite order takes from it, without proof, that the quarter turn A has order 4 and the shear has infinite order."
+      },
+      {
+        "id": "grp.foundations.units-of-a-monoid",
+        "reason": "The remark closing the false statement on finite monoids uses that the invertible elements of a monoid form a group."
+      },
+      {
+        "id": "grp.foundations.units-mod-n-form-a-group",
+        "reason": "The pair and Exercises 7 and 11 work in the residues coprime to n under multiplication, which form a group."
+      },
+      {
+        "id": "grp.foundations.even-order-has-involution",
+        "reason": "Exercise 17(e) uses its parts 2 and 3, that a finite group has an involution exactly when its order is even, and then an odd number of them."
+      },
+      {
+        "id": "grp.zoo.s3",
+        "reason": "The witnesses to the false statements about products and about involutions, and Exercises 14 and 16, compute with permutations of three points."
+      },
+      {
+        "id": "grp.zoo.v4",
+        "reason": "Witness to the false statements that a central involution is unique and that x^m = e has gcd(m, |G|) solutions; Exercise 17(b)."
+      },
+      {
+        "id": "grp.zoo.q8",
+        "reason": "Exercise 17(a) and the false statement on groups of order n use the quaternion group, its one element of order 2 and its six elements of order 4."
+      },
+      {
+        "id": "grp.zoo.d4",
+        "reason": "Exercise 10 uses a quarter turn and a reflection of the square to show a hypothesis is needed."
+      },
+      {
+        "id": "grp.zoo.dn",
+        "reason": "Exercise 19 finds pairs of involutions whose product has order n among the symmetries of a regular polygon, modelled as maps of the residues modulo n."
+      },
+      {
+        "id": "grp.zoo.circle",
+        "reason": "Exercise 8 computes orders of complex roots of unity."
+      },
+      {
+        "id": "grp.permutations.cycle-decomposition",
+        "reason": "The example of translation by 8 modulo 12 reads the cycles as the cycle decomposition of the eighth power of a 12-cycle."
+      }
+    ],
+    "techniques": [
+      "tech.bezout-on-exponents",
+      "tech.compare-sizes-to-force-equality",
+      "tech.partition-and-compare-sizes",
+      "tech.act-on-itself-by-translation",
+      "tech.evaluate-a-product-two-ways",
+      "tech.transport-structure-along-an-isomorphism",
+      "tech.ask-what-the-proof-used",
+      "tech.drop-a-hypothesis",
+      "tech.search-the-small-groups-first",
+      "tech.test-against-infinite-groups",
+      "tech.realise-inside-a-concrete-group",
+      "tech.tabulate-and-guess",
+      "tech.compute-order-as-lcm",
+      "tech.fibres-are-cosets"
+    ],
+    "connections": [
+      {
+        "from": "grp.cosets.lagrange",
+        "rel": "generalises",
+        "to": "grp.foundations.order-divides-group-order",
+        "reason": "The set of powers of g is a subgroup with |g| elements, so Lagrange's theorem for that subgroup gives that |g| divides |G|."
+      },
+      {
+        "from": "grp.foundations.order-divides-group-order.proof-cycles-of-translation",
+        "rel": "same-idea-as",
+        "to": "grp.cosets.lagrange",
+        "reason": "The cycles {x, gx, ..., g^(n-1)x} of the proof are the right cosets of the subgroup of powers of g; the proof is Lagrange's argument for that one subgroup, without the word coset."
+      },
+      {
+        "from": "grp.foundations.order-divides-group-order.proof-cycles-of-translation",
+        "rel": "specialises",
+        "to": "grp.actions.orbit-stabiliser",
+        "reason": "The cycles are the orbits of the powers of g acting on G by left multiplication; every stabiliser is trivial, so every orbit has |g| elements."
+      },
+      {
+        "from": "grp.foundations.subgroups-of-cyclic",
+        "rel": "uses",
+        "to": "grp.foundations.powers-of-a-power",
+        "reason": "In a cyclic group of order n the subgroup generated by g^k equals that generated by g^gcd(n, k), which gives one subgroup for each divisor of n."
+      },
+      {
+        "from": "grp.foundations.subgroups-of-cyclic",
+        "rel": "uses",
+        "to": "grp.foundations.roots-of-identity-among-powers",
+        "reason": "The subgroup of order d of a cyclic group of order n is the set of solutions of x^d = e, which this theorem finds and counts."
+      },
+      {
+        "from": "grp.foundations.generators-of-cyclic",
+        "rel": "uses",
+        "to": "grp.foundations.powers-of-a-power",
+        "reason": "Part 3 says that g^k has the same powers as g exactly when gcd(n, k) = 1, which is the list of generators of a cyclic group of order n."
+      },
+      {
+        "from": "grp.foundations.generators-of-cyclic",
+        "rel": "uses",
+        "to": "grp.foundations.order-of-power-infinite",
+        "reason": "Part 3 says that an element of infinite order has exactly two powers with the same powers as itself, so an infinite cyclic group has exactly two generators."
+      },
+      {
+        "from": "grp.foundations.unique-involution-central",
+        "rel": "same-idea-as",
+        "to": "grp.sylow.normal-iff-unique",
+        "reason": "Both say that what is alone of its kind is fixed by conjugation; here the kind is the order of an element, there the order of a subgroup."
+      },
+      {
+        "from": "grp.foundations.false-product-of-finite-orders-finite",
+        "rel": "contrasts-with",
+        "to": "grp.foundations.order-of-commuting-product",
+        "reason": "Without commuting the order of ab can be anything, even infinite; for commuting a and b it divides lcm(|a|, |b|)."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/order_of_power.py"
+      ],
+      "attack": {
+        "date": "2026-12-05",
+        "objections": 21,
+        "open": 0,
+        "note": "two rounds: round 1 read the whole lesson; round 2 the 10 units changed or answered after round 1 (the front matter and introduction, the remark on a unique involution, one false statement, the proof by cycles, Exercises 4, 8, 9, 16, 17 and 20)"
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 93,
+      "last": 111,
+      "text": "# Orders of powers\n\nThroughout, $G$ is a group with identity $e$, written multiplicatively, and $g \\in G$. Powers $g^k$ are defined for every integer $k$ and obey the laws of exponents $g^a g^b = g^{a+b}$ and $(g^a)^b = g^{ab}$ ([[grp.foundations.laws-of-exponents]]). From the lesson [[lesson.grp.foundations.order-of-element]] this lesson takes three main facts (others are cited where they are used): the criterion that $g^k = e$ exactly when $|g|$ divides $k$ ([[grp.foundations.order-of-element]]); that for an element of order $n$, $g^i = g^j$ exactly when $n$ divides $i - j$, so that it has exactly $n$ different powers, $e, g, \\dots, g^{n-1}$, while an element of infinite order has its powers pairwise different ([[grp.foundations.distinct-powers]]); and the formula\n\n$$|g^k| = \\frac{n}{\\gcd(n, k)} \\qquad \\text{when } |g| = n \\text{ is finite}$$\n\n([[grp.foundations.order-of-power]]), which that lesson proves in two ways, together with its part 2: if $g$ has infinite order and $k \\ne 0$, then $g^k$ has infinite order. This lesson asks what else the exponent $k$ decides: which powers of $g^k$ there are, which powers of $g$ solve $x^m = e$, what happens for infinite order, and why $|g|$ divides $|G|$.\n\n*The set of powers.* For $x \\in G$ write $\\langle x \\rangle = \\lbrace x^m : m \\in \\mathbb{Z} \\rbrace$ for the set of all powers of $x$. A later lesson shows that this set is a subgroup, the subgroup generated by $x$ ([[grp.foundations.generated-subgroup]]); here only the set is used. By [[grp.foundations.distinct-powers]], $\\langle x \\rangle$ has exactly $|x|$ elements when $|x|$ is finite, and is infinite otherwise. One remark is used again and again: *a power of a power is a power.* If $y = x^a$, then $y^b = x^{ab}$ for every $b$, so $\\langle y \\rangle \\subseteq \\langle x \\rangle$. In particular $\\langle g^k \\rangle \\subseteq \\langle g \\rangle$ always, and any two powers of $g$ commute, since $g^a g^b = g^{a+b} = g^b g^a$.\n\n*Arithmetic.* For integers $a, b$, not both $0$, $\\gcd(a, b)$ is the greatest positive integer dividing both; it does not change when $a$ or $b$ is replaced by its negative, and $\\gcd(a, 0)$ is $a$ for $a \\ge 1$. Division with remainder and Bézout's identity (there are integers $u, v$ with $\\gcd(a, b) = ua + vb$) are used without proof. Three consequences of Bézout's identity are used often, each with its one-line reason.\n\n- **(E)** If $a$ divides $bc$ and $\\gcd(a, b) = 1$, then $a$ divides $c$. *Reason:* from $1 = ua + vb$, $c = uac + vbc$ is a sum of two multiples of $a$.\n- **(S)** If $c \\ge 1$ then $\\gcd(ca, cb) = c \\gcd(a, b)$. *Reason:* with $t = \\gcd(a, b) = ua + vb$, the number $ct$ divides $ca$ and $cb$, and every common divisor of $ca$ and $cb$ divides $u \\cdot ca + v \\cdot cb = ct$, so is at most $ct$.\n- **(C)** If $d = \\gcd(a, b)$ then $\\gcd(a/d, b/d) = 1$. *Reason:* divide $d = ua + vb$ by $d$ to get $1 = u(a/d) + v(b/d)$; a common divisor of $a/d$ and $b/d$ divides $1$.\n\n## Two cases first"
+    },
+    {
+      "first": 138,
+      "last": 139,
+      "text": "## Statements"
+    },
+    {
+      "first": 178,
+      "last": 179,
+      "text": "## Proofs"
+    },
+    {
+      "first": 316,
+      "last": 317,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 461,
+      "last": 462,
+      "text": "## Exercises"
+    },
+    {
+      "first": 960,
+      "last": 1037,
+      "text": "## Techniques in this lesson\n\n**[[tech.bezout-on-exponents]]: write $1$, or a $\\gcd$, as a combination and raise an element to it.** Used here in Proof A of [[grp.foundations.powers-of-a-power]] (to write $g^d$ as a power of $g^k$), in Proof B of [[grp.foundations.roots-of-identity-among-powers]] (to trade $m$ for $\\gcd(m, n)$), and in Exercises 10 and 18. Where else: [[grp.foundations.commuting-coprime-orders]], [[grp.products.crt]], [[grp.abelian.primary-decomposition]].\n\n**[[tech.compare-sizes-to-force-equality]]: prove one inclusion and count.** Used in Proof B of [[grp.foundations.powers-of-a-power]]. Where else: [[grp.foundations.subgroup]], [[grp.products.internal-direct-product]], [[grp.sylow.order-pq]].\n\n**[[tech.partition-and-compare-sizes]]: cut a finite set into pieces of equal size.** Used in Proof A of [[grp.foundations.order-divides-group-order]] and in Exercise 13. Where else: [[grp.cosets.lagrange]], [[grp.cosets.index-multiplicative]], [[grp.cosets.product-formula]].\n\n**[[tech.act-on-itself-by-translation]]: let the group permute its own elements by left multiplication.** Used in Proof A of [[grp.foundations.order-divides-group-order]], whose cycles are those of $x \\mapsto gx$, and in Exercise 13. Where else: [[grp.permutations.cayley]], [[grp.cosets.lagrange]], [[grp.sylow.existence]].\n\n**[[tech.evaluate-a-product-two-ways]]: compute one product in two ways.** Used in Proof B of [[grp.foundations.order-divides-group-order]], where the product of all elements is computed as $P$ and as $g^{|G|} P$. Where else: [[grp.foundations.group]], [[grp.foundations.exponent-two-abelian]], [[grp.homs.homomorphism]].\n\n**[[tech.transport-structure-along-an-isomorphism]]: carry a property across conjugation.** Used in the proof of [[grp.foundations.unique-involution-central]] and in Exercise 16(c). Where else: [[grp.actions.stabilisers-conjugate]], [[grp.permutations.conjugacy-is-cycle-type]], [[grp.homs.characteristic-subgroup]].\n\n**[[tech.ask-what-the-proof-used]]: mark where each hypothesis enters.** Used in the comparisons: Proof B of [[grp.foundations.order-divides-group-order]] uses commutativity at two marked steps, and Proof A of [[grp.foundations.powers-of-a-power]] uses only $g^n = e$, not that $n$ is least. Where else: [[grp.actions.orbit-stabiliser]], [[grp.actions.fixed-point-congruence]].\n\n**[[tech.drop-a-hypothesis]]: remove one hypothesis and look for a witness.** Used in [[grp.foundations.false-power-of-size-is-neutral-in-a-monoid]], [[grp.foundations.false-every-involution-is-central]] and [[grp.foundations.false-solutions-of-x-to-the-m-count-gcd]], and in Exercises 10(c) and 18(d). Where else: [[grp.foundations.false-every-element-has-finite-order]], [[grp.foundations.false-one-sided-cancellation-suffices]].\n\n**[[tech.search-the-small-groups-first]]: try $V_4$, $S_3$, $D_4$, $Q_8$.** Used for the witnesses of the false statements and in Exercises 14, 16 and 17. Where else: [[grp.zoo.counterexamples]], [[grp.zoo.s3]], [[grp.zoo.q8]].\n\n**[[tech.test-against-infinite-groups]]: check a statement in the integers.** Used in Exercises 4(c) and 12(c). Where else: [[grp.zoo.z]], [[grp.zoo.q-and-q-mod-z]], [[grp.zoo.infinite-dihedral]].\n\n**[[tech.realise-inside-a-concrete-group]]: model elements as maps $x \\mapsto \\pm x + c$.** Used in Exercise 19 and in Witness 2 of [[grp.foundations.false-product-of-finite-orders-finite]]. Where else: [[grp.zoo.dn]], [[grp.zoo.f20]], [[grp.permutations.cayley]].\n\n**[[tech.tabulate-and-guess]]: compute small cases and look for the pattern.** Used in Exercise 19(a) and (b). Where else: [[grp.foundations.totient-sum]], [[grp.classification.order-up-to-15]].\n\n**[[tech.compute-order-as-lcm]]: the order of a product of commuting elements.** Met in Exercise 15, whose flawed step is the hypothesis this move needs. Where else: [[grp.permutations.order-from-cycle-type]], [[grp.foundations.order-of-commuting-product]].\n\n**[[tech.fibres-are-cosets]]: the solutions of $y^k = x$ are one solution times the solutions of $y^k = e$.** Used in Exercise 20. Where else: [[grp.homs.first-isomorphism]], [[grp.actions.orbit-stabiliser]].\n\n## Connections\n\nThe theorems here all rest on the formula for $|g^k|$ ([[grp.foundations.order-of-power]]) and on the count of distinct powers ([[grp.foundations.distinct-powers]]), from the lesson [[lesson.grp.foundations.order-of-element]].\n\n*What uses them.* The theorem on the powers of a power is the heart of the subgroups of a cyclic group ([[grp.foundations.subgroups-of-cyclic]]): the subgroup generated by $g^k$ depends only on $\\gcd(n, k)$, and the subgroup of order $d$ is the set of solutions of $x^d = e$ found in [[grp.foundations.roots-of-identity-among-powers]]. Part 3 of the powers of a power and part 3 of [[grp.foundations.order-of-power-infinite]] are the lists of generators of a finite and of an infinite cyclic group ([[grp.foundations.generators-of-cyclic]]). Exercise 9 counts the elements of each order, which [[grp.foundations.elements-of-order-d-in-cyclic]] and the counting criterion for cyclic groups ([[lesson.grp.foundations.cyclic-by-counting]]) use.\n\n*What generalises them.* [[grp.foundations.order-divides-group-order]] is the case of Lagrange's theorem ([[grp.cosets.lagrange]]) for the subgroup of powers of $g$. Proof A is Lagrange's argument for that one subgroup, without the word coset: its cycles are the right cosets of $\\langle g \\rangle$, and they are the orbits of the powers of $g$ acting on $G$ by left multiplication, so the proof is also an instance of the orbit–stabiliser theorem ([[grp.actions.orbit-stabiliser]]) for an action in which every stabiliser is trivial. Exercise 11 specialises the theorem to the units modulo $n$, which gives Euler's and Fermat's theorems.\n\n*Same idea.* [[grp.foundations.unique-involution-central]] and the fact that a Sylow subgroup is normal exactly when it is the only one of its order ([[grp.sylow.normal-iff-unique]]) both say that what is alone of its kind is fixed by conjugation.\n\n*Easily confused with.* The order of a product: for commuting elements it divides the least common multiple ([[grp.foundations.order-of-commuting-product]]); without commuting it can be anything ([[grp.foundations.false-order-of-product-divides-lcm]], [[grp.foundations.false-product-of-finite-orders-finite]]). The count of solutions of $x^m = e$ among the powers of one element against the count in the whole group ([[grp.foundations.false-solutions-of-x-to-the-m-count-gcd]]). Having the same order against having the same powers ([[grp.foundations.false-same-order-same-power]]).\n\n## Check record\n\n**Independent mathematics review, 10 December 2026.** Re-derived the arguments and checked the concrete examples in SageMath. The opening examples use a chosen generator of order $12$. The two false assertions about which element orders occur in a group of order $n$ are equivalent: an element of order $n$ generates the group, and its powers realize every divisor of $n$.\n\n**State.** Written on 5 December 2026 and attacked twice, both times on 5 December 2026, by a second agent given only the lesson file. *Round 1* read the whole lesson, front matter included. It re-derived the rules (E), (S) and (C), every proof (both proofs of the powers of a power, both proofs of the solutions of $x^m = e$, the proof for infinite order, both proofs that $|g|$ divides $|G|$, and the proof that a unique involution is central) and the solutions of all twenty exercises, checked the edge cases $k = 0$, $m = 0$, negative exponents, $u = 0$ or $v = 0$ in Exercise 18, $d = 1$ in Exercise 9 and $k = 0$ in Exercise 20, and recomputed every concrete claim in Python (all agreed: every number, list, table entry, permutation product, matrix product and witness). It found no false claim in a proof, solution or computation; one sentence of a remark was false for $n = 1$ (objection 11). It raised eleven objections, about warrants, well-posedness and wording: three gaps in units and one in the front matter, two unclear passages and five nits. Ten were resolved by a fix to the text; one (objection 7) was answered without changing the unit, though the description of the cited result in the introduction and in `assumes` was made complete. *Round 2* examined only the ten units changed or answered after round 1: the front matter (the `assumes` reasons) and the introduction, the statement of [[grp.foundations.unique-involution-central]] and the remark after it, [[grp.foundations.false-order-of-power-is-quotient]], the proof [[grp.foundations.order-divides-group-order.proof-cycles-of-translation]] (judging the answer to round-1 objection 7), and Exercises 4, 8, 9, 16, 17 and 20. It re-derived the rules (E), (S) and (C), the proof by cycles, the proof that a unique involution is central and every solution in those exercises, and recomputed their concrete claims in Python; all agreed. It judged every round-1 fix to resolve its objection and found no mathematical error, and raised ten objections, about incomplete or untrue descriptions in the front matter and introduction and about wording: one gap (front matter), four unclear passages (three in the front matter and introduction, one in this Check record) and five nits. All ten were resolved by a fix to the text. In total twenty-one objections have been raised in two rounds; none is open, and no unit is disputed. Every unit is marked `attacked`; units whose concrete claims the script asserts are also marked `script`. Nothing here has been read by a mathematician. There will be no third round, so the units changed in the round-2 fix have not been re-attacked: the front matter (`assumes`: three new entries, for [[grp.foundations.eg-orders-of-residues-mod-12]], [[grp.foundations.eg-quarter-turn-and-shear]] and [[grp.foundations.units-of-a-monoid]], and the reasons for [[grp.foundations.order-of-element]], [[grp.foundations.distinct-powers]] and [[grp.foundations.order-of-power]] reworded) and the introduction (the facts taken from the earlier lesson, now with part 2 of [[grp.foundations.order-of-power]]); [[grp.foundations.false-order-of-power-is-quotient]] (its opening sentence); Exercise 8 (the facts allowed in the statement); Exercise 9 (one parenthesis in the solution of (b)); Exercise 16 (one sentence added to the remark in (d), whose claim the script asserts); and this Check record.\n\n\n**Script.** `checks/order_of_power.py` asserts the concrete claims of the pair (the powers of $2$ modulo $13$, every order in both rows of the table, and the equal sets of powers quoted); of the examples on an element of order $100$, translation by $8$ modulo $12$ (with the cycles of the $8$-th power of a $12$-cycle) and the cycles of left multiplication in $S_3$; of the witnesses to the false statements (the residues modulo $4$, $3$ and $5$; the involutions of $V_4$; the products in $S_3$; the matrices $A$, $C$ and $AC$ with the shear's powers for $-50 \\le m \\le 50$, and the reflections of the line at sample points; the orders in $S_3$, $V_4$ and $Q_8$; the monoid $\\lbrace 0, 1 \\rbrace$; the half turn and reflections of the square; the solution counts of $x^2 = e$ in $V_4$ and $S_3$); and the answers to Exercises 1, 2, 3, 4, 6, 7, 8 (the roots of unity represented by residues modulo $n$, together with a floating-point check of the orders in (a)–(c)), 14, 15, 16 and 17. It also tests, as instances only, which do not earn the mark `script`: Exercise 10 (the witness of part (c) in the symmetries of a square, and part (b) for every pair of elements of $S_4$ with $a$ of order $3$ or $4$ and every $k$ coprime to $|a|$), Exercise 11 (parts (c) and (d), and part (a) for $n \\le 60$), the statement in the comparison of the proofs of [[grp.foundations.order-divides-group-order]] that in $S_3$ the product of all six elements depends on their order; [[grp.foundations.powers-of-a-power]], [[grp.foundations.roots-of-identity-among-powers]] and the formula of Exercise 9 in the residues modulo $n$ for every $n \\le 40$; the characterisations \"$n = 1$ or prime\" in [[grp.foundations.false-order-of-power-is-quotient]] and \"$n \\in \\lbrace 1, 2, 3, 4, 6 \\rbrace$\" in [[grp.foundations.false-same-order-same-power]] for $n \\le 60$; [[grp.foundations.order-divides-group-order]] in $S_4$, $Q_8$ and the units modulo $n$ for $n \\le 40$; the splitting of Exercise 18 for every coprime $m, n$ with $mn \\le 60$; the constructions of Exercise 19 for $3 \\le n \\le 30$; and the answer of Exercise 20 for $n \\le 30$. It also asserts, under the unit [[grp.foundations.false-order-of-power-is-quotient]], that \"$n \\mid km$ and $n \\nmid k$ imply $n \\mid m$\" holds for all $k$ and $m$ exactly when $n = 1$ or $n$ is prime, for $n \\le 60$, and, among the instances of Exercise 9, that for $d$ not dividing $n$ the count is $0$ while some $r$ with $0 \\le r \\le d - 1$ is coprime to $d$. The general proofs, the theorems and the exercises not marked `script` are checked by no script.\n\n**Objections from the first attack.**\n\n1. `grp.foundations.unique-involution-central`, gap. The remark after the statement justified $|c^{-1}| = |c|$ by [[grp.foundations.order-of-conjugate]], but $c^{-1}$ is not in general a conjugate of $c$; and it treated only order $d \\ge 3$, leaving out infinite order. Fixed: the remark now covers \"order $d \\ge 3$, or infinite order\", and justifies $|c^{-1}| = |c|$ by [[grp.foundations.order-of-power]] with $k = -1$ ($n/\\gcd(n, -1) = n$ for finite order, part 2 for infinite order); the `assumes` reasons for both results were updated.\n2. `x.grp.foundations.order-of-power.16`, gap. The solution of (e) used the same wrong warrant for $|c^{-1}| = 3$. Fixed: it now cites [[grp.foundations.order-of-power]] with $k = -1$, $3/\\gcd(3, -1) = 3$; the `assumes` reason for [[grp.foundations.order-of-conjugate]] now names only Exercise 16(c).\n3. `x.grp.foundations.order-of-power.17`, gap. Part (c) borrowed the faulty warrant of Exercise 16(e); part (e) attributed \"a group of odd order has no involution\" to [[grp.foundations.even-order-has-involution]], which the `assumes` reason described as giving only the odd count for even order. Fixed: (c) now cites [[grp.foundations.order-of-power]] with $k = -1$. In (e) the odd case is now derived from this lesson's [[grp.foundations.order-divides-group-order]] (an involution has order $2$, which would divide an odd $|G|$), and the even case cites part 3 of [[grp.foundations.even-order-has-involution]]. The cited result does state both facts (its parts 2 and 3, in [[lesson.grp.foundations.order-of-element]]), so the old warrant was sound; what was wrong was the `assumes` reason, which now names both parts.\n4. `lesson.grp.foundations.order-of-power` (front matter `assumes`), gap. Proof A of [[grp.foundations.order-divides-group-order]], Exercise 12(b) and the false statement on products of elements of finite order use [[grp.foundations.finite-group-is-torsion]], which was not in `assumes`. Fixed: added, with that reason.\n5. `x.grp.foundations.order-of-power.04`, unclear. The verdict \"False\" for (c), \"if $|g^2| = |g|$ then $|g|$ is odd\", rested on reading \"infinity is not odd\" as making the conclusion false; a reader who takes \"odd\" to presuppose finite order would say \"True\". Fixed: (c) now reads \"then $|g|$ is finite and odd\" (still False, with the integers as witness), and the solution states as a remark that the version with $|g|$ assumed finite is true.\n6. `x.grp.foundations.order-of-power.16`, unclear. In (d), \"only the cyclic rearrangements of $abc$ are conjugate to it\" read as a universal claim, which is false for particular elements (in an abelian group every rearrangement equals $abc$). Fixed: the remark now says that only the cyclic rearrangements are conjugate to $abc$ for every choice of $a, b, c$, and that for particular elements another rearrangement can be.\n7. `grp.foundations.order-divides-group-order.proof-cycles-of-translation`, nit. The step \"$g^i = g^j$ if and only if $n$ divides $i - j$\" was credited to [[grp.foundations.distinct-powers]], which as this lesson described it says only that $e, g, \\dots, g^{n-1}$ are $n$ different elements; Exercise 13, step (1), repeats the step. Answered: part 1 of [[grp.foundations.distinct-powers]], as stated in [[lesson.grp.foundations.order-of-element]], is exactly the equivalence \"$g^i = g^j$ if and only if $n \\mid i - j$\", so the citation is right and the proof and Exercise 13 stand. The fault was in this lesson's description of the result; the introduction and the `assumes` reason now state the equivalence.\n8. `x.grp.foundations.order-of-power.09`, nit. The set-up fixed $d$ as a divisor of $n$ and then (b) asked about a $d$ that does not divide $n$; the answer never said that the equality fails. Fixed: (b) now asks, for a positive integer $d$ that does not divide $n$, for the count and whether the equality still holds; the answer is $0$, so the equality fails, since some $r$ with $0 \\le r \\le d - 1$ is coprime to $d$. The script asserts this for $n \\le 40$ among the instances.\n9. `x.grp.foundations.order-of-power.20`, nit. \"If $k$ divides $n$, exactly $n/k$ powers of $g$ are $k$-th powers, each with $k$ roots\" is meaningless for negative $k$. Fixed: \"If $k \\ge 1$ divides $n$\".\n10. `x.grp.foundations.order-of-power.08`, nit. The solution of (d) used that a polynomial of degree $18$ has at most $18$ complex roots, which the statement did not allow. Fixed: the statement now allows that a non-zero polynomial of degree $N$ has at most $N$ complex roots, and the solution says it uses that fact.\n11. `grp.foundations.false-order-of-power-is-quotient`, nit. \"'$n \\mid km$ and $n \\nmid k$ imply $n \\mid m$' holds for every $k$ exactly when $n$ is prime\" is false for $n = 1$, where it holds vacuously. Fixed: \"for all integers $k$ and $m$ exactly when $n = 1$ or $n$ is prime\", with the reason for $n = 1$; the script now asserts this for $n \\le 60$.\n\n**Objections from the second attack.**\n\n1. `lesson.grp.foundations.order-of-power`, unclear. The `assumes` reason for [[grp.foundations.order-of-element]] said that every proof uses the criterion \"$g^k = e$ exactly when $|g|$ divides $k$\", which is untrue: both proofs of the powers of a power, the proof for infinite order, Proof A of the divisibility of $|G|$ and the proof on a unique involution do not. Fixed: the reason now says that the definition of $|g|$ is used throughout and the criterion wherever an exponent of $g$ is shown to be a multiple of $|g|$, with two instances named, and no longer claims a complete list.\n2. `lesson.grp.foundations.order-of-power`, unclear. The `assumes` reason for [[grp.foundations.order-of-power]] said the formula is used \"in most false statements\" (only three of eleven use it) and named only Proof B of the powers of a power, though Proof A uses it too. Fixed: the reason now names both proofs of the powers of a power and of the solutions of $x^m = e$, the pair and the example of translation by $8$, the three false statements on the order of a power, on the order of a root and on equal orders, and \"many exercises\".\n3. `lesson.grp.foundations.order-of-power`, unclear. The introduction said that the lesson takes \"three facts\" from [[lesson.grp.foundations.order-of-element]], but the remark after [[grp.foundations.unique-involution-central]] also uses part 2 of [[grp.foundations.order-of-power]] (the infinite case), and Exercise 17(e) uses [[grp.foundations.even-order-has-involution]]. Fixed: the introduction now says \"three main facts (others are cited where they are used)\" and states part 2 of [[grp.foundations.order-of-power]] after the formula.\n4. `lesson.grp.foundations.order-of-power`, gap. Units used as warrants were missing from `assumes`: [[grp.foundations.eg-quarter-turn-and-shear]] (Witness 1 of [[grp.foundations.false-product-of-finite-orders-finite]] takes from it that $A$ has order $4$ and the shear infinite order), [[grp.foundations.eg-orders-of-residues-mod-12]] (the pair's orders modulo $12$) and [[grp.foundations.units-of-a-monoid]] (the closing remark of the monoid false statement). Fixed: all three added to `assumes`, each with the use it serves; section 4 of the format asks `assumes` to list what the default route takes as known, and does not exclude examples.\n5. `lesson.grp.foundations.order-of-power`, nit. The `assumes` reason for [[grp.foundations.distinct-powers]] described Proof A of the divisibility of $|G|$ as using the equivalence only \"to find $n$ different elements in each cycle\", though it also uses the other direction to show that the cycle has no further elements, and it left out other uses. Fixed: the reason now says the proof uses the equivalence in both directions to show that each cycle has exactly $n$ elements, and adds both proofs of the powers of a power, both proofs of the solutions of $x^m = e$ and Exercises 4(e) and 7(a), \"among\" several exercises.\n6. `grp.foundations.false-order-of-power-is-quotient`, nit. The opening sentence spoke of \"this blueprint entry\", authoring jargon the reader has never met. Fixed: \"A related false formula, $|g^k| = n/k$, is treated in [[grp.foundations.false-order-of-power-is-n-over-k]].\"\n7. `x.grp.foundations.order-of-power.09`, nit. In (b), the parenthesis \"($r = 1$ if $d \\ge 2$, and $r = 0$ if $d = 1$ …)\" covers the case $d = 1$, which cannot occur for a $d$ that does not divide $n$. Fixed: \"($r = 1$, since $d \\ge 2$: the case $d = 1$ does not arise here, because $1$ divides $n$)\". The letter $d$ is kept for the non-divisor, since the text says explicitly that it no longer divides $n$, and $e$ is the identity in this lesson.\n8. `x.grp.foundations.order-of-power.08`, nit. The list of facts allowed in the statement omitted the law $(e^{i\\theta})^m = e^{im\\theta}$, which the solution of (a) uses to write $\\zeta_n^m = e^{2\\pi i m/n}$. Fixed: the statement now also allows that $(e^{i\\theta})^m = e^{im\\theta}$ for every real $\\theta$ and every integer $m$.\n9. `x.grp.foundations.order-of-power.16`, nit. The remark in (d) says that only the cyclic rearrangements are conjugate to $abc$ for every choice of $a, b, c$, but the witness covers $cba$ only, not the other non-cyclic rearrangements $acb$ and $bac$. Fixed: a sentence now says that $acb$ and $bac$ are cyclic rearrangements of $cba$, hence conjugate to it, so with the same $a, b, c$ both have order $3$ while $abc = e$. The script asserts $|acb| = |bac| = 3$ for these elements.\n10. `lesson.grp.foundations.order-of-power` (this Check record), unclear. The State paragraph said that round 1 \"found no false claim\", while round-1 objection 11 records a sentence that was false for $n = 1$. Fixed: the paragraph now says that round 1 found no false claim in a proof, solution or computation, and that one sentence of a remark was false for $n = 1$."
+    }
+  ],
+  "units": [
+    "grp.foundations.pair-orders-of-powers-mod-12-and-mod-13",
+    "grp.foundations.powers-of-a-power",
+    "grp.foundations.roots-of-identity-among-powers",
+    "grp.foundations.order-of-power-infinite",
+    "grp.foundations.order-divides-group-order",
+    "grp.foundations.unique-involution-central",
+    "grp.foundations.powers-of-a-power.proof-bezout",
+    "grp.foundations.powers-of-a-power.proof-count-the-powers",
+    "grp.foundations.roots-of-identity-among-powers.proof-count-multiples",
+    "grp.foundations.roots-of-identity-among-powers.proof-reduce-to-a-divisor",
+    "grp.foundations.order-of-power-infinite.proof-distinct-powers",
+    "grp.foundations.order-divides-group-order.proof-cycles-of-translation",
+    "grp.foundations.order-divides-group-order.proof-product-of-all-elements",
+    "grp.foundations.unique-involution-central.proof-conjugate-has-the-same-order",
+    "grp.foundations.eg-powers-of-an-element-of-order-100",
+    "grp.foundations.eg-translation-by-8-modulo-12",
+    "grp.foundations.eg-cycles-of-left-multiplication-in-s3",
+    "grp.foundations.eg-powers-of-two-in-the-rationals",
+    "grp.foundations.false-order-of-power-is-quotient",
+    "grp.foundations.false-order-of-root",
+    "grp.foundations.false-same-order-same-power",
+    "grp.foundations.false-order-of-product-divides-lcm",
+    "grp.foundations.false-product-of-finite-orders-finite",
+    "grp.foundations.false-element-of-group-order",
+    "grp.foundations.false-power-of-size-is-neutral-in-a-monoid",
+    "grp.foundations.false-every-involution-is-central",
+    "grp.foundations.false-central-involution-is-unique",
+    "grp.foundations.false-element-with-only-its-inverse-is-central",
+    "grp.foundations.false-solutions-of-x-to-the-m-count-gcd",
+    "x.grp.foundations.order-of-power.01",
+    "x.grp.foundations.order-of-power.02",
+    "x.grp.foundations.order-of-power.03",
+    "x.grp.foundations.order-of-power.04",
+    "x.grp.foundations.order-of-power.05",
+    "x.grp.foundations.order-of-power.06",
+    "x.grp.foundations.order-of-power.07",
+    "x.grp.foundations.order-of-power.08",
+    "x.grp.foundations.order-of-power.09",
+    "x.grp.foundations.order-of-power.10",
+    "x.grp.foundations.order-of-power.11",
+    "x.grp.foundations.order-of-power.12",
+    "x.grp.foundations.order-of-power.13",
+    "x.grp.foundations.order-of-power.14",
+    "x.grp.foundations.order-of-power.15",
+    "x.grp.foundations.order-of-power.16",
+    "x.grp.foundations.order-of-power.17",
+    "x.grp.foundations.order-of-power.18",
+    "x.grp.foundations.order-of-power.19",
+    "x.grp.foundations.order-of-power.20"
+  ]
+}

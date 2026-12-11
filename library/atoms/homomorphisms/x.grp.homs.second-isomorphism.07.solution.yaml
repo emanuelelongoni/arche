@@ -1,0 +1,43 @@
+id: x.grp.homs.second-isomorphism.07.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.**
+
+  | $H$ | $\lvert H \cap V \rvert$ | $\lvert HV \rvert$ | $\lvert HV/V \rvert$ | $HV$ |
+  |---|---|---|---|---|
+  | $\langle (1\,2) \rangle$ | $1$ | $8$ | $2$ | the dihedral group $\langle (1\,3\,2\,4), (1\,2) \rangle$ of order $8$, the stabiliser of the partition $\lbrace\lbrace 1,2 \rbrace, \lbrace 3,4 \rbrace\rbrace$ |
+  | $\langle (1\,2\,3) \rangle$ | $1$ | $12$ | $3$ | $A_4$ |
+  | $\langle (1\,2), (3\,4) \rangle$ | $2$ | $8$ | $2$ | the same subgroup of order $8$ |
+  | $\langle (1\,2\,3), (1\,2) \rangle$ | $1$ | $24$ | $6$ | $S_4$ |
+
+  The marking rule: the three orders in each row, and for $HV$ any description that determines the subgroup: its elements, a set of generators, the partition it stabilises, or the names $A_4$ and $S_4$. "A dihedral group of order $8$" or "$D_4$" alone is not accepted for rows 1 and 3, since $S_4$ has three subgroups of order $8$ and each is dihedral.
+
+  $V$ consists of $e$ and the three products of two disjoint transpositions. The groups $\langle (1\,2) \rangle$, $\langle (1\,2\,3) \rangle$ and $\langle (1\,2\,3), (1\,2) \rangle$ (the six permutations fixing $4$) contain no such product, so they meet $V$ in $e$; $\langle (1\,2), (3\,4) \rangle = \lbrace e, (1\,2), (3\,4), (1\,2)(3\,4) \rbrace$ meets it in $\lbrace e, (1\,2)(3\,4) \rbrace$. Then $|HV| = |H|\,|V| / |H \cap V|$ ([[grp.homs.diamond-indices]]) gives $8$, $12$, $8$, $24$, and $|HV/V| = |HV|/4$. For $\langle (1\,2\,3) \rangle$, $HV$ has order $12$ and consists of even permutations, so it is $A_4$. For $\langle (1\,2) \rangle$, $HV = V \cup (1\,2)V$, and
+
+  $$(1\,2)V = \lbrace (1\,2),\ (3\,4),\ (1\,3\,2\,4),\ (1\,4\,2\,3) \rbrace .$$
+
+  To name this subgroup, put $r = (1\,3\,2\,4)$ and $s = (1\,2)$, both in $HV$. Then $r^2 = (1\,2)(3\,4)$, $r$ has order $4$, and conjugating $r$ by $s$ relabels $1$ and $2$: $srs^{-1} = (2\,3\,1\,4) = (1\,4\,2\,3) = r^{-1}$. The subgroup $\langle r, s \rangle$ lies in $HV$, contains $\langle r \rangle$ of order $4$ and also $s \notin \langle r \rangle$, so its order is a multiple of $4$ greater than $4$ dividing $8$ ([[grp.cosets.lagrange]]): it is $HV$, a dihedral group of order $8$ with $srs^{-1} = r^{-1}$. Each of its eight elements maps the partition $\lbrace\lbrace 1,2 \rbrace, \lbrace 3,4 \rbrace\rbrace$ to itself: $e$, $(1\,2)$, $(3\,4)$ and $(1\,2)(3\,4)$ fix both pairs, and the other four exchange them. Conversely a permutation preserving the partition either fixes both pairs ($2 \cdot 2 = 4$ ways) or exchanges them ($2 \cdot 2 = 4$ ways), so there are exactly $8$ such permutations, and $HV$ is the stabiliser of the partition. (It is a conjugate of the subgroup $D$ of [[grp.homs.eg-s4-modulo-v4]], which stabilises $\lbrace\lbrace 1,3 \rbrace, \lbrace 2,4 \rbrace\rbrace$.) The set $(1\,2)V$ contains $(1\,2)$ and $(3\,4)$, so the third $H$ also lies in this subgroup of order $8$, and since $|HV| = 8$ again it is the same subgroup.
+source:
+  path: lessons/groups/homomorphisms/06-second-isomorphism.md
+  first: 515
+  last: 543
+solves: x.grp.homs.second-isomorphism.07
+techniques:
+- atom: tech.multiply-by-a-normal-subgroup
+  citation: '[[tech.multiply-by-a-normal-subgroup]]: each $HV$ is a subgroup because $V$ is normal, and
+    its order comes from $|H|$, $|V|$ and $|H \cap V|$.'
+references:
+- grp.cosets.lagrange
+- grp.homs.diamond-indices
+- grp.homs.eg-s4-modulo-v4
+- grp.homs.image-preimage-formulas
+- tech.multiply-by-a-normal-subgroup
+annotations:
+  technique_note:
+  - '[[tech.multiply-by-a-normal-subgroup]]: each $HV$ is a subgroup because $V$ is normal, and its order
+    comes from $|H|$, $|V|$ and $|H \cap V|$.'
+  related_uses:
+  - '[[grp.homs.eg-s4-modulo-v4]]; part 4 of [[grp.homs.image-preimage-formulas]], where $AK$ is a subgroup
+    because it is a preimage.'

@@ -1,0 +1,26 @@
+id: grp.nilpotent.commutators-of-series-terms
+kind: statement
+cluster: nilpotent
+status: draft
+body: |-
+  **Theorem (commutators of terms of the lower central series).** For every group $G$ and all $i, j \ge 1$,
+
+  $$[\gamma_i(G), \gamma_j(G)] \le \gamma_{i+j}(G) .$$
+
+  Equality can fail, also in a nilpotent group ([[grp.nilpotent.false-series-commutator-equality]]).
+source:
+  path: lessons/groups/nilpotent/04-commutator-calculus.md
+  first: 201
+  last: 207
+references:
+- grp.nilpotent.false-series-commutator-equality
+relations:
+- relation: uses
+  target: grp.nilpotent.three-subgroups-lemma
+  reason: Proof A is an induction whose step is one application of the lemma to a term of the series,
+    the whole group and another term.
+- relation: same-idea-as
+  target: grp.nilpotent.unitriangular-nilpotent
+  reason: For unitriangular matrices the inclusion says that a product of a matrix supported from the
+    i-th superdiagonal upward with one supported from the j-th upward is supported from the (i + j)-th
+    upward; the general theorem is the same additivity of indices without matrices.

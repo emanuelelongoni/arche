@@ -1,0 +1,48 @@
+id: x.grp.actions.orbit-counting.11.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  For $x \in X$ let $w(x)$ be the number of orbits of $G_x$ on $Y$.
+
+  *$w$ is constant on orbits.* Let $g \in G$. By [[grp.actions.stabilisers-conjugate]], $G_{g \cdot x} = g G_x g^{-1}$. The bijection $y \mapsto g \cdot y$ of $Y$ carries each orbit $G_x \cdot y$ of $G_x$ onto $\lbrace g k \cdot y : k \in G_x \rbrace = \lbrace (gkg^{-1}) g \cdot y : k \in G_x \rbrace = G_{g \cdot x} \cdot (g \cdot y)$, an orbit of $G_{g \cdot x}$; and $y \mapsto g^{-1} \cdot y$ carries orbits back in the same way. So $w(g \cdot x) = w(x)$, and the sum in the statement does not depend on the choice of the points $x_O$.
+
+  *The orbits on $X \times Y$.* An element $g$ fixes $(x, y)$ exactly when it fixes $x$ and $y$, so it fixes $|\mathrm{Fix}_X(g)| \cdot |\mathrm{Fix}_Y(g)|$ pairs, where $\mathrm{Fix}_X$ and $\mathrm{Fix}_Y$ are the fixed sets in $X$ and in $Y$. By [[grp.actions.orbit-counting]], the number of orbits on $X \times Y$ is
+
+  $$\frac{1}{|G|} \sum_{g \in G} |\mathrm{Fix}_X(g)|\,|\mathrm{Fix}_Y(g)| = \frac{1}{|G|} \sum_{g \in G} \ \sum_{x \in \mathrm{Fix}_X(g)} |\mathrm{Fix}_Y(g)| = \frac{1}{|G|} \sum_{x \in X} \ \sum_{g \in G_x} |\mathrm{Fix}_Y(g)| ,$$
+
+  where the last step sums over the same pairs $(g, x)$ with $g \cdot x = x$, sorted by $x$ instead of by $g$. By [[grp.actions.orbit-counting]] applied to the finite group $G_x$ acting on $Y$, the inner sum is $|G_x|\, w(x)$. So the number of orbits on $X \times Y$ is $\frac{1}{|G|} \sum_x |G_x|\, w(x)$.
+
+  *The sum over orbits.* By [[grp.actions.weighted-orbit-counting]] with the weight $w$, which is constant on orbits,
+
+  $$\sum_{O} w(O) = \frac{1}{|G|} \sum_{g \in G} \ \sum_{x \in \mathrm{Fix}_X(g)} w(x) = \frac{1}{|G|} \sum_{x \in X} |G_x|\, w(x) ,$$
+
+  sorting the same pairs by $x$ once more. The two results are equal, which proves the claim. $\blacksquare$
+
+  With $Y = X$ and $G$ transitive on $X$ there is one orbit $O$, and the claim is part 2 of [[grp.actions.orbits-on-pairs]]. A direct proof also exists: every orbit of $G$ on $X \times Y$ lies over one orbit $O$ of $X$, and it meets the pairs with first entry $x_O$ in exactly one orbit of $G_{x_O}$, as in the proof of part 2 of that theorem.
+source:
+  path: lessons/groups/actions/10-orbit-counting.md
+  first: 708
+  last: 741
+solves: x.grp.actions.orbit-counting.11
+techniques:
+- atom: tech.count-orbits-by-averaging
+  citation: '[[tech.count-two-ways]], [[tech.count-orbits-by-averaging]].'
+- atom: tech.count-two-ways
+  citation: '[[tech.count-two-ways]], [[tech.count-orbits-by-averaging]].'
+references:
+- grp.actions.orbit-counting
+- grp.actions.orbits-on-cosets-are-double-cosets
+- grp.actions.orbits-on-pairs
+- grp.actions.orbits-on-pairs.proof-fixed-pairs-are-pairs-of-fixed-points
+- grp.actions.stabilisers-conjugate
+- grp.actions.weighted-orbit-counting
+- tech.count-orbits-by-averaging
+- tech.count-two-ways
+annotations:
+  technique_note:
+  - '[[tech.count-two-ways]], [[tech.count-orbits-by-averaging]].'
+  related_uses:
+  - '[[grp.actions.orbits-on-pairs.proof-fixed-pairs-are-pairs-of-fixed-points]] is the case $Y = X$.
+    With $X = G/H$ and $Y = G/K$ the claim counts the double cosets $HgK$, as in [[grp.actions.orbits-on-cosets-are-double-cosets]]
+    and Exercise 9.'

@@ -1,0 +1,35 @@
+id: grp.order.equivalence-and-partition.proof-fibres-of-a-surjection
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof B of statements 1 to 3: everything is a surjection out of $X$.**
+
+  *Idea.* An equivalence relation and a partition are each a surjection out of $X$, up to renaming the target: the relation is the kernel of the surjection and the partition is its set of fibres. One fact about surjections then does all the work.
+
+  *Step 1: a surjection gives both.* Let $f : X \to Y$ be surjective. By [[grp.order.kernel-of-a-map]], its kernel $\equiv_f$ is an equivalence relation whose classes are the non-empty fibres of $f$; since $f$ is surjective, every fibre $f^{-1}(b)$ is non-empty. The fibres form a partition of $X$: each is non-empty; two different fibres $f^{-1}(b)$ and $f^{-1}(b')$ with $b \ne b'$ are disjoint, because $f(x)$ is a single element; and each $x$ lies in the fibre $f^{-1}(f(x))$. So for a surjection, "the kernel" and "the set of fibres" are an equivalence relation and a partition, and the classes of the one are the blocks of the other.
+
+  *Step 2: from a partition to a surjection.* Let $P$ be a partition, and define $\beta : X \to P$ by letting $\beta(x)$ be the block containing $x$; there is exactly one, so $\beta$ is a map. It is surjective because blocks are non-empty, and its fibre over a block $B$ is $B$ itself. The kernel of $\beta$ is the relation "$x$ and $y$ lie in the same block", which is $\sim_P$. By Step 1, $\sim_P$ is an equivalence relation whose classes are the fibres of $\beta$, that is, the blocks of $P$. This proves statement 2 and gives $X/{\sim_P} = P$.
+
+  *Step 3: from an equivalence relation to a surjection.* Let $\sim$ be an equivalence relation and $\pi : X \to X/{\sim}$ the projection $x \mapsto [x]$, which is surjective by the definition of $X/{\sim}$. By statement 3 of [[grp.order.kernel-of-a-map]], its kernel is $\sim$. Its fibre over a class $C$ is $\lbrace x : [x] = C \rbrace$, and this is $C$: if $x \in C$, say $C = [z]$, then $z \sim x$, and [[grp.order.classes-equal-or-disjoint]] gives $[x] = [z] = C$; conversely $[x] = C$ gives $x \in [x] = C$. By Step 1 the fibres of $\pi$, which are the classes, form a partition: statement 1. The map $\beta$ of Step 2 for the partition $X/{\sim}$ sends $x$ to the class containing $x$, which is $[x]$, so $\beta = \pi$, and $\sim_{X/\sim}$, the kernel of $\beta$, is the kernel of $\pi$, which is $\sim$. With Step 2 this proves statement 3. $\blacksquare$
+source:
+  path: lessons/groups/order/02-equivalence-and-partition.md
+  first: 214
+  last: 229
+cited_uses:
+- atom: grp.order.classes-equal-or-disjoint
+  citation: '[[grp.order.kernel-of-a-map]], [[grp.order.classes-equal-or-disjoint]], [[grp.order.partition]].'
+- atom: grp.order.kernel-of-a-map
+  citation: '[[grp.order.kernel-of-a-map]], [[grp.order.classes-equal-or-disjoint]], [[grp.order.partition]].'
+- atom: grp.order.partition
+  citation: '[[grp.order.kernel-of-a-map]], [[grp.order.classes-equal-or-disjoint]], [[grp.order.partition]].'
+legacy_target: grp.order.equivalence-and-partition
+references:
+- grp.order.classes-equal-or-disjoint
+- grp.order.kernel-of-a-map
+- grp.order.partition
+annotations:
+  uses_note:
+  - '[[grp.order.kernel-of-a-map]], [[grp.order.classes-equal-or-disjoint]], [[grp.order.partition]].'
+  packaging:
+  - 'Direct: both directions are reduced to one statement about surjections.'

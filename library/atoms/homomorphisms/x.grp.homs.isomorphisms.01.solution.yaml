@@ -1,0 +1,51 @@
+id: x.grp.homs.isomorphisms.01.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** Counts for orders $1, 2, 4, 8$:
+
+  | Group | order $1$ | order $2$ | order $4$ | order $8$ |
+  |---|---|---|---|---|
+  | $C_8$ | $1$ | $1$ | $2$ | $4$ |
+  | $C_4 \times C_2$ | $1$ | $3$ | $4$ | $0$ |
+  | $C_2 \times C_2 \times C_2$ | $1$ | $7$ | $0$ | $0$ |
+  | $D_4$ | $1$ | $5$ | $2$ | $0$ |
+  | $Q_8$ | $1$ | $1$ | $6$ | $0$ |
+
+  No two of them are isomorphic.
+
+  *$C_8 = \langle c \rangle$.* The element $c^k$ has order $8/\gcd(k, 8)$: order $8$ for $k = 1, 3, 5, 7$, order $4$ for $k = 2, 6$, order $2$ for $k = 4$.
+
+  *$C_4 \times C_2$*, pairs $(x, y)$ with $x \in \mathbb{Z}/4$, $y \in \mathbb{Z}/2$, added componentwise. The order of $(x, y)$ is the least common multiple of the orders of $x$ and $y$. It is $2$ exactly when $x \in \lbrace 0, 2 \rbrace$ and $(x, y) \ne (0, 0)$: three pairs. It is $4$ when $x \in \lbrace 1, 3 \rbrace$: four pairs.
+
+  *$C_2 \times C_2 \times C_2$.* Every element is its own inverse, so the seven elements other than the identity have order $2$.
+
+  *$D_4$.* The rotations $r, r^3$ have order $4$; the half turn $r^2$ and the four reflections have order $2$.
+
+  *$Q_8$.* $-1$ has order $2$; each of $\pm i, \pm j, \pm k$ squares to $-1$, so has order $4$.
+
+  The five rows are different, so by part 2 of [[grp.homs.isomorphism-invariants]] no two of the groups are isomorphic.
+source:
+  path: lessons/groups/homomorphisms/02-isomorphisms.md
+  first: 445
+  last: 480
+solves: x.grp.homs.isomorphisms.01
+techniques:
+- atom: tech.count-elements-by-order
+  citation: '[[tech.count-elements-by-order]], [[tech.distinguish-by-an-invariant]].'
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.count-elements-by-order]], [[tech.distinguish-by-an-invariant]].'
+references:
+- grp.classification.order-12
+- grp.classification.order-8
+- grp.homs.isomorphism-invariants
+- tech.count-elements-by-order
+- tech.distinguish-by-an-invariant
+annotations:
+  technique_note:
+  - '[[tech.count-elements-by-order]], [[tech.distinguish-by-an-invariant]].'
+  related_uses:
+  - That these five are all the groups of order $8$ up to isomorphism is [[grp.classification.order-8]];
+    the counts above show that the five are pairwise non-isomorphic, which is the half of that classification
+    that says the list has no repeats. The same comparison separates the groups of order $12$ in [[grp.classification.order-12]].

@@ -1,0 +1,24 @@
+id: x.grp.permutations.alternating-group.07
+kind: problem
+cluster: permutations
+status: draft
+body: |-
+  The lines below, in the wrong order, make up a proof of the following step: *if $n \ge 3$ and every even permutation of $\lbrace 1, \dots, n-1 \rbrace$ is a product of $3$-cycles, then so is every even permutation of $\lbrace 1, \dots, n \rbrace$.* Put the lines that belong in order; two lines do not belong.
+
+  - A. Let $\sigma \in A_n$, where $n \ge 3$.
+  - B. Then $\tau = \rho\sigma$ fixes $n$, and $\tau$ is even, being a product of two even permutations.
+  - C. So $\sigma = \rho^{-1}\tau$ is a product of $3$-cycles, as $\rho^{-1}$ is $e$ or a $3$-cycle.
+  - D. If $\sigma(n) = n$ put $\rho = e$; otherwise let $m = \sigma(n)$, choose $k$ different from $m$ and $n$, and put $\rho = (m\,n\,k)$, so that $\rho(m) = n$.
+  - E. Since $\sigma$ is even it is a product of an even number of transpositions, which can be taken in pairs.
+  - F. By the hypothesis, the restriction of $\tau$ to $\lbrace 1, \dots, n-1 \rbrace$ is a product of $3$-cycles of those points; extending each by fixing $n$ writes $\tau$ as a product of $3$-cycles.
+  - G. No pair $(i, n)$ with $i < n$ is an inversion of $\tau$, so the restriction of $\tau$ to $\lbrace 1, \dots, n-1 \rbrace$ has as many inversions as $\tau$ and is even.
+  - H. Put $\rho = (m\,n)$ instead, which also sends $m$ to $n$.
+source:
+  path: lessons/groups/permutations/06-alternating-group.md
+  first: 662
+  last: 688
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

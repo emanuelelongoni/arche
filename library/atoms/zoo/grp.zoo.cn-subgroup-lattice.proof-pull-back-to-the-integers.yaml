@@ -1,0 +1,33 @@
+id: grp.zoo.cn-subgroup-lattice.proof-pull-back-to-the-integers
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof B of parts 2 and 3: pull subgroups back to $\mathbb{Z}$.**
+
+  *Idea.* $\mathbb{Z}/n$ is a quotient of $\mathbb{Z}$ by $n\mathbb{Z}$, so its subgroups match the subgroups of $\mathbb{Z}$ that contain $n\mathbb{Z}$, and those are already known: $m\mathbb{Z}$ with $m$ dividing $n$.
+
+  By [[grp.zoo.zn-is-a-group]], part 2, $\pi : \mathbb{Z} \to \mathbb{Z}/n$ is a surjective homomorphism with kernel $n\mathbb{Z}$. By the correspondence theorem ([[grp.homs.correspondence]]), $L \mapsto \pi(L)$ is a bijection from the subgroups $L$ of $\mathbb{Z}$ containing $n\mathbb{Z}$ to the subgroups of $\mathbb{Z}/n$, and $L \subseteq L'$ exactly when $\pi(L) \subseteq \pi(L')$. By [[grp.zoo.z-subgroups]], parts 1 and 2, the subgroups of $\mathbb{Z}$ are the $m\mathbb{Z}$ with $m \ge 0$, and $n\mathbb{Z} \subseteq m\mathbb{Z}$ exactly when $m$ divides $n$; this excludes $m = 0$, since $n \ne 0$. For a positive divisor $m$ of $n$, $\pi(m\mathbb{Z})$ is the set of multiples of $\pi(m) = r_n(m)$ in $\mathbb{Z}/n$, because $\pi$ is a homomorphism and so $\pi(km) = k\,\pi(m)$; that is, $\pi(m\mathbb{Z}) = \langle r_n(m) \rangle = H_{n/m}$. (For $m < n$, $r_n(m) = m$; for $m = n$, $r_n(n) = 0$ and the subgroup is $H_1 = \lbrace 0 \rbrace$.) So the subgroups of $\mathbb{Z}/n$ are exactly the $H_d$ with $d = n/m$ a positive divisor of $n$, and different $d$ give different $m$ and so different subgroups. That is part 2.
+
+  For part 3, write $m = n/d$ and $m' = n/d'$. Then $H_d \subseteq H_{d'}$ if and only if $m\mathbb{Z} \subseteq m'\mathbb{Z}$, if and only if $m'$ divides $m$ ([[grp.zoo.z-subgroups]], part 2), if and only if $m/m' = d'/d$ is an integer, that is $d$ divides $d'$. $\blacksquare$
+source:
+  path: lessons/groups/zoo/01-cyclic-groups-and-integers.md
+  first: 305
+  last: 318
+cited_uses:
+- atom: grp.homs.correspondence
+  citation: '[[grp.zoo.zn-is-a-group]], [[grp.homs.correspondence]], [[grp.zoo.z-subgroups]].'
+- atom: grp.zoo.z-subgroups
+  citation: '[[grp.zoo.zn-is-a-group]], [[grp.homs.correspondence]], [[grp.zoo.z-subgroups]].'
+- atom: grp.zoo.zn-is-a-group
+  citation: '[[grp.zoo.zn-is-a-group]], [[grp.homs.correspondence]], [[grp.zoo.z-subgroups]].'
+legacy_target: grp.zoo.cn-subgroup-lattice
+references:
+- grp.homs.correspondence
+- grp.zoo.z-subgroups
+- grp.zoo.zn-is-a-group
+annotations:
+  uses_note:
+  - '[[grp.zoo.zn-is-a-group]], [[grp.homs.correspondence]], [[grp.zoo.z-subgroups]].'
+  packaging:
+  - 'Direct: a known classification transported through a bijection.'

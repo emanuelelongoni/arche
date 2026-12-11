@@ -1,0 +1,41 @@
+id: x.grp.actions.transitive-and-regular.09.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** The fixed points are the empty set and the set of all four corners. Representatives of the non-trivial orbits, with their stabilisers and the sizes of their orbits:
+
+  - $\lbrace 1 \rbrace$: stabiliser $\lbrace e, s \rbrace$, orbit of size $4$ (the single corners);
+  - $\lbrace 2, 3, 4 \rbrace$: stabiliser $\lbrace e, s \rbrace$, orbit of size $4$ (the sets of three corners);
+  - $\lbrace 1, 2 \rbrace$: stabiliser $\lbrace e, rs \rbrace$, orbit of size $4$ (the sides);
+  - $\lbrace 1, 3 \rbrace$: stabiliser $\lbrace e, r^2, s, r^2 s \rbrace$, orbit of size $2$ (the diagonals).
+
+  The orbit equation is $16 = 2 + 4 + 4 + 4 + 2$.
+
+  *The rule is an action.* $e(B) = B$, and $(gh)(B) = g(h(B))$ because $(gh)(b) = g(h(b))$ for each corner $b$.
+
+  *Size is kept.* Each $g$ is a bijection of the corners, so $g(B)$ has as many elements as $B$. So the orbits lie inside the sets of subsets of a given size: one of size $0$, four of size $1$, six of size $2$, four of size $3$, one of size $4$. The empty set and the whole set are therefore fixed points, and no other subset is fixed, because $r$ moves every other subset: a set fixed by $r$ contains, with one corner, all four.
+
+  *Size $1$.* The action on single corners is the action on corners, which is transitive with $G_1 = \lbrace e, s \rbrace$ (the worked example). *Size $3$.* Taking complements, $g(X \setminus B) = X \setminus g(B)$, so the action on sets of three corners is the action on their complements: transitive, and $\lbrace 2, 3, 4 \rbrace$, the complement of $\lbrace 1 \rbrace$, has the same stabiliser $\lbrace e, s \rbrace$. *Size $2$.* This is [[grp.actions.eg-pairs-of-corners]]: the four sides form one orbit, with $\lbrace 1, 2 \rbrace$ stabilised by $\lbrace e, rs \rbrace$, and the two diagonals another, with $\lbrace 1, 3 \rbrace$ stabilised by $\lbrace e, r^2, s, r^2 s \rbrace$.
+
+  Each orbit size is $8$ divided by the order of the stabiliser, as [[grp.actions.orbit-stabiliser-finite-count]] requires, and $2 + 4 + 4 + 4 + 2 = 16$ is [[grp.actions.orbit-equation]].
+source:
+  path: lessons/groups/actions/03-transitive-and-regular.md
+  first: 628
+  last: 656
+solves: x.grp.actions.transitive-and-regular.09
+techniques: []
+references:
+- grp.actions.class-equation
+- grp.actions.eg-pairs-of-corners
+- grp.actions.orbit-counting
+- grp.actions.orbit-equation
+- grp.actions.orbit-stabiliser-finite-count
+annotations:
+  technique_note:
+  - None from the registry. The action is given, and the orbits are found by an invariant (the size of
+    the subset) and the actions already known on corners and on pairs.
+  related_uses:
+  - The number of orbits found here, six, is what [[grp.actions.orbit-counting]] computes from the fixed
+    points of each element without finding the orbits. Splitting a set by an invariant that the group
+    keeps, and then working size by size, is how the conjugacy classes of a group are found in [[grp.actions.class-equation]].

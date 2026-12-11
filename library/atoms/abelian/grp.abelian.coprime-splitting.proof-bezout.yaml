@@ -1,0 +1,35 @@
+id: grp.abelian.coprime-splitting.proof-bezout
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **Proof A of coprime splitting: Bezout on the exponent.**
+
+  *Idea.* $a = a^{1} = a^{um + vn} = a^{um} a^{vn}$, and each factor is killed by the right power.
+
+  *1.* Let $a \in A$. Since $um + vn = 1$, $a = a^{um} a^{vn}$. Now $(a^{vn})^m = (a^{mn})^v = e$, so $a^{vn} \in A[m]$, and $(a^{um})^n = (a^{mn})^u = e$, so $a^{um} \in A[n]$. Hence $A = A[m] A[n]$. If $a \in A[m] \cap A[n]$, then $a^{um} = (a^m)^u = e$ and $a^{vn} = (a^n)^v = e$, so $a = a^{um} a^{vn} = e$. Both subgroups are normal because $A$ is abelian, so $A$ is their internal direct product by [[grp.products.internal-direct-product]]. Given $a = bc$ with $b \in A[m]$, $c \in A[n]$, uniqueness of the expression and the expression $a = a^{vn} \cdot a^{um}$ found above give $b = a^{vn}$ and $c = a^{um}$.
+
+  *2.* If $a \in A$ then $(a^n)^m = e$, so $A^n \subseteq A[m]$. If $a \in A[m]$ then $a = a^{um} a^{vn} = a^{vn} = (a^v)^n \in A^n$. So $A[m] = A^n$, and by the symmetric argument $A[n] = A^m$.
+
+  *3.* Let $A$ be finite of order $mn$. By 1, $\mu$ is a bijection from $A[m] \times A[n]$ to $A$, so $|A[m]| \cdot |A[n]| = mn$. Every element of $A[m]$ has order dividing $m$, so by $(\ast)$ in [[grp.abelian.primary-component.proof-union-and-surjection]] every prime dividing $|A[m]|$ divides $m$; such a prime does not divide $n$. So $|A[m]|$ is prime to $n$; it divides $mn$, hence divides $m$. In the same way $|A[n]|$ divides $n$. Their product is $mn$, so $|A[m]| = m$ and $|A[n]| = n$. $\blacksquare$
+source:
+  path: lessons/groups/abelian/04-primary-decomposition.md
+  first: 191
+  last: 204
+cited_uses:
+- atom: grp.abelian.primary-component.proof-union-and-surjection
+  citation: '[[grp.products.internal-direct-product]], $(\ast)$ of [[grp.abelian.primary-component.proof-union-and-surjection]]
+    for part 3.'
+- atom: grp.products.internal-direct-product
+  citation: '[[grp.products.internal-direct-product]], $(\ast)$ of [[grp.abelian.primary-component.proof-union-and-surjection]]
+    for part 3.'
+legacy_target: grp.abelian.coprime-splitting
+references:
+- grp.abelian.primary-component.proof-union-and-surjection
+- grp.products.internal-direct-product
+annotations:
+  uses_note:
+  - '[[grp.products.internal-direct-product]], $(\ast)$ of [[grp.abelian.primary-component.proof-union-and-surjection]]
+    for part 3.'
+  packaging:
+  - Direct.

@@ -1,0 +1,53 @@
+id: grp.products.dihedral-as-semidirect.proof-map-out-of-the-external-product
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof B of the theorem on dihedral groups: a map out of the external product.**
+
+  *Idea.* Start from $C_n \rtimes_{-1} C_2$ and send $(i, j)$ to $r^i s^j$. The one condition for this to be a homomorphism is $s r s^{-1} = r^{-1}$. It is injective by looking at where the corner $0$ goes, and then a bijection because both groups have $2n$ elements.
+
+  Write $G = \mathbb{Z}/n \rtimes_\varphi \mathbb{Z}/2$ with $\varphi_j(i) = (-1)^j i$. The computations with labels in part 1 of Proof A give $r^n = e$, $s^2 = e$, $s \ne e$ and $s r s^{-1} = r^{-1}$; nothing else from Proof A is used. Because $r^n = e$, the rule $\alpha(i) = r^i$ is a well-defined homomorphism $\mathbb{Z}/n \to D_n$; because $s^2 = e$, the rule $\beta(j) = s^j$ is a well-defined homomorphism $\mathbb{Z}/2 \to D_n$ ([[grp.homs.homs-from-cyclic]]). The condition $(\ast)$ of the universal property of the semidirect product ([[grp.products.semidirect-universal-property]]) reads
+
+  $$\alpha\bigl(\varphi_j(i)\bigr) = \beta(j)\, \alpha(i)\, \beta(j)^{-1}, \qquad\text{that is,}\qquad r^{(-1)^j i} = s^j\, r^i\, s^{-j} .$$
+
+  For $j = 0$ both sides are $r^i$. For $j = 1$ the right side is $s r^i s^{-1} = (s r s^{-1})^i = r^{-i}$, the left side. So there is a homomorphism $\theta : G \to D_n$ with $\theta(i, j) = \alpha(i)\beta(j) = r^i s^j$.
+
+  *$\theta$ is injective.* Suppose $r^i s^j = e$. Apply both sides to the label $0$: $s^j$ fixes $0$ and $r^i$ sends $0$ to $i$, so $i = 0$ in $\mathbb{Z}/n$. Then $s^j = e$, and since $s \ne e$, $j = 0$. So the kernel of $\theta$ is trivial, and $\theta$ is injective ([[grp.homs.injective-iff-trivial-kernel]]).
+
+  *$\theta$ is surjective.* $G$ has $2n$ elements and so has $D_n$ ([[grp.zoo.dn-order]]); an injective map between finite sets of the same size is a bijection.
+
+  So $\theta$ is an isomorphism, which is part 3. It carries the subgroups $\widehat{N}$ and $\widehat{H}$ of $G$ onto $\langle r \rangle$ and $\langle s \rangle$, so by part 3 of the recognition theorem ([[grp.products.internal-semidirect-product]]) $\langle r \rangle$ is normal and $D_n = \langle r \rangle \rtimes \langle s \rangle$; the unique form $r^i s^j$ and the product rule are the coordinates and the multiplication of $G$ carried across $\theta$. That is parts 1 and 2. Part 4 is proved as in Proof A. $\blacksquare$
+source:
+  path: lessons/groups/products/10-semidirect-families.md
+  first: 358
+  last: 379
+cited_uses:
+- atom: grp.homs.homs-from-cyclic
+  citation: '[[grp.products.semidirect-universal-property]], [[grp.homs.homs-from-cyclic]], [[grp.homs.injective-iff-trivial-kernel]],
+    [[grp.zoo.dn-order]], [[grp.products.internal-semidirect-product]].'
+- atom: grp.homs.injective-iff-trivial-kernel
+  citation: '[[grp.products.semidirect-universal-property]], [[grp.homs.homs-from-cyclic]], [[grp.homs.injective-iff-trivial-kernel]],
+    [[grp.zoo.dn-order]], [[grp.products.internal-semidirect-product]].'
+- atom: grp.products.internal-semidirect-product
+  citation: '[[grp.products.semidirect-universal-property]], [[grp.homs.homs-from-cyclic]], [[grp.homs.injective-iff-trivial-kernel]],
+    [[grp.zoo.dn-order]], [[grp.products.internal-semidirect-product]].'
+- atom: grp.products.semidirect-universal-property
+  citation: '[[grp.products.semidirect-universal-property]], [[grp.homs.homs-from-cyclic]], [[grp.homs.injective-iff-trivial-kernel]],
+    [[grp.zoo.dn-order]], [[grp.products.internal-semidirect-product]].'
+- atom: grp.zoo.dn-order
+  citation: '[[grp.products.semidirect-universal-property]], [[grp.homs.homs-from-cyclic]], [[grp.homs.injective-iff-trivial-kernel]],
+    [[grp.zoo.dn-order]], [[grp.products.internal-semidirect-product]].'
+legacy_target: grp.products.dihedral-as-semidirect
+references:
+- grp.homs.homs-from-cyclic
+- grp.homs.injective-iff-trivial-kernel
+- grp.products.internal-semidirect-product
+- grp.products.semidirect-universal-property
+- grp.zoo.dn-order
+annotations:
+  uses_note:
+  - '[[grp.products.semidirect-universal-property]], [[grp.homs.homs-from-cyclic]], [[grp.homs.injective-iff-trivial-kernel]],
+    [[grp.zoo.dn-order]], [[grp.products.internal-semidirect-product]].'
+  packaging:
+  - 'Direct: a homomorphism is built, then shown to be a bijection by counting.'

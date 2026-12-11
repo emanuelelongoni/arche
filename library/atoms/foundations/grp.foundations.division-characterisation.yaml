@@ -1,0 +1,24 @@
+id: grp.foundations.division-characterisation
+kind: statement
+cluster: foundations
+status: draft
+body: |-
+  **Theorem (a group is a semigroup in which one can divide).** Let $S$ be a non-empty semigroup. For $a \in S$ write $aS = \lbrace as : s \in S \rbrace$ and $Sa = \lbrace sa : s \in S \rbrace$. The following are equivalent.
+
+  1. $S$ is a group.
+  2. $aS = S$ and $Sa = S$ for every $a \in S$.
+  3. For all $a, b \in S$ the equation $ax = b$ has a solution $x \in S$ and the equation $ya = b$ has a solution $y \in S$.
+
+  The hypothesis that $S$ is non-empty is needed: the empty semigroup (allowed in this library) satisfies statements 2 and 3 because there is nothing to check, and it is not a group, since a group contains its identity. Statements 2 and 3 say the same thing, since $aS$ and $Sa$ always lie inside $S$, and $b \in aS$ means exactly that $ax = b$ has a solution, $b \in Sa$ that $ya = b$ has one. Nothing is assumed about uniqueness of the solutions: in a group it follows from [[grp.foundations.cancellation]]. Half of statement 2 is not enough ([[grp.foundations.false-one-sided-division]]).
+source:
+  path: lessons/groups/foundations/03-first-consequences.md
+  first: 159
+  last: 167
+references:
+- grp.foundations.cancellation
+- grp.foundations.false-one-sided-division
+relations:
+- relation: uses
+  target: grp.foundations.one-sided-axioms
+  reason: Proof A of the characterisation builds a left identity and left inverses from the solvability
+    of the equations and then applies the theorem on one-sided axioms.

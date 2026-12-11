@@ -1,0 +1,48 @@
+id: x.grp.homs.correspondence.19.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** $D_n/N_k$ has order $2k$; the image $\bar r$ of $r$ has order $k$ and the image $\bar s$ of $s$ has order $2$. The number of subgroups of $D_n$ containing $N_k$ is $\tau(k) + \sigma(k)$, where $\tau(k)$ is the number of positive divisors of $k$ and $\sigma(k)$ their sum. With $k = n$: $D_n$ has $\tau(n) + \sigma(n)$ subgroups.
+
+  (a) $N_k$, of order $n/k$, is a subgroup of the cyclic group $\langle r \rangle$. It is normal. Conjugation by $r$ fixes every power of $r$, so $r N_k r^{-1} = N_k$. Conjugation by $s$ sends $r^{kj}$ to $(srs^{-1})^{kj} = r^{-kj}$, the inverse of $r^{kj}$; since $N_k$ is a subgroup it is closed under inverses, and every element of $N_k$ is the inverse of one, so $s N_k s^{-1} = N_k$. The normaliser of $N_k$ is a subgroup of $D_n$ ([[grp.cosets.normaliser]]) that contains the generators $r$ and $s$, so it is $D_n$, and $g N_k g^{-1} = N_k$ for every $g$. The quotient has order $2n/(n/k) = 2k$. The order of $\bar r$ is the least $j \ge 1$ with $r^j \in N_k$, which is $k$ ([[grp.cosets.order-in-quotient]]). The coset $\bar s$ has order $2$ because $s \notin N_k \subseteq \langle r \rangle$ and $s^2 = e$. Moreover $\bar s \notin \langle \bar r \rangle$, since $\langle r \rangle N_k = \langle r \rangle$ does not contain $s$; so the $2k$ elements of $D_n/N_k$ are $\bar r^i$ and $\bar r^i \bar s$ for $0 \le i < k$, with $\bar s \bar r^i \bar s^{-1} = \bar r^{-i}$ and $(\bar r^i \bar s)^2 = \bar e$. (For $k \ge 3$ this is a copy of $D_k$; for $k = 2$ a copy of $V_4$; for $k = 1$ a group of order $2$.)
+
+  (b) A table, from the solution's script, of the number of subgroups of $D_n$ containing $N_k$:
+
+  | $k$ | $1$ | $2$ | $3$ | $4$ | $5$ | $6$ |
+  |---|---|---|---|---|---|---|
+  | count | $2$ | $5$ | $6$ | $10$ | $8$ | $16$ |
+
+  It depends only on $k$, not on $n$, as part 1 of [[grp.homs.correspondence]] predicts, since the count is the number of subgroups of $Q = D_n/N_k$ and $Q$ was described in (a) in terms of $k$ alone. The values are $\tau(k) + \sigma(k)$: $1+1$, $2+3$, $2+4$, $3+7$, $2+6$, $4+12$.
+
+  *Proof.* Count the subgroups $\mathcal{H}$ of $Q$. The intersection $\mathcal{H} \cap \langle \bar r \rangle$ is a subgroup of the cyclic group $\langle \bar r \rangle$ of order $k$, so it is $\langle \bar r^d \rangle$ for a unique positive divisor $d$ of $k$ ([[grp.foundations.subgroups-of-cyclic]]).
+
+  - If $\mathcal{H} \subseteq \langle \bar r \rangle$, then $\mathcal{H} = \langle \bar r^d \rangle$: one subgroup for each divisor $d$, $\tau(k)$ in all.
+  - Otherwise $\mathcal{H}$ contains some $\bar r^i \bar s$. Then $\mathcal{H} \cap \langle \bar r \rangle$ has index $2$ in $\mathcal{H}$, because the map $\mathcal{H} \to \lbrace \pm 1 \rbrace$ recording whether an element lies in $\langle \bar r \rangle$ is a homomorphism (a product $\bar r^a \bar s^{\varepsilon} \bar r^b \bar s^{\eta}$ equals $\bar r^{a \pm b} \bar s^{\varepsilon + \eta}$) and is onto. So $\mathcal{H} = \langle \bar r^d \rangle \cup \bar r^i \bar s \langle \bar r^d \rangle = \langle \bar r^d, \bar r^i \bar s \rangle$, and $\bar r^i \bar s$ may be replaced by $\bar r^{i'} \bar s$ exactly when $i' \equiv i$ modulo $d$. Conversely, for each $d$ and each $i$ with $0 \le i < d$, the set $\langle \bar r^d \rangle \cup \bar r^i \bar s \langle \bar r^d \rangle$ is a subgroup, because $(\bar r^i \bar s)^2 = \bar e$ and $\bar r^i \bar s$ inverts $\bar r^d$. So there are $d$ such subgroups for each divisor $d$: $\sigma(k)$ in all.
+
+  The total is $\tau(k) + \sigma(k)$, and by part 1 of the correspondence theorem this is the number of subgroups of $D_n$ containing $N_k$. Lifted to $D_n$, the subgroup above $\langle \bar r^d, \bar r^i \bar s \rangle$ is $\langle r^d, r^i s \rangle$; so a subgroup $H$ of $D_n$, with $H \cap \langle r \rangle = \langle r^d \rangle$ for a positive divisor $d$ of $n$, contains $\langle r^k \rangle$ exactly when $d$ divides $k$.
+
+  (c) With $k = n$, $N_n$ is trivial and the count is of all subgroups of $D_n$: $\tau(n) + \sigma(n)$. Check: $D_1$, a group of order $2$, has $2 = 1 + 1$ subgroups; $D_2$, a copy of $V_4$, has $5 = 2 + 3$; $D_3$, a copy of $S_3$, has $6 = 2 + 4$; $D_4$ has $10 = 3 + 7$, as listed in Case 2 of the opening pair.
+
+  *Further directions.* The normal subgroups of $D_n$ containing $N_k$ correspond to the normal subgroups of $Q$; counting them separates $k$ odd from $k$ even, because for even $k$ the two subgroups $\langle \bar r^2, \bar s \rangle$ and $\langle \bar r^2, \bar r \bar s \rangle$ have index $2$. A reader might also count the subgroups of each isomorphism type, or compare with the cyclic group of order $2n$, which has only $\tau(2n)$ subgroups.
+source:
+  path: lessons/groups/homomorphisms/07-correspondence.md
+  first: 912
+  last: 950
+solves: x.grp.homs.correspondence.19
+techniques:
+- atom: tech.lift-from-a-quotient
+  citation: '[[tech.lift-from-a-quotient]]: the subgroups above $N_k$ are counted in $D_n/N_k$.'
+references:
+- grp.cosets.normaliser
+- grp.cosets.order-in-quotient
+- grp.foundations.subgroups-of-cyclic
+- grp.homs.correspondence
+- grp.zoo.dn
+- tech.lift-from-a-quotient
+annotations:
+  technique_note:
+  - '[[tech.lift-from-a-quotient]]: the subgroups above $N_k$ are counted in $D_n/N_k$.'
+  related_uses:
+  - The data sheet of the dihedral groups is [[grp.zoo.dn]]. Counting subgroups through a quotient is
+    also the method of Exercises 5 and 9.

@@ -1,0 +1,15 @@
+id: grp.extensions.false-subgroup-not-sylow.witness
+kind: witness
+cluster: extensions
+status: draft
+body: |-
+  $G = C_4 = \lbrace 0, 1, 2, 3 \rbrace$ under addition modulo $4$, $p = 2$, $Q = \lbrace 0, 2 \rbrace$. $G$ is abelian, so $Q$ is central in $N_G(Q) = G$. A subgroup $K$ with $K \cap Q = \lbrace 0 \rbrace$ and $K + Q = G$ would have order $2$ by the product formula, but $Q$ is the only subgroup of order $2$ of $C_4$. Order $4$ is the least: in a group of order $1$, $2$ or $3$, a $p$-subgroup is trivial or a Sylow subgroup.
+
+  *Where the argument fails.* The transfer into the central subgroup $Q$ of index $2$ is $g \mapsto g + g$ ([[grp.extensions.transfer-into-central-subgroup]]), and on $Q$ it sends $2$ to $0$: the power map $x \mapsto x^n$ is a bijection of $Q$ only when $n = [G:Q]$ is prime to $p$, and here $n = 2 = p$. For a Sylow subgroup, $n$ is always prime to $p$.
+source:
+  path: lessons/groups/extensions/08-burnside-normal-complement.md
+  first: 424
+  last: 432
+refutes: grp.extensions.false-subgroup-not-sylow
+references:
+- grp.extensions.transfer-into-central-subgroup

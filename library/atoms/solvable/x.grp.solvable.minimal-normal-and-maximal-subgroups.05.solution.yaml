@@ -1,0 +1,35 @@
+id: x.grp.solvable.minimal-normal-and-maximal-subgroups.05.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  $N$ is cyclic of order $p$. Conjugation gives a homomorphism $G \to \operatorname{Aut}(N)$, $g \mapsto (x \mapsto gxg^{-1})$, with kernel $C_G(N)$, so $G/C_G(N)$ is isomorphic to a subgroup of $\operatorname{Aut}(N)$ ([[grp.homs.n-over-c]]). The automorphism group of a cyclic group of order $p$ is isomorphic to the unit group of $\mathbb{Z}/p$ ([[grp.homs.aut-of-cyclic]]), of order $p - 1$.
+
+  So $|G/C_G(N)|$ divides both $|G|$ and $p - 1$. Every prime factor of $|G|$ is at least $p$, and every prime factor of $p - 1$ is less than $p$. So the two numbers have no common prime factor, and $|G/C_G(N)| = 1$: $C_G(N) = G$, which says that every element of $N$ commutes with every element of $G$, $N \le Z(G)$.
+
+  *The hypothesis is needed.* In $S_3$ the subgroup $A_3$ has order $3$ and is normal, but $Z(S_3) = 1$. Here $3$ is not the smallest prime dividing $6$, and $S_3/C_{S_3}(A_3) = S_3/A_3$ has order $2$, which divides $3 - 1$.
+
+  *Remark.* For a minimal normal subgroup of order $p$ of a solvable group, this says: when $p$ is the smallest prime dividing $|G|$, every element of the group acts on the line $N$ as the identity.
+source:
+  path: lessons/groups/solvable/06-minimal-normal-and-maximal-subgroups.md
+  first: 556
+  last: 575
+solves: x.grp.solvable.minimal-normal-and-maximal-subgroups.05
+techniques:
+- atom: tech.act-on-normal-subgroup-by-automorphisms
+  citation: '[[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.use-the-smallest-prime-divisor]].'
+- atom: tech.use-the-smallest-prime-divisor
+  citation: '[[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.use-the-smallest-prime-divisor]].'
+references:
+- grp.actions.n-factorial
+- grp.homs.aut-of-cyclic
+- grp.homs.n-over-c
+- grp.solvable.minimal-normal-irreducible-action
+- tech.act-on-normal-subgroup-by-automorphisms
+- tech.use-the-smallest-prime-divisor
+annotations:
+  technique_note:
+  - '[[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.use-the-smallest-prime-divisor]].'
+  related_uses:
+  - '[[grp.solvable.minimal-normal-irreducible-action]]; [[grp.homs.n-over-c]]; a subgroup of index $p$,
+    for $p$ the smallest prime, is normal ([[grp.actions.n-factorial]]).'

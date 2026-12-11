@@ -1,0 +1,29 @@
+id: grp.actions.normal-of-smallest-prime-order-is-central.proof-classes-too-small-to-be-proper
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof A: there is no room in $N$ for a class of size at least $p$.**
+
+  *Idea.* Write the class equation of $G$ acting on $N$. Any non-central class in $N$ has at least $p$ elements, and $N$ has only $p$ elements, one of which is $e$.
+
+  Let $N$ be normal of order $p$. By [[grp.actions.normal-subgroup-is-union-of-classes]],
+
+  $$p = |N| = |N \cap Z(G)| + \sum_{j=1}^{m} [G : C_G(b_j)],$$
+
+  where each term of the sum is at least $p$, because $p$ is the smallest prime dividing $|G|$. Also $e \in N \cap Z(G)$, so $|N \cap Z(G)| \ge 1$. If $m \ge 1$ the right side would be at least $1 + p$, more than the left side. So $m = 0$, $|N \cap Z(G)| = p = |N|$, and $N = N \cap Z(G) \subseteq Z(G)$. $\blacksquare$
+source:
+  path: lessons/groups/actions/06-class-equation.md
+  first: 303
+  last: 316
+cited_uses:
+- atom: grp.actions.normal-subgroup-is-union-of-classes
+  citation: '[[grp.actions.normal-subgroup-is-union-of-classes]].'
+legacy_target: grp.actions.normal-of-smallest-prime-order-is-central
+references:
+- grp.actions.normal-subgroup-is-union-of-classes
+annotations:
+  uses_note:
+  - '[[grp.actions.normal-subgroup-is-union-of-classes]].'
+  packaging:
+  - Contradiction, on the assumption that some class in $N$ has more than one element.

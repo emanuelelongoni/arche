@@ -1,0 +1,38 @@
+id: grp.solvable.nontrivial-normal-p-subgroup.proof-smallest-normal-subgroup-and-last-derived-term
+kind: proof
+cluster: solvable
+status: draft
+body: |-
+  **Proof of the theorem on normal $p$-subgroups: the smallest normal subgroup and the last derived term.**
+
+  *Idea.* A non-trivial normal subgroup of least order is minimal normal, hence elementary abelian. The last non-trivial term of the derived series is abelian, and its elements of order dividing $p$ form a characteristic subgroup.
+
+  *Proof.* (1) The non-trivial normal subgroups of $G$ form a non-empty finite set, since $G \ne 1$ is one. Let $N$ be one of least order. A normal subgroup of $G$ inside $N$ is either $1$ or non-trivial of order at most $|N|$, hence of order exactly $|N|$ and equal to $N$. So $N$ is a minimal normal subgroup, and by [[grp.solvable.minimal-normal-elementary-abelian]] it is an elementary abelian $p$-group for some prime $p$, in particular a non-trivial normal $p$-subgroup. The same theorem applies to every minimal normal subgroup.
+
+  (2) Since $G$ is solvable and non-trivial, its derived length $n$ is at least $1$, and by the definition of $n$ as the least index with $G^{(n)} = 1$, $G^{(n-1)} \ne 1$. Its derived subgroup is $G^{(n)} = 1$, so it is abelian. It is characteristic in $G$ by [[grp.solvable.derived-series-functorial]], part 3.
+
+  (3) Let $A = G^{(n-1)}$. As in Proof A of [[grp.solvable.abelian-minimal-normal-prime-exponent]], choose a prime $p$ and $b \in A$ of order $p$, and let $\Omega = \lbrace x \in A : x^p = e \rbrace$; it is a non-trivial subgroup, elementary abelian, and characteristic in $A$. It is characteristic in $G$: an automorphism $\alpha$ of $G$ satisfies $\alpha(A) = A$ by (2), so $\alpha$ restricts to an automorphism of $A$, which carries $\Omega$ onto itself. $\blacksquare$
+source:
+  path: lessons/groups/solvable/06-minimal-normal-and-maximal-subgroups.md
+  first: 235
+  last: 248
+cited_uses:
+- atom: grp.solvable.abelian-minimal-normal-prime-exponent
+  citation: '[[grp.solvable.minimal-normal-elementary-abelian]], [[grp.solvable.derived-series-functorial]],
+    [[grp.solvable.abelian-minimal-normal-prime-exponent]].'
+- atom: grp.solvable.derived-series-functorial
+  citation: '[[grp.solvable.minimal-normal-elementary-abelian]], [[grp.solvable.derived-series-functorial]],
+    [[grp.solvable.abelian-minimal-normal-prime-exponent]].'
+- atom: grp.solvable.minimal-normal-elementary-abelian
+  citation: '[[grp.solvable.minimal-normal-elementary-abelian]], [[grp.solvable.derived-series-functorial]],
+    [[grp.solvable.abelian-minimal-normal-prime-exponent]].'
+legacy_target: grp.solvable.nontrivial-normal-p-subgroup
+references:
+- grp.solvable.abelian-minimal-normal-prime-exponent
+- grp.solvable.derived-series-functorial
+- grp.solvable.minimal-normal-elementary-abelian
+annotations:
+  uses_note:
+  - '[[grp.solvable.minimal-normal-elementary-abelian]], [[grp.solvable.derived-series-functorial]], [[grp.solvable.abelian-minimal-normal-prime-exponent]].'
+  packaging:
+  - Direct; (1) chooses an extremal object.

@@ -1,0 +1,27 @@
+id: x.grp.order.zorn.03
+kind: problem
+cluster: order
+status: draft
+body: |-
+  Find the wrong step.
+
+  *Claim.* Every non-trivial group $G$ has a minimal non-trivial subgroup, one that contains no non-trivial subgroup other than itself.
+
+  *Proof.*
+
+  1. Let $\mathcal{F}$ be the set of non-trivial subgroups of $G$, ordered by reverse inclusion: $H \preccurlyeq K$ when $K \subseteq H$.
+  2. $\mathcal{F}$ is non-empty, since $G \in \mathcal{F}$.
+  3. Let $\mathcal{C}$ be a chain in $\mathcal{F}$ and $D = \bigcap \mathcal{C}$.
+  4. $D$ is a subgroup of $G$, as an intersection of subgroups.
+  5. $D$ is non-trivial: each member of $\mathcal{C}$ contains an element other than $e$, and the members are nested, so their intersection contains an element other than $e$.
+  6. $D$ lies inside every member of $\mathcal{C}$, so it is an upper bound of $\mathcal{C}$ for $\preccurlyeq$.
+  7. By Zorn's lemma $\mathcal{F}$ has a maximal element for $\preccurlyeq$, which is a minimal non-trivial subgroup.
+source:
+  path: lessons/groups/order/07-zorn.md
+  first: 593
+  last: 622
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

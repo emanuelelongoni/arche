@@ -1,0 +1,22 @@
+id: grp.order.eg-elementary-abelian-is-a-sum
+kind: example
+cluster: order
+status: draft
+body: '**Example (an abelian group of exponent $p$ is a direct sum of copies of $C_p$).** Let $E$ be an
+  abelian group with $pE = 0$, $p$ prime. Then $E = E/pE$, and the proof of [[grp.order.abelian-maximal-subgroup-criterion]]
+  makes it a vector space over $\mathbb{F}_p$ with $(k + p\mathbb{Z}) \cdot g = kg$. Let $B$ be a basis
+  ([[grp.order.basis-exists]]). Let $\bigoplus_{b \in B} C_p$ be the group of families $(c_b)_{b \in B}$
+  with $c_b \in \mathbb{Z}/p\mathbb{Z}$, all but finitely many zero, added entry by entry. The map $(c_b)
+  \mapsto \sum_b c_b b$ is a homomorphism; it is onto because $B$ spans and one-to-one because $B$ is
+  independent. So $E$ is a direct sum of $|B|$ copies of $C_p$, whatever the size of $E$. For instance
+  the group of all subsets of $\mathbb{N}$ under symmetric difference has exponent $2$; it is the product
+  of countably many copies of $C_2$, and by this example it is also a direct sum of copies of $C_2$, over
+  a different index set. A basis of the subgroup of finite subsets is the set of singletons; for the whole
+  group a basis exists by Zorn''s lemma.'
+source:
+  path: lessons/groups/order/07-zorn.md
+  first: 446
+  last: 448
+references:
+- grp.order.abelian-maximal-subgroup-criterion
+- grp.order.basis-exists

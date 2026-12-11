@@ -1,0 +1,34 @@
+id: x.grp.classification.list-up-to-15.01.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **Answer.** (a) $D_5$. (b) $D_4$. (c) $\mathrm{Dic}_3$. (d) $D_7$.
+
+  In each case the list of groups of that order is complete ([[grp.classification.order-up-to-15]]), so it is enough to find the one group of the list with the property.
+
+  (a) The groups of order $10$ are $C_{10}$, with one element of order $2$, and $D_5$, with five.
+  (b) The groups of order $8$ have $1, 3, 7, 5, 1$ elements of order $2$ ($C_8$, $C_4 \times C_2$, $C_2^3$, $D_4$, $Q_8$). Only $D_4$ has five.
+  (c) The groups of order $12$ with one element of order $2$ are $C_{12}$ and $\mathrm{Dic}_3$, and $C_{12}$ has an element of order $12$.
+  (d) $C_{14}$ is abelian, so its centre is the whole group; $D_7$ has trivial centre, since its class equation $1 + 2 + 2 + 2 + 7$ has one class of size $1$.
+source:
+  path: lessons/groups/classification/07-list-up-to-15.md
+  first: 406
+  last: 431
+solves: x.grp.classification.list-up-to-15.01
+techniques:
+- atom: tech.eliminate-from-a-complete-list
+  citation: '[[tech.eliminate-from-a-complete-list]]: each part computes one invariant on every group
+    of a complete list and keeps the one that matches.'
+references:
+- grp.classification.eg-recognise-from-class-equation
+- grp.classification.order-up-to-15
+- grp.classification.pair-two-identifications
+- tech.eliminate-from-a-complete-list
+annotations:
+  technique_note:
+  - '[[tech.eliminate-from-a-complete-list]]: each part computes one invariant on every group of a complete
+    list and keeps the one that matches.'
+  related_uses:
+  - The opening pair [[grp.classification.pair-two-identifications]]; [[grp.classification.eg-recognise-from-class-equation]];
+    Exercise 3.

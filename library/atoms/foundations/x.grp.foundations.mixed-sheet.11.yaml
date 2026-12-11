@@ -1,0 +1,21 @@
+id: x.grp.foundations.mixed-sheet.11
+kind: problem
+cluster: foundations
+status: draft
+body: |-
+  The following argument claims: *if $a$ and $b$ commute, $|a| = 4$ and $|b| = 6$, then $|ab| = 12$.* Exactly one step is wrong. Which, and why? Is the claim true?
+
+  1. Since $a$ and $b$ commute, $(ab)^{12} = a^{12} b^{12} = e$. So $|ab|$ divides $12$.
+  2. Suppose $(ab)^k = e$. Then $a^k b^k = e$, so $a^k = b^{-k}$. This element is a power of $a$ and a power of $b$.
+  3. A power of $a$ that is also a power of $b$ must be $e$, because $\langle a \rangle$ has $4$ elements and $\langle b \rangle$ has $6$.
+  4. So $a^k = e$ and $b^k = e$. Hence $4$ divides $k$ and $6$ divides $k$, and so $12$ divides $k$.
+  5. By steps 1 and 4, $|ab| = 12$.
+source:
+  path: lessons/groups/foundations/15-mixed-sheet.md
+  first: 665
+  last: 688
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

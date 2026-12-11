@@ -1,0 +1,48 @@
+id: tech.intersection-and-image-determine-the-subgroup
+kind: technique
+cluster: techniques
+status: draft
+body: To show that two subgroups H <= K are equal, pick a normal subgroup N and show that H and K meet
+  N in the same subgroup and have the same image in G/N (HN = KN); by Dedekind's law K = H(K cap N) =
+  H. A chain of subgroups is therefore constant once its intersections with N and its images in G/N are.
+source:
+  path: lessons/groups/series/proposals.yaml
+details:
+  id: tech.intersection-and-image-determine-the-subgroup
+  name: Compare two subgroups by their intersection with N and their image modulo N
+  move: To show that two subgroups H <= K are equal, pick a normal subgroup N and show that H and K meet
+    N in the same subgroup and have the same image in G/N (HN = KN); by Dedekind's law K = H(K cap N)
+    = H. A chain of subgroups is therefore constant once its intersections with N and its images in G/N
+    are.
+  instances:
+  - grp.series.chain-conditions-closure.proof-intersection-and-image-determine-the-subgroup
+  - x.grp.series.chain-conditions.07
+  - grp.cosets.dedekind-cancellation
+  - grp.series.eg-two-generator-group-of-maps-of-q
+  near:
+  - tech.apply-dedekind-modular-law
+  - tech.assemble-from-normal-subgroup-and-quotient
+  - tech.restrict-and-project-a-series
+references: []
+relations:
+- relation: catalogue-instance
+  target: grp.cosets.dedekind-cancellation
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.series.chain-conditions-closure.proof-intersection-and-image-determine-the-subgroup
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.series.eg-two-generator-group-of-maps-of-q
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: x.grp.series.chain-conditions.07
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: confusable-with
+  target: tech.apply-dedekind-modular-law
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.assemble-from-normal-subgroup-and-quotient
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.restrict-and-project-a-series
+  reason: The technique catalogue identifies these moves as easily confused.

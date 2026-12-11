@@ -1,0 +1,24 @@
+id: grp.order.one-maximal-subgroup
+kind: statement
+cluster: order
+status: draft
+body: |-
+  **Theorem (one maximal subgroup).** Let $G$ be a finite group with $G \ne \lbrace e \rbrace$. The following are equivalent:
+
+  1. $G$ has exactly one maximal subgroup;
+  2. $G$ has a greatest proper subgroup, one that contains every proper subgroup;
+  3. $\operatorname{Sub}(G)$ is a chain;
+  4. $G$ is cyclic of order $p^k$ for a prime $p$ and some $k \ge 1$.
+
+  When they hold, the maximal subgroup has index $p$. For a finite cyclic group $C_n$, the number of maximal subgroups is $\omega(n)$, the number of distinct primes dividing $n$.
+
+  Finiteness is used in passing from 1 to the others: [[grp.order.false-one-maximal-subgroup-infinite]]. The same conclusion holds for finitely generated groups ([[x.grp.order.zorn.09]]). Statements 2 and 4 are equivalent for every group ([[x.grp.order.poset.11]]), and statements 3 and 4 are equivalent for finite groups by [[grp.order.subgroups-form-a-chain]], whose infinite case adds the Prüfer groups.
+source:
+  path: lessons/groups/order/13-mixed-sheet.md
+  first: 166
+  last: 177
+references:
+- grp.order.false-one-maximal-subgroup-infinite
+- grp.order.subgroups-form-a-chain
+- x.grp.order.poset.11
+- x.grp.order.zorn.09

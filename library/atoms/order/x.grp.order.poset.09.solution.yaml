@@ -1,0 +1,26 @@
+id: x.grp.order.poset.09.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  (a) Write $x \prec y$ for "$x \le y$ and $x \ne y$". It is irreflexive since $x \ne x$ fails. For transitivity let $x \prec y$ and $y \prec z$. Then $x \le z$ by transitivity of $\le$. If $x = z$, then $x \le y$ and $y \le z = x$ give $x = y$ by antisymmetry, against $x \ne y$. So $x \ne z$ and $x \prec z$.
+
+  (b) Write $x \sqsubseteq y$ for "$x < y$ or $x = y$". Reflexive: $x = x$. Transitive: let $x \sqsubseteq y \sqsubseteq z$; if either relation is an equality, the other gives $x \sqsubseteq z$; otherwise $x < y < z$ and $x < z$. Antisymmetric: let $x \sqsubseteq y$ and $y \sqsubseteq x$, and suppose $x \ne y$. Then $x < y$ and $y < x$, so $x < x$ by transitivity, against irreflexivity. So $x = y$.
+
+  (c) Start from $\le$, form $\prec$ by (a) and then $\sqsubseteq$ by (b). Then $x \sqsubseteq y$ means "($x \le y$ and $x \ne y$) or $x = y$", which is $x \le y$, since $x = y$ implies $x \le y$ by reflexivity. Start from $<$, form $\sqsubseteq$ by (b) and then $\prec$ by (a). Then $x \prec y$ means "($x < y$ or $x = y$) and $x \ne y$", which is $x < y$, since $x < y$ implies $x \ne y$ by irreflexivity. So each construction undoes the other, and both are bijections. $\blacksquare$
+source:
+  path: lessons/groups/order/04-poset.md
+  first: 720
+  last: 741
+solves: x.grp.order.poset.09
+techniques: []
+references:
+- grp.order.chains-and-antichains
+- grp.order.eg-element-orders-not-antisymmetric
+annotations:
+  technique_note:
+  - None from the registry. Each part checks axioms from their definitions.
+  related_uses:
+  - 'A strict order is also asymmetric: $x < y$ and $y < x$ would give $x < x$. [[grp.order.eg-element-orders-not-antisymmetric]]
+    shows a preorder whose strict part does not give back the preorder; [[grp.order.chains-and-antichains]]
+    uses strict chains $x_0 < x_1 < \cdots$ throughout.'

@@ -1,0 +1,56 @@
+id: x.grp.pgroups.normalisers-grow.13.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  Let $|G| = p^n$. By [[grp.pgroups.maximal-subgroups]], $M_1$ and $M_2$ are normal of order $p^{n-1}$.
+
+  *$M_1 M_2 = G$.* Since $M_1$ is normal, $M_1 M_2$ is a subgroup containing $M_1$ ([[grp.cosets.subgroup-times-normal]]). If it were $M_1$, then $M_2 \subseteq M_1$, and the two would be equal, having the same order. So $M_1 M_2$ strictly contains $M_1$, and $M_1 M_2 = G$ by maximality.
+
+  *The index.* By the product formula ([[grp.cosets.product-formula]]),
+
+  $$|M_1 \cap M_2| = \frac{|M_1| \, |M_2|}{|M_1 M_2|} = \frac{p^{n-1} p^{n-1}}{p^n} = p^{n-2} .$$
+
+  So $[G : M_1 \cap M_2] = p^2$. An intersection of normal subgroups is normal.
+
+  *The quotient.* Define $\varphi : G \to G/M_1 \times G/M_2$ by $\varphi(g) = (g M_1, g M_2)$. It is a homomorphism, since each component is a quotient map, and its kernel is the set of $g$ in both $M_1$ and $M_2$, that is $M_1 \cap M_2$. So $G/(M_1 \cap M_2)$ is isomorphic to the image of $\varphi$ ([[grp.homs.first-isomorphism]]), which has order $p^2$. The target has order $p \cdot p = p^2$, so $\varphi$ is onto, and $G/(M_1 \cap M_2) \cong G/M_1 \times G/M_2 \cong C_p \times C_p$. $\blacksquare$
+
+  In $D_4$: $\langle r \rangle \cap \langle s, r^2 \rangle = \langle r^2 \rangle$, of index $4$, and $D_4 / \langle r^2 \rangle$ is the Klein four-group.
+source:
+  path: lessons/groups/pgroups/05-normalisers-grow.md
+  first: 768
+  last: 793
+solves: x.grp.pgroups.normalisers-grow.13
+techniques:
+- atom: tech.map-into-a-product-by-components
+  citation: '[[tech.multiply-by-a-normal-subgroup]] for $M_1 M_2$ being a subgroup, of order $|M_1| |M_2|
+    / |M_1 \cap M_2|$; [[tech.supplement-a-maximal-subgroup]] for $M_1 M_2 = G$; [[tech.map-into-a-product-by-components]]
+    for the quotient.'
+- atom: tech.multiply-by-a-normal-subgroup
+  citation: '[[tech.multiply-by-a-normal-subgroup]] for $M_1 M_2$ being a subgroup, of order $|M_1| |M_2|
+    / |M_1 \cap M_2|$; [[tech.supplement-a-maximal-subgroup]] for $M_1 M_2 = G$; [[tech.map-into-a-product-by-components]]
+    for the quotient.'
+- atom: tech.supplement-a-maximal-subgroup
+  citation: '[[tech.multiply-by-a-normal-subgroup]] for $M_1 M_2$ being a subgroup, of order $|M_1| |M_2|
+    / |M_1 \cap M_2|$; [[tech.supplement-a-maximal-subgroup]] for $M_1 M_2 = G$; [[tech.map-into-a-product-by-components]]
+    for the quotient.'
+references:
+- grp.cosets.poincare
+- grp.cosets.product-formula
+- grp.cosets.subgroup-times-normal
+- grp.homs.first-isomorphism
+- grp.pgroups.burnside-basis
+- grp.pgroups.frattini-of-p-group
+- grp.pgroups.maximal-subgroups
+- tech.map-into-a-product-by-components
+- tech.multiply-by-a-normal-subgroup
+- tech.supplement-a-maximal-subgroup
+annotations:
+  technique_note:
+  - '[[tech.multiply-by-a-normal-subgroup]] for $M_1 M_2$ being a subgroup, of order $|M_1| |M_2| / |M_1
+    \cap M_2|$; [[tech.supplement-a-maximal-subgroup]] for $M_1 M_2 = G$; [[tech.map-into-a-product-by-components]]
+    for the quotient.'
+  related_uses:
+  - Intersecting all the maximal subgroups gives the Frattini subgroup, with an elementary abelian quotient
+    ([[grp.pgroups.frattini-of-p-group]], [[grp.pgroups.burnside-basis]]). The same map into a product
+    proves [[grp.cosets.poincare]].

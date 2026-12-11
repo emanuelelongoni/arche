@@ -1,0 +1,24 @@
+id: x.grp.products.direct-product.05
+kind: problem
+cluster: products
+status: draft
+body: |-
+  The lines below, put in the right order, prove that if $g \in G$ and $h \in H$ have finite orders $m$ and $n$, then $(g, h)$ has order $\operatorname{lcm}(m, n)$. Two of the lines do not belong in the proof. Give the order of the lines that do, and name the two that do not.
+
+  - **A.** Let $k$ be a positive integer.
+  - **B.** By the definition of the multiplication in $G \times H$, $(g, h)^k = (g^k, h^k)$.
+  - **C.** So $(g, h)^k = (e, e)$ exactly when $g^k = e$ and $h^k = e$.
+  - **D.** The first of these two conditions holds exactly when $m$ divides $k$, and the second exactly when $n$ divides $k$.
+  - **E.** So $(g, h)^k = (e, e)$ exactly when $k$ is a common multiple of $m$ and $n$.
+  - **F.** The least positive common multiple of $m$ and $n$ is $\operatorname{lcm}(m, n)$, so this is the order of $(g, h)$.
+  - **X.** So $(g, h)^k = (e, e)$ exactly when $m n$ divides $k$.
+  - **Y.** Since $(g, h) = (g, e)(e, h)$, the order of $(g, h)$ is $|(g, e)| \cdot |(e, h)| = m n$.
+source:
+  path: lessons/groups/products/01-direct-product.md
+  first: 665
+  last: 691
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

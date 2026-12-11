@@ -1,0 +1,35 @@
+id: x.grp.sylow.counting-elements.06.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  (a) Let $R$ be the normal subgroup of order $r$. Then $G/R$ has order $pq$. Its number of Sylow $q$-subgroups divides $p$ and is $1$ modulo $q$, and $p$ is not $1$ modulo $q$ because $2 \le p < q$; so $G/R$ has a normal subgroup $\bar Q$ of order $q$. Its full preimage in $G$ is a normal subgroup of order $|R| \cdot |\bar Q| = qr$ ([[grp.homs.correspondence]]).
+
+  (b) Let $Q$ be the normal subgroup of order $q$. Then $G/Q$ has order $pr$. Its number of Sylow $r$-subgroups divides $p$ and is $1$ modulo $r$, and $2 \le p < r$; so $G/Q$ has a normal subgroup $\bar R$ of order $r$, and its preimage in $G$ is normal of order $qr$.
+
+  Both parts use that $p$ is the smallest of the three primes: in (a) to settle the prime $q$ in a quotient of order $pq$, in (b) to settle $r$ in a quotient of order $pr$.
+
+  (c) If $P$ is a normal subgroup of order $p$, then $G/P$ has order $qr$ and the same argument gives a normal subgroup of $G/P$ of order $r$, whose preimage is normal of order $pr$. It does not give one of order $pq$: in $G/P$ the subgroup of order $q$ need not be normal. Witness: $G = F_{21} \times C_2$, where $F_{21}$ is the group of maps $x \mapsto ax + b$ modulo $7$ with $a \in \lbrace 1, 2, 4 \rbrace$. Here $(p, q, r) = (2, 3, 7)$, and the subgroup $1 \times C_2$ is central, so it is normal and is the only Sylow $2$-subgroup. A subgroup $K$ of order $6$ would have a normal subgroup of order $3$ (index $2$) and, if $K$ were normal in $G$, that subgroup would be characteristic in $K$ as its only subgroup of order $3$ and so normal in $G$. But the subgroups of order $3$ of $G$ are the $7$ subgroups $S \times 1$ with $S$ a subgroup of order $3$ of $F_{21}$ (one fixing each point $c$, as in [[grp.sylow.false-every-sylow-of-pqr-normal]]), and none of them is normal. So $G$ has no normal subgroup of order $6$. It does have one of order $14$, namely $T \times C_2$ with $T$ the translations.
+source:
+  path: lessons/groups/sylow/08-counting-elements.md
+  first: 581
+  last: 606
+solves: x.grp.sylow.counting-elements.06
+techniques:
+- atom: tech.lift-from-a-quotient
+  citation: '[[tech.lift-from-a-quotient]], [[tech.narrow-the-sylow-count]].'
+- atom: tech.narrow-the-sylow-count
+  citation: '[[tech.lift-from-a-quotient]], [[tech.narrow-the-sylow-count]].'
+references:
+- grp.homs.correspondence
+- grp.sylow.false-every-sylow-of-pqr-normal
+- grp.sylow.false-normal-subgroup-for-any-two-primes
+- grp.sylow.order-pqr
+- tech.lift-from-a-quotient
+- tech.narrow-the-sylow-count
+annotations:
+  technique_note:
+  - '[[tech.lift-from-a-quotient]], [[tech.narrow-the-sylow-count]].'
+  related_uses:
+  - '[[grp.sylow.order-pqr]], whose Proof A takes the same route; [[grp.sylow.false-normal-subgroup-for-any-two-primes]]
+    for what fails without the ordering; Exercise 5 for four primes.'

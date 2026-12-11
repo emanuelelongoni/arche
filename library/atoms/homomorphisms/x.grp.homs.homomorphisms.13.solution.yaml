@@ -1,0 +1,34 @@
+id: x.grp.homs.homomorphisms.13.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  (a) Every element of $G$ lies in exactly one fibre of $f$, namely the fibre over its image. So the non-empty fibres partition $G$, and there is one for each element of $\operatorname{im} f$. By [[grp.homs.fibres-of-homomorphism]] each non-empty fibre is a coset of $\ker f$ with $|\ker f|$ elements. Adding up, $|G| = |\operatorname{im} f| \cdot |\ker f|$.
+
+  (b) By (a), $|G| / |\operatorname{im} f| = |\ker f|$ is a whole number. When $H$ is finite, $\operatorname{im} f$ is a subgroup of $H$ ([[grp.homs.kernel-image-subgroups]]), so its order divides $|H|$ by Lagrange's theorem ([[grp.cosets.lagrange]]).
+
+  (c) $|\operatorname{im} f|$ divides $15$ and $8$, and the only common divisor is $1$. So $\operatorname{im} f = \lbrace e \rbrace$.
+source:
+  path: lessons/groups/homomorphisms/01-homomorphisms.md
+  first: 670
+  last: 691
+solves: x.grp.homs.homomorphisms.13
+techniques:
+- atom: tech.fibres-are-cosets
+  citation: '[[tech.fibres-are-cosets]] in (a); [[tech.squeeze-by-coprime-divisibility]] in (c).'
+- atom: tech.squeeze-by-coprime-divisibility
+  citation: '[[tech.fibres-are-cosets]] in (a); [[tech.squeeze-by-coprime-divisibility]] in (c).'
+references:
+- grp.actions.orbit-stabiliser
+- grp.cosets.lagrange
+- grp.homs.fibres-of-homomorphism
+- grp.homs.first-isomorphism
+- grp.homs.kernel-image-subgroups
+- tech.fibres-are-cosets
+- tech.squeeze-by-coprime-divisibility
+annotations:
+  technique_note:
+  - '[[tech.fibres-are-cosets]] in (a); [[tech.squeeze-by-coprime-divisibility]] in (c).'
+  related_uses:
+  - Part (a) is the count behind [[grp.homs.first-isomorphism]], which upgrades it to an isomorphism $G
+    / \ker f \cong \operatorname{im} f$. The same count with a stabiliser in place of the kernel is [[grp.actions.orbit-stabiliser]].

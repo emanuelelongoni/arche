@@ -1,0 +1,37 @@
+id: grp.abelian.subgroups-and-quotients-match.proof-through-the-dual
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **Proof A of the matching: through the dual group.**
+
+  *Idea.* $H \mapsto H^\perp$ turns subgroups of $G$ into subgroups of $\widehat{G}$ upside down, exchanging the roles of $H$ and $G/H$; an isomorphism $\widehat{G} \to G$ brings them back into $G$.
+
+  The map $\sigma$ is the composite of $H \mapsto H^\perp$, a bijection from the subgroups of $G$ to those of $\widehat{G}$ that reverses inclusion (parts 3 and 4 of [[grp.abelian.annihilator-correspondence]]), and $X \mapsto \varphi^{-1}(X)$, a bijection from the subgroups of $\widehat{G}$ to those of $G$ that keeps inclusion, because $\varphi$ is an isomorphism. So $\sigma$ is a bijection that reverses inclusion.
+
+  *$\sigma(H) \cong G/H$.* $\varphi^{-1}$ restricts to an isomorphism from $H^\perp$ onto $\sigma(H)$. By part 2 of [[grp.abelian.annihilator-correspondence]], $H^\perp \cong \widehat{G/H}$, and by [[grp.abelian.dual-group]] applied to the finite abelian group $G/H$, $\widehat{G/H} \cong G/H$.
+
+  *$G/\sigma(H) \cong H$.* The composite of $\varphi$ with the quotient map $\widehat{G} \to \widehat{G}/H^\perp$ is a surjective homomorphism from $G$ with kernel $\varphi^{-1}(H^\perp) = \sigma(H)$, so $G/\sigma(H) \cong \widehat{G}/H^\perp$ ([[grp.homs.first-isomorphism]]). By part 2 of the annihilator correspondence this is isomorphic to $\widehat{H}$, and by [[grp.abelian.dual-group]] to $H$.
+
+  *Consequence 1* is the two isomorphisms. *Consequence 2.* Fix a group $A$. If $H \cong A$ then $G/\sigma(H) \cong A$, so $\sigma$ maps the set of subgroups isomorphic to $A$ into the set of subgroups $K$ with $G/K \cong A$. It maps onto it: given such a $K$, put $H = \sigma^{-1}(K)$; then $H \cong G/\sigma(H) = G/K \cong A$. Since $\sigma$ is injective, the two sets have the same size. *Consequence 3.* If $|H| = d$ then $|\sigma(H)| = |G/H| = |G|/d$, so $\sigma(H)$ has index $d$; and if $K$ has index $d$, then $H = \sigma^{-1}(K)$ satisfies $|H| = |G/K| = d$. So $\sigma$ is a bijection from the subgroups of order $d$ onto the subgroups of index $d$. $\blacksquare$
+source:
+  path: lessons/groups/abelian/08-characters.md
+  first: 506
+  last: 521
+cited_uses:
+- atom: grp.abelian.annihilator-correspondence
+  citation: '[[grp.abelian.annihilator-correspondence]], [[grp.abelian.dual-group]], [[grp.homs.first-isomorphism]].'
+- atom: grp.abelian.dual-group
+  citation: '[[grp.abelian.annihilator-correspondence]], [[grp.abelian.dual-group]], [[grp.homs.first-isomorphism]].'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.abelian.annihilator-correspondence]], [[grp.abelian.dual-group]], [[grp.homs.first-isomorphism]].'
+legacy_target: grp.abelian.subgroups-and-quotients-match
+references:
+- grp.abelian.annihilator-correspondence
+- grp.abelian.dual-group
+- grp.homs.first-isomorphism
+annotations:
+  uses_note:
+  - '[[grp.abelian.annihilator-correspondence]], [[grp.abelian.dual-group]], [[grp.homs.first-isomorphism]].'
+  packaging:
+  - 'Direct: an explicit bijection on the set of subgroups.'

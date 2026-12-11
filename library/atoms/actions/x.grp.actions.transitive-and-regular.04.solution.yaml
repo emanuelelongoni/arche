@@ -1,0 +1,35 @@
+id: x.grp.actions.transitive-and-regular.04.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** (a) The orbits are $\lbrace 0 \rbrace$ and the set of non-zero vectors. (b) The set $\mathbb{R}^2 \setminus \lbrace 0 \rbrace$. (c) No: the stabiliser of $e_1$ is the set of matrices with first row $1, b$ and second row $0, d$ with $d \ne 0$. (d) The matrices with first row $a, -b$ and second row $b, a$, with $a, b$ not both zero.
+
+  (a) $M \cdot 0 = 0$ for every $M$, so the orbit of $0$ is $\lbrace 0 \rbrace$, and since $\mathbb{R}^2$ has other points the action is not transitive. An invertible matrix sends a non-zero vector to a non-zero vector, so the non-zero vectors form a union of orbits. Let $v \ne 0$ have entries $v_1, v_2$, and let $M_v$ be the matrix with first column $v$ and second column with entries $-v_2, v_1$. Its determinant is $v_1^2 + v_2^2 \ne 0$, so $M_v \in GL_2(\mathbb{R})$, and $M_v e_1 = v$. So every non-zero vector is in the orbit of $e_1$, and the non-zero vectors form one orbit.
+
+  (b) By [[grp.actions.decomposition-into-transitive-actions]] the rule acts on each orbit, transitively. These are the only possible sets: if the rule gives a transitive action on a subset $Y$, then $M \cdot y \in Y$ for all $M$ and all $y \in Y$, so for any $y \in Y$ the orbit $GL_2(\mathbb{R}) \cdot y$ lies in $Y$, and transitivity on $Y$ says that it is all of $Y$. So $Y$ is an orbit, and the largest is $\mathbb{R}^2 \setminus \lbrace 0 \rbrace$.
+
+  (c) $M e_1 = e_1$ says that the first column of $M$ is $e_1$. Then $M$ has first row $1, b$ and second row $0, d$, with determinant $d$, so $M$ is invertible exactly when $d \ne 0$. The stabiliser is infinite, so the action is not free and not regular.
+
+  (d) Let $C$ be the set of the matrices $M_v$ of (a), one for each $v \ne 0$. Writing $v_1 = a$ and $v_2 = b$, these are the matrices with first row $a, -b$ and second row $b, a$; multiplying two of them gives another of the same shape, with $(a, b)$ multiplied like the complex numbers $a + bi$, and the inverse of one is another of that shape. So $C$ is a subgroup, a copy of the group of non-zero complex numbers. An element of $C$ is determined by its first column, which is its image of $e_1$, so exactly one element of $C$ carries $e_1$ to each non-zero vector: $C$ acts transitively, and the stabiliser of $e_1$ in $C$ is $\lbrace I \rbrace$. By [[grp.actions.regular-criteria]] (part 2, (b) implies (a)), the action of $C$ is regular.
+source:
+  path: lessons/groups/actions/03-transitive-and-regular.md
+  first: 494
+  last: 520
+solves: x.grp.actions.transitive-and-regular.04
+techniques: []
+references:
+- grp.actions.decomposition-into-transitive-actions
+- grp.actions.eg-general-linear-on-vectors
+- grp.actions.eg-left-regular-action
+- grp.actions.regular-criteria
+- x.grp.actions.orbit-stabiliser.14
+annotations:
+  technique_note:
+  - None from the registry. The orbits are read off from an invariant (being zero or not) and an explicit
+    matrix; regularity in (d) is read off from criterion (b).
+  related_uses:
+  - The same action is shown to be faithful in [[grp.actions.eg-general-linear-on-vectors]]. Over a finite
+    field the same orbit and stabiliser give the order of $GL_2(\mathbb{F}_p)$, in [[x.grp.actions.orbit-stabiliser.14]].
+    The subgroup $C$ is the group of non-zero complex numbers acting on $\mathbb{C} \setminus \lbrace
+    0 \rbrace$ by multiplication, the action of a group on itself of [[grp.actions.eg-left-regular-action]].

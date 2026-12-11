@@ -1,0 +1,17 @@
+id: grp.products.eg-a4
+kind: example
+cluster: products
+status: draft
+body: |-
+  **Example ($A_4 = V_4 \rtimes C_3$).** In $A_4$ let $V = \lbrace e, u, v, w \rbrace$ with $u = (1\,2)(3\,4)$, $v = (1\,3)(2\,4)$, $w = (1\,4)(2\,3)$, and let $c = (1\,2\,3)$. Conjugating by $c$ relabels each point $i$ as $c(i)$, so $c u c^{-1} = (2\,3)(1\,4) = w$, $c w c^{-1} = (2\,4)(3\,1) = v$ and $c v c^{-1} = (2\,1)(3\,4) = u$: conjugation by $c$ permutes $u \to w \to v \to u$ and maps $V$ to itself. Let $C_3 = \langle \gamma \rangle$. Since $c$ has order $3$, $\beta : \gamma^j \mapsto c^j$ is a well-defined homomorphism $C_3 \to A_4$ ([[grp.homs.homs-from-cyclic]]): the value does not depend on the integer $j$ chosen to represent $\gamma^j$, because $c^3 = e$. Conjugation by $c^j$ is an automorphism of $A_4$, and it maps $V$ onto itself: for $j = 1$ this was just checked, and for every $j$ it is the $j$-th power of conjugation by $c$, because $g \mapsto (\text{conjugation by } g)$ is a homomorphism ([[grp.homs.conjugation-automorphism]]). So its restriction $\varphi_{\gamma^j}$ to $V$ is an automorphism of $V$, and $\varphi : C_3 \to \operatorname{Aut}(V)$ is a homomorphism, being the composite of $\beta$, the homomorphism $g \mapsto (\text{conjugation by } g)$, and restriction to the invariant subgroup $V$, which respects composition.
+
+  Take $\alpha : V \to A_4$ the inclusion and $\beta$ as above. Condition $(\ast)$ of [[grp.products.semidirect-universal-property]] holds by the choice of $\varphi$, so $\theta(x, \gamma^j) = x\, c^j$ is a homomorphism $V \rtimes_\varphi C_3 \to A_4$. It is injective: if $x c^j = e$ then $c^j = x^{-1} \in V$, and $c, c^2$ are $3$-cycles, not in $V$, so $j = 0$ and $x = e$. Both groups have $12$ elements, so $\theta$ is an isomorphism and $A_4 \cong V_4 \rtimes C_3$ ([[grp.zoo.a4]]).
+source:
+  path: lessons/groups/products/07-semidirect-product.md
+  first: 507
+  last: 511
+references:
+- grp.homs.conjugation-automorphism
+- grp.homs.homs-from-cyclic
+- grp.products.semidirect-universal-property
+- grp.zoo.a4

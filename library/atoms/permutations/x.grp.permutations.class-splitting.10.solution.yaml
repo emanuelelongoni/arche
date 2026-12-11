@@ -1,0 +1,26 @@
+id: x.grp.permutations.class-splitting.10.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answer.** B, F, D, A, E. Lines C and G do not belong.
+
+  B sets up the cycles. F describes the centraliser, which needs the distinct lengths of B ([[grp.permutations.centraliser-distinct-cycle-lengths]]). D needs the products of F and the odd lengths of B. A is the consequence of D. E applies [[grp.permutations.splitting-by-centraliser]] to A. Each line uses the one before it, so the order is forced.
+
+  C is false in general: a $3$-cycle in $A_4$ has odd order and is not conjugate to its inverse in $A_4$ ([[grp.permutations.conjugate-to-inverse-in-an]]); and it is not used. G is impossible here: with distinct parts the part $1$ occurs at most once, so $x$ has at most one fixed point.
+source:
+  path: lessons/groups/permutations/08-class-splitting.md
+  first: 665
+  last: 690
+solves: x.grp.permutations.class-splitting.10
+techniques: []
+references:
+- grp.permutations.centraliser-distinct-cycle-lengths
+- grp.permutations.class-splitting-in-an.proof-exhibit-an-odd-centralising-element-or-count
+- grp.permutations.conjugate-to-inverse-in-an
+- grp.permutations.splitting-by-centraliser
+annotations:
+  technique_note:
+  - None from the registry. The order is found by asking which line each line needs.
+  related_uses:
+  - The full criterion, with the converse, is [[grp.permutations.class-splitting-in-an.proof-exhibit-an-odd-centralising-element-or-count]].

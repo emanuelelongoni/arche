@@ -1,0 +1,30 @@
+id: grp.pgroups.cyclic-iff-one-maximal.proof-element-outside-the-unique-maximal-subgroup
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof B that (a) and (d) are equivalent, without $\Phi(G)$.**
+
+  *Idea.* An element outside the only maximal subgroup cannot lie in any proper subgroup, so it generates $G$. Conversely, a cyclic $p$-group has one subgroup of each order, hence one of index $p$.
+
+  *(d) implies (a).* If $G$ has no maximal subgroup it is trivial, since a non-trivial finite group has one (part 1 of [[grp.pgroups.maximal-subgroups]]). Let $M$ be the only maximal subgroup, and pick $x \in G$ with $x \notin M$. If $\langle x \rangle \ne G$, then $\langle x \rangle$ lies in a maximal subgroup, again by part 1 of [[grp.pgroups.maximal-subgroups]], and that subgroup is $M$; but $x \notin M$. So $\langle x \rangle = G$. This step uses only that $G$ is finite.
+
+  *(a) implies (d).* Let $G$ be cyclic of order $p^n$. If $n = 0$ it has no maximal subgroup. If $n \ge 1$, its maximal subgroups are its subgroups of index $p$ (part 2 of [[grp.pgroups.maximal-subgroups]]), and a cyclic group has exactly one subgroup of each order dividing its order ([[grp.foundations.subgroups-of-cyclic]]), so exactly one of order $p^{n-1}$. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/07-frattini-and-burnside-basis.md
+  first: 336
+  last: 349
+cited_uses:
+- atom: grp.foundations.subgroups-of-cyclic
+  citation: '[[grp.pgroups.maximal-subgroups]], [[grp.foundations.subgroups-of-cyclic]].'
+- atom: grp.pgroups.maximal-subgroups
+  citation: '[[grp.pgroups.maximal-subgroups]], [[grp.foundations.subgroups-of-cyclic]].'
+legacy_target: grp.pgroups.cyclic-iff-one-maximal
+references:
+- grp.foundations.subgroups-of-cyclic
+- grp.pgroups.maximal-subgroups
+annotations:
+  uses_note:
+  - '[[grp.pgroups.maximal-subgroups]], [[grp.foundations.subgroups-of-cyclic]].'
+  packaging:
+  - Direct, both ways.

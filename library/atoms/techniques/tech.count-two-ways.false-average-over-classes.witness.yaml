@@ -1,0 +1,14 @@
+id: tech.count-two-ways.false-average-over-classes.witness
+kind: witness
+cluster: techniques
+status: draft
+body: |-
+  $S_3$ acting on $\lbrace 1, 2, 3 \rbrace$. The classes are those of $e$, $(1\,2)$ and $(1\,2\,3)$, which fix $3$, $1$ and $0$ points. The claim gives $4/3$, which is not even an integer; there is one orbit. No smaller witness exists: in an abelian group every class has one element, and then the claim is the averaging formula itself.
+
+  *The step that breaks.* In the set of pairs $(g, x)$ with $g \cdot x = x$, every element $g$ contributes $|\operatorname{fix}(g)|$ pairs, so a class $C$ contributes $|C|$ times the count of its representative. The correct average weights each class by its size: $(3 + 3 \times 1 + 2 \times 0)/6 = 1$. Sorting by classes is a regrouping of the sum over $G$, and a regrouping keeps every term.
+source:
+  path: lessons/techniques/count-two-ways.md
+  first: 210
+  last: 220
+refutes: tech.count-two-ways.false-average-over-classes
+references: []

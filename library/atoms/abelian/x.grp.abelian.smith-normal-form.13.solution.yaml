@@ -1,0 +1,46 @@
+id: x.grp.abelian.smith-normal-form.13.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  *If.* Let $\alpha$ be such an automorphism and $q' : \mathbb{Z}^n \to \mathbb{Z}^n / H'$ the quotient map. The composite $q' \circ \alpha$ is surjective, and its kernel is $\alpha^{-1}(H') = H$. So $\mathbb{Z}^n / H \cong \mathbb{Z}^n / H'$ by [[grp.homs.first-isomorphism]].
+
+  *Only if.* By [[grp.abelian.aligned-bases]] there are a basis $f_1, \dots, f_n$ of $\mathbb{Z}^n$ and positive integers $d_1 \mid \cdots \mid d_k$ with $d_1 f_1, \dots, d_k f_k$ a basis of $H$, and $\mathbb{Z}^n / H \cong C_{d_1} \times \cdots \times C_{d_k} \times \mathbb{Z}^{n-k}$. Likewise $f'_1, \dots, f'_n$ and $d'_1 \mid \cdots \mid d'_{k'}$ for $H'$. The two quotients are isomorphic. Removing the trivial factors $C_1$ and applying [[grp.abelian.finitely-generated-invariants-unique]]: $n - k = n - k'$, so $k = k'$, and the $d_i$ greater than $1$ are the $d'_i$ greater than $1$. The number of $d_i$ equal to $1$ is $k$ minus the number of the others, the same for both lists, and the $1$s come first in a divisor chain. So $d_i = d'_i$ for every $i$.
+
+  Let $\alpha : \mathbb{Z}^n \to \mathbb{Z}^n$ be the homomorphism with $\alpha(f_i) = f'_i$ for every $i$ ([[grp.abelian.free-abelian-universal-property]]). It carries a basis onto a basis, so it is an automorphism: the homomorphism with $f'_i \mapsto f_i$ is its inverse. It sends the basis $d_i f_i$ of $H$ to $d_i f'_i = d'_i f'_i$, a basis of $H'$, so $\alpha(H) = H'$. $\blacksquare$
+
+  In matrix language: two integer matrices with $n$ columns have isomorphic quotients $\mathbb{Z}^n / R(\cdot)$ exactly when their Smith normal forms agree after deleting zero rows, and an automorphism of $\mathbb{Z}^n$ is $v \mapsto vU$ with $U$ unimodular.
+source:
+  path: lessons/groups/abelian/10-smith-normal-form.md
+  first: 949
+  last: 968
+solves: x.grp.abelian.smith-normal-form.13
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.identify-a-quotient-by-a-surjection]] (the "if" part), [[tech.extend-from-a-free-basis]],
+    [[tech.distinguish-by-an-invariant]].'
+- atom: tech.extend-from-a-free-basis
+  citation: '[[tech.identify-a-quotient-by-a-surjection]] (the "if" part), [[tech.extend-from-a-free-basis]],
+    [[tech.distinguish-by-an-invariant]].'
+- atom: tech.identify-a-quotient-by-a-surjection
+  citation: '[[tech.identify-a-quotient-by-a-surjection]] (the "if" part), [[tech.extend-from-a-free-basis]],
+    [[tech.distinguish-by-an-invariant]].'
+references:
+- grp.abelian.aligned-bases
+- grp.abelian.false-equal-quotients-equal-subgroups
+- grp.abelian.finitely-generated-invariants-unique
+- grp.abelian.free-abelian-universal-property
+- grp.abelian.isomorphism-criterion
+- grp.homs.first-isomorphism
+- tech.distinguish-by-an-invariant
+- tech.extend-from-a-free-basis
+- tech.identify-a-quotient-by-a-surjection
+annotations:
+  technique_note:
+  - '[[tech.identify-a-quotient-by-a-surjection]] (the "if" part), [[tech.extend-from-a-free-basis]],
+    [[tech.distinguish-by-an-invariant]].'
+  related_uses:
+  - '[[grp.abelian.false-equal-quotients-equal-subgroups]] is the warning this exercise answers. The same
+    pattern (equal invariants, then a map built on aligned bases) is how one shows that two linear maps
+    of vector spaces of the same rank are equivalent; in group theory, [[grp.abelian.isomorphism-criterion]]
+    is the finite case of comparing by invariants.'

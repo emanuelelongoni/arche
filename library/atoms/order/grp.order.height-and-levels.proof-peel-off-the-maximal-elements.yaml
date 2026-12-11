@@ -1,0 +1,32 @@
+id: grp.order.height-and-levels.proof-peel-off-the-maximal-elements
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof B of statements 2 and 3 of the theorem on levels: peel off the top layer.**
+
+  *Idea.* The maximal elements form an antichain; removing them lowers the height by exactly one. Repeat.
+
+  We prove by induction on $|P|$ that a finite non-empty poset of height $h$ is a union of $h + 1$ antichains; statement 3 is proved as in Proof A. Let $M$ be the set of maximal elements of $P$. It is non-empty by [[grp.order.finite-poset-has-maximal]], and it is an antichain: if $m < m'$ with both in $M$, then $m$ is not maximal (Exercise 2).
+
+  If $M = P$, then $P$ is an antichain. Its height is $0$, since a chain $x < y$ would make $x$ not maximal; so one antichain suffices.
+
+  Otherwise $P' = P \setminus M$ is non-empty and smaller than $P$. Let $c_0 < \cdots < c_k$ be a chain in $P'$. Since $c_k \notin M$, some element lies strictly above $c_k$, and by [[grp.order.finite-poset-has-maximal]] some maximal $m$ lies above that one, so $c_k < m \in M$. Then $c_0 < \cdots < c_k < m$ is a chain of $P$ of length $k + 1 \le h$. So $P'$ has height at most $h - 1$, and by the induction hypothesis it is a union of at most $h$ antichains. Adding $M$ gives at most $h + 1$ antichains covering $P$; by statement 3 the number is exactly $h + 1$. $\blacksquare$
+source:
+  path: lessons/groups/order/06-chains-and-antichains.md
+  first: 337
+  last: 352
+cited_uses:
+- atom: grp.order.chains-and-antichains
+  citation: '[[grp.order.finite-poset-has-maximal]], [[grp.order.chains-and-antichains]].'
+- atom: grp.order.finite-poset-has-maximal
+  citation: '[[grp.order.finite-poset-has-maximal]], [[grp.order.chains-and-antichains]].'
+legacy_target: grp.order.height-and-levels
+references:
+- grp.order.chains-and-antichains
+- grp.order.finite-poset-has-maximal
+annotations:
+  uses_note:
+  - '[[grp.order.finite-poset-has-maximal]], [[grp.order.chains-and-antichains]].'
+  packaging:
+  - Induction on the number of elements.

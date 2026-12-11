@@ -1,0 +1,28 @@
+id: tech.compute-with-central-commutators.eg-second-centre
+kind: example
+cluster: techniques
+status: draft
+body: |-
+  **The commutator with an element of the second centre.** *Serves* [[grp.nilpotent.upper-central-series]] and [[grp.nilpotent.grun-lemma]].
+
+  *Claim.* Let $G$ be any group and $x \in Z_2(G)$, the second centre: the set of $x$ with $[x, g] = xgx^{-1}g^{-1} \in Z(G)$ for every $g \in G$. Then $\varphi(g) = [x, g]$ is a homomorphism from $G$ to $Z(G)$. Its kernel is the centraliser $C_G(x)$ and contains $G'$, and the conjugacy class of $x$ is the coset $x \cdot \varphi(G)$ of the subgroup $\varphi(G) \le Z(G)$; in particular it has $[G : C_G(x)] = \lvert \varphi(G) \rvert$ elements.
+
+  Here the group need not have class $2$; only the commutators $[x, g]$ are known to be central. That is enough to make the commutator with $x$ multiplicative in the second variable.
+
+  *The move.* The second product rule gives $[x, gh] = [x, g]\,(g [x, h] g^{-1}) = [x, g][x, h]$, since $[x, h] \in Z(G)$. So $\varphi$ is a homomorphism to the abelian group $Z(G)$, and its kernel contains $G'$ ([[grp.solvable.abelian-quotient-criterion]]). $\varphi(g) = e$ exactly when $g$ commutes with $x$, so the kernel is $C_G(x)$. Finally $g x g^{-1} = [g, x]\, x = \varphi(g)^{-1} x$, and as $g$ runs through $G$, $\varphi(g)^{-1}$ runs through the subgroup $\varphi(G)$; so the class of $x$ is $\varphi(G)\, x = x\, \varphi(G)$, these being equal because $\varphi(G)$ is central.
+
+  *Instances.*
+
+  - $G = D_8$, the symmetries of a regular octagon, with rotation $\rho$ of order $8$ and a reflection $\sigma$. Here $Z(G) = \lbrace e, \rho^4 \rbrace$, and $x = \rho^2$ lies in $Z_2(G)$: it commutes with the rotations, and for a reflection $\rho^k \sigma$, $[\rho^2, \rho^k \sigma] = \rho^2 (\rho^k \sigma) \rho^{-2} (\rho^k \sigma)^{-1} = \rho^2 \cdot \rho^2 = \rho^4$, because conjugating by a reflection inverts rotations. So $\varphi$ maps onto $\lbrace e, \rho^4 \rbrace$, with kernel the rotations, and the class of $\rho^2$ is $\lbrace \rho^2, \rho^6 \rbrace$. $D_8$ is not of class $2$ (its second centre has only the four elements $\rho^{2k}$), so the move applies to $x$ and not to the whole group.
+  - $G = S_3 \times D_4$, with $D_4 = \langle r, s \rangle$ the dihedral group of order $8$ ($r$ a rotation of order $4$), whose commutators are not all central: $[((1\,2), e), ((1\,2\,3), e)] = ((1\,2\,3), e)$, while $Z(G) = \lbrace e \rbrace \times \lbrace e, r^2 \rbrace$. Yet $x = (e, r)$ lies in $Z_2(G)$, and $\varphi(\pi, g) = (e, [r, g])$ for $\pi \in S_3$, $g \in D_4$, which maps onto $Z(G)$ with kernel $S_3 \times \langle r \rangle$; the class of $x$ is $\lbrace (e, r), (e, r^3) \rbrace$.
+
+  If $G$ is perfect, $G' = G$, then $\varphi$ is trivial and $x$ is central: this is Grün's lemma, $Z_2(G) = Z(G)$ for perfect $G$, as proved in [[grp.nilpotent.grun-lemma.proof-commutator-map-is-a-homomorphism]].
+source:
+  path: lessons/techniques/compute-with-central-commutators.md
+  first: 206
+  last: 221
+references:
+- grp.nilpotent.grun-lemma
+- grp.nilpotent.grun-lemma.proof-commutator-map-is-a-homomorphism
+- grp.nilpotent.upper-central-series
+- grp.solvable.abelian-quotient-criterion

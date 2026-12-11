@@ -1,0 +1,38 @@
+id: grp.foundations.units-mod-n-form-a-group.proof-injective-multiplication
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof B: multiplication by a coprime residue is a bijection.**
+
+  *Idea.* When $\gcd(a, n) = 1$, multiplying by $[a]$ never sends two classes to the same class. A map from a finite set to itself that is injective is onto, so it reaches $[1]$. No inverse is ever written down.
+
+  Fix $a$ and let $\mu : \mathbb{Z}/n \to \mathbb{Z}/n$ be the map $[x] \mapsto [a][x] = [ax]$.
+
+  *If $\gcd(a, n) = 1$ then $[a]$ is invertible.* Suppose $[ax] = [ay]$. Then $n$ divides $ax - ay = a(x - y)$. A fact of arithmetic, which follows from the unique factorisation of integers into primes: if $n$ divides a product $am$ and $\gcd(a, n) = 1$, then $n$ divides $m$. (If $m = 0$ or $n = 1$ there is nothing to prove. Otherwise $m \ne 0$ and $n \ge 2$, so $a \ne 0$, since $\gcd(0, n) = n$; hence $am \ne 0$. Let $p^k$ be a prime power dividing $n$. It divides $am$, so $p$ occurs at least $k$ times in the prime factorisation of $|am| = |a| \cdot |m|$, which by uniqueness is the factorisation of $|a|$ followed by that of $|m|$. The prime $p$ divides $n$, so it does not divide $a$, and all these factors $p$ come from $|m|$. Hence for every prime $p$ the exponent of $p$ in $|m|$ is at least its exponent in $n$, and therefore $n$ divides $m$.) So $n$ divides $x - y$ and $[x] = [y]$: the map $\mu$ is injective. Its image therefore has as many elements as $\mathbb{Z}/n$, namely $n$, and is a subset of $\mathbb{Z}/n$, so it is all of $\mathbb{Z}/n$. In particular $[a][u] = [1]$ for some $u$, and $[u][a] = [1]$ by commutativity.
+
+  *If $\gcd(a, n) = d > 1$ then $[a]$ is not invertible.* Then $n/d$ is an integer with $0 < n/d < n$, so $[n/d] \ne [0]$; and $a \cdot \frac{n}{d} = \frac{a}{d} \cdot n$ is a multiple of $n$, so $\mu([n/d]) = [0] = \mu([0])$. So $\mu$ is not injective. If $[a]$ had an inverse $[u]$, then $[ax] = [ay]$ would give $[x] = [u][a][x] = [u][a][y] = [y]$, so $\mu$ would be injective. Hence $[a]$ has no inverse.
+
+  Statements 2 and 3 follow from statement 1 exactly as in Proof A. $\blacksquare$
+source:
+  path: lessons/groups/foundations/02-group-axioms.md
+  first: 200
+  last: 217
+cited_uses:
+- atom: grp.foundations.eg-residues-under-addition
+  citation: Unique factorisation of integers into primes, through the fact on divisors of a product; [[grp.foundations.eg-residues-under-addition]],
+    [[grp.foundations.units-of-a-monoid]].
+- atom: grp.foundations.units-of-a-monoid
+  citation: Unique factorisation of integers into primes, through the fact on divisors of a product; [[grp.foundations.eg-residues-under-addition]],
+    [[grp.foundations.units-of-a-monoid]].
+legacy_target: grp.foundations.units-mod-n-form-a-group
+references:
+- grp.foundations.eg-residues-under-addition
+- grp.foundations.units-of-a-monoid
+annotations:
+  uses_note:
+  - Unique factorisation of integers into primes, through the fact on divisors of a product; [[grp.foundations.eg-residues-under-addition]],
+    [[grp.foundations.units-of-a-monoid]].
+  packaging:
+  - Direct for the first half; the second half shows that an invertible $[a]$ would make $\mu$ injective,
+    and exhibits two classes that $\mu$ identifies.

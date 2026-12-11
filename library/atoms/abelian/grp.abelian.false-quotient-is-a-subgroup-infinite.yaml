@@ -1,0 +1,21 @@
+id: grp.abelian.false-quotient-is-a-subgroup-infinite
+kind: refuted-claim
+cluster: abelian
+status: draft
+body: |-
+  **False: "every quotient of an abelian group is isomorphic to a subgroup, and every subgroup to a quotient."**
+
+  *Why it is tempting.* It holds for all finite abelian groups, and nothing in the statement mentions finiteness.
+
+  *Witnesses* (written additively). $\mathbb{Z}$ has the quotient $\mathbb{Z}/2\mathbb{Z}$, of order $2$, and no subgroup of order $2$, since every non-zero integer has infinite order ([[grp.zoo.z]]). In the other direction, $\mathbb{Q}$ has the subgroup $\mathbb{Z}$, which is not isomorphic to any quotient of $\mathbb{Q}$ ([[grp.zoo.q-and-q-mod-z]]): every quotient $\mathbb{Q}/N$ is divisible, since for $q + N$ and $n \ge 1$ the element $q/n + N$ satisfies $n(q/n + N) = q + N$; but $\mathbb{Z}$ is not, since no integer $x$ has $2x = 1$, and an isomorphism carries a divisible group to a divisible group. The counts fail as well: $\mathbb{Z}$ has exactly one subgroup of index $d$, namely $d\mathbb{Z}$, for every $d \ge 1$, and none of order $d$ for $d \ge 2$.
+
+  *Where the argument fails.* Proof A of [[grp.abelian.subgroups-and-quotients-match]] needs an isomorphism from $G$ to $\widehat{G}$, and for $\mathbb{Z}$ there is none ([[grp.abelian.false-dual-isomorphic-infinite]]). Proof B rests on elementary divisors, which an infinite group need not have.
+source:
+  path: lessons/groups/abelian/08-characters.md
+  first: 573
+  last: 581
+references:
+- grp.abelian.false-dual-isomorphic-infinite
+- grp.abelian.subgroups-and-quotients-match
+- grp.zoo.q-and-q-mod-z
+- grp.zoo.z

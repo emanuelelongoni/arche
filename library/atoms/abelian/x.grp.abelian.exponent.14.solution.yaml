@@ -1,0 +1,31 @@
+id: x.grp.abelian.exponent.14.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  Let $N = p - 1$. By [[grp.abelian.finite-subgroup-of-field-cyclic]], $(\mathbb{Z}/p)^\times$ is cyclic of order $N$; let $g$ generate it. By [[grp.foundations.order-of-power]], $g^k$ has order $N / \gcd(N, k)$, so the generators are the $g^k$ with $1 \le k \le N$ and $\gcd(k, N) = 1$. Let $K$ be this set of exponents $k$. The product of the generators is $g^S$ with $S = \sum_{k \in K} k$.
+
+  Since $p > 3$, $N \ge 4$. The map $k \mapsto N - k$ sends $K$ to itself, because $\gcd(N - k, N) = \gcd(k, N)$, and applying it twice gives $k$ back. It has no fixed point on $K$: $k = N - k$ would mean $k = N/2$, and $\gcd(N/2, N) = N/2 \ge 2$, so $N/2 \notin K$. So $K$ splits into pairs $\lbrace k, N - k \rbrace$, each with sum $N$. If there are $r$ pairs, then $|K| = 2r$ and $S = rN$. Hence $g^S = (g^N)^r = 1$. $\blacksquare$
+
+  For $p = 2$ the group is trivial, its only generator is $1$, and the product is $1$. For $p = 3$ the group is $\lbrace 1, 2 \rbrace$, its only generator is $2 \equiv -1$, and the product is $-1$. The pairing fails there because $K = \lbrace 1 \rbrace$ for $N = 2$, and $1 = N - 1$ is a fixed point.
+source:
+  path: lessons/groups/abelian/01-exponent.md
+  first: 608
+  last: 625
+solves: x.grp.abelian.exponent.14
+techniques:
+- atom: tech.pair-off-with-an-involution
+  citation: '[[tech.pair-off-with-an-involution]].'
+references:
+- grp.abelian.finite-subgroup-of-field-cyclic
+- grp.abelian.product-of-all-elements.proof-pair-with-inverse
+- grp.foundations.order-of-power
+- tech.pair-off-with-an-involution
+annotations:
+  technique_note:
+  - '[[tech.pair-off-with-an-involution]].'
+  related_uses:
+  - '[[grp.abelian.product-of-all-elements.proof-pair-with-inverse]] and Exercise 10 pair elements with
+    their inverses; here exponents are paired, which is the same pairing $g^k \leftrightarrow g^{-k}$
+    read in the exponents. The same pairing shows that $\varphi(N)$ is even for $N \ge 3$ and that the
+    integers from $1$ to $N$ coprime to $N$ add up to $N \varphi(N) / 2$.'

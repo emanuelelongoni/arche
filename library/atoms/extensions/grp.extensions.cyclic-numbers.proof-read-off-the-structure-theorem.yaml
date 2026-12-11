@@ -1,0 +1,35 @@
+id: grp.extensions.cyclic-numbers.proof-read-off-the-structure-theorem
+kind: proof
+cluster: extensions
+status: draft
+body: |-
+  **Proof of the theorem on cyclic orders.**
+
+  *Idea.* If $\gcd(N, \varphi(N)) = 1$ then $N$ is square-free, every group of order $N$ is some $G(m, n, r)$, and a prime of $m$ would give a prime dividing both $N$ and $\varphi(N)$. Otherwise a non-cyclic group is built by hand.
+
+  *Part 1.* If $N$ is square-free, a Sylow $p$-subgroup of a group of order $N$ has order $1$ or $p$, so it is cyclic.
+
+  *Part 2, "if".* Let $\gcd(N, \varphi(N)) = 1$ and write $N = p_1^{e_1} \cdots p_s^{e_s}$, so that $\varphi(N) = \prod_i p_i^{e_i - 1}(p_i - 1)$. If some $e_i \ge 2$, then $p_i$ divides both $N$ and $\varphi(N)$; so $N$ is square-free and $\varphi(N) = \prod_i (p_i - 1)$. Let $|G| = N$. By Part 1 and [[grp.extensions.all-sylow-cyclic]], $G \cong G(m, n, r)$ with $mn = N$ and $\gcd(m, n(r-1)) = 1$. Suppose a prime $p$ divides $m$. Then $r \not\equiv 1 \pmod p$ and $r^n \equiv 1 \pmod p$, so the order $d$ of $r$ modulo $p$ satisfies $d > 1$, $d \mid n$, and $d \mid p - 1$, the order of $(\mathbb{Z}/p)^\times$. A prime $\ell$ dividing $d$ then divides $N$ (through $n$) and $p - 1$, which divides $\varphi(N)$ because $p$ is one of the $p_i$. This contradicts $\gcd(N, \varphi(N)) = 1$. So $m = 1$, $G' = \lbrace e \rbrace$, and $G \cong G/G'$ is cyclic.
+
+  *Part 2, "only if".* Suppose a prime $\ell$ divides both $N$ and $\varphi(N)$. If $p^2 \mid N$ for some prime $p$, then $C_p \times C_p \times C_{N/p^2}$ has order $N$ and is not cyclic, because its subgroup $C_p \times C_p$ is not cyclic and subgroups of cyclic groups are cyclic ([[grp.foundations.subgroups-of-cyclic]]). Otherwise $N$ is square-free, $\varphi(N) = \prod_i (p_i - 1)$, and the prime $\ell$ divides some $p_i - 1$; then $\ell < p_i$, so $\ell$ is another prime divisor of $N$. By [[grp.sylow.affine-group-of-order-pq]] there is a non-abelian group $E$ of order $\ell p_i$, and $E \times C_{N/(\ell p_i)}$ has order $N$ and is not abelian, so not cyclic. $\blacksquare$
+source:
+  path: lessons/groups/extensions/09-all-sylow-cyclic.md
+  first: 329
+  last: 342
+cited_uses:
+- atom: grp.extensions.all-sylow-cyclic
+  citation: '[[grp.extensions.all-sylow-cyclic]], [[grp.foundations.subgroups-of-cyclic]], [[grp.sylow.affine-group-of-order-pq]].'
+- atom: grp.foundations.subgroups-of-cyclic
+  citation: '[[grp.extensions.all-sylow-cyclic]], [[grp.foundations.subgroups-of-cyclic]], [[grp.sylow.affine-group-of-order-pq]].'
+- atom: grp.sylow.affine-group-of-order-pq
+  citation: '[[grp.extensions.all-sylow-cyclic]], [[grp.foundations.subgroups-of-cyclic]], [[grp.sylow.affine-group-of-order-pq]].'
+legacy_target: grp.extensions.cyclic-numbers
+references:
+- grp.extensions.all-sylow-cyclic
+- grp.foundations.subgroups-of-cyclic
+- grp.sylow.affine-group-of-order-pq
+annotations:
+  uses_note:
+  - '[[grp.extensions.all-sylow-cyclic]], [[grp.foundations.subgroups-of-cyclic]], [[grp.sylow.affine-group-of-order-pq]].'
+  packaging:
+  - '"If" by contradiction; "only if" by construction.'

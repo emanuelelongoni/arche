@@ -1,0 +1,17 @@
+id: grp.nilpotent.eg-two-groups-of-maximal-class
+kind: example
+cluster: nilpotent
+status: draft
+body: |-
+  **Example (the $2$-groups of maximal class of order 16).** Each of $D_8$, $SD_{16}$ and $Q_{16}$ has a cyclic subgroup $\langle r \rangle$ of order $8$ and an element $s$ outside it with $s^{-1} r s = r^u$, where $u = -1, 3, -1$ respectively; in $D_8$ and $SD_{16}$, $s^2 = e$, and in $Q_{16}$, $s^2 = r^4$. The commutator $[r, s] = r^{u-1}$ is $r^{-2}$, $r^{2}$ and $r^{-2}$. By [[grp.nilpotent.dihedral-nilpotent]], in all three
+
+  $$\gamma_2 = \langle r^2 \rangle,\quad \gamma_3 = \langle r^4 \rangle,\quad \gamma_4 = 1, \qquad Z_1 = \langle r^4 \rangle,\quad Z_2 = \langle r^2 \rangle,\quad Z_3 = G,$$
+
+  with orders $4, 2, 1$ and $2, 4, 16$. So $\gamma_i = Z_{4-i}$, $[G : G'] = 4$ and $\lvert Z(G) \rvert = 2$, as [[grp.nilpotent.maximal-class-series]] predicts. In $D_8$ the normal subgroups are $1$, $\langle r^4 \rangle$, $\langle r^2 \rangle$, the three subgroups of index $2$ (namely $\langle r \rangle$, $\langle r^2, s \rangle$ and $\langle r^2, rs \rangle$) and $D_8$; those of index at least $4$ are exactly $\gamma_2, \gamma_3, \gamma_4$. One size up, $D_{16}$, $SD_{32}$ and $Q_{32}$, of order $32$, have class $4$, with the same pattern one step longer.
+source:
+  path: lessons/groups/nilpotent/03-p-groups-nilpotent.md
+  first: 444
+  last: 450
+references:
+- grp.nilpotent.dihedral-nilpotent
+- grp.nilpotent.maximal-class-series

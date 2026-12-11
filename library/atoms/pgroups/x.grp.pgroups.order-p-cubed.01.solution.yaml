@@ -1,0 +1,34 @@
+id: x.grp.pgroups.order-p-cubed.01.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** $C_8$: $1, 1, 2, 4$. $C_4 \times C_2$: $1, 3, 4, 0$. $C_2^3$: $1, 7, 0, 0$. $D_4$: $1, 5, 2, 0$. $Q_8$: $1, 1, 6, 0$. Yes: the five lists are different.
+
+  *$C_8$.* A cyclic group of order $8$ has $\varphi(d)$ elements of order $d$ for each $d \mid 8$: $1, 1, 2, 4$.
+
+  *$C_4 \times C_2$.* Write it additively. $(u, v)$ satisfies $2(u, v) = 0$ exactly when $2u = 0$ in $\mathbb{Z}/4$, that is $u \in \lbrace 0, 2 \rbrace$, with $v$ free: four elements, so three of order $2$. Every element satisfies $4(u, v) = 0$, so the other four have order $4$.
+
+  *$C_2^3$.* Every non-zero element has order $2$.
+
+  *$D_4$ and $Q_8$.* Write each as $a^i b^j$ with $a$ of order $4$, $b a b^{-1} = a^{-1}$, and $b^2 = e$ or $a^2$. Among the powers of $a$, $a^2$ has order $2$ and $a, a^3$ order $4$. For the others, $(a^i b)^2 = a^i (b a^i b^{-1}) b^2 = a^i a^{-i} b^2 = b^2$. In $D_4$, $b^2 = e$, so four more elements of order $2$. In $Q_8$, $b^2 = a^2$, so the four $a^i b$ have square $a^2 \ne e$ and fourth power $e$: order $4$.
+source:
+  path: lessons/groups/pgroups/10-order-p-cubed.md
+  first: 544
+  last: 565
+solves: x.grp.pgroups.order-p-cubed.01
+techniques:
+- atom: tech.count-elements-by-order
+  citation: '[[tech.count-elements-by-order]].'
+references:
+- grp.pgroups.order-16-invariants
+- grp.pgroups.order-p-cubed-invariants
+- grp.pgroups.order-p-squared-classification
+- tech.count-elements-by-order
+annotations:
+  technique_note:
+  - '[[tech.count-elements-by-order]].'
+  related_uses:
+  - '[[grp.pgroups.order-p-cubed-invariants]], whose table for $p = 2$ this is; [[grp.pgroups.order-p-squared-classification]],
+    where the count of elements of order $p$ decides between the two groups of order $p^2$; [[grp.pgroups.order-16-invariants]],
+    where it no longer decides.'

@@ -1,0 +1,18 @@
+id: tech.define-on-generators-and-check-relations.eg-homs-out-of-a-cyclic-group
+kind: example
+cluster: techniques
+status: draft
+body: |-
+  **Homomorphisms out of a cyclic group.** *Serves* [[grp.free.cyclic-and-abelian-presentations]].
+
+  Let $C_n = \langle a \mid a^n \rangle$ and let $H$ be a group. There is one relator, so an element $h$ of $H$ is the image of $a$ under a homomorphism exactly when $h^n = e$, and the homomorphism is then unique. So the homomorphisms $C_n \to H$ correspond one to one to the solutions of $h^n = e$ in $H$.
+
+  *Counts.* In $S_4$ the elements with $h^4 = e$ are the identity, the $6$ transpositions, the $3$ products of two disjoint transpositions and the $6$ four-cycles, $16$ in all; the $8$ three-cycles are the only elements left out. So there are $16$ homomorphisms $C_4 \to S_4$. In $S_3$ the elements with $h^4 = e$ are the identity and the $3$ transpositions, and every element has $h^6 = e$; so there are $4$ homomorphisms $C_4 \to S_3$ and $6$ homomorphisms $C_6 \to S_3$.
+
+  With two generators the same reasoning has one more relator to respect. Since $C_2 \times C_2 = \langle a, b \mid a^2,\ b^2,\ a b a^{-1} b^{-1} \rangle$, a homomorphism $C_2 \times C_2 \to S_3$ is a pair $(h, k)$ in $S_3$ with $h^2 = k^2 = e$ and $hk = kh$. If $h = e$ there are $4$ choices of $k$. If $h$ is one of the $3$ transpositions then $k$ is $e$ or $h$, since two different transpositions of $S_3$ do not commute. So there are $4 + 3 \times 2 = 10$ homomorphisms.
+source:
+  path: lessons/techniques/define-on-generators-and-check-relations.md
+  first: 133
+  last: 141
+references:
+- grp.free.cyclic-and-abelian-presentations

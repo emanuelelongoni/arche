@@ -1,0 +1,27 @@
+id: grp.series.abelian-or-centreless-minimal-normal
+kind: statement
+cluster: series
+status: draft
+body: |-
+  **Theorem (the two kinds of minimal normal subgroup).** Let $N$ be a finite minimal normal subgroup of a group $G$. Then exactly one of the following holds.
+
+  - (A) $N$ is abelian. Then there is a prime $p$ such that $N$ is an elementary abelian $p$-group, of order $p^k$ with $k \ge 1$. Written additively, $N$ is a vector space over $\mathbb{F}_p$ on which each $c_g$, $g \in G$, acts as an invertible linear map, and the only subspaces carried into themselves by every $c_g$ are $0$ and $N$.
+  - (B) $N$ is not abelian. Then $Z(N) = 1$, and $N$ is the internal direct product of non-abelian simple subgroups $S_1, \dots, S_k$, $k \ge 1$, isomorphic to one another. These are all the minimal normal subgroups of $N$, so no other such decomposition exists; and conjugation by $G$ permutes $S_1, \dots, S_k$ transitively: for all $i, j$ there is $g \in G$ with $g S_i g^{-1} = S_j$.
+
+  In case (A) the factors of a decomposition $N = S_1 \times \cdots \times S_k$ into subgroups of order $p$ are not determined by $N$, and conjugation by $G$ need not permute them ([[grp.series.false-factors-of-an-abelian-minimal-normal-subgroup-are-permuted]]). The abelian case is [[grp.solvable.abelian-minimal-normal-prime-exponent]] together with [[grp.solvable.minimal-normal-irreducible-action]]; it is the only case that occurs in a solvable group.
+source:
+  path: lessons/groups/series/08-minimal-normal-subgroups.md
+  first: 254
+  last: 261
+references:
+- grp.series.false-factors-of-an-abelian-minimal-normal-subgroup-are-permuted
+- grp.solvable.abelian-minimal-normal-prime-exponent
+- grp.solvable.minimal-normal-irreducible-action
+relations:
+- relation: uses
+  target: grp.series.normal-subgroups-of-products-of-simple-groups
+  reason: In the non-abelian case the factors S_i are all the minimal normal subgroups of N, which is
+    why conjugation by G permutes them.
+- relation: uses
+  target: grp.solvable.abelian-minimal-normal-prime-exponent
+  reason: The abelian case is that theorem.

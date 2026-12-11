@@ -1,0 +1,29 @@
+id: tech.recognise-a-product-from-inside.false-one-factor-must-be-normal.witness
+kind: witness
+cluster: techniques
+status: draft
+body: |-
+  The smallest order is $16$. Let $G = C_2 \times D_4$, with $C_2 = \lbrace e, z \rbrace$, and put
+
+  $$H = \lbrace (e, e),\ (e, s),\ (z, r^2),\ (z, r^2 s) \rbrace, \qquad K = \lbrace (e, e),\ (e, rs),\ (z, e),\ (z, rs) \rbrace .$$
+
+  Both are subgroups isomorphic to $V_4$: their elements have order at most $2$, and they are closed under products (for instance $(e, s)(z, r^2) = (z, s r^2) = (z, r^2 s)$, since $s r^2 = r^{-2} s = r^2 s$ in $D_4$). They meet only in $(e, e)$, so $|HK| = 16$ and $HK = G$. Neither is normal. Conjugating by $(e, r)$ and using $r s r^{-1} = r^2 s$ and $r (rs) r^{-1} = r^3 s$ in $D_4$,
+
+  $$(e, r)(e, s)(e, r)^{-1} = (e, r^2 s) \notin H, \qquad (e, r)(e, rs)(e, r)^{-1} = (e, r^3 s) \notin K .$$
+
+  *A stronger reading needs another witness.* Read as a claim about isomorphism type, "$G \cong H \rtimes K$ or $G \cong K \rtimes H$ for some action", the claim is not refuted by $C_2 \times D_4$. There $N = \lbrace (e, e),\ (e, r^2),\ (e, s),\ (e, r^2 s) \rbrace = \lbrace e \rbrace \times \langle r^2, s \rangle$ is normal, because $\langle r^2, s \rangle$ has index $2$ in $D_4$; it is isomorphic to $V_4$, as its elements have order at most $2$; and it meets $K$ only in $(e, e)$, because the elements of $K$ with first coordinate $e$ are $(e, e)$ and $(e, rs)$, and $rs \notin \langle r^2, s \rangle$. So $|NK| = 16$, $C_2 \times D_4 = N \rtimes K$, and transporting the action along an isomorphism $N \cong H$ makes $C_2 \times D_4$ isomorphic to a semidirect product $H \rtimes K$. The witness in $S_4$ below refutes the stronger reading as well. The minimality argument that follows concerns the claim as stated, that $H$ or $K$ is normal.
+
+  *Why no smaller group is a witness.* Neither $H$ nor $K$ may be $\lbrace e \rbrace$ or have index $2$, since such a subgroup is normal; so $|H|, |K| \ge 3$ and $|G| = |H| \cdot |K| \ge 9$. Below $16$ that leaves the orders $9 = 3 \cdot 3$, $12 = 3 \cdot 4$ and $15 = 3 \cdot 5$. Groups of order $9$ and $15$ are abelian ([[grp.pgroups.order-p-squared]], [[grp.sylow.order-pq]]), so every subgroup is normal. In a group of order $12$ the two subgroups have orders $3$ and $4$, and by [[grp.classification.order-12-normal-sylow]] either the subgroup of order $3$ is the only one of its order or the subgroup of order $4$ is; in either case one of $H$ and $K$ is normal.
+
+  A witness for the stronger reading, in which $G$ is not isomorphic to any semidirect product of a group of one of the two types by a group of the other: in $S_4$ let $H$ be the stabiliser of $4$, isomorphic to $S_3$, and $K = \langle (1\,2\,3\,4) \rangle \cong C_4$. Every non-identity power of $(1\,2\,3\,4)$ moves $4$, so $H \cap K = \lbrace e \rbrace$, and $6 \cdot 4 = 24$. But the normal subgroups of $S_4$ have orders $1, 4, 12$ and $24$, and the one of order $4$ is $V$, which is not cyclic; so $S_4$ has no normal subgroup isomorphic to $S_3$ or to $C_4$.
+
+  *The step that breaks.* Without a normal factor, the product of $hk$ and $h'k'$ cannot be rewritten as $(h \cdot k h' k^{-1}) (k k')$ with the middle term in $H$, so the multiplication of $G$ is not determined by $H$, $K$ and an action. A group that is $HK$ with $H \cap K = \lbrace e \rbrace$ is said to have an *exact factorisation*; it is a weaker structure than a semidirect product.
+source:
+  path: lessons/techniques/recognise-a-product-from-inside.md
+  first: 245
+  last: 267
+refutes: tech.recognise-a-product-from-inside.false-one-factor-must-be-normal
+references:
+- grp.classification.order-12-normal-sylow
+- grp.pgroups.order-p-squared
+- grp.sylow.order-pq

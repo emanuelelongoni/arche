@@ -1,0 +1,15 @@
+id: grp.zoo.false-hamming-weight-is-a-homomorphism.witness
+kind: witness
+cluster: zoo
+status: draft
+body: |-
+  Words of length $1$: $1 \oplus 1 = 0$, of weight $0$, while $\operatorname{wt}(1) + \operatorname{wt}(1) = 2$. In fact no homomorphism from $B_n$ to the integers under addition is non-zero: $u \oplus u = 0$ would force $2 f(u) = 0$, so $f(u) = 0$.
+
+  *Where the argument fails.* Positions where both $u$ and $v$ have a $1$ contribute $2$ to $\operatorname{wt}(u) + \operatorname{wt}(v)$ and $0$ to $\operatorname{wt}(u \oplus v)$; the correct statement is part 3 of [[grp.zoo.binary-words-hamming-weight]], with the correction $-2\operatorname{wt}(u \wedge v)$. The weight is additive exactly when $u$ and $v$ have no $1$ in a common position, and its parity is always additive.
+source:
+  path: lessons/groups/zoo/02-klein-four-and-elementary-abelian.md
+  first: 477
+  last: 485
+refutes: grp.zoo.false-hamming-weight-is-a-homomorphism
+references:
+- grp.zoo.binary-words-hamming-weight

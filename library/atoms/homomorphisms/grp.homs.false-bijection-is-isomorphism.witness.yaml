@@ -1,0 +1,14 @@
+id: grp.homs.false-bijection-is-isomorphism.witness
+kind: witness
+cluster: homomorphisms
+status: draft
+body: |-
+  Let $C_4 = \lbrace e, c, c^2, c^3 \rbrace$ and let $\beta \colon C_4 \to C_4$ swap $c$ and $c^2$ and fix $e$ and $c^3$. Then $\beta(c \cdot c) = \beta(c^2) = c$, but $\beta(c)\beta(c) = c^2 c^2 = e$.
+
+  *Where the argument fails.* $G \cong H$ says that *some* bijection carries products to products, not that every one does. Here $\beta$ sends $c$, of order $4$, to $c^2$, of order $2$, which no isomorphism can do. Of the $3! = 6$ bijections of $C_4$ fixing $e$, exactly two are isomorphisms: the identity, and the map swapping $c$ and $c^3$.
+source:
+  path: lessons/groups/homomorphisms/02-isomorphisms.md
+  first: 407
+  last: 415
+refutes: grp.homs.false-bijection-is-isomorphism
+references: []

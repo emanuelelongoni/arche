@@ -1,0 +1,23 @@
+id: grp.free.eg-three-generators-to-q8
+kind: example
+cluster: free
+status: draft
+body: |-
+  **Example ($\langle a, b, c \mid ab = c,\ bc = a,\ ca = b \rangle$ is $Q_8$).** The relators are $abc^{-1}$, $bca^{-1}$, $cab^{-1}$: each generator is the product of the two before it, cyclically.
+
+  1. In $abc^{-1}$ the generator $c$ occurs once. By statement 3 of [[grp.free.generator-elimination]] (with $u = ab$, $v = \epsilon$, $\varepsilon = -1$, so $w = vu = ab$) it can be eliminated: replace $c$ by $ab$ in the other two relators. $bca^{-1} \to b\,ab\,a^{-1}$ and $cab^{-1} \to ab\,a\,b^{-1}$. Result:
+
+  $$\langle a, b \mid bab = a,\ aba = b \rangle .$$
+
+  2. This is the presentation of [[x.grp.free.von-dyck.14]] (with $x = a$, $y = b$), shown there to be isomorphic to $\langle a, b \mid a^4, a^2b^{-2}, bab^{-1}a \rangle \cong Q_8$ by an isomorphism fixing the generators. In the language of this lesson that proof consists of moves (T1) and (T2) only: from $aba = b$ and $bab = a$ one derives $a^2 = a\,(bab) = (aba)\,b = b^2$, then $bab^{-1} = a^{-1}$ (from $aba = b$), then $a^4 = e$ as in the previous example; these three relators are added. Conversely, from $a^2 = b^2$ and $ba = a^{-1}b$: $aba = a\,a^{-1}b = b$ and $bab = a^{-1}b^2 = a^{-1}a^2 = a$; so the two old relators are consequences of the three new ones and are removed.
+
+  So the group has order $8$, and it is $Q_8$ with $\bar a \mapsto A$, $\bar b \mapsto B$, $\bar c \mapsto AB$ in the notation of [[grp.free.quaternion-presentation]]. The same pattern with four generators gives a cyclic group ([[x.grp.free.tietze.08]]).
+source:
+  path: lessons/groups/free/10-tietze.md
+  first: 507
+  last: 517
+references:
+- grp.free.generator-elimination
+- grp.free.quaternion-presentation
+- x.grp.free.tietze.08
+- x.grp.free.von-dyck.14

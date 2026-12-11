@@ -1,0 +1,24 @@
+id: x.grp.solvable.minimal-normal-and-maximal-subgroups.06
+kind: problem
+cluster: solvable
+status: draft
+body: |-
+  Here is a "proof" of a false claim. Find the one wrong step and say why it is wrong.
+
+  *Claim.* Let $G$ be a finite group, $N$ a minimal normal subgroup of $G$ and $M$ a maximal subgroup of $G$ with $N \not\le M$. Then $[G:M] = |N|$.
+
+  1. $MN$ is a subgroup because $N$ is normal, and it contains $M$ and $N$; since $N \not\le M$, $MN \ne M$, so $MN = G$ by the maximality of $M$.
+  2. $M \cap N$ is normalised by $M$, since $M$ normalises both $M$ and $N$.
+  3. $M \cap N$ is normalised by $N$, since $M \cap N$ is a subgroup of $N$, and a group normalises each of its subgroups.
+  4. Every element of $G = MN$ is a product $mn$, so by steps 2 and 3, $M \cap N$ is normal in $G$.
+  5. $M \cap N$ is contained in $N$ and is not $N$, because $N \not\le M$; by the minimality of $N$, $M \cap N = 1$.
+  6. By the product formula, $|G| = |M||N| / |M \cap N| = |M||N|$, so $[G:M] = |N|$.
+source:
+  path: lessons/groups/solvable/06-minimal-normal-and-maximal-subgroups.md
+  first: 576
+  last: 602
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

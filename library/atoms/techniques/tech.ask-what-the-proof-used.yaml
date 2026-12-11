@@ -1,0 +1,48 @@
+id: tech.ask-what-the-proof-used
+kind: technique
+cluster: techniques
+status: draft
+body: Reread a proof and mark each place where a hypothesis is used; state the theorem again with only
+  what was used, and give a name to any property that the proof needed.
+source:
+  path: lessons/techniques/registry.yaml
+details:
+  id: tech.ask-what-the-proof-used
+  name: Ask what the proof actually used
+  move: Reread a proof and mark each place where a hypothesis is used; state the theorem again with only
+    what was used, and give a name to any property that the proof needed.
+  cue: A proof in which a strong hypothesis (abelian, finite, of prime order) is used only once, or only
+    through one of its consequences.
+  instances:
+  - grp.actions.orbit-stabiliser
+  - grp.actions.fixed-point-congruence
+  - grp.sylow.frattini-argument
+  - grp.nilpotent.normaliser-condition
+  - grp.linear.iwasawa
+  near:
+  - tech.drop-a-hypothesis
+  - tech.strengthen-the-statement-to-induct
+  - tech.carry-over-by-analogy
+references: []
+relations:
+- relation: catalogue-instance
+  target: grp.actions.fixed-point-congruence
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.linear.iwasawa
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.nilpotent.normaliser-condition
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.sylow.frattini-argument
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: confusable-with
+  target: tech.carry-over-by-analogy
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.drop-a-hypothesis
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.strengthen-the-statement-to-induct
+  reason: The technique catalogue identifies these moves as easily confused.

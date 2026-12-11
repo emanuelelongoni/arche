@@ -1,0 +1,36 @@
+id: x.grp.series.jordan-holder.04.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Answer.** Order $48$; factors $C_2, C_2, C_2, C_2, C_3$; $l = 5$.
+
+  *Order.* The first column of an invertible matrix is any of the $3^2 - 1 = 8$ non-zero vectors, and the second any of the $3^2 - 3 = 6$ vectors not on the line through the first. So $|GL_2(\mathbb{F}_3)| = 48 = 2^4 \cdot 3$ ([[grp.linear.order-of-gl]]).
+
+  *Factors, without finding a series.* Let $G_0 > \cdots > G_n = 1$ be a composition series (one exists as the group is finite). The orders of the factors multiply to $48$ ([[grp.series.order-from-factors]]), so each factor is a simple group of order at most $48$, less than $60$. A simple group of order less than $60$ is abelian ([[grp.sylow.no-simple-below-60]]), so it has prime order ([[grp.homs.simple-abelian]]). The primes multiply to $48 = 2^4 \cdot 3$, so by unique factorisation there are four factors $C_2$ and one $C_3$.
+
+  *A series.* Let $SL$ be the matrices of determinant $1$, the kernel of $\det : GL_2(\mathbb{F}_3) \to \mathbb{F}_3^\times \cong C_2$, which is onto; so $SL$ is normal of index $2$ and order $24$. Let $Q$ be the set of elements of $SL$ of order $1$, $2$ or $4$. To find it, let $g \in SL$ have trace $t$. Then $g^2 = t g - I$: for $g$ with rows $(a, b)$ and $(c, d)$, multiplying out gives $g^2 = (a + d) g - (ad - bc) I$, the Cayley–Hamilton theorem for $2 \times 2$ matrices, and here $ad - bc = 1$. So $g^2 = -I$ exactly when $t g = 0$, that is $t = 0$; and $g^2 = I$ exactly when $t g = 2I = -I$, which forces $t \ne 0$ and $g$ scalar, so $g = \pm I$. An element of order $4$ has a square of order $2$, so equal to $-I$. Hence $Q$ consists of $I$, $-I$ and the matrices of trace $0$ and determinant $1$. These have rows $(a, b)$ and $(c, -a)$ with $bc = -1 - a^2$, which has two solutions $(b, c)$ for each of the three values of $a$: six matrices, and $|Q| = 8$. Let $J$ be the matrix with rows $(0, -1)$ and $(1, 0)$ and $K$ the matrix with rows $(1, 1)$ and $(1, -1)$, both in $SL$ with trace $0$. Multiplying out, $J^2 = K^2 = -I$ and $KJ = -JK$, and $JK$, with rows $(-1, 1)$ and $(1, 1)$, has trace $0$ too. So the six matrices of trace $0$ are $\pm J$, $\pm K$, $\pm JK$, and $Q = \lbrace \pm I, \pm J, \pm K, \pm JK \rbrace$. The three relations turn every product of two elements of $Q$ into an element of $Q$, so $Q$ is a subgroup, and $J \mapsto i$, $K \mapsto j$ is an isomorphism $Q \cong Q_8$. $Q$ is normal in $SL$, because conjugation preserves orders and $Q$ is the set of all elements of $SL$ of order $1$, $2$ or $4$. Let $Z = \lbrace I, -I \rbrace$. Then
+
+  $$GL_2(\mathbb{F}_3) > SL > Q > \langle J \rangle > Z > 1$$
+
+  has orders $48, 24, 8, 4, 2, 1$, each term normal in the one before (index $2$, or the kernel of a map, or $Q$ as above), and factors $C_2, C_3, C_2, C_2, C_2$.
+source:
+  path: lessons/groups/series/05-jordan-holder.md
+  first: 582
+  last: 605
+solves: x.grp.series.jordan-holder.04
+techniques: []
+references:
+- grp.homs.simple-abelian
+- grp.linear.order-of-gl
+- grp.linear.psl-simple
+- grp.series.order-from-factors
+- grp.sylow.no-simple-below-60
+annotations:
+  technique_note:
+  - None from the registry. The first solution uses the order formula and the absence of non-abelian simple
+    groups below $60$; the second builds a series by hand.
+  related_uses:
+  - The same argument shows that every group of order less than $60$ has all its composition factors of
+    prime order; [[grp.linear.psl-simple]] gives the factors of $GL_n(\mathbb{F}_q)$ in general, and $q
+    = 3$, $n = 2$ is one of its two exceptions, where $PSL_2(\mathbb{F}_3) \cong A_4$ is not simple.

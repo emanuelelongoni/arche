@@ -1,0 +1,45 @@
+id: grp.order.boolean-subgroup-lattice.proof-distributive-so-cyclic-then-divisors
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof A of the theorem on lattices of subsets.**
+
+  *Idea.* A lattice of subsets is distributive, so the group is cyclic; the lattice of a cyclic group is a product of chains, one for each prime, and it has the size of a lattice of subsets only when every chain has two elements.
+
+  *If.* Let $G$ be cyclic of squarefree order $n = p_1 \cdots p_k$. The map $H \mapsto |H|$ is an order isomorphism $\operatorname{Sub}(G) \to D(n)$ ([[grp.order.subgroups-of-cyclic-as-divisors]]), and $d \mapsto \lbrace p_i : p_i \mid d \rbrace$ is an order isomorphism $D(n) \to \mathcal{P}(\lbrace p_1, \dots, p_k \rbrace)$ ([[grp.order.eg-subsets-as-squarefree-divisors]]). Their composite is the map of the statement.
+
+  *Only if.* Let $\varphi \colon \mathcal{P}(X) \to \operatorname{Sub}(G)$ be an order isomorphism. In $\mathcal{P}(X)$ meets and joins are intersections and unions, and $A \cap (B \cup C) = (A \cap B) \cup (A \cap C)$, so $\mathcal{P}(X)$ is a distributive lattice ([[grp.order.distributive-lattice]]). An order isomorphism carries meets to meets and joins to joins ([[grp.order.isomorphism-invariants]]), so the distributive identity holds in $\operatorname{Sub}(G)$ too. A finite group with a distributive subgroup lattice is cyclic ([[grp.order.ore-locally-cyclic]]). So $G$ is cyclic, say of order $n$, and $\mathcal{P}(X) \cong \operatorname{Sub}(G) \cong D(n)$. By the count in [[grp.order.eg-subsets-as-squarefree-divisors]], $D(n) \cong \mathcal{P}(X)$ forces $n$ to be squarefree: $D(n)$ has $\omega(n)$ atoms and $\prod_i (a_i + 1)$ elements, where $n = \prod_i p_i^{a_i}$, while $\mathcal{P}(X)$ has $|X|$ atoms and $2^{|X|}$ elements; so $\prod_i (a_i + 1) = 2^{\omega(n)}$, and each factor is at least $2$, so each $a_i = 1$. Also $|X| = \omega(n)$.
+source:
+  path: lessons/groups/order/13-mixed-sheet.md
+  first: 218
+  last: 230
+cited_uses:
+- atom: grp.order.distributive-lattice
+  citation: '[[grp.order.distributive-lattice]], [[grp.order.ore-locally-cyclic]], [[grp.order.isomorphism-invariants]],
+    [[grp.order.eg-subsets-as-squarefree-divisors]], [[grp.order.subgroups-of-cyclic-as-divisors]].'
+- atom: grp.order.eg-subsets-as-squarefree-divisors
+  citation: '[[grp.order.distributive-lattice]], [[grp.order.ore-locally-cyclic]], [[grp.order.isomorphism-invariants]],
+    [[grp.order.eg-subsets-as-squarefree-divisors]], [[grp.order.subgroups-of-cyclic-as-divisors]].'
+- atom: grp.order.isomorphism-invariants
+  citation: '[[grp.order.distributive-lattice]], [[grp.order.ore-locally-cyclic]], [[grp.order.isomorphism-invariants]],
+    [[grp.order.eg-subsets-as-squarefree-divisors]], [[grp.order.subgroups-of-cyclic-as-divisors]].'
+- atom: grp.order.ore-locally-cyclic
+  citation: '[[grp.order.distributive-lattice]], [[grp.order.ore-locally-cyclic]], [[grp.order.isomorphism-invariants]],
+    [[grp.order.eg-subsets-as-squarefree-divisors]], [[grp.order.subgroups-of-cyclic-as-divisors]].'
+- atom: grp.order.subgroups-of-cyclic-as-divisors
+  citation: '[[grp.order.distributive-lattice]], [[grp.order.ore-locally-cyclic]], [[grp.order.isomorphism-invariants]],
+    [[grp.order.eg-subsets-as-squarefree-divisors]], [[grp.order.subgroups-of-cyclic-as-divisors]].'
+legacy_target: grp.order.boolean-subgroup-lattice
+references:
+- grp.order.distributive-lattice
+- grp.order.eg-subsets-as-squarefree-divisors
+- grp.order.isomorphism-invariants
+- grp.order.ore-locally-cyclic
+- grp.order.subgroups-of-cyclic-as-divisors
+annotations:
+  uses_note:
+  - '[[grp.order.distributive-lattice]], [[grp.order.ore-locally-cyclic]], [[grp.order.isomorphism-invariants]],
+    [[grp.order.eg-subsets-as-squarefree-divisors]], [[grp.order.subgroups-of-cyclic-as-divisors]].'
+  packaging:
+  - Direct, in both directions.

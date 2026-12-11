@@ -1,0 +1,47 @@
+id: x.grp.homs.characteristic-subgroups.11.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** (a) False. (b) True. (c) True. (d) False.
+
+  (a) $C_2 \times C_2 \cong V_4$, and the automorphism $(x, y) \mapsto (y, x)$ carries $C_2 \times \lbrace e \rbrace$ to $\lbrace e \rbrace \times C_2$ ([[grp.products.direct-product]]).
+
+  (b) $A \times \lbrace e \rbrace$ is normal in $G$ (it is the kernel of the projection onto $B$), of order $\lvert A \rvert$ and index $\lvert B \rvert$, which are coprime; so it is characteristic by [[grp.homs.normal-hall-characteristic]], and fully invariant by Exercise 10.
+
+  (c) Let $A$ be abelian and $T$ the set of its elements of finite order. If $x^k = e$ and $y^l = e$ then $(xy^{-1})^{kl} = (x^k)^l (y^l)^{-k} = e$, using that $A$ is abelian; and $e \in T$. So $T$ is a subgroup ([[grp.abelian.torsion-subgroup]]). For an endomorphism $f$, $x^k = e$ gives $f(x)^k = e$, so $f(T) \subseteq T$: $T$ is fully invariant, hence characteristic.
+
+  (d) Take $G = C_2$ and $H = G$, characteristic in itself. In $C_2 \times C_2$ the subgroup $C_2 \times \lbrace e \rbrace$ is moved by the swap, as in (a). The statement holds only for $H = \lbrace e \rbrace$, since the swap carries $H \times \lbrace e \rbrace$ to $\lbrace e \rbrace \times H$.
+source:
+  path: lessons/groups/homomorphisms/11-characteristic-subgroups.md
+  first: 768
+  last: 794
+solves: x.grp.homs.characteristic-subgroups.11
+techniques:
+- atom: tech.describe-by-an-invariant-property
+  citation: '[[tech.search-the-small-groups-first]] for (a) and (d); [[tech.show-normal-by-uniqueness]]
+    for (b); [[tech.describe-by-an-invariant-property]] for (c).'
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]] for (a) and (d); [[tech.show-normal-by-uniqueness]]
+    for (b); [[tech.describe-by-an-invariant-property]] for (c).'
+- atom: tech.show-normal-by-uniqueness
+  citation: '[[tech.search-the-small-groups-first]] for (a) and (d); [[tech.show-normal-by-uniqueness]]
+    for (b); [[tech.describe-by-an-invariant-property]] for (c).'
+references:
+- grp.abelian.primary-decomposition
+- grp.abelian.torsion-subgroup
+- grp.homs.false-aut-of-product
+- grp.homs.normal-hall-characteristic
+- grp.products.direct-product
+- grp.products.internal-direct-product
+- tech.describe-by-an-invariant-property
+- tech.search-the-small-groups-first
+- tech.show-normal-by-uniqueness
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]] for (a) and (d); [[tech.show-normal-by-uniqueness]] for (b);
+    [[tech.describe-by-an-invariant-property]] for (c).'
+  related_uses:
+  - '[[grp.products.internal-direct-product]], where factors are recognised from inside and (a) is why
+    they are not determined by $G$; [[grp.abelian.primary-decomposition]], whose primary parts are characteristic
+    by (b) and (c); [[grp.homs.false-aut-of-product]].'

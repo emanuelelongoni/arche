@@ -1,0 +1,17 @@
+id: grp.free.schreier-index-formula.proof-edges-minus-vertices-of-the-coset-graph.comparison
+kind: comparison
+cluster: free
+status: draft
+body: |-
+  **Comparing the two proofs.** These are one count in two readings, and they should be counted as one idea. The pairs $(t, x)$ of Proof A are the edges of Proof B; the pairs with $tx \in T$ are the edges of the tree; and the bijection of Proof A between such pairs and the non-empty members of $T$ is the bijection of statement 2 of [[grp.free.spanning-tree]] between the edges of a tree and the vertices other than the base. What differs is what lies underneath: Proof A rests on the word computation of the previous lesson, Proof B on Proof A of the theorem on spanning trees. Proof A needs nothing from this lesson and is the quicker route to the formula alone. Proof B shows why the formula has its shape: the rank is "edges minus vertices plus one", both edges and vertices are multiplied by $k$ on passing from the one-vertex graph of $F$ to the coset graph of $H$, and so "rank minus one" is multiplied by $k$. No proof by a different idea is given here.
+
+  > **Stated, not proved.** In topology the number "vertices minus edges" of a finite graph is its Euler characteristic, and a covering of degree $k$ multiplies it by $k$. The coset graph of $H$ is a covering of degree $k$ of the graph with one vertex and $n$ loops, and the formula is that fact. The library has no units for covering spaces, and nothing in this lesson depends on this remark.
+source:
+  path: lessons/groups/free/14-schreier-index-formula.md
+  first: 500
+  last: 516
+source_proof_group:
+- grp.free.schreier-index-formula.proof-count-schreier-generators
+- grp.free.schreier-index-formula.proof-edges-minus-vertices-of-the-coset-graph
+references:
+- grp.free.spanning-tree

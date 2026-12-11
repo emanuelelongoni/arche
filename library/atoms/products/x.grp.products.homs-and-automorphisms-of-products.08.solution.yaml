@@ -1,0 +1,40 @@
+id: x.grp.products.homs-and-automorphisms-of-products.08.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  (a) The swap $\sigma(g, h) = (h, g)$ is an automorphism of $G \times G$ ([[grp.products.product-commutative-associative]], part 1). Choose $g \ne e$ in $G$. Then $\sigma(g, e) = (e, g) \notin G \times 1$. By part 2 of [[grp.products.aut-of-product-factorwise]], the maps $\alpha \times \beta$ carry $G \times 1$ into itself, so $\sigma$ is not one of them.
+
+  (b) *The normal subgroups.* $F_1$ and $F_2$ are normal and isomorphic to $S_3$. Let $N \trianglelefteq W$ with $N \cong S_3$. The intersections $N \cap F_1$ and $N \cap F_2$ are normal in $W$, being intersections of normal subgroups, and they meet only in the identity, since $F_1 \cap F_2$ is trivial.
+
+  Suppose $N \cap F_1$ is trivial. For $n \in N$ and $f \in F_1$, the element $n f n^{-1} f^{-1}$ lies in $N$ (it is $n \cdot (f n^{-1} f^{-1})$ and $f n^{-1} f^{-1} \in N$) and in $F_1$ (it is $(n f n^{-1}) \cdot f^{-1}$ and $n f n^{-1} \in F_1$). So it is $e$, and $N$ commutes elementwise with $F_1$. The elements of $W$ commuting with every element of $F_1$ form $Z(S_3) \times S_3$ ([[grp.products.centre-of-product]], part 1, intersected over all $(g, e)$), which is $F_2$ since $Z(S_3)$ is trivial. So $N \subseteq F_2$, and both have $6$ elements, so $N = F_2$. In the same way, if $N \cap F_2$ is trivial then $N = F_1$.
+
+  Suppose both intersections are non-trivial. $N \cap F_1$ is a non-trivial normal subgroup of $W$ inside $F_1$, so its image under $p_1$ is a non-trivial normal subgroup of $S_3$, which is $A_3$ or $S_3$; so $|N \cap F_1| \ge 3$, and likewise $|N \cap F_2| \ge 3$. The two are normal subgroups of $N$ meeting only in the identity, so their product is a subgroup of $N$ with $|N \cap F_1| \cdot |N \cap F_2| \ge 9$ elements ([[grp.products.internal-direct-product]]). But $|N| = 6$. This case is impossible.
+
+  *The count.* An automorphism $\varphi$ of $W$ carries normal subgroups isomorphic to $S_3$ to normal subgroups isomorphic to $S_3$, so it permutes $\lbrace F_1, F_2 \rbrace$. If it fixes both, it is $\alpha \times \beta$ with $\alpha, \beta \in \operatorname{Aut}(S_3)$ (part 2 of [[grp.products.aut-of-product-factorwise]]); there are $6 \cdot 6 = 36$ of these ([[grp.homs.aut-of-s3]]). If it exchanges them, $\sigma \circ \varphi$ fixes both, so $\varphi = \sigma \circ (\alpha \times \beta)$ for some $\alpha, \beta$, using $\sigma^{-1} = \sigma$. The two sets are disjoint, since one keeps $F_1$ and the other does not, and each has $36$ elements. So $|\operatorname{Aut}(W)| = 72$, and the subgroup of maps $\alpha \times \beta$ has index $2$.
+source:
+  path: lessons/groups/products/04-homs-and-automorphisms-of-products.md
+  first: 717
+  last: 740
+solves: x.grp.products.homs-and-automorphisms-of-products.08
+techniques:
+- atom: tech.trap-a-commutator-in-two-normal-subgroups
+  citation: '[[tech.trap-a-commutator-in-two-normal-subgroups]]: the commutator of $n \in N$ and $f \in
+    F_1$ was placed in $N \cap F_1$.'
+references:
+- grp.homs.aut-of-s3
+- grp.products.aut-of-power
+- grp.products.aut-of-product-factorwise
+- grp.products.centre-of-product
+- grp.products.goursat
+- grp.products.internal-direct-product
+- grp.products.normal-trivial-intersection-commute
+- grp.products.product-commutative-associative
+- tech.trap-a-commutator-in-two-normal-subgroups
+annotations:
+  technique_note:
+  - '[[tech.trap-a-commutator-in-two-normal-subgroups]]: the commutator of $n \in N$ and $f \in F_1$ was
+    placed in $N \cap F_1$.'
+  related_uses:
+  - '[[grp.products.normal-trivial-intersection-commute]]; [[grp.products.goursat]]; the proof of [[grp.products.aut-of-power]],
+    part 2, which uses a commutator with one factor in the same way.'

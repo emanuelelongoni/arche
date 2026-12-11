@@ -1,0 +1,39 @@
+id: x.grp.abelian.exponent.01.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** (a) $30$ and $30$. (b) $4$ and $4$. (c) $6$ and $3$. (d) $12$ and $4$.
+
+  (a) Write $C_6 = \langle g \rangle$ and $C_{10} = \langle h \rangle$. Every element $(g^a, h^b)$ satisfies $(g^a, h^b)^{30} = (e, e)$, since $6$ and $10$ divide $30$, so every order divides $30$. By the componentwise computation in the pair (the order of $(x, y)$ in a direct product is $\operatorname{lcm}(|x|, |y|)$), $(g, h)$ has order $\operatorname{lcm}(6, 10) = 30$. So both numbers are $30$.
+
+  (b) $D_4$ consists of four rotations, of orders $1, 4, 2, 4$, and four reflections, of order $2$. The orders are $1, 2, 4$: exponent $4$, largest order $4$.
+
+  (c) $A_4$ consists of the identity, the three products of two disjoint transpositions (order $2$) and the eight $3$-cycles (order $3$). The orders are $1, 2, 3$: exponent $6$, largest order $3$.
+
+  (d) $S_4$ has elements of every cycle type of a permutation of four points: the identity, transpositions and products of two disjoint transpositions (order $2$), $3$-cycles (order $3$) and $4$-cycles (order $4$). The orders are $1, 2, 3, 4$: exponent $12$, largest order $4$.
+
+  The non-abelian groups $A_4$ and $S_4$ fail the conclusion of [[grp.abelian.exponent]]; $D_4$ satisfies it although it is not abelian.
+source:
+  path: lessons/groups/abelian/01-exponent.md
+  first: 308
+  last: 331
+solves: x.grp.abelian.exponent.01
+techniques:
+- atom: tech.compute-order-as-lcm
+  citation: '[[tech.compute-order-as-lcm]] in (a). Parts (b) to (d) read the orders off the known lists
+    of elements.'
+references:
+- grp.abelian.exponent
+- grp.products.crt
+- grp.zoo.a4
+- grp.zoo.d4
+- grp.zoo.s4
+- tech.compute-order-as-lcm
+annotations:
+  technique_note:
+  - '[[tech.compute-order-as-lcm]] in (a). Parts (b) to (d) read the orders off the known lists of elements.'
+  related_uses:
+  - The same computation for $C_m \times C_n$ with $m$ and $n$ coprime gives an element of order $mn$,
+    so the product is cyclic, which is one direction of [[grp.products.crt]]. The element orders of these
+    groups are tabulated in [[grp.zoo.d4]], [[grp.zoo.a4]] and [[grp.zoo.s4]].

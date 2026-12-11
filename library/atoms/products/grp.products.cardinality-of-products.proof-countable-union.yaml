@@ -1,0 +1,30 @@
+id: grp.products.cardinality-of-products.proof-countable-union
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof of part 2: a countable union of countable sets.**
+
+  *Idea.* The direct sum is the union, over $n$, of the families supported on the first $n$ places, and each of these is a finite product of countable sets.
+
+  Enumerate $I$ as $i_1, i_2, \dots$. Each $G_{i_n}$ is countable and non-empty, so it has a listing, a map $\lambda_n : \mathbb{N} \to G_{i_n}$ onto it (with repetitions if $G_{i_n}$ is finite). Choose one such $\lambda_n$ for every $n$; this is the only choice in the proof, a choice from countably many sets. From here on everything is explicit.
+
+  For $n \in \mathbb{N}$ let $S_n$ be the set of families $f$ with $\operatorname{supp} f \subseteq \lbrace i_1, \dots, i_n \rbrace$. A finite set of indices lies inside some $\lbrace i_1, \dots, i_n \rbrace$, so $\bigoplus_i G_i = \bigcup_{n} S_n$. The map $f \mapsto (f(i_1), \dots, f(i_n))$ is a bijection from $S_n$ onto $G_{i_1} \times \dots \times G_{i_n}$. Fix a map $\beta_n$ from $\mathbb{N}$ onto $\mathbb{N}^n$ (for $n = 1$ the identity; $\beta_2$ lists the pairs along diagonals, $(1,1), (1,2), (2,1), (1,3), (2,2), (3,1), \dots$; for $n \ge 3$, $\beta_n(k) = (\beta_{n-1}(a), b)$ where $(a, b) = \beta_2(k)$). Then $k \mapsto (\lambda_1(c_1), \dots, \lambda_n(c_n))$, where $(c_1, \dots, c_n) = \beta_n(k)$, maps $\mathbb{N}$ onto $G_{i_1} \times \dots \times G_{i_n}$, and through the bijection it gives a listing $\sigma_n$ of $S_n$. Finally $(n, k) \mapsto \sigma_n(k)$ maps $\mathbb{N}^2$ onto $\bigcup_n S_n$, and composing with the diagonal listing of $\mathbb{N}^2$ maps $\mathbb{N}$ onto the direct sum. A set that is the image of $\mathbb{N}$ is countable (keep the first occurrence of each element). $\blacksquare$
+
+
+  The two parts have different ideas, and each shows what the other hides: part 1 is about the families of infinite support, which part 2's union never reaches, and part 2 shows that it is precisely those families that make the product large.
+source:
+  path: lessons/groups/products/06-infinite-products-and-direct-sums.md
+  first: 395
+  last: 408
+cited_uses:
+- atom: grp.products.direct-sum
+  citation: '[[grp.products.direct-sum]].'
+legacy_target: grp.products.cardinality-of-products
+references:
+- grp.products.direct-sum
+annotations:
+  uses_note:
+  - '[[grp.products.direct-sum]].'
+  packaging:
+  - Direct.

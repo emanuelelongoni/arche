@@ -1,0 +1,34 @@
+id: grp.series.schreier-refinement
+kind: statement
+cluster: series
+status: draft
+body: |-
+  **Theorem (Schreier's refinement theorem).** Let $G$ be a group.
+
+  1. Any two subnormal series of $G$, each of length at least $1$, have refinements that are subnormal series and are equivalent to each other.
+  2. If neither of the two given series has a repeated term, the two refinements can be chosen without repeated terms.
+
+  *On the hypothesis of length at least $1$.* Every series of a non-trivial group has length at least $1$, because its first term $G$ differs from its last term $1$. The hypothesis matters only for the trivial group: its series of length $0$, the single term $1$, has no refinement other than itself, because the definition of a refinement, with $n = 0$, asks for positions $0 = j_0 = n'$, so the refinement has length $0$ as well. So it has no refinement equivalent to any refinement of the series $1 \ge 1$ of length $1$, every one of which has length at least $1$.
+
+  *On repeated terms.* The refinements of part 1 usually have repeated terms, even when the given series have none ([[grp.series.false-grid-refinements-have-no-repetitions]]). Since equivalence counts trivial factors, part 2 is not a formality: it says the trivial factors can be removed from both refinements at once.
+source:
+  path: lessons/groups/series/04-schreier-refinement.md
+  first: 183
+  last: 192
+references:
+- grp.series.false-grid-refinements-have-no-repetitions
+relations:
+- relation: uses
+  target: grp.homs.butterfly
+  reason: Each factor of the two refinements in Schreier's theorem is matched with a factor of the other
+    by one application of the lemma to a step G_{i+1} normal in G_i of one series and a step H_{j+1} normal
+    in H_j of the other; Exercise 13 does this for two series of length 2, with one configuration for
+    each of the four pairs of steps.
+- relation: uses
+  target: grp.series.refinement
+  reason: The Schreier refinement theorem is a statement about refinements and equivalence of series,
+    both defined here.
+- relation: uses
+  target: grp.homs.butterfly
+  reason: Each cell of the refinement grid is one application of the butterfly lemma to H_(i+1) normal
+    in H_i and K_(j+1) normal in K_j.

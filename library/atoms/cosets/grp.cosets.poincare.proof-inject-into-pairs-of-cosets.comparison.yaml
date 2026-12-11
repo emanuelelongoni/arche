@@ -1,0 +1,20 @@
+id: grp.cosets.poincare.proof-inject-into-pairs-of-cosets.comparison
+kind: comparison
+cluster: cosets
+status: draft
+body: |-
+  **Comparing the two proofs.** Both rest on the same fact: two elements are congruent modulo $H \cap K$ exactly when they are congruent modulo $H$ and modulo $K$. Proof A uses it only for elements of $H$, and so is Proof B read one fibre at a time: the cosets of $H \cap K$ that lie inside $H$ are those that $\psi$ sends to a pair with first entry $H$. They differ in what they need and what they give.
+
+  - Proof A needs the tower law. In return it says exactly how much is lost: $[G:H][G:K] - [G : H \cap K] = [G:H]\,([G:K] - [H : H \cap K])$, which is $[G:H]$ times the number of cosets of $K$ not contained in $HK$. The equality criterion and the divisibility theorem fall out of it (Proof A of [[grp.cosets.index-of-intersection-equality]], and [[grp.cosets.index-of-intersection-divides.proof-two-towers]]).
+  - Proof B needs nothing beyond the description of cosets of $H \cap K$. It treats $H$ and $K$ alike, it gives an injection with no finiteness assumed at all, and it carries over at once to any finite number of subgroups. Its image is the set of pairs of congruences that have a common solution, which is what the equality criterion is about (Proof B of [[grp.cosets.index-of-intersection-equality]]). It is the move recorded as [[tech.bound-the-index-of-an-intersection]].
+source:
+  path: lessons/groups/cosets/05-poincare.md
+  first: 212
+  last: 226
+source_proof_group:
+- grp.cosets.poincare.proof-tower-then-inject
+- grp.cosets.poincare.proof-inject-into-pairs-of-cosets
+references:
+- grp.cosets.index-of-intersection-divides.proof-two-towers
+- grp.cosets.index-of-intersection-equality
+- tech.bound-the-index-of-an-intersection

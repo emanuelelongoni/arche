@@ -1,0 +1,14 @@
+id: grp.abelian.false-generating-set-contains-a-basis.witness
+kind: witness
+cluster: abelian
+status: draft
+body: |-
+  The set $\lbrace 2, 3 \rbrace$ generates $\mathbb{Z}$, since $1 = 3 - 2$. Its four subsets generate $\lbrace 0 \rbrace$, $2\mathbb{Z}$, $3\mathbb{Z}$ and $\mathbb{Z}$. The first three are not $\mathbb{Z}$, and the last subset, $\lbrace 2, 3 \rbrace$ itself, is not independent: $3 \cdot 2 - 2 \cdot 3 = 0$. So no subset of $\lbrace 2, 3 \rbrace$ is a basis of $\mathbb{Z}$. In $\mathbb{Z}^2$ the three vectors $(2, 0), (0, 3), (1, 1)$ generate, and no two of them form a basis (Exercise 13).
+
+  *Where the argument fails.* The vector-space proof removes an element that is a combination of the others. In the relation $3 \cdot 2 - 2 \cdot 3 = 0$ neither element is an integer combination of the other, because solving for either one divides by a coefficient other than $\pm 1$. So nothing can be removed, and the set is still not independent.
+source:
+  path: lessons/groups/abelian/09-free-abelian.md
+  first: 361
+  last: 369
+refutes: grp.abelian.false-generating-set-contains-a-basis
+references: []

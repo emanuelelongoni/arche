@@ -1,0 +1,327 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.nilpotent.finite-characterisation",
+    "title": "Finite nilpotent groups, seven ways",
+    "cluster": "grp.nilpotent",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.nilpotent.nilpotent-group",
+        "reason": "Condition (a) of the main theorem is the definition; Proof B of the theorem on coprime orders reads the class off the definition and inducts on it."
+      },
+      {
+        "id": "grp.nilpotent.subgroups-subnormal",
+        "reason": "Step 1 of Proof A of the main theorem, (a) implies (c), is this theorem."
+      },
+      {
+        "id": "grp.nilpotent.normaliser-condition",
+        "reason": "Proof B of the main theorem enters condition (b) through this theorem, (a) implies (b)."
+      },
+      {
+        "id": "grp.nilpotent.maximal-subgroups-normal",
+        "reason": "The solution of Exercise 8 uses that every maximal subgroup of a nilpotent group is normal of prime index to list the maximal subgroups of C_3 x D_4."
+      },
+      {
+        "id": "grp.nilpotent.p-groups-nilpotent",
+        "reason": "Step 6 of Proof A, (f) implies (a), uses that each Sylow subgroup, a finite p-group, is nilpotent."
+      },
+      {
+        "id": "grp.nilpotent.closure-properties",
+        "reason": "Step 6 of Proof A uses that a finite direct product of nilpotent groups is nilpotent, of class the largest class of the factors; part 4 of the splitting theorem and Exercises 6, 12 and 16(d) use the same, and Exercises 6 and 12 also that subgroups of nilpotent groups are nilpotent."
+      },
+      {
+        "id": "grp.nilpotent.central-quotient-criterion",
+        "reason": "Proof B of the theorem on coprime orders uses that G/Z(G) has class c - 1 when G has class c >= 1."
+      },
+      {
+        "id": "grp.nilpotent.series-of-products",
+        "reason": "Part 4 of the splitting theorem reads the upper and lower central series of P_1 x ... x P_k off those of the factors."
+      },
+      {
+        "id": "grp.nilpotent.dihedral-nilpotent",
+        "reason": "Exercise 15 uses that D_8, of order 16, has class 3 with gamma_2 = <r^2> and gamma_3 = <r^4>."
+      },
+      {
+        "id": "grp.sylow.sylow-subgroup",
+        "reason": "Conditions (e) and (f) are about Sylow subgroups, which this library defines as maximal p-subgroups; they are the subgroups of order |G|_p."
+      },
+      {
+        "id": "grp.sylow.existence",
+        "reason": "Step 8 of Proof A chooses one Sylow subgroup for each prime dividing |G|."
+      },
+      {
+        "id": "grp.sylow.first-facts",
+        "reason": "Proofs A and B of the main theorem and the converse half of the theorem on normal subgroups of every order use that a subgroup of order |G|_p is a Sylow p-subgroup, and that a Sylow p-subgroup of G lying in H is a Sylow p-subgroup of H."
+      },
+      {
+        "id": "grp.sylow.conjugacy",
+        "reason": "The lemma inside Proof A, and the Frattini argument of Proof B, conjugate one Sylow subgroup of a subgroup H onto another inside H; the non-example on S_3, A_4, D_6 and S_4 uses that the Sylow p-subgroups form one conjugacy class."
+      },
+      {
+        "id": "grp.actions.orbit-stabiliser",
+        "reason": "The non-example on S_3, A_4, D_6 and S_4 reads the index of N_G(P) as n_p, and the index of the normaliser of T in S_4 as 4, off the conjugation action, whose stabilisers are normalisers, to show that five subgroups are self-normalising."
+      },
+      {
+        "id": "grp.sylow.counting",
+        "reason": "The solution of Exercise 19 uses that the number of Sylow 3-subgroups of SL_2(F_3) divides 8 and is 1 modulo 3."
+      },
+      {
+        "id": "grp.sylow.normal-iff-unique",
+        "reason": "Condition (e) is read as \"exactly one Sylow p-subgroup for each p\"; the proof of the theorem on p'-elements turns uniqueness into normality."
+      },
+      {
+        "id": "grp.sylow.normaliser-self-normalising",
+        "reason": "Proof A of the main theorem uses that a subgroup containing N_G(P) is its own normaliser, and proves it again inline; the comparison after Proof B uses N_G(N_G(P)) = N_G(P)."
+      },
+      {
+        "id": "grp.sylow.frattini-argument",
+        "reason": "Proof B of the main theorem, and Exercise 10, use G = M N_G(P) for M normal in G and P a Sylow subgroup of M."
+      },
+      {
+        "id": "grp.sylow.product-with-normal-p-subgroup",
+        "reason": "The comparison after Proof B shows N_G(N_G(P)) = N_G(P) with it, without conjugacy."
+      },
+      {
+        "id": "grp.products.internal-product-of-many",
+        "reason": "Condition (f) and the theorem on normal Sylow subgroups are stated with internal direct products of several factors."
+      },
+      {
+        "id": "grp.products.internal-direct-product",
+        "reason": "The solution of Exercise 12 uses that two normal subgroups meeting in e multiply to a subgroup isomorphic to their direct product."
+      },
+      {
+        "id": "grp.products.normal-trivial-intersection-commute",
+        "reason": "The proof of the theorem on normal Sylow subgroups and Step 7 of Proof A use that normal subgroups meeting in e commute elementwise."
+      },
+      {
+        "id": "grp.products.commuting-subgroups-product",
+        "reason": "Step 8 of Proof A multiplies subgroups that commute elementwise and uses that the product set is a subgroup."
+      },
+      {
+        "id": "grp.products.order-in-product",
+        "reason": "Step 7 of Proof A and part 1 of the splitting theorem use that the order of a tuple is the least common multiple of the orders of its entries."
+      },
+      {
+        "id": "grp.cosets.product-formula",
+        "reason": "The proof of the theorem on normal Sylow subgroups and Step 8 of Proof A count |HK| = |H||K| / |H cap K|."
+      },
+      {
+        "id": "grp.cosets.normal-intersection-and-product",
+        "reason": "The proof of the theorem on normal Sylow subgroups uses that a product of normal subgroups is a normal subgroup."
+      },
+      {
+        "id": "grp.cosets.lagrange",
+        "reason": "Every proof here uses that the order of a subgroup, or of an element, divides the order of the group, to make intersections of subgroups of coprime orders trivial."
+      },
+      {
+        "id": "grp.series.subnormal-subgroup",
+        "reason": "Condition (c) is stated with subnormal subgroups."
+      },
+      {
+        "id": "grp.foundations.maximal-subgroup",
+        "reason": "Condition (d) is stated with maximal subgroups; in a finite group every proper subgroup lies in one."
+      },
+      {
+        "id": "grp.pgroups.subgroups-of-every-order",
+        "reason": "The proof of the theorem on normal subgroups of every order takes in each Sylow subgroup a normal subgroup of each order dividing its order."
+      },
+      {
+        "id": "grp.actions.cauchy",
+        "reason": "The proof of the theorem on p'-elements uses that a group whose order is divisible by a prime q has an element of order q."
+      },
+      {
+        "id": "grp.homs.first-isomorphism",
+        "reason": "Part 3 of the splitting theorem identifies a quotient G/N with a product of quotients of the factors through a surjective homomorphism with kernel N; Exercise 12(b) uses it for G/(N cap M)."
+      },
+      {
+        "id": "grp.foundations.order-of-element",
+        "reason": "Proof B of the theorem on coprime orders uses that g^j = e exactly when |g| divides j."
+      },
+      {
+        "id": "grp.foundations.commuting-coprime-orders",
+        "reason": "The solution of Exercise 4 uses that commuting elements of coprime orders m and n have product of order mn."
+      },
+      {
+        "id": "grp.sylow.sylow-of-normal-subgroup",
+        "reason": "The solution of Exercise 7 uses that a Sylow subgroup of a group meets a normal subgroup in a Sylow subgroup of it."
+      },
+      {
+        "id": "grp.sylow.sylow-of-quotient",
+        "reason": "The solution of Exercise 13 uses that the image of a Sylow subgroup in a quotient is a Sylow subgroup of the quotient."
+      },
+      {
+        "id": "grp.homs.correspondence",
+        "reason": "The solution of Exercise 13(a) uses that the full preimage in G of a normal subgroup of G/Z(G) is a normal subgroup of G."
+      },
+      {
+        "id": "grp.homs.third-isomorphism",
+        "reason": "The solution of Exercise 13(b) identifies (G/Z_{i-1})/(Z_i/Z_{i-1}) with G/Z_i."
+      },
+      {
+        "id": "grp.cosets.poincare",
+        "reason": "The solution of Exercise 17 bounds the index of an intersection of subgroups by the product of their indices."
+      },
+      {
+        "id": "grp.zoo.infinite-dihedral",
+        "reason": "The false statement on infinite groups uses the infinite dihedral group as its witness."
+      }
+    ],
+    "techniques": [
+      "tech.choose-an-extremal-object",
+      "tech.frattini-argument",
+      "tech.trap-a-commutator-in-two-normal-subgroups",
+      "tech.squeeze-by-coprime-divisibility",
+      "tech.compare-sizes-to-force-equality",
+      "tech.recognise-a-product-from-inside",
+      "tech.bezout-on-exponents",
+      "tech.compute-order-as-lcm",
+      "tech.argue-one-prime-at-a-time",
+      "tech.show-normal-by-uniqueness",
+      "tech.follow-a-sylow-into-subgroup-or-quotient",
+      "tech.pass-through-a-characteristic-subgroup",
+      "tech.pass-to-quotient-by-centre",
+      "tech.commutator-map-is-a-homomorphism",
+      "tech.map-into-a-product-by-components",
+      "tech.bound-the-index-of-an-intersection",
+      "tech.count-elements-by-order",
+      "tech.lift-from-a-quotient",
+      "tech.search-the-small-groups-first",
+      "tech.tabulate-and-guess"
+    ],
+    "connections": [
+      {
+        "from": "grp.nilpotent.finite-characterisation",
+        "rel": "uses",
+        "to": "grp.sylow.frattini-argument",
+        "reason": "Proof B obtains (e) from (d) by applying G = M N_G(P) to a normal maximal subgroup M containing N_G(P)."
+      },
+      {
+        "from": "grp.nilpotent.finite-characterisation",
+        "rel": "uses",
+        "to": "grp.nilpotent.subgroups-subnormal",
+        "reason": "Step 1 of Proof A, from (a) to (c), is that theorem; the rest of the cycle brings (c) back to (a) for finite groups."
+      },
+      {
+        "from": "grp.nilpotent.finite-characterisation",
+        "rel": "generalises",
+        "to": "grp.abelian.primary-decomposition",
+        "reason": "A finite abelian group satisfies (e), since every subgroup is normal, and condition (f) for it is the decomposition into p-primary parts."
+      },
+      {
+        "from": "grp.nilpotent.converse-of-lagrange",
+        "rel": "generalises",
+        "to": "grp.abelian.converse-of-lagrange",
+        "reason": "A finite abelian group is nilpotent and all its subgroups are normal, so part 1 gives a subgroup of every order dividing |G|."
+      },
+      {
+        "from": "grp.nilpotent.direct-product-of-sylows",
+        "rel": "equivalent-to",
+        "to": "grp.sylow.all-sylow-normal",
+        "reason": "The two units state the same theorem, planned in two clusters; the Sylow cluster plans only this direction and points here."
+      },
+      {
+        "from": "grp.nilpotent.coprime-orders-commute",
+        "rel": "contrasts-with",
+        "to": "grp.foundations.false-coprime-orders-without-commuting",
+        "reason": "In S_3 the elements (1 2) and (1 2 3), of coprime orders, do not commute and their product has order 2, not 6; by the theorem, a finite group has such a pair exactly when it is not nilpotent."
+      },
+      {
+        "from": "grp.nilpotent.subgroups-split-over-primes",
+        "rel": "same-idea-as",
+        "to": "grp.products.aut-of-coprime-product",
+        "reason": "Both rest on the components of an element of P x Q being powers of it when |P| and |Q| are coprime, so that subgroups and automorphisms respect the factors."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/finite_characterisation.py"
+      ],
+      "attack": {
+        "date": "2026-12-05",
+        "objections": 24,
+        "open": 0,
+        "note": "two rounds: round 1 read the whole lesson; round 2 the 13 changed units and those with an error or gap"
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 121,
+      "last": 129,
+      "text": "# Finite nilpotent groups, seven ways\n\nThroughout, $G$ is a **finite** group with identity $e$. For a prime $p$, write $|G|_p$ for the largest power of $p$ dividing $|G|$, $\\mathrm{Syl}_p(G)$ for the set of Sylow $p$-subgroups and $n_p(G)$ for their number. A Sylow $p$-subgroup is a maximal $p$-subgroup, and the Sylow $p$-subgroups are exactly the subgroups of order $|G|_p$ ([[grp.sylow.sylow-subgroup]]). An element is a *$p$-element* if its order is a power of $p$, and a *$p'$-element* if its order is prime to $p$. Commutators are $[x, y] = x^{-1} y^{-1} x y$. $D_n$ is the dihedral group of order $2n$, and permutations compose from right to left.\n\nLesson [[lesson.grp.nilpotent.normaliser-condition]] proved, for every nilpotent group, that proper subgroups grow under the normaliser, that every subgroup is subnormal and that maximal subgroups are normal. This lesson shows that for finite groups each of these is equivalent to nilpotency, and that so are four conditions on Sylow subgroups and on elements of coprime orders.\n\n## Two cases first"
+    },
+    {
+      "first": 156,
+      "last": 157,
+      "text": "## Statements"
+    },
+    {
+      "first": 220,
+      "last": 221,
+      "text": "## Proofs"
+    },
+    {
+      "first": 379,
+      "last": 380,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 485,
+      "last": 486,
+      "text": "## Exercises"
+    },
+    {
+      "first": 917,
+      "last": 1012,
+      "text": "## Techniques in this lesson\n\n**[[tech.choose-an-extremal-object]]: take a largest proper subgroup containing $N_G(P)$.** In a finite group, a proper subgroup of largest order among those containing a given proper subgroup is maximal, so a hypothesis about maximal subgroups can be brought to bear. Used here in Step 4 of Proof A, in Proof B and in Exercise 10. Where else: [[x.grp.nilpotent.normaliser-condition.15]]; [[grp.foundations.finitely-generated-has-maximal]], where Zorn's lemma or finiteness supplies the extremal object.\n\n**[[tech.frattini-argument]]: correct an element of $G$ by one of a normal subgroup.** If a normal subgroup $M$ contains a Sylow subgroup $P$, every conjugate of $P$ is already a conjugate under $M$, so $G = M N_G(P)$. Used in Proof B and in Exercise 10; the comparison after Proof B notes that the lemma of Step 4 of Proof A could also be obtained from it, applied to $H \\trianglelefteq N_G(H)$, though Step 4 proves the lemma directly by conjugacy. Where else: [[grp.sylow.frattini-argument]]; [[grp.nilpotent.frattini-nilpotent]]; [[grp.solvable.schur-zassenhaus]].\n\n**[[tech.trap-a-commutator-in-two-normal-subgroups]]: the commutator of elements of two normal subgroups lies in both.** Used in part 1 of the proof of [[grp.nilpotent.direct-product-of-sylows]] (and through it in Step 7 of Proof A) and in Exercise 9, where the trap catches a commutator in $H \\cap K$ and the flaw is to forget that the intersection must be trivial. Where else: [[grp.products.normal-trivial-intersection-commute]]; [[grp.sylow.order-pq]].\n\n**[[tech.squeeze-by-coprime-divisibility]]: an intersection whose order divides two coprime numbers is trivial.** Used in the proof of [[grp.nilpotent.direct-product-of-sylows]], in Step 8 of Proof A, and in Exercises 3, 4, 12 and 17. Where else: [[grp.products.crt]]; [[grp.foundations.commuting-coprime-orders]].\n\n**[[tech.compare-sizes-to-force-equality]]: prove an inclusion or an injection, and let the count finish.** Used in the proof of [[grp.nilpotent.direct-product-of-sylows]] (an injective map between sets of the same size), in Step 8 of Proof A ($Q_k$ has order $|G|$) and in Exercise 17 ($|I| \\ge |G|_q$ and $|I| \\le |G|_q$). Where else: [[grp.products.internal-direct-product]]; [[grp.sylow.order-pq]].\n\n**[[tech.recognise-a-product-from-inside]]: find normal subgroups meeting only in $e$ that multiply to the group.** Used in the proof of [[grp.nilpotent.direct-product-of-sylows]] and in Exercises 3 and 12. Where else: [[grp.products.internal-direct-product]]; [[grp.abelian.primary-decomposition]].\n\n**[[tech.bezout-on-exponents]]: a component of coprime order is a power of the element.** Used in part 1 of the proof of [[grp.nilpotent.subgroups-split-over-primes]], on which parts 2 and 3 rest, and in Exercise 11. Where else: [[grp.foundations.commuting-coprime-orders]]; [[grp.products.crt]].\n\n**[[tech.compute-order-as-lcm]]: the order of a product of commuting elements whose powers meet only in $e$ is the least common multiple.** Used in Exercises 2 and 4 (and, through the order of a tuple, in Step 7 of Proof A). Where else: [[grp.foundations.commuting-coprime-orders]]; [[grp.permutations.order-from-cycle-type]].\n\n**[[tech.argue-one-prime-at-a-time]]: split a finite nilpotent group into its Sylow subgroups, work in each, reassemble.** Used in the proof of [[grp.nilpotent.converse-of-lagrange]] and in Exercises 8, 14, 15 and 18. Where else: [[grp.abelian.primary-decomposition]]; [[grp.abelian.converse-of-lagrange]].\n\n**[[tech.show-normal-by-uniqueness]]: a Sylow subgroup that is the only one of its order is normal.** Used in the proof of [[grp.nilpotent.p-nilpotent-for-all-p]] and in Exercise 7. Where else: [[grp.sylow.normal-iff-unique]]; [[grp.sylow.order-pq]].\n\n**[[tech.follow-a-sylow-into-subgroup-or-quotient]]: intersect a Sylow subgroup with a normal subgroup, or push it into a quotient.** Used in Exercise 7 (down a subnormal chain) and Exercise 13 (into $G/Z(G)$ and back). Where else: [[grp.sylow.frattini-argument]]; [[grp.solvable.hall-existence]].\n\n**[[tech.pass-through-a-characteristic-subgroup]]: the only Sylow $p$-subgroup of a normal subgroup is normal in the whole group.** Used in Exercise 13 ($P$ in $PZ$) and Exercise 8 (automorphisms preserve the set of $p$-elements). Where else: [[grp.homs.characteristic-subgroup]]; [[grp.sylow.normal-sylow-of-normal-subgroup]].\n\n**[[tech.pass-to-quotient-by-centre]] and [[tech.commutator-map-is-a-homomorphism]]: induct through $G/Z(G)$, then compute with a central commutator.** Both are used in Proof B of [[grp.nilpotent.coprime-orders-commute]]: the induction makes $[x, y]$ central, and then $[x, y^j]$ and $[x^j, y]$ are powers of $[x, y]$. Where else: [[grp.nilpotent.central-quotient-criterion]]; [[grp.nilpotent.grun-lemma]].\n\n**[[tech.map-into-a-product-by-components]]: embed $G/(N \\cap M)$ in $G/N \\times G/M$.** Used in Exercise 12(b) and, with $k$ components, in part 3 of the proof of [[grp.nilpotent.subgroups-split-over-primes]]. Where else: [[grp.products.crt]]; [[grp.solvable.closure-properties]].\n\n**[[tech.bound-the-index-of-an-intersection]].** Used in Exercise 17. Where else: [[grp.cosets.poincare]].\n\n**[[tech.lift-from-a-quotient]].** Used in Exercise 13, where a normal subgroup of $G/Z(G)$ is pulled back to $PZ$. Where else: [[grp.homs.correspondence]].\n\n**[[tech.count-elements-by-order]].** Used in Exercises 2 and 19. Where else: [[grp.foundations.totient-sum]]; [[grp.sylow.order-p2q]].\n\n**[[tech.search-the-small-groups-first]] and [[tech.tabulate-and-guess]].** The first is used in Exercises 1, 5 and 16 and in choosing the witnesses of the false statements; the second in Exercise 16, where a table of the ten groups suggests Schmidt's theorem. Where else: [[grp.zoo.counterexamples]].\n\nExercise 6 uses none of these techniques, and says so in its solution, with what it uses instead.\n\n## Connections\n\n- **What the theorem uses.** From [[lesson.grp.nilpotent.normaliser-condition]], that nilpotent groups satisfy (b), (c) and (d); from the Sylow cluster, existence, conjugacy and the Frattini argument ([[grp.sylow.existence]], [[grp.sylow.conjugacy]], [[grp.sylow.frattini-argument]]); from [[lesson.grp.nilpotent.p-groups-nilpotent]], that finite $p$-groups are nilpotent; and from the products cluster, recognition of internal direct products ([[grp.products.internal-product-of-many]]).\n- **Where these proofs use conjugacy.** Proofs A and B obtain (e) from (d) by the same idea, conjugacy of Sylow subgroups inside a normal maximal subgroup, and this is the only place where they use conjugacy. From (b) or (c) the step can be made with only the fact that $P$ is the unique Sylow subgroup of $N_G(P)$ (the comparison after Proof B). Whether a proof of (d) $\\Rightarrow$ (e) without conjugacy exists is not settled in this lesson.\n- **What it generalises.** For finite abelian groups, (f) is the primary decomposition ([[grp.abelian.primary-decomposition]]) and part 1 of [[grp.nilpotent.converse-of-lagrange]] is [[grp.abelian.converse-of-lagrange]].\n- **The same statement elsewhere.** [[grp.nilpotent.direct-product-of-sylows]] is the theorem [[grp.sylow.all-sylow-normal]] planned in the Sylow cluster. The splitting of subgroups over coprime factors is the idea of [[grp.products.aut-of-coprime-product]].\n- **What uses it.** The Frattini subgroup lessons ([[grp.nilpotent.frattini-nilpotent]], [[grp.nilpotent.wielandt-derived-in-frattini]]) and the Fitting subgroup ([[grp.nilpotent.fitting-as-product-of-p-cores]]) reduce to Sylow subgroups through this theorem; Schmidt's theorem on minimal non-nilpotent groups ([[grp.nilpotent.schmidt-minimal-non-nilpotent]]) and the two-generator criterion ([[grp.nilpotent.two-generator-criterion]]) start from (e) and (g).\n- **What it is easily confused with.** One normal Sylow subgroup is not enough ([[grp.nilpotent.false-one-normal-sylow]]); subgroups of every order are not enough ([[grp.nilpotent.false-converse-of-lagrange-implies-nilpotent]]); prime index of maximal subgroups is not enough ([[grp.nilpotent.false-prime-index-maximal-subgroups]]); cyclic or abelian Sylow subgroups are not enough ([[grp.nilpotent.false-cyclic-sylows-nilpotent]]); commuting for one pair of primes is not enough ([[grp.nilpotent.false-commuting-for-one-pair-of-primes]]). Elements of coprime orders need not commute in general ([[grp.foundations.false-coprime-orders-without-commuting]]); in a finite group, nilpotency is exactly the condition that they do.\n- **What fails for infinite groups.** The converses: [[grp.nilpotent.false-normaliser-condition-implies-nilpotent]] for (b) and (d), and [[grp.nilpotent.false-coprime-commuting-in-infinite-groups]] for (g), both proved in this library; for (c), the group of Heineken and Mohamed (1968), with trivial centre and every subgroup subnormal, which is cited and not proved here. No connection outside group theory was looked for.\n\n## Check record\n\n**Attack, round 1 (5 December 2026).** A second agent, given only the lesson, read the whole of it: all 46 units, the front matter, the preamble, the Techniques and Connections sections and this record. It re-derived every proof and solution and recomputed the finite claims by brute force in its own scripts. It raised 18 objections: 1 error, 1 gap, 6 unclear, 10 nits. All 18 were answered, 17 by a change to the lesson and one (objection 17) by stating the rule it asked for, with no change of mark; none is open, and no unit is disputed. Every unit is now marked `attacked`.\n\n1. `grp.nilpotent.finite-characterisation` and the Connections bullet on infinite groups, gap. \"None of the converses holds for infinite groups\" was supported for (b), (d) and (g) only; the witness for (b) and (d) does not satisfy (c). *Fixed:* the commentary now says that the library gives witnesses for (b), (d) and (g), and for (c) cites, without proof, the group of Heineken and Mohamed (1968), which has trivial centre and every subgroup subnormal; it says that the witness for (b) and (d) does not serve for (c). The Connections bullet says the same.\n2. `grp.nilpotent.finite-characterisation.proof-frattini-argument-on-a-maximal-subgroup`, error. The comparison said that $G = M N_G(P)$ holds for every normal subgroup $M$; it needs $P \\le M$ (in $S_3$ with $M = \\lbrace e \\rbrace$ and $P = \\langle (1\\,2) \\rangle$ it fails). *Fixed:* \"for every normal subgroup $M$ that contains $P$ (so that $P$ is a Sylow subgroup of $M$), whether or not $M$ contains $N_G(P)$\".\n3. `grp.nilpotent.pair-c3-x-d4-and-s4`, unclear. The closing sentence listed \"the $2$-elements (and the $p$-elements for every $p$) forming a subgroup\" among the equivalent conditions, which reads as if the prime $2$ alone sufficed; in $SL_2(\\mathbb{F}_3)$ and $C_2 \\times A_4$ the $2$-elements form a subgroup and the group is not nilpotent. *Fixed:* the condition is now \"the $p$-elements forming a subgroup for every prime $p$\", followed by the $SL_2(\\mathbb{F}_3)$ example; the script asserts that its $2$-elements form a non-abelian subgroup of order $8$ with the element orders of $Q_8$, and that it is not nilpotent.\n4. `grp.nilpotent.eg-p-elements-in-a4-and-s4`, unclear. \"$A_4$ passes at the prime $3$ and fails at the prime $2$\" is true for $G_{p'}$ and false for $G_p$. *Fixed:* the bullet now says which of the two sets is a subgroup at each prime, and that $A_4$ fails (ii) at $2$ and (iii) at $3$.\n5. `x.grp.nilpotent.finite-characterisation.19`, unclear. A rule-marked exercise made acceptance depend on a proof, and also asked for an explanation about nilpotent groups. *Fixed:* the statement now asks only for the group; a marker accepts any group of order $24$ with no subgroup of order $12$ and checks that property, and the answer is $SL_2(\\mathbb{F}_3)$ or any group isomorphic to it. The argument stays in the solution as what the check amounts to, and the nilpotent part became a remark in the solution.\n6. `x.grp.nilpotent.finite-characterisation.05`, unclear. \"Given with a check of both properties\" asked for a verification in a rule-marked exercise. *Fixed:* a marker accepts any finite group with both properties and checks them; the answer line names $\\mathrm{Dic}_3$ or any group isomorphic to it.\n7. `x.grp.nilpotent.finite-characterisation.09`, unclear. The exercise had many correct groups and an open \"why\", and did not say what a marker accepts. *Fixed:* the statement asks for the step, what is wrong with it, and a group with normal $H$, $K$ and non-commuting $h \\in H$, $k \\in K$; the solution says that any reason stating that $H \\cap K$ need not be trivial is accepted, and any such group, checked by the marker (for instance any non-abelian group with $H = K = G$, such as $S_3$); the script asserts the $S_3$ instance too.\n8. `x.grp.nilpotent.finite-characterisation.13`, nit. The statement prescribed the method. *Fixed:* part (a) now asks to prove that every Sylow subgroup is normal and to deduce nilpotency, which states a conclusion and names no technique; the solution adds the short proof of nilpotency through the lower central series and says that it does not prove the claim about Sylow subgroups.\n9. `x.grp.nilpotent.finite-characterisation.11`, nit. A rule-marked fill-step also asked for a reason without saying what is accepted. *Fixed:* the statement now asks only for the integer, whose accepted values the answer states.\n10. `x.grp.nilpotent.finite-characterisation.01`, nit. Accepted forms of the decompositions were not stated, and $V_4$ was used. *Fixed:* the answer writes $C_2 \\times C_2$ and says that any direct product of groups of prime-power order isomorphic to the group, with factors in any order or split further, is accepted.\n11. `grp.nilpotent.pair-c3-x-d4-and-s4`, nit. \"An element of order $2$, $4$ or $8$\": $C_3 \\times D_4$ has no element of order $8$. *Fixed:* \"of order $2$ or $4$\".\n12. `grp.nilpotent.eg-four-groups-against-seven-conditions`, nit. The table claimed a witness for each failure of (b) to (g) and had no row for (f). *Fixed:* a row for (f) names, for each group, a prime with no normal Sylow subgroup, and the text explains why that rules out (f); the script asserts the primes and, by trying every choice of Sylow subgroups, that (f) fails.\n13. Techniques section, `tech.frattini-argument`, nit. It said the Frattini argument is used in the lemma of Step 4 of Proof A, which is proved directly. *Fixed:* it now says that the comparison notes the lemma could be obtained from it, though Step 4 proves it by conjugacy.\n14. `x.grp.nilpotent.finite-characterisation.17`, nit. \"The same index bound proves [[grp.cosets.poincare]] itself\" was circular. *Fixed:* \"The index bound itself is [[grp.cosets.poincare]]\".\n15. Front matter, nit. The reason for `grp.nilpotent.closure-properties` named Exercise 15, which does not use it, and not Exercise 16(d), which does. *Fixed:* the reason now names Exercises 6, 12 and 16(d), and only the parts they use.\n16. Front matter, nit. Uses not covered by any `assumes` reason: the Sylow counting conditions in Exercise 19, $[G : N_G(P)] = n_p$ in the non-example on four groups, and the third isomorphism theorem and the correspondence of normal subgroups in Exercise 13. *Fixed:* `grp.sylow.counting`, `grp.actions.orbit-stabiliser`, `grp.homs.correspondence` and `grp.homs.third-isomorphism` were added with their uses, the reason for `grp.sylow.conjugacy` was extended, and Exercise 13 now cites the two theorems on quotients where it uses them.\n17. This record, unclear. Exercises 3, 4, 9 and 14 were marked `script` although some of their answers are general statements no script can check, while Exercises 5 and 16 were refused the mark for unchecked claims. *Answered, marks unchanged:* the rule is now stated below and applied throughout. A *concrete claim* is a claim about named finite groups or a finite list of them (an order, a count, a list, an element identity, or that a finite list is complete); a general statement proved for all groups of some kind is not a concrete claim and is left to the attack. A unit earns `script` when every concrete claim in it is asserted. The unchecked parts of Exercises 3, 4, 9 and 14 are general statements with proofs, so these units keep the mark; Exercises 5 and 16 each contain a concrete claim that the script does not assert (no group of order below $12$ works; the ten groups are all), resting on the classification of small groups, so they do not earn it.\n18. `x.grp.nilpotent.finite-characterisation.16`, nit. $C_7 \\rtimes C_3$ and $C_3 \\rtimes C_8$ were named without their actions. *Fixed:* the solution gives the actions ($x \\mapsto x^2$ on $C_7$; inversion on $C_3$ with kernel the subgroup of order $4$ of $C_8$) and says why each non-trivial action gives one group up to isomorphism.\n\n**Attack, round 2 (5 December 2026).** Another agent, given the lesson and the list of units changed after round 1, examined those 13 units, which include the two that had an error or a gap in round 1: [[grp.nilpotent.pair-c3-x-d4-and-s4]], [[grp.nilpotent.finite-characterisation]], [[grp.nilpotent.finite-characterisation.proof-frattini-argument-on-a-maximal-subgroup]] (with the comparison after it), [[grp.nilpotent.eg-four-groups-against-seven-conditions]], [[grp.nilpotent.eg-p-elements-in-a4-and-s4]], and Exercises 1, 5, 9, 11, 13, 16, 17 and 19. It re-derived them and recomputed their finite claims by brute force. It raised 6 objections: 2 errors, 1 gap, 1 unclear, 2 nits. All 6 were fixed by a change to the lesson or the script; none is open, and no unit is disputed. It found no fault in the four-groups non-example, the $A_4$ bullet of the $p$-elements example, Exercises 5, 9, 11, 16 and 17, or Proof B.\n\n- R2.1. `grp.nilpotent.finite-characterisation`, gap. The sentence \"the witness for (b) and (d) does not serve for (c), since (c) asks for more than (b)\" gave no valid reason: that (c) is stronger than (b) does not show that this group fails (c). *Fixed:* the commentary now proves it. In the locally dihedral $2$-group $A \\rtimes \\langle t \\rangle$, a chain $\\langle t \\rangle = H_0 \\trianglelefteq \\cdots \\trianglelefteq H_n = G$ would force $n$ successive commutators with $t$ of any element into $\\langle t \\rangle$, while for $a \\in A$ they give $a^{(-2)^n}$, which for $a$ of order $2^{n+1}$ is the element of order $2$ of $\\langle a \\rangle$, not in $\\langle t \\rangle$. It also adds the attacker's remark that the Heineken–Mohamed group, satisfying (c), satisfies (b) and (d) too, since Steps 2 and 3 use no finiteness.\n- R2.2. `x.grp.nilpotent.finite-characterisation.01`, error. The mark `script` was false: the statement claimed that the two lists of five groups were all the groups of orders $12$ and $20$, which rests on a classification the script does not check, and the decompositions in the answer were not asserted. *Fixed:* the statement now says \"here are five groups of order $12$\" and \"these five groups of order $20$\", with no claim of completeness, and the Where-else line says only that the groups of order $12$ are classified elsewhere and that the exercise does not need it. The script now asserts, for each of the four nilpotent groups, that it is the internal direct product of its unique Sylow $2$-subgroup (cyclic of order $4$, or of order $4$ with three commuting involutions) and its unique Sylow subgroup of order $3$ or $5$, and the non-commuting pairs in $A_4$, $D_6$ and $D_{10}$ with $s r^2 s^{-1} = r^{-2}$. Every concrete claim of the unit is now asserted, so it keeps `script`.\n- R2.3. `grp.nilpotent.pair-c3-x-d4-and-s4`, error. \"They share only the order\" was false: both groups have Sylow $2$-subgroups isomorphic to $D_4$ and Sylow $3$-subgroups of order $3$. *Fixed:* the answer now says that they share the order and the Sylow subgroups up to isomorphism (the Sylow $2$-subgroup $\\langle (1\\,2\\,3\\,4), (1\\,3) \\rangle$ of $S_4$ is the $D_4$ of Case 1, since $(1\\,3) = r^2 s$), and differ in how these sit inside the group. The script asserts the equality, $(1\\,3) = r^2 s$, that the three Sylow $2$-subgroups of $S_4$ are conjugates of it, and that the Sylow $3$-subgroups are cyclic of order $3$.\n- R2.4. `grp.nilpotent.finite-characterisation.proof-frattini-argument-on-a-maximal-subgroup` (the comparison after it), unclear. \"Condition (d) is weaker than (b) and is the one place where conjugacy is needed\" was false as read (for finite groups (d) and (b) are equivalent) and claimed more than was shown. *Fixed:* it now says that (d) is a priori weaker than (b), following from it in one line in every group, and that the step from (d) is the one place where these proofs use conjugacy. The Connections bullet is retitled \"Where these proofs use conjugacy\" and says that whether a proof of (d) $\\Rightarrow$ (e) without conjugacy exists is not settled here.\n- R2.5. `x.grp.nilpotent.finite-characterisation.13`, nit. \"Both parts hold for infinite groups as well\" included the claim about Sylow subgroups of full order, which an infinite group need not have. *Fixed:* \"The conclusions that $G$ is nilpotent, in (a) and in (b), hold for infinite groups as well\".\n- R2.6. `x.grp.nilpotent.finite-characterisation.19`, nit. The solution's claim $|GL_2(\\mathbb{F}_3)| = 48$, and the determinant map onto $\\mathbb{F}_3^{\\times}$ with kernel $SL_2(\\mathbb{F}_3)$, were not asserted, so the mark `script` needed them. *Fixed:* the script now asserts both, and that the matrices of determinant $1$ act on the non-zero vectors as exactly the permutation group it uses for $SL_2(\\mathbb{F}_3)$; the list below names them.\n\n**Script.** `checks/finite_characterisation.py` builds the groups as permutation groups and asserts:\n\n- for the pair: the order counts of $C_3 \\times D_4$, its unique Sylow $2$- and $3$-subgroups and that these are the sets of $2$- and $3$-elements and commute, and that it is nilpotent; for $S_4$, $n_2 = 3$, $n_3 = 4$, that $\\langle (1\\,2\\,3\\,4), (1\\,3) \\rangle$ is the $D_4$ of Case 1 with $(1\\,3) = r^2 s$, that the three Sylow $2$-subgroups are its conjugates and the Sylow $3$-subgroups are cyclic of order $3$, the $16$ elements of $2$-power order, trivial centre, and that $(1\\,2)(3\\,4)$ and $(1\\,2\\,3)$ do not commute, with the two products $(2\\,4\\,3)$ and $(1\\,3\\,4)$; that the $2$-elements of $SL_2(\\mathbb{F}_3)$ form a non-abelian subgroup of order $8$ with the element orders of $Q_8$, and that $SL_2(\\mathbb{F}_3)$ is not nilpotent;\n- for the four nilpotent groups: the numbers of subgroups and of normal subgroups in the table, that every subgroup is the product of its intersections with the two factors, and that $C_{15}$ and $C_4 \\times C_9$ are cyclic;\n- for $S_3$, $A_4$, $D_6$ and $S_4$: that each fails (b), (c), (d), (e) and (g), checked over all subgroups and all pairs of elements, that each fails (f), checked over every choice of one Sylow subgroup for each prime, the primes with no normal Sylow subgroup in the row for (f), and every witness named in the table, with the normalisers, maximality, non-subnormality and Sylow counts;\n- the sets $G_p$ and $G_{p'}$ in $A_4$, $S_4$ and $C_3 \\times D_4$;\n- that $C_9 \\times D_4$ has a normal subgroup of each of the twelve orders, and that the twelve products named are normal; that $A_4$ has subgroups of orders $1, 2, 3, 4, 12$ only and eight elements of order $3$;\n- the witnesses of the false statements on finite groups: $S_3$ ($n_3 = 1$, $n_2 = 3$, the $2'$-elements, the commutator $[(1\\,2), (1\\,2\\,3)] = (1\\,3\\,2)$, subgroup orders, maximal subgroups and their indices, cyclic Sylow subgroups), $S_4$ (subgroups of every order dividing $24$), $A_4$ (abelian Sylow subgroups), $C_2 \\times C_2$ (the diagonal, five subgroups), $S_3 \\times C_5$ (commuting for the pairs $2, 5$ and $3, 5$, not for $2, 3$);\n- the answers to Exercises 1 (nilpotency of the ten groups of orders $12$ and $20$; for each of the four nilpotent ones, that it is the internal direct product of its unique Sylow $2$-subgroup, cyclic of order $4$ or a product of two subgroups of order $2$, and its unique Sylow subgroup of order $3$ or $5$; and the non-commuting pairs named in $A_4$, $D_6$, $\\mathrm{Dic}_3$, $D_{10}$, $\\mathrm{Dic}_5$ and $F_{20}$), 2, 3 (the witnesses), 4 (the witness in $S_3$), 8, 9 (the witness in $Q_8$, and the $S_3$ instance named as also accepted), 11 (that $x^9$ is the $D_4$-component of every element $x$ of order $12$, and that $9$ is the only residue modulo $12$ that works), 14 (the witness), 15 and 19 (that $GL_2(\\mathbb{F}_3)$ has $(9 - 1)(9 - 3) = 48$ elements, that the determinant is multiplicative and maps it onto $\\lbrace 1, 2 \\rbrace$ with a kernel of $24$ matrices, which act on the non-zero vectors as exactly the permutation group used for $SL_2(\\mathbb{F}_3)$; its element orders, the two Sylow $3$-subgroups, $w^2 = -I$, that it has no subgroup of order $12$, and, for the remark, that its $2$-elements form a subgroup with the element orders of $Q_8$ and that it is not nilpotent).\n\n**The rule for the mark `script`.** A concrete claim is a claim about named finite groups or a finite list of them: an order, a count, a list of subgroups or elements, an identity between elements, or that a finite list is complete. A general statement proved for all groups of some kind (for example 3(b), 4(a) and (c), the location of the flaw in 9, and 14(a) and (b)) is not a concrete claim; no script can check it, and it is left to the attack. A unit is marked `script` when every concrete claim in it is asserted by the script, and not otherwise.\n\nThe script also asserts instances that do not earn the mark `script` for their units, because a concrete claim in each is not asserted: in Exercise 5, that $\\mathrm{Dic}_3$ has the property and that $S_3$, $D_5$, $A_4$ and $D_6$ do not (the claim that no group of order below $12$ works rests on the classification of small groups, which is not checked); in Exercise 16, that the ten groups listed are minimal non-nilpotent with exactly one normal Sylow subgroup and a cyclic other Sylow subgroup, and that seven other groups ($D_6$, $D_9$, $C_3 \\times S_3$, $D_{10}$, $F_{20}$, $S_4$, $C_2 \\times A_4$) are not minimal (completeness of the list is not checked). Nothing is asserted for Exercise 18, whose counts rest on the classification of the groups of orders $p^2$ and $p^3$, nor for the false statement on the infinite dihedral group. The theorems and proofs are general and no script checks them."
+    }
+  ],
+  "units": [
+    "grp.nilpotent.pair-c3-x-d4-and-s4",
+    "grp.nilpotent.finite-characterisation",
+    "grp.nilpotent.direct-product-of-sylows",
+    "grp.nilpotent.coprime-orders-commute",
+    "grp.nilpotent.subgroups-split-over-primes",
+    "grp.nilpotent.converse-of-lagrange",
+    "grp.nilpotent.p-nilpotent-for-all-p",
+    "grp.nilpotent.direct-product-of-sylows.proof-normal-subgroups-of-coprime-order-commute",
+    "grp.nilpotent.finite-characterisation.proof-cycle-through-sylow-normalisers",
+    "grp.nilpotent.finite-characterisation.proof-frattini-argument-on-a-maximal-subgroup",
+    "grp.nilpotent.coprime-orders-commute.proof-sylow-subgroups-centralise-each-other",
+    "grp.nilpotent.coprime-orders-commute.proof-central-commutator-of-coprime-order",
+    "grp.nilpotent.subgroups-split-over-primes.proof-primary-components-of-each-element",
+    "grp.nilpotent.converse-of-lagrange.proof-one-prime-at-a-time",
+    "grp.nilpotent.p-nilpotent-for-all-p.proof-intersect-the-complements",
+    "grp.nilpotent.eg-four-nilpotent-groups-split",
+    "grp.nilpotent.eg-four-groups-against-seven-conditions",
+    "grp.nilpotent.eg-p-elements-in-a4-and-s4",
+    "grp.nilpotent.eg-normal-subgroups-of-order-72",
+    "grp.nilpotent.eg-a4-has-no-subgroup-of-order-6",
+    "grp.nilpotent.false-one-normal-sylow",
+    "grp.nilpotent.false-converse-of-lagrange-implies-nilpotent",
+    "grp.nilpotent.false-prime-index-maximal-subgroups",
+    "grp.nilpotent.false-subgroup-of-product-is-product",
+    "grp.nilpotent.false-cyclic-sylows-nilpotent",
+    "grp.nilpotent.false-commuting-for-one-pair-of-primes",
+    "grp.nilpotent.false-coprime-commuting-in-infinite-groups",
+    "x.grp.nilpotent.finite-characterisation.01",
+    "x.grp.nilpotent.finite-characterisation.02",
+    "x.grp.nilpotent.finite-characterisation.03",
+    "x.grp.nilpotent.finite-characterisation.04",
+    "x.grp.nilpotent.finite-characterisation.05",
+    "x.grp.nilpotent.finite-characterisation.06",
+    "x.grp.nilpotent.finite-characterisation.07",
+    "x.grp.nilpotent.finite-characterisation.08",
+    "x.grp.nilpotent.finite-characterisation.09",
+    "x.grp.nilpotent.finite-characterisation.10",
+    "x.grp.nilpotent.finite-characterisation.11",
+    "x.grp.nilpotent.finite-characterisation.12",
+    "x.grp.nilpotent.finite-characterisation.13",
+    "x.grp.nilpotent.finite-characterisation.14",
+    "x.grp.nilpotent.finite-characterisation.15",
+    "x.grp.nilpotent.finite-characterisation.16",
+    "x.grp.nilpotent.finite-characterisation.17",
+    "x.grp.nilpotent.finite-characterisation.18",
+    "x.grp.nilpotent.finite-characterisation.19"
+  ]
+}

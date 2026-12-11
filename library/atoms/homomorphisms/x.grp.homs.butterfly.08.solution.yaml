@@ -1,0 +1,27 @@
+id: x.grp.homs.butterfly.08.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** R, T, P, S, Q. Lines U and V do not belong.
+
+  R introduces $x$; T writes it as a product, which introduces $a$ and $y$; P solves for $a$; S uses P to place $a$ in $B$; Q concludes.
+
+  Line U is false in general. In the first choice of [[grp.homs.eg-butterfly-two-sylows-in-s4]], with $A_0 = \lbrace e, (1\,4)(2\,3) \rbrace$ and $B_0 = \lbrace e \rbrace$, the element $x = (1\,4)(2\,3)$ lies in $C \cap L_0$ with $a = x$ and $y = e$, and $a \notin B_0$. Line V is true (the product of $A_0$ with a subgroup of $A$ can be taken in either order) but the proof does not use it.
+source:
+  path: lessons/groups/homomorphisms/08-butterfly.md
+  first: 597
+  last: 622
+solves: x.grp.homs.butterfly.08
+techniques: []
+references:
+- grp.cosets.dedekind-law
+- grp.homs.butterfly-body-meets-wings
+- grp.homs.eg-butterfly-two-sylows-in-s4
+annotations:
+  technique_note:
+  - 'None from the registry. The proof is a direct element chase: an equation solved for one factor, which
+    is then placed in a subgroup.'
+  related_uses:
+  - This chase is Proof B of [[grp.homs.butterfly-body-meets-wings]], and it is also the proof of Dedekind's
+    law ([[grp.cosets.dedekind-law]]).

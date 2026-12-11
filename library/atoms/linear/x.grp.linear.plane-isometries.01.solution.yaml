@@ -1,0 +1,27 @@
+id: x.grp.linear.plane-isometries.01.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **Answer.** Step (5).
+
+  Step (4) leaves two possibilities, and step (5) keeps one of them without a reason. The other occurs: $\mathrm{Ref}(0)$, the reflection in the $x_1$-axis, fixes $0$ and $e_1$ and sends $e_2$ to $-e_2$. Every other step is correct: (2) uses $s(0) = 0$; (3) is the lemma that unit vectors at distance $\sqrt{2}$ are perpendicular; (4) holds because a unit vector $(w_1, w_2)$ with $w_1 = 0$ has $w_2 = \pm 1$; (6) is the theorem that three points not on a line determine an isometry. The correct conclusion is that $s$ is the identity or $\mathrm{Ref}(0)$.
+source:
+  path: lessons/groups/linear/13-plane-isometries.md
+  first: 452
+  last: 474
+solves: x.grp.linear.plane-isometries.01
+techniques: []
+references:
+- grp.linear.euler-rotation-theorem
+- grp.linear.false-two-points-determine-an-isometry
+- grp.linear.o2-rotations-and-reflections.proof-follow-the-basis-vectors
+- grp.linear.odd-orthogonal-groups-split
+annotations:
+  technique_note:
+  - None from the registry. Each step is tested against the definitions and the lemma on right angles.
+  related_uses:
+  - The false statement [[grp.linear.false-two-points-determine-an-isometry]]; the same two-way choice
+    is the case split in [[grp.linear.o2-rotations-and-reflections.proof-follow-the-basis-vectors]], and
+    in three dimensions it separates rotations from rotations followed by a reflection ([[grp.linear.euler-rotation-theorem]],
+    [[grp.linear.odd-orthogonal-groups-split]]).

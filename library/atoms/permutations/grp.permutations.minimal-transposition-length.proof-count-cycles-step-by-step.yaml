@@ -1,0 +1,32 @@
+id: grp.permutations.minimal-transposition-length.proof-count-cycles-step-by-step
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  **Proof of the least number of transpositions: count cycles one step at a time.**
+
+  *Idea.* The identity has $n$ cycles, and each transposition changes the number of cycles by exactly one. So reaching $c(\sigma)$ cycles takes at least $n - c(\sigma)$ steps, and splitting the cycles of $\sigma$ shows that this many suffice.
+
+  *Enough.* By [[grp.permutations.cycle-as-transpositions]], $\sigma$ is a product of $n - c(\sigma)$ transpositions (none when $\sigma = e$).
+
+  *No fewer.* Suppose $\sigma = \tau_1 \tau_2 \cdots \tau_m$ with each $\tau_j$ a transposition. Let $\pi_0 = e$ and $\pi_j = \pi_{j-1}\tau_j$, so $\pi_m = \sigma$. By [[grp.permutations.transposition-merges-or-splits]], $c(\pi_j)$ and $c(\pi_{j-1})$ differ by exactly $1$. Since $c(\pi_0) = n$, after $m$ steps $c(\sigma) \ge n - m$, that is $m \ge n - c(\sigma)$.
+
+  *The $n$-cycles.* $n - c(\sigma) = n - 1$ exactly when $c(\sigma) = 1$, that is when $\sigma$ is a single cycle through all $n$ points. Every other permutation has at least two cycles and needs at most $n - 2$ transpositions. $\blacksquare$
+source:
+  path: lessons/groups/permutations/04-generators-of-sn.md
+  first: 332
+  last: 345
+cited_uses:
+- atom: grp.permutations.cycle-as-transpositions
+  citation: '[[grp.permutations.cycle-as-transpositions]], [[grp.permutations.transposition-merges-or-splits]].'
+- atom: grp.permutations.transposition-merges-or-splits
+  citation: '[[grp.permutations.cycle-as-transpositions]], [[grp.permutations.transposition-merges-or-splits]].'
+legacy_target: grp.permutations.minimal-transposition-length
+references:
+- grp.permutations.cycle-as-transpositions
+- grp.permutations.transposition-merges-or-splits
+annotations:
+  uses_note:
+  - '[[grp.permutations.cycle-as-transpositions]], [[grp.permutations.transposition-merges-or-splits]].'
+  packaging:
+  - A lower bound by an invariant that moves by one at each step, matched by a construction.

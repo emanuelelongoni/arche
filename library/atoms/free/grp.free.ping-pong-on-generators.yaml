@@ -1,0 +1,18 @@
+id: grp.free.ping-pong-on-generators
+kind: statement
+cluster: free
+status: draft
+body: |-
+  **Theorem (ping-pong with a set for each generator and one for each inverse).** Let a group $G$ act on a set $\Omega$, and let $(a_i)_{i \in I}$, $(x_i)_{i \in I}$ and $\varphi$ be as in [[grp.free.ping-pong]]. For each $i \in I$ let $X_i^{+}$ and $X_i^{-}$ be subsets of $\Omega$, such that the sets $X_i^{+}, X_i^{-}$ ($i \in I$) are pairwise disjoint, as a family of $2|I|$ sets. Let $p \in \Omega$ lie in none of them. Suppose that for every $i \in I$
+
+  $$a_i \cdot (\Omega \setminus X_i^{-}) \subseteq X_i^{+} .$$
+
+  Then $\varphi$ is injective, so the $a_i$ are a free basis of the subgroup they generate.
+
+  The condition says: $a_i$ throws everything outside $X_i^-$ into $X_i^+$. It is equivalent to $a_i^{-1} \cdot (\Omega \setminus X_i^{+}) \subseteq X_i^{-}$, so $a_i^{-1}$ throws everything outside $X_i^+$ into $X_i^-$. Here only the element $a_i$ itself is tested, not its powers; the price is two sets for each element and a stronger demand on what $a_i$ does.
+source:
+  path: lessons/groups/free/12-ping-pong.md
+  first: 171
+  last: 179
+references:
+- grp.free.ping-pong

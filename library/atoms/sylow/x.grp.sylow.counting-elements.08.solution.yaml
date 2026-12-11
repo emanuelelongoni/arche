@@ -1,0 +1,25 @@
+id: x.grp.sylow.counting-elements.08.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  **Answer.** For $1 \le j \le k - 1$ we have $2 \le 2^j \le 2^{k-1} < 2^k - 1 = q$, the last because $2^{k - 1} \ge 2$; so $2^j$ is its own remainder on division by $q$, and it is not $1$. So $j = 0$ or $j = k$; and $j = k$ is allowed, since $2^k = q + 1 \equiv 1 \pmod q$.
+
+  The step uses only that $2^j$ is strictly between $1$ and $q$; nothing about $q$ being prime is needed for it. Primality is needed later, to make the Sylow $q$-subgroups have order $q$ so that their elements can be counted.
+source:
+  path: lessons/groups/sylow/08-counting-elements.md
+  first: 633
+  last: 650
+solves: x.grp.sylow.counting-elements.08
+techniques:
+- atom: tech.narrow-the-sylow-count
+  citation: '[[tech.narrow-the-sylow-count]].'
+references:
+- grp.sylow.mersenne-order
+- tech.narrow-the-sylow-count
+annotations:
+  technique_note:
+  - '[[tech.narrow-the-sylow-count]].'
+  related_uses:
+  - '[[grp.sylow.mersenne-order]]; the general form, with the least $d$ such that $p^d \equiv 1 \pmod
+    q$, is Exercise 15.'

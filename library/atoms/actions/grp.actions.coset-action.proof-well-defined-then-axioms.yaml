@@ -1,0 +1,55 @@
+id: grp.actions.coset-action.proof-well-defined-then-axioms
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof A of the theorem on the action on left cosets: check well-definedness, then the axioms, then read off.**
+
+  *Idea.* An equality of cosets is a membership in $H$, and left multiplication by $a$ does not change $y^{-1}x$; after that, the axioms are associativity, and the stabiliser of $aH$ is found by moving $a$ to the other side.
+
+  *Part 1.* Let $a \in G$ and suppose $xH = yH$. Then $y^{-1}x \in H$ ([[grp.cosets.coset]]). Now $(ay)^{-1}(ax) = y^{-1}a^{-1}ax = y^{-1}x$, which lies in $H$, so $axH = ayH$ by the same criterion. So $\mu_a(xH) = axH$ depends only on the coset $xH$ and not on the element $x$ chosen to name it, and it is again a left coset of $H$; $\mu_a$ is a map from $G/H$ to $G/H$. For every coset, $\mu_{a^{-1}}(\mu_a(xH)) = a^{-1}axH = xH$ and $\mu_a(\mu_{a^{-1}}(xH)) = aa^{-1}xH = xH$, so $\mu_{a^{-1}}$ is a two-sided inverse of $\mu_a$ and $\mu_a$ is a permutation of $G/H$.
+
+  *Part 2.* $\mu_e(xH) = exH = xH$, so $\mu_e$ is the identity. For $a, b \in G$, $\mu_a(\mu_b(xH)) = \mu_a(bxH) = a(bx)H = (ab)xH = \mu_{ab}(xH)$, by associativity. So $\mu_{ab} = \mu_a \circ \mu_b$ and $\mu$ is a homomorphism. These two equations are the two axioms of an action for the rule $a \cdot xH = axH$ ([[grp.actions.action]]), and the permutation by which $a$ acts is $\mu_a$, so $\mu$ is the permutation representation of this action.
+
+  *Part 3.* For every coset $aH$, $a \cdot H = aeH = aH$. So the orbit of the coset $H$ is all of $G/H$, which is not empty, and the action is transitive ([[grp.actions.transitive-action]]).
+
+  *Part 4.* For $g \in G$: $g \cdot aH = aH$ means $gaH = aH$, which by the criterion for equal cosets means $a^{-1}ga \in H$, that is $g \in aHa^{-1}$. So the stabiliser of $aH$ is $aHa^{-1}$; for $a = e$ it is $H$.
+
+  *Part 5.* The kernel of an action is the intersection of the stabilisers of all the points ([[grp.actions.kernel-is-intersection-of-stabilisers]]). By part 4 this is $\bigcap_{a \in G} aHa^{-1}$, which is $\operatorname{core}_G(H)$ by definition, and the core is the largest normal subgroup of $G$ inside $H$ ([[grp.cosets.core]]). The action is faithful when the kernel is $\lbrace e \rbrace$, that is when the largest normal subgroup of $G$ inside $H$ is $\lbrace e \rbrace$. If $H$ is normal, every conjugate $aHa^{-1}$ equals $H$ ([[grp.cosets.normal-subgroup]]), so the intersection is $H$. $\blacksquare$
+source:
+  path: lessons/groups/actions/04-actions-on-cosets.md
+  first: 248
+  last: 265
+cited_uses:
+- atom: grp.actions.action
+  citation: '[[grp.cosets.coset]], [[grp.actions.action]], [[grp.actions.transitive-action]], [[grp.actions.kernel-is-intersection-of-stabilisers]],
+    [[grp.cosets.core]], [[grp.cosets.normal-subgroup]].'
+- atom: grp.actions.kernel-is-intersection-of-stabilisers
+  citation: '[[grp.cosets.coset]], [[grp.actions.action]], [[grp.actions.transitive-action]], [[grp.actions.kernel-is-intersection-of-stabilisers]],
+    [[grp.cosets.core]], [[grp.cosets.normal-subgroup]].'
+- atom: grp.actions.transitive-action
+  citation: '[[grp.cosets.coset]], [[grp.actions.action]], [[grp.actions.transitive-action]], [[grp.actions.kernel-is-intersection-of-stabilisers]],
+    [[grp.cosets.core]], [[grp.cosets.normal-subgroup]].'
+- atom: grp.cosets.core
+  citation: '[[grp.cosets.coset]], [[grp.actions.action]], [[grp.actions.transitive-action]], [[grp.actions.kernel-is-intersection-of-stabilisers]],
+    [[grp.cosets.core]], [[grp.cosets.normal-subgroup]].'
+- atom: grp.cosets.coset
+  citation: '[[grp.cosets.coset]], [[grp.actions.action]], [[grp.actions.transitive-action]], [[grp.actions.kernel-is-intersection-of-stabilisers]],
+    [[grp.cosets.core]], [[grp.cosets.normal-subgroup]].'
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.cosets.coset]], [[grp.actions.action]], [[grp.actions.transitive-action]], [[grp.actions.kernel-is-intersection-of-stabilisers]],
+    [[grp.cosets.core]], [[grp.cosets.normal-subgroup]].'
+legacy_target: grp.actions.coset-action
+references:
+- grp.actions.action
+- grp.actions.kernel-is-intersection-of-stabilisers
+- grp.actions.transitive-action
+- grp.cosets.core
+- grp.cosets.coset
+- grp.cosets.normal-subgroup
+annotations:
+  uses_note:
+  - '[[grp.cosets.coset]], [[grp.actions.action]], [[grp.actions.transitive-action]], [[grp.actions.kernel-is-intersection-of-stabilisers]],
+    [[grp.cosets.core]], [[grp.cosets.normal-subgroup]].'
+  packaging:
+  - Direct, part by part.

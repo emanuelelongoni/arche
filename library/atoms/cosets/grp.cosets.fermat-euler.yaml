@@ -1,0 +1,20 @@
+id: grp.cosets.fermat-euler
+kind: statement
+cluster: cosets
+status: draft
+body: |-
+  **Corollary (Euler's theorem and Fermat's little theorem).** Let $n \ge 1$ and let $a$ be an integer with $\gcd(a, n) = 1$. Then
+
+  $$a^{\varphi(n)} \equiv 1 \pmod n .$$
+
+  In particular, if $p$ is a prime that does not divide $a$, then $a^{p-1} \equiv 1 \pmod p$ (Fermat's little theorem), and for every integer $a$ whatever, $a^p \equiv a \pmod p$.
+source:
+  path: lessons/groups/cosets/02-lagrange.md
+  first: 144
+  last: 150
+references: []
+relations:
+- relation: uses
+  target: grp.cosets.order-of-element-divides
+  reason: Proof A of Euler's theorem applies g^{|G|} = e to the residue of a in the unit group modulo
+    n, which has phi(n) elements.

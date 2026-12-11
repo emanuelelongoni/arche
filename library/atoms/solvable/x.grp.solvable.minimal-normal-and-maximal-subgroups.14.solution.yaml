@@ -1,0 +1,48 @@
+id: x.grp.solvable.minimal-normal-and-maximal-subgroups.14.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  *Data.* Writing $T$ for the translations:
+
+  | $p$ | maximal subgroups containing $T$ (indices) | not containing $T$ | total |
+  |---|---|---|---|
+  | $3$ | one of index $2$ | three of index $3$ | $4$ |
+  | $5$ | one of index $2$ | five of index $5$ | $6$ |
+  | $7$ | one of index $2$, one of index $3$ | seven of index $7$ | $9$ |
+
+  *Conjecture.* For an odd prime $p$, the maximal subgroups of $G_p$ are: the $p$ point stabilisers $G_c = \lbrace x \mapsto a(x - c) + c \rbrace$, each cyclic of order $p - 1$ and index $p$; and, for each prime $q$ dividing $p - 1$, one normal subgroup $\lbrace x \mapsto ax + b : a^{(p-1)/q} = 1 \rbrace$ of index $q$. So there are $p + \omega(p-1)$ of them, where $\omega(n)$ is the number of distinct prime factors of $n$. Every index is a prime.
+
+  *Proof.* $T$ is normal (the kernel of $x \mapsto ax + b \;\mapsto\; a$), of prime order $p$, so it is an abelian minimal normal subgroup.
+
+  *Containing $T$.* By the correspondence theorem these maximal subgroups correspond to the maximal subgroups of $G_p/T \cong \mathbb{F}_p^\times$, a cyclic group of order $p - 1$ ([[grp.foundations.primitive-root-mod-p]]). In a cyclic group of order $n$ there is one subgroup of each order dividing $n$, and the maximal ones are those of order $n/q$ for the primes $q$ dividing $n$. Their preimages are the subgroups described, normal because they contain $T$ and $G_p/T$ is abelian, of index $q$.
+
+  *Not containing $T$.* By [[grp.solvable.maximal-subgroup-complements-minimal-normal]] such an $M$ is a complement of $T$, so $M \cong G_p/T$ is cyclic of order $p - 1$. A generator $g : x \mapsto ax + b$ of $M$ has $a$ of order $p - 1 > 1$, so $a \ne 1$, and $g$ fixes $c = b(1 - a)^{-1}$; so $M \le G_c$, and $M = G_c$ since both have order $p - 1$. Conversely each $G_c$ has prime index $p$ and is maximal. The $G_c$ are distinct: a map fixing two points $c \ne d$ has $a(c - d) = c - d$, so $a = 1$ and then $b = 0$; so $G_c \cap G_d = 1$, while $|G_c| = p - 1 \ge 2$.
+
+  *What else a reader might find.* All the indices are primes. That is consistent with lesson 9: $G_p > T > 1$ is a series of normal subgroups with cyclic factors, so $G_p$ is supersolvable, and maximal subgroups of finite supersolvable groups have prime index ([[grp.solvable.supersolvable-maximal-subgroups-prime-index]]). The point stabilisers are all conjugate, by translations. For $p = 2$ the conjecture fails as stated: $G_2 = T$ has order $2$, its two point stabilisers coincide (both trivial), and it has one maximal subgroup, not $2 + 0$. The script checks the count for $p = 3, 5, 7, 11, 13$.
+source:
+  path: lessons/groups/solvable/06-minimal-normal-and-maximal-subgroups.md
+  first: 785
+  last: 814
+solves: x.grp.solvable.minimal-normal-and-maximal-subgroups.14
+techniques:
+- atom: tech.lift-from-a-quotient
+  citation: '[[tech.tabulate-and-guess]], [[tech.supplement-a-maximal-subgroup]], [[tech.lift-from-a-quotient]].'
+- atom: tech.supplement-a-maximal-subgroup
+  citation: '[[tech.tabulate-and-guess]], [[tech.supplement-a-maximal-subgroup]], [[tech.lift-from-a-quotient]].'
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.tabulate-and-guess]], [[tech.supplement-a-maximal-subgroup]], [[tech.lift-from-a-quotient]].'
+references:
+- grp.foundations.primitive-root-mod-p
+- grp.solvable.eg-hall-subgroups-of-affine-group-of-order-42
+- grp.solvable.eg-maximal-subgroups-of-affine-group-of-order-42
+- grp.solvable.maximal-subgroup-complements-minimal-normal
+- grp.solvable.supersolvable-maximal-subgroups-prime-index
+- tech.lift-from-a-quotient
+- tech.supplement-a-maximal-subgroup
+- tech.tabulate-and-guess
+annotations:
+  technique_note:
+  - '[[tech.tabulate-and-guess]], [[tech.supplement-a-maximal-subgroup]], [[tech.lift-from-a-quotient]].'
+  related_uses:
+  - '[[grp.solvable.eg-maximal-subgroups-of-affine-group-of-order-42]]; [[grp.solvable.eg-hall-subgroups-of-affine-group-of-order-42]].'

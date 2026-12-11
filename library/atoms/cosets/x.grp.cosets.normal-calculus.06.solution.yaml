@@ -1,0 +1,36 @@
+id: x.grp.cosets.normal-calculus.06.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  (a) By induction on $m$. For $m = 1$ there is nothing to prove. Let $m \ge 2$ and put $P = N_1 \cdots N_{m-1}$. By part 3 of [[grp.cosets.normal-intersection-and-product]], $P$ is a normal subgroup (the join of $N_1, \dots, N_{m-1}$), and it is finite, since it is the image of the finite set $N_1 \times \cdots \times N_{m-1}$ under multiplication. By the induction hypothesis, $|P|$ divides $|N_1| \cdots |N_{m-1}|$. By associativity of set products ([[grp.cosets.set-product-laws]]), $N_1 \cdots N_m = P N_m$, and by the product formula ([[grp.cosets.product-formula]]) for the finite subgroups $P$ and $N_m$,
+
+  $$|P N_m| \cdot |P \cap N_m| = |P| \cdot |N_m| .$$
+
+  So $|P N_m|$ divides $|P| \cdot |N_m|$, which divides $|N_1| \cdots |N_{m-1}| \cdot |N_m|$. $\blacksquare$
+
+  (b) Let $T_1 = \langle (1\,2) \rangle$, $T_2 = \langle (1\,3) \rangle$, $T_3 = \langle (2\,3) \rangle$. The set $T_1 T_2$ is $\lbrace e, (1\,2), (1\,3), (1\,2)(1\,3) \rbrace$ with $(1\,2)(1\,3) = (1\,3\,2)$. Multiplying each of these on the right by $(2\,3)$ gives $(2\,3)$, $(1\,2)(2\,3) = (1\,2\,3)$, $(1\,3)(2\,3) = (1\,3\,2)$ and $(1\,3\,2)(2\,3) = (1\,3)$. So $T_1 T_2 T_3 = T_1 T_2 \cup T_1 T_2 (2\,3)$ contains $e$, $(1\,2)$, $(1\,3)$, $(2\,3)$, $(1\,2\,3)$ and $(1\,3\,2)$: it is all of $S_3$, with $6$ elements, and $6$ does not divide $2 \cdot 2 \cdot 2 = 8$.
+
+  (c) Only that $P = N_1 \cdots N_{m-1}$ is a finite subgroup at each step; the formula $|XY| \cdot |X \cap Y| = |X||Y|$ holds for any two finite subgroups. So the conclusion holds for any finite subgroups that permute in pairs ([[grp.cosets.join-of-permuting-family]]); in (b), $T_1 T_2$ has $4$ elements and is not a subgroup.
+source:
+  path: lessons/groups/cosets/09-normal-calculus.md
+  first: 645
+  last: 668
+solves: x.grp.cosets.normal-calculus.06
+techniques:
+- atom: tech.drop-a-hypothesis
+  citation: '[[tech.drop-a-hypothesis]], in (b) and (c).'
+references:
+- grp.cosets.false-pairwise-products-give-three-subgroup-divisibility
+- grp.cosets.join-of-permuting-family
+- grp.cosets.normal-intersection-and-product
+- grp.cosets.poincare-several-subgroups.proof-induct-on-the-number
+- grp.cosets.product-formula
+- grp.cosets.set-product-laws
+- tech.drop-a-hypothesis
+annotations:
+  technique_note:
+  - '[[tech.drop-a-hypothesis]], in (b) and (c).'
+  related_uses:
+  - The induction is the one in [[grp.cosets.poincare-several-subgroups.proof-induct-on-the-number]];
+    for three subgroups that do not permute, divisibility statements also fail in [[grp.cosets.false-pairwise-products-give-three-subgroup-divisibility]].

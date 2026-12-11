@@ -1,0 +1,20 @@
+id: grp.homs.butterfly-normality
+kind: statement
+cluster: homomorphisms
+status: draft
+body: |-
+  **Theorem (the six subgroups and their normality).** In a butterfly configuration:
+
+  1. $A_0 \cap B \trianglelefteq C$ and $A \cap B_0 \trianglelefteq C$.
+  2. $K$ is a normal subgroup of $C$, and $K = (A \cap B_0)(A_0 \cap B)$.
+  3. $L$ and $L_0$ are subgroups of $A$, with $A_0 \le L_0 \le L$, $\ K \le L_0$, $\ C \le L$, and $L_0 \trianglelefteq L$.
+  4. $R$ and $R_0$ are subgroups of $B$, with $B_0 \le R_0 \le R$, $\ K \le R_0$, $\ C \le R$, and $R_0 \trianglelefteq R$.
+
+  So every edge of the picture joins a subgroup to a subgroup that contains it, and the wings $L/L_0$, $R/R_0$ and the body $C/K$ are groups. Part 1 uses $A_0 \trianglelefteq A$ for $A_0 \cap B$ and $B_0 \trianglelefteq B$ for $A \cap B_0$; part 3 uses $A_0 \trianglelefteq A$ directly and $B_0 \trianglelefteq B$ through part 1, and part 4 the other way round. In every case what is used is only that elements of $C$ normalise $A_0$ and $B_0$. Neither $L_0$ nor $K$ need be normal in $A$ ([[grp.homs.false-lower-wing-normal-in-a]]), and without $A_0 \trianglelefteq A$ the set $L$ need not be a subgroup ([[grp.homs.false-butterfly-without-normality]]).
+source:
+  path: lessons/groups/homomorphisms/08-butterfly.md
+  first: 190
+  last: 199
+references:
+- grp.homs.false-butterfly-without-normality
+- grp.homs.false-lower-wing-normal-in-a

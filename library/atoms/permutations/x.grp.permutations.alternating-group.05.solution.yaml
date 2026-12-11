@@ -1,0 +1,41 @@
+id: x.grp.permutations.alternating-group.05.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  (a) This is the first assertion of part 2 of [[grp.permutations.subgroup-half-even]], set here to be proved without looking back. The shortest proof restricts the sign to $H$. This is a homomorphism $H \to \lbrace 1, -1 \rbrace$, and its image contains $-1$, the sign of the odd element; so it is onto. Its kernel $H \cap A_n$ is therefore a normal subgroup of $H$ with $H / (H \cap A_n)$ of order $2$, by the first isomorphism theorem ([[grp.homs.first-isomorphism]]). So $H \cap A_n$ has index $2$ in $H$.
+
+  (b) If $H$ contained an odd permutation, then by (a) the subgroup $H \cap A_n$ would have index $2$ in $H$, and $|H| = 2\,|H \cap A_n|$ by Lagrange's theorem ([[grp.cosets.lagrange]]), which is even. So if $|H|$ is odd, $H$ contains no odd permutation.
+
+  (c) This is the contrapositive of (a). Example: $H = A_4$, of order $12$, lies in $A_4$ and has no subgroup of index $2$ by [[grp.permutations.an-has-no-subgroup-of-index-two]]. So does $A_n$ for any $n \ge 4$.
+
+  (d) Let $g \in S_n$ have odd order $r$, so $r + 1$ is even and $g = g^{r+1} = \big(g^{(r+1)/2}\big)^2$. A square is even, since $\operatorname{sgn}(h^2) = \operatorname{sgn}(h)^2 = 1$. So $g$ is even.
+
+  Now let $|H| = 2k$ with $k$ odd, and suppose $H$ contains an odd permutation. By (a) and Lagrange's theorem the set $E = H \cap A_n$ of even elements of $H$ is a subgroup of order $k$. The order of each element of $E$ divides $k$ ([[grp.cosets.lagrange]]), so it is odd. Conversely, an element of $H$ of odd order is even by the first part, so it lies in $E$. Hence $E$ is exactly the set of elements of $H$ of odd order, and the odd elements of $H$ are exactly those of even order. For example, in $S_3$, of order $6 = 2 \cdot 3$, the even elements $e$, $(1\,2\,3)$, $(1\,3\,2)$ have orders $1, 3, 3$ and the odd ones, the transpositions, have order $2$.
+source:
+  path: lessons/groups/permutations/06-alternating-group.md
+  first: 607
+  last: 633
+solves: x.grp.permutations.alternating-group.05
+techniques:
+- atom: tech.show-normal-as-a-kernel
+  citation: '[[tech.show-normal-as-a-kernel]] in (a): the subgroup of index $2$ is found as the kernel
+    of the restricted sign, which makes it normal at no cost. Parts (b) to (d) compare orders by Lagrange''s
+    theorem, and (d) writes an element of odd order as a square.'
+references:
+- grp.cosets.index-two-meets-subgroup
+- grp.cosets.lagrange
+- grp.homs.first-isomorphism
+- grp.permutations.an-has-no-subgroup-of-index-two
+- grp.permutations.order-twice-odd
+- grp.permutations.subgroup-half-even
+- tech.show-normal-as-a-kernel
+annotations:
+  technique_note:
+  - '[[tech.show-normal-as-a-kernel]] in (a): the subgroup of index $2$ is found as the kernel of the
+    restricted sign, which makes it normal at no cost. Parts (b) to (d) compare orders by Lagrange''s
+    theorem, and (d) writes an element of odd order as a square.'
+  related_uses:
+  - A group of order $2k$ with $k$ odd acts on itself by an odd permutation, so (a) produces a subgroup
+    of index $2$, and (d) says which elements it contains ([[grp.permutations.order-twice-odd]]). The
+    general form of (a) for any subgroup of index $2$ is [[grp.cosets.index-two-meets-subgroup]].

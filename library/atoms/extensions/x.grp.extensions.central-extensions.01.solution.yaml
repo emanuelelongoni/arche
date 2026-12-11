@@ -1,0 +1,28 @@
+id: x.grp.extensions.central-extensions.01.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** $g\, [h, g]\, g h\, h$.
+
+  The equality before it replaces $hg$ by $[h, g]\, gh$, which is the exchange rule $ab = [a, b]\, ba$ for $a = h$, $b = g$ ([[grp.solvable.commutator-identities]], item 2). The equality after it moves $[h, g]$ to the front past $g$, which is allowed because $[h, g]$ commutes with $g$; then $g\, g\, h\, h = g^2 h^2$. In a central extension with abelian quotient, $[h, g]$ is central, so the hypothesis always holds there.
+source:
+  path: lessons/groups/extensions/04-central-extensions.md
+  first: 443
+  last: 460
+solves: x.grp.extensions.central-extensions.01
+techniques:
+- atom: tech.compute-with-central-commutators
+  citation: '[[tech.compute-with-central-commutators]].'
+references:
+- grp.extensions.central-extensions-of-c2-by-v4
+- grp.solvable.commutator-identities
+- grp.solvable.power-of-product-with-central-commutator
+- tech.compute-with-central-commutators
+annotations:
+  technique_note:
+  - '[[tech.compute-with-central-commutators]].'
+  related_uses:
+  - Proof A of [[grp.extensions.central-extensions-of-c2-by-v4]] turns this identity into the polar form
+    of the squares of lifts. The general power, $(gh)^n = g^n h^n [h, g]^{n(n-1)/2}$, is [[grp.solvable.power-of-product-with-central-commutator]],
+    used in Exercise 15.

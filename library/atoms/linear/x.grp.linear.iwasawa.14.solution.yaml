@@ -1,0 +1,48 @@
+id: x.grp.linear.iwasawa.14.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **One answer.** $G = D_9$, the $18$ symmetries of a regular $9$-gon, acting on the nine vertices, with $N$ the group of the three rotations through multiples of $120^\circ$.
+
+  Let $r$ be the rotation through $40^\circ$ and $s$ the reflection in the axis through vertex $1$, so $srs^{-1} = r^{-1}$. The action is faithful and transitive, and $G_1 = \lbrace e, s \rbrace$ is abelian. Its conjugates are the stabilisers of the nine vertices; since $9$ is odd, each of the nine reflections fixes exactly one vertex, so the conjugates contain all nine reflections, and a subgroup with at least $10$ elements and order dividing $18$ is $G$. The derived subgroup: $[r, s] = r \cdot sr^{-1}s^{-1} = r^2$, and $r^2$ generates $\langle r \rangle$ because $9$ is odd; and $G/\langle r \rangle$ has order $2$. So $G' = \langle r \rangle$, of order $9$. The subgroup $N = \langle r^3 \rangle$ has order $3$ and is normal ($sr^3s^{-1} = r^{-3}$), and it does not contain $G'$.
+
+  *The hypothesis that fails* is primitivity. The orbits of $N$ are the three triangles $\lbrace 1, 4, 7 \rbrace$, $\lbrace 2, 5, 8 \rbrace$, $\lbrace 3, 6, 9 \rbrace$, which are blocks. Equivalently $G_1$ is not maximal: it lies in the subgroup $\langle r^3, s \rangle$ of order $6$. Hypotheses (i), (ii), (iii) all hold with $A = G_1$.
+
+  *Other answers.* $D_n$ on the vertices of an $n$-gon for any odd $n$ that is not prime; $SL_2(\mathbb{F}_3)$ on the $8$ non-zero vectors of $\mathbb{F}_3^2$ with $N = \lbrace I, -I \rbrace$; $SL_2(\mathbb{F}_5)$ on $24$ vectors ([[grp.linear.false-iwasawa-without-primitive]]). An answer is correct if the four stated properties are verified.
+source:
+  path: lessons/groups/linear/09-iwasawa.md
+  first: 873
+  last: 891
+solves: x.grp.linear.iwasawa.14
+techniques:
+- atom: tech.drop-a-hypothesis
+  citation: '[[tech.drop-a-hypothesis]]; [[tech.search-the-small-groups-first]] (the dihedral groups are
+    the first place to look for a transitive group with stabilisers of order $2$); [[tech.use-orbits-of-a-normal-subgroup-as-blocks]]
+    for naming what fails.'
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.drop-a-hypothesis]]; [[tech.search-the-small-groups-first]] (the dihedral groups are
+    the first place to look for a transitive group with stabilisers of order $2$); [[tech.use-orbits-of-a-normal-subgroup-as-blocks]]
+    for naming what fails.'
+- atom: tech.use-orbits-of-a-normal-subgroup-as-blocks
+  citation: '[[tech.drop-a-hypothesis]]; [[tech.search-the-small-groups-first]] (the dihedral groups are
+    the first place to look for a transitive group with stabilisers of order $2$); [[tech.use-orbits-of-a-normal-subgroup-as-blocks]]
+    for naming what fails.'
+references:
+- grp.linear.false-iwasawa-without-primitive
+- grp.linear.normal-subgroups-of-primitive-groups
+- grp.permutations.false-transitive-is-primitive
+- grp.zoo.dn-derived-subgroup-and-quotients
+- grp.zoo.dn-normal-subgroups
+- tech.drop-a-hypothesis
+- tech.search-the-small-groups-first
+- tech.use-orbits-of-a-normal-subgroup-as-blocks
+annotations:
+  technique_note:
+  - '[[tech.drop-a-hypothesis]]; [[tech.search-the-small-groups-first]] (the dihedral groups are the first
+    place to look for a transitive group with stabilisers of order $2$); [[tech.use-orbits-of-a-normal-subgroup-as-blocks]]
+    for naming what fails.'
+  related_uses:
+  - '[[grp.zoo.dn-derived-subgroup-and-quotients]] and [[grp.zoo.dn-normal-subgroups]] for the dihedral
+    facts; the orbits of $N$ as blocks are statement 1 of [[grp.linear.normal-subgroups-of-primitive-groups]];
+    [[grp.permutations.false-transitive-is-primitive]].'

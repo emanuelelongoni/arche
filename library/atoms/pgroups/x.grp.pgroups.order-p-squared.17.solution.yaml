@@ -1,0 +1,49 @@
+id: x.grp.pgroups.order-p-squared.17.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  By [[grp.pgroups.centraliser-sandwich]], $\lvert Z(G) \rvert = p$, and each element outside $Z(G)$ has a centraliser of order $p^2$ and a class of $p$ elements.
+
+  (a) The $p$ central elements form $p$ classes of one element each. The other $p^3 - p$ elements fall into classes of $p$ elements, so there are $(p^3 - p)/p = p^2 - 1$ of these. In all there are $p + p^2 - 1$ classes.
+
+  (b) Let $M \le G$ have order $p^2$. It is abelian by [[grp.pgroups.order-p-squared]]. It has index $p$, the smallest prime dividing $p^3$, so it is normal ([[grp.actions.smallest-prime-index]]). Suppose $Z(G) \not\le M$. Then $Z(G) \cap M$ is a proper subgroup of $Z(G)$, which has order $p$, so $Z(G) \cap M = \lbrace e \rbrace$. The product formula gives $\lvert Z(G) M \rvert = p \cdot p^2 = p^3$, so every element of $G$ is $zm$ with $z \in Z(G)$ and $m \in M$. Two such elements commute: $(zm)(z'm') = z z' m m' = z' z m' m = (z'm')(zm)$, using that $z, z'$ are central and $M$ is abelian. So $G$ would be abelian, a contradiction. Hence $Z(G) \le M$.
+
+  (c) By (b), the subgroups of order $p^2$ are the subgroups of order $p^2$ that contain $Z(G)$. By the correspondence theorem ([[grp.homs.correspondence]]) these correspond to the subgroups of order $p^2 / p = p$ of $G/Z(G)$. By Exercise 12, $G/Z(G) \cong C_p \times C_p$, which has $p + 1$ subgroups of order $p$ ([[grp.pgroups.subgroups-of-order-p-squared-group]]).
+
+  (d) Let $x \notin Z(G)$. Its centraliser has order $p^2$ and contains $x$, so $x$ lies in at least one subgroup of order $p^2$. If $x \in M$ with $\lvert M \rvert = p^2$, then $M$ is abelian by (b), so every element of $M$ commutes with $x$, and $M \le C_G(x)$; the two have the same order, so $M = C_G(x)$. So $x$ lies in exactly one.
+
+  As a check of the count: the $p + 1$ subgroups of order $p^2$ each contain $Z(G)$ and $p^2 - p$ other elements, and by (d) these other elements are different for different subgroups, so they account for $p + (p + 1)(p^2 - p) = p^3$ elements, all of $G$.
+
+  *$D_4$.* With $p = 2$, (a) predicts $5$ classes: $\lbrace e \rbrace$, $\lbrace r^2 \rbrace$, $\lbrace r, r^3 \rbrace$, $\lbrace s, r^2 s \rbrace$, $\lbrace rs, r^3 s \rbrace$. (c) predicts $3$ subgroups of order $4$: $\langle r \rangle$, $\lbrace e, r^2, s, r^2 s \rbrace$ and $\lbrace e, r^2, rs, r^3 s \rbrace$.
+source:
+  path: lessons/groups/pgroups/02-order-p-squared.md
+  first: 740
+  last: 772
+solves: x.grp.pgroups.order-p-squared.17
+techniques:
+- atom: tech.lift-from-a-quotient
+  citation: '[[tech.squeeze-a-centraliser]], [[tech.lift-from-a-quotient]], [[tech.use-the-smallest-prime-divisor]].'
+- atom: tech.squeeze-a-centraliser
+  citation: '[[tech.squeeze-a-centraliser]], [[tech.lift-from-a-quotient]], [[tech.use-the-smallest-prime-divisor]].'
+- atom: tech.use-the-smallest-prime-divisor
+  citation: '[[tech.squeeze-a-centraliser]], [[tech.lift-from-a-quotient]], [[tech.use-the-smallest-prime-divisor]].'
+references:
+- grp.actions.smallest-prime-index
+- grp.homs.correspondence
+- grp.pgroups.centraliser-sandwich
+- grp.pgroups.class-number-congruence
+- grp.pgroups.maximal-subgroup-count
+- grp.pgroups.non-abelian-order-p-cubed-shape
+- grp.pgroups.order-p-squared
+- grp.pgroups.subgroups-of-order-p-squared-group
+- tech.lift-from-a-quotient
+- tech.squeeze-a-centraliser
+- tech.use-the-smallest-prime-divisor
+annotations:
+  technique_note:
+  - '[[tech.squeeze-a-centraliser]], [[tech.lift-from-a-quotient]], [[tech.use-the-smallest-prime-divisor]].'
+  related_uses:
+  - '[[grp.pgroups.non-abelian-order-p-cubed-shape]], which collects these facts; [[grp.pgroups.class-number-congruence]],
+    whose bound is attained here; [[grp.pgroups.maximal-subgroup-count]], which counts maximal subgroups
+    in any $p$-group.'

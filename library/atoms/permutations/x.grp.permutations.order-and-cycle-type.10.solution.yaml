@@ -1,0 +1,33 @@
+id: x.grp.permutations.order-and-cycle-type.10.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answer.** Step 5 is wrong. From $\sigma^m \tau^m = e$ it follows only that $\sigma^m = \tau^{-m}$, an element lying in both $\langle \sigma \rangle$ and $\langle \tau \rangle$; nothing forces it to be $e$. The claimed theorem is false.
+
+  *Witness.* Let $\sigma = (1\,2\,3)(4\,5)$ and $\tau = (1\,3\,2)$ in $S_5$. They commute, because $\tau = (1\,2\,3)^{-1}$ commutes with $(1\,2\,3)$ and with the disjoint $(4\,5)$. Here $|\sigma| = 6$, $|\tau| = 3$ and $\operatorname{lcm}(6, 3) = 6$, but $\sigma\tau = (4\,5)$ has order $2$. At $m = 2$, step 5 fails: $\sigma^2 \tau^2 = (1\,3\,2)(1\,2\,3) = e$ while $\sigma^2 = (1\,3\,2) \ne e$. The simplest witness is $\tau = \sigma^{-1}$ for any $\sigma \ne e$, with $\sigma\tau = e$.
+
+  *When step 5 is right.* If $\langle \sigma \rangle \cap \langle \tau \rangle = \lbrace e \rbrace$, then $\sigma^m = \tau^{-m}$ lies in both and is $e$, and the claim holds. This happens when $\sigma$ and $\tau$ are disjoint, which is the case used in Proof A of [[grp.permutations.order-from-cycle-type]], and when $|\sigma|$ and $|\tau|$ are coprime ([[grp.foundations.commuting-coprime-orders]]). Steps 1 to 4 are correct for any commuting pair, so the order of a product of commuting permutations always divides the lcm of their orders.
+source:
+  path: lessons/groups/permutations/02-order-and-cycle-type.md
+  first: 615
+  last: 642
+solves: x.grp.permutations.order-and-cycle-type.10
+techniques:
+- atom: tech.compute-order-as-lcm
+  citation: None from the registry. The solution does not compute an order as an lcm; it finds the step
+    at which the move [[tech.compute-order-as-lcm]] needs its hypothesis, that the two cyclic subgroups
+    meet only in $e$, and a witness where that hypothesis fails.
+references:
+- grp.foundations.commuting-coprime-orders
+- grp.permutations.order-from-cycle-type
+- grp.products.crt
+- tech.compute-order-as-lcm
+annotations:
+  technique_note:
+  - None from the registry. The solution does not compute an order as an lcm; it finds the step at which
+    the move [[tech.compute-order-as-lcm]] needs its hypothesis, that the two cyclic subgroups meet only
+    in $e$, and a witness where that hypothesis fails.
+  related_uses:
+  - The same step decides the order of an element of a direct product ([[grp.products.crt]]) and is the
+    whole content of [[grp.foundations.commuting-coprime-orders]].

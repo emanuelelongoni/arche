@@ -1,0 +1,41 @@
+id: x.grp.classification.orders-2p-pq-and-p-squared.12.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  (a) Let $\sigma \in S_q$. Conjugating the cycle $c$ by $\sigma$ relabels its entries:
+
+  $$\sigma c \sigma^{-1} = (\sigma(0)\ \sigma(1)\ \cdots\ \sigma(q-1)) .$$
+
+  Now $\sigma$ normalises $\langle c \rangle$ exactly when $\sigma c \sigma^{-1} \in \langle c \rangle$, because then $\sigma \langle c \rangle \sigma^{-1} \subseteq \langle c \rangle$ and both sides have $q$ elements. As $\sigma c \sigma^{-1}$ has order $q$, it is then $c^u$ with $u \not\equiv 0$, and $c^u$ is the $q$-cycle $(0\ u\ 2u\ \cdots)$, the map $x \mapsto x + u$. A $q$-cycle is the map $x \mapsto x + u$ exactly when each entry is followed by that entry plus $u$. So $\sigma c \sigma^{-1} = c^u$ says $\sigma(k + 1) = \sigma(k) + u$ for every $k$, that is $\sigma(k) = \sigma(0) + uk$ for every $k$: $\sigma$ is $x \mapsto ux + v$ with $v = \sigma(0)$.
+
+  Conversely, for $u \ne 0$ and any $v$, the map $x \mapsto ux + v$ is a bijection of $\mathbb{Z}/q$ (its inverse is $x \mapsto u^{-1}(x - v)$, as $\mathbb{Z}/q$ is a field), and it satisfies $\sigma(k+1) = \sigma(k) + u$, so it conjugates $c$ to $c^u$ and normalises $\langle c \rangle$. Different pairs $(u, v)$ give different maps, since $\sigma(0) = v$ and $\sigma(1) - \sigma(0) = u$. So the normaliser has $(q - 1) q$ elements.
+
+  (b) The normaliser is the group of all maps $x \mapsto ux + v$ with $u$ a unit. It contains the maps with $u$ in the subgroup $U$ of order $p$ of the units, which form the non-abelian group $A_U$ of order $pq$ ([[grp.classification.eg-affine-model]]).
+
+  *A check by counting.* The centraliser of $c$ in $S_q$ has order $q! / (q-1)! = q$, because the conjugacy class of $c$ is the set of all $(q-1)!$ cycles of length $q$ ([[grp.actions.orbit-stabiliser-finite-count]]); so it is $\langle c \rangle$. The normaliser modulo the centraliser embeds in $\mathrm{Aut}(C_q)$, of order $q - 1$ ([[grp.homs.n-over-c]]), so the normaliser has order at most $q(q-1)$, as found.
+source:
+  path: lessons/groups/classification/04-orders-2p-pq-and-p-squared.md
+  first: 676
+  last: 702
+solves: x.grp.classification.orders-2p-pq-and-p-squared.12
+techniques:
+- atom: tech.conjugate-by-relabelling
+  citation: '[[tech.conjugate-by-relabelling]], [[tech.realise-inside-a-concrete-group]].'
+- atom: tech.realise-inside-a-concrete-group
+  citation: '[[tech.conjugate-by-relabelling]], [[tech.realise-inside-a-concrete-group]].'
+references:
+- grp.actions.orbit-stabiliser-finite-count
+- grp.classification.eg-affine-model
+- grp.homs.n-over-c
+- grp.products.holomorph
+- grp.zoo.f20
+- tech.conjugate-by-relabelling
+- tech.realise-inside-a-concrete-group
+annotations:
+  technique_note:
+  - '[[tech.conjugate-by-relabelling]], [[tech.realise-inside-a-concrete-group]].'
+  related_uses:
+  - The group of all maps $x \mapsto ux + v$ is the holomorph of $C_q$ ([[grp.products.holomorph]]); for
+    $q = 5$ it is [[grp.zoo.f20]], and for $q = 7$ it has order $42$ and contains the group of order $21$
+    of Exercise 6.

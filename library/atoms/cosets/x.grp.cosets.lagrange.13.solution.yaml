@@ -1,0 +1,41 @@
+id: x.grp.cosets.lagrange.13.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  The only fact about primes used below is *Euclid's lemma*: a prime dividing a product of integers divides one of the factors.
+
+  *A lemma on binomial coefficients.* For $0 < j < p$, the prime $p$ divides $\binom{p}{j}$. Indeed $p! = \binom{p}{j} \cdot \big(j! \, (p - j)!\big)$. The number $j! \, (p - j)!$ is a product of positive integers less than $p$, none of which $p$ divides, so by Euclid's lemma $p$ does not divide it. The prime $p$ divides $p!$, so by Euclid's lemma again it divides $\binom{p}{j}$.
+
+  *Induction on $a \ge 0$.* For $a = 0$: $0^p = 0$. Suppose $a^p \equiv a \pmod p$. By the binomial theorem,
+
+  $$(a + 1)^p = a^p + \sum_{j=1}^{p-1} \binom{p}{j} a^j + 1 \equiv a^p + 1 \equiv a + 1 \pmod p ,$$
+
+  using the lemma for the middle terms and the hypothesis for $a^p$.
+
+  *Negative $a$.* Choose an integer $m$ with $a + mp \ge 0$. Then $a + mp \equiv a$, so $a^p \equiv (a + mp)^p \equiv a + mp \equiv a \pmod p$, using the case already proved.
+
+  *Deduction.* The prime $p$ divides $a^p - a = a (a^{p-1} - 1)$. By Euclid's lemma it divides one of the two factors, and it does not divide $a$, so $p$ divides $a^{p-1} - 1$, that is $a^{p-1} \equiv 1 \pmod p$. $\blacksquare$
+source:
+  path: lessons/groups/cosets/02-lagrange.md
+  first: 590
+  last: 617
+solves: x.grp.cosets.lagrange.13
+techniques: []
+references:
+- grp.cosets.fermat-euler.proof-multiply-all-units
+- grp.cosets.fermat-euler.proof-order-in-the-unit-group
+annotations:
+  packaging:
+  - Induction on $a$.
+  technique_note:
+  - None from the registry. The proof is an induction on the integer $a$, with the divisibility of binomial
+    coefficients as its step. Other proofs that avoid groups are welcome, for instance one that counts
+    necklaces of $p$ beads in $a$ colours. Euclid's lemma is the cancellation law modulo $p$, which for
+    residues modulo $p$ amounts to $a$ having an inverse; so this solution avoids groups, but not the
+    arithmetic that makes $(\mathbb{Z}/p)^\times$ a group.
+  related_uses:
+  - 'This is a third proof of Fermat''s little theorem, beside [[grp.cosets.fermat-euler.proof-order-in-the-unit-group]]
+    and [[grp.cosets.fermat-euler.proof-multiply-all-units]]. It gives Fermat''s theorem and not Euler''s:
+    for a composite $n$ the binomial coefficients $\binom{n}{j}$ need not be divisible by $n$ (for example
+    $\binom{4}{2} = 6$), and indeed $a^n \equiv a \pmod n$ fails for $n = 4$, $a = 2$.'

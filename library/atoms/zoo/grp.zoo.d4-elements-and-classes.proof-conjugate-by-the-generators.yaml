@@ -1,0 +1,36 @@
+id: grp.zoo.d4-elements-and-classes.proof-conjugate-by-the-generators
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof A of the orders, classes and centre: conjugate by $r$ and by $s$.**
+
+  *Idea.* Conjugation by a product is the composite of conjugations, so a conjugacy class is the smallest set containing an element and closed under conjugation by the two generators.
+
+  *Orders.* $r$ has order $4$, so $r^2$ has order $2$ and $r^3 = r^{-1}$ has order $4$. A reflection $r^i s$ squares to $r^{i - i} s^2 = e$ by the multiplication rule of [[grp.zoo.d4]], so it has order $2$. No element has order $8$, since the orders found are $1, 2, 4$.
+
+  *Conjugating.* From the rule $s r^k s^{-1} = r^{-k}$ and the rule for products,
+  $$r^k\, r^i\, r^{-k} = r^i, \qquad s\, r^i\, s^{-1} = r^{-i}, \qquad r^k (r^i s) r^{-k} = r^{i + 2k} s, \qquad s (r^i s) s^{-1} = r^{-i} s .$$
+  For $g \in D_4$ write $\kappa_g(x) = g x g^{-1}$. Then $\kappa_{gh} = \kappa_g \circ \kappa_h$, and $\kappa_{g^{-1}}$ is the inverse of $\kappa_g$. So a set closed under $\kappa_r$ and $\kappa_s$ is closed under $\kappa_g$ for every $g$, every $g$ being a product of $r$'s and $s$'s. The class of $x$ is therefore the smallest set containing $x$ and closed under $\kappa_r$ and $\kappa_s$. By the formulas: $r^2$ is fixed by both, so its class is $\lbrace r^2 \rbrace$; $\lbrace r, r^3 \rbrace$ is closed and $\kappa_s(r) = r^3$; $\kappa_r$ sends $r^i s$ to $r^{i+2} s$, and $\kappa_s$ sends it to $r^{-i} s$, which is $r^i s$ when $i$ is even ($-0 \equiv 0$ and $-2 \equiv 2 \pmod 4$) and $r^{i+2} s$ when $i$ is odd ($-1 \equiv 3$ and $-3 \equiv 1 \pmod 4$). So both maps send each of the sets $\lbrace s, r^2 s \rbrace$ and $\lbrace rs, r^3 s \rbrace$ to itself, and $\kappa_r$ swaps the two elements of each. These are the classes of the reflections.
+
+  *Centre and class equation.* An element is central exactly when its class is a single element: $e$ and $r^2$. The class sizes add up to $1 + 1 + 2 + 2 + 2 = 8$. The centralisers: $C(r)$ contains $\langle r \rangle$ and is not $D_4$, since $r$ is not central, so by Lagrange's theorem it has order $4$ and equals $\langle r \rangle$. For $C(s)$: it contains $e$, $s$ and the central element $r^2$, hence also $r^2 s$, since a centraliser is a subgroup; it is not $D_4$, since $sr \ne rs$; so by Lagrange's theorem it has order $4$ and is $\lbrace e, r^2, s, r^2 s \rbrace = K_1$. For $C(rs)$ the same steps give $\lbrace e, r^2, rs, r^3 s \rbrace = K_2$, using $r \cdot rs \ne rs \cdot r$ (the left side is $r^2 s$, the right side $s$).
+
+  *Geometry.* $s = (1\,2)(3\,4)$ and $r^2 s = (1\,4)(2\,3)$ fix no corner, and their axes are the vertical and horizontal lines through midpoints of sides; $rs = (1\,3)$ and $r^3 s = (2\,4)$ each fix two corners, so their axes are the diagonals. $\blacksquare$
+source:
+  path: lessons/groups/zoo/06-dihedral-group-of-order-8.md
+  first: 269
+  last: 286
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.zoo.d4]], [[grp.cosets.lagrange]].'
+- atom: grp.zoo.d4
+  citation: '[[grp.zoo.d4]], [[grp.cosets.lagrange]].'
+legacy_target: grp.zoo.d4-elements-and-classes
+references:
+- grp.cosets.lagrange
+- grp.zoo.d4
+annotations:
+  uses_note:
+  - '[[grp.zoo.d4]], [[grp.cosets.lagrange]].'
+  packaging:
+  - Direct; closure under generators.

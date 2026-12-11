@@ -1,0 +1,16 @@
+id: grp.homs.false-aut-not-cyclic.witness
+kind: witness
+cluster: homomorphisms
+status: draft
+body: |-
+  $\operatorname{Aut}(C_3) \cong C_2$, and $\operatorname{Out}(D_4) \cong C_2$ by the example of $D_4$.
+
+  *Where the argument fails.* The proof of [[grp.homs.inn-not-cyclic]] uses $\operatorname{Inn}(G) \cong G / Z(G)$, a quotient of $G$ by a central subgroup. Neither $\operatorname{Aut}(G)$ nor $\operatorname{Out}(G)$ is in general a quotient of $G$ by a central subgroup, so [[grp.cosets.quotient-by-centre-cyclic]] cannot be applied to them. (Sometimes one is: $\operatorname{Aut}(S_3) \cong S_3 / Z(S_3)$. But $\operatorname{Aut}(C_3)$ has $2$ elements and is not a quotient of $C_3$ at all, since a quotient of $C_3$ has $1$ or $3$ elements.)
+source:
+  path: lessons/groups/homomorphisms/09-automorphisms.md
+  first: 553
+  last: 561
+refutes: grp.homs.false-aut-not-cyclic
+references:
+- grp.cosets.quotient-by-centre-cyclic
+- grp.homs.inn-not-cyclic

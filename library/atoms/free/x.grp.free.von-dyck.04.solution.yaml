@@ -1,0 +1,47 @@
+id: x.grp.free.von-dyck.04.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  **Answer.** (a) False. (b) False. (c) False. (d) True. (e) False.
+
+  (a) $\langle a, b \mid a^2, b^2, (ab)^3 \rangle \cong D_3$, of order $6$, by statement 2 of [[grp.free.dihedral-presentation]].
+
+  (b) In $\langle a \mid a^4, a^6 \rangle$, $a^2 = a^6 (a^4)^{-1} = e$. The words $\epsilon$ and $a$ are normal forms: inverse letters are removed by $a^{-1} \to a^{-1} a^2 \to a$, and $a^2$ can be deleted. In $C_2 = \langle y \rangle$, $a \mapsto y$ satisfies both relators and gives the two forms different values, so the group is $C_2$ ([[grp.free.presentation-recognition]]) and $\bar a$ has order $2$, not $4$ or $6$.
+
+  (c) By [[grp.free.cyclic-and-abelian-presentations]] the group is $C_4 \times C_6$, of order $24$. Every element $(g, h)$ satisfies $(g, h)^{12} = (g^{12}, h^{12}) = e$, since $4$ and $6$ divide $12$. So no element has order $24$, and the group is not cyclic.
+
+  (d) Every relator of $R$ lies in $R'$, so it has value $e$ in $\langle X \mid R' \rangle$: the map $x \mapsto \bar x \in \langle X \mid R' \rangle$ is a solution of $R$. By [[grp.free.von-dyck]] it extends to a homomorphism, which is onto because the $\bar x$ generate $\langle X \mid R' \rangle$.
+
+  (e) $\langle a, b \mid a \rangle$ and $\langle a, b \mid b \rangle$ are both infinite cyclic. In the first, $a$ can be deleted and $a^{-1} \to a^{-1} a \to \epsilon$, so the words $b^k$, $k \in \mathbb{Z}$, are normal forms; in $\mathbb{Z}$ the assignment $a \mapsto 0$, $b \mapsto 1$ satisfies the relator and gives $b^k$ the value $k$; recognition gives $\mathbb{Z}$. The second is the same with $a$ and $b$ exchanged. Now take $H = \mathbb{Z}$ and $a \mapsto 0$, $b \mapsto 1$. It extends from the first presentation, but not from the second, whose relator $b$ has value $1 \ne 0$.
+source:
+  path: lessons/groups/free/08-von-dyck.md
+  first: 607
+  last: 636
+solves: x.grp.free.von-dyck.04
+techniques:
+- atom: tech.define-on-generators-and-check-relations
+  citation: '[[tech.detect-in-a-concrete-model]], [[tech.distinguish-by-an-invariant]], [[tech.define-on-generators-and-check-relations]].'
+- atom: tech.detect-in-a-concrete-model
+  citation: '[[tech.detect-in-a-concrete-model]], [[tech.distinguish-by-an-invariant]], [[tech.define-on-generators-and-check-relations]].'
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.detect-in-a-concrete-model]], [[tech.distinguish-by-an-invariant]], [[tech.define-on-generators-and-check-relations]].'
+references:
+- grp.free.cyclic-and-abelian-presentations
+- grp.free.dihedral-presentation
+- grp.free.false-isomorphic-presentations-have-equal-normal-closures
+- grp.free.false-relation-exponent-is-the-order
+- grp.free.presentation-recognition
+- grp.free.von-dyck
+- grp.products.crt
+- tech.define-on-generators-and-check-relations
+- tech.detect-in-a-concrete-model
+- tech.distinguish-by-an-invariant
+annotations:
+  technique_note:
+  - '[[tech.detect-in-a-concrete-model]], [[tech.distinguish-by-an-invariant]], [[tech.define-on-generators-and-check-relations]].'
+  related_uses:
+  - 'Part (b) is [[grp.free.false-relation-exponent-is-the-order]] in a simpler form. Part (e) is the
+    witness of [[grp.free.false-isomorphic-presentations-have-equal-normal-closures]]: what extends depends
+    on the presentation, not only on the group. Part (c) is the case $\gcd(4, 6) \ne 1$ of the Chinese
+    remainder theorem for cyclic groups, [[grp.products.crt]].'

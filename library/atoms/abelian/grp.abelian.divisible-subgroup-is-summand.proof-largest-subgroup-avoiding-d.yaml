@@ -1,0 +1,71 @@
+id: grp.abelian.divisible-subgroup-is-summand.proof-largest-subgroup-avoiding-d
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **Proof A of the summand theorem: a maximal subgroup that meets $D$ in $0$.**
+
+  *Idea.* Take $M$ as large as possible with $M \cap D = 0$. Maximality says that adding any element to $M$ creates an element of $D$; divisibility of $D$ turns that into $D + M = G$.
+
+  *Parts 1 and 2.* Let $K$ be a subgroup with $K \cap D = 0$; for part 1 take $K = 0$. The property "meets $D$ only in $0$" passes to unions of chains, so by item (d) of [[grp.order.inductive-properties-of-subgroups]] there is a subgroup $M \supseteq K$ with $M \cap D = 0$ such that every subgroup strictly containing $M$ meets $D$ in more than $0$. We show $D + M = G$; then $C = M$ is as required, by [[grp.products.internal-direct-product]]. Suppose, for a contradiction, that $D + M \ne G$.
+
+  *Step 1: every $g \in G$ has a non-zero multiple in $D + M$.* If $g \in M$ this holds with the multiple $1 \cdot g$. If $g \notin M$, the subgroup $M + \langle g \rangle$ strictly contains $M$, so it contains some $d \ne 0$ in $D$: $d = m + kg$ with $m \in M$ and $k \in \mathbb{Z}$. Here $k \ne 0$, since otherwise $d = m \in M \cap D = 0$. And $kg = d - m \in D + M$.
+
+  *Step 2: an element outside $D + M$ whose $p$-th multiple is inside, for a prime $p$.* Choose $g \notin D + M$. The set of integers $k$ with $kg \in D + M$ is a subgroup of $\mathbb{Z}$, so it is $n\mathbb{Z}$ with $n \ge 0$; $n \ne 0$ by Step 1, and $n \ne 1$ because $g \notin D + M$. Let $p$ be a prime dividing $n$ and put $x = (n/p) g$. Then $px = ng \in D + M$, and $x \notin D + M$ because $0 < n/p < n$, so $n/p$ is not a multiple of $n$.
+
+  *Step 3: move $x$ so that its $p$-th multiple lies in $M$.* Write $px = d + m$ with $d \in D$, $m \in M$. As $D$ is divisible, $d = pd'$ for some $d' \in D$. Put $y = x - d'$. Then $py = px - pd' = m \in M$, and $y \notin D + M$, since otherwise $x = y + d' \in D + M$.
+
+  *Step 4: the contradiction.* Since $y \notin M$, Step 1's argument applies to $y$: there are $d'' \in D$, $d'' \ne 0$, $m' \in M$ and $k \in \mathbb{Z}$ with $d'' = m' + ky$. If $p$ divided $k$, then $ky = (k/p)(py) \in M$, so $d'' \in M \cap D = 0$, which is false. So $\gcd(k, p) = 1$ and there are integers $a, b$ with $ak + bp = 1$. Then
+
+  $$y = a(ky) + b(py) = a(d'' - m') + bm \in D + M ,$$
+
+  contradicting Step 3. So $D + M = G$.
+
+  *Part 3.* Let $G = D \oplus C$ and let $q : G \to G/D$ be the quotient map. The restriction $q|_C$ has kernel $C \cap D = 0$, and it is surjective because every coset is $(d + c) + D = c + D$. So $C \cong G/D$. $\blacksquare$
+source:
+  path: lessons/groups/abelian/11-divisible.md
+  first: 395
+  last: 418
+cited_uses:
+- atom: grp.abelian.divisible-group
+  citation: '[[grp.order.inductive-properties-of-subgroups]], item (d), which is proved by Zorn''s lemma
+    ([[grp.order.zorn]]) in a cluster outside the dependencies of this one; [[grp.products.internal-direct-product]];
+    [[grp.foundations.subgroups-of-cyclic]]; the definition [[grp.abelian.divisible-group]], used once,
+    in Step 3, and only for a prime.'
+- atom: grp.foundations.subgroups-of-cyclic
+  citation: '[[grp.order.inductive-properties-of-subgroups]], item (d), which is proved by Zorn''s lemma
+    ([[grp.order.zorn]]) in a cluster outside the dependencies of this one; [[grp.products.internal-direct-product]];
+    [[grp.foundations.subgroups-of-cyclic]]; the definition [[grp.abelian.divisible-group]], used once,
+    in Step 3, and only for a prime.'
+- atom: grp.order.inductive-properties-of-subgroups
+  citation: '[[grp.order.inductive-properties-of-subgroups]], item (d), which is proved by Zorn''s lemma
+    ([[grp.order.zorn]]) in a cluster outside the dependencies of this one; [[grp.products.internal-direct-product]];
+    [[grp.foundations.subgroups-of-cyclic]]; the definition [[grp.abelian.divisible-group]], used once,
+    in Step 3, and only for a prime.'
+- atom: grp.order.zorn
+  citation: '[[grp.order.inductive-properties-of-subgroups]], item (d), which is proved by Zorn''s lemma
+    ([[grp.order.zorn]]) in a cluster outside the dependencies of this one; [[grp.products.internal-direct-product]];
+    [[grp.foundations.subgroups-of-cyclic]]; the definition [[grp.abelian.divisible-group]], used once,
+    in Step 3, and only for a prime.'
+- atom: grp.products.internal-direct-product
+  citation: '[[grp.order.inductive-properties-of-subgroups]], item (d), which is proved by Zorn''s lemma
+    ([[grp.order.zorn]]) in a cluster outside the dependencies of this one; [[grp.products.internal-direct-product]];
+    [[grp.foundations.subgroups-of-cyclic]]; the definition [[grp.abelian.divisible-group]], used once,
+    in Step 3, and only for a prime.'
+legacy_target: grp.abelian.divisible-subgroup-is-summand
+references:
+- grp.abelian.divisible-group
+- grp.foundations.subgroups-of-cyclic
+- grp.order.inductive-properties-of-subgroups
+- grp.order.zorn
+- grp.products.internal-direct-product
+- tech.bezout-on-exponents
+- tech.take-a-maximal-object-by-zorn
+annotations:
+  uses_note:
+  - '[[grp.order.inductive-properties-of-subgroups]], item (d), which is proved by Zorn''s lemma ([[grp.order.zorn]])
+    in a cluster outside the dependencies of this one; [[grp.products.internal-direct-product]]; [[grp.foundations.subgroups-of-cyclic]];
+    the definition [[grp.abelian.divisible-group]], used once, in Step 3, and only for a prime.'
+  packaging:
+  - A maximal object, then contradiction. The techniques are [[tech.take-a-maximal-object-by-zorn]] and,
+    in Step 4, [[tech.bezout-on-exponents]].

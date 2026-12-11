@@ -1,0 +1,39 @@
+id: grp.series.composition-iff-unrefinable.proof-insert-a-normal-subgroup-of-a-factor
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof that a series without repeated terms is a composition series exactly when it cannot be refined.**
+
+  *Idea.* The subgroups that can be inserted between $G_i$ and $G_{i+1}$ are exactly the preimages of the normal subgroups of $G_i / G_{i+1}$ other than $1$ and the whole factor.
+
+  Fix $i$. Since $G_{i+1} \trianglelefteq G_i$, the correspondence theorem [[grp.homs.correspondence]], applied to the group $G_i$ and its normal subgroup $G_{i+1}$, says: the rule $K \mapsto K / G_{i+1}$ is a bijection from the subgroups $K$ with $G_{i+1} \le K \le G_i$ to the subgroups of $G_i / G_{i+1}$; it preserves inclusion; and $K \trianglelefteq G_i$ exactly when $K/G_{i+1} \trianglelefteq G_i / G_{i+1}$. $(\ast)$
+
+  *If the series is not a composition series, it has a proper subnormal refinement.* Some factor $G_i / G_{i+1}$ is not simple. It is not trivial, because $G_i \ne G_{i+1}$; this is where the hypothesis on repeated terms is used. A non-trivial group that is not simple has a normal subgroup other than $1$ and itself. By $(\ast)$ that subgroup is $K / G_{i+1}$ for a subgroup $K$ with $K \trianglelefteq G_i$, and $G_{i+1} < K < G_i$ because $K/G_{i+1}$ is neither $1$ nor the whole factor. Also $G_{i+1} \trianglelefteq K$: conjugation by an element of $K$ is conjugation by an element of $G_i$, which carries $G_{i+1}$ to itself. So inserting $K$ between $G_i$ and $G_{i+1}$ gives a subnormal series. It refines the given one, and properly, because $K$ lies strictly between two consecutive terms of a strictly decreasing chain and so is not one of its terms.
+
+  *If the series has a proper subnormal refinement, it is not a composition series.* Let the refinement have a term $K$ that is not a term of the given series. By [[grp.series.refinement]], the terms of the refinement are those of the given series with further terms inserted between consecutive ones, so for some $i$ the part of the refinement from $G_i$ to $G_{i+1}$ reads
+
+  $$G_i = K_0 \ge K_1 \ge \cdots \ge K_r = G_{i+1}, \qquad K_{j+1} \trianglelefteq K_j ,$$
+
+  and $K$ is one of the $K_j$. Let $t$ be the least index with $K_t \ne G_i$; it exists because $K_r = G_{i+1} \ne G_i$. Then $K_{t-1} = G_i$, so $K_t \trianglelefteq G_i$. If $K_t$ were $G_{i+1}$, then every $K_j$ with $j \ge t$ would lie between $G_{i+1}$ and $K_t = G_{i+1}$ and so equal $G_{i+1}$, and every $K_j$ with $j < t$ equals $G_i$; then no $K_j$ would be new, against the choice of $K$. So $G_{i+1} < K_t < G_i$ and $K_t \trianglelefteq G_i$. By $(\ast)$, $K_t / G_{i+1}$ is a normal subgroup of $G_i / G_{i+1}$ other than $1$ and the whole factor, so this factor is not simple. $\blacksquare$
+source:
+  path: lessons/groups/series/03-composition-series.md
+  first: 235
+  last: 252
+cited_uses:
+- atom: grp.homs.correspondence
+  citation: '[[grp.homs.correspondence]], [[grp.series.refinement]], [[grp.homs.simple-group]].'
+- atom: grp.homs.simple-group
+  citation: '[[grp.homs.correspondence]], [[grp.series.refinement]], [[grp.homs.simple-group]].'
+- atom: grp.series.refinement
+  citation: '[[grp.homs.correspondence]], [[grp.series.refinement]], [[grp.homs.simple-group]].'
+legacy_target: grp.series.composition-iff-unrefinable
+references:
+- grp.homs.correspondence
+- grp.homs.simple-group
+- grp.series.refinement
+annotations:
+  uses_note:
+  - '[[grp.homs.correspondence]], [[grp.series.refinement]], [[grp.homs.simple-group]].'
+  packaging:
+  - Both directions by contraposition.

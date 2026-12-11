@@ -1,0 +1,51 @@
+id: x.grp.linear.borel-and-bruhat.17.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  Identify $\mathcal{F}$ with the left cosets of $B$ by $gB \leftrightarrow g \cdot \mathcal{V}$ ([[grp.linear.flag-action]]).
+
+  **(a)** $B = UT$, and for $t \in T$, $tP_w = P_w(P_w^{-1}tP_w)$ with $P_w^{-1}tP_w \in T \le B$; so $tP_w \cdot \mathcal{V} = P_w \cdot \mathcal{V}$. Hence $B \cdot (P_w \cdot \mathcal{V}) = UT \cdot (P_w \cdot \mathcal{V}) = U \cdot (P_w \cdot \mathcal{V})$. The orbit of the coset $P_wB$ under $B$ is the set of cosets $bP_wB$, $b \in B$, that is, the set of left cosets of $B$ contained in $BP_wB$. Their number is $|BP_wB|/|B| = q^{\ell(w)}$ by [[grp.linear.bruhat-cell-size]]. Every coset $gB$ lies in exactly one cell ([[grp.linear.bruhat]]), so every flag lies in exactly one of these orbits.
+
+  **(b)** By (a) and its proof, the orbit is the set of cosets $gB \subseteq BP_wB$. By [[grp.linear.bruhat-normal-form]] every $g \in BP_wB$ is $uP_wb$ with $u \in U_w$, so $gB = uP_wB$: the map is onto. If $uP_wB = u'P_wB$ with $u, u' \in U_w$, then $uP_w = u'P_wb$ for some $b \in B$, and the uniqueness in the normal form (applied to the element $uP_w = u\,P_w\,I$) gives $u = u'$. So the map is injective. In particular the orbit has $|U_w| = q^{\ell(w)}$ elements, which proves the count in (a) a second time.
+
+  **(c)** $U$ has order $q^{N_0}$, a power of $p$. When a group of prime-power order acts on a finite set, the number of fixed points is congruent to the size of the set modulo $p$ ([[grp.actions.fixed-point-congruence]]). A fixed point is an orbit with one element. By (a) the orbits have sizes $q^{\ell(w)}$, and $q^{\ell(w)} = 1$ only for $\ell(w) = 0$, that is, $w = e$. So $U$ fixes exactly one flag, and $|\mathcal{F}| \equiv 1 \pmod p$. (That $U$ fixes only $\mathcal{V}$ is statement 1 of [[grp.linear.borel-self-normalising]], found here by counting.)
+source:
+  path: lessons/groups/linear/08-borel-and-bruhat.md
+  first: 1254
+  last: 1279
+solves: x.grp.linear.borel-and-bruhat.17
+techniques:
+- atom: tech.count-fixed-points-mod-p
+  citation: '[[tech.restrict-the-action-to-a-subgroup]]: the action of $G$ on flags is restricted to $B$
+    and to $U$, and the orbits are the double cosets. [[tech.count-fixed-points-mod-p]] in (c). [[tech.rewrite-to-a-normal-form]]
+    in (b), where the normal form gives one representative for each point of the orbit.'
+- atom: tech.restrict-the-action-to-a-subgroup
+  citation: '[[tech.restrict-the-action-to-a-subgroup]]: the action of $G$ on flags is restricted to $B$
+    and to $U$, and the orbits are the double cosets. [[tech.count-fixed-points-mod-p]] in (c). [[tech.rewrite-to-a-normal-form]]
+    in (b), where the normal form gives one representative for each point of the orbit.'
+- atom: tech.rewrite-to-a-normal-form
+  citation: '[[tech.restrict-the-action-to-a-subgroup]]: the action of $G$ on flags is restricted to $B$
+    and to $U$, and the orbits are the double cosets. [[tech.count-fixed-points-mod-p]] in (c). [[tech.rewrite-to-a-normal-form]]
+    in (b), where the normal form gives one representative for each point of the orbit.'
+references:
+- grp.actions.fixed-point-congruence
+- grp.linear.borel-self-normalising
+- grp.linear.bruhat
+- grp.linear.bruhat-cell-size
+- grp.linear.bruhat-gl2.proof-two-orbits-on-pairs-of-points
+- grp.linear.bruhat-normal-form
+- grp.linear.flag-action
+- grp.sylow.counting
+- tech.count-fixed-points-mod-p
+- tech.restrict-the-action-to-a-subgroup
+- tech.rewrite-to-a-normal-form
+annotations:
+  technique_note:
+  - '[[tech.restrict-the-action-to-a-subgroup]]: the action of $G$ on flags is restricted to $B$ and to
+    $U$, and the orbits are the double cosets. [[tech.count-fixed-points-mod-p]] in (c). [[tech.rewrite-to-a-normal-form]]
+    in (b), where the normal form gives one representative for each point of the orbit.'
+  related_uses:
+  - '[[grp.actions.fixed-point-congruence]]; the same congruence gives $n_p \equiv 1$ in [[grp.sylow.counting]],
+    and here $|\mathcal{F}|$ is the number of Sylow $p$-subgroups; the orbits of $B$ on the points of
+    the projective line, of sizes $1$ and $q$, are the case $n = 2$ ([[grp.linear.bruhat-gl2.proof-two-orbits-on-pairs-of-points]]).'

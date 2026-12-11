@@ -1,0 +1,177 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.abelian.primary-decomposition",
+    "title": "The primary decomposition of a finite abelian group",
+    "cluster": "grp.abelian",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.products.internal-product-of-many",
+        "reason": "Every statement of the lesson says that a group is the internal direct product (or, for an infinite torsion group, the internal direct sum) of a family of subgroups; the working form used is that the multiplication map from the external product is bijective."
+      },
+      {
+        "id": "grp.products.internal-direct-product",
+        "reason": "The theorem on coprime splitting is stated with two factors, and its Proof B checks the two conditions of the criterion (trivial intersection, product is the whole group)."
+      },
+      {
+        "id": "grp.homs.first-isomorphism",
+        "reason": "The proposition on powers and torsion identifies G/G[n] with G^n through the n-th power map. Through it, Proof B of coprime splitting, Step 1 of Proof B of the decomposition, and the size statement for primary components count a group as kernel times image."
+      },
+      {
+        "id": "grp.foundations.order-of-element",
+        "reason": "Used in nearly every proof in the form g^k = e if and only if the order of g divides k."
+      },
+      {
+        "id": "grp.foundations.order-of-power",
+        "reason": "The example of a cyclic group finds the order of a power of a generator."
+      },
+      {
+        "id": "grp.foundations.commuting-coprime-orders",
+        "reason": "Step 2 of Proof B of the decomposition shows the multiplication map is injective because commuting elements of coprime orders have a product whose order is the product of their orders."
+      },
+      {
+        "id": "grp.cosets.lagrange",
+        "reason": "Proof A of the decomposition uses that a^{|A|} = e. The size statement for primary components uses that the order of an element divides the order of the group. Proof A of uniqueness uses that the elements of a group of order a power of r have order a power of r."
+      },
+      {
+        "id": "grp.zoo.s3",
+        "reason": "The witnesses for the false statements without commutativity, and Exercises 6 and 14, are computed in S_3."
+      }
+    ],
+    "techniques": [
+      "tech.bezout-on-exponents",
+      "tech.squeeze-by-coprime-divisibility",
+      "tech.compare-sizes-to-force-equality",
+      "tech.recognise-a-product-from-inside",
+      "tech.identify-a-quotient-by-a-surjection",
+      "tech.argue-one-prime-at-a-time",
+      "tech.compute-order-as-lcm",
+      "tech.drop-a-hypothesis",
+      "tech.test-against-infinite-groups",
+      "tech.search-the-small-groups-first",
+      "tech.study-the-nth-power-map",
+      "tech.cover-by-a-product-of-cyclics"
+    ],
+    "connections": [
+      {
+        "from": "grp.abelian.primary-decomposition",
+        "rel": "uses",
+        "to": "grp.abelian.coprime-splitting",
+        "reason": "Proof C splits off the part of one prime with the coprime splitting theorem and inducts on the number of primes dividing the order."
+      },
+      {
+        "from": "grp.abelian.finite-structure",
+        "rel": "uses",
+        "to": "grp.abelian.primary-decomposition",
+        "reason": "The structure theorem is reduced to abelian p-groups by the primary decomposition; the cyclic factors of prime power order for p are found inside A_p."
+      },
+      {
+        "from": "grp.abelian.primary-decomposition",
+        "rel": "generalises",
+        "to": "grp.products.crt",
+        "reason": "For a cyclic group of order n the primary components are cyclic of the prime power orders dividing n exactly, so the decomposition reads C_n = C_{p_1^{e_1}} x ... x C_{p_m^{e_m}}, which is the Chinese remainder theorem for cyclic groups (example grp.abelian.eg-cyclic-primary-parts)."
+      },
+      {
+        "from": "grp.abelian.primary-decomposition-unique",
+        "rel": "contrasts-with",
+        "to": "grp.abelian.finite-structure",
+        "reason": "The primary components are determined as subgroups, while a decomposition into cyclic subgroups of prime power order is determined only up to the multiset of their orders; V_4 has three different such decompositions (grp.abelian.false-cyclic-decomposition-unique)."
+      },
+      {
+        "from": "grp.abelian.primary-decomposition",
+        "rel": "specialises",
+        "to": "grp.nilpotent.finite-characterisation",
+        "reason": "A finite nilpotent group is the direct product of its Sylow subgroups; a finite abelian group is nilpotent, its Sylow p-subgroup is A_p, and that description becomes the primary decomposition."
+      },
+      {
+        "from": "grp.abelian.primary-component",
+        "rel": "illuminates",
+        "to": "grp.sylow.normal-iff-unique",
+        "reason": "In a finite abelian group of order p^e m with p not dividing m, A_p has order p^e and contains every subgroup of p-power order, so it is the one and only Sylow p-subgroup, and it is normal."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/primary_decomposition.py"
+      ],
+      "attack": {
+        "date": "2026-12-04",
+        "objections": 17,
+        "open": 0,
+        "note": "two rounds, both with the attacker on the session's own model: round 1, 12 objections (4 gap, 1 error, 2 unclear, 5 nit); round 2 on the changed units, 5 (2 gap, 3 nit); all fixed; re-examined: the case m = 0, the uniqueness of cyclic decompositions when every A_p is cyclic, the uniqueness step of Proof C, and where Proof A counts"
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 57,
+      "last": 69,
+      "text": "# The primary decomposition of a finite abelian group\n\nThroughout, $A$ is an abelian group written multiplicatively, with identity $e$; $G$ is a group that need not be abelian. Some groups are written additively, and each time the text says so: the integers $\\mathbb{Z}$, the integers modulo $n$ under addition, $\\mathbb{Z}/n$, the group $\\mathbb{Q}/\\mathbb{Z}$, and products of these. The cyclic group of order $n$ written multiplicatively is $C_n$.\n\n*Internal direct products.* Let $H_1, \\dots, H_k$ be subgroups of $A$. The multiplication map\n\n$$\\mu : H_1 \\times \\cdots \\times H_k \\to A, \\qquad (h_1, \\dots, h_k) \\mapsto h_1 h_2 \\cdots h_k$$\n\nis a homomorphism, because $A$ is abelian: $(h_1 h_1') \\cdots (h_k h_k') = (h_1 \\cdots h_k)(h_1' \\cdots h_k')$ after reordering the factors. Here $A$ is the *internal direct product* of $H_1, \\dots, H_k$ when $\\mu$ is bijective, that is, when every element of $A$ is $h_1 \\cdots h_k$ with $h_i \\in H_i$ in exactly one way. Since $\\mu$ is a homomorphism, it is injective exactly when $h_1 \\cdots h_k = e$ with $h_i \\in H_i$ forces every $h_i = e$. This is equivalent to the definition in [[grp.products.internal-product-of-many]]. For an infinite family $(H_j)$ the same words, with every element a product of finitely many $h_j \\ne e$ from distinct $H_j$ in exactly one way, define an *internal direct sum*.\n\n## Two cases first"
+    },
+    {
+      "first": 107,
+      "last": 108,
+      "text": "## Statements"
+    },
+    {
+      "first": 155,
+      "last": 156,
+      "text": "## Proofs"
+    },
+    {
+      "first": 319,
+      "last": 320,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 400,
+      "last": 401,
+      "text": "## Exercises"
+    },
+    {
+      "first": 771,
+      "last": 837,
+      "text": "## Techniques in this lesson\n\n**[[tech.bezout-on-exponents]]: write $1$ as an integer combination of coprime numbers and raise an element to both sides.** Used in Proof A of [[grp.abelian.coprime-splitting]], in Proof A of [[grp.abelian.primary-decomposition]] (all primes at once, and elementwise for part 4), in the rule of the opening pair ($x = 4x + 9x$ modulo $12$), and in Exercises 2, 4 and 15. Where else: splitting an element into commuting parts of coprime orders in [[grp.abelian.exponent]]; the Chinese remainder theorem [[grp.products.crt]].\n\n**[[tech.squeeze-by-coprime-divisibility]]: a number dividing two coprime numbers is $1$.** Used for the trivial intersection $A[m] \\cap A[n]$ in Proof B of coprime splitting, for uniqueness of the pieces in Proof A of the decomposition (the order of $a_j$ divides $q_j$ and is a power of $p_j$), for the kernel of the $q_i$-th power map on $A_{p_i}$ in Proof B, in Proof B of uniqueness, and in Exercise 5. Where else: [[grp.sylow.counting]]; [[grp.products.crt]].\n\n**[[tech.compare-sizes-to-force-equality]]: prove one inclusion, or injectivity, and let the count give the rest.** Used in Proof B of coprime splitting (an inequality squeezed into an equality), in Steps 1 and 3 and part 3 of Proof B of the decomposition, and in Proof A of uniqueness. Where else: [[grp.cosets.product-formula]]; [[grp.abelian.converse-of-lagrange]].\n\n**[[tech.recognise-a-product-from-inside]]: two normal subgroups meeting only in $e$ whose product is the group.** Used in both proofs of coprime splitting, and in Exercise 15 where the subgroups $G_p$ are shown to be normal and to commute. Where else: [[grp.products.internal-direct-product]]; [[grp.abelian.finite-structure]].\n\n**[[tech.identify-a-quotient-by-a-surjection]]: realise a quotient as the image of a surjective homomorphism.** Used in the proof of [[grp.abelian.power-and-torsion-subgroups]] ($G / G[n] \\cong G^n$ through the $n$-th power map) and in Exercise 14(d). Where else: [[grp.homs.first-isomorphism]]; [[grp.abelian.dual-group]].\n\n**[[tech.argue-one-prime-at-a-time]]: split into primary components, work in each, reassemble.** This lesson proves the theorem that makes the move possible for finite abelian groups. Used in Exercises 7, 8, 10, 11, 12 and 13. Where else: [[grp.abelian.finite-structure]]; [[grp.abelian.converse-of-lagrange]]; [[grp.nilpotent.finite-characterisation]].\n\n**[[tech.compute-order-as-lcm]]: the order of a product of commuting elements.** Used in Step 2 of Proof B of the decomposition and in Exercises 7, 11 and 15. Where else: [[grp.abelian.exponent]]; [[grp.foundations.commuting-coprime-orders]].\n\n**[[tech.drop-a-hypothesis]].** The false statements drop in turn *abelian* ([[grp.abelian.false-primary-parts-nonabelian]], [[grp.abelian.false-power-map-homomorphism-nonabelian]]), *every element of finite order* ([[grp.abelian.false-primary-decomposition-not-torsion]]) and *distinct primes* in the uniqueness theorem ([[grp.abelian.false-cyclic-decomposition-unique]]); Exercise 6 drops *abelian* from coprime splitting. Where else: [[grp.abelian.converse-of-lagrange]].\n\n**[[tech.test-against-infinite-groups]].** Used in [[grp.abelian.false-primary-decomposition-not-torsion]] ($\\mathbb{Z}$ and a product over all primes), [[grp.abelian.eg-q-mod-z-primary]], and Exercise 9. Where else: [[grp.abelian.divisible-group]]; [[grp.abelian.exponent]].\n\n**[[tech.search-the-small-groups-first]].** $S_3$, $C_2 \\times C_2$ and $Q_8$ supply every witness in this lesson; used in Exercises 6 and 14. Where else: [[grp.abelian.clt-groups]].\n\n**[[tech.study-the-nth-power-map]]: on an abelian group, $g \\mapsto g^n$ is a homomorphism; look at its kernel $G[n]$ and its image $G^n$, whose sizes multiply to $|G|$ when $G$ is finite.** Proposed by this cluster and not yet in the registry. Used here in [[grp.abelian.power-and-torsion-subgroups]], Proof B of coprime splitting, Step 1 of Proof B of the decomposition, and Exercises 9 and 14. Where else: Proof B of the converse of Lagrange's theorem in [[grp.abelian.converse-of-lagrange]], which pulls subgroups back along the $p$-th power map; [[grp.abelian.dual-group]].\n\n**[[tech.cover-by-a-product-of-cyclics]]: map a product of cyclic groups onto an abelian group, so that its order divides the product of their orders.** Proposed by this cluster and not yet in the registry. Used here for the size statement of [[grp.abelian.primary-component]] and for $(\\ast)$ in its proof. Where else: Proof B of [[grp.abelian.cauchy-abelian]]; [[grp.abelian.order-divides-power-of-exponent]], which is $(\\ast)$ for a group with $n$ generators.\n\nExercises 1 and 3 use none of these techniques; each says so in its solution.\n\n## Connections\n\n- **What the lesson uses.** Lagrange's theorem ([[grp.cosets.lagrange]]), the first isomorphism theorem ([[grp.homs.first-isomorphism]]), the order of a product of commuting elements of coprime orders ([[grp.foundations.commuting-coprime-orders]]), and the description of internal direct products by the multiplication map ([[grp.products.internal-direct-product]], [[grp.products.internal-product-of-many]]). For the sizes of the components it needs the fact $(\\ast)$ that a finite abelian group whose elements all have order dividing $k$ has no prime factor outside those of $k$; this is proved here by mapping a product of cyclic groups onto the group, which is the method of the lesson on generators ([[grp.abelian.order-divides-power-of-exponent]]). It also follows from Cauchy's theorem for abelian groups ([[grp.abelian.cauchy-abelian]]), whose two proofs do not use this lesson. The converse of Lagrange's theorem ([[grp.abelian.converse-of-lagrange]]) is not a source for it: its Proof B uses the primary decomposition, so citing it here would be circular.\n- **What uses it.** The structure theorem ([[grp.abelian.finite-structure]]) works one prime at a time inside each $A_p$, and Exercise 10 reduces the isomorphism problem to $p$-groups. Counting subgroups and automorphisms reduces to the components (Exercises 12 and 13). [[grp.abelian.invariant-factors]] recombines the components into cyclic factors of the invariant factor form.\n- **What it generalises.** The Chinese remainder theorem for cyclic groups ([[grp.products.crt]]) is the primary decomposition of a cyclic group ([[grp.abelian.eg-cyclic-primary-parts]]).\n- **What generalises it.** The description of a finite nilpotent group as the direct product of its Sylow subgroups ([[grp.nilpotent.finite-characterisation]]); Exercise 15 proves the direction needed here. In a finite abelian group $A_p$ is the unique Sylow $p$-subgroup ([[grp.sylow.normal-iff-unique]]). Part 4 extends the decomposition to infinite torsion groups, such as $\\mathbb{Q}/\\mathbb{Z}$, which is the direct sum of the Prüfer groups ([[grp.abelian.divisible-structure]]).\n- **What it is easily confused with.** The decomposition into cyclic factors of prime power order, which is unique only in the orders of the factors ([[grp.abelian.false-cyclic-decomposition-unique]], [[grp.abelian.finite-structure]]). Subgroups that pairwise meet only in $e$, which need not be independent ([[grp.abelian.false-pairwise-trivial-intersections]]). And the non-abelian case, where neither the components nor $G[n]$ and $G^n$ need be subgroups.\n\n## Check record\n\n**Attack, round 1 (4 December 2026).** A second agent, given only the text, re-derived every proof and solution and recomputed every concrete claim by brute force. A stronger model was unavailable, so the attacker ran on the same model as the writing session; this attack is therefore weaker evidence than an attack by a different model would be. It examined every unit, so every unit is marked `attacked`. It raised twelve objections; all were answered by changes to the text.\n\n1. `grp.abelian.primary-component.proof-union-and-surjection` (also the comparison of proofs and Connections), gap. Cauchy's theorem was offered as a second source of $(\\ast)$ by citing [[grp.abelian.converse-of-lagrange]], which this lesson says relies on the primary decomposition; the route could be circular. Answer: fixed. Lesson 03 proves Cauchy's theorem for abelian groups as its own unit, [[grp.abelian.cauchy-abelian]], by two proofs (induction through the quotient by a cyclic subgroup; a product of cyclic groups mapped onto the group), neither of which uses the primary decomposition; only Proof B of the converse of Lagrange's theorem does. The text now cites [[grp.abelian.cauchy-abelian]], says why that is not circular, says that the converse is never used as a source, and notes that the default route takes $(\\ast)$ from its own argument.\n2. `grp.abelian.primary-decomposition.proof-coprime-orders-and-count`, gap. Part 3 claims the $q_i$ have greatest common divisor $1$, but Proof B never proved it, nor that the $c_i$ exist. Answer: fixed. Part 3 of Proof B now proves both (a prime dividing every $q_i$ is some $p_j$, which does not divide $q_j$; the integer combinations form $d\\mathbb{Z}$ with $d = 1$), and the Idea says that no Bezout identity is used for parts 1 and 2 only.\n3. `grp.abelian.primary-decomposition.proof-split-off-one-prime` (the comparison paragraph), error. \"The $m$-th power map loses exactly $|A[m]|$ elements\" is false: in $\\mathbb{Z}/12$ with $m = 2$ the image has $6$ elements, so $6$ are lost, not $2$. Answer: fixed. It now says the $k$-th power map is $|A[k]|$-to-one, so its image has $|A| / |A[k]|$ elements.\n4. `grp.abelian.primary-decomposition.proof-split-off-one-prime`, unclear. The letters $m$ and $n$ were used both as in the theorem (number of primes, $|A|$) and as the coprime pair of coprime splitting. Answer: fixed. The Idea speaks of the coprime pair $p_1^{e_1}$, $q_1$, the proof says which integers replace the $m$, $n$ of coprime splitting, and the comparison uses $k$.\n5. `grp.abelian.false-pairwise-trivial-intersections`, unclear. \"The proof of uniqueness in Proof A\" could mean Proof A of the uniqueness theorem, which raises nothing to the power $q_j$. Answer: fixed. It now names the paragraph \"The pieces are unique\" of [[grp.abelian.primary-decomposition.proof-bezout-idempotents]].\n6. `grp.abelian.primary-decomposition-unique.proof-components-of-a-power`, gap. Part 2 of the decomposition says nothing about primes not dividing $|A|$, yet was cited for \"$A_p \\ne \\lbrace e \\rbrace$ exactly when $p$ divides $|A|$\". Answer: fixed. Both directions are now proved: part 2 for primes dividing $|A|$, Lagrange's theorem for the others.\n7. `x.grp.abelian.primary-decomposition.06`, gap. Exercise 15 gives $G \\cong \\prod_p G_p$, not $G \\cong G[m] \\times G[n]$, so the \"Where else\" needed one more step. Answer: fixed. The step is now written out: $G[m]$ is the product of the $G_p$ with $p \\mid m$, and $G[n]$ of those with $p \\mid n$.\n8. `grp.abelian.primary-decomposition-unique`, nit. \"Is not unique as a set of subgroups\" is false when every $A_p$ is cyclic. Answer: fixed. Now \"need not be unique\", with the cyclic case explained.\n9. `grp.abelian.primary-decomposition.proof-split-off-one-prime` (the comparison paragraph), nit. \"Proof A never counts\" is inaccurate, since part 2 counts. Answer: fixed. Now \"parts 1, 3 and 4 involve no counting; only part 2 counts\".\n10. `grp.abelian.eg-units-mod-21`, nit. The isomorphism $A \\cong C_2 \\times C_2 \\times C_3$ was presented as following from non-cyclicity. Answer: fixed. It is now derived from part 1 of the theorem, with non-cyclicity as a consequence.\n11. `grp.abelian.primary-decomposition`, nit. For trivial $A$, part 3 does not hold \"with an empty product\" (no empty combination equals $1$). Answer: fixed. Parts 1 and 2 hold with an empty product; part 3 is stated for $m \\ge 1$.\n12. Opening conventions paragraph (before the first unit), nit. The list of additively written groups omitted $\\mathbb{Z}$ and products such as $\\prod_p \\mathbb{Z}/p$. Answer: fixed. The list now includes them.\n\nAlso changed at the orchestrator's request in this round: the two techniques proposed by this cluster, [[tech.study-the-nth-power-map]] and [[tech.cover-by-a-product-of-cyclics]], are now cited by id (front matter, Techniques section, Exercises 9 and 14), and Exercise 3 now points to [[grp.abelian.product-of-all-elements]] for the product of all the elements of a finite abelian group.\n\n**Attack, round 2 (4 December 2026).** A second attack, again by an agent on the same model as the writing session, aimed at the units changed after round 1 (the proposition on primary components and its proof, the decomposition theorem with its remark on $m = 0$, Proofs B and C and the comparison of proofs, the uniqueness theorem and its Proof B, the example of the units modulo $21$, Exercise 6), and read the rest of the file for context. It recomputed the tables, the $S_3$ products and several exercise answers by script, found them in agreement with the text, and found no circularity in the use of $(\\ast)$. It raised five objections; all were answered by changes to the text.\n\n1. `grp.abelian.primary-decomposition.proof-bezout-idempotents`, gap. The statement covers $m = 0$, but Proof A does not: for $m = 0$ there are no $c_i$ with $\\sum_i c_i q_i = 1$, since the empty combination is $0$. Answer: fixed. Proof A now opens by treating $m = 0$ (trivial $A$; part 1 with the empty product, part 2 vacuous) and assumes $m \\ge 1$ thereafter.\n2. `grp.abelian.primary-decomposition` (the remark on $m = 0$), nit. Part 2 does not hold \"with an empty product\"; it is vacuous. Answer: fixed. The remark now says part 1 holds with the empty product, part 2 is vacuous, and part 3 is meant only for $m \\ge 1$.\n3. `grp.abelian.primary-decomposition-unique` (the cyclic case), gap. Applying the uniqueness theorem to the products $P_p$ of the cyclic factors of $p$-power order needs that $A$ is the internal direct product of the $P_p$ and that each $|P_p|$ is a power of $p$; and the last step needs that two non-trivial subgroups of a cyclic $p$-group meet in more than $e$. Answer: fixed. The parenthetical now points to a new paragraph, \"The cyclic case\", inside the same unit, which proves both facts about the $P_p$ from uniqueness of expressions, shows that every non-trivial subgroup of a cyclic $p$-group contains its one subgroup of order $p$, and concludes that each $P_p$ is a single factor equal to $A_p$.\n4. `grp.abelian.primary-decomposition.proof-split-off-one-prime`, nit. \"So every $a$ is uniquely $a_1 a_2 \\cdots a_m$\" left the uniqueness half implicit; it needs $a_2 \\cdots a_m$ to lie in $B$. Answer: fixed. Existence and uniqueness are now written separately, the latter using $A_{p_i} = B_{p_i} \\subseteq B$ for $i \\ge 2$, then uniqueness of $a_1 b$, then uniqueness in $B$.\n5. `grp.abelian.primary-decomposition.proof-split-off-one-prime` (the comparison of proofs, Proof A bullet), nit. \"Parts 1, 3 and 4 involve no counting\" overstates: parts 1 and 3 use Lagrange's theorem, a count of cosets, to get $a^n = e$ (and $A_{p_i} = A[p_i^{e_i}]$). Answer: fixed. The bullet now says that parts 1 and 3 count only through Lagrange's theorem, part 4 not at all, and part 2 reads the sizes off the bijection; the generalisation is attributed to part 4 needing no count.\n\nNone of these changes alters a concrete claim, so the script was not changed in this round.\n\n**Script.** `checks/primary_decomposition.py` models every group directly (products of cyclic groups as tuples of residues, unit groups modulo $n$ as residues, $S_3$ as permutations of three points, $Q_8$ as quaternions) and finds every answer by brute force. It asserts the concrete claims of the pair (both tables, the subsets, the rules $x \\mapsto 4x, 9x$ and $x \\mapsto x^4, x^9$); of the examples of the units modulo $21$ (the table of orders and components, the isomorphism onto the units modulo $3$ and modulo $7$), the cyclic group of order $360$ and $\\mathbb{Q}/\\mathbb{Z}$ (the two decompositions computed with fractions); of the witnesses for the false statements about $S_3$, $C_2 \\times C_2$ and $C_4 \\times C_2$ (including the count of four cyclic decompositions of $C_4 \\times C_2$); and the answers to Exercises 1, 2, 3, 6, 7, 8, 12, 13 and 14. These units are marked `script`. It also checks, without earning a mark, instances of the general statements: that $G[n]$ and $G^n$ are subgroups with $|G| = |G[n]| \\cdot |G^n|$, that the $n$-th power map is $|G[n]|$-to-one (added in round 1, with the instance $\\mathbb{Z}/12$, $n = 2$, of objection 3), and that the primary components have the predicted sizes and give an internal direct product, for seven products of cyclic groups; Exercise 8(a) for every subgroup of $C_4 \\times C_3$ and $C_2 \\times C_6$; and Exercise 9(c) for four groups. The witness $\\prod_p \\mathbb{Z}/p$ and Exercises 4, 5, 9, 10, 11 and 15 have no script check."
+    }
+  ],
+  "units": [
+    "grp.abelian.pair-z12-and-units-mod-21",
+    "grp.abelian.power-and-torsion-subgroups",
+    "grp.abelian.primary-component",
+    "grp.abelian.coprime-splitting",
+    "grp.abelian.primary-decomposition",
+    "grp.abelian.primary-decomposition-unique",
+    "grp.abelian.power-and-torsion-subgroups.proof-power-map",
+    "grp.abelian.primary-component.proof-union-and-surjection",
+    "grp.abelian.coprime-splitting.proof-bezout",
+    "grp.abelian.coprime-splitting.proof-count-kernel-and-image",
+    "grp.abelian.primary-decomposition.proof-bezout-idempotents",
+    "grp.abelian.primary-decomposition.proof-coprime-orders-and-count",
+    "grp.abelian.primary-decomposition.proof-split-off-one-prime",
+    "grp.abelian.primary-decomposition-unique.proof-compare-sizes",
+    "grp.abelian.primary-decomposition-unique.proof-components-of-a-power",
+    "grp.abelian.eg-units-mod-21",
+    "grp.abelian.eg-cyclic-primary-parts",
+    "grp.abelian.eg-q-mod-z-primary",
+    "grp.abelian.false-primary-parts-nonabelian",
+    "grp.abelian.false-power-map-homomorphism-nonabelian",
+    "grp.abelian.false-primary-decomposition-not-torsion",
+    "grp.abelian.false-pairwise-trivial-intersections",
+    "grp.abelian.false-cyclic-decomposition-unique",
+    "x.grp.abelian.primary-decomposition.01",
+    "x.grp.abelian.primary-decomposition.02",
+    "x.grp.abelian.primary-decomposition.03",
+    "x.grp.abelian.primary-decomposition.04",
+    "x.grp.abelian.primary-decomposition.05",
+    "x.grp.abelian.primary-decomposition.06",
+    "x.grp.abelian.primary-decomposition.07",
+    "x.grp.abelian.primary-decomposition.08",
+    "x.grp.abelian.primary-decomposition.09",
+    "x.grp.abelian.primary-decomposition.10",
+    "x.grp.abelian.primary-decomposition.11",
+    "x.grp.abelian.primary-decomposition.12",
+    "x.grp.abelian.primary-decomposition.13",
+    "x.grp.abelian.primary-decomposition.14",
+    "x.grp.abelian.primary-decomposition.15"
+  ]
+}

@@ -1,0 +1,22 @@
+id: grp.foundations.false-cube-law-for-one-pair.witness
+kind: witness
+cluster: foundations
+status: draft
+body: |-
+  The maps $x \mapsto ux + t$ of the residues modulo $5$, with $u \in \lbrace 1, 2, 3, 4 \rbrace$ and $t$ any residue ([[grp.zoo.f20]]). Each is a bijection, since $x \mapsto u'(x - t)$, with $uu' \equiv 1$, undoes it; the composite of two such maps is again one, $u(vx + s) + t = (uv)x + (us + t)$, and so is the inverse just written. So the $20$ maps form a group under composition. Its order is $20$, which $3$ does not divide, so by Lagrange's theorem ([[grp.cosets.lagrange]]) no element has order $3$. Let $a(x) = x + 1$ and $b(x) = 3x$. Then $ab(x) = 3x + 1$ and $ba(x) = 3(x + 1) = 3x + 3$, so $ab \ne ba$. Applying $ab$ three times: $x \mapsto 3x + 1 \mapsto 9x + 4 \equiv 4x + 4 \mapsto 12x + 13 \equiv 2x + 3$. And $b^3(x) = 27x \equiv 2x$, $a^3(y) = y + 3$, so $a^3 b^3(x) = 2x + 3$. So $(ab)^3 = a^3 b^3$.
+
+  Dropping the condition on elements of order $3$ also gives a false statement, already refuted by the matrices $X$ and $Y$ of [[grp.foundations.false-cube-law-abelian]], where every cube is $I$. A smaller witness once that condition is dropped is in the even permutations of four points ([[grp.zoo.a4]]): $a = (2\,3\,4)$ and $b = (1\,2\,4)$. Following points through $b$ and then $a$: $1 \mapsto 2 \mapsto 3$, $3 \mapsto 3 \mapsto 4$, $4 \mapsto 1 \mapsto 1$, $2 \mapsto 4 \mapsto 2$, so $ab = (1\,3\,4)$; in the same way $ba = (1\,2\,3)$. So $ab \ne ba$. But $a$, $b$ and $ab$ are $3$-cycles, so $(ab)^3 = e = a^3 b^3$. Exercise 18 shows that $S_3$ has no such pair; a search by machine finds none in $D_4$, $Q_8$ or the group of symmetries of a regular pentagon either.
+
+  *Where the argument fails.* By [[grp.foundations.shifted-power-law]] the law at $3$ for one pair is $(ba)^2 = a^2 b^2$, which is not a commutation and does hold here. The proof of statement 4 of [[grp.foundations.cube-law]] uses two things. First, that cubing is injective; that holds in the witness, since a group whose order is prime to $3$ has unique cube roots (Exercise 13). Second, that cubing sends $ab$ and $ba$ to the same element: $(ab)^3 = a^3 b^3 = b^3 a^3 = (ba)^3$. The first equality is the hypothesis for the pair; the second needs $a^3$ to commute with $b^3$, which statement 3 got from the law for all pairs; the third needs the law for the pair $b, a$. In the witness the last two both fail: $b^3 a^3(x) = 2(x + 3) \equiv 2x + 1$, which is not $a^3 b^3(x) = 2x + 3$, and $(ba)^3(x) = 2x + 4$, applying $ba$ three times ($x \mapsto 3x + 3 \mapsto 9x + 12 \equiv 4x + 2 \mapsto 12x + 9 \equiv 2x + 4$).
+source:
+  path: lessons/groups/foundations/05-exponents.md
+  first: 455
+  last: 467
+refutes: grp.foundations.false-cube-law-for-one-pair
+references:
+- grp.cosets.lagrange
+- grp.foundations.cube-law
+- grp.foundations.false-cube-law-abelian
+- grp.foundations.shifted-power-law
+- grp.zoo.a4
+- grp.zoo.f20

@@ -1,0 +1,28 @@
+id: x.grp.pgroups.extraspecial.07.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  (a) The dihedral group $D_{16} = \langle r, s \rangle$ with $|r| = 16$, $s r s^{-1} = r^{-1}$. A rotation $r^k$ commutes with $s$ only if $r^k = r^{-k}$, and $r^k s$ never commutes with $r$ (as $r\, r^k s = r^{k+1} s$ and $r^k s\, r = r^{k-1} s$); so the centre is $\lbrace e, r^8 \rbrace$. But $[r, s] = r^2$, so $G'$ contains $\langle r^2 \rangle$, of order $8$. So $G' \ne Z(G)$. (The semidihedral and the generalised quaternion group of order $32$ would do as well.)
+
+  (b) There is none. If $|G'| = 2$, then $G'$ is a normal subgroup of order $p = 2$ in a $2$-group, so it is central ([[grp.pgroups.normal-of-order-p-central]]): $G' \le Z(G)$. Both have order $2$, so $G' = Z(G)$, and $G$ is extraspecial by Exercise 4.
+source:
+  path: lessons/groups/pgroups/13-extraspecial.md
+  first: 784
+  last: 801
+solves: x.grp.pgroups.extraspecial.07
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]] for (a). For (b), none from the registry: it applies
+    one theorem and Exercise 4.'
+references:
+- grp.pgroups.false-centre-of-order-p-extraspecial
+- grp.pgroups.normal-of-order-p-central
+- grp.pgroups.two-groups-of-maximal-class-data
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]] for (a). For (b), none from the registry: it applies one theorem
+    and Exercise 4.'
+  related_uses:
+  - '[[grp.pgroups.false-centre-of-order-p-extraspecial]], the same family one size down; [[grp.pgroups.two-groups-of-maximal-class-data]].'

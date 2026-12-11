@@ -1,0 +1,23 @@
+id: grp.foundations.subgroup-lattice-of-cyclic.proof-pull-back-to-the-integers.comparison
+kind: comparison
+cluster: foundations
+status: draft
+body: '**Comparing the two proofs.** Proof A stays inside $G$. It needs one fact about powers, that $g^a$
+  and $g^{\gcd(n, a)}$ generate the same subgroup, and one fact about integers, that the divisors of $n$
+  form a lattice under gcd and lcm. Proof B does no arithmetic at all in $G$. It moves the question to
+  $\mathbb{Z}$, where [[lesson.grp.foundations.subgroup-lattice]] has already answered it, and it explains
+  where the gcd with $n$ comes from: the exponents of $\langle g^a \rangle$ are $a\mathbb{Z} + n\mathbb{Z}$.
+  Proof A shows that the lattice is a property of the divisors of $n$ alone. Proof B shows that it is
+  the part of the lattice of $\mathbb{Z}$ above $n\mathbb{Z}$, and that is the form that generalises:
+  for any surjective homomorphism, the subgroups of the image correspond to the subgroups of the source
+  containing the kernel ([[grp.homs.correspondence]]).'
+source:
+  path: lessons/groups/foundations/11-subgroups-of-cyclic.md
+  first: 272
+  last: 293
+source_proof_group:
+- grp.foundations.subgroup-lattice-of-cyclic.proof-containment-is-divisibility
+- grp.foundations.subgroup-lattice-of-cyclic.proof-pull-back-to-the-integers
+references:
+- grp.homs.correspondence
+- lesson.grp.foundations.subgroup-lattice

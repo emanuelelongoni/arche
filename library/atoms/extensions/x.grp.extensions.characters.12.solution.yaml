@@ -1,0 +1,33 @@
+id: x.grp.extensions.characters.12.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** B, E, F, A, D. Lines C and G do not belong.
+
+  B is the only line that can start: it assumes nothing proved before. E begins "consequently" and applies $\rho(h)P = P$ to a vector. F uses both conclusions of E: $P(Pv) = Pv$ to see that $v - Pv \in \ker P$, and $Pv = v$ on $V^G$ to see that the intersection is $0$. A needs the direct sum of F to have the basis, and E to know how $P$ acts on each part. D says "the value of $\operatorname{tr}P$ just found", which is the one in A.
+
+  Line C is not available: $V$ is any representation, not an irreducible one. (For an irreducible $V$ it would be true, and then $\lambda$ is $1$ for the trivial representation and $0$ otherwise.) Line G is not a valid inference: a sum of maps each of which has a basis of eigenvectors need not have one, since the bases differ from map to map; for instance $\begin{pmatrix} 1 & 1 \\ 0 & 0 \end{pmatrix}$ and $\begin{pmatrix} -1 & 0 \\ 0 & 0 \end{pmatrix}$ each have two different eigenvalues, hence a basis of eigenvectors, and their sum $\begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$ has none. The proof does not need G: line A produces a basis of eigenvectors of $P$ from F.
+source:
+  path: lessons/groups/extensions/11-characters.md
+  first: 1051
+  last: 1076
+solves: x.grp.extensions.characters.12
+techniques:
+- atom: tech.average-over-the-group
+  citation: '[[tech.average-over-the-group]], [[tech.take-the-trace]].'
+- atom: tech.take-the-trace
+  citation: '[[tech.average-over-the-group]], [[tech.take-the-trace]].'
+references:
+- grp.actions.orbit-counting
+- grp.extensions.maschke.proof-average-a-projection
+- tech.average-over-the-group
+- tech.take-the-trace
+- x.grp.extensions.representations-and-maschke.06
+annotations:
+  technique_note:
+  - '[[tech.average-over-the-group]], [[tech.take-the-trace]].'
+  related_uses:
+  - '[[x.grp.extensions.representations-and-maschke.06]] is the first half of this proof, in the same
+    form; [[grp.extensions.maschke.proof-average-a-projection]] averages a projection in place of the
+    identity; [[grp.actions.orbit-counting]] is the formula proved here, for a permutation representation.'

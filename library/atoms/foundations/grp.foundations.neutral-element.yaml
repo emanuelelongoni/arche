@@ -1,0 +1,18 @@
+id: grp.foundations.neutral-element
+kind: definition
+cluster: foundations
+status: draft
+body: |-
+  **Definition (neutral elements).** Let $\ast$ be a binary operation on a set $A$. An element $l \in A$ is *left neutral* if $l \ast a = a$ for every $a \in A$, and $r \in A$ is *right neutral* if $a \ast r = a$ for every $a \in A$. An element that is both left and right neutral is a (two-sided) *neutral element*, or *identity*. In multiplicative notation a neutral element is written $e$ or $1$; in additive notation it is written $0$, and the condition reads $a + 0 = 0 + a = a$.
+
+  For a commutative operation the three notions coincide. For an operation that is not commutative both sides must be checked: under $a \ast b = b$ every element is left neutral and, once $A$ has two elements, none is right neutral ([[grp.foundations.false-left-neutral-element-is-unique]]).
+source:
+  path: lessons/groups/foundations/01-binary-operations.md
+  first: 109
+  last: 113
+references:
+- grp.foundations.false-left-neutral-element-is-unique
+requires:
+- atom: grp.foundations.operation
+  capability: read
+  reason: The defining equations quantify over the carrier of the operation.

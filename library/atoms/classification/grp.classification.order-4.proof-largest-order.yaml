@@ -1,0 +1,34 @@
+id: grp.classification.order-4.proof-largest-order
+kind: proof
+cluster: classification
+status: draft
+body: |-
+  **Proof A for order 4: by the largest order of an element.**
+
+  *Idea.* Run the method: the largest order $m$ is $4$ or $2$. If it is $4$ the group is cyclic; if it is $2$ the group is abelian with every square $e$, and that fixes the table.
+
+  Let $|G| = 4$ and let $m$ be the largest order of an element. By Lagrange's theorem $m$ divides $4$, and $m > 1$ because $G$ has elements other than $e$; so $m \in \lbrace 2, 4 \rbrace$.
+
+  *If $m = 4$*, then $G \cong C_4$ by part 1 of [[grp.classification.largest-order-dichotomy]].
+
+  *If $m = 2$*, then by part 2 of the dichotomy $G$ is abelian and $g^2 = e$ for every $g$. Choose two distinct elements $x, y$ other than $e$. Then $xy$ is not $e$ (that would make $y = x^{-1} = x$), not $x$ (that would make $y = e$) and not $y$ (that would make $x = e$). So $G = \lbrace e, x, y, xy \rbrace$, and the whole table is fixed: every element squares to $e$, and the product of two distinct elements other than $e$ is the third one, because $x \cdot xy = y$, $y \cdot xy = x$ (as $G$ is abelian) and $x \cdot y = xy$. The group $V_4 = C_2 \times C_2$ has the same table, with $x = (1, 0)$, $y = (0, 1)$ and $xy = (1, 1)$. So the bijection $e \mapsto (0,0)$, $x \mapsto (1,0)$, $y \mapsto (0,1)$, $xy \mapsto (1,1)$ preserves products and $G \cong V_4$.
+
+  *Both exist and they differ.* $C_4$ has an element of order $4$ and $V_4$ has none, so they are not isomorphic (an isomorphism preserves the order of each element). Both are abelian. $\blacksquare$
+source:
+  path: lessons/groups/classification/02-orders-up-to-7.md
+  first: 191
+  last: 206
+cited_uses:
+- atom: grp.classification.largest-order-dichotomy
+  citation: '[[grp.cosets.lagrange]], [[grp.classification.largest-order-dichotomy]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.cosets.lagrange]], [[grp.classification.largest-order-dichotomy]].'
+legacy_target: grp.classification.order-4
+references:
+- grp.classification.largest-order-dichotomy
+- grp.cosets.lagrange
+annotations:
+  uses_note:
+  - '[[grp.cosets.lagrange]], [[grp.classification.largest-order-dichotomy]].'
+  packaging:
+  - Direct, by cases on the largest order.

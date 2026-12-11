@@ -1,0 +1,84 @@
+id: grp.free.free-product-normal-form.proof-van-der-waerden-action
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof A of statements 1 and 2 of the normal form theorem: let each factor act on the reduced sequences.**
+
+  *Idea.* Make every group $G_i$ act on the set of reduced sequences: an element multiplies into the first term if that term is from $G_i$, and is put in front otherwise. Then a sequence $w$ gives a permutation $\sigma_w$, the composite of the permutations of its letters. Steps do not change $\sigma_w$, and a reduced sequence $r$ can be read off from its permutation, as $\sigma_r([\,]) = r$. So the reduced sequence below $w$ is $\sigma_w([\,])$, whatever steps were taken.
+
+  Let $\mathcal{R}$ be the set of reduced sequences.
+
+  *Splitting off the head.* Fix $i \in I$. Let $\mathcal{R}_i \subseteq \mathcal{R}$ be the set of reduced sequences that do not begin with a letter of $G_i$ (the empty sequence is one). For $g \in G_i$ and $r \in \mathcal{R}_i$ put
+
+  $$\langle g; r \rangle = \begin{cases} r & \text{if } g = e, \\ [(i, g)]\, r & \text{if } g \ne e . \end{cases}$$
+
+  This is a reduced sequence: when $g \ne e$, the sequence $[(i,g)]\,r$ has no identity letter, and its only pair of neighbours not already in $r$ is $(i, g)$ followed by the first letter of $r$, which belongs to another factor. Moreover every reduced sequence $t$ is $\langle g; r \rangle$ for exactly one pair $(g, r) \in G_i \times \mathcal{R}_i$. If $t$ begins with a letter of $G_i$, say $t = [(i, g)]\, r$, then $g \ne e$ and $r \in \mathcal{R}_i$ because $t$ is reduced, so $t = \langle g; r \rangle$; and any pair $(g', r')$ with $\langle g'; r' \rangle = t$ has $g' \ne e$ (otherwise $t = r'$ would not begin with a letter of $G_i$), and then comparing first letters and the rest gives $g' = g$, $r' = r$. If $t$ does not begin with a letter of $G_i$, then $t = \langle e; t \rangle$, and $t \ne \langle g'; r' \rangle$ for $g' \ne e$, since the latter begins with a letter of $G_i$. So $(g, r) \mapsto \langle g; r \rangle$ is a bijection $G_i \times \mathcal{R}_i \to \mathcal{R}$.
+
+  *The action of $G_i$.* For $g \in G_i$ define $\sigma_i(g) \colon \mathcal{R} \to \mathcal{R}$ by
+
+  $$\sigma_i(g)\big(\langle h; r \rangle\big) = \langle gh; r \rangle \qquad (h \in G_i,\ r \in \mathcal{R}_i),$$
+
+  which is well defined because each reduced sequence is $\langle h; r \rangle$ for exactly one pair. In words: $\sigma_i(g)$ multiplies the first term by $g$ on the left if that term is from $G_i$, deleting it if the product is $e$, and otherwise puts $g$ in front. For $g, g' \in G_i$,
+
+  $$\sigma_i(g)\, \sigma_i(g') \langle h; r \rangle = \langle g(g'h); r \rangle = \langle (gg')h; r \rangle = \sigma_i(gg') \langle h; r \rangle, \qquad \sigma_i(e) \langle h; r \rangle = \langle h; r \rangle,$$
+
+  by the associative law and the identity law of $G_i$. So $\sigma_i(g) \circ \sigma_i(g^{-1}) = \sigma_i(e) = \mathrm{id} = \sigma_i(g^{-1}) \circ \sigma_i(g)$: each $\sigma_i(g)$ is a permutation of $\mathcal{R}$, and $\sigma_i$ is a homomorphism from $G_i$ to the group $\mathrm{Sym}(\mathcal{R})$ of all permutations of $\mathcal{R}$ ([[grp.foundations.symmetric-group-of-set]]); that is, an action of $G_i$ on $\mathcal{R}$ ([[grp.actions.action]]).
+
+  *Sequences.* For a letter $a = (i, g)$ put $\sigma_a = \sigma_i(g)$, and for a sequence $w = [a_1, \dots, a_n]$ put $\sigma_w = \sigma_{a_1} \circ \sigma_{a_2} \circ \cdots \circ \sigma_{a_n}$, with $\sigma_{[\,]} = \mathrm{id}$. Then $\sigma_{uv} = \sigma_u \circ \sigma_v$ for all sequences $u$, $v$. This definition needs no group structure on sequences: it is a composite of permutations.
+
+  *Steps do not change $\sigma_w$.* A step (D) deletes a letter $(i, e)$, and $\sigma_{(i, e)} = \sigma_i(e) = \mathrm{id}$. A step (M) replaces $(i, g), (i, h)$ by $(i, gh)$, and $\sigma_i(g) \circ \sigma_i(h) = \sigma_i(gh)$. So if $w = p\,\alpha\,q$ and the step replaces $\alpha$ by $\alpha'$, then $\sigma_w = \sigma_p \sigma_\alpha \sigma_q = \sigma_p \sigma_{\alpha'} \sigma_q = \sigma_{p \alpha' q}$. By induction on the number of steps, $w \to^\ast v$ implies $\sigma_w = \sigma_v$.
+
+  *Evaluating a reduced sequence at $[\,]$ recovers the sequence.* We show $\sigma_r([\,]) = r$ for $r \in \mathcal{R}$ by induction on the length of $r$. For $r = [\,]$ it holds. Let $r = [a_1]\, r''$ with $a_1 = (i, g)$. Then $r''$ is reduced, being a subword of $r$, and shorter, so $\sigma_{r''}([\,]) = r''$ and $\sigma_r([\,]) = \sigma_i(g)(r'')$. Since $r$ is reduced, $g \ne e$ and $r''$ does not begin with a letter of $G_i$; so $r'' = \langle e; r'' \rangle$ and $\sigma_i(g)(r'') = \langle g; r'' \rangle = [(i, g)]\, r'' = r$.
+
+  *Statement 1.* Every step shortens a sequence by one letter, so from $w$ at most $\ell(w)$ steps can be made in a row, and when no step applies the sequence is reduced: a reduced $r$ with $w \to^\ast r$ exists. If $w \to^\ast r_1$ and $w \to^\ast r_2$ with $r_1, r_2$ reduced, then $\sigma_{r_1} = \sigma_w = \sigma_{r_2}$, so
+
+  $$r_1 = \sigma_{r_1}([\,]) = \sigma_w([\,]) = \sigma_{r_2}([\,]) = r_2 .$$
+
+  So $\rho(w)$ is defined, $\rho(w) = \sigma_w([\,])$, and $\sigma_w = \sigma_{\rho(w)}$.
+
+  *Statement 2.* Let $\Sigma = \lbrace \sigma_w : w \text{ a sequence} \rbrace \subseteq \mathrm{Sym}(\mathcal{R})$. It contains $\mathrm{id} = \sigma_{[\,]}$, it is closed under composition because $\sigma_u \sigma_v = \sigma_{uv}$, and it is closed under inverses because $\sigma_{(i, g)}^{-1} = \sigma_{(i, g^{-1})}$, whence $\sigma_w^{-1} = \sigma_{w^{-1}}$ for the formal inverse $w^{-1}$. So $\Sigma$ is a subgroup of $\mathrm{Sym}(\mathcal{R})$. The map $\Phi \colon \mathcal{R} \to \Sigma$, $r \mapsto \sigma_r$, is injective, because $r = \sigma_r([\,])$, and onto, because $\sigma_w = \sigma_{\rho(w)}$. For reduced $u$ and $v$,
+
+  $$\Phi(u \cdot v) = \sigma_{\rho(uv)} = \sigma_{uv} = \sigma_u \circ \sigma_v = \Phi(u) \circ \Phi(v) .$$
+
+  So the bijection $\Phi$ carries the product $\cdot$ to the composition of the group $\Sigma$, and therefore $(\mathcal{R}, \cdot)$ is a group and $\Phi$ an isomorphism: for instance $\Phi((u \cdot v) \cdot w) = \Phi(u)\Phi(v)\Phi(w) = \Phi(u \cdot (v \cdot w))$ and $\Phi$ is injective, which gives the associative law; the identity is $\Phi^{-1}(\mathrm{id}) = [\,]$; and the inverse of $r$ is $\Phi^{-1}(\sigma_r^{-1}) = \Phi^{-1}(\sigma_{r^{-1}}) = r^{-1}$, the formal inverse, which is reduced.
+
+  For $g \in G_i$ we have $\Phi(\iota_i(g)) = \sigma_i(g)$: for $g \ne e$ because $\iota_i(g) = [(i, g)]$, and for $g = e$ because both sides are the identity. Since $\sigma_i$ and $\Phi^{-1}$ are homomorphisms, so is $\iota_i = \Phi^{-1} \circ \sigma_i$. It is injective, because the sequences $[(i, g)]$, $g \ne e$, are different from one another and from $[\,]$. For a reduced sequence $r = [(i_1, g_1), \dots, (i_k, g_k)]$,
+
+  $$\Phi\big(\iota_{i_1}(g_1) \cdots \iota_{i_k}(g_k)\big) = \sigma_{i_1}(g_1) \circ \cdots \circ \sigma_{i_k}(g_k) = \sigma_r = \Phi(r),$$
+
+  so $r$ is the product of its terms. Finally, if $u$ and $v$ are reduced and the last letter of $u$ and the first of $v$ belong to different factors (or one of them is empty), then $uv$ has no identity letter and no two neighbours of one factor, so it is reduced and $u \cdot v = \rho(uv) = uv$. $\blacksquare$
+source:
+  path: lessons/groups/free/11-free-products.md
+  first: 224
+  last: 273
+cited_uses:
+- atom: grp.actions.action
+  citation: '[[grp.foundations.symmetric-group-of-set]], [[grp.actions.action]], [[grp.free.words-over-an-alphabet]];
+    the group axioms of each $G_i$.'
+- atom: grp.foundations.symmetric-group-of-set
+  citation: '[[grp.foundations.symmetric-group-of-set]], [[grp.actions.action]], [[grp.free.words-over-an-alphabet]];
+    the group axioms of each $G_i$.'
+- atom: grp.free.words-over-an-alphabet
+  citation: '[[grp.foundations.symmetric-group-of-set]], [[grp.actions.action]], [[grp.free.words-over-an-alphabet]];
+    the group axioms of each $G_i$.'
+legacy_target: grp.free.free-product-normal-form
+references:
+- grp.actions.action
+- grp.foundations.symmetric-group-of-set
+- grp.free.words-over-an-alphabet
+- tech.act-on-normal-forms
+annotations:
+  uses_note:
+  - '[[grp.foundations.symmetric-group-of-set]], [[grp.actions.action]], [[grp.free.words-over-an-alphabet]];
+    the group axioms of each $G_i$.'
+  packaging:
+  - 'Direct: an invariant of steps (the permutation $\sigma_w$) that can be read off a reduced sequence;
+    the step $\sigma_r([\,]) = r$ is an induction on length. The group structure is carried over from
+    a group of permutations ([[tech.act-on-normal-forms]]).'
+relations:
+- relation: same-idea-as
+  target: grp.free.reduced-words.proof-van-der-waerden-action
+  reason: Both let the pieces of a word act on the set of normal forms and recover a normal form r as
+    the image of the empty one under the permutation that r spells; here a whole factor acts at once,
+    by multiplying into the first term.

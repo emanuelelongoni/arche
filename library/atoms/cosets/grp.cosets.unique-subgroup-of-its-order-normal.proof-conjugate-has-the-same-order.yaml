@@ -1,0 +1,32 @@
+id: grp.cosets.unique-subgroup-of-its-order-normal.proof-conjugate-has-the-same-order
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof that a subgroup without rivals is normal.**
+
+  *Idea.* Each conjugate $g H g^{-1}$ is a subgroup with every property of $H$ that is defined from the group operation, so if $H$ is the only subgroup with one of those properties, the conjugate must be $H$ itself.
+
+  Let $g \in G$. By [[grp.cosets.conjugate-subgroup]], $g H g^{-1}$ is a subgroup of $G$, the map $h \mapsto g h g^{-1}$ is a bijection from $H$ onto it that preserves products (so the two have the same order and are isomorphic), and $[G : g H g^{-1}] = [G:H]$. Under the hypothesis of part 1, $g H g^{-1}$ is a subgroup of the same order as $H$, so it is $H$. Under part 2, it is a subgroup of the same index, so it is $H$. Under part 3, it is a subgroup isomorphic to $H$, so it is $H$. In each case $g H g^{-1} = H$ for every $g \in G$, which is condition 1 of [[grp.cosets.normal-subgroup]]. $\blacksquare$
+
+
+  The argument shows more: $\varphi(H) = H$ for every automorphism $\varphi$ of $G$, not only for conjugations, since an automorphism also carries subgroups to subgroups of the same order, index and isomorphism type. Such subgroups are called characteristic; they are studied in [[grp.homs.characteristic-subgroup]].
+source:
+  path: lessons/groups/cosets/08-normal-subgroups.md
+  first: 316
+  last: 327
+cited_uses:
+- atom: grp.cosets.conjugate-subgroup
+  citation: '[[grp.cosets.conjugate-subgroup]], [[grp.cosets.normal-subgroup]].'
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.cosets.conjugate-subgroup]], [[grp.cosets.normal-subgroup]].'
+legacy_target: grp.cosets.unique-subgroup-of-its-order-normal
+references:
+- grp.cosets.conjugate-subgroup
+- grp.cosets.normal-subgroup
+- grp.homs.characteristic-subgroup
+annotations:
+  uses_note:
+  - '[[grp.cosets.conjugate-subgroup]], [[grp.cosets.normal-subgroup]].'
+  packaging:
+  - Direct.

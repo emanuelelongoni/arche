@@ -1,0 +1,297 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.pgroups.elementary-abelian",
+    "title": "Elementary abelian groups are vector spaces",
+    "cluster": "grp.pgroups",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.zoo.elementary-abelian",
+        "reason": "Every statement is about an elementary abelian p-group, an abelian group in which every element other than the identity has order p, and about the standard one, C_p^n, written additively as F_p^n."
+      },
+      {
+        "id": "grp.foundations.laws-of-exponents",
+        "reason": "The proof that an elementary abelian group is a vector space reads the vector space axioms off the laws for integer multiples, (k + l)x = kx + lx and (kl)x = k(lx)."
+      },
+      {
+        "id": "grp.foundations.subgroup",
+        "reason": "The proof that subgroups are subspaces checks the conditions of the subgroup test."
+      },
+      {
+        "id": "grp.foundations.exponent-two-abelian",
+        "reason": "The false statement on groups of exponent p and Exercise 4 use that a group in which every square is the identity is abelian."
+      },
+      {
+        "id": "grp.pgroups.order-p-squared",
+        "reason": "The false statement on groups of exponent p uses that groups of order 9 are abelian, to show that 27 is the least order of a witness."
+      },
+      {
+        "id": "grp.products.direct-product",
+        "reason": "C_p^n is the direct product of n copies of C_p; the false statements on automorphisms and subgroups of C_p x C_p, the theorem on Omega_1, and Exercises 6 and 12 work in direct products."
+      },
+      {
+        "id": "grp.products.internal-direct-product",
+        "reason": "Proof B of the classification and both proofs of the theorem on complements recognise a group as the internal direct product of two subgroups with trivial intersection and product the whole group."
+      },
+      {
+        "id": "grp.homs.homomorphism",
+        "reason": "The theorem that homomorphisms are linear maps, the p-th power map in the theorem on Omega_1, and the syndrome map of a Hamming code are homomorphisms; their kernels and images are subgroups."
+      },
+      {
+        "id": "grp.homs.automorphism-group",
+        "reason": "The theorem on automorphisms identifies Aut(C_p^n), under composition, with GL_n(F_p)."
+      },
+      {
+        "id": "grp.homs.first-isomorphism",
+        "reason": "The theorem on Omega_1 gets |A^p| = |A|/|Omega_1(A)| from A/Omega_1(A) = A^p; the theorem on Hamming codes gets the number of codewords from the image of the syndrome map; Proof C of the subgroup count and Exercise 7 count a kernel the same way."
+      },
+      {
+        "id": "grp.homs.characteristic-subgroup",
+        "reason": "The theorem on complements, the theorem on Omega_1, the example of C_4 x C_2, the false statement on characteristic lines and Exercises 9 and 14 use characteristic subgroups."
+      },
+      {
+        "id": "grp.cosets.lagrange",
+        "reason": "Proof A of the subgroup count uses it to see that every subgroup of C_p^n has order p^k with 0 <= k <= n."
+      },
+      {
+        "id": "grp.homs.correspondence",
+        "reason": "The example of the subgroups of C_2^3 and the solution of Exercise 8 count the subgroups containing a given subgroup L as the subgroups of the quotient by L."
+      },
+      {
+        "id": "grp.cosets.quotient-group",
+        "reason": "The theorem on Omega_1 forms the quotient A/A^p and computes p-th powers of cosets in it."
+      },
+      {
+        "id": "grp.actions.orbit-stabiliser",
+        "reason": "Proof B of the subgroup count divides the order of GL_n(F_p) by the order of the stabiliser of one subspace."
+      },
+      {
+        "id": "grp.actions.cauchy",
+        "reason": "The false statement on exponent p and the solutions of Exercises 13 and 14 use that a prime dividing the order of a finite group is the order of some element."
+      },
+      {
+        "id": "grp.linear.order-of-gl",
+        "reason": "The theorem on automorphisms gives the order of GL_n(F_p) and derives it again by counting ordered bases; Proof B of the subgroup count uses it."
+      },
+      {
+        "id": "grp.linear.regular-action-on-bases",
+        "reason": "Part 2 of the theorem on automorphisms is this theorem for the field F_p, proved again here."
+      },
+      {
+        "id": "grp.linear.counting-subspaces",
+        "reason": "The theorem on the number of subgroups of C_p^n is this count for the field with p elements; the lesson proves it again in three ways."
+      },
+      {
+        "id": "grp.linear.centre-of-gl",
+        "reason": "The solution of Exercise 2 finds the centre of GL_n(F_p) as the group of non-zero scalar matrices and compares it with this theorem."
+      },
+      {
+        "id": "grp.zoo.binary-words-hamming-weight",
+        "reason": "The definitions of a code use binary words under exclusive or, their weight, and the distance d(u, v) = wt(u + v), with its triangle inequality."
+      },
+      {
+        "id": "grp.zoo.heisenberg-p",
+        "reason": "The witness of the false statement on groups of exponent p is the Heisenberg group of order 27."
+      },
+      {
+        "id": "grp.zoo.q-and-q-mod-z",
+        "reason": "The false statement on infinite abelian p-groups uses the group of complex roots of unity of p-power order."
+      },
+      {
+        "id": "grp.pgroups.centre-nontrivial",
+        "reason": "The solution of Exercise 13 uses that a non-trivial finite p-group has non-trivial centre."
+      },
+      {
+        "id": "grp.pgroups.minimal-normal-order-p",
+        "reason": "Exercise 14 compares the minimal normal subgroup V_4 of A_4 with the minimal normal subgroups of a p-group, which have order p."
+      },
+      {
+        "id": "grp.abelian.primary-decomposition",
+        "reason": "The solution of Exercise 12 splits a finite abelian group into its primary components."
+      },
+      {
+        "id": "grp.permutations.conjugacy-is-cycle-type",
+        "reason": "The solution of Exercise 14 conjugates double transpositions in A_4 by relabelling the points of their cycles."
+      }
+    ],
+    "techniques": [
+      "tech.do-linear-algebra-over-fp",
+      "tech.count-two-ways",
+      "tech.count-by-successive-choices",
+      "tech.let-the-group-act",
+      "tech.stabilise-a-flag",
+      "tech.choose-an-extremal-object",
+      "tech.recognise-a-product-from-inside",
+      "tech.induct-on-the-order",
+      "tech.fibres-are-cosets",
+      "tech.compare-sizes-to-force-equality",
+      "tech.act-on-lines",
+      "tech.identify-by-a-faithful-action-and-order",
+      "tech.pin-down-a-map-by-generator-images",
+      "tech.dualise-the-statement",
+      "tech.pass-through-a-characteristic-subgroup",
+      "tech.argue-one-prime-at-a-time",
+      "tech.search-the-small-groups-first",
+      "tech.tabulate-and-guess"
+    ],
+    "connections": [
+      {
+        "from": "grp.pgroups.elementary-abelian-subgroup-count",
+        "rel": "specialises",
+        "to": "grp.linear.counting-subspaces",
+        "reason": "Subgroups of C_p^n are the subspaces of F_p^n, so the count is the count of k-dimensional subspaces over the field with q = p elements."
+      },
+      {
+        "from": "grp.pgroups.elementary-abelian-subgroup-count",
+        "rel": "specialises",
+        "to": "grp.pgroups.counting-subgroups",
+        "reason": "The congruence to 1 modulo p holds for the subgroups of order p^k of every finite p-group; for C_p^n it is part of this theorem, proved by Proof C."
+      },
+      {
+        "from": "grp.pgroups.elementary-abelian-automorphisms",
+        "rel": "equivalent-to",
+        "to": "grp.linear.aut-of-elementary-abelian",
+        "reason": "Both say that Aut(C_p^n) is GL_n(F_p); this lesson proves it from the theorem that homomorphisms of elementary abelian groups are linear maps."
+      },
+      {
+        "from": "grp.pgroups.elementary-abelian-automorphisms",
+        "rel": "equivalent-to",
+        "to": "grp.zoo.elementary-abelian-automorphisms",
+        "reason": "The zoo's data sheet states the same theorem and quotes the vector space structure from this lesson."
+      },
+      {
+        "from": "grp.pgroups.elementary-abelian-classification",
+        "rel": "same-idea-as",
+        "to": "grp.abelian.cyclic-of-maximal-order-is-direct-factor",
+        "reason": "Proof B of the classification splits off <x> by a subgroup H chosen largest among those meeting <x> only in e. In a general finite abelian p-group the same extremal choice works when x has largest order, but the contradiction step must be redone (y is taken outside <x>H with y^p in <x>H and corrected by a power of x, using that the order of x is largest); in an elementary abelian group every x other than e has largest order and y^p = e, so no correction is needed."
+      },
+      {
+        "from": "grp.pgroups.elementary-abelian-complements",
+        "rel": "contrasts-with",
+        "to": "grp.abelian.false-every-cyclic-subgroup-is-a-factor",
+        "reason": "In an elementary abelian group every subgroup is a direct factor; in C_4 x C_2 the subgroup generated by (2, 0) is not, as the example of this lesson shows."
+      },
+      {
+        "from": "grp.pgroups.omega-and-p-th-powers",
+        "rel": "illuminates",
+        "to": "grp.pgroups.frattini-of-p-group",
+        "reason": "For a finite abelian p-group A the subgroup generated by p-th powers and commutators is A^p, and A/A^p is the elementary abelian quotient that the Burnside basis theorem reads as a vector space."
+      },
+      {
+        "from": "grp.pgroups.elementary-abelian",
+        "rel": "illuminates",
+        "to": "grp.pgroups.burnside-basis",
+        "reason": "The Frattini quotient of a p-group is elementary abelian, so it is a vector space over F_p; the basis theorem is linear algebra in that space."
+      },
+      {
+        "from": "grp.pgroups.hamming-code",
+        "rel": "uses",
+        "to": "grp.homs.first-isomorphism",
+        "reason": "The Hamming code is the kernel of the syndrome map, which is onto F_2^r, so it has 2^n / 2^r elements."
+      },
+      {
+        "from": "grp.pgroups.false-exponent-p-abelian",
+        "rel": "same-idea-as",
+        "to": "grp.zoo.false-exponent-p-implies-abelian",
+        "reason": "The zoo states the same false statement with the same witness for every odd p; this lesson adds that 27 is the least order of a witness."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/elementary_abelian.py"
+      ],
+      "attack": {
+        "date": "2026-12-05",
+        "objections": 15,
+        "open": 0,
+        "note": "two rounds: round 1 read the whole lesson; round 2 the 14 units round 1 changed or questioned, the front matter, Techniques and the Check record"
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 107,
+      "last": 115,
+      "text": "# Elementary abelian groups are vector spaces\n\nThroughout, $p$ is a prime and $\\mathbb{F}_p$ is the field of residues modulo $p$. An *elementary abelian $p$-group* is an abelian group in which every element other than the identity has order $p$; equivalently, an abelian group in which $x^p = e$ for every $x$ ([[grp.zoo.elementary-abelian]]). The standard one of order $p^n$ is $C_p^n = C_p \\times \\cdots \\times C_p$ with $n$ factors. Since $C_p$ is the additive group of $\\mathbb{F}_p$, the group $C_p^n$ is the additive group of the vector space $\\mathbb{F}_p^n$ of $n$-tuples, added coordinate by coordinate.\n\nWhen an elementary abelian group is treated as a vector space it is written additively: identity $0$, operation $+$, and $kx = x + \\cdots + x$ ($k$ terms) for an integer $k \\ge 1$, $0x = 0$, $kx = -((-k)x)$ for $k < 0$. The condition $x^p = e$ reads $px = 0$. The standard basis vectors of $\\mathbb{F}_p^n$ are $e_1, \\dots, e_n$, where $e_j$ has a $1$ in place $j$ and $0$ elsewhere. A *line* is a subspace of dimension $1$, the set of multiples of one non-zero vector, and a *plane* is a subspace of dimension $2$.\n\n## Two cases first"
+    },
+    {
+      "first": 140,
+      "last": 141,
+      "text": "## Statements"
+    },
+    {
+      "first": 219,
+      "last": 220,
+      "text": "## Proofs"
+    },
+    {
+      "first": 448,
+      "last": 449,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 569,
+      "last": 570,
+      "text": "## Exercises"
+    },
+    {
+      "first": 998,
+      "last": 1099,
+      "text": "## Techniques in this lesson\n\n**[[tech.do-linear-algebra-over-fp]]: read an elementary abelian group as a vector space.** The theme of the lesson: the proofs of the classification (Proof A), of the theorem on automorphisms, of the subgroup count and of the theorem on complements (Proof A), and Exercises 5, 7, 8 and 9. Where else: [[grp.pgroups.burnside-basis]], [[grp.pgroups.maximal-subgroup-count]], [[x.grp.pgroups.normalisers-grow.03]].\n\n**[[tech.count-two-ways]].** Proof A of the subgroup count (subspaces with an ordered basis), Proof C (vectors outside the hyperplane, with the subspace they generate), Exercise 11 (the corrected count) and Exercise 16 (triples through their pairs). Where else: [[grp.actions.orbit-stabiliser]], [[grp.linear.counting-subspaces]].\n\n**[[tech.count-by-successive-choices]].** The order of $GL_n(\\mathbb{F}_p)$ by choosing the columns one at a time, in the proof of the theorem on automorphisms and in Exercises 2 and 10. Where else: [[grp.linear.order-of-gl]], [[grp.zoo.elementary-abelian-subgroup-count]].\n\n**[[tech.let-the-group-act]].** Proof B of the subgroup count ($GL_n$ on subspaces) and Exercise 13 ($\\operatorname{Aut}(G)$ on $G$). Where else: [[grp.actions.orbit-stabiliser]], [[grp.pgroups.centre-nontrivial.proof-fixed-points-of-conjugation]].\n\n**[[tech.stabilise-a-flag]].** Proof B of the subgroup count: the stabiliser of $\\langle e_1, \\dots, e_k \\rangle$ is a group of block triangular matrices. Where else: [[grp.linear.borel-subgroup]], [[grp.pgroups.p-subgroups-of-gl-are-unitriangular]].\n\n**[[tech.choose-an-extremal-object]].** Proof B of the classification and Proof B of the theorem on complements: a subgroup of largest order among those meeting $\\langle x \\rangle$, or $W$, only in the identity. Where else: [[grp.pgroups.maximal-subgroups]], [[grp.abelian.cyclic-of-maximal-order-is-direct-factor]].\n\n**[[tech.recognise-a-product-from-inside]].** Proof B of the classification, both proofs of the theorem on complements, and Exercise 12 end by recognising an internal direct product. Proof A of the classification does not: it builds the isomorphism with $C_p^n$ from coordinates. Where else: [[grp.products.internal-direct-product]], [[grp.zoo.v4-characterisation.proof-internal-direct-product]].\n\n**[[tech.induct-on-the-order]].** Proof B of the classification: split off $\\langle x \\rangle$ and apply induction to the complement $H$. Where else: [[grp.pgroups.subgroups-of-every-order]], [[grp.actions.cauchy]].\n\n**[[tech.fibres-are-cosets]].** The remark after the proof on Hamming codes and the second view in Exercise 17: the fibres of the syndrome map are the cosets of the code. Where else: [[grp.homs.first-isomorphism]], [[grp.actions.orbit-stabiliser]].\n\n**[[tech.compare-sizes-to-force-equality]].** Exercise 17: disjoint balls whose sizes add up to $2^n$ must cover. Also the proofs that $g(W_0) = W_0$ and that $W = (W^\\perp)^\\perp$ (Exercise 7). Where else: [[grp.cosets.lagrange]], [[grp.pgroups.normalisers-grow]].\n\n**[[tech.act-on-lines]].** The pair (the automorphisms of $C_3 \\times C_3$ on its four lines, with kernel the scalars) and Exercise 2(c). Where else: [[grp.linear.kernel-on-lines]], [[grp.linear.exceptional-isomorphisms]].\n\n**[[tech.identify-by-a-faithful-action-and-order]].** Exercise 2(c) and the example $\\operatorname{Aut}(V_4) \\cong S_3$; the pair, where $GL_2(\\mathbb{F}_3)/\\lbrace \\pm I \\rbrace$ fills $S_4$. Where else: [[grp.linear.exceptional-isomorphisms]], [[grp.actions.n-factorial]].\n\n**[[tech.pin-down-a-map-by-generator-images]].** The pair and Exercise 10: a homomorphism out of $C_p^m$ is fixed by the images of $e_1, \\dots, e_m$, which may be anything. Where else: [[grp.zoo.v4-automorphisms]], [[grp.homs.aut-of-cyclic]].\n\n**[[tech.dualise-the-statement]].** Exercise 7: subgroups of order $p^k$ against subgroups of index $p^k$. Where else: [[grp.linear.points-and-hyperplanes]], [[grp.pgroups.quotients-of-every-order]].\n\n**[[tech.pass-through-a-characteristic-subgroup]].** Exercise 14(a): $M[p]$ is characteristic in the normal subgroup $M$. Where else: [[grp.solvable.minimal-normal-elementary-abelian]], [[grp.pgroups.normal-of-order-p-squared]].\n\n**[[tech.argue-one-prime-at-a-time]].** Exercise 12. Where else: [[grp.abelian.primary-decomposition]], [[grp.nilpotent.finite-characterisation]].\n\n**[[tech.search-the-small-groups-first]].** Exercises 6 and 9, and the witnesses of the false statements ($V_4$, $C_4 \\times C_2$). Where else: [[grp.zoo.counterexamples]], [[grp.pgroups.false-characteristic-subgroup-of-every-order]].\n\n**[[tech.tabulate-and-guess]].** Exercise 19. Where else: [[grp.pgroups.counting-subgroups]], [[x.grp.pgroups.normalisers-grow.16]].\n\nExercises 1, 3, 4, 15 and 18 use none of these techniques; each says so in its solution, with what it uses in their place.\n\n## Connections\n\n- **What the results use.** The vector space structure ([[grp.pgroups.elementary-abelian]]) uses only the laws of multiples in an abelian group; everything else in the lesson is linear algebra over $\\mathbb{F}_p$, with the orbit–stabiliser theorem for Proof B of the count and the first isomorphism theorem for $\\Omega_1$ and for the Hamming codes. Proof B of the classification and Proof B of the theorem on complements avoid linear algebra and use an extremal subgroup instead.\n- **What uses them.** The Frattini quotient $G/\\Phi(G)$ of a $p$-group is elementary abelian, and the Burnside basis theorem is linear algebra in it ([[grp.pgroups.frattini-of-p-group]], [[grp.pgroups.burnside-basis]], [[grp.pgroups.maximal-subgroup-count]]); the automorphisms of a $p$-group act on it through $GL_d(\\mathbb{F}_p)$ ([[grp.pgroups.aut-acts-on-frattini-quotient]]). Minimal normal subgroups of solvable groups are elementary abelian ([[grp.solvable.minimal-normal-elementary-abelian]], Exercise 14). The theorem on $\\Omega_1$ and $p$-th powers is the first step in the structure of finite abelian $p$-groups ([[grp.abelian.finite-structure]]).\n- **What they generalise and specialise.** The count of subgroups is the count of subspaces over the field with $q = p$ elements ([[grp.linear.counting-subspaces]]), and its congruence is the elementary abelian case of [[grp.pgroups.counting-subgroups]]. The theorem on automorphisms is [[grp.linear.aut-of-elementary-abelian]], also stated in [[grp.zoo.elementary-abelian-automorphisms]].\n- **What they contrast with.** In abelian $p$-groups that are not elementary abelian, subgroups need not have complements and characteristic subgroups of order $p$ can exist ([[grp.pgroups.eg-c4-times-c2-not-elementary]], [[grp.abelian.false-every-cyclic-subgroup-is-a-factor]]); but they need not exist either (Exercise 9). Groups of exponent $p$ need not be abelian for odd $p$ ([[grp.pgroups.false-exponent-p-abelian]]).\n- **Outside group theory.** A binary linear code is a subgroup of $C_2^n$; the Hamming code $H_r$ is the kernel of the syndrome homomorphism, and its decoding rule reads the coset of the received word ([[grp.pgroups.hamming-code]]). The codewords of weight $3$ of $H_3$ are the lines of the Fano plane, the same configuration as the subgroup lattice of $C_2^3$. No other connection outside group theory was looked for.\n\n## Check record\n\n**Attack, round 1 (2026-12-05).** A second agent, given only the text, read the whole lesson, re-derived every proof and solution by hand, and examined all 52 units, which are now marked `attacked`. Its own script confirmed every concrete count it tried (the subgroup counts and their congruences, the recursion of Proof C, the orders and centres of $GL_n(\\mathbb{F}_p)$, the claims on $C_4 \\times C_2$, $\\Omega_1$ and $p$-th powers, the Heisenberg groups, the Hamming codes, and the answers of Exercises 8 to 12, 14(b), 15 and 19), and it found no false step in a main argument. It raised eleven objections, about side remarks, explanations, the record and the front matter; none is open and no unit is disputed.\n\n1. `grp.pgroups.hamming-code.proof-syndrome-homomorphism` (error): the remark after the proof called $v + \\varepsilon_i$ \"the codeword in its coset nearest to it\", but $v + \\varepsilon_i$ lies in $H_r$, not in the coset of $v$. Fixed: the remark now says that $\\varepsilon_i$ is the word of least weight in the coset of $v$, and that $v + \\varepsilon_i$ is the codeword nearest to $v$, with the reason (two codewords within distance $1$ of $v$ would be within distance $2$ of each other).\n2. Techniques section, [[tech.recognise-a-product-from-inside]] (error, minor): it said both proofs of the classification end by recognising an internal direct product; Proof A builds the isomorphism from coordinates. Fixed: the entry names Proof B of the classification, both proofs of the theorem on complements and Exercise 12, and says that Proof A does not use the move.\n3. `grp.pgroups.elementary-abelian-classification.proof-split-off-a-cyclic-factor` (\"Comparing the two proofs\") and the front-matter connection to [[grp.abelian.cyclic-of-maximal-order-is-direct-factor]] (unclear): \"the argument still works if $x$ is chosen of largest order\" hid that the contradiction step must be redone, and \"it breaks exactly at the step '$b$ is invertible'\" missed that $y^p = e$ also makes $H'$ a subgroup. Fixed: the paragraph names both uses of $y^p = e$, says that the extremal choice carries over when $x$ has largest order, and sketches the corrected step (take $y$ outside $\\langle x \\rangle H$ with $y^p \\in \\langle x \\rangle H$, write $y^p = x^{pa} h$ using the maximality of the order of $x$, and replace $y$ by $y x^{-a}$); the example of $C_4 \\times C_2$ is now cited for $x$ not of largest order. The connection's reason says the same.\n4. `grp.pgroups.elementary-abelian-complements.proof-largest-subgroup-avoiding-w` (closing remark) and `grp.pgroups.eg-c4-times-c2-not-elementary` (unclear): \"Proof B uses $py = 0$ only to make $b$ invertible\" was false, since $py = 0$ also made $U' = \\lbrace u + by : 0 \\le b < p \\rbrace$ closed under addition; in $C_4 \\times C_2$ that set is not a subgroup. Fixed: Proof B now takes $U' = U + \\langle y \\rangle$, a subgroup in any abelian group, and uses $py = 0$ to write its elements as $u + by$ with $0 \\le b < p$; the closing remark names both uses; the example shows that the set $\\lbrace u + by : 0 \\le b < 2 \\rbrace$ is not a subgroup and that $U + \\langle y \\rangle = A$ reaches $W$ only through $2y$. The script asserts both.\n5. `x.grp.pgroups.elementary-abelian.04` (unclear, rule-marked): part (b) asked which line no longer holds, but with $3$ in place of $2$ lines U, S and P all fail. Fixed: (b) asks for the first line in the order that no longer holds (U); the solution says that Q still holds and that S and P fail after U.\n6. `x.grp.pgroups.elementary-abelian.07`, `.12`, `.17` and `grp.pgroups.hamming-code` (record): these general statements carry `script`, while the record said instances do not earn the mark. Answered: by section 8 of the format, `script` asks that every concrete claim of the unit be asserted, and the general proofs are not concrete claims. Each of these units has a few concrete claims, all asserted, and the paragraph below now names them unit by unit, separately from the instances of the general statements.\n7. `x.grp.pgroups.elementary-abelian.09` (nit): the answer \"$C_4 \\times C_4$\" to (b) read as unique. Fixed: the answer says \"for example\", accepts any group with the stated properties, and the solution proves that every $C_{p^a}^m$ with $a \\ge 2$ and $m \\ge 2$ works; the script checks five such groups.\n8. `x.grp.pgroups.elementary-abelian.06` (nit): in (f) the order does not determine $p$ for order $1$. Fixed: the solution adds that for order $1$ both groups are trivial.\n9. `grp.pgroups.elementary-abelian-automorphisms.proof-columns-form-a-basis` (nit): part 1 did not treat a relation with $a_{i+1} = 0$. Fixed: that case now reduces to the independence of $u_1, \\dots, u_i$.\n10. Front matter `assumes` (nit): the entry [[grp.pgroups.order-p-squared-classification]] was used nowhere, and the reason given for [[grp.cosets.lagrange]] named the proofs of the classification, which get $|E| = p|H|$ from the direct product. Fixed: the first entry is removed; the second now names Proof A of the subgroup count, which is where Lagrange's theorem is used, and Lagrange's theorem is no longer listed among the uses of Proof B of the classification.\n11. [[grp.pgroups.omega-and-p-th-powers]], in the paragraph that closes the unit and introduces the binary words, just before the definition [[grp.pgroups.linear-code]] (nit): $F_2^n$ lacked the blackboard bold. Fixed.\n\n**Attack, round 2 (2026-12-05).** A second agent, given only the text, examined the fourteen units that round 1 changed or questioned ([[grp.pgroups.hamming-code.proof-syndrome-homomorphism]], [[grp.pgroups.elementary-abelian-classification.proof-split-off-a-cyclic-factor]], [[grp.pgroups.elementary-abelian-automorphisms.proof-columns-form-a-basis]], [[grp.pgroups.elementary-abelian-complements.proof-largest-subgroup-avoiding-w]], [[grp.pgroups.omega-and-p-th-powers]] and its proof [[grp.pgroups.omega-and-p-th-powers.proof-kernel-and-image-of-the-p-th-power-map]], [[grp.pgroups.eg-c4-times-c2-not-elementary]], [[grp.pgroups.hamming-code]], `x.grp.pgroups.elementary-abelian.04`, `.06`, `.07`, `.09`, `.12` and `.17`), the front matter, the Techniques section and this record. It found no error or gap in any proof, solution or witness, and the round-1 fixes hold. Its own script confirmed Proof B of the classification (the extremal subgroup is a complement in $C_2^2$, $C_3^2$, $C_2^3$, $C_5^2$, $C_3^3$); the sketch for $x$ of largest order in $C_4 \\times C_2$, $C_8 \\times C_2$, $C_4 \\times C_4$, $C_9 \\times C_3$, $C_8 \\times C_4$, $C_4 \\times C_2 \\times C_2$, $C_8 \\times C_2 \\times C_2$, and its failure for $x = (2, 0)$ in $C_4 \\times C_2$; $|GL_n(\\mathbb{F}_p)|$ and $|\\operatorname{Aut}(C_p^n)|$ in six cases; Proof B of the theorem on complements in $C_2^2$, $C_3^2$, $C_2^3$, $C_3^3$, $C_2^4$; parts 1 to 5 of the theorem on $\\Omega_1$ on eight groups and the remark on $D_4$; every claim of the example of $C_4 \\times C_2$; the remark after the proof on Hamming codes (the cosets for $r = 2, 3, 4$, and the rank $5$ of $M_5$); Exercises 4, 6, 7, 9 (on instances of the family in (b)), 12 and 17; the reasons and connections of the front matter; the Techniques entry [[tech.recognise-a-product-from-inside]]; and items 1 to 11 above. It raised four objections, one unclear point and three nits; all are fixed, none is open and no unit is disputed. The only unit whose text changed in this round is `x.grp.pgroups.elementary-abelian.06` (its Techniques line); the record (item 11 and the Script paragraph) and the script changed too, the script now also asserting claims of [[grp.pgroups.pair-planes-over-f2-and-f3]], [[grp.pgroups.false-exponent-p-abelian]] and `x.grp.pgroups.elementary-abelian.14` that it had covered only in part (objection 12).\n\n12. The Script paragraph (unclear): it said that \"four units marked `script` state general results\" and that the mark rests on their concrete claims only, but many other `script` units make claims about every $p$ or $n$: Exercise 2(a) and (d), the whole answer of Exercise 8, the formulas of Exercise 10, $p^2 + p + 1$ in Exercise 11, Exercise 19, the counts in the false statements on automorphisms of $C_p \\times C_p$ ($(p-1)^2$ of $(p^2-1)(p^2-p)$), on subgroups of $C_p \\times C_p$ ($p + 3$) and on characteristic lines ($n \\ge 2$), and the $p + 1$ lines of the pair. The record also contradicted itself on Exercise 8: the bullet list counted its answer as asserted, while the last paragraph listed $p^{k(n-k)}$ among the instances, which \"do not earn `script`\". Fixed: the Script paragraph now states once, as lesson 03 of this cluster does, that a claim about a family indexed by a prime $p$ or by integers counts as a concrete claim for the members the bullets list, which the script asserts, and rests on the unit's proof or solution for the other members; that is what `script` means on such units. The bullets now go unit by unit and name the members asserted; \"four units\" is gone, and the paragraph on instances now covers only units not marked `script` and the general parts of Exercises 6, 12 and 14. While naming the members, three claims turned out to be asserted only in part, and the script now asserts them: the Heisenberg group over $\\mathbb{F}_p$ has exponent $p$ and is not abelian for $p = 5, 7$ as well as $3$ (the false statement on exponent $p$ says the witness works for every odd $p$); the pair's $p + 1$ lines and $(p^2-1)(p^2-p)$ automorphisms for $p = 5$ as well as $2, 3$; and in Exercise 14(b) that every element of order $3$ of $A_4$, not only $(1\\,2\\,3)$, permutes the three non-identity elements of $V$ cyclically.\n13. The Script paragraph, last paragraph (nit): \"the theorem on Hamming codes and Exercise 17, through the checks for $r = 2, 3, 4, 5$\" was wrong for Exercise 17, whose balls are checked to partition $\\mathbb{F}_2^n$ only for $r = 2, 3, 4$; and the last bullet ended with a semicolon. Fixed: the bullet for Exercise 17 says $r = 2, 3, 4$, the theorem and the exercise are no longer described as instances, and the list ends with a full stop.\n14. `x.grp.pgroups.elementary-abelian.06`, the Techniques line (nit): \"$C_4$ and $C_4 \\times C_2$ are the first abelian $2$-groups that are not elementary abelian\" overstated, since $C_8$ has the same order as $C_4 \\times C_2$. Fixed: \"$C_4$ is the smallest abelian $2$-group that is not elementary abelian, and $C_4 \\times C_2$ is the smallest non-cyclic one.\" Checked: the abelian groups of order $4$ are $C_4$ and $V_4$, and those of order $8$ that are not cyclic are $C_4 \\times C_2$ and $C_2^3$.\n15. [[grp.pgroups.omega-and-p-th-powers]] and item 11 (nit): round 1 changed $F_2^n$ to $\\mathbb{F}_2^n$ in the paragraph on binary words, which lies inside this unit (after its statement, before the definition [[grp.pgroups.linear-code]]), but item 11 did not name the unit. Fixed: item 11 now names it. No $F_2^n$ without blackboard bold is left in the lesson.\n\n**Script.** `checks/elementary_abelian.py` builds $C_p^n$ and other finite abelian groups as tuples of residues, finds all subgroups by adjoining one element at a time, finds homomorphisms and automorphisms by trying every image of the standard generators, builds $GL_n(\\mathbb{F}_p)$ by listing all matrices of full rank for $p^{n^2} \\le 625$, and builds the Heisenberg groups over $\\mathbb{F}_3$, $\\mathbb{F}_5$ and $\\mathbb{F}_7$, $D_4$, $Q_8$ and $A_4$ explicitly. A claim about a family indexed by a prime $p$ or by integers ($C_p^n$, $GL_n(\\mathbb{F}_p)$, $C_p \\times C_p$, $C_{p^2} \\times C_p$, $C_{p^a}^m$, the Heisenberg group over $\\mathbb{F}_p$, the Hamming codes $H_r$, the numbers $S(p, n)$) counts as a concrete claim for the members of the family that the bullets below list, and the script asserts it for those; for the other members it rests on the unit's proof or solution. A statement about all groups of a kind (every abelian group, every finite group) is a general statement, not a concrete claim. The mark `script` on the pair, on [[grp.pgroups.hamming-code]], on the false statements on exponent $p$, automorphisms, subgroups of products and characteristic lines, and on Exercises 2, 7, 8, 9, 10, 11, 17 and 19 means this. It asserts:\n\n- for the pair [[grp.pgroups.pair-planes-over-f2-and-f3]]: the lines and automorphisms of $C_2^2$ and $C_3^2$ ($3$ and $6$; $4$ and $48$), that each line is the set of multiples of a non-zero vector in it and each non-zero vector lies on exactly one line, that the automorphisms are the invertible matrices, that they induce all $6$ and all $24$ permutations of the lines, the example matrix over $\\mathbb{F}_2$, and that only $I$ and $2I$ fix every line of $\\mathbb{F}_3^2$; the counts $p + 1$ and $(p^2-1)(p^2-p)$ of \"What the two cases share\" for $p = 2, 3, 5$;\n- for [[grp.pgroups.hamming-code]]: for $r = 2, 3, 4, 5$, that the columns of $M_r$ are the non-zero vectors of $\\mathbb{F}_2^r$, each once, so that no word of weight $1$ or $2$ is a codeword, while $\\varepsilon_1 + \\varepsilon_2 + \\varepsilon_3$ is; that $M_r$ has rank $r$, so that $s$ is onto; that the syndrome of $\\varepsilon_i$ is $i$ in binary; and the parameters stated after the theorem; for $r = 2, 3, 4$, by listing the code, the number of codewords ($2$, $16$, $2048$) and the minimum weight $3$ (for $r = 5$ the number $2^{26}$ follows from the asserted rank); that $H_2 = \\lbrace 000, 111 \\rbrace$; and for $r = 3$ that $s$ is a homomorphism (for every word and three fixed words). Other values of $r$ rest on the proof;\n- for the examples: the subgroup counts of $V_4$, $C_3^2$, $C_2^3$ and the incidences of the Fano plane; $GL_2(\\mathbb{F}_2) \\cong S_3$, $|GL_3(\\mathbb{F}_2)| = 168$ and that it preserves the seven lines; every claim about $C_4 \\times C_2$ (its elements of each order, its three subgroups of order $4$, the missing complement, its $8$ automorphisms and $4$ characteristic subgroups, the swap, the steps where Proof B breaks, including that $\\lbrace u + by : u \\in U,\\ 0 \\le b < 2 \\rbrace$ is not a subgroup); $\\Omega_1$ and $p$-th powers of $C_4 \\times C_2$, $C_9 \\times C_3$, $C_8$; for $H_3$, the matrix $M_3$, the $16$ codewords, that the syndrome map is onto $\\mathbb{F}_2^3$ and that the syndrome is the binary sum of the positions, the encoding rule and the worked decoding of $0110111$;\n- for the false statements with a finite witness:\n  - [[grp.pgroups.false-exponent-p-abelian]]: the Heisenberg group over $\\mathbb{F}_3$ (associative, exponent $3$, the two products), and its analogue modulo $2$ with $(1,1,0)^2 \\ne e$; for \"the same witness for every odd $p$\", exponent $p$ and the two products not equal for $p = 5, 7$ (and associativity for $p = 5$). That no witness has order below $27$ rests on the unit's argument (Cauchy's theorem and the theorem on groups of order $p^2$), not on the script;\n  - [[grp.pgroups.false-automorphisms-preserve-factors]]: the automorphism of $V_4$, and the counts $(p-1)^2$ of $(p^2-1)(p^2-p)$ for $p = 2, 3, 5$;\n  - [[grp.pgroups.false-subgroups-of-product-are-products]]: the diagonal of $V_4$, and $p + 3$ subgroups, $4$ products and $p - 1$ other lines for $p = 2, 3, 5$;\n  - [[grp.pgroups.false-characteristic-line]]: that the automorphisms permute the subgroups of order $p$ transitively for $(p, n) = (2, 2), (3, 2), (2, 3)$; the other $(p, n)$ with $n \\ge 2$ rest on part 2 of the theorem on complements;\n  - [[grp.pgroups.false-hamming-corrects-two-errors]]: the witness, and that on $H_3$ every pair of errors on every codeword is detected and decoded to the codeword $c + \\varepsilon_i + \\varepsilon_j + \\varepsilon_k$ at distance $3$;\n- for the exercises, part by part:\n  - Exercise 1: every count, and the totals $67$ and $28$.\n  - Exercise 2: (a) the formula and the values $6$, $48$, $480$ for $p = 2, 3, 5$; (b) $168$; (c) that $GL_2(\\mathbb{F}_2)$ induces all six permutations of the non-zero vectors (asserted with [[grp.pgroups.eg-gl-over-f2]]); (d) that the group is not abelian and its centre is the $p - 1$ scalar matrices for $(p, n) = (2, 2), (3, 2), (5, 2), (2, 3)$, and the products $X_{12} X_{21} \\ne X_{21} X_{12}$ for $p = 2, 3, 5$. Other $p$ and $n$ rest on the solution's proof.\n  - Exercise 3: every subgroup and order.\n  - Exercise 6: the witnesses for (a), (b) and (d) ($C_4$ has an element of order $4$; $\\lbrace (0,0), (2,0) \\rbrace$ has no complement in $C_4 \\times C_2$; $N = \\lbrace 0, 2 \\rbrace$ in $C_4$). Parts (c), (e) and (f) are general proofs and are not tested.\n  - Exercise 7: that the line $\\lbrace (0,0), (1,1) \\rbrace$ of $\\mathbb{F}_2^2$ is its own $W^\\perp$; that $W \\mapsto W^\\perp$ is a bijection of order $2$ on subgroups, reversing inclusion, with $|W| \\, |W^\\perp| = p^n$, for $(p, n) = (2, 3), (2, 4), (3, 2), (3, 3)$; the symmetry of the counts wherever the subgroups are enumerated (below), and the identity behind (a) for $p \\le 5$, $n \\le 6$. Other $(p, n)$ rest on the solution's proof.\n  - Exercise 8: $p$ complements of a line in $C_p^2$ for $p = 2, 3, 5$; $p^2$ complements of a line and of a plane in $C_p^3$ for $p = 2, 3$; $p^{k(n-k)}$ complements of every subgroup of order $p^k$ for $(p, n) = (2, 2), (2, 3), (3, 2), (2, 4), (3, 3)$. Other $(p, n)$ rest on the solution's proof.\n  - Exercise 9: (a) for $p = 2$ ($C_4 \\times C_2$) and $p = 3$ ($C_9 \\times C_3$, all $108$ automorphisms fixing $3A$); (b) $C_4 \\times C_4$ by brute force, and for $C_{p^a}^m$ with $(p, a, m) = (2,2,2), (3,2,2), (2,3,2), (5,2,2), (2,2,3)$ that $\\Omega_1(A) = p^{a-1} A$ has order $p^m$, that $A$ is not elementary abelian, and that the invertible matrices over $\\mathbb{F}_p$, read modulo $p^a$, are automorphisms permuting the subgroups of order $p$ transitively. Other members of the family rest on the solution's proof.\n  - Exercise 10: the numbers of homomorphisms, of onto and of one-to-one homomorphisms for $(p, m, n) = (2,3,2), (2,2,2), (2,2,3), (3,2,1), (3,1,2), (2,1,1), (3,2,2)$, which include the evaluations $64$ and $42$. Other $(p, m, n)$ rest on the solution's proof.\n  - Exercise 11: $21$ and $7$, the $6$ ordered pairs of a plane of $\\mathbb{F}_2^3$, $312 \\equiv 0 \\pmod 3$, and $(p^3-1)(p^3-p)/((p^2-1)(p^2-p)) = p^2 + p + 1$, the number of planes, for $p = 2, 3, 5$. Other $p$ rest on the solution.\n  - Exercise 12: that $\\lbrace 0, 2 \\rbrace$ is the only subgroup of order $2$ of $C_4$ and has no complement. The equivalence is a general statement about every finite abelian group, tested on $44$ abelian groups.\n  - Exercise 14: part (b): that $V$ is normal in $A_4$; that each of its elements other than $e$ is moved by some conjugation; that the normal subgroups of $A_4$ of order at most $6$ are $\\lbrace e \\rbrace$ and $V$; the three conjugates by $(1\\,2\\,3)$; and that every element of order $3$ permutes the three non-identity elements of $V$ cyclically. Part (a) is a general proof and is not tested.\n  - Exercise 15: every syndrome, codeword and message, and the size of $H_4$.\n  - Exercise 16: the list, the weights, the complements of the triples, the seven triples and that each pair of positions lies in exactly one.\n  - Exercise 17: for $r = 2, 3, 4$, that the balls of radius $1$ have $2^r$ words and partition $\\mathbb{F}_2^n$, and the products $2 \\cdot 4 = 2^3$, $16 \\cdot 8 = 2^7$, $2048 \\cdot 16 = 2^{15}$; the identity $2^{n-r}(n+1) = 2^n$ for $r \\le 7$; the fact behind the second view, that $\\varepsilon_i$ has syndrome $i$, for $r = 2, 3, 4, 5$. Other $r$ rest on the solution's proof.\n  - Exercise 18: all five parts on $H_3$.\n  - Exercise 19: the table; the conjecture for $p = 2, 3, 5, 7$ and $n \\le 8$; $N(n, k) \\equiv \\binom{n}{k} \\pmod 2$ for $p = 3, 5, 7$ and $n \\le 8$; and in \"What else a reader might find\", $S(p, 1) = 2$, $S(p, 2) = p + 3$ for $p = 2, 3, 5, 7$ and the recursion for $p \\le 7$, $n \\le 7$. Other $p$ and $n$ rest on the solution's proofs; the recursion is only conjectured there.\n\nIt also tests instances of general statements: of units not marked `script`, and of the equivalence in Exercise 12: the theorem on vector spaces (homomorphisms are matrices for six $(p, m, n)$, subgroups closed under multiples for three $(p, n)$); the subgroup count, its congruence, its symmetry and the recursion of Proof C, by enumerating subgroups for $p^n \\le 49$, $2^5$ and $3^3$, and the identities of Proof B for $p \\le 5$, $n \\le 6$; the theorem on automorphisms for $(p, n) = (2, 1), (2, 2), (3, 2), (2, 3), (5, 2), (3, 1)$, with simple transitivity on ordered bases and transitivity on subspaces of each dimension for $GL_2(\\mathbb{F}_3)$ and $GL_3(\\mathbb{F}_2)$; the theorem on complements (every subgroup has a complement, indeed $p^{k(n-k)}$ of them, for five $(p, n)$, and only $0$ and the whole group are characteristic for three); the theorem on $\\Omega_1$ for seven abelian $p$-groups, with the remark on $D_4$; the theorem on distance in a linear code on $H_3$; Exercise 12 on $44$ abelian groups; Exercise 13 on eleven groups, among them the four it names without the property ($C_4$, $C_4 \\times C_2$, $Q_8$, $D_4$), although that exercise is not marked `script`. Exercises 4 and 5, the theorem on the classification and the false statement on infinite abelian $p$-groups are not tested by the script. Every unit not marked `script` has been checked by the attackers' re-derivation, with the instances above where there are any."
+    }
+  ],
+  "units": [
+    "grp.pgroups.pair-planes-over-f2-and-f3",
+    "grp.pgroups.elementary-abelian",
+    "grp.pgroups.elementary-abelian-classification",
+    "grp.pgroups.elementary-abelian-automorphisms",
+    "grp.pgroups.elementary-abelian-subgroup-count",
+    "grp.pgroups.elementary-abelian-complements",
+    "grp.pgroups.omega-and-p-th-powers",
+    "grp.pgroups.linear-code",
+    "grp.pgroups.linear-code-distance-is-weight",
+    "grp.pgroups.hamming-code",
+    "grp.pgroups.elementary-abelian.proof-integers-act-through-f-p",
+    "grp.pgroups.elementary-abelian-classification.proof-choose-a-basis",
+    "grp.pgroups.elementary-abelian-classification.proof-split-off-a-cyclic-factor",
+    "grp.pgroups.elementary-abelian-automorphisms.proof-columns-form-a-basis",
+    "grp.pgroups.elementary-abelian-subgroup-count.proof-count-independent-tuples",
+    "grp.pgroups.elementary-abelian-subgroup-count.proof-orbit-stabiliser-on-subspaces",
+    "grp.pgroups.elementary-abelian-subgroup-count.proof-split-by-a-hyperplane",
+    "grp.pgroups.elementary-abelian-complements.proof-extend-a-basis",
+    "grp.pgroups.elementary-abelian-complements.proof-largest-subgroup-avoiding-w",
+    "grp.pgroups.omega-and-p-th-powers.proof-kernel-and-image-of-the-p-th-power-map",
+    "grp.pgroups.linear-code-distance-is-weight.proof-translate-by-a-codeword",
+    "grp.pgroups.hamming-code.proof-syndrome-homomorphism",
+    "grp.pgroups.eg-small-elementary-abelian-counts",
+    "grp.pgroups.eg-gl-over-f2",
+    "grp.pgroups.eg-c4-times-c2-not-elementary",
+    "grp.pgroups.eg-omega-and-p-th-powers",
+    "grp.pgroups.eg-hamming-code-h3",
+    "grp.pgroups.false-exponent-p-abelian",
+    "grp.pgroups.false-automorphisms-preserve-factors",
+    "grp.pgroups.false-subgroups-of-product-are-products",
+    "grp.pgroups.false-characteristic-line",
+    "grp.pgroups.false-omega-and-quotient-same-order-infinite",
+    "grp.pgroups.false-hamming-corrects-two-errors",
+    "x.grp.pgroups.elementary-abelian.01",
+    "x.grp.pgroups.elementary-abelian.02",
+    "x.grp.pgroups.elementary-abelian.03",
+    "x.grp.pgroups.elementary-abelian.04",
+    "x.grp.pgroups.elementary-abelian.05",
+    "x.grp.pgroups.elementary-abelian.06",
+    "x.grp.pgroups.elementary-abelian.07",
+    "x.grp.pgroups.elementary-abelian.08",
+    "x.grp.pgroups.elementary-abelian.09",
+    "x.grp.pgroups.elementary-abelian.10",
+    "x.grp.pgroups.elementary-abelian.11",
+    "x.grp.pgroups.elementary-abelian.12",
+    "x.grp.pgroups.elementary-abelian.13",
+    "x.grp.pgroups.elementary-abelian.14",
+    "x.grp.pgroups.elementary-abelian.15",
+    "x.grp.pgroups.elementary-abelian.16",
+    "x.grp.pgroups.elementary-abelian.17",
+    "x.grp.pgroups.elementary-abelian.18",
+    "x.grp.pgroups.elementary-abelian.19"
+  ]
+}

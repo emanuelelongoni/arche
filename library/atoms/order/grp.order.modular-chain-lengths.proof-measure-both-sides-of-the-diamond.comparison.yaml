@@ -1,0 +1,27 @@
+id: grp.order.modular-chain-lengths.proof-measure-both-sides-of-the-diamond.comparison
+kind: comparison
+cluster: order
+status: draft
+body: '**Comparing the proofs of statements 1 and 2.** Proof A uses the diamond isomorphism twice, once
+  to see that $x_1 \vee y_1$ covers both $x_1$ and $y_1$ and once to push a chain across, and proves statement
+  1 only; it needs finite maximal chains on both sides and says nothing about chains that might be infinite.
+  Proof B uses only cancellation and proves the stronger statement 2, so it also rules out infinite chains
+  in $[a, b]$ once one finite maximal chain exists. Proof A is the lattice form, turned upside down, of
+  the usual proof of the Jordan–Hölder theorem ([[grp.series.jordan-holder]]), which compares two composition
+  series whose terms just below $G$ are different subgroups $M$ and $N$ through $M \cap N$, as Proof A
+  compares two chains whose terms just above $a$ differ through $x_1 \vee y_1$; Proof B is the lattice
+  form of pushing a series into a quotient, as in [[tech.restrict-and-project-a-series]]: joining with
+  $x_1$ plays the part of passing to $G/N$. Neither proof is the refinement argument of the Schreier theorem
+  ([[grp.series.schreier-refinement]]), which would also work here.'
+source:
+  path: lessons/groups/order/12-modular-lattice.md
+  first: 475
+  last: 492
+source_proof_group:
+- grp.order.modular-chain-lengths.proof-induct-across-a-diamond
+- grp.order.modular-chain-lengths.proof-push-the-chain-above-the-first-cover
+- grp.order.modular-chain-lengths.proof-measure-both-sides-of-the-diamond
+references:
+- grp.series.jordan-holder
+- grp.series.schreier-refinement
+- tech.restrict-and-project-a-series

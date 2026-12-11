@@ -1,0 +1,15 @@
+id: grp.free.tree-of-reduced-words
+kind: statement
+cluster: free
+status: draft
+body: |-
+  **Theorem (the tree of reduced words).** Let $T$ be the graph whose vertices are the reduced words in $W(X)$, in which two reduced words are joined by an edge when one is obtained from the other by adding one letter at the right-hand end: $r$ is joined to $ry$ whenever $ry$ is reduced. Call the edge from $r$ to $ry$ *labelled $y$*; traversed from $ry$ to $r$ it reads $y^{-1}$.
+
+  1. $T$ is a *tree*: it is connected, and it has no *cycle*, that is, no walk $v_0, v_1, \dots, v_k = v_0$ with $k \ge 3$, with $v_0, \dots, v_{k-1}$ distinct and each $v_i$ joined to $v_{i-1}$ by an edge. Every reduced word $r \ne \epsilon$ has exactly one neighbour shorter than itself, obtained by deleting its last letter. The *distance* in $T$ from $\epsilon$ to a reduced word $r$, the least number of steps of a walk joining them, is $\ell(r)$.
+  2. For a reduced word $r$ and a letter $y$, write $r \cdot y$ for $r'$ if $r = r' y^{-1}$, and for $ry$ otherwise. Then $r \cdot y = \rho(ry)$, and $r \cdot y$ is the neighbour of $r$ reached along the edge that reads $y$.
+  3. For every word $w = y_1 \cdots y_n$, the words $v_i = \rho(y_1 \cdots y_i)$ form a walk $v_0 = \epsilon, v_1, \dots, v_n$ in $T$ with $v_i = v_{i-1} \cdot y_i$, reading the letters of $w$ in order and ending at $\rho(w)$. The walk moves away from $\epsilon$ at every step, that is, $\ell(v_i) = i$ for every $i$, exactly when $w$ is reduced.
+source:
+  path: lessons/groups/free/03-reduced-words.md
+  first: 182
+  last: 188
+references: []

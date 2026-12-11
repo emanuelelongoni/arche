@@ -1,0 +1,48 @@
+id: x.grp.extensions.mixed-sheet.07.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** (a) $V(r) = r^3$ and $V(s) = s$; so $V(r^i s^j) = r^{3i} s^j$, the image is $P$ and the kernel is $\langle r^2 \rangle$. (b) $W(r) = W(s) = e$: $W$ is trivial. (c) No: $r^2 \ne e = W(r)$.
+
+  Both $P$ and $R$ are abelian, so $P' = R' = \lbrace e \rbrace$ and the transfers take values in $P$ and in $R$ ([[grp.extensions.transfer]]). In $D_6$, $s r^k = r^{-k} s$ for every $k$.
+
+  (a) $P$ has index $3$, and $e, r, r^2$ is a left transversal: the cosets $r^i P = \lbrace r^i, r^{i+3}, r^i s, r^{i+3} s \rbrace$ for $i = 0, 1, 2$ are disjoint and cover $D_6$. Write $g t_i = t_{g(i)} h_i$ with $h_i \in P$.
+
+  - $g = r$: $\ r \cdot e = r \cdot e$, $\ r \cdot r = r^2 \cdot e$, $\ r \cdot r^2 = r^3 = e \cdot r^3$. So $V(r) = e \cdot e \cdot r^3 = r^3$.
+  - $g = s$: $\ s \cdot e = e \cdot s$; $\ s \cdot r = r^{-1} s = r^5 s = r^2 \cdot r^3 s$; $\ s \cdot r^2 = r^{-2} s = r^4 s = r \cdot r^3 s$. So $V(s) = s \cdot (r^3 s) \cdot (r^3 s) = s$, because $(r^3 s)^2 = r^3 (s r^3 s^{-1}) = r^3 r^{-3} = e$.
+
+  $V$ is a homomorphism to an abelian group, so $V(r^i s^j) = r^{3i} s^j$. This is $e$ exactly when $j = 0$ and $i$ is even, so $\ker V = \langle r^2 \rangle$, of order $3$, and the image has $12/3 = 4$ elements, so it is $P$.
+
+  *Why this had to happen.* $P$ is a Sylow $2$-subgroup. It is not normal, since $r s r^{-1} = r^2 s \notin P$, so its normaliser, which contains $P$ and has index $1$ or $3$, is $P$ itself. Then $P \le Z(N_G(P))$ because $P$ is abelian, and Burnside's theorem ([[grp.extensions.burnside-normal-complement]]) says that $V(x) = x^3$ for $x \in P$, which is $x$, that $V$ is onto $P$, and that its kernel is the normal $2$-complement, the set $\langle r^2 \rangle$ of elements of odd order.
+
+  (b) $R$ has index $2$, with left transversal $e, s$.
+
+  - $g = r$: $\ r \cdot e = e \cdot r$, and $r \cdot s = s \cdot (s^{-1} r s) = s \cdot r^{-1}$. So $W(r) = r \cdot r^{-1} = e$.
+  - $g = s$: $\ s \cdot e = s \cdot e$ and $s \cdot s = e \cdot e$. So $W(s) = e$.
+
+  As $r$ and $s$ generate $D_6$, $W$ is trivial.
+
+  (c) $W(r) = e$ while $r^2 \ne e$. The transfer into a subgroup of index $n$ is the $n$-th power map when the subgroup is central ([[grp.extensions.transfer-into-central-subgroup]]); $R$ is abelian and normal but not central, and for $h \in R$ the transfer multiplies the conjugates $h$ and $s h s^{-1} = h^{-1}$, which gives $e$, not $h^2$.
+source:
+  path: lessons/groups/extensions/12-mixed-sheet.md
+  first: 358
+  last: 395
+solves: x.grp.extensions.mixed-sheet.07
+techniques:
+- atom: tech.use-the-transfer
+  citation: '[[tech.use-the-transfer]].'
+references:
+- grp.extensions.burnside-normal-complement
+- grp.extensions.eg-transfer-in-a4-at-3
+- grp.extensions.false-power-map-with-abelian-subgroup
+- grp.extensions.transfer
+- grp.extensions.transfer-into-central-subgroup
+- tech.use-the-transfer
+- x.grp.extensions.transfer.03
+annotations:
+  technique_note:
+  - '[[tech.use-the-transfer]].'
+  related_uses:
+  - '[[grp.extensions.false-power-map-with-abelian-subgroup]]; [[x.grp.extensions.transfer.03]], the transfer
+    from $D_4$ into a Klein four-subgroup; [[grp.extensions.eg-transfer-in-a4-at-3]].'

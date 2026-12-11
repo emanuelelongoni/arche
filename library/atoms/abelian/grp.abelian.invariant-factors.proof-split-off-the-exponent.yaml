@@ -1,0 +1,79 @@
+id: grp.abelian.invariant-factors.proof-split-off-the-exponent
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **Proof B of parts 1, 2 and 4: split off an element whose order is the exponent, and peel off the smallest factor.**
+
+  *Idea.* For existence, take an element $u$ whose order is the exponent. By induction the quotient $G / \langle u \rangle$ has the required form; lift its cyclic generators to elements of the same orders, which the lemma allows, and they generate a complement to $\langle u \rangle$. For uniqueness, read the number of factors and the smallest factor $d_1$ off the sizes $|G[n]|$, then pass to $G^{d_1}$, whose invariant factors are the $d_i / d_1$, and induct.
+
+  *Existence, by strong induction on $|G|$.* If $|G| = 1$, take $r = 0$. Let $|G| > 1$ and suppose that every abelian group of smaller order is an internal direct product of cyclic subgroups whose orders form a divisor chain. Let $E = \exp(G) > 1$. By [[grp.abelian.exponent]], $G$ has an element $u$ of order $E$. The quotient $Q = G / \langle u \rangle$ has order $|G| / E < |G|$, so by the induction hypothesis $Q$ is the internal direct product of cyclic subgroups $\langle q_1 \rangle, \dots, \langle q_s \rangle$ with $|q_i| = d_i$ and $1 < d_1 \mid \cdots \mid d_s$ (possibly $s = 0$). By the lemma [[grp.abelian.lift-cosets-mod-exponent-element]], each $d_i$ divides $E$, and the coset $q_i$ contains an element $c_i$ of $G$ with $|c_i| = d_i$.
+
+  Every element of $G$ is a product $c_1^{a_1} \cdots c_s^{a_s} u^t$. Indeed, given $g \in G$, write its coset as $g \langle u \rangle = q_1^{a_1} \cdots q_s^{a_s}$; the coset of $c_1^{a_1} \cdots c_s^{a_s}$ is the same, because $c_i \langle u \rangle = q_i$, so $g (c_1^{a_1} \cdots c_s^{a_s})^{-1} \in \langle u \rangle$.
+
+  The expression is unique once $0 \le a_i < d_i$ and $0 \le t < E$. Suppose $c_1^{a_1} \cdots c_s^{a_s} u^t = c_1^{b_1} \cdots c_s^{b_s} u^{w}$ with exponents in those ranges. Passing to cosets, $q_1^{a_1} \cdots q_s^{a_s} = q_1^{b_1} \cdots q_s^{b_s}$, and since $Q$ is the internal direct product of the $\langle q_i \rangle$, $q_i^{a_i} = q_i^{b_i}$ for each $i$; as $|q_i| = d_i$ and $|a_i - b_i| < d_i$, $a_i = b_i$. Cancelling, $u^t = u^w$, and $t = w$ because $|u| = E$. The elements of $\langle c_i \rangle$ are the $c_i^{a}$ with $0 \le a < d_i$, and those of $\langle u \rangle$ the $u^t$ with $0 \le t < E$, so this says that every element of $G$ is in exactly one way a product of one element from each of $\langle c_1 \rangle, \dots, \langle c_s \rangle, \langle u \rangle$.
+
+  So $G$ is the internal direct product of cyclic subgroups of orders $d_1, \dots, d_s, E$, and $d_s \mid E$. If $s = 0$ the list is $(E)$, with $E > 1$; otherwise $d_1 > 1$. Either way the orders form a divisor chain. Its product $d_1 \cdots d_s E$ is $|G|$, because an internal direct product is in bijection with the external product of its factors ([[grp.products.internal-product-of-many]]), and its last term is $E = \exp(G)$. By the uniqueness proved next, this chain is the chain of $G$, which gives part 4.
+
+  *Uniqueness, by strong induction on $|G|$.* Let $G$ be the internal direct product of cyclic subgroups $Z_1, \dots, Z_r$ with $|Z_i| = d_i$ forming a divisor chain. By [[grp.abelian.size-of-killed-subgroup]], for every positive integer $n$,
+
+  $$|G[n]| = \prod_{i=1}^{r} \gcd(n, d_i) \le n^r ,$$
+
+  with equality exactly when $n$ divides every $d_i$, that is, when $n \mid d_1$. If $G$ is not trivial, $r \ge 1$ and $d_1 \ge 2$, so:
+
+  - $r$ is the largest value of $\log_n |G[n]|$ over the integers $n \ge 2$ (it is never exceeded, and it is reached at $n = d_1$);
+  - $d_1$ is the largest integer $n$ with $|G[n]| = n^r$ (those $n$ are exactly the divisors of $d_1$).
+
+  Both are defined from $G$ alone. Now suppose $G$ is also the internal direct product of cyclic subgroups $Z'_1, \dots, Z'_s$ whose orders $d'_1, \dots, d'_s$ form a divisor chain. If $G$ is trivial, $r = s = 0$, since a non-trivial factor would make $G$ non-trivial. Otherwise the two bullet points, applied to both decompositions, give $s = r$ and $d'_1 = d_1$. By [[grp.abelian.size-of-killed-subgroup]] again, $G^{d_1}$ is the internal direct product of the subgroups $Z_i^{d_1}$, and $Z_i^{d_1}$ is cyclic of order $d_i / \gcd(d_1, d_i) = d_i / d_1$. Dropping the trivial ones, $G^{d_1}$ is the internal direct product of cyclic subgroups whose orders $d_i / d_1$, for the $i$ with $d_i > d_1$, form a divisor chain; likewise with the $d'_i$. Since $|G^{d_1}| = |G| / d_1^r < |G|$, the induction hypothesis says these two chains are equal. So the same number of the $d_i$ and of the $d'_i$ exceed $d_1$, those agree, and all the others equal $d_1$. Hence $d'_i = d_i$ for every $i$.
+
+  If $G \cong C_{d'_1} \times \cdots \times C_{d'_s}$, an isomorphism carries the coordinate subgroups to cyclic subgroups of $G$ of which $G$ is the internal direct product, so the argument applies. Part 3 is not proved again here: given parts 1 and 2, it is the second half of Proof A. $\blacksquare$
+source:
+  path: lessons/groups/abelian/07-invariant-factors.md
+  first: 211
+  last: 241
+cited_uses:
+- atom: grp.abelian.exponent
+  citation: '[[grp.abelian.exponent]] (by one of the two proofs in [[lesson.grp.abelian.exponent]], not
+    by [[grp.abelian.exponent.proof-from-invariant-factors]] below, which rests on Proof A), [[grp.abelian.lift-cosets-mod-exponent-element]],
+    [[grp.abelian.size-of-killed-subgroup]], [[grp.cosets.quotient-group]], [[grp.products.internal-product-of-many]].'
+- atom: grp.abelian.exponent.proof-from-invariant-factors
+  citation: '[[grp.abelian.exponent]] (by one of the two proofs in [[lesson.grp.abelian.exponent]], not
+    by [[grp.abelian.exponent.proof-from-invariant-factors]] below, which rests on Proof A), [[grp.abelian.lift-cosets-mod-exponent-element]],
+    [[grp.abelian.size-of-killed-subgroup]], [[grp.cosets.quotient-group]], [[grp.products.internal-product-of-many]].'
+- atom: grp.abelian.lift-cosets-mod-exponent-element
+  citation: '[[grp.abelian.exponent]] (by one of the two proofs in [[lesson.grp.abelian.exponent]], not
+    by [[grp.abelian.exponent.proof-from-invariant-factors]] below, which rests on Proof A), [[grp.abelian.lift-cosets-mod-exponent-element]],
+    [[grp.abelian.size-of-killed-subgroup]], [[grp.cosets.quotient-group]], [[grp.products.internal-product-of-many]].'
+- atom: grp.abelian.size-of-killed-subgroup
+  citation: '[[grp.abelian.exponent]] (by one of the two proofs in [[lesson.grp.abelian.exponent]], not
+    by [[grp.abelian.exponent.proof-from-invariant-factors]] below, which rests on Proof A), [[grp.abelian.lift-cosets-mod-exponent-element]],
+    [[grp.abelian.size-of-killed-subgroup]], [[grp.cosets.quotient-group]], [[grp.products.internal-product-of-many]].'
+- atom: grp.cosets.quotient-group
+  citation: '[[grp.abelian.exponent]] (by one of the two proofs in [[lesson.grp.abelian.exponent]], not
+    by [[grp.abelian.exponent.proof-from-invariant-factors]] below, which rests on Proof A), [[grp.abelian.lift-cosets-mod-exponent-element]],
+    [[grp.abelian.size-of-killed-subgroup]], [[grp.cosets.quotient-group]], [[grp.products.internal-product-of-many]].'
+- atom: grp.products.internal-product-of-many
+  citation: '[[grp.abelian.exponent]] (by one of the two proofs in [[lesson.grp.abelian.exponent]], not
+    by [[grp.abelian.exponent.proof-from-invariant-factors]] below, which rests on Proof A), [[grp.abelian.lift-cosets-mod-exponent-element]],
+    [[grp.abelian.size-of-killed-subgroup]], [[grp.cosets.quotient-group]], [[grp.products.internal-product-of-many]].'
+- atom: lesson.grp.abelian.exponent
+  citation: '[[grp.abelian.exponent]] (by one of the two proofs in [[lesson.grp.abelian.exponent]], not
+    by [[grp.abelian.exponent.proof-from-invariant-factors]] below, which rests on Proof A), [[grp.abelian.lift-cosets-mod-exponent-element]],
+    [[grp.abelian.size-of-killed-subgroup]], [[grp.cosets.quotient-group]], [[grp.products.internal-product-of-many]].'
+legacy_target: grp.abelian.invariant-factors
+references:
+- grp.abelian.exponent
+- grp.abelian.exponent.proof-from-invariant-factors
+- grp.abelian.lift-cosets-mod-exponent-element
+- grp.abelian.size-of-killed-subgroup
+- grp.cosets.quotient-group
+- grp.products.internal-product-of-many
+- lesson.grp.abelian.exponent
+annotations:
+  uses_note:
+  - '[[grp.abelian.exponent]] (by one of the two proofs in [[lesson.grp.abelian.exponent]], not by [[grp.abelian.exponent.proof-from-invariant-factors]]
+    below, which rests on Proof A), [[grp.abelian.lift-cosets-mod-exponent-element]], [[grp.abelian.size-of-killed-subgroup]],
+    [[grp.cosets.quotient-group]], [[grp.products.internal-product-of-many]].'
+  packaging:
+  - 'Two strong inductions on $|G|$: existence through the quotient $G / \langle u \rangle$, uniqueness
+    through the subgroup $G^{d_1}$.'

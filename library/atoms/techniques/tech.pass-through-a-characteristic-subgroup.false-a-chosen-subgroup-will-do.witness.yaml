@@ -1,0 +1,15 @@
+id: tech.pass-through-a-characteristic-subgroup.false-a-chosen-subgroup-will-do.witness
+kind: witness
+cluster: techniques
+status: draft
+body: |-
+  In $D_6$, the dihedral group of order $12$, the subgroup $N = \lbrace e, r^2, r^4, s, r^2 s, r^4 s \rbrace$ has index $2$, so it is normal, and it is a copy of $S_3$. Its subgroup $P = \lbrace e, s \rbrace$ is a Sylow $2$-subgroup of $N$. But $r s r^{-1} = r^2 s \notin P$. With $N$ a proper subgroup of $G$, $D_6$ is the smallest witness: the non-abelian groups of order less than $12$ are $S_3$, $D_4$, $Q_8$ and $D_5$, and in each, every Sylow subgroup of a proper normal subgroup is normal in the group. (With $N = G$ allowed, $S_3$ itself is a witness, with $P = \langle (1\,2) \rangle$.) A witness of the kind met in practice: $A_4$ is normal in $S_4$, and $\langle (1\,2\,3) \rangle$ is a Sylow $3$-subgroup of $A_4$ that is not normal in $S_4$.
+
+  *The step that breaks.* Characteristic means that each automorphism maps $P$ to $P$ itself, not merely to a subgroup of the same kind. An automorphism of $N$ permutes the Sylow $p$-subgroups of $N$, and conjugation by $r$ moves $P$ to the Sylow $2$-subgroup $\lbrace e, r^2 s \rbrace$. The definition "a Sylow $p$-subgroup" contains a choice. What survives is a statement about the whole family: $G$ permutes the Sylow $p$-subgroups of $N$, and that is the Frattini argument ([[grp.sylow.frattini-argument]]); or one takes the subgroup that involves no choice, the intersection $O_p(N)$ of all of them.
+source:
+  path: lessons/techniques/pass-through-a-characteristic-subgroup.md
+  first: 207
+  last: 217
+refutes: tech.pass-through-a-characteristic-subgroup.false-a-chosen-subgroup-will-do
+references:
+- grp.sylow.frattini-argument

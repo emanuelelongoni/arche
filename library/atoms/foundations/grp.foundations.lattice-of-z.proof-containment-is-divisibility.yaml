@@ -1,0 +1,39 @@
+id: grp.foundations.lattice-of-z.proof-containment-is-divisibility
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof A of the theorem on the lattice of $\mathbb{Z}$: containment is divisibility.**
+
+  *Idea.* $m\mathbb{Z} \subseteq n\mathbb{Z}$ says that $m$ is a multiple of $n$. The meet and the join of $m\mathbb{Z}$ and $n\mathbb{Z}$ are subgroups of $\mathbb{Z}$, so each is $d\mathbb{Z}$ for one $d$, and reading off what $d$ divides and is divided by shows it is the lcm or the gcd. Bézout's identity comes out as a by-product.
+
+  *Part 1.* If $n \mid m$, say $m = nk$, then every multiple $mj = n(kj)$ of $m$ is a multiple of $n$, so $m\mathbb{Z} \subseteq n\mathbb{Z}$. Conversely, if $m\mathbb{Z} \subseteq n\mathbb{Z}$ then $m = m \cdot 1 \in n\mathbb{Z}$, so $n \mid m$.
+
+  *Part 5.* Every subgroup of $\mathbb{Z}$ is $n\mathbb{Z}$ for exactly one $n \ge 0$ ([[grp.foundations.subgroups-of-z]]), so $n \mapsto n\mathbb{Z}$ is a bijection from the non-negative integers onto $\operatorname{Sub}(\mathbb{Z})$, and by part 1, $n \mid m$ exactly when $n\mathbb{Z} \supseteq m\mathbb{Z}$. That is an order isomorphism for the two orders named.
+
+  *Part 2.* $m\mathbb{Z} \cap n\mathbb{Z}$ is a subgroup of $\mathbb{Z}$ ([[grp.foundations.intersection-of-subgroups]]), so it equals $l\mathbb{Z}$ for exactly one $l \ge 0$. An integer is a common multiple of $m$ and $n$ exactly when it lies in $m\mathbb{Z} \cap n\mathbb{Z} = l\mathbb{Z}$, that is, exactly when it is a multiple of $l$. If $m = 0$ or $n = 0$, the only common multiple is $0$, so $l = 0 = \operatorname{lcm}(m, n)$. If $m, n > 0$, then $mn$ is a positive common multiple, so $l \ne 0$; $l$ is itself a common multiple and is positive; and every positive common multiple is a positive multiple of $l$, hence at least $l$. So $l = \operatorname{lcm}(m, n)$.
+
+  *Part 3.* The set $m\mathbb{Z} + n\mathbb{Z}$ contains $0$ and is closed under differences, since $(am + bn) - (a'm + b'n) = (a - a')m + (b - b')n$; so it is a subgroup ([[grp.foundations.subgroup-tests]]). It contains $m\mathbb{Z}$ (take $b = 0$) and $n\mathbb{Z}$ (take $a = 0$), and every subgroup containing both contains all sums $am + bn$. So it is the smallest subgroup containing both, the join. Write $m\mathbb{Z} + n\mathbb{Z} = d\mathbb{Z}$ with $d \ge 0$ ([[grp.foundations.subgroups-of-z]]). Since $m, n \in d\mathbb{Z}$, $d$ is a common divisor of $m$ and $n$. Since $d \in m\mathbb{Z} + n\mathbb{Z}$, $d = am + bn$ for some integers $a, b$, so every common divisor of $m$ and $n$ divides $d$. If $m$ and $n$ are not both $0$, then $d\mathbb{Z}$ contains a non-zero integer, so $d > 0$, and every common divisor $c$ divides $d$, so $\lvert c \rvert \le d$: $d$ is the greatest common divisor. If $m = n = 0$, then $d = 0 = \gcd(0, 0)$.
+
+  *Part 4* was obtained along the way: $\gcd(m, n) = d = am + bn$, every common divisor divides $d$, and every common multiple is a multiple of $l$. $\blacksquare$
+source:
+  path: lessons/groups/foundations/09-subgroup-lattice.md
+  first: 331
+  last: 348
+cited_uses:
+- atom: grp.foundations.intersection-of-subgroups
+  citation: '[[grp.foundations.subgroups-of-z]], [[grp.foundations.intersection-of-subgroups]], [[grp.foundations.subgroup-tests]].'
+- atom: grp.foundations.subgroup-tests
+  citation: '[[grp.foundations.subgroups-of-z]], [[grp.foundations.intersection-of-subgroups]], [[grp.foundations.subgroup-tests]].'
+- atom: grp.foundations.subgroups-of-z
+  citation: '[[grp.foundations.subgroups-of-z]], [[grp.foundations.intersection-of-subgroups]], [[grp.foundations.subgroup-tests]].'
+legacy_target: grp.foundations.lattice-of-z
+references:
+- grp.foundations.intersection-of-subgroups
+- grp.foundations.subgroup-tests
+- grp.foundations.subgroups-of-z
+annotations:
+  uses_note:
+  - '[[grp.foundations.subgroups-of-z]], [[grp.foundations.intersection-of-subgroups]], [[grp.foundations.subgroup-tests]].'
+  packaging:
+  - Direct.

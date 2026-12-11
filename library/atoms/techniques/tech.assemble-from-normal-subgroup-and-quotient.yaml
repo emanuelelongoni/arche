@@ -1,0 +1,47 @@
+id: tech.assemble-from-normal-subgroup-and-quotient
+kind: technique
+cluster: techniques
+status: draft
+body: Prove that G has a property by proving it for a normal subgroup N and for G/N, and showing that
+  the property passes from these two to G.
+source:
+  path: lessons/techniques/registry.yaml
+details:
+  id: tech.assemble-from-normal-subgroup-and-quotient
+  name: Assemble from a normal subgroup and its quotient
+  move: Prove that G has a property by proving it for a normal subgroup N and for G/N, and showing that
+    the property passes from these two to G.
+  cue: A property such as being finite, a p-group, solvable, finitely generated or having a composition
+    series, and a normal subgroup that cuts the group into two easier pieces.
+  instances:
+  - grp.solvable.closure-properties
+  - grp.series.chain-conditions
+  - grp.series.composition-series
+  - grp.solvable.solvable-group
+  near:
+  - tech.lift-from-a-quotient
+  - tech.restrict-and-project-a-series
+  - tech.induct-on-the-order
+references: []
+relations:
+- relation: catalogue-instance
+  target: grp.series.chain-conditions
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.series.composition-series
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.solvable.closure-properties
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.solvable.solvable-group
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: confusable-with
+  target: tech.induct-on-the-order
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.lift-from-a-quotient
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.restrict-and-project-a-series
+  reason: The technique catalogue identifies these moves as easily confused.

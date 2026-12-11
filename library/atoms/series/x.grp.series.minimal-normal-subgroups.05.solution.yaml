@@ -1,0 +1,35 @@
+id: x.grp.series.minimal-normal-subgroups.05.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  (a) (ii) $\Rightarrow$ (i). An abelian minimal normal subgroup of a finite group is an elementary abelian $p$-group for some prime $p$, of order $p^k$ with $k \ge 1$ (case (A) of [[grp.series.abelian-or-centreless-minimal-normal]]). It serves as $P$.
+
+  (i) $\Rightarrow$ (ii). By part 1 of [[grp.series.minimal-normal-subgroup-exists]], $P$ contains a minimal normal subgroup $M$ of $G$. Its order divides $|P|$, so $M$ is a non-trivial finite $p$-group, and its centre $Z(M)$ is not trivial ([[grp.pgroups.centre-nontrivial]]). The centre is characteristic in $M$, and $M$ is normal in $G$, so $Z(M)$ is normal in $G$ ([[grp.homs.characteristic-in-normal]]). By minimality of $M$, $Z(M) = M$: $M$ is abelian.
+
+  (b) $S_5$. Its only minimal normal subgroup is $A_5$ ([[grp.series.eg-minimal-normal-subgroups-of-standard-groups]]), which is not abelian. So (ii) fails; and (i) fails by (a), or directly: the normal subgroups of $S_5$ have orders $1$, $60$ and $120$. Any non-abelian simple group would do as well.
+source:
+  path: lessons/groups/series/08-minimal-normal-subgroups.md
+  first: 702
+  last: 719
+solves: x.grp.series.minimal-normal-subgroups.05
+techniques:
+- atom: tech.pass-through-a-characteristic-subgroup
+  citation: '[[tech.pass-through-a-characteristic-subgroup]] (the centre of $M$). The solution also picks
+    a minimal normal subgroup of $G$ inside $P$, which is a direct use of the existence lemma.'
+references:
+- grp.homs.characteristic-in-normal
+- grp.pgroups.centre-nontrivial
+- grp.series.abelian-or-centreless-minimal-normal
+- grp.series.eg-minimal-normal-subgroups-of-standard-groups
+- grp.series.minimal-normal-subgroup-exists
+- grp.solvable.nontrivial-normal-p-subgroup
+- grp.sylow.p-core
+- tech.pass-through-a-characteristic-subgroup
+annotations:
+  technique_note:
+  - '[[tech.pass-through-a-characteristic-subgroup]] (the centre of $M$). The solution also picks a minimal
+    normal subgroup of $G$ inside $P$, which is a direct use of the existence lemma.'
+  related_uses:
+  - '[[grp.solvable.nontrivial-normal-p-subgroup]], where solvability guarantees (ii); [[grp.sylow.p-core]],
+    the largest normal $p$-subgroup; Exercise 17.'

@@ -1,0 +1,32 @@
+id: x.grp.free.cyclic-reduction.07.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  **Answer.** The solutions are $g = (aba)^k\, ab$ for $k \in \mathbb{Z}$. The shortest is $a^{-1}$ (the case $k = -1$), of length $1$. Four have length at most $6$: $a^{-1}$, $ab$, $a^{-1} b^{-1} a^{-2}$ and $abaab$.
+
+  Let $c = aab$ and $d = aba$, both cyclically reduced. By statement 1 of [[grp.free.conjugacy-in-free-groups]] the solutions are $g = d^k p$ where $d = pq$ and $c = qp$ as words. The four splittings of $d$ are $p = \epsilon, a, ab, aba$, with $qp = aba, baa, aab, aba$; only $p = ab$, $q = a$ gives $c$. So $g = (aba)^k ab$.
+
+  For $k \ge 0$ the product is reduced as written, of length $3k + 2$. For $k \le -1$, $(aba)^k = (a^{-1} b^{-1} a^{-1})^{|k|}$, and multiplying by $ab$ cancels $a^{-1} \cdot a$ and then $b^{-1} \cdot b$, leaving $(a^{-1} b^{-1} a^{-1})^{|k| - 1} a^{-1}$, of length $3|k| - 2$. So the lengths are $\dots, 7, 4, 1, 2, 5, 8, \dots$ for $k = \dots, -3, -2, -1, 0, 1, 2, \dots$. Check $k = -1$: $a^{-1} (a a b)\, a = a b a$.
+
+  The answer is a right coset of $C_F(aba) = \langle aba \rangle$ ([[grp.free.centralisers-cyclic]]; $aba$ is its own root). That is no accident: in any group, if $g_0 c g_0^{-1} = d$, then $g c g^{-1} = d$ exactly when $g g_0^{-1}$ commutes with $d$, so the solutions form the coset $C(d)\, g_0$ ([[grp.cosets.coset]], [[grp.cosets.centraliser]]).
+source:
+  path: lessons/groups/free/05-cyclic-reduction.md
+  first: 680
+  last: 699
+solves: x.grp.free.cyclic-reduction.07
+techniques: []
+references:
+- grp.actions.conjugation-action
+- grp.actions.transporter-is-coset
+- grp.cosets.centraliser
+- grp.cosets.coset
+- grp.free.centralisers-cyclic
+- grp.free.conjugacy-in-free-groups
+annotations:
+  technique_note:
+  - None from the registry. The solution reads all conjugators off statement 1 of [[grp.free.conjugacy-in-free-groups]]
+    and checks the answer against the description of conjugators as a coset of a centraliser.
+  related_uses:
+  - In an action, the elements carrying one point to another form a coset of a stabiliser ([[grp.actions.transporter-is-coset]]);
+    conjugators are this for the action by conjugation ([[grp.actions.conjugation-action]]).

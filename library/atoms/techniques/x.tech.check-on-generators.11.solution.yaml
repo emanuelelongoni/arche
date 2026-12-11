@@ -1,0 +1,30 @@
+id: x.tech.check-on-generators.11.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* The set of values of alternating words is not visibly closed under products: multiplying two alternating words may put $a$ next to $a$ at the join, and cancelling them may put two powers of $b$ next to each other, and so on. But it is visibly closed under multiplying by one letter. So argue one letter at a time, on the length of a word.
+
+  Every element of $G$ is the value of some word in the letters $a$, $a^{-1}$, $b$, $b^{-1}$ ([[grp.foundations.generated-subgroup]]), and since $a^{-1} = a$ we may use only $a$, $b$, $b^{-1}$. Let $g \in G$ and choose a word $w$ with value $g$ of the least possible length. Suppose that two adjacent letters of $w$ are both $a$, or both lie in $\lbrace b, b^{-1} \rbrace$. In the first case $a a = e$; in the second, $b b = b^{-1}$, $b^{-1} b^{-1} = b$ (both because $b^3 = e$), and $b b^{-1} = b^{-1} b = e$. In each case the two letters can be replaced by at most one letter without changing the value, giving a shorter word for $g$; this contradicts the choice of $w$. So no two adjacent letters of $w$ are of the same kind: $w$ alternates.
+
+  The packaging is a shortest word, which is an induction on length: a word that does not alternate is shortened, one adjacent pair at a time.
+source:
+  path: lessons/techniques/check-on-generators.md
+  first: 512
+  last: 529
+solves: x.tech.check-on-generators.11
+techniques:
+- atom: tech.induct-on-word-length
+  citation: '[[tech.induct-on-word-length]].'
+references:
+- grp.foundations.generated-subgroup
+- grp.free.free-product-normal-form
+- grp.free.psl2z-is-free-product
+- tech.induct-on-word-length
+annotations:
+  technique_note:
+  - '[[tech.induct-on-word-length]].'
+  related_uses:
+  - '[[grp.free.psl2z-is-free-product]] needs exactly these alternating words, for $a$ of order $2$ and
+    $b$ of order $3$, and shows that no non-empty one is $e$ there; [[grp.free.free-product-normal-form]]
+    is the general form.'

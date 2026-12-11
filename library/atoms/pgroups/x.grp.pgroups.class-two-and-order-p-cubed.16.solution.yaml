@@ -1,0 +1,36 @@
+id: x.grp.pgroups.class-two-and-order-p-cubed.16.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  *Step 1: the setting.* $G'$ is a normal subgroup of order $p$ of a finite $p$-group, so it is central ([[grp.pgroups.normal-of-order-p-central]]). Let $Z = Z(G)$ and $V = G/Z$. $V$ is abelian, as $G' \le Z$; and every element of $G'$ has order dividing $p$, so $x^p \in Z$ for every $x$ (part 1 of [[grp.pgroups.p-th-power-map-class-two]]). So $V$ is elementary abelian, a vector space over $\mathbb{F}_p$ of some dimension $d$, and $[G : Z] = p^d$. By the last paragraph of [[grp.pgroups.class-two-commutator-pairing]], with $G' = \langle z \rangle$, the rule $[x, y] = z^{f(xZ, yZ)}$ defines a bilinear form $f$ on $V$ that is alternating ($f(u, u) = 0$) and has trivial radical ($f(u, v) = 0$ for all $v$ only for $u = 0$). Expanding $0 = f(u + v, u + v)$ gives $f(v, u) = -f(u, v)$.
+
+  *Step 2: a space with such a form has even dimension.* By induction on $d$. If $d = 0$ it is even. Let $d \ge 1$ and $u \ne 0$. The radical is trivial, so $f(u, v) \ne 0$ for some $v$; replacing $v$ by a multiple, $f(u, v) = 1$. The linear maps $\lambda = f(u, \cdot)$ and $\mu = f(v, \cdot)$ from $V$ to $\mathbb{F}_p$ are linearly independent: $\lambda(v) = 1$, $\mu(v) = 0$, $\lambda(u) = 0$, $\mu(u) = -1$. So $W = \ker \lambda \cap \ker \mu$ has dimension $d - 2$; in particular $d \ge 2$. And $\langle u, v \rangle \cap W = 0$: if $au + bv \in W$ then $\lambda(au + bv) = b = 0$ and $\mu(au + bv) = -a = 0$. So $V = \langle u, v \rangle \oplus W$, counting dimensions. The form restricted to $W$ is alternating, and its radical is trivial: if $w \in W$ and $f(w, w') = 0$ for all $w' \in W$, then also $f(w, u) = -\lambda(w) = 0$ and $f(w, v) = -\mu(w) = 0$, so $f(w, \cdot)$ vanishes on all of $V$, and $w = 0$. By induction $d - 2$ is even, so $d$ is even.
+
+  *Step 3.* So $[G : Z] = p^d$ with $d = 2k$, and $k \ge 1$ because $G$ is not abelian ($G' \ne \lbrace e \rbrace$). If $|G| = 16$ and $|G'| = |Z(G)| = 2$, then $[G : Z(G)] = 8 = 2^3$, an odd power: impossible. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/09-class-two-and-order-p-cubed.md
+  first: 792
+  last: 809
+solves: x.grp.pgroups.class-two-and-order-p-cubed.16
+techniques:
+- atom: tech.compute-with-central-commutators
+  citation: '[[tech.do-linear-algebra-over-fp]], [[tech.compute-with-central-commutators]].'
+- atom: tech.do-linear-algebra-over-fp
+  citation: '[[tech.do-linear-algebra-over-fp]], [[tech.compute-with-central-commutators]].'
+references:
+- grp.nilpotent.false-centre-index-square-in-class-two
+- grp.pgroups.class-two-commutator-pairing
+- grp.pgroups.extraspecial-symplectic-form
+- grp.pgroups.false-extraspecial-of-order-p-fourth
+- grp.pgroups.normal-of-order-p-central
+- grp.pgroups.p-th-power-map-class-two
+- tech.compute-with-central-commutators
+- tech.do-linear-algebra-over-fp
+annotations:
+  technique_note:
+  - '[[tech.do-linear-algebra-over-fp]], [[tech.compute-with-central-commutators]].'
+  related_uses:
+  - This is the step behind [[grp.pgroups.extraspecial-symplectic-form]] and [[grp.pgroups.false-extraspecial-of-order-p-fourth]].
+    Without $|G'| = p$ the index need not be a square, even in class two ([[grp.nilpotent.false-centre-index-square-in-class-two]]).
+    $D_4 \circ D_4$ of Exercise 12 has $k = 2$.

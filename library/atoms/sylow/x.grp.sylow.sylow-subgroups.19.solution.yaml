@@ -1,0 +1,44 @@
+id: x.grp.sylow.sylow-subgroups.19.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  Write $|G| = p_1^{a_1} \cdots p_r^{a_r}$. Each $P_i$ is normal by [[grp.sylow.normal-iff-unique]], so by [[grp.sylow.normal-sylow-index]] it has order $p_i^{a_i}$, the full power. (This is where the hypothesis is used twice: once for normality, once, through normality, for the order.)
+
+  *Elements of different $P_i$ commute.* This step is what makes the map $(x_1, \dots, x_r) \mapsto x_1 \cdots x_r$ of the last step a homomorphism. Let $i \ne j$. The order of $P_i \cap P_j$ divides both $p_i^{a_i}$ and $p_j^{a_j}$, so it is $1$. For $x \in P_i$ and $y \in P_j$, the element $x y x^{-1} y^{-1}$ equals $(x y x^{-1}) y^{-1}$, which lies in $P_j$ because $P_j$ is normal, and equals $x (y x^{-1} y^{-1})$, which lies in $P_i$ because $P_i$ is normal. So it is $e$, and $xy = yx$.
+
+  *The products have the expected orders.* Let $M_k = P_1 P_2 \cdots P_k$. We show by induction on $k$ that $M_k$ is a normal subgroup of order $p_1^{a_1} \cdots p_k^{a_k}$. For $k = 1$ this is $P_1$. If it holds for $k - 1$, then $M_k = M_{k-1} P_k$ is a subgroup by Proof A of [[grp.sylow.product-with-normal-p-subgroup]] (that part uses only that $M_{k-1}$ is normal), and it is normal because $g (M_{k-1} P_k) g^{-1} = (g M_{k-1} g^{-1})(g P_k g^{-1}) = M_{k-1} P_k$ for every $g \in G$; $M_{k-1} \cap P_k$ has order dividing both $p_1^{a_1} \cdots p_{k-1}^{a_{k-1}}$ and $p_k^{a_k}$, so it is trivial; and the product formula gives $|M_k| = |M_{k-1}| \cdot |P_k|$. In particular $|M_r| = |G|$, so $G = P_1 \cdots P_r$.
+
+  *Independence.* The same count, with the factors taken in any order, shows that the product of the $P_j$ with $j \ne i$ has order $\prod_{j \ne i} p_j^{a_j}$, prime to $p_i$; so it meets $P_i$ only in $e$. The $P_i$ are normal, they generate $G$, and each meets the product of the others only in $e$, so $G$ is their internal direct product ([[grp.products.internal-product-of-many]]), and the map $(x_1, \dots, x_r) \mapsto x_1 \cdots x_r$ is an isomorphism from $P_1 \times \cdots \times P_r$ to $G$: it is a homomorphism because elements of different $P_i$ commute, it is onto because $G = P_1 \cdots P_r$, and it is injective because both groups have order $|G|$.
+
+  *Converse.* Let $G = P_1 \times \cdots \times P_r$ with $|P_i| = p_i^{a_i}$ for distinct primes $p_i$. The copy of $P_i$ inside $G$ (elements trivial outside the $i$-th place) is a normal subgroup of order $p_i^{a_i}$, the full power of $p_i$ in $|G| = \prod p_j^{a_j}$, so it is a Sylow $p_i$-subgroup by [[grp.sylow.first-facts]] (c), and being normal it is the only one. For a prime not dividing $|G|$, $n_p = 1$ always.
+source:
+  path: lessons/groups/sylow/01-sylow-subgroups.md
+  first: 749
+  last: 770
+solves: x.grp.sylow.sylow-subgroups.19
+techniques:
+- atom: tech.multiply-by-a-normal-subgroup
+  citation: '[[tech.multiply-by-a-normal-subgroup]] for the products $M_{k-1} P_k$; [[tech.recognise-a-product-from-inside]]
+    for the conclusion.'
+- atom: tech.recognise-a-product-from-inside
+  citation: '[[tech.multiply-by-a-normal-subgroup]] for the products $M_{k-1} P_k$; [[tech.recognise-a-product-from-inside]]
+    for the conclusion.'
+references:
+- grp.nilpotent.finite-characterisation
+- grp.products.internal-product-of-many
+- grp.sylow.first-facts
+- grp.sylow.normal-iff-unique
+- grp.sylow.normal-sylow-index
+- grp.sylow.product-with-normal-p-subgroup
+- tech.multiply-by-a-normal-subgroup
+- tech.recognise-a-product-from-inside
+annotations:
+  technique_note:
+  - '[[tech.multiply-by-a-normal-subgroup]] for the products $M_{k-1} P_k$; [[tech.recognise-a-product-from-inside]]
+    for the conclusion.'
+  related_uses:
+  - The minimality argument of Exercise 3 (b) is the case $|G| = 6$, done directly. Groups with this property
+    are exactly the finite nilpotent groups ([[grp.nilpotent.finite-characterisation]]). The usual proof
+    of this exercise takes the order of each $P_i$ from the Sylow theorems; here it comes from [[grp.sylow.normal-sylow-index]]
+    alone.

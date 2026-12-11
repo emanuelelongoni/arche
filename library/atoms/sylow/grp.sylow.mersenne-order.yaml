@@ -1,0 +1,19 @@
+id: grp.sylow.mersenne-order
+kind: statement
+cluster: sylow
+status: draft
+body: |-
+  **Theorem (order $2^k (2^k - 1)$ with $2^k - 1$ prime).** Let $k \ge 2$, suppose that $q = 2^k - 1$ is prime, and let $|G| = 2^k q$. Then $n_q \in \lbrace 1, 2^k \rbrace$, and if $n_q = 2^k$ then $n_2 = 1$. So $G$ has a normal Sylow $2$-subgroup or a normal Sylow $q$-subgroup.
+
+  A prime of the form $2^k - 1$ is called a Mersenne prime. The hypothesis forces $k$ to be prime: if $k = ab$ with $1 < a < k$, then $2^a - 1$ divides $2^k - 1 = (2^a - 1)(2^{a(b-1)} + 2^{a(b-2)} + \dots + 1)$ and lies strictly between $1$ and $2^k - 1$. The first cases are $k = 2, 3, 5, 7$, with orders $12$, $56$, $992$ and $16256$. The case $k = 2$ is part 1 of [[grp.sylow.order-12]]; the case $k = 3$ is Case 1 of the opening pair.
+source:
+  path: lessons/groups/sylow/08-counting-elements.md
+  first: 189
+  last: 193
+references:
+- grp.sylow.order-12
+relations:
+- relation: generalises
+  target: grp.sylow.order-12
+  reason: With k = 2 the order 2^k (2^k - 1) is 12, and the Mersenne statement is part 1 of the theorem
+    on order 12.

@@ -1,0 +1,29 @@
+id: x.grp.zoo.dihedral-groups.08.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** Step (4).
+
+  From $r^n = e$ it follows only that the order of $r$ divides $n$, so $\langle r \rangle$ has $d$ elements for some divisor $d$ of $n$. Steps (1) to (3) are correct, and with (4) corrected the argument proves $|G| = 2d$ where $d$ is the order of $r$.
+
+  A group for which the claim fails: $n = 6$ and $G = D_3$ with $r = \rho$, $s = \sigma$. Then $r^6 = e$, $s^2 = e$, $srs = r^{-1}$ and $s \notin \langle r \rangle$, but $|G| = 6$.
+
+  The correct statement is condition (iii) of [[grp.zoo.dn-presentation-rotation-reflection]]: $r$ of order exactly $n$ and $s \notin \langle r \rangle$.
+source:
+  path: lessons/groups/zoo/04-dihedral-groups.md
+  first: 681
+  last: 706
+solves: x.grp.zoo.dihedral-groups.08
+techniques: []
+references:
+- grp.foundations.order-of-element
+- grp.zoo.dn-presentation-rotation-reflection
+- grp.zoo.false-relations-force-the-order
+annotations:
+  technique_note:
+  - None from the registry. Each step is tested against what the hypotheses give; the witness is an image
+    of $D_6$.
+  related_uses:
+  - Reading a relation $g^n = e$ as "the order is $n$" is the error behind [[grp.zoo.false-relations-force-the-order]];
+    the correct reading, "the order divides $n$", is [[grp.foundations.order-of-element]].

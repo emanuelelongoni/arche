@@ -1,0 +1,37 @@
+id: grp.permutations.alternating-group.proof-multiply-by-a-transposition
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  **Proof B: multiply by a transposition.**
+
+  *Idea.* Left multiplication by $(1\,2)$ swaps the even and the odd permutations, so the two halves have the same size; normality then comes from the index.
+
+  Let $n \ge 2$ and let $O$ be the set of odd permutations of $S_n$. Every permutation is even or odd, and not both, so $S_n$ is the disjoint union of $A_n$ and $O$.
+
+  *$A_n$ is a subgroup.* $\operatorname{sgn}(e) = 1$, so $e \in A_n$. If $\sigma, \tau \in A_n$ then $\operatorname{sgn}(\sigma\tau) = \operatorname{sgn}(\sigma)\operatorname{sgn}(\tau) = 1$ and $\operatorname{sgn}(\sigma^{-1}) = \operatorname{sgn}(\sigma)^{-1} = 1$, because $\operatorname{sgn}$ is a homomorphism. So $A_n$ is closed under products and inverses.
+
+  *The halves have equal size.* Put $t = (1\,2)$. For $\sigma \in A_n$ we have $\operatorname{sgn}(t\sigma) = -1$, so $\sigma \mapsto t\sigma$ maps $A_n$ into $O$; likewise $\tau \mapsto t\tau$ maps $O$ into $A_n$. The two maps are inverse to each other, because $t(t\sigma) = t^2\sigma = \sigma$. So $|A_n| = |O|$, and since $|A_n| + |O| = n!$, each is $n!/2$.
+
+  *Index and normality.* The bijection shows $O = tA_n$; the same argument with right multiplication shows $O = A_n t$. So $A_n$ has exactly two left cosets, $A_n$ and $O$, and its index is $2$. A subgroup of index $2$ is normal ([[grp.cosets.index-two-normal]]). Here this can also be seen directly. The left cosets of $A_n$ are $A_n$ and $O$, and so are its right cosets. For any $g \in S_n$, the left coset $gA_n$ and the right coset $A_n g$ both contain $g$, so each is whichever of $A_n$ and $O$ contains $g$; hence $gA_n = A_n g$ for every $g$, which is normality.
+source:
+  path: lessons/groups/permutations/06-alternating-group.md
+  first: 211
+  last: 229
+cited_uses:
+- atom: grp.cosets.index-two-normal
+  citation: '[[grp.permutations.sign]] (only that $\operatorname{sgn}$ is multiplicative and $\operatorname{sgn}(t)
+    = -1$), [[grp.cosets.index-two-normal]].'
+- atom: grp.permutations.sign
+  citation: '[[grp.permutations.sign]] (only that $\operatorname{sgn}$ is multiplicative and $\operatorname{sgn}(t)
+    = -1$), [[grp.cosets.index-two-normal]].'
+legacy_target: grp.permutations.alternating-group
+references:
+- grp.cosets.index-two-normal
+- grp.permutations.sign
+annotations:
+  uses_note:
+  - '[[grp.permutations.sign]] (only that $\operatorname{sgn}$ is multiplicative and $\operatorname{sgn}(t)
+    = -1$), [[grp.cosets.index-two-normal]].'
+  packaging:
+  - 'Direct: a bijection between two halves of a finite set.'

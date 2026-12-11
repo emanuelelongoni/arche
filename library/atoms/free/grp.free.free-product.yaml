@@ -1,0 +1,38 @@
+id: grp.free.free-product
+kind: definition
+cluster: free
+status: draft
+body: |-
+  **Definition (free product; sequences, reduced sequences, the group $\ast_{i} G_i$).** Let $(G_i)_{i \in I}$ be a family of groups.
+
+  *The universal property.* A *free product* of the family is a group $P$ together with homomorphisms $j_i \colon G_i \to P$, one for each $i \in I$, such that: for every group $K$ and every family of homomorphisms $f_i \colon G_i \to K$, $i \in I$, there is exactly one homomorphism $f \colon P \to K$ with $f \circ j_i = f_i$ for every $i \in I$. The homomorphisms $j_i$ are the *canonical maps*, and $f$ is the homomorphism *induced by* the $f_i$. For two groups: a free product of $G$ and $H$ is a group $P$ with homomorphisms $j_G \colon G \to P$ and $j_H \colon H \to P$ through which every pair of homomorphisms $f_G \colon G \to K$, $f_H \colon H \to K$ factors, by exactly one $f \colon P \to K$.
+
+  *Sequences.* A *letter* is a pair $(i, g)$ with $i \in I$ and $g \in G_i$; it is a *letter of $G_i$*, and it is an *identity letter* if $g = e$. Letters of different factors are different, even when the groups have elements in common, and even when $G_i$ and $G_j$ are the same group for $i \ne j$. A *sequence* is a word over the alphabet of all letters ([[grp.free.words-over-an-alphabet]]), written $[a_1, a_2, \dots, a_k]$; its length is $k$, the empty sequence is $[\,]$, and $uv$ is the concatenation of $u$ and $v$. When it is clear which factor each term belongs to, a letter $(i, g)$ is written $g$.
+
+  *Steps.* There are two kinds of rewriting step on sequences:
+
+  - (D) delete an identity letter;
+  - (M) replace two neighbouring letters $(i, g), (i, h)$ of the same factor by the one letter $(i, gh)$.
+
+  A sequence is *reduced* if no step applies to it: it has no identity letter, and no two neighbouring letters of the same factor. Write $w \to^\ast v$ if finitely many steps (possibly none) lead from $w$ to $v$, as in [[grp.free.rewriting-system]]. A subword of a reduced sequence is reduced. The *formal inverse* of $w = [(i_1, g_1), \dots, (i_k, g_k)]$ is $w^{-1} = [(i_k, g_k^{-1}), \dots, (i_1, g_1^{-1})]$; it is reduced when $w$ is.
+
+  *The group of reduced sequences.* By [[grp.free.free-product-normal-form]], every sequence $w$ rewrites to exactly one reduced sequence $\rho(w)$. The group $\ast_{i \in I}\, G_i$ is the set of reduced sequences with the product
+
+  $$u \cdot v = \rho(uv),$$
+
+  together with the maps $\iota_i \colon G_i \to \ast_{i}\, G_i$ given by $\iota_i(g) = [(i, g)]$ for $g \ne e$ and $\iota_i(e) = [\,]$. For two groups it is written $G \ast H$, with $\iota_G$ and $\iota_H$. That it is a group and a free product of the family is [[grp.free.free-product-normal-form]]. Since every free product of the family is isomorphic to it in exactly one way that respects the canonical maps ([[grp.free.free-product-unique]]), "the free product" is used for any of them.
+source:
+  path: lessons/groups/free/11-free-products.md
+  first: 116
+  last: 135
+references:
+- grp.free.free-product-normal-form
+- grp.free.free-product-unique
+- grp.free.rewriting-system
+- grp.free.words-over-an-alphabet
+relations:
+- relation: contrasts-with
+  target: grp.products.direct-product
+  reason: A pair of homomorphisms out of G and H combines to one out of G x H only when the two images
+    commute elementwise, and to one out of G * H always; a pair of homomorphisms into G and H always combines
+    to one into G x H.

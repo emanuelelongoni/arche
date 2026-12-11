@@ -1,0 +1,48 @@
+id: grp.products.semidirect-intermediate-subgroups.proof-dedekind-law
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof of the theorem on intermediate subgroups and quotients: Dedekind's law.**
+
+  *Idea.* Intersect the factorisation $G = NH$ with $K$: since $N$ lies in $K$, Dedekind's law gives $K = N(K \cap H)$.
+
+  Dedekind's law ([[grp.cosets.dedekind-law]]) says that for subgroups $X, Y, Z$ with $X \le Z$,
+
+  $$X(Y \cap Z) = XY \cap Z \qquad\text{and}\qquad (Y \cap Z)X = YX \cap Z .$$
+
+  *Part 1, the decomposition.* Let $N \le K \le G$. Since $N \trianglelefteq G$ and $N \le K$, $N \trianglelefteq K$. The subgroup $K \cap H$ of $K$ meets $N$ in a subset of $N \cap H = \lbrace e \rbrace$. With $X = N$, $Y = H$, $Z = K$, the first form of the law gives $N(H \cap K) = NH \cap K = G \cap K = K$. So $K = N \rtimes (K \cap H)$.
+
+  *Part 1, the bijection.* For a subgroup $L$ of $H$, $NL$ is a subgroup because $N$ is normal ([[grp.homs.second-isomorphism]], part 1), and it contains $N$. With $X = L$, $Y = N$, $Z = H$ (so $X \le Z$), the second form gives $(N \cap H) L = NL \cap H$; the left side is $L$. So $L \mapsto NL \mapsto NL \cap H$ returns $L$, and $K \mapsto K \cap H \mapsto N(K \cap H)$ returns $K$ by the decomposition just proved.
+
+  *Part 1, normality.* If $K \trianglelefteq G$ then for $h \in H$, $h(K \cap H)h^{-1} \subseteq K \cap H$, so $K \cap H \trianglelefteq H$. Conversely let $L \trianglelefteq H$. Every element of $G$ is $nh$, and conjugation by $nh$ is conjugation by $h$ followed by conjugation by $n$, so it suffices to conjugate an element $ml$ of $NL$ ($m \in N$, $l \in L$) by each kind. For $h \in H$: $h\, ml\, h^{-1} = (h m h^{-1})(h l h^{-1}) \in NL$. For $n \in N$: $n\, m l\, n^{-1} = n\, m\, (l n^{-1} l^{-1})\, l$, and $l n^{-1} l^{-1} \in N$, so this lies in $NL$. So $NL \trianglelefteq G$.
+
+  *Part 2.* Let $M \trianglelefteq G$ with $M \le N$. Conjugating a coset $nM$ by $gM$ gives $gng^{-1}M$, with $gng^{-1} \in N$, so $N/M \trianglelefteq G/M$. The product set $HM$ is a subgroup containing $M$, because $M$ is normal, and $HM/M$ is a subgroup of $G/M$. Their product is $NHM/M = G/M$, since $NH = G$. A coset $xM$ lies in both $N/M$ and $HM/M$ exactly when $x \in N$ and $x \in HM$ (both contain $M$), so the intersection is $(N \cap HM)/M$. With $X = M$, $Y = H$, $Z = N$ (so $X \le Z$), the second form of the law gives $(H \cap N) M = HM \cap N$; the left side is $M$. So $(N/M) \cap (HM/M)$ is trivial and $G/M = (N/M) \rtimes (HM/M)$. Finally, by the second isomorphism theorem $HM/M \cong H/(H \cap M)$ through $h(H \cap M) \mapsto hM$, and $H \cap M \subseteq H \cap N = \lbrace e \rbrace$, so $h \mapsto hM$ is an isomorphism $H \to HM/M$. $\blacksquare$
+source:
+  path: lessons/groups/products/08-internal-semidirect-product.md
+  first: 399
+  last: 418
+cited_uses:
+- atom: grp.cosets.dedekind-law
+  citation: '[[grp.cosets.dedekind-law]], [[grp.homs.second-isomorphism]], [[grp.cosets.normal-subgroup]],
+    [[grp.cosets.quotient-group]].'
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.cosets.dedekind-law]], [[grp.homs.second-isomorphism]], [[grp.cosets.normal-subgroup]],
+    [[grp.cosets.quotient-group]].'
+- atom: grp.cosets.quotient-group
+  citation: '[[grp.cosets.dedekind-law]], [[grp.homs.second-isomorphism]], [[grp.cosets.normal-subgroup]],
+    [[grp.cosets.quotient-group]].'
+- atom: grp.homs.second-isomorphism
+  citation: '[[grp.cosets.dedekind-law]], [[grp.homs.second-isomorphism]], [[grp.cosets.normal-subgroup]],
+    [[grp.cosets.quotient-group]].'
+legacy_target: grp.products.semidirect-intermediate-subgroups
+references:
+- grp.cosets.dedekind-law
+- grp.cosets.normal-subgroup
+- grp.cosets.quotient-group
+- grp.homs.second-isomorphism
+annotations:
+  uses_note:
+  - '[[grp.cosets.dedekind-law]], [[grp.homs.second-isomorphism]], [[grp.cosets.normal-subgroup]], [[grp.cosets.quotient-group]].'
+  packaging:
+  - Direct.

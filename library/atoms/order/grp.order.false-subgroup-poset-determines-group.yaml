@@ -1,0 +1,21 @@
+id: grp.order.false-subgroup-poset-determines-group
+kind: refuted-claim
+cluster: order
+status: draft
+body: |-
+  **False: "groups with isomorphic subgroup posets are isomorphic."**
+
+  *Why it is tempting.* By statement 3 of [[grp.order.maps-induced-on-subgroups]], isomorphic groups have isomorphic subgroup posets, and the subgroup poset carries a great deal: by [[grp.order.subgroups-of-cyclic-as-divisors]] it records the divisor structure of a cyclic group.
+
+  *Witnesses.* $C_2$ and $C_3$: each subgroup poset is a chain of two elements. $S_3$ and $C_3 \times C_3$: a least element, a greatest element and four pairwise incomparable elements between ([[grp.order.eg-s3-and-c3xc3]]). Of equal order: $C_8 \times C_2$ and the modular group $M_{16} = \langle a, b \mid a^8 = b^2 = e,\ b a b^{-1} = a^5 \rangle$ of order $16$ ([[grp.pgroups.modular-group]]), which is not abelian; Exercise 11 gives the isomorphism and shows that $16$ is the smallest order at which two non-isomorphic groups of the same order have isomorphic subgroup posets.
+
+  *Where the argument fails.* The poset records which subgroups contain which, and nothing about the elements: not the orders of the subgroups, nor how elements multiply. Statement 3 transports along a group isomorphism, and nothing transports back along an isomorphism of posets.
+source:
+  path: lessons/groups/order/05-order-isomorphism.md
+  first: 454
+  last: 462
+references:
+- grp.order.eg-s3-and-c3xc3
+- grp.order.maps-induced-on-subgroups
+- grp.order.subgroups-of-cyclic-as-divisors
+- grp.pgroups.modular-group

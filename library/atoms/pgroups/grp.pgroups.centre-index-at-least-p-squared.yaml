@@ -1,0 +1,21 @@
+id: grp.pgroups.centre-index-at-least-p-squared
+kind: statement
+cluster: pgroups
+status: draft
+body: |-
+  **Theorem (the centre has index at least $p^2$).** Let $G$ be a finite $p$-group that is not abelian. Then $[G : Z(G)] \ge p^2$. Consequently, for $n \ge 1$, no group of order $p^n$ has a centre of order $p^{n-1}$.
+
+  The proof of the first statement shows more: in any group whatever, the index of the centre is never a prime.
+source:
+  path: lessons/groups/pgroups/01-centre.md
+  first: 137
+  last: 141
+references: []
+relations:
+- relation: uses
+  target: grp.cosets.quotient-by-centre-cyclic
+  reason: Proof A rules out index p because a group of prime order is cyclic.
+- relation: generalises
+  target: grp.pgroups.order-p-squared
+  reason: If a group of order p^2 were non-abelian its centre would have index at least p^2, so it would
+    be trivial, against grp.pgroups.centre-nontrivial.

@@ -1,0 +1,18 @@
+id: grp.foundations.eg-subgroups-of-c30-and-prime-powers
+kind: example
+cluster: foundations
+status: draft
+body: |-
+  **Example (two shapes: $C_{30}$ and $C_{32}$).** *A cube.* $30 = 2 \cdot 3 \cdot 5$, and a positive divisor of $30$ is the product of a subset of $\lbrace 2, 3, 5 \rbrace$; $c \mid c'$ exactly when the subset for $c$ lies inside the subset for $c'$. So $C_{30}$ has $2^3 = 8$ subgroups, and its subgroup lattice is the lattice of subsets of a three-element set, drawn as a cube: $\lbrace e \rbrace$ at the bottom; the subgroups of orders $2, 3, 5$ above it; those of orders $6, 10, 15$ above those; $C_{30}$ at the top. Each subgroup of order $6$, $10$ or $15$ covers exactly two of the orders $2, 3, 5$.
+
+  *A chain.* The positive divisors of $32 = 2^5$ are $1, 2, 4, 8, 16, 32$, and any two of them are comparable for divisibility. So $C_{32} = \langle g \rangle$ has six subgroups in a single chain,
+
+  $$\lbrace e \rbrace = \langle g^{32} \rangle \subsetneq \langle g^{16} \rangle \subsetneq \langle g^{8} \rangle \subsetneq \langle g^{4} \rangle \subsetneq \langle g^{2} \rangle \subsetneq \langle g \rangle ,$$
+
+  of orders $1, 2, 4, 8, 16, 32$. The same happens for every cyclic group of prime-power order; [[grp.foundations.chain-of-subgroups-cyclic]] says these are the only finite groups with this shape.
+source:
+  path: lessons/groups/foundations/11-subgroups-of-cyclic.md
+  first: 406
+  last: 414
+references:
+- grp.foundations.chain-of-subgroups-cyclic

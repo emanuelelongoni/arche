@@ -1,0 +1,14 @@
+id: grp.sylow.false-unitriangular-for-other-primes.witness
+kind: witness
+cluster: sylow
+status: draft
+body: |-
+  $GL_2(\mathbb{F}_3)$ and $r = 2$. The unitriangular group has order $3$, while the Sylow $2$-subgroups have order $16$ (previous example). None of them lies even in the upper triangular group $B$, which has order $12$. A smaller witness: $GL_2(\mathbb{F}_2)$ has order $6$ and $r = 3$, while its unitriangular group has order $2$; and in $GL_1(\mathbb{F}_3)$, of order $2$, the unitriangular group is trivial.
+
+  *Where the argument fails.* Part 1 of the theorem on $GL_n$ rests on the factors $q^j - 1$ being prime to the characteristic $p$. For another prime $r$ they carry the whole $r$-part of the order: in $GL_2(\mathbb{F}_3)$, $(3 - 1)(3^2 - 1) = 16$. And the embedding proof uses $GL_N(\mathbb{F}_p)$ with $p$ the prime of the Sylow subgroup sought; a different prime needs a different field.
+source:
+  path: lessons/groups/sylow/05-sylow-in-concrete-groups.md
+  first: 399
+  last: 407
+refutes: grp.sylow.false-unitriangular-for-other-primes
+references: []

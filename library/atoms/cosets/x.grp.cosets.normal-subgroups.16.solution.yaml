@@ -1,0 +1,30 @@
+id: x.grp.cosets.normal-subgroups.16.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** (a) $\lbrace (1\,3), (1\,2\,3), (1\,3\,2), (2\,3) \rbrace$. (b) Three: exactly the pairs with $Y = H$.
+
+  (a) $(1\,3)H = \lbrace (1\,3), (1\,2\,3) \rbrace$, as in [[grp.cosets.eg-product-of-cosets-in-s3]]. Multiplying on the left by $e$ gives these two, and by $(1\,2)$ gives $(1\,2)(1\,3) = (1\,3\,2)$ and $(1\,2)(1\,2\,3) = (2\,3)$.
+
+  (b) Let $X = aH$ and $Y = bH$. Using associativity, $XY = a H b H = ab\,(b^{-1} H b) H$. Left multiplication by $ab$ is a bijection, so $|XY| = |(b^{-1} H b) H|$, and by the product formula ([[grp.cosets.product-formula]]) this is $|H|^2 / |b^{-1} H b \cap H|$. If $b^{-1} H b = H$, this is $2$ and $XY = ab\,HH = abH$, a left coset. If not, $b^{-1} H b$ is another subgroup of order $2$, meeting $H$ only in $e$, so $|XY| = 4$ and $XY$ is not a coset. Now $b^{-1} (1\,2) b$ is the transposition $(b^{-1}(1)\ \ b^{-1}(2))$, which is $(1\,2)$ exactly when $b^{-1}$ maps $\lbrace 1, 2 \rbrace$ to itself, that is when $b \in H$, that is when $Y = H$. So $XY$ is a coset for the three pairs $(X, H)$ and for none of the other six.
+source:
+  path: lessons/groups/cosets/08-normal-subgroups.md
+  first: 754
+  last: 774
+solves: x.grp.cosets.normal-subgroups.16
+techniques: []
+references:
+- grp.cosets.eg-product-of-cosets-in-s3
+- grp.cosets.move-past-normal
+- grp.cosets.normal-subgroup
+- grp.cosets.product-formula
+- grp.cosets.quotient-group
+annotations:
+  technique_note:
+  - None from the registry. The solution moves $b$ to the left past $H$, which turns $H$ into the conjugate
+    $b^{-1} H b$, and then counts with the product formula.
+  related_uses:
+  - 'For a normal subgroup the same rearrangement gives $(aN)(bN) = abN$ for all pairs: condition 7 of
+    [[grp.cosets.normal-subgroup]], and the multiplication of [[grp.cosets.quotient-group]]. The rearrangement
+    is [[grp.cosets.move-past-normal]] applied to a subgroup that is not normal.'

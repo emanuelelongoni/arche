@@ -1,0 +1,37 @@
+id: x.grp.pgroups.class-two-and-order-p-cubed.06.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  (a) By part 2 of [[grp.pgroups.class-two-identities]], $[x, yz] = [x, y][x, z]$, so the map is a homomorphism, and its values are commutators, so they lie in $G'$. Its kernel is the set of $y$ with $[x, y] = e$, that is, with $xy = yx$: the centraliser $C_G(x)$.
+
+  (b) For $g \in G$, $g x g^{-1} = [g, x]\, x$ (from $gx = [g, x]\, xg$), and $[g, x] = [x, g]^{-1}$. As $g$ runs over $G$, $[x, g]$ runs over $I_x$, so $[g, x]$ runs over the inverses of the elements of $I_x$, which make up $I_x$ again because $I_x$ is a subgroup. So the class of $x$ is $\lbrace [g, x]\, x : g \in G \rbrace = I_x\, x$.
+
+  (c) Right multiplication by $x$ is injective, so the class of $x$ has $|I_x|$ elements. $I_x$ is a subgroup of $G'$, so if $G'$ is finite then $|I_x|$ divides $|G'|$ by Lagrange's theorem. If $|G'| = p$ the divisors are $1$ and $p$. (By [[grp.homs.first-isomorphism]] also $|I_x| = [G : C_G(x)]$, which is the orbit–stabiliser count of the same class.)
+source:
+  path: lessons/groups/pgroups/09-class-two-and-order-p-cubed.md
+  first: 555
+  last: 576
+solves: x.grp.pgroups.class-two-and-order-p-cubed.06
+techniques:
+- atom: tech.compute-with-central-commutators
+  citation: '[[tech.compute-with-central-commutators]].'
+references:
+- grp.homs.first-isomorphism
+- grp.pgroups.central-quotient-of-order-p-squared
+- grp.pgroups.class-two-identities
+- tech.compute-with-central-commutators
+- x.grp.pgroups.counting-subgroups.10
+annotations:
+  technique_note:
+  - '[[tech.compute-with-central-commutators]].'
+  related_uses:
+  - Proof B of [[grp.pgroups.central-quotient-of-order-p-squared]] uses the same homomorphism; the solution
+    of [[x.grp.pgroups.counting-subgroups.10]] uses it to rule out abelian subgroups. In every group the
+    class of $x$ lies in the coset $G' x$, since $g x g^{-1} = [g, x]\, x$; what fails without $G' \le
+    Z(G)$ is that the class is $I x$ for a subgroup $I$. In $S_3$ the class of $(1\,2\,3)$ is $\lbrace
+    (1\,2\,3), (1\,3\,2) \rbrace$; a right coset $H (1\,2\,3)$ equal to it would need $H = \lbrace e,
+    (1\,3\,2)(1\,2\,3)^{-1} \rbrace = \lbrace e, (1\,2\,3) \rbrace$, and a left coset $(1\,2\,3) H$ would
+    need $H = \lbrace e, (1\,2\,3)^{-1} (1\,3\,2) \rbrace = \lbrace e, (1\,2\,3) \rbrace$, which is not
+    a subgroup, as $(1\,2\,3)^2 = (1\,3\,2)$. (The class of a transposition, by contrast, is the coset
+    $A_3\,(1\,2)$.)

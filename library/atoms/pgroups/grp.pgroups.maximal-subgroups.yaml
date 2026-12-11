@@ -1,0 +1,32 @@
+id: grp.pgroups.maximal-subgroups
+kind: statement
+cluster: pgroups
+status: draft
+body: |-
+  **Theorem (maximal subgroups).** Let $G$ be a finite $p$-group with $G \ne \lbrace e \rbrace$.
+
+  1. Every subgroup $H \ne G$ lies in at least one maximal subgroup of $G$. In particular $G$ has a maximal subgroup.
+  2. A subgroup $M$ of $G$ is maximal if and only if $[G : M] = p$.
+  3. Every maximal subgroup $M$ is normal in $G$, and $G/M$ is cyclic of order $p$.
+
+  Part 1 holds in every finite group: among the subgroups $K$ with $H \le K \ne G$, of which $H$ is one, choose one of largest order; no subgroup lies strictly between it and $G$. In part 2, the direction "index $p$ implies maximal" holds in every finite group, by the multiplicativity of the index. Part 3, and the other direction of part 2, fail for groups that are not $p$-groups ([[grp.pgroups.false-maximal-subgroups-normal-in-general]], [[grp.pgroups.false-maximal-subgroups-prime-index]]).
+source:
+  path: lessons/groups/pgroups/05-normalisers-grow.md
+  first: 189
+  last: 197
+references:
+- grp.pgroups.false-maximal-subgroups-normal-in-general
+- grp.pgroups.false-maximal-subgroups-prime-index
+relations:
+- relation: uses
+  target: grp.actions.smallest-prime-index
+  reason: In a group of order a power of p the only prime dividing the order is p, so a subgroup of index
+    p is normal; this is Exercise 4, and it is half of the statement about maximal subgroups of a p-group.
+- relation: uses
+  target: grp.pgroups.normalisers-grow
+  reason: Proof A of the theorem on maximal subgroups applies the theorem on normalisers to a maximal
+    subgroup and concludes that its normaliser is G.
+- relation: specialises
+  target: grp.nilpotent.maximal-subgroups-normal
+  reason: A maximal subgroup of a nilpotent group is normal of prime index; for a group of order p^n the
+    prime is p.

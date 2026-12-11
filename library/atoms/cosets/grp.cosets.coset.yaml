@@ -1,0 +1,22 @@
+id: grp.cosets.coset
+kind: definition
+cluster: cosets
+status: draft
+body: '**Definition (cosets).** Let $H \le G$ and $g \in G$. The *left coset* of $H$ containing $g$ is
+  $gH = \lbrace gh : h \in H \rbrace$, and the *right coset* is $Hg = \lbrace hg : h \in H \rbrace$. An
+  element $g$ is a *representative* of the coset $gH$ (of the coset $Hg$). Since $g = ge = eg$, each coset
+  contains its representative.'
+source:
+  path: lessons/groups/cosets/01-cosets.md
+  first: 122
+  last: 126
+references: []
+relations:
+- relation: specialises
+  target: grp.actions.orbits-partition
+  reason: Let H act on G by h·g = g h^{-1}; the orbit of g is gH, so the partition of G into left cosets
+    is the partition of a set into orbits (Proof C).
+- relation: uses
+  target: grp.order.equivalence-from-subset
+  reason: The left cosets of a subgroup H are the classes of the relation x^{-1} y ∈ H, so the statement
+    that they partition the group is a case of the two theorems of this lesson.

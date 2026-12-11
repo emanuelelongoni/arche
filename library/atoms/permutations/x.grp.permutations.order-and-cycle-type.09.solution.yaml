@@ -1,0 +1,30 @@
+id: x.grp.permutations.order-and-cycle-type.09.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  (a) By part 2 of [[grp.permutations.power-of-a-cycle]], $\sigma^m$ is a product of $d = \gcd(k, m)$ disjoint cycles of length $k/d$. It is a single $k$-cycle exactly when $d = 1$.
+
+  (b) The permutations $\sigma^0, \dots, \sigma^{k-1}$ are distinct, because $\sigma$ has order $k$ (part 1). By (a), $\sigma^m$ with $0 \le m \le k-1$ is a $k$-cycle exactly when $\gcd(k, m) = 1$. The exponent $m = 0$ gives $e$, and $\gcd(k, 0) = k \ne 1$. The exponents from $1$ to $k - 1$ coprime to $k$ are the $\varphi(k)$ integers from $1$ to $k$ coprime to $k$, since $k$ itself is not coprime to $k \ge 2$.
+
+  (c) If $\sigma^m$ is a $k$-cycle then $\gcd(k, m) = 1$ by (a), so there are integers $u, v$ with $um + vk = 1$. Then $(\sigma^m)^u = \sigma^{um} = \sigma^{1 - vk} = \sigma \cdot (\sigma^k)^{-v} = \sigma$. $\blacksquare$
+source:
+  path: lessons/groups/permutations/02-order-and-cycle-type.md
+  first: 593
+  last: 614
+solves: x.grp.permutations.order-and-cycle-type.09
+techniques:
+- atom: tech.bezout-on-exponents
+  citation: '[[tech.bezout-on-exponents]] in (c).'
+references:
+- grp.foundations.order-of-power
+- grp.permutations.centraliser-of-n-cycle
+- grp.permutations.power-of-a-cycle
+- tech.bezout-on-exponents
+annotations:
+  technique_note:
+  - '[[tech.bezout-on-exponents]] in (c).'
+  related_uses:
+  - Part (b) is the count of generators of a cyclic group of order $k$ ([[grp.foundations.order-of-power]]),
+    seen inside $S_k$; part (c) is used to show that the centraliser of an $n$-cycle is the cyclic group
+    it generates ([[grp.permutations.centraliser-of-n-cycle]]).

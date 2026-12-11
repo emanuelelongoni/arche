@@ -1,0 +1,29 @@
+id: grp.actions.conjugator-fibre.proof
+cluster: actions
+kind: proof
+status: draft
+source:
+  path: lessons/groups/actions/02-orbit-stabiliser.md
+  first: 108
+  last: 114
+body: For conjugation, the stabiliser of a consists precisely of the elements commuting with a. Applying
+  the transporter lemma with known solution h gives the coset h C_G(a).
+proves: grp.actions.conjugator-fibre
+references:
+- grp.actions.transporter-is-coset
+- grp.cosets.centraliser
+requires:
+- atom: grp.actions.transporter-is-coset
+  capability: apply
+  reason: Identifies all elements carrying a to b.
+- atom: grp.actions.conjugation-action
+  capability: apply
+  reason: Turns gag⁻¹ into the action on a.
+steps:
+- id: identify
+  output: stabiliser of a equals C_G(a)
+- id: translate
+  after:
+  - identify
+  technique: tech.undo-one-solution
+  output: h C_G(a)

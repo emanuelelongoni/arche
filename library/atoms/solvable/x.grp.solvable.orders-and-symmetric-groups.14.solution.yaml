@@ -1,0 +1,26 @@
+id: x.grp.solvable.orders-and-symmetric-groups.14.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  (a) A composition factor is a simple group. If its order is odd, it is solvable by the odd order theorem, and a simple solvable group is cyclic of prime order ([[grp.solvable.solvable-simple-is-prime-order]]).
+
+  (b) If $|G|$ were even, $G$ would have an element of order $2$ by Cauchy's theorem ([[grp.actions.cauchy]]). So $|G|$ is odd and $G$ is solvable.
+
+  (c) The first part is the contrapositive of the odd order theorem. For the second, $H/K$ is a non-abelian finite simple group, so by [[grp.solvable.odd-order-equivalent-forms]] (statement 3) it contains an element of order $2$.
+source:
+  path: lessons/groups/solvable/05-orders-and-symmetric-groups.md
+  first: 760
+  last: 781
+solves: x.grp.solvable.orders-and-symmetric-groups.14
+techniques: []
+references:
+- grp.actions.cauchy
+- grp.solvable.odd-order-equivalent-forms
+- grp.solvable.solvable-simple-is-prime-order
+annotations:
+  technique_note:
+  - None from the registry. Each part applies the odd order theorem, or one of its equivalent forms, together
+    with Cauchy's theorem.
+  related_uses:
+  - '[[grp.solvable.odd-order-equivalent-forms]]; Exercise 11.'

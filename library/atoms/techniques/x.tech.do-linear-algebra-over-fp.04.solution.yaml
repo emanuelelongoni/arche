@@ -1,0 +1,29 @@
+id: x.tech.do-linear-algebra-over-fp.04.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* For an abelian $G$ the move would give the answer at once: $G$ would be a vector space over $\mathbb{F}_3$, of order $3^n$. But commutativity is not given, and it can fail ([[tech.do-linear-algebra-over-fp.false-exponent-p-is-enough]]), so the vector-space argument is not available. The question is about which primes divide $|G|$, and a theorem that produces elements of prime order answers that.
+
+  **Answer.** None exists: every such group has order a power of $3$.
+
+  Let $G$ be a finite group in which every element other than $e$ has order $3$, and suppose a prime $q$ divides $|G|$. By Cauchy's theorem ([[grp.actions.cauchy]]) $G$ has an element of order $q$. Every element other than $e$ has order $3$, so $q = 3$. Hence $3$ is the only prime dividing $|G|$, and $|G|$ is a power of $3$.
+
+  The Heisenberg group of order $27$ satisfies the hypothesis without being abelian, so the vector-space argument could not have covered every case.
+source:
+  path: lessons/techniques/do-linear-algebra-over-fp.md
+  first: 298
+  last: 317
+solves: x.tech.do-linear-algebra-over-fp.04
+techniques: []
+references:
+- grp.actions.cauchy
+- grp.pgroups.p-group-iff-prime-power-order
+- grp.zoo.heisenberg-p-exponent
+- tech.do-linear-algebra-over-fp.false-exponent-p-is-enough
+annotations:
+  technique_note:
+  - None from the registry. The solution applies Cauchy's theorem directly.
+  related_uses:
+  - '[[grp.pgroups.p-group-iff-prime-power-order]]; [[grp.zoo.heisenberg-p-exponent]]; Exercise 2, where
+    the same hypothesis with $2$ in place of $3$ gives commutativity.'

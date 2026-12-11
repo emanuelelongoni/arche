@@ -1,0 +1,47 @@
+id: x.grp.abelian.not-sums-of-cyclics.16.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  (a) $A/T$ is torsion-free (part 2 of [[grp.abelian.torsion-subgroup]]), and a torsion-free direct sum of cyclic groups is free abelian (part 1 of [[grp.abelian.properties-of-sums-of-cyclics]]). Let $\lbrace \beta_i : i \in I \rbrace$ be a basis of $A/T$, and for each $i$ choose $a_i \in A$ with $a_i + T = \beta_i$. Let $C = \langle a_i : i \in I \rangle$.
+
+  *$T + C = A$.* Let $a \in A$. Write $a + T = \sum_i c_i \beta_i$ with integers $c_i$, finitely many non-zero. Then $a - \sum_i c_i a_i$ has class $0$ in $A/T$, so it lies in $T$, and $a \in T + C$.
+
+  *$T \cap C = 0$.* Let $x = \sum_i c_i a_i \in T$. Its class in $A/T$ is $\sum_i c_i \beta_i = 0$, so every $c_i = 0$ because the $\beta_i$ are independent. Hence $x = 0$.
+
+  So $A = T \oplus C$. $\blacksquare$
+
+  For an infinite basis the proof chooses one $a_i$ for every $i$ at once, an instance of the axiom of choice.
+
+  (b) No. Take $A = \mathbb{Q}$. Then $T = 0$ is a direct summand, and $A/T = \mathbb{Q}$ is not a direct sum of cyclic groups ([[grp.abelian.q-not-sum-of-cyclics]]). A witness with $T \ne 0$: $A = \mathbb{Z}/2 \oplus \mathbb{Q}$, with $T = \mathbb{Z}/2 \oplus 0$.
+
+  *What (a) says about $\prod_p \mathbb{Z}/p\mathbb{Z}$.* There $T$ is not a summand, so $P/T$ is not a direct sum of cyclic groups; this agrees with part 3 of [[grp.abelian.torsion-need-not-split]], which says that $P/T$ is divisible.
+source:
+  path: lessons/groups/abelian/12-not-sums-of-cyclics.md
+  first: 926
+  last: 954
+solves: x.grp.abelian.not-sums-of-cyclics.16
+techniques:
+- atom: tech.extend-from-a-free-basis
+  citation: '[[tech.split-with-a-section]] (the $a_i$ define a homomorphism $A/T \to A$ back from the
+    quotient), [[tech.extend-from-a-free-basis]].'
+- atom: tech.split-with-a-section
+  citation: '[[tech.split-with-a-section]] (the $a_i$ define a homomorphism $A/T \to A$ back from the
+    quotient), [[tech.extend-from-a-free-basis]].'
+references:
+- grp.abelian.false-every-surjection-splits
+- grp.abelian.finitely-generated-structure
+- grp.abelian.properties-of-sums-of-cyclics
+- grp.abelian.q-not-sum-of-cyclics
+- grp.abelian.surjection-onto-free-splits
+- grp.abelian.torsion-need-not-split
+- grp.abelian.torsion-subgroup
+- tech.extend-from-a-free-basis
+- tech.split-with-a-section
+annotations:
+  technique_note:
+  - '[[tech.split-with-a-section]] (the $a_i$ define a homomorphism $A/T \to A$ back from the quotient),
+    [[tech.extend-from-a-free-basis]].'
+  related_uses:
+  - '[[grp.abelian.surjection-onto-free-splits]], which is the same argument for a finite basis; part
+    1 of [[grp.abelian.finitely-generated-structure]]; [[grp.abelian.false-every-surjection-splits]].'

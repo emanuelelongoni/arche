@@ -1,0 +1,36 @@
+id: x.grp.products.goursat.08.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** $S_3 \times C_2$ has $16$ subgroups, of which $4$ are not products. $S_3 \times C_3$ has $14$, of which $2$ are not products.
+
+  By [[grp.products.goursat]], choose a section of each factor with isomorphic quotients, then an isomorphism. The sections of $S_3$, sorted by quotient, are: $6$ with trivial quotient, $4$ with quotient of order $2$, $1$ with quotient $C_3$, $1$ with quotient $S_3$ ([[grp.products.eg-count-subgroups-of-s3-squared]]). The sections of $C_2$ are $1/1$ and $C_2/C_2$ (trivial quotient) and $C_2/1$; those of $C_3$ are $1/1$ and $C_3/C_3$ (trivial) and $C_3/1$.
+
+  $S_3 \times C_2$: trivial quotients give $6 \times 2 = 12$ products. Quotient of order $2$: $4$ sections of $S_3$, $1$ of $C_2$, $1$ isomorphism each: $4$ subgroups, namely the three subgroups $\langle (t, a) \rangle$ for a transposition $t$, and the graph of the sign map ([[x.grp.products.goursat.03]]). Total $16$.
+
+  $S_3 \times C_3$: trivial quotients give $6 \times 2 = 12$ products. Quotient $C_3$: one section on each side and $2$ isomorphisms $A_3 \to C_3$ (as many as the automorphisms of $C_3$, [[grp.homs.aut-of-cyclic]]), giving $2$ subgroups of order $3$, $\langle ((1\,2\,3), c) \rangle$ and $\langle ((1\,2\,3), c^2) \rangle$ for a generator $c$ of $C_3$. Quotients of orders $2$ and $6$ do not occur in $C_3$. Total $14$.
+
+  Since $S_3 \times C_2$ is isomorphic to the symmetry group $D_6$ of a regular hexagon ([[grp.products.eg-s3-times-c2-is-d6]]), $D_6$ has $16$ subgroups.
+source:
+  path: lessons/groups/products/05-goursat.md
+  first: 671
+  last: 692
+solves: x.grp.products.goursat.08
+techniques:
+- atom: tech.count-by-successive-choices
+  citation: '[[tech.count-by-successive-choices]]: a section of the first factor, then a matching section
+    of the second, then an isomorphism.'
+references:
+- grp.homs.aut-of-cyclic
+- grp.products.eg-count-subgroups-of-s3-squared
+- grp.products.eg-s3-times-c2-is-d6
+- grp.products.goursat
+- tech.count-by-successive-choices
+- x.grp.products.goursat.03
+annotations:
+  technique_note:
+  - '[[tech.count-by-successive-choices]]: a section of the first factor, then a matching section of the
+    second, then an isomorphism.'
+  related_uses:
+  - '[[grp.products.eg-count-subgroups-of-s3-squared]]; Exercises 15 and 17.'

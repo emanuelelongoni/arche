@@ -1,0 +1,44 @@
+id: x.grp.cosets.index-two.16.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  (a) $|G|$ is even, so, as in Exercise 15(c), the number of elements with $x^2 = e$ is even and at least $2$; take $t \ne e$ among them.
+
+  (b) For every $x$, $tx \ne x$, since otherwise $t = e$. And $\lambda_t(\lambda_t(x)) = t t x = x$. So $\lambda_t$ moves every point, and moves it to a point that it sends back: the cycles of $\lambda_t$ all have length $2$. The $2m$ elements of $G$ fall into $m$ such cycles.
+
+  (c) Number the elements of $G$ from $1$ to $2m$, so that each $\lambda_g$ becomes an element of $S_{2m}$. Then $\lambda_{gh} = \lambda_g \lambda_h$, because $(gh)x = g(hx)$, so $g \mapsto \lambda_g$ is a homomorphism from $G$ to $S_{2m}$ ([[grp.permutations.cayley]]). The sign is a homomorphism from $S_{2m}$ to $\lbrace 1, -1 \rbrace$ ([[grp.permutations.sign]]), so $\varphi(g) = \operatorname{sign}(\lambda_g)$ is a homomorphism from $G$ to $\lbrace 1, -1 \rbrace$. By (b), $\lambda_t$ is a product of $m$ transpositions, and $m$ is odd, so $\varphi(t) = -1$ and $\varphi$ is onto. By part 5 of [[grp.cosets.index-two-parity]], $\ker \varphi$ has index $2$; it is normal by [[grp.cosets.index-two-normal]]. It has $m$ elements, so if $m > 1$ it is neither $\lbrace e \rbrace$ nor $G$. $\blacksquare$
+
+  The hypothesis that $m$ is odd is used once, to make $\varphi(t) = -1$. Without it the conclusion fails: $A_4$ has order $12 = 2 \cdot 6$ and no subgroup of index $2$.
+source:
+  path: lessons/groups/cosets/10-index-two.md
+  first: 825
+  last: 848
+solves: x.grp.cosets.index-two.16
+techniques:
+- atom: tech.act-on-itself-by-translation
+  citation: '[[tech.pair-off-with-an-involution]], in (a). [[tech.act-on-itself-by-translation]], in (b)
+    and (c): $G$ acts on itself by left multiplication and becomes a group of permutations, whose signs
+    can be read.'
+- atom: tech.pair-off-with-an-involution
+  citation: '[[tech.pair-off-with-an-involution]], in (a). [[tech.act-on-itself-by-translation]], in (b)
+    and (c): $G$ acts on itself by left multiplication and becomes a group of permutations, whose signs
+    can be read.'
+references:
+- grp.classification.order-2p
+- grp.cosets.index-two-normal
+- grp.cosets.index-two-parity
+- grp.cosets.lagrange.proof-free-action
+- grp.permutations.cayley
+- grp.permutations.sign
+- tech.act-on-itself-by-translation
+- tech.pair-off-with-an-involution
+annotations:
+  technique_note:
+  - '[[tech.pair-off-with-an-involution]], in (a). [[tech.act-on-itself-by-translation]], in (b) and (c):
+    $G$ acts on itself by left multiplication and becomes a group of permutations, whose signs can be
+    read.'
+  related_uses:
+  - The same translation action proves Cayley's theorem ([[grp.permutations.cayley]]) and Lagrange's theorem
+    ([[grp.cosets.lagrange.proof-free-action]]). The case $m = p$ prime is the first step in the study
+    of groups of order $2p$ ([[grp.classification.order-2p]]).

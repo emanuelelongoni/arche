@@ -1,0 +1,29 @@
+id: x.grp.homs.automorphisms.09.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Missing step.** Suppose $|G| > 2$. Write $G$ additively. Since $G$ is abelian and $2x = 0$ for every $x$, $G$ is a vector space over the field $\mathbb{F}_2$ with $0 \cdot x = 0$ and $1 \cdot x = x$: the axioms of a vector space reduce to the group axioms and $(1 + 1)x = 2x = 0 = 0 \cdot x$. It is finite, so it has a finite basis $v_1, \dots, v_n$, and $|G| = 2^n$. As $|G| > 2$, $n \ge 2$. The linear map that exchanges $v_1$ and $v_2$ and fixes $v_3, \dots, v_n$ is invertible, hence an additive bijection, hence an automorphism of $G$; and it is not the identity because $v_1 \ne v_2$. This contradicts the hypothesis. So $|G| \le 2$.
+
+  Both groups of order at most $2$ do have only the identity automorphism: an automorphism fixes $e$, and in a group of order $2$ it must then fix the other element too.
+
+  Without linear algebra: pick $u \ne e$ and $v \notin \lbrace e, u \rbrace$; the hard part is to extend the exchange of $u$ and $v$ from $\langle u, v \rangle$ to $G$, which is what a basis does.
+source:
+  path: lessons/groups/homomorphisms/09-automorphisms.md
+  first: 748
+  last: 770
+solves: x.grp.homs.automorphisms.09
+techniques:
+- atom: tech.do-linear-algebra-over-fp
+  citation: '[[tech.do-linear-algebra-over-fp]].'
+references:
+- grp.homs.aut-of-v4
+- grp.pgroups.elementary-abelian
+- tech.do-linear-algebra-over-fp
+- tech.take-a-maximal-object-by-zorn
+annotations:
+  technique_note:
+  - '[[tech.do-linear-algebra-over-fp]].'
+  related_uses:
+  - '[[grp.pgroups.elementary-abelian]]; [[grp.homs.aut-of-v4]] (Proof B); for infinite groups of exponent
+    $2$ the same argument needs a basis, found by [[tech.take-a-maximal-object-by-zorn]].'

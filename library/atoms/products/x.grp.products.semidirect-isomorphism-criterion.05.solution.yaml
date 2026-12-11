@@ -1,0 +1,34 @@
+id: x.grp.products.semidirect-isomorphism-criterion.05.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  (a) In $G$: $\bigl((1\,2\,3), c\bigr)^2 = \bigl((1\,2\,3) \cdot \tau (1\,2\,3) \tau^{-1},\ e\bigr) = \bigl((1\,2\,3)(1\,3\,2), e\bigr) = (e, e)$, since conjugating $(1\,2\,3)$ by $(1\,2)$ gives $(2\,1\,3) = (1\,3\,2)$. So the order is $2$. In $S_3 \times C_2$ the order is $\operatorname{lcm}(3, 2) = 6$ ([[grp.products.order-in-product]]).
+
+  (b) $t(c) = \tau$ defines a homomorphism $t : H \to S_3$ with $\varphi_h = c_{t(h)}$. By [[grp.products.inner-action-gives-direct-product]], $\theta(n, h) = (n\, t(h), h)$ is an isomorphism. So $\theta(e, c) = (\tau, c)$, $\theta(\tau, c) = (\tau\tau, c) = (e, c)$, and $\theta\bigl((1\,2\,3), c\bigr) = \bigl((1\,2\,3)(1\,2), c\bigr) = \bigl((1\,3), c\bigr)$; permutations compose right to left, so $(1\,2\,3)(1\,2)$ sends $1 \mapsto 2 \mapsto 3$, $2 \mapsto 1 \mapsto 2$, $3 \mapsto 3 \mapsto 1$. The image $((1\,3), c)$ has order $2$, as it must by (a).
+
+  (c) The centre of $S_3 \times C_2$ is $Z(S_3) \times C_2 = \lbrace (e, e), (e, c) \rbrace$ ([[grp.products.centre-of-product]]). Its preimage under $\theta$ is $\lbrace (e, e), (\tau, c) \rbrace$, since $\theta(\tau, c) = (e, c)$. So $Z(G) = \lbrace (e, e), (\tau, c) \rbrace$. (Check with [[grp.products.semidirect-centre]]: $(n, h)$ is central when $\varphi_k(n) = n$ for all $k$, that is $n$ commutes with $\tau$, and $\varphi_h = c_{n^{-1}}$; for $h = c$ this says $c_\tau = c_{n^{-1}}$, so $n = \tau$ as $Z(S_3)$ is trivial.)
+source:
+  path: lessons/groups/products/12-semidirect-isomorphism-criterion.md
+  first: 639
+  last: 660
+solves: x.grp.products.semidirect-isomorphism-criterion.05
+techniques:
+- atom: tech.shear-the-complement
+  citation: '[[tech.shear-the-complement]]; [[tech.transport-structure-along-an-isomorphism]] in (c).'
+- atom: tech.transport-structure-along-an-isomorphism
+  citation: '[[tech.shear-the-complement]]; [[tech.transport-structure-along-an-isomorphism]] in (c).'
+references:
+- grp.products.centre-of-product
+- grp.products.eg-s3-times-c2-is-d6
+- grp.products.false-isomorphic-forces-equivalent-actions
+- grp.products.inner-action-gives-direct-product
+- grp.products.order-in-product
+- grp.products.semidirect-centre
+- tech.shear-the-complement
+- tech.transport-structure-along-an-isomorphism
+annotations:
+  technique_note:
+  - '[[tech.shear-the-complement]]; [[tech.transport-structure-along-an-isomorphism]] in (c).'
+  related_uses:
+  - '[[grp.products.false-isomorphic-forces-equivalent-actions]]; the same group as $D_6$ in [[grp.products.eg-s3-times-c2-is-d6]].'

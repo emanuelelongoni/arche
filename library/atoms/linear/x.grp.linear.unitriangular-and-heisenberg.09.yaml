@@ -1,0 +1,24 @@
+id: x.grp.linear.unitriangular-and-heisenberg.09
+kind: problem
+cluster: linear
+status: draft
+body: |-
+  Let $x = I + A \in U_{n,i}$ and $y = I + B \in U_{n,j}$. The lines below, once put in order, prove that $[x, y] \in U_{n,i+j}$ and that $[x, y] - I$ agrees with $AB - BA$ up to a matrix in $\mathcal{N}_{i+j+1}$. Two lines do not belong. Give the order of the lines that do.
+
+  > (A) Substituting, $[x, y] - I = (AB - BA)(I + C) = (AB - BA) + (AB - BA)C$.
+  > (B) In the product of line (D), write $x^{-1}y^{-1} = I + C$; here $C$ is strictly upper triangular, since $x^{-1}y^{-1} \in U_n(F)$.
+  > (C) Expanding, $xy - yx = (I + A)(I + B) - (I + B)(I + A) = AB - BA$.
+  > (D) Multiplying the difference of line (C) on the right by $x^{-1}y^{-1}$ gives $xyx^{-1}y^{-1} - yxx^{-1}y^{-1} = [x, y] - I$.
+  > (E) Since levels multiply, the first term of line (A) lies in $\mathcal{N}_{i+j}$ and the second in $\mathcal{N}_{i+j+1}$.
+  > (F) From line (E), $[x, y] - I \in \mathcal{N}_{i+j}$, so $[x, y] \in U_{n,i+j}$, and $[x, y] - I \equiv AB - BA$ modulo $\mathcal{N}_{i+j+1}$.
+  > (G) Since $A$ and $B$ are both strictly upper triangular, they commute, so $AB - BA = 0$.
+  > (H) Therefore $[x, y] = I + (AB - BA)$ exactly.
+source:
+  path: lessons/groups/linear/05-unitriangular-and-heisenberg.md
+  first: 805
+  last: 829
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

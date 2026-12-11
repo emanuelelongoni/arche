@@ -1,0 +1,33 @@
+id: x.grp.foundations.order-of-power.20.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  *The case $n = 12$, $k = 8$.* For $y = g^j$, $y^8 = g^{8j}$. As $j$ runs through $0, \dots, 11$, $8j$ modulo $12$ runs through $0, 8, 4, 0, 8, 4, \dots$: the values are $e, g^8, g^4$, each reached by four $j$. For example $g^4$ is reached by $j = 2, 5, 8, 11$ (indeed $8 \cdot 2 = 16 \equiv 4$).
+
+  *General answer.* Let $d = \gcd(n, k)$. The equation $y^k = x$ has a solution among the powers of $g$ exactly when $x$ is a power of $g^d$; there are $n/d$ such $x$, and each has exactly $d$ solutions.
+
+  *Proof.* The $k$-th powers of the powers of $g$ are the $g^{jk} = (g^k)^j$, which make up $\langle g^k \rangle$; this equals $\langle g^d \rangle$ and has $n/d$ elements by [[grp.foundations.powers-of-a-power]]. Now fix $x = y_0^k$ with $y_0$ a power of $g$. Powers of $g$ commute, so for a power $y$ of $g$, $(y y_0^{-1})^k = y^k y_0^{-k}$ ([[grp.foundations.commuting-powers]]), and $y^k = x$ exactly when $(y y_0^{-1})^k = e$, that is, when $y y_0^{-1}$ is one of the $d$ powers $z$ of $g$ with $z^k = e$ ([[grp.foundations.roots-of-identity-among-powers]]). So the solutions are the $d$ elements $z y_0$, which are different by cancellation. $\blacksquare$
+
+  As a check, $(n/d) \cdot d = n$: every power of $g$ is a solution for exactly one $x$. Two cases stand out. If $\gcd(n, k) = 1$, every power of $g$ has exactly one $k$-th root among the powers of $g$. If $k \ge 1$ divides $n$, exactly $n/k$ powers of $g$ are $k$-th powers, each with $k$ roots; for $k = 2$ and $n$ even, half the powers of $g$ are squares. A reader might go on to compare with the whole group: in [[grp.zoo.v4]] the only square is $e$, with four square roots.
+source:
+  path: lessons/groups/foundations/06-order-of-power.md
+  first: 940
+  last: 959
+solves: x.grp.foundations.order-of-power.20
+techniques:
+- atom: tech.fibres-are-cosets
+  citation: '[[tech.fibres-are-cosets]], in the step that all solutions are $z y_0$.'
+references:
+- grp.foundations.commuting-powers
+- grp.foundations.powers-of-a-power
+- grp.foundations.roots-of-identity-among-powers
+- grp.foundations.subgroups-of-cyclic
+- grp.homs.first-isomorphism
+- grp.zoo.v4
+- tech.fibres-are-cosets
+annotations:
+  technique_note:
+  - '[[tech.fibres-are-cosets]], in the step that all solutions are $z y_0$.'
+  related_uses:
+  - '[[grp.homs.first-isomorphism]], where every fibre of a homomorphism is a coset of the kernel; [[grp.foundations.subgroups-of-cyclic]].'

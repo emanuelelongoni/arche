@@ -1,0 +1,23 @@
+id: grp.series.eg-three-groups-with-factors-c2-and-a5
+kind: example
+cluster: series
+status: draft
+body: |-
+  **Example (three groups with the factors $C_2$ and $A_5$, and where the $C_2$ sits).** Each of the following has order $120$ and the composition factors $C_2$ and $A_5$ ([[x.grp.series.jordan-holder.05]]).
+
+  - $A_5 \times C_2$. Its normal subgroups are $1$, $1 \times C_2$, $A_5 \times 1$ and the whole group ([[grp.series.eg-composition-factors-of-standard-groups]]), so it has two composition series, $A_5 \times C_2 > A_5 \times 1 > 1$ and $A_5 \times C_2 > 1 \times C_2 > 1$. The factor $C_2$ is a direct factor: it can be put at the top or at the bottom.
+  - $S_5$. One composition series, $S_5 > A_5 > 1$ ([[grp.series.eg-s5]]). The $C_2$ is only at the top: $S_5$ has the quotient $C_2$ but no normal subgroup of order $2$, since its centre is trivial.
+  - $SL_2(\mathbb{F}_5)$, the $2 \times 2$ matrices of determinant $1$ over $\mathbb{F}_5$. Its centre is $Z = \lbrace \pm I \rbrace$. A central matrix $g = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$ commutes with the two matrices $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ and $\begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix}$ of determinant $1$; multiplying out, the first gives $c = 0$ and $a = d$, the second $b = 0$ and $a = d$, so $g = aI$ is scalar. The scalar matrices $aI$ of determinant $a^2 = 1$ are $\pm I$, as $\mathbb{F}_5$ is a field, and they are central. So $SL_2(\mathbb{F}_5)/Z$ is the quotient of $SL_2(\mathbb{F}_5)$ by its scalar matrices, which is $PSL_2(\mathbb{F}_5)$, and it is simple of order $60$ ([[grp.linear.psl-simple]]), so isomorphic to $A_5$ ([[grp.sylow.simple-of-order-60]]). So $SL_2(\mathbb{F}_5) > Z > 1$ is a composition series, with factors $A_5$ and $C_2$. It is the only one. First find the normal subgroups. Let $N$ be a normal subgroup. Its image $NZ/Z$ is normal in the simple group $SL_2(\mathbb{F}_5)/Z$, so $NZ = Z$ or $NZ = SL_2(\mathbb{F}_5)$. In the first case $N \le Z$, so $N$ is $1$ or $Z$. In the second, if $N$ did not contain $Z$ then $N \cap Z = 1$, $|N| = 60$, and the group would be the internal direct product $N \times Z$ with $N \cong NZ/Z$ simple of order $60$; $N$ would contain elements of order $2$ (its order is even), and with $-I$ the group would have more than one element of order $2$. But $-I$ is its only element of order $2$ ([[x.grp.series.jordan-holder.05]]). So $N \supseteq Z$ and $N$ is the whole group. The normal subgroups are $1$, $Z$ and the whole group. Now the second term of any composition series is a maximal normal subgroup ([[grp.homs.maximal-normal-subgroup]]); $1$ is not one, since $Z$ is a normal subgroup other than $1$ and the whole group; so the second term is $Z$, and as $Z$ has order $2$ the series ends $Z > 1$. So $SL_2(\mathbb{F}_5) > Z > 1$ is the only composition series, and the $C_2$ is only at the bottom.
+
+  So the same two factors are stacked in three ways: side by side, $C_2$ on top, $C_2$ underneath. The groups are pairwise non-isomorphic: $A_5 \times C_2$ has $31$ elements of order $2$, $S_5$ has $25$ and a trivial centre, $SL_2(\mathbb{F}_5)$ has one element of order $2$. And their numbers of composition series, $2$, $1$, $1$, show again that the factors do not fix that number. Which simple quotients a group has, and which normal subgroups of prime order, is information about the group that the multiset of factors does not carry.
+source:
+  path: lessons/groups/series/06-composition-factors-in-practice.md
+  first: 426
+  last: 434
+references:
+- grp.homs.maximal-normal-subgroup
+- grp.linear.psl-simple
+- grp.series.eg-composition-factors-of-standard-groups
+- grp.series.eg-s5
+- grp.sylow.simple-of-order-60
+- x.grp.series.jordan-holder.05

@@ -1,0 +1,35 @@
+id: x.grp.series.chief-series.12.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Step 3 is wrong.** The $N_j$ are normal in $N$; nothing makes them normal in $G$, so the series need not be a normal series of $G$. (Step 4 is correct: a normal subgroup of $G$ contained in $N$ is normal in $N$. Step 5 follows from 2, 3 and 4.)
+
+  The claim is false. For $G = A_4$ and $N = V_4$: $c(V_4) = 2$ (a chief series is $V_4 > \langle a \rangle > 1$), $c(A_4/V_4) = 1$, and $c(A_4) = 2$.
+
+  *What is true.* Take a chief series of $G$ with $N$ as a term (part 3 of [[grp.series.chief-series-exists]]), say $N = G_j$. Its terms above $N$ give a chief series of $G/N$, by the correspondence theorem, so $j = c(G/N)$. Its terms from $N$ down form a normal series of $N$ without repeated terms, since they are normal in $G$ and so in $N$; by part 2 of [[grp.series.chief-jordan-holder]] applied to $N$, its length $c(G) - j$ is at most $c(N)$. So
+
+  $$c(G) = c(G/N) + (\text{number of chief factors of } G \text{ below } N) \le c(G/N) + c(N) .$$
+source:
+  path: lessons/groups/series/09-chief-series.md
+  first: 822
+  last: 847
+solves: x.grp.series.chief-series.12
+techniques:
+- atom: tech.restrict-and-project-a-series
+  citation: '[[tech.restrict-and-project-a-series]] for the correct statement: a chief series through
+    $N$ is cut into a series of $G/N$ and a series of $N$.'
+references:
+- grp.series.chief-jordan-holder
+- grp.series.chief-series-exists
+- grp.series.length-additive
+- grp.series.splicing-series
+- grp.zoo.false-normal-in-normal-is-normal
+- tech.restrict-and-project-a-series
+annotations:
+  technique_note:
+  - '[[tech.restrict-and-project-a-series]] for the correct statement: a chief series through $N$ is cut
+    into a series of $G/N$ and a series of $N$.'
+  related_uses:
+  - 'The same splice is valid for composition series, where only subnormality is needed: [[grp.series.splicing-series]],
+    [[grp.series.length-additive]]. The failing step is the false statement [[grp.zoo.false-normal-in-normal-is-normal]].'

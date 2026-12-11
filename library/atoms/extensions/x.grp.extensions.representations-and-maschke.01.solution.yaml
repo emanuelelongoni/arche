@@ -1,0 +1,37 @@
+id: x.grp.extensions.representations-and-maschke.01.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** (b) $0, 2, 1, 0, 2$. (c) $\mathbb{Q}$ and $\mathbb{F}_3$.
+
+  (a) $J^2 = -I$ and $J^4 = I$, over any field, since the entries are $0$, $1$ and $-1$. So $J$ is invertible, $J^k$ depends only on $k$ modulo $4$, and $c^k \mapsto J^k$ is a well-defined homomorphism $C_4 \to GL_2(F)$.
+
+  (b) A line is invariant exactly when $J$ carries it into itself, because the other operators are powers of $J$; that is, when it is spanned by an eigenvector of $J$. Now $J(x, y) = (-y, x)$. If $(x, y) \ne 0$ and $J(x, y) = \lambda(x, y)$, then $-y = \lambda x$ and $x = \lambda y$, so $x = -\lambda^2 x$ and $y = -\lambda^2 y$, and $\lambda^2 = -1$. Conversely, if $\lambda \in F$ has $\lambda^2 = -1$, then $J(\lambda, 1) = (-1, \lambda) = \lambda(\lambda, 1)$, and the eigenvectors for $\lambda$ are the multiples of $(\lambda, 1)$, since $x = \lambda y$. So the invariant lines correspond to the solutions of $\lambda^2 = -1$ in $F$:
+
+  - $\mathbb{Q}$: none, since a square is not negative. No invariant line.
+  - $\mathbb{C}$: $\lambda = i$ and $\lambda = -i$. Two invariant lines, through $(i, 1)$ and $(-i, 1)$.
+  - $\mathbb{F}_2$: $-1 = 1$, and $\lambda = 1$ is the only solution. One invariant line, through $(1, 1)$.
+  - $\mathbb{F}_3$: the squares are $0, 1, 1$, and $-1 = 2$. None.
+  - $\mathbb{F}_5$: $2^2 = 4 = -1$ and $3^2 = 9 = -1$. Two invariant lines, through $(2, 1)$ and $(3, 1)$.
+
+  (c) The space has dimension $2$, so the representation is irreducible exactly when there is no invariant line: over $\mathbb{Q}$ and $\mathbb{F}_3$.
+
+  Over $\mathbb{C}$ and $\mathbb{F}_5$ the two invariant lines are complements of each other, as [[grp.extensions.maschke]] promises when $4$ is invertible. Over $\mathbb{F}_2$, where $4 = 0$, the single invariant line has no invariant complement.
+source:
+  path: lessons/groups/extensions/10-representations-and-maschke.md
+  first: 476
+  last: 509
+solves: x.grp.extensions.representations-and-maschke.01
+techniques: []
+references:
+- grp.extensions.eg-regular-representation-of-c3-over-three-fields
+- grp.extensions.false-maschke-in-any-characteristic
+- grp.extensions.maschke
+annotations:
+  technique_note:
+  - None from the registry. The invariant lines are read off from the eigenvectors of one matrix.
+  related_uses:
+  - 'The same count for a matrix of order $3$ is in [[grp.extensions.eg-regular-representation-of-c3-over-three-fields]].
+    The case $\mathbb{F}_2$ is the witness of [[grp.extensions.false-maschke-in-any-characteristic]] in
+    another basis: over $\mathbb{F}_2$ the matrix $J$ is the swap of the two coordinates.'

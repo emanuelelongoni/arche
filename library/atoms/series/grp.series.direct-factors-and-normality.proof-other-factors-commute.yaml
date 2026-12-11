@@ -1,0 +1,34 @@
+id: grp.series.direct-factors-and-normality.proof-other-factors-commute
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof of the lemma on conjugation inside a direct product.**
+
+  *Idea.* Different factors commute elementwise, so conjugating an element of $S_i$ by $x$ only feels the $i$-th coordinate of $x$.
+
+  *Part 1.* Let $i \ne j$ and $y \in S_i \cap S_j$. Then $y$ has two factorisations $x_1 \cdots x_k$: one with $x_i = y$ and all other coordinates $e$, and one with $x_j = y$ and all other coordinates $e$. The factorisation is unique (criterion (ii) of [[grp.products.internal-product-of-many]]), so $y = e$. Now $S_i$ and $S_j$ are normal subgroups of $N$ meeting only in $e$, so they commute elementwise ([[grp.cosets.disjoint-normals-commute]], part 2).
+
+  *Part 2.* By part 1 the coordinates of $x$ commute with one another, so $x = x_i z$ where $z$ is the product of the coordinates $x_j$, $j \ne i$. By part 1, $z$ commutes with $s \in S_i$. So $x s x^{-1} = x_i z s z^{-1} x_i^{-1} = x_i s x_i^{-1}$.
+
+  *Part 3.* Let $K \trianglelefteq S_i$, $y \in K$ and $x \in N$. By part 2, $x y x^{-1} = x_i y x_i^{-1}$, which lies in $K$ because $x_i \in S_i$ and $K \trianglelefteq S_i$.
+
+  *Part 4.* By part 2, $x$ commutes with every $s \in S_i$ exactly when $x_i s x_i^{-1} = s$ for every $s \in S_i$, that is, when $x_i \in Z(S_i)$. An element of $N$ is central exactly when it commutes with every element of every $S_j$, since these generate $N$; so $Z(N)$ is the intersection of the $C_N(S_j)$, which is the set of $x$ with every $x_j \in Z(S_j)$. That set is the product $Z(S_1) \cdots Z(S_k)$, and it is the internal direct product of the $Z(S_j)$ because factorisations in $N$ are unique. $\blacksquare$
+source:
+  path: lessons/groups/series/08-minimal-normal-subgroups.md
+  first: 290
+  last: 305
+cited_uses:
+- atom: grp.cosets.disjoint-normals-commute
+  citation: '[[grp.products.internal-product-of-many]], [[grp.cosets.disjoint-normals-commute]].'
+- atom: grp.products.internal-product-of-many
+  citation: '[[grp.products.internal-product-of-many]], [[grp.cosets.disjoint-normals-commute]].'
+legacy_target: grp.series.direct-factors-and-normality
+references:
+- grp.cosets.disjoint-normals-commute
+- grp.products.internal-product-of-many
+annotations:
+  uses_note:
+  - '[[grp.products.internal-product-of-many]], [[grp.cosets.disjoint-normals-commute]].'
+  packaging:
+  - Direct.

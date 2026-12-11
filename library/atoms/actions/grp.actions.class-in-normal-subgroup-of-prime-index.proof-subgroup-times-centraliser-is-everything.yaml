@@ -1,0 +1,59 @@
+id: grp.actions.class-in-normal-subgroup-of-prime-index.proof-subgroup-times-centraliser-is-everything
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof A of the prime-index theorem: $H\,C_G(x)$ is $H$ or $G$.**
+
+  *Idea.* The subgroup $H\, C_G(x)$ sits between $H$ and $G$, and $H$ has prime index, so it is one of the two. If it is $G$, every conjugation by an element of $G$ can be done by an element of $H$.
+
+  Write $C = C_G(x)$ and $K = HC$. Since $H$ is normal, $K$ is a subgroup ([[grp.cosets.permutable-subgroups]], [[grp.cosets.product-is-subgroup]]), and $H \le K \le G$. Then $p = [G:H] = [G:K]\,[K:H]$ ([[grp.cosets.index-multiplicative]]), and $p$ is prime, so $K = H$ or $K = G$. The two cases are exclusive and cover everything: $K = H$ exactly when $C \subseteq H$.
+
+  *(a)* Let $c \in C$ with $c \notin H$. Then $c \in K$ and $c \notin H$, so $K \ne H$ and $K = G$. Let $g \in G$ and write $g = hd$ with $h \in H$ and $d \in C$. Since $d$ commutes with $x$,
+
+  $$g x g^{-1} = h (d x d^{-1}) h^{-1} = h x h^{-1} \in \mathrm{cl}_H(x) .$$
+
+  So $\mathrm{cl}_G(x) \subseteq \mathrm{cl}_H(x)$, and the reverse inclusion holds because $H \subseteq G$. For the index, the second isomorphism theorem ([[grp.homs.second-isomorphism]]) applied to the subgroup $C$ and the normal subgroup $H$ gives $CH/H \cong C/(C \cap H)$. Here $CH = HC = G$ and $C \cap H = C_H(x)$, so $[C : C_H(x)] = [G : H] = p$; when $C$ is finite this is $|C| = p\, |C_H(x)|$ by [[grp.cosets.lagrange]].
+
+  *(b)* If $C \subseteq H$ then $C_H(x) = C \cap H = C$ and $K = H$. By the general splitting theorem [[grp.actions.class-splitting-in-normal-subgroup]], items 2 to 4, $\mathrm{cl}_G(x)$ is the union of $[G : HC] = [G:H] = p$ classes of $H$, all of the same size, each with $|\mathrm{cl}_G(x)|/p$ elements when $G$ is finite. $\blacksquare$
+
+
+  Part (a) is also an instance of [[grp.actions.transitive-subgroup-factorisation]]: $G$ acts transitively on $\mathrm{cl}_G(x)$ by conjugation with stabiliser $C_G(x)$ at $x$, so $H$ is transitive on it, that is $\mathrm{cl}_H(x) = \mathrm{cl}_G(x)$, if and only if $G = H\, C_G(x)$.
+source:
+  path: lessons/groups/actions/11-classes-and-subgroups.md
+  first: 240
+  last: 259
+cited_uses:
+- atom: grp.actions.class-splitting-in-normal-subgroup
+  citation: '[[grp.cosets.permutable-subgroups]], [[grp.cosets.product-is-subgroup]], [[grp.cosets.index-multiplicative]],
+    [[grp.homs.second-isomorphism]], [[grp.cosets.lagrange]], [[grp.actions.class-splitting-in-normal-subgroup]].'
+- atom: grp.cosets.index-multiplicative
+  citation: '[[grp.cosets.permutable-subgroups]], [[grp.cosets.product-is-subgroup]], [[grp.cosets.index-multiplicative]],
+    [[grp.homs.second-isomorphism]], [[grp.cosets.lagrange]], [[grp.actions.class-splitting-in-normal-subgroup]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.cosets.permutable-subgroups]], [[grp.cosets.product-is-subgroup]], [[grp.cosets.index-multiplicative]],
+    [[grp.homs.second-isomorphism]], [[grp.cosets.lagrange]], [[grp.actions.class-splitting-in-normal-subgroup]].'
+- atom: grp.cosets.permutable-subgroups
+  citation: '[[grp.cosets.permutable-subgroups]], [[grp.cosets.product-is-subgroup]], [[grp.cosets.index-multiplicative]],
+    [[grp.homs.second-isomorphism]], [[grp.cosets.lagrange]], [[grp.actions.class-splitting-in-normal-subgroup]].'
+- atom: grp.cosets.product-is-subgroup
+  citation: '[[grp.cosets.permutable-subgroups]], [[grp.cosets.product-is-subgroup]], [[grp.cosets.index-multiplicative]],
+    [[grp.homs.second-isomorphism]], [[grp.cosets.lagrange]], [[grp.actions.class-splitting-in-normal-subgroup]].'
+- atom: grp.homs.second-isomorphism
+  citation: '[[grp.cosets.permutable-subgroups]], [[grp.cosets.product-is-subgroup]], [[grp.cosets.index-multiplicative]],
+    [[grp.homs.second-isomorphism]], [[grp.cosets.lagrange]], [[grp.actions.class-splitting-in-normal-subgroup]].'
+legacy_target: grp.actions.class-in-normal-subgroup-of-prime-index
+references:
+- grp.actions.class-splitting-in-normal-subgroup
+- grp.actions.transitive-subgroup-factorisation
+- grp.cosets.index-multiplicative
+- grp.cosets.lagrange
+- grp.cosets.permutable-subgroups
+- grp.cosets.product-is-subgroup
+- grp.homs.second-isomorphism
+annotations:
+  uses_note:
+  - '[[grp.cosets.permutable-subgroups]], [[grp.cosets.product-is-subgroup]], [[grp.cosets.index-multiplicative]],
+    [[grp.homs.second-isomorphism]], [[grp.cosets.lagrange]], [[grp.actions.class-splitting-in-normal-subgroup]].'
+  packaging:
+  - Direct, in two cases.

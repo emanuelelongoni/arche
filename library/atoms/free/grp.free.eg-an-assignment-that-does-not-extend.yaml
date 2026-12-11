@@ -1,0 +1,21 @@
+id: grp.free.eg-an-assignment-that-does-not-extend
+kind: example
+cluster: free
+status: draft
+body: '**Non-example (one failed relator is enough).** Send $r \mapsto (1\,2\,3)$ and $s \mapsto (1\,2)$,
+  from $\langle r, s \mid r^4, s^2, srsr \rangle$ to $S_3$. Two of the three relators hold: $(1\,2)^2
+  = e$, and $(1\,2)(1\,2\,3) = (2\,3)$, whose square is $e$, so $srsr \mapsto e$. But $(1\,2\,3)^4 = (1\,2\,3)
+  \ne e$, so by [[grp.free.von-dyck]] no homomorphism $D_4 \to S_3$ sends $\bar r$ to $(1\,2\,3)$ and
+  $\bar s$ to $(1\,2)$. The same pair does satisfy the relators of $\langle r, s \mid r^3, s^2, srsr \rangle$,
+  the presentation of $D_3$, and gives an isomorphism $D_3 \cong S_3$. In fact no homomorphism $D_4 \to
+  S_3$ has a $3$-cycle in its image: the image is isomorphic to a quotient of $D_4$, so its order divides
+  $8$ ([[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]]), and a subgroup containing a $3$-cycle
+  has order divisible by $3$.'
+source:
+  path: lessons/groups/free/08-von-dyck.md
+  first: 439
+  last: 441
+references:
+- grp.cosets.lagrange
+- grp.free.von-dyck
+- grp.homs.first-isomorphism

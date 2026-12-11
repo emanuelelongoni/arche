@@ -1,0 +1,40 @@
+id: x.grp.solvable.commutators.14.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  (a) Let $y, w \in G$. The second product rule gives $[x, yw] = [x,y]\,(y [x,w] y^{-1})$, and $[x,w]$ is central, so $y[x,w]y^{-1} = [x,w]$. Hence $\varphi_x(yw) = \varphi_x(y)\,\varphi_x(w)$. The kernel is the set of $y$ with $[x,y] = e$, which by [[grp.solvable.commutator-trivial-iff-commute]] is the set of $y$ commuting with $x$, that is $C_G(x)$.
+
+  (b) For $y \in G$, $y x y^{-1} = (y x y^{-1} x^{-1})\,x = [y,x]\,x = [x,y]^{-1} x = \varphi_x(y)^{-1}\,x$. As $y$ runs over $G$, $\varphi_x(y)^{-1}$ runs over all of $I$, because $I$ is a subgroup (the image of a homomorphism) and so is closed under inverses. So the class of $x$ is $\lbrace z x : z \in I \rbrace$.
+
+  (c) The map $z \mapsto zx$ from $I$ to the class of $x$ is onto by (b), and injective because $zx = z'x$ implies $z = z'$. So the class of $x$ has $|I|$ elements. $I$ is a subgroup of $Z(G)$, so $|I|$ divides $|Z(G)|$ by Lagrange's theorem ([[grp.cosets.lagrange]]). $\blacksquare$
+
+  By the first isomorphism theorem ([[grp.homs.first-isomorphism]]), $I \cong G / C_G(x)$, so (c) also recovers $|I| = [G : C_G(x)]$, which is the size of the class by [[grp.actions.orbit-stabiliser-index]] for the action by conjugation. Checks: in $D_4$ and $Q_8$ the classes have $1$ or $2$ elements and the centre has $2$; in the Heisenberg group over $\mathbb{F}_p$ the classes have $1$ or $p$ elements and the centre has $p$.
+source:
+  path: lessons/groups/solvable/01-commutators.md
+  first: 686
+  last: 709
+solves: x.grp.solvable.commutators.14
+techniques:
+- atom: tech.compute-with-central-commutators
+  citation: '[[tech.compute-with-central-commutators]], [[tech.translate-into-commutator-language]].'
+- atom: tech.translate-into-commutator-language
+  citation: '[[tech.compute-with-central-commutators]], [[tech.translate-into-commutator-language]].'
+references:
+- grp.actions.class-equation
+- grp.actions.orbit-stabiliser-index
+- grp.cosets.lagrange
+- grp.homs.first-isomorphism
+- grp.nilpotent.nilpotent-group
+- grp.solvable.central-commutator-powers
+- grp.solvable.commutator-trivial-iff-commute
+- tech.compute-with-central-commutators
+- tech.translate-into-commutator-language
+annotations:
+  technique_note:
+  - '[[tech.compute-with-central-commutators]], [[tech.translate-into-commutator-language]].'
+  related_uses:
+  - The homomorphism $\varphi_x$ is Proof B of [[grp.solvable.central-commutator-powers]] with every commutator
+    central, so that it is defined on the whole group. The class equation [[grp.actions.class-equation]]
+    uses the same class sizes, and groups whose commutators are central are the groups of class at most
+    $2$ of [[grp.nilpotent.nilpotent-group]].

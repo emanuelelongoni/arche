@@ -1,0 +1,48 @@
+id: x.tech.ask-for-the-converse.15.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* A theorem in one direction is given, and the question asks whether its conclusion characterises its hypothesis: the converse. The search must run further than usual, since a claim of "smallest" is asked for.
+
+  **Answer.** They are not the same. The smallest group in which every product $HK$ is a subgroup but some subgroup is not normal has order $16$; one is
+
+  $$M_{16} = \lbrace a^i b^j : 0 \le i < 8,\ 0 \le j < 2 \rbrace, \qquad a^8 = b^2 = e,\quad b a b^{-1} = a^5 .$$
+
+  *Search.* In an abelian group both properties hold. So the search runs over the non-abelian groups of order at most $15$: $S_3$, $D_4$, $Q_8$, $D_5$, $A_4$, $D_6$, the dicyclic group of order $12$ and $D_7$ ([[grp.classification.order-up-to-15]]). In $Q_8$ every subgroup is normal. In each of the others some product of two subgroups is not a subgroup: in $D_n$, $\lbrace e, s \rbrace \lbrace e, rs \rbrace = \lbrace e, s, rs, s r s \rbrace = \lbrace e, s, rs, r^{-1} \rbrace$ has four elements and contains $r^{-1}$ but not $r^{-2} = (r^{-1})^2$, as $n \ge 3$; in $A_4$, $\langle (1\,2\,3) \rangle \langle (1\,2\,4) \rangle$ has $3 \cdot 3 = 9$ elements ([[grp.cosets.product-formula]]), which does not divide $12$; in the dicyclic group of order $12$, two different cyclic subgroups of order $4$ meet in the subgroup of order $2$, and their product has $4 \cdot 4 / 2 = 8$ elements, which does not divide $12$. So no group of order at most $15$ separates the two properties.
+
+  *The witness.* In $M_{16}$ (the semidirect product of $\langle a \rangle$ by $\langle b \rangle$ acting by $a \mapsto a^5$, a group of order $16$), the subgroup $\langle b \rangle$ is not normal: from $b a^{-1} b^{-1} = a^{-5}$ we get $a b a^{-1} = a \cdot a^{-5} b = a^4 b \notin \langle b \rangle$.
+
+  Every product of two subgroups is a subgroup. First, $a^4$ is central (it commutes with $a$, and $b a^4 b^{-1} = a^{20} = a^4$), and modulo $\langle a^4 \rangle$ the images of $a$ and $b$ commute, since $a^5 = a \cdot a^4$. So every commutator $g h g^{-1} h^{-1}$ lies in $\langle a^4 \rangle$, and every subgroup $H$ containing $a^4$ is normal: $g h g^{-1} = (g h g^{-1} h^{-1})\, h \in H$. Next, let $H$ be a subgroup not containing $a^4$. Every non-trivial subgroup of $\langle a \rangle$ contains $a^4$, the unique element of order $2$ of $\langle a \rangle$, so $H \cap \langle a \rangle = \lbrace e \rbrace$, and $H$ has at most $2$ elements, as it maps injectively to $G / \langle a \rangle$ of order $2$. An element $a^i b$ has square $a^i (b a^i b^{-1}) b^2 = a^{6i}$, which is $e$ only for $i = 0$ and $i = 4$. So the subgroups not containing $a^4$ are $\lbrace e \rbrace$, $\langle b \rangle$ and $\langle a^4 b \rangle$. A product with a normal factor is a subgroup ([[grp.cosets.product-is-subgroup]]), so the only product left to check is $\langle b \rangle \langle a^4 b \rangle = \lbrace e, b, a^4 b, b a^4 b \rbrace = \lbrace e, b, a^4 b, a^4 \rbrace$, which is a subgroup (it is $\lbrace e, a^4 \rbrace \times \lbrace e, b \rbrace$). The script confirms all of this by listing the $11$ subgroups of $M_{16}$.
+
+  *What else a reader might find.* Subgroups that permute with every subgroup are studied in [[grp.cosets.permutable-subgroups]]; $\langle b \rangle$ in $M_{16}$ is one that is not normal. In a group whose subgroups all permute, the join of two subgroups is their product, and Dedekind's law ([[grp.cosets.dedekind-law]]) then makes the lattice of subgroups modular ([[grp.order.modular-lattice]]). That is a third converse waiting to be asked, and it fails: the lattice of subgroups of $S_3$ is modular (its four subgroups other than $\lbrace e \rbrace$ and $S_3$ meet pairwise in $\lbrace e \rbrace$ and join pairwise to $S_3$), yet $\lbrace e, (1\,2) \rbrace \lbrace e, (1\,3) \rbrace$ is not a subgroup.
+source:
+  path: lessons/techniques/ask-for-the-converse.md
+  first: 553
+  last: 578
+solves: x.tech.ask-for-the-converse.15
+techniques:
+- atom: tech.ask-for-the-converse
+  citation: '[[tech.ask-for-the-converse]], with the search done by [[tech.search-the-small-groups-first]]
+    through all groups up to order $15$.'
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.ask-for-the-converse]], with the search done by [[tech.search-the-small-groups-first]]
+    through all groups up to order $15$.'
+references:
+- grp.classification.order-up-to-15
+- grp.cosets.dedekind-group
+- grp.cosets.dedekind-law
+- grp.cosets.false-permutable-is-normal
+- grp.cosets.permutable-subgroups
+- grp.cosets.product-formula
+- grp.cosets.product-is-subgroup
+- grp.order.modular-lattice
+- tech.ask-for-the-converse
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.ask-for-the-converse]], with the search done by [[tech.search-the-small-groups-first]] through
+    all groups up to order $15$.'
+  related_uses:
+  - '[[grp.cosets.false-permutable-is-normal]], which uses the same group; [[grp.cosets.dedekind-group]];
+    Problem 1, the converse one step earlier.'

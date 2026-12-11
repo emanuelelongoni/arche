@@ -1,0 +1,15 @@
+id: grp.nilpotent.false-derived-length-equals-log-class.witness
+kind: witness
+cluster: nilpotent
+status: draft
+body: |-
+  $D_{16}$, of order $32$: its lower central series has orders $32, 8, 4, 2, 1$, so the class is $4$ and the formula predicts $3$. But $G' = \langle r^2 \rangle$ is abelian, so the derived length is $2$. More generally $D_{2^c}$ has class $c$ and derived length $2$ for every $c \ge 2$ (Exercise 17).
+
+  *Where the argument fails.* The theorem gives only the inclusion $G^{(k)} \le \gamma_{2^k}$, an upper bound, and an upper bound for a subgroup says nothing about how small the subgroup may be. Put $k = \lfloor \log_2 c \rfloor$. The derived length is $k + 1$ exactly when $G^{(k)} \ne 1$, and nothing in the argument forces that. In $D_{16}$, with $c = 4$ and $k = 2$, the term $\gamma_4$ is not trivial, but $G'' = [\gamma_2, \gamma_2] = 1$ because $\gamma_2$ is abelian. Equalities $[\gamma_i, \gamma_i] = \gamma_{2i}$ would force $G^{(k)} = \gamma_{2^k} \ne 1$, but they are more than is needed, and they fail ([[grp.nilpotent.false-series-commutator-equality]]).
+source:
+  path: lessons/groups/nilpotent/04-commutator-calculus.md
+  first: 585
+  last: 593
+refutes: grp.nilpotent.false-derived-length-equals-log-class
+references:
+- grp.nilpotent.false-series-commutator-equality

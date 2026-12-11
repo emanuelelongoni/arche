@@ -1,0 +1,23 @@
+id: x.grp.foundations.generators-and-totient.10
+kind: problem
+cluster: foundations
+status: draft
+body: |-
+  The following argument claims that $\varphi(mn) = \varphi(m)\varphi(n)$ for all $m, n \ge 1$. Exactly one step is wrong. Which, and why? Is the claim true?
+
+  (1) For $N \ge 1$ let $R_N = \lbrace 0, \dots, N - 1 \rbrace$ and $U_N = \lbrace x \in R_N : \gcd(x, N) = 1 \rbrace$, so that $|U_N| = \varphi(N)$.
+  (2) Let $m, n \ge 1$, and define $\rho : R_{mn} \to R_m \times R_n$ by $\rho(x) = (x \bmod m,\ x \bmod n)$.
+  (3) If $\rho(x) = \rho(y)$, then $m$ divides $x - y$ and $n$ divides $x - y$.
+  (4) Hence $mn$ divides $x - y$; since $|x - y| < mn$, $x = y$, and $\rho$ is injective.
+  (5) $R_{mn}$ and $R_m \times R_n$ both have $mn$ elements, so the injective map $\rho$ is a bijection.
+  (6) $\gcd(x, mn) = 1$ if and only if $\gcd(x, m) = 1$ and $\gcd(x, n) = 1$, if and only if $\gcd(x \bmod m, m) = 1$ and $\gcd(x \bmod n, n) = 1$.
+  (7) So $\rho$ restricts to a bijection from $U_{mn}$ onto $U_m \times U_n$, and $\varphi(mn) = \varphi(m)\varphi(n)$.
+source:
+  path: lessons/groups/foundations/12-generators-and-totient.md
+  first: 665
+  last: 690
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

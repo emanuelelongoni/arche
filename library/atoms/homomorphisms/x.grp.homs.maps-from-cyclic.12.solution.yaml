@@ -1,0 +1,38 @@
+id: x.grp.homs.maps-from-cyclic.12.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  (a) $S_3$ has $1$ element of order $1$, $3$ of order $2$ and $2$ of order $3$. By [[grp.homs.counting-homs-from-cyclic]], the number of homomorphisms is the number of $x$ with $x^n = e$, that is $1 + 3[2 \mid n] + 2[3 \mid n]$, where $[P]$ is $1$ if $P$ holds and $0$ if not. The table:
+
+  | $n$ | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
+  |---|---|---|---|---|---|---|---|---|---|---|---|---|
+  | count | 1 | 4 | 3 | 4 | 1 | 6 | 1 | 4 | 3 | 4 | 1 | 6 |
+
+  The count depends only on $\gcd(n, 6)$: it is $1, 4, 3, 6$ when the gcd is $1, 2, 3, 6$. This is Exercise 11(b) for $G = S_3$, or directly the formula above, since $2 \mid n$ and $3 \mid n$ depend only on $\gcd(n, 6)$.
+
+  (b) Every element is the image of the generator exactly when every $x \in G$ satisfies $x^n = e$, that is when $n$ is a multiple of the order of every element of $G$; the least such $n$ is the least common multiple of the orders of the elements, called the exponent of $G$. For $S_3$ it is $6$, and the table reaches $6 = |S_3|$ exactly at $n = 6$ and $n = 12$.
+
+  (c) In the table, the count is always a multiple of $\gcd(n, 6)$: $1, 4, 3, 6$ against $1, 2, 3, 6$. The same holds for $Q_8$ (the counts for $n = 1, 2, 4$ are $1, 2, 8$, against gcds $1, 2, 4$) and for $A_4$ (counts $1, 4, 9, 12$ for $n = 1, 2, 3, 6$, against gcds $1, 2, 3, 6$). It is a theorem of Frobenius that for every finite group $G$ and every $n$, the number of solutions of $x^n = e$ in $G$ is a multiple of $\gcd(n, |G|)$. Its proof is beyond this lesson; a reader might prove the case where $n$ is a prime $p$ dividing $|G|$, which is Cauchy's theorem in a sharper form ([[grp.actions.cauchy]]). Another pattern a reader may find: for $G$ abelian the solutions of $x^n = e$ form a subgroup, so the count divides $|G|$; for $S_3$ and $n = 2$ the count $4$ does not divide $6$, so the solutions do not form a subgroup.
+source:
+  path: lessons/groups/homomorphisms/03-maps-from-cyclic.md
+  first: 604
+  last: 627
+solves: x.grp.homs.maps-from-cyclic.12
+techniques:
+- atom: tech.count-elements-by-order
+  citation: '[[tech.tabulate-and-guess]]; [[tech.count-elements-by-order]].'
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.tabulate-and-guess]]; [[tech.count-elements-by-order]].'
+references:
+- grp.actions.cauchy
+- grp.homs.counting-homs-from-cyclic
+- tech.count-elements-by-order
+- tech.distinguish-by-an-invariant
+- tech.tabulate-and-guess
+annotations:
+  technique_note:
+  - '[[tech.tabulate-and-guess]]; [[tech.count-elements-by-order]].'
+  related_uses:
+  - Exercise 10; Exercise 11; [[tech.distinguish-by-an-invariant]], where the numbers of solutions of
+    $x^n = e$ tell groups of equal order apart.

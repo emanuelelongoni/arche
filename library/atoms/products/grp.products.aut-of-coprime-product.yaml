@@ -1,0 +1,32 @@
+id: grp.products.aut-of-coprime-product
+kind: statement
+cluster: products
+status: draft
+body: |-
+  **Theorem 9 (products of groups of coprime orders).** Let $G$ and $H$ be finite groups with $\gcd(|G|, |H|) = 1$. Write $G_1 = G \times 1$ and $H_1 = 1 \times H$ for the copies of the factors in $G \times H$.
+
+  1. $G_1$ is the set of $x \in G \times H$ with $x^{|G|} = e$, and $H_1$ is the set of $x$ with $x^{|H|} = e$. So every automorphism of $G \times H$ maps $G_1$ onto $G_1$ and $H_1$ onto $H_1$.
+  2. Every subgroup $L$ of $G \times H$ is $A \times B$ for one subgroup $A \le G$ and one subgroup $B \le H$, namely the images of $L$ under the two projections.
+  3. Every automorphism of $G \times H$ has the form $(g, h) \mapsto (\alpha(g), \beta(h))$ with $\alpha \in \operatorname{Aut}(G)$ and $\beta \in \operatorname{Aut}(H)$, and $(\alpha, \beta) \mapsto \big((g, h) \mapsto (\alpha(g), \beta(h))\big)$ is an isomorphism $\operatorname{Aut}(G) \times \operatorname{Aut}(H) \to \operatorname{Aut}(G \times H)$.
+
+  The coprimality is needed for all three parts: see [[grp.products.false-aut-of-product]] and Exercise 19.
+source:
+  path: lessons/groups/products/03-crt.md
+  first: 199
+  last: 207
+references:
+- grp.products.false-aut-of-product
+relations:
+- relation: specialises
+  target: grp.products.goursat
+  reason: In Goursat's description of a subgroup by an isomorphism A/A_0 -> B/B_0, the order of A/A_0
+    divides |G| and that of B/B_0 divides |H|; when these are coprime both quotients are trivial and the
+    subgroup is A x B, which is part 2 of Theorem 9.
+- relation: specialises
+  target: grp.products.aut-of-product-factorwise
+  reason: That theorem identifies Aut(G) x Aut(H) with the automorphisms preserving G x 1 and 1 x H; part
+    1 of Theorem 9 shows that every automorphism does so when the orders are coprime.
+- relation: specialises
+  target: grp.products.goursat
+  reason: Part 2 of that theorem (for coprime orders every subgroup is A x B) is the case of Goursat's
+    lemma in which |A/A_0| divides both |G| and |H| and so is 1; Exercise 6(c) derives it this way.

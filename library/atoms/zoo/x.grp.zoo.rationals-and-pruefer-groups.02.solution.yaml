@@ -1,0 +1,30 @@
+id: x.grp.zoo.rationals-and-pruefer-groups.02.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  The order of a class is the reduced denominator of any representative ([[grp.zoo.q-mod-z-torsion]], Part 1).
+
+  (a) $15/36 = 5/12$, so the order is $12$.
+
+  (b) The classes of reduced fractions with denominator $12$ in $0 \le x < 1$: $\overline{1/12}, \overline{5/12}, \overline{7/12}, \overline{11/12}$.
+
+  (c) The only subgroup of order $4$ is $\langle \overline{1/4} \rangle = \lbrace \overline{0}, \overline{1/4}, \overline{1/2}, \overline{3/4} \rbrace$.
+
+  (d) $7/12 + 5/18 = 21/36 + 10/36 = 31/36$, which is reduced, so the order is $36$.
+source:
+  path: lessons/groups/zoo/14-rationals-and-pruefer-groups.md
+  first: 556
+  last: 577
+solves: x.grp.zoo.rationals-and-pruefer-groups.02
+techniques: []
+references:
+- grp.zoo.cn
+- grp.zoo.q-mod-z-torsion
+annotations:
+  technique_note:
+  - None from the registry. Each part reads off a reduced denominator.
+  related_uses:
+  - In (d) the orders are $12$ and $18$ and the sum has order $\operatorname{lcm}(12, 18) = 36$; that
+    is not automatic for commuting elements, as $\overline{1/2} + \overline{1/2} = \overline{0}$ shows.
+    The count in (b) is Euler's function, as for the generators of [[grp.zoo.cn]].

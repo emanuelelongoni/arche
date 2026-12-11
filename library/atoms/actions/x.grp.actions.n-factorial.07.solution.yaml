@@ -1,0 +1,44 @@
+id: x.grp.actions.n-factorial.07.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** $9$ and $27$. The value $27$ occurs for $G = C_{108}$; the value $9$ occurs for $G = C_9 \times A_4$ with $H = C_9 \times \langle (1\,2\,3) \rangle$.
+
+  *The possible values.* The index of $H$ is $108/27 = 4$. Let $N$ be the core. By part 3 of [[grp.actions.n-factorial]], $[H : N]$ divides $3! = 6$, and by Lagrange's theorem it divides $|H| = 27$. So $[H : N]$ divides $\gcd(6, 27) = 3$: it is $1$ or $3$, and $|N|$ is $27$ or $9$.
+
+  *The value $27$.* In the cyclic group $C_{108}$ every subgroup is normal, so the subgroup of order $27$ is its own core.
+
+  *The value $9$.* Let $G = C_9 \times A_4$, of order $9 \cdot 12 = 108$, and $H = C_9 \times P$ with $P = \langle (1\,2\,3) \rangle$, of order $27$. Conjugating by $(x, \sigma)$ in a direct product conjugates each coordinate separately, so $(x, \sigma) H (x, \sigma)^{-1} = C_9 \times \sigma P \sigma^{-1}$, and the core of $H$ is $C_9 \times M$ where $M$ is the core of $P$ in $A_4$. Taking $\sigma = (1\,2)(3\,4)$ gives $\sigma (1\,2\,3) \sigma^{-1} = (2\,1\,4)$, which is not in $P$; so $\sigma P \sigma^{-1} \ne P$, and two different subgroups of order $3$ meet only in $e$. Hence $M = \lbrace e \rbrace$ and the core of $H$ is $C_9 \times \lbrace e \rbrace$, of order $9$.
+
+  So every group of order $108$ that has a subgroup of order $27$ has a normal subgroup of order $9$ or $27$.
+source:
+  path: lessons/groups/actions/05-n-factorial.md
+  first: 554
+  last: 575
+solves: x.grp.actions.n-factorial.07
+techniques:
+- atom: tech.act-on-cosets
+  citation: '[[tech.act-on-cosets]] and [[tech.compare-the-order-with-n-factorial]]: the order $108$ does
+    not divide $4! = 24$, and the comparison is carried further to bound the core from below.'
+- atom: tech.compare-the-order-with-n-factorial
+  citation: '[[tech.act-on-cosets]] and [[tech.compare-the-order-with-n-factorial]]: the order $108$ does
+    not divide $4! = 24$, and the comparison is carried further to bound the core from below.'
+references:
+- grp.actions.n-factorial
+- grp.actions.pair-twelve-elements-on-three-cosets
+- grp.classification.simple-up-to-200
+- grp.sylow.existence
+- grp.sylow.no-simple-below-60
+- tech.act-on-cosets
+- tech.compare-the-order-with-n-factorial
+annotations:
+  technique_note:
+  - '[[tech.act-on-cosets]] and [[tech.compare-the-order-with-n-factorial]]: the order $108$ does not
+    divide $4! = 24$, and the comparison is carried further to bound the core from below.'
+  related_uses:
+  - Every group of order $108$ does have a subgroup of order $27$, by [[grp.sylow.existence]]; so no group
+    of order $108$ is simple. Arguments of this shape, a Sylow subgroup of small index and an order that
+    does not divide the factorial, fill much of [[grp.sylow.no-simple-below-60]] and [[grp.classification.simple-up-to-200]].
+    The opening pair, [[grp.actions.pair-twelve-elements-on-three-cosets]], is the same computation for
+    order $12$.

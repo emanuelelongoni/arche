@@ -1,0 +1,157 @@
+id: grp.pgroups.unique-subgroup-of-order-p.proof-maximal-normal-abelian-subgroup
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof A of the main theorem: through a maximal normal abelian subgroup.**
+
+  *Idea.* A maximal normal abelian subgroup $A$ is cyclic and is its own centraliser, so $G/A$ acts faithfully on $A$ and sits inside the group of units modulo $\lvert A \rvert$. A subgroup $B$ with $[B : A] = p$ has a cyclic subgroup of index $p$, so the lemma applies to it: $p = 2$ and $B$ is quaternion. If $G/A$ had order $4$ or more, some element would act on $A$ by $x \mapsto x^{1 + \lvert A \rvert / 2}$, and next to such an element there is always a second involution.
+
+  *The groups named have one subgroup of order $p$.* A cyclic group of order $p^n$ with $n \ge 1$ has exactly one subgroup of order $p$ ([[grp.foundations.subgroups-of-cyclic]]). The group $Q_{2^n}$ has exactly one involution ([[grp.pgroups.generalised-quaternion-properties]], part 1), hence exactly one subgroup of order $2$.
+
+  *Conversely*, let $G$ have order $p^n$, $n \ge 1$, and exactly one subgroup $P$ of order $p$.
+
+  *Step 1: the hypothesis passes to subgroups.* If $H \le G$ and $H \ne \lbrace e \rbrace$, then $H$ contains a subgroup of order $p$ ([[grp.actions.cauchy]]), and every subgroup of order $p$ of $H$ is one of $G$, so it is $P$. So $H$ has exactly one subgroup of order $p$.
+
+  *Step 2: a cyclic subgroup that is its own centraliser.* Let $A$ be a maximal normal abelian subgroup of $G$. Then $C_G(A) = A$ ([[grp.pgroups.maximal-normal-abelian-self-centralising]]). So $A \ne \lbrace e \rbrace$, since the centraliser of $\lbrace e \rbrace$ is $G \ne \lbrace e \rbrace$. By Step 1 and [[grp.pgroups.abelian-unique-subgroup-of-order-p]], $A$ is cyclic: $A = \langle x \rangle$ with $x$ of order $p^m$, $m \ge 1$. If $G = A$, then $G$ is cyclic and we are done. Suppose from now on that $G \ne A$.
+
+  *Step 3: $G/A$ inside the units.* For $g \in G$ the element $g x g^{-1}$ lies in the normal subgroup $A$ and generates it, so $g x g^{-1} = x^{\rho(g)}$ for a residue $\rho(g)$ modulo $p^m$ that is prime to $p$ ([[grp.homs.aut-of-cyclic]]). From $(gh) x (gh)^{-1} = g x^{\rho(h)} g^{-1} = x^{\rho(g)\rho(h)}$, the map $\rho \colon G \to U(p^m)$ is a homomorphism. Its kernel is the set of $g$ that commute with $x$, that is $C_G(A) = A$. (This is [[grp.homs.n-over-c]] for the normal subgroup $A$.) So the image $R = \rho(G)$ is a subgroup of $U(p^m)$ isomorphic to $G/A$ ([[grp.homs.first-isomorphism]]); it is a $p$-group, and $R \ne \lbrace 1 \rbrace$ because $G \ne A$.
+
+  *Step 4: one step above $A$.* The non-trivial $p$-group $R$ contains a subgroup $R_1$ of order $p$ ([[grp.actions.cauchy]]). Let $B = \rho^{-1}(R_1)$. It is a subgroup of $G$ containing $A$ with $[B : A] = p$ ([[grp.homs.correspondence]]). It is not abelian: an element $g \in B$ with $\rho(g) \ne 1$ does not commute with $x$. It has the cyclic subgroup $A$ of index $p$, and by Step 1 it has exactly one subgroup of order $p$. By the lemma ([[grp.pgroups.unique-subgroup-of-order-p-with-cyclic-maximal-subgroup]]) $B$ is cyclic, or $p = 2$ and $B$ is generalised quaternion. It is not cyclic. So
+
+  $$p = 2 \qquad \text{and} \qquad B \cong Q_{2^{m+1}}, \quad m + 1 \ge 3 .$$
+
+  For odd $p$ this is a contradiction, so $G = A$ is cyclic, and the theorem is proved for odd $p$. From now on $p = 2$.
+
+  *Step 5: $R$ has order $2$.* Suppose $\lvert R \rvert \ge 4$. The groups $U(2)$ and $U(4)$ have order $1$ and $2$, so $m \ge 3$. By part 3 of [[grp.pgroups.units-mod-prime-power]] the solutions of $r^2 \equiv 1 \pmod{2^m}$ are the four residues $1$, $-1$, $1 + 2^{m-1}$, $-1 + 2^{m-1}$. We show that $1 + 2^{m-1} \in R$.
+
+  - If $R$ contains an element $u$ of order $4$, then $u^2$ has order $2$, so it is one of $-1$, $1 + 2^{m-1}$, $-1 + 2^{m-1}$. But $u$ is odd, so $u^2 \equiv 1 \pmod 8$, while $-1 \equiv 7$ and $-1 + 2^{m-1} \equiv 3$ or $7 \pmod 8$. Hence $u^2 = 1 + 2^{m-1}$, and it lies in $R$.
+  - If $R$ contains no element of order $4$, then every element of $R$ has order $1$ or $2$ (an element of order $2^j$ with $j \ge 2$ has a power of order $4$). So $R$ is contained in the set of the four solutions of $r^2 \equiv 1$; as $\lvert R \rvert \ge 4$, $R$ is that set, and it contains $1 + 2^{m-1}$.
+
+  So there is $g \in G$ with $g x g^{-1} = x^r$, where $r = 1 + 2^{m-1}$. Since $r^2 = 1 + 2^m + 2^{2m-2} \equiv 1 \pmod{2^m}$ and $r \not\equiv 1$, the residue $r$ has order $2$, and $B_1 = \rho^{-1}(\lbrace 1, r \rbrace) = A \cup Ag$ is a subgroup of order $2^{m+1}$ in which $(x, g)$ is a pair, with data $(r, s)$, where $g^2 = x^s$. By part 1 of [[grp.pgroups.cyclic-index-p-normal-form]], $s(r - 1) \equiv 0 \pmod{2^m}$, that is $s \cdot 2^{m-1} \equiv 0 \pmod{2^m}$: so $s$ is even, $s = 2t$. By part 5 of the same theorem, for every integer $c$,
+
+  $$(x^c g)^2 = x^{c(1 + r) + s} = x^{2\left( c\,(1 + 2^{m-2}) + t \right)} .$$
+
+  Because $m \ge 3$, the number $1 + 2^{m-2}$ is odd, so it is invertible modulo $2^{m-1}$, and there is $c$ with $c\,(1 + 2^{m-2}) \equiv -t \pmod{2^{m-1}}$. For this $c$ the exponent is divisible by $2^m$ and $(x^c g)^2 = e$. The element $x^c g$ is not in $A$, because $g$ is not; so it is an involution outside $A$. The cyclic group $A$ of even order contains an involution as well. So $G$ has two involutions, against the hypothesis. Therefore $\lvert R \rvert < 4$, and $\lvert R \rvert = 2$ because $R \ne \lbrace 1 \rbrace$.
+
+  *Step 6: conclusion.* So $[G : A] = \lvert R \rvert = 2$, and the subgroup $B$ of Step 4, which contains $A$ with index $2$, is $G$. Hence $G \cong Q_{2^{m+1}}$, with $n = m + 1 \ge 3$. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/12-unique-subgroup-of-order-p.md
+  first: 323
+  last: 359
+cited_uses:
+- atom: grp.actions.cauchy
+  citation: '[[grp.pgroups.maximal-normal-abelian-self-centralising]], [[grp.pgroups.abelian-unique-subgroup-of-order-p]],
+    [[grp.pgroups.unique-subgroup-of-order-p-with-cyclic-maximal-subgroup]] (and through it [[grp.pgroups.cyclic-maximal-subgroup]]),
+    [[grp.pgroups.units-mod-prime-power]], [[grp.pgroups.cyclic-index-p-normal-form]] (parts 1 and 5),
+    [[grp.pgroups.generalised-quaternion-properties]], [[grp.homs.aut-of-cyclic]], [[grp.homs.n-over-c]],
+    [[grp.homs.first-isomorphism]], [[grp.homs.correspondence]], [[grp.actions.cauchy]], [[grp.foundations.subgroups-of-cyclic]].'
+- atom: grp.foundations.subgroups-of-cyclic
+  citation: '[[grp.pgroups.maximal-normal-abelian-self-centralising]], [[grp.pgroups.abelian-unique-subgroup-of-order-p]],
+    [[grp.pgroups.unique-subgroup-of-order-p-with-cyclic-maximal-subgroup]] (and through it [[grp.pgroups.cyclic-maximal-subgroup]]),
+    [[grp.pgroups.units-mod-prime-power]], [[grp.pgroups.cyclic-index-p-normal-form]] (parts 1 and 5),
+    [[grp.pgroups.generalised-quaternion-properties]], [[grp.homs.aut-of-cyclic]], [[grp.homs.n-over-c]],
+    [[grp.homs.first-isomorphism]], [[grp.homs.correspondence]], [[grp.actions.cauchy]], [[grp.foundations.subgroups-of-cyclic]].'
+- atom: grp.homs.aut-of-cyclic
+  citation: '[[grp.pgroups.maximal-normal-abelian-self-centralising]], [[grp.pgroups.abelian-unique-subgroup-of-order-p]],
+    [[grp.pgroups.unique-subgroup-of-order-p-with-cyclic-maximal-subgroup]] (and through it [[grp.pgroups.cyclic-maximal-subgroup]]),
+    [[grp.pgroups.units-mod-prime-power]], [[grp.pgroups.cyclic-index-p-normal-form]] (parts 1 and 5),
+    [[grp.pgroups.generalised-quaternion-properties]], [[grp.homs.aut-of-cyclic]], [[grp.homs.n-over-c]],
+    [[grp.homs.first-isomorphism]], [[grp.homs.correspondence]], [[grp.actions.cauchy]], [[grp.foundations.subgroups-of-cyclic]].'
+- atom: grp.homs.correspondence
+  citation: '[[grp.pgroups.maximal-normal-abelian-self-centralising]], [[grp.pgroups.abelian-unique-subgroup-of-order-p]],
+    [[grp.pgroups.unique-subgroup-of-order-p-with-cyclic-maximal-subgroup]] (and through it [[grp.pgroups.cyclic-maximal-subgroup]]),
+    [[grp.pgroups.units-mod-prime-power]], [[grp.pgroups.cyclic-index-p-normal-form]] (parts 1 and 5),
+    [[grp.pgroups.generalised-quaternion-properties]], [[grp.homs.aut-of-cyclic]], [[grp.homs.n-over-c]],
+    [[grp.homs.first-isomorphism]], [[grp.homs.correspondence]], [[grp.actions.cauchy]], [[grp.foundations.subgroups-of-cyclic]].'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.pgroups.maximal-normal-abelian-self-centralising]], [[grp.pgroups.abelian-unique-subgroup-of-order-p]],
+    [[grp.pgroups.unique-subgroup-of-order-p-with-cyclic-maximal-subgroup]] (and through it [[grp.pgroups.cyclic-maximal-subgroup]]),
+    [[grp.pgroups.units-mod-prime-power]], [[grp.pgroups.cyclic-index-p-normal-form]] (parts 1 and 5),
+    [[grp.pgroups.generalised-quaternion-properties]], [[grp.homs.aut-of-cyclic]], [[grp.homs.n-over-c]],
+    [[grp.homs.first-isomorphism]], [[grp.homs.correspondence]], [[grp.actions.cauchy]], [[grp.foundations.subgroups-of-cyclic]].'
+- atom: grp.homs.n-over-c
+  citation: '[[grp.pgroups.maximal-normal-abelian-self-centralising]], [[grp.pgroups.abelian-unique-subgroup-of-order-p]],
+    [[grp.pgroups.unique-subgroup-of-order-p-with-cyclic-maximal-subgroup]] (and through it [[grp.pgroups.cyclic-maximal-subgroup]]),
+    [[grp.pgroups.units-mod-prime-power]], [[grp.pgroups.cyclic-index-p-normal-form]] (parts 1 and 5),
+    [[grp.pgroups.generalised-quaternion-properties]], [[grp.homs.aut-of-cyclic]], [[grp.homs.n-over-c]],
+    [[grp.homs.first-isomorphism]], [[grp.homs.correspondence]], [[grp.actions.cauchy]], [[grp.foundations.subgroups-of-cyclic]].'
+- atom: grp.pgroups.abelian-unique-subgroup-of-order-p
+  citation: '[[grp.pgroups.maximal-normal-abelian-self-centralising]], [[grp.pgroups.abelian-unique-subgroup-of-order-p]],
+    [[grp.pgroups.unique-subgroup-of-order-p-with-cyclic-maximal-subgroup]] (and through it [[grp.pgroups.cyclic-maximal-subgroup]]),
+    [[grp.pgroups.units-mod-prime-power]], [[grp.pgroups.cyclic-index-p-normal-form]] (parts 1 and 5),
+    [[grp.pgroups.generalised-quaternion-properties]], [[grp.homs.aut-of-cyclic]], [[grp.homs.n-over-c]],
+    [[grp.homs.first-isomorphism]], [[grp.homs.correspondence]], [[grp.actions.cauchy]], [[grp.foundations.subgroups-of-cyclic]].'
+- atom: grp.pgroups.cyclic-index-p-normal-form
+  citation: '[[grp.pgroups.maximal-normal-abelian-self-centralising]], [[grp.pgroups.abelian-unique-subgroup-of-order-p]],
+    [[grp.pgroups.unique-subgroup-of-order-p-with-cyclic-maximal-subgroup]] (and through it [[grp.pgroups.cyclic-maximal-subgroup]]),
+    [[grp.pgroups.units-mod-prime-power]], [[grp.pgroups.cyclic-index-p-normal-form]] (parts 1 and 5),
+    [[grp.pgroups.generalised-quaternion-properties]], [[grp.homs.aut-of-cyclic]], [[grp.homs.n-over-c]],
+    [[grp.homs.first-isomorphism]], [[grp.homs.correspondence]], [[grp.actions.cauchy]], [[grp.foundations.subgroups-of-cyclic]].'
+- atom: grp.pgroups.cyclic-maximal-subgroup
+  citation: '[[grp.pgroups.maximal-normal-abelian-self-centralising]], [[grp.pgroups.abelian-unique-subgroup-of-order-p]],
+    [[grp.pgroups.unique-subgroup-of-order-p-with-cyclic-maximal-subgroup]] (and through it [[grp.pgroups.cyclic-maximal-subgroup]]),
+    [[grp.pgroups.units-mod-prime-power]], [[grp.pgroups.cyclic-index-p-normal-form]] (parts 1 and 5),
+    [[grp.pgroups.generalised-quaternion-properties]], [[grp.homs.aut-of-cyclic]], [[grp.homs.n-over-c]],
+    [[grp.homs.first-isomorphism]], [[grp.homs.correspondence]], [[grp.actions.cauchy]], [[grp.foundations.subgroups-of-cyclic]].'
+- atom: grp.pgroups.generalised-quaternion-properties
+  citation: '[[grp.pgroups.maximal-normal-abelian-self-centralising]], [[grp.pgroups.abelian-unique-subgroup-of-order-p]],
+    [[grp.pgroups.unique-subgroup-of-order-p-with-cyclic-maximal-subgroup]] (and through it [[grp.pgroups.cyclic-maximal-subgroup]]),
+    [[grp.pgroups.units-mod-prime-power]], [[grp.pgroups.cyclic-index-p-normal-form]] (parts 1 and 5),
+    [[grp.pgroups.generalised-quaternion-properties]], [[grp.homs.aut-of-cyclic]], [[grp.homs.n-over-c]],
+    [[grp.homs.first-isomorphism]], [[grp.homs.correspondence]], [[grp.actions.cauchy]], [[grp.foundations.subgroups-of-cyclic]].'
+- atom: grp.pgroups.maximal-normal-abelian-self-centralising
+  citation: '[[grp.pgroups.maximal-normal-abelian-self-centralising]], [[grp.pgroups.abelian-unique-subgroup-of-order-p]],
+    [[grp.pgroups.unique-subgroup-of-order-p-with-cyclic-maximal-subgroup]] (and through it [[grp.pgroups.cyclic-maximal-subgroup]]),
+    [[grp.pgroups.units-mod-prime-power]], [[grp.pgroups.cyclic-index-p-normal-form]] (parts 1 and 5),
+    [[grp.pgroups.generalised-quaternion-properties]], [[grp.homs.aut-of-cyclic]], [[grp.homs.n-over-c]],
+    [[grp.homs.first-isomorphism]], [[grp.homs.correspondence]], [[grp.actions.cauchy]], [[grp.foundations.subgroups-of-cyclic]].'
+- atom: grp.pgroups.unique-subgroup-of-order-p-with-cyclic-maximal-subgroup
+  citation: '[[grp.pgroups.maximal-normal-abelian-self-centralising]], [[grp.pgroups.abelian-unique-subgroup-of-order-p]],
+    [[grp.pgroups.unique-subgroup-of-order-p-with-cyclic-maximal-subgroup]] (and through it [[grp.pgroups.cyclic-maximal-subgroup]]),
+    [[grp.pgroups.units-mod-prime-power]], [[grp.pgroups.cyclic-index-p-normal-form]] (parts 1 and 5),
+    [[grp.pgroups.generalised-quaternion-properties]], [[grp.homs.aut-of-cyclic]], [[grp.homs.n-over-c]],
+    [[grp.homs.first-isomorphism]], [[grp.homs.correspondence]], [[grp.actions.cauchy]], [[grp.foundations.subgroups-of-cyclic]].'
+- atom: grp.pgroups.units-mod-prime-power
+  citation: '[[grp.pgroups.maximal-normal-abelian-self-centralising]], [[grp.pgroups.abelian-unique-subgroup-of-order-p]],
+    [[grp.pgroups.unique-subgroup-of-order-p-with-cyclic-maximal-subgroup]] (and through it [[grp.pgroups.cyclic-maximal-subgroup]]),
+    [[grp.pgroups.units-mod-prime-power]], [[grp.pgroups.cyclic-index-p-normal-form]] (parts 1 and 5),
+    [[grp.pgroups.generalised-quaternion-properties]], [[grp.homs.aut-of-cyclic]], [[grp.homs.n-over-c]],
+    [[grp.homs.first-isomorphism]], [[grp.homs.correspondence]], [[grp.actions.cauchy]], [[grp.foundations.subgroups-of-cyclic]].'
+legacy_target: grp.pgroups.unique-subgroup-of-order-p
+references:
+- grp.actions.cauchy
+- grp.foundations.subgroups-of-cyclic
+- grp.homs.aut-of-cyclic
+- grp.homs.correspondence
+- grp.homs.first-isomorphism
+- grp.homs.n-over-c
+- grp.pgroups.abelian-unique-subgroup-of-order-p
+- grp.pgroups.cyclic-index-p-normal-form
+- grp.pgroups.cyclic-maximal-subgroup
+- grp.pgroups.cyclic-maximal-subgroup.proof-action-on-the-cyclic-subgroup
+- grp.pgroups.generalised-quaternion-properties
+- grp.pgroups.maximal-normal-abelian-self-centralising
+- grp.pgroups.unique-subgroup-of-order-p-with-cyclic-maximal-subgroup
+- grp.pgroups.units-mod-prime-power
+- tech.act-on-normal-subgroup-by-automorphisms
+- tech.change-the-presentation
+- tech.take-a-self-centralising-normal-subgroup
+- tech.take-an-outside-element-and-find-its-relations
+annotations:
+  uses_note:
+  - '[[grp.pgroups.maximal-normal-abelian-self-centralising]], [[grp.pgroups.abelian-unique-subgroup-of-order-p]],
+    [[grp.pgroups.unique-subgroup-of-order-p-with-cyclic-maximal-subgroup]] (and through it [[grp.pgroups.cyclic-maximal-subgroup]]),
+    [[grp.pgroups.units-mod-prime-power]], [[grp.pgroups.cyclic-index-p-normal-form]] (parts 1 and 5),
+    [[grp.pgroups.generalised-quaternion-properties]], [[grp.homs.aut-of-cyclic]], [[grp.homs.n-over-c]],
+    [[grp.homs.first-isomorphism]], [[grp.homs.correspondence]], [[grp.actions.cauchy]], [[grp.foundations.subgroups-of-cyclic]].'
+  packaging:
+  - Direct, with a contradiction inside Step 4 (for odd $p$) and inside Step 5. The frame is [[tech.take-a-self-centralising-normal-subgroup]]
+    followed by [[tech.act-on-normal-subgroup-by-automorphisms]]; the correction of $g$ to $x^c g$ in
+    Step 5, after the action and the square of the outside element $g$ have been found ([[tech.take-an-outside-element-and-find-its-relations]]),
+    is [[tech.change-the-presentation]], and it uses the same modular action as case (ii) of [[grp.pgroups.cyclic-maximal-subgroup.proof-action-on-the-cyclic-subgroup]].
+relations:
+- relation: uses
+  target: grp.pgroups.maximal-normal-abelian-self-centralising
+  reason: The proof embeds the quotient by a maximal normal abelian subgroup A in the automorphism group
+    of A, which needs that A is its own centraliser.

@@ -1,0 +1,16 @@
+id: grp.products.eg-complements-in-d4
+kind: example
+cluster: products
+status: draft
+body: |-
+  **Example (the complements of the rotations in $D_4$, by crossed homomorphisms).** Number the corners of a square $1, 2, 3, 4$ anticlockwise and let $r = (1\,2\,3\,4)$, $s = (2\,4)$, so $D_4 = \lbrace r^i s^j \rbrace$. Let $N = \langle r \rangle$, of index $2$, and $H = \langle s \rangle$, a complement. Conjugation by $s$ inverts $N$: $\varphi_s(r^i) = r^{-i}$.
+
+  *Crossed homomorphisms.* A crossed homomorphism $d : H \to N$ has $d(e) = e$ and is fixed by $x = d(s) = r^i$. The crossed rule for the pair $(s, s)$ reads $e = d(s^2) = d(s)\, \varphi_s(d(s)) = r^i r^{-i}$, which holds for every $i$; the rule for pairs involving $e$ holds because $d(e) = e$. So all four choices work, and the four complements are $H_d = \lbrace e, r^i s \rbrace = \langle r^i s \rangle$, $i = 0, 1, 2, 3$. In cycles: $s = (2\,4)$ and $r^2 s = (1\,3)$ are the reflections in the diagonals, and $rs = (1\,2)(3\,4)$ and $r^3 s = (1\,4)(2\,3)$ the reflections in the lines through midpoints of opposite edges.
+
+  *Classes.* The principal crossed homomorphisms are $\delta_{r^j}(s) = r^j \varphi_s(r^j)^{-1} = r^{2j}$, so $B^1(H, N) = \lbrace d : d(s) \in \lbrace e, r^2 \rbrace \rbrace$ has two elements, and $C_N(H) = \lbrace r^j : r^{-j} = r^j \rbrace = \lbrace e, r^2 \rbrace$ has index $2$ in $N$. By part 4 of [[grp.products.complements-and-crossed-homomorphisms]] there are $4 / 2 = 2$ classes of $2$: $\lbrace \langle s \rangle, \langle r^2 s \rangle \rbrace$ and $\lbrace \langle rs \rangle, \langle r^3 s \rangle \rbrace$. A reflection in a diagonal is never conjugate to a reflection in a line through edge midpoints, as the geometry suggests.
+source:
+  path: lessons/groups/products/09-complements-and-splitting.md
+  first: 427
+  last: 433
+references:
+- grp.products.complements-and-crossed-homomorphisms

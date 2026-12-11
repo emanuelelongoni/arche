@@ -1,0 +1,25 @@
+id: x.grp.series.schreier-refinement.15.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Answer.** B, D, F, A, E. Lines C and G do not belong.
+
+  B introduces the chain that the definition of a subnormal subgroup provides ([[grp.series.subnormal-subgroup]]); D turns it into a series without repetition, which is what the refinement theorem needs; F applies [[grp.series.refine-to-composition-series]], part 1, and notes that a refinement keeps the old terms; A reads off that $T$ is a term; E takes the tail. Line C is false: a composition series need not pass through a given subnormal subgroup (in $V_4 = \lbrace e, a, b, ab \rbrace$ the composition series $V_4 > \langle a \rangle > 1$ does not pass through $\langle b \rangle$). Line G assumes $T$ normal, which is not given, and proves something else.
+source:
+  path: lessons/groups/series/04-schreier-refinement.md
+  first: 821
+  last: 844
+solves: x.grp.series.schreier-refinement.15
+techniques: []
+references:
+- grp.series.composition-series-through-a-normal-subgroup
+- grp.series.refine-to-composition-series
+- grp.series.refine-to-composition-series.proof-refine-against-a-composition-series
+- grp.series.subnormal-subgroup
+annotations:
+  technique_note:
+  - None from the registry. The order is forced by which line introduces each object the next one uses.
+  related_uses:
+  - The same proof is part 2 of [[grp.series.refine-to-composition-series.proof-refine-against-a-composition-series]];
+    for finite groups, [[grp.series.composition-series-through-a-normal-subgroup]].

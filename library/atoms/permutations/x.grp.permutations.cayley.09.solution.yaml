@@ -1,0 +1,28 @@
+id: x.grp.permutations.cayley.09.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answer.** C, F, H, A, E, B. Lines D and G do not belong.
+
+  C defines the maps; F shows each is a permutation, which H needs in order to speak of a homomorphism into $\mathrm{Sym}(G)$; A uses the homomorphism of H to speak of a kernel; E draws the conclusion inside $\mathrm{Sym}(G)$; B moves it to $S_n$. Line D is false: it is the computation for multiplication on the right ([[grp.permutations.false-right-multiplication-is-a-homomorphism]]). Line G is false: images of homomorphisms need not be normal ([[grp.permutations.false-regular-image-is-normal]]).
+source:
+  path: lessons/groups/permutations/07-cayley.md
+  first: 669
+  last: 693
+solves: x.grp.permutations.cayley.09
+techniques:
+- atom: tech.act-on-itself-by-translation
+  citation: '[[tech.act-on-itself-by-translation]].'
+references:
+- grp.actions.coset-action
+- grp.permutations.cayley.proof-left-multiplication
+- grp.permutations.false-regular-image-is-normal
+- grp.permutations.false-right-multiplication-is-a-homomorphism
+- tech.act-on-itself-by-translation
+annotations:
+  technique_note:
+  - '[[tech.act-on-itself-by-translation]].'
+  related_uses:
+  - '[[grp.permutations.cayley.proof-left-multiplication]]; [[grp.actions.coset-action]], whose proof
+    has the same skeleton with cosets in place of elements.'

@@ -1,0 +1,75 @@
+id: x.grp.pgroups.unique-subgroup-of-order-p.15.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** The cyclic $2$-groups; the generalised quaternion groups $Q_{2^n}$, $n \ge 3$; the dihedral groups $D_{2^{n-1}}$ of order $2^n$ with $n \ge 4$; and the semidihedral groups $SD_{2^n}$, $n \ge 4$.
+
+  Let $G$ be a $2$-group.
+
+  *Step 0: "no normal Klein subgroup" is the same as "every normal abelian subgroup is cyclic".* A normal Klein subgroup is a normal abelian subgroup that is not cyclic. Conversely let $N$ be a normal abelian subgroup of $G$ that is not cyclic. The set $K(N)$ of solutions of $g^2 = e$ in $N$ is a subgroup, because $N$ is abelian, and it is characteristic in $N$, hence normal in $G$ ([[grp.homs.characteristic-in-normal]]). As $N$ is not cyclic it has at least two involutions ([[grp.pgroups.abelian-unique-subgroup-of-order-p]]), so $\lvert K(N) \rvert \ge 4$. So $K(N)$ contains a normal subgroup of $G$ of order $4$ ([[grp.pgroups.normal-subgroups-around-a-normal-subgroup]], part 1), and all its elements have square $e$: it is a normal Klein subgroup.
+
+  So suppose from now on that every normal abelian subgroup of $G$ is cyclic.
+
+  *Step 1: the frame of Proof A.* Let $A$ be a maximal normal abelian subgroup. It is cyclic, $A = \langle x \rangle$ of order $2^m$, and $C_G(A) = A$ ([[grp.pgroups.maximal-normal-abelian-self-centralising]]). If $G = A$, then $G$ is cyclic. Suppose $G \ne A$. As in Step 3 of Proof A, $g x g^{-1} = x^{\rho(g)}$ defines a homomorphism $\rho \colon G \to U(2^m)$ with kernel $A$; its image $R \cong G/A$ is a non-trivial subgroup of the abelian group $U(2^m)$. So $m \ge 2$.
+
+  *Step 2: if $m \ge 3$, then $1 + 2^{m-1} \notin R$.* Suppose $g \in G$ acts by $x \mapsto x^r$ with $r = 1 + 2^{m-1}$. As in Step 5 of Proof A, $B = A \cup Ag$ is a subgroup of order $2^{m+1}$, and there is $c$ such that $g_1 = x^c g$ is an involution outside $A$. Then $(x, g_1)$ is a pair of $B$ with data $(1 + 2^{m-1},\ 0)$, so $B \cong M_{2^{m+1}}$, with $m + 1 \ge 4$. In the modular group the solutions of $b^2 = e$ form a Klein subgroup $V$ ([[grp.pgroups.modular-group-properties]], part 3), and it is characteristic in $B$. Now $B = \rho^{-1}(\lbrace 1, r \rbrace)$ is the preimage of a subgroup of the abelian group $R$; that subgroup is normal in $R$, so $B$ is normal in $G$. Hence $V$ is normal in $G$ ([[grp.homs.characteristic-in-normal]]): a normal Klein subgroup, which is excluded.
+
+  *Step 3: $\lvert R \rvert = 2$.* If $m = 2$ this holds because $U(4)$ has order $2$. If $m \ge 3$ and $\lvert R \rvert \ge 4$, then $1 + 2^{m-1} \in R$ by the argument of Step 5 of Proof A (which used only that $R$ is a subgroup of $U(2^m)$ of order at least $4$), against Step 2.
+
+  *Step 4: the candidates.* So $[G : A] = 2$: $G$ is a non-abelian group (as $C_G(A) = A \ne G$) of order $2^{m+1}$ with a cyclic subgroup of index $2$. By [[grp.pgroups.cyclic-maximal-subgroup]] it is $D_4$ or $Q_8$, or one of $D_{2^{n-1}}$, $Q_{2^n}$, $SD_{2^n}$, $M_{2^n}$ with $n \ge 4$. Two of these have a normal Klein subgroup: in $D_4$ the subgroup $\lbrace e, x^2, y, x^2 y \rbrace$ has index $2$; in $M_{2^n}$ the solutions of $g^2 = e$ form a characteristic Klein subgroup. The others are on the list of the answer.
+
+  *Step 5: the groups on the list have no normal Klein subgroup.* A non-trivial cyclic $2$-group and a generalised quaternion group each have one involution. They have no Klein subgroup, and the trivial group has none either. Let $G$ be $D_{2^{n-1}}$ or $SD_{2^n}$ with $n \ge 4$, with its pair $(x, y)$ and $y x y^{-1} = x^r$, where $r = -1$ or $r = -1 + 2^{n-2}$. Suppose $V$ is a normal Klein subgroup. It has three involutions and $\langle x \rangle$ has one, so $V$ contains some $g = x^c y$. Then $V$ contains $x g x^{-1} = x^{c+1}\,(y x^{-1} y^{-1})\,y = x^{c + 1 - r} y$, and so it contains $(x g x^{-1})\, g^{-1} = x^{1 - r}$. Now $1 - r = 2$ in the dihedral case, and $1 - r = 2 - 2^{n-2} = 2(1 - 2^{n-3})$ with $1 - 2^{n-3}$ odd in the semidihedral case, because $n \ge 4$. In both cases $x^{1-r}$ has the order of $x^2$, which is $2^{n-2} \ge 4$. But $V$ has no element of order $4$. So there is no such $V$. $\blacksquare$
+
+  For an odd prime the corresponding list contains the cyclic groups only; that is [[grp.pgroups.odd-non-cyclic-has-normal-rank-two]].
+source:
+  path: lessons/groups/pgroups/12-unique-subgroup-of-order-p.md
+  first: 839
+  last: 870
+solves: x.grp.pgroups.unique-subgroup-of-order-p.15
+techniques:
+- atom: tech.act-on-normal-subgroup-by-automorphisms
+  citation: '[[tech.ask-what-the-proof-used]]: Proof A of the main theorem used "one involution" only
+    to make $A$ cyclic and to exclude the action $x \mapsto x^{1 + 2^{m-1}}$, and both survive under the
+    weaker hypothesis. With it, [[tech.take-a-self-centralising-normal-subgroup]], [[tech.act-on-normal-subgroup-by-automorphisms]]
+    and [[tech.pass-through-a-characteristic-subgroup]] (Steps 0 and 2).'
+- atom: tech.ask-what-the-proof-used
+  citation: '[[tech.ask-what-the-proof-used]]: Proof A of the main theorem used "one involution" only
+    to make $A$ cyclic and to exclude the action $x \mapsto x^{1 + 2^{m-1}}$, and both survive under the
+    weaker hypothesis. With it, [[tech.take-a-self-centralising-normal-subgroup]], [[tech.act-on-normal-subgroup-by-automorphisms]]
+    and [[tech.pass-through-a-characteristic-subgroup]] (Steps 0 and 2).'
+- atom: tech.pass-through-a-characteristic-subgroup
+  citation: '[[tech.ask-what-the-proof-used]]: Proof A of the main theorem used "one involution" only
+    to make $A$ cyclic and to exclude the action $x \mapsto x^{1 + 2^{m-1}}$, and both survive under the
+    weaker hypothesis. With it, [[tech.take-a-self-centralising-normal-subgroup]], [[tech.act-on-normal-subgroup-by-automorphisms]]
+    and [[tech.pass-through-a-characteristic-subgroup]] (Steps 0 and 2).'
+- atom: tech.take-a-self-centralising-normal-subgroup
+  citation: '[[tech.ask-what-the-proof-used]]: Proof A of the main theorem used "one involution" only
+    to make $A$ cyclic and to exclude the action $x \mapsto x^{1 + 2^{m-1}}$, and both survive under the
+    weaker hypothesis. With it, [[tech.take-a-self-centralising-normal-subgroup]], [[tech.act-on-normal-subgroup-by-automorphisms]]
+    and [[tech.pass-through-a-characteristic-subgroup]] (Steps 0 and 2).'
+references:
+- grp.homs.characteristic-in-normal
+- grp.pgroups.abelian-unique-subgroup-of-order-p
+- grp.pgroups.cyclic-maximal-subgroup
+- grp.pgroups.false-non-cyclic-has-normal-klein
+- grp.pgroups.maximal-normal-abelian-self-centralising
+- grp.pgroups.modular-group-properties
+- grp.pgroups.normal-subgroups-around-a-normal-subgroup
+- grp.pgroups.odd-non-cyclic-has-normal-rank-two
+- grp.pgroups.two-groups-of-maximal-class-data
+- grp.pgroups.unique-subgroup-of-order-p.proof-maximal-normal-abelian-subgroup
+- tech.act-on-normal-subgroup-by-automorphisms
+- tech.ask-what-the-proof-used
+- tech.pass-through-a-characteristic-subgroup
+- tech.take-a-self-centralising-normal-subgroup
+annotations:
+  technique_note:
+  - '[[tech.ask-what-the-proof-used]]: Proof A of the main theorem used "one involution" only to make
+    $A$ cyclic and to exclude the action $x \mapsto x^{1 + 2^{m-1}}$, and both survive under the weaker
+    hypothesis. With it, [[tech.take-a-self-centralising-normal-subgroup]], [[tech.act-on-normal-subgroup-by-automorphisms]]
+    and [[tech.pass-through-a-characteristic-subgroup]] (Steps 0 and 2).'
+  related_uses:
+  - '[[grp.pgroups.unique-subgroup-of-order-p.proof-maximal-normal-abelian-subgroup]]; [[grp.pgroups.false-non-cyclic-has-normal-klein]];
+    [[grp.pgroups.two-groups-of-maximal-class-data]], whose first three families are the non-cyclic groups
+    of the answer, except $D_4$.'

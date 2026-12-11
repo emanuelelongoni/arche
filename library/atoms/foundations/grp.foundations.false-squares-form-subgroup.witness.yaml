@@ -1,0 +1,27 @@
+id: grp.foundations.false-squares-form-subgroup.witness
+kind: witness
+cluster: foundations
+status: draft
+body: |-
+  The alternating group $A_4$ ([[grp.zoo.a4]]), the even permutations of four points: $e$, the three products of two disjoint transpositions, and the eight $3$-cycles. A $3$-cycle $(p\,q\,r)$ squares to $(p\,r\,q)$, so every $3$-cycle is a square, namely of its own inverse; a product of two disjoint transpositions squares to $e$. So the squares are $e$ and the eight $3$-cycles, nine elements. They are not closed:
+
+  $$(1\,2\,3)(1\,2\,4) = (1\,3)(2\,4) ,$$
+
+  following each point through $(1\,2\,4)$ first: $1 \mapsto 2 \mapsto 3$, $3 \mapsto 3 \mapsto 1$, $2 \mapsto 4 \mapsto 4$, $4 \mapsto 1 \mapsto 2$. (Lagrange's theorem gives a second reason: $9$ does not divide $12$, [[grp.cosets.lagrange]].)
+
+  A second witness of order $12$, where that second reason is not available: the dicyclic group ([[grp.zoo.dic3]]), with elements $a^k$ and $a^k x$ for $0 \le k \le 5$, where $a$ has order $6$, $x^2 = a^3$ and $x a x^{-1} = a^{-1}$. Its squares are $a^{2k}$ and $(a^k x)^2 = a^k (x a^k x^{-1}) x^2 = a^k a^{-k} a^3 = a^3$, so the set of squares is $\lbrace e, a^2, a^3, a^4 \rbrace$, four elements, and $4$ divides $12$. But $a^2 a^3 = a^5$ is not a square.
+
+  *No smaller witness.* The non-abelian groups of order less than $12$ are $S_3$, $D_4$, $Q_8$ and $D_5$ ([[grp.classification.order-up-to-15]]). Their squares are $\lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$ in $S_3$; $\lbrace e, r^2 \rbrace$ in $D_4$; $\lbrace \pm 1 \rbrace$ in $Q_8$; and the five rotations in $D_5$, because $r^{2k}$ runs through all powers of $r$ when $r$ has order $5$ and every reflection squares to $e$. Each is a subgroup.
+
+  *Where the argument fails.* The abelian proof uses $g^2 h^2 = (gh)^2$, which holds for a pair exactly when $g$ and $h$ commute ([[grp.foundations.square-law-abelian]]). In $A_4$, $(1\,3\,2)^2 (1\,4\,2)^2 = (1\,2\,3)(1\,2\,4) = (1\,3)(2\,4)$ is not the square of $(1\,3\,2)(1\,4\,2) = (1\,4)(2\,3)$, whose square is $e$, nor of anything else.
+source:
+  path: lessons/groups/foundations/07-subgroups.md
+  first: 529
+  last: 545
+refutes: grp.foundations.false-squares-form-subgroup
+references:
+- grp.classification.order-up-to-15
+- grp.cosets.lagrange
+- grp.foundations.square-law-abelian
+- grp.zoo.a4
+- grp.zoo.dic3

@@ -1,0 +1,24 @@
+id: grp.classification.eg-s3-times-c2-is-d6
+kind: example
+cluster: classification
+status: draft
+body: |-
+  **Example ($S_3 \times C_2$ is $D_6$).** Write $C_2$ additively as $\lbrace 0, 1 \rbrace$. In $S_3 \times C_2$ let $\rho = ((1\,2\,3), 1)$ and $\sigma = ((1\,2), 0)$. The order of a pair is the least common multiple of the orders of its coordinates, so $\rho$ has order $\operatorname{lcm}(3, 2) = 6$ and $\sigma$ has order $2$. Conjugating coordinate by coordinate,
+
+  $$\sigma \rho \sigma^{-1} = \big( (1\,2)(1\,2\,3)(1\,2),\ 1 \big) = \big( (1\,3\,2),\ 1 \big) = \rho^{-1},$$
+
+  since $(1\,3\,2) = (1\,2\,3)^{-1}$ and $-1 = 1$ in $C_2$. The powers of $\rho$ have even permutations as first coordinates and $\sigma$ does not, so $\sigma \notin \langle \rho \rangle$; then the six elements $\rho^i$ and the six elements $\rho^i \sigma$ are twelve different elements, the whole group.
+
+  So $r \mapsto \rho$, $s \mapsto \sigma$ satisfies the relations $r^6 = s^2 = e$, $s r s^{-1} = r^{-1}$ of $D_6$, and by von Dyck's theorem ([[grp.free.von-dyck]]) defines a homomorphism $D_6 \to S_3 \times C_2$. Its image contains $\rho$ and $\sigma$, so it is everything; both groups have $12$ elements, so it is an isomorphism. This is the case $n = 6$ of [[grp.classification.dihedral-from-inverting-involution]], part 1, proved here directly.
+source:
+  path: lessons/groups/classification/05-five-groups-of-order-12.md
+  first: 391
+  last: 399
+references:
+- grp.classification.dihedral-from-inverting-involution
+- grp.free.von-dyck
+relations:
+- relation: specialises
+  target: grp.classification.dihedral-from-inverting-involution
+  reason: The example finds in S_3 x C_2 an element of order 6 and an involution inverting it, which is
+    part 1 of the lemma with n = 6; the example proves the case it needs directly.

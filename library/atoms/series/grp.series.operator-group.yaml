@@ -1,0 +1,17 @@
+id: grp.series.operator-group
+kind: definition
+cluster: series
+status: draft
+body: |-
+  **Definition (group with operators).** Let $W$ be a set. A *group with operator set $W$*, or *$W$-group*, is a group $G$ together with a map from $W$ to the set of endomorphisms of $G$ (homomorphisms $G \to G$, [[grp.homs.homomorphism]]). The endomorphism attached to $w \in W$ is written $x \mapsto w(x)$, so $w(xy) = w(x)\,w(y)$ for all $x, y \in G$. The elements of $W$ are the *operators*.
+
+  - A *$W$-subgroup* (also called an *admissible* subgroup) is a subgroup $H \le G$ with $w(h) \in H$ for every $w \in W$ and $h \in H$. A *normal $W$-subgroup* is a $W$-subgroup that is normal in $G$. Each operator maps a $W$-subgroup $H$ into itself, so it restricts to an endomorphism of $H$, and $H$ is a $W$-group with the same operator set.
+  - Let $G$ and $H$ be $W$-groups with the same set $W$. A *$W$-homomorphism* is a homomorphism $f : G \to H$ with $f(w(x)) = w(f(x))$ for every $w \in W$ and $x \in G$. A *$W$-isomorphism* is a bijective $W$-homomorphism; we write $G \cong_W H$. The inverse of a $W$-isomorphism $f$ is again one: for $y \in H$, $f\big(w(f^{-1}(y))\big) = w(y)$, so $w(f^{-1}(y)) = f^{-1}(w(y))$.
+
+  Nothing more is asked. The map from $W$ need not be injective (two operators may act alike), $W$ need not be a group, and the endomorphisms need not be invertible. Whether a subgroup is a $W$-subgroup depends only on the set of endomorphisms attached to $W$, and does not change if that set is enlarged by all composites of its members and by the identity: if $w(H) \subseteq H$ and $w'(H) \subseteq H$ then $w(w'(H)) \subseteq H$. With $W$ empty, every subgroup is a $W$-subgroup and every homomorphism a $W$-homomorphism.
+source:
+  path: lessons/groups/series/07-groups-with-operators.md
+  first: 148
+  last: 155
+references:
+- grp.homs.homomorphism

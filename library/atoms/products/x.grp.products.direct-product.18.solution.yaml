@@ -1,0 +1,39 @@
+id: x.grp.products.direct-product.18.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  (a) *First way.* As for the reals, $x \mapsto (x / |x|,\ |x|)$ is an isomorphism $\mathbb{Q}^{\times} \to \lbrace 1, -1 \rbrace \times \mathbb{Q}_{>0}$: it is a homomorphism because $|xy| = |x||y|$, and $(\varepsilon, t) \mapsto \varepsilon t$ is its inverse.
+
+  *Second way.* Every positive rational can be written in exactly one way as $2^k u$ with $k \in \mathbb{Z}$ and $u$ a positive rational whose numerator and denominator in lowest terms are odd, by unique factorisation of integers. Let $U$ be the set of such $u$; it is a subgroup of $\mathbb{Q}_{>0}$, as a product or quotient of fractions with odd numerators and denominators has the same property after cancelling. The map $2^k u \mapsto (k, u)$ is an isomorphism $\mathbb{Q}_{>0} \to \mathbb{Z} \times U$, a homomorphism because $2^k u \cdot 2^{k'} u' = 2^{k + k'} (u u')$. So $\mathbb{Q}^{\times} \cong \lbrace 1, -1 \rbrace \times \mathbb{Z} \times U$, and grouping the factors differently gives $\mathbb{Q}^{\times} \cong \mathbb{Z} \times (\lbrace 1, -1 \rbrace \times U)$, a decomposition with both factors infinite, unlike the first, which has a factor of order $2$. All primes at once: for a prime $p$ and $x \in \mathbb{Q}_{>0}$ let $v_p(x)$ be the exponent of $p$ in $x$, so that $x = \prod_p p^{v_p(x)}$ with only finitely many $v_p(x)$ non-zero. Then $v : \mathbb{Q}_{>0} \to \bigoplus_p \mathbb{Z}$, $x \mapsto (v_p(x))_p$, into the direct sum of one copy of $\mathbb{Z}$ for each prime ([[grp.products.direct-sum]]: the families of integers with only finitely many non-zero terms, added termwise), is a homomorphism because exponents add when rationals are multiplied, and it is bijective by unique factorisation of integers: each finitely supported family of exponents comes from exactly one positive rational. So $\mathbb{Q}_{>0} \cong \bigoplus_p \mathbb{Z}$.
+
+  (b) No. Suppose $\mathbb{Q} \cong A \times B$ with $A$, $B$ non-trivial, written additively. Then $A \times 0$ and $0 \times B$ correspond to two subgroups $A_0$, $B_0$ of $\mathbb{Q}$, both non-zero, that meet only in $0$ ([[grp.products.factors-in-product]]). But any two non-zero subgroups of $\mathbb{Q}$ meet in a non-zero element: if $p/q \in A_0$ and $r/s \in B_0$ are non-zero, with integers $p, q, r, s$, then $q r \cdot (p/q) = p r$ lies in $A_0$ and $p s \cdot (r/s) = p r$ lies in $B_0$, and $p r \ne 0$. This contradiction shows that $\mathbb{Q}$ is not such a product.
+
+  (c) $\mathbb{Q}^{\times} \not\cong \mathbb{Q}^{\times} \times C_2$: in $\mathbb{Q}^{\times}$ the only element of order $2$ is $-1$, since $x^2 = 1$ forces $x = \pm 1$; in $\mathbb{Q}^{\times} \times C_2$ the elements of order $2$ are $(-1, 0)$, $(1, 1)$ and $(-1, 1)$, three of them (with $C_2 = \lbrace 0, 1 \rbrace$ additive). An isomorphism would preserve this count ([[grp.foundations.isomorphism-preserves-order]]).
+
+  But $\mathbb{Q}^{\times} \cong \mathbb{Q}^{\times} \times \mathbb{Z}$. From (a), $\mathbb{Q}^{\times} \cong \lbrace 1, -1 \rbrace \times \mathbb{Z} \times U$, and by the map $v$ at the end of (a), $\mathbb{Q}_{>0} \cong \bigoplus_p \mathbb{Z}$, the direct sum of one copy of $\mathbb{Z}$ for each prime. Numbering the primes $2, 3, 5, \dots$ as $p_1, p_2, p_3, \dots$ identifies this direct sum with the group $K$ of finitely supported integer sequences in [[x.grp.products.direct-product.16]], and that group absorbs one more copy of $\mathbb{Z}$ by the shift used there: $\mathbb{Z} \times K \cong K$. So $\mathbb{Q}^{\times} \times \mathbb{Z} \cong \lbrace 1, -1 \rbrace \times \mathbb{Q}_{>0} \times \mathbb{Z} \cong \lbrace 1, -1 \rbrace \times \mathbb{Q}_{>0} \cong \mathbb{Q}^{\times}$.
+
+  *What else a reader might find.* The additive rationals cannot be split, while the multiplicative rationals split in infinitely many ways and absorb copies of $\mathbb{Z}$; the logarithm that joins $\mathbb{R}_{>0}$ to $\mathbb{R}$ does not restrict to the rationals. A group with no decomposition into two non-trivial factors is called indecomposable; $\mathbb{Q}$, $\mathbb{Z}$ and every cyclic group of prime power order are examples, and a later theorem, not used here, says that for finite groups a decomposition into indecomposable factors is unique up to order and isomorphism ([[grp.series.krull-remak-schmidt]]).
+source:
+  path: lessons/groups/products/01-direct-product.md
+  first: 982
+  last: 1009
+solves: x.grp.products.direct-product.18
+techniques:
+- atom: tech.transport-structure-along-an-isomorphism
+  citation: '[[tech.transport-structure-along-an-isomorphism]].'
+references:
+- grp.foundations.isomorphism-preserves-order
+- grp.products.direct-sum
+- grp.products.factors-in-product
+- grp.products.false-cancellation-for-infinite-groups
+- grp.series.krull-remak-schmidt
+- grp.zoo.q-and-q-mod-z
+- tech.transport-structure-along-an-isomorphism
+- x.grp.products.direct-product.16
+annotations:
+  technique_note:
+  - '[[tech.transport-structure-along-an-isomorphism]].'
+  related_uses:
+  - The rationals and their quotient by $\mathbb{Z}$ are in [[grp.zoo.q-and-q-mod-z]]; the absorption
+    of one more factor is the failure of cancellation, [[grp.products.false-cancellation-for-infinite-groups]].

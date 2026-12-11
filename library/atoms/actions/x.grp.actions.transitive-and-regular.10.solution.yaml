@@ -1,0 +1,38 @@
+id: x.grp.actions.transitive-and-regular.10.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  (a) $e \cdot g = eg = g$, and $(h h') \cdot g = h h' g = h \cdot (h' \cdot g)$ by associativity, so it is an action. If $hg = g$, multiplying on the right by $g^{-1}$ gives $h = e$; so every stabiliser is trivial and the action is free.
+
+  (b) The orbit of $g$ is $\lbrace hg : h \in H \rbrace = Hg$, the right coset of $H$ containing $g$.
+
+  (c) It is transitive when $Hg = G$ for some $g$. Then $H = (Hg) g^{-1} = G g^{-1} = G$, because right multiplication by $g^{-1}$ is a bijection of $G$. Conversely, if $H = G$ then $Hg = G$. So the action is transitive exactly when $H = G$, and then it is the regular action of [[grp.actions.eg-left-regular-action]].
+
+  (d) Let $G$ be finite. The action is free, so by [[grp.actions.orbit-stabiliser-index]] and [[grp.actions.orbit-stabiliser-finite-count]] each orbit has $[H : \lbrace e \rbrace] = |H|$ points. The orbits partition $G$ ([[grp.actions.orbits-partition]]), so $|G|$ is $|H|$ times the number of right cosets of $H$, and $|H|$ divides $|G|$. $\blacksquare$
+
+  As a by-product, the right cosets of $H$ partition $G$ and each has $|H|$ elements, with no separate argument needed.
+source:
+  path: lessons/groups/actions/03-transitive-and-regular.md
+  first: 657
+  last: 683
+solves: x.grp.actions.transitive-and-regular.10
+techniques:
+- atom: tech.act-on-itself-by-translation
+  citation: '[[tech.act-on-itself-by-translation]].'
+references:
+- grp.actions.eg-left-regular-action
+- grp.actions.orbit-stabiliser-finite-count
+- grp.actions.orbit-stabiliser-index
+- grp.actions.orbits-partition
+- grp.cosets.lagrange
+- grp.permutations.cayley
+- tech.act-on-itself-by-translation
+- x.grp.actions.orbit-stabiliser.08
+annotations:
+  technique_note:
+  - '[[tech.act-on-itself-by-translation]].'
+  related_uses:
+  - This is Lagrange's theorem ([[grp.cosets.lagrange]]) recovered from an action. Letting $G$ act on
+    itself by left multiplication gives Cayley's theorem ([[grp.permutations.cayley]]). Letting $H$ act
+    on the left cosets of another subgroup $K$ gives the product formula in [[x.grp.actions.orbit-stabiliser.08]].

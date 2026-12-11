@@ -1,0 +1,38 @@
+id: grp.free.eg-s4-by-the-cosets-of-s3
+kind: example
+cluster: free
+status: draft
+body: |-
+  **Example ($S_4$: four cosets, and a word brought to normal form).** In $G_4 = \langle s_1, s_2, s_3 \mid s_i^2,\ (s_1s_2)^3,\ (s_2s_3)^3,\ (s_1s_3)^2 \rangle$ let $H = \langle s_1, s_2 \rangle$, an image of $G_3$, so $\lvert H \rvert \le 6$. The cosets of Proof A are
+
+  $$K_4 = H, \qquad K_3 = Hs_3, \qquad K_2 = Hs_3s_2, \qquad K_1 = Hs_3s_2s_1 .$$
+
+  Right multiplication by $s_3$ swaps $K_4$ and $K_3$; by $s_2$ it swaps $K_3$ and $K_2$; by $s_1$ it swaps $K_2$ and $K_1$ (cases (i) and (ii)). The other entries are cases (iii) and (iv):
+
+  - $K_4 s_1 = K_4$ and $K_4 s_2 = K_4$, since $s_1, s_2 \in H$; and $K_3 s_1 = Hs_3s_1 = Hs_1s_3 = K_3$, case (iii), using $(s_1s_3)^2 = e$ in the form $s_3s_1 = s_1s_3$;
+  - $K_2 s_3 = Hs_3s_2s_3 = Hs_2s_3s_2 = Hs_3s_2 = K_2$, case (iv) with $j = 3$, $k = 2$, using the braid relation and $s_2 \in H$;
+  - $K_1 s_3 = Hs_3s_2s_1s_3 = Hs_3s_2s_3s_1 = Hs_2s_3s_2s_1 = K_1$, case (iv) with $j = 3$, $k = 1$;
+  - $K_1 s_2 = Hs_3s_2s_1s_2 = Hs_3s_1s_2s_1 = Hs_1s_3s_2s_1 = K_1$, case (iv) with $j = 2$, $k = 1$.
+
+  So $s_j$ acts on the indices of the cosets as the transposition $(j\ \,j{+}1)$, and $\lvert G_4 \rvert \le 4 \cdot 6 = 24$. The far commutation relator $(s_1s_3)^2$ was used three times, for $K_3 s_1$, $K_1 s_3$ and $K_1 s_2$; without it the count does not close ([[grp.free.false-far-commutation-is-automatic]]).
+
+  *A word brought to normal form.* Take $w = s_3 s_2 s_3 s_1 s_2 s_3 s_2$, and follow Proof B. The letter $s_3$ occurs three times.
+
+  $$\begin{aligned}
+  s_3 s_2 s_3\, s_1 s_2 s_3 s_2 &\to s_2 s_3 s_2\, s_1 s_2 s_3 s_2 && \text{(braid on the first three letters)} \\
+  &\to s_2\, s_3\, s_1 s_2 s_1\, s_3\, s_2 && \text{(between the two } s_3 \text{: } s_2 s_1 s_2 \to s_1 s_2 s_1) \\
+  &\to s_2\, s_1\, s_3 s_2 s_3\, s_1\, s_2 && (s_3 \text{ commutes with } s_1) \\
+  &\to s_2 s_1\, s_2 s_3 s_2\, s_1 s_2 && \text{(braid)} .
+  \end{aligned}$$
+
+  Now $s_3$ occurs once, and the word is $u\, s_3\, v$ with $u = s_2 s_1 s_2$ and $v = s_2 s_1 s_2$. Bring $v$ to the shape of claim $N_3$: $v = s_2 s_1 s_2 \to s_1 s_2 s_1 = v_1 \rho_{3,1}$ with $v_1 = s_1$. Then $s_3$ passes $v_1$:
+
+  $$s_2 s_1 s_2\, s_3\, s_1\, s_2 s_1 \to s_2 s_1 s_2 s_1\, s_3 s_2 s_1 \to s_1 s_2 s_1 s_1\, s_3 s_2 s_1 \to s_1 s_2\, s_3 s_2 s_1 .$$
+
+  The result $s_1 \cdot s_2 \cdot s_3 s_2 s_1 = \rho_{2,1}\,\rho_{3,2}\,\rho_{4,1}$ is the normal form. In $S_4$ its value is the transposition $(1\,4)$, and so is the value of $w$.
+source:
+  path: lessons/groups/free/09-presentations-of-standard-groups.md
+  first: 660
+  last: 688
+references:
+- grp.free.false-far-commutation-is-automatic

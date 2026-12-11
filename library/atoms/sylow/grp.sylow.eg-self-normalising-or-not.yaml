@@ -1,0 +1,25 @@
+id: grp.sylow.eg-self-normalising-or-not
+kind: example
+cluster: sylow
+status: draft
+body: |-
+  **Example (self-normalising Sylow $2$-subgroups, and two that are not).** For $p = 2$ in four small groups:
+
+  | $G$ | order of $S \in \operatorname{Syl}_2(G)$ | order of $N_G(S)$ | $n_2(G)$ | $[G : S]$ |
+  |---|---|---|---|---|
+  | $S_3$ | $2$ | $2$ | $3$ | $3$ |
+  | $A_4$ | $4$ | $12$ | $1$ | $3$ |
+  | $S_4$ | $8$ | $8$ | $3$ | $3$ |
+  | $A_5$ | $4$ | $12$ | $5$ | $15$ |
+
+  In $S_3$ and $S_4$, $n_2 = [G : S]$ and the Sylow $2$-subgroups are self-normalising, as [[grp.sylow.self-normalising-sylow]] requires. In $A_4$ the Sylow $2$-subgroup $V_4$ is normal, so $N_G(S) = A_4$. In $A_5$, take $S = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$, of order $4$, the full power of $2$ in $60$. It is normal in the copy of $A_4$ that fixes $5$, so $N_{A_5}(S)$ contains that $A_4$, of index $5$. It is not all of $A_5$, since $A_5$ is simple ([[grp.permutations.a5-simple]]) and $S$ is a proper non-trivial subgroup, so not normal. A subgroup containing $A_4$ has an order that is a multiple of $12$ and divides $60$, so $12$ or $60$. So $N_{A_5}(S) = A_4$, of order $12$, and $n_2(A_5) = 60/12 = 5 < 15$.
+
+  The chain in $A_5$ illustrates [[grp.sylow.normaliser-self-normalising]]: the normaliser of $S$ is the point stabiliser $A_4$, and the normaliser of that $A_4$ is $A_4$ again; its conjugates are the five point stabilisers.
+source:
+  path: lessons/groups/sylow/04-normalisers-and-inheritance.md
+  first: 517
+  last: 530
+references:
+- grp.permutations.a5-simple
+- grp.sylow.normaliser-self-normalising
+- grp.sylow.self-normalising-sylow

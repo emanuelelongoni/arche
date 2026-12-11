@@ -1,0 +1,64 @@
+id: grp.products.normaliser-of-regular-subgroup.proof-identify-the-points-with-the-group
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof of the theorem on regular subgroups.**
+
+  *Idea.* Name each point of $X$ by the one element of $T$ that carries the base point to it. Under this naming $T$ acts on itself by left multiplication, and everything known about $\lambda(T)$ inside $\mathrm{Sym}(T)$ can be carried back to $X$ ([[tech.transport-structure-along-an-isomorphism]]).
+
+  *Part 1.* $\beta$ is a bijection because, $T$ being regular, each $y \in X$ is $t(x_0)$ for exactly one $t \in T$. For any bijection $\beta : T \to X$, the map $\sigma \mapsto \beta^{-1}\sigma\beta$ is a bijection $\mathrm{Sym}(X) \to \mathrm{Sym}(T)$ with inverse $\sigma' \mapsto \beta\sigma'\beta^{-1}$, and it respects composition, since $(\beta^{-1}\sigma\beta)(\beta^{-1}\sigma'\beta) = \beta^{-1}\sigma\sigma'\beta$. For $t, s \in T$,
+
+  $$(\beta^{-1}\, t\, \beta)(s) = \beta^{-1}\bigl(t(s(x_0))\bigr) = \beta^{-1}\bigl((ts)(x_0)\bigr) = ts = \lambda(t)(s) .$$
+
+  So $\beta^{-1} t \beta = \lambda(t)$.
+
+  *Part 2.* An isomorphism of groups carries the normaliser and the centraliser of a subgroup onto those of its image. So $N_{\mathrm{Sym}(X)}(T)$ is carried onto $N_{\mathrm{Sym}(T)}(\lambda(T))$, which is isomorphic to $\operatorname{Hol}(T)$ and equals $\lambda(T) \rtimes \operatorname{Aut}(T)$ by [[grp.products.holomorph-as-normaliser]]. Since $\beta(e) = x_0$, a permutation $\sigma$ fixes $x_0$ exactly when $\beta^{-1}\sigma\beta$ fixes $e$; so the elements of the normaliser fixing $x_0$ correspond to $\operatorname{Aut}(T)$, a complement of $\lambda(T)$. The centraliser of $T$ is carried onto that of $\lambda(T)$, which is $\rho(T) \cong T$ by [[grp.products.centraliser-of-regular-representation]].
+
+  *Part 3.* Conjugate subgroups are isomorphic, since conjugation is an isomorphism. Conversely let $T_1, T_2 \le \mathrm{Sym}(X)$ be regular and $f : T_1 \to T_2$ an isomorphism. Let $\beta_i : T_i \to X$, $t \mapsto t(x_0)$, and put $\gamma = \beta_2 f \beta_1^{-1}$, a permutation of $X$. Write $\lambda_i$ for left translation in $T_i$. For $t \in T_1$ and $s \in T_2$, $f\lambda_1(t)f^{-1}(s) = f\bigl(t\, f^{-1}(s)\bigr) = f(t)\, s$, so $f\lambda_1(t)f^{-1} = \lambda_2(f(t))$. Using part 1 for $T_1$ and then for $T_2$,
+
+  $$\gamma\, t\, \gamma^{-1} = \beta_2 f\,(\beta_1^{-1} t \beta_1)\, f^{-1}\beta_2^{-1} = \beta_2\, f\lambda_1(t)f^{-1}\, \beta_2^{-1} = \beta_2\, \lambda_2(f(t))\, \beta_2^{-1} = f(t) .$$
+
+  So $\gamma T_1 \gamma^{-1} = f(T_1) = T_2$.
+
+  *Part 4.* By part 2, $|N_{S_n}(T)| = |\operatorname{Hol}(T)| = n \cdot |\operatorname{Aut}(T)|$, since $|T| = n$. A conjugate of a regular subgroup is regular and isomorphic to it, and by part 3 every regular subgroup isomorphic to $T$ is a conjugate of $T$. The number of conjugates of $T$ in $S_n$ is the index of its normaliser ([[grp.cosets.conjugates-of-subgroup-count]]), which is $n!/(n\,|\operatorname{Aut}(T)|)$. $\blacksquare$
+source:
+  path: lessons/groups/products/11-holomorph.md
+  first: 572
+  last: 596
+cited_uses:
+- atom: grp.actions.regular-action
+  citation: '[[grp.products.holomorph-as-normaliser]], [[grp.products.centraliser-of-regular-representation]],
+    [[grp.actions.regular-action]], [[grp.cosets.conjugates-of-subgroup-count]]. The identification in
+    part 1 is the planned [[grp.actions.regular-is-the-group-itself]].'
+- atom: grp.actions.regular-is-the-group-itself
+  citation: '[[grp.products.holomorph-as-normaliser]], [[grp.products.centraliser-of-regular-representation]],
+    [[grp.actions.regular-action]], [[grp.cosets.conjugates-of-subgroup-count]]. The identification in
+    part 1 is the planned [[grp.actions.regular-is-the-group-itself]].'
+- atom: grp.cosets.conjugates-of-subgroup-count
+  citation: '[[grp.products.holomorph-as-normaliser]], [[grp.products.centraliser-of-regular-representation]],
+    [[grp.actions.regular-action]], [[grp.cosets.conjugates-of-subgroup-count]]. The identification in
+    part 1 is the planned [[grp.actions.regular-is-the-group-itself]].'
+- atom: grp.products.centraliser-of-regular-representation
+  citation: '[[grp.products.holomorph-as-normaliser]], [[grp.products.centraliser-of-regular-representation]],
+    [[grp.actions.regular-action]], [[grp.cosets.conjugates-of-subgroup-count]]. The identification in
+    part 1 is the planned [[grp.actions.regular-is-the-group-itself]].'
+- atom: grp.products.holomorph-as-normaliser
+  citation: '[[grp.products.holomorph-as-normaliser]], [[grp.products.centraliser-of-regular-representation]],
+    [[grp.actions.regular-action]], [[grp.cosets.conjugates-of-subgroup-count]]. The identification in
+    part 1 is the planned [[grp.actions.regular-is-the-group-itself]].'
+legacy_target: grp.products.normaliser-of-regular-subgroup
+references:
+- grp.actions.regular-action
+- grp.actions.regular-is-the-group-itself
+- grp.cosets.conjugates-of-subgroup-count
+- grp.products.centraliser-of-regular-representation
+- grp.products.holomorph-as-normaliser
+- tech.transport-structure-along-an-isomorphism
+annotations:
+  uses_note:
+  - '[[grp.products.holomorph-as-normaliser]], [[grp.products.centraliser-of-regular-representation]],
+    [[grp.actions.regular-action]], [[grp.cosets.conjugates-of-subgroup-count]]. The identification in
+    part 1 is the planned [[grp.actions.regular-is-the-group-itself]].'
+  packaging:
+  - Direct, by transport of structure.

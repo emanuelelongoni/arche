@@ -1,0 +1,33 @@
+id: grp.pgroups.extraspecial-classification.proof-distinct-by-counting-solutions-of-x-to-the-p
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof of the classification, second half: the two groups are different.**
+
+  *Idea.* The number of solutions of $x^p = e$ is the same in isomorphic groups, and the theorem on the $p$-th power map computes it from the data of a symplectic family.
+
+  Let $G_+$ and $G_-$ be extraspecial groups of order $p^{1+2n}$ with symplectic families of data $L_+$ and $L_-$, as in the first half.
+
+  *$p$ odd.* In $L_+$ all data are $0$; in $L_-$ one $\varepsilon_i$ is $1$. By part 4 of [[grp.pgroups.extraspecial-power-form]], $G_+$ has exponent $p$ and all its $p^{1+2n}$ elements satisfy $x^p = e$, while $G_-$ has exponent $p^2$ and exactly $p^{2n}$ such elements.
+
+  *$p = 2$.* In $L_+$ every pair is $(1, 0)$, so $s = \sum \varepsilon_i \delta_i = 0$; in $L_-$ one pair is $(1, 1)$, so $s = 1$. By part 4 of [[grp.pgroups.extraspecial-power-form]], $G_+$ has $4^n + 2^n - 1$ elements of order $2$ and $G_-$ has $4^n - 2^n - 1$. These differ by $2^{n+1}$.
+
+  So $G_+ \not\cong G_-$. With the first half: there are exactly two extraspecial groups of order $p^{1+2n}$, with the numbers of involutions, or the exponents, stated in the theorem.
+
+  The same count gives the criterion in terms of an arbitrary symplectic family. Let $G$ be extraspecial with a symplectic family of data $(\varepsilon_i, \delta_i)$. By the first half $G \cong G_+$ or $G \cong G_-$. For $p = 2$, $G$ has $4^n + (-1)^s 2^n - 1$ involutions, so $G \cong G_+$ exactly when $s$ is even. For odd $p$, $G \cong G_+$ exactly when $G$ has exponent $p$, that is, when all the data are $0$. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/13-extraspecial.md
+  first: 495
+  last: 514
+cited_uses:
+- atom: grp.pgroups.extraspecial-power-form
+  citation: '[[grp.pgroups.extraspecial-power-form]], the first half.'
+legacy_target: grp.pgroups.extraspecial-classification
+references:
+- grp.pgroups.extraspecial-power-form
+annotations:
+  uses_note:
+  - '[[grp.pgroups.extraspecial-power-form]], the first half.'
+  packaging:
+  - Direct; an invariant that takes different values.

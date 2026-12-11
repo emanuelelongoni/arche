@@ -1,0 +1,40 @@
+id: grp.zoo.q8-versus-d4.proof-count-involutions
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof that $Q_8 \not\cong D_4$: count the involutions.**
+
+  *Idea.* An isomorphism preserves the order of every element, so the number of elements of order $2$ is the same in isomorphic groups. Here it is $1$ against $5$.
+
+  *What they share.* For $Q_8$: [[grp.zoo.q8-classes-and-centre]]. For $D_4$, with $r$ a quarter turn and $s$ a reflection ([[grp.zoo.d4]]): the classes are $\lbrace e \rbrace$, $\lbrace r^2 \rbrace$, $\lbrace r, r^3 \rbrace$, $\lbrace s, r^2 s \rbrace$, $\lbrace rs, r^3 s \rbrace$; the centre is $\lbrace e, r^2 \rbrace$; and every element squares to $e$ or $r^2$, so the central quotient has order $4$ and exponent $2$, a Klein four-group.
+
+  *What differs.* If $\varphi \colon G \to H$ is an isomorphism and $x \in G$, then $x^n = e$ if and only if $\varphi(x)^n = e$, so $x$ and $\varphi(x)$ have the same order, and $\varphi$ restricts to a bijection between the elements of order $2$. In $Q_8$ only $-I$ has order $2$ (item 2 of [[grp.zoo.q8-generators]]). In $D_4$ the five elements $r^2, s, rs, r^2 s, r^3 s$ have order $2$: $r^2$ is a half turn, and the other four are reflections. So no isomorphism exists. The count of subgroups gives a second invariant: the six of [[grp.zoo.q8-subgroup-lattice]] against the ten of $D_4$ (one trivial, five of order $2$, three of order $4$, and $D_4$). $\blacksquare$
+source:
+  path: lessons/groups/zoo/07-quaternion-group.md
+  first: 309
+  last: 320
+cited_uses:
+- atom: grp.zoo.d4
+  citation: '[[grp.zoo.q8-classes-and-centre]], [[grp.zoo.q8-generators]], [[grp.zoo.q8-subgroup-lattice]],
+    [[grp.zoo.d4]].'
+- atom: grp.zoo.q8-classes-and-centre
+  citation: '[[grp.zoo.q8-classes-and-centre]], [[grp.zoo.q8-generators]], [[grp.zoo.q8-subgroup-lattice]],
+    [[grp.zoo.d4]].'
+- atom: grp.zoo.q8-generators
+  citation: '[[grp.zoo.q8-classes-and-centre]], [[grp.zoo.q8-generators]], [[grp.zoo.q8-subgroup-lattice]],
+    [[grp.zoo.d4]].'
+- atom: grp.zoo.q8-subgroup-lattice
+  citation: '[[grp.zoo.q8-classes-and-centre]], [[grp.zoo.q8-generators]], [[grp.zoo.q8-subgroup-lattice]],
+    [[grp.zoo.d4]].'
+legacy_target: grp.zoo.q8-versus-d4
+references:
+- grp.zoo.d4
+- grp.zoo.q8-classes-and-centre
+- grp.zoo.q8-generators
+- grp.zoo.q8-subgroup-lattice
+annotations:
+  uses_note:
+  - '[[grp.zoo.q8-classes-and-centre]], [[grp.zoo.q8-generators]], [[grp.zoo.q8-subgroup-lattice]], [[grp.zoo.d4]].'
+  packaging:
+  - 'Contradiction in one line: an isomorphism would match five elements with one.'

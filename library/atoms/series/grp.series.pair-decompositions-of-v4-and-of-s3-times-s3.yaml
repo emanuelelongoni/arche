@@ -1,0 +1,39 @@
+id: grp.series.pair-decompositions-of-v4-and-of-s3-times-s3
+kind: comparison
+cluster: series
+status: draft
+body: |-
+  **Two groups that split into two indecomposable factors: $V_4$ and $S_3 \times S_3$.**
+
+  *Case 1: the Klein four-group.* Let $V_4 = \lbrace e, a, b, ab \rbrace$ ([[grp.zoo.v4]]). Its subgroups of order $2$ are $\langle a \rangle$, $\langle b \rangle$ and $\langle ab \rangle$. Any two of them meet only in $e$ and their product has four elements, so $V_4$ is the internal direct product of any two of them:
+
+  $$V_4 = \langle a \rangle \times \langle b \rangle = \langle a \rangle \times \langle ab \rangle = \langle b \rangle \times \langle ab \rangle .$$
+
+  A group of order $2$ is indecomposable. So $V_4$ has three Remak decompositions. They use different subgroups; each has two factors, and every factor is a cyclic group of order $2$.
+
+  *Case 2: $S_3 \times S_3$.* Let $G = S_3 \times S_3$, with $A = S_3 \times 1$ and $B = 1 \times S_3$, so that $G = A \times B$ and both factors are indecomposable ([[grp.series.decomposition-of-dihedral-groups]], part 3). To find every decomposition $G = N \times M$ with $N \ne 1$ and $M \ne 1$ one needs two normal subgroups whose orders multiply to $36$ and which meet only in $e$. The normal subgroups of $G$ are the nine products $N_1 \times N_2$ with $N_1, N_2 \in \lbrace 1, A_3, S_3 \rbrace$ and the subgroup of pairs $(\sigma, \tau)$ of equal sign; their orders are
+
+  $$1, \quad 3, \quad 3, \quad 6, \quad 6, \quad 9, \quad 18, \quad 18, \quad 18, \quad 36$$
+
+  (the script lists them). The only two of these orders other than $1$ and $36$ that multiply to $36$ are $6$ and $6$, and the two normal subgroups of order $6$ are $A$ and $B$. So $G = A \times B$ is the only way to write $G$ as a direct product of two normal subgroups other than $1$, and it is the only Remak decomposition of $G$.
+
+  **Prompt.** In both groups, every Remak decomposition has two factors. What do the decompositions of $V_4$ have in common with each other, although they use different subgroups? What more is true in $S_3 \times S_3$? The centre of $V_4$ is $V_4$ and the centre of $S_3 \times S_3$ is $1$: could that be the reason for the difference?
+
+  <details>
+  <summary>What the cases share</summary>
+
+  In both groups the number of factors and the isomorphism types of the factors do not depend on the decomposition: two factors, both $C_2$, for $V_4$; two factors, both $S_3$, for $S_3 \times S_3$. That is the Krull–Remak–Schmidt theorem ([[grp.series.krull-remak-schmidt]]), and it holds for every group with Max-n and Min-n.
+
+  In $S_3 \times S_3$ more is true: the factors are determined as subgroups. In $V_4$ they are not, and the three decompositions are carried to one another by automorphisms of $V_4$: for instance $a \mapsto a$, $b \mapsto ab$ carries $\langle a \rangle \times \langle b \rangle$ to $\langle a \rangle \times \langle ab \rangle$. This automorphism multiplies each element by an element of the centre. The lesson shows that two Remak decompositions always differ by an automorphism of that kind ([[grp.series.remak-decompositions-and-central-automorphisms]]), and that a group with trivial centre has no such automorphism except the identity; that is why the factors of $S_3 \times S_3$ are unique as subgroups ([[grp.series.unique-decomposition-without-central-automorphisms]]).
+
+  </details>
+source:
+  path: lessons/groups/series/13-krull-remak-schmidt.md
+  first: 136
+  last: 161
+references:
+- grp.series.decomposition-of-dihedral-groups
+- grp.series.krull-remak-schmidt
+- grp.series.remak-decompositions-and-central-automorphisms
+- grp.series.unique-decomposition-without-central-automorphisms
+- grp.zoo.v4

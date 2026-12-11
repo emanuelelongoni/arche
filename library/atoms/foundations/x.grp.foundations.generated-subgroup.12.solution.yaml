@@ -1,0 +1,29 @@
+id: x.grp.foundations.generated-subgroup.12.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  (a) A finitely generated group is countable ([[grp.foundations.countable-generation]]), and $\mathbb{R}$ is not.
+
+  (b) Let $G$ be countable. Every finitely generated subgroup of $G$ is $\langle F \rangle$ for some finite subset $F$ of $G$, so it is enough to show that $G$ has countably many finite subsets. Choose an injective map $j$ from $G$ to the positive integers, and send a finite subset $F$ to the product $\prod_{g \in F} p_{j(g)}$, where $p_1, p_2, \dots$ are the primes in increasing order (the empty set goes to $1$). By uniqueness of prime factorisation the product determines the set of primes dividing it, hence the values $j(g)$, hence $F$; so this map is injective and the finite subsets are countably many. A finitely generated group is countable by [[grp.foundations.countable-generation]], so the first statement applies to it.
+
+  (c) If $q \in P$ then $1/q$ is one of the generators. Suppose $q \notin P$. By [[grp.foundations.generated-by-commuting]] an element of $H_P$ is a sum $\sum_{p \in F} m_p/p$ over a finite set $F \subseteq P$ with integers $m_p$, which equals $a/M$ with $M = \prod_{p \in F} p$ and $a$ an integer. If $1/q = a/M$ then $M = qa$, so the prime $q$ divides the product $M$ of the primes in $F$, and so $q$ is one of them, that is $q \in F \subseteq P$: a contradiction. So $1/q \notin H_P$. Hence different sets of primes give different subgroups: if $P \ne P'$, some prime lies in one and not the other, and then $1/q$ lies in exactly one of $H_P$ and $H_{P'}$. The set of primes is infinite and countable, so it has uncountably many subsets, and $\mathbb{Q}$ has uncountably many subgroups. (By (b), only countably many of them are finitely generated: by [[grp.foundations.q-not-finitely-generated]] these are the $\langle c \rangle$, one for each rational $c \ge 0$.)
+source:
+  path: lessons/groups/foundations/08-generated-subgroup.md
+  first: 757
+  last: 778
+solves: x.grp.foundations.generated-subgroup.12
+techniques: []
+references:
+- grp.foundations.countable-generation
+- grp.foundations.generated-by-commuting
+- grp.foundations.q-not-finitely-generated
+- grp.free.false-countable-implies-fg
+- grp.zoo.q-and-q-mod-z
+annotations:
+  technique_note:
+  - None from the registry. The solution counts with injections into the positive integers and with Cantor's
+    theorem.
+  related_uses:
+  - '[[grp.foundations.countable-generation]]; [[grp.free.false-countable-implies-fg]]; the uncountably
+    many subgroups of $\mathbb{Q}$ return in [[grp.zoo.q-and-q-mod-z]].'

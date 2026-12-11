@@ -1,0 +1,29 @@
+id: x.grp.order.closure-operator.19.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** (a) $\lbrace \varnothing, \lbrace 2 \rbrace, \lbrace 1, 2 \rbrace, \lbrace 2, 3 \rbrace, X \rbrace$. (b) All eight subsets of $X$.
+
+  (a) From below, as in [[grp.order.eg-topologies-and-sigma-algebras]]: the finite intersections of members of $\mathcal{S}$ are $X$, $\lbrace 1, 2 \rbrace$, $\lbrace 2, 3 \rbrace$ and $\lbrace 1, 2 \rbrace \cap \lbrace 2, 3 \rbrace = \lbrace 2 \rbrace$; their unions add $\varnothing$ and nothing else, since $\lbrace 1, 2 \rbrace \cup \lbrace 2, 3 \rbrace = X$ and the other unions are one of the sets. The five sets are closed under unions and under intersections of two, so they form a topology, and every topology containing $\mathcal{S}$ contains them.
+
+  (b) A $\sigma$-algebra containing $\mathcal{S}$ contains the complements $\lbrace 3 \rbrace$ and $\lbrace 1 \rbrace$, their union $\lbrace 1, 3 \rbrace$ and its complement $\lbrace 2 \rbrace$. So it contains every singleton, and so every subset as a finite union of singletons. $\mathcal{P}(X)$ is a $\sigma$-algebra.
+source:
+  path: lessons/groups/order/10-closure-operator.md
+  first: 1002
+  last: 1019
+solves: x.grp.order.closure-operator.19
+techniques:
+- atom: tech.generate-from-above-and-from-below
+  citation: '[[tech.generate-from-above-and-from-below]]: in (a) the topology is built in two stages and
+    checked to be a member of the family.'
+references:
+- grp.order.eg-topologies-and-sigma-algebras
+- grp.order.generated-equivalence
+- tech.generate-from-above-and-from-below
+annotations:
+  technique_note:
+  - '[[tech.generate-from-above-and-from-below]]: in (a) the topology is built in two stages and checked
+    to be a member of the family.'
+  related_uses:
+  - The pair; [[grp.order.generated-equivalence]].

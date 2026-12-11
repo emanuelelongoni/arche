@@ -1,0 +1,39 @@
+id: grp.products.aut-of-product-factorwise.proof-restrict-and-assemble
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof of the theorem on automorphisms that keep both factors.**
+
+  *Idea.* An automorphism that keeps both factors restricts to an automorphism of each, and is rebuilt from the two restrictions. For coprime orders the factors are defined by element orders, so every automorphism keeps them.
+
+  *Part 1.* $\alpha \times \beta$ is a homomorphism because the multiplication of $G \times H$ is done in each coordinate. It has inverse $\alpha^{-1} \times \beta^{-1}$, so it is an automorphism. Composites match: $(\alpha \times \beta) \circ (\alpha' \times \beta') = (\alpha \alpha') \times (\beta \beta')$, so $(\alpha, \beta) \mapsto \alpha \times \beta$ is a homomorphism. If $\alpha \times \beta$ is the identity, then $\alpha(g) = g$ and $\beta(h) = h$ for all $g, h$, so the homomorphism is injective.
+
+  *Part 2.* Each $\alpha \times \beta$ carries $(g, e)$ to $(\alpha(g), e)$ and $(e, h)$ to $(e, \beta(h))$, so it keeps both factors. Conversely let $\varphi$ be an automorphism with $\varphi(G \times 1) \subseteq G \times 1$ and $\varphi(1 \times H) \subseteq 1 \times H$. Define $\alpha = p_1 \circ \varphi \circ \iota_1 : G \to G$ and $\beta = p_2 \circ \varphi \circ \iota_2 : H \to H$, which are homomorphisms. By the hypothesis, $\varphi(g, e) = (\alpha(g), e)$ and $\varphi(e, h) = (e, \beta(h))$, so
+
+  $$\varphi(g, h) = \varphi(g, e)\, \varphi(e, h) = (\alpha(g), \beta(h)) .$$
+
+  $\alpha$ is injective because $\varphi$ is. $\alpha$ is onto: given $g' \in G$, choose $(x, y)$ with $\varphi(x, y) = (g', e)$; then $(\alpha(x), \beta(y)) = (g', e)$, so $g' = \alpha(x)$. Likewise $\beta$ is bijective. So $\varphi = \alpha \times \beta$ with $\alpha \in \operatorname{Aut}(G)$ and $\beta \in \operatorname{Aut}(H)$, and $\varphi(G \times 1) = \alpha(G) \times 1 = G \times 1$, and similarly for $1 \times H$.
+
+  *Part 3.* Let $m = |G|$ and $n = |H|$ with $\gcd(m, n) = 1$. We show $G \times 1 = \lbrace x \in G \times H : x^m = e \rbrace$. If $g \in G$ then $g^m = e$ ([[grp.cosets.lagrange]]), so $(g, e)^m = e$. Conversely, if $(g, h)^m = (g^m, h^m) = (e, e)$, then $h^m = e$ and also $h^n = e$; choosing integers $u, v$ with $um + vn = 1$ gives $h = (h^m)^u (h^n)^v = e$. Now if $\varphi$ is an automorphism and $x^m = e$ then $\varphi(x)^m = \varphi(x^m) = e$, so $\varphi(G \times 1) \subseteq G \times 1$. The same argument with $n$ gives $\varphi(1 \times H) \subseteq 1 \times H$. (Put another way: $G \times 1$ is the only subgroup of order $|G|$, since every element of such a subgroup $S$ satisfies $x^{|G|} = e$, so $S \subseteq G \times 1$, and the orders are equal; an automorphism carries it to a subgroup of the same order, hence to itself.) By part 2, $\varphi$ is in the image of the injective homomorphism of part 1, which is therefore an isomorphism onto $\operatorname{Aut}(G \times H)$. $\blacksquare$
+source:
+  path: lessons/groups/products/04-homs-and-automorphisms-of-products.md
+  first: 364
+  last: 381
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.products.factors-in-product]], [[grp.homs.automorphism-group]], [[grp.cosets.lagrange]].'
+- atom: grp.homs.automorphism-group
+  citation: '[[grp.products.factors-in-product]], [[grp.homs.automorphism-group]], [[grp.cosets.lagrange]].'
+- atom: grp.products.factors-in-product
+  citation: '[[grp.products.factors-in-product]], [[grp.homs.automorphism-group]], [[grp.cosets.lagrange]].'
+legacy_target: grp.products.aut-of-product-factorwise
+references:
+- grp.cosets.lagrange
+- grp.homs.automorphism-group
+- grp.products.factors-in-product
+annotations:
+  uses_note:
+  - '[[grp.products.factors-in-product]], [[grp.homs.automorphism-group]], [[grp.cosets.lagrange]].'
+  packaging:
+  - Direct.

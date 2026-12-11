@@ -1,0 +1,32 @@
+id: x.grp.cosets.normal-subgroups.12.solution
+kind: solution
+cluster: cosets
+status: draft
+body: Let $H \le G$ with $|H| = p$, and suppose $K \le G$ also has order $p$ and $K \ne H$. Then $H \cap
+  K$ is a subgroup of $H$ other than $H$ (otherwise $H \subseteq K$, and equal orders would give $H =
+  K$), so its order is a divisor of $p$ less than $p$ (Lagrange's theorem, [[grp.cosets.lagrange]]), that
+  is $1$. By the product formula ([[grp.cosets.product-formula]]), the set $HK$ has $|H||K| / |H \cap
+  K| = p^2$ elements. But $HK \subseteq G$ and $|G| = pm < p^2$. This is impossible, so $H$ is the only
+  subgroup of order $p$, and it is normal by part 1 of [[grp.cosets.unique-subgroup-of-its-order-normal]].
+  $\blacksquare$
+source:
+  path: lessons/groups/cosets/08-normal-subgroups.md
+  first: 676
+  last: 689
+solves: x.grp.cosets.normal-subgroups.12
+techniques:
+- atom: tech.show-normal-by-uniqueness
+  citation: '[[tech.show-normal-by-uniqueness]].'
+references:
+- grp.cosets.lagrange
+- grp.cosets.product-formula
+- grp.cosets.subgroup-of-normal-cyclic
+- grp.cosets.unique-subgroup-of-its-order-normal
+- grp.sylow.normal-iff-unique
+- tech.show-normal-by-uniqueness
+annotations:
+  technique_note:
+  - '[[tech.show-normal-by-uniqueness]].'
+  related_uses:
+  - A Sylow subgroup is shown to be normal in the same way, by showing it is the only one ([[grp.sylow.normal-iff-unique]]).
+    Uniqueness of a subgroup of given order inside a cyclic normal subgroup is the reason in [[grp.cosets.subgroup-of-normal-cyclic]].

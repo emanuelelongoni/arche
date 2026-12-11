@@ -1,0 +1,24 @@
+id: grp.products.semidirect-product
+kind: definition
+cluster: products
+status: draft
+body: |-
+  **Definition (external semidirect product).** Let $N$ and $H$ be groups and let $\varphi : H \to \operatorname{Aut}(N)$ be a homomorphism; write $\varphi_h$ for the automorphism $\varphi(h)$ of $N$. So each $\varphi_h$ is a bijective homomorphism $N \to N$, and $\varphi_{h k} = \varphi_h \circ \varphi_k$ for all $h, k \in H$, with $\varphi_e = \mathrm{id}_N$. The *semidirect product* $N \rtimes_\varphi H$ is the set $N \times H$ of ordered pairs $(n, h)$, $n \in N$, $h \in H$, with the multiplication
+
+  $$(n_1, h_1)(n_2, h_2) = \bigl(n_1\, \varphi_{h_1}(n_2),\ h_1 h_2\bigr) .$$
+
+  We say that $H$ *acts on $N$ through $\varphi$*, and that the action is *trivial* when $\varphi_h = \mathrm{id}_N$ for every $h$. Write $\widehat{N} = \lbrace (n, e) : n \in N \rbrace$ and $\widehat{H} = \lbrace (e, h) : h \in H \rbrace$. When $\varphi$ is fixed by the context the subscript is dropped and the product is written $N \rtimes H$.
+
+  *Cyclic factors.* For integers $n, m \ge 1$ and $t$ with $\gcd(t, n) = 1$ and $t^m \equiv 1 \pmod n$, write $C_n \rtimes_t C_m$ for $\mathbb{Z}/n \rtimes_\varphi \mathbb{Z}/m$ with $\varphi_j(x) = t^j x$. This $\varphi$ is a homomorphism: multiplication by $t$ is an automorphism of $\mathbb{Z}/n$ because $t$ is a unit modulo $n$ ([[grp.homs.aut-of-cyclic]]), its order divides $m$ because $t^m \equiv 1$, and a homomorphism from the cyclic group $\mathbb{Z}/m$ may send the generator $1$ to any element whose order divides $m$ ([[grp.homs.homs-from-cyclic]]). Here $t^j$ is computed with any integer representing $j$; the result modulo $n$ does not depend on the choice because $t^m \equiv 1$. Its product is $(x, j)(y, k) = (x + t^j y,\ j + k)$. Case 1 above is $C_3 \rtimes_{-1} C_2$, and Case 2 is $C_5 \rtimes_2 C_4$ with the pair $(b, j)$ recorded as $(b, 2^j)$, since the powers of $2$ are all the units modulo $5$.
+source:
+  path: lessons/groups/products/07-semidirect-product.md
+  first: 166
+  last: 174
+references:
+- grp.homs.aut-of-cyclic
+- grp.homs.homs-from-cyclic
+relations:
+- relation: generalises
+  target: grp.products.direct-product
+  reason: When phi is the trivial homomorphism the twisted product (n1 phi_h1(n2), h1 h2) is the componentwise
+    product (n1 n2, h1 h2).

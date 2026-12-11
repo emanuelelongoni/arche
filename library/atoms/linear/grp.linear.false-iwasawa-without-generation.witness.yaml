@@ -1,0 +1,27 @@
+id: grp.linear.false-iwasawa-without-generation.witness
+kind: witness
+cluster: linear
+status: draft
+body: |-
+  As stated, the hypothesis on $A$ is empty, since $A = \lbrace e \rbrace$ is always allowed. So a witness is any perfect group with a faithful primitive action that is not simple. Let $S = A_5$ and let $G = S \times S$ act on the set $X = S$ by
+
+  $$(g, h) \cdot x = g x h^{-1}.$$
+
+  This is an action: $(g, h) \cdot ((g', h') \cdot x) = g g' x h'^{-1} h^{-1} = (gg', hh') \cdot x$.
+
+  - *Transitive:* $(g, e) \cdot e = g$.
+  - *Stabiliser of $e$:* $geh^{-1} = e$ exactly when $g = h$, so $G_e = D = \lbrace (g, g) : g \in S \rbrace$, the diagonal subgroup.
+  - *Faithful:* if $(g, h)$ fixes every $x$, then $x = e$ gives $g = h$, and then $gx = xg$ for all $x$, so $g \in Z(S)$. The centre of $S$ is a normal subgroup other than $S$, and $S$ is simple by [[grp.linear.a5-by-iwasawa]], so $g = e$.
+  - *Primitive:* by statement 4 of [[grp.linear.primitive-iff-maximal-stabiliser]] it is enough that $D$ is maximal. Let $D \le H \le G$ with $H \ne D$, and put $M = \lbrace g \in S : (g, e) \in H \rbrace$, a subgroup of $S$. It is normal in $S$: for $s \in S$, $(s, s)(g, e)(s, s)^{-1} = (sgs^{-1}, e) \in H$. It is not trivial: $H$ has an element $(g, h)$ with $g \ne h$, and $(g, h)(h, h)^{-1} = (gh^{-1}, e) \in H$. As $S$ is simple, $M = S$. Then every $(g, h) = (gh^{-1}, e)(h, h)$ lies in $H$, so $H = G$.
+  - *Perfect:* $[(a, b), (c, d)] = ([a, c], [b, d])$, so $G'$ contains $S' \times \lbrace e \rbrace$ and $\lbrace e \rbrace \times S'$, and $S' = S$.
+  - *Not simple:* $S \times \lbrace e \rbrace$ is a normal subgroup of order $60$ in a group of order $3600$.
+
+  *The step that fails.* With $A = \lbrace e \rbrace$ and $N = S \times \lbrace e \rbrace$: $N$ is transitive, $G = NG_e$, and $NA = N$ is normal. Step 4 fails: $NA$ contains every conjugate of $A$, but these generate $\lbrace e \rbrace$, not $G$, so nothing forces $NA = G$.
+source:
+  path: lessons/groups/linear/09-iwasawa.md
+  first: 491
+  last: 510
+refutes: grp.linear.false-iwasawa-without-generation
+references:
+- grp.linear.a5-by-iwasawa
+- grp.linear.primitive-iff-maximal-stabiliser

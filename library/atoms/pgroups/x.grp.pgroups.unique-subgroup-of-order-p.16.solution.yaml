@@ -1,0 +1,42 @@
+id: x.grp.pgroups.unique-subgroup-of-order-p.16.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  (a) If $n = 0$ there is nothing to prove. Let $n \ge 1$. The group $G$ is abelian, because multiplication in a field is commutative. The polynomial $t^p - 1$ has at most $p$ roots in $F$, so $G$ has at most $p$ elements with $g^p = 1$, hence at most $p - 1$ elements of order $p$ and at most one subgroup of order $p$. It has one ([[grp.actions.cauchy]]). By [[grp.pgroups.abelian-unique-subgroup-of-order-p]], $G$ is cyclic.
+
+  (Proof B of that theorem can be run directly: $t^{p^k} - 1$ has at most $p^k$ roots, so fewer than $p^n$ elements of $G$ satisfy $g^{p^{n-1}} = 1$.)
+
+  (b) The solutions of $q^4 = 1$ in $Q_{16}$ are its elements of order $1$, $2$ or $4$: these are $1$, $-1$, $\pm i = \zeta^{\pm 2}$, and the eight elements $\zeta^a j$, which have square $-1$. That is $12$ solutions, more than the degree $4$. The solutions of $q^2 = 1$ are $1$ and $-1$ only.
+
+  The root bound used in the direct argument is unavailable over the quaternions. The first argument also uses commutativity of the ambient multiplicative group. Its proof divides the polynomial by $t - c$ for a root $c$ and substitutes another root into the factorisation, and substituting is compatible with multiplication only when the element substituted commutes with the coefficients. For $t^2 - 1 = (t - 1)(t + 1)$ the coefficients $\pm 1$ commute with every quaternion, so the bound survives and $-1$ is the only involution. For $t^4 - 1 = (t - 1)(t + 1)(t^2 + 1)$ the same reasoning shows only that a root other than $\pm 1$ satisfies $q^2 = -1$, and that equation has infinitely many solutions among the quaternions: every $bi + cj + dk$ with $b^2 + c^2 + d^2 = 1$. So the finite $2$-subgroups of the non-zero quaternions have one involution and need not be abelian, which is exactly the situation of the main theorem.
+source:
+  path: lessons/groups/pgroups/12-unique-subgroup-of-order-p.md
+  first: 871
+  last: 890
+solves: x.grp.pgroups.unique-subgroup-of-order-p.16
+techniques:
+- atom: tech.count-elements-by-order
+  citation: '[[tech.count-elements-by-order]]: the number of solutions of $g^p = 1$ bounds the number
+    of subgroups of order $p$. In (b), [[tech.drop-a-hypothesis]]: commutativity of the field is removed
+    and the witness is $Q_{16}$.'
+- atom: tech.drop-a-hypothesis
+  citation: '[[tech.count-elements-by-order]]: the number of solutions of $g^p = 1$ bounds the number
+    of subgroups of order $p$. In (b), [[tech.drop-a-hypothesis]]: commutativity of the field is removed
+    and the witness is $Q_{16}$.'
+references:
+- grp.abelian.false-finite-subgroup-of-division-ring-cyclic
+- grp.abelian.finite-subgroup-of-field-cyclic
+- grp.actions.cauchy
+- grp.foundations.cyclic-by-counting
+- grp.pgroups.abelian-unique-subgroup-of-order-p
+- tech.count-elements-by-order
+- tech.drop-a-hypothesis
+annotations:
+  technique_note:
+  - '[[tech.count-elements-by-order]]: the number of solutions of $g^p = 1$ bounds the number of subgroups
+    of order $p$. In (b), [[tech.drop-a-hypothesis]]: commutativity of the field is removed and the witness
+    is $Q_{16}$.'
+  related_uses:
+  - '[[grp.abelian.finite-subgroup-of-field-cyclic]], where the group need not have prime power order;
+    [[grp.foundations.cyclic-by-counting]]; [[grp.abelian.false-finite-subgroup-of-division-ring-cyclic]].'

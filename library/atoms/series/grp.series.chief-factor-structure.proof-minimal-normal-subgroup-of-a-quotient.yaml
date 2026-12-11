@@ -1,0 +1,85 @@
+id: grp.series.chief-factor-structure.proof-minimal-normal-subgroup-of-a-quotient
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof of the theorem on the structure of chief factors.**
+
+  *Idea.* A chief factor $H/K$ is a minimal normal subgroup of $G/K$, so everything known about finite minimal normal subgroups applies to it. A direct product of $k$ simple groups has a chain of $k$ normal subgroups with those simple groups as factors.
+
+  *Part 1.* By part 1 of [[grp.series.chief-iff-minimal-normal-factors]], $N = H/K$ is a minimal normal subgroup of $\bar G = G/K$, and it is finite. Apply [[grp.series.abelian-or-centreless-minimal-normal]] to $N$ in $\bar G$. Conjugation by $gK$ on $N$ is the action of $g$ on $H/K$, so "normal in $\bar G$", "carried into itself by every conjugation" and "conjugate in $\bar G$" translate into the statements about the action of $G$. Cases (A) and (B) of that theorem are (A) and (B) here. In case (A), an elementary abelian group of order $p^k$ is isomorphic to $C_p \times \cdots \times C_p$ with $k$ factors.
+
+  *Part 2.* Such a decomposition exists in both cases of part 1: in case (B) it is given there, and in case (A) an elementary abelian group of order $p^k$ is the internal direct product of $k$ subgroups of order $p$ (a basis of the vector space); both are covered by part 2 of [[grp.series.minimal-normal-subgroup]], applied to the finite minimal normal subgroup $G_i/G_{i+1}$ of $G/G_{i+1}$. Fix $i < n$, write $N = G_i/G_{i+1}$ and $k = k_i$, and let $N$ be the internal direct product of the simple subgroups $T_1, \dots, T_k$, each isomorphic to $S_i$. Put $P_j = T_1 T_2 \cdots T_j$ for $0 \le j \le k$, so $P_0 = 1$ and $P_k = N$. Each $T_l$ is normal in $N$, so each $P_j$ is a normal subgroup of $N$ ([[grp.cosets.normal-intersection-and-product]]), and $P_{j-1} \le P_j = P_{j-1} T_j$. By the definition of an internal direct product of several subgroups ([[grp.products.internal-product-of-many]]), $P_{j-1} \cap T_j = 1$. So by the second isomorphism theorem
+
+  $$P_j / P_{j-1} = P_{j-1} T_j / P_{j-1} \cong T_j / (T_j \cap P_{j-1}) = T_j \cong S_i .$$
+
+  Let $X_{i,j}$ be the subgroup of $G_i$ containing $G_{i+1}$ with $X_{i,j}/G_{i+1} = P_j$. Then
+
+  $$G_i = X_{i,k} > X_{i,k-1} > \cdots > X_{i,0} = G_{i+1},$$
+
+  each $X_{i,j-1}$ is normal in $X_{i,j}$ (it is even normal in $G_i$, by the correspondence theorem in $G_i$), and $X_{i,j}/X_{i,j-1} \cong P_j/P_{j-1} \cong S_i$ by the relative form of the third isomorphism theorem (part 4 of [[grp.homs.third-isomorphism]]). Inserting the subgroups $X_{i,j}$, $0 < j < k_i$, for every $i$ gives a subnormal series of $G$ that refines the chief series and whose factors are simple: a composition series ([[grp.series.composition-series]]), with $k_i$ factors isomorphic to $S_i$ between $G_i$ and $G_{i+1}$.
+
+  *Part 3.* By [[grp.series.jordan-holder]] the composition factors of $G$ are the factors of any one composition series, so they are those of the series just built. Its length is $k_0 + \cdots + k_{n-1}$, and each $k_i \ge 1$. For the last sentence: the chain $N = P_k > P_{k-1} > \cdots > P_0 = 1$ of part 2 is a composition series of the group $N = G_i/G_{i+1}$ with $k_i$ factors isomorphic to $S_i$, and by the Jordan–Hölder theorem every composition series of $N$ has these factors. $\blacksquare$
+source:
+  path: lessons/groups/series/09-chief-series.md
+  first: 393
+  last: 414
+cited_uses:
+- atom: grp.cosets.normal-intersection-and-product
+  citation: '[[grp.series.chief-iff-minimal-normal-factors]], [[grp.series.abelian-or-centreless-minimal-normal]],
+    [[grp.series.minimal-normal-subgroup]], [[grp.products.internal-product-of-many]], [[grp.cosets.normal-intersection-and-product]],
+    [[grp.homs.second-isomorphism]], [[grp.homs.third-isomorphism]], [[grp.series.jordan-holder]].'
+- atom: grp.homs.second-isomorphism
+  citation: '[[grp.series.chief-iff-minimal-normal-factors]], [[grp.series.abelian-or-centreless-minimal-normal]],
+    [[grp.series.minimal-normal-subgroup]], [[grp.products.internal-product-of-many]], [[grp.cosets.normal-intersection-and-product]],
+    [[grp.homs.second-isomorphism]], [[grp.homs.third-isomorphism]], [[grp.series.jordan-holder]].'
+- atom: grp.homs.third-isomorphism
+  citation: '[[grp.series.chief-iff-minimal-normal-factors]], [[grp.series.abelian-or-centreless-minimal-normal]],
+    [[grp.series.minimal-normal-subgroup]], [[grp.products.internal-product-of-many]], [[grp.cosets.normal-intersection-and-product]],
+    [[grp.homs.second-isomorphism]], [[grp.homs.third-isomorphism]], [[grp.series.jordan-holder]].'
+- atom: grp.products.internal-product-of-many
+  citation: '[[grp.series.chief-iff-minimal-normal-factors]], [[grp.series.abelian-or-centreless-minimal-normal]],
+    [[grp.series.minimal-normal-subgroup]], [[grp.products.internal-product-of-many]], [[grp.cosets.normal-intersection-and-product]],
+    [[grp.homs.second-isomorphism]], [[grp.homs.third-isomorphism]], [[grp.series.jordan-holder]].'
+- atom: grp.series.abelian-or-centreless-minimal-normal
+  citation: '[[grp.series.chief-iff-minimal-normal-factors]], [[grp.series.abelian-or-centreless-minimal-normal]],
+    [[grp.series.minimal-normal-subgroup]], [[grp.products.internal-product-of-many]], [[grp.cosets.normal-intersection-and-product]],
+    [[grp.homs.second-isomorphism]], [[grp.homs.third-isomorphism]], [[grp.series.jordan-holder]].'
+- atom: grp.series.chief-iff-minimal-normal-factors
+  citation: '[[grp.series.chief-iff-minimal-normal-factors]], [[grp.series.abelian-or-centreless-minimal-normal]],
+    [[grp.series.minimal-normal-subgroup]], [[grp.products.internal-product-of-many]], [[grp.cosets.normal-intersection-and-product]],
+    [[grp.homs.second-isomorphism]], [[grp.homs.third-isomorphism]], [[grp.series.jordan-holder]].'
+- atom: grp.series.jordan-holder
+  citation: '[[grp.series.chief-iff-minimal-normal-factors]], [[grp.series.abelian-or-centreless-minimal-normal]],
+    [[grp.series.minimal-normal-subgroup]], [[grp.products.internal-product-of-many]], [[grp.cosets.normal-intersection-and-product]],
+    [[grp.homs.second-isomorphism]], [[grp.homs.third-isomorphism]], [[grp.series.jordan-holder]].'
+- atom: grp.series.minimal-normal-subgroup
+  citation: '[[grp.series.chief-iff-minimal-normal-factors]], [[grp.series.abelian-or-centreless-minimal-normal]],
+    [[grp.series.minimal-normal-subgroup]], [[grp.products.internal-product-of-many]], [[grp.cosets.normal-intersection-and-product]],
+    [[grp.homs.second-isomorphism]], [[grp.homs.third-isomorphism]], [[grp.series.jordan-holder]].'
+legacy_target: grp.series.chief-factor-structure
+references:
+- grp.cosets.normal-intersection-and-product
+- grp.homs.second-isomorphism
+- grp.homs.third-isomorphism
+- grp.products.internal-product-of-many
+- grp.series.abelian-or-centreless-minimal-normal
+- grp.series.chief-iff-minimal-normal-factors
+- grp.series.composition-factors-of-products
+- grp.series.composition-series
+- grp.series.composition-series-through-a-normal-subgroup
+- grp.series.jordan-holder
+- grp.series.minimal-normal-subgroup
+- tech.work-in-a-quotient
+annotations:
+  uses_note:
+  - '[[grp.series.chief-iff-minimal-normal-factors]], [[grp.series.abelian-or-centreless-minimal-normal]],
+    [[grp.series.minimal-normal-subgroup]], [[grp.products.internal-product-of-many]], [[grp.cosets.normal-intersection-and-product]],
+    [[grp.homs.second-isomorphism]], [[grp.homs.third-isomorphism]], [[grp.series.jordan-holder]].'
+  packaging:
+  - 'Direct. The move in part 1 is [[tech.work-in-a-quotient]]. No second proof with a different idea
+    was found for part 1: every route passes through the structure of minimal normal subgroups, which
+    has three proofs of its own in [[grp.series.minimal-normal-subgroup]]. For part 2 there is a second
+    packaging: a finite group has a composition series through any subnormal series without repeated terms
+    ([[grp.series.composition-series-through-a-normal-subgroup]]), and the factors between $G_i$ and $G_{i+1}$
+    are the composition factors of $S_i^{k_i}$, which are $k_i$ copies of $S_i$ by [[grp.series.composition-factors-of-products]].'

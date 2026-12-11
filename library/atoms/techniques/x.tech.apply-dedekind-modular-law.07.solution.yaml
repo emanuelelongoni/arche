@@ -1,0 +1,36 @@
+id: x.tech.apply-dedekind-modular-law.07.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* $\langle r \rangle$ and $\langle s \rangle$ meet in $\lbrace e \rbrace$ and $6 \cdot 2 = 12$, so $D_6 = \langle s \rangle \langle r \rangle$; and the subgroups asked for lie above the factor $\langle s \rangle$. The move reduces them to subgroups of the cyclic group $\langle r \rangle$.
+
+  **Answer.** Four: $\langle s \rangle$; $\lbrace e, r^3, s, r^3 s \rbrace$; $\lbrace e, r^2, r^4, s, r^2 s, r^4 s \rbrace$; and $D_6$.
+
+  If $L \ni s$, the move gives $L = \langle s \rangle (\langle r \rangle \cap L)$, so $L$ is determined by $X = \langle r \rangle \cap L$, a subgroup of the cyclic group $\langle r \rangle$: one of $\lbrace e \rbrace$, $\langle r^3 \rangle$, $\langle r^2 \rangle$, $\langle r \rangle$ ([[grp.foundations.subgroups-of-cyclic]]). Conversely each of these gives a subgroup: $X$ is normalised by $r$ and by $s$, since $s r^k s^{-1} = r^{-k} \in X$, so $X$ is normal in $D_6$ and $\langle s \rangle X$ is a subgroup ([[grp.cosets.subgroup-times-normal]]) containing $s$. The four products are the four subgroups listed, of orders $2$, $4$, $6$ and $12$.
+source:
+  path: lessons/techniques/apply-dedekind-modular-law.md
+  first: 366
+  last: 383
+solves: x.tech.apply-dedekind-modular-law.07
+techniques:
+- atom: tech.apply-dedekind-modular-law
+  citation: '[[tech.apply-dedekind-modular-law]], to show that there are no others; [[tech.multiply-by-a-normal-subgroup]],
+    to show that these are subgroups.'
+- atom: tech.multiply-by-a-normal-subgroup
+  citation: '[[tech.apply-dedekind-modular-law]], to show that there are no others; [[tech.multiply-by-a-normal-subgroup]],
+    to show that these are subgroups.'
+references:
+- grp.cosets.subgroup-times-normal
+- grp.foundations.subgroups-of-cyclic
+- grp.zoo.dn
+- tech.apply-dedekind-modular-law
+- tech.apply-dedekind-modular-law.eg-overgroups-of-a-four-cycle
+- tech.multiply-by-a-normal-subgroup
+annotations:
+  technique_note:
+  - '[[tech.apply-dedekind-modular-law]], to show that there are no others; [[tech.multiply-by-a-normal-subgroup]],
+    to show that these are subgroups.'
+  related_uses:
+  - '[[grp.zoo.dn]]; Problem 1 of this lesson, the same correspondence for a direct product; [[tech.apply-dedekind-modular-law.eg-overgroups-of-a-four-cycle]],
+    where not every subgroup of the second factor is reached.'

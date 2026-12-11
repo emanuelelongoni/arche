@@ -1,0 +1,49 @@
+id: grp.permutations.unique-subgroup-of-index-two.proof-index-two-contains-every-square
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  **Proof A that $A_n$ is the only subgroup of index 2: such a subgroup contains every square.**
+
+  *Idea.* In a group of order $2$ every square is the identity, so a subgroup of index $2$ contains all squares; every $3$-cycle is a square, and the $3$-cycles generate $A_n$.
+
+  Let $n \ge 2$ and let $H \le S_n$ have index $2$. Then $H$ is normal ([[grp.cosets.index-two-normal]]), and the quotient group $S_n / H$ ([[grp.cosets.quotient-group]]) has order $2$. In a group of order $2$ every element $u$ satisfies $u^2 = 1$, since the order of $u$ divides $2$. So for every $g \in S_n$, $(gH)^2 = g^2 H = H$, that is, $g^2 \in H$.
+
+  Every $3$-cycle is a square: for distinct $a, b, c$, the square of $(a\,c\,b)$ sends $a \mapsto c \mapsto b$, $b \mapsto a \mapsto c$ and $c \mapsto b \mapsto a$, so
+
+  $$(a\,c\,b)^2 = (a\,b\,c).$$
+
+  Hence $H$ contains every $3$-cycle. If $n \ge 3$, the $3$-cycles generate $A_n$ ([[grp.permutations.an-generated-by-3-cycles]]), so $A_n \le H$. Both have index $2$, so both have $n!/2$ elements, and $H = A_n$. If $n = 2$, then $H$ has order $1$, so $H = \lbrace e \rbrace = A_2$.
+source:
+  path: lessons/groups/permutations/06-alternating-group.md
+  first: 326
+  last: 342
+cited_uses:
+- atom: grp.cosets.index-two-normal
+  citation: '[[grp.cosets.index-two-normal]], [[grp.cosets.quotient-group]], [[grp.permutations.an-generated-by-3-cycles]],
+    [[grp.permutations.alternating-group]], [[grp.cosets.lagrange]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.cosets.index-two-normal]], [[grp.cosets.quotient-group]], [[grp.permutations.an-generated-by-3-cycles]],
+    [[grp.permutations.alternating-group]], [[grp.cosets.lagrange]].'
+- atom: grp.cosets.quotient-group
+  citation: '[[grp.cosets.index-two-normal]], [[grp.cosets.quotient-group]], [[grp.permutations.an-generated-by-3-cycles]],
+    [[grp.permutations.alternating-group]], [[grp.cosets.lagrange]].'
+- atom: grp.permutations.alternating-group
+  citation: '[[grp.cosets.index-two-normal]], [[grp.cosets.quotient-group]], [[grp.permutations.an-generated-by-3-cycles]],
+    [[grp.permutations.alternating-group]], [[grp.cosets.lagrange]].'
+- atom: grp.permutations.an-generated-by-3-cycles
+  citation: '[[grp.cosets.index-two-normal]], [[grp.cosets.quotient-group]], [[grp.permutations.an-generated-by-3-cycles]],
+    [[grp.permutations.alternating-group]], [[grp.cosets.lagrange]].'
+legacy_target: grp.permutations.unique-subgroup-of-index-two
+references:
+- grp.cosets.index-two-normal
+- grp.cosets.lagrange
+- grp.cosets.quotient-group
+- grp.permutations.alternating-group
+- grp.permutations.an-generated-by-3-cycles
+annotations:
+  uses_note:
+  - '[[grp.cosets.index-two-normal]], [[grp.cosets.quotient-group]], [[grp.permutations.an-generated-by-3-cycles]],
+    [[grp.permutations.alternating-group]], [[grp.cosets.lagrange]].'
+  packaging:
+  - Direct.

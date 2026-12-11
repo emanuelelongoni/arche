@@ -1,0 +1,15 @@
+id: grp.free.eg-systems-without-unique-forms
+kind: example
+cluster: free
+status: draft
+body: |-
+  **Non-examples (two rewriting systems on words in $a$ and $b$).**
+
+  *The rules $a\, b \to a$ and $b\, a \to b$.* Every step shortens a word, so the system terminates. It is not locally confluent: $a\, b\, a \to a\, a$ and $a\, b\, a \to a\, b$, and the only chain from $a\, a$ has length $0$, while $a\, b$ reaches only $a\, b$ and $a$. So $a\, b\, a$ has two irreducible forms, $a\, a$ and $a$; this is the pair of the lesson.
+
+  *The rules $a\, b \to b\, a$ and $b\, a \to a\, b$.* Here $a\, b \to b\, a \to a\, b \to \cdots$, so the system does not terminate. Every step swaps two neighbouring different letters, so it keeps the number of $a$'s and of $b$'s, and from a word any rearrangement of its letters can be reached. The irreducible words are those with no $a$ next to a $b$, namely $a^m$ and $b^m$, $m \ge 0$. A word containing both letters has no irreducible form at all.
+source:
+  path: lessons/groups/free/03-reduced-words.md
+  first: 431
+  last: 437
+references: []

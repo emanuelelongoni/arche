@@ -1,0 +1,22 @@
+id: grp.series.operator-composition-series
+kind: definition
+cluster: series
+status: draft
+body: |-
+  **Definition ($W$-series, $W$-simple groups, $W$-composition series).** Let $G$ be a $W$-group.
+
+  - A *$W$-series* of $G$ is a subnormal series $G = G_0 \ge G_1 \ge \cdots \ge G_n = 1$ in which every $G_i$ is a $W$-subgroup. Then $G_{i+1}$ is a normal $W$-subgroup of the $W$-group $G_i$, so the factor $G_i / G_{i+1}$ is a $W$-group with $w(x G_{i+1}) = w(x)\, G_{i+1}$ (part 2 of [[grp.series.operator-isomorphism-theorems]]). A *$W$-refinement* of a $W$-series is a refinement in the sense of [[grp.series.refinement]] that is itself a $W$-series.
+  - Two $W$-series $G = G_0 \ge \cdots \ge G_n = 1$ and $G = H_0 \ge \cdots \ge H_m = 1$ are *$W$-equivalent* if $n = m$ and there is a bijection $\sigma$ of $\lbrace 0, \dots, n-1 \rbrace$ with $G_i / G_{i+1} \cong_W H_{\sigma(i)} / H_{\sigma(i)+1}$ for every $i$. $W$-equivalent series are equivalent; the converse fails ([[grp.series.false-isomorphic-operator-groups-are-operator-isomorphic]]).
+  - $G$ is *$W$-simple* if $G \ne 1$ and its only normal $W$-subgroups are $1$ and $G$. Only normal $W$-subgroups count: a simple group with $W$ empty is $W$-simple and may have many subgroups. A normal $W$-subgroup $M \ne G$ is a *maximal normal $W$-subgroup* if no normal $W$-subgroup $K$ satisfies $M < K < G$.
+  - A *$W$-composition series* is a $W$-series all of whose factors are $W$-simple. A $W$-simple group is not trivial, so a $W$-composition series has no repeated terms, and its length is its number of factors. The trivial group has exactly one, of length $0$.
+
+  With $W$ empty these are subnormal series, simple groups and composition series ([[grp.series.composition-series]]).
+source:
+  path: lessons/groups/series/07-groups-with-operators.md
+  first: 156
+  last: 165
+references:
+- grp.series.composition-series
+- grp.series.false-isomorphic-operator-groups-are-operator-isomorphic
+- grp.series.operator-isomorphism-theorems
+- grp.series.refinement

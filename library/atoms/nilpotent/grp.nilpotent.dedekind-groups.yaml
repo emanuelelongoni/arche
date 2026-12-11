@@ -1,0 +1,21 @@
+id: grp.nilpotent.dedekind-groups
+kind: statement
+cluster: nilpotent
+status: draft
+body: |-
+  **Theorem (Dedekind groups).** Let $G$ be a group, finite or not, in which every subgroup is normal (a *Dedekind group*, [[grp.cosets.dedekind-group]]). Then $G$ has class at most $2$.
+
+  *Stated, not proved here.* The non-abelian Dedekind groups, called *Hamiltonian*, are exactly the groups $Q_8 \times E \times A$ with $E$ an elementary abelian $2$-group (possibly trivial or infinite) and $A$ an abelian group all of whose elements have odd order. This classification is due to Dedekind for finite groups and to Baer in general; this library does not prove it.
+
+  The converse of the theorem fails: $D_4$ has class $2$, and $\langle s \rangle$ is not normal, since $r s r^{-1} = r^2 s$. $Q_8$ is Hamiltonian: its subgroups are $1$, $\lbrace \pm 1 \rbrace$, which is central, three subgroups of index $2$, and $Q_8$.
+source:
+  path: lessons/groups/nilpotent/07-class-two.md
+  first: 184
+  last: 190
+references:
+- grp.cosets.dedekind-group
+relations:
+- relation: uses
+  target: grp.nilpotent.class-via-inner-automorphisms
+  reason: The proof shows that the inner automorphisms commute and concludes that the class is at most
+    2 through that equivalence.

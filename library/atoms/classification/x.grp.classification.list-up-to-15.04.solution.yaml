@@ -1,0 +1,29 @@
+id: x.grp.classification.list-up-to-15.04.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **Answer.** "the solutions of $x^4 = e$ are $e$, $a^3$ and the six elements $a^i b$, so $s_4(\mathrm{Dic}_3) = 8$, which does not divide $12$."
+
+  The elements of $\mathrm{Dic}_3$ have orders $1$ ($e$), $2$ ($a^3$), $3$ ($a^2, a^4$), $6$ ($a, a^5$) and $4$ (the six $a^i b$, each with square $a^3$). The orders dividing $4$ are $1, 2, 4$, which gives $1 + 1 + 6 = 8$. No smaller $d$ works: $s_2 = 2$ and $s_3 = 3$ both divide $12$.
+
+  *Marking.* Accept any $d$ with $4 \mid d$ and $3 \nmid d$ in place of $4$ (for instance $d = 8$), with $s_d(\mathrm{Dic}_3) = 8$. The orders of the elements of $\mathrm{Dic}_3$ are $1, 2, 3, 4, 6$, and those dividing such a $d$ are $1, 2, 4$, so $s_d = 8$ again. No other $d$ fills the step: if $12 \mid d$ then $s_d = 12$, and if $4 \nmid d$ then the orders dividing $d$ are among $1, 2, 3, 6$ and $s_d$ is $1$, $2$, $3$ or $6$, each a divisor of $12$.
+source:
+  path: lessons/groups/classification/07-list-up-to-15.md
+  first: 474
+  last: 493
+solves: x.grp.classification.list-up-to-15.04
+techniques:
+- atom: tech.count-elements-by-order
+  citation: '[[tech.count-elements-by-order]]: the step counts the solutions of $x^4 = e$ by sorting the
+    elements by their order.'
+references:
+- grp.classification.order-statistics-complete-up-to-15.proof-abelian-subgroup-test
+- grp.foundations.cyclic-by-counting
+- tech.count-elements-by-order
+annotations:
+  technique_note:
+  - '[[tech.count-elements-by-order]]: the step counts the solutions of $x^4 = e$ by sorting the elements
+    by their order.'
+  related_uses:
+  - '[[grp.classification.order-statistics-complete-up-to-15.proof-abelian-subgroup-test]]; [[grp.foundations.cyclic-by-counting]].'

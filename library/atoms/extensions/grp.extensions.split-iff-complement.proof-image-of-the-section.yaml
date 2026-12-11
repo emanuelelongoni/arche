@@ -1,0 +1,58 @@
+id: grp.extensions.split-iff-complement.proof-image-of-the-section
+kind: proof
+cluster: extensions
+status: draft
+body: |-
+  **Proof that the three faces agree.**
+
+  *Idea.* A homomorphic section carries $Q$ isomorphically onto its image, and that image is a complement. Conversely, $\pi$ restricted to a complement is an isomorphism onto $Q$, whose inverse is a homomorphic section, and writing every element as (element of $i(N)$)(element of the complement) identifies $G$ with a semidirect product.
+
+  Write $\bar N = i(N)$, a normal subgroup of $G$ because it is the kernel of $\pi$.
+
+  *(a) implies (b).* Let $s$ be a homomorphic section and $K = s(Q)$; it is a subgroup because it is the image of a homomorphism. If $g \in \bar N \cap K$, then $g = s(x)$ for some $x$, and $x = \pi(s(x)) = \pi(g) = e$, so $g = s(e) = e$. So $\bar N \cap K = \lbrace e \rbrace$. Let $g \in G$ and put $x = \pi(g)$. Then $\pi(g\, s(x)^{-1}) = \pi(g)\, \pi(s(x))^{-1} = x x^{-1} = e$, so $n = g\, s(x)^{-1}$ lies in $\ker \pi = \bar N$, and $g = n\, s(x) \in \bar N K$. So $\bar N K = G$ and $K$ is a complement.
+
+  *(b) implies (c).* Let $K$ be a complement. The restriction $\pi|_K : K \to Q$ is a homomorphism. It is injective: its kernel is $K \cap \ker \pi = K \cap \bar N = \lbrace e \rbrace$. It is surjective: given $x \in Q$ pick $g$ with $\pi(g) = x$ and write $g = nk$ with $n \in \bar N$, $k \in K$; then $\pi(k) = \pi(n)^{-1} \pi(g) = x$. Let $t = (\pi|_K)^{-1} : Q \to K$, an isomorphism; it is a homomorphic section. For $x \in Q$ and $n \in N$, the element $t(x)\, i(n)\, t(x)^{-1}$ lies in $\bar N$ because $\bar N$ is normal, so we may define
+
+  $$\varphi(x)(n) = i^{-1}\big(t(x)\, i(n)\, t(x)^{-1}\big) .$$
+
+  Each $\varphi(x)$ is conjugation by $t(x)$ on $\bar N$, carried to $N$ by the isomorphism $i : N \to \bar N$, so it is an automorphism of $N$. And $\varphi$ is a homomorphism: $t(xy) = t(x) t(y)$, so conjugation by $t(xy)$ is conjugation by $t(y)$ followed by conjugation by $t(x)$, that is $\varphi(xy) = \varphi(x) \circ \varphi(y)$. Define $\theta : N \rtimes_\varphi Q \to G$ by $\theta(n, x) = i(n)\, t(x)$. It is a homomorphism:
+
+  $$\theta\big((n, x)(m, y)\big) = \theta\big(n\, \varphi(x)(m),\ xy\big) = i(n)\, t(x)\, i(m)\, t(x)^{-1}\, t(x)\, t(y) = i(n)\, t(x) \cdot i(m)\, t(y) = \theta(n, x)\, \theta(m, y) ,$$
+
+  using $i(\varphi(x)(m)) = t(x)\, i(m)\, t(x)^{-1}$ and $t(xy) = t(x) t(y)$. It is surjective, because $G = \bar N K$ and $K = t(Q)$. It is injective: if $i(n)\, t(x) = e$ then applying $\pi$ gives $x = e$, so $i(n) = e$ and $n = e$. Finally $\theta(\iota(n)) = \theta(n, e) = i(n)$ and $\pi(\theta(n, x)) = \pi(i(n))\, \pi(t(x)) = x = p(n, x)$. So $\theta$ is an equivalence from the standard extension of $\varphi$ to the given one, and since equivalence is symmetric ([[grp.extensions.equivalence-is-isomorphism]]) the given extension is equivalent to the standard one. This $\varphi$ and this $\theta$ are the ones named in the last part of the statement.
+
+  *(c) implies (a).* Let $\theta : G \to N \rtimes_\varphi Q$ be an equivalence, so $\theta \circ i = \iota$ and $p \circ \theta = \pi$. The map $u : Q \to N \rtimes_\varphi Q$, $u(x) = (e, x)$, is a homomorphism, because $(e, x)(e, y) = (e\, \varphi(x)(e), xy) = (e, xy)$, and $p(u(x)) = x$. Put $s = \theta^{-1} \circ u$. It is a homomorphism, and $\pi(s(x)) = p(\theta(\theta^{-1}(u(x)))) = p(u(x)) = x$. So $s$ is a homomorphic section.
+
+  *The bijection.* Step (a) to (b) sends a homomorphic section $s$ to the complement $s(Q)$, and step (b) to (c) sends a complement $K$ to the homomorphic section $(\pi|_K)^{-1}$, whose image is $K$. In the other order: given $s$, let $K = s(Q)$. Then $\pi|_K \circ s = \mathrm{id}_Q$, and $s$ maps $Q$ onto $K$, so $s$ is the inverse of the bijection $\pi|_K$: $s = (\pi|_K)^{-1}$. So the two rules are inverse to each other. $\blacksquare$
+source:
+  path: lessons/groups/extensions/02-split-extensions.md
+  first: 159
+  last: 184
+cited_uses:
+- atom: grp.extensions.equivalence-is-isomorphism
+  citation: '[[grp.extensions.extension]], [[grp.extensions.equivalence-is-isomorphism]], [[grp.products.complement]],
+    [[grp.products.semidirect-product]].'
+- atom: grp.extensions.extension
+  citation: '[[grp.extensions.extension]], [[grp.extensions.equivalence-is-isomorphism]], [[grp.products.complement]],
+    [[grp.products.semidirect-product]].'
+- atom: grp.products.complement
+  citation: '[[grp.extensions.extension]], [[grp.extensions.equivalence-is-isomorphism]], [[grp.products.complement]],
+    [[grp.products.semidirect-product]].'
+- atom: grp.products.semidirect-product
+  citation: '[[grp.extensions.extension]], [[grp.extensions.equivalence-is-isomorphism]], [[grp.products.complement]],
+    [[grp.products.semidirect-product]].'
+legacy_target: grp.extensions.split-iff-complement
+references:
+- grp.extensions.equivalence-is-isomorphism
+- grp.extensions.extension
+- grp.products.complement
+- grp.products.internal-semidirect-product
+- grp.products.semidirect-product
+annotations:
+  uses_note:
+  - '[[grp.extensions.extension]], [[grp.extensions.equivalence-is-isomorphism]], [[grp.products.complement]],
+    [[grp.products.semidirect-product]].'
+  packaging:
+  - A cycle of three implications, then a check that two maps are mutually inverse. The step from (b)
+    to (c) is [[grp.products.internal-semidirect-product]] with the maps $i$ and $\pi$ kept in view; all
+    three steps rest on the one idea in the Idea line, so this is one proof, not three.

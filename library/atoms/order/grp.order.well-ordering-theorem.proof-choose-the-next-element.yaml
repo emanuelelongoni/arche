@@ -1,0 +1,28 @@
+id: grp.order.well-ordering-theorem.proof-choose-the-next-element
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof B of the well-ordering theorem (outline): always take the chosen element of what is left.**
+
+  *Idea.* With a choice function on the subsets of $X$, list $X$ by taking at each stage the chosen element of what has not yet been listed; the listing must run out before the ordinals outgrow $X$.
+
+  *Status.* An outline: it quotes (O1), (O2) and (O3) from Proof B of [[grp.order.bourbaki-witt]]. It uses the axiom of choice once, for the map $c$.
+
+  *The outline.* If $X$ is empty there is nothing to do. Otherwise let $c$ be a choice function on the non-empty subsets of $X$ ([[grp.order.choice-formulations]], (b)). By (O2) define, for $\alpha < h(X)$, $x_\alpha = c\bigl(X \setminus \lbrace x_\beta : \beta < \alpha \rbrace\bigr)$ when that set is non-empty, and $x_\alpha = c(X)$ otherwise. If $X \setminus \lbrace x_\beta : \beta < \alpha \rbrace$ were non-empty for every $\alpha < h(X)$, then each $x_\alpha$ would differ from all earlier terms, and $\alpha \mapsto x_\alpha$ would be injective on $h(X)$, against (O3). So there is a least $\alpha$ with $\lbrace x_\beta : \beta < \alpha \rbrace = X$ (by (O1)). For $\beta < \gamma < \alpha$ the term $x_\gamma$ was chosen outside $\lbrace x_\delta : \delta < \gamma \rbrace$, so $x_\beta \ne x_\gamma$; hence $\beta \mapsto x_\beta$ is a bijection from $\alpha$ onto $X$. Declaring $x_\beta \le x_\gamma$ when $\beta \le \gamma$ copies the well-ordering of $\alpha$ onto $X$. $\blacksquare$
+source:
+  path: lessons/groups/order/08-zorn-equivalents.md
+  first: 360
+  last: 373
+cited_uses:
+- atom: grp.order.choice-formulations
+  citation: (O1), (O2), (O3); [[grp.order.choice-formulations]].
+legacy_target: grp.order.well-ordering-theorem
+references:
+- grp.order.bourbaki-witt
+- grp.order.choice-formulations
+annotations:
+  uses_note:
+  - (O1), (O2), (O3); [[grp.order.choice-formulations]].
+  packaging:
+  - Construction by transfinite recursion; contradiction with Hartogs' lemma for its termination.

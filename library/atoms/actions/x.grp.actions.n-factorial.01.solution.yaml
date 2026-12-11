@@ -1,0 +1,35 @@
+id: x.grp.actions.n-factorial.01.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** (a) $n = 4$, $|N| = 1$, $24$ permutations. (b) $n = 6$, $|N| = 1$, $24$ permutations. (c) $n = 6$, $|N| = 1$, $12$ permutations. (d) $n = 2$, $|N| = 6$, $2$ permutations.
+
+  In every case the number of permutations produced is the order of the image of $G$ in $\mathrm{Sym}(G/H)$, which is $[G : N]$ by part 1 of [[grp.actions.n-factorial]]. So it is enough to find $N$.
+
+  (a) $H$ has $3! = 6$ elements, so $n = 4$. The conjugate $\sigma H \sigma^{-1}$ is the set of permutations fixing $\sigma(4)$ ([[grp.actions.stabilisers-conjugate]]), and $\sigma(4)$ takes every value. A permutation in all four conjugates fixes all four points, so $N = \lbrace e \rbrace$ and $[G : N] = 24$. Here $24 = 4!$: every permutation of the four cosets is produced.
+
+  (b) $H = \lbrace e, (1\,2\,3\,4), (1\,3)(2\,4), (1\,4\,3\,2) \rbrace$ has $4$ elements, so $n = 6$. Conjugating by $(1\,2)$ replaces each point by its image under $(1\,2)$ in every cycle, so $(1\,2)H(1\,2)^{-1} = \lbrace e, (2\,1\,3\,4), (2\,3)(1\,4), (2\,4\,3\,1) \rbrace$. This meets $H$ only in $e$, so $N = \lbrace e \rbrace$ and $[G : N] = 24$. Here only $24$ of the $6! = 720$ permutations of the six cosets are produced.
+
+  (c) $H = \lbrace e, s \rbrace$, so $n = 6$. From $sr = r^{-1}s$ we get $rs = sr^{-1}$ and so $rsr^{-1} = sr^{-2} = r^2s$, which is not $s$. So $rHr^{-1} = \lbrace e, r^2s \rbrace$ meets $H$ only in $e$; $N = \lbrace e \rbrace$ and $[G : N] = 12$.
+
+  (d) $H = \lbrace e, r^2, r^4, s, r^2s, r^4s \rbrace$ has $6$ elements (it is closed because $sr^2 = r^{-2}s = r^4s$), so $n = 2$. By part 3 of the theorem $[H : N]$ divides $1! = 1$, so $N = H$, of order $6$, and $[G : N] = 2$.
+source:
+  path: lessons/groups/actions/05-n-factorial.md
+  first: 429
+  last: 457
+solves: x.grp.actions.n-factorial.01
+techniques: []
+references:
+- grp.actions.eg-bounds-and-hypotheses
+- grp.actions.eg-cube-rotations
+- grp.actions.n-factorial
+- grp.actions.stabilisers-conjugate
+annotations:
+  technique_note:
+  - None from the registry. Each core is found from its definition, as an intersection of conjugates,
+    or from part 3 of the theorem read off for $n = 2$.
+  related_uses:
+  - Part (a) is the case $n = 4$ of [[grp.actions.eg-bounds-and-hypotheses]]. Part (b) is a faithful transitive
+    action of a group of order $24$ on six objects, with stabilisers of order $4$; compare the $24$ rotations
+    of a cube acting on its six faces, where the stabiliser of a face also has order $4$ ([[grp.actions.eg-cube-rotations]]).

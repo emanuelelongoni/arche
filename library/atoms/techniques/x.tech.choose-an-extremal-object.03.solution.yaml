@@ -1,0 +1,29 @@
+id: x.tech.choose-an-extremal-object.03.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* The proof has chosen an extreme set and supposed it lacks the property; the missing step must build the better set and show that it is admissible.
+
+  **Answer.** *Step 3: $C \cup \lbrace v \rbrace$ is linearly independent, and $v \notin C$.* Certainly $v \notin C$, as $C$ lies in its own span. Suppose $\lambda v + \sum_{c \in C} \lambda_c c = 0$ with $\lambda$ and the $\lambda_c$ in $\mathbb{F}_p$. If $\lambda = 0$, this is a relation among the elements of $C$, so every $\lambda_c$ is $0$. If $\lambda \ne 0$, then $\lambda$ is invertible in the field $\mathbb{F}_p$ and $v = -\lambda^{-1} \sum_c \lambda_c c$ lies in the span of $C$, which is false. So all the coefficients are $0$.
+source:
+  path: lessons/techniques/choose-an-extremal-object.md
+  first: 272
+  last: 293
+solves: x.tech.choose-an-extremal-object.03
+techniques:
+- atom: tech.choose-an-extremal-object
+  citation: '[[tech.choose-an-extremal-object]]; [[tech.do-linear-algebra-over-fp]].'
+- atom: tech.do-linear-algebra-over-fp
+  citation: '[[tech.choose-an-extremal-object]]; [[tech.do-linear-algebra-over-fp]].'
+references:
+- grp.pgroups.elementary-abelian-classification.proof-choose-a-basis
+- grp.pgroups.elementary-abelian-complements
+- tech.choose-an-extremal-object
+- tech.do-linear-algebra-over-fp
+annotations:
+  technique_note:
+  - '[[tech.choose-an-extremal-object]]; [[tech.do-linear-algebra-over-fp]].'
+  related_uses:
+  - '[[grp.pgroups.elementary-abelian-classification.proof-choose-a-basis]]; [[grp.pgroups.elementary-abelian-complements]],
+    where the same extension of a basis gives a complement.'

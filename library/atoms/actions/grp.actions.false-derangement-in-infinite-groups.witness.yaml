@@ -1,0 +1,16 @@
+id: grp.actions.false-derangement-in-infinite-groups.witness
+kind: witness
+cluster: actions
+status: draft
+body: |-
+  Let $G = GL_2(\mathbb{C})$, the invertible complex $2 \times 2$ matrices, act on the set of lines through $0$ in $\mathbb{C}^2$ by $g \cdot L = g(L)$. The action is transitive: a line spanned by a vector $v \ne 0$ is $g$ applied to the line spanned by $e_1 = (1, 0)$, for the matrix $g$ with first column $v$ and second column any vector not on that line. But every $g$ fixes a line: its characteristic polynomial has degree $2$ and so a complex root $\lambda$ (take as known that every non-constant complex polynomial has a root), and an eigenvector $v \ne 0$ with $gv = \lambda v$ spans a line that $g$ carries to itself.
+
+  *Where the argument fails.* The proof averages over $G$, which needs $G$ finite. A witness also needs $X$ infinite: if $X$ is finite, the elements fixing every point form the kernel of a homomorphism to the finite group $\mathrm{Sym}(X)$, the image is a finite group acting transitively on $X$ with the same fixed points, and the theorem applies to it. The same witness shows that [[grp.actions.union-of-conjugates]] fails for infinite groups ([[grp.actions.false-no-group-is-a-union-of-conjugates]]): the stabiliser of the line through $e_1$ is the group of invertible upper triangular matrices, and its conjugates cover $G$.
+source:
+  path: lessons/groups/actions/10-orbit-counting.md
+  first: 424
+  last: 432
+refutes: grp.actions.false-derangement-in-infinite-groups
+references:
+- grp.actions.false-no-group-is-a-union-of-conjugates
+- grp.actions.union-of-conjugates

@@ -1,0 +1,30 @@
+id: grp.permutations.eg-cayley-small-groups
+kind: example
+cluster: permutations
+status: draft
+body: |-
+  **Example (small groups as permutation groups).**
+
+  *$C_3$.* Label $e, a, a^2$ as $1, 2, 3$. Then $\lambda(a) = (1\,2\,3)$ and $\lambda(a^2) = (1\,3\,2)$, so $\lambda(C_3) = A_3$.
+
+  *$C_4$ and $V_4$.* These are the two cases above: $\lambda(C_4) = \lbrace e, (1\,2\,3\,4), (1\,3)(2\,4), (1\,4\,3\,2) \rbrace$ and $\lambda(V_4) = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$.
+
+  *$S_3$ inside $S_6$.* Label the elements of $S_3$ in the order $e, (1\,2\,3), (1\,3\,2), (1\,2), (1\,3), (2\,3)$ as $1, \dots, 6$. To find $\lambda(c)$ for $c = (1\,2\,3)$, multiply each element on the left by $c$; for instance $c\,(1\,2) = (1\,3)$, since $(1\,2)$ is applied first ($1 \mapsto 2 \mapsto 3$, $2 \mapsto 1 \mapsto 2$, $3 \mapsto 3 \mapsto 1$). The results:
+
+  | $g$ | $\lambda(g)$ | cycle type | sign |
+  |---|---|---|---|
+  | $e$ | $e$ | $1^6$ | $+1$ |
+  | $(1\,2\,3)$ | $(1\,2\,3)(4\,5\,6)$ | $3^2$ | $+1$ |
+  | $(1\,3\,2)$ | $(1\,3\,2)(4\,6\,5)$ | $3^2$ | $+1$ |
+  | $(1\,2)$ | $(1\,4)(2\,6)(3\,5)$ | $2^3$ | $-1$ |
+  | $(1\,3)$ | $(1\,5)(2\,4)(3\,6)$ | $2^3$ | $-1$ |
+  | $(2\,3)$ | $(1\,6)(2\,5)(3\,4)$ | $2^3$ | $-1$ |
+
+  Each element of order $3$ becomes two $3$-cycles and each element of order $2$ becomes three $2$-cycles, as [[grp.permutations.cycle-type-of-a-translation]] says. The elements of order $2$ give odd permutations, since $6/2 = 3$ is odd, and the even ones, $e$ and the two $3$-cycles, form the subgroup of index $2$ promised by [[grp.permutations.order-twice-odd]].
+source:
+  path: lessons/groups/permutations/07-cayley.md
+  first: 370
+  last: 389
+references:
+- grp.permutations.cycle-type-of-a-translation
+- grp.permutations.order-twice-odd

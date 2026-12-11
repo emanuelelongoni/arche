@@ -1,0 +1,31 @@
+id: grp.products.equivalent-actions
+kind: definition
+cluster: products
+status: draft
+body: |-
+  **Definition (equivalent actions).** Two homomorphisms $\varphi, \psi : H \to \operatorname{Aut}(N)$ are *equivalent*, written $\varphi \sim \psi$, if there are automorphisms $\alpha \in \operatorname{Aut}(N)$ and $\beta \in \operatorname{Aut}(H)$ with
+
+  $$\psi_{\beta(h)} = \alpha \circ \varphi_h \circ \alpha^{-1} \qquad\text{for all } h \in H . \qquad (\mathrm{E})$$
+
+  Equivalently $\psi_{\beta(h)} \circ \alpha = \alpha \circ \varphi_h$: acting by $h$ and then relabelling $N$ by $\alpha$ is the same as relabelling first and then acting by $\beta(h)$ through $\psi$. Solving $(\mathrm{E})$ for $\psi$, with $k = \beta(h)$:
+
+  $$\psi_k = \alpha \circ \varphi_{\beta^{-1}(k)} \circ \alpha^{-1} \qquad (k \in H) .$$
+
+  *An orbit relation.* Let $\operatorname{Hom}(H, \operatorname{Aut}(N))$ be the set of all homomorphisms $H \to \operatorname{Aut}(N)$. For $(\alpha, \beta) \in \operatorname{Aut}(N) \times \operatorname{Aut}(H)$ and $\varphi$ in this set, let $(\alpha, \beta) \cdot \varphi$ be the map $k \mapsto \alpha \circ \varphi_{\beta^{-1}(k)} \circ \alpha^{-1}$. It is a homomorphism $H \to \operatorname{Aut}(N)$, being the composite of the homomorphisms $\beta^{-1}$, $\varphi$ and conjugation by $\alpha$ in $\operatorname{Aut}(N)$. This is a left action of the group $\operatorname{Aut}(N) \times \operatorname{Aut}(H)$: the identity pair fixes $\varphi$, and
+
+  $$(\alpha', \beta') \cdot \bigl((\alpha, \beta) \cdot \varphi\bigr) : \ k \mapsto \alpha' \alpha\, \varphi_{\beta^{-1}(\beta'^{-1}(k))}\, \alpha^{-1} \alpha'^{-1} , \quad\text{which is}\quad (\alpha'\alpha,\ \beta'\beta) \cdot \varphi ,$$
+
+  because $\beta^{-1} \beta'^{-1} = (\beta'\beta)^{-1}$. By the displayed formula for $\psi_k$, $\varphi \sim \psi$ exactly when $\psi = (\alpha, \beta) \cdot \varphi$ for some pair. So $\sim$ is the relation "in the same orbit", and it is an equivalence relation.
+
+  *Two things equivalent actions share.* If $(\mathrm{E})$ holds then, since $\beta$ is onto $H$,
+
+  $$\psi(H) = \alpha\, \varphi(H)\, \alpha^{-1} \qquad\text{and}\qquad \ker \psi = \beta(\ker \varphi) :$$
+
+  the images are conjugate subgroups of $\operatorname{Aut}(N)$, and the kernels correspond under an automorphism of $H$. For the second, $\psi_{\beta(h)}$ is the identity exactly when $\alpha \varphi_h \alpha^{-1}$ is, that is, when $\varphi_h$ is. Neither condition implies equivalence. Equal kernels do not: in Case 2 of the pair the actions of $C_2$ on $C_8$ with multipliers $3$ and $5$ both have trivial kernel, and their images are not conjugate. Equal images do not ([[grp.products.false-same-image-same-product]]). For an infinite acting group not even both together do: in [[grp.products.false-conjugate-images-infinite-cyclic]] the two actions of $\mathbb{Z}$ have the same image and the same kernel $5\mathbb{Z}$.
+source:
+  path: lessons/groups/products/12-semidirect-isomorphism-criterion.md
+  first: 164
+  last: 184
+references:
+- grp.products.false-conjugate-images-infinite-cyclic
+- grp.products.false-same-image-same-product

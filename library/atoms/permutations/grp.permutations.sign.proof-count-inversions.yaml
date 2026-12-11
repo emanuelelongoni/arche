@@ -1,0 +1,51 @@
+id: grp.permutations.sign.proof-count-inversions
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  **Proof C of the parity theorem: follow the number of inversions.**
+
+  *Idea.* An adjacent transposition changes the number of inversions by exactly one, and every transposition is a product of an odd number of adjacent ones. So every transposition flips the parity of the number of inversions.
+
+  This proves part 2. For $\pi \in S_n$ write $\varepsilon(\pi) = (-1)^{\mathrm{inv}(\pi)}$.
+
+  *Step 1: an adjacent transposition flips $\varepsilon$.* Let $1 \le i \le n - 1$. For positions $p < q$ other than the pair $i, i+1$ we have $s_i(p) < s_i(q)$, because $s_i$ exchanges two neighbouring positions and keeps every other position on the same side of both. Since $(\pi s_i)(q) = \pi(s_i(q))$, such a pair $(p, q)$ is an inversion of $\pi s_i$ exactly when $(s_i(p), s_i(q))$ is an inversion of $\pi$, and $(p, q) \mapsto (s_i(p), s_i(q))$ is a bijection from the pairs other than $(i, i+1)$ to themselves. The pair $(i, i+1)$ is an inversion of $\pi s_i$ exactly when $\pi(i+1) > \pi(i)$, that is, exactly when it is not an inversion of $\pi$. So $\mathrm{inv}(\pi s_i) = \mathrm{inv}(\pi) \pm 1$ and $\varepsilon(\pi s_i) = -\varepsilon(\pi)$. This is the lemma inside the proof of [[grp.permutations.adjacent-length-is-inversions]].
+
+  *Step 2: every transposition is a product of an odd number of adjacent ones.* Let $1 \le a < b \le n$ and put $w = s_a s_{a+1} \cdots s_{b-2}$, with $w = e$ when $b = a + 1$. Applying $w$ to $b - 1$, the factor $s_{b-2}$ acts first and sends $b - 1$ to $b - 2$, then $s_{b-3}$ sends $b - 2$ to $b - 3$, and so on, until $s_a$ sends $a + 1$ to $a$; so $w(b - 1) = a$. No factor of $w$ moves $b$, so $w(b) = b$. By [[grp.permutations.conjugation-relabels]], $w\, s_{b-1}\, w^{-1} = (w(b-1)\;\, w(b)) = (a\,b)$, that is,
+
+  $$(a\,b) = s_a s_{a+1} \cdots s_{b-2}\; s_{b-1}\; s_{b-2} \cdots s_{a+1} s_a ,$$
+
+  a product of $(b - 1 - a) + 1 + (b - 1 - a) = 2(b - a) - 1$ adjacent transpositions. Applying Step 1 once for each of these factors, $\varepsilon(\pi\,(a\,b)) = (-1)^{2(b-a)-1}\varepsilon(\pi) = -\varepsilon(\pi)$ for every $\pi \in S_n$.
+
+  *Step 3.* Let $\sigma = \tau_1 \cdots \tau_m$ with every $\tau_j$ a transposition, and put $\pi_0 = e$, $\pi_j = \pi_{j-1}\tau_j$. By Step 2, $\varepsilon(\pi_j) = -\varepsilon(\pi_{j-1})$, and $\varepsilon(e) = 1$ because $e$ has no inversions. By induction on $j$, $\varepsilon(\pi_j) = (-1)^j$, so $(-1)^m = (-1)^{\mathrm{inv}(\sigma)}$, which depends only on $\sigma$. That is part 2. The lemma [[grp.permutations.parity-reduces-to-the-identity]] gives parts 1 and 3 and the sign, and the equation $(-1)^m = (-1)^{\mathrm{inv}(\sigma)}$ then reads $\operatorname{sgn}(\sigma) = (-1)^{\mathrm{inv}(\sigma)}$. $\blacksquare$
+source:
+  path: lessons/groups/permutations/05-sign.md
+  first: 254
+  last: 273
+cited_uses:
+- atom: grp.permutations.adjacent-length-is-inversions
+  citation: '[[grp.permutations.adjacent-length-is-inversions]] (the lemma in its proof, repeated in Step
+    1), [[grp.permutations.conjugation-relabels]], [[grp.permutations.parity-reduces-to-the-identity]].'
+- atom: grp.permutations.conjugation-relabels
+  citation: '[[grp.permutations.adjacent-length-is-inversions]] (the lemma in its proof, repeated in Step
+    1), [[grp.permutations.conjugation-relabels]], [[grp.permutations.parity-reduces-to-the-identity]].'
+- atom: grp.permutations.parity-reduces-to-the-identity
+  citation: '[[grp.permutations.adjacent-length-is-inversions]] (the lemma in its proof, repeated in Step
+    1), [[grp.permutations.conjugation-relabels]], [[grp.permutations.parity-reduces-to-the-identity]].'
+legacy_target: grp.permutations.sign
+references:
+- grp.permutations.adjacent-length-is-inversions
+- grp.permutations.conjugation-relabels
+- grp.permutations.parity-reduces-to-the-identity
+annotations:
+  uses_note:
+  - '[[grp.permutations.adjacent-length-is-inversions]] (the lemma in its proof, repeated in Step 1),
+    [[grp.permutations.conjugation-relabels]], [[grp.permutations.parity-reduces-to-the-identity]].'
+  packaging:
+  - 'Direct: as in Proof B, a quantity with two values that every factor flips, with a reduction from
+    all transpositions to adjacent ones.'
+relations:
+- relation: uses
+  target: grp.permutations.adjacent-length-is-inversions
+  reason: Proof C tracks (-1)^inv along a product of adjacent transpositions, using the lemma inside the
+    proof of that theorem that each one changes inv by exactly one.

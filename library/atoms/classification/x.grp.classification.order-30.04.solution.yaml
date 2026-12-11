@@ -1,0 +1,34 @@
+id: x.grp.classification.order-30.04.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) False.
+
+  (a) Let $K$ be the subgroup of order $15$; it is normal and cyclic ([[grp.classification.order-30]]). A cyclic group has exactly one subgroup of each order dividing its order, so $K$ has one subgroup $P$ of order $3$ and one $Q$ of order $5$. Each is defined in $K$ without choices, so every automorphism of $K$ maps it to itself: $P$ and $Q$ are characteristic in $K$. For $g \in G$, conjugation by $g$ maps the normal subgroup $K$ onto itself and so restricts to an automorphism of $K$; it therefore maps $P$ onto $P$ and $Q$ onto $Q$ ([[grp.homs.characteristic-subgroup]]). So $P$ and $Q$ are normal in $G$. (Equally: every element of order $3$ or $5$ lies in $K$, so $P$ is the only subgroup of order $3$ in $G$ and $Q$ the only one of order $5$.)
+
+  (b) A normal subgroup $\lbrace e, z \rbrace$ of order $2$ is central: $g z g^{-1}$ is in it and is not $e$, so it is $z$. The centre of $D_{15}$ is trivial, so $D_{15}$ has no normal subgroup of order $2$. (Only $C_{30}$, of the four groups, has one.)
+
+  (c) Suppose $N \trianglelefteq D_{15}$ has order $10$. Then $N$ has an element of order $2$ ([[grp.actions.cauchy]]), which is a reflection $s$ since the rotations have odd order, and as $N$ is normal it contains every conjugate of $s$. All $15$ reflections of $D_{15}$ are conjugate: $r^i s r^{-i} = r^{2i} s$, and $2i$ runs through all residues modulo $15$ as $i$ does. So $N$ would have at least $15$ elements. Hence $D_{15}$ has no normal subgroup of order $10$. ($C_5 \times S_3$ has none either; $C_{30}$ and $C_3 \times D_5$ have one.)
+source:
+  path: lessons/groups/classification/09-order-30.md
+  first: 458
+  last: 481
+solves: x.grp.classification.order-30.04
+techniques:
+- atom: tech.pass-through-a-characteristic-subgroup
+  citation: '[[tech.pass-through-a-characteristic-subgroup]].'
+references:
+- grp.actions.cauchy
+- grp.classification.order-30
+- grp.cosets.normal-subgroup
+- grp.homs.characteristic-subgroup
+- tech.pass-through-a-characteristic-subgroup
+- x.grp.classification.order-30.15
+annotations:
+  technique_note:
+  - '[[tech.pass-through-a-characteristic-subgroup]].'
+  related_uses:
+  - The same passage from a normal cyclic subgroup to its subgroups is used for the subgroup of order
+    $7$ in [[x.grp.classification.order-30.15]] and is the reason behind [[grp.homs.characteristic-subgroup]];
+    a non-example, normality that does not pass down through a subgroup that is merely normal, is in [[grp.cosets.normal-subgroup]].

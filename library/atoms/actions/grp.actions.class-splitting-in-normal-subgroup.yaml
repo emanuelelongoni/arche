@@ -1,0 +1,21 @@
+id: grp.actions.class-splitting-in-normal-subgroup
+kind: statement
+cluster: actions
+status: draft
+body: |-
+  **Theorem (how a class of $G$ breaks up in a normal subgroup).** Let $N \trianglelefteq G$ and $x \in N$; $G$ may be infinite.
+
+  1. $\mathrm{cl}_G(x) \subseteq N$, and $\mathrm{cl}_G(x)$ is a union of classes of $N$.
+  2. For $g \in G$, $g\, \mathrm{cl}_N(x)\, g^{-1} = \mathrm{cl}_N(g x g^{-1})$. So $G$ acts transitively on the set $\Pi$ of classes of $N$ contained in $\mathrm{cl}_G(x)$, by $g \cdot K = g K g^{-1}$, and any two members of $\Pi$ have the same size.
+  3. $N\, C_G(x)$ is a subgroup of $G$, it is the stabiliser of $\mathrm{cl}_N(x)$ in this action, and the number of classes of $N$ in $\mathrm{cl}_G(x)$ is $|\Pi| = [G : N\, C_G(x)]$. When $[G:N]$ is finite, this number divides $[G:N]$.
+  4. If $G$ is finite, $|\mathrm{cl}_N(x)| = |\mathrm{cl}_G(x)| \,/\, [G : N\, C_G(x)]$.
+source:
+  path: lessons/groups/actions/11-classes-and-subgroups.md
+  first: 164
+  last: 171
+references: []
+relations:
+- relation: specialises
+  target: grp.actions.normal-subgroup-orbits-equal-size
+  reason: It is that theorem for the transitive action of G on one of its classes by conjugation, with
+    N acting by restriction, together with a count of the orbits of N by orbit–stabiliser.

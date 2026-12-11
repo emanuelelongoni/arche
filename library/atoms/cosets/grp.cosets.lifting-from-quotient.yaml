@@ -1,0 +1,23 @@
+id: grp.cosets.lifting-from-quotient
+kind: statement
+cluster: cosets
+status: draft
+body: |-
+  **Theorem (what passes from $N$ and $G/N$ to $G$).** Let $N \trianglelefteq G$.
+
+  1. If $N$ is finite and $[G:N]$ is finite, then $G$ is finite and $|G| = |N| \cdot |G/N|$. This part does not need $N$ to be normal: for any subgroup $H$ of finite order and finite index, $|G| = |H| \cdot [G:H]$.
+  2. If $N = \langle n_1, \dots, n_k \rangle$ and $G/N = \langle g_1 N, \dots, g_l N \rangle$, then $G = \langle n_1, \dots, n_k, g_1, \dots, g_l \rangle$. So if $N$ and $G/N$ are finitely generated, so is $G$.
+  3. If $N$ and $G/N$ are periodic, so is $G$. Precisely: if $gN$ has finite order $k$ and $g$ has finite order, then $g^k \in N$ and $|g| = k \cdot |g^k|$.
+
+  Being abelian and being cyclic do not pass from $N$ and $G/N$ to $G$ ([[grp.cosets.false-abelian-by-abelian]], Exercise 4).
+source:
+  path: lessons/groups/cosets/11-quotient-group.md
+  first: 231
+  last: 239
+references:
+- grp.cosets.false-abelian-by-abelian
+relations:
+- relation: same-idea-as
+  target: grp.free.fg-quotients-and-extensions
+  reason: 'Part 2 here and the extension statement there are the same argument: generators of N together
+    with representatives of generators of G/N generate G.'

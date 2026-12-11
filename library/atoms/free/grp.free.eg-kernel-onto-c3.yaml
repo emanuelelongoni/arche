@@ -1,0 +1,19 @@
+id: grp.free.eg-kernel-onto-c3
+kind: example
+cluster: free
+status: draft
+body: |-
+  **Example (the kernel of $F(a, b) \to C_3$ with $a, b \mapsto 1$).** Let $K$ be this kernel: the words whose exponent sum (the sum of the exponents of all letters) is divisible by $3$. Take $T = \lbrace \epsilon, a, a^2 \rbrace$, with images $0, 1, 2$; it is closed under prefixes.
+
+  | $t$ | $\gamma(t, a)$ | $\gamma(t, b)$ |
+  |---|---|---|
+  | $\epsilon$ | $a \cdot a^{-1} = e$ | $b \cdot a^{-1} = ba^{-1}$ |
+  | $a$ | $a^2 \cdot a^{-2} = e$ | $ab \cdot a^{-2} = aba^{-2}$ |
+  | $a^2$ | $a^3 \cdot \epsilon = a^3$ | $a^2 b \cdot \epsilon = a^2 b$ |
+
+  So $K$ is free of rank $4$, with free basis $ba^{-1}$, $aba^{-2}$, $a^3$, $a^2b$.
+source:
+  path: lessons/groups/free/13-nielsen-schreier.md
+  first: 543
+  last: 553
+references: []

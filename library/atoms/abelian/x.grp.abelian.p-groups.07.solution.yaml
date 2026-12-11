@@ -1,0 +1,30 @@
+id: x.grp.abelian.p-groups.07.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** B, C, A, E, F, G, D. Lines X and Y do not belong.
+
+  B defines $K$, which every other line uses. C needs $K$ and introduces $a$. A needs $a$ and gives $\langle a \rangle \cap HK = \lbrace e \rbrace$, which E quotes to compute $|K'|$ and F quotes to get $a^j = e$; F needs $K'$ from E. G finishes the contradiction begun in C, and D draws the conclusion.
+
+  X is false in general: a subgroup of $C_p \times C_p$ of order $p^2$ is not cyclic, and nothing in the proof uses generators of $H$. Y is not a valid step: Lagrange's theorem says nothing about $|H| \cdot |K|$; the order of $HK$ is $|H||K|$ because $H \cap K = \lbrace e \rbrace$, but that equals $|A|$ only once $HK = A$ is known, which is what the proof is for.
+source:
+  path: lessons/groups/abelian/05-p-groups.md
+  first: 638
+  last: 665
+solves: x.grp.abelian.p-groups.07
+techniques:
+- atom: tech.choose-an-extremal-object
+  citation: '[[tech.choose-an-extremal-object]].'
+references:
+- grp.abelian.cyclic-of-maximal-order-is-direct-factor
+- grp.abelian.cyclic-of-maximal-order-is-direct-factor.proof-largest-subgroup-missing-the-cyclic
+- grp.pgroups.elementary-abelian-complements
+- tech.choose-an-extremal-object
+annotations:
+  technique_note:
+  - '[[tech.choose-an-extremal-object]].'
+  related_uses:
+  - Proof B of [[grp.abelian.cyclic-of-maximal-order-is-direct-factor]] (its proof [[grp.abelian.cyclic-of-maximal-order-is-direct-factor.proof-largest-subgroup-missing-the-cyclic]])
+    is the same argument, with the element of order $p$ found by the lemma on roots instead of for free;
+    the statement proved here is [[grp.pgroups.elementary-abelian-complements]], where it is linear algebra.

@@ -1,0 +1,16 @@
+id: grp.zoo.false-subgroup-of-every-divisor-order.witness
+kind: witness
+cluster: zoo
+status: draft
+body: |-
+  $A_4$ has order 12 and no subgroup of order 6 ([[grp.zoo.a4-subgroup-lattice]]).
+
+  *Where the argument fails.* The natural attempt takes an element of order 2 and an element of order 3 and hopes they make a subgroup of order 6. In $A_4$ they always generate the whole group ([[grp.zoo.a4-generators-and-presentation]]). To see where the hope breaks, take $t$ of order 3 and $s$ of order 2. The set $\langle t \rangle \langle s \rangle$ of products $t^i s^j$ has $3 \cdot 2 = 6$ elements, since $\langle t \rangle \cap \langle s \rangle = 1$. If it were a subgroup, $\langle t \rangle$ would have index 2 in it, so it would be normal in it and be normalised by $s$. But the normaliser $N_{A_4}(\langle t \rangle)$ is $\langle t \rangle$ itself (Exercise 11), which contains no element of order 2. So the six elements are not closed under multiplication.
+source:
+  path: lessons/groups/zoo/09-alternating-group-a4.md
+  first: 499
+  last: 507
+refutes: grp.zoo.false-subgroup-of-every-divisor-order
+references:
+- grp.zoo.a4-generators-and-presentation
+- grp.zoo.a4-subgroup-lattice

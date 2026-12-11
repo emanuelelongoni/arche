@@ -1,0 +1,25 @@
+id: grp.sylow.prime-power-factorial-test.proof-core-of-the-sylow
+kind: proof
+cluster: sylow
+status: draft
+body: |-
+  **Proof B of the prime-power test: the core of the Sylow subgroup is not trivial.**
+
+  *Idea.* The theorem on the core of a Sylow subgroup compares $p^k$ with the power of $p$ in $m!$, and that power is the power of $p$ in $(m-1)!$ because $p \nmid m$.
+
+  Let $p^e$ be the largest power of $p$ dividing $m!$. Since $m! = m \cdot (m-1)!$ and $p \nmid m$, a power of $p$ divides $m!$ exactly when it divides $(m-1)!$ (a prime power coprime to $m$ that divides $m \cdot x$ divides $x$). So $p^e$ is also the largest power of $p$ dividing $(m-1)!$. If $p^k \nmid (m-1)!$, then $k > e$, and [[grp.sylow.normal-core-of-a-sylow]] gives a normal $p$-subgroup $K$ of $G$, contained in a Sylow $p$-subgroup $S$, with $|K| \ge p^{k-e} \ge p$. So $K \ne \lbrace e \rbrace$, and $K \le S \ne G$ since $m > 1$. So $G$ is not simple. $\blacksquare$
+source:
+  path: lessons/groups/sylow/09-no-simple-below-60.md
+  first: 235
+  last: 246
+cited_uses:
+- atom: grp.sylow.normal-core-of-a-sylow
+  citation: '[[grp.sylow.normal-core-of-a-sylow]].'
+legacy_target: grp.sylow.prime-power-factorial-test
+references:
+- grp.sylow.normal-core-of-a-sylow
+annotations:
+  uses_note:
+  - '[[grp.sylow.normal-core-of-a-sylow]].'
+  packaging:
+  - Direct.

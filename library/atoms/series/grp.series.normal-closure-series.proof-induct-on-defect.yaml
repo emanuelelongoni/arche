@@ -1,0 +1,40 @@
+id: grp.series.normal-closure-series.proof-induct-on-defect
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof B of the forward half of statement 4: induction on the defect, moving the ambient group.**
+
+  This proof shows only that a chain of length $d$ from $H$ up to $G$ forces $N_d = H$. Statements 1, 2 and 3, the converse half of statement 4, and the claim that the series strictly decreases down to $H$ are proved in Proof A and not here.
+
+  *Idea.* The closure series of $H$ in $G$, with its first term removed, is the closure series of $H$ in $N_1$. Shrinking the ambient group can only shrink every term of the closure series. Since $N_1$ lies in the first step $H_1$ of any chain, induction inside $H_1$ finishes.
+
+  Write $N_i(H, K)$ for the $i$-th term of the closure series of $H$ in a subgroup $K \ge H$. Two facts are needed.
+
+  *Shift.* $N_i(H, G) = N_{i-1}(H, N_1(H, G))$ for $i \ge 1$. Both sides are built by the same rule from the same starting term $N_1(H, G)$.
+
+  *Monotonicity.* If $H \le A \le B$ then $N_j(H, A) \le N_j(H, B)$ for every $j$. For $j = 0$ this is $A \le B$. If $N_j(H, A) \le N_j(H, B)$, then every conjugate $xHx^{-1}$ with $x \in N_j(H, A)$ is a conjugate by an element of $N_j(H, B)$, so the generators of $N_{j+1}(H, A)$ lie among those of $N_{j+1}(H, B)$.
+
+  Now prove, by induction on $d$, that a chain $H = H_d \trianglelefteq \cdots \trianglelefteq H_0 = G$ of length $d$ forces $N_d(H, G) = H$. If $d = 0$ then $H = G = N_0$. Let $d \ge 1$. The subgroup $H_1$ is normal in $G$ and contains $H$, so $N_1(H, G) \le H_1$, since the normal closure is the smallest such subgroup. Inside $H_1$, the subgroup $H$ has the chain $H = H_d \trianglelefteq \cdots \trianglelefteq H_1$ of length $d - 1$, so by the induction hypothesis $N_{d-1}(H, H_1) = H$. Then, by the shift and monotonicity,
+
+  $$N_d(H, G) = N_{d-1}\bigl(H, N_1(H, G)\bigr) \le N_{d-1}(H, H_1) = H .$$
+
+  Since $H \le N_d(H, G)$, equality holds. $\blacksquare$
+source:
+  path: lessons/groups/series/01-subnormal-series.md
+  first: 201
+  last: 224
+cited_uses:
+- atom: grp.cosets.normal-closure
+  citation: '[[grp.cosets.normal-closure]], [[grp.series.subnormal-subgroup]].'
+- atom: grp.series.subnormal-subgroup
+  citation: '[[grp.cosets.normal-closure]], [[grp.series.subnormal-subgroup]].'
+legacy_target: grp.series.normal-closure-series
+references:
+- grp.cosets.normal-closure
+- grp.series.subnormal-subgroup
+annotations:
+  uses_note:
+  - '[[grp.cosets.normal-closure]], [[grp.series.subnormal-subgroup]].'
+  packaging:
+  - Induction on the length $d$ of a chain, over all groups at once.

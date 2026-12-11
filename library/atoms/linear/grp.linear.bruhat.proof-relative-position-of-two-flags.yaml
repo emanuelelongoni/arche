@@ -1,0 +1,61 @@
+id: grp.linear.bruhat.proof-relative-position-of-two-flags
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof B of the Bruhat decomposition (statements 1 and 3): two flags always have a common adapted basis, up to order.**
+
+  *Idea.* A matrix $g$ is known up to right multiplication by $B$ once the flag $g \cdot \mathcal{V}$ is known, and left multiplication by $B$ is what keeps $\mathcal{V}$ in place. So a double coset is a way for a second flag to sit relative to the standard one. Two flags turn out to be spanned by one and the same basis, read in two orders, and the permutation relating the orders is all there is to know.
+
+  *Step 1: a basis adapted to both flags.* Let $\mathcal{V}'$ and $\mathcal{W}'$ be complete flags. For each $j$ from $1$ to $n$ let
+
+  $$\sigma(j) = \min \lbrace i : V'_i \cap W'_j \not\subseteq W'_{j-1} \rbrace,$$
+
+  which exists because $V'_n \cap W'_j = W'_j$ is not contained in $W'_{j-1}$; and choose $x_j \in V'_{\sigma(j)} \cap W'_j$ with $x_j \notin W'_{j-1}$. By the choice of $\sigma(j)$ as a minimum,
+
+  $$V'_{\sigma(j) - 1} \cap W'_j \subseteq W'_{j-1}. \qquad (\dagger)$$
+
+  As in Proof A of [[grp.linear.flag-action]], $x_1, \dots, x_j$ is a basis of $W'_j$ for every $j$, because $x_j \in W'_j$ and $x_j \notin W'_{j-1}$.
+
+  *$\sigma$ is injective.* Suppose $\sigma(j) = \sigma(k) = i$ with $j < k$. By $(\dagger)$ for $j$, $x_j \notin V'_{i-1}$: otherwise $x_j \in V'_{i-1} \cap W'_j \subseteq W'_{j-1}$. Since $V'_i$ has dimension one more than $V'_{i-1}$ and $x_j, x_k \in V'_i$ with $x_j \notin V'_{i-1}$, there is a scalar $c$ with $x_k - c\,x_j \in V'_{i-1}$. Also $x_k - c\,x_j \in W'_k$, since $x_j \in W'_j \subseteq W'_k$. By $(\dagger)$ for $k$, $x_k - c\,x_j \in W'_{k-1}$. But $x_j \in W'_j \subseteq W'_{k-1}$, so $x_k \in W'_{k-1}$, contrary to the choice of $x_k$.
+
+  So $\sigma$ is a permutation of $\lbrace 1, \dots, n \rbrace$. Put $v_{\sigma(j)} = x_j$. Then $v_1, \dots, v_n$ is the basis $x_1, \dots, x_n$ in another order; $W'_j = \langle x_1, \dots, x_j \rangle = \langle v_{\sigma(1)}, \dots, v_{\sigma(j)} \rangle$; and $v_i = x_{\sigma^{-1}(i)} \in V'_i$, so $v_1, \dots, v_i$ are $i$ independent vectors of $V'_i$ and $V'_i = \langle v_1, \dots, v_i \rangle$.
+
+  *Step 2: the permutation is determined by the flags.* Suppose a basis $v_1, \dots, v_n$ and a permutation $\sigma$ satisfy $V'_i = \langle v_1, \dots, v_i \rangle$ and $W'_j = \langle v_{\sigma(1)}, \dots, v_{\sigma(j)} \rangle$. A vector $\sum_m c_m v_m$ lies in $V'_i$ exactly when $c_m = 0$ for $m > i$, and in $W'_j$ exactly when $c_m = 0$ for $m \notin \lbrace \sigma(1), \dots, \sigma(j) \rbrace$. So $V'_i \cap W'_j$ has the basis $\lbrace v_{\sigma(k)} : k \le j,\ \sigma(k) \le i \rbrace$, and
+
+  $$\dim(V'_i \cap W'_j) = |\lbrace k \le j : \sigma(k) \le i \rbrace|.$$
+
+  Then $\dim(V'_i \cap W'_j) - \dim(V'_i \cap W'_{j-1})$ is $1$ if $\sigma(j) \le i$ and $0$ otherwise, so $\sigma(j)$ is the least $i$ for which this difference is $1$. The dimensions depend only on the two flags; so $\sigma$ does.
+
+  *Step 3: orbits on pairs of flags.* With $v_1, \dots, v_n$ and $\sigma$ as in Step 1, let $h$ be the matrix with columns $v_1, \dots, v_n$. Then $h \cdot \mathcal{V} = \mathcal{V}'$, and $hP_\sigma e_j = he_{\sigma(j)} = v_{\sigma(j)}$, so $hP_\sigma \cdot \mathcal{V} = \mathcal{W}'$. Hence
+
+  $$(\mathcal{V}', \mathcal{W}') = h \cdot (\mathcal{V},\ P_\sigma \cdot \mathcal{V}).$$
+
+  So every ordered pair of flags lies in the orbit of one of the $n!$ pairs $(\mathcal{V}, P_\sigma \cdot \mathcal{V})$. An invertible matrix preserves the dimension of an intersection, so by Step 2 pairs with different $\sigma$ lie in different orbits. This is the last sentence of statement 3.
+
+  *Step 4: back to matrices.* Let $g \in GL_n(F)$ and apply Step 3 to the pair $(\mathcal{V}, g \cdot \mathcal{V})$: there are $h$ and $\sigma$ with $h \cdot \mathcal{V} = \mathcal{V}$ and $hP_\sigma \cdot \mathcal{V} = g \cdot \mathcal{V}$. The first says $h \in B$ and the second says $g^{-1}hP_\sigma \in B$, by statement 1 of [[grp.linear.borel-subgroup]]. So $g \in hP_\sigma B \subseteq BP_\sigma B$. If $g = b\,P_w\,b'$ with $b, b' \in B$, then $gV_j = bP_wV_j$ and $V_i = bV_i$, so
+
+  $$\dim(V_i \cap gV_j) = \dim(V_i \cap P_wV_j) = |\lbrace k \le j : w(k) \le i \rbrace|,$$
+
+  the last equality by Step 2 for the basis $e_1, \dots, e_n$ and the permutation $w$, since $P_wV_j = \langle e_{w(1)}, \dots, e_{w(j)} \rangle$. This is the first sentence of statement 3; and as in Step 2 these numbers determine $w$, so $g$ lies in only one of the double cosets $BP_wB$. This proves statement 1 again. $\blacksquare$
+source:
+  path: lessons/groups/linear/08-borel-and-bruhat.md
+  first: 463
+  last: 508
+cited_uses:
+- atom: grp.linear.borel-subgroup
+  citation: '[[grp.linear.borel-subgroup]], [[grp.linear.flag-action]], [[grp.linear.regular-action-on-bases]].'
+- atom: grp.linear.flag-action
+  citation: '[[grp.linear.borel-subgroup]], [[grp.linear.flag-action]], [[grp.linear.regular-action-on-bases]].'
+- atom: grp.linear.regular-action-on-bases
+  citation: '[[grp.linear.borel-subgroup]], [[grp.linear.flag-action]], [[grp.linear.regular-action-on-bases]].'
+legacy_target: grp.linear.bruhat
+references:
+- grp.linear.borel-subgroup
+- grp.linear.flag-action
+- grp.linear.regular-action-on-bases
+annotations:
+  uses_note:
+  - '[[grp.linear.borel-subgroup]], [[grp.linear.flag-action]], [[grp.linear.regular-action-on-bases]].'
+  packaging:
+  - Direct; injectivity of $\sigma$ by contradiction.

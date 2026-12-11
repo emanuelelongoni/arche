@@ -1,0 +1,14 @@
+id: grp.permutations.false-conjugation-by-the-inverse.witness
+kind: witness
+cluster: permutations
+status: draft
+body: |-
+  $\sigma = (1\,2\,3)$ and $\tau = (1\,2)$ in $S_3$. Then $\sigma\tau\sigma^{-1} = (\sigma(1)\,\sigma(2)) = (2\,3)$; check at $2$: $\sigma^{-1}(2) = 1$, $\tau(1) = 2$, $\sigma(2) = 3$. Applying $\sigma^{-1} = (1\,3\,2)$ to the entries gives $(3\,1) = (1\,3)$ instead.
+
+  *Where the argument fails.* $\sigma^{-1}$ acts first on the point, not on the entries: it takes the point $\sigma(a)$ back to $a$ so that $\tau$ can act. The entry $a$ of $\tau$ is thus renamed $\sigma(a)$. The permutation relabelled by $\sigma^{-1}$ is $\sigma^{-1}\tau\sigma$, which here is $(1\,3)$.
+source:
+  path: lessons/groups/permutations/03-conjugacy.md
+  first: 405
+  last: 413
+refutes: grp.permutations.false-conjugation-by-the-inverse
+references: []

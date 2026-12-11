@@ -1,0 +1,15 @@
+id: grp.homs.false-two-plus-one-pattern.witness
+kind: witness
+cluster: homomorphisms
+status: draft
+body: |-
+  $p = 2$, $e = 3$: $3^2 = 9 \equiv 1 \pmod 8$, so $3$ has order $2$, not $4$. (For $e = 1, 2$ the statement holds: $3$ has order $1$ modulo $2$ and order $2$ modulo $4$.)
+
+  *Where the argument fails.* In the proof of [[grp.homs.powers-near-one]], at the last term of the binomial expansion: for $p = 2$ and $j = 1$, $p^{pj} = 2^2$ is not divisible by $p^{j+2} = 2^3$. Indeed $3^2 = 1 + 2 \cdot 2 + 2^2 = 1 + 2^3$: the two terms $2^2$ add up to a higher power of $2$, so the exponent jumps from $1$ to $3$, not to $2$. This is why the theorem for $p = 2$ starts from $5 = 1 + 2^2$.
+source:
+  path: lessons/groups/homomorphisms/10-aut-of-cyclic.md
+  first: 492
+  last: 500
+refutes: grp.homs.false-two-plus-one-pattern
+references:
+- grp.homs.powers-near-one

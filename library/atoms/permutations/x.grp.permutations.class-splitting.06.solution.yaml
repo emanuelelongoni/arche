@@ -1,0 +1,42 @@
+id: x.grp.permutations.class-splitting.06.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answer.** (a) Not conjugate. (b) Conjugate, by $(4\,5)(6\,7)$. (c) Conjugate, by $(1\,4)(2\,5\,3\,6)$. (d) Not conjugate.
+
+  (a) Writing the second under the first gives the conjugator $(4\,5)$, which is odd. The centraliser of $x = (1\,2\,3\,4\,5)$ in $S_6$ has order $5 \cdot 1 = 5$ ([[grp.permutations.centraliser-of-permutation]]), so it is $\langle x \rangle$, all even. By part 3 of [[grp.permutations.conjugators-of-one-parity]] every conjugator is odd. The type $5, 1$ has distinct odd parts: the spare point $6$ does not help.
+
+  (b) In $S_7$ the points $6$ and $7$ are both fixed by $x$, so $(6\,7)$ commutes with $x$. Then $(4\,5)(6\,7)$ is even and carries $x$ to $(4\,5) x (4\,5)^{-1} = (1\,2\,3\,5\,4)$.
+
+  (c) Align the cycles crosswise: write $(4\,5\,6)$ under $(1\,2\,3)$ and $(1\,3\,2)$ under $(4\,5\,6)$, which is allowed because the second permutation equals $(4\,5\,6)(1\,3\,2)$. This gives $\sigma: 1 \mapsto 4,\ 2 \mapsto 5,\ 3 \mapsto 6,\ 4 \mapsto 1,\ 5 \mapsto 3,\ 6 \mapsto 2$, that is $\sigma = (1\,4)(2\,5\,3\,6)$, a transposition times a disjoint $4$-cycle, which is even. By [[grp.permutations.conjugation-relabels]], $\sigma (1\,2\,3)(4\,5\,6) \sigma^{-1} = (4\,5\,6)(1\,3\,2)$. The straight alignment gives $(2\,3)$, which is odd; changing the alignment changed the parity.
+
+  (d) The type $5, 3$ has distinct odd parts, so by [[grp.permutations.centraliser-distinct-cycle-lengths]] the centraliser in $S_8$ is the set of products $(1\,2\,3)^a (4\,5\,6\,7\,8)^b$, of order $15$, all even. One conjugator to the inverse reverses each cycle: it fixes $1$ and $4$ and swaps $2 \leftrightarrow 3$, $5 \leftrightarrow 8$, $6 \leftrightarrow 7$, giving $(2\,3)(5\,8)(6\,7)$, which is odd. So every conjugator is odd.
+source:
+  path: lessons/groups/permutations/08-class-splitting.md
+  first: 565
+  last: 591
+solves: x.grp.permutations.class-splitting.06
+techniques:
+- atom: tech.conjugate-by-relabelling
+  citation: '[[tech.conjugate-by-relabelling]], [[tech.fibres-are-cosets]], [[tech.work-cycle-by-cycle]].'
+- atom: tech.fibres-are-cosets
+  citation: '[[tech.conjugate-by-relabelling]], [[tech.fibres-are-cosets]], [[tech.work-cycle-by-cycle]].'
+- atom: tech.work-cycle-by-cycle
+  citation: '[[tech.conjugate-by-relabelling]], [[tech.fibres-are-cosets]], [[tech.work-cycle-by-cycle]].'
+references:
+- grp.permutations.centraliser-distinct-cycle-lengths
+- grp.permutations.centraliser-of-permutation
+- grp.permutations.class-splitting-in-an.proof-exhibit-an-odd-centralising-element-or-count
+- grp.permutations.conjugate-to-inverse-in-an
+- grp.permutations.conjugation-relabels
+- grp.permutations.conjugators-of-one-parity
+- tech.conjugate-by-relabelling
+- tech.fibres-are-cosets
+- tech.work-cycle-by-cycle
+annotations:
+  technique_note:
+  - '[[tech.conjugate-by-relabelling]], [[tech.fibres-are-cosets]], [[tech.work-cycle-by-cycle]].'
+  related_uses:
+  - The crosswise alignment of (c) is the swap of equal cycles in [[grp.permutations.class-splitting-in-an.proof-exhibit-an-odd-centralising-element-or-count]];
+    part (d) is an instance of [[grp.permutations.conjugate-to-inverse-in-an]].

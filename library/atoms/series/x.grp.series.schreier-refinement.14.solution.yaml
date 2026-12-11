@@ -1,0 +1,26 @@
+id: x.grp.series.schreier-refinement.14.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  Let $\mathcal{S}$ and $\mathcal{T}$ be subnormal series of $G$ with cyclic factors. If $G = 1$, all factors of both are trivial, and both have no infinite factor. Otherwise both have length at least $1$, and by [[grp.series.schreier-refinement]] they have equivalent subnormal refinements $\mathcal{S}^\ast$ and $\mathcal{T}^\ast$. By the assumption, $\mathcal{S}^\ast$ has as many infinite factors as $\mathcal{S}$, and $\mathcal{T}^\ast$ as many as $\mathcal{T}$. Equivalent series have the same factors up to order and isomorphism, and a group isomorphic to an infinite group is infinite; so $\mathcal{S}^\ast$ and $\mathcal{T}^\ast$ have the same number of infinite factors. Hence so do $\mathcal{S}$ and $\mathcal{T}$.
+
+  The assumption is part (a) of [[x.grp.series.series-and-refinements.16]]: a subgroup or quotient of a cyclic group is cyclic, and refining an infinite cyclic factor $C$ produces exactly one infinite piece, because every non-trivial subgroup of $C$ has finite index. The number found is the Hirsch length of $G$.
+source:
+  path: lessons/groups/series/04-schreier-refinement.md
+  first: 805
+  last: 820
+solves: x.grp.series.schreier-refinement.14
+techniques: []
+references:
+- grp.series.jordan-holder
+- grp.series.schreier-refinement
+- x.grp.series.series-and-refinements.16
+annotations:
+  technique_note:
+  - None from the registry. The refinement theorem is applied, and an invariant of factors that survives
+    refinement and isomorphism is read off.
+  related_uses:
+  - Part (b) of [[x.grp.series.series-and-refinements.16]] proves the same statement without the refinement
+    theorem, by induction on the length of one series; the Jordan–Hölder theorem [[grp.series.jordan-holder]]
+    is the same argument with "simple" in place of "infinite cyclic".

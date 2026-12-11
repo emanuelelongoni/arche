@@ -1,0 +1,17 @@
+id: grp.free.false-unipotent-pair-is-free.witness
+kind: witness
+cluster: free
+status: draft
+body: |-
+  $T L^{-1} T = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}$ has order $4$, and a free group has no element of finite order other than $e$ ([[grp.free.free-groups-torsion-free]]). Explicitly, the non-empty reduced word $(x\, y^{-1} x)^4$ has value $I$. There is a shorter one: $T L^{-1} T = L^{-1} T L^{-1}$ (both are the matrix above), so the reduced word $x\,y^{-1} x\,y\,x^{-1} y$ of six letters has value $I$. In fact $T L^{-1} T = S^{-1}$, so $\langle T, L \rangle$ contains $S$ and $T$ and is all of $SL_2(\mathbb{Z})$ ([[grp.free.psl2z-is-free-product]], statement 2), a group with elements of orders $2$, $3$, $4$ and $6$.
+
+  *The step that fails.* In the proof of [[grp.free.sanov-subgroup]], the second inequality $|nm||y| - |x| \ge 2|y| - |x|$ needs $|nm| \ge 2$. With $m = 1$ and $n = \pm 1$ it is false, and so is the conclusion: $T(-1, 2) = (1, 2)$ stays in $B$. For $|n| \ge 2$ the inclusion $T^n \cdot B \subseteq A$ does hold; the lemma asks for every non-zero $n$.
+source:
+  path: lessons/groups/free/12-ping-pong.md
+  first: 695
+  last: 703
+refutes: grp.free.false-unipotent-pair-is-free
+references:
+- grp.free.free-groups-torsion-free
+- grp.free.psl2z-is-free-product
+- grp.free.sanov-subgroup

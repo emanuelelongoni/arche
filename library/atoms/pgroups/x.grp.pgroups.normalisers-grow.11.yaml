@@ -1,0 +1,24 @@
+id: x.grp.pgroups.normalisers-grow.11
+kind: problem
+cluster: pgroups
+status: draft
+body: |-
+  The lines below, put in the right order, give the inductive step of a proof that a proper subgroup $H$ of a group $G$ of order $p^n$ is strictly smaller than its normaliser, assuming this for all $p$-groups of smaller order. Two lines do not belong. Give the order and name the two lines.
+
+  - **A.** Let $Z = Z(G)$, which is not trivial since $n \ge 1$.
+  - **B.** In the remaining case $Z \subseteq H$, and $H/Z$ is a proper subgroup of $G/Z$, a $p$-group of smaller order.
+  - **C.** Then $g \notin H$, and $g h g^{-1} \in H$ for every $h \in H$, because $H$ is the full preimage of $H/Z$; so $g \in N_G(H)$ and $g \notin H$.
+  - **D.** If $Z \not\subseteq H$, then $HZ$ is a subgroup strictly containing $H$.
+  - **E.** By the induction hypothesis there is $gZ \in N_{G/Z}(H/Z)$ with $gZ \notin H/Z$.
+  - **F.** A coset $aH$ is fixed by left multiplication by every element of $H$ exactly when $a \in N_G(H)$.
+  - **G.** Each element $h'z$ of that subgroup, with $h' \in H$ and $z \in Z$, normalises $H$, because $z$ commutes with every element of $H$; so $H < HZ \le N_G(H)$.
+  - **H.** Since $H/Z$ is a subgroup of the abelian group $G/Z$, it is normal there.
+source:
+  path: lessons/groups/pgroups/05-normalisers-grow.md
+  first: 716
+  last: 742
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

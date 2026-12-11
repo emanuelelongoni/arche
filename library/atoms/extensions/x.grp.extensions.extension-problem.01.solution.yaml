@@ -1,0 +1,35 @@
+id: x.grp.extensions.extension-problem.01.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** (a) Inversion. (b) Inversion. (c) The identity.
+
+  In each case $N$ is cyclic, hence abelian, so the automorphism does not depend on which element outside $N$ is used, and an automorphism of a cyclic group is fixed by the image of a generator.
+
+  (a) The element $s$ lies outside $\langle r \rangle$ and $s r s^{-1} = r^{-1}$, so the action is $r^k \mapsto r^{-k}$.
+
+  (b) The element $j$ lies outside $\langle i \rangle$. With $ij = k$, $ji = -k$, $kj = -i$ and $j^{-1} = -j$: $j i j^{-1} = -(ji) j = k j = -i = i^{-1}$. So the action is inversion.
+
+  (c) The group is abelian, so conjugation by every element is the identity.
+
+  The extensions in (a) and (b) have the same kernel, the same quotient and the same action, and different middle groups: $D_4$ has five elements of order $2$ and $Q_8$ has one. What tells them apart is the square of a lift: $s^2 = e$, while every element of $Q_8$ outside $\langle i \rangle$ squares to $-1$.
+source:
+  path: lessons/groups/extensions/01-extension-problem.md
+  first: 406
+  last: 435
+solves: x.grp.extensions.extension-problem.01
+techniques:
+- atom: tech.act-on-normal-subgroup-by-automorphisms
+  citation: '[[tech.act-on-normal-subgroup-by-automorphisms]].'
+references:
+- grp.extensions.central-extensions-of-c2-by-v4
+- grp.products.internal-semidirect-product
+- tech.act-on-normal-subgroup-by-automorphisms
+annotations:
+  technique_note:
+  - '[[tech.act-on-normal-subgroup-by-automorphisms]].'
+  related_uses:
+  - Reading off how a complement acts on a normal subgroup is the first step in recognising a semidirect
+    product ([[grp.products.internal-semidirect-product]]); the same comparison of $D_4$ and $Q_8$ by
+    a lift's square returns in [[grp.extensions.central-extensions-of-c2-by-v4]].

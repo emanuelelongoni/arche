@@ -1,0 +1,25 @@
+id: grp.foundations.subgroups-of-z.proof-gcd-of-the-members.comparison
+kind: comparison
+cluster: foundations
+status: draft
+body: '**Comparing the two proofs.** Proof A needs only division with remainder; Proof B needs Bézout''s
+  identity, whose usual proof is Proof A applied to the set of integer combinations of $m_1, \dots, m_k$.
+  So at bottom both rest on the least element of a set of positive integers, and they are less different
+  than they look. What Proof B shows that Proof A hides is how the generator is reached: as an integer
+  combination of finitely many members. That form gives $m\mathbb{Z} + n\mathbb{Z} = \gcd(m, n)\mathbb{Z}$
+  at once (Exercise 5). Proof A is the one that generalises to other settings: the same division by the
+  least positive exponent finds the order of an element ([[grp.foundations.order-of-element.proof-divide-by-the-least-exponent]])
+  and the subgroups of every cyclic group ([[grp.foundations.subgroups-of-cyclic]]). Neither proof works
+  in $\mathbb{Q}$, where a subgroup can have positive elements and no least one, nor a member of which
+  all the others are integer multiples ([[grp.foundations.false-subgroups-of-q-are-multiples]]).'
+source:
+  path: lessons/groups/foundations/07-subgroups.md
+  first: 368
+  last: 389
+source_proof_group:
+- grp.foundations.subgroups-of-z.proof-least-positive-element
+- grp.foundations.subgroups-of-z.proof-gcd-of-the-members
+references:
+- grp.foundations.false-subgroups-of-q-are-multiples
+- grp.foundations.order-of-element.proof-divide-by-the-least-exponent
+- grp.foundations.subgroups-of-cyclic

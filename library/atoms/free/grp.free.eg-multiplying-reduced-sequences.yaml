@@ -1,0 +1,23 @@
+id: grp.free.eg-multiplying-reduced-sequences
+kind: example
+cluster: free
+status: draft
+body: |-
+  **Example (multiplying reduced sequences in $C_2 \ast C_3$ and in $\mathbb{Z} \ast C_2$).**
+
+  *$C_2 \ast C_3$.* Let $C_2 = \lbrace e, a \rbrace$ and $C_3 = \lbrace e, b, b^2 \rbrace$. A reduced sequence alternates between the letter $a$ and a letter from $\lbrace b, b^2 \rbrace$. There are $1, 3, 4, 6, 8, 12, 16$ reduced sequences of lengths $0, 1, \dots, 6$: after the first term, a term $a$ can be followed in two ways and a term $b$ or $b^2$ in one. Take $u = [a, b, a, b^2]$ and $v = [b, a, b]$. To find $u \cdot v$, concatenate and make steps, here always at the junction:
+
+  $$[a, b, a, b^2, b, a, b] \to [a, b, a, e, a, b] \to [a, b, a, a, b] \to [a, b, e, b] \to [a, b, b] \to [a, b^2] .$$
+
+  The first step merges $b^2, b$ into the identity letter of $C_3$, the second deletes it, the third merges $a, a$ into the identity letter of $C_2$, the fourth deletes it, and the fifth merges $b, b$ into $b^2$. That last merge does not cancel: the two letters combine into a non-identity letter and the sequence stops shrinking. So $u \cdot v = [a, b^2]$. The inverse of $u$ is its formal inverse $[b^{-2}, a^{-1}, b^{-1}, a^{-1}] = [b, a, b^2, a]$.
+
+  *$\mathbb{Z} \ast C_2$.* Write $\mathbb{Z}$ multiplicatively as $\lbrace x^n \rbrace$ and $C_2 = \lbrace e, c \rbrace$. A reduced sequence alternates between non-zero powers of $x$ and the letter $c$. For $u = [x^2, c, x^{-3}]$ and $v = [x^3, c, x]$:
+
+  $$u \cdot v:\ [x^2, c, x^{-3}, x^3, c, x] \to^\ast [x^2, c, c, x] \to^\ast [x^2, x] \to [x^3], \qquad v \cdot u = [x^3, c, x^3, c, x^{-3}] .$$
+
+  In $v \cdot u$ one merge, $x \cdot x^2 = x^3$, is made and nothing cancels. The lengths of $u \cdot v$ and $v \cdot u$ are $1$ and $5$: the length of a product is not determined by the lengths of the factors, and $u \cdot v \ne v \cdot u$.
+source:
+  path: lessons/groups/free/11-free-products.md
+  first: 448
+  last: 462
+references: []

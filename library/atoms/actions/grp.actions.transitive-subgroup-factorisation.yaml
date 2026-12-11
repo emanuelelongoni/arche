@@ -1,0 +1,22 @@
+id: grp.actions.transitive-subgroup-factorisation
+kind: statement
+cluster: actions
+status: draft
+body: |-
+  **Theorem (when a subgroup is transitive).** Let $G$ act on $X$ and let $H \le G$, acting on $X$ by restriction.
+
+  1. $H$ is transitive on $X$ if and only if $G$ is transitive on $X$ and $G = HG_x$ for every $x \in X$, where $HG_x = \lbrace hs : h \in H, s \in G_x \rbrace$.
+  2. If $G$ is transitive and $G = HG_x$ for one point $x$, then $H$ is transitive, and so $G = HG_y$ for every $y \in X$.
+  3. Read on a coset space: $H$ is transitive on $G/K$ if and only if $G = HK$. If $G$ is finite, this holds exactly when $|H| / |H \cap K| = [G:K]$.
+
+  The condition is on the set $HG_x$, which need not be a subgroup; when $G = HG_x$ it is one, namely $G$.
+source:
+  path: lessons/groups/actions/04-actions-on-cosets.md
+  first: 230
+  last: 238
+references: []
+relations:
+- relation: generalises
+  target: grp.sylow.frattini-argument
+  reason: In the Frattini argument a normal subgroup N acts transitively by conjugation on its Sylow p-subgroups,
+    which G permutes; the factorisation gives G = N G_P with G_P = N_G(P).

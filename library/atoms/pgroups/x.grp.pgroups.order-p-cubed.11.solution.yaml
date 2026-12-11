@@ -1,0 +1,40 @@
+id: x.grp.pgroups.order-p-cubed.11.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  Let $K = \lbrace g \in G : g^p = e \rbrace$. We show $K$ is a subgroup isomorphic to $C_p \times C_p$. Every subgroup of order $p$ lies in $K$, and every subgroup of order $p$ of $K$ is one of $G$, so then $G$ has as many subgroups of order $p$ as $C_p \times C_p$, which is $p + 1$ ([[grp.pgroups.subgroups-of-order-p-squared-group]]).
+
+  $G$ is not cyclic: a cyclic group has only one subgroup of order $p$. So no element has order $p^3$, and with an element of order $p^2$ the exponent is $p^2$.
+
+  *If $G$ is abelian*, it is an abelian group of order $p^3$ and exponent $p^2$, so $G \cong C_{p^2} \times C_p$ ([[grp.pgroups.abelian-order-p-cubed]]), and $K = \Omega_1(G)$ is a subgroup of order $p^2$ by part 4 of [[grp.pgroups.omega-and-p-th-powers]] (two cyclic factors).
+
+  *If $G$ is not abelian*, $K$ is a subgroup of order $p^2$ because the exponent is $p^2$ ([[grp.pgroups.omega-of-order-p-cubed]]).
+
+  In both cases $K$ has order $p^2$ and exponent $p$, so $K \cong C_p \times C_p$ ([[grp.pgroups.order-p-squared-classification]]).
+
+  *$p = 2$.* No. $D_4$ has an element of order $4$ and five subgroups of order $2$, not $3$. (The other group that qualifies, $C_4 \times C_2$, has $3$.) The proof breaks where it uses that $K$ is a subgroup: in $D_4$ the six elements with $g^2 = e$ are not one.
+source:
+  path: lessons/groups/pgroups/10-order-p-cubed.md
+  first: 759
+  last: 782
+solves: x.grp.pgroups.order-p-cubed.11
+techniques:
+- atom: tech.count-elements-by-order
+  citation: '[[tech.count-elements-by-order]].'
+references:
+- grp.pgroups.abelian-order-p-cubed
+- grp.pgroups.odd-non-cyclic-has-normal-rank-two
+- grp.pgroups.omega-and-p-th-powers
+- grp.pgroups.omega-of-order-p-cubed
+- grp.pgroups.order-p-squared-classification
+- grp.pgroups.subgroups-of-order-p-squared-group
+- grp.pgroups.unique-subgroup-of-order-p
+- tech.count-elements-by-order
+annotations:
+  technique_note:
+  - '[[tech.count-elements-by-order]].'
+  related_uses:
+  - '[[grp.pgroups.subgroups-of-order-p-squared-group]]; [[grp.pgroups.unique-subgroup-of-order-p]], the
+    case of exactly one subgroup of order $p$; [[grp.pgroups.odd-non-cyclic-has-normal-rank-two]], which
+    for odd $p$ finds a normal $C_p \times C_p$ in any non-cyclic $p$-group, as $K$ is here.'

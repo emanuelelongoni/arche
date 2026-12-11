@@ -1,0 +1,16 @@
+id: grp.abelian.false-unique-subgroup-of-order-p-nonabelian.witness
+kind: witness
+cluster: abelian
+status: draft
+body: |-
+  $Q_8$: its only element of order $2$ is $-1$, so $\lbrace \pm 1 \rbrace$ is its only subgroup of order $2$; its elements have orders $1$, $2$ and $4$, so it is not cyclic. This is also [[grp.pgroups.false-unique-subgroup-of-order-p-cyclic]]; the full answer for non-abelian $p$-groups is [[grp.pgroups.unique-subgroup-of-order-p]].
+
+  *Where the argument fails.* In Proof A, at part 3 of the lemma, through part 2, which needs commutativity: every element outside $\langle i \rangle$ is $\pm j$ or $\pm k$, of order $4$, and multiplying by elements of $\langle i \rangle$ only moves among these four, so no element of order $2$ lies outside $\langle i \rangle$. In Proof B, at the count $|A| = |A[2]| \cdot |A^2|$: in $Q_8$ the elements with square $1$ are $\pm 1$ and the squares are $\pm 1$, and $2 \cdot 2 \ne 8$, because squaring is not a homomorphism.
+source:
+  path: lessons/groups/abelian/05-p-groups.md
+  first: 466
+  last: 474
+refutes: grp.abelian.false-unique-subgroup-of-order-p-nonabelian
+references:
+- grp.pgroups.false-unique-subgroup-of-order-p-cyclic
+- grp.pgroups.unique-subgroup-of-order-p

@@ -1,0 +1,40 @@
+id: x.grp.extensions.representations-and-maschke.15.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  Let $\rho$ be the action on $V$. For each $i$ let $p_i : V \to U_i$ send $v = u_1 + \dots + u_k$ (with $u_j \in U_j$) to $u_i$.
+
+  *$p_i$ is a homomorphism of representations.* For $g \in G$, $\rho(g)v = \rho(g)u_1 + \dots + \rho(g)u_k$ with $\rho(g)u_j \in U_j$, because the $U_j$ are invariant. This is the decomposition of $\rho(g)v$, so $p_i(\rho(g)v) = \rho(g)u_i = \rho(g)p_i(v)$.
+
+  *$H$ splits.* Let $H_i$ be the space of homomorphisms of representations $X \to U_i$. For $T \in H$ each $p_iT$ lies in $H_i$, as a composite of homomorphisms of representations. The map $T \mapsto (p_1T, \dots, p_kT)$ from $H$ to $H_1 \oplus \dots \oplus H_k$ is linear. It is injective, since $T = \sum_i p_iT$ (as $\sum_i p_i = \mathrm{id}$). It is surjective: given $T_i \in H_i$, the sum $T = \sum_i T_i$, with each $T_i$ read as a map into $V$, is in $H$ and has $p_iT = T_i$. So $\dim H = \sum_i \dim H_i$.
+
+  *Each $H_i$ has dimension $0$ or $1$.* If $U_i \not\cong X$, a non-zero element of $H_i$ would be an isomorphism by part 1 of [[grp.extensions.schur-lemma]]; so $H_i = 0$. If $U_i \cong X$, fix an isomorphism $\varphi : X \to U_i$. For $T \in H_i$ the map $\varphi^{-1}T : X \to X$ is a homomorphism of representations (item 2 of [[grp.extensions.kernel-and-image-invariant]]), so by part 2 of Schur's lemma, which applies because $F$ is algebraically closed and $X$ is finite-dimensional, $\varphi^{-1}T = \lambda\,\mathrm{id}$ and $T = \lambda\varphi$. So $H_i = F\varphi$, of dimension $1$ since $\varphi \ne 0$.
+
+  Adding up, $\dim H$ is the number of $i$ with $U_i \cong X$. The space $H$ is defined from $V$ and $X$ alone, without any decomposition, so that number is the same for every decomposition. $\blacksquare$
+
+  So in the situation of [[grp.extensions.complete-reducibility]] over an algebraically closed field, the irreducible summands of $V$ are determined up to isomorphism and order, although the subspaces $U_i$ are not ([[grp.extensions.false-invariant-complement-is-unique]]).
+source:
+  path: lessons/groups/extensions/10-representations-and-maschke.md
+  first: 829
+  last: 856
+solves: x.grp.extensions.representations-and-maschke.15
+techniques:
+- atom: tech.commute-with-an-irreducible-action
+  citation: '[[tech.commute-with-an-irreducible-action]].'
+references:
+- grp.extensions.character-orthogonality
+- grp.extensions.complete-reducibility
+- grp.extensions.false-invariant-complement-is-unique
+- grp.extensions.kernel-and-image-invariant
+- grp.extensions.schur-lemma
+- grp.series.jordan-holder
+- tech.commute-with-an-irreducible-action
+annotations:
+  technique_note:
+  - '[[tech.commute-with-an-irreducible-action]].'
+  related_uses:
+  - Exercise 11. The same count, a multiplicity read as the dimension of a space of homomorphisms, is
+    what the orthogonality of characters computes in the next lesson ([[grp.extensions.character-orthogonality]]).
+    For composition factors of a group in place of irreducible summands, the statement that the factors
+    do not depend on the series is [[grp.series.jordan-holder]].

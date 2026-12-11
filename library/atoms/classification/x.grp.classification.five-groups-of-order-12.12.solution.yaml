@@ -1,0 +1,39 @@
+id: x.grp.classification.five-groups-of-order-12.12.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  $n = 7$.
+
+  *A copy in $S_7$.* $x = (1\,2\,3)$ has order $3$, $y = (1\,2)(4\,5\,6\,7)$ has order $\operatorname{lcm}(2, 4) = 4$, and conjugating $x$ by $y$ relabels its entries, $y x y^{-1} = (2\,1\,3) = (1\,3\,2) = x^2$. So there is a homomorphism from $\mathrm{Dic}_3 = \langle x, y \mid x^3 = y^4 = e,\ y x y^{-1} = x^2 \rangle$ onto $\langle x, y \rangle$. Its kernel is a normal subgroup containing neither $y^2$ nor $x$, since their images $(4\,6)(5\,7)$ and $(1\,2\,3)$ are not the identity. The normal subgroups of $\mathrm{Dic}_3$ are $\lbrace e \rbrace$, $\langle a^3 \rangle$, $\langle a^2 \rangle$, $\langle a \rangle$ and the whole group ([[grp.classification.eg-dic3-data]]), where $a^3 = y^2$ and $a^2 = x$; every one except $\lbrace e \rbrace$ contains $a^3$ or $a^2$. So the kernel is trivial and $\langle x, y \rangle \cong \mathrm{Dic}_3$.
+
+  *Nothing smaller.* Suppose $\mathrm{Dic}_3$ is isomorphic to a subgroup of $S_n$, so that it acts faithfully on $\lbrace 1, \dots, n \rbrace$. Each orbit $O$ has size $12 / |H|$, where $H$ is the stabiliser of a point of $O$ ([[grp.actions.orbit-stabiliser-finite-count]]). The elements fixing every point of $O$ form the core of $H$, the intersection of its conjugates ([[grp.cosets.core]]). Faithful means that only $e$ fixes every point.
+
+  - The involution $z = a^3$ must move some point of some orbit $O$. Since $z$ is central, $z$ lies in a conjugate $g H g^{-1}$ exactly when $z = g^{-1} z g$ lies in $H$; so $z$ fixes every point of $O$ exactly when $z \in H$. So $H$ does not contain $z$, the only involution, and so $H$ has odd order, since a group of even order has an involution ([[grp.actions.cauchy]]). The subgroups of odd order are $\lbrace e \rbrace$ and $\langle a^2 \rangle$ ([[grp.classification.eg-dic3-data]]), so $|O|$ is $12$ or $4$.
+  - If $|O| = 12$ then $n \ge 12$. If $|O| = 4$, then $H = \langle a^2 \rangle$ is normal, so it is its own core, and $a^2$ fixes every point of $O$. So $a^2$ must move some point of another orbit $O'$, with stabiliser $H'$. As $\langle a^2 \rangle$ is normal, $a^2$ lies in every conjugate of $H'$ as soon as it lies in $H'$; so $a^2 \notin H'$. The subgroups not containing $a^2$ have order $1$, $2$ or $4$ (every subgroup of order $3$, $6$ or $12$ contains $\langle a^2 \rangle$, by the same list), so $|O'| \ge 12/4 = 3$.
+
+  So $n \ge 4 + 3 = 7$. The copy above has exactly these orbits, $\lbrace 1, 2, 3 \rbrace$ and $\lbrace 4, 5, 6, 7 \rbrace$.
+source:
+  path: lessons/groups/classification/05-five-groups-of-order-12.md
+  first: 675
+  last: 696
+solves: x.grp.classification.five-groups-of-order-12.12
+techniques:
+- atom: tech.act-on-cosets
+  citation: '[[tech.act-on-cosets]]: each orbit is the action on the cosets of a stabiliser, with the
+    core as kernel.'
+references:
+- grp.actions.cauchy
+- grp.actions.coset-action
+- grp.actions.orbit-stabiliser-finite-count
+- grp.classification.eg-dic3-data
+- grp.classification.order-12-normal-sylow
+- grp.cosets.core
+- tech.act-on-cosets
+annotations:
+  technique_note:
+  - '[[tech.act-on-cosets]]: each orbit is the action on the cosets of a stabiliser, with the core as
+    kernel.'
+  related_uses:
+  - The bound $[G:H]$ for a homomorphism to $S_n$ in [[grp.actions.coset-action]]; the action of a group
+    of order $12$ on its four Sylow $3$-subgroups in [[grp.classification.order-12-normal-sylow]].

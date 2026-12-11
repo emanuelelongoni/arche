@@ -1,0 +1,49 @@
+id: tech.split-cases-by-largest-element-order
+kind: technique
+cluster: techniques
+status: draft
+body: 'Divide a classification by the largest order of an element (or by the exponent): in the top case
+  the group is cyclic, in the bottom case it has prime exponent, and in between it has a cyclic subgroup
+  of known index.'
+source:
+  path: lessons/techniques/registry.yaml
+details:
+  id: tech.split-cases-by-largest-element-order
+  name: Split into cases by the largest element order
+  move: 'Divide a classification by the largest order of an element (or by the exponent): in the top case
+    the group is cyclic, in the bottom case it has prime exponent, and in between it has a cyclic subgroup
+    of known index.'
+  cue: All groups of a small order or of a prime power order are to be listed, and Sylow theory gives
+    nothing.
+  instances:
+  - grp.classification.order-8
+  - grp.classification.order-up-to-7
+  - grp.pgroups.order-p-cubed
+  - grp.foundations.exponent-two-abelian
+  near:
+  - tech.take-an-outside-element-and-find-its-relations
+  - tech.split-off-an-element-of-maximal-order
+  - tech.count-elements-by-order
+references: []
+relations:
+- relation: catalogue-instance
+  target: grp.classification.order-8
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.classification.order-up-to-7
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.foundations.exponent-two-abelian
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.pgroups.order-p-cubed
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: confusable-with
+  target: tech.count-elements-by-order
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.split-off-an-element-of-maximal-order
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.take-an-outside-element-and-find-its-relations
+  reason: The technique catalogue identifies these moves as easily confused.

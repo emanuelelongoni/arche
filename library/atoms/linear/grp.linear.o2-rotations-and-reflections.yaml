@@ -1,0 +1,19 @@
+id: grp.linear.o2-rotations-and-reflections
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  **Theorem (the isometries fixing $0$).**
+
+  1. Every isometry $s$ of the plane with $s(0) = 0$ is $\mathrm{Rot}(\theta)$ for some real $\theta$ or $\mathrm{Ref}(\varphi)$ for some real $\varphi$.
+  2. Conversely, every $\mathrm{Rot}(\theta)$ and every $\mathrm{Ref}(\varphi)$ is an isometry fixing $0$.
+  3. $\mathrm{Rot}(\theta) = \mathrm{Rot}(\theta')$ exactly when $\theta - \theta'$ is a multiple of $2\pi$; $\mathrm{Ref}(\varphi) = \mathrm{Ref}(\varphi')$ exactly when $\varphi - \varphi'$ is a multiple of $\pi$; and no rotation is a reflection, since $\det \mathrm{Rot}(\theta) = 1$ and $\det \mathrm{Ref}(\varphi) = -1$.
+  4. In particular every element of $O_2$ is a linear map of $\mathbb{R}^2$, given by a $2 \times 2$ matrix whose columns are perpendicular unit vectors, and it is a bijection whose inverse lies in $O_2$: $\mathrm{Rot}(\theta)^{-1} = \mathrm{Rot}(-\theta)$ and $\mathrm{Ref}(\varphi)^{-1} = \mathrm{Ref}(\varphi)$.
+
+  So $O_2$ is the disjoint union of $SO_2$ and the set of reflections $\mathrm{Ref}(\varphi)$. A non-zero translation is not linear, since it moves $0$; [[grp.linear.false-every-isometry-is-linear]] says more.
+source:
+  path: lessons/groups/linear/13-plane-isometries.md
+  first: 131
+  last: 140
+references:
+- grp.linear.false-every-isometry-is-linear

@@ -1,0 +1,33 @@
+id: x.grp.products.infinite-products-and-direct-sums.12.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  (a) If $f \in T$ has support the finite set $S$ of primes, let $m = \prod_{p \in S} p$ (with $m = 1$ if $S$ is empty). In place $p \in S$, $m f(p) \equiv 0 \pmod p$ because $p$ divides $m$; elsewhere $f(p) = 0$. So $mf = 0$, and $f$ has finite order. Conversely, let $mf = 0$ with $m \ge 1$. For a prime $p$ not dividing $m$, $m$ is invertible modulo $p$, so $m f(p) \equiv 0$ forces $f(p) = 0$. So $\operatorname{supp} f$ lies among the finitely many prime divisors of $m$, and $f \in T$. So $T$ is the torsion subgroup of $P$ ([[grp.abelian.torsion-subgroup]]).
+
+  (b) Define $g(p) = n^{-1} f(p)$ in $\mathbb{Z}/p$ when $p \nmid n$, and $g(p) = 0$ when $p \mid n$. In a place $p \nmid n$, $(ng - f)(p) = f(p) - f(p) = 0$. So $ng - f$ is supported on the prime divisors of $n$, a finite set, and lies in $T$. In other words, $P/T$ is divisible ([[grp.abelian.divisible-group]]): every coset is $n$ times a coset.
+
+  (c) Suppose $P$ is the internal direct product of $T$ and $D$. By [[grp.products.direct-factor-quotient]], $D \cong P/T$, so $D$ is divisible by (b). $D \neq 0$, because $T \neq P$ (the element with $1$ in every place has infinite support). Take $d \in D$ with $d \neq 0$ and a prime $p$ with $d(p) \neq 0$. Since $D$ is divisible, $d = p d'$ for some $d' \in D$. Then $d(p) = p\, d'(p) = 0$ in $\mathbb{Z}/p$, a contradiction. So no such $D$ exists.
+
+  The torsion subgroup is the direct sum, but it is not a direct factor of the product.
+source:
+  path: lessons/groups/products/06-infinite-products-and-direct-sums.md
+  first: 767
+  last: 790
+solves: x.grp.products.infinite-products-and-direct-sums.12
+techniques: []
+references:
+- grp.abelian.divisible-group
+- grp.abelian.finitely-generated-structure
+- grp.abelian.torsion-subgroup
+- grp.products.direct-factor-quotient
+- grp.products.false-product-of-torsion-is-torsion
+annotations:
+  technique_note:
+  - None from the registry. (a) and (b) work place by place, using that a number prime to $p$ is invertible
+    modulo $p$; (c) compares a property that a complement would have to inherit from the quotient with
+    what the product allows.
+  related_uses:
+  - For a finitely generated abelian group the torsion subgroup is always a direct factor ([[grp.abelian.finitely-generated-structure]]);
+    this exercise shows that this fails without finite generation. Exercise 4 and [[grp.products.false-product-of-torsion-is-torsion]]
+    are about torsion in products.

@@ -1,0 +1,34 @@
+id: x.grp.classification.list-up-to-15.07.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **Answer.** (a) $S_3$. (b) $C_4 \times C_2$. (c) $V_4$. (d) $S_3$.
+
+  (a) Write $V_4 = \lbrace e, x, y, z \rbrace$; the product of any two different elements of $x, y, z$ is the third, and each squares to $e$. An automorphism fixes $e$ and permutes $x, y, z$, and is determined by that permutation, so $\mathrm{Aut}(V_4)$ embeds in the group of permutations of $\lbrace x, y, z \rbrace$, which is $S_3$. Conversely let $f$ fix $e$ and permute $x, y, z$. For $u, v \in V_4$: if one of them is $e$, $f(uv) = f(u) f(v)$ at once; if $u = v$, both sides are $e$; if $u \ne v$ are both not $e$, then $uv$ is the third non-identity element, and $f(u), f(v)$ are two different non-identity elements whose product is the third, which is $f(uv)$. So every permutation gives an automorphism, and $\mathrm{Aut}(V_4) \cong S_3$.
+
+  (b) $\mathrm{Aut}(C_{15})$ is isomorphic to the group of units modulo $15$ ([[grp.homs.aut-of-cyclic]]): $1, 2, 4, 7, 8, 11, 13, 14$, an abelian group of order $8$. The powers of $2$ are $2, 4, 8, 1$, so $2$ has order $4$. No unit has order $8$: every unit $u$ has $u^2 \equiv 1 \pmod 3$ and $u^4 \equiv 1 \pmod 5$, so $u^4 \equiv 1 \pmod{15}$. Of the abelian groups of order $8$, the one with an element of order $4$ and none of order $8$ is $C_4 \times C_2$. (Explicitly, $14 \equiv -1$ has order $2$ and lies outside $\langle 2 \rangle = \lbrace 1, 2, 4, 8 \rbrace$.)
+
+  (c) $\mathrm{Inn}(Q_8) \cong Q_8 / Z(Q_8)$ ([[grp.homs.inner-automorphisms]]), and $Z(Q_8) = \lbrace e, a^2 \rbrace$, so the quotient has order $4$. Every element of $Q_8$ squares to $e$ or $a^2$, so every element of the quotient squares to the identity. A group of order $4$ in which every element squares to the identity is $V_4$.
+
+  (d) $\mathrm{Inn}(D_6) \cong D_6 / Z(D_6)$, and $Z(D_6) = \lbrace e, r^3 \rbrace$ (the table), so the quotient has order $6$. It is not abelian: if it were, $s r s^{-1} r^{-1} = r^{-2}$ would lie in $Z(D_6)$, but $r^{-2} = r^4$ is neither $e$ nor $r^3$. The non-abelian group of order $6$ is $S_3$.
+source:
+  path: lessons/groups/classification/07-list-up-to-15.md
+  first: 537
+  last: 560
+solves: x.grp.classification.list-up-to-15.07
+techniques:
+- atom: tech.eliminate-from-a-complete-list
+  citation: '[[tech.eliminate-from-a-complete-list]]: in (b), (c) and (d) the order and one or two invariants
+    are computed and the list of that order leaves one group.'
+references:
+- grp.homs.aut-of-cyclic
+- grp.homs.inner-automorphisms
+- grp.zoo.units-mod-n
+- tech.eliminate-from-a-complete-list
+annotations:
+  technique_note:
+  - '[[tech.eliminate-from-a-complete-list]]: in (b), (c) and (d) the order and one or two invariants
+    are computed and the list of that order leaves one group.'
+  related_uses:
+  - Exercise 8; [[grp.homs.inner-automorphisms]]; [[grp.zoo.units-mod-n]].

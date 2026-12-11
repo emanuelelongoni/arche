@@ -1,0 +1,43 @@
+id: grp.products.homs-from-sum-commuting-images.proof-multiply-over-the-support
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof of the theorem on maps out of a direct sum.**
+
+  *Idea.* Coordinate subgroups for different places commute, because their supports do not overlap; every element of the direct sum is a finite product of its coordinates; a homomorphism must respect both facts, and when the images commute the formula is forced and works.
+
+  *A remark on order.* If $x_1, \dots, x_m$ are elements of a group that commute pairwise, then $x_1 x_2 \cdots x_m$ is unchanged by swapping two neighbouring factors, and every rearrangement of the factors is a sequence of such swaps, since the adjacent transpositions generate $S_m$ ([[grp.permutations.generators-of-sn]]). So the product is the same in every order.
+
+  *1.* Let $i \neq j$, $g \in G_i$ and $g' \in G_j$. The families $\iota_i(g)$ and $\iota_j(g')$ have supports inside $\lbrace i \rbrace$ and $\lbrace j \rbrace$, so in each place at least one of them is $e$, and computing place by place gives $\iota_i(g) \iota_j(g') = \iota_j(g') \iota_i(g)$. Applying $\varphi$ gives $\varphi_i(g) \varphi_j(g') = \varphi_j(g') \varphi_i(g)$. Now let $f$ have support $\lbrace i_1, \dots, i_m \rbrace$. By part 2 of [[grp.products.direct-sum]], $f = \iota_{i_1}(f(i_1)) \cdots \iota_{i_m}(f(i_m))$, and applying the homomorphism $\varphi$ gives $\varphi(f) = \varphi_{i_1}(f(i_1)) \cdots \varphi_{i_m}(f(i_m))$. The factors come from images of distinct $\varphi_i$, so they commute pairwise, and the product is the same in every order.
+
+  *2. Well defined.* The factors $\varphi_i(f(i))$, $i \in \operatorname{supp} f$, lie in the images of distinct $\varphi_i$ and so commute pairwise by hypothesis; by the remark the product does not depend on the order. Moreover, for any finite $S \supseteq \operatorname{supp} f$, the product $\prod_{i \in S} \varphi_i(f(i))$ equals $\varphi(f)$, because the extra factors are $\varphi_i(e) = e$.
+
+  *Homomorphism.* Let $f, g$ be in the direct sum and $S = \operatorname{supp} f \cup \operatorname{supp} g = \lbrace s_1, \dots, s_m \rbrace$, a finite set containing $\operatorname{supp}(fg)$. Write $x_t = \varphi_{s_t}(f(s_t))$ and $y_t = \varphi_{s_t}(g(s_t))$. Then
+
+  $$\varphi(fg) = \prod_{t=1}^{m} \varphi_{s_t}(f(s_t) g(s_t)) = x_1 y_1\, x_2 y_2 \cdots x_m y_m .$$
+
+  For $t \neq u$, $y_t$ commutes with $x_u$, since they lie in the images of $\varphi_{s_t}$ and $\varphi_{s_u}$ with $s_t \neq s_u$. Induction on $m$ gives $x_1 y_1 x_2 y_2 \cdots x_m y_m = x_1 \cdots x_m\, y_1 \cdots y_m$: for $m = 1$ there is nothing to do, and for $m > 1$ the induction hypothesis rewrites $x_2 y_2 \cdots x_m y_m$ as $x_2 \cdots x_m\, y_2 \cdots y_m$, after which $y_1$ moves to the right past $x_2, \dots, x_m$, each of which commutes with it. By the remark on $S$ above, $x_1 \cdots x_m = \varphi(f)$ and $y_1 \cdots y_m = \varphi(g)$. So $\varphi$ is a homomorphism. For $g \in G_i$, $\varphi(\iota_i(g))$ is $\varphi_i(g)$ if $g \neq e$ and $e = \varphi_i(e)$ if $g = e$, so $\varphi \circ \iota_i = \varphi_i$.
+
+  *Uniqueness.* Two homomorphisms that agree on every coordinate subgroup agree on the subgroup these generate, since the elements where two homomorphisms agree form a subgroup; by part 2 of [[grp.products.direct-sum]] that subgroup is the whole direct sum. $\blacksquare$
+source:
+  path: lessons/groups/products/06-infinite-products-and-direct-sums.md
+  first: 285
+  last: 306
+cited_uses:
+- atom: grp.homs.homomorphism
+  citation: '[[grp.products.direct-sum]], [[grp.permutations.generators-of-sn]], [[grp.homs.homomorphism]].'
+- atom: grp.permutations.generators-of-sn
+  citation: '[[grp.products.direct-sum]], [[grp.permutations.generators-of-sn]], [[grp.homs.homomorphism]].'
+- atom: grp.products.direct-sum
+  citation: '[[grp.products.direct-sum]], [[grp.permutations.generators-of-sn]], [[grp.homs.homomorphism]].'
+legacy_target: grp.products.homs-from-sum-commuting-images
+references:
+- grp.homs.homomorphism
+- grp.permutations.generators-of-sn
+- grp.products.direct-sum
+annotations:
+  uses_note:
+  - '[[grp.products.direct-sum]], [[grp.permutations.generators-of-sn]], [[grp.homs.homomorphism]].'
+  packaging:
+  - Direct.

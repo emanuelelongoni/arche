@@ -1,0 +1,32 @@
+id: x.grp.zoo.klein-four-and-elementary-abelian.04.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) False. (d) True.
+
+  (a) By [[grp.zoo.v4-characterisation]] a group of order $4$ is isomorphic to $C_4$, which is cyclic and so abelian, or to $V_4$, which is abelian.
+
+  (b) Every element of $C_2^3$ satisfies $x + x = 0$, so no element has order $4$, and a subgroup isomorphic to $C_4$ would contain one.
+
+  (c) In $C_2 \times C_4$, written additively, the element $(0, 1)$ has order $4$, not $2$.
+
+  (d) By [[grp.zoo.v4-subgroup-lattice]] the quotients are by $\lbrace e \rbrace$ (giving $V_4$), by a subgroup of order $2$ (giving $C_2$) and by $V_4$ (giving the trivial group); each is abelian with every non-identity element of order $2$. More generally a quotient $E/N$ of an elementary abelian $p$-group is abelian and $p(x + N) = px + N = N$.
+source:
+  path: lessons/groups/zoo/02-klein-four-and-elementary-abelian.md
+  first: 570
+  last: 596
+solves: x.grp.zoo.klein-four-and-elementary-abelian.04
+techniques: []
+references:
+- grp.pgroups.burnside-basis
+- grp.solvable.minimal-normal-elementary-abelian
+- grp.zoo.v4-characterisation
+- grp.zoo.v4-subgroup-lattice
+annotations:
+  technique_note:
+  - None from the registry. Each part is settled from the classification of groups of order $4$ or by
+    reading off element orders.
+  related_uses:
+  - That quotients and subgroups of elementary abelian groups are elementary abelian is used in [[grp.pgroups.burnside-basis]]
+    and [[grp.solvable.minimal-normal-elementary-abelian]].

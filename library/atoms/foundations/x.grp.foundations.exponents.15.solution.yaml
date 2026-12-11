@@ -1,0 +1,28 @@
+id: x.grp.foundations.exponents.15.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answer.** $a = (1\,2\,3\,4)$ and $b = (1\,2\,4\,3)$.
+
+  The square of a $4$-cycle moves each point two places round its cycle, so it is a product of two transpositions: $a^2 = (1\,3)(2\,4)$ and $b^2 = (1\,4)(2\,3)$. Neither is $e$. The three products of two disjoint transpositions in $S_4$, together with $e$, are four elements that commute with one another (a copy of [[grp.zoo.v4]]); here both products $a^2 b^2$ and $b^2 a^2$ are $(1\,2)(3\,4)$. But following points through $b$ and then $a$ gives $ab = (1\,3\,2)$, and through $a$ and then $b$ gives $ba = (1\,4\,2)$. So $ab \ne ba$.
+
+  The search was short because the squares of all six $4$-cycles of $S_4$ lie in that commuting set of four elements; so any two $4$-cycles that do not commute are an answer.
+source:
+  path: lessons/groups/foundations/05-exponents.md
+  first: 837
+  last: 854
+solves: x.grp.foundations.exponents.15
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]].'
+references:
+- grp.foundations.false-commuting-powers-give-commuting
+- grp.foundations.false-order-divisible-by-four-gives-order-four
+- grp.zoo.v4
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]].'
+  related_uses:
+  - '[[grp.foundations.false-commuting-powers-give-commuting]]; [[grp.foundations.false-order-divisible-by-four-gives-order-four]].'

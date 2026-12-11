@@ -1,0 +1,14 @@
+id: grp.homs.false-hom-extends-from-subgroup.witness
+kind: witness
+cluster: homomorphisms
+status: draft
+body: |-
+  $G = \mathbb{Z}$, the subgroup $L = 2\mathbb{Z}$, and $\theta \colon 2\mathbb{Z} \to \mathbb{Z}$, $\theta(2k) = k$. Here $K = \mathbb{Z}$. It is a homomorphism, since $\theta(2k + 2l) = k + l$. If $F \colon \mathbb{Z} \to \mathbb{Z}$ were a homomorphism extending $\theta$, then $1 = \theta(2) = F(2) = F(1 + 1) = 2F(1)$, and no integer $F(1)$ satisfies $2F(1) = 1$.
+
+  *Where the argument fails.* The generator $2$ of the subgroup is not free to go anywhere: it is $1 + 1$, a multiple of the generator of $G$, and a homomorphism sends multiples to multiples. So the image of $2$ must be divisible by $2$ in the target, and $1$ is not. The target must stay fixed: $\theta$ is the restriction of the homomorphism $\mathbb{Z} \to \mathbb{Q}$, $n \mapsto n/2$, so enlarging $K$ to a group in which $1$ is a double removes the obstruction. Exercise 7(a) asks for a witness with a finite target, and Exercise 7(b) for one in which all three groups are finite.
+source:
+  path: lessons/groups/homomorphisms/03-maps-from-cyclic.md
+  first: 332
+  last: 340
+refutes: grp.homs.false-hom-extends-from-subgroup
+references: []

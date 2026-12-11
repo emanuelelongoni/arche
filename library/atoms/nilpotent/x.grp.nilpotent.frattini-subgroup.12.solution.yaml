@@ -1,0 +1,43 @@
+id: x.grp.nilpotent.frattini-subgroup.12.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  A remark used twice. *If $B$ is a subgroup of $A$ that is normalised by a subgroup $L$ with $AL = G$, then $B$ is normal in $G$.* Indeed $A$ normalises $B$, because $A$ is abelian and $B \le A$; so the normaliser of $B$ in $G$ is a subgroup containing $A$ and $L$, hence containing $AL = G$.
+
+  (a) *Not both.* Suppose $A \le \Phi(G)$ and $H$ is a complement. Then $G = AH$, so $H = G$ by part 2 of [[grp.nilpotent.frattini-supplement]], and $A = A \cap H = \lbrace e \rbrace$, which contradicts $A \ne \lbrace e \rbrace$.
+
+  *At least one.* Suppose $A \not\le \Phi(G)$. Then some maximal subgroup $M$ does not contain $A$, and $AM = G$ because $A$ is normal. Put $B = A \cap M$. For $m \in M$ we have $m B m^{-1} = m A m^{-1} \cap m M m^{-1} = A \cap M = B$, so $M$ normalises $B$. By the remark, $B$ is normal in $G$. As $A$ is minimal normal, $B = \lbrace e \rbrace$ or $B = A$; and $B = A$ would mean $A \le M$. So $A \cap M = \lbrace e \rbrace$, and $M$ is a complement of $A$.
+
+  (b) Let $H$ be a complement of $A$. It is not $G$, since $A \cap H = \lbrace e \rbrace \ne A$. Let $L$ be a subgroup with $H \le L \le G$. By Dedekind's law ([[grp.cosets.dedekind-law]]), since $H \le L$,
+
+  $$L = L \cap HA = H(L \cap A) .$$
+
+  Put $B = L \cap A$. For $l \in L$, $l B l^{-1} = L \cap l A l^{-1} = L \cap A = B$, so $L$ normalises $B$; and $AL \supseteq AH = G$. By the remark, $B$ is normal in $G$, so $B = \lbrace e \rbrace$ or $B = A$. In the first case $L = H$. In the second $A \le L$, so $L \supseteq AH = G$. Hence no subgroup lies strictly between $H$ and $G$. $\blacksquare$
+source:
+  path: lessons/groups/nilpotent/09-frattini-subgroup.md
+  first: 773
+  last: 799
+solves: x.grp.nilpotent.frattini-subgroup.12
+techniques:
+- atom: tech.apply-dedekind-modular-law
+  citation: '[[tech.supplement-a-maximal-subgroup]], [[tech.apply-dedekind-modular-law]].'
+- atom: tech.supplement-a-maximal-subgroup
+  citation: '[[tech.supplement-a-maximal-subgroup]], [[tech.apply-dedekind-modular-law]].'
+references:
+- grp.cosets.dedekind-law
+- grp.nilpotent.abelian-normal-complemented
+- grp.nilpotent.frattini-supplement
+- grp.solvable.maximal-subgroup-complements-minimal-normal
+- tech.apply-dedekind-modular-law
+- tech.supplement-a-maximal-subgroup
+annotations:
+  technique_note:
+  - '[[tech.supplement-a-maximal-subgroup]], [[tech.apply-dedekind-modular-law]].'
+  related_uses:
+  - The first half of (a), that a maximal subgroup not containing an abelian minimal normal subgroup is
+    a complement of it, is [[grp.solvable.maximal-subgroup-complements-minimal-normal]], which needs no
+    finiteness; in a finite solvable group every minimal normal subgroup is abelian, so it applies to
+    all of them. The version for any abelian normal subgroup with $A \cap \Phi(G)$ trivial is [[grp.nilpotent.abelian-normal-complemented]].
+    In $S_4$ the subgroup $V_4$ is abelian and minimal normal, $\Phi(S_4)$ is trivial, and the complements
+    of $V_4$ are the four point stabilisers, which are maximal.

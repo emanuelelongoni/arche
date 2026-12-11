@@ -1,0 +1,34 @@
+id: x.grp.permutations.alternating-group.03.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answer.** (a) False. (b) True. (c) False. (d) True. (e) True. (f) False.
+
+  (a) The identity is even, so it is not an odd permutation, and a subgroup must contain it. (This is [[grp.permutations.false-odd-permutations-form-a-subgroup]].)
+
+  (b) $\operatorname{sgn}(\sigma\tau) = (-1)(-1) = 1$, since $\operatorname{sgn}$ is a homomorphism.
+
+  (c) $(1\,2)$ and $(2\,3)$ are odd but their product $(1\,2)(2\,3) = (1\,2\,3)$ is even and not the identity, so the set is not closed.
+
+  (d) $S_2 = \lbrace e, (1\,2) \rbrace$, and the set in question is all of $S_2$, which is a group.
+
+  (e) $\operatorname{sgn}(\tau\sigma) = -\operatorname{sgn}(\sigma)$, so the map sends even permutations to odd ones; the map $\rho \mapsto \tau^{-1}\rho$ sends odd ones to even ones (as $\tau^{-1}$ is odd), and the two maps are inverse to each other.
+
+  (f) Each $3$-cycle is even, so the product of three of them has sign $1$.
+source:
+  path: lessons/groups/permutations/06-alternating-group.md
+  first: 554
+  last: 586
+solves: x.grp.permutations.alternating-group.03
+techniques: []
+references:
+- grp.permutations.alternating-group.proof-multiply-by-a-transposition
+- grp.permutations.false-odd-permutations-form-a-subgroup
+annotations:
+  technique_note:
+  - None from the registry. Each part applies the multiplicativity of the sign, or exhibits a product.
+  related_uses:
+  - Part (e) is the bijection of [[grp.permutations.alternating-group.proof-multiply-by-a-transposition]]
+    with any odd permutation in place of $(1\,2)$. Parts (c) and (d) show a statement that depends on
+    $n$; Exercise 10 is another.

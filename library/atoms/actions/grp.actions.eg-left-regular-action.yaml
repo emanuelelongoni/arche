@@ -1,0 +1,20 @@
+id: grp.actions.eg-left-regular-action
+kind: example
+cluster: actions
+status: draft
+body: |-
+  **Example (a group acting on itself is regular).** Let $G$ act on the set $G$ by left multiplication, $g \cdot x = gx$. It is an action, since $ex = x$ and $(gh)x = g(hx)$. It is transitive: $y x^{-1}$ carries $x$ to $y$. It is free: $gx = x$ gives $g = e$ on multiplying by $x^{-1}$ on the right. So it is regular, and the orbit map at $e$ is the identity map of $G$. By Proof B of [[grp.actions.regular-criteria]], every regular action is this one in disguise. Its permutation representation sends $g$ to the permutation $x \mapsto gx$ of $G$; it is injective because the action is free, and that is Cayley's theorem ([[grp.permutations.cayley]]). For $S_3$ acting on its own six elements, each of the five elements other than $e$ acts as a permutation of the six-element set $S_3$ with no fixed point.
+
+  Other regular actions: the $n$ rotations of a regular $n$-gon on its vertices, the two groups of the opening pair, and the translations of $\mathbb{R}^n$ on $\mathbb{R}^n$, where exactly one translation, by $y - x$, carries $x$ to $y$.
+source:
+  path: lessons/groups/actions/03-transitive-and-regular.md
+  first: 350
+  last: 354
+references:
+- grp.actions.regular-criteria
+- grp.permutations.cayley
+relations:
+- relation: illuminates
+  target: grp.permutations.cayley
+  reason: Cayley's embedding of G in the symmetric group on G is the permutation representation of the
+    action of G on itself by left multiplication, and it is injective because that action is free.

@@ -1,0 +1,29 @@
+id: grp.linear.sl-two-transitive-on-points.proof-a-point-stabiliser-moves-the-other-points.comparison
+kind: comparison
+cluster: linear
+status: draft
+body: '**Comparing the two proofs.** Proof A chooses bases and never looks at a matrix entry; Proof B
+  writes the group element as a product of named matrices and never chooses a basis. They are less far
+  apart than they look: clearing a column by elementary transvections is a way of producing the matrix
+  that Proof A obtains from the regular action on bases, so the two share the idea "move the configuration
+  to a standard one by a matrix of determinant $1$", and differ in how the matrix is found. What Proof
+  A shows that Proof B hides is the reason the determinant is no obstacle: a point does not notice a rescaling
+  of its spanning vector. What Proof B shows that Proof A hides is which elements do the work: transvections
+  alone move any point to any other, and inside the stabiliser of $\langle e_1 \rangle$ the subgroup $Q$
+  of [[grp.linear.point-stabiliser-structure]] slides a point along the line joining it to $\langle e_1
+  \rangle$. Proof A generalises to triples and to frames ([[grp.linear.collinear-triples]], [[grp.linear.projective-frames]]).
+  Proof B is the pattern "transitive, with a transitive point stabiliser" used for affine groups ([[grp.linear.affine-two-transitive]]),
+  and its Step 2 is what Iwasawa''s criterion looks at ([[grp.linear.iwasawa]]).'
+source:
+  path: lessons/groups/linear/07-projective-space.md
+  first: 247
+  last: 262
+source_proof_group:
+- grp.linear.sl-two-transitive-on-points.proof-extend-to-a-basis-and-fix-the-determinant
+- grp.linear.sl-two-transitive-on-points.proof-a-point-stabiliser-moves-the-other-points
+references:
+- grp.linear.affine-two-transitive
+- grp.linear.collinear-triples
+- grp.linear.iwasawa
+- grp.linear.point-stabiliser-structure
+- grp.linear.projective-frames

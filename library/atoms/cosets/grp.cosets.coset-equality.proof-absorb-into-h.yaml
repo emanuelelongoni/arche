@@ -1,0 +1,36 @@
+id: grp.cosets.coset-equality.proof-absorb-into-h
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof of the criterion for equal cosets.**
+
+  *Idea.* If $a^{-1} b = h$ lies in $H$, then $b = ah$, and $h$ disappears into $H$: $bH = a(hH) = aH$.
+
+  *(ii) implies (i).* Put $h = a^{-1} b \in H$. Then $b = ah$, so $bH = (ah)H = a(hH) = aH$, by rules 1 and 5 of [[grp.cosets.set-product-laws]].
+
+  *(i) implies (iii).* $b = be \in bH = aH$.
+
+  *(iii) implies (ii).* If $b = ah$ with $h \in H$, then $a^{-1} b = h \in H$.
+
+  *(ii) is equivalent to (iv).* $a^{-1} b \in H$ holds exactly when its inverse $b^{-1} a$ lies in $H$, because $H$ contains the inverse of each of its elements. By the equivalence of (ii) and (iii) with $a$ and $b$ exchanged, $b^{-1} a \in H$ holds exactly when $a \in bH$.
+
+  *Right cosets.* If $k = a b^{-1} \in H$ then $a = kb$, so $Ha = H(kb) = (Hk)b = Hb$. If $Ha = Hb$ then $b = eb \in Hb = Ha$. If $b = ha$ with $h \in H$ then $a b^{-1} = a a^{-1} h^{-1} = h^{-1} \in H$. Finally $a \in Hb$ means $a = kb$ for some $k \in H$, that is, $a b^{-1} \in H$. $\blacksquare$
+source:
+  path: lessons/groups/cosets/01-cosets.md
+  first: 247
+  last: 264
+cited_uses:
+- atom: grp.cosets.set-product-laws
+  citation: '[[grp.cosets.set-product-laws]], [[grp.foundations.subgroup]].'
+- atom: grp.foundations.subgroup
+  citation: '[[grp.cosets.set-product-laws]], [[grp.foundations.subgroup]].'
+legacy_target: grp.cosets.coset-equality
+references:
+- grp.cosets.set-product-laws
+- grp.foundations.subgroup
+annotations:
+  uses_note:
+  - '[[grp.cosets.set-product-laws]], [[grp.foundations.subgroup]].'
+  packaging:
+  - Direct; a cycle of implications.

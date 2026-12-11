@@ -1,0 +1,45 @@
+id: x.grp.foundations.binary-operations.03.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answer.**
+
+  | Table | associative | commutative | left neutral | right neutral |
+  |---|---|---|---|---|
+  | $T_1$ | yes | yes | $r$ | $r$ |
+  | $T_2$ | yes | yes | $q$ | $q$ |
+  | $T_3$ | no | no | $p$ | $p$ |
+  | $T_4$ | yes | no | none | $p, q, r$ |
+
+  *Neutral elements and commutativity* are read off the tables. An element is left neutral when its row repeats the column labels in order, and right neutral when its column repeats the row labels; a table is commutative when it is symmetric about its diagonal.
+
+  *$T_1$.* Order the elements $p < q < r$. Every entry is the smaller of its two labels, so $x \ast y = \min(x, y)$. Both $(x \ast y) \ast z$ and $x \ast (y \ast z)$ are the least of $x, y, z$, so $T_1$ is associative.
+
+  *$T_2$.* Rename $q, r, p$ as $0, 1, 2$. Each entry of $T_2$ is then the sum of its two labels modulo $3$: for instance $r \ast r = p$ reads $1 + 1 = 2$, and $p \ast p = r$ reads $2 + 2 \equiv 1$. Addition modulo $3$ is associative, and the renaming is a bijection that carries $\ast$ to it, so every instance of the associative law for $T_2$ is, after renaming, an instance for addition modulo $3$. So $T_2$ is associative, without checking its $27$ triples one by one.
+
+  *$T_3$.* $(q \ast q) \ast r = r \ast r = q$, while $q \ast (q \ast r) = q \ast q = r$. Not commutative: $q \ast r = q$ and $r \ast q = r$. So $T_3$ has a neutral element and is not associative.
+
+  *$T_4$.* $x \ast y = x$. Both $(x \ast y) \ast z$ and $x \ast (y \ast z)$ equal $x$. $p \ast q = p \ne q = q \ast p$.
+source:
+  path: lessons/groups/foundations/01-binary-operations.md
+  first: 534
+  last: 588
+solves: x.grp.foundations.binary-operations.03
+techniques:
+- atom: tech.transport-structure-along-an-isomorphism
+  citation: '[[tech.transport-structure-along-an-isomorphism]] for $T_2$. The other tables are settled
+    by recognising the rule behind them or by a witness.'
+references:
+- grp.classification.order-up-to-7
+- grp.foundations.eg-subsets-of-a-monoid
+- grp.zoo.cn
+- tech.transport-structure-along-an-isomorphism
+annotations:
+  technique_note:
+  - '[[tech.transport-structure-along-an-isomorphism]] for $T_2$. The other tables are settled by recognising
+    the rule behind them or by a witness.'
+  related_uses:
+  - $T_2$ is a group, a copy of [[grp.zoo.cn]] for $n = 3$; recognising a table as a known group after
+    renaming is how small groups are classified ([[grp.classification.order-up-to-7]]). $T_1$ is a monoid
+    with an absorbing element, like the subsets of a monoid under the product of sets ([[grp.foundations.eg-subsets-of-a-monoid]]).

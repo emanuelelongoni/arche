@@ -1,0 +1,31 @@
+id: x.grp.homs.maps-from-cyclic.01.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** Two each way.
+
+  *From $C_6$ to $C_4$.* The image $h$ of $a$ must satisfy $h^6 = e$. In $C_4$, $(c^t)^6 = c^{6t} = e$ exactly when $4 \mid 6t$, that is when $t$ is even; so $h = e$ or $h = c^2$. Both work, by [[grp.homs.homs-from-cyclic]]. The first is trivial (image $\lbrace e \rbrace$, kernel $C_6$). The second sends $a^k \mapsto c^{2k}$; its image is $\lbrace e, c^2 \rbrace$ and its kernel is the set of $a^k$ with $c^{2k} = e$, that is with $k$ even: $\lbrace e, a^2, a^4 \rbrace$.
+
+  *From $C_4$ to $C_6$.* The image $h$ of $c$ must satisfy $h^4 = e$. In $C_6$, $(a^t)^4 = e$ exactly when $6 \mid 4t$, that is when $3 \mid t$; so $h = e$ or $h = a^3$. The second sends $c^k \mapsto a^{3k}$, with image $\lbrace e, a^3 \rbrace$ and kernel $\lbrace e, c^2 \rbrace$.
+
+  Both counts are $\gcd(6, 4) = 2$.
+source:
+  path: lessons/groups/homomorphisms/03-maps-from-cyclic.md
+  first: 361
+  last: 380
+solves: x.grp.homs.maps-from-cyclic.01
+techniques:
+- atom: tech.pin-down-a-map-by-generator-images
+  citation: '[[tech.pin-down-a-map-by-generator-images]].'
+references:
+- grp.homs.aut-of-cyclic
+- grp.homs.eg-endomorphisms-of-c6
+- grp.homs.homs-from-cyclic
+- tech.pin-down-a-map-by-generator-images
+annotations:
+  technique_note:
+  - '[[tech.pin-down-a-map-by-generator-images]].'
+  related_uses:
+  - '[[grp.homs.eg-endomorphisms-of-c6]]; [[grp.homs.aut-of-cyclic]], where the listing of the endomorphisms
+    of $C_n$ is restricted to bijections.'

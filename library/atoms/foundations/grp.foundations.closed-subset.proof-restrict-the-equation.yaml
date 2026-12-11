@@ -1,0 +1,31 @@
+id: grp.foundations.closed-subset.proof-restrict-the-equation
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof that a closed subset inherits the laws that are equations.**
+
+  *Idea.* An equation that holds for all elements of $A$ holds in particular for elements of $B$, and on elements of $B$ the operations of $B$ give the same values as those of $A$.
+
+  Let a law of $A$ say that two expressions $s$ and $t$, built from variables and the operations, have the same value for every choice of elements of $A$ for the variables. Choose elements of $B$ for the variables. Evaluate $s$ in $B$, one operation at a time from the innermost outwards: each value is the value of an operation of $A$ at elements of $B$, so it is the value the same step has in $A$, and it lies in $B$ by closedness, so the next step is again an operation applied to elements of $B$. So the value of $s$ in $B$ is its value in $A$, and likewise for $t$. The two values in $A$ are equal by the law. So the law holds in $B$.
+
+  For the two particular cases: associativity is an equation for all elements, so a closed subset of a semigroup is a semigroup. If $B$ is a closed subset of a monoid and $e \in B$, then $e \ast b = b = b \ast e$ for every $b \in B$ because it holds for every element of $M$; so $B$ is a monoid with neutral element $e$. $\blacksquare$
+source:
+  path: lessons/groups/foundations/01-binary-operations.md
+  first: 299
+  last: 310
+cited_uses:
+- atom: grp.foundations.algebraic-structure
+  citation: '[[grp.foundations.operation]], [[grp.foundations.algebraic-structure]].'
+- atom: grp.foundations.operation
+  citation: '[[grp.foundations.operation]], [[grp.foundations.algebraic-structure]].'
+references:
+- grp.foundations.algebraic-structure
+- grp.foundations.operation
+annotations:
+  uses_note:
+  - '[[grp.foundations.operation]], [[grp.foundations.algebraic-structure]].'
+  packaging:
+  - Direct; strictly, an induction on how the expressions are built, which the proof carries out step
+    by step.
+proves: grp.foundations.closed-subset-inherits-equations

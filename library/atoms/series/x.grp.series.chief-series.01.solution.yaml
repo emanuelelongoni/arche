@@ -1,0 +1,34 @@
+id: x.grp.series.chief-series.01.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  (a) Not a chief series: it is not a normal series, since $r s r^{-1} = r^2 s \notin \langle s \rangle$.
+
+  (b) A chief series: the normal subgroups of $S_4$ are $1$, $V_4$, $A_4$, $S_4$ ([[grp.zoo.s4-normal-series]]), all four are terms, so there is nothing to insert.
+
+  (c) A normal series without repeated terms, but not a chief series: the normal subgroup $A_4$ lies strictly between $V_4$ and $S_4$, so $S_4 > A_4 > V_4 > 1$ is a proper refinement that is a normal series.
+
+  (d) Not a chief series: the subgroup of order $2$ is normal (the group is abelian) and lies strictly between $1$ and $C_4$.
+
+  (e) A chief series. The terms are normal: they are subgroups of the rotation subgroup ([[grp.zoo.dn-normal-subgroups]]). The indices are $2$, $3$, $2$, all prime, so by Lagrange's theorem no subgroup at all lies strictly between consecutive terms.
+
+  (f) Not a chief series: the term $\langle i \rangle$ is repeated. With the repetition deleted it is one, $Q_8 > \langle i \rangle > \lbrace \pm 1 \rbrace > 1$.
+source:
+  path: lessons/groups/series/09-chief-series.md
+  first: 542
+  last: 567
+solves: x.grp.series.chief-series.01
+techniques: []
+references:
+- grp.series.composition-iff-unrefinable
+- grp.series.eg-chief-series-of-standard-groups
+- grp.series.false-every-composition-series-is-a-chief-series
+- grp.zoo.dn-normal-subgroups
+- grp.zoo.s4-normal-series
+annotations:
+  technique_note:
+  - None from the registry. Each part reads the definition against a known list of normal subgroups.
+  related_uses:
+  - '[[grp.series.eg-chief-series-of-standard-groups]]; [[grp.series.false-every-composition-series-is-a-chief-series]]
+    for (a); the same test for composition series is in [[grp.series.composition-iff-unrefinable]].'

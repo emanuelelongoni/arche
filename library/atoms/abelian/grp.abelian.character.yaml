@@ -1,0 +1,17 @@
+id: grp.abelian.character
+kind: definition
+cluster: abelian
+status: draft
+body: |-
+  **Definition and proposition (character, dual group).** Let $G$ be a group. A *character* of $G$ is a homomorphism $\chi : G \to \mathbb{C}^\times$. The *trivial character* $1$ sends every element to $1$. The set of characters of $G$ is written $\widehat{G}$ and called the *dual group* (or character group) of $G$; two characters are multiplied value by value, $(\chi \psi)(g) = \chi(g) \psi(g)$.
+
+  1. $\widehat{G}$ is an abelian group under this product, with identity the trivial character and $\chi^{-1}(g) = \chi(g)^{-1}$. This holds for every group $G$.
+  2. If $g \in G$ has finite order $n$, then $\chi(g)^n = 1$, so $\chi(g) \in \mu_n$; moreover $|\chi(g)| = 1$ and $\overline{\chi(g)} = \chi(g)^{-1} = \chi(g^{-1})$. If $G$ is finite, every value of every character is a $|G|$-th root of unity.
+  3. For a positive integer $n$, $\chi^n$ is the trivial character exactly when $\chi(g^n) = 1$ for every $g \in G$, that is, when $\chi$ is trivial on $G^n$ (for $G$ abelian).
+
+  For a subgroup $H$ of an abelian group $G$, the *annihilator* of $H$ is $H^\perp = \lbrace \chi \in \widehat{G} : \chi(h) = 1 \text{ for all } h \in H \rbrace$, and for a subgroup $X$ of $\widehat{G}$ it is $X_\perp = \lbrace g \in G : \chi(g) = 1 \text{ for all } \chi \in X \rbrace$. In this notation part 3 reads $\widehat{G}[n] = (G^n)^\perp$.
+source:
+  path: lessons/groups/abelian/08-characters.md
+  first: 192
+  last: 200
+references: []

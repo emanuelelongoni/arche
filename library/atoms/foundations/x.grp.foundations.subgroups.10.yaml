@@ -1,0 +1,26 @@
+id: x.grp.foundations.subgroups.10
+kind: problem
+cluster: foundations
+status: draft
+body: |-
+  Supply the missing step marked (2).
+
+  *Claim.* Let $G$ be a finite group and $H \le G$ with $|H| > |G|/2$. Then $H = G$.
+
+  *Proof.* Let $g \in G$, and let $gH^{-1} = \lbrace g h^{-1} : h \in H \rbrace$.
+  1. $gH^{-1}$ is a subset of $G$.
+  2. ...
+  3. So $|gH^{-1}| = |H| > |G|/2$.
+  4. $H$ and $gH^{-1}$ are two subsets of $G$, each with more than $|G|/2$ elements, so they have an element in common: $h_1 = g h_2^{-1}$ with $h_1, h_2 \in H$.
+  5. Then $g = h_1 h_2 \in H$.
+
+  As $g$ was arbitrary, $H = G$. $\blacksquare$
+source:
+  path: lessons/groups/foundations/07-subgroups.md
+  first: 806
+  last: 834
+task:
+  level: 2
+  marking: rule
+  form: fill-step
+references: []

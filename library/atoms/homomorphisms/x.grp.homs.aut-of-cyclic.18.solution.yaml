@@ -1,0 +1,35 @@
+id: x.grp.homs.aut-of-cyclic.18.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  (a) $s(n) = 1$ for $n = 1, 2$; $s(n) = 2$ for $n = 3, 4, 5, 6, 7, 9, 10, 11, 13, 14, 17, 18, 19, 22, 23$; $s(n) = 4$ for $n = 8, 12, 15, 16, 20, 21$; and $s(24) = 8$.
+
+  (b) The table suggests: each odd prime dividing $n$ doubles the count, and the power of $2$ contributes a factor $1$, $2$ or $4$. Conjecture: if $n = 2^a m$ with $m$ odd having $r$ distinct prime divisors, then $s(n) = 2^r t$ with $t = 1$ for $a \le 1$, $t = 2$ for $a = 2$, $t = 4$ for $a \ge 3$. Check: $24 = 8 \cdot 3$ gives $2 \cdot 4 = 8$; $21 = 3 \cdot 7$ gives $4$; $20 = 4 \cdot 5$ gives $2 \cdot 2 = 4$.
+
+  (c) A solution of $x^2 \equiv 1 \pmod n$ is a unit, since $x \cdot x \equiv 1$. Let $n = q_1 \cdots q_k$ be the factorisation into prime powers. By [[grp.homs.units-mod-n-decomposition]], $x \mapsto (x \bmod q_i)_i$ is an isomorphism onto the product of the $(\mathbb{Z}/q_i)^\times$, and $x^2 = 1$ exactly when every coordinate squares to $1$. So $s(n) = s(q_1) \cdots s(q_k)$. For an odd prime power $s(p^b) = 2$ (Exercise 4: the solutions are $\pm 1$, which differ as $p^b \ge 3$). For powers of $2$: $s(2) = 1$, $s(4) = 2$ ($1$ and $3$), and $s(2^a) = 4$ for $a \ge 3$ by part 3 of [[grp.homs.units-mod-power-of-two]]. Multiplying gives the formula.
+
+  (d) $s(n) \le 2$ exactly when $r + \log_2 t \le 1$: either $r = 0$ and $a \le 2$ ($n = 1, 2, 4$), or $r = 1$ and $a \le 1$ ($n = p^e, 2p^e$). This is exactly the list of [[grp.homs.cyclic-unit-groups]]. So for unit groups, "at most two square roots of $1$" is equivalent to "cyclic": another form of the criterion, close to Proof A. For finite abelian groups in general it is not: $C_3 \times C_3$ has no element of order $2$ at all, so $1$ is the only element whose square is the identity, and it is not cyclic. Unit groups pass the test because every factor $(\mathbb{Z}/q)^\times$ with $q \ge 3$ has even order, so every failure of cyclicity shows up at the prime $2$.
+
+  A reader might also find: the solutions other than $\pm 1$ give factorisations, since $x^2 \equiv 1$ with $x \not\equiv \pm 1$ means $n$ divides $(x - 1)(x + 1)$ but neither factor, so $\gcd(x - 1, n)$ is a proper divisor of $n$; and the formula $s(n) = $ product over prime powers holds for $x^k \equiv 1$ with any $k$.
+source:
+  path: lessons/groups/homomorphisms/10-aut-of-cyclic.md
+  first: 847
+  last: 873
+solves: x.grp.homs.aut-of-cyclic.18
+techniques:
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.tabulate-and-guess]].'
+references:
+- grp.foundations.cyclic-by-counting
+- grp.foundations.totient-multiplicative
+- grp.homs.cyclic-unit-groups
+- grp.homs.units-mod-n-decomposition
+- grp.homs.units-mod-power-of-two
+- tech.tabulate-and-guess
+annotations:
+  technique_note:
+  - '[[tech.tabulate-and-guess]].'
+  related_uses:
+  - Counting solutions of $x^d = e$ is the test for cyclicity in [[grp.foundations.cyclic-by-counting]];
+    the multiplicativity of $s$ is the same move as the multiplicativity of $\varphi$ ([[grp.foundations.totient-multiplicative]]).

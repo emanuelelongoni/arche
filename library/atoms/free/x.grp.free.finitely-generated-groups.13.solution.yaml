@@ -1,0 +1,37 @@
+id: x.grp.free.finitely-generated-groups.13.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  Let $S = \lbrace s_1, \dots, s_n \rbrace$ generate $G$. Form the coset graph of [[grp.free.schreier-lemma.proof-cycles-in-the-coset-graph]]: the $k$ right cosets of $H$ are the vertices, and for each vertex $v$ and each $s \in S$ there is an edge labelled $s$ from $v$ to $vs$, so there are $kn$ edges. A walk from $H$ reading a word $w$ ends at $Hw$, and every element of $G$ is the value of a word in $S$, so every vertex $Hg$ is joined to $H$; the graph is connected.
+
+  Choose a spanning tree $Y$. For each vertex $v$, read the labels along the path in $Y$ from $H$ to $v$, a letter $s$ for an edge traversed forwards and $s^{-1}$ for one traversed backwards, and let $t_v$ be the value of the word. The path ends at $H t_v$, so $t_v \in v$; and $t_H = e$, the path from $H$ to itself having no edges. So $T = \lbrace t_v \rbrace$ is a right transversal containing $e$, and $\overline{t_v s} = t_{vs}$ because $t_v s \in vs$.
+
+  Let the edge labelled $s$ from $v$ to $vs$ lie in $Y$, with $v \ne vs$ (a tree contains no edge from a vertex to itself). Let $P_v$ and $P_{vs}$ be the tree paths from $H$ to $v$ and to $vs$. If $vs$ is not on $P_v$, then $P_v$ followed by this edge is a path from $H$ to $vs$ in $Y$, so it is $P_{vs}$, and $t_{vs} = t_v s$. If $vs$ is on $P_v$, then the part of $P_v$ from $vs$ to $v$ and this single edge are two paths in $Y$ from $vs$ to $v$, so they are the same, and $P_v$ is $P_{vs}$ followed by this edge traversed backwards; then $t_v = t_{vs} s^{-1}$. In both cases
+
+  $$t_v\, s\, \overline{t_v s}^{\,-1} = t_v\, s\, t_{vs}^{-1} = e .$$
+
+  Each edge corresponds to exactly one pair $(t, s)$ with $t \in T$ and $s \in S$, namely $t = t_v$ for the edge labelled $s$ out of $v$. So at least $k - 1$ of the $kn$ elements $\gamma(t, s)$ of Schreier's lemma are $e$, and the others, at most $kn - (k - 1) = k(n-1) + 1$ of them, generate $H$ by [[grp.free.schreier-lemma]]. $\blacksquare$
+source:
+  path: lessons/groups/free/02-finitely-generated-groups.md
+  first: 802
+  last: 825
+solves: x.grp.free.finitely-generated-groups.13
+techniques:
+- atom: tech.rewrite-along-a-transversal
+  citation: '[[tech.rewrite-along-a-transversal]].'
+references:
+- grp.free.eg-schreier-generators
+- grp.free.schreier-basis
+- grp.free.schreier-index-formula
+- grp.free.schreier-lemma
+- grp.free.schreier-lemma.proof-cycles-in-the-coset-graph
+- tech.rewrite-along-a-transversal
+annotations:
+  technique_note:
+  - '[[tech.rewrite-along-a-transversal]].'
+  related_uses:
+  - 'For a free group of rank $n$ the bound is attained: a subgroup of index $k$ is free of rank exactly
+    $k(n-1) + 1$ ([[grp.free.schreier-index-formula]]), and the remaining elements form a free basis ([[grp.free.schreier-basis]]).
+    In [[grp.free.eg-schreier-generators]] the transversal $\lbrace e, s \rbrace$ of the translations
+    comes from the tree consisting of one edge labelled $s$, which is why $\gamma(e, s) = e$.'

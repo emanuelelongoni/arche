@@ -1,0 +1,34 @@
+id: x.grp.order.order-isomorphism.05.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** Step (3).
+
+  An injective map from a set to itself is surjective when the set is finite ([[grp.order.finite-injective-iff-surjective]]), and not in general: $n \mapsto n + 1$ on $\mathbb{N}$ is injective and misses $0$ ([[grp.order.false-injective-self-map-is-onto]]). The conclusion is false for infinite posets: in the poset of [[grp.order.false-monotone-self-bijection-infinite]], with $f(n) = n + 1$, the pair $(0, 1)$ lies in $R$ and is not $F$ of any pair in $R$. Every other step is valid for any poset, and with $P$ finite the argument is Proof B of [[grp.order.finite-monotone-bijection]].
+source:
+  path: lessons/groups/order/05-order-isomorphism.md
+  first: 604
+  last: 627
+solves: x.grp.order.order-isomorphism.05
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: None from the registry. The solution tests each step's warrant. The faulty step is the move
+    [[tech.compare-sizes-to-force-equality]] made without its hypothesis that the sets are finite; the
+    solution finds that misuse and does not itself make the move.
+references:
+- grp.homs.false-injective-endo-onto
+- grp.order.false-injective-self-map-is-onto
+- grp.order.false-monotone-self-bijection-infinite
+- grp.order.finite-injective-iff-surjective
+- grp.order.finite-monotone-bijection
+- tech.compare-sizes-to-force-equality
+annotations:
+  technique_note:
+  - None from the registry. The solution tests each step's warrant. The faulty step is the move [[tech.compare-sizes-to-force-equality]]
+    made without its hypothesis that the sets are finite; the solution finds that misuse and does not
+    itself make the move.
+  related_uses:
+  - The same unwarranted step, "injective from a set to itself, so onto", is the flaw in the natural proof
+    that an injective endomorphism of a group is an automorphism; $n \mapsto 2n$ on $\mathbb{Z}$ is the
+    witness ([[grp.homs.false-injective-endo-onto]]).

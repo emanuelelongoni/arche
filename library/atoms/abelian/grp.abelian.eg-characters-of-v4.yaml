@@ -1,0 +1,21 @@
+id: grp.abelian.eg-characters-of-v4
+kind: example
+cluster: abelian
+status: draft
+body: |-
+  **Example (the characters of $V_4$, orthogonality, and how $\sigma$ depends on a choice).** Take $V_4 = \lbrace e, a, b, c \rbrace$ and the characters $\psi_0, \dots, \psi_3$ of Case 2. Rows: the product of rows $\psi_1$ and $\psi_2$, entry by entry, is $1, -1, -1, 1$, which sums to $0$; every pair of distinct rows behaves the same way, because the product of two distinct rows is a third, non-trivial row. Columns: the column of $b$ is $1, -1, 1, -1$ and the column of $c$ is $1, -1, -1, 1$; their product, entry by entry, is $1, 1, -1, -1$, summing to $0$. That is [[grp.abelian.orthogonality-relations]], with all values real, so complex conjugation does nothing.
+
+  *Annihilators.* $\psi_1$ is trivial on $a$, $\psi_2$ on $b$ and $\psi_3$ on $c$, so
+
+  $$\langle a \rangle^\perp = \lbrace \psi_0, \psi_1 \rbrace, \qquad \langle b \rangle^\perp = \lbrace \psi_0, \psi_2 \rbrace, \qquad \langle c \rangle^\perp = \lbrace \psi_0, \psi_3 \rbrace .$$
+
+  The three subgroups of order $2$ of $V_4$ go to the three subgroups of order $2$ (index $2$) of $\widehat{V_4}$.
+
+  *$\sigma$ depends on $\varphi$.* Let $\varphi(a^s b^t) = \psi_1^s \psi_2^t$; this is a homomorphism because $\psi_1^2 = \psi_2^2 = \psi_0$ and the dual is abelian, it sends $c = ab$ to $\psi_1\psi_2 = \psi_3$, and it is a bijection. Then $\sigma(\langle a \rangle) = \varphi^{-1}(\lbrace \psi_0, \psi_1 \rbrace) = \langle a \rangle$. Let instead $\varphi'(a^s b^t) = \psi_2^s \psi_1^t$, an isomorphism for the same reasons, with $\varphi'(c) = \psi_3$. Then $\sigma'(\langle a \rangle) = \varphi'^{-1}(\lbrace \psi_0, \psi_1 \rbrace) = \langle b \rangle$. Both are subgroups isomorphic to $V_4 / \langle a \rangle$, as [[grp.abelian.subgroups-and-quotients-match]] promises, but which one is $\sigma(\langle a \rangle)$ depends on the choice.
+source:
+  path: lessons/groups/abelian/08-characters.md
+  first: 553
+  last: 563
+references:
+- grp.abelian.orthogonality-relations
+- grp.abelian.subgroups-and-quotients-match

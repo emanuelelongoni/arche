@@ -1,0 +1,36 @@
+id: x.grp.linear.iwasawa.19.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  (a) A finite group of prime-power order is solvable ([[grp.solvable.p-groups-solvable]]); this includes the trivial group. So $G_x$ is solvable, and statement 3 of [[grp.linear.iwasawa-with-solvable-subgroup]] says that $G/K$ is simple. The action is faithful, so $K = \lbrace e \rbrace$ and $G$ is simple.
+
+  (b) A group whose order is a product of two primes, equal or different, is solvable ([[grp.solvable.orders-pq-p2q-pqr-solvable]] for different primes; for equal primes it is a $p$-group). Conclude as in (a).
+
+  (c) $S_3$ on three points: faithful, primitive, with point stabilisers of order $2$, and not simple. It is not perfect, since $S_3' = A_3$.
+
+  Primitivity and solvability of the stabiliser give simplicity of the faithful quotient $G/K$. Faithfulness identifies this quotient with $G$. In both parts the solvable stabiliser itself serves as $A$. For instance, $A_5$ on five points has the stabiliser $A_4$, of order $12$, which is solvable; that proves $A_5$ simple without locating $V_4$ and without checking hypothesis (iii).
+source:
+  path: lessons/groups/linear/09-iwasawa.md
+  first: 1044
+  last: 1068
+solves: x.grp.linear.iwasawa.19
+techniques:
+- atom: tech.iwasawa-criterion
+  citation: '[[tech.iwasawa-criterion]], in its form for solvable stabilisers.'
+references:
+- grp.linear.false-perfect-two-transitive-is-simple
+- grp.linear.iwasawa-with-solvable-subgroup
+- grp.linear.psl-simple
+- grp.linear.triangular-group-solvable
+- grp.solvable.orders-pq-p2q-pqr-solvable
+- grp.solvable.p-groups-solvable
+- tech.iwasawa-criterion
+annotations:
+  technique_note:
+  - '[[tech.iwasawa-criterion]], in its form for solvable stabilisers.'
+  related_uses:
+  - The stabiliser of a point of the projective line in $SL_2(F)$ is the group of upper triangular matrices,
+    which is solvable ([[grp.linear.triangular-group-solvable]]); with statement 3 this gives a short
+    route to [[grp.linear.psl-simple]] for $n = 2$ over a field with more than three elements. The witnesses
+    of [[grp.linear.false-perfect-two-transitive-is-simple]] have stabilisers that are not solvable.

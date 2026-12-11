@@ -1,0 +1,50 @@
+id: grp.zoo.s3-automorphisms.proof-act-on-the-three-involutions
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof A of the automorphism theorem: automorphisms permute the three transpositions.**
+
+  *Idea.* An automorphism keeps orders, so it permutes the three elements of order $2$. Those three elements generate $S_3$, so the permutation determines the automorphism, and conjugations already give every permutation.
+
+  Let $T = \lbrace t_1, t_2, t_3 \rbrace$ be the set of transpositions, the elements of order $2$. An automorphism $\alpha$ keeps the order of each element, so it maps $T$ to itself, bijectively since $\alpha$ is injective. Restricting gives a map $\Phi : \mathrm{Aut}(S_3) \to \mathrm{Sym}(T)$ with $\Phi(\alpha\beta) = \Phi(\alpha)\Phi(\beta)$, a homomorphism.
+
+  *$\Phi$ is injective.* If $\Phi(\alpha)$ is the identity, $\alpha$ fixes $t_1, t_2, t_3$. These generate $S_3$ (Proof B of [[grp.zoo.s3-subgroup-lattice]]: two of them already do). The set of elements fixed by $\alpha$ is a subgroup, because $\alpha$ is a homomorphism; it contains the generators, so it is $S_3$ and $\alpha$ is the identity.
+
+  *$\Phi$ is surjective, already on inner automorphisms.* Let $c_g$ be conjugation by $g$. By the relabelling rule, $c_g(t_k) = g t_k g^{-1}$ is the transposition swapping $g(i)$ and $g(j)$, where $i, j$ are the points that $t_k$ swaps; so it is the transposition fixing $g(k)$, that is, $t_{g(k)}$. So $\Phi(c_g)$ moves the transpositions exactly as $g$ moves their indices, and as $g$ runs over $S_3$ every permutation of $T$ occurs.
+
+  So $\Phi$ is an isomorphism, $|\mathrm{Aut}(S_3)| = 6$, and since already the inner automorphisms map onto $\mathrm{Sym}(T)$, every automorphism is inner. The map $g \mapsto c_g$ is a homomorphism from $S_3$ onto $\mathrm{Inn}(S_3)$ with kernel $Z(S_3) = 1$ ([[grp.homs.inner-automorphisms]], [[grp.zoo.s3-classes-and-centre]]), so it is an isomorphism $S_3 \to \mathrm{Aut}(S_3)$. $\blacksquare$
+source:
+  path: lessons/groups/zoo/03-symmetric-group-s3.md
+  first: 327
+  last: 342
+cited_uses:
+- atom: grp.homs.inner-automorphisms
+  citation: '[[grp.zoo.s3-subgroup-lattice]] (generation by transpositions), [[grp.zoo.s3-classes-and-centre]]
+    (trivial centre), [[grp.homs.inner-automorphisms]], [[grp.permutations.conjugacy-is-cycle-type]] (the
+    relabelling rule).'
+- atom: grp.permutations.conjugacy-is-cycle-type
+  citation: '[[grp.zoo.s3-subgroup-lattice]] (generation by transpositions), [[grp.zoo.s3-classes-and-centre]]
+    (trivial centre), [[grp.homs.inner-automorphisms]], [[grp.permutations.conjugacy-is-cycle-type]] (the
+    relabelling rule).'
+- atom: grp.zoo.s3-classes-and-centre
+  citation: '[[grp.zoo.s3-subgroup-lattice]] (generation by transpositions), [[grp.zoo.s3-classes-and-centre]]
+    (trivial centre), [[grp.homs.inner-automorphisms]], [[grp.permutations.conjugacy-is-cycle-type]] (the
+    relabelling rule).'
+- atom: grp.zoo.s3-subgroup-lattice
+  citation: '[[grp.zoo.s3-subgroup-lattice]] (generation by transpositions), [[grp.zoo.s3-classes-and-centre]]
+    (trivial centre), [[grp.homs.inner-automorphisms]], [[grp.permutations.conjugacy-is-cycle-type]] (the
+    relabelling rule).'
+legacy_target: grp.zoo.s3-automorphisms
+references:
+- grp.homs.inner-automorphisms
+- grp.permutations.conjugacy-is-cycle-type
+- grp.zoo.s3-classes-and-centre
+- grp.zoo.s3-subgroup-lattice
+annotations:
+  uses_note:
+  - '[[grp.zoo.s3-subgroup-lattice]] (generation by transpositions), [[grp.zoo.s3-classes-and-centre]]
+    (trivial centre), [[grp.homs.inner-automorphisms]], [[grp.permutations.conjugacy-is-cycle-type]] (the
+    relabelling rule).'
+  packaging:
+  - 'Direct: an injective homomorphism shown surjective on a subgroup.'

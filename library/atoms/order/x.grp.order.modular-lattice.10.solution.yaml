@@ -1,0 +1,38 @@
+id: x.grp.order.modular-lattice.10.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** (a) One chain, of length $3$. (b) Twelve chains, all of length $4$. (c) Three chains, all of length $3$. (d) Lengths $2$ and $3$. Only (d) is shown non-modular.
+
+  (a) The normal subgroups of $S_4$ are $\lbrace e \rbrace < V < A_4 < S_4$ ([[grp.permutations.normal-subgroups-of-s4]]), a chain, so the only maximal chain is this one, of length $3$.
+
+  (b) $\operatorname{Sub}(C_{60}) \cong D(60)$ ([[grp.order.subgroups-of-cyclic-as-divisors]]). In $D(n)$, $d$ covers $d'$ exactly when $d/d'$ is prime: if $d/d' = mk$ with $m, k > 1$ then $d'm$ lies strictly between, and if $d/d'$ is prime nothing does. So a maximal chain from $1$ to $60 = 2^2 \cdot 3 \cdot 5$ multiplies in one prime factor at a time, has $\Omega(60) = 4$ steps, and is determined by the order in which the four factors $2, 2, 3, 5$ are taken: $4!/2! = 12$ orders.
+
+  (c) $Q_8$ has one subgroup of order $2$, $\langle -1 \rangle$, and three of order $4$, each containing $\langle -1 \rangle$. So the maximal chains are $\lbrace 1 \rbrace < \langle -1 \rangle < X < Q_8$ with $X \in \lbrace \langle i \rangle, \langle j \rangle, \langle k \rangle \rbrace$.
+
+  (d) [[grp.order.eg-chains-in-a4]]: lengths $3$ and $2$.
+
+  Lattices (a), (b), (c) are modular anyway: (a) and (c) by statement 3 of [[grp.order.modular-lattice]], (b) as a distributive lattice. The theorem [[grp.order.modular-chain-lengths]] says that a modular lattice has maximal chains of one length only, so (d) is not modular; equal lengths in (a) to (c) would not on their own show modularity ([[grp.order.false-equal-chain-lengths-imply-modular]]).
+source:
+  path: lessons/groups/order/12-modular-lattice.md
+  first: 1004
+  last: 1027
+solves: x.grp.order.modular-lattice.10
+techniques: []
+references:
+- grp.order.chain-length-bound
+- grp.order.eg-chains-in-a4
+- grp.order.false-equal-chain-lengths-imply-modular
+- grp.order.height-and-levels
+- grp.order.modular-chain-lengths
+- grp.order.modular-lattice
+- grp.order.subgroups-of-cyclic-as-divisors
+- grp.permutations.normal-subgroups-of-s4
+- grp.series.jordan-holder
+annotations:
+  technique_note:
+  - None from the registry. Each part lists covers from the known subgroups, and (b) counts orderings.
+  related_uses:
+  - '[[grp.order.chain-length-bound]], whose bound $\Omega(n)$ is reached in (b) and (c); [[grp.order.height-and-levels]];
+    the composition series of $C_{60}$ in [[grp.series.jordan-holder]] are the twelve chains of (b).'

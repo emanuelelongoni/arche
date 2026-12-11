@@ -1,0 +1,38 @@
+id: grp.actions.small-primes-missing-from-h.proof-orbits-of-h-on-its-cosets-again
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof that a subgroup with no small primes in its order is normal: orbits on the cosets.**
+
+  *Idea.* Proof B of [[grp.actions.smallest-prime-index]] again, with $n$ in place of $p$: the orbits of $H$ on the cosets other than $H$ are too small to have a size other than $1$.
+
+  Let $H$ act on the $n$ left cosets of $H$ by left multiplication, the action of [[grp.actions.coset-action]] with only elements of $H$ acting. The coset $H$ is fixed, so every other orbit $O$ lies among the remaining $n - 1$ cosets and $|O| \le n - 1$. By [[grp.actions.orbit-stabiliser-finite-count]] for the finite group $H$, $|O|$ divides $|H|$. If $|O| > 1$, a prime factor $q$ of $|O|$ satisfies $q \le n - 1 < n$ and divides $|H|$, against the hypothesis. So every orbit has one element: $haH = aH$, that is $a^{-1}ha \in H$, for all $h \in H$ and $a \in G$. As $a$ runs over $G$ so does $a^{-1}$, so $gHg^{-1} \subseteq H$ for every $g \in G$, and $H$ is normal ([[grp.cosets.normal-subgroup]]). $\blacksquare$
+source:
+  path: lessons/groups/actions/05-n-factorial.md
+  first: 274
+  last: 283
+cited_uses:
+- atom: grp.actions.coset-action
+  citation: '[[grp.actions.coset-action]], [[grp.actions.orbit]], [[grp.actions.orbit-stabiliser]], [[grp.cosets.normal-subgroup]].'
+- atom: grp.actions.orbit
+  citation: '[[grp.actions.coset-action]], [[grp.actions.orbit]], [[grp.actions.orbit-stabiliser]], [[grp.cosets.normal-subgroup]].'
+- atom: grp.actions.orbit-stabiliser-finite-count
+  citation: '[[grp.actions.coset-action]], [[grp.actions.orbit]], [[grp.actions.orbit-stabiliser-finite-count]],
+    [[grp.cosets.normal-subgroup]].'
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.actions.coset-action]], [[grp.actions.orbit]], [[grp.actions.orbit-stabiliser]], [[grp.cosets.normal-subgroup]].'
+legacy_target: grp.actions.small-primes-missing-from-h
+references:
+- grp.actions.coset-action
+- grp.actions.orbit
+- grp.actions.orbit-stabiliser-finite-count
+- grp.actions.smallest-prime-index
+- grp.cosets.normal-subgroup
+- tech.restrict-the-action-to-a-subgroup
+annotations:
+  uses_note:
+  - '[[grp.actions.coset-action]], [[grp.actions.orbit]], [[grp.actions.orbit-stabiliser-finite-count]],
+    [[grp.cosets.normal-subgroup]].'
+  packaging:
+  - Direct, with a contradiction inside. The technique is [[tech.restrict-the-action-to-a-subgroup]].

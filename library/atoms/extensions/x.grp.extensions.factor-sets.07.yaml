@@ -1,0 +1,20 @@
+id: x.grp.extensions.factor-sets.07
+kind: problem
+cluster: extensions
+status: draft
+body: |-
+  The following computation proves that changing a normalised section $s$ to $s'(x) = \iota(c(x))\, s(x)$ adds $dc$ to the factor set. One step is missing. Supply it, with its reason.
+
+  > (1) $s'(x)\, s'(y)\, s'(xy)^{-1} = \iota(c(x))\, s(x)\, \iota(c(y))\, s(y)\, s(xy)^{-1}\, \iota(c(xy))^{-1}$.
+  > (2) $\quad\cdots$
+  > (3) $\quad = \iota(c(x))\, \iota(x \cdot c(y))\, \iota(f_s(x, y))\, \iota(-c(xy))$, by the definition of $f_s$, and since $\iota(c(xy))^{-1} = \iota(-c(xy))$ because $\iota$ is a homomorphism.
+  > (4) $\quad = \iota\big(c(x) + x \cdot c(y) + f_s(x, y) - c(xy)\big)$, since $\iota$ is a homomorphism.
+source:
+  path: lessons/groups/extensions/03-factor-sets.md
+  first: 559
+  last: 579
+task:
+  level: 1
+  marking: rule
+  form: fill-step
+references: []

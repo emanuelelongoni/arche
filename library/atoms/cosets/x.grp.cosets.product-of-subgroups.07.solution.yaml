@@ -1,0 +1,36 @@
+id: x.grp.cosets.product-of-subgroups.07.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False.
+
+  (a) This is [[grp.cosets.factorisation-criterion]]: $KH = (HK)^{-1} = G^{-1} = G = HK$.
+
+  (b) In $S_3$ let $H = \lbrace e, (1\,2) \rbrace$, $K = \lbrace e, (1\,3) \rbrace$ and $L = \lbrace e, (2\,3) \rbrace$. The eight products $hkl$ are
+
+  $$e,\ (2\,3),\ (1\,3),\ (1\,3)(2\,3) = (1\,3\,2),\ (1\,2),\ (1\,2)(2\,3) = (1\,2\,3),\ (1\,2)(1\,3) = (1\,3\,2),\ (1\,2)(1\,3)(2\,3) = (1\,3),$$
+
+  which between them give all six elements of $S_3$. So $S_3 = HKL$. But no two of $H$, $K$, $L$ permute: they are distinct subgroups of order $2$, and by [[grp.cosets.eg-products-in-s3]] the product of two of them has $4$ elements and is not a subgroup. A more degenerate witness: $L = G$ and $H$, $K$ any two subgroups that do not permute. $S_3$ is the smallest group with a witness: in an abelian group any two subgroups permute, and every group of order at most $5$ is abelian ([[grp.classification.order-up-to-7]]).
+
+  So the argument of (a) does not extend. Inverting $G = HKL$ gives only $G = LKH$, which says nothing about a pair.
+source:
+  path: lessons/groups/cosets/04-product-of-subgroups.md
+  first: 537
+  last: 563
+solves: x.grp.cosets.product-of-subgroups.07
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]].'
+references:
+- grp.classification.order-up-to-7
+- grp.cosets.eg-products-in-s3
+- grp.cosets.factorisation-criterion
+- grp.cosets.join-of-permuting-family
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]].'
+  related_uses:
+  - 'Products of three or more subgroups behave well when the subgroups permute in pairs: [[grp.cosets.join-of-permuting-family]].
+    Exercise 19 asks whether $|HKL|$ has a formula.'

@@ -1,0 +1,49 @@
+id: grp.extensions.burnside-normal-complement.proof-transfer-is-a-power-map-on-p
+kind: proof
+cluster: extensions
+status: draft
+body: |-
+  **Proof A of Burnside's theorem: on $P$ the transfer is a power map.**
+
+  *Idea.* Compute $V(x)$ for $x \in P$ by the cycle formula. Each factor is an element of $P$ conjugate in $G$ to a power $x^{n_j}$; by the fusion lemma it is conjugate to $x^{n_j}$ by an element of the normaliser, and that element fixes $x^{n_j}$ because $P$ is central in the normaliser. So $V(x) = x^n$, a bijection of $P$ since $n$ is prime to $p$.
+
+  By the equivalence after the statement, $P$ is abelian, so $P' = \lbrace e \rbrace$ and the transfer is a homomorphism $V \colon G \to P$ ([[grp.extensions.transfer]]).
+
+  *$V(x) = x^n$ for $x \in P$.* By the cycle formula ([[grp.extensions.transfer-cycle-formula]]), $V(x) = y_1 \cdots y_r$ with $y_j = x_j^{-1} x^{n_j} x_j \in P$ and $n_1 + \dots + n_r = n$. The elements $x^{n_j}$ and $y_j$ both lie in $P$ and are conjugate in $G$, by $x_j^{-1}$. By the fusion lemma ([[grp.extensions.burnside-fusion]]), $y_j = u_j x^{n_j} u_j^{-1}$ for some $u_j \in N_G(P)$. Since $P \le Z(N_G(P))$, $u_j$ commutes with $x^{n_j}$, so $y_j = x^{n_j}$. Hence $V(x) = x^{n_1 + \dots + n_r} = x^n$.
+
+  *$V$ is onto $P$.* Since $\gcd(n, p^a) = 1$, there are integers $b, c$ with $bn + cp^a = 1$. For $x \in P$, $x^{p^a} = e$ by Lagrange's theorem, so $x = x^{bn + cp^a} = (x^b)^n = V(x^b)$. So every element of $P$ is a value of $V$.
+
+  *The kernel.* $K = \ker V$ is normal in $G$, and by the first isomorphism theorem ([[grp.homs.first-isomorphism]]) $|K| = |G|/|P| = n$, which is prime to $p$; and $G/K \cong P$ is a $p$-group. So $K$ is a normal $p$-complement. $\blacksquare$
+source:
+  path: lessons/groups/extensions/08-burnside-normal-complement.md
+  first: 269
+  last: 285
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.extensions.transfer]], [[grp.extensions.transfer-cycle-formula]], [[grp.extensions.burnside-fusion]],
+    [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
+- atom: grp.extensions.burnside-fusion
+  citation: '[[grp.extensions.transfer]], [[grp.extensions.transfer-cycle-formula]], [[grp.extensions.burnside-fusion]],
+    [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
+- atom: grp.extensions.transfer
+  citation: '[[grp.extensions.transfer]], [[grp.extensions.transfer-cycle-formula]], [[grp.extensions.burnside-fusion]],
+    [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
+- atom: grp.extensions.transfer-cycle-formula
+  citation: '[[grp.extensions.transfer]], [[grp.extensions.transfer-cycle-formula]], [[grp.extensions.burnside-fusion]],
+    [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.extensions.transfer]], [[grp.extensions.transfer-cycle-formula]], [[grp.extensions.burnside-fusion]],
+    [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
+legacy_target: grp.extensions.burnside-normal-complement
+references:
+- grp.cosets.lagrange
+- grp.extensions.burnside-fusion
+- grp.extensions.transfer
+- grp.extensions.transfer-cycle-formula
+- grp.homs.first-isomorphism
+annotations:
+  uses_note:
+  - '[[grp.extensions.transfer]], [[grp.extensions.transfer-cycle-formula]], [[grp.extensions.burnside-fusion]],
+    [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
+  packaging:
+  - Direct.

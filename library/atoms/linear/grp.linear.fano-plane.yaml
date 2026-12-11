@@ -1,0 +1,18 @@
+id: grp.linear.fano-plane
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  **Theorem (the collineations of the Fano plane).** The *Fano plane* is $P^2(\mathbb{F}_2)$. Its seven points are the non-zero vectors of $\mathbb{F}_2^3$, and its seven lines are the sets $\lbrace x, y, x + y \rbrace$ with $x \ne y$ non-zero. Each line has three points, each point lies on three lines, two distinct points lie on exactly one line, and two distinct lines meet in exactly one point. A *collineation* is a permutation $\sigma$ of the seven points such that $\sigma(\ell)$ is a line for every line $\ell$.
+
+  Every $g \in GL_3(\mathbb{F}_2)$ acts on the points as a collineation, different matrices give different collineations, and every collineation arises from a matrix. So the collineations form a group isomorphic to $GL_3(\mathbb{F}_2)$, of order $168$; and $GL_3(\mathbb{F}_2) = SL_3(\mathbb{F}_2) = PGL_3(\mathbb{F}_2) = PSL_3(\mathbb{F}_2)$, since $\mathbb{F}_2^\ast = \lbrace 1 \rbrace$.
+source:
+  path: lessons/groups/linear/07-projective-space.md
+  first: 210
+  last: 214
+references: []
+relations:
+- relation: illuminates
+  target: grp.linear.aut-of-elementary-abelian
+  reason: Proof A shows that a permutation of the non-zero vectors of F_2^3 preserving the triples {x,
+    y, x+y} is additive, so the collineations are the automorphisms of C_2^3.

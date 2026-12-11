@@ -1,0 +1,43 @@
+id: grp.solvable.power-of-product-with-central-commutator.proof-move-the-xs-to-the-front
+kind: proof
+cluster: solvable
+status: draft
+body: |-
+  **Proof of the rule for $(xy)^n$.**
+
+  *Idea.* In $(xy)(xy)\cdots(xy)$, move each $x$ leftwards past the $y$'s in front of it. Each time an $x$ passes $y^k$ it leaves behind $[y^k, x] = [y,x]^k$, which is central in $\langle x, y\rangle$; the exponents add up to $0 + 1 + \cdots + (n-1)$.
+
+  Let $d = [y,x] = [x,y]^{-1}$. It commutes with $x$ and $y$ because $[x,y]$ does, so, as in Proof B above, it commutes with every element of $\langle x, y \rangle$. The pair $(y, x)$ satisfies the hypothesis of [[grp.solvable.central-commutator-powers]], whose commutator is $d$, so $[y^k, x] = d^k$ for every integer $k$; by the exchange rule,
+  $$ y^k x = [y^k, x]\, x y^k = d^k x y^k . \qquad (\dagger)$$
+
+  *$n \ge 0$, by induction on $n$.* For $n = 0$ both sides are $e$. If $(xy)^n = x^n y^n d^{n(n-1)/2}$, then
+  $$ (xy)^{n+1} = x^n y^n d^{n(n-1)/2}\, x y = x^n\,(y^n x)\,y\, d^{n(n-1)/2} = x^n\, d^n x y^n\, y\, d^{n(n-1)/2} = x^{n+1} y^{n+1} d^{\,n + n(n-1)/2}, $$
+  moving powers of $d$ freely and using $(\dagger)$ with $k = n$. Since $n + n(n-1)/2 = (n+1)n/2$, this is the claim for $n + 1$.
+
+  *$n < 0$.* Write $n = -k$ with $k > 0$. Inverting the case $k$, and using that $d$ is central in $\langle x,y \rangle$,
+  $$ (xy)^{-k} = \left(x^k y^k d^{k(k-1)/2}\right)^{-1} = d^{-k(k-1)/2}\, y^{-k} x^{-k} . $$
+  By the exchange rule, $y^{-k} x^{-k} = [y^{-k}, x^{-k}]\, x^{-k} y^{-k}$, and by [[grp.solvable.central-commutator-powers]] for the pair $(y,x)$, $[y^{-k}, x^{-k}] = d^{k^2}$. So $(xy)^{-k} = x^{-k} y^{-k} d^{\,k^2 - k(k-1)/2} = x^{-k} y^{-k} d^{\,k(k+1)/2}$, and $k(k+1)/2 = n(n-1)/2$ when $n = -k$. $\blacksquare$
+source:
+  path: lessons/groups/solvable/01-commutators.md
+  first: 292
+  last: 310
+cited_uses:
+- atom: grp.cosets.centraliser
+  citation: '[[grp.solvable.central-commutator-powers]], [[grp.solvable.commutator-trivial-iff-commute]],
+    [[grp.cosets.centraliser]].'
+- atom: grp.solvable.central-commutator-powers
+  citation: '[[grp.solvable.central-commutator-powers]], [[grp.solvable.commutator-trivial-iff-commute]],
+    [[grp.cosets.centraliser]].'
+- atom: grp.solvable.commutator-trivial-iff-commute
+  citation: '[[grp.solvable.central-commutator-powers]], [[grp.solvable.commutator-trivial-iff-commute]],
+    [[grp.cosets.centraliser]].'
+legacy_target: grp.solvable.power-of-product-with-central-commutator
+references:
+- grp.cosets.centraliser
+- grp.solvable.central-commutator-powers
+- grp.solvable.commutator-trivial-iff-commute
+annotations:
+  uses_note:
+  - '[[grp.solvable.central-commutator-powers]], [[grp.solvable.commutator-trivial-iff-commute]], [[grp.cosets.centraliser]].'
+  packaging:
+  - Induction on $n$ for $n \ge 0$; inversion for $n < 0$.

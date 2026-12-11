@@ -1,0 +1,58 @@
+id: x.grp.free.schreier-index-formula.07.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  *The core.* The wedge has $7$ edges: $1 \xrightarrow{a} p_1 \xrightarrow{b} 1$; $1 \xrightarrow{b} p_2 \xrightarrow{a} 1$; $1 \xrightarrow{a} p_3 \xrightarrow{a} p_4 \xrightarrow{a} 1$. Two edges labelled $a$ start at $1$: fold, identifying $p_3$ with $p_1$. Two edges labelled $a$ end at $1$: fold, identifying $p_4$ with $p_2$. Write $2$ for $p_1$ and $3$ for $p_2$. The graph has $3$ vertices and the $5$ edges
+
+  $$1 \xrightarrow{a} 2, \quad 2 \xrightarrow{a} 3, \quad 3 \xrightarrow{a} 1, \qquad 2 \xrightarrow{b} 1, \quad 1 \xrightarrow{b} 3 .$$
+
+  It is folded: the three $a$-edges start at different vertices and end at different vertices, and so do the two $b$-edges. By [[grp.free.folding]] it is the core of $H$.
+
+  (a) The rank is $5 - 3 + 1 = 3$. With the spanning tree $1 \xrightarrow{a} 2$, $2 \xrightarrow{a} 3$ (tree labels $\epsilon, a, a^2$) the other edges give the free basis
+
+  $$a^2 \cdot a = a^3, \qquad a \cdot b = ab, \qquad b \cdot a^{-2} = ba^{-2}$$
+
+  ([[grp.free.basis-from-spanning-tree]]). The given elements are a free basis too. Indeed $ba = ba^{-2} \cdot a^3$. Let $x = a^3$, $y = ab$, $z = ba^{-2}$, a free basis of $H$. The homomorphism $H \to H$ with $x \mapsto x$, $y \mapsto y$, $z \mapsto zx$ and the one with $x \mapsto x$, $y \mapsto y$, $z \mapsto zx^{-1}$ are inverse to each other, since each composite fixes $x, y, z$. So the first is an automorphism of $H$, and it carries the free basis $x, y, z$ to $x, y, zx = ba$, which is therefore a free basis.
+
+  (b) No edge labelled $b$ starts at $3$. The core is not complete, so the index is infinite.
+
+  (c) $a^{-1}ba^{-1}$: from $1$ the letter $a^{-1}$ leads backwards along $3 \xrightarrow{a} 1$ to $3$, and no edge labelled $b$ starts at $3$. Not in $H$. $b\,a^2\,b$: the walk is $1, 3, 1, 2, 1$. In $H$; it is $ba \cdot ab$. $b^2$: $1, 3$, and then no $b$-edge. Not in $H$.
+
+  (d) No. $M$ has index $3$, and $H$ has infinite index. (Or: $M$ has rank $4$ and $H$ rank $3$. Or: $a^{-1}ba^{-1}$ has image $-1 + 2 - 1 = 0$, so it lies in $M$, and it is not in $H$.) Three elements of a subgroup of index $3$ in $F_2$ can never generate it, since it has rank $4$ ([[grp.free.free-group-needs-rank-generators]]).
+source:
+  path: lessons/groups/free/14-schreier-index-formula.md
+  first: 992
+  last: 1029
+solves: x.grp.free.schreier-index-formula.07
+techniques:
+- atom: tech.count-edges-and-vertices
+  citation: '[[tech.fold-a-labelled-graph]] (proposed with this lesson); [[tech.mutually-inverse-homs]]
+    (proposed in this cluster) for the change of basis; [[tech.count-edges-and-vertices]] (proposed with
+    this lesson).'
+- atom: tech.fold-a-labelled-graph
+  citation: '[[tech.fold-a-labelled-graph]] (proposed with this lesson); [[tech.mutually-inverse-homs]]
+    (proposed in this cluster) for the change of basis; [[tech.count-edges-and-vertices]] (proposed with
+    this lesson).'
+- atom: tech.mutually-inverse-homs
+  citation: '[[tech.fold-a-labelled-graph]] (proposed with this lesson); [[tech.mutually-inverse-homs]]
+    (proposed in this cluster) for the change of basis; [[tech.count-edges-and-vertices]] (proposed with
+    this lesson).'
+references:
+- grp.free.basis-from-spanning-tree
+- grp.free.eg-folding-two-loops
+- grp.free.eg-kernel-onto-c3
+- grp.free.eg-nielsen-moves-on-three-words
+- grp.free.folding
+- grp.free.free-group-needs-rank-generators
+- tech.count-edges-and-vertices
+- tech.fold-a-labelled-graph
+- tech.mutually-inverse-homs
+annotations:
+  technique_note:
+  - '[[tech.fold-a-labelled-graph]] (proposed with this lesson); [[tech.mutually-inverse-homs]] (proposed
+    in this cluster) for the change of basis; [[tech.count-edges-and-vertices]] (proposed with this lesson).'
+  related_uses:
+  - '[[grp.free.eg-folding-two-loops]]; [[grp.free.eg-kernel-onto-c3]], the kernels onto $C_3$ with their
+    four generators; [[grp.free.eg-nielsen-moves-on-three-words]], where bases are changed by the same
+    kind of move.'

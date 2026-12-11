@@ -1,0 +1,18 @@
+id: grp.free.eg-a4-on-the-cosets-of-b
+kind: example
+cluster: free
+status: draft
+body: |-
+  **Example (the coset count for $A_4$ gives back its action on four points).** In the proof of statement 2 of [[grp.free.polyhedral-presentations]] the four cosets of $H = \langle b \rangle$ in $P_3 = \langle a, b \mid a^2, b^3, (ab)^3 \rangle$ were $1 = H$, $2 = Ha$, $3 = Hab$, $4 = Haba$, and right multiplication was found to act on the numbers by
+
+  $$a \colon\ (1\,2)(3\,4), \qquad b \colon\ (2\,3\,4) .$$
+
+  These two permutations satisfy the relators themselves: their product, first $a$ then $b$ in the order of the walk, sends $1 \to 2 \to 3$, $3 \to 4 \to 2$, $2 \to 1 \to 1$ and $4 \to 3 \to 4$, a 3-cycle. They are a double transposition and a 3-cycle of $A_4$, so the count has produced, from the relators alone, a copy of the model that was brought in from outside to finish the proof. This is no accident. Once $P_3 \cong A_4$ is known, the subgroup $H$ has order $3$ and index $4$, and the four cosets are the four points of a transitive action of $A_4$ ([[grp.actions.coset-action]], stated there for left cosets; the passage from right to left cosets is $Hg \mapsto g^{-1}H$). The stabiliser of the coset $H$ is $H$ itself, which fixes one of the four points and cycles the other three, as $b$ does here. A coset count carried to the end always yields such a table, a transitive permutation action in which the relators hold; [[grp.free.coset-enumeration]] turns this into a procedure and proves that a closed table is exactly the action on the cosets.
+source:
+  path: lessons/groups/free/09-presentations-of-standard-groups.md
+  first: 689
+  last: 695
+references:
+- grp.actions.coset-action
+- grp.free.coset-enumeration
+- grp.free.polyhedral-presentations

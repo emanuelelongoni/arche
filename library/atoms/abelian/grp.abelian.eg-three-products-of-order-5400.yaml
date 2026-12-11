@@ -1,0 +1,25 @@
+id: grp.abelian.eg-three-products-of-order-5400
+kind: example
+cluster: abelian
+status: draft
+body: |-
+  **Example (deciding isomorphism by splitting into prime powers).** Let
+
+  $$G_1 = C_6 \times C_{20} \times C_{45}, \qquad G_2 = C_{10} \times C_{60} \times C_9, \qquad G_3 = C_{15} \times C_{30} \times C_{12} .$$
+
+  Each has order $6 \cdot 20 \cdot 45 = 10 \cdot 60 \cdot 9 = 15 \cdot 30 \cdot 12 = 5400$. Split each cyclic factor into factors of prime power order by [[grp.products.crt]], which gives $C_{mn} \cong C_m \times C_n$ when $m$ and $n$ are coprime:
+
+  - $G_1$: $C_6 \cong C_2 \times C_3$, $C_{20} \cong C_4 \times C_5$, $C_{45} \cong C_9 \times C_5$. Elementary divisors $2, 4$; $3, 9$; $5, 5$.
+  - $G_2$: $C_{10} \cong C_2 \times C_5$, $C_{60} \cong C_4 \times C_3 \times C_5$, $C_9$. Elementary divisors $2, 4$; $3, 9$; $5, 5$.
+  - $G_3$: $C_{15} \cong C_3 \times C_5$, $C_{30} \cong C_2 \times C_3 \times C_5$, $C_{12} \cong C_4 \times C_3$. Elementary divisors $2, 4$; $3, 3, 3$; $5, 5$.
+
+  By [[grp.abelian.isomorphism-criterion]], $G_1 \cong G_2$ and $G_3$ is isomorphic to neither. A count shows the difference at once: by [[grp.abelian.size-of-killed-subgroup]], $|G_1[3]| = \gcd(3, 6) \gcd(3, 20) \gcd(3, 45) = 3 \cdot 1 \cdot 3 = 9$, while $|G_3[3]| = 3 \cdot 3 \cdot 3 = 27$. Collecting the largest elementary divisor for each prime, then the next largest, gives $G_1 \cong C_{180} \times C_{30}$, the form studied in [[grp.abelian.invariant-factors]].
+source:
+  path: lessons/groups/abelian/06-finite-structure.md
+  first: 340
+  last: 352
+references:
+- grp.abelian.invariant-factors
+- grp.abelian.isomorphism-criterion
+- grp.abelian.size-of-killed-subgroup
+- grp.products.crt

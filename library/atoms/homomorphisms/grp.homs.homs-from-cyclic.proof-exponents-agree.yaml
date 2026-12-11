@@ -1,0 +1,65 @@
+id: grp.homs.homs-from-cyclic.proof-exponents-agree
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof A of the theorem on cyclic groups: exponents that name one element give one value.**
+
+  *Idea.* The only candidate is $a^k \mapsto h^k$. It is a map exactly when two exponents of the same element give the same power of $h$, and that is what $h^n = e$ guarantees. The product rule then comes free from the laws of exponents.
+
+  *Uniqueness, necessity and part 3.* Let $\varphi \colon A \to H$ be a homomorphism with $\varphi(a) = h$. A homomorphism sends $k$-th powers to $k$-th powers, so $\varphi(a^k) = h^k$ for every integer $k$. Every element of $A$ is a power of $a$ ([[grp.foundations.cyclic-group]]), so $\varphi$ is determined by $h$; this is also the case $S = \lbrace a \rbrace$ of [[grp.homs.determined-on-generators]]. This proves uniqueness in parts 1 and 2, and part 3, since a homomorphism $\varphi$ is the one attached to $h = \varphi(a)$ and to no other $h$ (another $h$ would give another value at $a$). If $a$ has finite order $n$ then $a^n = e$, so $h^n = \varphi(a^n) = \varphi(e) = e$. By [[grp.foundations.order-of-element]], $h^n = e$ holds exactly when the order of $h$ divides $n$.
+
+  *Existence.* Assume that $a$ has infinite order, or that $a$ has order $n$ and $h^n = e$. We want to define $\varphi(a^k) = h^k$. Let $k, l$ be integers with $a^k = a^l$. Multiplying by $a^{-l}$ and using the laws of exponents ([[grp.foundations.laws-of-exponents]]) gives $a^{k - l} = e$. If $a$ has infinite order, its powers are distinct ([[grp.foundations.distinct-powers]]), so $k = l$ and $h^k = h^l$. If $a$ has order $n$, then $n$ divides $k - l$ ([[grp.foundations.order-of-element]]); write $k - l = qn$, so that $h^{k - l} = (h^n)^q = e^q = e$ and $h^k = h^{k-l} h^l = h^l$. In both cases equal elements $a^k = a^l$ receive equal values $h^k = h^l$, so the rule $a^k \mapsto h^k$ defines a map $\varphi \colon A \to H$ ([[grp.order.well-defined-map]]); it is defined on all of $A$ because every element of $A$ is a power of $a$. For any two elements $a^k, a^l$ of $A$,
+
+  $$\varphi(a^k a^l) = \varphi(a^{k+l}) = h^{k+l} = h^k h^l = \varphi(a^k)\, \varphi(a^l),$$
+
+  by the laws of exponents in $A$ and in $H$. So $\varphi$ is a homomorphism, and $\varphi(a) = h$. $\blacksquare$
+source:
+  path: lessons/groups/homomorphisms/03-maps-from-cyclic.md
+  first: 181
+  last: 196
+cited_uses:
+- atom: grp.foundations.cyclic-group
+  citation: '[[grp.homs.homomorphism]], [[grp.homs.determined-on-generators]], [[grp.foundations.cyclic-group]],
+    [[grp.foundations.laws-of-exponents]], [[grp.foundations.distinct-powers]], [[grp.foundations.order-of-element]],
+    [[grp.order.well-defined-map]].'
+- atom: grp.foundations.distinct-powers
+  citation: '[[grp.homs.homomorphism]], [[grp.homs.determined-on-generators]], [[grp.foundations.cyclic-group]],
+    [[grp.foundations.laws-of-exponents]], [[grp.foundations.distinct-powers]], [[grp.foundations.order-of-element]],
+    [[grp.order.well-defined-map]].'
+- atom: grp.foundations.laws-of-exponents
+  citation: '[[grp.homs.homomorphism]], [[grp.homs.determined-on-generators]], [[grp.foundations.cyclic-group]],
+    [[grp.foundations.laws-of-exponents]], [[grp.foundations.distinct-powers]], [[grp.foundations.order-of-element]],
+    [[grp.order.well-defined-map]].'
+- atom: grp.foundations.order-of-element
+  citation: '[[grp.homs.homomorphism]], [[grp.homs.determined-on-generators]], [[grp.foundations.cyclic-group]],
+    [[grp.foundations.laws-of-exponents]], [[grp.foundations.distinct-powers]], [[grp.foundations.order-of-element]],
+    [[grp.order.well-defined-map]].'
+- atom: grp.homs.determined-on-generators
+  citation: '[[grp.homs.homomorphism]], [[grp.homs.determined-on-generators]], [[grp.foundations.cyclic-group]],
+    [[grp.foundations.laws-of-exponents]], [[grp.foundations.distinct-powers]], [[grp.foundations.order-of-element]],
+    [[grp.order.well-defined-map]].'
+- atom: grp.homs.homomorphism
+  citation: '[[grp.homs.homomorphism]], [[grp.homs.determined-on-generators]], [[grp.foundations.cyclic-group]],
+    [[grp.foundations.laws-of-exponents]], [[grp.foundations.distinct-powers]], [[grp.foundations.order-of-element]],
+    [[grp.order.well-defined-map]].'
+- atom: grp.order.well-defined-map
+  citation: '[[grp.homs.homomorphism]], [[grp.homs.determined-on-generators]], [[grp.foundations.cyclic-group]],
+    [[grp.foundations.laws-of-exponents]], [[grp.foundations.distinct-powers]], [[grp.foundations.order-of-element]],
+    [[grp.order.well-defined-map]].'
+legacy_target: grp.homs.homs-from-cyclic
+references:
+- grp.foundations.cyclic-group
+- grp.foundations.distinct-powers
+- grp.foundations.laws-of-exponents
+- grp.foundations.order-of-element
+- grp.homs.determined-on-generators
+- grp.homs.homomorphism
+- grp.order.well-defined-map
+annotations:
+  uses_note:
+  - '[[grp.homs.homomorphism]], [[grp.homs.determined-on-generators]], [[grp.foundations.cyclic-group]],
+    [[grp.foundations.laws-of-exponents]], [[grp.foundations.distinct-powers]], [[grp.foundations.order-of-element]],
+    [[grp.order.well-defined-map]].'
+  packaging:
+  - Direct; existence by checking that a rule on representatives is consistent.

@@ -1,0 +1,28 @@
+id: grp.actions.unit-fraction-equation-finite.proof-pass-to-a-subsequence
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof B of the lemma: an infinite family of solutions would have a part that shrinks to nothing.**
+
+  *Idea.* From infinitely many solutions extract a sequence in which each entry is either constant or grows without bound. The growing entries contribute a sum that tends to $0$, but it always equals the same positive number.
+
+  Suppose, for a contradiction, that the equation has infinitely many solutions, and list distinct solutions $s^{(1)}, s^{(2)}, \dots$. Treat the positions $1, \dots, k$ in turn. At position $i$, look at the $i$-th entries of the solutions in the current sequence. If they take finitely many values, one value occurs infinitely often; keep only the solutions with that value there. Otherwise they take infinitely many positive integer values, so they are unbounded, and we can keep a subsequence along which they strictly increase. Either way an infinite sequence of distinct solutions remains, and what was arranged at earlier positions is kept. After position $k$, every position is *constant* (the same entry in every solution of the sequence) or *increasing* (strictly increasing along it).
+
+  Let $U$ be the set of increasing positions and $c = q - \sum_{i \notin U} 1/m_i$, which is the same for every solution of the sequence. The solutions are distinct, so not every position is constant, and $U$ is not empty. For the $j$-th solution of the sequence,
+
+  $$c = \sum_{i \in U} \frac{1}{m_i^{(j)}} .$$
+
+  The right side is positive, so $c > 0$. A strictly increasing sequence of positive integers has $j$-th term at least $j$, so the right side is at most $|U|/j$. Hence $0 < c \le |U|/j$ for every $j$, which is impossible. $\blacksquare$
+source:
+  path: lessons/groups/actions/11-classes-and-subgroups.md
+  first: 400
+  last: 417
+cited_uses: []
+legacy_target: grp.actions.unit-fraction-equation-finite
+references: []
+annotations:
+  uses_note:
+  - Nothing beyond arithmetic.
+  packaging:
+  - Contradiction, after extracting a subsequence position by position.

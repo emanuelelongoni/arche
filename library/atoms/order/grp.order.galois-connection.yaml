@@ -1,0 +1,29 @@
+id: grp.order.galois-connection
+kind: definition
+cluster: order
+status: draft
+body: |-
+  **Definition and proposition (Galois connections).** Let $P$ and $Q$ be posets. A *Galois connection* between $P$ and $Q$ is a pair of maps $f \colon P \to Q$ and $g \colon Q \to P$ such that for all $x \in P$ and $y \in Q$
+
+  $$y \le f(x) \iff x \le g(y) .$$
+
+  Both maps then reverse order ([[grp.order.galois-closure]], statement 1).
+
+  *From a relation.* Let $X$ and $Y$ be sets and $R \subseteq X \times Y$ a relation; write $x \mathrel{R} y$ for $(x, y) \in R$. For $A \subseteq X$ and $B \subseteq Y$ put
+
+  $$\rho(A) = \lbrace y \in Y : a \mathrel{R} y \text{ for every } a \in A \rbrace , \qquad \lambda(B) = \lbrace x \in X : x \mathrel{R} b \text{ for every } b \in B \rbrace .$$
+
+  Then $(\rho, \lambda)$ is a Galois connection between $\mathcal{P}(X)$ and $\mathcal{P}(Y)$: both $B \subseteq \rho(A)$ and $A \subseteq \lambda(B)$ say that $a \mathrel{R} b$ for every $a \in A$ and every $b \in B$. Note $\rho(\varnothing) = Y$ and $\lambda(\varnothing) = X$.
+
+  *The order-preserving form.* A pair of maps $f \colon P \to Q$ and $g \colon Q \to P$ with
+
+  $$f(x) \le y \iff x \le g(y) \qquad \text{for all } x \in P,\ y \in Q$$
+
+  is an *adjunction*, or an order-preserving Galois connection; $f$ is the *lower adjoint* and $g$ the *upper adjoint*. It is the same thing as a Galois connection between $P$ and the dual $Q^{\mathrm{op}}$, since $f(x) \le y$ in $Q$ says $y \le f(x)$ in $Q^{\mathrm{op}}$. For a homomorphism $f \colon G \to H$, statement 1 of [[grp.order.maps-induced-on-subgroups]] says that the image map $\operatorname{Sub}(G) \to \operatorname{Sub}(H)$ is lower adjoint to the preimage map.
+source:
+  path: lessons/groups/order/10-closure-operator.md
+  first: 233
+  last: 251
+references:
+- grp.order.galois-closure
+- grp.order.maps-induced-on-subgroups

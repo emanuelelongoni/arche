@@ -1,0 +1,25 @@
+id: x.grp.sylow.existence.02.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  **Answer.** Three orbits of size $3$, each with stabilisers of order $2$, and one orbit of size $6$, with trivial stabilisers. Three orbits have odd size.
+
+  By part 2 of [[grp.sylow.stabiliser-of-a-subset]] a stabiliser has order dividing $2$. By part 3 it has order $2$ exactly when the subset is a right coset of a subgroup of order $2$. The subgroups of order $2$ are $\langle (1\,2) \rangle$, $\langle (1\,3) \rangle$, $\langle (2\,3) \rangle$, each with three right cosets, and a subset cannot be a coset of two of them, since its stabiliser determines the subgroup. That gives $9$ subsets. By part 3, the orbit of such a subset is the set of the three left cosets of one subgroup of order $2$, and each subgroup of order $2$ arises; so these $9$ subsets form three orbits of size $3$. The other $15 - 9 = 6$ subsets have trivial stabiliser, so by [[grp.actions.orbit-stabiliser-finite-count]] they form one orbit of size $6$. Check: $3 \cdot 3 + 6 = 15$.
+source:
+  path: lessons/groups/sylow/02-existence.md
+  first: 461
+  last: 476
+solves: x.grp.sylow.existence.02
+techniques: []
+references:
+- grp.actions.orbit-stabiliser-finite-count
+- grp.sylow.false-one-orbit-of-size-prime-to-p
+- grp.sylow.stabiliser-of-a-subset
+annotations:
+  technique_note:
+  - None from the registry. The action is given in the statement; the lemma on stabilisers of subsets
+    and the orbit–stabiliser theorem are applied directly.
+  related_uses:
+  - This is the witness of [[grp.sylow.false-one-orbit-of-size-prime-to-p]]; Exercise 18 shows that the
+    number of such orbits is always the number of subgroups of order $p^n$.

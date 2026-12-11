@@ -1,0 +1,31 @@
+id: x.grp.zoo.dihedral-groups.07.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** (a) The Klein four-group, with $r$ and $s$ two different elements of order $2$. (b) None exists.
+
+  (a) In $V_4$ every element has square $e$, so $r^6 = (r^2)^3 = e$ and $s^2 = e$; the group is abelian, so $srs = r s^2 = r = r^{-1}$. Two different elements of order $2$ generate $V_4$, since the subgroup they generate has more than two elements and its order divides $4$ ([[grp.cosets.lagrange]]). (This group is the image of $D_6$ under the homomorphism $\varphi$ of [[grp.zoo.dn-presentation-rotation-reflection]], with kernel $\langle \rho^2 \rangle$.)
+
+  (b) Suppose $G$ has order $3$ and such generators. The order of $s$ divides $2$ and divides $|G| = 3$ ([[grp.cosets.lagrange]]), so $s = e$. Then $srs = r^{-1}$ reads $r = r^{-1}$, so $r^2 = e$; the order of $r$ divides $2$ and $3$, so $r = e$. Then $G = \langle r, s \rangle$ is trivial, not of order $3$.
+
+  Part 2 of the theorem gives only that $|G|$ divides $12$; (b) shows that not every divisor occurs.
+source:
+  path: lessons/groups/zoo/04-dihedral-groups.md
+  first: 661
+  last: 680
+solves: x.grp.zoo.dihedral-groups.07
+techniques: []
+references:
+- grp.cosets.lagrange
+- grp.foundations.commuting-coprime-orders
+- grp.solvable.derived-subgroup
+- grp.zoo.dn-presentation-rotation-reflection
+annotations:
+  technique_note:
+  - None from the registry. Part (a) checks the relations in a known group, and part (b) applies Lagrange's
+    theorem to the orders of the two generators.
+  related_uses:
+  - Listing the images of a group given by generators and relations is how the abelianisation is found
+    ([[grp.solvable.derived-subgroup]]); the argument of (b), an order dividing two coprime numbers, recurs
+    in [[grp.foundations.commuting-coprime-orders]].

@@ -1,0 +1,70 @@
+id: x.grp.linear.borel-and-bruhat.21.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **(a)** *Reduction to a permutation matrix.* By [[grp.linear.bruhat]], $g = b\,P_w\,b'$ with $b, b' \in B$. Since $b' \in B \le P_J$ and $b \in B \le P_K$,
+
+  $$P_wP_JP_w^{-1} = b^{-1}\,(gP_Jg^{-1})\,b = b^{-1}P_Kb = P_K.$$
+
+  *Claim.* If $w \in S_n$ and $P_wP_JP_w^{-1} = P_K$, then $w \in W_K$ and $J = K$.
+
+  The proof is by induction on $\ell(w)$. If $\ell(w) = 0$ then $w = e$ and $P_J = P_K$, so $J = K$ by statement 3 of [[grp.linear.parabolic-subgroups]], and $e \in W_K$. Let $\ell(w) > 0$. By statement 5 of [[grp.linear.permutation-matrices-and-inversions]] there is $i$ with $w^{-1}(i) > w^{-1}(i+1)$. Put $a = w^{-1}(i+1)$ and $c = w^{-1}(i)$, so $a < c$ and $E_{ac}(1) \in B \le P_J$. By statement 2 of the lemma,
+
+  $$P_w\,E_{ac}(1)\,P_w^{-1} = E_{w(a)\,w(c)}(1) = E_{i+1\,i}(1),$$
+
+  and this lies in $P_wP_JP_w^{-1} = P_K$. By Step 3 of the proof of [[grp.linear.bn-pair-of-gl]], $E_{i+1\,i}(1) = E_{i\,i+1}(1)\,P_{s_i}\,d_1 \in BP_{s_i}B$. Since $P_K$ contains $B$, it contains $P_{s_i} = E_{i\,i+1}(1)^{-1}\,E_{i+1\,i}(1)\,d_1^{-1}$. So $s_i \in W_K$. Now let $w' = s_iw$. Then
+
+  $$P_{w'}P_JP_{w'}^{-1} = P_{s_i}\,(P_wP_JP_w^{-1})\,P_{s_i}^{-1} = P_{s_i}P_KP_{s_i}^{-1} = P_K,$$
+
+  because $P_{s_i} \in P_K$; and $\ell(w') = \ell(w) - 1$ by statement 4 of the lemma. By induction $w' \in W_K$ and $J = K$. Then $w = s_iw' \in W_K$. This proves the claim.
+
+  So $J = K$ and $w \in W_K = W_J$, hence $P_w \in P_J$ by statement 2 of [[grp.linear.parabolic-subgroups]]; and $g = b\,P_w\,b'$ is a product of three elements of $P_J$.
+
+  **(b)** Taking $K = J$ in (a): every $g$ with $gP_Jg^{-1} = P_J$ lies in $P_J$, so $N_G(P_J) = P_J$. For $J = \emptyset$ this is $N_G(B) = B$ again. If $P_J$ and $P_K$ are conjugate then $J = K$ by (a). The conjugates of a subgroup correspond to the cosets of its normaliser, so $P_J$ has $[G : N_G(P_J)] = [G : P_J]$ conjugates. This is the number of chains of subspaces $X_1 < X_2 < \dots < X_r$ of $F^n$ with $\dim X_a = k_a$, where $k_1 < \dots < k_r$ are the indices not in $J$: the group $G$ is transitive on such chains (a basis adapted to the chain can be completed, as in Proof A of [[grp.linear.flag-action]]), and $P_J$ is the stabiliser of the standard one. For example in $GL_3(\mathbb{F}_q)$ the groups $P_{\lbrace 1 \rbrace}$ and $P_{\lbrace 2 \rbrace}$ have the same order and each has $q^2 + q + 1$ conjugates, the stabilisers of the planes and the stabilisers of the lines; no plane stabiliser is a line stabiliser.
+source:
+  path: lessons/groups/linear/08-borel-and-bruhat.md
+  first: 1356
+  last: 1391
+solves: x.grp.linear.borel-and-bruhat.21
+techniques:
+- atom: tech.act-by-conjugation-on-subgroups
+  citation: '[[tech.induct-on-word-length]]: the permutation is shortened one adjacent transposition at
+    a time, each time showing that the transposition removed lies in the subgroup. [[tech.act-by-conjugation-on-subgroups]]
+    for the count of conjugates. [[tech.interpret-the-fixed-points]] for reading the conjugates as stabilisers
+    of chains.'
+- atom: tech.induct-on-word-length
+  citation: '[[tech.induct-on-word-length]]: the permutation is shortened one adjacent transposition at
+    a time, each time showing that the transposition removed lies in the subgroup. [[tech.act-by-conjugation-on-subgroups]]
+    for the count of conjugates. [[tech.interpret-the-fixed-points]] for reading the conjugates as stabilisers
+    of chains.'
+- atom: tech.interpret-the-fixed-points
+  citation: '[[tech.induct-on-word-length]]: the permutation is shortened one adjacent transposition at
+    a time, each time showing that the transposition removed lies in the subgroup. [[tech.act-by-conjugation-on-subgroups]]
+    for the count of conjugates. [[tech.interpret-the-fixed-points]] for reading the conjugates as stabilisers
+    of chains.'
+references:
+- grp.linear.bn-pair-of-gl
+- grp.linear.bruhat
+- grp.linear.eg-two-classes-of-s4-in-gl3-f2
+- grp.linear.flag-action
+- grp.linear.parabolic-subgroups
+- grp.linear.parabolic-subgroups.proof-a-double-coset-brings-its-simple-reflections
+- grp.linear.permutation-matrices-and-inversions
+- grp.sylow.normaliser-self-normalising
+- tech.act-by-conjugation-on-subgroups
+- tech.induct-on-word-length
+- tech.interpret-the-fixed-points
+annotations:
+  technique_note:
+  - '[[tech.induct-on-word-length]]: the permutation is shortened one adjacent transposition at a time,
+    each time showing that the transposition removed lies in the subgroup. [[tech.act-by-conjugation-on-subgroups]]
+    for the count of conjugates. [[tech.interpret-the-fixed-points]] for reading the conjugates as stabilisers
+    of chains.'
+  related_uses:
+  - The same peeling step is the key lemma of [[grp.linear.parabolic-subgroups.proof-a-double-coset-brings-its-simple-reflections]];
+    the two classes of $S_4$ in $GL_3(\mathbb{F}_2)$ ([[grp.linear.eg-two-classes-of-s4-in-gl3-f2]]) are
+    the case $n = 3$, $q = 2$; the general fact that a subgroup containing the normaliser of a Sylow subgroup
+    is its own normaliser is [[grp.sylow.normaliser-self-normalising]], which gives $N_G(P_J) = P_J$ over
+    $\mathbb{F}_q$ without (a), since $P_J$ contains $B = N_G(U)$; it does not give that different $P_J$
+    are not conjugate.

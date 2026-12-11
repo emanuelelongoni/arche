@@ -1,0 +1,36 @@
+id: x.grp.abelian.primary-decomposition.02.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** (a) $A_2 = \lbrace 1, 6, 8, 13, 22, 27, 29, 34 \rbrace$ and $A_3 = \lbrace 1, 11, 16 \rbrace$. (b) $2 = 22 \cdot 16$, with $22$ of order $4$ and $16$ of order $3$.
+
+  $|A| = 24 = 2^3 \cdot 3$, so $A_2 = A[8]$ and $A_3 = A[3]$ ([[grp.abelian.primary-component]]). A class $x$ prime to $35$ satisfies $x^k \equiv 1 \pmod{35}$ exactly when $x^k \equiv 1$ modulo $5$ and modulo $7$. Modulo $5$ every unit has $x^4 \equiv 1$, and modulo $7$ every unit has $x^6 \equiv 1$.
+
+  (a) *$A[8]$.* Modulo $5$, $x^8 = (x^4)^2 \equiv 1$ always. Modulo $7$, $x^8 = x^6 x^2 \equiv x^2$, which is $1$ exactly when $x \equiv \pm 1$. The units modulo $35$ that are $\equiv 1 \pmod 7$ are $1, 8, 22, 29$ (the class $15$ is not a unit), and those that are $\equiv 6 \pmod 7$ are $6, 13, 27, 34$ (the class $20$ is not a unit). That is eight elements, as part 2 of [[grp.abelian.primary-decomposition]] requires.
+
+  *$A[3]$.* Modulo $5$, $x^3 \equiv 1$ together with $x^4 \equiv 1$ gives $x = x^4 (x^3)^{-1} \equiv 1$. Modulo $7$, the solutions of $x^3 \equiv 1$ are $1, 2, 4$. The classes modulo $35$ that are $1$ modulo $5$ and $1, 2, 4$ modulo $7$ are $1, 16, 11$.
+
+  (b) $q_2 = 3$, $q_3 = 8$ and $1 = 3 \cdot 3 + 8 \cdot (-1)$, so by part 3 of [[grp.abelian.primary-decomposition]] the components of $2$ are $2^9$ and $2^{-8}$. Now $2^9 = 512 \equiv 22$, and $2^{12} = 4096 \equiv 1$, so $2^{-8} = 2^4 = 16$. Check: $22 \cdot 16 = 352 \equiv 2$. The orders: $22^2 \equiv 29$ and $29^2 = 841 \equiv 1$, so $22$ has order $4$; $16^3 = 4096 \equiv 1$ and $16 \ne 1$, so $16$ has order $3$. Their product $2$ has order $12$.
+source:
+  path: lessons/groups/abelian/04-primary-decomposition.md
+  first: 420
+  last: 444
+solves: x.grp.abelian.primary-decomposition.02
+techniques:
+- atom: tech.bezout-on-exponents
+  citation: '[[tech.bezout-on-exponents]].'
+references:
+- grp.abelian.eg-units-mod-21
+- grp.abelian.exponent
+- grp.abelian.primary-component
+- grp.abelian.primary-decomposition
+- grp.zoo.units-mod-n
+- tech.bezout-on-exponents
+annotations:
+  technique_note:
+  - '[[tech.bezout-on-exponents]].'
+  related_uses:
+  - The split modulo $5$ and modulo $7$ is the Chinese remainder theorem for rings, the same tool as in
+    [[grp.abelian.eg-units-mod-21]]; the unit groups modulo $n$ are surveyed in [[grp.zoo.units-mod-n]].
+    Splitting an element into commuting parts of coprime orders is also the key step of [[grp.abelian.exponent]].

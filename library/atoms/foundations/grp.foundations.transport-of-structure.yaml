@@ -1,0 +1,34 @@
+id: grp.foundations.transport-of-structure
+kind: statement
+cluster: foundations
+status: draft
+body: |-
+  **Theorem (transport of structure).** Let $G$ be a group, $X$ a set and $f : G \to X$ a bijection, with inverse $f^{-1} : X \to G$. Define a binary operation on $X$ by
+
+  $$x \ast y = f\big(f^{-1}(x)\, f^{-1}(y)\big) .$$
+
+  Then:
+
+  1. $(X, \ast)$ is a group, with identity $f(e)$; the inverse of $x$ is $f\big(f^{-1}(x)^{-1}\big)$.
+  2. $f(ab) = f(a) \ast f(b)$ for all $a, b \in G$.
+  3. $(X, \ast)$ is abelian if and only if $G$ is.
+  4. $\ast$ is the only binary operation on $X$ for which statement 2 holds.
+
+  Consequently every non-empty finite set carries a group structure, and any chosen element of it can be made the identity.
+
+  Statement 2 says that $f$ is an isomorphism from $G$ to $(X, \ast)$ in the sense of [[grp.homs.homomorphism]]; isomorphisms are taken up in lesson 7 of this cluster. For infinite sets the last sentence changes character: that every non-empty set carries a group structure is known to be equivalent to the axiom of choice. That is stated here without proof and is not used.
+source:
+  path: lessons/groups/foundations/02-group-axioms.md
+  first: 148
+  last: 163
+references:
+- grp.homs.homomorphism
+relations:
+- relation: contrasts-with
+  target: grp.permutations.cayley
+  reason: Transport makes a bare set into a group by a bijection from a group onto it; Cayley's theorem
+    goes the other way and finds a given group inside the group of bijections of its own set.
+- relation: same-idea-as
+  target: grp.foundations.isomorphic-groups
+  reason: Transport along a bijection is the construction of a group isomorphic to a given one on a prescribed
+    set; Proof B on the cyclic groups built from symbols uses it in exactly this way.

@@ -1,0 +1,23 @@
+id: grp.homs.eg-other-structures
+kind: example
+cluster: homomorphisms
+status: draft
+body: |-
+  **Example (the same idea for other structures).** A group carries a product, an inverse and a constant $e$. A map $h$ that "preserves the structure" should satisfy all three of
+
+  $$h(uv) = h(u)h(v), \qquad h(u^{-1}) = h(u)^{-1}, \qquad h(e) = e .$$
+
+  [[grp.homs.hom-preserves-structure]] says that for groups the first condition implies the other two, which is why the definition asks only for the first. Other structures follow the same pattern, with their own operations and constants.
+
+  - *Rings.* A ring homomorphism preserves addition and multiplication, and by convention also sends $1$ to $1$. The last condition does not follow from the other two: on $\mathbb{Z}/6$ the map $x \mapsto 3x$ preserves sums and products (because $3 \cdot 3 = 9 \equiv 3$), and sends $1$ to $3$. As in the theorem, what is forced is only that $h(1)$ equals its own square.
+  - *Vector spaces.* A linear map between vector spaces over a field $F$ preserves addition and multiplication by each scalar $\lambda \in F$: $h(u + v) = h(u) + h(v)$ and $h(\lambda v) = \lambda h(v)$. Each scalar acts as a one-place operation, and the map must respect all of them. It is in particular a homomorphism of the additive groups, so it sends $0$ to $0$.
+  - *Fields.* A homomorphism of fields is a ring homomorphism between fields. It is always injective, which is why such maps are called *embeddings*: if $h(a) = 0$ with $a \ne 0$, then $1 = h(1) = h(a a^{-1}) = h(a) h(a^{-1}) = 0$, which is impossible in a field. So the kernel of $h$, as a homomorphism of the additive groups, is $\lbrace 0 \rbrace$, and $h$ is injective by [[grp.homs.injective-iff-trivial-kernel]] applied to the additive groups.
+  - *Monoids.* A monoid homomorphism must be required to send $1$ to $1$; [[grp.homs.false-monoid-map-preserves-identity]] shows why.
+source:
+  path: lessons/groups/homomorphisms/01-homomorphisms.md
+  first: 311
+  last: 322
+references:
+- grp.homs.false-monoid-map-preserves-identity
+- grp.homs.hom-preserves-structure
+- grp.homs.injective-iff-trivial-kernel

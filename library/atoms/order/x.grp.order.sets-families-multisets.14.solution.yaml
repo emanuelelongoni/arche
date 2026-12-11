@@ -1,0 +1,31 @@
+id: x.grp.order.sets-families-multisets.14.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** B, F, C, A, E. Lines D and G do not belong.
+
+  The chain is $g = g \circ \mathrm{id}_Y = g \circ (f \circ h) = (g \circ f) \circ h = \mathrm{id}_X \circ h = h$. B starts from $g$; each of F, C, A and E starts from the expression the line before it ends with, so the order is forced.
+
+  Lines D and G do not belong because their stated reasons do not justify them. D's reason, that $g$ is a left inverse, gives $g \circ f = \mathrm{id}_X$ and not $f \circ g = \mathrm{id}_Y$: for the inclusion $f$ of $\lbrace 1, 2 \rbrace$ in $\lbrace 1, 2, 3 \rbrace$, which has left inverses and no right inverse, no map $g$ makes $f \circ g$ the identity, since $f \circ g$ never takes the value $3$. G's reason, that $f$ is injective, does not make a left inverse unique ([[grp.order.false-left-inverse-unique]]). Under this exercise's hypotheses both conclusions do hold, but not for the reason each line gives: D needs both hypotheses, and the uniqueness in G needs only the right inverse, that is, surjectivity, and not injectivity. For D: $f \circ g = (f \circ g) \circ (f \circ h) = f \circ (g \circ f) \circ h = f \circ h = \mathrm{id}_Y$. For G: $f$ has the right inverse $h$, so it is surjective, and two left inverses $g, g'$ satisfy $g \circ f = \mathrm{id}_X = g' \circ f$, so $g = g'$ by Exercise 9(b); the left inverse $g$ is used only to know that there is one. The chain needs neither line; it uses one hypothesis on each side of $f$.
+source:
+  path: lessons/groups/order/01-sets-families-multisets.md
+  first: 756
+  last: 781
+solves: x.grp.order.sets-families-multisets.14
+techniques:
+- atom: tech.evaluate-a-product-two-ways
+  citation: '[[tech.evaluate-a-product-two-ways]].'
+references:
+- grp.foundations.identity-unique
+- grp.foundations.inverse-in-monoid-unique
+- grp.order.false-left-inverse-unique
+- tech.evaluate-a-product-two-ways
+annotations:
+  technique_note:
+  - '[[tech.evaluate-a-product-two-ways]].'
+  related_uses:
+  - The same chain, with group elements in place of maps, shows that a left inverse and a right inverse
+    of an element of a monoid are equal, and hence that inverses in a group are unique ([[grp.foundations.inverse-in-monoid-unique]]).
+    A shorter chain of the same kind, $e = e e' = e'$ for identities $e$ and $e'$, proves that an identity
+    element is unique ([[grp.foundations.identity-unique]]).

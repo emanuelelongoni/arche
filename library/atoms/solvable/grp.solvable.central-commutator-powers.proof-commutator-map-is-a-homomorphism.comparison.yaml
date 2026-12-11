@@ -1,0 +1,21 @@
+id: grp.solvable.central-commutator-powers.proof-commutator-map-is-a-homomorphism.comparison
+kind: comparison
+cluster: solvable
+status: draft
+body: |-
+  **Comparing the two proofs.** Both rest on one fact: conjugation by $x$ multiplies $y$ by the element $c$, which commutes with everything in sight. They are linked by $[x,h] = (xhx^{-1})\,h^{-1}$: Proof A follows the conjugate $xhx^{-1}$, Proof B follows the commutator $[x,h]$. By the standard of this library they are close to one idea in two packagings, and they differ in what they show on the way.
+
+  - Proof A uses only that conjugation is an automorphism, and inducts along the powers of $y$ and then of $x$. It is the shorter route to the formula. It shows nothing about elements of $\langle x,y \rangle$ that are not powers of $x$ or $y$.
+  - Proof B proves more: on the whole of $L = \langle x, y \rangle$ the map $h \mapsto [x,h]$ is a homomorphism into $\langle c \rangle$, so for instance $[x, y^2 x y^{-1}] = c^2 \cdot e \cdot c^{-1} = c$ at once. Negative exponents come free, because a homomorphism respects inverses. This is the form that generalises: in a group in which every commutator is central, the commutator is multiplicative in each variable, the starting point of the study of groups of class $2$ in [[grp.nilpotent.nilpotent-group]].
+
+  A third route, not written here, would compute in the Heisenberg group over the integers and carry the result to any group by a homomorphism; it needs a presentation of that group, which belongs to [[grp.free.presentation]].
+source:
+  path: lessons/groups/solvable/01-commutators.md
+  first: 268
+  last: 291
+source_proof_group:
+- grp.solvable.central-commutator-powers.proof-induct-on-the-exponents
+- grp.solvable.central-commutator-powers.proof-commutator-map-is-a-homomorphism
+references:
+- grp.free.presentation
+- grp.nilpotent.nilpotent-group

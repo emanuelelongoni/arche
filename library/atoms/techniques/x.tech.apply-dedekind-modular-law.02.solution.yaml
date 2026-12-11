@@ -1,0 +1,38 @@
+id: x.tech.apply-dedekind-modular-law.02.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* In (a) and (b) the subgroup $L$ lies above a factor of the factorisation $G = NH$: the cue. In (c) the subgroup $M$ lies *below* a factor and contains neither, so the factorisation has nothing to pass to it; that points away from the move and towards a search for a witness.
+
+  **Answer.** (a) True. (b) True. (c) False.
+
+  (a) $L$ contains the factor $N$, so the move gives $L = N(H \cap L)$, and $N \cap (H \cap L) \subseteq N \cap H = \lbrace e \rbrace$. So $H \cap L$ is a complement of $N$ in $L$.
+
+  (b) $L$ contains the factor $H$, and $G = NH$, so the move gives $L = (N \cap L)H$. Here $N \cap L$ is normal in $L$, because $N$ is normal in $G$, and $(N \cap L) \cap H \subseteq N \cap H = \lbrace e \rbrace$. So $H$ is a complement of $N \cap L$ in $L$.
+
+  (c) In $G = C_4 \times C_2$ take $N = C_4 \times \lbrace 0 \rbrace$, with complement $H = \lbrace 0 \rbrace \times C_2$, and $M = \langle (2, 0) \rangle$, normal since $G$ is abelian. A complement of $M$ would have order $4$ and not contain $(2, 0)$. But the subgroups of order $4$ are $\langle (1, 0) \rangle$, $\langle (1, 1) \rangle$ and $\lbrace (0,0), (2,0), (0,1), (2,1) \rbrace$, and $(2, 0)$ lies in each, since $(1,1) + (1,1) = (2,0)$. The check script confirms that no group of order less than $8$ is a witness with $N \ne G$. With $N = G$ allowed, $C_4$ is a witness: $H = \lbrace e \rbrace$ complements $G$, while the subgroup of order $2$ has no complement, being the only subgroup of its order.
+source:
+  path: lessons/techniques/apply-dedekind-modular-law.md
+  first: 259
+  last: 286
+solves: x.tech.apply-dedekind-modular-law.02
+techniques:
+- atom: tech.apply-dedekind-modular-law
+  citation: '[[tech.apply-dedekind-modular-law]] in (a) and (b); [[tech.search-the-small-groups-first]]
+    in (c).'
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.apply-dedekind-modular-law]] in (a) and (b); [[tech.search-the-small-groups-first]]
+    in (c).'
+references:
+- grp.extensions.false-complement-passes-down
+- grp.products.complements-in-intermediate-and-quotient
+- tech.apply-dedekind-modular-law
+- tech.search-the-small-groups-first
+- x.grp.cosets.dedekind-law.09
+annotations:
+  technique_note:
+  - '[[tech.apply-dedekind-modular-law]] in (a) and (b); [[tech.search-the-small-groups-first]] in (c).'
+  related_uses:
+  - '[[grp.products.complements-in-intermediate-and-quotient]]; [[x.grp.cosets.dedekind-law.09]]; [[grp.extensions.false-complement-passes-down]],
+    which records (c).'

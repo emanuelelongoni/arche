@@ -1,0 +1,33 @@
+id: x.tech.define-on-generators-and-check-relations.06.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* A map out of a quotient group is wanted. The quotient is by a subgroup that is named outright, $\mathbb{Z}$ inside $\mathbb{R}$, and there is no short list of generators and relators for $\mathbb{R}$ to work from. So the map is defined on $\mathbb{R}$, where a formula is available, and the subgroup $\mathbb{Z}$ is compared with its kernel.
+
+  Define $f \colon \mathbb{R} \to S^1$ by $f(x) = \cos 2\pi x + i \sin 2\pi x$. The addition formulas for cosine and sine give $f(x + y) = f(x) f(y)$, so $f$ is a homomorphism from $(\mathbb{R}, +)$ to $S^1$. It is onto: a complex number of absolute value $1$ is $\cos\theta + i\sin\theta$ for some real $\theta$, and it equals $f(\theta/2\pi)$. Its kernel is the set of $x$ with $\cos 2\pi x = 1$ and $\sin 2\pi x = 0$, which is the set of $x$ for which $2\pi x$ is a whole multiple of $2\pi$, that is, $\mathbb{Z}$. By [[grp.homs.first-isomorphism]], $x + \mathbb{Z} \mapsto f(x)$ is an isomorphism $\mathbb{R}/\mathbb{Z} \to S^1$.
+source:
+  path: lessons/techniques/define-on-generators-and-check-relations.md
+  first: 366
+  last: 381
+solves: x.tech.define-on-generators-and-check-relations.06
+techniques:
+- atom: tech.factor-through-the-quotient
+  citation: '[[tech.identify-a-quotient-by-a-surjection]], which rests on [[tech.factor-through-the-quotient]]:
+    the map on cosets exists because $\mathbb{Z}$ lies in the kernel of $f$.'
+- atom: tech.identify-a-quotient-by-a-surjection
+  citation: '[[tech.identify-a-quotient-by-a-surjection]], which rests on [[tech.factor-through-the-quotient]]:
+    the map on cosets exists because $\mathbb{Z}$ lies in the kernel of $f$.'
+references:
+- grp.homs.first-isomorphism
+- grp.linear.projective-groups
+- grp.zoo.circle
+- tech.factor-through-the-quotient
+- tech.identify-a-quotient-by-a-surjection
+annotations:
+  technique_note:
+  - '[[tech.identify-a-quotient-by-a-surjection]], which rests on [[tech.factor-through-the-quotient]]:
+    the map on cosets exists because $\mathbb{Z}$ lies in the kernel of $f$.'
+  related_uses:
+  - '[[grp.zoo.circle]]; [[grp.linear.projective-groups]], where the determinant plays the part of $f$;
+    [[grp.homs.first-isomorphism]].'

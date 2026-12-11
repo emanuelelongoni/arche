@@ -1,0 +1,40 @@
+id: grp.solvable.smallest-nonsolvable-group.proof-reduce-to-a-simple-group-of-order-60
+kind: proof
+cluster: solvable
+status: draft
+body: |-
+  **Proof of the theorem on the smallest non-solvable group: a proper normal subgroup would split it.**
+
+  *Idea.* A non-solvable group of order $60$ cannot have a proper non-trivial normal subgroup, since both pieces would have order below $60$. So it is simple, and the simple groups of order $60$ are known.
+
+  *Proof.* Let $G$ be non-solvable with $|G| \le 60$. By [[grp.solvable.order-below-60-solvable]], $|G| = 60$. If $G$ had a normal subgroup $N$ with $1 < N < G$, then $|N|$ and $|G/N|$ would be less than $60$, so $N$ and $G/N$ would be solvable by the same theorem, and $G$ would be solvable by part 3 of [[grp.solvable.closure-properties]]. So $G$ is simple, and it is not abelian. By [[grp.sylow.simple-of-order-60]], $G \cong A_5$. Conversely $A_5$ has order $60$ and is not solvable ([[grp.solvable.sn-not-solvable]]). $\blacksquare$
+source:
+  path: lessons/groups/solvable/05-orders-and-symmetric-groups.md
+  first: 339
+  last: 348
+cited_uses:
+- atom: grp.solvable.closure-properties
+  citation: '[[grp.solvable.order-below-60-solvable]], [[grp.solvable.closure-properties]], [[grp.sylow.simple-of-order-60]],
+    [[grp.solvable.sn-not-solvable]].'
+- atom: grp.solvable.order-below-60-solvable
+  citation: '[[grp.solvable.order-below-60-solvable]], [[grp.solvable.closure-properties]], [[grp.sylow.simple-of-order-60]],
+    [[grp.solvable.sn-not-solvable]].'
+- atom: grp.solvable.sn-not-solvable
+  citation: '[[grp.solvable.order-below-60-solvable]], [[grp.solvable.closure-properties]], [[grp.sylow.simple-of-order-60]],
+    [[grp.solvable.sn-not-solvable]].'
+- atom: grp.sylow.simple-of-order-60
+  citation: '[[grp.solvable.order-below-60-solvable]], [[grp.solvable.closure-properties]], [[grp.sylow.simple-of-order-60]],
+    [[grp.solvable.sn-not-solvable]].'
+legacy_target: grp.solvable.smallest-nonsolvable-group
+references:
+- grp.solvable.closure-properties
+- grp.solvable.order-below-60-solvable
+- grp.solvable.sn-not-solvable
+- grp.sylow.simple-of-order-60
+annotations:
+  uses_note:
+  - '[[grp.solvable.order-below-60-solvable]], [[grp.solvable.closure-properties]], [[grp.sylow.simple-of-order-60]],
+    [[grp.solvable.sn-not-solvable]].'
+  packaging:
+  - Contradiction for the simplicity; then a citation. Exercise 9 gives a second route through a composition
+    series.

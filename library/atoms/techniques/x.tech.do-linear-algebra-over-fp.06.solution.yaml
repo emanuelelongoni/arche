@@ -1,0 +1,29 @@
+id: x.tech.do-linear-algebra-over-fp.06.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* Each subgroup sought is a vector space of dimension $2$ over $\mathbb{F}_2$, but they sit inside $S_4$, which is not one, so there is no ambient space whose planes could be counted. The subgroups have to be found among the elements of $S_4$, and elements of $S_4$ are sorted by cycle type.
+
+  **Answer.** $4$.
+
+  A subgroup isomorphic to $C_2 \times C_2$ is $\lbrace e, x, y, xy \rbrace$ with $x, y$ distinct commuting elements of order $2$. The elements of order $2$ in $S_4$ are the $6$ transpositions and the $3$ products of two disjoint transpositions. Two transpositions commute exactly when they are disjoint. A transposition $(a\,b)$ and a product $(a'\,b')(c'\,d')$ commute exactly when $\lbrace a, b \rbrace$ is one of $\lbrace a', b' \rbrace$, $\lbrace c', d' \rbrace$: conjugation by the product must send $(a\,b)$ to itself, so it must preserve $\lbrace a, b \rbrace$. Two products of two disjoint transpositions always commute.
+
+  If the subgroup contains a transposition $(a\,b)$, its other elements commute with it, and the subgroup is $\lbrace e, (a\,b), (c\,d), (a\,b)(c\,d) \rbrace$ with $\lbrace c, d \rbrace$ the complement of $\lbrace a, b \rbrace$; there are $3$ of these, one for each way of splitting $\lbrace 1, 2, 3, 4 \rbrace$ into two pairs. If it contains no transposition, it consists of $e$ and the three products of two disjoint transpositions: this is $V_4$, $1$ more. In all $4$.
+source:
+  path: lessons/techniques/do-linear-algebra-over-fp.md
+  first: 340
+  last: 359
+solves: x.tech.do-linear-algebra-over-fp.06
+techniques: []
+references:
+- grp.permutations.conjugacy-is-cycle-type
+- grp.zoo.s4-subgroups
+- grp.zoo.v4-realisations
+annotations:
+  technique_note:
+  - None from the registry. The solution sorts the elements of order $2$ by cycle type and checks which
+    commute.
+  related_uses:
+  - '[[grp.zoo.s4-subgroups]], which lists all $7$ subgroups of order $4$ of $S_4$; [[grp.permutations.conjugacy-is-cycle-type]];
+    [[grp.zoo.v4-realisations]].'

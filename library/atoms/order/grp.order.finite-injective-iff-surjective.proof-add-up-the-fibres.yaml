@@ -1,0 +1,29 @@
+id: grp.order.finite-injective-iff-surjective.proof-add-up-the-fibres
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof A of the theorem on finite sets: add up the fibres.**
+
+  *Idea.* The fibres of $f$ over the $n$ points of $Y$ partition $X$, so $n$ whole numbers add up to $n$. They are all at most $1$ exactly when they are all equal to $1$, exactly when none is $0$.
+
+  Let $n = |X| = |Y|$. Every $x \in X$ lies in exactly one fibre $f^{-1}(\lbrace y \rbrace)$, namely the one with $y = f(x)$, so
+
+  $$n = |X| = \sum_{y \in Y} \bigl|f^{-1}(\lbrace y \rbrace)\bigr| ,$$
+
+  a sum of $n$ terms $k_y = |f^{-1}(\lbrace y \rbrace)| \ge 0$. The map $f$ is injective iff every $k_y \le 1$, and surjective iff every $k_y \ge 1$.
+
+  If every $k_y \le 1$ and some $k_{y_0} = 0$, the sum is at most $n - 1$, a contradiction; so every $k_y = 1$ and $f$ is surjective. If every $k_y \ge 1$ and some $k_{y_0} \ge 2$, the sum is at least $n + 1$, a contradiction; so every $k_y = 1$ and $f$ is injective. $\blacksquare$
+source:
+  path: lessons/groups/order/01-sets-families-multisets.md
+  first: 315
+  last: 330
+cited_uses: []
+legacy_target: grp.order.finite-injective-iff-surjective
+references: []
+annotations:
+  uses_note:
+  - That a finite set is the disjoint union of the fibres of a map out of it, so its size is the sum of
+    theirs.
+  packaging:
+  - Direct count; each direction by contradiction on one term of the sum.

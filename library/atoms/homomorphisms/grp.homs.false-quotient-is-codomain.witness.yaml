@@ -1,0 +1,16 @@
+id: grp.homs.false-quotient-is-codomain.witness
+kind: witness
+cluster: homomorphisms
+status: draft
+body: |-
+  The smallest is the homomorphism from the trivial group to $C_2$: the quotient has one element and the target has two. A less degenerate one: $f : \mathbb{Z}/2\mathbb{Z} \to \mathbb{Z}/4\mathbb{Z}$, $f(x + 2\mathbb{Z}) = 2x + 4\mathbb{Z}$. It is a homomorphism with trivial kernel and image $\lbrace 0, 2 \rbrace$, so $G/\ker f$ has two elements and $H$ has four.
+
+  Case 2 of the opening pair is not a safe witness. There the image $\mathbb{T}$ is a proper subgroup of the target $\mathbb{C}^{\times}$, but for infinite groups a proper subgroup can be isomorphic to the whole group: $x \mapsto 2x$ is an isomorphism from $\mathbb{Z}$ onto its proper subgroup $2\mathbb{Z}$. So the theorem's conclusion $\mathbb{R}/\mathbb{Z} \cong \mathbb{T}$ does not by itself show that $\mathbb{R}/\mathbb{Z} \not\cong \mathbb{C}^{\times}$; a witness has to show that the quotient and the target differ as groups, as the finite witnesses do by counting. For $\mathbb{T}$ and $\mathbb{C}^{\times}$ the answer is a surprise, given in the solution of Exercise 17.
+
+  *Where the argument fails.* In Proof A, at "$\bar f$ is onto $\operatorname{im} f$": the elements reached are the values of $f$, and nothing reaches an element of $H$ outside $\operatorname{im} f$.
+source:
+  path: lessons/groups/homomorphisms/05-first-isomorphism.md
+  first: 487
+  last: 497
+refutes: grp.homs.false-quotient-is-codomain
+references: []

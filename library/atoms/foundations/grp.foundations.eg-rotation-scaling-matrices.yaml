@@ -1,0 +1,21 @@
+id: grp.foundations.eg-rotation-scaling-matrices
+kind: example
+cluster: foundations
+status: draft
+body: |-
+  **Example (a copy of the non-zero complex numbers among the real matrices).** For real $a, b$, not both $0$, let
+
+  $$M(a, b) = \begin{pmatrix} a & b \\ -b & a \end{pmatrix} ,$$
+
+  and let $T$ be the set of all these matrices. Since $\det M(a, b) = a^2 + b^2 > 0$, $T \subseteq GL_2(\mathbb{R})$. It is a subgroup, by the two-step test:
+
+  - $T$ is not empty: $M(1, 0) = I$.
+  - *Products.* Multiplying out, $M(a, b) M(c, d) = M(ac - bd,\ ad + bc)$, and the product has determinant $(a^2 + b^2)(c^2 + d^2) \ne 0$, so its two entries are not both $0$.
+  - *Inverses.* $M(a, b)^{-1} = M\!\left(\dfrac{a}{a^2 + b^2},\ \dfrac{-b}{a^2 + b^2}\right)$, as multiplying by $M(a, b)$ confirms.
+
+  The rule for products is the rule $(a + bi)(c + di) = (ac - bd) + (ad + bc)i$ for complex numbers, so $T$ is a copy of $\mathbb{C}^{\ast}$ inside $GL_2(\mathbb{R})$, and in particular $T$ is abelian although $GL_2(\mathbb{R})$ is not. The group axioms of $T$ were not checked one by one: sitting inside a known group, $T$ needed only the test.
+source:
+  path: lessons/groups/foundations/07-subgroups.md
+  first: 445
+  last: 457
+references: []

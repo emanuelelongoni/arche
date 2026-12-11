@@ -1,0 +1,35 @@
+id: grp.homs.aut-of-s3.proof-permute-transpositions
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof A of the theorem on $\operatorname{Aut}(S_3)$: automorphisms permute the transpositions.**
+
+  *Idea.* An automorphism is fixed by how it permutes the three transpositions, so there are at most $3! = 6$ automorphisms; there are already $6$ different conjugations.
+
+  Let $T$ be the set of transpositions; they are exactly the elements of order $2$ in $S_3$, the other elements being $e$ and two $3$-cycles. By [[grp.homs.automorphisms-permute-classes]], part 1, each automorphism $f$ maps $T$ onto $T$. Let $\rho(f)$ be the permutation of $T$ that $f$ induces. Then $\rho(fg) = \rho(f)\rho(g)$, so $\rho$ is a homomorphism from $\operatorname{Aut}(S_3)$ into $\operatorname{Sym}(T)$, a group of order $6$.
+
+  $\rho$ is injective: if $\rho(f)$ is the identity, then $f$ fixes each transposition, and the transpositions generate $S_3$ (already $(1\,2)$ and $(1\,2)(2\,3) = (1\,2\,3)$ generate it, as in Proof B), so $f = \mathrm{id}$ by [[grp.homs.determined-on-generators]]. Hence $|\operatorname{Aut}(S_3)| \le 6$.
+
+  On the other hand $Z(S_3)$ is trivial: by the relabelling rule $\sigma (a\,b) \sigma^{-1} = (\sigma(a)\,\sigma(b))$, each $\sigma \ne e$ moves some transposition (the table of the opening pair lists them), so $c_\sigma \ne \mathrm{id}$. By [[grp.homs.inner-automorphisms]], $\sigma \mapsto c_\sigma$ is then an isomorphism from $S_3$ onto $\operatorname{Inn}(S_3)$, which has $6$ elements. So $\operatorname{Inn}(S_3) \subseteq \operatorname{Aut}(S_3)$ with $6 \le |\operatorname{Aut}(S_3)| \le 6$, and the two are equal. $\blacksquare$
+source:
+  path: lessons/groups/homomorphisms/09-automorphisms.md
+  first: 386
+  last: 399
+cited_uses:
+- atom: grp.homs.automorphisms-permute-classes
+  citation: '[[grp.homs.automorphisms-permute-classes]], [[grp.homs.determined-on-generators]], [[grp.homs.inner-automorphisms]].'
+- atom: grp.homs.determined-on-generators
+  citation: '[[grp.homs.automorphisms-permute-classes]], [[grp.homs.determined-on-generators]], [[grp.homs.inner-automorphisms]].'
+- atom: grp.homs.inner-automorphisms
+  citation: '[[grp.homs.automorphisms-permute-classes]], [[grp.homs.determined-on-generators]], [[grp.homs.inner-automorphisms]].'
+legacy_target: grp.homs.aut-of-s3
+references:
+- grp.homs.automorphisms-permute-classes
+- grp.homs.determined-on-generators
+- grp.homs.inner-automorphisms
+annotations:
+  uses_note:
+  - '[[grp.homs.automorphisms-permute-classes]], [[grp.homs.determined-on-generators]], [[grp.homs.inner-automorphisms]].'
+  packaging:
+  - 'Direct: an upper bound by a faithful action, a lower bound by inner automorphisms.'

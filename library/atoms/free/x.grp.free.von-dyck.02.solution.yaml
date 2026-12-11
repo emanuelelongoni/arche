@@ -1,0 +1,52 @@
+id: x.grp.free.von-dyck.02.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  **Answer.** (a) $18$. (b) $10$. (c) $28$.
+
+  By [[grp.free.homs-out-of-a-presentation]], homomorphisms out of a presented group match the solutions of its relators. Use $C_6 = \langle a \mid a^6 \rangle$ ([[grp.free.cyclic-and-abelian-presentations]]) and $Q_8 = \langle a, b \mid a^4, a^2 b^{-2}, b a b^{-1} a \rangle$ ([[grp.free.quaternion-presentation]]).
+
+  (a) The solutions are the $g \in S_4$ with $g^6 = e$, that is with order dividing $6$. By cycle type ([[grp.zoo.s4-cycle-types]]), $S_4$ has the identity, $6$ transpositions and $3$ products of two disjoint transpositions (order $2$), $8$ three-cycles (order $3$), and $6$ four-cycles (order $4$). So $1 + 6 + 3 + 8 = 18$.
+
+  (b) The solutions are the pairs $(x, y)$ with $x^4 = e$, $x^2 = y^2$ and $y x y^{-1} = x^{-1}$. In $S_3$, a $3$-cycle has $x^4 = x \ne e$, so $x$ is $e$ or a transposition; then $x^2 = e$, so $y^2 = e$ and $y$ is $e$ or a transposition; and $x^{-1} = x$, so the last condition says that $x$ and $y$ commute. Two different transpositions do not commute: for example $(1\,2)(1\,3) = (1\,3\,2)$ but $(1\,3)(1\,2) = (1\,2\,3)$. So the solutions are $(e, y)$ for the $4$ choices of $y$, $(\tau, e)$ and $(\tau, \tau)$ for the $3$ transpositions $\tau$: $4 + 3 + 3 = 10$.
+
+  (c) The same three conditions in $D_4$. Every element of $D_4$ satisfies $x^4 = e$. If $x = \rho^{\pm 1}$ then $y^2 = x^2 = \rho^2$, which forces $y = \rho^{\pm 1}$ (the other six elements have square $e$); then $y$ commutes with $x$ and $y x y^{-1} = x \ne x^{-1}$, as $x$ has order $4$. No solution. Otherwise $x$ is one of the six elements with square $e$ ([[grp.zoo.d4-elements-and-classes]]), $x^{-1} = x$, $y^2 = e$, and the last condition says that $x$ and $y$ commute. Count commuting pairs among these six: $e$ and $\rho^2$ are central, giving $6 + 6 = 12$ pairs; each of the four reflections commutes with exactly four of the six, namely $e$, $\rho^2$, itself and $\rho^2$ times itself (a reflection $\sigma\rho^k$ and the reflection $\sigma\rho^{k+1}$ have product $\rho^{\pm 1}$ one way round and $\rho^{\mp 1}$ the other), giving $16$. Total $28$.
+source:
+  path: lessons/groups/free/08-von-dyck.md
+  first: 556
+  last: 581
+solves: x.grp.free.von-dyck.02
+techniques:
+- atom: tech.count-elements-by-order
+  citation: '[[tech.define-on-generators-and-check-relations]], [[tech.pin-down-a-map-by-generator-images]],
+    [[tech.count-elements-by-order]].'
+- atom: tech.define-on-generators-and-check-relations
+  citation: '[[tech.define-on-generators-and-check-relations]], [[tech.pin-down-a-map-by-generator-images]],
+    [[tech.count-elements-by-order]].'
+- atom: tech.pin-down-a-map-by-generator-images
+  citation: '[[tech.define-on-generators-and-check-relations]], [[tech.pin-down-a-map-by-generator-images]],
+    [[tech.count-elements-by-order]].'
+references:
+- grp.free.cyclic-and-abelian-presentations
+- grp.free.eg-homs-from-f2-to-s3
+- grp.free.homs-from-a-free-group
+- grp.free.homs-out-of-a-presentation
+- grp.free.quaternion-presentation
+- grp.sylow.counting
+- grp.zoo.d4-elements-and-classes
+- grp.zoo.q8-subgroup-lattice
+- grp.zoo.s4-cycle-types
+- tech.count-elements-by-order
+- tech.define-on-generators-and-check-relations
+- tech.pin-down-a-map-by-generator-images
+annotations:
+  technique_note:
+  - '[[tech.define-on-generators-and-check-relations]], [[tech.pin-down-a-map-by-generator-images]], [[tech.count-elements-by-order]].'
+  related_uses:
+  - 'Homomorphisms out of a free group need no check at all: [[grp.free.homs-from-a-free-group]], [[grp.free.eg-homs-from-f2-to-s3]].
+    Counting the solutions of $x^n = e$ by element orders recurs in [[grp.zoo.s4-cycle-types]] and [[grp.sylow.counting]].
+    In (b) and (c) every homomorphism has abelian image; that is no accident, since every non-trivial
+    normal subgroup of $Q_8$ contains $-I$ ([[grp.zoo.q8-subgroup-lattice]]), so a homomorphism that is
+    not injective factors through $Q_8 / \lbrace \pm I \rbrace \cong V_4$, and neither $S_3$ nor $D_4$
+    contains a copy of $Q_8$.'

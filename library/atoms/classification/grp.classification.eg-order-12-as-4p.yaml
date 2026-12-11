@@ -1,0 +1,20 @@
+id: grp.classification.eg-order-12-as-4p
+kind: example
+cluster: classification
+status: draft
+body: |-
+  **Example (order 12 read as $4p$: where the proof breaks).** Take $p = 3$. Step 1 of Proof A of [[grp.classification.order-4p]] needs the number $n_3$ of subgroups of order $3$ to be $1$; it divides $4$ and is $1$ modulo $3$, and now both $1$ and $4$ qualify, because $4 \equiv 1 \pmod 3$. This is the only prime for which the step fails: $4 \equiv 1 \pmod p$ means $p \mid 3$.
+
+  - If $n_3 = 1$, the rest of the proof runs unchanged and, as $3 \equiv 3 \pmod 4$, gives four groups: $C_{12}$, $C_6 \times C_2$, $D_6$ and $\mathrm{Dic}_3$.
+  - If $n_3 = 4$, the group is $A_4$ ([[grp.classification.order-12-normal-sylow]]), in which the four subgroups of order $3$ are not normal and the Sylow $2$-subgroup $V_4$ is.
+
+  In the language of [[grp.classification.order-p-squared-q-scheme]], with $p = 2$ and $q = 3$, $A_4$ comes from run 1: $C_3$ acting on $N = V_4$ through $\mathrm{Aut}(V_4)$, which has order $6$. For a prime $\ell \ge 5$, the order $4\ell = 2^2 \ell$ is the scheme with $p = 2$ and $q = \ell$, and its run 1, with $H = C_\ell$, gives only abelian groups, because $\ell$ divides neither $|\mathrm{Aut}(C_4)| = 2$ nor $|\mathrm{Aut}(V_4)| = 6$, so every homomorphism from $C_\ell$ to either is trivial. So the five groups of order $12$ ([[grp.classification.order-12]]) are the four of the theorem with $p = 3$, together with $A_4$.
+source:
+  path: lessons/groups/classification/08-orders-4p-and-p-squared-q.md
+  first: 475
+  last: 482
+references:
+- grp.classification.order-12
+- grp.classification.order-12-normal-sylow
+- grp.classification.order-4p
+- grp.classification.order-p-squared-q-scheme

@@ -1,0 +1,22 @@
+id: grp.pgroups.eg-extraspecial-groups-of-order-p-cubed
+kind: example
+cluster: pgroups
+status: draft
+body: |-
+  **Example (order $p^3$: every non-abelian group is extraspecial).** By part 1 of [[grp.pgroups.non-abelian-order-p-cubed-shape]], a non-abelian group of order $p^3$ has $Z(G) = G' = \Phi(G)$ of order $p$. So the extraspecial groups of order $p^3$ are exactly the non-abelian groups of that order: $D_4$ and $Q_8$ for $p = 2$, and $H_p$ and $M_{p^3} = C_{p^2} \rtimes C_p$ for odd $p$ ([[grp.pgroups.order-p-cubed]]). Here $n = 1$, and the theorems of this lesson give back what is known:
+
+  | group | data of a standard pair | elements with $x^p = e$ | classes $p^2 + p - 1$ | maximal abelian subgroups |
+  |---|---|---|---|---|
+  | $D_4$ | $(1, 0)$: $r^2 = z$, $s^2 = e$ | $4 + 2 = 6$ | $5$ | $3$, of order $4$ |
+  | $Q_8$ | $(1, 1)$: $i^2 = j^2 = z$ | $4 - 2 = 2$ | $5$ | $3$, of order $4$ |
+  | $H_3$ | $(0, 0)$ | $27$ | $11$ | $4$, of order $9$ |
+  | $C_9 \rtimes C_3$ | $(1, 0)$ | $9$ | $11$ | $4$, of order $9$ |
+
+  In $D_4$ the commutator form on $V = D_4/Z = \lbrace 0, \bar r, \bar s, \bar r + \bar s \rbrace$ has $f(\bar r, \bar s) = 1$, and $q(\bar r) = 1$, $q(\bar s) = 0$, $q(\bar r + \bar s) = 1 + 0 + 1 = 0$: indeed $(rs)^2 = e$. In $Q_8$, $q$ is $1$ on all three non-zero vectors. The maximal abelian subgroups are the preimages of the lines of $V$, of which there are $p + 1$ (every line is isotropic, because $f$ is alternating). The orders of the elements are $(1, 5, 2)$ of orders $(1, 2, 4)$ in $D_4$, $(1, 1, 6)$ in $Q_8$, $(1, 26)$ of orders $(1, 3)$ in $H_3$, and $(1, 8, 18)$ of orders $(1, 3, 9)$ in $C_9 \rtimes C_3$.
+source:
+  path: lessons/groups/pgroups/13-extraspecial.md
+  first: 555
+  last: 566
+references:
+- grp.pgroups.non-abelian-order-p-cubed-shape
+- grp.pgroups.order-p-cubed

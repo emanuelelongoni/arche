@@ -1,0 +1,22 @@
+id: x.grp.foundations.cyclic-groups.09
+kind: problem
+cluster: foundations
+status: draft
+body: |-
+  Here is a proof that two cyclic groups $G = \langle g \rangle$ and $H = \langle h \rangle$ of the same finite order $n$ are isomorphic. One step is missing. Supply it.
+
+  1. By part 1 of the theorem on the order of a cyclic group, $|g| = |G| = n$ and $|h| = |H| = n$.
+  2. Every element of $G$ is a power of $g$. Define $\varphi(g^k) = h^k$.
+  3. *(missing)*
+  4. $\varphi$ respects products: $\varphi(g^j g^k) = \varphi(g^{j+k}) = h^{j+k} = h^j h^k = \varphi(g^j)\varphi(g^k)$.
+  5. $\varphi$ is onto, since every element of $H$ is some $h^k = \varphi(g^k)$.
+  6. So $\varphi$ is an isomorphism.
+source:
+  path: lessons/groups/foundations/10-cyclic-groups.md
+  first: 702
+  last: 728
+task:
+  level: 2
+  marking: rule
+  form: fill-step
+references: []

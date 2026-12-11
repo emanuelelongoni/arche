@@ -1,0 +1,45 @@
+id: grp.zoo.pair-class-sums-in-a4-and-a5
+kind: comparison
+cluster: zoo
+status: draft
+body: |-
+  **Two groups put through the same test for normal subgroups.**
+
+  A normal subgroup is a union of conjugacy classes ([[grp.cosets.normal-union-of-classes]]); it contains the class $\lbrace e \rbrace$ of the identity; and its order divides the order of the group ([[grp.cosets.lagrange]]). So the order of a normal subgroup is $1$ plus a sum of some of the other class sizes, each taken at most once, and it divides the order of the group.
+
+  *Case 1: $A_4$, of order $12$.* Its classes have sizes $1, 3, 4, 4$: the identity, the three double transpositions, and the eight $3$-cycles split into two classes of four ([[grp.zoo.a4]]). The possible sums are
+
+  | Classes added to $\lbrace e \rbrace$ | none | $3$ | $4$ | $3, 4$ | $4, 4$ | all |
+  |---|---|---|---|---|---|---|
+  | Sum | $1$ | $4$ | $5$ | $8$ | $9$ | $12$ |
+  | Divides $12$? | yes | yes | no | no | no | yes |
+
+  The sum $1 + 3 = 4$ passes, and the identity with the three double transpositions is indeed a subgroup, the Klein four-group $V$, normal in $A_4$ ([[grp.zoo.a4-normal-subgroups]]).
+
+  *Case 2: $A_5$, of order $60$.* Its classes have sizes $1, 15, 20, 12, 12$ ([[grp.zoo.a5-classes]], proved below). The sixteen ways of adding some of $15, 20, 12, 12$ to $1$ give the sums
+
+  $$1,\ 13,\ 16,\ 21,\ 25,\ 28,\ 33,\ 36,\ 40,\ 45,\ 48,\ 60$$
+
+  (some arise twice, because two classes have size $12$). The divisors of $60$ are $1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30, 60$. Only $1$ and $60$ lie in both lists.
+
+  **Prompt.** What does the test leave in each case, and what can be concluded from what it leaves? Is a sum that passes the test always the order of a normal subgroup?
+
+  <details>
+  <summary>What the two cases share, and where they differ</summary>
+
+  In both cases the test passes the two sums that always pass, $1$ (the trivial subgroup) and the order of the group (the whole group). In $A_4$ it passes one more sum, $4$, and that one is realised: $V$ is normal. In $A_5$ it passes nothing else, so $A_5$ has no normal subgroup other than $1$ and $A_5$: it is simple ([[grp.zoo.a5-normal-subgroups]]).
+
+  The test is only a necessary condition. A sum that passes need not belong to a subgroup at all: in $S_5$ the identity, the $15$ double transpositions and the $24$ five-cycles make $40$ elements, and $40$ divides $120$, but these $40$ elements do not form a subgroup (Exercise 7). So the test proves simplicity when it leaves nothing, and proves nothing when it leaves something.
+
+  </details>
+source:
+  path: lessons/groups/zoo/11-a5-and-s5.md
+  first: 130
+  last: 160
+references:
+- grp.cosets.lagrange
+- grp.cosets.normal-union-of-classes
+- grp.zoo.a4
+- grp.zoo.a4-normal-subgroups
+- grp.zoo.a5-classes
+- grp.zoo.a5-normal-subgroups

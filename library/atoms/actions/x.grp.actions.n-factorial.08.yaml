@@ -1,0 +1,23 @@
+id: x.grp.actions.n-factorial.08
+kind: problem
+cluster: actions
+status: draft
+body: |-
+  The following argument claims to show that in a group $G$ of order $12$ every subgroup $H$ of index $3$ is normal. Exactly one step is wrong. Which, and why? What do the correct steps prove?
+
+  > Let $N$ be the core of $H$.
+  > (1) $G$ acts on the three left cosets of $H$, which gives a homomorphism from $G$ to $S_3$ with kernel $N$.
+  > (2) By the first isomorphism theorem $G/N$ is isomorphic to a subgroup of $S_3$, so $[G : N]$ divides $6$.
+  > (3) $[G : N] = [G : H]\,[H : N] = 3\,[H : N]$, so $[H : N]$ divides $2$.
+  > (4) By Lagrange's theorem $[H : N]$ divides $|H| = 4$.
+  > (5) The index of $H$ is the prime $3$, so, as in the theorem on subgroups of smallest prime index, no prime smaller than $3$ divides $[H : N]$.
+  > (6) A divisor of $2$ that no prime smaller than $3$ divides is $1$. So $H = N$, and $H$ is normal.
+source:
+  path: lessons/groups/actions/05-n-factorial.md
+  first: 576
+  last: 603
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

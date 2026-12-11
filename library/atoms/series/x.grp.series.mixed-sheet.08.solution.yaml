@@ -1,0 +1,52 @@
+id: x.grp.series.mixed-sheet.08.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Answer.**
+
+  | $G$ | $W = \emptyset$ | $\operatorname{Inn}(G)$ | $\operatorname{Aut}(G)$ | $\operatorname{End}(G)$ |
+  |---|---|---|---|---|
+  | $D_4$ | $3$ | $3$ | $3$ | $2$ |
+  | $Q_8$ | $3$ | $3$ | $2$ | $2$ |
+  | $A_4$ | $3$ | $2$ | $2$ | $2$ |
+  | $C_6 \times C_2$ | $3$ | $3$ | $2$ | $2$ |
+  | $D_6$ | $3$ | $3$ | $3$ | $2$ |
+
+  The four columns are $l(G)$, $\operatorname{cl}(G)$, $\operatorname{ch}(G)$ and the greatest length of a chain of fully invariant subgroups ([[grp.series.special-cases-of-operators]]). The first two columns are known: $l = 3$ for each group; $\operatorname{cl} = 3$ for the $2$-groups, for the abelian group and for $D_6$, and $\operatorname{cl}(A_4) = 2$. In each case the admissible subgroups turn out to form a chain, or to have all their longest chains visible, so the length is read off from the list.
+
+  *$D_4$.* Characteristic subgroups: $1$, $\langle r^2 \rangle$, $\langle r \rangle$, $D_4$ ([[grp.series.eg-characteristic-series-of-small-groups]]; the other two subgroups of order $4$ are exchanged by the automorphism $r \mapsto r$, $s \mapsto rs$, and no other subgroup of order $2$ is normal). So $\operatorname{ch} = 3$. Fully invariant: $\langle r^2 \rangle$ is, because every square in $D_4$ is $e$ or $r^2$, so an endomorphism sends $r^2 = r \cdot r$ to a square. $\langle r \rangle$ is not: the endomorphism with kernel $\langle r^2, s \rangle$ and image $\langle s \rangle$ sends $r$ to $s$. So the fully invariant subgroups are $1$, $\langle r^2 \rangle$, $D_4$.
+
+  *$Q_8$.* Characteristic: $1$, $Z$, $Q_8$. $Z = \lbrace \pm 1 \rbrace$ is the set of squares, so it is fully invariant.
+
+  *$A_4$.* The normal subgroups are $1$, $V_4$, $A_4$. $V_4$ consists of the elements with $x^2 = e$, and an endomorphism maps such an element to such an element; so $V_4$ is fully invariant, and all three columns after the first are $2$.
+
+  *$C_6 \times C_2$.* Let $V$ be the set of elements with $x^2 = e$ and $T$ the set with $x^3 = e$; $V \cong V_4$, $T \cong C_3$ and $G = V \times T$. Both are fully invariant. A characteristic subgroup $X$ is $(X \cap V) \times (X \cap T)$, as the orders of $V$ and $T$ are coprime ([[x.grp.series.composition-factors-in-practice.10]]); every automorphism of $V$ extends to $G$ by the identity on $T$, so $X \cap V$ is $1$ or $V$. So the characteristic subgroups are $1$, $V$, $T$, $G$, all fully invariant, and the longest chains have length $2$.
+
+  *$D_6$.* Characteristic: $1$, $\langle r^3 \rangle$ (the centre), $\langle r^2 \rangle$ (the only subgroup of order $3$), $\langle r \rangle$ (the only cyclic subgroup of order $6$), $D_6$; the other two normal subgroups are exchanged by $r \mapsto r$, $s \mapsto rs$. So $\operatorname{ch} = 3$. Fully invariant: $\langle r^2 \rangle$ is the set of elements with $x^3 = e$. Let $f$ be the projection of $D_6 = \langle r^2, s \rangle \times \langle r^3 \rangle$ onto $\langle r^3 \rangle$ followed by $r^3 \mapsto s$; then $f(r^3) = s$ and $f(r) = f(r^3 \cdot r^{-2}) = s$, so neither $\langle r^3 \rangle$ nor $\langle r \rangle$ is fully invariant. The fully invariant subgroups are $1$, $\langle r^2 \rangle$, $D_6$.
+
+  The rows never increase from left to right: more operators leave fewer admissible subgroups.
+source:
+  path: lessons/groups/series/14-mixed-sheet.md
+  first: 622
+  last: 657
+solves: x.grp.series.mixed-sheet.08
+techniques:
+- atom: tech.pass-through-a-characteristic-subgroup
+  citation: '[[tech.pass-through-a-characteristic-subgroup]]: subgroups defined by a property of their
+    elements (squares, elements of a given order) are characteristic or fully invariant without further
+    checking.'
+references:
+- grp.series.characteristic-series
+- grp.series.eg-characteristic-series-of-small-groups
+- grp.series.special-cases-of-operators
+- tech.pass-through-a-characteristic-subgroup
+- x.grp.series.composition-factors-in-practice.10
+- x.grp.series.groups-with-operators.09
+annotations:
+  technique_note:
+  - '[[tech.pass-through-a-characteristic-subgroup]]: subgroups defined by a property of their elements
+    (squares, elements of a given order) are characteristic or fully invariant without further checking.'
+  related_uses:
+  - '[[x.grp.series.groups-with-operators.09]] sorts the subgroups of $D_4$ in this way; [[grp.series.characteristic-series]]
+    is the third column; Exercise 22 computes the third column for abelian groups of prime power order.'

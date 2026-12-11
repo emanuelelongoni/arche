@@ -1,0 +1,42 @@
+id: x.grp.abelian.not-sums-of-cyclics.15.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) True. (d) False. (e) False. (f) True.
+
+  (a) For $m \ge 1$ the coordinate of $mu$ at a prime $p \nmid m$ is $m \ne 0$ in $\mathbb{Z}/p\mathbb{Z}$. So $mu \ne 0$.
+
+  (b) $P/T$ is torsion-free (part 3 of [[grp.abelian.torsion-need-not-split]]).
+
+  (c) The image of a homomorphism $f : \mathbb{Q} \to P$ is a divisible subgroup of $P$ (part 1 of [[grp.abelian.divisible-closure]]). Each of its elements is divisible by every prime in $P$, so it is $0$ by part 2 of the theorem.
+
+  (d) $P/T$ is torsion-free, divisible and not $0$. Take $z \ne 0$ in $P/T$. For each $b \ge 1$ there is exactly one $z_b \in P/T$ with $b z_b = z$: one exists by divisibility, and two would differ by an element killed by $b$. Put $f(a/b) = a z_b$. This is the scalar multiplication of the rational vector space $P/T$ ([[grp.abelian.torsion-free-divisible-is-rational-vector-space]]), so $f : \mathbb{Q} \to P/T$ is a well-defined homomorphism, and $f(1) = z \ne 0$.
+
+  (e) A subgroup of $P$ isomorphic to $P/T$ would be a divisible subgroup other than $0$, and by the argument of (c) $P$ has none.
+
+  (f) $\langle u \rangle \cap T = 0$: if $m \ne 0$ and $k \ge 1$, then $k(mu) = (km)u \ne 0$ by (a), since $km$ is non-zero. Thus $mu$ has infinite order. So $T + \langle u \rangle = T \oplus \langle u \rangle$. The torsion subgroup can split off in a subgroup of $P$ and fail to in $P$.
+source:
+  path: lessons/groups/abelian/12-not-sums-of-cyclics.md
+  first: 893
+  last: 925
+solves: x.grp.abelian.not-sums-of-cyclics.15
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.distinguish-by-an-invariant]] in (c) and (e); [[tech.work-in-a-quotient]] in (d).'
+- atom: tech.work-in-a-quotient
+  citation: '[[tech.distinguish-by-an-invariant]] in (c) and (e); [[tech.work-in-a-quotient]] in (d).'
+references:
+- grp.abelian.divisible-closure
+- grp.abelian.false-torsion-subgroup-is-a-summand
+- grp.abelian.torsion-free-divisible-is-rational-vector-space
+- grp.abelian.torsion-need-not-split
+- grp.zoo.q-divisibility-consequences
+- tech.distinguish-by-an-invariant
+- tech.work-in-a-quotient
+annotations:
+  technique_note:
+  - '[[tech.distinguish-by-an-invariant]] in (c) and (e); [[tech.work-in-a-quotient]] in (d).'
+  related_uses:
+  - '[[grp.abelian.false-torsion-subgroup-is-a-summand]]; [[grp.zoo.q-divisibility-consequences]], where
+    homomorphisms out of $\mathbb{Q}$ are studied by the same divisibility.'

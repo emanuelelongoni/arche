@@ -1,0 +1,50 @@
+id: grp.products.automorphisms-become-inner.proof-conjugate-by-one-a
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof of the theorem on automorphisms becoming inner.**
+
+  *Idea.* In a semidirect product, conjugation by an element of the complement acts on the normal factor as the twist. In the holomorph the twist by $a$ is $a$ itself.
+
+  *The conjugation formula.* Let $(x, b) \in \operatorname{Hol}(G)$ and $g \in G$. Then $(x, b)(g, \mathrm{id}) = (x\, b(g),\ b)$ and $(x, b)^{-1} = (b^{-1}(x^{-1}),\ b^{-1})$, so
+
+  $$(x, b)\,(g, \mathrm{id})\,(x, b)^{-1} = \bigl(x\, b(g)\; b(b^{-1}(x^{-1})),\ b b^{-1}\bigr) = \bigl(x\, b(g)\, x^{-1},\ \mathrm{id}\bigr) = \bigl((c_x b)(g),\ \mathrm{id}\bigr) . \qquad (1)$$
+
+  *Part 1* is the case $x = e$, $b = a$ of $(1)$; it is also part 5 of [[grp.products.semidirect-structure]]. The map $g \mapsto (g, \mathrm{id})$ is an isomorphism $G \to \widehat{G}$, and under it conjugation by $(e, a)$, restricted to the normal subgroup $\widehat{G}$, is $a$.
+
+  *Part 2.* Suppose $K$ is characteristic. Then $b(k) \in K$ for $k \in K$ and $b \in \operatorname{Aut}(G)$, and $K$ is normal in $G$ ([[grp.homs.characteristic-implies-normal]]), so $x\, b(k)\, x^{-1} \in K$. By $(1)$ every conjugate of an element of $\widehat{K}$ lies in $\widehat{K}$, so $\widehat{K}$ is normal. Conversely suppose $\widehat{K}$ is normal. Taking $x = e$ in $(1)$ gives $b(k) \in K$ for all $k \in K$ and all $b \in \operatorname{Aut}(G)$, so $b(K) \subseteq K$; applying this to $b^{-1}$ gives $K \subseteq b(K)$. So $b(K) = K$ for every automorphism $b$, and $K$ is characteristic ([[grp.homs.characteristic-subgroup]]).
+
+  *Part 3.* By $(1)$ the conjugates of $(g, \mathrm{id})$ are the elements $((c_x b)(g), \mathrm{id})$. As $x$ runs through $G$ and $b$ through $\operatorname{Aut}(G)$, the automorphism $c_x b$ runs through all of $\operatorname{Aut}(G)$: it is an automorphism, and every $a$ is $c_e\, a$. So the class of $(g, \mathrm{id})$ is $\lbrace (a(g), \mathrm{id}) : a \in \operatorname{Aut}(G) \rbrace$. $\blacksquare$
+source:
+  path: lessons/groups/products/11-holomorph.md
+  first: 476
+  last: 494
+cited_uses:
+- atom: grp.homs.characteristic-implies-normal
+  citation: '[[grp.products.holomorph]], [[grp.products.semidirect-structure]], [[grp.homs.characteristic-subgroup]],
+    [[grp.homs.characteristic-implies-normal]].'
+- atom: grp.homs.characteristic-subgroup
+  citation: '[[grp.products.holomorph]], [[grp.products.semidirect-structure]], [[grp.homs.characteristic-subgroup]],
+    [[grp.homs.characteristic-implies-normal]].'
+- atom: grp.products.holomorph
+  citation: '[[grp.products.holomorph]], [[grp.products.semidirect-structure]], [[grp.homs.characteristic-subgroup]],
+    [[grp.homs.characteristic-implies-normal]].'
+- atom: grp.products.semidirect-structure
+  citation: '[[grp.products.holomorph]], [[grp.products.semidirect-structure]], [[grp.homs.characteristic-subgroup]],
+    [[grp.homs.characteristic-implies-normal]].'
+legacy_target: grp.products.automorphisms-become-inner
+references:
+- grp.homs.characteristic-implies-normal
+- grp.homs.characteristic-subgroup
+- grp.products.holomorph
+- grp.products.semidirect-structure
+- tech.check-on-generators
+annotations:
+  uses_note:
+  - '[[grp.products.holomorph]], [[grp.products.semidirect-structure]], [[grp.homs.characteristic-subgroup]],
+    [[grp.homs.characteristic-implies-normal]].'
+  packaging:
+  - 'Direct. In part 2 normality could also be tested only on $\widehat{G}$ and $\widehat{A}$, which together
+    generate the holomorph ([[tech.check-on-generators]]): normalised by $\widehat{G}$ says $K$ is normal
+    in $G$, normalised by $\widehat{A}$ says $K$ is carried to itself by every automorphism.'

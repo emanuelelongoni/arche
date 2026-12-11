@@ -1,0 +1,15 @@
+id: grp.extensions.false-central-with-abelian-quotient-is-abelian.witness
+kind: witness
+cluster: extensions
+status: draft
+body: |-
+  $Q_8$ over $\lbrace \pm 1 \rbrace$, and $D_4$ over $\lbrace e, r^2 \rbrace$: both quotients are $V_4$ and both groups are non-abelian. Order $8$ is the least: by [[grp.classification.order-up-to-7]] the only non-abelian group of order less than $8$ is $S_3$, whose centre is trivial, so its only central subgroup is $\lbrace e \rbrace$, with the non-abelian quotient $S_3$.
+
+  *Where the argument fails.* An abelian quotient says only that every commutator $[g, h]$ lies in $\iota(A)$, not that it is $e$; which element it is, is the commutator pairing. The cyclic case works because an alternating bilinear map on a cyclic group is zero, $c(t^i, t^j) = ij\, c(t, t) = 0$. On a group with two generators it need not be.
+source:
+  path: lessons/groups/extensions/04-central-extensions.md
+  first: 396
+  last: 404
+refutes: grp.extensions.false-central-with-abelian-quotient-is-abelian
+references:
+- grp.classification.order-up-to-7

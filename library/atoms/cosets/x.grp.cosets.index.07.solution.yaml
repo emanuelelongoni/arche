@@ -1,0 +1,33 @@
+id: x.grp.cosets.index.07.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  (a) Let $[G:H] = n$ and $g \in G$. The $n + 1$ cosets $H, gH, \dots, g^n H$ lie in a set of $n$ cosets, so two coincide, $g^i H = g^j H$ with $0 \le i < j \le n$, and then $g^{j - i} \in H$ by [[grp.cosets.coset-equality]]. Put $k = j - i \ge 1$. By hypothesis $g^k$ has finite order, say $m \ge 1$, so $g^{km} = (g^k)^m = e$ with $km \ge 1$. Hence $g$ has finite order, dividing $km$ ([[grp.foundations.order-of-element]]). $\blacksquare$
+
+  (b) Take $G = \mathbb{Z}$ and $H = \lbrace 0 \rbrace$. The only element of $H$ has finite order and $1 \in \mathbb{Z}$ has infinite order; the index of $H$ is infinite.
+
+  The contrapositive form is often the useful one: if $G$ has an element of infinite order, then every subgroup of finite index contains an element of infinite order, namely a suitable power of it.
+source:
+  path: lessons/groups/cosets/03-index.md
+  first: 490
+  last: 510
+solves: x.grp.cosets.index.07
+techniques:
+- atom: tech.pigeonhole-on-powers
+  citation: '[[tech.pigeonhole-on-powers]].'
+references:
+- grp.cosets.coset-equality
+- grp.cosets.power-lands-in-finite-index.proof-pigeonhole-on-cosets
+- grp.foundations.false-torsion-elements-form-subgroup
+- grp.foundations.order-of-element
+- grp.foundations.torsion
+- tech.pigeonhole-on-powers
+annotations:
+  technique_note:
+  - '[[tech.pigeonhole-on-powers]].'
+  related_uses:
+  - The first step is [[grp.cosets.power-lands-in-finite-index.proof-pigeonhole-on-cosets]]. Torsion elements
+    and torsion groups are defined in [[grp.foundations.torsion]]; the torsion elements of a group need
+    not form a subgroup ([[grp.foundations.false-torsion-elements-form-subgroup]]), which is why the exercise
+    is about all of $G$ at once.

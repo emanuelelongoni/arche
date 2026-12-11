@@ -1,0 +1,42 @@
+id: grp.series.splicing-series.proof-correspondence-theorem
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof of the splicing theorem: pull the series of $G/N$ back to $G$.**
+
+  *Idea.* The subgroups of $G/N$ are the images of the subgroups of $G$ that contain $N$ ([[grp.homs.correspondence]]), so a series of $G/N$ is a series of $G$ that stops at $N$; below $N$ continue with a series of $N$.
+
+  *1.* Each $M_i = \pi^{-1}(Q_i)$ is a subgroup of $G$ containing $N = \pi^{-1}(1)$, as the preimage of a subgroup under a homomorphism. From $Q_{i+1} \le Q_i$ we get $M_{i+1} \le M_i$; and $M_0 = \pi^{-1}(G/N) = G$, $M_m = \pi^{-1}(1) = N$. Since $\pi$ is surjective, every element of $Q_i$ is $\pi(g)$ for some $g \in G$, and that $g$ lies in $M_i$; so $\pi$ maps $M_i$ onto $Q_i$. The map
+
+  $$\rho_i : M_i \to Q_i / Q_{i+1}, \qquad g \mapsto \pi(g)\, Q_{i+1},$$
+
+  is therefore a surjective homomorphism. Its kernel is the set of $g \in M_i$ with $\pi(g) \in Q_{i+1}$, which is $M_i \cap M_{i+1} = M_{i+1}$. So $M_{i+1} \trianglelefteq M_i$ and, by [[grp.homs.first-isomorphism]], $M_i / M_{i+1} \cong Q_i / Q_{i+1}$. Below $M_m = N$ the chain continues with the given subnormal series of $N$. Together these are a subnormal series of $G$ with $m + k$ steps and the factors stated.
+
+  *2.* Let $G = G_0 \ge \cdots \ge G_l = 1$ be a subnormal series of $G$ with $G_m = N$. For $i \le m$ the term $G_i$ contains $G_m = N$, so $Q_i = G_i / N = \pi(G_i)$ is a subgroup of $G/N$, and $\pi^{-1}(Q_i) = G_i N = G_i$. The restriction of $\pi$ maps $G_i$ onto $Q_i$, and the image of the normal subgroup $G_{i+1}$ of $G_i$ under it is normal in $Q_i$ (for $g \in G_i$, $\pi(g) \pi(G_{i+1}) \pi(g)^{-1} = \pi(g G_{i+1} g^{-1}) = \pi(G_{i+1})$); so $Q_{i+1} \trianglelefteq Q_i$. The ends are $Q_0 = G/N$ and $Q_m = N/N = 1$. The terms $N_j = G_{m+j}$ form a subnormal series of $N$. Splicing these two returns $\pi^{-1}(Q_i) = G_i$ for $i \le m$ and $G_{m+j}$ below, that is, the given series. No other pair whose series of $G/N$ has length $m$ gives it. In the series spliced from such a pair, the term at position $m$ is $N$, the terms from position $m$ on are the series of $N$, so that series must be $G_m \ge G_{m+1} \ge \cdots \ge G_l$; and the terms at positions $0, \dots, m$ are the $M_i = \pi^{-1}(Q_i)$, which determine the $Q_i$ because $\pi(\pi^{-1}(Q)) = Q$ for every subgroup $Q$ of $G/N$, $\pi$ being surjective. So $Q_i = \pi(G_i) = G_i/N$ for $i \le m$. (The length $m$ must be fixed: when $N$ is a term at several positions, pairs with different $m$ can give the same series, as in the example after the statement.)
+
+  *3.* If $Q_i \trianglelefteq G/N$, then $M_i$ is the kernel of the composite $G \to G/N \to (G/N)/Q_i$, so $M_i \trianglelefteq G$. Conversely, if $M_i \trianglelefteq G$ then $Q_i = \pi(M_i)$ is normal in $G/N$, by the computation in part 2 with $G$ in place of $G_i$. So the terms $M_0, \dots, M_m$ are all normal in $G$ exactly when the series of $G/N$ is a normal series. The remaining terms are the $N_j$, and the spliced series is normal exactly when, in addition, each $N_j$ is normal in $G$. $\blacksquare$
+
+
+  A second proof with a different idea is not offered: the theorem is the correspondence theorem read one step at a time, and the only freedom is whether the factor $M_i / M_{i+1}$ is found by the first isomorphism theorem, as here, or by the third, as $(M_i/N)/(M_{i+1}/N) \cong M_i / M_{i+1}$; that is a change of packaging only.
+source:
+  path: lessons/groups/series/02-series-and-refinements.md
+  first: 293
+  last: 312
+cited_uses:
+- atom: grp.cosets.quotient-group
+  citation: '[[grp.homs.correspondence]], [[grp.homs.first-isomorphism]], [[grp.cosets.quotient-group]].'
+- atom: grp.homs.correspondence
+  citation: '[[grp.homs.correspondence]], [[grp.homs.first-isomorphism]], [[grp.cosets.quotient-group]].'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.homs.correspondence]], [[grp.homs.first-isomorphism]], [[grp.cosets.quotient-group]].'
+legacy_target: grp.series.splicing-series
+references:
+- grp.cosets.quotient-group
+- grp.homs.correspondence
+- grp.homs.first-isomorphism
+annotations:
+  uses_note:
+  - '[[grp.homs.correspondence]], [[grp.homs.first-isomorphism]], [[grp.cosets.quotient-group]].'
+  packaging:
+  - Direct.

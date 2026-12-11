@@ -1,0 +1,19 @@
+id: grp.foundations.invertible-element
+kind: definition
+cluster: foundations
+status: draft
+body: |-
+  **Definition (inverses).** Let $M$ be a monoid with neutral element $e$, and let $a \in M$. An element $b$ is a *left inverse* of $a$ if $ba = e$, and $c$ is a *right inverse* of $a$ if $ac = e$. An *inverse* (or two-sided inverse) of $a$ is an element that is both: $ab = ba = e$. The element $a$ is *invertible*, or a *unit*, if it has an inverse. By [[grp.foundations.inverse-in-a-monoid-unique]] an invertible element has exactly one inverse, written $a^{-1}$; in additive notation it is written $-a$, and the condition reads $a + (-a) = (-a) + a = 0$.
+
+  Both equations are needed: an element can have a left inverse and no right inverse ([[grp.foundations.false-one-sided-inverse-is-two-sided]]).
+source:
+  path: lessons/groups/foundations/01-binary-operations.md
+  first: 153
+  last: 157
+references:
+- grp.foundations.false-one-sided-inverse-is-two-sided
+- grp.foundations.inverse-in-a-monoid-unique
+requires:
+- atom: grp.foundations.monoid
+  capability: read
+  reason: The inverse equations use the multiplication and its identity.

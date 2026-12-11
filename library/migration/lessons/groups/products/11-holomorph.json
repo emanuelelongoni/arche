@@ -1,0 +1,397 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.products.holomorph",
+    "title": "The holomorph",
+    "cluster": "grp.products",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.products.semidirect-product",
+        "reason": "The holomorph is defined as the semidirect product of G by Aut(G) for the identity map of Aut(G); the product rule for pairs is used throughout."
+      },
+      {
+        "id": "grp.products.semidirect-product-is-a-group",
+        "reason": "The definition quotes the identity, the inverse and the order of a semidirect product."
+      },
+      {
+        "id": "grp.products.semidirect-structure",
+        "reason": "The definition and the proof on automorphisms becoming inner use the two factors inside the product and the conjugation formula of part 5."
+      },
+      {
+        "id": "grp.products.semidirect-universal-property",
+        "reason": "Proof A of the normaliser theorem obtains the homomorphism from the holomorph to Sym(G) from the two homomorphisms on the factors and condition (*)."
+      },
+      {
+        "id": "grp.products.semidirect-centre",
+        "reason": "Proof A of the theorem on the centre of the holomorph reads off the three conditions for a pair to be central."
+      },
+      {
+        "id": "grp.products.semidirect-direct-iff-trivial-action",
+        "reason": "Exercise 7(d) decides when the copy of Aut(G) is normal in the holomorph."
+      },
+      {
+        "id": "grp.products.semidirect-decomposition",
+        "reason": "The normaliser of the translations is written as an internal semidirect product L x| Aut(G), in the sense defined there."
+      },
+      {
+        "id": "grp.products.internal-semidirect-product",
+        "reason": "The recognition theorem identifies the internal product L x| Aut(G) with the external holomorph, and names the subgroups C_8 x| C_2 in Exercise 17."
+      },
+      {
+        "id": "grp.products.semidirect-intermediate-subgroups",
+        "reason": "Exercise 17 lists the subgroups of Hol(C_8) that contain the translations from the subgroups of Aut(C_8)."
+      },
+      {
+        "id": "grp.products.semidirect-unique-factorisation",
+        "reason": "The proof on left and right translations uses the projection of N = L x| Aut(G) onto Aut(G), a homomorphism with kernel L."
+      },
+      {
+        "id": "grp.products.direct-factor-quotient",
+        "reason": "Proof B on complete groups uses that the quotient by one direct factor is isomorphic to the other."
+      },
+      {
+        "id": "grp.products.internal-direct-product",
+        "reason": "Both proofs on complete groups recognise an internal direct product from two normal subgroups with trivial intersection."
+      },
+      {
+        "id": "grp.products.dihedral-as-semidirect",
+        "reason": "The holomorphs of C_3, C_4 and C_6 and of the integers are named as dihedral groups through the product C_n x| C_2 with the inverting action."
+      },
+      {
+        "id": "grp.products.affine-group",
+        "reason": "The holomorph of C_p is Aff(F_p) and that of C_p^n is AGL_n(F_p), the groups of maps defined there, with their composition rule."
+      },
+      {
+        "id": "grp.products.aut-of-elementary-abelian",
+        "reason": "The theorem on elementary abelian groups uses that the automorphisms of C_p^n are the invertible linear maps and that there are (p^n - 1)(p^n - p)...(p^n - p^(n-1)) of them."
+      },
+      {
+        "id": "grp.products.aut-of-coprime-product",
+        "reason": "Exercise 7(b) uses that an automorphism of a product of finite groups of coprime orders acts factor by factor."
+      },
+      {
+        "id": "grp.permutations.regular-representation",
+        "reason": "The left and right translations lambda(g) and rho(g) are defined there; the whole lesson is written with them."
+      },
+      {
+        "id": "grp.permutations.cayley",
+        "reason": "Lambda is an injective homomorphism, so the group L of left translations is a copy of G inside Sym(G)."
+      },
+      {
+        "id": "grp.permutations.regular-representations-centralise",
+        "reason": "That left and right translations commute, and that inversion conjugates one family into the other, are quoted from there; its part 2 is proved again here in two ways."
+      },
+      {
+        "id": "grp.homs.automorphism-group",
+        "reason": "Aut(G) is a group under composition; it is the acting group of the holomorph."
+      },
+      {
+        "id": "grp.homs.inner-automorphisms",
+        "reason": "Inn(G) is a normal subgroup of Aut(G), and g -> c_g is a homomorphism from G onto it with kernel Z(G); used in the theorem on left and right translations and for complete groups."
+      },
+      {
+        "id": "grp.homs.aut-of-cyclic",
+        "reason": "The automorphisms of Z/n are the multiplications by units; this gives the holomorph of a cyclic group."
+      },
+      {
+        "id": "grp.homs.characteristic-subgroup",
+        "reason": "Part 2 of the theorem on automorphisms becoming inner is about characteristic subgroups as defined there."
+      },
+      {
+        "id": "grp.homs.characteristic-implies-normal",
+        "reason": "The proof of that part uses that a characteristic subgroup is normal."
+      },
+      {
+        "id": "grp.homs.n-over-c",
+        "reason": "Proof B of the normaliser theorem lets the normaliser of L act on L by conjugation, with kernel the centraliser."
+      },
+      {
+        "id": "grp.homs.first-isomorphism",
+        "reason": "The quotients (G x G)/(diagonal of the centre) and N(L)/LR are identified by it."
+      },
+      {
+        "id": "grp.homs.centre-characteristic",
+        "reason": "Exercises 8 and 9 use that the centre is carried to itself by every automorphism."
+      },
+      {
+        "id": "grp.cosets.normaliser",
+        "reason": "The main theorem computes a normaliser in Sym(G)."
+      },
+      {
+        "id": "grp.cosets.centraliser",
+        "reason": "The second theorem computes a centraliser in Sym(G)."
+      },
+      {
+        "id": "grp.cosets.conjugates-of-subgroup-count",
+        "reason": "Part 4 of the theorem on regular subgroups and Exercise 12 count the conjugates of a subgroup as the index of its normaliser."
+      },
+      {
+        "id": "grp.actions.orbit-stabiliser",
+        "reason": "Exercises 9 and 12 compute orders as orbit size times stabiliser order."
+      },
+      {
+        "id": "grp.actions.regular-action",
+        "reason": "The theorem on regular subgroups is about groups of permutations acting regularly, as defined there."
+      },
+      {
+        "id": "grp.actions.stabilisers-conjugate",
+        "reason": "Exercise 20 uses that the stabilisers of two points of one orbit are conjugate."
+      },
+      {
+        "id": "grp.actions.cauchy",
+        "reason": "The solution of Exercise 9 uses that a finite group has an element of order p for each prime p dividing its order."
+      },
+      {
+        "id": "grp.pgroups.centre-nontrivial",
+        "reason": "The solution of Exercise 9 uses that a non-trivial finite p-group has non-trivial centre."
+      },
+      {
+        "id": "grp.zoo.dn-automorphisms",
+        "reason": "The witness on isomorphic holomorphs and Exercise 19 use the list of automorphisms of a dihedral group."
+      },
+      {
+        "id": "grp.zoo.dicn",
+        "reason": "The dicyclic groups, in the witness on isomorphic holomorphs and in Exercise 19, are defined there."
+      },
+      {
+        "id": "grp.zoo.dicn-uniqueness",
+        "reason": "The same witness recognises a group of order 4m generated by a of order 2m and b with b^2 = a^m and b a b^-1 = a^-1 as the dicyclic group."
+      },
+      {
+        "id": "grp.zoo.z-automorphisms",
+        "reason": "The example on the integers uses that the only automorphisms of Z are the identity and negation."
+      },
+      {
+        "id": "grp.zoo.infinite-dihedral",
+        "reason": "The holomorph of Z is identified with the infinite dihedral group, taken there as the maps x -> x + k and x -> -x + k of Z."
+      },
+      {
+        "id": "grp.zoo.d4-automorphisms",
+        "reason": "The examples and Exercises 6 and 8 use that D_4 has eight automorphisms, four of them inner."
+      },
+      {
+        "id": "grp.zoo.q8-automorphisms",
+        "reason": "The examples and Exercise 6 use that Q_8 has 24 automorphisms."
+      },
+      {
+        "id": "grp.zoo.a4-automorphisms",
+        "reason": "The false statement on dropping completeness uses that A_4 has 24 automorphisms, 12 of them inner."
+      },
+      {
+        "id": "grp.homs.aut-of-s3",
+        "reason": "S_3 has trivial centre and only inner automorphisms; it is the standing example of a complete group."
+      },
+      {
+        "id": "grp.solvable.closure-properties",
+        "reason": "Exercise 14 uses that subgroups and quotients of solvable groups are solvable, and that a group with a solvable normal subgroup and solvable quotient is solvable."
+      },
+      {
+        "id": "grp.zoo.psl2-f7-classes-and-simplicity",
+        "reason": "Exercise 14 uses that GL_3(F_2), of order 168, is simple; the identification with PSL_2(F_7) is grp.linear.psl2-f7-is-gl3-f2."
+      }
+    ],
+    "techniques": [
+      "tech.act-on-itself-by-translation",
+      "tech.left-and-right-translations-commute",
+      "tech.frattini-argument",
+      "tech.act-on-normal-subgroup-by-automorphisms",
+      "tech.realise-inside-a-concrete-group",
+      "tech.transport-structure-along-an-isomorphism",
+      "tech.compare-sizes-to-force-equality",
+      "tech.recognise-a-product-from-inside",
+      "tech.check-on-generators",
+      "tech.interpret-the-fixed-points",
+      "tech.let-the-group-act",
+      "tech.act-by-conjugation-on-subgroups",
+      "tech.pass-through-a-characteristic-subgroup",
+      "tech.distinguish-by-an-invariant",
+      "tech.do-linear-algebra-over-fp",
+      "tech.identify-a-quotient-by-a-surjection",
+      "tech.count-elements-by-order",
+      "tech.assemble-from-normal-subgroup-and-quotient",
+      "tech.trap-a-commutator-in-two-normal-subgroups",
+      "tech.search-the-small-groups-first",
+      "tech.tabulate-and-guess"
+    ],
+    "connections": [
+      {
+        "from": "grp.products.holomorph",
+        "rel": "specialises",
+        "to": "grp.products.semidirect-product",
+        "reason": "The holomorph is the semidirect product of G by Aut(G) for the identity homomorphism Aut(G) -> Aut(G)."
+      },
+      {
+        "from": "grp.products.holomorph-as-normaliser",
+        "rel": "uses",
+        "to": "grp.permutations.cayley",
+        "reason": "The holomorph is the normaliser in Sym(G) of the image of the Cayley embedding."
+      },
+      {
+        "from": "grp.products.centraliser-of-regular-representation",
+        "rel": "equivalent-to",
+        "to": "grp.permutations.regular-representations-centralise",
+        "reason": "Part 1 here is part 2 there, the centraliser of the left translations is the group of right translations; this lesson adds the intersection and a second proof."
+      },
+      {
+        "from": "grp.products.holomorph-of-cyclic",
+        "rel": "generalises",
+        "to": "grp.products.affine-group",
+        "reason": "For n prime the maps x -> ax + b of Z/n are the affine group of the field F_p; for composite n the ring Z/n is not a field and the holomorph is the correct generalisation."
+      },
+      {
+        "from": "grp.products.holomorph-of-cyclic",
+        "rel": "illuminates",
+        "to": "grp.zoo.f20",
+        "reason": "The Frobenius group of order 20 is the holomorph of C_5, and it is the normaliser of a 5-cycle in S_5."
+      },
+      {
+        "from": "grp.products.holomorph-of-elementary-abelian",
+        "rel": "specialises",
+        "to": "grp.products.holomorph",
+        "reason": "AGL_n(F_p) is the holomorph of C_p^n, because the automorphisms of C_p^n are the invertible linear maps."
+      },
+      {
+        "from": "grp.products.automorphisms-become-inner",
+        "rel": "illuminates",
+        "to": "grp.homs.characteristic-subgroup",
+        "reason": "A subgroup is characteristic in G exactly when its copy is normal in Hol(G), so characteristic is normality seen from a larger group."
+      },
+      {
+        "from": "grp.products.holomorph-of-complete-group",
+        "rel": "uses",
+        "to": "grp.permutations.complete-group",
+        "reason": "The hypothesis is that G is complete, as defined there; S_n for n other than 2 and 6 supplies the examples."
+      },
+      {
+        "from": "grp.products.holomorph-of-complete-group",
+        "rel": "specialises",
+        "to": "grp.series.complete-normal-subgroup-is-a-direct-factor",
+        "reason": "Proof B applies to the copy of G in Hol(G) the argument that a complete normal subgroup is a direct factor with its centraliser as the other factor."
+      },
+      {
+        "from": "grp.products.normaliser-of-regular-subgroup",
+        "rel": "generalises",
+        "to": "grp.products.holomorph-as-normaliser",
+        "reason": "Any regular subgroup R of Sym(X) becomes the group of left translations of R once X is identified with R, so its normaliser is a copy of Hol(R)."
+      },
+      {
+        "from": "grp.products.normaliser-of-regular-subgroup",
+        "rel": "uses",
+        "to": "grp.actions.regular-is-the-group-itself",
+        "reason": "The identification of X with R through a base point is the statement that a regular action is the action of the group on itself."
+      },
+      {
+        "from": "grp.products.false-isomorphic-holomorphs",
+        "rel": "uses",
+        "to": "grp.zoo.dic3",
+        "reason": "The witness is the pair D_6 and the dicyclic group of order 12."
+      },
+      {
+        "from": "grp.products.holomorph-of-elementary-abelian",
+        "rel": "contrasts-with",
+        "to": "grp.linear.false-affine-line-is-holomorph-for-prime-powers",
+        "reason": "For q = p^n with n > 1 the affine group of the line F_q is a proper subgroup of the holomorph AGL_n(F_p) of the additive group of F_q."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/holomorph.py"
+      ],
+      "attack": {
+        "date": "2026-12-10",
+        "objections": 3,
+        "open": 0,
+        "note": "Mathematical audit and independent SageMath checks of regular normalisers and the dicyclic twist."
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 157,
+      "last": 169,
+      "text": "# The holomorph\n\nEvery group $G$ sits inside the group $\\mathrm{Sym}(G)$ of all permutations of its own elements, as the left translations $x \\mapsto gx$. The automorphisms of $G$ are permutations of the same set. This lesson puts the two kinds of permutation together and asks what group they generate, and how it sits inside $\\mathrm{Sym}(G)$.\n\n**Conventions.** $\\mathrm{Sym}(X)$ is the group of all permutations of a set $X$, and maps are composed from right to left: $\\sigma\\tau$ is \"first $\\tau$, then $\\sigma$\". For a group $G$ and $g \\in G$, the *left translation* $\\lambda(g)$ and the *right translation* $\\rho(g)$ are the permutations $\\lambda(g)(x) = gx$ and $\\rho(g)(x) = x g^{-1}$ of $G$, as in [[grp.permutations.regular-representation]]; both $\\lambda$ and $\\rho$ are injective homomorphisms $G \\to \\mathrm{Sym}(G)$ ([[grp.permutations.cayley]]). Throughout,\n\n$$L = \\lambda(G), \\qquad R = \\rho(G), \\qquad c_g : x \\mapsto g x g^{-1}, \\qquad \\operatorname{Inn}(G) = \\lbrace c_g : g \\in G \\rbrace .$$\n\nAn automorphism of $G$ is in particular a permutation of the set $G$, so $\\operatorname{Aut}(G)$ is a subgroup of $\\mathrm{Sym}(G)$; it fixes the point $e$. A group with identity written $0$ and operation $+$ is treated in the same way, with translations $x \\mapsto x + b$.\n\n## Two cases first"
+    },
+    {
+      "first": 210,
+      "last": 211,
+      "text": "## Statements"
+    },
+    {
+      "first": 348,
+      "last": 349,
+      "text": "## Proofs"
+    },
+    {
+      "first": 597,
+      "last": 598,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 704,
+      "last": 705,
+      "text": "## Exercises"
+    },
+    {
+      "first": 1300,
+      "last": 1396,
+      "text": "## Techniques in this lesson\n\n**[[tech.act-on-itself-by-translation]]: let the group act on its own elements by left multiplication, so that it becomes a group of permutations of itself.** The whole lesson takes place inside $\\mathrm{Sym}(G)$, with $G$ present as $L = \\lambda(G)$. Where else: [[grp.permutations.cayley]]; [[grp.permutations.order-twice-odd]], where the sign of a translation is used; [[grp.cosets.lagrange]], where the orbits of a subgroup of $L$ are its cosets.\n\n**[[tech.left-and-right-translations-commute]]: a group acts on itself from the left and from the right, the two actions commute, and each is the centraliser of the other; so $G \\times G$ acts on $G$ by $x \\mapsto gxh^{-1}$, and conjugation is the diagonal.** Used in [[grp.products.centraliser-of-regular-representation]], in the proof of [[grp.products.left-and-right-translations]], in Proof A of [[grp.products.holomorph-of-complete-group]], and in Exercises 5 and 6. Where else: [[grp.permutations.regular-representations-centralise]]; [[grp.cosets.double-coset]], where the same two-sided action of $H \\times K$ on $G$ has the double cosets as orbits; [[grp.products.central-product]], of which $(G \\times G)/\\Delta_Z$ is an instance. This technique is not yet in the registry; it is proposed in the cluster's `proposals.yaml`.\n\n**[[tech.frattini-argument]]: when a subgroup carries a point to every point, correct any element by an element of that subgroup so that it fixes the point.** Used in Proof A of [[grp.products.holomorph-as-normaliser]] ($N = L \\cdot N_e$, and $N_e$ turns out to be $\\operatorname{Aut}(G)$), in Proof B of [[grp.products.centraliser-of-regular-representation]] (correct by a right translation), and in Exercise 9(a), where a translation moves the first point to $e$. Where else: [[grp.sylow.frattini-argument]]; [[grp.actions.transitive-subgroup-factorisation]]; Proof B of [[grp.products.point-stabiliser-normal-complement]].\n\n**[[tech.act-on-normal-subgroup-by-automorphisms]]: let a normaliser act on its subgroup by conjugation; the kernel is the centraliser, and the image is limited by the automorphism group.** Used in Proof B of [[grp.products.holomorph-as-normaliser]], in Proof B of [[grp.products.holomorph-of-complete-group]] and in Exercise 13(b). Where else: [[grp.homs.n-over-c]]; [[grp.products.unique-nontrivial-action-of-prime]]; Exercise 19 of [[lesson.grp.products.semidirect-families]].\n\n**[[tech.realise-inside-a-concrete-group]]: model a group as permutations or as affine maps, and compute there.** Used in the pair, in [[grp.products.holomorph-of-cyclic]] and [[grp.products.holomorph-of-elementary-abelian]], where the abstract pairs $(g, a)$ become maps $x \\mapsto ax + b$ and $v \\mapsto Mv + w$, and in Exercises 2, 4, 13 and 17. Where else: [[grp.products.affine-group]]; [[grp.zoo.dn-vertex-labelling]]; [[grp.products.order-pq-inside-affine-group]].\n\n**[[tech.transport-structure-along-an-isomorphism]]: carry a statement across a bijection or an isomorphism instead of proving it again.** Used in [[grp.products.normaliser-of-regular-subgroup]] (from $\\mathrm{Sym}(T)$ to $\\mathrm{Sym}(X)$), in part 4 of Proof A of [[grp.products.holomorph-as-normaliser]] (from $L$ to $R$ by inversion), in part 3 of [[grp.products.holomorph-of-cyclic]], and in Exercise 19(c). Where else: Proof B of [[grp.permutations.regular-representations-centralise]]; [[grp.products.semidirect-relabel-factors]]; [[grp.cosets.conjugation-preserves-structure]].\n\n**[[tech.compare-sizes-to-force-equality]]: prove an inclusion, or injectivity, between finite sets of the same size and let the count finish.** Used in the pair (24 affine maps among 24 permutations), in [[grp.products.false-isomorphic-holomorphs]] (a subgroup of order $144$ in a group of order $144$), in the finite remarks after Proof B of the centraliser theorem and Proof A on complete groups, and in Exercise 19(c). Where else: [[grp.products.semidirect-finite-criterion]]; [[grp.products.crt]]; Proof B of [[grp.products.dihedral-as-semidirect]].\n\n**[[tech.recognise-a-product-from-inside]]: a normal subgroup and a subgroup with trivial intersection and full product give a semidirect product, direct when both are normal.** Used in part 3 of [[grp.products.holomorph-as-normaliser]] ($N = L \\rtimes \\operatorname{Aut}(G)$), in [[grp.products.left-and-right-translations]], in both proofs of [[grp.products.holomorph-of-complete-group]], and in Exercises 17 and 20. Where else: [[grp.products.internal-semidirect-product]]; [[grp.products.internal-direct-product]]; [[grp.sylow.order-pq]].\n\n**[[tech.check-on-generators]]: a property such as \"normalises $T$\" or \"agrees with another homomorphism\" need only be checked on generators.** Used in the remark after the proof of [[grp.products.automorphisms-become-inner]], and in Exercises 5, 13(b) and 19(b). Where else: [[grp.products.semidirect-centre.proof-test-on-two-kinds-of-generator]]; [[grp.homs.determined-on-generators]]; [[grp.cosets.normality-on-generators]].\n\n**[[tech.interpret-the-fixed-points]]: translate \"fixed\" into the language of the group: fixed under conjugation by a subgroup means commuting with it, or normalised by it.** Used in Proof B of [[grp.products.centre-of-holomorph]] and in Exercises 10 and 20. Where else: [[grp.actions.fixed-point-congruence]]; [[grp.pgroups.centre-nontrivial]].\n\n**[[tech.let-the-group-act]]: find a set for the group to act on, and read the question off orbits and stabilisers.** Used in part 2 of [[grp.products.holomorph-as-normaliser]] (the holomorph acts on $G$ with point stabiliser $\\operatorname{Aut}(G)$), in the lemma of Proof B of the centraliser theorem, and in Exercises 9, 16 and 20. Where else: [[grp.actions.orbit-stabiliser]]; [[grp.actions.coset-action]].\n\n**[[tech.act-by-conjugation-on-subgroups]]: a subgroup has as many conjugates as the index of its normaliser.** Used in part 4 of [[grp.products.normaliser-of-regular-subgroup]], in [[grp.products.eg-normaliser-of-a-five-cycle]], and in Exercises 4(c), 12 and 18(c). Where else: [[grp.sylow.counting]]; [[grp.cosets.conjugates-of-subgroup-count]].\n\n**[[tech.pass-through-a-characteristic-subgroup]]: a subgroup defined without choices is carried to itself by every automorphism.** Used in Exercises 8, 9(b) and 13(a), and in Exercise 19(a) for the cyclic subgroup of index $2$. Part 2 of [[grp.products.automorphisms-become-inner]] explains the second half of the move: characteristic in $G$ means normal in $\\operatorname{Hol}(G)$, so it passes to any group in which $G$ is normal. Where else: [[grp.homs.characteristic-in-normal]]; [[grp.pgroups.normal-meets-centre]].\n\n**[[tech.distinguish-by-an-invariant]]: show two groups are not isomorphic by computing something an isomorphism preserves.** Used in [[grp.products.false-isomorphic-holomorphs]] (elements of order $4$; and for the two holomorphs of order $64$), in [[grp.products.false-holomorph-is-g-times-g]] (the order of the centre), and in Exercises 7(a) and 17(b). Where else: [[grp.homs.isomorphism-invariants]]; [[grp.classification.order-12-five-distinct]].\n\n**[[tech.do-linear-algebra-over-fp]]: treat an elementary abelian $p$-group as a vector space over $\\mathbb{F}_p$.** Used in the pair, in [[grp.products.holomorph-of-elementary-abelian]] and in Exercises 3, 7(c) and 9(c). Where else: [[grp.products.aut-of-elementary-abelian]]; [[grp.pgroups.elementary-abelian]]; [[grp.pgroups.burnside-basis]].\n\n**[[tech.identify-a-quotient-by-a-surjection]]: to identify a quotient, build a surjection with the right kernel.** Used in the proof of [[grp.products.left-and-right-translations]], twice: for $(G \\times G)/\\Delta_Z \\cong LR$ and for $N/LR \\cong \\operatorname{Aut}(G)/\\operatorname{Inn}(G)$. Where else: [[grp.homs.first-isomorphism]]; [[grp.homs.inner-automorphisms]], where $G/Z(G) \\cong \\operatorname{Inn}(G)$ is found in this way.\n\n**[[tech.count-elements-by-order]]: sort the elements of a finite group by their order.** Used in Exercise 2 and, through it, in Exercise 17. Where else: [[grp.products.order-in-product]]; [[grp.zoo.eg-order-statistics-of-order-12]].\n\n**[[tech.assemble-from-normal-subgroup-and-quotient]]: deduce a property of a group from the same property of a normal subgroup and of the quotient.** Used in Exercise 14, for solvability of $\\operatorname{Hol}(G)$ from $G$ and $\\operatorname{Aut}(G)$. Where else: [[grp.solvable.closure-properties]]; [[grp.homs.extension-closed-class]].\n\n**[[tech.trap-a-commutator-in-two-normal-subgroups]]: a commutator of elements of two normal subgroups lies in both.** Used in Exercise 18, in the test on $S_3$. Where else: [[grp.products.normal-trivial-intersection-commute]]; [[grp.cosets.disjoint-normals-commute]].\n\n**[[tech.search-the-small-groups-first]] and [[tech.tabulate-and-guess]]: test a statement on the standard small groups; compute a run of cases and look for the pattern.** Used for the witnesses of the false statements, in Exercises 7(a) and 14, and in Exercise 18. Where else: [[grp.zoo.counterexamples]]; [[grp.products.count-semidirect-products]].\n\n## Connections\n\n*Inside the cluster.* The holomorph is a semidirect product ([[grp.products.semidirect-product]]) in which the acting group is as large as it can be: every semidirect product $G \\rtimes_\\varphi H$ with $\\varphi$ injective is a subgroup $G \\rtimes \\varphi(H)$ of $\\operatorname{Hol}(G)$. The affine groups of the previous lesson are holomorphs: $\\operatorname{Aff}(\\mathbb{F}_p) = \\operatorname{Hol}(C_p)$ and $AGL_n(\\mathbb{F}_p) = \\operatorname{Hol}(C_p^n)$ ([[grp.products.affine-group]]). The dihedral groups $D_3$, $D_4$, $D_6$ and $D_\\infty$ are the holomorphs of $C_3$, $C_4$, $C_6$ and $\\mathbb{Z}$, and every $D_n$ with $n \\ge 3$ is the relative holomorph $C_n \\rtimes \\lbrace \\pm 1 \\rbrace$ ([[grp.products.dihedral-as-semidirect]]). The decomposition $S_4 = V \\rtimes S_3$ is $\\operatorname{Hol}(V_4)$ ([[grp.products.sn-as-semidirect]]). For complete groups the holomorph is a direct product, $G \\times G$; in general the two-sided translations form $(G \\times G)/\\Delta_Z$, a central product of $G$ with itself ([[grp.products.central-product]]). When two injective homomorphisms $\\varphi, \\psi : H \\to \\operatorname{Aut}(G)$ have images that are conjugate in $\\operatorname{Aut}(G)$, say $\\psi(H) = a\\,\\varphi(H)\\,a^{-1}$, the relative holomorphs $G \\rtimes \\varphi(H)$ and $G \\rtimes \\psi(H)$ are conjugate by $(e, a)$ inside the holomorph, so the two semidirect products are isomorphic; this is the idea behind [[grp.products.semidirect-isomorphism-criterion]].\n\n*What the results use.* Cayley's theorem and the two regular representations ([[grp.permutations.cayley]], [[grp.permutations.regular-representation]]) supply the ambient group $\\mathrm{Sym}(G)$. Part 1 of the centraliser theorem here is the same statement as parts 2 and 3 of [[grp.permutations.regular-representations-centralise]]. Proof B of the normaliser theorem is an instance of [[grp.homs.n-over-c]]. The identification of the automorphism groups uses [[grp.homs.aut-of-cyclic]] and [[grp.products.aut-of-elementary-abelian]]. The theorem on complete groups uses the notion defined in [[grp.permutations.complete-group]], and its Proof B is the argument of [[grp.series.complete-normal-subgroup-is-a-direct-factor]]. The theorem on regular subgroups rests on the identification of a regular action with the group itself, planned as [[grp.actions.regular-is-the-group-itself]].\n\n*What they illuminate.* A subgroup is characteristic in $G$ exactly when it is normal in $\\operatorname{Hol}(G)$; so the notion of [[grp.homs.characteristic-subgroup]] is normality in the largest group that acts on $G$ by automorphisms and contains it. The Frobenius group of order $20$ ([[grp.zoo.f20]]) is $\\operatorname{Hol}(C_5)$ and is the normaliser of a $5$-cycle in $S_5$. The automorphism group of $D_n$ is $\\operatorname{Hol}(C_n)$ ([[grp.zoo.dn-automorphisms]]). The planned theorem on a regular normal subgroup of a permutation group ([[grp.permutations.regular-normal-subgroup]]) says that such a group lies in the holomorph of that subgroup, which is part 2 of [[grp.products.normaliser-of-regular-subgroup]] read from the other side.\n\n*What uses them.* The mixed sheet and the lesson on wreath products meet the holomorph again: $M(S_3) = \\operatorname{Hol}(S_3) \\rtimes \\langle \\iota \\rangle$ of Exercise 18 is $S_3 \\wr C_2$ ([[grp.products.wreath-product]]). Outside the cluster, the holomorph is the group in which a stability argument for automorphisms is carried out in [[grp.nilpotent.stability-group-nilpotent.proof-three-subgroups-in-the-holomorph]].\n\n*Easily confused.* $\\operatorname{Hol}(G)$ is not $G \\times \\operatorname{Aut}(G)$: the copy of $\\operatorname{Aut}(G)$ is normal only when it is trivial (Exercise 7(d)). The centraliser of the left translations is the group of right translations, not the left translations themselves, unless $G$ is abelian. The holomorph of a product is not the product of the holomorphs unless the orders are coprime. For a prime power $q = p^n$ with $n > 1$, the holomorph of the additive group of $\\mathbb{F}_q$ is $AGL_n(\\mathbb{F}_p)$, not $\\operatorname{Aff}(\\mathbb{F}_q)$ ([[grp.linear.false-affine-line-is-holomorph-for-prime-powers]]). And the holomorph does not determine the group: $D_6$ and the dicyclic group of order $12$ have isomorphic holomorphs.\n\n## Check record\n\n**Mathematical audit, 10 December 2026.** Re-derived the normaliser and centraliser formulas, reviewed the statements and exercise solutions, and ran the existing Python check and the independent SageMath check. The writer's own doubts are in `notes/11-holomorph.writer.md`.\n\n**Script.** `checks/holomorph.py` (plain Python, standard library only; about twenty seconds) builds each group as a multiplication table, finds all its automorphisms from the images of generators, forms the holomorph as a set of permutations $x \\mapsto g\\,a(x)$, and asserts the following.\n\nUnits marked `script`, all of whose concrete claims it asserts:\n\n- the pair: the composition and conjugation rules on $\\mathbb{Z}/5$, the $24$ maps of the four-group, the worked $3$-cycle, and that in both cases the maps fixing the zero element are the automorphisms;\n- [[grp.products.eg-holomorphs-of-small-cyclic-groups]]: the orders, the dihedral relation for $n = 3, 4, 6$, the centre and the normal subgroup of order $6$ of $\\operatorname{Hol}(C_6)$;\n- [[grp.products.eg-holomorph-is-everything]] for the $19$ groups of order at most $11$ (the general argument for groups with at least five elements is in the text and is not asserted);\n- [[grp.products.eg-holomorphs-of-small-nonabelian-groups]]: the orders $36$, $64$, $192$, $144$, $1344$ and the element orders of $\\operatorname{Hol}(S_3)$;\n- [[grp.products.eg-normaliser-of-a-five-cycle]], and the normaliser of an $n$-cycle for $n = 2, \\dots, 8$ by running through $S_n$;\n- [[grp.products.false-isomorphic-holomorphs]]: $\\alpha$, $\\tau$, the relations, that $T$ is regular, dicyclic by its relations and normal in the holomorph of $D_6$; that $\\mathrm{Dic}_3$ has $12$ automorphisms; that the holomorph of $\\mathrm{Dic}_3$, carried to $D_6$ along the bijection $u \\mapsto u(e)$, is equal as a set of permutations to the holomorph of $D_6$; and the claim about orders at most $11$ (the holomorph orders coincide only for $C_4 \\times C_2$ and $D_4$, whose holomorphs have $36$ and $20$ elements of order $4$);\n- the witnesses of [[grp.products.false-regular-self-centralising]], [[grp.products.false-holomorph-of-product]], [[grp.products.false-holomorph-centreless]], [[grp.products.false-holomorph-is-g-times-g]] and [[grp.products.false-normaliser-of-any-copy-is-the-holomorph]];\n- the answers to Exercises 1, 2, 3, 4, 5, 6, 8, 12, 14 (for all groups of order at most $8$) and 17, and the step faulted in Exercise 11 (on $S_3$).\n\nSome of these units also contain a general sentence that the script does not assert in general, each argued in the text: that the normaliser of a $p$-cycle in $S_p$ is a copy of $\\operatorname{Aff}(\\mathbb{F}_p)$ for every prime $p$, in [[grp.products.eg-normaliser-of-a-five-cycle]] (asserted for $p = 2, 3, 5, 7$); the formula $|\\operatorname{Hol}(D_n)| = 2n \\cdot n\\varphi(n)$ in [[grp.products.eg-holomorphs-of-small-nonabelian-groups]] (asserted for $n = 3, 4, 6$); the remark on groups with exactly one element of order $2$ in [[grp.products.false-holomorph-centreless]] (asserted for $C_n$ with $n \\le 40$, $Q_8$ and $\\mathrm{Dic}_3$); the truth for coprime orders in [[grp.products.false-holomorph-of-product]] (orders only, for five pairs of cyclic groups); part (b) of Exercise 3, which quotes [[grp.products.eg-holomorph-is-everything]]; and the remark on central products at the end of Exercise 6 (element orders only).\n\nInstances only, which do not earn the mark `script` because the unit's claim is general:\n\n- [[grp.products.holomorph]] and parts 1, 2 and 4 of [[grp.products.holomorph-as-normaliser]] for the $19$ groups of order at most $11$; part 3, by running through all of $\\mathrm{Sym}(G)$, for the $14$ groups of order at most $8$;\n- [[grp.products.centraliser-of-regular-representation]] for order at most $8$; [[grp.products.left-and-right-translations]] for order at most $11$;\n- [[grp.products.holomorph-of-cyclic]] for $n \\le 12$; [[grp.products.automorphisms-become-inner]], part 2, for the groups of order at most $9$ except $C_2^3$; [[grp.products.centre-of-holomorph]] for the same groups and for $C_n$ with $n \\le 40$;\n- [[grp.products.holomorph-of-complete-group]] for $S_3$ only; [[grp.products.holomorph-of-elementary-abelian]] for $C_2^2$, $C_2^3$, $C_3^2$; [[grp.products.normaliser-of-regular-subgroup]], part 4, for the regular subgroups of $S_4$ and $S_6$;\n- Exercise 7(a) on $S_3$; Exercise 9(a) to (c) for the groups of order at most $11$; Exercise 10 for $n \\le 40$; Exercise 13 for $n = 3, 5, 7, 9, 15$; the orders in Exercise 18(b) and under \"Further data\", by running through $\\mathrm{Sym}(G)$ for eight groups of order at most $8$, and that the conjugates of $L$ under $M(G)$ number $[M(G) : N(G)]$ for those groups; Exercise 19 for $m = 3, 4, 5$ in both directions; Exercise 20 for the groups of order at most $11$ except $C_2^3$. These exercises have no `script` mark.\n\nNot touched by the script: [[grp.products.eg-holomorph-of-the-integers]]; the infinite cases of every theorem; Exercise 7(b), (c), (d); Exercise 9(d); Exercises 15 and 16, which restate proofs; the proof in Exercise 18(c).\n\n**Departures from the plan.**\n\n- Three statements are added: [[grp.products.left-and-right-translations]] (an exercise theme in the plan, made a theorem because the theorem on complete groups rests on it), [[grp.products.centre-of-holomorph]] (the plan asked only for the centre of $\\operatorname{Hol}(C_n)$) and [[grp.products.normaliser-of-regular-subgroup]] (needed for the plan's own example on $n$-cycles, theme on regular subgroups of $S_4$, and witness on isomorphic holomorphs).\n- [[grp.products.holomorph-as-normaliser]] gains parts 1, 2 and 4; [[grp.products.centraliser-of-regular-representation]] gains part 3; [[grp.products.automorphisms-become-inner]] gains part 3; [[grp.products.holomorph-of-cyclic]] gains part 3.\n- The plan's proof of the theorem on complete groups compares orders, which covers finite groups only. Proof A here needs no count and the theorem is stated for all groups; the count is kept as a remark. The same holds for the plan's second proof of the centraliser theorem.\n- Proofs added: a second proof of the normaliser theorem, two proofs for the centre, a second proof for complete groups, and proofs for the added statements.\n- The plan's theme that $\\operatorname{Hol}(C_8)$ contains $D_8$, the semidihedral and the modular group \"as its three subgroups $C_8 \\rtimes C_2$\" is false as worded: there are five subgroups of that shape. Exercise 17 states it for the three subgroups of index $2$ that contain the translations, and exhibits a fourth.\n- False statements added: [[grp.products.false-holomorph-is-g-times-g]] and [[grp.products.false-normaliser-of-any-copy-is-the-holomorph]]; a second witness is added to [[grp.products.false-holomorph-of-product]].\n- Exercise themes moved or reshaped: the identification of $\\operatorname{Hol}(C_n)$ for $n \\le 8$ is an example, with the element orders in Exercise 2; the list of the $36$ permutations of $\\operatorname{Hol}(S_3)$ is described in an example and not set as an exercise; \"$\\operatorname{Hol}(G)$ determines $G$\" is a false-statement unit and Exercise 19, not a part of Exercise 7; the theme on $\\operatorname{Hol}(C_p)$ is proved for all odd $n$ in Exercise 13 and does not use the classes of the affine group.\n- Exercises 11, 16, 19 and 20 are not among the plan's themes.\n- [[tech.rewrite-to-a-normal-form]] is in the plan but is not tagged: no proof or solution here makes that move.\n\n**Objections resolved.** Restricted the centraliser counting criterion to finite sets and derived the coset centraliser formula. Supplied the defining square relation in the dicyclic identification and clarified the hypothesis in Exercise 15."
+    }
+  ],
+  "units": [
+    "grp.products.pair-affine-maps-of-z5-and-of-the-four-group",
+    "grp.products.holomorph",
+    "grp.products.holomorph-as-normaliser",
+    "grp.products.centraliser-of-regular-representation",
+    "grp.products.left-and-right-translations",
+    "grp.products.holomorph-of-cyclic",
+    "grp.products.automorphisms-become-inner",
+    "grp.products.centre-of-holomorph",
+    "grp.products.holomorph-of-complete-group",
+    "grp.products.holomorph-of-elementary-abelian",
+    "grp.products.normaliser-of-regular-subgroup",
+    "grp.products.holomorph-as-normaliser.proof-fix-the-identity-then-read-off",
+    "grp.products.holomorph-as-normaliser.proof-conjugation-action-with-kernel-the-centraliser",
+    "grp.products.centraliser-of-regular-representation.proof-determined-by-image-of-identity",
+    "grp.products.centraliser-of-regular-representation.proof-centraliser-of-transitive-is-semiregular",
+    "grp.products.left-and-right-translations.proof-evaluate-at-the-identity",
+    "grp.products.holomorph-of-cyclic.proof-automorphisms-are-multiplications",
+    "grp.products.automorphisms-become-inner.proof-conjugate-by-one-a",
+    "grp.products.centre-of-holomorph.proof-read-off-the-three-conditions",
+    "grp.products.centre-of-holomorph.proof-central-means-in-the-centraliser-of-the-translations",
+    "grp.products.holomorph-of-complete-group.proof-left-times-right",
+    "grp.products.holomorph-of-complete-group.proof-a-complete-normal-subgroup-splits-off",
+    "grp.products.holomorph-of-elementary-abelian.proof-automorphisms-are-linear",
+    "grp.products.normaliser-of-regular-subgroup.proof-identify-the-points-with-the-group",
+    "grp.products.eg-holomorphs-of-small-cyclic-groups",
+    "grp.products.eg-holomorph-of-the-integers",
+    "grp.products.eg-holomorph-is-everything",
+    "grp.products.eg-holomorphs-of-small-nonabelian-groups",
+    "grp.products.eg-normaliser-of-a-five-cycle",
+    "grp.products.false-isomorphic-holomorphs",
+    "grp.products.false-regular-self-centralising",
+    "grp.products.false-holomorph-of-product",
+    "grp.products.false-holomorph-centreless",
+    "grp.products.false-holomorph-is-g-times-g",
+    "grp.products.false-normaliser-of-any-copy-is-the-holomorph",
+    "x.grp.products.holomorph.01",
+    "x.grp.products.holomorph.02",
+    "x.grp.products.holomorph.03",
+    "x.grp.products.holomorph.04",
+    "x.grp.products.holomorph.05",
+    "x.grp.products.holomorph.06",
+    "x.grp.products.holomorph.07",
+    "x.grp.products.holomorph.08",
+    "x.grp.products.holomorph.09",
+    "x.grp.products.holomorph.10",
+    "x.grp.products.holomorph.11",
+    "x.grp.products.holomorph.12",
+    "x.grp.products.holomorph.13",
+    "x.grp.products.holomorph.14",
+    "x.grp.products.holomorph.15",
+    "x.grp.products.holomorph.16",
+    "x.grp.products.holomorph.17",
+    "x.grp.products.holomorph.18",
+    "x.grp.products.holomorph.19",
+    "x.grp.products.holomorph.20"
+  ]
+}

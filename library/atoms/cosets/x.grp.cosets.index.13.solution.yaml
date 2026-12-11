@@ -1,0 +1,35 @@
+id: x.grp.cosets.index.13.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** (a) $k = 3$; $g^4 \notin H$. (b) $k = 2$; $g^4 \in H$. (c) $k = 4$; $g^4 \in H$.
+
+  Two permutations $\sigma, \tau$ lie in the same left coset of $H$ exactly when $\tau^{-1}\sigma \in H$, that is $\tau^{-1}\sigma(4) = 4$, that is $\sigma(4) = \tau(4)$. So $g^k \in H = eH$ exactly when $g^k(4) = 4$, and the least such $k$ is the length of the cycle of $g$ through $4$.
+
+  (a) The cycle through $4$ has length $3$. Since $g^3 = e$, $g^4 = g$, which moves $4$.
+  (b) The cycle through $4$ is $(3\,4)$, of length $2$; $g^4 = e \in H$.
+  (c) The cycle has length $4$; $g^4 = e \in H$.
+
+  In each case $k \le 4 = [S_4 : H]$, as [[grp.cosets.power-lands-in-finite-index]] says, and $k$ is the number of distinct cosets among $H, gH, g^2H, \dots$, as Proof B says. Part (a) is a second witness for [[grp.cosets.false-index-power-lands]].
+source:
+  path: lessons/groups/cosets/03-index.md
+  first: 621
+  last: 644
+solves: x.grp.cosets.index.13
+techniques:
+- atom: tech.turn-coset-equality-into-membership
+  citation: '[[tech.turn-coset-equality-into-membership]].'
+references:
+- grp.actions.orbit-stabiliser
+- grp.cosets.false-index-power-lands
+- grp.cosets.power-lands-in-finite-index
+- grp.cosets.quotient-group
+- tech.turn-coset-equality-into-membership
+annotations:
+  technique_note:
+  - '[[tech.turn-coset-equality-into-membership]].'
+  related_uses:
+  - Identifying the left cosets of a point stabiliser with the points is [[grp.actions.orbit-stabiliser]];
+    the same identification turns the cosets of $H$ into the four points here. [[tech.turn-coset-equality-into-membership]]
+    is also the first step of [[grp.cosets.quotient-group]].

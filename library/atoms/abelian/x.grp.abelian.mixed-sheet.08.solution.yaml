@@ -1,0 +1,38 @@
+id: x.grp.abelian.mixed-sheet.08.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **The missing step.** $|G[h]| = h$.
+
+  *Reason.* $|G| = hm$ with $h$ and $m$ coprime, and $x^{hm} = e$ for every $x \in G$. So part 3 of [[grp.abelian.coprime-splitting]] applies and gives $|G[h]| = h$ and $|G[m]| = m$.
+
+  *The same from first principles.* Write $1 = uh + vm$. Every $x \in G$ is $x = x^{vm} \cdot x^{uh}$ with $(x^{vm})^h = e$ and $(x^{uh})^m = e$, so $G = G[h]\,G[m]$; and an element of $G[h] \cap G[m]$ has order dividing both $h$ and $m$, so it is $e$. Hence $|G[h]| \cdot |G[m]| = hm$. If a prime $q$ divides $|G[h]|$, then $G[h]$ has an element of order $q$ ([[grp.abelian.cauchy-abelian]]), and $q$ divides $h$; so $|G[h]|$ is prime to $m$, and likewise $|G[m]|$ is prime to $h$. Then $|G[h]|$ divides $hm$ and is prime to $m$, so it divides $h$; likewise $|G[m]|$ divides $m$; and the product is $hm$. So $|G[h]| = h$.
+
+  *What the statement gives.* A subgroup of a finite abelian group whose order is prime to its index is determined by its order, so every automorphism of $G$ maps it to itself. In the same way $G[m]$ is the only subgroup of order $m$; it is the only complement of $H$, and $G = H \times G[m]$.
+source:
+  path: lessons/groups/abelian/13-mixed-sheet.md
+  first: 437
+  last: 461
+solves: x.grp.abelian.mixed-sheet.08
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.compare-sizes-to-force-equality]] in step (3); [[tech.squeeze-by-coprime-divisibility]]
+    in the argument from first principles.'
+- atom: tech.squeeze-by-coprime-divisibility
+  citation: '[[tech.compare-sizes-to-force-equality]] in step (3); [[tech.squeeze-by-coprime-divisibility]]
+    in the argument from first principles.'
+references:
+- grp.abelian.cauchy-abelian
+- grp.abelian.coprime-splitting
+- grp.abelian.primary-decomposition-unique
+- grp.solvable.hall-existence
+- tech.compare-sizes-to-force-equality
+- tech.squeeze-by-coprime-divisibility
+annotations:
+  technique_note:
+  - '[[tech.compare-sizes-to-force-equality]] in step (3); [[tech.squeeze-by-coprime-divisibility]] in
+    the argument from first principles.'
+  related_uses:
+  - '[[grp.abelian.primary-decomposition-unique]] is the case $h = p^e$; for groups that are not abelian
+    the corresponding statement is about normal Hall subgroups ([[grp.solvable.hall-existence]]).'

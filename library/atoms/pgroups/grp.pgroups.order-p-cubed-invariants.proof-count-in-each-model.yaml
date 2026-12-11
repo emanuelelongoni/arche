@@ -1,0 +1,97 @@
+id: grp.pgroups.order-p-cubed-invariants.proof-count-in-each-model
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof of the table of invariants.**
+
+  *Idea.* Count elements of order $p$ through the subgroup they form, when they form one; divide by $p - 1$ to count subgroups of order $p$; count subgroups of order $p^2$ as cyclic ones plus elementary ones, or as maximal subgroups.
+
+  *Subgroups of order $p$.* In any group, a subgroup of order $p$ consists of $e$ and $p - 1$ elements of order $p$, each of which generates it, and two different ones meet only in $e$ (Lagrange). So the number of subgroups of order $p$ is the number of elements of order $p$ divided by $p - 1$. This gives the column of subgroups of order $p$ (and of order $2$) from the column of elements of order $p$ (and of order $2$).
+
+  *$C_{p^3}$.* A cyclic group of order $n$ has exactly one subgroup of each order $d$ dividing $n$, and exactly $\varphi(d)$ elements of order $d$ ([[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.order-of-power]]). With $\varphi(p^k) = p^k - p^{k-1}$ this gives $p - 1$, $p^2 - p$, $p^3 - p^2$ elements of orders $p$, $p^2$, $p^3$, one subgroup of order $p$ and one of order $p^2$. For $p = 2$: $1$, $2$, $4$.
+
+  *$C_{p^2} \times C_p$.* Its elements of order dividing $p$ form a subgroup $\Omega_1$ of order $p^2$, by part 4 of [[grp.pgroups.omega-and-p-th-powers]] (two cyclic factors). So it has $p^2 - 1$ elements of order $p$, and the other $p^3 - p^2$ have order $p^2$, the exponent. A subgroup of order $p^2$ is $C_{p^2}$ or $C_p \times C_p$ ([[grp.pgroups.order-p-squared-classification]]). Each cyclic one contains $p^2 - p$ elements of order $p^2$, each element of order $p^2$ generates exactly one, so there are $(p^3 - p^2)/(p^2 - p) = p$ of them. One isomorphic to $C_p \times C_p$ consists of elements of order dividing $p$, so it lies in $\Omega_1$ and, having the same order, equals it: there is exactly one. In all $p + 1$. For $p = 2$: $3$ involutions, $4$ elements of order $4$, $3$ subgroups of order $4$.
+
+  *$C_p^3$.* Every element other than $e$ has order $p$. The numbers of subgroups of orders $p$ and $p^2$ are the Gaussian binomials $\binom{3}{1}_p = \binom{3}{2}_p = p^2 + p + 1$ ([[grp.pgroups.elementary-abelian-subgroup-count]]).
+
+  *The non-abelian groups for odd $p$.* Each has centre of order $p$ ([[grp.pgroups.centraliser-sandwich]]). $H_p$ has exponent $p$: an element is $I + N$ with $N$ strictly upper triangular, $N^3 = 0$, and $(I + N)^p = I + pN + \binom{p}{2} N^2 = I$ because $p$ divides $\binom{p}{2} = p \cdot \frac{p-1}{2}$ for odd $p$. So all $p^3 - 1$ non-identity elements have order $p$. In $C_{p^2} \rtimes C_p$ the element $(1, 0)$ has order $p^2$, so by [[grp.pgroups.omega-of-order-p-cubed]] the elements of order dividing $p$ form a subgroup of order $p^2$: there are $p^2 - 1$ elements of order $p$, and the remaining $p^3 - p^2$ have order $p^2$ (none has order $p^3$, the group not being cyclic). In both groups a subgroup of order $p^2$ has index $p$ and so is maximal ([[grp.pgroups.maximal-subgroups]]); $\Phi(G) = Z(G)$ has order $p$ ([[grp.pgroups.non-abelian-order-p-cubed-shape]]), so $G/\Phi(G)$ has order $p^2$, and the number of maximal subgroups is $(p^2 - 1)/(p - 1) = p + 1$ ([[grp.pgroups.maximal-subgroup-count]]).
+
+  *$D_4$ and $Q_8$.* In the notation of the proof at $p = 2$, the powers of $a$ contribute one element of order $2$ ($a^2$) and two of order $4$ ($a$, $a^3$), and each $a^i b$ squares to $b^2$. In $D_4$, $b^2 = e$: the four $a^i b$ are involutions, giving $5$ elements of order $2$ and $2$ of order $4$. In $Q_8$, $b^2 = a^2 \ne e$ and $(a^2)^2 = e$: the four $a^i b$ have order $4$, giving $1$ element of order $2$ and $6$ of order $4$. Both have $\Phi = Z$ of order $2$, hence $3$ subgroups of order $4$, by the same count as for odd $p$.
+
+  *$C_2^3$.* Seven involutions; $\binom{3}{1}_2 = \binom{3}{2}_2 = 7$. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/10-order-p-cubed.md
+  first: 430
+  last: 451
+cited_uses:
+- atom: grp.foundations.order-of-power
+  citation: '[[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.order-of-power]], [[grp.pgroups.omega-and-p-th-powers]],
+    [[grp.pgroups.order-p-squared-classification]], [[grp.pgroups.elementary-abelian-subgroup-count]],
+    [[grp.pgroups.centraliser-sandwich]], [[grp.pgroups.omega-of-order-p-cubed]], [[grp.pgroups.maximal-subgroups]],
+    [[grp.pgroups.non-abelian-order-p-cubed-shape]], [[grp.pgroups.maximal-subgroup-count]].'
+- atom: grp.foundations.subgroups-of-cyclic
+  citation: '[[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.order-of-power]], [[grp.pgroups.omega-and-p-th-powers]],
+    [[grp.pgroups.order-p-squared-classification]], [[grp.pgroups.elementary-abelian-subgroup-count]],
+    [[grp.pgroups.centraliser-sandwich]], [[grp.pgroups.omega-of-order-p-cubed]], [[grp.pgroups.maximal-subgroups]],
+    [[grp.pgroups.non-abelian-order-p-cubed-shape]], [[grp.pgroups.maximal-subgroup-count]].'
+- atom: grp.pgroups.centraliser-sandwich
+  citation: '[[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.order-of-power]], [[grp.pgroups.omega-and-p-th-powers]],
+    [[grp.pgroups.order-p-squared-classification]], [[grp.pgroups.elementary-abelian-subgroup-count]],
+    [[grp.pgroups.centraliser-sandwich]], [[grp.pgroups.omega-of-order-p-cubed]], [[grp.pgroups.maximal-subgroups]],
+    [[grp.pgroups.non-abelian-order-p-cubed-shape]], [[grp.pgroups.maximal-subgroup-count]].'
+- atom: grp.pgroups.elementary-abelian-subgroup-count
+  citation: '[[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.order-of-power]], [[grp.pgroups.omega-and-p-th-powers]],
+    [[grp.pgroups.order-p-squared-classification]], [[grp.pgroups.elementary-abelian-subgroup-count]],
+    [[grp.pgroups.centraliser-sandwich]], [[grp.pgroups.omega-of-order-p-cubed]], [[grp.pgroups.maximal-subgroups]],
+    [[grp.pgroups.non-abelian-order-p-cubed-shape]], [[grp.pgroups.maximal-subgroup-count]].'
+- atom: grp.pgroups.maximal-subgroup-count
+  citation: '[[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.order-of-power]], [[grp.pgroups.omega-and-p-th-powers]],
+    [[grp.pgroups.order-p-squared-classification]], [[grp.pgroups.elementary-abelian-subgroup-count]],
+    [[grp.pgroups.centraliser-sandwich]], [[grp.pgroups.omega-of-order-p-cubed]], [[grp.pgroups.maximal-subgroups]],
+    [[grp.pgroups.non-abelian-order-p-cubed-shape]], [[grp.pgroups.maximal-subgroup-count]].'
+- atom: grp.pgroups.maximal-subgroups
+  citation: '[[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.order-of-power]], [[grp.pgroups.omega-and-p-th-powers]],
+    [[grp.pgroups.order-p-squared-classification]], [[grp.pgroups.elementary-abelian-subgroup-count]],
+    [[grp.pgroups.centraliser-sandwich]], [[grp.pgroups.omega-of-order-p-cubed]], [[grp.pgroups.maximal-subgroups]],
+    [[grp.pgroups.non-abelian-order-p-cubed-shape]], [[grp.pgroups.maximal-subgroup-count]].'
+- atom: grp.pgroups.non-abelian-order-p-cubed-shape
+  citation: '[[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.order-of-power]], [[grp.pgroups.omega-and-p-th-powers]],
+    [[grp.pgroups.order-p-squared-classification]], [[grp.pgroups.elementary-abelian-subgroup-count]],
+    [[grp.pgroups.centraliser-sandwich]], [[grp.pgroups.omega-of-order-p-cubed]], [[grp.pgroups.maximal-subgroups]],
+    [[grp.pgroups.non-abelian-order-p-cubed-shape]], [[grp.pgroups.maximal-subgroup-count]].'
+- atom: grp.pgroups.omega-and-p-th-powers
+  citation: '[[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.order-of-power]], [[grp.pgroups.omega-and-p-th-powers]],
+    [[grp.pgroups.order-p-squared-classification]], [[grp.pgroups.elementary-abelian-subgroup-count]],
+    [[grp.pgroups.centraliser-sandwich]], [[grp.pgroups.omega-of-order-p-cubed]], [[grp.pgroups.maximal-subgroups]],
+    [[grp.pgroups.non-abelian-order-p-cubed-shape]], [[grp.pgroups.maximal-subgroup-count]].'
+- atom: grp.pgroups.omega-of-order-p-cubed
+  citation: '[[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.order-of-power]], [[grp.pgroups.omega-and-p-th-powers]],
+    [[grp.pgroups.order-p-squared-classification]], [[grp.pgroups.elementary-abelian-subgroup-count]],
+    [[grp.pgroups.centraliser-sandwich]], [[grp.pgroups.omega-of-order-p-cubed]], [[grp.pgroups.maximal-subgroups]],
+    [[grp.pgroups.non-abelian-order-p-cubed-shape]], [[grp.pgroups.maximal-subgroup-count]].'
+- atom: grp.pgroups.order-p-squared-classification
+  citation: '[[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.order-of-power]], [[grp.pgroups.omega-and-p-th-powers]],
+    [[grp.pgroups.order-p-squared-classification]], [[grp.pgroups.elementary-abelian-subgroup-count]],
+    [[grp.pgroups.centraliser-sandwich]], [[grp.pgroups.omega-of-order-p-cubed]], [[grp.pgroups.maximal-subgroups]],
+    [[grp.pgroups.non-abelian-order-p-cubed-shape]], [[grp.pgroups.maximal-subgroup-count]].'
+legacy_target: grp.pgroups.order-p-cubed-invariants
+references:
+- grp.foundations.order-of-power
+- grp.foundations.subgroups-of-cyclic
+- grp.pgroups.centraliser-sandwich
+- grp.pgroups.elementary-abelian-subgroup-count
+- grp.pgroups.maximal-subgroup-count
+- grp.pgroups.maximal-subgroups
+- grp.pgroups.non-abelian-order-p-cubed-shape
+- grp.pgroups.omega-and-p-th-powers
+- grp.pgroups.omega-of-order-p-cubed
+- grp.pgroups.order-p-squared-classification
+annotations:
+  uses_note:
+  - '[[grp.foundations.subgroups-of-cyclic]], [[grp.foundations.order-of-power]], [[grp.pgroups.omega-and-p-th-powers]],
+    [[grp.pgroups.order-p-squared-classification]], [[grp.pgroups.elementary-abelian-subgroup-count]],
+    [[grp.pgroups.centraliser-sandwich]], [[grp.pgroups.omega-of-order-p-cubed]], [[grp.pgroups.maximal-subgroups]],
+    [[grp.pgroups.non-abelian-order-p-cubed-shape]], [[grp.pgroups.maximal-subgroup-count]].'
+  packaging:
+  - Direct, group by group.

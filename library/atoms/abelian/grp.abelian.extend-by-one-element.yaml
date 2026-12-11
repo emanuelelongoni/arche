@@ -1,0 +1,17 @@
+id: grp.abelian.extend-by-one-element
+kind: statement
+cluster: abelian
+status: draft
+body: |-
+  **Lemma (extending a homomorphism by one element).** Let $G$ and $B$ be abelian groups, $K$ a subgroup of $G$, $g : K \to B$ a homomorphism and $x \in G$. The set $\lbrace m \in \mathbb{Z} : mx \in K \rbrace$ is a subgroup of $\mathbb{Z}$, so it is $n\mathbb{Z}$ for exactly one integer $n \ge 0$. Let $d \in B$. Then there is a homomorphism $g' : K + \langle x \rangle \to B$ with $g'|_K = g$ and $g'(x) = d$ if and only if
+
+  $$nd = g(nx) ,$$
+
+  and then there is exactly one, given by $g'(k + mx) = g(k) + md$ for $k \in K$ and $m \in \mathbb{Z}$. If $n = 0$ the condition reads $0 = g(0)$ and holds for every $d$.
+
+  So the extensions of $g$ to $K + \langle x \rangle$ correspond to the solutions $d$ of one equation in $B$. No hypothesis on $B$ is made here; divisibility of $B$ is what guarantees a solution.
+source:
+  path: lessons/groups/abelian/11-divisible.md
+  first: 196
+  last: 204
+references: []

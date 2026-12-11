@@ -1,0 +1,19 @@
+id: grp.order.well-defined-operation
+kind: statement
+cluster: order
+status: draft
+body: |-
+  **Theorem (operations on classes).** Let $X$ carry a binary operation, written $(x, y) \mapsto xy$. The following are equivalent.
+
+  - (a) There is a binary operation on $X/{\sim}$ with $[x][y] = [xy]$ for all $x, y \in X$.
+  - (b) $\sim$ is *compatible* with the operation: $x \sim x'$ and $y \sim y'$ imply $xy \sim x'y'$.
+  - (c) $\sim$ is compatible on each side separately: $x \sim x'$ implies $zx \sim zx'$ and $xz \sim x'z$ for every $z \in X$.
+
+  When they hold the operation in (a) is unique and $\pi(xy) = \pi(x)\pi(y)$. If the operation on $X$ is associative, or commutative, then so is the operation on $X/{\sim}$. If it has an identity $e$, then $[e]$ is an identity of $X/{\sim}$; and if, given that identity, $x$ has an inverse $x^{-1}$, then $[x]^{-1} = [x^{-1}]$. In particular, if $X$ is a group then $X/{\sim}$ is a group and $\pi$ is a surjective homomorphism. An equivalence relation satisfying (b) is called a *congruence*.
+
+  The step from (b) to (c) uses that $\sim$ is reflexive, and the step from (c) to (b) uses that it is transitive.
+source:
+  path: lessons/groups/order/03-well-defined-map.md
+  first: 127
+  last: 137
+references: []

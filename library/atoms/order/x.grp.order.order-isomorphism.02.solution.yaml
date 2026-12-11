@@ -1,0 +1,49 @@
+id: x.grp.order.order-isomorphism.02.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** (a) Order-preserving; an automorphism of $\operatorname{Sub}(G)$, so an embedding. (b) Order-preserving; not an embedding. (c) Order-preserving; not an embedding. (d) Order-reversing; not an embedding (on $S_3$ it is an anti-automorphism). (e) Neither; not an embedding on $S_3$, as it is not order-preserving there, and $\lbrace e \rbrace$, $A_3$ and $S_3$ all go to $S_3$. (f) Order-preserving; not an embedding. (g) Order-preserving; not an embedding.
+
+  For "not order-reversing for every group" in (a), (b), (c), (f), (g): each of these maps sends $\lbrace e \rbrace$ and $G$ in $S_3$ to two different subgroups, the first inside the second, so it does not reverse $\lbrace e \rbrace \le S_3$. For (d), $C_{S_3}$ does not preserve $\lbrace e \rbrace \le S_3$.
+
+  (a) $(c_g)_\ast$ is an automorphism of $\operatorname{Sub}(G)$ by statement 4 of [[grp.order.maps-induced-on-subgroups]].
+
+  (b) If $H \le H'$ then $H \cap K \le H' \cap K$. In $S_3$, each of the three subgroups of order $2$ meets $A_3$ in $\lbrace e \rbrace$, so three different subgroups have the same value and the map is not injective; an order embedding is injective ([[grp.order.order-isomorphism]], statement 1).
+
+  (c) $HN$ is a subgroup because $N$ is normal, so $HN = NH$ ([[grp.cosets.normal-subgroup]], [[grp.cosets.product-is-subgroup]]). If $H \le H'$ then every $hn$ with $h \in H$, $n \in N$ lies in $H'N$. In $S_3$ each subgroup of order $2$ has $\langle (i\,j) \rangle A_3 = S_3$ (six elements, as the two subgroups meet only in $e$), so the map is not injective.
+
+  (d) Order-reversing by [[grp.order.eg-centraliser-reverses-order]]. On $S_3$ its values are $S_3$, the three subgroups of order $2$ (each its own centraliser), $A_3$ and $\lbrace e \rbrace$ for $\lbrace e \rbrace$, the subgroups of order $2$, $A_3$ and $S_3$: a bijection reversing the order both ways. It is not order-preserving, so not an embedding.
+
+  (e) Neither, by [[grp.order.false-normaliser-is-monotone]]. On $S_3$ the normaliser of $\lbrace e \rbrace$, of $A_3$ (which is normal) and of $S_3$ is $S_3$, so three subgroups share a value and the map is not injective, besides not being order-preserving.
+
+  (f) If $H \le H'$ then $g H g^{-1} \le g H' g^{-1}$ for each $g$, and intersecting over all $g$ keeps the inclusion. In $S_3$ the three conjugates of $\langle (1\,2) \rangle$ meet in $\lbrace e \rbrace$, so all three subgroups of order $2$ have core $\lbrace e \rbrace$, the same as $\lbrace e \rbrace$.
+
+  (g) If $H \le H'$, the normal closure of $H'$ is a normal subgroup containing $H$, so it contains the smallest one, the normal closure of $H$ ([[grp.cosets.normal-closure]]). In $S_3$ the normal subgroups are $\lbrace e \rbrace$, $A_3$ and $S_3$, so the normal closure of each subgroup of order $2$ is $S_3$, and three subgroups share a value.
+source:
+  path: lessons/groups/order/05-order-isomorphism.md
+  first: 524
+  last: 555
+solves: x.grp.order.order-isomorphism.02
+techniques: []
+references:
+- grp.cosets.normal-closure
+- grp.cosets.normal-subgroup
+- grp.cosets.product-is-subgroup
+- grp.order.closure-operator
+- grp.order.eg-centraliser-reverses-order
+- grp.order.false-image-preserves-intersections
+- grp.order.false-normaliser-is-monotone
+- grp.order.maps-induced-on-subgroups
+- grp.order.order-isomorphism
+annotations:
+  technique_note:
+  - None from the registry. Each part either follows an inclusion through the construction or exhibits
+    two subgroups with one value.
+  related_uses:
+  - 'The maps (f) and (g) are the largest normal subgroup below and the smallest normal subgroup above,
+    a pair of the kind studied in [[grp.order.closure-operator]]. Map (b), read as a map into $\operatorname{Sub}(K)$,
+    is the preimage map $i^\ast$ of the inclusion $i \colon K \to G$, since $i^{-1}(H) = H \cap K$; with
+    $G = V_4$ and $K = \langle ab \rangle$ it is the witness in [[grp.order.false-image-preserves-intersections]]
+    that preimages need not preserve joins: $\langle a \rangle \cap K$ and $\langle b \rangle \cap K$
+    are trivial, while $(\langle a \rangle \vee \langle b \rangle) \cap K = K$.'

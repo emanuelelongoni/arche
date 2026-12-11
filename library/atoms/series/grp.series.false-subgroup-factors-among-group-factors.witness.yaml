@@ -1,0 +1,19 @@
+id: grp.series.false-subgroup-factors-among-group-factors.witness
+kind: witness
+cluster: series
+status: draft
+body: |-
+  The subgroup $H = \langle (1\,2)(3\,4) \rangle$ of order $2$ of $A_5$. Its only composition factor is $C_2$, and the only composition factor of $A_5$ is $A_5$. Order $60$ is the least possible. Let $|G| < 60$ and $H \le G$. Every composition factor of $G$ or of $H$ is simple of order less than $60$, so abelian ([[grp.sylow.no-simple-below-60]]) and of prime order ([[grp.homs.simple-abelian]]). By [[grp.series.order-from-factors]], $m_{C_p}(G)$ is then the exponent of $p$ in $|G|$, and $m_{C_p}(H)$ the exponent of $p$ in $|H|$; since $|H|$ divides $|G|$ by Lagrange's theorem, $m_{C_p}(H) \le m_{C_p}(G)$ for every $p$.
+
+  *Where the argument fails.* The proof of [[grp.series.length-additive]] goes down a chain of normal subgroups and uses at each step that a normal subgroup takes a share of the factors. A subgroup that is not subnormal is reached by no such chain. Restricting a composition series of $G$ to $H$ gives factors that are subgroups of the factors of $G$ ([[grp.series.series-on-subgroups-and-quotients]]), and a subgroup of a simple group need not be simple: here $A_5 > 1$ restricts to $H > 1$, and $H$ is a subgroup of $A_5$ that is not a factor of anything in $A_5$'s list.
+source:
+  path: lessons/groups/series/05-jordan-holder.md
+  first: 469
+  last: 477
+refutes: grp.series.false-subgroup-factors-among-group-factors
+references:
+- grp.homs.simple-abelian
+- grp.series.length-additive
+- grp.series.order-from-factors
+- grp.series.series-on-subgroups-and-quotients
+- grp.sylow.no-simple-below-60

@@ -1,0 +1,47 @@
+id: grp.permutations.sign-formulas.proof-evaluate-on-a-cycle
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  **Proof of the three formulas: evaluate on cycles.**
+
+  *Idea.* The sign is multiplicative, a permutation is the product of its cycles, and the sign of a cycle is known.
+
+  By [[grp.permutations.cycle-decomposition]], $\sigma = \gamma_1 \gamma_2 \cdots \gamma_c$, where $\gamma_r$ is the cycle of $\sigma$ of length $\ell_r$; a cycle of length $1$ is the identity and may be included in the product without changing it. The sign is a homomorphism ([[grp.permutations.sign]], the sentence after part 3) and $\operatorname{sgn}(\gamma_r) = (-1)^{\ell_r - 1}$ by [[grp.permutations.sign-of-a-cycle]], so
+
+  $$\operatorname{sgn}(\sigma) = \prod_{r=1}^{c} (-1)^{\ell_r - 1} = (-1)^{\sum_r (\ell_r - 1)} = (-1)^{\,n - c} ,$$
+
+  because the lengths add up to $n$. The product $\prod_r (-1)^{\ell_r - 1}$ is $-1$ exactly when an odd number of its factors are $-1$, that is, when an odd number of the $\ell_r$ are even. The third formula, $\operatorname{sgn}(\sigma) = (-1)^{\mathrm{inv}(\sigma)}$, was shown in Step 3 of [[grp.permutations.sign.proof-count-inversions]], and again in [[grp.permutations.sign.proof-act-on-the-difference-product]]. $\blacksquare$
+
+
+  The formula $(-1)^{n - c(\sigma)}$ also comes straight out of Proof B, without the cycles being taken one at a time.
+source:
+  path: lessons/groups/permutations/05-sign.md
+  first: 354
+  last: 369
+cited_uses:
+- atom: grp.permutations.cycle-decomposition
+  citation: '[[grp.permutations.cycle-decomposition]], [[grp.permutations.sign]], [[grp.permutations.sign-of-a-cycle]]
+    (either proof), [[grp.permutations.sign.proof-count-inversions]].'
+- atom: grp.permutations.sign
+  citation: '[[grp.permutations.cycle-decomposition]], [[grp.permutations.sign]], [[grp.permutations.sign-of-a-cycle]]
+    (either proof), [[grp.permutations.sign.proof-count-inversions]].'
+- atom: grp.permutations.sign-of-a-cycle
+  citation: '[[grp.permutations.cycle-decomposition]], [[grp.permutations.sign]], [[grp.permutations.sign-of-a-cycle]]
+    (either proof), [[grp.permutations.sign.proof-count-inversions]].'
+- atom: grp.permutations.sign.proof-count-inversions
+  citation: '[[grp.permutations.cycle-decomposition]], [[grp.permutations.sign]], [[grp.permutations.sign-of-a-cycle]]
+    (either proof), [[grp.permutations.sign.proof-count-inversions]].'
+legacy_target: grp.permutations.sign-formulas
+references:
+- grp.permutations.cycle-decomposition
+- grp.permutations.sign
+- grp.permutations.sign-of-a-cycle
+- grp.permutations.sign.proof-act-on-the-difference-product
+- grp.permutations.sign.proof-count-inversions
+annotations:
+  uses_note:
+  - '[[grp.permutations.cycle-decomposition]], [[grp.permutations.sign]], [[grp.permutations.sign-of-a-cycle]]
+    (either proof), [[grp.permutations.sign.proof-count-inversions]].'
+  packaging:
+  - 'Direct: split into cycles and multiply.'

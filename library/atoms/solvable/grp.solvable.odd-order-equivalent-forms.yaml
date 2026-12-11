@@ -1,0 +1,24 @@
+id: grp.solvable.odd-order-equivalent-forms
+kind: statement
+cluster: solvable
+status: draft
+body: |-
+  **Theorem (forms of the odd order theorem).** The following three statements are equivalent, and the proof of their equivalence assumes none of them.
+
+  1. Every finite group of odd order is solvable.
+  2. Every non-abelian finite simple group has even order.
+  3. Every non-abelian finite simple group contains an element of order $2$.
+
+  Since statement 1 is the theorem of Feit and Thompson ([[grp.solvable.feit-thompson]]), all three are true. The word "non-abelian" cannot be dropped from 2: every cyclic group of odd prime order is simple ([[grp.solvable.false-every-simple-group-has-even-order]]).
+source:
+  path: lessons/groups/solvable/05-orders-and-symmetric-groups.md
+  first: 192
+  last: 200
+references:
+- grp.solvable.false-every-simple-group-has-even-order
+- grp.solvable.feit-thompson
+relations:
+- relation: uses
+  target: grp.solvable.solvable-orders-reduce-to-simple
+  reason: The passage from "every non-abelian simple group has even order" to the odd order theorem is
+    the reduction lemma applied to the set of odd positive integers.

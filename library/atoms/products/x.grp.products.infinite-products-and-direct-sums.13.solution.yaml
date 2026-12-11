@@ -1,0 +1,24 @@
+id: x.grp.products.infinite-products-and-direct-sums.13.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  *If the exponents are bounded, every element has finite order.* Suppose $\operatorname{Exp}(G_i) \le M$ for all $i$, and let $L$ be the least common multiple of $1, 2, \dots, M$. Each $\operatorname{Exp}(G_i)$ divides $L$, and every element of $G_i$ has order dividing $\operatorname{Exp}(G_i)$. So for every $f$ in the product, $f(i)^L = e$ for every $i$, and $f^L$ is the identity: $f$ has order dividing $L$.
+
+  *If the exponents are unbounded, some element has infinite order.* First, the orders of single elements are unbounded too. If every element of every $G_i$ had order at most $M$, then every $\operatorname{Exp}(G_i)$ would divide the least common multiple of $1, \dots, M$, and the exponents would be bounded. So for every $N$ there is an index $i$ and an element of $G_i$ of order greater than $N$. For each $i$ choose $g_i \in G_i$ of the largest order that occurs in $G_i$ (finitely many candidates in each group; choosing one for each $i$ uses the axiom of choice when $I$ is infinite), and let $f = (g_i)_{i \in I}$. If $f^m = e$ with $m \ge 1$, then $|g_i|$ divides $m$, so $|g_i| \le m$, for every $i$; but the $|g_i|$ are unbounded by what was just shown. So no such $m$ exists, and $f$ has infinite order.
+source:
+  path: lessons/groups/products/06-infinite-products-and-direct-sums.md
+  first: 791
+  last: 806
+solves: x.grp.products.infinite-products-and-direct-sums.13
+techniques: []
+references:
+- grp.products.false-product-of-torsion-is-torsion
+annotations:
+  technique_note:
+  - 'None from the registry. The proof works place by place: an element''s order is a common multiple
+    of the orders of its coordinates, which exists exactly when those orders are bounded.'
+  related_uses:
+  - '[[grp.products.false-product-of-torsion-is-torsion]] is the case $G_n = \mathbb{Z}/n$; Exercise 4
+    computes such orders; for the direct sum of finite groups no element has infinite order, whatever
+    the exponents.'

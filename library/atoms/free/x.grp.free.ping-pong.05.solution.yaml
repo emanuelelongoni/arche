@@ -1,0 +1,37 @@
+id: x.grp.free.ping-pong.05.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  **Answer.** (a) $\overline{M_1} = \overline{S}\,\overline{U}\,\overline{S}\,\overline{U}\,\overline{S}\,\overline{U}^2\,\overline{S}\,\overline{U}$. (b) $\overline{M_2} = \overline{S}\,\overline{U}\,\overline{S}\,\overline{U}\,\overline{S}\,\overline{U}^2\,\overline{S}\,\overline{U}^2\,\overline{S}$. (c) $2$ and $4$. By statement 3 of [[grp.free.psl2z-is-free-product]] these alternating products are the only ones.
+
+  (a) The entries are positive, so subtract rows as in [[grp.free.eg-a-matrix-as-a-word-in-the-two-generators]]. $T^{-2} M_1 = \begin{pmatrix} 1 & 1 \\ 1 & 2 \end{pmatrix}$ (row 1 minus twice row 2), then $L^{-1}$ gives $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} = T$. So $M_1 = T^2 L\, T$. With $\overline{T} = \overline{S}\,\overline{U}$ and $\overline{L} = \overline{S}\,\overline{U}^2$: $\overline{M_1} = \overline{S}\,\overline{U} \cdot \overline{S}\,\overline{U} \cdot \overline{S}\,\overline{U}^2 \cdot \overline{S}\,\overline{U}$.
+
+  (b) Follow the proof of statement 2. The first column of $M_2$ is $(2, 1)$, and $2 = 2 \cdot 1 + 0$: $T^{-2} M_2 = \begin{pmatrix} 0 & -1 \\ 1 & -2 \end{pmatrix}$. Then $S\, T^{-2} M_2 = \begin{pmatrix} -1 & 2 \\ 0 & -1 \end{pmatrix} = -T^{-2}$. So $M_2 = -T^2 S^{-1} T^{-2} = T^2 S\, T^{-2}$, because $-S^{-1} = S$. In $PSL_2(\mathbb{Z})$, with $\overline{T}^{-1} = \overline{U}^{-1}\,\overline{S} = \overline{U}^2\,\overline{S}$:
+
+  $$\overline{M_2} = (\overline{S}\,\overline{U})(\overline{S}\,\overline{U})\ \overline{S}\ (\overline{U}^2\,\overline{S})(\overline{U}^2\,\overline{S}) .$$
+
+  No two neighbours lie in the same subgroup, so this is already alternating: nine factors.
+
+  (c) By (b), $M_2 = T^2 S\, T^{-2}$ is a conjugate of $S$, so it has the order of $S$, which is $4$; and $\overline{M_2}$ is a conjugate of $\overline{S}$, of order $2$. Directly: $M_2^2 = \begin{pmatrix} 4 - 5 & -10 + 10 \\ 2 - 2 & -5 + 4 \end{pmatrix} = -I$. The alternating product in (b) shows the same thing: it reads the same backwards with each factor inverted, a conjugate of its middle term.
+source:
+  path: lessons/groups/free/12-ping-pong.md
+  first: 846
+  last: 869
+solves: x.grp.free.ping-pong.05
+techniques:
+- atom: tech.reduce-to-the-identity-by-generators
+  citation: '[[tech.reduce-to-the-identity-by-generators]].'
+references:
+- grp.free.eg-a-matrix-as-a-word-in-the-two-generators
+- grp.free.psl2z-is-free-product
+- grp.free.torsion-in-free-products
+- grp.linear.sl2-over-the-integers
+- tech.reduce-to-the-identity-by-generators
+annotations:
+  technique_note:
+  - '[[tech.reduce-to-the-identity-by-generators]].'
+  related_uses:
+  - The Euclidean algorithm on a column is the generation step of [[grp.free.psl2z-is-free-product]] and
+    of [[grp.linear.sl2-over-the-integers]]; elements of finite order in a free product are conjugates
+    of elements of the factors ([[grp.free.torsion-in-free-products]]), which is what (c) shows for $M_2$.

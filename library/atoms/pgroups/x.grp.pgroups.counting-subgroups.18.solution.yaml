@@ -1,0 +1,40 @@
+id: x.grp.pgroups.counting-subgroups.18.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  (a) $S_4$: $9$, $7$, $3$ and $4$ ([[grp.zoo.s4-subgroups]]); modulo $2$, $2$, $2$ and $3$ these are all $1$. $A_4$: $3$, $1$ and $4$ ([[grp.zoo.a4-subgroup-lattice]]); again all $1$. For instance, the $9$ subgroups of order $2$ of $S_4$ come from its $9$ elements of order $2$, the $6$ transpositions and the $3$ double transpositions, and the $4$ subgroups of order $3$ from its eight $3$-cycles, two in each.
+
+  (b) *Conjecture.* If $p^k$ divides $|G|$, the number of subgroups of $G$ of order $p^k$ is congruent to $1$ modulo $p$.
+
+  (c) For $k = 1$ this is [[grp.pgroups.counting-elements-of-order-p]], proved by rotating the $p$-tuples with product $e$. When $p^k$ is the largest power of $p$ dividing $|G|$, it is the congruence for the number of Sylow subgroups, [[grp.sylow.counting]]. When $G$ is a $p$-group, it is [[grp.pgroups.counting-subgroups]].
+
+  (d) No. $S_4$ has four subgroups of order $6$, which is $0$ modulo $2$, and $A_4$ has none ([[grp.pgroups.eg-orders-that-are-not-prime-powers]]).
+
+  *What else a reader might find.* The conjecture in (b) is true in general: it is a theorem of Frobenius, which this library does not prove. Neither proof in this lesson extends directly, because a group that is not a $p$-group has maximal subgroups of other indices and conjugation orbits of sizes prime to $p$.
+source:
+  path: lessons/groups/pgroups/08-counting-subgroups.md
+  first: 783
+  last: 807
+solves: x.grp.pgroups.counting-subgroups.18
+techniques:
+- atom: tech.count-elements-by-order
+  citation: '[[tech.tabulate-and-guess]], [[tech.count-elements-by-order]].'
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.tabulate-and-guess]], [[tech.count-elements-by-order]].'
+references:
+- grp.actions.cauchy
+- grp.pgroups.counting-elements-of-order-p
+- grp.pgroups.counting-subgroups
+- grp.pgroups.eg-orders-that-are-not-prime-powers
+- grp.sylow.counting
+- grp.zoo.a4-subgroup-lattice
+- grp.zoo.s4-subgroups
+- tech.count-elements-by-order
+- tech.tabulate-and-guess
+annotations:
+  technique_note:
+  - '[[tech.tabulate-and-guess]], [[tech.count-elements-by-order]].'
+  related_uses:
+  - The Sylow congruence [[grp.sylow.counting]]; Cauchy's theorem [[grp.actions.cauchy]] is the statement
+    that the count for $k = 1$ is not $0$.

@@ -1,0 +1,14 @@
+id: grp.pgroups.false-abelian-central-quotient.witness
+kind: witness
+cluster: pgroups
+status: draft
+body: |-
+  $D_4$: its central quotient is $V_4$, which is abelian, and $D_4$ is not. Concretely $rs \ne sr$, while $rsZ = srZ$ because $rs = sr \cdot r^2$ and $r^2 \in Z(D_4)$.
+
+  *Where the argument fails.* The proof of the lemma writes every element as $g^i z$ with one fixed $g$ and $z$ central, and powers of one element commute. When $G/Z(G)$ needs two generators $g_1 Z$ and $g_2 Z$, the elements of $G$ are words in $g_1, g_2$ times central elements, and nothing makes $g_1 g_2 = g_2 g_1$: the equation $g_1 g_2 Z = g_2 g_1 Z$ only says that $(g_2 g_1)^{-1} g_1 g_2$ lies in $Z(G)$. Exercise 7 is this argument with its one wrong step.
+source:
+  path: lessons/groups/pgroups/02-order-p-squared.md
+  first: 305
+  last: 313
+refutes: grp.pgroups.false-abelian-central-quotient
+references: []

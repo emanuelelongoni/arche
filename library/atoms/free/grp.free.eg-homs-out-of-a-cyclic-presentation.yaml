@@ -1,0 +1,18 @@
+id: grp.free.eg-homs-out-of-a-cyclic-presentation
+kind: example
+cluster: free
+status: draft
+body: |-
+  **Example (homomorphisms out of a cyclic group).** By [[grp.free.cyclic-and-abelian-presentations]], $C_n \cong \langle a \mid a^n \rangle$, and by [[grp.free.homs-out-of-a-presentation]] the homomorphisms $C_n \to H$ match the elements $h \in H$ with $h^n = e$, that is the elements whose order divides $n$. Case 1 of the pair was this with $n = 6$. Some counts:
+
+  - $C_4 \to S_3$: the elements of $S_3$ with $h^4 = e$ are $e$ and the three transpositions (a $3$-cycle has $h^4 = h \ne e$). Four homomorphisms.
+  - $C_6 \to S_3$: all six elements. Six homomorphisms.
+  - $C_n \to C_m = \langle y \rangle$: $(y^k)^n = e$ exactly when $m$ divides $kn$, that is when $m / \gcd(m, n)$ divides $k$. Among $0 \le k < m$ there are $\gcd(m, n)$ such $k$, so there are $\gcd(m, n)$ homomorphisms.
+  - $\mathbb{Z} = \langle a \mid \ \rangle \to H$: there is no relator, so every $h \in H$ gives one, and there are $\lvert H \rvert$ homomorphisms when $H$ is finite.
+source:
+  path: lessons/groups/free/08-von-dyck.md
+  first: 418
+  last: 425
+references:
+- grp.free.cyclic-and-abelian-presentations
+- grp.free.homs-out-of-a-presentation

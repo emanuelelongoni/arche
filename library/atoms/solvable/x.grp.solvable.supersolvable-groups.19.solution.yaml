@@ -1,0 +1,33 @@
+id: x.grp.solvable.supersolvable-groups.19.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  **Answer.** True.
+
+  Let $|G| = 30 = 2 \cdot 3 \cdot 5$. The number $n_5$ of Sylow $5$-subgroups divides $6$ and is $1$ modulo $5$, so it is $1$ or $6$; the number $n_3$ divides $10$ and is $1$ modulo $3$, so it is $1$ or $10$ ([[grp.sylow.counting]]). If $n_5 = 6$ and $n_3 = 10$, then, since distinct subgroups of prime order meet only in $e$, $G$ has $6 \cdot 4 = 24$ elements of order $5$ and $10 \cdot 2 = 20$ of order $3$, more than $30$ in all. So a Sylow $5$-subgroup $P_5$ or a Sylow $3$-subgroup $P_3$ is normal, and $H = P_3 P_5$ is a subgroup ([[grp.cosets.product-is-subgroup]]) of order $15$. It has index $2$, so it is normal. A group of order $15$ is cyclic, since $3$ does not divide $5 - 1$ ([[grp.sylow.order-pq]]). So $G > H > 1$ is a normal series with cyclic factors $C_2$ and $C_{15}$, and $G$ is supersolvable.
+source:
+  path: lessons/groups/solvable/09-supersolvable-groups.md
+  first: 941
+  last: 956
+solves: x.grp.solvable.supersolvable-groups.19
+techniques:
+- atom: tech.count-elements-until-no-room
+  citation: '[[tech.narrow-the-sylow-count]], [[tech.count-elements-until-no-room]].'
+- atom: tech.narrow-the-sylow-count
+  citation: '[[tech.narrow-the-sylow-count]], [[tech.count-elements-until-no-room]].'
+references:
+- grp.cosets.product-is-subgroup
+- grp.solvable.supersolvable-closure
+- grp.sylow.counting
+- grp.sylow.order-pq
+- grp.sylow.order-pqr
+- tech.count-elements-until-no-room
+- tech.narrow-the-sylow-count
+annotations:
+  technique_note:
+  - '[[tech.narrow-the-sylow-count]], [[tech.count-elements-until-no-room]].'
+  related_uses:
+  - The same count shows that groups of order $pqr$ have a normal Sylow subgroup ([[grp.sylow.order-pqr]]).
+    A cyclic normal subgroup with a cyclic quotient is the situation of part 4 of [[grp.solvable.supersolvable-closure]],
+    used also in Exercises 3 and 18.

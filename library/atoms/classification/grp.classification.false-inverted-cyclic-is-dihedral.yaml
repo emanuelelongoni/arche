@@ -1,0 +1,18 @@
+id: grp.classification.false-inverted-cyclic-is-dihedral
+kind: refuted-claim
+cluster: classification
+status: draft
+body: |-
+  **False: "a group of order $2n$ with a cyclic normal subgroup $\langle a \rangle$ of order $n$ and an element $b \notin \langle a \rangle$ that inverts $a$ is isomorphic to $D_n$."**
+
+  *Why it is tempting.* In $D_n$ the rotation subgroup is cyclic, normal, of order $n$, and every reflection inverts it. In such a group every element is $a^i$ or $a^i b$, and the rule $b a^k = a^{-k} b$ is the same as in $D_n$, so it looks as if the multiplication is the same.
+source:
+  path: lessons/groups/classification/05-five-groups-of-order-12.md
+  first: 400
+  last: 408
+references: []
+relations:
+- relation: contrasts-with
+  target: grp.classification.dihedral-from-inverting-involution
+  reason: The lemma recognises D_n from an element of order n inverted by an element of order 2; the false
+    statement drops "of order 2", and Dic_3 is the witness at n = 6.

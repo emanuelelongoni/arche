@@ -1,0 +1,48 @@
+id: x.grp.classification.order-12-completeness.13.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **Answer.** (a) One, and three. (b) From $C_4$: $C_{12}$. From $V_4$: $C_6 \times C_2$ for the trivial homomorphism and $A_4$ for each of the other two.
+
+  *(a)* A homomorphism from $\langle t \rangle$ is determined by the image of $t$, which may be any element whose cube is the identity. $\mathrm{Aut}(C_4)$ has two elements (a generator goes to a generator, and there are two), so only the identity qualifies: one homomorphism. $\mathrm{Aut}(V_4)$ consists of the six permutations of the three elements of order $2$ ([[grp.zoo.v4]]); those with cube the identity are the identity and the two that move the three elements in a circle: three homomorphisms.
+
+  *(b)* If $\theta$ is trivial, $t$ commutes with $Q$ and the semidirect product is the direct product $Q \times C_3$ ([[grp.products.semidirect-product]]): $C_4 \times C_3 \cong C_{12}$ and $V_4 \times C_3 \cong C_6 \times C_2$ ([[grp.products.crt]]).
+
+  Let $\theta(t)$ move the three elements of order $2$ of $V_4$ in a circle. In $G = V_4 \rtimes_\theta C_3$ the subgroup $V_4$ is normal, it meets $\langle t \rangle$ only in $e$, their product is $G$, and, naming the three elements $u_1, u_2, u_3$ in the order in which $\theta(t)$ moves them, $t u_1 t^{-1} = u_2$, $t u_2 t^{-1} = u_3$, $t u_3 t^{-1} = u_1$. This is the data from which Proof B of the theorem on the normal Sylow subgroup constructs an isomorphism to $A_4$, by [[grp.classification.split-data-determine-group]]. The two circular permutations differ only in the naming of $u_1, u_2, u_3$, so both give $A_4$.
+
+  *Every group of this kind is one of these.* Let $G$ be any group of order $12$ with a normal subgroup $Q$ of order $4$. It has an element $t$ of order $3$ ([[grp.actions.cauchy]]). The orders $4$ and $3$ are coprime, so $Q \cap \langle t \rangle = \lbrace e \rbrace$, and $Q \langle t \rangle$ has $12$ elements ([[grp.cosets.product-formula]]), so it is $G$. Conjugation by $t$ is an automorphism $\theta(t)$ of $Q$ whose cube is conjugation by $t^3 = e$, so $\theta$ is one of the homomorphisms of (a). In $Q \rtimes_\theta C_3$ the copy of $Q$ is normal, the copy of $C_3$ meets it only in $e$, their product is the whole group, and the generator acts on $Q$ by $\theta(t)$. So the identity map of $Q$ and $t^i \mapsto t^i$ satisfy condition $(\dagger)$ on generators, and [[grp.classification.split-data-determine-group]] gives $G \cong Q \rtimes_\theta C_3$.
+
+  So, up to isomorphism, the groups of order $12$ with a normal subgroup of order $4$ are exactly $C_{12}$, $C_6 \times C_2$ and $A_4$, in agreement with the last column of the table in the example on $A_4$.
+source:
+  path: lessons/groups/classification/06-order-12-completeness.md
+  first: 929
+  last: 956
+solves: x.grp.classification.order-12-completeness.13
+techniques:
+- atom: tech.classify-actions-up-to-equivalence
+  citation: '[[tech.pin-down-a-map-by-generator-images]] in (a); [[tech.classify-actions-up-to-equivalence]]
+    in (b), where the two non-trivial homomorphisms are identified.'
+- atom: tech.pin-down-a-map-by-generator-images
+  citation: '[[tech.pin-down-a-map-by-generator-images]] in (a); [[tech.classify-actions-up-to-equivalence]]
+    in (b), where the two non-trivial homomorphisms are identified.'
+references:
+- grp.actions.cauchy
+- grp.classification.split-data-determine-group
+- grp.cosets.product-formula
+- grp.products.crt
+- grp.products.semidirect-isomorphism-criterion
+- grp.products.semidirect-product
+- grp.zoo.sl2-f3
+- grp.zoo.v4
+- tech.classify-actions-up-to-equivalence
+- tech.pin-down-a-map-by-generator-images
+annotations:
+  technique_note:
+  - '[[tech.pin-down-a-map-by-generator-images]] in (a); [[tech.classify-actions-up-to-equivalence]] in
+    (b), where the two non-trivial homomorphisms are identified.'
+  related_uses:
+  - With $Q$ of order $8$ and $C_3$ acting, the same count picks out the groups of order $24$ with a normal
+    Sylow $2$-subgroup; $Q_8$ has automorphisms of order $3$, and the resulting group is $SL_2(\mathbb{F}_3)$
+    ([[grp.zoo.sl2-f3]]). The criterion for two homomorphisms to give isomorphic semidirect products is
+    [[grp.products.semidirect-isomorphism-criterion]].

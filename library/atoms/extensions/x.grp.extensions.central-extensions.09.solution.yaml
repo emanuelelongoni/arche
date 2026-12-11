@@ -1,0 +1,30 @@
+id: x.grp.extensions.central-extensions.09.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** A, B, C, D, E. Lines F and G do not belong.
+
+  A introduces the elements. B needs $g g'$ from A and produces $[gg', h]$, which C expands, as C says. D simplifies the first factor of C, which it names, so it comes after C. E combines B, C and D with the definition of $c$, so it comes last. The order is forced: B uses the elements of A, C names B, D names C, and E rests on B, C and D, and no other order of A to E puts every line after the lines it uses or names. Line F is false in general: $G$ need not be abelian, and if it were, the pairing would be $0$ and there would be nothing to prove. Line G is false: lifts of commuting elements need not commute, which is the point of the pairing; in $Q_8$, $ij = -ji$.
+source:
+  path: lessons/groups/extensions/04-central-extensions.md
+  first: 619
+  last: 642
+solves: x.grp.extensions.central-extensions.09
+techniques:
+- atom: tech.compute-with-central-commutators
+  citation: '[[tech.expand-a-commutator-of-products]], [[tech.compute-with-central-commutators]].'
+- atom: tech.expand-a-commutator-of-products
+  citation: '[[tech.expand-a-commutator-of-products]], [[tech.compute-with-central-commutators]].'
+references:
+- grp.pgroups.class-two-commutator-pairing
+- grp.solvable.commutator-identities
+- tech.compute-with-central-commutators
+- tech.expand-a-commutator-of-products
+annotations:
+  technique_note:
+  - '[[tech.expand-a-commutator-of-products]], [[tech.compute-with-central-commutators]].'
+  related_uses:
+  - The same expansion, with the conjugation not removable, is the general product rule used to compute
+    derived subgroups ([[grp.solvable.commutator-identities]]); with the conjugation removed by centrality
+    it is [[grp.pgroups.class-two-commutator-pairing]].

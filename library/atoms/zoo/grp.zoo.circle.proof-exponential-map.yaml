@@ -1,0 +1,26 @@
+id: grp.zoo.circle.proof-exponential-map
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof of the proposition in [[grp.zoo.circle]] (the exponential map).**
+
+  *Idea.* Build a surjective homomorphism from $\mathbb{R}$ to $\mathbb{T}$ with kernel $\mathbb{Z}$.
+
+  Define $E : \mathbb{R} \to \mathbb{C}^\times$ by $E(t) = e^{2 \pi i t} = \cos 2 \pi t + i \sin 2 \pi t$. Four facts are taken from analysis: $E(s + t) = E(s) E(t)$; $|E(t)| = 1$; every complex number of modulus $1$ is $E(t)$ for some real $t$; and $E(t) = 1$ exactly when $t$ is an integer. So $E$ is a homomorphism from $\mathbb{R}$ onto $\mathbb{T}$ with kernel $\mathbb{Z}$, and by [[grp.homs.first-isomorphism]] the rule $\overline{t} \mapsto E(t)$ is a well-defined isomorphism $\mathbb{R}/\mathbb{Z} \to \mathbb{T}$. $\blacksquare$
+source:
+  path: lessons/groups/zoo/14-rationals-and-pruefer-groups.md
+  first: 368
+  last: 378
+cited_uses:
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.homs.first-isomorphism]]; the four facts about the complex exponential.'
+legacy_target: grp.zoo.circle
+references:
+- grp.homs.first-isomorphism
+- grp.zoo.circle
+annotations:
+  uses_note:
+  - '[[grp.homs.first-isomorphism]]; the four facts about the complex exponential.'
+  packaging:
+  - Direct.

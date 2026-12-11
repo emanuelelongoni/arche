@@ -1,0 +1,16 @@
+id: grp.linear.false-gl2-f3-is-s4-times-c2.witness
+kind: witness
+cluster: linear
+status: draft
+body: |-
+  The matrix $h$ with rows $(0, 1)$, $(1, 1)$ has order $8$; no element of $S_4 \times C_2$ has order $8$ ([[grp.linear.sl2-f3-structure]], statement 3).
+
+  *The failing step.* A normal subgroup $N$ with quotient $Q$ does not make the group $N \times Q$; that needs a subgroup isomorphic to $Q$ that meets $N$ only in the identity and is normal too. A subgroup of $GL_2(\mathbb{F}_3)$ that maps isomorphically onto $S_4$ would have to contain an element $g$ mapping to a $4$-cycle with $g^4 = I$; but the elements mapping to $4$-cycles are the twelve elements of order $8$ ([[grp.zoo.gl2-f3-data-sheet]]).
+source:
+  path: lessons/groups/linear/11-exceptional-isomorphisms.md
+  first: 742
+  last: 750
+refutes: grp.linear.false-gl2-f3-is-s4-times-c2
+references:
+- grp.linear.sl2-f3-structure
+- grp.zoo.gl2-f3-data-sheet

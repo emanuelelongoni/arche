@@ -1,0 +1,35 @@
+id: grp.classification.eg-a4-not-d6
+kind: example
+cluster: classification
+status: draft
+body: |-
+  **Example ($A_4$ is not $D_6$).** $A_4$ is the group of even permutations of $1, 2, 3, 4$; its twelve elements are the identity, the three products of two disjoint transpositions (order $2$) and the eight $3$-cycles (order $3$) ([[grp.zoo.a4]]). $D_6$ is the group of the twelve symmetries of a regular hexagon: six rotations $e, r, \dots, r^5$, with $r$ a sixth of a turn, and six reflections ([[grp.zoo.dn]]). Both have order $12$ and neither is abelian. They are not isomorphic, because the number of subgroups of order $6$ separates them.
+
+  *$D_6$ has a subgroup of order $6$.* The rotations form the cyclic subgroup $\langle r \rangle$ of order $6$. (There are two more: $\lbrace e, r^2, r^4 \rbrace$ together with either set of three alternate reflections.)
+
+  *$A_4$ has no subgroup of order $6$.* Two proofs, with different ideas. Suppose $H \le A_4$ with $|H| = 6$.
+
+  *Proof A: squares fall into a subgroup of index $2$.* $H$ has index $2$, so it is normal ([[grp.cosets.index-two-normal]]) and $A_4 / H$ is a group of order $2$. In a group of order $2$ every square is the identity, so for every $g \in A_4$ we have $(gH)^2 = H$, that is $g^2 \in H$. Now let $c$ be a $3$-cycle. Then $c^3 = e$, so $c = c^4 = (c^2)^2$ is the square of the element $c^2$, and so $c \in H$. Thus $H$ contains all eight $3$-cycles and $e$: nine elements, more than $6$. This is a contradiction.
+
+  *Proof B: count elements of each order inside $H$.* Let $V$ be the set consisting of $e$ and the three products of two disjoint transpositions. It is a subgroup of order $4$: the product of any two different elements of order $2$ in $V$ is the third, and each squares to $e$. The set $HV = \lbrace hv : h \in H,\ v \in V \rbrace$ lies in $A_4$, so by [[grp.cosets.product-formula]]
+
+  $$12 \ge |HV| = \frac{|H| \cdot |V|}{|H \cap V|} = \frac{24}{|H \cap V|},$$
+
+  so $|H \cap V| \ge 2$. But $H \cap V$ is a subgroup of both $H$ and $V$, so its order divides $6$ and $4$ by [[grp.cosets.lagrange]], hence divides $2$. So $|H \cap V| = 2$. Every element of order $2$ in $A_4$ lies in $V$, so $H$ contains exactly one element of order $2$. Elements of $A_4$ have order $1$, $2$ or $3$, so the other four elements of $H$ have order $3$. If $x \in H$ has order $3$, then $\langle x \rangle = \lbrace e, x, x^2 \rbrace$ lies in $H$, because $H$ is closed under multiplication, and $x^2 = x^{-1}$ also has order $3$; so each element of order $3$ in $H$ lies, together with its inverse, in a subgroup of order $3$ contained in $H$. Each subgroup of order $3$ contains exactly two elements of order $3$, and two different subgroups of order $3$ meet only in $e$ (their intersection has order dividing $3$ and less than $3$). So the four elements of order $3$ in $H$ fall into two pairs $\lbrace x, x^{-1} \rbrace$, each pair making up with $e$ a subgroup of order $3$ inside $H$; call these two subgroups $P$ and $Q$. Then by [[grp.cosets.product-formula]] the set $PQ \subseteq H$ has $3 \cdot 3 / 1 = 9$ elements, more than $6$. This is a contradiction.
+
+  So $D_6 \not\cong A_4$ by [[grp.classification.standard-invariants]], part 4. Other invariants separate them too: $D_6$ has elements of order $6$ ($r$ and $r^5$) and $A_4$ has none, and $Z(D_6) = \lbrace e, r^3 \rbrace$ has order $2$ while $Z(A_4)$ is trivial.
+
+  *Comparing the two proofs.* Proof A uses only that a subgroup of index $2$ contains every square, so it shows more: a finite group in which the squares make up more than half the elements has no subgroup of index $2$. Proof B uses the orders of the elements and the size of a product of subgroups; it is the pattern of counting elements until no room is left, which returns when Sylow subgroups are counted. Neither uses the other's fact. The statement is [[grp.permutations.a4-no-subgroup-of-order-6]], and it shows that the converse of Lagrange's theorem fails. *Forward reference:* that $A_4$ is the smallest such witness rests on the list of the groups of order at most $15$, proved later in this cluster ([[grp.classification.order-up-to-15]]); it is not used here.
+source:
+  path: lessons/groups/classification/01-what-classifying-means.md
+  first: 244
+  last: 262
+references:
+- grp.classification.order-up-to-15
+- grp.classification.standard-invariants
+- grp.cosets.index-two-normal
+- grp.cosets.lagrange
+- grp.cosets.product-formula
+- grp.permutations.a4-no-subgroup-of-order-6
+- grp.zoo.a4
+- grp.zoo.dn

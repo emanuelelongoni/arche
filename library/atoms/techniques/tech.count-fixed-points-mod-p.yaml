@@ -1,0 +1,71 @@
+id: tech.count-fixed-points-mod-p
+kind: technique
+cluster: techniques
+status: draft
+body: When a p-group acts on a finite set, every orbit other than a fixed point has size divisible by
+  p, so the number of fixed points is congruent to the size of the set modulo p.
+source:
+  path: lessons/techniques/registry.yaml
+details:
+  id: tech.count-fixed-points-mod-p
+  name: Count fixed points modulo p
+  move: When a p-group acts on a finite set, every orbit other than a fixed point has size divisible by
+    p, so the number of fixed points is congruent to the size of the set modulo p.
+  cue: A group of prime power order acts on a set whose size is known modulo p, and one fixed point, or
+    a count modulo p, is needed.
+  instances:
+  - grp.actions.fixed-point-congruence
+  - grp.pgroups.centre-nontrivial
+  - grp.actions.cauchy
+  - grp.sylow.counting
+  - grp.sylow.conjugacy
+  - grp.pgroups.normal-meets-centre
+  near:
+  - tech.count-two-ways
+  - tech.orbit-sizes-divide-the-order
+  - tech.interpret-the-fixed-points
+  - tech.pair-off-with-an-involution
+  - tech.count-orbits-by-averaging
+  - tech.act-on-subsets-of-fixed-size
+  - tech.restrict-the-action-to-a-subgroup
+references: []
+relations:
+- relation: catalogue-instance
+  target: grp.actions.cauchy
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.actions.fixed-point-congruence
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.pgroups.centre-nontrivial
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.pgroups.normal-meets-centre
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.sylow.conjugacy
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.sylow.counting
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: confusable-with
+  target: tech.act-on-subsets-of-fixed-size
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.count-orbits-by-averaging
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.count-two-ways
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.interpret-the-fixed-points
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.orbit-sizes-divide-the-order
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.pair-off-with-an-involution
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.restrict-the-action-to-a-subgroup
+  reason: The technique catalogue identifies these moves as easily confused.

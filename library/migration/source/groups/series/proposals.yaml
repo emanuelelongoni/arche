@@ -1,0 +1,82 @@
+# Proposals from the grp.series cluster to the orchestrating session.
+techniques:
+- id: tech.maximal-direct-product-of-conjugates
+  name: Grow a largest direct product of conjugates
+  move: Inside a normal subgroup N, take a minimal normal subgroup S of N and a longest list of its conjugates
+    (or images under automorphisms) whose product is direct; a conjugate outside the product would meet it
+    only in the identity and lengthen the list, so the product contains every conjugate, is normal in the
+    whole group, and is all of N.
+  instances: [grp.series.minimal-normal-subgroup.proof-largest-direct-product-of-conjugates, grp.series.characteristically-simple-group.proof-largest-direct-product-of-automorphic-images,
+    grp.series.socle.proof-add-minimal-normal-subgroups-one-at-a-time, grp.series.eg-growing-a-direct-product-of-conjugates-in-v4]
+  near: [tech.choose-an-extremal-object, tech.combine-all-conjugates, tech.recognise-a-product-from-inside]
+- id: tech.intersection-and-image-determine-the-subgroup
+  name: Compare two subgroups by their intersection with N and their image modulo N
+  move: To show that two subgroups H <= K are equal, pick a normal subgroup N and show that H and K meet
+    N in the same subgroup and have the same image in G/N (HN = KN); by Dedekind's law K = H(K cap N) = H.
+    A chain of subgroups is therefore constant once its intersections with N and its images in G/N are.
+  instances: [grp.series.chain-conditions-closure.proof-intersection-and-image-determine-the-subgroup, x.grp.series.chain-conditions.07,
+    grp.cosets.dedekind-cancellation, grp.series.eg-two-generator-group-of-maps-of-q]
+  near: [tech.apply-dedekind-modular-law, tech.assemble-from-normal-subgroup-and-quotient, tech.restrict-and-project-a-series]
+- id: tech.read-invariants-of-a-product-factorwise
+  name: Read the centre and the abelianisation of a product factor by factor
+  move: When G = H x K, the centre, the derived subgroup and the abelianisation of G are the products of
+    those of H and of K, and squares and element orders are computed coordinate by coordinate; so if the
+    centre or the abelianisation of G is too small to be a product of two non-trivial groups, or is itself
+    indecomposable, one factor has a trivial centre or a trivial abelianisation, which limits or excludes
+    a decomposition.
+  instances: [grp.series.decomposition-of-dihedral-groups.proof-centre-and-abelian-quotient-of-a-product,
+    grp.series.eg-indecomposable-group-with-non-cyclic-centre, x.grp.series.indecomposable-groups.05,
+    x.grp.series.indecomposable-groups.06, x.grp.series.indecomposable-groups.12]
+  near: [tech.distinguish-by-an-invariant, tech.abelianise, tech.project-onto-a-factor, tech.work-coordinatewise]
+- id: tech.expand-a-power-of-a-sum-of-commuting-nilpotents
+  name: Expand a power of a sum of two commuting nilpotents
+  move: To show that a + b is nilpotent (or cannot be the identity) when a and b are nilpotent and commute,
+    expand the m-th power of a + b into the 2^m composites of a's and b's; commuting lets each composite
+    be sorted into a^i b^(m-i), and for m large every one contains a vanishing power of a or of b.
+  instances: [grp.series.sum-of-nilpotent-normal-endomorphisms.proof-commuting-nilpotents-and-the-binomial-theorem,
+    grp.series.false-sum-of-nilpotent-endomorphisms-is-nilpotent, grp.series.krull-remak-schmidt]
+  near: [tech.expand-one-plus-nilpotent-binomially, tech.evaluate-a-product-two-ways]
+- id: tech.exchange-one-factor-at-a-time
+  name: Exchange one factor at a time
+  move: To compare two decompositions of one object into pieces that cannot be split further, replace
+    the pieces of the first by pieces of the second, one at a time, keeping a decomposition at every step;
+    a lemma must guarantee that each replacement is possible, and the count and the pairing are read off
+    at the end.
+  instances: [grp.series.exchange-property.proof-composite-of-projections-is-an-automorphism, grp.series.krull-remak-schmidt.proof-exchange-one-factor-at-a-time,
+    grp.series.remak-decompositions-and-central-automorphisms.proof-assemble-the-exchange-isomorphisms,
+    grp.series.eg-exchange-in-c2-times-c4]
+  near: [tech.induct-along-a-series, tech.strengthen-the-statement-to-induct, tech.slide-across-the-diamond]
+- id: tech.sum-to-the-identity-forces-an-automorphism
+  name: A sum equal to the identity forces an automorphism
+  move: When normal endomorphisms of an indecomposable group with both chain conditions on normal subgroups
+    add up to the identity (or to any automorphism), one of them is an automorphism; apply this to the
+    projections of a decomposition, restricted to an indecomposable factor and projected back.
+  instances: [grp.series.sum-of-several-normal-endomorphisms.proof-add-one-summand-at-a-time, grp.series.exchange-property.proof-composite-of-projections-is-an-automorphism,
+    grp.series.eg-exchange-in-c2-times-c4, x.grp.series.fitting-lemma.13]
+  near: [tech.expand-a-power-of-a-sum-of-commuting-nilpotents, tech.project-onto-a-factor]
+- id: tech.homomorphisms-to-the-centre
+  name: Write a central automorphism as the identity plus a homomorphism to the centre
+  move: Describe the endomorphisms that move each element by a central element as x -> x z(x) with z a
+    homomorphism from G to Z(G); count them, decide which are bijective (no central c other than e with
+    z(c) = c^-1), or exclude them, by working with the homomorphisms z, which factor through the quotient
+    of G by its derived subgroup.
+  instances: [grp.series.central-automorphism.proof-apply-the-automorphism-to-a-conjugate, grp.series.unique-decomposition-without-central-automorphisms.proof-no-homomorphisms-to-the-centre,
+    grp.series.eg-two-decompositions-of-d6, x.grp.series.krull-remak-schmidt.02, x.grp.series.krull-remak-schmidt.11,
+    x.grp.series.krull-remak-schmidt.16, x.grp.series.krull-remak-schmidt.19, x.grp.series.fitting-lemma.04]
+  near: [tech.abelianise, tech.project-onto-a-factor, tech.measure-the-failure-with-a-subgroup]
+cross_cluster_proofs: []
+cross_links:
+- from: x.grp.series.subnormal-series.15
+  rel: illuminates
+  to: grp.nilpotent.finite-characterisation
+  reason: The exercise proves that a finite group is nilpotent exactly when every subgroup is subnormal,
+    one of the equivalent descriptions.
+disputed: []
+requests:
+- The gate resolves [[...]] only to written units, blueprint anchors and techniques; ids planned only
+  in lessons/groups/series/plan.yaml do not resolve, because no blueprint/grp.series.yaml exists. Writers
+  therefore cite forward only to anchors. If a blueprint file for grp.series is added, the forward references
+  could be sharpened.
+notes:
+- 'Technique instances: grp.series.subnormal-subgroup uses tech.combine-all-conjugates and tech.define-the-smallest-such-object
+  (normal closure series).'

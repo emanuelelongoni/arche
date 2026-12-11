@@ -1,0 +1,26 @@
+id: grp.order.maximal-and-greatest
+kind: statement
+cluster: order
+status: draft
+body: |-
+  **Proposition (greatest against maximal).** Let $P$ be a poset.
+
+  1. $P$ has at most one greatest element.
+  2. A greatest element of $P$ is maximal, and it is then the only maximal element of $P$.
+  3. If the order on $P$ is total, an element of $P$ is maximal if and only if it is greatest.
+  4. Statements 1 to 3 hold with *least* and *minimal* in place of *greatest* and *maximal*.
+
+  Neither converse of statement 2 holds in general. A maximal element need not be greatest ([[grp.order.false-maximal-is-greatest]]), and a poset with exactly one maximal element need not have a greatest element ([[grp.order.false-unique-maximal-is-greatest]]).
+source:
+  path: lessons/groups/order/04-poset.md
+  first: 155
+  last: 164
+references:
+- grp.order.false-maximal-is-greatest
+- grp.order.false-unique-maximal-is-greatest
+relations:
+- relation: contrasts-with
+  target: grp.order.finite-poset-has-maximal
+  reason: In every poset a greatest element is the only maximal one, but a single maximal element is greatest
+    only under a hypothesis such as finiteness; the false statement on Q x C_2 shows the hypothesis is
+    needed even among subgroup posets.

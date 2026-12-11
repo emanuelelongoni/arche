@@ -1,0 +1,45 @@
+id: x.grp.order.modular-lattice.17.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  *Small cases.* $D_3 \cong S_3$ is modular; $D_4$ is not ([[grp.order.false-subgroup-lattice-modular]]); $D_5$ is modular and $D_6$ is not ([[grp.order.eg-small-groups-sorted]]). The script also finds $D_7$, $D_{11}$ modular and $D_8$, $D_9$, $D_{10}$, $D_{12}$ not.
+
+  *Conjecture.* $\operatorname{Sub}(D_n)$ is modular if and only if $n$ is prime.
+
+  *Proof.* Write $D_n = \langle r, s \rangle$ with $|r| = n$, $|s| = 2$, $srs^{-1} = r^{-1}$; its elements are $r^i$ and $r^i s$ for $0 \le i < n$ ([[grp.zoo.dn]]).
+
+  If $n = p$ is prime, $|D_p| = 2p$ and $\Omega(2p) = 2$, so chains of subgroups have at most three elements ([[grp.order.chain-length-bound]]), and the lattice is modular, as for $S_3$.
+
+  If $n$ is not prime, choose a divisor $d$ of $n$ with $1 < d < n$. Put $H = \langle s \rangle$, $L = \langle r^d, s \rangle$ and $K = \langle rs \rangle = \lbrace e, rs \rbrace$. The subgroup $L$ consists of the $r^{di}$ and the $r^{di}s$, so it has $2n/d$ elements; as $d < n$, $|L| > 2 = |H|$, and as $d > 1$, $L \ne D_n$. So $\lbrace e \rbrace < H < L < D_n$. Since $d > 1$, $r \notin \langle r^d \rangle$, so $rs \notin L$ and $K \cap L = \lbrace e \rbrace$: the left side of (M) is $H$. A subgroup containing $s$ and $rs$ contains $(rs)s = r$, so $H \vee K = D_n$ and the right side is $L \ne H$. So $\operatorname{Sub}(D_n)$ is not modular.
+
+  *Distributive?* Never: $D_n$ is not cyclic for $n \ge 3$ (it is not abelian, as $sr = r^{-1}s \ne rs$), so [[grp.order.ore-locally-cyclic]] rules it out. More directly, the subgroups $\langle s \rangle$, $\langle rs \rangle$ already fail cancellation together with $\langle r \rangle$, whose meets with them are trivial and whose joins with them are $D_n$.
+
+  *What else a reader might find.* $\operatorname{NSub}(D_n)$ is always modular, by statement 3 of [[grp.order.modular-lattice]]. For $n = 4$ and $d = 2$ the pentagon above is the one of the pair. Every group of order $2p$ or $p^2$, for a prime $p$, has a modular subgroup lattice, by the same count of chain lengths as for $D_p$.
+source:
+  path: lessons/groups/order/12-modular-lattice.md
+  first: 1168
+  last: 1193
+solves: x.grp.order.modular-lattice.17
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]]: the conjecture is read off the first cases. The proof
+    by a pentagon is the move described under "Techniques in this lesson".'
+references:
+- grp.order.chain-length-bound
+- grp.order.eg-dihedral-subgroup-counts
+- grp.order.eg-small-groups-sorted
+- grp.order.false-equal-chain-lengths-imply-modular
+- grp.order.false-subgroup-lattice-modular
+- grp.order.modular-lattice
+- grp.order.ore-locally-cyclic
+- grp.zoo.dn
+- tech.search-the-small-groups-first
+- x.grp.order.modular-lattice.04
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]]: the conjecture is read off the first cases. The proof by
+    a pentagon is the move described under "Techniques in this lesson".'
+  related_uses:
+  - '[[grp.order.eg-dihedral-subgroup-counts]] lists all subgroups of $D_n$; [[x.grp.order.modular-lattice.04]];
+    [[grp.order.false-equal-chain-lengths-imply-modular]].'

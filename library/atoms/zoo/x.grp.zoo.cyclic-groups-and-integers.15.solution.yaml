@@ -1,0 +1,39 @@
+id: x.grp.zoo.cyclic-groups-and-integers.15.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** For finite cyclic $G$, neither exists. For $\mathbb{Z}$ the first does not exist and the second does: $H = 2\mathbb{Z}$ and $K = 3\mathbb{Z}$.
+
+  *Finite cyclic $G$.* In either situation $\lvert H \rvert = \lvert K \rvert$: in the first, $\lvert H \rvert = \lvert G \rvert / \lvert G/H \rvert = \lvert G \rvert / \lvert G/K \rvert = \lvert K \rvert$ by Lagrange's theorem; in the second, isomorphic groups have the same order. A finite cyclic group has only one subgroup of each order ([[grp.zoo.cn-subgroup-lattice]], applied through an isomorphism with $\mathbb{Z}/n$). So $H = K$, and then both $H \cong K$ and $G/H \cong G/K$ hold. Neither example exists.
+
+  *$G = \mathbb{Z}$, first question.* If $\mathbb{Z}/m\mathbb{Z} \cong \mathbb{Z}/n\mathbb{Z}$ with $m, n \ge 0$: when both are finite they have the same order, so $m = n$; when one is infinite so is the other, so $m = n = 0$. A finite quotient cannot be isomorphic to the infinite one. So $H = K$ again.
+
+  *$G = \mathbb{Z}$, second question.* $2\mathbb{Z} \cong \mathbb{Z} \cong 3\mathbb{Z}$ by [[grp.zoo.z-subgroups]], part 4, but the quotients have orders $2$ and $3$.
+
+  The witnesses in a finite group need a group that is not cyclic: see [[grp.zoo.false-isomorphic-quotients-give-isomorphic-subgroups]] and [[grp.zoo.false-isomorphic-subgroups-give-isomorphic-quotients]].
+source:
+  path: lessons/groups/zoo/01-cyclic-groups-and-integers.md
+  first: 830
+  last: 851
+solves: x.grp.zoo.cyclic-groups-and-integers.15
+techniques:
+- atom: tech.test-against-infinite-groups
+  citation: '[[tech.test-against-infinite-groups]]: the finite argument rests on comparing orders, and
+    $\mathbb{Z}$ is where that comparison breaks.'
+references:
+- grp.products.cancellation
+- grp.zoo.cn-subgroup-lattice
+- grp.zoo.false-isomorphic-quotients-give-isomorphic-subgroups
+- grp.zoo.false-isomorphic-subgroups-give-isomorphic-quotients
+- grp.zoo.false-no-group-is-isomorphic-to-a-proper-subgroup
+- grp.zoo.z-subgroups
+- tech.test-against-infinite-groups
+annotations:
+  technique_note:
+  - '[[tech.test-against-infinite-groups]]: the finite argument rests on comparing orders, and $\mathbb{Z}$
+    is where that comparison breaks.'
+  related_uses:
+  - '[[grp.zoo.false-no-group-is-isomorphic-to-a-proper-subgroup]]; [[grp.products.cancellation]], where
+    cancelling a factor from an isomorphism of products holds for finite groups and fails for some infinite
+    ones.'

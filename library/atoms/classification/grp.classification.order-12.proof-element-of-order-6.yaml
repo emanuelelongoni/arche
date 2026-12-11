@@ -1,0 +1,138 @@
+id: grp.classification.order-12.proof-element-of-order-6
+kind: proof
+cluster: classification
+status: draft
+body: |-
+  **Proof B of the theorem on the groups of order 12: a cyclic subgroup of order 6 and one element outside it.**
+
+  *Idea.* If the subgroup $\langle a \rangle$ of order $3$ is normal, at least half of $G$ commutes with $a$, so some element of order $2$ does, and $G$ has an element $c$ of order $6$. Then $\langle c \rangle$ has index $2$, and an element $b$ outside it is pinned down by two things: whether it fixes or inverts $c$, and which power of $c$ its square is.
+
+  Let $G$ be a group of order $12$ that is not isomorphic to $A_4$. By [[grp.classification.order-12-normal-sylow]], $G$ has a normal subgroup $N = \langle a \rangle$ of order $3$.
+
+  *Step 1: an element of order 6.* As in Proof A, $g a g^{-1} = a^{\varepsilon(g)}$ defines a homomorphism $\varepsilon : G \to \lbrace 1, -1 \rbrace$. Its kernel is the centraliser $C = C_G(a)$, the set of elements commuting with $a$, and its image has order $1$ or $2$, so $C$ has order $12$ or $6$ ([[grp.homs.first-isomorphism]]). Either way the order of $C$ is even, so $C$ contains an element $z$ of order $2$ ([[grp.actions.cauchy]]). Then $a$ and $z$ commute and have coprime orders, so $c = az$ has order $6$ ([[grp.foundations.commuting-coprime-orders]]).
+
+  *Step 2: an outside element.* The subgroup $Q = \langle c \rangle$ has index $2$, so it is normal ([[grp.cosets.index-two-normal]]). Choose $b \in G$ outside $Q$. Then $G = Q \cup Qb$, so $c$ and $b$ generate $G$. Two facts hold:
+
+  - $b^2 \in Q$, because $G/Q$ has order $2$ ([[grp.cosets.quotient-group]]). Write $b^2 = c^k$ with $0 \le k < 6$.
+  - $b c b^{-1}$ lies in $Q$ and has order $6$. The elements of order $6$ in $Q$ are $c$ and $c^5 = c^{-1}$ ([[grp.foundations.order-of-power]]). So $b$ fixes $c$ or inverts it.
+
+  *Step 3: $b$ fixes $c$.* Then the generators $c$ and $b$ commute, so $G$ is abelian. Every subgroup is then normal, so $N$ and a Sylow $2$-subgroup $P$ are normal, meet in $\lbrace e \rbrace$ and have product $G$, and $G \cong N \times P$ ([[grp.products.internal-direct-product]]). As $P \cong C_4$ or $V_4$ ([[grp.classification.order-up-to-7]]), $G \cong C_{12}$ or $G \cong C_6 \times C_2$ ([[grp.products.crt]]).
+
+  *Step 4: $b$ inverts $c$.* The element $b^2 = c^k$ commutes with $b$. So
+
+  $$c^k = b\, c^k\, b^{-1} = (b c b^{-1})^k = c^{-k} ,$$
+
+  hence $c^{2k} = e$, so $6$ divides $2k$, and $k = 0$ or $k = 3$.
+
+  If $k = 0$: $b^2 = e$ and $b \ne e$, so $b$ has order $2$ and inverts $c$, of order $6$. By part 1 of [[grp.classification.dihedral-from-inverting-involution]], $G \cong D_6$.
+
+  If $k = 3$: $b^2 = c^3 \ne e$ and $b^4 = c^6 = e$, so $b$ has order $4$. The element $c^2 = a^2 z^2 = a^2$ generates $N$, and $b$ inverts it: $b c^2 b^{-1} = c^{-2}$. So $G$ has the normal subgroup $N = \langle c^2 \rangle$ of order $3$ and the subgroup $\langle b \rangle$ of order $4$, which meet in $\lbrace e \rbrace$ and whose product has $12$ elements. This is the situation of Case 2 of Proof A, and the same application of [[grp.classification.split-data-determine-group]], with $\varphi(c^{2i}) = x^i$ and $\psi(b^j) = y^j$, gives $G \cong \mathrm{Dic}_3$.
+
+  So a group of order $12$ is isomorphic to $A_4$ or to one of the other four. That no two of the five are isomorphic is shown as at the end of Proof A, which uses only properties of the five named groups. $\blacksquare$
+source:
+  path: lessons/groups/classification/06-order-12-completeness.md
+  first: 412
+  last: 450
+cited_uses:
+- atom: grp.actions.cauchy
+  citation: '[[grp.classification.order-12-normal-sylow]], [[grp.homs.first-isomorphism]], [[grp.actions.cauchy]],
+    [[grp.foundations.commuting-coprime-orders]], [[grp.cosets.index-two-normal]], [[grp.cosets.quotient-group]],
+    [[grp.foundations.order-of-power]], [[grp.products.internal-direct-product]], [[grp.products.crt]],
+    [[grp.classification.order-up-to-7]], [[grp.classification.dihedral-from-inverting-involution]], [[grp.classification.split-data-determine-group]].
+    Technique: [[tech.take-an-outside-element-and-find-its-relations]].'
+- atom: grp.classification.dihedral-from-inverting-involution
+  citation: '[[grp.classification.order-12-normal-sylow]], [[grp.homs.first-isomorphism]], [[grp.actions.cauchy]],
+    [[grp.foundations.commuting-coprime-orders]], [[grp.cosets.index-two-normal]], [[grp.cosets.quotient-group]],
+    [[grp.foundations.order-of-power]], [[grp.products.internal-direct-product]], [[grp.products.crt]],
+    [[grp.classification.order-up-to-7]], [[grp.classification.dihedral-from-inverting-involution]], [[grp.classification.split-data-determine-group]].
+    Technique: [[tech.take-an-outside-element-and-find-its-relations]].'
+- atom: grp.classification.order-12-normal-sylow
+  citation: '[[grp.classification.order-12-normal-sylow]], [[grp.homs.first-isomorphism]], [[grp.actions.cauchy]],
+    [[grp.foundations.commuting-coprime-orders]], [[grp.cosets.index-two-normal]], [[grp.cosets.quotient-group]],
+    [[grp.foundations.order-of-power]], [[grp.products.internal-direct-product]], [[grp.products.crt]],
+    [[grp.classification.order-up-to-7]], [[grp.classification.dihedral-from-inverting-involution]], [[grp.classification.split-data-determine-group]].
+    Technique: [[tech.take-an-outside-element-and-find-its-relations]].'
+- atom: grp.classification.order-up-to-7
+  citation: '[[grp.classification.order-12-normal-sylow]], [[grp.homs.first-isomorphism]], [[grp.actions.cauchy]],
+    [[grp.foundations.commuting-coprime-orders]], [[grp.cosets.index-two-normal]], [[grp.cosets.quotient-group]],
+    [[grp.foundations.order-of-power]], [[grp.products.internal-direct-product]], [[grp.products.crt]],
+    [[grp.classification.order-up-to-7]], [[grp.classification.dihedral-from-inverting-involution]], [[grp.classification.split-data-determine-group]].
+    Technique: [[tech.take-an-outside-element-and-find-its-relations]].'
+- atom: grp.classification.split-data-determine-group
+  citation: '[[grp.classification.order-12-normal-sylow]], [[grp.homs.first-isomorphism]], [[grp.actions.cauchy]],
+    [[grp.foundations.commuting-coprime-orders]], [[grp.cosets.index-two-normal]], [[grp.cosets.quotient-group]],
+    [[grp.foundations.order-of-power]], [[grp.products.internal-direct-product]], [[grp.products.crt]],
+    [[grp.classification.order-up-to-7]], [[grp.classification.dihedral-from-inverting-involution]], [[grp.classification.split-data-determine-group]].
+    Technique: [[tech.take-an-outside-element-and-find-its-relations]].'
+- atom: grp.cosets.index-two-normal
+  citation: '[[grp.classification.order-12-normal-sylow]], [[grp.homs.first-isomorphism]], [[grp.actions.cauchy]],
+    [[grp.foundations.commuting-coprime-orders]], [[grp.cosets.index-two-normal]], [[grp.cosets.quotient-group]],
+    [[grp.foundations.order-of-power]], [[grp.products.internal-direct-product]], [[grp.products.crt]],
+    [[grp.classification.order-up-to-7]], [[grp.classification.dihedral-from-inverting-involution]], [[grp.classification.split-data-determine-group]].
+    Technique: [[tech.take-an-outside-element-and-find-its-relations]].'
+- atom: grp.cosets.quotient-group
+  citation: '[[grp.classification.order-12-normal-sylow]], [[grp.homs.first-isomorphism]], [[grp.actions.cauchy]],
+    [[grp.foundations.commuting-coprime-orders]], [[grp.cosets.index-two-normal]], [[grp.cosets.quotient-group]],
+    [[grp.foundations.order-of-power]], [[grp.products.internal-direct-product]], [[grp.products.crt]],
+    [[grp.classification.order-up-to-7]], [[grp.classification.dihedral-from-inverting-involution]], [[grp.classification.split-data-determine-group]].
+    Technique: [[tech.take-an-outside-element-and-find-its-relations]].'
+- atom: grp.foundations.commuting-coprime-orders
+  citation: '[[grp.classification.order-12-normal-sylow]], [[grp.homs.first-isomorphism]], [[grp.actions.cauchy]],
+    [[grp.foundations.commuting-coprime-orders]], [[grp.cosets.index-two-normal]], [[grp.cosets.quotient-group]],
+    [[grp.foundations.order-of-power]], [[grp.products.internal-direct-product]], [[grp.products.crt]],
+    [[grp.classification.order-up-to-7]], [[grp.classification.dihedral-from-inverting-involution]], [[grp.classification.split-data-determine-group]].
+    Technique: [[tech.take-an-outside-element-and-find-its-relations]].'
+- atom: grp.foundations.order-of-power
+  citation: '[[grp.classification.order-12-normal-sylow]], [[grp.homs.first-isomorphism]], [[grp.actions.cauchy]],
+    [[grp.foundations.commuting-coprime-orders]], [[grp.cosets.index-two-normal]], [[grp.cosets.quotient-group]],
+    [[grp.foundations.order-of-power]], [[grp.products.internal-direct-product]], [[grp.products.crt]],
+    [[grp.classification.order-up-to-7]], [[grp.classification.dihedral-from-inverting-involution]], [[grp.classification.split-data-determine-group]].
+    Technique: [[tech.take-an-outside-element-and-find-its-relations]].'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.classification.order-12-normal-sylow]], [[grp.homs.first-isomorphism]], [[grp.actions.cauchy]],
+    [[grp.foundations.commuting-coprime-orders]], [[grp.cosets.index-two-normal]], [[grp.cosets.quotient-group]],
+    [[grp.foundations.order-of-power]], [[grp.products.internal-direct-product]], [[grp.products.crt]],
+    [[grp.classification.order-up-to-7]], [[grp.classification.dihedral-from-inverting-involution]], [[grp.classification.split-data-determine-group]].
+    Technique: [[tech.take-an-outside-element-and-find-its-relations]].'
+- atom: grp.products.crt
+  citation: '[[grp.classification.order-12-normal-sylow]], [[grp.homs.first-isomorphism]], [[grp.actions.cauchy]],
+    [[grp.foundations.commuting-coprime-orders]], [[grp.cosets.index-two-normal]], [[grp.cosets.quotient-group]],
+    [[grp.foundations.order-of-power]], [[grp.products.internal-direct-product]], [[grp.products.crt]],
+    [[grp.classification.order-up-to-7]], [[grp.classification.dihedral-from-inverting-involution]], [[grp.classification.split-data-determine-group]].
+    Technique: [[tech.take-an-outside-element-and-find-its-relations]].'
+- atom: grp.products.internal-direct-product
+  citation: '[[grp.classification.order-12-normal-sylow]], [[grp.homs.first-isomorphism]], [[grp.actions.cauchy]],
+    [[grp.foundations.commuting-coprime-orders]], [[grp.cosets.index-two-normal]], [[grp.cosets.quotient-group]],
+    [[grp.foundations.order-of-power]], [[grp.products.internal-direct-product]], [[grp.products.crt]],
+    [[grp.classification.order-up-to-7]], [[grp.classification.dihedral-from-inverting-involution]], [[grp.classification.split-data-determine-group]].
+    Technique: [[tech.take-an-outside-element-and-find-its-relations]].'
+- atom: tech.take-an-outside-element-and-find-its-relations
+  citation: '[[grp.classification.order-12-normal-sylow]], [[grp.homs.first-isomorphism]], [[grp.actions.cauchy]],
+    [[grp.foundations.commuting-coprime-orders]], [[grp.cosets.index-two-normal]], [[grp.cosets.quotient-group]],
+    [[grp.foundations.order-of-power]], [[grp.products.internal-direct-product]], [[grp.products.crt]],
+    [[grp.classification.order-up-to-7]], [[grp.classification.dihedral-from-inverting-involution]], [[grp.classification.split-data-determine-group]].
+    Technique: [[tech.take-an-outside-element-and-find-its-relations]].'
+legacy_target: grp.classification.order-12
+references:
+- grp.actions.cauchy
+- grp.classification.dihedral-from-inverting-involution
+- grp.classification.order-12-normal-sylow
+- grp.classification.order-up-to-7
+- grp.classification.split-data-determine-group
+- grp.cosets.index-two-normal
+- grp.cosets.quotient-group
+- grp.foundations.commuting-coprime-orders
+- grp.foundations.order-of-power
+- grp.homs.first-isomorphism
+- grp.products.crt
+- grp.products.internal-direct-product
+- tech.take-an-outside-element-and-find-its-relations
+annotations:
+  uses_note:
+  - '[[grp.classification.order-12-normal-sylow]], [[grp.homs.first-isomorphism]], [[grp.actions.cauchy]],
+    [[grp.foundations.commuting-coprime-orders]], [[grp.cosets.index-two-normal]], [[grp.cosets.quotient-group]],
+    [[grp.foundations.order-of-power]], [[grp.products.internal-direct-product]], [[grp.products.crt]],
+    [[grp.classification.order-up-to-7]], [[grp.classification.dihedral-from-inverting-involution]], [[grp.classification.split-data-determine-group]].
+    Technique: [[tech.take-an-outside-element-and-find-its-relations]].'
+  packaging:
+  - Direct, by cases.

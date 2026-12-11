@@ -1,0 +1,15 @@
+id: tech.fibres-are-cosets.false-a-right-coset-of-the-stabiliser.witness
+kind: witness
+cluster: techniques
+status: draft
+body: |-
+  $S_3$ acting on $\lbrace 1, 2, 3 \rbrace$, with $x = 1$, $y = 2$ and $h = (1\,2)$. The stabiliser is $G_1 = \lbrace e, (2\,3) \rbrace$. The permutations sending $1$ to $2$ are $(1\,2)$ and $(1\,2\,3)$. But $G_1 h = \lbrace (1\,2), (2\,3)(1\,2) \rbrace = \lbrace (1\,2), (1\,3\,2) \rbrace$, and $(1\,3\,2)$ sends $1$ to $3$. In fact the set $\lbrace (1\,2), (1\,2\,3) \rbrace$ is not a right coset of $G_1$ at all. No smaller witness exists, since in an abelian group left and right cosets agree, and $S_3$ is the smallest group that is not abelian.
+
+  *The step that breaks.* The condition $g \cdot x = h \cdot x$ becomes $h^{-1} g \in G_x$, which says $g \in h G_x$; it does not say $g h^{-1} \in G_x$. The set is a right coset, but of the other stabiliser: $g \cdot x = y$ exactly when $g h^{-1}$ fixes $y$, so the set is $G_y h$. In the witness $G_2 = \lbrace e, (1\,3) \rbrace$ and $G_2 (1\,2) = \lbrace (1\,2), (1\,2\,3) \rbrace$, as it should be. The equation $h G_x = G_y h$ is the statement that stabilisers along an orbit are conjugate ([[grp.actions.stabilisers-conjugate]]).
+source:
+  path: lessons/techniques/fibres-are-cosets.md
+  first: 202
+  last: 212
+refutes: tech.fibres-are-cosets.false-a-right-coset-of-the-stabiliser
+references:
+- grp.actions.stabilisers-conjugate

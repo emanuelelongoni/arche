@@ -1,0 +1,39 @@
+id: grp.cosets.order-in-quotient.proof-coset-power-is-the-identity-coset
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof of the theorem on the order of a coset.**
+
+  *Idea.* A power of a coset is the coset of the power, $(gN)^k = g^kN$, and a coset is the identity exactly when its representative lies in $N$. So every question about the order of $gN$ becomes a question about which powers of $g$ lie in $N$.
+
+  *Part 1.* By part 2 of [[grp.cosets.quotient-group]], $(gN)^k = g^kN$, and by part 4 this equals the identity $N$ exactly when $g^k \in N$. The order of an element $x$ of a group is the least $k \ge 1$ with $x^k = e$, and $x^m = e$ exactly when the order divides $m$ ([[grp.foundations.order-of-element]]); applied to $x = gN$ this is the rest of part 1.
+
+  *Part 2.* If $|g| = m$ then $g^m = e \in N$, so $(gN)^m = N$ by part 1, and $|gN|$ divides $m$ by part 1 again.
+
+  *Part 3.* $G/N$ is a group of finite order $n = [G:N]$ ([[grp.cosets.quotient-group]], part 3). The order of an element of a finite group divides the order of the group ([[grp.cosets.order-of-element-divides]]), so $|gN|$ divides $n$, $(gN)^n = N$, and $g^n \in N$ by part 1. $\blacksquare$
+
+
+  *A remark on part 3.* For an arbitrary subgroup $H$ of index $n$, [[grp.cosets.power-lands-in-finite-index]] gives $g^k \in H$ for some $k$ between $1$ and $n$, and shows that the exponents $k$ with $g^k \in H$ form $d\mathbb{Z}$, where $d$ is the number of distinct cosets among $H, gH, g^2H, \dots$. For a normal $N$ those cosets are the powers of $gN$, so $d = |gN|$: that theorem proves part 1 again. What it cannot give is part 3, which needs Lagrange's theorem in the group $G/N$, and so needs $G/N$ to be a group.
+source:
+  path: lessons/groups/cosets/11-quotient-group.md
+  first: 334
+  last: 349
+cited_uses:
+- atom: grp.cosets.order-of-element-divides
+  citation: '[[grp.cosets.quotient-group]], [[grp.foundations.order-of-element]], [[grp.cosets.order-of-element-divides]].'
+- atom: grp.cosets.quotient-group
+  citation: '[[grp.cosets.quotient-group]], [[grp.foundations.order-of-element]], [[grp.cosets.order-of-element-divides]].'
+- atom: grp.foundations.order-of-element
+  citation: '[[grp.cosets.quotient-group]], [[grp.foundations.order-of-element]], [[grp.cosets.order-of-element-divides]].'
+legacy_target: grp.cosets.order-in-quotient
+references:
+- grp.cosets.order-of-element-divides
+- grp.cosets.power-lands-in-finite-index
+- grp.cosets.quotient-group
+- grp.foundations.order-of-element
+annotations:
+  uses_note:
+  - '[[grp.cosets.quotient-group]], [[grp.foundations.order-of-element]], [[grp.cosets.order-of-element-divides]].'
+  packaging:
+  - Direct; each part reduces to a fact about orders in the group $G/N$.

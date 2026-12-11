@@ -1,0 +1,41 @@
+id: x.grp.homs.kernels-and-projections.02.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** Writing $\bar g$ for $gN$:
+
+  | Subgroup of $D_4$ | Image in $D_4/N$ |
+  |---|---|
+  | $\lbrace e \rbrace$, $\langle r^2 \rangle$ | $\lbrace \bar e \rbrace$ |
+  | $\langle r \rangle$ | $\lbrace \bar e, \bar r \rbrace$ |
+  | $\langle s \rangle$, $\langle r^2 s \rangle$, $V$ | $\lbrace \bar e, \bar s \rbrace$ |
+  | $\langle rs \rangle$, $\langle r^3 s \rangle$, $W$ | $\lbrace \bar e, \overline{rs} \rbrace$ |
+  | $D_4$ | $D_4/N$ |
+
+  There are five images. The largest subgroup in each row is $\langle r^2 \rangle$, $\langle r \rangle$, $V$, $W$, $D_4$: the five subgroups containing $N$.
+
+  The cosets are $N$, $rN = \lbrace r, r^3 \rbrace$, $sN = \lbrace s, r^2 s \rbrace$ and $rsN = \lbrace rs, r^3 s \rbrace$. The image of a subgroup is the set of cosets it meets. For instance $\langle r^2 s \rangle = \lbrace e, r^2 s \rbrace$ meets $N$ and $sN$, so its image is $\lbrace \bar e, \bar s \rbrace$.
+
+  Each row is the set of subgroups $A$ with one value of $\pi(A)$, and by [[grp.homs.image-preimage-formulas]] all of them lie in $\pi^{-1}(\pi(A)) = AN$, which has the same image. So the largest member of each row is $AN$, a subgroup containing $N$, and each subgroup containing $N$ is the largest member of its row because it equals its own $AN$. The order of $\pi(A)$ is $|AN| / 2$: every coset has two elements.
+source:
+  path: lessons/groups/homomorphisms/04-kernels-and-projections.md
+  first: 393
+  last: 420
+solves: x.grp.homs.kernels-and-projections.02
+techniques:
+- atom: tech.multiply-by-a-normal-subgroup
+  citation: '[[tech.multiply-by-a-normal-subgroup]].'
+references:
+- grp.homs.correspondence
+- grp.homs.image-preimage-formulas
+- grp.homs.second-isomorphism
+- tech.multiply-by-a-normal-subgroup
+annotations:
+  technique_note:
+  - '[[tech.multiply-by-a-normal-subgroup]].'
+  related_uses:
+  - The five images are all the subgroups of $D_4/N$, a group of order $4$ with every element of order
+    at most $2$, that is a copy of $V_4$; that every subgroup of a quotient is an image of a subgroup
+    containing $N$ is [[grp.homs.correspondence]]. Multiplying a subgroup by a normal subgroup to reach
+    the largest subgroup with the same image is the step that starts [[grp.homs.second-isomorphism]].

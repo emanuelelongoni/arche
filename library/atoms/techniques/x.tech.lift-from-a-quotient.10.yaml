@@ -1,0 +1,22 @@
+id: x.tech.lift-from-a-quotient.10
+kind: problem
+cluster: techniques
+status: draft
+body: |-
+  The following argument claims: *if $A$ is a finite abelian group and $p$ a prime dividing $\lvert A \rvert$, then $A$ has an element of order $p$.* The claim is true; exactly one step of the argument is wrong. Which one, and why?
+
+  1. We use strong induction on $\lvert A \rvert$. Since $p$ divides $\lvert A \rvert$, $A$ is not trivial; let $a \in A$ with $a \ne e$.
+  2. If $p$ divides the order of $a$, then $a^{\lvert a \rvert / p}$ has order $p$, and we are done.
+  3. Otherwise $p$ does not divide $\lvert a \rvert$. Let $N = \langle a \rangle$; it is normal, since $A$ is abelian, and $A/N$ is an abelian group of order $\lvert A \rvert / \lvert a \rvert$, which is smaller than $\lvert A \rvert$ and divisible by $p$.
+  4. By the induction hypothesis, $A/N$ has an element $bN$ of order $p$.
+  5. The order of $b$ equals the order of $bN$, so $b$ has order $p$.
+  6. So $A$ has an element of order $p$.
+source:
+  path: lessons/techniques/lift-from-a-quotient.md
+  first: 410
+  last: 434
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

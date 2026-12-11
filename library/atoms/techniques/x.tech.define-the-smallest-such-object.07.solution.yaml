@@ -1,0 +1,34 @@
+id: x.tech.define-the-smallest-such-object.07.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* The subgroup asked for is minimal, not smallest, and the first false statement shows that a smallest one need not exist; so the move is not available, and an extremal choice is. For the second part, two normal subgroups that meet trivially commute elementwise.
+
+  *Existence.* The non-trivial normal subgroups of $G$ form a non-empty finite family, since $G$ is one. Choose $M$ in it of least order. If $K$ is a normal subgroup with $\lbrace e \rbrace \ne K \subseteq M$, then $|K| \ge |M|$ by the choice of $M$, so $K = M$. So $M$ is as required: a minimal normal subgroup.
+
+  *Commuting.* Let $M_1 \ne M_2$ be minimal normal subgroups. $M_1 \cap M_2$ is normal and lies in $M_1$, so it is $\lbrace e \rbrace$ or $M_1$. If it were $M_1$, then $M_1 \subseteq M_2$, and by the minimality of $M_2$ we would have $M_1 = M_2$, which is excluded. So $M_1 \cap M_2 = \lbrace e \rbrace$. For $x \in M_1$ and $y \in M_2$, the commutator $xyx^{-1}y^{-1}$ equals $x \cdot (y x^{-1} y^{-1})$, a product of two elements of the normal subgroup $M_1$, and equals $(x y x^{-1}) \cdot y^{-1}$, a product of two elements of the normal subgroup $M_2$. So it lies in $M_1 \cap M_2 = \lbrace e \rbrace$, and $xy = yx$.
+source:
+  path: lessons/techniques/define-the-smallest-such-object.md
+  first: 362
+  last: 379
+solves: x.tech.define-the-smallest-such-object.07
+techniques:
+- atom: tech.choose-an-extremal-object
+  citation: '[[tech.choose-an-extremal-object]]; [[tech.trap-a-commutator-in-two-normal-subgroups]].'
+- atom: tech.trap-a-commutator-in-two-normal-subgroups
+  citation: '[[tech.choose-an-extremal-object]]; [[tech.trap-a-commutator-in-two-normal-subgroups]].'
+references:
+- grp.nilpotent.fitting-centralises-chief-factors
+- grp.products.internal-direct-product
+- grp.series.minimal-normal-subgroup
+- tech.choose-an-extremal-object
+- tech.trap-a-commutator-in-two-normal-subgroups
+annotations:
+  technique_note:
+  - '[[tech.choose-an-extremal-object]]; [[tech.trap-a-commutator-in-two-normal-subgroups]].'
+  related_uses:
+  - '[[grp.series.minimal-normal-subgroup]]; [[grp.products.internal-direct-product]], where the same
+    commutator argument shows that the two factors commute; [[grp.nilpotent.fitting-centralises-chief-factors]],
+    whose proof traps the commutator of a minimal normal subgroup $N$ and the Fitting subgroup in $N \cap
+    F(G)$ when that intersection is trivial.'

@@ -1,0 +1,35 @@
+id: grp.linear.general-linear-group.proof-check-the-axioms
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof that $GL_n(F)$ is a group.**
+
+  *Idea.* The inverse of a product is the product of the inverses in the other order; everything else is inherited from matrix multiplication.
+
+  *Closure.* Let $A, B \in GL_n(F)$. Then $(AB)(B^{-1}A^{-1}) = A(BB^{-1})A^{-1} = AA^{-1} = I$, and in the same way $(B^{-1}A^{-1})(AB) = I$, using that matrix multiplication is associative (linear algebra). So $AB$ is invertible.
+
+  *Associativity.* Matrix multiplication is associative on all of $M_n(F)$, so in particular on $GL_n(F)$.
+
+  *Identity.* $I \cdot I = I$, so $I \in GL_n(F)$, and $IA = AI = A$ for every $A$.
+
+  *Inverses.* If $A \in GL_n(F)$ then the equations $AA^{-1} = A^{-1}A = I$ say also that $A^{-1}$ is invertible, with inverse $A$. So $A^{-1} \in GL_n(F)$.
+
+  *Uniqueness of the inverse.* If $AB = BA = I$ and $AC = CA = I$ then $B = B(AC) = (BA)C = C$.
+
+  By the definition of a group ([[grp.foundations.group]]), $GL_n(F)$ is a group. $\blacksquare$
+source:
+  path: lessons/groups/linear/01-gl-and-sl.md
+  first: 178
+  last: 197
+cited_uses:
+- atom: grp.foundations.group
+  citation: '[[grp.foundations.group]]; associativity of matrix multiplication.'
+references:
+- grp.foundations.group
+annotations:
+  uses_note:
+  - '[[grp.foundations.group]]; associativity of matrix multiplication.'
+  packaging:
+  - Direct.
+proves: grp.linear.general-linear-group-group-laws

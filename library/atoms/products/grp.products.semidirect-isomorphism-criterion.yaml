@@ -1,0 +1,30 @@
+id: grp.products.semidirect-isomorphism-criterion
+kind: statement
+cluster: products
+status: draft
+body: |-
+  **Theorem (equivalent actions give isomorphic products).** Let $\varphi, \psi : H \to \operatorname{Aut}(N)$ be homomorphisms.
+
+  1. If $\alpha \in \operatorname{Aut}(N)$ and $\beta \in \operatorname{Aut}(H)$ satisfy $(\mathrm{E})$, that is $\psi_{\beta(h)} = \alpha \varphi_h \alpha^{-1}$ for all $h \in H$, then
+
+  $$\theta : N \rtimes_\varphi H \to N \rtimes_\psi H, \qquad \theta(n, h) = \bigl(\alpha(n),\ \beta(h)\bigr)$$
+
+  is an isomorphism of groups. It carries $\widehat{N}$ onto $\widehat{N}$ and $\widehat{H}$ onto $\widehat{H}$.
+
+  2. Conversely, every isomorphism $\theta : N \rtimes_\varphi H \to N \rtimes_\psi H$ with $\theta(\widehat{N}) = \widehat{N}$ and $\theta(\widehat{H}) = \widehat{H}$ is of this form: there are unique $\alpha \in \operatorname{Aut}(N)$ and $\beta \in \operatorname{Aut}(H)$ with $\theta(n, h) = (\alpha(n), \beta(h))$, and they satisfy $(\mathrm{E})$.
+
+  So $\varphi \sim \psi$ if and only if there is an isomorphism between the two products that respects both factors. In particular equivalent actions give isomorphic groups. An isomorphism need not respect the factors, and the converse "isomorphic products come from equivalent actions" is false in general ([[grp.products.false-isomorphic-forces-equivalent-actions]]); when it holds is [[grp.products.semidirect-isomorphism-converse]].
+
+  Part 1 with $\beta = \mathrm{id}$ says that conjugate homomorphisms, $\psi_h = \alpha \varphi_h \alpha^{-1}$, give isomorphic products; with $\alpha = \mathrm{id}$ it says that $\varphi$ and $\varphi \circ \beta^{-1}$ do, for every automorphism $\beta$ of $H$.
+source:
+  path: lessons/groups/products/12-semidirect-isomorphism-criterion.md
+  first: 185
+  last: 199
+references:
+- grp.products.false-isomorphic-forces-equivalent-actions
+- grp.products.semidirect-isomorphism-converse
+relations:
+- relation: specialises
+  target: grp.products.semidirect-relabel-factors
+  reason: The criterion is that theorem with N_0 = N and H_0 = H, so that the two relabelling isomorphisms
+    are automorphisms and both products are built on the same pair of groups.

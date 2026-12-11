@@ -1,0 +1,38 @@
+id: grp.solvable.eg-averaging-a-section-in-a4
+kind: example
+cluster: solvable
+status: draft
+body: |-
+  **Example: running both proofs of the abelian case in $A_4$.** Let $G = A_4$ and $N = V = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$, so $m = 3$. Every element of $V$ satisfies $n^2 = e$, hence $n^3 = n$: the cube map is the identity on $V$, and $n^{1/3} = n$.
+
+  The three cosets are $V$, and, with $a = (1\,2\,3)$,
+
+  $$aV = \lbrace (1\,2\,3), (1\,3\,4), (2\,4\,3), (1\,4\,2) \rbrace, \qquad a^2V = \lbrace (1\,3\,2), (1\,4\,3), (2\,3\,4), (1\,2\,4) \rbrace .$$
+
+  Write $1, x, x^2$ for $V, aV, a^2V$. Choose the section $s(1) = e$, $s(x) = (1\,2\,3)$, $s(x^2) = (1\,2\,4)$; it is not a homomorphism, since $s(x)^2 = (1\,3\,2) \ne s(x^2)$.
+
+  *The factor set.* Since $s(1) = e$, $f(1, y) = f(y, 1) = e$. The other four values, computed right to left:
+
+  $$\begin{aligned}
+  f(x,x) &= (1\,2\,3)(1\,2\,3)(1\,2\,4)^{-1} = (1\,3\,2)(1\,4\,2) = (1\,4)(2\,3), \\
+  f(x,x^2) &= (1\,2\,3)(1\,2\,4)\, s(1)^{-1} = (1\,3)(2\,4), \\
+  f(x^2,x) &= (1\,2\,4)(1\,2\,3)\, s(1)^{-1} = (1\,4)(2\,3), \\
+  f(x^2,x^2) &= (1\,2\,4)(1\,2\,4)(1\,2\,3)^{-1} = (1\,4\,2)(1\,3\,2) = (1\,3)(2\,4).
+  \end{aligned}$$
+
+  *Averaging.* $d(1) = e$, and $d(x) = f(x,1) f(x,x) f(x,x^2) = (1\,4)(2\,3) \cdot (1\,3)(2\,4) = (1\,2)(3\,4)$, and likewise $d(x^2) = (1\,4)(2\,3)\cdot(1\,3)(2\,4) = (1\,2)(3\,4)$. The cube roots are $u = d$. One instance of Step 5 of Proof A: $x \cdot u(x) = (1\,2\,3)(1\,2)(3\,4)(1\,2\,3)^{-1} = (1\,4)(2\,3)$ (relabel $1 \to 2 \to 3 \to 1$), and $(1\,4)(2\,3) \cdot u(x) \cdot u(x^2)^{-1} = (1\,4)(2\,3) = f(x,x)$, as it should be. The script checks the identity $(\ast)$ and Steps 4 and 5 for all $x, y, z$.
+
+  *The corrected section.* $t(1) = e$, $t(x) = (1\,2)(3\,4)(1\,2\,3) = (2\,4\,3)$, $t(x^2) = (1\,2)(3\,4)(1\,2\,4) = (2\,3\,4)$. Now $t(x)^2 = (2\,3\,4) = t(x^2)$ and $t(x)t(x^2) = e$: $t$ is a homomorphism, and its image $H = \lbrace e, (2\,4\,3), (2\,3\,4) \rbrace$ is the stabiliser of $1$, a complement of $V$.
+
+  *Conjugacy.* Take the complement $K = \langle (1\,2\,3) \rangle$, the stabiliser of $4$. The elements of $H$ and $K$ in the cosets $x, x^2$ are $h(x) = (2\,4\,3)$, $k(x) = (1\,2\,3)$, $h(x^2) = (2\,3\,4)$, $k(x^2) = (1\,3\,2)$. So
+
+  $$c(x) = (1\,2\,3)(2\,4\,3)^{-1} = (1\,2)(3\,4), \qquad c(x^2) = (1\,3\,2)(2\,3\,4)^{-1} = (1\,3)(2\,4),$$
+
+  $c(1) = e$, and $w = c(1)c(x)c(x^2) = (1\,4)(2\,3)$, with cube root $v = w$. Step 8 of Proof A predicts $K = vHv^{-1}$; indeed $v$ sends $1$ to $4$, so it conjugates the stabiliser of $1$ to the stabiliser of $4$.
+
+  *Proof B.* A transversal picks one element from each of the three cosets, so there are $4^3 = 64$ transversals. The script sorts them by the relation $\delta(S,R) = e$ and finds $4 = |V|$ classes of $16$ transversals each; the stabilisers in $A_4$ of the four classes are exactly the four subgroups of order $3$; and $\delta(nS, S) = n^3 = n$ for $n \in V$.
+source:
+  path: lessons/groups/solvable/07-schur-zassenhaus.md
+  first: 426
+  last: 455
+references: []

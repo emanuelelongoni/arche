@@ -1,0 +1,45 @@
+id: grp.sylow.order-12.proof-act-on-cosets
+kind: proof
+cluster: sylow
+status: draft
+body: |-
+  **Proof B of the theorem on order $12$: act on the cosets of one Sylow $3$-subgroup.**
+
+  *Idea.* A subgroup of order $3$ that is not normal has trivial core, so the action on its four cosets is faithful; no normaliser is needed for that.
+
+  *Part 2.* Suppose $n_3 \ne 1$, so that a Sylow $3$-subgroup $P$ is not normal; as in Proof A, $n_3 = 4$. (Also $N_G(P) = P$, because $P \le N_G(P)$ and $[G : N_G(P)] = n_3 = 4 = [G : P]$; this is not needed for faithfulness below, only for the comparison of the two proofs.) Let $G$ act on the four left cosets of $P$ by left multiplication ([[grp.actions.coset-action]]). This gives a homomorphism $G \to S_4$ whose kernel is the core $K = \bigcap_{g} gPg^{-1}$ of $P$ ([[grp.cosets.core]]), a normal subgroup of $G$ contained in $P$. Its order divides $3$. If it were $3$, then $K = P$ and $P$ would be normal, which it is not. So $K = \lbrace e \rbrace$, the action is faithful, and as in Proof A its image is a subgroup of index $2$ in $S_4$, which is $A_4$.
+
+  *Part 1* follows from Part 2 exactly as in Proof A. $\blacksquare$
+source:
+  path: lessons/groups/sylow/08-counting-elements.md
+  first: 380
+  last: 393
+cited_uses:
+- atom: grp.actions.coset-action
+  citation: '[[grp.sylow.counting]], [[grp.actions.coset-action]], [[grp.cosets.core]], [[grp.permutations.unique-subgroup-of-index-two]],
+    [[grp.permutations.conjugacy-is-cycle-type]].'
+- atom: grp.cosets.core
+  citation: '[[grp.sylow.counting]], [[grp.actions.coset-action]], [[grp.cosets.core]], [[grp.permutations.unique-subgroup-of-index-two]],
+    [[grp.permutations.conjugacy-is-cycle-type]].'
+- atom: grp.permutations.conjugacy-is-cycle-type
+  citation: '[[grp.sylow.counting]], [[grp.actions.coset-action]], [[grp.cosets.core]], [[grp.permutations.unique-subgroup-of-index-two]],
+    [[grp.permutations.conjugacy-is-cycle-type]].'
+- atom: grp.permutations.unique-subgroup-of-index-two
+  citation: '[[grp.sylow.counting]], [[grp.actions.coset-action]], [[grp.cosets.core]], [[grp.permutations.unique-subgroup-of-index-two]],
+    [[grp.permutations.conjugacy-is-cycle-type]].'
+- atom: grp.sylow.counting
+  citation: '[[grp.sylow.counting]], [[grp.actions.coset-action]], [[grp.cosets.core]], [[grp.permutations.unique-subgroup-of-index-two]],
+    [[grp.permutations.conjugacy-is-cycle-type]].'
+legacy_target: grp.sylow.order-12
+references:
+- grp.actions.coset-action
+- grp.cosets.core
+- grp.permutations.conjugacy-is-cycle-type
+- grp.permutations.unique-subgroup-of-index-two
+- grp.sylow.counting
+annotations:
+  uses_note:
+  - '[[grp.sylow.counting]], [[grp.actions.coset-action]], [[grp.cosets.core]], [[grp.permutations.unique-subgroup-of-index-two]],
+    [[grp.permutations.conjugacy-is-cycle-type]].'
+  packaging:
+  - Direct.

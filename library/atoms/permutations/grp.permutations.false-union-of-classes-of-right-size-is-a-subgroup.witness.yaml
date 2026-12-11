@@ -1,0 +1,15 @@
+id: grp.permutations.false-union-of-classes-of-right-size-is-a-subgroup.witness
+kind: witness
+cluster: permutations
+status: draft
+body: |-
+  In $S_5$, take the identity, the $15$ products of two disjoint transpositions and the $24$ $5$-cycles: three whole classes, $1 + 15 + 24 = 40$ elements, and $40$ divides $120$. It is not a subgroup: multiplying right to left, $(1\,2)(3\,4) \cdot (1\,2\,3\,4\,5)$ sends $1 \mapsto 2 \mapsto 1$, $2 \mapsto 3 \mapsto 4$, $3 \mapsto 4 \mapsto 3$, $4 \mapsto 5 \mapsto 5$ and $5 \mapsto 1 \mapsto 2$, so it is the $3$-cycle $(2\,4\,5)$, which is not in the set. A smaller witness, without the arithmetic of $S_5$: in $\mathbb{Z}/4$, every class has one element, and the set with elements $0, 1$ has size $2$, dividing $4$, but $1 + 1 = 2$ is not in it.
+
+  *Where the argument fails.* The theorem says that a *subgroup* is normal when it is a union of classes. Closure under conjugation and a possible size say nothing about closure under products; the subgroup test must still be made. The same false statement, with other witnesses, is [[grp.cosets.false-union-of-classes-is-normal-subgroup]].
+source:
+  path: lessons/groups/permutations/09-s4-and-a4.md
+  first: 505
+  last: 513
+refutes: grp.permutations.false-union-of-classes-of-right-size-is-a-subgroup
+references:
+- grp.cosets.false-union-of-classes-is-normal-subgroup

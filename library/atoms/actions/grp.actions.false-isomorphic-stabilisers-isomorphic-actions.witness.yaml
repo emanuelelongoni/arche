@@ -1,0 +1,16 @@
+id: grp.actions.false-isomorphic-stabilisers-isomorphic-actions.witness
+kind: witness
+cluster: actions
+status: draft
+body: |-
+  Let $V_4 = \lbrace e, a, b, c \rbrace$ be the Klein four-group. In $V_4/\langle a \rangle$ the element $a$ fixes both points and $b$ swaps them; in $V_4/\langle b \rangle$ it is the other way round. Both subgroups are normal, so the kernels are $\langle a \rangle$ and $\langle b \rangle$, which differ, and isomorphic actions have equal kernels ([[grp.actions.stabilisers-under-equivariant-maps]], part 5). A witness in which the actions differ even more: in $D_4$ the subgroups $\langle s \rangle$ and $\langle r^2 \rangle$ both have order $2$, but the action on the cosets of the first is faithful and on the cosets of the second it is not (the pair).
+
+  *Where the argument fails.* An isomorphism of actions preserves stabilisers as subgroups of $G$, not only up to isomorphism; the stabilisers of $G/H$ are the conjugates of $H$. So what matters is how $H$ sits inside $G$, which [[grp.actions.coset-actions-isomorphic-iff-conjugate]] captures: conjugacy, not isomorphism. In $V_4$, which is abelian, conjugacy is equality.
+source:
+  path: lessons/groups/actions/04-actions-on-cosets.md
+  first: 529
+  last: 537
+refutes: grp.actions.false-isomorphic-stabilisers-isomorphic-actions
+references:
+- grp.actions.coset-actions-isomorphic-iff-conjugate
+- grp.actions.stabilisers-under-equivariant-maps

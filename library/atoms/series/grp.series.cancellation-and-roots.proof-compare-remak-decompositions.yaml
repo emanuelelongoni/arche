@@ -1,0 +1,52 @@
+id: grp.series.cancellation-and-roots.proof-compare-remak-decompositions
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof A of cancellation and roots: count the factors of each type.**
+
+  *Idea.* By the Krull–Remak–Schmidt theorem a group with both chain conditions has, for each indecomposable group $T$, a well-defined number of factors isomorphic to $T$. These numbers add when a product is formed, and they determine the group up to isomorphism. Cancellation is then subtraction of whole numbers, and taking roots is division.
+
+  *The count.* Let $X$ be a group with Max-n and Min-n. If $X \ne 1$, choose a Remak decomposition $X = X_1 \times \cdots \times X_r$ ([[grp.series.direct-decomposition-exists]]); if $X = 1$, take the empty list, $r = 0$. For a group $T$ let $m_T(X)$ be the number of indices $i$ with $X_i \cong T$. By [[grp.series.krull-remak-schmidt]] this number does not depend on the chosen decomposition. Three facts:
+
+  - (i) If $X \cong Y$ then $m_T(X) = m_T(Y)$ for every $T$. An isomorphism $X \to Y$ carries a Remak decomposition of $X$ to one of $Y$ with isomorphic members, as in part 2 of [[grp.series.remak-decompositions-and-central-automorphisms]].
+  - (ii) $m_T(X \times Y) = m_T(X) + m_T(Y)$ for every $T$, when $X$ and $Y$ satisfy Max-n and Min-n. First, $X \times Y$ satisfies both conditions ([[grp.series.chain-conditions-closure]], part 2, applied to the normal subgroup $X \times 1$ with quotient isomorphic to $Y$). If $X = X_1 \times \cdots \times X_r$ and $Y = Y_1 \times \cdots \times Y_t$ are Remak decompositions, then the subgroups $X_i \times 1$ and $1 \times Y_k$ form a Remak decomposition of $X \times Y$ ([[grp.series.direct-factors-compose]], part 2, applied to $X \times Y = (X \times 1) \times (1 \times Y)$), and $X_i \times 1 \cong X_i$, $1 \times Y_k \cong Y_k$. If $X$ or $Y$ is trivial the claim follows from (i).
+  - (iii) If $m_T(X) = m_T(Y)$ for every $T$, then $X \cong Y$. Let $X_1, \dots, X_r$ and $Y_1, \dots, Y_t$ be the chosen lists. For each isomorphism type the two lists have equally many members of that type, so $r = t$ and there is a bijection $\sigma$ of the indices with $X_i \cong Y_{\sigma(i)}$. Then $X \cong X_1 \times \cdots \times X_r \cong Y_{\sigma(1)} \times \cdots \times Y_{\sigma(r)} \cong Y$, where the outer isomorphisms are those of an internal direct product with the external product of its members ([[grp.products.internal-product-of-many]]), taken in any order.
+
+  *Part 1.* For every $T$, by (i) and (ii), $m_T(G) + m_T(H) = m_T(G \times H) = m_T(G \times K) = m_T(G) + m_T(K)$. These are whole numbers, so $m_T(H) = m_T(K)$, and $H \cong K$ by (iii).
+
+  *Part 2.* For every $T$, by (i) and (ii) applied $n - 1$ times, $n\, m_T(G) = m_T(G^n) = m_T(H^n) = n\, m_T(H)$. So $m_T(G) = m_T(H)$, and $G \cong H$ by (iii). $\blacksquare$
+source:
+  path: lessons/groups/series/13-krull-remak-schmidt.md
+  first: 476
+  last: 493
+cited_uses:
+- atom: grp.products.internal-product-of-many
+  citation: '[[grp.series.krull-remak-schmidt]], [[grp.series.direct-decomposition-exists]], [[grp.series.direct-factors-compose]],
+    [[grp.series.chain-conditions-closure]], [[grp.products.internal-product-of-many]].'
+- atom: grp.series.chain-conditions-closure
+  citation: '[[grp.series.krull-remak-schmidt]], [[grp.series.direct-decomposition-exists]], [[grp.series.direct-factors-compose]],
+    [[grp.series.chain-conditions-closure]], [[grp.products.internal-product-of-many]].'
+- atom: grp.series.direct-decomposition-exists
+  citation: '[[grp.series.krull-remak-schmidt]], [[grp.series.direct-decomposition-exists]], [[grp.series.direct-factors-compose]],
+    [[grp.series.chain-conditions-closure]], [[grp.products.internal-product-of-many]].'
+- atom: grp.series.direct-factors-compose
+  citation: '[[grp.series.krull-remak-schmidt]], [[grp.series.direct-decomposition-exists]], [[grp.series.direct-factors-compose]],
+    [[grp.series.chain-conditions-closure]], [[grp.products.internal-product-of-many]].'
+- atom: grp.series.krull-remak-schmidt
+  citation: '[[grp.series.krull-remak-schmidt]], [[grp.series.direct-decomposition-exists]], [[grp.series.direct-factors-compose]],
+    [[grp.series.chain-conditions-closure]], [[grp.products.internal-product-of-many]].'
+legacy_target: grp.series.cancellation-and-roots
+references:
+- grp.products.internal-product-of-many
+- grp.series.chain-conditions-closure
+- grp.series.direct-decomposition-exists
+- grp.series.direct-factors-compose
+- grp.series.krull-remak-schmidt
+- grp.series.remak-decompositions-and-central-automorphisms
+annotations:
+  uses_note:
+  - '[[grp.series.krull-remak-schmidt]], [[grp.series.direct-decomposition-exists]], [[grp.series.direct-factors-compose]],
+    [[grp.series.chain-conditions-closure]], [[grp.products.internal-product-of-many]].'
+  packaging:
+  - Direct, from the main theorem.

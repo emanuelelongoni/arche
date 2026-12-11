@@ -1,0 +1,40 @@
+id: x.grp.order.closure-operator.05.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** Closure operators: (b), (d), (e). Not: (a), where (C1) and (C3) fail; (c), where all three fail; (f), where (C1) fails. Each of these three is still a closure operator for some groups: (a) only on the trivial group, (c) exactly when $G$ is abelian, and (f) exactly when every subgroup of $G$ is normal (see the end of this solution).
+
+  (a) Not. (C1) fails: in $C_2 = \lbrace e, g \rbrace$, $A = \lbrace g \rbrace$ gives $AA = \lbrace g^2 \rbrace = \lbrace e \rbrace$, which does not contain $g$. (C3) fails: in $C_3 = \langle g \rangle$, $A = \lbrace g \rbrace$ gives $AA = \lbrace g^2 \rbrace$ and $(AA)(AA) = \lbrace g^4 \rbrace = \lbrace g \rbrace \ne AA$. (In $C_2$, (C3) holds for this map, so $C_3$ is the smallest witness for it.) (C2) holds: if $A \subseteq B$, a product of two elements of $A$ is a product of two elements of $B$.
+
+  (b) Yes: [[grp.order.false-composite-of-closures]] checks the three axioms.
+
+  (c) Not: all three fail, in $S_3$, writing $C$ for $C_{S_3}$. (C1): $C(S_3) = Z(S_3) = \lbrace e \rbrace$ does not contain $S_3$. (C2), since the centraliser reverses inclusion: $\varnothing \subseteq S_3$ while $C(\varnothing) = S_3 \not\subseteq \lbrace e \rbrace = C(S_3)$. (C3): $C(C(S_3)) = C(\lbrace e \rbrace) = S_3 \ne \lbrace e \rbrace = C(S_3)$.
+
+  (d) Yes: it is $\rho \circ \lambda$ for the commuting relation, a closure operator by statement 3 of [[grp.order.galois-closure]] ([[grp.order.eg-commuting-relation]]).
+
+  (e) Yes. $HN$ is a subgroup because $N$ is normal ([[grp.cosets.product-is-subgroup]]). (C1): $h = he \in HN$. (C2): if $H \le K$ then $HN \subseteq KN$. (C3): $(HN)N = H(NN) = HN$, since $NN = N$. Its closed elements are the subgroups containing $N$: if $N \le H$ then $HN = H$, and $HN$ always contains $N$.
+
+  (f) Not: (C1) fails. In $S_3$, $\operatorname{core}(\langle (1\,2) \rangle) = \lbrace e \rbrace$ does not contain $\langle (1\,2) \rangle$. It satisfies (C2) and (C3) and the reverse of (C1): it is an interior operator ([[grp.order.eg-core-as-interior]]).
+
+  *Which groups.* (a) If $A \subseteq AA$ for $A = \lbrace g \rbrace$, then $g = g^2$, so $g = e$; on the trivial group the map sends $\varnothing$ to $\varnothing$ and $\lbrace e \rbrace$ to $\lbrace e \rbrace$, the identity, which is a closure operator. (c) (C1) for $A = G$ says $G \subseteq C_G(G)$, that is, $G$ is abelian; and if $G$ is abelian, $C_G(A) = G$ for every $A$, and the constant map to $G$ satisfies all three axioms. (f) (C1) says $H \le \operatorname{core}_G(H)$, so $\operatorname{core}_G(H) = H$, which holds exactly when $H$ is normal; if every subgroup is normal, the core is the identity map. In $Q_8$ every subgroup is normal, so there (f) is a closure operator.
+source:
+  path: lessons/groups/order/10-closure-operator.md
+  first: 668
+  last: 697
+solves: x.grp.order.closure-operator.05
+techniques: []
+references:
+- grp.cosets.product-is-subgroup
+- grp.order.eg-commuting-relation
+- grp.order.eg-core-as-interior
+- grp.order.false-composite-of-closures
+- grp.order.galois-closure
+- grp.order.galois-closure.proof-apply-the-maps-three-times
+annotations:
+  technique_note:
+  - 'For (d), the move proposed below as *apply a Galois map three times*: $C(C(C(A))) = C(A)$ gives idempotence.
+    Otherwise none from the registry: each axiom is tested directly, with the smallest group that breaks
+    it.'
+  related_uses:
+  - '[[grp.order.galois-closure.proof-apply-the-maps-three-times]]; Exercise 13.'

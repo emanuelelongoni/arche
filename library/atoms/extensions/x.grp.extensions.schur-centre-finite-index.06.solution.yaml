@@ -1,0 +1,26 @@
+id: x.grp.extensions.schur-centre-finite-index.06.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **True.**
+
+  Let $n = [G : Z(G)] = p^k$. By Schur's theorem ([[grp.extensions.schur-centre-finite-index]]), $G'$ is finite. By [[grp.extensions.derived-exponent-divides-index]], every $g \in G'$ satisfies $g^{p^k} = e$, so its order is a power of $p$. If a prime $q \ne p$ divided $|G'|$, Cauchy's theorem ([[grp.actions.cauchy]]) would give an element of $G'$ of order $q$, which is not a power of $p$. So $|G'|$ is a power of $p$.
+source:
+  path: lessons/groups/extensions/07-schur-centre-finite-index.md
+  first: 440
+  last: 455
+solves: x.grp.extensions.schur-centre-finite-index.06
+techniques: []
+references:
+- grp.actions.cauchy
+- grp.extensions.derived-exponent-divides-index
+- grp.extensions.schur-centre-finite-index
+- grp.pgroups.p-group
+annotations:
+  technique_note:
+  - None from the registry. The solution combines Schur's theorem, the exponent theorem and Cauchy's theorem.
+  related_uses:
+  - The same pattern, exponent then Cauchy, shows that a finite group in which every element has order
+    a power of $p$ is a $p$-group ([[grp.pgroups.p-group]]). For a finite $\pi$-group $G/Z(G)$ the same
+    argument shows $G'$ is a $\pi$-group.

@@ -1,0 +1,23 @@
+id: x.grp.free.rank.13
+kind: problem
+cluster: free
+status: draft
+body: |-
+  Let $G$ and $Q$ be groups. The lines below, put in the right order, prove that two surjective homomorphisms $G \to Q$ have the same kernel exactly when they differ by an automorphism of $Q$. Two lines do not belong. Give the order and name the two lines.
+
+  - **A.** Put $\alpha = \bar f' \circ \bar f^{-1}$. As a composite of isomorphisms $Q \to G/N \to Q$, it is an automorphism of $Q$.
+  - **B.** Then $\alpha \circ f = \bar f' \circ \bar f^{-1} \circ \bar f \circ q = \bar f' \circ q = f'$.
+  - **C.** Since $f$ and $f'$ have the same kernel, they take the same value at every element of $G$.
+  - **D.** Let $f, f' \colon G \to Q$ be surjective homomorphisms with the same kernel $N$, and let $q \colon G \to G/N$ be the quotient map.
+  - **E.** So $f'$ is $f$ followed by the automorphism $\alpha$. Conversely, if $f' = \beta \circ f$ with $\beta \in \mathrm{Aut}(Q)$, then $f'(g) = e$ exactly when $f(g) = \beta^{-1}(e) = e$, so $f'$ and $f$ have the same kernel.
+  - **F.** By the first isomorphism theorem there are isomorphisms $\bar f, \bar f' \colon G/N \to Q$ with $f = \bar f \circ q$ and $f' = \bar f' \circ q$.
+  - **G.** Since $Q$ is finite, a surjective map from $Q$ to itself is injective.
+source:
+  path: lessons/groups/free/06-rank.md
+  first: 703
+  last: 728
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

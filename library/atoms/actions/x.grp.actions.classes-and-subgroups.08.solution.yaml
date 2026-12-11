@@ -1,0 +1,23 @@
+id: x.grp.actions.classes-and-subgroups.08.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** (2) $\varphi$ maps $\mathrm{cl}_N(x)$ onto $\mathrm{cl}_N(y)$. For $n \in N$, $\varphi(nxn^{-1}) = (gng^{-1})\, y\, (gng^{-1})^{-1}$, and as $n$ runs over $N$, $gng^{-1}$ runs over $gNg^{-1}$, which is all of $N$ because $N$ is normal.
+
+  The step must say both that $\varphi$ carries each element of $\mathrm{cl}_N(x)$ into $\mathrm{cl}_N(y)$ and that every element of $\mathrm{cl}_N(y)$ is reached; the second half is where normality is used. Without normality $gNg^{-1}$ is a different subgroup, and $\varphi$ carries $\mathrm{cl}_N(x)$ onto the class of $y$ in $gNg^{-1}$, which need not be a class of $N$. Step (3) then follows because the restriction of an injective map is injective.
+source:
+  path: lessons/groups/actions/11-classes-and-subgroups.md
+  first: 716
+  last: 737
+solves: x.grp.actions.classes-and-subgroups.08
+techniques: []
+references:
+- grp.actions.class-splitting-in-normal-subgroup
+- grp.actions.normal-subgroup-orbits-equal-size
+annotations:
+  technique_note:
+  - None from the registry. The step is a computation with the conjugation map.
+  related_uses:
+  - This is item 2 of [[grp.actions.class-splitting-in-normal-subgroup]], and the same computation proves
+    part 1 of [[grp.actions.normal-subgroup-orbits-equal-size]].

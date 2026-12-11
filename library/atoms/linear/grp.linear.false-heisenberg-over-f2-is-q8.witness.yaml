@@ -1,0 +1,16 @@
+id: grp.linear.false-heisenberg-over-f2-is-q8.witness
+kind: witness
+cluster: linear
+status: draft
+body: |-
+  $H(\mathbb{F}_2)$ has five elements of order $2$ ([[grp.linear.heisenberg-over-prime-fields]]); $Q_8$ has exactly one, $-1$ ([[grp.zoo.q8]]). An isomorphism would preserve the number of elements of order $2$. So $H(\mathbb{F}_2) \cong D_4 \not\cong Q_8$.
+
+  *Where the argument fails.* The centre and the quotient by it do not determine a group of order $8$. What separates the two is the squaring map: in $H(\mathbb{F}_2)$, $(a, b, c)^2 = (0, 0, ab)$, which is trivial on three of the four cosets of the centre, while in $Q_8$ every element outside the centre squares to $-1$.
+source:
+  path: lessons/groups/linear/05-unitriangular-and-heisenberg.md
+  first: 565
+  last: 573
+refutes: grp.linear.false-heisenberg-over-f2-is-q8
+references:
+- grp.linear.heisenberg-over-prime-fields
+- grp.zoo.q8

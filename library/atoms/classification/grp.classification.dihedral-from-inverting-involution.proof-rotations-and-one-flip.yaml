@@ -1,0 +1,43 @@
+id: grp.classification.dihedral-from-inverting-involution.proof-rotations-and-one-flip
+kind: proof
+cluster: classification
+status: draft
+body: |-
+  **Proof of the lemma on dihedral groups.**
+
+  *Idea.* The powers of $\rho$ are a normal subgroup of index $2$ and $\sigma$ supplies the other coset, so the lemma on two parts and an action applies, with $D_n$ as the second group.
+
+  *Part 1.* The subgroup $\langle \rho \rangle$ is abelian, so each of its elements fixes $\rho$. But $\sigma$ carries $\rho$ to $\rho^{-1}$, and $\rho^{-1} \ne \rho$ because the order $n$ of $\rho$ is at least $3$. So $\sigma \notin \langle \rho \rangle$.
+
+  Put $N = \langle \rho \rangle$ and $H = \lbrace e, \sigma \rbrace$. The index of $N$ in $G$ is $2n/n = 2$, so $N$ is normal ([[grp.cosets.index-two-normal]]). Since $\sigma \notin N$, $N \cap H = \lbrace e \rbrace$, and $NH = N \cup N\sigma$ is the union of the two cosets of $N$, which is $G$. In $D_n$ put $N' = \langle r \rangle$ and $H' = \lbrace e, s \rbrace$; the same holds there, since $D_n$ has $2n$ elements $r^i s^j$ and $r$ has order $n$. Let $\varphi : N \to N'$ send $\rho^i$ to $r^i$ and let $\psi : H \to H'$ send $\sigma$ to $s$. Both are isomorphisms, between cyclic groups of the same order. Condition $(\dagger)$ for the generators $\rho$ and $\sigma$ reads
+
+  $$\varphi(\sigma \rho \sigma^{-1}) = \varphi(\rho^{-1}) = r^{-1} = s r s^{-1} = \psi(\sigma)\varphi(\rho)\psi(\sigma)^{-1} ,$$
+
+  which holds. By [[grp.classification.split-data-determine-group]], $\rho^i \sigma^j \mapsto r^i s^j$ is an isomorphism from $G$ to $D_n$.
+
+  *Part 2.* Put $\rho = \alpha\beta$ and $\sigma = \alpha$. Then $\rho$ has order $n$, $\sigma$ has order $2$, and, since $\alpha^{-1} = \alpha$ and $\beta^{-1} = \beta$,
+
+  $$\sigma \rho \sigma^{-1} = \alpha (\alpha\beta) \alpha = \beta\alpha = \beta^{-1}\alpha^{-1} = (\alpha\beta)^{-1} = \rho^{-1} .$$
+
+  So part 1 applies. $\blacksquare$
+source:
+  path: lessons/groups/classification/06-order-12-completeness.md
+  first: 275
+  last: 296
+cited_uses:
+- atom: grp.classification.split-data-determine-group
+  citation: '[[grp.classification.split-data-determine-group]], [[grp.cosets.index-two-normal]], [[grp.zoo.dn]].'
+- atom: grp.cosets.index-two-normal
+  citation: '[[grp.classification.split-data-determine-group]], [[grp.cosets.index-two-normal]], [[grp.zoo.dn]].'
+- atom: grp.zoo.dn
+  citation: '[[grp.classification.split-data-determine-group]], [[grp.cosets.index-two-normal]], [[grp.zoo.dn]].'
+legacy_target: grp.classification.dihedral-from-inverting-involution
+references:
+- grp.classification.split-data-determine-group
+- grp.cosets.index-two-normal
+- grp.zoo.dn
+annotations:
+  uses_note:
+  - '[[grp.classification.split-data-determine-group]], [[grp.cosets.index-two-normal]], [[grp.zoo.dn]].'
+  packaging:
+  - Direct.

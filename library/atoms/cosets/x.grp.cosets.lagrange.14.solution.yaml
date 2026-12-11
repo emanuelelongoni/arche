@@ -1,0 +1,36 @@
+id: x.grp.cosets.lagrange.14.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** (a) $341 = 11 \cdot 31$. (b) $56$. (c) $100$ of the $300$.
+
+  (a) $341 = 11 \cdot 31$, and $2^{10} = 1024 = 3 \cdot 341 + 1$, so $2^{340} = (2^{10})^{34} \equiv 1$.
+
+  (b) Work modulo $11$ and modulo $31$. Modulo $11$: $3^{10} \equiv 1$ by Fermat's little theorem, and $10$ divides $340$, so $3^{340} \equiv 1$. Modulo $31$: $3^{30} \equiv 1$ and $340 = 30 \cdot 11 + 10$, so $3^{340} \equiv 3^{10}$. Now $3^5 = 243 = 7 \cdot 31 + 26 \equiv -5$, so $3^{10} \equiv 25$. The integer $x = 3^{340} \bmod 341$ therefore satisfies $x \equiv 1 \pmod{11}$ and $x \equiv 25 \pmod{31}$. Among $25, 56, 87, \dots$ (the numbers $\equiv 25 \pmod{31}$), $56 = 5 \cdot 11 + 1$ is the first that is $\equiv 1 \pmod{11}$. So $3^{340} \equiv 56 \pmod{341}$: the base $3$ shows that $341$ is not prime.
+
+  (c) Since $11$ and $31$ are distinct primes, $341$ divides $a^{340} - 1$ exactly when both $11$ and $31$ do. Modulo $11$ it always holds, as in (b). Modulo $31$: the group $(\mathbb{Z}/31)^\times$ has order $30$ and is cyclic ([[grp.foundations.primitive-root-mod-p]]). For $a$ in it, $a^{340} \equiv 1$ exactly when the order of $a$ divides $340$ ([[grp.foundations.order-of-element]]); the order also divides $30$, so this holds exactly when the order divides $\gcd(30, 340) = 10$, that is when $a^{10} \equiv 1$. To count the solutions of $x^{10} = 1$, let $g$ generate $(\mathbb{Z}/31)^\times$, so that its elements are $g^j$ for $0 \le j \le 29$ and $|g| = 30$. Then $(g^j)^{10} = g^{10 j} = 1$ exactly when $30$ divides $10 j$ ([[grp.foundations.order-of-element]]), that is when $3$ divides $j$. So the solutions are $g^0, g^3, g^6, \dots, g^{27}$: there are $10$ such residues modulo $31$. By the Chinese remainder theorem, taken as known from elementary number theory, the residues $a$ modulo $341$ coprime to $341$ correspond one to one to the pairs (a unit modulo $11$, a unit modulo $31$). The good $a$ correspond to the pairs with any of the $10$ units modulo $11$ and one of the $10$ good units modulo $31$: $10 \cdot 10 = 100$ of them, out of $\varphi(341) = 10 \cdot 30 = 300$.
+source:
+  path: lessons/groups/cosets/02-lagrange.md
+  first: 618
+  last: 639
+solves: x.grp.cosets.lagrange.14
+techniques:
+- atom: tech.count-elements-by-order
+  citation: '[[tech.count-elements-by-order]].'
+references:
+- grp.cosets.lagrange
+- grp.foundations.cyclic-by-counting
+- grp.foundations.order-of-element
+- grp.foundations.primitive-root-mod-p
+- grp.zoo.units-mod-n
+- tech.count-elements-by-order
+annotations:
+  technique_note:
+  - '[[tech.count-elements-by-order]].'
+  related_uses:
+  - Counting the solutions of $x^d = e$ in a cyclic group is [[grp.foundations.cyclic-by-counting]] read
+    the other way. The set of good bases is a subgroup of $(\mathbb{Z}/341)^\times$ (a product of solutions
+    of $a^{340} \equiv 1$ is one), so by [[grp.cosets.lagrange]] its order divides $300$; when it is not
+    everything, it has at most half the units, which is the reason a few random bases expose most composite
+    numbers. The structure of $(\mathbb{Z}/n)^\times$ in general is [[grp.zoo.units-mod-n]].

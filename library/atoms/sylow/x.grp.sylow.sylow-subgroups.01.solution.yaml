@@ -1,0 +1,28 @@
+id: x.grp.sylow.sylow-subgroups.01.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  **Answer.** $p = 2$: the $2$-subgroups are $\lbrace e \rbrace$, $\langle g^6 \rangle$, $\langle g^3 \rangle$, and $\mathrm{Syl}_2 = \lbrace \langle g^3 \rangle \rbrace$ with $\langle g^3 \rangle = \lbrace e, g^3, g^6, g^9 \rbrace$. $p = 3$: the $3$-subgroups are $\lbrace e \rbrace$ and $\langle g^4 \rangle = \lbrace e, g^4, g^8 \rbrace$, and $\mathrm{Syl}_3 = \lbrace \langle g^4 \rangle \rbrace$. $p = 5$: only $\lbrace e \rbrace$, and $\mathrm{Syl}_5 = \lbrace \lbrace e \rbrace \rbrace$. In each case $n_p = 1$.
+
+  A cyclic group of order $12$ has exactly one subgroup of each order $d$ dividing $12$, namely $\langle g^{12/d} \rangle$, and no others ([[grp.foundations.subgroups-of-cyclic]]). The $2$-subgroups are those of orders $1, 2, 4$: $\lbrace e \rbrace$, $\langle g^6 \rangle$, $\langle g^3 \rangle$. They form a chain, since $g^6 = (g^3)^2$, so the only maximal one is $\langle g^3 \rangle$. The $3$-subgroups have orders $1, 3$: $\lbrace e \rbrace$ and $\langle g^4 \rangle$, and the second contains the first. By Lagrange's theorem a $5$-subgroup has order dividing $12$, so it is trivial. Each $n_p$ is $1$, as it must be in any abelian group (Exercise 3).
+source:
+  path: lessons/groups/sylow/01-sylow-subgroups.md
+  first: 351
+  last: 366
+solves: x.grp.sylow.sylow-subgroups.01
+techniques: []
+references:
+- grp.abelian.finite-structure
+- grp.foundations.subgroups-of-cyclic
+annotations:
+  technique_note:
+  - None from the registry. The subgroups of a cyclic group are known, and the maximal ones are read off
+    the chain.
+  related_uses:
+  - 'The same reading-off works in every finite cyclic group: the Sylow $p$-subgroup of $C_k$ is its unique
+    subgroup of the full power $p^b$ of $p$ in $k$. The reason is the chain argument above: a $p$-subgroup
+    of $C_k$ has order $p^j$ dividing $k$, so $j \le b$, and the subgroup of order $p^j$ lies in the subgroup
+    of order $p^b$, because in a cyclic group the subgroup of order $d$ lies in that of order $d''$ whenever
+    $d$ divides $d''$. So every $p$-subgroup lies in the one of order $p^b$, which is therefore the only
+    maximal one. Sylow subgroups of abelian groups are their primary components, the first step of [[grp.abelian.finite-structure]].'

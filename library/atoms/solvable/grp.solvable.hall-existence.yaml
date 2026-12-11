@@ -1,0 +1,41 @@
+id: grp.solvable.hall-existence
+kind: statement
+cluster: solvable
+status: draft
+body: |-
+  **Theorem (Hall's theorem).** Let $G$ be a finite solvable group and $\pi$ a set of primes. Then:
+
+  (a) $G$ has a Hall $\pi$-subgroup;
+
+  (b) any two Hall $\pi$-subgroups of $G$ are conjugate in $G$.
+
+  For $\pi = \lbrace p \rbrace$ this is Sylow's existence and conjugacy theorem for solvable groups. Sylow's theorems hold in every finite group; for sets of two or more primes, solvability cannot be dropped from either part ([[grp.solvable.false-hall-subgroups-exist-in-every-group]], [[grp.solvable.false-hall-subgroups-conjugate-in-every-group]]). Both proofs below use solvability in one way only: every non-trivial group they meet (the group itself, its quotients, some of its subgroups) has a minimal normal subgroup of prime power order.
+source:
+  path: lessons/groups/solvable/08-hall-theorems.md
+  first: 141
+  last: 149
+references:
+- grp.solvable.false-hall-subgroups-conjugate-in-every-group
+- grp.solvable.false-hall-subgroups-exist-in-every-group
+relations:
+- relation: uses
+  target: grp.solvable.schur-zassenhaus
+  reason: The plan of lesson 8 gives a proof of Hall's theorem that applies the Schur–Zassenhaus theorem
+    to a minimal normal subgroup M inside the preimage of a Hall subgroup of G/M.
+- relation: generalises
+  target: grp.sylow.conjugacy
+  reason: For pi = {p} a Hall pi-subgroup is a Sylow p-subgroup, so the conjugacy half of Hall's theorem
+    is the conjugacy theorem of Sylow; Sylow's theorems need no solvability, Hall's need it for general
+    pi.
+- relation: uses
+  target: grp.solvable.schur-zassenhaus-abelian-case
+  reason: Proof A meets a minimal normal subgroup M whose order is coprime to its index and takes its
+    complements from the abelian case of the Schur–Zassenhaus theorem; Proof B avoids it.
+- relation: uses
+  target: grp.solvable.minimal-normal-elementary-abelian
+  reason: Both proofs induct through a minimal normal subgroup and split into cases by whether its prime
+    lies in pi.
+- relation: generalises
+  target: grp.sylow.conjugacy
+  reason: In a finite solvable group Hall's theorem gives existence and conjugacy for a set of primes;
+    for a single prime it is the existence and conjugacy of Sylow p-subgroups of a solvable group.

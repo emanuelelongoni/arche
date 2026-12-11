@@ -1,0 +1,47 @@
+id: x.grp.free.ping-pong.13.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  **Answer.** (a) $1, 2, 3, 4, 6$. (b) One, namely $-I$.
+
+  By [[grp.free.psl2z-is-free-product]], $PSL_2(\mathbb{Z})$ is a free product of $\langle \overline{S} \rangle$, of order $2$, and $\langle \overline{U} \rangle$, of order $3$. By statement 3 of [[grp.free.torsion-in-free-products]] an element of finite order in a free product is conjugate to an element of a factor. So an element of finite order of $PSL_2(\mathbb{Z})$ is $e$, or a conjugate of $\overline{S}$, or a conjugate of $\overline{U}$ or of $\overline{U}^2 = \overline{U}^{-1}$.
+
+  Let $M \in SL_2(\mathbb{Z})$ have finite order. Then $\overline{M}$ has finite order, and there are three cases.
+
+  - $\overline{M} = e$: $M = I$ or $M = -I$, of orders $1$ and $2$.
+  - $\overline{M} = \overline{g}\, \overline{S}\, \overline{g}^{-1}$ for some $g \in SL_2(\mathbb{Z})$: then $M = g S g^{-1}$ or $M = -g S g^{-1} = g S^{-1} g^{-1}$, since $-S = S^{-1}$. Both are conjugates of elements of order $4$, so $M$ has order $4$.
+  - $\overline{M} = \overline{g}\, \overline{U}^{\pm 1} \overline{g}^{-1}$: then $M = g U^{\pm 1} g^{-1}$, of order $6$, or $M = -g U^{\pm1} g^{-1} = g(-U^{\pm 1})g^{-1}$. Now $(-U)^3 = -U^3 = I$ and $-U \ne I$, so $-U$ has order $3$, and so has $-U^{-1} = (-U)^{-1}$. So $M$ has order $6$ or $3$.
+
+  All five orders occur: $I$, $-I$, $-U$, $S$, $U$. The element $-I$ is the only one of order $2$, because the second and third cases give orders $4$, $3$, $6$.
+
+  A check by another route: a matrix of determinant $1$ satisfies $M^2 - tM + I = 0$ with $t$ its trace (Exercise 18(b)), and the elements of finite order other than $\pm I$ are exactly those with $t \in \lbrace -1, 0, 1 \rbrace$, of orders $3, 4, 6$.
+source:
+  path: lessons/groups/free/12-ping-pong.md
+  first: 1045
+  last: 1070
+solves: x.grp.free.ping-pong.13
+techniques:
+- atom: tech.lift-from-a-quotient
+  citation: '[[tech.work-in-a-quotient]] and [[tech.lift-from-a-quotient]]: the question is settled in
+    $PSL_2(\mathbb{Z})$, where the structure is known, and each answer is lifted through the two matrices
+    $\pm M$ above it.'
+- atom: tech.work-in-a-quotient
+  citation: '[[tech.work-in-a-quotient]] and [[tech.lift-from-a-quotient]]: the question is settled in
+    $PSL_2(\mathbb{Z})$, where the structure is known, and each answer is lifted through the two matrices
+    $\pm M$ above it.'
+references:
+- grp.free.eg-finite-order-in-c2-c3
+- grp.free.psl2z-is-free-product
+- grp.free.torsion-in-free-products
+- grp.linear.crystallographic-restriction
+- grp.linear.finite-subgroups-of-gl2-z
+- tech.lift-from-a-quotient
+- tech.work-in-a-quotient
+annotations:
+  technique_note:
+  - '[[tech.work-in-a-quotient]] and [[tech.lift-from-a-quotient]]: the question is settled in $PSL_2(\mathbb{Z})$,
+    where the structure is known, and each answer is lifted through the two matrices $\pm M$ above it.'
+  related_uses:
+  - The same list $\lbrace 1, 2, 3, 4, 6 \rbrace$ is the crystallographic restriction ([[grp.linear.crystallographic-restriction]],
+    [[grp.linear.finite-subgroups-of-gl2-z]]); in a free product the method is [[grp.free.eg-finite-order-in-c2-c3]].

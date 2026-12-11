@@ -1,0 +1,40 @@
+id: grp.series.series-on-subgroups-and-quotients
+kind: statement
+cluster: series
+status: draft
+body: |-
+  **Theorem (a subnormal series induces subnormal series on subgroups and quotients).** Let $G = G_0 \ge G_1 \ge \cdots \ge G_n = 1$ be a subnormal series of $G$.
+
+  1. *Subgroups.* Let $H \le G$. Then
+
+  $$H = H \cap G_0 \ \ge\ H \cap G_1 \ \ge\ \cdots\ \ge\ H \cap G_n = 1$$
+
+  is a subnormal series of $H$ of the same length $n$, and for each $i$
+
+  $$\frac{H \cap G_i}{H \cap G_{i+1}} \ \cong\ \frac{(H \cap G_i)\, G_{i+1}}{G_{i+1}} ,$$
+
+  a subgroup of the factor $G_i / G_{i+1}$.
+
+  2. *Quotients.* Let $N \trianglelefteq G$. Then each $G_i N$ is a subgroup of $G$ containing $N$, and
+
+  $$G/N = G_0 N / N \ \ge\ G_1 N / N \ \ge\ \cdots\ \ge\ G_n N / N = 1$$
+
+  is a subnormal series of $G/N$ of the same length $n$. Its $i$-th factor is isomorphic to $G_i N / G_{i+1} N$, and
+
+  $$\frac{G_i N}{G_{i+1} N} \ \cong\ \frac{G_i}{G_{i+1}(G_i \cap N)} \ \cong\ \frac{G_i / G_{i+1}}{G_{i+1}(G_i \cap N) / G_{i+1}} ,$$
+
+  a quotient of the factor $G_i / G_{i+1}$ by a normal subgroup.
+
+  3. If the given series is a normal series of $G$, then the series in 1 is a normal series of $H$ and the series in 2 is a normal series of $G/N$.
+
+  The induced series may have repeated terms even when the given one has none; examples follow.
+source:
+  path: lessons/groups/series/02-series-and-refinements.md
+  first: 152
+  last: 178
+references: []
+relations:
+- relation: uses
+  target: grp.homs.second-isomorphism
+  reason: In Proof A, (H ∩ G_i)/(H ∩ G_(i+1)) is identified with (H ∩ G_i)G_(i+1)/G_(i+1), a subgroup
+    of G_i/G_(i+1), by the second isomorphism theorem applied inside G_i.

@@ -1,0 +1,18 @@
+id: grp.order.false-fixed-point-without-hypotheses
+kind: refuted-claim
+cluster: order
+status: draft
+body: |-
+  **False: "every order-preserving map of a lattice to itself has a fixed point", and "every map of a complete lattice to itself has a fixed point".**
+
+  *Why it is tempting.* These are [[grp.order.knaster-tarski]] with one hypothesis dropped, and the proof looks as though it uses only the infimum of one set.
+
+  *Witnesses.* (i) Completeness dropped: $\mathbb{N}$ in its usual order is a lattice, and $n \mapsto n + 1$ is order-preserving with no fixed point. (ii) Order-preservation dropped: the chain $0 < 1$ is a complete lattice, and the map exchanging $0$ and $1$ has no fixed point.
+
+  *Where the argument fails.* (i) The set $\mathrm{Pre}(f)$ of $n$ with $n + 1 \le n$ is empty, and its infimum would be a greatest element of $\mathbb{N}$, which does not exist. (ii) $\mathrm{Pre}(f) = \lbrace 1 \rbrace$ and $m = 1$, with $f(m) = 0 \le m$. The next step, from $f(m) \le m$ to $f(f(m)) \le f(m)$, applies $f$ to an inequality, which needs $f$ to be order-preserving; here $f(f(m)) = 1 \not\le 0 = f(m)$.
+source:
+  path: lessons/groups/order/09-lattice.md
+  first: 497
+  last: 505
+references:
+- grp.order.knaster-tarski

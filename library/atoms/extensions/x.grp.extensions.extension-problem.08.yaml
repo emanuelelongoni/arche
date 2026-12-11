@@ -1,0 +1,23 @@
+id: x.grp.extensions.extension-problem.08
+kind: problem
+cluster: extensions
+status: draft
+body: |-
+  The argument below claims to show that if $\iota(N)$ lies in the centre of $G$, then the extension $(G, \iota, \pi)$ of $N$ by $Q$ has middle group isomorphic to $N \times Q$. Exactly one step is wrong. Which, and why?
+
+  > (1) For each $q \in Q$ choose $s(q) \in G$ with $\pi(s(q)) = q$, taking $s(e) = e$; this is possible because $\pi$ is surjective.
+  > (2) Define $\Phi \colon N \times Q \to G$ by $\Phi(n, q) = \iota(n)\, s(q)$.
+  > (3) $\Phi$ is injective: if $\iota(n)\, s(q) = \iota(n')\, s(q')$, applying $\pi$ gives $q = q'$, then $s(q) = s(q')$, so $\iota(n) = \iota(n')$ and $n = n'$.
+  > (4) $\Phi$ is surjective: for $g \in G$ put $q = \pi(g)$; then $g\, s(q)^{-1} \in \ker \pi = \iota(N)$, say $g\, s(q)^{-1} = \iota(n)$, and $g = \Phi(n, q)$.
+  > (5) $\Phi(n, q)\, \Phi(n', q') = \iota(n)\, s(q)\, \iota(n')\, s(q') = \iota(n)\, \iota(n')\, s(q)\, s(q')$, because $\iota(n')$ is central.
+  > (6) $s(q)\, s(q') = s(qq')$, because both sides are elements of $G$ that $\pi$ sends to $qq'$.
+  > (7) So $\Phi(n, q)\, \Phi(n', q') = \iota(nn')\, s(qq') = \Phi\big((n, q)(n', q')\big)$, and $\Phi$ is an isomorphism.
+source:
+  path: lessons/groups/extensions/01-extension-problem.md
+  first: 576
+  last: 601
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

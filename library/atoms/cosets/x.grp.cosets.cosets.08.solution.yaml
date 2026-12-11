@@ -1,0 +1,32 @@
+id: x.grp.cosets.cosets.08.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** E, B, F, A, G, C. Line D does not belong.
+
+  E introduces $a$, $b$ and $h$, so it comes first. B starts from the equation $h = b^{-1} a$ of E and produces $a = bh$, which F uses. A opens the converse, so it follows the forward direction; G starts from the equation $a = bk$ of A; C draws the conclusion from both directions. Line D is wrong: multiplying $h = b^{-1} a$ on the right by $b$ gives $hb = b^{-1} a b$, which is not $a$ unless $a$ and $b$ commute.
+
+  The relation $a \equiv b$ here is the relation $b \sim a$ of [[grp.cosets.coset.proof-equivalence-relation]], with the two letters exchanged; that proof checks the three properties one by one, while this one inherits them from equality.
+source:
+  path: lessons/groups/cosets/01-cosets.md
+  first: 639
+  last: 664
+solves: x.grp.cosets.cosets.08
+techniques:
+- atom: tech.turn-coset-equality-into-membership
+  citation: '[[tech.turn-coset-equality-into-membership]]: the whole proof is the passage between $aH
+    = bH$ and $b^{-1} a \in H$.'
+references:
+- grp.cosets.coset-equality
+- grp.cosets.coset.proof-equivalence-relation
+- grp.homs.first-isomorphism
+- tech.turn-coset-equality-into-membership
+annotations:
+  technique_note:
+  - '[[tech.turn-coset-equality-into-membership]]: the whole proof is the passage between $aH = bH$ and
+    $b^{-1} a \in H$.'
+  related_uses:
+  - The same passage, with the kernel of a homomorphism in place of $H$, shows that $f(a) = f(b)$ exactly
+    when $a$ and $b$ lie in one coset of the kernel ([[grp.homs.first-isomorphism]]); for right cosets
+    see [[grp.cosets.coset-equality]].

@@ -1,0 +1,23 @@
+id: grp.foundations.commuting-powers.proof-conjugation-fixes-powers.comparison
+kind: comparison
+cluster: foundations
+status: draft
+body: '**Comparing the two proofs.** Proof A works with letters: it needs only the definition of powers
+  and the hypothesis, and it shows each exchange. Proof B works with a map: the elements that commute
+  with $a$ are exactly the elements $x$ with $a x a^{-1} = x$, the fixed points of conjugation by $a$,
+  and conjugation respects products and inverses. So anything built from $b$ by products and inverses
+  is fixed as well. Proof B therefore gives more for no extra work: $a$ commutes with every product of
+  elements that commute with $a$ and of their inverses (Exercise 5). That is the reason the elements commuting
+  with $a$ form a subgroup, the centraliser ([[grp.cosets.centraliser]]). Both proofs rest on an induction
+  over the exponent; in Proof B it sits inside the cited statement on conjugates. They are two ideas in
+  the sense of this library, because Proof B''s step, "a map that respects products fixes whatever is
+  built from its fixed points", is the one that generalises.'
+source:
+  path: lessons/groups/foundations/05-exponents.md
+  first: 222
+  last: 237
+source_proof_group:
+- grp.foundations.commuting-powers.proof-move-one-factor-at-a-time
+- grp.foundations.commuting-powers.proof-conjugation-fixes-powers
+references:
+- grp.cosets.centraliser

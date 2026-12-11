@@ -1,0 +1,65 @@
+id: x.grp.abelian.mixed-sheet.18.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  (a) Let $G = \langle a \rangle \times \langle b \rangle$ with $|a| = p^2$ and $|b| = p$. Every element is $a^i b^j$ for exactly one pair with $0 \le i < p^2$, $0 \le j < p$.
+
+  *Homomorphisms.* A homomorphism $f : G \to G$ is determined by $x = f(a)$ and $y = f(b)$, and these satisfy $x^{p^2} = e$ and $y^p = e$. Conversely, for any $x, y \in G$ with $x^{p^2} = e$ and $y^p = e$, the rule $f(a^i b^j) = x^i y^j$ does not depend on the choice of $i$ modulo $p^2$ and $j$ modulo $p$, and it is a homomorphism because $G$ is abelian.
+
+  *Which are automorphisms.* If $f$ is an automorphism then $|x| = p^2$, $|y| = p$ and $\langle x \rangle \cap \langle y \rangle = f(\langle a \rangle \cap \langle b \rangle) = \lbrace e \rbrace$. Conversely, if $|x| = p^2$, $|y| = p$ and $\langle x \rangle \cap \langle y \rangle = \lbrace e \rbrace$, then the image $\langle x \rangle \langle y \rangle$ of $f$ has $p^2 \cdot p = |G|$ elements, so $f$ is onto, hence bijective.
+
+  *Counting.* $|G[p]| = \gcd(p, p^2) \gcd(p, p) = p^2$ ([[grp.abelian.size-of-killed-subgroup]]), and every element is killed by $p^2$. So there are $p^3 - p^2$ elements $x$ of order $p^2$ and $p^2 - 1$ elements of order $p$. Given $x$, the condition on $y$ is that $y$ has order $p$ and $y \notin \langle x \rangle$: if $y \in \langle x \rangle$ the intersection is not trivial, and if $y \notin \langle x \rangle$ then $\langle x \rangle \cap \langle y \rangle$ is a proper subgroup of $\langle y \rangle$, which has prime order, so it is trivial. $\langle x \rangle$ is cyclic of order $p^2$ and contains $p - 1$ elements of order $p$. So there are $(p^2 - 1) - (p - 1) = p^2 - p$ choices of $y$, and
+
+  $$(p^3 - p^2)(p^2 - p) = p^2 (p - 1) \cdot p (p - 1) = p^3 (p-1)^2$$
+
+  automorphisms. For $p = 2$ this is $8$, and for $p = 3$ it is $108$; the script counts both by brute force.
+
+  (b) *If $G$ is cyclic of order $n$*, its automorphism group is isomorphic to $(\mathbb{Z}/n)^\times$ ([[grp.homs.aut-of-cyclic]]), which is abelian.
+
+  *If $G$ is not cyclic*, some primary component $G_p$ is not cyclic ([[x.grp.abelian.primary-decomposition.11]]). Write $G_p$ as an internal direct product of non-trivial cyclic subgroups ([[grp.abelian.p-group-product-of-cyclics]]); there are at least two, say $\langle a \rangle$ and $\langle b \rangle$ with $|a| \ge |b| > 1$. Collecting the other cyclic factors and the other primary components into a subgroup $S$, $G$ is the internal direct product of $\langle a \rangle$, $\langle b \rangle$ and $S$, and every element is $a^i b^j s$ with $s \in S$, where $i$ is determined modulo $|a|$ and $j$ modulo $|b|$. The orders $|a|$ and $|b|$ are powers of $p$, so $|b|$ divides $|a|$; put $k = |a| / |b|$, so that $1 \le k < |a|$ and $a^k$ has order $|b|$.
+
+  Define
+
+  $$\alpha(a^i b^j s) = (ab)^i b^j s, \qquad \beta(a^i b^j s) = a^i (b a^k)^j s .$$
+
+  $\alpha$ is well defined because $(ab)^{|a|} = a^{|a|} b^{|a|} = e$, and $\beta$ because $(ba^k)^{|b|} = b^{|b|} a^{|a|} = e$. Both are homomorphisms, since $G$ is abelian. Both are bijections: the map $a^i b^j s \mapsto (ab^{-1})^i b^j s$ is well defined in the same way and undoes $\alpha$ (it sends $ab$ to $ab^{-1} \cdot b = a$ and fixes $b$ and $S$), and $a^i b^j s \mapsto a^i (ba^{-k})^j s$ undoes $\beta$. So $\alpha$ and $\beta$ are automorphisms. Now
+
+  $$\alpha(\beta(a)) = \alpha(a) = ab, \qquad \beta(\alpha(a)) = \beta(ab) = a \cdot b a^k = a^{1 + k} b .$$
+
+  These are equal only if $a^k = e$, which is false because $1 \le k < |a|$. So $\alpha\beta \ne \beta\alpha$, and the automorphism group is not abelian. $\blacksquare$
+
+  *Remark.* For $p = 2$ in (a), $C_4 \times C_2$ has $8$ automorphisms, and by (b) they form a group that is not abelian. The script finds five automorphisms of order $2$ among them, as in the dihedral group $D_4$ and unlike $Q_8$, which has one element of order $2$.
+source:
+  path: lessons/groups/abelian/13-mixed-sheet.md
+  first: 713
+  last: 753
+solves: x.grp.abelian.mixed-sheet.18
+techniques:
+- atom: tech.count-by-successive-choices
+  citation: '[[tech.pin-down-a-map-by-generator-images]] and [[tech.count-by-successive-choices]] in (a);
+    [[tech.recognise-a-product-from-inside]] for the criterion that $f$ is onto.'
+- atom: tech.pin-down-a-map-by-generator-images
+  citation: '[[tech.pin-down-a-map-by-generator-images]] and [[tech.count-by-successive-choices]] in (a);
+    [[tech.recognise-a-product-from-inside]] for the criterion that $f$ is onto.'
+- atom: tech.recognise-a-product-from-inside
+  citation: '[[tech.pin-down-a-map-by-generator-images]] and [[tech.count-by-successive-choices]] in (a);
+    [[tech.recognise-a-product-from-inside]] for the criterion that $f$ is onto.'
+references:
+- grp.abelian.p-group-product-of-cyclics
+- grp.abelian.size-of-killed-subgroup
+- grp.homs.aut-of-cyclic
+- tech.count-by-successive-choices
+- tech.pin-down-a-map-by-generator-images
+- tech.recognise-a-product-from-inside
+- x.grp.abelian.p-groups.16
+- x.grp.abelian.primary-decomposition.11
+- x.grp.abelian.primary-decomposition.13
+annotations:
+  technique_note:
+  - '[[tech.pin-down-a-map-by-generator-images]] and [[tech.count-by-successive-choices]] in (a); [[tech.recognise-a-product-from-inside]]
+    for the criterion that $f$ is onto.'
+  related_uses:
+  - '[[x.grp.abelian.primary-decomposition.13]] splits the automorphism group over the primes and counts
+    the automorphisms of $C_2 \times C_6$; [[x.grp.abelian.p-groups.16]] counts complements by the same
+    kind of choice.'

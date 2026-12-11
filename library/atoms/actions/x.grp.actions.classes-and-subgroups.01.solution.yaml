@@ -1,0 +1,26 @@
+id: x.grp.actions.classes-and-subgroups.01.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** $R$ contains $\lbrace e \rbrace$, $\lbrace r^2 \rbrace$ and $\lbrace r, r^3 \rbrace$; the last splits into $\lbrace r \rbrace$ and $\lbrace r^3 \rbrace$. $K$ contains $\lbrace e \rbrace$, $\lbrace r^2 \rbrace$ and $\lbrace s, r^2 s \rbrace$; the last splits into $\lbrace s \rbrace$ and $\lbrace r^2 s \rbrace$. Each subgroup has $4$ classes.
+
+  A class of $D_4$ lies in $R$ or $K$ or misses it, because $R$ and $K$ are normal (index $2$), hence unions of classes. Both subgroups are abelian: $R$ is cyclic, and $K$ has order $4$ with $s$ and $r^2$ commuting ($r^2$ is central). So every class of $R$ or $K$ has one element, and a class of $D_4$ with two elements splits. This agrees with [[grp.actions.class-in-normal-subgroup-of-prime-index]]: $C_{D_4}(r) = R$ and $C_{D_4}(s) = K$, so nothing outside the subgroup commutes with $r$ or with $s$ (case (b), two pieces), while $r^2$ commutes with everything (case (a)). Each subgroup has $4$ elements and so $4$ classes, fewer than the $5$ of $D_4$.
+source:
+  path: lessons/groups/actions/11-classes-and-subgroups.md
+  first: 566
+  last: 581
+solves: x.grp.actions.classes-and-subgroups.01
+techniques: []
+references:
+- grp.actions.class-in-normal-subgroup-of-prime-index
+- grp.actions.complement-of-index-two-is-one-class
+- grp.permutations.class-splitting-in-an
+annotations:
+  technique_note:
+  - None from the registry. The subgroups are abelian, so their classes are read off at once, and the
+    prime-index theorem is applied as a check.
+  related_uses:
+  - The same reading for $A_n$ inside $S_n$ is [[grp.permutations.class-splitting-in-an]]. In $D_4$ the
+    reflections outside $R$ do not form one class, because condition (i) of [[grp.actions.complement-of-index-two-is-one-class]]
+    fails at the central $r^2$.

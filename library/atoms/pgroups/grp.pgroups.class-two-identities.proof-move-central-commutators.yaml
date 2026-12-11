@@ -1,0 +1,61 @@
+id: grp.pgroups.class-two-identities.proof-move-central-commutators
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof A: expand, and move each central commutator out of the way.**
+
+  *Idea.* Write the commutator out and insert $z^{-1} z$ or $x^{-1} x$ so that a commutator of two of the letters appears inside; since it is central it can be taken to the front, and what remains is the other commutator. For powers, induct on $m$, passing $y^m$ across $x$ in one step.
+
+  *Part 1.* $[x, y][y, x] = x y x^{-1} y^{-1} \cdot y x y^{-1} x^{-1} = e$, so $[y, x] = [x, y]^{-1}$; and $[x, y]\, yx = x y x^{-1} y^{-1} y x = xy$. Both hold in every group. Since $[x, y]$ is central, $[x, y]\, yx = yx\, [x, y]$.
+
+  *Part 2.* Inserting $z^{-1} z$,
+
+  $$[xy, z] = x y z y^{-1} x^{-1} z^{-1} = x\,(y z y^{-1} z^{-1})\, z x^{-1} z^{-1} = x\,[y, z]\, z x^{-1} z^{-1} .$$
+
+  The element $[y, z]$ is central, so it can be moved to the front: $[xy, z] = [y, z]\, x z x^{-1} z^{-1} = [y, z]\,[x, z]$, and two central elements commute, so this is $[x, z]\,[y, z]$. In the same way, inserting $x^{-1} x$,
+
+  $$[x, yz] = x y z x^{-1} z^{-1} y^{-1} = (x y x^{-1})\,(x z x^{-1} z^{-1})\, y^{-1} = x y x^{-1}\,[x, z]\, y^{-1} = [x, z]\, x y x^{-1} y^{-1} = [x, z]\,[x, y] ,$$
+
+  again moving the central $[x, z]$ to the front; and $[x, z][x, y] = [x, y][x, z]$.
+
+  *Part 3.* Fix $y$. By part 2 the map $f : G \to Z(G)$, $f(x) = [x, y]$, satisfies $f(x x') = f(x) f(x')$, so it is a homomorphism. A homomorphism carries $x^m$ to $f(x)^m$ for every integer $m$, negative ones included. So $[x^m, y] = [x, y]^m$. The same argument with the map $y \mapsto [x, y]$, a homomorphism by the second half of part 2, gives $[x, y^m] = [x, y]^m$.
+
+  *Part 4, for $m \ge 0$, by induction on $m$.* Put $c = [y, x]$, which is central. For $m = 0$ both sides are $e$. Suppose $(xy)^m = x^m y^m c^{m(m-1)/2}$. Then, moving the central power of $c$ to the end,
+
+  $$(xy)^{m+1} = x^m y^m c^{m(m-1)/2}\, x y = x^m\,(y^m x)\, y\, c^{m(m-1)/2} .$$
+
+  By part 1 applied to $y^m$ and $x$, and then part 3, $y^m x = [y^m, x]\, x\, y^m = c^m\, x\, y^m$. So
+
+  $$(xy)^{m+1} = x^m c^m x y^m y\, c^{m(m-1)/2} = x^{m+1} y^{m+1} c^{m + m(m-1)/2} = x^{m+1} y^{m+1} c^{(m+1)m/2} .$$
+
+  *Part 4, for $m = -k < 0$.* Apply the case $k \ge 0$ to the pair $y^{-1}, x^{-1}$:
+
+  $$(xy)^{-k} = (y^{-1} x^{-1})^k = y^{-k} x^{-k}\,[x^{-1}, y^{-1}]^{k(k-1)/2} .$$
+
+  By part 3 twice, $[x^{-1}, y^{-1}] = [x, y]^{(-1)(-1)} = [x, y] = c^{-1}$. By part 1 and part 3, $y^{-k} x^{-k} = x^{-k} y^{-k}\,[y^{-k}, x^{-k}] = x^{-k} y^{-k} c^{k^2}$. So $(xy)^{-k} = x^{-k} y^{-k} c^{k^2 - k(k-1)/2} = x^{-k} y^{-k} c^{k(k+1)/2}$, and $k(k+1)/2 = m(m-1)/2$ at $m = -k$. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/09-class-two-and-order-p-cubed.md
+  first: 193
+  last: 228
+cited_uses:
+- atom: grp.solvable.commutator
+  citation: '[[grp.solvable.commutator]], [[grp.solvable.commutator-identities]] (part 1 in general),
+    [[grp.solvable.derived-subgroup]].'
+- atom: grp.solvable.commutator-identities
+  citation: '[[grp.solvable.commutator]], [[grp.solvable.commutator-identities]] (part 1 in general),
+    [[grp.solvable.derived-subgroup]].'
+- atom: grp.solvable.derived-subgroup
+  citation: '[[grp.solvable.commutator]], [[grp.solvable.commutator-identities]] (part 1 in general),
+    [[grp.solvable.derived-subgroup]].'
+legacy_target: grp.pgroups.class-two-identities
+references:
+- grp.solvable.commutator
+- grp.solvable.commutator-identities
+- grp.solvable.derived-subgroup
+annotations:
+  uses_note:
+  - '[[grp.solvable.commutator]], [[grp.solvable.commutator-identities]] (part 1 in general), [[grp.solvable.derived-subgroup]].'
+  packaging:
+  - Direct computation for parts 1 to 3; part 4 by induction on $m \ge 0$, and the negative exponents
+    reduced to the positive ones.

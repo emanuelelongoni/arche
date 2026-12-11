@@ -1,0 +1,20 @@
+id: grp.products.cancellable
+kind: definition
+cluster: products
+status: draft
+body: |-
+  **Definition (cancellable group).** A group $G$ is *cancellable in direct products*, or *cancellable* for short, if for all groups $A$, $B$ and $H$ with $H \cong G$,
+
+  $$A \times G \cong B \times H \quad \text{implies} \quad A \cong B .$$
+
+  A finite group $G$ is *cancellable among finite groups* if this implication holds whenever $A$ and $B$ are finite.
+
+  Since $B \times H \cong B \times G$ whenever $H \cong G$ ([[grp.products.product-commutative-associative]], part 4), $G$ is cancellable exactly when $A \times G \cong B \times G$ always implies $A \cong B$, and whether $G$ is cancellable depends only on the isomorphism class of $G$. Since $A \times G \cong G \times A$ (part 1 of the same theorem), it makes no difference on which side $G$ stands. The trivial group is cancellable, since $A \times 1 \cong A$ (part 3). This lesson proves only the weaker property for finite groups ([[grp.products.cancellation]]) and shows that some infinite groups are not cancellable ([[grp.products.false-cancellation-for-infinite-groups]]).
+source:
+  path: lessons/groups/products/04-homs-and-automorphisms-of-products.md
+  first: 245
+  last: 253
+references:
+- grp.products.cancellation
+- grp.products.false-cancellation-for-infinite-groups
+- grp.products.product-commutative-associative

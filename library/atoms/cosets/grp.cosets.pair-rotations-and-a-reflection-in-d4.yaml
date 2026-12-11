@@ -1,0 +1,42 @@
+id: grp.cosets.pair-rotations-and-a-reflection-in-d4
+kind: comparison
+cluster: cosets
+status: draft
+body: |-
+  **Two subgroups of the symmetries of a square.**
+
+  Label the corners of a square $1, 2, 3, 4$ anticlockwise, and let $r = (1\,2\,3\,4)$ be the quarter turn and $s = (2\,4)$ the reflection in the diagonal through corners $1$ and $3$. Then $rs = (1\,2)(3\,4)$, $r^2 s = (1\,3)$, $r^3 s = (1\,4)(2\,3)$, and $s r = r^3 s$.
+
+  *Case 1: the rotations $R = \lbrace e, r, r^2, r^3 \rbrace$.* There are two left cosets, $R$ and $sR = \lbrace s, sr, sr^2, sr^3 \rbrace = \lbrace s, rs, r^2 s, r^3 s \rbrace$ (since $s r^i = r^{-i} s$), the rotations and the reflections. There are two right cosets, $R$ and $Rs$, and $Rs$ is again the set of the four reflections. So every left coset is a right coset. Multiply the cosets as sets: $R R = R$; using $Rs = sR$, $R(sR) = (Rs)R = (sR)R = s(RR) = sR$, which gives both $R(sR) = sR$ and $(sR)R = sR$; and $(sR)(sR) = R$, since a product of two reflections is a rotation, and $(sR)(sR)$ contains $s \cdot s r^i = r^i$ for each $i$, so equality holds. Each product of two cosets is a coset. Finally, $s r s^{-1} = r^3$, so $s R s^{-1} = R$, and every rotation commutes with $r$, so $r R r^{-1} = R$. Every element of $D_4$ is a product of copies of $r$ and $s$, and conjugating by a product $gh$ is conjugating by $h$ and then by $g$, so every conjugate of $R$ is $R$.
+
+  *Case 2: the subgroup $H = \lbrace e, s \rbrace$.* The left and right cosets of $H$ are
+
+  | Element $g$ | left coset $gH$ | right coset $Hg$ |
+  |---|---|---|
+  | $e$ | $\lbrace e, s \rbrace$ | $\lbrace e, s \rbrace$ |
+  | $r$ | $\lbrace r, rs \rbrace$ | $\lbrace r, r^3 s \rbrace$ |
+  | $r^2$ | $\lbrace r^2, r^2 s \rbrace$ | $\lbrace r^2, r^2 s \rbrace$ |
+  | $r^3$ | $\lbrace r^3, r^3 s \rbrace$ | $\lbrace r^3, rs \rbrace$ |
+
+  The left coset $rH = \lbrace r, rs \rbrace$ is not a right coset: the right cosets containing $r$ and $rs$ are $\lbrace r, r^3 s \rbrace$ and $\lbrace r^3, rs \rbrace$. Multiply $rH$ by itself: $r \cdot r = r^2$, $r \cdot rs = r^2 s$, $rs \cdot r = r r^{-1} s = s$ and $rs \cdot rs = e$, so
+
+  $$(rH)(rH) = \lbrace e, r^2, s, r^2 s \rbrace ,$$
+
+  a set of four elements, which is not a left coset of $H$ (those have two). Finally, $r s r^{-1} = r^2 s$, so $r H r^{-1} = \lbrace e, r^2 s \rbrace \ne H$.
+
+  **Prompt.** In each case, collect three facts: whether every left coset is a right coset, whether a product of two left cosets is a left coset, and whether every conjugate of the subgroup equals it. What do you notice? Can you guess why the three facts stand or fall together?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  For $R$ all three facts hold; for $H$ all three fail. They are three faces of one property. If $g R g^{-1} = R$, multiplying on the right by $g$ gives $gR = Rg$: each left coset is the right coset with the same representative. And then $(aR)(bR) = a(Rb)R = a(bR)R = abR$, so cosets multiply like their representatives. For $H$ the conjugate $r H r^{-1}$ is a different subgroup, and the same two calculations break: $rH = (r H r^{-1})\, r$ is a right coset of $r H r^{-1}$, not of $H$ ([[grp.cosets.conjugate-of-coset]]), and $(rH)(rH) = r (H r) H$ cannot be simplified to $r^2 H$.
+
+  A subgroup with these properties is called *normal*. The rest of the lesson proves that the three facts, and four more, are equivalent for every subgroup of every group.
+
+  </details>
+source:
+  path: lessons/groups/cosets/08-normal-subgroups.md
+  first: 116
+  last: 148
+references:
+- grp.cosets.conjugate-of-coset

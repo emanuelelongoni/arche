@@ -1,0 +1,34 @@
+id: x.grp.linear.psl-simple.04.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **Step 2.** "$S$ acts transitively on the points of $P^{n-1}(F)$ ([[grp.linear.sl-two-transitive-on-points]]), so there is $g \in S$ with $g \cdot \langle e_1 \rangle = \langle u \rangle$."
+
+  Step 3 is then statement 5 of [[grp.linear.point-stabiliser-structure]].
+
+  *Why an $SL_n(F)$ conjugate is required.* Hypothesis (iii) concerns conjugates by elements of $S$. To use a matrix $g_0 \in GL_n(F)$ sending $\langle e_1 \rangle$ to $\langle u \rangle$, take $d=\mathrm{diag}((\det g_0)^{-1},1,\dots,1)$. Then $g_0d \in S$, and $d$ normalises $Q$ because it stabilises $\langle e_1 \rangle$. Thus $(g_0d)Q(g_0d)^{-1}=g_0Qg_0^{-1}$, the required conjugate in $S$.
+source:
+  path: lessons/groups/linear/10-psl-simple.md
+  first: 702
+  last: 725
+solves: x.grp.linear.psl-simple.04
+techniques:
+- atom: tech.catch-one-generator-and-conjugate
+  citation: '[[tech.catch-one-generator-and-conjugate]]: one subgroup $Q$ is caught, and transitivity
+    spreads it to all its conjugates.'
+references:
+- grp.linear.a5-by-iwasawa
+- grp.linear.false-transvections-conjugate-in-sl2
+- grp.linear.point-stabiliser-structure
+- grp.linear.psl-simple.proof-iwasawa-on-projective-space
+- grp.linear.sl-two-transitive-on-points
+- tech.catch-one-generator-and-conjugate
+annotations:
+  technique_note:
+  - '[[tech.catch-one-generator-and-conjugate]]: one subgroup $Q$ is caught, and transitivity spreads
+    it to all its conjugates.'
+  related_uses:
+  - Step (d) of [[grp.linear.psl-simple.proof-iwasawa-on-projective-space]]; the same care about which
+    group does the conjugating is the point of [[grp.linear.false-transvections-conjugate-in-sl2]]; for
+    $A_5$ the analogous step is statement 3 of [[grp.linear.a5-by-iwasawa]].

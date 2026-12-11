@@ -1,0 +1,68 @@
+id: x.grp.foundations.mixed-sheet.20.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) False. (d) True. (e) True. (f) True. (g) False. (h) True. (i) True. (j) True.
+
+  (a) The map $s(x) = x^2$ from $G$ to $G$ is surjective by hypothesis. Then $s \circ s$ is surjective, and $s(s(x)) = x^4$.
+
+  (b) The group $\mu_{2^\infty}$ of all complex numbers $z$ with $z^{2^k} = 1$ for some $k \ge 0$ is infinite, and each of its proper subgroups is one of the finite groups $\mu_{2^k}$ ([[x.grp.foundations.subgroup-lattice.16]]).
+
+  (c) $S_3$ has elements of orders $2$ and $3$, and its elements have orders $1, 2, 2, 2, 3, 3$. No smaller group is a witness: the order of a finite witness is divisible by $2$ and by $3$ ([[grp.foundations.order-divides-group-order]]).
+
+  (d) Commuting elements of orders $m$ and $n$ give an element of order $\operatorname{lcm}(m, n)$ among the products of their powers ([[grp.foundations.element-of-lcm-order]]); here $\operatorname{lcm}(4, 6) = 12$. (For these two orders the product itself has order $12$, by Exercise 11.)
+
+  (e) The two numbers are $d$ ([[grp.foundations.roots-of-identity-among-powers]]) and $\varphi(d)$ ([[grp.foundations.elements-of-order-d-in-cyclic]]). For $d \ge 2$ the number $d$ itself is not coprime to $d$, so $\varphi(d) \le d - 1 < d$. For $d = 1$ both are $1$.
+
+  (f) Let $x \in H \cap K$. Its order divides $|H|$, because $x$ is an element of the finite group $H$, and divides $|K|$ likewise ([[grp.foundations.order-divides-group-order]]). So $|x|$ divides $\gcd(|H|, |K|) = 1$, and $x = e$.
+
+  (g) The subgroup $\langle 2 \rangle = \lbrace 2^k : k \in \mathbb{Z} \rbrace$ is cyclic and $\mathbb{Q}_{>0}$ is not ([[x.grp.foundations.cyclic-groups.13]]), and being cyclic is kept by isomorphisms. This agrees with [[grp.foundations.infinite-cyclic-by-subgroups]]: an infinite group that is not cyclic has a non-trivial subgroup to which it is not isomorphic, and the proof shows that every non-trivial cyclic subgroup is one.
+
+  (h) The group is finite and abelian, so by [[grp.foundations.product-of-all-elements]] the product $P$ is $1$ or the only element of order $2$. The class of $-1$ has order $2$ for $n \ge 3$, since $-1 \not\equiv 1$. So if there is only one element of order $2$, it is $-1$.
+
+  (i) By [[grp.foundations.chain-of-subgroups-cyclic]] such a group is trivial or cyclic of prime power order.
+
+  (j) An element $x$ of order $3$ has $x^{-1} \ne x$, and $x^{-1}$ has order $3$. So the elements of order $3$ fall into pairs $\lbrace x, x^{-1} \rbrace$, each with product $e$; in an abelian group the factors can be taken in that order. If there are no elements of order $3$, the empty product is $e$. The same holds for every order $d \ge 3$.
+source:
+  path: lessons/groups/foundations/15-mixed-sheet.md
+  first: 923
+  last: 967
+solves: x.grp.foundations.mixed-sheet.20
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.pair-off-with-an-involution]] in (j); [[tech.test-against-infinite-groups]] in (b);
+    [[tech.distinguish-by-an-invariant]] in (g); [[tech.search-the-small-groups-first]] in (c).'
+- atom: tech.pair-off-with-an-involution
+  citation: '[[tech.pair-off-with-an-involution]] in (j); [[tech.test-against-infinite-groups]] in (b);
+    [[tech.distinguish-by-an-invariant]] in (g); [[tech.search-the-small-groups-first]] in (c).'
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.pair-off-with-an-involution]] in (j); [[tech.test-against-infinite-groups]] in (b);
+    [[tech.distinguish-by-an-invariant]] in (g); [[tech.search-the-small-groups-first]] in (c).'
+- atom: tech.test-against-infinite-groups
+  citation: '[[tech.pair-off-with-an-involution]] in (j); [[tech.test-against-infinite-groups]] in (b);
+    [[tech.distinguish-by-an-invariant]] in (g); [[tech.search-the-small-groups-first]] in (c).'
+references:
+- grp.foundations.chain-of-subgroups-cyclic
+- grp.foundations.element-of-lcm-order
+- grp.foundations.elements-of-order-d-in-cyclic
+- grp.foundations.false-coprime-orders-without-commuting
+- grp.foundations.false-infinite-group-infinite-proper-subgroup
+- grp.foundations.infinite-cyclic-by-subgroups
+- grp.foundations.order-divides-group-order
+- grp.foundations.product-of-all-elements
+- grp.foundations.roots-of-identity-among-powers
+- tech.distinguish-by-an-invariant
+- tech.pair-off-with-an-involution
+- tech.search-the-small-groups-first
+- tech.test-against-infinite-groups
+- x.grp.foundations.cyclic-groups.13
+- x.grp.foundations.order-of-element.12
+- x.grp.foundations.subgroup-lattice.16
+annotations:
+  technique_note:
+  - '[[tech.pair-off-with-an-involution]] in (j); [[tech.test-against-infinite-groups]] in (b); [[tech.distinguish-by-an-invariant]]
+    in (g); [[tech.search-the-small-groups-first]] in (c).'
+  related_uses:
+  - '[[grp.foundations.false-coprime-orders-without-commuting]]; [[x.grp.foundations.order-of-element.12]];
+    [[grp.foundations.false-infinite-group-infinite-proper-subgroup]].'

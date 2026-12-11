@@ -1,0 +1,29 @@
+id: grp.extensions.character-determines-representation
+kind: statement
+cluster: extensions
+status: draft
+body: |-
+  **Theorem (the character determines the representation).** Let $V$ be a representation of $G$ and let $V = U_1 \oplus \dots \oplus U_k$ be a decomposition into irreducible invariant subspaces ([[grp.extensions.complete-reducibility]]). For an irreducible representation $X$ let $m_X$ be the number of indices $i$ with $U_i \cong X$.
+
+  1. *Multiplicities are inner products.* $m_X = \langle \chi_V, \chi_X \rangle$. So $m_X$ does not depend on the decomposition chosen; it is called the *multiplicity* of $X$ in $V$. With $X_1, \dots, X_r$ one irreducible representation from each isomorphism class, with characters $\chi_1, \dots, \chi_r$ and $m_i = m_{X_i}$:
+
+  $$\chi_V = m_1 \chi_1 + \dots + m_r \chi_r, \qquad \langle \chi_V, \chi_V \rangle = m_1^2 + \dots + m_r^2 .$$
+
+  2. *Equal characters.* Two representations $V$ and $W$ of $G$ are isomorphic if and only if $\chi_V = \chi_W$.
+  3. *The test for irreducibility.* $V$ is irreducible if and only if $\langle \chi_V, \chi_V \rangle = 1$.
+  4. *Independence.* The characters of pairwise non-isomorphic irreducible representations are linearly independent class functions. So $G$ has at most as many isomorphism classes of irreducible representations as it has conjugacy classes; in particular finitely many.
+
+  Part 3 is a test for characters only: a class function $a$ with $\langle a, a \rangle = 1$ need not be a character ([[grp.extensions.false-norm-one-class-function-is-a-character]]). The equality in part 4, that the number of isomorphism classes equals the number of conjugacy classes, is true and is not proved in the Proofs section ([[grp.extensions.character-table-facts]], fact 1; Exercise 14).
+source:
+  path: lessons/groups/extensions/11-characters.md
+  first: 275
+  last: 287
+references:
+- grp.extensions.character-table-facts
+- grp.extensions.complete-reducibility
+- grp.extensions.false-norm-one-class-function-is-a-character
+relations:
+- relation: uses
+  target: grp.extensions.complete-reducibility
+  reason: The multiplicities are read off a decomposition into irreducible invariant subspaces, which
+    complete reducibility supplies; orthogonality then shows that they do not depend on the decomposition.

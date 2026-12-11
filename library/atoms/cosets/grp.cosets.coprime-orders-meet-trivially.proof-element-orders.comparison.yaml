@@ -1,0 +1,24 @@
+id: grp.cosets.coprime-orders-meet-trivially.proof-element-orders.comparison
+kind: comparison
+cluster: cosets
+status: draft
+body: '**Comparing the two proofs.** Both squeeze a number between two coprime divisibilities; Proof A
+  squeezes the order of a subgroup and Proof B the order of an element, so by the standard of this library
+  they share an idea. Proof B proves only the coprime case: knowing that the order of every element of
+  $H \cap K$ divides $\gcd(|H|, |K|)$ does not bound $|H \cap K|$ by it, because a group in which every
+  element has order dividing $d$ can have more than $d$ elements ($V_4$, with $d = 2$, is such a group
+  in the abstract; it does not occur as an $H \cap K$ with $\gcd(|H|, |K|) = 2$, by Proof A). So the information
+  Proof B uses, taken alone, does not bound $|H \cap K|$; the bound needs Lagrange''s theorem for the
+  subgroup $H \cap K$, which is Proof A, and Proof A gives the full statement. The idea of Proof B survives
+  for infinite subgroups, where Proof A has no orders of subgroups to work with: if every element of $H$
+  has order a power of a prime $p$, and every element of $K$ has order a power of a different prime $q$,
+  then $H \cap K = \lbrace e \rbrace$, because the order of an element of both is a power of $p$ and a
+  power of $q$.'
+source:
+  path: lessons/groups/cosets/02-lagrange.md
+  first: 246
+  last: 257
+source_proof_group:
+- grp.cosets.coprime-orders-meet-trivially.proof-intersection-is-a-subgroup-of-both
+- grp.cosets.coprime-orders-meet-trivially.proof-element-orders
+references: []

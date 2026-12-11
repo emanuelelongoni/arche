@@ -1,0 +1,28 @@
+id: grp.products.normaliser-of-regular-subgroup
+kind: statement
+cluster: products
+status: draft
+body: |-
+  **Theorem (the normaliser of a regular subgroup).** Let $X$ be a non-empty set and let $T \le \mathrm{Sym}(X)$ be *regular* ([[grp.actions.regular-action]]): for all $x, y \in X$ there is exactly one $t \in T$ with $t(x) = y$. Fix a point $x_0 \in X$ and let $\beta : T \to X$, $\beta(t) = t(x_0)$, a bijection.
+
+  1. The map $\sigma \mapsto \beta^{-1} \sigma \beta$ is an isomorphism $\mathrm{Sym}(X) \to \mathrm{Sym}(T)$ that carries each $t \in T$ to the left translation $\lambda(t)$ of the group $T$, and so carries $T$ onto $\lambda(T)$.
+  2. Hence $N_{\mathrm{Sym}(X)}(T) \cong \operatorname{Hol}(T)$; the permutations in this normaliser that fix $x_0$ form a complement of $T$ in it, isomorphic to $\operatorname{Aut}(T)$; and $C_{\mathrm{Sym}(X)}(T) \cong T$.
+  3. Two regular subgroups of $\mathrm{Sym}(X)$ are conjugate in $\mathrm{Sym}(X)$ if and only if they are isomorphic as groups.
+  4. If $|X| = n$ is finite, then $|N_{S_n}(T)| = n \cdot |\operatorname{Aut}(T)|$, and the number of regular subgroups of $S_n$ isomorphic to $T$ is
+
+  $$\frac{n!}{n \cdot |\operatorname{Aut}(T)|} = \frac{(n-1)!}{|\operatorname{Aut}(T)|} .$$
+
+  Regularity is needed in parts 2 and 3: subgroups of $S_n$ that are isomorphic but not regular need not be conjugate, and their normalisers need not be holomorphs ([[grp.products.false-normaliser-of-any-copy-is-the-holomorph]], [[grp.permutations.false-isomorphic-subgroups-of-sn-are-conjugate]]).
+source:
+  path: lessons/groups/products/11-holomorph.md
+  first: 336
+  last: 347
+references:
+- grp.actions.regular-action
+- grp.permutations.false-isomorphic-subgroups-of-sn-are-conjugate
+- grp.products.false-normaliser-of-any-copy-is-the-holomorph
+relations:
+- relation: generalises
+  target: grp.products.holomorph-as-normaliser
+  reason: Any regular subgroup R of Sym(X) becomes the group of left translations of R once X is identified
+    with R, so its normaliser is a copy of Hol(R).

@@ -1,0 +1,51 @@
+id: grp.cosets.lifting-from-quotient.proof-a-power-lands-in-n
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof of the theorem on what passes from $N$ and $G/N$ to $G$.**
+
+  *Idea.* Each property is first used in $G/N$, which pushes an element of $G$ (or all of $G$) into $N$ up to a known amount, and then used in $N$. For orders: some power of $g$ lies in $N$, and a power of that is $e$. For generators: an element of $G$ agrees with a word in the $g_j$ up to an element of $N$, which is a word in the $n_i$.
+
+  *Part 1.* The left cosets of $H$ partition $G$ ([[grp.cosets.coset]]), there are $[G:H]$ of them, and each has $|H|$ elements ([[grp.cosets.cosets-same-size]]). So $G$ is a union of $[G:H]$ disjoint sets of $|H|$ elements, which is finite, with $|G| = [G:H] \cdot |H|$. With $H = N$ normal, $[G:N] = |G/N|$. Normality was not used.
+
+  *Part 2.* Let $L = \langle n_1, \dots, n_k, g_1, \dots, g_l \rangle$ and let $g \in G$. Since the cosets $g_jN$ generate $G/N$, the coset $gN$ is a product of cosets $(g_jN)^{\pm 1}$, and by parts 1 and 2 of [[grp.cosets.quotient-group]] that product is $wN$, where $w$ is the same product of the elements $g_j^{\pm 1}$ in $G$. So $gN = wN$ with $w \in L$, and by part 4 of [[grp.cosets.quotient-group]] $w^{-1}g \in N$. As $N = \langle n_1, \dots, n_k \rangle \subseteq L$, also $w^{-1}g \in L$, and so $g = w(w^{-1}g) \in L$. Hence $L = G$.
+
+  *Part 3.* Let $g \in G$. As $G/N$ is periodic, $gN$ has some finite order $k$, and $g^k \in N$ by [[grp.cosets.order-in-quotient]]. As $N$ is periodic, $g^k$ has some finite order $m$, so $g^{km} = (g^k)^m = e$ and $g$ has finite order. For the exact value, let $g$ have finite order and $gN$ order $k$; then $g^k \in N$ as above, $k$ divides $|g|$ by part 2 of [[grp.cosets.order-in-quotient]], and then $|g^k| = |g| / \gcd(|g|, k) = |g|/k$ ([[grp.foundations.order-of-power]]), that is $|g| = k \cdot |g^k|$. $\blacksquare$
+
+
+  Part 1 has a second proof for finite $G$, by Lagrange's theorem $|G| = [G:N]|N|$; but it assumes what part 1 is meant to prove, that $G$ is finite. The count of cosets above is the proof of Lagrange's theorem itself, so it is the same idea. Part 2 is the argument of [[grp.free.fg-quotients-and-extensions]], which also bounds the least number of generators.
+source:
+  path: lessons/groups/cosets/11-quotient-group.md
+  first: 384
+  last: 399
+cited_uses:
+- atom: grp.cosets.coset
+  citation: '[[grp.cosets.coset]], [[grp.cosets.cosets-same-size]], [[grp.cosets.quotient-group]], [[grp.cosets.order-in-quotient]],
+    [[grp.foundations.order-of-power]].'
+- atom: grp.cosets.cosets-same-size
+  citation: '[[grp.cosets.coset]], [[grp.cosets.cosets-same-size]], [[grp.cosets.quotient-group]], [[grp.cosets.order-in-quotient]],
+    [[grp.foundations.order-of-power]].'
+- atom: grp.cosets.order-in-quotient
+  citation: '[[grp.cosets.coset]], [[grp.cosets.cosets-same-size]], [[grp.cosets.quotient-group]], [[grp.cosets.order-in-quotient]],
+    [[grp.foundations.order-of-power]].'
+- atom: grp.cosets.quotient-group
+  citation: '[[grp.cosets.coset]], [[grp.cosets.cosets-same-size]], [[grp.cosets.quotient-group]], [[grp.cosets.order-in-quotient]],
+    [[grp.foundations.order-of-power]].'
+- atom: grp.foundations.order-of-power
+  citation: '[[grp.cosets.coset]], [[grp.cosets.cosets-same-size]], [[grp.cosets.quotient-group]], [[grp.cosets.order-in-quotient]],
+    [[grp.foundations.order-of-power]].'
+legacy_target: grp.cosets.lifting-from-quotient
+references:
+- grp.cosets.coset
+- grp.cosets.cosets-same-size
+- grp.cosets.order-in-quotient
+- grp.cosets.quotient-group
+- grp.foundations.order-of-power
+- grp.free.fg-quotients-and-extensions
+annotations:
+  uses_note:
+  - '[[grp.cosets.coset]], [[grp.cosets.cosets-same-size]], [[grp.cosets.quotient-group]], [[grp.cosets.order-in-quotient]],
+    [[grp.foundations.order-of-power]].'
+  packaging:
+  - Direct, three parts.

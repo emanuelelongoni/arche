@@ -1,0 +1,33 @@
+id: grp.homs.short-exact-sequence.proof-kernel-and-first-isomorphism
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof of the two forms of a short exact sequence.**
+
+  *Idea.* The image of $\iota$ is a kernel, hence normal, and the first isomorphism theorem identifies the quotient by it with the image of $\pi$.
+
+  *Form 1.* $\iota(N) = \ker \pi$, which is a normal subgroup of $G$ ([[grp.homs.kernel-normal]], part 1). As $\iota$ is injective, it is an isomorphism from $N$ onto its image $\iota(N)$. As $\pi$ is surjective, the first isomorphism theorem ([[grp.homs.first-isomorphism]]) gives the isomorphism $G/\ker \pi \to Q$, $g \ker \pi \mapsto \pi(g)$, and $\ker \pi = \iota(N)$.
+
+  *Form 2.* The inclusion $K \to G$ is an injective homomorphism with image $K$. The projection $G \to G/K$ is a surjective homomorphism with kernel $K$ ([[grp.homs.canonical-projection]]). So the image of the first map is the kernel of the second. $\blacksquare$
+source:
+  path: lessons/groups/homomorphisms/12-simple-groups.md
+  first: 365
+  last: 376
+cited_uses:
+- atom: grp.homs.canonical-projection
+  citation: '[[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.homs.canonical-projection]].'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.homs.canonical-projection]].'
+- atom: grp.homs.kernel-normal
+  citation: '[[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.homs.canonical-projection]].'
+legacy_target: grp.homs.short-exact-sequence
+references:
+- grp.homs.canonical-projection
+- grp.homs.first-isomorphism
+- grp.homs.kernel-normal
+annotations:
+  uses_note:
+  - '[[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.homs.canonical-projection]].'
+  packaging:
+  - Direct.

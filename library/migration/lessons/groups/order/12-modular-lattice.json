@@ -1,0 +1,436 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.order.modular-lattice",
+    "title": "Modular and distributive lattices, Dedekind's law and the normal subgroups",
+    "cluster": "grp.order",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.order.lattice",
+        "reason": "Absorption, commutativity and the description of the order by meets and joins are used in every proof; duality of lattices is used for the self-duality of the modular and distributive laws."
+      },
+      {
+        "id": "grp.order.lattice-inequalities",
+        "reason": "One inequality of the modular law and of the distributive law holds in every lattice, so the proofs show only the other one; monotonicity of meet and join is used in the diamond isomorphism and in the proof of Ore's theorem."
+      },
+      {
+        "id": "grp.order.sublattice-and-homomorphism",
+        "reason": "Sublattices keep the meets and joins of the ambient lattice, so laws pass to them; statement 4 there (a bijection is a lattice isomorphism exactly when it is an order isomorphism) turns the order isomorphisms of the diamond theorem and the five-element subsets of the two criteria into lattice isomorphisms."
+      },
+      {
+        "id": "grp.order.order-isomorphism",
+        "reason": "The diamond isomorphism is first obtained as a pair of mutually inverse order-preserving maps, which is an order isomorphism by the criterion there."
+      },
+      {
+        "id": "grp.order.isomorphism-invariants",
+        "reason": "The proof of the length formula carries maximal chains and covers across the diamond isomorphism."
+      },
+      {
+        "id": "grp.order.interval-and-down-set",
+        "reason": "Intervals [a, b] are used throughout; the lesson notes that an interval of a lattice is a sublattice."
+      },
+      {
+        "id": "grp.order.covering-and-hasse",
+        "reason": "Covers x ⋖ y are the steps of maximal chains in the theorem on chain lengths."
+      },
+      {
+        "id": "grp.order.chains-and-antichains",
+        "reason": "Chains, their length, chains from a to b and maximal chains are defined there and used in the theorem on chain lengths."
+      },
+      {
+        "id": "grp.order.chain-length-bound",
+        "reason": "A chain of subgroups of a group of order n has length at most Omega(n); this shows that groups of order less than 8 have no chain of four subgroups, and bounds chains in the dicyclic group of order 12."
+      },
+      {
+        "id": "grp.order.product-order",
+        "reason": "Exercise 5 shows that a product of modular lattices, ordered coordinate by coordinate, is modular."
+      },
+      {
+        "id": "grp.order.eg-power-set-lattice",
+        "reason": "The distributive law for subsets is checked there, and Boolean algebras are defined there; the statement on distributive lattices completes that definition."
+      },
+      {
+        "id": "grp.order.eg-number-orders",
+        "reason": "Meets and joins in (N, |) are gcd and lcm, with 0 the greatest element; the proof that (N, |) is distributive uses this."
+      },
+      {
+        "id": "grp.order.subgroup-lattice",
+        "reason": "The subgroup lattice Sub(G), with intersection as meet and generated subgroup as join, is the main group example."
+      },
+      {
+        "id": "grp.order.join-of-subgroups",
+        "reason": "Statement 3 there (the join of permuting subgroups is their product) and statement 4 (a normal subgroup permutes with every subgroup) are used in both proofs of the modular law for subgroups, in the diamond isomorphism for groups and in Ore's theorem."
+      },
+      {
+        "id": "grp.order.normal-subgroup-lattice",
+        "reason": "The normal subgroups form a sublattice of Sub(G) whose joins are products; the modular law for normal subgroups is deduced from this."
+      },
+      {
+        "id": "grp.order.correspondence-lattice-isomorphism",
+        "reason": "Proof B of the diamond isomorphism, the proof of Ore's theorem and Exercise 14 identify an interval [N, G] with Sub(G/N), with indices and normality matched."
+      },
+      {
+        "id": "grp.order.subgroups-of-cyclic-as-divisors",
+        "reason": "Sub(C_n) is a copy of D(n), and Sub(Z) is anti-isomorphic to (N, |); the proof of Ore's theorem and Exercises 10 and 12 use this."
+      },
+      {
+        "id": "grp.order.maps-induced-on-subgroups",
+        "reason": "An isomorphism of groups induces an order isomorphism of subgroup lattices; Proof B of the diamond isomorphism and the proof of Ore's theorem use it."
+      },
+      {
+        "id": "grp.order.finite-poset-has-maximal",
+        "reason": "The finite proof of Ore's theorem puts a proper subgroup of a finite group inside a maximal one."
+      },
+      {
+        "id": "grp.order.eg-normal-subgroup-lattices",
+        "reason": "The lists of normal subgroups of D_4, Q_8, A_4 and S_4 given there are used in the examples and in Exercises 10 and 14."
+      },
+      {
+        "id": "grp.order.eg-partitions-of-a-three-set",
+        "reason": "Exercise 15 uses the five partitions of a three-element set and their order by refinement."
+      },
+      {
+        "id": "grp.order.generated-equivalence",
+        "reason": "Exercise 15 computes the join of two partitions as the partition into classes of the equivalence relation generated by both."
+      },
+      {
+        "id": "grp.order.equivalence-and-partition",
+        "reason": "Exercise 15 uses statement 4 there, which matches refinement of partitions with inclusion of equivalence relations."
+      },
+      {
+        "id": "grp.cosets.dedekind-law",
+        "reason": "Proof A of the modular law for subgroups and Proof A of the diamond isomorphism for groups use H(K ∩ L) = HK ∩ L for H ≤ L."
+      },
+      {
+        "id": "grp.cosets.product-formula",
+        "reason": "Proof B of the modular law for subgroups, Proof A of the index statement of the diamond isomorphism, and the solutions of Exercises 11 and 18 use |HK| = |H||K| / |H ∩ K|."
+      },
+      {
+        "id": "grp.cosets.modular-identity-for-permuting-subgroups",
+        "reason": "Exercise 8 uses that the modular identity holds whenever H and K permute."
+      },
+      {
+        "id": "grp.cosets.centraliser",
+        "reason": "The proof that a group with distributive subgroup lattice is abelian uses that the centraliser of an element is a subgroup."
+      },
+      {
+        "id": "grp.cosets.lagrange",
+        "reason": "The examples and several solutions use that the order of a subgroup divides the order of the group."
+      },
+      {
+        "id": "grp.homs.second-isomorphism",
+        "reason": "Proof B of the diamond isomorphism for groups starts from the isomorphism H/(H ∩ N) → HN/N, h(H ∩ N) ↦ hN."
+      },
+      {
+        "id": "grp.foundations.subgroups-of-cyclic",
+        "reason": "Ore's theorem uses that a subgroup of a cyclic group is cyclic."
+      },
+      {
+        "id": "grp.foundations.no-proper-subgroups",
+        "reason": "The solution of Exercise 11 uses that a group with no subgroups other than itself and the trivial one is cyclic of prime order."
+      },
+      {
+        "id": "grp.actions.cauchy",
+        "reason": "The analysis of the dicyclic group of order 12 uses that a subgroup of even order contains an element of order 2."
+      },
+      {
+        "id": "grp.products.crt",
+        "reason": "The finite proof of Ore's theorem uses that a product of cyclic groups of coprime orders is cyclic."
+      },
+      {
+        "id": "grp.products.direct-product",
+        "reason": "The witness in D_6 = S_3 × C_2 and Exercise 15 compute in direct products."
+      },
+      {
+        "id": "grp.pgroups.maximal-subgroups",
+        "reason": "The finite proof of Ore's theorem and the false statement on equal chain lengths use that a maximal subgroup of a finite p-group is normal of index p."
+      },
+      {
+        "id": "grp.pgroups.elementary-abelian",
+        "reason": "Exercise 18 applies its lattice statement to a finite elementary abelian p-group."
+      },
+      {
+        "id": "grp.abelian.primary-decomposition",
+        "reason": "The finite proof of Ore's theorem splits a finite abelian group into its p-primary parts."
+      },
+      {
+        "id": "grp.abelian.finitely-generated-structure",
+        "reason": "The general proof of Ore's theorem uses it to find a quotient C_p × C_p of a two-generator abelian group that is not cyclic."
+      },
+      {
+        "id": "grp.series.chief-series",
+        "reason": "Exercise 11 reads a chief series as a maximal chain in the lattice of normal subgroups."
+      },
+      {
+        "id": "grp.classification.order-up-to-7",
+        "reason": "The false statement on abelian groups and Exercise 4 use that a group of order 4 is C_4 or V_4."
+      },
+      {
+        "id": "grp.classification.order-8",
+        "reason": "The false statement that every subgroup lattice is modular uses the list C_8, C_4 × C_2, C_2^3, D_4, Q_8 to show that D_4 is the only group of order 8 with a non-modular subgroup lattice."
+      },
+      {
+        "id": "grp.classification.order-up-to-15",
+        "reason": "The example on groups of order at most 12 uses the lists of groups of orders 9, 10 and 11."
+      },
+      {
+        "id": "grp.classification.order-12",
+        "reason": "The example on groups of order at most 12 uses the list C_12, C_6 × C_2, A_4, D_6, Dic_3."
+      },
+      {
+        "id": "grp.zoo.d4",
+        "reason": "The pair, the examples and several false statements compute in D_4 = <r, s> with its ten subgroups."
+      },
+      {
+        "id": "grp.zoo.q8",
+        "reason": "The pair and the examples use the six subgroups of Q_8, all normal."
+      },
+      {
+        "id": "grp.zoo.q8-hamiltonian",
+        "reason": "Every subgroup of Q_8 is normal, so Sub(Q_8) is modular."
+      },
+      {
+        "id": "grp.zoo.v4",
+        "reason": "Sub(V_4) is the diamond M_3; used in the examples, false statements and Exercises 4, 12 and 14."
+      },
+      {
+        "id": "grp.zoo.s3",
+        "reason": "The false statement on permuting subgroups and Exercises 4 and 15 use the six subgroups of S_3."
+      },
+      {
+        "id": "grp.zoo.a4",
+        "reason": "The example on chains in A_4 and Exercises 1 and 10 use its subgroups."
+      },
+      {
+        "id": "grp.zoo.a4-normal-subgroups",
+        "reason": "The normal subgroups of A_4 form the chain {e} < V < A_4."
+      },
+      {
+        "id": "grp.permutations.a4-no-subgroup-of-order-6",
+        "reason": "The example on chains in A_4 and Exercise 1 use that A_4 has no subgroup of order 6."
+      },
+      {
+        "id": "grp.permutations.normal-subgroups-of-s4",
+        "reason": "Exercises 10 and 14 use that the normal subgroups of S_4 are {e}, V, A_4 and S_4."
+      },
+      {
+        "id": "grp.zoo.s3-times-c2",
+        "reason": "The example on groups of order at most 12 uses D_6 ≅ S_3 × C_2."
+      },
+      {
+        "id": "grp.zoo.dic3-data-sheet",
+        "reason": "The example on groups of order at most 12 uses the elements and their orders in Dic_3."
+      },
+      {
+        "id": "grp.zoo.d4-quotient-by-centre",
+        "reason": "The example of diamonds among normal subgroups uses D_4/Z ≅ V_4."
+      },
+      {
+        "id": "grp.zoo.dn",
+        "reason": "Exercise 17 works in the dihedral group D_n = <r, s> of order 2n."
+      },
+      {
+        "id": "grp.zoo.q-and-q-mod-z",
+        "reason": "The false statement on distributive lattices and Exercise 16 use Q and Q/Z."
+      },
+      {
+        "id": "grp.order.subgroups-form-a-chain",
+        "reason": "Exercise 16 uses the subgroups P_m of the Prüfer group, each cyclic of order p^m, whose union is the whole group."
+      }
+    ],
+    "techniques": [
+      "tech.choose-an-extremal-object",
+      "tech.apply-dedekind-modular-law",
+      "tech.compare-sizes-to-force-equality",
+      "tech.dualise-the-statement",
+      "tech.slide-across-the-diamond",
+      "tech.induct-along-a-series",
+      "tech.restrict-and-project-a-series",
+      "tech.lift-from-a-quotient",
+      "tech.argue-one-prime-at-a-time",
+      "tech.search-the-small-groups-first",
+      "tech.test-against-infinite-groups",
+      "tech.finitely-many-elements-lie-in-one-member",
+      "tech.drop-a-hypothesis",
+      "tech.chase-one-element"
+    ],
+    "connections": [
+      {
+        "from": "grp.order.modular-lattice",
+        "rel": "uses",
+        "to": "grp.cosets.dedekind-law",
+        "reason": "In Proof A of statement 3 the modular law for permuting subgroups is Dedekind's law H(K ∩ L) = HK ∩ L with each product read as a join."
+      },
+      {
+        "from": "grp.cosets.dedekind-law",
+        "rel": "contrasts-with",
+        "to": "grp.order.modular-lattice",
+        "reason": "Dedekind's law holds for the set products of any subgroups H ≤ L and K, while the modular law for joins fails in D_4 for H = <s>, K = <rs>, L = <s, r^2>, where HK ∩ L = H and (H ∨ K) ∩ L = L."
+      },
+      {
+        "from": "grp.homs.second-isomorphism",
+        "rel": "illuminates",
+        "to": "grp.order.diamond-isomorphism",
+        "reason": "Proof B of statement 2 composes the isomorphism H/(H ∩ N) ≅ HN/N with the correspondence theorem on each side, and gets the bijection K ↦ KN between [H ∩ N, H] and [N, HN]."
+      },
+      {
+        "from": "grp.series.chief-series",
+        "rel": "uses",
+        "to": "grp.order.modular-chain-lengths",
+        "reason": "A chief series of a finite group is a maximal chain from {e} to G in the modular lattice of normal subgroups, so any two have the same length (Exercise 11)."
+      },
+      {
+        "from": "grp.series.jordan-holder",
+        "rel": "same-idea-as",
+        "to": "grp.order.modular-chain-lengths",
+        "reason": "Proof A compares two maximal chains whose steps just above the bottom, x_1 and y_1, differ through x_1 ∨ y_1, which covers both by the diamond isomorphism; the classical proof of the Jordan–Hölder theorem does the same from the top, comparing two composition series whose terms just below G, M and N, differ through M ∩ N, with the second isomorphism theorem in the place of the diamond isomorphism."
+      },
+      {
+        "from": "grp.permutations.a4-no-subgroup-of-order-6",
+        "rel": "illuminates",
+        "to": "grp.order.modular-chain-lengths",
+        "reason": "Because A_4 has no subgroup of order 6, {e} < <(1 2 3)> < A_4 is a maximal chain of length 2 beside {e} < <(1 2)(3 4)> < V < A_4 of length 3, so Sub(A_4) is not modular."
+      },
+      {
+        "from": "grp.cosets.dedekind-group",
+        "rel": "illuminates",
+        "to": "grp.order.modular-lattice",
+        "reason": "When every subgroup is normal, Sub(G) = NSub(G) is modular by statement 3; Q_8 is a non-abelian instance."
+      },
+      {
+        "from": "grp.zoo.d4",
+        "rel": "illuminates",
+        "to": "grp.order.pentagon-criterion",
+        "reason": "Its subgroups {e}, <s>, <s, r^2>, <rs>, D_4 form a pentagon, and D_4 is the smallest group whose subgroup lattice is not modular."
+      },
+      {
+        "from": "grp.zoo.v4",
+        "rel": "illuminates",
+        "to": "grp.order.m3-n5-criterion",
+        "reason": "Its subgroup lattice is the diamond M_3, and V_4 is the smallest group whose subgroup lattice is not distributive."
+      },
+      {
+        "from": "grp.order.ore-locally-cyclic",
+        "rel": "uses",
+        "to": "grp.abelian.finitely-generated-structure",
+        "reason": "Proof B finds a quotient C_p × C_p of a two-generator abelian group that is not cyclic by writing the group as a product of cyclic groups."
+      },
+      {
+        "from": "grp.order.ore-locally-cyclic",
+        "rel": "uses",
+        "to": "grp.pgroups.maximal-subgroups",
+        "reason": "In Proof C two maximal subgroups of a finite abelian p-group have index p, so their intersection has index p^2 and the quotient by it holds a diamond."
+      },
+      {
+        "from": "grp.zoo.q-and-q-mod-z",
+        "rel": "illuminates",
+        "to": "grp.order.ore-locally-cyclic",
+        "reason": "Q and Q/Z are locally cyclic and not cyclic, so their subgroup lattices are distributive (Exercise 16)."
+      },
+      {
+        "from": "grp.order.eg-power-set-lattice",
+        "rel": "specialises",
+        "to": "grp.order.distributive-lattice",
+        "reason": "The lattice of subsets of a set, with complement X \\ A, is the standard Boolean algebra, and statement 4 shows that its complements are forced by distributivity."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/modular_lattice.py"
+      ],
+      "attack": {
+        "date": "2026-12-10",
+        "objections": 6,
+        "open": 0,
+        "note": "first mathematical attack with SageMath"
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 181,
+      "last": 189,
+      "text": "# Modular and distributive lattices, Dedekind's law and the normal subgroups\n\nIn every lattice, $x \\vee (y \\wedge z) \\le (x \\vee y) \\wedge z$ whenever $x \\le z$ ([[grp.order.lattice-inequalities]]). The lattices in which this is always an equality are the *modular* lattices. The normal subgroups of any group form one; the subgroups of a group need not. This lesson proves that, finds the single five-element lattice that stands in the way of modularity, matches the intervals on opposite sides of a \"diamond\" $a \\wedge b, a, b, a \\vee b$, shows that in a modular interval with a finite maximal chain all maximal chains have that same finite length, and then does the same for the stronger distributive law, which for subgroups singles out the locally cyclic groups. In a finite group this is equivalent to being cyclic.\n\nThroughout, $L$ is a lattice with order $\\le$, meet $\\wedge$ and join $\\vee$ ([[grp.order.lattice]]). For a group $G$, $\\operatorname{Sub}(G)$ is the lattice of its subgroups, with $H \\wedge K = H \\cap K$ and $H \\vee K = \\langle H \\cup K \\rangle$ ([[grp.order.subgroup-lattice]]), and $\\operatorname{NSub}(G)$ is the lattice of its normal subgroups ([[grp.order.normal-subgroup-lattice]]). $HK = \\lbrace hk : h \\in H, k \\in K \\rbrace$ is the product set; $H$ and $K$ *permute* if $HK = KH$. $D(n)$ is the set of positive divisors of $n$ ordered by divisibility and $\\mathcal{P}(X)$ the set of subsets of $X$ ordered by inclusion. For $a \\le b$ the *interval* $[a, b]$ is the set of $x$ with $a \\le x \\le b$ ([[grp.order.interval-and-down-set]]); it is a sublattice, since $a \\le x, y \\le b$ gives $a \\le x \\wedge y$ and $x \\vee y \\le b$. We write $x \\lessdot y$ when $y$ covers $x$ ([[grp.order.covering-and-hasse]]). $D_4 = \\langle r, s \\rangle$, with $r$ of order $4$, $s$ of order $2$ and $srs^{-1} = r^{-1}$, has centre $Z = \\langle r^2 \\rangle$ and the subgroups $K_1 = \\lbrace e, r^2, s, r^2 s \\rbrace$ and $K_2 = \\lbrace e, r^2, rs, r^3 s \\rbrace$ of order $4$, as in [[grp.order.eg-subgroup-lattices-of-small-groups]].\n\n## Two cases first"
+    },
+    {
+      "first": 216,
+      "last": 217,
+      "text": "## Statements"
+    },
+    {
+      "first": 309,
+      "last": 310,
+      "text": "## Proofs"
+    },
+    {
+      "first": 627,
+      "last": 628,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 778,
+      "last": 779,
+      "text": "## Exercises"
+    },
+    {
+      "first": 1218,
+      "last": 1273,
+      "text": "## Techniques in this lesson\n\n**[[tech.apply-dedekind-modular-law]]: intersect a factorisation with a subgroup containing one factor.** Used in Proof A of [[grp.order.modular-lattice]], in Proof A of [[grp.order.diamond-isomorphism]] (twice, for $KN \\cap H$ and $N(H \\cap M)$), and in Exercise 8(e). Where else: [[grp.cosets.dedekind-law]]; [[grp.products.complement]]; [[grp.homs.butterfly]].\n\n**[[tech.chase-one-element]]: follow one element through the definitions.** Used in the recalled proof of Dedekind's law inside Proof A of [[grp.order.modular-lattice]], and in Proof B of [[grp.order.diamond-isomorphism]], where $h \\in KN \\cap H$ is followed through $\\theta$ into $K$. Where else: [[grp.order.image-and-preimage]].\n\n**[[tech.compare-sizes-to-force-equality]]: prove an inclusion and equal sizes.** Used in Proof B of [[grp.order.modular-lattice]], where $A \\subseteq B$ and the product formula gives $|A| = |B|$. Where else: [[grp.products.internal-direct-product]]; [[grp.foundations.subgroup]].\n\n**[[tech.dualise-the-statement]]: exchange $\\le$ with $\\ge$ and $\\wedge$ with $\\vee$.** Used for statement 2 of [[grp.order.modular-lattice]] (the modular law is self-dual), statement 1 of [[grp.order.distributive-lattice]] and its De Morgan laws, and step (d) of the proof of [[grp.order.m3-n5-criterion]], where the joins of the diamond are obtained from its meets. Where else: [[grp.order.lattice]]; [[grp.order.complete-lattice]].\n\n**[[tech.slide-across-the-diamond]]: pass between $H/(H \\cap N)$ and $HN/N$.** Used in Proof B of [[grp.order.diamond-isomorphism]]. Where else: [[grp.homs.second-isomorphism]]; [[grp.series.jordan-holder]].\n\n**[[tech.induct-along-a-series]]: induct on the length of a series, one step at a time.** Used in Proof A of [[grp.order.modular-chain-lengths]], where the series is a maximal chain and the induction is on its length. Where else: [[grp.series.jordan-holder]]; [[grp.solvable.closure-properties]].\n\n**[[tech.restrict-and-project-a-series]]: push a series into a quotient or a subgroup.** Used in Proof B of [[grp.order.modular-chain-lengths]], where joining with $x_1$ plays the part of passing to a quotient. Where else: [[grp.series.series-on-subgroups-and-quotients]]; [[grp.solvable.closure-properties]].\n\n**[[tech.lift-from-a-quotient]]: solve in $G/N$ and lift to the subgroups containing $N$.** Used in Steps 2 and 4 of Proof B and in Proof C of [[grp.order.ore-locally-cyclic]] (a diamond in a quotient of order $p^2$ lifts to an interval), and in Exercises 11(b) and 14(b). Where else: [[grp.homs.correspondence]]; [[grp.pgroups.subgroups-of-every-order]].\n\n**[[tech.argue-one-prime-at-a-time]]: split into primary parts.** Used in Proof C of [[grp.order.ore-locally-cyclic]]. Where else: [[grp.abelian.primary-decomposition]]; [[grp.abelian.finite-structure]].\n\n**[[tech.search-the-small-groups-first]].** Used in Exercises 4 and 17, and in the smallest-witness paragraphs of [[grp.order.false-subgroup-lattice-modular]] and [[grp.order.false-abelian-subgroup-lattice-distributive]]. Where else: [[grp.zoo.counterexamples]].\n\n**[[tech.test-against-infinite-groups]].** Used in [[grp.order.false-distributive-means-cyclic]] and Exercise 16. Where else: [[grp.order.false-finitely-many-normal-subgroups]]; [[grp.zoo.q-and-q-mod-z]].\n\n**[[tech.finitely-many-elements-lie-in-one-member]].** Used in Exercise 16(b). Where else: [[grp.order.union-of-chain-of-subgroups]]; [[grp.order.false-union-of-chain-of-proper]].\n\n**[[tech.drop-a-hypothesis]].** Used in Exercise 9(c) (modularity, from the diamond isomorphism), in [[grp.order.false-cancellation-without-comparability]] (comparability) and [[grp.order.false-normal-l-suffices]] (which subgroup is normal). Where else: [[grp.order.false-product-of-subgroup-lattices]].\n\n**A move with no entry in the registry or in this cluster's proposals: look for a pentagon or a diamond.** To show that a lattice is not modular, exhibit a sublattice isomorphic to $N_5$; not distributive, one isomorphic to $N_5$ or $M_3$; to show that it is, rule both out, often by bounding the length of chains. It is the content of [[grp.order.pentagon-criterion]] and [[grp.order.m3-n5-criterion]], and it is used in [[grp.order.eg-small-groups-sorted]] (ruling out a pentagon in $\\mathrm{Dic}_3$), [[grp.order.eg-chains-in-a4]], [[grp.order.false-subgroup-lattice-modular]], and Exercises 2(d), 13, 15 and 17.\n\n**[[tech.choose-an-extremal-object]].** Used in Exercise 18, where a largest join of atoms meeting $x$ in $0$ is shown to be a complement of $x$. Where else: [[grp.order.finite-poset-has-maximal]]; [[grp.abelian.finite-structure]].\n\nExercises 1, 2, 3, 5, 6, 7, 10, 12, 13 and 15 use no technique from the registry; each says so in its solution, with what it does instead.\n\n## Connections\n\n- **What the lesson uses.** The inequalities of [[grp.order.lattice-inequalities]], which make each of the two laws a single inequality to prove; sublattices and lattice isomorphisms ([[grp.order.sublattice-and-homomorphism]]); for groups, Dedekind's law ([[grp.cosets.dedekind-law]]), the description of joins of permuting subgroups ([[grp.order.join-of-subgroups]]) and the correspondence theorem as a lattice isomorphism ([[grp.order.correspondence-lattice-isomorphism]]). Ore's theorem uses the structure of finitely generated abelian groups ([[grp.abelian.finitely-generated-structure]]) in Proof B and, in Proof C, the primary decomposition and the maximal subgroups of $p$-groups.\n- **Dedekind's law against the modular law.** Dedekind's law for products holds for every triple $H \\le L$, $K$; the modular law for joins is the same equation with products read as joins, so the identity for joins follows whenever the joins involved are products. In $D_4$ the two come apart ([[grp.order.pair-q8-and-d4]], [[grp.cosets.false-modular-law-for-joins]]).\n- **What uses it.** A chief series is a maximal chain in the modular lattice $\\operatorname{NSub}(G)$, so chief series have one length ([[grp.series.chief-series]], Exercise 11); the Jordan–Hölder theorem ([[grp.series.jordan-holder]]) has the same shape, and Proof A of [[grp.order.modular-chain-lengths]] is its lattice form. The diamond isomorphism is the second isomorphism theorem seen in the subgroup lattice ([[grp.homs.second-isomorphism]]). The mixed sheet returns to Boolean subgroup lattices and to groups with one maximal subgroup ([[grp.order.boolean-subgroup-lattice]], [[grp.order.one-maximal-subgroup]]).\n- **Generalises and specialises.** Statement 3 of [[grp.order.modular-lattice]] specialises to $\\operatorname{NSub}(G)$ and to Dedekind groups ([[grp.cosets.dedekind-group]]). The Boolean algebra $\\mathcal{P}(X)$ ([[grp.order.eg-power-set-lattice]]) is the model case of [[grp.order.distributive-lattice]]. Exercise 11(b) shows that for abelian $p$-groups the length formula of a modular lattice is the product formula.\n- **Easily confused.** Modular with distributive ($M_3$, [[grp.order.false-abelian-subgroup-lattice-distributive]]). Containing five elements ordered like $N_5$ with containing $N_5$ as a sublattice ([[grp.order.false-pentagon-as-subposet]]). Equal lengths of maximal chains with modularity ([[grp.order.false-equal-chain-lengths-imply-modular]]). Modular subgroup lattice with permuting subgroups ([[grp.order.false-modular-means-permutable]]). Distributive with cyclic, for infinite groups ([[grp.order.false-distributive-means-cyclic]]).\n- **Not connected.** The refinement theorem of Schreier ([[grp.series.schreier-refinement]]) has a lattice form in modular lattices, refining two chains by each other; it is not proved here, and neither proof of the theorem on chain lengths uses it.\n\n## Check record\n\n**Attack, 10 December 2026.** An independent mathematical review examined all 53 units and re-derived the general arguments. SageMath 10.10 with GAP 4.15.1 recomputed the finite claims. The independent checks are in `lessons/audit/cas/sage/order-12.py`. They cover the 24 groups of orders 1–12 up to isomorphism, the subgroup and normal-subgroup lattice examples, all lattices on at most five elements up to isomorphism, and the finite exercise calculations.\n\n1. The introduction states the finite-chain hypothesis and the locally cyclic conclusion for arbitrary groups.\n2. Permutability is sufficient for the modular identity on subgroup joins. The check found a strict triple in $S_3\\times C_2$ with nonpermuting subgroups where the identity holds; the claims of necessity were removed.\n3. The two forms of cancellation now distinguish equality of product sets from equality of joins.\n4. Distributivity is stated as a sufficient condition for uniqueness of complements.\n5. The proof comparison now gives the independent derivation of modularity from distributive cancellation and the pentagon criterion.\n6. The exercise summary distinguishes permutability of $H$ and $K$ from permutability only with $K\\cap L$.\n\n**Script.** `checks/modular_lattice.py` builds every group used here as a permutation group, finds all its subgroups, and computes meets and joins of finite lattices from their order. It asserts the concrete claims of the units marked `script`: the pair (all six subgroups of $Q_8$ normal, every product a join, $\\operatorname{Sub}(Q_8)$ modular, the two triples, and in $D_4$ the triple, $HK = \\lbrace e, s, rs, r^3 \\rbrace$, $HK \\cap L = H$ and $KH \\ne HK$); the tables of $N_5$, $M_3$ and $M_n$ for $n \\le 6$; the three diamonds among normal subgroups; the diamond isomorphism in $D(60)$ and in $S_4$ over $V$, with indices; the two chain lengths and the pentagon in $A_4$; the Boolean algebra $\\mathcal{P}(\\lbrace 1, 2, 3 \\rbrace)$, its complements and De Morgan laws, its isomorphism with $D(30)$ and $\\operatorname{Sub}(C_{30})$; for each of the $24$ groups of order at most $12$ and for $S_4$, whether its subgroup lattice is modular and whether it is distributive (and that distributive means cyclic for each), with the subgroups of $\\mathrm{Dic}_3$ in the lesson's notation and the pentagon in $S_3 \\times C_2$; the witnesses of the false statements, including that the five-element lattices number $5$ and only $N_5$ among them is not modular, that the modular law holds in all these groups whenever $H$ or $K$ is normal, and that groups of order less than $8$ have chains of at most three subgroups; and the answers to Exercises 1, 2, 4, 8, 9, 10, 12, 13, 14, 15 and 17. Some of what it asserts covers instances only: in Exercise 12 it checks $n \\le 100$, in Exercise 17 it checks $3 \\le n \\le 12$, in Exercise 13 the lattices with at most five elements, in Exercise 18 all lattices with at most five elements and two elementary abelian groups, and in statement 3 of [[grp.order.modular-lattice]] and Exercise 11(b) a few groups; the general claims in those units rest on their proofs. The units [[grp.order.modular-lattice]], Exercise 11 and Exercise 18 are not marked `script` for that reason."
+    }
+  ],
+  "units": [
+    "grp.order.pair-q8-and-d4",
+    "grp.order.modular-lattice",
+    "grp.order.pentagon-criterion",
+    "grp.order.diamond-isomorphism",
+    "grp.order.modular-chain-lengths",
+    "grp.order.distributive-lattice",
+    "grp.order.m3-n5-criterion",
+    "grp.order.ore-locally-cyclic",
+    "grp.order.modular-lattice.proof-dedekind-law-for-products",
+    "grp.order.modular-lattice.proof-count-with-the-product-formula",
+    "grp.order.pentagon-criterion.proof-a-failing-triple-spans-a-pentagon",
+    "grp.order.diamond-isomorphism.proof-modular-law-twice",
+    "grp.order.diamond-isomorphism.proof-second-isomorphism-and-correspondence",
+    "grp.order.modular-chain-lengths.proof-induct-across-a-diamond",
+    "grp.order.modular-chain-lengths.proof-push-the-chain-above-the-first-cover",
+    "grp.order.modular-chain-lengths.proof-measure-both-sides-of-the-diamond",
+    "grp.order.distributive-lattice.proof-expand-and-absorb",
+    "grp.order.m3-n5-criterion.proof-a-modular-failure-spans-a-diamond",
+    "grp.order.ore-locally-cyclic.proof-reduce-to-a-cyclic-subgroup",
+    "grp.order.ore-locally-cyclic.proof-ab-is-central-then-a-klein-quotient",
+    "grp.order.ore-locally-cyclic.proof-finite-case-through-the-primary-parts",
+    "grp.order.eg-pentagon-and-diamond",
+    "grp.order.eg-diamonds-among-normal-subgroups",
+    "grp.order.eg-diamond-isomorphism-in-divisors-and-s4",
+    "grp.order.eg-chains-in-a4",
+    "grp.order.eg-power-set-boolean-algebra",
+    "grp.order.eg-small-groups-sorted",
+    "grp.order.false-subgroup-lattice-modular",
+    "grp.order.false-normal-l-suffices",
+    "grp.order.false-equal-chain-lengths-imply-modular",
+    "grp.order.false-pentagon-as-subposet",
+    "grp.order.false-abelian-subgroup-lattice-distributive",
+    "grp.order.false-cancellation-without-comparability",
+    "grp.order.false-modular-means-permutable",
+    "grp.order.false-distributive-means-cyclic",
+    "x.grp.order.modular-lattice.01",
+    "x.grp.order.modular-lattice.02",
+    "x.grp.order.modular-lattice.03",
+    "x.grp.order.modular-lattice.04",
+    "x.grp.order.modular-lattice.05",
+    "x.grp.order.modular-lattice.06",
+    "x.grp.order.modular-lattice.07",
+    "x.grp.order.modular-lattice.08",
+    "x.grp.order.modular-lattice.09",
+    "x.grp.order.modular-lattice.10",
+    "x.grp.order.modular-lattice.11",
+    "x.grp.order.modular-lattice.12",
+    "x.grp.order.modular-lattice.13",
+    "x.grp.order.modular-lattice.14",
+    "x.grp.order.modular-lattice.15",
+    "x.grp.order.modular-lattice.16",
+    "x.grp.order.modular-lattice.17",
+    "x.grp.order.modular-lattice.18"
+  ]
+}

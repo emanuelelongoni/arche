@@ -1,0 +1,22 @@
+id: x.grp.series.indecomposable-groups.07
+kind: problem
+cluster: series
+status: draft
+body: |-
+  The following argument claims to prove that $S_3 \cong C_3 \times C_2$. Exactly one step is wrong. Which, and why?
+
+  1. $A_3$ is a normal subgroup of $S_3$, since it has index $2$.
+  2. $K = \langle (1\,2) \rangle$ has order $2$, and $A_3 \cap K = 1$ because the orders $3$ and $2$ are coprime.
+  3. $|A_3 K| = |A_3||K| / |A_3 \cap K| = 6$, so $A_3 K = S_3$.
+  4. By steps 2 and 3, every element of $S_3$ is $ak$ with $a \in A_3$ and $k \in K$ in exactly one way.
+  5. Hence the map $A_3 \times K \to S_3$, $(a, k) \mapsto ak$, is a bijective homomorphism.
+  6. So $S_3 \cong A_3 \times K \cong C_3 \times C_2$.
+source:
+  path: lessons/groups/series/11-indecomposable-groups.md
+  first: 831
+  last: 855
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

@@ -1,0 +1,17 @@
+id: grp.nilpotent.hall-witt
+kind: statement
+cluster: nilpotent
+status: draft
+body: |-
+  **Theorem (the Hall–Witt identity).** For all elements $x, y, z$ of a group,
+
+  $$[x, y^{-1}, z]^y \cdot [y, z^{-1}, x]^z \cdot [z, x^{-1}, y]^x = e .$$
+
+  The second factor is obtained from the first, and the third from the second, by the substitution $x \to y \to z \to x$. No hypothesis is made on the group or on the elements. Neither the inverses nor the conjugations can be left out: [[grp.nilpotent.eg-hall-witt-in-s4]] gives three elements for which the identity fails when only the conjugations are dropped, and [[grp.nilpotent.false-jacobi-without-conjugates]] gives witnesses for dropping only the inverses and for dropping both.
+source:
+  path: lessons/groups/nilpotent/04-commutator-calculus.md
+  first: 182
+  last: 188
+references:
+- grp.nilpotent.eg-hall-witt-in-s4
+- grp.nilpotent.false-jacobi-without-conjugates

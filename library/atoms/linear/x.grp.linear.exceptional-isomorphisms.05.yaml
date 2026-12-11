@@ -1,0 +1,23 @@
+id: x.grp.linear.exceptional-isomorphisms.05
+kind: problem
+cluster: linear
+status: draft
+body: |-
+  The following "proof" has exactly one wrong step. Which, and why?
+
+  *Claim.* Any two simple groups of order $168$ are isomorphic.
+
+  1. Let $G$ and $G'$ be simple groups of order $168 = 2^3 \cdot 3 \cdot 7$.
+  2. In each of them the number of Sylow $7$-subgroups is congruent to $1$ modulo $7$ and divides $24$, so it is $1$ or $8$; it is not $1$, because a unique Sylow subgroup is normal. So both groups have exactly eight Sylow $7$-subgroups.
+  3. Each group acts on its eight Sylow $7$-subgroups by conjugation. The action is transitive, and its kernel is a normal subgroup other than the whole group, hence trivial. So $G$ and $G'$ are isomorphic to transitive subgroups of $S_8$ of order $168$.
+  4. Two transitive subgroups of $S_8$ of the same order are conjugate in $S_8$.
+  5. Conjugate subgroups are isomorphic. So $G \cong G'$.
+source:
+  path: lessons/groups/linear/11-exceptional-isomorphisms.md
+  first: 867
+  last: 891
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

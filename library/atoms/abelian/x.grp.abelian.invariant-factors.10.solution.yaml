@@ -1,0 +1,23 @@
+id: x.grp.abelian.invariant-factors.10.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** D, B, F, A, E. Lines C and G do not belong.
+
+  D chooses $p$, which B needs. F checks that the map of B makes sense and is a homomorphism, which A starts from. A is the general fact about images of generators, and E applies it to the image of $\varphi$, which must be known to be all of $(\mathbb{Z}/p)^r$. E needs A before it, since its conclusion $k \ge r$ uses that the $\varphi(g_j)$ generate the image. Line C is not a valid step: a subgroup of order $p^r$ does not by itself bound the number of generators of $G$ (for that one needs that $G[p] \cong C_p^r$ and that subgroups of abelian groups need no more generators than the group, as in Proof B). Line G is false: the kernel of $\varphi$ is $G^p$, which is not trivial unless every $d_i = p$.
+source:
+  path: lessons/groups/abelian/07-invariant-factors.md
+  first: 654
+  last: 677
+solves: x.grp.abelian.invariant-factors.10
+techniques: []
+references:
+- grp.abelian.generators-and-invariant-factors.proof-map-onto-an-elementary-group
+- grp.abelian.minimal-number-of-generators
+annotations:
+  technique_note:
+  - None from the registry. The order is fixed by which line uses which.
+  related_uses:
+  - This is [[grp.abelian.generators-and-invariant-factors.proof-map-onto-an-elementary-group]]. The fact
+    in line A is also the reason $d(G/N) \le d(G)$ in [[grp.abelian.minimal-number-of-generators]].

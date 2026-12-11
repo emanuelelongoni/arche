@@ -1,0 +1,37 @@
+id: x.grp.abelian.primary-decomposition.10.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  (a) Let $a \in A_p$, of order $p^k$. Then $f(a)^{p^k} = f(a^{p^k}) = f(e) = e$, so the order of $f(a)$ divides $p^k$ ([[grp.foundations.order-of-element]]) and is a power of $p$. So $f(a) \in B_p$.
+
+  (b) By (a), $f(A_p) \subseteq B_p$ and $f^{-1}(B_p) \subseteq A_p$, since $f^{-1}$ is also a homomorphism. Applying $f$ to the second inclusion gives $B_p \subseteq f(A_p)$.
+
+  (c) If $f : A \to B$ is an isomorphism, then by (b) its restriction is an isomorphism from $A_p$ onto $B_p$, for every $p$.
+
+  Conversely, suppose that for every prime $p$ there is an isomorphism $\varphi_p : A_p \to B_p$. Let $p_1, \dots, p_m$ be the primes dividing $|A| \cdot |B|$; for every other prime both components are trivial. By [[grp.abelian.primary-decomposition]], $A$ is the internal direct product of $A_{p_1}, \dots, A_{p_m}$ (a component that is trivial may be included without changing anything), and so is $B$ of the $B_{p_i}$. Define $\varphi : A \to B$ by
+
+  $$\varphi(a_1 \cdots a_m) = \varphi_{p_1}(a_1) \cdots \varphi_{p_m}(a_m), \qquad a_i \in A_{p_i} .$$
+
+  This is well defined because each $a$ has exactly one such expression. It is a homomorphism: if $a = \prod a_i$ and $a' = \prod a_i'$, then $a a' = \prod (a_i a_i')$ with $a_i a_i' \in A_{p_i}$, as $A$ is abelian, so this is the expression of $aa'$, and $\varphi(aa') = \prod \varphi_{p_i}(a_i) \varphi_{p_i}(a_i') = \varphi(a) \varphi(a')$, as $B$ is abelian. The same construction with the inverses $\varphi_{p_i}^{-1}$ gives a map $B \to A$ inverse to $\varphi$. So $\varphi$ is an isomorphism. $\blacksquare$
+source:
+  path: lessons/groups/abelian/04-primary-decomposition.md
+  first: 617
+  last: 644
+solves: x.grp.abelian.primary-decomposition.10
+techniques:
+- atom: tech.argue-one-prime-at-a-time
+  citation: '[[tech.argue-one-prime-at-a-time]].'
+references:
+- grp.abelian.finite-structure
+- grp.abelian.primary-decomposition
+- grp.foundations.order-of-element
+- grp.homs.characteristic-subgroup
+- tech.argue-one-prime-at-a-time
+annotations:
+  technique_note:
+  - '[[tech.argue-one-prime-at-a-time]].'
+  related_uses:
+  - Part (c) reduces the classification of finite abelian groups to $p$-groups, which is the first step
+    of [[grp.abelian.finite-structure]]. Part (b) says each $A_p$ is a characteristic subgroup ([[grp.homs.characteristic-subgroup]]).
+    Exercise 13 applies (b) to automorphisms.

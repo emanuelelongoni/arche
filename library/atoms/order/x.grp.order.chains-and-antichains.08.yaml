@@ -1,0 +1,21 @@
+id: x.grp.order.chains-and-antichains.08
+kind: problem
+cluster: order
+status: draft
+body: |-
+  Let $H$ be a subgroup of a group $G$ and $S = \lbrace g \in G : gHg^{-1} \subseteq H \rbrace$. The following argues that $S$ is closed under inverses. Exactly one step is wrong. Which one, and why?
+
+  1. Let $g \in S$, so $gHg^{-1} \subseteq H$.
+  2. For any $x \in G$, the map $A \mapsto xAx^{-1}$ on subsets of $G$ preserves inclusion.
+  3. Applying it with $x = g^{-1}$ gives $H = g^{-1}(gHg^{-1})g \subseteq g^{-1}Hg$.
+  4. Conjugation by $g$ is injective, so $gHg^{-1}$ has as many elements as $H$; a subset of $H$ with as many elements as $H$ is $H$ itself. So $gHg^{-1} = H$.
+  5. Conjugating $gHg^{-1} = H$ by $g^{-1}$ gives $H = g^{-1}Hg$, so $g^{-1}Hg \subseteq H$ and $g^{-1} \in S$.
+source:
+  path: lessons/groups/order/06-chains-and-antichains.md
+  first: 649
+  last: 672
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

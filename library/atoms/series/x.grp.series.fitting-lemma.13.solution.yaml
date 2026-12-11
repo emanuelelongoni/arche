@@ -1,0 +1,37 @@
+id: x.grp.series.fitting-lemma.13.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  (a) Put $h = f + \alpha$; it is a normal endomorphism (part 2 of [[grp.series.sum-of-endomorphisms]]). Put $a = f \circ \alpha^{-1}$. By part 3 of the same theorem,
+
+  $$h \circ \alpha^{-1} = f \circ \alpha^{-1} + \alpha \circ \alpha^{-1} = a + \mathrm{id}, \qquad\text{that is,}\qquad (h \circ \alpha^{-1})(x) = a(x)\, x \quad\text{for all } x .$$
+
+  The map $a$ is a normal endomorphism, as a composite of $f$ and the normal automorphism $\alpha^{-1}$ (part 1 of [[grp.series.normal-endomorphism-properties]]). It is not injective: $f$ is nilpotent and $G \ne 1$, so there is $x \ne e$ with $f(x) = e$, and then $a(\alpha(x)) = e$ with $\alpha(x) \ne e$. By [[grp.series.indecomposable-normal-endomorphisms]], $a$ is nilpotent; say $a^r = 0$.
+
+  We show that $h \circ \alpha^{-1}$ is injective. Let $a(x)\, x = e$. Then $a(x) = x^{-1}$, so $a^2(x) = a(x^{-1}) = a(x)^{-1} = x$, and by induction $a^{2j}(x) = x$ for every $j \ge 0$. Taking $2j \ge r$ gives $x = e$.
+
+  So $h \circ \alpha^{-1}$ is an injective normal endomorphism of $G \ne 1$. It is not nilpotent, so by the dichotomy it is an automorphism. Hence $h = (h \circ \alpha^{-1}) \circ \alpha$ is an automorphism.
+
+  (b) Let $V_4 = \langle a \rangle \times \langle b \rangle$. Let $f(a) = e$, $f(b) = a$; then $f \circ f = 0$. Let $\alpha$ exchange $a$ and $b$; it is an automorphism. All endomorphisms of $V_4$ are normal and all sums are defined. Now $(f + \alpha)(a) = e \cdot b = b$ and $(f + \alpha)(b) = a \cdot a = e$. So $f + \alpha$ kills $b$ and is not an automorphism. In the proof of (a), what fails is the step "not injective, hence nilpotent": here $f \circ \alpha^{-1}$ sends $a \mapsto a$ and $b \mapsto e$, a projection.
+source:
+  path: lessons/groups/series/12-fitting-lemma.md
+  first: 955
+  last: 981
+solves: x.grp.series.fitting-lemma.13
+techniques: []
+references:
+- grp.series.indecomposable-normal-endomorphisms
+- grp.series.krull-remak-schmidt
+- grp.series.normal-endomorphism-properties
+- grp.series.sum-of-endomorphisms
+- grp.series.sum-of-nilpotent-normal-endomorphisms.proof-kernel-of-one-summand-is-fixed-by-the-other
+annotations:
+  technique_note:
+  - None from the registry. The key step iterates the relation $a(x) = x^{-1}$ until a power of the nilpotent
+    map $a$ is reached, as in Proof B of the theorem on sums of nilpotents.
+  related_uses:
+  - '[[grp.series.sum-of-nilpotent-normal-endomorphisms.proof-kernel-of-one-summand-is-fixed-by-the-other]];
+    Exercise 10 (c), where the statement is $p \nmid m + m''$; [[grp.series.krull-remak-schmidt]], whose
+    exchange step needs that the normal endomorphisms of an indecomposable factor that are not automorphisms
+    cannot add up to one.'

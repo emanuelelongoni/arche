@@ -1,0 +1,23 @@
+id: grp.linear.eg-centres-of-small-special-linear-groups
+kind: example
+cluster: linear
+status: draft
+body: |-
+  **Example (centres of some special linear groups).** By [[grp.linear.centre-of-gl]] the centre of $SL_n(\mathbb{F}_q)$ is the group of $aI$ with $a^n = 1$, of order $\gcd(n, q - 1)$.
+
+  | Group | $\gcd(n, q - 1)$ | Centre |
+  |---|---|---|
+  | $SL_2(\mathbb{F}_5)$ | $\gcd(2, 4) = 2$ | $I, 4I$ |
+  | $SL_3(\mathbb{F}_4)$ | $\gcd(3, 3) = 3$ | $I, wI, w^2 I$ |
+  | $SL_3(\mathbb{F}_7)$ | $\gcd(3, 6) = 3$ | $I, 2I, 4I$ |
+  | $SL_4(\mathbb{F}_5)$ | $\gcd(4, 4) = 4$ | $I, 2I, 3I, 4I$ |
+  | $SL_4(\mathbb{F}_3)$ | $\gcd(4, 2) = 2$ | $I, 2I$ |
+  | $SL_6(\mathbb{F}_7)$ | $\gcd(6, 6) = 6$ | $aI$ for all six $a \in \mathbb{F}_7^\ast$ |
+
+  When $n$ divides $q - 1$ the centre has order $n$, and every element of $\mathbb{F}_q^\ast$ whose order divides $n$ appears; in $SL_3(\mathbb{F}_4)$, for instance, $w^3 = w \cdot w^2 = w(w + 1) = w^2 + w = 1$.
+source:
+  path: lessons/groups/linear/03-centres-and-projective-groups.md
+  first: 294
+  last: 307
+references:
+- grp.linear.centre-of-gl

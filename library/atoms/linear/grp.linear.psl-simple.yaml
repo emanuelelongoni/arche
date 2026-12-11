@@ -1,0 +1,59 @@
+id: grp.linear.psl-simple
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  **Theorem (simplicity of $PSL_n(F)$).** Let $n \ge 2$, let $F$ be any field, and write $S = SL_n(F)$ and $Z = Z(S) = \lbrace aI : a^n = 1 \rbrace$.
+
+  1. $S$ acts primitively on the set $P^{n-1}(F)$ of points, with kernel $Z$. Let $Q$ be the group of matrices $\begin{pmatrix} 1 & u \\ 0 & I \end{pmatrix}$, $u$ a row of length $n - 1$ ([[grp.linear.point-stabiliser-structure]]). Then $Q$ is an abelian normal subgroup of the stabiliser of $\langle e_1 \rangle$ in $S$, and the conjugates $gQg^{-1}$, $g \in S$, generate $S$.
+  2. Every normal subgroup of $S$ is contained in $Z$ or contains the derived subgroup $S'$.
+  3. If $(n, F)$ is not exceptional, that is, unless $n = 2$ and $F$ has $2$ or $3$ elements, then $PSL_n(F) = S/Z$ is a simple group.
+  4. $PSL_2(\mathbb{F}_2)$, of order $6$, and $PSL_2(\mathbb{F}_3)$, of order $12$, are not simple: they have normal subgroups of orders $3$ and $4$.
+
+  Statements 1 and 2 hold for every $n \ge 2$ and every field, the exceptional cases included. Statement 3 needs one more fact, that $S$ is perfect, and this is true exactly when $(n, F)$ is not exceptional ([[grp.linear.sl-perfect]]). The hypothesis $n \ge 2$ ensures that the projective action can be primitive and that $PSL_n(F)$ is nontrivial. For $n=1$, the normal-subgroup inclusion in statement 2 still holds for the trivial group.
+source:
+  path: lessons/groups/linear/10-psl-simple.md
+  first: 237
+  last: 246
+references:
+- grp.linear.point-stabiliser-structure
+- grp.linear.sl-perfect
+relations:
+- relation: uses
+  target: grp.linear.projective-groups
+  reason: Simplicity is claimed for PSL_n(F), not SL_n(F); the centre of SL_n(F) is a normal subgroup,
+    non-trivial whenever F has an n-th root of 1 other than 1, and dividing it out is what leaves room
+    for a simple group.
+- relation: uses
+  target: grp.linear.transvections-generate
+  reason: In the route through grp.linear.iwasawa, the transvections with a given direction u, together
+    with I, form an abelian normal subgroup of the stabiliser of the point <u>; since SL_n(F) is transitive
+    on non-zero vectors, the conjugates of that subgroup contain every transvection, and that the transvections
+    generate SL_n(F) is this theorem. (The conjugates of a single transvection are all the transvections
+    for every field when n >= 3; for n = 2 they are all of them exactly when every element of F^* is a
+    square, as over F_4 or C, and otherwise there are several classes, and Exercise 13(c) reaches every
+    E_12(b) over a finite field by a separate argument.)
+- relation: uses
+  target: grp.linear.iwasawa
+  reason: The simplicity of PSL_n(F) is the criterion applied to SL_n(F) acting on the points of projective
+    space, with A the group of transvections with a fixed direction.
+- relation: uses
+  target: grp.linear.iwasawa
+  reason: Proof A checks the hypotheses of the criterion for SL_n(F) on the points of projective space
+    and reads off the conclusion.
+- relation: uses
+  target: grp.linear.sl-perfect
+  reason: The two exceptions of the theorem are exactly the two cases in which SL_n(F) is not perfect;
+    every other hypothesis of the criterion holds for all n and F.
+- relation: uses
+  target: grp.linear.transvections-generate
+  reason: Hypothesis (iii) of the criterion holds because the conjugates of Q contain every transvection
+    and the transvections generate SL_n(F).
+- relation: generalises
+  target: grp.zoo.psl2-f7-classes-and-simplicity
+  reason: That unit proves the case n = 2, F = F_7 from the class sizes; Proof C here repeats its last
+    step.
+- relation: illuminates
+  target: grp.series.composition-factors
+  reason: Apart from two small exceptions, the composition factors of GL_n(F_q) are PSL_n(F_q) and cyclic
+    groups of prime order; Exercise 4 is the case n = 2, q = 3, one of the exceptions.

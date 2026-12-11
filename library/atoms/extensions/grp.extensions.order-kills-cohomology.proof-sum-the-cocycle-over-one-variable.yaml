@@ -1,0 +1,47 @@
+id: grp.extensions.order-kills-cohomology.proof-sum-the-cocycle-over-one-variable
+kind: proof
+cluster: extensions
+status: draft
+body: |-
+  **Proof that $|Q|$ kills cohomology.**
+
+  *Idea.* Sum the defining identity over its last variable. Left multiplication by a fixed element permutes $Q$, so the sum of a translate is the sum itself, and what is left says that $n$ times the cocycle is a coboundary.
+
+  *Item 1.* Let $d$ be a derivation and $a = \sum_{y \in Q} d(y)$, a finite sum in the abelian group $A$, so its value does not depend on the order of the terms. Fix $x$ and add the identities $d(xy) = d(x) + x \cdot d(y)$ over all $y \in Q$:
+
+  $$\sum_{y \in Q} d(xy) = n\, d(x) + \sum_{y \in Q} x \cdot d(y) .$$
+
+  On the left, $y \mapsto xy$ is a bijection $Q \to Q$, with inverse $y \mapsto x^{-1} y$, so the left side is the sum of $d(z)$ over all $z \in Q$, which is $a$. On the right, $x$ acts by a homomorphism, so $\sum_y x \cdot d(y) = x \cdot a$. Hence $a = n\, d(x) + x \cdot a$, that is, $n\, d(x) = a - x \cdot a = d_a(x)$.
+
+  *Item 2.* Let $f$ be a normalised $2$-cocycle and $c(x) = \sum_{z \in Q} f(x, z)$. Then $c(e) = \sum_z f(e, z) = 0$, so $c \in C^1(Q, A)$. Fix $x$ and $y$ and add the cocycle identity $x \cdot f(y, z) + f(x, yz) = f(x, y) + f(xy, z)$ over all $z \in Q$. The four sums are: $\sum_z x \cdot f(y, z) = x \cdot c(y)$, since $x$ acts by a homomorphism; $\sum_z f(x, yz) = c(x)$, since $z \mapsto yz$ is a bijection of $Q$; $\sum_z f(x, y) = n\, f(x, y)$; and $\sum_z f(xy, z) = c(xy)$. So
+
+  $$x \cdot c(y) + c(x) = n\, f(x, y) + c(xy), \qquad \text{that is,} \qquad n\, f(x, y) = c(x) + x \cdot c(y) - c(xy) = (dc)(x, y) .$$
+
+  *Item 3.* Write $\mu(a) = na$, a homomorphism $A \to A$ because $A$ is abelian, and suppose $\mu$ is a bijection; then $\mu^{-1}$ is a homomorphism too.
+
+  For $H^1$: let $d$ be a derivation, $a = \sum_y d(y)$ and $a' = \mu^{-1}(a)$. Since $b \mapsto d_b$ is a homomorphism, $n \cdot d_{a'} = d_{n a'} = d_a = n \cdot d$ by item 1. So $\mu\big((d - d_{a'})(x)\big) = 0$ for every $x$, and since $\mu$ is one to one, $d = d_{a'} \in B^1$.
+
+  For $H^2$: let $f$ be a normalised $2$-cocycle, $c$ as in item 2, and $c' = \mu^{-1} \circ c$, which is normalised since $\mu^{-1}(0) = 0$. The coboundary map is a homomorphism ([[grp.extensions.two-cocycle]]), so $n \cdot dc' = d(n c') = dc = n \cdot f$ by item 2. So $\mu\big((f - dc')(x, y)\big) = 0$ for all $x, y$, and $f = dc' \in B^2$.
+
+  *Item 4.* Let $|A| = m$ with $\gcd(m, n) = 1$, and choose integers $u, v$ with $um + vn = 1$. Every $a \in A$ has $ma = 0$, since the order of $a$ divides $m$ ([[grp.cosets.lagrange]]). So $a = u(ma) + v(na) = n(va)$, which shows $\mu$ is onto; and if $na = 0$ then $a = u(ma) + v(na) = 0$, which shows $\mu$ is one to one. (Its inverse is $a \mapsto va$.) $\blacksquare$
+source:
+  path: lessons/groups/extensions/05-derivations-and-schur-zassenhaus.md
+  first: 298
+  last: 323
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.extensions.derivation]], [[grp.extensions.two-cocycle]], [[grp.cosets.lagrange]].'
+- atom: grp.extensions.derivation
+  citation: '[[grp.extensions.derivation]], [[grp.extensions.two-cocycle]], [[grp.cosets.lagrange]].'
+- atom: grp.extensions.two-cocycle
+  citation: '[[grp.extensions.derivation]], [[grp.extensions.two-cocycle]], [[grp.cosets.lagrange]].'
+legacy_target: grp.extensions.order-kills-cohomology
+references:
+- grp.cosets.lagrange
+- grp.extensions.derivation
+- grp.extensions.two-cocycle
+annotations:
+  uses_note:
+  - '[[grp.extensions.derivation]], [[grp.extensions.two-cocycle]], [[grp.cosets.lagrange]].'
+  packaging:
+  - Direct.

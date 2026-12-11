@@ -1,0 +1,22 @@
+id: x.grp.zoo.symmetric-group-s3.14
+kind: problem
+cluster: zoo
+status: draft
+body: |-
+  Find the wrong step in this "proof" that every automorphism of $G = S_3 \times C_2$ is inner, and say why it is wrong.
+
+  - (1) Let $\alpha$ be an automorphism of $G$. An automorphism maps the centre onto the centre, and $Z(G) = \lbrace e \rbrace \times C_2$ has one non-identity element, so $\alpha(e, c) = (e, c)$.
+  - (2) $\alpha$ maps the subgroup $S_3 \times \lbrace e \rbrace$ onto a subgroup of $G$ isomorphic to $S_3$.
+  - (3) The only subgroup of $G$ isomorphic to $S_3$ is $S_3 \times \lbrace e \rbrace$, so $\alpha$ restricts to an automorphism $\beta$ of $S_3 \times \lbrace e \rbrace$.
+  - (4) By [[grp.zoo.s3-automorphisms]], $\beta$ is conjugation by some $(g, e)$.
+  - (5) $\alpha$ and conjugation by $(g, e)$ agree on $S_3 \times \lbrace e \rbrace$ and on $(e, c)$, which together generate $G$, so they are equal.
+source:
+  path: lessons/groups/zoo/03-symmetric-group-s3.md
+  first: 776
+  last: 799
+task:
+  level: 3
+  marking: rule
+  form: find-flaw
+references:
+- grp.zoo.s3-automorphisms

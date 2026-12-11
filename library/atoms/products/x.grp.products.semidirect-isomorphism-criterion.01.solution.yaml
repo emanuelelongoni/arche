@@ -1,0 +1,46 @@
+id: x.grp.products.semidirect-isomorphism-criterion.01.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  In each case $N = \mathbb{Z}/n$ and $H = \mathbb{Z}/m$ are cyclic. An action is a multiplier $t$, a unit modulo $n$ with $t^m \equiv 1$ ([[grp.homs.aut-of-cyclic]], [[grp.homs.homs-from-cyclic]]). $\operatorname{Aut}(N)$ is abelian, so conjugation by $\alpha$ does nothing, and by part 3 of [[grp.products.count-semidirect-products]] two multipliers are equivalent exactly when they generate the same subgroup of $(\mathbb{Z}/n)^\times$.
+
+  (a) The cubes: $2^3 = 8 \equiv 1$ and $4^3 = 64 \equiv 1 \pmod 7$, while $3^3 \equiv 6$, $5^3 \equiv 6$, $6^3 \equiv 6$. Multipliers $1, 2, 4$. Classes $\lbrace 1 \rbrace$ and $\lbrace 2, 4 \rbrace$, since $4 = 2^2$. Two groups: $C_{21}$ and a non-abelian group of order $21$ ([[grp.products.eg-order-21]]).
+
+  (b) Modulo $13$: $3^3 = 27 \equiv 1$ and $9 = 3^2$. A cyclic group of order $12$ has exactly three elements of order dividing $3$, so the multipliers are $1, 3, 9$. Classes $\lbrace 1 \rbrace$, $\lbrace 3, 9 \rbrace$. Two groups: $C_{39}$ and a non-abelian group of order $39$.
+
+  (c) Modulo $9$ the units are $1, 2, 4, 5, 7, 8$, a group of order $6$; $4^3 = 64 \equiv 1$ and $4^2 = 16 \equiv 7$. Multipliers $1, 4, 7$. Classes $\lbrace 1 \rbrace$, $\lbrace 4, 7 \rbrace$. Two groups: $C_9 \times C_3$ and a non-abelian group of order $27$.
+
+  (d) The units modulo $4$ are $1, 3$, and $3^4 \equiv 1$. Multipliers $1, 3$, in two classes. Two groups: $C_4 \times C_4$ and the non-abelian $C_4 \rtimes_3 C_4$ ([[grp.products.eg-c4-by-c4]]).
+
+  In each case the two groups are different because one is abelian and the other is not ([[grp.products.semidirect-abelian-iff]]). In (c) and (d) the orders of $N$ and $H$ are not coprime, so the converse theorem is not available, and it is not needed.
+source:
+  path: lessons/groups/products/12-semidirect-isomorphism-criterion.md
+  first: 543
+  last: 568
+solves: x.grp.products.semidirect-isomorphism-criterion.01
+techniques:
+- atom: tech.change-the-generator
+  citation: '[[tech.classify-actions-up-to-equivalence]]; [[tech.change-the-generator]] identifies $t$
+    with $t^2$ in (a), (b), (c).'
+- atom: tech.classify-actions-up-to-equivalence
+  citation: '[[tech.classify-actions-up-to-equivalence]]; [[tech.change-the-generator]] identifies $t$
+    with $t^2$ in (a), (b), (c).'
+references:
+- grp.homs.aut-of-cyclic
+- grp.homs.homs-from-cyclic
+- grp.products.count-semidirect-products
+- grp.products.eg-c4-by-c4
+- grp.products.eg-order-21
+- grp.products.nonabelian-group-of-order-pq
+- grp.products.order-p-cubed-as-semidirect
+- grp.products.semidirect-abelian-iff
+- tech.change-the-generator
+- tech.classify-actions-up-to-equivalence
+annotations:
+  technique_note:
+  - '[[tech.classify-actions-up-to-equivalence]]; [[tech.change-the-generator]] identifies $t$ with $t^2$
+    in (a), (b), (c).'
+  related_uses:
+  - '[[grp.products.nonabelian-group-of-order-pq]] treats (a) and (b) for all pairs of primes; [[grp.products.order-p-cubed-as-semidirect]]
+    takes up the group in (c).'

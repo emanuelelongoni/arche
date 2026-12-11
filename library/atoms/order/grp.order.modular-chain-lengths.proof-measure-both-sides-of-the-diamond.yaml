@@ -1,0 +1,34 @@
+id: grp.order.modular-chain-lengths.proof-measure-both-sides-of-the-diamond
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof of statement 3: measure both sides of a diamond.**
+
+  *Idea.* The intervals $[x \wedge y, x]$ and $[y, x \vee y]$ are isomorphic, so their maximal chains have the same length, and these lengths are differences of values of $d$.
+
+  Let $u \le v$ in $L$. By hypothesis there is a finite maximal chain from $0$ to $v$, so by statement 2 every chain in $[0, v]$ has at most $d(v) + 1$ elements. Hence $[u, v]$ has a chain with the greatest number of elements; it is maximal among chains in $[u, v]$, so it is a maximal chain from $u$ to $v$, and by statement 1 all such have one length; call it $\ell(u, v)$. A maximal chain from $0$ to $u$ followed by one from $u$ to $v$ is a chain from $0$ to $v$ whose steps are covers, so it is a maximal chain from $0$ to $v$ and
+
+  $$d(v) = d(u) + \ell(u, v) . \tag{$\ast$}$$
+
+  If $u < v$ then $\ell(u, v) \ge 1$, so $d(u) < d(v)$.
+
+  Now let $x, y \in L$. By statement 1 of [[grp.order.diamond-isomorphism]], $\varphi \colon [x \wedge y, x] \to [y, x \vee y]$ is an order isomorphism, and an order isomorphism carries chains to chains and covers to covers ([[grp.order.isomorphism-invariants]], statements 3 and 4). So it carries a maximal chain from $x \wedge y$ to $x$ to a maximal chain from $y$ to $x \vee y$ of the same length: $\ell(x \wedge y, x) = \ell(y, x \vee y)$. By $(\ast)$ this reads $d(x) - d(x \wedge y) = d(x \vee y) - d(y)$. $\blacksquare$
+source:
+  path: lessons/groups/order/12-modular-lattice.md
+  first: 475
+  last: 492
+cited_uses:
+- atom: grp.order.diamond-isomorphism
+  citation: Statements 1 and 2, [[grp.order.diamond-isomorphism]], [[grp.order.isomorphism-invariants]].
+- atom: grp.order.isomorphism-invariants
+  citation: Statements 1 and 2, [[grp.order.diamond-isomorphism]], [[grp.order.isomorphism-invariants]].
+legacy_target: grp.order.modular-chain-lengths
+references:
+- grp.order.diamond-isomorphism
+- grp.order.isomorphism-invariants
+annotations:
+  uses_note:
+  - Statements 1 and 2, [[grp.order.diamond-isomorphism]], [[grp.order.isomorphism-invariants]].
+  packaging:
+  - Direct.

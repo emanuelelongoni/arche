@@ -1,0 +1,43 @@
+id: grp.order.generated-from-below.proof-the-union-of-the-stages-is-closed
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof A of generation from below: the union of the stages is closed.**
+
+  *Idea.* The finitely many premises of a rule, if they lie in the union of the stages, all lie in one stage, so the conclusion lies in the next. And every closed set containing $A$ contains each stage, by induction.
+
+  *Statement 1.* Let $\mathcal{G}$ be a family of $\mathcal{R}$-closed sets and $D = \bigcap \mathcal{G}$. Let $(F, x) \in \mathcal{R}$ with $F \subseteq D$. For each $C \in \mathcal{G}$, $F \subseteq C$, so $x \in C$ because $C$ is closed. So $x \in D$, and $D$ is closed. (For $\mathcal{G} = \varnothing$, $D = X$, which contains every $x$.)
+
+  *Statement 2.* By definition $A_n \subseteq A_{n+1}$. Put $U = \bigcup_n A_n$. First, $\mathcal{R}(B) \subseteq \mathcal{R}(B')$ when $B \subseteq B'$, since a rule whose premises lie in $B$ has its premises in $B'$.
+
+  $U$ is closed. Let $(F, x) \in \mathcal{R}$ with $F \subseteq U$. Each element of the finite set $F$ lies in some stage; let $N$ be the largest of these indices, or $0$ if $F$ is empty. The stages increase, so $F \subseteq A_N$. Then $x \in \mathcal{R}(A_N) \subseteq A_{N+1} \subseteq U$.
+
+  $U$ lies in every closed set $C$ containing $A$. By induction on $n$: $A_0 = A \subseteq C$; and if $A_n \subseteq C$ then $\mathcal{R}(A_n) \subseteq \mathcal{R}(C) \subseteq C$, so $A_{n+1} \subseteq C$.
+
+  So $U$ is a closed set containing $A$ and lying in every closed set containing $A$: it is the least one, which is $c(A)$ by statement 1 of [[grp.order.closure-operator]].
+
+  *Statement 3.* Write $F_n$ for the $n$-th stage of a subset $F$. By induction on $n$, every $x \in A_n$ lies in $F_n$ for some finite $F \subseteq A$. For $n = 0$ take $F = \lbrace x \rbrace$. Let $x \in A_{n+1}$. If $x \in A_n$, use the induction hypothesis and $F_n \subseteq F_{n+1}$. Otherwise there is a rule $(F', x) \in \mathcal{R}$ with $F' \subseteq A_n$. For each of the finitely many $y \in F'$ choose a finite $F^{(y)} \subseteq A$ with $y \in F^{(y)}_n$, and let $F$ be the union of these finitely many finite sets. Stages are order-preserving in the starting set (by induction, from the monotonicity of $\mathcal{R}$), so $F' \subseteq F_n$, and $x \in \mathcal{R}(F_n) \subseteq F_{n+1}$. By statement 2, $F_{n+1} \subseteq c(F)$.
+
+  *The two descriptions in groups.* Let $W$ be the set of products $x_1 \cdots x_k$ ($k \ge 0$) with each $x_i$ in $S$ or with inverse in $S$. Every subgroup containing $S$ contains $W$, by induction on $k$. And $W$ is a subgroup: it contains the empty product $e$, the product of two such products is one, and $(x_1 \cdots x_k)^{-1} = x_k^{-1} \cdots x_1^{-1}$ is one. So $W = \langle S \rangle$. For normal closures let $W'$ be the set of products of elements $g x g^{-1}$ with $g \in G$ and $x$ in $S$ or with inverse in $S$. Every normal subgroup containing $S$ contains $W'$. And $W'$ is a normal subgroup: it contains $e$; products of such products are such products; $(g x g^{-1})^{-1} = g x^{-1} g^{-1}$; and $h (g_1 x_1 g_1^{-1}) \cdots (g_k x_k g_k^{-1}) h^{-1} = (h g_1) x_1 (h g_1)^{-1} \cdots (h g_k) x_k (h g_k)^{-1}$. So $W' = \operatorname{ncl}_G(S)$. $\blacksquare$
+source:
+  path: lessons/groups/order/10-closure-operator.md
+  first: 312
+  last: 333
+cited_uses:
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.order.closure-operator]], [[grp.foundations.subgroup]], [[grp.cosets.normal-subgroup]].'
+- atom: grp.foundations.subgroup
+  citation: '[[grp.order.closure-operator]], [[grp.foundations.subgroup]], [[grp.cosets.normal-subgroup]].'
+- atom: grp.order.closure-operator
+  citation: '[[grp.order.closure-operator]], [[grp.foundations.subgroup]], [[grp.cosets.normal-subgroup]].'
+legacy_target: grp.order.generated-from-below
+references:
+- grp.cosets.normal-subgroup
+- grp.foundations.subgroup
+- grp.order.closure-operator
+annotations:
+  uses_note:
+  - '[[grp.order.closure-operator]], [[grp.foundations.subgroup]], [[grp.cosets.normal-subgroup]].'
+  packaging:
+  - Direct, with inductions on the stage.

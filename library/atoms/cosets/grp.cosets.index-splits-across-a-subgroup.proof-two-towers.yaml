@@ -1,0 +1,32 @@
+id: grp.cosets.index-splits-across-a-subgroup.proof-two-towers
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof B of the index formula: two towers from $H \cap K$ up to $L$.**
+
+  *Idea.* Climb from $H \cap K$ to $L$ in two ways, through $H$ and through $L \cap K$, and compare the tower laws; then read the two indices of the form $[X : X \cap K]$ as numbers of cosets of $K$ in $XK$.
+
+  Both $H \cap K \le H \le L$ and $H \cap K \le L \cap K \le L$ are towers of subgroups, and $[L : H \cap K]$ is finite by hypothesis. By the tower law ([[grp.cosets.index-multiplicative]]), all the indices below are finite and
+
+  $$[L:H]\,[H : H \cap K] = [L : H \cap K] = [L : L \cap K]\,[L \cap K : H \cap K] .$$
+
+  By the first part of [[grp.cosets.product-formula]], $HK$ is the union of exactly $[H : H \cap K]$ left cosets of $K$, so $[H : H \cap K] = \lvert HK/K \rvert$; in the same way $[L : L \cap K] = \lvert LK/K \rvert$. Substituting gives the general formula. If $K$ is finite, each left coset of $K$ has $\lvert K \rvert$ elements, so $\lvert HK/K \rvert = \lvert HK \rvert / \lvert K \rvert$ and $\lvert LK/K \rvert = \lvert LK \rvert / \lvert K \rvert$, which gives the formula for finite subgroups. $\blacksquare$
+source:
+  path: lessons/groups/cosets/06-dedekind-law.md
+  first: 253
+  last: 268
+cited_uses:
+- atom: grp.cosets.index-multiplicative
+  citation: '[[grp.cosets.index-multiplicative]], [[grp.cosets.product-formula]].'
+- atom: grp.cosets.product-formula
+  citation: '[[grp.cosets.index-multiplicative]], [[grp.cosets.product-formula]].'
+legacy_target: grp.cosets.index-splits-across-a-subgroup
+references:
+- grp.cosets.index-multiplicative
+- grp.cosets.product-formula
+annotations:
+  uses_note:
+  - '[[grp.cosets.index-multiplicative]], [[grp.cosets.product-formula]].'
+  packaging:
+  - 'Direct: one number computed in two ways.'

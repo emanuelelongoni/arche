@@ -1,0 +1,32 @@
+id: grp.products.infinite-cyclic-quotient-splits.proof-exponents-in-the-quotient
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof B that $\langle x \rangle$ is a complement: compare exponents in the quotient.**
+
+  *Idea.* Read every equation in $G/N$, where $xN$ has infinite order and generates.
+
+  *$N \langle x \rangle = G$.* Let $g \in G$. Since $xN$ generates $G/N$, $gN = (xN)^k = x^k N$ for some integer $k$, so $g \in x^k N = N x^k \subseteq N \langle x \rangle$.
+
+  *$N \cap \langle x \rangle = \lbrace e \rbrace$.* Let $x^k \in N$. Then $(xN)^k = x^k N = N$, the identity of $G/N$, and since $xN$ has infinite order, $k = 0$ and $x^k = e$.
+
+  So $\langle x \rangle$ is a complement. If $x$ had finite order $m \ge 1$, then $(xN)^m = N$ would contradict the infinite order of $xN$; so $\langle x \rangle$ is infinite cyclic. $\blacksquare$
+source:
+  path: lessons/groups/products/09-complements-and-splitting.md
+  first: 373
+  last: 388
+cited_uses:
+- atom: grp.cosets.quotient-group
+  citation: '[[grp.cosets.quotient-group]], [[grp.products.complement]].'
+- atom: grp.products.complement
+  citation: '[[grp.cosets.quotient-group]], [[grp.products.complement]].'
+legacy_target: grp.products.infinite-cyclic-quotient-splits
+references:
+- grp.cosets.quotient-group
+- grp.products.complement
+annotations:
+  uses_note:
+  - '[[grp.cosets.quotient-group]], [[grp.products.complement]].'
+  packaging:
+  - Direct.

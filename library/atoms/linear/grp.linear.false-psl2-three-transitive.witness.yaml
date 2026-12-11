@@ -1,0 +1,16 @@
+id: grp.linear.false-psl2-three-transitive.witness
+kind: witness
+cluster: linear
+status: draft
+body: |-
+  $PSL_2(\mathbb{F}_3)$ has order $12$ and there are $4 \cdot 3 \cdot 2 = 24$ ordered triples of distinct points of $P^1(\mathbb{F}_3)$, so one orbit would need at least $24$ elements. Concretely, the only element of $PGL_2(\mathbb{F}_3)$ sending $(0, 1, \infty)$ to $(0, 2, \infty)$ is $z \mapsto 2z$, whose matrix with rows $(2, 0), (0, 1)$ has determinant $2$, not a square in $\mathbb{F}_3$. For every odd $q$, $|PSL_2(\mathbb{F}_q)| = (q+1)q(q-1)/2$ is half the number of ordered triples, so the statement fails for every odd $q$. For even $q$ it holds: then $PSL_2(\mathbb{F}_q) = PGL_2(\mathbb{F}_q)$, which is sharply $3$-transitive (statement 4 of [[grp.linear.psl2-two-transitive]]).
+
+  *Where the argument fails.* In Proof B of [[grp.linear.pgl2-sharply-three-transitive]] the adapted pairs are fixed up to one common scalar $\mu$, which multiplies the determinant by $\mu^2$. Bringing the determinant to $1$ needs it to be a square; [[grp.linear.psl2-two-transitive]] says exactly when it is.
+source:
+  path: lessons/groups/linear/06-projective-line.md
+  first: 415
+  last: 423
+refutes: grp.linear.false-psl2-three-transitive
+references:
+- grp.linear.pgl2-sharply-three-transitive
+- grp.linear.psl2-two-transitive

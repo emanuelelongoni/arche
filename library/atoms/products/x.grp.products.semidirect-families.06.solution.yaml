@@ -1,0 +1,52 @@
+id: x.grp.products.semidirect-families.06.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** (a) False. (b) True. (c) False. (d) False.
+
+  (a) The centre of $D_{15}$ is trivial, because $15$ is odd (Exercise 4). The centre of $D_5 \times C_3$ is $Z(D_5) \times C_3$ ([[grp.products.centre-of-product]]), of order $3$. Isomorphic groups have centres of the same order.
+
+  (b) For $m = 1$: $D_2$ is a Klein four-group and $D_1 \times C_2 = C_2 \times C_2$ is one too. Let $m \ge 3$ be odd and work in $D_{2m}$. Put $N = \lbrace r^{2k} \rbrace \cup \lbrace r^{2k} s \rbrace$, the subgroup $\langle r^2, s \rangle$ of order $2m$ (Exercise 5, with $d = 2$, $i = 0$), and $Z = \langle r^m \rangle$, of order $2$.
+
+  - $N$ has index $2$, so it is normal.
+  - $r^m$ commutes with $r$, and $s r^m s^{-1} = r^{-m} = r^m$ because $r^{2m} = e$. So $r^m$ commutes with the generators $r, s$ and is central; hence $Z$ is normal.
+  - $N \cap Z = \lbrace e \rbrace$: the elements of $N$ in $\langle r \rangle$ are the $r^i$ with $i$ even (the parity of $i$ is well defined because the order $2m$ of $r$ is even), and $m$ is odd, so $r^m \notin N$.
+  - $|N| \cdot |Z| = 4m = |D_{2m}|$, so $NZ = D_{2m}$ ([[grp.products.semidirect-finite-criterion]]).
+
+  Two normal subgroups meeting only in $e$ whose product is the whole group make it their internal direct product ([[grp.products.internal-direct-product]]): $D_{2m} \cong N \times Z$. Finally $N \cong D_m$: the element $r^2$ has order $m$, $s$ has order $2$ and $s r^2 s^{-1} = r^{-2}$, so $(i, j) \mapsto r^{2i} s^j$ is a homomorphism $C_m \rtimes_{-1} C_2 \to N$ ([[grp.products.semidirect-universal-property]]), and it is a bijection because the $2m$ elements $r^{2i} s^j$, $0 \le i < m$, are different. And $Z \cong C_2$.
+
+  (c) $\operatorname{Aff}(\mathbb{F}_2)$ has $2 \cdot 1 = 2$ elements, so it is abelian. For every $q \ge 3$ the group is not abelian: choose $a \ne 0, 1$; then $f_{a,0} \circ t_1 = f_{a,a}$ and $t_1 \circ f_{a,0} = f_{a,1}$.
+
+  (d) In $D_4$ the elements $s$ and $rs$ are not conjugate: by Exercise 4 the elements $r^i s$ with $i$ even and those with $i$ odd form two classes. The statement is true exactly when $n$ is odd.
+source:
+  path: lessons/groups/products/10-semidirect-families.md
+  first: 842
+  last: 875
+solves: x.grp.products.semidirect-families.06
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.distinguish-by-an-invariant]] in (a); [[tech.recognise-a-product-from-inside]] in
+    (b).'
+- atom: tech.recognise-a-product-from-inside
+  citation: '[[tech.distinguish-by-an-invariant]] in (a); [[tech.recognise-a-product-from-inside]] in
+    (b).'
+references:
+- grp.classification.order-12-five-distinct
+- grp.products.centre-of-product
+- grp.products.dihedral-direct-decomposition
+- grp.products.false-d2n-is-dn-times-c2
+- grp.products.internal-direct-product
+- grp.products.semidirect-finite-criterion
+- grp.products.semidirect-universal-property
+- grp.zoo.s3-times-c2
+- tech.distinguish-by-an-invariant
+- tech.recognise-a-product-from-inside
+annotations:
+  technique_note:
+  - '[[tech.distinguish-by-an-invariant]] in (a); [[tech.recognise-a-product-from-inside]] in (b).'
+  related_uses:
+  - (b) and its failure for even $m$ are [[grp.products.false-d2n-is-dn-times-c2]]; the full list of ways
+    to write $D_n$ as a direct product is [[grp.products.dihedral-direct-decomposition]]. The group $D_6
+    \cong S_3 \times C_2$ is [[grp.zoo.s3-times-c2]]. The centre as an invariant separates groups of order
+    $12$ in [[grp.classification.order-12-five-distinct]].

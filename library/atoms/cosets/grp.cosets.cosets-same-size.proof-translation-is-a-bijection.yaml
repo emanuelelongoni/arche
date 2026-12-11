@@ -1,0 +1,25 @@
+id: grp.cosets.cosets-same-size.proof-translation-is-a-bijection
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof that every coset has the size of $H$.**
+
+  *Idea.* Multiplying by $g^{-1}$ undoes multiplying by $g$.
+
+  Let $\lambda \colon H \to gH$ be $\lambda(h) = gh$, and $\mu \colon gH \to H$ be $\mu(x) = g^{-1} x$. The map $\mu$ does land in $H$: every $x \in gH$ is $gh$ for some $h \in H$, and $g^{-1}(gh) = h$. For $h \in H$, $\mu(\lambda(h)) = g^{-1} g h = h$; for $x \in gH$, $\lambda(\mu(x)) = g g^{-1} x = x$. So $\lambda$ and $\mu$ are inverse to each other, and $\lambda$ is a bijection. For right cosets use $h \mapsto hg$ and $x \mapsto x g^{-1}$. $\blacksquare$
+source:
+  path: lessons/groups/cosets/01-cosets.md
+  first: 265
+  last: 274
+cited_uses:
+- atom: grp.foundations.group
+  citation: '[[grp.foundations.group]].'
+legacy_target: grp.cosets.cosets-same-size
+references:
+- grp.foundations.group
+annotations:
+  uses_note:
+  - '[[grp.foundations.group]].'
+  packaging:
+  - 'Direct: an explicit inverse.'

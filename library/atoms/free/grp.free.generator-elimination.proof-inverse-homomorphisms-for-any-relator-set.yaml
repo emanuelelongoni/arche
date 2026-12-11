@@ -1,0 +1,63 @@
+id: grp.free.generator-elimination.proof-inverse-homomorphisms-for-any-relator-set
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof A of generator elimination: statements 1 and 3, for any set of relators.**
+
+  *Idea.* In the first group $x$ and $w$ have the same value, so a relator and its substituted form have the same value. That gives homomorphisms both ways by von Dyck's theorem, and they undo each other.
+
+  *Statement 1.* Let $P = \langle X \mid R \rangle$ and $Q = \langle X \setminus \lbrace x \rbrace \mid R^{\ast} \rangle$. One fact is used twice. Let $H$ be a group and $\varphi \colon X \to H$ a map with $\varphi(x) = w(\varphi)$ (the right side makes sense because $w$ does not involve $x$). Then for every word $r$ in $X$,
+
+  $$r(\varphi) = \big(r[x := w]\big)(\varphi) , \tag{1}$$
+
+  because the two sides are products of the same factors: where $r$ has a letter $x^{\pm 1}$, contributing $\varphi(x)^{\pm 1}$, the word $r[x := w]$ has $w^{\pm 1}$, contributing $w(\varphi)^{\pm 1}$.
+
+  *From $P$ to $Q$.* Define $\varphi \colon X \to Q$ by $\varphi(y) = \bar y^Q$ for $y \ne x$ and $\varphi(x) = \bar w^Q$. Then $\varphi(x) = w(\varphi)$, so (1) applies. For $r \in R$ with $r \ne x^{-1}w$: $r(\varphi) = (r[x := w])(\varphi)$, the value in $Q$ of a relator of $Q$, which is $e$. For $r = x^{-1}w$: $r(\varphi) = \varphi(x)^{-1}\, w(\varphi) = e$. By [[grp.free.von-dyck]] there is a homomorphism $\sigma \colon P \to Q$ with $\sigma(\bar y) = \bar y$ for $y \ne x$ and $\sigma(\bar x) = \bar w$.
+
+  *From $Q$ to $P$.* Define $\chi \colon X \setminus \lbrace x \rbrace \to P$ by $\chi(y) = \bar y^P$, and extend it to $X$ by $\chi(x) = \bar x^P$. Since $x^{-1}w$ is a relator of $P$, $\bar x^P = \bar w^P = w(\chi)$, so (1) applies to the extended map: for $r \in R$, $r \ne x^{-1}w$, the relator $r[x := w]$ of $Q$ has value $(r[x:=w])(\chi) = r(\chi) = \bar r^P = e$. By [[grp.free.von-dyck]] there is a homomorphism $\sigma' \colon Q \to P$ with $\sigma'(\bar y) = \bar y$.
+
+  *They undo each other.* $\sigma' \circ \sigma$ fixes $\bar y^P$ for $y \ne x$ and sends $\bar x^P$ to $\sigma'(\bar w^Q) = \bar w^P = \bar x^P$; so it fixes the generators of $P$ and is the identity. $\sigma \circ \sigma'$ fixes the generators $\bar y^Q$ of $Q$ and is the identity ([[grp.foundations.check-on-generators]]). So $\sigma$ is an isomorphism.
+
+  *Statement 3.* The following are equalities in the free group $F(X)$, checked by multiplying out the right sides. For $\varepsilon = 1$, $r_0 = u x v$ and $w = u^{-1}v^{-1}$:
+
+  $$x^{-1} u^{-1} v^{-1} = v\,(u x v)^{-1}\, v^{-1}, \qquad u x v = v^{-1}\,(x^{-1} u^{-1} v^{-1})^{-1}\, v .$$
+
+  For $\varepsilon = -1$, $r_0 = u x^{-1} v$ and $w = vu$:
+
+  $$x^{-1} v u = u^{-1}\,(u x^{-1} v)\, u, \qquad u x^{-1} v = u\,(x^{-1} v u)\, u^{-1} .$$
+
+  In each case $x^{-1}w$ is freely equal to a conjugate of $r_0$ or of $r_0^{-1}$, and $r_0$ to a conjugate of $x^{-1}w$ or of its inverse. By [[grp.free.consequence-of-relations]], statement 2, each is a consequence of the other alone. So the normal closure of $R$ contains $\rho(x^{-1}w)$, the normal closure of $(R \setminus \lbrace r_0 \rbrace) \cup \lbrace x^{-1}w \rbrace$ contains $\rho(r_0)$, and each of the two normal closures, containing the generators of the other, contains the other. $\blacksquare$
+source:
+  path: lessons/groups/free/10-tietze.md
+  first: 273
+  last: 302
+cited_uses:
+- atom: grp.foundations.check-on-generators
+  citation: '[[grp.free.von-dyck]], [[grp.foundations.check-on-generators]], [[grp.free.consequence-of-relations]].
+    Techniques: [[tech.define-on-generators-and-check-relations]], [[tech.mutually-inverse-homs]].'
+- atom: grp.free.consequence-of-relations
+  citation: '[[grp.free.von-dyck]], [[grp.foundations.check-on-generators]], [[grp.free.consequence-of-relations]].
+    Techniques: [[tech.define-on-generators-and-check-relations]], [[tech.mutually-inverse-homs]].'
+- atom: grp.free.von-dyck
+  citation: '[[grp.free.von-dyck]], [[grp.foundations.check-on-generators]], [[grp.free.consequence-of-relations]].
+    Techniques: [[tech.define-on-generators-and-check-relations]], [[tech.mutually-inverse-homs]].'
+- atom: tech.define-on-generators-and-check-relations
+  citation: '[[grp.free.von-dyck]], [[grp.foundations.check-on-generators]], [[grp.free.consequence-of-relations]].
+    Techniques: [[tech.define-on-generators-and-check-relations]], [[tech.mutually-inverse-homs]].'
+- atom: tech.mutually-inverse-homs
+  citation: '[[grp.free.von-dyck]], [[grp.foundations.check-on-generators]], [[grp.free.consequence-of-relations]].
+    Techniques: [[tech.define-on-generators-and-check-relations]], [[tech.mutually-inverse-homs]].'
+legacy_target: grp.free.generator-elimination
+references:
+- grp.foundations.check-on-generators
+- grp.free.consequence-of-relations
+- grp.free.von-dyck
+- tech.define-on-generators-and-check-relations
+- tech.mutually-inverse-homs
+annotations:
+  uses_note:
+  - '[[grp.free.von-dyck]], [[grp.foundations.check-on-generators]], [[grp.free.consequence-of-relations]].
+    Techniques: [[tech.define-on-generators-and-check-relations]], [[tech.mutually-inverse-homs]].'
+  packaging:
+  - Direct.

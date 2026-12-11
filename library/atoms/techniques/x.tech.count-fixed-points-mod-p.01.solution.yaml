@@ -1,0 +1,30 @@
+id: x.tech.count-fixed-points-mod-p.01.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* The group has prime-power order $5^2$, the set has a known size, and the question is about points fixed by the whole group.
+
+  **Answer.** True.
+
+  Every orbit has size dividing $25$, so size $1$, $5$ or $25$, and the orbits of size $1$ are the fixed points. Hence the number of fixed points is congruent to $12$, that is to $2$, modulo $5$, and it lies between $0$ and $12$. So it is $2$, $7$ or $12$, and at least $2$.
+
+  All three values occur: let $C_{25} = \langle g \rangle$ act on $\mathbb{Z}/5 \sqcup \mathbb{Z}/5 \sqcup \lbrace a, b \rbrace$ by letting $g$ add $1$ in each copy of $\mathbb{Z}/5$ and fix $a$ and $b$ (two fixed points); use one copy of $\mathbb{Z}/5$ and seven fixed points; or let the whole group act as the identity.
+source:
+  path: lessons/techniques/count-fixed-points-mod-p.md
+  first: 232
+  last: 251
+solves: x.tech.count-fixed-points-mod-p.01
+techniques:
+- atom: tech.count-fixed-points-mod-p
+  citation: '[[tech.count-fixed-points-mod-p]].'
+references:
+- grp.actions.fixed-point-exists
+- tech.count-fixed-points-mod-p
+- x.grp.actions.fixed-point-congruence.05
+annotations:
+  technique_note:
+  - '[[tech.count-fixed-points-mod-p]].'
+  related_uses:
+  - '[[x.grp.actions.fixed-point-congruence.05]] asks which counts of fixed points are possible for a
+    group of order $27$ on $10$ points; [[grp.actions.fixed-point-exists]].'

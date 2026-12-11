@@ -1,0 +1,35 @@
+id: grp.order.correspondence-lattice-isomorphism.proof-an-order-isomorphism-keeps-all-bounds
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof A of the theorem on intervals: an order isomorphism keeps all bounds.**
+
+  *Idea.* The correspondence theorem already gives a bijection that preserves inclusion both ways. Meets and joins are defined from the order, so such a bijection carries them across.
+
+  *Statement 1.* If $I$ is non-empty and every $H_i$ contains $N$, then $\bigcap_i H_i$ and $\bigvee_i H_i$ contain $N$, so the meet and the join in $\operatorname{Sub}(G)$ lie in $[N, G]$. A meet or join in $\operatorname{Sub}(G)$ that lies in the subposet $[N, G]$ is also the meet or join there, because $[N, G]$ has fewer candidates and the element found is among them ([[grp.order.false-supremum-independent-of-ambient]], last paragraph, and its dual). The empty family has, in $[N, G]$, the greatest element $G$ as meet and the least element $N$ as join. So every subset of $[N, G]$ has a meet and a join: $[N, G]$ is a complete lattice.
+
+  *Statement 2.* By the correspondence theorem ([[grp.homs.correspondence]]), $H \mapsto H/N$ is a bijection from $[N, G]$ onto $\operatorname{Sub}(G/N)$ with inverse $B \mapsto \pi^{-1}(B)$, and $H \le H'$ if and only if $H/N \le H'/N$. That is, it is an order isomorphism. By statement 1 of [[grp.order.isomorphism-invariants]] it carries the supremum and the infimum of every subset of $[N, G]$ to the supremum and the infimum of its image.
+
+  *Statement 3.* Index: the map $gH \mapsto \pi(g) (H/N)$ from the left cosets of $H$ in $G$ to those of $H/N$ in $G/N$ is well defined and injective, because $gH = g'H$ iff $g^{-1}g' \in H$ iff $\pi(g^{-1} g') \in H/N$; the last step uses $H \supseteq N$, so that $\pi^{-1}(\pi(H)) = HN = H$. It is onto, because $\pi$ is onto. So the two sets of cosets have the same size. Normality: if $H \trianglelefteq G$, then for every element $\pi(g)$ of $G/N$, $\pi(g)\, \pi(H)\, \pi(g)^{-1} = \pi(g H g^{-1}) = \pi(H)$. Conversely if $H/N \trianglelefteq G/N$ and $g \in G$, then $gHg^{-1}$ contains $gNg^{-1} = N$ and $\pi(gHg^{-1}) = \pi(H)$, so $gHg^{-1} = \pi^{-1}(\pi(gHg^{-1})) = \pi^{-1}(\pi(H)) = H$, by injectivity on $[N, G]$. $\blacksquare$
+source:
+  path: lessons/groups/order/11-subgroup-lattice.md
+  first: 356
+  last: 369
+cited_uses:
+- atom: grp.homs.correspondence
+  citation: '[[grp.homs.correspondence]], [[grp.order.isomorphism-invariants]], [[grp.order.false-supremum-independent-of-ambient]].'
+- atom: grp.order.false-supremum-independent-of-ambient
+  citation: '[[grp.homs.correspondence]], [[grp.order.isomorphism-invariants]], [[grp.order.false-supremum-independent-of-ambient]].'
+- atom: grp.order.isomorphism-invariants
+  citation: '[[grp.homs.correspondence]], [[grp.order.isomorphism-invariants]], [[grp.order.false-supremum-independent-of-ambient]].'
+legacy_target: grp.order.correspondence-lattice-isomorphism
+references:
+- grp.homs.correspondence
+- grp.order.false-supremum-independent-of-ambient
+- grp.order.isomorphism-invariants
+annotations:
+  uses_note:
+  - '[[grp.homs.correspondence]], [[grp.order.isomorphism-invariants]], [[grp.order.false-supremum-independent-of-ambient]].'
+  packaging:
+  - Direct.

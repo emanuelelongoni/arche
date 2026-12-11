@@ -1,0 +1,17 @@
+id: grp.solvable.false-hall-subgroup-has-normal-complement.witness
+kind: witness
+cluster: solvable
+status: draft
+body: |-
+  $G = S_4$ and $H$ a Sylow $3$-subgroup, of order $3$ and index $8$, a Hall subgroup. A normal complement would be a normal subgroup of order $8$, and the normal subgroups of $S_4$ have orders $1, 4, 12, 24$ ([[grp.zoo.s4-normal-series]]). There are subgroups of order $8$, the three Sylow $2$-subgroups, and each is a complement of $H$ in the sense $HK = G$, $H \cap K = 1$; none is normal. A smaller witness is $S_3$ with $H = A_3$, a normal Hall subgroup: a normal complement would be a normal subgroup of order $2$, and $S_3$ has none. $S_3$ is a smallest witness. Every group of order less than $6$ is abelian, and in an abelian group a Hall subgroup is normal, so by the Schur–Zassenhaus theorem it has a complement, which is normal because the group is abelian.
+
+  *Where the argument fails.* Schur–Zassenhaus produces a complement of the *normal* subgroup, and says nothing about whether it is normal ([[grp.solvable.false-complement-of-normal-hall-subgroup-is-normal]]). Whether a Hall subgroup, for example a Sylow subgroup, has a normal complement is a different question, answered under extra hypotheses by Burnside's normal complement theorem ([[grp.extensions.burnside-normal-complement]]): a Sylow $p$-subgroup in the centre of its normaliser has a normal complement. In $S_4$ the normaliser of a Sylow $3$-subgroup is a copy of $S_3$, in whose centre it does not lie.
+source:
+  path: lessons/groups/solvable/07-schur-zassenhaus.md
+  first: 505
+  last: 513
+refutes: grp.solvable.false-hall-subgroup-has-normal-complement
+references:
+- grp.extensions.burnside-normal-complement
+- grp.solvable.false-complement-of-normal-hall-subgroup-is-normal
+- grp.zoo.s4-normal-series

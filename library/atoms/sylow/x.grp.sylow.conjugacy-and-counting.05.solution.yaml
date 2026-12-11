@@ -1,0 +1,34 @@
+id: x.grp.sylow.conjugacy-and-counting.05.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  **Answer.** The missing condition is $g^{-1}hg \in P$.
+
+  *First equivalence.* Two left cosets $aP$ and $bP$ are equal exactly when $b^{-1}a \in P$ ([[grp.cosets.coset]]). With $a = hg$ and $b = g$ this reads: $hgP = gP$ exactly when $g^{-1}hg \in P$.
+
+  *Second equivalence.* If $g^{-1}hg = u$ with $u \in P$ then $h = gug^{-1} \in gPg^{-1}$; and if $h = gug^{-1}$ with $u \in P$ then $g^{-1}hg = u \in P$.
+source:
+  path: lessons/groups/sylow/03-conjugacy-and-counting.md
+  first: 709
+  last: 728
+solves: x.grp.sylow.conjugacy-and-counting.05
+techniques:
+- atom: tech.interpret-the-fixed-points
+  citation: '[[tech.turn-coset-equality-into-membership]], [[tech.interpret-the-fixed-points]].'
+- atom: tech.turn-coset-equality-into-membership
+  citation: '[[tech.turn-coset-equality-into-membership]], [[tech.interpret-the-fixed-points]].'
+references:
+- grp.actions.coset-action
+- grp.actions.n-factorial
+- grp.cosets.coset
+- grp.sylow.counting.proof-fixed-cosets-of-the-sylow
+- tech.interpret-the-fixed-points
+- tech.turn-coset-equality-into-membership
+annotations:
+  technique_note:
+  - '[[tech.turn-coset-equality-into-membership]], [[tech.interpret-the-fixed-points]].'
+  related_uses:
+  - With $H = G$ the same computation shows that the elements fixing every coset of $P$ form the intersection
+    of all conjugates of $P$, the kernel in [[grp.actions.coset-action]] and in [[grp.actions.n-factorial]].
+    With $H = P$ it shows that the cosets fixed by $P$ are those inside $N_G(P)$, the first step of [[grp.sylow.counting.proof-fixed-cosets-of-the-sylow]].

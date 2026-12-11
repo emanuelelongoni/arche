@@ -1,0 +1,61 @@
+id: grp.products.aut-of-power.proof-permute-minimal-normal-factors
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof of the theorem on automorphisms of a power.**
+
+  *Idea.* For a non-abelian simple $G$, the $n$ factors $G_i$ are the minimal normal subgroups of $G^n$, a description that uses no choices. So an automorphism permutes them, and once the permutation is known, what it does on each factor is an automorphism of $G$.
+
+  *Part 1.* $\Phi = \Phi(\alpha; \sigma)$ is a homomorphism because the product in $G^n$ is computed entry by entry and each $\alpha_i$ is a homomorphism. For $g \in G$, the tuple $\iota_j(g)$ has entry $g$ in place $j$ only, and its image has $i$-th entry $\alpha_i(g)$ when $\sigma^{-1}(i) = j$, that is $i = \sigma(j)$, and $e$ otherwise; so
+
+  $$\Phi(\alpha; \sigma)(\iota_j(g)) = \iota_{\sigma(j)}(\alpha_{\sigma(j)}(g)) ,$$
+
+  and $\Phi$ carries $G_j$ onto $G_{\sigma(j)}$. For the composite, let $x = (g_1, \dots, g_n)$ and $y = \Phi(\beta; \tau)(x)$, so $y_j = \beta_j(g_{\tau^{-1}(j)})$. The $i$-th entry of $\Phi(\alpha; \sigma)(y)$ is $\alpha_i(y_{\sigma^{-1}(i)}) = \alpha_i\big(\beta_{\sigma^{-1}(i)}(g_{\tau^{-1}\sigma^{-1}(i)})\big)$, and $\tau^{-1}\sigma^{-1} = (\sigma\tau)^{-1}$; this is the stated rule. With $\delta_i = \alpha_{\sigma(i)}^{-1}$, the rule gives $\Phi(\alpha; \sigma) \circ \Phi(\delta; \sigma^{-1}) = \Phi(\gamma; e)$ with $\gamma_i = \alpha_i \circ \alpha_i^{-1} = \mathrm{id}$, which is the identity map; the composite in the other order is computed the same way. So each $\Phi$ is bijective, and the set of all $\Phi$ is closed under composition and inverses: a subgroup. If $G$ is non-trivial and $\Phi(\alpha; \sigma) = \Phi(\beta; \tau)$, choose $g \ne e$; the image of $\iota_j(g)$ has its non-identity entry in place $\sigma(j)$ and in place $\tau(j)$, so $\sigma = \tau$, and then $\alpha_{\sigma(j)}(g) = \beta_{\sigma(j)}(g)$ for all $g$ and $j$, so $\alpha = \beta$. Counting the data gives $|\operatorname{Aut}(G)|^n \, n!$.
+
+  *Part 2.* Let $G$ be non-abelian simple. Its centre is a normal subgroup other than $G$, so $Z(G) = 1$.
+
+  First, every non-trivial normal subgroup $N$ of $G^n$ contains some $G_i$. Take $x = (x_1, \dots, x_n) \in N$ with $x \ne e$, and $i$ with $x_i \ne e$. As $x_i \notin Z(G)$, there is $y \in G$ with $x_i y \ne y x_i$. Put $\hat y = \iota_i(y)$. The commutator $c = x \hat y x^{-1} \hat y^{-1}$ lies in $N$, since $x \in N$ and $\hat y x^{-1} \hat y^{-1} \in N$ by normality. Its $j$-th entry is $x_j e x_j^{-1} e = e$ for $j \ne i$ and $x_i y x_i^{-1} y^{-1} \ne e$ for $j = i$. So $N \cap G_i$ is not trivial. It is normal in $G_i$, and $G_i \cong G$ is simple, so $N \cap G_i = G_i$ and $G_i \subseteq N$.
+
+  So the minimal normal subgroups of $G^n$ are exactly $G_1, \dots, G_n$. Each $G_i$ is normal ([[grp.products.internal-product-of-many]], part 2). It is minimal: a non-trivial normal subgroup of $G^n$ inside $G_i$ contains some $G_j$, and $G_j \subseteq G_i$ forces $j = i$ because $G_j \cap G_i$ is trivial for $j \ne i$ and $G$ is not. And a minimal normal subgroup contains some $G_i$, so equals it.
+
+  An automorphism $\varphi$ of $G^n$ carries normal subgroups to normal subgroups and preserves inclusion, and so does $\varphi^{-1}$; so $\varphi$ permutes the minimal normal subgroups. Let $\sigma \in S_n$ be the permutation with $\varphi(G_j) = G_{\sigma(j)}$. Define $\alpha_{\sigma(j)} = p_{\sigma(j)} \circ \varphi \circ \iota_j : G \to G$. It is an injective homomorphism, because $\varphi \circ \iota_j$ is injective with image in $G_{\sigma(j)}$, on which $p_{\sigma(j)}$ is injective; and it is onto, because $\varphi(G_j) = G_{\sigma(j)}$. So $\alpha_{\sigma(j)} \in \operatorname{Aut}(G)$, and $\varphi(\iota_j(g)) = \iota_{\sigma(j)}(\alpha_{\sigma(j)}(g))$. By the formula in part 1, $\varphi$ and $\Phi(\alpha; \sigma)$ agree on every $G_j$. The union of the $G_j$ generates $G^n$, so $\varphi = \Phi(\alpha; \sigma)$ ([[grp.homs.determined-on-generators]]).
+
+  *Part 3.* Let $G$ be finite, with $Z(G) = 1$, and not the internal direct product of two non-trivial normal subgroups. If $G$ is trivial, $G^n$ is trivial and its only automorphism is $\Phi(\alpha; \sigma)$ for any data, so there is nothing to prove. Otherwise $G$ is indecomposable ([[grp.series.indecomposable-group]]), and $G^n$ is the internal direct product of $G_1, \dots, G_n$ ([[grp.products.internal-product-of-many]]), each isomorphic to $G$ and so indecomposable, and $Z(G^n) = Z(G)^n = 1$ ([[grp.products.centre-of-product]], applied $n - 1$ times). Let $\varphi$ be an automorphism. Then $G^n$ is also the internal direct product of $\varphi(G_1), \dots, \varphi(G_n)$, again indecomposable factors. A finite group with trivial centre has its indecomposable direct factors unique as subgroups ([[grp.series.unique-decomposition-without-central-automorphisms]]): any two decompositions into indecomposable factors have the same set of factors. So $\lbrace \varphi(G_1), \dots, \varphi(G_n) \rbrace = \lbrace G_1, \dots, G_n \rbrace$, and since $\varphi$ is injective and the $G_j$ are different, $\varphi(G_j) = G_{\sigma(j)}$ for a permutation $\sigma \in S_n$. The end of the proof of part 2 now applies word for word. $\blacksquare$
+source:
+  path: lessons/groups/products/04-homs-and-automorphisms-of-products.md
+  first: 402
+  last: 425
+cited_uses:
+- atom: grp.homs.determined-on-generators
+  citation: '[[grp.homs.simple-group]], [[grp.products.internal-product-of-many]], [[grp.homs.determined-on-generators]];
+    for part 3 also [[grp.series.indecomposable-group]], [[grp.products.centre-of-product]] and [[grp.series.unique-decomposition-without-central-automorphisms]].'
+- atom: grp.homs.simple-group
+  citation: '[[grp.homs.simple-group]], [[grp.products.internal-product-of-many]], [[grp.homs.determined-on-generators]];
+    for part 3 also [[grp.series.indecomposable-group]], [[grp.products.centre-of-product]] and [[grp.series.unique-decomposition-without-central-automorphisms]].'
+- atom: grp.products.centre-of-product
+  citation: '[[grp.homs.simple-group]], [[grp.products.internal-product-of-many]], [[grp.homs.determined-on-generators]];
+    for part 3 also [[grp.series.indecomposable-group]], [[grp.products.centre-of-product]] and [[grp.series.unique-decomposition-without-central-automorphisms]].'
+- atom: grp.products.internal-product-of-many
+  citation: '[[grp.homs.simple-group]], [[grp.products.internal-product-of-many]], [[grp.homs.determined-on-generators]];
+    for part 3 also [[grp.series.indecomposable-group]], [[grp.products.centre-of-product]] and [[grp.series.unique-decomposition-without-central-automorphisms]].'
+- atom: grp.series.indecomposable-group
+  citation: '[[grp.homs.simple-group]], [[grp.products.internal-product-of-many]], [[grp.homs.determined-on-generators]];
+    for part 3 also [[grp.series.indecomposable-group]], [[grp.products.centre-of-product]] and [[grp.series.unique-decomposition-without-central-automorphisms]].'
+- atom: grp.series.unique-decomposition-without-central-automorphisms
+  citation: '[[grp.homs.simple-group]], [[grp.products.internal-product-of-many]], [[grp.homs.determined-on-generators]];
+    for part 3 also [[grp.series.indecomposable-group]], [[grp.products.centre-of-product]] and [[grp.series.unique-decomposition-without-central-automorphisms]].'
+legacy_target: grp.products.aut-of-power
+references:
+- grp.homs.determined-on-generators
+- grp.homs.simple-group
+- grp.products.centre-of-product
+- grp.products.internal-product-of-many
+- grp.series.indecomposable-group
+- grp.series.unique-decomposition-without-central-automorphisms
+annotations:
+  uses_note:
+  - '[[grp.homs.simple-group]], [[grp.products.internal-product-of-many]], [[grp.homs.determined-on-generators]];
+    for part 3 also [[grp.series.indecomposable-group]], [[grp.products.centre-of-product]] and [[grp.series.unique-decomposition-without-central-automorphisms]].'
+  packaging:
+  - Direct.

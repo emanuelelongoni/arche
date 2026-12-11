@@ -1,0 +1,25 @@
+id: x.grp.free.words-and-relations.11.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  **Answer.** B, E, H, A, F, C. Lines D and G do not belong.
+
+  B introduces $z$, which every later line uses. E uses $z = abab$ and gives $a = bab$. H uses "the equation just found", $a = bab$. A finishes the computation H began. F squares "the equation just found", $bab^{-1} = a^{-1}$, which A reached. C refers to "that equation", the one F found, and concludes. Line D is false in general: in the quaternion group $a^2 = b^2$ but $ab \ne ba$. Line G assumes an order the hypothesis does not give, and even if $a^8 = e$ were known, $a^4 = e$ would not follow from it.
+source:
+  path: lessons/groups/free/01-words-and-relations.md
+  first: 761
+  last: 785
+solves: x.grp.free.words-and-relations.11
+techniques: []
+references:
+- grp.foundations.conjugate-power
+- grp.free.eg-q8-from-a-template
+- grp.free.pair-square-and-collapse
+annotations:
+  technique_note:
+  - None from the registry. The chain is ordinary algebra with the relations.
+  related_uses:
+  - This is step (ii) of [[grp.free.eg-q8-from-a-template]]. The move in F, conjugating a power by conjugating
+    its base, is the step from [[grp.foundations.conjugate-power]] used in Exercise 14 and in the pair
+    [[grp.free.pair-square-and-collapse]].

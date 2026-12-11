@@ -1,0 +1,37 @@
+id: x.grp.nilpotent.frattini-subgroup.09.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  **Answer.** (a) Order $12$: the group $C_3 \rtimes C_4 = \langle a, b : a^3 = b^4 = e,\ b a b^{-1} = a^{-1} \rangle$. (b) $D_9$, of order $18$.
+
+  (a) Abelian groups and groups of prime power order are nilpotent ([[grp.nilpotent.p-groups-nilpotent]]). So a group of order less than $12$ that is not nilpotent is non-abelian of order $6$ or $10$, hence is $S_3$ or $D_5$ ([[grp.classification.order-2p]]). Both have trivial Frattini subgroup: $S_3 \cong D_3$, and $\Phi(D_n)$ is trivial when $n$ is prime ([[grp.nilpotent.eg-frattini-of-dihedral-groups]]). The group $C_3 \rtimes C_4$ has order $12$ and Frattini subgroup $\langle b^2 \rangle$ of order $2$ ([[grp.nilpotent.eg-frattini-of-s3-a4-s4-a5-sl2-dic3]]). It is not nilpotent: $a$ and $b$ have coprime orders and do not commute, while in a finite nilpotent group elements of coprime orders commute ([[grp.nilpotent.finite-characterisation]]). It is the only example of order $12$: the other two non-abelian groups of that order, $A_4$ and $D_6$ ([[grp.classification.order-12]]), have trivial Frattini subgroup.
+
+  (b) In $D_9$ the centre is trivial, because $9$ is odd: a rotation $r^k$ commutes with $s$ only when $r^{2k} = e$, that is $k = 0$, and a reflection $r^i s$ does not commute with $r$. And $\Phi(D_9) = \langle r^3 \rangle$ has order $3$ ([[grp.nilpotent.eg-frattini-of-dihedral-groups]]).
+
+  *Remark.* $18$ is the least order for (b). A group with trivial centre other than $\lbrace e \rbrace$ is not nilpotent, and the groups of order less than $18$ that are not nilpotent are $S_3$, $D_5$, $A_4$, $D_6$, $C_3 \rtimes C_4$ and $D_7$ ([[grp.classification.order-up-to-15]]). Of these, $D_6$ and $C_3 \rtimes C_4$ have a centre of order $2$, and the other four have trivial Frattini subgroup.
+source:
+  path: lessons/groups/nilpotent/09-frattini-subgroup.md
+  first: 698
+  last: 719
+solves: x.grp.nilpotent.frattini-subgroup.09
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]].'
+references:
+- grp.classification.order-12
+- grp.classification.order-2p
+- grp.classification.order-up-to-15
+- grp.nilpotent.eg-frattini-of-dihedral-groups
+- grp.nilpotent.eg-frattini-of-s3-a4-s4-a5-sl2-dic3
+- grp.nilpotent.finite-characterisation
+- grp.nilpotent.frattini-nilpotent
+- grp.nilpotent.p-groups-nilpotent
+- grp.zoo.dic3-data-sheet
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]].'
+  related_uses:
+  - That the Frattini subgroup of a non-nilpotent group is nevertheless always nilpotent is [[grp.nilpotent.frattini-nilpotent]].
+    The group $C_3 \rtimes C_4$ is the first witness to several other statements; its data sheet is [[grp.zoo.dic3-data-sheet]].

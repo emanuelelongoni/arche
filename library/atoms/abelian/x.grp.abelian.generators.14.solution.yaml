@@ -1,0 +1,42 @@
+id: x.grp.abelian.generators.14.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  We prove this by induction on $n$. For $n = 0$, $H = \lbrace 0 \rbrace$ and $k = 0$: the empty sum is the only expression of $0$.
+
+  Let $n \ge 1$ and assume the claim for subgroups of $\mathbb{Z}^{n-1}$. Let $\pi$ be the projection onto the last coordinate. Then $\pi(H) = d\mathbb{Z}$ for some $d \ge 0$, since it is a subgroup of $\mathbb{Z}$. The vectors of $H$ with last coordinate $0$ form a subgroup $H_0$ of $\mathbb{Z}^{n-1} \times \lbrace 0 \rbrace$, so by the induction hypothesis there are $v_1, \dots, v_j \in H_0$, $j \le n - 1$, in terms of which every element of $H_0$ has exactly one expression.
+
+  *If $d = 0$*, then $H = H_0$ and we are done, with $k = j \le n$.
+
+  *If $d > 0$*, choose $w \in H$ with $\pi(w) = d$. Existence of expressions: for $h \in H$, $\pi(h) = qd$, so $h - qw \in H_0$ is a combination of $v_1, \dots, v_j$, and $h$ is a combination of $v_1, \dots, v_j, w$. Uniqueness: suppose $c_1 v_1 + \cdots + c_j v_j + c w = c_1' v_1 + \cdots + c_j' v_j + c' w$. Apply $\pi$: the $v_i$ have last coordinate $0$, so $cd = c'd$, and as $d \ne 0$, $c = c'$. Cancelling $cw$ leaves two expressions of one element of $H_0$, which agree by the induction hypothesis. So $k = j + 1 \le n$. $\blacksquare$
+
+  So $H$ is free abelian of rank $k \le n$ (the map $\mathbb{Z}^k \to H$, $(c_i) \mapsto \sum c_i v_i$, is an isomorphism).
+source:
+  path: lessons/groups/abelian/02-generators.md
+  first: 622
+  last: 643
+solves: x.grp.abelian.generators.14
+techniques:
+- atom: tech.project-onto-a-factor
+  citation: '[[tech.project-onto-a-factor]], [[tech.take-least-exponent-and-divide]] (through $\pi(H)
+    = d\mathbb{Z}$).'
+- atom: tech.take-least-exponent-and-divide
+  citation: '[[tech.project-onto-a-factor]], [[tech.take-least-exponent-and-divide]] (through $\pi(H)
+    = d\mathbb{Z}$).'
+references:
+- grp.abelian.eg-three-generators-two-suffice
+- grp.abelian.pair-last-coordinate-in-two-groups
+- grp.abelian.subgroups-of-free-abelian
+- grp.abelian.subgroups-of-n-generated.proof-lift-to-z-n
+- tech.project-onto-a-factor
+- tech.take-least-exponent-and-divide
+annotations:
+  technique_note:
+  - '[[tech.project-onto-a-factor]], [[tech.take-least-exponent-and-divide]] (through $\pi(H) = d\mathbb{Z}$).'
+  related_uses:
+  - 'This is [[grp.abelian.subgroups-of-free-abelian]] for finite rank. The induction is that of [[grp.abelian.subgroups-of-n-generated.proof-lift-to-z-n]];
+    uniqueness comes for free in $\mathbb{Z}^n$ because last coordinates are unique, which is exactly
+    what fails in a group with torsion: in [[grp.abelian.eg-three-generators-two-suffice]] an exponent
+    is determined only modulo the order of its generator, and in Case 2 of [[grp.abelian.pair-last-coordinate-in-two-groups]]
+    not even that.'

@@ -1,0 +1,47 @@
+id: grp.zoo.a5-missing-subgroup-orders.proof-element-orders-and-normalisers
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof B: each order fails on the elements it would need.**
+
+  *Idea.* A subgroup of order $30$ would hold too many elements, one of order $15$ would need an element of order $15$, and one of order $20$ would normalise a subgroup of order $5$ whose normaliser is too small.
+
+  *Order $30$.* A subgroup $H$ of order $30$ has index $2$, so it contains $g^2$ for every $g \in A_5$ ([[grp.zoo.index-two-subgroup-contains-squares]]). An element $g$ of odd order $m$ is a square: $g = (g^{(m+1)/2})^2$, because $g^{m+1} = g$. By [[grp.zoo.a5-classes]], $A_5$ has $1 + 20 + 24 = 45$ elements of odd order, so $H$ would contain at least $45 > 30$ elements.
+
+  *Order $15$.* A group of order $15$ is cyclic ([[grp.sylow.order-pq]], since $3$ does not divide $5 - 1$), so it has an element of order $15$. The element orders in $A_5$ are $1, 2, 3, 5$.
+
+  *Order $20$.* Let $H$ have order $20$. The number of subgroups of order $5$ in $H$ divides $4$ and is $1$ modulo $5$ ([[grp.sylow.counting]]), so it is $1$, and that subgroup $P$ is normal in $H$. Hence $H \le N_{A_5}(P)$. Now count the conjugates of $P$. Each subgroup of order $5$ contains four $5$-cycles and two different ones share only $e$, so there are $24 / 4 = 6$ of them. Each is $\langle y \rangle$ for a $5$-cycle $y$ in the class of $x$ (if $y$ lies in the other class then $y^2$ lies in the class of $x$, by part 3 of [[grp.zoo.a5-classes]], and $\langle y^2 \rangle = \langle y \rangle$); so each is $g \langle x \rangle g^{-1}$ for some $g \in A_5$, and all six are conjugate. Letting $A_5$ act on its subgroups by conjugation, [[grp.actions.orbit-stabiliser-index]] gives $[A_5 : N_{A_5}(P)] = 6$, so $|N_{A_5}(P)| = 10 < 20$. $\blacksquare$
+source:
+  path: lessons/groups/zoo/11-a5-and-s5.md
+  first: 393
+  last: 408
+cited_uses:
+- atom: grp.actions.orbit-stabiliser-index
+  citation: '[[grp.zoo.index-two-subgroup-contains-squares]], [[grp.zoo.a5-classes]], [[grp.sylow.order-pq]],
+    [[grp.sylow.counting]], [[grp.actions.orbit-stabiliser-index]].'
+- atom: grp.sylow.counting
+  citation: '[[grp.zoo.index-two-subgroup-contains-squares]], [[grp.zoo.a5-classes]], [[grp.sylow.order-pq]],
+    [[grp.sylow.counting]], [[grp.actions.orbit-stabiliser]].'
+- atom: grp.sylow.order-pq
+  citation: '[[grp.zoo.index-two-subgroup-contains-squares]], [[grp.zoo.a5-classes]], [[grp.sylow.order-pq]],
+    [[grp.sylow.counting]], [[grp.actions.orbit-stabiliser]].'
+- atom: grp.zoo.a5-classes
+  citation: '[[grp.zoo.index-two-subgroup-contains-squares]], [[grp.zoo.a5-classes]], [[grp.sylow.order-pq]],
+    [[grp.sylow.counting]], [[grp.actions.orbit-stabiliser]].'
+- atom: grp.zoo.index-two-subgroup-contains-squares
+  citation: '[[grp.zoo.index-two-subgroup-contains-squares]], [[grp.zoo.a5-classes]], [[grp.sylow.order-pq]],
+    [[grp.sylow.counting]], [[grp.actions.orbit-stabiliser]].'
+references:
+- grp.actions.orbit-stabiliser-index
+- grp.sylow.counting
+- grp.sylow.order-pq
+- grp.zoo.a5-classes
+- grp.zoo.index-two-subgroup-contains-squares
+annotations:
+  uses_note:
+  - '[[grp.zoo.index-two-subgroup-contains-squares]], [[grp.zoo.a5-classes]], [[grp.sylow.order-pq]],
+    [[grp.sylow.counting]], [[grp.actions.orbit-stabiliser-index]].'
+  packaging:
+  - Contradiction, once for each order.
+proves: grp.zoo.a5-missing-subgroup-orders

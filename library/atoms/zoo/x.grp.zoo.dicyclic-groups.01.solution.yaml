@@ -1,0 +1,26 @@
+id: x.grp.zoo.dicyclic-groups.01.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** $e$: $1$; $a$: $6$; $a^2$: $3$; $a^3$: $2$; $a^4$: $3$; $a^5$: $6$; each of $b, ab, a^2b, a^3b, a^4b, a^5b$: $4$. There is exactly one element of order $2$, namely $a^3$.
+
+  The order of $a^k$ in the cyclic group $\langle a \rangle$ of order $6$ is $6/\gcd(6, k)$. For the others, $(a^ib)^2 = a^i(ba^i)b = a^ia^{-i}b^2 = b^2 = a^3 \ne e$ and $(a^ib)^4 = a^6 = e$, so the order is $4$.
+source:
+  path: lessons/groups/zoo/08-dicyclic-groups.md
+  first: 500
+  last: 515
+solves: x.grp.zoo.dicyclic-groups.01
+techniques:
+- atom: tech.count-elements-by-order
+  citation: '[[tech.count-elements-by-order]].'
+references:
+- grp.classification.order-12
+- grp.classification.order-8
+- tech.count-elements-by-order
+annotations:
+  technique_note:
+  - '[[tech.count-elements-by-order]].'
+  related_uses:
+  - The same sorting by order separates the groups of order $12$ in [[grp.classification.order-12]] and
+    the groups of order $8$ in [[grp.classification.order-8]].

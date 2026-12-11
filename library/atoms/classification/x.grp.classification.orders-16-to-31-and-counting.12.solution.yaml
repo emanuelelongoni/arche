@@ -1,0 +1,43 @@
+id: x.grp.classification.orders-16-to-31-and-counting.12.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **Answer.** Six: $C_{32}$, $C_{16} \times C_2$, $D_{16}$, $Q_{32} = \mathrm{Dic}_8$, and the two groups $\langle a, b \mid a^{16} = b^2 = e,\ b a b^{-1} = a^t \rangle$ with $t = 7$ (semidihedral, $SD_{32}$) and $t = 9$ ($M_{32}$).
+
+  *Set-up.* Let $a \in G$ have order $16$ and $A = \langle a \rangle$, of index $2$ and so normal. Take $b \notin A$. Then $b a b^{-1} = a^t$ for some $t$ ([[grp.classification.twist-congruence]], part 3), and $b^2 \in A$ since $G/A$ has order $2$; as $b^2$ commutes with $a$, part 1 of the same theorem gives $a = b^2 a b^{-2} = a^{t^2}$, so $t^2 \equiv 1 \pmod{16}$: $t \in \lbrace 1, 7, 9, 15 \rbrace$. Write $b^2 = a^s$. Since $b$ commutes with $b^2$, $a^s = b a^s b^{-1} = a^{st}$, so $s(t - 1) \equiv 0 \pmod{16}$. Replacing $b$ by $b a^i$ keeps the twist and changes the square: $(b a^i)^2 = (b a^i b^{-1}) b^2 a^i = a^{ti + s + i}$. By Exercise 3 the multiplication of $G$ is determined by $t$ and $s$.
+
+  - $t = 1$: $(ba^i)^2 = a^{s + 2i}$. If $s$ is odd, $b^2 = a^s$ has order $16$, so $b$ has order $32$ and $G \cong C_{32}$. If $s$ is even, $i = -s/2$ gives an involution $b' \notin A$ commuting with $a$, and $G \cong C_{16} \times C_2$.
+  - $t = 15$: $14 s \equiv 0$ forces $s \in \lbrace 0, 8 \rbrace$, and $(ba^i)^2 = a^{s + 16 i} = a^s$ for every $i$. So $s = 0$ gives $D_{16}$ and $s = 8$ gives $Q_{32}$; no choice of $b$ moves one to the other.
+  - $t = 7$: $6 s \equiv 0$ forces $s \in \lbrace 0, 8 \rbrace$, and $(ba^i)^2 = a^{s + 8 i}$; take $i = 0$ if $s = 0$ and $i = 1$ if $s = 8$. So $b$ can be taken of order $2$: $SD_{32}$.
+  - $t = 9$: $8 s \equiv 0$ forces $s$ even, and $(ba^i)^2 = a^{s + 10 i}$. As $5$ is invertible modulo $8$, the congruence $5i \equiv -s/2 \pmod 8$ has a solution, and then $s + 10i \equiv 0 \pmod{16}$. So $b$ can be taken of order $2$: $M_{32}$.
+
+  Each of the six exists by [[grp.free.metacyclic-by-generators]] (the conditions are $t^2 \equiv 1$ and $s t \equiv s$ modulo $16$).
+
+  *Distinct.* $C_{32}$ has an element of order $32$ and $C_{16} \times C_2$ is abelian without one. For the four non-abelian groups, count involutions. In each, the only involution in $A$ is $a^8$, and $(a^i b)^2 = a^i (b a^i b^{-1}) b^2 = a^{i + ti + s}$. For $D_{16}$ ($t = 15$, $s = 0$) all $16$ elements $a^i b$ are involutions: $17$ in all. For $SD_{32}$ ($t = 7$, $s = 0$), $a^{8i} = e$ for the $8$ even $i$: $9$. For $M_{32}$ ($t = 9$, $s = 0$), $a^{10 i} = e$ for $i \in \lbrace 0, 8 \rbrace$: $3$. For $Q_{32}$ ($t = 15$, $s = 8$), $a^{8} \ne e$ for every $i$: $1$. The numbers $17, 9, 3, 1$ differ.
+source:
+  path: lessons/groups/classification/10-orders-16-to-31-and-counting.md
+  first: 737
+  last: 761
+solves: x.grp.classification.orders-16-to-31-and-counting.12
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.take-an-outside-element-and-find-its-relations]], [[tech.distinguish-by-an-invariant]].'
+- atom: tech.take-an-outside-element-and-find-its-relations
+  citation: '[[tech.take-an-outside-element-and-find-its-relations]], [[tech.distinguish-by-an-invariant]].'
+references:
+- grp.classification.eg-order-16-families
+- grp.classification.order-8
+- grp.classification.twist-congruence
+- grp.free.metacyclic-by-generators
+- grp.pgroups.unique-subgroup-of-order-p
+- tech.distinguish-by-an-invariant
+- tech.take-an-outside-element-and-find-its-relations
+annotations:
+  technique_note:
+  - '[[tech.take-an-outside-element-and-find-its-relations]], [[tech.distinguish-by-an-invariant]].'
+  related_uses:
+  - The same analysis at order $8$ is [[grp.classification.order-8]], and at order $16$ it gives family
+    3 of [[grp.classification.eg-order-16-families]]. The general result, that a $2$-group with a cyclic
+    subgroup of index $2$ is one of these kinds, is part of the cluster on $p$-groups ([[grp.pgroups.unique-subgroup-of-order-p]]
+    treats the case of a single involution).

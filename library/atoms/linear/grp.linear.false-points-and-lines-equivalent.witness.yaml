@@ -1,0 +1,18 @@
+id: grp.linear.false-points-and-lines-equivalent.witness
+kind: witness
+cluster: linear
+status: draft
+body: |-
+  The stabiliser $P$ of the point $100$ has orbits of sizes $3$ and $4$ on the lines, so it fixes no line ([[grp.linear.eg-fano-plane-and-a-point-stabiliser]]). An equivariant bijection $\varphi$ from points to lines would make $\varphi(100)$ a line fixed by $P$.
+
+  *Where the argument fails.* The bijection $\delta$ satisfies $\delta(g \cdot H) = g^{-T} \cdot \delta(H)$, not $\delta(g \cdot H) = g \cdot \delta(H)$: it matches the two actions only after the group is twisted by an automorphism. And transitive actions are isomorphic when the stabilisers are conjugate subgroups, not when they are isomorphic groups ([[grp.actions.coset-actions-isomorphic-iff-conjugate]], [[grp.actions.false-isomorphic-stabilisers-isomorphic-actions]]); here the two kinds of $S_4$ are not conjugate ([[grp.linear.eg-two-classes-of-s4-in-gl3-f2]]).
+source:
+  path: lessons/groups/linear/07-projective-space.md
+  first: 469
+  last: 477
+refutes: grp.linear.false-points-and-lines-equivalent
+references:
+- grp.actions.coset-actions-isomorphic-iff-conjugate
+- grp.actions.false-isomorphic-stabilisers-isomorphic-actions
+- grp.linear.eg-fano-plane-and-a-point-stabiliser
+- grp.linear.eg-two-classes-of-s4-in-gl3-f2

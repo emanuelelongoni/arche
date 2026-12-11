@@ -1,0 +1,42 @@
+id: x.grp.permutations.a5-simple.15.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  The three subgroups named are normal in $S_5$: the first and the last in any group, and $A_5$ because it has index $2$ ([[grp.permutations.alternating-group]]).
+
+  Let $N$ be a normal subgroup of $S_5$, and put $M = N \cap A_5$.
+
+  *$M$ is normal in $A_5$.* It is a subgroup, as an intersection of two subgroups. If $g \in A_5$ and $x \in M$, then $g x g^{-1} \in N$ because $N$ is normal in $S_5$, and $g x g^{-1} \in A_5$ because all three factors are in $A_5$.
+
+  Since $A_5$ is simple ([[grp.permutations.a5-simple]]), $M = A_5$ or $M = \lbrace e \rbrace$.
+
+  *Case $M = A_5$.* Then $A_5 \le N \le S_5$, so $|N|$ is a multiple of $60$ that divides $120$ ([[grp.cosets.lagrange]]): $N = A_5$ or $N = S_5$.
+
+  *Case $M = \lbrace e \rbrace$.* By [[grp.permutations.subgroup-half-even]], either $N \le A_5$, and then $N = N \cap A_5 = \lbrace e \rbrace$; or exactly half of the elements of $N$ are even, and then $|N| = 2 |M| = 2$. In the second case write $N = \lbrace e, z \rbrace$. For every $g \in S_5$ the conjugate $g z g^{-1}$ lies in $N$ and is not $e$, so it is $z$. So $z$ is in the centre of $S_5$. But the centre of $S_5$ is $\lbrace e \rbrace$ ([[grp.permutations.centre-of-sn]]). So the second case does not occur, and $N = \lbrace e \rbrace$. $\blacksquare$
+source:
+  path: lessons/groups/permutations/10-a5-simple.md
+  first: 883
+  last: 906
+solves: x.grp.permutations.a5-simple.15
+techniques:
+- atom: tech.intersect-two-normal-subgroups
+  citation: '[[tech.intersect-two-normal-subgroups]].'
+references:
+- grp.cosets.lagrange
+- grp.permutations.a5-simple
+- grp.permutations.alternating-group
+- grp.permutations.centre-of-sn
+- grp.permutations.eg-a5-s5-is-not-simple
+- grp.permutations.normal-subgroups-of-sn.proof-intersect-with-an
+- grp.permutations.subgroup-half-even
+- tech.intersect-two-normal-subgroups
+annotations:
+  technique_note:
+  - '[[tech.intersect-two-normal-subgroups]].'
+  related_uses:
+  - The same proof, word for word with $n$ in place of $5$, gives the normal subgroups of $S_n$ once $A_n$
+    is known to be simple ([[grp.permutations.normal-subgroups-of-sn.proof-intersect-with-an]]). The example
+    [[grp.permutations.eg-a5-s5-is-not-simple]] reaches the list for $S_5$ by producing a $3$-cycle, and
+    Exercise 2 by arithmetic followed by two checks. The step "a normal subgroup of order $2$ is central"
+    is the same as in Proof C.

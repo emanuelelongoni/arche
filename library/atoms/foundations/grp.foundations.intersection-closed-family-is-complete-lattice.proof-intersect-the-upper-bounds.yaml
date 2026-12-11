@@ -1,0 +1,40 @@
+id: grp.foundations.intersection-closed-family-is-complete-lattice.proof-intersect-the-upper-bounds
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof that a family closed under intersections is a complete lattice.**
+
+  *Idea.* The meet of a subfamily is its intersection. The join is the meet of the set of all upper bounds, and that meet is again an intersection.
+
+  Let $\mathcal{F} \subseteq \mathcal{I}$.
+
+  *Meet.* Put $M = \bigcap \mathcal{F}$. It lies in $\mathcal{I}$ because $\mathcal{I}$ is closed under intersections. It is a lower bound of $\mathcal{F}$, since $M \subseteq A$ for every $A \in \mathcal{F}$ by the definition of the intersection. If $B \in \mathcal{I}$ is any lower bound, that is $B \subseteq A$ for every $A \in \mathcal{F}$, then every point of $B$ lies in every $A \in \mathcal{F}$, so $B \subseteq M$. So $M$ is the greatest lower bound. For $\mathcal{F} = \varnothing$ this gives $M = X$ ([[grp.foundations.closed-under-intersections]]).
+
+  *Join.* A member $A$ of $\mathcal{I}$ is an upper bound of $\mathcal{F}$ exactly when it contains every member of $\mathcal{F}$, that is, when $\bigcup \mathcal{F} \subseteq A$. Let $\mathcal{U}$ be the set of these upper bounds. It is a subfamily of $\mathcal{I}$, and it is not empty, because $X \in \mathcal{I}$ by the meet just found for the empty subfamily, and $X$ contains everything. Put $J = \bigcap \mathcal{U}$, which lies in $\mathcal{I}$ by closure. Every member of $\mathcal{U}$ contains $\bigcup \mathcal{F}$, so $J$ does, and $J$ is an upper bound of $\mathcal{F}$. Every upper bound $A$ in $\mathcal{I}$ is a member of $\mathcal{U}$, so $J \subseteq A$. So $J$ is the least upper bound. If $\bigcup \mathcal{F} \in \mathcal{I}$, then $\bigcup \mathcal{F}$ is itself in $\mathcal{U}$, so $J \subseteq \bigcup \mathcal{F} \subseteq J$ and $J = \bigcup \mathcal{F}$; conversely, if $J = \bigcup \mathcal{F}$ then $\bigcup \mathcal{F} \in \mathcal{I}$ because $J$ is.
+
+  *Greatest and least.* $X$ is in $\mathcal{I}$ and contains every member. $\bigcap \mathcal{I}$ is in $\mathcal{I}$ by closure and lies inside every member. Every subfamily has a meet and a join, and $\mathcal{I}$ is not empty, so $\mathcal{I}$ is a complete lattice. $\blacksquare$
+
+
+  The join was found as the meet of the set of upper bounds. The same step works in any poset in which every subset has a meet: such a poset is a complete lattice, with $\bigvee S = \bigwedge \lbrace \text{upper bounds of } S \rbrace$. The proof above is that general fact for a family of sets; it is one idea, and no proof by another idea is known to the writer of this lesson.
+source:
+  path: lessons/groups/foundations/09-subgroup-lattice.md
+  first: 271
+  last: 288
+cited_uses:
+- atom: grp.foundations.closed-under-intersections
+  citation: '[[grp.foundations.closed-under-intersections]], [[grp.foundations.meet-and-join]], [[grp.foundations.lattice]].'
+- atom: grp.foundations.lattice
+  citation: '[[grp.foundations.closed-under-intersections]], [[grp.foundations.meet-and-join]], [[grp.foundations.lattice]].'
+- atom: grp.foundations.meet-and-join
+  citation: '[[grp.foundations.closed-under-intersections]], [[grp.foundations.meet-and-join]], [[grp.foundations.lattice]].'
+legacy_target: grp.foundations.intersection-closed-family-is-complete-lattice
+references:
+- grp.foundations.closed-under-intersections
+- grp.foundations.lattice
+- grp.foundations.meet-and-join
+annotations:
+  uses_note:
+  - '[[grp.foundations.closed-under-intersections]], [[grp.foundations.meet-and-join]], [[grp.foundations.lattice]].'
+  packaging:
+  - Direct.

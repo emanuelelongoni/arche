@@ -1,0 +1,23 @@
+id: grp.cosets.conjugate
+kind: definition
+cluster: cosets
+status: draft
+body: |-
+  **Definition and proposition (conjugate elements, conjugacy classes).** For $g, x \in G$, the element $g x g^{-1}$ is the *conjugate of $x$ by $g$*. Two elements $x, y \in G$ are *conjugate in $G$* if $y = g x g^{-1}$ for some $g \in G$.
+
+  Conjugacy is an equivalence relation on $G$. Its classes are the *conjugacy classes* of $G$; the class of $x$ is
+
+  $$\operatorname{Cl}_G(x) = \lbrace g x g^{-1} : g \in G \rbrace .$$
+
+  The subscript names the group whose elements are allowed to conjugate: for a subgroup $H$ and $x \in H$, the class $\operatorname{Cl}_H(x)$ is in general smaller than $\operatorname{Cl}_G(x)$ ([[grp.cosets.false-conjugate-in-subgroup]]).
+source:
+  path: lessons/groups/cosets/07-conjugation.md
+  first: 154
+  last: 162
+references:
+- grp.cosets.false-conjugate-in-subgroup
+relations:
+- relation: specialises
+  target: grp.actions.orbits-partition
+  reason: The conjugacy classes are the orbits of G acting on itself by g · x = g x g^{-1}; the second
+    proof that conjugacy is an equivalence relation is exactly this.

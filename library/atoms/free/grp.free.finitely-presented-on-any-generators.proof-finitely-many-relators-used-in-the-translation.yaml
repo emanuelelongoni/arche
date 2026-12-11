@@ -1,0 +1,61 @@
+id: grp.free.finitely-presented-on-any-generators.proof-finitely-many-relators-used-in-the-translation
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof of the theorem on finitely presented groups.**
+
+  *Idea.* Translate the finite presentation $\langle Y \mid S \rangle$ into the generators $X$: finitely many words in $X$ say "the relators of $S$ hold" and "each $x$ is the right word in the $y$". Each is a consequence of $R$, and each uses only finitely many relators of $R$. Those relators are enough to rebuild the isomorphism.
+
+  Let $\theta \colon \langle Y \mid S \rangle \to G$ be an isomorphism, with $Y$ and $S$ finite. For each $y \in Y$ choose a word $u_y$ in $X$ whose value in $G$ is $\theta(\bar y)$, and for each $x \in X$ choose a word $v_x$ in $Y$ with $\theta(\bar v_x) = \bar x$; both exist because the $\bar x$ generate $G$ and the $\bar y$ generate $\langle Y \mid S \rangle$. For a word $t$ in $Y$ write $t[u]$ for the word in $X$ obtained by replacing each letter $y$ by $u_y$ and each $y^{-1}$ by $u_y^{-1}$. Since $\theta$ is a homomorphism,
+
+  $$\text{the value of } t[u] \text{ in } G \text{ is } \theta(\bar t) . \tag{2}$$
+
+  Consider the finite set of words in $X$
+
+  $$T_0 = \lbrace s[u] : s \in S \rbrace \cup \lbrace x^{-1}\, v_x[u] : x \in X \rbrace .$$
+
+  By (2), $s[u]$ has value $\theta(\bar s) = e$ in $G$, and $x^{-1} v_x[u]$ has value $\bar x^{-1}\, \theta(\bar v_x) = e$. So every word of $T_0$ is a consequence of $R$. By statement 2 of [[grp.free.consequence-of-relations]], the reduced form of each $t \in T_0$ is the reduced form of a product of finitely many conjugates of relators of $R$ and their inverses. Let $R_0$ be the set of the relators that occur in these products, for all $t \in T_0$. It is finite, because $T_0$ is finite and each product has finitely many factors; here the finiteness of $X$, $Y$ and $S$ is used. By the same statement 2, read for the presentation $\langle X \mid R_0 \rangle$, every word of $T_0$ is a consequence of $R_0$.
+
+  Let $G_0 = \langle X \mid R_0 \rangle$.
+
+  - Since $R_0 \subseteq R$, the relators of $G_0$ have value $e$ in $G$, and [[grp.free.von-dyck]] gives a homomorphism $q \colon G_0 \to G$ with $q(\bar x) = \bar x$; it sends the value of a word in $G_0$ to its value in $G$.
+  - Define $\varphi \colon Y \to G_0$ by $\varphi(y) = \bar u_y^{\,G_0}$. For $s \in S$, $s(\varphi)$ is the value of $s[u]$ in $G_0$, which is $e$ because $s[u] \in T_0$. By [[grp.free.von-dyck]] there is a homomorphism $\phi \colon \langle Y \mid S \rangle \to G_0$ with $\phi(\bar y) = \bar u_y^{\,G_0}$, and $\phi(\bar t)$ is the value of $t[u]$ in $G_0$ for every word $t$ in $Y$.
+  - $q \circ \phi = \theta$: on a generator, $q(\phi(\bar y)) = q(\bar u_y^{\,G_0}) = \bar u_y^{\,G} = \theta(\bar y)$.
+  - $\phi$ is onto: $\phi(\bar v_x)$ is the value of $v_x[u]$ in $G_0$, and that is $\bar x^{G_0}$, because $x^{-1} v_x[u] \in T_0$ is a consequence of $R_0$. So the image of $\phi$ contains the generators of $G_0$.
+  - $q$ is injective: let $g \in G_0$ with $q(g) = e$. Write $g = \phi(h)$. Then $\theta(h) = q(\phi(h)) = e$, so $h = e$ because $\theta$ is injective, and $g = \phi(e) = e$.
+
+  Now let $r \in R$. Then $q(\bar r^{G_0}) = \bar r^{G} = e$, so $\bar r^{G_0} = e$ by injectivity: $r$ is a consequence of $R_0$. $\blacksquare$
+
+
+  *What the proof needed.* Not an abstract isomorphism $\langle X \mid R_0 \rangle \cong \langle X \mid R \rangle$ but injectivity of the natural map $q$; an abstract isomorphism would not show that the remaining relators are consequences ([[x.grp.free.tietze.05]], part (c)). No second proof with a different idea is given; the argument is the "way up" of the proof of Tietze's theorem, stopped when the finitely many words of $T_0$ have been found.
+source:
+  path: lessons/groups/free/10-tietze.md
+  first: 362
+  last: 391
+cited_uses:
+- atom: grp.free.consequence-of-relations
+  citation: '[[grp.free.consequence-of-relations]] (statement 2), [[grp.free.von-dyck]], [[grp.free.presentation-is-largest-model]].
+    Technique: [[tech.define-on-generators-and-check-relations]].'
+- atom: grp.free.presentation-is-largest-model
+  citation: '[[grp.free.consequence-of-relations]] (statement 2), [[grp.free.von-dyck]], [[grp.free.presentation-is-largest-model]].
+    Technique: [[tech.define-on-generators-and-check-relations]].'
+- atom: grp.free.von-dyck
+  citation: '[[grp.free.consequence-of-relations]] (statement 2), [[grp.free.von-dyck]], [[grp.free.presentation-is-largest-model]].
+    Technique: [[tech.define-on-generators-and-check-relations]].'
+- atom: tech.define-on-generators-and-check-relations
+  citation: '[[grp.free.consequence-of-relations]] (statement 2), [[grp.free.von-dyck]], [[grp.free.presentation-is-largest-model]].
+    Technique: [[tech.define-on-generators-and-check-relations]].'
+legacy_target: grp.free.finitely-presented-on-any-generators
+references:
+- grp.free.consequence-of-relations
+- grp.free.presentation-is-largest-model
+- grp.free.von-dyck
+- tech.define-on-generators-and-check-relations
+- x.grp.free.tietze.05
+annotations:
+  uses_note:
+  - '[[grp.free.consequence-of-relations]] (statement 2), [[grp.free.von-dyck]], [[grp.free.presentation-is-largest-model]].
+    Technique: [[tech.define-on-generators-and-check-relations]].'
+  packaging:
+  - Direct.

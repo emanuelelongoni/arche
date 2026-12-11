@@ -1,0 +1,46 @@
+id: x.grp.homs.kernels-and-projections.15.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **One line of development.**
+
+  (a) Both $f(A \cap B)$ and $f(A) \cap f(B)$ lie in $\operatorname{im} f$, and on subsets $Y$ of $\operatorname{im} f$ the preimage loses nothing: $f(f^{-1}(Y)) = Y$ ([[grp.homs.image-preimage-set-rules]]). So the two sides are equal if and only if their preimages are. By [[grp.homs.image-preimage-formulas]] and the rule that preimages commute with intersections, the preimages are $(A \cap B)K$ and $AK \cap BK$. So $f$ is intersection-preserving if and only if
+
+  $$(A \cap B)K = AK \cap BK \quad \text{for all subgroups } A, B \text{ of } G .$$
+
+  The inclusion $\subseteq$ always holds; the question is the other one.
+
+  (b) Not intersection-preserving: the sign on $S_3$ ($A = \langle (1\,2) \rangle$, $B = \langle (1\,3) \rangle$ meet in $\lbrace e \rbrace$ and both map onto $\lbrace 1, -1 \rbrace$); the sign on $S_4$ (the same two subgroups); $D_4 \to D_4/Z(D_4)$ ($A = \langle s \rangle$ and $B = \langle r^2 s \rangle$ meet in $\lbrace e \rbrace$ and have the same image of order $2$). Intersection-preserving: $Q_8 \to Q_8/Z(Q_8)$, and the three reductions between cyclic groups. A script checks all pairs of subgroups in each case.
+
+  (c) *A sufficient condition: every subgroup of $G$ either contains $K$ or lies inside $K$.* Let $A, B$ be subgroups. If $K \subseteq A$, then $A$ is a union of fibres ([[grp.homs.image-preimage-formulas]]), and part 4 of [[grp.homs.image-preimage-set-rules]] gives $f(A \cap B) = f(A) \cap f(B)$; likewise if $K \subseteq B$. Otherwise $A \subseteq K$ and $B \subseteq K$, so all of $f(A \cap B)$, $f(A)$, $f(B)$ are $\lbrace e \rbrace$. This covers: injective maps ($K = \lbrace e \rbrace$), trivial maps ($K = G$), $\mathbb{Z}/4\mathbb{Z} \to \mathbb{Z}/2\mathbb{Z}$ (the subgroups of a cyclic group of prime power order form a chain), and $Q_8 \to Q_8/Z$, since every subgroup of $Q_8$ other than $\lbrace 1 \rbrace$ contains $-1$ (Exercise 3).
+
+  *It is not necessary.* For $\mathbb{Z}/6\mathbb{Z} \to \mathbb{Z}/3\mathbb{Z}$ the kernel is $\lbrace \bar 0, \bar 3 \rbrace$, and the subgroup $\lbrace \bar 0, \bar 2, \bar 4 \rbrace$ neither contains it nor lies in it; yet the map is intersection-preserving. The reason is the one in Exercise 14: in a cyclic group the subgroups match the divisors of the order, with intersection given by lcm and the product $AK$ by gcd, and the distributive identity of Exercise 14 is exactly the condition in (a).
+
+  **What else a reader might find.** The condition in (a) says that the map $A \mapsto AK$ on subgroups commutes with intersections. It holds for every $K$ when the lattice of subgroups of $G$ is distributive, as for cyclic groups, and it fails as soon as $G$ has two subgroups $A, B$ with $A \cap B \subseteq K$ whose products with $K$ coincide and are larger than $K$, as in every non-intersection-preserving example in (b). A reader might also ask the dual question, whether $f^{-1}$ preserves products $AB$ of subgroups, and find that $f^{-1}(LM) = f^{-1}(L) f^{-1}(M)$ whenever $L$ and $M$ lie in $\operatorname{im} f$.
+source:
+  path: lessons/groups/homomorphisms/04-kernels-and-projections.md
+  first: 689
+  last: 716
+solves: x.grp.homs.kernels-and-projections.15
+techniques:
+- atom: tech.dualise-the-statement
+  citation: '[[tech.dualise-the-statement]], in the last paragraph: having settled when images preserve
+    intersections, the development asks the mirrored question, whether preimages preserve products. Deciding
+    equalities of images by comparing preimages, in (a), is the same step as in Exercise 14 and is not
+    tagged.'
+references:
+- grp.cosets.dedekind-law
+- grp.homs.correspondence
+- grp.homs.image-preimage-formulas
+- grp.homs.image-preimage-set-rules
+- tech.dualise-the-statement
+annotations:
+  technique_note:
+  - '[[tech.dualise-the-statement]], in the last paragraph: having settled when images preserve intersections,
+    the development asks the mirrored question, whether preimages preserve products. Deciding equalities
+    of images by comparing preimages, in (a), is the same step as in Exercise 14 and is not tagged.'
+  related_uses:
+  - Rewriting a statement about images as one about preimages, which are better behaved, is the method
+    of [[grp.homs.correspondence]]. The modular law for subgroups, a weaker relative of the distributive
+    law met here, is [[grp.cosets.dedekind-law]].

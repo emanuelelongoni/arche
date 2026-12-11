@@ -1,0 +1,28 @@
+id: x.grp.sylow.normalisers-and-inheritance.10.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  **Answer.** $\Delta = \lbrace (e, e), ((1\,2), (1\,2)) \rbrace$. It lies in $\langle (1\,2) \rangle \times \langle (1\,2) \rangle$, a Sylow $2$-subgroup. $n_2(S_3 \times S_3) = 9$ and $n_3(S_3 \times S_3) = 1$.
+
+  $\Delta$ is a subgroup since $((1\,2), (1\,2))$ has order $2$. If $\Delta = A \times B$, then $|A| \, |B| = 2$, so one of $A$, $B$ is trivial and $\Delta$ would lie in $S_3 \times \lbrace e \rbrace$ or $\lbrace e \rbrace \times S_3$; it lies in neither. The product $\langle (1\,2) \rangle \times \langle (1\,2) \rangle$ has order $4$, the full power of $2$ in $36$, so it is a Sylow $2$-subgroup, and it contains $\Delta$. By [[grp.sylow.sylow-of-direct-product]], $n_2(S_3 \times S_3) = n_2(S_3)^2 = 9$ and $n_3(S_3 \times S_3) = n_3(S_3)^2 = 1$, since $S_3$ has three subgroups of order $2$ and one of order $3$.
+
+  So the Sylow subgroups of a product are products, but smaller $p$-subgroups need not be.
+source:
+  path: lessons/groups/sylow/04-normalisers-and-inheritance.md
+  first: 761
+  last: 778
+solves: x.grp.sylow.normalisers-and-inheritance.10
+techniques:
+- atom: tech.project-onto-a-factor
+  citation: '[[tech.project-onto-a-factor]].'
+references:
+- grp.products.goursat
+- grp.sylow.sylow-of-direct-product
+- tech.project-onto-a-factor
+annotations:
+  technique_note:
+  - '[[tech.project-onto-a-factor]].'
+  related_uses:
+  - Subgroups of a direct product in general are described by [[grp.products.goursat]]; the projections
+    are used in the proof of [[grp.sylow.sylow-of-direct-product]].

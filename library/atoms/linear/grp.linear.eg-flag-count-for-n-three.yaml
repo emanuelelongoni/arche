@@ -1,0 +1,16 @@
+id: grp.linear.eg-flag-count-for-n-three
+kind: example
+cluster: linear
+status: draft
+body: |-
+  **Example (the flag count for $n = 3$).** The six permutations of $\lbrace 1, 2, 3 \rbrace$ have lengths $0, 1, 1, 2, 2, 3$, so statement 3 of [[grp.linear.bruhat-cell-size]] reads
+
+  $$1 + 2q + 2q^2 + q^3 = (1 + q)(1 + q + q^2).$$
+
+  The right side counts the flags of $\mathbb{F}_q^3$ directly: $1 + q + q^2$ points of the projective plane, and $1 + q$ lines through each. The left side counts them by their position relative to the standard flag, as in the table for $GL_3(\mathbb{F}_2)$: one flag in position $123$, $q$ each in positions $213$ and $132$, $q^2$ each in positions $231$ and $312$, and $q^3$ in general position. For $q = 2$ both sides are $21$; for $q = 3$ they are $52$.
+source:
+  path: lessons/groups/linear/08-borel-and-bruhat.md
+  first: 695
+  last: 701
+references:
+- grp.linear.bruhat-cell-size

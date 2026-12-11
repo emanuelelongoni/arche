@@ -1,0 +1,64 @@
+id: x.grp.abelian.mixed-sheet.16.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** $C_{16}$ for $n = 17, 34$; $C_8 \times C_2$ for $n = 32$; $C_4 \times C_2 \times C_2$ for $n = 40, 48, 60$. The groups $C_4 \times C_4$ and $C_2 \times C_2 \times C_2 \times C_2$ are not groups of units modulo any $n$.
+
+  *Step 1: the moduli with $\varphi(n) = 16$.* If a prime $p$ divides $n$ then $p - 1$ divides $\varphi(n) = 16$, so $p \in \lbrace 2, 3, 5, 17 \rbrace$. If $p^2$ divides $n$ then $p$ divides $\varphi(n)$, so $p = 2$. So $n = 2^a 3^b 5^c 17^d$ with $b, c, d \in \lbrace 0, 1 \rbrace$, and $\varphi(n) = \varphi(2^a) \cdot 2^b \cdot 4^c \cdot 16^d$, where $\varphi(2^a) = 1, 1, 2, 4, 8, 16$ for $a = 0, \dots, 5$.
+
+  - $d = 1$: then $\varphi(2^a) 2^b 4^c = 1$, so $b = c = 0$ and $a \le 1$: $n = 17, 34$.
+  - $d = 0$, $b = c = 1$: $\varphi(2^a) = 2$, $a = 2$: $n = 60$.
+  - $d = 0$, $c = 1$, $b = 0$: $\varphi(2^a) = 4$, $a = 3$: $n = 40$.
+  - $d = 0$, $b = 1$, $c = 0$: $\varphi(2^a) = 8$, $a = 4$: $n = 48$.
+  - $d = 0$, $b = c = 0$: $\varphi(2^a) = 16$, $a = 5$: $n = 32$.
+
+  *Step 2: the six groups.* The units modulo a prime form a cyclic group ([[grp.abelian.finite-subgroup-of-field-cyclic]]), so $(\mathbb{Z}/3)^\times \cong C_2$, $(\mathbb{Z}/5)^\times \cong C_4$, $(\mathbb{Z}/17)^\times \cong C_{16}$. Also $(\mathbb{Z}/2)^\times$ is trivial, $(\mathbb{Z}/4)^\times \cong C_2$, $(\mathbb{Z}/8)^\times \cong C_2 \times C_2$ (all squares are $1$), and $(\mathbb{Z}/16)^\times \cong C_4 \times C_2$ ([[grp.abelian.eg-units-mod-16]]). Splitting each modulus into prime powers ([[grp.products.crt]]):
+
+  - $17$ and $34 = 2 \cdot 17$: $C_{16}$.
+  - $40 = 8 \cdot 5$: $C_2 \times C_2 \times C_4$.
+  - $48 = 16 \cdot 3$: $C_4 \times C_2 \times C_2$.
+  - $60 = 4 \cdot 3 \cdot 5$: $C_2 \times C_2 \times C_4$.
+  - $32$: the solutions of $x^2 \equiv 1$ are $1, 15, 17, 31$, so $|G[2]| = 4$ and a decomposition into cyclic groups has two factors ([[grp.abelian.finite-structure]], part 2): $C_8 \times C_2$ or $C_4 \times C_4$. The class $3$ has order $8$, since $3^2 = 9$, $3^4 = 81 \equiv 17$ and $3^8 \equiv 17^2 = 289 \equiv 1$. So the group is $C_8 \times C_2$.
+
+  *Step 3: the two missing groups.* The list of Step 1 is complete, and neither $C_4 \times C_4$ nor $C_2^4$ occurs in Step 2. For $C_2^4$ there is a second reason: if every unit modulo $n$ has square $1$ then $n$ divides $24$ ([[x.grp.abelian.characters.17]], part (b)), and then $\varphi(n) \le 8$.
+
+  In terms of automorphisms ([[grp.homs.aut-of-cyclic]]): no cyclic group has automorphism group $C_4 \times C_4$ or $C_2^4$.
+source:
+  path: lessons/groups/abelian/13-mixed-sheet.md
+  first: 661
+  last: 694
+solves: x.grp.abelian.mixed-sheet.16
+techniques:
+- atom: tech.argue-one-prime-at-a-time
+  citation: '[[tech.separate-existence-completeness-distinctness]]: Step 1 is completeness of the list
+    of moduli; [[tech.distinguish-by-an-invariant]] for $n = 32$; [[tech.argue-one-prime-at-a-time]] for
+    the others, on the modulus.'
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.separate-existence-completeness-distinctness]]: Step 1 is completeness of the list
+    of moduli; [[tech.distinguish-by-an-invariant]] for $n = 32$; [[tech.argue-one-prime-at-a-time]] for
+    the others, on the modulus.'
+- atom: tech.separate-existence-completeness-distinctness
+  citation: '[[tech.separate-existence-completeness-distinctness]]: Step 1 is completeness of the list
+    of moduli; [[tech.distinguish-by-an-invariant]] for $n = 32$; [[tech.argue-one-prime-at-a-time]] for
+    the others, on the modulus.'
+references:
+- grp.abelian.eg-units-mod-16
+- grp.abelian.finite-structure
+- grp.abelian.finite-subgroup-of-field-cyclic
+- grp.homs.aut-of-cyclic
+- grp.products.crt
+- tech.argue-one-prime-at-a-time
+- tech.distinguish-by-an-invariant
+- tech.separate-existence-completeness-distinctness
+- x.grp.abelian.characters.17
+- x.grp.abelian.invariant-factors.07
+- x.grp.abelian.p-groups.15
+annotations:
+  technique_note:
+  - '[[tech.separate-existence-completeness-distinctness]]: Step 1 is completeness of the list of moduli;
+    [[tech.distinguish-by-an-invariant]] for $n = 32$; [[tech.argue-one-prime-at-a-time]] for the others,
+    on the modulus.'
+  related_uses:
+  - '[[x.grp.abelian.p-groups.15]] finds $(\mathbb{Z}/2^k)^\times$ for every $k$; [[x.grp.abelian.invariant-factors.07]];
+    the example above does order $8$.'

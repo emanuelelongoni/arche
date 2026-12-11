@@ -1,0 +1,29 @@
+id: x.grp.cosets.product-of-subgroups.08.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** Step (4).
+
+  Step (4) assumes that $k$ and $h'$ commute, and nothing in the hypotheses says so. The other steps are sound: (6) is the subgroup test for finite subsets ([[grp.foundations.finite-subgroup-test]]). The claim is false: in $S_3$ with $H = \lbrace e, (1\,2) \rbrace$ and $K = \lbrace e, (1\,3) \rbrace$, take $x = e (1\,3)$ and $y = (1\,2) e$; then $xy = (1\,3)(1\,2) = (1\,2\,3)$, which is not in $HK = \lbrace e, (1\,2), (1\,3), (1\,3\,2) \rbrace$.
+
+  What step (4) needs is weaker than commuting: that $kh'$ can be written as $h''k''$ for some $h'' \in H$ and $k'' \in K$, that is, $KH \subseteq HK$. With that in place of (4), step (5) becomes $xy = h(h''k'')k' = (hh'')(k''k') \in HK$, and the argument proves that $KH \subseteq HK$ makes $HK$ a subgroup when $G$ is finite, which is (b) implies (a) of [[grp.cosets.product-is-subgroup]] for finite groups. Proof B of that theorem proves the same in every group by testing $xy^{-1}$ in place of $xy$, so that it needs no finiteness; Proof A first inverts $KH \subseteq HK$ to get $HK = KH$, then computes $(HK)(HK) = H(KH)K = HK$, which is the repaired steps (3) to (5) done for whole sets.
+source:
+  path: lessons/groups/cosets/04-product-of-subgroups.md
+  first: 564
+  last: 589
+solves: x.grp.cosets.product-of-subgroups.08
+techniques: []
+references:
+- grp.cosets.coset-multiplication-well-defined
+- grp.cosets.false-permuting-means-commuting
+- grp.cosets.product-is-subgroup
+- grp.foundations.finite-subgroup-test
+annotations:
+  technique_note:
+  - None from the registry. Each step is tested against the hypotheses, and the failing step is confirmed
+    by a witness.
+  related_uses:
+  - The same unjustified swap is the flaw to look for in any claim that a set of products is closed; compare
+    [[grp.cosets.false-permuting-means-commuting]], and the product of cosets in [[grp.cosets.coset-multiplication-well-defined]],
+    where the swap is exactly what normality supplies.

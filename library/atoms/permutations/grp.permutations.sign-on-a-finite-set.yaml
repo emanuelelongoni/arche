@@ -1,0 +1,18 @@
+id: grp.permutations.sign-on-a-finite-set
+kind: statement
+cluster: permutations
+status: draft
+body: |-
+  **Theorem (the sign of a permutation of any finite set).** Let $X$ be a finite set with $N \ge 1$ elements, and call a permutation of $X$ that swaps two points of $X$ and fixes the rest a transposition of $X$. Let $\pi \in \operatorname{Sym}(X)$, and let $c(\pi)$ be its number of cycles on $X$, fixed points included.
+
+  1. The parity of the number of factors in a factorisation of $\pi$ into transpositions of $X$ does not depend on the factorisation. So $\operatorname{sgn}_X(\pi) = (-1)^m$, for any factorisation of $\pi$ into $m \ge 0$ transpositions of $X$, is well defined on $\operatorname{Sym}(X)$ (for $N \ge 2$ every permutation of $X$ has such a factorisation).
+  2. For every bijection $\beta : X \to \lbrace 1, \dots, N \rbrace$, $\operatorname{sgn}_X(\pi) = \operatorname{sgn}(\beta\pi\beta^{-1})$, the sign in $S_N$.
+  3. $\operatorname{sgn}_X : \operatorname{Sym}(X) \to \lbrace 1, -1 \rbrace$ is a homomorphism, $-1$ on every transposition of $X$.
+  4. $\operatorname{sgn}_X(\pi) = (-1)^{N - c(\pi)}$; equivalently, $\pi$ is odd exactly when it has an odd number of cycles of even length.
+
+  So the sign of a permutation of positions, residues, cards or subsets is found from its cycles alone, and no numbering of the set needs to be chosen. Where no confusion arises, $\operatorname{sgn}_X$ is written $\operatorname{sgn}$.
+source:
+  path: lessons/groups/permutations/05-sign.md
+  first: 164
+  last: 173
+references: []

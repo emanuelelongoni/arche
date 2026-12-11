@@ -1,0 +1,34 @@
+id: x.grp.free.presentations-of-standard-groups.13.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  **Answer.** R, V, T, P, S. The lines Q and U do not belong.
+
+  (R) reads the second relator. (V) raises it to the $n$-th power: $b a^n b^{-1} = a^{-n}$. (T) computes the same conjugate a second way, from the first relator: $a^n = b^2$ commutes with $b$. (P) compares. (S) concludes: a relator that already holds can be added without changing the normal closure, and the three relators $a^{2n}$, $a^n b^{-2}$, $b a b^{-1} a$ are those of [[grp.free.dicyclic-presentation]].
+
+  (Q) is false: $a$ has order $2n$ in the dicyclic group, and nothing bounds it by $n$. (U) is false: $b^2 = a^n$, which is $e$ only if $a^n = e$; in the dicyclic group $b$ has order $4$. (It is true that conjugation by $b$ has square the identity on $\langle a \rangle$, but that is not what (U) says and it is not needed.)
+
+  Logically (T) could come before (R) and (V); the wording "on the other hand" and "it follows" fixes the order given.
+source:
+  path: lessons/groups/free/09-presentations-of-standard-groups.md
+  first: 1122
+  last: 1149
+solves: x.grp.free.presentations-of-standard-groups.13
+techniques:
+- atom: tech.conjugate-to-a-power-and-collapse
+  citation: '[[tech.conjugate-to-a-power-and-collapse]].'
+references:
+- grp.free.dicyclic-presentation
+- grp.free.false-order-is-the-product-of-exponents
+- grp.free.metacyclic-presentation
+- tech.conjugate-to-a-power-and-collapse
+- x.grp.free.presentations-of-standard-groups.08
+annotations:
+  technique_note:
+  - '[[tech.conjugate-to-a-power-and-collapse]].'
+  related_uses:
+  - The same move shows that $\langle a, b \mid a^m, b^n, bab^{-1} = a^t \rangle$ is smaller than $mn$
+    when $t^n \not\equiv 1$, in [[grp.free.false-order-is-the-product-of-exponents]] and in the proof
+    of [[grp.free.metacyclic-presentation]]. In [[x.grp.free.presentations-of-standard-groups.08]] the
+    relator $c^m$ is redundant for a similar reason.

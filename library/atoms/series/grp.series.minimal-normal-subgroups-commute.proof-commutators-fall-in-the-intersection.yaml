@@ -1,0 +1,37 @@
+id: grp.series.minimal-normal-subgroups-commute.proof-commutators-fall-in-the-intersection
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof of the theorem "inside, or meeting only in $e$".**
+
+  *Idea.* $M \cap L$ is a normal subgroup of $G$ inside $M$, so minimality leaves two possibilities. When the intersection is trivial, every commutator $m l m^{-1} l^{-1}$ lies in it.
+
+  *Part 1.* The intersection $M \cap L$ of two normal subgroups of $G$ is normal in $G$ ([[grp.cosets.normal-intersection-and-product]], part 1), and it is contained in $M$. By minimality of $M$ it is $M$ or $1$. If $M \cap L = M$ then $M \le L$. Suppose $M \cap L = 1$. For $m \in M$ and $l \in L$ the element $m l m^{-1} l^{-1}$ equals $m (l m^{-1} l^{-1})$, a product of two elements of $M$ because $M$ is normal, and it equals $(m l m^{-1}) l^{-1}$, a product of two elements of $L$ because $L$ is normal. So it lies in $M \cap L = 1$, that is, $ml = lm$. (This is [[grp.cosets.disjoint-normals-commute]].) Finally $ML$ is a subgroup in which $M$ and $L$ are normal, $ML$ is their product and $M \cap L = 1$; so $ML$ is the internal direct product of $M$ and $L$ ([[grp.products.internal-direct-product]]).
+
+  *Part 2.* Apply part 1 to $M = M_1$ and $L = M_2$: either $M_1 \le M_2$ or $M_1 \cap M_2 = 1$. If $M_1 \le M_2$, then $M_1$ is a normal subgroup of $G$ contained in $M_2$ and not trivial, so $M_1 = M_2$ by minimality of $M_2$, against the hypothesis. So $M_1 \cap M_2 = 1$, and the rest is part 1. $\blacksquare$
+source:
+  path: lessons/groups/series/08-minimal-normal-subgroups.md
+  first: 306
+  last: 317
+cited_uses:
+- atom: grp.cosets.disjoint-normals-commute
+  citation: '[[grp.cosets.normal-intersection-and-product]], [[grp.cosets.disjoint-normals-commute]],
+    [[grp.products.internal-direct-product]].'
+- atom: grp.cosets.normal-intersection-and-product
+  citation: '[[grp.cosets.normal-intersection-and-product]], [[grp.cosets.disjoint-normals-commute]],
+    [[grp.products.internal-direct-product]].'
+- atom: grp.products.internal-direct-product
+  citation: '[[grp.cosets.normal-intersection-and-product]], [[grp.cosets.disjoint-normals-commute]],
+    [[grp.products.internal-direct-product]].'
+legacy_target: grp.series.minimal-normal-subgroups-commute
+references:
+- grp.cosets.disjoint-normals-commute
+- grp.cosets.normal-intersection-and-product
+- grp.products.internal-direct-product
+- tech.trap-a-commutator-in-two-normal-subgroups
+annotations:
+  uses_note:
+  - '[[grp.cosets.normal-intersection-and-product]], [[grp.cosets.disjoint-normals-commute]], [[grp.products.internal-direct-product]].'
+  packaging:
+  - Direct, with one case ruled out by contradiction in part 2. The move is [[tech.trap-a-commutator-in-two-normal-subgroups]].

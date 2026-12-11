@@ -1,0 +1,34 @@
+id: x.grp.permutations.order-and-cycle-type.21.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answer.** (a) True: for instance $\tau = (1\,3\,5\,7\,9\,2\,4\,6\,8\,10)$ and $k = 5$. (b) False.
+
+  (a) Write a $10$-cycle as $\tau = (a_0\,a_1\,\dots\,a_9)$. By part 1 of [[grp.permutations.power-of-a-cycle]], $\tau^5$ sends $a_i$ to $a_{i+5}$, indices modulo $10$, and so it sends $a_{i+5}$ back to $a_{i+10} = a_i$. Hence
+
+  $$\tau^5 = (a_0\,a_5)(a_1\,a_6)(a_2\,a_7)(a_3\,a_8)(a_4\,a_9),$$
+
+  five disjoint transpositions, as part 2 also says ($\gcd(10, 5) = 5$ cycles of length $2$). To get $\sigma$, put the first points of the transpositions of $\sigma$ in the first half of the bracket and their partners in the second half, in the same order: $a_0, \dots, a_4 = 1, 3, 5, 7, 9$ and $a_5, \dots, a_9 = 2, 4, 6, 8, 10$. This is the $\tau$ above, and $\tau^5 = (1\,2)(3\,4)(5\,6)(7\,8)(9\,10) = \sigma$.
+
+  Which $k$ can occur? By part 2, $\tau^k$ has $\gcd(10, k)$ cycles of length $10/\gcd(10, k)$, so it has the type $2^5$ of $\sigma$ exactly when $\gcd(10, k) = 5$, that is, when $k$ is an odd multiple of $5$. For each such $k$, $k \equiv 5 \pmod{10}$, so $\tau^k = \tau^5 = \sigma$ for the $\tau$ above, since $\tau$ has order $10$.
+
+  (b) Let $\tau$ be any $10$-cycle and $k$ any integer, and put $d = \gcd(10, k)$. By part 2 of [[grp.permutations.power-of-a-cycle]], $\tau^k$ is a product of $d$ disjoint cycles of length $10/d$ on the support of $\tau$, which is all ten points. So either $10/d = 1$ and $\tau^k = e$, or $10/d \ge 2$ and $\tau^k$ moves every point. But $\sigma'$ is not $e$ and fixes $9$ and $10$. So no power of a $10$-cycle is $\sigma'$.
+source:
+  path: lessons/groups/permutations/02-order-and-cycle-type.md
+  first: 899
+  last: 925
+solves: x.grp.permutations.order-and-cycle-type.21
+techniques: []
+references:
+- grp.permutations.power-of-a-cycle
+- grp.permutations.regular-representation
+annotations:
+  technique_note:
+  - None from the registry. Both parts read the cycles of a power off parts 1 and 2 of the theorem on
+    powers of a cycle.
+  related_uses:
+  - Part (b) is the fact that every power of an $n$-cycle in $S_n$ other than $e$ fixes no point, as every
+    element other than $e$ does in the left regular representation of a group ([[grp.permutations.regular-representation]]);
+    here $\langle \tau \rangle$ is a copy of that representation of $C_{10}$. Part (a) reads a power backwards,
+    as Exercise 9(c) does for a single cycle.

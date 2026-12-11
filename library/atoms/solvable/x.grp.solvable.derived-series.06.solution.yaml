@@ -1,0 +1,35 @@
+id: x.grp.solvable.derived-series.06.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  **Answer.** The smallest order is $8$. In $D_4 = \langle r, s \rangle$ (with $r^4 = s^2 = e$, $srs^{-1} = r^{-1}$) take
+
+  $$D_4 \;>\; \lbrace e, r^2, s, r^2 s \rbrace \;>\; \langle s \rangle \;>\; 1 .$$
+
+  *It is an abelian series.* $K = \lbrace e, r^2, s, r^2 s \rbrace$ is closed under products ($r^2$ is central, since $s r^2 s^{-1} = r^{-2} = r^2$), so it is a subgroup of index $2$ in $D_4$, hence normal, with quotient of order $2$. $\langle s \rangle$ has index $2$ in $K$, hence is normal in $K$, with quotient of order $2$. Groups of order $2$ are abelian.
+
+  *$\langle s \rangle$ is not normal in $D_4$.* $r s r^{-1} = r \cdot (s r^{-1} s^{-1}) \cdot s = r \cdot r \cdot s = r^2 s \notin \langle s \rangle$.
+
+  *No smaller group will do.* A group of order $1, 2, 3, 5$ or $7$ is cyclic, a group of order $4$ is abelian ([[grp.pgroups.order-p-squared]]), and a group of order $6$ is cyclic or isomorphic to $S_3$ ([[grp.sylow.order-pq]]). In an abelian group every subgroup is normal. In $S_3$ the subgroups are $1$, $A_3$, $S_3$, which are normal, and three subgroups of order $2$. Suppose some $G_i$ has order $2$, and take the least such $i$; then $i \ge 1$ and $G_{i-1} \ne G_i$, with $G_i \le G_{i-1}$. By Lagrange's theorem $G_{i-1}$ has order divisible by $2$ and is larger than $G_i$, so it has order $6$: $G_{i-1} = S_3$. But a subgroup of order $2$ is not normal in $S_3$ (for example $(1\,2\,3)(1\,2)(1\,2\,3)^{-1} = (2\,3)$), so $G_i \trianglelefteq G_{i-1}$ fails. So every abelian series of $S_3$ has all its terms normal in $S_3$.
+source:
+  path: lessons/groups/solvable/03-derived-series.md
+  first: 509
+  last: 530
+solves: x.grp.solvable.derived-series.06
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]].'
+references:
+- grp.pgroups.order-p-squared
+- grp.series.subnormal-subgroup
+- grp.solvable.supersolvable-group
+- grp.sylow.order-pq
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]].'
+  related_uses:
+  - A subgroup that is reached by such a chain, like $\langle s \rangle$ here, is called subnormal ([[grp.series.subnormal-subgroup]]).
+    That the terms must be normal in $G$, not only in the term before, is what separates [[grp.solvable.supersolvable-group]]
+    from a weaker notion, in `lesson.grp.solvable.supersolvable-groups`.

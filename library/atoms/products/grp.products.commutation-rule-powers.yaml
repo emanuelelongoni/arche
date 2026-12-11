@@ -1,0 +1,15 @@
+id: grp.products.commutation-rule-powers
+kind: statement
+cluster: products
+status: draft
+body: |-
+  **Theorem (moving a power past a power).** Let $a, b$ be elements of a group with $b a b^{-1} = a^t$. Then for every integer $j \ge 0$ and every integer $k$,
+
+  $$b^j\, a^k\, b^{-j} = a^{k t^j}, \quad\text{equivalently}\quad b^j\, a^k = a^{k t^j}\, b^j .$$
+
+  The hypothesis says nothing about $b^{-1} a b$, so $j$ must not be negative here. For instance, among the bijections of the rationals take $a : x \mapsto x + 1$ and $b : x \mapsto 2x$; then $b a b^{-1}$ is $x \mapsto 2(x/2 + 1) = x + 2$, which is $a^2$, but $b^{-1} a b$ is $x \mapsto (2x + 1)/2 = x + \tfrac12$, which is no power of $a$. If $b$ has finite order $m$, a negative $j$ may be replaced by its remainder modulo $m$, which is not negative.
+source:
+  path: lessons/groups/products/07-semidirect-product.md
+  first: 211
+  last: 217
+references: []

@@ -1,0 +1,31 @@
+id: x.grp.linear.order-of-gl.01.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **Answer.**
+
+  - $|GL_2(\mathbb{F}_7)| = 48 \cdot 42 = 2016 = 2^5 \cdot 3^2 \cdot 7$ and $|SL_2(\mathbb{F}_7)| = 336 = 2^4 \cdot 3 \cdot 7$; power of $7$: $7$.
+  - $|GL_3(\mathbb{F}_4)| = 63 \cdot 60 \cdot 48 = 181440 = 2^6 \cdot 3^4 \cdot 5 \cdot 7$ and $|SL_3(\mathbb{F}_4)| = 60480 = 2^6 \cdot 3^3 \cdot 5 \cdot 7$; power of $2$: $2^6$.
+  - $|GL_4(\mathbb{F}_3)| = 80 \cdot 78 \cdot 72 \cdot 54 = 24261120 = 2^9 \cdot 3^6 \cdot 5 \cdot 13$ and $|SL_4(\mathbb{F}_3)| = 12130560 = 2^8 \cdot 3^6 \cdot 5 \cdot 13$; power of $3$: $3^6$.
+
+  By [[grp.linear.order-of-gl]] the factors are $q^n - q^i$ for $i = 0, \dots, n-1$. For $GL_2(\mathbb{F}_7)$: $49 - 1 = 48 = 2^4 \cdot 3$ and $49 - 7 = 42 = 2 \cdot 3 \cdot 7$. For $GL_3(\mathbb{F}_4)$: $64 - 1 = 63 = 3^2 \cdot 7$, $64 - 4 = 60 = 2^2 \cdot 3 \cdot 5$, $64 - 16 = 48 = 2^4 \cdot 3$. For $GL_4(\mathbb{F}_3)$: $81 - 1 = 80 = 2^4 \cdot 5$, $81 - 3 = 78 = 2 \cdot 3 \cdot 13$, $81 - 9 = 72 = 2^3 \cdot 3^2$, $81 - 27 = 54 = 2 \cdot 3^3$. Multiplying the prime powers gives the factorisations. By [[grp.linear.order-of-sl]], divide by $q - 1$, which is $6 = 2 \cdot 3$, $3$ and $2$ respectively.
+
+  The power of the characteristic is $q^{n(n-1)/2}$: $7^1$, $4^3 = 2^6$ and $3^6$, which agrees with the factorisations. For $\mathbb{F}_4$ the characteristic is $2$, not $4$.
+source:
+  path: lessons/groups/linear/02-order-of-gl.md
+  first: 445
+  last: 466
+solves: x.grp.linear.order-of-gl.01
+techniques: []
+references:
+- grp.linear.eg-small-orders
+- grp.linear.order-of-gl
+- grp.linear.order-of-sl
+- grp.sylow.sylow-of-gl
+annotations:
+  technique_note:
+  - None from the registry. The formulas of the two theorems are evaluated and factorised.
+  related_uses:
+  - The power of $p$ is the order of a Sylow $p$-subgroup, found in Exercise 16 and in [[grp.sylow.sylow-of-gl]].
+    The table in [[grp.linear.eg-small-orders]] has the smaller cases.

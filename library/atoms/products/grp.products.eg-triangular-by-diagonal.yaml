@@ -1,0 +1,16 @@
+id: grp.products.eg-triangular-by-diagonal
+kind: example
+cluster: products
+status: draft
+body: |-
+  **Example (triangular matrices, by a retraction).** Let $B$ be the group of invertible upper triangular $n \times n$ matrices over a field $F$, $U$ the subgroup of those with every diagonal entry $1$, and $T$ the subgroup of invertible diagonal matrices ([[grp.linear.unitriangular-normal-in-triangular]]). The diagonal of a product of two upper triangular matrices is the product of their diagonals, so the map $r : B \to B$ that replaces every entry above the diagonal by $0$ is an endomorphism. It is idempotent, its image is $T$ and its kernel is $U$. By the retraction criterion, $B = U \rtimes T$. For $n = 2$, writing $u_b$ for the matrix with rows $(1, b)$ and $(0, 1)$,
+
+  $$\operatorname{diag}(a, d)\; u_b\; \operatorname{diag}(a, d)^{-1} = u_{a b d^{-1}} ,$$
+
+  so $T \cong F^\ast \times F^\ast$ acts on $U \cong (F, +)$ by multiplication by $a d^{-1}$.
+source:
+  path: lessons/groups/products/08-internal-semidirect-product.md
+  first: 480
+  last: 486
+references:
+- grp.linear.unitriangular-normal-in-triangular

@@ -1,0 +1,45 @@
+id: grp.nilpotent.converse-of-lagrange.proof-one-prime-at-a-time
+kind: proof
+cluster: nilpotent
+status: draft
+body: |-
+  **Proof of the theorem on normal subgroups of every order.**
+
+  *Idea.* In each Sylow subgroup take a normal subgroup of the required prime-power order and multiply. For the converse, a normal subgroup of order $|G|_p$ is a normal Sylow subgroup.
+
+  *Part 1.* Let $G$ be nilpotent, $|G| = p_1^{a_1} \cdots p_k^{a_k}$, and $d = p_1^{b_1} \cdots p_k^{b_k}$ with $0 \le b_i \le a_i$. The Sylow subgroup $P_i$ has order $p_i^{a_i}$, so it has a normal subgroup $N_i$ of order $p_i^{b_i}$ ([[grp.pgroups.subgroups-of-every-order]]). By part 2 of [[grp.nilpotent.subgroups-split-over-primes]], $N = N_1 \cdots N_k$ is a subgroup with $N \cap P_i = N_i$, it is the internal direct product of the $N_i$, so $|N| = p_1^{b_1} \cdots p_k^{b_k} = d$, and it is normal in $G$ because each $N_i$ is normal in $P_i$.
+
+  *Part 2.* Let $p$ divide $|G|$ and let $N$ be a normal subgroup of order $|G|_p$. Then $N$ is a Sylow $p$-subgroup of $G$ ([[grp.sylow.first-facts]]), and it is normal. So every Sylow subgroup of $G$ is normal ([[grp.sylow.normal-iff-unique]]), which is condition (e) of [[grp.nilpotent.finite-characterisation]]; hence $G$ is nilpotent. A group with a normal subgroup of every order dividing $|G|$ has in particular one of each order $|G|_p$. $\blacksquare$
+source:
+  path: lessons/groups/nilpotent/06-finite-characterisation.md
+  first: 347
+  last: 358
+cited_uses:
+- atom: grp.nilpotent.finite-characterisation
+  citation: '[[grp.pgroups.subgroups-of-every-order]], [[grp.nilpotent.subgroups-split-over-primes]],
+    [[grp.sylow.first-facts]], [[grp.sylow.normal-iff-unique]], [[grp.nilpotent.finite-characterisation]].'
+- atom: grp.nilpotent.subgroups-split-over-primes
+  citation: '[[grp.pgroups.subgroups-of-every-order]], [[grp.nilpotent.subgroups-split-over-primes]],
+    [[grp.sylow.first-facts]], [[grp.sylow.normal-iff-unique]], [[grp.nilpotent.finite-characterisation]].'
+- atom: grp.pgroups.subgroups-of-every-order
+  citation: '[[grp.pgroups.subgroups-of-every-order]], [[grp.nilpotent.subgroups-split-over-primes]],
+    [[grp.sylow.first-facts]], [[grp.sylow.normal-iff-unique]], [[grp.nilpotent.finite-characterisation]].'
+- atom: grp.sylow.first-facts
+  citation: '[[grp.pgroups.subgroups-of-every-order]], [[grp.nilpotent.subgroups-split-over-primes]],
+    [[grp.sylow.first-facts]], [[grp.sylow.normal-iff-unique]], [[grp.nilpotent.finite-characterisation]].'
+- atom: grp.sylow.normal-iff-unique
+  citation: '[[grp.pgroups.subgroups-of-every-order]], [[grp.nilpotent.subgroups-split-over-primes]],
+    [[grp.sylow.first-facts]], [[grp.sylow.normal-iff-unique]], [[grp.nilpotent.finite-characterisation]].'
+legacy_target: grp.nilpotent.converse-of-lagrange
+references:
+- grp.nilpotent.finite-characterisation
+- grp.nilpotent.subgroups-split-over-primes
+- grp.pgroups.subgroups-of-every-order
+- grp.sylow.first-facts
+- grp.sylow.normal-iff-unique
+annotations:
+  uses_note:
+  - '[[grp.pgroups.subgroups-of-every-order]], [[grp.nilpotent.subgroups-split-over-primes]], [[grp.sylow.first-facts]],
+    [[grp.sylow.normal-iff-unique]], [[grp.nilpotent.finite-characterisation]].'
+  packaging:
+  - Direct.

@@ -1,0 +1,45 @@
+id: x.grp.series.krull-remak-schmidt.16.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  Let $z : G \to Z(G)$ be a homomorphism. Its image is abelian, so $z$ sends every commutator to $e$ and $G' \le \ker z$ ([[grp.solvable.derived-subgroup]]). By hypothesis $Z(G) \le G'$. So $z$ is trivial on $Z(G)$; in particular $z(w(x)) = e$ for every homomorphism $w : G \to Z(G)$ and every $x$.
+
+  **(a), (b)** For homomorphisms $z, w : G \to Z(G)$ and $x \in G$,
+
+  $$(\mathrm{id} + z)\big((\mathrm{id} + w)(x)\big) = x\, w(x)\; z\big(x\, w(x)\big) = x\, w(x)\, z(x)\, z(w(x)) = x\, z(x)\, w(x) .$$
+
+  So $(\mathrm{id} + z) \circ (\mathrm{id} + w) = \mathrm{id} + zw$, where $zw$ is the pointwise product, a homomorphism $G \to Z(G)$ because $Z(G)$ is abelian. Taking $w(x) = z(x)^{-1}$, also a homomorphism into $Z(G)$, gives $(\mathrm{id} + z) \circ (\mathrm{id} + w) = \mathrm{id}$, and in the same way $(\mathrm{id} + w) \circ (\mathrm{id} + z) = \mathrm{id}$. So every $\mathrm{id} + z$ is bijective, which is (a).
+
+  The set $\operatorname{Hom}(G, Z(G))$ is an abelian group under the pointwise product, with the trivial homomorphism as identity. By the displayed formula $z \mapsto \mathrm{id} + z$ is a homomorphism into $\operatorname{Aut}(G)$. Its image is $\operatorname{Aut}_c(G)$ and it is injective, by part 1 of [[grp.series.central-automorphism]]: every central automorphism is $\mathrm{id} + z$ for exactly one $z$, and by (a) every $\mathrm{id} + z$ is a central automorphism.
+
+  **(c)** In $D_4$ the centre $\langle r^2 \rangle$ is the derived subgroup, and in $Q_8$ the centre $\lbrace \pm 1 \rbrace$ is the derived subgroup ([[grp.zoo.d4]], [[grp.zoo.q8]]). In both, $G/G'$ is a Klein four-group and $Z(G) \cong C_2$. A homomorphism $G \to Z(G)$ is the same as a homomorphism $G/G' \to C_2$, and $\operatorname{Hom}(V_4, C_2)$ has $4$ elements, each of which has square the trivial homomorphism. So $\operatorname{Aut}_c(G) \cong \operatorname{Hom}(G, Z(G))$ is a group of order $4$ in which every element has order at most $2$: a Klein four-group.
+source:
+  path: lessons/groups/series/13-krull-remak-schmidt.md
+  first: 1096
+  last: 1123
+solves: x.grp.series.krull-remak-schmidt.16
+techniques:
+- atom: tech.abelianise
+  citation: '[[tech.abelianise]]: a homomorphism into the centre is trivial on $G''$, and this is what
+    makes it trivial on the centre here. [[tech.homomorphisms-to-the-centre]].'
+- atom: tech.homomorphisms-to-the-centre
+  citation: '[[tech.abelianise]]: a homomorphism into the centre is trivial on $G''$, and this is what
+    makes it trivial on the centre here. [[tech.homomorphisms-to-the-centre]].'
+references:
+- grp.pgroups.extraspecial-group
+- grp.series.central-automorphism
+- grp.series.false-every-central-endomorphism-is-an-automorphism
+- grp.solvable.derived-subgroup
+- grp.zoo.d4
+- grp.zoo.q8
+- tech.abelianise
+- tech.homomorphisms-to-the-centre
+- x.grp.series.fitting-lemma.15
+annotations:
+  technique_note:
+  - '[[tech.abelianise]]: a homomorphism into the centre is trivial on $G''$, and this is what makes it
+    trivial on the centre here. [[tech.homomorphisms-to-the-centre]].'
+  related_uses:
+  - '[[grp.series.false-every-central-endomorphism-is-an-automorphism]], where $z \circ z$ is not trivial;
+    [[grp.pgroups.extraspecial-group]], a family of groups whose centre is the derived subgroup; [[x.grp.series.fitting-lemma.15]].'

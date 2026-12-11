@@ -1,0 +1,277 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.nilpotent.nilpotent-groups",
+    "title": "Nilpotent groups and their class",
+    "cluster": "grp.nilpotent",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.nilpotent.central-series-definition",
+        "reason": "The definition of a nilpotent group asks for a central series, and every proof here checks the condition [G_{i+1}, G] <= G_i term by term."
+      },
+      {
+        "id": "grp.nilpotent.upper-central-series",
+        "reason": "Proof B of the theorem on normal subgroups meeting the centre uses that x lies in Z_i exactly when [x, g] lies in Z_{i-1} for every g; Exercise 3 uses Z_{i+1}/Z_i = Z(G/Z_i)."
+      },
+      {
+        "id": "grp.nilpotent.lower-central-series",
+        "reason": "The class is read off the lower central series throughout, and Proof A of the closure theorem, Proof B of the criterion and Proof A of the theorem on normal subgroups compare other chains with it."
+      },
+      {
+        "id": "grp.nilpotent.central-series",
+        "reason": "It gives the equivalence of the three forms of the definition (a central series, Z_c = G, gamma_{c+1} = 1) and the equality of their least lengths."
+      },
+      {
+        "id": "grp.nilpotent.series-terms-characteristic",
+        "reason": "Proof A of the closure theorem, both proofs of the criterion, Proof A that nilpotent groups are solvable, Proof A on inner automorphisms and Exercises 8 and 12 use f(gamma_i(G)) = gamma_i(f(G)) for a homomorphism f, in particular gamma_i(G/N) = gamma_i(G)N/N; the comparison after the closure proofs uses Z_i(G)N/N <= Z_i(G/N); Exercise 3 uses that each Z_i is characteristic, so normal."
+      },
+      {
+        "id": "grp.nilpotent.series-of-products",
+        "reason": "Proof A of the closure theorem computes the lower central series of a direct product factor by factor."
+      },
+      {
+        "id": "grp.solvable.commutator",
+        "reason": "Commutators [x, y] = x^-1 y^-1 x y and commutator subgroups [A, B] are used in every proof; so is [A, B] = [B, A]."
+      },
+      {
+        "id": "grp.solvable.derived-subgroup",
+        "reason": "The class-two case of the theorem on inner automorphisms uses that G/N is abelian exactly when G' <= N."
+      },
+      {
+        "id": "grp.solvable.derived-series",
+        "reason": "The theorem that nilpotent groups are solvable compares the derived series with the lower central series."
+      },
+      {
+        "id": "grp.solvable.solvable-group",
+        "reason": "The same theorem concludes that a nilpotent group is solvable, through the definition by a series with abelian factors."
+      },
+      {
+        "id": "grp.products.direct-product",
+        "reason": "Part 3 of the closure theorem and both proofs of it work in a finite direct product, Exercise 4(b) in an unrestricted infinite one, and the non-example of an infinite direct sum uses the restricted product."
+      },
+      {
+        "id": "grp.homs.first-isomorphism",
+        "reason": "The closure theorem passes from quotients to homomorphic images, and Exercise 11 embeds G/(N cap M) in a product by it."
+      },
+      {
+        "id": "grp.homs.correspondence",
+        "reason": "Proof A of the central-quotient criterion pulls a central series of G/N back to G through the correspondence of subgroups."
+      },
+      {
+        "id": "grp.homs.third-isomorphism",
+        "reason": "Exercise 3 identifies (G/Z_{i-1})/(Z_i/Z_{i-1}) with G/Z_i, and Exercises 2 and 8 identify quotients of quotients."
+      },
+      {
+        "id": "grp.homs.inner-automorphisms",
+        "reason": "Proof A of the theorem on inner automorphisms uses that Inn(G) is isomorphic to G/Z(G)."
+      },
+      {
+        "id": "grp.cosets.centre",
+        "reason": "The centre and its normality are used throughout; a subgroup inside the centre is normal."
+      },
+      {
+        "id": "grp.cosets.quotient-by-centre-cyclic",
+        "reason": "Exercises 7, 8 and 15 use that a group whose quotient by its centre is cyclic is abelian."
+      },
+      {
+        "id": "grp.cosets.lagrange",
+        "reason": "Exercise 2(b) bounds the orders of the proper subgroups of D_8 by Lagrange's theorem."
+      },
+      {
+        "id": "grp.pgroups.order-p-squared",
+        "reason": "The example of groups of order 8 and 16, the false statement that solvable implies nilpotent, Exercise 2(b) and (c) (groups of order 4, and D_8/<r^2> of order 4, are abelian), and Exercises 6 and 16 use that a group of order p^2 (here 4 or 9) is abelian."
+      },
+      {
+        "id": "grp.classification.order-up-to-7",
+        "reason": "Exercises 1(d) and 6 use that a non-abelian group of order 6 is isomorphic to S_3."
+      },
+      {
+        "id": "grp.classification.order-8",
+        "reason": "Exercises 2(b) and 6 use that a group of order 8 is abelian, D_4 or Q_8."
+      },
+      {
+        "id": "grp.classification.order-2p",
+        "reason": "Exercise 6 uses that a group of order 10 is C_10 or D_5."
+      },
+      {
+        "id": "grp.classification.order-12",
+        "reason": "Exercise 6 uses the list of the five groups of order 12."
+      },
+      {
+        "id": "grp.zoo.dn",
+        "reason": "Exercise 7(a) recognises D_4 from a generator of order 4 and an involution that inverts it; Exercise 6 points to it for the data on D_5 and D_6."
+      },
+      {
+        "id": "grp.actions.cauchy",
+        "reason": "Exercise 15 takes an element of each prime order dividing |G|, and Exercise 16 (Steps 3 and 4) a subgroup of order q and an element of order 2."
+      },
+      {
+        "id": "grp.cosets.product-formula",
+        "reason": "Exercise 16, Step 3, counts the product set of two subgroups of order q meeting in e."
+      },
+      {
+        "id": "grp.cosets.product-is-subgroup",
+        "reason": "Exercise 14 uses that HK is a subgroup when H is normal."
+      },
+      {
+        "id": "grp.products.internal-direct-product",
+        "reason": "Exercise 14 recognises HK as the internal direct product of H and K."
+      },
+      {
+        "id": "grp.foundations.no-proper-subgroups",
+        "reason": "Exercise 5(a) concludes that a group with no subgroups other than itself and the trivial one has prime order."
+      },
+      {
+        "id": "grp.foundations.exponent-two-abelian",
+        "reason": "Exercise 12(b) uses that a group in which every element squares to the identity is abelian."
+      },
+      {
+        "id": "grp.foundations.commuting-coprime-orders",
+        "reason": "Exercise 15 multiplies commuting elements of coprime orders to get an element whose order is the product."
+      }
+    ],
+    "techniques": [
+      "tech.restrict-and-project-a-series",
+      "tech.lift-from-a-quotient",
+      "tech.commute-down-a-normal-subgroup",
+      "tech.choose-an-extremal-object",
+      "tech.drop-a-hypothesis",
+      "tech.ask-for-the-converse",
+      "tech.test-against-infinite-groups",
+      "tech.search-the-small-groups-first",
+      "tech.induct-along-a-series",
+      "tech.rule-out-cyclic-central-quotient",
+      "tech.induct-on-nilpotency-class",
+      "tech.subdirect-embedding",
+      "tech.define-the-smallest-such-object",
+      "tech.tabulate-and-guess",
+      "tech.trap-a-commutator-in-two-normal-subgroups",
+      "tech.recognise-a-product-from-inside",
+      "tech.pass-to-quotient-by-centre",
+      "tech.induct-on-the-order",
+      "tech.pass-through-a-characteristic-subgroup"
+    ],
+    "connections": [
+      {
+        "from": "grp.nilpotent.nilpotent-implies-solvable",
+        "rel": "specialises",
+        "to": "grp.solvable.solvable-group",
+        "reason": "A central series is a normal series whose factors are abelian, so every nilpotent group is solvable; S_3 shows the inclusion of classes is strict."
+      },
+      {
+        "from": "grp.nilpotent.normal-meets-centre",
+        "rel": "generalises",
+        "to": "grp.pgroups.normal-meets-centre",
+        "reason": "Finite p-groups are nilpotent (grp.nilpotent.p-groups-nilpotent), so the statement for p-groups is the case of a nilpotent group of prime power order; the proof here uses a series, not the class equation."
+      },
+      {
+        "from": "grp.nilpotent.central-quotient-criterion",
+        "rel": "contrasts-with",
+        "to": "grp.solvable.closure-properties",
+        "reason": "Solvability passes from N and G/N to G for every normal N; nilpotency passes up only when N is central (or lies in some Z_i), and S_3 with N = A_3 shows the difference."
+      },
+      {
+        "from": "grp.nilpotent.class-via-inner-automorphisms",
+        "rel": "uses",
+        "to": "grp.homs.inner-automorphisms",
+        "reason": "Proof A transports the class through the isomorphism Inn(G) = G/Z(G) and the central-quotient criterion."
+      },
+      {
+        "from": "grp.nilpotent.closure-properties",
+        "rel": "same-idea-as",
+        "to": "grp.solvable.closure-properties",
+        "reason": "Both pass a series to a subgroup by intersecting and to a quotient by taking images; for solvable groups the factors must stay abelian, here they must stay central."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/nilpotent_groups.py"
+      ],
+      "attack": {
+        "date": "2026-12-05",
+        "objections": 22,
+        "open": 0,
+        "note": "two rounds: round 1 read the whole lesson; round 2 the 14 changed units and those with an error or gap"
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 95,
+      "last": 111,
+      "text": "# Nilpotent groups and their class\n\nThroughout, $G$ is a group with identity $e$. The conventions are those of [[lesson.grp.nilpotent.central-series]]:\n\n- the commutator of $x, y \\in G$ is $[x, y] = x^{-1} y^{-1} x y$, so $xy = yx [x, y]$, and $[x, y] = e$ exactly when $x$ and $y$ commute;\n- for subgroups $A, B$ of $G$, the subgroup $[A, B]$ is generated by all $[a, b]$ with $a \\in A$, $b \\in B$; since $[a, b]^{-1} = [b, a]$, we have $[A, B] = [B, A]$, and $A \\le A'$ implies $[A, B] \\le [A', B]$;\n- a *central series* of length $n$ is a chain $\\lbrace e \\rbrace = G_0 \\le G_1 \\le \\dots \\le G_n = G$ of subgroups with $[G_{i+1}, G] \\le G_i$ for each $i < n$ ([[grp.nilpotent.central-series-definition]]); each $G_i$ is then normal, because for $x \\in G_{i+1}$ and $g \\in G$ the conjugate $g^{-1} x g = x [x, g]$ lies in $G_{i+1}$;\n- the *upper central series* is $Z_0 = \\lbrace e \\rbrace$ and $Z_{i+1}/Z_i = Z(G/Z_i)$, so that $x \\in Z_{i+1}$ exactly when $[x, g] \\in Z_i$ for every $g \\in G$ ([[grp.nilpotent.upper-central-series]]); $Z_1 = Z(G)$;\n- the *lower central series* is $\\gamma_1 = G$ and $\\gamma_{i+1} = [\\gamma_i, G]$ ([[grp.nilpotent.lower-central-series]]); $\\gamma_2 = G'$, the derived subgroup.\n\nTwo facts from that lesson are used again and again. First ([[grp.nilpotent.central-series]]): if $G$ has a central series of length $n$, its terms satisfy $G_i \\le Z_i$ and $\\gamma_{i+1} \\le G_{n-i}$; consequently $Z_c = G$ if and only if $\\gamma_{c+1} = \\lbrace e \\rbrace$. Second ([[grp.nilpotent.series-terms-characteristic]]): for a homomorphism $f$ out of $G$, $f(\\gamma_i(G)) = \\gamma_i(f(G))$, which is that theorem applied to $f$ as a surjection onto its image; in particular, for $N \\trianglelefteq G$, $\\gamma_i(G/N) = \\gamma_i(G) N / N$. Finally, for $N \\trianglelefteq G$ and $x \\in N$, $g \\in G$, the commutator $[x, g] = x^{-1} (g^{-1} x g)$ lies in $N$.\n\n$D_n$ is the dihedral group of order $2n$, with $D_n = \\langle r, s \\rangle$, $r^n = s^2 = e$, $s r s = r^{-1}$. Permutations compose right to left.\n\n## Two cases first"
+    },
+    {
+      "first": 138,
+      "last": 139,
+      "text": "## Statements"
+    },
+    {
+      "first": 194,
+      "last": 195,
+      "text": "## Proofs"
+    },
+    {
+      "first": 362,
+      "last": 363,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 462,
+      "last": 463,
+      "text": "## Exercises"
+    },
+    {
+      "first": 889,
+      "last": 980,
+      "text": "## Techniques in this lesson\n\n**[[tech.restrict-and-project-a-series]]: intersect a series with a subgroup, or push it to a quotient.** Used here in Proof B of the closure theorem, for central series. Where else: the closure properties of solvable groups ([[grp.solvable.closure-properties]]); composition series of normal subgroups and quotients ([[grp.series.jordan-holder]]).\n\n**[[tech.lift-from-a-quotient]]: solve the problem in $G/N$ and take preimages.** Used here in Proof A of the central-quotient criterion, where a central series of $G/N$ is pulled back. Where else: [[grp.nilpotent.p-groups-nilpotent]] (through the centre); [[grp.pgroups.subgroups-of-every-order]].\n\n**[[tech.commute-down-a-normal-subgroup]]: commute $N$ with $G$ until it vanishes.** Used here in Proof A that normal subgroups meet the centre and in Exercise 10. Where else: [[grp.nilpotent.normaliser-condition]]; [[grp.nilpotent.subgroups-subnormal]].\n\n**[[tech.choose-an-extremal-object]]: take the last non-trivial term, or the first term that meets $N$.** Used here in both proofs that normal subgroups meet the centre. Where else: [[grp.nilpotent.normaliser-condition]] (the largest $i$ with $Z_i \\le H$); [[grp.foundations.order-of-element]].\n\n**[[tech.drop-a-hypothesis]] and [[tech.ask-for-the-converse]].** The false statements drop normality from [[grp.nilpotent.normal-meets-centre]] ([[grp.nilpotent.false-every-subgroup-meets-centre]]), drop centrality from the criterion ([[grp.nilpotent.false-extension-closed]]), drop the bound on the classes of the factors from part 3 of the closure theorem ([[grp.nilpotent.eg-direct-sum-of-dihedral-2-groups]]), and test the converses of two theorems ([[grp.nilpotent.false-solvable-implies-nilpotent]], [[grp.nilpotent.false-normal-meets-centre-converse]]). Exercise 5(d) and the last parts of Exercises 8 and 15 drop \"nilpotent\" in the same way. Where else: [[grp.actions.false-monoid-orbit-stabiliser]]; [[grp.pgroups.false-normal-meets-centre-in-general]].\n\n**[[tech.search-the-small-groups-first]]: try $S_3$, $D_4$, $Q_8$, $A_4$ before anything larger.** $S_3$ is the witness to four of the false statements, $D_4$ to the fifth, and $D_8$, the smallest group of class $3$ among the examples, to the sixth; the converse of the theorem on normal subgroups needs a group of order $24$, and Exercise 16 shows that the search cannot stop earlier. Where else: [[grp.pgroups.false-every-subgroup-meets-centre]]; [[grp.nilpotent.false-upper-equals-lower]].\n\n**[[tech.test-against-infinite-groups]]: check the statement in an infinite group.** Used here in Exercise 4(b) and (c), on infinite products, and in Exercise 12(b), where $D_\\infty$ shows that a finiteness hypothesis is needed. Where else: [[grp.nilpotent.false-infinite-p-groups-nilpotent]]; [[grp.foundations.q-no-maximal-subgroup]].\n\n**[[tech.induct-along-a-series]]: one central factor at a time.** Used here in Exercise 3, inducting on $i$ through $Z_i/Z_{i-1}$. Where else: [[grp.nilpotent.p-groups-nilpotent]]; [[grp.solvable.closure-properties]].\n\n**[[tech.induct-on-nilpotency-class]]: apply the statement to $G/\\gamma_c(G)$ or $G/Z(G)$, of smaller class.** Used here in Exercise 8. Where else: [[grp.nilpotent.normaliser-condition]] (its third proof); [[grp.nilpotent.lower-factors-from-generators]].\n\n**[[tech.pass-to-quotient-by-centre]]: the centre is non-trivial, so $G/Z(G)$ is smaller and still nilpotent.** Used here in Exercise 15, by induction on the order. Where else: [[grp.nilpotent.p-groups-nilpotent]]; [[grp.pgroups.subgroups-of-every-order]].\n\n**[[tech.induct-on-the-order]].** Used here in Exercise 15, together with the previous move. Where else: [[grp.actions.cauchy]] in its inductive proof; [[grp.sylow.existence]].\n\n**[[tech.rule-out-cyclic-central-quotient]]: a cyclic $G/Z(G)$ forces $G$ abelian.** Used here in Exercises 7(b), 8 and 15. Where else: [[grp.pgroups.centre-index-at-least-p-squared]]; [[grp.pgroups.order-p-cubed]].\n\n**[[tech.subdirect-embedding]]: embed $G/(N \\cap M)$ in $G/N \\times G/M$.** Used here in Exercises 11 and 12. Where else: [[grp.nilpotent.fitting-subgroup]]; [[grp.products.crt]].\n\n**[[tech.define-the-smallest-such-object]]: the smallest normal subgroup with nilpotent quotient.** Used here in Exercise 12, where the family is always closed under finite intersections (Exercise 11), and finiteness of $G$ makes finite intersections enough; $D_\\infty$ shows that an infinite intersection can leave the family. Where else: [[grp.solvable.derived-subgroup]]; [[grp.cosets.normal-closure]].\n\n**[[tech.tabulate-and-guess]].** Used here in Exercise 13, on the classes of dihedral, dicyclic and semidihedral groups. Where else: [[x.grp.actions.orbit-stabiliser.14]]; [[grp.nilpotent.dihedral-nilpotent]].\n\n**[[tech.trap-a-commutator-in-two-normal-subgroups]] and [[tech.recognise-a-product-from-inside]].** Used here together in Exercise 14. Where else: [[grp.products.internal-direct-product]]; [[grp.nilpotent.direct-product-of-sylows]].\n\n**[[tech.pass-through-a-characteristic-subgroup]]: the only subgroup of order $q$ in a normal subgroup is normal in $G$.** Used here in Exercise 16, Step 3. Where else: [[grp.sylow.order-pq]]; [[grp.classification.order-12]].\n\nExercises 1, 2, 5, 6 and 9 use none of these techniques. Each says so in its solution, with what it uses in their place.\n\n## Connections\n\n- **What the lesson uses.** The two central series and the theorem relating them, from [[lesson.grp.nilpotent.central-series]]; the facts that the $\\gamma_i$ are carried by homomorphisms and computed factor by factor in products; the isomorphism theorems and the correspondence theorem; and, for the theorem on inner automorphisms, $\\mathrm{Inn}(G) \\cong G/Z(G)$ ([[grp.homs.inner-automorphisms]]).\n- **What it specialises.** Every nilpotent group is solvable ([[grp.nilpotent.nilpotent-implies-solvable]]); the inclusion of classes is strict, by $S_3$.\n- **What it generalises.** The theorem that normal subgroups meet the centre contains the statement for finite $p$-groups ([[grp.pgroups.normal-meets-centre]]), once finite $p$-groups are known to be nilpotent ([[grp.nilpotent.p-groups-nilpotent]], next lesson). The proof here uses a series and no counting.\n- **What it is the same idea as.** The closure of nilpotency under subgroups and quotients is the closure of solvability ([[grp.solvable.closure-properties]]) with \"central\" for \"abelian\"; both are proved by carrying a series across.\n- **What it contrasts with.** Solvability is closed under extensions and nilpotency is not; nilpotency passes up from $G/N$ only when $N$ lies in some $Z_i(G)$ (the criterion and Exercise 3). Solvability survives infinite products of bounded derived length, and nilpotency survives infinite products of bounded class; the example of the infinite direct sum separates the two.\n- **What uses it.** The characterisations of finite nilpotent groups ([[grp.nilpotent.finite-characterisation]]), the normaliser condition ([[grp.nilpotent.normaliser-condition]]) and the Fitting subgroup ([[grp.nilpotent.fitting-subgroup]]) all start from the closure theorem and from the non-triviality of the centre.\n- **What it is easily confused with.** A group with a non-trivial centre, or in which every non-trivial normal subgroup meets the centre in more than the identity, need not be nilpotent ($D_6$, $SL_2(\\mathbb{F}_3)$). A group generated by nilpotent subgroups need not be nilpotent. The class is not the derived length. Each of these is a false statement above with a witness.\n- No connection was looked for outside group theory.\n\n## Check record\n\n**Attack, round 1 (5 December 2026).** A second agent read the whole lesson, front matter to Check record, re-derived every proof and solution, and recomputed the concrete claims by brute force with its own scripts. It found no fault in the pair, the definition, the statements, ten of the twelve proofs, the examples other than the one on groups of order $8$ and $16$, the seven false statements, or Exercises 3, 4, 7, 8, 11, 14, 15 and 16. It raised eighteen objections: four errors, two gaps, two unclear points and ten nits. All eighteen were fixed; none is open, and no unit is disputed. Every unit is now marked `attacked`.\n\n1. [[grp.nilpotent.closure-properties.proof-intersect-and-push-a-central-series]], comparison paragraph (error). It said that neither proof runs with the upper central series. That is false: Proof B runs on any central series, and the upper series is carried into the upper series of a subgroup or quotient, which is all a closure proof needs. *Fixed:* the paragraph now says this, proves $Z_i(G) \\cap H \\le Z_i(H)$, cites $Z_i(G)N/N \\le Z_i(G/N)$, and gives the real reason Proof A uses the lower series (equalities for quotients and products).\n2. [[x.grp.nilpotent.nilpotent-groups.06]], Where else (error). It called $\\mathrm{Dic}_3$ a witness to [[grp.nilpotent.false-proper-subgroups-nilpotent]], whose hypothesis also covers proper quotients, and $\\mathrm{Dic}_3/Z \\cong S_3$ is not nilpotent. *Fixed:* it now says $\\mathrm{Dic}_3$ is not a witness to that unit, and witnesses only the weaker statement about proper subgroups (a Schmidt group).\n3. [[grp.nilpotent.closure-properties]], last paragraph, and the Techniques line on [[tech.drop-a-hypothesis]] (error). They said the number of factors in part 3 must be finite; what is needed is a bound on the classes, as Exercise 4(b) shows. *Fixed:* both now say that the bound on the classes is what is needed and what the infinite direct sum drops; the `assumes` reason for direct products was reworded to match.\n4. Techniques line on [[tech.define-the-smallest-such-object]] (error). It said the family in Exercise 12 is closed under intersections only when it is finite; for $\\mathbb{Z}$ the family is infinite and closed under all intersections. *Fixed:* it now says the family is always closed under finite intersections, that finiteness of $G$ makes those enough, and that $D_\\infty$ shows an infinite intersection can leave the family.\n5. [[grp.nilpotent.nilpotent-implies-solvable.proof-central-factors-are-abelian]] (gap). It proved the inclusion $G^{(i)} \\le \\gamma_{i+1}(G)$ only for nilpotent $G$, though the theorem states it for every group. *Fixed:* the proof now applies its first part to the nilpotent quotient $G/\\gamma_{i+1}(G)$ and pulls the result back, using that a surjection carries the derived series onto the derived series; the comparison paragraph says how this differs from Proof B.\n6. [[grp.nilpotent.eg-groups-of-order-8-and-16]] (gap). The centres of $D_4$, $D_8$, $SD_{16}$, $Q_{16}$, the upper series of $D_8$ and all the series of $SD_{16}$ and $Q_{16}$ were asserted without argument. *Fixed:* the example now computes the centre of $D_4$, the upper series of $D_8$ from $[y, r] = r^2$ for $y \\notin \\langle r \\rangle$, and the series of $SD_{16}$ and $Q_{16}$ from the conjugation formula $g^{-1} a^m g = a^{um}$; the script asserts the new identities.\n7. [[x.grp.nilpotent.nilpotent-groups.02]] (unclear). It was rule-marked, but (a) and (c) have many answers and (b) asked for a proof; Exercise 10 had a similar issue with equivalent fillers. *Fixed:* (b) now asks for two yes-or-no verdicts, with the reason in the solution; the solution says exactly what a marker accepts for (a) and (c), and the script checks the alternative answer named for (a) and the list of quotients accepted for (c). Exercise 10 now says which fillers are accepted, and its last part asks for the choice of $N$ instead of a proof. Exercise 6 now asks for the order of each centre instead of a reason.\n8. The closure theorem and both its proofs (unclear). $G_1$ meant both a term of a central series and a factor of the product, and $c$ was reused in Proof A, part 3. *Fixed:* the factors are now $K_1, \\dots, K_k$ in the theorem and both proofs, and Proof A, part 3 uses $m$.\n9. [[x.grp.nilpotent.nilpotent-groups.09]] (nit). \"The only central series of $A_3$\" ignored repeated terms. *Fixed:* every central series of $A_3$ is described, with the step where it passes from $\\lbrace e \\rbrace$ to $A_3$.\n10. [[x.grp.nilpotent.nilpotent-groups.02]], Where else (nit). The bound $n - 1$ on the class fails for $n = 1$. *Fixed:* \"for $n \\ge 2$\" added.\n11. [[x.grp.nilpotent.nilpotent-groups.05]], part (c) (nit). The trivial group is finite and has no minimal normal subgroup. *Fixed:* \"guaranteed when $G$ is finite and non-trivial, but not in general\".\n12. [[x.grp.nilpotent.nilpotent-groups.13]], What else (nit). It used $n$ for $|A|$ where the rule uses $\\ell$, and the claim \"class $j - 1$\" fails for $D_1$. *Fixed:* $\\ell$ is used throughout, and the claim is restricted to the nilpotent members other than $D_1$; the \"$n = \\infty$\" in Where else became \"$A$ infinite cyclic\".\n13. [[x.grp.nilpotent.nilpotent-groups.12]], Where else (nit). $D_\\infty/\\gamma_1$ is trivial, not $D_1$. *Fixed:* \"for $k \\ge 1$\" added.\n14. Connections (nit). \"Every normal subgroup meets the centre\" fails for the trivial subgroup. *Fixed:* \"every non-trivial normal subgroup meets the centre in more than the identity\".\n15. [[x.grp.nilpotent.nilpotent-groups.06]] and the comparison after [[grp.nilpotent.normal-meets-centre.proof-first-upper-term-meeting-n]] (nit). $\\mathrm{Dic}_3$ was named before its presentation, and $[N, G, \\dots, G]$ was not defined. *Fixed:* the presentation is given in the Answer line, and the subgroup is written $N_m = [\\,[\\dots[N, G], \\dots], G]$.\n16. Front matter, `assumes` (nit). Ids used as warrants in proofs and solutions were missing, and the reason for [[grp.nilpotent.series-terms-characteristic]] named too few uses. *Fixed:* the missing ids were added, each with the exercise or proof that uses it (and [[grp.cosets.lagrange]], cited now in Exercise 2(b)); the reason for the series theorem now lists all its uses, including that each $Z_i$ is characteristic.\n17. Check record (nit). The paragraph on units marked `none` called them proofs, statements and solutions, though two were examples. *Fixed:* no unit is marked `none` any more, and the paragraph below lists the units without `script`, examples included.\n18. [[x.grp.nilpotent.nilpotent-groups.01]], Where else (nit). It said $C_3 \\times S_3$ returns in Exercise 16, which never named it. *Fixed:* Step 4 of Exercise 16 now names $C_3 \\times S_3$ as an instance of its case, with $I = \\lbrace e \\rbrace \\times A_3$.\n\n**Attack, round 2 (5 December 2026).** Another agent read the whole lesson and the list of round-1 changes, and examined the fourteen units changed in round 1: [[grp.nilpotent.closure-properties]], its two proofs, [[grp.nilpotent.normal-meets-centre.proof-first-upper-term-meeting-n]], [[grp.nilpotent.nilpotent-implies-solvable.proof-central-factors-are-abelian]], [[grp.nilpotent.eg-groups-of-order-8-and-16]] and Exercises 2, 5, 6, 9, 10, 12, 13 and 16, together with the front matter, the Techniques and Connections sections and this record. It re-derived every proof and solution on that list, recomputed the concrete claims by brute force with its own script, and found all eighteen round-1 fixes correct. It raised four objections: one gap, one unclear point and two nits. All four were fixed; none is open, and no unit is disputed.\n\n- R2.1. [[x.grp.nilpotent.nilpotent-groups.06]] (gap). The centres of $D_6$ and $\\mathrm{Dic}_3$, which the Answer line gives as orders $2$ and $2$ and on which the non-nilpotency argument depends, were asserted without argument. *Fixed:* the solution now shows that a rotation $r^a$ (or $a^m$) commutes with $s$ (or $x$) exactly when $a$ (or $m$) is $0$ or $3$ modulo $6$, that no element outside the cyclic subgroup of order $6$ commutes with its generator, and that $r^3$ and $a^3$ commute with both generators; the argument for $D_5$ now gives the reason a reflection does not commute with $r$. The script asserts each of these steps.\n- R2.2. [[x.grp.nilpotent.nilpotent-groups.06]], Where else (unclear). It called the statement with only the proper subgroups assumed nilpotent \"weaker\"; since its hypothesis is weaker, it is the stronger statement. *Fixed:* it now says that statement is a stronger claim than that of [[grp.nilpotent.false-proper-subgroups-nilpotent]], because its hypothesis is weaker. (The word \"weaker\" in item 2 of round 1 above records the wording of that fix.)\n- R2.3. [[grp.nilpotent.closure-properties]], last paragraph, with [[x.grp.nilpotent.nilpotent-groups.04]] (nit). The statement cites Exercise 4(b) for products of any number of groups of class at most $c$, but Exercise 4(b) proved only class $2$, by a step special to $D_4$, and said \"the same argument shows\" the rest. *Fixed:* Exercise 4(b) now proves the general case by induction on $i$: every term of an element of $\\gamma_i(P)$ lies in $\\gamma_i$ of its factor, so $\\gamma_{c+1}(P)$ is trivial. The example [[grp.nilpotent.eg-direct-sum-of-dihedral-2-groups]] now cites Exercise 4(b) for the general fact instead of \"a case\". The script checks the inclusion, with equality, for $D_4 \\times D_8$.\n- R2.4. Front matter, `assumes` (nit). The reason for [[grp.zoo.dn]] said the example of groups of order $16$ recognises $D_4$, which it does not; the reason for [[grp.pgroups.order-p-squared]] left out Exercise 2(b) and (c). *Fixed:* the first reason now names Exercise 7(a), and Exercise 6 for the data on $D_5$ and $D_6$; the second now includes Exercise 2(b) and (c).\n\n**Script.** `checks/nilpotent_groups.py` builds every group it checks concretely: permutation groups, $SL_2(\\mathbb{F}_3)$ as matrices over $\\mathbb{Z}/3$, $Q_8$ with Hamilton's product, and dihedral, dicyclic, semidihedral, affine and product groups by explicit multiplication rules on tuples. It computes centres, both central series, derived series, classes and normal subgroups by brute force, and identifies groups by invariants (order, number of elements of order $2$, commutativity). It asserts:\n\n- the pair: the centre, both series and the commutators displayed for $Q_8$ and $S_3$;\n- [[grp.nilpotent.eg-groups-of-order-8-and-16]]: the centres, both series and classes of $D_4$, $Q_8$, $D_8$, $SD_{16}$ and $Q_{16}$; in $D_4$, which rotations commute with $s$ and that no reflection commutes with $r$; in $D_8$, $SD_{16}$ and $Q_{16}$, the identities $g^{-1} a^m g = a^{um}$ and $[a^m, g] = a^{(u-1)m}$ for every $g$ outside the cyclic subgroup of index $2$ and $[y, a] = a^{1-u}$; and the counts $9$, $5$, $1$ of elements of order $2$;\n- [[grp.nilpotent.eg-s3-a4-s4-three-ways]]: centres, lower and derived series, the commutators displayed, and the numbers of subgroups of orders $2$, $3$ and $8$;\n- [[grp.nilpotent.eg-product-of-classes]]: order $320$, class $2$, and $\\gamma_2$;\n- the witnesses to all seven false statements, each shown to satisfy the hypotheses and to fail the conclusion; for $SL_2(\\mathbb{F}_3)$ the list of exactly four normal subgroups, that the one of order $8$ has a single element of order $2$ and consists of the elements of order dividing $4$, and that $G/Z(G)$ has trivial centre;\n- the answers to Exercises 1, 2 (including the alternative $C_3 \\times D_8$ for (a) and the four normal subgroups accepted for (c)), 4 ((a) in full, (b) for a product of three copies of $D_4$ and, for its induction, that the terms of the lower series of $D_4 \\times D_8$ project onto those of the factors, (c) for the classes of the first five factors and the product of the first three, (d) for the groups of class $2$ in the lesson), 6 (the five groups and the orders of their centres, with each step of the argument for the centres of $D_5$, $D_6$ and $\\mathrm{Dic}_3$), 7 (part (a), and that $\\mathrm{Inn}(D_4)$ and $\\mathrm{Inn}(Q_8)$ are abelian of order $4$) and 13 (for $D_n$ with $n \\le 24$, $\\mathrm{Dic}_n$ with $n \\le 12$, $SD_{16}$, $SD_{32}$, $SD_{64}$, and the rule of part (d) on further groups with a cyclic subgroup of index $2$).\n\nIt also asserts instances that do not earn the mark `script`: the iterated commutators of [[grp.nilpotent.eg-direct-sum-of-dihedral-2-groups]] for $k \\le 6$; Exercise 12(a) for $S_3$, $A_4$, $S_4$, $D_6$ and $SL_2(\\mathbb{F}_3)$, and the lower series of $D_\\infty$ through its finite quotients; Exercise 14 for two pairs of normal subgroups; Exercise 15 for several square-free orders; and, for Exercise 16, that each of fourteen non-nilpotent groups of order less than $24$ (all of them, if the classification of groups of those orders is taken as known) has a non-trivial normal subgroup meeting its centre only in $e$. The proof in Exercise 16 does not depend on that list, and the script does not check that the list is complete.\n\nThe units marked `attacked` without `script` are the definition, the statements and the proofs, the examples [[grp.nilpotent.eg-abelian-is-class-one]] and [[grp.nilpotent.eg-direct-sum-of-dihedral-2-groups]] (whose iterated commutators are asserted only as instances, for $k \\le 6$), and the solutions of Exercises 3, 5, 8 to 12 and 14 to 16, whose content is an argument rather than a finite computation. They rest on reading: the writer's and one attacker's."
+    }
+  ],
+  "units": [
+    "grp.nilpotent.pair-q8-and-s3",
+    "grp.nilpotent.nilpotent-group",
+    "grp.nilpotent.closure-properties",
+    "grp.nilpotent.central-quotient-criterion",
+    "grp.nilpotent.normal-meets-centre",
+    "grp.nilpotent.nilpotent-implies-solvable",
+    "grp.nilpotent.class-via-inner-automorphisms",
+    "grp.nilpotent.closure-properties.proof-lower-series-is-functorial",
+    "grp.nilpotent.closure-properties.proof-intersect-and-push-a-central-series",
+    "grp.nilpotent.central-quotient-criterion.proof-pull-back-a-central-series",
+    "grp.nilpotent.central-quotient-criterion.proof-push-the-lower-series-into-n",
+    "grp.nilpotent.normal-meets-centre.proof-commute-down-with-g",
+    "grp.nilpotent.normal-meets-centre.proof-first-upper-term-meeting-n",
+    "grp.nilpotent.nilpotent-implies-solvable.proof-central-factors-are-abelian",
+    "grp.nilpotent.nilpotent-implies-solvable.proof-compare-derived-and-lower-series",
+    "grp.nilpotent.class-via-inner-automorphisms.proof-through-the-central-quotient",
+    "grp.nilpotent.class-via-inner-automorphisms.proof-compose-conjugations",
+    "grp.nilpotent.eg-abelian-is-class-one",
+    "grp.nilpotent.eg-groups-of-order-8-and-16",
+    "grp.nilpotent.eg-s3-a4-s4-three-ways",
+    "grp.nilpotent.eg-product-of-classes",
+    "grp.nilpotent.eg-direct-sum-of-dihedral-2-groups",
+    "grp.nilpotent.false-extension-closed",
+    "grp.nilpotent.false-solvable-implies-nilpotent",
+    "grp.nilpotent.false-proper-subgroups-nilpotent",
+    "grp.nilpotent.false-normal-meets-centre-converse",
+    "grp.nilpotent.false-class-equals-derived-length",
+    "grp.nilpotent.false-generated-by-nilpotent-subgroups",
+    "grp.nilpotent.false-every-subgroup-meets-centre",
+    "x.grp.nilpotent.nilpotent-groups.01",
+    "x.grp.nilpotent.nilpotent-groups.02",
+    "x.grp.nilpotent.nilpotent-groups.03",
+    "x.grp.nilpotent.nilpotent-groups.04",
+    "x.grp.nilpotent.nilpotent-groups.05",
+    "x.grp.nilpotent.nilpotent-groups.06",
+    "x.grp.nilpotent.nilpotent-groups.07",
+    "x.grp.nilpotent.nilpotent-groups.08",
+    "x.grp.nilpotent.nilpotent-groups.09",
+    "x.grp.nilpotent.nilpotent-groups.10",
+    "x.grp.nilpotent.nilpotent-groups.11",
+    "x.grp.nilpotent.nilpotent-groups.12",
+    "x.grp.nilpotent.nilpotent-groups.13",
+    "x.grp.nilpotent.nilpotent-groups.14",
+    "x.grp.nilpotent.nilpotent-groups.15",
+    "x.grp.nilpotent.nilpotent-groups.16"
+  ]
+}

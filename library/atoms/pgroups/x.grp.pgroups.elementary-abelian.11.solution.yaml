@@ -1,0 +1,26 @@
+id: x.grp.pgroups.elementary-abelian.11.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** Step (4). A plane contains $(p^2 - 1)(p^2 - p)$ ordered pairs of independent vectors, not $2$: for $p = 2$ the plane $\lbrace 0, u, v, u + v \rbrace$ is spanned by any two of its three non-zero vectors, in either order, which is $6$ pairs. Dividing by the right number gives $\frac{(p^3 - 1)(p^3 - p)}{(p^2 - 1)(p^2 - p)} = p^2 + p + 1$, which is $7$ for $p = 2$.
+
+  The congruence modulo $p$ does not catch the error for $p = 2$, since $21$ is odd; it does for $p = 3$, where the flawed count gives $312 \equiv 0 \pmod 3$.
+source:
+  path: lessons/groups/pgroups/06-elementary-abelian.md
+  first: 792
+  last: 814
+solves: x.grp.pgroups.elementary-abelian.11
+techniques:
+- atom: tech.count-two-ways
+  citation: '[[tech.count-two-ways]]: the correct version counts pairs (plane, ordered basis of it).'
+references:
+- grp.actions.orbit-stabiliser
+- grp.pgroups.elementary-abelian-subgroup-count
+- tech.count-two-ways
+annotations:
+  technique_note:
+  - '[[tech.count-two-ways]]: the correct version counts pairs (plane, ordered basis of it).'
+  related_uses:
+  - Proof A of [[grp.pgroups.elementary-abelian-subgroup-count]]; the same division by the size of a fibre
+    counts $k$-element subsets in [[grp.actions.orbit-stabiliser]].

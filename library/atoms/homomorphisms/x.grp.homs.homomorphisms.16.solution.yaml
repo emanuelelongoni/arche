@@ -1,0 +1,41 @@
+id: x.grp.homs.homomorphisms.16.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  *Step 1: the map $\varphi(x) = x^{-1} \alpha(x)$ is injective.* Suppose $x^{-1}\alpha(x) = y^{-1}\alpha(y)$. Multiplying on the left by $y$ and on the right by $\alpha(x)^{-1}$ gives $y x^{-1} = \alpha(y)\alpha(x)^{-1} = \alpha(y x^{-1})$, by [[grp.homs.hom-preserves-structure]]. So $y x^{-1}$ is fixed by $\alpha$, hence $y x^{-1} = e$ and $x = y$. ($\varphi$ is not claimed to be a homomorphism.)
+
+  *Step 2: every element has the form $x^{-1}\alpha(x)$.* $\varphi$ is an injective map from the finite set $G$ to itself, so it is surjective.
+
+  *Step 3: $\alpha$ is inversion.* Let $g \in G$ and write $g = x^{-1}\alpha(x)$. Then, using $\alpha(\alpha(x)) = x$,
+
+  $$\alpha(g) = \alpha(x)^{-1}\, \alpha(\alpha(x)) = \alpha(x)^{-1} x = \big(x^{-1}\alpha(x)\big)^{-1} = g^{-1} .$$
+
+  *Step 4: $G$ is abelian.* Inversion equals $\alpha$, which is a homomorphism, and inversion is a homomorphism only for abelian groups (Exercise 2(a)).
+
+  *Step 5: $|G|$ is odd.* If $g^2 = e$ then $\alpha(g) = g^{-1} = g$, so $g = e$. So $G$ has no element of order $2$. A finite group of even order has an element of order $2$, so $|G|$ is odd.
+source:
+  path: lessons/groups/homomorphisms/01-homomorphisms.md
+  first: 761
+  last: 784
+solves: x.grp.homs.homomorphisms.16
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.compare-sizes-to-force-equality]], in Step 2: injectivity of $\varphi$ is proved,
+    and finiteness gives surjectivity.'
+references:
+- grp.actions.orbit-stabiliser.proof-count-fibres
+- grp.foundations.even-order-involution
+- grp.homs.automorphism-group
+- grp.homs.hom-preserves-structure
+- tech.compare-sizes-to-force-equality
+annotations:
+  technique_note:
+  - '[[tech.compare-sizes-to-force-equality]], in Step 2: injectivity of $\varphi$ is proved, and finiteness
+    gives surjectivity.'
+  related_uses:
+  - The existence of an element of order $2$ in a group of even order is [[grp.foundations.even-order-involution]].
+    Automorphisms that fix only $e$ are studied with [[grp.homs.automorphism-group]]; a finite group with
+    such an automorphism of prime order is nilpotent (Thompson's theorem), far beyond this lesson. The
+    count uses $\varphi$ as a map of sets, as in [[grp.actions.orbit-stabiliser.proof-count-fibres]].
+    The conclusions give $\varphi(x)=x^{-2}$ in the abelian group $G$, so $\varphi$ is a homomorphism.

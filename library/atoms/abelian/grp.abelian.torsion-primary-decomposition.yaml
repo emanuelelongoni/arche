@@ -1,0 +1,24 @@
+id: grp.abelian.torsion-primary-decomposition
+kind: statement
+cluster: abelian
+status: draft
+body: |-
+  **Theorem (a torsion group is the direct sum of its primary components).** Let $A$ be an abelian torsion group.
+
+  1. $A$ is the internal direct sum of its primary components $A_p$, $p$ running over all primes.
+  2. For $x \in A$ and a prime $p$, the component of $x$ in $A_p$ is an integer multiple of $x$. So for every subgroup $B$ of $A$, the components of an element of $B$ lie in $B$, and $B$ is the internal direct sum of the subgroups $B \cap A_p = B_p$.
+  3. $A$ is divisible if and only if every $A_p$ is divisible, and $A_p$ is divisible if and only if $pA_p = A_p$.
+  4. For an arbitrary abelian group $D$ that is divisible, the torsion subgroup $T(D)$ is divisible.
+
+  Part 1 is part 4 of [[grp.abelian.primary-decomposition]], which lesson 04 states multiplicatively.
+source:
+  path: lessons/groups/abelian/11-divisible.md
+  first: 225
+  last: 234
+references:
+- grp.abelian.primary-decomposition
+relations:
+- relation: equivalent-to
+  target: grp.abelian.primary-decomposition
+  reason: Part 1 of the theorem on torsion groups is part 4 of the primary decomposition theorem of lesson
+    04, written additively; the proof is the same Bezout argument.

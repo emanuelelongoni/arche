@@ -1,0 +1,47 @@
+id: grp.foundations.elements-of-order-d-in-cyclic.proof-generators-of-the-unique-subgroup
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof A of the count of elements of order $d$: they generate the one subgroup of order $d$.**
+
+  *Idea.* An element of order $d$ generates a subgroup of order $d$; a cyclic group has only one subgroup of each order; so the elements of order $d$ are the generators of that one subgroup, and the theorem on generators counts them.
+
+  *Part 1.* By [[grp.foundations.order-of-power]], $|g^k| = n / \gcd(n, k)$, and $n = \gcd(n, k) \cdot |g^k|$, so $|g^k|$ divides $n$. Every element of $G$ is a power of $g$.
+
+  *Part 3.* Let $d$ be a divisor of $n$ and put $h = g^{n/d}$. By [[grp.foundations.order-of-power]], $|h| = n / \gcd(n, n/d) = n / (n/d) = d$, since $n/d$ divides $n$. So $H = \langle h \rangle$ has $d$ elements ([[grp.foundations.order-of-cyclic-group]], part 1). Let $x \in G$ have order $d$. Then $\langle x \rangle$ is a subgroup of $G$ with $d$ elements, by the same part 1. A cyclic group of order $n$ has only one subgroup of order $d$ ([[grp.foundations.subgroups-of-cyclic]]), so $\langle x \rangle = H$, and $x$ is a generator of $H$. Conversely, a generator $x$ of $H$ satisfies $\langle x \rangle = H$, so $|x| = |H| = d$. Hence the elements of $G$ of order $d$ are exactly the generators of $H$. The group $H = \langle h \rangle$ is cyclic with $|h| = d$, so by part 1 of [[grp.foundations.generators-of-cyclic]] it has exactly $\varphi(d)$ generators. By part 1, no element has an order that does not divide $n$.
+
+  *Part 2.* By part 1 of [[grp.foundations.generators-of-cyclic]] applied to $H$, its generators are the $h^r = g^{r(n/d)}$ with $0 \le r \le d - 1$ and $\gcd(r, d) = 1$. For such $r$ the exponent $k = r(n/d)$ satisfies $0 \le k \le (d-1)(n/d) = n - n/d \le n - 1$. Every element of $G$ is $g^k$ for exactly one $k$ in $0, \dots, n - 1$ ([[grp.foundations.distinct-powers]], part 1), so for $k$ in that range, $|g^k| = d$ if and only if $k$ is one of the numbers $r(n/d)$ just listed. $\blacksquare$
+source:
+  path: lessons/groups/foundations/12-generators-and-totient.md
+  first: 193
+  last: 206
+cited_uses:
+- atom: grp.foundations.distinct-powers
+  citation: '[[grp.foundations.order-of-power]], [[grp.foundations.order-of-cyclic-group]], [[grp.foundations.subgroups-of-cyclic]],
+    [[grp.foundations.generators-of-cyclic]], [[grp.foundations.distinct-powers]].'
+- atom: grp.foundations.generators-of-cyclic
+  citation: '[[grp.foundations.order-of-power]], [[grp.foundations.order-of-cyclic-group]], [[grp.foundations.subgroups-of-cyclic]],
+    [[grp.foundations.generators-of-cyclic]], [[grp.foundations.distinct-powers]].'
+- atom: grp.foundations.order-of-cyclic-group
+  citation: '[[grp.foundations.order-of-power]], [[grp.foundations.order-of-cyclic-group]], [[grp.foundations.subgroups-of-cyclic]],
+    [[grp.foundations.generators-of-cyclic]], [[grp.foundations.distinct-powers]].'
+- atom: grp.foundations.order-of-power
+  citation: '[[grp.foundations.order-of-power]], [[grp.foundations.order-of-cyclic-group]], [[grp.foundations.subgroups-of-cyclic]],
+    [[grp.foundations.generators-of-cyclic]], [[grp.foundations.distinct-powers]].'
+- atom: grp.foundations.subgroups-of-cyclic
+  citation: '[[grp.foundations.order-of-power]], [[grp.foundations.order-of-cyclic-group]], [[grp.foundations.subgroups-of-cyclic]],
+    [[grp.foundations.generators-of-cyclic]], [[grp.foundations.distinct-powers]].'
+legacy_target: grp.foundations.elements-of-order-d-in-cyclic
+references:
+- grp.foundations.distinct-powers
+- grp.foundations.generators-of-cyclic
+- grp.foundations.order-of-cyclic-group
+- grp.foundations.order-of-power
+- grp.foundations.subgroups-of-cyclic
+annotations:
+  uses_note:
+  - '[[grp.foundations.order-of-power]], [[grp.foundations.order-of-cyclic-group]], [[grp.foundations.subgroups-of-cyclic]],
+    [[grp.foundations.generators-of-cyclic]], [[grp.foundations.distinct-powers]].'
+  packaging:
+  - 'Direct: identify a set, then count it with an earlier theorem.'

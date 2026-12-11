@@ -1,0 +1,25 @@
+id: grp.cosets.eg-commuting-fractions
+kind: example
+cluster: cosets
+status: draft
+body: |-
+  **Example (how many pairs commute in $S_3$, $D_4$ and $Q_8$).**
+
+  *$S_3$.* The identity commutes with all $6$ elements. Each 3-cycle has centraliser $A_3$, of order $3$, and each transposition $(a\,b)$ has centraliser $\lbrace e, (a\,b) \rbrace$, of order $2$ ([[grp.cosets.eg-centralisers-in-s3-d4-q8]]). So $|P| = 6 + 3 + 3 + 2 + 2 + 2 = 18$, which is $3 \times 6$ for the $3$ classes of $S_3$, and the fraction of commuting pairs is $18/36 = 1/2$.
+
+  *$D_4$ and $Q_8$.* In each, the two central elements commute with all $8$ elements, and each of the six others has a centraliser of order $4$ (the pair above lists them). So $|P| = 2 \times 8 + 6 \times 4 = 40 = 5 \times 8$, and the fraction is $40/64 = 5/8$: both groups meet the bound of [[grp.cosets.commuting-probability]], as they must, since in each $[G : Z(G)] = 8/2 = 4$.
+
+  | Group | Order | Order of centre | Classes | Commuting pairs | Fraction |
+  |---|---|---|---|---|---|
+  | $S_3$ | 6 | 1 | 3 | 18 | 1/2 |
+  | $D_4$ | 8 | 2 | 5 | 40 | 5/8 |
+  | $Q_8$ | 8 | 2 | 5 | 40 | 5/8 |
+
+  For $S_3$ the intermediate bound $n(n+z)/2 = 6 \cdot 7/2 = 21$ is not reached: it would need every non-central centraliser to have index $2$, and the centralisers of the transpositions have index $3$. Exercise 1 continues the table.
+source:
+  path: lessons/groups/cosets/13-quotient-by-centre.md
+  first: 338
+  last: 352
+references:
+- grp.cosets.commuting-probability
+- grp.cosets.eg-centralisers-in-s3-d4-q8

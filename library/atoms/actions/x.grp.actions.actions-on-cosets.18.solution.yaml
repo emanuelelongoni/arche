@@ -1,0 +1,55 @@
+id: x.grp.actions.actions-on-cosets.18.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  (a) By [[grp.actions.maps-between-coset-spaces]], $|(S_3/K)^L|$ is the number of cosets $aK$ with $a^{-1}La \le K$. With columns $K = 1, C_2, C_3, S_3$:
+
+  | $L$ | $K = 1$ | $K = C_2$ | $K = C_3$ | $K = S_3$ |
+  |---|---|---|---|---|
+  | $1$ | $6$ | $3$ | $2$ | $1$ |
+  | $C_2$ | $0$ | $1$ | $0$ | $1$ |
+  | $C_3$ | $0$ | $0$ | $2$ | $1$ |
+  | $S_3$ | $0$ | $0$ | $0$ | $1$ |
+
+  The first row counts the points. In the row of $C_2$: $(1\,2)$ fixes one of the three points of $S_3/C_2$, by the pair; it moves both cosets of $C_3$, being odd; and it fixes no element of $S_3/1 = S_3$. In the row of $C_3$: a $3$-cycle fixes no point of $\lbrace 1, 2, 3 \rbrace$, and $C_3$ is normal, so it fixes both of its own cosets.
+
+  (b) An entry is non-zero exactly when $L$ lies in a conjugate of $K$ ([[grp.actions.maps-between-coset-spaces]], part 3), so with the subgroups listed by increasing order, every entry below the diagonal is zero: the table is triangular. The diagonal entry for $K$ counts the cosets $aK$ with $a^{-1}Ka \le K$; as $a^{-1}Ka$ has the same finite order as $K$, this says $a^{-1}Ka = K$, that is $a \in N_{S_3}(K)$. So the diagonal entry is the number of cosets of $K$ inside $N_{S_3}(K)$, which is $[N_{S_3}(K) : K]$ (the same count is [[grp.actions.cosets-fixed-by-a-subgroup]] in a later lesson): $6, 1, 2, 1$. None is zero.
+
+  (c) By [[grp.actions.decomposition-into-orbits]], $X \cong a \cdot S_3/1 \sqcup b \cdot S_3/C_2 \sqcup c \cdot S_3/C_3 \sqcup d \cdot S_3/S_3$ for whole numbers $a, b, c, d$, and $X$ is determined by them. A point of a disjoint union is fixed by $L$ exactly when it is fixed in its piece, so each number $|X^L|$ is a weighted sum along the row of $L$ in the table, with weights $a, b, c, d$:
+
+  $$|X^{S_3}| = d, \quad |X^{C_3}| = 2c + d, \quad |X^{C_2}| = b + d, \quad |X^{1}| = 6a + 3b + 2c + d .$$
+
+  Read from the first equation to the last, these give $d$, then $c$, then $b$, then $a$. Because the table is triangular with non-zero diagonal, the four numbers $|X^L|$ determine $a, b, c, d$, and so determine $X$.
+
+  (d) No. Without the equation for $S_3$, the system $6a + 3b + 2c + d = 0$, $b + d = 0$, $2c + d = 0$ has the non-zero solution $(a, b, c, d) = (-1, 2, 1, -2)$. Splitting it into its positive and negative parts gives two actions on $8$ points:
+
+  $$X = 2 \cdot S_3/C_2 \sqcup S_3/C_3, \qquad Y = S_3/1 \sqcup 2 \cdot S_3/S_3 .$$
+
+  In both, $e$ fixes $8$ points, a transposition fixes $2$ (one in each copy of $S_3/C_2$, against the two single points), and a $3$-cycle fixes $2$ (the two cosets of $C_3$, against the two single points). But $X$ has orbits of sizes $3, 3, 2$ and $Y$ of sizes $6, 1, 1$.
+
+  What else a reader might find: the same argument works for every finite group $G$. List one subgroup from each conjugacy class in order of size; the table of numbers $|(G/K)^L|$ is triangular with diagonal entries $[N_G(K) : K]$, so the numbers $|X^L|$, one for each class of subgroups, always determine $X$. The question is how many of the subgroups are needed. For $S_3$ and for $V_4$ ([[grp.actions.false-equal-fixed-point-counts-isomorphic]]) the cyclic subgroups are not enough; for cyclic groups they are, because every subgroup is cyclic (Exercise 19).
+source:
+  path: lessons/groups/actions/04-actions-on-cosets.md
+  first: 989
+  last: 1032
+solves: x.grp.actions.actions-on-cosets.18
+techniques:
+- atom: tech.interpret-the-fixed-points
+  citation: '[[tech.tabulate-and-guess]], [[tech.interpret-the-fixed-points]].'
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.tabulate-and-guess]], [[tech.interpret-the-fixed-points]].'
+references:
+- grp.actions.cosets-fixed-by-a-subgroup
+- grp.actions.decomposition-into-orbits
+- grp.actions.false-equal-fixed-point-counts-isomorphic
+- grp.actions.maps-between-coset-spaces
+- grp.actions.p-subgroup-normaliser-congruence.proof-fixed-cosets
+- tech.interpret-the-fixed-points
+- tech.tabulate-and-guess
+annotations:
+  technique_note:
+  - '[[tech.tabulate-and-guess]], [[tech.interpret-the-fixed-points]].'
+  related_uses:
+  - The witness of [[grp.actions.false-equal-fixed-point-counts-isomorphic]] is the same construction
+    for $V_4$. Counting the points fixed by a subgroup as the cosets it fixes is also [[grp.actions.p-subgroup-normaliser-congruence.proof-fixed-cosets]].

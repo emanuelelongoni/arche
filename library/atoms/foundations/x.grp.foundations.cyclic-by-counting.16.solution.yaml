@@ -1,0 +1,55 @@
+id: x.grp.foundations.cyclic-by-counting.16.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answer.** (a) $Q_8$. (b) The group of pairs $\mathbb{Z}/3 \times Q_8$, of order $24$. (c) $\mathbb{Q}$ under addition. (d) There is none. (e) $V_4$, with $d = 2$; also $Q_8$, with $d = 4$, and $S_3$, with $d = 2$.
+
+  (a) In $Q_8$ the solutions of $x^2 = 1$ are $\pm 1$ ([[grp.foundations.eg-square-roots-of-minus-one-in-q8]]).
+
+  (b) Let $G$ be the set of pairs $(a, u)$ with $a \in \mathbb{Z}/3$ and $u \in Q_8$, multiplied coordinatewise; it is a group of order $24$ ([[grp.products.direct-product]]). The $m$-th power of $(a, u)$ is $(ma, u^m)$, which is the identity $(0, 1)$ exactly when $3$ divides $ma$ and $u^m = 1$.
+
+  - $m = 2$: $2a = 0$ in $\mathbb{Z}/3$ forces $a = 0$, and $u^2 = 1$ forces $u = \pm 1$. Two solutions.
+  - $m = 3$: $3a = 0$ always, and $u^3 = 1$ forces $u = 1$, since the order of $u$ is $1$, $2$ or $4$ and divides $3$. Three solutions.
+  - $m = p \ge 5$ prime: $pa = 0$ forces $a = 0$ and $u^p = 1$ forces $u = 1$. One solution.
+
+  $G$ is not cyclic: $(a, u)^{12} = (12a, (u^4)^3) = (0, 1)$ for every element, so no element has order $24$. Any other correct answer is accepted by the same three checks; there is one of order $12$ ([[grp.zoo.dic3]]).
+
+  (c) In $\mathbb{Q}$, $d x = 0$ has the one solution $0$, and $\mathbb{Q}$ is not cyclic ([[grp.foundations.false-counting-criterion-infinite]]). $\mathbb{Q}/\mathbb{Z}$ and the group of pairs $\mathbb{Z} \times \mathbb{Z}$ are other answers.
+
+  (d) The divisors of $8$ are $1, 2, 4, 8$, so such a group would satisfy condition 4 of [[grp.foundations.cyclic-by-counting]] and be cyclic.
+
+  (e) The numbers of solutions for the divisors $d$ of the order are: $V_4$: $1, 4, 4$ for $d = 1, 2, 4$; $Q_8$: $1, 2, 8, 8$ for $d = 1, 2, 4, 8$; $S_3$: $1, 4, 3, 6$ for $d = 1, 2, 3, 6$. In each list exactly one number exceeds its $d$.
+source:
+  path: lessons/groups/foundations/14-cyclic-by-counting.md
+  first: 858
+  last: 893
+solves: x.grp.foundations.cyclic-by-counting.16
+techniques:
+- atom: tech.compute-order-as-lcm
+  citation: '[[tech.search-the-small-groups-first]] in (a) and (e); [[tech.test-against-infinite-groups]]
+    in (c). In (b) the order of a pair is computed coordinate by coordinate, which is [[tech.compute-order-as-lcm]].'
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]] in (a) and (e); [[tech.test-against-infinite-groups]]
+    in (c). In (b) the order of a pair is computed coordinate by coordinate, which is [[tech.compute-order-as-lcm]].'
+- atom: tech.test-against-infinite-groups
+  citation: '[[tech.search-the-small-groups-first]] in (a) and (e); [[tech.test-against-infinite-groups]]
+    in (c). In (b) the order of a pair is computed coordinate by coordinate, which is [[tech.compute-order-as-lcm]].'
+references:
+- grp.foundations.cyclic-by-counting
+- grp.foundations.eg-square-roots-of-minus-one-in-q8
+- grp.foundations.false-counting-criterion-infinite
+- grp.foundations.false-prime-exponents-suffice
+- grp.products.direct-product
+- grp.products.order-in-product
+- grp.zoo.counterexamples
+- grp.zoo.dic3
+- tech.compute-order-as-lcm
+- tech.search-the-small-groups-first
+- tech.test-against-infinite-groups
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]] in (a) and (e); [[tech.test-against-infinite-groups]] in (c).
+    In (b) the order of a pair is computed coordinate by coordinate, which is [[tech.compute-order-as-lcm]].'
+  related_uses:
+  - '[[grp.foundations.false-prime-exponents-suffice]]; [[grp.products.order-in-product]]; [[grp.zoo.counterexamples]].'

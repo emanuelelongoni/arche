@@ -1,0 +1,83 @@
+id: grp.sylow.sylow-of-gl.proof-flag-stabiliser
+kind: proof
+cluster: sylow
+status: draft
+body: |-
+  **Proof B of the theorem on $GL_n$: a $p$-group fixes a flag.**
+
+  *Idea.* A group of $p$-power order acting on $\mathbb{F}_q^n$, a set of $q^n$ vectors, fixes a non-zero vector, because the number of fixed vectors is $0$ modulo $p$ and $0$ is one of them; passing to quotient spaces, it fixes a whole complete flag. The stabiliser of a flag is a conjugate of $B$, whose $p$-subgroups all lie in the conjugate of $U$. The order of $G$ comes out as the number of flags times $|B|$, so no basis is counted; and no Sylow theorem is used, under either formulation of the definition of a Sylow $p$-subgroup ([[grp.sylow.sylow-subgroup]]).
+
+  *Step 1: every $p$-subgroup $Q$ of $G$ fixes a complete flag.* By induction on $n$. For $n = 1$ a complete flag is the empty chain, and there is nothing to prove. Let $n \ge 2$. $Q$ acts on the $q^n$ vectors of $V = \mathbb{F}_q^n$. By [[grp.actions.fixed-point-congruence]], the number of vectors fixed by every element of $Q$ is congruent to $q^n \equiv 0$ modulo $p$. The zero vector is fixed, so at least $p \ge 2$ vectors are fixed; let $v \ne 0$ be one, and $W_1 = \langle v \rangle$. Each $g \in Q$ carries $W_1$ to itself, so it acts on the quotient space $V/W_1$, of dimension $n - 1$, by $w + W_1 \mapsto gw + W_1$. The image of $Q$ in the group of invertible linear maps of $V/W_1$ has order dividing $|Q|$, so it is a $p$-group, and by induction it fixes a complete flag of $V/W_1$. The preimages in $V$ of its subspaces, together with $W_1$, form a complete flag of $V$ fixed by $Q$.
+
+  *Step 2: $U$ fixes only the standard flag.* By induction on $n$; for $n = 1$ there is only the empty flag. Let $n \ge 2$ and let $W_1 \subset \dots$ be a complete flag fixed by $U$, with $W_1 = \langle v \rangle$. For $u \in U$, $uv = \lambda v$ for some $\lambda \in \mathbb{F}_q$. Let $m$ be the largest index with $v_m \ne 0$. The $m$-th entry of $uv$ is $v_m + \sum_{t > m} u_{mt} v_t = v_m$, so $\lambda = 1$: every $u \in U$ fixes $v$. For $1 \le i \le n - 1$, let $E_{i,i+1}$ be the matrix with $1$ in row $i$ and column $i + 1$ and $0$ elsewhere; the matrix $u = I + E_{i,i+1}$ lies in $U$ and $uv - v = v_{i+1} e_i$, so $v_{i+1} = 0$. Hence $v \in \langle e_1 \rangle$ and $W_1 = V_1$. On $V / V_1$, with the basis given by the images of $e_2, \dots, e_n$, the matrices of $U$ act as all the upper unitriangular $(n-1) \times (n-1)$ matrices (delete the first row and column). By induction, the images of $W_2, \dots, W_{n-1}$ form the standard flag of $V/V_1$, so $W_j = V_j$ for every $j$.
+
+  *Step 3: counting flags, and part 1.* $G$ acts on the complete flags by $g \cdot (W_1 \subset \dots \subset W_{n-1}) = (gW_1 \subset \dots \subset gW_{n-1})$. The action is transitive. Given a complete flag $W_1 \subset \dots \subset W_{n-1}$, put $W_0 = 0$ and $W_n = \mathbb{F}_q^n$, and choose $w_j \in W_j$ outside $W_{j-1}$ for $1 \le j \le n$. By induction on $j$, the vectors $w_1, \dots, w_j$ are linearly independent and span $W_j$: $w_j$ is not in $W_{j-1}$, the span of the earlier ones, and $W_j$ has dimension $j$. So the matrix $h$ with columns $w_1, \dots, w_n$ is invertible, and since $h e_i = w_i$ it carries $V_j$ onto $W_j$ for every $j$: it carries the standard flag $F_0$ to the given one. The stabiliser of $F_0$ is $B$, by the flag description ([[grp.linear.triangular-and-diagonal-groups]]). So, by [[grp.actions.orbit-stabiliser-finite-count]], $|G|$ is the number of complete flags times $|B|$.
+
+  The number of complete flags of an $n$-dimensional space over $\mathbb{F}_q$ is $\prod_{i=1}^{n} (q^i - 1)/(q - 1)$, by induction on $n$. For $n = 1$ there is one flag, the empty chain, and the product is $1$. For $n \ge 2$: the line $W_1$ may be any of the $(q^n - 1)/(q - 1)$ lines, since each line holds $q - 1$ of the $q^n - 1$ non-zero vectors. A subspace containing $W_1$ is the preimage of its image in $V/W_1$, so the complete flags of $V$ that begin with a given $W_1$ correspond to the complete flags of $V/W_1$, a space of dimension $n - 1$; by induction there are $\prod_{i=1}^{n-1} (q^i - 1)/(q - 1)$ of them.
+
+  An upper triangular matrix is invertible exactly when its diagonal entries are non-zero, since its determinant is their product; so $|B| = (q - 1)^n q^{n(n-1)/2}$, with $q - 1$ choices for each diagonal entry and $q$ for each entry above the diagonal. Hence
+
+  $$|G| = \prod_{i=1}^{n} \frac{q^i - 1}{q - 1} \cdot (q - 1)^n q^{n(n-1)/2} = q^{n(n-1)/2} \prod_{i=1}^{n} (q^i - 1) .$$
+
+  Each $q^i - 1$ with $i \ge 1$ is $-1$ modulo $p$, so the full power of $p$ in $|G|$ is $q^{n(n-1)/2}$. That is $|U|$, since the $n(n-1)/2$ entries of a unitriangular matrix above the diagonal are free. So $U$ is a Sylow $p$-subgroup ([[grp.sylow.first-facts]], part (c)), and part 1 is proved.
+
+  *Step 4: every $p$-subgroup of $B$ lies in $U$.* Let $Q \le B$ have $p$-power order. The homomorphism $\delta$ from $B$ to its diagonal entries has kernel $U$ ([[grp.linear.unitriangular-normal-in-triangular]]) and takes values in a group of order $(q - 1)^n$, which is prime to $p$. The order of $\delta(Q)$ divides $|Q|$, a power of $p$, and $(q-1)^n$, so $\delta(Q)$ is trivial and $Q \le U$. (This also shows directly that $U$ is contained in no larger $p$-subgroup, a Sylow $p$-subgroup in the sense of formulation A: a $p$-subgroup containing $U$ fixes a complete flag by Step 1, which $U$ then fixes too, so by Step 2 it is $F_0$; the $p$-subgroup lies in $B$, hence in $U$. The rest of the proof does not need this remark.)
+
+  *Step 5: all the Sylow $p$-subgroups, their number and the normaliser.* Let $P$ be any Sylow $p$-subgroup. By Step 1, $P$ fixes some complete flag, which is $gF_0$ for some $g \in G$ by the transitivity in Step 3. Then $g^{-1} P g$ fixes $F_0$, so it lies in $B$, and by Step 4 in $U$. So $g^{-1} P g = U$, whichever formulation of the definition is used: in formulation B, $g^{-1}Pg$ has the full $p$-power order, which by Step 3 is $|U|$; in formulation A, $g^{-1}Pg$ is a maximal $p$-subgroup (if a $p$-subgroup $Q$ contains it, then $gQg^{-1}$ is a $p$-subgroup containing $P$, so it is $P$, and $Q = g^{-1}Pg$), and it lies in the $p$-subgroup $U$. So $P = gUg^{-1}$. A flag $F$ is fixed by $gUg^{-1}$ exactly when $g^{-1}F$ is fixed by $U$, so by Step 2 $P$ fixes exactly one flag, $gF_0$. So sending $P$ to the flag it fixes is well defined; it carries $hPh^{-1}$ to $h$ applied to that flag; it is onto, since $gF_0$ is the flag of $gUg^{-1}$; and it is injective, since the argument just given shows that a Sylow subgroup fixing $gF_0$ equals $gUg^{-1}$. So $n_p(G)$ is the number of complete flags, the product found in Step 3. Taking $P = U$: $hUh^{-1}$ is the Sylow subgroup whose flag is $hF_0$, so $hUh^{-1} = U$ exactly when $hF_0 = F_0$, that is, when $h \in B$. So $N_G(U) = B$. $\blacksquare$
+source:
+  path: lessons/groups/sylow/05-sylow-in-concrete-groups.md
+  first: 299
+  last: 326
+cited_uses:
+- atom: grp.actions.fixed-point-congruence
+  citation: '[[grp.actions.fixed-point-congruence]], [[grp.actions.orbit-stabiliser]], [[grp.linear.triangular-and-diagonal-groups]],
+    [[grp.linear.unitriangular-normal-in-triangular]], [[grp.sylow.first-facts]], [[grp.cosets.lagrange]]
+    (in Steps 1 and 4), [[grp.sylow.sylow-subgroup]] (both formulations, in Step 5).'
+- atom: grp.actions.orbit-stabiliser-finite-count
+  citation: '[[grp.actions.fixed-point-congruence]], [[grp.actions.orbit-stabiliser-finite-count]], [[grp.linear.triangular-and-diagonal-groups]],
+    [[grp.linear.unitriangular-normal-in-triangular]], [[grp.sylow.first-facts]], [[grp.cosets.lagrange]]
+    (in Steps 1 and 4), [[grp.sylow.sylow-subgroup]] (both formulations, in Step 5).'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.actions.fixed-point-congruence]], [[grp.actions.orbit-stabiliser]], [[grp.linear.triangular-and-diagonal-groups]],
+    [[grp.linear.unitriangular-normal-in-triangular]], [[grp.sylow.first-facts]], [[grp.cosets.lagrange]]
+    (in Steps 1 and 4), [[grp.sylow.sylow-subgroup]] (both formulations, in Step 5).'
+- atom: grp.linear.triangular-and-diagonal-groups
+  citation: '[[grp.actions.fixed-point-congruence]], [[grp.actions.orbit-stabiliser]], [[grp.linear.triangular-and-diagonal-groups]],
+    [[grp.linear.unitriangular-normal-in-triangular]], [[grp.sylow.first-facts]], [[grp.cosets.lagrange]]
+    (in Steps 1 and 4), [[grp.sylow.sylow-subgroup]] (both formulations, in Step 5).'
+- atom: grp.linear.unitriangular-normal-in-triangular
+  citation: '[[grp.actions.fixed-point-congruence]], [[grp.actions.orbit-stabiliser]], [[grp.linear.triangular-and-diagonal-groups]],
+    [[grp.linear.unitriangular-normal-in-triangular]], [[grp.sylow.first-facts]], [[grp.cosets.lagrange]]
+    (in Steps 1 and 4), [[grp.sylow.sylow-subgroup]] (both formulations, in Step 5).'
+- atom: grp.sylow.first-facts
+  citation: '[[grp.actions.fixed-point-congruence]], [[grp.actions.orbit-stabiliser]], [[grp.linear.triangular-and-diagonal-groups]],
+    [[grp.linear.unitriangular-normal-in-triangular]], [[grp.sylow.first-facts]], [[grp.cosets.lagrange]]
+    (in Steps 1 and 4), [[grp.sylow.sylow-subgroup]] (both formulations, in Step 5).'
+- atom: grp.sylow.sylow-subgroup
+  citation: '[[grp.actions.fixed-point-congruence]], [[grp.actions.orbit-stabiliser]], [[grp.linear.triangular-and-diagonal-groups]],
+    [[grp.linear.unitriangular-normal-in-triangular]], [[grp.sylow.first-facts]], [[grp.cosets.lagrange]]
+    (in Steps 1 and 4), [[grp.sylow.sylow-subgroup]] (both formulations, in Step 5).'
+legacy_target: grp.sylow.sylow-of-gl
+references:
+- grp.actions.fixed-point-congruence
+- grp.actions.orbit-stabiliser-finite-count
+- grp.cosets.lagrange
+- grp.linear.triangular-and-diagonal-groups
+- grp.linear.unitriangular-normal-in-triangular
+- grp.sylow.first-facts
+- grp.sylow.sylow-subgroup
+annotations:
+  uses_note:
+  - '[[grp.actions.fixed-point-congruence]], [[grp.actions.orbit-stabiliser-finite-count]], [[grp.linear.triangular-and-diagonal-groups]],
+    [[grp.linear.unitriangular-normal-in-triangular]], [[grp.sylow.first-facts]], [[grp.cosets.lagrange]]
+    (in Steps 1 and 4), [[grp.sylow.sylow-subgroup]] (both formulations, in Step 5).'
+  packaging:
+  - Induction on $n$ in Steps 1 and 2 and in the count of flags; then direct.
+relations:
+- relation: specialises
+  target: grp.linear.p-subgroups-fix-a-vector
+  reason: Step 1 of the proof shows that every p-subgroup of GL_n(F_q) fixes a non-zero vector and a complete
+    flag, and with Steps 3 and 4 (the flag is gF_0, and a p-subgroup of gBg^-1 lies in gUg^-1) that it
+    is conjugate into U; that statement says the same for a finite p-subgroup of GL_n(F) over any field
+    F of characteristic p, so these steps are its case F = F_q, with the fixed vector found by the same
+    fixed-point congruence.

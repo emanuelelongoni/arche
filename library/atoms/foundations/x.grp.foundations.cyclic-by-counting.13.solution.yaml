@@ -1,0 +1,38 @@
+id: x.grp.foundations.cyclic-by-counting.13.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answer.** (a) $\omega, \ \omega^2 = \omega + 1, \ \omega^3 = 1$. In $F_8$:
+
+  $$t, \quad t^2, \quad t^3 = t + 1, \quad t^4 = t^2 + t, \quad t^5 = t^2 + t + 1, \quad t^6 = t^2 + 1, \quad t^7 = 1 .$$
+
+  (b) In $F_4^\times$ the elements $\omega$ and $\omega + 1$ have order $3$; in $F_8^\times$ all six elements other than $1$ have order $7$. So there are $2$ and $6$ generators. (c) Every non-zero element except $1$.
+
+  (a) In $F_4$: $\omega^3 = \omega \cdot \omega^2 = \omega^2 + \omega = (\omega + 1) + \omega = 1$, because $2\omega = 0$. In $F_8$, multiplying by $t$ each time and replacing $t^3$ by $t + 1$: $t^4 = t^2 + t$; $t^5 = t^3 + t^2 = t^2 + t + 1$; $t^6 = t^3 + t^2 + t = t^2 + 2t + 1 = t^2 + 1$; $t^7 = t^3 + t = 2t + 1 = 1$.
+
+  (b) The three powers of $\omega$ are the three non-zero elements of $F_4$, and the seven powers of $t$ are the seven non-zero elements of $F_8$. So every non-zero element is a power $t^s$ and has the inverse $t^{7-s}$ (respectively $\omega^{3-s}$): the non-zero elements form a group, cyclic of order $3$, respectively $7$. In a cyclic group of prime order $q$ every element other than $e$ has order $q$ ([[grp.foundations.elements-of-order-d-in-cyclic]]: the order divides $q$), so every such element is a generator: $\varphi(3) = 2$ and $\varphi(7) = 6$.
+
+  (c) The group of non-zero elements has $31$ elements, and $31$ is prime. The order of an element divides $31$ by [[grp.foundations.order-divides-group-order]], so an element other than $1$ has order $31$ and generates the group ([[grp.foundations.order-of-cyclic-group]]).
+
+  For these three fields the group of non-zero elements has prime order, and no theorem about fields is needed to see that it is cyclic. The field with nine elements is the first case in which the root bound does real work ([[grp.foundations.eg-units-of-the-field-with-nine-elements]]): a group of order $8$ need not be cyclic.
+source:
+  path: lessons/groups/foundations/14-cyclic-by-counting.md
+  first: 776
+  last: 808
+solves: x.grp.foundations.cyclic-by-counting.13
+techniques: []
+references:
+- grp.abelian.finite-subgroup-of-field-cyclic
+- grp.foundations.eg-generators-of-c5-and-c4
+- grp.foundations.eg-units-of-the-field-with-nine-elements
+- grp.foundations.elements-of-order-d-in-cyclic
+- grp.foundations.no-proper-subgroups
+- grp.foundations.order-divides-group-order
+- grp.foundations.order-of-cyclic-group
+annotations:
+  technique_note:
+  - None from the registry. The solution computes powers and then uses that an element order divides the
+    order of the group.
+  related_uses:
+  - '[[grp.foundations.no-proper-subgroups]]; [[grp.abelian.finite-subgroup-of-field-cyclic]]; [[grp.foundations.eg-generators-of-c5-and-c4]].'

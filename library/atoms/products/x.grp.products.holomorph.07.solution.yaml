@@ -1,0 +1,60 @@
+id: x.grp.products.holomorph.07.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** (a) False. (b) True. (c) True. (d) True.
+
+  (a) Witness: $G = S_3$. By [[grp.products.holomorph-of-complete-group]], $\operatorname{Hol}(S_3) \cong S_3 \times S_3$. The map $(g, h) \mapsto (h, g)$ is an automorphism of $S_3 \times S_3$ that exchanges the two normal subgroups $S_3 \times \lbrace e \rbrace$ and $\lbrace e \rbrace \times S_3$. An inner automorphism carries every normal subgroup to itself. So this automorphism is not inner. (The centre of $S_3 \times S_3$ is trivial, so a trivial centre of the holomorph does not help either. Inside $\mathrm{Sym}(S_3)$ the exchange is conjugation by the inversion map, which exchanges $L$ and $R$.)
+
+  (b) By part 3 of [[grp.products.aut-of-coprime-product]], every automorphism of $G \times H$ is $\alpha \times \beta : (g, h) \mapsto (\alpha(g), \beta(h))$ for exactly one pair $\alpha \in \operatorname{Aut}(G)$, $\beta \in \operatorname{Aut}(H)$, and $(\alpha \times \beta)(\alpha' \times \beta') = \alpha\alpha' \times \beta\beta'$. Define
+
+  $$\Omega : \operatorname{Hol}(G) \times \operatorname{Hol}(H) \to \operatorname{Hol}(G \times H), \qquad \bigl((g, \alpha), (h, \beta)\bigr) \mapsto \bigl((g, h),\ \alpha \times \beta\bigr) .$$
+
+  It is a bijection, because every element of the target is $((g, h), \alpha \times \beta)$ for exactly one quadruple. It is a homomorphism: the product of $((g, \alpha), (h, \beta))$ and $((g', \alpha'), (h', \beta'))$ is $((g\alpha(g'), \alpha\alpha'), (h\beta(h'), \beta\beta'))$, which $\Omega$ sends to $((g\alpha(g'), h\beta(h')),\ \alpha\alpha' \times \beta\beta')$; and in $\operatorname{Hol}(G \times H)$,
+
+  $$\bigl((g, h), \alpha \times \beta\bigr)\bigl((g', h'), \alpha' \times \beta'\bigr) = \bigl((g, h)\,(\alpha(g'), \beta(h')),\ \alpha\alpha' \times \beta\beta'\bigr),$$
+
+  which is the same element. Without coprimality the statement is false ([[grp.products.false-holomorph-of-product]]).
+
+  (c) By [[grp.products.semidirect-abelian-iff]], $\operatorname{Hol}(G) = G \rtimes \operatorname{Aut}(G)$ is abelian only if $G$ is abelian and the action is trivial, which here means that every automorphism of $G$ is the identity map. Since $G$ is abelian, $x \mapsto x^{-1}$ is an automorphism ([[grp.homs.inversion-automorphism]]), so $x = x^{-1}$ for all $x$: every non-identity element has order $2$. Then $G$ is a vector space over $\mathbb{F}_2$ ([[grp.pgroups.elementary-abelian]]). If it had two different non-zero elements $u, v$, these would be linearly independent, and a basis containing them would give a linear bijection that exchanges $u$ and $v$ and fixes the other basis vectors, an automorphism other than the identity. (For an infinite group the basis exists by Zorn's lemma, [[grp.order.zorn]].) So $G$ has at most one non-zero element.
+
+  (d) By [[grp.products.semidirect-direct-iff-trivial-action]], the complement $\widehat{A}$ of $\widehat{G}$ is normal exactly when the action is trivial, that is, when $a(g) = g$ for all $a \in \operatorname{Aut}(G)$ and $g \in G$. That says every automorphism is the identity.
+source:
+  path: lessons/groups/products/11-holomorph.md
+  first: 883
+  last: 917
+solves: x.grp.products.holomorph.07
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.distinguish-by-an-invariant]] in (a), in the form "an inner automorphism preserves
+    each normal subgroup"; [[tech.search-the-small-groups-first]] to find the witness. Parts (b) to (d)
+    apply theorems of earlier lessons directly.'
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.distinguish-by-an-invariant]] in (a), in the form "an inner automorphism preserves
+    each normal subgroup"; [[tech.search-the-small-groups-first]] to find the witness. Parts (b) to (d)
+    apply theorems of earlier lessons directly.'
+references:
+- grp.homs.automorphism-group
+- grp.homs.inversion-automorphism
+- grp.order.zorn
+- grp.pgroups.elementary-abelian
+- grp.products.aut-of-coprime-product
+- grp.products.endomorphisms-as-matrices
+- grp.products.false-holomorph-of-product
+- grp.products.holomorph-of-complete-group
+- grp.products.semidirect-abelian-iff
+- grp.products.semidirect-direct-iff-trivial-action
+- grp.products.wreath-product
+- tech.distinguish-by-an-invariant
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.distinguish-by-an-invariant]] in (a), in the form "an inner automorphism preserves each normal
+    subgroup"; [[tech.search-the-small-groups-first]] to find the witness. Parts (b) to (d) apply theorems
+    of earlier lessons directly.'
+  related_uses:
+  - The exchange automorphism of $G \times G$ reappears as the top group of the wreath product $G \wr
+    C_2$ ([[grp.products.wreath-product]]); the groups with no automorphism but the identity are found
+    in the same way wherever $\operatorname{Aut}$ is discussed ([[grp.homs.automorphism-group]]); automorphisms
+    of products that do not respect the factors are the subject of [[grp.products.endomorphisms-as-matrices]].

@@ -1,0 +1,31 @@
+id: x.grp.cosets.quotient-group.20.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** Five of each, matched by $H \mapsto H/Z$, the set of cosets of $Z$ inside $H$.
+
+  $D_4/Z$ is a four-group with elements $Z$, $rZ$, $sZ$, $rsZ$ ([[grp.cosets.eg-quotients-by-centre-d4-q8]]). Its subgroups are the trivial one, the three of order $2$ ($\lbrace Z, rZ \rbrace$, $\lbrace Z, sZ \rbrace$, $\lbrace Z, rsZ \rbrace$) and the whole group.
+
+  The subgroups of $D_4$ containing $Z$ are $Z$; $\langle r \rangle = \lbrace e, r, r^2, r^3 \rbrace$; $\lbrace e, r^2, s, r^2 s \rbrace$; $\lbrace e, r^2, rs, r^3 s \rbrace$; and $D_4$. (A subgroup of order $2$ containing $Z$ is $Z$; one of order $4$ containing $r^2$ is one of the three listed, by the list of subgroups of $D_4$.)
+
+  Matching: $Z \mapsto \lbrace Z \rbrace$, $\langle r \rangle \mapsto \lbrace Z, rZ \rbrace$, $\lbrace e, r^2, s, r^2 s \rbrace \mapsto \lbrace Z, sZ \rbrace$, $\lbrace e, r^2, rs, r^3 s \rbrace \mapsto \lbrace Z, rsZ \rbrace$, $D_4 \mapsto D_4/Z$. Conversely each subgroup of the quotient is matched with the union of its cosets. The orders upstairs are $2$ times the orders downstairs.
+source:
+  path: lessons/groups/cosets/11-quotient-group.md
+  first: 916
+  last: 935
+solves: x.grp.cosets.quotient-group.20
+techniques:
+- atom: tech.lift-from-a-quotient
+  citation: '[[tech.lift-from-a-quotient]].'
+references:
+- grp.cosets.eg-quotients-by-centre-d4-q8
+- grp.homs.correspondence
+- grp.zoo.d4-subgroup-lattice
+- tech.lift-from-a-quotient
+annotations:
+  technique_note:
+  - '[[tech.lift-from-a-quotient]].'
+  related_uses:
+  - The general statement is the correspondence theorem ([[grp.homs.correspondence]]); the list of subgroups
+    of $D_4$ is [[grp.zoo.d4-subgroup-lattice]].

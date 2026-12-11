@@ -1,0 +1,21 @@
+id: grp.series.false-isomorphic-chief-factors-are-g-isomorphic.witness
+kind: witness
+cluster: series
+status: draft
+body: |-
+  $G = S_3 \times C_3$, with $x = ((1\,2\,3), e)$, $w = ((1\,2), e)$ and $y = (e, z)$ for a generator $z$ of $C_3$. The subgroups $M_1 = \langle x \rangle = A_3 \times 1$ and $M_2 = \langle y \rangle = 1 \times C_3$ are normal of order $3$, hence minimal normal, so $M_1/1$ and $M_2/1$ are chief factors, both cyclic of order $3$. But $w x w^{-1} = x^{-1}$, so $M_1$ is not central, while $M_2 \le Z(G)$ is central. A $G$-isomorphism $\varphi : M_1 \to M_2$ would give $\varphi(x^{-1}) = \varphi(w \cdot x) = w \cdot \varphi(x) = \varphi(x)$, so $\varphi(x)^2 = e$ and $\varphi(x) = e$, which is impossible. (Equally: their centralisers differ, $\langle x, y \rangle$ of order $9$ against $G$, contradicting part 4 of [[grp.series.chief-factor-centraliser-properties]].) The two chief series $G > \langle x, y \rangle > M_1 > 1$ and $G > \langle x, y \rangle > M_2 > 1$ both have factors $C_2, C_3, C_3$; the chief Jordan–Hölder theorem matches the bottom factor $M_1$ of the first with the *middle* factor $\langle x, y \rangle / M_2$ of the second, which is also inverted by $w$.
+
+  *Where the argument fails.* A chief factor carries the action of $G$, and the theorem for chief series asserts that this finer information is an invariant. Isomorphism as groups forgets it.
+
+  *$18$ is the least order of a witness.* Let $X$ and $Y$ be chief factors of a finite group $G$ that are isomorphic as groups and not $G$-isomorphic. Fix a chief series of $G$. By part 2 of [[grp.series.chief-jordan-holder]], $X$ is $G$-isomorphic to one of its factors and $Y$ to another one (not the same, as $X \not\cong_G Y$). The order of $G$ is the product of the orders of the factors of the series ([[grp.series.order-from-factors]]), so $|X|^2 = |X| \cdot |Y|$ divides $|G|$. Next, $X$ and $Y$ are not both central: if they were, both would have prime order (part 3 of [[grp.series.chief-factor-centraliser-properties]]), $G$ would fix every element of each, and every isomorphism of groups $X \to Y$ would be a $G$-isomorphism. Say $X$ is not central. Then $G/C_G(X)$ is a non-trivial group isomorphic to a subgroup of $\operatorname{Aut}(X)$, so $|X| \ge 3$, and $|G/C_G(X)|$ divides $|G|$. If $|X| = 3$, then $|\operatorname{Aut}(X)| = 2$ ([[grp.zoo.cn-automorphisms]]), so $2$ divides $|G|$ as well as $9$, and $|G| \ge 18$. If $|X| = 4$, then $16$ divides $|G|$; and $|G| = 16$ is impossible, because every chief factor of a group of order $16$ has order $2$ ([[grp.pgroups.minimal-normal-order-p]], applied to $G/K$); so $|G| \ge 32$. If $|X| \ge 5$, then $|G| \ge 25$.
+source:
+  path: lessons/groups/series/09-chief-series.md
+  first: 498
+  last: 508
+refutes: grp.series.false-isomorphic-chief-factors-are-g-isomorphic
+references:
+- grp.pgroups.minimal-normal-order-p
+- grp.series.chief-factor-centraliser-properties
+- grp.series.chief-jordan-holder
+- grp.series.order-from-factors
+- grp.zoo.cn-automorphisms

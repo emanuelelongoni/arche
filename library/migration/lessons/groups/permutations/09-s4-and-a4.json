@@ -1,0 +1,326 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.permutations.s4-and-a4",
+    "title": "S_4 and A_4: normal subgroups and the missing subgroup of order 6",
+    "cluster": "grp.permutations",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.permutations.conjugacy-is-cycle-type",
+        "reason": "The classes of S_4 are its five cycle types; the pair, both proofs of the list of normal subgroups of S_4, the first proof that V is normal, the false statements in S_4 and S_5 and Exercises 1, 3, 8 and 12 use it."
+      },
+      {
+        "id": "grp.permutations.conjugation-relabels",
+        "reason": "Every conjugate in the lesson is computed by applying the conjugator to the entries of each cycle; in particular the pair, Proof B of the list of normal subgroups, Proof C that A_4 has no subgroup of order 6, the false statements about Klein four-groups and Exercises 2, 5, 9 and 12."
+      },
+      {
+        "id": "grp.permutations.eg-conjugacy-classes-of-s4",
+        "reason": "The class sizes 1, 6, 3, 8, 6 of S_4 are the input to Proof A of the list of normal subgroups and to Exercise 8."
+      },
+      {
+        "id": "grp.permutations.eg-class-splitting-a4",
+        "reason": "The classes of A_4 (sizes 1, 3, 4, 4, the two classes of 3-cycles being inverse to each other) are used in both proofs of the list of normal subgroups of A_4, in Proofs B and C that A_4 has no subgroup of order 6, and in Exercises 2 and 5."
+      },
+      {
+        "id": "grp.permutations.alternating-group",
+        "reason": "A_4 is the kernel of the sign on S_4, a normal subgroup of index 2 whose elements are the even permutations; used throughout."
+      },
+      {
+        "id": "grp.permutations.an-generated-by-3-cycles",
+        "reason": "Proof B of the list of normal subgroups uses that the eight 3-cycles generate A_4."
+      },
+      {
+        "id": "grp.permutations.generators-of-sn",
+        "reason": "Proof B of the list of normal subgroups uses that the transpositions generate S_4; Exercise 2 uses that (1 2) and (1 2 3 4) generate S_4."
+      },
+      {
+        "id": "grp.permutations.unique-subgroup-of-index-two",
+        "reason": "Part (c) of Exercise 10 uses that A_4 is the only subgroup of index 2 in S_4."
+      },
+      {
+        "id": "grp.permutations.order-from-cycle-type",
+        "reason": "The orders of the elements of A_4 (1, 2 and 3) are used in the proof of the list of subgroups of A_4, in Proof D, and in Exercises 9 and 15."
+      },
+      {
+        "id": "grp.cosets.normal-subgroup",
+        "reason": "The definition of a normal subgroup, in the form \"g h g^-1 lies in H for all g and h\", is unwound in the proof that a subgroup is normal exactly when it is a union of classes."
+      },
+      {
+        "id": "grp.cosets.normal-union-of-classes",
+        "reason": "The forward half of the first theorem of the lesson is this theorem of the cosets cluster."
+      },
+      {
+        "id": "grp.cosets.conjugate",
+        "reason": "Conjugacy is an equivalence relation, so the classes partition the group; the proof of the first theorem uses this."
+      },
+      {
+        "id": "grp.cosets.lagrange",
+        "reason": "The order of a normal subgroup divides the order of the group; the proofs of the lists of subgroups and normal subgroups and many solutions bound orders this way."
+      },
+      {
+        "id": "grp.cosets.index-two-normal",
+        "reason": "Proofs A, B and C that A_4 has no subgroup of order 6 start from the fact that a subgroup of index 2 is normal; so do Exercises 9 and 16."
+      },
+      {
+        "id": "grp.cosets.index-two-contains-squares",
+        "reason": "Proof A that A_4 has no subgroup of order 6 uses that a subgroup of index 2 contains every square."
+      },
+      {
+        "id": "grp.cosets.quotient-group",
+        "reason": "Proof A that A_4 has no subgroup of order 6 squares cosets in the quotient of order 2; the theorem on S_4/V is about quotient groups."
+      },
+      {
+        "id": "grp.cosets.product-formula",
+        "reason": "Proof C that A_4 has no subgroup of order 6, Proof B on S_4/V, and Exercises 10 and 13 use |HK| = |H||K| / |H cap K|."
+      },
+      {
+        "id": "grp.cosets.product-is-subgroup",
+        "reason": "Proof C and Proof B on S_4/V use that HN is a subgroup when N is normal."
+      },
+      {
+        "id": "grp.cosets.prime-order-cyclic",
+        "reason": "A_4/V has order 3, so it is cyclic; subgroups of orders 2 and 3 are cyclic in the list of subgroups of A_4."
+      },
+      {
+        "id": "grp.cosets.centre",
+        "reason": "Exercise 5(d) uses that an element is central exactly when its class has one element; Proof C uses the same fact for an element of a normal subgroup of order 2."
+      },
+      {
+        "id": "grp.cosets.normaliser",
+        "reason": "Exercise 12 finds the normaliser of each subgroup of S_4 and counts conjugates as its index."
+      },
+      {
+        "id": "grp.cosets.core",
+        "reason": "Exercise 13 identifies V as the core of a subgroup of order 8, the intersection of its conjugates."
+      },
+      {
+        "id": "grp.actions.action",
+        "reason": "The pair and the proofs through the three pairings let S_4 act on a set of three objects, which gives a homomorphism to the symmetric group of that set."
+      },
+      {
+        "id": "grp.actions.orbit-stabiliser",
+        "reason": "Exercise 7 finds the order of the stabiliser of a pairing, and Exercise 12 counts the conjugates of a subgroup as the index of its normaliser."
+      },
+      {
+        "id": "grp.actions.cauchy",
+        "reason": "Exercise 9, the false statement about groups of even order and Exercise 16 take elements of prime order from Cauchy's theorem."
+      },
+      {
+        "id": "grp.pgroups.subgroups-of-every-order",
+        "reason": "The false statement about groups of even order and Exercise 16 use that a group of prime power order has a subgroup of each order dividing its order."
+      },
+      {
+        "id": "grp.permutations.sym-depends-only-on-cardinality",
+        "reason": "Proof A of the theorem on S_4/V uses that the symmetric group of a three-element set is a copy of S_3."
+      },
+      {
+        "id": "grp.homs.homomorphism",
+        "reason": "The action on the pairings and conjugation on V are homomorphisms; Exercise 11 counts homomorphisms."
+      },
+      {
+        "id": "grp.homs.kernel-normal",
+        "reason": "Proof B that V is normal shows that V is a kernel."
+      },
+      {
+        "id": "grp.homs.first-isomorphism",
+        "reason": "Proof A of the theorem on S_4/V and the solutions of Exercises 11 and 14 identify a quotient with the image of a homomorphism."
+      },
+      {
+        "id": "grp.homs.correspondence",
+        "reason": "Exercises 6 and 13 match the subgroups of S_4 containing V with the subgroups of S_4/V."
+      },
+      {
+        "id": "grp.homs.simple-group",
+        "reason": "The statement that A_4 is not simple uses the definition of a simple group."
+      },
+      {
+        "id": "grp.homs.automorphism-group",
+        "reason": "Exercise 14 identifies S_4/V with the automorphism group of V; Exercise 11 counts the automorphisms of S_3."
+      },
+      {
+        "id": "grp.classification.order-up-to-7",
+        "reason": "Proof D uses that a group of order 6 is cyclic or isomorphic to S_3."
+      },
+      {
+        "id": "grp.classification.order-12",
+        "reason": "Exercises 15 and 16 run through the five groups of order 12."
+      },
+      {
+        "id": "grp.permutations.order-twice-odd",
+        "reason": "Part (d) of Exercise 16 uses that a group of order 2m with m odd has a subgroup of index 2."
+      },
+      {
+        "id": "grp.permutations.normal-subgroups-of-sn",
+        "reason": "The false statement that S_5 maps onto S_4 is explained, after its witness, by the normal subgroups of S_n for n at least 5."
+      },
+      {
+        "id": "grp.zoo.d4",
+        "reason": "Exercise 4 uses the relations of the dihedral group of order 8."
+      },
+      {
+        "id": "grp.zoo.dic3",
+        "reason": "Exercise 15 uses the dicyclic group of order 12."
+      }
+    ],
+    "techniques": [
+      "tech.build-normal-subgroups-from-classes",
+      "tech.catch-one-generator-and-conjugate",
+      "tech.build-a-set-to-act-on",
+      "tech.show-normal-as-a-kernel",
+      "tech.identify-a-quotient-by-a-surjection",
+      "tech.recognise-a-product-from-inside",
+      "tech.distinguish-by-an-invariant",
+      "tech.conjugate-by-relabelling",
+      "tech.check-on-generators",
+      "tech.combine-all-conjugates",
+      "tech.count-by-successive-choices",
+      "tech.compare-sizes-to-force-equality",
+      "tech.lift-from-a-quotient",
+      "tech.list-the-possible-kernels",
+      "tech.act-by-conjugation-on-subgroups",
+      "tech.act-on-normal-subgroup-by-automorphisms",
+      "tech.count-elements-by-order",
+      "tech.search-the-small-groups-first",
+      "tech.ask-for-the-converse"
+    ],
+    "connections": [
+      {
+        "from": "grp.permutations.normal-iff-union-of-classes",
+        "rel": "uses",
+        "to": "grp.cosets.normal-union-of-classes",
+        "reason": "The forward half and the count are that theorem; the lesson adds the converse for subgroups, which the lists of normal subgroups use to confirm each candidate."
+      },
+      {
+        "from": "grp.cosets.false-converse-of-lagrange",
+        "rel": "uses",
+        "to": "grp.permutations.a4-no-subgroup-of-order-6",
+        "reason": "A_4 has order 12 and no subgroup of order 6, so it witnesses that a divisor of the order need not be the order of a subgroup."
+      },
+      {
+        "from": "grp.permutations.a4-no-subgroup-of-order-6",
+        "rel": "contrasts-with",
+        "to": "grp.actions.cauchy",
+        "reason": "Every prime divisor of the order of a finite group is the order of an element, and so of a subgroup; the composite divisor 6 of 12 is not the order of any subgroup of A_4."
+      },
+      {
+        "from": "grp.permutations.normal-subgroups-of-s4",
+        "rel": "contrasts-with",
+        "to": "grp.permutations.normal-subgroups-of-sn",
+        "reason": "For n at least 5 the normal subgroups of S_n are 1, A_n and S_n; S_4 has the extra normal subgroup V, because its three products of two disjoint transpositions with e are closed under products."
+      },
+      {
+        "from": "grp.permutations.a4-not-simple",
+        "rel": "contrasts-with",
+        "to": "grp.permutations.a5-simple",
+        "reason": "The class sizes 1, 3, 4, 4 of A_4 contain the sum 1 + 3 = 4, which divides 12; the class sizes of A_5 contain no such sum other than 1 and 60."
+      },
+      {
+        "from": "grp.permutations.s4-modulo-v4",
+        "rel": "equivalent-to",
+        "to": "grp.zoo.s4-quotient-by-v4",
+        "reason": "The same statement, S_4/V isomorphic to S_3 with the point stabiliser as a complement, is in the data sheet of S_4; both proofs here have counterparts there."
+      },
+      {
+        "from": "grp.permutations.a4-no-subgroup-of-order-6.proof-index-two-contains-every-square",
+        "rel": "uses",
+        "to": "grp.cosets.index-two-contains-squares",
+        "reason": "The proof puts every 3-cycle, a square in A_4, into a subgroup of index 2."
+      },
+      {
+        "from": "grp.permutations.false-normal-in-normal-in-a4",
+        "rel": "illuminates",
+        "to": "grp.cosets.false-normality-transitive",
+        "reason": "The chain of a subgroup of order 2 in V in A_4 is a witness that normality is not transitive, and it shows why, since conjugation by A_4 permutes the three subgroups of order 2 of V."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/s4_a4.py"
+      ],
+      "attack": {
+        "date": "2026-12-10",
+        "objections": 11,
+        "open": 0,
+        "note": "first mathematical attack with SageMath"
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 123,
+      "last": 137,
+      "text": "# $S_4$ and $A_4$: normal subgroups and the missing subgroup of order $6$\n\nThroughout, permutations compose right to left: $(\\sigma\\tau)(i) = \\sigma(\\tau(i))$. Write\n\n$$d_1 = (1\\,2)(3\\,4), \\qquad d_2 = (1\\,3)(2\\,4), \\qquad d_3 = (1\\,4)(2\\,3), \\qquad V = \\lbrace e, d_1, d_2, d_3 \\rbrace .$$\n\nA *pairing* is a way of splitting the set with elements $1, 2, 3, 4$ into two sets of two elements. There are three pairings; write $ab \\mid cd$ for the pairing into the sets with elements $a, b$ and $c, d$, and name them\n\n$$\\pi_1 = 12 \\mid 34, \\qquad \\pi_2 = 13 \\mid 24, \\qquad \\pi_3 = 14 \\mid 23 .$$\n\nThe order of the two sets, and the order inside each, does not matter: $21 \\mid 43$ and $34 \\mid 12$ are $\\pi_1$. The pairing $\\pi_i$ and the permutation $d_i$ are built from the same two sets.\n\n## Two cases first"
+    },
+    {
+      "first": 180,
+      "last": 181,
+      "text": "## Statements"
+    },
+    {
+      "first": 226,
+      "last": 227,
+      "text": "## Proofs"
+    },
+    {
+      "first": 431,
+      "last": 432,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 514,
+      "last": 515,
+      "text": "## Exercises"
+    },
+    {
+      "first": 923,
+      "last": 988,
+      "text": "## Techniques in this lesson\n\n**[[tech.build-normal-subgroups-from-classes]]: a normal subgroup is a union of classes whose sizes add up to a divisor of the order.** Proof A of [[grp.permutations.normal-subgroups-of-s4]], Proof B of [[grp.permutations.a4-no-subgroup-of-order-6]], and Exercise 4. Exercise 8 shows the move applied to a subgroup that is not normal, which it does not cover. Where else: [[grp.permutations.a5-simple]]; [[grp.cosets.eg-normal-subgroups-of-s4]]; [[grp.zoo.a4-normal-subgroups]].\n\n**[[tech.catch-one-generator-and-conjugate]]: one element of a generating class forces the whole subgroup.** Proof B of [[grp.permutations.normal-subgroups-of-s4]]: a transposition forces $S_4$, a $3$-cycle forces $A_4$. Where else: [[grp.permutations.a5-simple]] and [[grp.permutations.an-simple]], through $3$-cycles.\n\n**[[tech.build-a-set-to-act-on]]: choose a set whose stabilisers or kernel are what is wanted.** The three pairings, in the pair, in Proof B of [[grp.permutations.klein-four-in-s4]] and in Proof A of [[grp.permutations.s4-modulo-v4]]. Where else: [[grp.zoo.s4-cube]] (the four long diagonals of a cube); [[grp.actions.cauchy]] (tuples with product $e$).\n\n**[[tech.show-normal-as-a-kernel]]: a kernel is normal.** Proof B of [[grp.permutations.klein-four-in-s4]]. Where else: [[grp.permutations.alternating-group]], as the kernel of the sign; [[grp.actions.n-factorial]].\n\n**[[tech.identify-a-quotient-by-a-surjection]]: name a quotient by a homomorphism onto a known group.** Proof A of [[grp.permutations.s4-modulo-v4]] and Exercise 14. Where else: [[grp.homs.first-isomorphism]]; [[grp.zoo.s4-quotient-by-v4]].\n\n**[[tech.recognise-a-product-from-inside]]: a normal subgroup and a subgroup meeting it only in $e$, with orders multiplying to the order of the group.** Proof B of [[grp.permutations.s4-modulo-v4]]. Where else: [[grp.zoo.eg-s4-semidirect]]; [[grp.cosets.factorisation-criterion]].\n\n**[[tech.distinguish-by-an-invariant]]: compute something isomorphisms preserve.** Proof D of [[grp.permutations.a4-no-subgroup-of-order-6]] (element orders and commuting), Exercise 15. Where else: [[grp.classification.order-12-five-distinct]]; [[grp.permutations.false-every-klein-four-in-s4-is-normal]] runs the other way, a property that isomorphisms do not see.\n\n**[[tech.conjugate-by-relabelling]]: conjugate by applying the conjugator to the entries.** The pair, the witnesses to the false statements, Exercises 2, 5(c), 9 and 12. Where else: [[grp.permutations.conjugation-relabels]]; [[grp.permutations.class-splitting-in-an]].\n\n**[[tech.check-on-generators]]: test a subgroup property on generators.** Exercise 2(a): the normaliser of $V$ contains $(1\\,2)$ and $(1\\,2\\,3\\,4)$. Where else: [[grp.cosets.normality-on-generators]].\n\n**[[tech.combine-all-conjugates]]: the smallest normal subgroup containing a set is generated by its conjugates.** Exercise 3. Where else: [[grp.cosets.normal-closure]]; [[grp.cosets.core]], the dual move, in Exercise 13.\n\n**[[tech.count-by-successive-choices]]: build the object a choice at a time.** Exercise 1. Where else: [[grp.permutations.count-by-cycle-type]]; [[grp.permutations.order-of-sn]].\n\n**[[tech.compare-sizes-to-force-equality]]: an inclusion of finite sets of equal size is an equality.** Exercise 7, Exercise 13, Proof B of [[grp.permutations.s4-modulo-v4]] and the case of order $4$ in [[grp.permutations.subgroups-of-a4]]. Where else: [[grp.permutations.unique-subgroup-of-index-two]].\n\n**[[tech.lift-from-a-quotient]]: solve in $G/N$ and take preimages.** Exercises 6 and 13. Where else: [[grp.homs.correspondence]].\n\n**[[tech.list-the-possible-kernels]]: a homomorphism has one of the normal subgroups as kernel.** Exercise 11. Where else: [[grp.permutations.sign-is-unique]]; [[grp.permutations.false-sn-maps-onto-s-n-minus-1]] uses it too, against the list for $S_5$.\n\n**[[tech.act-by-conjugation-on-subgroups]]: the conjugates of a subgroup are counted by the index of its normaliser.** Exercise 12. Where else: [[grp.sylow.counting]].\n\n**[[tech.act-on-normal-subgroup-by-automorphisms]]: conjugation maps the group into $\\operatorname{Aut}(N)$ with kernel the centraliser.** Exercise 14. Where else: [[grp.zoo.a4-automorphisms]].\n\n**[[tech.count-elements-by-order]]: sort the elements by their orders.** Exercise 15. Where else: [[grp.permutations.eg-order-census-s4-s5]].\n\n**[[tech.search-the-small-groups-first]] and [[tech.ask-for-the-converse]].** Exercise 16 asks for the converse of Lagrange's theorem and tests it on every group of order up to $12$. Where else: [[grp.cosets.false-converse-of-lagrange]]; [[grp.abelian.converse-of-lagrange]].\n\nTwo moves in this lesson have no registered technique. *A subgroup of index $2$ contains every square* (Proof A of [[grp.permutations.a4-no-subgroup-of-order-6]], the false statement about groups of even order, Exercise 16(d)); and *intersect with a normal subgroup and count* (Proof C and Exercises 10 and 13). In Proof C both subgroups are normal, so their intersection is also normal in the ambient group. Exercises 8 and 10 use no registered technique and say what they use instead.\n\n## Connections\n\n- **What the lesson uses.** The class sizes of $S_4$ ([[grp.permutations.eg-conjugacy-classes-of-s4]]) and of $A_4$ ([[grp.permutations.eg-class-splitting-a4]]), where the eight $3$-cycles split into two classes of $A_4$; the generators of $S_4$ and $A_4$ ([[grp.permutations.generators-of-sn]], [[grp.permutations.an-generated-by-3-cycles]]); and from other clusters the description of normal subgroups by classes ([[grp.cosets.normal-union-of-classes]]), the index-two facts ([[grp.cosets.index-two-normal]], [[grp.cosets.index-two-contains-squares]]), the product formula and the first isomorphism theorem.\n- **What uses it.** [[grp.cosets.false-converse-of-lagrange]] takes its witness from [[grp.permutations.a4-no-subgroup-of-order-6]]. The composition series $\\lbrace e \\rbrace < \\langle d_1 \\rangle < V < A_4 < S_4$ and the solvability of $S_4$ start from [[grp.permutations.normal-subgroups-of-s4]]. The next lesson, [[grp.permutations.a5-simple]], runs the same arithmetic of class sizes for $A_5$ and finds nothing.\n- **What it contrasts with.** For $n \\ge 5$ the normal subgroups of $S_n$ are $\\lbrace e \\rbrace$, $A_n$ and $S_n$ ([[grp.permutations.normal-subgroups-of-sn]]); $S_4$ has the extra $V$, which is why $S_4$ maps onto $S_3$ and $S_5$ does not map onto $S_4$ ([[grp.permutations.false-sn-maps-onto-s-n-minus-1]]). $A_4$ is not simple while $A_5$ is ([[grp.permutations.a5-simple]]). Every prime divisor of a group's order is the order of a subgroup ([[grp.actions.cauchy]]), but the composite divisor $6$ of $12$ is not, in $A_4$.\n- **The same results elsewhere.** The data sheets of $A_4$ and $S_4$ in the zoo cluster contain the same facts with some of the same proofs: [[grp.zoo.a4-subgroup-lattice]], [[grp.zoo.a4-normal-subgroups]], [[grp.zoo.s4-quotient-by-v4]], [[grp.zoo.s4-normal-series]], [[grp.zoo.s4-subgroups]]. This lesson proves them from the permutation side, with several proofs each, and is the one the permutations route relies on.\n- **What it is easily confused with.** The abstract isomorphism type of a subgroup does not determine its normality in a given ambient group ([[grp.permutations.false-every-klein-four-in-s4-is-normal]]) and normality is not transitive ([[grp.permutations.false-normal-in-normal-in-a4]]); a union of classes of a good size need not be a subgroup ([[grp.permutations.false-union-of-classes-of-right-size-is-a-subgroup]]); a group of even order need not have a subgroup of index $2$ ([[grp.permutations.false-even-order-has-index-two-subgroup]]).\n\n## Check record\n\n**Attack, 10 December 2026.** An independent reviewer examined all 44 units and re-derived the general arguments. SageMath 10.10 with GAP 4.15.1 recomputed the subgroup lists, witnesses and finite exercise calculations. The main statements and numerical exercise answers held. The following objections were resolved.\n\n1. The proof by an action on three objects requires image $S_3$. A sign action can have image of order two.\n2. Proof B now identifies the kernel and image of the pairing action in addition to the abstract quotient.\n3. There are three even cosets of $V$.\n4. The normal-subgroup proof comparison now specifies the finite class-size method and the non-trivial normal subgroup in $A_n$.\n5. The proof comparison for order six now records the exact index-two conclusion and the finite counting criterion.\n6. Exercise 9 now gives an even relabelling of the ordered support for the claim about $A_n$.\n7. Exercise 11 specifies the quotient $S_3$ in counting embeddings and the range $n \\ge 2$ for the sign count.\n8. Exercise 12 restricts the cyclic subgroup argument to one chosen generator of each subgroup.\n9. Exercise 16 records what the order-twelve example actually refutes.\n10. The intersection count needs one normal subgroup. The two-normal-subgroup argument is the special case used in Proof C.\n11. Exercises 3 and 5 specify the exceptional cycle type and the range for a trivial centre. The Connections give a composition series with the step inside $V$ and distinguish abstract subgroup type from normality in an ambient group. Independent computations are in `lessons/audit/cas/sage/permutations-09.py`.\n\n**Script.** `checks/s4_a4.py` builds $S_4$, $A_4$ and $S_5$ as permutations composed right to left, lists every subgroup of $S_4$ and of $A_4$ by closing sets of generators, and asserts the concrete claims of the units marked `script`: the two tables of the pair and the kernel $V$; the multiplication, normality, evenness and point action of $V$; the lists of normal subgroups of $S_4$ and $A_4$, the class sizes and the sums of class sizes used in Proof A, and that $V$ is normal in $A_4$ and neither trivial nor all of $A_4$; the homomorphism to the symmetric group of the pairings, its kernel, the complement $S$ and the unique factorisation $vs$, and $A_4/V$ of order $3$; that $A_4$ has no subgroup of order $6$, that every $3$-cycle is the square of its inverse, and the class-size sums of Proof B; the ten subgroups of $A_4$ and which are normal; the six cosets of $V$ with their elements and actions; the thirty subgroups of $S_4$ by order and description; the witnesses of four false statements (the subgroup $W$, the chain through $\\langle d_1 \\rangle$, the $24$ conjugate $5$-cycles and the $5$-cycles as the only elements of order $5$ in $S_5$, the set of $40$ elements of $S_5$ and the product $(2\\,4\\,5)$); and the answers to Exercises 1 to 8 and 10 to 15, including the count of homomorphisms by brute force, the classes of subgroups with their normalisers, the three subgroups of order $8$, conjugation onto $\\operatorname{Aut}(V)$, the element orders of models of the five groups of order $12$, and the element orders of $SL_2(\\mathbb{F}_3)$ quoted in Exercise 16. The statements of the theorem on unions of classes, of the false statement about groups of even order, the proofs marked `none`, and Exercises 9 and 16 contain general arguments that no script checks."
+    }
+  ],
+  "units": [
+    "grp.permutations.pair-pairings-and-double-transpositions",
+    "grp.permutations.normal-iff-union-of-classes",
+    "grp.permutations.klein-four-in-s4",
+    "grp.permutations.normal-subgroups-of-s4",
+    "grp.permutations.a4-not-simple",
+    "grp.permutations.s4-modulo-v4",
+    "grp.permutations.a4-no-subgroup-of-order-6",
+    "grp.permutations.subgroups-of-a4",
+    "grp.permutations.normal-iff-union-of-classes.proof-unwind-the-definition",
+    "grp.permutations.klein-four-in-s4.proof-a-whole-class-closed-under-products",
+    "grp.permutations.klein-four-in-s4.proof-kernel-of-a-map-to-s3",
+    "grp.permutations.normal-subgroups-of-s4.proof-add-up-class-sizes",
+    "grp.permutations.normal-subgroups-of-s4.proof-what-a-normal-subgroup-is-forced-to-contain",
+    "grp.permutations.a4-not-simple.proof-v-is-a-proper-normal-subgroup",
+    "grp.permutations.s4-modulo-v4.proof-permute-the-three-pairings",
+    "grp.permutations.s4-modulo-v4.proof-s3-is-a-complement",
+    "grp.permutations.a4-no-subgroup-of-order-6.proof-index-two-contains-every-square",
+    "grp.permutations.a4-no-subgroup-of-order-6.proof-add-up-class-sizes",
+    "grp.permutations.a4-no-subgroup-of-order-6.proof-intersect-with-the-klein-four-group",
+    "grp.permutations.a4-no-subgroup-of-order-6.proof-neither-group-of-order-6-fits",
+    "grp.permutations.subgroups-of-a4.proof-go-through-the-possible-orders",
+    "grp.permutations.eg-cosets-of-v-in-s4",
+    "grp.permutations.eg-subgroups-of-s4-by-order",
+    "grp.permutations.false-every-klein-four-in-s4-is-normal",
+    "grp.permutations.false-normal-in-normal-in-a4",
+    "grp.permutations.false-sn-maps-onto-s-n-minus-1",
+    "grp.permutations.false-even-order-has-index-two-subgroup",
+    "grp.permutations.false-union-of-classes-of-right-size-is-a-subgroup",
+    "x.grp.permutations.s4-and-a4.01",
+    "x.grp.permutations.s4-and-a4.02",
+    "x.grp.permutations.s4-and-a4.03",
+    "x.grp.permutations.s4-and-a4.04",
+    "x.grp.permutations.s4-and-a4.05",
+    "x.grp.permutations.s4-and-a4.06",
+    "x.grp.permutations.s4-and-a4.07",
+    "x.grp.permutations.s4-and-a4.08",
+    "x.grp.permutations.s4-and-a4.09",
+    "x.grp.permutations.s4-and-a4.10",
+    "x.grp.permutations.s4-and-a4.11",
+    "x.grp.permutations.s4-and-a4.12",
+    "x.grp.permutations.s4-and-a4.13",
+    "x.grp.permutations.s4-and-a4.14",
+    "x.grp.permutations.s4-and-a4.15",
+    "x.grp.permutations.s4-and-a4.16"
+  ]
+}

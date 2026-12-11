@@ -1,0 +1,44 @@
+id: grp.free.reduced-words.proof-diamond-lemma
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof B of uniqueness: two deletions can always be rejoined.**
+
+  *Idea.* If two different inverse pairs of $w$ are deleted, the two results either are equal (the pairs overlap) or can both be brought to one word by deleting the other pair (the pairs are disjoint). Then induction on length lets the two reduced words below $w$ meet.
+
+  By [[grp.free.reduction-order]] (statement 4) every word has a reduced word below it, so it is enough to show that it has at most one. We prove by strong induction on $n$: for every word $w$ of length $n$, if $\mu_1 \le w$ and $\mu_2 \le w$ with $\mu_1, \mu_2$ reduced, then $\mu_1 = \mu_2$.
+
+  Let $w = y_1 \cdots y_n$, and suppose the claim holds for all shorter words. If $w$ is reduced, the only removal sequence from $w$ has length $0$, so $\mu_1 = w = \mu_2$. Otherwise neither $\mu_i$ equals $w$, so each removal sequence has a first step: $w \to w_1$ deleting the pair in places $i, i+1$, with $\mu_1 \le w_1$, and $w \to w_2$ deleting the pair in places $j, j+1$, with $\mu_2 \le w_2$. Renaming if necessary, $i \le j$. The words $w_1, w_2$ have length $n - 2$.
+
+  *Case $j = i$.* Then $w_1 = w_2$, and $\mu_1, \mu_2$ are reduced words below this word of length $n - 2$. By induction $\mu_1 = \mu_2$.
+
+  *Case $j = i + 1$: the pairs overlap.* Then $y_{i+1} = y_i^{-1}$ and $y_{i+2} = y_{i+1}^{-1} = y_i$, so $w = p\, y\, y^{-1} y\, q$ with $y = y_i$. Deleting $y\, y^{-1}$ leaves $p\, y\, q$, and deleting $y^{-1} y$ leaves $p\, y\, q$. So again $w_1 = w_2$, and induction gives $\mu_1 = \mu_2$.
+
+  *Case $j \ge i + 2$: the pairs are disjoint.* Then $w = p\, y\, y^{-1} m\, z\, z^{-1} q$ for words $p, m, q$ and letters $y, z$, and
+
+  $$w_1 = p\, m\, z\, z^{-1} q, \qquad w_2 = p\, y\, y^{-1} m\, q .$$
+
+  Deleting $z\, z^{-1}$ from $w_1$, or $y\, y^{-1}$ from $w_2$, gives the same word $w_{12} = p\, m\, q$. Let $t$ be a reduced word below $w_{12}$ ([[grp.free.reduction-order]], statement 4). Then $t \le w_1$ by transitivity. Both $t$ and $\mu_1$ are reduced words below $w_1$, which has length $n - 2$, so $t = \mu_1$ by induction. In the same way $t \le w_2$ and $\mu_2 \le w_2$ give $t = \mu_2$. So $\mu_1 = \mu_2$. $\blacksquare$
+source:
+  path: lessons/groups/free/03-reduced-words.md
+  first: 257
+  last: 278
+cited_uses:
+- atom: grp.free.elementary-reduction
+  citation: '[[grp.free.reduction-order]], [[grp.free.elementary-reduction]].'
+- atom: grp.free.reduction-order
+  citation: '[[grp.free.reduction-order]], [[grp.free.elementary-reduction]].'
+legacy_target: grp.free.reduced-words
+references:
+- grp.free.confluence-lemma
+- grp.free.elementary-reduction
+- grp.free.reduction-order
+annotations:
+  uses_note:
+  - '[[grp.free.reduction-order]], [[grp.free.elementary-reduction]].'
+  packaging:
+  - 'Strong induction on the length of $w$, with three cases for the relative position of the first two
+    deletions. It is the confluence lemma ([[grp.free.confluence-lemma]]) for the removal system, with
+    the general argument specialised: the length plays the part of termination, and the three cases are
+    the local confluence.'

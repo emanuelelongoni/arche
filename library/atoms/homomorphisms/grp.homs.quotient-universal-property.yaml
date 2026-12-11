@@ -1,0 +1,24 @@
+id: grp.homs.quotient-universal-property
+kind: statement
+cluster: homomorphisms
+status: draft
+body: |-
+  **Theorem (the universal property of the quotient).** Let $N$ be a normal subgroup of $G$ with projection $\pi : G \to G/N$, and let $f : G \to H$ be a homomorphism.
+
+  1. *When $f$ factors.* The following are equivalent: (i) $N \subseteq \ker f$; (ii) $f$ is constant on each coset of $N$; (iii) $f$ factors through $G/N$.
+  2. *What the induced map is like.* Suppose these hold, and let $g : G/N \to H$ satisfy $g(aN) = f(a)$ for all $a$. Then $g$ is the only map with this property, and it is a homomorphism. Its image is $\operatorname{im} g = \operatorname{im} f$. Its kernel is the set of cosets of $N$ that lie in $\ker f$,
+  $$\ker g = (\ker f)/N = \lbrace kN : k \in \ker f \rbrace .$$
+  Consequently $g$ is injective if and only if $N = \ker f$.
+  3. *Homomorphisms out of the quotient.* The rule $g \mapsto g \circ \pi$ is a bijection from the set of homomorphisms $G/N \to H$ to the set of homomorphisms $G \to H$ whose kernel contains $N$.
+
+  Normality of $N$ is used to have a group $G/N$ at all. The hypothesis $N \subseteq \ker f$ is exactly what part 1 needs, and equality $N = \ker f$ is exactly what injectivity needs.
+source:
+  path: lessons/groups/homomorphisms/05-first-isomorphism.md
+  first: 172
+  last: 182
+references: []
+relations:
+- relation: specialises
+  target: grp.order.well-defined-map
+  reason: A homomorphism out of G that is trivial on N is constant on the cosets of N, so the theorem
+    gives the induced map on G/N; the extra step is that the induced map is again a homomorphism.

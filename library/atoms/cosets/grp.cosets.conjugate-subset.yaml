@@ -1,0 +1,23 @@
+id: grp.cosets.conjugate-subset
+kind: definition
+cluster: cosets
+status: draft
+body: |-
+  **Definition (conjugates of subsets).** For a subset $S$ of $G$ and $g \in G$, the *conjugate of $S$ by $g$* is
+
+  $$g S g^{-1} = \lbrace g s g^{-1} : s \in S \rbrace ,$$
+
+  the set product of $\lbrace g \rbrace$, $S$ and $\lbrace g^{-1} \rbrace$ ([[grp.cosets.set-product]]). Subsets $S$ and $T$ of $G$ are *conjugate* if $T = g S g^{-1}$ for some $g \in G$.
+
+  For two subsets $S$ and $T$, two different things are built from conjugating $S$ by the elements of $T$, and they must be kept apart:
+
+  - the **set of elements** $\lbrace t s t^{-1} : s \in S,\ t \in T \rbrace$, which is the union of the sets $t S t^{-1}$ over $t \in T$; and
+  - the **family of sets** $\lbrace t S t^{-1} : t \in T \rbrace$, whose members are subsets of $G$.
+
+  For $S = \lbrace x \rbrace$ and $T = G$ the first is the class $\operatorname{Cl}_G(x)$. For $G = S_3$ and $S = H = \lbrace e, (1\,2) \rbrace$ and $T = S_3$, the first is the set $\lbrace e, (1\,2), (1\,3), (2\,3) \rbrace$ of four elements, which is not a subgroup; the second is the family of the three subgroups $\lbrace e, (1\,2) \rbrace$, $\lbrace e, (1\,3) \rbrace$, $\lbrace e, (2\,3) \rbrace$.
+source:
+  path: lessons/groups/cosets/07-conjugation.md
+  first: 163
+  last: 176
+references:
+- grp.cosets.set-product

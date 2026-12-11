@@ -1,0 +1,37 @@
+id: x.tech.use-the-smallest-prime-divisor.03.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* A normal subgroup of prime order, and a question about the centre: the move applies when that prime is the smallest dividing the order. It is in (a), where $63 = 3^2 \cdot 7$, and it is not in (b), where $2$ divides $30$.
+
+  **Answer.** (a) True. (b) False.
+
+  (a) Let $N$ be normal of order $3$. Conjugation maps $G$ into $\operatorname{Aut}(N)$, which has order $2$; the image has order dividing $\gcd(63, 2) = 1$, so every element of $G$ acts on $N$ as the identity, and $N \le Z(G)$.
+
+  (b) In $D_{15}$ the subgroup $\langle r^5 \rangle$ has order $3$. It is normal, because it is the only subgroup of order $3$ of the cyclic normal subgroup $\langle r \rangle$, and conjugation preserves $\langle r \rangle$ and orders. It is not central: $s r^5 s^{-1} = r^{-5} \ne r^5$. Here $\operatorname{Aut}(N)$ has order $2$ and $\gcd(30, 2) = 2$, and the reflection $s$ acts on $N$ by inversion.
+source:
+  path: lessons/techniques/use-the-smallest-prime-divisor.md
+  first: 263
+  last: 282
+solves: x.tech.use-the-smallest-prime-divisor.03
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.use-the-smallest-prime-divisor]] in (a); [[tech.search-the-small-groups-first]] in
+    (b).'
+- atom: tech.use-the-smallest-prime-divisor
+  citation: '[[tech.use-the-smallest-prime-divisor]] in (a); [[tech.search-the-small-groups-first]] in
+    (b).'
+references:
+- grp.actions.normal-of-smallest-prime-order-is-central
+- tech.search-the-small-groups-first
+- tech.use-the-smallest-prime-divisor
+- x.grp.actions.class-equation.10
+- x.grp.cosets.normal-subgroups.19
+annotations:
+  technique_note:
+  - '[[tech.use-the-smallest-prime-divisor]] in (a); [[tech.search-the-small-groups-first]] in (b).'
+  related_uses:
+  - '[[grp.actions.normal-of-smallest-prime-order-is-central]]; [[x.grp.cosets.normal-subgroups.19]],
+    the general statement as an exercise; [[x.grp.actions.class-equation.10]], a flawed proof of the version
+    without "smallest".'

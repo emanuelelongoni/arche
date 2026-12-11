@@ -1,0 +1,37 @@
+id: x.grp.solvable.orders-and-symmetric-groups.17.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  **Answer.** Every group of order $63, 66, 88, 96, 150, 156$ or $165$ is solvable; not every group of order $168$ is.
+
+  - $63 = 3^2 \cdot 7$: shape $p^2q$, [[grp.solvable.orders-pq-p2q-pqr-solvable]].
+  - $66 = 2 \cdot 3 \cdot 11$: shape $pqr$, the same theorem.
+  - $88 = 2^3 \cdot 11$: $n_{11}$ divides $8$ and is $1$ modulo $11$, so $n_{11} = 1$; a normal $C_{11}$ with quotient of order $8$. (Burnside's theorem also covers it.)
+  - $96 = 2^5 \cdot 3$: two primes, so Burnside's theorem. Without it: $n_2 \in \lbrace 1, 3 \rbrace$, and the argument of Exercise 7 works unchanged (a Sylow $2$-subgroup has index $3$; if $n_2 = 3$ the kernel of the action on the Sylow $2$-subgroups is a $2$-group and the image lies in $S_3$).
+  - $150 = 2 \cdot 75$ with $75 = 3 \cdot 5^2$ odd: a normal subgroup of index $2$ (Exercise 11(a)) of order $75$, of shape $p^2q$, and a quotient of order $2$.
+  - $156 = 2^2 \cdot 3 \cdot 13$: $n_{13}$ divides $12$ and is $1$ modulo $13$, so $n_{13} = 1$; a normal $C_{13}$ with quotient of order $12$, of shape $p^2q$.
+  - $165 = 3 \cdot 5 \cdot 11$: shape $pqr$.
+  - $168 = 2^3 \cdot 3 \cdot 7$: $GL_3(\mathbb{F}_2)$ has order $168$ and is not solvable ([[grp.solvable.false-nonsolvable-contains-a5]]). Here the count allows $n_7 \in \lbrace 1, 8 \rbrace$, and $8$ occurs.
+source:
+  path: lessons/groups/solvable/05-orders-and-symmetric-groups.md
+  first: 824
+  last: 846
+solves: x.grp.solvable.orders-and-symmetric-groups.17
+techniques:
+- atom: tech.assemble-from-normal-subgroup-and-quotient
+  citation: '[[tech.narrow-the-sylow-count]]; [[tech.assemble-from-normal-subgroup-and-quotient]].'
+- atom: tech.narrow-the-sylow-count
+  citation: '[[tech.narrow-the-sylow-count]]; [[tech.assemble-from-normal-subgroup-and-quotient]].'
+references:
+- grp.solvable.eg-orders-below-60-by-shape
+- grp.solvable.false-nonsolvable-contains-a5
+- grp.solvable.orders-pq-p2q-pqr-solvable
+- grp.sylow.simple-168-first-facts
+- tech.assemble-from-normal-subgroup-and-quotient
+- tech.narrow-the-sylow-count
+annotations:
+  technique_note:
+  - '[[tech.narrow-the-sylow-count]]; [[tech.assemble-from-normal-subgroup-and-quotient]].'
+  related_uses:
+  - '[[grp.solvable.eg-orders-below-60-by-shape]]; Exercises 3 and 11; [[grp.sylow.simple-168-first-facts]].'

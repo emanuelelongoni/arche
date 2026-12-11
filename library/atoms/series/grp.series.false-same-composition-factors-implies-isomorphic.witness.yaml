@@ -1,0 +1,16 @@
+id: grp.series.false-same-composition-factors-implies-isomorphic.witness
+kind: witness
+cluster: series
+status: draft
+body: |-
+  $C_4$ and $V_4$: both have the factors $C_2, C_2$, and $C_4$ has an element of order $4$ while $V_4$ does not. Order $4$ is the least possible: two finite groups with the same factors have the same order, the product of the orders of the factors ([[grp.series.order-from-factors]]), and for each of the orders $1$, $2$, $3$ there is only one group ([[grp.classification.order-up-to-7]]). Another witness is $C_6$ and $S_3$, both with factors $C_2, C_3$.
+
+  *Where the argument fails.* An integer is the product of its prime factors, so it is determined by them. A group is not determined by its composition factors: it is built from them by repeated extensions, and the same factors can be put together in different ways. That is the extension problem.
+source:
+  path: lessons/groups/series/05-jordan-holder.md
+  first: 451
+  last: 459
+refutes: grp.series.false-same-composition-factors-implies-isomorphic
+references:
+- grp.classification.order-up-to-7
+- grp.series.order-from-factors

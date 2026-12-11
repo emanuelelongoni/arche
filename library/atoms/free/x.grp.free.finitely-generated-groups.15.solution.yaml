@@ -1,0 +1,35 @@
+id: x.grp.free.finitely-generated-groups.15.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  *Tables.* For $n = 0, 1, 2, 3, 4$: (a) $1, 3, 5, 7, 9$; (b) $1, 5, 13, 25, 41$; (c) $1, 3, 5, 7, 9$; (d) $1, 5, 17, 43, 93$, growing much faster. Guesses: (a) and (c) $2n + 1$; (b) $2n^2 + 2n + 1$; (d) exponential.
+
+  (a) The word length of $m$ is $\lvert m \rvert$: $m$ is a sum of $\lvert m \rvert$ copies of $\pm 1$, and a sum of fewer than $\lvert m \rvert$ terms $\pm 1$ has absolute value less than $\lvert m \rvert$. So $\beta(n) = 2n + 1$.
+
+  (b) The Cayley graph is the square grid. The word length of $(p, q)$ is $\lvert p \rvert + \lvert q \rvert$, by (a) applied to each coordinate: only the letters $\pm e_1$ change the first coordinate, by $1$ each. The number of $(p, q)$ with $\lvert p \rvert + \lvert q \rvert = r$ is $1$ for $r = 0$ and $4r$ for $r \ge 1$, so $\beta(n) = 1 + 4(1 + 2 + \dots + n) = 2n^2 + 2n + 1$.
+
+  (c) The Cayley graph is a line, its vertices joined alternately by edges labelled $s$ and $t$. Both generators are their own inverses, and a word with two equal neighbouring letters can be shortened by deleting them. So an element of length at most $n$ is the value of an alternating word $stst\cdots$ or $tsts\cdots$ of length at most $n$; there are $2n + 1$ such words. The alternating words are the empty word, the words $(ts)^j$ and $(st)^j$ with $2j$ letters ($j \ge 1$), and the words $t(st)^j$ and $s(ts)^j$ with $2j + 1$ letters ($j \ge 0$). Their values are all different: $(ts)^j(m) = m + j$ and $(st)^j(m) = m - j$, while $t(st)^j(m) = -m + (1 + j)$ and $s(ts)^j(m) = -m - j$. The translations are told apart by the amount, the reflections by the constant term, which is at least $1$ in the first family and at most $0$ in the second. So the elements of word length at most $n$ are exactly the $2n + 1$ values of the alternating words with at most $n$ letters, and $\beta(n) = 2n + 1$, the same as for $\mathbb{Z}$, although this group is not abelian.
+
+  (d) *Exponential from below.* For $m \ge 0$ and $\varepsilon_0, \dots, \varepsilon_m \in \lbrace 0, 1 \rbrace$, the word $b^{\varepsilon_0} a\, b^{\varepsilon_1} a \cdots a\, b^{\varepsilon_m}$ has length at most $2m + 1$. Evaluated at $0$, applying the rightmost letter first, its value is $\varepsilon_0 + 2(\varepsilon_1 + 2(\varepsilon_2 + \cdots + 2\varepsilon_m)) = \sum_i \varepsilon_i 2^i$. Different sequences give different numbers, by uniqueness of binary expansions, so these are $2^{m+1}$ different elements and $\beta(2m + 1) \ge 2^{m+1}$. *From above.* Any group with two generators has $\beta(n) \le 1 + 4(1 + 3 + \dots + 3^{n-1}) = 2 \cdot 3^n - 1$: every element of length $r \ge 1$ is the value of a word of length $r$ in which no letter stands next to its inverse, and there are $4 \cdot 3^{r-1}$ such words.
+
+  *What else a reader might find.* The rate of growth does not depend on the finite generating set, up to a constant factor in $n$: each generator of one set has bounded length in the other. Abelian groups, and the infinite dihedral group, grow like a polynomial; the group in (d) and free groups of rank at least $2$ grow exponentially, and for the free group of rank $2$ the upper bound $2 \cdot 3^n - 1$ is exact ([[grp.free.cardinality-of-free-group]]). A theorem of Gromov, quoted here without proof, says that polynomial growth happens exactly for groups with a nilpotent subgroup of finite index.
+source:
+  path: lessons/groups/free/02-finitely-generated-groups.md
+  first: 846
+  last: 871
+solves: x.grp.free.finitely-generated-groups.15
+techniques:
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.tabulate-and-guess]].'
+references:
+- grp.free.cardinality-of-free-group
+- grp.free.cardinality-of-free-group.proof-count-words-by-length
+- grp.zoo.infinite-dihedral
+- tech.tabulate-and-guess
+annotations:
+  technique_note:
+  - '[[tech.tabulate-and-guess]].'
+  related_uses:
+  - Counting reduced words by length is [[grp.free.cardinality-of-free-group.proof-count-words-by-length]];
+    the infinite dihedral group is described in [[grp.zoo.infinite-dihedral]].

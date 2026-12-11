@@ -1,0 +1,28 @@
+id: x.grp.pgroups.subgroups-of-every-order.08.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** E, C, A, B, D. Lines F and G do not belong.
+
+  E settles $k = 0$ and gives $n \ge 1$, which C needs to know that the centre is not trivial. C produces $z$, which A names. A produces $Z$, which B divides by. B produces $\overline{N}$, which D pulls back.
+
+  Line F is false: $D_4$ has the normal subgroup $Z = \langle r^2 \rangle$ with $D_4 / Z$ of order $4$, but $D_4$ is not a direct product of two groups of orders $2$ and $4$, since it is not abelian and both factors would be. Line G is false: $\langle s, r^2 \rangle$ contains $\langle r^2 \rangle$ and is normal in $D_4$, but in $D_8$ the subgroup $\langle s, r^4 \rangle$ contains the central subgroup $\langle r^4 \rangle$ and is not normal, since $r s r^{-1} = r^2 s$ is not in it. Neither line is used: normality of $N$ comes from the correspondence theorem.
+source:
+  path: lessons/groups/pgroups/04-subgroups-of-every-order.md
+  first: 521
+  last: 546
+solves: x.grp.pgroups.subgroups-of-every-order.08
+techniques:
+- atom: tech.induct-through-the-centre
+  citation: '[[tech.induct-through-the-centre]].'
+references:
+- grp.nilpotent.p-groups-nilpotent
+- grp.pgroups.normalisers-grow
+- tech.induct-through-the-centre
+annotations:
+  technique_note:
+  - '[[tech.induct-through-the-centre]].'
+  related_uses:
+  - The same five steps, with "normal subgroup of order $p^{k-1}$" replaced by another property, prove
+    [[grp.pgroups.normalisers-grow]] and that $p$-groups are nilpotent ([[grp.nilpotent.p-groups-nilpotent]]).

@@ -1,0 +1,39 @@
+id: x.grp.order.chains-and-antichains.07.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** True for (a), (b), (g). False for (c), (d), (e), (f).
+
+  The set $\lbrace H_i \rbrace$ is a non-empty chain, so (a), (b), (g) are statements 2, 3 and 4 of [[grp.order.union-of-chain-of-subgroups]].
+
+  For the others, let $G = P$ be the Prüfer $2$-group and $H_n = P_n$, the subgroups of the pair. Each $P_n$ is cyclic of order $2^n$, so it is cyclic, finite, proper and finitely generated; the union is $P$.
+
+  - (d), (e): $P$ is infinite, and it is not a proper subgroup of itself.
+  - (c), (f): $P$ is not finitely generated, hence not cyclic. Finitely many elements of $P$ lie in finitely many $P_n$, hence all in the largest of these, so they generate a subgroup of some $P_n$, which is not $P$.
+
+  The rationals give the same answers with $H_n = \tfrac{1}{n!}\mathbb{Z}$, each infinite cyclic, so (c), (e) and (f) also fail inside a torsion-free group.
+
+  What separates the two lists: (a), (b) and (g) are statements about one or two elements at a time, and any two elements of $U$ lie in one $H_i$. Failures of (c) to (f) are not seen by finitely many elements.
+source:
+  path: lessons/groups/order/06-chains-and-antichains.md
+  first: 622
+  last: 648
+solves: x.grp.order.chains-and-antichains.07
+techniques:
+- atom: tech.test-against-infinite-groups
+  citation: '[[tech.test-against-infinite-groups]]: the four failures are found in the Prüfer group and
+    in $\mathbb{Q}$, where counting arguments that work in finite groups stop.'
+references:
+- grp.order.false-union-of-chain-of-proper
+- grp.order.inductive-properties-of-subgroups
+- grp.order.maximal-subgroup-exists
+- grp.order.union-of-chain-of-subgroups
+- tech.test-against-infinite-groups
+annotations:
+  technique_note:
+  - '[[tech.test-against-infinite-groups]]: the four failures are found in the Prüfer group and in $\mathbb{Q}$,
+    where counting arguments that work in finite groups stop.'
+  related_uses:
+  - '[[grp.order.false-union-of-chain-of-proper]]; [[grp.order.maximal-subgroup-exists]], where the argument
+    for (f) is turned round to keep a union of proper subgroups proper; [[grp.order.inductive-properties-of-subgroups]].'

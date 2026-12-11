@@ -1,0 +1,40 @@
+id: x.grp.products.goursat.15.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** One of order $64$, $9$ of order $32$, $6$ of order $16$, and none of any other order: $16$ in all.
+
+  A subdirect product $L$ has quintuple $(D_4, A_0, Q_8, B_0, \theta)$ with $A_0 \trianglelefteq D_4$, $B_0 \trianglelefteq Q_8$ and $\theta : D_4/A_0 \to Q_8/B_0$ an isomorphism, and $|L| = 8\,|B_0|$ by part 4 of [[grp.products.goursat]].
+
+  The normal subgroups of $Q_8$ are $1$, its centre $Z = \lbrace \pm 1 \rbrace$, the three subgroups $\langle i \rangle$, $\langle j \rangle$, $\langle k \rangle$ of order $4$, and $Q_8$ ([[grp.zoo.q8]]). Writing $D_4 = \langle r, s \rangle$ with $r$ of order $4$, the normal subgroups of $D_4$ are $1$, its centre $\langle r^2 \rangle$, the three subgroups $\langle r \rangle$, $\langle r^2, s \rangle$, $\langle r^2, rs \rangle$ of order $4$, and $D_4$ ([[grp.zoo.d4]]); the other four subgroups of order $2$ are not normal. Go through $B_0$:
+
+  - $B_0 = Q_8$: the quotient is trivial, so $A_0 = D_4$ and $L = D_4 \times Q_8$. One subgroup, of order $64$.
+  - $|B_0| = 4$: three choices, each with quotient of order $2$. $A_0$ must have index $2$: three choices. One isomorphism each. Nine subgroups, of order $32$.
+  - $B_0 = Z$: the quotient $Q_8/Z$ has order $4$ and every element squares into $Z$, so it is $V_4$. $A_0$ must have order $2$ and be normal, so $A_0 = \langle r^2 \rangle$, and $D_4/\langle r^2 \rangle$ is $V_4$ for the same reason. $V_4$ has $6$ automorphisms ([[grp.homs.aut-of-v4]]). Six subgroups, of order $16$.
+  - $B_0 = 1$: then $D_4/A_0 \cong Q_8$ forces $A_0 = 1$ and $D_4 \cong Q_8$, which is false ($D_4$ has five elements of order $2$, $Q_8$ only one). None.
+source:
+  path: lessons/groups/products/05-goursat.md
+  first: 827
+  last: 849
+solves: x.grp.products.goursat.15
+techniques:
+- atom: tech.count-by-successive-choices
+  citation: '[[tech.count-by-successive-choices]]: the axis part in $Q_8$, then a matching axis part in
+    $D_4$, then an isomorphism.'
+references:
+- grp.homs.aut-of-v4
+- grp.products.central-product
+- grp.products.d4-d4-is-q8-q8
+- grp.products.goursat
+- grp.zoo.d4
+- grp.zoo.q8
+- tech.count-by-successive-choices
+- x.grp.products.goursat.08
+annotations:
+  technique_note:
+  - '[[tech.count-by-successive-choices]]: the axis part in $Q_8$, then a matching axis part in $D_4$,
+    then an isomorphism.'
+  related_uses:
+  - '[[x.grp.products.goursat.08]]; [[grp.products.d4-d4-is-q8-q8]], where $D_4$ and $Q_8$ meet again
+    through a common quotient; [[grp.products.central-product]].'

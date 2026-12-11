@@ -1,0 +1,14 @@
+id: grp.abelian.false-order-of-product-is-lcm.witness
+kind: witness
+cluster: abelian
+status: draft
+body: |-
+  The smallest: in $C_2 = \langle g \rangle$ take $a = b = g$. Then $ab = g^2 = e$ has order $1$, and $\operatorname{lcm}(2, 2) = 2$. A witness with the product not the identity: in $C_4 = \langle g \rangle$ take $a = b = g$; then $ab = g^2$ has order $2$, not $4$.
+
+  *Where the argument fails.* From $(ab)^k = e$ one gets $a^k = b^{-k}$, an element of $\langle a \rangle \cap \langle b \rangle$, and not $a^k = e = b^k$. What is true: $|ab|$ divides $\operatorname{lcm}(|a|, |b|)$ always, and equals it when $\langle a \rangle \cap \langle b \rangle = \lbrace e \rbrace$, in particular when $|a|$ and $|b|$ are coprime. Exercise 7 sets out the faulty argument in full.
+source:
+  path: lessons/groups/abelian/01-exponent.md
+  first: 261
+  last: 269
+refutes: grp.abelian.false-order-of-product-is-lcm
+references: []

@@ -1,0 +1,18 @@
+id: grp.order.bourbaki-witt
+kind: statement
+cluster: order
+status: draft
+body: |-
+  **Theorem (the fixed-point theorem of Bourbaki and Witt).** Let $P$ be a poset in which every chain has a supremum, and let $f \colon P \to P$ be *inflationary*, that is, $x \le f(x)$ for every $x \in P$. Then for every $a \in P$ there is $m \in P$ with $a \le m$ and $f(m) = m$. In particular, if $P$ is not empty then $f$ has a fixed point.
+
+  - The map $f$ need not be order-preserving.
+  - The proofs use no form of the axiom of choice: every set in them is defined from $P$, $f$ and $a$.
+  - If the empty set were admitted as a chain, the hypothesis "every chain, the empty one included, has a supremum" would say that $P$ has a least element (the supremum of the empty set is the least element of $P$, since every element is an upper bound of the empty set) and that every non-empty chain has a supremum. That implies the hypothesis used here, which does not ask for a least element.
+  - Neither hypothesis can be dropped, and the witnesses need no choice: $\mathbb{N}$ with $n \mapsto n + 1$, in which only the finite chains have suprema (the remark under [[grp.order.false-countable-chains-suffice]]), and [[grp.order.false-fixed-point-monotone-suffices]]. Assuming countable choice, "every chain" cannot be weakened to "every countable chain" either ([[grp.order.false-countable-chains-suffice]], which is stated under that assumption); whether ZF alone refutes the weakening is not settled in this lesson.
+source:
+  path: lessons/groups/order/08-zorn-equivalents.md
+  first: 140
+  last: 147
+references:
+- grp.order.false-countable-chains-suffice
+- grp.order.false-fixed-point-monotone-suffices

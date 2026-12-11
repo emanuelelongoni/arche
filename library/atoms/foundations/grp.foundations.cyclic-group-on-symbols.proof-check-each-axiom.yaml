@@ -1,0 +1,44 @@
+id: grp.foundations.cyclic-group-on-symbols.proof-check-each-axiom
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof A of the theorem on cyclic groups built from symbols: check each axiom.**
+
+  *Idea.* The rule for the product is addition of labels modulo $n$ (or of integers), so each group axiom for the symbols is a fact about remainders (or integers).
+
+  *Part 1.* The rule gives a binary operation on $C_n$, because $(i + j) \bmod n$ lies in $\lbrace 0, \dots, n - 1 \rbrace$. Two integers in $\lbrace 0, \dots, n-1 \rbrace$ that are congruent modulo $n$ are equal, since their difference lies strictly between $-n$ and $n$ and is divisible by $n$.
+
+  - *Associativity.* For labels $i, j, l$, $(a^i a^j) a^l = a^{((i + j) \bmod n + l) \bmod n}$ and $a^i (a^j a^l) = a^{(i + (j + l) \bmod n) \bmod n}$. Both labels are congruent to $i + j + l$ modulo $n$ and lie in $\lbrace 0, \dots, n - 1 \rbrace$, so they are equal.
+  - *Identity.* $a^0 a^i = a^{(0 + i) \bmod n} = a^i$ and $a^i a^0 = a^i$, since $i \bmod n = i$ for a label $i$.
+  - *Inverses.* $a^0 a^0 = a^0$. For $1 \le i \le n - 1$ the label $n - i$ lies in $\lbrace 1, \dots, n - 1 \rbrace$ and $(i + (n - i)) \bmod n = n \bmod n = 0$, so $a^i a^{n-i} = a^0 = a^{n-i} a^i$.
+
+  *Part 2.* Write $p_k$ for the $k$-th power of the element $a^1$ in this group. We show $p_k = a^{k \bmod n}$. For $k \ge 0$ use induction on $k$. For $k = 0$, $p_0$ is the identity $a^0 = a^{0 \bmod n}$. If $p_k = a^{k \bmod n}$, then
+
+  $$p_{k+1} = p_k\, a^1 = a^{k \bmod n}\, a^{1 \bmod n} = a^{(k \bmod n + 1 \bmod n) \bmod n} = a^{(k + 1) \bmod n},$$
+
+  using that $a^1$ is the symbol $a^{1 \bmod n}$ (part 2 of the statement; for $n = 1$ it is $a^0$), and in the last step that $k \bmod n + 1 \bmod n \equiv k + 1$ modulo $n$. For $k < 0$, $p_k = (p_{-k})^{-1}$ ([[grp.foundations.integer-powers]]) and $p_{-k} = a^{r}$ with $r = (-k) \bmod n$. If $r = 0$ the inverse is $a^0$, and $k \bmod n = 0$ as well. If $r \ge 1$ the inverse is $a^{n - r}$ by part 1, and $n - r \equiv -r \equiv k$ modulo $n$ with $1 \le n - r \le n - 1$, so $n - r = k \bmod n$. In every case $p_k = a^{k \bmod n}$.
+
+  With $a^k$ as a second name for $a^{k \bmod n}$: for all integers $j, k$, $a^j a^k = a^{j \bmod n} a^{k \bmod n} = a^{(j \bmod n + k \bmod n) \bmod n} = a^{(j + k) \bmod n}$, which is the symbol named $a^{j + k}$. Every symbol $a^i$ is $p_i$, a power of $a^1$, so $C_n = \langle a^1 \rangle$; it has $n$ elements.
+
+  *Part 3.* The sum of two integers is an integer, so the rule is a binary operation. Associativity: $(a^i a^j) a^l = a^{(i + j) + l} = a^{i + (j + l)} = a^i (a^j a^l)$, by associativity of integer addition. Identity: $a^0 a^i = a^{i} = a^i a^0$. Inverses: $a^i a^{-i} = a^0 = a^{-i} a^i$.
+
+  *Part 4.* As in part 2, by induction the $k$-th power of $a^1$ is $a^k$ for $k \ge 0$ ($a^k a^1 = a^{k + 1}$), and for $k < 0$ it is the inverse of $a^{-k}$, which is $a^{k}$ by part 3. So every symbol is a power of $a^1$, and $C_\infty = \langle a^1 \rangle$, an infinite set. $\blacksquare$
+source:
+  path: lessons/groups/foundations/10-cyclic-groups.md
+  first: 290
+  last: 315
+cited_uses:
+- atom: grp.foundations.group
+  citation: '[[grp.foundations.group]], [[grp.foundations.integer-powers]].'
+- atom: grp.foundations.integer-powers
+  citation: '[[grp.foundations.group]], [[grp.foundations.integer-powers]].'
+legacy_target: grp.foundations.cyclic-group-on-symbols
+references:
+- grp.foundations.group
+- grp.foundations.integer-powers
+annotations:
+  uses_note:
+  - '[[grp.foundations.group]], [[grp.foundations.integer-powers]].'
+  packaging:
+  - Direct; parts 2 and 4 are inductions on $k \ge 0$, with negative $k$ reduced to positive.

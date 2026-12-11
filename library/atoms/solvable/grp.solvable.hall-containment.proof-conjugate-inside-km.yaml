@@ -1,0 +1,57 @@
+id: grp.solvable.hall-containment.proof-conjugate-inside-km
+kind: proof
+cluster: solvable
+status: draft
+body: |-
+  **Proof of the containment theorem: induction, and conjugacy inside $KM$.**
+
+  *Idea.* Induct on $|G|$ through a minimal normal $p$-subgroup $M$. The image of $K$ in $G/M$ lies in a Hall $\pi$-subgroup $L/M$. If $p \in \pi$, $L$ is the answer. If not, $K$ and a slice of a Hall $\pi$-subgroup of $L$ are both Hall $\pi$-subgroups of the group $KM$, so Hall's theorem conjugates the one into the other.
+
+  *Proof.* Fix $\pi$. We prove by strong induction on $|G|$ that in every finite solvable group $G$, every $\pi$-subgroup lies in a Hall $\pi$-subgroup; Hall's theorem ([[grp.solvable.hall-existence]]) is used as known for every finite solvable group. If $|G| = 1$, $K = G$ is itself the Hall $\pi$-subgroup. Let $|G| = n > 1$, suppose the statement for smaller solvable groups, and let $K$ be a $\pi$-subgroup of $G$. Choose a minimal normal subgroup $M$ of $G$, elementary abelian of order $p^m$ ([[grp.solvable.minimal-normal-elementary-abelian]]).
+
+  The image $KM/M$ has order $|K|/|K \cap M|$, a divisor of $|K|$, so it is a $\pi$-subgroup of the solvable group $G/M$, which is smaller than $G$. By the induction hypothesis $KM/M \le L/M$ for some Hall $\pi$-subgroup $L/M$ of $G/M$; so $K \le KM \le L$.
+
+  *Case $p \in \pi$.* Then $|L| = (n/p^m)_\pi \, p^m = n_\pi$, so $L$ is a Hall $\pi$-subgroup of $G$ containing $K$.
+
+  *Case $p \notin \pi$.* Then $|L| = n_\pi p^m$. By Hall's theorem, the solvable group $L$ has a Hall $\pi$-subgroup $H$, of order $|L|_\pi = n_\pi$, which is therefore a Hall $\pi$-subgroup of $G$. As $H \cap M = 1$ (coprime orders), $|MH| = p^m n_\pi = |L|$, so $L = MH$. Put $J = KM$, so that $M \le J \le L$. By Dedekind's law ([[grp.cosets.dedekind-law]]), $J = J \cap MH = M(H \cap J)$. Since $(H \cap J) \cap M \le H \cap M = 1$, the product formula gives $|H \cap J| = |J|/|M|$. Likewise $K \cap M = 1$ and $|K| = |J|/|M|$. Now $|J|/|M| = |J|/p^m = |J|_\pi$, because $|J|$ divides $|L| = n_\pi p^m$ and is divisible by $p^m$. So $K$ and $H \cap J$ are both Hall $\pi$-subgroups of the solvable group $J$, and by Hall's theorem applied to $J$ there is $x \in J$ with $K = x(H \cap J)x^{-1} \le xHx^{-1}$. The subgroup $xHx^{-1}$ is a Hall $\pi$-subgroup of $G$ containing $K$. $\blacksquare$
+
+
+  *One induction for all three.* If Hall's theorem were not yet known, the same induction would still go through, provided the statement carried from one order to the next is strengthened: "$G$ has a Hall $\pi$-subgroup $H$, and every $\pi$-subgroup of $G$ lies in a conjugate of $H$". This contains existence, conjugacy (a Hall $\pi$-subgroup lying in a conjugate of $H$ equals it, by order) and containment, and the case $p \notin \pi$, $L = G$ is where the Schur–Zassenhaus theorem enters, as in Proof A. Exercise 17 sets out that single induction. Keeping the three statements apart, as here, shows which parts of the argument each one needs: existence needs only the induction and a complement, conjugacy needs conjugacy in a quotient and in a subgroup, and containment needs conjugacy inside the subgroup $KM$.
+source:
+  path: lessons/groups/solvable/08-hall-theorems.md
+  first: 252
+  last: 269
+cited_uses:
+- atom: grp.cosets.dedekind-law
+  citation: '[[grp.solvable.hall-existence]], [[grp.solvable.minimal-normal-elementary-abelian]], [[grp.solvable.closure-properties]],
+    [[grp.cosets.dedekind-law]], [[grp.cosets.product-formula]], [[grp.homs.correspondence]].'
+- atom: grp.cosets.product-formula
+  citation: '[[grp.solvable.hall-existence]], [[grp.solvable.minimal-normal-elementary-abelian]], [[grp.solvable.closure-properties]],
+    [[grp.cosets.dedekind-law]], [[grp.cosets.product-formula]], [[grp.homs.correspondence]].'
+- atom: grp.homs.correspondence
+  citation: '[[grp.solvable.hall-existence]], [[grp.solvable.minimal-normal-elementary-abelian]], [[grp.solvable.closure-properties]],
+    [[grp.cosets.dedekind-law]], [[grp.cosets.product-formula]], [[grp.homs.correspondence]].'
+- atom: grp.solvable.closure-properties
+  citation: '[[grp.solvable.hall-existence]], [[grp.solvable.minimal-normal-elementary-abelian]], [[grp.solvable.closure-properties]],
+    [[grp.cosets.dedekind-law]], [[grp.cosets.product-formula]], [[grp.homs.correspondence]].'
+- atom: grp.solvable.hall-existence
+  citation: '[[grp.solvable.hall-existence]], [[grp.solvable.minimal-normal-elementary-abelian]], [[grp.solvable.closure-properties]],
+    [[grp.cosets.dedekind-law]], [[grp.cosets.product-formula]], [[grp.homs.correspondence]].'
+- atom: grp.solvable.minimal-normal-elementary-abelian
+  citation: '[[grp.solvable.hall-existence]], [[grp.solvable.minimal-normal-elementary-abelian]], [[grp.solvable.closure-properties]],
+    [[grp.cosets.dedekind-law]], [[grp.cosets.product-formula]], [[grp.homs.correspondence]].'
+legacy_target: grp.solvable.hall-containment
+references:
+- grp.cosets.dedekind-law
+- grp.cosets.product-formula
+- grp.homs.correspondence
+- grp.solvable.closure-properties
+- grp.solvable.hall-existence
+- grp.solvable.minimal-normal-elementary-abelian
+annotations:
+  uses_note:
+  - '[[grp.solvable.hall-existence]], [[grp.solvable.minimal-normal-elementary-abelian]], [[grp.solvable.closure-properties]],
+    [[grp.cosets.dedekind-law]], [[grp.cosets.product-formula]], [[grp.homs.correspondence]].'
+  packaging:
+  - Strong induction on $|G|$; Hall's theorem is applied to the subgroups $L$ and $J$, which may equal
+    $G$, so it is used as a theorem already proved, not as part of the induction hypothesis.

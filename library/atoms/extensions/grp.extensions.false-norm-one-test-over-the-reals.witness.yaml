@@ -1,0 +1,19 @@
+id: grp.extensions.false-norm-one-test-over-the-reals.witness
+kind: witness
+cluster: extensions
+status: draft
+body: |-
+  Let $C_3 = \langle c \rangle$ act on $\mathbb{R}^2$ with $c$ acting by the matrix
+
+  $$M = \begin{pmatrix} 0 & -1 \\ 1 & -1 \end{pmatrix}, \qquad M^3 = I ,$$
+
+  the representation of [[grp.extensions.false-schur-scalar-over-any-field]]. Its character has the values $2, -1, -1$ at $e, c, c^2$, so $\langle \chi, \chi \rangle = \tfrac13(4 + 1 + 1) = 2$. But the representation is irreducible over $\mathbb{R}$: an invariant subspace other than $0$ and $\mathbb{R}^2$ would be a line spanned by a real eigenvector of $M$, and the characteristic polynomial $x^2 + x + 1$ of $M$ has discriminant $-3$ and no real root.
+
+  *Where the tempting argument fails.* Both proofs of orthogonality use part 2 of Schur's lemma: a homomorphism from an irreducible representation to itself is a scalar. That needs an algebraically closed field. Here the real matrices commuting with $M$ are the matrices $aI + bM$ with $a, b \in \mathbb{R}$, a space of dimension $2$, not $1$. Over $\mathbb{C}$ the same matrices give a reducible representation, and $\chi = \chi_1 + \chi_2$ in the notation of the pair, because $\omega + \omega^2 = -1$; this agrees with $\langle \chi, \chi \rangle = 2$.
+source:
+  path: lessons/groups/extensions/11-characters.md
+  first: 707
+  last: 719
+refutes: grp.extensions.false-norm-one-test-over-the-reals
+references:
+- grp.extensions.false-schur-scalar-over-any-field

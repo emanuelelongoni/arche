@@ -1,0 +1,68 @@
+id: grp.abelian.cyclic-of-maximal-order-is-direct-factor.proof-largest-subgroup-missing-the-cyclic
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **Proof B of the splitting theorem: take a largest subgroup that misses $\langle u \rangle$.**
+
+  *Idea.* Choose a subgroup $X$ that meets $\langle u \rangle$ only in $e$ and cannot be enlarged with that property. If $\langle u \rangle X$ were not all of $A$, part 3 of the lemma, applied in $A / X$, would give an element of order $p$ that enlarges $X$.
+
+  Let $|u| = p^n$. The subgroups of $A$ that meet $\langle u \rangle$ only in $e$ include $\lbrace e \rbrace$, and there are finitely many. Choose one, $X$, that is maximal under inclusion: no subgroup strictly containing $X$ meets $\langle u \rangle$ only in $e$. (One of largest order is such.) Suppose, for a contradiction, that $\langle u \rangle X \ne A$. Work in $\bar A = A / X$ and write $\bar a = aX$.
+
+  1. *$\bar u$ has order $p^n$.* For an integer $j$, $\bar u^j$ is the identity of $\bar A$ exactly when $u^j \in X$, that is, when $u^j \in X \cap \langle u \rangle = \lbrace e \rbrace$.
+  2. *$\bar u$ has the largest order in $\bar A$.* $\bar A$ is a finite abelian $p$-group, and every $\bar a$ satisfies $\bar a^{p^n} = \overline{a^{p^n}} = \bar e$ by $(\star)$, so no element of $\bar A$ has order above $p^n$.
+  3. *$\langle \bar u \rangle \ne \bar A$.* The cosets in $\langle \bar u \rangle$ are the cosets $u^j X$, and their union is $\langle u \rangle X$, which is not $A$.
+
+  So part 3 of [[grp.abelian.roots-in-a-cyclic-subgroup-of-maximal-order]], applied to $\bar A$ and $\bar u$, gives $y \in A$ with $\bar y$ of order $p$ and $\bar y \notin \langle \bar u \rangle$. The subgroup $\langle \bar y \rangle \cap \langle \bar u \rangle$ of $\langle \bar y \rangle$ is not all of $\langle \bar y \rangle$, and $\langle \bar y \rangle$ has prime order, so the intersection is the identity alone ([[grp.cosets.lagrange]]).
+
+  Let $Y$ be the subgroup of $A$ that corresponds to $\langle \bar y \rangle$ ([[grp.homs.correspondence]]): $Y = \lbrace a \in A : \bar a \in \langle \bar y \rangle \rbrace = X \langle y \rangle$. It contains $X$, and strictly, because $\bar y$ is not the identity, so $y \notin X$. It meets $\langle u \rangle$ only in $e$: if $u^j \in Y$, then $\bar u^j \in \langle \bar y \rangle \cap \langle \bar u \rangle$, so $\bar u^j$ is the identity, so $u^j \in X \cap \langle u \rangle = \lbrace e \rbrace$. This contradicts the choice of $X$.
+
+  Hence $\langle u \rangle X = A$, and with $\langle u \rangle \cap X = \lbrace e \rbrace$, [[grp.products.internal-direct-product]] gives $A = \langle u \rangle \times X$. $\blacksquare$
+
+  The argument shows more than existence: *every* subgroup that is maximal under inclusion among those meeting $\langle u \rangle$ only in $e$ is a complement of $\langle u \rangle$.
+source:
+  path: lessons/groups/abelian/05-p-groups.md
+  first: 231
+  last: 252
+cited_uses:
+- atom: grp.abelian.roots-in-a-cyclic-subgroup-of-maximal-order
+  citation: '[[grp.abelian.roots-in-a-cyclic-subgroup-of-maximal-order]] (part 3, in a quotient), [[grp.cosets.quotient-group]],
+    [[grp.homs.correspondence]], [[grp.cosets.lagrange]] (directly, and through $(\star)$ in step 2),
+    [[grp.products.internal-direct-product]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.abelian.roots-in-a-cyclic-subgroup-of-maximal-order]] (part 3, in a quotient), [[grp.cosets.quotient-group]],
+    [[grp.homs.correspondence]], [[grp.cosets.lagrange]] (directly, and through $(\star)$ in step 2),
+    [[grp.products.internal-direct-product]].'
+- atom: grp.cosets.quotient-group
+  citation: '[[grp.abelian.roots-in-a-cyclic-subgroup-of-maximal-order]] (part 3, in a quotient), [[grp.cosets.quotient-group]],
+    [[grp.homs.correspondence]], [[grp.cosets.lagrange]] (directly, and through $(\star)$ in step 2),
+    [[grp.products.internal-direct-product]].'
+- atom: grp.homs.correspondence
+  citation: '[[grp.abelian.roots-in-a-cyclic-subgroup-of-maximal-order]] (part 3, in a quotient), [[grp.cosets.quotient-group]],
+    [[grp.homs.correspondence]], [[grp.cosets.lagrange]] (directly, and through $(\star)$ in step 2),
+    [[grp.products.internal-direct-product]].'
+- atom: grp.products.internal-direct-product
+  citation: '[[grp.abelian.roots-in-a-cyclic-subgroup-of-maximal-order]] (part 3, in a quotient), [[grp.cosets.quotient-group]],
+    [[grp.homs.correspondence]], [[grp.cosets.lagrange]] (directly, and through $(\star)$ in step 2),
+    [[grp.products.internal-direct-product]].'
+legacy_target: grp.abelian.cyclic-of-maximal-order-is-direct-factor
+references:
+- grp.abelian.roots-in-a-cyclic-subgroup-of-maximal-order
+- grp.cosets.lagrange
+- grp.cosets.quotient-group
+- grp.homs.correspondence
+- grp.products.internal-direct-product
+annotations:
+  uses_note:
+  - '[[grp.abelian.roots-in-a-cyclic-subgroup-of-maximal-order]] (part 3, in a quotient), [[grp.cosets.quotient-group]],
+    [[grp.homs.correspondence]], [[grp.cosets.lagrange]] (directly, and through $(\star)$ in step 2),
+    [[grp.products.internal-direct-product]].'
+  packaging:
+  - An extremal choice followed by a contradiction. No induction, and nothing about decompositions of
+    smaller groups.
+relations:
+- relation: same-idea-as
+  target: grp.abelian.divisible-group
+  reason: A divisible subgroup D is a direct summand because a subgroup maximal among those meeting D
+    only in the identity, chosen by Zorn's lemma, fills the group with D; the argument has the shape of
+    Proof B, with divisibility doing the work of the lemma on roots.

@@ -1,0 +1,44 @@
+id: x.grp.pgroups.order-p-cubed.17.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  *Automorphisms are pairs.* An automorphism $\alpha$ is determined by $(\alpha(X), \alpha(Y))$, since $X, Y$ generate $H_p$; and since $X, Y$ do not commute, neither do $\alpha(X), \alpha(Y)$. Conversely let $u, v \in H_p$ not commute. Then $z = [u, v] \ne e$; it lies in $Z(H_p)$, because $H_p / Z(H_p)$ has order $p^2$ and so is abelian; and $u^p = v^p = z^p = e$ because $H_p$ has exponent $p$ ([[grp.pgroups.order-p-cubed-invariants]]). By [[grp.pgroups.heisenberg-recognition]] there is an isomorphism $\psi: H_p \to H_p$ with $\psi(u) = X$ and $\psi(v) = Y$, and $\psi^{-1}$ is an automorphism with $X \mapsto u$, $Y \mapsto v$. So $\lvert \operatorname{Aut}(H_p) \rvert$ is the number of ordered non-commuting pairs.
+
+  *First count.* The number of ordered commuting pairs in a finite group $G$ is $\lvert G \rvert$ times the number of conjugacy classes ([[grp.actions.orbit-counting]], for $G$ acting on itself by conjugation: the pairs $(g, h)$ with $gh = hg$ are the pairs with $h$ fixed by $g$). $H_p$ has $p^2 + p - 1$ classes ([[grp.pgroups.non-abelian-order-p-cubed-shape]]). So the number of non-commuting pairs is
+
+  $$p^6 - p^3 (p^2 + p - 1) = p^3 (p^3 - p^2 - p + 1) = p^3 (p - 1)(p^2 - 1) = p^2 (p^2 - 1)(p^2 - p) .$$
+
+  *Second count.* A pair $(u, v)$ is non-commuting exactly when it generates $H_p$: a non-commuting pair generates a non-abelian subgroup, which has order $p^3$; a generating pair cannot commute, as $H_p$ is not abelian. By Burnside's basis theorem ([[grp.pgroups.burnside-basis]]), $(u, v)$ generates exactly when its image in $V = H_p / \Phi(H_p)$, a plane over $\mathbb{F}_p$ since $\Phi(H_p) = Z(H_p)$ has order $p$, is a basis. There are $(p^2 - 1)(p^2 - p)$ ordered bases of $V$, and each element of $V$ has $p$ preimages, so there are $p^2 (p^2 - 1)(p^2 - p)$ generating pairs. The two counts agree. For $p = 3$: $9 \cdot 8 \cdot 6 = 432$.
+
+  *$p = 2$.* No: the formula gives $4 \cdot 3 \cdot 2 = 24$, but $H_2 \cong D_4$ has $8$ automorphisms ([[grp.pgroups.aut-of-small-p-groups]]). The first step fails: a non-commuting pair of $D_4$ may contain an element of order $4$, and then the hypothesis $u^2 = v^2 = e$ of the recognition theorem fails. There are $24$ non-commuting pairs, but only those $(u, v)$ that can be the image of $(X, Y)$, both of order $2$ with product of order $4$, give automorphisms: $4 \cdot 2 = 8$ of them.
+source:
+  path: lessons/groups/pgroups/10-order-p-cubed.md
+  first: 887
+  last: 908
+solves: x.grp.pgroups.order-p-cubed.17
+techniques:
+- atom: tech.do-linear-algebra-over-fp
+  citation: '[[tech.pin-down-a-map-by-generator-images]]; [[tech.do-linear-algebra-over-fp]] in the second
+    count.'
+- atom: tech.pin-down-a-map-by-generator-images
+  citation: '[[tech.pin-down-a-map-by-generator-images]]; [[tech.do-linear-algebra-over-fp]] in the second
+    count.'
+references:
+- grp.actions.orbit-counting
+- grp.pgroups.aut-acts-on-frattini-quotient
+- grp.pgroups.aut-of-small-p-groups
+- grp.pgroups.burnside-basis
+- grp.pgroups.heisenberg-recognition
+- grp.pgroups.maximal-subgroup-count
+- grp.pgroups.non-abelian-order-p-cubed-shape
+- grp.pgroups.order-p-cubed-invariants
+- tech.do-linear-algebra-over-fp
+- tech.pin-down-a-map-by-generator-images
+annotations:
+  technique_note:
+  - '[[tech.pin-down-a-map-by-generator-images]]; [[tech.do-linear-algebra-over-fp]] in the second count.'
+  related_uses:
+  - Exercise 13; [[grp.pgroups.aut-acts-on-frattini-quotient]], which for $H_p$ gives a map $\operatorname{Aut}(H_p)
+    \to GL_2(\mathbb{F}_p)$; by the second count it is onto, so its kernel has order $p^2$, the bound
+    $p^{d(n-d)}$ of that theorem; [[grp.pgroups.maximal-subgroup-count]].

@@ -1,0 +1,24 @@
+id: grp.foundations.false-units-of-a-structure-without-associativity.witness
+kind: witness
+cluster: foundations
+status: draft
+body: |-
+  The set with elements $e, a, b, z$ and the table below (row times column):
+
+  | | $e$ | $a$ | $b$ | $z$ |
+  |---|---|---|---|---|
+  | $e$ | $e$ | $a$ | $b$ | $z$ |
+  | $a$ | $a$ | $e$ | $z$ | $z$ |
+  | $b$ | $b$ | $z$ | $e$ | $z$ |
+  | $z$ | $z$ | $z$ | $z$ | $z$ |
+
+  The row and column of $e$ show that $e$ is a two-sided neutral element. The elements $e$, $a$, $b$ are invertible, each its own inverse. The element $z$ is not, since every product with $z$ is $z$. But $ab = z$, so the invertible elements are not closed under the operation. The operation is not associative: $(aa)b = eb = b$ while $a(ab) = az = z$.
+
+  *Where the argument fails.* In the proof of [[grp.foundations.units-of-a-monoid]], under *Products*, the computation $(ab)(b'a') = a(bb')a'$ regroups four factors. Without associativity that step has no warrant, and here it fails: $(ab)(ba) = zz = z$, while $a(bb)a = (ae)a = aa = e$. Here the invertible elements do not even carry the restricted binary operation.
+source:
+  path: lessons/groups/foundations/02-group-axioms.md
+  first: 393
+  last: 410
+refutes: grp.foundations.false-units-of-a-structure-without-associativity
+references:
+- grp.foundations.units-of-a-monoid

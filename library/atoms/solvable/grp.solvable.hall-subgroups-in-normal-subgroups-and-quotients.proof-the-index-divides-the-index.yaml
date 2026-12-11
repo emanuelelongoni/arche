@@ -1,0 +1,53 @@
+id: grp.solvable.hall-subgroups-in-normal-subgroups-and-quotients.proof-the-index-divides-the-index
+kind: proof
+cluster: solvable
+status: draft
+body: |-
+  **Proof that Hall subgroups pass to normal subgroups and quotients.**
+
+  *Idea.* The index of $H \cap M$ in $M$, and the index of $HM/M$ in $G/M$, both divide the index of $H$ in $G$.
+
+  Since $M$ is normal, $HM$ is a subgroup of $G$ ([[grp.cosets.permutable-subgroups]]). By the product formula, $|HM| = |H||M|/|H \cap M|$, so
+
+  $$[M : H \cap M] = \frac{|M|}{|H \cap M|} = \frac{|HM|}{|H|} = [HM : H] .$$
+
+  By the multiplicativity of the index ([[grp.cosets.index-multiplicative]]), $[G:H] = [G:HM]\,[HM:H]$. So $[M : H \cap M]$ and $[G : HM]$ both divide $[G:H]$, which is a $\pi'$-number; a divisor of a $\pi'$-number is a $\pi'$-number, by unique factorisation.
+
+  *In $M$.* $|H \cap M|$ divides $|H|$ by Lagrange's theorem, so it is a $\pi$-number, and $[M : H \cap M]$ is a $\pi'$-number, as shown. So $H \cap M$ is a Hall $\pi$-subgroup of $M$.
+
+  *In $G/M$.* By the second isomorphism theorem ([[grp.homs.second-isomorphism]]), $HM/M \cong H/(H \cap M)$, whose order $|H|/|H \cap M|$ divides $|H|$ and so is a $\pi$-number. Its index in $G/M$ is $|G/M|/|HM/M| = (|G|/|M|)/(|HM|/|M|) = [G:HM]$, a $\pi'$-number as shown. So $HM/M$ is a Hall $\pi$-subgroup of $G/M$.
+
+  For the last sentence of the theorem, take $H = N$ and $\pi$ the set of primes dividing $|N|$. Then $N \cap M$ is normal in $G$, as an intersection of two normal subgroups, hence normal in $M$; and $NM/M$ is normal in $G/M$, as the image of a normal subgroup under the quotient map, which is onto. $\blacksquare$
+source:
+  path: lessons/groups/solvable/07-schur-zassenhaus.md
+  first: 233
+  last: 252
+cited_uses:
+- atom: grp.cosets.index-multiplicative
+  citation: '[[grp.cosets.permutable-subgroups]], [[grp.cosets.product-formula]], [[grp.cosets.index-multiplicative]],
+    [[grp.cosets.lagrange]], [[grp.homs.second-isomorphism]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.cosets.permutable-subgroups]], [[grp.cosets.product-formula]], [[grp.cosets.index-multiplicative]],
+    [[grp.cosets.lagrange]], [[grp.homs.second-isomorphism]].'
+- atom: grp.cosets.permutable-subgroups
+  citation: '[[grp.cosets.permutable-subgroups]], [[grp.cosets.product-formula]], [[grp.cosets.index-multiplicative]],
+    [[grp.cosets.lagrange]], [[grp.homs.second-isomorphism]].'
+- atom: grp.cosets.product-formula
+  citation: '[[grp.cosets.permutable-subgroups]], [[grp.cosets.product-formula]], [[grp.cosets.index-multiplicative]],
+    [[grp.cosets.lagrange]], [[grp.homs.second-isomorphism]].'
+- atom: grp.homs.second-isomorphism
+  citation: '[[grp.cosets.permutable-subgroups]], [[grp.cosets.product-formula]], [[grp.cosets.index-multiplicative]],
+    [[grp.cosets.lagrange]], [[grp.homs.second-isomorphism]].'
+legacy_target: grp.solvable.hall-subgroups-in-normal-subgroups-and-quotients
+references:
+- grp.cosets.index-multiplicative
+- grp.cosets.lagrange
+- grp.cosets.permutable-subgroups
+- grp.cosets.product-formula
+- grp.homs.second-isomorphism
+annotations:
+  uses_note:
+  - '[[grp.cosets.permutable-subgroups]], [[grp.cosets.product-formula]], [[grp.cosets.index-multiplicative]],
+    [[grp.cosets.lagrange]], [[grp.homs.second-isomorphism]].'
+  packaging:
+  - Direct.

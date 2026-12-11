@@ -1,0 +1,16 @@
+id: grp.solvable.false-abelianisation-is-a-subgroup.witness
+kind: witness
+cluster: solvable
+status: draft
+body: |-
+  $Q_8$. Its abelianisation is a Klein four-group, which has three elements of order $2$; but $Q_8$ has only one element of order $2$, namely $-1$, so it has no Klein four subgroup. It is the smallest witness: the groups of order at most $7$ are abelian or $S_3$ ([[grp.classification.order-up-to-7]]), and $D_4$, the other non-abelian group of order $8$ ([[grp.classification.order-8]]), has the Klein four subgroup $\lbrace e, s, r^2, r^2 s \rbrace$.
+
+  *Where the argument fails.* $G^{\mathrm{ab}}$ is a quotient. To find a copy of it inside $G$ one picks an element in each coset of $G'$ and hopes they multiply as the cosets do, and nothing makes them. Even a subgroup isomorphic to $G^{\mathrm{ab}}$ need not map onto it: in $D_4$ every subgroup of order $4$ contains $r^2$, which generates $D_4'$, so no subgroup of order $4$ meets $D_4'$ only in $e$. Hence no subgroup of $D_4$ is mapped isomorphically onto $D_4^{\mathrm{ab}}$ by the quotient map $\pi : D_4 \to D_4^{\mathrm{ab}}$ (the restriction of $\pi$ to a subgroup $H$ has kernel $H \cap D_4'$); equivalently, there is no homomorphism $\sigma : D_4^{\mathrm{ab}} \to D_4$ with $\pi \circ \sigma$ the identity.
+source:
+  path: lessons/groups/solvable/02-derived-subgroup.md
+  first: 357
+  last: 365
+refutes: grp.solvable.false-abelianisation-is-a-subgroup
+references:
+- grp.classification.order-8
+- grp.classification.order-up-to-7

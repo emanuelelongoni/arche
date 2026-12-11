@@ -1,0 +1,15 @@
+id: grp.foundations.false-two-consecutive-powers.witness
+kind: witness
+cluster: foundations
+status: draft
+body: |-
+  The cheapest: $n = 0$ in $S_3$, or in any non-abelian group, since $(ab)^0 = e = a^0 b^0$ and $(ab)^1 = ab = a^1 b^1$. With exponents that are not trivial: $n = 6$ in $S_3$, by [[grp.foundations.eg-power-laws-in-s3]]; and $n = 3$ in the Heisenberg group over $\mathbb{F}_3$ (the next false statement), where every cube is the identity, so $(ab)^3 = e = a^3b^3$ and $(ab)^4 = ab = a^4 b^4$.
+
+  *Where the argument fails.* The proof of the theorem uses the laws at $n$ and $n + 1$ to get $b^n a = a b^n$, and the laws at $n + 1$ and $n + 2$ to get $b^{n+1} a = a b^{n+1}$; it needs both. With two exponents only the first is available, and it says only that every $n$-th power is central. In $S_3$ with $n = 6$ every sixth power is $e$, which is central and says nothing.
+source:
+  path: lessons/groups/foundations/05-exponents.md
+  first: 429
+  last: 437
+refutes: grp.foundations.false-two-consecutive-powers
+references:
+- grp.foundations.eg-power-laws-in-s3

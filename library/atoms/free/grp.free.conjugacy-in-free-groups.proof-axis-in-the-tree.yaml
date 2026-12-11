@@ -1,0 +1,46 @@
+id: grp.free.conjugacy-in-free-groups.proof-axis-in-the-tree
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof B of statement 1 of the conjugacy theorem: conjugation moves the axis.**
+
+  *Idea.* A cyclically reduced word $c$ is recognised in the tree by the line along which it moves vertices the least. If $g c g^{-1} = d$, then $g$ carries that line for $c$ onto the line for $d$; in particular $g$, the image of $e$, lies on the axis of $d$, and that pins $g$ down.
+
+  The "if" direction is the computation at the start of Proof A, and the case of empty words is as there. Let $c, d$ be non-empty cyclically reduced words and $g c g^{-1} = d$. For every vertex $r$, by statement 3 of [[grp.free.paths-in-the-tree]],
+
+  $$\operatorname{dist}(gr,\, d\, gr) = \operatorname{dist}(gr,\, g c\, r) = \operatorname{dist}(r,\, c r).$$
+
+  Since $r \mapsto gr$ is a bijection of the vertices, the least value of $\operatorname{dist}(r', d r')$ over vertices $r'$ equals the least value of $\operatorname{dist}(r, cr)$, and it is attained at $r' = gr$ exactly when it is attained at $r$. By statement 2 of [[grp.free.axis-of-a-cyclically-reduced-word]], applied to $c$ and to $d$, these least values are $\ell(c)$ and $\ell(d)$, attained exactly on $\mathcal{A}(c)$ and on $\mathcal{A}(d)$. So $\ell(c) = \ell(d) = n$, and $g \mathcal{A}(c) = \mathcal{A}(d)$.
+
+  Since $e = a_0 \in \mathcal{A}(c)$, the vertex $g = ge$ lies on $\mathcal{A}(d)$: $g = d^k p$ where $p$ is the prefix of $d$ of some length $j < n$. Let $d = pq$ as words. Then in $F$
+
+  $$c = g^{-1} d\, g = p^{-1} d^{-k}\, d\, d^k p = p^{-1} (pq)\, p = qp ,$$
+
+  and the word $qp$ is reduced, being a rotation of the cyclically reduced word $d$; so $c = qp$ as words. $\blacksquare$
+source:
+  path: lessons/groups/free/05-cyclic-reduction.md
+  first: 380
+  last: 401
+cited_uses:
+- atom: grp.free.axis-of-a-cyclically-reduced-word
+  citation: '[[grp.free.paths-in-the-tree]], [[grp.free.axis-of-a-cyclically-reduced-word]], [[grp.free.cyclically-reduced-word]].'
+- atom: grp.free.cyclically-reduced-word
+  citation: '[[grp.free.paths-in-the-tree]], [[grp.free.axis-of-a-cyclically-reduced-word]], [[grp.free.cyclically-reduced-word]].'
+- atom: grp.free.paths-in-the-tree
+  citation: '[[grp.free.paths-in-the-tree]], [[grp.free.axis-of-a-cyclically-reduced-word]], [[grp.free.cyclically-reduced-word]].'
+legacy_target: grp.free.conjugacy-in-free-groups
+references:
+- grp.free.axis-of-a-cyclically-reduced-word
+- grp.free.cyclically-reduced-word
+- grp.free.paths-in-the-tree
+annotations:
+  uses_note:
+  - '[[grp.free.paths-in-the-tree]], [[grp.free.axis-of-a-cyclically-reduced-word]], [[grp.free.cyclically-reduced-word]].'
+  packaging:
+  - Direct.
+relations:
+- relation: same-idea-as
+  target: grp.free.commuting-elements.proof-common-axis-in-the-tree
+  reason: Both use that if g c g^-1 = d then left multiplication by g carries the axis of c onto the axis
+    of d; for commuting elements d = c, so g preserves the axis of c.

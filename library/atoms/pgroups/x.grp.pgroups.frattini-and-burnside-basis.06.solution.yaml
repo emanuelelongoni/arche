@@ -1,0 +1,36 @@
+id: x.grp.pgroups.frattini-and-burnside-basis.06.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  *The centre.* $Z(G) \ne \lbrace e \rbrace$ ([[grp.pgroups.centre-nontrivial]]) and $Z(G) \ne G$ because $G$ is not abelian. The centre of a non-abelian $p$-group has index at least $p^2$ ([[grp.pgroups.centre-index-at-least-p-squared]]), so $|Z(G)| = p$.
+
+  *The derived subgroup.* $G/Z(G)$ has order $p^2$, so it is abelian ([[grp.pgroups.order-p-squared]]). Since $G'$ lies in every normal subgroup with abelian quotient ([[grp.solvable.derived-subgroup]]), $G' \le Z(G)$. And $G' \ne \lbrace e \rbrace$ because $G$ is not abelian. As $|Z(G)| = p$ is prime, $G' = Z(G)$.
+
+  *The Frattini subgroup.* By [[grp.pgroups.frattini-of-p-group]], $G' \le \Phi(G)$, so $|\Phi(G)| \ge p$. A non-abelian group is not cyclic, so $d(G) \ge 2$ by [[grp.pgroups.cyclic-iff-one-maximal]], and $|\Phi(G)| = p^{3 - d(G)} \le p$. So $|\Phi(G)| = p$, and the inclusion $G' \le \Phi(G)$ between groups of order $p$ is an equality. Then $d(G) = 2$. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/07-frattini-and-burnside-basis.md
+  first: 617
+  last: 634
+solves: x.grp.pgroups.frattini-and-burnside-basis.06
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.compare-sizes-to-force-equality]]: one inclusion, $G'' \le \Phi(G)$, and a count of
+    orders give equality.'
+references:
+- grp.pgroups.centre-index-at-least-p-squared
+- grp.pgroups.centre-nontrivial
+- grp.pgroups.cyclic-iff-one-maximal
+- grp.pgroups.extraspecial-group
+- grp.pgroups.frattini-of-p-group
+- grp.pgroups.non-abelian-order-p-cubed-shape
+- grp.pgroups.order-p-squared
+- grp.solvable.derived-subgroup
+- tech.compare-sizes-to-force-equality
+annotations:
+  technique_note:
+  - '[[tech.compare-sizes-to-force-equality]]: one inclusion, $G'' \le \Phi(G)$, and a count of orders
+    give equality.'
+  related_uses:
+  - This says that every non-abelian group of order $p^3$ is extraspecial ([[grp.pgroups.extraspecial-group]]);
+    the same comparison of orders appears in [[grp.pgroups.non-abelian-order-p-cubed-shape]].

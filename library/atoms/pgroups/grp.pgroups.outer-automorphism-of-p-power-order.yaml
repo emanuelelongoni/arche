@@ -1,0 +1,17 @@
+id: grp.pgroups.outer-automorphism-of-p-power-order
+kind: statement
+cluster: pgroups
+status: draft
+body: |-
+  **Theorem (Gaschütz; stated, and proved here only for abelian groups).** Every finite $p$-group $G$ of order at least $p^2$ has an automorphism of $p$-power order that is not inner. Equivalently, $p$ divides the order of $\operatorname{Out}(G) = \operatorname{Aut}(G)/\operatorname{Inn}(G)$.
+
+  For abelian $G$ this is part 1 of [[grp.pgroups.automorphism-of-order-p]], since the only inner automorphism of an abelian group is the identity. For non-abelian $G$ it is a theorem of Gaschütz (1966), whose original proof uses cohomology of groups ([paper](https://doi.org/10.1016/0021-8693(66)90045-7)); it is **not proved here**, and no later unit of this lesson depends on it. The two forms are equivalent: if $\alpha$ is not inner and has order $p^a$, its coset in $\operatorname{Out}(G)$ is not the identity and has order dividing $p^a$, so $p$ divides $\lvert \operatorname{Out}(G) \rvert$; conversely, if $p$ divides $\lvert \operatorname{Out}(G) \rvert$, take by [[grp.actions.cauchy]] a coset $\alpha \operatorname{Inn}(G)$ of order $p$, write the order of $\alpha$ as $p^a m$ with $m$ prime to $p$, and note that $\alpha^m$ has order $p^a$ and is not inner, because $(\alpha\operatorname{Inn}(G))^m$ is not the identity when $p$ does not divide $m$.
+
+  The small cases agree with it: $\operatorname{Out}(D_4)$ has order $2$ and $\operatorname{Out}(Q_8) \cong S_3$ has order $6$.
+source:
+  path: lessons/groups/pgroups/14-automorphisms.md
+  first: 225
+  last: 231
+references:
+- grp.actions.cauchy
+- grp.pgroups.automorphism-of-order-p

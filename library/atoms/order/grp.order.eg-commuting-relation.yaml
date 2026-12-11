@@ -1,0 +1,21 @@
+id: grp.order.eg-commuting-relation
+kind: example
+cluster: order
+status: draft
+body: '**Example (the commuting relation).** On a group $G$ let $x \mathrel{R} y$ mean $xy = yx$. The
+  relation is symmetric, so $\rho = \lambda$, and both are $A \mapsto C_G(A)$, the centraliser ([[grp.cosets.centraliser]]).
+  By [[grp.order.galois-closure]], $A \mapsto C_G(C_G(A))$ is a closure operator on $G$, $C_G(C_G(C_G(A)))
+  = C_G(A)$, and the closed sets are exactly the centralisers $C_G(B)$ of subsets $B$. They are all subgroups.
+  The greatest closed set is $C_G(\varnothing) = G$ and the least is $C_G(G) = Z(G)$, the centre ([[grp.cosets.centre]]).
+  The centraliser reverses inclusion and is a bijection from the closed sets to themselves that reverses
+  order ([[grp.order.eg-centraliser-reverses-order]]). In $S_3$ every subgroup is a centraliser; in $D_4$
+  and $Q_8$ only five of the ten and six subgroups are (Exercise 12).'
+source:
+  path: lessons/groups/order/10-closure-operator.md
+  first: 470
+  last: 472
+references:
+- grp.cosets.centraliser
+- grp.cosets.centre
+- grp.order.eg-centraliser-reverses-order
+- grp.order.galois-closure

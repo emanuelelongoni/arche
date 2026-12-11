@@ -1,0 +1,29 @@
+id: x.grp.cosets.index-two.09.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** Step (6). Two sets that each fill half of $G \setminus H$ need not be the same half. Steps (1)–(5) and (7) are correct.
+
+  A witness: $G = S_3$, $H = \lbrace e, (1\,2) \rbrace$, $g = (1\,3)$. Then $gH = \lbrace (1\,3), (1\,2\,3) \rbrace$ and $Hg = \lbrace (1\,3), (1\,3\,2) \rbrace$. Both lie in $G \setminus H = \lbrace (1\,3), (2\,3), (1\,2\,3), (1\,3\,2) \rbrace$, both contain $g$, and they differ. With index $2$ the same step is valid, because $G \setminus H$ is then a single coset on each side ([[grp.cosets.index-two-normal.proof-complement-is-the-other-coset]]).
+source:
+  path: lessons/groups/cosets/10-index-two.md
+  first: 660
+  last: 679
+solves: x.grp.cosets.index-two.09
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]]: the witness to the failing step is found in $S_3$,
+    the first non-abelian group.'
+references:
+- grp.cosets.false-index-three-meets-subgroup
+- grp.cosets.false-index-three-normal
+- grp.cosets.index-two-normal.proof-complement-is-the-other-coset
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]]: the witness to the failing step is found in $S_3$, the first
+    non-abelian group.'
+  related_uses:
+  - '[[grp.cosets.false-index-three-normal]] has the same witness; the same false step, a partition with
+    more than two blocks treated as if it had two, is behind [[grp.cosets.false-index-three-meets-subgroup]].'

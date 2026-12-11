@@ -1,0 +1,45 @@
+id: tech.normalise-a-sylow-intersection
+kind: technique
+cluster: techniques
+status: draft
+body: 'When Sylow p-subgroups can share more than the identity, take two whose intersection D is as large
+  as possible and study N_G(D): it meets each of the two in more than D and has more than one Sylow p-subgroup,
+  so it is large.'
+source:
+  path: lessons/techniques/registry.yaml
+details:
+  id: tech.normalise-a-sylow-intersection
+  name: Normalise the intersection of two Sylow subgroups
+  move: 'When Sylow p-subgroups can share more than the identity, take two whose intersection D is as
+    large as possible and study N_G(D): it meets each of the two in more than D and has more than one
+    Sylow p-subgroup, so it is large.'
+  cue: A non-simplicity problem in which the Sylow subgroups have order p^2 or more, so that counting
+    elements fails.
+  instances:
+  - grp.sylow.no-simple-below-60
+  - grp.classification.simple-up-to-200
+  - grp.sylow.counting
+  near:
+  - tech.count-elements-until-no-room
+  - tech.climb-by-normalisers
+  - tech.choose-an-extremal-object
+references: []
+relations:
+- relation: catalogue-instance
+  target: grp.classification.simple-up-to-200
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.sylow.counting
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.sylow.no-simple-below-60
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: confusable-with
+  target: tech.choose-an-extremal-object
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.climb-by-normalisers
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.count-elements-until-no-room
+  reason: The technique catalogue identifies these moves as easily confused.

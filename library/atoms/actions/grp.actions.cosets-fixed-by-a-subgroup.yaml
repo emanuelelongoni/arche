@@ -1,0 +1,17 @@
+id: grp.actions.cosets-fixed-by-a-subgroup
+kind: statement
+cluster: actions
+status: draft
+body: |-
+  **Proposition (the cosets fixed by a subgroup).** Let $H$ and $K$ be subgroups of $G$, and let $K$ act on the set of left cosets of $H$ by left multiplication, $k \cdot aH = kaH$.
+
+  1. A coset $aH$ is fixed by every element of $K$ exactly when $a^{-1}Ka \subseteq H$.
+  2. If $H$ is finite, the cosets $aH$ fixed by every element of $H$ itself are exactly those with $a \in N_G(H)$, that is, the cosets of $H$ that lie in $N_G(H)$. If moreover $[N_G(H) : H]$ is finite, there are $[N_G(H) : H]$ of them.
+
+  The hypothesis that $H$ is finite in part 2 is used to pass from $a^{-1}Ha \subseteq H$ to $a^{-1}Ha = H$; without it that step fails ([[grp.actions.false-conjugate-inside-means-normalises]]), although the conclusion still holds when $[G:H]$ is finite (Exercise 14).
+source:
+  path: lessons/groups/actions/07-subgroups-and-subsets.md
+  first: 197
+  last: 204
+references:
+- grp.actions.false-conjugate-inside-means-normalises

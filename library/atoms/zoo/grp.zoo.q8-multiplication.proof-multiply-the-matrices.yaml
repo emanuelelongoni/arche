@@ -1,0 +1,45 @@
+id: grp.zoo.q8-multiplication.proof-multiply-the-matrices
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof of the multiplication theorem.**
+
+  *Idea.* Nine products of $A, B, C$ by one another are computed by hand. Every other entry of the table follows from them by moving minus signs, because $-I$ is central.
+
+  *The nine products.* Multiplying rows by columns, with $i^2 = -1$:
+
+  $$\begin{aligned}
+  A^2 &= \begin{pmatrix} i^2 & 0 \\ 0 & (-i)^2 \end{pmatrix} = -I, &
+  B^2 &= \begin{pmatrix} -1 & 0 \\ 0 & -1 \end{pmatrix} = -I, &
+  C^2 &= \begin{pmatrix} i^2 & 0 \\ 0 & i^2 \end{pmatrix} = -I, \\
+  AB &= \begin{pmatrix} 0 & i \\ i & 0 \end{pmatrix} = C, &
+  BC &= \begin{pmatrix} i & 0 \\ 0 & -i \end{pmatrix} = A, &
+  CA &= \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix} = B, \\
+  BA &= \begin{pmatrix} 0 & -i \\ -i & 0 \end{pmatrix} = -C, &
+  CB &= \begin{pmatrix} -i & 0 \\ 0 & i \end{pmatrix} = -A, &
+  AC &= \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix} = -B .
+  \end{aligned}$$
+
+  For instance, the top-right entry of $CA$ is $0 \cdot 0 + i \cdot (-i) = 1$ and its bottom-left entry is $i \cdot i + 0 \cdot 0 = -1$. Then $ABC = (AB)C = C^2 = -I$. This proves items 1 and 2.
+
+  *Signs.* $-I$ is the scalar matrix $(-1)I$, and a scalar matrix commutes with every matrix. For any $X, Y$, $(-X)Y = ((-I)X)Y = (-I)(XY) = -(XY)$, and $X(-Y) = X(-I)Y = (-I)XY = -(XY)$ because $-I$ commutes with $X$. Applying both, $(-X)(-Y) = XY$. This is item 3.
+
+  *The table.* Every element of $Q_8$ is $\varepsilon X$ with $\varepsilon \in \lbrace 1, -1 \rbrace$ and $X \in \lbrace I, A, B, C \rbrace$. By item 3, $(\varepsilon X)(\delta Y) = \varepsilon\delta\, (XY)$. The products $XY$ with $X$ or $Y$ equal to $I$ are immediate, and the other nine are listed above. So every product of two elements of $Q_8$ is $\pm$ one of $I, A, B, C$, that is, lies in $Q_8$; and the table in item 5 is filled in by this rule. For example the entry in row $-B$, column $C$ is $(-1)(BC) = -A$.
+
+  *Inverses.* From the table, $I \cdot I = I$ and $(-I)(-I) = I$; for $X \in \lbrace A, B, C \rbrace$, $X(-X) = -X^2 = -(-I) = I$ and likewise $(-X)X = I$. So every element of $Q_8$ has its inverse in $Q_8$: $\pm I$ are their own inverses and the inverse of $\pm X$ is $\mp X$. The eight matrices are invertible (determinant $1$), so $Q_8$ is a subset of $GL_2(\mathbb{C})$ containing $I$ and closed under products and inverses, a subgroup by the subgroup test ([[grp.foundations.subgroup]]). This is item 4. $\blacksquare$
+source:
+  path: lessons/groups/zoo/07-quaternion-group.md
+  first: 198
+  last: 227
+cited_uses:
+- atom: grp.foundations.subgroup
+  citation: '[[grp.foundations.subgroup]].'
+legacy_target: grp.zoo.q8-multiplication
+references:
+- grp.foundations.subgroup
+annotations:
+  uses_note:
+  - '[[grp.foundations.subgroup]].'
+  packaging:
+  - 'Direct: computation, then a sign rule that reduces 64 products to 9.'

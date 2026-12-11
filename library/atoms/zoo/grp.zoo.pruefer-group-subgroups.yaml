@@ -1,0 +1,21 @@
+id: grp.zoo.pruefer-group-subgroups
+kind: statement
+cluster: zoo
+status: draft
+body: |-
+  **Theorem (the Prüfer $p$-group).** Let $P = \mathbb{Z}(p^\infty)$ and $L_n = \langle \overline{1/p^n} \rangle$, the layer of order $p^n$; in the model $\mu_{p^\infty}$ the layer is $\mu_{p^n}$.
+
+  1. $L_0 < L_1 < L_2 < \cdots$ with union $P$, so $P$ is infinite. Every element of $P$ has order a power of $p$. For $m \ge 1$ the elements of order $p^m$ are the $\overline{a/p^m}$ with $0 < a < p^m$ and $p \nmid a$; there are $p^m - p^{m-1}$ of them, each generates $L_m$, and in $\mu_{p^\infty}$ they are the $p^m$-th roots of unity $e^{2 \pi i a/p^m}$ that are not $p^{m-1}$-th roots of unity.
+  2. The subgroups of $P$ are exactly the layers $L_n$, $n \ge 0$, and $P$ itself. So the subgroups form a single chain, and every proper subgroup of $P$ is finite and cyclic.
+  3. $P$ is not finitely generated, and has no maximal proper subgroup. Its only minimal non-zero subgroup is $L_1$.
+  4. For every $n \ge 0$, $P/L_n \cong P$. Also $pP = P$.
+source:
+  path: lessons/groups/zoo/14-rationals-and-pruefer-groups.md
+  first: 194
+  last: 201
+references: []
+relations:
+- relation: illuminates
+  target: grp.series.chain-conditions
+  reason: In a Prüfer group every strictly descending chain of subgroups stops and the chain of finite
+    layers ascends for ever; in Z it is the other way round; in Q both kinds of chain can go on for ever.

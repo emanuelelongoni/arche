@@ -1,0 +1,16 @@
+id: grp.free.reduction-order
+kind: statement
+cluster: free
+status: draft
+body: |-
+  **Proposition (reduction is a partial order).**
+
+  1. Reduction $\le$ is a partial order on $W(X)$: it is reflexive, antisymmetric and transitive.
+  2. If $v \le u$, then every removal sequence from $u$ to $v$ has exactly $(\ell(u) - \ell(v))/2$ steps. In particular $\ell(v) \le \ell(u)$, with equality only if $v = u$.
+  3. A word $w$ is *minimal* for $\le$ (that is, $v \le w$ implies $v = w$) if and only if $w$ is reduced.
+  4. Every word $w$ has a reduced word below it. Any removal sequence from $w$ can be continued, by deleting inverse pairs one at a time in any order, until a reduced word is reached, and this happens after at most $\ell(w)/2$ steps in all.
+source:
+  path: lessons/groups/free/03-reduced-words.md
+  first: 138
+  last: 145
+references: []

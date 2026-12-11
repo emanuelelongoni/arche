@@ -1,0 +1,25 @@
+id: grp.linear.iwasawa-with-solvable-subgroup
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  **Theorem (the criterion with a solvable subgroup).** Let $G$ act primitively on $X$ with kernel $K$, let $x \in X$, and let $A$ be a subgroup satisfying (i) and (iii) of [[grp.linear.iwasawa]] that is *solvable* ([[grp.solvable.solvable-group]]) but perhaps not abelian.
+
+  1. Every normal subgroup $N$ of $G$ either is contained in $K$ or satisfies $G = NA$; in the second case $G/N$ is solvable.
+  2. If $G$ is perfect, then $G/K$ is simple.
+  3. In particular: if $G$ is perfect, acts primitively on $X$, and the stabiliser $G_x$ of one point is solvable, then $G/K$ is simple.
+
+  In statement 1 the conclusion "$N$ contains $G'$" is lost: see [[grp.linear.false-solvable-version-without-perfect]]. Statement 3 takes $A = G_x$; part of its proof is that hypothesis (iii) then holds without being assumed.
+source:
+  path: lessons/groups/linear/09-iwasawa.md
+  first: 247
+  last: 255
+references:
+- grp.linear.false-solvable-version-without-perfect
+- grp.linear.iwasawa
+- grp.solvable.solvable-group
+relations:
+- relation: generalises
+  target: grp.linear.iwasawa
+  reason: With G perfect, an abelian A is a solvable A, and the solvable version gives the same conclusion
+    that G/K is simple.

@@ -1,0 +1,31 @@
+id: x.grp.foundations.generated-subgroup.16.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  Build a sequence of subgroups. Let $H_0 = \lbrace e \rbrace = \langle \varnothing \rangle$. If $H_i = \langle g_1, \dots, g_i \rangle$ is not all of $G$, choose $g_{i+1} \in G$ outside $H_i$ and let $H_{i+1} = \langle g_1, \dots, g_{i+1} \rangle$. Then $H_i \le H_{i+1}$ (part 1 of [[grp.foundations.check-on-generators]]), and $H_i \ne H_{i+1}$ because $g_{i+1} \in H_{i+1} \setminus H_i$. By Lagrange's theorem ([[grp.cosets.lagrange]]), applied to $H_i$ as a subgroup of the finite group $H_{i+1}$, $|H_i|$ divides $|H_{i+1}|$; since $|H_{i+1}| > |H_i|$, the quotient is at least $2$, so $|H_{i+1}| \ge 2 |H_i|$. By induction $|H_i| \ge 2^i$. As $|H_i| \le n$, the construction stops, at some $H_k = G$ with $2^k \le n$, that is $k \le \log_2 n$; and $\lbrace g_1, \dots, g_k \rbrace$ generates $G$.
+
+  For the second part, the group $E_m$ of Exercise 11 has order $2^m$ and $d(E_m) = m$.
+source:
+  path: lessons/groups/foundations/08-generated-subgroup.md
+  first: 853
+  last: 868
+solves: x.grp.foundations.generated-subgroup.16
+techniques:
+- atom: tech.iterate-until-the-chain-stabilises
+  citation: '[[tech.iterate-until-the-chain-stabilises]]: a chain of strictly larger choices, each at
+    least doubling, must stop inside a finite group.'
+references:
+- grp.cosets.lagrange
+- grp.foundations.check-on-generators
+- grp.order.chains-and-antichains
+- grp.series.chain-conditions
+- grp.series.composition-series
+- tech.iterate-until-the-chain-stabilises
+annotations:
+  technique_note:
+  - '[[tech.iterate-until-the-chain-stabilises]]: a chain of strictly larger choices, each at least doubling,
+    must stop inside a finite group.'
+  related_uses:
+  - '[[grp.series.chain-conditions]]; [[grp.series.composition-series]], whose existence for finite groups
+    is the same kind of argument; [[grp.order.chains-and-antichains]].'

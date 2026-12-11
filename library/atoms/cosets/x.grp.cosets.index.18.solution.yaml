@@ -1,0 +1,33 @@
+id: x.grp.cosets.index.18.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  *Step 1: change the spanning pair without changing $L$.* Replacing $(v_1, v_2)$ by $(v_2, v_1)$, by $(-v_1, v_2)$, or by $(v_1 - q v_2, v_2)$ for an integer $q$ does not change $L$: the new vectors lie in $L$, and the old ones are integer combinations of the new. Each move changes $ad - bc$ at most in sign: swapping or negating changes the sign, and subtracting $q$ times the second row from the first leaves the determinant unchanged.
+
+  *Step 2: make the first coordinate of $v_2$ zero.* Apply Euclid's algorithm to the first coordinates $a$ and $c$: while both are non-zero, subtract from the vector with the larger absolute first coordinate a multiple of the other so that its first coordinate becomes smaller in absolute value than the other's. The absolute values decrease, so this stops, with one first coordinate $0$. They cannot both become $0$, since then the determinant would be $0$. After a swap and sign changes, $L$ is spanned by $u_1 = (g, \beta)$ and $u_2 = (0, \delta)$ with $g > 0$, $\delta > 0$, and $g \delta = |ad - bc|$ by Step 1.
+
+  *Step 3: a transversal.* Let $R = \lbrace (i, j) : 0 \le i < g,\ 0 \le j < \delta \rbrace$, a set of $g\delta$ points. Every $(x, y)$ is congruent modulo $L$ to a point of $R$: divide $x = qg + i$ with $0 \le i < g$ and subtract $q u_1$, which gives $(i, y')$; then divide $y' = q' \delta + j$ with $0 \le j < \delta$ and subtract $q' u_2$, which gives $(i, j)$. Two points of $R$ are congruent only if they are equal: if $(i - i', j - j') = m u_1 + n u_2$, the first coordinate gives $i - i' = mg$ with $|i - i'| < g$, so $m = 0$; then $j - j' = n\delta$ with $|j - j'| < \delta$, so $n = 0$. So $R$ meets each coset of $L$ exactly once, and $[\mathbb{Z}^2 : L] = g\delta = |ad - bc|$. $\blacksquare$
+
+  If $ad - bc = 0$, the vectors $v_1, v_2$ lie on one line through $0$, and the index is infinite: choose integers $\lambda, \mu$, not both $0$, with $\lambda a + \mu b = \lambda c + \mu d = 0$ (for instance $\lambda = b$, $\mu = -a$ if $v_1 \ne 0$); then $\lambda x + \mu y$ vanishes on $L$, so points with different values of $\lambda x + \mu y$ lie in different cosets, and these values are infinitely many.
+source:
+  path: lessons/groups/cosets/03-index.md
+  first: 744
+  last: 763
+solves: x.grp.cosets.index.18
+techniques: []
+references:
+- grp.abelian.smith-normal-form
+- grp.abelian.subgroups-of-free-abelian
+- grp.cosets.eg-lattice-index
+- tech.diagonalise-the-relation-matrix
+annotations:
+  technique_note:
+  - None from the registry. The proof changes the spanning vectors by integer row moves until the matrix
+    is triangular, then writes down a transversal.
+  related_uses:
+  - Taking the moves on to a diagonal matrix, with column moves as well, is [[tech.diagonalise-the-relation-matrix]]
+    and leads to [[grp.abelian.smith-normal-form]]; the same index formula holds in $\mathbb{Z}^n$ with
+    an $n \times n$ determinant ([[grp.abelian.subgroups-of-free-abelian]]). [[grp.cosets.eg-lattice-index]]
+    is the case $v_1 = (2, 1)$, $v_2 = (1, 3)$; the script checks this and five other cases by counting
+    cosets.

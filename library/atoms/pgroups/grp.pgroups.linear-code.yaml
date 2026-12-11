@@ -1,0 +1,21 @@
+id: grp.pgroups.linear-code
+kind: definition
+cluster: pgroups
+status: draft
+body: |-
+  **Definition (binary linear codes; the Hamming codes).** Let $n \ge 1$.
+
+  - A **binary code** of length $n$ is a subset $C$ of $\mathbb{F}_2^n$ with at least two elements, its **codewords**. Its **minimum distance** $d(C)$ is the least distance $d(u, v)$ between two different codewords. An **$(n, M, d)$-code** is a code of length $n$ with $M$ codewords and minimum distance $d$.
+  - A **linear code** is a binary code that is a subgroup of $\mathbb{F}_2^n$. By [[grp.pgroups.elementary-abelian]] this is the same as a subspace, so a linear code has $2^k$ codewords, $k$ its dimension.
+  - A code $C$ is **perfect** (here always with radius $1$) if every word of $\mathbb{F}_2^n$ is at distance at most $1$ from exactly one codeword; that is, the balls $B(c) = \lbrace v : d(v, c) \le 1 \rbrace$, $c \in C$, partition $\mathbb{F}_2^n$.
+  - Let $r \ge 2$ and $n = 2^r - 1$. The **check matrix** $M_r$ is the $r \times n$ matrix over $\mathbb{F}_2$ whose $k$-th column is the number $k$ written in binary with $r$ digits, the most significant digit at the top. The **syndrome** of a word $v$ is $s(v) = M_r v \in \mathbb{F}_2^r$, with $v$ written as a column. The **Hamming code** is $H_r = \lbrace v \in \mathbb{F}_2^n : s(v) = 0 \rbrace$.
+
+  Write $\varepsilon_i$ for the word with a single letter $1$, in position $i$. Since $M_r v$ is the sum of the columns of $M_r$ in the positions where $v$ has a $1$, the syndrome of $v$ is the sum, in $\mathbb{F}_2^r$, of the binary expansions of the positions of the letters $1$ of $v$. For $r = 3$:
+
+  $$M_3 = \begin{pmatrix} 0 & 0 & 0 & 1 & 1 & 1 & 1 \\ 0 & 1 & 1 & 0 & 0 & 1 & 1 \\ 1 & 0 & 1 & 0 & 1 & 0 & 1 \end{pmatrix} .$$
+source:
+  path: lessons/groups/pgroups/06-elementary-abelian.md
+  first: 193
+  last: 204
+references:
+- grp.pgroups.elementary-abelian

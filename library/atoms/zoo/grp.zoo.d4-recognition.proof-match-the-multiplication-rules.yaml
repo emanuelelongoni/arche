@@ -1,0 +1,34 @@
+id: grp.zoo.d4-recognition.proof-match-the-multiplication-rules
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof of the recognition lemma.**
+
+  *Idea.* The relations let every product in $G$ be computed by the same rule as in $D_4$, so the bijection between normal forms respects multiplication.
+
+  The elements $a^i$, $0 \le i \le 3$, are the four distinct elements of $\langle a \rangle$, since $a$ has order $4$. The elements $a^i b$ lie in the coset $\langle a \rangle b$, which is disjoint from $\langle a \rangle$ because $b \notin \langle a \rangle$, and they are distinct because right multiplication by $b$ is injective. So the eight elements $a^i b^j$ are distinct and, since $|G| = 8$, they are all of $G$. The map $\varphi(r^i s^j) = a^i b^j$ is therefore a bijection; it is well defined because $i$ is read modulo $4$ on both sides ($a^4 = e = r^4$) and $j$ modulo $2$ ($b^2 = e = s^2$).
+
+  From $b a b^{-1} = a^{-1}$ we get $b a^k b^{-1} = (b a b^{-1})^k = a^{-k}$, so $b a^k = a^{-k} b$, and the product of two normal forms is
+  $$(a^i b^j)(a^k b^l) = a^i (b^j a^k) b^l = a^{i + (-1)^j k} b^{j + l},$$
+  the same rule as for $r^i s^j$ in the definition [[grp.zoo.d4]]. Hence $\varphi(xy) = \varphi(x)\varphi(y)$ for all $x, y \in D_4$, and $\varphi$ is an isomorphism.
+
+  For the variant: $\langle a \rangle$ has index $2$ in $G$, so it is normal ([[grp.cosets.index-two-normal]]), and $b a b^{-1}$ is an element of $\langle a \rangle$ of order $4$, that is $a$ or $a^3 = a^{-1}$. If it were $a$, then $a$ and $b$ would commute; every element of $G$ is $a^i b^j$, so $G$ would be abelian. So if $G$ is not abelian, $b a b^{-1} = a^{-1}$. $\blacksquare$
+source:
+  path: lessons/groups/zoo/06-dihedral-group-of-order-8.md
+  first: 240
+  last: 255
+cited_uses:
+- atom: grp.cosets.index-two-normal
+  citation: '[[grp.zoo.d4]], [[grp.cosets.index-two-normal]] (for the variant).'
+- atom: grp.zoo.d4
+  citation: '[[grp.zoo.d4]], [[grp.cosets.index-two-normal]] (for the variant).'
+legacy_target: grp.zoo.d4-recognition
+references:
+- grp.cosets.index-two-normal
+- grp.zoo.d4
+annotations:
+  uses_note:
+  - '[[grp.zoo.d4]], [[grp.cosets.index-two-normal]] (for the variant).'
+  packaging:
+  - 'Direct: an explicit map checked on normal forms.'

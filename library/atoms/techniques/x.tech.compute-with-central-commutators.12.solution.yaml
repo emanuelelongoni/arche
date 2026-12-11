@@ -1,0 +1,29 @@
+id: x.tech.compute-with-central-commutators.12.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* Line 1 states that the commutator is central and line 4 uses $C^{mn}$: the missing step turns a commutator of powers into a power of the commutator.
+
+  **Answer.** Step 2: *for all integers $m$ and $n$, $[X^m, Y^n] = C^{mn}$*, because the commutator $C$ of $X$ and $Y$ commutes with $X$ and $Y$ ([[grp.solvable.central-commutator-powers]]).
+
+  Writing $(a, b, z)$ for the matrix with $a$, $b$, $z$ in places $(1, 2)$, $(2, 3)$, $(1, 3)$, the product is $(a, b, z)(a', b', z') = (a + a', b + b', z + z' + ab')$ and the commutator of $(a, b, z)$ and $(a', b', z')$ is $(0, 0, ab' - a'b)$; so $X = (1, 0, 0)$, $Y = (0, 1, 0)$, $[X, Y] = (0, 0, 1 \cdot 1 - 0 \cdot 0) = (0, 0, 1)$, and $C^k = (0, 0, k)$. One could also multiply out $X^m = I + mE_{12}$ and $Y^n = I + nE_{23}$: $X^m Y^n = I + mE_{12} + nE_{23} + mnE_{13}$ and $Y^n X^m = I + mE_{12} + nE_{23}$.
+source:
+  path: lessons/techniques/compute-with-central-commutators.md
+  first: 517
+  last: 539
+solves: x.tech.compute-with-central-commutators.12
+techniques:
+- atom: tech.compute-with-central-commutators
+  citation: '[[tech.compute-with-central-commutators]].'
+references:
+- grp.nilpotent.unitriangular-over-integers
+- grp.solvable.central-commutator-powers
+- grp.solvable.eg-commutators-in-heisenberg
+- tech.compute-with-central-commutators
+annotations:
+  technique_note:
+  - '[[tech.compute-with-central-commutators]].'
+  related_uses:
+  - '[[grp.nilpotent.unitriangular-over-integers]]; [[grp.solvable.eg-commutators-in-heisenberg]]; Exercise
+    1.'

@@ -1,0 +1,317 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.products.semidirect-isomorphism-criterion",
+    "title": "When two semidirect products are isomorphic",
+    "cluster": "grp.products",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.products.semidirect-product",
+        "reason": "The whole lesson compares the groups N x|_phi H of that definition for different homomorphisms phi, and uses the notation C_n x|_t C_m for cyclic factors."
+      },
+      {
+        "id": "grp.products.semidirect-product-is-a-group",
+        "reason": "The proofs use the identity, the inverse of a pair and the order |N||H| of a finite semidirect product."
+      },
+      {
+        "id": "grp.products.semidirect-structure",
+        "reason": "Part 2 of the criterion and the proof of the converse use that conjugation by (e, h) acts on the copy of N as phi_h, and that the copy of N is normal with the copy of H as a complement."
+      },
+      {
+        "id": "grp.products.semidirect-universal-property",
+        "reason": "Proof B on inner actions and the solution of Exercise 17 obtain a homomorphism out of a semidirect product from homomorphisms on the two factors and condition (*)."
+      },
+      {
+        "id": "grp.products.semidirect-relabel-factors",
+        "reason": "The criterion is the case N_0 = N, H_0 = H of that theorem; Proof B of the criterion repeats its idea in two steps."
+      },
+      {
+        "id": "grp.products.semidirect-abelian-iff",
+        "reason": "Several examples and exercises tell the product with trivial action from the others by its being abelian."
+      },
+      {
+        "id": "grp.products.semidirect-centre",
+        "reason": "The orders of centres in the examples and in Exercises 2, 4, 5 and 10 are read off its three conditions."
+      },
+      {
+        "id": "grp.products.semidirect-inverse-and-powers",
+        "reason": "The squares (x, 1)^2 in the pair and in Exercises 10 and 11 are instances of the power formula."
+      },
+      {
+        "id": "grp.products.internal-semidirect-product",
+        "reason": "Part 2 of the criterion is the external form of its part 3 (a decomposition determines its action), and the example of D_4 split in two ways uses its recognition of a semidirect product from a normal subgroup and a complement."
+      },
+      {
+        "id": "grp.products.complement",
+        "reason": "The converse is about the complements of the copy of N, as defined there."
+      },
+      {
+        "id": "grp.products.complements-are-isomorphic",
+        "reason": "The proof of the converse uses that a conjugate of a complement is a complement."
+      },
+      {
+        "id": "grp.products.complements-and-crossed-homomorphisms",
+        "reason": "The comparison of the two proofs on inner actions and Exercise 19 identify the sheared complement with the complement attached there to a crossed homomorphism, and Exercise 12 points to its count of conjugacy classes of complements."
+      },
+      {
+        "id": "grp.products.crossed-homomorphism",
+        "reason": "The map d(h) = t(h)^-1 in Proof A on inner actions, and the map d of Exercise 19, are crossed homomorphisms as defined there."
+      },
+      {
+        "id": "grp.products.retraction-gives-direct-factor",
+        "reason": "Exercise 19 is read as a criterion for the copy of N to be a direct factor, in the sense of that theorem."
+      },
+      {
+        "id": "grp.products.direct-product",
+        "reason": "The theorem on inner actions maps onto the external direct product N x H, and Exercise 5 uses the order of an element and the centre of a direct product."
+      },
+      {
+        "id": "grp.foundations.order-of-power",
+        "reason": "The proof on a cyclic acting group uses that a power g^k of an element of order d generates the same subgroup only if gcd(k, d) = 1."
+      },
+      {
+        "id": "grp.products.internal-direct-product",
+        "reason": "Proof A on inner actions recognises a direct product from two normal subgroups that meet in the identity and generate."
+      },
+      {
+        "id": "grp.products.normal-trivial-intersection-commute",
+        "reason": "Exercise 19 uses that two normal subgroups with trivial intersection commute elementwise."
+      },
+      {
+        "id": "grp.products.holomorph",
+        "reason": "Exercise 17 maps a semidirect product into the holomorph of N, the semidirect product of N by Aut(N)."
+      },
+      {
+        "id": "grp.products.aut-of-elementary-abelian",
+        "reason": "The examples and Exercises 9 and 20 use that the automorphism group of C_p x C_p is GL_2(F_p)."
+      },
+      {
+        "id": "grp.products.generalised-dihedral",
+        "reason": "One of the three groups C_3^2 x| C_2 is the generalised dihedral group of C_3 x C_3."
+      },
+      {
+        "id": "grp.products.crt",
+        "reason": "Exercise 10 passes from congruences modulo the prime powers dividing n to a congruence modulo n."
+      },
+      {
+        "id": "grp.homs.automorphism-group",
+        "reason": "Aut(N) and Aut(H) are groups; their product acts on the set of homomorphisms from H to Aut(N)."
+      },
+      {
+        "id": "grp.homs.inner-automorphisms",
+        "reason": "The theorem on inner actions uses the conjugations c_n and that n -> c_n is a homomorphism from N to Aut(N) with kernel Z(N)."
+      },
+      {
+        "id": "grp.homs.aut-of-cyclic",
+        "reason": "The automorphisms of Z/n are the multiplications by units, and those of a cyclic group of order m are the maps x -> x^k with k prime to m; used in the theorem on a cyclic acting group and in most computations."
+      },
+      {
+        "id": "grp.homs.homs-from-cyclic",
+        "reason": "A homomorphism from a cyclic group of order m is fixed by the image of a generator, which may be any element of order dividing m; used to list actions."
+      },
+      {
+        "id": "grp.homs.units-mod-p-cyclic",
+        "reason": "Exercises 8, 15 and 20 use that the unit group of Z/p is cyclic of order p - 1."
+      },
+      {
+        "id": "grp.homs.units-mod-odd-prime-power",
+        "reason": "Exercise 15 uses that the unit group of Z/p^2 is cyclic of order p(p - 1) for odd p."
+      },
+      {
+        "id": "grp.homs.aut-of-s3",
+        "reason": "Aut(S_3) consists of the six conjugations; used for the minimality remark of the third false statement."
+      },
+      {
+        "id": "grp.homs.aut-of-v4",
+        "reason": "Aut(V_4) is isomorphic to S_3; used in the examples."
+      },
+      {
+        "id": "grp.foundations.subgroups-of-cyclic",
+        "reason": "A cyclic group has at most one subgroup of each order; used for the theorem on an acting group of prime order and throughout the examples."
+      },
+      {
+        "id": "grp.zoo.z-automorphisms",
+        "reason": "The only automorphisms of Z are the identity and negation; used for the infinite cyclic case."
+      },
+      {
+        "id": "grp.sylow.conjugacy",
+        "reason": "The converse is applied when H is a p-group, where the complements are Sylow subgroups and so conjugate."
+      },
+      {
+        "id": "grp.sylow.containment",
+        "reason": "The remark on cyclic Sylow subgroups in the theorem on an acting group of prime order puts each subgroup of order p inside a Sylow p-subgroup."
+      },
+      {
+        "id": "grp.solvable.schur-zassenhaus-conjugacy",
+        "reason": "Quoted, not used in any proof, for the fact that complements of a normal subgroup of coprime order and index are conjugate."
+      },
+      {
+        "id": "grp.cosets.lagrange",
+        "reason": "Orders of elements and of subgroups divide the order of the group; used in the proof of the converse."
+      },
+      {
+        "id": "grp.zoo.dicn-uniqueness",
+        "reason": "The examples recognise the dicyclic groups of orders 12 and 20 from a generator a of order 2m and an element b with b^2 = a^m inverting a."
+      }
+    ],
+    "techniques": [
+      "tech.classify-actions-up-to-equivalence",
+      "tech.change-the-generator",
+      "tech.shear-the-complement",
+      "tech.distinguish-by-an-invariant",
+      "tech.transport-structure-along-an-isomorphism",
+      "tech.pin-down-a-map-by-generator-images",
+      "tech.define-on-generators-and-check-relations",
+      "tech.recognise-a-product-from-inside",
+      "tech.show-normal-by-uniqueness",
+      "tech.count-elements-by-order",
+      "tech.do-linear-algebra-over-fp",
+      "tech.argue-one-prime-at-a-time",
+      "tech.trap-a-commutator-in-two-normal-subgroups",
+      "tech.search-the-small-groups-first",
+      "tech.tabulate-and-guess",
+      "tech.drop-a-hypothesis"
+    ],
+    "connections": [
+      {
+        "from": "grp.products.semidirect-isomorphism-criterion",
+        "rel": "specialises",
+        "to": "grp.products.semidirect-relabel-factors",
+        "reason": "The criterion is that theorem with N_0 = N and H_0 = H, so that the two relabelling isomorphisms are automorphisms and both products are built on the same pair of groups."
+      },
+      {
+        "from": "grp.products.semidirect-cyclic-acting-group",
+        "rel": "uses",
+        "to": "grp.homs.aut-of-cyclic",
+        "reason": "The proof changes the generator x of H to x^k with k prime to |H|, and x -> x^k is an automorphism of H by that theorem."
+      },
+      {
+        "from": "grp.products.inner-action-gives-direct-product",
+        "rel": "contrasts-with",
+        "to": "grp.products.semidirect-direct-iff-trivial-action",
+        "reason": "The given complement 1 x H is normal only for the trivial action, yet for an action phi_h = conjugation by t(h), t a homomorphism, the group is N x H through the complement of pairs (t(h)^-1, h)."
+      },
+      {
+        "from": "grp.products.semidirect-isomorphism-converse",
+        "rel": "uses",
+        "to": "grp.sylow.conjugacy",
+        "reason": "When H is a p-group and p does not divide |N|, the complements of the copy of N are the Sylow p-subgroups, which are conjugate; this is the case of the converse that the lesson's examples use."
+      },
+      {
+        "from": "grp.products.semidirect-isomorphism-converse",
+        "rel": "uses",
+        "to": "grp.solvable.schur-zassenhaus-conjugacy",
+        "reason": "For coprime orders in general the conjugacy of complements assumed in the converse is that theorem (when N or H is solvable)."
+      },
+      {
+        "from": "grp.products.count-semidirect-products",
+        "rel": "illuminates",
+        "to": "grp.classification.order-p-squared-q-scheme",
+        "reason": "The scheme lists the groups of order p^2 q by taking one action from each orbit; the count theorem here says why each group then appears once."
+      },
+      {
+        "from": "grp.products.unique-nontrivial-action-of-prime",
+        "rel": "generalises",
+        "to": "grp.products.nonabelian-group-of-order-pq",
+        "reason": "The uniqueness of the non-abelian group C_q x| C_p is the case N = C_q, where Aut(N) is cyclic and so has at most one subgroup of order p."
+      },
+      {
+        "from": "grp.products.false-isomorphic-images-same-product",
+        "rel": "same-idea-as",
+        "to": "grp.products.false-multiplier-order-determines-group",
+        "reason": "Both use the three groups C_8 x| C_2, whose multipliers 3, 5, 7 have the same order modulo 8 and give different groups."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/semidirect_isomorphism_criterion.py"
+      ],
+      "attack": {
+        "date": "2026-12-10",
+        "objections": 5,
+        "open": 0,
+        "note": "Mathematical audit and SageMath checks of action counts, lattice indices and modular invariants."
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 119,
+      "last": 127,
+      "text": "# When two semidirect products are isomorphic\n\nA semidirect product $N \\rtimes_\\varphi H$ is built from two groups and a homomorphism $\\varphi : H \\to \\operatorname{Aut}(N)$ ([[grp.products.semidirect-product]]). For fixed $N$ and $H$ there are usually several homomorphisms, and different homomorphisms can give the same group up to isomorphism. This lesson says when they must, when they cannot, and how to count the groups that arise. Building the groups of a given order with these tools is the next lesson ([[grp.products.nonabelian-group-of-order-pq]], [[grp.products.metacyclic-construction]]).\n\n**Standing notation.** $N$ and $H$ are groups, and $\\varphi, \\psi : H \\to \\operatorname{Aut}(N)$ are homomorphisms, written $h \\mapsto \\varphi_h$ and $h \\mapsto \\psi_h$; such a homomorphism is also called an *action of $H$ on $N$*. As in [[grp.products.semidirect-product]], $N \\rtimes_\\varphi H$ is the set of pairs $(n, h)$ with $(n_1, h_1)(n_2, h_2) = (n_1 \\varphi_{h_1}(n_2), h_1 h_2)$, with subgroups $\\widehat{N} = \\lbrace (n, e) \\rbrace$ and $\\widehat{H} = \\lbrace (e, h) \\rbrace$, and $C_n \\rtimes_t C_m$ is $\\mathbb{Z}/n \\rtimes \\mathbb{Z}/m$ with $(x, j)(y, k) = (x + t^j y, j + k)$; the number $t$ is called the *multiplier*. Throughout, $\\alpha$ is an automorphism of $N$ and $\\beta$ an automorphism of $H$, the letters of [[grp.products.semidirect-relabel-factors]]. For $n \\in N$, $c_n$ is the inner automorphism $m \\mapsto n m n^{-1}$ of $N$. An *involution* is an element of order $2$.\n\n## Two cases first"
+    },
+    {
+      "first": 162,
+      "last": 163,
+      "text": "## Statements"
+    },
+    {
+      "first": 257,
+      "last": 258,
+      "text": "## Proofs"
+    },
+    {
+      "first": 443,
+      "last": 444,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 541,
+      "last": 542,
+      "text": "## Exercises"
+    },
+    {
+      "first": 1097,
+      "last": 1177,
+      "text": "## Techniques in this lesson\n\n**[[tech.classify-actions-up-to-equivalence]]: to list the semidirect products of $N$ by $H$, list the homomorphisms $H \\to \\operatorname{Aut}(N)$ and identify those that differ by automorphisms of $N$ and of $H$.** This lesson supplies the theorem behind the move ([[grp.products.semidirect-isomorphism-criterion]]), the count it gives ([[grp.products.count-semidirect-products]]) and its limits: the list has no repeats when the converse applies, and may have repeats otherwise. Used in all the examples and in Exercises 1, 2, 4, 8, 9, 12, 14, 15 and 20. Where else: [[grp.classification.order-p-squared-q-scheme]]; [[grp.classification.order-12]]; [[grp.products.semidirect-products-of-order-12]].\n\n**[[tech.change-the-generator]]: when a cyclic group acts through a generator $x$, replace $x$ by another generator $x^k$; the multiplier becomes its $k$-th power and the group is unchanged.** Used in Case 1 of the pair, in the proof of [[grp.products.semidirect-cyclic-acting-group]] (where the exponent has to be lifted to one prime to $|H|$), in [[grp.products.eg-c5-by-c4-actions]] and in Exercises 1, 2, 3 and 8. It is not available when the acting group is infinite cyclic and the exponent needed is not $\\pm 1$ ([[grp.products.false-conjugate-images-infinite-cyclic]]). Where else: [[grp.products.nonabelian-group-of-order-pq.proof-uniqueness-by-changing-the-generator]]; [[grp.classification.twist-up-to-generator-change]]; [[grp.homs.aut-of-cyclic]].\n\n**[[tech.shear-the-complement]]: replace the complement $\\lbrace (e, h) \\rbrace$ by $\\lbrace (d(h), h) \\rbrace$ for a suitable map $d : H \\to N$; with $d = t^{-1}$ for a homomorphism $t$ inducing the action, the new complement commutes with $N$.** Used in Proof A of [[grp.products.inner-action-gives-direct-product]], in [[grp.products.false-isomorphic-forces-equivalent-actions]], and in Exercises 5, 13, 17(c), 18 and 19. Where else: [[grp.products.complements-and-crossed-homomorphisms]], where every complement is a sheared copy of one; [[grp.products.holomorph-of-complete-group]]; [[grp.products.retraction-gives-direct-factor]].\n\n**[[tech.distinguish-by-an-invariant]]: prove two groups are not isomorphic by computing something every isomorphism preserves.** The invariants used here: the number of involutions (the pair, [[grp.products.false-same-image-same-product]], [[grp.products.false-inner-action-gives-direct-product]], Exercises 3, 10, 11, 18); the order of the centre (Exercises 3, 4, 10, and the examples); being abelian; the number of normal subgroups of a given order (Exercise 9); the number of conjugacy classes of involutions (Exercise 12); the order of a centraliser, for elements of a group under its automorphisms (Exercise 13). Exercise 11 shows one invariant failing: the numbers of elements of each order do not tell $C_8 \\times C_2$ from $C_8 \\rtimes_5 C_2$. Where else: [[grp.homs.isomorphism-invariants]]; [[grp.classification.order-12-five-distinct]]; [[grp.products.semidirect-products-of-order-12.proof-distinguish-by-element-orders]].\n\n**[[tech.transport-structure-along-an-isomorphism]]: carry a multiplication, or a statement, along a bijection instead of proving it again.** Used in Proof B of the criterion (each relabelling carries the product rule along a bijection of $N \\times H$), in the proof of the converse (an isomorphism carries the solutions of $u^{|N|} = e$ to the solutions, and complements to complements), and in Exercise 5(c). Where else: [[grp.products.semidirect-relabel-factors]]; [[grp.products.normaliser-of-regular-subgroup]]; [[grp.cosets.conjugation-preserves-structure]].\n\n**[[tech.pin-down-a-map-by-generator-images]]: a homomorphism is fixed by the images of generators.** Used whenever actions of a cyclic group are listed by multipliers, and in the proof of [[grp.products.semidirect-cyclic-acting-group]] (\"two homomorphisms that agree at $x$ agree on $H$\"). The witness of [[grp.products.false-same-image-same-product]] is what changes with two generators. Where else: [[grp.homs.homs-from-cyclic]]; [[grp.homs.aut-of-cyclic]].\n\n**[[tech.define-on-generators-and-check-relations]]: define a homomorphism out of a semidirect product on the two factors and check the one conjugation relation.** Used in Proof B of [[grp.products.inner-action-gives-direct-product]]. Where else: [[grp.products.semidirect-universal-property]]; Exercise 10 of [[lesson.grp.products.semidirect-product]].\n\n**[[tech.recognise-a-product-from-inside]]: two normal subgroups that meet in the identity and generate give a direct product.** Used in Proof A of [[grp.products.inner-action-gives-direct-product]]. Where else: [[grp.products.internal-direct-product]]; [[grp.products.internal-semidirect-product]].\n\n**[[tech.show-normal-by-uniqueness]]: a subgroup that is the only one with a property preserved by isomorphisms is carried to its counterpart by every isomorphism.** Used in part 2 of [[grp.products.semidirect-isomorphism-converse]] ($\\widehat{N}$ is the set of solutions of $u^{|N|} = e$), in [[grp.products.false-conjugate-images-infinite-cyclic]] ($\\widehat{N}$ is the set of elements of finite order). Where else: [[grp.cosets.normal-coprime-index-unique]]; [[grp.homs.normal-hall-characteristic]].\n\n**[[tech.count-elements-by-order]]: sort the elements by their order.** Used in the pair and in Exercises 10, 11 and 18, each time through the formula for $(x, 1)^2$. Where else: [[grp.products.order-in-product]]; [[grp.zoo.dn-involutions]].\n\n**[[tech.do-linear-algebra-over-fp]]: treat $C_p \\times C_p$ as a plane over $\\mathbb{F}_p$, and its automorphisms as matrices.** Used in [[grp.products.eg-c3-squared-by-c2]] and Exercises 9 and 20, where classes of actions become classes of diagonalisable matrices. Where else: [[grp.products.aut-of-elementary-abelian]]; [[grp.products.holomorph-of-elementary-abelian]].\n\n**[[tech.argue-one-prime-at-a-time]]: split $\\mathbb{Z}/n$ into its parts of prime-power order, prove the statement for each, and reassemble.** Used in the claim of Exercise 10, where a congruence modulo $n$ is proved modulo each prime power and reassembled by the Chinese remainder theorem. (The lemma on lifting units also runs through the primes dividing $m$, but it does not split a group.) Where else: [[grp.products.crt]]; [[grp.zoo.units-mod-n-product-decomposition]].\n\n**[[tech.trap-a-commutator-in-two-normal-subgroups]]: normal subgroups with trivial intersection commute elementwise.** Used in Exercise 19. Where else: [[grp.products.normal-trivial-intersection-commute]].\n\n**[[tech.search-the-small-groups-first]], [[tech.drop-a-hypothesis]] and [[tech.tabulate-and-guess]].** The five false statements each drop or weaken one hypothesis of a theorem of this lesson, and their witnesses are among the first groups one would try: $S_3$, $C_8$, $Q_8$, $C_4 \\times C_2$ acting on $C_3$. Used in Exercises 7, 13 and 15. Where else: [[grp.zoo.counterexamples]].\n\n## Connections\n\n*Inside the cluster.* The criterion is the case of equal factors of the relabelling theorem [[grp.products.semidirect-relabel-factors]], and its part 2 is the external form of the statement that a semidirect decomposition determines its action ([[grp.products.internal-semidirect-product]], part 3). The theorem on inner actions answers a question left open by [[grp.products.semidirect-direct-iff-trivial-action]]: the given complement is normal only for the trivial action, but another complement may be normal; Exercise 19 says exactly when, in the language of [[grp.products.retraction-gives-direct-factor]] and [[grp.products.complements-and-crossed-homomorphisms]]. The converse depends on conjugacy of complements, which fails in general ([[grp.products.false-complements-conjugate]]). Every product with an injective action lies in the holomorph (Exercise 17, [[grp.products.holomorph]]).\n\n*What the results use.* The automorphism groups of cyclic groups ([[grp.homs.aut-of-cyclic]], [[grp.homs.units-mod-p-cyclic]]), of $C_p \\times C_p$ ([[grp.products.aut-of-elementary-abelian]]) and of $V_4$ and $S_3$. Sylow's theorems for the conjugacy of complements when $H$ is a $p$-group ([[grp.sylow.conjugacy]]); for coprime orders in general the conjugacy is [[grp.solvable.schur-zassenhaus-conjugacy]], quoted and not used.\n\n*What uses them.* The next lesson builds the groups of order $pq$ and the groups $C_n \\rtimes C_m$ and uses [[grp.products.semidirect-cyclic-acting-group]] and [[grp.products.unique-nontrivial-action-of-prime]] for uniqueness ([[grp.products.nonabelian-group-of-order-pq]], [[grp.products.metacyclic-construction]], [[grp.products.semidirect-products-of-order-12]]). The classification lessons use the criterion and its converse to list each group once ([[grp.classification.order-p-squared-q-scheme]], [[grp.classification.order-12]], [[grp.classification.twist-up-to-generator-change]]). In the theory of extensions, equivalent actions are the split case of the classification of extensions with a given kernel and quotient ([[grp.extensions.schur-zassenhaus-abelian-kernel]] gives the conjugacy of complements for an abelian kernel).\n\n*Overlap.* Part 2 of [[grp.classification.order-p-squared-q-scheme]] is parts 3 and 4 of the converse here, for $N$ and $H$ of prime-power orders; [[grp.classification.false-inequivalent-actions-differ]] is the false statement [[grp.products.false-isomorphic-forces-equivalent-actions]] with the witness $D_4$ in place of $S_3$. The three groups $C_8 \\rtimes C_2$ serve as witness here and in [[grp.products.false-multiplier-order-determines-group]].\n\n*Easily confused.* Equivalent actions give isomorphic groups; isomorphic groups need not come from equivalent actions. Conjugate images suffice for a finite cyclic acting group; isomorphic images do not, equal images do not for a non-cyclic or an infinite cyclic acting group, and equal kernels do not. An action by inner automorphisms gives the direct product only when it is conjugation by the values of a homomorphism. The count of [[grp.products.count-semidirect-products]] is of groups $N \\rtimes H$ for one pair $(N, H)$; the same group may arise from another pair ([[grp.products.eg-d4-from-two-normal-factors]]).\n\n## Check record\n\n**Mathematical audit, 10 December 2026.** Re-derived the action equivalence criteria, checked the examples, counterexamples and exercises, and ran the existing Python check and the independent SageMath check. The writer's own doubts are in `notes/12-semidirect-isomorphism-criterion.writer.md`.\n\n**Script.** `checks/semidirect_isomorphism_criterion.py` (plain Python, standard library only; a few seconds) builds finite groups as sets with a multiplication function, forms semidirect products from an action function, and asserts the following. A unit marked `script` has its concrete claims asserted; where the unit also makes a general claim, the script tests instances only, and these are listed.\n\n- The pair: $(x, j) \\mapsto (x, -j)$ is an isomorphism $C_7 \\rtimes_2 C_3 \\to C_7 \\rtimes_4 C_3$ and the identity map is not a homomorphism; the numbers of involutions $5, 3, 9$ and the full lists of element orders of $C_8 \\rtimes_t C_2$.\n- [[grp.products.semidirect-isomorphism-criterion]] and [[grp.products.equivalent-actions]] (general; instances only): on $N = \\mathbb{F}_3^2$ with $H$ a copy of $S_3$ in $GL_2(\\mathbb{F}_3)$, for $12$ pairs $(\\alpha, \\beta)$ the map $(\\alpha, \\beta)$ is an isomorphism onto the product for $(\\alpha, \\beta) \\cdot \\varphi$, and the maps with $\\beta^{-1}$ or $\\alpha^{-1}$ in the wrong place fail in $8$ and $9$ of the $12$ cases; for $C_7 \\rtimes_2 C_3 \\to C_7 \\rtimes_4 C_3$, the factor-preserving homomorphisms are exactly the six pairs with $\\beta$ the inversion.\n- [[grp.products.semidirect-cyclic-acting-group]] (general; instances only): the lemma on lifting units for all $d$ dividing $m \\le 120$, with the recipe of the proof; for cyclic $N$ of order at most $30$ and $H$ of order at most $12$, equal images if and only if one orbit, and the explicit isomorphism when the order is at most $60$; for $\\operatorname{Aut}(N) = GL_2(\\mathbb{F}_3)$ and $m = 2, 3, 4, 6, 8$, the number of orbits on homomorphisms equals the number of classes of cyclic subgroups of order dividing $m$ ($3, 2, 4, 5, 5$). Part 3 (infinite cyclic) is not tested.\n- [[grp.products.unique-nontrivial-action-of-prime]] (general; instances only): one class of subgroups of order $3$ and of order $2$ in $GL_2(\\mathbb{F}_2)$; one non-trivial orbit for eight cyclic pairs.\n- [[grp.products.inner-action-gives-direct-product]] (general; instances only): the map $(n, h) \\mapsto (n\\, t(h), h)$ is an isomorphism for $S_3 \\rtimes C_2$, $S_4 \\rtimes S_3$, $S_3 \\rtimes S_3$ and $Q_8 \\rtimes Q_8$; the complement $K$ commutes with $\\widehat{N}$ in the first.\n- [[grp.products.semidirect-isomorphism-converse]] (general; instances only): in $32$ products of coprime orders $\\widehat{N}$ is the set of solutions of $u^{|N|} = e$, and in two products of non-coprime orders it is not. Parts 1, 3 and 4 are not tested as such.\n- [[grp.products.count-semidirect-products]] (general; instances only): for $14$ cyclic pairs the number of orbits equals the number of groups told apart by element orders and the order of the centre.\n- The five examples: every count, order of a centre, list of element orders and explicit isomorphism stated. In [[grp.products.eg-group-acting-on-itself-by-conjugation]] only the isomorphism $(n, h) \\mapsto (nh, h)$ for $S_3$ and $Q_8$ is asserted; the identification with the holomorph is not.\n- [[grp.products.false-isomorphic-forces-equivalent-actions]]: the isomorphism, and that each pair of cyclic groups with $|N||H| \\le 11$ gives at most one abelian and one non-abelian product. [[grp.products.false-same-image-same-product]]: $3$ and $7$ involutions, the two kernels, and the equivalence of the third action. [[grp.products.false-isomorphic-images-same-product]]: $5, 3, 9$. [[grp.products.false-inner-action-gives-direct-product]]: $7$ and $3$ involutions, and the square of the sheared element. The minimality arguments in the first three are in the text; the script supports only the part named.\n- [[grp.products.false-conjugate-images-infinite-cyclic]] has no `script` mark: the groups are infinite, and the script checks only the arithmetic modulo $11$.\n- Exercises 1 to 5, 7 to 15 and 17 to 20: the stated answers (the counts, orders of centres, numbers of involutions and explicit isomorphisms); intermediate arithmetic, such as the lists of cubes modulo $7$ or of squares modulo $15$, is not asserted line by line. For general statements the instances are: Exercise 8, twelve pairs of primes; Exercise 10, all $n \\le 64$ by the formulas and all $n \\le 26$ by building the groups; Exercise 12(c), the three indices computed on a box of the lattice $\\mathbb{Z}^2$ (parts (a), (b) are not tested); Exercise 15, thirteen and eleven pairs of primes; Exercise 17, the embedding of $C_7 \\rtimes_2 C_3$ in the affine maps of $\\mathbb{Z}/7$ only; Exercise 19, six products; Exercise 20, the count $(q + 3)/2$ for $(p, q) = (7, 3), (13, 3), (11, 5)$ and the cases $q = 2$, $q$ dividing $p + 1$ and $q = p$ on small primes.\n- Exercises 6 and 16 and all proof units have no `script` mark.\n\n**Objections resolved.** Corrected the scope of the orbit count, the same-image criterion and the roots-of-unity count. Added the generating argument for the central product and supplied the Sylow calculation for the case in which the acting prime divides one more than the field size.\n\n**Departures from the plan.**\n\n- The letters: the plan writes $a \\in \\operatorname{Aut}(H)$, $b \\in \\operatorname{Aut}(N)$ and $f, f'$; the lesson writes $\\alpha \\in \\operatorname{Aut}(N)$, $\\beta \\in \\operatorname{Aut}(H)$ and $\\varphi, \\psi$, as in [[grp.products.semidirect-relabel-factors]].\n- [[grp.products.semidirect-cyclic-acting-group]]: the plan's statement, for any cyclic $H$, is false for $H$ infinite cyclic. The lesson states it for finite cyclic $H$, adds what is true for $\\mathbb{Z}$ (part 3) and the false statement [[grp.products.false-conjugate-images-infinite-cyclic]]. It also states the converse direction (part 1), so that the theorem is an equivalence.\n- [[grp.products.semidirect-isomorphism-criterion]]: part 2 is added (the isomorphisms that respect both factors are exactly the pairs $(\\alpha, \\beta)$).\n- [[grp.products.semidirect-isomorphism-converse]]: a general part 1 without coprimality is added; the conjugacy of complements is proved for $|H|$ a prime power and otherwise quoted.\n- [[grp.products.inner-action-gives-direct-product]]: part 3 (trivial centre) and the false statement [[grp.products.false-inner-action-gives-direct-product]] are added. The plan's two ideas for its proof are written as two proofs and are said to be one idea.\n- [[grp.products.unique-nontrivial-action-of-prime]]: part 1 (classes of actions are classes of subgroups of order $p$) and the case of cyclic Sylow subgroups are added.\n- [[grp.products.count-semidirect-products]]: part 3 (cyclic $H$) is added.\n- Units added: [[grp.products.equivalent-actions]], [[grp.products.eg-d4-from-two-normal-factors]], [[grp.products.eg-group-acting-on-itself-by-conjugation]], the two false statements named above, and one proof each for the theorems on an acting group of prime order and on counting.\n- The plan's theme \"show the three groups $C_8 \\rtimes C_2$ are pairwise non-isomorphic and none is $C_8 \\times C_2$, by counting elements of order 2 and 4\" cannot be done as worded: $C_8 \\rtimes_5 C_2$ and $C_8 \\times C_2$ have the same number of elements of every order. Exercise 11 says so and uses commutativity for that pair.\n- The plan's explore theme asks when the number of groups $C_p \\rtimes C_{q^2}$ or $C_{p^2} \\rtimes C_q$ \"is 2, 3 or 4\". The value $4$ does not occur; Exercise 15 proves the values are $1, 2, 3$ and $1, 2$.\n- The theme listing actions for nine pairs $(N, H)$ is split between the examples and Exercises 1, 2 and 4; $(C_{15}, C_4)$ and $(C_{13}, C_4)$ are added. The theme on $C_p^2 \\rtimes C_q$ uses $(p, q) = (2, 3), (5, 2), (7, 3), (2, 2)$, with $(3, 2)$ as an example, and Exercise 20 (level 4) proves the general count. The theme \"prove the criterion\" is the order-lines Exercise 6; \"prove the cyclic theorem and show where cyclic is used\" is the proof unit together with Exercises 3(d), 7 and 14.\n- The theme \"prove the converse for $H$ of prime order\" is the fill-step Exercise 16. Exercises 18, 19 and 20 are not among the plan's themes (Exercise 20 generalises one).\n- The plan's connection from the converse to `grp.solvable.schur-zassenhaus` is replaced by connections to [[grp.solvable.schur-zassenhaus-conjugacy]], the unit that states the conjugacy, and to [[grp.sylow.conjugacy]], which is what the proof uses.\n- The plan's `assumes` entries `grp.homs.characteristic-subgroup` and `grp.foundations.cyclic-by-counting` are not used and are not in the front matter.\n- [[tech.change-the-generator]] and [[tech.shear-the-complement]] are in the plan but not in the registry; they are proposed in `proposals.yaml`."
+    }
+  ],
+  "units": [
+    "grp.products.pair-c7-by-c3-and-c8-by-c2",
+    "grp.products.equivalent-actions",
+    "grp.products.semidirect-isomorphism-criterion",
+    "grp.products.semidirect-cyclic-acting-group",
+    "grp.products.unique-nontrivial-action-of-prime",
+    "grp.products.inner-action-gives-direct-product",
+    "grp.products.semidirect-isomorphism-converse",
+    "grp.products.count-semidirect-products",
+    "grp.products.semidirect-isomorphism-criterion.proof-check-the-explicit-map",
+    "grp.products.semidirect-isomorphism-criterion.proof-two-relabellings",
+    "grp.products.semidirect-cyclic-acting-group.proof-change-the-generator",
+    "grp.products.unique-nontrivial-action-of-prime.proof-one-subgroup-of-order-p-up-to-conjugacy",
+    "grp.products.inner-action-gives-direct-product.proof-shear-the-complement",
+    "grp.products.inner-action-gives-direct-product.proof-map-out-by-the-universal-property",
+    "grp.products.semidirect-isomorphism-converse.proof-move-the-complement-back",
+    "grp.products.count-semidirect-products.proof-orbits-onto-isomorphism-classes",
+    "grp.products.eg-c5-by-c4-actions",
+    "grp.products.eg-c3-squared-by-c2",
+    "grp.products.eg-a4-and-dic3",
+    "grp.products.eg-d4-from-two-normal-factors",
+    "grp.products.eg-group-acting-on-itself-by-conjugation",
+    "grp.products.false-isomorphic-forces-equivalent-actions",
+    "grp.products.false-same-image-same-product",
+    "grp.products.false-isomorphic-images-same-product",
+    "grp.products.false-conjugate-images-infinite-cyclic",
+    "grp.products.false-inner-action-gives-direct-product",
+    "x.grp.products.semidirect-isomorphism-criterion.01",
+    "x.grp.products.semidirect-isomorphism-criterion.02",
+    "x.grp.products.semidirect-isomorphism-criterion.03",
+    "x.grp.products.semidirect-isomorphism-criterion.04",
+    "x.grp.products.semidirect-isomorphism-criterion.05",
+    "x.grp.products.semidirect-isomorphism-criterion.06",
+    "x.grp.products.semidirect-isomorphism-criterion.07",
+    "x.grp.products.semidirect-isomorphism-criterion.08",
+    "x.grp.products.semidirect-isomorphism-criterion.09",
+    "x.grp.products.semidirect-isomorphism-criterion.10",
+    "x.grp.products.semidirect-isomorphism-criterion.11",
+    "x.grp.products.semidirect-isomorphism-criterion.12",
+    "x.grp.products.semidirect-isomorphism-criterion.13",
+    "x.grp.products.semidirect-isomorphism-criterion.14",
+    "x.grp.products.semidirect-isomorphism-criterion.15",
+    "x.grp.products.semidirect-isomorphism-criterion.16",
+    "x.grp.products.semidirect-isomorphism-criterion.17",
+    "x.grp.products.semidirect-isomorphism-criterion.18",
+    "x.grp.products.semidirect-isomorphism-criterion.19",
+    "x.grp.products.semidirect-isomorphism-criterion.20"
+  ]
+}

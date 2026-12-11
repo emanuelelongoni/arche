@@ -1,0 +1,35 @@
+id: grp.order.multiset-as-orbit.proof-sort-to-a-canonical-form
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof B of the theorem on multisets: sort to a canonical form.**
+
+  *Idea.* Order the values. Each orbit contains exactly one tuple whose entries never decrease, and that sorted tuple is written down from the multiplicities alone.
+
+  Throughout, $V$ is a finite set listed as $v_1, \dots, v_r$, with $v_s < v_t$ when $s < t$. Call a tuple in $V^n$ *sorted* if its entries never decrease from left to right. Which finite set $V$ is used, and which order on it, is said at each statement below; the first two paragraphs hold for any choice.
+
+  *Each orbit meets the sorted tuples.* Given $c \in V^n$, choose the positions holding $v_1$, in increasing order, then those holding $v_2$, and so on; this lists $[n]$ in a new order $i_1, \dots, i_n$. The permutation $\sigma$ with $\sigma(i_j) = j$ moves the entry in position $i_j$ to position $j$, so $\sigma \cdot c$ is sorted. Call it $\operatorname{sort}(c)$.
+
+  *A sorted tuple is fixed by its multiplicities.* A sorted tuple $d$ consists of $\mu_d(v_1)$ copies of $v_1$, then $\mu_d(v_2)$ copies of $v_2$, and so on, because the entries equal to $v_1$ come first, then those equal to $v_2$, and so on. Moving entries between positions does not change how many entries equal $v_s$, so $\mu_{\operatorname{sort}(c)} = \mu_c$. Hence $\operatorname{sort}(c)$ is the tuple with $\mu_c(v_1)$ copies of $v_1$, then $\mu_c(v_2)$ copies of $v_2$, and so on.
+
+  *Statement 1.* Let $a, b \in X^n$, and take for $V$ the finite set of values occurring in $a$ or $b$, in any order; then $a, b \in V^n$. If $\mu_a = \mu_b$ then $\operatorname{sort}(a) = \operatorname{sort}(b)$, by the last paragraph, and $a$, $\operatorname{sort}(a) = \operatorname{sort}(b)$ and $b$ lie in one orbit. Conversely, if $b = \rho \cdot a$, then $\mu_b = \mu_a$ because moving entries between positions does not change how many entries equal each value.
+
+  *Statement 2.* By statement 1 the rule (orbit of $a$) $\mapsto \mu_a$ is well defined and injective. It is onto the multisets of size $n$: given such a multiset $m$, take for $V$ its support, which is finite, in any order, and let $d$ be the tuple with $m(v_1)$ copies of $v_1$, then $m(v_2)$ copies of $v_2$, and so on. It has $n$ entries, it is sorted, and $\mu_d = m$. One more consequence, for any finite ordered $V$: each orbit of $S_n$ on $V^n$ contains exactly one sorted tuple, since it contains $\operatorname{sort}(c)$ for each of its members $c$, and two sorted tuples in one orbit have the same multiplicities by statement 1 and so are equal by the paragraph before it.
+
+  *Statement 3.* Let $X = \lbrace x_1, \dots, x_k \rbrace$, and take $V = X$, ordered by index. By statement 2 and its consequence, multisets of size $n$ correspond to orbits of $S_n$ on $X^n$, and orbits to sorted tuples, which are the sequences $1 \le c_1 \le c_2 \le \dots \le c_n \le k$ of indices. Put $d_j = c_j + j - 1$. Then $1 \le d_1 < d_2 < \dots < d_n \le n + k - 1$, since $d_{j+1} - d_j = c_{j+1} - c_j + 1 \ge 1$, and $c_j = d_j - j + 1$ recovers the $c$'s from any strictly increasing sequence in $[n + k - 1]$, with $1 \le c_1$, $c_n \le k$, and $c_{j+1} - c_j = d_{j+1} - d_j - 1 \ge 0$, so that the $c$'s never decrease. So sorted tuples correspond to $n$-element subsets of $[n+k-1]$, and there are $\binom{n+k-1}{n}$ of them. $\blacksquare$
+source:
+  path: lessons/groups/order/01-sets-families-multisets.md
+  first: 233
+  last: 254
+cited_uses:
+- atom: grp.order.multiset
+  citation: '[[grp.order.multiset]]; the count of $n$-element subsets of a finite set.'
+legacy_target: grp.order.multiset-as-orbit
+references:
+- grp.order.multiset
+annotations:
+  uses_note:
+  - '[[grp.order.multiset]]; the count of $n$-element subsets of a finite set.'
+  packaging:
+  - Direct; a normal form for each orbit, then a shift bijection for the count.

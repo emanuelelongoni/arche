@@ -1,0 +1,28 @@
+id: grp.foundations.mixed-group
+kind: definition
+cluster: foundations
+status: draft
+body: |-
+  **Definition (the torsion elements of a group; mixed groups).** Recall from [[grp.foundations.torsion]] that an element of finite order is a *torsion element*, that a *torsion group* is one in which every element has finite order, and that a group is *torsion-free* if $e$ is its only element of finite order. For a group $G$ write
+
+  $$T(G) = \lbrace x \in G : x \text{ has finite order} \rbrace$$
+
+  for the set of its torsion elements. So $G$ is a torsion group exactly when $T(G) = G$, and torsion-free exactly when $T(G) = \lbrace e \rbrace$. A group is *mixed* if it is neither: it has an element of finite order other than $e$ and also an element of infinite order.
+
+  Three properties of $T(G)$ hold in every group, with their reasons.
+
+  - $e \in T(G)$, since $|e| = 1$.
+  - If $x \in T(G)$ then $x^{-1} \in T(G)$ and $g x g^{-1} \in T(G)$ for every $g \in G$, since an element, its inverse and its conjugates have the same order ([[grp.foundations.order-of-conjugate]]).
+  - If $x, y \in T(G)$ and $xy = yx$, then $xy \in T(G)$, by part 1 of [[grp.foundations.order-of-commuting-product]].
+
+  So in an abelian group $T(G)$ is a subgroup (Exercise 11; it is the torsion subgroup of [[grp.abelian.torsion-subgroup]]). In general it is not ([[grp.foundations.false-torsion-elements-form-subgroup]]).
+source:
+  path: lessons/groups/foundations/13-coprime-orders.md
+  first: 190
+  last: 204
+references:
+- grp.abelian.torsion-subgroup
+- grp.foundations.false-torsion-elements-form-subgroup
+- grp.foundations.order-of-commuting-product
+- grp.foundations.order-of-conjugate
+- grp.foundations.torsion

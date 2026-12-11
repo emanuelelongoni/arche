@@ -1,0 +1,23 @@
+id: x.grp.pgroups.centre.10
+kind: problem
+cluster: pgroups
+status: draft
+body: |-
+  The following argument claims that every non-trivial finite group has non-trivial centre. Exactly one step is wrong. Which, and why?
+
+  > Let $G$ be a finite group with $|G| > 1$, and let $x_1, \dots, x_m$ be representatives of the conjugacy classes with more than one element.
+  > (1) The classes partition $G$, and the classes with one element are those of the elements of $Z(G)$.
+  > (2) So $|G| = |Z(G)| + \sum_{i=1}^{m} [G : C_G(x_i)]$, since the class of $x_i$ has $[G : C_G(x_i)]$ elements.
+  > (3) Let $p$ be a prime dividing $|G|$.
+  > (4) Each $[G : C_G(x_i)]$ is a divisor of $|G|$ greater than $1$, so $p$ divides it.
+  > (5) So $p$ divides $|G| - \sum_{i=1}^{m} [G : C_G(x_i)] = |Z(G)|$.
+  > (6) Since $e \in Z(G)$, $|Z(G)| \ge 1$; so $|Z(G)| \ge p \ge 2$.
+source:
+  path: lessons/groups/pgroups/01-centre.md
+  first: 569
+  last: 594
+task:
+  level: 2
+  marking: rule
+  form: find-flaw
+references: []

@@ -1,0 +1,20 @@
+id: grp.linear.false-nilpotent-linear-groups-are-triangularisable
+kind: refuted-claim
+cluster: linear
+status: draft
+body: |-
+  **False: "a nilpotent subgroup of $GL_n(F)$ is conjugate in $GL_n(F)$ to a group of upper triangular matrices."**
+
+  *Why it is tempting.* [[grp.linear.p-subgroups-fix-a-vector]] says this for finite $p$-groups in characteristic $p$, and $U_n(F)$, the model nilpotent linear group, is triangular.
+
+  *Witness 1, over $F = \mathbb{F}_2$.* Let $g$ be the matrix with rows $(0, 1)$ and $(1, 1)$. Multiplying out, $g^2$ has rows $(1, 1)$, $(1, 0)$ and $g^3 = I$, so $\langle g \rangle$ is cyclic of order $3$, abelian and so nilpotent. A group of upper triangular matrices has $e_1$ as a common eigenvector, so if $h^{-1} \langle g \rangle h$ were upper triangular, $h e_1$ would be an eigenvector of $g$. But $g$ sends $(1, 0) \mapsto (0, 1) \mapsto (1, 1) \mapsto (1, 0)$, moving each of the three non-zero vectors of $\mathbb{F}_2^2$, and over $\mathbb{F}_2$ each line contains one non-zero vector. So $g$ has no eigenvector over $\mathbb{F}_2$. (Over $\mathbb{F}_4$ it has two, the characteristic polynomial $t^2 + t + 1$ having the roots $w$ and $w^2$, so the field matters.)
+
+  *Witness 2, over $F = \mathbb{C}$.* Let $i_0$ be the diagonal matrix with entries $i, -i$ and $j_0$ the matrix with rows $(0, 1)$, $(-1, 0)$. They satisfy $i_0^4 = I$, $i_0^2 = j_0^2 = -I$ and $j_0 i_0 j_0^{-1} = i_0^{-1}$, and generate a group of order $8$ with one element of order $2$, a copy of $Q_8$; it is nilpotent, since its centre $\lbrace \pm I \rbrace$ has abelian quotient of order $4$. A common eigenvector would be an eigenvector of $i_0$, whose eigenvalues $i, -i$ are distinct, so a multiple of $e_1$ or of $e_2$; but $j_0 e_1 = -e_2$ and $j_0 e_2 = e_1$.
+
+  *Where the argument fails.* In Proof A of [[grp.linear.p-subgroups-fix-a-vector]], the size of the finite set $W$ is a power of the characteristic of $F$, and the fixed-point congruence counts modulo the prime whose power is the order of the group. The two primes must be the same for the count to force a second fixed point. In Witness 1 the group has order $3$ and $|W|$ is a power of $2$; in Witness 2 the characteristic is $0$ and the $\mathbb{Z}$-span of an orbit is infinite.
+source:
+  path: lessons/groups/linear/05-unitriangular-and-heisenberg.md
+  first: 601
+  last: 611
+references:
+- grp.linear.p-subgroups-fix-a-vector

@@ -1,0 +1,45 @@
+id: grp.permutations.orbits-of-a-permutation.proof-least-return-time
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  **Proof of the proposition on orbits.**
+
+  *Idea.* The exponents $k$ with $\sigma^k(x) = x$ are closed under addition and subtraction, so they are the multiples of the least positive one; everything else follows by dividing exponents by it.
+
+  *Part 1.* *Reflexive:* $x = \sigma^0(x)$. *Symmetric:* if $y = \sigma^k(x)$, applying $\sigma^{-k}$ gives $\sigma^{-k}(y) = x$. *Transitive:* if $y = \sigma^j(x)$ and $z = \sigma^k(y)$ then $z = \sigma^{k}(\sigma^j(x)) = \sigma^{j+k}(x)$, by the law of exponents in the group $\operatorname{Sym}(X)$ ([[grp.foundations.group]]). The class of $x$ is the set of $\sigma^k(x)$, which is $O_\sigma(x)$. The classes of an equivalence relation partition the set ([[grp.order.equivalence-and-partition]]).
+
+  *A remark used twice.* If $\sigma^i(x) = \sigma^j(x)$ with $i < j$, then applying $\sigma^{-i}$ to both sides gives $\sigma^{j-i}(x) = x$, with $j - i \ge 1$.
+
+  *Part 2.* Let $m$ be the least positive integer with $\sigma^m(x) = x$. If two of $x, \sigma(x), \dots, \sigma^{m-1}(x)$ were equal, say $\sigma^i(x) = \sigma^j(x)$ with $0 \le i < j \le m-1$, the remark would give $\sigma^{j-i}(x) = x$ with $1 \le j - i < m$, against the choice of $m$. So they are distinct. Let $k$ be any integer and divide by $m$: $k = qm + r$ with $0 \le r < m$. Since $\sigma^m(x) = x$, also $\sigma^{qm}(x) = x$ for every integer $q$ (apply $\sigma^m$, or its inverse, $|q|$ times), so
+
+  $$\sigma^k(x) = \sigma^r(\sigma^{qm}(x)) = \sigma^r(x) .$$
+
+  So every point of the orbit is one of $x, \dots, \sigma^{m-1}(x)$, and the orbit is exactly this set of $m$ points. And $\sigma^k(x) = x$ exactly when $\sigma^r(x) = \sigma^0(x)$, which by distinctness happens exactly when $r = 0$, that is, when $m$ divides $k$.
+
+  If no positive power of $\sigma$ fixes $x$, the remark shows that $\sigma^i(x) \ne \sigma^j(x)$ whenever $i < j$, so the points $\sigma^k(x)$ are pairwise distinct and the orbit is infinite.
+
+  *Part 3.* $\sigma$ maps $O_\sigma(x)$ into itself, since $\sigma(\sigma^k(x)) = \sigma^{k+1}(x)$, and onto itself, since $\sigma^k(x) = \sigma(\sigma^{k-1}(x))$. Let $O$ be a finite orbit with $m \ge 2$ points and $x \in O$; by Part 2, $O = \lbrace x, \sigma(x), \dots, \sigma^{m-1}(x) \rbrace$ with these points distinct, and $m$ is the least positive integer with $\sigma^m(x) = x$. The permutation $c$ that agrees with $\sigma$ on $O$ and fixes the other points sends $\sigma^i(x) \mapsto \sigma^{i+1}(x)$ for $0 \le i \le m - 2$, sends $\sigma^{m-1}(x) \mapsto \sigma^m(x) = x$, and fixes everything else. That is the definition of the $m$-cycle $(x\,\ \sigma(x)\,\ \dots\,\ \sigma^{m-1}(x))$ ([[grp.permutations.cycle]]). A point $x$ has orbit $\lbrace x \rbrace$ exactly when $m = 1$, that is, when $\sigma(x) = x$.
+
+  *Part 4.* If $X$ is finite, the points $\sigma^k(x)$ for $k \in \mathbb{Z}$ cannot be pairwise distinct, so by Part 2 the orbit is finite. The last claim is Part 1. $\blacksquare$
+source:
+  path: lessons/groups/permutations/01-cycles.md
+  first: 235
+  last: 258
+cited_uses:
+- atom: grp.foundations.group
+  citation: '[[grp.foundations.group]], [[grp.order.equivalence-and-partition]], [[grp.permutations.cycle]].'
+- atom: grp.order.equivalence-and-partition
+  citation: '[[grp.foundations.group]], [[grp.order.equivalence-and-partition]], [[grp.permutations.cycle]].'
+- atom: grp.permutations.cycle
+  citation: '[[grp.foundations.group]], [[grp.order.equivalence-and-partition]], [[grp.permutations.cycle]].'
+legacy_target: grp.permutations.orbits-of-a-permutation
+references:
+- grp.foundations.group
+- grp.order.equivalence-and-partition
+- grp.permutations.cycle
+annotations:
+  uses_note:
+  - '[[grp.foundations.group]], [[grp.order.equivalence-and-partition]], [[grp.permutations.cycle]].'
+  packaging:
+  - Direct; the least positive exponent, with division with remainder.

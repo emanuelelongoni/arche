@@ -1,0 +1,78 @@
+id: grp.linear.normal-subgroups-of-sl-and-gl.proof-lift-through-the-centre-using-perfectness
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof of the theorem on normal subgroups: lift through the centre, using perfectness.**
+
+  *Idea.* A normal subgroup of $S = SL_n(F)$ has an image in the simple group $S/Z$, which is trivial or everything ([[tech.work-in-a-quotient]]). If it is everything, $S = NZ$, and since central factors drop out of commutators, $S = S' = N'$. For $GL_n(F)$, intersect with $S$, and use that a matrix commuting with $S$ up to scalars is scalar.
+
+  Let $(n, F)$ be not exceptional, $S = SL_n(F)$, $Z = Z(S)$.
+
+  *Statement 1.* Let $N \trianglelefteq S$. Then $NZ$ is a normal subgroup of $S$ containing $Z$, so $NZ/Z$ is a normal subgroup of $S/Z = PSL_n(F)$, which is simple by statement 3 of [[grp.linear.psl-simple]]. So $NZ = Z$ or $NZ = S$ ([[grp.homs.correspondence]]). If $NZ = Z$, then $N \le Z$. If $NZ = S$: for $x, y \in N$ and $z, z' \in Z$, the elements $z, z'$ commute with everything, so $[xz, yz'] = xz\,yz'\,z^{-1}x^{-1}\,z'^{-1}y^{-1} = [x, y]$. So every commutator of elements of $S = NZ$ is a commutator of elements of $N$, and $S' = N'$. Since $S$ is perfect ([[grp.linear.sl-perfect]]), $S = S' = N' \le N$. Hence $N = S$.
+
+  (Statement 1 also follows at once from statement 2 of [[grp.linear.psl-simple]] and perfectness: $N \le Z$ or $N \ge S' = S$. The argument above is the one that works for any perfect group with a simple quotient by a central subgroup; see Exercise 18.)
+
+  *Statement 2.* Let $N \trianglelefteq GL_n(F)$. Then $N \cap S$ is a normal subgroup of $S$. By statement 1, either $N \cap S = S$, and then $N \ge S$; or $N \cap S \le Z$. In the second case let $g \in N$ and $h \in S$. The commutator $[g, h] = g \cdot (hg^{-1}h^{-1})$ lies in $N$, because $N$ is normal in $GL_n(F)$, and it has determinant $1$; so $[g, h] \in N \cap S \le Z$ is a scalar matrix. This holds for every $h \in S$, so $g$ is scalar by the statement $(\ast)$ of [[grp.linear.projective-groups-centreless]]. Hence $N \le Z(GL_n(F))$.
+
+  *Statement 3.* A subgroup of the centre is normal: each of its elements is fixed by every conjugation. Let $H$ be a subgroup with $SL_n(F) \le H \le GL_n(F)$ and $D = \det(H)$, a subgroup of $F^\ast$. If $\det g \in D$, choose $h \in H$ with $\det h = \det g$; then $gh^{-1} \in SL_n(F) \le H$, so $g \in H$. So $H = \lbrace g : \det g \in D \rbrace$. Such a group is normal because $\det(xgx^{-1}) = \det g$, and $D$ is recovered from it as its image under $\det$, which is onto $F^\ast$ on $GL_n(F)$; so different $D$ give different groups. Finally a group of both kinds would have $SL_n(F) \le Z(GL_n(F))$, but $E_{12}(1) \in SL_n(F)$ is not scalar.
+
+  *Statement 4.* Let $M \trianglelefteq PGL_n(F)$ and $N = \pi^{-1}(M)$, a normal subgroup of $GL_n(F)$ containing $Z(GL_n(F))$. By statement 2, either $N \le Z(GL_n(F))$, so $N = Z(GL_n(F))$ and $M$ is trivial, or $N \ge SL_n(F)$ and $M = \pi(N) \ge \pi(SL_n(F))$. For the last sentence: $PGL_n(F)$ is not trivial, and $\pi(SL_n(F))$ is a normal subgroup that is not trivial (it is isomorphic to $PSL_n(F)$). If every element of $F^\ast$ is an $n$-th power, $\pi(SL_n(F)) = PGL_n(F)$ by statement 3 of [[grp.linear.psl-inside-pgl]], and the only normal subgroups are the trivial one and the whole group. If not, $\pi(SL_n(F))$ is a normal subgroup different from both.
+
+  *Statement 5.* $Z(SL_n(\mathbb{F}_q))$ is cyclic of order $d = \gcd(n, q - 1)$ ([[grp.linear.centre-of-gl]]), and a cyclic group of order $d$ has exactly $\tau(d)$ subgroups ([[grp.zoo.cn-subgroup-lattice]]); with $SL_n(\mathbb{F}_q)$ itself, which is not central, that makes $\tau(d) + 1$, by statement 1. For $GL_n(\mathbb{F}_q)$: the centre is isomorphic to $\mathbb{F}_q^\ast$, which is cyclic of order $q - 1$ ([[grp.abelian.finite-subgroup-of-field-cyclic]]), so there are $\tau(q - 1)$ central subgroups and $\tau(q - 1)$ subgroups $D$ of $\mathbb{F}_q^\ast$; by statements 2 and 3 the total is $2\tau(q - 1)$. For $PGL_n(\mathbb{F}_q)$: by statement 4 and [[grp.homs.correspondence]], the normal subgroups other than the trivial one correspond to the subgroups of $PGL_n(\mathbb{F}_q)/\pi(SL_n(\mathbb{F}_q))$, which is isomorphic to $\mathbb{F}_q^\ast/(\mathbb{F}_q^\ast)^n$ by statement 2 of [[grp.linear.psl-inside-pgl]], a quotient of the cyclic group $\mathbb{F}_q^\ast$ and hence cyclic, of order $d$ by statement 4 of that theorem. All subgroups of this abelian quotient are normal, and there are $\tau(d)$ of them. That gives $\tau(d) + 1$. The count is $2$ exactly when $d = 1$. $\blacksquare$
+source:
+  path: lessons/groups/linear/10-psl-simple.md
+  first: 417
+  last: 439
+cited_uses:
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  citation: '[[grp.linear.psl-simple]], [[grp.linear.sl-perfect]], [[grp.linear.projective-groups-centreless]],
+    [[grp.linear.psl-inside-pgl]], [[grp.linear.centre-of-gl]], [[grp.homs.correspondence]], [[grp.zoo.cn-subgroup-lattice]],
+    [[grp.abelian.finite-subgroup-of-field-cyclic]].'
+- atom: grp.homs.correspondence
+  citation: '[[grp.linear.psl-simple]], [[grp.linear.sl-perfect]], [[grp.linear.projective-groups-centreless]],
+    [[grp.linear.psl-inside-pgl]], [[grp.linear.centre-of-gl]], [[grp.homs.correspondence]], [[grp.zoo.cn-subgroup-lattice]],
+    [[grp.abelian.finite-subgroup-of-field-cyclic]].'
+- atom: grp.linear.centre-of-gl
+  citation: '[[grp.linear.psl-simple]], [[grp.linear.sl-perfect]], [[grp.linear.projective-groups-centreless]],
+    [[grp.linear.psl-inside-pgl]], [[grp.linear.centre-of-gl]], [[grp.homs.correspondence]], [[grp.zoo.cn-subgroup-lattice]],
+    [[grp.abelian.finite-subgroup-of-field-cyclic]].'
+- atom: grp.linear.projective-groups-centreless
+  citation: '[[grp.linear.psl-simple]], [[grp.linear.sl-perfect]], [[grp.linear.projective-groups-centreless]],
+    [[grp.linear.psl-inside-pgl]], [[grp.linear.centre-of-gl]], [[grp.homs.correspondence]], [[grp.zoo.cn-subgroup-lattice]],
+    [[grp.abelian.finite-subgroup-of-field-cyclic]].'
+- atom: grp.linear.psl-inside-pgl
+  citation: '[[grp.linear.psl-simple]], [[grp.linear.sl-perfect]], [[grp.linear.projective-groups-centreless]],
+    [[grp.linear.psl-inside-pgl]], [[grp.linear.centre-of-gl]], [[grp.homs.correspondence]], [[grp.zoo.cn-subgroup-lattice]],
+    [[grp.abelian.finite-subgroup-of-field-cyclic]].'
+- atom: grp.linear.psl-simple
+  citation: '[[grp.linear.psl-simple]], [[grp.linear.sl-perfect]], [[grp.linear.projective-groups-centreless]],
+    [[grp.linear.psl-inside-pgl]], [[grp.linear.centre-of-gl]], [[grp.homs.correspondence]], [[grp.zoo.cn-subgroup-lattice]],
+    [[grp.abelian.finite-subgroup-of-field-cyclic]].'
+- atom: grp.linear.sl-perfect
+  citation: '[[grp.linear.psl-simple]], [[grp.linear.sl-perfect]], [[grp.linear.projective-groups-centreless]],
+    [[grp.linear.psl-inside-pgl]], [[grp.linear.centre-of-gl]], [[grp.homs.correspondence]], [[grp.zoo.cn-subgroup-lattice]],
+    [[grp.abelian.finite-subgroup-of-field-cyclic]].'
+- atom: grp.zoo.cn-subgroup-lattice
+  citation: '[[grp.linear.psl-simple]], [[grp.linear.sl-perfect]], [[grp.linear.projective-groups-centreless]],
+    [[grp.linear.psl-inside-pgl]], [[grp.linear.centre-of-gl]], [[grp.homs.correspondence]], [[grp.zoo.cn-subgroup-lattice]],
+    [[grp.abelian.finite-subgroup-of-field-cyclic]].'
+legacy_target: grp.linear.normal-subgroups-of-sl-and-gl
+references:
+- grp.abelian.finite-subgroup-of-field-cyclic
+- grp.homs.correspondence
+- grp.linear.centre-of-gl
+- grp.linear.projective-groups-centreless
+- grp.linear.psl-inside-pgl
+- grp.linear.psl-simple
+- grp.linear.sl-perfect
+- grp.zoo.cn-subgroup-lattice
+- tech.work-in-a-quotient
+annotations:
+  uses_note:
+  - '[[grp.linear.psl-simple]], [[grp.linear.sl-perfect]], [[grp.linear.projective-groups-centreless]],
+    [[grp.linear.psl-inside-pgl]], [[grp.linear.centre-of-gl]], [[grp.homs.correspondence]], [[grp.zoo.cn-subgroup-lattice]],
+    [[grp.abelian.finite-subgroup-of-field-cyclic]].'
+  packaging:
+  - Direct. Only one proof of this theorem is given; the parenthesis after statement 1 points to a second
+    route for that statement.

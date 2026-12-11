@@ -1,0 +1,33 @@
+id: grp.actions.cosets-fixed-by-a-subgroup.proof-unwind-the-fixing-condition
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof of the proposition on fixed cosets.**
+
+  *Idea.* $k$ fixes $aH$ exactly when $a^{-1}ka$ lies in $H$; ask that for every $k$.
+
+  *Part 1.* For $k \in K$, $kaH = aH$ holds exactly when $a^{-1}kaH = H$ (multiply on the left by $a^{-1}$, and back by $a$), that is exactly when $a^{-1}ka \in H$, by the criterion $yH = H \iff y \in H$, the case $b = e$ of the criterion for two left cosets to be equal ([[grp.cosets.coset]]). So $aH$ is fixed by every $k \in K$ exactly when $a^{-1}ka \in H$ for every $k \in K$, that is, $a^{-1}Ka \subseteq H$.
+
+  *Part 2.* Take $K = H$. By part 1, $aH$ is fixed by $H$ exactly when $a^{-1}Ha \subseteq H$. If $a \in N_G(H)$ then $a^{-1} \in N_G(H)$ and $a^{-1}Ha = H$. Conversely, if $a^{-1}Ha \subseteq H$ and $H$ is finite, then $a^{-1}Ha$ has $|H|$ elements by part 1 of [[grp.actions.conjugation-on-subgroups]], so $a^{-1}Ha = H$, $a^{-1} \in N_G(H)$ and $a \in N_G(H)$. So the fixed cosets are the $aH$ with $a \in N_G(H)$. Since $H \le N_G(H)$, these are the left cosets of $H$ inside $N_G(H)$, and there are $[N_G(H) : H]$ of them ([[grp.cosets.index]]). $\blacksquare$
+source:
+  path: lessons/groups/actions/07-subgroups-and-subsets.md
+  first: 313
+  last: 324
+cited_uses:
+- atom: grp.actions.conjugation-on-subgroups
+  citation: '[[grp.actions.conjugation-on-subgroups]], [[grp.cosets.coset]], [[grp.cosets.index]].'
+- atom: grp.cosets.coset
+  citation: '[[grp.actions.conjugation-on-subgroups]], [[grp.cosets.coset]], [[grp.cosets.index]].'
+- atom: grp.cosets.index
+  citation: '[[grp.actions.conjugation-on-subgroups]], [[grp.cosets.coset]], [[grp.cosets.index]].'
+legacy_target: grp.actions.cosets-fixed-by-a-subgroup
+references:
+- grp.actions.conjugation-on-subgroups
+- grp.cosets.coset
+- grp.cosets.index
+annotations:
+  uses_note:
+  - '[[grp.actions.conjugation-on-subgroups]], [[grp.cosets.coset]], [[grp.cosets.index]].'
+  packaging:
+  - Direct; a chain of equivalences.

@@ -1,0 +1,19 @@
+id: grp.abelian.false-product-of-cyclic-groups-is-sum-of-cyclics
+kind: refuted-claim
+cluster: abelian
+status: draft
+body: |-
+  **False: "a direct product of cyclic groups is a direct sum of cyclic groups."**
+
+  *Why it is tempting.* For finitely many factors the direct product and the external direct sum are the same group. The notations $\prod$ and $\bigoplus$ differ by one condition, finite support, that looks like a technicality.
+
+  *Witnesses.* $\prod_p \mathbb{Z}/p\mathbb{Z}$ is not a direct sum of cyclic groups (part 5 of [[grp.abelian.torsion-need-not-split]], proved in full). $\mathbb{Z}^{\mathbb{N}}$ is not a direct sum of cyclic groups ([[grp.abelian.baer-specker]], part 3, by Proof B).
+
+  *Where the tempting argument fails.* The coordinate subgroups of an infinite product generate only the elements of finite support. The element $(1, 1, 1, \dots)$ is not a finite sum of elements of coordinate subgroups, so the coordinate subgroups do not give a decomposition of the product, and the two theorems say that no other family of cyclic subgroups does.
+source:
+  path: lessons/groups/abelian/12-not-sums-of-cyclics.md
+  first: 479
+  last: 487
+references:
+- grp.abelian.baer-specker
+- grp.abelian.torsion-need-not-split

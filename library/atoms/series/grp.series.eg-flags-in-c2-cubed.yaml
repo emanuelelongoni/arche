@@ -1,0 +1,14 @@
+id: grp.series.eg-flags-in-c2-cubed
+kind: example
+cluster: series
+status: draft
+body: |-
+  **Example (the $21$ composition series of $C_2 \times C_2 \times C_2$).** Write $V = C_2^3$ additively, a vector space of dimension $3$ over $\mathbb{F}_2$. Its subgroups of order $2$ are the lines $\lbrace 0, v \rbrace$, one for each of the $7$ non-zero vectors $v$; its subgroups of order $4$ are the planes, the kernels of the $7$ non-zero linear maps $V \to \mathbb{F}_2$. Each plane contains $3$ non-zero vectors, so $3$ lines. Each line lies in $3$ planes: the linear maps vanishing on a fixed $v \ne 0$ form a space of dimension $2$, with $3$ non-zero elements. A composition series is $V > P > L > 0$ with $P$ a plane and $L$ a line inside it, so there are $7 \times 3 = 21$, as part 2 of [[grp.series.counting-composition-series]] gives: $1 \cdot 3 \cdot 7 = 21$. Proof B there gives the same number as $|GL_3(\mathbb{F}_2)| / 8 = 168 / 8$, the order of the linear group divided by that of its triangular subgroup.
+
+  The $7$ lines and $7$ planes are the points and lines of the Fano plane, with a point on a line when the line of $V$ lies in the plane of $V$; the $21$ composition series are the $21$ pairs (point, line through it). All $21$ have the factors $C_2, C_2, C_2$, and the automorphisms of $V$, the $168$ invertible matrices, carry any one of them to any other.
+source:
+  path: lessons/groups/series/06-composition-factors-in-practice.md
+  first: 421
+  last: 425
+references:
+- grp.series.counting-composition-series

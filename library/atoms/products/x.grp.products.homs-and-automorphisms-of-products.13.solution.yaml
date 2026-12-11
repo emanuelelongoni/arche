@@ -1,0 +1,29 @@
+id: x.grp.products.homs-and-automorphisms-of-products.13.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  Put $M = \pi(G \times 1)$ and $N = \pi(1 \times H)$. Both are normal in $S$, because $G \times 1$ and $1 \times H$ are normal in $G \times H$ and a surjective homomorphism carries normal subgroups to normal subgroups ([[grp.homs.image-of-normal-subgroup]]). They commute elementwise, because $G \times 1$ and $1 \times H$ do ([[grp.products.factors-in-product]], parts 2 and 3, which also give the normality used above and $(G \times 1)(1 \times H) = G \times H$). And $MN = \pi\big((G \times 1)(1 \times H)\big) = \pi(G \times H) = S$.
+
+  $S$ is simple, so each of $M$ and $N$ is $\lbrace e \rbrace$ or $S$. If both were $S$, then $S$ would commute elementwise with itself, that is, $S$ would be abelian, which it is not. So $M$ or $N$ is trivial: $\pi$ is trivial on $G \times 1$ or on $1 \times H$. (Both cannot be trivial, since then $S = MN$ would be trivial, and a simple group is not.) So $\pi$ factors through $p_1$ or through $p_2$.
+
+  For $S = C_2$, the map $C_2 \times C_2 \to C_2$, $(x, y) \mapsto x + y$, is a surjective homomorphism that is non-trivial on both factors. The argument above breaks at the last step: $M = N = C_2$, which is possible because $C_2$ commutes with itself.
+source:
+  path: lessons/groups/products/04-homs-and-automorphisms-of-products.md
+  first: 820
+  last: 837
+solves: x.grp.products.homs-and-automorphisms-of-products.13
+techniques: []
+references:
+- grp.homs.homs-from-simple
+- grp.homs.image-of-normal-subgroup
+- grp.products.aut-of-power
+- grp.products.factors-in-product
+- grp.products.goursat
+annotations:
+  technique_note:
+  - None from the registry; the solution uses that a simple group has only two normal subgroups and that
+    a group commuting elementwise with itself is abelian.
+  related_uses:
+  - '[[grp.products.goursat]]; [[grp.homs.homs-from-simple]]; the proof of [[grp.products.aut-of-power]],
+    part 2.'

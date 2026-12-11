@@ -1,0 +1,33 @@
+id: grp.homs.characteristic-equivalent-forms.proof-apply-to-the-inverse
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof of the three forms.**
+
+  *Idea.* The hypothesis in (a) is about all automorphisms at once, so it may be applied to $f^{-1}$ as well as to $f$; the two inclusions together give equality.
+
+  *(a) implies (b).* Let $f \in \operatorname{Aut}(G)$. Then $f^{-1}$ is an automorphism of $G$ ([[grp.homs.automorphism-group]]), so (a) applied to $f^{-1}$ gives $f^{-1}(H) \subseteq H$. Applying $f$ to both sides gives $H = f(f^{-1}(H)) \subseteq f(H)$, the equality because $f$ is a bijection. Together with $f(H) \subseteq H$, which is (a) for $f$, this gives $f(H) = H$.
+
+  *(b) implies (c).* Let $f \in \operatorname{Aut}(G)$. By (b), $f$ maps $H$ into $H$, so $h \mapsto f(h)$ is a map from $H$ to $H$. It respects products because $f$ does, it is injective because $f$ is, and its image is $f(H) = H$, so it is onto. So it is an automorphism of $H$.
+
+  *(c) implies (a).* By (c) each automorphism $f$ maps $H$ into $H$, which is $f(H) \subseteq H$. $\blacksquare$
+
+
+  **Another idea, which works only for finite $H$.** If $H$ is finite there is a second route from (a) to (b) that uses one automorphism at a time: $f$ is injective, so $f(H)$ has $\lvert H \rvert$ elements, and a subset of $H$ with as many elements as $H$ is $H$. That proves more for finite $H$ ("invariant under $f$" already gives $f(H) = H$, for a single $f$) and nothing for infinite $H$, where it is false: doubling on $\mathbb{Q}$ carries $\mathbb{Z}$ into itself but not onto itself ([[grp.homs.false-invariant-means-fixed]]). The proof above works for every $H$, but only because the hypothesis covers $f^{-1}$ too. No other idea is known to the writer.
+source:
+  path: lessons/groups/homomorphisms/11-characteristic-subgroups.md
+  first: 251
+  last: 266
+cited_uses:
+- atom: grp.homs.automorphism-group
+  citation: '[[grp.homs.automorphism-group]].'
+legacy_target: grp.homs.characteristic-equivalent-forms
+references:
+- grp.homs.automorphism-group
+- grp.homs.false-invariant-means-fixed
+annotations:
+  uses_note:
+  - '[[grp.homs.automorphism-group]].'
+  packaging:
+  - Direct; a cycle of three implications.

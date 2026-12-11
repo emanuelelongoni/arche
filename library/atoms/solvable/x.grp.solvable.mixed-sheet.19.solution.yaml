@@ -1,0 +1,32 @@
+id: x.grp.solvable.mixed-sheet.19.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  **Answer.** From $S_4$: $10$ (kernel $S_4$: $1$; kernel $A_4$: $3$; kernel $V_4$: $6$). From $SL_2(\mathbb{F}_3)$: $3$ (kernel the whole group: $1$; kernel $Q$: $2$).
+
+  A homomorphism $f$ with kernel $K$ induces an injective homomorphism $G/K \to S_3$ ([[grp.homs.first-isomorphism]]), and each injective homomorphism from $G/K$ gives one $f$. So count, for each normal subgroup $K$, the injective homomorphisms from $G/K$ to $S_3$; $|G/K|$ must divide $6$.
+
+  *$S_4$.* The normal subgroups are $1$, $V_4$, $A_4$, $S_4$, with quotients of orders $24$, $6$, $2$, $1$. Kernel $1$ is impossible. Kernel $S_4$: the trivial homomorphism. Kernel $A_4$: an injective homomorphism $C_2 \to S_3$ sends the generator to one of the three transpositions: $3$. Kernel $V_4$: $S_4/V_4 \cong S_3$ ([[grp.solvable.eg-s4-from-v4-and-s3]]), and the injective homomorphisms $S_3 \to S_3$ are the automorphisms, of which there are $6$ (each permutes the three transpositions, which generate, and every permutation of them comes from conjugation). Total $1 + 3 + 6 = 10$.
+
+  *$SL_2(\mathbb{F}_3)$.* The normal subgroups are $1$, $\lbrace \pm I \rbrace$, $Q$, $SL_2(\mathbb{F}_3)$, with quotients of orders $24$, $12$, $3$, $1$. Only $Q$ and the whole group qualify. $SL_2(\mathbb{F}_3)/Q \cong C_3$, and an injective homomorphism $C_3 \to S_3$ sends a generator to one of the two $3$-cycles: $2$. Total $1 + 2 = 3$.
+
+  Both groups are solvable of order $24$ and derived length $3$; here they differ, because $S_4$ has the non-abelian quotient $S_3$ and $SL_2(\mathbb{F}_3)$ has no quotient of order $6$ or $2$.
+source:
+  path: lessons/groups/solvable/10-mixed-sheet.md
+  first: 704
+  last: 725
+solves: x.grp.solvable.mixed-sheet.19
+techniques:
+- atom: tech.list-the-possible-kernels
+  citation: '[[tech.list-the-possible-kernels]].'
+references:
+- grp.homs.first-isomorphism
+- grp.solvable.eg-s4-from-v4-and-s3
+- tech.list-the-possible-kernels
+- x.grp.solvable.mixed-sheet.07
+annotations:
+  technique_note:
+  - '[[tech.list-the-possible-kernels]].'
+  related_uses:
+  - '[[x.grp.solvable.mixed-sheet.07]]; [[grp.homs.first-isomorphism]].'

@@ -1,0 +1,21 @@
+id: grp.order.finite-injective-iff-surjective.proof-induct-on-the-size.comparison
+kind: comparison
+cluster: order
+status: draft
+body: '**Comparing the two proofs.** Proof A is one count and treats both directions alike; its only input
+  is that sizes add over a partition, and it shows more: for any map between finite sets of sizes $m$
+  and $n$, the fibre sizes are $n$ whole numbers adding to $m$, which is where the pigeonhole principle
+  comes from. Proof B never adds anything up. Its first part uses only removing one point, so it is the
+  proof that carries over to settings without counting, and its second part reduces "surjective" to "injective"
+  through a right inverse, the same reduction that turns statements about surjections into statements
+  about their sections elsewhere in the library. Both fail on infinite sets at the first step that uses
+  finiteness: in Proof A the sum has infinitely many terms, and in Proof B there is no induction ([[grp.order.false-injective-self-map-is-onto]]).'
+source:
+  path: lessons/groups/order/01-sets-families-multisets.md
+  first: 331
+  last: 344
+source_proof_group:
+- grp.order.finite-injective-iff-surjective.proof-add-up-the-fibres
+- grp.order.finite-injective-iff-surjective.proof-induct-on-the-size
+references:
+- grp.order.false-injective-self-map-is-onto

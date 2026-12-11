@@ -1,0 +1,23 @@
+id: grp.foundations.eg-subgroups-of-small-groups
+kind: example
+cluster: foundations
+status: draft
+body: |-
+  **Example (every subgroup of three small groups).**
+
+  *$\mathbb{Z}/6$, the residues modulo $6$ under addition* ([[grp.foundations.eg-residues-under-addition]]). Four subgroups: $\lbrace 0 \rbrace$, $\lbrace 0, 3 \rbrace$, $\lbrace 0, 2, 4 \rbrace$ and $\mathbb{Z}/6$. Each is closed under addition and contains the negatives of its elements. There are no others. A subgroup contains all multiples of each of its elements (statement 2 of [[grp.foundations.powers-form-a-subgroup]], in additive notation). The multiples of $1$ or of $5$ are all six residues; those of $2$ or of $4$ are $0, 2, 4$; those of $3$ are $0, 3$. A subgroup containing $3$ and one of $2, 4$ contains $3 - 2 = 1$ or $3 - 4 = 5$, and so everything.
+
+  *$V_4$, the four-group* ([[grp.zoo.v4]]), with elements $e, a, b, c$, where each of $a, b, c$ squares to $e$ and the product of any two of them is the third. Five subgroups: $\lbrace e \rbrace$, $\lbrace e, a \rbrace$, $\lbrace e, b \rbrace$, $\lbrace e, c \rbrace$ and $V_4$. A subgroup containing two of $a, b, c$ contains their product, the third, so it is $V_4$.
+
+  *$S_3$* ([[grp.zoo.s3]]). Six subgroups: $\lbrace e \rbrace$; the three subgroups $\lbrace e, (1\,2) \rbrace$, $\lbrace e, (1\,3) \rbrace$, $\lbrace e, (2\,3) \rbrace$; the subgroup $\lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$ of rotations of a triangle; and $S_3$. There are no others. A subgroup containing two different transpositions contains their product, a $3$-cycle; for instance $(1\,2)(1\,3) = (1\,3\,2)$. A subgroup containing a $3$-cycle $c$ contains $e, c, c^2$, and if it also contains a transposition $t$, it contains $ct$ and $c^2 t$, which are the other two transpositions; so it is $S_3$. So a subgroup other than $S_3$ either has no $3$-cycle and at most one transposition, or has the two $3$-cycles and no transposition.
+
+  The number of subgroups is not the number of elements in $\mathbb{Z}/6$ ($4$ against $6$) or in $V_4$ ($5$ against $4$); in $S_3$ both are $6$. And two subgroups of the same size need not be the same subgroup.
+source:
+  path: lessons/groups/foundations/07-subgroups.md
+  first: 416
+  last: 426
+references:
+- grp.foundations.eg-residues-under-addition
+- grp.foundations.powers-form-a-subgroup
+- grp.zoo.s3
+- grp.zoo.v4

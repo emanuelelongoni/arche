@@ -1,0 +1,22 @@
+id: grp.zoo.psl2-f7-presentation
+kind: statement
+cluster: zoo
+status: draft
+body: |-
+  **Theorem (a presentation of $PSL_2(\mathbb{F}_7)$).** Let $P$ be the group with generators $\tau, \mu, \omega$ and relations
+
+  $$\tau^7 = e, \quad \mu^3 = e, \quad \mu \tau \mu^{-1} = \tau^2, \quad \omega^2 = e, \quad (\omega \mu)^2 = e, \quad (\tau \omega)^3 = e$$
+
+  ([[grp.free.presentation]]). Then $\tau \mapsto t$, $\mu \mapsto m$, $\omega \mapsto w$ defines an isomorphism $P \to PSL_2(\mathbb{F}_7)$. Every element of $P$ is $\tau^i \mu^j$ or $\tau^i \mu^j \omega \tau^k$ for exactly one choice of $0 \le i, k < 7$ and $0 \le j < 3$.
+source:
+  path: lessons/groups/zoo/13-matrix-groups-over-small-fields.md
+  first: 271
+  last: 277
+references:
+- grp.free.presentation
+relations:
+- relation: same-idea-as
+  target: grp.linear.bruhat-gl2
+  reason: The normal form B or B w T of the proof is the Bruhat decomposition of PSL_2(F_7) into the upper
+    triangular group and one double coset, with every element of the double coset written uniquely as
+    b w t^k.

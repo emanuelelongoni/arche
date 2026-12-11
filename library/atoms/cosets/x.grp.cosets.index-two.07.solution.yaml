@@ -1,0 +1,35 @@
+id: x.grp.cosets.index-two.07.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** (a) Only $\mathbb{R}_{>0}$. (b) Only $SO_2$. (c) None. (d) For instance $\mathbb{Q}_{>0}$; the set $E_2$ of rationals in which the prime $2$ occurs to an even power; and the set of rationals $x$ with $x > 0$ and $2$ to an even power, or $x < 0$ and $2$ to an odd power. One for each prime $p$ in the same way as $E_2$.
+
+  (a) Every positive real is a square, $x = (\sqrt{x})^2$, so a subgroup $H$ of index $2$ contains $\mathbb{R}_{>0}$ ([[grp.cosets.index-two-contains-squares]]). $\mathbb{R}_{>0}$ itself has index $2$ ([[grp.cosets.eg-standard-index-two]]). By the tower law, $2 = [\mathbb{R}^\times : \mathbb{R}_{>0}] = [\mathbb{R}^\times : H]\,[H : \mathbb{R}_{>0}] = 2\,[H : \mathbb{R}_{>0}]$, so $H = \mathbb{R}_{>0}$.
+
+  (b) Every rotation is a square: the rotation through $\theta$ is the square of the rotation through $\theta/2$. So a subgroup of index $2$ contains $SO_2$, which has index $2$, and the tower law gives equality as in (a).
+
+  (c) Every real number is "a square" in additive notation: $x = x/2 + x/2$. So a subgroup of index $2$ would contain everything, which is impossible.
+
+  (d) Every non-zero rational can be written uniquely as $x = \pm \prod_p p^{v_p(x)}$, the product over primes, with integers $v_p(x)$ of which only finitely many are non-zero. Unique factorisation gives $v_p(xy) = v_p(x) + v_p(y)$, so $x \mapsto (-1)^{v_p(x)}$ is a homomorphism onto $\lbrace 1, -1 \rbrace$ (it sends $p$ to $-1$). Its kernel $E_p$ has index $2$ by part 5 of [[grp.cosets.index-two-parity]]. The sign $x \mapsto x / |x|$ gives $\mathbb{Q}_{>0}$. These two differ, since $-1 \in E_2$ (as $v_2(-1) = 0$) but $-1 \notin \mathbb{Q}_{>0}$. So by [[grp.cosets.two-subgroups-of-index-two]] the elements lying in both $\mathbb{Q}_{>0}$ and $E_2$ or in neither form a third subgroup of index $2$, the third set in the answer. The subgroups $E_p$ are all different: $p \notin E_p$, but $p \in E_q$ for every prime $q \ne p$. There are infinitely many primes, so infinitely many subgroups of index $2$.
+source:
+  path: lessons/groups/cosets/10-index-two.md
+  first: 614
+  last: 635
+solves: x.grp.cosets.index-two.07
+techniques: []
+references:
+- grp.cosets.eg-every-element-a-square
+- grp.cosets.eg-standard-index-two
+- grp.cosets.index-two-contains-squares
+- grp.cosets.index-two-parity
+- grp.cosets.two-subgroups-of-index-two
+- x.grp.cosets.index.10
+annotations:
+  technique_note:
+  - None from the registry. Parts (a) and (b) combine the theorem on squares with the tower law, and (c)
+    uses the theorem on squares alone; part (d) produces subgroups of index $2$ as kernels of explicit
+    homomorphisms onto $\lbrace 1, -1 \rbrace$.
+  related_uses:
+  - '[[grp.cosets.eg-every-element-a-square]] is part (c) for $\mathbb{C}^\times$; [[x.grp.cosets.index.10]]
+    treats $\mathbb{Q}$ under addition. Exercise 20 shows that a finite group cannot have infinitely many.'

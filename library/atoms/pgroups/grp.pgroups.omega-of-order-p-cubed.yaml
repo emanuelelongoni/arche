@@ -1,0 +1,27 @@
+id: grp.pgroups.omega-of-order-p-cubed
+kind: statement
+cluster: pgroups
+status: draft
+body: |-
+  **Theorem (the elements of order dividing $p$).** Let $p$ be odd and let $G$ be a non-abelian group of order $p^3$. The set
+
+  $$K = \lbrace g \in G : g^p = e \rbrace$$
+
+  is a normal subgroup of $G$ containing $Z(G)$: it is the kernel of the homomorphism $g \mapsto g^p$ from $G$ to $Z(G)$. Either $\lvert K \rvert = p^3$, and $G$ has exponent $p$; or $\lvert K \rvert = p^2$, $K \cong C_p \times C_p$, and $G$ has exponent $p^2$.
+
+  That $K$ is a normal subgroup of order $p^2$ or $p^3$ is already part 3 of [[grp.pgroups.p-th-power-map-class-two]]; what this theorem adds is that the two orders correspond to the two exponents, and the structure of $K$ in the second case.
+
+  Both hypotheses are needed. For $p = 2$ the six elements of $D_4$ with $g^2 = e$ do not form a subgroup ([[grp.pgroups.false-elements-of-order-p-form-subgroup]]). For odd $p$ and order $p^4$ the conclusion fails as well ([[grp.pgroups.false-omega-subgroup-beyond-order-p-cubed]]).
+source:
+  path: lessons/groups/pgroups/10-order-p-cubed.md
+  first: 205
+  last: 215
+references:
+- grp.pgroups.false-elements-of-order-p-form-subgroup
+- grp.pgroups.false-omega-subgroup-beyond-order-p-cubed
+- grp.pgroups.p-th-power-map-class-two
+relations:
+- relation: uses
+  target: grp.pgroups.p-th-power-map-class-two
+  reason: The elements of order dividing p form the kernel of the p-th power map, which is a homomorphism
+    only because p is odd.

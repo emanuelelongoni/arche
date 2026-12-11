@@ -1,0 +1,20 @@
+id: grp.homs.inverse-of-isomorphism
+kind: statement
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proposition (inverses and embeddings).** Let $f \colon G \to H$ be a homomorphism.
+
+  1. If $f$ is a bijection, its inverse map $f^{-1} \colon H \to G$ is a homomorphism, so it is an isomorphism from $H$ to $G$.
+  2. If $f$ is injective, its image $f(G)$ is a subgroup of $H$, and the map $f_0 \colon G \to f(G)$ given by $f_0(a) = f(a)$ is an isomorphism. So an injective homomorphism (an *embedding*) identifies $G$ with the subgroup $f(G)$ of $H$.
+source:
+  path: lessons/groups/homomorphisms/02-isomorphisms.md
+  first: 143
+  last: 148
+references: []
+relations:
+- relation: contrasts-with
+  target: grp.order.order-isomorphism
+  reason: The inverse of a bijective homomorphism of groups is a homomorphism, but the inverse of a bijective
+    order-preserving map need not preserve order; the false statement on ordered sets in this lesson gives
+    a two-element witness.

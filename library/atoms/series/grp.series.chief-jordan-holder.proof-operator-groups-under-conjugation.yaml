@@ -1,0 +1,46 @@
+id: grp.series.chief-jordan-holder.proof-operator-groups-under-conjugation
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof A of the chief Jordan–Hölder theorem: operators.**
+
+  *Idea.* Let $G$ act on itself by conjugation. Then the admissible subgroups are the normal subgroups, a chief series is a composition series for this operator structure, and the theorem is the Jordan–Hölder theorem for groups with operators.
+
+  Let $W = G$, with $g \in W$ acting on $G$ as $c_g$. By (iv) of [[grp.series.chief-iff-minimal-normal-factors]], the chief series of $G$ are its $W$-composition series.
+
+  *Part 1.* By part 3 of [[grp.series.operator-jordan-holder]], any two $W$-composition series of $G$ are $W$-equivalent: they have the same length, and there is a bijection $\sigma$ of the factors with $G_i/G_{i+1} \cong_W H_{\sigma(i)}/H_{\sigma(i)+1}$. The operator $g$ acts on a factor $G_i / G_{i+1}$ by $x G_{i+1} \mapsto c_g(x) G_{i+1} = (g x g^{-1}) G_{i+1}$ ([[grp.series.operator-composition-series]]), which is the action by conjugation of the definition. So a $W$-isomorphism of factors is a $G$-isomorphism, and the two chief series are $G$-equivalent.
+
+  *Part 2.* A normal series of $G$ is a $W$-series. By part 4 of [[grp.series.operator-jordan-holder]], a $W$-series of $G$ has at most $n$ non-trivial factors, where $n$ is the length of a $W$-composition series, that is, the chief length. A normal series without repeated terms has only non-trivial factors, so its length is at most $n$. Now the argument of part 2 of Proof A of [[grp.series.chief-series-exists]] applies with the bound $n$ in place of $\log_2 |G|$: among the normal series without repeated terms that refine a given one, one of greatest length is a chief series. The two consequences follow as in part 3 of that proof: a normal subgroup $N$ is a term of a chief series refining $G \ge N \ge 1$ (with repeated terms deleted); a chief factor $H/K$ is a factor of a chief series refining $G \ge H > K \ge 1$, and by part 1 it is $G$-isomorphic to a factor of any other chief series. $\blacksquare$
+source:
+  path: lessons/groups/series/09-chief-series.md
+  first: 327
+  last: 340
+cited_uses:
+- atom: grp.series.chief-iff-minimal-normal-factors
+  citation: '[[grp.series.operator-jordan-holder]], [[grp.series.operator-composition-series]], [[grp.series.chief-iff-minimal-normal-factors]],
+    the argument of [[grp.series.chief-series-exists.proof-refine-until-the-length-bound]].'
+- atom: grp.series.chief-series-exists.proof-refine-until-the-length-bound
+  citation: '[[grp.series.operator-jordan-holder]], [[grp.series.operator-composition-series]], [[grp.series.chief-iff-minimal-normal-factors]],
+    the argument of [[grp.series.chief-series-exists.proof-refine-until-the-length-bound]].'
+- atom: grp.series.operator-composition-series
+  citation: '[[grp.series.operator-jordan-holder]], [[grp.series.operator-composition-series]], [[grp.series.chief-iff-minimal-normal-factors]],
+    the argument of [[grp.series.chief-series-exists.proof-refine-until-the-length-bound]].'
+- atom: grp.series.operator-jordan-holder
+  citation: '[[grp.series.operator-jordan-holder]], [[grp.series.operator-composition-series]], [[grp.series.chief-iff-minimal-normal-factors]],
+    the argument of [[grp.series.chief-series-exists.proof-refine-until-the-length-bound]].'
+legacy_target: grp.series.chief-jordan-holder
+references:
+- grp.series.chief-iff-minimal-normal-factors
+- grp.series.chief-series-exists
+- grp.series.chief-series-exists.proof-refine-until-the-length-bound
+- grp.series.operator-composition-series
+- grp.series.operator-jordan-holder
+- tech.carry-over-by-analogy
+annotations:
+  uses_note:
+  - '[[grp.series.operator-jordan-holder]], [[grp.series.operator-composition-series]], [[grp.series.chief-iff-minimal-normal-factors]],
+    the argument of [[grp.series.chief-series-exists.proof-refine-until-the-length-bound]].'
+  packaging:
+  - 'Direct: a special case of a theorem already proved. The move is [[tech.carry-over-by-analogy]], carried
+    out once and for all in [[grp.series.operator-jordan-holder]].'

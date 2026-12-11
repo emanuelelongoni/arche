@@ -1,0 +1,35 @@
+id: grp.free.normal-forms-bound-order.proof-rewrite-every-word
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof that normal forms bound the order.**
+
+  *Idea.* Every element is the value of a word; a move does not change the value of a word in a group where the relations hold; so the values of the normal forms already exhaust the group.
+
+  Let $g \in G$. The values $s_G$ generate $G$, so $g$ is a product of some of them and their inverses ([[grp.foundations.generated-subgroup]]); that is, $g$ is the value of some word $w$. By hypothesis a finite chain of moves turns $w$ into a member $w'$ of $W$.
+
+  Each move keeps the value in $G$. Write the word before a move as $p\,x\,q$ and after it as $p\,y\,q$, where $x$ is the factor removed and $y$ the factor put in its place. The value of $p\,x\,q$ is the product of the values of $p$, $x$ and $q$. In a move of kind (a), one of $x, y$ is $s\, s^{-1}$ or $s^{-1} s$ and the other is $\epsilon$, and all of these have value $e$. In a move of kind (b), $x$ and $y$ are the two sides of a relation of $R$, which holds in $G$, so they have the same value. Either way the values of $p\,x\,q$ and $p\,y\,q$ are equal.
+
+  By induction on the number of moves, $w'$ has the same value as $w$, namely $g$. So the map $W \to G$ sending a word to its value is onto, and $\lvert G \rvert \le \lvert W \rvert$ when $W$ is finite. $\blacksquare$
+source:
+  path: lessons/groups/free/01-words-and-relations.md
+  first: 234
+  last: 247
+cited_uses:
+- atom: grp.foundations.generated-subgroup
+  citation: '[[grp.free.word]], [[grp.free.normal-form-set]], [[grp.foundations.generated-subgroup]].'
+- atom: grp.free.normal-form-set
+  citation: '[[grp.free.word]], [[grp.free.normal-form-set]], [[grp.foundations.generated-subgroup]].'
+- atom: grp.free.word
+  citation: '[[grp.free.word]], [[grp.free.normal-form-set]], [[grp.foundations.generated-subgroup]].'
+legacy_target: grp.free.normal-forms-bound-order
+references:
+- grp.foundations.generated-subgroup
+- grp.free.normal-form-set
+- grp.free.word
+annotations:
+  uses_note:
+  - '[[grp.free.word]], [[grp.free.normal-form-set]], [[grp.foundations.generated-subgroup]].'
+  packaging:
+  - Direct; induction on the number of moves.

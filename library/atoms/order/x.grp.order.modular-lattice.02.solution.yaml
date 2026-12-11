@@ -1,0 +1,37 @@
+id: x.grp.order.modular-lattice.02.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** (a) True. (b) True. (c) False. (d) True. (e) False.
+
+  (a) Statement 2 of [[grp.order.modular-lattice]]: a sublattice has the meets, joins and order of the ambient lattice, so each instance of (M) in it is an instance in the ambient lattice.
+
+  (b) If $x \le z$ in $M_3$, then $x = z$, $x = 0$ or $z = 1$, and in each case both sides of (M) agree ([[grp.order.eg-pentagon-and-diamond]]).
+
+  (c) $M_3$ is modular by (b), and $p \wedge (q \vee r) = p \ne 0 = (p \wedge q) \vee (p \wedge r)$.
+
+  (d) If a lattice is not distributive, it has a sublattice isomorphic to $N_5$ or $M_3$ ([[grp.order.m3-n5-criterion]]), and so at least five elements.
+
+  (e) $1, 2, 4, 3, 12$ in $D(12)$, which is distributive and hence modular ([[grp.order.false-pentagon-as-subposet]]).
+source:
+  path: lessons/groups/order/12-modular-lattice.md
+  first: 804
+  last: 833
+solves: x.grp.order.modular-lattice.02
+techniques: []
+references:
+- grp.order.eg-pentagon-and-diamond
+- grp.order.false-pentagon-as-subposet
+- grp.order.false-sublattice-is-subposet-lattice
+- grp.order.m3-n5-criterion
+- grp.order.modular-lattice
+- x.grp.order.lattice.16
+annotations:
+  technique_note:
+  - None from the registry. Each part reads off a statement or a witness of this lesson; (d) counts the
+    elements of the obstruction.
+  related_uses:
+  - '[[x.grp.order.lattice.16]] lists the lattices with at most five elements, and the two non-distributive
+    ones among them are $N_5$ and $M_3$; [[grp.order.false-sublattice-is-subposet-lattice]] is the reason
+    (e) fails.'

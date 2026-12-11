@@ -1,0 +1,36 @@
+id: grp.order.finite-poset-has-maximal.proof-induct-on-size
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof B of the theorem on finite posets: remove one element.**
+
+  *Idea.* Take away one element $z$ other than $x$, find a maximal element above $x$ in what is left, and then decide whether $z$ spoils it.
+
+  The proof is by induction on the number $n$ of elements of $P$, for all finite posets and all $x$ in them at once. If $n = 1$ then $P = \lbrace x \rbrace$, and $x$ is maximal because the only element of $P$ is $x$.
+
+  Let $n \ge 2$ and suppose the theorem holds for posets with $n - 1$ elements. Choose $z \in P$ with $z \ne x$, and let $P' = P \setminus \lbrace z \rbrace$ with the induced order. It has $n - 1$ elements and contains $x$, so by the induction hypothesis there is an element $m'$ of $P'$, maximal in $P'$, with $x \le m'$. There are two cases.
+
+  *Case $m' < z$.* Then $z$ is maximal in $P$. For if $z < w$ for some $w \in P$, then $w \ne z$, so $w \in P'$, and $m' < z < w$ gives $m' \le w$ by transitivity, with $m' \ne w$ because $m' = w$ would give $z < m'$ together with $m' < z$, against antisymmetry. That puts $w$ strictly above $m'$ in $P'$, against the maximality of $m'$. So $m = z$ works: $x \le m' \le z$.
+
+  *Case $m' < z$ fails.* Then $m'$ is maximal in $P$. An element strictly above $m'$ in $P$ is either in $P'$, which the maximality of $m'$ in $P'$ rules out, or is $z$, which the case rules out. So $m = m'$ works.
+
+  In both cases there is a maximal element of $P$ above $x$. The consequences follow from the theorem as in Proof A. $\blacksquare$
+source:
+  path: lessons/groups/order/04-poset.md
+  first: 245
+  last: 264
+cited_uses:
+- atom: grp.order.extremal-elements
+  citation: '[[grp.order.poset]], [[grp.order.extremal-elements]].'
+- atom: grp.order.poset
+  citation: '[[grp.order.poset]], [[grp.order.extremal-elements]].'
+legacy_target: grp.order.finite-poset-has-maximal
+references:
+- grp.order.extremal-elements
+- grp.order.poset
+annotations:
+  uses_note:
+  - '[[grp.order.poset]], [[grp.order.extremal-elements]].'
+  packaging:
+  - Induction on the number of elements, with a case split in the step.

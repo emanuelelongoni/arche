@@ -1,0 +1,32 @@
+id: x.grp.classification.order-12-completeness.09.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **Answer.** D, G, E, A, H, C, F. Lines B and I do not belong.
+
+  *Why this order.* D sets up the action. G needs the action ("this action"). E needs the single orbit, to divide $12$ by $4$. A refers to the stabiliser of E. H needs A, to pass from "every stabiliser" to "all four members of $X$". C needs H, and F needs C.
+
+  *Why B and I do not belong.* B is false under the hypothesis: a normal subgroup of order $3$ would be the only subgroup of order $3$ ([[grp.sylow.normal-iff-unique]]), and there are four. I is false as well: the kernel is trivial, by C. The number $12/3 = 4$ is the size of the orbit of a point whose stabiliser has order $3$; I confuses the kernel of the action with the normal subgroup of order $4$ that $G$ happens to have. That subgroup acts on $X$ without fixing any member of it.
+source:
+  path: lessons/groups/classification/06-order-12-completeness.md
+  first: 813
+  last: 840
+solves: x.grp.classification.order-12-completeness.09
+techniques:
+- atom: tech.act-by-conjugation-on-subgroups
+  citation: '[[tech.act-by-conjugation-on-subgroups]]: the stabiliser of a subgroup is its normaliser,
+    and the size of the orbit is its index.'
+references:
+- grp.sylow.counting
+- grp.sylow.normal-iff-unique
+- grp.sylow.simple-of-order-60
+- tech.act-by-conjugation-on-subgroups
+annotations:
+  technique_note:
+  - '[[tech.act-by-conjugation-on-subgroups]]: the stabiliser of a subgroup is its normaliser, and the
+    size of the orbit is its index.'
+  related_uses:
+  - This is Step 3 of Proof A of the theorem on the normal Sylow subgroup. The same chain of lines, with
+    the Sylow $p$-subgroups of any group, proves [[grp.sylow.counting]] and starts the study of a simple
+    group of order $60$ ([[grp.sylow.simple-of-order-60]]).

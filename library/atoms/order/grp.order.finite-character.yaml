@@ -1,0 +1,16 @@
+id: grp.order.finite-character
+kind: definition
+cluster: order
+status: draft
+body: |-
+  **Definition (finite character).** Let $X$ be a set and $\mathcal{F}$ a set of subsets of $X$. Then $\mathcal{F}$ has *finite character* if, for every $S \subseteq X$,
+
+  $$S \in \mathcal{F} \iff \text{every finite subset of } S \text{ belongs to } \mathcal{F} .$$
+
+  A set of subsets of finite character is closed under taking subsets: if $S \in \mathcal{F}$ and $T \subseteq S$, every finite subset of $T$ is a finite subset of $S$ and so lies in $\mathcal{F}$, hence $T \in \mathcal{F}$. In particular, if $\mathcal{F}$ is non-empty then $\varnothing \in \mathcal{F}$. Membership is decided by finite pieces: a typical example is the set of linearly independent subsets of a vector space ([[grp.order.eg-finite-character-families]]).
+source:
+  path: lessons/groups/order/08-zorn-equivalents.md
+  first: 154
+  last: 160
+references:
+- grp.order.eg-finite-character-families

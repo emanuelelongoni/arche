@@ -1,0 +1,31 @@
+id: x.grp.sylow.order-60-and-168.04.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  **Answer.** The dihedral group $D_{30}$.
+
+  Let $r$ be the rotation of the regular $30$-gon by $1/30$ of a turn and $s$ a reflection, so $D_{30}$ consists of $r^i$ and $sr^i$ for $0 \le i < 30$, with $srs^{-1} = r^{-1}$; it has order $60 = 2^2 \cdot 15$, and its Sylow $2$-subgroups have order $4$. The half-turn $z = r^{15}$ commutes with every element: it commutes with $r$, and $s z s^{-1} = r^{-15} = r^{15}$. For each $k$ the reflection $x = sr^k$ has order $2$ and commutes with $z$, so $\lbrace e, z, x, xz \rbrace$ is a subgroup of order $4$; and $xz = sr^{k+15}$. For $k = 0, 1, \dots, 14$ these are fifteen subgroups, all different, since the reflections in the $k$-th one are $sr^k$ and $sr^{k+15}$. So $n_2 \ge 15$; and $n_2$ divides $15$, so $n_2 = 15$.
+
+  So the simplicity hypothesis in [[grp.sylow.order-60-sylow-numbers]] cannot be dropped for $n_2$: without it, every value allowed by the arithmetic, $1$, $3$, $5$ and $15$, occurs. $C_{60}$ has $n_2 = 1$, $A_5$ has $n_2 = 5$ ([[grp.sylow.eg-a5]]) and $D_{30}$ has $n_2 = 15$. For $3$, take $S_3 \times C_{10}$, of order $60$, and identify $S_3$ and $C_{10}$ with the factors $S_3 \times \lbrace e \rbrace$ and $\lbrace e \rbrace \times C_{10}$, which commute elementwise. If $z$ is the element of order $2$ of $C_{10}$ and $t$ one of the three transpositions of $S_3$, then $\lbrace e, t, z, tz \rbrace$ is a subgroup of order $4$, since $t$ and $z$ commute and have order $2$. These three subgroups are different Sylow $2$-subgroups, and there are no others: every Sylow $2$-subgroup is conjugate to one of them ([[grp.sylow.conjugacy]]), and conjugating $\lbrace e, t, z, tz \rbrace$ by an element $gy$ ($g \in S_3$, $y \in C_{10}$) gives $\lbrace e, gtg^{-1}, z, gtg^{-1}z \rbrace$, because $z$ is central, and $gtg^{-1}$ is again a transposition of $S_3$. So $n_2 = 3$.
+source:
+  path: lessons/groups/sylow/10-order-60-and-168.md
+  first: 464
+  last: 481
+solves: x.grp.sylow.order-60-and-168.04
+techniques:
+- atom: tech.narrow-the-sylow-count
+  citation: '[[tech.narrow-the-sylow-count]].'
+references:
+- grp.sylow.conjugacy
+- grp.sylow.eg-a5
+- grp.sylow.false-every-allowed-count-occurs
+- grp.sylow.order-60-sylow-numbers
+- grp.sylow.sylow-of-dihedral
+- tech.narrow-the-sylow-count
+annotations:
+  technique_note:
+  - '[[tech.narrow-the-sylow-count]].'
+  related_uses:
+  - The Sylow $2$-subgroups of dihedral groups are found the same way in [[grp.sylow.sylow-of-dihedral]];
+    a group in which every allowed value occurs is the theme of [[grp.sylow.false-every-allowed-count-occurs]].

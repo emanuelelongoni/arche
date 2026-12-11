@@ -1,0 +1,14 @@
+id: grp.order.false-permuting-subgroups-normalise.witness
+kind: witness
+cluster: order
+status: draft
+body: |-
+  In $S_4$ let $H = \langle (1\,2\,3\,4), (1\,3) \rangle$, of order $8$, and $K = \langle (1\,2\,3) \rangle$, of order $3$. Then $H \cap K = \lbrace e \rbrace$, so $|HK| = 8 \cdot 3 = 24$ and $HK = S_4$; likewise $KH = S_4$. So $HK = KH$. But $K$ does not normalise $H$: conjugating $(1\,2\,3\,4)$ by $(1\,2\,3)$ gives $(2\,3\,1\,4) = (1\,4\,2\,3)$, and the elements of order $4$ in $H$ are only $(1\,2\,3\,4)$ and $(1\,4\,3\,2)$. And $H$ does not normalise $K$: conjugating $(1\,2\,3)$ by $(1\,2\,3\,4)$ gives $(2\,3\,4) \notin K$.
+
+  *Where the argument fails.* $HK = KH$ is a statement about sets: each $hk$ equals some $k'h'$, with $k'$ and $h'$ depending on both $h$ and $k$. Normalising asks that $k' = hkh^{-1}$ and $h' = h$, a much stronger condition. When $|H||K| = |G|$ and $H \cap K = \lbrace e \rbrace$, $HK = G = KH$ by counting, whatever the conjugation does.
+source:
+  path: lessons/groups/order/11-subgroup-lattice.md
+  first: 590
+  last: 598
+refutes: grp.order.false-permuting-subgroups-normalise
+references: []

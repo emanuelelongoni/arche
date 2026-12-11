@@ -1,0 +1,18 @@
+id: tech.split-with-a-section.eg-sign
+kind: example
+cluster: techniques
+status: draft
+body: |-
+  **The sign of a permutation.** *Serves* [[grp.products.sn-as-semidirect]].
+
+  Let $n \ge 2$ and let $\mathrm{sgn} \colon S_n \to \lbrace 1, -1 \rbrace$ be the sign ([[grp.permutations.sign]]), a surjective homomorphism with kernel $A_n$. The quotient is $\langle -1 \mid (-1)^2 = 1 \rangle$, so a homomorphic section is the same as an odd permutation $t$ with $t^2 = e$, and the complement is $\langle t \rangle$. Any transposition will do, so $S_n = A_n \rtimes \langle (1\,2) \rangle$. Not every lift works: for $n \ge 4$ the $4$-cycle $(1\,2\,3\,4)$ is odd but has order $4$. The complements of $A_n$ are exactly the subgroups $\langle t \rangle$ with $t$ an odd permutation of order $2$, one for each such $t$.
+
+  Here the move and [[tech.recognise-a-product-from-inside]] are equally quick: the transposition is in plain view. The move earns its place when the lift has to be found.
+source:
+  path: lessons/techniques/split-with-a-section.md
+  first: 120
+  last: 126
+references:
+- grp.permutations.sign
+- grp.products.sn-as-semidirect
+- tech.recognise-a-product-from-inside

@@ -1,0 +1,26 @@
+id: tech.compute-with-central-commutators.false-odd-p-without-exponent-p.witness
+kind: witness
+cluster: techniques
+status: draft
+body: |-
+  $G = U_3(\mathbb{Z}/9)$, the group of upper unitriangular $3 \times 3$ matrices over $\mathbb{Z}/9$, of order $9^3 = 729$, a $3$-group. Write $(a, b, z)$ for the matrix with $a$, $b$, $z$ in places $(1, 2)$, $(2, 3)$, $(1, 3)$; then $(a, b, z)(a', b', z') = (a + a', b + b', z + z' + ab')$. Multiplying out, the commutator $[x, y] = xyx^{-1}y^{-1}$ of $(a, b, z)$ and $(a', b', z')$ is $(0, 0, ab' - a'b)$, and $(0, 0, w)$ commutes with every element (the term $ab'$ of the product vanishes when either factor has $a = b = 0$); so $G$ has class at most $2$, and its centre is $\lbrace (0, 0, w) : w \in \mathbb{Z}/9 \rbrace$. Let $X = (1, 0, 0)$ and $Y = (0, 1, 0)$. Then $[X, Y] = (0, 0, 1)$ has order $9$. By the power formula $(a, b, z)^n = (na, nb, nz + ab\, n(n-1)/2)$ of [[tech.compute-with-central-commutators.eg-heisenberg-exponent]], whose derivation is valid over any commutative ring, $(XY)^3 = (1, 1, 1)^3 = (3, 3, 3 + 3) = (3, 3, 6)$, while $X^3 Y^3 = (3, 0, 0)(0, 3, 0) = (3, 3, 9) = (3, 3, 0)$. So $(XY)^3 \ne X^3 Y^3$.
+
+  *It is a witness of least order: every witness has order at least $p^6 \ge 729$.* Let $G$ be a witness for the odd prime $p$. Some $x, y$ have $(xy)^p \ne x^p y^p$, so by the collection formula $(xy)^p = x^p y^p [y, x]^{p(p-1)/2}$ ([[grp.solvable.power-of-product-with-central-commutator]]), $[y, x]^{p(p-1)/2} \ne e$. Let $c = [x, y]$ and let $m$ be its order, a power of $p$. If $m$ divided $p$, then $c^{p(p-1)/2} = e$, and so would its inverse $[y, x]^{p(p-1)/2}$; hence $m \ge p^2$. Now count, using that $[x^i, y] = c^i$ and $[x, y^j] = c^j$ for all integers $i, j$, because $c$ commutes with $x$ and $y$ ([[grp.solvable.central-commutator-powers]]), and that $[x, x^i w] = e$ when $w$ is central, because $x^i w$ commutes with $x$.
+
+  - $\lvert Z(G) \rvert \ge m$, since $\langle c \rangle \le G' \le Z(G)$.
+  - $[\langle x \rangle Z(G) : Z(G)] \ge m$: if $x^i \in Z(G)$ then $c^i = [x^i, y] = e$, so $m \mid i$. Hence $xZ(G)$ has order at least $m$ in $G/Z(G)$.
+  - $[G : \langle x \rangle Z(G)] \ge m$: here $\langle x \rangle Z(G)$ is a subgroup, $Z(G)$ being central. If $y^j \in \langle x \rangle Z(G)$, say $y^j = x^i w$ with $w$ central, then $c^j = [x, y^j] = [x, x^i w] = e$, so $m \mid j$. Hence $y^0, y^1, \dots, y^{m-1}$ lie in different cosets of $\langle x \rangle Z(G)$: if $y^i$ and $y^k$ with $0 \le i < k < m$ lay in one coset, then $y^{k-i}$ would lie in $\langle x \rangle Z(G)$ with $0 < k - i < m$.
+
+  Multiplying the three indices and orders, $\lvert G \rvert \ge m^3 \ge p^6$. For $p = 3$ this is $729$, the order of the witness; for $p \ge 5$ it is larger.
+
+  *The step that breaks.* For a group of order $p^3$ the argument works because $[y, x]^p = e$, which holds there because $G'$ has order $p$. The collection formula needs the commutators to have order dividing $p(p-1)/2$, which for $p$ odd means dividing $p$: the correct statement assumes that $G'$ has exponent $p$ ([[grp.pgroups.p-th-power-map-class-two]]). In $U_3(\mathbb{Z}/9)$ the map $x \mapsto x^9$ is the trivial homomorphism, since the group has exponent $9$: by the power formula, $(a, b, z)^9 = (9a, 9b, 9z + 36ab) = (0, 0, 0)$.
+source:
+  path: lessons/techniques/compute-with-central-commutators.md
+  first: 246
+  last: 262
+refutes: tech.compute-with-central-commutators.false-odd-p-without-exponent-p
+references:
+- grp.pgroups.p-th-power-map-class-two
+- grp.solvable.central-commutator-powers
+- grp.solvable.power-of-product-with-central-commutator
+- tech.compute-with-central-commutators.eg-heisenberg-exponent

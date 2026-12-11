@@ -1,0 +1,42 @@
+id: grp.order.subgroup-lattice.proof-build-the-join-from-words
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof B of the theorem on the subgroup lattice: build the join from words.**
+
+  *Idea.* Write down the set $W$ of all finite products of elements of the subgroups in the family. It is a subgroup, it contains each member, and every subgroup that contains each member contains it; so it is the supremum, built from below.
+
+  Let $(H_i)_{i \in I}$ be a family of subgroups, $S = \bigcup_i H_i$, and $W$ the set of products $x_1 \cdots x_n$ with $n \ge 0$ and each $x_j \in S$, the empty product being $e$.
+
+  $W$ is a subgroup. It contains $e$. The product of two elements of $W$ is the product of their factors one after the other, so it is in $W$. The inverse of $x_1 \cdots x_n$ is $x_n^{-1} \cdots x_1^{-1}$, and each $x_j^{-1}$ lies in $S$, because $x_j$ lies in some subgroup $H_i$, which contains $x_j^{-1}$. So $W$ is closed under inverses.
+
+  $W$ is an upper bound: each $x \in H_i$ is a product of length one, so $H_i \subseteq W$.
+
+  $W$ is the least upper bound: a subgroup $L$ containing every $H_i$ contains $S$ and, being closed under products, every finite product of elements of $S$; so $W \subseteq L$.
+
+  So every family has a supremum, $W = \langle S \rangle$. For $I$ empty, $S$ is empty and $W = \lbrace e \rbrace$. The infimum of the family is its intersection when $I$ is non-empty and $G$ when $I$ is empty, by the first paragraph of Proof A, which does not use completeness. So every subset of $\operatorname{Sub}(G)$ has a supremum and an infimum. $\blacksquare$
+source:
+  path: lessons/groups/order/11-subgroup-lattice.md
+  first: 270
+  last: 289
+cited_uses:
+- atom: grp.foundations.subgroup
+  citation: '[[grp.foundations.subgroup]] (the subgroup test). It is an instance of [[grp.order.generated-from-below]],
+    with the operations product and inverse, where one stage is enough once products of any length are
+    allowed.'
+- atom: grp.order.generated-from-below
+  citation: '[[grp.foundations.subgroup]] (the subgroup test). It is an instance of [[grp.order.generated-from-below]],
+    with the operations product and inverse, where one stage is enough once products of any length are
+    allowed.'
+legacy_target: grp.order.subgroup-lattice
+references:
+- grp.foundations.subgroup
+- grp.order.generated-from-below
+annotations:
+  uses_note:
+  - '[[grp.foundations.subgroup]] (the subgroup test). It is an instance of [[grp.order.generated-from-below]],
+    with the operations product and inverse, where one stage is enough once products of any length are
+    allowed.'
+  packaging:
+  - Direct; the supremum is constructed from below.

@@ -1,0 +1,34 @@
+id: grp.pgroups.central-product
+kind: definition
+cluster: pgroups
+status: draft
+body: |-
+  **Definition and proposition (central product).**
+
+  *External.* Let $G$ and $H$ be groups, $A \le Z(G)$ and $B \le Z(H)$ central subgroups, and $\theta : A \to B$ an isomorphism. The set
+
+  $$D_\theta = \lbrace (a, \theta(a)^{-1}) : a \in A \rbrace$$
+
+  is a subgroup of $Z(G) \times Z(H)$, which is the centre of $G \times H$ ([[grp.products.centre-of-product]]), so it is normal in $G \times H$. The *central product of $G$ and $H$ along $\theta$* is the quotient
+
+  $$G \circ_\theta H = (G \times H)/D_\theta .$$
+
+  The case of this lesson is $A = Z(G)$ and $B = Z(H)$, both of order $p$: the central product *with the centres identified by $\theta$*. For $p = 2$ there is only one isomorphism $\theta$. We write $G \circ H$ when there is only one $\theta$ or when the result is known not to depend on it up to isomorphism, as it is for extraspecial groups ([[grp.pgroups.extraspecial-classification]]); in general it does depend on $\theta$ (Exercise 8).
+
+  *Internal.* A group $P$ is the *internal central product* of subgroups $H_1, \dots, H_n$ if $P = H_1 H_2 \cdots H_n$ and every element of $H_i$ commutes with every element of $H_j$ whenever $i \ne j$.
+
+  *The two agree.*
+
+  1. In $P = G \circ_\theta H$ the maps $g \mapsto (g, e)D_\theta$ and $h \mapsto (e, h)D_\theta$ are injective homomorphisms. Their images $\bar G$ and $\bar H$ commute elementwise, $P = \bar G \bar H$, and $\bar G \cap \bar H$ is the image of $A$, which is also the image of $B$: the element $a \in A$ and the element $\theta(a) \in B$ have the same image. For finite groups $|P| = |G|\,|H| / |A|$.
+  2. If $P$ is the internal central product of two subgroups $H$ and $K$, then $H \cap K \le Z(P)$, the map $(h, k) \mapsto hk$ is a surjective homomorphism $H \times K \to P$ with kernel $\lbrace (a, a^{-1}) : a \in H \cap K \rbrace$, and so $P \cong H \circ_\theta K$ with $A = B = H \cap K$ and $\theta$ the identity map. For finite groups $|P| = |H|\,|K| / |H \cap K|$.
+
+  The cluster on products treats central products in general ([[grp.products.central-product]], [[grp.products.central-product-recognition]]); only the two facts above are needed here, and they are proved below.
+source:
+  path: lessons/groups/pgroups/13-extraspecial.md
+  first: 161
+  last: 182
+references:
+- grp.pgroups.extraspecial-classification
+- grp.products.central-product
+- grp.products.central-product-recognition
+- grp.products.centre-of-product

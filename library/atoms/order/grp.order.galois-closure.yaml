@@ -1,0 +1,23 @@
+id: grp.order.galois-closure
+kind: statement
+cluster: order
+status: draft
+body: |-
+  **Theorem (what a Galois connection gives).** Let $(f, g)$ be a Galois connection between posets $P$ and $Q$.
+
+  1. $x \le g(f(x))$ for every $x \in P$ and $y \le f(g(y))$ for every $y \in Q$. Both $f$ and $g$ reverse order.
+  2. $f \circ g \circ f = f$ and $g \circ f \circ g = g$.
+  3. $g \circ f$ is a closure operator on $P$, and $f \circ g$ is a closure operator on $Q$.
+  4. The closed elements of $g \circ f$ are exactly the elements $g(y)$, $y \in Q$, and those of $f \circ g$ are exactly the elements $f(x)$, $x \in P$. The map $f$ sends the closed elements of $P$ bijectively onto the closed elements of $Q$, with inverse $g$, and for closed $x, x'$: $x \le x' \iff f(x') \le f(x)$.
+  5. If a subset $S$ of $P$ has a supremum $\bigvee S$ in $P$, then $f(\bigvee S)$ is the infimum of $\lbrace f(s) : s \in S \rbrace$ in $Q$. The same holds for $g$. For a relation this reads $\rho\bigl(\bigcup_i A_i\bigr) = \bigcap_i \rho(A_i)$.
+  6. *Order-preserving form.* If $f(x) \le y \iff x \le g(y)$ for all $x, y$, then $g \circ f$ is a closure operator on $P$, $f \circ g$ is an interior operator on $Q$, $f \circ g \circ f = f$ and $g \circ f \circ g = g$; $f$ and $g$ restrict to mutually inverse order isomorphisms between the closed elements of $g \circ f$ and the elements fixed by $f \circ g$; $f$ preserves every supremum that exists in $P$, and $g$ every infimum that exists in $Q$.
+source:
+  path: lessons/groups/order/10-closure-operator.md
+  first: 252
+  last: 261
+references: []
+relations:
+- relation: illuminates
+  target: grp.homs.correspondence
+  reason: Statement 6 applied to image and preimage gives an order isomorphism between the subgroups containing
+    the kernel and the subgroups of the image (Exercise 14), which is the correspondence theorem.

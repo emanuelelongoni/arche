@@ -1,0 +1,22 @@
+id: grp.series.abelian-composition-series
+kind: statement
+cluster: series
+status: draft
+body: |-
+  **Theorem (abelian groups).** Let $A$ be an abelian group.
+
+  1. $A$ has a composition series if and only if $A$ is finite.
+  2. If $A$ is finite of order $p_1^{a_1} \cdots p_k^{a_k}$, with distinct primes $p_j$, then every composition series of $A$ has length $a_1 + \cdots + a_k$, and its factors are cyclic of prime order, with $C_{p_j}$ occurring exactly $a_j$ times for each $j$.
+
+  That an abelian group is simple exactly when it has prime order is [[grp.homs.simple-abelian]], from the cluster on homomorphisms.
+source:
+  path: lessons/groups/series/03-composition-series.md
+  first: 209
+  last: 216
+references:
+- grp.homs.simple-abelian
+relations:
+- relation: uses
+  target: grp.homs.simple-abelian
+  reason: The factors of a composition series of an abelian group are simple abelian groups, hence of
+    prime order, and the order formula then makes the group finite.

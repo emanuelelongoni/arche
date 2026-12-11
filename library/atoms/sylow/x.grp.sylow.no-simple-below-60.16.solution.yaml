@@ -1,0 +1,34 @@
+id: x.grp.sylow.no-simple-below-60.16.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  (a) Each integer $j$ with $1 \le j \le N$ contributes to $v$ the exponent of $p$ in $j$, which is the number of $i \ge 1$ with $p^i \mid j$. So $v$ counts the pairs $(i, j)$ with $p^i \mid j$, and for fixed $i$ there are $\lfloor N / p^i \rfloor$ such $j$. Hence $v = \sum_{i \ge 1} \lfloor N/p^i \rfloor \le \sum_{i \ge 1} N/p^i = N/(p-1)$, and the inequality is strict because the terms with $p^i > N$ are $0$ on the left and positive on the right.
+
+  (b) Apply (a) with $N = m - 1 \ge 1$: the power of $p$ in $(m-1)!$ is less than $(m-1)/(p-1) \le k$. So $p^k \nmid (m-1)!$, and [[grp.sylow.prime-power-factorial-test]] shows that a group of order $p^k m$ is not simple. $\blacksquare$
+
+  (c) The test excludes $2^k m$ exactly when $k$ exceeds the power of $2$ in $(m-1)!$. That power is $1$ in $2!$, $3$ in $4!$, $4$ in $6!$ and $7$ in $8!$. So the least $k$ is $2$, $4$, $5$, $8$ for $m = 3, 5, 7, 9$, against the bound $m - 1 = 2, 4, 6, 8$ of (b). The bound is attained for $m = 3, 5, 9$, where $m - 1$ is a power of $2$, and not for $m = 7$.
+
+  So for each fixed $m$ only finitely many orders $p^k m$, with $p$ a prime not dividing $m$ and $k \ge 1$, can be orders of simple groups. For a prime $p > m$ the bound $(m-1)/(p-1)$ is less than $1$, so (b) excludes every $p^k m$ with $k \ge 1$ (indeed $p \nmid (m-1)!$). Only the finitely many primes $p < m$ remain, and for each of them only the finitely many $k < (m-1)/(p-1)$.
+source:
+  path: lessons/groups/sylow/09-no-simple-below-60.md
+  first: 818
+  last: 843
+solves: x.grp.sylow.no-simple-below-60.16
+techniques:
+- atom: tech.compare-the-order-with-n-factorial
+  citation: '[[tech.count-two-ways]] (pairs $(i, j)$ in (a)), [[tech.compare-the-order-with-n-factorial]].'
+- atom: tech.count-two-ways
+  citation: '[[tech.count-two-ways]] (pairs $(i, j)$ in (a)), [[tech.compare-the-order-with-n-factorial]].'
+references:
+- grp.sylow.normal-core-of-a-sylow
+- grp.sylow.prime-power-factorial-test
+- grp.sylow.sylow-of-sn
+- tech.compare-the-order-with-n-factorial
+- tech.count-two-ways
+annotations:
+  technique_note:
+  - '[[tech.count-two-ways]] (pairs $(i, j)$ in (a)), [[tech.compare-the-order-with-n-factorial]].'
+  related_uses:
+  - The same count of pairs gives the order of a Sylow $p$-subgroup of $S_n$ in [[grp.sylow.sylow-of-sn]];
+    [[grp.sylow.normal-core-of-a-sylow]] uses the same power of $p$ in $m!$.

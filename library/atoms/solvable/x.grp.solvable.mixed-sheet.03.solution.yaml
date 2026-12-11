@@ -1,0 +1,42 @@
+id: x.grp.solvable.mixed-sheet.03.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  Write $(a, b)$ for the map $t \mapsto at + b$. Then $(a,b) \circ (c,d)$ sends $t$ to $a(ct + d) + b$, so $(a,b)(c,d) = (ac, ad + b)$, the identity is $(1, 0)$, and $(a,b)^{-1} = (a^{-1}, -a^{-1}b)$.
+
+  *Solution A: a homomorphism onto an abelian group with abelian kernel.* By the product formula, $\tau(a, b) = a$ is a homomorphism from $\mathrm{Aff}(F)$ onto the abelian group $F^\times$. Its kernel is the group $T$ of translations $(1, b)$, and $(1,b)(1,d) = (1, b + d)$, so $T$ is isomorphic to the additive group of $F$, which is abelian. So $\mathrm{Aff}(F)' \le T$ ([[grp.solvable.abelian-quotient-criterion]]) and $\mathrm{Aff}(F)'' \le T' = 1$.
+
+  If $F$ has more than two elements, choose $s \in F^\times$ with $s \ne 1$. Then
+
+  $$[(s, 0), (1, b)] = (s,0)(1,b)(s^{-1},0)(1,-b) = (s, sb)(s^{-1}, 0)(1, -b) = (1, sb)(1, -b) = (1, (s - 1)b),$$
+
+  and $(s-1)b$ runs over $F$ as $b$ does. So every translation is a commutator, and $\mathrm{Aff}(F)' = T$. In particular $\mathrm{Aff}(F)$ is not abelian, and its derived length is exactly $2$. (For $F = \mathbb{F}_2$ the group has two elements and is abelian.)
+
+  *Solution B: inside the triangular matrices.* The map $(a, b) \mapsto \begin{pmatrix} a & b \\ 0 & 1 \end{pmatrix}$ is injective, and it is a homomorphism, since
+
+  $$\begin{pmatrix} a & b \\ 0 & 1 \end{pmatrix}\begin{pmatrix} c & d \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} ac & ad + b \\ 0 & 1 \end{pmatrix}.$$
+
+  So $\mathrm{Aff}(F)$ is isomorphic to a subgroup of $B_2(F)$, which has derived length at most $1 + \lceil \log_2 2 \rceil = 2$ ([[grp.solvable.triangular-matrices-solvable]]; for $2 \times 2$ matrices this is [[grp.solvable.eg-triangular-matrices-2x2]]). A subgroup has derived length at most that of the group (part 1 of [[grp.solvable.closure-properties]]). The derived subgroup is then found as in Solution A.
+
+  *Comparison.* Solution A finds the series inside the group; Solution B borrows it from a bigger group, at the cost of exhibiting the embedding. The script checks, for $F = \mathbb{F}_3, \mathbb{F}_5, \mathbb{F}_7$, that the derived series has orders $p(p-1), p, 1$ and that the map of Solution B is a homomorphism.
+source:
+  path: lessons/groups/solvable/10-mixed-sheet.md
+  first: 286
+  last: 315
+solves: x.grp.solvable.mixed-sheet.03
+techniques:
+- atom: tech.write-generators-as-commutators
+  citation: '[[tech.write-generators-as-commutators]] for $T \le \mathrm{Aff}(F)''$ in Solution A.'
+references:
+- grp.solvable.abelian-quotient-criterion
+- grp.solvable.closure-properties
+- grp.solvable.eg-affine-group-f20
+- grp.solvable.eg-triangular-matrices-2x2
+- grp.solvable.triangular-matrices-solvable
+- tech.write-generators-as-commutators
+annotations:
+  technique_note:
+  - '[[tech.write-generators-as-commutators]] for $T \le \mathrm{Aff}(F)''$ in Solution A.'
+  related_uses:
+  - '[[grp.solvable.eg-affine-group-f20]]; [[grp.solvable.eg-triangular-matrices-2x2]].'

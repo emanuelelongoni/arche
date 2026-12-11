@@ -1,0 +1,20 @@
+id: grp.order.chain-conditions
+kind: definition
+cluster: order
+status: draft
+body: |-
+  **Definition (chain conditions, well-ordered sets).** Let $P$ be a poset.
+
+  - $P$ satisfies the *ascending chain condition* (ACC) if there is no infinite strictly ascending sequence $x_1 < x_2 < x_3 < \cdots$ in $P$. Equivalently, every ascending sequence $x_1 \le x_2 \le \cdots$ is eventually constant: if one were not, then deleting the repetitions would leave an infinite strictly ascending sequence.
+  - $P$ satisfies the *descending chain condition* (DCC) if its dual satisfies the ACC: there is no infinite strictly descending sequence $x_1 > x_2 > \cdots$.
+  - $P$ satisfies the *maximal condition* if every non-empty subset of $P$ has a maximal element (in the induced order), and the *minimal condition* if every non-empty subset has a minimal element.
+  - $P$ is *well-ordered* if its order is total and every non-empty subset has a least element. In a total order a minimal element of a subset is its least element ([[grp.order.maximal-and-greatest]]), so a well-ordered set is a totally ordered set with the minimal condition.
+  - A group *satisfies the ascending (descending) chain condition on subgroups* if the poset of its subgroups does.
+
+  The set $\mathbb{N}$ in its usual order is well-ordered; this is the well-ordering principle of the integers.
+source:
+  path: lessons/groups/order/06-chains-and-antichains.md
+  first: 137
+  last: 147
+references:
+- grp.order.maximal-and-greatest

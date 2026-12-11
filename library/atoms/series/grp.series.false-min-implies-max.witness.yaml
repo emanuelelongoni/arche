@@ -1,0 +1,16 @@
+id: grp.series.false-min-implies-max.witness
+kind: witness
+cluster: series
+status: draft
+body: |-
+  The group of all complex roots of unity whose order is a power of $2$, which is the Prüfer group $\mathbb{Z}(2^\infty)$ written multiplicatively ([[grp.abelian.prufer-group]]): the groups $\mu_{2^n}$ of $2^n$-th roots of unity form the strictly ascending sequence $\mu_1 < \mu_2 < \mu_4 < \mu_8 < \cdots$, and every descending sequence stops because every proper subgroup is some $\mu_{2^n}$, which is finite.
+
+  *Where the argument fails.* The step from "every proper subgroup is finite" to "every ascending sequence stops" needs a bound on the orders of the terms, and there is none: the terms of an ascending sequence are finite, but their union is the whole group, which is not finitely generated. A group with Max must be finitely generated ([[grp.series.max-iff-subgroups-finitely-generated]]).
+source:
+  path: lessons/groups/series/10-chain-conditions.md
+  first: 473
+  last: 481
+refutes: grp.series.false-min-implies-max
+references:
+- grp.abelian.prufer-group
+- grp.series.max-iff-subgroups-finitely-generated

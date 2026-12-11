@@ -1,0 +1,14 @@
+id: grp.zoo.false-every-vertex-permutation-is-a-symmetry.witness
+kind: witness
+cluster: zoo
+status: draft
+body: |-
+  The square, $n = 4$: there are $4! = 24$ permutations of the vertices and $8$ symmetries. The transposition exchanging vertices $0$ and $1$ and fixing $2$ and $3$ comes from no symmetry: it sends the adjacent vertices $1, 2$ to $0, 2$, which are opposite.
+
+  *Where the argument fails.* The vertices are alike one at a time (the action is transitive), but pairs of vertices are not all alike: a symmetry preserves distances, so it sends adjacent pairs to adjacent pairs. Only for $n = 3$ are all pairs adjacent. In general the symmetries are the permutations of $\mathbb{Z}/n$ that preserve adjacency, and there are $2n$ of them against $n!$.
+source:
+  path: lessons/groups/zoo/04-dihedral-groups.md
+  first: 504
+  last: 512
+refutes: grp.zoo.false-every-vertex-permutation-is-a-symmetry
+references: []

@@ -1,0 +1,35 @@
+id: x.grp.abelian.free-abelian.02.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** $v = \pm(2, 3) + t(5, 7)$ with $t \in \mathbb{Z}$.
+
+  Write $v = (x, y)$. By [[grp.abelian.bases-and-unimodular-matrices]], $(5, 7), v$ is a basis exactly when $5y - 7x = \pm 1$.
+
+  *One solution.* Euclid's algorithm on $7$ and $5$: $7 = 1 \cdot 5 + 2$ and $5 = 2 \cdot 2 + 1$, so $1 = 5 - 2 \cdot 2 = 5 - 2(7 - 5) = 3 \cdot 5 - 2 \cdot 7$. So $(x, y) = (2, 3)$ gives $5y - 7x = 1$.
+
+  *All solutions of $5y - 7x = 1$.* If $(x, y)$ is one, subtracting $5 \cdot 3 - 7 \cdot 2 = 1$ gives $5(y - 3) = 7(x - 2)$. Since $5$ and $7$ are coprime, $5$ divides $x - 2$; write $x - 2 = 5t$, and then $5(y - 3) = 35t$ gives $y - 3 = 7t$. So $(x, y) = (2, 3) + t(5, 7)$, and each of these is a solution.
+
+  *All solutions of $5y - 7x = -1$.* These are the negatives of the solutions above, $-(2, 3) - t(5, 7)$; as $t$ runs through $\mathbb{Z}$ this is $-(2, 3) + t(5, 7)$.
+
+  The answer has a reason that needs no equation: adding $t(5, 7)$ to $v$ is a column operation of type (i) in [[grp.abelian.bases-and-unimodular-matrices.proof-primes-and-column-operations]], which does not change the subgroup generated, and replacing $v$ by $-v$ is one of type (iii).
+source:
+  path: lessons/groups/abelian/09-free-abelian.md
+  first: 453
+  last: 476
+solves: x.grp.abelian.free-abelian.02
+techniques: []
+references:
+- grp.abelian.bases-and-unimodular-matrices
+- grp.abelian.bases-and-unimodular-matrices.proof-primes-and-column-operations
+- grp.homs.first-isomorphism
+annotations:
+  technique_note:
+  - None from the registry. The solution reduces the question to the determinant condition and solves
+    a linear equation in integers with Bezout's identity and coprimality.
+  related_uses:
+  - The same equation, with $\gcd(a, b) = 1$ in place of $\gcd(5, 7) = 1$, is the general case in Exercise
+    3; the description of all solutions as one solution plus the multiples of $(5, 7)$ is the coset picture
+    of [[grp.homs.first-isomorphism]], for the homomorphism $(x, y) \mapsto 5y - 7x$ with kernel $\langle
+    (5, 7) \rangle$.

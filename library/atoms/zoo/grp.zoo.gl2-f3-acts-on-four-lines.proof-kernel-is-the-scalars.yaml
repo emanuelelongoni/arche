@@ -1,0 +1,41 @@
+id: grp.zoo.gl2-f3-acts-on-four-lines.proof-kernel-is-the-scalars
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof of the theorem on four lines.**
+
+  *Idea.* The action is a homomorphism; its kernel is the scalars, as in Case 1 of the pair; then compare orders.
+
+  For $g, g' \in GL_2(\mathbb{F}_3)$ and each line $L$, $(gg')L = g(g'L)$, so $\pi(gg') = \pi(g)\pi(g')$: $\pi$ is a homomorphism. A matrix in the kernel fixes each of $L_1, L_2, L_3$. Fixing $L_1$ and $L_2$ makes it diagonal, $\operatorname{diag}(x, y)$; it sends $(1, 1)$ to $(x, y)$, which lies on $L_3$ only if $x = y$. So the kernel is $\lbrace xI : x = \pm 1 \rbrace = \lbrace \pm I \rbrace$, and these two scalars do fix every line. By the first isomorphism theorem ([[grp.homs.first-isomorphism]]) the image has $48 / 2 = 24$ elements; it lies in $S_4$, which has $24$, so it is $S_4$.
+
+  $SL_2(\mathbb{F}_3)$ contains $\pm I$, so its image has $24/2 = 12$ elements; the only subgroup of order $12$ of $S_4$ is $A_4$ ([[grp.zoo.a4-unique-subgroup-of-order-12-in-s4]]). $Q$ contains $\pm I$, so its image has $8/2 = 4$ elements. $Q$ is normal in $GL_2(\mathbb{F}_3)$, not only in $SL_2(\mathbb{F}_3)$: by [[grp.zoo.sl2-f3-quaternion-subgroup]] it is the set of elements of $SL_2(\mathbb{F}_3)$ whose order divides $4$, and conjugation by any $g \in GL_2(\mathbb{F}_3)$ keeps the determinant ($\det(gxg^{-1}) = \det x$) and the order. So $\pi(Q)$ is normal in $S_4$, because $\pi$ is onto: $\sigma \pi(Q) \sigma^{-1} = \pi(gQg^{-1}) = \pi(Q)$ for any $g$ with $\pi(g) = \sigma$; the only normal subgroup of order $4$ of $S_4$ is $V$ ([[grp.zoo.s4-normal-series]]). $\blacksquare$
+source:
+  path: lessons/groups/zoo/13-matrix-groups-over-small-fields.md
+  first: 421
+  last: 432
+cited_uses:
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.homs.first-isomorphism]], [[grp.zoo.a4-unique-subgroup-of-order-12-in-s4]], [[grp.zoo.s4-normal-series]],
+    [[grp.zoo.sl2-f3-quaternion-subgroup]].'
+- atom: grp.zoo.a4-unique-subgroup-of-order-12-in-s4
+  citation: '[[grp.homs.first-isomorphism]], [[grp.zoo.a4-unique-subgroup-of-order-12-in-s4]], [[grp.zoo.s4-normal-series]],
+    [[grp.zoo.sl2-f3-quaternion-subgroup]].'
+- atom: grp.zoo.s4-normal-series
+  citation: '[[grp.homs.first-isomorphism]], [[grp.zoo.a4-unique-subgroup-of-order-12-in-s4]], [[grp.zoo.s4-normal-series]],
+    [[grp.zoo.sl2-f3-quaternion-subgroup]].'
+- atom: grp.zoo.sl2-f3-quaternion-subgroup
+  citation: '[[grp.homs.first-isomorphism]], [[grp.zoo.a4-unique-subgroup-of-order-12-in-s4]], [[grp.zoo.s4-normal-series]],
+    [[grp.zoo.sl2-f3-quaternion-subgroup]].'
+legacy_target: grp.zoo.gl2-f3-acts-on-four-lines
+references:
+- grp.homs.first-isomorphism
+- grp.zoo.a4-unique-subgroup-of-order-12-in-s4
+- grp.zoo.s4-normal-series
+- grp.zoo.sl2-f3-quaternion-subgroup
+annotations:
+  uses_note:
+  - '[[grp.homs.first-isomorphism]], [[grp.zoo.a4-unique-subgroup-of-order-12-in-s4]], [[grp.zoo.s4-normal-series]],
+    [[grp.zoo.sl2-f3-quaternion-subgroup]].'
+  packaging:
+  - 'Direct: compute the kernel, compare sizes.'

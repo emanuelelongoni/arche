@@ -1,0 +1,39 @@
+id: x.grp.nilpotent.class-two.16.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  (a) The centre is carried to itself by every automorphism, so $\alpha$ induces an automorphism $\bar\alpha(gZ) = \alpha(g)Z$ of $H/Z$. An automorphism of the additive group $\mathbb{F}_p^2$ is $\mathbb{F}_p$-linear, because scalar multiplication by $k$ is adding a vector to itself $k$ times. And $\overline{\alpha\beta} = \bar\alpha\bar\beta$ by the definition.
+
+  (b) Use a second model. Let $\omega(v, v') = v_1 v'_2 - v_2 v'_1$ and let $H_s$ be $\mathbb{F}_p^2 \times \mathbb{F}_p$ with $(v, w)(v', w') = (v + v', w + w' + \tfrac12 \omega(v, v'))$; $\frac12$ exists as $p$ is odd. This is a group by [[grp.nilpotent.generalised-heisenberg]] with $\beta = \tfrac12\omega$. The map $\psi(v, w) = (v, w - \tfrac12 v_1 v_2)$ from $H$ (with $v = (a, b)$, $w = c$) to $H_s$ is a bijection, and a homomorphism: both $\psi(gg')$ and $\psi(g)\psi(g')$ have last coordinate $w + w' + \tfrac12(v_1 v'_2 - v_1 v_2 - v'_1 v_2 - v'_1 v'_2)$. For $M \in GL_2(\mathbb{F}_p)$ define $\varphi_M(v, w) = (Mv, \det(M) w)$ on $H_s$. Since $\omega(Mv, Mv') = \det(M)\, \omega(v, v')$ (the determinant of the matrix with columns $Mv, Mv'$), $\varphi_M$ is a homomorphism, with inverse $\varphi_{M^{-1}}$. Then $\psi^{-1}\varphi_M\psi$ is an automorphism of $H$; $\psi$ does not change $v$, so it induces $M$ on $H/Z$.
+
+  (c) Let $\bar\alpha$ be the identity. Then $\chi(g) = g^{-1}\alpha(g)$ lies in $Z$, and $\chi(gh) = h^{-1} g^{-1} \alpha(g) \alpha(h) = \chi(g)\chi(h)$, as $\chi(g)$ is central. On $Z = H'$, $\alpha([x, y]) = [x\chi(x), y\chi(y)] = [x, y]$ by identity 1 of [[grp.nilpotent.class-two-identities]], so $\chi$ is trivial on $Z$ and is a homomorphism $H/Z \to Z$, that is, a linear map $\mathbb{F}_p^2 \to \mathbb{F}_p$. Conversely, for each such $\chi$ the map $g \mapsto g\chi(g)$ is a homomorphism by the same computation, injective (if $g\chi(g) = e$ then $g \in Z$, so $\chi(g) = e$ and $g = e$), hence bijective on the finite group $H$. So the kernel is isomorphic to the dual of $\mathbb{F}_p^2$, of order $p^2$, and
+
+  $$\lvert \mathrm{Aut}(H) \rvert = p^2 \cdot \lvert GL_2(\mathbb{F}_p) \rvert = p^2 (p^2 - 1)(p^2 - p) = p^3 (p - 1)^2 (p + 1),$$
+
+  using [[grp.linear.order-of-gl]]. For $p = 3$ this is $432$. $\blacksquare$
+source:
+  path: lessons/groups/nilpotent/07-class-two.md
+  first: 787
+  last: 812
+solves: x.grp.nilpotent.class-two.16
+techniques:
+- atom: tech.do-linear-algebra-over-fp
+  citation: '[[tech.do-linear-algebra-over-fp]], [[tech.translate-into-commutator-language]].'
+- atom: tech.translate-into-commutator-language
+  citation: '[[tech.do-linear-algebra-over-fp]], [[tech.translate-into-commutator-language]].'
+references:
+- grp.linear.order-of-gl
+- grp.nilpotent.central-automorphisms
+- grp.nilpotent.class-two-identities
+- grp.nilpotent.generalised-heisenberg
+- grp.pgroups.extraspecial-classification
+- tech.do-linear-algebra-over-fp
+- tech.translate-into-commutator-language
+annotations:
+  technique_note:
+  - '[[tech.do-linear-algebra-over-fp]], [[tech.translate-into-commutator-language]].'
+  related_uses:
+  - The kernel is a group of central automorphisms, [[grp.nilpotent.central-automorphisms]]; the action
+    on $Z$ by $\det \bar\alpha$ is the start of [[grp.pgroups.extraspecial-classification]], where the
+    symplectic group appears.

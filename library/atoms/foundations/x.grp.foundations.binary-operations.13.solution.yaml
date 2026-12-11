@@ -1,0 +1,38 @@
+id: x.grp.foundations.binary-operations.13.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  (a) Let $\lambda_b : M \to M$ be left multiplication by $b$, $\lambda_b(x) = bx$. It is injective: if $bx = bx'$, then
+
+  $$x = ex = (ab)x = a(bx) = a(bx') = (ab)x' = ex' = x' .$$
+
+  An injective map from a finite set to itself is surjective, because its image has as many elements as the set. So $e = \lambda_b(c) = bc$ for some $c \in M$. Now $b$ has the left inverse $a$ and the right inverse $c$, so $a = c$: explicitly, $a = ae = a(bc) = (ab)c = ec = c$. Hence $ba = bc = e$. $\blacksquare$
+
+  (b) In $\mathrm{Map}(\mathbb{N})$ let $s(n) = n + 1$ and $t(n) = \max(n - 1, 0)$. Then $t \circ s = \mathrm{id}$ and $s \circ t \ne \mathrm{id}$, since $s(t(0)) = 1$ ([[grp.foundations.false-one-sided-inverse-is-two-sided]]). In the proof above, $\lambda_s$ is injective and the step "injective, hence surjective" is the one that fails.
+source:
+  path: lessons/groups/foundations/01-binary-operations.md
+  first: 794
+  last: 816
+solves: x.grp.foundations.binary-operations.13
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.compare-sizes-to-force-equality]] (injective on a finite set, hence surjective), [[tech.evaluate-a-product-two-ways]]
+    (the product $abc$).'
+- atom: tech.evaluate-a-product-two-ways
+  citation: '[[tech.compare-sizes-to-force-equality]] (injective on a finite set, hence surjective), [[tech.evaluate-a-product-two-ways]]
+    (the product $abc$).'
+references:
+- grp.foundations.false-one-sided-inverse-is-two-sided
+- grp.foundations.subgroup
+- tech.compare-sizes-to-force-equality
+- tech.evaluate-a-product-two-ways
+annotations:
+  technique_note:
+  - '[[tech.compare-sizes-to-force-equality]] (injective on a finite set, hence surjective), [[tech.evaluate-a-product-two-ways]]
+    (the product $abc$).'
+  related_uses:
+  - 'The same squeeze proves that a finite monoid with cancellation is a group (lesson 3, `grp.foundations.finite-cancellative-monoid`)
+    and gives the finite subgroup test ([[grp.foundations.subgroup]]). For square matrices $AB = I$ implies
+    $BA = I$ although the monoid of matrices is infinite: there the count is replaced by dimension, and
+    $x \mapsto Bx$ is an injective linear map of a finite-dimensional space.'

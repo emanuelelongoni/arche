@@ -1,0 +1,31 @@
+id: x.grp.order.lattice.08.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** Step 4.
+
+  The union of two subgroups is a subgroup only when one contains the other. In $V_4 = \lbrace e, a, b, ab \rbrace$ the union $\langle a \rangle \cup \langle b \rangle = \lbrace e, a, b \rbrace$ does not contain $ab$. So $\operatorname{Sub}(G)$ is not in general a sublattice of $\mathcal{P}(G)$: its join is the generated subgroup, not the union ([[grp.order.false-sublattice-is-subposet-lattice]]).
+
+  The other steps are correct. Step 2 is checked one element at a time ([[grp.order.eg-power-set-lattice]]); step 3 is the subgroup test; step 5 is statement 1 of [[grp.order.sublattice-and-homomorphism]].
+
+  The claim is false. In $\operatorname{Sub}(V_4)$ take $H = \langle a \rangle$, $K = \langle b \rangle$, $L = \langle ab \rangle$: then $H \wedge (K \vee L) = H \cap V_4 = H$, while $(H \wedge K) \vee (H \wedge L) = \lbrace e \rbrace$, as in Exercise 6(a).
+source:
+  path: lessons/groups/order/09-lattice.md
+  first: 705
+  last: 733
+solves: x.grp.order.lattice.08
+techniques: []
+references:
+- grp.order.eg-power-set-lattice
+- grp.order.false-abelian-subgroup-lattice-distributive
+- grp.order.false-sublattice-is-subposet-lattice
+- grp.order.ore-locally-cyclic
+- grp.order.sublattice-and-homomorphism
+annotations:
+  technique_note:
+  - None from the registry. The solution tests step 4 on the smallest group with two subgroups neither
+    of which contains the other.
+  related_uses:
+  - '[[grp.order.false-abelian-subgroup-lattice-distributive]]; [[grp.order.ore-locally-cyclic]], which
+    says exactly when $\operatorname{Sub}(G)$ is distributive.'

@@ -1,0 +1,24 @@
+id: grp.cosets.product-is-subgroup
+kind: statement
+cluster: cosets
+status: draft
+body: |-
+  **Theorem (when the product is a subgroup).** For subgroups $H$ and $K$ of $G$ the following are equivalent:
+
+  - (a) $HK$ is a subgroup of $G$;
+  - (b) $KH \subseteq HK$;
+  - (c) $HK \subseteq KH$;
+  - (d) $KH$ is a subgroup of $G$;
+  - (e) $HK = KH$.
+
+  When they hold, $HK$ is the join $\langle H, K \rangle$ of $H$ and $K$, the smallest subgroup of $G$ containing both.
+source:
+  path: lessons/groups/cosets/04-product-of-subgroups.md
+  first: 120
+  last: 130
+references: []
+relations:
+- relation: contrasts-with
+  target: grp.foundations.false-join-is-product-set
+  reason: The join of H and K always contains HK, and the theorem says the two are equal exactly when
+    HK = KH; the false statement is the case where this condition is forgotten.

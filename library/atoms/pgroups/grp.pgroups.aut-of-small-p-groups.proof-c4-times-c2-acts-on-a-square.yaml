@@ -1,0 +1,38 @@
+id: grp.pgroups.aut-of-small-p-groups.proof-c4-times-c2-acts-on-a-square
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof of part 3: $\operatorname{Aut}(C_4 \times C_2)$ acts on a square made of the four elements of order $4$.**
+
+  *Idea.* Count the automorphisms by the images of two generators: there are eight. They permute the four elements of order $4$ and respect the pairing of each with its negative, and a permutation of four points that respects a pairing into two pairs is a symmetry of the square with those pairs as diagonals.
+
+  Write $G = C_4 \times C_2$ additively with $x = (1, 0)$ and $y = (0, 1)$. The elements of order $4$ are $x$, $3x$, $x + y$, $3x + y$; each has double $2x$. The elements of order $2$ are $2x$, $y$, $2x + y$.
+
+  *Eight automorphisms.* An automorphism $\alpha$ is determined by $(\alpha(x), \alpha(y))$ ([[grp.homs.determined-on-generators]]); $\alpha(x) = u$ has order $4$, and $\alpha(y) = v$ has order $2$ and is not in $\langle u \rangle$, whose element of order $2$ is $2u = 2x$. So $u$ is one of four elements and $v$ is $y$ or $2x + y$: at most $8$ automorphisms. Conversely, for each of these eight pairs, $\langle u \rangle \cap \langle v \rangle$ is trivial and $\langle u \rangle + \langle v \rangle$ has $4 \cdot 2 = 8$ elements, so $G$ is the internal direct product of $\langle u \rangle$ and $\langle v \rangle$ ([[grp.products.internal-direct-product]]), and $(a, b) \mapsto au + bv$ is an isomorphism from $C_4 \times C_2$ to $G$, that is, an automorphism with $x \mapsto u$, $y \mapsto v$. So $\lvert \operatorname{Aut}(G) \rvert = 8$.
+
+  *The square.* Let $O = \lbrace x,\ x + y,\ 3x,\ 3x + y \rbrace$. Every automorphism permutes $O$, and it commutes with $g \mapsto -g$, so it permutes the two pairs $\lbrace x, 3x \rbrace$ and $\lbrace x + y, 3x + y \rbrace$ of mutually negative elements. Place the four elements at the corners of a square in the cyclic order $x$, $x + y$, $3x$, $3x + y$, so that the two pairs are the diagonals. A permutation of the corners that carries diagonals to diagonals is determined by the image of $x$ (four choices), which fixes the image of $3x$, and the image of $x + y$ (the two corners left, in either order): there are $8$ of them. The $8$ symmetries of the square are permutations of this kind, so these $8$ permutations are exactly the symmetries of the square, a copy of $D_4$ ([[grp.zoo.d4]]).
+
+  *Faithful.* $O$ generates $G$: it contains $x$, and $y = (x + y) - x$. So an automorphism fixing every element of $O$ is the identity, and $\alpha \mapsto \alpha|_O$ is an injective homomorphism from $\operatorname{Aut}(G)$ into the group of symmetries of the square. Both groups have $8$ elements, so it is an isomorphism. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/14-automorphisms.md
+  first: 425
+  last: 440
+cited_uses:
+- atom: grp.homs.determined-on-generators
+  citation: '[[grp.homs.determined-on-generators]], [[grp.products.internal-direct-product]], [[grp.zoo.d4]].'
+- atom: grp.products.internal-direct-product
+  citation: '[[grp.homs.determined-on-generators]], [[grp.products.internal-direct-product]], [[grp.zoo.d4]].'
+- atom: grp.zoo.d4
+  citation: '[[grp.homs.determined-on-generators]], [[grp.products.internal-direct-product]], [[grp.zoo.d4]].'
+legacy_target: grp.pgroups.aut-of-small-p-groups
+references:
+- grp.homs.determined-on-generators
+- grp.products.internal-direct-product
+- grp.zoo.d4
+- tech.identify-by-a-faithful-action-and-order
+annotations:
+  uses_note:
+  - '[[grp.homs.determined-on-generators]], [[grp.products.internal-direct-product]], [[grp.zoo.d4]].'
+  packaging:
+  - 'Direct: bound, construct, then identify by a faithful action ([[tech.identify-by-a-faithful-action-and-order]]).'

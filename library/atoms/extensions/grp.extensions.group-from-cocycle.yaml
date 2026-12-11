@@ -1,0 +1,25 @@
+id: grp.extensions.group-from-cocycle
+kind: statement
+cluster: extensions
+status: draft
+body: |-
+  **Theorem (the group of a cocycle).** Let $A$ be a $Q$-module and $f \colon Q \times Q \to A$ a function with $f(e, y) = f(x, e) = 0$ for all $x, y$. On the set $A \times Q$ define
+
+  $$(a, x)(b, y) = \big(a + x \cdot b + f(x, y),\ xy\big) .$$
+
+  1. This product is associative if and only if $f$ satisfies the cocycle identity.
+  2. If $f \in Z^2(Q, A)$, the set $A \times Q$ with this product is a group $G_f$, with identity $(0, e)$ and inverse $(a, x)^{-1} = \big({-x^{-1}} \cdot a - f(x^{-1}, x),\ x^{-1}\big)$.
+  3. With $\iota(a) = (a, e)$ and $\pi(a, x) = x$, $G_f$ is an extension of $A$ by $Q$ whose action is the given one, and $s(x) = (0, x)$ is a normalised section with factor set $f_s = f$. Every element of $G_f$ is $(a, x) = \iota(a)\, s(x)$.
+
+  For $f = 0$ the product is $(a, x)(b, y) = (a + x \cdot b, xy)$, the semidirect product $A \rtimes Q$ of [[grp.products.semidirect-product]].
+source:
+  path: lessons/groups/extensions/03-factor-sets.md
+  first: 154
+  last: 164
+references:
+- grp.products.semidirect-product
+relations:
+- relation: generalises
+  target: grp.products.semidirect-product
+  reason: For the zero cocycle the product (a, x)(b, y) = (a + x.b + f(x, y), xy) is the multiplication
+    of the semidirect product A x| Q.

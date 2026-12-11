@@ -1,0 +1,34 @@
+id: grp.cosets.factorisation-criterion.proof-count-and-invert
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof of the criterion for a factorisation.**
+
+  *Idea.* Inverting the set $HK$ gives $KH$, and inverting $G$ gives $G$. For finite $G$, the subset $HK$ is all of $G$ exactly when it has $|G|$ elements.
+
+  By rule 2 and rule 3 of [[grp.cosets.product-set]], $(HK)^{-1} = KH$, and $G^{-1} = G$. So if $G = HK$, then $G = G^{-1} = (HK)^{-1} = KH$; and the converse is the same argument with $H$ and $K$ exchanged.
+
+  Now let $G$ be finite. $HK$ is a subset of $G$, so $HK = G$ if and only if $|HK| = |G|$. By the product formula [[grp.cosets.product-formula]], this holds if and only if $|H| \cdot |K| / |H \cap K| = |G|$, that is $|H| \cdot |K| = |G| \cdot |H \cap K|$. $\blacksquare$
+
+
+  In particular a factorisation $G = HK$ has $HK = KH$, so by [[grp.cosets.product-is-subgroup]] the two factors always permute.
+source:
+  path: lessons/groups/cosets/04-product-of-subgroups.md
+  first: 276
+  last: 289
+cited_uses:
+- atom: grp.cosets.product-formula
+  citation: '[[grp.cosets.product-set]], [[grp.cosets.product-formula]].'
+- atom: grp.cosets.product-set
+  citation: '[[grp.cosets.product-set]], [[grp.cosets.product-formula]].'
+legacy_target: grp.cosets.factorisation-criterion
+references:
+- grp.cosets.product-formula
+- grp.cosets.product-is-subgroup
+- grp.cosets.product-set
+annotations:
+  uses_note:
+  - '[[grp.cosets.product-set]], [[grp.cosets.product-formula]].'
+  packaging:
+  - Direct.

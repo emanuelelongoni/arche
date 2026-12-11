@@ -1,0 +1,27 @@
+id: x.grp.zoo.rationals-and-pruefer-groups.08.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** Step (4). The claim is false.
+
+  $z/2$ is an integer only when $z$ is even. When $z$ is odd, $z/2$ is a non-integer rational, and nothing prevents it from lying in $S$. For $S = \mathbb{Z}[1/2]$: $z = 1$, $z/2 = 1/2 \in S$, and $2S = S$ because $a/2^k = 2 \cdot a/2^{k+1}$. The other steps are correct, and the argument does prove $2S \ne S$ when $z$ is even.
+
+  In terms of the invariants: $2S = S$ exactly when $m_2 = \infty$. If $m_2 = \infty$ and $x = za/d \in S$, then $2d \in D_M$ and $x = 2 \cdot za/(2d)$. If $m_2$ is finite and $z$ is odd, then $x = z/2^{m_2} \in S$ is reduced, and $x/2$ has reduced denominator $2^{m_2 + 1} \notin D_M$, so $x \notin 2S$. If $z$ is even, the argument above applies.
+source:
+  path: lessons/groups/zoo/14-rationals-and-pruefer-groups.md
+  first: 682
+  last: 705
+solves: x.grp.zoo.rationals-and-pruefer-groups.08
+techniques: []
+references:
+- grp.abelian.divisible-group
+- grp.zoo.q-no-minimal-or-maximal-subgroup
+annotations:
+  technique_note:
+  - None from the registry. Each step is tested against the definitions; the false step is exposed by
+    a subgroup whose least positive integer is odd.
+  related_uses:
+  - The true statement, with $\langle 2x \rangle$ and $\langle x \rangle$ in place of $2S$ and $S$, is
+    Part 1 of [[grp.zoo.q-no-minimal-or-maximal-subgroup]]. The property $nS = S$ for all $n$ is the subject
+    of [[grp.abelian.divisible-group]].

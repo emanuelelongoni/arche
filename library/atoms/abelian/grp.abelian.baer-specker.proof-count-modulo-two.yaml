@@ -1,0 +1,56 @@
+id: grp.abelian.baer-specker.proof-count-modulo-two
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **Proof A of the Baer-Specker theorem (count $S$ modulo $2S$). Part 3 rests on a fact this library states without proof.**
+
+  *Idea.* A free abelian group $F$ with basis $B$ has at least as many classes modulo $2F$ as $B$ has elements. The subgroup $S$ is too large to have a countable basis and has only countably many classes modulo $2S$.
+
+  *Part 1.* A sequence with finitely many non-zero terms is the integer combination $\sum_n x_n e_n$ of the $e_n$, and an integer combination $\sum_n c_n e_n$ is the sequence $(c_1, c_2, \dots)$, which is $0$ only if every $c_n = 0$. So $\lbrace e_n \rbrace$ is a basis of $\Sigma$. The elements of $\Sigma$ are the families $(c_n)$ of integers of finite support indexed by the countable set of positive integers, so $\Sigma$ is countable by (C3). $\Pi$ contains all sequences of $0$s and $1$s, which form a set that is not countable (C4); by (C1), $\Pi$ is not countable.
+
+  *Part 2: $S$ is a subgroup containing $\Sigma$.* For $x \in \Pi$ and $k \ge 0$ let $E_k(x)$ be the set of $n$ with $2^k \nmid x_n$; then $x \in S$ exactly when every $E_k(x)$ is finite. The zero sequence is in $S$. $E_k(-x) = E_k(x)$, and $E_k(x + y) \subseteq E_k(x) \cup E_k(y)$, because $2^k$ divides $x_n + y_n$ when it divides both terms. So $S$ is a subgroup. If $x \in \Sigma$, then $E_k(x)$ lies in the support of $x$, which is finite; so $\Sigma \subseteq S$.
+
+  *$S$ is not countable.* For a sequence $\varepsilon = (\varepsilon_n)$ of $0$s and $1$s let $x^\varepsilon = (\varepsilon_n 2^n)_n$. Then $2^k$ divides $\varepsilon_n 2^n$ for all $n \ge k$, so $E_k(x^\varepsilon) \subseteq \lbrace 1, \dots, k - 1 \rbrace$ and $x^\varepsilon \in S$. Different $\varepsilon$ give different $x^\varepsilon$. So $S$ contains a copy of the set of (C4), and is not countable by (C1).
+
+  *$S = \Sigma + 2S$.* Let $x \in S$. The set $E_1(x)$ of indices $n$ with $x_n$ odd is finite. Let $s$ be the sequence with $s_n = x_n$ for $n \in E_1(x)$ and $s_n = 0$ otherwise; $s \in \Sigma$. Every term of $x - s$ is even; let $y$ be the sequence with $2y = x - s$. For $k \ge 0$, if $2^k \nmid y_n$ then $2^{k+1} \nmid 2y_n = x_n - s_n$, which forces $n \notin E_1(x)$ (there the term is $0$) and then $2^{k+1} \nmid x_n$. So $E_k(y) \subseteq E_{k+1}(x)$, which is finite, and $y \in S$. Hence $x = s + 2y \in \Sigma + 2S$.
+
+  *$S/2S$ is countable.* By the last step every coset of $2S$ in $S$ contains an element of $\Sigma$. So $S/2S$ is the image of the countable set $\Sigma$ under $s \mapsto s + 2S$, and is countable by (C1).
+
+  *$S$ is not free abelian.* Suppose $S$ has a basis $B$. If $b \ne b'$ are elements of $B$ then $b + 2S \ne b' + 2S$: otherwise $b - b' = 2z$ with $z = \sum_{c \in B} d_c c$, and comparing the coefficients of $b$ in the two expressions $b - b' = \sum_c 2d_c c$ of one element gives $1 = 2d_b$, which no integer $d_b$ satisfies. (This is Step 1 of [[grp.abelian.rank-well-defined.proof-count-f-mod-2f]].) So $b \mapsto b + 2S$ is an injective map from $B$ to the countable set $S/2S$, and $B$ is countable: it is in bijection with a subset of a countable set (C1). Every element of $S$ is an integer combination of $B$, so $S$ is the image of the set of families $(c_b)_{b \in B}$ of finite support, which is countable by (C3). So $S$ is countable by (C1), a contradiction.
+
+  *Part 3, given fact (ii).* Suppose $\Pi$ is free abelian. By fact (ii) of the remark in [[grp.abelian.rank-of-free-abelian]], which says that every subgroup of a free abelian group is free abelian, and which this library states without proof, the subgroup $S$ is free abelian. That contradicts part 2. So $\Pi$ is not free abelian. Finally $\Pi$ is torsion-free, since $mx = 0$ with $m \ge 1$ gives $m x_n = 0$ and $x_n = 0$ for every $n$; a torsion-free direct sum of cyclic groups is free abelian (part 1 of [[grp.abelian.properties-of-sums-of-cyclics]]); so $\Pi$ is not a direct sum of cyclic groups. $\blacksquare$ (parts 1 and 2; part 3 subject to fact (ii)).
+source:
+  path: lessons/groups/abelian/12-not-sums-of-cyclics.md
+  first: 358
+  last: 379
+cited_uses:
+- atom: grp.abelian.free-abelian-group
+  citation: '[[grp.abelian.free-abelian-group]]; (C1), (C3), (C4); for part 3, fact (ii) of [[grp.abelian.rank-of-free-abelian]]
+    (**stated in this library, not proved**; its proof needs a well-ordering of a basis, which is a form
+    of the axiom of choice) and part 1 of [[grp.abelian.properties-of-sums-of-cyclics]]. Parts 1 and 2
+    use no form of choice.'
+- atom: grp.abelian.properties-of-sums-of-cyclics
+  citation: '[[grp.abelian.free-abelian-group]]; (C1), (C3), (C4); for part 3, fact (ii) of [[grp.abelian.rank-of-free-abelian]]
+    (**stated in this library, not proved**; its proof needs a well-ordering of a basis, which is a form
+    of the axiom of choice) and part 1 of [[grp.abelian.properties-of-sums-of-cyclics]]. Parts 1 and 2
+    use no form of choice.'
+- atom: grp.abelian.rank-of-free-abelian
+  citation: '[[grp.abelian.free-abelian-group]]; (C1), (C3), (C4); for part 3, fact (ii) of [[grp.abelian.rank-of-free-abelian]]
+    (**stated in this library, not proved**; its proof needs a well-ordering of a basis, which is a form
+    of the axiom of choice) and part 1 of [[grp.abelian.properties-of-sums-of-cyclics]]. Parts 1 and 2
+    use no form of choice.'
+legacy_target: grp.abelian.baer-specker
+references:
+- grp.abelian.free-abelian-group
+- grp.abelian.properties-of-sums-of-cyclics
+- grp.abelian.rank-of-free-abelian
+- grp.abelian.rank-well-defined.proof-count-f-mod-2f
+annotations:
+  uses_note:
+  - '[[grp.abelian.free-abelian-group]]; (C1), (C3), (C4); for part 3, fact (ii) of [[grp.abelian.rank-of-free-abelian]]
+    (**stated in this library, not proved**; its proof needs a well-ordering of a basis, which is a form
+    of the axiom of choice) and part 1 of [[grp.abelian.properties-of-sums-of-cyclics]]. Parts 1 and 2
+    use no form of choice.'
+  packaging:
+  - 'Contradiction, twice: once for $S$, once for $\Pi$.'

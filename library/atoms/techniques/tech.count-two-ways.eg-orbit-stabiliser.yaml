@@ -1,0 +1,18 @@
+id: tech.count-two-ways.eg-orbit-stabiliser
+kind: example
+cluster: techniques
+status: draft
+body: |-
+  **The orbit–stabiliser theorem.** *Serves* [[grp.actions.orbit-stabiliser-finite-count]].
+
+  Let a finite group $G$ act on a set $X$ and let $x \in X$. Count the elements of $G$ by where they send $x$. For each $y$ in the orbit $G \cdot x$ choose $g_y$ with $g_y \cdot x = y$. Then $g \cdot x = y$ holds exactly when $g_y^{-1} g \cdot x = x$, that is, when $g \in g_y G_x$. So the elements sending $x$ to $y$ form the coset $g_y G_x$, which has $|G_x|$ elements. Every element of $G$ sends $x$ to some point of the orbit, so
+
+  $$|G| = |G \cdot x| \cdot |G_x|.$$
+
+  *Example.* The rotations of a cube act on its $6$ faces. A quarter turn about a vertical axis carries the front face to each of the four side faces in turn, and quarter turns about a horizontal axis carry it to the top and the bottom, so the orbit of the front face has $6$ elements. A rotation that carries the front face to itself also carries the back face to itself, so it is a rotation about the axis through the centres of these two faces, and four such rotations carry the square face to itself. So the rotation group has $6 \times 4 = 24$ elements.
+source:
+  path: lessons/techniques/count-two-ways.md
+  first: 127
+  last: 135
+references:
+- grp.actions.orbit-stabiliser-finite-count

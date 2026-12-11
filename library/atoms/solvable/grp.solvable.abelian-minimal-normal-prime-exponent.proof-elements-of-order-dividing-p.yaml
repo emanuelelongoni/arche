@@ -1,0 +1,34 @@
+id: grp.solvable.abelian-minimal-normal-prime-exponent.proof-elements-of-order-dividing-p
+kind: proof
+cluster: solvable
+status: draft
+body: |-
+  **Proof A of the theorem on abelian minimal normal subgroups: the elements of order dividing $p$.**
+
+  *Idea.* In an abelian group the elements with $x^p = e$ form a subgroup, and every automorphism keeps it. Inside a minimal normal subgroup such a subgroup, once it is not trivial, must be everything.
+
+  *Proof.* $A \ne 1$ because a minimal normal subgroup is non-trivial by definition. Choose $a \in A$ with $a \ne e$; its order $m$ is finite because $A$ is finite, and $m > 1$. Choose a prime $p$ dividing $m$. Then $b = a^{m/p}$ has order exactly $p$: $b^p = a^m = e$, and $b \ne e$ because $m/p < m$.
+
+  Let $\Omega = \lbrace x \in A : x^p = e \rbrace$. It is a subgroup of $A$: $e^p = e$; if $x^p = y^p = e$ then $(xy)^p = x^p y^p = e$, where rearranging the product $xyxy\cdots xy$ into $x^p y^p$ is allowed because $A$ is abelian; and $(x^{-1})^p = (x^p)^{-1} = e$. It is not trivial, since $b \in \Omega$.
+
+  $\Omega$ is characteristic in $A$: if $\alpha$ is an automorphism of $A$ and $x \in \Omega$, then $\alpha(x)^p = \alpha(x^p) = \alpha(e) = e$, so $\alpha(\Omega) \subseteq \Omega$; applying this to $\alpha^{-1}$ as well gives $\alpha(\Omega) = \Omega$. Since $A \trianglelefteq G$, a characteristic subgroup of $A$ is normal in $G$ ([[grp.homs.characteristic-subgroup]]): conjugation by $g \in G$ restricts to an automorphism of $A$. So $\Omega$ is a normal subgroup of $G$ with $1 \ne \Omega \le A$. By the minimality of $A$, $\Omega = A$. That is, $x^p = e$ for every $x \in A$.
+
+  Then every non-identity element of $A$ has order dividing $p$ and not $1$, so order $p$. An abelian group in which every element satisfies $x^p = e$ is elementary abelian, and a finite one is a vector space over $\mathbb{F}_p$ of some dimension $d$, of order $p^d$ ([[grp.pgroups.elementary-abelian]]); $d \ge 1$ because $A \ne 1$. $\blacksquare$
+source:
+  path: lessons/groups/solvable/06-minimal-normal-and-maximal-subgroups.md
+  first: 183
+  last: 198
+cited_uses:
+- atom: grp.homs.characteristic-subgroup
+  citation: '[[grp.homs.characteristic-subgroup]], [[grp.pgroups.elementary-abelian]].'
+- atom: grp.pgroups.elementary-abelian
+  citation: '[[grp.homs.characteristic-subgroup]], [[grp.pgroups.elementary-abelian]].'
+legacy_target: grp.solvable.abelian-minimal-normal-prime-exponent
+references:
+- grp.homs.characteristic-subgroup
+- grp.pgroups.elementary-abelian
+annotations:
+  uses_note:
+  - '[[grp.homs.characteristic-subgroup]], [[grp.pgroups.elementary-abelian]].'
+  packaging:
+  - Direct.

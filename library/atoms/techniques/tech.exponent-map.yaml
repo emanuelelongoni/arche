@@ -1,0 +1,53 @@
+id: tech.exponent-map
+kind: technique
+cluster: techniques
+status: draft
+body: In a cyclic group, write every element as a power of one generator, so that k -> g^k turns the integers
+  (mod n) into the group; equations between elements become linear congruences between exponents, and
+  the structure of the group is read off from the integers.
+source:
+  path: lessons/groups/foundations/proposals.yaml
+details:
+  id: tech.exponent-map
+  name: Work with exponents of a generator
+  move: In a cyclic group, write every element as a power of one generator, so that k -> g^k turns the
+    integers (mod n) into the group; equations between elements become linear congruences between exponents,
+    and the structure of the group is read off from the integers.
+  instances:
+  - grp.foundations.cyclic-classification.proof-exponent-map
+  - grp.foundations.elements-of-order-d-in-cyclic.proof-solve-for-the-exponent
+  - x.grp.foundations.cyclic-by-counting.08
+  - x.grp.foundations.cyclic-by-counting.10
+  - x.grp.foundations.cyclic-by-counting.11
+  - x.grp.foundations.cyclic-by-counting.12
+  near:
+  - tech.pin-down-a-map-by-generator-images
+  - tech.transport-structure-along-an-isomorphism
+  note: The blueprint of grp.foundations names this technique for lesson cyclic-groups (see the note below);
+    lesson 14 is the first to tag it, for discrete logarithms mod p.
+references: []
+relations:
+- relation: catalogue-instance
+  target: grp.foundations.cyclic-classification.proof-exponent-map
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.foundations.elements-of-order-d-in-cyclic.proof-solve-for-the-exponent
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: x.grp.foundations.cyclic-by-counting.08
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: x.grp.foundations.cyclic-by-counting.10
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: x.grp.foundations.cyclic-by-counting.11
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: x.grp.foundations.cyclic-by-counting.12
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: confusable-with
+  target: tech.pin-down-a-map-by-generator-images
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.transport-structure-along-an-isomorphism
+  reason: The technique catalogue identifies these moves as easily confused.

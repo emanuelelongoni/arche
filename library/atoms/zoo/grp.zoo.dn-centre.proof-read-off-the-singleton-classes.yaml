@@ -1,0 +1,31 @@
+id: grp.zoo.dn-centre.proof-read-off-the-singleton-classes
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof 2 of the centre theorem, for $n \ge 3$: read the centre off the classes.**
+
+  *Idea.* An element is central exactly when its conjugacy class has one element. The class theorem lists the classes, so the centre is the union of the classes of size $1$.
+
+  An element $z$ is central if and only if $g z g^{-1} = z$ for every $g$, that is, if and only if its class under conjugation is $\lbrace z \rbrace$. By [[grp.zoo.dn-conjugacy-classes]], part 2, a reflection's class has $n$ or $n/2$ elements, and $n/2 \ge 2$ when $n \ge 4$ is even, $n \ge 3$ when $n$ is odd; so no reflection is central. By part 1, the class of $r^k$ has one element exactly when $n \mid 2k$, which for $0 \le k < n$ means $k = 0$, or $n$ even and $k = n/2$. $\blacksquare$
+source:
+  path: lessons/groups/zoo/05-dihedral-subgroups-and-centre.md
+  first: 208
+  last: 219
+cited_uses:
+- atom: grp.actions.class-equation
+  citation: '[[grp.zoo.dn-conjugacy-classes]], [[grp.actions.class-equation]] (the centre is the union
+    of the classes of size $1$).'
+- atom: grp.zoo.dn-conjugacy-classes
+  citation: '[[grp.zoo.dn-conjugacy-classes]], [[grp.actions.class-equation]] (the centre is the union
+    of the classes of size $1$).'
+legacy_target: grp.zoo.dn-centre
+references:
+- grp.actions.class-equation
+- grp.zoo.dn-conjugacy-classes
+annotations:
+  uses_note:
+  - '[[grp.zoo.dn-conjugacy-classes]], [[grp.actions.class-equation]] (the centre is the union of the
+    classes of size $1$).'
+  packaging:
+  - Direct.

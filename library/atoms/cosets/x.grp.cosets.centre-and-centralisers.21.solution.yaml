@@ -1,0 +1,38 @@
+id: x.grp.cosets.centre-and-centralisers.21.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  **Answer.** $C_{S_4}((1\,2\,3)) = \langle (1\,2\,3) \rangle$, of order $3$. $C_{S_5}((1\,2\,3)) = \langle (1\,2\,3)(4\,5) \rangle = \lbrace \sigma \tau : \sigma \in \langle (1\,2\,3) \rangle,\ \tau \in \langle (4\,5) \rangle \rbrace$, of order $6$. Both are cyclic.
+
+  By cycle type ([[grp.permutations.conjugacy-is-cycle-type]]), the class of $(1\,2\,3)$ in $S_n$ is the set of all 3-cycles. In $S_4$ there are $4 \cdot 2 = 8$: choose the fixed point, then one of two cyclic orders of the other three. In $S_5$ there are $10 \cdot 2 = 20$: choose the three points, then one of two cyclic orders. By [[grp.cosets.class-size-is-index]] the centralisers have orders $24/8 = 3$ and $120/20 = 6$.
+
+  In $S_4$, $\langle (1\,2\,3) \rangle$ lies in the centraliser and has order $3$, so it is the centraliser.
+
+  In $S_5$, $(1\,2\,3)$ and $(4\,5)$ commute because they move disjoint sets of points, so $(4\,5)$ lies in the centraliser along with the powers of $(1\,2\,3)$. The element $g = (1\,2\,3)(4\,5)$ also lies in it, and has order $6$, the least common multiple of $3$ and $2$. So $\langle g \rangle$ has order $6$ and lies in the centraliser, which has order $6$: they are equal. The six elements $\sigma \tau$ listed in the answer are the powers of $g$.
+source:
+  path: lessons/groups/cosets/12-centre-and-centralisers.md
+  first: 953
+  last: 972
+solves: x.grp.cosets.centre-and-centralisers.21
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: '[[tech.conjugate-by-relabelling]], [[tech.compare-sizes-to-force-equality]].'
+- atom: tech.conjugate-by-relabelling
+  citation: '[[tech.conjugate-by-relabelling]], [[tech.compare-sizes-to-force-equality]].'
+references:
+- grp.cosets.class-size-is-index
+- grp.cosets.false-centraliser-is-abelian
+- grp.permutations.class-splitting-in-an
+- grp.permutations.conjugacy-is-cycle-type
+- tech.compare-sizes-to-force-equality
+- tech.conjugate-by-relabelling
+- x.grp.cosets.index-two.17
+annotations:
+  technique_note:
+  - '[[tech.conjugate-by-relabelling]], [[tech.compare-sizes-to-force-equality]].'
+  related_uses:
+  - Exercise 1(a) and [[grp.cosets.false-centraliser-is-abelian]] use the same squeeze. In $A_5$ the centraliser
+    of $(1\,2\,3)$ is $C_{S_5}((1\,2\,3)) \cap A_5 = \langle (1\,2\,3) \rangle$, since $(4\,5)$ is odd;
+    so the class of $(1\,2\,3)$ in $A_5$ has $60/3 = 20$ elements and does not split, which is the case
+    of [[grp.permutations.class-splitting-in-an]] that [[x.grp.cosets.index-two.17]] treats.

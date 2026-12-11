@@ -1,0 +1,23 @@
+id: grp.products.semidirect-finite-criterion
+kind: statement
+cluster: products
+status: draft
+body: |-
+  **Theorem (the finite criterion).** Let $G$ be finite, $N \trianglelefteq G$ and $H \le G$. Of the three conditions
+
+  - (a) $N \cap H = \lbrace e \rbrace$,
+  - (b) $NH = G$,
+  - (c) $|N| \cdot |H| = |G|$,
+
+  any two imply the third, and then $G = N \rtimes H$. If $|N|$ and $|H|$ are coprime, (a) holds; so a normal subgroup $N$ and a subgroup $H$ of coprime orders with $|N| \cdot |H| = |G|$ give $G = N \rtimes H$.
+
+  The normality of $N$ is not used in deriving the third condition from the other two; it is needed only for the conclusion $G = N \rtimes H$.
+source:
+  path: lessons/groups/products/08-internal-semidirect-product.md
+  first: 218
+  last: 228
+references: []
+relations:
+- relation: same-idea-as
+  target: grp.products.coprime-normal-subgroups
+  reason: Both reach NH = G from |N||H| = |G| and a trivial intersection, by the product formula.

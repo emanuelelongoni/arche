@@ -1,0 +1,45 @@
+id: grp.extensions.finite-derived-finitely-generated.proof-classes-of-generators
+kind: proof
+cluster: extensions
+status: draft
+body: |-
+  **Proof of the partial converse.**
+
+  *Idea.* A conjugate of $g$ is $g$ multiplied by a commutator, so a finite $G'$ makes every conjugacy class finite. Then each generator has a centraliser of finite index, and the centre is the intersection of these finitely many centralisers.
+
+  For $h, g \in G$, by the definition of the commutator, $[h, g]\, g = h g h^{-1} g^{-1} g = h g h^{-1}$. So every conjugate of $g$ lies in the set $\lbrace d g : d \in G' \rbrace$, which has $|G'|$ elements. Let $G$ act on itself by conjugation. The orbit of $g$ is its conjugacy class, with at most $|G'|$ elements, and its stabiliser is the centraliser $C_G(g)$ ([[grp.cosets.centraliser]]). By [[grp.actions.orbit-stabiliser-index]], $[G : C_G(g)]$ equals the size of the class, so $[G : C_G(g)] \le |G'|$.
+
+  An element commutes with every element of $G$ as soon as it commutes with each generator $g_i$, because the elements commuting with a given element form a subgroup ($C_G(w)$), and a subgroup containing every $g_i$ is all of $G$. So
+
+  $$Z(G) = C_G(g_1) \cap \dots \cap C_G(g_k) .$$
+
+  A finite intersection of subgroups of finite index has finite index ([[grp.cosets.poincare]]); precisely, sending a coset of the intersection to the list of cosets of the $C_G(g_i)$ containing it is injective, so $[G : Z(G)] \le \prod_i [G : C_G(g_i)] \le |G'|^k$. $\blacksquare$
+source:
+  path: lessons/groups/extensions/07-schur-centre-finite-index.md
+  first: 257
+  last: 272
+cited_uses:
+- atom: grp.actions.orbit-stabiliser-index
+  citation: '[[grp.solvable.commutator]], [[grp.actions.orbit-stabiliser-index]], [[grp.cosets.centraliser]],
+    [[grp.cosets.poincare]].'
+- atom: grp.cosets.centraliser
+  citation: '[[grp.solvable.commutator]], [[grp.actions.orbit-stabiliser]], [[grp.cosets.centraliser]],
+    [[grp.cosets.poincare]].'
+- atom: grp.cosets.poincare
+  citation: '[[grp.solvable.commutator]], [[grp.actions.orbit-stabiliser]], [[grp.cosets.centraliser]],
+    [[grp.cosets.poincare]].'
+- atom: grp.solvable.commutator
+  citation: '[[grp.solvable.commutator]], [[grp.actions.orbit-stabiliser]], [[grp.cosets.centraliser]],
+    [[grp.cosets.poincare]].'
+legacy_target: grp.extensions.finite-derived-finitely-generated
+references:
+- grp.actions.orbit-stabiliser-index
+- grp.cosets.centraliser
+- grp.cosets.poincare
+- grp.solvable.commutator
+annotations:
+  uses_note:
+  - '[[grp.solvable.commutator]], [[grp.actions.orbit-stabiliser-index]], [[grp.cosets.centraliser]],
+    [[grp.cosets.poincare]].'
+  packaging:
+  - Direct.

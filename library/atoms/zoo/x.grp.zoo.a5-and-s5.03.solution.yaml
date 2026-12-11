@@ -1,0 +1,30 @@
+id: x.grp.zoo.a5-and-s5.03.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** (a) False. (b) True. (c) False. (d) True.
+
+  The order of a permutation is the least common multiple of its cycle lengths, and the cycle lengths of a permutation of five points add up to $5$.
+
+  (a) and (b) Order $6$ needs a cycle of length $6$, impossible, or cycles of lengths $2$ and $3$, which use all five points: the type $3 + 2$. That type is odd, as the product of an even $3$-cycle and an odd transposition. So $(1\,2\,3)(4\,5)$ has order $6$ in $S_5$, and no element of $A_5$ has order $6$.
+
+  (c) Order $4$ needs a cycle of length $4$, and the only such type is $4 + 1$, a $4$-cycle, which is odd.
+
+  (d) Order $2$ needs cycles of length $1$ and $2$ only, and at least one of length $2$: the types $2 + 1 + 1 + 1$ (odd) and $2 + 2 + 1$ (even). So the elements of order $2$ in $A_5$ are the double transpositions, and each fixes exactly one point.
+source:
+  path: lessons/groups/zoo/11-a5-and-s5.md
+  first: 620
+  last: 646
+solves: x.grp.zoo.a5-and-s5.03
+techniques: []
+references:
+- grp.permutations.false-order-at-most-n
+- grp.zoo.s4-cycle-types
+- grp.zoo.s5-classes
+annotations:
+  technique_note:
+  - None from the registry. Each part reads the order and the sign off the possible cycle types.
+  related_uses:
+  - '[[grp.zoo.s5-classes]]; the same bound on cycle types decides the orders in $S_4$ ([[grp.zoo.s4-cycle-types]]);
+    [[grp.permutations.false-order-at-most-n]], whose witness is the element of order $6$ in (b).'

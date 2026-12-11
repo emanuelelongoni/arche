@@ -1,0 +1,54 @@
+id: grp.nilpotent.unitriangular-nilpotent.proof-powers-of-the-strictly-upper-ideal
+kind: proof
+cluster: nilpotent
+status: draft
+body: |-
+  **First proof of the unitriangular theorem: powers of the strictly upper triangular matrices.**
+
+  *Idea.* Write each element as $1 + a$ with $a$ strictly upper triangular, and sort the $a$ by the first superdiagonal on which they can be non-zero. Products of such matrices move up at least as far as the sum of the indices, so a commutator of elements from levels $i$ and $j$ lands at level $i + j$. Elementary matrices show that nothing smaller suffices.
+
+  For $k \ge 1$ let $\mathfrak{n}_k$ be the set of $n \times n$ matrices $a$ over $R$ with $a_{ij} = 0$ whenever $j - i < k$; so $U^{(k)} = 1 + \mathfrak{n}_k$ and $\mathfrak{n}_k = 0$ for $k \ge n$. Three facts about matrices are used.
+
+  - (i) Each $\mathfrak{n}_k$ is closed under addition.
+  - (ii) $\mathfrak{n}_i \mathfrak{n}_j \subseteq \mathfrak{n}_{i+j}$. For $a \in \mathfrak{n}_i$ and $b \in \mathfrak{n}_j$, the entry $(ab)_{rl} = \sum_m a_{rm} b_{ml}$ has a term that can be non-zero only when $m - r \ge i$ and $l - m \ge j$, which forces $l - r \ge i + j$.
+  - (iii) If $T$ is upper triangular then $T \mathfrak{n}_k \subseteq \mathfrak{n}_k$ and $\mathfrak{n}_k T \subseteq \mathfrak{n}_k$: in $(Ta)_{rl} = \sum_m T_{rm} a_{ml}$ a term can be non-zero only when $m \ge r$ and $l - m \ge k$, so $l - r \ge k$; the other side is the same.
+
+  *Statement 1.* Let $1 + a, 1 + b \in U^{(k)}$. Their product is $1 + (a + b + ab)$, in $U^{(k)}$ by (i) and (ii). Since $a^m \in \mathfrak{n}_{mk}$ by (ii) and $\mathfrak{n}_{nk} = 0$, the sum $c = \sum_{m=1}^{n-1} (-a)^m$ lies in $\mathfrak{n}_k$, and $(1 + a)(1 + c) = 1 - (-a)^n = 1$, the sum telescoping; so $(1 + a)^{-1} = 1 + c \in U^{(k)}$. So $U^{(k)}$ is a subgroup. For $g \in U$ we have $g(1 + a)g^{-1} = 1 + g a g^{-1}$, and $g a g^{-1} \in \mathfrak{n}_k$ by (iii), since $g$ and $g^{-1}$ are upper triangular; so $U^{(k)}$ is normal. $U^{(1)} = U$ by definition, and $U^{(k)} = 1$ for $k \ge n$ because $\mathfrak{n}_k = 0$.
+
+  *Statement 2.* Let $x = 1 + a \in U^{(i)}$ and $y = 1 + b \in U^{(j)}$. Then $xy - yx = ab - ba$, which lies in $\mathfrak{n}_{i+j}$ by (i) and (ii). So
+
+  $$[x, y] = x^{-1} y^{-1} x y = (yx)^{-1}(xy) = 1 + (yx)^{-1}(xy - yx) \in 1 + \mathfrak{n}_{i+j}$$
+
+  by (iii), since $(yx)^{-1}$ is upper triangular. The subgroup $U^{(i+j)}$ contains every such commutator, so it contains the subgroup $[U^{(i)}, U^{(j)}]$ they generate.
+
+  *Statement 3, first half.* By induction on $k$, $\gamma_k \le U^{(k)}$: $\gamma_1 = U = U^{(1)}$, and if $\gamma_k \le U^{(k)}$ then $\gamma_{k+1} = [\gamma_k, U] \le [U^{(k)}, U^{(1)}] \le U^{(k+1)}$ by Statement 2.
+
+  *Statement 3, second half.* For $i < l$ and $t \in R$ let $x_{il}(t) = 1 + t e_{il}$, where $e_{il}$ is the matrix with $1$ in place $(i, l)$ and $0$ elsewhere. For $i < j < l$ and $s, t \in R$ we compute $[x_{ij}(s), x_{jl}(t)]$. Using $e_{ij} e_{jl} = e_{il}$ and that every other product of two of $e_{ij}, e_{jl}, e_{il}$ is $0$ (because $i, j, l$ are distinct),
+
+  $$x_{ij}(s)\, x_{jl}(t) = 1 + s e_{ij} + t e_{jl} + st\, e_{il}, \qquad x_{ij}(s)^{-1} x_{jl}(t)^{-1} = (1 - s e_{ij})(1 - t e_{jl}) = 1 - s e_{ij} - t e_{jl} + st\, e_{il} .$$
+
+  Multiplying the second by the first, the terms of degree one give $2st\, e_{il}$ and the only non-zero product of two terms is $(-s e_{ij})(t e_{jl}) = -st\, e_{il}$, so
+
+  $$[x_{ij}(s), x_{jl}(t)] = 1 + st\, e_{il} = x_{il}(st) .$$
+
+  Now we show by induction on $m = l - i \ge 1$ that $x_{il}(t) \in \gamma_m$. For $m = 1$, $\gamma_1 = U$. For $m \ge 2$, $x_{il}(t) = [x_{i,l-1}(t), x_{l-1,l}(1)]$, with $x_{i,l-1}(t) \in \gamma_{m-1}$ by induction; so $x_{il}(t) \in [\gamma_{m-1}, U] = \gamma_m$. Since the lower series decreases, $x_{il}(t) \in \gamma_k$ whenever $l - i \ge k$.
+
+  It remains to see that these elements generate $U^{(k)}$; we show it by downward induction on $k$, the case $k \ge n$ being empty. Let $k \le n - 1$ and $1 + a \in U^{(k)}$. Let $d$ be the product, in any order, of the matrices $x_{il}(a_{il})$ with $l - i = k$. Expanding the product, $d = 1 + a' + q$, where $a'$ keeps the entries of $a$ on the $k$-th superdiagonal and zeros elsewhere, and $q$ is a sum of products of two or more matrices in $\mathfrak{n}_k$, so $q \in \mathfrak{n}_{2k} \subseteq \mathfrak{n}_{k+1}$. Hence $(1 + a) - d \in \mathfrak{n}_{k+1}$, and $d^{-1}(1 + a) = 1 + d^{-1}\big((1 + a) - d\big) \in U^{(k+1)}$ by (iii). By induction $d^{-1}(1 + a)$ is a product of elements $x_{il}(t)$ with $l - i \ge k + 1$, and so $1 + a$ is a product of elements $x_{il}(t)$ with $l - i \ge k$. All of them lie in $\gamma_k$, so $U^{(k)} \le \gamma_k$, and with the first half, $\gamma_k = U^{(k)}$.
+
+  *Statement 4.* $\gamma_n = U^{(n)} = 1$, so $U$ is nilpotent of class at most $n - 1$. If $n \ge 2$, then $\gamma_{n-1} = U^{(n-1)}$ contains $x_{1n}(1) \neq 1$, because $1 \neq 0$ in $R$; so the class is exactly $n - 1$. If $n = 1$, $U$ is trivial, of class $0 = n - 1$. $\blacksquare$
+source:
+  path: lessons/groups/nilpotent/03-p-groups-nilpotent.md
+  first: 296
+  last: 333
+cited_uses:
+- atom: grp.nilpotent.lower-central-series
+  citation: Matrix multiplication over a commutative ring; [[grp.nilpotent.lower-central-series]].
+legacy_target: grp.nilpotent.unitriangular-nilpotent
+references:
+- grp.nilpotent.lower-central-series
+- tech.filter-by-superdiagonals
+annotations:
+  uses_note:
+  - Matrix multiplication over a commutative ring; [[grp.nilpotent.lower-central-series]].
+  packaging:
+  - 'Direct, with an induction for each half of Statement 3. Technique: [[tech.filter-by-superdiagonals]].'

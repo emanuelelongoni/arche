@@ -1,0 +1,32 @@
+id: x.grp.extensions.derivations-and-schur-zassenhaus.07.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **True.**
+
+  Let $|P| = p^a$ and $m = [G : P]$, which is prime to $p$ because $P$ is a Sylow $p$-subgroup. Let $K \le G$ with $|K| = m$. The order of $P \cap K$ divides $p^a$ and $m$ by Lagrange's theorem ([[grp.cosets.lagrange]]), so it is $1$; then $|PK| = |P||K| = |G|$ by the product formula ([[grp.cosets.product-formula]]), so $PK = G$ and $K$ is a complement of $P$. So the subgroups of order $m$ are exactly the complements of $P$, and since $P$ is abelian, normal, and of order prime to its index, [[grp.extensions.schur-zassenhaus-abelian-kernel]] makes them all conjugate.
+
+  The hypothesis "abelian" is not needed for the conclusion: a $p$-group is solvable, and conjugacy of complements of a solvable normal Hall subgroup is [[grp.solvable.schur-zassenhaus-conjugacy]]. But it is needed for this lesson's proof.
+source:
+  path: lessons/groups/extensions/05-derivations-and-schur-zassenhaus.md
+  first: 602
+  last: 619
+solves: x.grp.extensions.derivations-and-schur-zassenhaus.07
+techniques:
+- atom: tech.squeeze-by-coprime-divisibility
+  citation: '[[tech.squeeze-by-coprime-divisibility]]: the order of $P \cap K$ divides two coprime numbers.'
+references:
+- grp.cosets.lagrange
+- grp.cosets.product-formula
+- grp.extensions.schur-zassenhaus-abelian-kernel
+- grp.foundations.commuting-coprime-orders
+- grp.products.crt
+- grp.solvable.schur-zassenhaus-conjugacy
+- tech.squeeze-by-coprime-divisibility
+annotations:
+  technique_note:
+  - '[[tech.squeeze-by-coprime-divisibility]]: the order of $P \cap K$ divides two coprime numbers.'
+  related_uses:
+  - Item 3 of [[grp.extensions.schur-zassenhaus-abelian-kernel]] is the same squeeze; [[grp.products.crt]]
+    and [[grp.foundations.commuting-coprime-orders]] use it for elements.

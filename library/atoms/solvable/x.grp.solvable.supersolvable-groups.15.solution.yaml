@@ -1,0 +1,41 @@
+id: x.grp.solvable.supersolvable-groups.15.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  (a) The maximal subgroups of $G/N$ are the $M/N$ with $M$ maximal in $G$ and $N \le M$, of index $[G:M]$, a prime ([[grp.homs.correspondence]]). So $G/N$ satisfies the hypothesis, and it is smaller than $G$; by the choice of $G$ it is supersolvable.
+
+  (b) $G \ne 1$, since the trivial group is supersolvable, so $G$ has a minimal normal subgroup. By Exercise 14, $G$ is solvable, so each minimal normal subgroup is an elementary abelian $p$-group for some prime $p$ ([[grp.solvable.minimal-normal-elementary-abelian]]). Suppose $N_1 \ne N_2$ are minimal normal subgroups. $N_1 \cap N_2$ is normal and properly inside one of them, so it is trivial. The homomorphism $G \to G/N_1 \times G/N_2$, $g \mapsto (gN_1, gN_2)$, has kernel $N_1 \cap N_2 = 1$, so $G$ is isomorphic to a subgroup of $G/N_1 \times G/N_2$. Both factors are supersolvable by (a), so their product is, and so is every subgroup of it ([[grp.solvable.supersolvable-closure]], parts 1 and 3); so $G$ is supersolvable, a contradiction. So $G$ has exactly one minimal normal subgroup $N$, of order $p^d$. If $d = 1$, $N$ is cyclic and normal and $G/N$ is supersolvable by (a), so $G$ is supersolvable by part 4 of [[grp.solvable.supersolvable-closure]], a contradiction. So $d \ge 2$.
+
+  (c) Let $M$ be a maximal subgroup with $N \not\le M$. $N$ is an abelian minimal normal subgroup, so by [[grp.solvable.maximal-subgroup-complements-minimal-normal]] $[G:M] = |N| = p^d$ with $d \ge 2$, which is not a prime, against the hypothesis. So $N \le M$ for every maximal subgroup $M$.
+
+  *What is missing.* By (c), $N$ lies in the Frattini subgroup $\Phi(G)$, the intersection of all maximal subgroups ([[grp.nilpotent.frattini-subgroup]]). Then $G/\Phi(G)$ is a quotient of $G/N$, so it is supersolvable. To reach a contradiction one needs Huppert's further theorem that a finite group $G$ with $G/\Phi(G)$ supersolvable is itself supersolvable; that theorem is not proved in this library. Nothing in (a)–(c) rules out the remaining case by itself.
+source:
+  path: lessons/groups/solvable/09-supersolvable-groups.md
+  first: 853
+  last: 872
+solves: x.grp.solvable.supersolvable-groups.15
+techniques:
+- atom: tech.map-into-a-product-by-components
+  citation: '[[tech.take-a-minimal-counterexample]], [[tech.map-into-a-product-by-components]].'
+- atom: tech.take-a-minimal-counterexample
+  citation: '[[tech.take-a-minimal-counterexample]], [[tech.map-into-a-product-by-components]].'
+references:
+- grp.homs.correspondence
+- grp.nilpotent.frattini-subgroup
+- grp.products.crt
+- grp.solvable.hall-converse.proof-minimal-counterexample-from-burnside
+- grp.solvable.maximal-subgroup-complements-minimal-normal
+- grp.solvable.minimal-normal-elementary-abelian
+- grp.solvable.order-below-60-solvable.proof-minimal-counterexample-is-simple
+- grp.solvable.supersolvable-closure
+- tech.map-into-a-product-by-components
+- tech.take-a-minimal-counterexample
+annotations:
+  technique_note:
+  - '[[tech.take-a-minimal-counterexample]], [[tech.map-into-a-product-by-components]].'
+  related_uses:
+  - A least counterexample is cut down in the same way in [[grp.solvable.hall-converse.proof-minimal-counterexample-from-burnside]]
+    and in [[grp.solvable.order-below-60-solvable.proof-minimal-counterexample-is-simple]]. The embedding
+    of $G/(M \cap N)$ in $G/M \times G/N$ is also the step of the Chinese remainder theorem for cyclic
+    groups ([[grp.products.crt]]).

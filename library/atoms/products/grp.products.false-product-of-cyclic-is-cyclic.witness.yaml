@@ -1,0 +1,15 @@
+id: grp.products.false-product-of-cyclic-is-cyclic.witness
+kind: witness
+cluster: products
+status: draft
+body: |-
+  $C_2 \times C_2$ has order $4$, and each of its elements has order at most $2$ (Case 1 of the pair), so none generates. It is the smallest witness: a direct product of two non-trivial groups has order at least $4$, and a group of order $4$ that is a product of two non-trivial groups is a product of two groups of order $2$, that is $C_2 \times C_2$. (Groups of order $1$, $2$ and $3$ are cyclic, by [[grp.cosets.prime-order-cyclic]].)
+
+  *Where the argument fails.* The entries of $(c, d)^k$ move together: the powers of $(c, d)$ are only the pairs $(c^k, d^k)$ with the same $k$ in both entries, so $(c, e)$, for example, need not be among them. The order of $(c, d)$ is $\operatorname{lcm}(|c|, |d|)$, which is less than $|G| \cdot |H|$ when the orders share a factor.
+source:
+  path: lessons/groups/products/01-direct-product.md
+  first: 522
+  last: 530
+refutes: grp.products.false-product-of-cyclic-is-cyclic
+references:
+- grp.cosets.prime-order-cyclic

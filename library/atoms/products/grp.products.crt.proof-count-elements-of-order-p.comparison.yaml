@@ -1,0 +1,25 @@
+id: grp.products.crt.proof-count-elements-of-order-p.comparison
+kind: comparison
+cluster: products
+status: draft
+body: '**Comparing the four proofs.** Proofs A and B rest on one fact in two forms: the order of $\theta(1)
+  = (1, 1)$ is the index of the kernel of $\pi$, and both say it is $\operatorname{lcm}(m, n)$. A reads
+  it as an order and gets all three equivalences; B reads it as a kernel and, through the first isomorphism
+  theorem, also gives the size of the image when the gcd is not $1$, which is where Theorem 7 starts.
+  Proof C is a different idea: it uses Bezout to write down the inverse map, so it is the proof that computes
+  (see [[grp.products.eg-solve-by-idempotents]]), and it works verbatim for any commutative ring $R$ with
+  ideals $I, J$ such that $I + J = R$, with $R/(I \cap J)$ in place of $\mathbb{Z}/mn$. Proof D is a different
+  idea again, and only for the converse: it shows the obstruction is local, a single prime $p$ dividing
+  both moduli and the subgroup $C_p \times C_p$ it creates. That form generalises to Exercise 9 and to
+  Exercise 19.'
+source:
+  path: lessons/groups/products/03-crt.md
+  first: 254
+  last: 267
+source_proof_group:
+- grp.products.crt.proof-order-of-one-one
+- grp.products.crt.proof-kernel-and-counting
+- grp.products.crt.proof-bezout-idempotents
+- grp.products.crt.proof-count-elements-of-order-p
+references:
+- grp.products.eg-solve-by-idempotents

@@ -1,0 +1,27 @@
+id: x.grp.zoo.symmetric-group-s3.14.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** Step (3) is wrong. $G$ has another subgroup isomorphic to $S_3$: $K = \lbrace (x, \bar\varepsilon(x)) : x \in S_3 \rbrace$, where $\bar\varepsilon(x)$ is $e$ for even $x$ and $c$ for odd $x$ (see [[grp.zoo.false-centreless-factor-gives-centreless-product]]).
+
+  The conclusion is false as well. The map $\varphi(x, u) = (x, u\,\bar\varepsilon(x))$ is a homomorphism, since $\bar\varepsilon$ is a homomorphism and $C_2$ is abelian, and $\varphi \circ \varphi$ is the identity, so $\varphi$ is an automorphism. It sends $S_3 \times \lbrace e \rbrace$ onto $K \ne S_3 \times \lbrace e \rbrace$. An inner automorphism maps every normal subgroup onto itself, and $S_3 \times \lbrace e \rbrace$ is normal (index $2$), so $\varphi$ is not inner.
+
+  Each of steps (1), (2), (4) and (5) follows correctly from what precedes it; (4) and (5) rest on the false step (3), so they are valid inferences, not true statements about every $\alpha$. Step (5) uses that two homomorphisms that agree on a generating set are equal.
+source:
+  path: lessons/groups/zoo/03-symmetric-group-s3.md
+  first: 776
+  last: 799
+solves: x.grp.zoo.symmetric-group-s3.14
+techniques: []
+references:
+- grp.homs.characteristic-subgroup
+- grp.zoo.false-centreless-factor-gives-centreless-product
+annotations:
+  technique_note:
+  - None from the registry. The flaw is found by exhibiting a second subgroup, written down from the sign
+    homomorphism.
+  related_uses:
+  - '[[grp.zoo.false-centreless-factor-gives-centreless-product]]; a subgroup that every automorphism
+    maps to itself is characteristic ([[grp.homs.characteristic-subgroup]]), and $S_3 \times \lbrace e
+    \rbrace$ is normal but not characteristic in $G$; Exercise 15.'

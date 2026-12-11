@@ -1,0 +1,35 @@
+id: x.grp.permutations.cycles.23.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answer.** (a) $(1\,6)(2\,4)(5\,8)$, with $3$ and $7$ fixed. (b) $(1\,5\,8\,3)(2\,6\,4\,7)$. (c) $\sigma = (1\,4\,2)(3\,5)$ and $\tau = (1\,3\,4\,5\,2)$. (d) $\sigma^2 = (1\,2\,4)$, $\sigma^3 = (3\,5)$, $\sigma\tau = (1\,5)(2\,4\,3)$ and $\tau\sigma = (1\,5\,4)(2\,3)$.
+
+  (a) The word lists the images of $1, \dots, 8$ in order. Follow $1$: $1 \mapsto 6 \mapsto 1$. The least point not yet seen is $2$: $2 \mapsto 4 \mapsto 2$. Then $3 \mapsto 3$, then $5 \mapsto 8 \mapsto 5$, then $7 \mapsto 7$. Every point is used.
+
+  (b) $1 \mapsto 5 \mapsto 8 \mapsto 3 \mapsto 1$; then $2 \mapsto 6 \mapsto 4 \mapsto 7 \mapsto 2$. Every point is used, in two cycles of length $4$.
+
+  (c) For $\sigma$: $1 \mapsto 4 \mapsto 2 \mapsto 1$, then $3 \mapsto 5 \mapsto 3$. For $\tau$: $1 \mapsto 3 \mapsto 4 \mapsto 5 \mapsto 2 \mapsto 1$, a single $5$-cycle.
+
+  (d) Write $\sigma = ab$ with $a = (1\,4\,2)$ and $b = (3\,5)$. They are disjoint, so they commute ([[grp.permutations.disjoint-permutations-commute]]), and then $\sigma^k = a^k b^k$ for every $k \ge 1$, moving the factors past one another. Now $b^2 = e$, $a^3 = e$ (each point of $a$ goes once round), and $a^2$ sends $1 \mapsto 2$, $2 \mapsto 4$, $4 \mapsto 1$. So $\sigma^2 = a^2 = (1\,2\,4)$ and $\sigma^3 = a^3 b^3 = b = (3\,5)$.
+
+  For $\sigma\tau$ pass each point through $\tau$, then $\sigma$: $1 \mapsto 3 \mapsto 5$; $5 \mapsto 2 \mapsto 1$; $2 \mapsto 1 \mapsto 4$; $4 \mapsto 5 \mapsto 3$; $3 \mapsto 4 \mapsto 2$. So $\sigma\tau = (1\,5)(2\,4\,3)$. For $\tau\sigma$ pass through $\sigma$, then $\tau$: $1 \mapsto 4 \mapsto 5$; $5 \mapsto 3 \mapsto 4$; $4 \mapsto 2 \mapsto 1$; $2 \mapsto 1 \mapsto 3$; $3 \mapsto 5 \mapsto 2$. So $\tau\sigma = (1\,5\,4)(2\,3)$. The two products differ, for instance at $5$, which the first sends to $1$ and the second to $4$.
+source:
+  path: lessons/groups/permutations/01-cycles.md
+  first: 1047
+  last: 1075
+solves: x.grp.permutations.cycles.23
+techniques: []
+references:
+- grp.permutations.conjugacy-is-cycle-type
+- grp.permutations.disjoint-permutations-commute
+- grp.permutations.order-from-cycle-type
+annotations:
+  technique_note:
+  - None from the registry. Each part follows points until they return, and the products are evaluated
+    from the right.
+  related_uses:
+  - 'The two products $\sigma\tau$ and $\tau\sigma$ differ but have the same shape, a $3$-cycle and a
+    disjoint transposition. That is no accident: $\tau\sigma = \sigma^{-1}(\sigma\tau)\sigma$ is a conjugate
+    of $\sigma\tau$, and conjugate permutations have the same shape ([[grp.permutations.conjugacy-is-cycle-type]]).
+    Computing powers one cycle at a time, as in (d), is how the order of a permutation is found ([[grp.permutations.order-from-cycle-type]]).'

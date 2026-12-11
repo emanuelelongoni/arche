@@ -1,0 +1,35 @@
+id: grp.nilpotent.subgroups-subnormal.proof-multiply-by-the-lower-series
+kind: proof
+cluster: nilpotent
+status: draft
+body: |-
+  **Proof B of part 1: multiply $H$ by the lower series.**
+
+  *Idea.* The same computation with the lower series, read from the top: $\gamma_i$ is central modulo $\gamma_{i+1}$.
+
+  For $1 \le i \le c$, $H \gamma_{i+1}$ and $H \gamma_i$ are subgroups because each $\gamma_j$ is normal in $G$. Let $g \in \gamma_i$, $h \in H$ and $y \in \gamma_{i+1}$. Then $(hy)^g = h[h, g] \cdot g^{-1} y g$, with $[h, g] \in [\gamma_i, G] = \gamma_{i+1}$ and $g^{-1} y g \in \gamma_{i+1}$ ([[grp.nilpotent.lower-central-series]]). So every element of $\gamma_i$ normalises $H \gamma_{i+1}$, every element of $H$ does too, and $H \gamma_{i+1} \trianglelefteq H \gamma_i$. Since $\gamma_{c+1} = 1$ and $\gamma_1 = G$,
+
+  $$H = H \gamma_{c+1} \trianglelefteq H \gamma_c \trianglelefteq \cdots \trianglelefteq H \gamma_1 = G ,$$
+
+  a chain of $c$ steps. $\blacksquare$
+source:
+  path: lessons/groups/nilpotent/05-normaliser-condition.md
+  first: 266
+  last: 281
+cited_uses:
+- atom: grp.nilpotent.lower-central-series
+  citation: '[[grp.nilpotent.lower-central-series]], [[grp.nilpotent.nilpotent-group]], [[grp.series.subnormal-subgroup]].'
+- atom: grp.nilpotent.nilpotent-group
+  citation: '[[grp.nilpotent.lower-central-series]], [[grp.nilpotent.nilpotent-group]], [[grp.series.subnormal-subgroup]].'
+- atom: grp.series.subnormal-subgroup
+  citation: '[[grp.nilpotent.lower-central-series]], [[grp.nilpotent.nilpotent-group]], [[grp.series.subnormal-subgroup]].'
+legacy_target: grp.nilpotent.subgroups-subnormal
+references:
+- grp.nilpotent.lower-central-series
+- grp.nilpotent.nilpotent-group
+- grp.series.subnormal-subgroup
+annotations:
+  uses_note:
+  - '[[grp.nilpotent.lower-central-series]], [[grp.nilpotent.nilpotent-group]], [[grp.series.subnormal-subgroup]].'
+  packaging:
+  - Direct.

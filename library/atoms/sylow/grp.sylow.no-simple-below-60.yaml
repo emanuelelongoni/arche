@@ -1,0 +1,24 @@
+id: grp.sylow.no-simple-below-60
+kind: statement
+cluster: sylow
+status: draft
+body: '**Theorem (no non-abelian simple group below $60$).** Every simple group of order less than $60$
+  has prime order, and so is cyclic. Equivalently, no non-abelian simple group has order less than $60$.'
+source:
+  path: lessons/groups/sylow/09-no-simple-below-60.md
+  first: 192
+  last: 194
+references: []
+relations:
+- relation: uses
+  target: grp.actions.n-factorial
+  reason: A group with a proper subgroup of index n whose order does not divide n! has a normal subgroup
+    other than the identity and itself; with a Sylow subgroup of small index this rules out many orders.
+- relation: uses
+  target: grp.sylow.order-p2q
+  reason: The orders 12, 18, 20, 28, 44, 45, 50, 52 below 60 are of the form p^2 q, and the theorem here
+    excludes them all at once.
+- relation: specialises
+  target: grp.classification.simple-up-to-200
+  reason: That statement lists the orders 60 and 168 for non-abelian simple groups up to 200; the part
+    of it below 60, that no order occurs, is what this lesson proves.

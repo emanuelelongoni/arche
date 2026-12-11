@@ -1,0 +1,69 @@
+id: grp.pgroups.order-p-cubed.proof-case-p-equals-2-by-an-element-of-order-4
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof of the theorem at $p = 2$: the non-abelian groups of order $8$.**
+
+  *Idea.* A non-abelian group of order $8$ has an element $a$ of order $4$, since exponent $2$ forces commutativity. $\langle a \rangle$ is normal, an outside element $b$ must invert $a$, and $b^2$ is $e$ or $a^2$. These two cases are $D_4$ and $Q_8$.
+
+  This proof covers the part of the theorem for $p = 2$ only: it classifies the non-abelian groups of order $8$, and the abelian ones come from [[grp.pgroups.abelian-order-p-cubed]].
+
+  Let $G$ be non-abelian of order $8$. By Lagrange's theorem its elements have order $1$, $2$, $4$ or $8$. None has order $8$, else $G$ would be cyclic. Not all have order at most $2$, else $G$ would be abelian ([[grp.foundations.exponent-two-abelian]]). So some $a$ has order $4$. Put $N = \langle a \rangle$; it has index $2$, so it is normal ([[grp.cosets.index-two-normal]]). Choose $b \notin N$. The two cosets of $N$ are $N$ and $bN = Nb$, so the eight elements of $G$ are $a^i b^j$ with $0 \le i < 4$, $0 \le j < 2$, each once.
+
+  *$b$ inverts $a$.* $b a b^{-1}$ lies in $N$ and has order $4$, so it is $a$ or $a^3$. If it were $a$, then $b$ would commute with $a$, every $a^i b^j$ would commute with every other, and $G$ would be abelian. So $b a b^{-1} = a^{-1}$, and therefore $b a^i b^{-1} = a^{-i}$ for all $i$.
+
+  *$b^2$ is $e$ or $a^2$.* $G/N$ has order $2$, so $b^2 N = (bN)^2 = N$ and $b^2 = a^k$ for some $k$. Now $b$ commutes with $b^2$, so $b\, b^2\, b^{-1} = b^2$; and $b$ inverts every element of $N$, so $b\, b^2\, b^{-1} = (b^2)^{-1}$. Hence $a^k = a^{-k}$, $2k \equiv 0 \pmod 4$, and $k \in \lbrace 0, 2 \rbrace$.
+
+  *The multiplication is determined.* From $b a^u = a^{-u} b$, for every integer $u$,
+
+  $$(a^i b^j)(a^u b^l) = a^{i + (-1)^j u}\, b^{j + l} ,$$
+
+  and when $j + l = 2$ the factor $b^2$ is replaced by $e$ or by $a^2$. So the whole multiplication of $G$ is fixed by which of the two cases holds. In $D_4$ the elements $r, s$ satisfy all the same conditions with $s^2 = e$, and in $Q_8$ the elements $A, B$ satisfy them with $B^2 = A^2$ ([[grp.pgroups.order-p-cubed-models]], item 4); the coset argument above applies there too, so each of $D_4$ and $Q_8$ consists of the eight elements $a^i b^j$ multiplied by the same rule. Hence $a^i b^j \mapsto r^i s^j$ is an isomorphism $G \to D_4$ in the first case and $a^i b^j \mapsto A^i B^j$ an isomorphism $G \to Q_8$ in the second.
+
+  *They are different.* For every $i$, $(a^i b)^2 = a^i (b a^i b^{-1}) b^2 = a^i a^{-i} b^2 = b^2$. In $D_4$ the four elements $a^i b$ are therefore involutions, and with $a^2$ there are five elements of order $2$. In $Q_8$ each $a^i b$ squares to $a^2 \ne e$, so the only element of order $2$ is $a^2$. So $D_4 \not\cong Q_8$.
+
+  With [[grp.pgroups.abelian-order-p-cubed]] for the abelian groups, this proves the theorem at $p = 2$: the five groups of order $8$ are $C_8$, $C_4 \times C_2$, $C_2^3$, $D_4$ and $Q_8$, pairwise non-isomorphic (abelian against non-abelian, then by exponent, then by involutions). $\blacksquare$
+source:
+  path: lessons/groups/pgroups/10-order-p-cubed.md
+  first: 388
+  last: 413
+cited_uses:
+- atom: grp.cosets.index-two-normal
+  citation: '[[grp.cosets.lagrange]], [[grp.foundations.exponent-two-abelian]], [[grp.cosets.index-two-normal]],
+    [[grp.pgroups.order-p-cubed-models]], [[grp.zoo.d4]], [[grp.zoo.q8]], [[grp.pgroups.abelian-order-p-cubed]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.cosets.lagrange]], [[grp.foundations.exponent-two-abelian]], [[grp.cosets.index-two-normal]],
+    [[grp.pgroups.order-p-cubed-models]], [[grp.zoo.d4]], [[grp.zoo.q8]], [[grp.pgroups.abelian-order-p-cubed]].'
+- atom: grp.foundations.exponent-two-abelian
+  citation: '[[grp.cosets.lagrange]], [[grp.foundations.exponent-two-abelian]], [[grp.cosets.index-two-normal]],
+    [[grp.pgroups.order-p-cubed-models]], [[grp.zoo.d4]], [[grp.zoo.q8]], [[grp.pgroups.abelian-order-p-cubed]].'
+- atom: grp.pgroups.abelian-order-p-cubed
+  citation: '[[grp.cosets.lagrange]], [[grp.foundations.exponent-two-abelian]], [[grp.cosets.index-two-normal]],
+    [[grp.pgroups.order-p-cubed-models]], [[grp.zoo.d4]], [[grp.zoo.q8]], [[grp.pgroups.abelian-order-p-cubed]].'
+- atom: grp.pgroups.order-p-cubed-models
+  citation: '[[grp.cosets.lagrange]], [[grp.foundations.exponent-two-abelian]], [[grp.cosets.index-two-normal]],
+    [[grp.pgroups.order-p-cubed-models]], [[grp.zoo.d4]], [[grp.zoo.q8]], [[grp.pgroups.abelian-order-p-cubed]].'
+- atom: grp.zoo.d4
+  citation: '[[grp.cosets.lagrange]], [[grp.foundations.exponent-two-abelian]], [[grp.cosets.index-two-normal]],
+    [[grp.pgroups.order-p-cubed-models]], [[grp.zoo.d4]], [[grp.zoo.q8]], [[grp.pgroups.abelian-order-p-cubed]].'
+- atom: grp.zoo.q8
+  citation: '[[grp.cosets.lagrange]], [[grp.foundations.exponent-two-abelian]], [[grp.cosets.index-two-normal]],
+    [[grp.pgroups.order-p-cubed-models]], [[grp.zoo.d4]], [[grp.zoo.q8]], [[grp.pgroups.abelian-order-p-cubed]].'
+legacy_target: grp.pgroups.order-p-cubed
+references:
+- grp.classification.order-8
+- grp.cosets.index-two-normal
+- grp.cosets.lagrange
+- grp.foundations.exponent-two-abelian
+- grp.pgroups.abelian-order-p-cubed
+- grp.pgroups.order-p-cubed-models
+- grp.zoo.d4
+- grp.zoo.q8
+annotations:
+  uses_note:
+  - '[[grp.cosets.lagrange]], [[grp.foundations.exponent-two-abelian]], [[grp.cosets.index-two-normal]],
+    [[grp.pgroups.order-p-cubed-models]], [[grp.zoo.d4]], [[grp.zoo.q8]], [[grp.pgroups.abelian-order-p-cubed]].'
+  packaging:
+  - Direct, with a two-way case split on $b^2$. The full data sheet of the groups of order $8$ belongs
+    to [[grp.classification.order-8]].

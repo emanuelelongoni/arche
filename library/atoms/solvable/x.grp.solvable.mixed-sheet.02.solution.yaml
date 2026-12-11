@@ -1,0 +1,34 @@
+id: x.grp.solvable.mixed-sheet.02.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  **Answer.** $[x^4, y^9] = c$, $[x^{-1}, y^2] = c^3$, $(xy)^4 y^{-4} x^{-4} = c^4$.
+
+  Since $x$ and $y$ commute with $c$, $[x^m, y^n] = c^{mn}$ for all integers $m, n$ ([[grp.solvable.central-commutator-powers]]), and $(xy)^n = x^n y^n [y,x]^{n(n-1)/2}$ ([[grp.solvable.power-of-product-with-central-commutator]]), where $[y,x] = c^{-1}$.
+
+  - $[x^4, y^9] = c^{36} = c^{36 - 35} = c$.
+  - $[x^{-1}, y^2] = c^{-2} = c^3$.
+  - $(xy)^4 = x^4 y^4 c^{-6}$, and $c^{-6} = c^4$ commutes with $x$ and $y$; so $(xy)^4 y^{-4} x^{-4} = x^4 y^4 c^4 y^{-4} x^{-4} = c^4$.
+
+  *The check.* Writing $(a, b, z)$ for $I + aE_{12} + bE_{23} + zE_{13}$, one has $(a,b,z)(a',b',z') = (a + a', b + b', z + z' + ab')$, and $[(a,b,z),(a',b',z')] = (0, 0, ab' - a'b)$ ([[grp.solvable.eg-commutators-in-heisenberg]]). So $c = [(1,0,0),(0,1,0)] = (0,0,1)$, which is central of order $5$. Then $x^4 = (4,0,0)$, $y^9 = (0,9,0) = (0,4,0)$, and $[x^4, y^9] = (0,0,16) = (0,0,1) = c$. Likewise $[x^{-1}, y^2] = (0, 0, -2) = (0,0,3) = c^3$. And $xy = (1,1,1)$; multiplying by $(1,1,1)$ three more times adds $1$ to the first two entries each time and adds $1 + k$ to the third, where $k = 1, 2, 3$ is the current first entry, so $(xy)^4 = (4, 4, 4 + 1 + 2 + 3) = (4,4,0)$, while $x^4y^4 = (4,0,0)(0,4,0) = (4,4,16) = (4,4,1)$; so $(xy)^4 = x^4y^4 \cdot (0,0,4)$, that is, $c^4$, as found.
+source:
+  path: lessons/groups/solvable/10-mixed-sheet.md
+  first: 264
+  last: 285
+solves: x.grp.solvable.mixed-sheet.02
+techniques:
+- atom: tech.compute-with-central-commutators
+  citation: '[[tech.compute-with-central-commutators]].'
+references:
+- grp.solvable.central-commutator-powers
+- grp.solvable.central-commutator-powers.proof-commutator-map-is-a-homomorphism
+- grp.solvable.eg-commutators-in-heisenberg
+- grp.solvable.false-commutator-power-rule-without-centrality
+- grp.solvable.power-of-product-with-central-commutator
+- tech.compute-with-central-commutators
+annotations:
+  technique_note:
+  - '[[tech.compute-with-central-commutators]].'
+  related_uses:
+  - '[[grp.solvable.central-commutator-powers.proof-commutator-map-is-a-homomorphism]]; [[grp.solvable.false-commutator-power-rule-without-centrality]].'

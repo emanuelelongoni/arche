@@ -1,0 +1,35 @@
+id: x.grp.cosets.quotient-group.23.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  (a) Let $a \sim a'$ and $b \sim b'$. If $a = a'$ and $b = b'$ there is nothing to show. Otherwise one pair differs, say $a \ne a'$; then $a, a' \ge m$ and $p$ divides $a - a'$, while $b - b'$ is $0$ or divisible by $p$. So $a + b$ and $a' + b'$ are both at least $m$ and their difference $(a - a') + (b - b')$ is divisible by $p$: $a + b \sim a' + b'$.
+
+  (b) **Answer.** The partition into singletons, and the partitions $P_{m,p}$.
+
+  Let a compatible partition have a block with two elements. Let $m$ be the least number related to some larger number, and $p \ge 1$ the least number with $m \sim m + p$. Adding any $t \ge 0$ to both sides of $m \sim m + p$ (compatibility with $t \sim t$) gives $i \sim i + p$ for every $i \ge m$, and so $i \sim i + jp$ for all $j \ge 0$. So numbers at least $m$ with the same residue mod $p$ are related.
+
+  *No other relations.* A number $i < m$ is related to no larger number, by the choice of $m$, and to no smaller number $i' < i$, since then $i'$ would be a number less than $m$ related to a larger one. Now let $m \le i < j$ with $i \sim j$, and let $q = j - i$. Choose $t \ge 0$ with $i + t \equiv m \pmod p$. Adding $t$ gives $i + t \sim j + t$; also $i + t \sim m$ (same residue, both at least $m$), and $j + t \sim m + q'$ where $q'$ is the remainder of $q$ on division by $p$ (same residue, both at least $m$). So $m \sim m + q'$ with $0 \le q' < p$; by the choice of $p$, $q' = 0$, and $p$ divides $j - i$. So the partition is $P_{m,p}$.
+
+  (c) In $\mathbb{Z}$, by [[grp.cosets.compatible-partition-is-normal-cosets]], the compatible partitions are the coset partitions of the subgroups $n\mathbb{Z}$, determined by the block of $0$. In $\mathbb{N}$ the block of $0$ is $\lbrace 0 \rbrace$ whenever $m \ge 1$, whatever $p$ is, so it no longer determines the partition. Only the partition into singletons and the partitions $P_{0,p}$ (the residues mod $p$) come from subgroups of $\mathbb{Z}$, namely $\lbrace 0 \rbrace$ and $p\mathbb{Z}$: they are what the cosets of those subgroups cut out of $\mathbb{N}$. The extra partitions come from the missing inverses: $m \sim m + p$ cannot be moved down to $0 \sim p$ by subtracting $m$. This is [[grp.cosets.false-compatible-partition-in-a-monoid]] in general form. A reader might go on to the multiplicative monoid of the integers, where the residues mod $n$ give compatible partitions and so does the partition into $\lbrace 0 \rbrace$ and the non-zero integers (a product is $0$ exactly when a factor is), unlike the partition of [[grp.cosets.eg-partition-of-multiplicative-integers]].
+source:
+  path: lessons/groups/cosets/11-quotient-group.md
+  first: 981
+  last: 1006
+solves: x.grp.cosets.quotient-group.23
+techniques:
+- atom: tech.drop-a-hypothesis
+  citation: '[[tech.drop-a-hypothesis]].'
+references:
+- grp.actions.false-monoid-orbit-stabiliser
+- grp.cosets.compatible-partition-is-normal-cosets
+- grp.cosets.eg-partition-of-multiplicative-integers
+- grp.cosets.false-compatible-partition-in-a-monoid
+- grp.homs.false-trivial-kernel-monoid
+- tech.drop-a-hypothesis
+annotations:
+  technique_note:
+  - '[[tech.drop-a-hypothesis]].'
+  related_uses:
+  - Dropping the inverses from a theorem about groups also breaks orbit–stabiliser ([[grp.actions.false-monoid-orbit-stabiliser]])
+    and the criterion for injectivity by the kernel ([[grp.homs.false-trivial-kernel-monoid]]).

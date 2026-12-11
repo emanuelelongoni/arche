@@ -1,0 +1,37 @@
+id: x.grp.linear.order-of-gl.18.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  *Data.* $P_1(2) = 1/2$, $P_2(2) = 6/16 = 0.375$, $P_3(2) = 168/512 \approx 0.328$, $P_4(2) = 20160/65536 \approx 0.308$, $P_5(2) \approx 0.298$. The fractions decrease, more and more slowly; for $n = 7$ the value is about $0.291$.
+
+  *The product formula.* By [[grp.linear.order-of-gl]], $|GL_n(\mathbb{F}_q)| = \prod_{i=0}^{n-1} (q^n - q^i) = q^{n^2} \prod_{i=0}^{n-1} (1 - q^{i - n})$, and $i - n$ runs over $-n, \dots, -1$. So
+
+  $$P_n(q) = \prod_{j=1}^n (1 - q^{-j}) .$$
+
+  *The limit exists and is positive.* Each factor lies strictly between $0$ and $1$, so $P_{n+1}(q) = P_n(q)(1 - q^{-n-1}) < P_n(q)$: the sequence decreases and is bounded below by $0$, so it has a limit $P_\infty(q)$. To see the limit is positive, put $x = 1/q \le 1/2$. For numbers $a_1, \dots, a_m$ in $[0, 1]$, $\prod (1 - a_i) \ge 1 - \sum a_i$: by induction, if $\prod_{i<m}(1 - a_i) \ge 1 - s$ with $s = \sum_{i<m} a_i$, then multiplying by $1 - a_m \ge 0$ gives at least $(1 - s)(1 - a_m) = 1 - s - a_m + s a_m \ge 1 - s - a_m$. Apply this to the factors with $j \ge 3$: for $n \ge 3$,
+
+  $$P_n(q) \ge (1 - x)(1 - x^2)\Bigl(1 - \sum_{j=3}^{n} x^j\Bigr) \ge (1 - x)(1 - x^2)\Bigl(1 - \frac{x^3}{1 - x}\Bigr) = 1 - x - x^2 + x^5 ,$$
+
+  where $\frac{x^3}{1-x} \le \frac{1/8}{1/2} = \frac14$ keeps the last bracket positive, and the last equality is multiplication: $(1 - x)(1 - x^2) - x^3(1 - x^2) = 1 - x - x^2 + x^3 - x^3 + x^5$. So $P_\infty(q) \ge 1 - \frac1q - \frac1{q^2} + \frac1{q^5}$, which for $q = 2$ is $\frac{9}{32} = 0.28125$. From above, $P_\infty(2) \le P_3(2) = \frac{21}{64}$. Numerically $P_\infty(2) \approx 0.2888$.
+
+  *Meaning.* A large square matrix over $\mathbb{F}_2$ with entries chosen at random is invertible with probability about $0.289$, and over $\mathbb{F}_q$ with probability between $1 - 1/q - 1/q^2$ and $1 - 1/q$, since $1 - x - x^2 \le P_\infty(q) \le P_1(q) = 1 - x$; so for large $q$ it is a little less than $1 - 1/q$, while for $q = 2$ it is $0.289$, well below $1 - 1/2$. For large $q$ the main way to fail is for the last column to fall into the span of the others, which has about $1/q$ of all vectors when the others are independent.
+
+  *What else a reader might find.* The infinite product $\prod_{j \ge 1} (1 - x^j)$ expands as $1 - x - x^2 + x^5 + x^7 - x^{12} - x^{15} + \cdots$ (Euler's pentagonal number theorem, not proved in this library), which explains why the bound $1 - x - x^2 + x^5$ is so close.
+source:
+  path: lessons/groups/linear/02-order-of-gl.md
+  first: 871
+  last: 898
+solves: x.grp.linear.order-of-gl.18
+techniques:
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.tabulate-and-guess]].'
+references:
+- grp.linear.order-of-gl
+- tech.tabulate-and-guess
+annotations:
+  technique_note:
+  - '[[tech.tabulate-and-guess]].'
+  related_uses:
+  - The fraction $|SL_n|/|GL_n| = 1/(q - 1)$ is the corresponding fraction for $SL_n$ inside $GL_n$; the
+    probability that two random elements of a group commute is the subject of Exercise 15.

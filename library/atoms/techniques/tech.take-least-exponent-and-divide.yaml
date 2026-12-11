@@ -1,0 +1,61 @@
+id: tech.take-least-exponent-and-divide
+kind: technique
+cluster: techniques
+status: draft
+body: Choose the least positive integer with the property (the least k with g^k in H, the least positive
+  element of a subgroup of Z), divide any other such integer by it, and use minimality to show that the
+  remainder is zero.
+source:
+  path: lessons/techniques/registry.yaml
+details:
+  id: tech.take-least-exponent-and-divide
+  name: Take the least positive exponent and divide with remainder
+  move: Choose the least positive integer with the property (the least k with g^k in H, the least positive
+    element of a subgroup of Z), divide any other such integer by it, and use minimality to show that
+    the remainder is zero.
+  cue: A set of integers closed under addition and subtraction is hidden in the problem, and the claim
+    is that one number divides all the others.
+  instances:
+  - grp.foundations.order-of-element
+  - grp.foundations.subgroups-of-cyclic
+  - grp.foundations.cyclic-classification
+  - grp.foundations.order-of-power
+  - grp.abelian.subgroups-of-free-abelian
+  - grp.abelian.smith-normal-form
+  near:
+  - tech.choose-an-extremal-object
+  - tech.bezout-on-exponents
+  - tech.pigeonhole-on-powers
+  - tech.diagonalise-the-relation-matrix
+references: []
+relations:
+- relation: catalogue-instance
+  target: grp.abelian.smith-normal-form
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.abelian.subgroups-of-free-abelian
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.foundations.cyclic-classification
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.foundations.order-of-element
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.foundations.order-of-power
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.foundations.subgroups-of-cyclic
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: confusable-with
+  target: tech.bezout-on-exponents
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.choose-an-extremal-object
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.diagonalise-the-relation-matrix
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.pigeonhole-on-powers
+  reason: The technique catalogue identifies these moves as easily confused.

@@ -1,0 +1,26 @@
+id: grp.zoo.elementary-abelian
+kind: definition
+cluster: zoo
+status: draft
+body: |-
+  **Definition (elementary abelian group).** Let $p$ be a prime. An **elementary abelian $p$-group** is an abelian group in which every element other than the identity has order $p$. The standard one of order $p^n$ is
+
+  $$C_p^n = C_p \times \cdots \times C_p \quad (n \text{ factors}),$$
+
+  written additively as $\mathbb{F}_p^n$, the $n$-tuples of residues modulo $p$ added coordinate by coordinate; $C_p^0$ is the trivial group.
+
+  Facts quoted from [[grp.pgroups.elementary-abelian]]: an elementary abelian $p$-group $E$, written additively, is a vector space over $\mathbb{F}_p$, where the residue class of an integer $m \ge 0$ acts by $m \cdot v = v + \cdots + v$ ($m$ terms); this is well defined because $p \cdot v = 0$. If $E$ is finite it has a basis of some $n$ vectors, so $|E| = p^n$ and $E \cong \mathbb{F}_p^n = C_p^n$, by taking coordinates. The number $n$ is the **rank** of $E$.
+
+  For $p = 2$ the word "abelian" in the definition may be dropped, because a group in which every square is the identity is abelian ([[grp.foundations.exponent-two-abelian]]). For odd $p$ it may not: see [[grp.zoo.false-exponent-p-implies-abelian]].
+source:
+  path: lessons/groups/zoo/02-klein-four-and-elementary-abelian.md
+  first: 136
+  last: 146
+references:
+- grp.foundations.exponent-two-abelian
+- grp.pgroups.elementary-abelian
+- grp.zoo.false-exponent-p-implies-abelian
+relations:
+- relation: generalises
+  target: grp.zoo.v4
+  reason: V_4 is C_2 x C_2, the elementary abelian group with p = 2 and n = 2.

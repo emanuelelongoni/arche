@@ -1,0 +1,24 @@
+id: grp.permutations.cayley.proof-right-translation-by-inverses.comparison
+kind: comparison
+cluster: permutations
+status: draft
+body: '**Comparing the two proofs.** They are one idea, the group acting on itself by translation, in
+  two packagings, and should be counted as one. What the second shows that the first hides is where the
+  inverse comes from: on the right, $x \mapsto xg$ followed by $x \mapsto xh$ is $x \mapsto xgh$, so "multiply
+  on the right by $g$" sends $gh$ to the composite in the wrong order, and inverting each element puts
+  the order right again. The two images are different subgroups of $\mathrm{Sym}(G)$ in general (they
+  coincide only for abelian $G$, Exercise 11), but they are conjugate by inversion ([[grp.permutations.regular-representations-centralise]]).
+  A third packaging, as the action of $G$ on the cosets of its trivial subgroup, is the special case of
+  [[grp.actions.coset-action]] with $H=\lbrace e\rbrace$, whose core is trivial; it also counts as the
+  same idea. What does generalise is the habit: to see an abstract group as permutations, let it act on
+  a set built from itself.'
+source:
+  path: lessons/groups/permutations/07-cayley.md
+  first: 217
+  last: 235
+source_proof_group:
+- grp.permutations.cayley.proof-left-multiplication
+- grp.permutations.cayley.proof-right-translation-by-inverses
+references:
+- grp.actions.coset-action
+- grp.permutations.regular-representations-centralise

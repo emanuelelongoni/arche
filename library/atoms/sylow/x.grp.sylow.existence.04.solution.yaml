@@ -1,0 +1,28 @@
+id: x.grp.sylow.existence.04.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  **Answer.** (a) $2, 4, 8, 3, 9, 5$. (b) $2, 3, 5$.
+
+  (a) By [[grp.sylow.prime-power-subgroups]], every prime power dividing $360$ is the order of a subgroup. A prime power not dividing $360$ is not, by Lagrange's theorem.
+
+  (b) For $d = 2, 3, 5$, Cauchy's theorem ([[grp.actions.cauchy]]) gives an element of order $d$. For $d = 4, 8, 9$ there is a group of order $360$ with no such element: the abelian group $C_2 \times C_2 \times C_2 \times C_3 \times C_3 \times C_5$. Each of its elements is a tuple whose entries have orders dividing $2$, $3$ or $5$, so the $30$th power of every element is $e$, and the order of every element divides $30$. None of $4, 8, 9$ divides $30$. Other prime powers do not divide $360$.
+source:
+  path: lessons/groups/sylow/02-existence.md
+  first: 500
+  last: 520
+solves: x.grp.sylow.existence.04
+techniques: []
+references:
+- grp.actions.cauchy
+- grp.cosets.false-element-of-each-divisor-order
+- grp.sylow.false-element-of-full-p-power-order
+- grp.sylow.prime-power-subgroups
+annotations:
+  technique_note:
+  - None from the registry. Part (a) applies a theorem of this lesson; part (b) applies Cauchy's theorem
+    and exhibits an abelian group with small element orders.
+  related_uses:
+  - '[[grp.sylow.false-element-of-full-p-power-order]] is part (b) for $d = 8$ and $d = 9$; [[grp.cosets.false-element-of-each-divisor-order]]
+    is the same gap between subgroups and elements for other divisors.'

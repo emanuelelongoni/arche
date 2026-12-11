@@ -1,0 +1,39 @@
+id: x.grp.free.rank.05.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  **Answer.** $D_4$: $24$ epimorphisms, $3$ normal subgroups. $Q_8$: $24$ and $1$. $A_4$: $96$ and $4$.
+
+  A pair of elements generates $G$ unless both lie in one proper subgroup. In each case it is enough to look at the maximal proper subgroups, because every proper subgroup lies in one of them; then [[grp.free.normal-subgroups-by-quotient]] divides by $\lvert \mathrm{Aut}(G) \rvert$.
+
+  *$D_4$.* Write $D_4 = \lbrace e, r, r^2, r^3, s, rs, r^2 s, r^3 s \rbrace$ with $r$ a quarter turn and $s$ a reflection. Its subgroups of order $4$ are $M_1 = \langle r \rangle$, $M_2 = \lbrace e, r^2, s, r^2 s \rbrace$, $M_3 = \lbrace e, r^2, rs, r^3 s \rbrace$ ([[grp.zoo.d4-subgroup-lattice]]); every element lies in one of them, so every subgroup of order at most $2$ does too, and any two of them meet in $\lbrace e, r^2 \rbrace$, as do all three. A pair lies in some $M_i$ for $3 \cdot 16 - 3 \cdot 4 + 4 = 40$ pairs (inclusion and exclusion), so $64 - 40 = 24$ pairs generate. $\lvert \mathrm{Aut}(D_4) \rvert = 8$ ([[grp.zoo.d4-automorphisms]]), so there are $24/8 = 3$ normal subgroups.
+
+  *$Q_8$.* Its maximal subgroups are $\langle i \rangle$, $\langle j \rangle$, $\langle k \rangle$, of order $4$, any two meeting in $\lbrace \pm 1 \rbrace$, and every element lies in one ([[grp.zoo.q8-subgroup-lattice]]). The same count gives $24$ generating pairs. $\lvert \mathrm{Aut}(Q_8) \rvert = 24$ ([[grp.zoo.q8-automorphisms]]), so there is exactly $1$ normal subgroup with quotient $Q_8$.
+
+  *$A_4$.* Its proper subgroups are the trivial one, three of order $2$ (inside $V_4$), $V_4$ itself and four of order $3$; there is none of order $6$ ([[grp.zoo.a4-subgroup-lattice]]). So a pair fails to generate exactly when both elements lie in $V_4$ ($16$ pairs) or both lie in one subgroup of order $3$ ($9$ pairs each). A subgroup of order $3$ meets $V_4$ and each other subgroup of order $3$ only in $\lbrace e \rbrace$, so these sets of pairs overlap only in $(e, e)$, and $16 + 4 \cdot 8 = 48$ pairs fail. That leaves $144 - 48 = 96$. $\lvert \mathrm{Aut}(A_4) \rvert = 24$ ([[grp.zoo.a4-automorphisms]]), so there are $96/24 = 4$ normal subgroups.
+source:
+  path: lessons/groups/free/06-rank.md
+  first: 518
+  last: 539
+solves: x.grp.free.rank.05
+techniques: []
+references:
+- grp.free.normal-subgroups-by-quotient
+- grp.free.schreier-index-formula
+- grp.pgroups.burnside-basis
+- grp.zoo.a4-automorphisms
+- grp.zoo.a4-subgroup-lattice
+- grp.zoo.d4-automorphisms
+- grp.zoo.d4-subgroup-lattice
+- grp.zoo.q8-automorphisms
+- grp.zoo.q8-subgroup-lattice
+annotations:
+  technique_note:
+  - None from the registry. The epimorphisms are counted by inclusion and exclusion over the maximal subgroups,
+    and [[grp.free.normal-subgroups-by-quotient]] is then applied as stated.
+  related_uses:
+  - For the $2$-groups $D_4$ and $Q_8$, a pair generates exactly when its image generates the quotient
+    by the Frattini subgroup, here $V_4$ ([[grp.pgroups.burnside-basis]]); so the count is the $6$ generating
+    pairs of $V_4$ times $2^2$ choices of lift for each element, again $24$. The kernels found here are
+    free of rank $8 \cdot (2 - 1) + 1 = 9$ and $12 \cdot 1 + 1 = 13$ ([[grp.free.schreier-index-formula]]).

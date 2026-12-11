@@ -1,0 +1,51 @@
+id: grp.abelian.dual-group.proof-cyclic-factors
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **Proof A of the duality theorem: factor by factor.**
+
+  *Idea.* Decompose $G$ into cyclic groups; each is isomorphic to its dual, and the dual of the product is the product of the duals.
+
+  By part 2 of [[grp.abelian.p-group-product-of-cyclics]], $G$ is the internal direct product of cyclic subgroups $Z_1, \dots, Z_s$. By [[grp.abelian.dual-of-product]], $\widehat{G} \cong \widehat{Z_1} \times \cdots \times \widehat{Z_s}$. By [[grp.abelian.dual-of-cyclic]], $\widehat{Z_i}$ is cyclic of order $|Z_i|$, so $\widehat{Z_i} \cong Z_i$ ([[grp.foundations.cyclic-classification]]). Hence $\widehat{G} \cong Z_1 \times \cdots \times Z_s$, the external product, which is isomorphic to $G$ ([[grp.products.internal-product-of-many]]).
+
+  For the second statement: $\widehat{G}[n] = (G^n)^\perp$ is part 3 of [[grp.abelian.character]]. An isomorphism $G \to \widehat{G}$ carries the solutions of $x^n = e$ onto the solutions of $\chi^n = 1$, so $|\widehat{G}[n]| = |G[n]|$, and it carries elements of order $d$ to elements of order $d$.
+
+  For the remark on uniqueness: if $\varphi$ and $\varphi'$ are isomorphisms $G \to \widehat{G}$, then $\alpha = \varphi^{-1} \circ \varphi'$ is an automorphism of $G$ and $\varphi' = \varphi \circ \alpha$; conversely each $\varphi \circ \alpha$ is an isomorphism. $\blacksquare$
+source:
+  path: lessons/groups/abelian/08-characters.md
+  first: 392
+  last: 405
+cited_uses:
+- atom: grp.abelian.character
+  citation: '[[grp.abelian.p-group-product-of-cyclics]], [[grp.abelian.dual-of-product]], [[grp.abelian.dual-of-cyclic]],
+    [[grp.foundations.cyclic-classification]], [[grp.products.internal-product-of-many]], [[grp.abelian.character]].'
+- atom: grp.abelian.dual-of-cyclic
+  citation: '[[grp.abelian.p-group-product-of-cyclics]], [[grp.abelian.dual-of-product]], [[grp.abelian.dual-of-cyclic]],
+    [[grp.foundations.cyclic-classification]], [[grp.products.internal-product-of-many]], [[grp.abelian.character]].'
+- atom: grp.abelian.dual-of-product
+  citation: '[[grp.abelian.p-group-product-of-cyclics]], [[grp.abelian.dual-of-product]], [[grp.abelian.dual-of-cyclic]],
+    [[grp.foundations.cyclic-classification]], [[grp.products.internal-product-of-many]], [[grp.abelian.character]].'
+- atom: grp.abelian.p-group-product-of-cyclics
+  citation: '[[grp.abelian.p-group-product-of-cyclics]], [[grp.abelian.dual-of-product]], [[grp.abelian.dual-of-cyclic]],
+    [[grp.foundations.cyclic-classification]], [[grp.products.internal-product-of-many]], [[grp.abelian.character]].'
+- atom: grp.foundations.cyclic-classification
+  citation: '[[grp.abelian.p-group-product-of-cyclics]], [[grp.abelian.dual-of-product]], [[grp.abelian.dual-of-cyclic]],
+    [[grp.foundations.cyclic-classification]], [[grp.products.internal-product-of-many]], [[grp.abelian.character]].'
+- atom: grp.products.internal-product-of-many
+  citation: '[[grp.abelian.p-group-product-of-cyclics]], [[grp.abelian.dual-of-product]], [[grp.abelian.dual-of-cyclic]],
+    [[grp.foundations.cyclic-classification]], [[grp.products.internal-product-of-many]], [[grp.abelian.character]].'
+legacy_target: grp.abelian.dual-group
+references:
+- grp.abelian.character
+- grp.abelian.dual-of-cyclic
+- grp.abelian.dual-of-product
+- grp.abelian.p-group-product-of-cyclics
+- grp.foundations.cyclic-classification
+- grp.products.internal-product-of-many
+annotations:
+  uses_note:
+  - '[[grp.abelian.p-group-product-of-cyclics]], [[grp.abelian.dual-of-product]], [[grp.abelian.dual-of-cyclic]],
+    [[grp.foundations.cyclic-classification]], [[grp.products.internal-product-of-many]], [[grp.abelian.character]].'
+  packaging:
+  - Direct; an isomorphism assembled from pieces.

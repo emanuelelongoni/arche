@@ -1,0 +1,25 @@
+id: x.grp.permutations.cayley.11.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  *$\subseteq$.* Suppose $\lambda(g) = \rho(h)$. Evaluating at $e$ gives $g = h^{-1}$. Then for every $x$, $gx = \lambda(g)(x) = \rho(g^{-1})(x) = xg$, so $g \in Z(G)$, and the common element is $\lambda(g)$ with $g$ central.
+
+  *$\supseteq$.* If $z \in Z(G)$ then $\lambda(z)(x) = zx = xz = \rho(z^{-1})(x)$ for all $x$, so $\lambda(z) = \rho(z^{-1}) \in \rho(G)$.
+
+  *Equality.* If $G$ is abelian then $gx = xg$ for all $g, x$, so $\lambda(g) = \rho(g^{-1})$ and $\rho(g) = \lambda(g^{-1})$ for every $g$; hence $\lambda(G) \subseteq \rho(G)$ and $\rho(G) \subseteq \lambda(G)$. Conversely, if $\lambda(G) = \rho(G)$ then $\lambda(G) = \lambda(G) \cap \rho(G) = \lambda(Z(G))$, and since $\lambda$ is injective, $G = Z(G)$, so $G$ is abelian.
+source:
+  path: lessons/groups/permutations/07-cayley.md
+  first: 720
+  last: 737
+solves: x.grp.permutations.cayley.11
+techniques: []
+references:
+- grp.cosets.centre
+- grp.permutations.regular-representations-centralise
+annotations:
+  technique_note:
+  - None from the registry. The proof evaluates permutations at $e$, the move that recovers $g$ from $\lambda(g)$.
+  related_uses:
+  - '[[grp.permutations.regular-representations-centralise]], of which this is a refinement: $\lambda(G)
+    \cap \rho(G)$ lies in the centre of each; [[grp.cosets.centre]].'

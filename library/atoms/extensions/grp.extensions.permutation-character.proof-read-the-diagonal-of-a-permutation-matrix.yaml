@@ -1,0 +1,59 @@
+id: grp.extensions.permutation-character.proof-read-the-diagonal-of-a-permutation-matrix
+kind: proof
+cluster: extensions
+status: draft
+body: |-
+  **Proof of the theorem on permutation characters.**
+
+  *Idea.* The matrix of $g$ in the basis $(e_x)$ has a $1$ on the diagonal exactly at the fixed points of $g$. For the regular representation only the identity has fixed points, so the inner product of the regular character with any character is that character's degree.
+
+  *Part 1.* In the basis $(e_x)$ the column of $\rho(g)$ belonging to $x$ has a single $1$, in row $g \cdot x$. Its diagonal entry is $1$ if $g \cdot x = x$ and $0$ otherwise. So the trace is the number of $x$ with $g \cdot x = x$.
+
+  *Part 2.* For $v = \sum_x a_x e_x$ we have $\rho(g)v = \sum_x a_x e_{g \cdot x}$, in which the coefficient of $e_{g \cdot x}$ is $a_x$. So $\rho(g)v = v$ exactly when $a_{g \cdot x} = a_x$ for all $x$. Hence $v$ is fixed by all of $G$ exactly when $a_y = a_x$ whenever $y$ is in the orbit of $x$. The vectors $\sum_{x \in O} e_x$, one for each orbit $O$, are therefore a basis of $(\mathbb{C}^X)^G$: they are fixed, they are linearly independent because the orbits are disjoint, and a fixed vector is the combination of them with the constant values of its coefficients. So $\dim(\mathbb{C}^X)^G$ is the number of orbits, and the displayed formula is [[grp.extensions.fixed-space-dimension]] for this representation.
+
+  *Part 3.* The line $L$ is spanned by $\sum_x e_x$, which is fixed by part 2. The coefficients of $\rho(g)v$ are those of $v$ in another order, so their sum is the same; hence $S$ is invariant. A vector in $L \cap S$ has all coefficients equal to some $a$ with $|X| \cdot a = 0$, so $a = 0$, because $|X| \ne 0$ in $\mathbb{C}$. And $S$ is the kernel of the linear map $v \mapsto \sum_x a_x$ from $\mathbb{C}^X$ onto $\mathbb{C}$, so $\dim S = |X| - 1$ (the dimension of the kernel of a linear map is the dimension of the space less that of the image). So $\dim L + \dim S = |X|$ and $L \cap S = 0$, which gives $\mathbb{C}^X = L \oplus S$. Every element of $G$ fixes $L$ pointwise, so $\chi_L = 1_G$, and $\pi = 1_G + \chi_S$ by property 4 of [[grp.extensions.character]].
+
+  *Part 4.* For $h \in G$ and $g \in G$, $hg = g$ only if $h = e$. So a non-identity element fixes no point of $X = G$, and the identity fixes all $|G|$ points; part 1 gives the values of $\chi_{\mathrm{reg}}$. By part 1 of [[grp.extensions.character-determines-representation]] the multiplicity of $X_i$ in $\mathbb{C}[G]$ is
+
+  $$\langle \chi_{\mathrm{reg}}, \chi_i \rangle = \frac{1}{|G|}\,\chi_{\mathrm{reg}}(e)\,\overline{\chi_i(e)} = \frac{1}{|G|} \cdot |G| \cdot d_i = d_i ,$$
+
+  only the term $g = e$ of the sum being non-zero. So $\chi_{\mathrm{reg}} = \sum_i d_i\chi_i$, again by part 1 of that theorem. Evaluating at $e$ gives $|G| = \sum_i d_i^2$, and evaluating at $g \ne e$ gives $0 = \sum_i d_i\chi_i(g)$. $\blacksquare$
+source:
+  path: lessons/groups/extensions/11-characters.md
+  first: 553
+  last: 572
+cited_uses:
+- atom: grp.extensions.character
+  citation: '[[grp.extensions.linear-representation]] (permutation and regular representations), [[grp.extensions.fixed-space-dimension]],
+    [[grp.extensions.character-determines-representation]] (part 1), [[grp.extensions.character]]. Technique:
+    [[tech.take-inner-products-with-the-irreducible-characters]].'
+- atom: grp.extensions.character-determines-representation
+  citation: '[[grp.extensions.linear-representation]] (permutation and regular representations), [[grp.extensions.fixed-space-dimension]],
+    [[grp.extensions.character-determines-representation]] (part 1), [[grp.extensions.character]]. Technique:
+    [[tech.take-inner-products-with-the-irreducible-characters]].'
+- atom: grp.extensions.fixed-space-dimension
+  citation: '[[grp.extensions.linear-representation]] (permutation and regular representations), [[grp.extensions.fixed-space-dimension]],
+    [[grp.extensions.character-determines-representation]] (part 1), [[grp.extensions.character]]. Technique:
+    [[tech.take-inner-products-with-the-irreducible-characters]].'
+- atom: grp.extensions.linear-representation
+  citation: '[[grp.extensions.linear-representation]] (permutation and regular representations), [[grp.extensions.fixed-space-dimension]],
+    [[grp.extensions.character-determines-representation]] (part 1), [[grp.extensions.character]]. Technique:
+    [[tech.take-inner-products-with-the-irreducible-characters]].'
+- atom: tech.take-inner-products-with-the-irreducible-characters
+  citation: '[[grp.extensions.linear-representation]] (permutation and regular representations), [[grp.extensions.fixed-space-dimension]],
+    [[grp.extensions.character-determines-representation]] (part 1), [[grp.extensions.character]]. Technique:
+    [[tech.take-inner-products-with-the-irreducible-characters]].'
+legacy_target: grp.extensions.permutation-character
+references:
+- grp.extensions.character
+- grp.extensions.character-determines-representation
+- grp.extensions.fixed-space-dimension
+- grp.extensions.linear-representation
+- tech.take-inner-products-with-the-irreducible-characters
+annotations:
+  uses_note:
+  - '[[grp.extensions.linear-representation]] (permutation and regular representations), [[grp.extensions.fixed-space-dimension]],
+    [[grp.extensions.character-determines-representation]] (part 1), [[grp.extensions.character]]. Technique:
+    [[tech.take-inner-products-with-the-irreducible-characters]].'
+  packaging:
+  - Direct.

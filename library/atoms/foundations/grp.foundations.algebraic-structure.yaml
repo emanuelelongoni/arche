@@ -1,0 +1,17 @@
+id: grp.foundations.algebraic-structure
+kind: definition
+cluster: foundations
+status: draft
+body: |-
+  **Definition (algebraic structure).** An *algebraic structure* is a set $A$, called its *carrier*, together with a finite list of operations on $A$, each of them nullary, unary or binary. The *arity* of an operation is the number of arguments it takes: $0$ for a nullary, $1$ for a unary and $2$ for a binary operation. A structure is written as a tuple, the carrier first and then its operations in a fixed order, for example $(A, \ast, e)$ for a carrier with one binary and one nullary operation. The list of the arities of the operations, in the order of the tuple, is the structure's *signature*: $(A, \ast, e)$ has signature $(2, 0)$. A *kind* of structure fixes a signature and a list of *laws* that the operations must satisfy.
+
+  - *The same set carries many structures.* $(\mathbb{Z}, +)$, $(\mathbb{Z}, \cdot)$, $(\mathbb{Z}, -)$ and $(\mathbb{Z}, +, 0)$ are four different structures on one carrier, and so is $\mathbb{Z}$ with the binary operation $(a, b) \mapsto a^2 b$ and the nullary operation $-17$ ([[grp.foundations.eg-square-then-multiply]]). A set is not yet a structure: a structure is a set *with* chosen operations.
+  - *Two sorts of law.* Most laws in this cluster are equations required to hold for all elements, such as $(a \ast b) \ast c = a \ast (b \ast c)$. The existence of a neutral element is a law of another sort: it says that *some* element has a property. Once the neutral element is named as a nullary operation $e$, the same law becomes the equations $e \ast a = a = a \ast e$ for all $a$. Closed subsets inherit laws of the first sort and not, in general, of the second ([[grp.foundations.closed-subset]]).
+  - *The empty set.* A structure with a nullary operation has a non-empty carrier. Many authors require every carrier to be non-empty. In this library an empty carrier is allowed only for kinds with no nullary operation, such as semigroups, and statements say "non-empty" where they need it.
+source:
+  path: lessons/groups/foundations/01-binary-operations.md
+  first: 93
+  last: 99
+references:
+- grp.foundations.closed-subset
+- grp.foundations.eg-square-then-multiply

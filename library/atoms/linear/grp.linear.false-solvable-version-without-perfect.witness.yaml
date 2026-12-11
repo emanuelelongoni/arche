@@ -1,0 +1,15 @@
+id: grp.linear.false-solvable-version-without-perfect.witness
+kind: witness
+cluster: linear
+status: draft
+body: |-
+  $S_4$ on $\lbrace 1, 2, 3, 4 \rbrace$ with $A = S_3$, the whole stabiliser of $4$. It is solvable, with the series $S_3 \ge A_3 \ge \lbrace e \rbrace$, and normal in itself, and its conjugates generate $S_4$, since they contain all transpositions. The normal subgroup $V_4$ is not in $K = \lbrace e \rbrace$ and does not contain $S_4' = A_4$.
+
+  *The step that fails.* Step 5. $G/N \cong A/(A \cap N)$ is here $S_4/V_4 \cong S_3$: solvable, as statement 1 of [[grp.linear.iwasawa-with-solvable-subgroup]] says, but not abelian. "Solvable quotient" forces $N = G$ only when $G$ is perfect.
+source:
+  path: lessons/groups/linear/09-iwasawa.md
+  first: 531
+  last: 539
+refutes: grp.linear.false-solvable-version-without-perfect
+references:
+- grp.linear.iwasawa-with-solvable-subgroup

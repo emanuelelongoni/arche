@@ -1,0 +1,29 @@
+id: grp.homs.correspondence.proof-union-of-cosets.comparison
+kind: comparison
+cluster: homomorphisms
+status: draft
+body: '**Comparing the two proofs.** For parts 1, 2 and 4 the two proofs rest on one fact, that a subgroup
+  containing $N$ is a union of cosets of $N$ (in Proof A it arrives as the formula $\pi^{-1}(\pi(A)) =
+  AN$, in Proof B as statement (2)), so by the standard of this library they are one idea in two packagings
+  there. For parts 3 and 5 they differ in method. Proof A obtains meets and joins from order alone, through
+  [[grp.homs.order-iso-preserves-bounds]], and would work for any lattice isomorphism; it says nothing
+  about why the join of the images is the image of the join. Proof B computes: it writes an element of
+  the join as a word, and that computation would survive for maps that are not bijective, giving $\pi(\langle
+  X \rangle) = \langle \pi(X) \rangle$ for any subset $X$. For normality, Proof A uses two general theorems
+  of [[lesson.grp.homs.kernels-and-projections]] (images and preimages of normal subgroups), while Proof
+  B uses the single identity (3). Proof A takes parts 1 and 2 from the correspondence for surjections,
+  specialised to $\pi$, and its arguments for part 4 and for the normality clause of part 5 are the arguments
+  of Proof A of that theorem with $\pi$ in place of $f$ (for the quotient clause of part 5 it cites the
+  third isomorphism theorem, where Proof A of the surjection theorem uses the first); the dependence runs
+  one way, since Proof A of the surjection theorem proves every clause without this theorem. Proof B is
+  self-contained, and it is the proof that answers the exercise of building a subgroup from a set of cosets.'
+source:
+  path: lessons/groups/homomorphisms/07-correspondence.md
+  first: 338
+  last: 371
+source_proof_group:
+- grp.homs.correspondence.proof-transport-through-the-projection
+- grp.homs.correspondence.proof-union-of-cosets
+references:
+- grp.homs.order-iso-preserves-bounds
+- lesson.grp.homs.kernels-and-projections

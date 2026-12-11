@@ -1,0 +1,28 @@
+id: x.grp.extensions.central-extensions.04.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** (a) $q = x_1 + x_1 x_2$. (b) $\bar r \mapsto e_2$, $\bar s \mapsto e_1$ gives $x_2 + x_1 x_2$; $\bar r \mapsto e_1 + e_2$, $\bar s \mapsto e_1$ gives $x_1 x_2$. (c) $x_1 + x_2 + x_1 x_2$, and no.
+
+  (a) The cosets of $Z$ are $\lbrace e, r^2 \rbrace$, $\lbrace r, r^3 \rbrace$, $\lbrace s, r^2 s \rbrace$ and $\lbrace rs, r^3 s \rbrace$, sent to $0$, $e_1$, $e_2$ and $e_1 + e_2$. Squares: $r^2 \ne e$, $s^2 = e$, and $(rs)^2 = e$ because $rs$ is a reflection. So $q(e_1) = 1$, $q(e_2) = 0$, $q(e_1 + e_2) = 0$, which is $x_1 + x_1 x_2$ by the formula $\gamma = q(e_1 + e_2) - q(e_1) - q(e_2) = 1$.
+
+  (b) In every identification, $q$ is $1$ exactly at the image of $\bar r$, since $r$ and $r^3$ are the only elements of order $4$; and $\gamma = 1$ because $D_4$ is not abelian. So the three forms with $\gamma = 1$ and one value $1$ are obtained by sending $\bar r$ to $e_1$, $e_2$ or $e_1 + e_2$. Sending $\bar r \mapsto e_2$, $\bar s \mapsto e_1$ gives values $0, 1, 0$, the form $x_2 + x_1 x_2$; sending $\bar r \mapsto e_1 + e_2$, $\bar s \mapsto e_1$ gives values $0, 0, 1$ (the coset of $rs$ goes to $e_2$, and $(rs)^2 = e$), the form $x_1 x_2$.
+
+  (c) $i^2 = j^2 = k^2 = -1$, so $q = 1$ at all three non-zero points: $x_1 + x_2 + x_1 x_2$. Every identification gives this form, since every element of $Q_8$ outside the centre has order $4$. The forms of (a) and (b) take the value $0$ somewhere off $0$, so $Q_8$ never gives them; that is another proof that $D_4 \not\cong Q_8$.
+source:
+  path: lessons/groups/extensions/04-central-extensions.md
+  first: 509
+  last: 532
+solves: x.grp.extensions.central-extensions.04
+techniques: []
+references:
+- grp.extensions.count-classes-on-a-middle-group
+- grp.extensions.twisted-classes
+annotations:
+  technique_note:
+  - None from the registry. Each part reads the values of $q$ off the orders of elements.
+  related_uses:
+  - 'The three classes on $D_4$ are an instance of [[grp.extensions.count-classes-on-a-middle-group]]:
+    one middle group, several inequivalent extensions related by twisting the quotient ([[grp.extensions.twisted-classes]]).
+    The same happens for $C_4 \times C_2$ in the table.'

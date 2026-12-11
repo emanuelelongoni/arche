@@ -1,0 +1,16 @@
+id: grp.extensions.false-self-normalising-sylow-suffices.witness
+kind: witness
+cluster: extensions
+status: draft
+body: |-
+  $G = S_4$ and $p = 2$, with $P = \langle (1\,2\,3\,4), (2\,4) \rangle$, a dihedral group of order $8$. There are three Sylow $2$-subgroups, so $N_G(P)$ has index $3$ and equals $P$. A normal $2$-complement would be a normal subgroup of order $3$, but $S_4$ has four Sylow $3$-subgroups. Order $24$ is the least. If $N_G(P) = P$ with $P$ abelian, then $P$ is central in its normaliser and Burnside's theorem applies; so $P$ is not abelian, and $|P| \ge p^3$ ([[grp.pgroups.order-p-squared]]). And $P$ is not normal, since otherwise $G = N_G(P) = P$ is a $p$-group, which has the normal $p$-complement $\lbrace e \rbrace$. So the number of Sylow $p$-subgroups, $[G : P]$, is greater than $1$ and congruent to $1$ modulo $p$ ([[grp.sylow.counting]]), hence at least $p + 1$. For $p = 2$ this gives $|G| \ge 8 \cdot 3 = 24$; for odd $p$, $|G| \ge 27 \cdot 4 = 108$.
+
+  *Where the argument fails.* $N_G(P) = P$ does not make $P$ central in its normaliser unless $P$ is abelian: $(2\,4)$ does not commute with $(1\,2\,3\,4)$. And the fusion lemma, which needs $P$ abelian, fails here too (Exercise 10).
+source:
+  path: lessons/groups/extensions/08-burnside-normal-complement.md
+  first: 406
+  last: 414
+refutes: grp.extensions.false-self-normalising-sylow-suffices
+references:
+- grp.pgroups.order-p-squared
+- grp.sylow.counting

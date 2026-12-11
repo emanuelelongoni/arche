@@ -1,0 +1,28 @@
+id: grp.permutations.landau-function
+kind: definition
+cluster: permutations
+status: draft
+body: |-
+  **Definition (Landau's function).** For $n \ge 1$ let $g(n)$ be the largest order of an element of $S_n$. Every partition of $n$ is the cycle type of some element of $S_n$ (write the parts as cycles on consecutive blocks of points), so by [[grp.permutations.order-from-cycle-type]]
+
+  $$g(n) = \max \lbrace \operatorname{lcm}(\lambda_1, \dots, \lambda_r) : \lambda_1 + \dots + \lambda_r = n,\ \lambda_i \ge 1 \rbrace .$$
+
+  The first values are
+
+  | $n$ | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
+  |---|---|---|---|---|---|---|---|---|---|---|---|---|
+  | $g(n)$ | 1 | 2 | 3 | 4 | 6 | 6 | 12 | 15 | 20 | 30 | 30 | 60 |
+
+  A partition attaining each value is in [[grp.permutations.eg-order-landau-table]], and the value $g(10) = 30$ is proved in Exercise 7.
+source:
+  path: lessons/groups/permutations/02-order-and-cycle-type.md
+  first: 123
+  last: 135
+references:
+- grp.permutations.eg-order-landau-table
+- grp.permutations.order-from-cycle-type
+relations:
+- relation: uses
+  target: grp.permutations.order-from-cycle-type
+  reason: The largest order of an element of S_n is the largest least common multiple of the parts of
+    a partition of n because the order of a permutation is the lcm of its cycle lengths.

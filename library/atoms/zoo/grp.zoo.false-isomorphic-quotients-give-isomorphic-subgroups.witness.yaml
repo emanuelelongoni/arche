@@ -1,0 +1,23 @@
+id: grp.zoo.false-isomorphic-quotients-give-isomorphic-subgroups.witness
+kind: witness
+cluster: zoo
+status: draft
+body: |-
+  $G = \mathbb{Z}/4 \times \mathbb{Z}/2$, of order $8$ and abelian, so every subgroup is normal. Let
+
+  $$H = \langle (1, 0) \rangle = \lbrace (0,0), (1,0), (2,0), (3,0) \rbrace, \qquad K = \lbrace (0,0), (2,0), (0,1), (2,1) \rbrace .$$
+
+  $K$ is a subgroup: it is the set of all elements of $G$ whose first coordinate is even, so it is closed under addition (in $\mathbb{Z}/4$ the sum of two even elements is even, since $4$ is even), and each element is its own inverse. Both have index $2$, so $G/H$ and $G/K$ have order $2$ and are isomorphic, by [[grp.zoo.order-two-forced]]. But $H$ has the element $(1, 0)$ of order $4$, while every element of $K$ has order at most $2$: twice any element of $K$ is $(0, 0)$. So $H \cong \mathbb{Z}/4$, $K$ is a Klein four-group, and $H \not\cong K$.
+
+  *No smaller witness.* $H$ and $K$ have the same order and are not isomorphic, so that order is at least $4$: groups of order $1$, $2$ and $3$ are each unique up to isomorphism ([[grp.zoo.order-two-forced]] and Exercise [[x.grp.zoo.cyclic-groups-and-integers.03]]). If $H = G$ then $G/K$ is trivial, so $K = G = H$. So $H$ is proper, and since $\lvert H \rvert$ divides $\lvert G \rvert$ (Lagrange's theorem, [[grp.cosets.lagrange]]), the index is at least $2$ and $\lvert G \rvert \ge 2 \lvert H \rvert \ge 8$. So no witness has $\lvert G \rvert < 8$; "smaller" here means of smaller order.
+
+  *Where the argument fails.* The orders of $H$ and $K$ are forced, and nothing else is. An isomorphism $G/H \to G/K$ need not come from an automorphism of $G$ that carries $H$ to $K$, and here none exists, since an automorphism preserves the orders of elements.
+source:
+  path: lessons/groups/zoo/01-cyclic-groups-and-integers.md
+  first: 446
+  last: 460
+refutes: grp.zoo.false-isomorphic-quotients-give-isomorphic-subgroups
+references:
+- grp.cosets.lagrange
+- grp.zoo.order-two-forced
+- x.grp.zoo.cyclic-groups-and-integers.03

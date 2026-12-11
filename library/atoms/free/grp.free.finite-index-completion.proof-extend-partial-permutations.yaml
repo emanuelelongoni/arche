@@ -1,0 +1,54 @@
+id: grp.free.finite-index-completion.proof-extend-partial-permutations
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof of the theorem on completion to finite index.**
+
+  *Idea.* In a finite folded graph each letter is a bijection from the set of vertices where an edge with that label starts to the set where one ends. The two complements have the same size, so the bijection extends to a permutation of all vertices. Adding the missing edges makes the graph complete without adding a vertex; a spanning tree stays a spanning tree, so the old basis is part of the new one.
+
+  *The graph to complete.* For statement 1 let $\Delta' = \mathrm{Core}(H)$. For statement 2 let $g \notin H$ be a reduced word and let $\Delta'$ be the subgraph of $\Gamma_H$ made of the core together with the vertices and edges of the walk from $H$ that reads $g$. In both cases $\Delta'$ is a finite subgraph of $\Gamma_H$ (the core is finite by statement 3 of [[grp.free.core-graph]]); it is folded; it is connected, since the core is and the walk starts at the base; and it has at most $\lvert V(\mathrm{Core}(H)) \rvert + \ell(g)$ vertices. Its subgroup at the base vertex is $H$: a closed walk in $\Delta'$ is a closed walk in $\Gamma_H$, and $\Delta'$ contains the core, whose subgroup is $H$. Write $V$ for its set of vertices and $v_0$ for the base vertex.
+
+  *Completing.* Fix $x \in X$. Let $D_x \subseteq V$ be the set of starts of the edges of $\Delta'$ labelled $x$, and $R_x$ the set of their ends. As $\Delta'$ is folded, these edges give a bijection $D_x \to R_x$. So $V \setminus D_x$ and $V \setminus R_x$ are finite sets of the same size; choose a bijection $\beta_x$ between them and add, for each $v \in V \setminus D_x$, a new edge $v \xrightarrow{x} \beta_x(v)$. Doing this for every $x \in X$ gives an $X$-graph $\Delta^{\ast}$ with the same vertices, in which exactly one edge labelled $x$ starts at each vertex and exactly one ends there: it is folded and complete. It is connected, because $\Delta'$ is and has the same vertices. (If $X$ is infinite, all but finitely many letters have $D_x$ empty, and a choice is made for each; taking $\beta_x$ to be the identity for those letters avoids any appeal to the axiom of choice.)
+
+  *The subgroup $K$.* Let $K = L(\Delta^{\ast}, v_0)$. By statement 2 of [[grp.free.folded-graph-embeds]], $[F : K] = \lvert V \rvert$. A closed walk at $v_0$ in $\Delta'$ is one in $\Delta^{\ast}$, so $H \le K$.
+
+  *The basis.* Let $Y$ be a spanning tree of $\Delta'$ ([[grp.free.spanning-tree]], statement 1). The graphs $\Delta'$ and $\Delta^{\ast}$ have the same vertices, so $Y$ is a spanning tree of $\Delta^{\ast}$, with the same tree labels $t_v$. By [[grp.free.basis-from-spanning-tree]], applied to each graph, the elements $g_e = t_{\alpha(e)}\, \lambda(e)\, t_{\omega(e)}^{-1}$ for the edges $e$ of $\Delta^{\ast}$ outside $Y$ are a free basis of $K$, and those for the edges of $\Delta'$ outside $Y$ are a free basis of $H$. The second set is a subset of the first. So $H$ is a free factor of $K$.
+
+  *Avoiding $g$.* In statement 2 the word $g$ is read from $v_0$ in $\Delta'$ to the vertex $Hg \ne H$. The same walk lies in $\Delta^{\ast}$, so $v_0 \cdot g \ne v_0$ there, and $g \notin K$ by statement 4 of [[grp.free.walks-in-folded-graphs]]. $\blacksquare$
+source:
+  path: lessons/groups/free/14-schreier-index-formula.md
+  first: 667
+  last: 685
+cited_uses:
+- atom: grp.free.basis-from-spanning-tree
+  citation: '[[grp.free.core-graph]], statements 1 and 3; [[grp.free.folded-graph-embeds]], statement
+    2; [[grp.free.spanning-tree]]; [[grp.free.basis-from-spanning-tree]]; [[grp.free.walks-in-folded-graphs]].'
+- atom: grp.free.core-graph
+  citation: '[[grp.free.core-graph]], statements 1 and 3; [[grp.free.folded-graph-embeds]], statement
+    2; [[grp.free.spanning-tree]]; [[grp.free.basis-from-spanning-tree]]; [[grp.free.walks-in-folded-graphs]].'
+- atom: grp.free.folded-graph-embeds
+  citation: '[[grp.free.core-graph]], statements 1 and 3; [[grp.free.folded-graph-embeds]], statement
+    2; [[grp.free.spanning-tree]]; [[grp.free.basis-from-spanning-tree]]; [[grp.free.walks-in-folded-graphs]].'
+- atom: grp.free.spanning-tree
+  citation: '[[grp.free.core-graph]], statements 1 and 3; [[grp.free.folded-graph-embeds]], statement
+    2; [[grp.free.spanning-tree]]; [[grp.free.basis-from-spanning-tree]]; [[grp.free.walks-in-folded-graphs]].'
+- atom: grp.free.walks-in-folded-graphs
+  citation: '[[grp.free.core-graph]], statements 1 and 3; [[grp.free.folded-graph-embeds]], statement
+    2; [[grp.free.spanning-tree]]; [[grp.free.basis-from-spanning-tree]]; [[grp.free.walks-in-folded-graphs]].'
+legacy_target: grp.free.finite-index-completion
+references:
+- grp.free.basis-from-spanning-tree
+- grp.free.core-graph
+- grp.free.folded-graph-embeds
+- grp.free.spanning-tree
+- grp.free.walks-in-folded-graphs
+- tech.extend-a-partial-permutation
+annotations:
+  uses_note:
+  - '[[grp.free.core-graph]], statements 1 and 3; [[grp.free.folded-graph-embeds]], statement 2; [[grp.free.spanning-tree]];
+    [[grp.free.basis-from-spanning-tree]]; [[grp.free.walks-in-folded-graphs]].'
+  packaging:
+  - Direct, by construction. The technique is [[tech.extend-a-partial-permutation]]. Only one proof is
+    given; the finiteness of the core is what makes the extension possible, and the lesson found no route
+    that avoids it.

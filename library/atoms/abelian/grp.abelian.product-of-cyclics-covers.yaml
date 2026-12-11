@@ -1,0 +1,18 @@
+id: grp.abelian.product-of-cyclics-covers
+kind: statement
+cluster: abelian
+status: draft
+body: |-
+  **Theorem (the product of the cyclic subgroups covers the group).** Let $G$ be an abelian group and let $g_1, \dots, g_n \in G$.
+
+  1. $\langle g_1, \dots, g_n \rangle$ is the set of all products $g_1^{k_1} g_2^{k_2} \cdots g_n^{k_n}$ with $k_1, \dots, k_n \in \mathbb{Z}$.
+  2. The map $\mu : \langle g_1 \rangle \times \cdots \times \langle g_n \rangle \to G$, $\mu(x_1, \dots, x_n) = x_1 x_2 \cdots x_n$, from the direct product of the cyclic subgroups, is a homomorphism with image $\langle g_1, \dots, g_n \rangle$.
+  3. The map $\varphi : \mathbb{Z}^n \to G$, $\varphi(k_1, \dots, k_n) = g_1^{k_1} \cdots g_n^{k_n}$, is a homomorphism with image $\langle g_1, \dots, g_n \rangle$.
+
+  Commutativity is used in every part: without it the products in part 1 need not be closed under multiplication, and $\mu$ and $\varphi$ are homomorphisms only when the $g_i$ commute with one another. A witness for the first failure: let $s$ and $t$ be the maps $s(x) = -x$ and $t(x) = 1 - x$ of $\mathbb{Z}$, each its own inverse, which generate the infinite dihedral group ([[grp.abelian.false-torsion-generators-finite-nonabelian]]). Since $s^2 = t^2 = \mathrm{id}$, the products $s^a t^b$ with $a, b \in \mathbb{Z}$ are the four maps $\mathrm{id}$, $s$, $t$ and $st$, where $st$ is $x \mapsto x - 1$. The product $ts$ of two of them is $x \mapsto x + 1$, which is none of the four, so these products are not closed under multiplication. (In $S_3$, with $\rho$ a $3$-cycle and $\tau$ a transposition, the products $\rho^a \tau^b$ happen to be all of $S_3$, so they are closed, but $\mu$ is still not a homomorphism, since $\tau\rho \ne \rho\tau$.)
+source:
+  path: lessons/groups/abelian/02-generators.md
+  first: 101
+  last: 109
+references:
+- grp.abelian.false-torsion-generators-finite-nonabelian

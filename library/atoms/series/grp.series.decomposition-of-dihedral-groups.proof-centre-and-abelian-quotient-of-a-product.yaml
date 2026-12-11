@@ -1,0 +1,68 @@
+id: grp.series.decomposition-of-dihedral-groups.proof-centre-and-abelian-quotient-of-a-product
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof B of part 1: compare the centre and the largest abelian quotient with those of a product.**
+
+  *Idea.* The centre and the abelianisation of $H \times K$ are the products of those of $H$ and $K$. In $D_n$ the centre has order at most $2$ and the abelianisation has order $2$ or $4$, which leaves almost no room for two factors.
+
+  Let $n \ge 3$, $G = D_n$, and suppose $G = H \times K$ with $H \ne 1$, $K \ne 1$. Write $X'$ for the derived subgroup of a group $X$.
+
+  *Three facts about a decomposition.* (F1) $Z(G) = Z(H) \times Z(K)$ ([[grp.series.direct-factors-and-normality]], part 4), so $|Z(G)| = |Z(H)||Z(K)|$. (F2) $G' = H' \times K'$, by part 4 of [[grp.products.centre-of-product]] carried to $G$ by the multiplication map; and then $G/G' \cong H/H' \times K/K'$ by [[grp.products.quotient-of-internal-product]]. (F3) $H \cong G/K$ ([[grp.products.direct-factor-quotient]], part 1).
+
+  *One fact about $D_n$.* (F4) Every subgroup $X \ne 1$ of $D_n$ has $X' \ne X$. Indeed $X/(X \cap \langle r \rangle) \cong X\langle r \rangle / \langle r \rangle$ ([[grp.homs.second-isomorphism]]), a subgroup of $G/\langle r \rangle$, which has order $2$. If $X \cap \langle r \rangle \ne X$, the quotient $X/(X \cap \langle r \rangle)$ has order $2$ and is abelian, so $X' \le X \cap \langle r \rangle \ne X$. If $X \cap \langle r \rangle = X$, then $X$ is a subgroup of the abelian group $\langle r \rangle$, so $X' = 1 \ne X$.
+
+  *The argument.* By (F4), $|H/H'| \ge 2$ and $|K/K'| \ge 2$. By (F2), $|G/G'| \ge 4$. By [[grp.zoo.dn-derived-subgroup-and-quotients]], $|G/G'|$ is $2$ for odd $n$ and $4$ for even $n$. So $n$ is even, and $|H/H'| = |K/K'| = 2$.
+
+  For even $n$, $|Z(G)| = 2$ ([[grp.zoo.dn-centre]]). By (F1) one of the factors has trivial centre; name it $K$. Since $K \ne 1$ and $Z(K) = 1$, $K$ is not abelian, so $K \not\le \langle r \rangle$. As $\langle r \rangle$ has index $2$ in $G$, the subgroup $K\langle r \rangle$ is $G$. By (F3) and [[grp.homs.second-isomorphism]],
+
+  $$H \cong G/K = \langle r \rangle K / K \cong \langle r \rangle / (\langle r \rangle \cap K),$$
+
+  a cyclic group. So $H$ is abelian, $H' = 1$, and $|H| = |H/H'| = 2$. Then $H = Z(H) \le Z(G)$ by (F1), and both have order $2$: $H = Z(G) = \langle r^{n/2} \rangle$.
+
+  By (F2), $G' = H' \times K' = K' \le K$. By [[grp.zoo.dn-derived-subgroup-and-quotients]], $G' = \langle r^2 \rangle$. So $\langle r^2 \rangle \le K$, and $H \cap K = 1$ gives $r^{n/2} \notin \langle r^2 \rangle$. As in Proof A this means that $n/2$ is odd.
+
+  So a decomposable $D_n$ has $n \equiv 2 \pmod 4$. The converse is the explicit decomposition of Proof A. $\blacksquare$
+source:
+  path: lessons/groups/series/11-indecomposable-groups.md
+  first: 491
+  last: 518
+cited_uses:
+- atom: grp.homs.second-isomorphism
+  citation: '[[grp.series.direct-factors-and-normality]]; [[grp.products.centre-of-product]]; [[grp.products.quotient-of-internal-product]];
+    [[grp.products.direct-factor-quotient]]; [[grp.homs.second-isomorphism]]; [[grp.zoo.dn-centre]]; [[grp.zoo.dn-derived-subgroup-and-quotients]].'
+- atom: grp.products.centre-of-product
+  citation: '[[grp.series.direct-factors-and-normality]]; [[grp.products.centre-of-product]]; [[grp.products.quotient-of-internal-product]];
+    [[grp.products.direct-factor-quotient]]; [[grp.homs.second-isomorphism]]; [[grp.zoo.dn-centre]]; [[grp.zoo.dn-derived-subgroup-and-quotients]].'
+- atom: grp.products.direct-factor-quotient
+  citation: '[[grp.series.direct-factors-and-normality]]; [[grp.products.centre-of-product]]; [[grp.products.quotient-of-internal-product]];
+    [[grp.products.direct-factor-quotient]]; [[grp.homs.second-isomorphism]]; [[grp.zoo.dn-centre]]; [[grp.zoo.dn-derived-subgroup-and-quotients]].'
+- atom: grp.products.quotient-of-internal-product
+  citation: '[[grp.series.direct-factors-and-normality]]; [[grp.products.centre-of-product]]; [[grp.products.quotient-of-internal-product]];
+    [[grp.products.direct-factor-quotient]]; [[grp.homs.second-isomorphism]]; [[grp.zoo.dn-centre]]; [[grp.zoo.dn-derived-subgroup-and-quotients]].'
+- atom: grp.series.direct-factors-and-normality
+  citation: '[[grp.series.direct-factors-and-normality]]; [[grp.products.centre-of-product]]; [[grp.products.quotient-of-internal-product]];
+    [[grp.products.direct-factor-quotient]]; [[grp.homs.second-isomorphism]]; [[grp.zoo.dn-centre]]; [[grp.zoo.dn-derived-subgroup-and-quotients]].'
+- atom: grp.zoo.dn-centre
+  citation: '[[grp.series.direct-factors-and-normality]]; [[grp.products.centre-of-product]]; [[grp.products.quotient-of-internal-product]];
+    [[grp.products.direct-factor-quotient]]; [[grp.homs.second-isomorphism]]; [[grp.zoo.dn-centre]]; [[grp.zoo.dn-derived-subgroup-and-quotients]].'
+- atom: grp.zoo.dn-derived-subgroup-and-quotients
+  citation: '[[grp.series.direct-factors-and-normality]]; [[grp.products.centre-of-product]]; [[grp.products.quotient-of-internal-product]];
+    [[grp.products.direct-factor-quotient]]; [[grp.homs.second-isomorphism]]; [[grp.zoo.dn-centre]]; [[grp.zoo.dn-derived-subgroup-and-quotients]].'
+legacy_target: grp.series.decomposition-of-dihedral-groups
+references:
+- grp.homs.second-isomorphism
+- grp.products.centre-of-product
+- grp.products.direct-factor-quotient
+- grp.products.quotient-of-internal-product
+- grp.series.direct-factors-and-normality
+- grp.zoo.dn-centre
+- grp.zoo.dn-derived-subgroup-and-quotients
+- tech.read-invariants-of-a-product-factorwise
+annotations:
+  uses_note:
+  - '[[grp.series.direct-factors-and-normality]]; [[grp.products.centre-of-product]]; [[grp.products.quotient-of-internal-product]];
+    [[grp.products.direct-factor-quotient]]; [[grp.homs.second-isomorphism]]; [[grp.zoo.dn-centre]]; [[grp.zoo.dn-derived-subgroup-and-quotients]].'
+  packaging:
+  - Direct; the technique is [[tech.read-invariants-of-a-product-factorwise]] (proposed).

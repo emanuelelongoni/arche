@@ -1,0 +1,24 @@
+id: grp.products.affine-group-classes
+kind: statement
+cluster: products
+status: draft
+body: |-
+  **Theorem (fixed points and conjugacy classes in the affine group of a line).** Let $F$ be a field and $G = \operatorname{Aff}(F)$.
+
+  1. A translation other than the identity fixes no point of $F$. Every $f_{a,b}$ with $a \ne 1$ fixes exactly one point, namely $b/(1 - a)$.
+  2. Two elements of $G$ that are conjugate have the same multiplier. The conjugacy classes of $G$ are: the identity alone; the set of all translations other than the identity; and, for each $a \in F^\times$ with $a \ne 1$, the set of all maps with multiplier $a$.
+  3. If $F = \mathbb{F}_q$, the classes have sizes $1$, $q - 1$, and $q$ repeated $q - 2$ times. There are $q$ classes, and the class equation is $q(q - 1) = 1 + (q - 1) + (q - 2)\, q$.
+  4. For $a \ne 1$, the order of $f_{a,b}$ is the order of $a$ in $F^\times$. If $F$ has characteristic $p > 0$, every translation other than the identity has order $p$; if $F$ has characteristic $0$, it has infinite order.
+
+  The fixed-point formula uses the inverse of $1 - a$. In a field this exists whenever $a \ne 1$. Over a ring such as $\mathbb{Z}/8$, a nonzero $1 - a$ can be a nonunit ([[grp.products.false-affine-fixed-point-over-rings]]).
+source:
+  path: lessons/groups/products/10-semidirect-families.md
+  first: 287
+  last: 296
+references:
+- grp.products.false-affine-fixed-point-over-rings
+relations:
+- relation: contrasts-with
+  target: grp.products.false-affine-fixed-point-over-rings
+  reason: The unique fixed point of a map with multiplier other than 1 needs division by 1 - a, which
+    a ring such as Z/4 does not allow.

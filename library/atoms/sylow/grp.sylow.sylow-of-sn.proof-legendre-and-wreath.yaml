@@ -1,0 +1,57 @@
+id: grp.sylow.sylow-of-sn.proof-legendre-and-wreath
+kind: proof
+cluster: sylow
+status: draft
+body: |-
+  **Proof A of the theorem on symmetric groups: count the factors $p$ by divisibility, then nest cyclic shifts in blocks.**
+
+  *Idea.* Count the factors $p$ in $n!$ by sorting the numbers $1, \dots, n$ according to the powers of $p$ that divide them. Then build a subgroup with exactly that many factors $p$ in its order by shifting blocks of points inside blocks.
+
+  *Step 1: part 1.* For $1 \le m \le n$, $v_p(m)$ is the number of $i \ge 1$ with $p^i \mid m$. So $e = v_p(n!) = \sum_{m=1}^{n} v_p(m)$ counts the pairs $(m, i)$ with $1 \le m \le n$, $i \ge 1$ and $p^i \mid m$. Counting the same pairs by $i$ instead: for each $i$ there are $\lfloor n/p^i \rfloor$ multiples of $p^i$ among $1, \dots, n$. So $e = \sum_{i \ge 1} \lfloor n/p^i \rfloor$. Now write $n = \sum_j a_j p^j$. For $i \ge 1$,
+
+  $$\frac{n}{p^i} = \sum_{j \ge i} a_j p^{j-i} + \frac{1}{p^i} \sum_{j < i} a_j p^j , \qquad 0 \le \sum_{j < i} a_j p^j \le \sum_{j<i} (p-1) p^j = p^i - 1 ,$$
+
+  so $\lfloor n/p^i \rfloor = \sum_{j \ge i} a_j p^{j-i}$. Summing over $i$ and collecting the terms with the same $j$,
+
+  $$e = \sum_{i \ge 1} \sum_{j \ge i} a_j p^{j-i} = \sum_j a_j \left( p^{j-1} + p^{j-2} + \dots + 1 \right) = \sum_j a_j \frac{p^j - 1}{p - 1} = \frac{n - s_p(n)}{p - 1} .$$
+
+  *Step 2: $W_k$ is a group.* (i) *Composites.* Let $g$ have data $f_1, \dots, f_k$ and $h$ data $h_1, \dots, h_k$. Put $y = h(x)$, so $y_j = x_j + h_j(x_1, \dots, x_{j-1})$; then $y_1, \dots, y_{j-1}$ depend only on $x_1, \dots, x_{j-1}$. The $j$-th digit of $g(y)$ is $y_j + f_j(y_1, \dots, y_{j-1}) = x_j + h_j(x_1, \dots, x_{j-1}) + f_j(y_1, \dots, y_{j-1})$, which is $x_j$ plus a function of $x_1, \dots, x_{j-1}$. So $gh$ is triangular. (ii) *Inverses.* Given $z = g(x)$, the digits of $x$ are recovered in turn: $x_1 = z_1 - f_1$, then $x_2 = z_2 - f_2(x_1)$, and so on, each $x_j$ being $z_j$ minus a function of $x_1, \dots, x_{j-1}$, which are themselves functions of $z_1, \dots, z_{j-1}$. So $g$ is a bijection of the $p^k$ points, and $g^{-1}$ is triangular. (iii) The identity is triangular, with every $f_j = 0$. So $W_k$ is a subgroup of $S_{p^k}$.
+
+  *Step 3: the order of $W_k$.* A triangular map determines its data, since $f_j(x_1, \dots, x_{j-1})$ is the $j$-th digit of $g(x)$ minus $x_j$. The function $f_j$ is any map from a set of $p^{j-1}$ elements to $\mathbb{Z}/p$, so there are $p^{p^{j-1}}$ choices for it. Hence $|W_k| = \prod_{j=1}^{k} p^{p^{j-1}} = p^{1 + p + \dots + p^{k-1}}$. By Step 1 for $n = p^k$, whose only non-zero digit is $a_k = 1$, the largest power of $p$ dividing $(p^k)!$ is $p^{1 + p + \dots + p^{k-1}}$. So $W_k$ is a Sylow $p$-subgroup of $S_{p^k}$ by part (c) of [[grp.sylow.first-facts]].
+
+  *Step 4: part 3.* Write a point as $(t, y)$, where $t = x_1$ is its block and $y = (x_2, \dots, x_k)$. A triangular map $g$ sends $(t, y)$ to $(t + f_1, h_t(y))$, where $h_t(y_1, \dots, y_{k-1}) = (y_1 + f_2(t),\ y_2 + f_3(t, y_1),\ \dots)$ is a triangular map on $k - 1$ digits, an element of $W_{k-1}$. Conversely, given $u \in \mathbb{Z}/p$ and elements $h_0, \dots, h_{p-1}$ of $W_{k-1}$, the map $(t, y) \mapsto (t + u, h_t(y))$ is triangular: take $f_1 = u$ and let $f_{j+1}(t, y_1, \dots, y_{j-1})$ be the shift that $h_t$ adds to its $j$-th digit. So $W_k$ is exactly the set of such maps, and there are $p \cdot |W_{k-1}|^p$ of them. For the generators: let $c$ be the shift $(t, y) \mapsto (t + 1, y)$, and for $h \in W_{k-1}$ let $h^{(0)}$ act as $h$ on block $0$ and fix the other blocks. Then $c^t h^{(0)} c^{-t}$ acts as $h$ on block $t$ and fixes the others, so products of these give every map $(t, y) \mapsto (t, h_t(y))$, and composing with a power of $c$ gives every element of $W_k$.
+
+  *Step 5: part 4.* Copies of the groups $W_j$ acting on disjoint blocks commute with one another, and an element of the group $P$ they generate is the product of its restrictions to the blocks, each of which lies in the copy on that block. So $P$ is the direct product of the copies and, by Step 3 and Step 1,
+
+  $$|P| = \prod_j |W_j|^{a_j} = p^{\sum_j a_j (1 + p + \dots + p^{j-1})} = p^e .$$
+
+  So $P$ is a Sylow $p$-subgroup of $S_n$. Every Sylow $p$-subgroup is $\sigma P \sigma^{-1}$ for some $\sigma \in S_n$ ([[grp.sylow.conjugacy]]). Conjugating by $\sigma$ relabels points ([[grp.permutations.conjugacy-is-cycle-type]]): $\sigma P \sigma^{-1}$ is the subgroup built in the same way from the blocks $\sigma(\text{block})$, each numbered by carrying the numbering of the old block across by $\sigma$. $\blacksquare$
+source:
+  path: lessons/groups/sylow/05-sylow-in-concrete-groups.md
+  first: 181
+  last: 208
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.sylow.first-facts]], [[grp.sylow.conjugacy]], [[grp.permutations.conjugacy-is-cycle-type]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.permutations.conjugacy-is-cycle-type
+  citation: '[[grp.sylow.first-facts]], [[grp.sylow.conjugacy]], [[grp.permutations.conjugacy-is-cycle-type]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.sylow.conjugacy
+  citation: '[[grp.sylow.first-facts]], [[grp.sylow.conjugacy]], [[grp.permutations.conjugacy-is-cycle-type]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.sylow.first-facts
+  citation: '[[grp.sylow.first-facts]], [[grp.sylow.conjugacy]], [[grp.permutations.conjugacy-is-cycle-type]],
+    [[grp.cosets.lagrange]].'
+legacy_target: grp.sylow.sylow-of-sn
+references:
+- grp.cosets.lagrange
+- grp.permutations.conjugacy-is-cycle-type
+- grp.sylow.conjugacy
+- grp.sylow.first-facts
+annotations:
+  uses_note:
+  - '[[grp.sylow.first-facts]], [[grp.sylow.conjugacy]], [[grp.permutations.conjugacy-is-cycle-type]],
+    [[grp.cosets.lagrange]].'
+  packaging:
+  - 'Direct: a double count for part 1, then a construction checked against it.'

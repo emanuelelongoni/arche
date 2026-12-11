@@ -1,0 +1,38 @@
+id: x.grp.order.zorn-equivalents.15.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  (a) Let $\mathcal{J}$ be the set of *partial injections*: subsets $g \subseteq A \times B$ in which no two different pairs share a first entry or share a second entry. Order it by inclusion; $\varnothing \in \mathcal{J}$. If $\mathcal{K}$ is a chain of $\mathcal{J}$, any two pairs of $\bigcup \mathcal{K}$ lie in one member, so $\bigcup \mathcal{K} \in \mathcal{J}$. By Zorn's lemma ([[grp.order.zorn]]) there is a maximal $g \in \mathcal{J}$. If some $a \in A$ were the first entry of no pair of $g$ and some $b \in B$ the second entry of no pair of $g$, then $g \cup \lbrace (a, b) \rbrace$ would be a larger partial injection. So either every $a \in A$ is a first entry, and then $g$ is the graph of an injective map $A \to B$; or every $b \in B$ is a second entry, and then the set of reversed pairs $(b, a)$, $(a, b) \in g$, is the graph of an injective map $B \to A$.
+
+  (b) Define $x_n$ by recursion on $n$: $x_n$ is the least element of $X \setminus \lbrace x_0, \dots, x_{n-1} \rbrace$. That set is non-empty, since otherwise $X = \lbrace x_0, \dots, x_{n-1} \rbrace$ would be finite; so $x_n$ is defined, by a rule, with no choice. Each $x_n$ differs from the earlier terms by construction, so $n \mapsto x_n$ is injective.
+source:
+  path: lessons/groups/order/08-zorn-equivalents.md
+  first: 929
+  last: 947
+solves: x.grp.order.zorn-equivalents.15
+techniques:
+- atom: tech.finitely-many-elements-lie-in-one-member
+  citation: '(a) [[tech.take-a-maximal-object-by-zorn]], with partial injections ordered by extension
+    (a move not yet in the registry) and [[tech.finitely-many-elements-lie-in-one-member]]. (b) None from
+    the registry: a recursion on $\mathbb{N}$ in which the well-ordering replaces each choice by "the
+    least".'
+- atom: tech.take-a-maximal-object-by-zorn
+  citation: '(a) [[tech.take-a-maximal-object-by-zorn]], with partial injections ordered by extension
+    (a move not yet in the registry) and [[tech.finitely-many-elements-lie-in-one-member]]. (b) None from
+    the registry: a recursion on $\mathbb{N}$ in which the well-ordering replaces each choice by "the
+    least".'
+references:
+- grp.order.eg-choice-by-a-rule
+- grp.order.every-set-a-group
+- grp.order.zorn
+- tech.finitely-many-elements-lie-in-one-member
+- tech.take-a-maximal-object-by-zorn
+annotations:
+  technique_note:
+  - '(a) [[tech.take-a-maximal-object-by-zorn]], with partial injections ordered by extension (a move
+    not yet in the registry) and [[tech.finitely-many-elements-lie-in-one-member]]. (b) None from the
+    registry: a recursion on $\mathbb{N}$ in which the well-ordering replaces each choice by "the least".'
+  related_uses:
+  - Exercise 11 (partial choice functions); the proof of statement 1 of [[grp.order.every-set-a-group]],
+    which uses (b); [[grp.order.eg-choice-by-a-rule]].

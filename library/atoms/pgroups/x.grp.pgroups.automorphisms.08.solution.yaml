@@ -1,0 +1,31 @@
+id: x.grp.pgroups.automorphisms.08.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  (a) $G$ is abelian, so $\Phi(G) = G^p = \langle x^p \rangle$ (the remark after [[grp.pgroups.frattini-of-p-group]]), and $d(G) = 1$. Every automorphism is $\alpha_k \colon g \mapsto g^k$ for a unit $k$ modulo $p^n$ ([[grp.homs.aut-of-cyclic]]). If $\alpha_k \in K$ then $x^k \in x\Phi(G)$, so $x^{k-1} \in \langle x^p \rangle$, so $p$ divides $k - 1$. Conversely if $k = 1 + pl$ then $\alpha_k(g) = g \cdot (g^l)^p \in g\Phi(G)$ for every $g$. The residues modulo $p^n$ that are $\equiv 1 \pmod p$ number $p^{n-1}$, and all are units. So $\lvert K \rvert = p^{n-1}$, which is the bound $p^{d(n-d)}$ with $d = 1$: the bound is attained.
+
+  (b) **Answer.** $K$ is cyclic exactly when $p$ is odd or $n \le 2$.
+
+  Under the isomorphism $k \mapsto \alpha_k$ from the units $U(p^n)$, $K$ corresponds to the subgroup of residues $\equiv 1 \pmod p$. For odd $p$ this subgroup is $\langle 1 + p \rangle$, by part 2 of [[grp.pgroups.units-mod-prime-power]]: cyclic. For $p = 2$ every odd residue is $\equiv 1 \pmod 2$, so $K$ is all of $U(2^n)$: trivial for $n = 1$, of order $2$ for $n = 2$, and $\langle -1 \rangle \times \langle 5 \rangle \cong C_2 \times C_{2^{n-2}}$ for $n \ge 3$ by part 3 of the same theorem. The last is not cyclic: it has the three elements $(-1, 1)$, $(1, 5^{2^{n-3}})$ and their product of order $2$, and a cyclic group has at most one element of order $2$.
+source:
+  path: lessons/groups/pgroups/14-automorphisms.md
+  first: 818
+  last: 838
+solves: x.grp.pgroups.automorphisms.08
+techniques: []
+references:
+- grp.homs.aut-of-cyclic
+- grp.homs.units-mod-odd-prime-power
+- grp.homs.units-mod-power-of-two
+- grp.pgroups.cyclic-maximal-subgroup
+- grp.pgroups.frattini-of-p-group
+- grp.pgroups.units-mod-prime-power
+annotations:
+  technique_note:
+  - None from the registry. The solution reads $K$ off its definition and quotes the structure of the
+    units.
+  related_uses:
+  - '[[grp.homs.units-mod-odd-prime-power]] and [[grp.homs.units-mod-power-of-two]] prove the structure
+    of the units in the cluster on homomorphisms. For $p = 2$ and $n \ge 3$, the three automorphisms of
+    order $2$ of $C_{2^n}$ are what produces the dihedral, semidihedral and modular groups of [[grp.pgroups.cyclic-maximal-subgroup]].'

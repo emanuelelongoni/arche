@@ -1,0 +1,19 @@
+id: tech.lift-from-a-quotient.false-lift-over-a-subgroup-that-is-not-normal.witness
+kind: witness
+cluster: techniques
+status: draft
+body: |-
+  $G = A_4$ and $H = \langle (1\,2\,3) \rangle$, of index $4$. A subgroup of index $2$ containing $H$ would have order $6$, and $A_4$ has no subgroup of order $6$ ([[grp.permutations.a4-no-subgroup-of-order-6]]). This is the smallest witness. The order of $G$ is $4 \lvert H \rvert$. If $\lvert G \rvert = 4$, then $H = \lbrace e \rbrace$ is normal. If $\lvert G \rvert = 8$, then $H \ne G$ lies in a maximal subgroup, which has index $2$ by [[grp.pgroups.maximal-subgroups]]. If $\lvert G \rvert = 12$, then $\lvert H \rvert = 3$; among the five groups of order $12$ ([[grp.classification.order-12]]) a subgroup of order $3$ is normal except in $A_4$. The check script confirms the cases of order $8$ and $12$ subgroup by subgroup.
+
+  *The step that breaks.* $H$ is not normal ($(1\,2)(3\,4)$ conjugates $(1\,2\,3)$ to $(1\,4\,2)$, which is not in $H$), so the cosets of $H$ do not form a group and there is no quotient to solve the problem in. Passing to the largest normal subgroup inside $H$, its core ([[grp.cosets.core]]), does not help here: the core of $H$ is trivial, and the quotient by it is $A_4$ again. The subgroups containing a non-normal $H$ are described instead by the action of $G$ on the cosets of $H$, through its blocks ([[grp.permutations.primitive-iff-stabiliser-maximal]]).
+source:
+  path: lessons/techniques/lift-from-a-quotient.md
+  first: 185
+  last: 195
+refutes: tech.lift-from-a-quotient.false-lift-over-a-subgroup-that-is-not-normal
+references:
+- grp.classification.order-12
+- grp.cosets.core
+- grp.permutations.a4-no-subgroup-of-order-6
+- grp.permutations.primitive-iff-stabiliser-maximal
+- grp.pgroups.maximal-subgroups

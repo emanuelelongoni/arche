@@ -1,0 +1,17 @@
+id: grp.abelian.false-quotient-is-a-subgroup-nonabelian.witness
+kind: witness
+cluster: abelian
+status: draft
+body: |-
+  $Q_8 = \lbrace \pm 1, \pm i, \pm j, \pm k \rbrace$ ([[grp.zoo.q8]]). Its centre $Z = \lbrace 1, -1 \rbrace$ is normal, and every square in $Q_8$ is $1$ or $-1$, so every element of $Q_8 / Z$ has order at most $2$: $Q_8 / Z$ has three elements of order $2$ and is isomorphic to $V_4$. But $-1$ is the only element of order $2$ in $Q_8$, so no subgroup of $Q_8$ has three elements of order $2$, and none is isomorphic to $V_4$. In the other direction, $\langle i \rangle \cong C_4$ is a subgroup, and the only quotient of order $4$ is $Q_8 / Z \cong V_4$, because $Z$ is the only subgroup of order $2$; so $C_4$ is a subgroup that is not isomorphic to any quotient. The counts fail too: $Q_8$ has one subgroup of order $2$ and three of index $2$.
+
+  *Where the argument fails.* Proof A of [[grp.abelian.subgroups-and-quotients-match]] starts from an isomorphism $Q_8 \to \widehat{Q_8}$, and there is none: $Q_8$ has only four characters. Indeed $i j i^{-1} j^{-1} = k (-i)(-j) = k i j = -1$, so for every character $\chi$, $\chi(-1) = \chi(i)\chi(j)\chi(i)^{-1}\chi(j)^{-1} = 1$; every character is trivial on $Z$ and is one of the four characters of $Q_8 / Z \cong V_4$. Further back, Proof A of [[grp.abelian.character-extension]] fails at step (a): with $L = \langle i \rangle$ and $x = j$, the product $(i j)(i j) = k^2 = -1$ is not $i^2 j^2 = 1$. The character of $\langle i \rangle$ sending $i$ to the complex number $i$ does not extend, since it is $-1$ at $-1$.
+source:
+  path: lessons/groups/abelian/08-characters.md
+  first: 564
+  last: 572
+refutes: grp.abelian.false-quotient-is-a-subgroup-nonabelian
+references:
+- grp.abelian.character-extension
+- grp.abelian.subgroups-and-quotients-match
+- grp.zoo.q8

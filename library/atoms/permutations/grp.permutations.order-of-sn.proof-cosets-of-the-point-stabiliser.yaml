@@ -1,0 +1,69 @@
+id: grp.permutations.order-of-sn.proof-cosets-of-the-point-stabiliser
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  **Proof B of $|S_n| = n!$: cosets of the stabiliser of a point.**
+
+  *Idea.* The permutations fixing $n$ form a copy of $S_{n-1}$. Its left cosets are the $n$ sets "permutations sending $n$ to $i$", one for each point $i$. So $|S_n| = n\,|S_{n-1}|$.
+
+  Induction on $n$. For $n = 1$, the only map from a one-point set to itself is the identity, so $|S_1| = 1 = 1!$.
+
+  Let $n \ge 2$ and suppose $|S_{n-1}| = (n-1)!$. Let $H = \lbrace \sigma \in S_n : \sigma(n) = n \rbrace$.
+
+  *$H$ is a subgroup.* $e(n) = n$; if $\sigma(n) = n = \tau(n)$ then $\sigma\tau(n) = \sigma(n) = n$; and applying $\sigma^{-1}$ to $\sigma(n) = n$ gives $n = \sigma^{-1}(n)$. By the subgroup test ([[grp.foundations.subgroup]]) $H \le S_n$.
+
+  *$H$ is isomorphic to $S_{n-1}$.* An element $\sigma \in H$ maps $\lbrace 1, \dots, n-1 \rbrace$ into itself, because $\sigma$ is injective and already sends $n$ to $n$. It maps them onto themselves: a point $i \le n - 1$ is $\sigma(j)$ for some $j$, since $\sigma$ is surjective, and $j \ne n$ because $\sigma(n) = n \ne i$. So its restriction $\sigma'$ to these points is a permutation of them. The map $\sigma \mapsto \sigma'$ respects products, because restricting a composite is composing the restrictions. It has an inverse: extend a permutation of $\lbrace 1, \dots, n-1 \rbrace$ by $n \mapsto n$. So it is an isomorphism ([[grp.homs.homomorphism]]), and $|H| = |S_{n-1}| = (n-1)!$.
+
+  *The left cosets of $H$.* For each point $i$ let $T_i = \lbrace \sigma \in S_n : \sigma(n) = i \rbrace$. Each $T_i$ is non-empty: it contains $e$ if $i = n$ and the transposition $(i\,n)$ otherwise. Choose $\tau \in T_i$. If $\sigma \in T_i$ then $(\tau^{-1}\sigma)(n) = \tau^{-1}(i) = n$, so $\tau^{-1}\sigma \in H$ and $\sigma \in \tau H$. Conversely, if $h \in H$ then $(\tau h)(n) = \tau(n) = i$. So $T_i = \tau H$ is a left coset of $H$ ([[grp.cosets.coset]]), for any choice of $\tau \in T_i$. Conversely every left coset is one of the $T_i$: a left coset is $\sigma H$ for some $\sigma \in S_n$, and taking $\tau = \sigma$ above, with $i = \sigma(n)$, shows $\sigma H = T_{\sigma(n)}$. Every permutation $\sigma$ lies in exactly one $T_i$, namely $T_{\sigma(n)}$, so $T_1, \dots, T_n$ are disjoint, and being non-empty they are $n$ different sets. So the left cosets of $H$ are exactly $T_1, \dots, T_n$, and $[S_n : H] = n$ ([[grp.cosets.index]]).
+
+  By Lagrange's theorem ([[grp.cosets.lagrange]]), $|S_n| = [S_n : H]\,|H| = n \cdot (n-1)! = n!$. $\blacksquare$
+source:
+  path: lessons/groups/permutations/01-cycles.md
+  first: 193
+  last: 214
+cited_uses:
+- atom: grp.cosets.coset
+  citation: '[[grp.permutations.symmetric-group]], [[grp.permutations.cycle]] (the transposition $(i\,n)$
+    in $T_i$), [[grp.foundations.subgroup]], [[grp.homs.homomorphism]], [[grp.cosets.coset]], [[grp.cosets.index]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.cosets.index
+  citation: '[[grp.permutations.symmetric-group]], [[grp.permutations.cycle]] (the transposition $(i\,n)$
+    in $T_i$), [[grp.foundations.subgroup]], [[grp.homs.homomorphism]], [[grp.cosets.coset]], [[grp.cosets.index]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.permutations.symmetric-group]], [[grp.permutations.cycle]] (the transposition $(i\,n)$
+    in $T_i$), [[grp.foundations.subgroup]], [[grp.homs.homomorphism]], [[grp.cosets.coset]], [[grp.cosets.index]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.foundations.subgroup
+  citation: '[[grp.permutations.symmetric-group]], [[grp.permutations.cycle]] (the transposition $(i\,n)$
+    in $T_i$), [[grp.foundations.subgroup]], [[grp.homs.homomorphism]], [[grp.cosets.coset]], [[grp.cosets.index]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.homs.homomorphism
+  citation: '[[grp.permutations.symmetric-group]], [[grp.permutations.cycle]] (the transposition $(i\,n)$
+    in $T_i$), [[grp.foundations.subgroup]], [[grp.homs.homomorphism]], [[grp.cosets.coset]], [[grp.cosets.index]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.permutations.cycle
+  citation: '[[grp.permutations.symmetric-group]], [[grp.permutations.cycle]] (the transposition $(i\,n)$
+    in $T_i$), [[grp.foundations.subgroup]], [[grp.homs.homomorphism]], [[grp.cosets.coset]], [[grp.cosets.index]],
+    [[grp.cosets.lagrange]].'
+- atom: grp.permutations.symmetric-group
+  citation: '[[grp.permutations.symmetric-group]], [[grp.permutations.cycle]] (the transposition $(i\,n)$
+    in $T_i$), [[grp.foundations.subgroup]], [[grp.homs.homomorphism]], [[grp.cosets.coset]], [[grp.cosets.index]],
+    [[grp.cosets.lagrange]].'
+references:
+- grp.cosets.coset
+- grp.cosets.index
+- grp.cosets.lagrange
+- grp.foundations.subgroup
+- grp.homs.homomorphism
+- grp.permutations.cycle
+- grp.permutations.symmetric-group
+annotations:
+  uses_note:
+  - '[[grp.permutations.symmetric-group]], [[grp.permutations.cycle]] (the transposition $(i\,n)$ in $T_i$),
+    [[grp.foundations.subgroup]], [[grp.homs.homomorphism]], [[grp.cosets.coset]], [[grp.cosets.index]],
+    [[grp.cosets.lagrange]].'
+  packaging:
+  - Induction on $n$.
+proves: grp.permutations.order-of-sn

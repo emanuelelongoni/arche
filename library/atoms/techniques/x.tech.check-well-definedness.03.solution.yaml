@@ -1,0 +1,45 @@
+id: x.tech.check-well-definedness.03.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* Step 3 concludes that a rule written with a representative $g$ is a map, so the missing step must show that the output does not depend on $g$.
+
+  **The missing step.** Suppose $gH = g'H$. Then $g' = gh$ for some $h \in H$ ([[grp.cosets.coset-equality]]), so $g'^{-1} = h^{-1} g^{-1}$ and
+
+  $$H g'^{-1} = H h^{-1} g^{-1} = H g^{-1},$$
+
+  because $H h^{-1} = H$ for $h^{-1} \in H$. So the right coset assigned to $gH$ does not depend on the name $g$.
+
+  The check could also have been avoided: the set of inverses of the elements of $gH$ is $\lbrace h^{-1} g^{-1} : h \in H \rbrace = Hg^{-1}$, a description that uses the coset and no name of it. The rule $gH \mapsto Hg$, without the inverse, fails the check unless $H$ is normal ([[grp.order.false-left-coset-to-right-coset]]).
+source:
+  path: lessons/techniques/check-well-definedness.md
+  first: 296
+  last: 323
+solves: x.tech.check-well-definedness.03
+techniques:
+- atom: tech.check-well-definedness
+  citation: '[[tech.check-well-definedness]] and [[tech.turn-coset-equality-into-membership]]; [[tech.define-without-choosing]]
+    (a proposed technique, not yet in the registry) is the alternative.'
+- atom: tech.define-without-choosing
+  citation: '[[tech.check-well-definedness]] and [[tech.turn-coset-equality-into-membership]]; [[tech.define-without-choosing]]
+    (a proposed technique, not yet in the registry) is the alternative.'
+- atom: tech.turn-coset-equality-into-membership
+  citation: '[[tech.check-well-definedness]] and [[tech.turn-coset-equality-into-membership]]; [[tech.define-without-choosing]]
+    (a proposed technique, not yet in the registry) is the alternative.'
+references:
+- grp.actions.coset-action
+- grp.cosets.coset-equality
+- grp.cosets.index
+- grp.cosets.left-right-bijection
+- grp.order.false-left-coset-to-right-coset
+- tech.check-well-definedness
+- tech.define-without-choosing
+- tech.turn-coset-equality-into-membership
+annotations:
+  technique_note:
+  - '[[tech.check-well-definedness]] and [[tech.turn-coset-equality-into-membership]]; [[tech.define-without-choosing]]
+    (a proposed technique, not yet in the registry) is the alternative.'
+  related_uses:
+  - '[[grp.cosets.left-right-bijection]]; [[grp.cosets.index]], which needs this bijection to speak of
+    the index without saying which side; [[grp.actions.coset-action]].'

@@ -1,0 +1,33 @@
+id: grp.pgroups.unique-subgroup-of-order-p
+kind: statement
+cluster: pgroups
+status: draft
+body: |-
+  **Theorem ($p$-groups with one subgroup of order $p$).** Let $G$ be a group of order $p^n$ with $n \ge 1$. Then $G$ has exactly one subgroup of order $p$ if and only if
+
+  - $G$ is cyclic, or
+  - $p = 2$, $n \ge 3$ and $G$ is the generalised quaternion group $Q_{2^n}$.
+
+  The two cases exclude each other, because $Q_{2^n}$ is not abelian. In particular, for odd $p$ a $p$-group with exactly one subgroup of order $p$ is cyclic, and a $2$-group with exactly one involution is cyclic or generalised quaternion.
+
+  Where the hypotheses are used. That $G$ is a $p$-group is used to find a normal abelian subgroup that is its own centraliser, and to bring in the units modulo a prime power; for a group whose order is divisible by two primes, one subgroup of each prime order does not make the group cyclic or quaternion ([[grp.pgroups.false-unique-subgroups-of-prime-order-cyclic]]). Finiteness is needed already for abelian groups. The exception at $p = 2$ is one group for each order from $8$ on, not $Q_8$ alone ([[grp.pgroups.false-unique-involution-q8-or-cyclic]]).
+source:
+  path: lessons/groups/pgroups/12-unique-subgroup-of-order-p.md
+  first: 189
+  last: 198
+references:
+- grp.pgroups.false-unique-involution-q8-or-cyclic
+- grp.pgroups.false-unique-subgroups-of-prime-order-cyclic
+relations:
+- relation: uses
+  target: grp.pgroups.cyclic-maximal-subgroup
+  reason: The p-groups with one subgroup of order p are found by reducing to groups with a cyclic subgroup
+    of index p and reading the number of subgroups of order p off this classification.
+- relation: uses
+  target: grp.pgroups.cyclic-maximal-subgroup
+  reason: Proof A reduces to a group with a cyclic subgroup of index p and reads the answer off the classification
+    of those groups.
+- relation: generalises
+  target: grp.abelian.unique-subgroup-of-order-p-cyclic
+  reason: For an abelian p-group the theorem says that one subgroup of order p forces the group to be
+    cyclic; without commutativity the generalised quaternion groups appear.

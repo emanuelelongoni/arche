@@ -1,0 +1,28 @@
+id: x.grp.extensions.extension-problem.12.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** True.
+
+  *The middle groups.* A middle group has order $8$ and a normal subgroup of order $2$ with quotient $C_4$. Of the five groups of order $8$ ([[grp.classification.order-8]]): $C_2^3$ has exponent $2$, so no quotient $C_4$; in $D_4$ and $Q_8$ a normal subgroup of order $2$ is central, hence the centre, and the quotient by the centre is $V_4$ (every element squares into the centre). That leaves $C_8$, with $K = \langle 4 \rangle$, and $C_4 \times C_2$, with $K_1 = \langle (0, 1) \rangle$ or $K_2 = \langle (2, 1) \rangle$ (the quotient by $\langle (2, 0) \rangle$ is $V_4$).
+
+  *One class on each.* Use [[grp.extensions.count-classes-on-a-middle-group]] with $P = \operatorname{Aut}(C_2) \times \operatorname{Aut}(C_4)$, which has order $2$, its non-identity element being inversion on $C_4$. On $C_8$, the inversion $x \mapsto -x$ preserves $K$ and induces inversion on $C_8 / K \cong C_4$, so $\rho$ is onto and there is one class. On $C_4 \times C_2$, the homomorphism $\sigma$ with $\sigma(1, 0) = (1, 1)$ and $\sigma(0, 1) = (2, 1)$ is an automorphism (the images have orders $4$ and $2$, as a homomorphism from $C_4 \times C_2$ requires, and they generate, since $(1,1) + (2,1) = (3, 0)$), and it carries $K_1$ to $K_2$: one orbit of subgroups. The inversion of $C_4 \times C_2$ preserves $K_1$ and induces inversion on the quotient, $C_4$: one class. So each middle group carries exactly one class, and there are two classes in all.
+source:
+  path: lessons/groups/extensions/01-extension-problem.md
+  first: 660
+  last: 677
+solves: x.grp.extensions.extension-problem.12
+techniques: []
+references:
+- grp.classification.order-8
+- grp.extensions.central-extensions-of-cyclic
+- grp.extensions.count-classes-on-a-middle-group
+- grp.extensions.false-isomorphic-middle-groups-equivalent
+annotations:
+  technique_note:
+  - None from the registry. The solution lists the candidate middle groups and applies the count of classes
+    on each.
+  related_uses:
+  - '[[grp.extensions.false-isomorphic-middle-groups-equivalent]], where the same count gives more than
+    one class; [[grp.extensions.central-extensions-of-cyclic]] explains why both middle groups are abelian.'

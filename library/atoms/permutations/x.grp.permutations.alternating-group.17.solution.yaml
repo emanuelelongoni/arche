@@ -1,0 +1,41 @@
+id: x.grp.permutations.alternating-group.17.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  In both parts the two elements are even: a $3$-cycle, and a cycle of odd length ($n$ in (a), $n - 1$ in (b)). So they generate a subgroup $H$ of $A_n$, and it remains to find a known generating set of $A_n$ inside $H$.
+
+  (a) Let $c = (1\,2\,\dots\,n)$. For $0 \le k \le n - 3$, the conjugate $c^k (1\,2\,3) c^{-k}$ is $(c^k(1)\;c^k(2)\;c^k(3)) = (k{+}1\;\,k{+}2\;\,k{+}3)$ by [[grp.permutations.conjugation-relabels]]. So $H$ contains the cycles $(i\;\,i{+}1\;\,i{+}2)$ for $1 \le i \le n - 2$, which generate $A_n$ by part 2 of [[grp.permutations.smaller-generating-sets-of-an]].
+
+  (b) Let $d = (2\,3\,\dots\,n)$, which fixes $1$. For $0 \le k \le n - 3$, $d^k (1\,2\,3) d^{-k} = (1\;\,k{+}2\;\,k{+}3)$. So $H$ contains $u_j = (1\;\,j\;\,j{+}1)$ for $2 \le j \le n - 1$. We show by induction on $j$ that $(1\,2\,j) \in H$ for $3 \le j \le n$. For $j = 3$ it is a generator. If $(1\,2\,j) \in H$ with $3 \le j \le n - 1$, conjugate it by $u_j^{-1} = (1\;\,j{+}1\;\,j)$, which sends $1 \mapsto j + 1$, fixes $2$, and sends $j \mapsto 1$:
+
+  $$u_j^{-1}\,(1\,2\,j)\,u_j = (j{+}1\;\,2\;\,1) = (1\;\,j{+}1\;\,2) = (1\,2\;\,j{+}1)^{-1}.$$
+
+  So $(1\,2\;\,j{+}1) \in H$. By part 1 of [[grp.permutations.smaller-generating-sets-of-an]], $H = A_n$.
+
+  *Why the two cases differ.* For even $n$ the $n$-cycle is odd, so $(1\,2\,3)$ and $(1\,2\,\dots\,n)$ generate a subgroup containing an odd permutation; it is in fact all of $S_n$ for $n \ge 4$, which can be shown the same way.
+source:
+  path: lessons/groups/permutations/06-alternating-group.md
+  first: 935
+  last: 961
+solves: x.grp.permutations.alternating-group.17
+techniques:
+- atom: tech.conjugate-by-relabelling
+  citation: '[[tech.conjugate-by-relabelling]]: every conjugate is computed by moving the entries of the
+    cycle. [[tech.reach-a-known-generating-set]]: the conjugates build a generating set proved earlier.'
+- atom: tech.reach-a-known-generating-set
+  citation: '[[tech.conjugate-by-relabelling]]: every conjugate is computed by moving the entries of the
+    cycle. [[tech.reach-a-known-generating-set]]: the conjugates build a generating set proved earlier.'
+references:
+- grp.permutations.conjugation-relabels
+- grp.permutations.smaller-generating-sets-of-an
+- grp.permutations.transposition-and-n-cycle
+- tech.conjugate-by-relabelling
+- tech.reach-a-known-generating-set
+annotations:
+  technique_note:
+  - '[[tech.conjugate-by-relabelling]]: every conjugate is computed by moving the entries of the cycle.
+    [[tech.reach-a-known-generating-set]]: the conjugates build a generating set proved earlier.'
+  related_uses:
+  - '[[grp.permutations.transposition-and-n-cycle]] for the analogous pair generating $S_n$; [[grp.permutations.smaller-generating-sets-of-an]],
+    whose parts 1 and 2 are the targets here.'

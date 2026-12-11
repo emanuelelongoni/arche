@@ -1,0 +1,45 @@
+id: x.grp.free.rank.01.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  **Answer.**
+
+  | $G$ | $\mathrm{Hom}$ from $F_2$ | $\mathrm{Epi}$ from $F_2$ | $\mathrm{Hom}$ from $F_3$ | $\mathrm{Epi}$ from $F_3$ |
+  |---|---|---|---|---|
+  | $C_2$ | $4$ | $3$ | $8$ | $7$ |
+  | $C_4$ | $16$ | $12$ | $64$ | $56$ |
+  | $V_4$ | $16$ | $6$ | $64$ | $42$ |
+
+  By [[grp.free.homs-from-a-free-group]] there are $|G|^n$ homomorphisms, and the epimorphisms are the $n$-tuples that generate $G$. A tuple fails to generate exactly when all its entries lie in one proper subgroup.
+
+  *$C_2$.* The only proper subgroup is $\lbrace 0 \rbrace$, so $2^n - 1$ tuples generate.
+
+  *$C_4 = \lbrace 0, 1, 2, 3 \rbrace$.* The proper subgroups are $\lbrace 0 \rbrace$ and $\lbrace 0, 2 \rbrace$, and the first lies in the second. So a tuple fails to generate exactly when all entries lie in $\lbrace 0, 2 \rbrace$: $2^n$ tuples. That leaves $4^n - 2^n$, which is $12$ and $56$.
+
+  *$V_4$.* The proper subgroups are $\lbrace e \rbrace$ and three of order $2$, each pair of which meets in $\lbrace e \rbrace$. The tuples inside one subgroup of order $2$ number $2^n$, and two such sets of tuples share only the tuple with all entries $e$. So $3 \cdot 2^n - 2$ tuples fail to generate, and $4^n - 3 \cdot 2^n + 2$ generate: $6$ and $42$. As a check, $V_4$ is a vector space of dimension $2$ over $\mathbb{F}_2$, and a surjective linear map $\mathbb{F}_2^n \to \mathbb{F}_2^2$ is a choice of two linearly independent rows: $(2^n - 1)(2^n - 2)$, which is $6$ and $42$.
+source:
+  path: lessons/groups/free/06-rank.md
+  first: 416
+  last: 443
+solves: x.grp.free.rank.01
+techniques:
+- atom: tech.do-linear-algebra-over-fp
+  citation: '[[tech.do-linear-algebra-over-fp]], in the check for $V_4$ only: homomorphisms $F_n \to V_4$
+    become linear maps $\mathbb{F}_2^n \to \mathbb{F}_2^2$, and the surjective ones are counted as pairs
+    of independent rows. The main count reads the number of homomorphisms off the theorem and counts the
+    epimorphisms by listing the proper subgroups of the target.'
+references:
+- grp.free.finitely-many-subgroups-of-index-n
+- grp.free.homs-from-a-free-group
+- tech.do-linear-algebra-over-fp
+annotations:
+  technique_note:
+  - '[[tech.do-linear-algebra-over-fp]], in the check for $V_4$ only: homomorphisms $F_n \to V_4$ become
+    linear maps $\mathbb{F}_2^n \to \mathbb{F}_2^2$, and the surjective ones are counted as pairs of independent
+    rows. The main count reads the number of homomorphisms off the theorem and counts the epimorphisms
+    by listing the proper subgroups of the target.'
+  related_uses:
+  - The same count of tuples avoiding all proper subgroups gives the epimorphisms onto $D_4$, $Q_8$ and
+    $A_4$ in Exercise 5; counting homomorphisms to $S_n$ with transitive image counts subgroups of index
+    $n$ ([[grp.free.finitely-many-subgroups-of-index-n]]).

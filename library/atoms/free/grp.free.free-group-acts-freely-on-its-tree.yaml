@@ -1,0 +1,26 @@
+id: grp.free.free-group-acts-freely-on-its-tree
+kind: statement
+cluster: free
+status: draft
+body: |-
+  **Theorem (a free group acts freely on its tree).** Let $\mathcal{T}$ be the tree of reduced words of [[grp.free.tree-of-reduced-words]] (written $T$ there; in this lesson $T$ is kept for transversals): its vertices are the elements of $F = F(X)$, and $r$ is adjacent to $ry$ for every reduced word $r$ and letter $y \in X^{\pm}$ with $ry$ reduced.
+
+  1. The neighbours of a vertex $r$ are the products $ry$ in $F$, one for each letter $y \in X^{\pm}$, and they are different for different letters. So $\mathcal{T}$ is the Cayley graph of $F$ for the generating set $X$ ([[grp.free.cayley-graph]]), with the labels and directions of the edges forgotten: its edges are the sets $\lbrace g, gx \rbrace$ with $g \in F$ and $x \in X$, and different pairs $(g, x)$ give different edges.
+  2. $F$ acts on $\mathcal{T}$ by left multiplication, $g \cdot r = gr$, and this action is free.
+  3. Consequently every subgroup $H \le F$ acts freely on $\mathcal{T}$ by left multiplication. The orbit of a vertex $r$ under $H$ is the right coset $Hr$.
+source:
+  path: lessons/groups/free/13-nielsen-schreier.md
+  first: 178
+  last: 184
+references:
+- grp.free.cayley-graph
+- grp.free.tree-of-reduced-words
+relations:
+- relation: uses
+  target: grp.free.tree-of-reduced-words
+  reason: The tree on which the free group acts by left multiplication is the tree of reduced words, and
+    Exercise 15 shows that left multiplication by one letter is a graph automorphism of it with no fixed
+    vertex.
+- relation: uses
+  target: grp.free.paths-in-the-tree
+  reason: That left multiplication is an action by automorphisms of the tree is statement 1 there.

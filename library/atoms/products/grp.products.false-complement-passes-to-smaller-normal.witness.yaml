@@ -1,0 +1,15 @@
+id: grp.products.false-complement-passes-to-smaller-normal.witness
+kind: witness
+cluster: products
+status: draft
+body: |-
+  $D_4$ with $N = \langle r \rangle$, complemented by $\langle s \rangle$, and $M = \langle r^2 \rangle$, the centre, normal and contained in $N$. A complement of $M$ would have order $4$, but the three subgroups of order $4$, namely $\langle r \rangle$, $\lbrace e, r^2, s, r^2 s \rbrace$ and $\lbrace e, r^2, rs, r^3 s \rbrace$, all contain $r^2$. The abelian group $C_4 \times C_2$, with $N = C_4 \times 1$ and $M$ its subgroup of order $2$, is another witness of the same order. With $N$ a proper subgroup, no witness has order below $8$: the script checks every group of order at most $7$, which are the cyclic groups, $V_4$ and $S_3$ ([[grp.classification.order-up-to-7]]). If $N = G$ is allowed, $C_4$ is a witness, since $G$ always has the complement $\lbrace e \rbrace$.
+
+  *Where the argument fails.* To build a complement of $M$ one would combine a complement $H$ of $N$ with a complement $L$ of $M$ inside $N$. In $D_4$ there is no such $L$: $M$ has no complement even in $N = C_4$. And even when $L$ exists, the product $LH$ need not be a subgroup (Exercise 8).
+source:
+  path: lessons/groups/products/09-complements-and-splitting.md
+  first: 466
+  last: 474
+refutes: grp.products.false-complement-passes-to-smaller-normal
+references:
+- grp.classification.order-up-to-7

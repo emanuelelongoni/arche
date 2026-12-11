@@ -1,0 +1,32 @@
+id: x.grp.products.infinite-products-and-direct-sums.01.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  Call the set $D$. "Only finitely many $x_n \neq 0$" is the same as "there is $N$ with $x_n = 0$ for every $n > N$": take $N$ to be the largest $n$ with $x_n \neq 0$, or $N = 0$ if there is none.
+
+  *Closure.* Let $x, y \in D$, with $x_n = 0$ for $n > N$ and $y_n = 0$ for $n > N'$. For $n > \max(N, N')$, $x_n + y_n = 0 + 0 = 0$. So $x + y \in D$.
+
+  *Associativity and commutativity.* Two sequences are equal when they are equal in every place, and in place $n$ the two laws are those of $G_n$: $(x_n + y_n) + z_n = x_n + (y_n + z_n)$ and $x_n + y_n = y_n + x_n$.
+
+  *Zero.* The sequence $0 = (0, 0, \dots)$ lies in $D$ and $x + 0 = x$.
+
+  *Negatives.* $-x = (-x_1, -x_2, \dots)$ has $-x_n = 0$ exactly when $x_n = 0$, so it lies in $D$, and $x + (-x) = 0$.
+
+  So $D$ is an abelian group. It is the direct sum $\bigoplus_{n \in \mathbb{N}} G_n$ of [[grp.products.direct-sum]], with the condition on supports written as "zero from some point on", which is available because the places are ordered as $1, 2, 3, \dots$.
+source:
+  path: lessons/groups/products/06-infinite-products-and-direct-sums.md
+  first: 490
+  last: 513
+solves: x.grp.products.infinite-products-and-direct-sums.01
+techniques: []
+references:
+- grp.products.direct-sum
+annotations:
+  technique_note:
+  - None from the registry. The axioms are checked place by place, and closure compares the points beyond
+    which the two sequences vanish.
+  related_uses:
+  - Exercise 2 is the same statement for any index set and any groups; [[grp.products.direct-sum]] uses
+    it; for vector spaces the same argument shows that sequences with finitely many non-zero terms form
+    a subspace of all sequences.

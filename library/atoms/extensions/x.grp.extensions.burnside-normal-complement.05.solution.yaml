@@ -1,0 +1,26 @@
+id: x.grp.extensions.burnside-normal-complement.05.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** $30$, $105$, $140$, $220$ and $1001$.
+
+  Factorise and take the smallest prime $p$: $30 = 2 \cdot 3 \cdot 5$ ($p = 2$; $8 \nmid 30$, $4 \nmid 30$ so $12 \nmid 30$); $105 = 3 \cdot 5 \cdot 7$ ($p = 3$; $27 \nmid 105$, and $p \ne 2$); $140 = 2^2 \cdot 5 \cdot 7$ ($p = 2$; $8 \nmid 140$, $3 \nmid 140$); $220 = 2^2 \cdot 5 \cdot 11$ (same); $1001 = 7 \cdot 11 \cdot 13$ ($p = 7$, $7^3 \nmid 1001$). Each of these fails both alternatives of [[grp.extensions.simple-group-order-restriction]].
+
+  $200 = 2^3 \cdot 5^2$ is divisible by $8$, and $300 = 2^2 \cdot 3 \cdot 5^2$ by $12$, so the theorem says nothing about them. Both fall to other arguments: in a group of order $200$ the number of Sylow $5$-subgroups divides $8$ and is $1$ modulo $5$, so it is $1$, and that Sylow subgroup is normal; in a simple group of order $300$ that number would be $6$, and the action on the six Sylow $5$-subgroups would embed the group in $A_6$, of order $360$, which $300$ does not divide.
+source:
+  path: lessons/groups/extensions/08-burnside-normal-complement.md
+  first: 542
+  last: 559
+solves: x.grp.extensions.burnside-normal-complement.05
+techniques: []
+references:
+- grp.extensions.simple-group-order-restriction
+- grp.sylow.no-simple-below-60
+- grp.sylow.simple-embeds-in-alternating
+annotations:
+  technique_note:
+  - None from the registry. The solution applies the theorem directly, one factorisation at a time.
+  related_uses:
+  - '[[grp.sylow.no-simple-below-60]] excludes orders by Sylow counting and actions; [[grp.sylow.simple-embeds-in-alternating]]
+    is the embedding used for $300$.'

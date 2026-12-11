@@ -1,0 +1,40 @@
+id: tech.list-the-possible-kernels
+kind: technique
+cluster: techniques
+status: draft
+body: 'Study a homomorphism out of G by listing the normal subgroups of G: the kernel is one of them,
+  so a homomorphism out of a simple group is injective or trivial.'
+source:
+  path: lessons/techniques/registry.yaml
+details:
+  id: tech.list-the-possible-kernels
+  name: List the possible kernels
+  move: 'Study a homomorphism out of G by listing the normal subgroups of G: the kernel is one of them,
+    so a homomorphism out of a simple group is injective or trivial.'
+  cue: A homomorphism out of a simple group, or out of a group whose normal subgroups are all known.
+  instances:
+  - grp.homs.simple-group
+  - grp.permutations.normal-subgroups-of-sn
+  - grp.sylow.simple-of-order-60
+  - grp.permutations.aut-of-sn
+  - grp.linear.exceptional-isomorphisms
+  near:
+  - tech.compare-the-order-with-n-factorial
+  - tech.show-normal-as-a-kernel
+references: []
+relations:
+- relation: catalogue-instance
+  target: grp.homs.simple-group
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.linear.exceptional-isomorphisms
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.sylow.simple-of-order-60
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: confusable-with
+  target: tech.compare-the-order-with-n-factorial
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.show-normal-as-a-kernel
+  reason: The technique catalogue identifies these moves as easily confused.

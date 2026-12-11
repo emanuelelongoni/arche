@@ -1,0 +1,23 @@
+id: x.grp.products.internal-direct-product.06
+kind: problem
+cluster: products
+status: draft
+body: |-
+  Let $H_1, \dots, H_n$ be normal subgroups of $G$ with $G = H_1 \cdots H_n$ and $(H_1 \cdots H_{k-1}) \cap H_k = \lbrace e \rbrace$ for $k = 2, \dots, n$. The lines below, put in the right order, prove that $\mu : H_1 \times \dots \times H_n \to G$, $(h_1, \dots, h_n) \mapsto h_1 \cdots h_n$, is an isomorphism. One line does not belong. Give the order and name that line.
+
+  - **A.** Let $M = H_1 \cdots H_{n-1}$. As a product of normal subgroups, $M$ is a normal subgroup of $G$.
+  - **B.** For $n = 1$ we have $G = H_1$, and $\mu$ is the identity map.
+  - **C.** Inside $M$ the subgroups $H_1, \dots, H_{n-1}$ are normal, their product is $M$, and they meet the intersection condition; so by the induction hypothesis $\mu' : H_1 \times \dots \times H_{n-1} \to M$, $(h_1, \dots, h_{n-1}) \mapsto h_1 \cdots h_{n-1}$, is an isomorphism.
+  - **D.** $M$ and $H_n$ are normal in $G$, $M H_n = G$ and $M \cap H_n = \lbrace e \rbrace$, so the multiplication map $\nu : M \times H_n \to G$ is an isomorphism, and $\nu(\mu'(h_1, \dots, h_{n-1}), h_n) = h_1 \cdots h_n$.
+  - **E.** So $\mu$ is the composite of $\mu' \times \mathrm{id}$ and $\nu$, both isomorphisms, and is an isomorphism.
+  - **F.** Since the $H_i$ pairwise meet only in $e$, they are independent.
+  - **G.** Now let $n \ge 2$ and suppose the statement holds for $n - 1$ normal subgroups of any group.
+source:
+  path: lessons/groups/products/02-internal-direct-product.md
+  first: 613
+  last: 636
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

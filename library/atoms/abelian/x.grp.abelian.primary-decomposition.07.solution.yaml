@@ -1,0 +1,38 @@
+id: x.grp.abelian.primary-decomposition.07.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** $24$ of order $6$ and $72$ of order $36$.
+
+  Let $A = C_2 \times C_4 \times C_3 \times C_9$, of order $216 = 2^3 \cdot 3^3$. The elements of the first two factors have $2$-power order and those of the last two have $3$-power order, so the subgroups $P = C_2 \times C_4$ (with the last two coordinates trivial) and $Q = C_3 \times C_9$ lie in $A_2$ and $A_3$; they have orders $8$ and $27$, so $P = A_2$ and $Q = A_3$ by part 2 of [[grp.abelian.primary-decomposition]]. Every $a \in A$ is uniquely $a = bc$ with $b \in P$, $c \in Q$. As $b$ and $c$ commute and have coprime orders, $|a| = |b| \cdot |c|$ ([[grp.foundations.commuting-coprime-orders]]). So $|a| = 6$ exactly when $|b| = 2$ and $|c| = 3$, and $|a| = 36$ exactly when $|b| = 4$ and $|c| = 9$.
+
+  *In $P = C_2 \times C_4$.* The elements with $b^2 = e$ are those whose coordinates have order dividing $2$: $2 \cdot 2 = 4$ of them, so $3$ of order $2$. The elements with $b^4 = e$ are all $8$, so $8 - 4 = 4$ have order $4$.
+
+  *In $Q = C_3 \times C_9$.* The elements with $c^3 = e$: $3 \cdot 3 = 9$, so $8$ of order $3$. All $27$ satisfy $c^9 = e$, so $27 - 9 = 18$ have order $9$.
+
+  So there are $3 \cdot 8 = 24$ elements of order $6$ and $4 \cdot 18 = 72$ of order $36$.
+source:
+  path: lessons/groups/abelian/04-primary-decomposition.md
+  first: 542
+  last: 563
+solves: x.grp.abelian.primary-decomposition.07
+techniques:
+- atom: tech.argue-one-prime-at-a-time
+  citation: '[[tech.argue-one-prime-at-a-time]], [[tech.compute-order-as-lcm]].'
+- atom: tech.compute-order-as-lcm
+  citation: '[[tech.argue-one-prime-at-a-time]], [[tech.compute-order-as-lcm]].'
+references:
+- grp.abelian.finite-structure
+- grp.abelian.primary-decomposition
+- grp.foundations.commuting-coprime-orders
+- grp.foundations.cyclic-by-counting
+- tech.argue-one-prime-at-a-time
+- tech.compute-order-as-lcm
+annotations:
+  technique_note:
+  - '[[tech.argue-one-prime-at-a-time]], [[tech.compute-order-as-lcm]].'
+  related_uses:
+  - Counting elements of each order one prime at a time is how the isomorphism type of a finite abelian
+    group is recovered from its order statistics in [[grp.abelian.finite-structure]]; counting solutions
+    of $x^d = e$ is the move behind [[grp.foundations.cyclic-by-counting]].

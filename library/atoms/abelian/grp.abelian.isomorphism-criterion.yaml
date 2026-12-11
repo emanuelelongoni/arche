@@ -1,0 +1,26 @@
+id: grp.abelian.isomorphism-criterion
+kind: statement
+cluster: abelian
+status: draft
+body: |-
+  **Theorem (when two finite abelian groups are isomorphic).** Let $G$ and $H$ be finite abelian groups. The following are equivalent.
+
+  - (a) $G \cong H$.
+  - (b) $G$ and $H$ have the same elementary divisors, counted with multiplicity.
+  - (c) $|G[n]| = |H[n]|$ for every positive integer $n$.
+  - (d) $|G| = |H|$, and $|G[p^k]| = |H[p^k]|$ for every prime power $p^k$ with $k \ge 1$ that divides $|G|$.
+  - (e) For every positive integer $d$, $G$ and $H$ have the same number of elements of order $d$.
+
+  So a finite abelian group is determined up to isomorphism by its elementary divisors, and finitely many counts decide whether two finite abelian groups are isomorphic. Both groups must be abelian ([[grp.abelian.false-order-statistics-determine-nonabelian]]) and finite ([[grp.abelian.false-killed-subgroups-determine-infinite]]).
+source:
+  path: lessons/groups/abelian/06-finite-structure.md
+  first: 162
+  last: 172
+references:
+- grp.abelian.false-killed-subgroups-determine-infinite
+- grp.abelian.false-order-statistics-determine-nonabelian
+relations:
+- relation: contrasts-with
+  target: grp.abelian.false-order-statistics-determine-nonabelian
+  reason: For two finite abelian groups the number of elements of each order decides isomorphism; C_4
+    x C_4 and Q_8 x C_2 have the same numbers and are not isomorphic.

@@ -1,0 +1,29 @@
+id: grp.cosets.left-right-bijection.proof-inversion-swaps-sides
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof A of the correspondence: inversion of sets.**
+
+  *Idea.* Inverting a product reverses its factors, so inverting every element of $gH$ produces $H^{-1} g^{-1} = H g^{-1}$. The rule is defined on sets, so there is no representative to worry about.
+
+  By rules 3 and 5 of [[grp.cosets.set-product-laws]],
+
+  $$(gH)^{-1} = H^{-1} g^{-1} = H g^{-1}, \qquad (Hg)^{-1} = g^{-1} H^{-1} = g^{-1} H .$$
+
+  So the rule $\iota(C) = C^{-1}$, applied to subsets of $G$, carries every left coset to a right coset and every right coset to a left coset. Since $(C^{-1})^{-1} = C$ (rule 3), the map $\iota$ from $G/H$ to $H\backslash G$ and the map $\iota$ from $H\backslash G$ to $G/H$ are inverse to each other. So both are bijections, and $|G/H| = |H\backslash G|$. The rule $\iota$ takes a set and returns a set; it never chooses a representative, so there is nothing to check for it to be well defined. $\blacksquare$
+source:
+  path: lessons/groups/cosets/01-cosets.md
+  first: 275
+  last: 288
+cited_uses:
+- atom: grp.cosets.set-product-laws
+  citation: '[[grp.cosets.set-product-laws]].'
+legacy_target: grp.cosets.left-right-bijection
+references:
+- grp.cosets.set-product-laws
+annotations:
+  uses_note:
+  - '[[grp.cosets.set-product-laws]].'
+  packaging:
+  - 'Direct: a map that is its own inverse.'

@@ -1,0 +1,47 @@
+id: grp.zoo.a4-elements-and-classes.proof-conjugate-by-the-four-group
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof B of the theorem on classes: conjugate only by $V$.**
+
+  *Idea.* Every element of $A_4$ is $v x^k$ with $v \in V$, and the factor $x^k$ commutes with $x$. So conjugating $x$ by all of $A_4$ gives nothing beyond conjugating by the four elements of $V$, and these four conjugates can be written down.
+
+  Part 1 is read off Case 1, as in Proof A.
+
+  *$A_4$ is $V \cup Vx \cup Vx^2$.* $V$ is a subgroup of order 4 ([[grp.zoo.v4]]). The right cosets $V$, $Vx$, $Vx^2$ are distinct: two right cosets $Vg$ and $Vh$ are equal exactly when $g h^{-1} \in V$, and $x^2 x^{-1} = x$, $x \cdot e^{-1} = x$ and $x^2$ are 3-cycles, not in $V$. Right cosets of one subgroup are disjoint and have 4 elements each ([[grp.cosets.coset]]), so the three fill all $12$ elements.
+
+  *The class of $x$.* Let $g = v x^k$ with $v \in V$. Then $g x g^{-1} = v x^k x x^{-k} v^{-1} = v x v^{-1}$. So the class of $x$ is $\lbrace v x v^{-1} : v \in V \rbrace$, and the four conjugates were computed in Proof A by relabelling: they are $x, (1\,4\,2), (1\,3\,4), (2\,4\,3)$, which is $K$. Taking inverses as in Proof A, the class of $x^{-1}$ is $K'$, and $K \cup K'$ holds all eight 3-cycles. The fixed points of the four elements of $K$ listed above are $4, 3, 2, 1$, and an element of $K'$ fixes the same point as its inverse in $K$; so, as in Proof A, each of $K$ and $K'$ holds exactly one 3-cycle fixing each point.
+
+  *The class of $a$.* A conjugate of a double transposition is a double transposition, so $V$ is closed under conjugation. For $g = v x^k$, the element $x^k a x^{-k}$ lies in $V$, and $V$ is abelian, so $g a g^{-1} = v (x^k a x^{-k}) v^{-1} = x^k a x^{-k}$. With $x a x^{-1} = c$ and $x c x^{-1} = b$, the class of $a$ is $\lbrace a, c, b \rbrace$.
+
+  *Centralisers and centre.* The size of a class is the index of the centraliser ([[grp.actions.class-equation]]). The class of $x$ is $K$, with 4 elements, so $C_{A_4}(x)$ has order $12 / 4 = 3$; it contains $\langle x \rangle = P_4$, which has order 3, so $C_{A_4}(x) = P_4$. The class of $a$ has 3 elements, so $C_{A_4}(a)$ has order $12 / 3 = 4$; it contains $V$, because $V$ is abelian, so $C_{A_4}(a) = V$. An element $z$ is central exactly when its class is $\lbrace z \rbrace$, and the only class of size 1 is $\lbrace e \rbrace$, so $Z(A_4)$ is trivial. The class sizes give $12 = 1 + 3 + 4 + 4$. $\blacksquare$
+source:
+  path: lessons/groups/zoo/09-alternating-group-a4.md
+  first: 254
+  last: 273
+cited_uses:
+- atom: grp.actions.class-equation
+  citation: '[[grp.zoo.v4]], [[grp.cosets.coset]], [[grp.actions.class-equation]], [[grp.permutations.conjugacy-is-cycle-type]]
+    (only that cycle type is preserved by conjugation).'
+- atom: grp.cosets.coset
+  citation: '[[grp.zoo.v4]], [[grp.cosets.coset]], [[grp.actions.class-equation]], [[grp.permutations.conjugacy-is-cycle-type]]
+    (only that cycle type is preserved by conjugation).'
+- atom: grp.permutations.conjugacy-is-cycle-type
+  citation: '[[grp.zoo.v4]], [[grp.cosets.coset]], [[grp.actions.class-equation]], [[grp.permutations.conjugacy-is-cycle-type]]
+    (only that cycle type is preserved by conjugation).'
+- atom: grp.zoo.v4
+  citation: '[[grp.zoo.v4]], [[grp.cosets.coset]], [[grp.actions.class-equation]], [[grp.permutations.conjugacy-is-cycle-type]]
+    (only that cycle type is preserved by conjugation).'
+legacy_target: grp.zoo.a4-elements-and-classes
+references:
+- grp.actions.class-equation
+- grp.cosets.coset
+- grp.permutations.conjugacy-is-cycle-type
+- grp.zoo.v4
+annotations:
+  uses_note:
+  - '[[grp.zoo.v4]], [[grp.cosets.coset]], [[grp.actions.class-equation]], [[grp.permutations.conjugacy-is-cycle-type]]
+    (only that cycle type is preserved by conjugation).'
+  packaging:
+  - Direct computation.

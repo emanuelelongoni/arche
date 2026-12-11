@@ -1,0 +1,22 @@
+id: grp.foundations.eg-table-with-no-identity
+kind: example
+cluster: foundations
+status: draft
+body: |-
+  **Example (a table that is not a group table: no identity).** On the set with elements $1, a, b$ define an operation by the table below, the entry in row $x$ and column $y$ being $x \ast y$.
+
+  | $\ast$ | $1$ | $a$ | $b$ |
+  |---|---|---|---|
+  | $1$ | $1$ | $b$ | $a$ |
+  | $a$ | $b$ | $a$ | $1$ |
+  | $b$ | $a$ | $1$ | $b$ |
+
+  Every table defines a binary operation, and this one is even a Latin square: each row and each column lists every element once. But it is not a group table. A group table has a row that copies the column labels (statement 2 of [[grp.foundations.cayley-table]]), and here no row does: the row of $1$ is $1, b, a$. So no element is a left identity, and in particular the element called $1$ is not an identity; a name is not a property. The operation also fails associativity: $(1 \ast a) \ast b = b \ast b = b$, while $1 \ast (a \ast b) = 1 \ast 1 = 1$.
+
+  (This table is the operation $x \ast y = -x - y$ on the residues modulo $3$, with $1, a, b$ standing for $0, 1, 2$.)
+source:
+  path: lessons/groups/foundations/03-first-consequences.md
+  first: 442
+  last: 454
+references:
+- grp.foundations.cayley-table

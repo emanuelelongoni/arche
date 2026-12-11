@@ -1,0 +1,34 @@
+id: x.grp.solvable.mixed-sheet.06.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  **Answer.** Step 3. The hypothesis is not symmetric in $x$ and $y$: exchanging the names turns "$[x,y]$ commutes with $x$" into "$[y,x]$ commutes with $y$", which is a different statement about the original pair, in fact the conclusion. Renaming variables proves nothing unless the hypothesis is unchanged by the renaming.
+
+  *Example.* In $S_3$ take $x = (1\,2\,3)$ and $y = (1\,2)$. Conjugating by $y$ inverts $x$, so $yx^{-1}y^{-1} = x$ and $c = x \cdot yx^{-1}y^{-1} = x^2 = (1\,3\,2)$. Then $c$ is a power of $x$, so it commutes with $x$; but $yc y^{-1} = c^{-1} \ne c$, so it does not commute with $y$. It is a smallest example: groups of order at most $5$ are abelian (cyclic, or the Klein four-group), and there every commutator is $e$.
+
+  *What is true.* If $c$ commutes with $x$, the product rule $[ab, y] = (a[b,y]a^{-1})[a,y]$ ([[grp.solvable.commutator-identities]]) gives $[x^2, y] = (xcx^{-1})c = c^2$, and by induction $[x^n, y] = c^n$ for $n \ge 1$: one variable is enough for the power rule in that variable. In the example, $[x^2, y] = x^2 \cdot y x^{-2} y^{-1} = x^2 x^2 = x^4 = x = c^2$.
+source:
+  path: lessons/groups/solvable/10-mixed-sheet.md
+  first: 364
+  last: 390
+solves: x.grp.solvable.mixed-sheet.06
+techniques:
+- atom: tech.expand-a-commutator-of-products
+  citation: '[[tech.search-the-small-groups-first]] for the example; [[tech.expand-a-commutator-of-products]]
+    for what is true.'
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]] for the example; [[tech.expand-a-commutator-of-products]]
+    for what is true.'
+references:
+- grp.solvable.commutator-identities
+- grp.solvable.false-commutator-power-rule-without-centrality
+- grp.solvable.pair-commutators-in-s3-and-d4
+- tech.expand-a-commutator-of-products
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]] for the example; [[tech.expand-a-commutator-of-products]]
+    for what is true.'
+  related_uses:
+  - '[[grp.solvable.false-commutator-power-rule-without-centrality]]; [[grp.solvable.pair-commutators-in-s3-and-d4]].'

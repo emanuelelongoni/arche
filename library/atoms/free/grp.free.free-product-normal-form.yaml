@@ -1,0 +1,35 @@
+id: grp.free.free-product-normal-form
+kind: statement
+cluster: free
+status: draft
+body: |-
+  **Theorem (the normal form theorem for free products).** Let $(G_i)_{i \in I}$ be a family of groups.
+
+  1. *(Unique reduced form.)* Every sequence $w$ rewrites to exactly one reduced sequence: there is a reduced $r$ with $w \to^\ast r$, and if $w \to^\ast r_1$ and $w \to^\ast r_2$ with $r_1, r_2$ reduced then $r_1 = r_2$. This $r$ is the *reduced form* $\rho(w)$. It does not depend on the order in which steps are made.
+  2. *(The group.)* The set of reduced sequences is a group under $u \cdot v = \rho(uv)$. Its identity is $[\,]$ and the inverse of a reduced sequence is its formal inverse. Each $\iota_i$ is an injective homomorphism, and a reduced sequence is the product of its terms: $[(i_1, g_1), \dots, (i_k, g_k)] = \iota_{i_1}(g_1) \cdot \iota_{i_2}(g_2) \cdots \iota_{i_k}(g_k)$. So the images $\iota_i(G_i)$ generate the group. If the last letter of $u$ and the first letter of $v$ belong to different factors, or one of $u, v$ is empty, then $u \cdot v = uv$.
+  3. *(It is a free product.)* For homomorphisms $f_i \colon G_i \to K$ into a group $K$, the map
+
+  $$f\big([(i_1, g_1), \dots, (i_k, g_k)]\big) = f_{i_1}(g_1)\, f_{i_2}(g_2) \cdots f_{i_k}(g_k), \qquad f([\,]) = e,$$
+
+  is a homomorphism $\ast_i\, G_i \to K$ with $f \circ \iota_i = f_i$ for every $i$, and it is the only one. So $(\ast_i\, G_i, (\iota_i))$ is a free product of the family.
+  4. *(Normal form in any free product.)* Let $(P, (j_i))$ be any free product of the family. Then each $j_i$ is injective, and every element of $P$ can be written as
+
+  $$j_{i_1}(g_1)\, j_{i_2}(g_2) \cdots j_{i_k}(g_k), \qquad k \ge 0,\quad g_m \in G_{i_m},\quad g_m \ne e,\quad i_m \ne i_{m+1},$$
+
+  in exactly one way. For two groups, identifying $G$ and $H$ with their images: every element of $G \ast H$ is a product $x_1 x_2 \cdots x_k$ of non-identity elements taken alternately from $G$ and from $H$, and the terms $x_1, \dots, x_k$ are determined by the element.
+  5. *(Recognising a free product.)* Let $K$ be a group with homomorphisms $f_i \colon G_i \to K$, and let $f \colon \ast_i\, G_i \to K$ be the induced homomorphism. Then $(K, (f_i))$ is a free product of the family if and only if $f$ is bijective, and that holds if and only if (a) the images $f_i(G_i)$ together generate $K$, and (b) for every non-empty reduced sequence, the product $f_{i_1}(g_1) \cdots f_{i_k}(g_k)$ is not $e$.
+
+  Condition (b) for sequences of length $1$ says that each $f_i$ is injective. Conditions (a) and (b) for length $1$ are not enough: [[grp.free.false-trivial-intersection-and-generation-suffice]].
+source:
+  path: lessons/groups/free/11-free-products.md
+  first: 144
+  last: 162
+references:
+- grp.free.false-trivial-intersection-and-generation-suffice
+relations:
+- relation: generalises
+  target: grp.free.reduced-words
+  reason: For a family of infinite cyclic groups, one for each symbol x, a reduced sequence is a list
+    of non-zero powers of symbols with neighbouring symbols different, which is a reduced word with its
+    runs of equal letters collected; the uniqueness of the reduced sequence is then the uniqueness of
+    the reduced word.

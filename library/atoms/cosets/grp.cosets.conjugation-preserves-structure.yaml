@@ -1,0 +1,22 @@
+id: grp.cosets.conjugation-preserves-structure
+kind: statement
+cluster: cosets
+status: draft
+body: |-
+  **Theorem (what conjugation preserves).** Let $g, h \in G$.
+
+  1. $c_g$ is a bijection from $G$ to $G$, with inverse $c_{g^{-1}}$.
+  2. $c_g(xy) = c_g(x)\, c_g(y)$ for all $x, y \in G$; that is, $g(xy)g^{-1} = (g x g^{-1})(g y g^{-1})$. Also $c_g(e) = e$ and $c_g(x^{-1}) = c_g(x)^{-1}$.
+  3. $(g x g^{-1})^k = g x^k g^{-1}$ for every $x \in G$ and every integer $k$.
+  4. $x$ and $g x g^{-1}$ have the same order, finite or infinite.
+  5. If $x$ and $y$ commute, so do $g x g^{-1}$ and $g y g^{-1}$.
+  6. Conjugating by $g$ and then by $h$ is conjugating by $hg$: $c_h \circ c_g = c_{hg}$, and $c_e$ is the identity map.
+  7. For subsets $S, T$ of $G$: $g(ST)g^{-1} = (g S g^{-1})(g T g^{-1})$; $h(g S g^{-1})h^{-1} = (hg) S (hg)^{-1}$; and $g S g^{-1} = g T g^{-1}$ if and only if $S = T$.
+
+  So $c_g$ is an isomorphism from $G$ to itself, an automorphism. Part 3 is also [[grp.foundations.conjugate-power]].
+source:
+  path: lessons/groups/cosets/07-conjugation.md
+  first: 177
+  last: 189
+references:
+- grp.foundations.conjugate-power

@@ -1,0 +1,49 @@
+id: x.tech.use-the-smallest-prime-divisor.08.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* Two routes are open. The largest prime, $17$, has a forced Sylow count, and then the question is how the rest of the group can act on a normal subgroup of order $17$. Or the smallest prime, $3$, has a cyclic Sylow subgroup, which gives a normal subgroup of order $85$. The first route avoids Burnside's theorem, using Sylow counting and the action on a normal subgroup; the second uses Burnside's theorem. Route A is the one to take here, since it rests on less; route B is given to show the move at work on the same group.
+
+  **Answer.** One: $C_{255}$.
+
+  *Route A.* $n_{17}$ divides $15$ and is $1 \bmod 17$, so $n_{17} = 1$ and the Sylow $17$-subgroup $R$ is normal. Conjugation maps $G$ into $\operatorname{Aut}(R)$, of order $16$, and $\gcd(255, 16) = 1$, so $R \le Z(G)$. The quotient $G/R$ has order $15$ and is cyclic, because both of its Sylow counts are forced to be $1$ (as under "Near techniques" above), so $G/Z(G)$, a quotient of $G/R$, is cyclic, and $G$ is abelian ([[tech.rule-out-cyclic-central-quotient]]). An abelian group of squarefree order is cyclic, since it is the product of its Sylow subgroups, which are cyclic of coprime orders.
+
+  *Route B.* The Sylow $3$-subgroup $P$ has order $3$, so it is cyclic, and $3$ is the smallest prime. By [[tech.use-the-smallest-prime-divisor.eg-cyclic-sylow-complement]] there is a normal subgroup $K$ of order $85$. $K$ is cyclic: $n_{17}(K) = 1$ and $n_5(K)$ divides $17$ and is $1 \bmod 5$, so it is $1$, and the two normal Sylow subgroups give $K \cong C_5 \times C_{17}$. $P$ acts on $K$ by conjugation through $\operatorname{Aut}(K)$, of order $\varphi(85) = 64$, and $\gcd(3, 64) = 1$, so $P$ centralises $K$. Then $P$ is normal too, since $G = KP$, every element of $K$ commutes with $P$, and $P$ normalises itself; with $K \cap P = \lbrace e \rbrace$, $G = K \times P \cong C_5 \times C_{17} \times C_3 \cong C_{255}$.
+source:
+  path: lessons/techniques/use-the-smallest-prime-divisor.md
+  first: 379
+  last: 398
+solves: x.tech.use-the-smallest-prime-divisor.08
+techniques:
+- atom: tech.act-on-normal-subgroup-by-automorphisms
+  citation: 'Route A: [[tech.narrow-the-sylow-count]], [[tech.act-on-normal-subgroup-by-automorphisms]],
+    [[tech.rule-out-cyclic-central-quotient]]. Route B: [[tech.use-the-smallest-prime-divisor]], then
+    [[tech.act-on-normal-subgroup-by-automorphisms]].'
+- atom: tech.narrow-the-sylow-count
+  citation: 'Route A: [[tech.narrow-the-sylow-count]], [[tech.act-on-normal-subgroup-by-automorphisms]],
+    [[tech.rule-out-cyclic-central-quotient]]. Route B: [[tech.use-the-smallest-prime-divisor]], then
+    [[tech.act-on-normal-subgroup-by-automorphisms]].'
+- atom: tech.rule-out-cyclic-central-quotient
+  citation: 'Route A: [[tech.narrow-the-sylow-count]], [[tech.act-on-normal-subgroup-by-automorphisms]],
+    [[tech.rule-out-cyclic-central-quotient]]. Route B: [[tech.use-the-smallest-prime-divisor]], then
+    [[tech.act-on-normal-subgroup-by-automorphisms]].'
+- atom: tech.use-the-smallest-prime-divisor
+  citation: 'Route A: [[tech.narrow-the-sylow-count]], [[tech.act-on-normal-subgroup-by-automorphisms]],
+    [[tech.rule-out-cyclic-central-quotient]]. Route B: [[tech.use-the-smallest-prime-divisor]], then
+    [[tech.act-on-normal-subgroup-by-automorphisms]].'
+references:
+- grp.homs.n-over-c
+- grp.sylow.eg-orders-with-one-group
+- grp.sylow.order-pqr
+- tech.act-on-normal-subgroup-by-automorphisms
+- tech.narrow-the-sylow-count
+- tech.rule-out-cyclic-central-quotient
+- tech.use-the-smallest-prime-divisor
+- tech.use-the-smallest-prime-divisor.eg-cyclic-sylow-complement
+annotations:
+  technique_note:
+  - 'Route A: [[tech.narrow-the-sylow-count]], [[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.rule-out-cyclic-central-quotient]].
+    Route B: [[tech.use-the-smallest-prime-divisor]], then [[tech.act-on-normal-subgroup-by-automorphisms]].'
+  related_uses:
+  - '[[grp.sylow.eg-orders-with-one-group]]; [[grp.sylow.order-pqr]]; [[grp.homs.n-over-c]].'

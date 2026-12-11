@@ -1,0 +1,48 @@
+id: x.grp.abelian.converse-of-lagrange.04.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) True.
+
+  (a) Let $d$ divide $|A| \cdot |B|$. Put $d_1 = \gcd(d, |A|)$ and $d_2 = d / d_1$, and write $|A| = d_1 a'$. Then $d_2$ and $a'$ are coprime: a prime $q$ dividing both would make $q d_1$ divide both $d$ and $|A|$, against the choice of $d_1$. From $d_1 d_2 \mid d_1 a' |B|$ we get $d_2 \mid a' |B|$, so $d_2 \mid |B|$. Since $A$ and $B$ are CLT, choose $U \le A$ of order $d_1$ and $W \le B$ of order $d_2$. Then $U \times W$ is a subgroup of $A \times B$ of order $d_1 d_2 = d$.
+
+  (b) $A_4$. Its proper subgroups have orders $1, 2, 3, 4$ (the opening pair); each is cyclic or is $V$, so each is abelian and therefore CLT by [[grp.abelian.converse-of-lagrange]]. But $A_4$ is not CLT ([[grp.abelian.eg-a4-not-clt]]).
+
+  (c) Let $|G| = 2p$. The divisors of $2p$ are $1$, $2$, $p$, $2p$; with $\lbrace e \rbrace$ and $G$ it suffices to find elements of order $2$ and of order $p$, which generate subgroups of those orders. $G$ need not be abelian, so Cauchy's theorem of this lesson does not apply directly.
+
+  *An element of order $2$.* Pair each $x \in G$ with $x^{-1}$. The elements with $x \ne x^{-1}$ fall into pairs $\lbrace x, x^{-1} \rbrace$, so their number is even. Since $|G|$ is even, the number of solutions of $x = x^{-1}$, that is of $x^2 = e$, is even too. One solution is $e$, so there is another, and it has order $2$.
+
+  *An element of order $p$.* Suppose there is none. By Lagrange's theorem every element has order $1$, $2$, $p$ or $2p$. No element has order $2p$, since the square of such an element would have order $p$ ([[grp.foundations.order-of-power]]). So every element satisfies $x^2 = e$. Then $G$ is abelian: for $x, y \in G$, $xy = (xy)^{-1} = y^{-1} x^{-1} = yx$. But then $p$ divides the order of the abelian group $G$, and [[grp.abelian.cauchy-abelian]] gives an element of order $p$, a contradiction.
+
+  Cauchy's theorem for all finite groups ([[grp.actions.cauchy]]) gives both elements at once, but it is proved with group actions, which this cluster does not assume.
+source:
+  path: lessons/groups/abelian/03-converse-of-lagrange.md
+  first: 387
+  last: 416
+solves: x.grp.abelian.converse-of-lagrange.04
+techniques:
+- atom: tech.pair-off-with-an-involution
+  citation: '[[tech.search-the-small-groups-first]] in (b); [[tech.pair-off-with-an-involution]] in (c),
+    for the element of order $2$.'
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]] in (b); [[tech.pair-off-with-an-involution]] in (c),
+    for the element of order $2$.'
+references:
+- grp.abelian.cauchy-abelian
+- grp.abelian.converse-of-lagrange
+- grp.abelian.eg-a4-not-clt
+- grp.abelian.false-clt-passes-to-subgroups-and-quotients
+- grp.actions.cauchy
+- grp.foundations.order-of-power
+- grp.products.crt
+- tech.pair-off-with-an-involution
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]] in (b); [[tech.pair-off-with-an-involution]] in (c), for the
+    element of order $2$.'
+  related_uses:
+  - The pairing in (c) is also the start of the proof by an action of [[grp.actions.cauchy]]. Part (b)
+    shows that CLT is not decided by proper subgroups; [[grp.abelian.false-clt-passes-to-subgroups-and-quotients]]
+    shows it is not inherited by them either. The gcd splitting in (a) is the arithmetic behind [[grp.products.crt]].

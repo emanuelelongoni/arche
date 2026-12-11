@@ -1,0 +1,31 @@
+id: grp.permutations.adjacent-length-is-inversions.proof-each-adjacent-swap-moves-the-inversion-count-by-one
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  **Proof of the least number of adjacent transpositions: each swap moves the inversion count by one.**
+
+  *Idea.* An adjacent swap changes whether the two swapped entries are in order, and no other pair. A permutation other than $e$ has two neighbouring entries out of order, and swapping them removes one inversion.
+
+  *Lemma.* For every $\pi \in S_n$ and $1 \le i \le n-1$, $\mathrm{inv}(\pi s_i) = \mathrm{inv}(\pi) \pm 1$. Indeed $(\pi s_i)(q) = \pi(s_i(q))$. For a pair of positions $p < q$ other than the pair $i, i+1$, we have $s_i(p) < s_i(q)$: $s_i$ changes only the positions $i$ and $i+1$, and it keeps every other position on the same side of both of them. So $(p, q)$ is an inversion of $\pi s_i$ exactly when $(s_i(p), s_i(q))$ is an inversion of $\pi$, and $(p, q) \mapsto (s_i(p), s_i(q))$ is a bijection of the pairs other than $(i, i+1)$ onto themselves. The pair $(i, i+1)$ is an inversion of $\pi s_i$ exactly when $\pi(i+1) > \pi(i)$, that is exactly when it is not an inversion of $\pi$. So the count changes by exactly one.
+
+  *No fewer.* Suppose $\sigma = t_1 t_2 \cdots t_m$ with each $t_j$ adjacent. Let $\pi_0 = e$ and $\pi_j = \pi_{j-1} t_j$. By the lemma each step changes $\mathrm{inv}$ by $1$, and $\mathrm{inv}(e) = 0$, so $\mathrm{inv}(\sigma) \le m$.
+
+  *Enough.* If $\pi \ne e$, then some $i$ has $\pi(i) > \pi(i+1)$: otherwise the row $\pi(1) < \pi(2) < \cdots < \pi(n)$ would be an increasing list of $1, \dots, n$, which is $1, 2, \dots, n$, and $\pi = e$. For that $i$ the pair $(i, i+1)$ is an inversion of $\pi$, so $\mathrm{inv}(\pi s_i) = \mathrm{inv}(\pi) - 1$. Starting from $\sigma$ and repeating, after exactly $m = \mathrm{inv}(\sigma)$ steps we reach a permutation with no inversion, which is $e$ by the same argument. So $\sigma t_1 \cdots t_m = e$ with adjacent $t_j$, and $\sigma = t_m \cdots t_1$.
+
+  *The largest value.* There are $n(n-1)/2$ pairs of positions. All of them are inversions exactly when the row is strictly decreasing, which happens only for the row $n\ \,n{-}1\ \cdots\ 1$. $\blacksquare$
+
+
+  The two length theorems have the same shape: a quantity ($c(\sigma)$ or $\mathrm{inv}(\sigma)$) that each generator changes by exactly one, so that the distance from $e$ is at least the change needed, and a greedy step that always moves it the right way. Neither proof uses the other.
+source:
+  path: lessons/groups/permutations/04-generators-of-sn.md
+  first: 346
+  last: 363
+cited_uses: []
+legacy_target: grp.permutations.adjacent-length-is-inversions
+references: []
+annotations:
+  uses_note:
+  - Only the definition of the product of two permutations; the lemma is proved here.
+  packaging:
+  - A lower bound by an invariant that moves by one at each step, matched by a greedy procedure.

@@ -1,0 +1,16 @@
+id: grp.foundations.false-group-inside-is-subgroup.witness
+kind: witness
+cluster: foundations
+status: draft
+body: |-
+  The positive reals $\mathbb{R}_{>0}$ are a group under multiplication and a subset of $(\mathbb{R}, +)$, but not a subgroup of $(\mathbb{R}, +)$: they do not contain $0$, and the negative of a positive real is not positive. A finite witness: for $n \ge 2$, the set $\lbrace 0, 1, \dots, n - 1 \rbrace$ of integers is a group under addition modulo $n$ ([[grp.foundations.eg-residues-under-addition]]) and a subset of $(\mathbb{Z}, +)$, but not a subgroup of it: $1 + (n - 1) = n$ is not in the set.
+
+  *Where the argument fails.* The definition of [[grp.foundations.subgroup]] asks that the subset be a group under the restriction of the operation of $G$. Under addition of reals, $\mathbb{R}_{>0}$ is closed but has no neutral element; under addition of integers, the set $\lbrace 0, \dots, n - 1 \rbrace$ is not even closed. Addition modulo $n$ is a different operation, which agrees with addition of integers only on pairs whose sum is less than $n$.
+source:
+  path: lessons/groups/foundations/07-subgroups.md
+  first: 476
+  last: 484
+refutes: grp.foundations.false-group-inside-is-subgroup
+references:
+- grp.foundations.eg-residues-under-addition
+- grp.foundations.subgroup

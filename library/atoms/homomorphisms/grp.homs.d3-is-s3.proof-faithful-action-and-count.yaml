@@ -1,0 +1,37 @@
+id: grp.homs.d3-is-s3.proof-faithful-action-and-count
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof B of both parts: an action on the corners that loses nothing, and a count.**
+
+  *Idea.* The corner map is a homomorphism because symmetries compose as maps. Only the identity fixes every corner, so the map is injective, and then the sizes decide whether it is onto.
+
+  Let $n \ge 3$ and let $\varphi \colon D_n \to S_n$ send a symmetry of the regular $n$-gon to the permutation of its corners that it causes. A symmetry carries corners to corners, and doing $g$ and then $h$ moves each corner as $h \circ g$ does, so $\varphi(hg) = \varphi(h) \varphi(g)$ with permutations composed right to left; so $\varphi$ is a homomorphism.
+
+  *Injective.* Suppose $\varphi(g) = e$, so that $g$ fixes every corner. Then $g$ is an isometry of the plane fixing three corners, which do not lie on one line. An isometry of the plane that fixes three points not on one line is the identity (a fact of plane geometry, taken as known: a point of the plane is determined by its distances from three such points). So $g = e$, the kernel of $\varphi$ is trivial and $\varphi$ is injective.
+
+  *Part 1.* For $n = 3$, $D_3$ has $6$ elements and $S_3$ has $3! = 6$. An injective map between two finite sets with the same number of elements is a bijection. So $\varphi$ is an isomorphism. Its values on $r$ and $s$ are read off from Case 1: $\varphi(r) = (1\,2\,3)$ and $\varphi(s) = (2\,3)$. Every element of $D_3$ is $s^i r^k$ ([[grp.zoo.dn]]), and since $\varphi$ is a homomorphism, $\varphi(s^i r^k) = \varphi(s)^i \varphi(r)^k = (2\,3)^i (1\,2\,3)^k$, which is the formula of part 1.
+
+  *Part 2.* For $n \ge 4$, $\varphi$ is still injective, but $n! \ge n(n-1)(n-2) \ge n \cdot 3 \cdot 2 = 6n > 2n$, using $n - 1 \ge 3$ and $n - 2 \ge 2$. So $\varphi$ is not surjective, and since $D_n$ and $S_n$ have different numbers of elements, part 1 of [[grp.homs.isomorphism-invariants]] shows they are not isomorphic at all. $\blacksquare$
+source:
+  path: lessons/groups/homomorphisms/02-isomorphisms.md
+  first: 292
+  last: 309
+cited_uses:
+- atom: grp.homs.homomorphism
+  citation: '[[grp.homs.homomorphism]], [[grp.zoo.dn]], [[grp.homs.isomorphism-invariants]].'
+- atom: grp.homs.isomorphism-invariants
+  citation: '[[grp.homs.homomorphism]], [[grp.zoo.dn]], [[grp.homs.isomorphism-invariants]].'
+- atom: grp.zoo.dn
+  citation: '[[grp.homs.homomorphism]], [[grp.zoo.dn]], [[grp.homs.isomorphism-invariants]].'
+legacy_target: grp.homs.d3-is-s3
+references:
+- grp.homs.homomorphism
+- grp.homs.isomorphism-invariants
+- grp.zoo.dn
+annotations:
+  uses_note:
+  - '[[grp.homs.homomorphism]], [[grp.zoo.dn]], [[grp.homs.isomorphism-invariants]].'
+  packaging:
+  - Direct; injectivity by the kernel, then a comparison of sizes.

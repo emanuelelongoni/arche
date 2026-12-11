@@ -1,0 +1,49 @@
+id: grp.homs.quotient-of-product.proof-surjection-onto-the-product
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **First proof of the theorem on quotients of products: a homomorphism on the product itself.**
+
+  *Idea.* Do not define anything on cosets. Send a pair to the pair of its cosets; this is a surjective homomorphism defined on $H_1 \times H_2$, and its kernel is $N_1 \times N_2$.
+
+  Define $p : H_1 \times H_2 \to (H_1/N_1) \times (H_2/N_2)$ by $p(h_1, h_2) = (h_1 N_1, h_2 N_2)$. No choice is involved in this definition.
+
+  *$p$ is a homomorphism.* $p\big((h_1, h_2)(h_1', h_2')\big) = (h_1 h_1' N_1,\ h_2 h_2' N_2) = (h_1 N_1, h_2 N_2)(h_1' N_1, h_2' N_2)$, by the product in each quotient and the componentwise product of pairs ([[tech.map-into-a-product-by-components]]).
+
+  *$p$ is surjective.* The pair $(h_1 N_1, h_2 N_2)$ is $p(h_1, h_2)$.
+
+  *The kernel of $p$.* The identity of the target is $(N_1, N_2)$. So $p(h_1, h_2)$ is the identity exactly when $h_1 N_1 = N_1$ and $h_2 N_2 = N_2$, that is when $h_1 \in N_1$ and $h_2 \in N_2$. So $\ker p = N_1 \times N_2$.
+
+  A kernel is a normal subgroup ([[grp.homs.kernel-normal]], [[tech.show-normal-as-a-kernel]]), so $N_1 \times N_2 \trianglelefteq H_1 \times H_2$. By [[grp.homs.first-isomorphism]], the rule sending the coset of $(h_1, h_2)$ to $p(h_1, h_2) = (h_1 N_1, h_2 N_2)$ is an isomorphism from $(H_1 \times H_2)/(N_1 \times N_2)$ onto $\operatorname{im} p = (H_1/N_1) \times (H_2/N_2)$. $\blacksquare$
+source:
+  path: lessons/groups/homomorphisms/05-first-isomorphism.md
+  first: 335
+  last: 352
+cited_uses:
+- atom: grp.cosets.quotient-group
+  citation: '[[grp.homs.first-isomorphism]], [[grp.homs.kernel-normal]], [[grp.products.direct-product]],
+    [[grp.cosets.quotient-group]].'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.homs.first-isomorphism]], [[grp.homs.kernel-normal]], [[grp.products.direct-product]],
+    [[grp.cosets.quotient-group]].'
+- atom: grp.homs.kernel-normal
+  citation: '[[grp.homs.first-isomorphism]], [[grp.homs.kernel-normal]], [[grp.products.direct-product]],
+    [[grp.cosets.quotient-group]].'
+- atom: grp.products.direct-product
+  citation: '[[grp.homs.first-isomorphism]], [[grp.homs.kernel-normal]], [[grp.products.direct-product]],
+    [[grp.cosets.quotient-group]].'
+legacy_target: grp.homs.quotient-of-product
+references:
+- grp.cosets.quotient-group
+- grp.homs.first-isomorphism
+- grp.homs.kernel-normal
+- grp.products.direct-product
+- tech.identify-a-quotient-by-a-surjection
+- tech.map-into-a-product-by-components
+- tech.show-normal-as-a-kernel
+annotations:
+  uses_note:
+  - '[[grp.homs.first-isomorphism]], [[grp.homs.kernel-normal]], [[grp.products.direct-product]], [[grp.cosets.quotient-group]].'
+  packaging:
+  - Direct ([[tech.identify-a-quotient-by-a-surjection]]).

@@ -1,0 +1,40 @@
+id: grp.solvable.pair-normal-chains-in-d6-and-c7-c3
+kind: comparison
+cluster: solvable
+status: draft
+body: |-
+  **Two chains of normal subgroups with prime steps.**
+
+  *Case 1: $D_6$, of order $12$.* Let $r$ be a rotation of order $6$ and $s$ a reflection, so that $D_6 = \lbrace r^k, r^k s : 0 \le k < 6 \rbrace$ and $srs^{-1} = r^{-1}$. Consider
+
+  $$1 \;<\; \langle r^2 \rangle \;<\; \langle r \rangle \;<\; D_6 .$$
+
+  Each term is normal in $D_6$, not only in the next term up. $\langle r \rangle$ has index $2$, so it is normal ([[grp.cosets.index-two-normal]]). $\langle r^2 \rangle = \lbrace e, r^2, r^4 \rbrace$ is normalised by $r$, which commutes with it, and by $s$, since $s r^2 s^{-1} = r^{-2} = r^4$; so it is normalised by the generators $r$ and $s$, hence by all of $D_6$. Read from the bottom, the steps have sizes $|\langle r^2 \rangle| = 3$, $[\langle r \rangle : \langle r^2 \rangle] = 2$ and $[D_6 : \langle r \rangle] = 2$: all primes. There is a second such chain, $1 < \langle r^3 \rangle < \langle r \rangle < D_6$, with steps $2, 3, 2$: the subgroup $\langle r^3 \rangle$ is the centre of $D_6$, so it is normal too.
+
+  *Case 2: the non-abelian group of order $21$.* Let $G$ be the set of maps $x \mapsto ax + b$ of $\mathbb{F}_7$ to itself with $a \in \lbrace 1, 2, 4 \rbrace$ and $b \in \mathbb{F}_7$, under composition. Since $2^3 = 8 = 1$ in $\mathbb{F}_7$, the set $\lbrace 1, 2, 4 \rbrace$ is a subgroup of order $3$ of $\mathbb{F}_7^{\times}$, and composing $x \mapsto ax + b$ after $x \mapsto cx + d$ gives $x \mapsto acx + (ad + b)$; so $G$ is a group of order $21$, and $(x \mapsto ax + b) \mapsto a$ is a homomorphism onto $\lbrace 1, 2, 4 \rbrace$. Its kernel is the group $T$ of the seven translations $x \mapsto x + b$. Consider
+
+  $$1 \;<\; T \;<\; G .$$
+
+  $T$ is a kernel, so it is normal. The steps are $|T| = 7$ and $[G : T] = 3$. Here the order cannot be changed. The stabiliser of a point $x$ is the set of the three maps $t \mapsto a(t - x) + x$, a subgroup of order $3$. For $a \ne 1$ such a map fixes only $x$, since $a(t - x) + x = t$ means $(a - 1)(t - x) = 0$; so the seven points give seven different subgroups of order $3$. None of them is normal, since a normal subgroup of order $3$ would be the only Sylow $3$-subgroup ([[grp.sylow.normal-iff-unique]]). A normal subgroup of $G$ has order $1$, $3$, $7$ or $21$; order $3$ is excluded, and $T$, a normal Sylow $7$-subgroup, is the only subgroup of order $7$. So the normal subgroups of $G$ are $1$, $T$ and $G$.
+
+  **Prompt.** List the steps of each chain from the bottom up. What do the two chains have in common? In which group can the steps be taken in another order, and in which can they not? Look at the step at the bottom of each chain: which prime is it, and what subgroup does the bottom of the chain become when you collect all the steps for that prime?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  In both, every term of the chain is normal in the whole group, and every step is a prime. The primes that occur are the prime factors of the order, each as often as it divides the order: $3, 2, 2$ for $12 = 2^2 \cdot 3$, and $7, 3$ for $21$. These are the *supersolvable* groups of this lesson.
+
+  In both chains the largest prime is at the bottom. Collecting the steps for it gives a normal subgroup whose order is the full power of that prime dividing $|G|$: a normal Sylow subgroup, $\langle r^2 \rangle$ in $D_6$ and $T$ in the group of order $21$. The tower theorem ([[grp.solvable.supersolvable-sylow-tower]]) says that such a chain, with the primes not increasing from the bottom up, can always be found. In $D_6$ another order is possible as well ($2, 3, 2$), because $D_6$ happens to have a central subgroup of order $2$; in the group of order $21$ no normal subgroup of order $3$ exists, so $7$ must come first. The smallest prime need not be at the top as a normal Sylow subgroup: in $D_6$ the subgroup $\langle s, r^3 \rangle$ is a Sylow $2$-subgroup, and $r \langle s, r^3 \rangle r^{-1} = \langle r^2 s, r^3 \rangle$ is a different one.
+
+  Set beside these $A_4$, also of order $12$. Its normal subgroups are $1$, $V_4$ and $A_4$ ([[grp.solvable.eg-minimal-normal-subgroups-of-s4-and-a4]]), so the only chains of normal subgroups are $1 < A_4$ and $1 < V_4 < A_4$, with steps $12$, or $4$ and $3$. No chain with prime steps exists, although $A_4$ is solvable.
+
+  </details>
+source:
+  path: lessons/groups/solvable/09-supersolvable-groups.md
+  first: 134
+  last: 161
+references:
+- grp.cosets.index-two-normal
+- grp.solvable.eg-minimal-normal-subgroups-of-s4-and-a4
+- grp.solvable.supersolvable-sylow-tower
+- grp.sylow.normal-iff-unique

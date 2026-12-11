@@ -1,0 +1,28 @@
+id: grp.nilpotent.false-infinite-p-groups-nilpotent
+kind: refuted-claim
+cluster: nilpotent
+status: draft
+body: |-
+  **False: "every $p$-group is nilpotent, finite or not."** Here a $p$-group is a group in which every element has order a power of $p$.
+
+  *Why it is tempting.* Every finitely generated subgroup of the witness below is a finite $2$-group, hence nilpotent; the group looks nilpotent wherever one looks at finitely many elements.
+
+  *Witness: the locally dihedral $2$-group.* Let $A = \mathbb{Z}[\tfrac12]/\mathbb{Z}$, the rationals with denominator a power of $2$, taken modulo the integers and written additively; let $A_k = \tfrac{1}{2^k}\mathbb{Z}/\mathbb{Z}$, cyclic of order $2^k$, so $A = \bigcup_k A_k$. Let $G = A \rtimes \langle s \rangle$, where $s$ has order $2$ and acts by $a \mapsto -a$: the elements are pairs $(a, \varepsilon)$ with $\varepsilon \in \lbrace 0, 1 \rbrace$, multiplied by $(a, \varepsilon)(b, \eta) = (a + (-1)^\varepsilon b, \varepsilon + \eta)$.
+
+  - *It is a $2$-group.* $(a, 0)$ has order the denominator of $a$, a power of $2$; $(a, 1)^2 = (a - a, 0) = (0, 0)$.
+  - *Its finite pieces.* Finitely many elements of $G$ lie in some $A_k \rtimes \langle s \rangle$, which is $D_{2^k}$, a finite $2$-group of class $k$.
+  - *It is not nilpotent.* Conjugation by $s$ sends $(a, 0)$ to $(-a, 0)$, so $[(a, 0), s] = (-a, 0)(-a, 0) = (-2a, 0)$. Since $G/A$ has order $2$, $\gamma_2 \le A$; and every $b \in A$ is $-2a$ for $a = -b/2 \in A$, so $\gamma_2 = A$. In the same way $[A, G] \supseteq \lbrace -2a : a \in A \rbrace = A$, so $\gamma_i = A$ for every $i \ge 2$, and the lower series never reaches $1$.
+  - *Its centre is not trivial.* $(a, 0)$ is central exactly when $-a = a$, that is $a \in A_1$; no $(a, 1)$ commutes with $(\tfrac14, 0)$. So $Z(G) = A_1$, of order $2$. In the same way $Z_i = A_i$ for every $i$: if $Z_i = A_i$, then $(a, 0) \in Z_{i+1}$ exactly when $[(a, 0), s] = (-2a, 0) \in A_i$, that is $a \in A_{i+1}$, while $[(a, 1), (b, 0)] = (2b, 0)$ lies outside $A_i$ for $b = 1/2^{i+2}$. So the upper series strictly increases for ever, and its union $A$ is not $G$.
+
+  *Where the argument fails.* Proof A inducts on the order, which is not available. Proof B uses finiteness twice. Its first step applies [[grp.pgroups.centre-nontrivial]], a theorem about finite groups, to $G/Z_i$, so it does not apply here; its conclusion, that the upper series strictly increases, happens still to be true for this $G$, as computed above; whether even its first step, a non-trivial centre, holds in every infinite $p$-group is the question of Exercise 11. What fails for this $G$ is the second use of finiteness: a strictly increasing chain of subgroups need not reach the whole group.
+source:
+  path: lessons/groups/nilpotent/03-p-groups-nilpotent.md
+  first: 470
+  last: 483
+references:
+- grp.pgroups.centre-nontrivial
+relations:
+- relation: contrasts-with
+  target: grp.nilpotent.p-groups-nilpotent
+  reason: In the locally dihedral 2-group the upper central series increases strictly at every step and
+    still never reaches the group; finiteness is what ends the chain in Proof B.

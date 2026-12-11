@@ -1,0 +1,31 @@
+id: grp.zoo.sl2-f3-not-s4.proof-count-involutions
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof that $SL_2(\mathbb{F}_3)$ is not $S_4$.**
+
+  *Idea.* An isomorphism carries elements of order $2$ to elements of order $2$, so the two groups would have equally many.
+
+  By the data sheet [[grp.zoo.sl2-f3-data-sheet]], $SL_2(\mathbb{F}_3)$ has exactly one element of order $2$, namely $-I$, and its centre is $\lbrace \pm I \rbrace$. In $S_4$ the elements of order $2$ are the six transpositions and the three products of two disjoint transpositions ([[grp.zoo.s4-cycle-types]]): nine. An isomorphism $\varphi$ satisfies $\varphi(x)^2 = \varphi(x^2)$, and $\varphi(x) = e$ only for $x = e$, so it maps the elements of order $2$ bijectively onto the elements of order $2$. Since $1 \ne 9$, there is no isomorphism. (The centres also differ: an isomorphism maps the centre onto the centre, and the centre of $S_4$ is trivial because no class of $S_4$ other than that of $e$ has a single element.) Both groups have four subgroups of order $3$: in $SL_2(\mathbb{F}_3)$ by the data sheet, in $S_4$ because its eight $3$-cycles fall into four pairs $\lbrace x, x^{-1} \rbrace$. The last sentence of the theorem is [[grp.zoo.eg-a4-as-psl2-f3]]. $\blacksquare$
+source:
+  path: lessons/groups/zoo/13-matrix-groups-over-small-fields.md
+  first: 389
+  last: 398
+cited_uses:
+- atom: grp.zoo.eg-a4-as-psl2-f3
+  citation: '[[grp.zoo.sl2-f3-data-sheet]], [[grp.zoo.s4-cycle-types]], [[grp.zoo.eg-a4-as-psl2-f3]].'
+- atom: grp.zoo.s4-cycle-types
+  citation: '[[grp.zoo.sl2-f3-data-sheet]], [[grp.zoo.s4-cycle-types]], [[grp.zoo.eg-a4-as-psl2-f3]].'
+- atom: grp.zoo.sl2-f3-data-sheet
+  citation: '[[grp.zoo.sl2-f3-data-sheet]], [[grp.zoo.s4-cycle-types]], [[grp.zoo.eg-a4-as-psl2-f3]].'
+legacy_target: grp.zoo.sl2-f3-not-s4
+references:
+- grp.zoo.eg-a4-as-psl2-f3
+- grp.zoo.s4-cycle-types
+- grp.zoo.sl2-f3-data-sheet
+annotations:
+  uses_note:
+  - '[[grp.zoo.sl2-f3-data-sheet]], [[grp.zoo.s4-cycle-types]], [[grp.zoo.eg-a4-as-psl2-f3]].'
+  packaging:
+  - 'Direct: an invariant that differs.'

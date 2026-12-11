@@ -1,0 +1,31 @@
+id: x.grp.solvable.minimal-normal-and-maximal-subgroups.07.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  **Answer.** B, F, E, A, C. Lines D and G do not belong.
+
+  The order is forced. B introduces $M$, which every other line uses, so it comes first. F uses that $M$ has largest order among proper normal subgroups, which is B. E begins "So" and draws its conclusion from F. A starts from "the simple group $G/M$", which is E's conclusion. C starts from a simple solvable group, which is A's conclusion, and finishes the proof.
+
+  D is false: $G'$ need not be a maximal normal subgroup. In $C_6$, $G' = 1$ lies inside the normal subgroup $\lbrace 0, 2, 4 \rbrace$. G is true, but a cyclic subgroup of prime order has index $|G|/p$, which need not be prime and need not belong to a normal subgroup; it plays no part in the proof.
+source:
+  path: lessons/groups/solvable/06-minimal-normal-and-maximal-subgroups.md
+  first: 603
+  last: 628
+solves: x.grp.solvable.minimal-normal-and-maximal-subgroups.07
+techniques:
+- atom: tech.choose-an-extremal-object
+  citation: '[[tech.take-a-maximal-normal-subgroup]], [[tech.choose-an-extremal-object]].'
+- atom: tech.take-a-maximal-normal-subgroup
+  citation: '[[tech.take-a-maximal-normal-subgroup]], [[tech.choose-an-extremal-object]].'
+references:
+- grp.solvable.maximal-normal-prime-index
+- grp.solvable.solvable-radical
+- tech.choose-an-extremal-object
+- tech.take-a-maximal-normal-subgroup
+annotations:
+  technique_note:
+  - '[[tech.take-a-maximal-normal-subgroup]], [[tech.choose-an-extremal-object]].'
+  related_uses:
+  - '[[grp.solvable.maximal-normal-prime-index]]; [[grp.solvable.solvable-radical]], where a largest object
+    of a kind is chosen in the same way.'

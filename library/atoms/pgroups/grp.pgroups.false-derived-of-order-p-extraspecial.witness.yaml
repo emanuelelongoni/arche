@@ -1,0 +1,15 @@
+id: grp.pgroups.false-derived-of-order-p-extraspecial.witness
+kind: witness
+cluster: pgroups
+status: draft
+body: |-
+  $G = C_2 \times D_4$. Then $G' = \lbrace 0 \rbrace \times \langle r^2 \rangle$ has order $2$, every square $(a, g)^2 = (0, g^2)$ lies in it, so $\Phi(G) = G'$; but $Z(G) = C_2 \times \langle r^2 \rangle$ has order $4$.
+
+  *The step that fails.* The pairing lives on $G/Z(G)$, not on $G/G'$. The commutator pairing on the abelian group $G/G'$ also exists, with radical $Z(G)/G'$. The quotient $G/G'$ need not itself be a vector space over $\mathbb{F}_p$. The definition asks for $Z(G) \le G'$ precisely to exclude this. What survives is that $[G : Z(G)]$ is $p^{2k}$ ([[x.grp.pgroups.class-two-and-order-p-cubed.16]]): here $16/4 = 2^2$.
+source:
+  path: lessons/groups/pgroups/13-extraspecial.md
+  first: 610
+  last: 618
+refutes: grp.pgroups.false-derived-of-order-p-extraspecial
+references:
+- x.grp.pgroups.class-two-and-order-p-cubed.16

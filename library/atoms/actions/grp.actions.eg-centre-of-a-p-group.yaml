@@ -1,0 +1,28 @@
+id: grp.actions.eg-centre-of-a-p-group
+kind: example
+cluster: actions
+status: draft
+body: |-
+  **Example (the centre of a $p$-group, from the class equation).** This is the proof of [[grp.pgroups.centre-nontrivial]] that the $p$-groups cluster gives as [[grp.pgroups.centre-nontrivial.proof-class-equation]], worked here as an application of the class equation.
+
+  *Idea.* In a group of order $p^n$, every term of the class equation except $|Z(G)|$ is divisible by $p$, and so is $|G|$. So $p$ divides $|Z(G)|$, which is at least $1$.
+
+  Let $p$ be a prime and $G$ a group of order $p^n$ with $n \ge 1$. Write the class equation ([[grp.actions.class-equation]]):
+
+  $$p^n = |Z(G)| + \sum_{i=1}^{k} [G : C_G(a_i)] .$$
+
+  Each term $[G : C_G(a_i)]$ divides $p^n$ and is greater than $1$, so it is a power $p^{t}$ with $t \ge 1$, and $p$ divides it. Also $p$ divides $p^n$, because $n \ge 1$. So $p$ divides $|Z(G)| = p^n - \sum_i [G : C_G(a_i)]$. Since $e \in Z(G)$, $|Z(G)| \ge 1$, and a positive multiple of $p$ is at least $p$. So $Z(G)$ has at least $p$ elements, and in particular an element other than $e$. $\blacksquare$
+
+  *Uses.* [[grp.actions.class-equation]].
+  *Packaging.* Direct: a divisibility read off a sum.
+
+  The fixed points of the conjugation action are the central elements, so this proof is a case of the fixed-point congruence ([[grp.actions.fixed-point-congruence]]): $|Z(G)| \equiv |G| \equiv 0$ modulo $p$.
+source:
+  path: lessons/groups/actions/06-class-equation.md
+  first: 345
+  last: 360
+references:
+- grp.actions.class-equation
+- grp.actions.fixed-point-congruence
+- grp.pgroups.centre-nontrivial
+- grp.pgroups.centre-nontrivial.proof-class-equation

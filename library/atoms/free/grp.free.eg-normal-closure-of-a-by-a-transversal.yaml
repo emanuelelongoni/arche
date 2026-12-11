@@ -1,0 +1,18 @@
+id: grp.free.eg-normal-closure-of-a-by-a-transversal
+kind: example
+cluster: free
+status: draft
+body: |-
+  **Example (infinite index: the normal closure of $a$).** Let $N$ be the kernel of $F(a, b) \to \mathbb{Z}$ with $a \mapsto 0$, $b \mapsto 1$; it is the normal closure of $a$ ([[grp.free.eg-normal-closure-of-a-in-f2]]). The cosets correspond to the integers, and $T = \lbrace b^n : n \in \mathbb{Z} \rbrace$ is a Schreier transversal: $b^n$ has image $n$, and the prefixes of $b^n$ are the $b^i$ with $i$ between $0$ and $n$. For every $n$,
+
+  $$\gamma(b^n, b) = b^{n+1} \cdot b^{-(n+1)} = e, \qquad \gamma(b^n, a) = b^n a \cdot b^{-n} = b^n a\, b^{-n} .$$
+
+  So the elements $b^n a b^{-n}$, $n \in \mathbb{Z}$, are a free basis of $N$. This is statement 1 of [[grp.free.conjugates-free-of-infinite-rank]], proved there by ping-pong and by a direct study of cancellation; the direct study is Proof A of [[grp.free.schreier-basis]] in this one case. The tile is the line $\lbrace b^n \rbrace$ in the tree, and the edges leaving it are the edges $\lbrace b^n, b^n a^{\pm 1} \rbrace$.
+source:
+  path: lessons/groups/free/13-nielsen-schreier.md
+  first: 576
+  last: 582
+references:
+- grp.free.conjugates-free-of-infinite-rank
+- grp.free.eg-normal-closure-of-a-in-f2
+- grp.free.schreier-basis

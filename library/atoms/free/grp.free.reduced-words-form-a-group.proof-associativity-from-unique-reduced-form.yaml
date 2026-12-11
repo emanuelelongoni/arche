@@ -1,0 +1,38 @@
+id: grp.free.reduced-words-form-a-group.proof-associativity-from-unique-reduced-form
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof B of associativity: both bracketings are the reduced form of $uvw$.**
+
+  *Idea.* Reducing part of a word first does not change the final reduced form. Both $(u \ast v) \ast w$ and $u \ast (v \ast w)$ are reached from the one word $uvw$ by deleting inverse pairs, so both are its reduced form.
+
+  For any words $p$ and $q$, the word $\rho(p)\, q$ is obtained from $pq$ by deleting inverse pairs inside the first factor, so $\rho(p)\, q \sim pq$, and freely equivalent words have the same reduced form ([[grp.free.free-equivalence-by-reduced-form]]):
+
+  $$\rho(\rho(p)\, q) = \rho(pq), \qquad \text{and likewise} \qquad \rho(p \rho(q)) = \rho(pq) .$$
+
+  For reduced $u$, $v$, $w$ the first identity with $p = uv$, $q = w$ and the second with $p = u$, $q = vw$ give
+
+  $$(u \ast v) \ast w = \rho(\rho(uv)\, w) = \rho(uvw) = \rho(u \rho(vw)) = u \ast (v \ast w) . \qquad \blacksquare$$
+
+  The identity, the inverses and statements 2 and 3 are proved as in the last two paragraphs of Proof A, where the inverse law may instead be read off from $u u^{-1} \sim \epsilon$ (delete the middle inverse pair $k$ times).
+
+  The same argument can be told as a quotient. The set of all words is a monoid under concatenation: associative, with identity $\epsilon$. Free equivalence is a *congruence*: if $u \sim u'$ and $v \sim v'$ then $uv \sim u'v'$, because a step turning $u$ into $u'$ is also a step turning $uv$ into $u'v$, and likewise for $v$. So the classes form a monoid, with $[u][v] = [uv]$, associative because concatenation is. By [[grp.free.reduced-words]] and [[grp.free.free-equivalence-by-reduced-form]], each class contains exactly one reduced word, and the reduced word in the class $[u][v] = [uv]$ is $\rho(uv) = u \ast v$. So $F(X)$ is this quotient monoid with each class named by its reduced word, and it inherits associativity from concatenation.
+source:
+  path: lessons/groups/free/04-free-group.md
+  first: 215
+  last: 236
+cited_uses:
+- atom: grp.free.free-equivalence-by-reduced-form
+  citation: '[[grp.free.reduced-words]], [[grp.free.free-equivalence-by-reduced-form]].'
+- atom: grp.free.reduced-words
+  citation: '[[grp.free.reduced-words]], [[grp.free.free-equivalence-by-reduced-form]].'
+legacy_target: grp.free.reduced-words-form-a-group
+references:
+- grp.free.free-equivalence-by-reduced-form
+- grp.free.reduced-words
+annotations:
+  uses_note:
+  - '[[grp.free.reduced-words]], [[grp.free.free-equivalence-by-reduced-form]].'
+  packaging:
+  - 'Direct: a chain of equalities.'

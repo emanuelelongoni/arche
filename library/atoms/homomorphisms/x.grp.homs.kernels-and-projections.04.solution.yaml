@@ -1,0 +1,30 @@
+id: x.grp.homs.kernels-and-projections.04.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  **Answer.** The missing fact is $f(g^{-1}) = f(g)^{-1}$: a homomorphism sends the inverse of $g$ to the inverse of $f(g)$.
+
+  *Proof of the fact.* First $f(e) = e$: from $f(e) = f(ee) = f(e) f(e)$, multiplying on the left by $f(e)^{-1}$ gives $e = f(e)$. Then $f(g) f(g^{-1}) = f(g g^{-1}) = f(e) = e$, so $f(g^{-1})$ is an element whose product with $f(g)$ is $e$. Multiplying $f(g) f(g^{-1}) = e$ on the left by $f(g)^{-1}$ gives $f(g^{-1}) = f(g)^{-1}$; this is the uniqueness of inverses in $H$.
+
+  The third line uses nothing else: it replaces the factor $f(g^{-1})$ by $f(g)^{-1}$ and leaves $f(g)$ alone.
+
+  The last sentence is enough: if $g K g^{-1} \subseteq K$ for every $g$, then in particular $g^{-1} K g \subseteq K$, and conjugating that inclusion by $g$ gives $K \subseteq g K g^{-1}$. So $g K g^{-1} = K$ for every $g$, and multiplying on the right by $g$ gives $gK = Kg$ for every $g$, which is the definition of normality in [[grp.cosets.normal-subgroup]].
+source:
+  path: lessons/groups/homomorphisms/04-kernels-and-projections.md
+  first: 441
+  last: 467
+solves: x.grp.homs.kernels-and-projections.04
+techniques: []
+references:
+- grp.cosets.normal-subgroup
+- grp.homs.kernel-normal
+- grp.homs.preimage-of-subgroup
+annotations:
+  technique_note:
+  - None from the registry. The step is the rule that a homomorphism carries inverses to inverses, applied
+    inside a conjugate.
+  related_uses:
+  - The same computation, with a normal subgroup $L$ of $H$ in place of $\lbrace e \rbrace$, proves that
+    preimages of normal subgroups are normal (Proof A of [[grp.homs.preimage-of-subgroup]]). Proof B of
+    [[grp.homs.kernel-normal]] reaches the same conclusion by another route, through left and right cosets.

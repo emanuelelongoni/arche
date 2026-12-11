@@ -1,0 +1,30 @@
+id: x.grp.nilpotent.frattini-subgroup.07.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  (a) Write $\Phi = \Phi(G)$ and let $g\Phi$ generate $G/\Phi$. For each $x \in G$ there is an integer $m$ with $x\Phi = g^m\Phi$, so $x \in g^m \Phi = \Phi g^m$. Hence $G = \Phi \langle g \rangle$. By part 1 of [[grp.nilpotent.frattini-supplement]], $\langle g \rangle = G$.
+
+  (b) A group of prime order is cyclic, so by (a) $G$ is cyclic, say of order $n$. The Frattini subgroup of a cyclic group of order $n$ has index $\operatorname{rad}(n)$ ([[grp.nilpotent.eg-frattini-of-standard-groups]]). So $\operatorname{rad}(n) = p$: the only prime dividing $n$ is $p$, and $n \ne 1$. Hence $n = p^k$ with $k \ge 1$. $\blacksquare$
+source:
+  path: lessons/groups/nilpotent/09-frattini-subgroup.md
+  first: 659
+  last: 677
+solves: x.grp.nilpotent.frattini-subgroup.07
+techniques:
+- atom: tech.discard-non-generators
+  citation: '[[tech.discard-non-generators]].'
+references:
+- grp.nilpotent.cyclic-abelianisation
+- grp.nilpotent.eg-frattini-of-standard-groups
+- grp.nilpotent.frattini-supplement
+- grp.nilpotent.generators-modulo-frattini
+- grp.pgroups.cyclic-iff-one-maximal
+- tech.discard-non-generators
+annotations:
+  technique_note:
+  - '[[tech.discard-non-generators]].'
+  related_uses:
+  - Part (a) is part 3 of [[grp.nilpotent.generators-modulo-frattini]], and for $p$-groups it is one of
+    the equivalences of [[grp.pgroups.cyclic-iff-one-maximal]]. A relative of (a) with the derived subgroup
+    in place of $\Phi(G)$, for nilpotent groups, is [[grp.nilpotent.cyclic-abelianisation]].

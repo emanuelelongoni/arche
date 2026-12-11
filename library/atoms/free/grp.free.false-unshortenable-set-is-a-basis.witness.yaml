@@ -1,0 +1,18 @@
+id: grp.free.false-unshortenable-set-is-a-basis.witness
+kind: witness
+cluster: free
+status: draft
+body: |-
+  In $F(a, b)$ let $U = \lbrace a^2,\ ab,\ ba^{-1},\ b^2 \rbrace$. All members and inverses have length $2$. The product of two of the eight words $a^{\pm 2}, (ab)^{\pm 1}, (ba^{-1})^{\pm 1}, b^{\pm 2}$, not inverse to each other, loses at most one letter from each factor, so it has length $2$ or $4$; the check script confirms this for all such products. But
+
+  $$ba^{-1} \cdot ab = b^2 ,$$
+
+  so $(ba^{-1})(ab)(b^2)^{-1} = e$ is a relation, and $U$ is not a free basis of the subgroup it generates. (That subgroup is the group $E$ of words of even length, free of rank $3$.)
+
+  *The exact step that fails.* In the product $u\,v\,w$ with $u = ba^{-1}$, $v = ab$, $w = b^{-2}$, the factor $u$ cancels the first half of $v$ and the factor $w$ cancels the second half, and nothing of $v$ survives: $\ell(uvw) = 0$, while $\ell(u) - \ell(v) + \ell(w) = 2$. Each neighbour alone leaves $v$ with half its letters, which is all that the condition on products of two controls. The third condition in the definition of a Nielsen reduced list excludes exactly this, and it is the condition that shortening moves do not achieve.
+source:
+  path: lessons/groups/free/13-nielsen-schreier.md
+  first: 642
+  last: 654
+refutes: grp.free.false-unshortenable-set-is-a-basis
+references: []

@@ -1,0 +1,21 @@
+id: grp.sylow.counting-mod-higher-power
+kind: statement
+cluster: sylow
+status: draft
+body: |-
+  **Theorem (the congruence modulo a higher power of $p$).** Let $S$ be a Sylow $p$-subgroup of the finite group $G$ and let $S$ act on $\operatorname{Syl}_p(G)$ by conjugation.
+
+  1. The orbit of a Sylow $p$-subgroup $R$ has exactly $[S : S \cap R]$ elements.
+  2. Let $j \ge 1$. If $[S : S \cap R] \ge p^j$ for every Sylow $p$-subgroup $R \ne S$, then $n_p \equiv 1 \pmod{p^j}$.
+
+  By part 1, with $R$ running over one representative of each orbit,
+
+  $$n_p = \sum_{R} [S : S \cap R] .$$
+
+  For $j = 1$ the hypothesis of part 2 always holds, and part 2 is the congruence $n_p \equiv 1 \pmod p$ again. The converse of part 2 is false for every $j \ge 2$, already for $p = 2$ ([[grp.sylow.false-converse-of-higher-power-congruence]]).
+source:
+  path: lessons/groups/sylow/03-conjugacy-and-counting.md
+  first: 177
+  last: 188
+references:
+- grp.sylow.false-converse-of-higher-power-congruence

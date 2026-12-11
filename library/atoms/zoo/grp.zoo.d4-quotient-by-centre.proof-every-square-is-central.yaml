@@ -1,0 +1,47 @@
+id: grp.zoo.d4-quotient-by-centre.proof-every-square-is-central
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof A of the quotient theorem: every square is central.**
+
+  *Idea.* In $D_4/Z$ every element squares to the identity because in $D_4$ every square lies in $Z$; a group of order $4$ with that property is $V_4$.
+
+  *Part 1.* $Z$ is the centre ([[grp.zoo.d4-elements-and-classes]]), so it is normal. The cosets are as listed: $rZ = \lbrace r, r^3 \rbrace$, $sZ = \lbrace s, r^2 s \rbrace$, $rsZ = \lbrace rs, r^3 s \rbrace$, and with $Z$ these cover all eight elements, so $|D_4 / Z| = 4$. Every element of $D_4$ squares into $Z$: $(r^k)^2 = r^{2k} \in \lbrace e, r^2 \rbrace$, and a reflection squares to $e$. In the quotient group ([[grp.cosets.quotient-group]]), $(gZ)^2 = g^2 Z = Z$. A group of order $4$ in which every element squares to the identity is a Klein four-group ([[grp.zoo.v4]]).
+
+  *Part 2.* $D_4/Z$ is abelian, so $Z$ contains every commutator ([[grp.solvable.derived-subgroup]]), and $[D_4, D_4] \le Z$. Since $s r^{-1} s^{-1} = r$, the commutator $r s r^{-1} s^{-1} = r \cdot r = r^2$, so $r^2 \in [D_4, D_4]$ and $[D_4, D_4] = Z$.
+
+  *Part 3.* The normal subgroups are the six of [[grp.zoo.d4-subgroup-lattice]]. The quotient by $\lbrace e \rbrace$ is $D_4$, by $Z$ it is $V_4$ (part 1), by a subgroup of order $4$ it has order $2$ and is $C_2$, and by $D_4$ it is trivial. $\blacksquare$
+source:
+  path: lessons/groups/zoo/06-dihedral-group-of-order-8.md
+  first: 341
+  last: 354
+cited_uses:
+- atom: grp.cosets.quotient-group
+  citation: '[[grp.zoo.d4-elements-and-classes]], [[grp.cosets.quotient-group]], [[grp.zoo.v4]], [[grp.solvable.derived-subgroup]],
+    [[grp.zoo.d4-subgroup-lattice]].'
+- atom: grp.solvable.derived-subgroup
+  citation: '[[grp.zoo.d4-elements-and-classes]], [[grp.cosets.quotient-group]], [[grp.zoo.v4]], [[grp.solvable.derived-subgroup]],
+    [[grp.zoo.d4-subgroup-lattice]].'
+- atom: grp.zoo.d4-elements-and-classes
+  citation: '[[grp.zoo.d4-elements-and-classes]], [[grp.cosets.quotient-group]], [[grp.zoo.v4]], [[grp.solvable.derived-subgroup]],
+    [[grp.zoo.d4-subgroup-lattice]].'
+- atom: grp.zoo.d4-subgroup-lattice
+  citation: '[[grp.zoo.d4-elements-and-classes]], [[grp.cosets.quotient-group]], [[grp.zoo.v4]], [[grp.solvable.derived-subgroup]],
+    [[grp.zoo.d4-subgroup-lattice]].'
+- atom: grp.zoo.v4
+  citation: '[[grp.zoo.d4-elements-and-classes]], [[grp.cosets.quotient-group]], [[grp.zoo.v4]], [[grp.solvable.derived-subgroup]],
+    [[grp.zoo.d4-subgroup-lattice]].'
+legacy_target: grp.zoo.d4-quotient-by-centre
+references:
+- grp.cosets.quotient-group
+- grp.solvable.derived-subgroup
+- grp.zoo.d4-elements-and-classes
+- grp.zoo.d4-subgroup-lattice
+- grp.zoo.v4
+annotations:
+  uses_note:
+  - '[[grp.zoo.d4-elements-and-classes]], [[grp.cosets.quotient-group]], [[grp.zoo.v4]], [[grp.solvable.derived-subgroup]],
+    [[grp.zoo.d4-subgroup-lattice]].'
+  packaging:
+  - Direct.

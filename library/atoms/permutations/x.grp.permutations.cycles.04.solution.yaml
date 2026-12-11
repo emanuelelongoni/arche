@@ -1,0 +1,29 @@
+id: x.grp.permutations.cycles.04.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answer.** (a) False. (b) True. (c) False. (d) True.
+
+  (a) $(1\,3\,2\,4) = (2\,4\,1\,3)$: both send $1 \mapsto 3 \mapsto 2 \mapsto 4 \mapsto 1$. But $a_1 = 1 \ne 2 = b_1$.
+
+  (b) Call the permutation $c$. Its support is the set of the $a_i$ and also the set of the $b_i$. So $b_1 = a_{1+j}$ for some $j$. Then $b_2 = c(b_1) = c(a_{1+j}) = a_{2+j}$, and in the same way, step by step, $b_i = a_{i+j}$ for every $i$: the $b$'s are the $a$'s rotated.
+
+  (c) In $S_2$, $(1) = (2)$, since both are the identity. A $1$-cycle carries no information about its entry, which is why (b) needs $k \ge 2$.
+
+  (d) The support of a $k$-cycle with $k \ge 2$ has exactly $k$ points, and equal permutations have equal supports.
+source:
+  path: lessons/groups/permutations/01-cycles.md
+  first: 537
+  last: 563
+solves: x.grp.permutations.cycles.04
+techniques: []
+references:
+- grp.permutations.count-by-cycle-type
+annotations:
+  technique_note:
+  - None from the registry. Each part compares what the two sides do to the points, using the definition
+    of a cycle.
+  related_uses:
+  - The $k$ spellings of a $k$-cycle are what one divides by when counting cycles, in Exercise 7 and in
+    [[grp.permutations.count-by-cycle-type]].

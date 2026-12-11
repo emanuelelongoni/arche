@@ -1,0 +1,25 @@
+id: grp.foundations.totient
+kind: definition
+cluster: foundations
+status: draft
+body: |-
+  **Definition (Euler's function).** For an integer $n \ge 1$, $\varphi(n)$ is the number of integers $a$ with $1 \le a \le n$ and $\gcd(a, n) = 1$. The first values are
+
+  | $n$ | $1$ | $2$ | $3$ | $4$ | $5$ | $6$ | $7$ | $8$ | $9$ | $10$ | $11$ | $12$ |
+  |---|---|---|---|---|---|---|---|---|---|---|---|---|
+  | $\varphi(n)$ | $1$ | $1$ | $2$ | $2$ | $4$ | $2$ | $6$ | $4$ | $6$ | $4$ | $10$ | $4$ |
+
+  In particular $\varphi(1) = 1$, because $a = 1$ satisfies $1 \le a \le 1$ and $\gcd(1, 1) = 1$. Three other counts give the same number, with the reasons:
+
+  1. *The range $0, \dots, n - 1$.* $\varphi(n)$ is also the number of integers $a$ with $0 \le a \le n - 1$ and $\gcd(a, n) = 1$. The two ranges differ only in that one contains $0$ and the other $n$, and $\gcd(0, n) = n = \gcd(n, n)$, so $0$ and $n$ both count or both do not. (Both count exactly when $n = 1$.)
+  2. *The unit group.* $\varphi(n)$ is the order of the group $(\mathbb{Z}/n)^\times$ of invertible classes mod $n$. This is statement 3 of [[grp.foundations.units-mod-n-form-a-group]].
+  3. *The range $1, \dots, n - 1$, for $n \ge 2$ only.* For $n \ge 2$ the integer $n$ is not coprime to $n$, so $\varphi(n)$ is the number of integers $a$ with $1 \le a \le n - 1$ and $\gcd(a, n) = 1$. For $n = 1$ this count is $0$, not $\varphi(1) = 1$: the range is empty. The set of such $a$ is then empty and is not a group under multiplication mod $1$, although the unit group of $\mathbb{Z}/1$ is the trivial group, of order $1$ ([[grp.foundations.false-coprime-residues-below-n-for-every-n]]).
+
+  A fourth reading, as the number of generators of a cyclic group of order $n$, is the theorem that follows.
+source:
+  path: lessons/groups/foundations/12-generators-and-totient.md
+  first: 104
+  last: 118
+references:
+- grp.foundations.false-coprime-residues-below-n-for-every-n
+- grp.foundations.units-mod-n-form-a-group

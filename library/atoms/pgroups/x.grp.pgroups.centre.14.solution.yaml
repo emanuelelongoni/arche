@@ -1,0 +1,36 @@
+id: x.grp.pgroups.centre.14.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** $|Z(G)| = p$; every non-central class has $p$ elements; there are $p^2 + p - 1$ classes.
+
+  $|Z(G)|$ is a power of $p$; it is not $1$ by [[grp.pgroups.centre-nontrivial]], not $p^3$ since $G$ is not abelian, and not $p^2$: then the quotient group $G/Z(G)$, which exists because $Z(G)$ is normal ([[grp.cosets.centre]]), would have order $p$, so it would be cyclic, and a group whose quotient by its centre is cyclic is abelian ([[grp.cosets.quotient-by-centre-cyclic]]). So it is $p$. A non-central class has size $p^k$ with $1 \le k \le 3 - 2 = 1$ by [[grp.pgroups.class-sizes-powers-of-p]], so every non-central class has $p$ elements. There are $p$ central classes and $(p^3 - p)/p = p^2 - 1$ others, so $p^2 + p - 1$ in all.
+
+  For $p = 2$ this gives centre of order $2$ and $5$ classes, as for $D_4$ (the pair) and $Q_8$ (Exercise 1). Modulo $p - 1$, $p^2 + p - 1 \equiv 1 + 1 - 1 = 1$, as [[grp.pgroups.class-number-congruence]] requires. The script checks the answer on the two non-abelian groups of order $27$ and of order $125$ as well.
+source:
+  path: lessons/groups/pgroups/01-centre.md
+  first: 663
+  last: 680
+solves: x.grp.pgroups.centre.14
+techniques:
+- atom: tech.class-equation
+  citation: '[[tech.class-equation]], [[tech.rule-out-cyclic-central-quotient]].'
+- atom: tech.rule-out-cyclic-central-quotient
+  citation: '[[tech.class-equation]], [[tech.rule-out-cyclic-central-quotient]].'
+references:
+- grp.cosets.centre
+- grp.cosets.quotient-by-centre-cyclic
+- grp.pgroups.centre-nontrivial
+- grp.pgroups.class-number-congruence
+- grp.pgroups.class-sizes-powers-of-p
+- grp.pgroups.non-abelian-order-p-cubed-shape
+- grp.pgroups.order-p-cubed
+- tech.class-equation
+- tech.rule-out-cyclic-central-quotient
+annotations:
+  technique_note:
+  - '[[tech.class-equation]], [[tech.rule-out-cyclic-central-quotient]].'
+  related_uses:
+  - That $G/Z(G)$ is then $C_p \times C_p$ is in [[grp.pgroups.non-abelian-order-p-cubed-shape]]; the
+    groups themselves are classified in [[grp.pgroups.order-p-cubed]].

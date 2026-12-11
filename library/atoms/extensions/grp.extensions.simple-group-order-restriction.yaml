@@ -1,0 +1,25 @@
+id: grp.extensions.simple-group-order-restriction
+kind: statement
+cluster: extensions
+status: draft
+body: |-
+  **Theorem (a restriction on the order of a simple group).** Let $G$ be a non-abelian finite simple group and $p$ the smallest prime dividing $|G|$. Then $p^3$ divides $|G|$, or $p = 2$ and $12$ divides $|G|$. In particular $|G|$ is divisible by $12$ or by the cube of its smallest prime divisor.
+
+  The Feit–Thompson theorem ([[grp.solvable.feit-thompson]]), which is not used here, says that $p = 2$ always; then the theorem reads: $8$ or $12$ divides $|G|$.
+source:
+  path: lessons/groups/extensions/08-burnside-normal-complement.md
+  first: 193
+  last: 197
+references:
+- grp.solvable.feit-thompson
+relations:
+- relation: uses
+  target: grp.extensions.cyclic-sylow-smallest-prime
+  reason: The proof first shows that the Sylow subgroup for the smallest prime is not cyclic, then treats
+    order p^2 by Burnside's theorem and GL_2(F_p).
+- relation: illuminates
+  target: grp.sylow.order-p2q
+  reason: Exercise 23 runs the proof of the restriction on a group of order p^2 q and finds that the Sylow
+    subgroup for the smaller prime is central in its normaliser unless the group is A_4; so the Sylow
+    subgroup for the larger prime is normal unless the group is A_4, which is the content of the Sylow-counting
+    result.

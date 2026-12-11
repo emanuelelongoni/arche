@@ -1,0 +1,53 @@
+id: grp.series.normal-subgroups-of-products-of-simple-groups.proof-commutator-with-a-factor
+kind: proof
+cluster: series
+status: draft
+body: |-
+  **Proof A of the theorem on products of non-abelian simple groups: commutators with a factor.**
+
+  *Idea.* If some element of a normal subgroup $K$ has a non-trivial $i$-th coordinate, its commutator with a suitable element of $S_i$ is a non-trivial element of $K \cap S_i$; simplicity then puts all of $S_i$ inside $K$.
+
+  First two facts about the subgroups $S_I$. Each $S_I$ is a product of normal subgroups of $G$, so it is a normal subgroup of $G$, and it is the set of $x \in G$ whose coordinates $x_j$ with $j \notin I$ are all $e$ (the coordinates commute, by part 1 of [[grp.series.direct-factors-and-normality]], so a product of elements of the $S_i$, $i \in I$, can be sorted into the form $x_1 \cdots x_k$). Hence $S_I \le S_J$ when $I \subseteq J$; and if $i \in I$ but $i \notin J$, then $S_i \le S_I$ while a non-identity element of $S_i$ has $i$-th coordinate different from $e$ and so is not in $S_J$. So $S_I \le S_J$ exactly when $I \subseteq J$, and the $2^k$ subgroups $S_I$ are different from one another.
+
+  *Part 1.* Let $K \trianglelefteq G$, and let $I$ be the set of indices $i$ for which some element of $K$ has $i$-th coordinate different from $e$. Every element of $K$ has trivial coordinates outside $I$, so $K \le S_I$. For the other inclusion fix $i \in I$ and $x \in K$ with $x_i \ne e$. The centre $Z(S_i)$ is a normal subgroup of $S_i$, and it is not $S_i$ because $S_i$ is not abelian; as $S_i$ is simple, $Z(S_i) = 1$. So $x_i$ is not central in $S_i$: there is $s \in S_i$ with $s x_i \ne x_i s$. The element $y = s x s^{-1} x^{-1}$ lies in $K$, because $s x s^{-1} \in K$ by normality and $x^{-1} \in K$. By part 2 of [[grp.series.direct-factors-and-normality]], $x s^{-1} x^{-1} = x_i s^{-1} x_i^{-1}$, so
+
+  $$y = s\,(x s^{-1} x^{-1}) = s x_i s^{-1} x_i^{-1} \in S_i, \qquad y \ne e .$$
+
+  So $K \cap S_i \ne 1$. For $u \in S_i$, $u (K \cap S_i) u^{-1} \subseteq K \cap S_i$ because $K$ is normal in $G$; so $K \cap S_i$ is a non-trivial normal subgroup of the simple group $S_i$, and $K \cap S_i = S_i$. Thus $S_i \le K$ for every $i \in I$, so $S_I \le K$, and $K = S_I$.
+
+  *Part 2.* By part 1 and the first paragraph, the normal subgroups of $G$ inside $S_I$ are the $S_J$ with $J \subseteq I$. So $S_I$ is minimal normal exactly when $I$ is not empty and has no non-empty proper subset, that is, when $I$ has one element. The centre $Z(G)$ is normal, so $Z(G) = S_I$ for some $I$; if $I$ contained an index $i$, then $S_i \le Z(G)$ would be abelian. So $I = \emptyset$ and $Z(G) = 1$.
+
+  *Part 3.* Each $T_j$ is a normal subgroup of $G$ (a factor of an internal direct product), so $T_j = S_I$ for some $I$, and $I \ne \emptyset$ because $T_j \ne 1$. If $I$ had two or more elements, then for $i \in I$ the subgroup $S_i$ would be a normal subgroup of $T_j$ other than $1$ and $T_j$, against the simplicity of $T_j$. So $T_j = S_{\sigma(j)}$ for one index $\sigma(j)$. For $j \ne j'$, $T_j \cap T_{j'} = 1$ (part 1 of [[grp.series.direct-factors-and-normality]]) and both are non-trivial, so $\sigma(j) \ne \sigma(j')$. Finally $G = T_1 \cdots T_m = S_I$ with $I$ the set of values of $\sigma$; as $G = S_{\lbrace 1, \dots, k \rbrace}$ and the $S_I$ are different from one another, $\sigma$ takes every value. So $\sigma$ is a bijection from $\lbrace 1, \dots, m \rbrace$ to $\lbrace 1, \dots, k \rbrace$.
+
+  *Part 4.* An automorphism of $G$ carries minimal normal subgroups to minimal normal subgroups ([[grp.series.minimal-normal-subgroup-exists]], part 2), and so does its inverse; by part 2 the minimal normal subgroups are $S_1, \dots, S_k$. $\blacksquare$
+source:
+  path: lessons/groups/series/08-minimal-normal-subgroups.md
+  first: 348
+  last: 369
+cited_uses:
+- atom: grp.cosets.centre
+  citation: '[[grp.series.direct-factors-and-normality]], [[grp.series.minimal-normal-subgroup-exists]],
+    [[grp.homs.simple-group]], [[grp.cosets.centre]].'
+- atom: grp.homs.simple-group
+  citation: '[[grp.series.direct-factors-and-normality]], [[grp.series.minimal-normal-subgroup-exists]],
+    [[grp.homs.simple-group]], [[grp.cosets.centre]].'
+- atom: grp.series.direct-factors-and-normality
+  citation: '[[grp.series.direct-factors-and-normality]], [[grp.series.minimal-normal-subgroup-exists]],
+    [[grp.homs.simple-group]], [[grp.cosets.centre]].'
+- atom: grp.series.minimal-normal-subgroup-exists
+  citation: '[[grp.series.direct-factors-and-normality]], [[grp.series.minimal-normal-subgroup-exists]],
+    [[grp.homs.simple-group]], [[grp.cosets.centre]].'
+legacy_target: grp.series.normal-subgroups-of-products-of-simple-groups
+references:
+- grp.cosets.centre
+- grp.homs.simple-group
+- grp.series.direct-factors-and-normality
+- grp.series.minimal-normal-subgroup-exists
+- tech.commutate-to-shrink-support
+annotations:
+  uses_note:
+  - '[[grp.series.direct-factors-and-normality]], [[grp.series.minimal-normal-subgroup-exists]], [[grp.homs.simple-group]],
+    [[grp.cosets.centre]].'
+  packaging:
+  - 'Direct, by two inclusions. The move in part 1 is [[tech.commutate-to-shrink-support]]: commutating
+    with an element of one factor removes every other coordinate.'

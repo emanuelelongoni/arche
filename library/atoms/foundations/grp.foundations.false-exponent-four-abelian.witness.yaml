@@ -1,0 +1,22 @@
+id: grp.foundations.false-exponent-four-abelian.witness
+kind: witness
+cluster: foundations
+status: draft
+body: |-
+  The group $D_4$ of the eight symmetries of a square ([[grp.zoo.d4]]): its elements have orders $1, 2, 2, 2, 2, 2, 4, 4$, so every fourth power is $e$, and a quarter turn does not commute with a reflection. The quaternion group $Q_8$ ([[grp.zoo.q8]]), with orders $1, 2, 4, 4, 4, 4, 4, 4$, is a second witness.
+
+  *Where the argument fails.* The squares of the elements need not form a group in which the theorem on squares could be applied to any purpose: in $D_4$ and in $Q_8$ the squares are two elements, $e$ and one element of order $2$, and they do commute with each other; nothing follows about the elements themselves.
+
+  *No smaller witness.* A witness has at least $8$ elements, by results of this cluster alone. A group of order $1$, $2$, $3$, $5$ or $7$ is trivial or has prime order; in the second case each of its elements other than $e$ has order equal to the order of the group ([[grp.foundations.order-divides-group-order]]), so the group is cyclic and abelian. A group of order $4$ is abelian ([[grp.foundations.eg-tables-of-order-at-most-four]]). In a group of order $6$ with $x^4 = e$ for all $x$, the order of each element divides $4$ and divides $6$, so it divides $2$; then every square is $e$ and the group is abelian by [[grp.foundations.exponent-two-abelian]]. (By [[grp.foundations.exponent-two-order]] its order would then be a power of $2$, so there is no such group of order $6$ at all.)
+source:
+  path: lessons/groups/foundations/15-mixed-sheet.md
+  first: 352
+  last: 362
+refutes: grp.foundations.false-exponent-four-abelian
+references:
+- grp.foundations.eg-tables-of-order-at-most-four
+- grp.foundations.exponent-two-abelian
+- grp.foundations.exponent-two-order
+- grp.foundations.order-divides-group-order
+- grp.zoo.d4
+- grp.zoo.q8

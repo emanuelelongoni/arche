@@ -1,0 +1,17 @@
+id: grp.zoo.false-abelian-one-subgroup-per-divisor.witness
+kind: witness
+cluster: zoo
+status: draft
+body: |-
+  $\mathbb{Z}/2 \times \mathbb{Z}/2$, of order $4$, has three subgroups of order $2$: $\lbrace (0,0), (1,0) \rbrace$, $\lbrace (0,0), (0,1) \rbrace$ and $\lbrace (0,0), (1,1) \rbrace$. This is the smallest witness, since every group of order less than $4$ is cyclic, by [[grp.zoo.order-two-forced]] and Exercise [[x.grp.zoo.cyclic-groups-and-integers.03]].
+
+  *Where the argument fails.* Proof A takes the least positive element of a subgroup and divides by it, which uses that the whole group is the multiples of one element. In $\mathbb{Z}/2 \times \mathbb{Z}/2$ there is no such element. The converse direction does hold: a finite group with at most one subgroup of each order is cyclic. Its proof counts elements by order as in [[grp.foundations.cyclic-by-counting]]: the elements of order $d$ all generate the one cyclic subgroup of order $d$, so there are at most $\varphi(d)$ of them, and the totient sum then forces an element whose order is the order of the group.
+source:
+  path: lessons/groups/zoo/01-cyclic-groups-and-integers.md
+  first: 501
+  last: 509
+refutes: grp.zoo.false-abelian-one-subgroup-per-divisor
+references:
+- grp.foundations.cyclic-by-counting
+- grp.zoo.order-two-forced
+- x.grp.zoo.cyclic-groups-and-integers.03

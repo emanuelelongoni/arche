@@ -1,0 +1,43 @@
+id: x.grp.solvable.schur-zassenhaus.05.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  (a) $P$ has order $3$ and index $4$, so it is a normal Hall subgroup, and it has a complement $H$ of order $4$ (here a Sylow $2$-subgroup will do). So $G \cong P \rtimes H$ with $H$ acting by conjugation, through a homomorphism $\varphi : H \to \operatorname{Aut}(P) \cong C_2$ ([[grp.homs.aut-of-cyclic]]). A group of order $4$ is $C_4$ or $V_4$.
+
+  - $H = C_4$, $\varphi$ trivial: $G = C_3 \times C_4 \cong C_{12}$, since $\gcd(3,4) = 1$.
+  - $H = C_4$, $\varphi$ onto: there is one such homomorphism (a generator goes to the non-identity automorphism, inversion), giving $C_3 \rtimes C_4$, the dicyclic group of order $12$ ([[grp.zoo.dic3]]).
+  - $H = V_4$, $\varphi$ trivial: $G = C_3 \times V_4 \cong C_6 \times C_2$.
+  - $H = V_4$, $\varphi$ non-trivial: its kernel is a subgroup $\langle b \rangle$ of order $2$; pick $a \in H \setminus \langle b \rangle$, which inverts $P$. Then $P\langle a \rangle \cong S_3$ has index $2$, so is normal; $\langle b \rangle$ is central, since $b$ centralises $P$ and commutes with $a$; and they meet only in $e$. So $G = P\langle a \rangle \times \langle b \rangle \cong S_3 \times C_2$, whichever subgroup is the kernel.
+
+  They are pairwise non-isomorphic: $C_{12}$ has an element of order $12$; $C_6 \times C_2$ is abelian and has none; $C_3 \rtimes C_4$ is non-abelian with an element of order $4$; $S_3 \times C_2$ is non-abelian with none (its elements have orders $1, 2, 3, 6$). The script compares the lists of element orders. ($A_4$, the fifth group of order $12$, has no normal subgroup of order $3$.)
+
+  (b) **$C_{12}$: $1$; $C_6 \times C_2$: $1$; $C_3 \rtimes C_4$: $3$; $S_3 \times C_2$: $3$.** The complements are the subgroups of order $4$, the Sylow $2$-subgroups. In the two abelian groups the Sylow $2$-subgroup is normal, hence unique. In the other two a complement acts on $P$ by a non-identity automorphism, so $C_P(H) = 1$ and there are $[P : C_P(H)] = 3$ complements (Exercise 6); equivalently, the number of Sylow $2$-subgroups is $1$ or $3$, and it is not $1$ because a normal complement would centralise $P$.
+source:
+  path: lessons/groups/solvable/07-schur-zassenhaus.md
+  first: 616
+  last: 641
+solves: x.grp.solvable.schur-zassenhaus.05
+techniques:
+- atom: tech.act-on-normal-subgroup-by-automorphisms
+  citation: '[[tech.recognise-a-product-from-inside]], [[tech.act-on-normal-subgroup-by-automorphisms]],
+    [[tech.distinguish-by-an-invariant]].'
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.recognise-a-product-from-inside]], [[tech.act-on-normal-subgroup-by-automorphisms]],
+    [[tech.distinguish-by-an-invariant]].'
+- atom: tech.recognise-a-product-from-inside
+  citation: '[[tech.recognise-a-product-from-inside]], [[tech.act-on-normal-subgroup-by-automorphisms]],
+    [[tech.distinguish-by-an-invariant]].'
+references:
+- grp.classification.order-12
+- grp.homs.aut-of-cyclic
+- grp.solvable.eg-groups-of-order-42-are-semidirect
+- grp.zoo.dic3
+- tech.act-on-normal-subgroup-by-automorphisms
+- tech.distinguish-by-an-invariant
+- tech.recognise-a-product-from-inside
+annotations:
+  technique_note:
+  - '[[tech.recognise-a-product-from-inside]], [[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.distinguish-by-an-invariant]].'
+  related_uses:
+  - '[[grp.classification.order-12]]; [[grp.solvable.eg-groups-of-order-42-are-semidirect]].'

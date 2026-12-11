@@ -1,0 +1,25 @@
+id: grp.nilpotent.stability-group-coprime.proof-fixed-points-in-each-coset.comparison
+kind: comparison
+cluster: nilpotent
+status: draft
+body: '**Comparing the two proofs.** Neither uses normality of the chain. Proof A computes the orbit of
+  $x$ under $\langle a \rangle$ exactly, $x, xz, xz^2, \dots$, and needs nothing but the order of $z$;
+  so it proves part 1, which holds in infinite groups. Proof B only counts, needs $G$ finite and $a$ of
+  prime order, and does not say where the fixed point is; but its move (a group of prime order $q$ acting
+  on a set of size prime to $q$ has a fixed point) is the move of Proof B of [[grp.nilpotent.action-on-frattini-quotient]],
+  where there is no chain to induct along, and it is the move behind coprime actions in general. Proof
+  A also gives a formula for the powers of a single automorphism $a$ of any order, but only on a level
+  where $a$ already fixes the next term elementwise: if $a$ fixes $G_{i+1}$ elementwise and $x \in G_i$,
+  then $a^k(x) = x z^k$ with $z = x^{-1} a(x)$. That holds on the lowest level $G_{n-1}$ for every stabilising
+  $a$, and fails higher up in general: in $U_4(\mathbb{F}_3)$, acting on $\mathbb{F}_3^4$ with the complete
+  flag, let $a = 1 + N$ with $N e_j = e_{j-1}$ for $j \ge 2$ and $N e_1 = 0$; for $x = e_4$ we have $z
+  = e_3$, and $a^2(e_4) = e_4 + 2e_3 + e_2$, not $x + 2z = e_4 + 2e_3$ (the formula $x z^k$, written additively).'
+source:
+  path: lessons/groups/nilpotent/08-stability-groups.md
+  first: 334
+  last: 347
+source_proof_group:
+- grp.nilpotent.stability-group-coprime.proof-induct-on-the-length-and-take-powers
+- grp.nilpotent.stability-group-coprime.proof-fixed-points-in-each-coset
+references:
+- grp.nilpotent.action-on-frattini-quotient

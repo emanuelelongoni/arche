@@ -1,0 +1,77 @@
+id: grp.zoo.dic3-data-sheet.proof-read-off-the-normal-form
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof of the data sheet of $\mathrm{Dic}_3$.**
+
+  *Idea.* Everything is read off the normal form $a^ib^j$ and the general statements with $n = 3$; only the list of subgroups needs an argument.
+
+  *Elements, orders, classes, centre.* These are part 2 of [[grp.zoo.dicn-uniqueness]], parts 1 to 4 of [[grp.zoo.dicn-element-orders]] and [[grp.zoo.dicn-classes]] with $n = 3$; the order of $a^k$ is $6/\gcd(6, k)$. The central quotient is $D_3$, which is isomorphic to $S_3$ ([[grp.zoo.s3]]).
+
+  *Derived subgroup.* The commutator $bab^{-1}a^{-1} = a^{-2}$ generates $\langle a^2 \rangle$, so the derived subgroup contains $\langle a^2 \rangle$. Conversely $\langle a^2 \rangle$ is normal (a union of classes: $\lbrace e \rbrace$ and $\lbrace a^2, a^4 \rbrace$) and the quotient $G/\langle a^2 \rangle$ has order $4$, so it is abelian and the derived subgroup is contained in $\langle a^2 \rangle$. In the quotient the image of $b$ has order $4$, because $b^2 = a^3 \notin \langle a^2 \rangle$; so the quotient is cyclic of order $4$.
+
+  *Subgroups.* The subgroups of $\langle a \rangle \cong C_6$ are $\lbrace e \rbrace$, $\langle a^3 \rangle$, $\langle a^2 \rangle$ and $\langle a \rangle$. Let $H$ be a subgroup not contained in $\langle a \rangle$, and pick $x = a^ib \in H$. Then $x^2 = a^3 \in H$. The product of two elements outside the index-$2$ subgroup $\langle a \rangle$ lies inside it, so $H = (H \cap \langle a \rangle) \cup (H \cap \langle a \rangle)x$ and $|H| = 2\,|H \cap \langle a \rangle|$. The subgroup $H \cap \langle a \rangle$ of $\langle a \rangle$ contains $a^3$, so it is $\langle a^3 \rangle$ or $\langle a \rangle$. In the first case $|H| = 4$ and $H = \langle x \rangle$; the six elements of order $4$ give three such subgroups, $\langle b \rangle = \lbrace e, b, a^3, a^3b \rbrace$, $\langle ab \rangle = \lbrace e, ab, a^3, a^4b \rbrace$ and $\langle a^2b \rangle = \lbrace e, a^2b, a^3, a^5b \rbrace$. In the second case $|H| = 12$ and $H = G$. Total: $4 + 3 + 1 = 8$.
+
+  *Normal subgroups.* Each subgroup of $\langle a \rangle$ is normalised by $a$ and by $b$ (which inverts it), so it is normal; so is $G$. A subgroup of order $4$ is not: $a\,b\,a^{-1} = a^2b \notin \langle b \rangle$, and likewise $a(ab)a^{-1} = a^3b \notin \langle ab \rangle$ and $a(a^2b)a^{-1} = a^4b \notin \langle a^2b \rangle$. Conjugation by $a$ carries $\langle b \rangle$ to $\langle a^2b \rangle$ and $\langle a^2 b \rangle$ to $\langle a^4b \rangle = \langle ab \rangle$, so the three are conjugate.
+
+  *Not $D_6$, not $A_4$.* $G$ has one element of order $2$; $D_6$ has seven (six reflections and the half turn, [[grp.zoo.dn]]) and $A_4$ has three ([[grp.zoo.a4]]). Isomorphic groups have the same number of elements of each order. $\blacksquare$
+source:
+  path: lessons/groups/zoo/08-dicyclic-groups.md
+  first: 371
+  last: 388
+cited_uses:
+- atom: grp.foundations.subgroups-of-cyclic
+  citation: '[[grp.zoo.dicn-uniqueness]], [[grp.zoo.dicn-element-orders]], [[grp.zoo.dicn-classes]], [[grp.foundations.subgroups-of-cyclic]],
+    [[grp.zoo.s3]], [[grp.zoo.dn]], [[grp.zoo.a4]]. Techniques: [[tech.distinguish-by-an-invariant]],
+    [[tech.count-elements-by-order]].'
+- atom: grp.zoo.a4
+  citation: '[[grp.zoo.dicn-uniqueness]], [[grp.zoo.dicn-element-orders]], [[grp.zoo.dicn-classes]], [[grp.foundations.subgroups-of-cyclic]],
+    [[grp.zoo.s3]], [[grp.zoo.dn]], [[grp.zoo.a4]]. Techniques: [[tech.distinguish-by-an-invariant]],
+    [[tech.count-elements-by-order]].'
+- atom: grp.zoo.dicn-classes
+  citation: '[[grp.zoo.dicn-uniqueness]], [[grp.zoo.dicn-element-orders]], [[grp.zoo.dicn-classes]], [[grp.foundations.subgroups-of-cyclic]],
+    [[grp.zoo.s3]], [[grp.zoo.dn]], [[grp.zoo.a4]]. Techniques: [[tech.distinguish-by-an-invariant]],
+    [[tech.count-elements-by-order]].'
+- atom: grp.zoo.dicn-element-orders
+  citation: '[[grp.zoo.dicn-uniqueness]], [[grp.zoo.dicn-element-orders]], [[grp.zoo.dicn-classes]], [[grp.foundations.subgroups-of-cyclic]],
+    [[grp.zoo.s3]], [[grp.zoo.dn]], [[grp.zoo.a4]]. Techniques: [[tech.distinguish-by-an-invariant]],
+    [[tech.count-elements-by-order]].'
+- atom: grp.zoo.dicn-uniqueness
+  citation: '[[grp.zoo.dicn-uniqueness]], [[grp.zoo.dicn-element-orders]], [[grp.zoo.dicn-classes]], [[grp.foundations.subgroups-of-cyclic]],
+    [[grp.zoo.s3]], [[grp.zoo.dn]], [[grp.zoo.a4]]. Techniques: [[tech.distinguish-by-an-invariant]],
+    [[tech.count-elements-by-order]].'
+- atom: grp.zoo.dn
+  citation: '[[grp.zoo.dicn-uniqueness]], [[grp.zoo.dicn-element-orders]], [[grp.zoo.dicn-classes]], [[grp.foundations.subgroups-of-cyclic]],
+    [[grp.zoo.s3]], [[grp.zoo.dn]], [[grp.zoo.a4]]. Techniques: [[tech.distinguish-by-an-invariant]],
+    [[tech.count-elements-by-order]].'
+- atom: grp.zoo.s3
+  citation: '[[grp.zoo.dicn-uniqueness]], [[grp.zoo.dicn-element-orders]], [[grp.zoo.dicn-classes]], [[grp.foundations.subgroups-of-cyclic]],
+    [[grp.zoo.s3]], [[grp.zoo.dn]], [[grp.zoo.a4]]. Techniques: [[tech.distinguish-by-an-invariant]],
+    [[tech.count-elements-by-order]].'
+- atom: tech.count-elements-by-order
+  citation: '[[grp.zoo.dicn-uniqueness]], [[grp.zoo.dicn-element-orders]], [[grp.zoo.dicn-classes]], [[grp.foundations.subgroups-of-cyclic]],
+    [[grp.zoo.s3]], [[grp.zoo.dn]], [[grp.zoo.a4]]. Techniques: [[tech.distinguish-by-an-invariant]],
+    [[tech.count-elements-by-order]].'
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[grp.zoo.dicn-uniqueness]], [[grp.zoo.dicn-element-orders]], [[grp.zoo.dicn-classes]], [[grp.foundations.subgroups-of-cyclic]],
+    [[grp.zoo.s3]], [[grp.zoo.dn]], [[grp.zoo.a4]]. Techniques: [[tech.distinguish-by-an-invariant]],
+    [[tech.count-elements-by-order]].'
+legacy_target: grp.zoo.dic3-data-sheet
+references:
+- grp.foundations.subgroups-of-cyclic
+- grp.zoo.a4
+- grp.zoo.dicn-classes
+- grp.zoo.dicn-element-orders
+- grp.zoo.dicn-uniqueness
+- grp.zoo.dn
+- grp.zoo.s3
+- tech.count-elements-by-order
+- tech.distinguish-by-an-invariant
+annotations:
+  uses_note:
+  - '[[grp.zoo.dicn-uniqueness]], [[grp.zoo.dicn-element-orders]], [[grp.zoo.dicn-classes]], [[grp.foundations.subgroups-of-cyclic]],
+    [[grp.zoo.s3]], [[grp.zoo.dn]], [[grp.zoo.a4]]. Techniques: [[tech.distinguish-by-an-invariant]],
+    [[tech.count-elements-by-order]].'
+  packaging:
+  - Direct.

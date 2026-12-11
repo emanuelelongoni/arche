@@ -1,0 +1,24 @@
+id: x.grp.foundations.coprime-orders.07
+kind: problem
+cluster: foundations
+status: draft
+body: |-
+  Let $a, b$ commute, with $|a| = m$, $|b| = n$ and $\gcd(m, n) = 1$. The lines below, in the right order, prove that $|ab| = mn$. Two lines do not belong. Give the order, and name the two lines.
+
+  - **A.** Next, since $\gcd(m, n) = 1$, choose integers $u, v$ with $um + vn = 1$.
+  - **B.** Since $ab = ba$, $(ab)^k = a^k b^k$ for every integer $k$. In particular $(ab)^{mn} = a^{mn} b^{mn} = e$, so $ab$ has finite order, dividing $mn$.
+  - **C.** Then $(ab)^{vn} = a^{vn} b^{vn} = a^{vn}$, because $b^{vn} = (b^n)^v = e$.
+  - **D.** Moreover $a^{vn} = a^{1 - um} = a \cdot (a^m)^{-u} = a$. So $a = (ab)^{vn}$, and in the same way $b = (ab)^{um}$.
+  - **E.** The order of a power of an element divides the order of the element. So $m = |a|$ and $n = |b|$ both divide $|ab|$.
+  - **F.** Since $\gcd(m, n) = 1$, $mn$ divides $|ab|$. With the first step, $|ab| = mn$.
+  - **G.** Since $a = (ab)^{vn}$, the order of $a$ is $|ab| / (vn)$.
+  - **H.** Moreover $a^{vn} = e$, because $m$ divides $vn$.
+source:
+  path: lessons/groups/foundations/13-coprime-orders.md
+  first: 743
+  last: 769
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

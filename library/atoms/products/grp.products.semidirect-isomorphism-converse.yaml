@@ -1,0 +1,34 @@
+id: grp.products.semidirect-isomorphism-converse
+kind: statement
+cluster: products
+status: draft
+body: |-
+  **Theorem (a converse, when the factors can be moved back into place).** Let $\varphi, \psi : H \to \operatorname{Aut}(N)$ be homomorphisms; write $G = N \rtimes_\varphi H$ and $G' = N \rtimes_\psi H$.
+
+  1. Let $\theta : G \to G'$ be an isomorphism such that $\theta(\widehat{N}) = \widehat{N}$ and such that the subgroup $\theta(\widehat{H})$ is conjugate in $G'$ to $\widehat{H}$. Then $\varphi \sim \psi$. More exactly, if $g\, \theta(\widehat{H})\, g^{-1} = \widehat{H}$ with $g \in G'$, then the isomorphism $u \mapsto g\, \theta(u)\, g^{-1}$ has the form $(n, h) \mapsto (\alpha(n), \beta(h))$ with $\alpha$, $\beta$ satisfying $(\mathrm{E})$.
+  2. Suppose $N$ and $H$ are finite and $\gcd(|N|, |H|) = 1$. Then in $G$, and likewise in $G'$, the subgroup $\widehat{N}$ is the set of all elements $u$ with $u^{|N|} = e$. So every isomorphism $\theta : G \to G'$ has $\theta(\widehat{N}) = \widehat{N}$.
+  3. Suppose $N$ and $H$ are finite with $\gcd(|N|, |H|) = 1$, and all complements of $\widehat{N}$ in $G'$ are conjugate. Then
+
+  $$N \rtimes_\varphi H \cong N \rtimes_\psi H \quad\Longleftrightarrow\quad \varphi \sim \psi .$$
+
+  4. The conjugacy hypothesis of part 3 holds whenever $|H|$ is a power of a prime.
+
+  *On the hypothesis of part 3.* It is known to hold for all finite $N$ and $H$ of coprime orders. When $N$ or $H$ is solvable this is [[grp.solvable.schur-zassenhaus-conjugacy]]. Of two coprime numbers at least one is odd, and a theorem of Feit and Thompson, not proved in this library, says that every group of odd order is solvable; so one of $N$, $H$ always is. This lesson proves and uses only the case of part 4.
+
+  Without coprimality the equivalence of part 3 fails, because an isomorphism may move $\widehat{N}$, or may move $\widehat{H}$ to a complement that is not conjugate to it ([[grp.products.false-isomorphic-forces-equivalent-actions]]). An isomorphism between the products is in general not itself a pair $(\alpha, \beta)$, even under the hypotheses of part 3: it becomes one only after an inner automorphism of $G'$ is applied.
+source:
+  path: lessons/groups/products/12-semidirect-isomorphism-criterion.md
+  first: 233
+  last: 247
+references:
+- grp.products.false-isomorphic-forces-equivalent-actions
+- grp.solvable.schur-zassenhaus-conjugacy
+relations:
+- relation: uses
+  target: grp.sylow.conjugacy
+  reason: When H is a p-group and p does not divide |N|, the complements of the copy of N are the Sylow
+    p-subgroups, which are conjugate; this is the case of the converse that the lesson's examples use.
+- relation: uses
+  target: grp.solvable.schur-zassenhaus-conjugacy
+  reason: For coprime orders in general the conjugacy of complements assumed in the converse is that theorem
+    (when N or H is solvable).

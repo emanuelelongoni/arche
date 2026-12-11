@@ -1,0 +1,29 @@
+id: x.grp.cosets.quotient-group.21.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  (a) Let $H$ be the block of $e$. *Subgroup:* $e \in H$. If $h, k \in H$, then $h \sim e$ gives $hk \sim k$ (multiply on the right by $k$), and $k \sim e$, so $hk \sim e$. If $h \in H$, multiplying $h \sim e$ on the right by $h^{-1}$ gives $e \sim h^{-1}$. *Blocks:* for $x, g \in G$, $x \sim g$ implies $xg^{-1} \sim e$ (multiply by $g^{-1}$ on the right), and $xg^{-1} \sim e$ implies $x \sim g$ (multiply by $g$). So $x \sim g$ exactly when $xg^{-1} \in H$, that is when $x \in Hg$ (if $xg^{-1} = h \in H$ then $x = hg$, and if $x = hg$ then $xg^{-1} = h$). The block of $g$ is $Hg$. Conversely, if $Ha = Ha'$ then $Hab = Ha'b$, so the partition into right cosets of any subgroup is right-compatible.
+
+  (b) If the partition is compatible, take $b = b'$ (or $a = a'$) to get right (or left) compatibility, since every element is related to itself. If it is both, and $a \sim a'$, $b \sim b'$, then $ab \sim a'b$ by right compatibility and $a'b \sim a'b'$ by left compatibility; blocks are the classes of an equivalence relation, so $ab \sim a'b'$. $\blacksquare$
+
+  (c) The right cosets of $H = \lbrace e, (1\,2) \rbrace$: by (a) the partition is right-compatible, and by [[grp.cosets.compatible-partition-is-normal-cosets]] it is not compatible, since $H$ is not normal. Concretely, $e \sim (1\,2)$, but multiplying on the left by $(1\,3)$ gives $(1\,3)$ and $(1\,3)(1\,2) = (1\,2\,3)$, which lie in the different right cosets $H(1\,3) = \lbrace (1\,3), (1\,3\,2) \rbrace$ and $H(2\,3) = \lbrace (2\,3), (1\,2\,3) \rbrace$.
+source:
+  path: lessons/groups/cosets/11-quotient-group.md
+  first: 936
+  last: 957
+solves: x.grp.cosets.quotient-group.21
+techniques:
+- atom: tech.turn-coset-equality-into-membership
+  citation: '[[tech.turn-coset-equality-into-membership]].'
+references:
+- grp.cosets.compatible-partition-is-normal-cosets
+- grp.cosets.normal-subgroup
+- tech.turn-coset-equality-into-membership
+annotations:
+  technique_note:
+  - '[[tech.turn-coset-equality-into-membership]].'
+  related_uses:
+  - 'The left-handed version gives the left cosets, and this is how the theorem on compatible partitions
+    splits: [[grp.cosets.compatible-partition-is-normal-cosets]]. A subgroup whose left and right coset
+    partitions agree is normal: condition 4 of [[grp.cosets.normal-subgroup]].'

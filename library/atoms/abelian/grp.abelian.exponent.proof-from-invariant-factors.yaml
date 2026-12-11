@@ -1,0 +1,40 @@
+id: grp.abelian.exponent.proof-from-invariant-factors
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **A third proof of the exponent theorem, for finite $G$: read it off the invariant factors.**
+
+  *Idea.* In $C_{d_1} \times \cdots \times C_{d_r}$ with each $d_i$ dividing $d_r$, every element order divides $d_r$, and the last factor has a generator of order $d_r$.
+
+  Let $G$ be a finite abelian group. Take its invariant factors from Proof A of [[grp.abelian.invariant-factors]] ([[grp.abelian.invariant-factors.proof-collect-prime-powers]]), existence half only. That half does not use the exponent theorem, and neither does the structure theorem it rests on: the lesson on $p$-groups controls elements of largest order by Lagrange's theorem alone, and no proof in the lessons on primary decomposition and on uniqueness cites the exponent theorem. Proof B cannot be used here, because it starts from the exponent theorem. Write $m(G)$ for the largest order of an element of $G$, which exists because $G$ is finite. If $G$ is trivial, its only element is $e$, of order $1$, and $\exp(G) = m(G) = 1$. Otherwise write $G = \langle z_1 \rangle \times \cdots \times \langle z_r \rangle$, internally, with $|z_i| = d_i$ and $d_1 \mid \cdots \mid d_r$. For $g = z_1^{a_1} \cdots z_r^{a_r}$, commutativity gives $g^{d_r} = \prod_i (z_i^{d_i})^{a_i d_r / d_i} = e$, since $d_i \mid d_r$; so the order of $g$ divides $d_r$ ([[grp.foundations.order-of-element]]). The element $z_r$ has order $d_r$, so a positive $m$ with $g^m = e$ for every $g$ satisfies $z_r^m = e$ and is a multiple of $d_r$. Hence $d_r$ is the least positive $m$ with $g^m = e$ for every $g$, that is, $\exp(G) = d_r$. Every element order divides $d_r$ and $z_r$ has order $d_r$, so $d_r$ is also the largest element order $m(G)$. So every element order divides $m(G)$, $m(G) = \exp(G)$, and $z_r$ has order $\exp(G)$: all three forms of the theorem hold for finite $G$. $\blacksquare$
+
+
+  This proof covers finite groups only. The theorem is stated for abelian groups of finite exponent, such as an infinite direct product of copies of $C_2$ with one factor $C_3$, and for those the two proofs in [[lesson.grp.abelian.exponent]] are needed. It is also shorter only in appearance: it uses the structure theorem, whose proof by the lesson on $p$-groups is far longer than either earlier proof.
+source:
+  path: lessons/groups/abelian/07-invariant-factors.md
+  first: 317
+  last: 328
+cited_uses:
+- atom: grp.abelian.exponent-of-a-group
+  citation: '[[grp.abelian.invariant-factors.proof-collect-prime-powers]] (existence), [[grp.abelian.exponent-of-a-group]],
+    [[grp.foundations.order-of-element]].'
+- atom: grp.abelian.invariant-factors.proof-collect-prime-powers
+  citation: '[[grp.abelian.invariant-factors.proof-collect-prime-powers]] (existence), [[grp.abelian.exponent-of-a-group]],
+    [[grp.foundations.order-of-element]].'
+- atom: grp.foundations.order-of-element
+  citation: '[[grp.abelian.invariant-factors.proof-collect-prime-powers]] (existence), [[grp.abelian.exponent-of-a-group]],
+    [[grp.foundations.order-of-element]].'
+references:
+- grp.abelian.exponent-of-a-group
+- grp.abelian.invariant-factors
+- grp.abelian.invariant-factors.proof-collect-prime-powers
+- grp.foundations.order-of-element
+- lesson.grp.abelian.exponent
+annotations:
+  uses_note:
+  - '[[grp.abelian.invariant-factors.proof-collect-prime-powers]] (existence), [[grp.abelian.exponent-of-a-group]],
+    [[grp.foundations.order-of-element]].'
+  packaging:
+  - Direct.
+proves: grp.abelian.exponent-finite

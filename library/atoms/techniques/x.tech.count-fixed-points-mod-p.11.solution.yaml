@@ -1,0 +1,34 @@
+id: x.tech.count-fixed-points-mod-p.11.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* The normal subgroups are a part of a set whose size is known modulo $p$, and they are exactly the members of that set that conjugation leaves in place. The acting group, $G$ itself, is a $p$-group.
+
+  Let $\mathcal{S}$ be the set of subgroups of $G$ of order $p^k$. Conjugation by $g$ sends a subgroup of order $p^k$ to a subgroup of order $p^k$, and $g \cdot K = g K g^{-1}$ is an action of $G$ on $\mathcal{S}$ ([[grp.actions.conjugation-on-subgroups]]). A subgroup $K$ is fixed by every $g$ exactly when $g K g^{-1} = K$ for all $g$, that is, when $K$ is normal. Since $G$ is a $p$-group, the number of normal subgroups of order $p^k$ is congruent to $|\mathcal{S}|$ modulo $p$, and $|\mathcal{S}| \equiv 1$ by the fact allowed.
+
+  For example, $D_4$ has five subgroups of order $2$, of which one, $\langle r^2 \rangle$, is normal; and three subgroups of order $4$, all normal.
+source:
+  path: lessons/techniques/count-fixed-points-mod-p.md
+  first: 443
+  last: 460
+solves: x.tech.count-fixed-points-mod-p.11
+techniques:
+- atom: tech.act-by-conjugation-on-subgroups
+  citation: '[[tech.count-fixed-points-mod-p]], [[tech.act-by-conjugation-on-subgroups]].'
+- atom: tech.count-fixed-points-mod-p
+  citation: '[[tech.count-fixed-points-mod-p]], [[tech.act-by-conjugation-on-subgroups]].'
+references:
+- grp.actions.conjugation-on-subgroups
+- grp.pgroups.counting-normal-subgroups
+- grp.pgroups.counting-subgroups.proof-conjugation-then-induct-through-the-centre
+- tech.act-by-conjugation-on-subgroups
+- tech.count-fixed-points-mod-p
+- x.grp.actions.fixed-point-congruence.15
+annotations:
+  technique_note:
+  - '[[tech.count-fixed-points-mod-p]], [[tech.act-by-conjugation-on-subgroups]].'
+  related_uses:
+  - '[[grp.pgroups.counting-normal-subgroups]]; [[grp.pgroups.counting-subgroups.proof-conjugation-then-induct-through-the-centre]],
+    which makes the same reduction from all subgroups to the normal ones and then counts the normal ones
+    by induction; [[x.grp.actions.fixed-point-congruence.15]].'

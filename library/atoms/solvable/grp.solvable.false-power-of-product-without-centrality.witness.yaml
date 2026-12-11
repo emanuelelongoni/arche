@@ -1,0 +1,14 @@
+id: grp.solvable.false-power-of-product-without-centrality.witness
+kind: witness
+cluster: solvable
+status: draft
+body: |-
+  In $S_3$ let $x = (1\,2)$ and $y = (1\,2\,3)$. Then $xy = (2\,3)$, so $(xy)^2 = e$. But $x^2 y^2 [y,x] = y^2 y^{-1} = y \ne e$, using $[y,x] = [x,y]^{-1} = y^{-1}$.
+
+  *Where the argument fails.* $(xy)^2 = x\,(yx)\,y = x\,[y,x]\,xy\,y$, and the commutator $[y,x]$ now sits between two $x$'s. To collect it at the end it must commute with $x$ and $y$, which $y^{-1}$ does not do with $x$.
+source:
+  path: lessons/groups/solvable/01-commutators.md
+  first: 360
+  last: 368
+refutes: grp.solvable.false-power-of-product-without-centrality
+references: []

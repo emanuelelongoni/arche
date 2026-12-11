@@ -1,0 +1,24 @@
+id: x.grp.extensions.transfer.08.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** The missing expression is $\left( \prod_{j=1}^{n} h_j H' \right) \left( \prod_{i=1}^{n} h'_i H' \right)$.
+
+  The reason: as $i$ runs over $1, \dots, n$, so does $j = g'(i)$, because $i \mapsto g'(i)$ is a permutation (part 1 of [[grp.extensions.transfer]]). So the first product has the same factors as $\prod_j h_j H'$, in another order, and in the abelian group $H/H'$ the order does not matter. The equality before it also uses that $H/H'$ is abelian, to separate the $h$'s from the $h'$'s.
+source:
+  path: lessons/groups/extensions/06-transfer.md
+  first: 459
+  last: 476
+solves: x.grp.extensions.transfer.08
+techniques: []
+references:
+- grp.extensions.transfer
+- grp.extensions.transfer.proof-change-the-transversal-and-reindex
+- grp.extensions.transfer.proof-monomial-matrices
+annotations:
+  technique_note:
+  - None from the registry. The step reindexes a product along a permutation.
+  related_uses:
+  - The same reindexing closes the proof that $V$ does not depend on the transversal ([[grp.extensions.transfer.proof-change-the-transversal-and-reindex]])
+    and the proof that the product of the entries of monomial matrices is multiplicative ([[grp.extensions.transfer.proof-monomial-matrices]]).

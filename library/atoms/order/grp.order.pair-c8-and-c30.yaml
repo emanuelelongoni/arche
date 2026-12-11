@@ -1,0 +1,40 @@
+id: grp.order.pair-c8-and-c30
+kind: comparison
+cluster: order
+status: draft
+body: |-
+  **A chain and a cube.**
+
+  *Case 1: $C_8$.* Let $C_8 = \langle b \rangle$. It has one subgroup of each order dividing $8$ ([[grp.foundations.subgroups-of-cyclic]]):
+
+  $$\lbrace e \rbrace \subsetneq \langle b^4 \rangle \subsetneq \langle b^2 \rangle \subsetneq C_8 ,$$
+
+  of orders $1, 2, 4, 8$. Any two are comparable, so $\operatorname{Sub}(C_8)$ is a chain of four elements. It has exactly one maximal subgroup, $\langle b^2 \rangle$, and every proper subgroup lies inside it. Each element outside it, $b$, $b^3$, $b^5$ or $b^7$, has order $8$ and generates $C_8$.
+
+  *Case 2: $C_{30}$.* Let $C_{30} = \langle c \rangle$. It has one subgroup of each order $d$ dividing $30$, namely $\langle c^{30/d} \rangle$, eight in all, and the subgroup of order $d$ lies in the subgroup of order $d'$ exactly when $d \mid d'$ ([[grp.order.subgroups-of-cyclic-as-divisors]]). Label the subgroup of order $d$ by the set of primes dividing $d$. Since $30 = 2 \cdot 3 \cdot 5$ has no repeated prime, $d \mid d'$ exactly when the label of $d$ lies inside the label of $d'$ ([[grp.order.eg-subsets-as-squarefree-divisors]]). So $\operatorname{Sub}(C_{30})$ has the shape of $\mathcal{P}(\lbrace 2, 3, 5 \rbrace)$: a cube, with $\lbrace e \rbrace$ at the bottom, the subgroups of orders $2, 3, 5$ above it, those of orders $6, 10, 15$ above those, and $C_{30}$ at the top. There are three maximal subgroups, of orders $15$, $10$ and $6$. Every subgroup $H$ has a partner $K$, the subgroup of order $30/|H|$, with $H \cap K = \lbrace e \rbrace$ and $H \vee K = C_{30}$, just as every subset has a complement.
+
+  **Prompt.** Both groups are cyclic. What in the order of a cyclic group decides whether its subgroups form a chain, whether they form a lattice of subsets, or neither? Is either shape possible for a finite group that is not cyclic?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  Both lattices are divisor lattices: $\operatorname{Sub}(C_n) \cong D(n)$, and writing $n = p_1^{a_1} \cdots p_k^{a_k}$, a divisor is a choice of exponents $0 \le e_i \le a_i$, so $D(n)$ is a product of chains with $a_1 + 1, \dots, a_k + 1$ elements ([[grp.order.eg-divisors-as-exponent-vectors]]). One prime gives one chain, as for $8 = 2^3$. All exponents equal to $1$ give a product of two-element chains, which is a lattice of subsets, as for $30$. A number such as $12 = 2^2 \cdot 3$ gives neither.
+
+  The two shapes are also characteristic of these orders among all finite groups, not only among cyclic ones. A finite group whose subgroups form a chain, or which has exactly one maximal subgroup, is cyclic of prime power order ([[grp.order.one-maximal-subgroup]]); a finite group whose subgroup lattice is a lattice of subsets is cyclic of squarefree order ([[grp.order.boolean-subgroup-lattice]]). The number of maximal subgroups of $C_n$ is the number of primes dividing $n$: one in Case 1, three in Case 2.
+
+  Finiteness matters here. Among infinite groups both shapes occur without a cyclic group: the subgroups of the Prüfer group $C_{p^\infty}$ form a chain ([[grp.order.subgroups-form-a-chain]]), and the group $G_S$ of [[x.grp.order.mixed-sheet.21]], built from an infinite set $S$ of primes, has a lattice of subsets as its subgroup lattice. Neither is cyclic: each is infinite and every element has finite order, while an infinite cyclic group is a copy of $\mathbb{Z}$.
+
+  </details>
+source:
+  path: lessons/groups/order/13-mixed-sheet.md
+  first: 140
+  last: 163
+references:
+- grp.foundations.subgroups-of-cyclic
+- grp.order.boolean-subgroup-lattice
+- grp.order.eg-divisors-as-exponent-vectors
+- grp.order.eg-subsets-as-squarefree-divisors
+- grp.order.one-maximal-subgroup
+- grp.order.subgroups-form-a-chain
+- grp.order.subgroups-of-cyclic-as-divisors
+- x.grp.order.mixed-sheet.21

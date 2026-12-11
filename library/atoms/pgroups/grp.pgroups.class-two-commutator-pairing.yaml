@@ -1,0 +1,27 @@
+id: grp.pgroups.class-two-commutator-pairing
+kind: statement
+cluster: pgroups
+status: draft
+body: |-
+  **Theorem (the commutator pairing).** Let $G$ be a group with $G' \le Z(G)$, put $Z = Z(G)$ and $V = G/Z$. Then
+
+  $$\beta : V \times V \to G', \qquad \beta(xZ, yZ) = [x, y],$$
+
+  is well defined, and for all $u, u', v, v' \in V$:
+
+  1. $\beta(u u', v) = \beta(u, v)\,\beta(u', v)$ and $\beta(u, v v') = \beta(u, v)\,\beta(u, v')$ (multiplicative in each variable);
+  2. $\beta(u, u) = e$ and $\beta(v, u) = \beta(u, v)^{-1}$ (alternating);
+  3. if $\beta(u, v) = e$ for every $v \in V$, then $u$ is the identity $Z$ of $V$ (the pairing has trivial radical);
+  4. the values of $\beta$ generate $G'$.
+
+  When $V$ is elementary abelian and $G'$ has order $p$, choosing a generator $z$ of $G'$ and writing $\beta(u, v) = z^{f(u, v)}$ turns $V$ into a vector space over $\mathbb{F}_p$ and $f$ into an alternating bilinear form with trivial radical.
+source:
+  path: lessons/groups/pgroups/09-class-two-and-order-p-cubed.md
+  first: 149
+  last: 162
+references: []
+relations:
+- relation: illuminates
+  target: grp.zoo.heisenberg-p
+  reason: On H_p the pairing of two matrices with (1,2) and (2,3) entries a, b and a', b' is ab' - a'b,
+    the determinant of the 2 x 2 matrix with rows (a, b) and (a', b') (the example on the pairing).

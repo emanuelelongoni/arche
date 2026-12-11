@@ -1,0 +1,22 @@
+id: grp.homs.third-isomorphism.proof-compose-projections.comparison
+kind: comparison
+cluster: homomorphisms
+status: draft
+body: '**Comparing the two proofs.** Both identify a quotient by a surjection and finish with the first
+  isomorphism theorem, so they share their main tool; they differ in where the surjection starts, and
+  that decides which checks each one makes and which it avoids. Proof A starts from $G/N$: it never checks
+  by hand that $aN \mapsto aM$ is well defined, because the universal property does it, and that is where
+  $N \le M$ is used; it gets the normality of $M/N$ for free, as a kernel. Proof B starts from $G$: it
+  defines nothing on cosets, so there is no well-definedness to check, but it needs $M/N$ to be normal
+  before it can divide by it, and it uses $N \le M$ in the computation of the kernel. The two isomorphisms
+  are inverse to each other; Proof B''s is the map $aM \mapsto (aN)(M/N)$. Proof B generalises more readily:
+  replacing $\pi_N$ by any surjective homomorphism $f : G \to Q$ whose kernel lies in $M$ gives $G/M \cong
+  Q/f(M)$, with the same kernel computation.'
+source:
+  path: lessons/groups/homomorphisms/07-correspondence.md
+  first: 400
+  last: 415
+source_proof_group:
+- grp.homs.third-isomorphism.proof-induced-map
+- grp.homs.third-isomorphism.proof-compose-projections
+references: []

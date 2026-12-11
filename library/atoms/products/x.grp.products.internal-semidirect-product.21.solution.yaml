@@ -1,0 +1,43 @@
+id: x.grp.products.internal-semidirect-product.21.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  Write $\varphi_h(n) = hnh^{-1}$ and $m = |H|$.
+
+  *A function recording $K$.* Each coset $Nh$ ($h \in H$) contains exactly one element of $K$, since $K$ is a transversal of $N$ ([[grp.products.semidirect-unique-factorisation]]). Write it as $d(h)\, h$ with $d(h) \in N$. For $h, h' \in H$, the product $d(h) h \cdot d(h') h'$ lies in $K$ and in the coset $N h h'$, so it is $d(hh')\, hh'$. Moving $h$ past $d(h')$,
+
+  $$d(hh')\, hh' = d(h)\, \varphi_h\bigl(d(h')\bigr)\, h h', \qquad\text{so}\qquad d(hh') = d(h)\, \varphi_h\bigl(d(h')\bigr) .$$
+
+  *Average over $H$.* Let $u = \prod_{h' \in H} d(h')$; the order of the factors does not matter because $N$ is abelian. Fix $h$ and multiply the identity over all $h' \in H$. As $h'$ runs over $H$ so does $hh'$, so the left side gives $u$. Since $\varphi_h$ is a homomorphism of the abelian group $N$, the right side gives $d(h)^m\, \varphi_h(u)$. So
+
+  $$d(h)^m = u\, \varphi_h(u)^{-1} \qquad\text{for every } h \in H .$$
+
+  *Take an $m$-th root.* The map $n \mapsto n^m$ is a homomorphism of $N$, as $N$ is abelian. It is injective: if $n^m = e$, the order of $n$ divides $m$ and $|N|$, which are coprime, so $n = e$. So it is a bijection of the finite group $N$; let $v \in N$ with $v^m = u$. Since $\varphi_h$ is a homomorphism, $\bigl(v\, \varphi_h(v)^{-1}\bigr)^m = u\, \varphi_h(u)^{-1} = d(h)^m$, and by injectivity $d(h) = v\, \varphi_h(v)^{-1} = v h v^{-1} h^{-1}$.
+
+  *Conclude.* The element of $K$ in the coset $Nh$ is $d(h) h = v h v^{-1}$. So $K = \lbrace v h v^{-1} : h \in H \rbrace = v H v^{-1}$.
+source:
+  path: lessons/groups/products/08-internal-semidirect-product.md
+  first: 1053
+  last: 1078
+solves: x.grp.products.internal-semidirect-product.21
+techniques:
+- atom: tech.rewrite-to-a-normal-form
+  citation: None from the registry. The move is to multiply an identity over every element of a finite
+    group and then divide the exponent $m = |H|$ out, which coprimality allows; the solution also uses
+    [[tech.rewrite-to-a-normal-form]] to write each element of $K$ as $d(h) h$.
+references:
+- grp.extensions.maschke
+- grp.products.complements-and-crossed-homomorphisms
+- grp.products.semidirect-unique-factorisation
+- grp.solvable.schur-zassenhaus
+- tech.rewrite-to-a-normal-form
+annotations:
+  technique_note:
+  - None from the registry. The move is to multiply an identity over every element of a finite group and
+    then divide the exponent $m = |H|$ out, which coprimality allows; the solution also uses [[tech.rewrite-to-a-normal-form]]
+    to write each element of $K$ as $d(h) h$.
+  related_uses:
+  - The map $d$ is a crossed homomorphism, and complements of $N$ correspond to such maps ([[grp.products.complements-and-crossed-homomorphisms]]).
+    The same averaging proves Maschke's theorem ([[grp.extensions.maschke]]) and the conjugacy half of
+    [[grp.solvable.schur-zassenhaus]] when the normal subgroup is abelian.

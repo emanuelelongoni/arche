@@ -1,0 +1,17 @@
+id: grp.homs.eg-r-mod-z-as-interval
+kind: example
+cluster: homomorphisms
+status: draft
+body: |-
+  **Example ($\mathbb{R}/\mathbb{Z}$ as an interval with addition modulo $1$).** Each coset $t + \mathbb{Z}$ contains exactly one number in the interval $[0, 1)$: it contains $t - \lfloor t \rfloor$, where $\lfloor t \rfloor$ is the greatest integer at most $t$; and two numbers of $[0, 1)$ differ by less than $1$, so they cannot differ by a non-zero integer. So $\beta(x) = x + \mathbb{Z}$ is a bijection from $[0, 1)$ to $\mathbb{R}/\mathbb{Z}$. Carrying the addition of cosets back along $\beta$ gives the operation
+
+  $$x \oplus y = \begin{cases} x + y & \text{if } x + y < 1, \\ x + y - 1 & \text{if } x + y \ge 1, \end{cases}$$
+
+  since $0 \le x + y < 2$ and the representative of $x + y + \mathbb{Z}$ in $[0, 1)$ is the one given. With this operation $[0, 1)$ is a group and $\beta$ is an isomorphism ([[grp.foundations.transport-of-structure]]). For instance $0.7 \oplus 0.6 = 0.3$, the identity is $0$, the inverse of $x \ne 0$ is $1 - x$, and the only element of order $2$ is $1/2$: $x \oplus x = 0$ with $x \ne 0$ means $2x = 1$. Through [[grp.homs.circle-models]], $x$ corresponds to the rotation by the fraction $x$ of a full turn, and $\oplus$ is "turn, then turn again, and forget whole turns".
+source:
+  path: lessons/groups/homomorphisms/02-isomorphisms.md
+  first: 378
+  last: 384
+references:
+- grp.foundations.transport-of-structure
+- grp.homs.circle-models

@@ -1,0 +1,36 @@
+id: grp.foundations.one-sided-axioms.proof-only-idempotent-is-the-identity
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof B: the only element equal to its own square is $e$.**
+
+  *Idea.* Show first that $xx = x$ forces $x = e$, using only the left-hand hypotheses. Then show that $ab$ is equal to its own square when $ba = e$.
+
+  *Lemma.* If $x \in S$ and $xx = x$, then $x = e$. Indeed, choose $y$ with $yx = e$. Then
+
+  $$x = ex = (yx)x = y(xx) = yx = e ,$$
+
+  using that $e$ is a left identity, $e = yx$, associativity, $xx = x$, and $yx = e$.
+
+  *$b$ is a right inverse of $a$.* Let $ba = e$. Then
+
+  $$(ab)(ab) = a\,(ba)\,b = a\,(eb) = ab ,$$
+
+  by associativity, $ba = e$, and $eb = b$. So $ab$ equals its own square, and by the lemma $ab = e$.
+
+  *$e$ is a right identity.* As in Proof A: $ae = a(ba) = (ab)a = ea = a$.
+
+  So $S$ is a group. The right-hand version follows from the left-hand one exactly as in Proof A, through the operation $a \circ b = ba$. $\blacksquare$
+source:
+  path: lessons/groups/foundations/03-first-consequences.md
+  first: 325
+  last: 350
+cited_uses: []
+legacy_target: grp.foundations.one-sided-axioms
+references: []
+annotations:
+  uses_note:
+  - Associativity and the two hypotheses.
+  packaging:
+  - Direct, through a lemma.

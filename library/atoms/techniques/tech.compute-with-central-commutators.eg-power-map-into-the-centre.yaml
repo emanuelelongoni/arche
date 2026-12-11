@@ -1,0 +1,35 @@
+id: tech.compute-with-central-commutators.eg-power-map-into-the-centre
+kind: example
+cluster: techniques
+status: draft
+body: |-
+  **An odd power map into the centre.** *Serves* [[grp.nilpotent.power-map-in-class-two]], [[grp.pgroups.p-th-power-map-class-two]] and [[grp.pgroups.omega-of-order-p-cubed]].
+
+  *Claim.* Let $G$ have class at most $2$ (every commutator $[x, y] = xyx^{-1}y^{-1}$ commutes with every element), let $n$ be odd, and suppose that $x^n \in Z(G)$ for every $x \in G$. Then $x \mapsto x^n$ is a homomorphism from $G$ to $Z(G)$. Its kernel $\lbrace x : x^n = e \rbrace$ is a normal subgroup, and its image is a subgroup of the centre.
+
+  *The move.* Since $[y, x]$ commutes with $y$ and $x$, $[y, x]^n = [y^n, x]$ ([[grp.solvable.central-commutator-powers]]), and this is $e$ because $y^n$ is central. As $n$ is odd, $n(n-1)/2$ is a multiple of $n$, so the collection formula $(xy)^n = x^n y^n [y, x]^{n(n-1)/2}$ ([[grp.solvable.power-of-product-with-central-commutator]]) gives $(xy)^n = x^n y^n$.
+
+  *Instances.*
+
+  - *Non-abelian groups of order $p^3$, $p$ odd.* The centre is not trivial ([[grp.pgroups.centre-nontrivial]]), and $G/Z(G)$ is not cyclic, since otherwise $G$ would be abelian ([[grp.cosets.quotient-by-centre-cyclic]]); so $\lvert Z(G) \rvert = p$ and $G/Z(G)$ is a non-cyclic group of order $p^2$. Such a group is $C_p \times C_p$ ([[grp.pgroups.order-p-squared-classification]]): it is abelian, so $G$ has class $2$ ([[grp.solvable.abelian-quotient-criterion]]), and it has exponent $p$, so $x^p \in Z(G)$ for all $x$. So $x \mapsto x^p$ is a homomorphism from $G$ to $Z(G) \cong C_p$, and the image is trivial or all of $Z(G)$. Hence $\lbrace x : x^p = e \rbrace$ has order $p^3$ or $p^2$: either $G$ has exponent $p$, or $G$ has exactly $p^2 - 1$ elements of order $p$ and $p^3 - p^2$ of order $p^2$. The Heisenberg group $U_3(\mathbb{F}_p)$ of upper unitriangular $3 \times 3$ matrices over $\mathbb{F}_p$ is of the first kind ([[tech.compute-with-central-commutators.eg-heisenberg-exponent]]). The second kind occurs: in the group $M$ of pairs $(u, k)$ with $u \in \mathbb{Z}/p^2$, $k \in \mathbb{Z}/p$ and $(u, k)(u', k') = (u + (1+p)^k u',\ k + k')$, the semidirect product $C_{p^2} \rtimes C_p$ of [[grp.pgroups.non-abelian-order-p-cubed-odd]], the element $(1, 0)$ has order $p^2$, since $(1, 0)^n = (n, 0)$.
+  - *A group of class $2$ that is not of order $p^3$.* $G = U_3(\mathbb{F}_3) \times C_9$, with $C_9$ written additively and $U_3(\mathbb{F}_3)$ written as triples $(a, b, z)$ with $(a, b, z)(a', b', z') = (a + a', b + b', z + z' + ab')$, as in [[tech.compute-with-central-commutators.eg-heisenberg-exponent]], where its commutators $(0, 0, ab' - a'b)$ are computed. Its commutators lie in $\lbrace (0,0,w) \rbrace \times \lbrace 0 \rbrace$, which is central, and $G/Z(G) \cong C_3 \times C_3$ (the centre is $\lbrace (0,0,w) \rbrace \times C_9$), so the cube map is a homomorphism into $Z(G)$. Since $U_3(\mathbb{F}_3)$ has exponent $3$ ([[tech.compute-with-central-commutators.eg-heisenberg-exponent]]), it sends $(g, t)$ to $(e, 3t)$: its image has order $3$ and its kernel, the elements of order dividing $3$, has order $81$.
+
+  This is the case $n = p$ of the rule that $x \mapsto x^n$ is an endomorphism whenever every $[y, x]^{n(n-1)/2}$ is trivial. For $p = 2$ the claim fails ([[tech.compute-with-central-commutators.false-squaring-in-class-two]]), and without the centrality of commutators it fails for odd $n$ too ([[tech.compute-with-central-commutators.false-odd-exponent-without-centrality]]).
+source:
+  path: lessons/techniques/compute-with-central-commutators.md
+  first: 172
+  last: 185
+references:
+- grp.cosets.quotient-by-centre-cyclic
+- grp.nilpotent.power-map-in-class-two
+- grp.pgroups.centre-nontrivial
+- grp.pgroups.non-abelian-order-p-cubed-odd
+- grp.pgroups.omega-of-order-p-cubed
+- grp.pgroups.order-p-squared-classification
+- grp.pgroups.p-th-power-map-class-two
+- grp.solvable.abelian-quotient-criterion
+- grp.solvable.central-commutator-powers
+- grp.solvable.power-of-product-with-central-commutator
+- tech.compute-with-central-commutators.eg-heisenberg-exponent
+- tech.compute-with-central-commutators.false-odd-exponent-without-centrality
+- tech.compute-with-central-commutators.false-squaring-in-class-two

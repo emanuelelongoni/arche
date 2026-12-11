@@ -1,0 +1,31 @@
+id: grp.permutations.number-of-classes-of-sn.proof-classes-match-partitions
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  **Proof that the classes match the partitions.**
+
+  *Idea.* The criterion says that the cycle type is a complete invariant of conjugacy; it remains to see that every partition is a cycle type.
+
+  *Well defined.* All elements of one class have the same cycle type, by [[grp.permutations.conjugacy-is-cycle-type]].
+
+  *Injective.* Two classes with the same cycle type contain elements of the same type, which are conjugate by the same theorem, so the classes are equal.
+
+  *Surjective.* Let $\lambda = (\lambda_1, \dots, \lambda_r)$ be a partition of $n$. Cut the list $1, 2, \dots, n$ into consecutive blocks of lengths $\lambda_1, \dots, \lambda_r$ and make each block a cycle: the first is $(1\,\dots\,\lambda_1)$, the second $(\lambda_1 + 1\,\dots\,\lambda_1 + \lambda_2)$, and so on. These cycles are disjoint and cover every point, so their product has cycle type $\lambda$.
+
+  So the number of classes is the number of partitions. The values of $p(n)$ for $n \le 8$ are counted by listing; for instance the five partitions of $4$ are $4$; $3, 1$; $2, 2$; $2, 1, 1$; $1, 1, 1, 1$. $\blacksquare$
+source:
+  path: lessons/groups/permutations/03-conjugacy.md
+  first: 228
+  last: 243
+cited_uses:
+- atom: grp.permutations.conjugacy-is-cycle-type
+  citation: '[[grp.permutations.conjugacy-is-cycle-type]].'
+legacy_target: grp.permutations.number-of-classes-of-sn
+references:
+- grp.permutations.conjugacy-is-cycle-type
+annotations:
+  uses_note:
+  - '[[grp.permutations.conjugacy-is-cycle-type]].'
+  packaging:
+  - 'Direct: a bijection checked in three parts.'

@@ -1,0 +1,32 @@
+id: grp.actions.conjugacy-class.proof-orbits-of-conjugation
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof of the facts about conjugacy classes.**
+
+  *Idea.* "$y$ is conjugate to $x$" says "$y$ is in the orbit of $x$" for the conjugation action, and orbits partition any set acted on.
+
+  By [[grp.actions.conjugation-action]], $y = g x g^{-1}$ for some $g$ exactly when $y$ lies in the orbit of $x$. The relation "$y$ lies in the orbit of $x$" is an equivalence relation whose classes are the orbits ([[grp.actions.orbits-partition]]). So conjugacy is an equivalence relation, and the class of $a$ is its orbit $\lbrace g a g^{-1} : g \in G \rbrace$.
+
+  The class of $a$ always contains $a = e a e^{-1}$. It is $\lbrace a \rbrace$ exactly when $g a g^{-1} = a$ for every $g$, which is item 3 of [[grp.actions.conjugation-action]]: $a \in Z(G)$.
+
+  For the orders: the map $x \mapsto g x g^{-1}$ preserves products, since $(g x g^{-1})(g y g^{-1}) = g xy g^{-1}$, and sends $e$ to $e$. So $(g x g^{-1})^n = g x^n g^{-1}$ for every $n \ge 1$, and $g x^n g^{-1} = e$ exactly when $x^n = e$. Hence $x$ and $g x g^{-1}$ have the same order, finite or infinite. $\blacksquare$
+source:
+  path: lessons/groups/actions/06-class-equation.md
+  first: 231
+  last: 244
+cited_uses:
+- atom: grp.actions.conjugation-action
+  citation: '[[grp.actions.conjugation-action]], [[grp.actions.orbits-partition]].'
+- atom: grp.actions.orbits-partition
+  citation: '[[grp.actions.conjugation-action]], [[grp.actions.orbits-partition]].'
+legacy_target: grp.actions.conjugacy-class
+references:
+- grp.actions.conjugation-action
+- grp.actions.orbits-partition
+annotations:
+  uses_note:
+  - '[[grp.actions.conjugation-action]], [[grp.actions.orbits-partition]].'
+  packaging:
+  - Direct.

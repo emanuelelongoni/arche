@@ -1,0 +1,36 @@
+id: x.grp.linear.transvections.13.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  (a) Let $N \trianglelefteq GL_n(F)$ contain a transvection $t$. Every transvection $s$ is $gtg^{-1}$ for some $g \in GL_n(F)$ ([[grp.linear.transvections-conjugate]], part 1), and $gtg^{-1} \in N$ by normality. So $N$ contains every transvection, hence the subgroup they generate, which is $SL_n(F)$ ([[grp.linear.transvections-generate]], part 2).
+
+  (b) The same, with part 2 of [[grp.linear.transvections-conjugate]]: the conjugating elements can be taken in $SL_n(F)$. So $N \ge SL_n(F)$, and $N \le SL_n(F)$.
+
+  (c) Let $N \trianglelefteq SL_2(\mathbb{F}_q)$ contain a transvection. By part 3 of [[grp.linear.transvections-conjugate]] it contains some $E_{12}(c_0)$, $c_0 \ne 0$. For $a \in \mathbb{F}_q^\ast$, conjugating by $\mathrm{diag}(a, a^{-1})$ gives $E_{12}(a^2 c_0) \in N$ ([[grp.linear.elementary-matrix-relations]], part 4), and so its inverse $E_{12}(-a^2 c_0)$. If $q$ is even every element of $\mathbb{F}_q$ is a square (the proof of [[grp.linear.transvections-conjugate]] shows that squaring is onto $\mathbb{F}_q^\ast$), so $N$ contains $E_{12}(b)$ for every $b$: for $b \ne 0$ take $a$ with $a^2 = b/c_0$, and $E_{12}(0) = I$. If $q$ is odd, every $x \in \mathbb{F}_q$ is a difference of two squares, $x = \big(\tfrac{x + 1}{2}\big)^2 - \big(\tfrac{x - 1}{2}\big)^2$; so $E_{12}(c_0 x)$ is a product of an element $E_{12}(\alpha^2 c_0)$ and an element $E_{12}(-\beta^2 c_0)$ of $N$ (either factor being $I$ if $\alpha$ or $\beta$ is $0$), and as $x$ runs over $\mathbb{F}_q$ so does $c_0 x$. In both cases $N$ contains every $E_{12}(b)$. Conjugating by the quarter turn $\Omega$ of [[grp.linear.eg-quarter-turn-as-three-transvections]], which lies in $SL_2(\mathbb{F}_q)$, gives $\Omega E_{12}(b) \Omega^{-1} = E_{21}(-b)$ (by part 1 of [[grp.linear.conjugacy-of-transvections]]: $\Omega e_1 = -e_2$ and $b e_2^\ast \circ \Omega^{-1} = b e_1^\ast$, so the result is $t_{-e_2,\, b e_1^\ast} = E_{21}(-b)$). So $N$ contains every elementary transvection and $N = SL_2(\mathbb{F}_q)$.
+source:
+  path: lessons/groups/linear/04-transvections.md
+  first: 733
+  last: 756
+solves: x.grp.linear.transvections.13
+techniques:
+- atom: tech.catch-one-generator-and-conjugate
+  citation: '[[tech.catch-one-generator-and-conjugate]]: a normal subgroup containing one member of a
+    generating class contains the class and so the group.'
+references:
+- grp.linear.conjugacy-of-transvections
+- grp.linear.eg-quarter-turn-as-three-transvections
+- grp.linear.elementary-matrix-relations
+- grp.linear.iwasawa
+- grp.linear.psl-simple
+- grp.linear.transvections-conjugate
+- grp.linear.transvections-generate
+- grp.permutations.an-simple
+- tech.catch-one-generator-and-conjugate
+annotations:
+  technique_note:
+  - '[[tech.catch-one-generator-and-conjugate]]: a normal subgroup containing one member of a generating
+    class contains the class and so the group.'
+  related_uses:
+  - '[[grp.permutations.an-simple]], where a normal subgroup of $A_n$ containing a $3$-cycle is $A_n$;
+    [[grp.linear.psl-simple]], where one transvection is found in any non-central normal subgroup; [[grp.linear.iwasawa]].'

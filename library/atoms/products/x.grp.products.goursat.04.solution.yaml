@@ -1,0 +1,26 @@
+id: x.grp.products.goursat.04.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  **Answer.** (a) and (b): $G = C_p \times C_p$ for any prime $p$, $H = C_p \times 1$, $K = 1 \times C_p$, $S = \lbrace (x, x) : x \in C_p \rbrace$. The smallest is $p = 2$, with $|G| = 4$.
+
+  Write $C_p = \mathbb{Z}/p$ additively. $S$ is a subgroup of order $p$ (it is the image of $x \mapsto (x, x)$). An element $(x, x)$ of $S$ lies in $H$ only if $x = 0$, and in $K$ only if $x = 0$, so $S \cap H = S \cap K = 1$, and $(S \cap H)(S \cap K) = 1 \ne S$. Both factors have order $p$, so they are $p$-groups for the same prime.
+
+  Nothing smaller works: if $|G| < 4$ then $|H| \cdot |K| < 4$, so one factor, say $K$, is trivial, and then $S \cap H = S \cap G = S$. In Goursat's terms, $S$ has projections $C_p$ and $C_p$ and trivial axis parts; it is the graph of the identity of $C_p$.
+source:
+  path: lessons/groups/products/05-goursat.md
+  first: 575
+  last: 593
+solves: x.grp.products.goursat.04
+techniques: []
+references:
+- grp.products.false-pairwise-trivial-suffices
+- grp.products.false-subgroups-are-products
+annotations:
+  technique_note:
+  - None from the registry. The witness is the diagonal, and its two intersections are read off from the
+    definition.
+  related_uses:
+  - '[[grp.products.false-subgroups-are-products]]; [[grp.products.false-pairwise-trivial-suffices]];
+    Exercise 5, where the two primes differ and no such $S$ exists.'

@@ -1,0 +1,24 @@
+id: x.grp.foundations.subgroups.09
+kind: problem
+cluster: foundations
+status: draft
+body: |-
+  The lines below, in the wrong order, contain a proof of: *if $H$ is a finite non-empty subset of a group $G$ and $ab \in H$ for all $a, b \in H$, then $H \le G$*. Put the lines that belong in order. Two lines do not belong; say which, and why.
+
+  A. Since $e$ lies in $H$, it is a value of $\lambda$: $e = ay$ for some $y \in H$, and multiplying on the left by $a^{-1}$ gives $y = a^{-1}$, so $a^{-1} \in H$.
+  B. Since the order of $a$ divides the number of elements of $H$, $a^{|H|} = e$, so $e \in H$.
+  C. If $ax = ay$ then $x = y$, by cancellation; so $\lambda$ is injective.
+  D. As $a$ was an arbitrary element of $H$, the set $H$ is non-empty and closed under products and inverses, so it is a subgroup.
+  E. Fix $a \in H$ and let $\lambda : H \to H$ be $\lambda(x) = ax$; its values lie in $H$ because $H$ is closed under products.
+  F. Since $H$ is closed under inverses, $a^{-1} \in H$.
+  G. Since $a$ lies in $H$, it is a value of $\lambda$: $a = ax$ for some $x \in H$, and cancelling $a$ gives $x = e$; so $e \in H$.
+  H. An injective map from a finite set to itself is surjective, so $\lambda$ maps $H$ onto $H$.
+source:
+  path: lessons/groups/foundations/07-subgroups.md
+  first: 779
+  last: 805
+task:
+  level: 2
+  marking: rule
+  form: order-lines
+references: []

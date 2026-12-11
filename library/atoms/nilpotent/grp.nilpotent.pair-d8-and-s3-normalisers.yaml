@@ -1,0 +1,39 @@
+id: grp.nilpotent.pair-d8-and-s3-normalisers
+kind: comparison
+cluster: nilpotent
+status: draft
+body: |-
+  **Climbing out of a subgroup by normalisers.**
+
+  *Case 1: a reflection in $D_8$, the sixteen symmetries of a regular octagon.* Let $H = \langle s \rangle = \lbrace e, s \rbrace$. An element $g$ normalises $H$ exactly when $s^g = s$. By $(\ast)$, $s^{r^j} = r^{-2j} s$ and $s^{r^j s} = r^{2j} s$, and these equal $s$ exactly when $r^{2j} = e$, that is when $j \in \lbrace 0, 4 \rbrace$ modulo $8$. So
+
+  $$N_1 = N_{D_8}(H) = \lbrace e, r^4, s, r^4 s \rbrace = \langle s, r^4 \rangle, \quad \text{of order } 4 .$$
+
+  Now normalise $N_1$. The element $r^4$ commutes with $s$ and with $r$, so it is central and every conjugate of it is $r^4$. So $g$ normalises $N_1$ exactly when $s^g \in N_1$; and $s^g$ is a reflection, so this asks for $s^g \in \lbrace s, r^4 s \rbrace$. By $(\ast)$ that means $r^{\pm 2j} \in \lbrace e, r^4 \rbrace$, that is $j$ even. So
+
+  $$N_2 = N_{D_8}(N_1) = \lbrace r^{2i}, r^{2i} s : 0 \le i < 4 \rbrace = \langle s, r^2 \rangle, \quad \text{of order } 8 .$$
+
+  $N_2$ has index $2$, so it is normal and $N_3 = N_{D_8}(N_2) = D_8$. The tower of normalisers has orders $2, 4, 8, 16$: it climbs one step at a time and reaches the whole group.
+
+  *Case 2: a transposition in $S_3$.* Let $H = \langle (1\,2) \rangle$. For $g \in S_3$, $g (1\,2) g^{-1} = (g(1)\ g(2))$, so $g$ normalises $H$ exactly when $g$ maps the set with elements $1, 2$ to itself, that is $g \in \lbrace e, (1\,2) \rbrace$. So $N_{S_3}(H) = H$: the tower is stuck at its first step and never reaches $S_3$.
+
+  **Prompt.** In Case 1, compare $N_1$ and $N_2$ with the centre $Z(D_8)$ and with the second term $Z_2(D_8)$ of the upper central series. What does the element added at each step have to do with the subgroup it is added to? Why can nothing of the kind happen in Case 2?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  The centre of $D_8$ is $\langle r^4 \rangle$: a rotation $r^j$ commutes with $s$ exactly when $r^{2j} = e$, and no reflection commutes with $r$. The next term is $Z_2(D_8) = \langle r^2 \rangle$, and $Z_3(D_8) = D_8$, since $D_8$ has class $3$ ([[grp.nilpotent.dihedral-nilpotent]]). So
+
+  $$N_1 = H Z_1, \qquad N_2 = H Z_2, \qquad N_3 = H Z_3 = D_8 .$$
+
+  At each step the new element commutes with the current subgroup *up to something already inside it*. The element $r^4$ commutes with everything. The element $r^2$ does not commute with $s$, but $[s, r^2] = s r^{-2} s r^2 = r^4$, which lies in $N_1$; so conjugating $N_1$ by $r^2$ only moves its elements by factors that are already in $N_1$. The upper central series supplies, at every stage, elements that are central modulo what has been reached so far.
+
+  $S_3$ has trivial centre, so its upper central series stays at $1$ and supplies nothing. $S_3$ is not nilpotent, and its subgroup $\langle (1\,2) \rangle$ is its own normaliser. The theorems below say that in a nilpotent group the climb of Case 1 always happens and always reaches the top in at most $c$ steps, $c$ being the class.
+
+  </details>
+source:
+  path: lessons/groups/nilpotent/05-normaliser-condition.md
+  first: 128
+  last: 157
+references:
+- grp.nilpotent.dihedral-nilpotent

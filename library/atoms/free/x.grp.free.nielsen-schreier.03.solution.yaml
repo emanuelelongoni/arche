@@ -1,0 +1,32 @@
+id: x.grp.free.nielsen-schreier.03.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  $T = \lbrace \epsilon, a, b, ab \rbrace$ has images $(0,0), (1,0), (0,1), (1,1)$ and is closed under prefixes. The representative of a word is the member of $T$ with the same parities of the exponent sums of $a$ and of $b$.
+
+  | $t$ | $\gamma(t, a)$ | $\gamma(t, b)$ |
+  |---|---|---|
+  | $\epsilon$ | $a \cdot a^{-1} = e$ | $b \cdot b^{-1} = e$ |
+  | $a$ | $a^2 \cdot \epsilon = a^2$ | $ab \cdot (ab)^{-1} = e$ |
+  | $b$ | $ba \cdot (ab)^{-1} = bab^{-1}a^{-1}$ | $b^2 \cdot \epsilon = b^2$ |
+  | $ab$ | $aba \cdot b^{-1} = abab^{-1}$ | $ab^2 \cdot a^{-1} = ab^2a^{-1}$ |
+
+  So $H$ is free on the five elements $a^2$, $bab^{-1}a^{-1}$, $b^2$, $abab^{-1}$, $ab^2a^{-1}$.
+source:
+  path: lessons/groups/free/13-nielsen-schreier.md
+  first: 697
+  last: 719
+solves: x.grp.free.nielsen-schreier.03
+techniques:
+- atom: tech.rewrite-along-a-transversal
+  citation: '[[tech.rewrite-along-a-transversal]].'
+references:
+- grp.free.eg-kernel-onto-s3
+- grp.free.schreier-index-formula
+- tech.rewrite-along-a-transversal
+annotations:
+  technique_note:
+  - '[[tech.rewrite-along-a-transversal]].'
+  related_uses:
+  - '[[grp.free.eg-kernel-onto-s3]]; [[grp.free.schreier-index-formula]], which predicts the number five.'

@@ -1,0 +1,38 @@
+id: x.grp.cosets.normal-subgroups.17.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  (a) The kernel contains $e$, since $\varphi(e) = e$, and if $\varphi(g) = \varphi(h) = e$ then $\varphi(g h^{-1}) = \varphi(g)\varphi(h)^{-1} = e$; so it is a subgroup ([[grp.foundations.subgroup]]). For $g \in G$ and $k$ in the kernel, $\varphi(g k g^{-1}) = \varphi(g) \varphi(k) \varphi(g)^{-1} = \varphi(g)\varphi(g)^{-1} = e$, so $g k g^{-1}$ is in the kernel: condition 2 of [[grp.cosets.normal-subgroup]].
+
+  (b) For $g, x \in G$: $g x N = xN$ if and only if $x^{-1} g x \in N$ ([[grp.cosets.coset-equality]]), if and only if $g \in x N x^{-1}$. So $g$ fixes every coset exactly when $g$ lies in $x N x^{-1}$ for every $x$. Since $N$ is normal, each $x N x^{-1}$ is $N$, so the set is $N$. An action of $G$ on a set is the same as a homomorphism from $G$ to the group of permutations of that set ([[grp.actions.action]]), and the elements that fix every point form its kernel ([[grp.actions.kernel-of-action]]). So $N$ is the kernel of the homomorphism from $G$ to the permutations of the set of left cosets of $N$.
+
+  (c) The same computation, without normality, gives the intersection $\bigcap_{x \in G} x H x^{-1}$ of all conjugates of $H$. It is a normal subgroup contained in $H$ (by (a), as a kernel), and here it is strictly smaller than $H$, since if it equalled $H$ then $H \subseteq x H x^{-1}$ for every $x$, and applying this to $x^{-1}$ and conjugating by $x$ gives $x H x^{-1} \subseteq H$ for every $x$, which would make $H$ normal. It is the core of $H$ ([[grp.cosets.core]]).
+source:
+  path: lessons/groups/cosets/08-normal-subgroups.md
+  first: 775
+  last: 796
+solves: x.grp.cosets.normal-subgroups.17
+techniques:
+- atom: tech.act-on-cosets
+  citation: '[[tech.show-normal-as-a-kernel]] in (a) and (c); [[tech.act-on-cosets]] in (b) and (c).'
+- atom: tech.show-normal-as-a-kernel
+  citation: '[[tech.show-normal-as-a-kernel]] in (a) and (c); [[tech.act-on-cosets]] in (b) and (c).'
+references:
+- grp.actions.action
+- grp.actions.kernel-of-action
+- grp.actions.n-factorial
+- grp.cosets.core
+- grp.cosets.coset-equality
+- grp.cosets.normal-subgroup
+- grp.foundations.subgroup
+- grp.homs.kernel-normal
+- tech.act-on-cosets
+- tech.show-normal-as-a-kernel
+annotations:
+  technique_note:
+  - '[[tech.show-normal-as-a-kernel]] in (a) and (c); [[tech.act-on-cosets]] in (b) and (c).'
+  related_uses:
+  - The statement that kernels are normal, and that every normal subgroup is the kernel of the map onto
+    a quotient, is [[grp.homs.kernel-normal]]; (b) gives a kernel without building the quotient group.
+    The action on cosets of a subgroup of small index is the engine of [[grp.actions.n-factorial]].

@@ -1,0 +1,25 @@
+id: tech.bezout-on-exponents.eg-dividing-by-the-index
+kind: example
+cluster: techniques
+status: draft
+body: |-
+  **Dividing by the index.** *Serves* [[grp.solvable.schur-zassenhaus-abelian-case]] and [[grp.extensions.schur-zassenhaus-abelian-kernel]].
+
+  Let $A$ be an abelian normal subgroup of a finite group $G$, with $|A| = n$ and $[G : A] = m$ coprime, and let $Q = G/A$, whose elements are the cosets of $A$. A *transversal* is a family $T = (t_q)_{q \in Q}$ with $t_q \in q$ for each coset $q$. For two transversals $S$ and $T$ put
+
+  $$S \mid T = \prod_{q \in Q} s_q t_q^{-1} .$$
+
+  Each factor lies in $A$: since $A$ is normal, the coset $q$ is also the right coset $A t_q$, and $s_q \in q = A t_q$ gives $s_q t_q^{-1} \in A$. The order of the factors does not matter, because $A$ is abelian. For $a \in A$ the family $aS = (a s_q)_{q \in Q}$ is again a transversal, since $a s_q \in A s_q = q$, and
+
+  $$aS \mid T = \prod_{q \in Q} a \, s_q t_q^{-1} = a^m \, (S \mid T) .$$
+
+  The proof that lets $G$ act on classes of transversals needs, for given $S$ and $T$, an $a \in A$ with $aS \mid T = e$, that is, a solution of $a^m = (S \mid T)^{-1}$ in $A$; and it needs the solution to be unique. This is where coprimality is used, and the move supplies both: with $um + vn = 1$, every $c \in A$ satisfies $c = (c^m)^u$, so $a^m = b$ has the one solution $a = b^u$. In words: in $A$ one can divide by $m$. The averaging proof uses the same division, applied to a product of $m$ factor-set values.
+
+  *Numbers.* In the group of the $20$ maps $x \mapsto \alpha x + \beta$ of $\mathbb{Z}/5$, with $\alpha \ne 0$, the translations form $A \cong C_5$, of index $m = 4$. Here $4 \cdot 4 = 16 \equiv 1 \pmod 5$, so $u = 4$, and the fourth root of $b \in A$ is $b^4 = b^{-1}$. The check script verifies $aS \mid T = a^4 (S \mid T)$ in this group for many transversals.
+source:
+  path: lessons/techniques/bezout-on-exponents.md
+  first: 172
+  last: 186
+references:
+- grp.extensions.schur-zassenhaus-abelian-kernel
+- grp.solvable.schur-zassenhaus-abelian-case

@@ -1,0 +1,56 @@
+id: x.grp.series.krull-remak-schmidt.08.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Answer.**
+
+  | $T$ | homomorphisms to $C_2 \times D_4$ | homomorphisms to $C_2 \times Q_8$ |
+  |---|---|---|
+  | $C_2$ | $12$ | $4$ |
+  | $C_4$ | $16$ | $16$ |
+  | $V_4$ | $112$ | $16$ |
+
+  $C_2$ and $V_4$ tell them apart; $C_4$ does not.
+
+  A homomorphism from $C_2$ to a group $X$ is given by the image of the generator, which can be any $x$ with $x^2 = e$. A homomorphism from $C_4$ is given by any $x$ with $x^4 = e$. A homomorphism from $V_4 = \langle a \rangle \times \langle b \rangle$ is given by the images of $a$ and $b$: any ordered pair $(x, y)$ with $x^2 = y^2 = e$ and $xy = yx$ ([[grp.products.homs-out-of-product]]). A homomorphism into a product is a pair of homomorphisms into the factors, so the counts multiply.
+
+  Counts for the three factors:
+
+  - $C_2$: $2$ elements with $x^2 = e$; $2$ with $x^4 = e$; $4$ commuting pairs.
+  - $D_4$: the elements with $x^2 = e$ are $e$, $r^2$ and the four reflections, so $6$; all $8$ elements have $x^4 = e$. For the pairs: $e$ and $r^2$ are central and commute with all $6$; a reflection $s r^k$ commutes, among the six, with $e$, $r^2$, itself and $s r^{k+2}$, so with $4$. Total $6 + 6 + 4 \cdot 4 = 28$.
+  - $Q_8$: the elements with $x^2 = e$ are $\pm 1$, so $2$; all $8$ have $x^4 = e$; the pairs are the $4$ pairs from $\lbrace 1, -1 \rbrace$.
+
+  Products: for $C_2 \times D_4$, $2 \cdot 6 = 12$, $2 \cdot 8 = 16$ and $4 \cdot 28 = 112$; for $C_2 \times Q_8$, $2 \cdot 2 = 4$, $2 \cdot 8 = 16$ and $4 \cdot 4 = 16$.
+
+  By [[grp.products.hom-counts-determine-group]], two finite groups that are not isomorphic are told apart by some test group; here the smallest one already does.
+source:
+  path: lessons/groups/series/13-krull-remak-schmidt.md
+  first: 858
+  last: 891
+solves: x.grp.series.krull-remak-schmidt.08
+techniques:
+- atom: tech.count-elements-by-order
+  citation: '[[tech.count-elements-by-order]]: homomorphisms from a cyclic group are counted as solutions
+    of $x^d = e$. [[tech.distinguish-by-an-invariant]]: the number of homomorphisms from a fixed group
+    is preserved by isomorphism.'
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.count-elements-by-order]]: homomorphisms from a cyclic group are counted as solutions
+    of $x^d = e$. [[tech.distinguish-by-an-invariant]]: the number of homomorphisms from a fixed group
+    is preserved by isomorphism.'
+references:
+- grp.products.cancellation.proof-divide-the-hom-counts
+- grp.products.eg-hom-counts-of-cyclic-products
+- grp.products.hom-counts-determine-group
+- grp.products.homs-out-of-product
+- grp.series.cancellation-and-roots
+- tech.count-elements-by-order
+- tech.distinguish-by-an-invariant
+annotations:
+  technique_note:
+  - '[[tech.count-elements-by-order]]: homomorphisms from a cyclic group are counted as solutions of $x^d
+    = e$. [[tech.distinguish-by-an-invariant]]: the number of homomorphisms from a fixed group is preserved
+    by isomorphism.'
+  related_uses:
+  - '[[grp.products.cancellation.proof-divide-the-hom-counts]]; [[grp.products.eg-hom-counts-of-cyclic-products]];
+    Proof B of [[grp.series.cancellation-and-roots]].'

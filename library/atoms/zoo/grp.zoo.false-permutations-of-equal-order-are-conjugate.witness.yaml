@@ -1,0 +1,15 @@
+id: grp.zoo.false-permutations-of-equal-order-are-conjugate.witness
+kind: witness
+cluster: zoo
+status: draft
+body: |-
+  In $S_4$, $(1\,2)$ and $(1\,2)(3\,4)$ both have order $2$. They are not conjugate: conjugation preserves cycle type ([[grp.zoo.s4-cycle-types]]). Another way to see it: their centralisers have orders $4$ and $8$, and conjugate elements have conjugate, hence equally large, centralisers.
+
+  *Where the argument fails.* The order of a permutation is the least common multiple of the cycle lengths, which forgets the cycle type: $\mathrm{lcm}(2) = \mathrm{lcm}(2, 2)$. The class remembers the type.
+source:
+  path: lessons/groups/zoo/10-symmetric-group-s4.md
+  first: 446
+  last: 454
+refutes: grp.zoo.false-permutations-of-equal-order-are-conjugate
+references:
+- grp.zoo.s4-cycle-types

@@ -1,0 +1,46 @@
+id: x.grp.cosets.quotient-by-centre.16.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  (a) In a four-group every element squares to the identity, so $(gZ)^2 = g^2 Z = Z$, that is $g^2 \in Z$.
+
+  (b) Central elements have classes of size $1$. For $x \notin Z$, $Z \subsetneq C_G(x) \subsetneq G$ ([[grp.cosets.centraliser-sandwich]]), and $4 = [G : C_G(x)]\,[C_G(x) : Z]$ ([[grp.cosets.index-multiplicative]]) with both factors at least $2$, so $[G : C_G(x)] = 2$. The class of $x$ has $2$ elements ([[grp.cosets.class-size-is-index]]).
+
+  (c) $G/Z$ is abelian, so $c = [x, y] \in Z$ (part 2 of [[grp.cosets.quotient-inherits]]); in particular $c$ commutes with $x$. By part 3 of [[grp.cosets.commutator-powers]], $[x^2, y] = c^2$. But $x^2 \in Z$ by (a), so $x^2$ commutes with $y$ and $[x^2, y] = e$. Hence $c^2 = e$. As $G$ is not abelian (its centre is not all of $G$), some $[x, y] \ne e$, and that commutator is an element of $Z$ of order $2$.
+
+  (d) For $x \notin Z$ put $A_x = Z \cup xZ$. Since $x^2 \in Z$, this set is closed under products and inverses ($xz \cdot xw = x^2 zw \in Z$, $z \cdot xw = x \cdot zw$, and $(xz)^{-1} = z^{-1} x^{-1} = x \cdot (x^{-2} z^{-1})$ with $x^{-2} z^{-1} \in Z$), so it is the subgroup $\langle Z, x \rangle$, of index $2$. It is abelian, because its elements are $z$ and $xz$ with $z$ central. It lies in $C_G(x)$, which has index $2$ by (b), so $A_x = C_G(x)$; the same holds for every non-central element $xz$ of $A_x$, since $A_{xz} = A_x$. A subgroup $H$ of index $2$ containing $Z$ is a union of two cosets of $Z$, namely $Z$ and some $xZ$ with $x \notin Z$, so $H = A_x$. The sets $A_x$ correspond to the subgroups of order $2$ of $G/Z$, $\lbrace Z, xZ \rbrace$, and a four-group has exactly three of these. Every $x \notin Z$ lies in $A_x$, and $Z$ lies in all three.
+
+  (e) By (c) and Lagrange's theorem, $|Z|$ is even, and $|G| = 4|Z|$. A group of order $12$ with centre of order $3$ would have $[G : Z] = 4$, so $G/Z$ would be a four-group by part 2 of [[grp.cosets.central-quotient-not-prime]], and $|Z| = 3$ would be even.
+source:
+  path: lessons/groups/cosets/13-quotient-by-centre.md
+  first: 751
+  last: 778
+solves: x.grp.cosets.quotient-by-centre.16
+techniques:
+- atom: tech.act-by-conjugation-on-elements
+  citation: '[[tech.act-by-conjugation-on-elements]] in (b), [[tech.compute-with-central-commutators]]
+    in (c), [[tech.lift-from-a-quotient]] in (d).'
+- atom: tech.compute-with-central-commutators
+  citation: '[[tech.act-by-conjugation-on-elements]] in (b), [[tech.compute-with-central-commutators]]
+    in (c), [[tech.lift-from-a-quotient]] in (d).'
+- atom: tech.lift-from-a-quotient
+  citation: '[[tech.act-by-conjugation-on-elements]] in (b), [[tech.compute-with-central-commutators]]
+    in (c), [[tech.lift-from-a-quotient]] in (d).'
+references:
+- grp.cosets.central-quotient-not-prime
+- grp.cosets.centraliser-sandwich
+- grp.cosets.class-size-is-index
+- grp.cosets.commutator-powers
+- grp.cosets.index-multiplicative
+- grp.cosets.quotient-inherits
+- tech.act-by-conjugation-on-elements
+- tech.compute-with-central-commutators
+- tech.lift-from-a-quotient
+annotations:
+  technique_note:
+  - '[[tech.act-by-conjugation-on-elements]] in (b), [[tech.compute-with-central-commutators]] in (c),
+    [[tech.lift-from-a-quotient]] in (d).'
+  related_uses:
+  - $D_4$, $Q_8$ and $D_4 \times C_m$ are examples; Exercise 18 uses (e). For $p$ odd the analogue of
+    (c) gives non-trivial commutators of order $p$ in the groups of Exercise 15.

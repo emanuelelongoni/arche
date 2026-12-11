@@ -1,0 +1,35 @@
+id: x.grp.zoo.dicyclic-groups.12.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** (a) $12$. (b) $2n\,\varphi(2n)$. (c) For $n = 2$ the subgroup $\langle a \rangle$ is not the only cyclic subgroup of order $2n$, so an automorphism need not send $a$ to a power of $a$.
+
+  (b) Let $G = \mathrm{Dic}_n$ with $n \ge 3$ and let $\phi$ be an automorphism. An automorphism is determined by the images of the generators $a$ and $b$, and it preserves orders. The elements outside $\langle a \rangle$ have order $4 < 2n$, so $\phi(a)$, of order $2n$, is $a^k$ with $\gcd(k, 2n) = 1$: there are $\varphi(2n)$ choices. Then $\phi(\langle a \rangle) = \langle a \rangle$, and as $b \notin \langle a \rangle$ and $\phi$ is a bijection, $\phi(b) \notin \langle a \rangle$: so $\phi(b) = a^ib$ for one of the $2n$ values of $i$. Hence there are at most $2n\,\varphi(2n)$ automorphisms.
+
+  Each choice occurs. Let $x = a^k$ with $\gcd(k, 2n) = 1$ and $y = a^ib$. Then $|x| = 2n$, $|y| = 4$, and $yxy^{-1} = a^{-k} = x^{-1}$ (conjugation by $a^i$ fixes $a^k$ and conjugation by $b$ inverts it). The subgroup $\langle x, y \rangle$ contains $\langle x \rangle = \langle a \rangle$ and the element $y$ outside it, so its order is greater than $2n$ and divides $4n$: it is $G$. So $(x, y)$ is a standard pair of generators of $G$, and part 4 of [[grp.zoo.dicn-uniqueness]] gives an isomorphism from $G$ to $G$ sending $a$ to $x$ and $b$ to $y$.
+
+  (a) $2 \cdot 3 \cdot \varphi(6) = 6 \cdot 2 = 12$.
+
+  (c) For $n = 2$ the elements outside $\langle a \rangle$ have order $4 = 2n$, and the step "$\phi(a)$ is a power of $a$" fails. Any of the $6$ elements of order $4$ can be the image of $a$, and then any of the $4$ elements of order $4$ outside the subgroup it generates can be the image of $b$; each such pair $(x, y)$ is a standard pair. Indeed $x$ and $y$ have order $4 = 2n$; $y \notin \langle x \rangle$, so $\langle x, y \rangle$ has more than $4$ elements and is $Q_8$; and $yxy^{-1}$ has order $4$, lies in the normal subgroup $\langle x \rangle$ of index $2$ and is not $x$ (otherwise $x$ would commute with $y$ and $Q_8 = \langle x, y \rangle$ would be abelian), so $yxy^{-1} = x^{-1}$. Part 4 of [[grp.zoo.dicn-uniqueness]] then gives an automorphism for each of the $6 \cdot 4 = 24$ pairs, and different pairs give different automorphisms.
+source:
+  path: lessons/groups/zoo/08-dicyclic-groups.md
+  first: 724
+  last: 745
+solves: x.grp.zoo.dicyclic-groups.12
+techniques:
+- atom: tech.pin-down-a-map-by-generator-images
+  citation: '[[tech.pin-down-a-map-by-generator-images]].'
+references:
+- grp.homs.aut-of-cyclic
+- grp.products.holomorph
+- grp.zoo.dicn-uniqueness
+- grp.zoo.dn
+- tech.pin-down-a-map-by-generator-images
+annotations:
+  technique_note:
+  - '[[tech.pin-down-a-map-by-generator-images]].'
+  related_uses:
+  - The automorphisms of a cyclic group are counted in the same way in [[grp.homs.aut-of-cyclic]], and
+    those of a dihedral group $D_m$ ($m \ge 3$) number $m\,\varphi(m)$ by the same argument ([[grp.zoo.dn]]);
+    the set of maps $a \mapsto a^k$, $b \mapsto a^ib$ is a copy of the holomorph of $C_{2n}$ ([[grp.products.holomorph]]).

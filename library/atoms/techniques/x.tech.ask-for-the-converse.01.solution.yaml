@@ -1,0 +1,39 @@
+id: x.tech.ask-for-the-converse.01.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* There is a familiar theorem with this conclusion: a group of prime order has no subgroups other than $\lbrace e \rbrace$ and itself, by Lagrange's theorem. The question asks for every group with the conclusion, which is the converse, so test it: $C_4$ has the subgroup $\lbrace 0, 2 \rbrace$; $\mathbb{Z}$ has $2\mathbb{Z}$; the trivial group has only one subgroup, which is both $\lbrace e \rbrace$ and $G$.
+
+  **Answer.** The trivial group and the cyclic groups of prime order.
+
+  These groups have the property: the trivial group has one subgroup, and a subgroup of a group of prime order $p$ has order $1$ or $p$ ([[grp.cosets.lagrange]]).
+
+  Conversely, let $G$ have the property and $G \ne \lbrace e \rbrace$. Choose $g \ne e$. Then $\langle g \rangle$ is a subgroup other than $\lbrace e \rbrace$, so $\langle g \rangle = G$, and $G$ is cyclic. If $G$ were infinite it would be isomorphic to $\mathbb{Z}$ ([[grp.foundations.cyclic-classification]]), which has the subgroup $2\mathbb{Z}$, neither $\lbrace 0 \rbrace$ nor $\mathbb{Z}$. So $G$ is finite, of order $n \ge 2$. A cyclic group of order $n$ has a subgroup of each order dividing $n$ ([[grp.foundations.subgroups-of-cyclic]]), so $n$ has no divisors other than $1$ and $n$: it is prime.
+
+  The converse of "prime order implies only two subgroups" therefore holds with the extra hypothesis $G \ne \lbrace e \rbrace$, and the possibility of an infinite group had to be excluded on the way.
+source:
+  path: lessons/techniques/ask-for-the-converse.md
+  first: 241
+  last: 262
+solves: x.tech.ask-for-the-converse.01
+techniques:
+- atom: tech.ask-for-the-converse
+  citation: '[[tech.ask-for-the-converse]], with [[tech.test-against-infinite-groups]] for the case of
+    $\mathbb{Z}$.'
+- atom: tech.test-against-infinite-groups
+  citation: '[[tech.ask-for-the-converse]], with [[tech.test-against-infinite-groups]] for the case of
+    $\mathbb{Z}$.'
+references:
+- grp.cosets.lagrange
+- grp.foundations.cyclic-classification
+- grp.foundations.subgroups-of-cyclic
+- grp.homs.simple-group
+- tech.ask-for-the-converse
+- tech.test-against-infinite-groups
+annotations:
+  technique_note:
+  - '[[tech.ask-for-the-converse]], with [[tech.test-against-infinite-groups]] for the case of $\mathbb{Z}$.'
+  related_uses:
+  - '[[grp.homs.simple-group]], where the same argument shows that the abelian simple groups are the $C_p$;
+    [[grp.cosets.lagrange]], whose corollary on groups of prime order is the theorem reversed here.'

@@ -1,0 +1,24 @@
+id: grp.nilpotent.dihedral-nilpotent
+kind: statement
+cluster: nilpotent
+status: draft
+body: |-
+  **Theorem (dihedral, semidihedral and quaternion groups).** Let $G$ be a finite group with a cyclic normal subgroup $A = \langle r \rangle$ of index $2$, and let $s \in G \setminus A$ with $s^{-1} r s = r^u$. Then
+
+  $$\gamma_i(G) = \langle r^{(u-1)^{i-1}} \rangle \quad \text{for every } i \ge 2 .$$
+
+  Consequently:
+
+  1. $\gamma_i(D_n) = \langle r^{2^{i-1}} \rangle$ for $n \ge 1$ and $i \ge 2$; $D_n$ is nilpotent if and only if $n$ is a power of $2$; and $D_{2^k}$ has class $k$ for $k \ge 1$, so it has maximal class for $k \ge 2$. ($D_1$, of order $2$, is abelian of class $1$.)
+  2. If $\lvert G \rvert = 2^n$ with $n \ge 3$ and $u \equiv 3 \pmod 4$, then $\gamma_i(G) = \langle r^{2^{i-1}} \rangle$ for $i \ge 2$ and $G$ has maximal class. This covers $D_{2^{n-1}}$ and $Q_{2^n}$ for $n \ge 3$ (with $u = -1$) and $SD_{2^n}$ for $n \ge 4$ (with $u = 2^{n-2} - 1$).
+source:
+  path: lessons/groups/nilpotent/03-p-groups-nilpotent.md
+  first: 187
+  last: 196
+references: []
+relations:
+- relation: illuminates
+  target: grp.pgroups.dihedral-quaternion-semidihedral
+  reason: The lower series of a 2-group with a cyclic subgroup of index 2 is the chain of subgroups generated
+    by r^((u-1)^(i-1)); it separates the three families with u = 3 mod 4 (maximal class) from the modular
+    group, where u = 1 mod 4 and the class is 2.

@@ -1,0 +1,87 @@
+id: grp.classification.simple-order-filters.proof-from-earlier-results
+kind: proof
+cluster: classification
+status: draft
+body: |-
+  **Proof of the theorem on filters.**
+
+  *Idea.* Each part names a normal subgroup that a group failing it would have: the centre, a subgroup of index $2$, a Sylow subgroup that is alone, or the kernel of an action on few points.
+
+  *Part 1.* Suppose $n = p^a$ with $p$ prime and $a \ge 1$. The centre $Z(G)$ is not $\lbrace e \rbrace$ ([[grp.pgroups.centre-nontrivial]]), and it is normal, since $g z g^{-1} = z$ for $z \in Z(G)$. As $G$ is simple, $Z(G) = G$, so $G$ is abelian, against the hypothesis.
+
+  *Part 2.* Suppose $n = 2m$ with $m$ odd. If $m = 1$ then $|G| = 2$ and $G$ is abelian. So $m \ge 3$, and [[grp.classification.twice-odd-index-two]] gives a normal subgroup of order $m$, with $1 < m < 2m$. That contradicts simplicity.
+
+  *Part 3.* Let $p$ divide $n$ and suppose $n_p(G) = 1$, with $P$ the one Sylow $p$-subgroup. Then $P$ is normal ([[grp.sylow.normal-iff-unique]]). Its order $p^a$ is greater than $1$ because $p$ divides $n$, and less than $n$ because $n$ is not a power of $p$, by part 1. That contradicts simplicity.
+
+  *Part 4.* The group $G$ acts on the set of the $k$ left cosets of $H$ by $g \cdot xH = gxH$ ([[grp.actions.coset-action]]). Numbering the cosets gives a homomorphism $\rho$ from $G$ to $S_k$. Its kernel is a normal subgroup of $G$. It is not $G$: since $k > 1$ there is a coset $xH \ne H$, and $x \cdot H = xH \ne H$, so $x$ is not in the kernel. As $G$ is simple, the kernel is $\lbrace e \rbrace$ and $\rho$ is injective. Now compose with the sign $\mathrm{sgn} : S_k \to \lbrace 1, -1 \rbrace$ ([[grp.permutations.sign]]). The kernel $L$ of $\mathrm{sgn} \circ \rho$ is normal in $G$, and $G/L$ is isomorphic to a subgroup of $\lbrace 1, -1 \rbrace$ ([[grp.homs.first-isomorphism]]), so $[G : L]$ is $1$ or $2$. If it were $2$, then $L$ would be a normal subgroup with $L \ne G$ and $|L| = n/2 > 1$, since $n > 2$ ($G$ is not abelian, and groups of order $1$ and $2$ are). So $L = G$, that is, every $\rho(g)$ is even and $\rho(G) \le A_k$. Thus $G \cong \rho(G) \le A_k$, and by Lagrange's theorem $n$ divides $|A_k| = k!/2$ ([[grp.permutations.alternating-group]]).
+
+  *Part 5.* Let $P$ be a Sylow $p$-subgroup. The group $G$ acts on $\mathrm{Syl}_p(G)$ by conjugation, transitively by [[grp.sylow.conjugacy]], and the stabiliser of $P$ is its normaliser $N_G(P)$. By [[grp.actions.orbit-stabiliser-index]], $n_p(G) = [G : N_G(P)]$. This is greater than $1$ by part 3, so part 4 applies with $H = N_G(P)$ and $k = n_p(G)$. $\blacksquare$
+
+
+  Part 5 can also be proved by running the argument of part 4 on the action of $G$ on $\mathrm{Syl}_p(G)$ itself, which is the argument of the pair. That action is equivalent to the action on the cosets of $N_G(P)$ ([[grp.actions.transitive-is-coset-action]]), so this is the same idea in other packaging, and only one idea is given for the theorem. Part 4 is the case of a simple group of [[grp.actions.n-factorial]], with $S_k$ sharpened to $A_k$.
+source:
+  path: lessons/groups/classification/11-simple-groups-up-to-200.md
+  first: 192
+  last: 211
+cited_uses:
+- atom: grp.actions.coset-action
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.classification.twice-odd-index-two]], [[grp.sylow.normal-iff-unique]],
+    [[grp.actions.coset-action]], [[grp.permutations.sign]], [[grp.homs.first-isomorphism]], [[grp.permutations.alternating-group]],
+    [[grp.cosets.lagrange]], [[grp.sylow.conjugacy]], [[grp.actions.orbit-stabiliser]].'
+- atom: grp.actions.orbit-stabiliser-index
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.classification.twice-odd-index-two]], [[grp.sylow.normal-iff-unique]],
+    [[grp.actions.coset-action]], [[grp.permutations.sign]], [[grp.homs.first-isomorphism]], [[grp.permutations.alternating-group]],
+    [[grp.cosets.lagrange]], [[grp.sylow.conjugacy]], [[grp.actions.orbit-stabiliser-index]].'
+- atom: grp.classification.twice-odd-index-two
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.classification.twice-odd-index-two]], [[grp.sylow.normal-iff-unique]],
+    [[grp.actions.coset-action]], [[grp.permutations.sign]], [[grp.homs.first-isomorphism]], [[grp.permutations.alternating-group]],
+    [[grp.cosets.lagrange]], [[grp.sylow.conjugacy]], [[grp.actions.orbit-stabiliser]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.classification.twice-odd-index-two]], [[grp.sylow.normal-iff-unique]],
+    [[grp.actions.coset-action]], [[grp.permutations.sign]], [[grp.homs.first-isomorphism]], [[grp.permutations.alternating-group]],
+    [[grp.cosets.lagrange]], [[grp.sylow.conjugacy]], [[grp.actions.orbit-stabiliser]].'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.classification.twice-odd-index-two]], [[grp.sylow.normal-iff-unique]],
+    [[grp.actions.coset-action]], [[grp.permutations.sign]], [[grp.homs.first-isomorphism]], [[grp.permutations.alternating-group]],
+    [[grp.cosets.lagrange]], [[grp.sylow.conjugacy]], [[grp.actions.orbit-stabiliser]].'
+- atom: grp.permutations.alternating-group
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.classification.twice-odd-index-two]], [[grp.sylow.normal-iff-unique]],
+    [[grp.actions.coset-action]], [[grp.permutations.sign]], [[grp.homs.first-isomorphism]], [[grp.permutations.alternating-group]],
+    [[grp.cosets.lagrange]], [[grp.sylow.conjugacy]], [[grp.actions.orbit-stabiliser]].'
+- atom: grp.permutations.sign
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.classification.twice-odd-index-two]], [[grp.sylow.normal-iff-unique]],
+    [[grp.actions.coset-action]], [[grp.permutations.sign]], [[grp.homs.first-isomorphism]], [[grp.permutations.alternating-group]],
+    [[grp.cosets.lagrange]], [[grp.sylow.conjugacy]], [[grp.actions.orbit-stabiliser]].'
+- atom: grp.pgroups.centre-nontrivial
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.classification.twice-odd-index-two]], [[grp.sylow.normal-iff-unique]],
+    [[grp.actions.coset-action]], [[grp.permutations.sign]], [[grp.homs.first-isomorphism]], [[grp.permutations.alternating-group]],
+    [[grp.cosets.lagrange]], [[grp.sylow.conjugacy]], [[grp.actions.orbit-stabiliser]].'
+- atom: grp.sylow.conjugacy
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.classification.twice-odd-index-two]], [[grp.sylow.normal-iff-unique]],
+    [[grp.actions.coset-action]], [[grp.permutations.sign]], [[grp.homs.first-isomorphism]], [[grp.permutations.alternating-group]],
+    [[grp.cosets.lagrange]], [[grp.sylow.conjugacy]], [[grp.actions.orbit-stabiliser]].'
+- atom: grp.sylow.normal-iff-unique
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.classification.twice-odd-index-two]], [[grp.sylow.normal-iff-unique]],
+    [[grp.actions.coset-action]], [[grp.permutations.sign]], [[grp.homs.first-isomorphism]], [[grp.permutations.alternating-group]],
+    [[grp.cosets.lagrange]], [[grp.sylow.conjugacy]], [[grp.actions.orbit-stabiliser]].'
+legacy_target: grp.classification.simple-order-filters
+references:
+- grp.actions.coset-action
+- grp.actions.n-factorial
+- grp.actions.orbit-stabiliser-index
+- grp.actions.transitive-is-coset-action
+- grp.classification.twice-odd-index-two
+- grp.cosets.lagrange
+- grp.homs.first-isomorphism
+- grp.permutations.alternating-group
+- grp.permutations.sign
+- grp.pgroups.centre-nontrivial
+- grp.sylow.conjugacy
+- grp.sylow.normal-iff-unique
+annotations:
+  uses_note:
+  - '[[grp.pgroups.centre-nontrivial]], [[grp.classification.twice-odd-index-two]], [[grp.sylow.normal-iff-unique]],
+    [[grp.actions.coset-action]], [[grp.permutations.sign]], [[grp.homs.first-isomorphism]], [[grp.permutations.alternating-group]],
+    [[grp.cosets.lagrange]], [[grp.sylow.conjugacy]], [[grp.actions.orbit-stabiliser-index]].'
+  packaging:
+  - Parts 1 to 3 by contradiction; part 4 direct; part 5 by reduction to part 4.

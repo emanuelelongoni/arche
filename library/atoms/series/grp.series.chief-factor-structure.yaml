@@ -1,0 +1,28 @@
+id: grp.series.chief-factor-structure
+kind: statement
+cluster: series
+status: draft
+body: |-
+  **Theorem (the structure of chief factors).**
+
+  1. Let $H/K$ be a chief factor of a group $G$, and suppose that the group $H/K$ is finite. Then exactly one of the following holds.
+     - (A) $H/K$ is abelian. Then it is an elementary abelian $p$-group of order $p^k$ for a prime $p$ and some $k \ge 1$. Written additively it is a vector space over $\mathbb{F}_p$ on which each $g \in G$ acts as an invertible linear map, and the only subspaces carried into themselves by every $g \in G$ are $0$ and $H/K$.
+     - (B) $H/K$ is not abelian. Then it is the internal direct product of non-abelian simple subgroups $T_1, \dots, T_k$, $k \ge 1$, isomorphic to one another; these are all the minimal normal subgroups of the group $H/K$; and the action of $G$ permutes them transitively.
+
+     In both cases $H/K \cong S \times \cdots \times S$ ($k$ factors) for a simple group $S$.
+  2. Let $G$ be finite and let $G = G_0 > G_1 > \cdots > G_n = 1$ be a chief series. For each $i < n$ write the factor $G_i / G_{i+1}$ as an internal direct product of $k_i \ge 1$ simple subgroups, all isomorphic to one simple group $S_i$; this is possible by part 1. Then the series has a refinement that is a composition series of $G$, in which the $k_i$ factors between $G_i$ and $G_{i+1}$ are all isomorphic to $S_i$.
+  3. Consequently the composition factors of a finite group $G$ are the simple groups $S_i$, with $S_i$ counted $k_i$ times for each $i$; and the composition length is $l(G) = k_0 + k_1 + \cdots + k_{n-1} \ge n$. In particular $S_i$ and $k_i$ do not depend on how the factor was written as a product: applied to the group $G_i/G_{i+1}$ alone, the Jordan–Hölder theorem says that its composition factors are $k_i$ copies of $S_i$.
+
+  Part 1 needs only that the one factor $H/K$ is finite; without that it fails (see the remark on $\mathbb{Q}$ after [[grp.series.minimal-normal-subgroup]]). In a finite solvable group only case (A) occurs ([[grp.solvable.chief-factors-elementary-abelian]]).
+source:
+  path: lessons/groups/series/09-chief-series.md
+  first: 243
+  last: 255
+references:
+- grp.series.minimal-normal-subgroup
+- grp.solvable.chief-factors-elementary-abelian
+relations:
+- relation: uses
+  target: grp.series.abelian-or-centreless-minimal-normal
+  reason: A chief factor H/K is a minimal normal subgroup of G/K, so the dichotomy for finite minimal
+    normal subgroups describes it.

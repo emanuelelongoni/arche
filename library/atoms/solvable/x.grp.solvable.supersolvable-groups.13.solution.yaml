@@ -1,0 +1,38 @@
+id: x.grp.solvable.supersolvable-groups.13.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  *(S) $\Rightarrow$ (L)* is [[grp.solvable.supersolvable-subgroups-of-every-order]], proved in this lesson from the abelian case of the Schur–Zassenhaus theorem.
+
+  *(L) $\Rightarrow$ (R).* Let $p$ be a prime and $|G| = p^a m$ with $p \nmid m$. By (L) there is a subgroup $H$ of order $m$; its index $p^a$ is coprime to $m$, so $H$ is a $p$-complement ([[grp.solvable.p-complement]]). So $G$ has a $p$-complement for every prime $p$, and by Hall's converse ([[grp.solvable.hall-converse]]) $G$ is solvable. Hall's converse is proved in this library from Burnside's $p^aq^b$ theorem, which is stated without proof ([[grp.solvable.burnside-paqb]]); so this implication is proved here only modulo Burnside's theorem.
+
+  *(S) $\Rightarrow$ (R)* also follows by composing (S) $\Rightarrow$ (L) $\Rightarrow$ (R), but that route rests on Burnside's theorem through (L) $\Rightarrow$ (R). It follows directly from part 5 of [[grp.solvable.supersolvable-closure]], with no appeal to Burnside.
+
+  *The converses fail.* (L) does not imply (S): $S_4$ ([[grp.solvable.eg-s4-has-subgroups-of-every-order]]). (R) does not imply (L): $A_4$, solvable with no subgroup of order $6$. So (S) $\Rightarrow$ (L) $\Rightarrow$ (R), with both arrows strict.
+
+  *What else a reader might find.* (S) and (R) pass to subgroups; (L) does not, since $S_4$ has (L) and its subgroup $A_4$ does not. (L) does not pass from $G \times H$ to its factors either: $C_2 \times A_4$ has (L) and $A_4$ does not. The groups with (L) are studied in [[grp.abelian.clt-groups]].
+source:
+  path: lessons/groups/solvable/09-supersolvable-groups.md
+  first: 809
+  last: 830
+solves: x.grp.solvable.supersolvable-groups.13
+techniques:
+- atom: tech.ask-for-the-converse
+  citation: '[[tech.ask-for-the-converse]].'
+references:
+- grp.abelian.clt-groups
+- grp.abelian.converse-of-lagrange
+- grp.solvable.burnside-paqb
+- grp.solvable.eg-s4-has-subgroups-of-every-order
+- grp.solvable.hall-converse
+- grp.solvable.p-complement
+- grp.solvable.supersolvable-closure
+- grp.solvable.supersolvable-subgroups-of-every-order
+- tech.ask-for-the-converse
+annotations:
+  technique_note:
+  - '[[tech.ask-for-the-converse]].'
+  related_uses:
+  - The converse of Hall's theorem, asked in [[grp.solvable.hall-converse]], and the converse of Lagrange's
+    theorem ([[grp.abelian.converse-of-lagrange]]) are the same question one class at a time.

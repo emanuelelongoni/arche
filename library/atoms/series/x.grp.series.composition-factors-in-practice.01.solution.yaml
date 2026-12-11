@@ -1,0 +1,35 @@
+id: x.grp.series.composition-factors-in-practice.01.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Answer.** (a) $C_2, C_2, C_3$; length $3$. (b) $C_2, C_3$; length $2$. (c) $C_2, C_2, C_2, C_2, C_3$; length $5$. (d) $A_5, C_2, C_3$; length $3$.
+
+  (a) $\langle a \rangle$ has index $2$, so it is normal, and $\mathrm{Dic}_3 \ge \langle a \rangle \ge 1$ has the abelian factors $C_2$ and $C_6$. By [[grp.series.composition-factors-of-abelian-and-dihedral-groups]] the factors are one $C_p$ for each prime factor of $12 = 2 \cdot 2 \cdot 3$.
+
+  (b) The first column of an invertible matrix is any of the $3$ non-zero vectors and the second any of the $2$ vectors off the line through the first, so the order is $6$ ([[grp.linear.order-of-gl]]). A group of order $6$ has a composition series whose factors have prime order (they are simple of order less than $60$) with product $6$: $C_2, C_3$. The group acts faithfully on its three non-zero vectors, and is isomorphic to $S_3$.
+
+  (c) By [[grp.series.composition-factors-of-products]], the factors of $S_4$, which are $C_2, C_3, C_2, C_2$ ([[grp.series.composition-factors-of-symmetric-groups]]), and one more $C_2$.
+
+  (d) The factor $A_5$ of $A_5$ and the factors $C_2, C_3$ of $S_3$. The order $360 = 2^3 \cdot 3^2 \cdot 5$ has six prime factors with multiplicity, and the length is only $3$.
+source:
+  path: lessons/groups/series/06-composition-factors-in-practice.md
+  first: 482
+  last: 508
+solves: x.grp.series.composition-factors-in-practice.01
+techniques: []
+references:
+- grp.linear.order-of-gl
+- grp.series.composition-factors-of-abelian-and-dihedral-groups
+- grp.series.composition-factors-of-products
+- grp.series.composition-factors-of-symmetric-groups
+- x.grp.series.jordan-holder.01
+- x.grp.series.jordan-holder.10
+annotations:
+  technique_note:
+  - None from the registry. Each part reads the factors off a normal subgroup and its quotient, or off
+    a direct product.
+  related_uses:
+  - '[[x.grp.series.jordan-holder.01]] does the same for $Q_8$, $A_4 \times C_2$, $S_3 \times S_3$ and
+    $D_{15}$; [[x.grp.series.jordan-holder.10]] compares the length with the number of prime factors of
+    the order.'

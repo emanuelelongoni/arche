@@ -1,0 +1,28 @@
+id: x.grp.pgroups.normalisers-grow.04.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** $N/H$ has a subgroup $C$ of order $p$.
+
+  Reason: choose $x \in N/H$ other than the identity. Its order divides $p^j$, so it is $p^t$ with $t \ge 1$, and $x^{p^{t-1}}$ has order $p$ ([[grp.foundations.order-of-power]]); let $C$ be the subgroup it generates. (Quoting [[grp.pgroups.subgroups-of-every-order]] for $N/H$, or Cauchy's theorem, would also do.) Step (4) needs $C$ by name, so the missing line must introduce it.
+source:
+  path: lessons/groups/pgroups/05-normalisers-grow.md
+  first: 547
+  last: 569
+solves: x.grp.pgroups.normalisers-grow.04
+techniques:
+- atom: tech.lift-from-a-quotient
+  citation: '[[tech.lift-from-a-quotient]].'
+references:
+- grp.foundations.order-of-power
+- grp.pgroups.subgroups-of-every-order
+- grp.pgroups.subgroups-subnormal.proof-climb-inside-the-normaliser
+- grp.sylow.containment
+- tech.lift-from-a-quotient
+annotations:
+  technique_note:
+  - '[[tech.lift-from-a-quotient]].'
+  related_uses:
+  - This is one step of Proof A of the theorem on chains, [[grp.pgroups.subgroups-subnormal.proof-climb-inside-the-normaliser]].
+    The same lift from $N_G(P)/P$ appears in the proof that a $p$-subgroup lies in a Sylow subgroup ([[grp.sylow.containment]]).

@@ -1,0 +1,46 @@
+id: x.grp.free.tietze.15.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  **Answers.** (a) $12$, of which $6$ are onto. (b) One, one and one.
+
+  (a) By [[grp.free.homs-out-of-a-presentation]] the homomorphisms are the pairs $(\xi, \eta)$ in $S_3$ with $\xi\eta\xi = \eta\xi\eta$. The relation gives $\eta = (\xi\eta)\,\xi\,(\xi\eta)^{-1}$, so $\eta$ is conjugate to $\xi$ and has the same cycle type.
+
+  - $\eta = \xi$: the relation reads $\xi^3 = \xi^3$. $6$ pairs.
+  - $\xi \ne \eta$ both transpositions: $\xi\eta$ is a $3$-cycle, so $(\xi\eta)^3 = e$, that is $(\xi\eta\xi)(\eta\xi\eta) = e$, and $\xi\eta\xi = (\eta\xi\eta)^{-1} = \eta\xi\eta$ because $\xi$ and $\eta$ are their own inverses. All $3 \cdot 2 = 6$ pairs work.
+  - $\xi \ne \eta$ both $3$-cycles: then $\eta = \xi^{-1}$, and $\xi\eta\xi = \xi$ while $\eta\xi\eta = \eta \ne \xi$. No pair.
+
+  Total $12$. A pair with $\eta = \xi$ has cyclic image; two different transpositions generate $S_3$. So $6$ homomorphisms are onto.
+
+  (b) Let $Q$ be a finite group. Every normal subgroup $N$ with $B/N \cong Q$ is the kernel of a homomorphism of $B$ onto $Q$. The group $\mathrm{Aut}(Q)$ acts on the set of these homomorphisms by $f \mapsto \alpha \circ f$. Two of them, $f$ and $g$, have the same kernel exactly when $g = \alpha \circ f$ for some $\alpha$: if $g = \alpha \circ f$ the kernels agree because $\alpha$ is injective; conversely, if both have kernel $N$, they induce isomorphisms $\bar f, \bar g \colon B/N \to Q$ ([[grp.homs.first-isomorphism]]), and $\alpha = \bar g \circ \bar f^{-1}$ works. And $\alpha \circ f = f$ forces $\alpha$ to be the identity, since $f$ is onto. So each kernel corresponds to exactly $\lvert \mathrm{Aut}(Q) \rvert$ homomorphisms onto $Q$, and the number of $N$ is the number of homomorphisms onto $Q$ divided by $\lvert \mathrm{Aut}(Q) \rvert$.
+
+  - $Q = C_2$: into an abelian group the relation forces $\xi = \eta$ (cancel). So there are $2$ homomorphisms to $C_2$, one of them onto; $\lvert \mathrm{Aut}(C_2) \rvert = 1$. One subgroup.
+  - $Q = C_3$: $3$ homomorphisms, $2$ onto; $\lvert \mathrm{Aut}(C_3) \rvert = 2$. One subgroup.
+  - $Q = S_3$: $6$ onto by (a); $\lvert \mathrm{Aut}(S_3) \rvert = 6$ ([[grp.homs.aut-of-s3]]). One subgroup.
+source:
+  path: lessons/groups/free/10-tietze.md
+  first: 976
+  last: 1006
+solves: x.grp.free.tietze.15
+techniques:
+- atom: tech.pin-down-a-map-by-generator-images
+  citation: '[[tech.pin-down-a-map-by-generator-images]]; in (b), counting the homomorphisms onto $Q$
+    up to the automorphisms of $Q$.'
+references:
+- grp.free.eg-homs-out-of-d4
+- grp.free.homs-out-of-a-presentation
+- grp.free.normal-subgroups-by-quotient
+- grp.free.trefoil-two-presentations
+- grp.homs.aut-of-s3
+- grp.homs.first-isomorphism
+- tech.pin-down-a-map-by-generator-images
+- x.grp.free.tietze.06
+annotations:
+  technique_note:
+  - '[[tech.pin-down-a-map-by-generator-images]]; in (b), counting the homomorphisms onto $Q$ up to the
+    automorphisms of $Q$.'
+  related_uses:
+  - '[[grp.free.normal-subgroups-by-quotient]] is the argument of (b) for a free group; [[x.grp.free.tietze.06]],
+    part (c), counted the same $12$ through the other presentation of this group, as $\theta$ of [[grp.free.trefoil-two-presentations]]
+    says it must; [[grp.free.eg-homs-out-of-d4]].'

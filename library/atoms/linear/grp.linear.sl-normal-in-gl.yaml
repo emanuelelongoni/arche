@@ -1,0 +1,25 @@
+id: grp.linear.sl-normal-in-gl
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  **Theorem ($SL_n$ is normal, with quotient $F^\ast$).** Let $n \ge 1$.
+
+  1. The determinant $\det : GL_n(F) \to F^\ast$ is a surjective homomorphism with kernel $SL_n(F)$.
+  2. Hence $SL_n(F) \trianglelefteq GL_n(F)$, and $GL_n(F)/SL_n(F) \cong F^\ast$. In particular $[GL_n(F) : SL_n(F)] = |F^\ast|$, which is $q - 1$ when $F = \mathbb{F}_q$.
+  3. Let $D = \lbrace \mathrm{diag}(d, 1, \dots, 1) : d \in F^\ast \rbrace$. Then $D \le GL_n(F)$, $D \cong F^\ast$, and $GL_n(F)$ is the internal semidirect product of $SL_n(F)$ by $D$: every $A \in GL_n(F)$ is uniquely $A = SM$ with $S \in SL_n(F)$ and $M \in D$. When $n \ge 2$ and $F \ne \mathbb{F}_2$, $D$ is not normal, so the product is not direct.
+source:
+  path: lessons/groups/linear/01-gl-and-sl.md
+  first: 146
+  last: 152
+references: []
+relations:
+- relation: uses
+  target: grp.homs.kernel-normal
+  reason: SL_n(F) is shown normal as the kernel of the determinant, and its quotient is identified by
+    the first isomorphism theorem.
+- relation: same-idea-as
+  target: grp.permutations.alternating-group
+  reason: A_n is the kernel of the sign and SL_n(F) the kernel of the determinant; the sign of w is the
+    determinant of its permutation matrix (Exercise 10), so when F does not have characteristic 2, A_n
+    is the set of w whose permutation matrix lies in SL_n(F).

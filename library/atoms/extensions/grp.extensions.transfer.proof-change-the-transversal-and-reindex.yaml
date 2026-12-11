@@ -1,0 +1,53 @@
+id: grp.extensions.transfer.proof-change-the-transversal-and-reindex
+kind: proof
+cluster: extensions
+status: draft
+body: |-
+  **Proof A of the theorem on the transfer: change the transversal and reindex.**
+
+  *Idea.* Changing a transversal member $t_i$ to $t_i k_i$ changes the factor at $i$ to $k_{g(i)}^{-1} h_i k_i$; multiplying over all $i$ in the abelian group $H/H'$, the $k$'s cancel because $i \mapsto g(i)$ is a permutation. The same reindexing gives the homomorphism property.
+
+  *The index $g(i)$ and part 1.* The left cosets $t_1 H, \dots, t_n H$ partition $G$ ([[grp.cosets.coset]]), so $g t_i$ lies in exactly one of them; that is $g(i)$. Then $g t_i \in t_{g(i)} H$ means $t_{g(i)}^{-1} g t_i \in H$, so $h_i \in H$. In terms of cosets, $g \cdot t_i H = t_{g(i)} H$, where $G$ acts on its left cosets by $g \cdot xH = gxH$ ([[grp.actions.coset-action]]). So $i \mapsto g(i)$ is the permutation by which $g$ acts on the cosets, written through their numbering; it is a bijection because acting by $g^{-1}$ undoes it. Since $(gg') \cdot t_i H = g \cdot (g' \cdot t_i H)$, we get $(gg')(i) = g(g'(i))$.
+
+  *The numbering does not matter.* Renumbering the transversal renumbers the factors $h_i$ in the same way, and their product in the abelian group $H/H'$ does not depend on the order of the factors.
+
+  *The transversal does not matter.* Let $t'_1, \dots, t'_n$ be a second left transversal, numbered so that $t'_i H = t_i H$ for each $i$; by the previous paragraph this numbering may be assumed. Then $k_i = t_i^{-1} t'_i$ lies in $H$, and $t'_i = t_i k_i$. Hence
+
+  $$g\, t'_i = g\, t_i\, k_i = t_{g(i)}\, h_i\, k_i = t'_{g(i)}\, \left( k_{g(i)}^{-1} h_i k_i \right),$$
+
+  using $t_{g(i)} = t'_{g(i)} k_{g(i)}^{-1}$. The element in brackets lies in $H$, and $t'_{g(i)} H = t_{g(i)} H$, so for the new transversal the index of $g$ at $i$ is again $g(i)$ and the factor is $\tilde h_i = k_{g(i)}^{-1} h_i k_i$. In $H/H'$, where factors may be reordered,
+
+  $$\tilde h_1 \cdots \tilde h_n\, H' = \left( \prod_{i=1}^{n} k_{g(i)} H' \right)^{-1} \left( \prod_{i=1}^{n} h_i H' \right) \left( \prod_{i=1}^{n} k_i H' \right) .$$
+
+  As $i$ runs over $1, \dots, n$, so does $g(i)$, by part 1; so $\prod_i k_{g(i)} H' = \prod_i k_i H'$, and the first and last factors cancel. The value is $h_1 \cdots h_n H'$, as before. This proves part 2.
+
+  *Part 3.* Let $g, g' \in G$, and write $g' t_i = t_{g'(i)} h'_i$ and $g t_j = t_{g(j)} h_j$. Then
+
+  $$(gg')\, t_i = g\, t_{g'(i)}\, h'_i = t_{g(g'(i))}\, h_{g'(i)}\, h'_i .$$
+
+  The element $h_{g'(i)} h'_i$ lies in $H$ and $g(g'(i)) = (gg')(i)$, so it is the factor of $gg'$ at $i$. Therefore
+
+  $$V(gg') = \prod_{i=1}^{n} h_{g'(i)} h'_i\, H' = \left( \prod_{i=1}^{n} h_{g'(i)} H' \right) \left( \prod_{i=1}^{n} h'_i H' \right) = \left( \prod_{j=1}^{n} h_j H' \right) \left( \prod_{i=1}^{n} h'_i H' \right) = V(g)\, V(g'),$$
+
+  where the second step reorders factors in the abelian group $H/H'$ and the third renames $j = g'(i)$, which runs over $1, \dots, n$ as $i$ does. $\blacksquare$
+source:
+  path: lessons/groups/extensions/06-transfer.md
+  first: 156
+  last: 187
+cited_uses:
+- atom: grp.actions.coset-action
+  citation: '[[grp.cosets.coset]], [[grp.actions.coset-action]], [[grp.solvable.derived-subgroup]].'
+- atom: grp.cosets.coset
+  citation: '[[grp.cosets.coset]], [[grp.actions.coset-action]], [[grp.solvable.derived-subgroup]].'
+- atom: grp.solvable.derived-subgroup
+  citation: '[[grp.cosets.coset]], [[grp.actions.coset-action]], [[grp.solvable.derived-subgroup]].'
+legacy_target: grp.extensions.transfer
+references:
+- grp.actions.coset-action
+- grp.cosets.coset
+- grp.solvable.derived-subgroup
+annotations:
+  uses_note:
+  - '[[grp.cosets.coset]], [[grp.actions.coset-action]], [[grp.solvable.derived-subgroup]].'
+  packaging:
+  - 'Direct: two computations, each closed by reindexing a product along a permutation.'

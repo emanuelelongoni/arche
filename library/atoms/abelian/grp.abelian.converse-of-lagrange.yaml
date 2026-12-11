@@ -1,0 +1,38 @@
+id: grp.abelian.converse-of-lagrange
+kind: statement
+cluster: abelian
+status: draft
+body: |-
+  **Theorem (the converse of Lagrange's theorem for abelian groups).** Let $G$ be a finite abelian group and $d$ a positive divisor of $|G|$. Then $G$ has a subgroup of order $d$. In other words, every finite abelian group is a CLT group.
+
+  Both hypotheses are used. Finiteness: both proofs induct on an order. Commutativity: Proof A needs every subgroup to be normal and every quotient to be abelian again, so that the induction stays among abelian groups; Proof B needs it in each of its three steps: for the elements of prime power order for one prime to form a subgroup (Step 1, through the primary decomposition), for $x \mapsto x^p$ to be a homomorphism, since $(xy)^p = x^p y^p$, and for the sets $S_i$ built from $P[p]$ to be closed under multiplication (Step 2), and for the set of products of the chosen subgroups of the prime parts to be a subgroup (Step 3). Dropping either gives a false statement: [[grp.abelian.false-converse-of-lagrange-nonabelian]] and [[grp.abelian.false-converse-infinite]].
+source:
+  path: lessons/groups/abelian/03-converse-of-lagrange.md
+  first: 142
+  last: 146
+references:
+- grp.abelian.false-converse-infinite
+- grp.abelian.false-converse-of-lagrange-nonabelian
+relations:
+- relation: contrasts-with
+  target: grp.cosets.lagrange
+  reason: Lagrange's theorem says the order of a subgroup divides |G|; the converse says every divisor
+    of |G| is the order of a subgroup. The converse holds for finite abelian groups and fails for A_4
+    at the divisor 6.
+- relation: uses
+  target: grp.abelian.cauchy-abelian
+  reason: Proof A starts from a subgroup of prime order supplied by Cauchy's theorem; Proof B uses Cauchy's
+    theorem to show that the p-primary part has order a power of p.
+- relation: same-idea-as
+  target: grp.pgroups.subgroups-of-every-order
+  reason: The usual proof for groups of order p^n is Proof A with a central subgroup of order p in place
+    of an arbitrary subgroup of order p; centrality is what makes it normal, as commutativity does here.
+- relation: contrasts-with
+  target: grp.sylow.existence
+  reason: Every finite group has a subgroup of every prime power order dividing its order (a Sylow subgroup,
+    and then subgroups of a p-group). What fails without commuting is putting different primes together,
+    as A_4 shows at the divisor 6 = 2 x 3.
+- relation: uses
+  target: grp.homs.correspondence
+  reason: 'The worked example proves it by induction on the order: divide by a subgroup of prime order,
+    find the subgroup in the quotient and lift it with parts 1 and 4.'

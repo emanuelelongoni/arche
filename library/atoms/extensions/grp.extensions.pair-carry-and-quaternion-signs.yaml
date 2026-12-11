@@ -1,0 +1,50 @@
+id: grp.extensions.pair-carry-and-quaternion-signs
+kind: comparison
+cluster: extensions
+status: draft
+body: |-
+  **Two multiplication tables with a correction term.**
+
+  *Case 1: adding two-digit numbers.* Let $G = \mathbb{Z}/100$, let $A = \lbrace 0, 10, 20, \dots, 90 \rbrace$ be the subgroup of multiples of $10$, and let $Q = G/A$. Two residues lie in the same coset of $A$ exactly when they have the same last digit, so $Q$ is the group $\mathbb{Z}/10$ of last digits. Choose a representative of each coset: the digit $x \in \lbrace 0, 1, \dots, 9 \rbrace$ itself, and call it $s(x)$. Adding two representatives gives a number with the right last digit, but not always a representative:
+
+  $$s(x) + s(y) = s(x + y \bmod 10) + f(x, y), \qquad f(x, y) = \begin{cases} 0 & \text{if } x + y \le 9, \\ 10 & \text{if } x + y \ge 10 . \end{cases}$$
+
+  For instance $s(7) + s(5) = 12 = s(2) + 10$ and $s(3) + s(4) = 7 = s(7) + 0$. The correction $f(x, y)$ lies in $A$: it is the carry of school arithmetic.
+
+  *Case 2: the quaternion group.* Let $G = Q_8 = \lbrace \pm 1, \pm i, \pm j, \pm k \rbrace$ ([[grp.zoo.q8]]), with $i^2 = j^2 = k^2 = -1$, $ij = k = -ji$, $jk = i = -kj$, $ki = j = -ik$. Let $A = \lbrace 1, -1 \rbrace$, the centre. The quotient $Q = G/A$ has four elements, the cosets $\bar 1, \bar\imath, \bar\jmath, \bar k$, and each squares to $\bar 1$, so $Q \cong V_4$. Choose the representatives $s(\bar 1) = 1$, $s(\bar\imath) = i$, $s(\bar\jmath) = j$, $s(\bar k) = k$. Then
+
+  $$s(x)\, s(y) = f(x, y)\, s(xy), \qquad f(x, y) \in \lbrace 1, -1 \rbrace ,$$
+
+  with the signs $f$ given by this table (row $x$, column $y$):
+
+  | $f(x,y)$ | $\bar 1$ | $\bar\imath$ | $\bar\jmath$ | $\bar k$ |
+  |---|---|---|---|---|
+  | $\bar 1$ | $+$ | $+$ | $+$ | $+$ |
+  | $\bar\imath$ | $+$ | $-$ | $+$ | $-$ |
+  | $\bar\jmath$ | $+$ | $-$ | $-$ | $+$ |
+  | $\bar k$ | $+$ | $+$ | $-$ | $-$ |
+
+  For instance $s(\bar\jmath)s(\bar\imath) = ji = -k = (-1)\, s(\bar k)$. The table is not symmetric: $f(\bar\imath, \bar\jmath) = +1$ and $f(\bar\jmath, \bar\imath) = -1$.
+
+  **Prompt.** In each case the chosen representatives multiply as the quotient does, up to a correction lying in the subgroup $A$. Can the corrections be any function at all? Compute $\big(s(x)s(y)\big)s(z)$ and $s(x)\big(s(y)s(z)\big)$ in terms of corrections and compare. In which case does it matter in what order the factors are written?
+
+  <details>
+  <summary>What the two cases share</summary>
+
+  In both cases the representatives multiply as in the quotient up to a correction in the kernel: $s(x) s(y) = f(x, y)\, s(xy)$. The corrections are not arbitrary. Multiplying three representatives in two ways gives, in Case 1,
+
+  $$\big(s(x) + s(y)\big) + s(z) = s(x + y + z) + f(x, y) + f(x + y, z), \qquad s(x) + \big(s(y) + s(z)\big) = s(x + y + z) + f(y, z) + f(x, y + z),$$
+
+  with sums in $Q$ taken modulo $10$, so associativity forces $f(y, z) + f(x, y + z) = f(x, y) + f(x + y, z)$: both sides count the carries in adding three digits. In Case 2 the same computation gives $f(y, z)\, f(x, yz) = f(x, y)\, f(xy, z)$, because $A$ is central, so a sign can be moved to the front past any factor. The general case, where $A$ need not be central, adds one twist: a correction $f(y, z)$ that has to be moved past $s(x)$ is changed by conjugation by $s(x)$. That identity, with the twist, is [[grp.extensions.factor-set]].
+
+  The order of the factors matters in Case 2: $f$ is not symmetric, and that is where $Q_8$ fails to be abelian, since $s(\bar\imath) s(\bar\jmath)$ and $s(\bar\jmath) s(\bar\imath)$ differ by $f(\bar\imath,\bar\jmath) f(\bar\jmath,\bar\imath)^{-1} = -1$. In Case 1 everything commutes and $f$ is symmetric. The lesson on central extensions takes up that difference ([[grp.extensions.commutator-pairing]]).
+
+  </details>
+source:
+  path: lessons/groups/extensions/03-factor-sets.md
+  first: 84
+  last: 122
+references:
+- grp.extensions.commutator-pairing
+- grp.extensions.factor-set
+- grp.zoo.q8

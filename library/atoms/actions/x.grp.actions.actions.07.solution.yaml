@@ -1,0 +1,27 @@
+id: x.grp.actions.actions.07.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** $e$, $(1\,2)$, $(3\,4)$ and $(1\,2)(3\,4)$.
+
+  Let $f = x_1 + x_2 - x_3 - x_4$. Then $\sigma \cdot f = x_{\sigma(1)} + x_{\sigma(2)} - x_{\sigma(3)} - x_{\sigma(4)}$. In this polynomial the coefficient of $x_j$ is $1$ if $j$ is $\sigma(1)$ or $\sigma(2)$, and $-1$ otherwise. Two polynomials are equal when their coefficients are equal, and $1 \ne -1$ in the rationals, so $\sigma \cdot f = f$ exactly when the set $\lbrace \sigma(1), \sigma(2) \rbrace$ is $\lbrace 1, 2 \rbrace$. Then $\sigma$ also maps $\lbrace 3, 4 \rbrace$ to itself. So $\sigma$ permutes $1, 2$ among themselves ($2$ ways) and $3, 4$ among themselves ($2$ ways), giving the four permutations listed.
+
+  For example $(1\,3)(2\,4)$ sends $f$ to $-f$, so it is not on the list. Over a field in which $1 + 1 = 0$ the answer changes: there $-1 = 1$, $f$ is $x_1 + x_2 + x_3 + x_4$, and every permutation fixes it.
+source:
+  path: lessons/groups/actions/01-actions.md
+  first: 463
+  last: 480
+solves: x.grp.actions.actions.07
+techniques: []
+references:
+- grp.actions.pair-square-vertices-and-two-subsets
+annotations:
+  technique_note:
+  - None from the registry. The condition $\sigma \cdot f = f$ is turned into a condition on $\sigma$
+    by comparing coefficients.
+  related_uses:
+  - The answer is the set of permutations fixing the two-element subset with elements $1, 2$, found by
+    another route in the second case of [[grp.actions.pair-square-vertices-and-two-subsets]]. Recognising
+    a stabiliser of a polynomial as the stabiliser of a combinatorial object is the start of Galois theory,
+    where the group acts on the roots.

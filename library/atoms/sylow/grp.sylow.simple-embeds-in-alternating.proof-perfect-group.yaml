@@ -1,0 +1,35 @@
+id: grp.sylow.simple-embeds-in-alternating.proof-perfect-group
+kind: proof
+cluster: sylow
+status: draft
+body: |-
+  **Proof B that a simple group acts by even permutations: a non-abelian simple group is its own derived subgroup.**
+
+  *Idea.* A homomorphism into an abelian group kills every commutator, and in a non-abelian simple group the commutators generate everything.
+
+  Faithfulness is proved as in Proof A. Let $G'$ be the derived subgroup of $G$, the smallest normal subgroup with abelian quotient ([[grp.solvable.derived-subgroup]]). If $G' = \lbrace e \rbrace$, then $G \cong G / \lbrace e \rbrace$ would be abelian; it is not, so $G' \ne \lbrace e \rbrace$, and by simplicity $G' = G$. The homomorphism $\varepsilon = \mathrm{sgn} \circ \varphi$ (or $\mathrm{sgn} \circ \psi$) maps $G$ into the abelian group $\lbrace 1, -1 \rbrace$, so $G / \ker \varepsilon$ is abelian ([[grp.homs.first-isomorphism]]) and $\ker \varepsilon$ contains $G' = G$. So every element acts as an even permutation. $\blacksquare$
+source:
+  path: lessons/groups/sylow/09-no-simple-below-60.md
+  first: 211
+  last: 222
+cited_uses:
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.solvable.derived-subgroup]], [[grp.homs.first-isomorphism]], [[grp.permutations.sign]],
+    and Proof A for faithfulness.'
+- atom: grp.permutations.sign
+  citation: '[[grp.solvable.derived-subgroup]], [[grp.homs.first-isomorphism]], [[grp.permutations.sign]],
+    and Proof A for faithfulness.'
+- atom: grp.solvable.derived-subgroup
+  citation: '[[grp.solvable.derived-subgroup]], [[grp.homs.first-isomorphism]], [[grp.permutations.sign]],
+    and Proof A for faithfulness.'
+legacy_target: grp.sylow.simple-embeds-in-alternating
+references:
+- grp.homs.first-isomorphism
+- grp.permutations.sign
+- grp.solvable.derived-subgroup
+annotations:
+  uses_note:
+  - '[[grp.solvable.derived-subgroup]], [[grp.homs.first-isomorphism]], [[grp.permutations.sign]], and
+    Proof A for faithfulness.'
+  packaging:
+  - Direct.

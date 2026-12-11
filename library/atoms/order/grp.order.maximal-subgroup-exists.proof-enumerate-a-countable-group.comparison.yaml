@@ -1,0 +1,29 @@
+id: grp.order.maximal-subgroup-exists.proof-enumerate-a-countable-group.comparison
+kind: comparison
+cluster: order
+status: draft
+body: '**Comparing the three proofs.** Proofs A and B both apply Zorn''s lemma, but to different families,
+  and they spend finite generation in different places. Proof A spends it inside the chain step: the union
+  of proper subgroups is proper because the finitely many generators would meet in one member. Proof B
+  spends it once, at the start, to reduce the problem to avoiding a single element; after that the chain
+  step needs no finiteness at all, because "$x \notin K$" is a condition on one element. That is why Proof
+  B generalises: the same family, subgroups maximal with respect to avoiding an element, gives Exercises
+  8 and 16 in groups that are not finitely generated, and in $\mathbb{Q}$ it gives subgroups maximal with
+  respect to avoiding $1$, whose existence [[grp.order.inductive-properties-of-subgroups]] (c) guarantees
+  and which the example [[grp.order.eg-avoiding-one-in-q]] exhibits explicitly. Proof A shows something
+  Proof B hides: in a finitely generated group the union of any chain of proper subgroups is proper, so,
+  for $G$ non-trivial (so that the poset is non-empty), the poset of proper subgroups itself satisfies
+  the hypothesis of Zorn''s lemma. Proof C replaces Zorn''s lemma by a listing and so shows that, for
+  countable groups, the theorem needs no choice; it does not reach uncountable groups, where no listing
+  indexed by $\mathbb{N}$ exists. Its idea is Proof B''s, with the climb made explicit.'
+source:
+  path: lessons/groups/order/07-zorn.md
+  first: 268
+  last: 292
+source_proof_group:
+- grp.order.maximal-subgroup-exists.proof-chain-of-proper-subgroups
+- grp.order.maximal-subgroup-exists.proof-avoid-the-last-generator
+- grp.order.maximal-subgroup-exists.proof-enumerate-a-countable-group
+references:
+- grp.order.eg-avoiding-one-in-q
+- grp.order.inductive-properties-of-subgroups

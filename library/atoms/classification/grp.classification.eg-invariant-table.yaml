@@ -1,0 +1,29 @@
+id: grp.classification.eg-invariant-table
+kind: example
+cluster: classification
+status: draft
+body: |-
+  **Example (the five invariants on two pairs).** Take $C_6$ against $S_3$, and $C_4 \times C_2$ against $D_4$, where $D_4 = \langle r, s \rangle$ is the group of the eight symmetries of a square, $r$ a quarter turn and $s$ a reflection. The values are:
+
+  | | $C_6$ | $S_3$ | $C_4 \times C_2$ | $D_4$ |
+  |---|---|---|---|---|
+  | order | 6 | 6 | 8 | 8 |
+  | abelian | yes | no | yes | no |
+  | elements of order 1 | 1 | 1 | 1 | 1 |
+  | elements of order 2 | 1 | 3 | 3 | 5 |
+  | elements of order 3 | 2 | 2 | 0 | 0 |
+  | elements of order 4 | 0 | 0 | 4 | 2 |
+  | elements of order 6 | 2 | 0 | 0 | 0 |
+  | subgroups of order 2 | 1 | 3 | 3 | 5 |
+  | subgroups of order 3 | 1 | 1 | 0 | 0 |
+  | subgroups of order 4 | 0 | 0 | 3 | 3 |
+  | order of the centre | 6 | 1 | 8 | 2 |
+
+  Each group also has exactly one subgroup of order $1$ and one equal to itself. The entries come from the elements: in $S_3$ the three transpositions have order $2$ and the two $3$-cycles order $3$, and only the identity commutes with everything; in $D_4$ the four reflections and the half turn $r^2$ have order $2$, $r$ and $r^3$ have order $4$, and the centre is $\lbrace e, r^2 \rbrace$; in $C_4 \times C_2$ an element $(a, b)$ has order the least common multiple of the orders of $a$ and $b$. A subgroup of order $2$ is $\lbrace e, t \rbrace$ for an element $t$ of order $2$, so the two rows on order $2$ agree in every group, and a subgroup of order $3$ holds exactly two elements of order $3$.
+
+  In both pairs the first row to differ is "abelian", and the order statistics and the centre separate them as well. One row agrees where the groups differ: $C_4 \times C_2$ and $D_4$ each have three subgroups of order $4$. The kinds differ (two cyclic and one not in $C_4 \times C_2$; one cyclic and two not in $D_4$), but the count alone does not see that.
+source:
+  path: lessons/groups/classification/01-what-classifying-means.md
+  first: 223
+  last: 243
+references: []

@@ -1,0 +1,47 @@
+id: tech.change-the-presentation
+kind: technique
+cluster: techniques
+status: draft
+body: Add or remove a generator together with a relation that defines it, and add or remove a relation
+  that follows from the others, until the presentation is one that is recognised.
+source:
+  path: lessons/techniques/registry.yaml
+details:
+  id: tech.change-the-presentation
+  name: Change the presentation by Tietze moves
+  move: Add or remove a generator together with a relation that defines it, and add or remove a relation
+    that follows from the others, until the presentation is one that is recognised.
+  cue: Two presentations suspected of giving the same group, or a presentation with a redundant generator.
+  instances:
+  - grp.free.tietze
+  - grp.free.presentation
+  - grp.zoo.dn
+  - grp.zoo.q8
+  - grp.zoo.infinite-dihedral
+  near:
+  - tech.rewrite-to-a-normal-form
+  - tech.diagonalise-the-relation-matrix
+  - tech.reach-a-known-generating-set
+references: []
+relations:
+- relation: catalogue-instance
+  target: grp.free.presentation
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.free.tietze
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.zoo.dn
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: catalogue-instance
+  target: grp.zoo.q8
+  reason: The technique author lists this mathematical unit as an instance of the move.
+- relation: confusable-with
+  target: tech.diagonalise-the-relation-matrix
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.reach-a-known-generating-set
+  reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.rewrite-to-a-normal-form
+  reason: The technique catalogue identifies these moves as easily confused.

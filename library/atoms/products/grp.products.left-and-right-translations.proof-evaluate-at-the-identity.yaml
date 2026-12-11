@@ -1,0 +1,63 @@
+id: grp.products.left-and-right-translations.proof-evaluate-at-the-identity
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof of the theorem on left and right translations.**
+
+  *Idea.* Left and right translations commute, so multiplying a left one by a right one is a homomorphism out of $G \times G$; its kernel is found by evaluating at $e$. Conjugation by $g$ is the product $\lambda(g)\rho(g)$, and that is why $\operatorname{Inn}(G)$ appears.
+
+  *$\Psi$ is a homomorphism.* For $g, h, g', h' \in G$, using that $\rho(h)$ commutes with $\lambda(g')$ ([[grp.permutations.regular-representations-centralise]], part 1) and that $\lambda$ and $\rho$ are homomorphisms,
+
+  $$\Psi(g, h)\,\Psi(g', h') = \lambda(g)\rho(h)\lambda(g')\rho(h') = \lambda(g)\lambda(g')\rho(h)\rho(h') = \lambda(gg')\rho(hh') = \Psi(gg', hh') .$$
+
+  *Kernel.* $(g, h) \in \ker\Psi$ means $g x h^{-1} = x$ for all $x \in G$. With $x = e$ this gives $g = h$; then $gx = xg$ for all $x$, so $g \in Z(G)$. Conversely $(z, z)$ with $z$ central is in the kernel. The image of $\Psi$ is the set $LR$, which is therefore a subgroup, and $LR \cong (G \times G)/\Delta_Z$ by [[grp.homs.first-isomorphism]]. If $G$ is finite, $|LR| = |G|^2/|Z(G)|$.
+
+  *$LR = L\operatorname{Inn}(G)$.* By part 3 of [[grp.products.centraliser-of-regular-representation]], $c_h = \lambda(h)\rho(h)$. Hence $\lambda(g)\rho(h) = \lambda(gh^{-1})\,\lambda(h)\rho(h) = \lambda(gh^{-1})\,c_h$, and conversely $\lambda(g)\,c_h = \lambda(gh)\rho(h)$. So $LR = L\operatorname{Inn}(G)$ as sets. In the same way $\lambda(g)\rho(h) = \rho(hg^{-1})\,\rho(g)\lambda(g) = \rho(hg^{-1})\,c_g$, so $LR = R\operatorname{Inn}(G)$. Now $L$ and $R$ are normal in $N = N_{\mathrm{Sym}(G)}(L)$ by parts 3 and 4 of [[grp.products.holomorph-as-normaliser]], and each meets $\operatorname{Aut}(G)$, hence $\operatorname{Inn}(G)$, only in the identity. So $LR = L \rtimes \operatorname{Inn}(G) = R \rtimes \operatorname{Inn}(G)$.
+
+  *Normality and the quotient.* By the same theorem every element of $N$ is $\lambda(g)\,a$ for exactly one pair $(g, a)$, and $\lambda(g)\,a \mapsto a$ is a surjective homomorphism $N \to \operatorname{Aut}(G)$ with kernel $L$ ([[grp.products.semidirect-unique-factorisation]], part 3). Follow it by the quotient map $\operatorname{Aut}(G) \to \operatorname{Aut}(G)/\operatorname{Inn}(G)$, which exists because $\operatorname{Inn}(G)$ is normal in $\operatorname{Aut}(G)$ ([[grp.homs.inner-automorphisms]]). The composite is surjective, and $\lambda(g)\,a$ lies in its kernel exactly when $a \in \operatorname{Inn}(G)$, that is, when $\lambda(g)\,a \in L\operatorname{Inn}(G) = LR$. So $LR$ is normal in $N$ and $N/LR \cong \operatorname{Aut}(G)/\operatorname{Inn}(G)$ by [[grp.homs.first-isomorphism]]. $\blacksquare$
+source:
+  path: lessons/groups/products/11-holomorph.md
+  first: 442
+  last: 460
+cited_uses:
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.permutations.regular-representations-centralise]], [[grp.products.centraliser-of-regular-representation]],
+    [[grp.products.holomorph-as-normaliser]], [[grp.products.semidirect-unique-factorisation]], [[grp.homs.inner-automorphisms]],
+    [[grp.homs.first-isomorphism]].'
+- atom: grp.homs.inner-automorphisms
+  citation: '[[grp.permutations.regular-representations-centralise]], [[grp.products.centraliser-of-regular-representation]],
+    [[grp.products.holomorph-as-normaliser]], [[grp.products.semidirect-unique-factorisation]], [[grp.homs.inner-automorphisms]],
+    [[grp.homs.first-isomorphism]].'
+- atom: grp.permutations.regular-representations-centralise
+  citation: '[[grp.permutations.regular-representations-centralise]], [[grp.products.centraliser-of-regular-representation]],
+    [[grp.products.holomorph-as-normaliser]], [[grp.products.semidirect-unique-factorisation]], [[grp.homs.inner-automorphisms]],
+    [[grp.homs.first-isomorphism]].'
+- atom: grp.products.centraliser-of-regular-representation
+  citation: '[[grp.permutations.regular-representations-centralise]], [[grp.products.centraliser-of-regular-representation]],
+    [[grp.products.holomorph-as-normaliser]], [[grp.products.semidirect-unique-factorisation]], [[grp.homs.inner-automorphisms]],
+    [[grp.homs.first-isomorphism]].'
+- atom: grp.products.holomorph-as-normaliser
+  citation: '[[grp.permutations.regular-representations-centralise]], [[grp.products.centraliser-of-regular-representation]],
+    [[grp.products.holomorph-as-normaliser]], [[grp.products.semidirect-unique-factorisation]], [[grp.homs.inner-automorphisms]],
+    [[grp.homs.first-isomorphism]].'
+- atom: grp.products.semidirect-unique-factorisation
+  citation: '[[grp.permutations.regular-representations-centralise]], [[grp.products.centraliser-of-regular-representation]],
+    [[grp.products.holomorph-as-normaliser]], [[grp.products.semidirect-unique-factorisation]], [[grp.homs.inner-automorphisms]],
+    [[grp.homs.first-isomorphism]].'
+legacy_target: grp.products.left-and-right-translations
+references:
+- grp.homs.first-isomorphism
+- grp.homs.inner-automorphisms
+- grp.permutations.regular-representations-centralise
+- grp.products.centraliser-of-regular-representation
+- grp.products.holomorph-as-normaliser
+- grp.products.semidirect-unique-factorisation
+- tech.left-and-right-translations-commute
+annotations:
+  uses_note:
+  - '[[grp.permutations.regular-representations-centralise]], [[grp.products.centraliser-of-regular-representation]],
+    [[grp.products.holomorph-as-normaliser]], [[grp.products.semidirect-unique-factorisation]], [[grp.homs.inner-automorphisms]],
+    [[grp.homs.first-isomorphism]].'
+  packaging:
+  - Direct. The move is [[tech.left-and-right-translations-commute]].

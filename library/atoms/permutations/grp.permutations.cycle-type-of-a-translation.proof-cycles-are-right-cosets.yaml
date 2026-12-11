@@ -1,0 +1,49 @@
+id: grp.permutations.cycle-type-of-a-translation.proof-cycles-are-right-cosets
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  **Proof A of the cycle type of a translation: the cycles are right cosets.**
+
+  *Idea.* Applying $\lambda(g)$ again and again to $x$ gives $x, gx, g^2x, \dots$, which is the right coset $\langle g \rangle x$ walked through in order.
+
+  *Proof.* Let $x \in G$. The points $\lambda(g)^k(x) = g^k x$ for $k = 0, 1, \dots, m-1$ are distinct: if $g^k x = g^l x$ with $0 \le l < k \le m - 1$ then $g^{k-l} = e$ with $0 < k - l < m$, against $|g| = m$. And $\lambda(g)^m(x) = g^m x = x$. So the cycle of $\lambda(g)$ through $x$ is $(x\ \ gx\ \ g^2x\ \cdots\ g^{m-1}x)$, of length $m$, and its set of points is $\lbrace g^k x : 0 \le k < m \rbrace = \langle g \rangle x$, the right coset of $\langle g \rangle$ containing $x$. The right cosets of $\langle g \rangle$ partition $G$, each has $|\langle g \rangle| = m$ elements, and so there are $n/m$ of them ([[grp.cosets.coset]], [[grp.cosets.lagrange]]). This gives statement 1.
+
+  If $g \ne e$ then $m \ge 2$, so every cycle has length at least $2$ and no point is fixed: statement 2.
+
+  A cycle of length $m$ has sign $(-1)^{m-1}$ ([[grp.permutations.sign-of-a-cycle]]) and the sign is multiplicative ([[grp.permutations.sign]]), so $\mathrm{sgn}\,\lambda(g) = ((-1)^{m-1})^{n/m}$. This is $-1$ exactly when $m - 1$ and $n/m$ are both odd: statement 3.
+
+  For $\rho(g)$ the same computation with $\rho(g)^k(x) = x g^{-k}$ gives the left coset $x\langle g \rangle$.
+source:
+  path: lessons/groups/permutations/07-cayley.md
+  first: 266
+  last: 282
+cited_uses:
+- atom: grp.cosets.coset
+  citation: '[[grp.foundations.order-of-element]], [[grp.cosets.coset]], [[grp.cosets.lagrange]], [[grp.permutations.sign-of-a-cycle]],
+    [[grp.permutations.sign]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.foundations.order-of-element]], [[grp.cosets.coset]], [[grp.cosets.lagrange]], [[grp.permutations.sign-of-a-cycle]],
+    [[grp.permutations.sign]].'
+- atom: grp.foundations.order-of-element
+  citation: '[[grp.foundations.order-of-element]], [[grp.cosets.coset]], [[grp.cosets.lagrange]], [[grp.permutations.sign-of-a-cycle]],
+    [[grp.permutations.sign]].'
+- atom: grp.permutations.sign
+  citation: '[[grp.foundations.order-of-element]], [[grp.cosets.coset]], [[grp.cosets.lagrange]], [[grp.permutations.sign-of-a-cycle]],
+    [[grp.permutations.sign]].'
+- atom: grp.permutations.sign-of-a-cycle
+  citation: '[[grp.foundations.order-of-element]], [[grp.cosets.coset]], [[grp.cosets.lagrange]], [[grp.permutations.sign-of-a-cycle]],
+    [[grp.permutations.sign]].'
+legacy_target: grp.permutations.cycle-type-of-a-translation
+references:
+- grp.cosets.coset
+- grp.cosets.lagrange
+- grp.foundations.order-of-element
+- grp.permutations.sign
+- grp.permutations.sign-of-a-cycle
+annotations:
+  uses_note:
+  - '[[grp.foundations.order-of-element]], [[grp.cosets.coset]], [[grp.cosets.lagrange]], [[grp.permutations.sign-of-a-cycle]],
+    [[grp.permutations.sign]].'
+  packaging:
+  - Direct.

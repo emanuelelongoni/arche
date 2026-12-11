@@ -1,0 +1,27 @@
+id: x.grp.foundations.first-consequences.07.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answer.** Step (1).
+
+  Step (1) writes $ba = (ba)e$, which uses $e$ as a right identity. The hypothesis gives only $ex = x$. Every other step is the hypothesis, associativity, or a substitution of an equation already established: (2) substitutes $bc = e$; (3) is associativity; (4) uses $ab = e$ and $ec = c$; (5) is the choice of $c$; (6) uses (5), associativity, $ab = e$ and $ea = a$.
+
+  The conclusion is false, so some step had to fail: in the semigroup $x \ast y = y$ on two elements, with $e = p$, every element has right inverse $p$, and $S$ is not a group ([[grp.foundations.false-left-identity-with-right-inverses]]). There step (1), with $a = q$ and $b = p$ (a right inverse of $q$, since $q \ast p = p$), would say $p \ast q = (p \ast q) \ast p$, that is $q = p$.
+source:
+  path: lessons/groups/foundations/03-first-consequences.md
+  first: 720
+  last: 746
+solves: x.grp.foundations.first-consequences.07
+techniques: []
+references:
+- grp.foundations.false-left-identity-with-right-inverses
+- grp.foundations.one-sided-axioms.proof-left-inverse-of-the-left-inverse
+annotations:
+  technique_note:
+  - None from the registry. Each step is checked against the hypotheses, and the false conclusion is confirmed
+    by a witness.
+  related_uses:
+  - The same slip, using an identity or an inverse on the side where it was not given, is what [[grp.foundations.one-sided-axioms.proof-left-inverse-of-the-left-inverse]]
+    avoids by bringing in the left inverse $c$ of $b$. Exercise 8 puts in order the correct proof for
+    a right identity with right inverses, where this same first step, $ba = (ba)e$, is legitimate.

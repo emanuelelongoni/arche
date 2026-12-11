@@ -1,0 +1,40 @@
+id: x.grp.series.chief-series.11.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  (a) Let $V = \mathbb{F}_2^3$ with basis $e_1, e_2, e_3$, and let $T$ be the linear map with $T e_1 = e_2$, $T e_2 = e_3$, $T e_3 = e_1 + e_2$. Following $e_1$:
+
+  $$e_1 \mapsto e_2 \mapsto e_3 \mapsto e_1 + e_2 \mapsto e_2 + e_3 \mapsto e_1 + e_2 + e_3 \mapsto e_1 + e_3 \mapsto e_1 .$$
+
+  These are seven different vectors, so $T$ permutes the seven non-zero vectors of $V$ in one cycle; in particular $T$ is invertible of order $7$. Let $G$ be the group of the $56$ maps $v \mapsto T^i v + w$ of $V$ ($0 \le i < 7$, $w \in V$), and $N$ the subgroup of the $8$ translations $\tau_w : v \mapsto v + w$, isomorphic to $C_2^3$. Conjugating $\tau_w$ by $v \mapsto T^i v + w'$ gives $\tau_{T^i w}$, so $N \trianglelefteq G$. Let $1 \ne X \le N$ be normal in $G$, and $\tau_w \in X$ with $w \ne 0$. Then $X$ contains $\tau_{T^i w}$ for all $i$, that is, every $\tau_u$ with $u \ne 0$; so $X = N$. Hence $N$ is a minimal normal subgroup of $G$, and $N/1 \cong C_2^3$ is a chief factor. The chief series is $G > N > 1$.
+
+  (b) By part 1 of [[grp.series.chief-factor-structure]] such a factor is $S^k$ with $S$ non-abelian simple and $k \ge 2$, with the group permuting the $k$ factors transitively. Take the group $W$ of order $7200$ of [[grp.series.pair-v4-in-a4-and-a5-squared-with-the-swap]]: $W = B \cup \tau B$, where $B = A \times A^\ast$ is the product of the alternating groups on $\lbrace 1, \dots, 5 \rbrace$ and on $\lbrace 6, \dots, 10 \rbrace$ and $\tau = (1\,6)(2\,7)(3\,8)(4\,9)(5\,10)$. It is shown there that no normal subgroup of $W$ lies strictly between $1$ and $B$. So $B/1 \cong A_5 \times A_5$ is a chief factor of $W$: not abelian, and not simple because $A \trianglelefteq B$. The chief series is $W > B > 1$.
+source:
+  path: lessons/groups/series/09-chief-series.md
+  first: 802
+  last: 821
+solves: x.grp.series.chief-series.11
+techniques:
+- atom: tech.build-a-semidirect-product
+  citation: '[[tech.build-a-semidirect-product]] in (a): a vector space extended by a linear map that
+    leaves no proper subspace in place; [[tech.do-linear-algebra-over-fp]].'
+- atom: tech.do-linear-algebra-over-fp
+  citation: '[[tech.build-a-semidirect-product]] in (a): a vector space extended by a linear map that
+    leaves no proper subspace in place; [[tech.do-linear-algebra-over-fp]].'
+references:
+- grp.series.chief-factor-structure
+- grp.series.pair-v4-in-a4-and-a5-squared-with-the-swap
+- grp.solvable.minimal-normal-irreducible-action
+- grp.zoo.affine-group-of-fp
+- tech.build-a-semidirect-product
+- tech.do-linear-algebra-over-fp
+- x.grp.series.minimal-normal-subgroups.07
+annotations:
+  technique_note:
+  - '[[tech.build-a-semidirect-product]] in (a): a vector space extended by a linear map that leaves no
+    proper subspace in place; [[tech.do-linear-algebra-over-fp]].'
+  related_uses:
+  - '[[x.grp.series.minimal-normal-subgroups.07]] shows that $56$ is the least order of a group with a
+    minimal normal subgroup $C_2^3$; [[grp.solvable.minimal-normal-irreducible-action]]; [[grp.zoo.affine-group-of-fp]].
+    Any witness for (b) has a chief factor of order at least $60^2$.'

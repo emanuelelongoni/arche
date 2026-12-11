@@ -1,0 +1,40 @@
+id: x.grp.series.jordan-holder.16.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  For a set $J$ of indices, let $D_J = \bigcap_{j \in J} M_j$ and let $\varphi_J : G \to \prod_{j \in J} G/M_j$ be the homomorphism $g \mapsto (g M_j)_{j \in J}$. Its kernel is $D_J$, so $G / D_J$ is isomorphic to the image of $\varphi_J$. Call $J$ *good* if $\varphi_J$ is onto. Every one-element set is good. Choose a good $J$ with as many elements as possible.
+
+  *Claim: $D_J \le M_i$ for every $i$.* For $i \in J$ this holds by definition. Let $i \notin J$ and suppose $D_J \not\le M_i$. $D_J$ is normal in $G$, so $D_J M_i$ is a normal subgroup properly containing $M_i$, and $D_J M_i = G$ as $M_i$ is a maximal normal subgroup. Then $J \cup \lbrace i \rbrace$ is good: given $(x_j M_j)_{j \in J}$ and $y M_i$, choose $g$ with $\varphi_J(g) = (x_j M_j)_j$ and write $g^{-1} y = d m$ with $d \in D_J$, $m \in M_i$. Then $gd$ has the same image as $g$ under $\varphi_J$, since $d \in D_J$, and $gd = y m^{-1} \in y M_i$. This contradicts the choice of $J$.
+
+  So $D_J \le M_1 \cap \cdots \cap M_k = D \le D_J$, and $D = D_J$. Hence $G/D = G/D_J \cong \prod_{j \in J} G/M_j$.
+
+  *Example.* $V_4$ has three subgroups of order $2$, $M_1$, $M_2$, $M_3$, all maximal normal, and $D = 1$. Then $G/D \cong V_4$ has order $4$, while the product of all three quotients has order $8$. Any two of them form a good set. Another example: $S_3 \times S_3$ has three normal subgroups of index $2$ (the kernels of $(a, b) \mapsto \operatorname{sgn} a$, of $(a, b) \mapsto \operatorname{sgn} b$ and of $(a, b) \mapsto \operatorname{sgn} a \cdot \operatorname{sgn} b$), meeting in $A_3 \times A_3$ of index $4$.
+
+  For $k = 2$ the claim gives statement 4 of the diamond lemma: $J = \lbrace 1, 2 \rbrace$ is good because $M_1 \not\le M_2$.
+source:
+  path: lessons/groups/series/05-jordan-holder.md
+  first: 833
+  last: 854
+solves: x.grp.series.jordan-holder.16
+techniques:
+- atom: tech.choose-an-extremal-object
+  citation: '[[tech.map-into-a-product-by-components]]: $G/D$ embeds in the product of the quotients.
+    [[tech.choose-an-extremal-object]]: a largest good set of indices.'
+- atom: tech.map-into-a-product-by-components
+  citation: '[[tech.map-into-a-product-by-components]]: $G/D$ embeds in the product of the quotients.
+    [[tech.choose-an-extremal-object]]: a largest good set of indices.'
+references:
+- grp.products.false-subdirect-of-simple-is-everything
+- grp.series.two-maximal-normal-subgroups.proof-embed-in-the-product-of-quotients
+- tech.choose-an-extremal-object
+- tech.map-into-a-product-by-components
+annotations:
+  technique_note:
+  - '[[tech.map-into-a-product-by-components]]: $G/D$ embeds in the product of the quotients. [[tech.choose-an-extremal-object]]:
+    a largest good set of indices.'
+  related_uses:
+  - '[[grp.series.two-maximal-normal-subgroups.proof-embed-in-the-product-of-quotients]]; [[grp.products.false-subdirect-of-simple-is-everything]],
+    where a subgroup of a product of two simple groups maps onto both factors and is still not the whole
+    product: there the two projections have the same kernel, which the distinct $M_i$ here rule out; the
+    Chinese remainder theorem is the case $G = \mathbb{Z}$ with $M_i = p_i \mathbb{Z}$ for distinct primes.'

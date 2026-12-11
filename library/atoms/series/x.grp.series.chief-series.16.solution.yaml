@@ -1,0 +1,42 @@
+id: x.grp.series.chief-series.16.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  Let $H/K$ be a chief factor. The subgroup $D = K(H \cap P)$ is normal in $G$ and $K \le D \le H$, so $D = K$ or $D = H$.
+
+  *Case $D = K$.* Then $H \cap P \le K$. For $x \in P$ and $h \in H$, the commutator $x h x^{-1} h^{-1}$ lies in $P$, because $h x^{-1} h^{-1} \in P$, and in $H$, because $x h x^{-1} \in H$. So it lies in $H \cap P \le K$, and $x \in C_G(H/K)$.
+
+  *Case $D = H$.* Then $H/K = K(H \cap P)/K \cong (H \cap P)/(K \cap P)$ by the second isomorphism theorem, so $|H/K|$ divides $|P|$ and is a power of $p$, and it is greater than $1$. Let $P$ act on the set $H/K$ by conjugation, and let $Y$ be the set of fixed points: the cosets $hK$ with $x \cdot hK = hK$ for all $x \in P$. By the fixed-point congruence ([[grp.actions.fixed-point-congruence]]), $|Y| \equiv |H/K| \equiv 0 \pmod p$. The identity coset is fixed, so $|Y| \ge 1$, hence $|Y| \ge p$ and $Y \ne 1$.
+
+  $Y$ is a subgroup of $H/K$, because each $x \in P$ acts as an automorphism: if $x$ fixes $u$ and $v$ it fixes $uv^{-1}$. And $Y$ is carried to itself by every $g \in G$: for $u \in Y$ and $x \in P$,
+
+  $$x \cdot (g \cdot u) = g \cdot \big( (g^{-1} x g) \cdot u \big) = g \cdot u ,$$
+
+  since $g^{-1} x g \in P$. So $Y$ is a normal subgroup of $G/K$ contained in $H/K$ and not trivial. By minimality of $H/K$ ([[grp.series.chief-iff-minimal-normal-factors]]), $Y = H/K$: every element of $P$ fixes every element of $H/K$, that is, $P \le C_G(H/K)$.
+source:
+  path: lessons/groups/series/09-chief-series.md
+  first: 920
+  last: 943
+solves: x.grp.series.chief-series.16
+techniques:
+- atom: tech.count-fixed-points-mod-p
+  citation: '[[tech.count-fixed-points-mod-p]] in the second case; [[tech.trap-a-commutator-in-two-normal-subgroups]]
+    in the first.'
+- atom: tech.trap-a-commutator-in-two-normal-subgroups
+  citation: '[[tech.count-fixed-points-mod-p]] in the second case; [[tech.trap-a-commutator-in-two-normal-subgroups]]
+    in the first.'
+references:
+- grp.actions.fixed-point-congruence
+- grp.nilpotent.fitting-centralises-chief-factors
+- grp.pgroups.normal-meets-centre
+- grp.series.chief-iff-minimal-normal-factors
+- tech.count-fixed-points-mod-p
+- tech.trap-a-commutator-in-two-normal-subgroups
+annotations:
+  technique_note:
+  - '[[tech.count-fixed-points-mod-p]] in the second case; [[tech.trap-a-commutator-in-two-normal-subgroups]]
+    in the first.'
+  related_uses:
+  - '[[grp.pgroups.normal-meets-centre]] is the same count for a $p$-group acting on a normal subgroup;
+    with Exercise 15 this shows that every normal $p$-subgroup lies in $F$; [[grp.nilpotent.fitting-centralises-chief-factors]].'

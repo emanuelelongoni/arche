@@ -1,0 +1,38 @@
+id: grp.free.schreier-index-formula.proof-edges-minus-vertices-of-the-coset-graph
+kind: proof
+cluster: free
+status: draft
+body: |-
+  **Proof B of the index formula: edges minus vertices in the coset graph.**
+
+  *Idea.* The coset graph has $k$ vertices and $kn$ edges. A spanning tree has $k - 1$ edges, and each of the other edges gives one element of a free basis.
+
+  As in Proof A let $F = F(X)$. The coset graph $\Gamma_H$ is connected and folded with subgroup $H$, and it has $k$ vertices and one edge for each pair of a vertex and an element of $X$ ([[grp.free.coset-graph]]). It has a spanning tree $Y$, and $\lvert Y \rvert = k - 1$ ([[grp.free.spanning-tree]], statements 1 and 2). By statement 3 of [[grp.free.basis-from-spanning-tree]], $H$ has a free basis in bijection with the edges outside $Y$. If $n$ is finite there are $kn - (k - 1)$ of them, which is statement 1; if $n$ is infinite there are $n$ of them, as in Proof A, which is statement 2.
+
+  For statement 3 let $T$ be a Schreier transversal. By statement 4 of [[grp.free.spanning-tree]] it is $T_Y$ for a spanning tree $Y$. The pairs $(t, x) \in T \times X$ correspond to the edges, the pair $(t, x)$ to the edge labelled $x$ starting at $Ht$; and $tx \in T$ exactly when that edge is in $Y$ (the claim in Proof B of [[grp.free.basis-from-spanning-tree]]). So the number of pairs with $tx \in T$ is $\lvert Y \rvert = k - 1$. $\blacksquare$
+source:
+  path: lessons/groups/free/14-schreier-index-formula.md
+  first: 500
+  last: 516
+cited_uses:
+- atom: grp.free.basis-from-spanning-tree
+  citation: '[[grp.free.coset-graph]]; [[grp.free.spanning-tree]]; [[grp.free.basis-from-spanning-tree]]
+    (Proof A of it makes this proof independent of the previous lesson''s theorem on the Schreier basis).'
+- atom: grp.free.coset-graph
+  citation: '[[grp.free.coset-graph]]; [[grp.free.spanning-tree]]; [[grp.free.basis-from-spanning-tree]]
+    (Proof A of it makes this proof independent of the previous lesson''s theorem on the Schreier basis).'
+- atom: grp.free.spanning-tree
+  citation: '[[grp.free.coset-graph]]; [[grp.free.spanning-tree]]; [[grp.free.basis-from-spanning-tree]]
+    (Proof A of it makes this proof independent of the previous lesson''s theorem on the Schreier basis).'
+legacy_target: grp.free.schreier-index-formula
+references:
+- grp.free.basis-from-spanning-tree
+- grp.free.coset-graph
+- grp.free.spanning-tree
+- tech.count-edges-and-vertices
+annotations:
+  uses_note:
+  - '[[grp.free.coset-graph]]; [[grp.free.spanning-tree]]; [[grp.free.basis-from-spanning-tree]] (Proof
+    A of it makes this proof independent of the previous lesson''s theorem on the Schreier basis).'
+  packaging:
+  - Direct. The technique is [[tech.count-edges-and-vertices]].

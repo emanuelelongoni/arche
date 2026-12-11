@@ -1,0 +1,27 @@
+id: grp.linear.eg-small-orders
+kind: example
+cluster: linear
+status: draft
+body: |-
+  **Example (the orders of some small linear groups).** From [[grp.linear.order-of-gl]] and [[grp.linear.order-of-sl]]:
+
+  | Group | Order of $GL_n(\mathbb{F}_q)$ | Factorised | Power of $p$ | Order of $SL_n(\mathbb{F}_q)$ |
+  |---|---|---|---|---|
+  | $n = 2$, $q = 2$ | $3 \cdot 2 = 6$ | $2 \cdot 3$ | $2$ | $6$ |
+  | $n = 2$, $q = 3$ | $8 \cdot 6 = 48$ | $2^4 \cdot 3$ | $3$ | $24$ |
+  | $n = 2$, $q = 4$ | $15 \cdot 12 = 180$ | $2^2 \cdot 3^2 \cdot 5$ | $4 = 2^2$ | $60$ |
+  | $n = 2$, $q = 5$ | $24 \cdot 20 = 480$ | $2^5 \cdot 3 \cdot 5$ | $5$ | $120$ |
+  | $n = 3$, $q = 2$ | $7 \cdot 6 \cdot 4 = 168$ | $2^3 \cdot 3 \cdot 7$ | $8 = 2^3$ | $168$ |
+  | $n = 3$, $q = 3$ | $26 \cdot 24 \cdot 18 = 11232$ | $2^5 \cdot 3^3 \cdot 13$ | $27 = 3^3$ | $5616$ |
+  | $n = 4$, $q = 2$ | $15 \cdot 14 \cdot 12 \cdot 8 = 20160$ | $2^6 \cdot 3^2 \cdot 5 \cdot 7$ | $64 = 2^6$ | $20160$ |
+
+  In each row the power of $p$ is $q^{n(n-1)/2}$. Over $\mathbb{F}_2$ the groups $GL_n$ and $SL_n$ coincide, because $\mathbb{F}_2^\ast$ has one element. The order $168$ of $GL_3(\mathbb{F}_2)$ is also the order of $PSL_2(\mathbb{F}_7)$, a coincidence that [[grp.linear.psl2-f7-is-gl3-f2]] explains; $20160$ is also the order of the alternating group $A_8$. Equal orders alone prove nothing about isomorphism: $GL_2(\mathbb{F}_3)$ and $S_4 \times C_2$ both have order $48$, but the first has $13$ elements of order $2$ (Exercise 17) and the second $19$ (pairs $(a, b)$ with $a^2 = e$, $b^2 = e$, not both the identity: $10 \cdot 2 - 1$), so they are not isomorphic ([[grp.linear.false-gl2-f3-is-s4-times-c2]]).
+source:
+  path: lessons/groups/linear/02-order-of-gl.md
+  first: 352
+  last: 366
+references:
+- grp.linear.false-gl2-f3-is-s4-times-c2
+- grp.linear.order-of-gl
+- grp.linear.order-of-sl
+- grp.linear.psl2-f7-is-gl3-f2

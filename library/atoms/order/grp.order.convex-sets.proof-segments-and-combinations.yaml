@@ -1,0 +1,38 @@
+id: grp.order.convex-sets.proof-segments-and-combinations
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof of the theorem on convex sets.**
+
+  *Idea.* Each condition for convexity mentions two points of the set, so it survives intersection and fails for unions of two sets that see each other only across a gap. The hull is found from above as an intersection and from below as the convex combinations, which form a convex set and are forced into every convex superset by induction on the number of points.
+
+  *Statement 1.* Let $\mathcal{K}$ be a family of convex sets and $D = \bigcap \mathcal{K}$ ($\mathbb{R}^2$ if $\mathcal{K}$ is empty, which is convex since it contains every point). Let $p, q \in D$ and $0 \le t \le 1$. For each $K \in \mathcal{K}$, $p, q \in K$, so $(1 - t)p + tq \in K$. So it lies in $D$. The rest follows from [[grp.order.intersection-structure]].
+
+  *Statement 2.* For points $(x, 0)$ and $(x', 0)$ of $L_1$, $(1 - t)(x, 0) + t(x', 0) = ((1 - t)x + tx', 0) \in L_1$, so $L_1$ is convex, and so is $L_2$ in the same way. $(1, 0) \in L_1$ and $(0, 1) \in L_2$, and with $t = \tfrac12$ their combination is $(\tfrac12, \tfrac12)$, which has both coordinates non-zero, so lies on neither axis.
+
+  *Statement 3.* Let $W$ be the set of convex combinations of points of $A$. If $A$ is empty, both $W$ and $\operatorname{conv}(A)$ are empty ($\varnothing$ is convex). Let $A$ be non-empty.
+
+  $\operatorname{conv}(A) \subseteq W$. $W$ contains $A$ (take $n = 1$). $W$ is convex: let $x = \sum_i s_i p_i$ and $y = \sum_j u_j q_j$ be convex combinations and $0 \le t \le 1$. Then $(1 - t)x + ty = \sum_i (1 - t)s_i\, p_i + \sum_j t u_j\, q_j$, whose coefficients are non-negative with sum $(1 - t) + t = 1$; so it lies in $W$. Since $\operatorname{conv}(A)$ is the least convex set containing $A$, it lies in $W$.
+
+  $W \subseteq K$ for every convex $K \supseteq A$, by induction on the number $n$ of points. For $n = 1$, $x = p_1 \in A \subseteq K$. Let $x = t_1 p_1 + \cdots + t_{n+1} p_{n+1}$. If $t_{n+1} = 1$, the other coefficients are $0$ and $x = p_{n+1} \in K$. Otherwise $\sigma = 1 - t_{n+1} = t_1 + \cdots + t_n > 0$, and $y = \sum_{i \le n} (t_i / \sigma)\, p_i$ is a convex combination of $n$ points, so $y \in K$ by the induction hypothesis. Then $x = (1 - t_{n+1}) y + t_{n+1} p_{n+1}$, which lies in $K$ by convexity. Taking $K = \operatorname{conv}(A)$ gives $W \subseteq \operatorname{conv}(A)$.
+
+  By definition, $K$ is convex exactly when it is closed under the rules $(\lbrace p, q \rbrace, (1 - t)p + tq)$, for $p, q \in \mathbb{R}^2$ and $0 \le t \le 1$, each with at most two premises. So $\operatorname{conv}$ is algebraic, by [[grp.order.algebraic-closure-operator]]; directly, a convex combination uses finitely many points of $A$. $\blacksquare$
+source:
+  path: lessons/groups/order/10-closure-operator.md
+  first: 404
+  last: 423
+cited_uses:
+- atom: grp.order.algebraic-closure-operator
+  citation: '[[grp.order.intersection-structure]], [[grp.order.algebraic-closure-operator]].'
+- atom: grp.order.intersection-structure
+  citation: '[[grp.order.intersection-structure]], [[grp.order.algebraic-closure-operator]].'
+legacy_target: grp.order.convex-sets
+references:
+- grp.order.algebraic-closure-operator
+- grp.order.intersection-structure
+annotations:
+  uses_note:
+  - '[[grp.order.intersection-structure]], [[grp.order.algebraic-closure-operator]].'
+  packaging:
+  - Direct; induction on the number of points.

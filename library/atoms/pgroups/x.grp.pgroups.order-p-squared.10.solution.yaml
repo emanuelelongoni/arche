@@ -1,0 +1,33 @@
+id: x.grp.pgroups.order-p-squared.10.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** F, A, B, E, C, H, G. Lines D and I do not belong.
+
+  Each line uses the one before it: A needs the assumption made in F; B needs elements of order $p$ (A); E needs $H$ (B); C needs $y$ and $K$ (E); H needs $H \cap K = \lbrace e \rbrace$ (C); G uses C and H ("the two lines before") and finishes. This is Case 2 of [[grp.pgroups.order-p-squared.proof-two-normal-subgroups-of-order-p]], with Case 1 in line F.
+
+  Line D assumes what is to be proved. Line I is false: in $C_4$ the cyclic subgroups $\langle 1 \rangle$ and $\langle 2 \rangle$ share the element $2$. The reason $H \cap K$ is trivial here is the one in C: $y$ is in $K$ but not in $H$, and $K$ has prime order.
+source:
+  path: lessons/groups/pgroups/02-order-p-squared.md
+  first: 567
+  last: 594
+solves: x.grp.pgroups.order-p-squared.10
+techniques:
+- atom: tech.recognise-a-product-from-inside
+  citation: '[[tech.use-the-smallest-prime-divisor]], [[tech.recognise-a-product-from-inside]].'
+- atom: tech.use-the-smallest-prime-divisor
+  citation: '[[tech.use-the-smallest-prime-divisor]], [[tech.recognise-a-product-from-inside]].'
+references:
+- grp.classification.order-up-to-7
+- grp.pgroups.order-p-squared.proof-two-normal-subgroups-of-order-p
+- grp.products.internal-direct-product
+- grp.sylow.order-pq
+- tech.recognise-a-product-from-inside
+- tech.use-the-smallest-prime-divisor
+annotations:
+  technique_note:
+  - '[[tech.use-the-smallest-prime-divisor]], [[tech.recognise-a-product-from-inside]].'
+  related_uses:
+  - '[[grp.sylow.order-pq]], where a subgroup of index the smallest prime is again normal; [[grp.classification.order-up-to-7]];
+    [[grp.products.internal-direct-product]].'

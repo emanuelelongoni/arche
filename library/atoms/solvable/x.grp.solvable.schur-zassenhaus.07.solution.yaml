@@ -1,0 +1,34 @@
+id: x.grp.solvable.schur-zassenhaus.07.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  Let $m = [G:N]$ and let $gN$ generate $G/N$, so $gN$ has order $m$. Let $t$ be the order of $g$. Since $(gN)^t = g^t N = N$, $m$ divides $t$; write $t = mk$. Since $g^m \in N$, $(g^m)^{|N|} = e$ by Lagrange's theorem, so $t$ divides $m|N|$, and $k$ divides $|N|$; in particular $\gcd(k, m) = 1$. Choose integers $a, b$ with $am + bk = 1$, and put $h = g^{bk}$.
+
+  - $h^m = g^{bkm} = (g^t)^b = e$, so the order of $h$ divides $m$.
+  - $hN = (gN)^{bk} = (gN)^{1 - am} = gN \cdot ((gN)^m)^{-a} = gN$.
+
+  So $h$ maps onto the generator $gN$ of $G/N$, and the subgroup $\langle h \rangle$ maps onto $G/N$, which has order $m$; so $|\langle h \rangle| \ge m$. Together with the first point, $|\langle h \rangle| = m$, and by the lemma on complements by order $\langle h \rangle$ is a complement of $N$.
+
+  The element $h$ is the "part of $g$ of order prime to $|N|$": $g = g^{am} g^{bk}$, a product of the commuting elements $g^{am} \in N$ and $h$.
+source:
+  path: lessons/groups/solvable/07-schur-zassenhaus.md
+  first: 666
+  last: 686
+solves: x.grp.solvable.schur-zassenhaus.07
+techniques:
+- atom: tech.bezout-on-exponents
+  citation: '[[tech.bezout-on-exponents]], [[tech.squeeze-by-coprime-divisibility]].'
+- atom: tech.squeeze-by-coprime-divisibility
+  citation: '[[tech.bezout-on-exponents]], [[tech.squeeze-by-coprime-divisibility]].'
+references:
+- grp.foundations.commuting-coprime-orders
+- grp.solvable.schur-zassenhaus-abelian-case.proof-average-a-section
+- tech.bezout-on-exponents
+- tech.squeeze-by-coprime-divisibility
+annotations:
+  technique_note:
+  - '[[tech.bezout-on-exponents]], [[tech.squeeze-by-coprime-divisibility]].'
+  related_uses:
+  - '[[grp.foundations.commuting-coprime-orders]]; Step 0 of [[grp.solvable.schur-zassenhaus-abelian-case.proof-average-a-section]],
+    where the same identity $am + b|N| = 1$ produces $m$-th roots.'

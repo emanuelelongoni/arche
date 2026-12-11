@@ -1,0 +1,16 @@
+id: grp.nilpotent.false-jacobi-without-conjugates.witness
+kind: witness
+cluster: nilpotent
+status: draft
+body: |-
+  In $S_4$ take $x = y = (1\,2\,3\,4)$ and $z = (1\,4)$. Then $[x, y, z] = [e, z] = e$, $[y, z, x] = (1\,4\,2)$ and $[z, x, y] = (1\,3\,2)$, and the product is $(1\,4\,2)(1\,3\,2) = (1\,3)(2\,4) \ne e$. The three transpositions of the first example are another witness. By Exercise 11, $24$ is the least order of a witness.
+
+  *Dropping only the inverses fails sooner.* The product $[x, y, z]^y\,[y, z, x]^z\,[z, x, y]^x$, with the conjugations kept and the inverses dropped, is not always $e$ either. In $S_3$ take $x = y = (1\,3)$ and $z = (1\,3\,2)$. Then $[x, y] = e$, so the first factor is $e$. Next $[y, z] = (1\,2\,3)$ and $[y, z, x] = (1\,2\,3)$, which $z$ commutes with, so the second factor is $(1\,2\,3)$. Last, $[z, x] = (1\,3\,2)$ and $[z, x, y] = (1\,3\,2)$, and conjugating by $x = (1\,3)$ swaps the entries $1$ and $3$, giving $(3\,1\,2) = (1\,2\,3)$. The product is $e \cdot (1\,2\,3)(1\,2\,3) = (1\,3\,2) \ne e$. Since a group of order less than $6$ is abelian, and every commutator in an abelian group is $e$, $6$ is the least order of a witness for this variant. With the example in $S_4$, which drops only the conjugations, this shows that neither change to the Hall–Witt identity can be made on its own.
+
+  *Where the argument fails.* Replacing $[x, y^{-1}, z]^y$ by $[x, y, z]^{-1}$ changes it by an element of $\gamma_4$, and by an element of $G''$, as the two cases in which the statement holds show; so the product always lies in $\gamma_4 \cap G''$, and nothing forces it to be $e$. In $S_4$ that intersection is $A_4 \cap V_4 = V_4$, and the witness lands on a non-trivial element of it.
+source:
+  path: lessons/groups/nilpotent/04-commutator-calculus.md
+  first: 565
+  last: 575
+refutes: grp.nilpotent.false-jacobi-without-conjugates
+references: []

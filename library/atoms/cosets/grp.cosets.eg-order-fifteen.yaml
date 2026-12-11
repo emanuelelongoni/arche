@@ -1,0 +1,20 @@
+id: grp.cosets.eg-order-fifteen
+kind: example
+cluster: cosets
+status: draft
+body: '**Example (what Lagrange''s theorem says about a group of order $15$).** Let $|G| = 15$. The divisors
+  of $15$ are $1, 3, 5, 15$, so by [[grp.cosets.order-of-element-divides]] every element of $G$ has order
+  $1$, $3$, $5$ or $15$, and by [[grp.cosets.lagrange]] every subgroup has one of these orders. Only $e$
+  has order $1$. An element of order $15$ generates a subgroup with $15$ elements, which is $G$ ([[grp.foundations.order-of-cyclic-group]]);
+  so such an element exists exactly when $G$ is cyclic. Every subgroup of order $3$ or $5$ is cyclic,
+  by [[grp.cosets.prime-order-cyclic]]. Lagrange''s theorem does not say whether elements of order $3$
+  or $5$ exist; Exercise 18 returns to this.'
+source:
+  path: lessons/groups/cosets/02-lagrange.md
+  first: 270
+  last: 272
+references:
+- grp.cosets.lagrange
+- grp.cosets.order-of-element-divides
+- grp.cosets.prime-order-cyclic
+- grp.foundations.order-of-cyclic-group

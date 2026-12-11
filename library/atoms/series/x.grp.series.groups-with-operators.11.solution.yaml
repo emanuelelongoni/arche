@@ -1,0 +1,31 @@
+id: x.grp.series.groups-with-operators.11.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Answer.** *For $a \in A$ and $w \in W$, $w(a) \in A$ because $A$ is a $W$-subgroup, so $\varphi$ may be applied to $w(a)(A \cap B)$, and*
+
+  $$\varphi\big(w(a(A \cap B))\big) = \varphi\big(w(a)(A \cap B)\big) = w(a)B = w(aB) = w\big(\varphi(a(A \cap B))\big) .$$
+
+  The first and third equalities are the definitions of the operators on the two quotients; the second is the definition of $\varphi$.
+source:
+  path: lessons/groups/series/07-groups-with-operators.md
+  first: 707
+  last: 728
+solves: x.grp.series.groups-with-operators.11
+techniques:
+- atom: tech.check-well-definedness
+  citation: '[[tech.check-well-definedness]] (the operators on a quotient are defined on representatives,
+    and the step uses the representative $w(a)$ of $w(a(A \cap B))$).'
+references:
+- grp.series.operator-isomorphism-theorems
+- grp.series.operator-jordan-holder
+- tech.check-well-definedness
+annotations:
+  technique_note:
+  - '[[tech.check-well-definedness]] (the operators on a quotient are defined on representatives, and
+    the step uses the representative $w(a)$ of $w(a(A \cap B))$).'
+  related_uses:
+  - The same check, with $A$ and $B$ the subgroups of one cell of the refinement grid, is what makes every
+    perspectivity in Proof A of [[grp.series.operator-jordan-holder]] a $W$-isomorphism; the operators
+    on $G/N$ were shown well defined in [[grp.series.operator-isomorphism-theorems]].

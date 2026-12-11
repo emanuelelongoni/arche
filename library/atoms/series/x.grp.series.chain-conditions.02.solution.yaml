@@ -1,0 +1,29 @@
+id: x.grp.series.chain-conditions.02.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  **Answer.** (a) $24$. (b) $7$. (c) $6$ and $6$. (d) $8$ and $8$.
+
+  (a) $n\mathbb{Z} \supseteq 360\mathbb{Z}$ exactly when $n \mid 360$ ([[grp.zoo.z-subgroups]]), and $360 = 2^3 \cdot 3^2 \cdot 5$ has $4 \cdot 3 \cdot 2 = 24$ positive divisors.
+
+  (b) A strictly increasing sequence from $360\mathbb{Z}$ is $n_1\mathbb{Z} < n_2\mathbb{Z} < \cdots$ with $n_1 = 360$ and each $n_{i+1}$ a proper divisor of $n_i$. Each step removes at least one prime factor, counted with multiplicity, and $360$ has $3 + 2 + 1 = 6$ of them; so there are at most $6$ steps, hence at most $7$ terms. Removing one prime at a time reaches this: $360, 180, 90, 45, 15, 5, 1$.
+
+  (c) The subgroups inside $L_5$ are $L_0, \dots, L_5$, six of them, and they form a chain, so the longest strictly decreasing sequence from $L_5$ lists all six.
+
+  (d) $f(\mathbb{Z}) = 8\mathbb{Z}$, of index $8$. On $\mathbb{Z}(2^\infty)$ the kernel is the set of elements of order dividing $8$, which is $L_3$, of order $8$.
+source:
+  path: lessons/groups/series/10-chain-conditions.md
+  first: 553
+  last: 579
+solves: x.grp.series.chain-conditions.02
+techniques: []
+references:
+- grp.order.chain-length-bound
+- grp.order.subgroups-of-cyclic-as-divisors
+- grp.zoo.z-subgroups
+annotations:
+  technique_note:
+  - None from the registry. The answers are read off the known subgroup posets.
+  related_uses:
+  - '[[grp.order.chain-length-bound]] is the bound of (b) for chains in any finite group; [[grp.order.subgroups-of-cyclic-as-divisors]].'

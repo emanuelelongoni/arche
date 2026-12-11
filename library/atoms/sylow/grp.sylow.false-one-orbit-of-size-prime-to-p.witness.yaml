@@ -1,0 +1,16 @@
+id: grp.sylow.false-one-orbit-of-size-prime-to-p.witness
+kind: witness
+cluster: sylow
+status: draft
+body: |-
+  $S_3$ with $p = 2$. Its subsets of size $2$ form three orbits of size $3$ and one of size $6$ (Exercise 2): each orbit of size $3$ is the set of left cosets of one of the three subgroups of order $2$. No group of order less than $6$ is a witness. By part 3 of [[grp.sylow.stabiliser-of-a-subset]], an orbit of size prime to $p$, whose stabilisers have order $p^n$, contains exactly one subgroup of order $p^n$, and different orbits contain different subgroups. So a witness has two subgroups $P \ne Q$ of order $p^n$. In an abelian group $PQ$ would be a subgroup of order $|P||Q|/|P \cap Q|$ ([[grp.cosets.product-formula]]), a power of $p$ larger than $p^n$ that divides $|G|$, which is impossible; and every group of order less than $6$ is abelian.
+
+  *Where the argument fails.* The count shows only that the number of subgroups of order $p^n$, which is the number of such orbits, is congruent to $1$ modulo $p$ (Exercise 18). In $S_3$ that number is $3$.
+source:
+  path: lessons/groups/sylow/02-existence.md
+  first: 406
+  last: 414
+refutes: grp.sylow.false-one-orbit-of-size-prime-to-p
+references:
+- grp.cosets.product-formula
+- grp.sylow.stabiliser-of-a-subset

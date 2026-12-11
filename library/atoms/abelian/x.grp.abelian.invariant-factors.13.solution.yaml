@@ -1,0 +1,36 @@
+id: x.grp.abelian.invariant-factors.13.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) True. (d) True.
+
+  (a) The $p$-part has type $(2)$ or $(1, 1)$ and the $q$-part is $C_q$. Collecting: $C_{p^2} \times C_q \cong C_{p^2 q}$ and $C_p \times C_p \times C_q \cong C_p \times C_{pq}$. They are not isomorphic, as $C_p \times C_{pq}$ has exponent $pq$.
+
+  (b) $1000 = 2^3 \cdot 5^3$. By [[grp.abelian.generators-and-invariant-factors]], $d(G)$ is the larger of the numbers of parts of the two types. Each type is a partition of $3$: $(3)$, $(2, 1)$ or $(1, 1, 1)$. Exactly three generators means that at least one type is $(1, 1, 1)$; that happens for $3 + 3 - 1 = 5$ of the $9$ pairs of types.
+
+  (c) It is $P(4) = 5$, whatever $p$ is ([[grp.abelian.number-of-abelian-groups]]).
+
+  (d) $360 = 2^3 \cdot 3^2 \cdot 5$. If the $2$-component $G_2$, of order $8$, had an element of order $8$, its square would have order $4$; so $G_2$ has exponent at most $2$, and its type is $(1, 1, 1)$. So $|G[2]| = 8 = 2^3$, and $d(G) \ge 3$ by [[grp.abelian.generators-and-invariant-factors]].
+source:
+  path: lessons/groups/abelian/07-invariant-factors.md
+  first: 723
+  last: 749
+solves: x.grp.abelian.invariant-factors.13
+techniques:
+- atom: tech.argue-one-prime-at-a-time
+  citation: '[[tech.argue-one-prime-at-a-time]], [[tech.count-by-successive-choices]].'
+- atom: tech.count-by-successive-choices
+  citation: '[[tech.argue-one-prime-at-a-time]], [[tech.count-by-successive-choices]].'
+references:
+- grp.abelian.generators-and-invariant-factors
+- grp.abelian.number-of-abelian-groups
+- grp.abelian.order-p-squared
+- tech.argue-one-prime-at-a-time
+- tech.count-by-successive-choices
+annotations:
+  technique_note:
+  - '[[tech.argue-one-prime-at-a-time]], [[tech.count-by-successive-choices]].'
+  related_uses:
+  - Part (b) is the case $n = 1000$, $k = 3$ of Exercise 17. Part (a) generalises [[grp.abelian.order-p-squared]]
+    by one more prime.

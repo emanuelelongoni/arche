@@ -1,0 +1,35 @@
+id: x.grp.foundations.generators-and-totient.13.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answer.** $\varphi(n) = 1$: $n = 1, 2$. $\varphi(n) = 2$: $n = 3, 4, 6$. $\varphi(n) = 4$: $n = 5, 8, 10, 12$. $\varphi(n) = 6$: $n = 7, 9, 14, 18$. $\varphi(n) = 8$: $n = 15, 16, 20, 24, 30$. $\varphi(n) = 14$: no $n$.
+
+  *A bound on $n$.* Let $\varphi(n) = m$ and let $p^k$ be the exact power of a prime $p$ dividing $n$, with $k \ge 1$. Then $p^k$ and $n/p^k$ are coprime, so by part 1 of [[grp.foundations.totient-multiplicative]], $\varphi(p^k) = p^{k-1}(p - 1)$ divides $\varphi(n) = m$. Hence $p - 1$ divides $m$, and $p^{k-1}$ divides $m$. So every prime $p$ dividing $n$ satisfies $(p - 1) \mid m$, and its exponent in $n$ is at most one more than its exponent in $m$. That leaves finitely many $n$ for each $m$. Write $n$ as a product of prime powers and use $\varphi(n) = \prod \varphi(p^k)$.
+
+  - *$m = 1$.* $p - 1 \mid 1$ gives $p = 2$, with exponent at most $1$: $n \in \lbrace 1, 2 \rbrace$, and both have $\varphi = 1$.
+  - *$m = 2$.* $p \in \lbrace 2, 3 \rbrace$, so $n = 2^a 3^b$ with $a \le 2$, $b \le 1$. Here $\varphi(2^a) \in \lbrace 1, 1, 2 \rbrace$ for $a = 0, 1, 2$ and $\varphi(3^b) \in \lbrace 1, 2 \rbrace$. The product is $2$ for $b = 1$, $a \le 1$ ($n = 3, 6$) and for $b = 0$, $a = 2$ ($n = 4$).
+  - *$m = 4$.* $p - 1 \in \lbrace 1, 2, 4 \rbrace$ gives $p \in \lbrace 2, 3, 5 \rbrace$, so $n = 2^a 3^b 5^c$ with $a \le 3$, $b \le 1$, $c \le 1$; $\varphi(5) = 4$, and $\varphi(2^a) = 1, 1, 2, 4$ for $a = 0, 1, 2, 3$. If $c = 1$ the other factors give $1$: $b = 0$, $a \le 1$, so $n = 5, 10$. If $c = 0$: $b = 1$ needs $\varphi(2^a) = 2$, so $a = 2$ and $n = 12$; $b = 0$ needs $\varphi(2^a) = 4$, so $a = 3$ and $n = 8$.
+  - *$m = 6$.* $p - 1 \in \lbrace 1, 2, 3, 6 \rbrace$ gives $p \in \lbrace 2, 3, 7 \rbrace$ ($4$ is not prime), so $n = 2^a 3^b 7^c$ with $a \le 2$, $b \le 2$, $c \le 1$; $\varphi(3^b) = 1, 2, 6$ and $\varphi(7) = 6$. If $c = 1$: $b = 0$, $a \le 1$, so $n = 7, 14$. If $c = 0$: the factor $3$ of $6$ must come from $\varphi(3^b)$, since $\varphi(2^a)$ is $1$ or $2$; so $b = 2$ and $\varphi(2^a) = 1$, giving $n = 9, 18$.
+  - *$m = 8$.* $p - 1 \in \lbrace 1, 2, 4, 8 \rbrace$ gives $p \in \lbrace 2, 3, 5 \rbrace$ ($9$ is not prime), so $n = 2^a 3^b 5^c$ with $a \le 4$, $b \le 1$, $c \le 1$; $\varphi(2^a) = 1, 1, 2, 4, 8$. If $c = 1$, $\varphi(2^a)\varphi(3^b) = 2$: $b = 1$, $a \le 1$ ($n = 15, 30$) or $b = 0$, $a = 2$ ($n = 20$). If $c = 0$, $\varphi(2^a)\varphi(3^b) = 8$: $b = 1$, $a = 3$ ($n = 24$) or $b = 0$, $a = 4$ ($n = 16$).
+  - *$m = 14$.* $p - 1 \in \lbrace 1, 2, 7, 14 \rbrace$ gives $p \in \lbrace 2, 3 \rbrace$ ($8$ and $15$ are not prime), so $n = 2^a 3^b$ with $a \le 2$ and $b \le 1$, and $\varphi(n) \le 2 \cdot 2 = 4 < 14$. There is no $n$.
+
+  The case $m = 14$ shows that not every even number is a value of $\varphi$. The only odd value is $1$, since $\varphi(n)$ is even for $n \ge 3$ (Exercise 8).
+source:
+  path: lessons/groups/foundations/12-generators-and-totient.md
+  first: 745
+  last: 769
+solves: x.grp.foundations.generators-and-totient.13
+techniques: []
+references:
+- grp.foundations.false-totient-injective
+- grp.foundations.totient-multiplicative
+- grp.homs.aut-of-cyclic
+- x.grp.foundations.cyclic-groups.07
+annotations:
+  technique_note:
+  - None from the registry. Multiplicativity turns the equation into a finite search over prime powers.
+  related_uses:
+  - '[[grp.foundations.false-totient-injective]], which these lists illustrate; [[x.grp.foundations.cyclic-groups.07]],
+    where the cyclic groups with $1$, $2$ or $4$ generators are found the same way; [[grp.homs.aut-of-cyclic]],
+    since $\varphi(n) = m$ asks which cyclic groups have exactly $m$ automorphisms.'

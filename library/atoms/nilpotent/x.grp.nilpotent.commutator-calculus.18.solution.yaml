@@ -1,0 +1,63 @@
+id: x.grp.nilpotent.commutator-calculus.18.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  *Setting up.* For $g \in G_i$ and $\alpha \in A$ we have $\alpha(g) = g \cdot g^{-1}\alpha(g) \in G_i G_{i+1} = G_i$; applying this to $\alpha^{-1}$ as well, $\alpha(G_i) = G_i$. As in Exercise 9, let $\Gamma = G \rtimes A$ ([[grp.products.semidirect-product]]), in which $\alpha g \alpha^{-1} = \alpha(g)$ and $[g, \alpha] = g^{-1}\alpha^{-1}(g)$. Each $G_i$ is normal in $\Gamma$: it is normal in $G$ by hypothesis, it is normalised by $A$ because $\alpha G_i \alpha^{-1} = \alpha(G_i) = G_i$, and $\Gamma = GA$. The hypothesis, applied to $\alpha^{-1}$, says that $[g, \alpha] \in G_{i+1}$ for $g \in G_i$; so
+
+  $$[G_i, A] \le G_{i+1} \qquad (0 \le i < n).$$
+
+  Put $G_m = 1$ for $m > n$; then the inclusion holds for every $i \ge 0$. The terms $\gamma_j(A)$ of the lower central series of $A$ are subgroups of $\Gamma$.
+
+  *Claim.* $[G_i, \gamma_j(A)] \le G_{i+j}$ for all $i \ge 0$ and $j \ge 1$.
+
+  Induct on $j$, for all $i$ at once. For $j = 1$ the claim is the inclusion above. Assume it for $j$ and fix $i$. Apply [[grp.nilpotent.three-subgroups-lemma]] in $\Gamma$, with the normal subgroup $G_{i+j+1}$, to the subgroups $A$, $G_i$, $\gamma_j(A)$ in this order. Its two hypotheses hold:
+
+  $$[A, G_i, \gamma_j(A)] = [[G_i, A], \gamma_j(A)] \le [G_{i+1}, \gamma_j(A)] \le G_{i+j+1}$$
+
+  by the induction hypothesis for the index $i + 1$, and
+
+  $$[G_i, \gamma_j(A), A] \le [G_{i+j}, A] \le G_{i+j+1}$$
+
+  by the induction hypothesis for $i$ and the case $j = 1$. The conclusion of the lemma is $[\gamma_j(A), A, G_i] \le G_{i+j+1}$, and $[\gamma_j(A), A] = \gamma_{j+1}(A)$. By part 1 of [[grp.nilpotent.commutator-subgroup-basics]] this is the claim for $j + 1$.
+
+  *Conclusion.* With $i = 0$ and $j = n$: $[G, \gamma_n(A)] \le G_n = 1$. So every $\delta \in \gamma_n(A)$ commutes in $\Gamma$ with every $g \in G$, that is $\delta(g) = \delta g \delta^{-1} = g$ for all $g$, and $\delta$ is the identity automorphism. Hence $\gamma_n(A) = 1$, and $A$ is nilpotent of class at most $n - 1$ ([[grp.nilpotent.nilpotent-group]]). $\blacksquare$
+source:
+  path: lessons/groups/nilpotent/04-commutator-calculus.md
+  first: 1093
+  last: 1128
+solves: x.grp.nilpotent.commutator-calculus.18
+techniques:
+- atom: tech.induct-along-a-series
+  citation: '[[tech.translate-into-commutator-language]], [[tech.rotate-with-three-subgroups-lemma]],
+    [[tech.induct-along-a-series]]. Placing $G$ and $A$ in one group is the move described under "Techniques
+    in this lesson".'
+- atom: tech.rotate-with-three-subgroups-lemma
+  citation: '[[tech.translate-into-commutator-language]], [[tech.rotate-with-three-subgroups-lemma]],
+    [[tech.induct-along-a-series]]. Placing $G$ and $A$ in one group is the move described under "Techniques
+    in this lesson".'
+- atom: tech.translate-into-commutator-language
+  citation: '[[tech.translate-into-commutator-language]], [[tech.rotate-with-three-subgroups-lemma]],
+    [[tech.induct-along-a-series]]. Placing $G$ and $A$ in one group is the move described under "Techniques
+    in this lesson".'
+references:
+- grp.nilpotent.commutator-subgroup-basics
+- grp.nilpotent.commutators-of-series-terms
+- grp.nilpotent.nilpotent-group
+- grp.nilpotent.three-subgroups-lemma
+- grp.nilpotent.unitriangular-nilpotent
+- grp.products.semidirect-product
+- tech.induct-along-a-series
+- tech.rotate-with-three-subgroups-lemma
+- tech.translate-into-commutator-language
+annotations:
+  technique_note:
+  - '[[tech.translate-into-commutator-language]], [[tech.rotate-with-three-subgroups-lemma]], [[tech.induct-along-a-series]].
+    Placing $G$ and $A$ in one group is the move described under "Techniques in this lesson".'
+  related_uses:
+  - The induction is Proof A of [[grp.nilpotent.commutators-of-series-terms]] with the chain $G_i$ and
+    the series $\gamma_j(A)$ in place of two copies of the lower central series. The case $n = 2$ is Exercise
+    9(a). For a field $F$, let $G$ be the group of column vectors $F^n$ under addition and $G_i$ the subgroup
+    of vectors whose last $i$ coordinates vanish; an upper unitriangular matrix $u$ satisfies $uv - v
+    \in G_{i+1}$ for $v \in G_i$, so the group of such matrices has class at most $n - 1$, in agreement
+    with [[grp.nilpotent.unitriangular-nilpotent]].

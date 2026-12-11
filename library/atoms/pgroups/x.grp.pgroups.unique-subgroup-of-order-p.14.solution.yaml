@@ -1,0 +1,39 @@
+id: x.grp.pgroups.unique-subgroup-of-order-p.14.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  Let $H$ be the subgroup of order $p^k$.
+
+  *Every subgroup of order at most $p^k$ lies in $H$.* A subgroup $L$ of order $p^j$ with $j \le k$ is the first term of a chain $L = L_0 < L_1 < \cdots$ of subgroups with $\lvert L_i \rvert = p^{j+i}$, reaching $G$ ([[grp.pgroups.subgroups-subnormal]]). The term $L_{k-j}$ has order $p^k$, so it is $H$, and $L \le H$.
+
+  *$H$ is cyclic.* Since $k < n$ there is $g \in G$ with $g \notin H$. Let $\langle g \rangle$ have order $p^j$. If $j \le k$, then $\langle g \rangle \le H$ by the previous paragraph, which is false. So $j > k$, and the cyclic group $\langle g \rangle$ has a subgroup of order $p^k$, which is $H$. So $H \le \langle g \rangle$ and $H$ is cyclic. We have also shown:
+
+  $$\text{every element outside } H \text{ has order at least } p^{k+1} . \tag{$\ast$}$$
+
+  *$G$ has exactly one subgroup of order $p$.* A subgroup of order $p$ lies in $H$ by the first paragraph ($k \ge 1$), and the cyclic group $H \ne \lbrace e \rbrace$ has exactly one subgroup of order $p$.
+
+  *Conclusion.* By the main theorem $G$ is cyclic, or $p = 2$ and $G \cong Q_{2^n}$. Suppose $G = Q_{2^n}$. The elements outside $X$ have order $4$, and $4 < 2^{k+1}$ because $k \ge 2$; so by $(\ast)$ they all lie in $H$. Then $y \in H$ and $xy \in H$, so $x = (xy) y^{-1} \in H$ and $H = G$, which contradicts $k < n$. So $G$ is cyclic. $\blacksquare$
+
+  The hypothesis $k > 1$ was used only in the last paragraph. For $k = 1$ the statement is the main theorem, with its exception. Conversely a cyclic group of order $p^n$ has exactly one subgroup of each order $p^k$.
+source:
+  path: lessons/groups/pgroups/12-unique-subgroup-of-order-p.md
+  first: 813
+  last: 838
+solves: x.grp.pgroups.unique-subgroup-of-order-p.14
+techniques: []
+references:
+- grp.foundations.cyclic-classification
+- grp.pgroups.counting-subgroups
+- grp.pgroups.generalised-quaternion-properties
+- grp.pgroups.subgroups-subnormal
+annotations:
+  technique_note:
+  - None from the registry. The solution places every small subgroup inside the one subgroup of order
+    $p^k$ by a theorem on chains of subgroups, deduces that there is one subgroup of order $p$, and applies
+    the main theorem.
+  related_uses:
+  - '[[grp.pgroups.counting-subgroups]], which says that the number of subgroups of order $p^k$ is congruent
+    to $1$ modulo $p$, so that "exactly one" is the least it can be; [[grp.foundations.cyclic-classification]];
+    [[grp.pgroups.generalised-quaternion-properties]], part 4, where $Q_{2^n}$ is seen to have $2^{n-k}
+    + 1 \ge 3$ subgroups of order $2^k$ for $2 \le k \le n - 1$.'

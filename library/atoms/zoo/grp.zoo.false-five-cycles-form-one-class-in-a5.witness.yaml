@@ -1,0 +1,15 @@
+id: grp.zoo.false-five-cycles-form-one-class-in-a5.witness
+kind: witness
+cluster: zoo
+status: draft
+body: |-
+  $x = (1\,2\,3\,4\,5)$ and $x^2 = (1\,3\,5\,2\,4)$ are not conjugate in $A_5$: every permutation carrying $x$ to $x^2$ is odd, for instance $(2\,3\,5\,4)$ ([[grp.zoo.a5-classes]]). Each class of $5$-cycles in $A_5$ has $12$ elements.
+
+  *Where the argument fails.* An $S_5$-class of elements of $A_5$ stays whole in $A_5$ only if the conjugating permutations can be taken even. For the double transpositions and the $3$-cycles an odd permutation commutes with the element, so an odd conjugator can be corrected to an even one by multiplying by it; the centraliser of a $5$-cycle in $S_5$ is the cyclic group it generates, which has no odd element, so no correction is possible.
+source:
+  path: lessons/groups/zoo/11-a5-and-s5.md
+  first: 554
+  last: 562
+refutes: grp.zoo.false-five-cycles-form-one-class-in-a5
+references:
+- grp.zoo.a5-classes

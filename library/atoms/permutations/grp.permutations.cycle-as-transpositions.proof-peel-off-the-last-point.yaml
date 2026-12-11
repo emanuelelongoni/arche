@@ -1,0 +1,30 @@
+id: grp.permutations.cycle-as-transpositions.proof-peel-off-the-last-point
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  **Proof of the first formula by peeling off one point.**
+
+  *Idea.* A $k$-cycle is a $(k-1)$-cycle followed by one transposition that inserts the missing point.
+
+  For $k \ge 3$, $(a_1\,a_2\,\cdots\,a_k) = (a_1\,a_k)\,(a_1\,a_2\,\cdots\,a_{k-1})$. To check it, apply the right side, the $(k-1)$-cycle first. For $i \le k-2$, the cycle sends $a_i$ to $a_{i+1}$, which is neither $a_1$ nor $a_k$, so the transposition fixes it. The cycle sends $a_{k-1}$ to $a_1$, and the transposition sends $a_1$ to $a_k$. The cycle fixes $a_k$, and the transposition sends it to $a_1$. Other points are fixed by both. So both sides agree everywhere.
+
+  Now induct on $k$. For $k = 2$ the formula reads $(a_1\,a_2) = (a_1\,a_2)$. If it holds for $k - 1$, substitute it for the $(k-1)$-cycle in the identity just checked: $(a_1\,\cdots\,a_k) = (a_1\,a_k)(a_1\,a_{k-1})\cdots(a_1\,a_2)$. The second formula follows in the same way from $(a_1\,a_2\,\cdots\,a_k) = (a_1\,a_2\,\cdots\,a_{k-1})\,(a_{k-1}\,a_k)$, checked point by point as before. $\blacksquare$
+
+
+  The two proofs share one idea, following points through a product; the second only packages the check as an induction, and its one-step identity is the form in which the formula is used when a cycle has to be lengthened or shortened by one point.
+source:
+  path: lessons/groups/permutations/04-generators-of-sn.md
+  first: 184
+  last: 197
+cited_uses:
+- atom: grp.permutations.cycle
+  citation: '[[grp.permutations.cycle]].'
+legacy_target: grp.permutations.cycle-as-transpositions
+references:
+- grp.permutations.cycle
+annotations:
+  uses_note:
+  - '[[grp.permutations.cycle]].'
+  packaging:
+  - Induction on the length $k$.

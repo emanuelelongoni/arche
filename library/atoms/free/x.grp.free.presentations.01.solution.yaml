@@ -1,0 +1,35 @@
+id: x.grp.free.presentations.01.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  **Answer.** (a), (b) and (e) are consequences; (c) and (d) are not.
+
+  By the pair [[grp.free.pair-z-squared-and-s3-as-quotients]], a word is a consequence of $c$ exactly when both its exponent sums are $0$. The pairs $(\sigma_a, \sigma_b)$ are: (a) $(0, 0)$; (b) $(2 - 1 - 1, 1 - 1) = (0, 0)$; (c) $(1, -1)$; (d) $(-1 + 2, 2 - 2) = (1, 0)$; (e) $(0, 0)$.
+
+  Certificates, each checked by deleting inverse pairs:
+
+  - (a) $a^{-1} c\, a = a^{-1} a b a^{-1} b^{-1} a \to b a^{-1} b^{-1} a$.
+  - (b) $a c a^{-1} = a\, a b a^{-1} b^{-1}\, a^{-1}$, which is the word itself.
+  - (e) $(b^{-1} c^{-1} b)\, c = b^{-1}\, b a b^{-1} a^{-1}\, b \cdot a b a^{-1} b^{-1} \to a b^{-1} a^{-1} b\, a b a^{-1} b^{-1}$.
+source:
+  path: lessons/groups/free/07-presentations.md
+  first: 462
+  last: 485
+solves: x.grp.free.presentations.01
+techniques:
+- atom: tech.abelianise
+  citation: '[[tech.abelianise]]: the question is pushed into $\mathbb{Z} \times \mathbb{Z}$, where exponent
+    sums decide it.'
+references:
+- grp.free.eg-normal-closure-of-a-in-f2
+- grp.free.homs-out-of-a-presentation
+- grp.free.pair-z-squared-and-s3-as-quotients
+- tech.abelianise
+annotations:
+  technique_note:
+  - '[[tech.abelianise]]: the question is pushed into $\mathbb{Z} \times \mathbb{Z}$, where exponent sums
+    decide it.'
+  related_uses:
+  - '[[grp.free.eg-normal-closure-of-a-in-f2]], where one exponent sum decides membership in a normal
+    closure; [[grp.free.homs-out-of-a-presentation]].'

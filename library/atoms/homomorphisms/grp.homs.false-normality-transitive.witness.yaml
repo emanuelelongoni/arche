@@ -1,0 +1,16 @@
+id: grp.homs.false-normality-transitive.witness
+kind: witness
+cluster: homomorphisms
+status: draft
+body: |-
+  In $D_4$, $\langle s \rangle = \lbrace e, s \rbrace$ is normal in $K_1 = \lbrace e, r^2, s, r^2 s \rbrace$ (index $2$, or because $K_1$ is abelian), and $K_1$ is normal in $D_4$ (index $2$). But $r s r^{-1} = r \cdot r s = r^2 s$, using $s r^{-1} = r s$, so $\langle s \rangle$ is not normal in $D_4$. This is the smallest witness, and $D_4$ is the only witness of order $8$: groups of order less than $8$ are abelian or $S_3$ ([[grp.classification.order-up-to-15]]); in an abelian group every subgroup is normal; in $S_3$ the normal subgroups are $\lbrace e \rbrace$, $A_3$ and $S_3$, a subgroup normal in $S_3$ itself is normal in $S_3$, and the subgroups of $A_3$ are $\lbrace e \rbrace$ and $A_3$, both normal in $S_3$. Among the groups of order $8$, the abelian ones and $Q_8$ have every subgroup normal.
+
+  *Where the argument fails.* For $g \in D_4$, conjugation by $g$ restricts to an automorphism of $K_1$, but conjugation by $r$ is not an inner automorphism of $K_1$ ($K_1$ is abelian, so its only inner automorphism is the identity). Normality of $\langle s \rangle$ in $K_1$ says nothing about it. If the inner link is strengthened to "characteristic", the argument goes through: that is [[grp.homs.characteristic-in-normal]].
+source:
+  path: lessons/groups/homomorphisms/11-characteristic-subgroups.md
+  first: 459
+  last: 467
+refutes: grp.homs.false-normality-transitive
+references:
+- grp.classification.order-up-to-15
+- grp.homs.characteristic-in-normal

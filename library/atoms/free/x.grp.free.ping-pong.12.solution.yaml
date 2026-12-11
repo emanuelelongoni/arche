@@ -1,0 +1,40 @@
+id: x.grp.free.ping-pong.12.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  Let $z_1, z_2, \dots$ be symbols and let $y_1 y_2 \cdots y_k$ be a non-empty reduced word in them, written letter by letter: $y_r = z_{n_r}^{\epsilon_r}$ with $\epsilon_r = \pm 1$, and $y_{r+1} \ne y_r^{-1}$, that is: if $n_{r+1} = n_r$ then $\epsilon_{r+1} = \epsilon_r$. Substitute $w_n = a^n b^n$ for $z_n$ and $w_n^{-1} = b^{-n} a^{-n}$ for $z_n^{-1}$. Each letter becomes two blocks, a *left block* and a *right block*: for $z_n$ they are $a^n$, $b^n$; for $z_n^{-1}$ they are $b^{-n}$, $a^{-n}$. Look at the junction of the right block of $y_r$ with the left block of $y_{r+1}$:
+
+  - $(\epsilon_r, \epsilon_{r+1}) = (+, +)$: $b^{n_r}$ meets $a^{n_{r+1}}$. Different symbols.
+  - $(-, -)$: $a^{-n_r}$ meets $b^{-n_{r+1}}$. Different symbols.
+  - $(+, -)$: $b^{n_r}$ meets $b^{-n_{r+1}}$. Replace the two blocks by the single block $b^{\,n_r - n_{r+1}}$. Here $n_r \ne n_{r+1}$, because otherwise $y_{r+1} = y_r^{-1}$; so the exponent is not $0$.
+  - $(-, +)$: $a^{-n_r}$ meets $a^{n_{r+1}}$. Replace them by $a^{\,n_{r+1} - n_r}$, again with non-zero exponent.
+
+  A left block is merged, if at all, only with the block before it, and a right block only with the block after it; so every block takes part in at most one merge, and all merges can be made at once. The result is a list of blocks with non-zero exponents. Their symbols alternate: inside a letter the two blocks have different symbols; at a junction of type $(+,+)$ or $(-,-)$ the symbols differ; at a junction of type $(+,-)$ the list reads $a^{n_r},\ b^{\,n_r - n_{r+1}},\ a^{-n_{r+1}}$, and at one of type $(-,+)$ it reads $b^{-n_r},\ a^{\,n_{r+1} - n_r},\ b^{n_{r+1}}$. So the list is a word in block form, hence reduced, and it is not empty (it contains the left block of $y_1$, merged with nothing). Merging blocks of the same symbol does not change the element of $F$. By the uniqueness of the reduced form ([[grp.free.reduced-words]]), the value of the word is this non-empty reduced word, not $e$.
+
+  By [[grp.free.basis-criterion]] the $w_n$ are pairwise different and are a free basis of the subgroup they generate. Example: $w_3 w_1^{-1} w_2 = a^3 b^3 \cdot b^{-1} a^{-1} \cdot a^2 b^2 = a^3 b^2 a\, b^2$, where the factor $w_1^{-1}$ has been absorbed into its neighbours on both sides and both merged blocks survive.
+source:
+  path: lessons/groups/free/12-ping-pong.md
+  first: 1022
+  last: 1044
+solves: x.grp.free.ping-pong.12
+techniques:
+- atom: tech.induct-on-word-length
+  citation: '[[tech.induct-on-word-length]]: the proof studies what happens at each junction when one
+    more letter is multiplied on, and shows that cancellation never reaches past one block.'
+references:
+- grp.free.basis-criterion
+- grp.free.conjugates-free-of-infinite-rank.proof-read-off-the-reduced-form
+- grp.free.eg-free-subgroups-of-f2
+- grp.free.free-product-contains-free-group
+- grp.free.reduced-words
+- tech.induct-on-word-length
+annotations:
+  technique_note:
+  - '[[tech.induct-on-word-length]]: the proof studies what happens at each junction when one more letter
+    is multiplied on, and shows that cancellation never reaches past one block.'
+  related_uses:
+  - '[[grp.free.conjugates-free-of-infinite-rank.proof-read-off-the-reduced-form]] (one kind of junction
+    only); the proof of [[grp.free.free-product-contains-free-group]] (four kinds of junction, in a free
+    product); the pair $ab$, $ba$ in [[grp.free.eg-free-subgroups-of-f2]] (no junction cancels). Together
+    with the theorem on conjugates this gives two different free bases of infinite size inside $F(a, b)$.'

@@ -1,0 +1,47 @@
+id: x.grp.classification.order-12-completeness.14.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  *(a)* Let $\langle a \rangle$ be the normal subgroup of order $3$. For $g \in G$, $g a g^{-1}$ is an element of order $3$ of $\langle a \rangle$, so it is $a$ or $a^{-1}$, and $g \mapsto \varepsilon(g)$ with $g a g^{-1} = a^{\varepsilon(g)}$ is a homomorphism from $G$ to $\lbrace 1, -1 \rbrace$, as in Proof A. Its kernel $C$ is the set of elements commuting with $a$, and $C$ has order $12$ or $6$.
+
+  *If $C$ has order $12$.* Then $a$ is central. Let $P$ be a subgroup of order $4$; it is abelian, and $G = \langle a \rangle P$ by Exercise 2. Two elements $a^i p$ and $a^j q$ commute, because $a$ commutes with everything and $p$ with $q$. So $G$ is abelian and its centre has order $12$.
+
+  *If $C$ has order $6$.* $C$ contains an element $z$ of order $2$ ([[grp.actions.cauchy]]), and $z$ commutes with $a$, so $c = az$ has order $6$ ([[grp.foundations.commuting-coprime-orders]]) and $C = \langle c \rangle$ is cyclic. A cyclic group of order $6$ has exactly one element of order $2$ ([[grp.foundations.subgroups-of-cyclic]]); in $C$ it is $z$. Now $C$ is normal in $G$, being a kernel. For $g \in G$ the element $g z g^{-1}$ lies in $C$ and has order $2$, so it is $z$. So $z$ commutes with every element of $G$: it is central, and the centre, having a subgroup $\lbrace e, z \rbrace$ of order $2$, has even order ([[grp.cosets.lagrange]]).
+
+  *(b)* If the centre is trivial, its order $1$ is odd, so by (a) $G$ has no normal subgroup of order $3$. By the theorem on the normal Sylow subgroup (or by Exercise 7), $G \cong A_4$.
+
+  *(c)* **Yes.** By the opening pair, conjugation by $(1\,2\,3)$ moves each of the three elements of order $2$ to another one, so none of them is central. A $3$-cycle $c$ generates a subgroup of order $3$, which is not normal, so some $g$ has $g c g^{-1} \notin \langle c \rangle$; in particular $g c g^{-1} \ne c$, and $c$ is not central. Only $e$ is left. $\blacksquare$
+source:
+  path: lessons/groups/classification/06-order-12-completeness.md
+  first: 957
+  last: 984
+solves: x.grp.classification.order-12-completeness.14
+techniques:
+- atom: tech.act-on-normal-subgroup-by-automorphisms
+  citation: '[[tech.act-on-normal-subgroup-by-automorphisms]] for the sign $\varepsilon$ and its kernel;
+    [[tech.pass-through-a-characteristic-subgroup]] for the step from "$z$ is the only element of order
+    $2$ in the normal subgroup $C$" to "$z$ is fixed by every conjugation".'
+- atom: tech.pass-through-a-characteristic-subgroup
+  citation: '[[tech.act-on-normal-subgroup-by-automorphisms]] for the sign $\varepsilon$ and its kernel;
+    [[tech.pass-through-a-characteristic-subgroup]] for the step from "$z$ is the only element of order
+    $2$ in the normal subgroup $C$" to "$z$ is fixed by every conjugation".'
+references:
+- grp.actions.cauchy
+- grp.cosets.lagrange
+- grp.foundations.commuting-coprime-orders
+- grp.foundations.subgroups-of-cyclic
+- grp.homs.characteristic-subgroup
+- tech.act-on-normal-subgroup-by-automorphisms
+- tech.pass-through-a-characteristic-subgroup
+annotations:
+  technique_note:
+  - '[[tech.act-on-normal-subgroup-by-automorphisms]] for the sign $\varepsilon$ and its kernel; [[tech.pass-through-a-characteristic-subgroup]]
+    for the step from "$z$ is the only element of order $2$ in the normal subgroup $C$" to "$z$ is fixed
+    by every conjugation".'
+  related_uses:
+  - A normal subgroup of order $2$ is always central, by the last step of (a) applied to its one non-identity
+    element. The same passage, from a subgroup determined without choice inside a normal subgroup to a
+    normal subgroup of the whole group, is [[grp.homs.characteristic-subgroup]]. The centres of the five
+    groups have orders $12, 12, 1, 2, 2$, so the order of the centre together with the Sylow $2$-subgroup
+    tells the five apart.

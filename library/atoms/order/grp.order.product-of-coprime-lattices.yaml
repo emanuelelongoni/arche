@@ -1,0 +1,24 @@
+id: grp.order.product-of-coprime-lattices
+kind: statement
+cluster: order
+status: draft
+body: |-
+  **Theorem (subgroups of a direct product of coprime orders).** Let $G$ and $H$ be finite groups with $\gcd(|G|, |H|) = 1$, and let $\pi_G$ and $\pi_H$ be the projections of $G \times H$ onto its factors ([[grp.products.direct-product]]).
+
+  1. Every subgroup $L$ of $G \times H$ is the product $\pi_G(L) \times \pi_H(L)$ of its two projections.
+  2. The map $(A, B) \mapsto A \times B$ is an isomorphism of lattices from $\operatorname{Sub}(G) \times \operatorname{Sub}(H)$, with the product order ([[grp.order.product-order]]), onto $\operatorname{Sub}(G \times H)$. So meets and joins are taken coordinate by coordinate: $(A \times B) \cap (A' \times B') = (A \cap A') \times (B \cap B')$ and $(A \times B) \vee (A' \times B') = (A \vee A') \times (B \vee B')$.
+
+  Without the hypothesis on the orders, statement 1 fails ([[grp.order.false-product-of-subgroup-lattices]]); Exercise 16 shows that it fails for every pair of finite groups whose orders have a common prime factor.
+source:
+  path: lessons/groups/order/11-subgroup-lattice.md
+  first: 246
+  last: 253
+references:
+- grp.order.false-product-of-subgroup-lattices
+- grp.order.product-order
+- grp.products.direct-product
+relations:
+- relation: specialises
+  target: grp.products.goursat
+  reason: Proof B reads the theorem off Goursat's lemma, by which a subgroup of G x H that is not a product
+    needs a non-trivial common quotient of a subgroup of G and a subgroup of H, which coprime orders forbid.

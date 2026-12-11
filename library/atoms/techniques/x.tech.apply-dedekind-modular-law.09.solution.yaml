@@ -1,0 +1,35 @@
+id: x.tech.apply-dedekind-modular-law.09.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* $G = NH$ and $L$ lies above the factor $N$: the move describes $L$. But an isomorphism is asked for, and the move gives only sets; the second isomorphism theorem then supplies the map.
+
+  By the move, $L = N(H \cap L)$, which is also $(H \cap L)N$, as $N$ is normal. The subgroup $H \cap L$ and the normal subgroup $N$ of $L$ satisfy, by the second isomorphism theorem ([[grp.homs.second-isomorphism]]),
+
+  $$L/N = (H \cap L)N/N \cong (H \cap L)/(H \cap L \cap N) = H \cap L,$$
+
+  since $H \cap N = \lbrace e \rbrace$. For example, in $S_4 = V_4 T$, with $T$ the stabiliser of $4$, and $L = \langle (1\,2\,3\,4), (1\,3) \rangle$: $L/V_4$ has order $2$, and $T \cap L = \lbrace e, (1\,3) \rbrace$.
+source:
+  path: lessons/techniques/apply-dedekind-modular-law.md
+  first: 408
+  last: 427
+solves: x.tech.apply-dedekind-modular-law.09
+techniques:
+- atom: tech.apply-dedekind-modular-law
+  citation: '[[tech.apply-dedekind-modular-law]], then [[tech.slide-across-the-diamond]].'
+- atom: tech.slide-across-the-diamond
+  citation: '[[tech.apply-dedekind-modular-law]], then [[tech.slide-across-the-diamond]].'
+references:
+- grp.homs.complement-copies-quotient
+- grp.homs.correspondence
+- grp.homs.second-isomorphism
+- tech.apply-dedekind-modular-law
+- tech.apply-dedekind-modular-law.eg-diamond-of-intervals
+- tech.slide-across-the-diamond
+annotations:
+  technique_note:
+  - '[[tech.apply-dedekind-modular-law]], then [[tech.slide-across-the-diamond]].'
+  related_uses:
+  - '[[grp.homs.complement-copies-quotient]], the case $L = G$; [[tech.apply-dedekind-modular-law.eg-diamond-of-intervals]];
+    [[grp.homs.correspondence]].'

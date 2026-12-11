@@ -1,0 +1,14 @@
+id: grp.actions.false-monoid-acts-by-permutations.witness
+kind: witness
+cluster: actions
+status: draft
+body: |-
+  Let $X$ have two elements $p, q$ and let $M$ consist of the identity map and the constant map $c$ with value $p$. Since $c \circ c = c$, $M$ is a monoid under composition, and evaluation, $m \cdot x = m(x)$, satisfies (A1) and (A2). But $c$ sends both points to $p$, so it is not a bijection.
+
+  *Where the argument fails.* The proof of part 1 acts by $g^{-1}$ to undo $g$. The element $c$ has no inverse in $M$: no map composed with $c$ gives the identity, since every composite with $c$ applied first is constant. So the action is a homomorphism to the monoid of all maps $X \to X$, but not to $\mathrm{Sym}(X)$.
+source:
+  path: lessons/groups/actions/01-actions.md
+  first: 314
+  last: 322
+refutes: grp.actions.false-monoid-acts-by-permutations
+references: []

@@ -1,0 +1,26 @@
+id: x.grp.foundations.subgroup-lattice.09.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  **Answer.** B, E, A, G, C, F. Line D does not belong.
+
+  B shows that the intersection is a subgroup, and E names it $l\mathbb{Z}$ ([[grp.foundations.subgroups-of-z]]); E needs B. A refers to "this $l$", so it follows E. G uses that $l$ is positive, which is A. C begins "conversely", answering G. F draws the conclusion from G and C. Line D is false in general: $2\mathbb{Z} \cup 3\mathbb{Z}$ contains $2$ and $3$ but not $5$, so it is not a subgroup ([[grp.foundations.union-of-two-subgroups]]); and it is not needed.
+source:
+  path: lessons/groups/foundations/09-subgroup-lattice.md
+  first: 779
+  last: 802
+solves: x.grp.foundations.subgroup-lattice.09
+techniques: []
+references:
+- grp.foundations.false-union-of-subgroups
+- grp.foundations.lattice-of-z
+- grp.foundations.subgroups-of-z
+- grp.foundations.union-of-two-subgroups
+annotations:
+  technique_note:
+  - None from the registry. The order is forced by which line introduces each object and which line uses
+    each fact.
+  related_uses:
+  - Proof A of [[grp.foundations.lattice-of-z]] contains this argument and the matching one for the gcd;
+    Exercise 1 applies the same reading to $\mathbb{Z}/12$; the false line is the error of [[grp.foundations.false-union-of-subgroups]].

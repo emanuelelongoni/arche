@@ -1,0 +1,54 @@
+id: grp.homs.cyclic-unit-groups.proof-count-involutions
+kind: proof
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proof A of the criterion: count the elements of order $2$.**
+
+  *Idea.* Split $(\mathbb{Z}/n)^\times$ into the unit groups of the prime powers dividing $n$. Every factor $(\mathbb{Z}/q)^\times$ with $q > 2$ contains $-1$, of order $2$. Two such factors give two different elements of order $2$, which a cyclic group cannot have.
+
+  *The listed $n$ give cyclic groups.* For $n = 1$ and $n = 2$ the group has one element. For $n = 4$ it is cyclic by part 1 of [[grp.homs.units-mod-power-of-two]]. For $n = p^e$ it is cyclic by [[grp.homs.units-mod-odd-prime-power]]. For $n = 2p^e$, [[grp.homs.units-mod-n-decomposition]] with $m_1 = 2$, $m_2 = p^e$ gives $(\mathbb{Z}/n)^\times \cong (\mathbb{Z}/2)^\times \times (\mathbb{Z}/p^e)^\times$, a trivial group times a cyclic group, which is cyclic; concretely, reduction modulo $p^e$ is an isomorphism $(\mathbb{Z}/2p^e)^\times \to (\mathbb{Z}/p^e)^\times$.
+
+  *The other $n$ give non-cyclic groups.* Let $n$ not be in the list, and write $n = 2^e m$ with $m$ odd. One of three cases holds. If $e \ge 3$, case (i). Otherwise $e \le 2$; if $m$ has two different prime divisors, case (ii); otherwise $m = 1$ or $m = p^a$ with $a \ge 1$. If $m = 1$ then $n \in \lbrace 1, 2, 4 \rbrace$, and if $m = p^a$ with $e \le 1$ then $n$ is $p^a$ or $2p^a$, both excluded; so $m = p^a$ and $e = 2$, case (iii).
+
+  By [[grp.homs.units-mod-n-decomposition]], applied to the prime-power factors of $n$, $(\mathbb{Z}/n)^\times$ is isomorphic to the product $P$ of the groups $(\mathbb{Z}/q)^\times$ over the prime powers $q$ exactly dividing $n$. For a prime power $q \ge 3$, the class of $-1$ in $(\mathbb{Z}/q)^\times$ has order $2$, because $-1 \not\equiv 1 \pmod q$ and $(-1)^2 = 1$. Write $\delta_q(x)$ for the element of $P$ with $x$ in the coordinate of $q$ and $1$ elsewhere.
+
+  - (i) $e \ge 3$: by part 3 of [[grp.homs.units-mod-power-of-two]], $-1$ and $2^{e-1} + 1$ are different elements of order $2$ in $(\mathbb{Z}/2^e)^\times$, so $\delta_{2^e}(-1)$ and $\delta_{2^e}(2^{e-1} + 1)$ are different elements of order $2$ in $P$.
+  - (ii) $m$ is divisible by different odd primes $p$ and $p'$, exactly to the powers $q = p^a$ and $q' = p'^b$: then $\delta_q(-1)$ and $\delta_{q'}(-1)$ are different elements of order $2$ in $P$.
+  - (iii) $e = 2$, $m = p^a$: $\delta_4(-1)$ and $\delta_{p^a}(-1)$ are different elements of order $2$.
+
+  An isomorphism keeps orders, so in each case $(\mathbb{Z}/n)^\times$ has two different elements of order $2$. A cyclic group has at most one ([[grp.foundations.subgroups-of-cyclic]]). So $(\mathbb{Z}/n)^\times$ is not cyclic. $\blacksquare$
+source:
+  path: lessons/groups/homomorphisms/10-aut-of-cyclic.md
+  first: 366
+  last: 385
+cited_uses:
+- atom: grp.foundations.subgroups-of-cyclic
+  citation: '[[grp.homs.units-mod-n-decomposition]], [[grp.homs.units-mod-odd-prime-power]], [[grp.homs.units-mod-power-of-two]],
+    [[grp.foundations.subgroups-of-cyclic]], [[grp.homs.isomorphism-invariants]].'
+- atom: grp.homs.isomorphism-invariants
+  citation: '[[grp.homs.units-mod-n-decomposition]], [[grp.homs.units-mod-odd-prime-power]], [[grp.homs.units-mod-power-of-two]],
+    [[grp.foundations.subgroups-of-cyclic]], [[grp.homs.isomorphism-invariants]].'
+- atom: grp.homs.units-mod-n-decomposition
+  citation: '[[grp.homs.units-mod-n-decomposition]], [[grp.homs.units-mod-odd-prime-power]], [[grp.homs.units-mod-power-of-two]],
+    [[grp.foundations.subgroups-of-cyclic]], [[grp.homs.isomorphism-invariants]].'
+- atom: grp.homs.units-mod-odd-prime-power
+  citation: '[[grp.homs.units-mod-n-decomposition]], [[grp.homs.units-mod-odd-prime-power]], [[grp.homs.units-mod-power-of-two]],
+    [[grp.foundations.subgroups-of-cyclic]], [[grp.homs.isomorphism-invariants]].'
+- atom: grp.homs.units-mod-power-of-two
+  citation: '[[grp.homs.units-mod-n-decomposition]], [[grp.homs.units-mod-odd-prime-power]], [[grp.homs.units-mod-power-of-two]],
+    [[grp.foundations.subgroups-of-cyclic]], [[grp.homs.isomorphism-invariants]].'
+legacy_target: grp.homs.cyclic-unit-groups
+references:
+- grp.foundations.subgroups-of-cyclic
+- grp.homs.isomorphism-invariants
+- grp.homs.units-mod-n-decomposition
+- grp.homs.units-mod-odd-prime-power
+- grp.homs.units-mod-power-of-two
+annotations:
+  uses_note:
+  - '[[grp.homs.units-mod-n-decomposition]], [[grp.homs.units-mod-odd-prime-power]], [[grp.homs.units-mod-power-of-two]],
+    [[grp.foundations.subgroups-of-cyclic]], [[grp.homs.isomorphism-invariants]].'
+  packaging:
+  - The forward direction case by case; the converse by contraposition, exhibiting two elements of order
+    $2$.

@@ -1,0 +1,46 @@
+id: grp.cosets.product-is-subgroup.proof-inversion-swaps-the-factors
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof A of the theorem on when $HK$ is a subgroup: invert the set.**
+
+  *Idea.* Inverting the set $HK$ reverses the factors: $(HK)^{-1} = K^{-1} H^{-1} = KH$. A subgroup equals its own inverse, so a subgroup $HK$ must equal $KH$; and if $HK = KH$, the rules for products of subsets show at once that $HK$ is closed.
+
+  By the rules for products of subsets ([[grp.cosets.product-set]]),
+
+  $$(HK)^{-1} = K^{-1} H^{-1} = KH . \qquad (\ast)$$
+
+  *(a) implies (e).* A subgroup $X$ satisfies $X^{-1} = X$, by rule 3. So if $HK$ is a subgroup, $HK = (HK)^{-1} = KH$ by $(\ast)$.
+
+  *(e) implies (a).* Suppose $HK = KH$. The set $HK$ contains $e = ee$. It is closed under products, because, using rules 1 and 3,
+
+  $$(HK)(HK) = H(KH)K = H(HK)K = (HH)(KK) = HK .$$
+
+  It is closed under inverses, because $(HK)^{-1} = KH = HK$ by $(\ast)$. So $HK$ is a subgroup.
+
+  *(b) implies (e), and (c) implies (e).* Taking inverses of all elements preserves inclusions between sets. If $KH \subseteq HK$, then $(KH)^{-1} \subseteq (HK)^{-1}$, which by $(\ast)$ and the same rule with $H$ and $K$ exchanged says $HK \subseteq KH$; so $HK = KH$. The case (c) is the same with the roles of $H$ and $K$ exchanged.
+
+  *(e) implies (b), (c) and (d).* (b) and (c) are halves of (e). For (d): (e) is symmetric in $H$ and $K$, so the step "(e) implies (a)" with $H$ and $K$ exchanged shows that $KH$ is a subgroup.
+
+  *(d) implies (e).* This is "(a) implies (e)" with $H$ and $K$ exchanged.
+
+  *The join.* Suppose $HK$ is a subgroup. It contains $H$ and $K$. Any subgroup containing $H$ and $K$ contains every product $hk$, so it contains $HK$. So $HK$ is the smallest subgroup containing both, which is the join ([[grp.foundations.join-of-subgroups]]). $\blacksquare$
+source:
+  path: lessons/groups/cosets/04-product-of-subgroups.md
+  first: 208
+  last: 235
+cited_uses:
+- atom: grp.cosets.product-set
+  citation: '[[grp.cosets.product-set]], [[grp.foundations.join-of-subgroups]].'
+- atom: grp.foundations.join-of-subgroups
+  citation: '[[grp.cosets.product-set]], [[grp.foundations.join-of-subgroups]].'
+legacy_target: grp.cosets.product-is-subgroup
+references:
+- grp.cosets.product-set
+- grp.foundations.join-of-subgroups
+annotations:
+  uses_note:
+  - '[[grp.cosets.product-set]], [[grp.foundations.join-of-subgroups]].'
+  packaging:
+  - A cycle of implications, each direct.

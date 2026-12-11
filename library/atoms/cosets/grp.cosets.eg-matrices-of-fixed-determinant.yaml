@@ -1,0 +1,16 @@
+id: grp.cosets.eg-matrices-of-fixed-determinant
+kind: example
+cluster: cosets
+status: draft
+body: |-
+  **Example (matrices of a given determinant).** Let $F$ be a field and $n \ge 1$. Write $GL_n(F)$ for the group of invertible $n \times n$ matrices over $F$ and $SL_n(F)$ for its subgroup of matrices of determinant $1$. For $A \in GL_n(F)$,
+
+  $$A \, SL_n(F) = \lbrace B \in GL_n(F) : \det B = \det A \rbrace = SL_n(F) \, A .$$
+
+  Indeed $\det(AM) = \det A \det M = \det A$ for $M \in SL_n(F)$; conversely, if $\det B = \det A$ then $\det(A^{-1} B) = 1$, so $B = A (A^{-1} B) \in A\, SL_n(F)$. The same argument with $BA^{-1}$ gives the right coset. So every left coset is the right coset with the same representative. Every non-zero $c \in F$ is the determinant of the diagonal matrix with entries $c, 1, \dots, 1$, so the cosets correspond to the non-zero values of the determinant, one coset for each value. This is a case of a general fact: the elements with a given image under a homomorphism ([[grp.homs.homomorphism]]), here $\det$, form a coset of its kernel.
+source:
+  path: lessons/groups/cosets/01-cosets.md
+  first: 389
+  last: 395
+references:
+- grp.homs.homomorphism

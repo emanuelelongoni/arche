@@ -1,0 +1,34 @@
+id: grp.zoo.cn-quotients.proof-image-of-a-generator
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof A of the theorem on quotients: the image of a generator generates.**
+
+  *Idea.* A surjective homomorphism carries a generator to a generator. The quotient map is one.
+
+  Every subgroup of an abelian group is normal ([[grp.cosets.normal-subgroup]]): $x + N - x = N$. Let $G$ be cyclic with generator $x$ (this covers $\mathbb{Z}/n$ with $x = 1$ and $\mathbb{Z}$ with $x = 1$), let $N$ be a subgroup and $q : G \to G/N$ the quotient map, $q(y) = y + N$, a surjective homomorphism ([[grp.cosets.quotient-group]]). Every element of $G/N$ is $q(y)$ for some $y \in G$, and $y = kx$ for some integer $k$, so $q(y) = k\,q(x)$. Hence $G/N = \langle q(x) \rangle$ is cyclic. For $G = \mathbb{Z}/n$ and $N = H_d$, Lagrange's theorem gives $\lvert G/N \rvert = n/d$ ([[grp.cosets.lagrange]]). A cyclic group of order $n/d$ is isomorphic to $\mathbb{Z}/(n/d)$ ([[grp.foundations.cyclic-classification]]). $\blacksquare$
+source:
+  path: lessons/groups/zoo/01-cyclic-groups-and-integers.md
+  first: 353
+  last: 362
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.cosets.normal-subgroup]], [[grp.cosets.quotient-group]], [[grp.cosets.lagrange]], [[grp.foundations.cyclic-classification]].'
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.cosets.normal-subgroup]], [[grp.cosets.quotient-group]], [[grp.cosets.lagrange]], [[grp.foundations.cyclic-classification]].'
+- atom: grp.cosets.quotient-group
+  citation: '[[grp.cosets.normal-subgroup]], [[grp.cosets.quotient-group]], [[grp.cosets.lagrange]], [[grp.foundations.cyclic-classification]].'
+- atom: grp.foundations.cyclic-classification
+  citation: '[[grp.cosets.normal-subgroup]], [[grp.cosets.quotient-group]], [[grp.cosets.lagrange]], [[grp.foundations.cyclic-classification]].'
+legacy_target: grp.zoo.cn-quotients
+references:
+- grp.cosets.lagrange
+- grp.cosets.normal-subgroup
+- grp.cosets.quotient-group
+- grp.foundations.cyclic-classification
+annotations:
+  uses_note:
+  - '[[grp.cosets.normal-subgroup]], [[grp.cosets.quotient-group]], [[grp.cosets.lagrange]], [[grp.foundations.cyclic-classification]].'
+  packaging:
+  - Direct.

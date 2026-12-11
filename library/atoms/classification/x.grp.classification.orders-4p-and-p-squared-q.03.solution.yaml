@@ -1,0 +1,40 @@
+id: x.grp.classification.orders-4p-and-p-squared-q.03.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) True.
+
+  The powers $2^1, \dots, 2^8$ modulo $17$ are $2, 4, 8, 16, 15, 13, 9, 1$. So $2$ has order $8$, $8 = 2^3$, $15 = 2^5$, and $4 = 2^2$ has order $4$; all four residues satisfy $t^8 \equiv 1$, so the groups exist. In each $G_t$ the subgroup $\langle a_t \rangle$, of order $17$, is the normal factor, $b_t$ has order $8$, the two cyclic subgroups meet only in $e$, and $|G_t| = 136$; so $G_t$, $a_t$, $b_t$ satisfy the hypotheses of [[grp.classification.twist-determines-the-group]] with $m = 17$ and $n = 8$.
+
+  *(a)* In $G_2$, conjugating by $b_2$ three times gives $b_2^3 a_2 b_2^{-3} = a_2^{2^3} = a_2^8$, and $b_2^3$ has order $8$, since $3$ is coprime to $8$; so the pair $a_2$, $b_2^3$ satisfies the same hypotheses with twist $8$ (this is part 1 of [[grp.classification.twist-up-to-generator-change]], which holds for any $m$ and $n$). Part 3 of [[grp.classification.twist-determines-the-group]], applied to the pair $a_8$, $b_8$ in $G_8$ and the pair $a_2$, $b_2^3$ in $G_2$, both with twist $8$, gives the isomorphism $a_8^k b_8^j \mapsto a_2^k b_2^{3j}$ from $G_8$ to $G_2$. So $G_2 \cong G_8$.
+
+  *(c)* In the same way $b_2^5$ has order $8$ and twist $2^5 \equiv 15 \equiv -2$ on $a_2$, so $a_{15}^k b_{15}^j \mapsto a_2^k b_2^{5j}$ is an isomorphism from $G_{15}$ to $G_2$, and $G_2 \cong G_{15}$.
+
+  *(b)* Compare the centres. Write $a = a_t$ and $b = b_t$. As $a$ and $b$ generate $G_t$, an element $a^k b^j$ is central exactly when it commutes with $a$ and with $b$. It commutes with $a$ exactly when $b^j a b^{-j} = a^{t^j}$ equals $a$, that is $t^j \equiv 1 \pmod{17}$; it commutes with $b$ exactly when $b a^k b^{-1} = a^{tk}$ equals $a^k$, that is $(t - 1)k \equiv 0$, which for $t \not\equiv 1$ means $k \equiv 0$. So the centre of $G_t$ is $\lbrace b^j : t^j \equiv 1 \rbrace$, with $0 \le j < 8$. For $t = 2$, of order $8$, it is $\lbrace e \rbrace$; for $t = 4$, of order $4$, it is $\lbrace e, b_4^4 \rbrace$. Isomorphic groups have centres of the same order, so $G_2 \not\cong G_4$.
+source:
+  path: lessons/groups/classification/08-orders-4p-and-p-squared-q.md
+  first: 598
+  last: 623
+solves: x.grp.classification.orders-4p-and-p-squared-q.03
+techniques:
+- atom: tech.choose-better-generators
+  citation: '[[tech.choose-better-generators]] in (a) and (c); [[tech.distinguish-by-an-invariant]] in
+    (b).'
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.choose-better-generators]] in (a) and (c); [[tech.distinguish-by-an-invariant]] in
+    (b).'
+references:
+- grp.classification.faithful-c4-on-cp-unique
+- grp.classification.order-4p-distinct
+- grp.classification.twist-determines-the-group
+- grp.classification.twist-up-to-generator-change
+- tech.choose-better-generators
+- tech.distinguish-by-an-invariant
+annotations:
+  technique_note:
+  - '[[tech.choose-better-generators]] in (a) and (c); [[tech.distinguish-by-an-invariant]] in (b).'
+  related_uses:
+  - The same swap of $b$ for a power of $b$ is [[grp.classification.faithful-c4-on-cp-unique]] here and
+    part 3 of [[grp.classification.twist-up-to-generator-change]] at order $pq$; the centre separates
+    the groups of order $4p$ in [[grp.classification.order-4p-distinct]].

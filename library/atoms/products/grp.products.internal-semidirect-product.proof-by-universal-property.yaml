@@ -1,0 +1,43 @@
+id: grp.products.internal-semidirect-product.proof-by-universal-property
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof B of part 2: the two inclusions induce $\mu$.**
+
+  *Idea.* A homomorphism out of $N \rtimes_\varphi H$ is the same as a pair of homomorphisms out of $N$ and out of $H$ that satisfy one compatibility condition. The inclusions of $N$ and $H$ in $G$ satisfy it because $\varphi$ is conjugation in $G$.
+
+  Part 1 is proved as in Proof A. Let $\alpha : N \to G$ and $\beta : H \to G$ be the inclusions. The condition of [[grp.products.semidirect-universal-property]] is
+
+  $$\alpha\bigl(\varphi_h(n)\bigr) = \beta(h)\, \alpha(n)\, \beta(h)^{-1} \qquad (n \in N,\ h \in H),$$
+
+  and both sides equal $h n h^{-1}$, by the definition of $\varphi$. So there is exactly one homomorphism $\theta : N \rtimes_\varphi H \to G$ with $\theta(n, e) = n$ and $\theta(e, h) = h$, namely $\theta(n, h) = \alpha(n) \beta(h) = nh$; that is, $\theta = \mu$. Its image is $NH = G$. Its kernel consists of the pairs $(n, h)$ with $nh = e$, so $n = h^{-1} \in N \cap H = \lbrace e \rbrace$, and the kernel is trivial. So $\mu$ is an isomorphism. $\blacksquare$
+source:
+  path: lessons/groups/products/08-internal-semidirect-product.md
+  first: 283
+  last: 298
+cited_uses:
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.products.semidirect-universal-property]], and for part 1, as in Proof A, [[grp.cosets.normal-subgroup]],
+    [[grp.homs.conjugation-automorphism]] and [[grp.products.semidirect-product-is-a-group]].'
+- atom: grp.homs.conjugation-automorphism
+  citation: '[[grp.products.semidirect-universal-property]], and for part 1, as in Proof A, [[grp.cosets.normal-subgroup]],
+    [[grp.homs.conjugation-automorphism]] and [[grp.products.semidirect-product-is-a-group]].'
+- atom: grp.products.semidirect-product-is-a-group
+  citation: '[[grp.products.semidirect-universal-property]], and for part 1, as in Proof A, [[grp.cosets.normal-subgroup]],
+    [[grp.homs.conjugation-automorphism]] and [[grp.products.semidirect-product-is-a-group]].'
+- atom: grp.products.semidirect-universal-property
+  citation: '[[grp.products.semidirect-universal-property]], and for part 1, as in Proof A, [[grp.cosets.normal-subgroup]],
+    [[grp.homs.conjugation-automorphism]] and [[grp.products.semidirect-product-is-a-group]].'
+legacy_target: grp.products.internal-semidirect-product
+references:
+- grp.cosets.normal-subgroup
+- grp.homs.conjugation-automorphism
+- grp.products.semidirect-product-is-a-group
+- grp.products.semidirect-universal-property
+annotations:
+  uses_note:
+  - '[[grp.products.semidirect-universal-property]], and for part 1, as in Proof A, [[grp.cosets.normal-subgroup]],
+    [[grp.homs.conjugation-automorphism]] and [[grp.products.semidirect-product-is-a-group]].'
+  packaging:
+  - Direct.

@@ -1,0 +1,42 @@
+id: x.grp.order.chains-and-antichains.04.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** (a) True. (b) True, but only in a degenerate way: its hypotheses force $a = b = c$ and $C = D = \lbrace b \rbrace$. (c) False.
+
+  *The last claim.* A chain from $a$ to $b$ lies in $[a, b]$. Let $E$ be maximal among chains from $a$ to $b$, and $E \subseteq F$ with $F$ a chain of $[a, b]$. Then $F$ contains $a$ and $b$, and every element of $F$ lies in $[a, b]$, so $a$ is least and $b$ greatest in $F$: $F$ is a chain from $a$ to $b$, so $F = E$. Conversely let $E$ be a maximal chain of $[a, b]$. Every element of $[a, b]$ is comparable with $a$ and $b$, so $E \cup \lbrace a, b \rbrace$ is a chain of $[a, b]$, and maximality gives $a, b \in E$: $E$ is a chain from $a$ to $b$, and a chain from $a$ to $b$ strictly containing it would be a chain of $[a, b]$ strictly containing it.
+
+  (a) By Exercise 3, $C \cup D$ is a chain from $a$ to $c$. Let $E$ be a chain from $a$ to $c$ with $C \cup D \subseteq E$; we show $E \subseteq C \cup D$. Let $x \in E$. Since $b \in C \subseteq E$ and $E$ is a chain, $x$ and $b$ are comparable.
+
+  - If $x \le b$: also $a \le x$, as $a$ is least in $E$. The set $C \cup \lbrace x \rbrace$ lies in $E$, so it is a chain; its least element is $a$ and its greatest is $b$. By the maximality of $C$ among chains from $a$ to $b$, $C \cup \lbrace x \rbrace = C$, so $x \in C$.
+  - If $b \le x$: in the same way $x \le c$, and $D \cup \lbrace x \rbrace$ is a chain from $b$ to $c$, so $x \in D$.
+
+  So $E = C \cup D$. This is a proof by [[tech.double-inclusion]].
+
+  (b) Suppose $C$ and $D$ are maximal chains of $P$. For $d \in D$, every element of $C$ is at most $b \le d$, so $C \cup \lbrace d \rbrace$ is a chain; by maximality $d \in C$, so $d \le b$, and with $b \le d$ this gives $d = b$. So $D = \lbrace b \rbrace$ and $c = b$. In the same way every $x \in C$ satisfies $x \le b \le$ every element of $D$, so $D \cup \lbrace x \rbrace$ is a chain and $x \in D = \lbrace b \rbrace$; so $C = \lbrace b \rbrace$ and $a = b$. Then $C \cup D = C$ is a maximal chain, so the statement holds; but it holds only when $\lbrace b \rbrace$ is a maximal chain, that is when $b$ is comparable with no other element of $P$. Read literally, the statement is true and almost empty. Part (a) is the version worth having.
+
+  (c) Witness: $P = \lbrace 0, 1, 2, 3 \rbrace$ in its usual order, $a = 1$, $b = 2$, $c = 3$, $C = \lbrace 1, 2 \rbrace$, $D = \lbrace 2, 3 \rbrace$. Nothing lies strictly between $1$ and $2$ or between $2$ and $3$, so $C$ and $D$ are maximal among chains with their ends. But $C \cup D = \lbrace 1, 2, 3 \rbrace$ is strictly contained in the chain $P$.
+
+  What is true: if moreover $a$ is minimal in $P$ and $c$ is maximal in $P$, then $C \cup D$ is a maximal chain of $P$. For a chain $E \supseteq C \cup D$ of $P$, each $x \in E$ is comparable with $a$, and $x < a$ is impossible, so $a \le x$; likewise $x \le c$. So $E$ is a chain from $a$ to $c$, and $E = C \cup D$ by (a). A maximal chain of $P$ "from $a$ to $b$" in the literal sense can only exist when $a$ is minimal and $b$ maximal in $P$, which is why (a) is the useful reading.
+source:
+  path: lessons/groups/order/06-chains-and-antichains.md
+  first: 543
+  last: 577
+solves: x.grp.order.chains-and-antichains.04
+techniques:
+- atom: tech.double-inclusion
+  citation: '[[tech.double-inclusion]] in (a), where the chain $E$ is shown to be inside $C \cup D$, the
+    other inclusion being given.'
+references:
+- grp.order.chain-length-bound
+- grp.order.covering-and-hasse
+- tech.double-inclusion
+annotations:
+  technique_note:
+  - '[[tech.double-inclusion]] in (a), where the chain $E$ is shown to be inside $C \cup D$, the other
+    inclusion being given.'
+  related_uses:
+  - The equality case of [[grp.order.chain-length-bound]], where a chain of subgroups of greatest length
+    is assembled from steps of prime index; Proof B of [[grp.order.covering-and-hasse]], where chains
+    of covers are joined end to end.

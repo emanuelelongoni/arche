@@ -1,0 +1,34 @@
+id: x.grp.free.free-group.12.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  (a) False. Take $u = a b a^{-1}$ and $v = a b^{-1} a^{-1}$. They are different, but $v = u^{-1}$, so with symbols $s$, $t$ for $u$, $v$ the reduced non-empty word $s\, t$ has value $e$, and by the basis criterion [[grp.free.basis-criterion]] $H$ is not free on $\lbrace u, v \rbrace$. (Here $H = \langle a b a^{-1} \rangle$ is free on $\lbrace u \rbrace$.)
+
+  (b) False. The homomorphism $f \colon F(a, b) \to S_3$ with $f(a) = (1\,2)$ and $f(b) = (1\,2\,3)$ is injective on $\lbrace a, b \rbrace$, but $f(a^2) = e$ and $a^2 \ne e$. (The direction "injective implies injective on $X$" is true.)
+
+  (c) True. Write $Y = f(X)$ and let $\alpha \colon X \to Y$ be $x \mapsto f(x)$, a bijection. Let $\mathrm{ev} \colon F(Y) \to G$ be the homomorphism that is the identity on $Y$; it is an isomorphism by the basis criterion. Let $\alpha_\ast \colon F(X) \to F(Y)$ be the homomorphism with $\alpha_\ast(x) = \alpha(x)$, an isomorphism by [[grp.free.eg-maps-of-sets-induce-homomorphisms]]. Then $\mathrm{ev} \circ \alpha_\ast$ and $f$ are homomorphisms $F(X) \to G$ that agree on $X$, so they are equal ([[grp.foundations.check-on-generators]]), and $f$ is a composite of two isomorphisms.
+source:
+  path: lessons/groups/free/04-free-group.md
+  first: 728
+  last: 748
+solves: x.grp.free.free-group.12
+techniques:
+- atom: tech.check-on-generators
+  citation: '[[tech.check-on-generators]] in (c). Parts (a) and (b) apply the basis criterion and compute
+    a single image.'
+references:
+- grp.foundations.check-on-generators
+- grp.free.basis-criterion
+- grp.free.eg-maps-of-sets-induce-homomorphisms
+- grp.free.false-right-orders-of-generators-imply-injective
+- grp.free.false-three-elements-rank-three
+- grp.free.hopfian
+- tech.check-on-generators
+annotations:
+  technique_note:
+  - '[[tech.check-on-generators]] in (c). Parts (a) and (b) apply the basis criterion and compute a single
+    image.'
+  related_uses:
+  - '[[grp.free.false-three-elements-rank-three]]; [[grp.free.false-right-orders-of-generators-imply-injective]];
+    [[grp.free.hopfian]], where a surjective endomorphism of $F_n$ is shown to be injective.'

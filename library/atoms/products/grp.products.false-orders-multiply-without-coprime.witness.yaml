@@ -1,0 +1,16 @@
+id: grp.products.false-orders-multiply-without-coprime.witness
+kind: witness
+cluster: products
+status: draft
+body: |-
+  $C_4 = \langle c \rangle$ with $H = K = \langle c^2 \rangle$: $2 \cdot 2 = 4$, but $HK = H$. With $H \ne K$: $C_8 = \langle c \rangle$ with $H = \langle c^2 \rangle$ of order $4$ and $K = \langle c^4 \rangle$ of order $2$; $4 \cdot 2 = 8$, but $K \subseteq H$ and $HK = H$. Order $4$ is the least possible, by the same reasoning as for [[grp.products.false-quotient-recovers-product]]: in a group of order at most $3$ the only subgroups are $\lbrace e \rbrace$ and $G$, and the conclusion holds.
+
+  *Where the argument fails.* The proof [[grp.products.coprime-normal-subgroups.proof-lagrange-on-intersection]] gets $H \cap K = \lbrace e \rbrace$ from coprimality; without it the intersection can be large, and the product formula then gives $|HK| < |G|$.
+source:
+  path: lessons/groups/products/02-internal-direct-product.md
+  first: 485
+  last: 493
+refutes: grp.products.false-orders-multiply-without-coprime
+references:
+- grp.products.coprime-normal-subgroups.proof-lagrange-on-intersection
+- grp.products.false-quotient-recovers-product

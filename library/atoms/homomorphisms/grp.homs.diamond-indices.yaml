@@ -1,0 +1,30 @@
+id: grp.homs.diamond-indices
+kind: statement
+cluster: homomorphisms
+status: draft
+body: |-
+  **Proposition (matching cosets across the diamond).** Let $H$ and $K$ be any two subgroups of $G$; neither need be normal.
+
+  1. The rule $h(H \cap K) \mapsto hK$ is a well-defined bijection from the set of left cosets of $H \cap K$ in $H$ to the set of left cosets of $K$ that meet $H$. The set $HK$ is the union of these cosets of $K$.
+  2. So $HK$ is the union of $[H : H \cap K]$ distinct left cosets of $K$. If $H$ and $K$ are finite,
+
+  $$|HK| = \frac{|H|\,|K|}{|H \cap K|} .$$
+
+  3. If $HK$ is a subgroup (for instance when $K \trianglelefteq G$), then $[HK : K] = [H : H \cap K]$: the cosets of $K$ in $HK$ are in bijection with the cosets of $H \cap K$ in $H$.
+
+  Part 2 for finite subgroups is the product formula [[grp.cosets.product-formula]]. Part 3 is the shadow of the second isomorphism theorem that survives without normality: the two indices agree even when there is no quotient group to compare.
+source:
+  path: lessons/groups/homomorphisms/06-second-isomorphism.md
+  first: 170
+  last: 181
+references:
+- grp.cosets.product-formula
+relations:
+- relation: generalises
+  target: grp.cosets.product-formula
+  reason: Part 2 of diamond-indices, for finite H and K, is the product formula |HK| = |H||K| / |H cap
+    K|; part 1 holds for any two subgroups, finite or not.
+- relation: contrasts-with
+  target: grp.homs.second-isomorphism
+  reason: The indices match on both pairs of opposite sides of the diamond, but a quotient group exists,
+    and an isomorphism, on one pair only; the witness is H = <(1 2)> and N = A_3 in S_3.

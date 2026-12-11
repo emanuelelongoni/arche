@@ -1,0 +1,66 @@
+id: grp.foundations.exponent-two-order.proof-each-new-generator-doubles
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof of the theorem on squares: each new generator doubles the subgroup.**
+
+  *Idea.* If $H$ is a subgroup and $a$ lies outside it, then $H \cup aH$ is a subgroup with twice as many elements. Start from $\lbrace e \rbrace$ and repeat until the whole group is reached.
+
+  *Part 1* is [[grp.foundations.exponent-two-abelian]].
+
+  *The doubling step.* Let $H \le G$ and $a \in G$ with $a \notin H$, and put $aH = \lbrace ah : h \in H \rbrace$ and $K = H \cup aH$.
+
+  - $H$ and $aH$ are disjoint: if $ah = h'$ with $h, h' \in H$, then $a = h' h^{-1} \in H$, which is not so.
+  - $aH$ has as many elements as $H$, since $ah = ah'$ gives $h = h'$ by cancellation. So $|K| = 2|H|$.
+  - $K$ is closed under products. For $h, h' \in H$: $h h' \in H$; $h \cdot ah' = a (h h') \in aH$ and $ah \cdot h' = a(hh') \in aH$, using that $G$ is abelian; and $ah \cdot ah' = a^2 h h' = hh' \in H$, using that $G$ is abelian and $a^2 = e$.
+
+  $K$ is a finite non-empty subset closed under products, so $K \le G$ by [[grp.foundations.finite-subgroup-test]].
+
+  *Part 2.* Define subgroups $H_0 \subset H_1 \subset \cdots$ as follows. Let $H_0 = \lbrace e \rbrace$. If $H_j \ne G$, choose $a_{j+1} \in G$ outside $H_j$ and let $H_{j+1} = H_j \cup a_{j+1} H_j$, a subgroup with $2|H_j|$ elements by the doubling step. Since $|H_j| = 2^j$ and $G$ is finite, the construction stops: there is a $k$ with $H_k = G$.
+
+  Claim: for each $j \le k$, every element of $H_j$ is $a_I$ for exactly one $I \subseteq \lbrace 1, \dots, j \rbrace$. For $j = 0$ the only subset is $\emptyset$ and $a_\emptyset = e$. Suppose the claim holds for $j$. An element of $H_{j+1}$ lies in exactly one of $H_j$ and $a_{j+1}H_j$, these being disjoint. If it lies in $H_j$, it is $a_I$ for exactly one $I \subseteq \lbrace 1, \dots, j \rbrace$. If it is $a_{j+1} h$ with $h \in H_j$, then $h$ is determined by it (cancellation) and $h = a_I$ for exactly one $I \subseteq \lbrace 1, \dots, j \rbrace$, so the element is $a_{I \cup \lbrace j+1 \rbrace}$, since $G$ is abelian. And an $a_I$ with $j + 1 \in I$ lies in $a_{j+1}H_j$, while one with $j + 1 \notin I$ lies in $H_j$; so no element is named by a subset of each kind. This proves the claim for $j + 1$. For $j = k$ it is part 2.
+
+  *Part 3.* By part 2 the map $I \mapsto a_I$ is a bijection from the $2^k$ subsets of $\lbrace 1, \dots, k \rbrace$ onto $G$, for any elements as in part 2, whether or not they came from the construction. So $|G| = 2^k$, and $k$ is determined by $|G|$.
+
+  *Part 4.* Since $G$ is abelian, the factors of $a_I a_J$ can be reordered so that equal ones stand together. An index in exactly one of $I$, $J$ contributes $a_i$ once; an index in both contributes $a_i^2 = e$. So $a_I a_J = a_{I \triangle J}$. Now let $G'$ be another finite group in which every square is the identity, with $|G'| = |G| = 2^k$, and let $a'_1, \dots, a'_k$ be elements of $G'$ as in part 2 (the number of them is $k$ by part 3). Define $f : G \to G'$ by $f(a_I) = a'_I$. It is well defined and bijective by part 2 for $G$ and for $G'$, and
+
+  $$f(a_I a_J) = f(a_{I \triangle J}) = a'_{I \triangle J} = a'_I a'_J = f(a_I) f(a_J) .$$
+
+  So $f$ is an isomorphism. Conversely, isomorphic groups have the same order. $\blacksquare$
+
+
+
+  **Is there a second proof?** Not one with a different idea that this cluster can reach. Read additively, the theorem says that $G$ is a vector space over the field with two elements, that it has a basis $a_1, \dots, a_k$, and that all bases have the same size; the doubling step is the proof that a linearly independent set can be enlarged until it spans. Quoting linear algebra instead is the same idea under another name ([[grp.pgroups.elementary-abelian]]). Part 3 alone, without part 2, also follows from Cauchy's theorem ([[grp.actions.cauchy]]): an odd prime dividing $|G|$ would give an element of odd prime order. That is a different idea, and it needs later material.
+source:
+  path: lessons/groups/foundations/15-mixed-sheet.md
+  first: 231
+  last: 263
+cited_uses:
+- atom: grp.foundations.cancellation
+  citation: '[[grp.foundations.exponent-two-abelian]]; [[grp.foundations.finite-subgroup-test]]; [[grp.foundations.cancellation]];
+    [[grp.foundations.isomorphic-groups]].'
+- atom: grp.foundations.exponent-two-abelian
+  citation: '[[grp.foundations.exponent-two-abelian]]; [[grp.foundations.finite-subgroup-test]]; [[grp.foundations.cancellation]];
+    [[grp.foundations.isomorphic-groups]].'
+- atom: grp.foundations.finite-subgroup-test
+  citation: '[[grp.foundations.exponent-two-abelian]]; [[grp.foundations.finite-subgroup-test]]; [[grp.foundations.cancellation]];
+    [[grp.foundations.isomorphic-groups]].'
+- atom: grp.foundations.isomorphic-groups
+  citation: '[[grp.foundations.exponent-two-abelian]]; [[grp.foundations.finite-subgroup-test]]; [[grp.foundations.cancellation]];
+    [[grp.foundations.isomorphic-groups]].'
+legacy_target: grp.foundations.exponent-two-order
+references:
+- grp.actions.cauchy
+- grp.foundations.cancellation
+- grp.foundations.exponent-two-abelian
+- grp.foundations.finite-subgroup-test
+- grp.foundations.isomorphic-groups
+- grp.pgroups.elementary-abelian
+annotations:
+  uses_note:
+  - '[[grp.foundations.exponent-two-abelian]]; [[grp.foundations.finite-subgroup-test]]; [[grp.foundations.cancellation]];
+    [[grp.foundations.isomorphic-groups]].'
+  packaging:
+  - Direct, with a construction that stops because $G$ is finite, and induction on $j$ for the uniqueness
+    in part 2.

@@ -1,0 +1,16 @@
+id: grp.free.false-free-on-image-of-a-non-injective-map
+kind: refuted-claim
+cluster: free
+status: draft
+body: |-
+  **False statement.** "If $G$ is a group and $i \colon X \to G$ a map, injective or not, such that every map from $X$ to a group $H$ is $f \circ i$ for *some* homomorphism $f \colon G \to H$, then $G$ is free on $X$, and so is free on the image $i(X)$." (Only existence is asked, not uniqueness, and $i$ is not assumed injective.)
+
+  *Why it is tempting.* Existence is the part of the universal property that is used most, and the proofs of [[grp.free.free-group-unique]] mostly use existence. The definition of a free group does not ask $i$ to be injective, so a map that identifies symbols might seem harmless as long as every map out of $X$ extends.
+
+  *First, the map cannot be non-injective.* Existence alone rules that out. If $i(x) = i(x')$ for symbols $x \ne x'$, the map $X \to \mathbb{Z}$ sending $x$ to $1$ and every other symbol to $0$ is not $f \circ i$ for any homomorphism $f$, since $f(i(x)) = f(i(x'))$ while the map gives $1 \ne 0$. So a non-injective $i$ never satisfies the hypothesis, and the statement can only fail for an injective $i$. It does.
+source:
+  path: lessons/groups/free/04-free-group.md
+  first: 464
+  last: 474
+references:
+- grp.free.free-group-unique

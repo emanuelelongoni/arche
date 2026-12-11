@@ -1,0 +1,41 @@
+id: grp.homs.third-isomorphism
+kind: statement
+cluster: homomorphisms
+status: draft
+body: |-
+  **Theorem (the third isomorphism theorem).** Let $N \le M \le G$ be a nested pair of normal subgroups ([[grp.homs.nested-normal-pair]]). Then:
+
+  1. $M/N \trianglelefteq G/N$.
+  2. The rule $\varphi(aN) = aM$ defines a surjective homomorphism $\varphi : G/N \to G/M$ with kernel $M/N$, and so
+  $$(G/N)/(M/N) \cong G/M, \qquad (aN)(M/N) \mapsto aM .$$
+  The inverse isomorphism is $aM \mapsto (aN)(M/N)$.
+  3. $[G : M] = [G/N : M/N]$ as cardinals. If $G$ is finite, $[G:M] = |G|/|M|$ and $[G/N : M/N] = \big(|G|/|N|\big) \big/ \big(|M|/|N|\big)$.
+  4. *Relative form.* Let $N \trianglelefteq G$, let $N \le K \le L \le G$, and suppose only that $K \trianglelefteq L$. Then $K/N \trianglelefteq L/N$, $\ L/K \cong (L/N)/(K/N)$ by $aK \mapsto (aN)(K/N)$, and $[L:K] = [L/N : K/N]$.
+
+  Each hypothesis is needed: without $N \le M$ the map $\varphi$ is not defined ([[grp.homs.false-third-without-containment]]); without $M \trianglelefteq G$ there is no group $G/M$ and $M/N$ need not be normal in $G/N$ ([[grp.homs.false-third-without-normal-middle]]); without $N \trianglelefteq G$ there is no group $G/N$ ([[grp.homs.false-third-without-normal-bottom]]).
+source:
+  path: lessons/groups/homomorphisms/07-correspondence.md
+  first: 236
+  last: 247
+references:
+- grp.homs.false-third-without-containment
+- grp.homs.false-third-without-normal-bottom
+- grp.homs.false-third-without-normal-middle
+- grp.homs.nested-normal-pair
+relations:
+- relation: uses
+  target: grp.homs.quotient-universal-property
+  reason: For N inside M the map aN -> aM from G/N to G/M exists because N lies in the kernel M of the
+    projection G -> G/M; its kernel is M/N by part 2 of the universal property.
+- relation: uses
+  target: grp.homs.first-isomorphism
+  reason: Both proofs apply the first isomorphism theorem to a surjection, G/N -> G/M in Proof A and G
+    -> (G/N)/(M/N) in Proof B.
+- relation: contrasts-with
+  target: grp.homs.false-extension-determined-by-ends
+  reason: The third theorem recovers G/M from G/N and its subgroup M/N; but G/N is not recovered from
+    G/M and M/N, as the groups C_4 and V_4 with a normal subgroup of order 2 show.
+- relation: uses
+  target: grp.order.map-between-quotients
+  reason: For normal subgroups N <= M of G the identity of G induces the surjective homomorphism G/N ->
+    G/M, whose kernel is M/N; Exercise 14 does this.

@@ -1,0 +1,27 @@
+id: x.grp.classification.orders-16-to-31-and-counting.03.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  **Answer.** Step (2) is $x^i y = \varphi^i(y)\, x^i$.
+
+  It holds for $i = 0$. If $x^i y = \varphi^i(y) x^i$, then $x^{i+1} y = x (x^i y) = x\, \varphi^i(y)\, x^i = \big(x\, \varphi^i(y)\, x^{-1}\big) x\, x^i = \varphi^{i+1}(y)\, x^{i+1}$, using $\varphi^i(y) \in M$. So it holds for every $i \ge 0$ by induction on $i$. Step (3) follows: $(y x^i)(y' x^j) = y (x^i y') x^j = y\, \varphi^i(y')\, x^i x^j$.
+
+  Two more facts belong with this rule, though the step does not need them. Conjugating $z = x^k$ by $x$ gives $z$, so $\varphi(z) = z$; and $\varphi^k(y) = x^k y x^{-k} = z y z^{-1}$. These are the two conditions under which the search in [[grp.classification.orders-16-to-31.proof-assemble]] builds a table.
+source:
+  path: lessons/groups/classification/10-orders-16-to-31-and-counting.md
+  first: 538
+  last: 562
+solves: x.grp.classification.orders-16-to-31-and-counting.03
+techniques: []
+references:
+- grp.classification.orders-16-to-31.proof-assemble
+- grp.classification.twist-determines-the-group
+- grp.extensions.extension
+annotations:
+  technique_note:
+  - None from the registry. The step is the definition of $\varphi$, applied $i$ times by induction.
+  related_uses:
+  - The same rule, with $M = \langle a \rangle$ cyclic and $z = e$, is part 2 of [[grp.classification.twist-determines-the-group]];
+    with $z \ne e$ it is used in Exercise 12 for the group with $b^2 = a^8$. In general it describes the
+    extensions of $M$ by a cyclic group, a topic of the cluster on extensions ([[grp.extensions.extension]]).

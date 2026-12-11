@@ -1,0 +1,36 @@
+id: x.grp.sylow.no-simple-below-60.02.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  **Answer.** True.
+
+  $90 = 2 \cdot 45$ with $45$ odd, so by [[grp.sylow.twice-odd-order]] a group of order $90$ has a subgroup of index $2$, that is of order $45$, and it is normal. It consists of the elements of odd order.
+
+  The other tools of the lesson say less here. The order is forced at no prime: $n_2 \in \lbrace 1, 3, 5, 9, 15, 45 \rbrace$, $n_3 \in \lbrace 1, 10 \rbrace$, $n_5 \in \lbrace 1, 6 \rbrace$. And $90$ passes every factorial test ([[grp.sylow.false-every-test-passed-means-simple]]). The check script confirms, in $D_{45}$, $C_{90}$ and $D_5 \times C_9$, that the elements acting by even translations are exactly the $45$ elements of odd order.
+source:
+  path: lessons/groups/sylow/09-no-simple-below-60.md
+  first: 529
+  last: 546
+solves: x.grp.sylow.no-simple-below-60.02
+techniques:
+- atom: tech.act-on-itself-by-translation
+  citation: None from the registry. The solution applies the theorem on order twice an odd number directly;
+    the moves inside its proof are [[tech.act-on-itself-by-translation]] and [[tech.track-a-parity-invariant]].
+- atom: tech.track-a-parity-invariant
+  citation: None from the registry. The solution applies the theorem on order twice an odd number directly;
+    the moves inside its proof are [[tech.act-on-itself-by-translation]] and [[tech.track-a-parity-invariant]].
+references:
+- grp.classification.order-2p
+- grp.sylow.false-every-test-passed-means-simple
+- grp.sylow.order-30
+- grp.sylow.twice-odd-order
+- tech.act-on-itself-by-translation
+- tech.track-a-parity-invariant
+annotations:
+  technique_note:
+  - None from the registry. The solution applies the theorem on order twice an odd number directly; the
+    moves inside its proof are [[tech.act-on-itself-by-translation]] and [[tech.track-a-parity-invariant]].
+  related_uses:
+  - Proof B of [[grp.sylow.order-30]] is the same argument at order $30$; [[grp.classification.order-2p]]
+    is the case of order $2p$.

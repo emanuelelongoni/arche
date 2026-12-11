@@ -1,0 +1,34 @@
+id: x.grp.order.poset.05.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** (a) $V_4$, of order $4$. (b) Any non-empty antichain is accepted, for instance the proper non-trivial subgroups of $V_4$; the posets in which every element is both maximal and minimal are exactly the antichains. (c) $C_6$ or $S_3$, either accepted.
+
+  (a) In $V_4 = \lbrace e, a, b, ab \rbrace$ the proper non-trivial subgroups are $\langle a \rangle$, $\langle b \rangle$, $\langle ab \rangle$, three distinct subgroups of order $2$, none inside another. Groups of order $1$, $2$ or $3$ have no proper non-trivial subgroup, by Lagrange's theorem ([[grp.cosets.lagrange]]): a subgroup's order divides $1$, $2$ or $3$, which leaves only the trivial subgroup and the group. A group of order $4$ with an element of order $4$ is cyclic, $C_4 = \langle c \rangle$, with exactly one proper non-trivial subgroup, $\langle c^2 \rangle$. A group of order $4$ with no element of order $4$ is a copy of $V_4$: by Lagrange's theorem each element other than $e$ has order $2$, so it is its own inverse, and $xy = (xy)^{-1} = y^{-1} x^{-1} = yx$ makes the group abelian; for distinct $a, b \ne e$ the product $ab$ is none of $e$, $a$, $b$, so the group is $\lbrace e, a, b, ab \rbrace$ with the multiplication of $V_4$. So $V_4$ is the only group of order at most $4$ with the property.
+
+  (b) If every element is both maximal and minimal and $x \le y$, then $x$ maximal forces $x = y$; so no two distinct elements are comparable, and the poset is an antichain. Conversely in an antichain no element is strictly above or below another.
+
+  (c) $C_6 = \langle a \rangle$ has exactly two proper non-trivial subgroups, $\langle a^3 \rangle$ of order $2$ and $\langle a^2 \rangle$ of order $3$, and neither contains the other since $2 \nmid 3$ and $3 \nmid 2$. The proper non-trivial subgroups of $S_3$, four of prime order, form an antichain too. A cyclic group of order $p^0 = 1$ is trivial and has no proper non-trivial subgroup. For $k \ge 1$, a cyclic group of order $p^k$ has exactly one subgroup of each order $p^0, p^1, \dots, p^k$, and the one of order $p^i$ lies inside the one of order $p^{i'}$ whenever $i \le i'$ ([[grp.foundations.subgroups-of-cyclic]]), so any two of its subgroups are comparable. In particular any two of its proper non-trivial subgroups are comparable, so an antichain among them has at most one element, and they never form an antichain with more than one element. (For $k = 1$ there are none, and for $k = 2$ there is exactly one.)
+source:
+  path: lessons/groups/order/04-poset.md
+  first: 618
+  last: 639
+solves: x.grp.order.poset.05
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]].'
+references:
+- grp.cosets.lagrange
+- grp.foundations.subgroups-of-cyclic
+- grp.order.false-normal-in-is-an-order
+- grp.pgroups.order-p-squared
+- grp.zoo.s3
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]].'
+  related_uses:
+  - Groups whose proper non-trivial subgroups form an antichain are those in which every proper non-trivial
+    subgroup has prime order; [[grp.pgroups.order-p-squared]] and [[grp.zoo.s3]] give the first families.
+    The same search for the smallest witness gives $D_4$ in [[grp.order.false-normal-in-is-an-order]].

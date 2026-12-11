@@ -1,0 +1,58 @@
+id: grp.pgroups.normal-meets-centre.proof-induction-through-central-quotient
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof B of the main theorem: induction through a central quotient.**
+
+  *Idea.* Take a central element $z$ of order $p$. If $z \in N$ there is nothing to do. Otherwise pass to $G/\langle z \rangle$, where by induction the image of $N$ contains an element central modulo $\langle z \rangle$; lifted to $x \in N$, every commutator $[x, g]$ lies both in $N$ and in $\langle z \rangle$, which meet only in the identity, so $x$ is central.
+
+  The proof is by strong induction on $|G|$. If $|G| = 1$ there is no normal subgroup $N \ne 1$, so there is nothing to prove. Let $|G| > 1$, and assume the theorem for all $p$-groups of smaller order.
+
+  By [[grp.pgroups.centre-nontrivial]] there is $w \in Z(G)$ with $w \ne e$. Its order is $p^k$ with $k \ge 1$, by Lagrange's theorem, so $z = w^{p^{k-1}}$ has order $p$, and $z \in Z(G)$ because $Z(G)$ is a subgroup. Put $Z_0 = \langle z \rangle$, of order $p$. It is normal in $G$, because $g z^i g^{-1} = z^i$ for every $g$.
+
+  If $z \in N$, then $z$ is a non-identity element of $N \cap Z(G)$ and we are done. Suppose $z \notin N$. Then $N \cap Z_0$ is a subgroup of $Z_0$ not containing $z$; as $Z_0$ has prime order, its only subgroups are $1$ and $Z_0$, so $N \cap Z_0 = 1$.
+
+  Let $\bar G = G/Z_0$, a $p$-group of order $|G|/p < |G|$ ([[grp.cosets.quotient-group]]), and let $\bar N = \lbrace n Z_0 : n \in N \rbrace$ be the image of $N$. It is a normal subgroup of $\bar G$, as the image of a normal subgroup under the quotient map ([[grp.homs.correspondence]]). It is not trivial: $N \ne 1$, and for $n \in N$ with $n \ne e$ we have $n \notin Z_0$ because $N \cap Z_0 = 1$, so $n Z_0 \ne Z_0$. By the induction hypothesis applied to $\bar G$ and $\bar N$, there is an element of $\bar N \cap Z(\bar G)$ other than the identity coset. Every element of $\bar N$ has the form $x Z_0$ with $x \in N$; choose such an $x$. Then $x Z_0 \ne Z_0$, so $x \ne e$.
+
+  Let $g \in G$ and put $c = [x, g] = x^{-1} g^{-1} x g$.
+
+  - $c = x^{-1} (g^{-1} x g)$, and $g^{-1} x g \in N$ because $N$ is normal, so $c \in N$.
+  - In $\bar G$, the coset $c Z_0$ is the commutator of $x Z_0$ and $g Z_0$, which is the identity coset because $x Z_0$ is central in $\bar G$. So $c \in Z_0$.
+
+  So $c \in N \cap Z_0 = 1$, that is $x g = g x$. As $g$ was arbitrary, $x \in Z(G)$, and $x$ is a non-identity element of $N \cap Z(G)$.
+
+  Finally, $N \cap Z(G)$ is a non-trivial subgroup of the $p$-group $G$, so its order is a power of $p$ greater than $1$, and $p$ divides it. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/03-normal-meets-centre.md
+  first: 194
+  last: 220
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.cosets.lagrange]], [[grp.cosets.quotient-group]],
+    [[grp.homs.correspondence]].'
+- atom: grp.cosets.quotient-group
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.cosets.lagrange]], [[grp.cosets.quotient-group]],
+    [[grp.homs.correspondence]].'
+- atom: grp.homs.correspondence
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.cosets.lagrange]], [[grp.cosets.quotient-group]],
+    [[grp.homs.correspondence]].'
+- atom: grp.pgroups.centre-nontrivial
+  citation: '[[grp.pgroups.centre-nontrivial]], [[grp.cosets.lagrange]], [[grp.cosets.quotient-group]],
+    [[grp.homs.correspondence]].'
+legacy_target: grp.pgroups.normal-meets-centre
+references:
+- grp.cosets.lagrange
+- grp.cosets.quotient-group
+- grp.homs.correspondence
+- grp.pgroups.centre-nontrivial
+annotations:
+  uses_note:
+  - '[[grp.pgroups.centre-nontrivial]], [[grp.cosets.lagrange]], [[grp.cosets.quotient-group]], [[grp.homs.correspondence]].'
+  packaging:
+  - Strong induction on $|G|$, with a case split on whether $z \in N$.
+relations:
+- relation: uses
+  target: grp.pgroups.centre-nontrivial
+  reason: The proof needs a central element of order p in every non-trivial p-group, including the quotients
+    met in the induction.

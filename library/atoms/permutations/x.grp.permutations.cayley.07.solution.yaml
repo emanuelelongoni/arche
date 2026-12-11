@@ -1,0 +1,27 @@
+id: x.grp.permutations.cayley.07.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answer.** (2) $\lambda(a)$ has no cycle of length $1$: if $\lambda(a)(x) = x$ then $ax = x$, and multiplying on the right by $x^{-1}$ gives $a = e$, which is false because $a$ has order $2$.
+
+  Without step (2), step (3) does not follow: a permutation with cycles of length $1$ and $2$ only, such as a single transposition with many fixed points, need not have $(4k+2)/2$ transpositions. Step (2) makes every one of the $4k + 2$ points lie in a $2$-cycle, so there are $2k + 1$ of them.
+source:
+  path: lessons/groups/permutations/07-cayley.md
+  first: 629
+  last: 648
+solves: x.grp.permutations.cayley.07
+techniques:
+- atom: tech.act-on-itself-by-translation
+  citation: '[[tech.act-on-itself-by-translation]].'
+references:
+- grp.foundations.even-order-involution
+- grp.permutations.cycle-type-of-a-translation
+- grp.permutations.order-twice-odd
+- tech.act-on-itself-by-translation
+annotations:
+  technique_note:
+  - '[[tech.act-on-itself-by-translation]].'
+  related_uses:
+  - '[[grp.permutations.cycle-type-of-a-translation]], statement 2; [[grp.permutations.order-twice-odd]],
+    which this claim drives; [[grp.foundations.even-order-involution]], which supplies the element $a$.'

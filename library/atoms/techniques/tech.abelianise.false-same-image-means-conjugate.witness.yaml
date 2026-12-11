@@ -1,0 +1,15 @@
+id: tech.abelianise.false-same-image-means-conjugate.witness
+kind: witness
+cluster: techniques
+status: draft
+body: |-
+  $G = S_3$, with $x = e$ and $y = (1\,2\,3)$. Both lie in $S_3' = A_3$, so every homomorphism to an abelian group sends both to the identity. They are not conjugate: the class of $e$ is $\lbrace e \rbrace$, and they do not even have the same order. It is the smallest witness: in an abelian group $G'$ is trivial, $xG' = yG'$ says $x = y$, and $S_3$ is the smallest non-abelian group ([[grp.classification.order-up-to-7]]). At the other extreme, in $A_5$ all sixty elements have the same image and they fall into five classes.
+
+  *The step that breaks.* A homomorphism to an abelian group is constant on each coset of $G'$, and a coset of $G'$ is in general a union of many conjugacy classes. The move proves that elements differ; it never proves that they agree.
+source:
+  path: lessons/techniques/abelianise.md
+  first: 216
+  last: 230
+refutes: tech.abelianise.false-same-image-means-conjugate
+references:
+- grp.classification.order-up-to-7

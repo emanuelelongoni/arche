@@ -1,0 +1,44 @@
+id: grp.sylow.mersenne-order.proof-count-elements
+kind: proof
+cluster: sylow
+status: draft
+body: |-
+  **Proof of the theorem on order $2^k (2^k - 1)$.**
+
+  *Idea.* The only divisors of $2^k$ that are $1$ modulo $q = 2^k - 1$ are $1$ and $2^k$; in the second case the elements of order $q$ leave exactly $2^k$ others.
+
+  The number $n_q$ divides $2^k$, so $n_q = 2^j$ for some $0 \le j \le k$, and $n_q \equiv 1 \pmod q$. For $1 \le j \le k - 1$ we have $2 \le 2^j \le 2^{k-1} < 2^k - 1 = q$; the last inequality holds because $2^{k-1} \ge 2 > 1$. So the remainder of $2^j$ on division by $q$ is $2^j$ itself, which is not $1$. For $j = k$, $2^k = q + 1 \equiv 1 \pmod q$. Hence $n_q \in \lbrace 1, 2^k \rbrace$.
+
+  Suppose $n_q = 2^k$. The prime $q$ is odd, so it divides $|G| = 2^k q$ exactly once, and by [[grp.sylow.elements-of-order-p]] $G$ has $2^k (q - 1) = |G| - 2^k$ elements of order $q$. These have order not a power of $2$, so [[grp.sylow.no-room-for-a-second-sylow]] gives $n_2 = 1$. $\blacksquare$
+
+
+  The same pattern with $p^a$ in place of $2^k$ is Exercise 15: what made it work is that $a$ is the least exponent with $p^a \equiv 1 \pmod q$.
+source:
+  path: lessons/groups/sylow/08-counting-elements.md
+  first: 277
+  last: 290
+cited_uses:
+- atom: grp.sylow.counting
+  citation: '[[grp.sylow.counting]], [[grp.sylow.elements-of-order-p]], [[grp.sylow.no-room-for-a-second-sylow]],
+    [[grp.sylow.normal-iff-unique]].'
+- atom: grp.sylow.elements-of-order-p
+  citation: '[[grp.sylow.counting]], [[grp.sylow.elements-of-order-p]], [[grp.sylow.no-room-for-a-second-sylow]],
+    [[grp.sylow.normal-iff-unique]].'
+- atom: grp.sylow.no-room-for-a-second-sylow
+  citation: '[[grp.sylow.counting]], [[grp.sylow.elements-of-order-p]], [[grp.sylow.no-room-for-a-second-sylow]],
+    [[grp.sylow.normal-iff-unique]].'
+- atom: grp.sylow.normal-iff-unique
+  citation: '[[grp.sylow.counting]], [[grp.sylow.elements-of-order-p]], [[grp.sylow.no-room-for-a-second-sylow]],
+    [[grp.sylow.normal-iff-unique]].'
+legacy_target: grp.sylow.mersenne-order
+references:
+- grp.sylow.counting
+- grp.sylow.elements-of-order-p
+- grp.sylow.no-room-for-a-second-sylow
+- grp.sylow.normal-iff-unique
+annotations:
+  uses_note:
+  - '[[grp.sylow.counting]], [[grp.sylow.elements-of-order-p]], [[grp.sylow.no-room-for-a-second-sylow]],
+    [[grp.sylow.normal-iff-unique]].'
+  packaging:
+  - Direct.

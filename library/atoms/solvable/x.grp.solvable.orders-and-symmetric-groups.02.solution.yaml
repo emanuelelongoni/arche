@@ -1,0 +1,26 @@
+id: x.grp.solvable.orders-and-symmetric-groups.02.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  If $G' = G$ then by induction $G^{(k)} = G$ for every $k$: $G^{(0)} = G$, and if $G^{(k)} = G$ then $G^{(k+1)} = (G^{(k)})' = G' = G$. If $G$ is solvable, some $G^{(n)}$ is trivial, so $G = G^{(n)} = 1$.
+
+  The contrapositive: a non-trivial group with $G' = G$, that is a non-trivial perfect group, is not solvable. $A_5$ is non-trivial and perfect by [[grp.solvable.an-perfect]], so it is not solvable.
+source:
+  path: lessons/groups/solvable/05-orders-and-symmetric-groups.md
+  first: 486
+  last: 501
+solves: x.grp.solvable.orders-and-symmetric-groups.02
+techniques: []
+references:
+- grp.solvable.an-perfect
+- grp.solvable.false-nonsolvable-contains-a5
+- grp.solvable.solvable-residual
+annotations:
+  technique_note:
+  - None from the registry. The proof applies definition (a) of a solvable group to a derived series that
+    is constant.
+  related_uses:
+  - '[[grp.solvable.solvable-residual]] (the derived series of a finite group stops at a perfect subgroup);
+    [[grp.solvable.false-nonsolvable-contains-a5]], where $GL_3(\mathbb{F}_2)$ is shown non-solvable by
+    being perfect.'

@@ -1,0 +1,31 @@
+id: x.grp.classification.five-groups-of-order-12.11.solution
+kind: solution
+cluster: classification
+status: draft
+body: |-
+  $S_3 \times C_4$, with $C_4$ written additively as the integers modulo $4$.
+
+  - The subgroup $S_3 \times \lbrace 0, 2 \rbrace$ is $S_3 \times C_2$, which is isomorphic to $D_6$ ([[grp.classification.eg-s3-times-c2-is-d6]]).
+  - The subgroup $M$ of pairs $(\sigma, k)$ with $\operatorname{sgn}(\sigma) = (-1)^k$ has order $12$ and is isomorphic to $\mathrm{Dic}_3$: it contains $X = ((1\,2\,3), 0)$ of order $3$ and $Y = ((1\,2), 1)$ of order $4$ with $Y X Y^{-1} = X^2$, and these generate it ([[grp.classification.dic3-two-presentations.proof-maps-normal-form-and-model]]).
+
+  The group has a third subgroup of order $12$, $A_3 \times C_4 \cong C_3 \times C_4 \cong C_{12}$. Other answers can be checked the same way. Some natural guesses fail: $D_6 \times C_2$ has no element of order $4$, so it contains no $\mathrm{Dic}_3$; $\mathrm{Dic}_3 \times C_2$ has only three involutions, $(a^3, 0)$, $(e, 1)$ and $(a^3, 1)$, so it contains no $D_6$, which has seven.
+source:
+  path: lessons/groups/classification/05-five-groups-of-order-12.md
+  first: 657
+  last: 674
+solves: x.grp.classification.five-groups-of-order-12.11
+techniques:
+- atom: tech.realise-inside-a-concrete-group
+  citation: '[[tech.realise-inside-a-concrete-group]].'
+references:
+- grp.classification.dic3-two-presentations.proof-maps-normal-form-and-model
+- grp.classification.eg-affine-model
+- grp.classification.eg-s3-times-c2-is-d6
+- lesson.grp.classification.order-12-completeness
+- tech.realise-inside-a-concrete-group
+annotations:
+  technique_note:
+  - '[[tech.realise-inside-a-concrete-group]].'
+  related_uses:
+  - The copy of $\mathrm{Dic}_3$ in $S_7$ in [[lesson.grp.classification.order-12-completeness]]; the
+    affine model of the non-abelian group of order $pq$, [[grp.classification.eg-affine-model]].

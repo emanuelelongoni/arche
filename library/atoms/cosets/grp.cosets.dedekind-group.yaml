@@ -1,0 +1,30 @@
+id: grp.cosets.dedekind-group
+kind: definition
+cluster: cosets
+status: draft
+body: |-
+  **Definition (Dedekind and Hamiltonian groups).** A group is a **Dedekind group** if every subgroup of it is normal. A non-abelian Dedekind group is a **Hamiltonian group**.
+
+  - Every abelian group is a Dedekind group ([[grp.cosets.abelian-all-normal]]).
+  - $Q_8 = \lbrace \pm 1, \pm i, \pm j, \pm k \rbrace$ is Hamiltonian: its six subgroups $\lbrace 1 \rbrace$, $\lbrace \pm 1 \rbrace$, $\langle i \rangle$, $\langle j \rangle$, $\langle k \rangle$, $Q_8$ are normal ([[x.grp.cosets.normal-subgroups.02]]), and $ij = k \ne -k = ji$. It is the smallest: every group of order less than $8$ is abelian or $S_3$ ([[grp.classification.order-up-to-7]]), and $S_3$ has the subgroup $\langle (1\,2) \rangle$, which is not normal.
+  - In a Dedekind group any two subgroups permute (part 1 of [[grp.cosets.permutable-subgroups]]), and normality is transitive, since every subgroup is normal.
+  - *The classification, stated here without proof.* A group is Hamiltonian if and only if it is isomorphic to $Q_8 \times E \times B$, where $E$ is an abelian group in which $x^2 = e$ for every $x$ and $B$ is an abelian group in which every element has odd order. The proof is in [[grp.nilpotent.dedekind-groups]]; Exercise 16 proves that every group of this form is Hamiltonian, and Exercise 17 tests the other direction on $Q_8 \times C_n$.
+source:
+  path: lessons/groups/cosets/09-normal-calculus.md
+  first: 238
+  last: 245
+references:
+- grp.classification.order-up-to-7
+- grp.cosets.abelian-all-normal
+- grp.cosets.permutable-subgroups
+- grp.nilpotent.dedekind-groups
+- x.grp.cosets.normal-subgroups.02
+relations:
+- relation: uses
+  target: grp.zoo.q8
+  reason: Q_8 is the smallest non-abelian group in which every subgroup is normal, and every Hamiltonian
+    group contains it.
+- relation: illuminates
+  target: grp.order.modular-lattice
+  reason: When every subgroup is normal, Sub(G) = NSub(G) is modular by statement 3; Q_8 is a non-abelian
+    instance.

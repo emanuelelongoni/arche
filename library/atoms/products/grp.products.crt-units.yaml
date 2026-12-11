@@ -1,0 +1,27 @@
+id: grp.products.crt-units
+kind: statement
+cluster: products
+status: draft
+body: |-
+  **Theorem 8 (unit groups).** Let $m, n \ge 1$ be coprime, and write $U(k)$ for the group of units modulo $k$ under multiplication ([[grp.foundations.units-mod-n]]). Then $x \mapsto (x \bmod m,\ x \bmod n)$ is an isomorphism
+
+  $$U(mn) \cong U(m) \times U(n) .$$
+
+  Consequently $\varphi(mn) = \varphi(m)\varphi(n)$, where $\varphi(k) = |U(k)|$ ([[grp.foundations.totient-multiplicative]]); and since $\operatorname{Aut}(C_k) \cong U(k)$ ([[grp.homs.aut-of-cyclic]]), $\operatorname{Aut}(C_{mn}) \cong \operatorname{Aut}(C_m) \times \operatorname{Aut}(C_n)$.
+source:
+  path: lessons/groups/products/03-crt.md
+  first: 192
+  last: 198
+references:
+- grp.foundations.totient-multiplicative
+- grp.foundations.units-mod-n
+- grp.homs.aut-of-cyclic
+relations:
+- relation: uses
+  target: grp.homs.aut-of-cyclic
+  reason: With Aut(Z/n) identified with the unit group modulo n, Theorem 8 gives Aut(C_mn) isomorphic
+    to Aut(C_m) x Aut(C_n) for coprime m and n.
+- relation: illuminates
+  target: grp.foundations.totient-multiplicative
+  reason: Counting the two sides of the isomorphism of Theorem 8 gives phi(mn) = phi(m) phi(n) for coprime
+    m and n.

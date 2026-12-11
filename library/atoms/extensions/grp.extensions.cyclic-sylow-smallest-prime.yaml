@@ -1,0 +1,24 @@
+id: grp.extensions.cyclic-sylow-smallest-prime
+kind: statement
+cluster: extensions
+status: draft
+body: |-
+  **Theorem (cyclic Sylow subgroup for the smallest prime).** Let $p$ be the smallest prime dividing $|G|$, and suppose the Sylow $p$-subgroups of $G$ are cyclic. Then $N_G(P) = C_G(P)$, and $G$ has a normal $p$-complement.
+
+  In particular, a finite group whose Sylow $2$-subgroups are cyclic has a normal $2$-complement: if $|G|$ is even then $2$ is the smallest prime dividing it, and if $|G|$ is odd then $G$ itself is the complement. Both hypotheses are needed: "smallest" ([[grp.extensions.false-abelian-sylow-suffices]], where $p = 3$ in $S_3$) and "cyclic" ([[grp.extensions.false-smallest-prime-abelian-sylow]]).
+source:
+  path: lessons/groups/extensions/08-burnside-normal-complement.md
+  first: 188
+  last: 192
+references:
+- grp.extensions.false-abelian-sylow-suffices
+- grp.extensions.false-smallest-prime-abelian-sylow
+relations:
+- relation: uses
+  target: grp.extensions.burnside-normal-complement
+  reason: Proof A shows that N_G(P) = C_G(P) because N_G(P)/C_G(P) has order dividing p - 1 and prime
+    factors at least p, and then applies Burnside's theorem.
+- relation: generalises
+  target: grp.sylow.twice-odd-order
+  reason: A group of order 2k with k odd has a Sylow 2-subgroup of order 2, which is cyclic, and its normal
+    2-complement has index 2.

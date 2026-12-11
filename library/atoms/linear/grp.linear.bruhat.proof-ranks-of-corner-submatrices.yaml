@@ -1,0 +1,34 @@
+id: grp.linear.bruhat.proof-ranks-of-corner-submatrices
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof A, second half (the permutation is determined; statement 2): the ranks of the lower left corner blocks do not change.**
+
+  *Idea.* The operations that $B$ allows mix the rows $i, \dots, n$ among themselves and the columns $1, \dots, j$ among themselves, as far as a lower left corner block can see. So the rank of each such block is the same for every matrix of a double coset, and on a permutation matrix these ranks count ones.
+
+  *The ranks are constant on a double coset.* Let $g \in GL_n(F)$, $b \in B$, $1 \le i \le n$ and $0 \le j \le n$. Split the rows into the first $i - 1$ and the last $n - i + 1$. Since $b$ is upper triangular, $b = \begin{pmatrix} b_1 & \ast \\ 0 & b_2 \end{pmatrix}$ with $b_2$ invertible of size $n - i + 1$, and rows $i, \dots, n$ of $bg$ are $b_2$ times rows $i, \dots, n$ of $g$. Keeping only columns $1, \dots, j$: the corner block of $bg$ is $b_2$ times the corner block of $g$, so they have the same rank. In the same way, splitting the columns into the first $j$ and the rest, $b = \begin{pmatrix} b_3 & \ast \\ 0 & b_4 \end{pmatrix}$ with $b_3$ invertible of size $j$, and columns $1, \dots, j$ of $gb$ are columns $1, \dots, j$ of $g$ times $b_3$; so the corner block of $gb$ is the corner block of $g$ times $b_3$. Hence $r_{bgb'}(i, j) = r_g(i, j)$ for all $b, b' \in B$.
+
+  *The ranks of a permutation matrix.* The block of $P_w$ in rows $i, \dots, n$ and columns $1, \dots, j$ contains a $1$ in place $(w(k), k)$ for each $k \le j$ with $w(k) \ge i$, and zeros elsewhere. These ones lie in different rows and different columns, so the rank of the block is their number: $r_{P_w}(i, j) = |\lbrace k \le j : w(k) \ge i \rbrace|$.
+
+  *Reading off $w$.* Let $g \in BP_wB$. By the two steps, $r_g(i, j) - r_g(i, j-1)$ is $1$ if $w(j) \ge i$ and $0$ otherwise. So the largest $i$ for which the difference is positive is $w(j)$. This expresses $w$ through numbers that depend only on $g$; so $g$ lies in $BP_wB$ for only one $w$, and the double cosets $BP_wB$, $w \in S_n$, are pairwise different, hence pairwise disjoint. With the first half this proves statement 1.
+
+  If $g$ and $h$ lie in the same double coset they have the same ranks by the first step. Conversely, if $r_g = r_h$ then the formula gives the same $w$ for both, and both lie in $BP_wB$ by the first half. This proves statement 2. $\blacksquare$
+source:
+  path: lessons/groups/linear/08-borel-and-bruhat.md
+  first: 447
+  last: 462
+cited_uses:
+- atom: grp.cosets.double-coset
+  citation: '[[grp.linear.bruhat.proof-row-reduce-from-the-bottom-keeping-pivots]] (existence), [[grp.cosets.double-coset]].'
+- atom: grp.linear.bruhat.proof-row-reduce-from-the-bottom-keeping-pivots
+  citation: '[[grp.linear.bruhat.proof-row-reduce-from-the-bottom-keeping-pivots]] (existence), [[grp.cosets.double-coset]].'
+legacy_target: grp.linear.bruhat
+references:
+- grp.cosets.double-coset
+- grp.linear.bruhat.proof-row-reduce-from-the-bottom-keeping-pivots
+annotations:
+  uses_note:
+  - '[[grp.linear.bruhat.proof-row-reduce-from-the-bottom-keeping-pivots]] (existence), [[grp.cosets.double-coset]].'
+  packaging:
+  - 'Direct: an invariant of the double coset, computed on a representative.'

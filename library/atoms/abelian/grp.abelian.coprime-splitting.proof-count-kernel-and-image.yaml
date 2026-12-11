@@ -1,0 +1,36 @@
+id: grp.abelian.coprime-splitting.proof-count-kernel-and-image
+kind: proof
+cluster: abelian
+status: draft
+body: |-
+  **Proof B of coprime splitting, for finite $A$: count a kernel and an image.**
+
+  *Idea.* The $m$-th power map has kernel $A[m]$ and lands in $A[n]$. The first isomorphism theorem then makes $A[m] \cdot A[n]$ at least as large as $A$. No Bezout identity is used.
+
+  Let $A$ be finite. If $a \in A[m] \cap A[n]$, the order of $a$ divides both $m$ and $n$, hence divides $\gcd(m, n) = 1$, so $a = e$. Since the intersection is trivial, the map $A[m] \times A[n] \to A[m] A[n]$, $(b, c) \mapsto bc$, is injective (if $bc = b'c'$ then $b'^{-1} b = c' c^{-1}$ lies in both subgroups, so is $e$), and it is onto by the definition of $A[m] A[n]$, which is a subgroup because $A$ is abelian. So
+
+  $$|A[m] A[n]| = |A[m]| \cdot |A[n]| .$$
+
+  The $m$-th power map $\pi_m$ has kernel $A[m]$ and image $A^m$ by [[grp.abelian.power-and-torsion-subgroups]], and $A^m \subseteq A[n]$ because $(a^m)^n = a^{mn} = e$. By part 3 of that proposition,
+
+  $$|A| = |A[m]| \cdot |A^m| \le |A[m]| \cdot |A[n]| = |A[m] A[n]| \le |A| .$$
+
+  So equality holds throughout: $A[m] A[n] = A$, which with the trivial intersection gives part 1 by [[grp.products.internal-direct-product]]; and $|A^m| = |A[n]|$, which with $A^m \subseteq A[n]$ gives $A^m = A[n]$. Exchanging $m$ and $n$ gives $A^n = A[m]$, which is part 2. Part 3 is proved from part 1 as in Proof A. $\blacksquare$
+source:
+  path: lessons/groups/abelian/04-primary-decomposition.md
+  first: 205
+  last: 222
+cited_uses:
+- atom: grp.abelian.power-and-torsion-subgroups
+  citation: '[[grp.abelian.power-and-torsion-subgroups]], [[grp.products.internal-direct-product]].'
+- atom: grp.products.internal-direct-product
+  citation: '[[grp.abelian.power-and-torsion-subgroups]], [[grp.products.internal-direct-product]].'
+legacy_target: grp.abelian.coprime-splitting
+references:
+- grp.abelian.power-and-torsion-subgroups
+- grp.products.internal-direct-product
+annotations:
+  uses_note:
+  - '[[grp.abelian.power-and-torsion-subgroups]], [[grp.products.internal-direct-product]].'
+  packaging:
+  - 'Direct: an inequality squeezed into an equality.'

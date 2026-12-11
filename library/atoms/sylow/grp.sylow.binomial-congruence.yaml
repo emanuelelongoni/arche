@@ -1,0 +1,29 @@
+id: grp.sylow.binomial-congruence
+kind: statement
+cluster: sylow
+status: draft
+body: |-
+  **Theorem (the binomial congruence).** Let $p$ be a prime, $n \ge 0$ and $m \ge 1$ whole numbers, and $0 \le k \le n$. Then
+
+  $$\binom{p^n m}{p^k} \equiv p^{n-k} m \pmod{p^{n-k+1}} .$$
+
+  In particular, for $k = n$:
+
+  $$\binom{p^n m}{p^n} \equiv m \pmod{p} .$$
+
+  If $p \nmid m$, then $p^{n-k}$ is the exact power of $p$ dividing $\binom{p^n m}{p^k}$, and $p$ does not divide $\binom{p^n m}{p^n}$.
+
+  The congruence holds whether or not $p$ divides $m$; only the last sentence needs $p \nmid m$. It needs $p$ prime ([[grp.sylow.false-binomial-congruence-for-any-modulus]]).
+source:
+  path: lessons/groups/sylow/02-existence.md
+  first: 150
+  last: 162
+references:
+- grp.sylow.false-binomial-congruence-for-any-modulus
+relations:
+- relation: illuminates
+  target: grp.actions.lucas-congruence
+  reason: The two statements overlap in one case and neither contains the other. Applying C(pa, pb) ≡
+    C(a, b) modulo p n times, with a = p^(n-1) m, ..., m and b = p^(n-1), ..., 1, gives C(p^n m, p^n)
+    ≡ C(m, 1) = m modulo p, which is the case k = n of the binomial congruence; the general congruence
+    modulo p^(n-k+1), for k < n, is not a case of it.

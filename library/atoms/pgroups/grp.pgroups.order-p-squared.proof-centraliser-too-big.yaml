@@ -1,0 +1,36 @@
+id: grp.pgroups.order-p-squared.proof-centraliser-too-big
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof B of the theorem: no room for a centraliser.**
+
+  *Idea.* An element outside the centre would have a centraliser strictly between the centre and the group. With the centre of order at least $p$ and the group of order $p^2$, there is no room between them.
+
+  Suppose $G$ is not abelian, and choose $x \in G$ outside $Z(G)$. By [[grp.pgroups.centraliser-sandwich]], $\lvert Z(G) \rvert$ is a proper divisor of $\lvert C_G(x) \rvert$, which is a proper divisor of $p^2$. The divisors of $p^2$ are $1$, $p$ and $p^2$, so $\lvert C_G(x) \rvert = p$ and then $\lvert Z(G) \rvert = 1$. But the centre of a non-trivial $p$-group is not trivial ([[grp.pgroups.centre-nontrivial]]). This contradiction shows that $G$ is abelian. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/02-order-p-squared.md
+  first: 182
+  last: 191
+cited_uses:
+- atom: grp.cosets.lagrange
+  citation: '[[grp.pgroups.centraliser-sandwich]] (and through it [[grp.cosets.lagrange]]), [[grp.pgroups.centre-nontrivial]].'
+- atom: grp.pgroups.centraliser-sandwich
+  citation: '[[grp.pgroups.centraliser-sandwich]] (and through it [[grp.cosets.lagrange]]), [[grp.pgroups.centre-nontrivial]].'
+- atom: grp.pgroups.centre-nontrivial
+  citation: '[[grp.pgroups.centraliser-sandwich]] (and through it [[grp.cosets.lagrange]]), [[grp.pgroups.centre-nontrivial]].'
+legacy_target: grp.pgroups.order-p-squared
+references:
+- grp.cosets.lagrange
+- grp.pgroups.centraliser-sandwich
+- grp.pgroups.centre-nontrivial
+annotations:
+  uses_note:
+  - '[[grp.pgroups.centraliser-sandwich]] (and through it [[grp.cosets.lagrange]]), [[grp.pgroups.centre-nontrivial]].'
+  packaging:
+  - Contradiction.
+relations:
+- relation: same-idea-as
+  target: grp.pgroups.centre-index-at-least-p-squared.proof-centraliser-of-outside-element
+  reason: Both place C_G(x) strictly between Z(G) and G for x outside the centre and find no room for
+    it.

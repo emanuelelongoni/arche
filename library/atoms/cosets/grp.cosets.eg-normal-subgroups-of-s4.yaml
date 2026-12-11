@@ -1,0 +1,18 @@
+id: grp.cosets.eg-normal-subgroups-of-s4
+kind: example
+cluster: cosets
+status: draft
+body: |-
+  **Example (all normal subgroups of $S_4$, from the class sizes).** The conjugacy classes of $S_4$ are its cycle types ([[grp.permutations.conjugacy-is-cycle-type]]): the identity ($1$ element), the products of two disjoint transpositions ($3$), the transpositions ($6$), the $4$-cycles ($6$) and the $3$-cycles ($8$). By [[grp.cosets.normal-union-of-classes]], the order of a normal subgroup is $1$ plus a sum of some of $3, 6, 6, 8$, and divides $24$. The possible sums are
+
+  $$1, 4, 7, 9, 10, 12, 13, 15, 16, 18, 21, 24 ,$$
+
+  and of these only $1, 4, 12, 24$ divide $24$. The sum $4$ arises only as $1 + 3$, and $12$ only as $1 + 3 + 8$. So the only candidates are $\lbrace e \rbrace$; the identity with the three products of two transpositions, which is $V_4$; the identity with those three and the eight $3$-cycles, which is $A_4$ (the even permutations of $S_4$ are exactly these twelve); and $S_4$. Each candidate is a subgroup, so each is normal by condition 5, and $S_4$ has exactly four normal subgroups. The test "is a subgroup" was needed: the class method only lists candidates ([[grp.cosets.false-union-of-classes-is-normal-subgroup]]). The script lists all thirty subgroups of $S_4$ and confirms that exactly these four are normal.
+source:
+  path: lessons/groups/cosets/08-normal-subgroups.md
+  first: 368
+  last: 374
+references:
+- grp.cosets.false-union-of-classes-is-normal-subgroup
+- grp.cosets.normal-union-of-classes
+- grp.permutations.conjugacy-is-cycle-type

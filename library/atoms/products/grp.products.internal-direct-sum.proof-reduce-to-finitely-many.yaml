@@ -1,0 +1,54 @@
+id: grp.products.internal-direct-sum.proof-reduce-to-finitely-many
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof A of the theorem on internal direct sums: reduce to finitely many members.**
+
+  *Idea.* Any one identity in $G$ mentions only finitely many members, and for finitely many members the recognition theorem for $n$ factors applies inside the subgroup they generate.
+
+  *Finite pieces.* For a finite non-empty set $F = \lbrace f_1, \dots, f_n \rbrace \subseteq I$, let $G_F = \langle H_i : i \in F \rangle$. Inside $G_F$ the subgroups $H_{f_1}, \dots, H_{f_n}$ are normal (each is normal in $G$, so normalised by every element of $G_F$), they generate $G_F$ by definition, and they are independent in $G_F$: for $j \in F$, $\langle H_i : i \in F, i \neq j \rangle \subseteq \langle H_i : i \neq j \rangle$, so its intersection with $H_j$ is $\lbrace e \rbrace$ by (I). By [[grp.products.internal-product-of-many]], (i) implies (ii), the map
+
+  $$\mu_F : H_{f_1} \times \dots \times H_{f_n} \to G_F, \qquad (h_1, \dots, h_n) \mapsto h_1 h_2 \cdots h_n,$$
+
+  is an isomorphism.
+
+  *(a).* Let $i \neq j$, $h \in H_i$, $k \in H_j$, and take $F = \lbrace i, j \rbrace$, listed as $f_1 = i$, $f_2 = j$. In $H_i \times H_j$ the elements $(h, e)$ and $(e, k)$ commute, and $\mu_F$ is a homomorphism, so $hk = \mu_F((h, e)(e, k)) = \mu_F((e, k)(h, e)) = kh$. The remark on order in the proof of [[grp.products.homs-from-sum-commuting-images]] then shows that a product of elements of distinct members is the same in every order.
+
+  *(b), existence.* By (G) and [[grp.foundations.generated-subgroup]], $g$ is a finite product of elements of members, as in the proof of [[grp.products.independence-is-finitary]]; let $F$ be the finite set of members used (if $F$ is empty, $g = e$ and the empty expression works). Then $g \in G_F$, so $g = \mu_F(h_1, \dots, h_n) = h_1 \cdots h_n$ with $h_t \in H_{f_t}$. Deleting the factors equal to $e$ leaves a reduced expression.
+
+  *(b), uniqueness.* Suppose $g$ has reduced expressions on finite sets $F_1$ and $F_2$, with elements $h_i$ ($i \in F_1$) and $k_i$ ($i \in F_2$). Let $F = F_1 \cup F_2$ and set $h_i = e$ for $i \in F \setminus F_1$ and $k_i = e$ for $i \in F \setminus F_2$. By (a) both products may be written in the order $f_1, \dots, f_n$ of $F$, so $\mu_F(h_{f_1}, \dots, h_{f_n}) = g = \mu_F(k_{f_1}, \dots, k_{f_n})$. As $\mu_F$ is injective, $h_i = k_i$ for every $i \in F$. Then $F_1 = \lbrace i \in F : h_i \neq e \rbrace = \lbrace i \in F : k_i \neq e \rbrace = F_2$, and the elements agree.
+
+  *(c).* By (a), the inclusions $H_i \to G$ have images that commute elementwise for distinct indices, so by part 2 of [[grp.products.homs-from-sum-commuting-images]] the formula for $\mu$ defines a homomorphism with $\mu \circ \iota_i$ the inclusion. It is surjective by the existence in (b): a reduced expression on $F$ with elements $h_i$ is $\mu(f)$ for the $f$ with $f(i) = h_i$ on $F$ and $e$ elsewhere. It is injective: if $\mu(f) = e$, then $f$ restricted to its support is a reduced expression of $e$, and so is the empty set, so by uniqueness in (b) $\operatorname{supp} f = \varnothing$ and $f$ is the identity.
+
+  *(d).* Suppose the family commutes elementwise and reduced expressions exist and are unique. (G): every element is a product of elements of members. (N): fix $j$; every $g \in G$ is a product $h_1 \cdots h_m$ of elements of members. A factor from a member $H_i$ with $i \neq j$ commutes with every element of $H_j$, so conjugating by it fixes $H_j$ elementwise; a factor from $H_j$ conjugates $H_j$ onto itself. So $g H_j g^{-1} = H_j$. (I): let $x \in H_j \cap \langle H_i : i \neq j \rangle$. The members $H_i$, $i \neq j$, commute elementwise, so by Exercise 3 ([[x.grp.products.infinite-products-and-direct-sums.03]]) (applied to the subgroup they generate) $x$ is a product of elements of distinct members other than $H_j$; deleting identity factors gives a reduced expression of $x$ on a set not containing $j$. If $x \neq e$, then $\lbrace j \rbrace$ with $h_j = x$ is a second reduced expression, on a different set. This contradicts uniqueness, so $x = e$. $\blacksquare$
+source:
+  path: lessons/groups/products/06-infinite-products-and-direct-sums.md
+  first: 335
+  last: 358
+cited_uses:
+- atom: grp.foundations.generated-subgroup
+  citation: '[[grp.products.internal-product-of-many]], [[grp.foundations.generated-subgroup]], [[grp.products.homs-from-sum-commuting-images]],
+    and for (d) Exercise 3 ([[x.grp.products.infinite-products-and-direct-sums.03]]).'
+- atom: grp.products.homs-from-sum-commuting-images
+  citation: '[[grp.products.internal-product-of-many]], [[grp.foundations.generated-subgroup]], [[grp.products.homs-from-sum-commuting-images]],
+    and for (d) Exercise 3 ([[x.grp.products.infinite-products-and-direct-sums.03]]).'
+- atom: grp.products.internal-product-of-many
+  citation: '[[grp.products.internal-product-of-many]], [[grp.foundations.generated-subgroup]], [[grp.products.homs-from-sum-commuting-images]],
+    and for (d) Exercise 3 ([[x.grp.products.infinite-products-and-direct-sums.03]]).'
+- atom: x.grp.products.infinite-products-and-direct-sums.03
+  citation: '[[grp.products.internal-product-of-many]], [[grp.foundations.generated-subgroup]], [[grp.products.homs-from-sum-commuting-images]],
+    and for (d) Exercise 3 ([[x.grp.products.infinite-products-and-direct-sums.03]]).'
+legacy_target: grp.products.internal-direct-sum
+references:
+- grp.foundations.generated-subgroup
+- grp.products.homs-from-sum-commuting-images
+- grp.products.independence-is-finitary
+- grp.products.internal-product-of-many
+- x.grp.products.infinite-products-and-direct-sums.03
+annotations:
+  uses_note:
+  - '[[grp.products.internal-product-of-many]], [[grp.foundations.generated-subgroup]], [[grp.products.homs-from-sum-commuting-images]],
+    and for (d) Exercise 3 ([[x.grp.products.infinite-products-and-direct-sums.03]]).'
+  packaging:
+  - Direct; each identity is moved into a finite piece $G_F$, where it is settled.

@@ -1,0 +1,43 @@
+id: x.grp.products.goursat.18.solution
+kind: solution
+cluster: products
+status: draft
+body: |-
+  (a) Conjugation by $(x, y)$ is an automorphism of $G \times H$ acting by $c_x(g) = x g x^{-1}$ on the first coordinate and $c_y$ on the second. It carries everything defined from $L$ and the group operation to the same thing for the conjugate. So the conjugate has projections $c_x(A)$, $c_y(B)$, axis parts $c_x(A_0)$, $c_y(B_0)$, and map
+
+  $$\theta' = \kappa_y \circ \theta \circ \kappa_x^{-1}, \qquad \kappa_x(aA_0) = c_x(a)\, c_x(A_0), \quad \kappa_y(bB_0) = c_y(b)\, c_y(B_0) ,$$
+
+  because $(a, b) \in L$ with $\theta(aA_0) = bB_0$ goes to $(c_x(a), c_y(b))$ in the conjugate. So two subgroups are conjugate exactly when there are $x, y$ that carry the sections of one onto those of the other and turn one isomorphism into the other in this way.
+
+  (b) All six. The graphs of automorphisms have quintuples $(S_3, 1, S_3, 1, \alpha)$ with $\alpha \in \operatorname{Aut}(S_3)$, and every automorphism of $S_3$ is $c_z$ for some $z$ ([[grp.homs.aut-of-s3]]). Conjugating the diagonal (with $\theta = \mathrm{id}$) by $(e, z)$ gives $\kappa_z \circ \mathrm{id} = c_z$: the graph of $c_z$. Yes for the second question: conjugation by a transposition $t$ inverts $A_3$, so conjugating $\lbrace (c, c) \rbrace$ by $(t, e)$ gives $\lbrace (t c t^{-1}, c) \rbrace = \lbrace (c^{-1}, c) \rbrace$, the same set as $\lbrace (c, c^{-1}) \rbrace$, although their Goursat maps, the identity and the inversion of $A_3$, differ.
+
+  (c) $22$ classes. One line of development: conjugation moves sections of each factor independently, and the classes of sections of $S_3$ are eight: $(1, 1)$, $(C, 1)$, $(C, C)$, $(A_3, 1)$, $(A_3, A_3)$, $(S_3, 1)$, $(S_3, A_3)$, $(S_3, S_3)$, with $C$ a subgroup of order $2$ (the three are conjugate). Then:
+
+  - trivial quotient: products $A \times B$, one class for each pair of classes of subgroups, $4 \times 4 = 16$;
+  - quotient of order $2$: one class for each pair of the classes $(C, 1)$, $(S_3, A_3)$, so $4$ (with $9$, $3$, $3$ and $1$ members);
+  - quotient $C_3$: the two subgroups in (b) form $1$ class;
+  - quotient $S_3$: by (b), the six graphs form $1$ class.
+
+  That is $16 + 4 + 1 + 1 = 22$. The subdirect products form three classes: $S_3 \times S_3$, the subgroup $E$ of equal-sign pairs, and the six graphs of automorphisms. A reader might go on to ask how many conjugates the diagonal of $G \times G$ has in general. Its conjugate by $(x, y)$ is $\lbrace (x g x^{-1}, y g y^{-1}) : g \in G \rbrace$, which lies in $\Delta$ exactly when $x g x^{-1} = y g y^{-1}$ for every $g$, that is when $y^{-1} x$, or equivalently its inverse $x^{-1} y$, lies in $Z(G)$; and then $x y^{-1} = y (y^{-1} x) y^{-1}$ is central too, so the conjugate by $(x, y)^{-1}$ also lies in $\Delta$ and the conjugate equals $\Delta$. So the normaliser $N_{G \times G}(\Delta)$ is the set of $(x, y)$ with $x^{-1} y \in Z(G)$, which for centreless $G$ is $\Delta$ itself. The number of conjugates of a subgroup is the index of its normaliser ([[grp.actions.conjugation-on-subgroups]]), so for finite centreless $G$ the diagonal has $[G \times G : \Delta] = |G|$ conjugates.
+source:
+  path: lessons/groups/products/05-goursat.md
+  first: 893
+  last: 925
+solves: x.grp.products.goursat.18
+techniques:
+- atom: tech.transport-structure-along-an-isomorphism
+  citation: '[[tech.transport-structure-along-an-isomorphism]]: conjugation by $(x, y)$ is an automorphism,
+    so it carries the data of $L$ to the data of the conjugate.'
+references:
+- grp.actions.conjugation-on-subgroups
+- grp.actions.stabilisers-conjugate
+- grp.homs.aut-of-s3
+- grp.homs.inner-automorphisms
+- grp.products.eg-count-subgroups-of-s3-squared
+- tech.transport-structure-along-an-isomorphism
+annotations:
+  technique_note:
+  - '[[tech.transport-structure-along-an-isomorphism]]: conjugation by $(x, y)$ is an automorphism, so
+    it carries the data of $L$ to the data of the conjugate.'
+  related_uses:
+  - '[[grp.actions.stabilisers-conjugate]]; [[grp.products.eg-count-subgroups-of-s3-squared]]; [[grp.homs.inner-automorphisms]].'

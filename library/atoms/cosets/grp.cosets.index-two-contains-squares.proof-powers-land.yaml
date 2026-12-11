@@ -1,0 +1,36 @@
+id: grp.cosets.index-two-contains-squares.proof-powers-land
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof C: powers land in a subgroup of finite index, then two identities.**
+
+  *Idea.* An earlier theorem already puts $g$ or $g^2$ in $H$; either way $g^2 \in H$. Then rewrite odd-order elements and the products $a b a^{-1} b^{-1}$ as products of squares.
+
+  1. By [[grp.cosets.power-lands-in-finite-index]] with $[G:H] = 2$, $g^k \in H$ for $k = 1$ or $k = 2$. If $g \in H$ then $g^2 = g g \in H$. Either way $g^2 \in H$.
+
+  2. As in Proof A, an element of odd order $2m+1$ equals $(g^{m+1})^2$.
+
+  3. For all $a, b \in G$,
+
+  $$a^2 \, (a^{-1} b)^2 \, b^{-2} = a \, a \, a^{-1} b \, a^{-1} b \, b^{-1} b^{-1} = a b a^{-1} b^{-1},$$
+
+  and $a^2$, $(a^{-1} b)^2$ and $b^{-2} = (b^{-1})^2$ are squares, so they lie in $H$ by 1, and so does their product. $\blacksquare$
+source:
+  path: lessons/groups/cosets/10-index-two.md
+  first: 309
+  last: 328
+cited_uses:
+- atom: grp.cosets.power-lands-in-finite-index
+  citation: '[[grp.cosets.power-lands-in-finite-index]], [[grp.foundations.order-of-element]].'
+- atom: grp.foundations.order-of-element
+  citation: '[[grp.cosets.power-lands-in-finite-index]], [[grp.foundations.order-of-element]].'
+legacy_target: grp.cosets.index-two-contains-squares
+references:
+- grp.cosets.power-lands-in-finite-index
+- grp.foundations.order-of-element
+annotations:
+  uses_note:
+  - '[[grp.cosets.power-lands-in-finite-index]], [[grp.foundations.order-of-element]].'
+  packaging:
+  - Direct.

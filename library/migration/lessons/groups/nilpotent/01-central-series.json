@@ -1,0 +1,183 @@
+{
+  "frontmatter": {
+    "id": "lesson.grp.nilpotent.central-series",
+    "title": "Central series, the upper and the lower",
+    "cluster": "grp.nilpotent",
+    "state": "draft",
+    "assumes": [
+      {
+        "id": "grp.solvable.commutator",
+        "reason": "Every proof computes with commutators [x, y] = x^-1 y^-1 x y and with the subgroups [H, K] they generate; the rules used are listed at the head of the lesson."
+      },
+      {
+        "id": "grp.solvable.derived-subgroup",
+        "reason": "gamma_2 is the derived subgroup G'. The examples find G' as the least normal subgroup with abelian quotient, Exercise 13 uses that a homomorphism to an abelian group kills G', and Gruen's lemma is stated with G = G'."
+      },
+      {
+        "id": "grp.cosets.centre",
+        "reason": "The upper series is built from centres of quotients; its proof uses that the centre of a group is a normal subgroup."
+      },
+      {
+        "id": "grp.cosets.coset",
+        "reason": "The lemma on central cosets turns the equality of cosets xgN = gxN into the membership [x, g] in N."
+      },
+      {
+        "id": "grp.cosets.quotient-group",
+        "reason": "Each Z_{i+1} is defined through the quotient G/Z_i, and Proof B and the proof that the lower series centralises the upper pass to G/Z(G)."
+      },
+      {
+        "id": "grp.homs.correspondence",
+        "reason": "Z_{i+1} is the preimage of the centre of G/Z_i, so it is a normal subgroup containing Z_i; the formula Z_i(G/Z_k) = Z_{i+k}/Z_k is read through the correspondence."
+      },
+      {
+        "id": "grp.homs.characteristic-subgroup",
+        "reason": "The theorem on invariance says that each Z_i is characteristic and each gamma_i fully invariant."
+      },
+      {
+        "id": "grp.products.direct-product",
+        "reason": "The theorem on products computes both series of a direct product coordinate by coordinate, and several witnesses are direct products."
+      }
+    ],
+    "techniques": [
+      "tech.squeeze-between-series",
+      "tech.commutator-map-is-a-homomorphism",
+      "tech.pass-to-quotient-by-centre",
+      "tech.expand-a-commutator-of-products",
+      "tech.translate-into-commutator-language",
+      "tech.search-the-small-groups-first",
+      "tech.restrict-and-project-a-series",
+      "tech.project-onto-a-factor",
+      "tech.rule-out-cyclic-central-quotient",
+      "tech.induct-through-the-centre",
+      "tech.work-in-a-quotient",
+      "tech.iterate-until-the-chain-stabilises",
+      "tech.tabulate-and-guess"
+    ],
+    "connections": [
+      {
+        "from": "grp.nilpotent.nilpotent-group",
+        "rel": "uses",
+        "to": "grp.nilpotent.central-series",
+        "reason": "A group is called nilpotent when it has a central series, and its class is the least length of one; statement 3 of the theorem shows that this length is where the upper series reaches G and where the lower series reaches 1."
+      },
+      {
+        "from": "grp.nilpotent.lower-centralises-upper",
+        "rel": "equivalent-to",
+        "to": "grp.nilpotent.lower-against-upper",
+        "reason": "The case j = i of [gamma_i, Z_j] <= Z_{j-i}, taken for every group, gives the general case by passing to G/Z_{j-i}, as in the proof here; the later lesson proves the general case with the three subgroups lemma instead."
+      },
+      {
+        "from": "grp.nilpotent.grun-lemma",
+        "rel": "specialises",
+        "to": "grp.nilpotent.lower-centralises-upper",
+        "reason": "For i = 2 the theorem says that Z_2 centralises G'; when G = G' this says that Z_2 is central, which is Gruen's lemma (Proof B)."
+      },
+      {
+        "from": "grp.nilpotent.lower-central-series",
+        "rel": "contrasts-with",
+        "to": "grp.solvable.derived-series",
+        "reason": "Both start at G and take commutator subgroups, but gamma_{i+1} = [gamma_i, G] brackets with the whole group while G^(i+1) = [G^(i), G^(i)] brackets a term with itself; induction gives G^(i) <= gamma_{i+1}, so the derived series falls at least as fast, and S_3 shows that it can fall further (its derived series reaches 1, its lower central series stops at A_3)."
+      },
+      {
+        "from": "grp.nilpotent.p-groups-nilpotent",
+        "rel": "uses",
+        "to": "grp.nilpotent.upper-central-series",
+        "reason": "Exercise 11 and the planned proof that the upper series cannot stall both use that a non-trivial p-group G/Z_i has a non-trivial centre, so each Z_{i+1} is strictly larger than Z_i until Z_i = G."
+      }
+    ],
+    "checks": {
+      "scripts": [
+        "checks/central_series.py"
+      ],
+      "attack": {
+        "date": "2026-12-05",
+        "objections": 27,
+        "open": 0,
+        "note": "two rounds: round 1 read the whole lesson; round 2 the 23 changed units and those with an error or gap"
+      }
+    }
+  },
+  "unmarked": [
+    {
+      "first": 49,
+      "last": 65,
+      "text": "# Central series, the upper and the lower\n\nThroughout, $G$ is a group with identity $e$; nothing is assumed finite unless it is said. The trivial subgroup is written $1$. $D_n$ is the dihedral group **of order $2n$**, the symmetries of a regular $n$-gon (so $D_4$ has order $8$ and $D_{12}$ order $24$), and $V_4$ is the Klein four-group, which inside $A_4$ and $S_4$ is the subgroup $\\lbrace e, (1\\,2)(3\\,4), (1\\,3)(2\\,4), (1\\,4)(2\\,3) \\rbrace$.\n\n**Conventions on commutators** ([[grp.solvable.commutator]]). For $x, y \\in G$ write $x^y = y^{-1} x y$ and $[x, y] = x^{-1} y^{-1} x y$. For subgroups $H, K$ of $G$, $[H, K]$ is the subgroup generated by all $[h, k]$ with $h \\in H$ and $k \\in K$. The lesson uses these rules, each of which is checked by multiplying out both sides:\n\n- (C1) $[x, y]^{-1} = [y, x]$; hence $[H, K] = [K, H]$, and $x$ and $y$ commute exactly when $[x, y] = e$.\n- (C2) $x^y = x [x, y]$.\n- (C3) $f([x, y]) = [f(x), f(y)]$ for every homomorphism $f$; in particular $[x, y]^g = [x^g, y^g]$.\n- (C4) $[x, gh] = [x, h]\\, [x, g]^h$ and $[xy, g] = [x, g]^y\\, [y, g]$.\n- (C5) If $H \\le H_1$ and $K \\le K_1$ then $[H, K] \\le [H_1, K_1]$, since every generator $[h, k]$ of the first is a generator of the second. If $N \\trianglelefteq G$ then $[N, G] \\le N$, because $[n, g] = n^{-1} n^g$ by (C2).\n\nThe script checks (C1) to (C4) on every pair and triple of elements of $S_4$.\n\n## Two cases first"
+    },
+    {
+      "first": 95,
+      "last": 96,
+      "text": "## Statements"
+    },
+    {
+      "first": 166,
+      "last": 167,
+      "text": "## Proofs"
+    },
+    {
+      "first": 330,
+      "last": 331,
+      "text": "## Examples and false neighbours"
+    },
+    {
+      "first": 437,
+      "last": 438,
+      "text": "## Exercises"
+    },
+    {
+      "first": 861,
+      "last": 940,
+      "text": "## Techniques in this lesson\n\n**[[tech.squeeze-between-series]]: put an arbitrary central series between the upper and the lower series.** Induct upwards to show that the $i$-th term lies in $Z_i$, and downwards to show that $\\gamma_{i+1}$ lies in the $(n-i)$-th term. Used in Proof A of [[grp.nilpotent.central-series]] and in Exercise 6. Where else: [[grp.nilpotent.closure-properties.proof-intersect-and-push-a-central-series]], [[grp.nilpotent.central-quotient-criterion.proof-pull-back-a-central-series]].\n\n**[[tech.commutator-map-is-a-homomorphism]]: for $x \\in Z_2$, $g \\mapsto [x, g]$ is a homomorphism into the centre.** Used in Proof A of [[grp.nilpotent.grun-lemma]] and in Exercise 13. Where else: [[grp.nilpotent.lower-factors-from-generators.proof-commutators-are-bilinear-modulo-the-next-term]]; the computation with central commutators in groups of class $2$ ([[tech.compute-with-central-commutators]]).\n\n**[[tech.pass-to-quotient-by-centre]]: prove a statement for $G/Z(G)$ by induction and lift it.** Used in the proof of [[grp.nilpotent.lower-centralises-upper]] (the hypothesis is applied to $G/Z(G)$ to make $[a, x]$ central) and in the converse half of Proof B of [[grp.nilpotent.central-series]]. Where else: [[grp.nilpotent.central-quotient-criterion]], [[grp.nilpotent.p-groups-nilpotent.proof-induct-on-order-through-the-centre]].\n\n**[[tech.expand-a-commutator-of-products]]: reduce a commutator of products to conjugates of commutators.** Used in the proof of [[grp.nilpotent.lower-centralises-upper]] ($[a, gd] = [a, d][a, g]^d$), in Proof A of [[grp.nilpotent.grun-lemma]], and in Exercise 5. Where else: [[grp.nilpotent.hall-witt]], [[grp.solvable.commutator]].\n\n**[[tech.translate-into-commutator-language]]: say \"central\" as \"$[N, G] = 1$\" and \"central modulo $M$\" as \"$[N, G] \\le M$\".** The lemma [[grp.nilpotent.central-modulo-n]] is this translation. Used in Exercise 2 (testing chains by commutators instead of computing centres of quotients) and Exercise 16 (any subgroup between two terms can be inserted, because $[H, G] \\le G_i \\le H$). Where else: [[grp.nilpotent.normal-meets-centre]], [[grp.solvable.derived-subgroup]].\n\n**[[tech.search-the-small-groups-first]]: test the standard small groups in turn.** Used in Exercises 4 and 7, and behind the minimality claims of the false statements. Where else: [[grp.zoo.counterexamples]], [[grp.pgroups.false-central-quotient-centreless]].\n\n**[[tech.restrict-and-project-a-series]]: intersect a series with a subgroup, or take its image in a quotient.** Used in Exercise 8, and, for quotients, in part 3 of [[grp.nilpotent.series-terms-characteristic]]. Where else: [[grp.nilpotent.closure-properties]], [[grp.solvable.closure-properties]].\n\n**[[tech.project-onto-a-factor]]: look at a subgroup of a product through its projections.** Used in Exercise 9, where projecting $\\gamma_{c+1}$ of an infinite product onto one factor shows it is not trivial. Where else: [[grp.products.goursat]].\n\n**[[tech.rule-out-cyclic-central-quotient]]: a group with a cyclic quotient by a central subgroup is abelian.** Used in Exercise 10, and it is the correct form of the step that fails in Exercise 7. Where else: [[grp.cosets.quotient-by-centre-cyclic]], [[grp.nilpotent.class-bound-for-p-groups.proof-top-factor-is-not-cyclic]], [[grp.pgroups.order-p-squared.proof-quotient-by-centre-cyclic]].\n\n**[[tech.induct-through-the-centre]]: in a $p$-group, use the non-trivial centre and induct on $G/Z$.** Used in Exercise 11. Where else: [[grp.pgroups.subgroups-of-every-order]], [[grp.nilpotent.p-groups-nilpotent.proof-induct-on-order-through-the-centre]].\n\n**[[tech.work-in-a-quotient]]: replace $G$ by $G/N$.** Used in Exercise 12, where each step of the upper series of $D_n$ is the centre of a smaller dihedral quotient. Where else: [[grp.nilpotent.central-quotient-criterion]], [[grp.cosets.quotient-group]].\n\n**[[tech.iterate-until-the-chain-stabilises]]: a monotone chain of subgroups of a finite group stops changing.** Used in Exercise 15; Exercise 14 cites the result of Exercise 15 without making the move itself. Where else: [[grp.solvable.derived-series]], [[grp.nilpotent.fitting-subgroup]].\n\n**[[tech.tabulate-and-guess]]: compute a run of cases, then conjecture.** Used in Exercise 17. Where else: [[grp.nilpotent.dihedral-nilpotent]], [[grp.nilpotent.maximal-class]].\n\nExercises 1, 3 and 14 use none of these techniques; each says so in its solution, with what it uses instead.\n\n## Connections\n\n- **What this lesson uses.** Commutators and their rules ([[grp.solvable.commutator]]), the derived subgroup ([[grp.solvable.derived-subgroup]]), centres and quotients ([[grp.cosets.centre]], [[grp.cosets.quotient-group]]), the correspondence of subgroups ([[grp.homs.correspondence]]) and characteristic subgroups ([[grp.homs.characteristic-subgroup]]). Every statement rests on one lemma, [[grp.nilpotent.central-modulo-n]], which turns \"central in a quotient\" into a condition on commutators.\n- **What uses it.** The definition of a nilpotent group and its class ([[grp.nilpotent.nilpotent-group]]) is statement 3 of [[grp.nilpotent.central-series]]. The closure properties ([[grp.nilpotent.closure-properties]]) are Exercises 8 and 9 and the theorem on products. Exercise 11 is [[grp.nilpotent.p-groups-nilpotent]].\n- **What it is equivalent to, or a case of.** [[grp.nilpotent.lower-centralises-upper]] is equivalent, over all groups, to [[grp.nilpotent.lower-against-upper]]; the later lesson proves it with the three subgroups lemma. Grün's lemma is its case $i = 2$ for a perfect group.\n- **What it contrasts with.** The derived series ([[grp.solvable.derived-series]]) brackets each term with itself, the lower central series brackets it with $G$. The derived series falls at least as fast; $S_3$ shows it can fall further. Series with abelian factors that are not central ([[grp.nilpotent.eg-abelian-factors-not-central]]) belong to solvable groups.\n- **What it is easily confused with.** The two series need not agree term by term ([[grp.nilpotent.false-upper-equals-lower]]); a series can stop strictly between its ends ([[grp.nilpotent.false-upper-series-reaches-1-or-g]], [[grp.nilpotent.false-lower-series-reaches-g-or-1]]); a perfect group can have a centre ([[grp.nilpotent.false-perfect-has-trivial-centre]]); the upper terms are characteristic but not fully invariant ([[grp.nilpotent.false-centre-is-fully-invariant]]).\n- No connection was looked for outside group theory.\n\n## Check record\n\n**Attack, round 1 (5 December 2026).** A second agent, given only the text, read the whole lesson, re-derived every proof by hand and recomputed the concrete claims by brute force in its own scripts (permutations composed right to left, as here). It confirmed the commutator rules on $S_4$, every series and commutator quoted, $H(p)$ also for $p = 11$, both series of $D_n$ for $n \\le 40$, the endomorphism of $C_2 \\times S_3$ and the facts about $SL_2(\\mathbb{F}_3)$ and $SL_2(\\mathbb{F}_5)$; it re-derived the minimality claims by argument rather than by enumeration. It found the theorem statements, the main proofs and every concrete computation correct, and raised $23$ objections ($2$ errors, $7$ gaps, $4$ unclear, $10$ nits). All were fixed; none is open, and no unit is disputed.\n\n- **1.** x.grp.nilpotent.central-series.10 (closing remark); error. \"The top factor of the upper series is never cyclic unless it is trivial\" is false for $c = 1$ (take $C_2$). Answer: fixed: the remark now has the hypothesis $c \\ge 2$ and says that for $c = 1$ the top factor can be cyclic, as in $C_2$; the script asserts the $C_2$ case and instances of (c).\n- **2.** x.grp.nilpotent.central-series.07 (last paragraph of the solution); error. \"When $Z_2/Z_1$ is cyclic the argument is correct\" is false, since step (5) still fails for an $x$ whose coset is not a generator (in $D_8$, $x = r^4$). Answer: fixed: the argument is now run with a generator $x_0 Z_1$, shows that $x_0$ commutes with $Z_2$, and concludes from $Z_2 = \\langle x_0 \\rangle Z_1$; the $D_8$ instance is given, and the script asserts it.\n- **3.** grp.nilpotent.false-perfect-has-trivial-centre (witness); gap. The centre of $SL_2(\\mathbb{F}_5)$ was justified by citing the centre of $GL_2$, which does not determine the centre of a subgroup. Answer: fixed: the citation is replaced by a direct argument (a matrix commuting with $t_1$ and $u_1$ is scalar, and $\\alpha^2 = 1$ gives $\\alpha = \\pm 1$); the script asserts that the matrices over $\\mathbb{F}_5$ commuting with $t_1$ and $u_1$ are exactly the scalars, and the order $480$ of $GL_2(\\mathbb{F}_5)$ with its determinant values.\n- **4.** x.grp.nilpotent.central-series.05 (statement); unclear. The blank was not determined ($[x, g]^h [x, h]$ is also correct), and \"the two equalities on each side\" was hard to parse. Answer: fixed: the statement now says that the blank is obtained by using only that $[x, g]$ is central and asks for a reason for each of the three equalities; the solution names the other route.\n- **5.** x.grp.nilpotent.central-series.14 (answer); nit. The answer is not unique. Answer: fixed: the answer accepts any group of order $24$ with the properties, says what the marker checks ($\\lvert G \\rvert = 24$, $Z_1 \\ne 1$, $Z_1 \\ne Z_2$, $Z_3 = Z_2 \\ne G$), and names $\\mathrm{Dic}_6$ and $C_3 \\rtimes D_4$ besides $D_{12}$; the solution adds what the bound forces on any example. The script asserts the three groups.\n- **6.** x.grp.nilpotent.central-series.15, part (e); unclear. The qualifier answered the question, and (b) to (d) are only defined once a series stops. Answer: fixed: (e) now asks to show that (a) can fail and that (b), (c), (d) hold whenever the series they mention stop changing; the solution says which index each proof uses.\n- **7.** Check marks on Exercises 3, 10, 14 and 17, and the Check record; unclear. The record said the script asserts \"the answers\" to Exercises 14 and 17, while their general parts and the minimality in 14 cannot be asserted by a script. Answer: fixed in the record: the mark `script` is kept on these units because every concrete claim about a named group in them is asserted, and the Script paragraph below now says, unit by unit, which parts are asserted and which (general statements, and the claim that no group of order below $24$ works) are argued only. The script was extended to assert the new concrete claims of Exercises 10, 14 and 17.\n- **8.** Techniques in this lesson (last sentence); nit. \"Exercises 1, 3 and 14 use none of these techniques\" contradicted the entry for [[tech.iterate-until-the-chain-stabilises]]. Answer: fixed: that entry now says that Exercise 14 cites the result of Exercise 15 without making the move.\n- **9.** x.grp.nilpotent.central-series.08, solution (a); gap. (C5) was stated only for the first argument. Answer: fixed: (C5) now reads \"if $H \\le H_1$ and $K \\le K_1$ then $[H, K] \\le [H_1, K_1]$\", with its reason, and the solution says which inclusion is used in each argument.\n- **10.** x.grp.nilpotent.central-series.07 (solution); gap. Step (4) is the universal property of the quotient, not the first isomorphism theorem. Answer: fixed: it now cites [[grp.homs.quotient-universal-property]].\n- **11.** grp.nilpotent.eg-series-of-small-p-groups, grp.nilpotent.false-centre-is-fully-invariant, x.grp.nilpotent.central-series.02, x.grp.nilpotent.central-series.16 (notation for the identity); nit. Answer: fixed: in $Q_8$ the identity is said to be written $1$ and the trivial subgroup is written $\\lbrace 1 \\rbrace$ (in the example and in Exercise 2); the witness writes $C_2 = \\lbrace e, z \\rbrace$ and $(e, t^a)$; Exercise 16 says that $\\mathbb{Z}$ is written additively and writes $\\lbrace 0 \\rbrace$.\n- **12.** grp.nilpotent.pair-d4-and-s3, grp.nilpotent.false-perfect-has-trivial-centre, grp.nilpotent.eg-where-the-series-stall, grp.nilpotent.eg-series-that-never-stop (terms used before they are defined); nit. Answer: fixed: the opening paragraph now defines $D_n$ (order $2n$) and $V_4$; [[grp.nilpotent.grun-lemma]] defines \"perfect\"; the pair's reveal says that $Z_i$ and $\\gamma_j$ are defined below and what they are.\n- **13.** grp.nilpotent.eg-series-of-small-p-groups and grp.nilpotent.lower-centralises-upper.proof-induct-through-the-centre (the letter $c$); nit. Answer: fixed: the corner entry of a Heisenberg matrix is now $z$, and the commutator $[a, x]$ in the proof is now $w$.\n- **14.** grp.nilpotent.eg-series-that-never-stop and x.grp.nilpotent.central-series.12 (\"$r^{\\mp 2^i t}$\", and the start of the induction); nit. Answer: fixed: both now say $e$ or $r^{-2^i t}$, by the first two formulas, with $t = -1$, $g = s$ giving the generator; the induction in the example on $D_\\infty$ now starts from $\\gamma_2$, found separately, with step $i \\ge 2$.\n- **15.** grp.nilpotent.eg-series-of-small-p-groups ($D_8$); gap. $\\gamma_2 = \\langle r^2 \\rangle$ had no reason. Answer: fixed: the quotient by $\\langle r^2 \\rangle$ has order $4$ and exponent $2$, and $[r^{-1}, s] = r^2$; the script asserts both.\n- **16.** grp.nilpotent.false-upper-equals-lower (no witness of order at most $15$); nit. Orders $9$ to $15$ were ruled out by a theorem of a later lesson. Answer: fixed: the paragraph now uses the list of groups of order at most $15$ ([[grp.classification.order-up-to-15]]) and the series computed in this lesson ($D_5$ and $D_7$ have trivial centre; $A_4$, $D_6$ and $\\mathrm{Dic}_3$ have upper series that stop below $G$); the script asserts these five facts.\n- **17.** x.grp.nilpotent.central-series.11 (solution); gap. The induction is strong induction. Answer: fixed: the solution now states the strong form and names the exponent $m = n - k$ at which the hypothesis is used.\n- **18.** grp.nilpotent.central-series.proof-pair-the-two-series (the comparison after it); nit. Proof B has one induction, the other is in the theorem it cites, and $G/Z(G)$ need not be smaller. Answer: fixed: \"Proof B and the theorem it rests on both induct through $G/Z(G)$\", on an index, and \"smaller\" is dropped.\n- **19.** x.grp.nilpotent.central-series.06 (solution on line G); nit. The charge of circularity depends on the proof of statement 2. Answer: fixed: the solution now leads with the non-sequitur and mentions circularity only relative to Proof A.\n- **20.** x.grp.nilpotent.central-series.17 (\"What else\", $D_{2^a}$); unclear. No range for $i$. Answer: fixed: $0 \\le i \\le a - 1$, with $Z_a = D_{2^a} = \\gamma_1$ separately; the script asserts it for $a \\le 5$.\n- **20b.** x.grp.nilpotent.central-series.17 (\"What else\", order $p^3$); gap. \"Its centre has order $p$\" had no reason. Answer: fixed: the centre is non-trivial in a $p$-group and $G/Z(G)$ is not cyclic, so $\\lvert Z(G) \\rvert = p$; the rest of the argument now cites its units. The script asserts it for $D_4$, $Q_8$, $H(3)$ and $H(5)$.\n- **21.** grp.nilpotent.series-of-products and grp.nilpotent.series-terms-characteristic, part 3 (index ranges); nit. Answer: fixed: $i \\ge 1$ for $\\gamma_i$ and $i \\ge 0$ for $Z_i$ throughout.\n- **22.** x.grp.nilpotent.central-series.12 (solution, upper series); gap. The normality of $\\langle r^{n/d} \\rangle$ was used without a word. Answer: fixed: it is normal because every $r^k$ commutes with it and every $r^k s$ inverts its elements.\n\n**Attack, round 2 (5 December 2026).** A second agent, given only the text, examined the $23$ units changed in round 1 (the pair; the theorems on homomorphisms, on products and Grün's lemma with its two proofs; the proof that $[\\gamma_i, Z_i] = 1$; Proof B of the theorem with the comparison after it; the examples of small $p$-groups and of series that never stop; the false statements on equal series, perfect groups and full invariance; Exercises 2, 5, 6, 7, 8, 10, 11, 12, 14, 15, 16 and 17), together with the conventions (C1) to (C5), the Techniques entry for [[tech.iterate-until-the-chain-stabilises]], this record and the front matter. It re-derived their proofs and solutions by hand and recomputed their concrete claims by brute force in its own scripts; in passing it also checked [[grp.nilpotent.eg-where-the-series-stall]] and Exercises 1, 9 and 13. It found every round-1 error and gap fixed and every concrete claim correct, and raised $4$ objections ($0$ errors, $0$ gaps, $1$ unclear, $3$ nits). All were fixed; none is open, and no unit is disputed.\n\n- **R2.1.** grp.nilpotent.central-series.proof-pair-the-two-series (the comparison after it); unclear. The round-1 fix said that both inductions use the hypothesis \"for $G$ and for $G/Z(G)$ at once\", but Proof B applies its hypothesis only to $G/Z(G)$; only the proof of [[grp.nilpotent.lower-centralises-upper]] uses it for both in one step. Answer: fixed: the paragraph now says that both induct on an index with a statement about all groups and both apply the hypothesis to $G/Z(G)$, Proof B to $G/Z(G)$ only and the theorem also to $G$ itself in the same step.\n- **R2.2.** grp.nilpotent.false-upper-equals-lower (heading of the minimality paragraph); nit. The paragraph was headed \"no group of order at most $8$\" but rules out every order below $16$. Answer: fixed: it is now headed \"No group of order below $16$ is a witness.\"\n- **R2.3.** x.grp.nilpotent.central-series.02 (statement); nit. The note on the notation of $Q_8$ stood between items (e) and (f) and broke the list. Answer: fixed: the note now follows the question, before item (a).\n- **R2.4.** grp.nilpotent.eg-series-of-small-p-groups (centres of $Q_8$ and $D_8$); nit. Both centres were stated without a reason. Answer: fixed: for $Q_8$, $-1 = i^2 = j^2$ commutes with the generators $i, j$, and $[i, j] = [j, k] = [k, i] = -1$ shows that no $\\pm i, \\pm j, \\pm k$ is central; for $D_8$, $r^k$ is central exactly when $r^{-2k} = e$, that is $k \\in \\lbrace 0, 4 \\rbrace$, and $[r^j s, r] = r^2 \\ne e$. The script asserts these commutators and the two centres.\n\nEvery unit is marked `attacked`; those whose concrete claims the script asserts are also marked `script`.\n\n**Script.** `checks/central_series.py` builds every group concretely (permutations composed right to left, the dihedral groups as pairs $(k, \\varepsilon)$ standing for $r^k s^\\varepsilon$, $Q_8$ as quaternions, $H(p)$, $SL_2(\\mathbb{F}_3)$ and $SL_2(\\mathbb{F}_5)$ as matrices, and direct products) and computes both series by brute force from the definitions. It first asserts the commutator rules (C1) to (C4) on every pair and triple of elements of $S_4$. It then asserts the concrete claims of the units marked `script`: the pair; the series of $Q_8$, $D_8$ (with the commutators that find their centres), and $H(p)$ for $p = 2, 3, 5, 7$ only; the series of $A_4$, $S_4$ and $D_6$ and the commutators used for them; the two non-central chains; the two images of a centre; and the witnesses to the six false statements, including the endomorphism of $C_2 \\times S_3$ on all $144$ pairs with its image, the decomposition of $D_6$, the kernel $\\langle r \\rangle$ of $g \\mapsto [r, g]$ in $D_4$, and the order, centre and perfection of $SL_2(\\mathbb{F}_5)$ with the commutators $[d, t_b]$ and $[d^{-1}, u_b]$ and the matrices commuting with $t_1$ and $u_1$. It also asserts the matrix product behind the rule for $H(p)$, the normal subgroups of $S_4$ inside $A_4$, and, for the false statement on equal series, that $D_5$, $D_7$, $A_4$, $D_6$ and $\\mathrm{Dic}_3$ have upper series that stop below the group. For the exercises it asserts: the answers to Exercises 1 (with $b^{-1}$, $b^2$ and that $b^2$ is the only element of order $2$), 2, 4, 7 (with the remark on $D_8$) and 12 (for $n = 1, \\dots, 40$, with the commutator formulas); in Exercise 3 only the witness of (d), since (a), (b), (c) and (e) are general statements, proved in the solution; in Exercise 10 part (a), the remark on $C_2$ and instances of (c) in six groups, (b) and (c) being general; in Exercise 14 the three examples $D_{12}$, $\\mathrm{Dic}_6$ and $C_3 \\rtimes D_4$, while the claim that no group of order below $24$ works is argued by the order bound and not asserted; in Exercise 17 part (a), the test of (c) on $D_4 \\times D_8$, the case $D_{2^a}$ for $a \\le 5$, four groups of order $p^3$ and the two groups of order $16$, while (b) and the proof in (c) are general. The mark `script` on these units means only that every concrete claim about a named group in them is asserted. It also checks instances only, which do not earn the mark `script`: Exercise 8 on all two-generated subgroups of $D_4$, $Q_8$, $S_4$ and $D_8$; Exercise 9 for $D_{2^k}$ with $k \\le 5$; Exercise 11 on six groups of orders $8$ to $32$; Exercise 13 on nine groups and $SL_2(\\mathbb{F}_3)$; and the lower series of $D_{64}$ as a finite shadow of $D_\\infty$.\n\n**Not checked by the script.** The minimality claims (in the false statements, in Exercise 4(b) and in Exercise 14) rest on cited classifications of small groups and on order bounds, argued in the text; the script asserts the facts about the named groups those arguments use, not that the lists are complete. Every proof, and every general claim (all $p$, all $n$, all groups), is checked by no one yet."
+    }
+  ],
+  "units": [
+    "grp.nilpotent.pair-d4-and-s3",
+    "grp.nilpotent.central-modulo-n",
+    "grp.nilpotent.central-series-definition",
+    "grp.nilpotent.upper-central-series",
+    "grp.nilpotent.lower-central-series",
+    "grp.nilpotent.central-series",
+    "grp.nilpotent.lower-centralises-upper",
+    "grp.nilpotent.series-terms-characteristic",
+    "grp.nilpotent.series-of-products",
+    "grp.nilpotent.grun-lemma",
+    "grp.nilpotent.central-modulo-n.proof-compare-cosets",
+    "grp.nilpotent.central-series-definition.proof-conjugate-by-commutators",
+    "grp.nilpotent.upper-central-series.proof-preimage-of-a-centre",
+    "grp.nilpotent.lower-central-series.proof-commutators-with-a-normal-subgroup",
+    "grp.nilpotent.central-series.proof-squeeze-any-central-series",
+    "grp.nilpotent.lower-centralises-upper.proof-induct-through-the-centre",
+    "grp.nilpotent.central-series.proof-pair-the-two-series",
+    "grp.nilpotent.series-terms-characteristic.proof-defined-by-words-and-by-centres",
+    "grp.nilpotent.series-of-products.proof-componentwise-commutators",
+    "grp.nilpotent.grun-lemma.proof-commutator-map-is-a-homomorphism",
+    "grp.nilpotent.grun-lemma.proof-centralise-the-derived-subgroup",
+    "grp.nilpotent.eg-series-of-small-p-groups",
+    "grp.nilpotent.eg-where-the-series-stall",
+    "grp.nilpotent.eg-abelian-factors-not-central",
+    "grp.nilpotent.eg-image-of-the-upper-series",
+    "grp.nilpotent.eg-series-that-never-stop",
+    "grp.nilpotent.false-upper-equals-lower",
+    "grp.nilpotent.false-upper-series-reaches-1-or-g",
+    "grp.nilpotent.false-lower-series-reaches-g-or-1",
+    "grp.nilpotent.false-perfect-has-trivial-centre",
+    "grp.nilpotent.false-centre-is-fully-invariant",
+    "grp.nilpotent.false-grun-without-perfect",
+    "x.grp.nilpotent.central-series.01",
+    "x.grp.nilpotent.central-series.02",
+    "x.grp.nilpotent.central-series.03",
+    "x.grp.nilpotent.central-series.04",
+    "x.grp.nilpotent.central-series.05",
+    "x.grp.nilpotent.central-series.06",
+    "x.grp.nilpotent.central-series.07",
+    "x.grp.nilpotent.central-series.08",
+    "x.grp.nilpotent.central-series.09",
+    "x.grp.nilpotent.central-series.10",
+    "x.grp.nilpotent.central-series.11",
+    "x.grp.nilpotent.central-series.12",
+    "x.grp.nilpotent.central-series.13",
+    "x.grp.nilpotent.central-series.14",
+    "x.grp.nilpotent.central-series.15",
+    "x.grp.nilpotent.central-series.16",
+    "x.grp.nilpotent.central-series.17"
+  ]
+}

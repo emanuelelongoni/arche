@@ -1,0 +1,18 @@
+id: grp.actions.decomposition-into-transitive-actions
+kind: statement
+cluster: actions
+status: draft
+body: |-
+  **Proposition (every action is a disjoint union of transitive actions).** Let $G$ act on $X$.
+
+  1. Each orbit $O$ is carried to itself: $g \cdot O = O$ for every $g \in G$, where $g \cdot O = \lbrace g \cdot y : y \in O \rbrace$.
+  2. So the rule $(g, y) \mapsto g \cdot y$, for $y \in O$, is an action of $G$ on $O$, and that action is transitive.
+  3. $X$ is the disjoint union of its orbits, and the action on $X$ is made of these transitive actions side by side: to know where $g$ sends $y$, it is enough to know the action on the orbit of $y$.
+  4. Conversely, if $G$ acts transitively on each of a family of pairwise disjoint sets $X_i$, then defining $g \cdot y$ by the action on the $X_i$ that contains $y$ gives an action of $G$ on the union, and its orbits are exactly the sets $X_i$.
+
+  So transitive actions are the building blocks: questions about an action can be asked orbit by orbit.
+source:
+  path: lessons/groups/actions/03-transitive-and-regular.md
+  first: 158
+  last: 167
+references: []

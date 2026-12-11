@@ -1,0 +1,31 @@
+id: x.grp.order.chains-and-antichains.01.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  **Answer.** Divisors of $12$: maximal chains $\lbrace 1, 2, 4, 12 \rbrace$, $\lbrace 1, 2, 6, 12 \rbrace$, $\lbrace 1, 3, 6, 12 \rbrace$; height $3$; width $2$; largest antichains $\lbrace 2, 3 \rbrace$, $\lbrace 3, 4 \rbrace$, $\lbrace 4, 6 \rbrace$. Divisors of $30$: six maximal chains $\lbrace 1, p, pq, 30 \rbrace$, one for each ordering $p, q, r$ of the primes $2, 3, 5$; height $3$; width $3$; largest antichains $\lbrace 2, 3, 5 \rbrace$ and $\lbrace 6, 10, 15 \rbrace$.
+
+  *Divisors of $12$.* The covers are $1 \lessdot 2$, $1 \lessdot 3$, $2 \lessdot 4$, $2 \lessdot 6$, $3 \lessdot 6$, $4 \lessdot 12$, $6 \lessdot 12$ ([[grp.order.eg-hasse-diagrams]]). A maximal chain of a finite poset runs from a minimal element to a maximal element through covers: if its least element were not minimal, or its greatest not maximal, or two consecutive elements not a cover, an element could be added. Here the only minimal element is $1$ and the only maximal one $12$, and the upward paths of covers from $1$ to $12$ are the three listed. Each has $4$ elements, so the height is $3$. The elements $1$ and $12$ are comparable with everything. Among $2, 3, 4, 6$ the comparable pairs are $2 \mid 4$, $2 \mid 6$, $3 \mid 6$, so the incomparable pairs are $\lbrace 2, 3 \rbrace$, $\lbrace 3, 4 \rbrace$, $\lbrace 4, 6 \rbrace$, and no three are pairwise incomparable, since each element is in at most two of these pairs and no three pairs form a triangle. So the width is $2$. As a check, the two chains $\lbrace 1, 2, 4, 12 \rbrace$ and $\lbrace 3, 6 \rbrace$ cover all six divisors, and an antichain meets each chain at most once.
+
+  *Divisors of $30$.* A divisor is a product of a subset of $\lbrace 2, 3, 5 \rbrace$, and divisibility is inclusion of these subsets ([[x.grp.order.poset.02]]). A cover adds one prime, so a maximal chain adds the three primes one at a time, in one of $3! = 6$ orders. Height $3$. The antichain $\lbrace 2, 3, 5 \rbrace$ has three elements. The chains $\lbrace 1, 2, 6, 30 \rbrace$, $\lbrace 3, 15 \rbrace$, $\lbrace 5, 10 \rbrace$ cover all eight divisors, so no antichain has four elements: width $3$. An antichain of three avoids $1$ and $30$. If it contains a prime $p$, its other two elements are not multiples of $p$, so they lie in $\lbrace q, r, qr \rbrace$ for the other two primes $q, r$, where the only incomparable pair is $\lbrace q, r \rbrace$: this gives $\lbrace 2, 3, 5 \rbrace$. If it contains no prime, it is $\lbrace 6, 10, 15 \rbrace$.
+source:
+  path: lessons/groups/order/06-chains-and-antichains.md
+  first: 477
+  last: 494
+solves: x.grp.order.chains-and-antichains.01
+techniques:
+- atom: tech.read-the-hasse-diagram
+  citation: '[[tech.read-the-hasse-diagram]]: maximal chains are read as upward paths of covers, and the
+    comparable pairs off the diagram.'
+references:
+- grp.order.eg-hasse-diagrams
+- grp.order.eg-height-and-width
+- tech.read-the-hasse-diagram
+- x.grp.order.poset.02
+annotations:
+  technique_note:
+  - '[[tech.read-the-hasse-diagram]]: maximal chains are read as upward paths of covers, and the comparable
+    pairs off the diagram.'
+  related_uses:
+  - '[[grp.order.eg-height-and-width]], which covers subgroup posets by chains in the same way; Exercise
+    6, which counts the maximal chains of all divisor posets $p^a q^b$.'

@@ -1,0 +1,30 @@
+id: x.grp.zoo.dihedral-group-of-order-8.03.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** (a) False. (b) True. (c) False.
+
+  (a) If $D_4 = H \times K$ internally, with $H$, $K$ proper and non-trivial, then $|H||K| = 8$, so the orders are $2$ and $4$. Groups of order $2$ and $4$ are abelian, and elements of $H$ commute with elements of $K$ in an internal direct product, so $D_4$ would be abelian. It is not: $rs \ne sr$.
+
+  (b) A proper subgroup has order $1$, $2$ or $4$ by Lagrange's theorem, and every group of order at most $4$ is abelian (cyclic of prime order, or of order $4$, which is $C_4$ or $V_4$).
+
+  (c) $D_4$ has two elements of order $4$, $r$ and $r^3$. $Q_8$ has six, $\pm i, \pm j, \pm k$ ([[grp.zoo.q8]]). An isomorphism preserves the order of each element, so this count is a second proof that $D_4 \not\cong Q_8$; the count of elements of order $2$ ($5$ against $1$) is another.
+source:
+  path: lessons/groups/zoo/06-dihedral-group-of-order-8.md
+  first: 521
+  last: 544
+solves: x.grp.zoo.dihedral-group-of-order-8.03
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: '[[tech.distinguish-by-an-invariant]] in (c).'
+references:
+- grp.classification.order-8
+- grp.zoo.q8
+- tech.distinguish-by-an-invariant
+annotations:
+  technique_note:
+  - '[[tech.distinguish-by-an-invariant]] in (c).'
+  related_uses:
+  - The five groups of order $8$ are told apart by their element-order counts in [[grp.classification.order-8]];
+    the comparison of $D_4$ with $Q_8$ is made in full in [[grp.zoo.q8]].

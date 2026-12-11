@@ -1,0 +1,23 @@
+id: grp.zoo.heisenberg-p-data-sheet
+kind: statement
+cluster: zoo
+status: draft
+body: |-
+  **Theorem (data sheet of $H_p$).** Let $p$ be a prime and let $Z_0 = \lbrace U(0, 0, z) : z \in \mathbb{F}_p \rbrace$, the matrices whose only free entry is the corner.
+
+  1. *Commutators.* $[U(a, b, c),\, U(a', b', c')] = U(0,\ 0,\ ab' - a'b)$. Every commutator lies in $Z_0$.
+  2. *Centre.* $Z(H_p) = Z_0$, cyclic of order $p$.
+  3. *Derived subgroup.* $H_p' = Z_0$. So the centre and the derived subgroup coincide.
+  4. *Central quotient.* $U(a, b, c) \mapsto (a, b)$ induces an isomorphism $H_p / Z_0 \cong \mathbb{F}_p^2 \cong C_p \times C_p$.
+  5. *Classes.* The $p$ elements of $Z_0$ are classes of size $1$. The class of an element $x \notin Z_0$ is the coset $x Z_0$, of size $p$. So $H_p$ has $p + (p^3 - p)/p = p^2 + p - 1$ conjugacy classes.
+source:
+  path: lessons/groups/zoo/12-small-nonabelian-semidirect-products.md
+  first: 245
+  last: 253
+references: []
+relations:
+- relation: illuminates
+  target: grp.pgroups.order-p-cubed
+  reason: Centre equal to the derived subgroup, of order p, with quotient C_p x C_p, is what every non-abelian
+    group of order p^3 has; Exercise 16 shows that together with exponent p it determines the Heisenberg
+    group.

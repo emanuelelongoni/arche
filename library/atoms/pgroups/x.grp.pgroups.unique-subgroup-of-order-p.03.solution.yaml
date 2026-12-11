@@ -1,0 +1,43 @@
+id: x.grp.pgroups.unique-subgroup-of-order-p.03.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** (a) False. (b) True. (c) False. (d) True. (e) False.
+
+  (a) $Q_8$: its abelian subgroups are its five proper subgroups, all cyclic, and $Q_8$ is not abelian.
+
+  (b) The maximal subgroups of a $p$-group are its subgroups of index $p$ ([[grp.pgroups.maximal-subgroups]]), and a $p$-group with at most one maximal subgroup is cyclic ([[grp.pgroups.cyclic-iff-one-maximal]]).
+
+  (c) $D_4$: its centre $\lbrace e, r^2 \rbrace$ is cyclic and it has five involutions. Another witness is $M_{16}$, with cyclic centre $\langle x^2 \rangle$ of order $4$ and three involutions.
+
+  (d) Suppose $G$ has exactly one subgroup $P$ of order $p$. The centre is an abelian subgroup, so it is cyclic ([[grp.pgroups.every-abelian-subgroup-cyclic]]). It is not trivial ([[grp.pgroups.centre-nontrivial]]), so it contains a subgroup of order $p$, which must be $P$. An element of order $p$ generates a subgroup of order $p$, that is $P$, so it lies in $P \subseteq Z(G)$. Conversely, suppose $Z(G)$ is cyclic and contains every element of order $p$. Then the elements of order $p$ of $G$ are those of the cyclic group $Z(G)$, which is not trivial; it has $p - 1$ of them. So $G$ has $(p-1)/(p-1) = 1$ subgroup of order $p$.
+
+  (e) The part about subgroups is true (Step 1 of Proof A). The part about quotients is false: $Q_8 / \lbrace \pm 1 \rbrace \cong V_4$ has three subgroups of order $2$. More generally no quotient of $Q_{2^n}$ by a non-trivial normal subgroup, other than those of order at most $2$, has one involution ([[grp.pgroups.generalised-quaternion-properties]], part 5).
+source:
+  path: lessons/groups/pgroups/12-unique-subgroup-of-order-p.md
+  first: 535
+  last: 564
+solves: x.grp.pgroups.unique-subgroup-of-order-p.03
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]] for the witnesses in (a), (c) and (e): $Q_8$ and $D_4$
+    are tried before anything larger. Parts (b) and (d) apply statements directly.'
+references:
+- grp.extensions.false-every-abelian-subgroup-cyclic-suffices
+- grp.pgroups.centre-nontrivial
+- grp.pgroups.cyclic-iff-one-maximal
+- grp.pgroups.every-abelian-subgroup-cyclic
+- grp.pgroups.false-unique-involution-cyclic
+- grp.pgroups.generalised-quaternion-properties
+- grp.pgroups.maximal-subgroups
+- grp.pgroups.minimal-normal-order-p
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]] for the witnesses in (a), (c) and (e): $Q_8$ and $D_4$ are
+    tried before anything larger. Parts (b) and (d) apply statements directly.'
+  related_uses:
+  - '[[grp.pgroups.false-unique-involution-cyclic]]; [[grp.extensions.false-every-abelian-subgroup-cyclic-suffices]],
+    where (a) is the reason a group with all abelian subgroups cyclic need not have cyclic Sylow subgroups;
+    [[grp.pgroups.minimal-normal-order-p]], whose part 3 is about $p$-groups with cyclic centre.'

@@ -1,0 +1,34 @@
+id: grp.actions.orbit-counting.proof-reduce-to-one-orbit
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof B: reduce to one orbit.**
+
+  *Idea.* Both sides add up over the orbits: the number of orbits because it counts them, and the number of points fixed by $g$ because each orbit is carried to itself. So it is enough to show that in a transitive action the fixed points add up to $|G|$, and there every point has a stabiliser of order $|G| / |X|$.
+
+  *Splitting.* Let $O_1, \dots, O_N$ be the orbits. Each is carried to itself by every element of $G$, and $G$ acts transitively on each ([[grp.actions.decomposition-into-transitive-actions]]). The orbits are disjoint and cover $X$, so for each $g$ the set $\mathrm{Fix}(g)$ is the disjoint union of the sets $\mathrm{Fix}(g) \cap O_i$, and $\mathrm{Fix}(g) \cap O_i$ is the set of points fixed by $g$ in the action on $O_i$. Hence
+
+  $$\sum_{g \in G} |\mathrm{Fix}(g)| = \sum_{i=1}^{N} \ \sum_{g \in G} |\mathrm{Fix}(g) \cap O_i| ,$$
+
+  and it is enough to show that each inner sum equals $|G|$.
+
+  *The transitive case.* Let $G$ act transitively on a finite set $O$. The inner sum counts the pairs $(g, x) \in G \times O$ with $g \cdot x = x$, sorted by $g$; sorted by $x$ it is $\sum_{x \in O} |G_x|$. Every point has orbit $O$, so [[grp.actions.orbit-stabiliser-finite-count]] gives $|G_x| = |G| / |O|$ for every $x \in O$, and the sum is $|O| \cdot |G| / |O| = |G|$. $\blacksquare$
+source:
+  path: lessons/groups/actions/10-orbit-counting.md
+  first: 203
+  last: 218
+cited_uses:
+- atom: grp.actions.decomposition-into-transitive-actions
+  citation: '[[grp.actions.decomposition-into-transitive-actions]], [[grp.actions.orbit-stabiliser]].'
+- atom: grp.actions.orbit-stabiliser-finite-count
+  citation: '[[grp.actions.decomposition-into-transitive-actions]], [[grp.actions.orbit-stabiliser-finite-count]].'
+legacy_target: grp.actions.orbit-counting
+references:
+- grp.actions.decomposition-into-transitive-actions
+- grp.actions.orbit-stabiliser-finite-count
+annotations:
+  uses_note:
+  - '[[grp.actions.decomposition-into-transitive-actions]], [[grp.actions.orbit-stabiliser-finite-count]].'
+  packaging:
+  - 'Direct: reduction to the transitive case, which is a count in two ways.'

@@ -1,0 +1,43 @@
+id: grp.linear.triangular-and-diagonal-groups.proof-stabilise-the-standard-flag
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  **Proof that $B_n$, $B_n^-$, $U_n$ and $T_n$ are subgroups.**
+
+  *Idea.* Read "upper triangular" as "carries each $V_j$ into itself" and "unitriangular" as "moves each vector of $V_j$ only by a vector of $V_{j-1}$". Both conditions are kept by composites and inverses of invertible maps.
+
+  *The flag description.* Column $j$ of $A$ is $Ae_j$. The matrix $A$ is upper triangular exactly when $Ae_j$ has zero entries below row $j$, that is, $Ae_j \in V_j$, for every $j$. Since $V_j$ is spanned by $e_1, \dots, e_j$ and $e_i \in V_i \subseteq V_j$ for $i \le j$, this is the same as $AV_j \subseteq V_j$ for every $j$. Similarly, $A$ is upper unitriangular exactly when $Ae_j - e_j \in V_{j-1}$ for every $j$, which is the same as $(A - I)V_j \subseteq V_{j-1}$ for every $j$.
+
+  *$B_n(F)$.* $I$ carries each $V_j$ into itself. If $A, A'$ carry each $V_j$ into itself then so does $AA'$. If $A$ is invertible and $AV_j \subseteq V_j$, then $AV_j = V_j$, because $A$ is injective, so $AV_j$ has the same dimension as $V_j$ (linear algebra); applying $A^{-1}$ gives $V_j = A^{-1}V_j$. So $A^{-1} \in B_n(F)$. By the subgroup test ([[grp.foundations.subgroup]]), $B_n(F) \le GL_n(F)$.
+
+  *$U_n(F)$.* $U_n(F) \subseteq B_n(F) \subseteq GL_n(F)$, and $I \in U_n(F)$. Let $A, A' \in U_n(F)$ and $v \in V_j$. Then
+
+  $$AA'v - v = A(A'v - v) + (Av - v).$$
+
+  Here $A'v - v \in V_{j-1}$, and $A$ carries $V_{j-1}$ into itself, so the first term lies in $V_{j-1}$; the second lies in $V_{j-1}$ because $A \in U_n(F)$. So $AA' \in U_n(F)$. For the inverse, $A^{-1}v - v = -A^{-1}(Av - v) \in A^{-1}V_{j-1} = V_{j-1}$, using what was shown for $B_n(F)$. So $A^{-1} \in U_n(F)$.
+
+  *$T_n(F)$.* $I$ is diagonal, so $I \in T_n(F)$. $\mathrm{diag}(t_1, \dots, t_n)\, \mathrm{diag}(t'_1, \dots, t'_n) = \mathrm{diag}(t_1t'_1, \dots, t_nt'_n)$, and the inverse of $\mathrm{diag}(t_1, \dots, t_n)$ is $\mathrm{diag}(t_1^{-1}, \dots, t_n^{-1})$. Both are diagonal, so $T_n(F) \le GL_n(F)$.
+
+  *$B_n^-(F)$.* A matrix is lower triangular exactly when its transpose is upper triangular. Transposing reverses products, $(AA')^T = A'^T A^T$, and $(A^{-1})^T = (A^T)^{-1}$, because $A^T (A^{-1})^T = (A^{-1}A)^T = I$. $I$ is lower triangular, so $I \in B_n^-(F)$. If $A, A' \in B_n^-(F)$ then $(AA')^T = A'^T A^T \in B_n(F)$ and $(A^{-1})^T = (A^T)^{-1} \in B_n(F)$; that is, $AA', A^{-1} \in B_n^-(F)$.
+
+  *The remaining claims.* A matrix that is both upper and lower triangular is diagonal, so $B_n(F) \cap B_n^-(F) = T_n(F)$; and $U_n(F)$ and $T_n(F)$ are subgroups contained in $B_n(F)$. $\blacksquare$
+
+
+  The entries can also be multiplied out directly: $(AA')_{ij} = \sum_k a_{ik} a'_{kj}$, and when both are upper triangular every term with $k < i$ or $k > j$ is $0$. That route is shorter for closure under products and longer for inverses; the flag route treats both at once and is the one that shows why the subgroups are there.
+source:
+  path: lessons/groups/linear/01-gl-and-sl.md
+  first: 257
+  last: 282
+cited_uses:
+- atom: grp.foundations.subgroup
+  citation: '[[grp.foundations.subgroup]]; dimension of subspaces and the determinant of a triangular
+    matrix.'
+legacy_target: grp.linear.triangular-and-diagonal-groups
+references:
+- grp.foundations.subgroup
+annotations:
+  uses_note:
+  - '[[grp.foundations.subgroup]]; dimension of subspaces and the determinant of a triangular matrix.'
+  packaging:
+  - Direct.

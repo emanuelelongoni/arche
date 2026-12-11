@@ -1,0 +1,29 @@
+id: x.grp.zoo.cyclic-groups-and-integers.12.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  Let $G$ be such a group and suppose $G$ is not trivial. Choose $g \ne e$. Then $\langle g \rangle$ is a subgroup other than $\lbrace e \rbrace$, so $\langle g \rangle = G$, and $G$ is cyclic.
+
+  By [[grp.foundations.cyclic-classification]], $G$ is isomorphic to $\mathbb{Z}$ or to $\mathbb{Z}/n$ for some $n \ge 2$, and an isomorphism carries subgroups to subgroups. $\mathbb{Z}$ has the subgroup $2\mathbb{Z}$, which is neither $\lbrace 0 \rbrace$ nor $\mathbb{Z}$, since it contains $2$ and not $1$. So $G \cong \mathbb{Z}/n$. By [[grp.zoo.cn-subgroup-lattice]], $\mathbb{Z}/n$ has one subgroup for each positive divisor of $n$. It has exactly two subgroups exactly when $n$ has exactly two positive divisors, $1$ and $n$, that is when $n$ is prime.
+
+  Conversely the trivial group and $\mathbb{Z}/p$ for $p$ prime do have only these two subgroups, by the same count. $\blacksquare$
+source:
+  path: lessons/groups/zoo/01-cyclic-groups-and-integers.md
+  first: 764
+  last: 781
+solves: x.grp.zoo.cyclic-groups-and-integers.12
+techniques: []
+references:
+- grp.classification.order-up-to-7
+- grp.foundations.cyclic-classification
+- grp.homs.simple-group
+- grp.zoo.cn-subgroup-lattice
+annotations:
+  technique_note:
+  - None from the registry. The solution reduces to the two models of a cyclic group and reads the count
+    of subgroups off the lattice theorem.
+  related_uses:
+  - Groups of prime order are cyclic, [[grp.classification.order-up-to-7]]; groups whose only normal subgroups
+    are the trivial subgroup and the whole group are the simple groups, [[grp.homs.simple-group]], and
+    the abelian simple groups are exactly the $\mathbb{Z}/p$ by this exercise.

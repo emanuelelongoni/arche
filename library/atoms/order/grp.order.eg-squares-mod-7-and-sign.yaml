@@ -1,0 +1,14 @@
+id: grp.order.eg-squares-mod-7-and-sign
+kind: example
+cluster: order
+status: draft
+body: |-
+  **Example (canonical factorisation of squaring modulo $7$ and of the sign).** Let $U = \lbrace 1, 2, 3, 4, 5, 6 \rbrace$ be the group of units modulo $7$ and $f(x) = x^2$. The squares are $1^2 = 1$, $2^2 = 4$, $3^2 = 9 \equiv 2$, $4^2 = 16 \equiv 2$, $5^2 = 25 \equiv 4$, $6^2 = 36 \equiv 1$. So the image is $\lbrace 1, 2, 4 \rbrace$, the classes of the kernel are the fibres $\lbrace 1, 6 \rbrace$, $\lbrace 3, 4 \rbrace$, $\lbrace 2, 5 \rbrace$, and $\beta$ sends them to $1$, $2$, $4$. Here $x^2 = y^2$ exactly when $y = x$ or $y = 7 - x$, so the kernel relation is "$y = \pm x$". Squaring is a homomorphism of $U$, with kernel the subgroup $\lbrace 1, 6 \rbrace$, and each fibre is a coset of it: $\lbrace 3, 4 \rbrace = 3 \cdot \lbrace 1, 6 \rbrace$. The count reads $6 = 2 + 2 + 2$.
+
+  The sign map $S_3 \to \lbrace 1, -1 \rbrace$ ([[grp.permutations.sign]]) has image $\lbrace 1, -1 \rbrace$ and two fibres: $A_3 = \lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$ over $1$ and the three transpositions over $-1$. The canonical factorisation is the bijection $S_3/A_3 \to \lbrace 1, -1 \rbrace$, followed by the inclusion, which here is the identity because the sign is surjective.
+source:
+  path: lessons/groups/order/03-well-defined-map.md
+  first: 355
+  last: 359
+references:
+- grp.permutations.sign

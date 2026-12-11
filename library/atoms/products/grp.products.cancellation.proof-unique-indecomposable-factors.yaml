@@ -1,0 +1,52 @@
+id: grp.products.cancellation.proof-unique-indecomposable-factors
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof B of cancellation: compare the indecomposable factors.**
+
+  *Idea.* Break every group into indecomposable pieces. The Krull–Remak–Schmidt theorem says the pieces of a finite group are determined up to isomorphism and order. The pieces of $A \times G$ are those of $A$ together with those of $G$; remove the pieces of $G$.
+
+  Call a non-trivial group *indecomposable* if it is not the internal direct product of two non-trivial normal subgroups ([[grp.series.indecomposable-group]]). Every non-trivial finite group is an internal direct product of finitely many indecomposable subgroups ([[grp.series.direct-decomposition-exists]]); for finite groups this is an induction on the order, since a group that is not indecomposable is the product of two non-trivial normal subgroups of smaller order. The trivial group is the product of no factors.
+
+  *Part 1.* Write $A = A_1 \times \dots \times A_r$, $G = G_1 \times \dots \times G_s$, $B = B_1 \times \dots \times B_t$ and $H = H_1 \times \dots \times H_u$, all internally, with every factor indecomposable. In the external product $A \times G$, the subgroups $A_i \times 1$ and $1 \times G_j$ are normal, isomorphic to $A_i$ and $G_j$, independent and generate it; so $A \times G$ is their internal direct product ([[grp.products.internal-product-of-many]]), a decomposition into indecomposable factors. Do the same for $B \times H$ and carry its decomposition into $A \times G$ by the given isomorphism. The Krull–Remak–Schmidt theorem ([[grp.series.krull-remak-schmidt]]) says that two decompositions of one finite group into indecomposable factors have the same number of factors, isomorphic in pairs after renumbering. So the list $A_1, \dots, A_r, G_1, \dots, G_s$ and the list $B_1, \dots, B_t, H_1, \dots, H_u$ agree up to isomorphism and order. Applied to $G$ and its decomposition carried over from $H \cong G$, the same theorem makes the lists $G_1, \dots, G_s$ and $H_1, \dots, H_u$ agree up to isomorphism and order. Think of each list as a multiset of isomorphism types, each type counted with its multiplicity. The first comparison says the multiset of $A_1, \dots, A_r, G_1, \dots, G_s$ equals that of $B_1, \dots, B_t, H_1, \dots, H_u$, and the second that the multisets of the $G_j$ and of the $H_j$ are equal; subtracting multiplicities, the lists $A_1, \dots, A_r$ and $B_1, \dots, B_t$ agree up to isomorphism and order, so $r = t$ and $A_i \cong B_{\pi(i)}$ for a permutation $\pi$. By [[grp.products.internal-product-of-many]], $A \cong A_1 \times \dots \times A_r$ and $B \cong B_1 \times \dots \times B_t$ as external products. Reordering the factors of the second (part 1 of [[grp.products.product-commutative-associative]], with part 2 to regroup) gives $B \cong B_{\pi(1)} \times \dots \times B_{\pi(r)}$, and replacing each factor by an isomorphic one (part 4) gives $A \cong B$.
+
+  *Part 2.* If $A^n \cong B^n$, the list for $A^n$ is the list $A_1, \dots, A_r$ repeated $n$ times, and that for $B^n$ is $B_1, \dots, B_t$ repeated $n$ times. They agree up to isomorphism and order, so each isomorphism type occurs among the $A_i$ exactly $1/n$ as often as in the long list, and the same for the $B_j$; so the lists $A_1, \dots, A_r$ and $B_1, \dots, B_t$ agree, and $A \cong B$. $\blacksquare$
+source:
+  path: lessons/groups/products/04-homs-and-automorphisms-of-products.md
+  first: 488
+  last: 503
+cited_uses:
+- atom: grp.products.internal-product-of-many
+  citation: '[[grp.series.indecomposable-group]], [[grp.series.direct-decomposition-exists]], [[grp.series.krull-remak-schmidt]],
+    [[grp.products.internal-product-of-many]], [[grp.products.product-commutative-associative]].'
+- atom: grp.products.product-commutative-associative
+  citation: '[[grp.series.indecomposable-group]], [[grp.series.direct-decomposition-exists]], [[grp.series.krull-remak-schmidt]],
+    [[grp.products.internal-product-of-many]], [[grp.products.product-commutative-associative]].'
+- atom: grp.series.direct-decomposition-exists
+  citation: '[[grp.series.indecomposable-group]], [[grp.series.direct-decomposition-exists]], [[grp.series.krull-remak-schmidt]],
+    [[grp.products.internal-product-of-many]], [[grp.products.product-commutative-associative]].'
+- atom: grp.series.indecomposable-group
+  citation: '[[grp.series.indecomposable-group]], [[grp.series.direct-decomposition-exists]], [[grp.series.krull-remak-schmidt]],
+    [[grp.products.internal-product-of-many]], [[grp.products.product-commutative-associative]].'
+- atom: grp.series.krull-remak-schmidt
+  citation: '[[grp.series.indecomposable-group]], [[grp.series.direct-decomposition-exists]], [[grp.series.krull-remak-schmidt]],
+    [[grp.products.internal-product-of-many]], [[grp.products.product-commutative-associative]].'
+legacy_target: grp.products.cancellation
+references:
+- grp.products.internal-product-of-many
+- grp.products.product-commutative-associative
+- grp.series.direct-decomposition-exists
+- grp.series.indecomposable-group
+- grp.series.krull-remak-schmidt
+annotations:
+  uses_note:
+  - '[[grp.series.indecomposable-group]], [[grp.series.direct-decomposition-exists]], [[grp.series.krull-remak-schmidt]],
+    [[grp.products.internal-product-of-many]], [[grp.products.product-commutative-associative]].'
+  packaging:
+  - Direct, from a deep theorem.
+relations:
+- relation: uses
+  target: grp.series.krull-remak-schmidt
+  reason: The two lists of indecomposable factors of A x G and of B x H agree up to isomorphism and order
+    by that theorem, and removing the factors of G leaves those of A and B.

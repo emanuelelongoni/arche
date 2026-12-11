@@ -1,0 +1,42 @@
+id: x.grp.foundations.subgroup-lattice.14.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  (a) The right side $R = (H \vee K) \cap L$ is a subgroup. It contains $H$, because $H \subseteq H \vee K$ and $H \subseteq L$. It contains $K \cap L$, because $K \cap L \subseteq K \subseteq H \vee K$ and $K \cap L \subseteq L$. So $R$ contains the smallest subgroup containing $H$ and $K \cap L$, which is the left side ([[grp.foundations.subgroups-form-a-complete-lattice]]). The argument uses only the order, so the inclusion holds in every lattice.
+
+  (b) Take $H = \langle s \rangle$, $L = V_1 = \lbrace e, r^2, s, r^2 s \rbrace$ and $K = \langle rs \rangle$. Then $K \cap L = \lbrace e \rbrace$ since $rs \notin V_1$, so the left side is $H = \lbrace e, s \rbrace$. The join $H \vee K$ contains $s \cdot rs = s r s = r^3$, hence $\langle r \rangle$, and also $s$, so it is $D_4$ (by the list in Exercise 3, the only subgroup containing $\langle r \rangle$ and a reflection). The right side is $D_4 \cap V_1 = V_1$, which has four elements. The five subgroups $\lbrace e \rbrace$, $\langle s \rangle$, $V_1$, $\langle rs \rangle$, $D_4$ form a pentagon in the diagram: $\langle s \rangle \subsetneq V_1$, while $\langle rs \rangle$ meets both in $\lbrace e \rbrace$ and joins both to $D_4$.
+
+  (c) *$\subseteq$.* An element $hk$ with $h \in H$ and $k \in K \cap L$ is in $HK$, and it is in $L$ because $h \in H \subseteq L$ and $k \in L$. *$\supseteq$.* Let $x = hk \in L$ with $h \in H$, $k \in K$. Then $k = h^{-1} x$ with $h^{-1} \in H \subseteq L$ and $x \in L$, so $k \in L$, so $k \in K \cap L$ and $x \in H(K \cap L)$. In the example: $HK = \lbrace e, s \rbrace \lbrace e, rs \rbrace = \lbrace e, rs, s, r^3 \rbrace$, so $HK \cap L = \lbrace e, s \rbrace$, which equals $H(K \cap L) = H \lbrace e \rbrace = H$. The law for product sets holds; the inclusion in (a) was strict because $H \vee K$ ($8$ elements) is larger than $HK$ ($4$ elements).
+
+  (d) In an abelian group $HK$ is a subgroup: $hk \cdot h'k' = (hh')(kk')$ and $(hk)^{-1} = h^{-1} k^{-1}$. It contains $H$ and $K$, and lies in every subgroup containing both, so $HK = H \vee K$. Likewise $H(K \cap L) = H \vee (K \wedge L)$. Then by (c)
+
+  $$(H \vee K) \wedge L = HK \cap L = H(K \cap L) = H \vee (K \wedge L) .$$
+
+  *What else a reader might find.* The identity in (d) is called the *modular law*, and lattices satisfying it for all $H \subseteq L$ are *modular*. The pentagon of (b) is the standard obstruction: by a theorem of Dedekind, not proved here, a lattice is modular exactly when it contains no five elements arranged as in (b). The argument of (d) needs only $HK = KH$ for the subgroups involved, so it works for normal subgroups of any group, whose lattice is modular ([[grp.order.modular-lattice]]). Modular is weaker than distributive: $V_4$ is abelian, so its lattice is modular, but it is not distributive ([[grp.foundations.false-lattice-distributive]]).
+source:
+  path: lessons/groups/foundations/09-subgroup-lattice.md
+  first: 904
+  last: 932
+solves: x.grp.foundations.subgroup-lattice.14
+techniques:
+- atom: tech.apply-dedekind-modular-law
+  citation: '[[tech.apply-dedekind-modular-law]] for (c) and (d); [[tech.search-the-small-groups-first]]
+    for (b).'
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.apply-dedekind-modular-law]] for (c) and (d); [[tech.search-the-small-groups-first]]
+    for (b).'
+references:
+- grp.cosets.dedekind-law
+- grp.foundations.false-join-is-product-set
+- grp.foundations.false-lattice-distributive
+- grp.foundations.subgroups-form-a-complete-lattice
+- grp.order.modular-lattice
+- tech.apply-dedekind-modular-law
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.apply-dedekind-modular-law]] for (c) and (d); [[tech.search-the-small-groups-first]] for (b).'
+  related_uses:
+  - (c) is [[grp.cosets.dedekind-law]]; the modular lattice of normal subgroups is [[grp.order.modular-lattice]];
+    the join of two subgroups being larger than the product set is [[grp.foundations.false-join-is-product-set]].

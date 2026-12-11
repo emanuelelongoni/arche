@@ -1,0 +1,15 @@
+id: grp.cosets.false-one-sided-containment.witness
+kind: witness
+cluster: cosets
+status: draft
+body: |-
+  The same witness as in [[grp.cosets.false-conjugate-into-is-equal]] of lesson 7, restated here in full: in the group of maps $q \mapsto \alpha q + \beta$ of $\mathbb{Q}$ with $\alpha \ne 0$, let $g$ be $q \mapsto 2q$ and $H$ the group of translations $q \mapsto q + m$ by integers $m$. Then $g H g^{-1}$ is the set of translations by even integers, a proper subset of $H$. Any witness has $H$ infinite, by the counting remark after the proof of the equivalences.
+
+  *Where the argument fails.* The proof of $2 \Rightarrow 1$ uses the inclusion for $g$ *and for $g^{-1}$*. Here the inclusion for $g^{-1}$ fails: $g^{-1} (q \mapsto q + 1) g$ is $q \mapsto q + \tfrac12$, which is not in $H$. Inclusion for all $g$ is equivalent to equality for all $g$, because the set of all $g$ is closed under inverses; inclusion for one $g$ is not.
+source:
+  path: lessons/groups/cosets/08-normal-subgroups.md
+  first: 409
+  last: 417
+refutes: grp.cosets.false-one-sided-containment
+references:
+- grp.cosets.false-conjugate-into-is-equal

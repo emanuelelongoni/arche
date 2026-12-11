@@ -1,0 +1,19 @@
+id: grp.order.eg-dihedral-subgroup-counts
+kind: example
+cluster: order
+status: draft
+body: '**Example (how many subgroups a dihedral group has).** Let $D_n = \langle r, s \rangle$ be the
+  dihedral group of order $2n$, $n \ge 3$ ([[grp.zoo.dn]]). Its subgroups are the rotation subgroups $\langle
+  r^k \rangle$, one for each divisor $k$ of $n$, and the subgroups $\langle r^k, r^i s \rangle$ for $k
+  \mid n$ and $0 \le i < k$ ([[grp.zoo.dn-subgroups]]). So $D_n$ has $d(n) + \sigma(n)$ subgroups ([[grp.zoo.dn-subgroup-count]]):
+  $3 + 7 = 10$ for $n = 4$, $2 + 6 = 8$ for $n = 5$, and $4 + 12 = 16$ for $n = 6$. Of these, $6$, $3$
+  and $7$ are normal. Exercise 18 derives the list, the counts of normal subgroups and the conjugacy classes
+  of subgroups from the divisors of $n$.'
+source:
+  path: lessons/groups/order/11-subgroup-lattice.md
+  first: 524
+  last: 526
+references:
+- grp.zoo.dn
+- grp.zoo.dn-subgroup-count
+- grp.zoo.dn-subgroups

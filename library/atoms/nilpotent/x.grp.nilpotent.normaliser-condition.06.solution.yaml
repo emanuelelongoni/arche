@@ -1,0 +1,28 @@
+id: x.grp.nilpotent.normaliser-condition.06.solution
+kind: solution
+cluster: nilpotent
+status: draft
+body: |-
+  **Answer.** Step (2). Being proper does not stop $H$ from containing central elements.
+
+  *Witness.* In $D_4$, the centre $Z = \langle r^2 \rangle$ is itself a proper subgroup, and $Z \cap Z(D_4) = Z \ne 1$. A witness that is not normal: in $D_8$, of order $16$, the subgroup $H = \langle s, r^4 \rangle$ is proper and contains $Z(D_8) = \langle r^4 \rangle$. In both cases the claim is still true ($N_{D_8}(H) = \langle s, r^2 \rangle$ by the pair), but steps (3) to (5) do not reach it: $H Z(G) = H$.
+
+  Steps (1), (4) and (5) are correct, and (3) follows from (2). The proof is correct exactly in the case $Z(G) \not\le H$. The other case needs a separate argument, which is the second case of Proof C ([[grp.nilpotent.normaliser-condition.proof-induct-through-the-centre]]): pass to $G/Z(G)$.
+source:
+  path: lessons/groups/nilpotent/05-normaliser-condition.md
+  first: 633
+  last: 658
+solves: x.grp.nilpotent.normaliser-condition.06
+techniques:
+- atom: tech.search-the-small-groups-first
+  citation: '[[tech.search-the-small-groups-first]].'
+references:
+- grp.nilpotent.normaliser-condition.proof-induct-through-the-centre
+- grp.pgroups.normalisers-grow.proof-centre-induction
+- tech.search-the-small-groups-first
+annotations:
+  technique_note:
+  - '[[tech.search-the-small-groups-first]].'
+  related_uses:
+  - The same two cases, centre inside or not inside, organise [[grp.pgroups.normalisers-grow.proof-centre-induction]],
+    the proof of the same statement for finite $p$-groups.

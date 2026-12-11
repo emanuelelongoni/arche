@@ -1,0 +1,18 @@
+id: grp.solvable.false-minimal-normal-subgroup-is-cyclic.witness
+kind: witness
+cluster: solvable
+status: draft
+body: |-
+  $V_4$ in $A_4$, of order $4$. $A_4$ is solvable ($A_4 > V_4 > 1$ has abelian factors), $V_4$ is its only minimal normal subgroup ([[grp.solvable.eg-minimal-normal-subgroups-of-s4-and-a4]]), and $V_4$ is not cyclic. It is a smallest witness. Let $N$ be a minimal normal subgroup of a solvable group $G$ with $|N|$ not prime. $N$ is abelian by [[grp.solvable.minimal-normal-elementary-abelian]], so $N = G$ would make $G$ abelian; then every subgroup of $N$ would be normal in $G$, and $N$ would have prime order. So $N \ne G$ and $|G| \ge 2|N|$. If $|N| \ge 8$ then $|G| \ge 16$. If $|N| = 4$, then $G$ acts on the plane $N$ over $\mathbb{F}_2$ with no invariant line ([[grp.solvable.minimal-normal-irreducible-action]]); the subgroups of $GL_2(\mathbb{F}_2)$ that fix none of the three non-zero vectors have order $3$ or $6$, so $3$ divides $[G : C_G(N)]$ and $4$ divides $|C_G(N)|$, and $12$ divides $|G|$.
+
+  *Where the argument fails.* The proof that $N$ is elementary abelian says nothing about its dimension. Prime order would need every subgroup of $N$ to be normal in $G$, which holds when every element of $G$ acts on $N$ as the identity, that is when $N$ is central. In general $G$ may act irreducibly on a space of any dimension. Groups in which every minimal normal subgroup of every quotient has prime order are the supersolvable groups of lesson 9 ([[grp.solvable.supersolvable-chief-factors]]).
+source:
+  path: lessons/groups/solvable/06-minimal-normal-and-maximal-subgroups.md
+  first: 379
+  last: 387
+refutes: grp.solvable.false-minimal-normal-subgroup-is-cyclic
+references:
+- grp.solvable.eg-minimal-normal-subgroups-of-s4-and-a4
+- grp.solvable.minimal-normal-elementary-abelian
+- grp.solvable.minimal-normal-irreducible-action
+- grp.solvable.supersolvable-chief-factors

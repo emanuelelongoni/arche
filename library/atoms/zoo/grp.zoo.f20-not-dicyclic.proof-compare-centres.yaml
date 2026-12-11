@@ -1,0 +1,29 @@
+id: grp.zoo.f20-not-dicyclic.proof-compare-centres
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof A: compare the centres.**
+
+  *Idea.* An isomorphism carries the centre onto the centre. In $\mathrm{Dic}_5$ the element $\beta^2$ acts on $C_5$ as the identity and commutes with $\beta$, so it is central; in $F_{20}$ nothing but $e$ is.
+
+  $Z(F_{20}) = \lbrace e \rbrace$ by [[grp.zoo.f20-data-sheet]]. In $\mathrm{Dic}_5 = \langle \gamma \rangle \rtimes \langle \beta \rangle$, with $\gamma$ of order $5$, $\beta$ of order $4$ and $\beta \gamma \beta^{-1} = \gamma^{-1}$ as in [[grp.zoo.f20-not-dicyclic]], every element is $\gamma^i \beta^j$ with $0 \le i \le 4$, $0 \le j \le 3$. From $\beta \gamma \beta^{-1} = \gamma^{-1}$ we get $\beta^j \gamma\, \beta^{-j} = \gamma^{(-1)^j}$. The element $\gamma^i \beta^j$ commutes with $\gamma$ exactly when $\beta^j \gamma \beta^{-j} = \gamma$, that is when $j$ is even. It commutes with $\beta$ exactly when $\beta\, \gamma^i \beta^{-1} = \gamma^i$, that is $\gamma^{-i} = \gamma^i$, that is $\gamma^{2i} = e$, that is $i = 0$, since $\gamma$ has order $5$. An element commuting with the generators $\gamma$ and $\beta$ commutes with everything, so $Z(\mathrm{Dic}_5) = \lbrace e, \beta^2 \rbrace$. If there were an isomorphism $\varphi : F_{20} \to \mathrm{Dic}_5$, then $\varphi(Z(F_{20})) = Z(\mathrm{Dic}_5)$, since being central is defined by the multiplication alone; but the two centres have $1$ and $2$ elements. $\blacksquare$
+source:
+  path: lessons/groups/zoo/12-small-nonabelian-semidirect-products.md
+  first: 359
+  last: 368
+cited_uses:
+- atom: grp.zoo.dicn-small-and-odd-cases
+  citation: '[[grp.zoo.f20-data-sheet]], [[grp.zoo.dicn-small-and-odd-cases]].'
+- atom: grp.zoo.f20-data-sheet
+  citation: '[[grp.zoo.f20-data-sheet]], [[grp.zoo.dicn-small-and-odd-cases]].'
+legacy_target: grp.zoo.f20-not-dicyclic
+references:
+- grp.zoo.dicn-small-and-odd-cases
+- grp.zoo.f20-data-sheet
+- grp.zoo.f20-not-dicyclic
+annotations:
+  uses_note:
+  - '[[grp.zoo.f20-data-sheet]], [[grp.zoo.dicn-small-and-odd-cases]].'
+  packaging:
+  - Contradiction, by an invariant.

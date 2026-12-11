@@ -1,0 +1,26 @@
+id: x.grp.linear.projective-line.03.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **Answer.** "Since $c = 0$ and the matrix is invertible, $ad \ne 0$, so $d \ne 0$ and $g \cdot 0 = b/d$; since $g \cdot 0 = 0$, $b = 0$."
+
+  The step must give $b = 0$, which the last line needs in order to write $g \cdot 1 = a/d$, and it must say why $d \ne 0$, which the division needs. The determinant is $ad - bc = ad$ once $c = 0$.
+source:
+  path: lessons/groups/linear/06-projective-line.md
+  first: 506
+  last: 527
+solves: x.grp.linear.projective-line.03
+techniques: []
+references:
+- grp.linear.false-three-fixed-lines-means-identity-matrix
+- grp.linear.projective-line-action
+- grp.linear.stabilisers-on-the-line
+annotations:
+  technique_note:
+  - None from the registry. The step evaluates the formula of [[grp.linear.projective-line-action]] at
+    $0$.
+  related_uses:
+  - 'The same evaluation finds the stabilisers in Proof A of [[grp.linear.stabilisers-on-the-line]], and
+    the false statement [[grp.linear.false-three-fixed-lines-means-identity-matrix]] shows what the last
+    line does not say: the matrix is $aI$, not $I$.'

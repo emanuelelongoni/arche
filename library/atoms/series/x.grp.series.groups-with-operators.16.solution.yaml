@@ -1,0 +1,37 @@
+id: x.grp.series.groups-with-operators.16.solution
+kind: solution
+cluster: series
+status: draft
+body: |-
+  Write $n = l(G)$.
+
+  (a) If $G = 1$ there is nothing to show. Otherwise, every $W$-series of $G$ without repeated terms is a subnormal series without repeated terms, so it has length at most $n$ by the bound in part 1 of [[grp.series.refine-to-composition-series]]. The series $G > 1$ is one, so among them there is one, $S$, of greatest length. If $S$ had a proper $W$-refinement, deleting repeated terms from it would leave a $W$-series without repeated terms that still contains a term not in $S$, so is longer than $S$; that is impossible. So $S$ has no proper $W$-refinement, and by part 1 of [[grp.series.operator-jordan-holder]] it is a $W$-composition series, of length at most $n$. So $l_W(G) \le n$.
+
+  (b) Suppose a composition series $G = G_0 > \cdots > G_n = 1$ consists of $W$-subgroups. Its factors are simple. A simple group with operators is $W$-simple, since its normal $W$-subgroups are among its normal subgroups. So it is a $W$-composition series, and by the Jordan–Hölder theorem with operators $l_W(G) = n$. Conversely, let $S$ be a $W$-composition series of length $n$. It is a subnormal series without repeated terms, so by the second clause of part 1 of [[grp.series.refine-to-composition-series]] it has a refinement that is a composition series, of length $n$ by [[grp.series.jordan-holder]]. A refinement of a series of length $n$ by a series of length $n$ inserts no terms, so $S$ is itself that composition series, and its terms are $W$-subgroups.
+
+  (c) $(\mathbb{Q}, +)$ with the rationals as operators has the $W$-composition series $\mathbb{Q} > 0$ and no composition series ([[grp.series.false-abelian-with-operator-composition-series-is-finite]]).
+source:
+  path: lessons/groups/series/07-groups-with-operators.md
+  first: 823
+  last: 846
+solves: x.grp.series.groups-with-operators.16
+techniques:
+- atom: tech.choose-an-extremal-object
+  citation: '[[tech.choose-an-extremal-object]] (part (a): a $W$-series of greatest length is a $W$-composition
+    series).'
+references:
+- grp.series.chief-series
+- grp.series.composition-series-exists
+- grp.series.false-abelian-with-operator-composition-series-is-finite
+- grp.series.jordan-holder
+- grp.series.operator-jordan-holder
+- grp.series.refine-to-composition-series
+- tech.choose-an-extremal-object
+annotations:
+  technique_note:
+  - '[[tech.choose-an-extremal-object]] (part (a): a $W$-series of greatest length is a $W$-composition
+    series).'
+  related_uses:
+  - Proof B of [[grp.series.composition-series-exists]] takes a series of greatest length in the same
+    way; a chief series is a $W$-composition series for conjugation, so a finite group's chief length
+    is at most its composition length ([[grp.series.chief-series]]).

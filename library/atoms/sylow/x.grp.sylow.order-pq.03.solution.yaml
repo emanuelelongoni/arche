@@ -1,0 +1,31 @@
+id: x.grp.sylow.order-pq.03.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  **Answer.** Elements: $1$ of order $1$, $10$ of order $11$, $44$ of order $5$. Subgroups: one of order $1$, eleven of order $5$, one of order $11$, one of order $55$; in all $14$.
+
+  Here $p = 5$ and $q = 11$. By Lagrange's theorem a subgroup has order $1$, $5$, $11$ or $55$, and there is one subgroup of order $1$ and one of order $55$. By part 1 of [[grp.sylow.order-pq-structure]] there is exactly one subgroup $Q$ of order $11$, and it contains every element of order $11$; a group of order $11$ has $10$ elements of order $11$. By part 3, since $G$ is not abelian, $n_5 = 11$ and every element outside $Q$ has order $5$; there are $55 - 11 = 44$ of them. As a check, eleven subgroups of order $5$ that meet pairwise in $\lbrace e \rbrace$ contain $11 \cdot 4 = 44$ elements of order $5$. No element has order $55$, since $G$ is not cyclic.
+
+  The same argument gives $q + 3$ subgroups in any non-abelian group of order $pq$.
+source:
+  path: lessons/groups/sylow/06-order-pq.md
+  first: 624
+  last: 641
+solves: x.grp.sylow.order-pq.03
+techniques:
+- atom: tech.count-elements-by-order
+  citation: '[[tech.count-elements-by-order]].'
+references:
+- grp.sylow.eg-affine-maps
+- grp.sylow.order-pq-structure
+- grp.sylow.order-pq-structure.proof-smallest-prime-index
+- tech.count-elements-by-order
+annotations:
+  technique_note:
+  - '[[tech.count-elements-by-order]].'
+  related_uses:
+  - The same sorting of elements by order gives $n_p = q$ in Proof B of the structure theorem ([[grp.sylow.order-pq-structure.proof-smallest-prime-index]]).
+    The census of $\mathrm{Aff}_5(11)$ in [[grp.sylow.eg-affine-maps]] is this answer in a concrete group.
+    Counting the elements of prime order that the Sylow subgroups must hold is the main tool of the lesson
+    of this cluster on counting elements.

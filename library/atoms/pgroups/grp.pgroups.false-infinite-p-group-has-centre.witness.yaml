@@ -1,0 +1,28 @@
+id: grp.pgroups.false-infinite-p-group-has-centre.witness
+kind: witness
+cluster: pgroups
+status: draft
+body: |-
+  Let $A$ be the infinite group of finitely supported sequences over $\mathbb{F}_p$ from the example above, written additively. Let $B$ be the group, under pointwise addition, of functions $f : A \to \mathbb{F}_p$ that are non-zero at only finitely many points. The group $A$ acts on $B$ by translation, $(a \cdot f)(x) = f(x - a)$; each $a$ acts as an automorphism of $B$, and $(a + b) \cdot f = a \cdot (b \cdot f)$. Let $W$ be the semidirect product of $B$ by $A$ ([[grp.products.semidirect-product]]): pairs $(f, a)$, with
+
+  $$(f, a)(g, b) = (f + a \cdot g,\ a + b) .$$
+
+  (This $W$ is the restricted wreath product of $C_p$ by $A$, [[grp.products.wreath-product]].)
+
+  *Every element has order dividing $p^2$.* By induction on $k$, $(f, a)^k = \left(\sum_{i=0}^{k-1} (ia) \cdot f,\ ka\right)$: the case $k = 1$ is the element itself, and multiplying by $(f, a)$ on the right adds $(ka) \cdot f$ to the first entry and $a$ to the second. Since $pa = 0$ in $A$, $(f, a)^p = (h, 0)$ for some $h \in B$, and $(h, 0)^p = (ph, 0) = (0, 0)$ since $p h = 0$ in $B$. So every element has order $1$, $p$ or $p^2$, and $W$ is an infinite $p$-group.
+
+  *The centre is trivial.* Let $(f, a)$ be central. For every $b \in A$,
+
+  $$(f, a)(0, b) = (f,\ a + b), \qquad (0, b)(f, a) = (b \cdot f,\ a + b),$$
+
+  so $b \cdot f = f$ for every $b$. If $f(x) \ne 0$ for some $x$, then $f(x - b) = (b \cdot f)(x) = f(x) \ne 0$ for every $b \in A$, so $f$ is non-zero at every point of $A$, which is infinite; that contradicts the finiteness of the support. So $f = 0$. Next let $\delta \in B$ be the function equal to $1$ at $0$ and $0$ elsewhere. Then $(0, a)(\delta, 0) = (a \cdot \delta, a)$ and $(\delta, 0)(0, a) = (\delta, a)$. The function $a \cdot \delta$ equals $1$ at $a$ and $0$ elsewhere, so it equals $\delta$ only if $a = 0$. So the only central element is $(0, 0)$.
+
+  *Where the argument fails.* Proof A writes $|G| = |Z(G)| + \sum p^{k_i}$ and reduces modulo $p$. In $W$ there is no such equation: $W$ is infinite, and so are some of its classes; conjugating $(\delta, 0)$ by $(0, b)$ gives $(b \cdot \delta, 0)$, a different element for each of the infinitely many $b$. The step that fails is "every class has size a power of $p$", which needs the index of a centraliser to divide a power of $p$; Proof B fails at the same place, because the fixed-point congruence is a statement about finite sets. Bounded exponent does not rescue the theorem either: every element of $W$ has order at most $p^2$. With $A$ finite the same construction has a non-trivial centre, the constant functions; the script checks this for two finite $A$, as an illustration only.
+source:
+  path: lessons/groups/pgroups/01-centre.md
+  first: 313
+  last: 333
+refutes: grp.pgroups.false-infinite-p-group-has-centre
+references:
+- grp.products.semidirect-product
+- grp.products.wreath-product

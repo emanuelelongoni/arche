@@ -1,0 +1,29 @@
+id: x.grp.solvable.closure-properties.01.solution
+kind: solution
+cluster: solvable
+status: draft
+body: |-
+  **Answer.** $\operatorname{dl}(D_4) = 2$, $\operatorname{dl}(\langle r \rangle) = 1$, $\operatorname{dl}(D_4/\langle r^2 \rangle) = 1$.
+
+  *$D_4$.* It is not abelian ($sr = r^{-1}s \ne rs$, since $r^{-1} \ne r$), so $\operatorname{dl}(D_4) \ge 2$. The subgroup $\langle r \rangle$ has index $2$, so it is normal with quotient of order $2$, which is abelian; by (F1), $D_4' \le \langle r \rangle$, and $D_4'' \le \langle r \rangle' = 1$. So $\operatorname{dl}(D_4) = 2$.
+
+  *$\langle r \rangle$.* Cyclic of order $4$, abelian and non-trivial: derived length $1$.
+
+  *$D_4/\langle r^2 \rangle$.* The subgroup $\langle r^2 \rangle$ is the centre of $D_4$, so it is normal. The quotient has order $4$ and every element squares to the identity coset: $r^2 \in \langle r^2 \rangle$, $s^2 = e$, and $(r^k s)^2 = r^k s r^k s^{-1} = r^k r^{-k} = e$. So it is $V_4$, abelian and non-trivial: derived length $1$.
+
+  *Check.* $1 \le 2$ for the subgroup and $1 \le 2$ for the quotient; and $2 \le \operatorname{dl}(\langle r^2 \rangle) + \operatorname{dl}(V_4) = 1 + 1$, with equality.
+source:
+  path: lessons/groups/solvable/04-closure-properties.md
+  first: 401
+  last: 422
+solves: x.grp.solvable.closure-properties.01
+techniques: []
+references:
+- grp.solvable.eg-derived-series-of-dihedral-groups
+- grp.zoo.dn
+annotations:
+  technique_note:
+  - None from the registry. Each derived length is read off from (F1) and the definition.
+  related_uses:
+  - The derived series of every dihedral group is [[grp.solvable.eg-derived-series-of-dihedral-groups]];
+    the data sheet is [[grp.zoo.dn]].

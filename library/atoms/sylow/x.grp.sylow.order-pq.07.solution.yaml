@@ -1,0 +1,38 @@
+id: x.grp.sylow.order-pq.07.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  By Cauchy's theorem ([[grp.actions.cauchy]]) $G$ has an element of order $q$, so it has at least one subgroup of order $q$.
+
+  Suppose $Q_1$ and $Q_2$ are two different subgroups of order $q$. Their intersection is a subgroup of $Q_1$, so its order is $1$ or $q$ by Lagrange's theorem; if it were $q$, then $Q_1 = Q_1 \cap Q_2 \subseteq Q_2$, and $Q_1 = Q_2$ because the two have the same size. So $Q_1 \cap Q_2 = \lbrace e \rbrace$. The set $Q_1 Q_2 = \lbrace xy : x \in Q_1, y \in Q_2 \rbrace$ has
+
+  $$\frac{|Q_1| \cdot |Q_2|}{|Q_1 \cap Q_2|} = q^2$$
+
+  elements by [[grp.cosets.product-formula]], which holds for the set $Q_1 Q_2$ whether or not it is a subgroup. But $Q_1 Q_2 \subseteq G$ and $q^2 > pq = |G|$, because $q > p$. This is a contradiction. So there is exactly one subgroup $Q$ of order $q$.
+
+  For $g \in G$ the conjugate $gQg^{-1}$ is a subgroup of order $q$, so it equals $Q$. Hence $Q$ is normal.
+source:
+  path: lessons/groups/sylow/06-order-pq.md
+  first: 721
+  last: 742
+solves: x.grp.sylow.order-pq.07
+techniques:
+- atom: tech.show-normal-by-uniqueness
+  citation: '[[tech.show-normal-by-uniqueness]], for the last step. The first step, forcing two large
+    subgroups to intersect by comparing the size of their product with the order of the group, is not
+    in the registry.'
+references:
+- grp.actions.cauchy
+- grp.cosets.product-formula
+- grp.sylow.normal-iff-unique
+- tech.show-normal-by-uniqueness
+annotations:
+  technique_note:
+  - '[[tech.show-normal-by-uniqueness]], for the last step. The first step, forcing two large subgroups
+    to intersect by comparing the size of their product with the order of the group, is not in the registry.'
+  related_uses:
+  - The same comparison shows that a group of order $2m$ with $m$ odd has at most one subgroup of order
+    $m$, and it bounds from below the intersection of two Sylow $p$-subgroups when $p^{2n} > |G|$, which
+    the lesson of this cluster on orders below $60$ uses. Normality from uniqueness is the step from $n_p
+    = 1$ to a normal Sylow subgroup in [[grp.sylow.normal-iff-unique]].

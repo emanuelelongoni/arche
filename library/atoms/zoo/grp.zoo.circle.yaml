@@ -1,0 +1,16 @@
+id: grp.zoo.circle
+kind: definition
+cluster: zoo
+status: draft
+body: |-
+  **Definition and proposition (the circle group and the roots of unity).** The *circle group* is $\mathbb{T} = \lbrace w \in \mathbb{C} : |w| = 1 \rbrace$ under multiplication. The rule
+
+  $$e : \mathbb{R}/\mathbb{Z} \to \mathbb{T}, \qquad e(\overline{t}) = e^{2 \pi i t}$$
+
+  is a well-defined isomorphism of groups, so $\mathbb{R}/\mathbb{Z}$ is a second model of the circle group. For $n \ge 1$, the group of *$n$-th roots of unity* is $\mu_n = \lbrace w \in \mathbb{C} : w^n = 1 \rbrace$, and $\mu_{p^\infty}$ is the union of the $\mu_{p^n}$ over $n \ge 0$. By [[grp.zoo.roots-of-unity-cyclic]], $e$ carries $\langle \overline{1/n} \rangle$ onto $\mu_n$; hence it carries the layer $L_n$ onto $\mu_{p^n}$, the Prüfer group $\mathbb{Z}(p^\infty)$ onto $\mu_{p^\infty}$, and $\mathbb{Q}/\mathbb{Z}$ onto the group of all roots of unity. Statements below about $\mathbb{Z}(p^\infty)$ are proved in $\mathbb{Q}/\mathbb{Z}$ and hold for $\mu_{p^\infty}$ through $e$.
+source:
+  path: lessons/groups/zoo/14-rationals-and-pruefer-groups.md
+  first: 102
+  last: 108
+references:
+- grp.zoo.roots-of-unity-cyclic

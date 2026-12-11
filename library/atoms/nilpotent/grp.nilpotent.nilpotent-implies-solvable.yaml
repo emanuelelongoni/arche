@@ -1,0 +1,26 @@
+id: grp.nilpotent.nilpotent-implies-solvable
+kind: statement
+cluster: nilpotent
+status: draft
+body: |-
+  **Theorem (nilpotent groups are solvable).** Write $G^{(0)} = G$ and $G^{(i+1)} = [G^{(i)}, G^{(i)}]$ for the derived series ([[grp.solvable.derived-series]]). For every group $G$ and every $i \ge 0$,
+
+  $$G^{(i)} \le \gamma_{i+1}(G) .$$
+
+  Hence if $G$ is nilpotent of class $c$ then $G^{(c)} = \lbrace e \rbrace$: $G$ is solvable, of derived length at most $c$.
+
+  The bound is not sharp: [[grp.nilpotent.false-class-equals-derived-length]], and a better bound is [[grp.nilpotent.derived-length-bound]]. The converse fails: [[grp.nilpotent.false-solvable-implies-nilpotent]].
+source:
+  path: lessons/groups/nilpotent/02-nilpotent-groups.md
+  first: 176
+  last: 184
+references:
+- grp.nilpotent.derived-length-bound
+- grp.nilpotent.false-class-equals-derived-length
+- grp.nilpotent.false-solvable-implies-nilpotent
+- grp.solvable.derived-series
+relations:
+- relation: specialises
+  target: grp.solvable.solvable-group
+  reason: A central series is a normal series whose factors are abelian, so every nilpotent group is solvable;
+    S_3 shows the inclusion of classes is strict.

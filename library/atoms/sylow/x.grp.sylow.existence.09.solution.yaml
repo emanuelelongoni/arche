@@ -1,0 +1,31 @@
+id: x.grp.sylow.existence.09.solution
+kind: solution
+cluster: sylow
+status: draft
+body: |-
+  **Answer.** B, I, F, D, H, A, E. Lines C and G do not belong.
+
+  B comes first: it defines the action and the set $X$. I speaks of "this set $X$". F uses the count $m$ from I and chooses $gP$. D computes the stabiliser of the coset $gP$ chosen in F ($hgP = gP$ exactly when $g^{-1}hg \in P$). H applies the orbit–stabiliser theorem to the orbit $O$ of F and the stabiliser of D. A speaks of "this product" from H, and E of "that power of $p$" from A.
+
+  Line C is false in general ($P$ need not be normal; see Exercise 3 (a)) and is not needed. Line G holds only when $H$ is a $p$-group, which is not assumed; in that case it gives the last sentence of [[grp.sylow.sylow-descends-to-subgroup]].
+source:
+  path: lessons/groups/sylow/02-existence.md
+  first: 612
+  last: 639
+solves: x.grp.sylow.existence.09
+techniques:
+- atom: tech.act-on-cosets
+  citation: '[[tech.act-on-cosets]], [[tech.restrict-the-action-to-a-subgroup]].'
+- atom: tech.restrict-the-action-to-a-subgroup
+  citation: '[[tech.act-on-cosets]], [[tech.restrict-the-action-to-a-subgroup]].'
+references:
+- grp.sylow.conjugacy.proof-fixed-coset
+- grp.sylow.sylow-descends-to-subgroup
+- tech.act-on-cosets
+- tech.restrict-the-action-to-a-subgroup
+annotations:
+  technique_note:
+  - '[[tech.act-on-cosets]], [[tech.restrict-the-action-to-a-subgroup]].'
+  related_uses:
+  - The same lines with $H$ a $p$-group, and G in place of A and E, prove [[grp.sylow.conjugacy.proof-fixed-coset]];
+    Exercise 15 is that argument.

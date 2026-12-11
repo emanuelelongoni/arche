@@ -1,0 +1,40 @@
+id: x.grp.abelian.mixed-sheet.06.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  *The groups listed have the property.* Every subgroup of a cyclic group is cyclic ([[grp.foundations.subgroups-of-cyclic]]). A subgroup of $C_p \times C_p$ other than the whole group has order $1$ or $p$ by Lagrange's theorem, and a group of order $1$ or $p$ is cyclic.
+
+  *Solution A: invariant factors.* Write $G$ as the internal direct product of cyclic subgroups $Z_1, \dots, Z_r$ of orders $d_1 \mid d_2 \mid \cdots \mid d_r$, all greater than $1$ ([[grp.abelian.invariant-factors]]). If $r \le 1$, $G$ is cyclic. Let $r \ge 2$ and let $p$ be a prime dividing $d_1$; then $p$ divides $d_2$. Let $P_1 \le Z_1$ and $P_2 \le Z_2$ be the subgroups of order $p$. Since $Z_1 \cap Z_2 = \lbrace e \rbrace$, also $P_1 \cap P_2 = \lbrace e \rbrace$, so $P = P_1 P_2$ is an internal direct product of order $p^2$ ([[grp.products.internal-direct-product]]). Every element of $P$ is $xy$ with $x^p = y^p = e$, so $(xy)^p = e$: $P$ has no element of order $p^2$ and is not cyclic. By hypothesis a subgroup that is not cyclic is $G$. So $G = P \cong C_p \times C_p$.
+
+  *Solution B: one prime, then count subgroups of order $p$.* Suppose $G$ is not cyclic. A finite abelian group whose primary components are all cyclic is cyclic ([[x.grp.abelian.primary-decomposition.11]]), so some primary component $G_p$ is not cyclic. It is a subgroup that is not cyclic, so $G_p = G$: $G$ is a $p$-group. A finite abelian $p$-group with only one subgroup of order $p$ is cyclic ([[grp.abelian.unique-subgroup-of-order-p-cyclic]]), so $G$ has two different subgroups $P_1, P_2$ of order $p$. They meet in $\lbrace e \rbrace$, and $P_1 P_2$ is a subgroup of order $p^2$ that is not cyclic, as in Solution A. So $G = P_1 P_2$.
+
+  *Comparison.* Solution A takes the whole structure theorem and reads the answer off the first two invariant factors. Solution B uses only the primary decomposition and the criterion for a $p$-group to be cyclic. Both end with the same subgroup $C_p \times C_p$, the smallest abelian group that is not cyclic at the prime $p$.
+source:
+  path: lessons/groups/abelian/13-mixed-sheet.md
+  first: 379
+  last: 398
+solves: x.grp.abelian.mixed-sheet.06
+techniques:
+- atom: tech.argue-one-prime-at-a-time
+  citation: '[[tech.recognise-a-product-from-inside]] for $P_1 P_2$; [[tech.argue-one-prime-at-a-time]]
+    in Solution B.'
+- atom: tech.recognise-a-product-from-inside
+  citation: '[[tech.recognise-a-product-from-inside]] for $P_1 P_2$; [[tech.argue-one-prime-at-a-time]]
+    in Solution B.'
+references:
+- grp.abelian.all-abelian-groups-of-order-n-cyclic
+- grp.abelian.invariant-factors
+- grp.abelian.unique-subgroup-of-order-p-cyclic
+- grp.foundations.subgroups-of-cyclic
+- grp.products.internal-direct-product
+- tech.argue-one-prime-at-a-time
+- tech.recognise-a-product-from-inside
+- x.grp.abelian.primary-decomposition.11
+annotations:
+  technique_note:
+  - '[[tech.recognise-a-product-from-inside]] for $P_1 P_2$; [[tech.argue-one-prime-at-a-time]] in Solution
+    B.'
+  related_uses:
+  - '[[grp.abelian.all-abelian-groups-of-order-n-cyclic]], where the same subgroup $C_p \times C_p$ is
+    the obstruction; Exercise 20 removes the hypothesis that $G$ is finite.'

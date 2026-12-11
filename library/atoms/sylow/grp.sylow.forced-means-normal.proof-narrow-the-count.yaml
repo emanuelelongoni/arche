@@ -1,0 +1,34 @@
+id: grp.sylow.forced-means-normal.proof-narrow-the-count
+kind: proof
+cluster: sylow
+status: draft
+body: |-
+  **Proof that a forced order has a normal Sylow subgroup.**
+
+  *Idea.* The counting theorem confines $n_p$ to the divisors of $m$ that are $1$ modulo $p$, and "forced" says there is only one.
+
+  By [[grp.sylow.counting]], $n_p$ divides $m$ and $n_p \equiv 1 \pmod p$. Since $|G|$ is forced at $p$, the only such number is $1$, so $n_p = 1$. By [[grp.sylow.normal-iff-unique]] the unique Sylow $p$-subgroup $S$ is normal, and it contains every $p$-subgroup of $G$. Every subgroup of order $p^a$ is a Sylow $p$-subgroup by [[grp.sylow.sylow-theorems]], so $S$ is the only one. An element $x$ of order $p^j$ generates a $p$-subgroup $\langle x \rangle$, which lies in $S$. $\blacksquare$
+
+
+  No proof with a different idea is offered: the theorem is the counting theorem read at an order where it leaves one value. Its use is that the test is mechanical, as the examples show.
+source:
+  path: lessons/groups/sylow/07-forcing-a-normal-sylow.md
+  first: 159
+  last: 170
+cited_uses:
+- atom: grp.sylow.counting
+  citation: '[[grp.sylow.counting]], [[grp.sylow.normal-iff-unique]], [[grp.sylow.sylow-theorems]].'
+- atom: grp.sylow.normal-iff-unique
+  citation: '[[grp.sylow.counting]], [[grp.sylow.normal-iff-unique]], [[grp.sylow.sylow-theorems]].'
+- atom: grp.sylow.sylow-theorems
+  citation: '[[grp.sylow.counting]], [[grp.sylow.normal-iff-unique]], [[grp.sylow.sylow-theorems]].'
+legacy_target: grp.sylow.forced-means-normal
+references:
+- grp.sylow.counting
+- grp.sylow.normal-iff-unique
+- grp.sylow.sylow-theorems
+annotations:
+  uses_note:
+  - '[[grp.sylow.counting]], [[grp.sylow.normal-iff-unique]], [[grp.sylow.sylow-theorems]].'
+  packaging:
+  - Direct.

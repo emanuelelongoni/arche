@@ -1,0 +1,34 @@
+id: grp.order.height-and-levels.proof-heights-rise-along-the-order
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof A of the theorem on levels: heights rise along the order.**
+
+  *Idea.* A longest chain ending at $x$ can be extended by any $y > x$, so the height function strictly increases along the order, and two elements of equal height are incomparable. A chain meets each antichain at most once, which gives the lower bound.
+
+  *Statement 1.* Let $x < y$, and let $c_0 < c_1 < \cdots < c_k = x$ be a chain of length $k = h(x)$ ending at $x$. Each $c_i \le x < y$, so $c_i < y$ by transitivity and antisymmetry. So $c_0 < \cdots < c_k < y$ is a chain of length $k + 1$ with greatest element $y$, and $h(y) \ge h(x) + 1$.
+
+  *Statement 2.* If $x, y \in L_k$ are distinct and comparable, say $x < y$, then $h(x) < h(y)$ by statement 1, against $h(x) = h(y) = k$. So no two distinct elements of $L_k$ are comparable. For non-emptiness, let $c_0 < c_1 < \cdots < c_h$ be a chain of length $h$. Then $h(c_k) \ge k$, since $c_0 < \cdots < c_k$ ends at $c_k$. If $h(c_k) > k$, a chain of length greater than $k$ ending at $c_k$, followed by $c_{k+1} < \cdots < c_h$, would be a chain of length greater than $h$; every element of the first part is at most $c_k < c_{k+1}$, so it is a chain. So $h(c_k) = k$ and $c_k \in L_k$. Every $x \in P$ has $0 \le h(x) \le h$, so it lies in exactly one $L_k$.
+
+  *Statement 3.* Two distinct elements of a chain are comparable, so an antichain contains at most one element of a chain. The chain $c_0 < \cdots < c_h$ has $h + 1$ elements, so any family of antichains covering $P$ has at least $h + 1$ members.
+
+  *The consequence.* A chain with $h + 1$ elements exists, so $h + 1 \le r$. By statement 2, $P$ is the union of $h + 1 \le r$ antichains, each with at most $s$ elements, so $|P| \le rs$. $\blacksquare$
+source:
+  path: lessons/groups/order/06-chains-and-antichains.md
+  first: 321
+  last: 336
+cited_uses:
+- atom: grp.order.chains-and-antichains
+  citation: '[[grp.order.chains-and-antichains]].'
+legacy_target: grp.order.height-and-levels
+references:
+- grp.order.chains-and-antichains
+- tech.choose-an-extremal-object
+annotations:
+  uses_note:
+  - '[[grp.order.chains-and-antichains]].'
+  packaging:
+  - 'Direct; statement 3 by counting. Statements 1 and 2 use [[tech.choose-an-extremal-object]]: statement
+    1 takes a longest chain ending at $x$ and extends it, and statement 2 takes a longest chain of $P$
+    and shows $h(c_k) = k$, since otherwise a longer chain of $P$ could be built.'

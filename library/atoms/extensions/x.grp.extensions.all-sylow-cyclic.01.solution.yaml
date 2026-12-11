@@ -1,0 +1,28 @@
+id: x.grp.extensions.all-sylow-cyclic.01.solution
+kind: solution
+cluster: extensions
+status: draft
+body: |-
+  **Answer.** $D_5$: $m = 5$, $n = 2$, order $2$. The dicyclic group of order $12$: $m = 3$, $n = 4$, order $2$. $F_{20}$: $m = 5$, $n = 4$, order $4$. $C_7 \rtimes C_3$: $m = 7$, $n = 3$, order $3$. The other five are not Z-groups.
+
+  *The others.* Write $D_6 = \langle \rho, s \rangle$ with $\rho$ a rotation of order $6$ and $s$ a reflection. $D_6$ contains $\lbrace e, \rho^3, s, \rho^3 s \rbrace \cong V_4$, a Sylow $2$-subgroup since $4$ is the largest power of $2$ dividing $12$; $Q_8$ is its own Sylow $2$-subgroup and is not cyclic; $A_4$ has Sylow $2$-subgroup $V_4$; $C_2 \times C_{10}$ has Sylow $2$-subgroup $C_2 \times C_2$; $S_4$ has Sylow $2$-subgroup $D_4$.
+
+  *The four Z-groups.* In $D_5 = \langle \rho, s \rangle$ with $s \rho s^{-1} = \rho^{-1}$, the subgroup $\langle \rho \rangle$ is normal with quotient of order $2$, so $D_5' \le \langle \rho \rangle$, and $[s, \rho] = \rho^{-2}$ generates $\langle \rho \rangle$; so $m = 5$, $n = 2$, $r = -1$, of order $2$. The dicyclic group of order $12$ is $\langle x, y \rangle$ with $x$ of order $6$, $y$ of order $4$ and $y x y^{-1} = x^{-1}$ ([[grp.zoo.dicn]]); its derived subgroup is $\langle x^2 \rangle$, of order $3$ ($[y, x] = x^{-2}$, and modulo $\langle x^2 \rangle$ the images of $x, y$ commute), $n = 4$, and $y$ inverts $x^2$: $r = -1$, of order $2$. In $F_{20}$, the pair gives $m = 5$, $n = 4$ and $r = 2$, of order $4$ modulo $5$. In $C_7 \rtimes C_3$, the subgroup of order $7$ is normal with quotient of order $3$, so it contains $G'$, and $G'$ is not trivial because the group is not abelian; so $m = 7$, $n = 3$, and $r$ has order $3$ because it is not $1$ and $r^3 \equiv 1$.
+source:
+  path: lessons/groups/extensions/09-all-sylow-cyclic.md
+  first: 437
+  last: 454
+solves: x.grp.extensions.all-sylow-cyclic.01
+techniques: []
+references:
+- grp.extensions.eg-small-z-groups
+- grp.zoo.c7-c3
+- grp.zoo.dicn
+- grp.zoo.f20
+annotations:
+  technique_note:
+  - None from the registry. Each part reads a Sylow subgroup or a derived subgroup off the known structure
+    of the group.
+  related_uses:
+  - '[[grp.extensions.eg-small-z-groups]] lists all non-abelian Z-groups of order at most $30$. The data
+    sheets are [[grp.zoo.dicn]], [[grp.zoo.f20]] and [[grp.zoo.c7-c3]].'

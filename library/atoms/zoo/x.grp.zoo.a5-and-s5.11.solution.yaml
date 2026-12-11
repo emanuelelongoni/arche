@@ -1,0 +1,31 @@
+id: x.grp.zoo.a5-and-s5.11.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  An action of $A_5$ on a set $X$ with $k \le 4$ elements is a homomorphism $\theta : A_5 \to \mathrm{Sym}(X)$, a group of order $k! \le 24 < 60$. So $\theta$ is not injective, and its kernel, a normal subgroup other than $\lbrace e \rbrace$, is $A_5$ ([[grp.zoo.a5-normal-subgroups]]). So every element acts as the identity.
+
+  If $H$ were a subgroup of index $k \in \lbrace 2, 3, 4 \rbrace$, then $A_5$ would act on the $k$ left cosets of $H$ by $g \cdot aH = gaH$. An element $g \notin H$ carries the coset $H$ to $gH \ne H$, so not every element fixes every point, contradicting the first part. $\blacksquare$
+source:
+  path: lessons/groups/zoo/11-a5-and-s5.md
+  first: 798
+  last: 813
+solves: x.grp.zoo.a5-and-s5.11
+techniques:
+- atom: tech.compare-the-order-with-n-factorial
+  citation: '[[tech.list-the-possible-kernels]], [[tech.compare-the-order-with-n-factorial]].'
+- atom: tech.list-the-possible-kernels
+  citation: '[[tech.list-the-possible-kernels]], [[tech.compare-the-order-with-n-factorial]].'
+references:
+- grp.actions.n-factorial
+- grp.permutations.homomorphic-images-of-sn
+- grp.zoo.a5-missing-subgroup-orders
+- grp.zoo.a5-normal-subgroups
+- tech.compare-the-order-with-n-factorial
+- tech.list-the-possible-kernels
+annotations:
+  technique_note:
+  - '[[tech.list-the-possible-kernels]], [[tech.compare-the-order-with-n-factorial]].'
+  related_uses:
+  - Proof A of [[grp.zoo.a5-missing-subgroup-orders]], the same argument for indices $4$, $3$, $2$; [[grp.actions.n-factorial]];
+    [[grp.permutations.homomorphic-images-of-sn]], for every $n \ge 5$.

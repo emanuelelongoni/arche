@@ -1,0 +1,34 @@
+id: x.grp.actions.transitive-and-regular.05.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** (a) True. (b) False. (c) True.
+
+  By [[grp.actions.orbit-equation]], the size of the set is the number of fixed points plus a sum of indices, each at least $2$ and dividing the order of the group.
+
+  (a) The divisors of $55$ that are at least $2$ are $5$, $11$ and $55$, and $55 > 39$. If there were no fixed point, $39 = 5a + 11b$ for whole numbers $a, b \ge 0$. Then $11b \le 39$ gives $b \le 3$, and $39 - 11b$ is $39, 28, 17, 6$ for $b = 0, 1, 2, 3$, none a multiple of $5$. So there is a fixed point.
+
+  (b) Let $g = (1\,2\,3\,4\,5)(6\,7\,8\,9\,10\,11\,12)(13\,14\,15\,16\,17\,18\,19)$ in $S_{19}$. Its order is the least common multiple of $5$, $7$ and $7$, which is $35$, so $\langle g \rangle$ has order $35$. Its orbits on the set with elements $1, \dots, 19$ are the three cycles, of sizes $5$, $7$ and $7$, and there is no fixed point.
+
+  (c) Without fixed points, $19 = 5a + 7b$ with whole numbers $a, b \ge 0$, since $35 > 19$. Then $b \le 2$, and $19 - 7b$ is $19, 12, 5$ for $b = 0, 1, 2$; only $5$ is a multiple of $5$. So $a = 1$ and $b = 2$: one orbit of size $5$ and two of size $7$, three in all.
+source:
+  path: lessons/groups/actions/03-transitive-and-regular.md
+  first: 521
+  last: 546
+solves: x.grp.actions.transitive-and-regular.05
+techniques:
+- atom: tech.orbit-sizes-divide-the-order
+  citation: '[[tech.orbit-sizes-divide-the-order]].'
+references:
+- grp.actions.fixed-point-congruence
+- grp.actions.orbit-equation
+- tech.orbit-sizes-divide-the-order
+- x.grp.actions.orbit-stabiliser.04
+annotations:
+  technique_note:
+  - '[[tech.orbit-sizes-divide-the-order]].'
+  related_uses:
+  - '[[x.grp.actions.orbit-stabiliser.04]] is the same argument for a group of order $15$. Exercise 17
+    asks for every size of set on which a group of order $pq$ must have a fixed point. With $p$-groups
+    the same argument gives [[grp.actions.fixed-point-congruence]].'

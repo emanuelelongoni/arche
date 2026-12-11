@@ -1,0 +1,31 @@
+id: x.grp.abelian.p-groups.05.solution
+kind: solution
+cluster: abelian
+status: draft
+body: |-
+  **Answer.** (a) $8$ and $18$. (b) $3$, $4$ and $4$. (c) $\langle y \rangle$, $\langle x^3 y \rangle$, $\langle x^6 y \rangle$.
+
+  (a) $(x^a y^b)^3 = x^{3a}$, which is $e$ exactly when $3$ divides $a$. So $A[3] = \lbrace x^{3i} y^j \rbrace$ has $9$ elements, $8$ of them of order $3$. Every element satisfies $g^9 = e$, so the other $27 - 9 = 18$ have order $9$.
+
+  (b) A cyclic subgroup of order $9$ contains $\varphi(9) = 6$ elements of order $9$, and each element of order $9$ lies in exactly one, the one it generates: $18 / 6 = 3$. Likewise $8 / 2 = 4$ subgroups of order $3$. A subgroup of order $9$ is cyclic or has every element of order dividing $3$; in the second case it lies inside $A[3]$, which has order $9$, so it is $A[3]$. That makes $3 + 1 = 4$ subgroups of order $9$.
+
+  (c) A complement has order $3$ and must not contain $x^3$, the generator of the subgroup of order $3$ of $\langle x \rangle$. The four subgroups of order $3$ are $\langle x^3 \rangle$, $\langle y \rangle$, $\langle x^3 y \rangle$, $\langle x^6 y \rangle$, the last three meeting $\langle x \rangle$ only in $e$. So there are three complements, and $3 = [A : \langle x \rangle]$.
+source:
+  path: lessons/groups/abelian/05-p-groups.md
+  first: 596
+  last: 619
+solves: x.grp.abelian.p-groups.05
+techniques:
+- atom: tech.count-elements-by-order
+  citation: '[[tech.count-elements-by-order]].'
+references:
+- grp.abelian.eg-decompositions-of-c4-x-c4
+- grp.abelian.subgroups-and-quotients-match
+- tech.count-elements-by-order
+annotations:
+  technique_note:
+  - '[[tech.count-elements-by-order]].'
+  related_uses:
+  - The equality of the number of subgroups of order $3$ and of index $3$ here is an instance of [[grp.abelian.subgroups-and-quotients-match]];
+    the count of complements is Exercise 16, and [[grp.abelian.eg-decompositions-of-c4-x-c4]] makes the
+    same counts for $C_4 \times C_4$.

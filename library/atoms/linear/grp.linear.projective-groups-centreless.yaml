@@ -1,0 +1,21 @@
+id: grp.linear.projective-groups-centreless
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  **Theorem (the projective groups have trivial centre).** Let $n \ge 2$. Then $Z(PGL_n(F))$ and $Z(PSL_n(F))$ are trivial. Both follow from:
+
+  $(\ast)$ if $g \in GL_n(F)$ and, for every $h \in SL_n(F)$, the commutator $g h g^{-1} h^{-1}$ is a scalar matrix, then $g$ is a scalar matrix.
+
+  For $n = 1$ the two groups are trivial, so the conclusion holds then too.
+source:
+  path: lessons/groups/linear/03-centres-and-projective-groups.md
+  first: 160
+  last: 166
+references: []
+relations:
+- relation: contrasts-with
+  target: grp.linear.heisenberg-group
+  reason: GL_n(F) and SL_n(F) modulo their centres have trivial centre, but a group modulo its centre
+    need not; the Heisenberg group H(F) = U_3(F) modulo its centre is F^2, which is abelian and so is
+    its own centre.

@@ -1,0 +1,46 @@
+id: x.grp.permutations.class-splitting.19.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  (a) For $n = 1, \dots, 10$:
+
+  $$d(n) = 1, 0, 1, 1, 1, 1, 1, 2, 2, 2, \qquad s(n) = 1, 0, 1, 1, 1, 1, 1, 2, 2, 2 .$$
+
+  For instance the self-transposed partitions of $8$ are $4, 2, 1, 1$ and $3, 3, 2$, and those of $9$ are $5, 1, 1, 1, 1$ and $3, 3, 3$.
+
+  (b) *Conjecture.* $d(n) = s(n)$ for every $n \ge 1$, by a bijection.
+
+  *Proof.* Draw a partition $\lambda$ as rows of cells, $\lambda_i$ cells in row $i$, rows left-justified: the cell $(a, b)$, in row $a$ and column $b$, is in the diagram exactly when $b \le \lambda_a$. Let $\lambda'$ be the transpose; column $b$ has $\lambda'_b$ cells. Let $q$ be the number of $i$ with $\lambda_i \ge i$, that is, of cells $(i, i)$ on the diagonal. These $i$ are exactly $1, \dots, q$: if $\lambda_i \ge i$ and $j < i$, then $\lambda_j \ge \lambda_i \ge i > j$. For $i \le q$, the $i$-th *hook* consists of the cell $(i, i)$, the cells to its right in row $i$, and the cells below it in column $i$; these are the cells $(a, b)$ of the diagram with $\min(a, b) = i$.
+
+  *Every cell lies in exactly one hook.* Let $(a, b)$ be a cell. If $a \le b$, then $\lambda_a \ge b \ge a$, so $a \le q$; if $b < a$, then $\lambda_b \ge \lambda_a \ge b$, so $b \le q$. Either way $i = \min(a, b) \le q$, and the cell is in the $i$-th hook and in no other. So the hook lengths add up to $n$.
+
+  *Self-transposed partitions give distinct odd parts.* The $i$-th hook has $1 + (\lambda_i - i) + (\lambda'_i - i)$ cells. If $\lambda$ is self-transposed this is $2(\lambda_i - i) + 1$, an odd number, and the hook lengths strictly decrease, because $\lambda_i - i > \lambda_{i+1} - (i+1)$ when $\lambda_i \ge \lambda_{i+1}$. So $\lambda \mapsto$ (its hook lengths) sends self-transposed partitions of $n$ to partitions of $n$ into distinct odd parts.
+
+  *Distinct odd parts give a self-transposed partition.* Given odd parts $h_1 > h_2 > \dots > h_q$ adding up to $n$, put $a_i = (h_i - 1)/2$ and $f(i) = i + a_i$. The $a_i$ are integers with $a_{i+1} \le a_i - 1$, so $f(i+1) \le f(i)$, and $f(i) \ge i$. Let $D$ be the set of cells $(a, b)$ with $i = \min(a, b) \le q$ and $\max(a, b) \le f(i)$; it is the union of the nested hooks, the $i$-th with corner $(i, i)$ and two arms of $a_i$ cells, and it is symmetric about the diagonal. $D$ is closed under moving a cell one step left or one step up, staying in row and column at least $1$. By symmetry take $(a, b) \in D$ with $a \le b$, so $i = a$ and $b \le f(a)$. Moving left to $(a, b - 1)$: if $b - 1 \ge a$, the minimum is still $a$ and the maximum is smaller; if $b = a$, the new cell $(a, a - 1)$ has minimum $a - 1$ and maximum $a \le f(a) \le f(a - 1)$. Moving up to $(a - 1, b)$: the minimum is $a - 1$ and the maximum $b \le f(a) \le f(a - 1)$. Closed under moving left, each row of $D$ is an initial run of columns $1, 2, \dots$; closed under moving up, each row is at least as long as the row below it, and the non-empty rows are $1, 2, \dots$ up to some last one. So $D$ is the diagram of a partition of $n$, self-transposed because $D$ is symmetric. Its cells $(i, i)$ are those with $i \le q$, and its $i$-th hook, the cells of $D$ with minimum $i$, has $2a_i + 1 = h_i$ cells.
+
+  *The two constructions undo each other.* Starting from distinct odd parts, the partition just built has hook lengths $h_1, \dots, h_q$, as shown. Starting from a self-transposed $\lambda$ with hook lengths $h_i = 2(\lambda_i - i) + 1$, we get $f(i) = \lambda_i$, and the cells of $\lambda$ with minimum $i \le q$ are those with maximum at most $\lambda_i$ (in row $i$ because $b \le \lambda_i$, in column $i$ because $a \le \lambda'_i = \lambda_i$), so the construction rebuilds the diagram of $\lambda$. So the two maps are inverse bijections. $\blacksquare$
+
+  (c) By [[grp.permutations.number-of-classes-of-an]], for $n \ge 2$ the number of classes of $A_n$ is $e(n) + s(n)$: the number of even cycle types plus the number of self-transposed partitions of $n$. For $n = 8$: $12 + 2 = 14$.
+
+  *What else a reader might find.* In representation theory the irreducible representations of $S_n$ that break up on restriction to $A_n$ are indexed by the self-transposed partitions, which matches $d(n) = s(n)$ from the other side; that is outside this library.
+source:
+  path: lessons/groups/permutations/08-class-splitting.md
+  first: 893
+  last: 930
+solves: x.grp.permutations.class-splitting.19
+techniques:
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.tabulate-and-guess]].'
+references:
+- grp.permutations.eg-order-landau-table
+- grp.permutations.number-of-classes-of-an
+- tech.tabulate-and-guess
+- x.grp.permutations.conjugacy.17
+annotations:
+  technique_note:
+  - '[[tech.tabulate-and-guess]].'
+  related_uses:
+  - The class sizes of $S_n$ are tabulated and read for a pattern in [[x.grp.permutations.conjugacy.17]];
+    the table of the Landau function, [[grp.permutations.eg-order-landau-table]], is another table read
+    for a pattern.

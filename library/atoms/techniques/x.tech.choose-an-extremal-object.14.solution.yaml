@@ -1,0 +1,43 @@
+id: x.tech.choose-an-extremal-object.14.solution
+kind: solution
+cluster: techniques
+status: draft
+body: |-
+  *How the choice could be made.* A supplement that contains no smaller supplement is an extremal object under inclusion, and it exists because $G$ is finite. The property asked for fails only if some maximal subgroup $M$ of $H$ misses part of $H \cap N$; such an $M$ looks like a candidate for a smaller supplement.
+
+  (a) *Existence.* $G$ is a supplement, so the supplements form a finite non-empty family; a member $H$ of least order contains no other member, since that member would have smaller order.
+
+  *The property.* Let $H$ be a supplement containing no other supplement, and suppose some maximal subgroup $M$ of $H$ does not contain $H \cap N$. Since $N$ is normal in $G$, $H \cap N$ is normal in $H$, so $(H \cap N) M$ is a subgroup of $H$ ([[grp.cosets.product-is-subgroup]]). It contains $M$ strictly, so it is $H$, by maximality of $M$. Then
+
+  $$G = NH = N (H \cap N) M = NM ,$$
+
+  because $H \cap N \le N$. So $M$ is a supplement of $N$ strictly inside $H$, against the choice of $H$.
+
+  (b) *$S_4$ and $V$.* $|VH| = 4\,|H| / |V \cap H|$, so $H$ is a supplement exactly when $|H| / |V \cap H| = 6$. A subgroup of order $6$ meets $V$ in a subgroup whose order divides $\gcd(6, 4) = 2$; the subgroups of order $6$ are the four stabilisers of a point, each a copy of $S_3$ ([[grp.zoo.s4-subgroups-of-order-6]]), and they contain no product of two transpositions, so they meet $V$ in $\lbrace e \rbrace$ and are supplements. Their proper subgroups have order at most $3$, too small to be supplements, so these four contain no other supplement. Any supplement has $|H| = 6\,|V \cap H|$ with $|V \cap H|$ equal to $1$, $2$ or $4$, so it has order $6$, $12$ or $24$. The only subgroup of order $12$ is $A_4$, which contains $V$, so $|A_4| / |V \cap A_4| = 3$ and it is not a supplement; $S_4$ is one, but it contains the four of order $6$. So the answer is the four point stabilisers. For each, $H \cap V = \lbrace e \rbrace$, which lies in everything.
+
+  *$C_4 = \langle g \rangle$ and $N = \langle g^2 \rangle$.* $N \lbrace e \rbrace = N$ and $N N = N$ are not $C_4$, so the only supplement is $C_4$ itself. Then $H \cap N = N$, and the only maximal subgroup of $C_4$ is $\langle g^2 \rangle = N$, which contains it. Here $H \cap N$ is not trivial, and lies in the Frattini subgroup of $H$, as (a) says it must.
+source:
+  path: lessons/techniques/choose-an-extremal-object.md
+  first: 515
+  last: 540
+solves: x.tech.choose-an-extremal-object.14
+techniques:
+- atom: tech.choose-an-extremal-object
+  citation: '[[tech.choose-an-extremal-object]]; [[tech.supplement-a-maximal-subgroup]] for the step $(H
+    \cap N) M = H$.'
+- atom: tech.supplement-a-maximal-subgroup
+  citation: '[[tech.choose-an-extremal-object]]; [[tech.supplement-a-maximal-subgroup]] for the step $(H
+    \cap N) M = H$.'
+references:
+- grp.cosets.product-is-subgroup
+- grp.nilpotent.frattini-supplement
+- grp.zoo.s4-subgroups-of-order-6
+- tech.choose-an-extremal-object
+- tech.discard-non-generators
+- tech.supplement-a-maximal-subgroup
+annotations:
+  technique_note:
+  - '[[tech.choose-an-extremal-object]]; [[tech.supplement-a-maximal-subgroup]] for the step $(H \cap
+    N) M = H$.'
+  related_uses:
+  - '[[grp.nilpotent.frattini-supplement]]; [[tech.discard-non-generators]]; the fifth worked instance.'

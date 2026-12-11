@@ -1,0 +1,37 @@
+id: x.grp.pgroups.normal-meets-centre.05.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  *The centre has order $p$.* $Z(G) \ne 1$ by [[grp.pgroups.centre-nontrivial]], $Z(G) \ne G$ because $G$ is not abelian, and $[G : Z(G)] \ne p$ by [[grp.pgroups.centre-index-at-least-p-squared]]. So $|Z(G)| = p$.
+
+  *First proof.* Let $H \le G$ with $|H| = p^2$. Its index is $p$, the smallest prime dividing $|G|$, so $H$ is normal ([[grp.actions.smallest-prime-index]]). By [[grp.pgroups.normal-meets-centre]], $H \cap Z(G) \ne 1$. It is a subgroup of $Z(G)$, which has prime order, so $H \cap Z(G) = Z(G)$, that is $Z(G) \le H$.
+
+  *Second proof, which does not use that $H$ is normal.* $H$ is abelian, having order $p^2$ ([[grp.pgroups.order-p-squared]]). Suppose $Z(G) \not\le H$. Then $H \cap Z(G)$ is a proper subgroup of $Z(G)$, so it is trivial. The set $HZ(G)$ is a subgroup, because $Z(G)$ is central and so $H Z(G) = Z(G) H$ ([[grp.cosets.product-is-subgroup]]), and by [[grp.cosets.product-formula]] it has order $p^2 \cdot p / 1 = p^3$, so $HZ(G) = G$. Two elements $h z$ and $h' z'$ of $G$ (with $h, h' \in H$ and $z, z' \in Z(G)$) commute, since $h$ and $h'$ commute and $z, z'$ commute with everything. So $G$ is abelian, a contradiction. $\blacksquare$
+source:
+  path: lessons/groups/pgroups/03-normal-meets-centre.md
+  first: 515
+  last: 532
+solves: x.grp.pgroups.normal-meets-centre.05
+techniques:
+- atom: tech.use-the-smallest-prime-divisor
+  citation: '[[tech.use-the-smallest-prime-divisor]] in the first proof. The second proof uses none from
+    the registry: it builds $G$ as a product of commuting pieces and derives a contradiction.'
+references:
+- grp.actions.smallest-prime-index
+- grp.cosets.product-formula
+- grp.cosets.product-is-subgroup
+- grp.pgroups.centre-index-at-least-p-squared
+- grp.pgroups.centre-nontrivial
+- grp.pgroups.non-abelian-order-p-cubed-shape
+- grp.pgroups.normal-meets-centre
+- grp.pgroups.order-p-squared
+- tech.use-the-smallest-prime-divisor
+annotations:
+  technique_note:
+  - '[[tech.use-the-smallest-prime-divisor]] in the first proof. The second proof uses none from the registry:
+    it builds $G$ as a product of commuting pieces and derives a contradiction.'
+  related_uses:
+  - The fact that $|Z(G)| = p$ and $G/Z(G) \cong C_p \times C_p$ for non-abelian $G$ of order $p^3$ is
+    the starting point of [[grp.pgroups.non-abelian-order-p-cubed-shape]]. The first proof's chain (index
+    $p$ gives normal, normal gives meets the centre) is used again in Exercise 4.

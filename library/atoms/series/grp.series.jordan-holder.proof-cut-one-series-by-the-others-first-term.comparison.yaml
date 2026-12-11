@@ -1,0 +1,25 @@
+id: grp.series.jordan-holder.proof-cut-one-series-by-the-others-first-term.comparison
+kind: comparison
+cluster: series
+status: draft
+body: |-
+  **Comparing the four proofs.** There are three ideas here; Proof C is Proof B with induction on the order in place of induction on length.
+
+  - *What each uses.* Proof A needs the refinement theorem, and so the butterfly lemma ([[grp.series.butterfly-grid]]); given that, it is a count of repetitions with no induction, and it is a proof that works word for word for groups with operators ([[grp.series.operator-jordan-holder]]). Proof B needs only the second isomorphism theorem and the fact that normal subgroups of groups with composition series have them, which comes from restricting a composition series (Exercise 8), not from the refinement theorem. Proof D needs the behaviour of one composition series under one normal subgroup, which is the Schreier grid of $S$ against the series $G > N > 1$, not against $T$ (the terms $N \cap G_i$ are not terms of the grid of $S$ against $T$ unless $H_2 = 1$); it repeats this by induction.
+  - *What each shows that the others hide.* Proof B builds the bijection $\sigma$ step by step. Unwinding its induction, $S$ and $T$ are joined by a chain of composition series of $G$ in which each series differs from the next in exactly one term: in Proof B, $S'$ and $T'$ differ only in their second term, and by induction the passages from $S$ to $S'$ (inside $M$) and from $T'$ to $T$ (inside $N$) are chains of the same kind, with $G$ put on top. Where a term changes, two adjacent factors are exchanged. Proof A shows something different: a refinement of a composition series only repeats its terms. Proof A itself treats two composition series, but its count combines with the refinement theorem applied to an arbitrary subnormal series and a composition series: the composition series side of the two equivalent refinements has the composition factors as its non-trivial factors, so the refinement of the arbitrary series has them too. So every subnormal series of a group with a composition series refines to one whose non-trivial factors are the composition factors, and composition factors control every series ([[grp.series.refine-to-composition-series]]). That stronger statement is the refinement theorem together with Proof A's count, not Proof A alone. Proof D shows which factor of $S$ "is" the top factor of $T$: the one at the unique index where $G_i N \ne G_{i+1} N$.
+  - *Which generalises.* All three go through for groups with operators. Proof B is the one that reappears elsewhere: the same diamond, with two minimal normal subgroups in place of two maximal ones, proves the uniqueness of chief factors ([[grp.series.chief-jordan-holder.proof-two-minimal-normal-subgroups]]), and the same pattern (two different first steps, rejoined below) proves that reduced words are unique ([[grp.free.reduced-words]]). Proofs A and B both carry over to modular lattices of finite length, where the second isomorphism theorem becomes the isomorphism of the intervals $[M, M \vee N]$ and $[M \wedge N, N]$.
+source:
+  path: lessons/groups/series/05-jordan-holder.md
+  first: 326
+  last: 347
+source_proof_group:
+- grp.series.jordan-holder.proof-equivalent-refinements-of-unrefinable-series
+- grp.series.jordan-holder.proof-intersect-two-maximal-normal-subgroups
+- grp.series.jordan-holder.proof-induction-on-the-order
+- grp.series.jordan-holder.proof-cut-one-series-by-the-others-first-term
+references:
+- grp.free.reduced-words
+- grp.series.butterfly-grid
+- grp.series.chief-jordan-holder.proof-two-minimal-normal-subgroups
+- grp.series.operator-jordan-holder
+- grp.series.refine-to-composition-series

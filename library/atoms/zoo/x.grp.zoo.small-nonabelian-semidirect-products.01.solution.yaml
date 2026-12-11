@@ -1,0 +1,34 @@
+id: x.grp.zoo.small-nonabelian-semidirect-products.01.solution
+kind: solution
+cluster: zoo
+status: draft
+body: |-
+  **Answer.** (a) $a^6$. (b) $e$. (c) $a^4$.
+
+  From $bab^{-1} = a^2$, conjugating the power $a^k$ gives $b a^k b^{-1} = (bab^{-1})^k = a^{2k}$, so $b a^k = a^{2k} b$. Applying this twice, $b^2 a^k = b a^{2k} b = a^{4k} b^2$.
+
+  (a) $b a^5 = a^{10} b = a^3 b$, so $a^3 b a^5 b^2 = a^3 a^3 b\, b^2 = a^6 b^3 = a^6$.
+
+  (b) $(ab)(ab) = a (ba) b = a\, a^2 b\, b = a^3 b^2$. Then $(a^3 b^2)(ab) = a^3 (b^2 a) b = a^3 a^4 b^2 b = a^7 b^3 = e$. So $(ab)^3 = e$. As a check, $ab$ is the map $x \mapsto 2x + 1$, which has order $3$ by part 5 of [[grp.zoo.affine-group-of-fp]].
+
+  (c) $b^2 a b = a^4 b^2 b = a^4 b^3 = a^4$.
+source:
+  path: lessons/groups/zoo/12-small-nonabelian-semidirect-products.md
+  first: 516
+  last: 539
+solves: x.grp.zoo.small-nonabelian-semidirect-products.01
+techniques:
+- atom: tech.rewrite-to-a-normal-form
+  citation: '[[tech.rewrite-to-a-normal-form]].'
+references:
+- grp.zoo.affine-group-of-fp
+- grp.zoo.dic3-power-formula
+- grp.zoo.dicn-uniqueness
+- grp.zoo.dn-normal-form
+- tech.rewrite-to-a-normal-form
+annotations:
+  technique_note:
+  - '[[tech.rewrite-to-a-normal-form]].'
+  related_uses:
+  - The same pushing of one generator past the other gives the normal forms of [[grp.zoo.dn-normal-form]]
+    and [[grp.zoo.dicn-uniqueness]], and the power formula of [[grp.zoo.dic3-power-formula]].

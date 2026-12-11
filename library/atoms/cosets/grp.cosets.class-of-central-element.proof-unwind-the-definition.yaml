@@ -1,0 +1,26 @@
+id: grp.cosets.class-of-central-element.proof-unwind-the-definition
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof of the proposition on one-element classes.**
+
+  *Idea.* $g x g^{-1} = x$ is the same equation as $gx = xg$.
+
+  For $g \in G$, multiplying $g x g^{-1} = x$ on the right by $g$ gives $gx = xg$, and multiplying $gx = xg$ on the right by $g^{-1}$ gives $g x g^{-1} = x$. The class $\operatorname{Cl}_G(x)$ always contains $x = e x e^{-1}$. It is $\lbrace x \rbrace$ exactly when $g x g^{-1} = x$ for every $g$, that is, when $x$ commutes with every $g$. The identity commutes with everything, so its class is $\lbrace e \rbrace$. $G$ is abelian exactly when every $x$ commutes with every $g$, that is, when every class has one element. $\blacksquare$
+source:
+  path: lessons/groups/cosets/07-conjugation.md
+  first: 280
+  last: 289
+cited_uses:
+- atom: grp.foundations.group
+  citation: '[[grp.foundations.group]].'
+legacy_target: grp.cosets.class-of-central-element
+references:
+- grp.foundations.group
+annotations:
+  uses_note:
+  - '[[grp.foundations.group]].'
+  packaging:
+  - 'Direct; a chain of equivalences. No proof by a different idea is known to the writer: the statement
+    is a restatement of the definition.'

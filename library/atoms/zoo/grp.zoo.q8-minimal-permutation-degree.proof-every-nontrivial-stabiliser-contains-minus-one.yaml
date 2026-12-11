@@ -1,0 +1,36 @@
+id: grp.zoo.q8-minimal-permutation-degree.proof-every-nontrivial-stabiliser-contains-minus-one
+kind: proof
+cluster: zoo
+status: draft
+body: |-
+  **Proof of the permutation-degree theorem.**
+
+  *Idea.* $-I$ lies in every non-trivial subgroup. If every stabiliser were non-trivial, $-I$ would fix every point, and the action would not be faithful.
+
+  Let $Q_8$ act faithfully on $X$: the only element fixing every point of $X$ is $I$. Suppose every point $x \in X$ had a non-trivial stabiliser $G_x$. By [[grp.zoo.q8-subgroup-lattice]] each $G_x$ contains $-I$, so $-I$ fixes every point, contradicting faithfulness. So some $x$ has $G_x = \lbrace I \rbrace$, and by the orbit–stabiliser theorem ([[grp.actions.orbit-stabiliser-finite-count]]) its orbit has $|Q_8| / |G_x| = 8$ points. Hence $|X| \ge 8$.
+
+  An injective homomorphism $Q_8 \to S_n$ is a faithful action on $n$ points, so $n \ge 8$. For $n = 8$, $Q_8$ acts faithfully on its own eight elements by left multiplication, which gives an embedding in $S_8$ ([[grp.permutations.cayley]]). $\blacksquare$
+
+
+  The same argument works for any group with a unique minimal subgroup, that is, a non-trivial subgroup contained in every other non-trivial subgroup: such a group has a regular orbit in every faithful action. A second proof by a different idea is not known to the writer of this lesson; Exercise 8 puts this one in order.
+source:
+  path: lessons/groups/zoo/07-quaternion-group.md
+  first: 369
+  last: 382
+cited_uses:
+- atom: grp.actions.orbit-stabiliser-finite-count
+  citation: '[[grp.zoo.q8-subgroup-lattice]], [[grp.actions.orbit-stabiliser-finite-count]], [[grp.permutations.cayley]].'
+- atom: grp.permutations.cayley
+  citation: '[[grp.zoo.q8-subgroup-lattice]], [[grp.actions.orbit-stabiliser]], [[grp.permutations.cayley]].'
+- atom: grp.zoo.q8-subgroup-lattice
+  citation: '[[grp.zoo.q8-subgroup-lattice]], [[grp.actions.orbit-stabiliser]], [[grp.permutations.cayley]].'
+legacy_target: grp.zoo.q8-minimal-permutation-degree
+references:
+- grp.actions.orbit-stabiliser-finite-count
+- grp.permutations.cayley
+- grp.zoo.q8-subgroup-lattice
+annotations:
+  uses_note:
+  - '[[grp.zoo.q8-subgroup-lattice]], [[grp.actions.orbit-stabiliser-finite-count]], [[grp.permutations.cayley]].'
+  packaging:
+  - Contradiction, then a count.

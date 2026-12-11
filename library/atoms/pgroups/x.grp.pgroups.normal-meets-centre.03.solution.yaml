@@ -1,0 +1,25 @@
+id: x.grp.pgroups.normal-meets-centre.03.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.** (4) $B$ is normal in $G$. For $g \in G$, the coset $xA$ is central in $G/A$, so $(g x g^{-1}) A = (gA)(xA)(gA)^{-1} = xA$, that is $g x g^{-1} \in xA \subseteq B$. Also $g A g^{-1} = A$ because $A$ is normal. Every element of $B$ is $a x^k$ with $a \in A$, and $g a x^k g^{-1} = (g a g^{-1}) (g x g^{-1})^k$ is a product of elements of $B$, so it lies in $B$.
+
+  Without step (4) the contradiction in step (5) is not reached: $A$ was chosen maximal only among *normal* abelian subgroups, and step (3) alone gives a larger abelian subgroup, which need not be normal.
+source:
+  path: lessons/groups/pgroups/03-normal-meets-centre.md
+  first: 470
+  last: 492
+solves: x.grp.pgroups.normal-meets-centre.03
+techniques: []
+references:
+- grp.pgroups.maximal-normal-abelian-self-centralising.proof-enlarge-by-a-central-element-of-the-quotient
+- grp.pgroups.normal-meets-centre
+- grp.pgroups.normal-of-order-p-squared
+annotations:
+  technique_note:
+  - None from the registry. The step reads the statement "$xA$ is central in $G/A$" as "every conjugate
+    of $x$ lies in $xA$".
+  related_uses:
+  - The same reading of a central element of a quotient appears in Proof B of [[grp.pgroups.normal-meets-centre]]
+    and in Proof B of [[grp.pgroups.normal-of-order-p-squared]]. The whole proof is [[grp.pgroups.maximal-normal-abelian-self-centralising.proof-enlarge-by-a-central-element-of-the-quotient]].

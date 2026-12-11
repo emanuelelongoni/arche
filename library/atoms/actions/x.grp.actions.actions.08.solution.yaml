@@ -1,0 +1,41 @@
+id: x.grp.actions.actions.08.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  **Answer.** $C_6$: $5$. $V_4$: $4$. $D_4$: $4$. $Q_8$: $8$.
+
+  A faithful action on $n$ points is an injective homomorphism into $S_n$, so it exists exactly when $S_n$ has a subgroup isomorphic to the group.
+
+  *$C_6$.* It needs an element of order $6$ in $S_n$ (Exercise 1). The orders of elements of $S_n$ for $n \le 4$ are among $1, 2, 3, 4$ ([[grp.permutations.order-from-cycle-type]]), so $n \ge 5$, and $(1\,2\,3)(4\,5)$ has order $6$ in $S_5$.
+
+  *$V_4$ and $D_4$.* A faithful action on $n$ points needs $|G|$ to divide $n!$ ([[grp.actions.quotient-acts-faithfully]]). Neither $4$ nor $8$ divides $3! = 6$, and so neither divides $0!$, $1!$ or $2!$, which divide $3!$; so $n \ge 4$ for both. Four points suffice: $D_4$ acts faithfully on the corners of a square ([[grp.actions.eg-dihedral-on-vertices]]), and $V_4$ is isomorphic to $\lbrace e, (1\,2), (3\,4), (1\,2)(3\,4) \rbrace$ in $S_4$.
+
+  *$Q_8$.* Write $Q_8 = \lbrace \pm 1, \pm i, \pm j, \pm k \rbrace$. Every element other than $1$ has $-1$ as a power: $-1$ itself, and $(\pm i)^2 = (\pm j)^2 = (\pm k)^2 = -1$. So every subgroup other than $\lbrace 1 \rbrace$ contains $-1$. Suppose $Q_8$ acts faithfully on $X$. The kernel is the intersection of the stabilisers ([[grp.actions.kernel-is-intersection-of-stabilisers]]) and is trivial, so $-1$ is missing from some stabiliser $G_x$; then $G_x = \lbrace 1 \rbrace$. Now the map $g \mapsto g \cdot x$ is injective on $Q_8$: if $g \cdot x = h \cdot x$ then $h^{-1} g$ fixes $x$, so $h^{-1} g = 1$. So $X$ has at least $8$ points. And $Q_8$ acts faithfully on its own $8$ elements by left multiplication (Exercise 3(a)). So the answer is $8$, even though $8$ divides $4!$, $5!$, $6!$ and $7!$.
+source:
+  path: lessons/groups/actions/01-actions.md
+  first: 481
+  last: 502
+solves: x.grp.actions.actions.08
+techniques:
+- atom: tech.act-on-itself-by-translation
+  citation: '[[tech.compare-the-order-with-n-factorial]], [[tech.act-on-itself-by-translation]].'
+- atom: tech.compare-the-order-with-n-factorial
+  citation: '[[tech.compare-the-order-with-n-factorial]], [[tech.act-on-itself-by-translation]].'
+references:
+- grp.actions.eg-dihedral-on-vertices
+- grp.actions.kernel-is-intersection-of-stabilisers
+- grp.actions.quotient-acts-faithfully
+- grp.permutations.cayley
+- grp.permutations.order-from-cycle-type
+- grp.pgroups.unique-subgroup-of-order-p
+- tech.act-on-itself-by-translation
+- tech.compare-the-order-with-n-factorial
+annotations:
+  technique_note:
+  - '[[tech.compare-the-order-with-n-factorial]], [[tech.act-on-itself-by-translation]].'
+  related_uses:
+  - The argument for $Q_8$ works for any group in which all subgroups other than $\lbrace e \rbrace$ share
+    an element other than $e$, such as a cyclic group of prime power order ([[grp.pgroups.unique-subgroup-of-order-p]]);
+    Exercise 14 finds the answer for every cyclic group. Embedding a group in a symmetric group by letting
+    it act on itself is [[grp.permutations.cayley]].

@@ -1,0 +1,49 @@
+id: x.grp.order.subgroup-lattice.18.solution
+kind: solution
+cluster: order
+status: draft
+body: |-
+  *Data.* By brute force for small $n$:
+
+  | $n$ | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 12 |
+  |---|---|---|---|---|---|---|---|---|---|
+  | subgroups | 6 | 10 | 8 | 16 | 10 | 19 | 16 | 22 | 34 |
+  | normal | 3 | 6 | 3 | 7 | 3 | 7 | 4 | 7 | 9 |
+  | classes | 4 | 8 | 4 | 10 | 4 | 11 | 6 | 10 | 16 |
+
+  *Conjecture.* With $d(n)$ the number of divisors, $\sigma(n)$ their sum and $d_2(n)$ the number of even divisors: $d(n) + \sigma(n)$ subgroups; $d(n) + 1$ normal subgroups for odd $n$ and $d(n) + 3$ for even $n$; $2d(n) + d_2(n)$ classes.
+
+  *The subgroups.* Let $R = \langle r \rangle$, cyclic of order $n$ and of index $2$. The subgroups inside $R$ are the $\langle r^k \rangle$, one for each divisor $k$ of $n$, of order $n/k$ ([[grp.order.subgroups-of-cyclic-as-divisors]]). Let $H \not\le R$. Then $H \cap R = \langle r^k \rangle$ for a unique $k \mid n$, and $H$ contains a reflection $r^i s$ (every element outside $R$ is a reflection $r^i s$). The map $H \to D_n/R$, which has order $2$, is onto with kernel $H \cap R$, so $H \cap R$ has index $2$ in $H$, and $H = \langle r^k \rangle \cup \langle r^k \rangle r^i s = \langle r^k, r^i s \rangle$. Its reflections are the $r^{i + jk} s$, so $H$ determines $k$ (from $H \cap R$) and $i$ modulo $k$. Conversely each pair ($k \mid n$, $i$ modulo $k$) gives such a subgroup. So there are $\sum_{k \mid n} k = \sigma(n)$ subgroups outside $R$, and $d(n) + \sigma(n)$ in all. In the lattice, the rotation subgroups form a copy of $D(n)$ turned upside down, and above each $\langle r^k \rangle$ sit the $k$ subgroups $\langle r^k, r^i s \rangle$, each of which contains $\langle r^k \rangle$ with index $2$.
+
+  *Conjugacy.* $r (r^i s) r^{-1} = r^{i+1} s r^{-1} = r^{i+2} s$, using $s r^{-1} = r s$, and $s (r^i s) s^{-1} = s r^i = r^{-i} s$. So the conjugates of $\langle r^k, r^i s \rangle$ are the $\langle r^k, r^{i'} s \rangle$ with $i' \equiv \pm i + 2j \pmod k$ for some $j$. If $k$ is odd, $2$ is invertible modulo $k$ and every $i'$ occurs: one class of size $k$. If $k$ is even, $\pm i + 2j \equiv i \pmod 2$, and every $i'$ of the parity of $i$ occurs: two classes of size $k/2$. The rotation subgroups are normal, since $s r^k s^{-1} = r^{-k}$. So the number of classes is $d(n) + \sum_{k \mid n} (1 \text{ if } k \text{ odd, } 2 \text{ if } k \text{ even}) = 2d(n) + d_2(n)$.
+
+  *Normal subgroups.* A subgroup is normal iff its class has one member. Among the $\langle r^k, r^i s \rangle$ this happens for $k = 1$ (the group $D_n$) and for $k = 2$, possible only when $n$ is even, giving the two subgroups $\langle r^2, s \rangle$ and $\langle r^2, rs \rangle$ of index $2$; for $k \ge 3$ the class has $k$ or $k/2 \ge 2$ members. So $d(n) + 1$ normal subgroups for odd $n$ and $d(n) + 3$ for even $n$.
+
+  *Check.* $n = 12$: $d = 6$, $\sigma = 28$, $d_2 = 4$ (the divisors $2, 4, 6, 12$): $34$ subgroups, $9$ normal, $16$ classes, as in the table.
+
+  *What else a reader might find.* $\operatorname{NSub}(D_n)$ for odd $n$ is a copy of $D(n)$ with one element added on top; the maximal subgroups of $D_n$ are $R$ and the $\langle r^p, r^i s \rangle$ for primes $p \mid n$; and the case $n = 2$, where the formulas give $5$ subgroups, all normal, matches $D_2 \cong V_4$.
+source:
+  path: lessons/groups/order/11-subgroup-lattice.md
+  first: 1057
+  last: 1088
+solves: x.grp.order.subgroup-lattice.18
+techniques:
+- atom: tech.act-by-conjugation-on-subgroups
+  citation: '[[tech.tabulate-and-guess]]: the formulas are guessed from the table and then proved. [[tech.act-by-conjugation-on-subgroups]]:
+    the classes are the orbits of conjugation by $r$ and $s$ on the subgroups $\langle r^k, r^i s \rangle$.'
+- atom: tech.tabulate-and-guess
+  citation: '[[tech.tabulate-and-guess]]: the formulas are guessed from the table and then proved. [[tech.act-by-conjugation-on-subgroups]]:
+    the classes are the orbits of conjugation by $r$ and $s$ on the subgroups $\langle r^k, r^i s \rangle$.'
+references:
+- grp.order.eg-dihedral-subgroup-counts
+- grp.order.subgroups-of-cyclic-as-divisors
+- grp.zoo.dn-normal-subgroups
+- grp.zoo.dn-subgroups
+- tech.act-by-conjugation-on-subgroups
+- tech.tabulate-and-guess
+annotations:
+  technique_note:
+  - '[[tech.tabulate-and-guess]]: the formulas are guessed from the table and then proved. [[tech.act-by-conjugation-on-subgroups]]:
+    the classes are the orbits of conjugation by $r$ and $s$ on the subgroups $\langle r^k, r^i s \rangle$.'
+  related_uses:
+  - '[[grp.zoo.dn-subgroups]]; [[grp.zoo.dn-normal-subgroups]]; [[grp.order.eg-dihedral-subgroup-counts]].'

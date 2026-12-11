@@ -1,0 +1,19 @@
+id: grp.foundations.eg-orders-of-residues-mod-12
+kind: example
+cluster: foundations
+status: draft
+body: |-
+  **Example (orders in the residues modulo 12 under addition).** In the group of residues $0, 1, \dots, 11$ under addition modulo $12$ the identity is $0$, and the order of $x$ is the least $m \ge 1$ with $mx \equiv 0 \pmod{12}$. The residue $1$ has order $12$: $m \cdot 1 \equiv 0$ first at $m = 12$. Every residue is a multiple $k \cdot 1$, so [[grp.foundations.order-of-power]] gives the order of $k$ as $12 / \gcd(12, k)$:
+
+  | residue | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 |
+  |---|---|---|---|---|---|---|---|---|---|---|---|---|
+  | order | 1 | 12 | 6 | 4 | 3 | 12 | 2 | 12 | 3 | 4 | 6 | 12 |
+
+  For instance $8$ has order $3$: $8, 16 \equiv 4, 24 \equiv 0$. Every order divides $12$; the residues of order $12$ are exactly $1, 5, 7, 11$, those coprime to $12$; and there is exactly one residue of order $2$, namely $6$, as part 3 of [[grp.foundations.even-order-has-involution]] allows (one is odd).
+source:
+  path: lessons/groups/foundations/04-order-of-element.md
+  first: 300
+  last: 308
+references:
+- grp.foundations.even-order-has-involution
+- grp.foundations.order-of-power

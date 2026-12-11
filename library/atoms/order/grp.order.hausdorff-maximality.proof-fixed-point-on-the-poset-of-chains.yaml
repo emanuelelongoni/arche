@@ -1,0 +1,40 @@
+id: grp.order.hausdorff-maximality.proof-fixed-point-on-the-poset-of-chains
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof A of Hausdorff's principle: a fixed point on the poset of chains.**
+
+  *Idea.* The chains containing $C_0$, ordered by inclusion, have suprema of chains (unions). A choice function lets one enlarge every chain that can be enlarged by one element. A fixed point of that enlargement is a chain that cannot be enlarged.
+
+  Let $\mathcal{C}$ be the set of chains of $P$ that contain $C_0$, ordered by inclusion; it contains $C_0$, so it is non-empty.
+
+  *Every chain of $\mathcal{C}$ has a supremum in $\mathcal{C}$.* Let $\mathcal{K}$ be a chain of $\mathcal{C}$, that is, a non-empty set of chains containing $C_0$, any two of which are comparable under inclusion. Let $L = \bigcup \mathcal{K}$. If $x, y \in L$, say $x \in K_1$ and $y \in K_2$ with $K_1, K_2 \in \mathcal{K}$, then one of $K_1, K_2$ contains the other, so $x$ and $y$ lie in one chain and are comparable. And $L \supseteq C_0$, so $L$ is non-empty. So $L \in \mathcal{C}$. It contains every member of $\mathcal{K}$, and every member of $\mathcal{C}$ containing every member of $\mathcal{K}$ contains $L$. So $L = \sup \mathcal{K}$ in $\mathcal{C}$.
+
+  *The enlargement.* By the axiom of choice, in the form (b) of [[grp.order.choice-formulations]], there is a map $c$ from the non-empty subsets of $P$ to $P$ with $c(A) \in A$. For $K \in \mathcal{C}$ let $K^{+}$ be the set of $x \in P \setminus K$ such that $K \cup \lbrace x \rbrace$ is a chain. Define $g(K) = K \cup \lbrace c(K^{+}) \rbrace$ if $K^{+}$ is non-empty, and $g(K) = K$ if it is empty. Then $g(K) \in \mathcal{C}$ and $K \subseteq g(K)$: the map $g$ is inflationary.
+
+  *The fixed point.* By [[grp.order.bourbaki-witt]], applied to $\mathcal{C}$, $g$ and the element $C_0$, there is $K \in \mathcal{C}$ with $g(K) = K$. Then $K^{+}$ is empty, since otherwise $g(K)$ would contain the element $c(K^{+})$, which is not in $K$. So $K$ is a maximal chain: if $L$ were a chain with $K \subsetneq L$, an element $x \in L \setminus K$ would make $K \cup \lbrace x \rbrace \subseteq L$ a chain, and $x$ would lie in $K^{+}$. And $K$ contains $C_0$. The last sentence of the theorem follows by taking $C_0 = \lbrace p \rbrace$ for some $p \in P$. $\blacksquare$
+source:
+  path: lessons/groups/order/08-zorn-equivalents.md
+  first: 275
+  last: 290
+cited_uses:
+- atom: grp.order.bourbaki-witt
+  citation: '[[grp.order.bourbaki-witt]], [[grp.order.choice-formulations]] (for the choice function $c$),
+    [[grp.order.chains-and-antichains]].'
+- atom: grp.order.chains-and-antichains
+  citation: '[[grp.order.bourbaki-witt]], [[grp.order.choice-formulations]] (for the choice function $c$),
+    [[grp.order.chains-and-antichains]].'
+- atom: grp.order.choice-formulations
+  citation: '[[grp.order.bourbaki-witt]], [[grp.order.choice-formulations]] (for the choice function $c$),
+    [[grp.order.chains-and-antichains]].'
+legacy_target: grp.order.hausdorff-maximality
+references:
+- grp.order.bourbaki-witt
+- grp.order.chains-and-antichains
+- grp.order.choice-formulations
+annotations:
+  uses_note:
+  - '[[grp.order.bourbaki-witt]], [[grp.order.choice-formulations]] (for the choice function $c$), [[grp.order.chains-and-antichains]].'
+  packaging:
+  - 'Direct: a fixed point of an inflationary map, found by the fixed-point theorem.'

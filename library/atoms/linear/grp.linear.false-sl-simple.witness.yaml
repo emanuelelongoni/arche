@@ -1,0 +1,17 @@
+id: grp.linear.false-sl-simple.witness
+kind: witness
+cluster: linear
+status: draft
+body: |-
+  $SL_2(\mathbb{F}_5)$, of order $120$: its centre $\lbrace I, -I \rbrace$ is a normal subgroup of order $2$, while $PSL_2(\mathbb{F}_5)$ is simple.
+
+  *The step that fails.* From "$S/Z$ is simple" one gets that a normal subgroup of $S$ is contained in $Z$ or equal to $S$ ([[grp.linear.normal-subgroups-of-sl-and-gl]]), and the subgroups of $Z$ are still there.
+
+  *What is true.* For $(n, q)$ not exceptional, $SL_n(\mathbb{F}_q)$ is simple exactly when its centre is trivial, that is, when $\gcd(n, q - 1) = 1$. So $SL_2(\mathbb{F}_q)$ is simple exactly for $q$ a power of $2$, $q \ge 4$; $SL_3(\mathbb{F}_q)$ exactly when $3$ does not divide $q - 1$; and $SL_n(\mathbb{F}_2)$ for every $n \ge 3$. For instance $SL_2(\mathbb{F}_4)$ and $SL_3(\mathbb{F}_2)$ are simple.
+source:
+  path: lessons/groups/linear/10-psl-simple.md
+  first: 578
+  last: 588
+refutes: grp.linear.false-sl-simple
+references:
+- grp.linear.normal-subgroups-of-sl-and-gl

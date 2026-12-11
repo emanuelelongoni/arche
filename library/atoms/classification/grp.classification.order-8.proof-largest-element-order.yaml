@@ -1,0 +1,161 @@
+id: grp.classification.order-8.proof-largest-element-order
+kind: proof
+cluster: classification
+status: draft
+body: |-
+  **Proof A of the theorem: by the largest order of an element.**
+
+  *Idea.* Let $m$ be the largest order of an element. If $m = 8$ the group is cyclic; if $m = 2$ every square is $e$ and the group is $C_2^3$. If $m = 4$, an element $a$ of order $4$ generates a normal subgroup of index $2$, and an element $b$ outside it is described by two data: the twist $t \in \lbrace 1, 3 \rbrace$ and the square $b^2 \in \lbrace e, a^2 \rbrace$. The twist $t = 1$ gives $C_4 \times C_2$; the twist $t = 3$ gives $D_4$ or $Q_8$ according to $b^2$.
+
+  *Completeness.* Let $|G| = 8$ and let $m$ be the largest order of an element of $G$. By Lagrange's theorem ([[grp.cosets.lagrange]]) $m$ divides $8$, and $m > 1$ since $G$ has elements other than $e$. So $m \in \lbrace 2, 4, 8 \rbrace$.
+
+  *Branch $m = 8$.* An element of order $8$ generates $G$, so $G \cong C_8$ (part 1 of [[grp.classification.largest-order-dichotomy]], and [[grp.foundations.cyclic-classification]]).
+
+  *Branch $m = 2$.* By part 2 of the dichotomy, $G$ is abelian and $g^2 = e$ for every $g \in G$. Choose $x \ne e$, then $y \notin \lbrace e, x \rbrace$, then $z$ outside the set $\lbrace e, x, y, xy \rbrace$, which has at most four elements. Write $C_2^3$ additively as triples $(i, j, k)$ of integers modulo $2$, and define $\varphi(i, j, k) = x^i y^j z^k$. This is well defined because $x^2 = y^2 = z^2 = e$, and it is a homomorphism because $G$ is abelian: $x^i y^j z^k \cdot x^{i'} y^{j'} z^{k'} = x^{i+i'} y^{j+j'} z^{k+k'}$. Its kernel is trivial. Indeed, suppose $x^i y^j z^k = e$. If $k = 1$ then $z = x^{-i} y^{-j} = x^i y^j$ lies in $\lbrace e, x, y, xy \rbrace$, which it does not; so $k = 0$. If then $j = 1$, $y = x^{-i} = x^i$ lies in $\lbrace e, x \rbrace$, which it does not; so $j = 0$, and $x^i = e$ gives $i = 0$. So $\varphi$ is injective, and an injective map between two sets of $8$ elements is a bijection. Hence $G \cong C_2^3$.
+
+  *Branch $m = 4$.* Let $a$ have order $4$ and $A = \langle a \rangle = \lbrace e, a, a^2, a^3 \rbrace$. Then $|G| = 2m$, so by part 3 of the dichotomy $A$ is normal of index $2$ ([[grp.cosets.index-two-normal]]) and every $b \notin A$ has $b^2 \in A$. Fix $b \notin A$. The two cosets of $A$ are $A$ and $Ab$, so the eight elements of $G$ are $a^i b^j$ with $i \in \lbrace 0, 1, 2, 3 \rbrace$ and $j \in \lbrace 0, 1 \rbrace$, all distinct.
+
+  *Step 1: the twist.* Since $A$ is normal, $b a b^{-1} \in A$. Conjugation by $b$ is an isomorphism of $G$ onto itself, so $b a b^{-1}$ has the same order as $a$, namely $4$. The elements of order $4$ in $A$ are $a$ and $a^3$ (the others are $e$ and $a^2$, of orders $1$ and $2$). So $b a b^{-1} = a^t$ with $t \in \lbrace 1, 3 \rbrace$. (Equivalently: conjugation by $b$ restricts to an automorphism of $A \cong C_4$, and $C_4$ has exactly two automorphisms, [[grp.homs.aut-of-cyclic]].) The twist does not depend on the choice of $b$: an element outside $A$ is $a^i b$, and $(a^i b) a (a^i b)^{-1} = a^i (b a b^{-1}) a^{-i} = a^t$ because $A$ is abelian. Moreover $t = 1$ exactly when $G$ is abelian: if $t = 1$ then $a$ and $b$ commute, and every element is a product of powers of $a$ and $b$; if $G$ is abelian then $b a b^{-1} = a$.
+
+  *Step 2: the square.* Every element $c \notin A$ has $c^2 \in \lbrace e, a^2 \rbrace$. Indeed, $|c|$ divides $8$, is not $1$ (as $c \notin A$) and is not $8$ (as $m = 4$), so $|c| \in \lbrace 2, 4 \rbrace$. If $|c| = 2$ then $c^2 = e$. If $|c| = 4$ then $c^2$ has order $4 / \gcd(2, 4) = 2$ ([[grp.foundations.order-of-power]]) and lies in $A$, whose only element of order $2$ is $a^2$; so $c^2 = a^2$. The values $c^2 = a$ and $c^2 = a^3$ are the dead ends: they would give $c$ order $8 > m$.
+
+  *Branch $m = 4$, $t = 1$: the group is $C_4 \times C_2$.* Now $G$ is abelian (step 1), so the squaring map $q(g) = g^2$ is a homomorphism from $G$ to $G$: $q(gh) = ghgh = g^2 h^2$. Its image lies in $\lbrace e, a^2 \rbrace$: the squares of $e, a, a^2, a^3$ are $e, a^2, e, a^2$, and the squares of elements outside $A$ lie in $\lbrace e, a^2 \rbrace$ by step 2. The image contains $q(a) = a^2$, so it is $\lbrace e, a^2 \rbrace$, of order $2$. The fibres of a homomorphism are the cosets of its kernel, so the kernel $K = \lbrace g : g^2 = e \rbrace$ has $8 / 2 = 4$ elements ([[grp.homs.first-isomorphism]]). Inside $A$ only $e$ and $a^2$ square to $e$, so $K$ contains exactly two elements outside $A$. Let $c$ be one of them: $c \notin A$ and $c^2 = e$, so $|c| = 2$ and $\langle c \rangle = \lbrace e, c \rbrace$ meets $A$ only in $e$. In the abelian group $G$ both $A$ and $\langle c \rangle$ are normal, and by the product formula ([[grp.cosets.product-formula]]) the set $A \langle c \rangle$ has $4 \cdot 2 / 1 = 8$ elements, so it is $G$. Hence $G$ is the internal direct product of $A$ and $\langle c \rangle$ ([[grp.products.internal-direct-product]]), and $G \cong C_4 \times C_2$.
+
+  The element $b$ fixed at the start need not do: if $b^2 = a^2$, then $b$ has order $4$, and $A \cap \langle b \rangle = \lbrace e, a^2 \rbrace$. The argument above shows that an involution outside $A$ always exists when $t = 1$; Exercise 4 finds one from $b$ directly.
+
+  *Branch $m = 4$, $t = 3$: the group is $D_4$ or $Q_8$.* Now $b a b^{-1} = a^{-1}$. Raising both sides to the power $k$ gives $b a^k b^{-1} = a^{-k}$, that is $b a^k = a^{-k} b$, for every integer $k$. So for each element $a^i b$ outside $A$,
+
+  $$(a^i b)^2 = a^i \,(b a^i b^{-1})\, b^2 = a^i a^{-i} b^2 = b^2 .$$
+
+  All four elements outside $A$ have the same square $w = b^2$, and $w \in \lbrace e, a^2 \rbrace$ by step 2. So either every element outside $A$ is an involution ($w = e$), or every one has order $4$ ($w = a^2$).
+
+  *Naming the group: the table is fixed by $t$ and $w$.* Write $w = a^{2\varepsilon}$ with $\varepsilon \in \lbrace 0, 1 \rbrace$. For $i, k \in \mathbb{Z}$ and $j, l \in \lbrace 0, 1 \rbrace$, moving $b^j$ past $a^k$ and then multiplying $b^j b^l$ gives
+
+  $$a^i b^j \cdot a^k b^l = a^{\,i + (-1)^j k + 2\varepsilon j l}\; b^{\,(j + l) \bmod 2},$$
+
+  with the exponent of $a$ read modulo $4$: when $j = l = 1$ the factor $b^j b^l = b^2 = a^{2\varepsilon}$ is absorbed into the power of $a$. So the multiplication of the eight elements $a^i b^j$ is decided by $\varepsilon$ alone.
+
+  - If $\varepsilon = 0$: in $D_4$ the elements $r$ and $s$ satisfy $r^4 = e$, $s r s^{-1} = r^{-1}$ and $s^2 = e$ (computed in the pair), the eight elements $r^i s^j$ are distinct, and the same computation gives the same rule for their products. So the bijection $a^i b^j \mapsto r^i s^j$ preserves products, and $G \cong D_4$.
+  - If $\varepsilon = 1$: in $Q_8$ the elements $i$ and $j$ satisfy $i^4 = 1$, $j i j^{-1} = i^{-1}$ and $j^2 = i^2$ (computed in the pair), and the eight elements $i^p j^q$ are $1, i, -1, -i, j, k, -j, -k$, all distinct. The same rule holds, so $a^p b^q \mapsto i^p j^q$ is an isomorphism and $G \cong Q_8$.
+
+  *Existence.* $C_8$ is the integers modulo $8$ under addition ([[grp.zoo.cn]]), and $C_4 \times C_2$ and $C_2^3$ are direct products of groups ([[grp.products.direct-product]]); each has order $8$. $D_4$ is the group of symmetries of a square, and its eight elements $r^i s^j$ are distinct: $s \ne e$ and $s$ fixes corner $1$, while $r$, $r^2$, $r^3$ do not, so $s \notin \langle r \rangle$ ([[grp.zoo.d4]]). For $Q_8$ take the $2 \times 2$ complex matrices, with $\sqrt{-1}$ the imaginary unit,
+
+  $$I = \begin{pmatrix} \sqrt{-1} & 0 \\ 0 & -\sqrt{-1} \end{pmatrix}, \qquad J = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}, \qquad K = IJ = \begin{pmatrix} 0 & \sqrt{-1} \\ \sqrt{-1} & 0 \end{pmatrix} .$$
+
+  Multiplying out gives $I^2 = J^2 = K^2 = -\mathbf{1}$ and $JI = -K$, $JK = I = -KJ$, $KI = J = -IK$. So the eight matrices $\pm \mathbf{1}, \pm I, \pm J, \pm K$ are closed under products and inverses, they are distinct, and they multiply as the quaternion rules say; this is a group of order $8$ with the table of $Q_8$ ([[grp.zoo.q8]]).
+
+  *Distinctness.* Isomorphic groups have the same number of elements of each order ([[grp.classification.standard-invariants]], part 3). The counts are:
+
+  | Group | order 1 | order 2 | order 4 | order 8 |
+  |---|---|---|---|---|
+  | $C_8$ | $1$ | $1$ | $2$ | $4$ |
+  | $C_4 \times C_2$ | $1$ | $3$ | $4$ | $0$ |
+  | $C_2^3$ | $1$ | $7$ | $0$ | $0$ |
+  | $D_4$ | $1$ | $5$ | $2$ | $0$ |
+  | $Q_8$ | $1$ | $1$ | $6$ | $0$ |
+
+  The rows come from the elements. In $C_8 = \mathbb{Z}/8$ the element $k$ has order $8 / \gcd(k, 8)$. In $C_4 \times C_2$ the element $(x, y)$ has order the least common multiple of $|x|$ and $|y|$, so it has order $4$ exactly when $x$ has order $4$ (two choices of $x$, two of $y$). In $C_2^3$ every element other than $e$ has order $2$. In $D_4$ and in $Q_8$, the rows follow from the branch $t = 3$ above: inside $A$ there are two elements of order $4$ and one involution, and outside $A$ there are four involutions ($D_4$) or four elements of order $4$ ($Q_8$).
+
+  All five rows differ, so no two of the groups are isomorphic. For $D_4$ against $Q_8$ the solution of [[x.grp.classification.what-classifying-means.02]] used the column "order 2" ($5$ against $1$) and, as a second invariant, the number of cyclic subgroups of order $4$ ($1$ against $3$); the column "order 4" here is that second invariant counted by elements ($2$ against $6$), since each cyclic subgroup of order $4$ holds two elements of order $4$. The first three groups are abelian, and $D_4$ and $Q_8$ are not ($s r = r^3 s \ne r s$, and $ji = -k \ne k = ij$). $\blacksquare$
+source:
+  path: lessons/groups/classification/03-order-8.md
+  first: 166
+  last: 224
+cited_uses:
+- atom: grp.classification.largest-order-dichotomy
+  citation: '[[grp.cosets.lagrange]], [[grp.classification.largest-order-dichotomy]], [[grp.foundations.cyclic-classification]],
+    [[grp.cosets.index-two-normal]], [[grp.foundations.order-of-power]], [[grp.homs.first-isomorphism]],
+    [[grp.cosets.product-formula]], [[grp.products.internal-direct-product]], [[grp.products.direct-product]],
+    [[grp.zoo.cn]], [[grp.zoo.d4]], [[grp.zoo.q8]], [[grp.classification.standard-invariants]].'
+- atom: grp.classification.standard-invariants
+  citation: '[[grp.cosets.lagrange]], [[grp.classification.largest-order-dichotomy]], [[grp.foundations.cyclic-classification]],
+    [[grp.cosets.index-two-normal]], [[grp.foundations.order-of-power]], [[grp.homs.first-isomorphism]],
+    [[grp.cosets.product-formula]], [[grp.products.internal-direct-product]], [[grp.products.direct-product]],
+    [[grp.zoo.cn]], [[grp.zoo.d4]], [[grp.zoo.q8]], [[grp.classification.standard-invariants]].'
+- atom: grp.cosets.index-two-normal
+  citation: '[[grp.cosets.lagrange]], [[grp.classification.largest-order-dichotomy]], [[grp.foundations.cyclic-classification]],
+    [[grp.cosets.index-two-normal]], [[grp.foundations.order-of-power]], [[grp.homs.first-isomorphism]],
+    [[grp.cosets.product-formula]], [[grp.products.internal-direct-product]], [[grp.products.direct-product]],
+    [[grp.zoo.cn]], [[grp.zoo.d4]], [[grp.zoo.q8]], [[grp.classification.standard-invariants]].'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.cosets.lagrange]], [[grp.classification.largest-order-dichotomy]], [[grp.foundations.cyclic-classification]],
+    [[grp.cosets.index-two-normal]], [[grp.foundations.order-of-power]], [[grp.homs.first-isomorphism]],
+    [[grp.cosets.product-formula]], [[grp.products.internal-direct-product]], [[grp.products.direct-product]],
+    [[grp.zoo.cn]], [[grp.zoo.d4]], [[grp.zoo.q8]], [[grp.classification.standard-invariants]].'
+- atom: grp.cosets.product-formula
+  citation: '[[grp.cosets.lagrange]], [[grp.classification.largest-order-dichotomy]], [[grp.foundations.cyclic-classification]],
+    [[grp.cosets.index-two-normal]], [[grp.foundations.order-of-power]], [[grp.homs.first-isomorphism]],
+    [[grp.cosets.product-formula]], [[grp.products.internal-direct-product]], [[grp.products.direct-product]],
+    [[grp.zoo.cn]], [[grp.zoo.d4]], [[grp.zoo.q8]], [[grp.classification.standard-invariants]].'
+- atom: grp.foundations.cyclic-classification
+  citation: '[[grp.cosets.lagrange]], [[grp.classification.largest-order-dichotomy]], [[grp.foundations.cyclic-classification]],
+    [[grp.cosets.index-two-normal]], [[grp.foundations.order-of-power]], [[grp.homs.first-isomorphism]],
+    [[grp.cosets.product-formula]], [[grp.products.internal-direct-product]], [[grp.products.direct-product]],
+    [[grp.zoo.cn]], [[grp.zoo.d4]], [[grp.zoo.q8]], [[grp.classification.standard-invariants]].'
+- atom: grp.foundations.order-of-power
+  citation: '[[grp.cosets.lagrange]], [[grp.classification.largest-order-dichotomy]], [[grp.foundations.cyclic-classification]],
+    [[grp.cosets.index-two-normal]], [[grp.foundations.order-of-power]], [[grp.homs.first-isomorphism]],
+    [[grp.cosets.product-formula]], [[grp.products.internal-direct-product]], [[grp.products.direct-product]],
+    [[grp.zoo.cn]], [[grp.zoo.d4]], [[grp.zoo.q8]], [[grp.classification.standard-invariants]].'
+- atom: grp.homs.first-isomorphism
+  citation: '[[grp.cosets.lagrange]], [[grp.classification.largest-order-dichotomy]], [[grp.foundations.cyclic-classification]],
+    [[grp.cosets.index-two-normal]], [[grp.foundations.order-of-power]], [[grp.homs.first-isomorphism]],
+    [[grp.cosets.product-formula]], [[grp.products.internal-direct-product]], [[grp.products.direct-product]],
+    [[grp.zoo.cn]], [[grp.zoo.d4]], [[grp.zoo.q8]], [[grp.classification.standard-invariants]].'
+- atom: grp.products.direct-product
+  citation: '[[grp.cosets.lagrange]], [[grp.classification.largest-order-dichotomy]], [[grp.foundations.cyclic-classification]],
+    [[grp.cosets.index-two-normal]], [[grp.foundations.order-of-power]], [[grp.homs.first-isomorphism]],
+    [[grp.cosets.product-formula]], [[grp.products.internal-direct-product]], [[grp.products.direct-product]],
+    [[grp.zoo.cn]], [[grp.zoo.d4]], [[grp.zoo.q8]], [[grp.classification.standard-invariants]].'
+- atom: grp.products.internal-direct-product
+  citation: '[[grp.cosets.lagrange]], [[grp.classification.largest-order-dichotomy]], [[grp.foundations.cyclic-classification]],
+    [[grp.cosets.index-two-normal]], [[grp.foundations.order-of-power]], [[grp.homs.first-isomorphism]],
+    [[grp.cosets.product-formula]], [[grp.products.internal-direct-product]], [[grp.products.direct-product]],
+    [[grp.zoo.cn]], [[grp.zoo.d4]], [[grp.zoo.q8]], [[grp.classification.standard-invariants]].'
+- atom: grp.zoo.cn
+  citation: '[[grp.cosets.lagrange]], [[grp.classification.largest-order-dichotomy]], [[grp.foundations.cyclic-classification]],
+    [[grp.cosets.index-two-normal]], [[grp.foundations.order-of-power]], [[grp.homs.first-isomorphism]],
+    [[grp.cosets.product-formula]], [[grp.products.internal-direct-product]], [[grp.products.direct-product]],
+    [[grp.zoo.cn]], [[grp.zoo.d4]], [[grp.zoo.q8]], [[grp.classification.standard-invariants]].'
+- atom: grp.zoo.d4
+  citation: '[[grp.cosets.lagrange]], [[grp.classification.largest-order-dichotomy]], [[grp.foundations.cyclic-classification]],
+    [[grp.cosets.index-two-normal]], [[grp.foundations.order-of-power]], [[grp.homs.first-isomorphism]],
+    [[grp.cosets.product-formula]], [[grp.products.internal-direct-product]], [[grp.products.direct-product]],
+    [[grp.zoo.cn]], [[grp.zoo.d4]], [[grp.zoo.q8]], [[grp.classification.standard-invariants]].'
+- atom: grp.zoo.q8
+  citation: '[[grp.cosets.lagrange]], [[grp.classification.largest-order-dichotomy]], [[grp.foundations.cyclic-classification]],
+    [[grp.cosets.index-two-normal]], [[grp.foundations.order-of-power]], [[grp.homs.first-isomorphism]],
+    [[grp.cosets.product-formula]], [[grp.products.internal-direct-product]], [[grp.products.direct-product]],
+    [[grp.zoo.cn]], [[grp.zoo.d4]], [[grp.zoo.q8]], [[grp.classification.standard-invariants]].'
+legacy_target: grp.classification.order-8
+references:
+- grp.classification.largest-order-dichotomy
+- grp.classification.standard-invariants
+- grp.cosets.index-two-normal
+- grp.cosets.lagrange
+- grp.cosets.product-formula
+- grp.foundations.cyclic-classification
+- grp.foundations.order-of-power
+- grp.homs.aut-of-cyclic
+- grp.homs.first-isomorphism
+- grp.products.direct-product
+- grp.products.internal-direct-product
+- grp.zoo.cn
+- grp.zoo.d4
+- grp.zoo.q8
+- x.grp.classification.what-classifying-means.02
+annotations:
+  uses_note:
+  - '[[grp.cosets.lagrange]], [[grp.classification.largest-order-dichotomy]], [[grp.foundations.cyclic-classification]],
+    [[grp.cosets.index-two-normal]], [[grp.foundations.order-of-power]], [[grp.homs.first-isomorphism]],
+    [[grp.cosets.product-formula]], [[grp.products.internal-direct-product]], [[grp.products.direct-product]],
+    [[grp.zoo.cn]], [[grp.zoo.d4]], [[grp.zoo.q8]], [[grp.classification.standard-invariants]].'
+  packaging:
+  - 'Direct, by cases: first on the largest order $m$, then (for $m = 4$) on the twist $t$, then (for
+    $t = 3$) on the common square $w$. Two values of the square are closed by contradiction. The three
+    claims of a classification are proved one at a time.'
+relations:
+- relation: uses
+  target: grp.classification.largest-order-dichotomy
+  reason: Each of the three branches m = 8, m = 2 and m = 4 of the proof opens with the matching part
+    of the dichotomy of the lesson on orders up to 7.

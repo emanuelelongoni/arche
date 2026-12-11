@@ -1,0 +1,23 @@
+id: tech.lift-from-a-quotient.eg-subgroups-above-the-centre-of-d6
+kind: example
+cluster: techniques
+status: draft
+body: |-
+  **The subgroups of $D_6$ that contain the centre.** *Serves* [[grp.order.correspondence-lattice-isomorphism]].
+
+  In $D_6$, of order $12$, the centre is $Z = \lbrace e, r^3 \rbrace$ ([[grp.zoo.dn]]). In $D_6/Z$, of order $6$, the coset $rZ$ has order $3$ (since $r^3 \in Z$ and $r, r^2 \notin Z$), $sZ$ has order $2$, and $(sZ)(rZ)(sZ)^{-1} = r^{-1}Z \ne rZ$; so $D_6/Z$ is not abelian, and it is a copy of $S_3$ ([[grp.zoo.s3]]). $S_3$ has six subgroups: the trivial one, three of order $2$, one of order $3$, and itself; the normal ones are the trivial one, the one of order $3$ and $S_3$. Their preimages are
+
+  $$Z, \quad \lbrace e, r^3, s, r^3 s \rbrace, \quad \lbrace e, r^3, rs, r^4 s \rbrace, \quad \lbrace e, r^3, r^2 s, r^5 s \rbrace, \quad \langle r \rangle, \quad D_6,$$
+
+  of orders $2, 4, 4, 4, 6, 12$ and indices $6, 3, 3, 3, 2, 1$, the indices of the subgroups of $S_3$ they come from. Exactly three are normal: $Z$, $\langle r \rangle$ and $D_6$. The three of order $4$ are conjugate in $D_6$, since their images are conjugate in $D_6/Z$ and $g X g^{-1}$ is the preimage of $(gZ)(X/Z)(gZ)^{-1}$. The interval of subgroups from $Z$ to $D_6$ has the shape of the subgroup lattice of $S_3$: a bottom, a top, and four subgroups between them, no two of which are comparable.
+
+  The move found only the subgroups above $Z$: $D_6$ has $16$ subgroups in all. But it found all the subgroups of order $4$. A subgroup of order $4$ is a Sylow $2$-subgroup of $D_6$, and a normal $2$-subgroup lies in every Sylow $2$-subgroup ([[grp.sylow.containment]]), so each contains $Z$.
+source:
+  path: lessons/techniques/lift-from-a-quotient.md
+  first: 106
+  last: 116
+references:
+- grp.order.correspondence-lattice-isomorphism
+- grp.sylow.containment
+- grp.zoo.dn
+- grp.zoo.s3

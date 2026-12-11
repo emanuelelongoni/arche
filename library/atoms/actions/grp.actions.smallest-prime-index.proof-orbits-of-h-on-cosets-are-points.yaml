@@ -1,0 +1,56 @@
+id: grp.actions.smallest-prime-index.proof-orbits-of-h-on-cosets-are-points
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  **Proof B that a subgroup of smallest prime index is normal: the orbits of $H$ on the cosets are single points.**
+
+  *Idea.* Let only $H$ act on the $p$ cosets. It fixes the coset $H$. The other $p - 1$ cosets fall into orbits of $H$, each of size less than $p$ and each of size dividing $|H|$. No divisor of $|G|$ lies strictly between $1$ and $p$, so every orbit is a single coset: $H$ fixes every coset, and that says $H$ is normal.
+
+  Let $X = G/H$, a set with $p$ elements, and let $H$ act on $X$ by $h \cdot aH = haH$. This is an action of $H$, because it is the action of $G$ of [[grp.actions.coset-action]] with only elements of $H$ allowed to act, and the two axioms hold for all elements of $G$. The coset $H$ is a fixed point, since $hH = H$ for every $h \in H$; so the set whose only element is the coset $H$ is an orbit. The orbits of $H$ partition $X$ ([[grp.actions.orbit]]), so every other orbit $O$ lies among the remaining $p - 1$ cosets, and $|O| \le p - 1$.
+
+  By [[grp.actions.orbit-stabiliser-finite-count]] applied to the finite group $H$, the size $|O|$ divides $|H|$, and $|H|$ divides $|G|$ by Lagrange's theorem ([[grp.cosets.lagrange]]). If $|O| > 1$, then $|O|$ has a prime factor $q$, and $q \le |O| \le p - 1 < p$ while $q$ divides $|G|$; that contradicts the choice of $p$ as the smallest prime dividing $|G|$. So $|O| = 1$ for every orbit $O$ of $H$ on $X$.
+
+  That is: $haH = aH$ for all $h \in H$ and all $a \in G$. Now $haH = aH$ means $a^{-1}ha \in H$. So $a^{-1}Ha \subseteq H$ for every $a \in G$, and as $a$ runs over $G$ so does $a^{-1}$; hence $gHg^{-1} \subseteq H$ for every $g \in G$, which is the definition of a normal subgroup ([[grp.cosets.normal-subgroup]]). $\blacksquare$
+source:
+  path: lessons/groups/actions/05-n-factorial.md
+  first: 240
+  last: 259
+cited_uses:
+- atom: grp.actions.coset-action
+  citation: '[[grp.actions.coset-action]], [[grp.actions.orbit]], [[grp.actions.orbit-stabiliser]], [[grp.cosets.lagrange]],
+    [[grp.cosets.normal-subgroup]]. Not [[grp.actions.n-factorial]], no symmetric group and no factorial.'
+- atom: grp.actions.n-factorial
+  citation: '[[grp.actions.coset-action]], [[grp.actions.orbit]], [[grp.actions.orbit-stabiliser]], [[grp.cosets.lagrange]],
+    [[grp.cosets.normal-subgroup]]. Not [[grp.actions.n-factorial]], no symmetric group and no factorial.'
+- atom: grp.actions.orbit
+  citation: '[[grp.actions.coset-action]], [[grp.actions.orbit]], [[grp.actions.orbit-stabiliser]], [[grp.cosets.lagrange]],
+    [[grp.cosets.normal-subgroup]]. Not [[grp.actions.n-factorial]], no symmetric group and no factorial.'
+- atom: grp.actions.orbit-stabiliser-finite-count
+  citation: '[[grp.actions.coset-action]], [[grp.actions.orbit]], [[grp.actions.orbit-stabiliser-finite-count]],
+    [[grp.cosets.lagrange]], [[grp.cosets.normal-subgroup]]. Not [[grp.actions.n-factorial]], no symmetric
+    group and no factorial.'
+- atom: grp.cosets.lagrange
+  citation: '[[grp.actions.coset-action]], [[grp.actions.orbit]], [[grp.actions.orbit-stabiliser]], [[grp.cosets.lagrange]],
+    [[grp.cosets.normal-subgroup]]. Not [[grp.actions.n-factorial]], no symmetric group and no factorial.'
+- atom: grp.cosets.normal-subgroup
+  citation: '[[grp.actions.coset-action]], [[grp.actions.orbit]], [[grp.actions.orbit-stabiliser]], [[grp.cosets.lagrange]],
+    [[grp.cosets.normal-subgroup]]. Not [[grp.actions.n-factorial]], no symmetric group and no factorial.'
+legacy_target: grp.actions.smallest-prime-index
+references:
+- grp.actions.coset-action
+- grp.actions.n-factorial
+- grp.actions.orbit
+- grp.actions.orbit-stabiliser-finite-count
+- grp.cosets.lagrange
+- grp.cosets.normal-subgroup
+- tech.restrict-the-action-to-a-subgroup
+- tech.use-the-smallest-prime-divisor
+annotations:
+  uses_note:
+  - '[[grp.actions.coset-action]], [[grp.actions.orbit]], [[grp.actions.orbit-stabiliser-finite-count]],
+    [[grp.cosets.lagrange]], [[grp.cosets.normal-subgroup]]. Not [[grp.actions.n-factorial]], no symmetric
+    group and no factorial.'
+  packaging:
+  - Direct, with a contradiction inside to show each orbit has one element. The techniques are [[tech.restrict-the-action-to-a-subgroup]]
+    and [[tech.use-the-smallest-prime-divisor]].

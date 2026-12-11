@@ -1,0 +1,33 @@
+id: x.grp.free.presentations-of-standard-groups.12.solution
+kind: solution
+cluster: free
+status: draft
+body: |-
+  **Answer.** The missing word is $s_2\, s_4 s_3 s_4\, s_2$. The permutation is the transposition $(2\,5)$.
+
+  First arrow: the braid relation $s_3 s_2 s_3 = s_2 s_3 s_2$, used on the stretch between the two letters $s_4$, so that $s_3$ occurs there only once. Second arrow: $s_4$ commutes with $s_2$, used twice, once at each end, to bring the two letters $s_4$ next to the single $s_3$. Third arrow: the braid relation $s_4 s_3 s_4 = s_3 s_4 s_3$.
+
+  This is the second case in the proof of claim $Q_m$ in [[grp.free.symmetric-group-presentation.proof-one-occurrence-of-the-last-generator]], with $m = 5$, $u = s_3 s_2 s_3$, $u' = s_2 s_3 s_2$, $u_1 = u_2 = s_2$. The step cannot be done before the first arrow: $s_4$ does not commute with $s_3$, and with two letters $s_3$ between the two $s_4$ there is no relation to apply.
+
+  The value: $s_4 s_3 s_2 s_3 s_4 = (4\,5)\,\big[(3\,4)(2\,3)(3\,4)\big]\,(4\,5) = (4\,5)(2\,4)(4\,5) = (2\,5)$, each step being a conjugation of a transposition, which relabels its two points. The final word $s_2 \cdot s_3 \cdot s_4 s_3 s_2 = \rho_{3,2}\,\rho_{4,3}\,\rho_{5,2}$ is already in normal form.
+source:
+  path: lessons/groups/free/09-presentations-of-standard-groups.md
+  first: 1098
+  last: 1121
+solves: x.grp.free.presentations-of-standard-groups.12
+techniques:
+- atom: tech.rewrite-to-a-normal-form
+  citation: '[[tech.rewrite-to-a-normal-form]].'
+references:
+- grp.free.symmetric-group-presentation.proof-one-occurrence-of-the-last-generator
+- grp.free.word-problem
+- grp.permutations.generators-of-sn
+- tech.rewrite-to-a-normal-form
+annotations:
+  technique_note:
+  - '[[tech.rewrite-to-a-normal-form]].'
+  related_uses:
+  - Bringing every word to a normal form by a fixed procedure is what solves the word problem for a presentation,
+    [[grp.free.word-problem]]. Writing a transposition $(i\ j)$ as a palindrome in adjacent transpositions,
+    as the final word does for $(2\,5)$, is how the adjacent transpositions are shown to generate $S_n$
+    ([[grp.permutations.generators-of-sn]]).

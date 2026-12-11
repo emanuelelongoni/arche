@@ -1,0 +1,30 @@
+id: x.grp.cosets.dedekind-law.08.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  (a) Let $x = hk$ with $h \in H$ and $k \in K \cap L$. Then $x \in HK$, and $x \in L$ because $h, k \in L$ and $L$ is closed under products. Conversely, let $x \in HK \cap L$ and write $x = hk$ with $h \in H$, $k \in K$. Since $h \in L$ and $L$ is a subgroup, $h^{-1} \in L$; so $k = h^{-1}x \in L$, and $x \in H(K \cap L)$. $\blacksquare$
+
+  The proof uses about $L$ that it is closed under products and inverses, about $H$ only that it lies in $L$, and about $K$ nothing at all.
+
+  (b) In $\mathbb{Z}$ take $L = \lbrace 0, 1 \rbrace$, $H = \lbrace 1 \rbrace$, $K = \lbrace -1, 0 \rbrace$. Then $H + K = \lbrace 0, 1 \rbrace$, so $(H + K) \cap L = \lbrace 0, 1 \rbrace$; but $K \cap L = \lbrace 0 \rbrace$ and $H + (K \cap L) = \lbrace 1 \rbrace$. The element $0 = 1 + (-1)$ lies in $L$, while $-1 = 0 - 1$ does not: $L$ is not closed under subtracting its element $1$.
+source:
+  path: lessons/groups/cosets/06-dedekind-law.md
+  first: 505
+  last: 525
+solves: x.grp.cosets.dedekind-law.08
+techniques:
+- atom: tech.ask-what-the-proof-used
+  citation: '[[tech.ask-what-the-proof-used]]: Proof A of the law is reread to find which hypothesis each
+    step uses.'
+references:
+- grp.cosets.dedekind-law.proof-chase-an-element
+- grp.cosets.product-fibres
+- tech.ask-what-the-proof-used
+annotations:
+  technique_note:
+  - '[[tech.ask-what-the-proof-used]]: Proof A of the law is reread to find which hypothesis each step
+    uses.'
+  related_uses:
+  - '[[grp.cosets.dedekind-law.proof-chase-an-element]]; [[grp.cosets.product-fibres]], where the same
+    rearrangement is used for subgroups.'

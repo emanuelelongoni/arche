@@ -1,0 +1,36 @@
+id: x.grp.foundations.exponents.05.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  *Identity.* $ae = a = ea$, so $e \in C$.
+
+  *Products.* If $x, y \in C$, then $a(xy) = (ax)y = (xa)y = x(ay) = x(ya) = (xy)a$, by associativity and the two hypotheses $ax = xa$ and $ay = ya$. So $xy \in C$.
+
+  *Inverses.* If $x \in C$, multiply both sides of $ax = xa$ on the left and on the right by $x^{-1}$: $x^{-1}(ax)x^{-1} = x^{-1}(xa)x^{-1}$, which reads $x^{-1} a = a x^{-1}$. So $x^{-1} \in C$.
+
+  *Powers.* Let $b \in C$. For $n \ge 0$, induction on $n$: $b^0 = e \in C$, and if $b^n \in C$ then $b^{n+1} = b^n b \in C$ by closure under products. For $n < 0$, $b^n = (b^{-n})^{-1}$ by the laws of exponents, which lies in $C$ by closure under inverses.
+
+  *Products of several elements.* Induction on the number of factors: a product of one factor is an element of $C$ or the inverse of one, which lies in $C$; a product of $k + 1$ factors is a product of $k$ factors times one more, and closure under products applies.
+
+  This is statement 1 of [[grp.foundations.commuting-powers]] with $m = 1$, reached by another route, and $C$ is the centraliser of $a$ ([[grp.cosets.centraliser]]), a subgroup.
+source:
+  path: lessons/groups/foundations/05-exponents.md
+  first: 579
+  last: 602
+solves: x.grp.foundations.exponents.05
+techniques:
+- atom: tech.check-on-generators
+  citation: '[[tech.check-on-generators]]: the elements commuting with $a$ are shown to be closed under
+    products and inverses, and so they contain everything built from $b$.'
+references:
+- grp.cosets.centraliser
+- grp.foundations.commuting-powers
+- grp.foundations.commuting-powers.proof-conjugation-fixes-powers
+- tech.check-on-generators
+annotations:
+  technique_note:
+  - '[[tech.check-on-generators]]: the elements commuting with $a$ are shown to be closed under products
+    and inverses, and so they contain everything built from $b$.'
+  related_uses:
+  - '[[grp.foundations.commuting-powers.proof-conjugation-fixes-powers]]; [[grp.cosets.centraliser]].'

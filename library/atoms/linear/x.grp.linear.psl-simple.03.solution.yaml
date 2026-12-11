@@ -1,0 +1,23 @@
+id: x.grp.linear.psl-simple.03.solution
+kind: solution
+cluster: linear
+status: draft
+body: |-
+  **True.** By statement 1 of [[grp.linear.normal-subgroups-of-sl-and-gl]] the normal subgroups of $SL_n(\mathbb{F}_q)$ are the subgroups of its centre and the whole group. The group is not trivial, so it is simple exactly when the centre is trivial. The centre is cyclic of order $\gcd(n, q - 1)$ ([[grp.linear.centre-of-gl]]), and $\gcd(n, q - 1) = 1$ exactly when $n$ and $q - 1$ have no common prime factor.
+
+  For the two excluded pairs the statement would be false: $\gcd(2, 1) = 1$ and $SL_2(\mathbb{F}_2)$ is not simple.
+source:
+  path: lessons/groups/linear/10-psl-simple.md
+  first: 687
+  last: 701
+solves: x.grp.linear.psl-simple.03
+techniques: []
+references:
+- grp.linear.centre-of-gl
+- grp.linear.false-sl-simple
+- grp.linear.normal-subgroups-of-sl-and-gl
+annotations:
+  technique_note:
+  - None from the registry. The solution reads the answer off the list of normal subgroups.
+  related_uses:
+  - '[[grp.linear.false-sl-simple]]; the same reading for $PGL_n$ is statement 5 of [[grp.linear.normal-subgroups-of-sl-and-gl]].'

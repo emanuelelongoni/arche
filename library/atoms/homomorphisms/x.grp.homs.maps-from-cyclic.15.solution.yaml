@@ -1,0 +1,46 @@
+id: x.grp.homs.maps-from-cyclic.15.solution
+kind: solution
+cluster: homomorphisms
+status: draft
+body: |-
+  (a) *Necessity.* If $\psi$ is such a homomorphism, then since $(1, 0) + (0, 1) = (0, 1) + (1, 0)$, $xy = \psi((1, 1)) = yx$.
+
+  *Sufficiency.* Suppose $xy = yx$, and define $\psi(m, n) = x^m y^n$. Each element of $\mathbb{Z}^2$ has exactly one pair of coordinates, so $\psi$ is a map. Since $x$ and $y$ commute, so do their powers ([[grp.foundations.commuting-powers]]), and
+
+  $$\psi(m, n)\,\psi(m', n') = x^m y^n x^{m'} y^{n'} = x^{m + m'} y^{n + n'} = \psi(m + m', n + n').$$
+
+  *Uniqueness.* $(1, 0)$ and $(0, 1)$ generate $\mathbb{Z}^2$, so this follows from [[grp.homs.determined-on-generators]].
+
+  (b) By (a), $|\operatorname{Hom}(\mathbb{Z}^2, G)|$ is the number of commuting pairs $(x, y) \in G \times G$. Count these pairs by their first coordinate: for each $x$ there are $|C_G(x)|$ choices of $y$, so the number is $\sum_{x \in G} |C_G(x)|$. Group the $x$ by conjugacy class. For $x$ in a class $K$, the action of $G$ on itself by conjugation has orbit $K$ and stabiliser $C_G(x)$, so $|K| \cdot |C_G(x)| = |G|$ ([[grp.actions.orbit-stabiliser-finite-count]]). So each class contributes $|K| \cdot |G| / |K| = |G|$, and
+
+  $$|\operatorname{Hom}(\mathbb{Z}^2, G)| = |G| \cdot k(G).$$
+
+  (c) $S_3$ has $3$ classes (identity, transpositions, $3$-cycles): $6 \cdot 3 = 18$. $Q_8$ has $5$ classes ($\lbrace I \rbrace$, $\lbrace -I \rbrace$, $\lbrace \pm A \rbrace$, $\lbrace \pm B \rbrace$, $\lbrace \pm C \rbrace$): $8 \cdot 5 = 40$. $A_4$ has $4$ classes (the identity, the three products of two transpositions, and two classes of four $3$-cycles each): $12 \cdot 4 = 48$.
+
+  (d) By the same argument as (a), homomorphisms $\mathbb{Z}^3 \to G$ correspond to triples of pairwise commuting elements. Counting by the first coordinate, the number is $\sum_{x} |\operatorname{Hom}(\mathbb{Z}^2, C_G(x))| = \sum_x |C_G(x)| \, k(C_G(x))$, which by the same grouping is $|G| \sum_K k(C_G(x_K))$, a sum over classes $K$ with a chosen $x_K \in K$. For $S_3$ this is $6 \, (3 + 2 + 3) = 48$: the centraliser of the identity is $S_3$ with $3$ classes, that of a transposition is $C_2$ with $2$, that of a $3$-cycle is $C_3$ with $3$. A reader may go on to compare this with the number of conjugacy classes of commuting pairs.
+source:
+  path: lessons/groups/homomorphisms/03-maps-from-cyclic.md
+  first: 664
+  last: 691
+solves: x.grp.homs.maps-from-cyclic.15
+techniques:
+- atom: tech.act-by-conjugation-on-elements
+  citation: '[[tech.act-by-conjugation-on-elements]] in part (b): the commuting pairs are counted by first
+    coordinate, giving a sum of centraliser sizes, and the sum is regrouped by the orbits of conjugation,
+    whose stabilisers are the centralisers.'
+references:
+- grp.actions.class-equation
+- grp.actions.orbit-stabiliser-finite-count
+- grp.foundations.commuting-powers
+- grp.free.von-dyck
+- grp.homs.determined-on-generators
+- grp.products.direct-product
+- tech.act-by-conjugation-on-elements
+annotations:
+  technique_note:
+  - '[[tech.act-by-conjugation-on-elements]] in part (b): the commuting pairs are counted by first coordinate,
+    giving a sum of centraliser sizes, and the sum is regrouped by the orbits of conjugation, whose stabilisers
+    are the centralisers.'
+  related_uses:
+  - '[[grp.actions.class-equation]], which groups elements by class in the same way; [[grp.free.von-dyck]],
+    since $\mathbb{Z}^2$ is presented by two generators and the relation that they commute; [[grp.products.direct-product]].'

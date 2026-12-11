@@ -1,0 +1,18 @@
+id: grp.cosets.false-central-quotient-has-trivial-centre.witness
+kind: witness
+cluster: cosets
+status: draft
+body: |-
+  $D_4$: $D_4 / Z(D_4)$ is a four-group, which is abelian, so its centre is all four of its elements. The same holds for $Q_8$, and for the unitriangular groups of [[grp.cosets.eg-unitriangular]], whose central quotients are abelian of order $p^2$. No group of order less than $8$ is a witness: for an abelian group $G/Z(G)$ is trivial, and $S_3/Z(S_3)$ is $S_3$, whose centre is trivial.
+
+  *Where the argument fails.* A coset $xZ$ is central in $G/Z$ when $[x, g] \in Z$ for every $g$ (part 2 of [[grp.cosets.quotient-inherits]] applied to $x$ and $g$): $x$ commutes with everything up to a central factor, which is weaker than $x$ being central. In $D_4$, $[r, g]$ is $e$ or $r^2$ for every $g$, so $rZ$ is central in $D_4/Z$ although $r$ is not central in $D_4$. What is true is weaker: $G/Z(G)$ is never a non-trivial cyclic group. Repeating the passage to the centre of the quotient builds the upper central series ([[grp.nilpotent.upper-central-series]]); compare [[grp.cosets.false-centre-of-quotient]].
+source:
+  path: lessons/groups/cosets/13-quotient-by-centre.md
+  first: 387
+  last: 395
+refutes: grp.cosets.false-central-quotient-has-trivial-centre
+references:
+- grp.cosets.eg-unitriangular
+- grp.cosets.false-centre-of-quotient
+- grp.cosets.quotient-inherits
+- grp.nilpotent.upper-central-series

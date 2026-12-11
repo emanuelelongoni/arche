@@ -1,0 +1,45 @@
+id: grp.products.point-stabiliser-normal-complement.proof-normal-subgroup-of-order-n
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof A of the theorem on point stabilisers: a normal subgroup of order $n$.**
+
+  *Idea.* A normal complement has order $n!/(n-1)! = n$. For $n \le 4$ there is one; for $n \ge 5$ the list of normal subgroups of $S_n$ has no member of order $n$.
+
+  *The order of $K$.* If $S_n = K \rtimes P_n$ then $|K| \cdot |P_n| = |S_n|$ ([[grp.products.semidirect-finite-criterion]]), so $|K| = n!/(n-1)! = n$.
+
+  *$n \le 4$: existence.* For $n = 1$ the group is trivial and $K = \lbrace e \rbrace$. For $n = 2$, $P_2 = \lbrace e \rbrace$ and $K = S_2$. For $n = 3$, $P_3 = \langle (1\,2) \rangle$ and $S_3 = A_3 \rtimes \langle (1\,2) \rangle$ by part 1 of [[grp.products.sn-as-semidirect]]. For $n = 4$, $S_4 = V \rtimes P_4$ by part 3 of that theorem.
+
+  *$n \le 4$: uniqueness.* $K$ is a normal subgroup of order $n$. For $n = 1, 2$ there is one subgroup of order $n$. For $n = 3$, a subgroup of order $3$ consists of $e$ and two elements of order $3$, and $S_3$ has only two elements of order $3$, the two $3$-cycles; so $K = A_3$. For $n = 4$, the normal subgroups of $S_4$ are $\lbrace e \rbrace$, $V$, $A_4$ and $S_4$ ([[grp.permutations.normal-subgroups-of-s4]]), of orders $1, 4, 12, 24$; so $K = V$.
+
+  *$n \ge 5$.* The normal subgroups of $S_n$ are $\lbrace e \rbrace$, $A_n$ and $S_n$ ([[grp.permutations.normal-subgroups-of-sn]]), of orders $1$, $n!/2$ and $n!$. Now $n > 1$, and $n!/2 = n \cdot (n-1)!/2 \ge 12\,n > n$ because $(n-1)! \ge 24$. So no normal subgroup has order $n$, and there is no $K$. $\blacksquare$
+source:
+  path: lessons/groups/products/10-semidirect-families.md
+  first: 528
+  last: 543
+cited_uses:
+- atom: grp.permutations.normal-subgroups-of-s4
+  citation: '[[grp.products.semidirect-finite-criterion]], [[grp.products.sn-as-semidirect]], [[grp.permutations.normal-subgroups-of-s4]],
+    [[grp.permutations.normal-subgroups-of-sn]].'
+- atom: grp.permutations.normal-subgroups-of-sn
+  citation: '[[grp.products.semidirect-finite-criterion]], [[grp.products.sn-as-semidirect]], [[grp.permutations.normal-subgroups-of-s4]],
+    [[grp.permutations.normal-subgroups-of-sn]].'
+- atom: grp.products.semidirect-finite-criterion
+  citation: '[[grp.products.semidirect-finite-criterion]], [[grp.products.sn-as-semidirect]], [[grp.permutations.normal-subgroups-of-s4]],
+    [[grp.permutations.normal-subgroups-of-sn]].'
+- atom: grp.products.sn-as-semidirect
+  citation: '[[grp.products.semidirect-finite-criterion]], [[grp.products.sn-as-semidirect]], [[grp.permutations.normal-subgroups-of-s4]],
+    [[grp.permutations.normal-subgroups-of-sn]].'
+legacy_target: grp.products.point-stabiliser-normal-complement
+references:
+- grp.permutations.normal-subgroups-of-s4
+- grp.permutations.normal-subgroups-of-sn
+- grp.products.semidirect-finite-criterion
+- grp.products.sn-as-semidirect
+annotations:
+  uses_note:
+  - '[[grp.products.semidirect-finite-criterion]], [[grp.products.sn-as-semidirect]], [[grp.permutations.normal-subgroups-of-s4]],
+    [[grp.permutations.normal-subgroups-of-sn]].'
+  packaging:
+  - Direct, by cases on $n$.

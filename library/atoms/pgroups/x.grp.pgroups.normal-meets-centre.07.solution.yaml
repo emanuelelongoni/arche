@@ -1,0 +1,38 @@
+id: x.grp.pgroups.normal-meets-centre.07.solution
+kind: solution
+cluster: pgroups
+status: draft
+body: |-
+  **Answer.**
+
+  - $N = \langle r^2 \rangle \cong C_4$: $C(N) = \langle r \rangle$; induced group of order $2$; all of $\mathrm{Aut}(N)$, which has order $2$.
+  - $N = \langle r \rangle \cong C_8$: $C(N) = \langle r \rangle$; induced group of order $2$, consisting of the identity and inversion; not all of $\mathrm{Aut}(N)$, which has order $4$.
+  - $N = \langle r^2, s \rangle$ and $N = \langle r^2, rs \rangle$, each isomorphic to $D_4$: $C(N) = \langle r^4 \rangle$; induced group of order $8$; all of $\mathrm{Aut}(N)$, which has order $8$.
+
+  Conjugation gives a homomorphism from $D_8$ to $\mathrm{Aut}(N)$ with kernel $C(N)$, so the induced group has order $[D_8 : C(N)]$ ([[grp.homs.n-over-c]]).
+
+  *Centralisers.* A rotation $r^k$ commutes with every rotation. A reflection $r^k s$ commutes with $r^j$ exactly when $r^{k-j} s = r^{k+j} s$, that is $r^{2j} = e$, that is $j \in \lbrace 0, 4 \rbrace$. So $C(r^2) = C(r) = \langle r \rangle$, giving the first two centralisers. For $\langle r^2, s \rangle$: an element commuting with $r^2$ lies in $\langle r \rangle$, and $r^k$ commutes with $s$ exactly when $r^k = r^{-k}$, that is $k \in \lbrace 0, 4 \rbrace$; so $C = \langle r^4 \rangle$. For $\langle r^2, rs \rangle$: $r^k$ commutes with $rs$ exactly when $r^{k+1} s = r^{1-k} s$, again $k \in \lbrace 0, 4 \rbrace$.
+
+  *Automorphism groups.* $|\mathrm{Aut}(C_4)| = 2$ and $|\mathrm{Aut}(C_8)| = 4$, the numbers of units modulo $4$ and $8$ ([[grp.homs.aut-of-cyclic]]). The induced automorphisms of $\langle r \rangle$ are $r \mapsto r$ (by rotations) and $r \mapsto r^{-1}$ (by reflections); the automorphisms $r \mapsto r^3$ and $r \mapsto r^5$ are not induced. For $N = \langle r^2, s \rangle$: an automorphism is determined by the images of $r^2$ and $s$. The image of $r^2$ must have order $4$, so it is $r^2$ or $r^6$. The image of $s$ must have order $2$ and lie outside the subgroup $\langle r^2 \rangle$, or the image of $N$ would lie in $\langle r^2 \rangle$; so it is one of $s, r^2 s, r^4 s, r^6 s$. That allows at most $2 \cdot 4 = 8$ automorphisms. Conjugation already induces $8$ distinct ones, so $|\mathrm{Aut}(N)| = 8$ and all are induced. The same count works for $\langle r^2, rs \rangle$.
+source:
+  path: lessons/groups/pgroups/03-normal-meets-centre.md
+  first: 559
+  last: 582
+solves: x.grp.pgroups.normal-meets-centre.07
+techniques:
+- atom: tech.act-on-normal-subgroup-by-automorphisms
+  citation: '[[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.pin-down-a-map-by-generator-images]].'
+- atom: tech.pin-down-a-map-by-generator-images
+  citation: '[[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.pin-down-a-map-by-generator-images]].'
+references:
+- grp.homs.aut-of-cyclic
+- grp.homs.n-over-c
+- grp.pgroups.aut-of-small-p-groups
+- tech.act-on-normal-subgroup-by-automorphisms
+- tech.pin-down-a-map-by-generator-images
+annotations:
+  technique_note:
+  - '[[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.pin-down-a-map-by-generator-images]].'
+  related_uses:
+  - '$\mathrm{Aut}(D_4) \cong D_4$ is part of [[grp.pgroups.aut-of-small-p-groups]], where the same count
+    is made. The bound $[G : C_G(N)] \le p$ for $|N| = p^2$ is visible in the first line: index $2$.'
